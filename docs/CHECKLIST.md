@@ -61,4 +61,4 @@ Quy tắc: học xong 1 bài (l>0) hoặc qua kiểm tra (b>=3) của chủ đ�
 - [x] Kho phải MUA bằng nông sản (Farm.KHO_COST = 15, Farm.buyKho/hasKho): chưa mua = ô vàng "📦 Mua kho"; mua xong → cảnh đầy đủ (garden-kho.js)
 - [x] Chỉ sau khi mua kho mới tặng mảnh đất/cây (từng mảnh); chuồng thú + vật nuôi sau khi đã có >= 3 mảnh đất (RW.animalsAfterPlots)
 - [x] Bé vào thẳng lớp cao mà chưa học lớp trước: vườn bắt đầu từ 0 (bỏ bộ khởi đầu); vườn đã nhận bộ khởi đầu (khoá gardenStart@) và vườn đã có toàn cảnh (kv) giữ nguyên
-- [ ] Hỏi chủ site: lớp mới có KẾ THỪA vườn lớp trước không (hiện mỗi lớp một vườn riêng)
+- [x] Lớp mới KẾ THỪA vườn lớp thấp gần nhất đã có vườn (kể cả học nhảy lớp: lớp 4 kế thừa từ lớp 2 nếu không có lớp 3); lớp mới tiếp tục tặng thêm từ bài của lớp đó; chưa có vườn lớp thấp nào thì bắt đầu từ 0 (LearnSlot.inherit, Farm.floor, gardenSeen.bt/ba)

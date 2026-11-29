@@ -24,7 +24,7 @@
     if (!cache || cache.v !== 1) cache = fresh();
     var f = fresh(); for (var k in f) if (cache[k] == null) cache[k] = f[k];
     if (!cache.quest || cache.quest.day !== day()) cache.quest = { day: day(), goal: GOAL, correct: 0, paid: 0 };
-    if (root.LearnSlot && root.LearnSlot.id) cache.build.n = Math.max(root.LearnSlot.buildN(), (starter() || { n: 0 }).n);   /* vườn theo lớp × môn: mức xây theo số chủ đề đã qua kiểm tra (vào thẳng lớp cao: không thấp hơn mức khởi đầu) */
+    if (root.LearnSlot && root.LearnSlot.id) cache.build.n = Math.max(root.LearnSlot.buildN(), (starter() || { n: 0 }).n, cache.floor | 0);   /* vườn theo lớp × môn: mức xây theo số chủ đề đã qua kiểm tra (vào thẳng lớp cao: không thấp hơn mức khởi đầu) */
     return cache;
   }
   /* VƯỜN KHỞI ĐẦU: bé vào THẲNG lớp 2+ (chưa qua chủ đề nào ở các lớp thấp hơn) có sẵn nhà vừa + ruộng, vài cây và vài bạn vật nuôi để chăm ngay.

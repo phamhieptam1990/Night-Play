@@ -40,7 +40,19 @@
   proto.removeItem = function (k) { var f = this === root.localStorage ? mapKey(k) : k; var r = raw.del.call(this, f); if (this === root.localStorage) touch(f); return r; };
   function remember() { if (S.id) { sset("learn:slot", S.id); rset("learn:slot", S.id); } }
   remember();
-  S.set = function (grade, subj) { var id = valid(grade + ":" + subj); if (!id) return; S.id = id; remember(); };
+  /* KẾ THỪA VƯỜN: vào vườn lớp N lần đầu mà lớp gần nhất bên dưới (cùng môn) đã có vườn → sao chép vườn sang (đất, nhà, cây, thú, kho, nông sản, cá…); các bài của lớp N tiếp tục tặng thêm.
+     Lớp trước chưa có vườn (chưa học) → bắt đầu từ 0. Không chép nhiệm vụ hôm nay (gardenDaily), quà ngày, màu (tự theo lớp), nhiệm vụ của lớp (gardenQuest). Chỉ chạy một lần: ngăn mới đã có dữ liệu thì thôi. */
+  function inherit(id) {
+    var m = /^([1-5]):(toan|tviet|tanh)$/.exec(id || ""); if (!m || +m[1] < 2) return; var g = +m[1], subj = m[2];
+    if (rget("learn:farm@" + id) != null || rget("gardenSeen@" + id) != null) return;
+    var src = ""; for (var k = g - 1; k >= 1; k--) { var sid = k + ":" + subj; if (rget("learn:farm@" + sid) != null || rget("gardenSeen@" + sid) != null) { src = sid; break; } }
+    if (!src) return;
+    ["learn:farm", "learn:garden", "gardenFarm", "gardenTrees", "gardenSeen", "gardenHelp", "gardenAnimals", "gardenName"].forEach(function (k) { var v = rget(k + "@" + src); if (v != null) rset(k + "@" + id, v); });
+    try { var f = JSON.parse(rget("learn:farm@" + id) || "null"); if (f && f.build) { f.floor = f.build.n | 0; rset("learn:farm@" + id, JSON.stringify(f)); } } catch (e) {}   /* mức xây không tụt xuống dù lớp mới chưa có bài */
+    try { var sn = JSON.parse(rget("gardenSeen@" + id) || "null"); if (sn) { sn.bt = sn.t | 0; sn.ba = sn.a | 0; rset("gardenSeen@" + id, JSON.stringify(sn)); } } catch (e) {}   /* số đất/cây/thú đã có = nền, quà của lớp mới cộng THÊM lên */
+  }
+  S.inherit = inherit; inherit(S.id);
+  S.set = function (grade, subj) { var id = valid(grade + ":" + subj); if (!id) return; inherit(id); S.id = id; remember(); };
   S.setLegacy = function () { S.id = ""; try { root.sessionStorage.removeItem("learn:slot"); } catch (e) {} try { raw.del.call(root.localStorage, "learn:slot"); } catch (e) {} };
   S.parts = function (id) { id = id == null ? S.id : id; var m = /^([1-5]):(toan|tviet|tanh)$/.exec(id || ""); return m ? { grade: +m[1], subj: m[2] } : null; };
   S.hasLegacy = function () { return rget("learn:farm") != null || rget("gardenFarm") != null; };

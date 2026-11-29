@@ -33,8 +33,8 @@ function applyUnlock(stage, stars, aCap, tCap){
   var o = unlockOrder(), full = stage >= UNL.full;
   var sm = window.Farm && Farm.starter && Farm.starter();   /* vườn khởi đầu (vào thẳng lớp cao): có sẵn vài cây và vài bạn vật nuôi dù chưa mở cả vườn */
   var rc = typeof rewardCounts === "function" ? rewardCounts() : null, sn0 = rc ? (seenRead() || {}) : null;
-  var nt = rc ? (stage >= RW.minStage && khoOn() ? Math.min(o.plots.length, Math.max(rc.trees + (sm ? sm.trees : 0), sn0.t | 0)) : 0) : (full ? unlockCount(stars, UNL.treeFirst, UNL.treeStep, o.plots.length) : 0);
-  var na = rc ? (stage >= RW.minStage && animalsGate(rc.trees) ? Math.min(o.animals.length, Math.max(rc.animals + (sm ? sm.animals : 0), sn0.a | 0)) : 0) : (full ? unlockCount(stars, UNL.animFirst, UNL.animStep, o.animals.length) : 0);   /* vườn Toán theo lớp: quà từ BÀI HỌC / KIỂM TRA; người chơi cũ giữ phần đã có (max với gardenSeen) */
+  var nt = rc ? (stage >= RW.minStage && khoOn() ? Math.min(o.plots.length, Math.max(rc.trees + (sm ? sm.trees : 0) + (sn0.bt | 0), sn0.t | 0)) : 0) : (full ? unlockCount(stars, UNL.treeFirst, UNL.treeStep, o.plots.length) : 0);
+  var na = rc ? (stage >= RW.minStage && animalsGate(rc.trees + (sn0.bt | 0)) ? Math.min(o.animals.length, Math.max(rc.animals + (sm ? sm.animals : 0) + (sn0.ba | 0), sn0.a | 0)) : 0) : (full ? unlockCount(stars, UNL.animFirst, UNL.animStep, o.animals.length) : 0);   /* vườn Toán theo lớp: quà từ BÀI HỌC / KIỂM TRA; người chơi cũ giữ phần đã có (max với gardenSeen) */
   if(sm){ nt = Math.max(nt, Math.min(sm.trees, o.plots.length)); na = Math.max(na, Math.min(sm.animals, o.animals.length)); }
   var earnedA = na, earnedT = nt; if(aCap != null) na = Math.min(na, aCap); if(tCap != null) nt = Math.min(nt, tCap);   /* mảnh đất cây ăn trái cũng tặng TỪNG MẢNH một */   /* vật nuôi hiện ra TỪNG CON: chỉ hiện đủ số bé đã nhận quà (aCap); phần còn lại chờ được tặng lần lượt */
   PLOTS.forEach(function(p){ if(!p.tree){ var lk = stage < 6; p.locked = lk; if(p.el) p.el.classList.toggle("lk", lk); } });   /* 12 ô ruộng: mở ở bước 6 */
@@ -45,7 +45,7 @@ function applyUnlock(stage, stars, aCap, tCap){
   o.animals.forEach(function(s, i){ s.locked = i >= na; if(s.el) s.el.classList.toggle("lk", s.locked); });
   /* nhà bấm được khi xong nhà (bước 5); kho, ao khi mở toàn cảnh. Khoá theo TÊN công trình, không theo thứ tự trong danh sách (Chuồng thú được thêm trước nên từng làm Trong nhà bị ẩn tới bước 7). */
   var OPEN_AT = { "Trong nhà": 5, "Chuồng thú": 5, "Nhà của Bi": 5, "Quán kem": 5, "Ao cá": 7, "Kho nông sản": 7 };   /* bước xây mở từng công trình: Ao cá từ bước 4, Kho từ bước 5 (ảnh cảnh xay-4/xay-5 đã có ao/kho: gen-scene-art.js AO_AT/KHO_AT) */
-  document.querySelectorAll(".bld").forEach(function(a){ var lk = stage < (OPEN_AT[a.dataset.n] != null ? OPEN_AT[a.dataset.n] : UNL.full); if(a.dataset.n === "Chuồng thú" && typeof animalsGate === "function" && !animalsGate(rc ? rc.trees : 99)) lk = true; a.classList.toggle("lk", lk); a.classList.toggle("nobuy", !lk && a.dataset.n === "Kho nông sản" && typeof khoOn === "function" && !khoOn()); });   /* chuồng thú mở sau khi đã có đất/cây; kho chưa mua = ô chờ mua */
+  document.querySelectorAll(".bld").forEach(function(a){ var lk = stage < (OPEN_AT[a.dataset.n] != null ? OPEN_AT[a.dataset.n] : UNL.full); if(a.dataset.n === "Chuồng thú" && typeof animalsGate === "function" && !animalsGate(rc ? rc.trees + ((seenRead() || {}).bt | 0) : 99)) lk = true; a.classList.toggle("lk", lk); a.classList.toggle("nobuy", !lk && a.dataset.n === "Kho nông sản" && typeof khoOn === "function" && !khoOn()); });   /* chuồng thú mở sau khi đã có đất/cây; kho chưa mua = ô chờ mua */
   return { trees: nt, animals: na, earnedA: earnedA, earnedT: earnedT, stage: stage };
 }
 /* BẢNG "CHĂM VƯỜN HÔM NAY" cho bé (nút ☰ và 📅 cùng mở): một màn duy nhất, ngắn gọn.
@@ -120,7 +120,7 @@ function refreshUnlock(announce){
   var u = applyUnlock(stageNow(), stars0(), capA, capT); UNL_STAGE = u.stage;
   if(prev !== null && prev !== u.stage && typeof setPhase === "function"){ curPhase = null; setPhase(PHASE, true); }   /* đổi cảnh nền khi mở thêm đất */
   /* ti = ranh giới cây CŨ: cây trước ranh giới vẫn đã lớn sẵn (người chơi cũ); từ ranh giới trở đi là đất trống bé tự trồng (garden-crops.js) */
-  seenWrite({ s: u.stage, t: u.trees, a: u.animals, ti: seen ? (seen.ti != null ? seen.ti | 0 : seen.t | 0) : 0, kv: 1, ev: rcOn ? evs.map(function(e){ return e.id; }) : undefined });
+  seenWrite({ s: u.stage, t: u.trees, a: u.animals, ti: seen ? (seen.ti != null ? seen.ti | 0 : seen.t | 0) : 0, kv: 1, bt: seen ? seen.bt : undefined, ba: seen ? seen.ba : undefined, ev: rcOn ? evs.map(function(e){ return e.id; }) : undefined });
   var chain = function(){ if(announce && (u.earnedA > u.animals || u.earnedT > u.trees)) giftNext(0); };
   if(announce && seen && u.stage > (seen.s | 0)) giftOpen(STAGE_ICONS[u.stage] || "🎁", (STAGE_TOAST[u.stage] || "") + whyTxt("any"), chain); else chain();
   renderGuide(u);
