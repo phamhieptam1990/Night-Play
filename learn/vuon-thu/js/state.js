@@ -4,6 +4,8 @@
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function json(k) { try { var o = JSON.parse(ls(k) || "null"); return o && typeof o === "object" ? o : null; } catch (e) { return null; } }
   function pf() { var p = String(ls("learn:pf") || "1"); return /^[A-Za-z0-9_-]{1,16}$/.test(p) ? p : "1"; }
+  /* vào từ vườn khác qua nút chuyển vườn (…/vuon-thu/index.html?grade=N): lấy lớp N trên địa chỉ làm lớp hiện tại (trước đây chỉ đọc learn:grade nên thú không đổi theo lớp) */
+  try { var ug = +new URLSearchParams(location.search).get("grade"); if (ug >= 1 && ug <= 5) localStorage.setItem("learn:grade", String(ug)); } catch (e) {}
   V.curGrade = function () { var g = +ls("learn:grade"); return g >= 1 && g <= 5 ? g : 1; };
   V.learned = function (g) { var o = json("learn:pf:" + pf() + ":lp:" + g + ":tviet") || {}, n = 0, k; for (k in o) if (o[k] && (o[k].l > 0 || o[k].b >= 3)) n++; return Math.min(n, V.TOTAL[g - 1]); };
   V.isOpen = function (g) { return g === V.curGrade() || V.learned(g) > 0; };

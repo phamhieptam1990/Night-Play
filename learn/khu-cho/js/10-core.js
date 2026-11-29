@@ -6,6 +6,7 @@
   const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const json = k => { try { const o = JSON.parse(get(k) || "null"); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; } };
   const pf = () => { const p = String(get("learn:pf") || "1"); return /^[A-Za-z0-9_-]{1,16}$/.test(p) ? p : "1"; };
+  try { const ug = +new URLSearchParams(location.search).get("grade"); if (ug >= 1 && ug <= 5) localStorage.setItem("learn:grade", String(ug)); } catch (e) {}   /* vào từ nút chuyển vườn (?grade=N) → đổi sang lớp N */
   KC.curGrade = () => { const g = +get("learn:grade") || 0; return g >= 1 && g <= 5 ? g : 1; };
   KC.total = g => TOTAL[g - 1];
   KC.esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);

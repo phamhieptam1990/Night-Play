@@ -15,3 +15,6 @@
 @media (max-width:420px){.ttrow a.ttl{font-size:17px;padding:6px 10px}.tic.big{width:40px;height:40px}}
 @media (prefers-reduced-motion:reduce){.ttc.pop{animation:none}}
 .ttc.s0{--a:#FFE9D6}.ttc.s1{--a:#DDF8EA}.ttc.s2{--a:#E1F0FF}
+/* nút có icon SVG (không dùng ký tự ✔ ↺ ✏️ ✅ ⬜: lệch tâm trên Safari iOS) */
+.btn.ic{display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1}.btn.ic svg,.ttdn svg{width:22px;height:22px;display:block;flex:none}
+.ttdn svg{width:28px;height:28px}.card h2 svg{width:24px;height:24px;vertical-align:-4px;margin-right:4px}

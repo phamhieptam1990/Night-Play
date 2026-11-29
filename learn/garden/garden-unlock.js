@@ -29,11 +29,12 @@ var PIMG_XAY = { day: "01", dusk: "05", night: "06" };
 function sceneDir(){ var p = window.LearnSlot && LearnSlot.parts && LearnSlot.parts(), m = {}; /* CHỈ bật môn nào đã có LAYOUT riêng được duyệt (vd { tviet: "viet", tanh: "anh" }); hiện cả 3 môn dùng cảnh gốc */ return (p && m[p.subj] ? m[p.subj] + "/" : "") + (p && p.grade > 1 ? "g" + p.grade + "/" : ""); }   /* MÀU THEO LỚP (chủ site chốt 5 màu): lớp 1 = cảnh gốc, lớp 2–5 = scene/g<lớp>/ (sinh bởi scripts/learn/gen-garden-grades.js) */
 function scenePath(ph){ var st = stageNow(); return GardenLayout.ART + "scene/" + sceneDir() + "scene-" + (st >= UNL.full ? PIMG[ph] + "-na" : PIMG_XAY[ph] + "-xay-" + st + "-na") + ".svg"; }
 var STAGE_TOAST = Farm.BUILD.got;
-function applyUnlock(stage, stars){
+function applyUnlock(stage, stars, aCap){
   var o = unlockOrder(), full = stage >= UNL.full;
   var nt = full ? unlockCount(stars, UNL.treeFirst, UNL.treeStep, o.plots.length) : 0, na = full ? unlockCount(stars, UNL.animFirst, UNL.animStep, o.animals.length) : 0;
   var sm = window.Farm && Farm.starter && Farm.starter();   /* vườn khởi đầu (vào thẳng lớp cao): có sẵn vài cây và vài bạn vật nuôi dù chưa mở cả vườn */
   if(sm){ nt = Math.max(nt, Math.min(sm.trees, o.plots.length)); na = Math.max(na, Math.min(sm.animals, o.animals.length)); }
+  var earnedA = na; if(aCap != null) na = Math.min(na, aCap);   /* vật nuôi hiện ra TỪNG CON: chỉ hiện đủ số bé đã nhận quà (aCap); phần còn lại chờ được tặng lần lượt */
   PLOTS.forEach(function(p){ if(!p.tree){ var lk = stage < 6; p.locked = lk; if(p.el) p.el.classList.toggle("lk", lk); } });   /* 12 ô ruộng: mở ở bước 6 */
   o.plots.forEach(function(p, i){
     var lock = i >= nt; p.locked = lock; if(p.el) p.el.classList.toggle("lk", lock);
@@ -43,7 +44,7 @@ function applyUnlock(stage, stars){
   /* nhà bấm được khi xong nhà (bước 5); kho, ao khi mở toàn cảnh. Khoá theo TÊN công trình, không theo thứ tự trong danh sách (Chuồng thú được thêm trước nên từng làm Trong nhà bị ẩn tới bước 7). */
   var EARLY = { "Trong nhà": 1, "Chuồng thú": 1, "Nhà của Bi": 1, "Quán kem": 1 };
   document.querySelectorAll(".bld").forEach(function(a){ a.classList.toggle("lk", stage < (EARLY[a.dataset.n] ? 5 : UNL.full)); });
-  return { trees: nt, animals: na, stage: stage };
+  return { trees: nt, animals: na, earnedA: earnedA, stage: stage };
 }
 /* BẢNG "CHĂM VƯỜN HÔM NAY" cho bé (nút ☰ và 📅 cùng mở): một màn duy nhất, ngắn gọn.
    1) Mục tiêu hiện tại (biểu tượng lớn + hai dòng)  2) Đường đi 6 bước  3) Ba nhiệm vụ hôm nay  4) Lối vào nhà (khi nhà xong). */
@@ -88,17 +89,29 @@ function renderGuide(u){
 function openGuide(){ if(typeof openMn === "function") openMn(); }
 var UNL_STAGE = null;
 /* nhận quà: bé CHẠM hộp quà 3 lần (hiệu ứng pháo giấy) rồi mới thấy món mới; không có UnlockFx thì báo như cũ */
-function giftOpen(emoji, text){ if(window.UnlockFx) UnlockFx.celebrate({ emoji: emoji, title: text.replace(/^[^\p{L}\s]+\s/u, "") }); else toast(text); }
+function giftOpen(emoji, text, cb){ if(window.UnlockFx) UnlockFx.celebrate({ emoji: emoji, title: text.replace(/^[^\p{L}\s]+\s/u, ""), done: cb }); else { toast(text); if(cb) cb(); } }
+function seenRead(){ try { return JSON.parse(localStorage.getItem("gardenSeen") || "null") || null; } catch (e) { return null; } }
+function seenWrite(o){ try { localStorage.setItem("gardenSeen", JSON.stringify(o)); } catch (e) {} }
+/* TẶNG VẬT NUÔI TỪNG CON MỘT: học xong có thể được nhiều bạn cùng lúc, nhưng mỗi lần chỉ mở MỘT hộp quà (hiện đúng loài đó); bé nhận xong con này mới tới con kế (tối đa 6 con mỗi lần vào vườn, phần còn lại tặng lần sau). */
+var ANI_IC = { chicken: "🐔", rabbit: "🐰", duck: "🦆", sheep: "🐑", pig: "🐷", cow: "🐮" }, ANI_NM = { chicken: "Gà", rabbit: "Thỏ", duck: "Vịt", sheep: "Cừu", pig: "Heo", cow: "Bò" };
+function giftAnimals(n){
+  var sn = seenRead() || {}, a = sn.a | 0, nxt = unlockOrder().animals[a]; if(!nxt || n >= 6) return;
+  giftOpen(ANI_IC[nxt.k] || "🐣", "Bạn " + (ANI_NM[nxt.k] || "vật nuôi") + " mới đến vườn!", function(){
+    var s2 = seenRead() || {}; s2.a = (s2.a | 0) + 1; seenWrite(s2);
+    var u2 = applyUnlock(stageNow(), stars0(), s2.a); renderGuide(u2);
+    if(u2.earnedA > u2.animals) setTimeout(function(){ giftAnimals(n + 1); }, 500);
+  });
+}
 function refreshUnlock(announce){
-  var prev = UNL_STAGE, u = applyUnlock(stageNow(), stars0()), seen = null; UNL_STAGE = u.stage;
-  try { seen = JSON.parse(localStorage.getItem("gardenSeen") || "null") || null; } catch (e) { seen = null; }
+  var prev = UNL_STAGE, seen = seenRead(), cap = seen && seen.a != null ? (seen.a | 0) : null, u = applyUnlock(stageNow(), stars0(), cap); UNL_STAGE = u.stage;
   if(prev !== null && prev !== u.stage && typeof setPhase === "function"){ curPhase = null; setPhase(PHASE, true); }   /* đổi cảnh nền khi mở thêm đất */
+  var chain = function(){ if(announce && u.earnedA > u.animals) giftAnimals(0); };
   if(announce && seen){
-    if(u.stage > (seen.s | 0)) giftOpen(STAGE_ICONS[u.stage] || "🎁", STAGE_TOAST[u.stage] || "");
-    else if(u.trees > seen.t) giftOpen("🌳", "Một cây ăn trái mới mọc trong vườn!");
-    else if(u.animals > seen.a) giftOpen("🐣", "Một bạn vật nuôi mới đến vườn!");
-  }
-  try { localStorage.setItem("gardenSeen", JSON.stringify({ s: u.stage, t: u.trees, a: u.animals })); } catch (e) {}
+    if(u.stage > (seen.s | 0)) giftOpen(STAGE_ICONS[u.stage] || "🎁", STAGE_TOAST[u.stage] || "", chain);
+    else if(u.trees > seen.t) giftOpen("🌳", "Một cây ăn trái mới mọc trong vườn!", chain);
+    else chain();
+  } else chain();
+  seenWrite({ s: u.stage, t: u.trees, a: u.animals });
   renderGuide(u);
 }
 function initUnlock(){

@@ -11,6 +11,7 @@
   function done() { try { var o = JSON.parse(localStorage.getItem(DONE) || "null"); if (o && o.day === day()) return o.d; } catch (e) {} return [0, 0, 0]; }
   function setDone(d) { try { localStorage.setItem(DONE, JSON.stringify({ day: day(), d: d })); } catch (e) {} }
   var COL = [["#FFB347", "#F26B1D"], ["#5FE0A8", "#1FA66E"], ["#6FC7FF", "#2F7BE8"]];
+  function ico(n) { return window.HouseIcons && HouseIcons[n] ? HouseIcons[n] : ""; }
   function ic(k, cls) { return "<img class='" + (cls || "tic") + "' src='house/tt/subj-" + SUBJ[k][0] + ".svg' alt='' draggable='false'>"; }
   function paint() {
     var dn = done(), h = "<div class='h'></div>" + DAYN.map(function (d, i) { return "<div class='h" + (i === td ? " on" : "") + "'>" + d + "</div>"; }).join("");
@@ -21,8 +22,8 @@
     var p = td >= 0 && td < 5 ? P[td] : null, list = p || [0, 1, 2], dn = done();
     showCard("<h2>🗓️ Hôm nay học gì?</h2><span class='chip'>" + (p ? "Thứ " + (td + 2) : "Cuối tuần: nghỉ vui, học tự do") + " · Lớp " + grade() + "</span><div class='plans'>" +
       list.map(function (k, i) { return "<div class='ttrow'><a class='ttl' style='--c1:" + COL[k][0] + ";--c2:" + COL[k][1] + "' href='" + link(k) + "'>" + ic(k, "tic big") + "<span><small>Tiết " + (i + 1) + "</small>" + SUBJ[k][2] + "</span><em>Học ▶</em></a>" +
-        "<button type='button' class='ttdn" + (p && dn[i] ? " on" : "") + "' data-i='" + i + "' aria-label='Đã học tiết " + (i + 1) + "'>" + (p && dn[i] ? "✅" : "⬜") + "<small>" + (p && dn[i] ? "Xong" : "Chưa") + "</small></button></div>"; }).join("") +
-      "</div><div class='acts'><button class='btn g' id='ttedit' type='button'>✏️ Đổi lịch</button><button class='btn g' id='cl'>Đóng</button></div>", document.getElementById("tt"));
+        "<button type='button' class='ttdn" + (p && dn[i] ? " on" : "") + "' data-i='" + i + "' aria-label='Đã học tiết " + (i + 1) + "'>" + ico(p && dn[i] ? "ringon" : "ringoff") + "<small>" + (p && dn[i] ? "Xong" : "Chưa") + "</small></button></div>"; }).join("") +
+      "</div><div class='acts'><button class='btn g ic' id='ttedit' type='button'>" + ico("pencil") + "<span>Đổi lịch</span></button><button class='btn g' id='cl'>Đóng</button></div>", document.getElementById("tt"));
     document.querySelectorAll(".ttdn").forEach(function (b) { b.onclick = function () { if (!p) return; var d = done(), i = +b.dataset.i; d[i] = d[i] ? 0 : 1; setDone(d); if (d[i]) toast("Giỏi quá, xong tiết " + (i + 1) + "! ✅"); paint(); today(); }; });
     var ed = document.getElementById("ttedit"); if (ed) ed.onclick = edit;
   }
@@ -33,7 +34,7 @@
     var h = "<div class='ttg'><i></i>" + DAYN.map(function (d, i) { return "<b" + (i === td ? " class='on'" : "") + ">" + d + "</b>"; }).join("");
     for (var r = 0; r < 3; r++) { h += "<b>" + (r + 1) + "</b>"; for (var c = 0; c < 5; c++) h += "<button type='button' class='ttc' data-c='" + c + "' data-r='" + r + "'></button>"; }
     var pick = "<div class='ttpick'><p class='ttwho'></p><div class='ttsubs'>" + SUBJ.map(function (s, k) { return "<button type='button' class='tts s" + k + "' data-k='" + k + "' style='--c1:" + COL[k][0] + ";--c2:" + COL[k][1] + "'>" + ic(k, "tic big") + "<span>" + s[2] + "</span></button>"; }).join("") + "</div></div>";
-    showCard("<h2>✏️ Đổi thời khoá biểu</h2><span class='chip'>① Chạm ô muốn đổi · ② Chọn môn</span>" + h + "</div>" + pick + "<div class='acts'><button class='btn g' id='ttreset' type='button'>↺ Mặc định</button><button class='btn' id='ttok' type='button'>✔ Xong</button></div>", document.getElementById("tt"));
+    showCard("<h2>" + ico("pencil") + " Đổi thời khoá biểu</h2><span class='chip'>① Chạm ô muốn đổi · ② Chọn môn</span>" + h + "</div>" + pick + "<div class='acts'><button class='btn g ic' id='ttreset' type='button'>" + ico("reset") + "<span>Mặc định</span></button><button class='btn ic' id='ttok' type='button'>" + ico("check") + "<span>Xong</span></button></div>", document.getElementById("tt"));
     var cells = Array.prototype.slice.call(document.querySelectorAll(".ttc")), subs = Array.prototype.slice.call(document.querySelectorAll(".tts")), who = document.querySelector(".ttwho");
     function sync(pop) {
       cells.forEach(function (b) { var c = +b.dataset.c, r = +b.dataset.r, k = P[c][r], on = c === sel.c && r === sel.r; b.className = "ttc s" + k + (on ? " sel" : "") + (on && pop ? " pop" : ""); b.innerHTML = ic(k); b.setAttribute("aria-label", DAYN[c] + " tiết " + (r + 1) + ": " + SUBJ[k][2]); });

@@ -9,7 +9,7 @@
   function render() {
     var P = HouseTT.plan(), n = P.list.filter(function (x) { return x.done; }).length, nx = null; P.list.forEach(function (x) { if (!nx && !x.done) nx = x; });
     var say = P.weekend ? "Cuối tuần rồi! Em học tự do hoặc chơi thật vui nhé 🎈" : nx ? nx.mascot + " rủ em: học <b>" + nx.name + "</b> trước nhé!" : "Giỏi quá! Hôm nay em học xong cả 3 tiết rồi 🎉";
-    var h = "<div class='hd-card hd-learn'><div class='hd-h'><h3>🗓️ Hôm nay học gì?</h3><button type='button' class='hd-edit' id='hdEdit'>✏️ Đổi lịch</button></div><p class='hd-say'>" + say + "</p><div class='hd-tiles'>" +
+    var h = "<div class='hd-card hd-learn'><div class='hd-h'><h3>🗓️ Hôm nay học gì?</h3><button type='button' class='hd-edit' id='hdEdit'>" + (window.HouseIcons ? HouseIcons.pencil : "") + "<span>Đổi lịch</span></button></div><p class='hd-say'>" + say + "</p><div class='hd-tiles'>" +
       P.list.map(function (x) { return "<a class='hd-t" + (x.done ? " ok" : "") + "' href='" + x.href + "' style='--c1:" + x.c1 + ";--c2:" + x.c2 + "'>" + x.icon + "<small>Tiết " + (x.i + 1) + "</small><b>" + x.name + "</b><em>" + (x.done ? "✓ Xong" : "Học ▶") + "</em></a>"; }).join("") +
       "</div>" + (P.weekend ? "" : "<div class='hd-bar' aria-label='Đã học " + n + " trên 3 tiết'><i style='width:" + Math.round(n / 3 * 100) + "%'></i><span>" + n + "/3 tiết</span></div>") + "</div>" +
       "<div class='hd-card hd-play'><div class='hd-h'><h3>🎮 Chơi trong nhà</h3></div><div class='hd-grid'>" +
