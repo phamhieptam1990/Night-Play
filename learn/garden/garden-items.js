@@ -58,7 +58,7 @@
     if (!CI) return;
     Object.keys(NEWTREE).forEach(function (id) {
       if (CI[id]) return; var n = NEWTREE[id];
-      CI[id] = { vi: n.vi, subj: n.subj, sk: n.sk, g: n.g, skill: n.skill, ic: n.ic, per: [4, 5, 6, 8, 10], learn: ["Bài học " + n.subj + " lớp " + n.g, "Luyện tập và kiểm tra chủ đề", "Câu hỏi nhanh mỗi ngày"], care: CARE, tip: "Học đều, " + n.vi.toLowerCase() + " sai quả.", cat: "lau", need: (CATS && CATS.lau && CATS.lau.need) || 12, img: false };
+      CI[id] = { vi: n.vi, subj: n.subj, sk: n.sk, g: n.g, skill: n.skill, ic: n.ic, per: [4, 5, 6, 8, 10], learn: ["Bài học " + n.subj + " lớp " + n.g, "Luyện tập và kiểm tra chủ đề", "Câu hỏi nhanh mỗi ngày"], care: CARE, tip: "Học đều, " + n.vi.toLowerCase() + " sai quả.", cat: "lau", need: (CATS && CATS.lau && CATS.lau.need) || 12, img: true };
       if (IDS && IDS.indexOf(id) < 0) IDS.push(id);
     });
     Object.keys(NEWCROP).forEach(function (id) {

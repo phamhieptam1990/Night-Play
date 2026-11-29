@@ -68,4 +68,5 @@ Quy tắc: học xong 1 bài (l>0) hoặc qua kiểm tra (b>=3) của chủ đ�
 - [x] 4 cây ăn trái mới (ổi lớp 2, nhãn lớp 3, hồng lớp 4, khế lớp 5; gen-scene-props.js) + mận/bưởi/vải/đào trồng được (tab Lâu năm), tổng 12 loài
 - [x] Vật nuôi ĐI DẠO ban ngày quanh chỗ của mình, quay mặt theo hướng đi, nhún khi bước; ban đêm vào chuồng (garden-wander.js)
 - [x] check-garden.js cập nhật (bộ khởi đầu, cây trồng mới): ✓ Vườn đạt 276 kiểm tra
-- [ ] Chưa: ảnh linh vật/biểu tượng riêng cho 8 loài cây ăn trái mới trong thẻ trồng (đang dùng emoji)
+- [x] Biểu tượng quả riêng cho 8 loài cây ăn trái mới trong thẻ trồng (produce_<id>.svg, gen-grade-items-art.js)
+- [ ] Chưa: linh vật nói chuyện riêng cho 8 loài cây ăn trái mới (cây trồng cũ có)

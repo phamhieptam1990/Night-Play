@@ -1,6 +1,6 @@
 /* Sinh tranh SVG VẬT PHẨM THEO LỚP cho Vườn Học Vui (gói A, docs/LEARN-GARDEN-LAYOUTS-PLAN.md "Vật phẩm KHÁC NHAU theo từng lớp"):
    - 8 cây trồng mới (cải xanh, dưa leo, bí đỏ, khoai tây, cải bắp, hành tím, lúa nước, đậu): crop_<id>.svg (CHÍN) + crop_<id>_s0..s3.svg + produce_<id>.svg
-   - 1 cây lâu năm mới (bụi hoa) tree/tree_bush.svg
+   - 1 cây lâu năm mới (bụi hoa) tree/tree_bush.svg · 8 quả cây ăn trái (mận, ổi, nhãn, bưởi, hồng, vải, đào, khế) produce_<id>.svg
    - 8 vật nuôi mới (ngỗng, dê, ngựa, hươu + mèo, cún, trâu, lạc đà không bướu) animal_<id>.svg
    - 10 đồ trang trí (chim én, hoa đào, dù hè, ếch, bù nhìn, lá rơi, người tuyết, đèn lồng, đài thiên văn, đom đóm) deco_<id>.svg
    Chạy: node scripts/learn/gen-grade-items-art.js   (không sửa tay tệp sinh ra trong shared/art/garden/).
@@ -98,6 +98,29 @@ for (const [id, C] of Object.entries(CROPS)) {
     fl.map(([x, y, r], i) => `<g class="npa npa-twinkle ${i % 3 ? "d2" : ""}" style="animation-duration:5s">${flower(x, y, r, i % 2 ? "#FF9DBB" : "#FFC2D6", "#D95E88")}</g>`).join("");
   put("tree/tree_bush.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -180 200 205" width="200" height="205" role="img" aria-label="Bụi hoa" data-style="pop"><title>Bụi hoa</title><style>${STYLE}</style><defs>${grad("g1", "#7BE08F", "#3DAE5E")}${grad("g2", "#8EE89E", "#44B766")}</defs>${body}</svg>\n`);
 }
+
+/* ---------- 8 QUẢ CÂY ĂN TRÁI (biểu tượng trong thẻ trồng cây lâu năm): produce_<id>.svg 256x256, đáy ở y ~ 244 ---------- */
+const TREEFRUIT = {
+  plum: { vi: "Mận", a: "#B58AF0", b: "#6A3FB8", s: "#4A2A8A", shape: "round" }, guava: { vi: "Ổi", a: "#D2EE7A", b: "#7DA82A", s: "#587D1A", shape: "pear" },
+  longan: { vi: "Nhãn", a: "#E8C888", b: "#A8742E", s: "#7A5220", shape: "round", pair: 1 }, pomelo: { vi: "Bưởi", a: "#DDF08A", b: "#8FB02E", s: "#62801A", shape: "big" },
+  persimmon: { vi: "Hồng", a: "#FFA24A", b: "#E3600E", s: "#A8430A", shape: "flat" }, litchi: { vi: "Vải", a: "#FF8A92", b: "#D12E45", s: "#9A1A2E", shape: "spiky" },
+  peach: { vi: "Đào", a: "#FFC0CC", b: "#F2708A", s: "#B8405A", shape: "peach" }, starfruit: { vi: "Khế", a: "#FFF08A", b: "#F2C21E", s: "#B8920E", shape: "star" }
+};
+const fruitBody = (K) => {
+  const L = `<path d="M128 64C146 50 168 52 176 66C158 76 140 74 128 64Z" fill="${LEAF.l2}" stroke="${LEAF.l3}" stroke-width="4" stroke-linejoin="round"/><path d="M128 66V84" stroke="${LEAF.l3}" stroke-width="6" stroke-linecap="round"/>`;
+  const fg = `fill="url(#fg)" stroke="${K.s}" stroke-width="5" stroke-linejoin="round"`;
+  let body;
+  if (K.shape === "pear") body = `<path d="M128 80C148 80 156 100 160 116C182 130 190 156 182 184C172 218 84 218 74 184C66 156 74 130 96 116C100 100 108 80 128 80Z" ${fg}/>`;
+  else if (K.shape === "big") body = `<ellipse cx="128" cy="150" rx="68" ry="64" ${fg}/><path d="M80 120C100 108 128 104 156 112" stroke="${K.s}" stroke-width="3" stroke-linecap="round" opacity=".35" fill="none"/>`;
+  else if (K.shape === "flat") body = `<path d="M62 150C62 106 96 92 128 92C160 92 194 106 194 150C194 196 160 214 128 214C96 214 62 196 62 150Z" ${fg}/><path d="M104 96L128 108L152 96L146 112L128 118L110 112Z" fill="${LEAF.l2}" stroke="${LEAF.l3}" stroke-width="4" stroke-linejoin="round"/>`;
+  else if (K.shape === "peach") body = `<path d="M128 84C170 80 198 112 192 156C186 196 154 220 128 220C102 220 70 196 64 156C58 112 86 80 128 84Z" ${fg}/><path d="M128 90C120 130 124 180 140 216" stroke="${K.s}" stroke-width="4" stroke-linecap="round" fill="none" opacity=".4"/>`;
+  else if (K.shape === "spiky") { let sp = ""; for (let k = 0; k < 28; k++) { const a = k / 28 * Math.PI * 2, x = 128 + Math.cos(a) * 66, y = 152 + Math.sin(a) * 62; sp += `<circle cx="${f(x)}" cy="${f(y)}" r="7" fill="${K.b}" stroke="${K.s}" stroke-width="2"/>`; } body = `<circle cx="128" cy="152" r="64" ${fg}/>${sp}`; }
+  else if (K.shape === "star") { const pts = []; for (let k = 0; k < 10; k++) { const r = k % 2 ? 40 : 82, a = -Math.PI / 2 + k * Math.PI / 5; pts.push(f(128 + Math.cos(a) * r) + "," + f(150 + Math.sin(a) * r)); } body = `<polygon points="${pts.join(" ")}" ${fg}/><circle cx="128" cy="150" r="14" fill="#fff" opacity=".35"/>`; }
+  else if (K.pair) body = `<circle cx="100" cy="162" r="44" ${fg}/><circle cx="162" cy="156" r="44" ${fg}/>`;
+  else body = `<circle cx="128" cy="152" r="66" ${fg}/>`;
+  return body + hl(102, 136, 12, 24, 20) + (K.shape === "star" ? "" : L);
+};
+for (const [id, K] of Object.entries(TREEFRUIT)) put(`produce_${id}.svg`, doc("0 0 256 256", K.vi + " thu hoạch", `Quả ${K.vi}.`, grad("fg", K.a, K.b), shadow(128, 244, 62) + fruitBody(K), "np-produce"));
 
 /* ---------- VẬT NUÔI (nhìn ngang, quay phải; chân chạm y = 0; khung số nguyên như các animal_*.svg cũ) ---------- */
 const AN = {};
