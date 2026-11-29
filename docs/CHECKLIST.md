@@ -54,3 +54,4 @@ Quy tắc: học xong 1 bài (l>0) hoặc qua kiểm tra (b>=3) của chủ đ�
 - [x] Hộp quà ghi "Quà từ bài «tên chủ đề»" / "Quà từ bài kiểm tra «…»"
 - [x] Bé đã chơi giữ nguyên những gì đã có (không mất, không tặng lại)
 - [x] Kiểm Chrome: lớp 2, 3, vườn mới và vườn cũ (chưa thử lớp 1, 4, 5 và máy thật)
+- [x] Ao cá hiện từ bước xây 4, Kho từ bước 5 (không chờ bước cuối): sinh lại ảnh cảnh xay-4/5/6 bằng scripts/learn/gen-scene-art.js (AO_AT=4, KHO_AT=5); khoá công trình theo OPEN_AT trong garden-unlock.js

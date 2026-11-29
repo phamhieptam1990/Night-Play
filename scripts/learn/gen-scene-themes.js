@@ -39,7 +39,7 @@ module.exports = function (X) {
     for (const [pre, t, full] of [["01", "day", "01-toan-canh"], ["05", "dusk", "05-hoang-hon"], ["06", "night", "06-ban-dem"]]) {
       put(`scene-${full}-na.svg`, scene({ label: BASE[k].name + " (" + t + ")", time: t, noAnimals: true, world: true, levels: lvB, overlay: ovFor(k) }));
       for (let q = 0; q <= 6; q++) {
-        const lv = { deco: 0, house: q >= 2 ? Math.min(q - 1, 4) : 0, fence: 0, well: 0, barn: 0, windmill: 0, path: 0, apple: 0, flowers: 0, pond: 0,
+        const lv = { deco: 0, house: q >= 2 ? Math.min(q - 1, 4) : 0, fence: 0, well: 0, barn: q >= 5 ? 3 : 0, windmill: 0, path: 0, apple: 0, flowers: 0, pond: q >= 4 ? 1 : 0,   /* Ao từ bước 4, Kho từ bước 5 (khớp gen-scene-art.js AO_AT/KHO_AT) */
             hay: 0, animals: 0, plots: q >= 6 ?
             400 : 0, planted: q >= 6 ? 300 : 0, noOrchard: 1 };
         put(`scene-${pre}-xay-${q}-na.svg`, scene({ label: BASE[k].name + ": đang xây " + q + " (" + t + ")", time: t, noAnimals: true, world: true,

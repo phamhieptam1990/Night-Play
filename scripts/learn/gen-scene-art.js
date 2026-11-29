@@ -235,7 +235,7 @@ for (const [id, t] of [["01-toan-canh-na", "day"], ["05-hoang-hon-na", "dusk"], 
 /* LOẠI vật nuôi đứng sai chỗ: trên nhà / kho / ao / thân chuồng thú (hộp bấm BLD ở learn/garden/garden-places.js là vùng hình ảnh của công trình) và đè lên ô trồng, gốc cây.
    Vật nuôi TRONG chuồng rào (gà vịt, heo cừu, bò) không bị loại. */
 {
-  const PL = (() => { const vm = require("vm"), sb = { GardenLayout: { ART: "" } }; vm.createContext(sb); vm.runInContext(fs.readFileSync(path.join(
+  const PL = (() => { const vm = require("vm"), sb = { GardenLayout: { ART: "" }, window: {} }; vm.createContext(sb);   /* window: garden-places.js đọc window.LearnSlot (không có khi chạy bộ sinh) */ vm.runInContext(fs.readFileSync(path.join(
       __dirname, "..", "..", "learn", "garden",
       "garden-places.js"), "utf8"), sb); return sb; })();
   const boxes = PL.BLD.map(b => [b.x - b.w / 2, b.y - b.h / 2, b.x + b.w / 2, b.y + b.h / 2]); boxes.push([STABLE[0] - 60, STABLE[1] - 95, STABLE[0] +
@@ -327,9 +327,11 @@ function strip(label, makers, w, h, bg) {
 /* CÁC BƯỚC XÂY KHU VƯỜN (bé xong nhiệm vụ nào thì mở thêm một phần đất; learn/garden/garden-unlock.js chọn cảnh theo số nhiệm vụ đã xong):
    xay-0 = bãi cỏ xanh TRỐNG hoàn toàn · xay-1 = ĐẤT NỀN cất nhà (bé vừa "mua" được đất) · xay-2..5 = cất nhà qua 4 cấp (lều lá → nhà tranh → nhà tường → nhà cấp 4 hoàn thiện)
    xay-6 = nhà xong + ruộng 12 ô đất trống. Cùng toạ độ với cảnh đầy đủ (ô trồng, vùng bấm khớp); cảnh đầy đủ (toan-canh-na) dùng sau bước 6. Ba buổi: 01 sáng · 05 chiều · 06 tối. */
+/* Ao cá hiện từ bước xây AO_AT, Kho từ bước KHO_AT (bé thấy sớm, không phải chờ bước cuối); khớp EARLY trong learn/garden/garden-unlock.js */
+const AO_AT = 4, KHO_AT = 5;
 const XAY_NAMES = ["Bãi cỏ xanh trống", "Đất nền cất nhà", "Dựng lều lá", "Nhà tranh", "Nhà tường", "Nhà cấp 4 hoàn thiện", "Nhà cấp 4 và ruộng 12 ô"];
 for (const [pre, t] of [["01", "day"], ["05", "dusk"], ["06", "night"]]) for (let k = 0; k <= 6; k++) {
-  const lv = { deco: 0, house: k >= 2 ? Math.min(k - 1, 4) : 0, fence: 0, well: 0, barn: 0, windmill: 0, path: 0, apple: 0, flowers: 0, pond: 0, hay:
+  const lv = { deco: 0, house: k >= 2 ? Math.min(k - 1, 4) : 0, fence: 0, well: 0, barn: k >= KHO_AT ? 3 : 0, windmill: 0, path: 0, apple: 0, flowers: 0, pond: k >= AO_AT ? 1 : 0, hay:
       0, animals: 0, plots: k >= 6 ? 400 : 0,
       planted: k >= 6 ? 300 : 0, noOrchard: 1 };
   files[`scene-${pre}-xay-${k}-na.svg`] = scene({ label: "Khu vườn đang xây: " + XAY_NAMES[k] + " (" + t + ")", time: t, noAnimals: true, world: true,

@@ -44,8 +44,8 @@ function applyUnlock(stage, stars, aCap, tCap){
   });
   o.animals.forEach(function(s, i){ s.locked = i >= na; if(s.el) s.el.classList.toggle("lk", s.locked); });
   /* nhà bấm được khi xong nhà (bước 5); kho, ao khi mở toàn cảnh. Khoá theo TÊN công trình, không theo thứ tự trong danh sách (Chuồng thú được thêm trước nên từng làm Trong nhà bị ẩn tới bước 7). */
-  var EARLY = { "Trong nhà": 1, "Chuồng thú": 1, "Nhà của Bi": 1, "Quán kem": 1 };
-  document.querySelectorAll(".bld").forEach(function(a){ a.classList.toggle("lk", stage < (EARLY[a.dataset.n] ? 5 : UNL.full)); });
+  var OPEN_AT = { "Trong nhà": 5, "Chuồng thú": 5, "Nhà của Bi": 5, "Quán kem": 5, "Ao cá": 4, "Kho nông sản": 5 };   /* bước xây mở từng công trình: Ao cá từ bước 4, Kho từ bước 5 (ảnh cảnh xay-4/xay-5 đã có ao/kho: gen-scene-art.js AO_AT/KHO_AT) */
+  document.querySelectorAll(".bld").forEach(function(a){ a.classList.toggle("lk", stage < (OPEN_AT[a.dataset.n] != null ? OPEN_AT[a.dataset.n] : UNL.full)); });
   return { trees: nt, animals: na, earnedA: earnedA, earnedT: earnedT, stage: stage };
 }
 /* BẢNG "CHĂM VƯỜN HÔM NAY" cho bé (nút ☰ và 📅 cùng mở): một màn duy nhất, ngắn gọn.
