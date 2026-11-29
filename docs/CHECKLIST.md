@@ -70,3 +70,4 @@ Quy tắc: học xong 1 bài (l>0) hoặc qua kiểm tra (b>=3) của chủ đ�
 - [x] check-garden.js cập nhật (bộ khởi đầu, cây trồng mới): ✓ Vườn đạt 276 kiểm tra
 - [x] Biểu tượng quả riêng cho 8 loài cây ăn trái mới trong thẻ trồng (produce_<id>.svg, gen-grade-items-art.js)
 - [ ] Chưa: linh vật nói chuyện riêng cho 8 loài cây ăn trái mới (cây trồng cũ có)
+- [x] Vật nuôi đi dạo NÉ NHAU (giữ khoảng cách với vị trí/điểm đến của bạn khác) và NÉ nhà, kho, ao, chuồng, ô đất, cây (kiểm cả quãng đường): thử 928 bước, 0 vi phạm; 33/40 bạn có chỗ đi (7 bạn đứng chật hoặc sát vật cản nên đứng yên)
