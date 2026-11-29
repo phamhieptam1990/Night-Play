@@ -171,7 +171,7 @@ const PENS = [
 const STABLE = [1040, 800];   /* chỗ chuồng thú / cửa chuồng (vật nuôi đi về đây buổi tối): khu chăn nuôi, gần kho */
 /* Cây trong khu vườn cây: MỌI giống đều là ảnh rời (lớp "sprites" của trang vườn, xếp theo độ sâu y) để cây ở hàng gần người nhìn luôn đè lên cây hàng sau.
    Có PNG vẽ tay (shared/art/garden/tree/tree_<giống>.png) thì dùng PNG; chưa có thì bộ sinh tự xuất tree_<giống>.svg từ bigTree (không bóng: bóng do trang vẽ). */
-const SPRITE_KINDS = new Set(["mango", "orange", "apple", "pear", "peach", "pomelo", "litchi", "plum"]), TREE_PNG = new Set(["mango"]);
+const SPRITE_KINDS = new Set(["mango", "orange", "apple", "pear", "peach", "pomelo", "litchi", "plum", "guava", "longan", "persimmon", "starfruit"]), TREE_PNG = new Set(["mango"]);
 const TREEPOS = [];
 const ANIM = [];
 const HOT = [];   /* vị trí các ô trồng của cảnh vừa sinh (để trang tương tác đặt vùng rê/bấm) */

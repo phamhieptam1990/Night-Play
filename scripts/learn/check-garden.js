@@ -67,8 +67,8 @@ console.log("7) vật phẩm theo lớp, bộ sưu tập, quầy đổi hạt, v
   const ids = GI.ITEMS.map(i => i.id); ok(new Set(ids).size === ids.length && ids.length >= 40, "bảng vật phẩm: id không trùng, đủ 40+ món (" + ids.length + ")");
   for (let g = 1; g <= 5; g++) { const it = GI.byGrade(g), kinds = new Set(it.map(i => i.kind)); ok(["crop", "tree", "animal", "deco"].every(k => kinds.has(k)), "lớp " + g + " có đủ cây trồng, cây lâu năm, vật nuôi, đồ trang trí"); ok(it.some(i => i.f === 0 && !i.base) || it.some(i => i.f === 0), "lớp " + g + " có đồ khởi đầu"); ok(it.some(i => i.kind === "deco" && i.f >= .5), "lớp " + g + " có đồ hiếm"); }
   const miss = GI.ITEMS.filter(i => !fs.existsSync(path.join(ART, i.img))); ok(!miss.length, "mọi tranh vật phẩm có thật: " + miss.map(i => i.img).join(","));
-  const CI = {}, IDS = []; GI.extendCI(CI, IDS, { ngan: { need: 5 }, hoamau: { need: 8 } }); ok(Object.keys(CI).length === 8 && IDS.length === 8, "thêm 8 cây trồng mới vào CI/IDS");
-  for (const id of IDS) { for (const f of ["crop_" + id + ".svg", "crop_" + id + "_s0.svg", "crop_" + id + "_s1.svg", "crop_" + id + "_s2.svg", "crop_" + id + "_s3.svg", "produce_" + id + ".svg"]) ok(fs.existsSync(path.join(ART, f)), "có tranh " + f); ok(CI[id].per.length === 5 && CI[id].need > 0 && CI[id].sk && CI[id].g >= 1, id + ": dữ liệu cây đủ"); }
+  const CI = {}, IDS = []; GI.extendCI(CI, IDS, { ngan: { need: 5 }, hoamau: { need: 8 } }); ok(Object.keys(CI).filter(k => CI[k].cat !== "lau").length === 8 && IDS.filter(k => CI[k].cat !== "lau").length === 8, "thêm 8 cây trồng mới vào CI/IDS"); ok(Object.keys(CI).filter(k => CI[k].cat === "lau").length === 8, "thêm 8 loài cây ăn trái để bé trồng (tab Lâu năm)"); for (const id of Object.keys(CI).filter(k => CI[k].cat === "lau")) ok(fs.existsSync(path.join(ART, "tree", "tree_" + id + ".svg")), "có tranh cây tree_" + id + ".svg");
+  for (const id of IDS.filter(k => CI[k].cat !== "lau")) { for (const f of ["crop_" + id + ".svg", "crop_" + id + "_s0.svg", "crop_" + id + "_s1.svg", "crop_" + id + "_s2.svg", "crop_" + id + "_s3.svg", "produce_" + id + ".svg"]) ok(fs.existsSync(path.join(ART, f)), "có tranh " + f); ok(CI[id].per.length === 5 && CI[id].need > 0 && CI[id].sk && CI[id].g >= 1, id + ": dữ liệu cây đủ"); }
   for (const a of ["goose", "goat", "horse", "deer"]) ok(fs.existsSync(path.join(ART, "animal_" + a + ".svg")), "có tranh vật nuôi " + a);
   /* mở theo chủ đề của đúng lớp */
   reset(); cg = 3; ok(GI.isOpen("corn") && GI.isOpen("orange") && GI.isOpen("sheep"), "vào lớp 3: đồ khởi đầu lớp 3 mở ngay");
@@ -94,8 +94,8 @@ console.log("7) vật phẩm theo lớp, bộ sưu tập, quầy đổi hạt, v
   ok(GI.swap("corn", kho).why === "grade", "không đổi nông sản của chính lớp đang học"); ok(GI.swap("wheat", kho).why === "have", "thiếu nông sản thì không đổi");
   const r1 = GI.swap("carrot", kho); ok(r1.ok && r1.seeds === 1 && kho.carrot === 3, "đổi 2 nông sản lớp cũ lấy 1 hạt"); GI.swap("carrot", kho); GI.swap("carrot", { carrot: 9 }); ok(GI.swapLeft() === 0 && GI.swap("carrot", { carrot: 9 }).why === "limit", "giới hạn " + GI.SWAP_PER_DAY + " lần mỗi ngày"); day = "2026-11-25"; ok(GI.swapLeft() === GI.SWAP_PER_DAY, "sang ngày mới đổi lại được");
   /* vườn khởi đầu (farm.js) */
-  const pass = {}; globalThis.LearnSlot = { SUBJ: ["toan", "tviet", "tanh"], parts: () => ({ grade: cg, subj: "toan" }), passed: (g, s) => pass[g + ":" + s] || 0, id: "3:toan" };
-  cg = 3; ok(JSON.stringify(Farm.starter()) === JSON.stringify({ n: 6, trees: 3, animals: 4, grade: 3 }), "vào thẳng lớp 3: bộ khởi đầu (nhà cấp 4 + ruộng, 3 cây, 4 vật nuôi)"); cg = 2; ok(Farm.starter().n === 3, "vào thẳng lớp 2: nhà tranh");
+  const pass = {}; const had = {}; globalThis.LearnSlot = { SUBJ: ["toan", "tviet", "tanh"], parts: () => ({ grade: cg, subj: "toan" }), passed: (g, s) => pass[g + ":" + s] || 0, id: "3:toan", raw: { get: k => had[k] || null } };
+  cg = 3; ok(Farm.starter() === null, "vào thẳng lớp 3 chưa học lớp trước: vườn bắt đầu từ 0 (không còn tặng bộ khởi đầu)"); had["gardenStart@3:toan"] = "1"; ok(JSON.stringify(Farm.starter()) === JSON.stringify({ n: 6, trees: 3, animals: 4, grade: 3 }), "vườn đã nhận bộ khởi đầu từ trước thì giữ nguyên (nhà cấp 4 + ruộng, 3 cây, 4 vật nuôi)"); cg = 2; had["gardenStart@3:toan"] = "1"; ok(Farm.starter().n === 6, "vườn lớp 2 đã nhận bộ khởi đầu: giữ nguyên"); delete had["gardenStart@3:toan"];
   cg = 1; ok(Farm.starter() === null, "lớp 1: không có bộ khởi đầu (bắt đầu từ bãi cỏ)"); cg = 3; pass["1:toan"] = 1; ok(Farm.starter() === null, "đã học lớp thấp thì không phải vào thẳng: không tặng bộ khởi đầu");
   delete globalThis.LearnSlot; }
 
@@ -109,7 +109,7 @@ console.log("8) nút ← của vườn mang đúng lớp + môn (garden-nav.js, 
 console.log("9) linh vật + lời thoại của 8 cây mới (garden-crop-say.js, gen-crop-mascots-g.js)");
 { const fs = require("fs"), GI = require(path.join(root, "learn/garden/garden-items.js")), ART = path.join(root, "shared/art/garden");
   globalThis.GardenCropSay = require(path.join(root, "learn/garden/garden-crop-say.js")); const CI = {}, IDS = []; GI.extendCI(CI, IDS, { ngan: { need: 5 }, hoamau: { need: 8 } });
-  for (const id of IDS) { const c = CI[id]; ok(c.mas === true && c.mn && Array.isArray(c.say) && c.say.length === 2, id + ": có linh vật, tên và 2 lời thoại");
+  for (const id of IDS.filter(k => CI[k].cat !== "lau")) { const c = CI[id]; ok(c.mas === true && c.mn && Array.isArray(c.say) && c.say.length === 2, id + ": có linh vật, tên và 2 lời thoại");
     for (const t of c.say || []) ok(t.length > 0 && t.length <= 60 && /[.!?]$/.test(t) && !/\s{2}/.test(t), id + ": lời thoại <= 60 ký tự, có dấu kết câu (" + t.length + "): " + t);
     for (let l = 1; l <= 4; l++) for (const ch of ["", "_cheer"]) { const f = path.join(ART, "mascot_" + id + "_l" + l + ch + ".svg"), t = fs.existsSync(f) ? fs.readFileSync(f, "utf8") : "";
       ok(t && /id="face"/.test(t) && !/<(filter|mask|image|text)\b/.test(t) && t.length < 12000, id + " cấp " + l + ch + ": có tranh, có khuôn mặt, nhẹ, không filter/mask/image"); }

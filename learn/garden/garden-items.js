@@ -16,20 +16,20 @@
     ["chicken", "animal", 1, 0, "Gà con", "🐥", "animal_chicken.svg"], ["rabbit", "animal", 1, 0, "Thỏ", "🐰", "animal_rabbit.svg"],
     ["swallow", "deco", 1, .5, "Chim én", "🐦", "deco_en.svg"], ["peach_blossom", "deco", 1, 1, "Hoa đào", "🌸", "deco_dao.svg"],
     ["wheat", "crop", 2, 0, "Lúa mì", "🌾", "produce_wheat.svg", 1], ["tomato", "crop", 2, .3, "Cà chua", "🍅", "produce_tomato.svg"], ["cucumber", "crop", 2, .6, "Dưa leo", "🥒", "produce_cucumber.svg"],
-    ["mango", "tree", 2, 0, "Cây xoài", "🥭", "produce_mango.svg"],
-    ["duck", "animal", 2, 0, "Vịt", "🦆", "animal_duck.svg"], ["pig", "animal", 2, .5, "Heo", "🐷", "animal_pig.svg"],
+    ["mango", "tree", 2, 0, "Cây xoài", "🥭", "produce_mango.svg"], ["guava", "tree", 2, .5, "Cây ổi", "🍐", "tree/tree_guava.svg"],
+    ["duck", "animal", 2, 0, "Vịt", "🦆", "animal_duck.svg"], ["pig", "animal", 2, .5, "Heo", "🐷", "animal_pig.svg"], ["cat", "animal", 2, .8, "Mèo", "🐱", "animal_cat.svg"],
     ["umbrella", "deco", 2, .7, "Dù hè", "⛱️", "deco_du.svg"], ["frog", "deco", 2, 1, "Ếch", "🐸", "deco_ech.svg"],
     ["corn", "crop", 3, 0, "Bắp", "🌽", "produce_corn.svg"], ["sunflower", "crop", 3, .4, "Hướng dương", "🌻", "produce_sunflower.svg"], ["pumpkin", "crop", 3, .7, "Bí đỏ", "🎃", "produce_pumpkin.svg"],
-    ["orange", "tree", 3, 0, "Cây cam", "🍊", "produce_orange.svg"], ["apple", "tree", 3, .6, "Cây táo", "🍎", "produce_apple.svg"],
-    ["sheep", "animal", 3, 0, "Cừu", "🐑", "animal_sheep.svg"], ["goose", "animal", 3, .5, "Ngỗng", "🦢", "animal_goose.svg"],
+    ["orange", "tree", 3, 0, "Cây cam", "🍊", "produce_orange.svg"], ["apple", "tree", 3, .6, "Cây táo", "🍎", "produce_apple.svg"], ["longan", "tree", 3, .8, "Cây nhãn", "🌰", "tree/tree_longan.svg"],
+    ["sheep", "animal", 3, 0, "Cừu", "🐑", "animal_sheep.svg"], ["goose", "animal", 3, .5, "Ngỗng", "🦢", "animal_goose.svg"], ["buffalo", "animal", 3, .8, "Trâu", "🐃", "animal_buffalo.svg"],
     ["scarecrow", "deco", 3, .8, "Bù nhìn", "🧑‍🌾", "deco_bunhin.svg"], ["leaves", "deco", 3, 1, "Đống lá rơi", "🍂", "deco_laroi.svg"],
     ["potato", "crop", 4, 0, "Khoai tây", "🥔", "produce_potato.svg"], ["cabbage", "crop", 4, .35, "Cải bắp", "🥬", "produce_cabbage.svg"], ["onion", "crop", 4, .7, "Hành tím", "🧅", "produce_onion.svg"],
-    ["pear", "tree", 4, 0, "Cây lê", "🍐", "produce_pear.svg"], ["pomelo", "tree", 4, .6, "Cây bưởi", "🍈", "tree/tree_pomelo.svg"],
-    ["cow", "animal", 4, 0, "Bò", "🐄", "animal_cow.svg"], ["goat", "animal", 4, .5, "Dê", "🐐", "animal_goat.svg"],
+    ["pear", "tree", 4, 0, "Cây lê", "🍐", "produce_pear.svg"], ["pomelo", "tree", 4, .6, "Cây bưởi", "🍈", "tree/tree_pomelo.svg"], ["persimmon", "tree", 4, .8, "Cây hồng", "🍊", "tree/tree_persimmon.svg"],
+    ["cow", "animal", 4, 0, "Bò", "🐄", "animal_cow.svg"], ["goat", "animal", 4, .5, "Dê", "🐐", "animal_goat.svg"], ["dog", "animal", 4, .8, "Cún", "🐶", "animal_dog.svg"],
     ["snowman", "deco", 4, .8, "Người tuyết", "⛄", "deco_tuyet.svg"], ["lantern", "deco", 4, 1, "Đèn lồng", "🏮", "deco_denlong.svg"],
     ["rice", "crop", 5, 0, "Lúa nước", "🌾", "produce_rice.svg"], ["bean", "crop", 5, .4, "Đậu", "🌿", "produce_bean.svg"],
-    ["litchi", "tree", 5, 0, "Cây vải", "🍒", "tree/tree_litchi.svg"], ["peach", "tree", 5, .6, "Cây đào", "🍑", "tree/tree_peach.svg"],
-    ["horse", "animal", 5, 0, "Ngựa", "🐴", "animal_horse.svg"], ["deer", "animal", 5, .5, "Hươu", "🦌", "animal_deer.svg"],
+    ["litchi", "tree", 5, 0, "Cây vải", "🍒", "tree/tree_litchi.svg"], ["peach", "tree", 5, .6, "Cây đào", "🍑", "tree/tree_peach.svg"], ["starfruit", "tree", 5, .8, "Cây khế", "⭐", "tree/tree_starfruit.svg"],
+    ["horse", "animal", 5, 0, "Ngựa", "🐴", "animal_horse.svg"], ["deer", "animal", 5, .5, "Hươu", "🦌", "animal_deer.svg"], ["alpaca", "animal", 5, .8, "Lạc đà không bướu", "🦙", "animal_alpaca.svg"],
     ["observatory", "deco", 5, .8, "Đài thiên văn", "🔭", "deco_daithien.svg"], ["firefly", "deco", 5, 1, "Đom đóm", "✨", "deco_domdom.svg"]
   ];
   var ITEMS = L.map(function (a) { return { id: a[0], kind: a[1], g: a[2], f: a[3], n: a[4], e: a[5], img: a[6], base: !!a[7] }; });
@@ -46,9 +46,21 @@
     rice: { vi: "Lúa nước", sk: "tviet", subj: "Tiếng Việt", g: 5, skill: "Tiếng Việt lớp 5", ic: "🌾", cat: "hoamau" },
     bean: { vi: "Đậu", sk: "toan", subj: "Toán", g: 5, skill: "Toán lớp 5", ic: "🌿", cat: "ngan" }
   };
+  /* CÂY ĂN TRÁI ghép thêm để bé TRỒNG được (tab Lâu năm): các loài đã có ảnh tree/tree_<id>.svg nhưng chưa có trong danh sách trồng. Lớp càng cao càng nhiều loài (xem mốc lớp trong bảng L). */
+  var NEWTREE = {
+    plum: { vi: "Mận", sk: "toan", subj: "Toán", g: 1, skill: "Toán lớp 1", ic: "🍑" }, guava: { vi: "Ổi", sk: "tviet", subj: "Tiếng Việt", g: 2, skill: "Tiếng Việt lớp 2", ic: "🍐" },
+    longan: { vi: "Nhãn", sk: "tanh", subj: "Tiếng Anh", g: 3, skill: "Tiếng Anh lớp 3", ic: "🌰" }, pomelo: { vi: "Bưởi", sk: "tviet", subj: "Tiếng Việt", g: 4, skill: "Tiếng Việt lớp 4", ic: "🍈" },
+    persimmon: { vi: "Hồng", sk: "toan", subj: "Toán", g: 4, skill: "Toán lớp 4", ic: "🍊" }, litchi: { vi: "Vải", sk: "tanh", subj: "Tiếng Anh", g: 5, skill: "Tiếng Anh lớp 5", ic: "🍒" },
+    peach: { vi: "Đào", sk: "toan", subj: "Toán", g: 5, skill: "Toán lớp 5", ic: "🍑" }, starfruit: { vi: "Khế", sk: "tviet", subj: "Tiếng Việt", g: 5, skill: "Tiếng Việt lớp 5", ic: "⭐" }
+  };
   var CARE = ["Làm đúng liền nhau để cây lớn nhanh hơn", "Ôn lại câu chưa đúng ở lượt trước", "Học đều mỗi ngày một ít"];
   function extendCI(CI, IDS, CATS) {
     if (!CI) return;
+    Object.keys(NEWTREE).forEach(function (id) {
+      if (CI[id]) return; var n = NEWTREE[id];
+      CI[id] = { vi: n.vi, subj: n.subj, sk: n.sk, g: n.g, skill: n.skill, ic: n.ic, per: [4, 5, 6, 8, 10], learn: ["Bài học " + n.subj + " lớp " + n.g, "Luyện tập và kiểm tra chủ đề", "Câu hỏi nhanh mỗi ngày"], care: CARE, tip: "Học đều, " + n.vi.toLowerCase() + " sai quả.", cat: "lau", need: (CATS && CATS.lau && CATS.lau.need) || 12, img: false };
+      if (IDS && IDS.indexOf(id) < 0) IDS.push(id);
+    });
     Object.keys(NEWCROP).forEach(function (id) {
       if (CI[id]) return; var n = NEWCROP[id], hm = n.cat === "hoamau", sy = (root.GardenCropSay || {})[id];
       CI[id] = { vi: n.vi, subj: n.subj, sk: n.sk, g: n.g, skill: n.skill, ic: n.ic, per: hm ? [3, 4, 5, 6, 7] : [2, 3, 4, 5, 6], learn: ["Bài học " + n.subj + " lớp " + n.g, "Luyện tập và kiểm tra chủ đề", "Câu hỏi nhanh mỗi ngày"], care: CARE, tip: "Làm đúng bài, " + n.vi.toLowerCase() + " chín nhanh hơn.", cat: n.cat, need: (CATS && CATS[n.cat] && CATS[n.cat].need) || (hm ? 8 : 5), img: true };
@@ -111,12 +123,15 @@
     return list.map(function (it) { return it.id; });
   };
   /* loài vật nuôi của một chỗ: giữ loài gốc nếu đã mở, nếu không thì xoay vòng các loài đã mở cùng cỡ (S nhỏ, L lớn) */
-  var CLS = { chicken: "S", rabbit: "S", duck: "S", goose: "S", cow: "L", pig: "L", sheep: "L", goat: "L", horse: "L", deer: "L" };
+  var CLS = { chicken: "S", rabbit: "S", duck: "S", goose: "S", cat: "S", dog: "S", cow: "L", pig: "L", sheep: "L", goat: "L", horse: "L", deer: "L", buffalo: "L", alpaca: "L" };
   G.CLS = CLS;
+  /* Vườn càng lên lớp cao càng NHIỀU LOÀI: các chỗ cùng cỡ chia đều cho mọi loài đã mở (gà/thỏ/vịt/ngỗng/mèo/cún; bò/heo/cừu/dê/ngựa/hươu/trâu/lạc đà), không còn giữ loài gốc của chỗ khi đã mở.
+     Chưa mở loài nào của cỡ đó thì giữ loài gốc. Lớp thấp (ít loài) gần như không đổi. */
   G.animalKind = function (k, i) {
-    if (G.isOpen(k)) return k;
     var cls = CLS[k], ok = G.byKind("animal").filter(function (it) { return CLS[it.id] === cls && G.isOpen(it.id); });
-    return ok.length ? ok[i % ok.length].id : k;
+    if (!ok.length) return k;
+    if (ok.length === 1 || !G.isOpen(k) && ok.length === 0) return ok[0].id;
+    return ok[(i + (cls === "L" ? 1 : 0)) % ok.length].id;
   };
 
   /* ---- đồ trang trí đặt ra vườn: lưu theo vườn ("gardenDeco@<ngăn>"), tối đa DECO_MAX.

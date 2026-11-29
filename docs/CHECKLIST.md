@@ -62,3 +62,10 @@ Quy tắc: học xong 1 bài (l>0) hoặc qua kiểm tra (b>=3) của chủ đ�
 - [x] Chỉ sau khi mua kho mới tặng mảnh đất/cây (từng mảnh); chuồng thú + vật nuôi sau khi đã có >= 3 mảnh đất (RW.animalsAfterPlots)
 - [x] Bé vào thẳng lớp cao mà chưa học lớp trước: vườn bắt đầu từ 0 (bỏ bộ khởi đầu); vườn đã nhận bộ khởi đầu (khoá gardenStart@) và vườn đã có toàn cảnh (kv) giữ nguyên
 - [x] Lớp mới KẾ THỪA vườn lớp thấp gần nhất đã có vườn (kể cả học nhảy lớp: lớp 4 kế thừa từ lớp 2 nếu không có lớp 3); lớp mới tiếp tục tặng thêm từ bài của lớp đó; chưa có vườn lớp thấp nào thì bắt đầu từ 0 (LearnSlot.inherit, Farm.floor, gardenSeen.bt/ba)
+
+## Vườn phong phú theo lớp + vật nuôi đi lại (2026-11-29)
+- [x] 4 vật nuôi mới (mèo lớp 2, trâu lớp 3, cún lớp 4, lạc đà không bướu lớp 5; scripts/learn/gen-grade-items-art.js) + các chỗ cùng cỡ chia đều cho mọi loài đã mở (GardenItems.animalKind)
+- [x] 4 cây ăn trái mới (ổi lớp 2, nhãn lớp 3, hồng lớp 4, khế lớp 5; gen-scene-props.js) + mận/bưởi/vải/đào trồng được (tab Lâu năm), tổng 12 loài
+- [x] Vật nuôi ĐI DẠO ban ngày quanh chỗ của mình, quay mặt theo hướng đi, nhún khi bước; ban đêm vào chuồng (garden-wander.js)
+- [x] check-garden.js cập nhật (bộ khởi đầu, cây trồng mới): ✓ Vườn đạt 276 kiểm tra
+- [ ] Chưa: ảnh linh vật/biểu tượng riêng cho 8 loài cây ăn trái mới trong thẻ trồng (đang dùng emoji)

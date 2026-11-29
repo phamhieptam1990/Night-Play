@@ -33,8 +33,8 @@ function applyUnlock(stage, stars, aCap, tCap){
   var o = unlockOrder(), full = stage >= UNL.full;
   var sm = window.Farm && Farm.starter && Farm.starter();   /* vườn khởi đầu (vào thẳng lớp cao): có sẵn vài cây và vài bạn vật nuôi dù chưa mở cả vườn */
   var rc = typeof rewardCounts === "function" ? rewardCounts() : null, sn0 = rc ? (seenRead() || {}) : null;
-  var nt = rc ? (stage >= RW.minStage && khoOn() ? Math.min(o.plots.length, Math.max(rc.trees + (sm ? sm.trees : 0) + (sn0.bt | 0), sn0.t | 0)) : 0) : (full ? unlockCount(stars, UNL.treeFirst, UNL.treeStep, o.plots.length) : 0);
-  var na = rc ? (stage >= RW.minStage && animalsGate(rc.trees + (sn0.bt | 0)) ? Math.min(o.animals.length, Math.max(rc.animals + (sm ? sm.animals : 0) + (sn0.ba | 0), sn0.a | 0)) : 0) : (full ? unlockCount(stars, UNL.animFirst, UNL.animStep, o.animals.length) : 0);   /* vườn Toán theo lớp: quà từ BÀI HỌC / KIỂM TRA; người chơi cũ giữ phần đã có (max với gardenSeen) */
+  var nt = rc ? Math.min(o.plots.length, Math.max(stage >= RW.minStage && khoOn() ? rc.trees + (sm ? sm.trees : 0) + (sn0.bt | 0) : 0, sn0.t | 0)) : (full ? unlockCount(stars, UNL.treeFirst, UNL.treeStep, o.plots.length) : 0);
+  var na = rc ? Math.min(o.animals.length, Math.max(stage >= RW.minStage && animalsGate(rc.trees + (sn0.bt | 0)) ? rc.animals + (sm ? sm.animals : 0) + (sn0.ba | 0) : 0, sn0.a | 0)) : (full ? unlockCount(stars, UNL.animFirst, UNL.animStep, o.animals.length) : 0);   /* vườn Toán theo lớp: quà từ BÀI HỌC / KIỂM TRA, chỉ mở sau khi mua kho; phần ĐÃ CÓ (gardenSeen) luôn được giữ */
   if(sm){ nt = Math.max(nt, Math.min(sm.trees, o.plots.length)); na = Math.max(na, Math.min(sm.animals, o.animals.length)); }
   var earnedA = na, earnedT = nt; if(aCap != null) na = Math.min(na, aCap); if(tCap != null) nt = Math.min(nt, tCap);   /* mảnh đất cây ăn trái cũng tặng TỪNG MẢNH một */   /* vật nuôi hiện ra TỪNG CON: chỉ hiện đủ số bé đã nhận quà (aCap); phần còn lại chờ được tặng lần lượt */
   PLOTS.forEach(function(p){ if(!p.tree){ var lk = stage < 6; p.locked = lk; if(p.el) p.el.classList.toggle("lk", lk); } });   /* 12 ô ruộng: mở ở bước 6 */

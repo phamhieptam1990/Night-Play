@@ -50,7 +50,7 @@ function bigTree(x, y, s, kind) {
   /* tán dày kiểu vườn cây miền Tây: 3 lớp lá (tối → vừa → sáng), nhiều chùm lá nhỏ, quả to có điểm sáng */
   const LT = { mango: ["#2F7D3A", "#4DA844", "#8ED65A"], apple: ["#3E8F3A", "#5FBA47", "#A2E36B"], orange: ["#2F8A3A", "#4FB040", "#94DB5C"], pear:
       ["#4C9A3A", "#7CC650", "#BEEA7C"], peach:
-      ["#3E9A4A", "#68C45A", "#B0EC8A"], pomelo: ["#4A9A3A", "#78C348", "#BFE878"], litchi: ["#28793A", "#3F9A48", "#7FCF6A"], plum: ["#3A7F4E",
+      ["#3E9A4A", "#68C45A", "#B0EC8A"], pomelo: ["#4A9A3A", "#78C348", "#BFE878"], litchi: ["#28793A", "#3F9A48", "#7FCF6A"], guava: ["#3A8F3E", "#62BE4C", "#A8E56E"], longan: ["#2F7F3D", "#4B9F4A", "#86CD70"], persimmon: ["#4C8F36", "#74B848", "#B6E47C"], starfruit: ["#3E9446", "#65C25A", "#A9EA82"], plum: ["#3A7F4E",
           "#5AA860", "#9AD688"] }[kind] || ["#3F8F36",
       "#5FB43F", "#A6E26E"];
   const blobs = [[-34, -84, 36], [32, -88, 38], [0, -122, 40], [-48, -58, 28], [48, -60, 30], [0, -84, 44], [-18, -106, 30], [22, -104, 32]];
@@ -62,7 +62,7 @@ function bigTree(x, y, s, kind) {
       ly)}" rx="7.5" ry="3.2" transform="rotate(${rot} ${f(lx)} ${f(ly)})" fill="${lit ? LT[2] : LT[0]}" opacity="${lit ? .75 : .55}"/>`; }
   const FR = { apple: ["#E5484D", "#9E1B28"], orange: ["#FFA62B", "#B9650A"], pear: ["#D9E35A", "#8E9A1E"], peach: ["#FF9DB0", "#C2506A"], mango:
       ["#FFC23A", "#C28A0A"], pomelo: ["#C9E36A",
-      "#7E9A2B"], litchi: ["#FF5D6C", "#B3243A"], plum: ["#9A6AE0", "#52309A"] }[kind];
+      "#7E9A2B"], litchi: ["#FF5D6C", "#B3243A"], guava: ["#C6E86C", "#6E9A22"], longan: ["#E0B872", "#8A5E22"], persimmon: ["#FF8A2B", "#B94A08"], starfruit: ["#FFE14D", "#C9A10A"], plum: ["#9A6AE0", "#52309A"] }[kind];
   if (FR) for (let i = 0; i < 17; i++) { const a = (r() - .5) * 108, b2 = -54 - r() * 76, q = 6.8 + r() * 1.6; canopy += ell(a, b2 + 1.5, q, q, FR[1],
       null) + ell(a, b2, q, q, FR[0], FR[1],
       1.6) + ell(a - q * .32, b2 - q * .34, q * .3, q * .24, "#fff").replace("/>", ' opacity=".85"/>') + `<path d="M${f(a)} ${f(
