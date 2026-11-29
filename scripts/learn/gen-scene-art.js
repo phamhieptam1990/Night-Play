@@ -326,12 +326,10 @@ function strip(label, makers, w, h, bg) {
 }
 /* CÁC BƯỚC XÂY KHU VƯỜN (bé xong nhiệm vụ nào thì mở thêm một phần đất; learn/garden/garden-unlock.js chọn cảnh theo số nhiệm vụ đã xong):
    xay-0 = bãi cỏ xanh TRỐNG hoàn toàn · xay-1 = ĐẤT NỀN cất nhà (bé vừa "mua" được đất) · xay-2..5 = cất nhà qua 4 cấp (lều lá → nhà tranh → nhà tường → nhà cấp 4 hoàn thiện)
-   xay-6 = nhà xong + ruộng 12 ô đất trống. Cùng toạ độ với cảnh đầy đủ (ô trồng, vùng bấm khớp); cảnh đầy đủ (toan-canh-na) dùng sau bước 6. Ba buổi: 01 sáng · 05 chiều · 06 tối. */
-/* Ao cá hiện từ bước xây AO_AT, Kho từ bước KHO_AT (bé thấy sớm, không phải chờ bước cuối); khớp EARLY trong learn/garden/garden-unlock.js */
-const AO_AT = 4, KHO_AT = 5;
-const XAY_NAMES = ["Bãi cỏ xanh trống", "Đất nền cất nhà", "Dựng lều lá", "Nhà tranh", "Nhà tường", "Nhà cấp 4 hoàn thiện", "Nhà cấp 4 và ruộng 12 ô"];
-for (const [pre, t] of [["01", "day"], ["05", "dusk"], ["06", "night"]]) for (let k = 0; k <= 6; k++) {
-  const lv = { deco: 0, house: k >= 2 ? Math.min(k - 1, 4) : 0, fence: 0, well: 0, barn: k >= KHO_AT ? 3 : 0, windmill: 0, path: 0, apple: 0, flowers: 0, pond: k >= AO_AT ? 1 : 0, hay:
+   xay-6 = nhà xong + ruộng 12 ô đất trống · xay-7 = thêm AO CÁ (kho chưa có: bé thu hoạch rồi MUA kho, mua xong mới dùng cảnh đầy đủ). Cùng toạ độ với cảnh đầy đủ (ô trồng, vùng bấm khớp); cảnh đầy đủ (toan-canh-na) dùng sau bước 6. Ba buổi: 01 sáng · 05 chiều · 06 tối. */
+const XAY_NAMES = ["Bãi cỏ xanh trống", "Đất nền cất nhà", "Dựng lều lá", "Nhà tranh", "Nhà tường", "Nhà cấp 4 hoàn thiện", "Nhà cấp 4 và ruộng 12 ô", "Có thêm ao cá (chưa có kho: kho phải MUA bằng nông sản)"];
+for (const [pre, t] of [["01", "day"], ["05", "dusk"], ["06", "night"]]) for (let k = 0; k <= 7; k++) {
+  const lv = { deco: 0, house: k >= 2 ? Math.min(k - 1, 4) : 0, fence: 0, well: 0, barn: 0, windmill: 0, path: 0, apple: 0, flowers: 0, pond: k >= 7 ? 1 : 0, hay:
       0, animals: 0, plots: k >= 6 ? 400 : 0,
       planted: k >= 6 ? 300 : 0, noOrchard: 1 };
   files[`scene-${pre}-xay-${k}-na.svg`] = scene({ label: "Khu vườn đang xây: " + XAY_NAMES[k] + " (" + t + ")", time: t, noAnimals: true, world: true,

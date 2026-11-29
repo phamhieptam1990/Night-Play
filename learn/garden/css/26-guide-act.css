@@ -27,3 +27,5 @@
 /* nút làm nhiệm vụ chăm vườn (xanh lá + biểu tượng việc) khác nút đi học (vàng ▶) */
 #guide .gdc-go.act{background:linear-gradient(135deg,#34D399,#10A06C)!important;color:#fff!important;border:2px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.25);display:grid;place-items:center;padding:0 14px}
 #guide .gdc-go.act svg{width:30px;height:30px;display:block}#guide .gdc-go.act:active{transform:translateY(3px);box-shadow:none}
+#guide .gd-places .gd-buy{position:relative;display:grid;justify-items:center;align-content:center;gap:2px;min-height:96px;padding:6px 4px;border-radius:20px;background:linear-gradient(135deg,#FFE08A,#FFB020);border:3px solid #fff;color:#4a2c00;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+#guide .gd-places .gd-buy i{font-style:normal;font-size:56px;line-height:1}#guide .gd-places .gd-buy em{position:absolute;right:8px;top:6px;font:900 12px system-ui;font-style:normal;padding:2px 8px;border-radius:99px;background:#E11D48;color:#fff}

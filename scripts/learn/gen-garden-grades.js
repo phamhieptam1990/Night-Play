@@ -11,7 +11,7 @@ const _ws = require("fs").writeFileSync; require("fs").writeFileSync = function 
 const DIR = path.join(__dirname, "..", "..", "shared", "art", "garden", "scene");
 const NAMES = [];
 for (const [pre, nm] of [["01", "toan-canh"], ["05", "hoang-hon"], ["06", "ban-dem"]]) NAMES.push(`scene-${pre}-${nm}-na.svg`);
-for (const pre of ["01", "05", "06"]) for (let q = 0; q <= 6; q++) NAMES.push(`scene-${pre}-xay-${q}-na.svg`);
+for (const pre of ["01", "05", "06"]) for (let q = 0; q <= 7; q++) NAMES.push(`scene-${pre}-xay-${q}-na.svg`);
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t;
 function rgb2hsl(r, g, b) {

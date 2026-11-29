@@ -16,7 +16,7 @@
   function day(off) { var d = new Date(); d.setDate(d.getDate() + (off || 0)); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function rd(k) { try { return root.localStorage.getItem(k); } catch (e) { return null; } }
   function wr(k, v) { try { root.localStorage.setItem(k, v); } catch (e) {} }
-  function fresh() { return { v: 1, seeds: 3, crops: {}, quest: { day: day(), goal: GOAL, correct: 0, paid: 0 }, story: { toan: 0, tviet: 0, tanh: 0 }, build: { n: 0, fx: [] }, mem: { wrong: {}, days: [], rounds: 0, best: 0, lastSubj: "", lastTop: "", lastAt: 0, lastStars: 0 }, outfit: { on: "" } }; }
+  function fresh() { return { v: 1, seeds: 3, kho: 0, crops: {}, quest: { day: day(), goal: GOAL, correct: 0, paid: 0 }, story: { toan: 0, tviet: 0, tanh: 0 }, build: { n: 0, fx: [] }, mem: { wrong: {}, days: [], rounds: 0, best: 0, lastSubj: "", lastTop: "", lastAt: 0, lastStars: 0 }, outfit: { on: "" } }; }
   var cache = null;
   function get() {
     if (cache) return cache;
@@ -31,6 +31,8 @@
      Lớp 2-5 đều có nhà cấp 4 + ruộng (n=6); lớp 2 ít cây/vật nuôi hơn một chút (2 cây, 3 bạn), lớp 3-5: 3 cây, 4 bạn. Đồ hiếm của lớp thấp KHÔNG tặng (xem garden/garden-items.js). Trả về null nếu không áp dụng. */
   function starter() {
     var S = root.LearnSlot, p = S && S.parts && S.parts(); if (!p || p.grade < 2 || !S.passed) return null;
+    /* CHỈ giữ bộ khởi đầu cho vườn ĐÃ NHẬN từ trước (khoá gardenStart@<ngăn> do garden-collection.js ghi); bé mới vào thẳng lớp cao mà chưa học lớp trước thì vườn bắt đầu từ 0 (không còn tặng sẵn nhà, ruộng, thú) */
+    var had = null; try { had = (S.raw && S.raw.get ? S.raw.get("gardenStart@" + S.id) : root.localStorage.getItem("gardenStart@" + S.id)); } catch (e) {} if (!had) return null;
     for (var g = 1; g < p.grade; g++) for (var i = 0; i < S.SUBJ.length; i++) if (S.passed(g, S.SUBJ[i]) > 0) return null;
     return { n: 6, trees: p.grade === 2 ? 2 : 3, animals: p.grade === 2 ? 3 : 4, grade: p.grade };   /* lớp 2 cũng có nhà + ruộng ngay (trước đây chỉ nhà tranh nên trống trơn) */
   }
@@ -93,14 +95,16 @@
   }
   /* MỤC TIÊU XÂY VƯỜN (dùng chung cho vườn và trang học): n = số nhiệm vụ đã xong.
      got[n] = điều bé vừa có khi xong nhiệm vụ thứ n. goal(n) = mục tiêu tiếp theo { img, name, at (số nhiệm vụ để đạt), from (mốc bắt đầu của mục tiêu này), done = n, prize }; null khi đã mở cả vườn. */
+  function hasKhoNow() { return get().kho === 1; }
   var BUILD = {
     full: 7,
-    got: ["", "📍 Em đã có mảnh đất để cất nhà!", "⛺ Lều lá đã dựng xong!", "🏡 Nhà tranh đã lên!", "🧱 Nhà tường đã xong!", "🏠 Nhà cấp 4 đã hoàn thiện!", "🌱 Mở thêm ruộng 12 ô cho em trồng cây!", "🎉 Cả khu vườn đã mở ra!"],
+    got: ["", "📍 Em đã có mảnh đất để cất nhà!", "⛺ Lều lá đã dựng xong!", "🏡 Nhà tranh đã lên!", "🧱 Nhà tường đã xong!", "🏠 Nhà cấp 4 đã hoàn thiện!", "🌱 Mở thêm ruộng 12 ô cho em trồng cây!", "🐟 Ao cá đã có! Thu hoạch nông sản rồi mua cá nhé!"],
     goal: function (n) {
       if (n < 1) return { img: "dat", name: "Mảnh đất cất nhà", at: 1, from: 0, done: n, prize: "📍 Một mảnh đất của riêng em để cất nhà" };
       if (n < 5) return { img: "nha", name: "Nhà cấp 4", at: 5, from: 0, done: n, prize: "🏠 Căn nhà của em, vào chơi được bên trong" };
       if (n < 6) return { img: "ruong", name: "Ruộng 12 ô", at: 6, from: 5, done: n, prize: "🌱 12 ô đất để gieo hạt, chăm cây và hái nông sản" };
-      if (n < 7) return { img: "co", name: "Cả khu vườn", at: 7, from: 6, done: n, prize: "🎉 Kho, ao cá, cối xay. Rồi có bạn vật nuôi và cây ăn trái" };
+      if (n < 7) return { img: "co", name: "Ao cá", at: 7, from: 6, done: n, prize: "🐟 Ao cá: thu hoạch nông sản rồi mua cá về nuôi" };
+      if (root.LearnSlot && root.LearnSlot.id && !hasKhoNow()) return { img: "co", name: "Mua kho", at: KHO_COST, from: 0, done: Math.min(KHO_COST, cropTotal()), prize: "📦 Cái kho để chứa nông sản. Rồi có thêm đất, cây ăn trái, chuồng và vật nuôi", unit: "nông sản" };
       return null;
     }
   };
@@ -157,8 +161,13 @@
     if (!spendCrops(f.price)) return { ok: false, why: "crops" };
     var g = get(); fishOf(g)[id] = (fishOf(g)[id] | 0) + 1; save(); return { ok: true };
   }
+  /* KHO phải MUA bằng nông sản đã thu hoạch (vườn Toán theo lớp): chưa mua thì cảnh chưa có kho. Vườn cũ (không ngăn) coi như đã có. */
+  var KHO_COST = 15;
+  function hasKho() { return !(root.LearnSlot && root.LearnSlot.id) || get().kho === 1; }
+  function buyKho() { var g = get(); if (g.kho === 1) return { ok: true }; if (!spendCrops(KHO_COST)) return { ok: false, why: "crops", need: KHO_COST }; g.kho = 1; save(); return { ok: true }; }
+  function giveKho() { var g = get(); if (g.kho !== 1) { g.kho = 1; save(); } }   /* người chơi cũ đã có toàn cảnh: coi như đã mua */
   function fishFed() { var g = get(); return g.fishFed === day(); }
   function feedFish() { var g = get(); g.fishFed = day(); save(); }
-  var api = { FISH: FISH, fishOf: function () { return fishOf(get()); }, fishTotal: fishTotal, buyFish: buyFish, fishFed: fishFed, feedFish: feedFish, starter: starter, missionsLeft: missionsLeft, SEEDS: SEEDS, seedState: seedState, BUILD: BUILD, missionDone: missionDone, MISSION_SUBJ: MISSION_SUBJ, resetCache: resetCache, resetAll: resetAll, RESET_KEYS: RESET_KEYS, KEY: KEY, GOAL: GOAL, CROP: CROP, OUTFITS: OUTFITS, day: day, get: get, save: save, stars: stars, addStars: addStars, addSeeds: addSeeds, addCrop: addCrop, cropTotal: cropTotal, streakDays: streakDays, recordRound: recordRound, outfitsOwned: outfitsOwned, wearing: wearing, wear: wear, greet: greet };
+  var api = { FISH: FISH, fishOf: function () { return fishOf(get()); }, fishTotal: fishTotal, buyFish: buyFish, fishFed: fishFed, feedFish: feedFish, hasKho: hasKho, buyKho: buyKho, giveKho: giveKho, KHO_COST: KHO_COST, starter: starter, missionsLeft: missionsLeft, SEEDS: SEEDS, seedState: seedState, BUILD: BUILD, missionDone: missionDone, MISSION_SUBJ: MISSION_SUBJ, resetCache: resetCache, resetAll: resetAll, RESET_KEYS: RESET_KEYS, KEY: KEY, GOAL: GOAL, CROP: CROP, OUTFITS: OUTFITS, day: day, get: get, save: save, stars: stars, addStars: addStars, addSeeds: addSeeds, addCrop: addCrop, cropTotal: cropTotal, streakDays: streakDays, recordRound: recordRound, outfitsOwned: outfitsOwned, wearing: wearing, wear: wear, greet: greet };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Farm = api;
 })(typeof window !== "undefined" ? window : globalThis);

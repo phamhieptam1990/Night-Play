@@ -57,7 +57,7 @@
   };
   S.buildN = function (id) {
     var p = S.parts(id); if (!p) return null; var t = S.total(p.grade, p.subj);
-    if (p.subj === "toan" && t) { var pt = Math.min(2 * t, S.events(p.grade, p.subj).points); return !pt ? 0 : pt >= 2 * t ? 7 : Math.max(1, Math.round(7 * pt / (2 * t))); }   /* vườn Toán: mỗi bài học + mỗi bài kiểm tra là một bước */
+    if (p.subj === "toan" && t) { var span = Math.max(7, Math.round(2 * t * .55)), pt = Math.min(span, S.events(p.grade, p.subj).points); return !pt ? 0 : pt >= span ? 7 : Math.max(1, Math.round(7 * pt / span)); }   /* 7 bước xây (đất → nhà → ruộng → ao) dồn vào ~55% số bài học + kiểm tra; kho phải MUA, phần sau là đất/cây/vật nuôi */   /* vườn Toán: mỗi bài học + mỗi bài kiểm tra là một bước */
     var c = Math.min(t, S.passed(p.grade, p.subj));
     if (!t || !c) return 0; return c >= t ? 7 : Math.max(1, Math.round(7 * c / t));
   };

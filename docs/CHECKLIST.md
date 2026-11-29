@@ -55,3 +55,10 @@ Quy tắc: học xong 1 bài (l>0) hoặc qua kiểm tra (b>=3) của chủ đ�
 - [x] Bé đã chơi giữ nguyên những gì đã có (không mất, không tặng lại)
 - [x] Kiểm Chrome: lớp 2, 3, vườn mới và vườn cũ (chưa thử lớp 1, 4, 5 và máy thật)
 - [x] Ao cá hiện từ bước xây 4, Kho từ bước 5 (không chờ bước cuối): sinh lại ảnh cảnh xay-4/5/6 bằng scripts/learn/gen-scene-art.js (AO_AT=4, KHO_AT=5); khoá công trình theo OPEN_AT trong garden-unlock.js
+
+## Vườn Toán: chuỗi mở theo ý chủ site (2026-11-29): đất → nhà → ruộng → ao → thu hoạch → mua cá → thu hoạch → MUA KHO → tặng từng đất/cây → chuồng + vật nuôi
+- [x] Bước xây 1-7 (đất, lều, nhà 4 cấp, ruộng, AO CÁ) dồn vào ~55% số bài học + kiểm tra (LearnSlot.buildN); cảnh xay-7 có ao, KHÔNG có kho (gen-scene-art.js, gen-garden-grades.js đã sinh lại, cả lớp 2-5)
+- [x] Kho phải MUA bằng nông sản (Farm.KHO_COST = 15, Farm.buyKho/hasKho): chưa mua = ô vàng "📦 Mua kho"; mua xong → cảnh đầy đủ (garden-kho.js)
+- [x] Chỉ sau khi mua kho mới tặng mảnh đất/cây (từng mảnh); chuồng thú + vật nuôi sau khi đã có >= 3 mảnh đất (RW.animalsAfterPlots)
+- [x] Bé vào thẳng lớp cao mà chưa học lớp trước: vườn bắt đầu từ 0 (bỏ bộ khởi đầu); vườn đã nhận bộ khởi đầu (khoá gardenStart@) và vườn đã có toàn cảnh (kv) giữ nguyên
+- [ ] Hỏi chủ site: lớp mới có KẾ THỪA vườn lớp trước không (hiện mỗi lớp một vườn riêng)
