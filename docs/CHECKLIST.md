@@ -46,3 +46,11 @@ Quy ước dữ liệu Hỏi Xoáy: `scripts/cozygame/parts/hoi-xoay-dap-xoay/ba
 - [x] Pop Khám Phá Vũ Trụ: 302 câu (80/74/75/73 theo 4 chủ đề; `data/bank-t0..t4.js`, kiểm bằng `node scripts/check-quizbank-kpvt.js`); sw.js đã thêm tệp, CACHE v723
 - [x] Cozy Săn Chữ Ẩn: 370 từ (free 112 ở `parts/san-chu/words.js`; Night Pass 4 chủ đề 62–68 từ, thêm ở `server/pro/san-chu-words.js`; kiểm `node scripts/check-sanchu-words.js`)
 - [ ] Chưa động: Pop tiem-nuoc-ep-tieng-anh / doan-tuoi-nao / me-cung-toan (sinh bằng code) / doan-quoc-gia (137 nước cố định)
+
+## Vườn Toán: quà gắn BÀI HỌC / KIỂM TRA cụ thể (2026-11-29)
+Quy tắc: học xong 1 bài (l>0) hoặc qua kiểm tra (b>=3) của chủ đề Toán của ĐÚNG lớp thì vườn Toán lớp đó được quà; không tính ⭐ chung nữa. Hộp quà ghi tên bài.
+- [x] Mức xây (nhà→ruộng→kho/ao) tính theo số bài đã học + kiểm tra đã qua (LearnSlot.buildN)
+- [x] Mỗi bài học xong → tặng vật nuôi (từng con); mỗi kiểm tra qua → tặng mảnh đất cây + 1 hạt giống (từng mảnh)
+- [x] Hộp quà ghi "Quà từ bài «tên chủ đề»" / "Quà từ bài kiểm tra «…»"
+- [x] Bé đã chơi giữ nguyên những gì đã có (không mất, không tặng lại)
+- [x] Kiểm Chrome: lớp 2, 3, vườn mới và vườn cũ (chưa thử lớp 1, 4, 5 và máy thật)

@@ -50,8 +50,15 @@
     var c = 0; Object.keys(o).forEach(function (t) { if (o[t] && (o[t].b >= 3 || o[t].l)) c++; }); return c;
   };
   S.total = function (grade, subj) { return (TOTAL[subj] || [])[grade - 1] || 0; };
+  /* ĐIỂM THƯỞNG của một lớp × môn = số BÀI HỌC đã học xong (l) + số BÀI KIỂM TRA đã qua (b >= 3), mỗi chủ đề tối đa 2 điểm. Dùng cho vườn Toán: học bài hay qua kiểm tra đều mở quà. */
+  S.events = function (grade, subj) {
+    var o = {}; try { o = JSON.parse(rget("learn:pf:" + (rget("learn:pf") || "1") + ":lp:" + grade + ":" + subj) || "{}") || {}; } catch (e) {}
+    var L = 0, T = 0; Object.keys(o).forEach(function (t) { if (o[t] && o[t].l) L++; if (o[t] && o[t].b >= 3) T++; }); return { lessons: L, tests: T, points: L + T };
+  };
   S.buildN = function (id) {
-    var p = S.parts(id); if (!p) return null; var t = S.total(p.grade, p.subj), c = Math.min(t, S.passed(p.grade, p.subj));
+    var p = S.parts(id); if (!p) return null; var t = S.total(p.grade, p.subj);
+    if (p.subj === "toan" && t) { var pt = Math.min(2 * t, S.events(p.grade, p.subj).points); return !pt ? 0 : pt >= 2 * t ? 7 : Math.max(1, Math.round(7 * pt / (2 * t))); }   /* vườn Toán: mỗi bài học + mỗi bài kiểm tra là một bước */
+    var c = Math.min(t, S.passed(p.grade, p.subj));
     if (!t || !c) return 0; return c >= t ? 7 : Math.max(1, Math.round(7 * c / t));
   };
   /* tên vườn do bé đặt (lưu JSON để sao lưu được); mặc định theo linh vật */

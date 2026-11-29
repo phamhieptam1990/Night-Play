@@ -31,8 +31,10 @@ function scenePath(ph){ var st = stageNow(); return GardenLayout.ART + "scene/" 
 var STAGE_TOAST = Farm.BUILD.got;
 function applyUnlock(stage, stars, aCap, tCap){
   var o = unlockOrder(), full = stage >= UNL.full;
-  var nt = full ? unlockCount(stars, UNL.treeFirst, UNL.treeStep, o.plots.length) : 0, na = full ? unlockCount(stars, UNL.animFirst, UNL.animStep, o.animals.length) : 0;
   var sm = window.Farm && Farm.starter && Farm.starter();   /* vườn khởi đầu (vào thẳng lớp cao): có sẵn vài cây và vài bạn vật nuôi dù chưa mở cả vườn */
+  var rc = typeof rewardCounts === "function" ? rewardCounts() : null, sn0 = rc ? (seenRead() || {}) : null;
+  var nt = rc ? (stage >= RW.minStage ? Math.min(o.plots.length, Math.max(rc.trees + (sm ? sm.trees : 0), sn0.t | 0)) : 0) : (full ? unlockCount(stars, UNL.treeFirst, UNL.treeStep, o.plots.length) : 0);
+  var na = rc ? (stage >= RW.minStage ? Math.min(o.animals.length, Math.max(rc.animals + (sm ? sm.animals : 0), sn0.a | 0)) : 0) : (full ? unlockCount(stars, UNL.animFirst, UNL.animStep, o.animals.length) : 0);   /* vườn Toán theo lớp: quà từ BÀI HỌC / KIỂM TRA; người chơi cũ giữ phần đã có (max với gardenSeen) */
   if(sm){ nt = Math.max(nt, Math.min(sm.trees, o.plots.length)); na = Math.max(na, Math.min(sm.animals, o.animals.length)); }
   var earnedA = na, earnedT = nt; if(aCap != null) na = Math.min(na, aCap); if(tCap != null) nt = Math.min(nt, tCap);   /* mảnh đất cây ăn trái cũng tặng TỪNG MẢNH một */   /* vật nuôi hiện ra TỪNG CON: chỉ hiện đủ số bé đã nhận quà (aCap); phần còn lại chờ được tặng lần lượt */
   PLOTS.forEach(function(p){ if(!p.tree){ var lk = stage < 6; p.locked = lk; if(p.el) p.el.classList.toggle("lk", lk); } });   /* 12 ô ruộng: mở ở bước 6 */
@@ -93,28 +95,33 @@ function giftOpen(emoji, text, cb){ if(window.UnlockFx) UnlockFx.celebrate({ emo
 function seenRead(){ try { return JSON.parse(localStorage.getItem("gardenSeen") || "null") || null; } catch (e) { return null; } }
 function seenWrite(o){ try { localStorage.setItem("gardenSeen", JSON.stringify(o)); } catch (e) {} }
 /* TẶNG VẬT NUÔI TỪNG CON MỘT: học xong có thể được nhiều bạn cùng lúc, nhưng mỗi lần chỉ mở MỘT hộp quà (hiện đúng loài đó); bé nhận xong con này mới tới con kế (tối đa 6 con mỗi lần vào vườn, phần còn lại tặng lần sau). */
+var UNL_WHY = { l: "", t: "", any: "" };
+function whyTxt(k){ var n = UNL_WHY[k] || UNL_WHY.any; return n ? " Quà từ bài «" + n + "»." : ""; }
 var ANI_IC = { chicken: "🐔", rabbit: "🐰", duck: "🦆", sheep: "🐑", pig: "🐷", cow: "🐮" }, ANI_NM = { chicken: "Gà", rabbit: "Thỏ", duck: "Vịt", sheep: "Cừu", pig: "Heo", cow: "Bò" };
 function giftNext(n){
   if(n >= 6) return; var sn = seenRead() || {}, u = applyUnlock(stageNow(), stars0(), sn.a | 0, sn.t | 0);
   if(u.earnedT > u.trees){   /* một MẢNH ĐẤT mới + 1 hạt giống để bé tự trồng */
-    giftOpen("🌱", "Mảnh vườn mới! Tặng em 1 hạt giống, em tự trồng cây nhé!", function(){
+    giftOpen("🌱", "Mảnh vườn mới! Tặng em 1 hạt giống, em tự trồng cây nhé!" + whyTxt("t"), function(){
       var s2 = seenRead() || {}; s2.t = (s2.t | 0) + 1; seenWrite(s2); if(typeof bumpNum === "function") bumpNum("nSeed", 1);
       renderGuide(applyUnlock(stageNow(), stars0(), s2.a | 0, s2.t)); setTimeout(function(){ giftNext(n + 1); }, 500); });
     return;
   }
   var nxt = u.earnedA > u.animals ? unlockOrder().animals[sn.a | 0] : null; if(!nxt) return;
-  giftOpen(ANI_IC[nxt.k] || "🐣", "Bạn " + (ANI_NM[nxt.k] || "vật nuôi") + " mới đến vườn!", function(){
+  giftOpen(ANI_IC[nxt.k] || "🐣", "Bạn " + (ANI_NM[nxt.k] || "vật nuôi") + " mới đến vườn!" + whyTxt("l"), function(){
     var s2 = seenRead() || {}; s2.a = (s2.a | 0) + 1; seenWrite(s2);
     renderGuide(applyUnlock(stageNow(), stars0(), s2.a, s2.t | 0)); setTimeout(function(){ giftNext(n + 1); }, 500); });
 }
 function refreshUnlock(announce){
   var prev = UNL_STAGE, seen = seenRead(), capA = seen && seen.a != null ? (seen.a | 0) : null, capT = seen && seen.t != null ? (seen.t | 0) : null;
+  var rcOn = typeof rewardOn === "function" && rewardOn(), evs = rcOn ? rewardEvents() : [], oldEv = seen && seen.ev ? seen.ev : (seen ? evs.map(function(e){ return e.id; }) : []);   /* chưa có ev (người chơi cũ): coi các bài đã xong là đã nhận, không tặng lại */
+  if(rcOn && !seen){ var sm0 = window.Farm && Farm.starter && Farm.starter(); capA = sm0 ? sm0.animals : 0; capT = sm0 ? sm0.trees : 0; }   /* vườn mới: chỉ bộ khởi đầu, còn lại tặng từng cái */
+  var newEv = evs.filter(function(e){ return oldEv.indexOf(e.id) < 0; }); newEv.forEach(function(e){ UNL_WHY[e.kind] = e.name; UNL_WHY.any = e.name; });
   var u = applyUnlock(stageNow(), stars0(), capA, capT); UNL_STAGE = u.stage;
   if(prev !== null && prev !== u.stage && typeof setPhase === "function"){ curPhase = null; setPhase(PHASE, true); }   /* đổi cảnh nền khi mở thêm đất */
-  var chain = function(){ if(announce && (u.earnedA > u.animals || u.earnedT > u.trees)) giftNext(0); };
-  if(announce && seen && u.stage > (seen.s | 0)) giftOpen(STAGE_ICONS[u.stage] || "🎁", STAGE_TOAST[u.stage] || "", chain); else chain();
   /* ti = ranh giới cây CŨ: cây trước ranh giới vẫn đã lớn sẵn (người chơi cũ); từ ranh giới trở đi là đất trống bé tự trồng (garden-crops.js) */
-  seenWrite({ s: u.stage, t: u.trees, a: u.animals, ti: seen ? (seen.ti != null ? seen.ti | 0 : seen.t | 0) : 0 });
+  seenWrite({ s: u.stage, t: u.trees, a: u.animals, ti: seen ? (seen.ti != null ? seen.ti | 0 : seen.t | 0) : 0, ev: rcOn ? evs.map(function(e){ return e.id; }) : undefined });
+  var chain = function(){ if(announce && (u.earnedA > u.animals || u.earnedT > u.trees)) giftNext(0); };
+  if(announce && seen && u.stage > (seen.s | 0)) giftOpen(STAGE_ICONS[u.stage] || "🎁", (STAGE_TOAST[u.stage] || "") + whyTxt("any"), chain); else chain();
   renderGuide(u);
 }
 function initUnlock(){
