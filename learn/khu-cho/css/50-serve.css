@@ -46,3 +46,12 @@
 .shop .qc img{display:block;width:100%}.shop .qc .garb{position:absolute;left:25%;top:-6%;width:50%}.shop .qc .neck{position:absolute;left:28%;bottom:8%;width:44%}.shop .qc i{position:absolute;right:-4%;top:-14%;font-size:calc(var(--u,1px)*18);font-style:normal}
 @keyframes qin{0%{transform:translateX(-90%);opacity:0}12%{transform:translateX(0);opacity:1}70%{transform:translateX(0);opacity:1}82%{transform:translateY(-120%) scale(.6);opacity:0}100%{transform:translateX(-90%);opacity:0}}
 @media (prefers-reduced-motion:reduce){.shop .qc{animation:none}}
+/* khách sống động: thở nhẹ khi chờ, nhảy khi được phục vụ */
+.kcx-c img{transform-origin:50% 100%;animation:kcb 2.8s ease-in-out infinite}.kcx-c:nth-child(2) img{animation-delay:-.9s}.kcx-c:nth-child(3) img{animation-delay:-1.7s}
+@keyframes kcb{50%{transform:scale(1.03,1.06)}}
+.kcx-c.on img{animation:kcj 1.2s ease-in-out infinite}@keyframes kcj{50%{transform:translateY(-4%) rotate(-2deg)}}
+/* máy nhỏ + màn ngang */
+@media (max-width:400px){.wk-hud{gap:3px!important}.wk-btn{width:36px!important;height:36px!important}#shopBtn{font-size:17px}.wk-pill{padding:0 5px 0 3px!important}.wk-pill b{font-size:13px}.wk-pill svg{width:17px;height:17px}}
+@media (max-height:480px){.kcx-card{width:min(96vw,720px)}.kcx-menu{grid-template-columns:repeat(8,1fr);gap:4px}.kcx-m span{font-size:22px}.kcx-m b{font-size:9px}.kcx-c{max-width:72px;padding-bottom:8px}.kcx-bub p{font-size:14px}.kcx-bub{padding:5px 36px 5px 10px;min-height:0}
+  .kcx-grid{grid-template-columns:repeat(3,1fr)}.kcx-a span{font-size:26px}.kcx-a b{font-size:12px}.kcx-tray{min-height:40px}.kcx-tray .it{font-size:26px}.kcx-map{gap:4px}.kcx-bd{font-size:26px;aspect-ratio:2}.kcx-price{font-size:30px}}
+@media (max-height:480px){.kcx-c{max-width:54px;padding:2px 2px 7px}.kcx-card{padding:8px}.kcx-h{margin-bottom:4px}.kcx-row{margin:2px 0}.kcx-bub{margin:4px 0}.kcx-menu{margin:4px 0}.kcx-tray{min-height:30px;margin:2px 0;padding:3px}.kcx-go,.kcx-clr{font-size:16px;padding:.3em 1em}.kcx-m{padding:2px 0}}
