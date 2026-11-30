@@ -42,6 +42,7 @@
     setLevel: function (n, pct) { if (!S.lv) return; S.lv.querySelector("b").textContent = n; S.lv.querySelector(".fg").style.strokeDashoffset = (100.5 * (1 - Math.max(0, Math.min(1, pct)))).toFixed(1); },
     setQuests: function (list) { if (!S.q) { S.q = el("div", "wk-q"); document.body.appendChild(S.q); } S.q.innerHTML = list.map(function (q) { return '<i class="' + (q.on ? "on" : "") + '">' + svg(q.ic) + "</i>"; }).join(""); },
     popup: function (o) {
+      if (document.querySelector(".wk-ov")) { (S.pq = S.pq || []).push(o); return function () {}; }   /* đang có popup: XẾP HÀNG, đóng xong mới hiện cái kế (không chồng nhiều popup quà lên nhau) */
       var ov = el("div", "wk-ov"), c = el("div", "wk-card"); ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true");
       if (o.title) c.appendChild(el("h2", "", o.title));
       function itemHtml(b) { return (b.ic ? svg(b.ic) : '<img alt="" src="' + b.img + '">') + (b.n != null ? "<span>" + b.n + "</span>" : ""); }
@@ -53,7 +54,7 @@
         c.appendChild(sl); c.appendChild(dots);
       } else { var big = el("div", "wk-big"); items.forEach(function (b) { big.appendChild(el("span", "it", itemHtml(b))); }); c.appendChild(big); }
       if (o.html) c.appendChild(el("div", "", o.html));
-      var acts = el("div", "wk-acts"); function close() { ov.remove(); if (o.onClose) o.onClose(); }
+      var acts = el("div", "wk-acts"); function close() { ov.remove(); if (o.onClose) o.onClose(); var nx = S.pq && S.pq.shift(); if (nx) setTimeout(function () { if (!document.querySelector(".wk-ov")) K.popup(nx); else S.pq.unshift(nx); }, 260); }
       (o.acts || [{ ic: "check", go: 1 }]).forEach(function (a) { var b = el(a.href ? "a" : "button", "wk-b" + (a.go ? " go" : ""), svg(a.ic)); if (a.href) b.href = a.href; else b.type = "button"; b.setAttribute("aria-label", a.label || a.ic); b.onclick = function () { if (a.fn) a.fn(); if (!a.keep && !a.href) close(); }; acts.appendChild(b); });
       c.appendChild(acts); ov.appendChild(c); document.body.appendChild(ov); var f = acts.querySelector(".go,button,a"); if (f) f.focus(); return close;
     },

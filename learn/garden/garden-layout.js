@@ -38,6 +38,7 @@
   /* trang gọi cuối <body>: dữ liệu sinh, rồi các mô-đun theo SCRIPTS, rồi điều phối (đồng bộ, đúng thứ tự) */
   function writeScripts() {
     document.write('<script src="../farm.js"><\/script>');
+    document.write('<script src="../voice.js"><\/script>');   /* giọng đọc chung: tách đoạn Anh/Việt */
     document.write('<script src="' + ART + 'garden-data.js"><\/script>');
     document.write('<script src="../../shared/play-sound.js"><\/script><script src="../../shared/play-music.js"><\/script><script src="../../shared/unlock-fx.js"><\/script>');
     SCRIPTS.forEach(function (n) { if (n !== "garden-layout") document.write('<script src="' + n + '.js"><\/script>'); });
