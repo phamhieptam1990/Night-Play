@@ -55,3 +55,7 @@
 @media (max-height:480px){.kcx-card{width:min(96vw,720px)}.kcx-menu{grid-template-columns:repeat(8,1fr);gap:4px}.kcx-m span{font-size:22px}.kcx-m b{font-size:9px}.kcx-c{max-width:72px;padding-bottom:8px}.kcx-bub p{font-size:14px}.kcx-bub{padding:5px 36px 5px 10px;min-height:0}
   .kcx-grid{grid-template-columns:repeat(3,1fr)}.kcx-a span{font-size:26px}.kcx-a b{font-size:12px}.kcx-tray{min-height:40px}.kcx-tray .it{font-size:26px}.kcx-map{gap:4px}.kcx-bd{font-size:26px;aspect-ratio:2}.kcx-price{font-size:30px}}
 @media (max-height:480px){.kcx-c{max-width:54px;padding:2px 2px 7px}.kcx-card{padding:8px}.kcx-h{margin-bottom:4px}.kcx-row{margin:2px 0}.kcx-bub{margin:4px 0}.kcx-menu{margin:4px 0}.kcx-tray{min-height:30px;margin:2px 0;padding:3px}.kcx-go,.kcx-clr{font-size:16px;padding:.3em 1em}.kcx-m{padding:2px 0}}
+/* câu hỏi (cổng bếp, pop quiz) */
+.kq-ask{margin:4px 0;font:800 16px/1.35 system-ui;text-align:center}.kq-ask em{font-style:normal;font-weight:900;color:#C0392B}.kq-opts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0}
+.kq-o{border:0;border-radius:14px;background:#fff;font:900 18px system-ui;color:#5a3c10;padding:.45em 1em;min-width:64px;box-shadow:0 3px 0 #D9A84A}.kq-o.bad{background:#eee;color:#aaa;box-shadow:none}
+.kq-ear{border:0;border-radius:50%;width:32px;height:32px;background:#7C5CE0;color:#fff;font-size:15px}.kq-gp,.kq-pop b{display:block;margin:2px 0;font:800 14px system-ui}.kq-pop{text-align:center}.kq-box{margin:2px 0}

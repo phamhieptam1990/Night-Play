@@ -27,3 +27,5 @@
 /* máy nhỏ + màn ngang */
 @media (max-width:400px){.wk-hud{gap:3px!important}.wk-btn{width:36px!important;height:36px!important}#dexBtn,#actBtn{font-size:17px}.wk-pill{padding:0 5px 0 3px!important}.wk-pill b{font-size:13px}.wk-pill svg{width:17px;height:17px}}
 @media (max-height:480px){.ac-grid{grid-template-columns:repeat(3,1fr)}.ac-a span{font-size:26px}.ac-a b{font-size:13px}.hx-card.ac{width:min(96vw,520px)}.ac-pet.big{width:min(22vh,90px)}.hx-egg{width:min(26vh,100px)}.ac-bush{grid-template-columns:repeat(6,1fr)}.ac-b{font-size:26px}}
+.kk-gp{margin:2px 0;font:800 14px system-ui}.kk-pet{margin:0}.kk-pet .ac-pet.big{width:min(18vh,80px)}.kk-again{margin-right:6px}
+.ac-story{flex-wrap:wrap}.ac-card{width:60px;height:68px}@media (max-height:480px){.ac-card{width:52px;height:56px;font-size:30px}}

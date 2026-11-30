@@ -16,7 +16,7 @@
       if (k >= n) return o.done(wrong);
       var q = list[k % list.length], idx = V.shuffle(q.opts.map(function (_, i) { return i; }));
       box.innerHTML = '<p class="hx-ask">' + (q.art ? '<span class="hx-art">' + String(q.art).replace(/\n/g, "<br>") + "</span>" : "") + q.q + '</p><div class="hx-opts"></div>';
-      var row = box.querySelector(".hx-opts"); V.say(q.q);
+      var row = box.querySelector(".hx-opts"); V.say(window.Qbank ? Qbank.plain(q.q) : q.q);
       idx.forEach(function (i) {
         var b = V.el("button", "hx-o", q.opts[i]); b.type = "button";
         b.onclick = function () { if (i === q.ok) { V.say(q.opts[i]); k++; if (o.onOk) o.onOk(k); setTimeout(next, 500); } else { wrong++; b.disabled = true; b.classList.add("bad"); } };

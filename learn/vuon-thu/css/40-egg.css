@@ -50,3 +50,4 @@
 .egg-b.baby.wit img{animation-duration:.6s}
 .egg-b.baby.eat img{animation:eat 1.6s ease-in-out infinite}
 @keyframes eat{0%,100%{transform:rotate(0)}30%{transform:rotate(14deg) translateY(6%)}60%{transform:rotate(-4deg)}}
+.egg-b .eg-n{position:absolute;right:-10%;bottom:6%;text-decoration:none;font:900 max(11px,calc(var(--u)*22))/1 system-ui;background:#E8445C;color:#fff;border-radius:99px;padding:.15em .5em}

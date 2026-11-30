@@ -42,6 +42,7 @@ function applyUnlock(stage, stars, aCap, tCap){
     var lock = i >= nt; p.locked = lock; if(p.el) p.el.classList.toggle("lk", lock);
     var t = treeOfPlot(p); if(t){ if(t.el) t.el.classList.toggle("lk", lock); if(t.sh) t.sh.classList.toggle("lk", lock); }
   });
+  if(typeof treeSoilSync === "function") treeSoilSync();   /* đất dưới cây khi nền chưa phải cảnh đầy đủ (garden-tree-soil.js) */
   o.animals.forEach(function(s, i){ s.locked = i >= na; if(s.el) s.el.classList.toggle("lk", s.locked); });
   /* nhà bấm được khi xong nhà (bước 5); kho, ao khi mở toàn cảnh. Khoá theo TÊN công trình, không theo thứ tự trong danh sách (Chuồng thú được thêm trước nên từng làm Trong nhà bị ẩn tới bước 7). */
   var OPEN_AT = { "Trong nhà": 5, "Chuồng thú": 5, "Nhà của Bi": 5, "Quán kem": 5, "Ao cá": 7, "Kho nông sản": 7 };   /* bước xây mở từng công trình: Ao cá từ bước 4, Kho từ bước 5 (ảnh cảnh xay-4/xay-5 đã có ao/kho: gen-scene-art.js AO_AT/KHO_AT) */

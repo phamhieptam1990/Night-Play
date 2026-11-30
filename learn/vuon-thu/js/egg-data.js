@@ -4,7 +4,9 @@
   V.SPECIES = ["tho", "cun", "gautruc", "meo", "rong"];                       /* tên tranh trong learn/nha-bi/art */
   V.KIND = { tho: "thỏ", cun: "cún", gautruc: "gấu trúc", meo: "mèo", rong: "rồng" };
   V.TONE = [{ n: "Thường", f: "none", c: "#8AA0B8" }, { n: "Hiếm", f: "saturate(1.35) brightness(1.06)", c: "#E08A1E" }, { n: "Huyền thoại", f: "hue-rotate(210deg) saturate(1.7) brightness(1.08)", c: "#B23EE0" }];
-  V.NAMES = ["Bi Bi", "Cún Cún", "Xíu", "Mướp", "Bông Bông", "Tép", "Nấm", "Gạo", "Sóc Nhí", "Mít", "Đậu", "Na", "Kẹo", "Bắp", "Su Su"];
+  /* tên thú con HỢP VỚI LOÀI (không trùng tên linh vật các lớp: Bông, Bi, Trúc, Mây, Tia) */
+  V.NAMES = { tho: ["Tuyết", "Kem", "Mochi", "Bông Gòn", "Bánh Bao", "Súp Lơ"], cun: ["Mực", "Lu", "Bắp", "Đốm", "Nâu", "Xíu"], gautruc: ["Mập", "Tre Non", "Mun", "Bột", "Bánh Quy", "Lá Tre"],
+    meo: ["Miu", "Mướp", "Tam Thể", "Bơ", "Chuối", "Xiên"], rong: ["Lửa", "Sấm", "Ngọc", "Vảy", "Đậu Xanh", "Mây Con"] };
   V.PERS = [{ n: "nhát", c: "shy", say: "Em hơi nhát…" }, { n: "lém", c: "wit", say: "Hihi, em lém lắm!" }, { n: "tham ăn", c: "eat", say: "Em đói quá, nhoàm nhoàm!" }];
   V.persOf = function (id) { return V.PERS[V.hash(id + "p") % 3]; };
   /* trang sức theo bậc (vẽ bằng SVG, đặt chồng lên thú): Hiếm = nơ đỏ + lấp lánh; Huyền thoại = vương miện vàng + hào quang */
@@ -14,9 +16,10 @@
     return "";
   };
   V.hash = function (s) { var h = 7, i; for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; };
-  V.eggKey = function (g, id) { return g + ":" + id; };
+  V.eggKey = function (g, id, idx) { return g + ":" + id + (idx > 1 ? "#" + idx : ""); };   /* idx 1 = trứng xong bài · 2 = trứng qua kiểm tra (≥3★) · 3 = trứng 5★ */
+  V.eggAllowed = function (it) { return !it.done ? 0 : it.status === "star" ? 3 : it.status === "passed" ? 2 : 1; };
   V.speciesOf = function (id) { return V.SPECIES[V.hash(id) % 5]; };
-  V.nameOf = function (id) { return V.NAMES[V.hash(id + "n") % V.NAMES.length]; };
+  V.nameOf = function (id, art) { var L = V.NAMES[art] || V.NAMES.tho; return L[V.hash(id + "n") % L.length]; };
   var PAL = [["#FFE9A8", "#F2A93B"], ["#C9F0E4", "#34B38A"], ["#FFD3E0", "#E8648F"], ["#D8E4FF", "#5B7FE0"], ["#EAD9FF", "#9A5BE0"], ["#FFD9C2", "#E8743B"]], uid = 0;
   /* hoa văn: 0 chấm · 1 sọc ngang · 2 chữ Z · 3 ngôi sao; warm 0..3 = số vết nứt/độ sáng */
   V.eggSvg = function (id, warm) {

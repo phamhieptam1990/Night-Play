@@ -15,7 +15,8 @@
     const sv = json("learn:quankem:save" + (g > 1 ? ":" + g : "")), pts = (sv.served | 0) + Math.floor((sv.learnCoins | 0) / 5);
     let lv = 1; LV.forEach((n, i) => { if (pts >= n) lv = i + 1; });
     let pend = 0; try { pend = window.QuanKemGift ? QuanKemGift.pending(g).coins | 0 : 0; } catch (e) {}
-    return { g: g, done: Math.min(done, TOTAL[g - 1]), total: TOTAL[g - 1], open: done > 0 || g === KC.curGrade(), lv: lv, pend: pend, coins: sv.coins | 0, stars: sv.stars | 0 };
+    const passed = Object.keys(lp).filter(k => lp[k] && lp[k].b >= 3).length;
+    return { g: g, passed: Math.min(passed, TOTAL[g - 1]), done: Math.min(done, TOTAL[g - 1]), total: TOTAL[g - 1], open: done > 0 || g === KC.curGrade(), lv: lv, pend: pend, coins: sv.coins | 0, stars: sv.stars | 0 };
   };
   KC.all = () => [1, 2, 3, 4, 5].map(KC.info);
   /* sạp của lớp hiện tại = chủ đề Tiếng Anh của lớp (khoá nếu chưa đạt chủ đề liền trước); chủ quán = linh vật của lớp */

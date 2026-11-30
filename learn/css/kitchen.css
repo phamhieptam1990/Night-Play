@@ -1,0 +1,19 @@
+/* Bếp dùng chung (js/kitchen-engine.js): nồi, thớt, kệ nguyên liệu kéo thả, thanh nấu. */
+.kk-steps{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin:2px 0 4px}.kk-steps span{position:relative;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.6);display:grid;place-items:center;font-size:24px;opacity:.55}
+.kk-steps span.now{background:#fff;opacity:1;box-shadow:0 0 0 3px #E8445C}.kk-steps span.done{opacity:.9;background:#DFF5D6}.kk-steps b{position:absolute;right:-2px;bottom:-4px;font:900 11px system-ui;background:#E8445C;color:#fff;border-radius:99px;padding:0 .35em}
+.kk-say{margin:2px 6px 4px;font:800 15px/1.3 system-ui;min-height:40px;display:flex;align-items:center;justify-content:center}.kk-stars{display:flex;gap:6px;font-size:34px}.kk-stars i{opacity:.25;filter:grayscale(1)}.kk-stars i.on{opacity:1;filter:none}
+.kk-stage{display:grid;grid-template-columns:1fr 1.3fr;gap:8px;margin:4px 0}
+.kk-zone{position:relative;min-height:100px;border:3px dashed #E0B66A;border-radius:18px;background:rgba(255,255,255,.55);display:grid;place-items:center;overflow:hidden;font-size:54px}
+.kk-zone .kk-lab{position:absolute;inset:auto auto 4px 6px;font-style:normal;font-size:26px;opacity:.4}.kk-zone.shk{animation:shk .4s}.kk-zone.chop{transform:scale(.96) rotate(-1.5deg)}.kk-zone.bump{animation:kkb .3s}
+@keyframes kkb{50%{transform:scale(1.07)}}.kk-zone.hot{background:linear-gradient(#FFE0C2,#FFB07A);animation:kkh .5s ease-in-out infinite}@keyframes kkh{50%{box-shadow:0 0 18px #FF8A3D}}
+.kk-in,.kk-on{display:flex;flex-wrap:wrap;gap:0;justify-content:center;align-items:center;max-width:90%;font-size:34px}.kk-in .pop,.kk-on .pop{animation:kkp .35s cubic-bezier(.3,1.6,.5,1)}.kk-in .sm{font-size:24px}
+@keyframes kkp{from{transform:scale(0) translateY(-30px)}}
+.kk-shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}
+.kk-ing{border:0;border-radius:14px;background:#fff;padding:4px 0;display:grid;justify-items:center;font:inherit;color:#5a3c10;box-shadow:0 3px 0 #D9A84A;touch-action:none;user-select:none;font-size:30px;cursor:grab}.kk-ing b{font:800 11px system-ui}.kk-ing.on{box-shadow:0 0 0 3px #E8445C}
+.kk-fl{position:fixed;z-index:200;transform:translate(-50%,-60%) scale(1.3);font-size:46px;pointer-events:none;filter:drop-shadow(0 4px 3px rgba(0,0,0,.3))}
+.kk-cook{display:flex;gap:8px;align-items:center;justify-content:center;margin:4px 0}.kk-cook:empty{display:none}
+.kk-cook .bar{position:relative;flex:1;height:22px;border-radius:11px;background:#fff;border:2px solid #E0B66A;overflow:hidden}.kk-cook .zn{position:absolute;top:0;bottom:0;background:#7BD36B;opacity:.7}.kk-cook .fl{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#FFB020,#E8445C);opacity:.85}
+.kk-sec{font:900 15px system-ui;min-width:36px}.kk-plate{position:relative;grid-column:1/-1;display:grid;place-items:center;font-size:110px}.kk-plate .kk-food{position:absolute;top:-4%;z-index:1;font-size:.8em}
+@media (max-height:480px){.kk-stage{grid-template-columns:1fr 1.5fr}.kk-zone{min-height:70px;font-size:40px}.kk-shelf{grid-template-columns:repeat(8,1fr)}.kk-ing{font-size:22px}.kk-say{min-height:24px;font-size:13px}.kk-plate{font-size:70px}}
+
+.kk-gate:empty{display:none}.kk-gate{margin:4px 0}

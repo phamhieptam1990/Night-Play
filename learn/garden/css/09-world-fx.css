@@ -7,3 +7,4 @@
 @media (prefers-reduced-motion:reduce){.gl img.tr,.lf{animation:none}}.stage[data-ph=dusk] .tr{filter:sepia(.4) saturate(1.25) brightness(.92)}.stage[data-ph=night] .tr{filter:brightness(.38) saturate(.7) hue-rotate(12deg)}
 .zoom{position:fixed;right:12px;bottom:max(28px,calc(14px + env(safe-area-inset-bottom)));z-index:29;display:flex;flex-direction:column;gap:8px}.zoom .hb{width:46px;height:46px;font-size:22px}
 @media (prefers-reduced-motion:reduce){.hb.blink{animation:none}}
+.gl svg.tsoil{position:absolute;display:block;pointer-events:none}.stage[data-ph=dusk] .tsoil{filter:sepia(.4) saturate(1.25) brightness(.92)}.stage[data-ph=night] .tsoil{filter:brightness(.62) saturate(.75) hue-rotate(8deg)}

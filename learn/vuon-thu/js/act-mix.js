@@ -9,7 +9,7 @@
     P.body.innerHTML = V.pill(); P.body.appendChild(info); P.body.appendChild(box); P.body.appendChild(go);
     function refresh() {
       info.textContent = sel.length < 2 ? "Chọn hai bạn thú khác loài" : "Sẵn sàng ghép!"; var ok = sel.length === 2 && V.SPECIES.length && sel[0].art !== sel[1].art;
-      go.disabled = !ok || V.wal().food < 2; go.textContent = ok && V.wal().food < 2 ? "Cần 🍖 2 (làm bếp thú)" : "Ghép! (🍖 2)";
+      go.disabled = !ok || V.wal().food < 2; go.innerHTML = ok && V.wal().food < 2 ? "Cần 🍖 2 (làm bếp thú)" : "Ghép! (🍖 2)";
     }
     bs.forEach(function (b) {
       var c = V.el("button", "ac-chip"); c.type = "button"; c.appendChild(V.pic(b)); c.appendChild(V.el("b", "", b.name));
