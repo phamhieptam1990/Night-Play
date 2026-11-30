@@ -4,7 +4,7 @@
   "use strict";
   var COLORS = ["#2b2140", "#E5484D", "#FF9A3C", "#FFD24D", "#A3E635", "#34D399", "#38BDF8", "#3B6BFF", "#7C5CFF", "#FF4F81", "#8E5A2B", "#F4C9A0", "#9CA3AF", "#FFFFFF"];
   var TOOLS = [["pen", "✏️", "Bút"], ["marker", "🖍️", "Sáp"], ["rainbow", "🌈", "Cầu vồng"], ["sparkle", "✨", "Lấp lánh"], ["fill", "🪣", "Đổ màu"], ["eraser", "🧽", "Tẩy"], ["stamp", "🐠", "Tem"]];
-  var STAMPS = ["vang", "oc", "chep", "tom", "cua", "ngua", "koi", "saobien", "nuc", "rua", "sua", "bachtuoc", "heo", "map", "ca_voi"];
+  var GROUPS = root.DrawStamps.GROUPS, grid, tabs, curG = 0, curStamp = null;
   var el, core, cv, stage, tray, tools = {}, cols = [], stampImgs = {};
   function E(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
   function btn(c, h, label, f) { var b = E("button", c, h); b.type = "button"; b.setAttribute("aria-label", label); b.title = label; b.onclick = f; return b; }
@@ -13,12 +13,17 @@
   function toast(t) { if (typeof root.toast === "function") root.toast(t); else { var x = E("div", "dp-toast", t); el.appendChild(x); setTimeout(function () { x.remove(); }, 2000); } }
   function fit() { if (!stage) return; var r = stage.getBoundingClientRect(), k = Math.min(r.width / 800, r.height / 600); cv.style.width = Math.floor(800 * k) + "px"; cv.style.height = Math.floor(600 * k) + "px"; }
   function setTool(t) {
-    core.set({ tool: t }); Object.keys(tools).forEach(function (k) { tools[k].classList.toggle("on", k === t); }); tray.hidden = t !== "stamp";
-    if (t === "stamp" && !core.get().stamp) pickStamp(STAMPS[0]);
+    core.set({ tool: t }); Object.keys(tools).forEach(function (k) { tools[k].classList.toggle("on", k === t); }); tray.hidden = t !== "stamp"; fit();
+    if (t === "stamp" && !core.get().stamp) pickStamp(GROUPS[0].list[0]);
   }
-  function pickStamp(id) {
-    var im = stampImgs[id]; if (!im) { im = new Image(); im.src = "ao/sv-" + id + ".svg"; stampImgs[id] = im; }
-    core.set({ stamp: im }); [].forEach.call(tray.children, function (b) { b.classList.toggle("on", b.dataset.id === id); });
+  function pickStamp(st) {
+    var im = stampImgs[st.src]; if (!im) { im = new Image(); im.src = st.src; stampImgs[st.src] = im; }
+    curStamp = st.src; core.set({ stamp: im }); [].forEach.call(grid.children, function (b) { b.classList.toggle("on", b.dataset.src === curStamp); });
+  }
+  function showGroup(i) {
+    curG = i; [].forEach.call(tabs.children, function (b, k) { b.classList.toggle("on", k === i); }); grid.innerHTML = "";
+    GROUPS[i].list.forEach(function (st) { var b = E("button", "", "<img alt='" + st.vi + "' src='" + st.src + "'>"); b.type = "button"; b.dataset.src = st.src; b.title = st.vi; b.setAttribute("aria-label", st.vi); b.onclick = function () { pickStamp(st); }; grid.appendChild(b); });
+    [].forEach.call(grid.children, function (b) { b.classList.toggle("on", b.dataset.src === curStamp); });
   }
   function setColor(c) { core.set({ color: c }); cols.forEach(function (b) { b.classList.toggle("on", b.dataset.c === c); }); if (core.get().tool === "eraser") setTool("pen"); }
   function save() {
@@ -41,7 +46,8 @@
     top.appendChild(und); top.appendChild(red); top.appendChild(btn("dp-i", root.HouseIcons ? HouseIcons.trash : "🗑", "Xoá hết", function () { core.clear(); })); top.appendChild(btn("dp-i go", root.HouseIcons ? HouseIcons.save : "💾", "Lưu và treo tường", save));
     stage = E("div", "dp-stage"); cv = E("canvas", "dp-cv"); stage.appendChild(cv);
     var bar = E("div", "dp-tools"); TOOLS.forEach(function (t) { var b = btn("dp-t", "<i>" + t[1] + "</i><span>" + t[2] + "</span>", t[2], function () { setTool(t[0]); }); tools[t[0]] = b; bar.appendChild(b); });
-    tray = E("div", "dp-tray"); tray.hidden = true; STAMPS.forEach(function (id) { var b = E("button", "", "<img alt='' src='ao/sv-" + id + ".svg'>"); b.type = "button"; b.dataset.id = id; b.onclick = function () { pickStamp(id); }; tray.appendChild(b); });
+    tray = E("div", "dp-trayw"); tray.hidden = true; tabs = E("div", "dp-stabs"); grid = E("div", "dp-tray");
+    GROUPS.forEach(function (g, k) { var b = E("button", "", g.ic + " " + g.vi); b.type = "button"; b.onclick = function () { showGroup(k); }; tabs.appendChild(b); }); tray.appendChild(tabs); tray.appendChild(grid); showGroup(0);
     var pal = E("div", "dp-pal"); COLORS.forEach(function (c) { var b = E("button", "dp-c"); b.type = "button"; b.dataset.c = c; b.style.background = c; b.setAttribute("aria-label", "Màu " + c); b.onclick = function () { setColor(c); }; cols.push(b); pal.appendChild(b); });
     var sz = E("input", "dp-sz"); sz.type = "range"; sz.min = 4; sz.max = 30; sz.value = 10; sz.setAttribute("aria-label", "Cỡ nét"); sz.oninput = function () { core.set({ size: +sz.value }); };
     tplEl = E("div", "dp-tpl"); tplEl.appendChild(E("b", "", "Tô màu:")); var wh = btn("dp-p", "⬜ Trang trắng", "Trang trắng", function () { core.clear(); }); tplEl.appendChild(wh);
@@ -58,7 +64,11 @@
     if (el || gating) return; if (!root.PlaySound) return openReal(); gating = true;
     PlaySound.gate({ title: "Vẽ tranh", emoji: "🎨", onBack: function () { gating = false; }, start: function () { gating = false; openReal(); } });
   }
-  function openReal() { if (el) return; build(); addEventListener("resize", fit); addEventListener("keydown", onKey, true); if (root.PlayMusic) PlayMusic.start({ root: 64, step: .7, wave: "triangle", vol: .045 }); }
-  function close() { if (root.PlayMusic) PlayMusic.stop(); removeEventListener("resize", fit); removeEventListener("keydown", onKey, true); if (el) el.remove(); el = null; tools = {}; cols = []; }
+  /* chặn vuốt-back/zoom của trình duyệt khi bé tô: thêm 1 mục lịch sử, back chỉ đóng màn vẽ */
+  var guarded = false;
+  function onPop() { guarded = false; if (el) close(); }
+  function noGesture(e) { e.preventDefault(); }
+  function openReal() { if (el) return; build(); try { history.pushState({ dp: 1 }, ""); guarded = true; addEventListener("popstate", onPop); } catch (_) {} el.addEventListener("gesturestart", noGesture); el.addEventListener("gesturechange", noGesture); document.documentElement.style.overscrollBehavior = "none"; addEventListener("resize", fit); addEventListener("keydown", onKey, true); if (root.PlayMusic) PlayMusic.start({ root: 64, step: .7, wave: "triangle", vol: .045 }); }
+  function close() { removeEventListener("popstate", onPop); document.documentElement.style.overscrollBehavior = ""; if (guarded) { guarded = false; try { history.back(); } catch (_) {} } if (root.PlayMusic) PlayMusic.stop(); removeEventListener("resize", fit); removeEventListener("keydown", onKey, true); if (el) el.remove(); el = null; tools = {}; cols = []; }
   root.DrawPro = { open: open, close: close };
 })(window);

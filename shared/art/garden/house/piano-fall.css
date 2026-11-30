@@ -43,3 +43,6 @@
 .hp-top{flex-wrap:nowrap}
 @media (orientation:landscape){.hp-kb{height:min(56vh,320px)}.hp-info{bottom:calc(min(56vh,320px) + 24px + env(safe-area-inset-bottom))}}
 .hp-top h2{white-space:nowrap}@media (max-width:520px){.hp-top{gap:8px}.hp-top h2{font-size:16px}.hp-mb{padding:0 12px;font-size:14px}}
+/* header hẹp (iPhone SE 320px): tên bài co lại bằng "…", không tràn; tiêu đề nhường chỗ trước */
+.hp-top>*{min-width:0}.hp-x,.hp-snd{flex:none}.hp-top h2{flex:0 3 auto;overflow:hidden;text-overflow:ellipsis}.hp-mb{flex:0 1 auto;max-width:none}
+@media (max-width:360px){.hp-top{gap:6px}.hp-top h2{font-size:15px}.hp-mb{padding:0 10px;gap:6px;font-size:13px}.hp-x{width:44px;height:44px}}
