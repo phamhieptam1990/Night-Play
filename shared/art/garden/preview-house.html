@@ -73,7 +73,7 @@ var MC=(function(){var el,av,nm,tx,bt,SS=window.speechSynthesis;
 function build(){if(el)return;el=document.createElement("div");el.className="mchat";el.setAttribute("role","dialog");el.setAttribute("aria-label","Linh vật trò chuyện");el.innerHTML="<div class='mc-in'><div class='mc-av' id='mcav'></div><div class='mc-box'><button class='mc-x' type='button' aria-label='Đóng'>✕</button><div class='mc-name' id='mcnm'></div><div class='mc-txt' id='mctx' aria-live='polite'></div><div class='mc-btns' id='mcbt'></div></div></div>";document.body.appendChild(el);av=el.querySelector("#mcav");nm=el.querySelector("#mcnm");tx=el.querySelector("#mctx");bt=el.querySelector("#mcbt");el.querySelector(".mc-x").onclick=close}
 /* ảnh linh vật: thử lần lượt các đường dẫn trong imgs (tranh bé vẽ trước, rồi tranh có sẵn), hết thì dùng biểu tượng */
 function img(box,o){box.innerHTML="";var list=(o.imgs||[]).slice();function next(){var u=list.shift();if(!u){box.innerHTML="<span class='mc-em'>"+(o.emoji||"🙂")+"</span>";return}var im=new Image();im.alt="";im.onerror=next;im.onload=function(){box.innerHTML="";box.appendChild(im)};im.src=u}next()}
-var WHO="def";function speak(t){if(window.Voice)Voice.say(t,WHO,"vi")}
+var WHO="def";function speak(t){if(window.Voice)(Voice.speak||Voice.say)(t,WHO,"vi")}
 function say(t,btns){build();tx.textContent=t;bt.innerHTML="";(btns||[]).forEach(function(b){var x=document.createElement("button");x.type="button";x.textContent=b[0];if(b[2])x.className=b[2];x.onclick=function(){b[1](x)};bt.appendChild(x)});el.classList.add("on")}
 function open(o){build();WHO=o.who||"def";nm.textContent=o.name||"";img(av,o);say(o.text,o.btns);if(o.speak)speak(o.text)}
 function close(){if(el)el.classList.remove("on");if(window.Voice)Voice.stop()}
