@@ -3,6 +3,8 @@
   WorldGuide.init({
     key: "vuonthu", lang: function () { return "vi"; }, btn: { mode: "hud" },
     steps: [
+      { sel: ".egg-b.egg", act: "tap", ic: ["gift"], t: "Chạm trứng để ấp nở thú con" },
+      { sel: "#dexBtn", act: "tap", ic: ["star"], t: "Sổ thú con của em" },
       { sel: ".pen:not(.lock)", act: "tap", ic: ["play"], t: "Chạm chuồng để chơi với thú" },
       { sel: ".pen .gift", act: "look", ic: ["gift"], t: "Có quà đang chờ" },
       { sel: ".pen.lock", act: "look", ic: ["book"], t: "Học bài để mở chuồng" },

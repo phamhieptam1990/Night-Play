@@ -31,9 +31,10 @@
       if (i === 0 && V.gift(V.curGrade())) b.appendChild(el("span", "gift", WK().svg("gift")));
     } else if (wait) b.appendChild(el("span", "ufx-ready", "🎁"));
     else b.appendChild(el("span", "lockb", '<img src="' + V.ART + 'khoa.svg" alt=""><b>' + (it.i + 1) + "</b>"));
+    if (open && it.done) b.appendChild(V.eggBadge(it));
     if (open) b.appendChild(el("span", "wbtn", Wardrobe.ICON)).setAttribute("role", "button"), b.lastChild.setAttribute("aria-label", "Đổi trang phục");
     b.onclick = function (e) {
-      if (e.target.closest(".wbtn")) return Wardrobe.pick({ game: "vt", subj: "tviet", G: V.curGrade(), i: i, owner: false, base: V.NB + a + ".svg", onPick: V.build });
+      if (e.target.closest(".egg-b")) return; if (e.target.closest(".wbtn")) return Wardrobe.pick({ game: "vt", subj: "tviet", G: V.curGrade(), i: i, owner: false, base: V.NB + a + ".svg", onPick: V.build });
       if (wait) return UnlockFx.celebrate({ title: it.name, img: V.NB + a + ".svg", done: function () { UnlockFx.mark("vt", V.curGrade() + ":" + it.id); V.build(); } });   /* tự mở quà: chạm hộp 3 lần */
       if (open && !it.done) V.testPopup(it); else if (open) { if (V.sfx) V.sfx(); V.playPopup(it); } else V.lockPopup(it);
     };

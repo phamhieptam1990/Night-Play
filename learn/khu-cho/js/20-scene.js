@@ -41,5 +41,6 @@
     const W = ["meo", "gau", "heo", "tho", "meo", "gau"];
     W.forEach((n, i) => { h += '<span class="walk w' + (i % 2) + '" style="--d:' + (16 + i * 5) + "s;--o:" + -i * 6 + 's"><img src="' + A + "1/khach-" + n + '-vui.svg" alt=""></span>'; });
     st.innerHTML = h;
+    if (KC.queue) KC.queue();
   };
 })();
