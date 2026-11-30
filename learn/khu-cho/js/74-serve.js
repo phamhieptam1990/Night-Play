@@ -1,7 +1,7 @@
 /* PHỤC VỤ KHÁCH: khách nhiều nước xếp hàng (số khách theo hạng quán; mỗi 5 khách là "giờ cao điểm" 3 khách cùng lúc), chỉ nói tiếng Anh, có thanh kiên nhẫn. Chạm khách → nghe đơn → chạm món lên khay → bấm chuông. Đúng: xu tip + quà lưu niệm. */
 (function () {
   "use strict";
-  const A = "../quan-kem/art/g1/khach-", el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+  const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
   const say = t => { try { if (window.NPTTS) NPTTS.speak(t, { lang: "en" }); } catch (e) {} };
   KC.el = el; KC.say = say;
   KC.serve = onEnd => {
@@ -19,7 +19,7 @@
     const fill = () => { const w = want(); while (cs.length < w) cs.push(mk()); if (sel < 0 || !cs[sel]) sel = 0; };
     const paintHead = () => { const w = KC.wal(), nx = KC.nextLv(), ev = KC.event(); head.innerHTML = '<b>Shop Lv ' + lv + '</b><span>🪙 ' + w.coins + '</span><span>🧑 ' + w.served + (nx ? "/" + nx : "") + "</span>" +
       (KC.night() ? '<em class="kcx-tag">🌙 Night market ×2</em>' : "") + (ev ? '<em class="kcx-tag">' + ev.ic + " " + ev.name + " ×2</em>" : "") + (sinceRush >= 4 ? '<em class="kcx-tag rush">🔔 Rush hour!</em>' : ""); };
-    const paintRow = () => { row.innerHTML = ""; cs.forEach((c, i) => { const b = el("button", "kcx-c" + (i === sel ? " on" : "") + (c.vip ? " vip" : ""), '<span class="kcx-pet"><img alt="" style="filter:' + KC.tint(c.n.id) + '" src="' + A + c.n.pet + "-" + c.mood + '.svg">' + KC.garb(c.n.id) + '</span><i class="fl">' + c.n.flag + '</i><s><u style="width:' + Math.max(0, c.p * 100).toFixed(0) + "%;background:" + (c.p > .5 ? "#4DB04A" : c.p > .25 ? "#FFB020" : "#E8445C") + '"></u></s>');
+    const paintRow = () => { row.innerHTML = ""; cs.forEach((c, i) => { const b = el("button", "kcx-c" + (i === sel ? " on" : "") + (c.vip ? " vip" : ""), '<span class="kcx-pet"><img alt="" src="art/khach-' + c.n.id + "-" + c.mood + '.svg"></span><i class="fl">' + c.n.flag + '</i><s><u style="width:' + Math.max(0, c.p * 100).toFixed(0) + "%;background:" + (c.p > .5 ? "#4DB04A" : c.p > .25 ? "#FFB020" : "#E8445C") + '"></u></s>');
       b.type = "button"; b.onclick = () => { if (busy) return; sel = i; tray = {}; paintAll(); hear(); }; row.appendChild(b); }); };
     const hear = () => { const c = cs[sel]; if (c) say(c.n.say + " " + c.o.text); };
     const paintBub = () => { const c = cs[sel]; bub.innerHTML = c ? '<p>“' + c.o.text + '”</p><button type="button" class="kcx-ear" aria-label="Listen">🔊</button><small>' + c.n.name + " · " + c.n.from + "</small>" : ""; const e = bub.querySelector(".kcx-ear"); if (e) e.onclick = hear; };
