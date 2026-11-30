@@ -12,7 +12,7 @@ function speak(){
     };
   let txt = b.speak != null ? String(b.speak).replace(EMO, " ").replace(/[×+−÷=%]/g, c => map[c]).replace(/(\d)\s*-\s*(?=\d)/g, "$1" + map["−"]).replace(/\s+/g,
     " ").trim() : cleanSpeak(b.q).replace(/[×+−÷=%]/g, c => map[c]).replace(/\?/g, " ")   /* dấu ? không đọc thành chữ */.replace(/_+/g, vi ? " chỗ trống " : " blank ");
-  if(b.speak == null && subj === "tanh" && grade <= 2) txt = vi ? "Đây là gì?" : "What is this?";
+  if(b.speak == null && subj === "tanh" && grade <= 2 && new RegExp(EMO.source, "u").test(String(b.q))) txt = vi ? "Đây là gì?" : "What is this?";   /* chỉ câu CÓ HÌNH (đọc tên hình sẽ lộ đáp án); câu chữ như “How old are you?” thì đọc đúng câu */
   if(window.Voice){ if((subj === "tanh" ? vi : subj === "tviet" && !vi) && !b.speakLang && Voice.sayMix){ Voice.sayMix(txt, subj, vi ? "vi" : "en", { fail: why => {
     if(why === "novoice") LM.say(T[lang].noVoice); } }); return; }
     /* giọng chung: tệp thu sẵn nếu có, không thì giọng máy tốt nhất + cao độ riêng từng nhân vật (learn/voice.js) */
