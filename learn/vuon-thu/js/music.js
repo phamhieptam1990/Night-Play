@@ -5,10 +5,11 @@
   "use strict";
   const T = {
     garden: { bpm: 88, swing: .1, vol: 1, root: 60, prog: [[0, 4, 7, 11], [-3, 0, 4, 7], [-7, -3, 0, 4], [-5, -1, 2, 5]], mel: [0, 2, 4, 7, 9, 12, 14], wave: "triangle", p: .6 },
+    lotus: { bpm: 122, swing: .12, vol: 1, root: 67, prog: [[0, 4, 7], [-3, 0, 4], [-7, -3, 0], [-5, -1, 2]], mel: [0, 2, 4, 7, 9, 12, 14, 16], wave: "triangle", p: .85 },   /* Nhảy lá sen: vui, nảy, nhanh dần theo quãng đường */
     play: { bpm: 112, swing: 0, vol: .95, root: 64, prog: [[0, 4, 7], [5, 9, 12], [7, 11, 14], [0, 4, 7]], mel: [0, 2, 4, 7, 9, 12, 14, 16], wave: "sine", p: .75 }
   };
   let AC = null, mg = null, timer = 0, th = "garden", step = 0, nextT = 0, on = false, duckT = 0, cur = "";
-  const hz = m => 440 * Math.pow(2, (m - 69) / 12), want = () => document.querySelector(".hx") ? "play" : "garden", okSound = () => !window.PlaySound || PlaySound.on();
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12), want = () => document.querySelector(".hx .lt-cv") ? "lotus" : document.querySelector(".hx") ? "play" : "garden", okSound = () => !window.PlaySound || PlaySound.on();
   function ctx() {
     if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); mg = AC.createGain(); mg.gain.value = .9; const lp = AC.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 3400; mg.connect(lp); lp.connect(AC.destination); } catch (e) { return null; } }
     if (AC.state === "suspended") { try { AC.resume(); } catch (e) {} } return AC;
@@ -31,7 +32,7 @@
   function tick() {
     if (on && !okSound()) { stop(); return; }   /* tắt loa (HUD) → dừng ngay, không cần đăng ký sự kiện */
     if (!on || !AC || document.hidden) return; const n = want(); if (n !== cur) { cur = n; th = n; step = 0; }
-    const c = T[th], dur = 60 / c.bpm / 4; if (nextT < AC.currentTime) nextT = AC.currentTime + .05;
+    const c = T[th], L = window.VT && VT.lotusState, dur = 60 / (c.bpm + (th === "lotus" && L && L.NR ? 30 * Math.max(0, Math.min(1, L.pos / L.NR)) : 0)) / 4;   /* lotus: nhịp nhanh dần */ if (nextT < AC.currentTime) nextT = AC.currentTime + .05;
     while (nextT < AC.currentTime + .4) { play(step, nextT + (step % 2 ? dur * c.swing : 0)); nextT += dur; step++; }
   }
   /* MỞ KHOÁ ÂM THANH: trình duyệt (nhất là iPad/Safari) chỉ cho AudioContext chạy trong một cú CHẠM THẬT (click / touchend / pointerup, KHÔNG phải pointerdown) → mỗi cú chạm như vậy đều resume() và phát một tiếng im lặng để mở khoá */
