@@ -17,14 +17,17 @@
     const finish = w => { if (ended) return; ended = true; run = false; o.onEnd({ win: w, score: P.score, hearts: P.hearts, ok: P.ok, wrong: P.wrong }); };
     const hit = why => { (P.why = P.why || []).push(why || "?"); if (P.shield > 0) { P.shield = 0; P.inv = 1; pop("Shield!", P.x, .7, "#9EE3FF"); SFX.up(); hud(); return; } P.hearts--; P.fall = .9; P.inv = 2; P.combo = 0; P.shake = .35; SFX.hit(); hud(); if (P.hearts <= 0) setTimeout(() => finish(false), 700); };
     const gain = (n, wx, wy, food) => { P.combo++; P.ct = 2.2; const m = mult(); P.score += n * m; SFX.star(); spark(wx, wy, food ? "#FF8FA3" : "#FFD24D", food ? 18 : 6); if (food) { spark(wx, wy, "#7BD36B", 8); pop("Yum! +" + n * mult(), wx / cv.width, .5, "#FFE08A"); P.shake = Math.max(P.shake, .08); } if (P.combo % 6 === 0) pop("x" + mult() + "!", P.x, .55, "#FFD24D"); hud(); };
-    const kx = e => { const r = cv.getBoundingClientRect(); return (e.clientX - r.left) / r.width; };
-    cv.onpointerdown = e => { cv.setPointerCapture && cv.setPointerCapture(e.pointerId); down = { x: kx(e), t: performance.now(), moved: 0 }; st0 = P.tx; };
-    cv.onpointermove = e => { if (!down) return; const dx = kx(e) - down.x; down.moved = Math.max(down.moved, Math.abs(dx)); P.tx = Math.max(0, Math.min(1, st0 + dx * 1.25)); };
-    cv.onpointerup = () => { if (down && down.moved < .03 && performance.now() - down.t < 280) jump(); down = null; };
+    const kx = e => { const r = cv.getBoundingClientRect(); return (e.clientX - r.left) / r.width; }, ky = e => { const r = cv.getBoundingClientRect(); return (e.clientY - r.top) / r.height; };
+    cv.onpointerdown = e => { cv.setPointerCapture && cv.setPointerCapture(e.pointerId); down = { x: kx(e), y: ky(e), t: performance.now(), moved: 0, jumped: 0 }; st0 = P.tx; };
+    cv.onpointermove = e => { if (!down) return; const dx = kx(e) - down.x; down.moved = Math.max(down.moved, Math.abs(dx)); P.tx = Math.max(0, Math.min(1, st0 + dx * 1.25)); P.lastIn = P.t;
+      const dy = ky(e) - down.y; down.moved = Math.max(down.moved, Math.abs(dy) * .6);
+      if (!down.jumped && dy < -.07 && performance.now() - down.t < 450) { down.jumped = 1; jump(); down.y = ky(e); }   /* VUỐT LÊN = nhảy (không cần nút) */ };
+    cv.onpointerup = () => { if (down && !down.jumped && down.moved < .05 && performance.now() - down.t < 300) jump(); down = null;   /* chạm nhanh = nhảy (dung sai rộng hơn cho ngón tay) */ };
+    cv.onpointercancel = cv.onlostpointercapture = () => { down = null; };   /* hệ thống huỷ chạm → không kẹt trạng thái kéo */
     function jump() { if (P.jt <= 0 && P.fall <= 0) { P.jt = 1.0; SFX.jump(); } }
     const H = { l: 0, r: 0 }, KEYS = { ArrowLeft: "l", a: "l", A: "l", ArrowRight: "r", d: "r", D: "r" }, JK = { " ": 1, ArrowUp: 1, w: 1, W: 1 };
     const kd = e => { if (KEYS[e.key]) { H[KEYS[e.key]] = 1; e.preventDefault(); } else if (JK[e.key]) { jump(); e.preventDefault(); } }, ku = e => { if (KEYS[e.key]) H[KEYS[e.key]] = 0; };
-    addEventListener("keydown", kd); addEventListener("keyup", ku);
+    addEventListener("keydown", kd); addEventListener("keyup", ku); const kb = () => { H.l = 0; H.r = 0; }; addEventListener("blur", kb);
     function step(dt) {
       const w0 = T.wave(P.D); P.t += dt; if (P.shake > 0) P.shake -= dt; if (P.ct > 0 && (P.ct -= dt) <= 0) { P.combo = 0; hud(); }
       const sp = M.speed * (P.fall > 0 ? .3 : 1) * (P.boost > 0 ? 1.45 : 1) * (1 + .6 * Math.min(1, P.D / M.len)); P.sp = 1 + .6 * Math.min(1, P.D / M.len); const zn = Math.floor(P.D / M.len * 3); if (zn > (P.zn || 0)) { P.zn = zn; pop(["", "Jungle Slide!", "Night Party!"][zn] || "Faster!", .5, .42, "#FFE08A"); pop("Faster!", P.x, .55, "#FF8FA3"); SFX.boost(); P.shake = Math.max(P.shake, .15); } P.D += sp * dt; if (P.boost > 0) P.boost -= dt; if (P.shield > 0) P.shield -= 0; if (P.magnet > 0) P.magnet -= dt;
@@ -33,6 +36,8 @@
       if (P.jt > 0) P.jt -= dt;
       const w1 = T.wave(P.D); const sl = w1 - w0; if (P.fall <= 0 && P.jt <= 0 && (P.slope || 0) > 0 && sl <= 0 && w1 > 1.0) { P.jt = .6; P.score += 2 * mult(); pop("Wave!", P.x, .62, "#9EE3FF"); SFX.jump(); spark(P.x * cv.width, cv.height * .78, "#fff", 14); }
       P.slope = sl;
+      if (H.l || H.r) P.lastIn = P.t;
+      if (P.t - (P.lastIn || 0) > 1.0 && !down) P.tx += (T.cx(P.D) - P.tx) * Math.min(1, dt * 1.4);   /* bé thôi lái >1 giây: nhẹ nhàng quay về giữa đường (không trôi sang một bên mãi) */
       if (H.l || H.r) P.tx = Math.max(0, Math.min(1, P.tx + (H.r - H.l) * 1.15 * (P.sp || 1) * dt));
       const dx = P.tx - P.x, mv = Math.max(-1.7 * P.sp * dt, Math.min(1.7 * P.sp * dt, dx)); if (P.fall <= 0) { P.x += mv; P.lean += (mv / dt * .5 - P.lean) * Math.min(1, dt * 8); }
       if (P.fall > 0) { P.fall -= dt; if (P.fall <= 0 && P.hearts > 0) P.x = P.tx = T.cx(P.D); return; }
@@ -55,6 +60,6 @@
     function loop(ts) { if (last && ts - last > 0) { const gp = ts - last; if (gp > (KC.slideMax || 0)) KC.slideMax = gp; if (gp > 50) KC.slideJank = (KC.slideJank || 0) + 1; } const raw = (ts - (last || ts)) / 1000, dt = Math.min(.05, raw);
       if (run && raw > 0 && raw < .5) { P.fa = (P.fa || .016) * .95 + raw * .05; P.fc = (P.fc || 0) + 1; if (P.fc > 50 && P.fa > .034 && (P.q || 0) < 2) { P.q = (P.q || 0) + 1; P.fc = 0; P.fa = .016; if (o.onQuality) o.onQuality(P.q); } }   /* tự giảm chất lượng khi máy yếu (<30 khung/giây) */ last = ts; if (run) step(dt); KC.slideDraw(cv, M, P, dt); if (!(ended && !run && P.hearts > 0 && false)) raf = requestAnimationFrame(loop); }
     hud(); pop("GO!", .5, .45, "#7BD36B"); SFX.up(); raf = requestAnimationFrame(loop);
-    return { stop: () => { cv.style.filter = ""; run = false; ended = true; cancelAnimationFrame(raf); removeEventListener("keydown", kd); removeEventListener("keyup", ku); }, hold: (k, v) => { H[k] = v ? 1 : 0; }, jump: jump, pause: v => { run = !v; last = 0; } };
+    return { stop: () => { cv.style.filter = ""; run = false; ended = true; cancelAnimationFrame(raf); removeEventListener("keydown", kd); removeEventListener("keyup", ku); removeEventListener("blur", kb); }, hold: (k, v) => { H[k] = v ? 1 : 0; }, jump: jump, pause: v => { run = !v; last = 0; } };
   };
 })();
