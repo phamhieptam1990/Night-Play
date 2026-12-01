@@ -13,7 +13,7 @@
     let G = null, alive = true; try { KC.slideLast = localStorage.getItem("kc:slide:pet") || ""; } catch (e) {}
     const close = () => { alive = false; if (G) G.stop(); ov.remove(); document.removeEventListener("visibilitychange", vis); if (back) back(); }; x.onclick = close;
     const vis = () => { if (G) G.pause(document.hidden); }; document.addEventListener("visibilitychange", vis);
-    const fit = () => { const r = wrap.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); cv.width = Math.max(10, r.width * d); cv.height = Math.max(10, r.height * d); }; fit();
+    const fit = () => { const r = wrap.getBoundingClientRect(), d = Math.min(1.5, devicePixelRatio || 1, 560 / Math.max(1, r.width)) * (KC.slideQM || 1);   /* trần ~560px ngang: nhẹ cho điện thoại, CSS tự phóng to */ cv.width = Math.max(10, r.width * d); cv.height = Math.max(10, r.height * d); }; fit();
     if (window.ResizeObserver) new ResizeObserver(fit).observe(wrap);
     hudEl.innerHTML = '<div class="sl-top"><b class="sl-h"></b><span class="sl-s"></span></div><div class="sl-row"><span class="sl-c"></span><span class="sl-sp"></span><span class="sl-p"></span></div><div class="sl-bar"><i></i></div><p class="sl-say"></p>';
     const q = k => hudEl.querySelector(k), hH = q(".sl-h"), hS = q(".sl-s"), hB = q(".sl-bar i"), hT = q(".sl-say"), hC = q(".sl-c"), hP = q(".sl-p"), hV = q(".sl-sp");
@@ -30,7 +30,7 @@
     };
     const pets = KC.slideT.pets(); let pick = Math.max(0, pets.findIndex(p => p.key === (KC.slideLast || "")));
     const rider = () => { const p = pets[pick]; if (!p) return null; const im = new Image(); im.src = p.src; return { img: im, f: p.f }; };
-    const start = () => { if (!alive) return; cover.className = "sl-cover"; cover.innerHTML = ""; onHud({ hearts: 3, score: 0, combo: 0, mult: 1, cp: 0, pct: 0, banner: "" }); G = KC.slidePlay(cv, { g: KC.curGrade(), onHud: onHud, onEnd: onEnd, say: say, rider: rider() }); };
+    const start = () => { if (!alive) return; cover.className = "sl-cover"; cover.innerHTML = ""; onHud({ hearts: 3, score: 0, combo: 0, mult: 1, cp: 0, pct: 0, banner: "" }); G = KC.slidePlay(cv, { g: KC.curGrade(), onHud: onHud, onEnd: onEnd, say: say, rider: rider(), onQuality: q => { KC.slideQ = q; KC.slideQM = [1, .75, .55][q]; fit(); } }); };
     cover.className = "sl-cover on"; cover.innerHTML = '<div class="sl-card"><p class="kcx-ask">Drag to steer · tap to JUMP!</p><p class="kcx-sub">← → / A D steer · Space / ↑ jump · stars · boost · shield · magnet</p><div class="kcx-acts"></div></div>';
     const go = el("button", "kcx-go", "Go!"); go.type = "button"; go.onclick = () => { say("Let's slide!"); start(); }; cover.querySelector(".kcx-acts").appendChild(go);
     const row = el("div", "sl-pets"); if (pets.length) { cover.querySelector(".sl-card").insertBefore(row, cover.querySelector(".kcx-acts")); cover.querySelector(".sl-card").insertBefore(el("p", "kcx-sub", "Pick your pet"), row);

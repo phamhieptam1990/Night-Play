@@ -14,6 +14,8 @@
   V.lotusPlan = (g, n) => {
     const syl = g >= 3, bank = sh(syl ? WS.filter(w => g >= 5 || w[1].split("|").length < 3 || Math.random() < .35) : W2), allSyl = [].concat.apply([], WS.map(w => w[1].split("|")));
     const pool = (kind, i) => syl ? allSyl : (i === 0 ? ONS : RIM);
-    return bank.slice(0, n).map(w => ({ w: w[0], ic: w[2], units: rows(w[1].split("|"), syl ? "s" : "o", pool) }));
+    const names = (syl ? WS : W2).map(x => x[0]);
+    return bank.slice(0, n).map(w => { const bad = sh(names.filter(x => x !== w[0])).slice(0, 2), o = sh([w[0]].concat(bad));
+      return { w: w[0], ic: w[2], units: rows(w[1].split("|"), syl ? "s" : "o", pool), wordRow: { ans: w[0], opts: o, lane: o.indexOf(w[0]) } }; });   /* wordRow: hàng nhận mặt chữ (chọn TỪ đúng với hình) */
   };
 })(window.VT);

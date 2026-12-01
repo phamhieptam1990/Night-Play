@@ -25,3 +25,5 @@
 /* MÁY TÍNH / MÀN RỘNG: khung là một cột dọc ở giữa, hai bên vẫn thấy cảnh vườn */
 @media (min-width:640px){.hx.gf .hx-card.gf-card{left:0;right:0;margin:0 auto;width:min(560px,100vw)}}
 @media (orientation:landscape) and (max-height:520px) and (min-width:640px){.hx.gf .hx-card.gf-card{width:min(760px,100vw)}}
+/* ĐANG Ở MÀN TOÀN KHUNG của hoạt động: nền cảnh vườn của khung đã tự có, tắt cảnh chính + HUD phía sau cho nhẹ */
+body:has(.hx.gf) #stage,body:has(.hx.gf) .wk-hud{display:none!important}

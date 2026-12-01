@@ -26,6 +26,7 @@
   /* cảnh đứng hai bên: chọn đồ vật theo vùng + số ngẫu nhiên ổn định (xem 85-slide-props.js) */
   const PL = [["palm", "umbrella", "palm", "lounger", "hut", "bush", "umbrella", "palm"], ["jtree", "jtree", "bush", "bamboo", "rock", "jtree", "bush", "bamboo"], ["lamp", "tent", "lamp", "balloons", "lamp", "tent", "lamp", "balloons"]];
   S.scenery = (c, k, side, u, q, t) => {
-    const h = S.hash(k * 2 + (side > 0 ? 1 : 0)), f = KC.slideProps[PL[q.z][Math.floor(S.hash(k * 3 + side) * 8)]]; if (h < .08 || !f) return; f(c, u, k + (side > 0 ? 7 : 0), t);
+    const h = S.hash(k * 2 + (side > 0 ? 1 : 0)); if (u < 14) { c.fillStyle = ["#3FB04A", "#2F8F45", "#8E6BFF"][q.z]; c.beginPath(); c.arc(0, -u * .9, u * .55, 0, 6.3); c.fill(); return; }   /* xa: chấm màu thay cho vật chi tiết (nhẹ) */
+    const f = KC.slideProps[PL[q.z][Math.floor(S.hash(k * 3 + side) * 8)]]; if (h < .08 || !f) return; f(c, u, k + (side > 0 ? 7 : 0), t);
   };
 })();

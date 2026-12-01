@@ -13,3 +13,5 @@
 .lt-acts{display:flex;gap:8px;justify-content:center}.lt-st{display:flex;justify-content:center;gap:6px;font-size:42px;color:#ddd}.lt-st i{font-style:normal}.lt-st i.on{color:#FFC83D}
 .gf .ac-grid>.ac-a:last-child:nth-child(odd){grid-column:1/-1}
 .ac-body:has(.lt-cover.on) .lt-hud{visibility:hidden}
+.lt-q{margin:0;max-width:min(92%,420px);padding:8px 44px 8px 14px!important;font:900 clamp(15px,4.4vw,19px)/1.25 system-ui!important;text-align:left}.lt-q .hx-spk{right:4px;margin-top:-18px;width:36px;height:36px}
+.lt-bar,.lt-q{display:none}.lt-card{position:relative;padding-right:64px}.lt-card .hx-spk{position:absolute;right:8px;top:50%;margin-top:-20px}

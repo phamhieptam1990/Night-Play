@@ -6,7 +6,7 @@
     g.gain.exponentialRampToValueAtTime(.001, A.currentTime + du); o.connect(g); g.connect(A.destination); o.start(); o.stop(A.currentTime + du); } catch (e) {} };
   const SFX = { star: () => tone(880, .1), good: () => { tone(660, .12); setTimeout(() => tone(990, .18), 110); }, hit: () => tone(140, .3, "sawtooth"), splash: () => { try { const A = KC.slideAC || (KC.slideAC = new (window.AudioContext || window.webkitAudioContext)()), n = A.sampleRate * .7, b = A.createBuffer(1, n, A.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2); const sr = A.createBufferSource(), g = A.createGain(); g.gain.value = .12; sr.buffer = b; sr.connect(g); g.connect(A.destination); sr.start(); } catch (e) {} }, jump: () => tone(520, .12, "triangle"), boost: () => tone(300, .35, "square"), up: () => tone(1200, .15) };
   KC.slidePlay = (cv, o) => {
-    const M = T.build(o.g), P = { D: 0, x: .5, tx: .5, lean: 0, jt: 0, boost: 0, shield: 0, magnet: 0, fall: 0, inv: 0, hearts: 3, score: 0, combo: 0, ct: 0, t: 0, shake: 0, ok: 0, wrong: 0, stars: 0, fx: [], txt: [], hint: {}, crash: 0, drops: [], sp: 1, rider: o.rider || null };
+    const M = T.build(o.g), P = { D: 0, x: .5, tx: .5, lean: 0, jt: 0, boost: 0, shield: 0, magnet: 0, fall: 0, inv: 0, hearts: 3, score: 0, combo: 0, ct: 0, t: 0, shake: 0, ok: 0, wrong: 0, stars: 0, fx: [], txt: [], hint: {}, crash: 0, drops: [], sp: 1, rider: o.rider || null, q: KC.slideQ || 0 };
     KC.slideP = P; KC.slideM = M;
     let run = true, ended = false, last = 0, raf = 0, banner = "", down = null, st0 = .5;
     const mult = () => Math.min(5, 1 + Math.floor(P.combo / 6)), say = o.say;
@@ -51,7 +51,8 @@
       if (nb !== banner) { banner = nb; hud(); if (nx && nb) say(nb); }
       if (D >= M.len) finish(true);
     }
-    function loop(ts) { const dt = Math.min(.05, (ts - (last || ts)) / 1000); last = ts; if (run) step(dt); KC.slideDraw(cv, M, P, dt); if (!(ended && !run && P.hearts > 0 && false)) raf = requestAnimationFrame(loop); }
+    function loop(ts) { const raw = (ts - (last || ts)) / 1000, dt = Math.min(.05, raw);
+      if (run && raw > 0 && raw < .5) { P.fa = (P.fa || .016) * .95 + raw * .05; P.fc = (P.fc || 0) + 1; if (P.fc > 50 && P.fa > .034 && (P.q || 0) < 2) { P.q = (P.q || 0) + 1; P.fc = 0; P.fa = .016; if (o.onQuality) o.onQuality(P.q); } }   /* tự giảm chất lượng khi máy yếu (<30 khung/giây) */ last = ts; if (run) step(dt); KC.slideDraw(cv, M, P, dt); if (!(ended && !run && P.hearts > 0 && false)) raf = requestAnimationFrame(loop); }
     hud(); raf = requestAnimationFrame(loop);
     return { stop: () => { cv.style.filter = ""; run = false; ended = true; cancelAnimationFrame(raf); removeEventListener("keydown", kd); removeEventListener("keyup", ku); }, hold: (k, v) => { H[k] = v ? 1 : 0; }, jump: jump, pause: v => { run = !v; last = 0; } };
   };
