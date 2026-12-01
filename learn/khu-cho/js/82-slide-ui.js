@@ -1,7 +1,7 @@
 /* TRƯỢT NƯỚC · khung màn hình (cùng khung .kcx với các màn Khu Chợ), HUD (tim, sao, thanh quãng đường, câu "Catch the …!"), màn bắt đầu/kết thúc, thưởng xu, và lối vào: chạm đài phun nước. */
 (function () {
   "use strict";
-  const el = KC.el, say = KC.say, ico = n => PI.svg(n);
+  const el = KC.el, say = () => {}, ico = n => PI.svg(n);
   KC.slide = back => {
     const ov = el("div", "kcx"), card = el("div", "kcx-card sl"), x = el("button", "kcx-x"), wrap = el("div", "sl-wrap"), cv = el("canvas", "sl-cv"), hudEl = el("div", "sl-hud"), cover = el("div", "sl-cover");
     x.type = "button"; x.setAttribute("aria-label", "Close"); card.appendChild(el("h2", "", "Water slide")); card.appendChild(wrap); card.appendChild(x);
@@ -25,19 +25,19 @@
       say(r.win ? "Splash! You did it!" : "Oh no! Try again!");
       if (/[?&]perf/.test(location.search)) { const fp = document.createElement("div"); fp.className = "sl-fps"; (typeof wrap !== "undefined" ? wrap : body).appendChild(fp); let n = 0, t0 = performance.now(); (function tk() { n++; const t = performance.now(); if (t - t0 > 1000) { fp.textContent = n + " fps · canvas " + cv.width + "x" + cv.height + " · q" + (window.KC && KC.slideQ || 0) + " · worst " + Math.round(KC.slideMax || 0) + "ms · jank " + (KC.slideJank || 0); KC.slideMax = 0; n = 0; t0 = t; } if (document.body.contains(fp)) requestAnimationFrame(tk); })(); }   /* ?perf=1 → hiện số khung hình/giây để báo lag */
     cover.className = "sl-cover on"; cover.innerHTML = '<div class="sl-card"><p class="kcx-ask">' + (r.win ? "Splash! You did it!" : "Oh no! You fell!") + '</p><div class="sl-st">' + [1, 2, 3].map(i => '<i class="' + (i <= st ? "on" : "") + '">' + ico("star") + "</i>").join("") +
-        '</div><p class="kcx-sub">Score ' + r.score + " · words " + r.ok + " · " + ico("coin") + " +" + coins + '</p><div class="kcx-acts"></div></div>';
+        '</div><p class="kcx-sub">Score ' + r.score + " · " + ico("coin") + " +" + coins + '</p><div class="kcx-acts"></div></div>';
       const a = el("button", "kcx-clr", "Slide again"), d = el("button", "kcx-go", "Done"); a.type = d.type = "button"; d.onclick = close; a.onclick = () => { if (G) G.stop(); start(); };
       cover.querySelector(".kcx-acts").appendChild(a); cover.querySelector(".kcx-acts").appendChild(d);
     };
     const pets = KC.slideT.pets(); let pick = Math.max(0, pets.findIndex(p => p.key === (KC.slideLast || "")));
     const rider = () => { const p = pets[pick]; if (!p) return null; const im = new Image(); im.src = p.src; return { img: im, f: p.f }; };
     const start = () => { if (!alive) return; cover.className = "sl-cover"; cover.innerHTML = ""; onHud({ hearts: 3, score: 0, combo: 0, mult: 1, cp: 0, pct: 0, banner: "" }); G = KC.slidePlay(cv, { g: KC.curGrade(), onHud: onHud, onEnd: onEnd, say: say, rider: rider(), onQuality: q => { KC.slideQ = q; KC.slideQM = [1, .75, .55][q]; fit(); } }); };
-    cover.className = "sl-cover on"; cover.innerHTML = '<div class="sl-card"><p class="kcx-ask">Drag to steer · tap to JUMP!</p><p class="kcx-sub">← → / A D steer · Space / ↑ jump · stars · boost · shield · magnet</p><div class="kcx-acts"></div></div>';
+    cover.className = "sl-cover on"; cover.innerHTML = '<div class="sl-card"><p class="kcx-ask">Drag to steer · tap to JUMP!</p><p class="kcx-sub">← → / A D steer · Space / ↑ jump · eat fruit & drinks · stars · shield</p><div class="kcx-acts"></div></div>';
     const go = el("button", "kcx-go", "Go!"); go.type = "button"; go.onclick = () => { KC.slideWarm(); say("Let's slide!"); start(); }; cover.querySelector(".kcx-acts").appendChild(go);
     const row = el("div", "sl-pets"); if (pets.length) { cover.querySelector(".sl-card").insertBefore(row, cover.querySelector(".kcx-acts")); cover.querySelector(".sl-card").insertBefore(el("p", "kcx-sub", "Pick your pet"), row);
       const paint = () => { row.innerHTML = ""; pets.slice(0, 12).forEach((p, i) => { const b = el("button", "sl-pet" + (i === pick ? " on" : ""), '<img alt="" src="' + p.src + '" style="filter:' + p.f + '">'); b.type = "button"; b.setAttribute("aria-label", p.name); b.onclick = () => { pick = i; try { localStorage.setItem("kc:slide:pet", p.key); } catch (e) {} paint(); }; row.appendChild(b); }); }; paint(); }
     else cover.querySelector(".sl-card").insertBefore(el("p", "kcx-sub", "Hatch a pet in the Pet Zoo to ride with it!"), cover.querySelector(".kcx-acts"));
   };
   /* lối vào: chạm đài phun nước ngoài cảnh (không khi đang có màn khác mở) */
-  document.addEventListener("click", e => { const f = e.target.closest && e.target.closest(".plaza"); if (f && !document.querySelector(".kcx,.wk-ov")) { KC.say("Water slide!"); KC.slide(); } });
+  document.addEventListener("click", e => { const f = e.target.closest && e.target.closest(".plaza"); if (f && !document.querySelector(".kcx,.wk-ov")) { KC.slide(); } });
 })();

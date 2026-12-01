@@ -51,7 +51,7 @@
       S.ht = (S.ht || 0) + dt; if (S.ht > .15) { S.ht = 0; hud(); }
     }
     function loop(ts) { const dt = Math.min(.05, (ts - (lastT || ts)) / 1000); lastT = ts; if (run) step(dt); V.lotusDraw(cv, S, dt); raf = requestAnimationFrame(loop); }
-    V.lotusState = S; hud(); o.say("Nhảy lá sen, ăn thật nhiều sao nhé!"); raf = requestAnimationFrame(loop);
+    V.lotusState = S; hud(); raf = requestAnimationFrame(loop);
     return { stop: () => { run = false; S.ended = true; cancelAnimationFrame(raf); removeEventListener("keydown", kd); }, pause: v => { run = !v; lastT = 0; }, lane: setLane, leap: leap };
   };
 })(window.VT);
