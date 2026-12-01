@@ -17,3 +17,8 @@
 @media (max-height:480px){.kk-stage{grid-template-columns:1fr 1.5fr}.kk-zone{min-height:70px;font-size:40px}.kk-shelf{grid-template-columns:repeat(8,1fr)}.kk-ing{font-size:22px}.kk-say{margin:6px 6px 4px;padding:4px 10px;font-size:12px;max-height:3.9em}.kk-plate{font-size:70px}}
 
 .kk-gate:empty{display:none}.kk-gate{margin:4px 0}
+
+/* BẾP 2 SLIDE (o.slides, Khu Chợ): slide 1 = câu hỏi mở tủ, slide 2 = kéo món theo thực đơn; chỉ hiện một slide, chấm báo đang ở slide nào */
+.kk-sl:not(.on){display:none}.kk-sl.on{animation:kkSl .32s ease-out}@keyframes kkSl{from{transform:translateX(26px);opacity:0}}
+.kk-dots{display:flex;justify-content:center;gap:6px;margin:2px 0 6px}.kk-dots i{width:8px;height:8px;border-radius:50%;background:rgba(90,60,16,.22);transition:width .2s,background .2s}.kk-dots i.on{width:22px;border-radius:5px;background:#E8445C}
+.kk-s1{min-height:120px;display:grid;align-content:center}@media (prefers-reduced-motion:reduce){.kk-sl.on{animation:none}}

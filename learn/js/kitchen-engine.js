@@ -5,7 +5,9 @@
   const PI = root.PI, ico = n => PI.svg(n), el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
   root.Kitchen = { start(card, o) {
     const steps = o.steps, tier = o.tier || 1, L = o.L; let cur = 0, prog = 0, mistakes = 0, sel = "", boardN = 0, taps = 0, tm = 0, t0 = 0, locked = false;
-    card.insertAdjacentHTML("beforeend", '<div class="kk-steps"></div><p class="kk-say"></p><div class="kk-gate"></div><div class="kk-stage"><div class="kk-zone" data-zone="board"><i class="kk-lab">' + ico("board") + '</i><div class="kk-on"></div></div><div class="kk-zone kk-pot" data-zone="pot"><i class="kk-lab">' + ico("pot") + '</i><div class="kk-in"></div></div></div><div class="kk-cook"></div><div class="kk-shelf"></div>');
+    const SL = !!o.slides, pane = n => { if (!SL) return; card.querySelector(".kk-s1").classList.toggle("on", n === 1); card.querySelector(".kk-s2").classList.toggle("on", n === 2); [].forEach.call(card.querySelectorAll(".kk-dots i"), (d, k) => d.classList.toggle("on", k === n - 1)); };   /* o.slides: HAI SLIDE: 1 = câu hỏi mở tủ, 2 = kéo món làm theo thực đơn */
+    const HEAD = '<div class="kk-steps"></div><p class="kk-say"></p>', GATE = '<div class="kk-gate"></div>', REST = '<div class="kk-stage"><div class="kk-zone" data-zone="board"><i class="kk-lab">' + ico("board") + '</i><div class="kk-on"></div></div><div class="kk-zone kk-pot" data-zone="pot"><i class="kk-lab">' + ico("pot") + '</i><div class="kk-in"></div></div></div><div class="kk-cook"></div><div class="kk-shelf"></div>';
+    card.insertAdjacentHTML("beforeend", SL ? '<div class="kk-dots"><i></i><i class="on"></i></div><div class="kk-sl kk-s1">' + GATE + '</div><div class="kk-sl kk-s2 on">' + HEAD + REST + "</div>" : HEAD + GATE + REST);
     const $ = s => card.querySelector(s), stepsEl = $(".kk-steps"), sayEl = $(".kk-say"), gateBox = $(".kk-gate"), board = $('[data-zone="board"]'), pot = $('[data-zone="pot"]'), potIn = $(".kk-in"), boardOn = $(".kk-on"), cook = $(".kk-cook"), shelf = $(".kk-shelf");
     const need = Array.from(new Set(steps.filter(s => s.item).map(s => s.item))), extra = (o.pool || []).filter(v => need.indexOf(v) < 0);
     const items = need.concat(extra.sort(() => Math.random() - .5).slice(0, Math.max(2, 8 - need.length))).sort(() => Math.random() - .5);
@@ -14,7 +16,7 @@
     const speakStep = () => { const s = cs(); if (!s) return; const t = o.stepText(s); sayEl.textContent = t; speak(t); };
     const wrong = z => { mistakes++; (z || card).classList.add("shk"); setTimeout(() => (z || card).classList.remove("shk"), 400); speak(L.again + " " + o.stepText(cs())); };
     const begin = () => { speakStep(); if (cs().t === "cook") cookUi(); };
-    const startStep = () => { if (!o.gate) return setTimeout(begin, 350); locked = true; card.classList.add("kk-gating"); o.gate(gateBox, w => { mistakes += w ? 1 : 0; gateBox.innerHTML = ""; locked = false; card.classList.remove("kk-gating"); begin(); }, cur, steps[cur]); };   /* đang trả lời câu mở tủ: ẩn bong bóng lời cho đỡ cao */
+    const startStep = () => { if (!o.gate) return setTimeout(begin, 350); locked = true; card.classList.add("kk-gating"); pane(1); o.gate(gateBox, w => { mistakes += w ? 1 : 0; gateBox.innerHTML = ""; locked = false; card.classList.remove("kk-gating"); pane(2); begin(); }, cur, steps[cur]); };   /* đang trả lời câu mở tủ: ẩn bong bóng lời cho đỡ cao */
     const next = () => { cur++; prog = 0; boardN = 0; taps = 0; boardOn.innerHTML = ""; cook.innerHTML = ""; paint(); if (cur >= steps.length) return fin(); startStep(); };
     const markSel = () => [].forEach.call(shelf.children, b => b.classList.toggle("on", b.dataset.id === sel));
     const drop = (id, z) => {
@@ -43,7 +45,7 @@
       const stop = t => { pot.classList.remove("hot"); const f = t / T; if (f >= .6 && f <= .9) { speak(L.perfect); go.disabled = true; setTimeout(next, 500); } else { wrong(pot); on = false; fl.style.width = "0"; sec.textContent = ""; go.textContent = L.start; } };
       go.onclick = () => { if (locked) return; if (!on) { on = true; t0 = Date.now(); go.textContent = L.stop; pot.classList.add("hot"); clearInterval(tm); tm = setInterval(() => { const t = (Date.now() - t0) / 1000; fl.style.width = Math.min(100, t / T * 100) + "%"; sec.textContent = Math.floor(t) + " s"; if (t > T + .5) { clearInterval(tm); stop(t); } }, 60); } else { clearInterval(tm); stop((Date.now() - t0) / 1000); } };
     }
-    function fin() { clearInterval(tm); const stars = mistakes === 0 ? 3 : mistakes <= 3 ? 2 : 1; shelf.remove(); gateBox.remove(); cook.remove(); stepsEl.innerHTML = ""; o.finish({ stars: stars, mistakes: mistakes, stage: card.querySelector(".kk-stage"), say: sayEl }); }
+    function fin() { clearInterval(tm); const stars = mistakes === 0 ? 3 : mistakes <= 3 ? 2 : 1; shelf.remove(); gateBox.remove(); cook.remove(); if (SL) { pane(2); [].forEach.call(card.querySelectorAll(".kk-s1,.kk-dots"), e => e.remove()); } stepsEl.innerHTML = ""; o.finish({ stars: stars, mistakes: mistakes, stage: card.querySelector(".kk-stage"), say: sayEl }); }
     paint(); setTimeout(() => { sayEl.textContent = o.full; speak(o.full); setTimeout(startStep, 900); }, 300);
     return { stop() { clearInterval(tm); } };
   } };
