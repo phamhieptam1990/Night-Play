@@ -59,7 +59,7 @@
   function shell(title, body, back) {
     if (!ov) { ov = el("div", "wp-ov"); ov.addEventListener("pointerdown", function (e) { if (e.target === ov) close(); }); document.body.appendChild(ov); }
     ov.innerHTML = ""; var card = el("div", "wp-card"); ov.appendChild(card);
-    var x = el("button", "wp-x", "✕"); x.type = "button"; x.setAttribute("aria-label", t("close")); x.onclick = close; card.appendChild(x);
+    var x = el("button", "wp-x", '<svg viewBox="0 0 24 24" style="width:54%;height:54%;display:block;margin:auto;pointer-events:none" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'); x.type = "button"; x.setAttribute("aria-label", t("close")); x.onclick = close; card.appendChild(x);
     card.appendChild(el("h2", "", title)); card.appendChild(body); return card;
   }
   function cardBtn(m, free) {

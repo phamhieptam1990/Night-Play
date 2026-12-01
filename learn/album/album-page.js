@@ -47,7 +47,7 @@ function draw() {
   }
 }
 function show(html, bc) { lastFocus = document.activeElement; const pop = $("pop"); pop.style.setProperty("--bc", bc || "#8B5CFF");
-  pop.innerHTML = '<button class="x" id="px" type="button" aria-label="Đóng">✕</button>' + html; $("ov").hidden = false; $("px").onclick = closePop; $("px").focus(); }
+  pop.innerHTML = '<button class="x" id="px" type="button" aria-label="Đóng"><svg viewBox="0 0 24 24" style="width:54%;height:54%;display:block;margin:auto;pointer-events:none" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' + html; $("ov").hidden = false; $("px").onclick = closePop; $("px").focus(); }
 function link(h) { return '<div class="row"><a class="btn" href="' + h.href + '">' + esc(h.cta) + "</a></div>"; }
 function openBuddy(k) {
   const d = B[k]; show('<div class="big">' + LearnBuddy.html(k, { size: 170 }) + '</div><h3 id="pn">' + esc(d.name) + "</h3><p>" + esc(d.rhyme)

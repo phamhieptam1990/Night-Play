@@ -5,7 +5,7 @@
   V.say = function (t) { try { if (window.NPTTS) NPTTS.speak(t, { lang: "vi" }); } catch (e) {} };
   V.shuffle = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
   V.panel = function (title, onClose) {
-    var ov = V.el("div", "hx"), card = V.el("div", "hx-card ac"), x = V.el("button", "hx-x", "✕"), body = V.el("div", "ac-body");
+    var ov = V.el("div", "hx"), card = V.el("div", "hx-card ac"), x = V.el("button", "hx-x", '<svg viewBox="0 0 24 24" style="width:54%;height:54%;display:block;margin:auto;pointer-events:none" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'), body = V.el("div", "ac-body");
     x.type = "button"; x.setAttribute("aria-label", "Đóng"); card.appendChild(V.el("h2", "", title)); card.appendChild(body); card.appendChild(x); ov.appendChild(card); document.body.appendChild(ov);
     var P = { ov: ov, body: body, close: function () { ov.remove(); if (onClose) onClose(); } }; x.onclick = P.close; return P;
   };

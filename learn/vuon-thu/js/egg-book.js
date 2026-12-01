@@ -15,7 +15,7 @@
         h += '<button type="button" class="bk-c' + (b ? " has" : "") + '" data-k="' + a + ":" + i + '" style="--tc:' + t.c + '"><span class="bk-im t' + i + '">' + (b ? V.toneDeco(i) : "") + '<img alt="" src="' + V.NB + a + '.svg" style="filter:' + (b ? t.f : "brightness(0)") + '"></span>' + (b ? "<b>" + b.name + "</b>" : "<b>?</b>") + "<i>" + t.n + "</i></button>";
       });
     });
-    ov.innerHTML = '<div class="hx-card bk"><h2>Sổ thú con · ' + n + "/15</h2><div class=\"bk-g\">" + h + '</div>' + hyb() + '<button type="button" class="hx-x" aria-label="Đóng">✕</button></div>';
+    ov.innerHTML = '<div class="hx-card bk"><h2>Sổ thú con · ' + n + "/15</h2><div class=\"bk-g\">" + h + '</div>' + hyb() + '<button type="button" class="hx-x" aria-label="Đóng"><svg viewBox="0 0 24 24" style="width:54%;height:54%;display:block;margin:auto;pointer-events:none" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
     ov.querySelector(".hx-x").onclick = function () { ov.remove(); };
     [].forEach.call(ov.querySelectorAll(".bk-c.has"), function (b) { b.onclick = function () { var x = d[b.dataset.k]; say(x.name + ". " + x.word); }; });
     document.body.appendChild(ov);

@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   const el = KC.el, say = KC.say, shuf = a => a.slice().sort(() => Math.random() - .5), rnd = a => a[Math.floor(Math.random() * a.length)];
-  const panel = (title, back) => { const ov = el("div", "kcx"), c = el("div", "kcx-card", "<h2>" + title + "</h2>"), x = el("button", "kcx-x", "✕"), b = el("div", "kcx-body"); x.type = "button"; x.setAttribute("aria-label", "Close"); c.appendChild(b); c.appendChild(x); ov.appendChild(c); document.body.appendChild(ov);
+  const panel = (title, back) => { const ov = el("div", "kcx"), c = el("div", "kcx-card", "<h2>" + title + "</h2>"), x = el("button", "kcx-x", '<svg viewBox="0 0 24 24" style="width:54%;height:54%;display:block;margin:auto;pointer-events:none" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'), b = el("div", "kcx-body"); x.type = "button"; x.setAttribute("aria-label", "Close"); c.appendChild(b); c.appendChild(x); ov.appendChild(c); document.body.appendChild(ov);
     const P = { body: b, close: () => { ov.remove(); if (back) back(); } }; x.onclick = P.close; return P; };
   const pay = (P, n, msg) => { const w = KC.wal(), c = n * KC.mul(); w.coins += c; KC.walSave(w); P.body.insertAdjacentHTML("beforeend", '<p class="kcx-ask">' + msg + " 🪙 +" + c + "</p>"); const d = el("button", "kcx-go", "Done"); d.type = "button"; d.onclick = P.close; P.body.appendChild(d); };
   KC.cashier = back => {   /* lớp 1-2 một món, giá nhỏ, xu 1/2(/5) · lớp 3 xu thêm 10 · lớp 4-5 hai món, cộng tổng */

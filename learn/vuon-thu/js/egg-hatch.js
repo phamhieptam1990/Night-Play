@@ -18,7 +18,7 @@
     idx = idx || 1; var sfx = idx > 1 ? "#" + idx : "", rec = V.eggGet(g, it.id, idx), ov = el("div", "hx"), card = el("div", "hx-card"), egg = el("div", "hx-egg"), warm = el("div", "hx-warm"), body = el("div", "hx-q"), qs = [], n = 0;
     ov.appendChild(card); card.appendChild(el("h2", "", it.name + (idx > 1 ? " · trứng " + (idx === 3 ? "5 sao" : "thưởng") : ""))); card.appendChild(egg); card.appendChild(warm); card.appendChild(body); document.body.appendChild(ov);
     function close() { ov.remove(); if (onEnd) onEnd(); }
-    var x = el("button", "hx-x", "✕"); x.type = "button"; x.setAttribute("aria-label", "Đóng"); x.onclick = close; card.appendChild(x);
+    var x = el("button", "hx-x", '<svg viewBox="0 0 24 24" style="width:54%;height:54%;display:block;margin:auto;pointer-events:none" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'); x.type = "button"; x.setAttribute("aria-label", "Đóng"); x.onclick = close; card.appendChild(x);
     function paint() { egg.innerHTML = V.eggSvg(it.id + sfx, rec.w); warm.innerHTML = [0, 1, 2].map(function (i) { return '<i class="' + (i < rec.w ? "on" : "") + '">🔥</i>'; }).join(""); }
     function finish() {
       var tone = idx === 3 ? 2 : idx === 2 ? Math.max(1, rec.e === 0 ? 1 : 0) : (it.status === "star" ? 2 : rec.e === 0 ? 1 : 0), art = V.penArt(it), word = (qs.length ? qs[0].opts[qs[0].ok | 0] : it.name);

@@ -4,7 +4,7 @@
   const el = KC.el, say = KC.say, ico = n => PI.svg(n);
   KC.kitchen = back => {
     const tier = KC.curGrade(), ids = KC.ORDER.slice(0, KC.recipesOpen()), R = KC.recipe(ids[Math.floor(Math.random() * ids.length)], tier);
-    const ov = el("div", "kcx"), card = el("div", "kcx-card kk"), x = el("button", "kcx-x", "✕"); x.type = "button"; x.setAttribute("aria-label", "Close"); ov.appendChild(card); card.appendChild(x); document.body.appendChild(ov);
+    const ov = el("div", "kcx"), card = el("div", "kcx-card kk"), x = el("button", "kcx-x", '<svg viewBox="0 0 24 24" style="width:54%;height:54%;display:block;margin:auto;pointer-events:none" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'); x.type = "button"; x.setAttribute("aria-label", "Close"); ov.appendChild(card); card.appendChild(x); document.body.appendChild(ov);
     card.insertAdjacentHTML("beforeend", "<h2>Kitchen · " + R.name + "</h2>"); let K;
     const close = () => { if (K) K.stop(); ov.remove(); if (back) back(); }; x.onclick = close;
     const pool = Object.keys(KC.RECIPES).reduce((a, k) => a.concat(KC.RECIPES[k].core), []).filter((v, i, a) => a.indexOf(v) === i);

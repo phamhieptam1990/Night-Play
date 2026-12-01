@@ -24,7 +24,7 @@ function buildFooter(){
     k) + '" alt=""></span><span><b>' + esc(t.brand[k][0]) + "</b><small>" + esc(t.brand[k][1]) + "</small></span></a>").join("");
   const srcs = t.srcs.map((n, i) => '<li><a href="' + SRC[i] + '" target="_blank" rel="noopener noreferrer">' + esc(n) + "</a></li>").join("");
   $("infoBox").innerHTML = '<button class="x" id="ix" type="button" aria-label="' + esc(
-    t.close) + '">✕</button><div class="ib2"><span class="lg" aria-hidden="true">✨</span><div><b id="iT">Học Vui</b><span>' + esc(t.tagline) + '</span></div></div>' +
+    t.close) + '"><svg viewBox="0 0 24 24" style="width:54%;height:54%;display:block;margin:auto;pointer-events:none" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="ib2"><span class="lg" aria-hidden="true">✨</span><div><b id="iT">Học Vui</b><span>' + esc(t.tagline) + '</span></div></div>' +
     "<h4>" + esc(t.iSubj) + '</h4><div class="isj">' + subs + "</div>" +
     "<h4>" + esc(t.iPar) + '</h4><ul class="il">' + "<li>" + L(pre + "/hoc/" + SLUG[subj] + "/#chuongtrinh", t.iPath) + "</li><li>" + L("../privacy.html",
       t.pri) + "</li><li>" + L("../terms.html", t.terms) + "</li><li>" + L("mailto:support@nightplay.vn", t.contact + ": support@nightplay.vn") + "</li><li>" + L(

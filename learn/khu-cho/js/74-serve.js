@@ -8,7 +8,7 @@
     const ov = el("div", "kcx"), card = el("div", "kcx-card"); ov.appendChild(card); document.body.appendChild(ov);
     const lv = KC.shopLv(), nats = KC.nations(), menu = KC.menuFor(lv); let cs = [], sel = -1, tray = {}, tm = 0, busy = false, sinceRush = 0;
     const head = el("div", "kcx-h"), row = el("div", "kcx-row"), bub = el("div", "kcx-bub"), grid = el("div", "kcx-menu"), trayEl = el("div", "kcx-tray"), acts = el("div", "kcx-acts");
-    const x = el("button", "kcx-x", "✕"); x.type = "button"; x.setAttribute("aria-label", "Close");
+    const x = el("button", "kcx-x", '<svg viewBox="0 0 24 24" style="width:54%;height:54%;display:block;margin:auto;pointer-events:none" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'); x.type = "button"; x.setAttribute("aria-label", "Close");
     [head, row, bub, grid, trayEl, acts, x].forEach(e => card.appendChild(e));
     const close = () => { clearInterval(tm); ov.remove(); if (onEnd) onEnd(); }; x.onclick = close;
     const mk = () => {

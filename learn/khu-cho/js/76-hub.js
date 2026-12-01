@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   const el = KC.el, say = KC.say;
-  const panel = (title, onClose) => { const ov = el("div", "kcx"), c = el("div", "kcx-card", "<h2>" + title + "</h2>"), x = el("button", "kcx-x", "✕"), b = el("div", "kcx-body"); x.type = "button"; x.setAttribute("aria-label", "Close"); c.appendChild(b); c.appendChild(x); ov.appendChild(c); document.body.appendChild(ov);
+  const panel = (title, onClose) => { const ov = el("div", "kcx"), c = el("div", "kcx-card", "<h2>" + title + "</h2>"), x = el("button", "kcx-x", '<svg viewBox="0 0 24 24" style="width:54%;height:54%;display:block;margin:auto;pointer-events:none" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'), b = el("div", "kcx-body"); x.type = "button"; x.setAttribute("aria-label", "Close"); c.appendChild(b); c.appendChild(x); ov.appendChild(c); document.body.appendChild(ov);
     const P = { ov, body: b, close: () => { ov.remove(); if (onClose) onClose(); } }; x.onclick = P.close; return P; };
   KC.album = () => {
     const w = KC.wal(), P = panel("Souvenirs"); let h = '<div class="kcx-alb">', n = 0, tot = 0;

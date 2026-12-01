@@ -26,6 +26,11 @@
       var H = innerHeight, h = document.querySelector(".wk-hud"), t = h ? h.getBoundingClientRect().bottom + 6 : 70, b = 14 + (extra || 0);
       return { H: H, t: t, b: b, k: Math.max(.6, Math.min(1, (H - t - b) / H)), y: function (p) { return t / H * 100 + p * (H - t - b) / H; } };
     },
+    menuLoad: function (h) {
+      var s = document.querySelector('script[src*="world-kit.js"]'), base = s && s.src ? s.src.replace(/world-kit\.js.*$/, "") : "../../shared/worldkit/";
+      var l = document.createElement("link"); l.rel = "stylesheet"; l.href = base + "world-menu.css"; document.head.appendChild(l);
+      var j = document.createElement("script"); j.src = base + "world-menu.js"; j.onload = function () { K.menu(h); }; document.head.appendChild(j);
+    },
     mount: function (o) {
       var h = el("div", "wk-hud"), inP = false; try { inP = root.parent !== root; } catch (e) { inP = true; }
       /* trong cổng Pop Play (khung iframe) cổng đã có nút ← cố định góc trên-trái: HUD chừa chỗ, không tự vẽ ← */
@@ -36,7 +41,7 @@
       S.lv = el("div", "wk-lv", '<svg class="ring" viewBox="0 0 36 36"><circle class="tr" cx="18" cy="18" r="16" fill="none" stroke-width="3.500"/><circle class="fg" cx="18" cy="18" r="16" fill="none" stroke-width="3.500" stroke-linecap="round" stroke-dasharray="100.5" stroke-dashoffset="100.5"/></svg><b>1</b>');
       h.appendChild(S.lv);
       if (o.bag) { var b = el("button", "wk-btn", svg("bag")); b.type = "button"; b.setAttribute("aria-label", "Túi đồ"); b.onclick = o.bag; S.bag = b; h.appendChild(b); }
-      document.body.appendChild(h); S.hud = h;
+      document.body.appendChild(h); S.hud = h; K.menuLoad(h);
     },
     setPill: function (id, v, bump) { var e = S.pills[id]; if (!e) return; e.querySelector("b").textContent = v | 0; if (bump) { e.classList.remove("bump"); void e.offsetWidth; e.classList.add("bump"); } },
     setLevel: function (n, pct) { if (!S.lv) return; S.lv.querySelector("b").textContent = n; S.lv.querySelector(".fg").style.strokeDashoffset = (100.5 * (1 - Math.max(0, Math.min(1, pct)))).toFixed(1); },
