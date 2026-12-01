@@ -12,3 +12,6 @@
 @keyframes psgb{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media (orientation:landscape) and (max-height:600px){.psg{flex-direction:row;gap:8px 22px;padding:12px 24px}.psg-b{width:120px}.psg-e{font-size:72px}}
 @media (prefers-reduced-motion:reduce){.psg-e,.psg-m{animation:none}}
+/* iPhone Safari: sau pop/push liên tục thanh địa chỉ thu nhỏ, vùng nhìn thấy cao hơn vùng fixed → lộ nền trang (dải xanh lá). Phủ theo chiều cao LỚN NHẤT (lvh) + nền trang cùng màu khi màn chào hiện */
+.psg{bottom:auto;height:100vh;height:100lvh;min-height:100%}
+html:has(.psg),body:has(.psg){background:#2D2A7A!important}

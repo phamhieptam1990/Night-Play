@@ -11,3 +11,5 @@ body{background:radial-gradient(circle at 50% 40%,#8FD95D,#5DB041)}
 #bookBtn{background:linear-gradient(135deg,#FFB020,#FB5A7A);animation:bkb 2.4s ease-in-out infinite}
 @keyframes bkb{50%{transform:translateY(-3px)}}
 @media (max-width:440px){.wk-hud{gap:4px!important}.wk-btn{width:42px;height:42px}.wk-pill{padding:0 6px 0 4px!important}.wk-pill b{font-size:14px}.wk-pill svg{width:20px;height:20px}}
+/* iPhone Safari: thanh địa chỉ co/giãn khi pop/push làm innerHeight đo lúc đầu bị cũ → khung cảnh ngắn hơn vùng nhìn thấy, lộ nền xanh. dvh luôn theo vùng nhìn thấy hiện tại. */
+@supports (height:100dvh){.stage{height:100dvh!important}}

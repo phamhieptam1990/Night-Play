@@ -13,7 +13,7 @@
     let G = null, alive = true; try { KC.slideLast = localStorage.getItem("kc:slide:pet") || ""; } catch (e) {}
     const close = () => { alive = false; if (G) G.stop(); ov.remove(); document.removeEventListener("visibilitychange", vis); if (back) back(); }; x.onclick = close;
     const vis = () => { if (G) G.pause(document.hidden); }; document.addEventListener("visibilitychange", vis);
-    const fit = () => { const r = wrap.getBoundingClientRect(), d = Math.min(1.5, devicePixelRatio || 1, 560 / Math.max(1, r.width)) * (KC.slideQM || 1);   /* trần ~560px ngang: nhẹ cho điện thoại, CSS tự phóng to */ cv.width = Math.max(10, r.width * d); cv.height = Math.max(10, r.height * d); }; fit();
+    const fit = () => { const r = wrap.getBoundingClientRect(), touch = matchMedia("(pointer:coarse)").matches, cap = (touch ? 400 : 560) * (KC.slideQM || 1), d = Math.min(1.5, devicePixelRatio || 1, cap / Math.max(1, r.width)); cv.width = Math.max(10, r.width * d); cv.height = Math.max(10, r.height * d); }; fit();   /* điện thoại: canvas ≤ 400px ngang (CSS phóng to), vẽ ít điểm ảnh hơn nhiều */
     if (window.ResizeObserver) new ResizeObserver(fit).observe(wrap);
     hudEl.innerHTML = '<div class="sl-top"><b class="sl-h"></b><span class="sl-s"></span></div><div class="sl-row"><span class="sl-c"></span><span class="sl-sp"></span><span class="sl-p"></span></div><div class="sl-bar"><i></i></div><p class="sl-say"></p>';
     const q = k => hudEl.querySelector(k), hH = q(".sl-h"), hS = q(".sl-s"), hB = q(".sl-bar i"), hT = q(".sl-say"), hC = q(".sl-c"), hP = q(".sl-p"), hV = q(".sl-sp");
