@@ -20,7 +20,7 @@
     cv.onpointerdown = e => { cv.setPointerCapture && cv.setPointerCapture(e.pointerId); down = { x: kx(e), t: performance.now(), moved: 0 }; st0 = P.tx; };
     cv.onpointermove = e => { if (!down) return; const dx = kx(e) - down.x; down.moved = Math.max(down.moved, Math.abs(dx)); P.tx = Math.max(0, Math.min(1, st0 + dx * 1.25)); };
     cv.onpointerup = () => { if (down && down.moved < .03 && performance.now() - down.t < 280) jump(); down = null; };
-    function jump() { if (P.jt <= 0 && P.fall <= 0) { P.jt = .75; SFX.jump(); } }
+    function jump() { if (P.jt <= 0 && P.fall <= 0) { P.jt = 1.0; SFX.jump(); } }
     const H = { l: 0, r: 0 }, KEYS = { ArrowLeft: "l", a: "l", A: "l", ArrowRight: "r", d: "r", D: "r" }, JK = { " ": 1, ArrowUp: 1, w: 1, W: 1 };
     const kd = e => { if (KEYS[e.key]) { H[KEYS[e.key]] = 1; e.preventDefault(); } else if (JK[e.key]) { jump(); e.preventDefault(); } }, ku = e => { if (KEYS[e.key]) H[KEYS[e.key]] = 0; };
     addEventListener("keydown", kd); addEventListener("keyup", ku);

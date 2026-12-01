@@ -16,6 +16,8 @@
   font-size:clamp(44px,7vw,64px)}.qopt .ab,.qopt .ab.long{min-height:76px;font-size:34px}.q::before{font-size:min(46vw,340px)}}
 /* câu hỏi chỉ có HÌNH (emoji): phóng thật to, theo cả bề ngang và chiều cao màn hình */
 .q h1.pic{font-size:clamp(110px,min(46vw,30dvh),300px)!important;line-height:1.05!important;letter-spacing:0}
+/* hình (icon SVG thay emoji) trong câu hỏi chỉ có hình: theo cỡ chữ lớn, nằm CHÍNH GIỮA (không cố định px, không rơi xuống đáy dòng) */
+.q h1.pic{display:flex;justify-content:center;align-items:center}.q h1.pic svg,.q h1.pic .pi{width:1em;height:1em;max-width:100%;vertical-align:middle;margin:0 auto;display:block}
 /* chế độ bắn bong bóng: khung câu hỏi được nâng cao (flex-grow ở trên) nên hình vẫn to, chỉ giới hạn theo chiều cao */
 .game:has(.ans.kz) .q h1.pic{font-size:clamp(80px,min(40vw,19dvh),220px)!important}
 @media (min-width:700px) and (min-height:700px){.game:has(.ans.kz) .q h1.pic{font-size:clamp(110px,min(32vw,22dvh),300px)!important}}

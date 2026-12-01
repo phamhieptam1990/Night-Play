@@ -22,7 +22,7 @@
     for (let d = 420; d < len - 260; d += R(300, 470) - g * 10) {
       if (near(d, 190)) continue;
       const k = Math.random();
-      if (k < .4) { o.holes.push({ d: d, off: R(-.3, .3), w: .14, l: 70 }); for (let a = -2; a <= 2; a++) o.stars.push({ d: d + a * 26, off: o.holes[o.holes.length - 1].off, air: true, y: 1 - Math.abs(a) * .18, got: false }); }
+      if (k < .4) { o.holes.push({ d: d, off: R(-.3, .3), w: .14, l: 44 }); for (let a = -2; a <= 2; a++) o.stars.push({ d: d + a * 26, off: o.holes[o.holes.length - 1].off, air: true, y: 1 - Math.abs(a) * .18, got: false }); }
       else if (k < .72) o.balls.push({ d: d, a: R(.12, .26), f: R(1.2, 2.2), ph: R(0, 6), got: false });
       else o.pads.push({ d: d, off: R(-.25, .25) });
     }

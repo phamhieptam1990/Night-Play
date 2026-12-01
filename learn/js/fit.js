@@ -1,7 +1,7 @@
 /* tự co cỡ chữ câu hỏi cho vừa khung (câu dài, bảng nhiều dòng, hình): giữ nguyên lề, chỉ giảm chữ tới khi không tràn */
 function fitQ(){
   const q = $("q"), h = $("qt"); if(!q || !h) return; h.style.fontSize = "";
-  const sv = [...h.querySelectorAll("svg")]; sv.forEach(x => { x.style.width = ""; x.style.height = ""; });
+  const pic = h.classList.contains("pic"), sv = pic ? [] : [...h.querySelectorAll("svg")]; sv.forEach(x => { x.style.width = ""; x.style.height = ""; });
   const cs = getComputedStyle(q), room = () => q.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom), over = () => h.offsetHeight > room() + 1 || h.scrollWidth > h.clientWidth + 1;
   let px = parseFloat(getComputedStyle(h).fontSize), sz = sv.length ? sv[0].getBoundingClientRect().height : 0, n = 0;
   while(n++ < 90 && over()){   /* hình (SVG) co trước, tối thiểu 44px; rồi mới tới chữ (tối thiểu 13px) */
