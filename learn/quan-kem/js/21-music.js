@@ -30,7 +30,8 @@
     while (nextT < AC.currentTime + .4) { play(step, nextT + ((step % 2) ? dur * c.swing : 0)); nextT += dur; step++; }
   }
   const M = QK.music = {
-    start() { if (!QK.sound() || on || !ctx()) return; on = true; step = 0; nextT = 0; clearInterval(timer); timer = setInterval(tick, 120); },
+    unlock() { if (!ctx()) return; try { if (AC.state !== "running") AC.resume(); const o = AC.createOscillator(), g = AC.createGain(); g.gain.value = 0; o.connect(g); g.connect(AC.destination); o.start(0); o.stop(AC.currentTime + .02); } catch (e) {} },   /* mở khoá trong cú chạm thật (iPad/Safari) */
+    start() { if (!QK.sound() || !ctx()) return; M.unlock(); if (on) return; on = true; step = 0; nextT = 0; clearInterval(timer); timer = setInterval(tick, 120); },
     stop() { on = false; clearInterval(timer); },
     theme(n) { if (T[n] && th !== n) { th = n; step = 0; } },
     duck(ms) { if (!mg) return; const t = AC.currentTime; mg.gain.cancelScheduledValues(t); mg.gain.setTargetAtTime(.25, t, .08); clearTimeout(duckT); duckT = setTimeout(() => { if (mg) mg.gain.setTargetAtTime(.9, AC.currentTime, .4); }, ms || 2800); }
@@ -38,6 +39,6 @@
   const sp = QK.speak; QK.speak = (t, r) => { M.duck(Math.min(5000, 1200 + String(t).length * 70)); return sp(t, r); };
   const ss = QK.setSound; QK.setSound = v => { ss(v); if (v) M.start(); else M.stop(); };
   const unlock = () => { if (QK.sound()) M.start(); };
-  ["pointerdown", "keydown", "touchstart"].forEach(e => addEventListener(e, unlock, { passive: true }));
+  ["click", "touchend", "pointerup", "keydown"].forEach(e => addEventListener(e, unlock, { passive: true, capture: true }));   /* iPad/Safari: chỉ cú chạm THẬT (không phải pointerdown) mới mở được âm thanh */
   document.addEventListener("visibilitychange", () => { if (document.hidden) { if (AC) try { AC.suspend(); } catch (e) {} } else if (on && AC) { try { AC.resume(); } catch (e) {} } });
 })();
