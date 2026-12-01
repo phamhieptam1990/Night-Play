@@ -26,7 +26,7 @@
     addEventListener("keydown", kd); addEventListener("keyup", ku);
     function step(dt) {
       const w0 = T.wave(P.D); P.t += dt; if (P.shake > 0) P.shake -= dt; if (P.ct > 0 && (P.ct -= dt) <= 0) { P.combo = 0; hud(); }
-      const sp = M.speed * (P.fall > 0 ? .3 : 1) * (P.boost > 0 ? 1.7 : 1) * (1 + .95 * Math.min(1, P.D / M.len)); P.sp = 1 + .95 * Math.min(1, P.D / M.len); const zn = Math.floor(P.D / M.len * 3); if (zn > (P.zn || 0)) { P.zn = zn; pop("Faster!", P.x, .5, "#FF8FA3"); SFX.boost(); } P.D += sp * dt; if (P.boost > 0) P.boost -= dt; if (P.shield > 0) P.shield -= 0; if (P.magnet > 0) P.magnet -= dt;
+      const sp = M.speed * (P.fall > 0 ? .3 : 1) * (P.boost > 0 ? 1.45 : 1) * (1 + .6 * Math.min(1, P.D / M.len)); P.sp = 1 + .6 * Math.min(1, P.D / M.len); const zn = Math.floor(P.D / M.len * 3); if (zn > (P.zn || 0)) { P.zn = zn; pop("Faster!", P.x, .5, "#FF8FA3"); SFX.boost(); } P.D += sp * dt; if (P.boost > 0) P.boost -= dt; if (P.shield > 0) P.shield -= 0; if (P.magnet > 0) P.magnet -= dt;
       if (P.crash > 0) P.crash -= dt;
       M.crashes.forEach(cr => { if (!cr.done && P.D >= cr.d) { cr.done = true; P.crash = 1.7; P.newCrash = true; P.shake = .55; SFX.splash(); pop("Splash!", .5, .45, "#CFF1FF"); } });
       if (P.jt > 0) P.jt -= dt;

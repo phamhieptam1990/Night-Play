@@ -23,7 +23,8 @@
     const onEnd = r => {
       const w = KC.wal(), st = r.win ? (r.hearts >= 3 ? 3 : r.hearts === 2 ? 2 : 1) : 0, coins = Math.max(r.win ? 3 : 1, Math.round(r.score / 4 * (r.win ? 1 : .5) * KC.mul())); w.coins += coins; KC.walSave(w);
       say(r.win ? "Splash! You did it!" : "Oh no! Try again!");
-      cover.className = "sl-cover on"; cover.innerHTML = '<div class="sl-card"><p class="kcx-ask">' + (r.win ? "Splash! You did it!" : "Oh no! You fell!") + '</p><div class="sl-st">' + [1, 2, 3].map(i => '<i class="' + (i <= st ? "on" : "") + '">' + ico("star") + "</i>").join("") +
+      if (/[?&]perf/.test(location.search)) { const fp = document.createElement("div"); fp.className = "sl-fps"; (typeof wrap !== "undefined" ? wrap : body).appendChild(fp); let n = 0, t0 = performance.now(); (function tk() { n++; const t = performance.now(); if (t - t0 > 1000) { fp.textContent = n + " fps · canvas " + cv.width + "x" + cv.height + " · q" + (window.KC && KC.slideQ || 0); n = 0; t0 = t; } if (document.body.contains(fp)) requestAnimationFrame(tk); })(); }   /* ?perf=1 → hiện số khung hình/giây để báo lag */
+    cover.className = "sl-cover on"; cover.innerHTML = '<div class="sl-card"><p class="kcx-ask">' + (r.win ? "Splash! You did it!" : "Oh no! You fell!") + '</p><div class="sl-st">' + [1, 2, 3].map(i => '<i class="' + (i <= st ? "on" : "") + '">' + ico("star") + "</i>").join("") +
         '</div><p class="kcx-sub">Score ' + r.score + " · words " + r.ok + " · " + ico("coin") + " +" + coins + '</p><div class="kcx-acts"></div></div>';
       const a = el("button", "kcx-clr", "Slide again"), d = el("button", "kcx-go", "Done"); a.type = d.type = "button"; d.onclick = close; a.onclick = () => { if (G) G.stop(); start(); };
       cover.querySelector(".kcx-acts").appendChild(a); cover.querySelector(".kcx-acts").appendChild(d);
