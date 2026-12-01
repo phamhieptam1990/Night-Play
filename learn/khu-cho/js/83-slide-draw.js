@@ -4,9 +4,9 @@
   "use strict";
   const T = KC.slideT, SC = KC.slideScene, rd = SC.rd, hash = SC.hash, ICO = {};
   const pic = n => { if (!ICO[n]) { const i = new Image(); i.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent((window.PI ? PI.svg(n) : "").replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"')); ICO[n] = i; } return ICO[n]; };
-  const FW = [], ZMAX = 1500;
+  const FW = [], ZMAX_N = 1500, ZMAX_L = 1000;
   KC.slideDraw = (cv, M, P, dt) => {
-    const LQ = P.q || 0, c = cv.getContext("2d"), W = cv.width, H = cv.height, D = P.D, f = Math.min(1, D / M.len), q = SC.zone(f), t = P.t, hz = H * .3, yp = H * .8, S0 = W * 1.15;
+    const LQ = P.q || 0, ZMAX = LQ ? ZMAX_L : ZMAX_N, c = cv.getContext("2d"), W = cv.width, H = cv.height, D = P.D, f = Math.min(1, D / M.len), q = SC.zone(f), t = P.t, hz = H * .3, yp = H * .8, S0 = W * 1.15;
     const Z0 = 300 * (P.boost > 0 ? .8 : 1), sc = z => 1 / (1 + z / Z0), SY = s => hz + (yp - hz) * s;
     P.cam = (P.cam == null ? P.x : P.cam) + ((P.x * .55 + T.cx(D) * .45) - (P.cam == null ? P.x : P.cam)) * Math.min(1, dt * 5); const AMP = W * .085; P.hc = (P.hc == null ? T.wave(D) * AMP : P.hc) + (T.wave(D) * AMP - (P.hc == null ? T.wave(D) * AMP : P.hc)) * Math.min(1, dt * 4); const hr = d => T.wave(d) * AMP - P.hc, cam = P.cam, SX = (xw, s) => W / 2 + (xw - cam) * S0 * s;
     c.save(); c.clearRect(0, 0, W, H); if (P.shake > 0) c.translate((Math.random() - .5) * 14, (Math.random() - .5) * 14);
@@ -21,10 +21,13 @@
       const d = ds[i], z0 = d - D, z1 = d + st - D, s0 = sc(z0), s1 = sc(z1), y0 = SY(s0) - hr(d) * s0, y1 = SY(s1) - hr(d + st) * s1, xa = SX(T.cx(d), s0), xb = SX(T.cx(d + st), s1), w0 = T.tw(d) / 2 * S0 * s0, w1 = T.tw(d + st) / 2 * S0 * s1, k = Math.round(d / st);
       const quad = (col) => { c.fillStyle = col; c.beginPath(); c.moveTo(xa - w0, y0); c.lineTo(xa + w0, y0); c.lineTo(xb + w1, y1 - 1); c.lineTo(xb - w1, y1 - 1); c.closePath(); c.fill(); };
       if (k % 6 < 3) quad(c1);
-      if (LQ < 2 && k % 8 < 4) { c.fillStyle = "rgba(255,255,255,.07)"; c.fillRect(0, y0, W, Math.abs(y1 - y0) + 1); }
-      const sl = T.wave(d + st) - T.wave(d), wv = T.wave(d);
-      if (Math.abs(sl) > .02) quad(sl > 0 ? "rgba(255,255,255," + Math.min(.4, sl * 5).toFixed(2) + ")" : "rgba(10,40,110," + Math.min(.35, -sl * 4).toFixed(2) + ")");
-      if (wv > .9) quad("rgba(255,255,255," + Math.min(.85, (wv - .9) * 1.6 * (.6 + .4 * (.5 + .5 * Math.sin(d / 9 - t * 9)))).toFixed(2) + ")");
+      const nearS = s0 > (LQ ? .5 : .3);   /* lớp bóng/bọt trong suốt chỉ vẽ ở lát GẦN (lát xa nhìn không thấy nhưng vẫn tốn tô chồng) */
+      if (!LQ && k % 8 < 4) { c.fillStyle = "rgba(255,255,255,.07)"; c.fillRect(0, y0, W, Math.abs(y1 - y0) + 1); }
+      if (nearS) {
+        const sl = T.wave(d + st) - T.wave(d), wv = T.wave(d);
+        if (Math.abs(sl) > .03) quad(sl > 0 ? "rgba(255,255,255," + Math.min(.4, sl * 5).toFixed(2) + ")" : "rgba(10,40,110," + Math.min(.35, -sl * 4).toFixed(2) + ")");
+        if (wv > .9) quad("rgba(255,255,255," + Math.min(.85, (wv - .9) * 1.6 * (.6 + .4 * (.5 + .5 * Math.sin(d / 9 - t * 9)))).toFixed(2) + ")");
+      }
       if (k % 5 === 0) { const pw = Math.max(2, 7 * s0), ph = 26 * s0 + 2; [-1, 1].forEach(sd => { const ex = xa + sd * (w0 + 14 * s0); c.fillStyle = k % 10 ? "#FF6B8A" : "#FFC83D"; c.fillRect(ex - pw / 2, y0 - ph, pw, ph); }); }
     }
     const list = [], add = (z, fn) => { if (z > -40 && z < ZMAX) list.push({ z: z, fn: fn }); }, fog = z => Math.max(0, Math.min(1, (ZMAX - z) / 800));
