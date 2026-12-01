@@ -271,7 +271,7 @@ main{flex:1;min-height:0;width:100%;max-width:1200px;display:flex;flex-direction
 #grid.slide::-webkit-scrollbar{display:none}
 /* mỗi trang vừa khít các game: cắt phần đệm hai bên để không bao giờ lộ nửa biểu tượng của trang kế tiếp */
 #grid.slide{clip-path:inset(-10px var(--pad,0) -10px var(--pad,0))}
-#grid.slide .tile{scroll-snap-align:none}#grid.slide .tile.sn{scroll-snap-align:start}
+#grid.slide .tile{scroll-snap-align:none}#grid.slide .tile.sn{scroll-snap-align:start}#grid.slide .tile.se{scroll-snap-align:end}
 @media (prefers-reduced-motion:reduce){#grid.slide{scroll-behavior:auto}}
 #gdots{flex:none;display:none;align-items:center;justify-content:center;gap:2px;min-height:44px;color:var(--ink)}
 #grid.slide ~ #gdots{display:flex}
@@ -890,8 +890,14 @@ function fitGrid(){
   }
   /* trượt ngang: xếp NHIỀU game nhất có thể trên một trang (ô tối thiểu 72px), rồi nới ô cho vừa khít khoảng trống */
   const room = h - 16, MINS = Math.min(MIN_TILE, 72);   /* xếp nhiều hàng hơn: ô tối thiểu 72px khi phải trượt (như Pop Play / điện thoại) */
-  const c = Math.max(1, Math.floor((w + g) / (MINS + g))), r = Math.max(1, Math.floor((room + g) / (MINS + g)));
-  const s = Math.max(MIN_TILE, Math.min(140, Math.floor((w - (c - 1) * g) / c), Math.floor((room - (r - 1) * g) / r)));
+  /* số cột/hàng phải tính theo cỡ ô THẬT: trước đây c đếm theo ô tối thiểu 72px nhưng s bị nâng lên MIN_TILE (88px) → c cột x s rộng HƠN khung (vd 8 x 88 + 7 x 20 = 844 > 730), nên cả lưới thành "một trang" tràn ngang
+     chỉ có một điểm bám ở đầu: cuộn sang phải thấy icon rồi bị bám đẩy về đầu. Lặp tới khi (c, r, s) khớp nhau. */
+  let c = Math.max(1, Math.floor((w + g) / (MINS + g))), r = Math.max(1, Math.floor((room + g) / (MINS + g))), s = MIN_TILE;
+  for(let k = 0; k < 6; k++){
+    const s2 = Math.max(MIN_TILE, Math.min(140, Math.floor((w - (c - 1) * g) / c), Math.floor((room - (r - 1) * g) / r)));
+    const c2 = Math.max(1, Math.floor((w + g) / (s2 + g))), r2 = Math.max(1, Math.floor((room + g) / (s2 + g)));
+    s = s2; if(c2 === c && r2 === r) break; c = c2; r = r2;
+  }
   /* khoảng thừa chia vào khe GIỮA các cột để ô ngoài cùng thẳng lề trái/phải (16px) với icon thanh trên (GAME_RULES 0a-12) */
   const gx = c > 1 ? Math.max(g, (w - c * s) / (c - 1)) : g;
   const per = c * r, pages = Math.ceil(n / per), pageW = c * s + (c - 1) * gx;
@@ -899,11 +905,14 @@ function fitGrid(){
   grid.style.setProperty("--cg", gx + "px");
   document.documentElement.style.setProperty("--gcw", w + "px"); document.documentElement.style.setProperty("--gch", (r * s + (r - 1) * g) + "px");
   grid.style.setProperty("--s", s + "px"); grid.style.setProperty("--r", r); grid.style.setProperty("--pad", Math.max(0, Math.floor((w - pageW) / 2)) + "px");
-  [...grid.children].forEach((t, i) => t.classList.toggle("sn", i % per === 0));
   gPage = { step: c * (s + gx), n: pages, per };
+  /* Trang cuối ít ô thì nội dung NGẮN hơn (pages-1)*step + bề rộng: điểm bám của trang đó nằm NGOÀI tầm cuộn tối đa → snap "mandatory" kéo bé về trang đầu (cuộn sang phải thấy icon rồi bị đẩy về list cũ).
+     Sửa: chỉ đặt điểm bám đầu trang cho trang CÒN CUỘN TỚI ĐƯỢC; trang không tới được thì bám ở mép CUỐI nội dung (.se) và dùng vị trí cuộn tối đa làm vị trí trang đó. */
+  gPage.max = Math.max(0, grid.scrollWidth - grid.clientWidth);
+  [...grid.children].forEach((t, i) => { t.classList.toggle("sn", i % per === 0 && Math.floor(i / per) * gPage.step <= gPage.max + 1); t.classList.toggle("se", i === n - 1 && (pages - 1) * gPage.step > gPage.max + 1); });
   buildDots();
   /* xoay ngang ↔ dọc: đặt lại vị trí cuộn theo trang mới (tức thì), nếu không lưới bị lệch phải cuộn tay */
-  const pg = Math.min(pages - 1, Math.floor(firstTile / per)), sb = grid.style.scrollBehavior; grid.style.scrollBehavior = "auto"; grid.scrollLeft = pg * gPage.step; grid.style.scrollBehavior = sb; markDots();
+  const pg = Math.min(pages - 1, Math.floor(firstTile / per)), sb = grid.style.scrollBehavior; grid.style.scrollBehavior = "auto"; grid.scrollLeft = pageOff(pg); grid.style.scrollBehavior = sb; markDots();
 }
 function buildDots(){
   gdots.textContent = "";
@@ -914,8 +923,9 @@ function buildDots(){
   mk("gn", "›", L[1], () => goPage(curPage() + 1));
   markDots();
 }
-const curPage = () => gPage.step ? Math.min(gPage.n - 1, Math.max(0, Math.round(grid.scrollLeft / gPage.step))) : 0;
-function goPage(i){ i = Math.max(0, Math.min(gPage.n - 1, i)); grid.scrollTo({ left: i * gPage.step, behavior: reduceMotion.matches ? "auto" : "smooth" }); }
+const pageOff = i => Math.min(i * gPage.step, gPage.max == null ? i * gPage.step : gPage.max);   // vị trí cuộn của trang i (trang cuối bị kẹp ở mức cuộn tối đa)
+const curPage = () => { if(!gPage.step) return 0; let best = 0, bd = 1e9; for(let i = 0; i < gPage.n; i++){ const d = Math.abs(grid.scrollLeft - pageOff(i)); if(d < bd){ bd = d; best = i; } } return best; };
+function goPage(i){ i = Math.max(0, Math.min(gPage.n - 1, i)); grid.scrollTo({ left: pageOff(i), behavior: reduceMotion.matches ? "auto" : "smooth" }); }
 function markDots(){
   const p = curPage(), bs = gdots.querySelectorAll("button");
   bs.forEach((b, i) => { if(i > 0 && i <= gPage.n) b.setAttribute("aria-current", String(i - 1 === p)); else if(i === 0) b.disabled = p <= 0; else b.disabled = p >= gPage.n - 1; });
