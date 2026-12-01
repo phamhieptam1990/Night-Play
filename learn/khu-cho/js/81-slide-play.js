@@ -18,11 +18,13 @@
     const hit = why => { (P.why = P.why || []).push(why || "?"); if (P.shield > 0) { P.shield = 0; P.inv = 1; pop("Shield!", P.x, .7, "#9EE3FF"); SFX.up(); hud(); return; } P.hearts--; P.fall = .9; P.inv = 2; P.combo = 0; P.shake = .35; SFX.hit(); hud(); if (P.hearts <= 0) setTimeout(() => finish(false), 700); };
     const gain = (n, wx, wy, food) => { P.combo++; P.ct = 2.2; const m = mult(); P.score += n * m; SFX.star(); spark(wx, wy, food ? "#FF8FA3" : "#FFD24D", food ? 18 : 6); if (food) { spark(wx, wy, "#7BD36B", 8); pop("Yum! +" + n * mult(), wx / cv.width, .5, "#FFE08A"); P.shake = Math.max(P.shake, .08); } if (P.combo % 6 === 0) pop("x" + mult() + "!", P.x, .55, "#FFD24D"); hud(); };
     const kx = e => { const r = cv.getBoundingClientRect(); return (e.clientX - r.left) / r.width; }, ky = e => { const r = cv.getBoundingClientRect(); return (e.clientY - r.top) / r.height; };
-    cv.onpointerdown = e => { cv.setPointerCapture && cv.setPointerCapture(e.pointerId); down = { x: kx(e), y: ky(e), t: performance.now(), moved: 0, jumped: 0 }; st0 = P.tx; };
+    cv.onpointerdown = e => { if (down) return;   /* ngón thứ hai: bỏ qua */ cv.setPointerCapture && cv.setPointerCapture(e.pointerId); down = { x: kx(e), y: ky(e), t: performance.now(), moved: 0, jumped: 0 }; st0 = P.tx; };
     cv.onpointermove = e => { if (!down) return; const dx = kx(e) - down.x; down.moved = Math.max(down.moved, Math.abs(dx)); P.tx = Math.max(0, Math.min(1, st0 + dx * 1.25)); P.lastIn = P.t;
       const dy = ky(e) - down.y; down.moved = Math.max(down.moved, Math.abs(dy) * .6);
       if (!down.jumped && dy < -.07 && performance.now() - down.t < 450) { down.jumped = 1; jump(); down.y = ky(e); }   /* VUỐT LÊN = nhảy (không cần nút) */ };
     cv.onpointerup = () => { if (down && !down.jumped && down.moved < .05 && performance.now() - down.t < 300) jump(); down = null;   /* chạm nhanh = nhảy (dung sai rộng hơn cho ngón tay) */ };
+    /* TOUCHPAD: vuốt ngang bằng hai ngón (cuộn) = lái; vuốt lên = nhảy */
+    let wj = 0; cv.addEventListener("wheel", e => { e.preventDefault(); P.tx = Math.max(0, Math.min(1, P.tx + e.deltaX * .0018)); P.lastIn = P.t; if (e.deltaY < -45 && performance.now() - wj > 700) { wj = performance.now(); jump(); } }, { passive: false });
     cv.onpointercancel = cv.onlostpointercapture = () => { down = null; };   /* hệ thống huỷ chạm → không kẹt trạng thái kéo */
     function jump() { if (P.jt <= 0 && P.fall <= 0) { P.jt = 1.0; SFX.jump(); } }
     const H = { l: 0, r: 0 }, KEYS = { ArrowLeft: "l", a: "l", A: "l", ArrowRight: "r", d: "r", D: "r" }, JK = { " ": 1, ArrowUp: 1, w: 1, W: 1 };

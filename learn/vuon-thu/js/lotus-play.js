@@ -34,11 +34,13 @@
     const kx = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * cv.width, (e.clientY - r.top) / r.height * cv.height]; };
     /* ĐIỀU KHIỂN CẢM ỨNG: chạm = vào hàng theo vùng trái/giữa/phải; NHẤN GIỮ + KÉO ngang = hàng chạy theo ngón; VUỐT LÊN = nhảy xa (không cần nút) */
     let dn = null; const zone = (x, W) => x < W * .36 ? 0 : x > W * .64 ? 2 : 1;
-    cv.onpointerdown = e => { const p = kx(e), W = cv.width, H = cv.height; cv.setPointerCapture && cv.setPointerCapture(e.pointerId);
+    cv.onpointerdown = e => { if (dn) return;   /* ngón thứ hai: bỏ qua */ const p = kx(e), W = cv.width, H = cv.height; cv.setPointerCapture && cv.setPointerCapture(e.pointerId);
       if (S.fly) { const f = S.fly, fx = f.x * W, fy = H * .3 * (.35 + .4 * f.y); if (Math.hypot(p[0] - fx, p[1] - fy) < W * .1) { S.fly = null; S.stars++; S.score += pts(15); pop("+" + pts(15) + " ✦", fx / W, fy / H + .08, "#FFD24D"); SFX.fly(); hud(); return; } }
       dn = { x: p[0], y: p[1], t: performance.now(), jumped: 0 }; setLane(zone(p[0], W)); };
     cv.onpointermove = e => { if (!dn) return; const p = kx(e), W = cv.width, H = cv.height; if (Math.abs(p[0] - dn.x) > W * .03) setLane(zone(p[0], W));
       if (!dn.jumped && (dn.y - p[1]) > H * .07 && performance.now() - dn.t < 450) { dn.jumped = 1; leap(); } };
+    /* TOUCHPAD: vuốt ngang bằng hai ngón (cuộn) = đổi hàng; vuốt lên = nhảy xa */
+    let wa = 0, wj = 0; cv.addEventListener("wheel", e => { e.preventDefault(); wa += e.deltaX; if (Math.abs(wa) > 70) { setLane(S.lane + (wa > 0 ? 1 : -1)); wa = 0; } if (e.deltaY < -45 && performance.now() - wj > 700) { wj = performance.now(); leap(); } }, { passive: false });
     cv.onpointerup = cv.onpointercancel = cv.onlostpointercapture = () => { dn = null; };
     const KM = { ArrowLeft: -1, a: -1, ArrowRight: 1, d: 1 }, KA = { 1: 0, 2: 1, 3: 2 }, KJ = { ArrowUp: 1, w: 1, " ": 1 };
     const kd = e => { if (KM[e.key]) { setLane(S.lane + KM[e.key]); e.preventDefault(); } else if (KA[e.key] != null) { setLane(KA[e.key]); e.preventDefault(); } else if (KJ[e.key]) { leap(); e.preventDefault(); } }; addEventListener("keydown", kd);
