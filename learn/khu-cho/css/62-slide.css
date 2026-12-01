@@ -1,0 +1,22 @@
+/* TRƯỢT NƯỚC: đài phun nước chạm được; khung chơi canvas phủ kín tấm biển; HUD đè lên canvas. */
+.plaza{pointer-events:auto;cursor:pointer}.plaza .fount{pointer-events:auto}.plaza::after{content:"";position:absolute;left:50%;top:-6%;width:22%;aspect-ratio:1;margin-left:-11%;border-radius:50%;background:rgba(255,255,255,.85) url(../art/fountain.svg) center/70% no-repeat;animation:slHint 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes slHint{50%{transform:translateY(-8%) scale(1.1)}}@media (prefers-reduced-motion:reduce){.plaza::after{animation:none}}
+.kcx-card.sl{padding:0;overflow:hidden;justify-content:stretch}.sl-wrap{position:relative;flex:1;min-height:0;border-radius:23px;overflow:hidden;touch-action:none}.sl-cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.sl-hud{position:absolute;left:0;right:0;top:0;padding:10px 12px;pointer-events:none;display:flex;flex-direction:column;gap:6px}
+.sl-top{display:flex;justify-content:space-between;align-items:center}.sl-h{font:900 26px system-ui;color:#E8445C;text-shadow:0 2px 0 #fff;letter-spacing:2px}.sl-s{display:inline-flex;gap:4px;align-items:center;padding:.2em .7em;border-radius:99px;background:rgba(20,70,35,.6);color:#fff;font:900 18px system-ui}.sl-s svg{width:22px;height:22px}
+.sl-bar{height:10px;border-radius:5px;background:rgba(255,255,255,.55);overflow:hidden}.sl-bar i{display:block;height:100%;width:0;background:#FFD24D}
+.sl-say{align-self:center;margin:0;padding:.4em 1em;border-radius:16px;background:#fff;border:3px solid #E0B66A;box-shadow:0 3px 0 #D9A84A;font:900 clamp(16px,5vw,22px) system-ui;color:#4a2f00}
+.sl-cover{position:absolute;inset:0;display:none;place-items:center;background:rgba(20,60,110,.35)}.sl-cover.on{display:grid}
+.sl-card{width:min(86%,340px);padding:16px;border-radius:22px;background:#FFF6DA;border:4px solid #E0B66A;box-shadow:0 6px 0 rgba(120,80,20,.35);text-align:center;color:#5a3c10}.sl-card .kcx-sub svg{width:20px;height:20px;vertical-align:-4px}
+.sl-st{display:flex;justify-content:center;gap:6px}.sl-st i{width:44px;height:44px;opacity:.3}.sl-st i.on{opacity:1}.sl-st svg{width:100%;height:100%}
+.sl-row{display:flex;justify-content:space-between;align-items:center;min-height:30px}.sl-c{padding:.15em .7em;border-radius:99px;background:linear-gradient(90deg,#FFD24D var(--p,0%),rgba(20,70,35,.6) var(--p,0%));color:#fff;font:900 15px system-ui;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.sl-p{display:flex;gap:6px}.sl-p i{font-style:normal;font-size:24px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.85)}
+@media (min-width:640px){.kcx-card.sl{width:min(560px,calc(100vw - 24px),calc((100vh - 96px) * .64))}}
+/* nút điều khiển trên màn: ◀ ▶ lái (giữ để lái), ▲ nhảy; phím ← → / A D lái, Space/↑/W nhảy */
+.sl-ctl{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 14px;pointer-events:none}
+.sl-b{pointer-events:auto;width:64px;height:64px;border-radius:50%;border:3px solid rgba(255,255,255,.7);background:rgba(20,70,35,.55);color:#fff;display:grid;place-items:center;padding:0;box-shadow:0 4px 12px rgba(0,0,0,.25);touch-action:none;-webkit-tap-highlight-color:transparent;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sl-b svg{width:34px;height:34px}.sl-b.on,.sl-b:active{background:rgba(255,210,77,.85);color:#5a3c10;transform:scale(.94)}.sl-j{width:72px;height:72px;margin-bottom:6px;background:rgba(232,68,92,.7)}
+.sl-sp{padding:.15em .7em;border-radius:99px;background:rgba(232,68,92,.75);color:#fff;font:900 14px system-ui}
+.sl-pets{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0 10px}.sl-pet{width:54px;height:54px;padding:3px;border:3px solid transparent;border-radius:14px;background:#fff;box-shadow:0 3px 0 #D9A84A}.sl-pet.on{border-color:#E8445C}.sl-pet img{width:100%;height:100%;object-fit:contain}
+.sl-wrap:has(.sl-cover.on) .sl-hud{visibility:hidden}
+.sl-h{display:inline-flex;gap:5px;align-items:center;padding:.2em .7em;border-radius:99px;background:rgba(20,70,35,.6);color:#fff;font:900 18px system-ui;letter-spacing:0;text-shadow:none}.sl-h svg{width:22px;height:22px}

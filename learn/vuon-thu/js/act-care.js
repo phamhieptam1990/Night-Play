@@ -10,7 +10,7 @@
   function pickStory() { var s = STORY[Math.floor(Math.random() * STORY.length)]; return [s[0], s[1].slice(0, Math.min(s[1].length, PANELS[V.curGrade() - 1]))]; }
   V.story = function (back) {
     var P = V.panel("Giường kể chuyện", back), s = pickStory(), b = who(), next = 0, row = V.el("div", "ac-story"), msg = V.el("p", "hx-ask", b.name + " muốn nghe chuyện “" + s[0] + "”. Chạm tranh theo thứ tự!"), line = V.el("div", "ac-line");
-    P.body.innerHTML = V.pill(); P.body.appendChild(V.pic(b, "big")); P.body.appendChild(msg); P.body.appendChild(line); P.body.appendChild(row);
+    P.ov.firstChild.classList.add("st"); P.body.innerHTML = V.pill(); P.body.appendChild(V.pic(b, "big")); P.body.appendChild(msg); P.body.appendChild(line); P.body.appendChild(row);
     V.shuffle(s[1].map(function (e, i) { return i; })).forEach(function (i) {
       var c = V.el("button", "ac-card", s[1][i]); c.type = "button";
       c.onclick = function () { if (i !== next) { c.classList.add("shk"); setTimeout(function () { c.classList.remove("shk"); }, 400); return; } c.disabled = true; c.classList.add("ok"); line.innerHTML += s[1][i] + " → "; next++;

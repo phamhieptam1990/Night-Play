@@ -1,0 +1,27 @@
+/* NHẢY LÁ SEN · khung màn hình (V.panel toàn màn), HUD (tim, điểm, thẻ từ có hình + ô chữ, thanh giờ, combo), chọn thú từ bộ sưu tập, màn bắt đầu/kết thúc, thưởng. Ô vào: Nhà thú con (act-hub.js). */
+(function (V) {
+  "use strict";
+  const el = V.el;
+  V.lotus = back => {
+    const P = V.panel("Nhảy lá sen", back), body = P.body; P.ov.firstChild.classList.add("lt");
+    const cv = el("canvas", "lt-cv"), hud = el("div", "lt-hud"), cover = el("div", "lt-cover on"); body.appendChild(cv); body.appendChild(hud); body.appendChild(cover);
+    const pets = V.babies().map(b => ({ key: b.key, name: b.name, src: V.NB + b.art + ".svg", f: V.TONE[b.tone] ? V.TONE[b.tone].f : "none" })); let pick = 0, G = null, alive = true;
+    try { const k = localStorage.getItem("vt:lotus:pet"); const i = pets.findIndex(p => p.key === k); if (i >= 0) pick = i; } catch (e) {}
+    const fit = () => { const r = body.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); cv.width = Math.max(10, r.width * d); cv.height = Math.max(10, r.height * d); }; fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(body);
+    const close = () => { alive = false; if (G) G.stop(); P.close(); }; P.ov.querySelector(".gf-back").onclick = close;
+    hud.innerHTML = '<div class="lt-top"><b class="lt-h"></b><span class="lt-s"></span></div><div class="lt-card"><i class="lt-pic"></i><span class="lt-slots"></span></div><div class="lt-bar"><i></i></div><span class="lt-c"></span>';
+    const q = k => hud.querySelector(k), icon = n => (window.PI ? PI.svg(n) : "");
+    const onHud = s => { q(".lt-h").innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#FF4D6D" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg> ' + Math.max(0, s.hearts);
+      q(".lt-s").textContent = "★ " + s.score; q(".lt-pic").innerHTML = icon(s.w.ic); const sl = s.w.units.map((u, i) => i < s.ui ? '<em class="ok">' + u.ans + "</em>" : i === s.ui ? '<em class="now">?</em>' : "<em>·</em>").join("");
+      q(".lt-slots").innerHTML = sl; q(".lt-bar i").style.width = (s.tp * 100).toFixed(0) + "%"; q(".lt-c").style.display = s.combo > 1 ? "" : "none"; q(".lt-c").textContent = "Combo " + s.combo + " · " + (s.done + 1) + "/" + s.n; };
+    const rider = () => { const p = pets[pick]; if (!p) return null; const im = new Image(); im.src = p.src; return { img: im, f: p.f }; };
+    const onEnd = r => { const f = V.walAdd("food", Math.max(1, Math.round(r.score / 25))), so = V.walAdd("soap", r.win ? 2 : 0), st = r.win ? (r.hearts >= 3 ? 3 : r.hearts === 2 ? 2 : 1) : 0;
+      V.say(r.win ? "Giỏi quá, con ghép đúng hết rồi!" : "Chưa được rồi, thử lại nhé!"); document.querySelector(".gf-w") && 0;
+      cover.className = "lt-cover on"; cover.innerHTML = '<div class="lt-box"><p class="hx-ask">' + (r.win ? "Giỏi quá!" : "Chưa qua ao rồi") + '</p><div class="lt-st">' + [1, 2, 3].map(i => '<i class="' + (i <= st ? "on" : "") + '">★</i>').join("") + '</div><p class="ac-sub">Điểm ' + r.score + " · từ " + r.done + "/" + r.n + " · +🍖" + f + (so ? " +🧼" + so : "") + '</p><div class="lt-acts"></div></div>';
+      const a = el("button", "hx-ok", "Chơi lại"), d = el("button", "hx-ok lt-done", "Xong"); a.type = d.type = "button"; d.onclick = close; a.onclick = () => { if (G) G.stop(); start(); }; cover.querySelector(".lt-acts").appendChild(a); cover.querySelector(".lt-acts").appendChild(d); };
+    const start = () => { if (!alive) return; cover.className = "lt-cover"; cover.innerHTML = ""; G = V.lotusPlay(cv, { g: V.curGrade(), pet: rider(), onHud: onHud, onEnd: onEnd, say: V.say }); };
+    cover.innerHTML = '<div class="lt-box"><p class="hx-ask">Chạm đúng lá sen để ghép chữ!</p><p class="ac-sub">Chạm lá hoặc bấm ← ↑ → · càng nhanh càng nhiều điểm</p><div class="lt-pets"></div><div class="lt-acts"></div></div>';
+    const row = cover.querySelector(".lt-pets"), paint = () => { row.innerHTML = ""; pets.slice(0, 12).forEach((p, i) => { const b = el("button", "lt-pet" + (i === pick ? " on" : ""), '<img alt="" src="' + p.src + '" style="filter:' + p.f + '">'); b.type = "button"; b.setAttribute("aria-label", p.name); b.onclick = () => { pick = i; try { localStorage.setItem("vt:lotus:pet", p.key); } catch (e) {} paint(); }; row.appendChild(b); }); }; paint();
+    const go = el("button", "hx-ok", "Bắt đầu!"); go.type = "button"; go.onclick = () => { V.say("Nhảy lá sen nào!"); start(); }; cover.querySelector(".lt-acts").appendChild(go);
+  };
+})(window.VT);

@@ -1,0 +1,19 @@
+/* KHUNG GAME TOÀN MÀN HÌNH của các màn trong Khu Chợ (cửa hàng, bếp, thu ngân, chỉ đường, đổi quà, phục vụ…): thay popup .kcx-card.
+   Cùng ngôn ngữ với Quán Kem / Vườn Thú: nền = tranh cảnh chợ phủ kín, thanh trên (nút ← kính tròn + tên màn, chữ trắng viền tối), tấm biển kem-xanh chứa nội dung, KHÔNG cuộn trang. */
+.kcx{display:block;padding:0;background:#6FC84C url(../art/bg-p.svg) center/cover no-repeat}
+@media (orientation:landscape){.kcx{background-image:url(../art/bg-l.svg)}}
+.kcx-card{position:absolute;box-sizing:border-box;width:auto;max-height:none;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));top:calc(max(10px,env(safe-area-inset-top)) + 58px);bottom:max(12px,env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;justify-content:center;overflow:visible;padding:clamp(10px,2vh,18px) clamp(10px,3vw,18px);background:rgba(244,250,222,.94);border:3px solid #C3D58E;border-radius:26px;box-shadow:0 6px 0 rgba(70,110,30,.35)}
+.kcx-card>*{flex:none}
+.kcx-card h2{position:absolute;left:56px;right:0;top:-52px;margin:0;font:900 clamp(16px,4.6vw,22px)/44px system-ui;color:#fff;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 0 rgba(0,70,20,.55),0 0 8px rgba(0,60,20,.5)}
+/* nút ← kính xanh tối (như HUD WorldKit) thay nút ✕ */
+.kcx-x{left:0;right:auto;top:-54px;width:44px;height:44px;border:2px solid rgba(255,255,255,.45);background:rgba(20,70,35,.55);box-shadow:0 3px 10px rgba(0,0,0,.18);display:grid;place-items:center;padding:0;overflow:visible;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+.kcx-x svg{display:none!important}.kcx-x::before{content:"";width:11px;height:11px;border:solid #fff;border-width:0 0 4px 4px;border-radius:2px;transform:translateX(3px) rotate(45deg)}
+@media (orientation:landscape) and (max-height:520px){.kcx-card{top:calc(max(6px,env(safe-area-inset-top)) + 50px);padding:8px 12px}.kcx-card h2{top:-46px}.kcx-x{top:-48px;width:40px;height:40px}}
+.kcx .kk-say{max-height:none;overflow:visible}
+/* dải xanh đậm phía sau thanh trên để tên màn luôn đọc được trên nền trời sáng */
+.kcx::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(max(10px,env(safe-area-inset-top)) + 66px);background:linear-gradient(rgba(25,80,40,.88),rgba(25,80,40,.7));box-shadow:0 3px 8px rgba(0,0,0,.2)}
+@media (orientation:landscape) and (max-height:520px){.kcx::before{height:calc(max(6px,env(safe-area-inset-top)) + 56px)}}
+/* MÁY TÍNH / MÀN RỘNG: khung là một cột dọc ở giữa (không kéo giãn ngang cả màn); điện thoại ngang thấp được rộng hơn */
+@media (min-width:640px){.kcx-card{left:0;right:0;margin:0 auto;width:min(560px,calc(100vw - 24px))}}
+@media (orientation:landscape) and (max-height:520px) and (min-width:640px){.kcx-card{width:min(760px,calc(100vw - 24px))}}
