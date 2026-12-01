@@ -335,7 +335,7 @@ for (const [pre, t] of [["01", "day"], ["05", "dusk"], ["06", "night"]]) for (le
   files[`scene-${pre}-xay-${k}-na.svg`] = scene({ label: "Khu vườn đang xây: " + XAY_NAMES[k] + " (" + t + ")", time: t, noAnimals: true, world: true,
       levels: lv, lot: k === 1 });
 }
-/* ẢNH MỤC TIÊU cho bé (popup "Chăm vườn hôm nay"): cận cảnh đúng chỗ sẽ có: mảnh đất cất nhà · nhà cấp 4 · ruộng 12 ô. Ban ngày. */
+/* ẢNH MỤC TIÊU cho bé (popup "Chăm vườn hôm nay"): cận cảnh đúng chỗ sẽ có: mảnh đất cất nhà · nhà cấp 4 · ruộng 12 ô · ao cá · kho. Ban ngày. */
 {
   const base = { deco: 0, fence: 0, well: 0, barn: 0, windmill: 0, path: 0, apple: 0, flowers: 0, pond: 0, hay: 0, animals: 0, noOrchard: 1 };
   const mk = (id, label, lv, extra) => { files[`scene-12-muc-tieu-${id}.svg`] = scene(Object.assign({ label, time: "day", noAnimals: true, world:
@@ -344,6 +344,8 @@ for (const [pre, t] of [["01", "day"], ["05", "dusk"], ["06", "night"]]) for (le
   mk("dat", "Mục tiêu: mảnh đất cất nhà", { house: 0, plots: 0, planted: 0 }, { lot: true, view: [440, -70, 420, 300] });
   mk("nha", "Mục tiêu: nhà cấp 4", { house: 4, plots: 0, planted: 0 }, { view: [440, -20, 420, 300] });
   mk("ruong", "Mục tiêu: ruộng 12 ô đất trống", { house: 0, plots: 400, planted: 300 }, { view: [-10, -10, 450, 330] });
+  mk("ao", "Mục tiêu: ao cá", { house: 0, plots: 0, planted: 0, pond: 1 }, { view: [150, 172, 360, 257] });   /* cận cảnh cái ao (330,300) */
+  mk("kho", "Mục tiêu: cái kho chứa nông sản", { house: 0, plots: 0, planted: 0, barn: 3 }, { view: [910, 400, 360, 257] });   /* cận cảnh cái kho (1090,580) */
 }
 for (const [n, c] of Object.entries(files)) fs.writeFileSync(path.join(out, n), c);
 const ids = [...SCENES.map(s => [s[0], s[1]]), ...CLOSE.map(c => [c[0], c[1]])].sort();

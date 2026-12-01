@@ -1,5 +1,5 @@
 /* "BẢNG LỚP" cuối truyện của linh vật Kho (KhoQuiz.ask): linh vật kể truyện đưa một câu hỏi ĐÚNG LỚP & MÔN của bạn ấy lên bảng; một linh vật KHÁC bước ra trả lời (50% đúng / 50% nhầm)
-   và nhờ bé XÁC NHẬN đúng hay chưa đúng. Toán sinh số ngẫu nhiên mỗi lần (vô hạn câu); Tiếng Việt/Anh lấy ngẫu nhiên từ kho/quiz-bank.js (không lặp liền nhau). Cần: MC (khung linh vật).
+   và nhờ em XÁC NHẬN đúng hay chưa đúng. Toán sinh số ngẫu nhiên mỗi lần (vô hạn câu); Tiếng Việt/Anh lấy ngẫu nhiên từ kho/quiz-bank.js (không lặp liền nhau). Cần: MC (khung linh vật).
    KhoQuiz.ask(it, ctx): ctx = { MC, MS(bảng linh vật: id → [tên, môn, lớp,…]), IT(danh sách), imgs(id), emoji(id), back() }. Đếm đúng liên tiếp hiện ⭐. */
 (function (root) {
   "use strict";
@@ -10,7 +10,7 @@
   var X = {   /* Toán theo lớp: mỗi lớp vài dạng, số ngẫu nhiên */
     1: [function () { var a = ri(3, 12), b = ri(2, 8); return num(a + " + " + b + " = ?", a + b); }, function () { var a = ri(8, 19), b = ri(2, 7); return num(a + " − " + b + " = ?", a - b); }],
     2: [function () { var a = ri(25, 68), b = ri(14, 29); return num(a + " + " + b + " = ?", a + b); }, function () { var a = ri(52, 98), b = ri(11, 49); return num(a + " − " + b + " = ?", a - b); },
-      function () { var n = ri(2, 9); return num(n + " × " + pick([2, 5]) + " = ?", 0); }, function () { var a = ri(12, 30), b = ri(5, 20); return num("Bé có " + a + " viên bi, được cho thêm " + b + " viên. Hỏi bé có tất cả mấy viên bi?", a + b); }, function () { var n = ri(19, 98); return num("Số liền sau của " + n + " là số nào?", n + 1); }],
+      function () { var n = ri(2, 9); return num(n + " × " + pick([2, 5]) + " = ?", 0); }, function () { var a = ri(12, 30), b = ri(5, 20); return num("Em có " + a + " viên bi, được cho thêm " + b + " viên. Hỏi em có tất cả mấy viên bi?", a + b); }, function () { var n = ri(19, 98); return num("Số liền sau của " + n + " là số nào?", n + 1); }],
     3: [function () { var a = ri(2, 9), b = ri(3, 10); return num(a + " × " + b + " = ?", a * b); }, function () { var a = ri(2, 9), b = ri(3, 9); return num(a * b + " : " + a + " = ?", b); }, function () { var a = ri(120, 480), b = ri(115, 390); return num(a + " + " + b + " = ?", a + b); },
       function () { var k = ri(2, 6), m = ri(3, 9); return num("Có " + k * m + " quả xoài chia đều cho " + k + " bạn. Mỗi bạn được mấy quả?", m); }, function () { var c = ri(3, 12); return num("Hình vuông có cạnh " + c + " cm. Chu vi hình vuông là bao nhiêu cm?", c * 4); }],
     4: [function () { var a = ri(12, 48), b = ri(3, 9); return num(a + " × " + b + " = ?", a * b); }, function () { var b = ri(3, 9), q = ri(12, 60); return num(b * q + " : " + b + " = ?", q); }, function () { var a = ri(1200, 6400), b = ri(1100, 3300); return num(a + " + " + b + " = ?", a + b); },
@@ -30,7 +30,7 @@
   function spoken(t) {
     return t.replace(/ \+ /g, " cộng ").replace(/ − /g, " trừ ").replace(/ × /g, " nhân ").replace(/ : /g, " chia ").replace(/ = \?/g, " bằng mấy?").replace(/(\d+)\/(\d+)/g, "$1 phần $2").replace(/cm²/g, "xăng-ti-mét vuông").replace(/ cm/g, " xăng-ti-mét").replace(/[“”]/g, "");
   }
-  var SAY = ["Mình biết rồi! Đáp án là", "Để mình thử nhé, mình nghĩ là", "Dễ ợ! Mình chọn", "Hừm… chắc là"], OK = ["Giỏi quá!", "Chính xác!", "Bé thông minh ghê!", "Tuyệt vời!"], NO = ["Không sao, mình cùng xem nhé.", "Gần đúng rồi, xem lại nào.", "Cố lên, lần sau sẽ đúng!"];
+  var SAY = ["Mình biết rồi! Đáp án là", "Để mình thử nhé, mình nghĩ là", "Dễ ợ! Mình chọn", "Hừm… chắc là"], OK = ["Giỏi quá!", "Chính xác!", "Em thông minh ghê!", "Tuyệt vời!"], NO = ["Không sao, mình cùng xem nhé.", "Gần đúng rồi, xem lại nào.", "Cố lên, lần sau sẽ đúng!"];
   function ask(it, ctx) {
     var MC = ctx.MC, m = ctx.MS[it[0]], subj = m[1], grade = m[2], streak = 0, ov = document.createElement("div"); ov.className = "kq"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Bảng lớp");
     document.body.appendChild(ov); if (MC.close) MC.close();
@@ -42,9 +42,9 @@
       ov.querySelector(".kq-q").textContent = q.q;
       var ask = ov.querySelector(".kq-ask"); ask.appendChild(avatar(it[0])); ask.insertAdjacentHTML("beforeend", "<small>" + m[0] + " hỏi</small>");   /* linh vật đứng hỏi cạnh bảng */
       var who = ov.querySelector(".kq-who"); who.appendChild(avatar(other[0])); who.insertAdjacentHTML("beforeend", "<small>" + om[0] + "</small>");
-      var say = ov.querySelector(".kq-say"), btns = ov.querySelector(".kq-btns"); say.innerHTML = pick(SAY) + " <b></b>. Bé xác nhận giúp mình nhé: mình trả lời đúng không?"; say.querySelector("b").textContent = "“" + claim + "”";
+      var say = ov.querySelector(".kq-say"), btns = ov.querySelector(".kq-btns"); say.innerHTML = pick(SAY) + " <b></b>. Em xác nhận giúp mình nhé: mình trả lời đúng không?"; say.querySelector("b").textContent = "“" + claim + "”";
       function B(t, cls, fn) { var b = document.createElement("button"); b.type = "button"; b.className = cls; b.textContent = t; b.onclick = fn; btns.appendChild(b); return b; }
-      var qSay = spoken(q.q) + " " + om[0] + " trả lời: " + spoken(claim) + ". Bé xác nhận giúp mình nhé!";
+      var qSay = spoken(q.q) + " " + om[0] + " trả lời: " + spoken(claim) + ". Em xác nhận giúp mình nhé!";
       if (soundOn()) MC.speak(qSay);   /* loa bật → tự đọc câu hỏi và lời trả lời của bạn kia */
       B("✅ Đúng", "ok", function () { fin(right); }); B("❌ Sai", "no", function () { fin(!right); }); B("🔊", "snd", function () { MC.speak(qSay); });
       function fin(kidRight) {

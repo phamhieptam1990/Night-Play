@@ -39,7 +39,17 @@ function questReady(k){
 function doQuest(){ var q = LearnPath.quest(QP.grade, QP.subj); if(q.left <= 0) return; var k = this && this.dataset && this.dataset.k ? this.dataset.k : QT[q.done % 3].k; if(questReady(k)) return; q.left--; q.done++; LearnPath.saveQuest(QP.grade, QP.subj, q); applyFx(k); renderQuest(); }
 function nextLessonCard(){
   var nx = LearnPath.next(QP.subj, QP.grade), prm = "grade=" + QP.grade + "&subj=" + QP.subj;
-  if(!nx) return "<div class='gdc dn'><i aria-hidden='true'>🎉</i><div><b>Xong chương trình lớp này!</b><small>Em đã học hết các chủ đề</small></div></div>";
+  if(!nx){
+    /* hết bài để HỌC mà mục tiêu vườn chưa đạt (điểm = bài đã học + bài kiểm tra đã qua): việc tiếp theo là LÀM KIỂM TRA một chủ đề đã học nhưng chưa qua (≥ 3 sao), ngay trong môn này */
+    var goalNow = window.Farm && Farm.BUILD && Farm.BUILD.goal ? Farm.BUILD.goal(Farm.get().build.n | 0) : null;
+    if(goalNow && !goalNow.unit){
+      var ts = LearnPath.topics(QP.subj, QP.grade), k, rec;
+      for(k = 0; k < ts.length; k++){ rec = LearnPath.get(QP.grade, QP.subj, ts[k].id); if(rec.b < 3 && LearnPath.canTest(QP.subj, QP.grade, ts[k].id)){
+        return "<div class='gdc nx'><i aria-hidden='true'>📝</i><div><b>Làm bài kiểm tra</b><small>Qua bài này là có " + goalNow.name + " · " + ts[k].name + "</small></div><a class='gdc-go' href='../index.html?" + prm + "&topic=" + encodeURIComponent(ts[k].id) + "'>Kiểm tra</a></div>"; } }
+    }
+    return "<div class='gdc dn'><i aria-hidden='true'>🎉</i><div><b>Xong chương trình lớp này!</b><small>Em đã học hết các chủ đề</small></div></div>";
+  }
+
   var href = (nx.hasLesson ? "../lop/bai.html?" : "../index.html?") + prm + "&topic=" + encodeURIComponent(nx.id);
   return "<div class='gdc nx'><i aria-hidden='true'>📖</i><div><b>Học bài mới</b><small>Chủ đề " + (nx.index + 1) + "/" + nx.total + ": " + nx.name + "</small></div><a class='gdc-go' href='" + href + "'>" + (nx.hasLesson ? "Học" : "Kiểm tra") + "</a></div>";
 }

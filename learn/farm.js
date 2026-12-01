@@ -103,8 +103,8 @@
       if (n < 1) return { img: "dat", name: "Mảnh đất cất nhà", at: 1, from: 0, done: n, prize: "📍 Một mảnh đất của riêng em để cất nhà" };
       if (n < 5) return { img: "nha", name: "Nhà cấp 4", at: 5, from: 0, done: n, prize: "🏠 Căn nhà của em, vào chơi được bên trong" };
       if (n < 6) return { img: "ruong", name: "Ruộng 12 ô", at: 6, from: 5, done: n, prize: "🌱 12 ô đất để gieo hạt, chăm cây và hái nông sản" };
-      if (n < 7) return { img: "co", name: "Ao cá", at: 7, from: 6, done: n, prize: "🐟 Ao cá: thu hoạch nông sản rồi mua cá về nuôi" };
-      if (root.LearnSlot && root.LearnSlot.id && !hasKhoNow()) return { img: "co", name: "Mua kho", at: KHO_COST, from: 0, done: Math.min(KHO_COST, cropTotal()), prize: "📦 Cái kho để chứa nông sản. Rồi có thêm đất, cây ăn trái, chuồng và vật nuôi", unit: "nông sản" };
+      if (n < 7) return { img: "ao", name: "Ao cá", at: 7, from: 6, done: n, prize: "🐟 Ao cá: thu hoạch nông sản rồi mua cá về nuôi" };
+      if (root.LearnSlot && root.LearnSlot.id && !hasKhoNow()) return { img: "kho", name: "Mua kho", at: KHO_COST, from: 0, done: Math.min(KHO_COST, cropTotal()), prize: "📦 Kho có các bạn linh vật kể truyện và chơi hỏi đáp cùng em, còn chứa nông sản em thu hoạch", unit: "nông sản" };
       return null;
     }
   };

@@ -2,7 +2,14 @@
 (function (V) {
   "use strict";
   function key() { return "vt:pf:" + V.pf() + ":eggs"; }
-  V.eggs = function () { try { var o = JSON.parse(V.ls(key()) || "null"); if (!o || typeof o !== "object") return {}; for (var k in o) if (o[k] && o[k].h) o[k].h.name = V.nameOf(k.slice(k.indexOf(":") + 1), o[k].h.art); return o; } catch (e) { return {}; } };
+  /* loài thú con LUÔN theo thú của chuồng (chuồng thứ i của lớp g dùng thú petOf(g, i)): dữ liệu cũ lưu loài ngẫu nhiên thì đổi lại khi đọc (không cần chạy lại bài). */
+  var ITS = {};
+  function penArtOf(k) {
+    var g = parseInt(k, 10), id = k.slice(k.indexOf(":") + 1).replace(/#\d+$/, ""), its = ITS[g], i;
+    try { if (!its) its = ITS[g] = window.LessonLink ? LessonLink.items("tviet", g) : []; for (i = 0; i < its.length; i++) if (its[i].id === id) return V.pet(((g - 1 + its[i].i) % 5) + 1).pet.art; } catch (e) {}
+    return null;
+  }
+  V.eggs = function () { try { var o = JSON.parse(V.ls(key()) || "null"); if (!o || typeof o !== "object") return {}; for (var k in o) if (o[k] && o[k].h) { var pa = penArtOf(k); if (pa) o[k].h.art = pa; o[k].h.name = V.nameOf(k.slice(k.indexOf(":") + 1), o[k].h.art); } return o; } catch (e) { return {}; } };
   V.eggSave = function (o) { try { localStorage.setItem(key(), JSON.stringify(o)); } catch (e) {} };
   V.eggGet = function (g, id, idx) { return V.eggs()[V.eggKey(g, id, idx)] || { w: 0, e: 0 }; };
   V.eggPut = function (g, id, rec, idx) { var o = V.eggs(); o[V.eggKey(g, id, idx)] = rec; V.eggSave(o); };

@@ -1,0 +1,21 @@
+/* TẮM BỌT (js/act-bath.js): vòi sen + tia nước + bọt xà bông phủ thú. Mọi hoạt hoạ tắt khi bật "giảm chuyển động" (xem cuối tệp). */
+.bt-stage{position:relative;display:grid;justify-items:center;padding-top:46px;margin:2px auto 0;width:min(86vw,300px)}
+.bt-head{position:absolute;top:0;left:50%;width:112px;margin-left:-56px;z-index:4}.bt-head svg{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.bt-head.on svg{animation:btShake .12s linear infinite alternate}@keyframes btShake{from{transform:translateX(-1px)}to{transform:translateX(1px)}}
+.bt-rain{position:absolute;left:50%;top:40px;bottom:2px;width:min(78%,170px);transform:translateX(-50%);overflow:hidden;opacity:0;transition:opacity .3s;pointer-events:none;z-index:3}.bt-rain.on{opacity:1}
+.bt-rain::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(190,230,255,.5),rgba(190,230,255,.05));clip-path:polygon(34% 0,66% 0,100% 100%,0 100%)}   /* chùm nước toả hình nón */
+.bt-rain u{position:absolute;top:-24px;left:var(--x);width:3px;height:var(--l);border-radius:3px;background:linear-gradient(rgba(255,255,255,.95),rgba(100,180,255,.9));transform:rotate(var(--r));text-decoration:none;animation:btDrop var(--t) linear var(--d) infinite}
+@keyframes btDrop{from{top:-24px;opacity:0}12%{opacity:1}to{top:104%;opacity:.75}}
+.bt-rain s{position:absolute;bottom:3%;left:var(--x);width:16px;height:6px;border-radius:50%;border:2px solid rgba(255,255,255,.9);text-decoration:none;opacity:0;animation:btSplash .6s ease-out var(--d) infinite}
+@keyframes btSplash{0%{transform:scale(.3);opacity:0}30%{opacity:1}100%{transform:scale(2.4);opacity:0}}
+.bt-body{position:relative;z-index:2}.bt-foam{position:absolute;inset:0;pointer-events:none}
+.bt-foam i{position:absolute;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0,#fff 36%,#E2F4FF 68%,#B6E0F8 100%);box-shadow:inset -3px -4px 6px rgba(110,175,230,.5),0 1px 2px rgba(0,0,0,.14);transform:translate(-50%,-50%);animation:btIn .45s cubic-bezier(.3,1.6,.5,1) var(--d) backwards,btWob 2.4s ease-in-out var(--d) infinite}
+.bt-foam i::after{content:"";position:absolute;left:24%;top:20%;width:20%;height:14%;border-radius:50%;background:#fff;opacity:.95;transform:rotate(-30deg)}   /* đốm sáng bóng bay */
+@keyframes btIn{from{transform:translate(-50%,-50%) scale(0)}to{transform:translate(-50%,-50%) scale(1)}}@keyframes btWob{50%{scale:1.07}}
+.bt-foam i.wash{animation:btWash 1.7s ease-in var(--w) forwards}@keyframes btWash{to{transform:translate(-50%,70%) scale(.15);opacity:0}}
+.bt-foam b{position:absolute;bottom:25%;left:var(--x);width:var(--s);aspect-ratio:1;border-radius:50%;border:2px solid rgba(255,255,255,.95);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.95),rgba(190,230,255,.25));animation:btRise var(--t) ease-out forwards}
+@keyframes btRise{from{opacity:.95}to{transform:translate(var(--dx),-130%);opacity:0}}
+.bt-body.wet .ac-pet img{filter:brightness(1.1) saturate(1.12) drop-shadow(0 0 7px rgba(140,205,255,.95))}
+.bt-foam em{position:absolute;left:var(--x);top:var(--y);font-style:normal;font-size:22px;animation:btSpk 1s ease-out var(--d) backwards}@keyframes btSpk{from{transform:scale(0) rotate(0);opacity:1}to{transform:scale(1.5) rotate(40deg);opacity:0}}
+@media (max-height:480px){.bt-stage{padding-top:34px}.bt-head{width:84px;margin-left:-42px}.bt-rain{top:30px}.bt-foam em{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.bt-foam i,.bt-foam b,.bt-foam em,.bt-rain u,.bt-rain s,.bt-head svg{animation:none!important}}

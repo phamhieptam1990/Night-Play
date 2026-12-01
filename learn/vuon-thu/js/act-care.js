@@ -1,14 +1,9 @@
-/* CHĂM THÚ gắn chữ: TẮM BỌT (đúng câu nào, vỡ một cụm bọt → thưởng xà phòng) · GIƯỜNG KỂ CHUYỆN (chạm 3-4 tranh theo đúng thứ tự → thưởng cả hai). */
+/* CHĂM THÚ gắn chữ: TẮM BỌT (tệp act-bath.js) · GIƯỜNG KỂ CHUYỆN (chạm 3-4 tranh theo đúng thứ tự → thưởng cả hai). */
 (function (V) {
   "use strict";
   function who() { var b = V.babies(); return b[Math.floor(Math.random() * b.length)]; }
   function finish(P, msg, ok) { P.body.insertAdjacentHTML("beforeend", '<p class="hx-bub">' + msg + "</p>"); var d = V.el("button", "hx-ok", ok || "Xong"); d.type = "button"; d.onclick = P.close; P.body.appendChild(d); }
-  V.bath = function (back) {
-    var P = V.panel("Tắm bọt", back), b = who(), q = V.el("div", "ac-q"), st = V.el("div", "ac-stage"), foam = V.el("div", "ac-foam", "<i></i><i></i><i></i>");
-    st.appendChild(V.pic(b, "big")); st.appendChild(foam); P.body.innerHTML = V.pill(); P.body.appendChild(st); P.body.appendChild(q);
-    V.quiz(q, { n: 3, onOk: function (k) { var f = foam.children[k - 1]; if (f) f.classList.add("pop"); },
-      done: function (w) { q.innerHTML = ""; var n = V.walAdd("soap", w ? 2 : 3); V.say(b.name + " sạch bong rồi!"); finish(P, b.name + " sạch bong! +🧼" + n); } });
-  };
+  V.careWho = who; V.careFinish = finish;   /* dùng chung cho act-bath.js (Tắm bọt đã tách tệp riêng) */
   var STORY = [["Một ngày của bé", ["🌅", "🍚", "🏫", "📚", "🏠", "🌙"]], ["Trồng cây", ["🌱", "💧", "☀️", "🌻", "🍎"]], ["Gà con", ["🥚", "🐣", "🐥", "🍚", "🐔"]], ["Làm bánh", ["🥛", "🥣", "🔥", "🎂", "😋", "🎁"]], ["Trời mưa", ["☁️", "🌧️", "🌈", "☀️", "🌻"]],
     ["Đi chợ", ["🏠", "🛒", "🥕", "🍎", "💵", "🍲"]], ["Cắm trại", ["⛺", "🔥", "🍲", "🌙", "⭐", "🌅"]], ["Nuôi thú", ["🥚", "🐣", "🍚", "🫧", "😋", "🌙"]], ["Đi học", ["🌅", "🍚", "🏫", "📚", "🏠", "🌙"]], ["Cây lớn lên", ["🌱", "💧", "☀️", "🌻", "🍎", "🥕"]]];
   var PANELS = [3, 3, 4, 5, 6];   /* số tranh phải sắp xếp tăng theo lớp */

@@ -14,7 +14,7 @@
     const speakStep = () => { const s = cs(); if (!s) return; const t = o.stepText(s); sayEl.textContent = t; speak(t); };
     const wrong = z => { mistakes++; (z || card).classList.add("shk"); setTimeout(() => (z || card).classList.remove("shk"), 400); speak(L.again + " " + o.stepText(cs())); };
     const begin = () => { speakStep(); if (cs().t === "cook") cookUi(); };
-    const startStep = () => { if (!o.gate) return setTimeout(begin, 350); locked = true; o.gate(gateBox, w => { mistakes += w ? 1 : 0; gateBox.innerHTML = ""; locked = false; begin(); }, cur, steps[cur]); };
+    const startStep = () => { if (!o.gate) return setTimeout(begin, 350); locked = true; card.classList.add("kk-gating"); o.gate(gateBox, w => { mistakes += w ? 1 : 0; gateBox.innerHTML = ""; locked = false; card.classList.remove("kk-gating"); begin(); }, cur, steps[cur]); };   /* đang trả lời câu mở tủ: ẩn bong bóng lời cho đỡ cao */
     const next = () => { cur++; prog = 0; boardN = 0; taps = 0; boardOn.innerHTML = ""; cook.innerHTML = ""; paint(); if (cur >= steps.length) return fin(); startStep(); };
     const markSel = () => [].forEach.call(shelf.children, b => b.classList.toggle("on", b.dataset.id === sel));
     const drop = (id, z) => {

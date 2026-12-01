@@ -9,7 +9,7 @@
     var sfx = idx > 1 ? "#" + idx : "";
     if (rec.h) {
       var pe = V.persOf(it.id + sfx); b.className = "egg-b baby t" + rec.h.tone + " " + pe.c; b.setAttribute("aria-label", rec.h.name);
-      b.innerHTML = V.toneDeco(rec.h.tone) + '<img alt="" src="' + V.NB + rec.h.art + '.svg" style="filter:' + V.TONE[rec.h.tone].f + '">' + (rec.h.tone ? '<i class="spk"></i>' : "");
+      b.innerHTML = V.toneDeco(rec.h.tone) + '<img alt="" src="' + V.NB + V.penArt(it) + '.svg" style="filter:' + V.TONE[rec.h.tone].f + '">' + (rec.h.tone ? '<i class="spk"></i>' : "");
       b.onclick = function (e) { e.stopPropagation(); say(rec.h.name + ". " + rec.h.word + ". " + pe.say); var t = document.createElement("em"); t.className = "bub"; t.textContent = rec.h.word; b.appendChild(t); setTimeout(function () { t.remove(); }, 1800); };
     } else {
       b.className = "egg-b egg" + (rec.w ? " w" + rec.w : ""); b.setAttribute("aria-label", "Ấp trứng"); b.innerHTML = V.eggSvg(it.id + sfx, rec.w) + '<u class="eg-hint">Ấp!</u>' + (left > 1 ? '<s class="eg-n">×' + left + "</s>" : "");

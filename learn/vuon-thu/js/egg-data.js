@@ -19,6 +19,8 @@
   V.eggKey = function (g, id, idx) { return g + ":" + id + (idx > 1 ? "#" + idx : ""); };   /* idx 1 = trứng xong bài · 2 = trứng qua kiểm tra (≥3★) · 3 = trứng 5★ */
   V.eggAllowed = function (it) { return !it.done ? 0 : it.status === "star" ? 3 : it.status === "passed" ? 2 : 1; };
   V.speciesOf = function (id) { return V.SPECIES[V.hash(id) % 5]; };
+  /* thú con nở ra CÙNG LOÀI với thú của chuồng (chuồng rồng thì nở rồng, không còn ra mèo ngẫu nhiên); thiếu dữ liệu chuồng thì rơi về loài theo mã băm */
+  V.penArt = function (it) { try { return V.pet(V.petOf(it.i)).pet.art; } catch (e) { return V.speciesOf(it.id); } };
   V.nameOf = function (id, art) { var L = V.NAMES[art] || V.NAMES.tho; return L[V.hash(id + "n") % L.length]; };
   var PAL = [["#FFE9A8", "#F2A93B"], ["#C9F0E4", "#34B38A"], ["#FFD3E0", "#E8648F"], ["#D8E4FF", "#5B7FE0"], ["#EAD9FF", "#9A5BE0"], ["#FFD9C2", "#E8743B"]], uid = 0;
   /* hoa văn: 0 chấm · 1 sọc ngang · 2 chữ Z · 3 ngôi sao; warm 0..3 = số vết nứt/độ sáng */

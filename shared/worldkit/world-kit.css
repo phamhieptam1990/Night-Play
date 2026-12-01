@@ -38,3 +38,10 @@
 .wk-sl .it{display:grid;justify-items:center;gap:6px;font:900 30px system-ui}.wk-sl .it svg,.wk-sl .it img{width:104px;height:104px}
 .wk-dots{display:flex;justify-content:center;gap:8px;margin:0 0 14px}.wk-dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.38);cursor:pointer;transition:width .2s,background .2s}.wk-dots i.on{width:24px;border-radius:5px;background:var(--wk-gold)}
 @media (max-height:430px){.wk-sl{min-height:96px}.wk-sl .it svg,.wk-sl .it img{width:64px;height:64px}}
+
+/* QUÀ NHIỀU MÓN: mọi món hiện cùng lúc, lưới chia cột theo số món (2→2, 3→3, 4→4, 5-6→3 cột hai hàng), icon nhỏ dần khi nhiều món; không tràn, không cuộn thẻ */
+.wk-big{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 8px;--s:72px;--c:2}   /* flex + basis theo số cột: hàng cuối (ít món hơn) luôn nằm GIỮA, không lệch trái */
+.wk-n1{--c:1;--s:96px}.wk-n2{--c:2;--s:76px}.wk-n3{--c:3;--s:64px}.wk-n4{--c:4;--s:54px}.wk-n5,.wk-n6{--c:3;--s:56px}
+.wk-big .it{flex:0 0 calc((100% - 8px * (var(--c) - 1)) / var(--c));min-width:0;font-size:clamp(16px,5vw,22px)}.wk-big .it svg,.wk-big .it img{width:var(--s);height:var(--s)}
+@media (max-width:340px){.wk-n4{--c:2;--s:60px}}
+@media (max-height:430px){.wk-big{--s:48px;gap:6px}.wk-n1{--s:64px}.wk-n2{--s:56px}.wk-n5,.wk-n6{--c:5;--s:44px}.wk-n4{--s:46px}}

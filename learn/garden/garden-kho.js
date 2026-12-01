@@ -3,7 +3,7 @@
 function openKhoBuy(){
   var F = window.Farm, cost = F.KHO_COST, have = F.cropTotal(), ok = have >= cost; lastFocus = document.activeElement;
   showCardH("<div class='hd'><div class='pi' style='font-size:60px'>📦</div><div><h2 id='ptitle'>Mua kho</h2><span class='chip'>🧺 " + have + "/" + cost + " nông sản</span></div></div><!--B-->" +
-    "<div class='sec'><p style='margin:0 0 8px'>Kho để <b>chứa nông sản</b> em thu hoạch. Có kho rồi, Bác Rễ sẽ tặng <b>thêm đất</b> và <b>cây ăn trái</b>, rồi tới <b>chuồng</b> và <b>bạn vật nuôi</b>.</p>" +
+    "<div class='sec'><p style='margin:0 0 8px'>Trong kho có các <b>bạn linh vật</b>: mỗi bạn <b>kể truyện</b> và <b>chơi hỏi đáp</b> cùng em. Kho cũng <b>chứa nông sản</b> em thu hoạch. Có kho rồi, Bác Rễ còn tặng thêm đất, cây ăn trái và bạn vật nuôi.</p>" +
     "<div class='bar" + (ok ? " full" : "") + "'><i style='width:" + Math.min(100, have / cost * 100) + "%'></i></div><p class='sm'>" + (ok ? "Đủ nông sản rồi! Bấm mua nhé." : "Còn thiếu " + (cost - have) + " nông sản. Gieo hạt, chăm cây rồi thu hoạch thêm nhé!") + "</p></div>" +
     "<div class='acts'><button class='btn g' type='button' id='cl'>Để sau</button><button class='btn' type='button' id='kb'" + (ok ? "" : " disabled") + ">📦 Mua kho (" + cost + " 🧺)</button></div>");
   var b = document.getElementById("kb"); if(b) b.onclick = function(){

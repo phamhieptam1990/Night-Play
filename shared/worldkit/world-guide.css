@@ -81,4 +81,6 @@
 .wg-q-fixed{position:fixed}
 .wg-q-hudfirst{position:absolute;left:var(--wk-edge);top:calc(var(--wk-top) + var(--wk-off,0px))}
 html.wg-on .wg-q{visibility:hidden}
+/* màn hẹp: biểu tượng xếp TRÊN, chữ xuống DƯỚI chiếm cả bề ngang (trước đây 3 biểu tượng chiếm hết chỗ, chữ 20px bị ép 68px rộng → 4 dòng, thẻ cao và chật) */
+@media (max-width:440px) and (min-height:521px){.wg-msg{flex-direction:column;gap:4px;justify-content:center}.wg-ics{justify-content:center}.wg-ic{width:34px;height:34px}.wg-ic svg{width:26px;height:26px}.wg-tx{flex:none;width:100%;text-align:center;font-size:18px}}
 @media (prefers-reduced-motion:reduce){.wg-dim,.wg-card.in,.wg-ring,.wg-q.wg-new{animation:none}}

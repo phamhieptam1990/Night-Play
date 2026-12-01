@@ -21,7 +21,7 @@
     var x = el("button", "hx-x", "✕"); x.type = "button"; x.setAttribute("aria-label", "Đóng"); x.onclick = close; card.appendChild(x);
     function paint() { egg.innerHTML = V.eggSvg(it.id + sfx, rec.w); warm.innerHTML = [0, 1, 2].map(function (i) { return '<i class="' + (i < rec.w ? "on" : "") + '">🔥</i>'; }).join(""); }
     function finish() {
-      var tone = idx === 3 ? 2 : idx === 2 ? Math.max(1, rec.e === 0 ? 1 : 0) : (it.status === "star" ? 2 : rec.e === 0 ? 1 : 0), art = V.speciesOf(it.id + sfx), word = (qs.length ? qs[0].opts[qs[0].ok | 0] : it.name);
+      var tone = idx === 3 ? 2 : idx === 2 ? Math.max(1, rec.e === 0 ? 1 : 0) : (it.status === "star" ? 2 : rec.e === 0 ? 1 : 0), art = V.penArt(it), word = (qs.length ? qs[0].opts[qs[0].ok | 0] : it.name);
       rec.qs = qs.slice(0, 6).map(function (q) { return { q: q.q, opts: q.opts, ok: q.ok | 0, art: q.art || "" }; }); rec.h = { art: art, tone: tone, name: V.nameOf(it.id + sfx, art), word: word }; V.eggPut(g, it.id, rec, idx); egg.classList.add("pop"); say(word);
       setTimeout(function () {
         egg.innerHTML = V.toneDeco(tone) + '<img class="hx-baby" alt="" src="' + V.NB + art + '.svg" style="filter:' + V.TONE[tone].f + '">'; egg.classList.remove("pop"); egg.classList.add("born");
