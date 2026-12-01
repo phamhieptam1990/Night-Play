@@ -4,6 +4,16 @@
   var tapH = null, Q = N.mgKinds, tm = [];
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
   function later(fn, ms) { tm.push(setTimeout(fn, ms)); }
+  /* BÓNG TRÚNG VÒNG: vòng loé sáng rồi phóng to tan đi · vòng sóng + 14 mảnh pháo giấy/sao bắn ra · chữ "TRÚNG! +3" bay lên · tiếng chúc mừng · bé nhún vui */
+  var COL = ["#FFE066", "#FF7A94", "#7EC8FF", "#8BE08B", "#C79BFF"];
+  function hoopHit(h) {
+    var rm = N.$("rm"), i, e, mk = function (c, st, ms) { var n = document.createElement("i"); n.className = c; n.style.cssText = st; rm.appendChild(n); later(function () { n.remove(); }, ms); return n; };
+    h.el.classList.add("hit"); later(function () { h.el.remove(); }, 520);
+    mk("hburst", "left:" + h.x + "%;top:" + h.y + "%", 700); mk("hburst b", "left:" + h.x + "%;top:" + h.y + "%", 800);
+    for (i = 0; i < 16; i++) mk("hpar", "left:" + h.x + "%;top:" + h.y + "%;--a:" + (i * 22.5).toFixed(1) + "deg;--d:" + (9 + Math.random() * 11).toFixed(1) + "cqw;--c:" + COL[i % 5], 850);
+    e = mk("hmsg", "left:" + h.x + "%;top:" + (h.y - 6) + "%", 1100); e.textContent = "TRÚNG! +3";
+    N.sfx.good(); later(N.sfx.win, 120); N.petAnim("wig", 700);
+  }
   Q.ball = {
     init: function (G) {
       var rm = N.$("rm"), b = document.createElement("img"); b.className = "toyf mgb"; b.src = N.art("bong"); b.alt = ""; b.style.left = "50%"; b.style.top = "90%"; rm.appendChild(b);
@@ -15,7 +25,7 @@
         later(function () { b.style.transition = "left .5s linear,top .25s ease-in"; b.style.top = ty + "%"; }, 250);
         later(function () {
           if (!G.run) return; var pts = 1 + (Math.abs(tx - from) > 35 ? 1 : 0), h = G.hoop;
-          if (h && Math.hypot(tx - h.x, (ty - h.y) * 1.3) < 15) { pts += 3; h.el.remove(); G.hoop = null; G.hT = 2.5; }
+          if (h && Math.hypot(tx - h.x, (ty - h.y) * 1.3) < 15) { pts += 3; hoopHit(h); G.hoop = null; G.hT = 2.5; }
           if (G.clock - (G.lastC || -9) > 3.2) G.combo = 0; G.lastC = G.clock;
           var pr = N.petRect(); b.style.opacity = 0; N.setExp("cun-chew", 280); G.gain(pts, pr.left + pr.width / 2, pr.top);
         }, 540);

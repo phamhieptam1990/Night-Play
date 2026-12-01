@@ -12,7 +12,9 @@
     const need = Array.from(new Set(steps.filter(s => s.item).map(s => s.item))), extra = (o.pool || []).filter(v => need.indexOf(v) < 0);
     const items = need.concat(extra.sort(() => Math.random() - .5).slice(0, Math.max(2, 8 - need.length))).sort(() => Math.random() - .5);
     const cs = () => steps[cur], speak = t => { try { o.speak(t); } catch (e) {} };
-    const paint = () => { stepsEl.innerHTML = steps.map((s, i) => '<span class="' + (i < cur ? "done" : i === cur ? "now" : "") + '">' + (i < cur ? ico("check") : s.t === "cook" ? ico("pot") : ico(s.item)) + (tier < 4 || i === cur ? "<b>" + (s.n > 1 ? "×" + s.n : "") + "</b>" : "") + "</span>").join(""); };
+    /* CHỈ HIỆN KHUNG ĐÍCH của bước: bước cho vào nồi → chỉ nồi (to, viền đỏ nhấp nháy); bước cắt → thớt (đích) + nồi mờ; bước nấu → chỉ nồi. Không còn hai khung giống nhau mà chỉ kéo vào một. */
+    const zones = () => { const st = cs(), sg = card.querySelector(".kk-stage"), cut = !!st && st.t === "chop"; board.classList.toggle("kk-off", !cut); board.classList.toggle("kk-tgt", cut); pot.classList.toggle("kk-tgt", !!st && !cut); pot.classList.toggle("kk-dim", cut); if (sg) sg.classList.toggle("one", !cut); };
+    const paint = () => { stepsEl.innerHTML = steps.map((s, i) => '<span class="' + (i < cur ? "done" : i === cur ? "now" : "") + '">' + (i < cur ? ico("check") : s.t === "cook" ? ico("pot") : ico(s.item)) + (tier < 4 || i === cur ? "<b>" + (s.n > 1 ? "×" + s.n : "") + "</b>" : "") + "</span>").join(""); ; zones();};
     const speakStep = () => { const s = cs(); if (!s) return; const t = o.stepText(s); sayEl.textContent = t; speak(t); };
     const wrong = z => { mistakes++; (z || card).classList.add("shk"); setTimeout(() => (z || card).classList.remove("shk"), 400); speak(L.again + " " + o.stepText(cs())); };
     const begin = () => { speakStep(); if (cs().t === "cook") cookUi(); };

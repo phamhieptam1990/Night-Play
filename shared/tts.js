@@ -37,8 +37,16 @@
   }
   try { if (ss) ss.addEventListener("voiceschanged", function () { cache = {}; }); root.addEventListener("storage", function (e) { if (e.key === KEY) cache = {}; }); } catch (e) {}
   function cancel() { try { if (ss) ss.cancel(); } catch (e) {} }
+  /* ÂM GHÉP tiếng Việt (đủ 11: ch gh gi kh ng ngh nh ph qu th tr) đứng riêng → đọc theo TÊN ÂM của bài học vần ("ch" → "chờ", "th" → "thờ"...); máy đọc "ch" thành tên chữ Anh hoặc nuốt mất.
+     Dấu + tách từng từ, ngắt nghỉ ("ch, cộng, ợ"). Chỉ đổi âm ĐỨNG RIÊNG, từ thật (chó, thích, gì...) giữ nguyên. Dùng chung cho mọi game (learn/voice.js có bản tương tự, áp hai lần không sao). */
+  var DG = { ch: "chờ", gh: "gờ", gi: "giờ", kh: "khờ", ng: "ngờ", ngh: "ngờ", nh: "nhờ", ph: "phờ", qu: "quờ", th: "thờ", tr: "trờ" };
+  function viFix(t) {
+    t = String(t).replace(/(^|[^A-Za-z\u00C0-\u1EF9])(ngh|ch|gh|gi|kh|ng|nh|ph|qu|th|tr)(?![A-Za-z\u00C0-\u1EF9])/gi, function (m, a, d) { return a + DG[d.toLowerCase()]; });
+    return t.replace(/\s*\+\s*/g, " cộng ").replace(/\s+cộng\s+/g, ", cộng, ");
+  }
   function speak(text, o) {
     o = o || {}; text = String(text == null ? "" : text); var lang = norm(o.lang);
+    if (lang === "vi") text = viFix(text);
     if (!ss || !text) { if (o.onerror) o.onerror(); return false; }
     try {
       cancel();
@@ -51,5 +59,5 @@
   }
   function setVoice(lang, uri) { var o = prefs(); lang = norm(lang); if (uri) o[lang] = uri; else delete o[lang]; savePrefs(o); }
   function setRate(r) { var o = prefs(); r = +r; if (r === 1 || !(r >= .7 && r <= 1.3)) delete o.rate; else o.rate = r; savePrefs(o); }
-  root.NPTTS = { speak: speak, cancel: cancel, pickVoice: pickVoice, voices: voices, prefs: prefs, setVoice: setVoice, setRate: setRate, rate: rate, reset: function () { savePrefs({}); }, score: score, langOf: langOf };
+  root.NPTTS = { viFix: viFix, speak: speak, cancel: cancel, pickVoice: pickVoice, voices: voices, prefs: prefs, setVoice: setVoice, setRate: setRate, rate: rate, reset: function () { savePrefs({}); }, score: score, langOf: langOf };
 })(window);

@@ -75,4 +75,4 @@
 .sols li::before{content:counter(s);position:absolute;left:10px;top:10px;width:24px;height:24px;border-radius:50%;background:#FFB020;color:#4a2c00;font:900 14px/24px var(--font);text-align:center}
 .sols li.last{background:rgba(74,222,128,.28);font-size:20px;font-weight:900;color:#FFE08A}
 .hbox.sol .hbtn button{min-height:56px;font-size:19px}
-@media (orientation:landscape) and (max-height:500px){.hbox.sol .hcard{max-height:94vh;padding:10px 14px}.sols{gap:5px}.sols li{font-size:16px;padding:6px 10px 6px 38px}.sols li::before{top:6px}.hbox.sol .hbtn button{min-height:46px}}
+@media (orientation:landscape) and (max-height:500px){.hbox.sol .hcard{max-height:94vh;max-height:calc(100dvh - 16px);padding:10px 14px}.sols{gap:5px}.sols li{font-size:16px;padding:6px 10px 6px 38px}.sols li::before{top:6px}.hbox.sol .hbtn button{min-height:46px}}

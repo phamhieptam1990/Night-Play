@@ -32,6 +32,7 @@
     [tt, gift, dots, hint].forEach(function (e) { ov.appendChild(e); }); document.body.appendChild(ov);
     function close() { if (!ov.parentNode) return; ov.classList.add("out"); setTimeout(function () { ov.remove(); }, 260); if (o.done) o.done(); }
     function open() {
+      if (ov.querySelector(".ufx-r")) return;   /* chỉ mở MỘT lần (chạm nhanh nhiều lần không dựng thêm quà / nút) */
       fin = true; ting(-1); gift.remove(); hint.remove(); dots.remove(); tt.textContent = "Mở rồi! 🎉"; ov.classList.add("pop");
       var r = el("ufx-r", (o.img ? "<img alt='' src='" + o.img + "'>" : "<span>" + (o.emoji || "✨") + "</span>") + "<b>" + (o.title || "") + "</b>"); ov.insertBefore(r, tt.nextSibling); confetti(r);
       var ok = document.createElement("button"); ok.type = "button"; ok.className = "ufx-ok"; ok.textContent = "Tuyệt vời!"; ok.onclick = close; ov.appendChild(ok); try { ok.focus({ preventScroll: true }); } catch (e) {}
@@ -40,7 +41,7 @@
     gift.onclick = function () {
       if (fin) return; dots.children[n] && dots.children[n].classList.add("on"); ting(n); n++;
       gift.classList.remove("shk"); void gift.offsetWidth; gift.classList.add("shk"); gift.style.setProperty("--k", 1 + n * .12);
-      if (n >= need) setTimeout(open, 260); else hint.textContent = "Thêm " + (need - n) + " lần nữa!";
+      if (n >= need) { fin = true; setTimeout(open, 260); } else hint.textContent = "Thêm " + (need - n) + " lần nữa!";
     };
     try { gift.focus({ preventScroll: true }); } catch (e) {}
   }

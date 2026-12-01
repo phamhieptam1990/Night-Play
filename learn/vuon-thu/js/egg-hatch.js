@@ -33,7 +33,7 @@
       body.innerHTML = ""; if (rec.w >= 3) return finish();
       var q = qs[n % Math.max(1, Math.min(3, qs.length))];
       if (!q) { var tap = el("button", "hx-ok", "Chạm để ủ ấm"); tap.type = "button"; tap.onclick = function () { rec.w++; egg.classList.add("wig"); setTimeout(function () { egg.classList.remove("wig"); paint(); ask(); }, 350); }; body.appendChild(tap); return; }
-      var h = el("p", "hx-ask", (q.art ? '<span class="hx-art">' + q.art.replace(/\n/g, "<br>") + "</span>" : "") + q.q); body.appendChild(h); say(window.Qbank ? Qbank.plain(q.q) : q.q);
+      var h = el("p", "hx-ask", (q.art ? '<span class="hx-art">' + q.art.replace(/\n/g, "<br>") + "</span>" : "") + q.q); h.appendChild(V.spk(function () { return window.Qbank ? Qbank.plain(q.q) : q.q; }, say)); body.appendChild(h); say(window.Qbank ? Qbank.plain(q.q) : q.q);
       var row = el("div", "hx-opts"); body.appendChild(row);
       q.opts.forEach(function (o, i) {
         var b = el("button", "hx-o", o); b.type = "button";

@@ -10,8 +10,9 @@
     if (KC.waiting(it, KC.curGrade())) return UnlockFx.celebrate({ title: it.name, img: "../quan-kem/art/g" + (i + 1) + "/sign-2.svg", done: () => { UnlockFx.mark("kc", KC.curGrade() + ":" + it.id); KC.build(); } });   /* tự mở quà: chạm hộp 3 lần */
     if (it.open && !it.done) return WorldKit.popup({ title: it.name, big: [{ img: "../quan-kem/art/g" + (i + 1) + "/sign-2.svg" }, { ic: "book" }],
       html: '<p class="kc-gate">Take the quick test first, then come play in the shop!</p>', acts: [{ ic: "book", go: 1, label: "Take the test", fn: () => go(it), keep: 1 }, { ic: "close", label: "Close" }] });
+    /* quầy thứ N mang biển loại quán N (kem · bánh · nước ép · pizza · cà phê): Chơi → vào ĐÚNG loại quán đó (trước đây luôn vào quán của lớp hiện tại nên quầy bánh mở ra quán kem) */
     if (it.open) return WorldKit.popup({ title: it.name, big: [{ img: "../quan-kem/art/g" + (i + 1) + "/sign-2.svg" }, { ic: "play" }],   /* quầy đã học xong: bé chọn CHƠI hay HỌC LẠI, không bị đẩy thẳng vào bài */
-      acts: [{ ic: "play", go: 1, label: "Play", href: KC.shopUrl(KC.curGrade()) }, { ic: "book", label: "Review", href: it.url }, { ic: "close", label: "Close" }] });
+      acts: [{ ic: "play", go: 1, label: "Play", href: KC.shopUrl(i + 1) }, { ic: "book", label: "Review", href: it.url }, { ic: "close", label: "Close" }] });
     const dn = IT.filter(x => x.done).length;
     WorldKit.popup({ big: [{ img: "../quan-kem/art/g" + (i + 1) + "/sign-2.svg" }, { ic: "lock" }], html: '<div class="kc-ring">' + KC.ring(dn, IT.length) + "<b>" + dn + "/" + IT.length + "</b></div>",
       acts: [{ ic: "book", go: 1, href: KC.bookUrl(KC.curGrade()) }, { ic: "close" }] });

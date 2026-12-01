@@ -16,3 +16,14 @@ body.mg .wk-q{display:none!important}
 #ovEnd{gap:3cqw}#ovEnd h2{font-size:9cqw}
 .ris{display:flex;gap:3cqw;flex-wrap:wrap;justify-content:center;min-height:16cqw}
 .ri{display:grid;justify-items:center;gap:.4cqw;color:#fff;font:900 5cqw/1 system-ui;min-width:16cqw}.ri svg,.ri img{width:14cqw;height:14cqw}.ri b{font-weight:900}
+
+/* trúng vòng (js/mg-ball.js hoopHit) */
+.hoop.hit{animation:hoopHit .5s ease-out forwards!important;border-color:#FFE066}@keyframes hoopHit{35%{transform:translate(-50%,-50%) scale(1.45);filter:brightness(1.35)}to{transform:translate(-50%,-50%) scale(2.3);opacity:0}}
+.hburst{position:absolute;z-index:4;width:6cqw;height:6cqw;border-radius:50%;border:1.4cqw solid #FFE066;transform:translate(-50%,-50%);pointer-events:none;animation:hburst .65s ease-out forwards}.hburst.b{border-color:#FF7A94;animation-delay:.08s}
+@keyframes hburst{to{width:38cqw;height:38cqw;opacity:0;border-width:.3cqw}}
+.hpar{position:absolute;z-index:5;width:2.4cqw;height:2.4cqw;border-radius:50%;background:var(--c);transform:translate(-50%,-50%) rotate(var(--a)) translateX(0);pointer-events:none;animation:hpar .8s ease-out forwards}
+.hpar:nth-of-type(3n){border-radius:0;width:3.2cqw;height:3.2cqw;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+@keyframes hpar{to{transform:translate(-50%,-50%) rotate(var(--a)) translateX(var(--d)) rotate(220deg);opacity:0}}
+.hmsg{position:absolute;z-index:6;font:900 9cqw/1 system-ui;font-style:normal;color:#fff;text-shadow:0 .7cqw 0 #E8445C,0 0 2cqw rgba(255,122,148,.9);white-space:nowrap;pointer-events:none;animation:hmsg 1.1s ease-out forwards}
+@keyframes hmsg{0%{transform:translate(-50%,-20%) scale(.4);opacity:0}25%{transform:translate(-50%,-60%) scale(1.25);opacity:1}100%{transform:translate(-50%,-190%) scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hoop.hit,.hburst,.hpar,.hmsg{animation:none!important}.hmsg{opacity:1}}

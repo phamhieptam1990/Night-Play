@@ -13,8 +13,12 @@
   };   /* KHÔNG đổi cao độ, tốc độ bình thường: giọng máy đổi pitch (resample) + kéo chậm (<1) nghe RÈ và CHẬM (Khu chợ báo "vừa chậm vừa rè"; trước đó 1.4–1.6 còn méo hơn). Giọng trẻ con do tệp thu sẵn / chọn giọng, không do pitch. */
   var LANG = { vi: "vi-VN", en: "en-US" };
   /* GIỌNG MÁY đọc sai từ "bé" (ra "bớ") trên mọi máy: khi đọc tiếng Việt bằng giọng máy thì thay "bé" bằng "em" (chữ hiển thị và tệp thu sẵn giữ nguyên). */
+  var DG = { ch: "chờ", th: "thờ", tr: "trờ", kh: "khờ", ph: "phờ", nh: "nhờ", ng: "ngờ", ngh: "ngờ", gh: "gờ", gi: "giờ", qu: "quờ" };
   function spoken(text, lang) {   /* giữ "bé" nghĩa là NHỎ: "số bé nhất", "bé hơn 5", "bé xíu" */
     if (lang !== "vi") return text; text = String(text);
+    /* ÂM GHÉP / PHỤ ÂM đứng riêng đọc theo TÊN ÂM của bài học vần: "ch" → "chờ", "th" → "thờ"... (máy đọc "ch" thành tên chữ Anh hoặc nuốt mất); dấu + tách từng từ, ngắt nghỉ ("ch, cộng, ợ, cộng, dấu nặng") */
+    text = text.replace(/(^|[^A-Za-zÀ-ỹ])(ngh|ch|th|tr|kh|ph|nh|ng|gh|gi|qu)(?![A-Za-zÀ-ỹ])/gi, function (m, a, d) { return a + DG[d.toLowerCase()]; });
+    text = text.replace(/\s*\+\s*/g, " cộng ").replace(/\s+cộng\s+/g, ", cộng, ");   /* dấu + còn sót cũng đọc "cộng" và ngắt nghỉ từng từ */
     /* CHỮ CÁI đứng riêng: máy đọc "ă" thành "a", "â" thành "ơ" (không đọc được nguyên âm ngắn khi chỉ có một ký tự) → đọc bằng âm tiết thật "ắ" / "ấ" (giữ đúng nguyên âm ă / â, thêm dấu sắc) */
     text = text.replace(/(^|[^A-Za-zÀ-ỹ])([ĂăÂâỚớ])(?![A-Za-zÀ-ỹ])/g, function (m, a, c) { return a + (c === "Ă" ? "Ắ" : c === "ă" ? "ắ" : (c === "Â" || c === "Ớ") ? "Ấ" : "ấ"); });   /* "ớ" đứng riêng là tên chữ â cũ trong bài */
     return text.replace(/(^|[^A-Za-zÀ-ỹ])([Bb])é(?![A-Za-zÀ-ỹ])/g, function (m, a, b, off) {

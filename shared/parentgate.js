@@ -41,7 +41,7 @@
   var css = document.createElement("style");
   css.textContent =
     "#pgOv{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(10,8,24,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}" +
-    "#pgOv .pgb{width:min(420px,100%);max-height:94vh;overflow:auto;border-radius:22px;padding:20px 18px 16px;background:var(--panel,#fff);color:var(--ink,#1c1b22);font-family:inherit;border:2px solid var(--accent,#7C5CFF);box-shadow:0 18px 60px rgba(0,0,0,.5)}" +
+    "#pgOv .pgb{width:min(420px,100%);max-height:94vh;max-height:calc(100dvh - 20px);overflow:auto;border-radius:22px;padding:20px 18px 16px;background:var(--panel,#fff);color:var(--ink,#1c1b22);font-family:inherit;border:2px solid var(--accent,#7C5CFF);box-shadow:0 18px 60px rgba(0,0,0,.5)}" +
     "#pgOv h2{margin:0 0 8px;font-size:21px;display:flex;gap:8px;align-items:center}" +
     "#pgOv .pgw{margin:0 0 14px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#f59e0b 20%,transparent);border:1.5px solid #f59e0b;font-size:14px;line-height:1.4}" +
     "#pgOv label{display:block;font-weight:700;margin:10px 0 6px;font-size:15px}#pgOv .pgq{font-weight:600;font-size:15px;line-height:1.4;margin:0 0 6px}" +
