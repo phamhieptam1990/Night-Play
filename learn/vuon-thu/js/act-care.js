@@ -1,7 +1,7 @@
 /* CHĂM THÚ gắn chữ: TẮM BỌT (tệp act-bath.js) · GIƯỜNG KỂ CHUYỆN (chạm 3-4 tranh theo đúng thứ tự → thưởng cả hai). */
 (function (V) {
   "use strict";
-  function who() { var b = V.babies(); return b[Math.floor(Math.random() * b.length)]; }
+  function who() { var b = V.babiesNow(); return b[Math.floor(Math.random() * b.length)]; }
   function finish(P, msg, ok) { P.body.insertAdjacentHTML("beforeend", '<p class="hx-bub">' + msg + "</p>"); var d = V.el("button", "hx-ok", ok || "Xong"); d.type = "button"; d.onclick = P.close; P.body.appendChild(d); }
   V.careWho = who; V.careFinish = finish;   /* dùng chung cho act-bath.js (Tắm bọt đã tách tệp riêng) */
   var STORY = [["Một ngày của bé", ["🌅", "🍚", "🏫", "📚", "🏠", "🌙"]], ["Trồng cây", ["🌱", "💧", "☀️", "🌻", "🍎"]], ["Gà con", ["🥚", "🐣", "🐥", "🍚", "🐔"]], ["Làm bánh", ["🥛", "🥣", "🔥", "🎂", "😋", "🎁"]], ["Trời mưa", ["☁️", "🌧️", "🌈", "☀️", "🌻"]],

@@ -17,15 +17,17 @@
   }
   QK.renderCrates = () => {
     const box = $("crates"); box.innerHTML = "";
-    D.flavors.filter(QK.owned).forEach(f => {
+    D.flavors.filter(QK.owned).forEach(f => {   /* hộp hết hàng: mờ + số trong kho; chạm → sang Gian bếp */
       const b = document.createElement("button"); b.type = "button"; b.className = "crate"; b.dataset.f = f.id; b.setAttribute("aria-label", f.en);
-      b.innerHTML = QK.img("box-" + f.id, "cb") + '<span class="cl">' + (f.col ? '<i style="background:' + f.col + '"></i>' : "") + f.en + "</span>"; box.appendChild(b);
+      const st = QK.stock(f.id); b.classList.toggle("out", st <= 0); b.innerHTML = QK.img("box-" + f.id, "cb") + '<span class="stk">' + st + '</span><span class="cl">' + (f.col ? '<i style="background:' + f.col + '"></i>' : "") + f.en + "</span>"; box.appendChild(b);
     });
   };
   QK.renderMachine = () => { $("jm").src = QK.art("machine-" + QK.save.up.machine); };
   const renderQueue = () => { $("queue").innerHTML = G ? G.orders.slice(G.round + 1, G.round + 4).map(o => QK.img("khach-" + o.cust + "-cho")).join("") : ""; };
-  function speakOrder(rate) { if (!G || G.over || !G.orders[G.round]) return; G.heard++; if (!QK.speak(QK.fullText(G.orders[G.round].items), rate)) QK.revealText(); }
-  QK.replay = () => { if (G && !G.over && !G.busy) speakOrder(); };
+  const hintSpk = on => { const b = $("bSpk"); if (b) b.classList.toggle("hint", !!on); };   /* loa nhấp nháy = nhắc bé bấm nghe món */
+  QK.hintSpk = hintSpk;
+  function speakOrder(rate) { if (!G || G.over || !G.orders[G.round]) return; G.heard++; hintSpk(false); if (!QK.speak(QK.fullText(G.orders[G.round].items), rate)) QK.revealText(); }
+  QK.replay = () => { if (G && !G.over && !G.busy) speakOrder(); else if (G && !G.over && QK.changeReplay && $("chg")) QK.changeReplay(); };
   QK.revealText = () => { if (G && !G.over && G.orders[G.round]) QK.say(QK.fullText(G.orders[G.round].items)); };
   QK.toast = t => { const e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove("on"), 1200); };
   function nextCustomer() {
@@ -35,10 +37,12 @@
     const c = $("cust"); c.classList.remove("in"); void c.offsetWidth; c.classList.add("in");
     $("bub").classList.remove("pop"); void $("bub").offsetWidth; $("bub").classList.add("pop");
     $("bub").classList.toggle("note", !!D.note);
-    later(() => { G.busy = false; if (D.note || !QK.sound()) QK.revealText(); else speakOrder(); }, 800);
+    later(() => { G.busy = false; if (D.note || !QK.sound()) QK.revealText(); else speakOrder(); hintSpk(true); }, 800);
+    later(() => { if (G && !G.over && !G.busy && !G.tray.length) hintSpk(true); }, 8000);   /* 8 giây chưa làm gì: loa nhấp nháy lại */
   }
   QK.addFlavor = fid => {
     if (!G || G.over || G.busy || G.mk) return false;
+    if (QK.stock(fid) - G.tray.filter(x => x === fid).length <= 0) { QK.toast("Out of stock! Cook more in the kitchen."); QK.sfx.oops(); QK.dot("kitchen", true); later(() => { if (QK.zone === "counter") QK.goZone("kitchen"); }, 1100); return false; }
     if (G.tray.length >= D.maxTray) { QK.toast(QK.T("full")); QK.sfx.oops(); return false; }
     const SD = QK.stepMs(); G.mk = true; G.tray.push(fid); const fx = $("stepfx"); fx.innerHTML = STEPS.map(s => "<i>" + QK.ic(s) + "</i>").join("");
     STEPS.forEach((s, i) => later(() => {
@@ -58,9 +62,11 @@
     if (QK.judge(o.items, G.tray)) {
       const st = Math.max(1, 3 - G.tries), co = st + QK.grade() + QK.save.up.machine - 1; G.stars += st; G.coins += co; setCust(o.cust, "vui"); QK.sfx.ding();
       const w = D.say.thanks[(o.say + G.round) % D.say.thanks.length]; QK.say(w); QK.speak(w);
+      G.tray.forEach(x => QK.useStock(x, 1)); if (QK.lowStock()) { QK.dot("kitchen", true); QK.toast("Something ran out! Go cook it in the kitchen."); } QK.renderCrates();
       QK.addCoins(co); if (QK.onServed) QK.onServed({ st, tray: G.tray.slice(), cust: o.cust });
       G.round++; $("cust").classList.add("hop");
-      later(() => { $("cust").classList.remove("hop"); if (G.round >= D.rounds) finish(); else nextCustomer(); }, 1700);
+      const after = () => { $("cust").classList.remove("hop"); if (G.round >= D.rounds) finish(); else nextCustomer(); };
+      if (QK.change) later(() => QK.change(o, G, after), 1300); else later(after, 1700);   /* khách trả tiền lớn → bé thối tiền (47-change.js) */
     } else {
       G.tries++; QK.sfx.oops(); const w = D.say.retry[G.tries % D.say.retry.length]; QK.say(w); QK.speak(w, .9);
       later(() => { G.busy = false; if (G.tries >= 2 || D.note) QK.revealText(); else $("bTxt").hidden = true; speakOrder(); }, 1700);
@@ -72,7 +78,8 @@
   }
   QK.begin = seed => {
     clearT(); QK.cancelSpeech(); seed = seed || (Date.now() % 1e9);
-    G = { seed, orders: QK.makeOrders(seed, D.flavors.filter(QK.owned)), round: 0, stars: 0, coins: 0, tray: [], tries: 0, over: false, busy: true, mk: false, heard: 0 };
+    if (!D.flavors.some(f => QK.owned(f) && QK.stock(f.id) > 0)) { G = null; QK.dot("kitchen", true); QK.goZone("kitchen"); return; }   /* hết sạch món: vào bếp làm trước */
+    G = { seed, orders: QK.makeOrders(seed, D.flavors.filter(f => QK.owned(f) && QK.stock(f.id) > 0)), round: 0, stars: 0, coins: 0, tray: [], tries: 0, over: false, busy: true, mk: false, heard: 0 };
     QK.renderCrates(); QK.renderDecor(); QK.renderMachine(); if (QK.goZone) QK.goZone("counter"); nextCustomer();
   };
   QK.renderDecor = () => {

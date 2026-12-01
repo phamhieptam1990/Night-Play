@@ -17,7 +17,7 @@
     const pick = a => a[Math.floor(rnd() * a.length)];
     for (let i = 0; i < D.rounds; i++) {
       const fs = pool.slice(), items = [], k = Math.min(L.items, fs.length);
-      for (let j = 0; j < k; j++) { const f = fs.splice(Math.floor(rnd() * fs.length), 1)[0]; items.push({ f: f.id, n: 1 + Math.floor(rnd() * L.nMax) }); }
+      for (let j = 0; j < k; j++) { const f = fs.splice(Math.floor(rnd() * fs.length), 1)[0]; items.push({ f: f.id, n: 1 + Math.floor(rnd() * Math.max(1, Math.min(L.nMax, QK.stock ? QK.stock(f.id) : L.nMax))) });   /* không gọi nhiều hơn số còn trong kho */ }
       let c; do { c = pick(D.customers); } while (c === last); last = c;
       out.push({ items, cust: c, say: Math.floor(rnd() * 4) });
     }

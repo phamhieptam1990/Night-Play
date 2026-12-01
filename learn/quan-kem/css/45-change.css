@@ -1,0 +1,15 @@
+/* Thẻ THỐI TIỀN (js/47-change.js): nằm đáy quầy, đồng xu chạm được, không che khách. */
+#chg{position:absolute;left:3cqw;right:3cqw;bottom:2cqw;z-index:9;animation:chgIn .3s cubic-bezier(.3,1.4,.5,1)}@keyframes chgIn{from{transform:translateY(30%);opacity:0}}
+.chg-in{display:grid;gap:max(1.4cqw,6px);padding:max(2.4cqw,10px);border-radius:max(5cqw,18px);background:linear-gradient(165deg,#5B3FD4,#8D4FE0);border:2px solid rgba(255,255,255,.6);box-shadow:0 2cqw 6cqw rgba(0,0,0,.45);color:#fff;text-align:center;font-family:system-ui,sans-serif}
+.chg-row{display:flex;justify-content:space-around;gap:6px;font:700 clamp(12px,3.4cqw,16px)/1.2 system-ui}.chg-row b{font:900 clamp(16px,5cqw,24px) system-ui;display:block}.chg-need b{color:#FFE27A}
+.chg-got{font:900 clamp(26px,9cqw,42px)/1 system-ui;color:#FFE27A;text-shadow:0 .5cqw 0 rgba(0,0,0,.3);min-height:1em}
+.chg-coins{display:flex;gap:max(2cqw,8px);justify-content:center;flex-wrap:wrap}
+.chg-c{width:max(14cqw,54px);height:max(14cqw,54px);border-radius:50%;border:3px solid #B45309;background:radial-gradient(circle at 35% 30%,#FFE9A0,#FFC02E 70%);color:#7A3D05;font:900 clamp(20px,6.4cqw,30px) system-ui;box-shadow:0 .8cqw 0 #B45309;cursor:pointer;touch-action:manipulation}.chg-c.tap{animation:chgTap .25s}@keyframes chgTap{50%{transform:scale(1.15)}}
+.chg-acts{display:flex;gap:max(3cqw,12px);justify-content:center}.chg-clr,.chg-ok{height:max(11cqw,48px);border:0;border-radius:99px;display:grid;place-items:center;color:#fff;cursor:pointer}.chg-clr{width:max(14cqw,56px);background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.5)}.chg-ok{flex:1;max-width:60cqw;background:linear-gradient(#34D399,#10B981);box-shadow:0 .8cqw 0 #0B7A56}
+.chg-clr svg,.chg-ok svg{width:50%;height:60%}#chg.shk .chg-in{animation:chgShk .4s}@keyframes chgShk{20%{transform:translateX(-2cqw)}60%{transform:translateX(2cqw)}}
+#chg.ok .chg-in{background:linear-gradient(165deg,#10B981,#047857)}
+@media (max-height:480px){#chg{left:auto;right:2cqw;width:46cqw;bottom:1cqw}.chg-row{font-size:11px}.chg-got{font-size:24px}.chg-c{width:44px;height:44px;font-size:18px}.chg-clr,.chg-ok{height:40px}}
+@media (prefers-reduced-motion:reduce){#chg,.chg-c.tap,#chg.shk .chg-in{animation:none}}
+/* LOA nhấp nháy: nhắc bé bấm nghe món (js/40-play.js) */
+.bbtn.hint{animation:spkHint 1s ease-in-out infinite}@keyframes spkHint{0%,100%{transform:scale(1);box-shadow:0 .8cqw 0 #8a2a52,0 0 0 0 rgba(255,210,77,.9)}50%{transform:scale(1.14);box-shadow:0 .8cqw 0 #8a2a52,0 0 0 2cqw rgba(255,210,77,0)}}
+@media (prefers-reduced-motion:reduce){.bbtn.hint{animation:none;outline:4px solid #FFD24D}}

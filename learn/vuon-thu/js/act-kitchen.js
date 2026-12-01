@@ -15,10 +15,10 @@
     return steps;
   }
   V.kitchen = function (back) {
-    var tier = V.curGrade(), R = REC[Math.floor(Math.random() * REC.length)], steps = build(R, tier), b = V.babies()[Math.floor(Math.random() * V.babies().length)], K;
+    var tier = V.curGrade(), R = REC[Math.floor(Math.random() * REC.length)], steps = build(R, tier), bb = V.babiesNow(), b = bb[Math.floor(Math.random() * bb.length)], K;
     var P = V.panel("Bếp thú · " + R.n, function () { if (K) K.stop(); if (back) back(); }), pool = Object.keys(NAME), full = "Bếp thú nấu " + R.n.toLowerCase() + ". " + steps.map(text).join(" ");
     P.body.insertAdjacentHTML("beforeend", '<div class="ac-stage kk-pet"></div>'); P.body.querySelector(".kk-pet").appendChild(V.pic(b, "big"));
-    K = Kitchen.start(P.body, { steps: steps, tier: tier, speak: V.say, full: full, stepText: text, label: function (id) { return NAME[id]; }, pool: pool, goCls: "hx-ok",
+    K = Kitchen.start(P.body, { steps: steps, tier: tier, speak: V.say, full: full, stepText: text, label: function (id) { return NAME[id]; }, pool: pool, goCls: "hx-ok", slides: true,
       L: { start: "Bắt đầu", stop: "Dừng!", tapBoard: "Chạm vào thớt để cắt!", again: "Nghe lại nhé.", perfect: "Chuẩn rồi!" },
       gate: function (box, done) {   /* hỏi 1 câu của chủ đề đã học mới được lấy nguyên liệu */
         box.innerHTML = '<p class="kk-gp">Trả lời để mở tủ nguyên liệu 🔒</p><div class="kk-q"></div>'; var wrong = 0;

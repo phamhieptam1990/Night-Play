@@ -15,5 +15,7 @@
   V.eggPut = function (g, id, rec, idx) { var o = V.eggs(); o[V.eggKey(g, id, idx)] = rec; V.eggSave(o); };
   /* thú đã nở của mọi lớp: [{key, art, tone, name, word}] */
   V.babies = function () { var o = V.eggs(), r = [], k; for (k in o) if (o[k].h) r.push({ key: k, art: o[k].h.art, tone: o[k].h.tone, name: o[k].h.name, word: o[k].h.word }); return r; };
+  /* thú con của LỚP đang chơi (bếp, tắm, thú lạc đường dùng bạn thú của lớp này, không lẫn thú lớp khác); lớp chưa có thú con nào thì dùng tất cả */
+  V.babiesNow = function () { var p = V.curGrade() + ":", a = V.babies().filter(function (b) { return b.key.indexOf(p) === 0; }); return a.length ? a : V.babies(); };
   V.dex = function () { var d = {}; V.babies().forEach(function (b) { d[b.art + ":" + b.tone] = b; }); return d; };
 })(window.VT);
