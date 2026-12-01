@@ -1,7 +1,7 @@
 /* NHÀ THÚ CON (nút 🏠 ở HUD): quà mỗi ngày + chuỗi ngày + banner sự kiện + sáu hoạt động. Cần ít nhất một thú con đã nở (có kho câu hỏi). */
 (function (V) {
   "use strict";
-  var ACTS = [["mix", "🧬", "Ghép lai"], ["lost", "🐾", "Thú lạc đường"], ["kitchen", "🍲", "Bếp thú"], ["bath", "🫧", "Tắm bọt"], ["story", "📖", "Kể chuyện"], ["lotus", "🌱", "Nhảy lá sen"], ["book", "📒", "Sổ thú"]];
+  var ACTS = [["mix", "🧬", "Ghép lai"], ["lost", "🐾", "Thú lạc đường"], ["kitchen", "🍲", "Bếp thú"], ["bath", "🫧", "Tắm bọt"], ["story", "📖", "Kể chuyện"], ["book", "📒", "Sổ thú"]];
   V.dayGap = function (a, b) { return Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5); };
   V.claim = function () {   /* nhận quà ngày: chuỗi tăng nếu hôm qua có nhận, quà lớn hơn theo chuỗi; trả về chuỗi quà hoặc null nếu đã nhận */
     var w = V.wal(), t = V.today(); if (w.gift === t) return null;
