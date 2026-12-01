@@ -11,7 +11,7 @@
       if (a[0] === "j") b.onpointerdown = e => { e.preventDefault(); if (G) G.jump(); }; else { const on = v => e => { e.preventDefault(); if (G) G.hold(a[0], v); b.classList.toggle("on", v); }; b.onpointerdown = on(1); ["pointerup", "pointerleave", "pointercancel"].forEach(t => { b["on" + t] = on(0); }); } });
     wrap.appendChild(ctl); wrap.appendChild(cover); ov.appendChild(card); document.body.appendChild(ov);
     let G = null, alive = true; try { KC.slideLast = localStorage.getItem("kc:slide:pet") || ""; } catch (e) {}
-    const close = () => { alive = false; if (G) G.stop(); ov.remove(); document.removeEventListener("visibilitychange", vis); if (back) back(); }; x.onclick = close;
+    const close = () => { alive = false; KC.slideMusic.stop(true); if (G) G.stop(); ov.remove(); document.removeEventListener("visibilitychange", vis); if (back) back(); }; x.onclick = close;
     const vis = () => { if (G) G.pause(document.hidden); }; document.addEventListener("visibilitychange", vis);
     const fit = () => { const r = wrap.getBoundingClientRect(), touch = matchMedia("(pointer:coarse)").matches, cap = (touch ? 400 : 560) * (KC.slideQM || 1), d = Math.min(1.5, devicePixelRatio || 1, cap / Math.max(1, r.width)); cv.width = Math.max(10, r.width * d); cv.height = Math.max(10, r.height * d); }; fit();   /* điện thoại: canvas ≤ 400px ngang (CSS phóng to), vẽ ít điểm ảnh hơn nhiều */
     if (window.ResizeObserver) new ResizeObserver(fit).observe(wrap);
@@ -20,7 +20,7 @@
     const onHud = s => { hH.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#FF4D6D" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg> ' + Math.max(0, s.hearts); hS.innerHTML = ico("star") + " " + s.score; hB.style.width = (s.pct * 100).toFixed(0) + "%";
       hC.style.display = s.combo > 1 ? "" : "none"; hC.textContent = "Combo " + s.combo + " · x" + s.mult; hC.style.setProperty("--p", (s.cp * 100).toFixed(0) + "%");
       hV.textContent = "Speed x" + (s.sp || 1).toFixed(1); hP.innerHTML = (s.shield ? '<i class="sh">🛡</i>' : "") + (s.magnet > 0 ? '<i class="mg">🧲</i>' : ""); hT.textContent = s.banner; hT.style.display = s.banner ? "" : "none"; };
-    const onEnd = r => {
+    const onEnd = r => { KC.slideMusic.stop();
       const w = KC.wal(), st = r.win ? (r.hearts >= 3 ? 3 : r.hearts === 2 ? 2 : 1) : 0, coins = Math.max(r.win ? 3 : 1, Math.round(r.score / 4 * (r.win ? 1 : .5) * KC.mul())); w.coins += coins; KC.walSave(w);
       say(r.win ? "Splash! You did it!" : "Oh no! Try again!");
       if (/[?&]perf/.test(location.search)) { const fp = document.createElement("div"); fp.className = "sl-fps"; (typeof wrap !== "undefined" ? wrap : body).appendChild(fp); let n = 0, t0 = performance.now(); (function tk() { n++; const t = performance.now(); if (t - t0 > 1000) { fp.textContent = n + " fps · canvas " + cv.width + "x" + cv.height + " · q" + (window.KC && KC.slideQ || 0) + " · worst " + Math.round(KC.slideMax || 0) + "ms · jank " + (KC.slideJank || 0); KC.slideMax = 0; n = 0; t0 = t; } if (document.body.contains(fp)) requestAnimationFrame(tk); })(); }   /* ?perf=1 → hiện số khung hình/giây để báo lag */
@@ -31,7 +31,7 @@
     };
     const pets = KC.slideT.pets(); let pick = Math.max(0, pets.findIndex(p => p.key === (KC.slideLast || "")));
     const rider = () => { const p = pets[pick]; if (!p) return null; const im = new Image(); im.src = p.src; return { img: im, f: p.f }; };
-    const start = () => { if (!alive) return; cover.className = "sl-cover"; cover.innerHTML = ""; onHud({ hearts: 3, score: 0, combo: 0, mult: 1, cp: 0, pct: 0, banner: "" }); G = KC.slidePlay(cv, { g: KC.curGrade(), onHud: onHud, onEnd: onEnd, say: say, rider: rider(), onQuality: q => { KC.slideQ = q; KC.slideQM = [1, .75, .55][q]; fit(); } }); };
+    const start = () => { if (!alive) return; KC.slideMusic.start(); cover.className = "sl-cover"; cover.innerHTML = ""; onHud({ hearts: 3, score: 0, combo: 0, mult: 1, cp: 0, pct: 0, banner: "" }); G = KC.slidePlay(cv, { g: KC.curGrade(), onHud: onHud, onEnd: onEnd, say: say, rider: rider(), onQuality: q => { KC.slideQ = q; KC.slideQM = [1, .75, .55][q]; fit(); } }); };
     cover.className = "sl-cover on"; cover.innerHTML = '<div class="sl-card"><p class="kcx-ask">Drag to steer · tap to JUMP!</p><p class="kcx-sub">← → / A D steer · Space / ↑ jump · eat fruit & drinks · stars · shield</p><div class="kcx-acts"></div></div>';
     const go = el("button", "kcx-go", "Go!"); go.type = "button"; go.onclick = () => { KC.slideWarm(); say("Let's slide!"); start(); }; cover.querySelector(".kcx-acts").appendChild(go);
     const row = el("div", "sl-pets"); if (pets.length) { cover.querySelector(".sl-card").insertBefore(row, cover.querySelector(".kcx-acts")); cover.querySelector(".sl-card").insertBefore(el("p", "kcx-sub", "Pick your pet"), row);
