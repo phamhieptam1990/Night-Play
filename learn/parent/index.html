@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="../type.css">
 <link rel="stylesheet" href="../../shared/theme.css">
 <link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/top-gate.css">
+<link rel="stylesheet" href="css/top-gate.css"><link rel="stylesheet" href="css/pw.css">
 <link rel="stylesheet" href="css/tabs-chart.css">
 <link rel="stylesheet" href="css/skills-weak.css">
 <link rel="stylesheet" href="css/hover.css">
@@ -40,6 +40,13 @@
     <div class="sum" id="sum" aria-live="polite"></div>
     <form id="gf" autocomplete="off"><input id="gi" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4"><p class="msg" id="gm" role="alert"></p><button class="btn"
       id="gb" type="submit"></button></form>
+    <form id="gpf" hidden autocomplete="off"><input id="gpi" type="password" maxlength="40" autocomplete="current-password"><p class="msg" id="gpm" role="alert"></p>
+      <button class="btn" id="gpb" type="submit"></button><button class="lnk" id="gfg" type="button"></button></form>
+    <form id="grf" hidden autocomplete="off"><button class="ib gback" id="grx" type="button">←</button><h3 id="grT" style="margin:0 0 6px"></h3><p class="note" id="grp"></p>
+      <div id="gr1"><input id="gre" type="email" maxlength="254" autocomplete="email"></div>
+      <div id="gr2" hidden><input id="grc" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code"></div>
+      <div id="gr3" hidden><input id="grn" type="password" maxlength="40" autocomplete="new-password"><input id="grn2" type="password" maxlength="40" autocomplete="new-password"></div>
+      <p class="msg" id="grm" role="alert"></p><button class="btn" id="grb" type="submit"></button><button class="lnk" id="grr" type="button" hidden></button></form>
   </div></section>
   <!-- bảng điều khiển -->
   <main id="dash" hidden>
@@ -104,7 +111,7 @@
 <script src="../plus.js"></script>
 <script src="../coach.js"></script>
 <script src="js/boot.js"></script>
-<script src="js/gate.js"></script>
+<script src="js/gate.js"></script><script src="pw-core.js"></script><script src="../content/parent-pw-copy.js"></script><script src="js/pw.js"></script><script src="js/pw-reset.js"></script>
 <script src="js/dash.js"></script>
 <script src="js/goals.js"></script>
 <script src="js/week.js"></script>

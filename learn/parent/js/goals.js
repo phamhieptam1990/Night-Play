@@ -101,7 +101,8 @@ function settings(){
     u.resetP) + '</p><button class="btn danger" id="rs" type="button">' + esc(
     u.reset) + '</button><hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><p class="note"><b>' + esc(u.backup) + "</b><br>" + esc(
     u.backupP) + '</p><div class="acts"><button class="btn" id="bkd" type="button">' + esc(u.bkDown) + '</button><button class="btn ghost" id="bku" type="button">' + esc(
-    u.bkUp) + '</button></div><input id="bkf" type="file" accept="application/json,.json" hidden>';
+    u.bkUp) + '</button></div><input id="bkf" type="file" accept="application/json,.json" hidden><hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><div id="pwBox"></div>';
+  if(window.pwSettings) pwSettings();
   $("set").querySelectorAll("[data-g]").forEach(b => b.onclick = () => { ls("learn:grade", b.dataset.g); PG = 0; settings(); });
   $("bkd").onclick = () => { try{ const b = new Blob([JSON.stringify(Backup.collect())], { type: "application/json" }
     ), url = URL.createObjectURL(b), a = document.createElement("a"); a.href = url; a.download = Backup.filename(); document.body.appendChild(a); a.click(); a.remove();

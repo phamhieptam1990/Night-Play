@@ -1,0 +1,20 @@
+/* mật khẩu phụ huynh: ô nhập ở cổng + khung trong Cài đặt */
+.gate .lnk{display:block;margin:12px auto 0;min-height:44px;padding:0 14px;color:var(--ink2);font-weight:800;text-decoration:underline;background:none;border:0;cursor:pointer}
+.gate form[hidden],.gate .sum[hidden]{display:none!important}
+.gate #gpi,.gate #gre,.gate #grc,.gate #grn,.gate #grn2{margin-bottom:10px;text-align:center;font-size:20px;letter-spacing:.08em}
+.gate #gre{letter-spacing:0;font-size:17px}
+.gate #grc{letter-spacing:.3em;font-size:26px}
+.gate .msg{min-height:1.3em;margin:0 0 8px;color:#C0392B;font-weight:800}
+.pwf{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.pwi{width:100%;min-height:52px;padding:0 14px;border-radius:14px;border:2px solid var(--line);background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink);font:inherit;font-size:16px}
+.pwi:focus-visible{outline:3px solid var(--sg);outline-offset:2px}.pwl{font-weight:800;font-size:14px;color:var(--ink2)}
+.pwf .msg{min-height:1.3em;margin:0;color:#C0392B;font-weight:800;font-size:14px}.pwh{margin-top:4px;font-size:13px}
+.pwd{margin-top:10px;border:2px solid var(--line);border-radius:14px;padding:0 12px}
+.pwd summary{min-height:48px;display:flex;align-items:center;font-weight:900;cursor:pointer}
+.pwd[open]{padding-bottom:12px}
+.gate input::placeholder{color:rgba(255,255,255,.78);font-weight:700;letter-spacing:0}.pwi::placeholder{color:var(--ink2);opacity:.9}
+.gate .card{position:relative}.gate .gback{position:absolute;left:12px;top:12px;width:48px;height:48px;font-size:24px;z-index:1}.gate form#grf h3{margin-top:4px!important}
+.gate .gback.ib{background:rgba(0,0,0,.22);border:1.5px solid rgba(255,255,255,.3);color:#fff;box-shadow:none}
+.gate .gback.ib:hover{background:rgba(0,0,0,.32)}
+.gate .gback.ib:active{transform:scale(.94)}
+.gate .gback.ib:focus-visible{outline:3px solid #FFE08A;outline-offset:2px}

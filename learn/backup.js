@@ -13,12 +13,12 @@
   /* khoá GỐC (không qua ngăn vườn của slot.js) để sao lưu/khôi phục đúng từng vườn */
   var RAW = { get: function (k, st) { return root.LearnSlot ? root.LearnSlot.raw.get(k) : st.getItem(k); }, set: function (k, v, st) { if (root.LearnSlot) root.LearnSlot.raw.set(k, v); else st.setItem(k, v); }, del: function (k, st) { if (root.LearnSlot) root.LearnSlot.raw.del(k); else st.removeItem(k); } };
   /* "GIỐNG 100% THIẾT BỊ CŨ": mọi khoá của Học Vui (learn:* và garden*, kể cả khoá vườn có hậu tố @lớp:môn, hồ sơ bé, tủ đồ, Quán, Nhà Bi, truyện, giờ chơi, nhạc...) + giao diện/ngôn ngữ.
-     LOẠI RA: learn:plus* (token/cờ Plus: tệp tự tạo không được bật Plus) và learn:from* (trạng thái tạm của phiên). */
+     LOẠI RA: learn:plus* (token/cờ Plus: tệp tự tạo không được bật Plus), learn:from* (trạng thái tạm của phiên) và learn:pwd/pwt (mật khẩu phụ huynh). */
   var ALWAYS = ["theme", "lang", "wg:say"];
   function okKey(k) {
     if (typeof k !== "string" || k.length > 90) return false;
     if (ALWAYS.indexOf(k) >= 0) return true;
-    if (/^learn:plus/.test(k) || /^learn:from/.test(k) || k === "learn:mt") return false;
+    if (/^learn:plus/.test(k) || /^learn:from/.test(k) || k === "learn:mt" || k === "learn:pwd" || k === "learn:pwt") return false;   /* mật khẩu phụ huynh ở lại trên máy, không vào tệp sao lưu */
     return /^(learn:|garden)[A-Za-z0-9_:@-]*$/.test(k);
   }
   function ls() { try { return root.localStorage; } catch (e) { return null; } }
