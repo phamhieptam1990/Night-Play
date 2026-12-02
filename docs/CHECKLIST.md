@@ -80,3 +80,61 @@ Quy tắc: học xong 1 bài (l>0) hoặc qua kiểm tra (b>=3) của chủ đ�
 - [x] Đăng ký: cozyplay/index.html, leaderboard, server/app.js + events.js, shared (multi-games, music, social, portalui, rails, widebg), sw.js, check.js, check-difficulty.js
 - [x] Kiểm tự động: giải 14 level × 4 loại đều thắng; 6 đề mẫu × 60 hạt giống đều chia được; check.js (CHECK_ONLY), check-mascot, check-art đạt
 - [ ] Chụp ảnh màn ngang 844×390 / 1200×640 và qua trang cổng (check-portal báo "tên game sát khung" cả ở Nối Đôi cũ → lỗi có sẵn của bài đo)
+
+## Game Cozy mới: Bi Trượt Mê Cung (viên bi chỉ đi đường thẳng, lăn tới khi đụng tường)
+
+- [x] Spec `scripts/cozygame/specs/bi-me-cung.js` + mã client `parts/bi-me-cung/{maze,logic,render}.js`; vuốt/chạm/phím mũi tên chọn hướng, lăn qua hố đen là thắng, 3 sao, par = số lần lăn ít nhất (BFS)
+- [x] 12 level + lên level; đề sinh theo hạt giống, luôn giải được (200 hạt × 14 level đều dựng lại đúng lời giải)
+- [x] Night Pass (`server/pro/bi-me-cung.js`): 3 loại (Đua giờ, Ít nước, Sương mù) + 3 giao diện (Hang Băng, Hầm Dung Nham, Mê Cung Sao); linh vật Hamster Lăn Bi (night3d, check-mascot + check-art đạt)
+- [x] Đăng ký: cozyplay/index.html, leaderboard, server/app.js + events.js, shared (multi-games, music, social, portalui, rails, widebg), sw.js (v806), check.js, check-difficulty.js; `CHECK_ONLY=bi-me-cung check.js` đạt
+- [x] Đã chụp + nhìn ảnh thật: màn chọn, màn chơi 360×640, 3 giao diện, Sương mù, Ít nước, ngang 844×390; giải 14 level × 4 loại đều thắng
+- [ ] Chưa chụp màn kết thúc thật, 1200×640 và qua trang cổng
+- [ ] Chưa commit
+
+## Game Cozy mới: Bi Lăn Trên Đường Hẹp (`bi-duong-hep`, prefix `bh`)
+- [x] Cơ chế: bi TỰ lăn tiến trên đường hẹp lơ lửng nhìn 2.5D từ phía sau; kéo ngón tay (tính theo độ dịch) lái ngang, chạm nhanh để nhảy qua khe, phím ← → / A D / cách; ra khỏi mép hoặc rơi xuống khe là thua; nhặt 24 đá quý, tới cổng đích. Khác `bi-me-cung` (lưới, bi trượt tới tường)
+- [x] Spec `scripts/cozygame/specs/bi-duong-hep.js` + mã client `parts/bi-duong-hep/{track,logic,render}.js` (đường tất định theo seed, vật lý bi, vẽ phối cảnh); 10 level hữu hạn (NPLevel endless:false), 3 độ khó ở màn chọn, level 10 bất khả (khe dài hơn thời gian bay, đường 12-16 đơn vị, tốc độ ×3); snapP/restoreP (quãng đường, vị trí ngang, đá quý, thời gian)
+- [x] Night Pass (`server/pro/bi-duong-hep.js`): 3 loại (Tốc độ, Gió mạnh, Ván lắc) + 3 giao diện (Cầu Đá Cổ, Đường Kẹo, Neon Vũ Trụ); linh vật Sóc Đi Dây (night3d, check-mascot + check-art đạt)
+- [x] Đăng ký: cozyplay/index.html, leaderboard, server/app.js + events.js, shared (multi-games, music, social, portalui, rails, widebg), sw.js (thêm game + svg linh vật, CHƯA đổi số CACHE), check.js, check-difficulty.js
+- [x] Bot lái giữa đường: level 1-9 thắng 6/6 hạt giống x 4 loại, level 10 thắng 0/6, không NaN/treo; `CHECK_ONLY=bi-duong-hep check.js` chỉ còn lỗi chung "file sinh ra khác bản đã commit" (do game khác của agent khác chưa commit)
+- [ ] Chưa commit/deploy; cần người chơi thật thử độ nhạy kéo (GAIN=1.4 trong render.js) trên iPhone
+
+## Game Cozy mới: Thổi Bóng Bay Sắp Nổ (`thoi-bong`, prefix `bb`, EN "Balloon Pop Luck")
+- [x] Spec + parts (balloons/logic/shapes/render) + server/pro/thoi-bong.js (Đua giờ / Bóng giả / Gió thổi; skin Tiệc Sinh Nhật / Đại Dương Bóng Nước / Vũ Trụ)
+- [x] Đăng ký: app.js, events, social, multi-games, music, widebg, portalui, rails, cozyplay/index.html, leaderboard, sw.js (chưa bump CACHE), check.js, check-difficulty.js
+- [x] Linh vật Voi Thổi Bóng (gen-night3d + night3d-skins), check-art đạt; check-mascot chỉ trượt bài rê-giữ-pop 1280x720 (bi-me-cung cũng trượt giống, nghi nhiễu thời gian)
+- [x] Bot mô phỏng 12 level x 6 chiến lược: không treo/NaN; level 12 thắng 0%
+- [ ] Chưa commit/deploy; chưa chạy check-difficulty/check-resume cho game này; cần bump sw.js CACHE
+
+## Game Cozy mới: Thả Bóng Vào Lỗ (tha-bong, prefix tx)
+- [x] Spec `scripts/cozygame/specs/tha-bong.js` + mã client `parts/tha-bong/{course,logic,render}.js`: giữ-kéo-nhả để thả bóng vào lỗ chuyển động (đảo chiều / chạy vòng), thanh chắn chạy, nảy mép lỗ, gió, combo, lỗ vàng; 10 bóng, 3 mạng; 12 level hữu hạn (level 12 bất khả), 3 độ khó
+- [x] Đề tất định theo hạt giống + thời gian (fallStep dùng chung); snapP/restoreP lưu các lần thả (khung hình:x) và chạy lại
+- [x] Night Pass (`server/pro/tha-bong.js`): 3 loại (Đua giờ, Bóng xoáy, Lỗ nhấp nháy) + 3 giao diện (Máy Gắp, Sân Golf, Thiên Hà); linh vật Rái Cá Thả Bóng (night3d, check-mascot + check-art đạt)
+- [x] Đăng ký: cozyplay/index.html, leaderboard, server/app.js + events.js, shared (multi-games, music, social, portalui, rails, widebg), sw.js (chưa bump CACHE), check.js, check-difficulty.js; `CHECK_ONLY=tha-bong check.js` đạt phần game
+- [ ] Chưa commit; chưa bump sw CACHE; chưa thử cảm ứng thật trên điện thoại
+
+## Game Cozy mới: Chạm Theo Chiều Ngược (`cham-nguoc`, prefix `cg`, EN "Reverse Tap")
+- [x] Spec `scripts/cozygame/specs/cham-nguoc.js` + mã client `parts/cham-nguoc/{rules,logic,render}.js`: ô sáng thì chạm ô ĐỐI XỨNG qua tâm (xanh ⇄), đề cam "ĐẢO LUẬT" thì chạm CÙNG ô; 3 mạng, combo; đề tất định theo hạt giống (lượt + cửa sổ phụ thuộc chỉ số lượt)
+- [x] 10 level hữu hạn (trái/phải → trên/dưới → 4 hướng → 8 ô chéo, đảo luật, nhiều đề, tốc độ tăng), `NPLevel.attach({endless:false})`, level 10 phi nhân (cửa sổ 0,45s→0,2s, 60 lượt); bot phản xạ 0,32s thắng level 1-9, thua level 10
+- [x] Night Pass (`server/pro/cham-nguoc.js`): 3 loại (Đua giờ, Đảo luật, Nhiều đề) + 3 giao diện (Phi Hành Gia: ô tròn; Robot Neon: ô cắt góc phát sáng; Rừng Xanh: ô hình lá); snapP/restoreP; âm thanh tone() không TTS
+- [x] Linh vật Ếch Nhảy Ngược (gen-night3d.js + night3d-skins.js; check-mascot --only=cham-nguoc + check-art đạt)
+- [x] Đăng ký: cozyplay/index.html, leaderboard, server/app.js + events.js, shared (multi-games, music, social, portalui, rails, widebg), sw.js (thêm trang + svg linh vật, CHƯA đổi CACHE), check.js, check-difficulty.js; `CHECK_ONLY=cham-nguoc check.js` đạt (chỉ còn cảnh báo chung "file sinh ra khác bản đã commit" của game khác chưa commit)
+
+## Game Cozy mới: Xếp Chồng Thăng Bằng (`xep-chong`, prefix `xt`, EN "Balance Stack": thả khối hình lạ xếp tháp cao nhất không đổ)
+
+- [x] Bộ vật lý 2D tự viết `scripts/cozygame/parts/xep-chong/physics.js` (đa giác lồi nhiều mảnh, SAT + cắt cạnh, ma sát, giải xung 20 vòng × 3 bước nhỏ, warm start); tất định (bước 1/60 cố định, không Math.random). Đo: cột 22 khối vuông đứng yên (trôi < 0,4px/10 giây), 12 hạt × 26 khối d0 đều xếp đủ, 40 ván × thả bừa không NaN/treo, snapP→restoreP dựng lại đúng từng pixel
+- [x] Kho 15 khối (gỗ, bánh 2 tầng, mèo, sao, trứng, bóng, chữ T/L, vòm, tam giác…) `shapes.js` + 12 level HỮU HẠN (bàn hẹp dần, gió, bàn lắc/rung/nghiêng, khối nhỏ/trơn; level 12 bất khả: bàn 70px) `logic.js` (NPLevel.attach endless:false), loại Cổ điển / Gió mạnh / Bàn lắc / Ít khối
+- [x] Night Pass `server/pro/xep-chong.js`: 3 loại + 3 giao diện (Bánh Kẹo, Đồ Chơi, Mèo Đêm: nền, bàn, chất liệu khối, hoạ tiết, hiệu ứng riêng); linh vật Mèo Xếp Tháp (night3d, check-mascot + check-art đạt)
+- [x] Đăng ký: cozyplay/index.html, leaderboard, server/app.js + events.js, shared (multi-games, music, social, portalui, rails, widebg), sw.js (chưa bump CACHE), check.js, check-difficulty.js; `CHECK_ONLY=xep-chong check.js` đạt phần game (chỉ còn báo "file sinh ra khác bản đã commit" của các game khác đang sửa dở)
+- [x] Đã chụp + nhìn ảnh thật: màn chơi/kết thúc ở 380×760, 360×640, 844×390, 1200×640 cho free + 3 giao diện; Gió mạnh, Bàn lắc, Ít khối, level 12; màn chọn (home3=0)
+- [ ] check-difficulty báo huy hiệu độ khó "Thường" không hiện ở 390×844 dark/vi (lỗi chung, bi-me-cung/chia-ruong cũng vậy, không riêng game này)
+- [ ] Chưa chụp qua trang cổng (check-portal), chưa thử cảm giác chơi trên máy thật (độ nhạy kéo thả, tốc độ lắc từng level)
+- [ ] Chưa commit
+
+## Giữ Chấm Trong Đường Hẹp (giu-cham, Cozy Play, prefix gk)
+- [x] Spec + parts/giu-cham/{lane,logic,render}.js: đường rắn sinh theo seed, kéo tương đối (ngón không che đường), 3 mạng + điểm kiểm tra, sao, chướng ngại trượt, đoạn khép mở/rung, hẹp dần; 12 level hữu hạn (level 12 bất khả)
+- [x] Night Pass server/pro/giu-cham.js: 3 loại (Đua giờ, Thành khép mở, Đường tối) + 3 giao diện (Ống Thuỷ Tinh, Ray Neon, Dây Điện)
+- [x] Linh vật Nhím Giữ Chấm (gen-night3d + night3d-skins), check-mascot/check-art đạt
+- [x] Đăng ký: app.js, events.js, social, multi-games, music, widebg, portalui, rails, leaderboard, cozyplay/index.html, sw.js (chưa bump CACHE), check.js, check-difficulty.js
+- [x] Bot bám giữa: level 1–11 thắng, level 12 không; ảnh 4 cỡ màn đã xem
+- [ ] Chưa commit; chạy check.js đầy đủ sau khi commit; bump sw CACHE

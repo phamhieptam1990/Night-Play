@@ -1,0 +1,106 @@
+/* Thả Bóng Vào Lỗ — luật: bóng lơ lửng ở trên; GIỮ ngón tay rồi kéo ngang để canh vị trí, NHẢ tay (hoặc chạm nhanh / phím Space) để thả. Bóng rơi vào lỗ đang chạy phía dưới là ghi điểm + combo; trượt thì mất 1 mạng.
+   Một ván = 10 bóng. Hết mạng là thua; thả hết 10 bóng khi còn mạng là thắng (mở level kế). Lỗ vàng nhỏ 200 điểm, chuẩn tâm +40, combo +20/lần (tối đa +160). Loại Đua giờ / Bóng xoáy / Lỗ nhấp nháy thêm thử thách riêng. */
+const rankIdx = s => s >= 2000 ? 4 : s >= 1500 ? 3 : s >= 1000 ? 2 : s >= 500 ? 1 : 0;
+const scoreOf = D => Math.min(3000, D.pts + D.bonus);
+const remain = D => D.CF.time ? Math.max(0, D.limit - D.time) : 0;
+let QUIET = false;   /* QUIET = chạy lại ván khi khôi phục / bot: không âm thanh, không hiệu ứng, không hẹn giờ */
+const SFX = (k, a) => { if (!QUIET) sfx[k](a); };
+let DIF = (() => { const v = Math.floor(+LS.get("tx-lv", 1)); return v >= 0 && v < TX_MAX ? v : v >= TX_MAX ? TX_MAX - 1 : 1; })();   /* vượt bảng chỉ lặp level cuối */
+const lvOf = (seed, mode) => mode === "free" ? Math.min(DIF, TX_MAX - 1) : seed % 3;
+function newGame(seed, mode, t, ch) {
+  const lv = lvOf(seed, mode); seed = seed - seed % 3 + lv % 3;   /* độ khó nằm trong hạt giống → chia sẻ/thách đấu/đấu lại đúng ván */
+  const L = LVC[Math.min(lv, TX_MAX - 1)], C = CFG[t] || CFG[0], K = genCourse(seed, L, C);
+  return { seed, mode, t, lv, CF: C, ch: ch || null, L, H: K.H, B: K.B, wd: K.wd, wph: K.wph, N: BALLS, used: 0, lives: L.lives, hits: 0, combo: 0, best: 0, pts: 0, bonus: 0, res: [],
+    ball: { x: W / 2, y: DY, vx: 0, vy: 0, st: "ready", t: 0, rb: 0, h: -1, d: 0 }, drops: [], fr: 0, time: 0, fx: [], over: false, reason: "end", flash: 0, shake: 0, keys: 0, beat: false, prevBest: 0, dur: 1e9,
+    limit: Math.round(BALLS * 3.4 + 8) };
+}
+function drop(D, x) {
+  const b = D.ball; if (!D || D.over || b.st !== "ready") return false;
+  x = Math.round(Math.max(R, Math.min(W - R, x == null ? b.x : x))); b.x = x; b.y = DY; b.vx = 0; b.vy = 0; b.rb = 0; b.st = "fall"; b.t = 0; D.used++; D.drops.push([D.fr, x]); SFX("drop"); return true;
+}
+function say(txt, color, top) { if (!QUIET) NPJuice.text($("play"), txt, { color, top: top || "22%", size: 4.5 }); }
+function onHit(D) {
+  const b = D.ball, h = D.H[b.h], t = D.fr / 60, mid = (h.hw - CAP) * .35, center = b.d <= mid;
+  b.st = "sink"; b.t = .5; D.hits++; D.combo++; D.best = Math.max(D.best, D.combo); D.res.push("h");
+  const add = (h.gold ? 200 : 100) + Math.min(8, D.combo - 1) * 20 + (center ? 40 : 0); D.pts += add;
+  D.fx.push({ x: hx(h, t), y: FY - 22, t: .9, txt: "+" + add, c: h.gold ? "#ffd24a" : "#ffffff" }); SFX("hit", D.combo);
+  if (D.combo >= 2) say(T("cmb")[Math.min(3, D.combo - 2)] + " x" + D.combo, "#ffd24a", "30%"); else if (center) say("+" + add, "#7ee8ff");
+  if (!QUIET) burst(h.gold ? 14 : 6);
+}
+function onMiss(D) {
+  const b = D.ball; b.st = "miss"; b.t = .6; D.lives--; D.combo = 0; D.res.push("m"); D.flash = 1; D.shake = .3; SFX("miss"); if (!QUIET && window.NPFx) NPFx.buzz([30, 20, 30]);
+  D.fx.push({ x: b.x, y: FY - 20, t: .8, txt: "✕", c: "#ff6b6b" }); if (D.lives <= 0) loseNow(D, "out");
+}
+function nextBall(D) {
+  const b = D.ball; if (D.used >= D.N) { winNow(D); return; }
+  b.st = "ready"; b.y = DY; b.vx = 0; b.vy = 0; b.t = 0; hud();
+}
+function winNow(D) {
+  if (D.over) return; D.bonus = 200 + D.lives * 60 + (D.CF.time ? Math.ceil(remain(D)) * 3 : 0); D.over = true; D.reason = "win";
+  if (QUIET) return; SFX("end"); NPJuice.confetti($("play"), 24, CONF); burst(14); setTimeout(() => { if (G === D) finish(D); }, 900);
+}
+function loseNow(D, why) {
+  if (D.over) return; D.over = true; D.reason = why; if (QUIET) return; D.flash = 1; SFX("bad"); setTimeout(() => { if (G === D) finish(D); }, 900);
+}
+function step(D, dt) {
+  if (D.over) { D.flash = Math.max(0, D.flash - dt * 2.5); return; }
+  D.fr++; D.time = D.fr / 60; D.flash = Math.max(0, D.flash - dt * 2.5); D.shake = Math.max(0, D.shake - dt * 3);
+  for (const f of D.fx) f.t -= dt; D.fx = D.fx.filter(f => f.t > 0);
+  const b = D.ball;
+  if (b.st === "fall") {
+    b.t += dt; const e = fallStep(D, b, D.fr);
+    if (e === 3) SFX("bar"); else if (e === 4) SFX("rim"); else if (e === 1) onHit(D); else if (e === 2 || b.t > 7) onMiss(D);
+  } else if (b.st === "sink" || b.st === "miss") { b.t -= dt; if (b.t <= 0) { b.st = "wait"; b.t = .25; } }
+  else if (b.st === "wait") { b.t -= dt; if (b.t <= 0) nextBall(D); }
+  else if (b.st === "ready") { const k = (D.keys & 2 ? 1 : 0) - (D.keys & 1 ? 1 : 0); if (k) b.x = Math.max(R, Math.min(W - R, b.x + k * 230 * dt)); }
+  if (!D.over && D.CF.time && remain(D) <= 0) loseNow(D, "time");
+  if (!QUIET && D.fr % 15 === 0) hud();
+}
+function burst(n) {
+  if (!isProSk() && n < 12) return;
+  const host = $("play"), L = (skinOf().deco || ["⚽", "⭐"]);
+  for (let i = 0; i < n; i++) {
+    if (host.querySelectorAll(".eb2").length > 30) break;
+    const e = document.createElement("i"), a = Math.random() * 6.283, d = 14 + Math.random() * 30; e.className = "eb2"; e.textContent = L[i % L.length];
+    e.style.left = "50%"; e.style.top = "42%"; e.style.setProperty("--dx", Math.cos(a) * d + "cqw"); e.style.setProperty("--dy", (Math.sin(a) * d * .8 - 4) + "cqw");
+    e.style.setProperty("--rt", (Math.random() * 120 - 60) + "deg"); host.appendChild(e); setTimeout(() => e.remove(), 950);
+  }
+}
+function HUD(D) { return [[scoreOf(D), "sc"], D.CF.time ? [Math.ceil(remain(D)) + "s", "tmT"] : [(D.N - D.used) + "", "tm"], ["❤️".repeat(Math.max(0, D.lives)) || "💔", "ex"]]; }
+function endChips(D) {
+  const n = scoreOf(D), lv = LVN[Math.min(D.lv, TX_MAX - 1)];
+  return [lv[0] + " " + L2([lv[1], lv[2]]), TYPES[D.t][0] + " " + L2([TYPES[D.t][1], TYPES[D.t][2]]), "🎯 " + D.hits + "/" + D.N, "🔥 x" + D.best, (D.prevBest > 0 && n > D.prevBest) ? T("rec") : ""];
+}
+const shareT = D => L2([LVN[Math.min(D.lv, TX_MAX - 1)][1], LVN[Math.min(D.lv, TX_MAX - 1)][2]]) + " · " + L2([TYPES[D.t][1], TYPES[D.t][2]]);
+/* chơi hộ / tiếp tục ván dở: chỉ cần các lần thả (khung hình + x) và khung hiện tại — chạy lại từ đầu cho ra đúng trạng thái (đề tất định theo hạt giống) */
+function snapP(D) {
+  if (!D || D.over || (D.fr < 30 && !D.drops.length)) return null;
+  return { d: D.drops.map(a => a[0] + ":" + a[1]).join(","), n: D.fr, a: Math.round(D.ball.x) };
+}
+function restoreP(D, p) {
+  const ds = String(p.d || "").split(",").filter(Boolean).slice(0, BALLS).map(s => s.split(":").map(Number)), n = Math.max(0, Math.min(60 * 400, +p.n || 0)); QUIET = true;
+  try {
+    for (const [f, x] of ds) { while (D.fr < f && !D.over) step(D, 1 / 60); if (D.over) break; drop(D, x); }
+    while (D.fr < n && !D.over) step(D, 1 / 60);
+    if (D.ball.st === "ready" && +p.a > 0) D.ball.x = Math.max(R, Math.min(W - R, +p.a));
+  } finally { QUIET = false; }
+  hud();
+}
+function renderLevels() {
+  let b = $("lvs"); if (!b) { b = document.createElement("div"); b.className = "lvs"; b.id = "lvs"; $("home").insertBefore(b, $("tys")); }
+  b.innerHTML = ""; LVN.slice(0, 3).forEach((t, i) => {
+    const e = document.createElement("button"); e.type = "button";   /* 3 chip cố định; các level sau chỉ mở bằng lên level */
+    e.className = "lv" + (DIF === i || (i === 2 && DIF > 2) ? " on" : "");
+    e.textContent = t[0] + " " + L2([t[1], t[2]]); e.onclick = () => { DIF = i; LS.set("tx-lv", i); renderLevels(); }; b.appendChild(e);
+  });
+}
+const ruleText = () => G ? T("hint" + G.t) : "";
+function onBegin(D) { fitCanvas(); $("gHint").textContent = ruleText(); }
+function onLang(D) { $("gHint").textContent = ruleText(); hud(); }
+new MutationObserver(() => { if (!$("home").hidden) renderLevels(); }).observe($("home"), { attributes: true, attributeFilter: ["hidden"] });
+document.addEventListener("click", e => { if (e.target.closest && e.target.closest("#bLang")) setTimeout(renderLevels, 0); });
+renderLevels();
+/* lên level khi kết thúc màn (shared/levelup.js): level = bảng LVC (12 level hữu hạn); chỉ ván thắng mới mở level tiếp */
+window.NPLevel && NPLevel.attach({ levels: TX_MAX, endless: false, cur: () => G ? G.lv : -1, won: () => !!G && G.reason === "win",
+  skip: () => !G || G.mode !== "free" || !!G.ch,
+  go: i => { DIF = Math.min(i, TX_MAX - 1); LS.set("tx-lv", DIF); if (PF.pro && PF.pro.trial) PF.lockPro(); begin(newSeed(), "free", G ? G.t : TY, null); } });
