@@ -8,16 +8,16 @@ const saveProg = () => { if (!HELPER) LS.set("sd-prog", prog); };
 /* Thử thách Night Pass (khung chung shared/npchallenge.js): cấp khó nhất, hạt giống cố định */
 window.NP_CHALLENGE = { id: "sudoku-con-vat", start() { begin(1, { seed: 20261125, lv: 3 }); }, judge(r) { return !!r && !!r.extra && r.extra.lv === 3 && r.extra.stars === 3; } };
 
-/* level vượt cấp 8 (bo = NPLevel.boost): ít gợi ý ô hơn tới sàn của bàn (xem CLUE_FLOOR) + số lượt 💡 giảm dần (còn tối thiểu 1) */
-const hintMax = bo => (bo ? Math.max(1, 3 - Math.floor(bo / 6)) : 99);
+/* số lượt 💡 theo level: cấp 9 còn 1, cấp 10 (bất khả) không có */
+const hintMax = lv => (lv >= 10 ? 0 : lv === 9 ? 1 : 99);
 function begin(t, o) {
   o = o || {}; if (window.NPAudio) NPAudio.silence(); showOv(null);
-  const lv = o.lv || LVL, seed = o.seed != null ? o.seed : Math.floor(MR() * 1e9), bo = o.bo || 0, Pz = makePuzzle(t, lv, seed, bo);
-  G = { t, lv, bo, hmax: hintMax(bo), seed, Pz, val: Pz.puz.slice(), mv: [], sel: -1, brush: 0, mist: 0, hints: 0, over: false, combo: 0, hs: {}, bad: -1, hl: -1,
+  const lv = o.lv || LVL, seed = o.seed != null ? o.seed : Math.floor(MR() * 1e9), Pz = makePuzzle(t, lv, seed);
+  G = { t, lv, hmax: hintMax(lv), seed, Pz, val: Pz.puz.slice(), mv: [], sel: -1, brush: 0, mist: 0, hints: 0, over: false, combo: 0, hs: {}, bad: -1, hl: -1,
     daily: o.daily || null, ch: o.ch || null };
   $("home").hidden = true; $("arena").hidden = false; $("homeBtn").hidden = false;
   const sk = skinOf(t); applyVars($("play"), sk); skCss(sk); fillDeco(sk); $("play").dataset.ty = t; $("play").dataset.sk = PF.skinSel[t];
-  render(); updHud(); if (window.NP) NP.start(); say(T("say.start")); return G;
+  render(); updHud(); if (window.NP) NP.start(); say(T("say.start")); limitStart(); return G;
 }
 const leftCount = g => g.val.reduce((a, v) => a + (v ? 0 : 1), 0);
 function render() {
@@ -48,7 +48,7 @@ function render() {
 if (window.ResizeObserver) new ResizeObserver(() => { const b = $("board"); if (b && b.clientWidth) b.style.setProperty("--bs", b.clientWidth + "px"); }).observe($("board"));
 function updHud() {
   if (!G) return;
-  $("hl").textContent = "🐾 " + leftCount(G) + " " + T("left"); $("hr").textContent = (G.combo >= 2 ? "🔥×" + G.combo + " · " : "") + "✕ " + G.mist;
+  $("hl").textContent = "🐾 " + leftCount(G) + " " + T("left"); $("hr").textContent = (G.combo >= 2 ? "🔥×" + G.combo + " · " : "") + "✕ " + G.mist + limitText();
 }
 function tapCell(i) {
   if (!G || G.over || paused) return; G.hl = -1;
@@ -95,7 +95,7 @@ function hint() {
   render(); updHud(); setTimeout(() => { if (G) { G.hl = -1; render(); } }, 900); if (G.val.every((x, k) => x === P.sol[k])) setTimeout(finish, 600);
 }
 function finish() {
-  if (!G || G.over) return; G.over = true; G.stars = starsOf(G.mist, G.hints); G.score = scoreOf(G.mist, G.hints);
+  if (!G || G.over) return; G.over = true; limitStop(); G.stars = starsOf(G.mist, G.hints); G.score = scoreOf(G.mist, G.hints);
   if (!HELPER) {
     prog.solved++; if (G.stars === 3) prog.perfect++; saveProg(); if (G.daily) dailyDone(G);
     const sk = G.stars === 3 ? (LS.get("sd-streak", 0) || 0) + 1 : 0; LS.set("sd-streak", sk); G.streak = sk;

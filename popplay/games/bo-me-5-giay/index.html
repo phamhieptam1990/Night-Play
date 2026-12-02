@@ -251,7 +251,7 @@ const passToken=()=>{try{const p=JSON.parse(localStorage.getItem("pass"));return
 const I18N={
 vi:{title:"Bố Mẹ Thử Thách 5 Giây",docTitle:"Bố Mẹ Thử Thách 5 Giây",sound:"Âm thanh",lang:"Ngôn ngữ",home:"Về màn chọn",
  ty:["Đáp án nhảy","Chữ lộn ngược","Màu sai","Chữ mờ"],cz:["Các nút chạy lung tung!","Chữ bị lật, bị xoay!","Chữ tô sai màu!","Chữ mờ như trong sương!"],
- lv:["Cấp 1","Cấp 2","Cấp 3","Cấp 4","Cấp 5","Cấp 6","Cấp 7","Cấp 8"],"lv.pick":"Chọn cấp độ",
+ lv:["Cấp 1","Cấp 2","Cấp 3","Cấp 4","Cấp 5","Cấp 6","Cấp 7","Cấp 8","Cấp 9","Cấp 10"],"lv.pick":"Chọn cấp độ",
  "q.let":"Chữ {l} ở đâu?","q.num":"Số {n} ở đâu?","q.cnt":"Có mấy {e}?","q.col":"Màu {c} ở đâu?","q.shp":"Hình {s} ở đâu?","q.s1":"Chữ này viết bằng MÀU gì?","q.s2":"Chữ này đọc là gì?","q.s3":"Màu này tên là gì?",
  shp:["tròn","vuông","tam giác","sao","tim"],
  "how.1":"🧑 Bố mẹ ở nửa trên có 5 giây để chạm đáp án đúng","how.2":"👶 Bé thấy đáp án đúng, nhìn bố mẹ chọn gì rồi chấm","how.3":"⚖️ Chạm ✅ Đúng! hoặc ❌ Sai! cho bố mẹ","how.go":"Bắt đầu!","opp":["Bố","Mẹ","Ông","Bà"],"opp.pick":"Ai chơi cùng bé?","fine":"Chỉ mang tính vui nhé, không đo trí tuệ thật.",
@@ -269,7 +269,7 @@ vi:{title:"Bố Mẹ Thử Thách 5 Giây",docTitle:"Bố Mẹ Thử Thách 5 Gi
  "sk.3.basic":"Cổ điển","sk.3.fog":"Sương mù","sk.3.sea":"Lặn biển","sk.3.snow":"Bão tuyết","sk.3.cave":"Hang động"},
 en:{title:"Parents' 5-Second Challenge",docTitle:"Parents' 5-Second Challenge",sound:"Sound",lang:"Language",home:"Back",
  ty:["Jumping Answers","Upside-Down","Wrong Colors","Fading Text"],cz:["Buttons run all over!","Letters flip and spin!","Words in wrong colors!","Text fades in the fog!"],
- lv:["Level 1","Level 2","Level 3","Level 4","Level 5","Level 6","Level 7","Level 8"],"lv.pick":"Pick a level",
+ lv:["Level 1","Level 2","Level 3","Level 4","Level 5","Level 6","Level 7","Level 8","Level 9","Level 10"],"lv.pick":"Pick a level",
  "q.let":"Where is the letter {l}?","q.num":"Where is number {n}?","q.cnt":"How many {e}?","q.col":"Which one is {c}?","q.shp":"Where is the {s}?","q.s1":"What COLOR is this word painted?","q.s2":"What does this word say?","q.s3":"What is this color called?",
  shp:["circle","square","triangle","star","heart"],
  "how.1":"🧑 Grown-up (top half) has 5 seconds to tap the right answer","how.2":"👶 Kid sees the right answer, watches the pick, then judges","how.3":"⚖️ Tap ✅ Right! or ❌ Wrong! for the grown-up","how.go":"Start!","opp":["Dad","Mom","Grandpa","Grandma"],"opp.pick":"Who plays with the kid?","fine":"Just for fun, it does not measure real intelligence.",
@@ -294,16 +294,17 @@ const ANIM=["🐔","🐷","🐄","🐑","🦆","🐰","🐱","🐶"];
 const SHP=["⭕","🟦","🔺","⭐","❤️"];
 const COL=[{n:{vi:"ĐỎ",en:"RED"},h:"#e5282c"},{n:{vi:"XANH",en:"BLUE"},h:"#1f6fe5"},{n:{vi:"LÁ",en:"GREEN"},h:"#1f9d4a"},{n:{vi:"VÀNG",en:"YELLOW"},h:"#e6a800"},{n:{vi:"CAM",en:"ORANGE"},h:"#f26a00"},{n:{vi:"TÍM",en:"PURPLE"},h:"#8b3fd9"}];
 const cn=c=>COL[c].n[LANG],dot=(c,x)=>'<i class="dot'+(x?" "+x:"")+'" style="background:'+COL[c].h+'"></i>';
-const TY_ICON=["🏃","🙃","🎨","☁️"],LV_ICON=["🌱","🌿","🌳","🌲","🔥","⚡","💎","👑"];
+const TY_ICON=["🏃","🙃","🎨","☁️"],LV_ICON=["🌱","🌿","🌳","🌲","🔥","⚡","💎","👑","🌋","💀"];
 const ROUNDS=10,TMS=5000;
-let BO=0;   /* số bậc vượt cấp 8 (NPLevel.boost): thời gian ngắn dần (sàn 3,5s), nút nhảy nhanh hơn (sàn 190ms), thêm mây (t=3), số đếm tới 23 */
+/* 10 level HỮU HẠN. Lv 9: 3,2 giây/câu, nút nhảy 190ms, 12 mây. Lv 10 = BẤT KHẢ: 0,7 giây/câu, nút nhảy 70ms, 18 mây (vẫn chạy, hết giờ là thua hợp lệ) */
+const TMSL=[5000,5000,5000,5000,5000,5000,5000,5000,3200,700];
 const sz=s=>s.length>3?'<span style="font-size:'+(s.length>5?6.6:8)+'cqw">'+s+"</span>":s;
 /* chọn 3 lựa chọn: 1 đúng + 2 nhiễu; mỗi lựa chọn {h: dạng cho bố mẹ, p: dạng rõ ràng cho bé} */
 function three(good,pool,fh,fp){const o=[good];for(const x of shuffle(pool.filter(v=>v!==good))){if(o.length>=3)break;o.push(x)}const s=shuffle(o);return{o:s.map(x=>({h:fh(x),p:(fp||fh)(x)})),a:s.indexOf(good)}}
 const E=[
  lv=>{const P=[].concat(...TIERS[LANG].slice(0,Math.min(5,[1,3,5][lv-1]||5))),l=pick(P),r=three(l,P,x=>x);return{pr:T("q.let",{l}),body:'<span class="qb">'+l+"</span>",...r}},
- lv=>{const mx=[5,10,20,30,40,50,70,99][lv-1],P=Array.from({length:mx},(_,i)=>i+1),n=pick(P),near=lv>=4?P.filter(x=>x!==n&&Math.abs(x-n)<=(lv>=6?2:5)):P,r=three(n,lv>=4&&near.length>=2?near.concat(n):P,x=>String(x));   /* cấp cao: đáp án nhiễu gần số đúng */return{pr:T("q.num",{n}),body:'<span class="qb">'+n+"</span>",...r}},
- lv=>{const e=pick(ANIM),n=rand(lv>=4?3:1,[5,8,10,12,14,16,18,20][lv-1]+Math.min(3,BO>>1)),P=Array.from({length:23},(_,i)=>i+1).filter(x=>Math.abs(x-n)<=(lv>=6?2:3)),r=three(n,P,x=>String(x));return{pr:T("q.cnt",{e}),body:'<span class="qb" style="font-size:'+(n>16?4:n>12?4.8:n>8?6.2:n>5?7.6:9)+'cqw">'+e.repeat(n)+"</span>",...r}},
+ lv=>{const mx=[5,10,20,30,40,50,70,99,99,99][lv-1],P=Array.from({length:mx},(_,i)=>i+1),n=pick(P),near=lv>=4?P.filter(x=>x!==n&&Math.abs(x-n)<=(lv>=6?2:5)):P,r=three(n,lv>=4&&near.length>=2?near.concat(n):P,x=>String(x));   /* cấp cao: đáp án nhiễu gần số đúng */return{pr:T("q.num",{n}),body:'<span class="qb">'+n+"</span>",...r}},
+ lv=>{const e=pick(ANIM),n=rand(lv>=4?3:1,[5,8,10,12,14,16,18,20,20,20][lv-1]),P=Array.from({length:23},(_,i)=>i+1).filter(x=>Math.abs(x-n)<=(lv>=6?2:3)),r=three(n,P,x=>String(x));return{pr:T("q.cnt",{e}),body:'<span class="qb" style="font-size:'+(n>16?4:n>12?4.8:n>8?6.2:n>5?7.6:9)+'cqw">'+e.repeat(n)+"</span>",...r}},
  lv=>{const c=rand(0,5),r=three(c,[0,1,2,3,4,5],x=>dot(x),x=>dot(x)+'<span class="pw">'+cn(x)+"</span>");return{pr:T("q.col",{c:cn(c)}),body:'<span class="qb">'+cn(c)+"</span>",...r}},
  lv=>{const s=rand(0,4),r=three(s,[0,1,2,3,4],x=>SHP[x]);return{pr:T("q.shp",{s:T("shp")[s]}),body:'<span class="qb">'+SHP[s]+"</span>",...r}}
 ];
@@ -321,14 +322,14 @@ function genQ(t,lv){const q=(t===2?pick(S):pick(E))(lv);q.say=q.pr;return q}
 function mkJump(lv,R){
   const lefts=lv>=5?[.5,20.2,39.9,59.6,79.3]:lv>=3?[.5,25.5,50.5,75.5]:[.5,34.5,68.5],tops=lv===1?[0]:[0,14.5],w=lv>=5?19.5:lv===4?22:lv===3?24:31,h=lv===1?17:lv===2?14:13.5,S=[];
   for(const t of tops)for(const l of lefts)S.push([l,t]);let prev="";
-  return{w,h,ms:Math.max(190,[1150,820,560,480,420,360,310,260][lv-1]-3*BO),next(){let s;for(let k=0;k<8;k++){s=shufR(S.map((_,i)=>i),R).slice(0,3);if(s.join()!==prev)break}prev=s.join();return s.map(i=>S[i])}}
+  return{w,h,ms:[1150,820,560,480,420,360,310,260,190,70][lv-1],next(){let s;for(let k=0;k<8;k++){s=shufR(S.map((_,i)=>i),R).slice(0,3);if(s.join()!==prev)break}prev=s.join();return s.map(i=>S[i])}}
 }
 function plan(t,lv,seed){
   const R=mulberry32((seed^0x9e3779b9)>>>0),o={t,lv};
   if(t===0)o.jump=mkJump(lv,R);
   else if(t===1){const A=lv===1?["rotate(180deg)","scaleX(-1)","rotate(180deg)"]:["rotate(180deg)","scaleX(-1)","rotate(90deg)","rotate(-90deg)","scaleY(-1)"],B=["rotate(180deg)","scaleX(-1)","scaleY(-1)"],f=()=>A[Math.floor(R()*A.length)],fb=()=>B[Math.floor(R()*B.length)];
     o.opt=[f(),f(),f()];o.body=lv>=2?fb():"none";o.pr=lv===3?"rotate(180deg)":lv>=4?fb():"none"}
-  else if(t===3){o.cl=Array.from({length:[0,2,4,5,6,7,8,9][lv-1]+Math.min(5,BO/3|0)},()=>({l:Math.round(R()*50),t:Math.round(R()*50),d:+(2.4+R()*2.6).toFixed(1),del:+(-R()*4).toFixed(1)}))}
+  else if(t===3){o.cl=Array.from({length:[0,2,4,5,6,7,8,9,12,18][lv-1]},()=>({l:Math.round(R()*50),t:Math.round(R()*50),d:+(2.4+R()*2.6).toFixed(1),del:+(-R()*4).toFixed(1)}))}
   return o}
 
 /* ===== GIAO DIỆN: mỗi loại 5 giao diện — "basic" miễn phí (có sẵn ở đây), 4 giao diện còn lại là bản Night Pass tải từ máy chủ ===== */
@@ -382,7 +383,7 @@ let prog=Object.assign({played:0,best:0},LS.get("b5-prog",{}));
 const saveProg=()=>{if(!HELPER)LS.set("b5-prog",prog)};
 const OPPE=["👨","👩","👴","👵"];
 let OPP=Math.min(3,Math.max(0,+LS.get("b5-opp",0)||0)),CH=null,endAt=0,FAST=false;
-const NLV=8;
+const NLV=10;
 function lvStep(box,ic,key){const u=(window.NPLevel&&NPLevel.unlocked)?NPLevel.unlocked():0,mx=Math.max(3,Math.min(NLV,u+1));if(LVL>mx)LVL=mx;
   ic.slice(0,NLV).forEach((e,i)=>{const b=document.createElement("button"),on=LVL===i+1;b.type="button";b.className="lvb"+(on?" on":"");b.innerHTML=e+(on?" <small>"+(i+1)+"</small>":"");b.setAttribute("aria-label",T("lv")[i]);
     if(i+1>mx){b.disabled=true;b.style.opacity=".35"}else b.onclick=()=>{LVL=i+1;LS.set(key,LVL);renderHome()};if(on)b.style.flex="2";box.appendChild(b)})}   /* mọi level là một chip (độ khó/cc.js đọc .lvs); chưa mở = mờ */
@@ -483,9 +484,9 @@ $("hwBack").onclick=()=>showOv(null);
 window.NP_CHALLENGE={id:"bo-me-5-giay",start(){begin(0,{seed:20261116,lv:3})},judge(r){return !!r&&r.score>=250&&!!r.extra&&r.extra.lv===3}};
 async function begin(t,o){
   o=o||{};if(window.NPAudio)NPAudio.silence();clearTimers();const id=++gid;
-  G={t,lv:o.lv||LVL,r:0,p:0,j:0,id,phase:"",over:false,q:null,seed:o.seed!=null?o.seed:Math.floor(MR()*1e9),daily:o.daily||null,ch:o.ch||null,hist:[],tries:0,pick:-1,bo:o.bo||0,tms:TMS-Math.min(1500,50*(o.bo||0)),left:TMS,total:0,cp:0,cj:0,mcp:0,mcj:0,bonus:0};
+  G={t,lv:o.lv||LVL,r:0,p:0,j:0,id,phase:"",over:false,q:null,seed:o.seed!=null?o.seed:Math.floor(MR()*1e9),daily:o.daily||null,ch:o.ch||null,hist:[],tries:0,pick:-1,tms:TMSL[Math.min(NLV,o.lv||LVL)-1],left:TMS,total:0,cp:0,cj:0,mcp:0,mcj:0,bonus:0};
   showOv(null);$("home").hidden=true;$("arena").hidden=false;$("homeBtn").hidden=false;
-  const sk=skinOf(t),pl=$("play");applyVars(pl,sk);skCss(sk);fillDeco(sk);pl.classList.remove("t0","t1","t2","t3",...[1,2,3,4,5,6,7,8].flatMap(k=>["l"+k,"f"+k]));pl.classList.add("t"+t,"l"+G.lv);if(t===3)pl.classList.add("f"+G.lv);
+  const sk=skinOf(t),pl=$("play");applyVars(pl,sk);skCss(sk);fillDeco(sk);pl.classList.remove("t0","t1","t2","t3",...[1,2,3,4,5,6,7,8].flatMap(k=>["l"+k,"f"+k]));pl.classList.add("t"+t,"l"+Math.min(8,G.lv));if(t===3)pl.classList.add("f"+Math.min(8,G.lv));
   renderChars(sk);dressUp(sk,t);$("cp").textContent=$("ck").textContent="";$("fx").innerHTML="";
   ["hk","hp"].forEach(i=>$(i).classList.remove("done"));$("pp").textContent=$("pb").textContent=$("kp").textContent="";$("ap").innerHTML="";$("jv1").innerHTML=$("jv2").innerHTML="";
   upd();window.NP&&NP.start();
@@ -517,7 +518,7 @@ function buildKid(){
 function nextRound(){
   if(!G||G.over)return;if(G.r>=ROUNDS)return finish();
   const id=G.id,rs=(G.seed^Math.imul(G.r+1,2654435761))>>>0;
-  BO=G.bo;RNG=mulberry32(rs);G.q=genQ(G.t,G.lv);RNG=MR;G.plan=plan(G.t,G.lv,rs);G.rs=rs;
+  RNG=mulberry32(rs);G.q=genQ(G.t,G.lv);RNG=MR;G.plan=plan(G.t,G.lv,rs);G.rs=rs;
   G.pick=-1;G.tries=0;G.left=G.tms;G.last=performance.now();G.sec=5;G.phase="ask";G.steps=1;
   buildParent();buildKid();bars();upd();say(G.q.say);
   clearInterval(G.tm);G.tm=setInterval(loop,50);
@@ -629,9 +630,9 @@ function syncSound(){$("soundBtn").textContent=sound?"🔊":"🔇"}
 $("soundBtn").onclick=()=>{sound=!sound;if(window.NPAudio)NPAudio.set(sound);else if(!sound&&window.speechSynthesis)speechSynthesis.cancel();syncSound()};
 $("langBtn").onclick=()=>{const mid=G&&!G.over;LANG=LANG==="vi"?"en":"vi";try{localStorage.setItem("lang",LANG)}catch(e){}applyLang();if(mid)begin(G.t,{seed:G.seed,daily:G.daily,ch:G.ch,lv:G.lv});try{$("jl1").textContent="✔ "+T("j.ok");$("jl2").textContent=OPPE[OPP]+" "+T("j.pk",{o:oppName()});$("jyt").textContent=T("j.y");$("jnt").textContent=T("j.n")}catch(e){}};   /* chữ cái vi/en khác nhau → làm lại ván bằng bộ chữ mới */
 $("homeBtn").onclick=()=>{if(!HELPER)goHome()};
-function again(){if(!G)return;if(G.daily)return startDaily();begin(G.t,{lv:G.ch?LVL:G.lv,bo:G.ch?0:G.bo})}
+function again(){if(!G)return;if(G.daily)return startDaily();begin(G.t,{lv:G.ch?LVL:G.lv})}
 $("againBtn").onclick=again;
-window.NPLevel&&NPLevel.attach({levels:8,endless:true,dupe:"#againBtn",cur:()=>G?G.lv-1+(G.bo||0):-1,go:i=>{LVL=Math.min(NLV,i+1);LS.set("b5-lv",LVL);begin(G.t,{lv:LVL,bo:NPLevel.boost(i)})},skip:()=>!!(G&&(G.daily||G.ch))});   /* lên level khi kết thúc màn (shared/levelup.js) */
+window.NPLevel&&NPLevel.attach({levels:NLV,dupe:"#againBtn",cur:()=>G?G.lv-1:-1,go:i=>{LVL=Math.min(NLV,i+1);LS.set("b5-lv",LVL);begin(G.t,{lv:LVL})},skip:()=>!!(G&&(G.daily||G.ch))});   /* lên level khi kết thúc màn (shared/levelup.js) */
 $("shareBtn").onclick=()=>openGate(()=>{showOv("ovEnd");doShare()},"ovEnd","gt.sh");
 $("ovEnd").addEventListener("pointerdown",e=>{if(HELPER||e.target.closest("button")||performance.now()-endAt<450)return;again()});
 $("homeBtn2").onclick=goHome;

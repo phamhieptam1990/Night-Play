@@ -200,7 +200,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const I18N={
 vi:{title:"Tên Lửa Của Bé",docTitle:"Tên Lửa Của Bé",sound:"Âm thanh",lang:"Ngôn ngữ",home:"Về màn chọn",
  ty:["Tên lửa","Cá con bơi xa","Tàu hỏa chạy mãi","Khủng long chạy"],
- lv:["Cấp 1","Cấp 2","Cấp 3","Cấp 4","Cấp 5","Cấp 6","Cấp 7","Cấp 8"],"lv.pick":"Chọn cấp độ",
+ lv:["Cấp 1","Cấp 2","Cấp 3","Cấp 4","Cấp 5","Cấp 6","Cấp 7","Cấp 8","Cấp 9","Cấp 10"],"lv.pick":"Chọn cấp độ",
  fuel:["Hết nhiên liệu rồi! ⛽","Hết bong bóng khí rồi! 🫧","Hết than rồi! ⚫","Đói bụng rồi! 🍖"],
  "how.0.1":"👈👉|Chạm TRÁI hoặc PHẢI để né ☄️ và nhặt ⭐","how.0.2":"⛽|Hết nhiên liệu thì trả lời câu hỏi","how.0.3":"🚀|Đúng là tên lửa phóng vụt lên! Không bao giờ thua",
  "how.1.1":"👆👇|Chạm TRÊN hoặc DƯỚI để né 🗑️ và nhặt 🦪","how.1.2":"🫧|Hết bong bóng khí thì trả lời câu hỏi","how.1.3":"🐟|Đúng là cá con bơi vọt đi! Không bao giờ thua",
@@ -223,7 +223,7 @@ vi:{title:"Tên Lửa Của Bé",docTitle:"Tên Lửa Của Bé",sound:"Âm than
  "sk.3.basic":"Khủng long xanh","sk.3.trex":"T-Rex","sk.3.trice":"Ba sừng","sk.3.dragon":"Rồng","sk.3.robot":"Khủng long rô-bốt"},
 en:{title:"Baby Rocket",docTitle:"Baby Rocket",sound:"Sound",lang:"Language",home:"Back",
  ty:["Rocket","Little Fish","Choo-Choo Train","Dino Run"],
- lv:["Level 1","Level 2","Level 3","Level 4","Level 5","Level 6","Level 7","Level 8"],"lv.pick":"Pick a level",
+ lv:["Level 1","Level 2","Level 3","Level 4","Level 5","Level 6","Level 7","Level 8","Level 9","Level 10"],"lv.pick":"Pick a level",
  fuel:["Out of fuel! ⛽","Out of air bubbles! 🫧","Out of coal! ⚫","So hungry! 🍖"],
  "how.0.1":"👈👉|Tap LEFT or RIGHT to dodge ☄️ and grab ⭐","how.0.2":"⛽|Out of fuel? Answer a question","how.0.3":"🚀|Right answer, rocket zooms up! You never lose",
  "how.1.1":"👆👇|Tap UP or DOWN to dodge 🗑️ and grab 🦪","how.1.2":"🫧|Out of bubbles? Answer a question","how.1.3":"🐟|Right answer, the fish zooms off! You never lose",
@@ -253,16 +253,16 @@ const DEST_E=[["☁️","🛰️","🌙","🔴","🪐","☄️","🌌"],["🏖�
 const THR=[0,150,300,450,600,750,900],RUN=10,ROUNDS=10,DT=1/60,ALTRATE=5;
 const destOf=a=>{let r=0;for(let i=0;i<THR.length;i++)if(a>=THR[i])r=i;return r};
 const ALPHA={vi:Array.from("AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY"),en:Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZ")};
-const LVPOOL=[12,21,99,99,99,99,99,99],CONF=["AĂÂ","OÔƠ","UƯ","EÊ","DĐ","CGO","IJL","MNW","PQRB","VUY","FEPT","HKX","SZ"];   /* CONF: nhóm chữ dễ nhầm, cấp >=4 lấy làm đáp án nhiễu */
+const LVPOOL=[12,21,99,99,99,99,99,99,99,99],CONF=["AĂÂ","OÔƠ","UƯ","EÊ","DĐ","CGO","IJL","MNW","PQRB","VUY","FEPT","HKX","SZ"];   /* CONF: nhóm chữ dễ nhầm, cấp >=4 lấy làm đáp án nhiễu */
 const LNAME={A:"a",Ă:"á",Â:"ớ",B:"bờ",C:"cờ",D:"dờ",Đ:"đờ",E:"e",Ê:"ê",G:"gờ",H:"hờ",I:"i",K:"ca",L:"lờ",M:"mờ",N:"nờ",O:"o",Ô:"ô",Ơ:"ơ",P:"pờ",Q:"quờ",R:"rờ",S:"sờ",T:"tờ",U:"u",Ư:"ư",V:"vờ",X:"xờ",Y:"y"};
 const ENW={A:"apple",B:"ball",C:"cat",D:"dog",E:"egg",F:"fish",G:"goat",H:"hat",I:"ice cream",J:"juice",K:"kite",L:"lion",M:"moon",N:"nest",O:"orange",P:"pig",Q:"queen",R:"rabbit",S:"sun",T:"tree",U:"umbrella",V:"van",W:"whale",X:"xylophone",Y:"yo-yo",Z:"zebra"};
 const WORDS={vi:{A:"🍒",Ă:"🍚",Â:"🫖",B:"🐄",C:"🐟",D:"🍉",Đ:"💡",E:"👶",Ê:"🐸",G:"🐔",H:"🌸",I:"🐖",K:"🍦",L:"🍃",M:"🐱",N:"🏠",O:"🐝",Ô:"🚗",Ơ:"🌶️",P:"🔋",Q:"🍊",R:"🐢",S:"⭐",T:"🍎",U:"🥾",Ư:"🦅",V:"🦆",X:"🚌",Y:"🐦"},
  en:{A:"🍎",B:"⚽",C:"🐱",D:"🐶",E:"🥚",F:"🐟",G:"🐐",H:"🎩",I:"🍦",J:"🧃",K:"🪁",L:"🦁",M:"🌙",N:"🪺",O:"🍊",P:"🐷",Q:"👑",R:"🐰",S:"☀️",T:"🌳",U:"☂️",V:"🚐",W:"🐳",X:"🎹",Y:"🪀",Z:"🦓"}};
 const EMO=["🍎","⭐","🐥","🎈","🍓","🐟","🚗","🌸"];
 /* cấp độ: dStart/dMax = mức hiển thị (0 đếm hình → 1 phép tính có hình → 2 chỉ số); nmax = số lớn nhất */
-let BO=0;   /* số bậc vượt cấp 8 (NPLevel.boost): nmax +1/bậc (sàn trần 70), chướng ngại dày hơn (pObs tới .985), nhịp chướng ngại ngắn dần (sàn .45s) */
-const LVCFG=[{ds:0,dm:1,nmax:5,pObs:.45,iv:1.15},{ds:0,dm:2,nmax:10,pObs:.65,iv:1.0},{ds:1,dm:2,nmax:20,pObs:.85,iv:.85},{ds:1,dm:2,nmax:25,pObs:.88,iv:.8},{ds:2,dm:2,nmax:30,pObs:.9,iv:.75},{ds:2,dm:2,nmax:35,pObs:.92,iv:.7},{ds:2,dm:2,nmax:40,pObs:.94,iv:.65},{ds:2,dm:2,nmax:50,pObs:.96,iv:.6}];
-const cfOf=lv=>{const b=LVCFG[lv-1];return BO?{ds:b.ds,dm:b.dm,nmax:Math.min(70,b.nmax+BO),pObs:Math.min(.985,b.pObs+.001*BO),iv:Math.max(.45,b.iv-.005*BO)}:b};
+/* Bảng 10 cấp, cấp 10 = bất khả: chướng ngại gần như kín (pObs .995), nhịp .22s, nhảy cách tối thiểu .7s, số tới 99; "thắng" = không va lần nào + đúng cả 10 câu ngay lần đầu */
+const LVCFG=[{ds:0,dm:1,nmax:5,pObs:.45,iv:1.15},{ds:0,dm:2,nmax:10,pObs:.65,iv:1.0},{ds:1,dm:2,nmax:20,pObs:.85,iv:.85},{ds:1,dm:2,nmax:25,pObs:.88,iv:.8},{ds:2,dm:2,nmax:30,pObs:.9,iv:.75},{ds:2,dm:2,nmax:35,pObs:.92,iv:.7},{ds:2,dm:2,nmax:40,pObs:.94,iv:.65},{ds:2,dm:2,nmax:50,pObs:.96,iv:.6},{ds:2,dm:2,nmax:62,pObs:.975,iv:.45,mg:1.2},{ds:2,dm:2,nmax:99,pObs:.995,iv:.22,mg:.7}];
+const cfOf=lv=>LVCFG[Math.min(lv,NLV)-1];
 
 /* ===== CÂU HỎI — sinh theo hạt giống; mức hiển thị d phụ thuộc bé làm đúng liên tục nhưng NỘI DUNG (loại + con số) chỉ phụ thuộc hạt giống ===== */
 function kindsFor(seed){RNG=mulberry32(sub32(seed,777));const k=shuffle([0,1,2,3,4]).concat(shuffle([0,1,2,3,4]));RNG=MR;return k}   /* 0 chữ · 1 đếm · 2 cộng · 3 trừ · 4 so sánh */
@@ -273,7 +273,7 @@ function genQ(i,d,lv,seed,lang){
   const kinds=kindsFor(seed),kind=kinds[i%10],cf=cfOf(lv);RNG=mulberry32(sub32(seed,i));
   const r=[0,1,2,3,4,5,6,7].map(()=>RNG()),nm=cf.nmax;let q;
   const e=EMO[Math.floor(r[7]*EMO.length)];
-  if(kind===0){const AL=ALPHA[lang],pool=AL.slice(0,Math.min(AL.length,LVPOOL[lv-1]===99?AL.length:Math.round(LVPOOL[lv-1]*AL.length/29))),t=pool[Math.floor(r[0]*pool.length)];
+  if(kind===0){const AL=ALPHA[lang],pool=AL.slice(0,Math.min(AL.length,LVPOOL[Math.min(lv,NLV)-1]===99?AL.length:Math.round(LVPOOL[Math.min(lv,NLV)-1]*AL.length/29))),t=pool[Math.floor(r[0]*pool.length)];
    const sim=lv>=4?pool.filter(x=>x!==t&&CONF.some(g=>g.includes(t)&&g.includes(x))):[],o=shuffle([t].concat(shuffle(sim).concat(shuffle(pool.filter(x=>x!==t&&!sim.includes(x)))).slice(0,2)));
    const nm2=lang==="vi"?LNAME[t]:t;
    q={kind,pr:T("q.let"),body:'<button class="snd" type="button" id="qsnd" aria-label="🔊">🔊</button>'+(d===0?'<span style="font-size:14cqw;margin-left:3cqw">'+WORDS[lang][t]+"</span>":""),opts:o,a:o.indexOf(t),say:lang==="vi"?nm2:t+", as in "+ENW[t],hint:"h.let",letter:t}}
@@ -348,7 +348,7 @@ let DEST=Object.assign({},dest0,LS.get("tl-dest",{}));
 const saveDest=()=>{if(!HELPER)LS.set("tl-dest",DEST)};
 const destSet=t=>new Set(Array.isArray(DEST[t])?DEST[t].filter(x=>Number.isInteger(x)&&x>=0&&x<7):[]);
 function addDest(t,i){const s=destSet(t),isNew=!s.has(i);s.add(i);DEST[t]=[...s].sort();saveDest();return isNew}
-const NLV=8,LVI=["🌱","🌿","🌳","🌲","🔥","⚡","💎","👑"];
+const NLV=10,LVI=["🌱","🌿","🌳","🌲","🔥","⚡","💎","👑","🚀","☠️"];
 function lvStep(box,ic,key){const u=(window.NPLevel&&NPLevel.unlocked)?NPLevel.unlocked():0,mx=Math.max(3,Math.min(NLV,u+1));if(LVL>mx)LVL=mx;
   ic.slice(0,NLV).forEach((e,i)=>{const b=document.createElement("button"),on=LVL===i+1;b.type="button";b.className="lvb"+(on?" on":"");b.innerHTML=e+(on?" <small>"+(i+1)+"</small>":"");b.setAttribute("aria-label",T("lv")[i]);
     if(i+1>mx){b.disabled=true;b.style.opacity=".35"}else b.onclick=()=>{LVL=i+1;LS.set(key,LVL);renderHome()};if(on)b.style.flex="2";box.appendChild(b)})}   /* mọi level là một chip (độ khó/cc.js đọc .lvs); chưa mở = mờ */
@@ -450,7 +450,7 @@ function genSeg(seg){
   while(tt<RUN-0.5){const a=RNG(),b=RNG(),c=RNG(),d=RNG(),lane=b<.5?0:1,obs=a<cf.pObs;
     if(obs)ents.push({at:tt,lane,k:"o",v:Math.floor(c*3)});
     if(d<.85||obs){const sl=obs?(G.t===3?lane:1-lane):(c<.5?0:1);ents.push({at:tt+(G.t===3&&obs?0:.0),lane:sl,k:"s",air:G.t===3&&obs})}
-    tt+=Math.max(G.t===3?1.3:0,cf.iv*(.85+.3*((a*7.13)%1)))}
+    tt+=Math.max(G.t===3?(cf.mg||1.3):0,cf.iv*(.85+.3*((a*7.13)%1)))}
   RNG=MR;return ents}
 function newWorld(){return{ph:"intro",pt:0,tt:0,t:0,seg:0,ents:[],fuel:1,lane:0,lx:0,jh:0,jt:-1,stun:0,slow:0,sc:0,cam:0,camT:0,fx:[],bo:0,boGain:0,altFrom:0,deco:Array.from({length:10},()=>({x:MR()*360,y:MR()*480,s:.8+MR()*.8,p:.3+MR()*.7,e:0})),shake:0,tut:0,cdn:-1}}
 function hpos(){const C=CFG[G.t],W=G.W;if(G.t===0)return{x:C.l0+(C.l1-C.l0)*W.lx,y:C.hy};if(G.t===3)return{x:C.hx,y:C.gy-W.jh};return{x:C.hx,y:C.l0+(C.l1-C.l0)*W.lx}}
@@ -629,7 +629,7 @@ raf=requestAnimationFrame(loop);
 window.NP_CHALLENGE={id:"ten-lua-cua-be",start(){begin(0,{seed:20261116,lv:3})},judge(r){return !!r&&r.score>=280&&!!r.extra&&r.extra.lv===3}};
 function begin(t,o){
   o=o||{};if(window.NPAudio)NPAudio.silence();gid++;
-  const lv=o.lv||LVL;BO=o.bo||0;G={t,lv,bo:BO,cf:cfOf(lv),seed:o.seed!=null?o.seed:Math.floor(MR()*4294967295)>>>0,daily:o.daily||null,ch:o.ch||null,W:newWorld(),alt:0,run:0,dest:0,stars:0,first:0,hits:0,combo:0,maxCombo:0,bonus:0,mood:"idle",moodT:0,qi:0,qdone:0,d:LVCFG[lv-1].ds,streak:0,newD:[],over:false,q:null,wrong:0,auto:false,score:0};
+  const lv=o.lv||LVL;G={t,lv,cf:cfOf(lv),seed:o.seed!=null?o.seed:Math.floor(MR()*4294967295)>>>0,daily:o.daily||null,ch:o.ch||null,W:newWorld(),alt:0,run:0,dest:0,stars:0,first:0,hits:0,combo:0,maxCombo:0,bonus:0,mood:"idle",moodT:0,qi:0,qdone:0,d:cfOf(lv).ds,streak:0,newD:[],over:false,q:null,wrong:0,auto:false,score:0};
   showOv(null);$("home").hidden=true;$("run").hidden=false;$("homeBtn").hidden=false;$("qp").hidden=true;$("banner").hidden=true;$("cmb").hidden=true;$("fuel").classList.remove("low");
   const sk=skinOf(t);applyVars($("play"),sk);skCss(sk);window.NPWide&&NPWide.skin(sk,t+":"+PF.skinSel[t]);acc=0;lastT=performance.now();fit();updHud();window.NP&&NP.start();
 }
@@ -711,10 +711,10 @@ function syncSound(){$("soundBtn").textContent=sound?"🔊":"🔇"}
 $("soundBtn").onclick=()=>{sound=!sound;if(window.NPAudio)NPAudio.set(sound);else if(!sound&&window.speechSynthesis)speechSynthesis.cancel();syncSound()};
 $("langBtn").onclick=()=>{LANG=LANG==="vi"?"en":"vi";try{localStorage.setItem("lang",LANG)}catch(e){}applyLang()};
 $("homeBtn").onclick=()=>{if(!HELPER)goHome()};
-$("againBtn").onclick=()=>{if(!G)return;if(G.daily)return startDaily();begin(G.t,{bo:G.bo})};
-window.NPLevel&&NPLevel.attach({levels:8,endless:true,dupe:"#againBtn",cur:()=>G?G.lv-1+(G.bo||0):-1,go:i=>{LVL=Math.min(NLV,i+1);LS.set("tl-lv",LVL);begin(G.t,{lv:LVL,bo:NPLevel.boost(i)})},skip:()=>!!(G&&(G.daily||G.ch))});   /* lên level khi kết thúc màn (shared/levelup.js) */
+$("againBtn").onclick=()=>{if(!G)return;if(G.daily)return startDaily();begin(G.t,{})};
+window.NPLevel&&NPLevel.attach({levels:NLV,endless:false,dupe:"#againBtn",won:()=>!G||G.lv<NLV||(G.hits===0&&G.first>=ROUNDS),cur:()=>G?G.lv-1:-1,go:i=>{LVL=Math.min(NLV,i+1);LS.set("tl-lv",LVL);begin(G.t,{lv:LVL})},skip:()=>!!(G&&(G.daily||G.ch))});   /* lên level khi kết thúc màn (shared/levelup.js) */
 $("shareBtn").onclick=()=>openGate(()=>{showOv("ovEnd");doShare()},"ovEnd","gt.sh");
-function replay(){if(!G)return;if(G.daily)return startDaily();begin(G.t,{bo:G.bo})}
+function replay(){if(!G)return;if(G.daily)return startDaily();begin(G.t,{})}
 $("ovEnd").addEventListener("pointerdown",e=>{if(HELPER||e.target.closest("button")||performance.now()-endAt<450)return;replay()});
 $("homeBtn2").onclick=goHome;
 $("rankBtn").onclick=()=>{window.NP&&NP.brag&&NP.brag()};

@@ -229,7 +229,8 @@ const WORDS={vi:{A:"🍒",Ă:"🍚",Â:"🫖",B:"🐄",C:"🐟",D:"🍉",Đ:"�
 const ANIM=["🐔","🐷","🐄","🐑","🦆","🐰","🐱","🐶"];
 const TY_ICON=["➕","🔍","🐔","⚖️","🧩"];
 const ROUNDS=10,SHUF=[1600,1350,1100,900],TMO=16000;
-let QUP=0,QX=0;   /* QX = số bậc vượt cấp 8 (G.up-4, NPLevel.boost): số lớn hơn, đảo đáp án nhanh hơn, hết giờ sớm hơn (có sàn) */
+let QUP=0,QX=0;   /* Bảng 10 level: level 1-4 = lv 1-4 (up 0), level 5-8 = lv4 + up 1-4, level 9 = up 5, level 10 = up 6 (bất khả: 1.1 giây/câu, đảo đáp án mỗi .14s, số lớn; "thắng" = bé thắng cả 10 câu) */
+const UP_MAX=6,QXOF=u=>u>=6?12:u===5?3:0,SHOF=(u,lv)=>u>=6?140:u===5?380:Math.max(480,SHUF[lv-1]-110*Math.min(4,u)),TOOF=u=>u>=6?1100:u===5?9000:Math.max(8000,TMO-1200*Math.min(4,u));
    /* 0-4 = level 5-8: giữ bảng câu hỏi cấp 4 nhưng số lớn hơn, dãy khó hơn, đảo đáp án nhanh hơn, hết giờ sớm hơn */
 function opts3(ans,min,max,sp){const s=new Set([ans]);let g=0;sp=sp||3;while(s.size<3&&g++<80){const v=ans+rand(1,sp)*(RNG()<.5?-1:1);if(v>=min&&v<=max)s.add(v)}let k=1;while(s.size<3)s.add(ans+k++);return shuffle([...s])}
 const fin=(o,ans,pr,body,say,big)=>({pr,body,o:o.map(String),a:o.indexOf(ans),say:say||pr,big});
@@ -410,10 +411,10 @@ function build(side,q){
 }
 function nextRound(){
   if(!G||G.over)return;if(G.r>=ROUNDS)return finish();
-  const id=G.id;RNG=mulberry32((G.seed^Math.imul(G.r+1,2654435761))>>>0);QUP=Math.min(4,G.up||0);QX=Math.max(0,(G.up||0)-4);G.q={k:Q[G.t](G.lv,"k"),p:Q[G.t](G.lv,"p")};QUP=QX=0;RNG=MR;G.lock={k:false,p:false};G.open=true;
+  const id=G.id;RNG=mulberry32((G.seed^Math.imul(G.r+1,2654435761))>>>0);QUP=Math.min(4,G.up||0);QX=QXOF(G.up||0);G.q={k:Q[G.t](G.lv,"k"),p:Q[G.t](G.lv,"p")};QUP=QX=0;RNG=MR;G.lock={k:false,p:false};G.open=true;
   build("k",G.q.k);build("p",G.q.p);upd();say(G.q.k.say);
-  clearInterval(G.shT);G.shT=setInterval(()=>{if(!G||G.id!==id||!G.open||paused)return;const bs=[...$("ap").children],ord=shuffle(bs.map((_,i)=>i));bs.forEach((b,i)=>b.style.order=ord[i])},Math.max(480-Math.min(14,Math.max(0,(G.up||0)-4))*7,SHUF[G.lv-1]-110*Math.min(4,G.up||0)));
-  clearTimeout(G.toT);G.toT=setTimeout(()=>{if(!G||G.id!==id||!G.open)return;G.open=false;toast("⏱");G.hist.push("-");G.r++;G.nxT=setTimeout(nextRound,800)},Math.max(8000,TMO-1200*Math.min(4,G.up||0)-120*Math.min(25,Math.max(0,(G.up||0)-4))));
+  clearInterval(G.shT);G.shT=setInterval(()=>{if(!G||G.id!==id||!G.open||paused)return;const bs=[...$("ap").children],ord=shuffle(bs.map((_,i)=>i));bs.forEach((b,i)=>b.style.order=ord[i])},SHOF(G.up||0,G.lv));
+  clearTimeout(G.toT);G.toT=setTimeout(()=>{if(!G||G.id!==id||!G.open)return;G.open=false;toast("⏱");G.hist.push("-");G.r++;G.nxT=setTimeout(nextRound,800)},TOOF(G.up||0));
 }
 function tap(side,i){
   if(!G||!G.open||G.lock[side]||paused||G.over)return;
@@ -507,7 +508,7 @@ $("langBtn").onclick=()=>{const mid=G&&!G.over;LANG=LANG==="vi"?"en":"vi";try{lo
 $("homeBtn").onclick=()=>{if(!HELPER)goHome()};
 function again(){if(!G)return;if(G.daily)return startDaily();if(SR&&!SR.done)return begin(G.t,{cont:true});begin(G.t,{newSeries:SER&&!G.ch})}
 $("againBtn").onclick=again;
-window.NPLevel&&NPLevel.attach({levels:8,endless:true,dupe:"#againBtn",cur:()=>G?(G.lv===4?3+(G.up||0):G.lv-1):-1,go:i=>{LVL=Math.min(4,i+1);UP=Math.max(0,i-3);LS.set("bd-lv",LVL);begin(G.t,{newSeries:!!SER})},skip:()=>!!(G&&(G.daily||G.ch||(typeof SR!=="undefined"&&SR&&!SR.done)))});   /* lên level khi kết thúc màn (shared/levelup.js) */
+window.NPLevel&&NPLevel.attach({levels:UP_MAX+4,endless:false,dupe:"#againBtn",won:()=>!G||(G.up||0)<UP_MAX||G.lv<4||G.sc.k>=ROUNDS,cur:()=>G?(G.lv===4?3+(G.up||0):G.lv-1):-1,go:i=>{LVL=Math.min(4,i+1);UP=Math.max(0,i-3);LS.set("bd-lv",LVL);begin(G.t,{newSeries:!!SER})},skip:()=>!!(G&&(G.daily||G.ch||(typeof SR!=="undefined"&&SR&&!SR.done)))});   /* lên level khi kết thúc màn (shared/levelup.js) */
 $("shareBtn").onclick=()=>openGate(()=>{showOv("ovEnd");doShare()},"ovEnd","gt.sh");
 $("ovEnd").addEventListener("pointerdown",e=>{if(HELPER||e.target.closest("button")||performance.now()-endAt<450)return;again()});
 $("homeBtn2").onclick=goHome;

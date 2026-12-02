@@ -212,6 +212,7 @@ button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
     </div>
   </div>
 </div>
+<script src="js/limit.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -283,7 +284,7 @@ function okList(t,flip,ref,v){const n=v.length,o=[];
   else if(t===2){v.forEach((x,i)=>{if((x%2===0)!==flip)o.push([i])})}
   else{for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(flip?Math.abs(v[i]-v[j])===ref:v[i]+v[j]===ref)o.push([i,j])}
   return o}
-const upEff=u=>u<=5?u:5+Math.min(25,u-5)*.1;   /* level >= 9 (up > 5): tăng chậm, trần up 7.5 */
+const upEff=u=>u<=6?u:12;   /* 10 level HỮU HẠN: up 0-5 = level 4-8, up 6 = level 9, up 7 = level 10 BẤT KHẢ (up hiệu dụng 12 + 1,1 giây/câu, xem js/limit.js) */
 function mkSpec(t,lv,seed,r,up){
   up=lv===3?upEff(up|0):0;   /* up 0-5 = level 4-8: giữ luật của cấp 3 nhưng số lớn hơn, nhiều vật hơn (từ up 3), đảo luật nhiều hơn */
   const g=mulberry32((seed^Math.imul(r+1,2654435761))>>>0),R=()=>g(),ri=(a,b)=>a+Math.floor(R()*(b-a+1));
@@ -501,7 +502,7 @@ async function begin(t,o){
   const c=$("cdn");c.hidden=false;for(const n of ["3","2","1"]){if(G.id!==id)return;c.textContent=n;sfx.tick();await sleep(550)}
   if(G.id!==id)return;c.hidden=true;sfx.go();nextRound();
 }
-function clearTimers(){if(G){clearTimeout(G.idleT)}}
+function clearTimers(){if(G){clearTimeout(G.idleT);clearTimeout(G.lmT)}}
 function upd(){if(!G)return;$("hl").textContent=TY_ICON[G.t]+" "+Math.min(G.r+1,ROUNDS)+"/"+ROUNDS;$("hr").textContent="⭐ "+G.sc+(G.combo>1?" 🔥"+G.combo:"")}
 const SIZE=(n)=>n>=6?16:n>=5?19:n===4?21:23;
 function nextRound(){
@@ -525,7 +526,7 @@ function nextRound(){
   if(G.t===3&&!sp.flip)$("rt").innerHTML+="<small>"+T("r3.pick")+"</small>";
     setAni("");upd();$("tod").style.opacity=(G.r/ROUNDS*.9).toFixed(2);
   say(rule+(G.t===0||G.t===3?" "+sp.ref:""));   /* đọc ở MỌI câu (trước chỉ đọc câu đầu và câu đổi luật) */
-  armIdle();
+  armIdle();roundLimit();
 }
 function armIdle(){clearTimeout(G.idleT);const id=G.id,r=G.r;G.idleT=setTimeout(()=>{if(G&&G.id===id&&G.r===r&&!G.over)showHint()},7500*SPD)}
 function showHint(){if(!G||!G.spec)return;const ok=G.spec.ok[0];if(!ok)return;ok.forEach(i=>{const it=G.items[i];if(it&&!it.dead)it.el.classList.add("hint")});$("bn").classList.remove("hint");void $("bn").offsetWidth;$("bn").classList.add("hint")}
@@ -670,7 +671,7 @@ $("langBtn").onclick=()=>{LANG=LANG==="vi"?"en":"vi";try{localStorage.setItem("l
 $("homeBtn").onclick=()=>{if(!HELPER)goHome()};
 function again(){if(!G)return;if(G.daily)return startDaily();LVL=G.lv;begin(G.t)}
 $("againBtn").onclick=again;
-window.NPLevel&&NPLevel.attach({levels:8,endless:true,dupe:"#againBtn",cur:()=>G?(G.lv===3?2+(G.up||0):G.lv-1):-1,go:i=>{LVL=Math.min(3,i+1);UP=Math.max(0,i-2);LS.set("cv-lv",LVL);begin(G.t)},skip:()=>!!(G&&(G.daily||G.ch))});   /* lên level khi kết thúc màn (shared/levelup.js) */
+window.NPLevel&&NPLevel.attach({levels:10,dupe:"#againBtn",cur:()=>G?(G.lv===3?2+(G.up||0):G.lv-1):-1,go:i=>{LVL=Math.min(3,i+1);UP=Math.max(0,i-2);LS.set("cv-lv",LVL);begin(G.t)},won:()=>!!G&&(G.up<7||G.ok===ROUNDS),skip:()=>!!(G&&(G.daily||G.ch))});   /* lên level khi kết thúc màn (shared/levelup.js) */
 $("shareBtn").onclick=()=>openGate(()=>{showOv("ovEnd");doShare()},"ovEnd","gt.sh");
 $("ovEnd").addEventListener("pointerdown",e=>{if(HELPER||e.target.closest("button")||performance.now()-endAt<450)return;again()});
 $("homeBtn2").onclick=goHome;

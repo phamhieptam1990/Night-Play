@@ -266,8 +266,10 @@ POOLS[0].push(VI,...["ĂÂĐÊÔƠƯGQRSKBPM","ĂÂĐÊÔƠƯGQRSK","ĂÂĐÊÔ�
 POOLS[1].push(EN,...["ABDEFGJKMNPQRSWYZ","BGJKMQRSWYZ","BGJQRSKZ","GJQRSKZ"].map(x=>Array.from(x)));
 POOLS[2].push(NU,...["23456789","235689","235689","5689"].map(x=>Array.from(x)));
 POOLS[3].push(SH,["rect","diamond","star","heart","moon","cross","hex"],["diamond","star","heart","moon","cross","hex"],["star","heart","moon","cross","hex"],["moon","cross","hex","star"]);   /* cấp 4-8: gom chữ/hình khó vẽ dần */
-const LV=[{w:.115,need:.62,tol:.07},{w:.092,need:.67,tol:.055},{w:.074,need:.71,tol:.045},{w:.066,need:.74,tol:.04},{w:.06,need:.76,tol:.034},{w:.055,need:.78,tol:.03},{w:.05,need:.8,tol:.027},{w:.046,need:.82,tol:.024}];
-const lvOf=l=>{const b=LV[Math.min(l,8)-1],B=window.NPLevel?NPLevel.boost(l-1):0;return B?{w:b.w*Math.max(.87,1-.006*B),need:Math.min(.86,b.need+.0015*B),tol:b.tol*Math.max(.8,1-.01*B)}:b};   /* level >= 9: nét mảnh hơn, phủ nhiều hơn, dung sai chặt hơn (có trần) */
+const VQ_MAX=10;   /* bảng level HỮU HẠN 10 bậc; level 10 = bất khả (phủ 99,5% bằng nét 1,2% bề rộng, dung sai 0,5%) */
+const LV=[{w:.115,need:.62,tol:.07},{w:.092,need:.67,tol:.055},{w:.074,need:.71,tol:.045},{w:.066,need:.74,tol:.04},{w:.06,need:.76,tol:.034},{w:.055,need:.78,tol:.03},{w:.05,need:.8,tol:.027},{w:.046,need:.82,tol:.024},
+  {w:.036,need:.9,tol:.016},{w:.012,need:.995,tol:.005}];
+const lvOf=l=>LV[Math.min(l,VQ_MAX)-1];
 /* w: bề dày nét bút · need: tô phủ bao nhiêu thì xong · tol: dung sai */
 const RARB=[8,15,24,30],COMBO_ACC=80;
 const labelOf=(t,it)=>t===3?T("sh."+it):it;
@@ -521,7 +523,7 @@ function dailyDone(g){const di=g.daily,st=dailyStore();if(st.last!==di.key){st.s
 const startDaily=()=>{const di=dailyInfo();begin(di.t,{seed:di.seed,daily:di,lv:di.lv})};
 const b64e=o=>btoa(JSON.stringify(o)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 function parseCh(){try{const m=/[#&]ch=([\w-]+)/.exec(location.hash);if(!m)return null;let b=m[1].replace(/-/g,"+").replace(/_/g,"/");b+="===".slice((b.length+3)%4);const o=JSON.parse(atob(b)),I=(v,a,z)=>Number.isInteger(v)&&v>=a&&v<=z;
-  return I(o.t,0,3)&&I(o.lv,1,NLV)&&I(o.s,0,4294967295)&&I(o.sc,0,300)?{t:o.t,lv:o.lv,s:o.s,sc:o.sc}:null}catch(e){return null}}
+  return I(o.t,0,3)&&I(o.lv,1,99)&&I(o.s,0,4294967295)&&I(o.sc,0,300)?{t:o.t,lv:o.lv,s:o.s,sc:o.sc}:null}catch(e){return null}}
 function shareLink(){const l=LANG==="en"?"&l=en":"";if(G.daily)return location.origin+"/api/share/ve-chu-quai-vat?d=1&n="+G.daily.n+"&s="+G.total+l;
   return location.origin+"/api/share/ve-chu-quai-vat?ch="+b64e({t:G.t,lv:G.lv,s:G.seed,sc:G.total})+l}
 function shareText(){const rs=G.res,best=rs.slice().sort((a,b)=>b.M.rar-a.M.rar)[0];
@@ -833,7 +835,7 @@ $("langBtn").onclick=()=>{LANG=LANG==="vi"?"en":"vi";try{localStorage.setItem("l
 $("homeBtn").onclick=()=>{if(!HELPER)goHome()};
 function again(){if(!G)return;if(G.daily)return startDaily();begin(G.t,{lv:G.ch?LVL:G.lv})}
 $("againBtn").onclick=again;
-window.NPLevel&&NPLevel.attach({levels:8,endless:true,dupe:"#againBtn",cur:()=>G?G.lv-1:-1,go:i=>{LVL=Math.min(NLV,i+1);LS.set("qv-lv",LVL);begin(G.t,{lv:i+1})},skip:()=>!!(G&&(G.daily||G.ch))});   /* lên level khi kết thúc màn (shared/levelup.js) */
+window.NPLevel&&NPLevel.attach({levels:VQ_MAX,dupe:"#againBtn",cur:()=>G?G.lv-1:-1,go:i=>{LVL=Math.min(NLV,i+1);LS.set("qv-lv",LVL);begin(G.t,{lv:i+1})},skip:()=>!!(G&&(G.daily||G.ch))});   /* lên level khi kết thúc màn (shared/levelup.js) */
 $("shareBtn").onclick=()=>openGate(()=>{showOv("ovEnd");doShare()},"ovEnd","gt.sh");
 $("albBtn").onclick=()=>openAlbum(G?G.t:0);
 $("ovEnd").addEventListener("pointerdown",e=>{if(HELPER||e.target.closest("button")||e.target.closest("canvas")||performance.now()-endAt<450)return;again()});
@@ -860,7 +862,7 @@ if(passToken()&&!HELPER)PF.loadPro(false).catch(()=>{});
 applyLang();goHome();
 if(!BOOT_H){CH=parseCh();if(CH)openCh();else if(location.hash==="#daily")startDaily()}
 else{const HS=window.NP&&NP.initialState,I=(v,a,z)=>Number.isInteger(v)&&v>=a&&v<=z;
-  if(HS&&I(HS.t,0,3)&&I(HS.lv,1,NLV)&&I(HS.s,0,4294967295)&&I(HS.r,0,2)){const go=()=>begin(HS.t,{seed:HS.s,lv:HS.lv,r0:HS.r}),okT=HS.tk&&/^h\.\d{13}\.[\w-]{43}$/.test(HS.tk);
+  if(HS&&I(HS.t,0,3)&&I(HS.lv,1,99)&&I(HS.s,0,4294967295)&&I(HS.r,0,2)){const go=()=>begin(HS.t,{seed:HS.s,lv:HS.lv,r0:HS.r}),okT=HS.tk&&/^h\.\d{13}\.[\w-]{43}$/.test(HS.tk);
     if(okT)PF.loadPro(false,HS.tk).then(()=>{if(/^[a-z]{3,10}$/.test(HS.sk||"")&&PF.skins[HS.t][HS.sk])PF.skinSel[HS.t]=HS.sk}).catch(()=>{}).finally(go);else go()}}
 window.QV={get G(){return G},get TR(){return TR},get MON(){return MON},get CH(){return CH},PF,ITEMS,POOLS,LV,hash,makePlan,makeMonster,composeMonster,monsterImg,layoutOf,cry,renderOut,drawCard,shareText,shareLink,dailyInfo,parseCh,b64e,startDaily,begin,goHome,albGet,albCount,openAlbum,openHow,
   setLv(n){LVL=n},solve(){TR&&TR.solve()},finishTrace(){TR&&TR.solve()},

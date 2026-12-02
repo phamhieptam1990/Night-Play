@@ -285,7 +285,9 @@ const ALPHA={vi:Array.from("AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY"),en:Array.from
 const WORDS={vi:{A:"🍒",Ă:"🍚",Â:"🫖",B:"🐄",C:"🐟",D:"🍉",Đ:"💡",E:"👶",Ê:"🐸",G:"🐔",H:"🌸",I:"🐖",K:"🍦",L:"🍃",M:"🐱",N:"🏠",O:"🐝",Ô:"🚗",Ơ:"🌶️",P:"🔋",Q:"🍊",R:"🐢",S:"⭐",T:"🍎",U:"🥾",Ư:"🦅",V:"🦆",X:"🚌",Y:"🐦"},
  en:{A:"🍎",B:"⚽",C:"🐱",D:"🐶",E:"🥚",F:"🐟",G:"🐐",H:"🎩",I:"🍦",J:"🧃",K:"🪁",L:"🦁",M:"🌙",N:"🪺",O:"🍊",P:"🐷",Q:"👑",R:"🐰",S:"☀️",T:"🌳",U:"☂️",V:"🚐",W:"🐳",X:"🎹",Y:"🪀",Z:"🦓"}};
 const ANIM=["🐔","🐷","🐄","🐑","🦆","🐰","🐱","🐶","🍎","⭐"];
-const TY_ICON=["🧠","🍎","🧮","➕"],LV_ICON=["🌱","🌿","🌳"],lvIc=l=>LV_ICON[Math.min(l,3)-1]+(l>3?l:""),LV_BASE=[3.5,5.5,7.5],LV_D=[4.25,6.25,8.25],ROUNDS=10,TIME=60000;
+const TY_ICON=["🧠","🍎","🧮","➕"],LV_ICON=["🌱","🌿","🌳"],lvIc=l=>LV_ICON[Math.min(l,3)-1]+(l>3?l:""),LV_BASE=[3.5,5.5,7.5,8,8.6,9.2,9.8,12.5],LV_D=LV_BASE.map(x=>x+.75),ROUNDS=10,LV_MAX=8,
+  TM=[60,60,60,56,50,44,36,11],   /* giây/ván theo level (1..8); level 8 = 11 giây cho 10 câu rất khó, phải đúng cả 10 mới "thắng" → thực tế không ai qua */
+  tmOf=()=>(G?TM[Math.min(G.lv,LV_MAX)-1]:60)*1000;
 function opts3(ans,min,max,sp){const s=new Set([ans]);let g=0;sp=sp||3;while(s.size<3&&g++<80){const v=ans+rand(1,sp)*(RNG()<.5?-1:1);if(v>=min&&v<=max)s.add(v)}let k=1;while(s.size<3)s.add(ans+k++);return shuffle([...s])}
 const mk=(o,ans,pr,body,say,da)=>{o=o.map(String);return{pr,body,o,a:o.indexOf(String(ans)),say:say||pr,da}};
 const qb=(x,c)=>'<span class="qb'+(c?" "+c:"")+'">'+x+"</span>";
@@ -316,7 +318,7 @@ function qMath(da){let a,b,c,tx,ans;
   return mk(opts3(ans,0,260,da<5.4?2:da<7.8?4:7),ans,T("p.math"),qb(tx+" = ?"),opsSay(tx),da)}
 /* sinh câu thứ i của ván: chỉ phụ thuộc (loại, cấp, hạt giống, i) → hai nhà cùng hạt giống ⇒ cùng bộ câu */
 function genQ(t,lvIn,seed,i){
-  const lv=Math.min(lvIn,3),B=window.NPLevel?NPLevel.boost(lvIn-1):0,da=LV_BASE[lv-1]+i/(ROUNDS-1)*1.5+Math.min(2,.07*B);   /* level >= 4: da tăng tối đa +2 → số lớn hơn ở nấc khó nhất */RNG=mulberry32(seed>>>0);const ord=shuffle([1,2,3]);RNG=mulberry32((seed^Math.imul(i+1,2654435761))>>>0);
+  const lv=Math.min(lvIn,LV_MAX),da=LV_BASE[lv-1]+i/(ROUNDS-1)*(lv>=LV_MAX?.5:1.5);   /* bảng hữu hạn 8 level */RNG=mulberry32(seed>>>0);const ord=shuffle([1,2,3]);RNG=mulberry32((seed^Math.imul(i+1,2654435761))>>>0);
   const kind=t===0?ord[i%3]:t;const q=(kind===1?qLetter:kind===2?qNumber:qMath)(da);q.kind=kind;RNG=MR;return q}
 
 /* ===== TUỔI NÃO (chỉ để vui) =====
@@ -474,9 +476,9 @@ async function begin(t,o){
   if(G.id!==id)return;c.hidden=true;sfx.go();G.run=true;G.last=performance.now();G.tmr=setInterval(tick,100);nextQ();
 }
 function clearTimers(){if(G){clearInterval(G.tmr);clearTimeout(G.nxT)}}
-function tick(){if(!G||!G.run)return;const n=performance.now(),d=Math.min(n-G.last,250);G.last=n;if(paused)return;G.el+=d;upd();if(G.el>=TIME)finish()}
-function mmss(ms){return Math.max(0,Math.ceil((TIME-ms)/1000))}
-function upd(){if(!G)return;const left=TIME-G.el,p=clamp(left/TIME*100,0,100);$("tm").style.setProperty("--p",p.toFixed(1));$("tm").classList.toggle("low",left<10000&&G.run);
+function tick(){if(!G||!G.run)return;const n=performance.now(),d=Math.min(n-G.last,250);G.last=n;if(paused)return;G.el+=d;upd();if(G.el>=tmOf())finish()}
+function mmss(ms){return Math.max(0,Math.ceil((tmOf()-ms)/1000))}
+function upd(){if(!G)return;const left=tmOf()-G.el,p=clamp(left/tmOf()*100,0,100);$("tm").style.setProperty("--p",p.toFixed(1));$("tm").classList.toggle("low",left<10000&&G.run);
   const cb=$("cmb"),tt=tierOf(G.combo),ctx="🔥×"+G.combo;if(G.combo>=2){if(cb.textContent!==ctx){cb.textContent=ctx;cb.classList.remove("on");void cb.offsetWidth}cb.className="cmb on t"+tt}else{cb.className="cmb";cb.textContent=""}$("hl").textContent="⏱ "+mmss(G.el);$("hr").textContent="✅ "+G.m+"/"+ROUNDS;
   $("dots").innerHTML=Array.from({length:ROUNDS},(_,k)=>'<u class="'+(G.hist[k]||(k===G.hist.length&&!G.over?"cur":""))+'"></u>').join("")}
 function nextQ(){
@@ -511,7 +513,7 @@ function tap(i){
 }
 function finish(){
   if(!G||G.over)return;G.over=true;G.run=false;G.open=false;clearTimers();const m=G.m,cor=G.cor;
-  const D=m>0?G.dsum/m:LV_D[Math.min(G.lv,3)-1];G.res=calc(AGE,D,cor,m,G.sumT);G.title=titleOf(G.res,AGE,m,cor,G.maxCombo);
+  const D=m>0?G.dsum/m:LV_D[Math.min(G.lv,LV_MAX)-1];G.res=calc(AGE,D,cor,m,G.sumT);G.title=titleOf(G.res,AGE,m,cor,G.maxCombo);
   if(!HELPER){prog.played++;prog.best=Math.max(prog.best,G.res.score);saveProg()}
   if(G.daily&&!HELPER)dailyDone(G);
   endAt=performance.now();sfx.win();renderEnd();emojiBurst(26);window.NP&&NP.result({score:G.res.score,extra:{t:G.t,lv:G.lv,age:G.res.age}});
@@ -594,7 +596,7 @@ $("langBtn").onclick=()=>{const mid=G&&!G.over;LANG=LANG==="vi"?"en":"vi";try{lo
 $("homeBtn").onclick=()=>{if(!HELPER)goHome()};
 function again(){if(!G)return;if(G.daily)return startDaily();begin(G.t,{lv:G.ch?LVL:G.lv})}
 $("againBtn").onclick=again;
-window.NPLevel&&NPLevel.attach({levels:3,endless:true,dupe:"#againBtn",cur:()=>G?G.lv-1:-1,go:i=>{LVL=Math.min(3,i+1);LS.set("dt-lv",LVL);begin(G.t,{lv:i+1})},skip:()=>!!(G&&(G.daily||G.ch))});   /* lên level khi kết thúc màn (shared/levelup.js) */
+window.NPLevel&&NPLevel.attach({levels:LV_MAX,endless:false,dupe:"#againBtn",won:()=>!G||G.lv<LV_MAX||G.cor>=ROUNDS,cur:()=>G?G.lv-1:-1,go:i=>{LVL=Math.min(3,i+1);LS.set("dt-lv",LVL);begin(G.t,{lv:i+1})},skip:()=>!!(G&&(G.daily||G.ch))});   /* lên level khi kết thúc màn (shared/levelup.js) */
 $("shareBtn").onclick=()=>openGate(()=>{showOv("ovEnd");doShare()},"ovEnd","gt.sh");
 $("ovEnd").addEventListener("pointerdown",e=>{if(HELPER||e.target.closest("button")||performance.now()-endAt<450)return;again()});
 $("homeBtn2").onclick=goHome;
@@ -616,7 +618,7 @@ if(HS&&Number.isInteger(HS.t)&&HS.t>=0&&HS.t<4&&Number.isInteger(HS.lv)&&HS.lv>=
 }
 if(!BOOT_H){CH=parseCh();if(CH)openCh();else if(location.hash==="#daily")startDaily()}
 window.DT={drawCard,shareText,shareLink,dailyInfo,parseCh,b64e,startDaily,genQ,calc,ageFromScore,titleOf,cleanName,get CH(){return CH},get G(){return G},begin,goHome,PF,get prog(){return prog},get AGE(){return AGE},setLv(n){LVL=n},setAge(n){AGE=n;LS.set("dt-age",n)},
-  adv(ms){if(G&&G.run){G.el+=ms;upd();if(G.el>=TIME)finish()}},solve(){if(G&&G.open)tap(G.q.a)},wrong(){if(G&&G.open)tap(G.q.o.findIndex((_,i)=>i!==G.q.a&&!$("ans").children[i].disabled))}};
+  adv(ms){if(G&&G.run){G.el+=ms;upd();if(G.el>=tmOf())finish()}},solve(){if(G&&G.open)tap(G.q.a)},wrong(){if(G&&G.open)tap(G.q.o.findIndex((_,i)=>i!==G.q.a&&!$("ans").children[i].disabled))}};
 </script>
 <script src="../../../shared/season.js"></script>
 <script>window.POPHELP={"vi":{"t":"Cách chơi","s":[["⏱","Có 60 giây để làm 10 câu: chữ cái, con số, phép tính."],["👆","Chạm đáp án đúng, càng nhanh càng tốt."],["🧠","Trả lời đúng thì tuổi não của bé tăng lên!"],["💛","Sai thì thử lại. Chỉ để vui, không phải đánh giá trí tuệ."]]},"en":{"t":"How to play","s":[["⏱","You have 60 seconds for 10 questions: letters, numbers, sums."],["👆","Tap the right answer, as fast as you can."],["🧠","Right answers raise baby's brain age!"],["💛","Wrong? Try again. Just for fun, not a real test."]]}}</script><script src="../../../shared/pophelp.js" defer></script><script src="../../../shared/popmenu.js" defer></script><script src="../../../shared/popfit.js" defer></script><script src="../../../shared/icons.js" defer></script><script src="../../../shared/resume.js" defer></script><script src="../../../shared/passwatch.js" defer></script>

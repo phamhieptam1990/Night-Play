@@ -202,7 +202,7 @@ const ID="be-noi-dung-khong";
 /* ===== NGÔN NGỮ ===== */
 const I18N={
 vi:{title:"Bé Nói Đúng Không?",docTitle:"Bé Nói Đúng Không?",sound:"Âm thanh",lang:"Ngôn ngữ",home:"Về màn chọn",
- ty:["Cộng","Trừ","Đếm","Chữ cái"],lv:["Cấp 1","Cấp 2","Cấp 3","Cấp 4","Cấp 5","Cấp 6","Cấp 7","Cấp 8"],"lv.pick":"Chọn cấp độ",
+ ty:["Cộng","Trừ","Đếm","Chữ cái"],lv:["Cấp 1","Cấp 2","Cấp 3","Cấp 4","Cấp 5","Cấp 6","Cấp 7","Cấp 8","Cấp 9","Cấp 10"],"lv.pick":"Chọn cấp độ",
  "how.t0":"Máy hỏi «2 + 3 = ?». Bé nói to «năm»!","how.t1":"Máy hỏi «5 − 2 = ?». Bé nói to «ba»!","how.t2":"Đếm các hình rồi nói to con số!","how.t3":"Nhìn chữ cái rồi nói tên chữ: «mờ», «bờ», «cờ»…",
  "how.2":"Không muốn nói? Chạm 1 trong 3 nút to là được","how.3":"Đúng thì nhân vật nhảy múa. Sai thì thử lại, không bao giờ thua!","how.go":"Bắt đầu!",
  "q.add":"Bằng mấy?","q.sub":"Bằng mấy?","q.cnt":"Có mấy hình?","q.let":"Đây là chữ gì?",
@@ -221,7 +221,7 @@ vi:{title:"Bé Nói Đúng Không?",docTitle:"Bé Nói Đúng Không?",sound:"Â
  "sk.2.basic":"Vườn hoa","sk.2.autumn":"Rừng thu","sk.2.beach":"Bãi biển","sk.2.circus":"Rạp xiếc","sk.2.honey":"Tổ ong",
  "sk.3.basic":"Ao sen","sk.3.rain":"Ngày mưa","sk.3.pool":"Hồ bơi","sk.3.night":"Hồ đêm sao","sk.3.rainbow":"Cầu vồng"},
 en:{title:"Did Baby Say It Right?",docTitle:"Did Baby Say It Right?",sound:"Sound",lang:"Language",home:"Back",
- ty:["Add","Subtract","Count","Letters"],lv:["Level 1","Level 2","Level 3","Level 4","Level 5","Level 6","Level 7","Level 8"],"lv.pick":"Pick a level",
+ ty:["Add","Subtract","Count","Letters"],lv:["Level 1","Level 2","Level 3","Level 4","Level 5","Level 6","Level 7","Level 8","Level 9","Level 10"],"lv.pick":"Pick a level",
  "how.t0":"The game asks “2 + 3 = ?”. Say “five” out loud!","how.t1":"The game asks “5 − 2 = ?”. Say “three” out loud!","how.t2":"Count the pictures, then say the number!","how.t3":"Look at the letter and say its name: “em”, “bee”, “see”…",
  "how.2":"Prefer not to talk? Just tap one of 3 big buttons","how.3":"Right answers make the friend dance. Wrong ones try again, you never lose!","how.go":"Start!",
  "q.add":"How many?","q.sub":"How many?","q.cnt":"How many pictures?","q.let":"Which letter is this?",
@@ -294,22 +294,23 @@ function prettyRaw(raw){let s=wordify(String(raw).trim().replace(/\s+/g," "));co
  return cap(s)+"!"}
 
 /* ===== CÂU HỎI (theo hạt giống) ===== */
-let BO=0;   /* số bậc vượt cấp 8 (NPLevel.boost): số lớn hơn 99 dần, đếm nhiều hơn */
+let BO=0;   /* bậc khó thêm cho cấp 9-10 (bảng BOLV): số lớn hơn, đếm nhiều hơn. Cấp 10 = bất khả: 1.2 giây/câu và phải đúng cả 10 câu ngay lần đầu */
+const BOLV=[3,12],QLIM_LV=10,QLIM_MS=1200;
 const ROUNDS=10,CNT_E=["🍎","🐥","⭐","🎈","🍓","🐟","🚗","🌸"];
 function opts3(ans,min,max,sp){const s=new Set([ans]);let g=0;sp=sp||3;while(s.size<3&&g++<80){const v=ans+rand(1,sp)*(RNG()<.5?-1:1);if(v>=min&&v<=max)s.add(v)}let k=1;while(s.size<3){if(ans+k<=max)s.add(ans+k);else s.add(ans-k);k++}return shuffle([...s])}
 const numQ=(tx,pr,ans,sp,say)=>({pr,body:tx,ans,o:opts3(ans,0,Math.min(99+2*BO,Math.max(40,ans+5)),sp),lab:null,say,qtxt:tx});
-const HI=[[20,30],[30,40],[40,60],[50,80],[60,99]],CONF=["AĂÂ","OÔƠ","UƯ","EÊ","DĐ","CGO","IJL","MNW","PQRB","VUY","FEPT","HKX","SZ"],HARDL={vi:"ĂÂĐÊÔƠƯGQRSK",en:"BDGJKQRSWYZ"};   /* HI[lv-4]=[số hạng lớn nhất, tổng lớn nhất] cho cấp 4-8 */
+const HI=[[20,30],[30,40],[40,60],[50,80],[60,99]],CONF=["AĂÂ","OÔƠ","UƯ","EÊ","DĐ","CGO","IJL","MNW","PQRB","VUY","FEPT","HKX","SZ"],HARDL={vi:"ĂÂĐÊÔƠƯGQRSK",en:"BDGJKQRSWYZ"};   /* HI[Math.min(lv,8)-4]=[số hạng lớn nhất, tổng lớn nhất] cho cấp 4-8 */
 const Q=[
- lv=>{let a,b;if(lv===1){a=rand(1,4);b=rand(1,5-a)}else if(lv===2){a=rand(1,9);b=rand(1,10-a)}else if(lv===3){a=rand(3,15);b=rand(2,20-a)}else{let [m,S]=HI[lv-4];m+=2*BO;S+=2*BO;a=rand(Math.ceil(m/3),m);b=rand(3,Math.max(4,S-a))}
+ lv=>{let a,b;if(lv===1){a=rand(1,4);b=rand(1,5-a)}else if(lv===2){a=rand(1,9);b=rand(1,10-a)}else if(lv===3){a=rand(3,15);b=rand(2,20-a)}else{let [m,S]=HI[Math.min(lv,8)-4];m+=2*BO;S+=2*BO;a=rand(Math.ceil(m/3),m);b=rand(3,Math.max(4,S-a))}
   const tx=a+" + "+b+" = ?";return numQ(tx,T("q.add"),a+b,lv<3?2:lv===3?3:2,a+(LANG==="vi"?" cộng ":" plus ")+b+(LANG==="vi"?" bằng mấy?":" equals?"))},
- lv=>{let a,b;if(lv===1){a=rand(2,5);b=rand(1,a-1)}else if(lv===2){a=rand(4,10);b=rand(1,a-1)}else if(lv===3){a=rand(8,20);b=rand(2,a-1)}else{const S=HI[lv-4][1]+2*BO;a=rand(Math.ceil(S/2),S);b=rand(3,a-1)}
+ lv=>{let a,b;if(lv===1){a=rand(2,5);b=rand(1,a-1)}else if(lv===2){a=rand(4,10);b=rand(1,a-1)}else if(lv===3){a=rand(8,20);b=rand(2,a-1)}else{const S=HI[Math.min(lv,8)-4][1]+2*BO;a=rand(Math.ceil(S/2),S);b=rand(3,a-1)}
   const tx=a+" − "+b+" = ?";return numQ(tx,T("q.sub"),a-b,lv<3?2:lv===3?3:2,a+(LANG==="vi"?" trừ ":" minus ")+b+(LANG==="vi"?" bằng mấy?":" equals?"))},
- lv=>{const e=pick(CNT_E),n=lv===1?rand(1,5):lv===2?rand(2,10):lv===3?rand(6,15):rand(4+2*lv,[0,0,0,0,18,20,22,25,30][lv]+Math.min(BO,4)),fs=n>20?3.8:n>15?5.2:n>10?7.4:n>5?9:11.5;
+ lv=>{const e=pick(CNT_E),n=lv===1?rand(1,5):lv===2?rand(2,10):lv===3?rand(6,15):rand(4+2*Math.min(lv,8),[0,0,0,0,18,20,22,25,30][Math.min(lv,8)]+Math.min(BO,4)),fs=n>20?3.8:n>15?5.2:n>10?7.4:n>5?9:11.5;
   return{pr:T("q.cnt"),body:'<span class="qb cnt" style="font-size:'+fs+'cqw">'+e.repeat(n)+"</span>",ans:n,o:opts3(n,1,Math.max(20,n+4),lv<3?2:lv===3?3:2),lab:null,say:T("q.cnt"),qtxt:e.repeat(Math.min(n,5))+(n>5?"…":"")+" = ?",cnt:true}},
  lv=>{const A=LANG==="vi"?(lv===1?"ABCDE":lv===2?"ABCDEGHIKLMNO":"AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY"):(lv===1?"ABCDE":lv===2?"ABCDEFGHIJKLM":"ABCDEFGHIJKLMNOPQRSTUVWXYZ"),P=Array.from(A),H=Array.from(HARDL[LANG]),t=pick(lv>=6?H:P),sim=lv>=4?P.filter(x=>x!==t&&CONF.some(g=>g.includes(t)&&g.includes(x))):[],o=shuffle([t].concat(shuffle(sim).concat(shuffle(P.filter(x=>x!==t&&!sim.includes(x)))).slice(0,2)));
   return{pr:T("q.let"),body:t,ans:t,o,lab:null,say:T("q.let"),qtxt:t+" = ?",let:true}}
 ];
-const TY_ICON=["➕","➖","🧮","🍎"],TY_CH=["👾","🐱","🐻","🦆"],LV_E=["🌱","🌿","🌳","🌲","🔥","⚡","💎","👑"];
+const TY_ICON=["➕","➖","🧮","🍎"],TY_CH=["👾","🐱","🐻","🦆"],LV_E=["🌱","🌿","🌳","🌲","🔥","⚡","💎","👑","🚀","☠️"];
 
 /* ===== NHÂN VẬT (canvas): robot · mèo · gấu · vịt ===== */
 const ell=(x,cx,cy,rx,ry,f)=>{x.fillStyle=f;x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,7);x.fill()};
@@ -400,7 +401,7 @@ function fillDeco(sk){const d=$("dc");d.innerHTML="";const L=sk.deco||["⭐"];L.
 const BOOT_H=!!(window.NP&&NP.helper),HELPER=BOOT_H&&!(NP.resumeBoot&&NP.resumeBoot()),HS=BOOT_H&&NP.initialState&&typeof NP.initialState==="object"?NP.initialState:null;
 let prog=Object.assign({played:0,best:0},LS.get("bn-prog",{}));
 const saveProg=()=>{if(!HELPER)LS.set("bn-prog",prog)};
-const NLV=8;
+const NLV=10;
 function lvStep(box,ic,key){const u=(window.NPLevel&&NPLevel.unlocked)?NPLevel.unlocked():0,mx=Math.max(3,Math.min(NLV,u+1));if(LVL>mx)LVL=mx;
   ic.slice(0,NLV).forEach((e,i)=>{const b=document.createElement("button"),on=LVL===i+1;b.type="button";b.className="lvb"+(on?" on":"");b.innerHTML=e+(on?" <small>"+(i+1)+"</small>":"");b.setAttribute("aria-label",T("lv")[i]);
     if(i+1>mx){b.disabled=true;b.style.opacity=".35"}else b.onclick=()=>{LVL=i+1;LS.set(key,LVL);renderHome()};if(on)b.style.flex="2";box.appendChild(b)})}   /* mọi level là một chip (độ khó/cc.js đọc .lvs); chưa mở = mờ */
@@ -592,16 +593,17 @@ async function begin(t,o){
   ST.conf=[];ST.tier=0;$("combo").classList.add("off");$("cpop").hidden=true;ST.dance=ST.shake=0;ST.danceUntil=ST.shakeUntil=0;sizeCv();startLoop();paintMic();upd();window.NP&&NP.start();
   const c=$("cdn");c.hidden=false;for(const n of ["3","2","1"]){if(G.id!==id)return;c.textContent=n;sfx.tick();await sleep(500)}
   if(G.id!==id)return;c.hidden=true;sfx.go();nextRound()}
-function clearTimers(){if(G){clearTimeout(G.nxT);clearTimeout(G.stT);clearTimeout(G.hiT)}}
+function clearTimers(){if(G){clearTimeout(G.nxT);clearTimeout(G.stT);clearTimeout(G.hiT);clearTimeout(G.qlT)}}
 function upd(){if(!G)return;$("hl").textContent="⭐ "+G.score;$("hr").textContent=Math.min(G.r+1,ROUNDS)+" / "+ROUNDS}
 function showBub(text,cls){const b=$("bub");b.hidden=!text;b.textContent=text||"";b.className="bub"+(cls?" "+cls:"")}
 function nextRound(){
   if(!G||G.over)return;if(G.r>=ROUNDS)return finish();
-  const id=G.id;RNG=mulberry32((G.seed^Math.imul(G.r+1,2654435761))>>>0);BO=G.bo||0;const q=Q[G.t](G.lv);RNG=MR;G.q=q;G.wrong=0;G.att=[];G.iseq=[];G.open=true;
+  const id=G.id;RNG=mulberry32((G.seed^Math.imul(G.r+1,2654435761))>>>0);BO=G.lv>8?BOLV[Math.min(G.lv,10)-9]:0;const q=Q[G.t](G.lv);RNG=MR;G.q=q;G.wrong=0;G.att=[];G.iseq=[];G.open=true;
   $("qp").textContent=q.pr;$("qb").className="qb"+(q.let?" let":"");$("qb").innerHTML=q.body;showBub("");
   const a=$("ans");a.innerHTML="";q.o.forEach((v,i)=>{const b=document.createElement("button");b.type="button";b.className="ab";b.textContent=String(v);b.setAttribute("aria-label",String(v));b.onpointerdown=e=>{e.preventDefault();tapOpt(i)};a.appendChild(b)});
   upd();paintMic();say(q.say,()=>{if(G&&G.id===id)micStart()},id);
-  clearTimeout(G.hiT);G.hiT=setTimeout(()=>{if(G&&G.id===id&&G.open&&!G.att.length&&!paused)toast(T("mic.hint"),1500)},14000)}
+  clearTimeout(G.hiT);G.hiT=setTimeout(()=>{if(G&&G.id===id&&G.open&&!G.att.length&&!paused)toast(T("mic.hint"),1500)},14000);
+  clearTimeout(G.qlT);if(G.lv>=QLIM_LV){const r0=G.r;G.qlT=setTimeout(()=>{if(G&&G.id===id&&G.r===r0&&G.open&&!G.over)reveal()},QLIM_MS)}}
 const ansEq=(a,b)=>String(a)===String(b);
 function tapOpt(i){if(!G||!G.open||paused||G.over)return;const v=G.q.o[i];attempt(v,{via:"tap",btn:i})}
 /* nhận kết quả nghe được từ trình nhận diện (hoặc BN.fakeHear khi test): alts = các cách nghe được, final = đã chốt chưa */
@@ -723,7 +725,7 @@ $("langBtn").onclick=()=>{const mid=G&&!G.over;LANG=LANG==="vi"?"en":"vi";try{lo
 $("homeBtn").onclick=()=>{if(!HELPER)goHome()};
 function again(){if(!G)return;if(G.daily)return startDaily();begin(G.t,{lv:G.lv,bo:G.bo})}
 $("againBtn").onclick=again;
-window.NPLevel&&NPLevel.attach({levels:8,endless:true,dupe:"#againBtn",cur:()=>G?G.lv-1+(G.bo||0):-1,go:i=>{LVL=Math.min(NLV,i+1);LS.set("bn-lv",LVL);begin(G.t,{lv:LVL,bo:NPLevel.boost(i)})},skip:()=>!!(G&&(G.daily||G.ch))});   /* lên level khi kết thúc màn (shared/levelup.js) */
+window.NPLevel&&NPLevel.attach({levels:NLV,endless:false,dupe:"#againBtn",won:()=>!G||G.lv<NLV||G.firsts>=ROUNDS,cur:()=>G?G.lv-1:-1,go:i=>{LVL=Math.min(NLV,i+1);LS.set("bn-lv",LVL);begin(G.t,{lv:LVL})},skip:()=>!!(G&&(G.daily||G.ch))});   /* lên level khi kết thúc màn (shared/levelup.js) */
 $("shareBtn").onclick=()=>openGate(()=>{showOv("ovEnd");doShare()},"ovEnd","gt.sh");
 $("ovEnd").addEventListener("pointerdown",e=>{if(HELPER||e.target.closest("button")||performance.now()-endAt<450)return;again()});
 $("homeBtn2").onclick=goHome;

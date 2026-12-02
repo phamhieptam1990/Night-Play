@@ -197,7 +197,7 @@ const passToken=()=>{try{const p=JSON.parse(localStorage.getItem("pass"));return
 const I18N={
 vi:{title:"Nhảy Theo Số",docTitle:"Nhảy Theo Số",sound:"Âm thanh",lang:"Ngôn ngữ",home:"Về màn chọn",
  ty:["Nhảy","Vỗ tay","Dậm chân","Vẫy tay"],ask:["Nhảy mấy lần nào?","Vỗ tay mấy lần nào?","Dậm chân mấy lần nào?","Vẫy tay mấy lần nào?"],cardv:["nhảy","vỗ tay","dậm chân","vẫy tay"],
- lv:["Cấp 1","Cấp 2","Cấp 3","Cấp 4","Cấp 5","Cấp 6","Cấp 7","Cấp 8"],"lv.pick":"Chọn cấp độ",plus:"cộng",minus:"trừ",
+ lv:["Cấp 1","Cấp 2","Cấp 3","Cấp 4","Cấp 5","Cấp 6","Cấp 7","Cấp 8","Cấp 9","Cấp 10"],"lv.pick":"Chọn cấp độ",plus:"cộng",minus:"trừ",
  "how.a":["Xem phép tính, rồi nhảy đúng bấy nhiêu lần","Xem phép tính, rồi vỗ tay đúng bấy nhiêu lần","Xem phép tính, rồi dậm chân đúng bấy nhiêu lần","Xem phép tính, rồi vẫy tay đúng bấy nhiêu lần"],
  "how.b":["Camera thấy bé nhảy lên rồi xuống là đếm 1 lần","Camera thấy hai tay khép lại là đếm 1 lần","Camera thấy chân dậm xuống là đếm 1 lần","Camera thấy tay vẫy qua rồi vẫy lại là đếm 1 lần"],
  "how.c":"Không có camera? Bấm nút to mỗi lần bé làm nhé","how.go":"Bắt đầu!",
@@ -217,7 +217,7 @@ vi:{title:"Nhảy Theo Số",docTitle:"Nhảy Theo Số",sound:"Âm thanh",lang:
  "sk.3.basic":"Bãi biển","sk.3.sky":"Cầu vồng","sk.3.garden":"Vườn hoa","sk.3.castle":"Lâu đài","sk.3.aurora":"Cực quang"},
 en:{title:"Dance by Numbers",docTitle:"Dance by Numbers",sound:"Sound",lang:"Language",home:"Back",
  ty:["Jump","Clap","Stomp","Wave"],ask:["How many jumps?","How many claps?","How many stomps?","How many waves?"],cardv:["jumped","clapped","stomped","waved"],
- lv:["Level 1","Level 2","Level 3","Level 4","Level 5","Level 6","Level 7","Level 8"],"lv.pick":"Pick a level",plus:"plus",minus:"minus",
+ lv:["Level 1","Level 2","Level 3","Level 4","Level 5","Level 6","Level 7","Level 8","Level 9","Level 10"],"lv.pick":"Pick a level",plus:"plus",minus:"minus",
  "how.a":["Read the sum, then jump that many times","Read the sum, then clap that many times","Read the sum, then stomp that many times","Read the sum, then wave that many times"],
  "how.b":["The camera sees you go up and down: that is 1 count","The camera sees your hands close: that is 1 count","The camera sees your foot stomp down: that is 1 count","The camera sees your hand wave across and back: 1 count"],
  "how.c":"No camera? Tap the big button each time you do it","how.go":"Start!",
@@ -237,16 +237,16 @@ en:{title:"Dance by Numbers",docTitle:"Dance by Numbers",sound:"Sound",lang:"Lan
  "sk.3.basic":"Beach","sk.3.sky":"Rainbow sky","sk.3.garden":"Flower garden","sk.3.castle":"Castle","sk.3.aurora":"Aurora"}
 };
 const T=(k,v)=>{let s=(I18N[LANG][k]!=null?I18N[LANG][k]:I18N.vi[k]!=null?I18N.vi[k]:k);if(typeof s!=="string")return s;if(v)for(const x in v)s=s.split("{"+x+"}").join(v[x]);return s};
-const TY_ICON=["🦘","👏","🦶","👋"],LV_ICON=["🌱","🌿","🌳","🌲","🔥","⚡","💎","👑"],ROUNDS=10,lvIc=l=>LV_ICON[Math.min(l,8)-1]+(l>8?l:"");
+const TY_ICON=["🦘","👏","🦶","👋"],LV_ICON=["🌱","🌿","🌳","🌲","🔥","⚡","💎","👑","🚀","☠️"],ROUNDS=10,QLIM_MS=4500,lvIc=l=>LV_ICON[Math.min(l,10)-1];
 
 /* ===== PHÉP TÍNH (sinh theo hạt giống: cùng hạt giống ⇒ cùng 10 phép tính) ===== */
 const PICS=["🍎","🍓","⭐","🐥","🍪","🎈","🐟","🌸"];
 function genQ(lvIn){
-  const lv=Math.min(lvIn,8),B=window.NPLevel?NPLevel.boost(lvIn-1):0,pic=pick(PICS);   /* level >= 9: luật cấp 8, đáp số lớn dần (tối đa +6) */let a,b,op="+";
+  const lv=Math.min(lvIn,10),pic=pick(PICS);   /* bảng 10 level; level 10 = bất khả (đáp số 30-45 nhịp, 4.5 giây/câu, phải đúng cả 10 câu ngay lần đầu) */let a,b,op="+";
   if(lv===1){a=rand(1,4);b=rand(1,5-a)}
   else if(lv===2){if(RNG()<.2){op="−";a=rand(3,10);b=rand(1,a-1)}else{a=rand(1,8);b=rand(1,10-a)}}
   else if(lv===3){if(RNG()<.4){op="−";a=rand(5,15);b=rand(1,a-1)}else{a=rand(1,12);b=rand(1,15-a)}}
-  else{const [mx,pm,mn]=[[20,.45,3],[20,.5,8],[22,.5,10],[25,.5,12],[30,.5,15]][lv-4],mx2=mx+Math.min(6,B),mn2=mn+Math.min(4,B>>1);   /* đáp số (số lần nhảy) ngày càng lớn: mn..mx */
+  else{const [mx,pm,mn]=[[20,.45,3],[20,.5,8],[22,.5,10],[25,.5,12],[30,.5,15],[36,.5,19],[45,.5,30]][lv-4],mx2=mx,mn2=mn;   /* đáp số (số lần nhảy) ngày càng lớn: mn..mx */
     if(RNG()<pm){op="−";a=rand(mn2+1,mx2);b=a-rand(mn2,a-1)}else{const s=rand(mn2,mx2);a=rand(1,s-1);b=s-a}}
   return{a,b,op,ans:op==="+"?a+b:a-b,pic};
 }
@@ -428,7 +428,7 @@ function fillDeco(sk){document.querySelectorAll(".dc").forEach(d=>{d.innerHTML="
 const BOOT_H=!!(window.NP&&NP.helper),HELPER=BOOT_H&&!(NP.resumeBoot&&NP.resumeBoot());
 let prog=Object.assign({best:0,played:0},LS.get("nt-prog",{}));
 const saveProg=()=>{if(!HELPER)LS.set("nt-prog",prog)};
-const NLV=8;
+const NLV=10;
 function lvStep(box,ic,key){const u=(window.NPLevel&&NPLevel.unlocked)?NPLevel.unlocked():0,mx=Math.max(3,Math.min(NLV,u+1));if(LVL>mx)LVL=mx;
   ic.slice(0,NLV).forEach((e,i)=>{const b=document.createElement("button"),on=LVL===i+1;b.type="button";b.className="lvb"+(on?" on":"");b.innerHTML=e+(on?" <small>"+(i+1)+"</small>":"");b.setAttribute("aria-label",T("lv")[i]);
     if(i+1>mx){b.disabled=true;b.style.opacity=".35"}else b.onclick=()=>{LVL=i+1;LS.set(key,LVL);renderHome()};if(on)b.style.flex="2";box.appendChild(b)})}   /* mọi level là một chip (độ khó/cc.js đọc .lvs); chưa mở = mờ */
@@ -655,13 +655,14 @@ async function begin(t,o){
 }
 function freezeTimers(){if(G){clearTimeout(G.stT);clearTimeout(G.rsT);clearInterval(G.daT);if(SC)SC.cheer=false}}
 function thawTimers(){if(G&&!G.over&&G.q&&G.open&&G.cnt===G.q.ans){const id=G.id;G.stT=setTimeout(()=>{if(G&&G.id===id)settle()},900)}else if(G&&!G.over&&G.q&&!G.open&&G.cnt!==G.q.ans){G.rsT=setTimeout(resetCnt,500)}}
-function clearTimers(){if(G){clearTimeout(G.nxT);clearTimeout(G.stT);clearTimeout(G.rsT);clearInterval(G.daT)}}
-const bpmOf=(lvIn,r)=>{const lv=Math.min(lvIn,8),B=window.NPLevel?NPLevel.boost(lvIn-1):0,x=Math.min(12,B);return Math.min([150,150,150,155,160,165,168,172][lv-1]+x,[80,92,104,112,120,126,132,138][lv-1]+r*[3,4,5,5,5,5,5,6][lv-1]+x)};
+function clearTimers(){if(G){clearTimeout(G.qlT);clearTimeout(G.nxT);clearTimeout(G.stT);clearTimeout(G.rsT);clearInterval(G.daT)}}
+const bpmOf=(lvIn,r)=>{const lv=Math.min(lvIn,10);return Math.min([150,150,150,155,160,165,168,172,176,184][lv-1],[80,92,104,112,120,126,132,138,144,150][lv-1]+r*[3,4,5,5,5,5,5,6,6,7][lv-1])};
 function startQ(){
   if(!G||G.over)return;if(paused){clearTimeout(G.nxT);G.nxT=setTimeout(startQ,300);return}if(G.r>=ROUNDS)return finish();
   const q=G.q=G.qs[G.r],now=performance.now(),ms=60000/bpmOf(G.lv,G.r);
   audioKill("fx");audioKill("bup");G.cnt=0;G.tries=0;G.att=[];G.open=true;G.grid={t0:now+500,ms};musStart(G.grid.t0,ms);if(cam.ctr)cam.ctr.reset();
   renderQ();upd();say(sayExpr(q)+". "+T("ask")[G.t]);
+  clearTimeout(G.qlT);if(G.lv>=NLV){const id=G.id,r0=G.r;G.qlT=setTimeout(()=>{if(G&&G.id===id&&G.r===r0&&!G.over)timeUp()},QLIM_MS)}
 }
 function renderQ(){
   if(!G||!G.q)return;const q=G.q;$("qp").textContent=T("ask")[G.t];const x=$("qx");x.className="qx l"+Math.min(G.lv,8);x.innerHTML=exprHtml(q,G.lv);renderPips();
@@ -683,6 +684,9 @@ function beat(src){
   else if(G.cnt===G.q.ans){const id=G.id;G.stT=setTimeout(()=>{if(G&&G.id===id)settle()},1150)}
   return true;
 }
+function timeUp(){   /* cấp cuối: hết giờ câu này → tính như không đạt lần đầu, sang câu sau */
+  if(paused){const id=G.id,r0=G.r;G.qlT=setTimeout(()=>{if(G&&G.id===id&&G.r===r0&&!G.over)timeUp()},500);return}
+  G.open=false;clearTimeout(G.stT);clearTimeout(G.rsT);G.combo=0;SC.combo=0;G.hist.push("2");G.log.push({a:G.q.a,b:G.q.b,op:G.q.op,ans:G.q.ans,tries:G.tries+2,cb:0});sfx.no();toast(T("again.few"),1200);G.r++;upd();const id=G.id;G.nxT=setTimeout(()=>{if(G&&G.id===id)startQ()},1500)}
 function resetCnt(){if(!G||G.over)return;if(G.combo>0){G.combo=0;SC.combo=0}G.cnt=0;G.tries++;G.att=[];G.open=true;renderPips()}
 function settle(){
   if(!G||!G.open||G.cnt!==G.q.ans||paused)return;G.open=false;clearTimeout(G.stT);
@@ -780,7 +784,7 @@ $("langBtn").onclick=()=>{LANG=LANG==="vi"?"en":"vi";try{localStorage.setItem("l
 $("homeBtn").onclick=()=>{if(!HELPER)goHome()};
 function again(){if(!G)return;if(G.daily)return startDaily();begin(G.t,{lv:G.lv})}
 $("againBtn").onclick=again;
-window.NPLevel&&NPLevel.attach({levels:8,endless:true,dupe:"#againBtn",cur:()=>G?G.lv-1:-1,go:i=>{LVL=Math.min(NLV,i+1);LS.set("nt-lv",LVL);begin(G.t,{lv:i+1})},skip:()=>!!(G&&(G.daily||G.ch))});   /* lên level khi kết thúc màn (shared/levelup.js) */
+window.NPLevel&&NPLevel.attach({levels:NLV,endless:false,dupe:"#againBtn",won:()=>!G||G.lv<NLV||G.first>=ROUNDS,cur:()=>G?G.lv-1:-1,go:i=>{LVL=Math.min(NLV,i+1);LS.set("nt-lv",LVL);begin(G.t,{lv:i+1})},skip:()=>!!(G&&(G.daily||G.ch))});   /* lên level khi kết thúc màn (shared/levelup.js) */
 $("shareBtn").onclick=()=>openGate(()=>{showOv("ovEnd");doShare()},"ovEnd","gt.sh");
 $("clipBtn").onclick=()=>openGate(()=>openClip(),"ovEnd","gt.sh");
 $("ovEnd").addEventListener("pointerdown",e=>{if(HELPER||e.target.closest("button")||performance.now()-endAt<450)return;again()});
