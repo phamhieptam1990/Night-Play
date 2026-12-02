@@ -16,6 +16,7 @@ const MODS = {   // require LITERAL (bundler không gộp được require độ
   "hoi-xoay-dap-xoay": () => require("./pro/hoi-xoay-dap-xoay"),
   "chua-hoc-ba": () => require("./pro/chua-hoc-ba"),
   "noi-doi": () => require("./pro/noi-doi"),
+  "chia-ruong": () => require("./pro/chia-ruong"),
   "truot-so-nam-cham": () => require("./pro/truot-so-nam-cham"),
   "san-chu-an": () => require("./pro/san-chu-an"),
   "sudoku-chu-so": () => require("./pro/sudoku-chu-so"),

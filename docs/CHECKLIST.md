@@ -71,3 +71,12 @@ Quy tắc: học xong 1 bài (l>0) hoặc qua kiểm tra (b>=3) của chủ đ�
 - [x] Biểu tượng quả riêng cho 8 loài cây ăn trái mới trong thẻ trồng (produce_<id>.svg, gen-grade-items-art.js)
 - [ ] Chưa: linh vật nói chuyện riêng cho 8 loài cây ăn trái mới (cây trồng cũ có)
 - [x] Vật nuôi đi dạo NÉ NHAU (giữ khoảng cách với vị trí/điểm đến của bạn khác) và NÉ nhà, kho, ao, chuồng, ô đất, cây (kiểm cả quãng đường): thử 928 bước, 0 vi phạm; 33/40 bạn có chỗ đi (7 bạn đứng chật hoặc sát vật cản nên đứng yên)
+
+## Game Cozy mới: Chia Ruộng (kiểu "Precision": chia mảnh ruộng thành các vùng đúng số ô)
+
+- [x] Spec `scripts/cozygame/specs/chia-ruong.js` + mã client `parts/chia-ruong/{board,fixed,logic,render}.js`; kéo ngón tay vẽ vùng (rẽ nhánh được), chạm vùng để xoá
+- [x] 14 level (xen đề sinh ngẫu nhiên với đề mẫu cố định: lâu đài theo ảnh mẫu, nhà, cây thông, thuyền, trái tim, tên lửa) + level tự nâng; khay hình cố định + trộn nhiều cỡ vùng trong một đề (từ level Thường)
+- [x] Night Pass (`server/pro/chia-ruong.js`): 3 loại (Đua giờ, Ít nước, Xoay bàn) + 3 giao diện (Ruộng Bậc Thang, Thuỷ Mặc, Đồng Đom Đóm); linh vật Bò Sữa Chia Ruộng
+- [x] Đăng ký: cozyplay/index.html, leaderboard, server/app.js + events.js, shared (multi-games, music, social, portalui, rails, widebg), sw.js, check.js, check-difficulty.js
+- [x] Kiểm tự động: giải 14 level × 4 loại đều thắng; 6 đề mẫu × 60 hạt giống đều chia được; check.js (CHECK_ONLY), check-mascot, check-art đạt
+- [ ] Chụp ảnh màn ngang 844×390 / 1200×640 và qua trang cổng (check-portal báo "tên game sát khung" cả ở Nối Đôi cũ → lỗi có sẵn của bài đo)
