@@ -43,9 +43,12 @@ Claude (vai chuyên gia giáo dục) là người duyệt nội dung; không ch�
 - [x] Duyệt độc lập (Claude) toàn bộ nội dung mới của B2: nhật ký ở docs/duyet-bai-hoc/DUYET-*.md
 
 ## Còn lại sau đợt B2–B4 (2026-12-02)
-- [ ] Mic thật trên iPhone cho màn nói; dựng lại PDF pháp lý (scripts/build-legal-pdf.js) + ngày hiệu lực vì privacy.html đã đổi (hỏi chủ site trước khi đổi pháp lý)
-- [ ] Gợi ý "tuần này nên ôn" chưa gắn từng chủ đề (vd Hình học nhận gợi ý phép tính)
-- [ ] Câu ôn chưa gắn chế độ truyện; bài xếp lớp bỏ câu cần nghe
-- [ ] Đọc hiểu đoạn dài: nới giới hạn đề 160 ký tự trong bộ kiểm/engine
-- [ ] Bài Lớp 1 mới: 5 chủ đề chưa có kỹ năng kiểm tra riêng; ô/ê/ơ/đ dùng tạm chưa dạy riêng
-- [ ] Commit + bump sw.js + deploy (chưa làm)
+- [?] Mic thật trên iPhone cho màn nói (cần thiết bị)
+- [?] Nghe thử giọng đọc: "ấ"/"ớ", ê ô ơ ư, "am an on ơn", tên âm mờ/nờ/tờ/lờ (cần tai người)
+- [x] PDF pháp lý dựng lại + ngày hiệu lực 02/12/2026
+- [x] Gợi ý tuần gắn từng chủ đề (77/77)
+- [x] Câu ôn trong truyện; xếp lớp có câu nghe
+- [x] Đoạn đọc hiểu dài (passage, 11 bộ, 44 câu)
+- [x] Lớp 1: 5 kỹ năng vi1_* + bài VI-G1-00e (m n t l)
+- [x] Commit 19510b20 + sw v800 + push main (Cloudflare tự deploy)
+- [ ] Nút 🔊 đè sát trái dòng câu hỏi ở lớp 2 (bố cục cũ); truyện riêng cho 00e và 01b–f; lỗi dòng dài có sẵn ở check-story
