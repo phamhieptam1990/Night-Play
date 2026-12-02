@@ -22,12 +22,15 @@ const GAMES = {
   "noi-doi": { g: "ND", pre: "ND.playTo(G,5);" },
   "chia-ruong": { g: "CR", pre: "CR.playTo(G,2);" },
   "bi-me-cung": { g: "BM", pre: "BM.playTo(G,2);" },
+  "bi-phu-het-me-cung": { g: "BP", pre: "BP.playTo(G,2);" },
   "cham-nguoc": { g: "CG", pre: "CG.playTo(G,6);" },
   "giu-cham": { g: "GK", pre: "GK.playTo(G,60);" },
+  "cat-doi-lien-hoan": { g: "CD", pre: "CD.playTo(G,3);" },
   "tha-bong": { g: "TX", pre: "TX.playTo(G,2);" },
   "thoi-bong": { g: "BB", pre: "BB.playTo(G,2);" },
   "xep-chong": { g: "XT", pre: "XT.playTo(G,3);" },
   "bi-duong-hep": { g: "BH", pre: "BH.playTo(G,2);" },
+  "sep-di-ngang": { g: "SN", pre: "SN.playTo(G,2);" },
   "sudoku-chu-so": { g: "SD", pre: "SD.playTo(G,6);" },
   "san-chu-an": { g: "WS", pre: "WS.playTo(G,2);" },
   "truot-so-nam-cham": { g: "TS", pre: "if(!G)document.getElementById('szGo').click();TS.playTo(G,8);" }
@@ -55,7 +58,7 @@ if (ONLY_LEARN) process.exit(runLearn() ? 0 : 1);
     const G = GAMES[id], errs = [];
     console.log("== " + id);
     const mk = async (w, h, q, th) => { const pg = await br.newPage(); await pg.setViewport({ width: w, height: h }); pg.on("pageerror", e => errs.push(e.message));
-      await pg.evaluateOnNewDocument(th => { localStorage.setItem("np-sound", "0"); for (const k of ["bg", "vn", "cb", "mt", "nn", "og", "ss", "sv", "xc", "gt", "td", "ts", "sc", "sd", "tx", "xt"]) localStorage.setItem(k + "-tut", "1"); localStorage.setItem("theme", th || "dark"); window.__m = []; addEventListener("message", e => { if (e.data && e.data.np) window.__m.push(e.data); }); }, th);
+      await pg.evaluateOnNewDocument(th => { localStorage.setItem("np-sound", "0"); for (const k of ["bg", "vn", "cb", "mt", "nn", "og", "ss", "sv", "xc", "gt", "td", "ts", "sc", "sd", "tx", "xt", "sn"]) localStorage.setItem(k + "-tut", "1"); localStorage.setItem("theme", th || "dark"); window.__m = []; addEventListener("message", e => { if (e.data && e.data.np) window.__m.push(e.data); }); }, th);
       await pg.goto(B + id + "/index.html?lang=vi" + (q || "")); await new Promise(r => setTimeout(r, 700)); return pg; };
     /* 2. free: không lỗi, thông báo theo giao diện, vừa màn, hạt giống */
     let pg = await mk(360, 640, "", "dark");

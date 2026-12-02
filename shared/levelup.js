@@ -12,7 +12,7 @@
   "use strict";
   var NP = window.NP; if (!NP || !NP.gid || window.NPLevel) return;
   var base = ((document.currentScript && document.currentScript.src) || "").replace(/levelup\.js(\?.*)?$/, "");
-  if (base) { var lk = document.createElement("link"); lk.rel = "stylesheet"; lk.href = base + "levelup.css"; (document.head || document.documentElement).appendChild(lk); }
+  if (base) { var lk = document.createElement("link"); lk.rel = "stylesheet"; lk.href = base + "levelup.css"; (document.head || document.documentElement).appendChild(lk); var lm = document.createElement("link"); lm.rel = "stylesheet"; lm.href = base + "levelmap.css"; (document.head || document.documentElement).appendChild(lm); }
   var EXTRA = 30, KEY = "np-level:" + NP.gid, HOSTS = ["ovEnd", "end", "res", "result", "ovSum"];
   var q = new URLSearchParams(location.search), cfg = null, panel = null, poll = 0, dupe = null, host = null, picker = null;
   var off = q.get("helper") === "1" || q.get("multi") === "1" || /^#ch=/.test(location.hash);
@@ -48,26 +48,58 @@
   }
 
 
-  /* Popup "Chọn level": mọi level 1..trần; đã mở = chơi được (sao tốt nhất / dấu tick), chưa mở = khoá; level hiện tại viền cam. Mở được bất cứ lúc nào từ màn kết thúc. */
+  /* BẢN ĐỒ level: đường ngoằn ngoèo, level 1 ở dưới cùng đi lên; nút tròn có số + sao/tick/khoá; đoạn đường đã đi tô cam. Cuộn dọc trong khung. */
+  /* CẢNH bản đồ: cây, núi, mây, hoa, sao rải hai bên đường (phía xa đường, không đè nút); tất cả là SVG nhỏ, không bấm được */
+  var DEC = [
+    '<svg viewBox="0 0 40 48"><rect x="17" y="30" width="6" height="16" rx="2" fill="#8d5a2b"/><circle cx="20" cy="20" r="15" fill="#2fb36b"/><circle cx="13" cy="26" r="9" fill="#3fcf80"/><circle cx="28" cy="25" r="9" fill="#27a05f"/></svg>',
+    '<svg viewBox="0 0 64 36"><ellipse cx="32" cy="24" rx="28" ry="10" fill="#fff" opacity=".85"/><circle cx="22" cy="18" r="11" fill="#fff" opacity=".9"/><circle cx="38" cy="14" r="13" fill="#fff" opacity=".9"/></svg>',
+    '<svg viewBox="0 0 60 44"><path d="M2 42 L22 8 L36 30 L44 18 L58 42Z" fill="#6f7bb8"/><path d="M22 8 L29 20 L22 17 L15 21Z" fill="#fff" opacity=".9"/></svg>',
+    '<svg viewBox="0 0 32 40"><rect x="15" y="16" width="3" height="22" fill="#2fb36b"/><circle cx="16" cy="11" r="4" fill="#ffd24a"/><circle cx="9" cy="10" r="5" fill="#ff7aa8"/><circle cx="23" cy="10" r="5" fill="#ff7aa8"/><circle cx="16" cy="4" r="5" fill="#ff7aa8"/><circle cx="16" cy="16" r="5" fill="#ff7aa8"/></svg>',
+    '<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 9.2l7.1-.6z" fill="#ffe27a"/></svg>'
+  ], DSZ = [46, 70, 66, 34, 22];
+  function scene(box, N, H, xs, ys) {
+    var g = el("div", "nplm-scene"); g.setAttribute("aria-hidden", "true");
+    for (var k = 0; k < N; k++) for (var j = 0; j < 2; j++) {
+      var t = (k * 3 + j * 2 + (j ? 1 : 0)) % 5, side = (xs[k] < 50) === (j === 0), x = side ? 78 + ((k * 7 + j * 5) % 14) : 8 + ((k * 5 + j * 3) % 14), y = ys[k] + (j ? -GAPY * 0.5 : 0) + ((k * 13) % 20) - 10;
+      var d = el("i", "nplm-d"); d.innerHTML = DEC[t]; d.style.cssText = "left:" + x + "%;top:" + y + "px;width:" + DSZ[t] + "px;opacity:" + (t === 1 ? ".75" : "1"); g.appendChild(d);
+    }
+    box.appendChild(g);
+  }
+  var NS = 52, GAPY = 84, PADY = 44;
+  function mapEl(N, cur, d, V) {
+    var H = PADY * 2 + (N - 1) * GAPY, xs = [], ys = [], k;
+    for (k = 0; k < N; k++) { xs.push(50 + 27 * Math.sin(k * 1.15 + 0.3)); ys.push(H - PADY - k * GAPY); }
+    function path(to) { var t = "M" + xs[0] + " " + ys[0]; for (var i = 1; i <= to; i++) { var m = (ys[i - 1] + ys[i]) / 2; t += " C" + xs[i - 1] + " " + m + " " + xs[i] + " " + m + " " + xs[i] + " " + ys[i]; } return t; }
+    var gr = el("div", "nplp-map"), box = el("div", "nplm-in"); box.style.height = H + "px";
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("viewBox", "0 0 100 " + H); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("class", "nplm-svg"); svg.setAttribute("aria-hidden", "true");
+    var p1 = document.createElementNS(svg.namespaceURI, "path"); p1.setAttribute("d", path(N - 1)); p1.setAttribute("class", "nplm-road"); svg.appendChild(p1);
+    if (d.u > 0) { var p2 = document.createElementNS(svg.namespaceURI, "path"); p2.setAttribute("d", path(Math.min(d.u, N - 1))); p2.setAttribute("class", "nplm-done"); svg.appendChild(p2); }
+    box.appendChild(svg); scene(box, N, H, xs, ys);
+    for (k = 0; k < N; k++) (function (k) {
+      var open = k <= d.u, st = Math.max(0, Math.min(3, +d.s[k] || 0)), c = el("button", "nplm-n" + (open ? "" : " lock") + (k === cur ? " now" : "") + (k === d.u ? " top" : ""));
+      c.type = "button"; c.disabled = !open; c.style.left = xs[k] + "%"; c.style.top = ys[k] + "px"; c.style.setProperty("--i", k % 6);
+      c.setAttribute("aria-label", "Level " + (k + 1) + (open ? "" : (V ? " (khoá)" : " (locked)")));
+      var sub = "";
+      if (!open) sub = ICON.lock; else if (st) { for (var j = 0; j < st; j++) sub += ICON.star.replace("<svg", '<svg class="nplp-st"'); } else if (k < d.u) sub = ICON.check;
+      c.innerHTML = "<b>" + (k + 1) + '</b><i class="nplp-s">' + sub + "</i>";
+      if (open) c.onclick = function () { closePick(); go(k); };
+      box.appendChild(c);
+    })(k);
+    /* linh vật của game đứng cạnh level đang chơi / level cao nhất đã mở (NPArt.mount dựng đúng linh vật + skin của game) */
+    var at = k = Math.max(0, Math.min(N - 1, cur >= 0 && cur <= d.u ? cur : d.u)), mh = el("div", "nplm-mas"); mh.style.left = "calc(" + xs[at] + "% " + (xs[at] < 50 ? "+" : "-") + " 74px)"; mh.style.top = ys[at] + "px"; mh.style.setProperty("--f", xs[at] < 50 ? 1 : -1);
+    box.appendChild(mh); try { if (window.NPArt && NP.gid) NPArt.preload([NP.gid]).then(function () { var sk = window.NPMascot2 && NPMascot2.getSkin ? NPMascot2.getSkin(NP.gid) : "default"; mh.innerHTML = NPArt.markup(NP.gid, sk, 84); }); } catch (e) {}
+    gr.appendChild(box); return gr;
+  }
+  /* Popup "Chọn level" (dạng BẢN ĐỒ, mapEl ở trên): mọi level 1..trần; đã mở = chơi được (sao tốt nhất / dấu tick), chưa mở = khoá; level hiện tại viền cam. Mở được bất cứ lúc nào từ màn kết thúc. */
   function pick(cur) {
     closePick(); var d = load(), N = Math.min(total(), d.u + 2), V = vi();   /* chỉ hiện level đã mở + MỘT level kế tiếp (khoá); không phơi sẵn level chưa tới */
     var ov = el("div", "nplp"); ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", V ? "Chọn level" : "Choose level");
     var sh = el("div", "nplp-sheet"), hd = el("div", "nplp-head"), cx = ib("nplp-x", ICON.close, V ? "Đóng" : "Close");
     hd.appendChild(el("b", "nplp-t", V ? "Level" : "Levels")); hd.appendChild(cx); sh.appendChild(hd);
-    var gr = el("div", "nplp-grid"), land = window.matchMedia && matchMedia("(orientation:landscape) and (max-height:480px)").matches;
-    gr.style.setProperty("--cols", land ? Math.max(3, Math.min(7, Math.ceil(N / 2))) : N <= 4 ? Math.max(2, N) : N <= 6 ? 3 : N <= 8 ? 4 : N <= 10 ? 5 : N <= 12 ? 4 : 5);   /* số cột theo số ô: không để hàng lẻ, ô không quá to */
-    for (var k = 0; k < N; k++) (function (k) {
-      var open = k <= d.u, st = Math.max(0, Math.min(3, +d.s[k] || 0)), c = el("button", "nplp-c" + (open ? "" : " lock") + (k === cur ? " now" : ""));
-      c.type = "button"; c.disabled = !open; c.setAttribute("aria-label", (V ? "Level " : "Level ") + (k + 1) + (open ? "" : (V ? " (khoá)" : " (locked)")));
-      var sub = "";
-      if (!open) sub = ICON.lock; else if (st) { for (var j = 0; j < st; j++) sub += ICON.star.replace("<svg", '<svg class="nplp-st"'); } else if (k < d.u) sub = ICON.check;
-      c.innerHTML = "<b>" + (k + 1) + '</b><i class="nplp-s">' + sub + "</i>";
-      if (open) c.onclick = function () { closePick(); go(k); };
-      gr.appendChild(c);
-    })(k);
+    var gr = mapEl(N, cur, d, V);
     sh.appendChild(gr); ov.appendChild(sh); document.body.appendChild(ov); picker = ov;
     cx.onclick = closePick; ov.addEventListener("click", function (e) { if (e.target === ov) closePick(); });
-    var nowEl = gr.querySelector(".now"); if (nowEl) { try { nowEl.scrollIntoView({ block: "center" }); } catch (e) {} }
+    var nowEl = gr.querySelector(".now") || gr.querySelector(".top"); if (nowEl) { try { nowEl.scrollIntoView({ block: "center" }); } catch (e) {} }
   }
   function closePick() { if (picker && picker.parentNode) picker.parentNode.removeChild(picker); picker = null; }
 

@@ -273,7 +273,9 @@ body.timeup #grid{opacity:.35;filter:grayscale(1)}
 
 /* ===== VỪA MỘT MÀN HÌNH: nav + hero + lưới game + footer luôn nằm gọn trong khung nhìn ===== */
 html,body{height:100%}
-body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+html{overflow:hidden;height:100%}
+/* iOS Safari bỏ qua overflow:hidden của body và 100vh cao hơn vùng nhìn thấy → trang bị cuộn; cố định body vào khung nhìn */
+body{display:flex;flex-direction:column;position:fixed;inset:0;width:100%;height:auto;overflow:hidden}
 .nav,.hero,.foot{flex:none}
 .hero{padding:clamp(8px,2.2vh,28px) 16px clamp(6px,1.4vh,16px);margin:0}
 .hero h1{font-size:clamp(24px,min(5vw,6vh),48px)}

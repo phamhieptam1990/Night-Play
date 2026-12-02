@@ -138,3 +138,28 @@ Quy tắc: học xong 1 bài (l>0) hoặc qua kiểm tra (b>=3) của chủ đ�
 - [x] Đăng ký: app.js, events.js, social, multi-games, music, widebg, portalui, rails, leaderboard, cozyplay/index.html, sw.js (chưa bump CACHE), check.js, check-difficulty.js
 - [x] Bot bám giữa: level 1–11 thắng, level 12 không; ảnh 4 cỡ màn đã xem
 - [ ] Chưa commit; chạy check.js đầy đủ sau khi commit; bump sw CACHE
+
+## Game Cozy mới: Sếp Đi Ngang (`sep-di-ngang`, prefix `sn`, EN "Boss Walking By")
+- [x] Spec `scripts/cozygame/specs/sep-di-ngang.js` + mã client `parts/sep-di-ngang/{schedule,logic,scene,render}.js`: lén chơi lấy điểm, sếp đi ngang theo lịch thuần theo hạt giống (warn → look → leave, sếp quay lại, báo động giả, đồng nghiệp ho), 3 điểm tin cậy; 12 level hữu hạn (level 12 báo trước 0,12 giây, bot phản xạ 0 giây vẫn bị đuổi)
+- [x] Night Pass (`server/pro/sep-di-ngang.js`): 3 loại (Đua giờ, Sếp kép, Phòng họp mở) + 3 giao diện (Quán Cà Phê, Tàu Vũ Trụ, Văn Phòng Pixel)
+- [x] Linh vật Gấu Trúc Lén Lút (gen-night3d.js + night3d-skins.js)
+- [x] Đăng ký: cozyplay/index.html, leaderboard, server/app.js + events.js, shared (multi-games, music, social, portalui, rails, widebg), check.js, check-difficulty.js
+- [ ] sw.js: thêm trang `cozyplay/games/sep-di-ngang/index.html` + `shared/art/mascot-n3-sep-di-ngang.svg` và nâng phiên bản (để agent đang giữ sw.js làm)
+
+## Game Cozy mới: Cắt Đôi Liên Hoàn (`cat-doi-lien-hoan`, prefix `cd`)
+- [x] Luật: kéo ngón tay (tương đối) đặt lưỡi dao, nhả tay cắt miếng bánh ĐÚNG GIỮA; nửa to giữ lại, phóng lên thành miếng kế (cạnh cắt đổi xen kẽ); lệch quá dung sai = mất 1/3 mạng; combo + "Chuẩn!"
+- [x] Spec `specs/cat-doi-lien-hoan.js` + `parts/cat-doi-lien-hoan/{rules,logic,render}.js`; 10 level hữu hạn (NPLevel endless:false), level 10 bất khả (dung sai 0,4%, 24 nhát, 1,2s/nhát, lưỡi rung)
+- [x] Night Pass `server/pro/cat-doi-lien-hoan.js`: 3 loại (Đua giờ, Không vạch, Lưỡi rung) + 3 giao diện (Ngọc Bích, Laser Neon, Xưởng Mộc); linh vật Cua Cắt Đôi (night3d)
+- [x] Đăng ký: cozyplay/index.html, leaderboard, server/app.js + events.js, shared (multi-games, music, social, portalui, rails, widebg), check.js, check-difficulty.js
+- [x] Bot: level 1-9 thắng với tay chuẩn; level 10 người thường (lệch 2%) thua hết mạng
+- [ ] sw.js: thêm `/cozyplay/games/cat-doi-lien-hoan/index.html` + `/shared/art/mascot-n3-cat-doi-lien-hoan.svg` vào SHELL và tăng CACHE (chờ agent sửa sw.js)
+- [ ] Chưa commit
+
+## Game Cozy mới: Bi Phủ Hết Mê Cung (bi trượt thẳng, tô kín MỌI ô trống của mê cung, không có lỗ)
+
+- [x] Spec `scripts/cozygame/specs/bi-phu-het-me-cung.js` + `parts/bi-phu-het-me-cung/{board,logic,ui,render}.js`; ô đá chặn, ô lăn qua được tô, Hoàn tác (lùi 1 lần lăn, vẫn tính vào số lần lăn) / Làm lại / Gợi ý (bot BFS giải từ trạng thái hiện tại)
+- [x] Đề sinh bằng "bi lăn thử + đặt đá ở chỗ dừng" rồi bot kiểm lại (verify) + BFS tìm par; 12 level hữu hạn, level 12 bất khả (đua giờ 10 giây); bot giải thắng cả 12 level
+- [x] Night Pass `server/pro/bi-phu-het-me-cung.js`: 3 loại (Đua giờ, Ít nước, Sương mù) + 3 giao diện (Sân Băng, Hầm Dung Nham, Mê Cung Sao); linh vật Ốc Sên Phủ Đường (gen-night3d + night3d-skins)
+- [x] Đăng ký: cozyplay/index.html, leaderboard, server/app.js + events.js, shared (multi-games, music, social, portalui, rails, widebg), check.js, check-difficulty.js
+- [ ] sw.js: thêm `/cozyplay/games/bi-phu-het-me-cung/index.html` + `/shared/art/mascot-n3-bi-phu-het-me-cung.svg` vào SHELL và nâng phiên bản (chủ site làm)
+- [ ] Chưa commit

@@ -1,0 +1,4 @@
+#home #hHero.npa-hero{align-items:flex-end;justify-content:center;font-size:0!important;line-height:0}
+#home #hHero .npa-box>svg{height:100%;width:auto;max-width:100%}
+/* màn NGANG: linh vật mini mặc định ra rìa trái-dưới (cột nút ở bên phải; danh sách chọn ở giữa) và nhỏ gọn; ở màn HỎI/CHỌN LÝ DO/KẾT QUẢ ngang thấp thì ẩn mini (hero + bong bóng đã che danh sách). Người chơi vẫn kéo đi chỗ khác được */
+@media (orientation:landscape) and (max-height:520px){#play:has(#ask:not([hidden])) .npa-mini,#play:has(#res:not([hidden])) .npa-mini{display:none}}

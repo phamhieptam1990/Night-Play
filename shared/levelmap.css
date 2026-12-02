@@ -1,0 +1,31 @@
+/* Bản đồ chọn level (shared/levelup.js mapEl): đường ngoằn ngoèo, level 1 dưới cùng; nút tròn số to + sao/tick/khoá ở đáy nút. */
+.nplp-map{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-radius:18px;background:radial-gradient(90% 40% at 20% 8%,rgba(255,255,255,.1),transparent 60%),linear-gradient(180deg,#2a2660,#1b2a52 55%,#14423f)}
+.nplm-in{position:relative;width:100%;min-height:100%}
+.nplm-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.nplm-road,.nplm-done{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.nplm-road{stroke:rgba(255,255,255,.28);stroke-width:8;stroke-dasharray:1 14}
+.nplm-done{stroke:#ffb347;stroke-width:8;stroke-dasharray:1 14;filter:drop-shadow(0 0 4px rgba(255,170,60,.8))}
+.nplm-n{--c1:#6d4ff0;--c2:#a24df0;position:absolute;display:flex!important;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;border:3px solid rgba(255,255,255,.7);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;cursor:pointer;color:#fff;font:900 22px/1 var(--font,system-ui,sans-serif);touch-action:manipulation;text-shadow:0 2px 0 rgba(0,0,0,.3);
+  background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.45),transparent 55%),linear-gradient(150deg,var(--c1),var(--c2));box-shadow:0 5px 0 rgba(0,0,0,.35),0 8px 14px rgba(0,0,0,.3)}
+.nplm-n[style*="--i:1"]{--c1:#14b8a6;--c2:#2563eb}.nplm-n[style*="--i:2"]{--c1:#f59e0b;--c2:#ef4444}.nplm-n[style*="--i:3"]{--c1:#ec4899;--c2:#8b5cf6}.nplm-n[style*="--i:4"]{--c1:#22c55e;--c2:#0ea5a4}.nplm-n[style*="--i:5"]{--c1:#fb7185;--c2:#f97316}
+.nplm-n b{font-weight:900;position:relative;z-index:1}
+.nplm-n:active:not(.lock){transform:translate(-50%,calc(-50% + 3px))}
+.nplm-n .nplp-s{position:absolute;left:50%;bottom:-17px;transform:translateX(-50%);height:16px;white-space:nowrap}
+.nplm-n .nplp-s svg{width:15px;height:15px;color:#ffe27a;filter:drop-shadow(0 1px 0 rgba(0,0,0,.45))}
+.nplm-n .nplp-s svg.nplp-st{fill:#ffd24a;border:0;background:none;box-shadow:none}
+.nplm-n.now,.nplm-n.top{width:66px;height:66px;font-size:28px}
+.nplm-n.now{outline:4px solid #ffd24a;outline-offset:3px;animation:nplpNow 1.8s ease-in-out infinite}
+.nplm-n.top:not(.now){outline:3px dashed rgba(255,255,255,.75);outline-offset:3px}
+.nplm-n.lock{background:rgba(70,70,100,.75);border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.6);text-shadow:none;box-shadow:none;cursor:not-allowed}
+.nplm-n.lock .nplp-s svg{color:rgba(255,255,255,.55);width:14px;height:14px;filter:none}
+@media (prefers-reduced-motion:reduce){.nplm-n.now{animation:none}}
+@media (orientation:landscape) and (max-height:480px){.nplm-n{width:48px;height:48px;font-size:19px}.nplm-n.now,.nplm-n.top{width:56px;height:56px}}
+/* linh vật đứng cạnh level hiện tại, bấm xuyên qua */
+.nplm-mas{position:absolute;transform:translate(-50%,-50%);width:84px;height:84px;pointer-events:none;z-index:2;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+.nplm-mas svg,.nplm-mas img{width:100%;height:100%;object-fit:contain}
+/* cảnh nền bản đồ: đồi cỏ ở đáy + đồ vật rải hai bên đường */
+.nplm-scene{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.nplm-d{position:absolute;transform:translate(-50%,-50%);display:block;font-style:normal;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+.nplm-d svg{display:block;width:100%;height:auto}
+.nplm-in::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:radial-gradient(70% 100% at 25% 100%,#2f9e62 60%,transparent 61%),radial-gradient(60% 90% at 80% 100%,#25885a 60%,transparent 61%);opacity:.65;pointer-events:none}
+.nplm-svg{z-index:1}.nplm-n{z-index:3}
