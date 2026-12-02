@@ -8,7 +8,7 @@ window.LearnLessons.reg({
   "screens": [
     {
       "k": "say",
-      "t": "Bảng nhân chia: nhân và chia là hai phép tính ngược nhau.",
+      "t": "Nhân và chia là hai phép ngược nhau. Biết tích và một thừa số thì chia để tìm thừa số kia.",
       "art": "6 × 7 = 42\n42 ÷ 7 = 6"
     },
     {
@@ -18,7 +18,7 @@ window.LearnLessons.reg({
     },
     {
       "k": "say",
-      "t": "Bài toán nhiều gấp mấy lần: dùng phép nhân. Chia đều: dùng phép chia.",
+      "t": "Gấp một số lên nhiều lần: dùng phép nhân. Chia đều thành các phần: dùng phép chia.",
       "art": "Mỗi hộp 8 cái\n4 hộp → 8 × 4"
     },
     {
@@ -100,7 +100,7 @@ window.LearnLessons.reg({
       "opts": [
         "30",
         "7",
-        "175"
+        "40"
       ],
       "ok": 1,
       "hint": "Tìm thừa số: lấy tích chia cho thừa số kia.",

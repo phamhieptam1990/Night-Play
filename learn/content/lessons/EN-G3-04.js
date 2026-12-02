@@ -8,7 +8,7 @@ window.LearnLessons.reg({
   "screens": [
     {
       "k": "say",
-      "t": "Dùng a trước phụ âm, an trước nguyên âm (a, e, i, o, u).",
+      "t": "Dùng a trước từ bắt đầu bằng phụ âm, an trước từ bắt đầu bằng nguyên âm (a, e, i, o, u).",
       "art": "a dog · an apple"
     },
     {
@@ -26,7 +26,7 @@ window.LearnLessons.reg({
       "t": "Điền a hay an: This is __ apple.",
       "opts": [
         "an",
-        "the",
+        "two",
         "a"
       ],
       "ok": 0,
@@ -40,7 +40,7 @@ window.LearnLessons.reg({
       "t": "Điền a hay an: This is __ dog.",
       "opts": [
         "a",
-        "the",
+        "two",
         "an"
       ],
       "ok": 0,
@@ -88,14 +88,14 @@ window.LearnLessons.reg({
       "optlang": "en"
     },
     {
-      "q": "Chọn chữ viết đúng:",
+      "q": "Chọn chữ viết đúng cho quả táo:",
       "opts": [
         "aple",
         "appel",
         "apple"
       ],
       "ok": 2,
-      "hint": "Đọc từng chữ cái.",
+      "hint": "Nhìn hình quả táo rồi nhớ lại cách viết.",
       "yes": "Đúng! apple.",
       "art": "🍎",
       "optlang": "en"
@@ -103,7 +103,7 @@ window.LearnLessons.reg({
     {
       "q": "Điền a hay an: This is __ egg.",
       "opts": [
-        "the",
+        "two",
         "an",
         "a"
       ],

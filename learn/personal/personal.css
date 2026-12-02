@@ -1,0 +1,13 @@
+/* Thẻ gợi ý cá nhân trên trang Chương trình học (learn/personal/ui.js). Nút >= 48px, chữ nằm trong thẻ, xuống dòng chứ không cắt. */
+.pz{padding:14px 16px;border-radius:22px;border:2px solid var(--k1);background:linear-gradient(135deg,color-mix(in srgb,var(--k1) 22%,var(--panel)),color-mix(in srgb,var(--k2) 16%,var(--panel)));
+  box-shadow:0 4px 14px rgba(30,20,80,.12);overflow-wrap:anywhere}
+.pz p{margin:0}
+.pz-h{font-size:13px;font-weight:900;color:var(--ink2);letter-spacing:.03em}
+.pz-t{margin-top:2px!important;font-size:clamp(19px,5.4vw,24px);font-weight:900;line-height:1.2}
+.pz-r{margin-top:6px!important;font-size:15px;font-weight:700;line-height:1.4}
+.pz-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pz-go,.pz-2{min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:0 18px;border-radius:99px;font-weight:900;font-size:16px;text-decoration:none;cursor:pointer}
+.pz-go{background:linear-gradient(135deg,var(--k1),var(--k2));color:#0b1020;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.pz-2{background:var(--panel);border:2px solid var(--line);color:var(--ink)}
+.pz-go:active,.pz-2:active{transform:translateY(2px)}
+.pz-p{margin-top:10px!important;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;font-weight:600;color:var(--ink2);line-height:1.4}

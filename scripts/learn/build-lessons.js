@@ -4,7 +4,7 @@
 "use strict";
 const fs = require("fs"), path = require("path");
 const DIR = path.join(__dirname, "../../learn/content/lessons");
-const K_SCREEN = { say: 1, tapcount: 1, merge: 1, take: 1, choose: 1, sum: 1, game: 1, meet: 1, trace: 1, feed: 1, pop: 1 };
+const K_SCREEN = { say: 1, speak: 1, tapcount: 1, merge: 1, take: 1, choose: 1, sum: 1, game: 1, meet: 1, trace: 1, feed: 1, pop: 1 };
 const BUD = (() => { const w = {}; new Function("window", fs.readFileSync(path.join(DIR, "..", "buddies.js"), "utf8"))(w); return w.LEARN_BUDDIES; })();
 const SHAPES = { circle: 1, square: 1, triangle: 1, rect: 1, cube: 1, cuboid: 1, sphere: 1, cylinder: 1 };
 const MAX_T = 90, MAX_OPT = 24, errs = [];
@@ -56,12 +56,14 @@ reg.forEach(L => {
     if (s.k === "sum") (s.pts || []).forEach((p, j) => txt(x + " pts[" + j + "]", p));
     (s.shapes || []).forEach(h => { if (!SHAPES[h]) errs.push(x + ": hình lạ " + h); });
     if (s.en !== undefined) { if (!Array.isArray(s.en) || s.en.length < 1 || s.en.length > 4) errs.push(x + ": en cần 1–4 từ/câu"); else s.en.forEach((e, j) => txt(x + " en[" + j + "]", e, 24)); }
+    if (s.k === "speak" && !(typeof s.say === "string" && /^[\x20-\x7E\u2019]{2,60}$/.test(s.say))) errs.push(x + ": speak cần say là câu tiếng Anh 2–60 ký tự");
     if (s.optlang !== undefined && s.optlang !== "en") errs.push(x + ": optlang chỉ nhận en");
+    if (s.listen !== undefined && s.listen !== true && typeof s.listen !== "string") errs.push(x + ": listen nhận true hoặc chuỗi tiếng Anh");
   });
   if (L.plus !== undefined) { const okK = { retell: 1, advanced: 1, variants: 1 }; if (!L.plus || typeof L.plus !== "object" || Array.isArray(L.plus) || Object.keys(L.plus).some(k => !okK[k])) errs.push(w + ": plus chỉ nhận object với khoá retell (giảng lại bằng AI), advanced (bài nâng cao), variants (biến thể không giới hạn)"); }   /* chỗ cắm Học Vui Plus, bản free bỏ qua */
   if (!(L.screens || []).some(s => s.k === "sum")) errs.push(w + ": thiếu màn tóm tắt (sum)");
   if (!Array.isArray(L.tryit) || L.tryit.length < 2 || L.tryit.length > 4) errs.push(w + ": cần 2–4 câu thử cùng");
-  (L.tryit || []).forEach((q, i) => { const x = w + " thử cùng " + (i + 1); txt(x + " q", q.q); choose(x, q); txt(x + " hint", q.hint); txt(x + " yes", q.yes); if (q.optlang !== undefined && q.optlang !== "en") errs.push(x + ": optlang chỉ nhận en"); });
+  (L.tryit || []).forEach((q, i) => { const x = w + " thử cùng " + (i + 1); txt(x + " q", q.q); choose(x, q); txt(x + " hint", q.hint); txt(x + " yes", q.yes); if (q.optlang !== undefined && q.optlang !== "en") errs.push(x + ": optlang chỉ nhận en"); if (q.listen !== undefined && q.listen !== true && typeof q.listen !== "string") errs.push(x + ": listen nhận true hoặc chuỗi tiếng Anh"); });
 });
 if (errs.length) { console.error("✗ " + errs.length + " lỗi:\n" + errs.map(e => "  - " + e).join("\n")); process.exit(1); }
 const idx = {}; reg.forEach(L => { idx[L.id] = { n: L.screens.length, q: L.tryit.length }; });

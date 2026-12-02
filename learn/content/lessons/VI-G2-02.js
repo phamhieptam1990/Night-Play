@@ -13,7 +13,7 @@ window.LearnLessons.reg({
     },
     {
       "k": "say",
-      "t": "Từ chỉ sự vật, hoạt động, đặc điểm. Dấu chấm kết thúc câu kể; dấu phẩy ngăn các ý liệt kê.",
+      "t": "Từ chỉ sự vật, hoạt động, đặc điểm. Dấu chấm kết thúc câu; dấu phẩy ngăn các từ liệt kê.",
       "art": "hoa hồng, hoa cúc,\nhoa lan."
     },
     {
@@ -56,8 +56,8 @@ window.LearnLessons.reg({
         ","
       ],
       "ok": 2,
-      "yes": "Đúng! Dấu phẩy ngăn các ý liệt kê.",
-      "no": "Đây là các hoa được kể liệt kê nối tiếp nhau.",
+      "yes": "Đúng! Dấu phẩy ngăn cách các từ ngữ liệt kê.",
+      "no": "Các loài hoa được kể nối tiếp nhau, giữa chúng dùng dấu gì?",
       "art": "hồng __ cúc"
     },
     {
@@ -65,7 +65,7 @@ window.LearnLessons.reg({
       "t": "Em nhớ nhé!",
       "pts": [
         "ngh chỉ đứng trước e, ê, i",
-        "Dấu phẩy ngăn các ý liệt kê, dấu chấm kết thúc câu kể",
+        "Dấu phẩy ngăn cách các từ liệt kê, dấu chấm kết thúc câu kể",
         "Từ trái nghĩa có nghĩa ngược nhau"
       ]
     }

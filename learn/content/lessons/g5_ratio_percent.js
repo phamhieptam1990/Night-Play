@@ -14,7 +14,7 @@ window.LearnLessons.reg({
     {
       "k": "say",
       "t": "Tỉ số phần trăm: bao nhiêu phần trong 100 phần. Lấy a chia b rồi nhân 100.",
-      "art": "5 bạn trong 20 bạn\n5 ÷ 20 = 25%"
+      "art": "5 bạn trong 20 bạn\n5 ÷ 20 = 0,25 = 25%"
     },
     {
       "k": "say",
@@ -36,7 +36,7 @@ window.LearnLessons.reg({
     },
     {
       "k": "choose",
-      "t": "Lớp có 20 bạn, 5 bạn đi xe buýt. Tỉ số phần trăm là?",
+      "t": "Lớp 20 bạn, 5 bạn đi xe buýt. Tỉ số phần trăm của bạn đi xe buýt và cả lớp là?",
       "opts": [
         "25%",
         "20%",
@@ -51,8 +51,8 @@ window.LearnLessons.reg({
       "k": "choose",
       "t": "10% của 40 là?",
       "opts": [
-        "10",
-        "40",
+        "14",
+        "400",
         "4"
       ],
       "ok": 2,
@@ -87,7 +87,7 @@ window.LearnLessons.reg({
       "q": "Một cái áo 200 000 đồng giảm 20%. Giảm bao nhiêu tiền?",
       "opts": [
         "160 000 đồng",
-        "20 000 đồng",
+        "4 000 đồng",
         "40 000 đồng"
       ],
       "ok": 2,

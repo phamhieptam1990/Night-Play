@@ -207,6 +207,19 @@
           t: "Bạn Bình phát biểu: “Mình đề nghị lớp quyên góp sách cũ cho trẻ em vùng cao, vì các bạn ấy rất thiếu sách để đọc.”",
           q: "Bạn Bình đề nghị điều gì?", a: "Quyên góp sách cũ", d: ["Mua đồ chơi mới", "Đi chơi vùng cao", "Bán sách cũ lấy tiền"] }
     ];
+    /* ---- LỚP 1 (bài 01b–01f): chỉ dùng chữ đã học (a ă â o ô ơ e ê i u ư b c d đ g h m n t l), câu rất ngắn, có hình ---- */
+    /* tiếng có hình: [hình, tiếng đúng, 3 tiếng gần giống nhưng KHÔNG phải tên hình] */
+    D.v1Syl = [["🐟", "cá", ["ca", "cà", "cô"]], ["🐔", "gà", ["ga", "gò", "gô"]], ["🐄", "bò", ["bo", "bô", "bơ"]], ["🐐", "dê", ["de", "dế", "dơ"]],
+      ["🍊", "cam", ["can", "cơm", "con"]], ["🎸", "đàn", ["đan", "đơn", "đèn"]], ["🐱", "mèo", ["meo", "mẹo", "mơ"]], ["🍃", "lá", ["la", "là", "lô"]]];
+    D.v1Base = "ba ca da ga ha la ma na ta".split(" ");   /* tiếng không dấu để thêm dấu sắc / huyền (chỉ hai dấu này đã học) */
+    D.v1Van = { an: ["đàn", "bàn", "lan"], am: ["cam", "tám", "làm"], on: ["con", "non", "mòn"], "ơn": ["cơn", "đơn", "hơn"] };
+    D.v1Ghep = [["c", "am", "cam"], ["c", "on", "con"], ["c", "ơn", "cơn"], ["n", "on", "non"], ["l", "an", "lan"], ["đ", "ơn", "đơn"], ["h", "ơn", "hơn"], ["đ", "an", "đan"]];
+    D.v1Ten = { b: "bờ", c: "cờ", d: "dờ", "đ": "đờ", g: "gờ", h: "hờ", l: "lờ", m: "mờ", n: "nờ", t: "tờ" };
+    D.v1Word = [["🚗", "ô tô"], ["🐔", "con gà"], ["🐄", "con bò"], ["👪", "bố mẹ"], ["🚶", "đi bộ"], ["🐟", "con cá"], ["🐱", "con mèo"], ["🐐", "con dê"]];
+    D.v1Sent = [["👶🍚", "Bé ăn cơm."], ["👩🚶", "Mẹ đi bộ."], ["👵🐟", "Bà có cá."], ["👨🚗", "Bố có ô tô."], ["👶🚶", "Bé đi bộ."]];
+    /* nét chữ: [tả nét, chữ]; h và b chỉ đứng cùng o, c, u (mô tả của h và b gần giống nhau) */
+    D.v1Stroke = [["tròn kín như vòng tròn", "o"], ["cong hở bên phải như cái miệng", "c"], ["như cái cốc, có nét móc hai đầu", "u"],
+      ["có cây gậy cao bên trái, rồi nét móc", "h"], ["có cây gậy cao bên trái, rồi nét cong", "b"]];
   }
   if (typeof module !== "undefined" && module.exports) module.exports = part; else (root.LearnLangParts = root.LearnLangParts || {})["data-vi"] = part;
 })(typeof window !== "undefined" ? window : globalThis);

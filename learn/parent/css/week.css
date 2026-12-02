@@ -1,0 +1,25 @@
+/* Mục "Báo cáo tuần theo chủ đề" của trang phụ huynh (nền gradient riêng; hàng phẳng giống các mục khác) */
+#dash #s-week{background:linear-gradient(155deg,#B8741A,#5E3A12)}
+#dash .sec .wgr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:2px 0 14px}
+#dash .sec .wgr button{min-height:48px;padding:4px 2px;border-radius:16px;border:2px solid rgba(255,255,255,.25);background:rgba(0,0,0,.18);color:#fff;font-weight:900;font-size:14px;line-height:1.1}
+#dash .sec .wgr button[aria-pressed=true]{background:#FFE08A;border-color:#FFE08A;color:#4a2c00}
+#dash .sec .wcmp{display:grid;grid-template-columns:1fr;gap:8px}
+#dash .sec .wtile{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:12px 14px;border-radius:18px;background:rgba(0,0,0,.2)}
+#dash .sec .wtile .wt{grid-column:1;font-size:13px;font-weight:700;color:rgba(255,255,255,.86);overflow-wrap:anywhere}
+#dash .sec .wtile b{grid-column:2;grid-row:1/3;font-size:26px;font-weight:900;line-height:1.1;text-align:right}
+#dash .sec .wtile .wd{grid-column:1;font-size:13px;font-weight:800;color:#FFE08A;overflow-wrap:anywhere}
+#dash .sec .wsum{margin:14px 2px 0;font-size:15px;font-weight:700}#dash .sec .wsum b{font-size:22px;font-weight:900}
+#dash .sec .wnote{margin:10px 2px 0;font-size:13px;font-weight:600;line-height:1.45;color:rgba(255,255,255,.82)}
+#dash .sec .wh{margin:22px 2px 8px;padding-top:16px;border-top:1px solid rgba(255,255,255,.2);font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#FFE08A}
+#dash .sec .wsg{margin:0 0 10px;padding:14px 16px;border-radius:18px;background:rgba(0,0,0,.2)}
+#dash .sec .wsh,#dash .sec .wtp{display:flex;align-items:center;gap:10px}
+#dash .sec .wsh .ic,#dash .sec .wtp .ic{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;font-size:21px;background:rgba(255,255,255,.14)}
+#dash .sec .wsh b{flex:1;min-width:0;font-size:16px;font-weight:900;line-height:1.25;overflow-wrap:anywhere}
+#dash .sec .wsg p{margin:8px 0 0;font-size:14.5px;font-weight:600;line-height:1.5}
+#dash .sec .wsg .wtip{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.12)}#dash .sec .wtip b{color:#FFE08A}
+#dash .sec .wtp{padding:11px 0;border-top:1px solid rgba(255,255,255,.2);min-height:60px}#dash .sec .wh+.wtp{border-top:0}
+#dash .sec .wmain{flex:1;min-width:0}#dash .sec .wmain b{display:block;font-size:15px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+#dash .sec .wmain small{display:block;margin-top:2px;font-size:12.5px;font-weight:600;line-height:1.35;color:rgba(255,255,255,.82)}
+#dash .sec .wpill{flex:none;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:800;white-space:nowrap;color:#fff;background:var(--lc,#8B95A5)}
+#dash .sec .wpill[data-st=review]{--lc:#E5484D}#dash .sec .wpill[data-st=learning]{--lc:#B7791F}#dash .sec .wpill[data-st=solid]{--lc:#16A34A}#dash .sec .wpill[data-st=new]{--lc:#6B7280}
+@media (min-width:600px){#dash .sec .wcmp{grid-template-columns:repeat(3,1fr)}#dash .sec .wtile{grid-template-columns:1fr}#dash .sec .wtile b{grid-column:1;grid-row:auto;text-align:left}}

@@ -8,12 +8,12 @@ window.LearnLessons.reg({
   "screens": [
     {
       "k": "say",
-      "t": "Đọc đoạn ngắn, tìm ý chính và chi tiết.",
-      "art": "📖 Đọc → hiểu"
+      "t": "Đọc đoạn ngắn, tìm chi tiết: My father is a doctor là bố tôi là bác sĩ.",
+      "art": "📖 My father is a doctor."
     },
     {
       "k": "say",
-      "t": "Từ chủ đề: hobby (sở thích), job (nghề), place (nơi chốn).",
+      "t": "Từ vựng theo chủ đề: hobby (sở thích), job (nghề), place (nơi chốn).",
       "art": "🎨 hobby"
     },
     {
@@ -25,9 +25,9 @@ window.LearnLessons.reg({
       "k": "choose",
       "t": "\"He is a doctor.\" nghĩa là?",
       "opts": [
-        "Ông ấy là giáo viên.",
-        "Ông ấy là học sinh.",
-        "Ông ấy là bác sĩ."
+        "Anh ấy là giáo viên.",
+        "Anh ấy là học sinh.",
+        "Anh ấy là bác sĩ."
       ],
       "ok": 2,
       "yes": "Đúng! doctor = bác sĩ.",
@@ -49,22 +49,22 @@ window.LearnLessons.reg({
     },
     {
       "k": "choose",
-      "t": "\"She does not like fish.\" nghĩa là?",
+      "t": "\"She does not like eggs.\" nghĩa là?",
       "opts": [
-        "Cô ấy thích cá.",
-        "Cô ấy ăn cá.",
-        "Cô ấy không thích cá."
+        "Cô ấy thích trứng.",
+        "Cô ấy bán trứng.",
+        "Cô ấy không thích trứng."
       ],
       "ok": 2,
-      "yes": "Đúng! Không thích.",
-      "no": "Chú ý does not.",
-      "art": "🐟"
+      "yes": "Đúng! does not = không.",
+      "no": "Chú ý does not: có not là phủ định.",
+      "art": "🥚"
     },
     {
       "k": "sum",
       "t": "Em nhớ nhé!",
       "pts": [
-        "Đọc tìm ý chính và chi tiết",
+        "Đọc đoạn ngắn, tìm chi tiết",
         "Từ: hobby, job, place",
         "does not = không"
       ]
@@ -72,40 +72,40 @@ window.LearnLessons.reg({
   ],
   "tryit": [
     {
-      "q": "library nghĩa là?",
+      "q": "Bố của Lan làm nghề gì?",
       "opts": [
-        "chợ",
-        "thư viện",
-        "bệnh viện"
+        "Đầu bếp",
+        "Bác sĩ",
+        "Giáo viên"
       ],
       "ok": 1,
-      "hint": "Nơi có nhiều sách.",
-      "yes": "Đúng! thư viện.",
-      "art": "📚"
+      "hint": "Tìm câu nói về My father.",
+      "yes": "Đúng! My father is a doctor.",
+      "art": "My name is Lan. My father is a doctor."
     },
     {
-      "q": "\"We play football on Sunday.\" Chơi vào?",
+      "q": "\"We go to the park.\" Chúng ta đi đâu?",
       "opts": [
-        "Chủ nhật",
-        "Thứ Hai",
-        "Thứ Bảy"
+        "Công viên",
+        "Trường học",
+        "Thư viện"
       ],
       "ok": 0,
-      "hint": "Tìm từ chỉ ngày.",
-      "yes": "Đúng! Chủ nhật.",
-      "art": "⚽"
+      "hint": "Park là nơi có cây xanh, ghế đá.",
+      "yes": "Đúng! park = công viên.",
+      "art": "🌳"
     },
     {
-      "q": "job nghĩa là?",
+      "q": "\"My hobby is drawing.\" Sở thích là gì?",
       "opts": [
-        "sở thích",
-        "nghề nghiệp",
-        "trường học"
+        "Đọc sách",
+        "Vẽ tranh",
+        "Nấu ăn"
       ],
       "ok": 1,
-      "hint": "Công việc của người lớn.",
-      "yes": "Đúng! nghề nghiệp.",
-      "art": "👷"
+      "hint": "Hobby là sở thích; draw là vẽ.",
+      "yes": "Đúng! drawing = vẽ tranh.",
+      "art": "🎨"
     }
   ]
 });

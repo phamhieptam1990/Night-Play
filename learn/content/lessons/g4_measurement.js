@@ -13,12 +13,12 @@ window.LearnLessons.reg({
     },
     {
       "k": "say",
-      "t": "Đổi đơn vị: 1 tấn = 1000 kg, 1 giờ = 60 phút, 1 m² = 10 000 cm².",
+      "t": "Đổi đơn vị: 1 tấn = 1000 kg, 1 giờ = 60 phút.",
       "art": "1 tấn = 1000 kg"
     },
     {
       "k": "say",
-      "t": "Thời gian và tiền: tính từng bước, ghi rõ đơn vị.",
+      "t": "Thời gian: đổi giờ ra phút rồi cộng. Tiền: ghi rõ đơn vị đồng.",
       "art": "2 giờ 30 phút = 150 phút"
     },
     {
@@ -32,7 +32,7 @@ window.LearnLessons.reg({
       "ok": 2,
       "yes": "Đúng! (8 + 5) × 2 = 26.",
       "no": "Cộng dài và rộng rồi nhân 2.",
-      "art": "8 × 5"
+      "art": "8 cm × 5 cm"
     },
     {
       "k": "choose",

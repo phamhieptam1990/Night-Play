@@ -91,7 +91,7 @@ window.LearnLessons.reg({
         "Cảm ơn bạn."
       ],
       "ok": 1,
-      "hint": "Em đã làm điều không tốt.",
+      "hint": "Em lỡ làm phiền bạn.",
       "yes": "Đúng! Xin lỗi.",
       "art": "✏️"
     },

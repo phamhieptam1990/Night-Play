@@ -14,15 +14,15 @@ module.exports = {
     sum: ["Số lớn chia lớp, mỗi lớp 3 hàng", "Giá trị chữ số phụ thuộc hàng", "Làm tròn: nhìn hàng kề bên phải"] },
   g4_operations: { say: [
     ["Nhân số lớn: nhân từng hàng, nhớ sang hàng bên trái.", "97 × 5\n7×5=35 viết 5 nhớ 3"],
-    ["Biểu thức: ngoặc trước, rồi nhân chia, cuối cùng cộng trừ.", "291 + 11 × 6\n= 291 + 66"],
-    ["Tìm lỗi: thử tính lại từng bước, so với kết quả.", "285 ÷ 3 = 95"]],
+    ["Biểu thức: ngoặc trước, rồi nhân chia, cuối cùng cộng trừ.", "291 + 11 × 6 = 291 + 66\n(24 + 6) × 5 = 30 × 5"],
+    ["Tìm lỗi: tính lại từng bước. Bạn ghi 285 ÷ 3 = 85 là sai, vì 85 × 3 = 255.", "285 ÷ 3 = 85 ✗\n95 × 3 = 285 ✓"]],
     qs: [
       ["97 × 5 = ?", "485", "475", "585", "7 × 5 = 35 viết 5 nhớ 3; 9 × 5 = 45 cộng 3.", "Đúng! 485.", "97 × 5"],
       ["285 ÷ 3 = ?", "95", "85", "105", "Chia từng hàng: 28 chia 3 được 9.", "Đúng! 95.", "285 ÷ 3"],
       ["24 + 6 × 5 = ?", "54", "150", "35", "Làm phép nhân trước.", "Đúng! 6 × 5 = 30, rồi 24 + 30.", "24 + 6 × 5"],
       ["Mỗi thùng 48 chai. 6 thùng có bao nhiêu chai?", "288", "54", "238", "Các thùng như nhau: dùng phép nhân.", "Đúng! 48 × 6 = 288.", "48 × 6"],
       ["x − 15 = 40. Tìm x.", "55", "25", "600", "Số bị trừ = hiệu + số trừ.", "Đúng! 40 + 15 = 55.", "x − 15 = 40"],
-      ["Bạn Nam tính 12 × 5 = 50. Kết quả đúng là?", "60", "17", "70", "Tính lại: 12 × 5 là 10 × 5 cộng 2 × 5.", "Đúng! 50 + 10 = 60.", "12 × 5"]],
+      ["Bạn Nam tính 12 × 5 = 50. Kết quả đúng là?", "60", "17", "70", "Tính lại: 12 × 5 là 10 × 5 cộng 2 × 5.", "Đúng! 10 × 5 = 50, 2 × 5 = 10, gộp lại 60.", "12 × 5"]],
     sum: ["Nhân: nhân từng hàng rồi cộng phần nhớ", "Ngoặc trước, nhân chia rồi mới cộng trừ", "Tìm lỗi bằng cách tính lại từng bước"] },
   g4_fractions: { say: [
     ["Phân số bằng nhau: nhân hoặc chia cả tử và mẫu với CÙNG một số.", "1/2 = 2/4 = 4/8"],
@@ -34,7 +34,7 @@ module.exports = {
       ["5/12 + 6/12 = ?", "11/12", "11/24", "12/12", "Cùng mẫu: cộng tử số, giữ nguyên mẫu.", "Đúng! 5 + 6 = 11, mẫu giữ 12.", "5/12 + 6/12"],
       ["Rút gọn 6/8 được?", "3/4", "2/3", "6/4", "Chia cả tử và mẫu cho cùng một số.", "Đúng! Chia cả hai cho 2.", "6/8"],
       ["3/4 của 20 là?", "15", "5", "80", "Chia 20 cho 4, rồi nhân với 3.", "Đúng! 20 ÷ 4 × 3 = 15.", "3/4 của 20"],
-      ["9/10 − 4/10 = ?", "5/10", "5/0", "13/10", "Cùng mẫu: trừ tử số, giữ mẫu.", "Đúng! 9 − 4 = 5.", "9/10 − 4/10"]],
+      ["9/10 − 4/10 = ?", "5/10", "5/20", "13/10", "Cùng mẫu: trừ tử số, giữ mẫu.", "Đúng! 9 − 4 = 5, nên 5/10 (rút gọn còn 1/2).", "9/10 − 4/10"]],
     sum: ["Phân số bằng nhau: nhân hoặc chia cả tử và mẫu cho cùng số", "Cùng mẫu: cộng hoặc trừ tử, giữ mẫu", "a/b của một số: chia cho b rồi nhân a"] },
   g4_geometry: { say: [
     ["Dùng thước đo góc để đo: đặt tâm vào đỉnh góc, một cạnh ở số 0.", "∠ 60°"],
@@ -50,10 +50,10 @@ module.exports = {
     sum: ["Nhọn bé hơn 90°, vuông bằng 90°, tù lớn hơn 90°", "Góc bẹt = 180°", "Đo góc: tâm thước ở đỉnh góc, một cạnh ở số 0"] },
   g4_measurement: { say: [
     ["Chu vi: cộng độ dài các cạnh. Diện tích chữ nhật = dài × rộng.", "Dài 8, rộng 5\nChu vi 26 · Diện tích 40"],
-    ["Đổi đơn vị: 1 tấn = 1000 kg, 1 giờ = 60 phút, 1 m² = 10 000 cm².", "1 tấn = 1000 kg"],
-    ["Thời gian và tiền: tính từng bước, ghi rõ đơn vị.", "2 giờ 30 phút = 150 phút"]],
+    ["Đổi đơn vị: 1 tấn = 1000 kg, 1 giờ = 60 phút.", "1 tấn = 1000 kg"],
+    ["Thời gian: đổi giờ ra phút rồi cộng. Tiền: ghi rõ đơn vị đồng.", "2 giờ 30 phút = 150 phút"]],
     qs: [
-      ["Chữ nhật dài 8 cm, rộng 5 cm. Chu vi là?", "26 cm", "40 cm", "13 cm", "Cộng dài và rộng rồi nhân 2.", "Đúng! (8 + 5) × 2 = 26.", "8 × 5"],
+      ["Chữ nhật dài 8 cm, rộng 5 cm. Chu vi là?", "26 cm", "40 cm", "13 cm", "Cộng dài và rộng rồi nhân 2.", "Đúng! (8 + 5) × 2 = 26.", "8 cm × 5 cm"],
       ["Chữ nhật dài 8 cm, rộng 5 cm. Diện tích là?", "40 cm²", "26 cm²", "13 cm²", "Nhân dài với rộng.", "Đúng! 8 × 5 = 40.", "8 × 5"],
       ["3 tấn bằng bao nhiêu ki-lô-gam?", "3 000 kg", "300 kg", "30 kg", "1 tấn là 1000 kg.", "Đúng! 3 000 kg.", "3 tấn = ? kg"],
       ["2 giờ 30 phút bằng bao nhiêu phút?", "150 phút", "230 phút", "90 phút", "Đổi 2 giờ ra phút rồi cộng 30.", "Đúng! 120 + 30 = 150.", "2 giờ 30 phút"],
@@ -77,13 +77,13 @@ module.exports = {
 
   g5_fractions: { say: [
     ["Cộng phân số khác mẫu: quy đồng mẫu số trước, rồi cộng tử số.", "1/5 + 1/15\n= 3/15 + 1/15 = 4/15"],
-    ["Phân số bằng nhau: nhân hoặc chia cả tử và mẫu với cùng một số khác 0.", "2/3 = 4/6 = 6/9"],
+    ["Nhân, hoặc chia hết cả tử và mẫu, với cùng một số khác 0 thì được phân số bằng nhau.", "2/3 = 4/6 = 6/9"],
     ["Phân số của một số: chia cho mẫu, nhân với tử.", "2/5 của 30\n30 ÷ 5 × 2 = 12"]],
     qs: [
       ["1/5 + 1/15 = ?", "4/15", "2/20", "2/15", "Quy đồng: đưa 1/5 về mẫu 15 rồi cộng tử.", "Đúng! 3/15 + 1/15 = 4/15.", "1/5 + 1/15"],
       ["1/2 + 1/3 = ?", "5/6", "2/5", "1/6", "Mẫu chung của 2 và 3 là 6.", "Đúng! 3/6 + 2/6 = 5/6.", "1/2 + 1/3"],
       ["Phân số nào bằng 2/3?", "4/6", "3/4", "2/6", "Nhân cả tử và mẫu với cùng một số.", "Đúng! Nhân cả hai với 2.", "2/3 = ?"],
-      ["Rút gọn 12/18 được?", "2/3", "6/9", "3/2", "Chia cả tử và mẫu cho số lớn nhất có thể (6).", "Đúng! 12 ÷ 6 = 2 và 18 ÷ 6 = 3.", "12/18"],
+      ["Rút gọn 12/18 thành phân số tối giản được?", "2/3", "4/6", "3/2", "Chia cả tử và mẫu cho số lớn nhất có thể (6).", "Đúng! 12 ÷ 6 = 2 và 18 ÷ 6 = 3.", "12/18"],
       ["2/5 của 30 là?", "12", "6", "75", "Chia 30 cho 5 rồi nhân với 2.", "Đúng! 30 ÷ 5 × 2 = 12.", "2/5 của 30"],
       ["3/4 − 1/2 = ?", "1/4", "2/2", "2/4", "Đổi 1/2 thành phân số mẫu 4 rồi trừ.", "Đúng! 3/4 − 2/4 = 1/4.", "3/4 − 1/2"]],
     sum: ["Khác mẫu: quy đồng rồi mới cộng trừ", "Phân số bằng nhau: nhân hoặc chia cả tử và mẫu", "a/b của một số: chia cho b rồi nhân a"] },
@@ -101,14 +101,14 @@ module.exports = {
     sum: ["Dấu phẩy ngăn phần nguyên và phần thập phân", "Cộng trừ: thẳng hàng dấu phẩy", "Làm tròn: nhìn hàng kề bên phải"] },
   g5_ratio_percent: { say: [
     ["Tỉ số của a và b là a : b. Ví dụ 3 bút đỏ và 5 bút xanh có tỉ số 3 : 5.", "3 : 5"],
-    ["Tỉ số phần trăm: bao nhiêu phần trong 100 phần. Lấy a chia b rồi nhân 100.", "5 bạn trong 20 bạn\n5 ÷ 20 = 25%"],
+    ["Tỉ số phần trăm: bao nhiêu phần trong 100 phần. Lấy a chia b rồi nhân 100.", "5 bạn trong 20 bạn\n5 ÷ 20 = 0,25 = 25%"],
     ["Tìm phần trăm của một số: chia cho 100 rồi nhân.", "10% của 40\n= 4"]],
     qs: [
       ["Có 3 bút đỏ và 5 bút xanh. Tỉ số bút đỏ và bút xanh là?", "3 : 5", "5 : 3", "3 : 8", "Viết số bút đỏ trước, bút xanh sau.", "Đúng! 3 : 5.", "🔴3  🔵5"],
-      ["Lớp có 20 bạn, 5 bạn đi xe buýt. Tỉ số phần trăm là?", "25%", "5%", "20%", "Lấy 5 chia 20 rồi nhân 100.", "Đúng! 5 ÷ 20 = 0,25 = 25%.", "5 : 20"],
-      ["10% của 40 là?", "4", "10", "40", "10% nghĩa là chia cho 10.", "Đúng! 40 ÷ 10 = 4.", "10% của 40"],
+      ["Lớp 20 bạn, 5 bạn đi xe buýt. Tỉ số phần trăm của bạn đi xe buýt và cả lớp là?", "25%", "5%", "20%", "Lấy 5 chia 20 rồi nhân 100.", "Đúng! 5 ÷ 20 = 0,25 = 25%.", "5 : 20"],
+      ["10% của 40 là?", "4", "14", "400", "10% nghĩa là chia cho 10.", "Đúng! 40 ÷ 10 = 4.", "10% của 40"],
       ["50% của 80 là?", "40", "50", "30", "50% là một nửa.", "Đúng! 80 ÷ 2 = 40.", "50% của 80"],
-      ["Một cái áo 200 000 đồng giảm 20%. Giảm bao nhiêu tiền?", "40 000 đồng", "20 000 đồng", "160 000 đồng", "Tính 20% của 200 000.",
+      ["Một cái áo 200 000 đồng giảm 20%. Giảm bao nhiêu tiền?", "40 000 đồng", "4 000 đồng", "160 000 đồng", "Tính 20% của 200 000.",
           "Đúng! 200 000 ÷ 100 × 20 = 40 000.", "20% của 200 000"],
       ["25% bằng phân số nào?", "1/4", "1/2", "1/5", "25 phần trăm = 25/100, rút gọn.", "Đúng! Rút gọn 25/100 = 1/4.", "25% = ?"]],
     sum: ["Tỉ số a : b", "Tỉ số phần trăm = a ÷ b × 100", "a% của một số: chia 100 rồi nhân a"] },
@@ -139,8 +139,15 @@ module.exports = {
       ["3 giờ 15 phút bằng bao nhiêu phút?", "195 phút", "315 phút", "75 phút", "Đổi 3 giờ ra phút rồi cộng 15.", "Đúng! 180 + 15 = 195.", "3 giờ 15 phút"]],
     sum: ["Vận tốc v = s ÷ t", "Quãng đường s = v × t, thời gian t = s ÷ v", "Đổi đơn vị: lên thì chia, xuống thì nhân"] },
   g5_statistics: { say: [
-    ["Tỉ số phần trăm cho biết bao nhiêu phần trong 100 phần.", "50% = một nửa\n25% = một phần tư"],
-    ["Biểu đồ hình quạt chia hình tròn thành các phần. Cả hình tròn là 100%.", "🥧 100%"],
-    ["Đọc biểu đồ: tìm phần lớn nhất, so sánh các phần.", "40% + 35% + 25% = 100%"]],
-    qs: [] },
+    ["Biểu đồ hình quạt chia hình tròn thành các phần. Cả hình tròn là 100%.", "Cam 40% · Táo 35%\nNho 25%"],
+    ["Đọc biểu đồ: phần có số phần trăm lớn nhất là phần nhiều nhất.", "40% + 35% + 25% = 100%"],
+    ["Khả năng: loại nào nhiều hơn thì dễ lấy được hơn.", "túi: 3 bi đỏ · 1 bi xanh"]],
+    qs: [
+      ["Biểu đồ hình quạt: Cam 40%, Táo 35%, Nho 25%. Phần nào lớn nhất?", "Cam", "Táo", "Nho", "Chọn số phần trăm lớn nhất.", "Đúng! 40% lớn hơn 35% và 25%.", "Cam 40%\nTáo 35%\nNho 25%"],
+      ["Cùng biểu đồ đó, phần nào chiếm 25%?", "Nho", "Cam", "Táo", "Tìm phần ghi 25%.", "Đúng! Nho chiếm 25%, tức một phần tư.", "Cam 40% · Táo 35%\nNho 25%"],
+      ["Cộng Cam, Táo và Nho: 40% + 35% + 25% = ?", "100%", "75%", "90%", "Các phần ghép lại thành cả hình tròn.", "Đúng! 40 + 35 + 25 = 100.", "40 + 35 + 25"],
+      ["Lớp có 40 bạn, Cam chiếm 40%. Có bao nhiêu bạn thích cam?", "16 bạn", "4 bạn", "160 bạn", "Tính 40% của 40: chia 100 rồi nhân 40.", "Đúng! 40 ÷ 100 × 40 = 16.", "40% của 40"],
+      ["Túi có 3 bi đỏ và 1 bi xanh. Lấy ngẫu nhiên, dễ ra màu nào hơn?", "Bi đỏ", "Bi xanh", "Như nhau", "So số bi đỏ với số bi xanh.", "Đúng! 3 bi đỏ nhiều hơn 1 bi xanh.", "🔴🔴🔴 🔵"],
+      ["Trên biểu đồ, hai phần chiếm 30% và 20% cả lớp. Cộng lại là?", "50%", "10%", "60%", "Cộng hai số phần trăm.", "Đúng! 30% + 20% = 50%.", "30% + 20%"]],
+    sum: ["Biểu đồ hình quạt: cả hình tròn là 100%", "Phần lớn nhất là số phần trăm lớn nhất", "Loại nhiều hơn thì khả năng ra cao hơn"] },
 };

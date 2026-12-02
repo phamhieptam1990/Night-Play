@@ -8,89 +8,100 @@ window.LearnLessons.reg({
   "screens": [
     {
       "k": "say",
-      "t": "Hôm nay mình học: Nghe (Listening).",
-      "art": "🔤"
+      "t": "Nghe câu có ngày và giờ: on Sunday là vào Chủ nhật, half past seven là bảy rưỡi.",
+      "art": "📅 on Sunday · ⏰ half past seven"
     },
     {
       "k": "say",
-      "t": "Nghe đoạn nói ngắn và chọn ý đúng.",
-      "art": "🔤"
+      "t": "Nghe nghề nghiệp và nơi chốn: doctor là bác sĩ, library là thư viện.",
+      "art": "🩺 doctor · 📚 library"
     },
     {
       "k": "say",
-      "t": "Chú ý nghề nghiệp, nơi chốn và thời gian.",
-      "art": "🔤"
+      "t": "Nghe câu phủ định và vị trí: does not like là không thích, under là dưới.",
+      "art": "🚫 does not like · ⬇️ under"
     },
     {
       "k": "choose",
-      "t": "We play football on Sunday. Chơi vào ngày nào?",
+      "t": "Chơi vào ngày nào?",
       "opts": [
         "Chủ nhật",
         "Thứ Hai",
         "Thứ Sáu"
       ],
       "ok": 0,
-      "yes": "Đúng rồi! Đáp án là Chủ nhật.",
-      "no": "Nghe lại từ khoá trong câu tiếng Anh, rồi nghĩ nghĩa của nó."
+      "yes": "Đúng! on Sunday = vào Chủ nhật.",
+      "no": "Nghe từ đứng sau chữ on.",
+      "art": "⚽",
+      "listen": "We play football on Sunday."
     },
     {
       "k": "choose",
-      "t": "My mother is a doctor. Mẹ làm nghề gì?",
+      "t": "Mẹ làm nghề gì?",
       "opts": [
         "Giáo viên",
         "Đầu bếp",
         "Bác sĩ"
       ],
       "ok": 2,
-      "yes": "Đúng rồi! Đáp án là Bác sĩ.",
-      "no": "Nghe lại từ khoá trong câu tiếng Anh, rồi nghĩ nghĩa của nó."
+      "yes": "Đúng! doctor = bác sĩ.",
+      "no": "Nghe từ đứng sau chữ a.",
+      "art": "👩‍⚕️",
+      "listen": "My mother is a doctor."
     },
     {
       "k": "choose",
-      "t": "I am going to the library. Bạn đi đâu?",
+      "t": "Bạn đi đâu?",
       "opts": [
         "Chợ",
         "Công viên",
         "Thư viện"
       ],
       "ok": 2,
-      "yes": "Đúng rồi! Đáp án là Thư viện.",
-      "no": "Nghe lại từ khoá trong câu tiếng Anh, rồi nghĩ nghĩa của nó."
+      "yes": "Đúng! library = thư viện.",
+      "no": "Nghe từ đứng sau chữ the.",
+      "art": "🚶",
+      "listen": "I am going to the library."
     },
     {
       "k": "sum",
       "t": "Em nhớ nhé!",
       "pts": [
-        "Nghe kỹ nghề, nơi chốn, thời gian",
-        "Loại bỏ đáp án sai"
+        "on + ngày, at + giờ",
+        "does not like = không thích",
+        "Nghe cả câu rồi mới chọn đáp án"
       ]
     }
   ],
   "tryit": [
     {
-      "q": "He does not like fish. Anh ấy không thích gì?",
+      "q": "Anh ấy không thích gì?",
       "opts": [
         "Gà",
         "Cá",
         "Thịt"
       ],
       "ok": 1,
-      "hint": "Nghe lại từ khoá trong câu tiếng Anh, rồi nghĩ nghĩa của nó.",
-      "yes": "Đúng rồi!"
+      "hint": "Does not like là không thích, nghe từ sau nó.",
+      "yes": "Đúng! fish = cá.",
+      "art": "🚫",
+      "listen": "He does not like fish."
     },
     {
-      "q": "The bag is under the table. Cái cặp ở đâu?",
+      "q": "Lan đi học lúc mấy giờ?",
       "opts": [
-        "Dưới bàn",
-        "Cạnh bàn",
-        "Trên bàn"
+        "7 giờ",
+        "8 giờ",
+        "6 giờ"
       ],
       "ok": 0,
-      "hint": "Nghe lại từ khoá trong câu tiếng Anh, rồi nghĩ nghĩa của nó.",
-      "yes": "Đúng rồi!"
+      "hint": "Nghe câu thứ hai, đừng nhầm với giờ dậy.",
+      "yes": "Đúng! Đi học lúc seven = 7 giờ.",
+      "art": "🏫",
+      "listen": "Lan gets up at six. She goes to school at seven."
     },
     {
-      "q": "It is half past seven. Mấy giờ?",
+      "q": "Mấy giờ?",
       "opts": [
         "7 giờ 30",
         "7 giờ",
@@ -98,7 +109,9 @@ window.LearnLessons.reg({
       ],
       "ok": 0,
       "hint": "Half past là rưỡi.",
-      "yes": "Đúng rồi!"
+      "yes": "Đúng! half past seven = 7 giờ 30.",
+      "art": "🕢",
+      "listen": "It is half past seven."
     }
   ]
 });

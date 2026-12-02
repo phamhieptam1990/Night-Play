@@ -34,5 +34,9 @@ window.LEARN_BUDDIES = {
   "d": { on: "cái trống", name: "Bạn D", say: "dờ", obj: "🥁", c: "#34d399", rhyme: "Chữ d như cái trống nhỏ, có cán bên phải!" },
   "đ": { on: "cái cửa", name: "Bạn Đ", say: "đờ", obj: "🚪", c: "#22d3ee", rhyme: "Chữ đ như cái cửa nhỏ, có thanh ngang ở trên!" },
   "g": { on: "kính lúp", name: "Bạn G", say: "gờ", obj: "🔍", c: "#60a5fa", rhyme: "Chữ g như kính lúp nhỏ, soi gà con ra sao!" },
-  "h": { on: "cái ghế", name: "Bạn H", say: "hờ", obj: "🪑", c: "#a78bfa", rhyme: "Chữ h như cái ghế cao, em ngồi nghỉ chân nào!" }
+  "h": { on: "cái ghế", name: "Bạn H", say: "hờ", obj: "🪑", c: "#a78bfa", rhyme: "Chữ h như cái ghế cao, em ngồi nghỉ chân nào!" },
+  "m": { on: "hai ngọn núi", name: "Bạn M", say: "mờ", obj: "⛰️", c: "#f87171", rhyme: "Chữ m như hai ngọn núi nhỏ, đứng cạnh nhau!" },
+  "n": { on: "cây cầu", name: "Bạn N", say: "nờ", obj: "🌉", c: "#fb923c", rhyme: "Chữ n như một cây cầu vòm, bắc qua dòng sông!" },
+  "t": { on: "cái búa", name: "Bạn T", say: "tờ", obj: "🔨", c: "#34d399", rhyme: "Chữ t như cái búa nhỏ, có thanh ngang ở trên!" },
+  "l": { on: "cái thước", name: "Bạn L", say: "lờ", obj: "📏", c: "#60a5fa", rhyme: "Chữ l như cái thước thẳng, đứng cao cao!" }
 };

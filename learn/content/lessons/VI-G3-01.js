@@ -8,97 +8,103 @@ window.LearnLessons.reg({
   "screens": [
     {
       "k": "say",
-      "t": "Hôm nay mình học: Đọc văn bản.",
-      "art": "📖"
+      "t": "Đọc bài: Chú chim sâu. Sáng nào, chim sâu cũng bay vào vườn nhà bà Lan.",
+      "art": "🐦 Chú chim sâu"
     },
     {
       "k": "say",
-      "t": "Khi đọc văn bản, em tìm: ai, làm gì, ở đâu, khi nào.",
-      "art": "📖"
+      "t": "Chú bắt sâu trên những luống cải. Nhờ vậy, rau trong vườn xanh tốt.",
+      "art": "🥬 Vườn cải"
     },
     {
       "k": "say",
-      "t": "Ý chính là điều văn bản nói đến nhiều nhất.",
-      "art": "📖"
+      "t": "Bà Lan rất vui, rắc hạt kê cho chim. Chiều về, chim hót líu lo trên cành.",
+      "art": "🎶 Chim hót"
     },
     {
       "k": "choose",
-      "t": "\"Em nhặt rác bỏ vào thùng.\" Em làm gì?",
+      "t": "Chim sâu bay vào vườn nhà ai?",
       "opts": [
-        "Nhặt rác",
-        "Đá bóng",
-        "Vẽ tranh"
+        "Bà Lan",
+        "Cô Mai",
+        "Bác nông dân"
       ],
       "ok": 0,
-      "yes": "Đúng rồi! Đáp án là Nhặt rác.",
-      "no": "Tìm từ chỉ việc làm."
+      "yes": "Đúng! Vườn nhà bà Lan.",
+      "no": "Nhớ lại câu đầu của bài.",
+      "art": "🏡"
     },
     {
       "k": "choose",
-      "t": "\"Sáng nay, Nam đến trường.\" Nam đến trường lúc nào?",
+      "t": "Chim sâu làm gì trên luống cải?",
       "opts": [
-        "Tối qua",
-        "Chiều mai",
-        "Sáng nay"
+        "Làm tổ",
+        "Ăn hạt kê",
+        "Bắt sâu"
       ],
       "ok": 2,
-      "yes": "Đúng rồi! Đáp án là Sáng nay.",
-      "no": "Hỏi khi nào thì tìm từ chỉ thời gian."
+      "yes": "Đúng! Chú bắt sâu.",
+      "no": "Tìm việc chú làm ở đoạn giữa.",
+      "art": "🐛"
     },
     {
       "k": "choose",
-      "t": "\"Mèo ngủ trên ghế.\" Mèo ở đâu?",
+      "t": "Chim sâu đến vườn vào lúc nào?",
       "opts": [
-        "Dưới bàn",
-        "Ngoài sân",
-        "Trên ghế"
+        "Mỗi buổi tối",
+        "Suốt cả ngày",
+        "Mỗi buổi sáng"
       ],
       "ok": 2,
-      "yes": "Đúng rồi! Đáp án là Trên ghế.",
-      "no": "Hỏi ở đâu thì tìm nơi chốn."
+      "yes": "Đúng! Sáng nào chim cũng đến.",
+      "no": "Câu đầu có từ chỉ thời gian.",
+      "art": "🌅"
     },
     {
       "k": "sum",
       "t": "Em nhớ nhé!",
       "pts": [
-        "Tìm ai, làm gì, ở đâu, khi nào",
-        "Ý chính là điều nói nhiều nhất"
+        "Tìm ai, làm gì, ở đâu, khi nào trong bài",
+        "Ý chính là điều bài nói nhiều nhất"
       ]
     }
   ],
   "tryit": [
     {
-      "q": "\"Lan giúp mẹ rửa bát. Mẹ khen Lan.\" Lan là người thế nào?",
+      "q": "Nhờ đâu rau trong vườn xanh tốt?",
       "opts": [
-        "Lười biếng",
-        "Hay khóc",
-        "Chăm chỉ"
+        "Nhờ bà tưới nước",
+        "Nhờ trời mưa",
+        "Nhờ chim bắt sâu"
       ],
       "ok": 2,
-      "hint": "Nghĩ về việc Lan làm.",
-      "yes": "Đúng rồi!"
+      "hint": "Từ \"nhờ vậy\" nối với việc chim làm.",
+      "yes": "Đúng! Sâu hết thì rau tốt.",
+      "art": "🥬"
     },
     {
-      "q": "Muốn tìm nhân vật trong truyện, ta hỏi gì?",
+      "q": "Ý chính của bài là gì?",
       "opts": [
-        "Bao nhiêu?",
-        "Mấy giờ?",
-        "Ai?"
+        "Bà Lan trồng rau cải",
+        "Chim hót trên cành",
+        "Chim sâu giúp vườn rau"
       ],
       "ok": 2,
-      "hint": "Nhân vật là người hay con vật.",
-      "yes": "Đúng rồi!"
+      "hint": "Ý chính là điều bài nói nhiều nhất.",
+      "yes": "Đúng! Cả bài nói về chim giúp vườn.",
+      "art": "💡"
     },
     {
-      "q": "\"Trời mưa to. Em mang ô.\" Vì sao em mang ô?",
+      "q": "Vì sao bà Lan rắc hạt kê cho chim?",
       "opts": [
-        "Vì trời mưa",
-        "Vì trời nắng",
-        "Vì đi chợ"
+        "Bà quý và biết ơn chim",
+        "Bà muốn bắt chim",
+        "Bà định nấu cháo kê"
       ],
       "ok": 0,
-      "hint": "Nối hai câu với nhau.",
-      "yes": "Đúng rồi!"
+      "hint": "Nghĩ xem bà thấy thế nào về chú chim.",
+      "yes": "Đúng! Bà biết ơn chim.",
+      "art": "🌾"
     }
   ]
 });

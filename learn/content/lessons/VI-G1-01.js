@@ -21,6 +21,11 @@ window.LearnLessons.reg({
    "art": "c + a = ca\nm + a = ma"
   },
   {
+   "k": "say",
+   "t": "Thêm dấu sắc vào trên chữ a: ca thành cá.",
+   "art": "ca  →  cá"
+  },
+  {
    "k": "choose",
    "t": "Ghép thành tiếng gì?",
    "opts": [
@@ -50,25 +55,30 @@ window.LearnLessons.reg({
    "k": "choose",
    "t": "Chọn chữ đúng cho hình.",
    "opts": [
-    "nhà",
-    "nho",
-    "nhớ"
+    "bố",
+    "bờ",
+    "bê"
    ],
    "ok": 0,
-   "yes": "Giỏi quá! Ngôi nhà.",
-   "no": "Chỗ mình ở là gì?",
-   "art": "🏠"
+   "yes": "Giỏi quá! Bố.",
+   "no": "Người đàn ông là ba, là bố.",
+   "art": "👨"
+  },
+  {
+   "k": "say",
+   "t": "a + n = an. b + an = ban.",
+   "art": "a + n = an\nb + an = ban"
   },
   {
    "k": "choose",
    "t": "Tiếng nào có vần an?",
    "opts": [
-    "bàn",
+    "ban",
     "bố",
-    "em"
+    "be"
    ],
    "ok": 0,
-   "yes": "Đúng rồi! Tiếng bàn có vần an.",
+   "yes": "Đúng rồi! Tiếng ban có vần an.",
    "no": "Vần an có a rồi đến n.",
    "art": "an"
   },
@@ -77,7 +87,7 @@ window.LearnLessons.reg({
    "t": "Em nhớ nhé!",
    "pts": [
     "Chữ cái ghép thành tiếng",
-    "Tiếng ghép thành từ",
+    "Dấu sắc đặt trên chữ: ca thành cá",
     "Đọc to từng tiếng một"
    ]
   }
@@ -92,7 +102,7 @@ window.LearnLessons.reg({
    ],
    "ok": 0,
    "hint": "Đọc chậm: mờ, e, me.",
-   "yes": "Đúng rồi!",
+   "yes": "Giỏi quá! m và e thành me.",
    "art": "m + e = ❓"
   },
   {
@@ -100,11 +110,11 @@ window.LearnLessons.reg({
    "opts": [
     "cơm",
     "cam",
-    "côm"
+    "cớm"
    ],
    "ok": 0,
    "hint": "Món ăn trong bát của em.",
-   "yes": "Đúng rồi!",
+   "yes": "Hay quá! Cơm.",
    "art": "🍚"
   },
   {
@@ -116,7 +126,7 @@ window.LearnLessons.reg({
    ],
    "ok": 0,
    "hint": "Đọc chậm: tờ, ô, tô.",
-   "yes": "Đúng rồi!",
+   "yes": "Đúng rồi! t và ô thành tô.",
    "art": "t + ô = ❓"
   }
  ]

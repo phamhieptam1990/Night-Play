@@ -8,97 +8,110 @@ window.LearnLessons.reg({
   "screens": [
     {
       "k": "say",
-      "t": "Hôm nay mình học: Nghe (Listening).",
-      "art": "🔤"
+      "t": "Nghe giờ giấc: I get up at six là em dậy lúc sáu giờ.",
+      "art": "⏰ at six"
     },
     {
       "k": "say",
-      "t": "Nghe lời nói ngắn rồi tìm thông tin chính.",
-      "art": "🔤"
+      "t": "Nghe nơi chốn và phương tiện: live in là sống ở, by bike là bằng xe đạp.",
+      "art": "🏠 live in · 🚲 by bike"
     },
     {
       "k": "say",
-      "t": "Chú ý giờ giấc, nơi chốn và việc làm.",
-      "art": "🔤"
+      "t": "Nghe việc làm và thời tiết: can swim là biết bơi, sunny là trời nắng.",
+      "art": "🏊 can swim · ☀️ sunny"
     },
     {
       "k": "choose",
-      "t": "I get up at six. Mấy giờ bạn dậy?",
+      "t": "Bạn nhỏ dậy lúc mấy giờ?",
       "opts": [
         "6 giờ",
         "7 giờ",
         "5 giờ"
       ],
       "ok": 0,
-      "yes": "Đúng rồi! Đáp án là 6 giờ.",
-      "no": "Nghe lại từ khoá trong câu tiếng Anh, rồi nghĩ nghĩa của nó."
+      "yes": "Đúng! at six = 6 giờ.",
+      "no": "Nghe số đứng sau chữ at.",
+      "art": "⏰",
+      "listen": "I get up at six."
     },
     {
       "k": "choose",
-      "t": "He goes to school by bike. Bạn ấy đi bằng gì?",
+      "t": "Bạn ấy đi học bằng gì?",
       "opts": [
         "Xe buýt",
         "Đi bộ",
         "Xe đạp"
       ],
       "ok": 2,
-      "yes": "Đúng rồi! Đáp án là Xe đạp.",
-      "no": "Nghe lại từ khoá trong câu tiếng Anh, rồi nghĩ nghĩa của nó."
+      "yes": "Đúng! by bike = bằng xe đạp.",
+      "no": "Nghe từ đứng sau chữ by.",
+      "art": "🚲",
+      "listen": "He goes to school by bike."
     },
     {
       "k": "choose",
-      "t": "She can swim. Bạn ấy biết làm gì?",
+      "t": "Bạn ấy biết làm gì?",
       "opts": [
         "Hát",
         "Vẽ",
         "Bơi"
       ],
       "ok": 2,
-      "yes": "Đúng rồi! Đáp án là Bơi.",
-      "no": "Nghe lại từ khoá trong câu tiếng Anh, rồi nghĩ nghĩa của nó."
+      "yes": "Đúng! can swim = biết bơi.",
+      "no": "Nghe động từ đứng sau chữ can.",
+      "art": "🏊",
+      "listen": "She can swim."
     },
     {
       "k": "sum",
       "t": "Em nhớ nhé!",
       "pts": [
-        "Nghe giờ, nơi chốn, việc làm",
-        "Chọn thông tin đúng"
+        "Nghe giờ sau chữ at, phương tiện sau chữ by",
+        "Nơi chốn sau live in, việc làm sau can",
+        "Chọn thông tin khớp câu đã nghe"
       ]
     }
   ],
   "tryit": [
     {
-      "q": "There are three books. Có mấy quyển sách?",
+      "q": "Có mấy quyển sách?",
       "opts": [
         "3",
         "4",
         "2"
       ],
       "ok": 0,
-      "hint": "Nghe lại từ khoá trong câu tiếng Anh, rồi nghĩ nghĩa của nó.",
-      "yes": "Đúng rồi!"
+      "hint": "Nghe số đứng sau chữ are.",
+      "yes": "Đúng! three = 3.",
+      "art": "📚",
+      "listen": "There are three books."
     },
     {
-      "q": "I live in Hanoi. Bạn sống ở đâu?",
+      "q": "Bạn nhỏ sống ở đâu?",
       "opts": [
         "Hà Nội",
         "Huế",
         "Đà Nẵng"
       ],
       "ok": 0,
-      "hint": "Nghe lại từ khoá trong câu tiếng Anh, rồi nghĩ nghĩa của nó.",
-      "yes": "Đúng rồi!"
+      "hint": "Nghe tên thành phố sau chữ in.",
+      "yes": "Đúng! Hanoi = Hà Nội.",
+      "art": "🏙️",
+      "listen": "I live in Hanoi."
     },
     {
-      "q": "It is sunny today. Thời tiết thế nào?",
+      "q": "Thời tiết thế nào?",
       "opts": [
         "Gió",
         "Nắng",
         "Mưa"
       ],
       "ok": 1,
-      "hint": "Nghe lại từ khoá trong câu tiếng Anh, rồi nghĩ nghĩa của nó.",
-      "yes": "Đúng rồi!"
+      "hint": "Trong sunny có chữ sun là mặt trời.",
+      "yes": "Đúng! sunny = trời nắng.",
+      "art": "☀️",
+      "listen": "It is sunny today."
     }
   ]
 });

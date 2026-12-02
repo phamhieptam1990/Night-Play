@@ -8,17 +8,12 @@ window.LearnLessons.reg({
   "screens": [
     {
       "k": "say",
-      "t": "Hôm nay mình học: Viết đoạn ngắn.",
+      "t": "Đoạn văn gồm vài câu cùng nói về một việc hay một người.",
       "art": "📖"
     },
     {
       "k": "say",
-      "t": "Đoạn văn ngắn gồm vài câu nói về một việc hay một người.",
-      "art": "📖"
-    },
-    {
-      "k": "say",
-      "t": "Đầu câu viết hoa, cuối câu có dấu chấm.",
+      "t": "Đầu câu viết hoa. Chữ đầu đoạn văn viết lùi vào một ô.",
       "art": "📖"
     },
     {
@@ -30,31 +25,31 @@ window.LearnLessons.reg({
         "Em đi học"
       ],
       "ok": 0,
-      "yes": "Đúng rồi! Đáp án là Em đi học..",
+      "yes": "Đúng rồi! Đáp án là Em đi học.",
       "no": "Chữ đầu câu viết hoa, cuối câu có dấu chấm."
     },
     {
       "k": "choose",
-      "t": "Cuối câu kể ta dùng dấu gì?",
+      "t": "Câu nào nên đứng cạnh \"Mẹ nấu cơm.\" trong một đoạn?",
       "opts": [
-        "Dấu chấm",
-        "Dấu hỏi",
-        "Dấu phẩy"
+        "Bố rửa rau giúp mẹ.",
+        "Con voi ở sở thú.",
+        "Trời rộng và xanh."
       ],
       "ok": 0,
-      "yes": "Đúng rồi! Đáp án là Dấu chấm.",
-      "no": "Câu kể dùng để kể hoặc tả: nó kết thúc thế nào?"
+      "yes": "Đúng rồi! Đáp án là Bố rửa rau giúp mẹ.",
+      "no": "Các câu trong đoạn nói về cùng một việc."
     },
     {
       "k": "choose",
       "t": "Câu nào nói về con mèo?",
       "opts": [
-        "Em đi học.",
+        "Bé đi học.",
         "Mẹ nấu cơm.",
         "Con mèo ngủ trên ghế."
       ],
       "ok": 2,
-      "yes": "Đúng rồi! Đáp án là Con mèo ngủ trên ghế..",
+      "yes": "Đúng rồi! Đáp án là Con mèo ngủ trên ghế.",
       "no": "Tìm câu có từ mèo."
     },
     {
@@ -97,7 +92,7 @@ window.LearnLessons.reg({
         "Sát lề trái"
       ],
       "ok": 1,
-      "hint": "Chữ đầu đoạn thường lùi vào.",
+      "hint": "Nhớ chữ đầu đoạn văn viết thế nào.",
       "yes": "Đúng rồi!"
     }
   ]

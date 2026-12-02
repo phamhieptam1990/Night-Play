@@ -8,11 +8,6 @@ window.LearnLessons.reg({
   "screens": [
     {
       "k": "say",
-      "t": "Hôm nay mình học: Nói và nghe.",
-      "art": "📖"
-    },
-    {
-      "k": "say",
       "t": "Khi kể chuyện, em kể đúng thứ tự: mở đầu, diễn biến, kết thúc.",
       "art": "📖"
     },
@@ -42,15 +37,15 @@ window.LearnLessons.reg({
         "Không biết."
       ],
       "ok": 0,
-      "yes": "Đúng rồi! Đáp án là Em thích vì truyện vui..",
+      "yes": "Đúng rồi! Đáp án là Em thích vì truyện vui.",
       "no": "Có chữ vì là có lý do."
     },
     {
       "k": "choose",
       "t": "Muốn bạn hiểu, ta nên nói thế nào?",
       "opts": [
-        "Rất nhỏ",
-        "Lộn xộn",
+        "Thật dài dòng",
+        "Thật nhanh",
         "Rõ ràng, có thứ tự"
       ],
       "ok": 2,
@@ -68,14 +63,14 @@ window.LearnLessons.reg({
   ],
   "tryit": [
     {
-      "q": "Khi bạn đang kể, em có thể?",
+      "q": "Khi bạn kể xong, em nên làm gì?",
       "opts": [
-        "Cắt lời liên tục",
+        "Nói sang chuyện khác",
         "Hỏi lại điều chưa rõ",
-        "Đòi đổi chuyện"
+        "Chê chuyện bạn kể"
       ],
       "ok": 1,
-      "hint": "Hỏi sau khi bạn kể xong.",
+      "hint": "Kể xong rồi mới đến lượt em.",
       "yes": "Đúng rồi!"
     },
     {
@@ -92,8 +87,8 @@ window.LearnLessons.reg({
     {
       "q": "Khi trao đổi ý kiến, em cần?",
       "opts": [
-        "Quát bạn",
-        "Bỏ đi",
+        "Chỉ nghe ý của mình",
+        "Nói thay bạn",
         "Tôn trọng ý bạn"
       ],
       "ok": 2,

@@ -90,6 +90,17 @@
         return out;
       }; LT.mix.guarded = true;
     }
+    /* câu có đoạn đọc hiểu dài (q.set): xếp cả bộ 2–4 câu của đoạn đó liền nhau (vòng 5 câu: tối đa 3 câu), mỗi vòng chỉ một đoạn */
+    function groupSets(list, grade, lang, used) {
+      var i = -1; list.forEach(function (q, k) { if (i < 0 && q.set) i = k; }); if (i < 0) return list;
+      var id = list[i].set, ms = EP.setQs(id, grade, { lang: lang, used: used }); if (ms.length < 2) return list;
+      ms = ms.slice(0, Math.min(list.length, list.length <= 5 ? 3 : 4));
+      var gone = [], others = list.filter(function (q, k) { if (k !== i && q.set === id) { gone.push(q.skill); return false; } return k !== i; });
+      var s = Math.min(i, list.length - ms.length, others.length), out = others.slice(0, s).concat(ms, others.slice(s));
+      while (out.length > list.length) out.splice(out.length - 1, 1);
+      while (out.length < list.length) out.push(make(gone.pop() || list[0].skill, { lang: lang, grade: grade, used: used }));
+      return out;
+    }
     /* một vòng hoàn chỉnh: n câu đã sinh, không lặp câu dựng sẵn, không lặp đề/từ.
        opts = { lang, n (1–40; vòng thường 5, "Luyện nhiều hơn" 10/20, đề tổng hợp 30), topic, focus: "weak" = ưu tiên kỹ năng yếu, "hard" = ưu tiên kỹ năng khó } */
     function round(subj, grade, opts) {
@@ -98,7 +109,7 @@
         var q, tries = 0; do { q = make(p.skill, { lang: lang, grade: grade, used: used }); tries++; } while (tries < 8 && clashAny(q, list));
         list.push(q);
       });
-      return list;
+      return groupSets(list, grade, lang, used);
     }
 
     EP.candidates = candidates; EP.planRound = planRound; EP.weakSkills = weakSkills; EP.round = round;

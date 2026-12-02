@@ -7,7 +7,7 @@ window.LearnLessons.reg({
  "screens": [
   {
    "k": "say",
-   "t": "Cùng học từ mới: số, màu sắc và gia đình. Chạm để nghe!",
+   "t": "Cùng học từ mới: số một, hai, ba, màu sắc và gia đình. Chạm để nghe!",
    "en": [
     "one",
     "two",
@@ -16,7 +16,7 @@ window.LearnLessons.reg({
   },
   {
    "k": "say",
-   "t": "Màu đỏ là red, màu xanh là blue, màu vàng là yellow.",
+   "t": "Màu đỏ là red, màu xanh dương là blue, màu vàng là yellow.",
    "art": "🔴  🔵  🟡",
    "en": [
     "red",
@@ -80,7 +80,8 @@ window.LearnLessons.reg({
    "t": "Mẹ tiếng Anh là gì?",
    "opts": [
     "mom",
-    "dad"
+    "dad",
+    "red"
    ],
    "ok": 0,
    "yes": "Đúng rồi! Mom là mẹ.",
@@ -108,20 +109,21 @@ window.LearnLessons.reg({
    ],
    "ok": 0,
    "hint": "Màu của mặt trời.",
-   "yes": "Đúng rồi!",
+   "yes": "Giỏi quá! Yellow là màu vàng.",
    "art": "🟡",
    "optlang": "en"
   },
   {
-   "q": "Mẹ tiếng Anh là gì?",
+   "q": "Ba tiếng Anh là gì?",
    "opts": [
+    "dad",
     "mom",
-    "dad"
+    "blue"
    ],
    "ok": 0,
-   "hint": "Mẹ là mom.",
-   "yes": "Đúng rồi!",
-   "art": "👩",
+   "hint": "Ba là dad.",
+   "yes": "Đúng rồi! Dad là ba.",
+   "art": "👨",
    "optlang": "en"
   },
   {
@@ -133,7 +135,7 @@ window.LearnLessons.reg({
    ],
    "ok": 0,
    "hint": "Đếm: one, two, ...",
-   "yes": "Đúng rồi!",
+   "yes": "Hay quá! Three là số ba.",
    "art": "🍎🍎🍎",
    "optlang": "en"
   }

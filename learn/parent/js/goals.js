@@ -29,7 +29,7 @@ function goals(){
         ? ' class="on"' : "") + "></i>").join("") + "</span></span></div>").join("") + "</div></details>";
   }).join("") + "</div>").join("");
   $("goals").innerHTML = h;
-  $("goals").querySelectorAll("[data-g]").forEach(b => b.onclick = () => { gsel = +b.dataset.g; goals(); });
+  $("goals").querySelectorAll("[data-g]").forEach(b => b.onclick = () => { gsel = +b.dataset.g; goals(); if(window.weekReport) weekReport(); });
 }
 function dayLabel(d){
   const u = U(), y = new Date(); y.setDate(y.getDate() - 1);

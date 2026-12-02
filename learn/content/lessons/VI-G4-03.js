@@ -31,21 +31,21 @@ window.LearnLessons.reg({
       ],
       "ok": 0,
       "yes": "Đúng! Mở bài.",
-      "no": "Phần đầu tiên của bài.",
-      "art": "①"
+      "no": "Phần này mở đầu bài văn.",
+      "art": "[Mở] → Thân → Kết"
     },
     {
       "k": "choose",
       "t": "Từ nào là động từ?",
       "opts": [
-        "bàn",
+        "sách",
         "chạy",
         "đẹp"
       ],
       "ok": 1,
       "yes": "Đúng! Chạy.",
       "no": "Động từ chỉ việc làm.",
-      "art": "chạy · đẹp · bàn"
+      "art": "🏃"
     },
     {
       "k": "choose",
@@ -58,7 +58,7 @@ window.LearnLessons.reg({
       "ok": 1,
       "yes": "Đúng! Đẹp.",
       "no": "Tính từ chỉ đặc điểm, màu sắc, hình dáng.",
-      "art": "đẹp · chạy · bút"
+      "art": "🌸"
     },
     {
       "k": "sum",
@@ -74,12 +74,12 @@ window.LearnLessons.reg({
     {
       "q": "Điền ch hay tr: bầu __ời.",
       "opts": [
-        "th",
+        "tl",
         "tr",
         "ch"
       ],
       "ok": 1,
-      "hint": "Nghĩ đến nơi có mây và mặt trời.",
+      "hint": "Khoảng không trên đầu, có mây bay.",
       "yes": "Đúng! bầu trời.",
       "art": "bầu __ời"
     },
@@ -105,7 +105,7 @@ window.LearnLessons.reg({
       "ok": 1,
       "hint": "Phần ở giữa, dài nhất.",
       "yes": "Đúng! Thân bài.",
-      "art": "②"
+      "art": "Mở → [Thân] → Kết"
     }
   ]
 });

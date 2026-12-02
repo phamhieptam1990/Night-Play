@@ -38,7 +38,7 @@ window.LearnLessons.reg({
   {
    "k": "meet",
    "sym": "b",
-   "t": "Gặp bạn b nè! Chạm vào bạn để chào nhé!"
+   "t": "Gặp bạn b nè! Bạn b có cây gậy bên trái. Chạm vào bạn để chào nhé!"
   },
   {
    "k": "trace",
@@ -58,7 +58,7 @@ window.LearnLessons.reg({
   {
    "k": "meet",
    "sym": "d",
-   "t": "Gặp bạn d nè! Chạm vào bạn để chào nhé!"
+   "t": "Gặp bạn d nè! Bạn d có cây gậy bên phải. Chạm vào bạn để chào nhé!"
   },
   {
    "k": "trace",
@@ -102,7 +102,7 @@ window.LearnLessons.reg({
   {
    "k": "meet",
    "sym": "đ",
-   "t": "Gặp bạn đ nè! Chạm vào bạn để chào nhé!"
+   "t": "Gặp bạn đ nè! Bạn đ là bạn d có thêm gạch ngang. Chạm vào bạn để chào nhé!"
   },
   {
    "k": "trace",
@@ -169,8 +169,8 @@ window.LearnLessons.reg({
    "done": "Giỏi quá! Em nhớ mặt các bạn rồi!",
    "rounds": [
     {
-     "say": "Bạn nào cầm chú gấu?",
-     "art": "🐻",
+     "say": "Bạn nào cầm quả bóng bay?",
+     "art": "🎈",
      "opts": [
       "b",
       "g",
@@ -179,8 +179,8 @@ window.LearnLessons.reg({
      "ok": 0
     },
     {
-     "say": "Bạn nào cầm mặt trăng?",
-     "art": "🌙",
+     "say": "Bạn nào cầm con cua?",
+     "art": "🦀",
      "opts": [
       "c",
       "đ",
@@ -189,8 +189,8 @@ window.LearnLessons.reg({
      "ok": 0
     },
     {
-     "say": "Bạn nào cầm cái trống?",
-     "art": "🥁",
+     "say": "Bạn nào cầm con dê?",
+     "art": "🐐",
      "opts": [
       "d",
       "h",
@@ -199,8 +199,8 @@ window.LearnLessons.reg({
      "ok": 0
     },
     {
-     "say": "Bạn nào cầm cái cửa?",
-     "art": "🚪",
+     "say": "Bạn nào cầm cái đèn?",
+     "art": "💡",
      "opts": [
       "đ",
       "h",
@@ -209,8 +209,8 @@ window.LearnLessons.reg({
      "ok": 0
     },
     {
-     "say": "Bạn nào cầm kính lúp?",
-     "art": "🔍",
+     "say": "Bạn nào cầm con gà?",
+     "art": "🐔",
      "opts": [
       "g",
       "b",
@@ -219,8 +219,8 @@ window.LearnLessons.reg({
      "ok": 0
     },
     {
-     "say": "Bạn nào cầm cái ghế?",
-     "art": "🪑",
+     "say": "Bạn nào cầm bông hoa?",
+     "art": "🌺",
      "opts": [
       "h",
       "b",
@@ -310,40 +310,40 @@ window.LearnLessons.reg({
  ],
  "tryit": [
   {
-   "q": "Bạn nào là chú gấu?",
-   "art": "🐻",
+   "q": "Bạn nào cầm quả bóng bay?",
+   "art": "🎈",
    "opts": [
     "b",
     "d",
     "h"
    ],
    "ok": 0,
-   "hint": "Chữ b như chú gấu bên cây gậy.",
-   "yes": "Đúng rồi!"
+   "hint": "Bạn b có cây gậy bên trái.",
+   "yes": "Đúng rồi! Bóng bay bắt đầu bằng b."
   },
   {
-   "q": "Bạn nào là mặt trăng?",
-   "art": "🌙",
+   "q": "Bạn nào cầm con cua?",
+   "art": "🦀",
    "opts": [
     "c",
     "g",
     "o"
    ],
    "ok": 0,
-   "hint": "Chữ c như trăng khuyết.",
-   "yes": "Đúng rồi!"
+   "hint": "Cua bắt đầu bằng cờ. Chữ c cong như càng cua.",
+   "yes": "Giỏi quá! Cua bắt đầu bằng c."
   },
   {
-   "q": "Bạn nào là cái trống?",
-   "art": "🥁",
+   "q": "Bạn nào cầm con dê?",
+   "art": "🐐",
    "opts": [
     "d",
     "đ",
     "b"
    ],
    "ok": 0,
-   "hint": "Chữ d như cái trống có cán.",
-   "yes": "Đúng rồi!"
+   "hint": "Bạn d có cây gậy bên phải, không có gạch ngang.",
+   "yes": "Hay quá! Dê bắt đầu bằng d."
   }
  ]
 });

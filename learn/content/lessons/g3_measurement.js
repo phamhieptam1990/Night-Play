@@ -18,8 +18,8 @@ window.LearnLessons.reg({
     },
     {
       "k": "say",
-      "t": "Thời gian: từ 7 giờ đến 9 giờ là 2 giờ. Tiền: cộng các số lại.",
-      "art": "9 − 7 = 2 giờ"
+      "t": "Thời gian: từ 7 giờ đến 9 giờ là 2 giờ. Tiền: 5 000 đồng + 2 000 đồng = 7 000 đồng.",
+      "art": "9 − 7 = 2 giờ\n5 000 + 2 000 = 7 000"
     },
     {
       "k": "choose",
@@ -88,7 +88,7 @@ window.LearnLessons.reg({
       "opts": [
         "20 000 đồng",
         "4 000 đồng",
-        "96 000 đồng"
+        "14 000 đồng"
       ],
       "ok": 0,
       "hint": "Mua cả hai thì cộng.",
@@ -96,7 +96,7 @@ window.LearnLessons.reg({
       "art": "12 000 + 8 000"
     },
     {
-      "q": "Học từ 7 giờ đến 11 giờ. Học mấy giờ?",
+      "q": "Học từ 7 giờ đến 11 giờ. Em học trong mấy giờ?",
       "opts": [
         "3 giờ",
         "4 giờ",

@@ -76,7 +76,7 @@ window.LearnLessons.reg({
       "opts": [
         "Số bằng 0",
         "Số lớn nhất",
-        "Số nhỏ nhất"
+        "Số bé nhất"
       ],
       "ok": 1,
       "hint": "Cột càng cao thì số càng lớn.",

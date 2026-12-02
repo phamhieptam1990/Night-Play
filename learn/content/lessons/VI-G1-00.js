@@ -15,7 +15,7 @@ window.LearnLessons.reg({
     ],
     [
      "ă",
-     "ă"
+     "á"
     ],
     [
      "â",
@@ -48,7 +48,7 @@ window.LearnLessons.reg({
   {
    "k": "meet",
    "sym": "ă",
-   "t": "Gặp bạn ă nè! Chạm vào bạn để chào nhé!"
+   "t": "Gặp bạn ă nè! Bạn ă có cái bát úp trên đầu. Chạm vào bạn để chào nhé!"
   },
   {
    "k": "trace",
@@ -58,7 +58,7 @@ window.LearnLessons.reg({
   {
    "k": "meet",
    "sym": "â",
-   "t": "Gặp bạn â nè! Chạm vào bạn để chào nhé!"
+   "t": "Gặp bạn â nè! Bạn â đọc là ớ. Chạm vào bạn để chào nhé!"
   },
   {
    "k": "trace",
@@ -89,7 +89,7 @@ window.LearnLessons.reg({
      "ok": 0
     },
     {
-     "say": "Bạn ớ đâu nào?",
+     "say": "Bạn â đâu nào?",
      "opts": [
       "â",
       "ă",
@@ -209,8 +209,8 @@ window.LearnLessons.reg({
      "ok": 0
     },
     {
-     "say": "Bạn nào cầm mũ đầu bếp?",
-     "art": "👨‍🍳",
+     "say": "Bạn nào cầm cái ô che mưa?",
+     "art": "☂️",
      "opts": [
       "ô",
       "ơ",
@@ -259,7 +259,7 @@ window.LearnLessons.reg({
      "ok": 0
     },
     {
-     "say": "Bạn ớ đâu nào?",
+     "say": "Bạn â đâu nào?",
      "opts": [
       "â",
       "a",
@@ -313,11 +313,11 @@ window.LearnLessons.reg({
    "opts": [
     "a",
     "o",
-    "e"
+    "ă"
    ],
    "ok": 0,
-   "hint": "Chữ a tròn như quả táo.",
-   "yes": "Đúng rồi!"
+   "hint": "Chữ a có cái đuôi nhỏ bên phải, như cuống táo.",
+   "yes": "Đúng rồi! Bạn a cầm quả táo."
   },
   {
    "q": "Bạn nào cầm quả bóng?",
@@ -328,20 +328,20 @@ window.LearnLessons.reg({
     "a"
    ],
    "ok": 0,
-   "hint": "Chữ o tròn như quả bóng.",
-   "yes": "Đúng rồi!"
+   "hint": "Chữ o tròn, không có đuôi.",
+   "yes": "Giỏi quá! Bạn o cầm quả bóng."
   },
   {
-   "q": "Bạn nào đội mũ đầu bếp?",
-   "art": "👨‍🍳",
+   "q": "Bạn nào cầm cái ô?",
+   "art": "☂️",
    "opts": [
     "ô",
     "ơ",
     "o"
    ],
    "ok": 0,
-   "hint": "Bạn ô đội mũ bếp, nấu món ngon.",
-   "yes": "Đúng rồi!"
+   "hint": "Bạn ô che mưa bằng cái ô.",
+   "yes": "Hay quá! Đó là bạn ô."
   }
  ]
 });

@@ -118,3 +118,5 @@ body.scn .top{width:100%;left:0;right:0}
 /* thẻ NHÓM HÌNH (props.js: class .emo): lưới cột × hàng, cỡ theo ô, không cắt */
 .scn .ob.emo .tx{display:grid;grid-template-columns:repeat(var(--ec),auto);justify-content:center;align-content:center;gap:0 .08em;overflow:visible;line-height:1.05;font-size:calc(var(--ow)*var(--ef))}
 .scn .ob.emo .tx .eg{display:block;text-align:center}
+/* chữ nhấn trong thẻ câu hỏi kính tối: vàng sáng (tương phản ~5:1 trên nền kính tối) thay hồng #d9467a khó đọc */
+body.scn .qcard .qt em{color:#FFE066;text-shadow:0 1px 2px rgba(0,0,0,.45)}

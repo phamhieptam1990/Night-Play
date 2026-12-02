@@ -8,7 +8,7 @@
     var qk = (K.q.get("qk") || "").split(",").filter(Boolean);   /* ?qk=tf,match,... xem thử từng kiểu câu (chỉ để duyệt) */
     if (LT && qk.length) bank = base.map(function (x, i) { var k = qk[i % qk.length];
       return (k === "pop" ? LT.asPop(x, lang) : k === "typein" ? LT.asTypein(x, lang) : LT.make(k, subj, grade, lang)) || x; });
-    else if (LT) { try { bank = LT.mix(base.slice(0, 5), subj, grade, lang, 3); } catch (e) { bank = base; } }
+    else if (LT) { try { bank = LT.mix(base.slice(0, 5), subj, grade, lang, 3); base.forEach(function (x, i) { if (x && x.rv && i < bank.length) bank[i] = x; }); } catch (e) { bank = base; } }   /* câu ÔN LẠI (personal/review.js) giữ nguyên, không bị trộn kiểu */
     if (grade <= 2 && bank.length > 1) {
       var load = function (b) { return String(b.q || "").replace(/<[^>]+>/g, "").replace(/\p{Extended_Pictographic}/gu, "").length; };
       var k = bank.reduce(function (m, b, i) { return load(b) < load(bank[m]) ? i : m; }, 0); if (k > 0) bank = [bank[k]].concat(bank.filter(function (x, i) { return i !== k; }));

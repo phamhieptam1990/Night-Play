@@ -23,6 +23,11 @@
       "grades": {
         "1": {"overview": "Làm quen chữ viết, âm và tiếng; đọc và viết ban đầu", "topics": [
           {"id": "VI-G1-01", "name": "Âm, chữ và vần", "outcome": "Nhận diện chữ cái, âm và các kiểu vần đã học; ghép tiếng và đọc từ/câu ngắn phù hợp."},
+          {"id": "VI-G1-01b", "name": "Ghép chữ thành tiếng: ba, ca, bà, cá", "outcome": "Ghép âm đầu với nguyên âm thành tiếng; thêm dấu thanh; đọc to tiếng vừa ghép."},
+          {"id": "VI-G1-01c", "name": "Vần đơn giản: an, am, on, ơn", "outcome": "Nhận biết vần đơn giản (an, am, on, ơn); ghép âm đầu với vần thành tiếng."},
+          {"id": "VI-G1-01d", "name": "Đọc từ hai tiếng có hình", "outcome": "Đọc từng tiếng rồi đọc cả từ hai tiếng quen thuộc, nối từ với hình."},
+          {"id": "VI-G1-01e", "name": "Đọc câu ngắn có hình", "outcome": "Đọc câu ngắn 3–4 từ có hình; biết đầu câu viết hoa, cuối câu có dấu chấm."},
+          {"id": "VI-G1-01f", "name": "Tập viết nét: o, c, u, h, b", "outcome": "Tô theo nét cơ bản (cong kín, cong hở, móc, khuyết) để viết các chữ o, c, u, h, b."},
           {"id": "VI-G1-02", "name": "Đọc hiểu ban đầu", "outcome": "Đọc văn bản ngắn; nhận biết nhân vật, sự việc hoặc thông tin trực tiếp; trả lời câu hỏi đơn giản."},
           {"id": "VI-G1-03", "name": "Viết và chính tả", "outcome": "Tập viết chữ, từ và câu; nghe–viết hoặc nhìn–viết theo nội dung đã học."},
           {"id": "VI-G1-04", "name": "Nói và nghe", "outcome": "Nói câu đơn giản về bản thân, gia đình, trường lớp; lắng nghe và phản hồi phù hợp."}]},

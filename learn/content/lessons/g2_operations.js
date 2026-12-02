@@ -8,13 +8,13 @@ window.LearnLessons.reg({
   "screens": [
     {
       "k": "say",
-      "t": "Cộng có nhớ: cộng hàng đơn vị, đủ 10 thì viết số lẻ và nhớ 1 sang hàng chục.",
+      "t": "Cộng có nhớ: đơn vị đủ 10 thì viết chữ số hàng đơn vị rồi nhớ 1 sang hàng chục.",
       "art": "38 + 27\n8 + 7 = 15, viết 5 nhớ 1"
     },
     {
       "k": "say",
-      "t": "Biểu thức có cả cộng và nhân: làm phép NHÂN trước, rồi mới cộng.",
-      "art": "2 + 3 × 4\n= 2 + 12 = 14"
+      "t": "Phép nhân là cộng nhiều lần một số giống nhau. Em học bảng nhân 2 và bảng nhân 5.",
+      "art": "2 × 4\n= 2 + 2 + 2 + 2 = 8"
     },
     {
       "k": "say",
@@ -36,16 +36,16 @@ window.LearnLessons.reg({
     },
     {
       "k": "choose",
-      "t": "2 + 3 × 4 = ?",
+      "t": "2 × 6 = ?",
       "opts": [
-        "14",
-        "24",
-        "20"
+        "12",
+        "26",
+        "8"
       ],
       "ok": 0,
-      "yes": "Đúng! 3 × 4 = 12, rồi 2 + 12 = 14.",
-      "no": "Phép nhân làm trước phép cộng.",
-      "art": "2 + 3 × 4"
+      "yes": "Đúng! 2 × 6 = 12.",
+      "no": "Đếm thêm 2 sáu lần: 2, 4, 6, ...",
+      "art": "2 × 6"
     },
     {
       "k": "choose",
@@ -65,7 +65,7 @@ window.LearnLessons.reg({
       "t": "Em nhớ nhé!",
       "pts": [
         "Cộng có nhớ: đủ 10 thì nhớ 1 sang hàng chục",
-        "Nhân trước, cộng trừ sau",
+        "Nhân là cộng nhiều lần số giống nhau (bảng nhân 2, 5)",
         "Số chưa biết: dùng phép tính ngược"
       ]
     }
@@ -96,16 +96,16 @@ window.LearnLessons.reg({
       "art": "45 − 18"
     },
     {
-      "q": "Bạn An tính 7 × 3 = 20. Phép tính đúng là?",
+      "q": "Bạn An tính 5 × 3 = 20. Phép tính đúng là?",
       "opts": [
-        "7 × 3 = 10",
-        "7 × 3 = 21",
-        "7 × 3 = 24"
+        "5 × 3 = 8",
+        "5 × 3 = 15",
+        "5 × 3 = 35"
       ],
       "ok": 1,
-      "hint": "Đếm cách 3 từ 7: 7, 14, ...",
-      "yes": "Đúng! 7 × 3 = 21.",
-      "art": "7 × 3 = ?"
+      "hint": "Đếm thêm 5 ba lần: 5, 10, ...",
+      "yes": "Đúng! 5 × 3 = 15.",
+      "art": "5 × 3 = ?"
     }
   ]
 });

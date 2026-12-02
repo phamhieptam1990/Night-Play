@@ -8,13 +8,13 @@ window.LearnLessons.reg({
   "screens": [
     {
       "k": "say",
-      "t": "Dùng a trước phụ âm, an trước nguyên âm.",
+      "t": "Dùng a trước từ bắt đầu bằng phụ âm, an trước từ bắt đầu bằng nguyên âm.",
       "art": "a book · an egg"
     },
     {
       "k": "say",
-      "t": "Với he, she, it, động từ thêm s: He plays.",
-      "art": "He plays · She eats"
+      "t": "Với he, she, it thì thêm s: plays. Go → goes, watch → watches (thêm es).",
+      "art": "He plays · He goes"
     },
     {
       "k": "say",
@@ -55,7 +55,7 @@ window.LearnLessons.reg({
       "opts": [
         "an",
         "a",
-        "the"
+        "two"
       ],
       "ok": 0,
       "yes": "Đúng! an orange.",
@@ -95,20 +95,20 @@ window.LearnLessons.reg({
         "goes"
       ],
       "ok": 2,
-      "hint": "Chủ ngữ he, động từ go thêm es.",
+      "hint": "Go thêm es khi chủ ngữ là he.",
       "yes": "Đúng! He goes.",
       "art": "He __ to school.",
       "optlang": "en"
     },
     {
-      "q": "Chọn chữ viết đúng:",
+      "q": "Chọn chữ viết đúng của từ nghĩa là \"trường học\":",
       "opts": [
         "scool",
         "school",
         "shool"
       ],
       "ok": 1,
-      "hint": "Đọc từng chữ cái.",
+      "hint": "Nghĩ tới nơi em đi học mỗi ngày rồi nhớ cách viết.",
       "yes": "Đúng! school.",
       "art": "🏫",
       "optlang": "en"

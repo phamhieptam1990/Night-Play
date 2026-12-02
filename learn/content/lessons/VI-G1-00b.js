@@ -34,7 +34,7 @@ window.LearnLessons.reg({
   {
    "k": "meet",
    "sym": "e",
-   "t": "Gặp bạn e nè! Chạm vào bạn để chào nhé!"
+   "t": "Gặp bạn e nè! Bạn e như con mắt đang nhìn. Chạm vào bạn để chào nhé!"
   },
   {
    "k": "trace",
@@ -195,7 +195,7 @@ window.LearnLessons.reg({
      "ok": 0
     },
     {
-     "say": "Bạn nào cầm chú kỳ lân?",
+     "say": "Bạn nào cầm chú ngựa một sừng?",
      "art": "🦄",
      "opts": [
       "ư",
@@ -294,7 +294,7 @@ window.LearnLessons.reg({
    ],
    "ok": 0,
    "hint": "Chữ i như cây nến có chấm lửa.",
-   "yes": "Đúng rồi!"
+   "yes": "Đúng rồi! Bạn i như cây nến."
   },
   {
    "q": "Bạn nào là chú ếch?",
@@ -305,8 +305,8 @@ window.LearnLessons.reg({
     "ư"
    ],
    "ok": 0,
-   "hint": "Bạn ê đội mũ nhọn, kêu ê ê.",
-   "yes": "Đúng rồi!"
+   "hint": "Bạn ê đội mũ nhọn như chú ếch.",
+   "yes": "Giỏi quá! Đó là bạn ê."
   },
   {
    "q": "Bạn nào là cái cốc?",
@@ -318,7 +318,7 @@ window.LearnLessons.reg({
    ],
    "ok": 0,
    "hint": "Chữ u như cái cốc nhỏ.",
-   "yes": "Đúng rồi!"
+   "yes": "Hay quá! Bạn u như cái cốc."
   }
  ]
 });

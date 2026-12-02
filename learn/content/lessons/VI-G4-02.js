@@ -8,97 +8,103 @@ window.LearnLessons.reg({
   "screens": [
     {
       "k": "say",
-      "t": "Hôm nay mình học: Đọc hiểu thông tin.",
-      "art": "📖"
+      "t": "Loài ong mật. Ong mật sống thành đàn. Mỗi đàn có một ong chúa và hàng nghìn ong thợ.",
+      "art": "🐝 Đàn ong"
     },
     {
       "k": "say",
-      "t": "Văn bản thông tin cho em biết điều mới.",
-      "art": "📖"
+      "t": "Ong thợ đi tìm hoa, hút mật mang về tổ. Chúng báo cho nhau chỗ có hoa bằng điệu múa.",
+      "art": "💃 Điệu múa"
     },
     {
       "k": "say",
-      "t": "Tìm thông tin: đọc câu hỏi trước, rồi tìm trong bài.",
-      "art": "📖"
+      "t": "Ong chúa chỉ đẻ trứng. Mật ong là thức ăn của cả đàn, cũng là món quà quý cho con người.",
+      "art": "🍯 Mật ong"
     },
     {
       "k": "choose",
-      "t": "\"Trái Đất quay quanh Mặt Trời.\" Vật nào quay?",
+      "t": "Mỗi đàn ong mật có mấy ong chúa?",
       "opts": [
-        "Mặt Trăng",
-        "Trái Đất",
-        "Mặt Trời"
+        "Hàng nghìn",
+        "Một",
+        "Hai"
       ],
       "ok": 1,
-      "yes": "Đúng rồi! Đáp án là Trái Đất.",
-      "no": "Tìm từ đứng trước chữ quay."
+      "yes": "Đúng! Mỗi đàn có một ong chúa.",
+      "no": "Tìm số đứng trước chữ ong chúa.",
+      "art": "👑"
     },
     {
       "k": "choose",
-      "t": "\"Voi là loài vật to nhất trên cạn.\" Voi nổi bật vì?",
+      "t": "Ong thợ làm công việc gì?",
       "opts": [
-        "To nhất trên cạn",
-        "Nhỏ nhất",
-        "Biết bay"
+        "Hút mật mang về tổ",
+        "Chỉ đẻ trứng",
+        "Canh giữ ong chúa"
       ],
       "ok": 0,
-      "yes": "Đúng rồi! Đáp án là To nhất trên cạn.",
-      "no": "Đọc lại câu."
+      "yes": "Đúng! Ong thợ hút mật.",
+      "no": "Nhớ việc ong thợ làm với hoa.",
+      "art": "🌼"
     },
     {
       "k": "choose",
-      "t": "Thông báo thường cho biết điều gì?",
+      "t": "Ong báo cho nhau chỗ có hoa bằng cách nào?",
       "opts": [
-        "Một câu đố",
-        "Một bài thơ",
-        "Việc, giờ giấc, nơi chốn"
+        "Bằng mùi thơm",
+        "Bằng tiếng hát",
+        "Bằng điệu múa"
       ],
       "ok": 2,
-      "yes": "Đúng rồi! Đáp án là Việc, giờ giấc, nơi chốn.",
-      "no": "Thông báo để mọi người biết."
+      "yes": "Đúng! Chúng múa để báo tin.",
+      "no": "Tìm trong đoạn nói về ong thợ.",
+      "art": "💃"
     },
     {
       "k": "sum",
       "t": "Em nhớ nhé!",
       "pts": [
-        "Đọc câu hỏi, tìm từ khoá",
-        "Tên bài cho biết nội dung chính"
+        "Đọc câu hỏi, tìm từ khoá trong bài",
+        "Văn bản thông tin cho biết điều mới"
       ]
     }
   ],
   "tryit": [
     {
-      "q": "\"Cây xanh giúp không khí trong lành.\" Cây xanh giúp gì?",
+      "q": "Việc của ong chúa là gì?",
       "opts": [
-        "Trời mưa",
-        "Không khí trong lành",
-        "Nước đục"
+        "Đi tìm hoa",
+        "Đẻ trứng",
+        "Hút mật"
       ],
       "ok": 1,
-      "hint": "Tìm trong câu.",
-      "yes": "Đúng rồi!"
+      "hint": "Đọc câu đầu của đoạn cuối.",
+      "yes": "Đúng! Ong chúa chỉ đẻ trứng.",
+      "art": "🥚"
     },
     {
-      "q": "Muốn tìm nhanh thông tin, ta nên?",
+      "q": "Mật ong là thức ăn của ai?",
       "opts": [
-        "Đọc lung tung",
-        "Đọc câu hỏi, tìm từ khoá",
-        "Đoán bừa"
+        "Chỉ ong chúa",
+        "Cả đàn ong",
+        "Chỉ ong thợ"
       ],
       "ok": 1,
-      "hint": "Có mục tiêu thì tìm nhanh.",
-      "yes": "Đúng rồi!"
+      "hint": "Đọc câu nói về mật ong.",
+      "yes": "Đúng! Của cả đàn ong.",
+      "art": "🍯"
     },
     {
-      "q": "Tên bài thường cho biết điều gì?",
+      "q": "Bài đọc cho ta biết điều gì?",
       "opts": [
-        "Nội dung chính",
-        "Số trang",
-        "Màu giấy"
+        "Cuộc sống của đàn ong",
+        "Cách nuôi ong lấy mật",
+        "Chuyện ong đốt người"
       ],
       "ok": 0,
-      "hint": "Tên bài tóm ý chính.",
-      "yes": "Đúng rồi!"
+      "hint": "Nghĩ xem tên bài nói về điều gì.",
+      "yes": "Đúng! Bài nói về đàn ong mật.",
+      "art": "📄"
     }
   ]
 });

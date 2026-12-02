@@ -1,6 +1,6 @@
 "use strict";
 /* ---------- menu nhảy nhanh tới từng mục ---------- */
-const NAV = [["s-ov", "📊", "ov"], ["s-goals", "🎯", "goals"], ["s-learned", "📚", "learned"], ["s-weak", "💡", "weak"], ["s-map", "🗺️", "map"], ["s-limit", "⏱️", "limit"], ["s-set", "⚙️", "set"]];
+const NAV = [["s-ov", "📊", "ov"], ["s-week", "📅", "week"], ["s-goals", "🎯", "goals"], ["s-learned", "📚", "learned"], ["s-weak", "💡", "weak"], ["s-map", "🗺️", "map"], ["s-limit", "⏱️", "limit"], ["s-set", "⚙️", "set"]];
 let navLock = 0, navRaf = 0;
 function navBar(){
   const u = U(), nv = $("snav"), cur = nv.dataset.cur || "s-ov"; nv.setAttribute("aria-label", u.nav.title);

@@ -119,6 +119,43 @@
       var it = pk(D.talkListen.filter(function (x) { return x.g.indexOf(cc.grade) >= 0; }));
       return fin(it.t + "<br>" + em(it.q), it.a, W(it.d, "reading"));
     };
+    /* ---- LỚP 1 (bài 01b–01f): bé chưa đọc trôi chảy, nên đề ngắn, hình to, q.speak để máy đọc đề (không đọc lộ đáp án) ---- */
+    function sp(q, s) { q.speak = s; return q; }
+    var PIC = function (e) { return "<br>" + em(e); };
+    G.vi1_blend = function () {
+      if (rnd(0, 1)) { var it = pk(D.v1Syl);
+        return sp(fin("Hình này đọc là gì?" + PIC(it[0]), it[1], W(it[2], "spelling")), "Hình này đọc là gì?"); }
+      var b = pk(D.v1Base), tn = pk(D.tones.slice(0, 2)), ans = applyTone(b, tn[1]), other = D.tones[1 - D.tones.indexOf(tn)],
+          cons = pk(D.v1Base.filter(function (x) { return x.charAt(0) !== b.charAt(0); }));
+      return sp(fin(em(b) + " thêm " + tn[0] + " thành tiếng nào?", ans, [[b, "tone"], [applyTone(b, other[1]), "tone"], [applyTone(cons, tn[1]), "spelling"]]),
+          b + " thêm " + tn[0] + " thành tiếng nào?");
+    };
+    G.vi1_van = function () {
+      var vans = Object.keys(D.v1Van), v = pk(vans);
+      if (rnd(0, 1)) {
+        var wr = []; vans.forEach(function (x) { if (x !== v) wr.push(pk(D.v1Van[x])); });
+        return sp(fin("Tiếng nào có vần " + em(v) + "?", pk(D.v1Van[v]), W(wr, "spelling")), "Tiếng nào có vần " + v + "?");
+      }
+      var g = pk(D.v1Ghep), wr2 = vans.filter(function (x) { return x !== g[1]; }).map(function (x) { return nfc(g[0] + x); });
+      return sp(fin(em(g[0] + " + " + g[1] + " = ?"), g[2], W(wr2, "spelling")), D.v1Ten[g[0]] + " ghép với vần " + g[1] + " thành tiếng nào?");
+    };
+    G.vi1_word = function () {
+      var it = pk(D.v1Word), others = D.v1Word.filter(function (x) { return x !== it; });
+      if (rnd(0, 1)) return sp(fin("Hình này đọc là gì?" + PIC(it[0]), it[1], W(others.map(function (x) { return x[1]; }), "word")), "Hình này đọc là gì?");
+      var cons = D.v1Word.filter(function (x) { return /^con /.test(x[1]); }), c = pk(cons);
+      return sp(fin("Chọn tiếng còn thiếu." + PIC(c[0]) + "<br>" + em("con __"), c[1].slice(4), W(cons.filter(function (x) { return x !== c; }).map(function (x) {
+          return x[1].slice(4); }), "word")), "Chọn tiếng còn thiếu cho đúng với hình.");
+    };
+    G.vi1_sent = function () {
+      var it = pk(D.v1Sent), others = D.v1Sent.filter(function (x) { return x !== it; }).map(function (x) { return x[1]; });
+      if (rnd(0, 1)) return sp(fin("Câu nào đúng với hình?" + PIC(it[0]), it[1], W(others, "reading")), "Câu nào đúng với hình?");
+      var s = it[1], low = s.charAt(0).toLowerCase() + s.slice(1);
+      return sp(fin("Câu nào viết đúng?", s, W([low, s.slice(0, -1), low.slice(0, -1)], "spelling")), "Câu nào viết đúng? Đầu câu viết hoa, cuối câu có dấu chấm.");
+    };
+    G.vi1_stroke = function () {
+      var it = pk(D.v1Stroke), easy = it[1] !== "h" && it[1] !== "b", pool = D.v1Stroke.filter(function (x) { return x !== it && (easy || (x[1] !== "h" && x[1] !== "b")); });
+      return sp(fin("Bạn chữ nào " + it[0] + "?", it[1], W(pool.map(function (x) { return x[1]; }).concat(easy ? [] : ["a"]), "other")), "Bạn chữ nào " + it[0] + "?");
+    };
   }
   if (typeof module !== "undefined" && module.exports) module.exports = part; else (root.LearnLangParts = root.LearnLangParts || {})["gen-vi"] = part;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -43,7 +43,11 @@
        completed: đã học hết bài học (l) HOẶC qua kiểm tra (b >= 3). unlocked: chủ đề đầu, hoặc chủ đề liền trước đã completed (không nhảy bài).
        complete(): lần đầu hoàn thành một chủ đề -> phát phần thưởng: 3 nhiệm vụ vườn (tưới, bón, cho cá) + 2 hạt giống; lưu ở khoá vườn "gardenQuest@<lớp>:<môn>". */
     completed: function (grade, subj, topic) { var r = P.get(grade, subj, topic); return !!r.l || r.b >= 3; },
-    unlocked: function (subj, grade, topic) { var ts = topics(subj, grade), i = -1; ts.forEach(function (t, k) { if (t.id === topic) i = k; }); if (i < 0) return false; return i === 0 || P.completed(grade, subj, ts[i - 1].id); },
+    placedTo: function (subj, grade) {   /* bài xếp lớp (learn/personal/placement.js) mở tới chủ đề nào của lớp này: chỉ số, -1 nếu không có */
+      var m = {}, mx = -1; try { m = JSON.parse(ls("learn:pf:" + pf() + ":pl:" + subj) || "{}") || {}; } catch (e) {}
+      Object.keys(m).forEach(function (k) { var u = m[k] && m[k].u; if (u && typeof u[grade] === "number" && u[grade] > mx) mx = u[grade]; }); return mx;
+    },
+    unlocked: function (subj, grade, topic) { var ts = topics(subj, grade), i = -1; ts.forEach(function (t, k) { if (t.id === topic) i = k; }); if (i < 0) return false; return i === 0 || i <= P.placedTo(subj, grade) || P.completed(grade, subj, ts[i - 1].id); },
     canTest: function (subj, grade, topic) { return P.unlocked(subj, grade, topic); },
     next: function (subj, grade) {   /* chủ đề tiếp theo bé cần học (chưa completed), null nếu xong cả lớp */
       var ts = topics(subj, grade); for (var i = 0; i < ts.length; i++) if (!P.completed(grade, subj, ts[i].id)) return { id: ts[i].id, name: ts[i].name, index: i, total: ts.length, hasLesson: !!P.lessons[ts[i].id] };

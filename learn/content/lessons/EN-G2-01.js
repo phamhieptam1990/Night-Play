@@ -8,97 +8,110 @@ window.LearnLessons.reg({
   "screens": [
     {
       "k": "say",
-      "t": "Hôm nay mình học: Nghe hiểu chỉ dẫn.",
-      "art": "🔤"
+      "t": "Chỉ dẫn trong lớp: Stand up là đứng lên, Sit down là ngồi xuống.",
+      "art": "🧍 Stand up · 🪑 Sit down"
     },
     {
       "k": "say",
-      "t": "Em nghe chỉ dẫn rồi làm theo: Stand up! Sit down!",
-      "art": "🔤"
+      "t": "Open your book là mở sách. Close the door là đóng cửa.",
+      "art": "📖 Open your book · 🚪 Close the door"
     },
     {
       "k": "say",
-      "t": "Nghe kỹ từng từ nhé.",
-      "art": "🔤"
+      "t": "Listen là nghe. Look at the board là nhìn lên bảng.",
+      "art": "👂 Listen · 👀 Look at the board"
     },
     {
       "k": "choose",
-      "t": "Stand up! nghĩa là gì?",
+      "t": "nghĩa là gì?",
       "opts": [
         "Ngồi xuống",
         "Đứng lên",
         "Mở sách"
       ],
       "ok": 1,
-      "yes": "Đúng rồi! Đáp án là Đứng lên.",
-      "no": "Nghe lại từ khoá trong câu tiếng Anh, rồi nghĩ nghĩa của nó."
+      "yes": "Đúng! Stand up = đứng lên.",
+      "no": "Stand là đứng, sit là ngồi.",
+      "art": "🧍",
+      "listen": "Stand up!"
     },
     {
       "k": "choose",
-      "t": "Sit down! nghĩa là gì?",
+      "t": "nghĩa là gì?",
       "opts": [
         "Đứng lên",
         "Đi ra",
         "Ngồi xuống"
       ],
       "ok": 2,
-      "yes": "Đúng rồi! Đáp án là Ngồi xuống.",
-      "no": "Nghe lại từ khoá trong câu tiếng Anh, rồi nghĩ nghĩa của nó."
+      "yes": "Đúng! Sit down = ngồi xuống.",
+      "no": "Sit = ngồi, chiếc ghế 🪑 giúp em nhớ.",
+      "art": "🪑",
+      "listen": "Sit down!"
     },
     {
       "k": "choose",
-      "t": "Open your book. Em làm gì?",
+      "t": "Bé làm gì?",
       "opts": [
         "Mở sách",
         "Vẽ tranh",
         "Đóng sách"
       ],
       "ok": 0,
-      "yes": "Đúng rồi! Đáp án là Mở sách.",
-      "no": "Nghe lại từ khoá trong câu tiếng Anh, rồi nghĩ nghĩa của nó."
+      "yes": "Đúng! Open your book = mở sách.",
+      "no": "Open là mở, book là quyển sách.",
+      "art": "📖",
+      "listen": "Open your book."
     },
     {
       "k": "sum",
       "t": "Em nhớ nhé!",
       "pts": [
-        "Stand up = đứng lên",
-        "Sit down = ngồi xuống"
+        "Stand up đứng lên, Sit down ngồi xuống",
+        "Open your book mở sách, Close the door đóng cửa",
+        "Listen nghe, Look at the board nhìn bảng"
       ]
     }
   ],
   "tryit": [
     {
-      "q": "Close the door. Em làm gì?",
+      "q": "Bé làm gì?",
       "opts": [
         "Đóng cửa",
         "Mở cửa",
         "Bật đèn"
       ],
       "ok": 0,
-      "hint": "Nghe lại từ khoá trong câu tiếng Anh, rồi nghĩ nghĩa của nó.",
-      "yes": "Đúng rồi!"
+      "hint": "Door là cái cửa; close ngược với open.",
+      "yes": "Đúng! Close the door = đóng cửa.",
+      "art": "🚪",
+      "listen": "Close the door."
     },
     {
-      "q": "Listen! nghĩa là gì?",
+      "q": "nghĩa là gì?",
       "opts": [
         "Nhìn!",
         "Nghe!",
         "Nói!"
       ],
       "ok": 1,
-      "hint": "Nghe lại từ khoá trong câu tiếng Anh, rồi nghĩ nghĩa của nó.",
-      "yes": "Đúng rồi!"
+      "hint": "Em dùng đôi tai để làm việc này.",
+      "yes": "Đúng! Listen = nghe.",
+      "art": "👂",
+      "listen": "Listen!"
     },
     {
-      "q": "Look at the board. Em nhìn gì?",
+      "q": "Bé nhìn gì?",
       "opts": [
         "Cái bàn",
         "Cái bảng",
         "Cái cặp"
       ],
       "ok": 1,
-      "hint": "Nghe lại từ khoá trong câu tiếng Anh, rồi nghĩ nghĩa của nó.",
-      "yes": "Đúng rồi!"
+      "hint": "Look là nhìn, board là tấm bảng ở lớp.",
+      "yes": "Đúng! Look at the board = nhìn lên bảng.",
+      "art": "👀",
+      "listen": "Look at the board."
     }
   ]
 });

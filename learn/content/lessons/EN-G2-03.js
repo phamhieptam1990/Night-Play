@@ -14,11 +14,11 @@ window.LearnLessons.reg({
     {
       "k": "say",
       "t": "Màu sắc: red là đỏ, blue là xanh dương, yellow là vàng.",
-      "art": "🔴 red · 🔵 blue"
+      "art": "🔴 red · 🔵 blue · 🟡 yellow"
     },
     {
       "k": "say",
-      "t": "Số: one, two, three. Và ngày trong tuần: Monday là thứ Hai.",
+      "t": "Số: one là một, two là hai, three là ba.",
       "art": "1 one · 2 two · 3 three"
     },
     {
@@ -40,7 +40,7 @@ window.LearnLessons.reg({
       "t": "Đây là con gì?",
       "opts": [
         "cat",
-        "fish",
+        "bird",
         "dog"
       ],
       "ok": 2,
@@ -51,16 +51,16 @@ window.LearnLessons.reg({
     },
     {
       "k": "choose",
-      "t": "Màu này tiếng Anh là gì?",
+      "t": "Quả táo chín này màu gì?",
       "opts": [
         "red",
-        "green",
+        "yellow",
         "blue"
       ],
       "ok": 0,
       "yes": "Đúng! red.",
-      "no": "Nhìn màu của quả táo.",
-      "art": "🔴",
+      "no": "Nhìn màu của quả táo trong hình.",
+      "art": "🍎",
       "optlang": "en"
     },
     {
@@ -101,14 +101,14 @@ window.LearnLessons.reg({
       "optlang": "en"
     },
     {
-      "q": "Màu này tiếng Anh là gì?",
+      "q": "Hình tròn này màu gì?",
       "opts": [
         "yellow",
         "red",
         "blue"
       ],
       "ok": 2,
-      "hint": "Nhìn màu của bầu trời.",
+      "hint": "Nhìn màu của hình tròn, giống màu bầu trời.",
       "yes": "Đúng! blue.",
       "art": "🔵",
       "optlang": "en"

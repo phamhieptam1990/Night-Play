@@ -91,13 +91,23 @@
       if (!pool.length) throw new Error("Không có câu cho kỹ năng " + skill);
       var fresh = pool.filter(function (b) { return !(c.used && c.used[b.id]); }); if (fresh.length) pool = fresh;
       var it = pool[rnd(0, pool.length - 1)]; if (c.used) c.used[it.id] = 1;
+      return itemQ(it, c);
+    }
+    /* các câu cùng một đoạn đọc hiểu (trường set của ngân hàng), theo thứ tự id: round() xếp chúng liền nhau */
+    function setQs(setId, grade, c) {
+      return bank().filter(function (b) { return b.set === setId && b.grades.indexOf(grade) >= 0; }).sort(function (a, b) { return a.id < b.id ? -1 : 1; })
+        .map(function (b) { if (c.used) c.used[b.id] = 1; c.grade = grade; return finish(itemQ(b, c), b.skill, c); });
+    }
+    function itemQ(it, c) {
       var st = typeof it.stem === "string" ? it.stem : (it.stem[c.lang] || it.stem.vi);
       st = st.replace(/_{2,}/, function (m) { return "<em class=\"bl\">" + m + "</em>"; });
       if (it.type === "dialogue") st = st.replace(" B: ", "<br>B: ");
       var wrongs = it.wrong;
       if (!wrongs) { wrongs = shuf(bank().filter(function (b) { return b.type === it.type && b.answer !== it.answer; })).slice(0, 3).map(function (
           b) { return [b.answer, "word"]; }); }
-      var q = mk(st, it.answer, wrongs, it.lab); q.id = it.id; q.type = it.type; q.steps = it.steps; return q;
+      var q = mk(st, it.answer, wrongs, it.lab); q.id = it.id; q.type = it.type; q.steps = it.steps;
+      if (it.passage) { q.passage = it.passage; q.set = it.set; q.skill = it.skill; }   /* đoạn đọc hiểu dài: hiện riêng khỏi câu hỏi */
+      return q;
     }
 
     /* nhãn nổi trên khung câu hỏi cho các kỹ năng mới (mặc định của môn Toán là "Tính nhẩm" nên không hợp với hình, đo lường…) */
@@ -114,11 +124,19 @@
         pct_ratio: ["Tỉ số phần trăm", "Percent"], motion_meet: ["Gặp nhau, đuổi kịp", "Meeting & catching up"], ratio_prop: ["Tỉ số, tỉ lệ",
             "Ratio"], dec_muldiv: ["Nhân chia số thập phân",
         "Decimals × ÷"], frac_muldiv: ["Nhân chia phân số", "Fractions × ÷"] };
+    /* kỹ năng có bộ sinh câu nhưng cũng có câu soạn tay đúng lớp/ngôn ngữ: khoảng 35% lấy từ ngân hàng cho đa dạng (lời văn, hình) */
+    function useBank(skill, c) {
+      var has = bank().some(function (b) { return b.skill === skill && b.grades.indexOf(c.grade) >= 0 && (c.lang === "vi" || typeof b.stem !== "string" && b.stem.en); });
+      return has && EP.R() < 0.35;
+    }
     /* ---- tạo một câu cho kỹ năng ---- */
     function make(skill, c) {
       c = c || {}; c.lang = c.lang || "vi"; c.grade = c.grade || (SK[skill] && SK[skill].grades[0]) || 1;
       var meta = SK[skill]; if (!meta) throw new Error("Kỹ năng lạ: " + skill);
-      var q = G[skill] ? G[skill](c) : fromBank(skill, c);
+      return finish(G[skill] && !useBank(skill, c) ? G[skill](c) : fromBank(skill, c), skill, c);
+    }
+    function finish(q, skill, c) {   /* nhãn, gợi ý, kỹ năng, lớp, chủ đề cho một câu (cả câu sinh và câu trong ngân hàng) */
+      var meta = SK[skill];
       if (SKLAB[skill] && !q.lab) q.lab = SKLAB[skill][c.lang === "vi" ? 0 : 1];
       if (EP.HTX && !q.hint) { var hh = EP.HTX.get(skill, c.lang); if (hh) q.hint = hh; }
       q.skill = skill; q.subj = meta.subj; q.diff = meta.diff; q.grade = c.grade; q.topic = topicOf(skill, c.grade); if (!q.type) q.type = "calculation";
@@ -128,7 +146,7 @@
       return q;
     }
 
-    EP.SK = SK; EP.TRACKED = TRACKED; EP.TOPIC = TOPIC; EP.topicOf = topicOf; EP.SKLAB = SKLAB; EP.make = make;
+    EP.SK = SK; EP.TRACKED = TRACKED; EP.TOPIC = TOPIC; EP.topicOf = topicOf; EP.SKLAB = SKLAB; EP.make = make; EP.setQs = setQs;
   }
   if (typeof module !== "undefined" && module.exports) module.exports = part; else (root.LearnEngineParts = root.LearnEngineParts || {})["topics"] = part;
 })(typeof window !== "undefined" ? window : globalThis);

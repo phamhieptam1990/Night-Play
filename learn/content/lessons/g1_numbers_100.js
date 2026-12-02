@@ -27,7 +27,7 @@ window.LearnLessons.reg({
   {
    "k": "say",
    "t": "10 que tính buộc thành 1 bó: 1 chục.",
-   "art": "🪵🪵🪵🪵🪵\n🪵🪵🪵🪵🪵"
+   "art": "✏️✏️✏️✏️✏️\n✏️✏️✏️✏️✏️"
   },
   {
    "k": "say",
@@ -36,7 +36,7 @@ window.LearnLessons.reg({
   },
   {
    "k": "choose",
-   "t": "Số này có mấy chục?",
+   "t": "Số 45 có mấy chục?",
    "opts": [
     "4",
     "5",
@@ -45,19 +45,33 @@ window.LearnLessons.reg({
    "ok": 0,
    "yes": "Đúng rồi! Số 45 có 4 chục.",
    "no": "Mỗi 🟦 là 1 chục. Đếm 🟦 nhé.",
-   "art": "🟦🟦🟦🟦\n🔹🔹🔹🔹🔹"
+   "art": "45\n🟦🟦🟦🟦 🔹🔹🔹🔹🔹"
   },
   {
    "k": "choose",
    "t": "Số nào lớn hơn?",
    "opts": [
     "83",
-    "38"
+    "38",
+    "Bằng nhau"
    ],
    "ok": 0,
    "yes": "Giỏi quá! 8 chục nhiều hơn 3 chục.",
    "no": "So sánh số chục trước.",
    "art": "38  ⚖️  83"
+  },
+  {
+   "k": "choose",
+   "t": "Số 25 đọc là gì?",
+   "opts": [
+    "hai mươi lăm",
+    "hai mươi năm",
+    "hai năm"
+   ],
+   "ok": 0,
+   "yes": "Đúng rồi! 25 đọc là hai mươi lăm.",
+   "no": "Số 5 ở cuối đọc là lăm.",
+   "art": "25"
   },
   {
    "k": "choose",
@@ -91,8 +105,8 @@ window.LearnLessons.reg({
     "1"
    ],
    "ok": 0,
-   "hint": "Mỗi chục là 10. Số 30 có mấy lần 10?",
-   "yes": "Đúng rồi!",
+   "hint": "30 là 3 bó, mỗi bó 10 que. Đếm số bó.",
+   "yes": "Giỏi quá! 30 có 3 chục.",
    "art": "🟦🟦🟦"
   },
   {
@@ -104,20 +118,20 @@ window.LearnLessons.reg({
    ],
    "ok": 0,
    "hint": "Nhìn số chục: 1, 2 hay 4 chục?",
-   "yes": "Đúng rồi!",
+   "yes": "Đúng rồi! 15 chỉ có 1 chục.",
    "art": "29  15  41"
   },
   {
-   "q": "Đếm tiếp: 48, 49, ?",
+   "q": "Sau 79 là số nào?",
    "opts": [
-    "50",
-    "40",
-    "59"
+    "80",
+    "70",
+    "89"
    ],
    "ok": 0,
-   "hint": "Sau 49 là số tròn chục nào?",
-   "yes": "Đúng rồi!",
-   "art": "49  ❓"
+   "hint": "Đếm tiếp: 78, 79, ... Số tròn chục kế tiếp.",
+   "yes": "Hay quá! Sau 79 là 80.",
+   "art": "78  79  ❓"
   }
  ]
 });

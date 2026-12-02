@@ -56,7 +56,7 @@ window.LearnLessons.reg({
         "Hình chữ nhật"
       ],
       "ok": 0,
-      "yes": "Đúng! Hình tròn không có góc.",
+      "yes": "Đúng! Hình tròn không có cạnh và không có góc.",
       "no": "Hình này cong tròn đều.",
       "art": "⚪"
     },
@@ -64,7 +64,7 @@ window.LearnLessons.reg({
       "k": "sum",
       "t": "Em nhớ nhé!",
       "pts": [
-        "Tam giác 3 cạnh, vuông và chữ nhật 4 cạnh",
+        "Hình tam giác có 3 cạnh; hình vuông và hình chữ nhật có 4 cạnh",
         "Hình tròn không có góc",
         "Đồ vật quanh ta có dạng các hình quen thuộc"
       ]
@@ -103,7 +103,7 @@ window.LearnLessons.reg({
         "4"
       ],
       "ok": 2,
-      "hint": "Chữ nhật có 4 góc.",
+      "hint": "Nhìn góc quyển vở: các góc đều là góc vuông, em đếm xem có mấy góc.",
       "yes": "Đúng! Có 4 góc vuông.",
       "art": "▭"
     }

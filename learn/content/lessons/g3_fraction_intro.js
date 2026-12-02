@@ -9,12 +9,12 @@ window.LearnLessons.reg({
     {
       "k": "say",
       "t": "Chia hình thành các phần bằng nhau. Lấy 1 trong 4 phần là một phần tư: 1/4.",
-      "art": "🍕\n1/4"
+      "art": "Chia 4 phần bằng nhau\nLấy 1 phần: 1/4"
     },
     {
       "k": "say",
-      "t": "Phân số có tử số và mẫu số. Mẫu cho biết chia mấy phần, tử cho biết lấy mấy phần.",
-      "art": "3/4\ntử = 3 · mẫu = 4"
+      "t": "Trong 1/4, số 4 cho biết chia làm 4 phần bằng nhau, số 1 cho biết lấy 1 phần.",
+      "art": "1/4\n4 phần · lấy 1"
     },
     {
       "k": "say",
@@ -32,20 +32,20 @@ window.LearnLessons.reg({
       "ok": 0,
       "yes": "Đúng! 1/4.",
       "no": "Mẫu là số phần bằng nhau cả bánh được chia.",
-      "art": "🍕"
+      "art": "Chia 4 phần · lấy 1"
     },
     {
       "k": "choose",
-      "t": "Trong phân số 3/4, mẫu số là?",
+      "t": "Trong 1/4, số 4 cho biết điều gì?",
       "opts": [
-        "3",
-        "7",
-        "4"
+        "Lấy 4 phần",
+        "Có 4 cái bánh",
+        "Chia 4 phần bằng nhau"
       ],
       "ok": 2,
-      "yes": "Đúng! Mẫu số là 4.",
-      "no": "Mẫu số nằm dưới gạch ngang.",
-      "art": "3/4"
+      "yes": "Đúng! Số 4 là số phần bằng nhau.",
+      "no": "Nghĩ xem hình được chia thế nào trước khi lấy một phần.",
+      "art": "1/4"
     },
     {
       "k": "choose",
@@ -64,9 +64,9 @@ window.LearnLessons.reg({
       "k": "sum",
       "t": "Em nhớ nhé!",
       "pts": [
-        "Mẫu: chia mấy phần. Tử: lấy mấy phần",
-        "1/b của một số: chia số đó cho b",
-        "Cùng tử số, mẫu càng nhỏ thì phân số càng lớn"
+        "Trong 1/4: số 4 là số phần chia, số 1 là số phần lấy",
+        "1/3 của một số: chia số đó cho 3",
+        "Cùng tử số, mẫu càng bé thì phân số càng lớn"
       ]
     }
   ],
@@ -91,7 +91,7 @@ window.LearnLessons.reg({
         "1/3"
       ],
       "ok": 1,
-      "hint": "Cùng tử 1: mẫu càng nhỏ, mỗi phần càng to.",
+      "hint": "Cùng tử 1: mẫu càng bé, mỗi phần càng to.",
       "yes": "Đúng! Chia ít phần thì mỗi phần to hơn.",
       "art": "1/2  1/3  1/4"
     },

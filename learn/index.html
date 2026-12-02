@@ -21,6 +21,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="css/game.css">
 <link rel="stylesheet" href="css/answers.css">
 <link rel="stylesheet" href="css/question.css">
+<link rel="stylesheet" href="css/passage.css">
 <link rel="stylesheet" href="css/mascot-fx.css">
 <link rel="stylesheet" href="css/feedback.css">
 <link rel="stylesheet" href="css/foot-info.css">
@@ -67,7 +68,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
   <div class="adv" id="adv"><img class="pl" id="plant" alt=""><div class="ai"><b id="advT"></b><div class="gl"><span id="goalT"></span><i><u id="goalBar"></u></i></div></div></div>
   <div class="mit"><button class="mas" id="mas" type="button"><span id="masBox" aria-hidden="true"></span><span class="oft" id="oft" aria-hidden="true"></span><span class="fb"
     id="fb" aria-hidden="true">🐾</span></button><p class="say" id="say" role="status" aria-live="polite"></p></div>
-  <section class="q" id="q" aria-live="polite"><small id="ql"></small><h1 id="qt"></h1><button type="button" class="spkq" id="spkQ" hidden aria-label="Nghe lại">🔊</button><button
+  <section class="q" id="q" aria-live="polite"><small id="ql"></small><div class="psg" id="psg" hidden tabindex="0"></div><h1 id="qt"></h1><button type="button" class="spkq" id="spkQ" hidden aria-label="Nghe lại">🔊</button><button
     type="button" class="hintb" id="hintBtn" hidden aria-label="Gợi ý">💡</button></section>
   <div class="ans" id="ans"></div>
   <div class="hbox" id="hintBox" role="dialog" aria-modal="true" aria-labelledby="hintTitle" hidden><div class="hcard"><h2 id="hintTitle"></h2><div id="hintBody"></div><div
@@ -99,6 +100,15 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <script src="mascot-kit.js"></script>
 <script src="mascot-fx.js"></script>
 <script src="content/bank.js"></script>
+<script src="content/bank-toan-lib.js"></script>
+<script src="content/bank-toan-g12.js"></script>
+<script src="content/bank-toan-g3.js"></script>
+<script src="content/bank-toan-g45.js"></script>
+<script src="content/bank-tanh-g12.js"></script>
+<script src="content/bank-tanh-g3.js"></script>
+<script src="content/bank-tanh-g45.js"></script>
+<script src="content/bank-tviet-util.js"></script><script src="content/bank-tviet-g12.js"></script>
+<script src="content/bank-tviet-g3.js"></script><script src="content/bank-tviet-g45.js"></script><script src="content/bank-tviet-read.js"></script>
 <script src="hint-texts.js"></script>
 <script src="lang/data-vi.js"></script>
 <script src="lang/data-vi-read.js"></script>
@@ -122,6 +132,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <script src="engine/round.js"></script>
 <script src="engine/report.js"></script>
 <script src="engine.js"></script>
+<script src="personal/store.js"></script><script src="personal/review.js"></script><script src="personal/hook.js"></script>
 <script src="content/curriculum.js"></script>
 <script src="path.js"></script>
 <script src="content/lessons/index.js"></script>
@@ -158,7 +169,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <script src="plus.js"></script>
 <script src="coach.js"></script>
 <script src="js/coach-link.js"></script>
-<script src="js/question.js"></script>
+<script src="js/passage.js"></script><script src="js/question.js"></script>
 <script src="js/sound.js"></script>
 <script src="js/music.js"></script>
 <script src="js/cheer.js"></script>

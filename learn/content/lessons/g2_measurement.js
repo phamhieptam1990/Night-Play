@@ -8,8 +8,8 @@ window.LearnLessons.reg({
   "screens": [
     {
       "k": "say",
-      "t": "1 mét bằng 100 xăng-ti-mét. 1 ki-lô-gam bằng 1000 gam.",
-      "art": "1 m = 100 cm\n1 kg = 1000 g"
+      "t": "1 mét bằng 100 xăng-ti-mét. 1 ki-lô-mét bằng 1000 mét.",
+      "art": "1 m = 100 cm\n1 km = 1000 m"
     },
     {
       "k": "say",
@@ -52,7 +52,7 @@ window.LearnLessons.reg({
       "t": "Kim ngắn chỉ số 3, kim dài chỉ số 12. Là mấy giờ?",
       "opts": [
         "3 giờ",
-        "3 giờ 12 phút",
+        "6 giờ",
         "12 giờ"
       ],
       "ok": 0,
@@ -64,7 +64,7 @@ window.LearnLessons.reg({
       "k": "sum",
       "t": "Em nhớ nhé!",
       "pts": [
-        "1 m = 100 cm, 1 kg = 1000 g",
+        "1 m = 100 cm, 1 km = 1000 m",
         "Kim ngắn chỉ giờ, kim dài chỉ phút",
         "Cộng các tờ tiền để biết tổng"
       ]
@@ -84,27 +84,27 @@ window.LearnLessons.reg({
       "art": "5 000 + 2 000"
     },
     {
-      "q": "Con voi và con mèo, con nào nặng hơn?",
+      "q": "Bao gạo nặng 5 kg, bao ngô nặng 3 kg. Bao nào nặng hơn?",
       "opts": [
-        "Con mèo",
-        "Con voi",
+        "Bao ngô",
+        "Bao gạo",
         "Bằng nhau"
       ],
       "ok": 1,
-      "hint": "Nghĩ xem con nào to lớn hơn.",
-      "yes": "Đúng! Voi nặng hơn rất nhiều.",
-      "art": "🐘 ? 🐱"
+      "hint": "So sánh hai số ki-lô-gam: số nào lớn hơn?",
+      "yes": "Đúng! 5 kg nặng hơn 3 kg.",
+      "art": "5 kg ? 3 kg"
     },
     {
-      "q": "Từ 2 giờ đến 5 giờ là mấy giờ?",
+      "q": "Từ 2 giờ đến 5 giờ là mấy tiếng?",
       "opts": [
-        "7 giờ",
-        "3 giờ",
-        "2 giờ"
+        "7 tiếng",
+        "3 tiếng",
+        "2 tiếng"
       ],
       "ok": 1,
       "hint": "Lấy giờ sau trừ giờ trước.",
-      "yes": "Đúng! 5 − 2 = 3 giờ.",
+      "yes": "Đúng! 5 − 2 = 3 tiếng.",
       "art": "2 giờ → 5 giờ"
     }
   ]

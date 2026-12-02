@@ -13,7 +13,7 @@ window.LearnLessons.reg({
     },
     {
       "k": "say",
-      "t": "Phân số bằng nhau: nhân hoặc chia cả tử và mẫu với cùng một số khác 0.",
+      "t": "Nhân, hoặc chia hết cả tử và mẫu, với cùng một số khác 0 thì được phân số bằng nhau.",
       "art": "2/3 = 4/6 = 6/9"
     },
     {
@@ -72,10 +72,10 @@ window.LearnLessons.reg({
   ],
   "tryit": [
     {
-      "q": "Rút gọn 12/18 được?",
+      "q": "Rút gọn 12/18 thành phân số tối giản được?",
       "opts": [
         "2/3",
-        "6/9",
+        "4/6",
         "3/2"
       ],
       "ok": 0,

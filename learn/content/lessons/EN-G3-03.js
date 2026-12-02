@@ -31,7 +31,7 @@ window.LearnLessons.reg({
       ],
       "ok": 0,
       "yes": "Đúng! Tôi thích táo.",
-      "no": "Tìm từ like.",
+      "no": "Tìm từ đứng sau like.",
       "art": "🍎"
     },
     {
@@ -44,7 +44,7 @@ window.LearnLessons.reg({
       ],
       "ok": 2,
       "yes": "Đúng! Chủ nhật.",
-      "no": "Đây là ngày cuối tuần.",
+      "no": "Ngày nghỉ cuối cùng của tuần, sau Saturday.",
       "art": "Sunday"
     },
     {
@@ -79,7 +79,7 @@ window.LearnLessons.reg({
         "20"
       ],
       "ok": 1,
-      "hint": "Sau nine là gì?",
+      "hint": "Số này có hai chữ số khi viết: 1 và 0.",
       "yes": "Đúng! 10.",
       "art": "ten"
     },

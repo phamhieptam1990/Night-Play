@@ -18,7 +18,7 @@
   var LAB = TP.LAB, G = TP.G, base = TP.base, optList = TP.optList, pick = TP.pick, rnd = TP.rnd, shuf = TP.shuf, R = TP.R, UI = TP.UI, LD = TP.LD;
   var V = TP.V, checkWrite = TP.checkWrite;
   /* bắn bong bóng: dùng lại một câu chọn 1/4 bất kỳ (giữ nguyên kỹ năng) nhưng đáp án là bong bóng bay lên */
-  function asPop(q, lang) { if (!q || !q.o || (q.kind && q.kind !== "mc") || q.o.length !== 4) return null; var c = {}; for (var k in q) c[k] = q[k];
+  function asPop(q, lang) { if (!q || q.passage || !q.o || (q.kind && q.kind !== "mc") || q.o.length !== 4) return null; var c = {}; for (var k in q) c[k] = q[k];
       c.kind = "pop"; c.baseKind = q.kind ||
       "mc"; c.lab = LAB[lang === "en" ? "en" : "vi"].pop; return c; }
 
@@ -69,7 +69,7 @@
   /* trộn kiểu mới vào một vòng: giữ câu đầu là chọn 1/4 (khởi động), thay n câu sau bằng các kiểu KHÁC NHAU */
   function mix(round, subj, grade, lang, n) {
     if (subj === "toan" && grade >= 3) n = Math.min(n == null ? 3 : n, 2);   /* Toán lớp 3+: tối đa 2 câu kiểu chung (còn lại là kỹ năng theo chương trình) */
-    var ks = shuf(kindsFor(subj, grade)), pos = shuf([1, 2, 3, 4].filter(function (i) { return i < round.length; })), out = round.slice(), done = 0;
+    var ks = shuf(kindsFor(subj, grade)), pos = shuf([1, 2, 3, 4].filter(function (i) { return i < round.length && !round[i].passage; })), out = round.slice(), done = 0;
     for (var i = 0; i < ks.length && done < (n == null ? 3 : n) && done < pos.length; i++) { var q = make(ks[i], subj, grade, lang); if (q) {
         out[pos[done]] = q; done++; } }
     /* từ lớp 2: câu chọn 1/4 có đáp án số nguyên, ~40% cho bé tự GÕ số (câu 1 giữ chọn 1/4 làm khởi động) */

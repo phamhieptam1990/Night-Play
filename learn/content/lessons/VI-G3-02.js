@@ -8,8 +8,8 @@ window.LearnLessons.reg({
   "screens": [
     {
       "k": "say",
-      "t": "Dấu phẩy ngăn các ý liệt kê. Dấu chấm cuối câu kể, dấu hỏi cuối câu hỏi.",
-      "art": "hoa hồng, hoa cúc\nem ơi? tuyệt quá!"
+      "t": "Dấu phẩy ngăn cách các từ liệt kê. Dấu chấm cuối câu kể, dấu chấm hỏi cuối câu hỏi.",
+      "art": "hoa hồng, hoa cúc\nBạn là ai?"
     },
     {
       "k": "say",
@@ -30,8 +30,8 @@ window.LearnLessons.reg({
         ","
       ],
       "ok": 2,
-      "yes": "Đúng! Dấu phẩy ngăn các ý liệt kê.",
-      "no": "Đây là các hoa được kể liệt kê nối tiếp nhau.",
+      "yes": "Đúng! Dấu phẩy ngăn cách các từ liệt kê.",
+      "no": "Các loài hoa được kể nối tiếp nhau, giữa chúng dùng dấu gì?",
       "art": "hồng __ cúc"
     },
     {
@@ -66,7 +66,7 @@ window.LearnLessons.reg({
       "pts": [
         "Dấu phẩy liệt kê, dấu chấm cuối câu kể",
         "Đồng nghĩa giống nhau, trái nghĩa ngược nhau",
-        "Mỗi kiểu câu có dấu câu riêng"
+        "Câu hỏi kết thúc bằng dấu chấm hỏi, câu kể thường dùng dấu chấm"
       ]
     }
   ],
@@ -91,7 +91,7 @@ window.LearnLessons.reg({
         "kh"
       ],
       "ok": 1,
-      "hint": "Nghĩ đến người siêng năng.",
+      "hint": "Đọc to: chăm chỉ (không phải trăm chỉ).",
       "yes": "Đúng! chăm chỉ.",
       "art": "__ăm chỉ"
     },
@@ -103,7 +103,7 @@ window.LearnLessons.reg({
         "Chỉ đặc điểm"
       ],
       "ok": 1,
-      "hint": "Từ này chỉ người.",
+      "hint": "Từ chỉ người, đồ vật, con vật... đều là từ chỉ sự vật.",
       "yes": "Đúng! Chỉ sự vật.",
       "art": "học sinh"
     }

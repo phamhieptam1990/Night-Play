@@ -12,6 +12,12 @@ window.LearnLessons.reg({
       "art": "👋 Hello!"
     },
     {
+      "k": "speak",
+      "t": "Bây giờ đến lượt em! Nghe mẫu rồi bấm micro nói lại nhé.",
+      "art": "🎤",
+      "say": "Hello! I am Nam."
+    },
+    {
       "k": "say",
       "t": "Trả lời: I am fine, thank you.",
       "art": "😊 I am fine."
@@ -22,8 +28,14 @@ window.LearnLessons.reg({
       "art": "👋 Goodbye!"
     },
     {
+      "k": "speak",
+      "t": "Em thử nói câu đáp lại nhé: I am fine, thank you.",
+      "art": "😊",
+      "say": "I am fine, thank you."
+    },
+    {
       "k": "choose",
-      "t": "Ai đó nói \"Hello!\". Em đáp lại?",
+      "t": "Ai đó nói \"Hello!\". Bé đáp lại?",
       "opts": [
         "Hello!",
         "Thank you",
@@ -100,7 +112,7 @@ window.LearnLessons.reg({
       "optlang": "en"
     },
     {
-      "q": "\"What is your name?\" Em trả lời?",
+      "q": "\"What is your name?\" Bé trả lời?",
       "opts": [
         "I am fine.",
         "Goodbye.",

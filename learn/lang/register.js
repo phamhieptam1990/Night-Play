@@ -8,6 +8,12 @@
     var T = function (id, subj, grades, diff, topics, lab) { SK[id] = { subj: subj, grades: grades, diff: diff }; TOPIC[id] = topics; SKLAB[id] = lab; };
     T("letter_start", "tviet", [1], 1, { 1: "VI-G1-01" }, ["Chữ cái đầu", "First letter"]);
     T("syllable_blend", "tviet", [1, 2], 1, { 1: "VI-G1-01", 2: "VI-G2-01" }, ["Ghép vần", "Blending"]);
+    /* LỚP 1: một kỹ năng riêng cho mỗi chủ đề bài 01b–01f (bài kiểm của chủ đề lấy đúng kỹ năng này) */
+    T("vi1_blend", "tviet", [1], 1, { 1: "VI-G1-01b" }, ["Ghép tiếng", "Blending"]);
+    T("vi1_van", "tviet", [1], 1, { 1: "VI-G1-01c" }, ["Vần", "Rhymes"]);
+    T("vi1_word", "tviet", [1], 1, { 1: "VI-G1-01d" }, ["Đọc từ", "Reading words"]);
+    T("vi1_sent", "tviet", [1], 1, { 1: "VI-G1-01e" }, ["Đọc câu", "Reading sentences"]);
+    T("vi1_stroke", "tviet", [1], 1, { 1: "VI-G1-01f" }, ["Nét chữ", "Letter strokes"]);
     T("spell_ngh", "tviet", [1, 2], 2, { 1: "VI-G1-03", 2: "VI-G2-02" }, ["Chính tả", "Spelling"]);
     T("spell_init", "tviet", [2, 3, 4, 5], 2, { 2: "VI-G2-02", 3: "VI-G3-02", 4: "VI-G4-03", 5: "VI-G5-02" }, ["Chính tả", "Spelling"]);
     T("word_class", "tviet", [2, 3, 4, 5], 2, { 2: "VI-G2-02", 3: "VI-G3-02", 4: "VI-G4-03", 5: "VI-G5-02" }, ["Từ loại", "Word types"]);

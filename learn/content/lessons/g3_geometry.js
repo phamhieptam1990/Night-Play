@@ -8,8 +8,8 @@ window.LearnLessons.reg({
   "screens": [
     {
       "k": "say",
-      "t": "Góc vuông là góc ở góc cuốn vở. Góc nhỏ hơn gọi là góc nhọn, lớn hơn là góc tù.",
-      "art": "⊾ vuông\n< nhọn · > tù"
+      "t": "Góc vuông là góc ở góc cuốn vở. Góc nhỏ hơn hoặc lớn hơn góc vuông là góc không vuông.",
+      "art": "⊾ góc vuông\nnhỏ hơn · lớn hơn"
     },
     {
       "k": "say",
@@ -22,29 +22,34 @@ window.LearnLessons.reg({
       "art": "Cạnh 6\n6 × 4 = 24"
     },
     {
+      "k": "say",
+      "t": "Khối lập phương có 6 mặt hình vuông. Khối hộp chữ nhật có 6 mặt hình chữ nhật.",
+      "art": "🎲 khối lập phương\n📦 khối hộp chữ nhật"
+    },
+    {
       "k": "choose",
-      "t": "Góc nhỏ hơn góc vuông gọi là gì?",
+      "t": "Góc nhỏ hơn góc cuốn vở có phải góc vuông không?",
       "opts": [
-        "Góc bẹt",
-        "Góc tù",
-        "Góc nhọn"
+        "Không có góc nào",
+        "Phải, là góc vuông",
+        "Không, đó không vuông"
       ],
       "ok": 2,
-      "yes": "Đúng! Nhỏ hơn góc vuông là góc nhọn.",
-      "no": "So với góc cuốn vở: nhỏ hơn hay lớn hơn?",
+      "yes": "Đúng! Nhỏ hơn góc vuông là góc không vuông.",
+      "no": "Góc vuông phải khít đúng với góc cuốn vở.",
       "art": "∠"
     },
     {
       "k": "choose",
-      "t": "Góc lớn hơn góc vuông gọi là gì?",
+      "t": "Góc nào là góc không vuông?",
       "opts": [
-        "Góc tù",
-        "Góc nhọn",
-        "Góc vuông"
+        "Rộng hơn góc vở",
+        "Góc quyển vở",
+        "Góc tờ giấy chữ nhật"
       ],
       "ok": 0,
-      "yes": "Đúng! Góc tù.",
-      "no": "Góc này mở rộng hơn góc cuốn vở.",
+      "yes": "Đúng! Góc không khít với góc cuốn vở là góc không vuông.",
+      "no": "So từng góc với góc cuốn vở: góc nào không khít?",
       "art": "∠"
     },
     {
@@ -58,13 +63,13 @@ window.LearnLessons.reg({
       "ok": 0,
       "yes": "Đúng! (5 + 3) × 2 = 16.",
       "no": "Cộng chiều dài và rộng rồi nhân 2.",
-      "art": "5 × 3"
+      "art": "dài 5 · rộng 3"
     },
     {
       "k": "sum",
       "t": "Em nhớ nhé!",
       "pts": [
-        "Nhọn nhỏ hơn vuông, tù lớn hơn vuông",
+        "Góc vuông như góc cuốn vở; nhỏ hơn hay lớn hơn là góc không vuông",
         "Chu vi là tổng độ dài các cạnh",
         "Chu vi hình vuông = cạnh × 4"
       ]
@@ -84,28 +89,28 @@ window.LearnLessons.reg({
       "art": "6 cm"
     },
     {
-      "q": "Góc ở góc cuốn vở là góc gì?",
+      "q": "Khối lập phương có tất cả mấy mặt?",
       "opts": [
-        "Góc nhọn",
-        "Góc vuông",
-        "Góc tù"
+        "4 mặt",
+        "6 mặt",
+        "8 mặt"
       ],
       "ok": 1,
-      "hint": "Góc này đúng 90 độ.",
-      "yes": "Đúng! Góc vuông.",
-      "art": "📖"
+      "hint": "Đếm: trên, dưới và bốn mặt xung quanh.",
+      "yes": "Đúng! Có 6 mặt hình vuông.",
+      "art": "🎲"
     },
     {
-      "q": "Hình tam giác có ba cạnh 3, 4, 5 cm. Chu vi là?",
+      "q": "Hộp bánh hình khối hộp chữ nhật. Mặt của hộp là hình gì?",
       "opts": [
-        "12 cm",
-        "9 cm",
-        "60 cm"
+        "Hình chữ nhật",
+        "Hình tam giác",
+        "Hình tròn"
       ],
       "ok": 0,
-      "hint": "Cộng độ dài ba cạnh.",
-      "yes": "Đúng! 3 + 4 + 5 = 12.",
-      "art": "3 + 4 + 5"
+      "hint": "Nhìn các mặt của hộp bánh.",
+      "yes": "Đúng! Mặt là hình chữ nhật.",
+      "art": "📦"
     }
   ]
 });

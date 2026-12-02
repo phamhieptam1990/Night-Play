@@ -14,12 +14,12 @@ window.LearnLessons.reg({
     {
       "k": "say",
       "t": "Biểu thức: ngoặc trước, rồi nhân chia, cuối cùng cộng trừ.",
-      "art": "291 + 11 × 6\n= 291 + 66"
+      "art": "291 + 11 × 6 = 291 + 66\n(24 + 6) × 5 = 30 × 5"
     },
     {
       "k": "say",
-      "t": "Tìm lỗi: thử tính lại từng bước, so với kết quả.",
-      "art": "285 ÷ 3 = 95"
+      "t": "Tìm lỗi: tính lại từng bước. Bạn ghi 285 ÷ 3 = 85 là sai, vì 85 × 3 = 255.",
+      "art": "285 ÷ 3 = 85 ✗\n95 × 3 = 285 ✓"
     },
     {
       "k": "choose",
@@ -104,7 +104,7 @@ window.LearnLessons.reg({
       ],
       "ok": 2,
       "hint": "Tính lại: 12 × 5 là 10 × 5 cộng 2 × 5.",
-      "yes": "Đúng! 50 + 10 = 60.",
+      "yes": "Đúng! 10 × 5 = 50, 2 × 5 = 10, gộp lại 60.",
       "art": "12 × 5"
     }
   ]

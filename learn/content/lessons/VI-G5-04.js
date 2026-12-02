@@ -8,11 +8,6 @@ window.LearnLessons.reg({
   "screens": [
     {
       "k": "say",
-      "t": "Hôm nay mình học: Nói và nghe.",
-      "art": "📖"
-    },
-    {
-      "k": "say",
       "t": "Thuyết trình ngắn: chào, nói ý chính, cảm ơn.",
       "art": "📖"
     },
@@ -25,21 +20,21 @@ window.LearnLessons.reg({
       "k": "choose",
       "t": "Bắt đầu thuyết trình, em làm gì?",
       "opts": [
-        "Chào, giới thiệu đề tài",
-        "Đọc lướt rồi thôi",
-        "Cười thật to"
+        "Chào, nêu đề tài",
+        "Vào ngay phần giữa bài",
+        "Xin lỗi vì nói chưa tốt"
       ],
       "ok": 0,
-      "yes": "Đúng rồi! Đáp án là Chào, giới thiệu đề tài.",
+      "yes": "Đúng rồi! Đáp án là Chào, nêu đề tài.",
       "no": "Mở đầu cho người nghe biết."
     },
     {
       "k": "choose",
       "t": "Kết thúc bài nói nên làm gì?",
       "opts": [
-        "Bỏ đi ngay",
+        "Nói nhanh cho xong",
         "Cảm ơn người nghe",
-        "Im lặng"
+        "Hỏi lại cả lớp"
       ],
       "ok": 1,
       "yes": "Đúng rồi! Đáp án là Cảm ơn người nghe.",
@@ -47,7 +42,7 @@ window.LearnLessons.reg({
     },
     {
       "k": "choose",
-      "t": "Ý chính là gì?",
+      "t": "Ý chính của bài nói (bài nghe) là gì?",
       "opts": [
         "Điều quan trọng nhất",
         "Tên người nói",
@@ -71,8 +66,8 @@ window.LearnLessons.reg({
       "q": "Nhận xét bạn thế nào cho lịch sự?",
       "opts": [
         "Khen trước, góp ý nhẹ",
-        "Chê thẳng",
-        "Cười bạn"
+        "Chỉ nói chỗ chưa tốt",
+        "Nhận xét thật nhanh"
       ],
       "ok": 0,
       "hint": "Góp ý để bạn tiến bộ.",
@@ -81,8 +76,8 @@ window.LearnLessons.reg({
     {
       "q": "Khi nói trước lớp em cần?",
       "opts": [
-        "Nói thầm",
-        "Nhìn xuống đất",
+        "Nói nhỏ cho đỡ run",
+        "Nhìn vào giấy, nói nhanh",
         "Nhìn người nghe, nói rõ"
       ],
       "ok": 2,
@@ -93,8 +88,8 @@ window.LearnLessons.reg({
       "q": "Nên chuẩn bị gì trước khi nói?",
       "opts": [
         "Dàn ý các ý chính",
-        "Không cần gì",
-        "Chỉ nhớ tên"
+        "Cả bài viết sẵn từng chữ",
+        "Chỉ nhớ phần mở đầu"
       ],
       "ok": 0,
       "hint": "Chuẩn bị giúp nói trôi chảy.",

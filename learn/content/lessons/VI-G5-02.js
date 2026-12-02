@@ -9,7 +9,7 @@ window.LearnLessons.reg({
     {
       "k": "say",
       "t": "Từ đồng nghĩa, trái nghĩa, từ nhiều nghĩa: chọn từ hợp ngữ cảnh.",
-      "art": "đẹp = xinh\nđẹp ↔ xấu"
+      "art": "to = lớn\nđẹp ↔ xấu"
     },
     {
       "k": "say",
@@ -18,7 +18,7 @@ window.LearnLessons.reg({
     },
     {
       "k": "say",
-      "t": "Câu ghép có hai vế. Nối bằng quan hệ từ: vì...nên, nếu...thì.",
+      "t": "Câu ghép có hai hay nhiều vế. Nối vế bằng quan hệ từ: vì...nên, nếu...thì.",
       "art": "Vì mưa nên đường trơn."
     },
     {
@@ -30,8 +30,8 @@ window.LearnLessons.reg({
         "."
       ],
       "ok": 0,
-      "yes": "Đúng! Dấu phẩy ngăn các ý liệt kê.",
-      "no": "Các hoa được kể liệt kê nối tiếp nhau.",
+      "yes": "Đúng! Dấu phẩy ngăn cách các từ liệt kê.",
+      "no": "Các tên hoa được kể nối tiếp nhau.",
       "art": "hồng __ cúc"
     },
     {
@@ -49,16 +49,16 @@ window.LearnLessons.reg({
     },
     {
       "k": "choose",
-      "t": "Điền quan hệ từ: Vì mưa __ đường trơn.",
+      "t": "Điền quan hệ từ: Vì mưa to __ đường ngập.",
       "opts": [
         "nên",
-        "mà",
+        "nhưng",
         "để"
       ],
       "ok": 0,
       "yes": "Đúng! Vì...nên.",
-      "no": "Chỉ kết quả của nguyên nhân.",
-      "art": "Vì mưa __ đường trơn"
+      "no": "Mưa to là nguyên nhân, đường ngập là kết quả.",
+      "art": "Vì mưa to __ đường ngập"
     },
     {
       "k": "sum",
@@ -66,7 +66,7 @@ window.LearnLessons.reg({
       "pts": [
         "Chọn từ đồng nghĩa, trái nghĩa hợp ngữ cảnh",
         "Dùng đúng dấu câu",
-        "Câu ghép nối bằng quan hệ từ"
+        "Câu ghép có hai hay nhiều vế, nối bằng quan hệ từ"
       ]
     }
   ],
@@ -75,11 +75,11 @@ window.LearnLessons.reg({
       "q": "Điền ch hay tr: __ân thành.",
       "opts": [
         "ch",
-        "x",
+        "s",
         "tr"
       ],
       "ok": 0,
-      "hint": "Nghĩ đến người thật thà.",
+      "hint": "Từ này có nghĩa là thật lòng, không giả dối.",
       "yes": "Đúng! chân thành.",
       "art": "__ân thành"
     },

@@ -8,11 +8,6 @@ window.LearnLessons.reg({
   "screens": [
     {
       "k": "say",
-      "t": "Hôm nay mình học: Nói và nghe.",
-      "art": "📖"
-    },
-    {
-      "k": "say",
       "t": "Khi nói, em nói rõ ràng và nhìn người nghe.",
       "art": "📖"
     },
@@ -42,7 +37,7 @@ window.LearnLessons.reg({
         "Này cô!"
       ],
       "ok": 1,
-      "yes": "Đúng rồi! Đáp án là Thưa cô, cho em hỏi ạ..",
+      "yes": "Đúng rồi! Đáp án là Thưa cô, cho em hỏi ạ.",
       "no": "Nói lễ phép, có chào hỏi."
     },
     {

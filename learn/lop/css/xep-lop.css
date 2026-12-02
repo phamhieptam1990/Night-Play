@@ -1,0 +1,35 @@
+/* Bài xếp lớp (lop/xep-lop.html): MỘT MÀN, không cuộn trang; nút >= 52px; chữ co theo độ dài, không bị cắt. */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.4}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;--k1:#34D399;--k2:#0EA5E9;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background:radial-gradient(60vmax 60vmax at -10% -15%,color-mix(in srgb,var(--k1) 34%,transparent),transparent 70%),
+  radial-gradient(50vmax 50vmax at 110% 10%,color-mix(in srgb,var(--k2) 28%,transparent),transparent 70%),var(--bg)}
+button,a{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
+.xt{flex:none;display:flex;align-items:center;gap:10px;padding:12px 16px 6px}
+.xt h1{margin:0;flex:1;min-width:0;font-size:clamp(18px,5vw,24px);font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xb{flex:none;min-width:48px;height:48px;border-radius:24px;display:grid;place-items:center;background:rgba(22,17,48,.72);color:#fff;text-decoration:none;font-weight:800;font-size:22px}
+.xc{flex:none;font-weight:900;font-size:15px;color:var(--ink2)}
+.xbar{flex:none;margin:4px 16px 0;height:10px;border-radius:5px;background:var(--line);overflow:hidden}.xbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--k1),var(--k2));transition:width .3s}
+.xm{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;width:100%;max-width:640px;margin:0 auto;padding:10px 16px 16px}
+.xcard{flex:none;display:flex;align-items:center;gap:12px;padding:14px;border-radius:22px;background:var(--panel);border:2px solid var(--line)}
+.xcard img{flex:none;width:64px;height:64px;object-fit:contain}.xcard p{margin:0;font-weight:800;font-size:16px;overflow-wrap:anywhere}
+.xq{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:14px;border-radius:24px;background:var(--panel);border:2px solid var(--line);overflow:auto}
+.xq small{font-size:12px;font-weight:900;color:var(--ink2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.xq .t{font-weight:900;font-size:clamp(22px,6.4vw,34px);line-height:1.25;overflow-wrap:anywhere}.xq .t.mid{font-size:clamp(18px,5vw,24px)}.xq .t.long{font-size:clamp(15px,4.2vw,19px);font-weight:800;text-align:left}
+.xq .t em.bl{font-style:normal;border-bottom:3px solid var(--k1);padding:0 6px}.xq svg{max-width:100%;max-height:30vh;height:auto}
+.xa{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.xa button{min-height:60px;padding:8px 10px;border-radius:18px;border:2px solid var(--line);background:var(--panel);font-weight:900;font-size:clamp(16px,4.6vw,21px);overflow-wrap:anywhere;line-height:1.2}
+.xa button.long{font-size:clamp(13px,3.8vw,16px)}.xa button:active{transform:translateY(2px)}
+.xa button.ok{background:color-mix(in srgb,#16a34a 40%,var(--panel));border-color:#16a34a}.xa button.no{background:color-mix(in srgb,#F59E0B 38%,var(--panel));border-color:#F59E0B}
+.xa button:disabled{cursor:default}
+.xs{flex:none;min-height:48px;border-radius:99px;border:2px dashed var(--line);font-weight:800;color:var(--ink2);padding:0 18px}
+.xbtn{flex:none;min-height:56px;display:flex;align-items:center;justify-content:center;border-radius:99px;font-weight:900;font-size:18px;text-decoration:none;padding:0 22px;text-align:center;
+  background:linear-gradient(135deg,var(--k1),var(--k2));color:#0b1020;box-shadow:0 3px 0 rgba(0,0,0,.2)}.xbtn.g{background:var(--panel);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.xres{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.xres h2{margin:0;font-size:clamp(20px,5.6vw,26px);font-weight:900}.xres p{margin:0;font-weight:700;overflow-wrap:anywhere}
+.xchips{display:flex;flex-wrap:wrap;gap:6px}.xchips span{padding:6px 12px;border-radius:99px;background:color-mix(in srgb,var(--k1) 24%,var(--panel));font-weight:800;font-size:14px;overflow-wrap:anywhere}
+.xstart{padding:12px 14px;border-radius:18px;background:var(--panel);border:2px solid var(--k1);font-weight:900;font-size:clamp(17px,4.8vw,21px);overflow-wrap:anywhere}
+@media (max-height:520px){.xa{grid-template-columns:repeat(4,1fr)}.xa button{min-height:52px}.xcard img{width:44px;height:44px}}
+.xq .lsn-btn{--c1:var(--k1);margin:4px 0 8px}.xq .lsn-ic{font-size:clamp(36px,10vw,52px)}

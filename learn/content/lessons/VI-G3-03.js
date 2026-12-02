@@ -8,11 +8,6 @@ window.LearnLessons.reg({
   "screens": [
     {
       "k": "say",
-      "t": "Hôm nay mình học: Viết.",
-      "art": "📖"
-    },
-    {
-      "k": "say",
       "t": "Viết đoạn văn: mở đầu, nói ý chính, kết thúc.",
       "art": "📖"
     },
@@ -30,7 +25,7 @@ window.LearnLessons.reg({
         "Nhà em có một con mèo."
       ],
       "ok": 2,
-      "yes": "Đúng rồi! Đáp án là Nhà em có một con mèo..",
+      "yes": "Đúng rồi! Đáp án là Nhà em có một con mèo.",
       "no": "Câu mở đầu giới thiệu đề tài."
     },
     {
@@ -43,18 +38,18 @@ window.LearnLessons.reg({
       ],
       "ok": 2,
       "yes": "Đúng rồi! Đáp án là Đọc lại và sửa lỗi.",
-      "no": "Rà soát cho đúng."
+      "no": "Đọc lại xem còn sai chữ nào không."
     },
     {
       "k": "choose",
       "t": "Câu nào viết đúng chính tả?",
       "opts": [
-        "Con nghe ăn cỏ.",
+        "Con nghế ăn cỏ.",
         "Con ngé ăn cỏ.",
         "Con nghé ăn cỏ."
       ],
       "ok": 2,
-      "yes": "Đúng rồi! Đáp án là Con nghé ăn cỏ..",
+      "yes": "Đúng rồi! Đáp án là Con nghé ăn cỏ.",
       "no": "Nghé là con của trâu."
     },
     {
@@ -79,7 +74,7 @@ window.LearnLessons.reg({
       "yes": "Đúng rồi!"
     },
     {
-      "q": "Tả bầu trời ban ngày, từ nào hợp?",
+      "q": "Tả bầu trời ngày nắng đẹp, từ nào hợp?",
       "opts": [
         "Xanh thẳm",
         "Đen kịt",

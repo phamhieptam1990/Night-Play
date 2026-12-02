@@ -75,7 +75,7 @@ function show(i){
   const s=st.s, isTry=st.kind==="try";
   if(isTry){const c=document.createElement("div");c.className="chip";c.textContent=COPY.tchip;stage.appendChild(c)}
   setNext(false,nextLabel);
-  if(isTry) return quiz(stage,{t:s.q,opts:s.opts,ok:s.ok,yes:s.yes,no:s.hint,hint:s.hint,art:s.art,optlang:s.optlang,final:true},nextLabel);
+  if(isTry) return quiz(stage,{t:s.q,opts:s.opts,ok:s.ok,yes:s.yes,no:s.hint,hint:s.hint,art:s.art,optlang:s.optlang,listen:s.listen,final:true},nextLabel);
   if(s.k!=="game") speakIn(s.t, s.k==="sum"&&s.pts?[s.t].concat(s.pts).join(". "):null);   /* game: mỗi vòng tự đọc câu hỏi, không đọc câu dẫn trước (tránh đọc chồng) */
   if(s.k==="say"){ artOf(stage,s); setNext(true,nextLabel); }
   else if(s.k==="sum"){ const u=document.createElement("ul");u.className="pts";s.pts.forEach(p=>{const l=document.createElement("li");l.textContent=p;u.appendChild(l)});
@@ -84,6 +84,7 @@ function show(i){
   else if(s.k==="merge") merge(stage,s,nextLabel);
   else if(s.k==="take") take(stage,s,nextLabel);
   else if(s.k==="choose") quiz(stage,s,nextLabel);
+  else if(s.k==="speak"){ artOf(stage,s); if(window.LearnSpeak) LearnSpeak.mount({sayEn,setNext,mood,ding},stage,s,nextLabel); else setNext(true,nextLabel); }
   else if(s.k==="game") game(stage,s,nextLabel);
   else if(s.k==="meet"&&s.shape) LearnShapes.meet({speakIn,setNext,say,ding,mood,sparks},stage,s,nextLabel);
   else if(s.k==="meet") meet(stage,s,nextLabel);
@@ -125,7 +126,8 @@ function take(stage,s,nl){
 }
 function quiz(stage,s,nl){
   if(s.art){const a=document.createElement("div");a.className="art";a.textContent=s.art;stage.appendChild(a)}
-  speakIn(s.t);
+  const lEn=window.LearnListen&&LearnListen.text(s,s.t), lis=lEn?LearnListen.mount({sayEn,bub:$("bub"),stage},lEn):null;   /* listen: ẩn chữ, chỉ nghe */
+  if(lis) curText=""; else speakIn(s.t);
   const box=document.createElement("div");box.className="opts";stage.appendChild(box);let wrong=0,solved=false;
   const order=shuffle(s.opts.map((t,i)=>({t,ok:i===s.ok})));
   order.forEach(o=>{const b=document.createElement("button");b.type="button";b.className="opt";b.dataset.v=o.t;
@@ -134,9 +136,9 @@ function quiz(stage,s,nl){
     if(grade===1){ if(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+$/u.test(o.t)){b.classList.add("pic");box.classList.add("pic")} else if(/^\d{1,3}$/.test(o.t)){
       b.classList.add("num");if(s.opts.every(x=>/^\d{1,3}$/.test(x)))box.classList.add("pic")} }
     b.onclick=()=>{ if(solved) return; if(s.optlang==="en") sayEn(o.t);
-      if(o.ok){solved=true;b.classList.add("ok");mood("happy");speakIn(s.yes);setNext(true,nl);return}
+      if(o.ok){solved=true;lis&&lis.reveal();b.classList.add("ok");mood("happy");speakIn(s.yes);setNext(true,nl);return}
       wrong++;b.classList.add("no");window.MascotFx&&MascotFx.event("wrong");b.disabled=true;speakIn(wrong>=2?COPY.show:(s.no||COPY.another));
-      if(wrong>=2){[...box.children].forEach(x=>{if(x.dataset.v===order.find(z=>z.ok).t)x.classList.add("ok")});solved=true;setNext(true,nl)}
+      if(wrong>=2){lis&&lis.reveal();[...box.children].forEach(x=>{if(x.dataset.v===order.find(z=>z.ok).t)x.classList.add("ok")});solved=true;setNext(true,nl)}
     };box.appendChild(b)});
 }
 /* TRÒ CHƠI NHẬN BIẾT (không cần đọc): linh vật NÓI đề, bé nhìn hình/nghe rồi chạm ô lớn. Sai thì nghe lại, sai 2 lần thì chỉ đáp án. */

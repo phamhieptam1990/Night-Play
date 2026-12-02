@@ -18,16 +18,34 @@ window.LearnLessons.reg({
     },
     {
       "k": "say",
-      "t": "Nhìn bảng: số lớn nhất là nhiều nhất, số nhỏ nhất là ít nhất.",
+      "t": "Kiểm đếm: mỗi lần gặp một con vật thì vạch một gạch. Cứ 5 gạch thì gạch chéo thành một bó.",
+      "art": "|||| ⟶ 4\n||||/ ⟶ 5"
+    },
+    {
+      "k": "say",
+      "t": "Nhìn bảng: số lớn nhất là nhiều nhất, số bé nhất là ít nhất.",
       "art": "Nhiều nhất: Chuối"
+    },
+    {
+      "k": "choose",
+      "t": "Bạn Lan ghi kiểm đếm: ||||  (4 gạch) cho xe đạp. Có mấy xe đạp?",
+      "opts": [
+        "3",
+        "4",
+        "5"
+      ],
+      "ok": 1,
+      "yes": "Đúng! 4 gạch là 4 xe.",
+      "no": "Đếm từng gạch một.",
+      "art": "|||| = ?"
     },
     {
       "k": "choose",
       "t": "Bảng: Táo 2, Chuối 3, Nho 1. Quả nào nhiều nhất?",
       "opts": [
-        "Nho",
+        "Táo",
         "Chuối",
-        "Táo"
+        "Nho"
       ],
       "ok": 1,
       "yes": "Đúng! 3 là lớn nhất.",
@@ -39,73 +57,60 @@ window.LearnLessons.reg({
       "t": "Bảng: Táo 2, Chuối 3, Nho 1. Quả nào ít nhất?",
       "opts": [
         "Táo",
-        "Nho",
-        "Chuối"
-      ],
-      "ok": 1,
-      "yes": "Đúng! 1 là nhỏ nhất.",
-      "no": "Tìm số nhỏ nhất.",
-      "art": "Táo 2 · Chuối 3 · Nho 1"
-    },
-    {
-      "k": "choose",
-      "t": "Có 🐶🐶🐱🐱🐱. Có mấy con mèo?",
-      "opts": [
-        "2",
-        "5",
-        "3"
+        "Chuối",
+        "Nho"
       ],
       "ok": 2,
-      "yes": "Đúng! Có 3 con mèo.",
-      "no": "Chỉ đếm 🐱.",
-      "art": "🐶🐶🐱🐱🐱"
+      "yes": "Đúng! 1 là bé nhất.",
+      "no": "Tìm số bé nhất.",
+      "art": "Táo 2 · Chuối 3 · Nho 1"
     },
     {
       "k": "sum",
       "t": "Em nhớ nhé!",
       "pts": [
         "Phân loại: xếp vật giống nhau vào một nhóm",
-        "Đếm từng nhóm rồi ghi vào bảng",
+        "Kiểm đếm: mỗi vật một gạch, đủ 5 gạch thì gạch chéo",
         "Số lớn nhất là nhiều nhất"
       ]
     }
   ],
   "tryit": [
     {
-      "q": "Chó 4 con, mèo 6 con. Mèo nhiều hơn chó mấy con?",
+      "q": "Có 2 con chó và 3 con mèo như trong tranh. Có mấy con mèo?",
       "opts": [
-        "4",
-        "10",
-        "2"
+        "5",
+        "2",
+        "3"
       ],
       "ok": 2,
-      "hint": "Hơn bao nhiêu thì lấy số lớn trừ số nhỏ.",
+      "hint": "Chỉ đếm các con mèo.",
+      "yes": "Đúng! Có 3 con mèo.",
+      "art": "🐶🐶🐱🐱🐱"
+    },
+    {
+      "q": "Chó 4 con, mèo 6 con. Mèo nhiều hơn chó mấy con?",
+      "opts": [
+        "2",
+        "4",
+        "10"
+      ],
+      "ok": 0,
+      "hint": "Hơn bao nhiêu thì lấy số lớn trừ số bé.",
       "yes": "Đúng! 6 − 4 = 2.",
       "art": "4 🐶  6 🐱"
     },
     {
-      "q": "Xe đạp và ô tô, vật nào đi trên đường nhiều bánh hơn?",
+      "q": "Xe đạp có 2 bánh, ô tô có 4 bánh. Xe nào có nhiều bánh hơn?",
       "opts": [
-        "Ô tô",
         "Bằng nhau",
-        "Xe đạp"
-      ],
-      "ok": 0,
-      "hint": "Đếm số bánh của từng xe.",
-      "yes": "Đúng! Ô tô có 4 bánh.",
-      "art": "🚲 ? 🚗"
-    },
-    {
-      "q": "Cam 5, quýt 3. Cả hai có bao nhiêu quả?",
-      "opts": [
-        "15",
-        "2",
-        "8"
+        "Xe đạp",
+        "Ô tô"
       ],
       "ok": 2,
-      "hint": "Gộp lại là cộng.",
-      "yes": "Đúng! 5 + 3 = 8.",
-      "art": "5 + 3"
+      "hint": "So sánh hai số bánh: số nào lớn hơn?",
+      "yes": "Đúng! Ô tô có 4 bánh.",
+      "art": "🚲 ? 🚗"
     }
   ]
 });

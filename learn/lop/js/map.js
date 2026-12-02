@@ -127,6 +127,7 @@ function render(){
   try{ history.replaceState(null,"","?"+new URLSearchParams({grade:G,subj:S,lang}).toString()); }catch(e){}
   const v=$("v"); v.innerHTML=""; v.scrollTop=0; $("wrap").scrollTop=0; $("stage").classList.remove("compact");
   v.appendChild(el('<div class="sum"><b>'+esc(SN[S][vi?0:1])+" · "+T.gr+" "+G+'</b><span>'+ts.length+" "+T.topics+" · 📖 "+nl+" "+T.lessons+" · ✅ "+x.done+" "+T.passed+'</span></div>'));
+  if(window.LearnPersonalUI) LearnPersonalUI.mount(v,{G,S,vi,lang});   /* thẻ "Hôm nay em nên học" + ôn lại + xếp lớp: learn/personal/ui.js */
   const gr=el('<div class="gr"><span class="gn">🌱 '+esc(gname(LearnSlot.name(id)))+'</span><button type="button" class="gb ren" aria-label="'+T.rename+'">✏️</button><a class="gb" href="'
     +gardenUrl(G,S)+'">'+T.visit+'</a></div>');
   gr.querySelector(".ren").onclick=()=>rename(id,m,()=>{gr.querySelector(".gn").textContent="🌱 "+gname(LearnSlot.name(id))});

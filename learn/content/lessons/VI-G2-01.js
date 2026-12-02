@@ -18,12 +18,12 @@ window.LearnLessons.reg({
     },
     {
       "k": "say",
-      "t": "Ghép vần: phụ âm + vần + thanh thành tiếng. Ví dụ m + ưa + huyền = mưa.",
-      "art": "m + ưa = mưa"
+      "t": "Đọc đoạn ngắn 3-4 câu: tìm xem đoạn nói về ai, làm gì. Mỗi câu thêm một ý.",
+      "art": "Ai? Làm gì?"
     },
     {
       "k": "choose",
-      "t": "Em Na có một con mèo trắng. Mèo của Na màu gì?",
+      "t": "Bé Na có một con mèo trắng. Mèo của Na màu gì?",
       "opts": [
         "Màu trắng",
         "Màu vàng",
@@ -49,16 +49,16 @@ window.LearnLessons.reg({
     },
     {
       "k": "choose",
-      "t": "Ghép m + ưa + dấu huyền được tiếng nào?",
+      "t": "Nam có chú chó nhỏ. Chó hay chạy theo Nam ra sân. Chó hay chạy theo ai?",
       "opts": [
-        "mưa",
-        "mua",
-        "mứa"
+        "Nam",
+        "Mẹ",
+        "Cô giáo"
       ],
       "ok": 0,
-      "yes": "Đúng! mưa.",
-      "no": "Nhớ vần ưa và dấu huyền.",
-      "art": "m + ưa"
+      "yes": "Đúng! Chó chạy theo Nam.",
+      "no": "Tìm tên người trong đoạn.",
+      "art": "🐶"
     },
     {
       "k": "sum",
@@ -66,34 +66,34 @@ window.LearnLessons.reg({
       "pts": [
         "Đọc rõ, ngắt nghỉ ở dấu câu",
         "Trả lời câu hỏi bằng thông tin trong bài",
-        "Ghép phụ âm + vần + thanh thành tiếng"
+        "Đọc đoạn ngắn, tìm ai làm gì"
       ]
     }
   ],
   "tryit": [
     {
-      "q": "Sáng nay trời mưa, em mang áo mưa đi học. Vì sao em mang áo mưa?",
+      "q": "Sáng nay trời mưa, bé mang áo mưa đi học. Vì sao bé mang áo mưa?",
       "opts": [
         "Vì trời mưa",
         "Vì trời lạnh",
         "Vì trời nắng"
       ],
       "ok": 0,
-      "hint": "Đọc câu đầu của bài.",
+      "hint": "Đọc phần đầu câu: Sáng nay trời mưa.",
       "yes": "Đúng! Trời mưa.",
       "art": "🌧️"
     },
     {
-      "q": "Tiếng nào ghép được từ ch + ợ + dấu nặng?",
+      "q": "Tiếng nào ghép được từ ch + ơ + dấu nặng?",
       "opts": [
         "chở",
-        "chỡ",
+        "chờ",
         "chợ"
       ],
       "ok": 2,
-      "hint": "Ghép đúng dấu nặng dưới chữ ơ.",
+      "hint": "Dấu nặng là dấu chấm đặt dưới chữ ơ.",
       "yes": "Đúng! chợ.",
-      "art": "ch + ợ"
+      "art": "ch + ơ + ."
     },
     {
       "q": "Ngắt nghỉ khi đọc ở chỗ nào?",

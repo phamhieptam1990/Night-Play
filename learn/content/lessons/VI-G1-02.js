@@ -37,9 +37,9 @@ window.LearnLessons.reg({
    "k": "choose",
    "t": "Mun thích ăn gì?",
    "opts": [
-    "🐟",
-    "🍚",
-    "🥬"
+    "cá",
+    "cơm",
+    "rau"
    ],
    "ok": 0,
    "yes": "Giỏi quá! Mun thích ăn cá.",
@@ -79,20 +79,20 @@ window.LearnLessons.reg({
    ],
    "ok": 0,
    "hint": "Đọc lại: Mèo tên là ...",
-   "yes": "Đúng rồi!",
-   "art": "🐱"
+   "yes": "Đúng rồi! Mèo tên là Mun.",
+   "art": "Em Na có một con mèo tên là Mun.\nMun thích ăn cá. Mun hay ngủ trên ghế."
   },
   {
-   "q": "Mun hay ngủ ở đâu?",
+   "q": "Mun là con gì?",
    "opts": [
-    "🪑",
-    "🌳",
-    "💧"
+    "mèo",
+    "chó",
+    "gà"
    ],
    "ok": 0,
-   "hint": "Mun hay nằm ngủ trên ...?",
-   "yes": "Đúng rồi!",
-   "art": "🐱 💤"
+   "hint": "Đọc câu đầu: Em Na có một con ...",
+   "yes": "Giỏi quá! Mun là con mèo.",
+   "art": "Em Na có một con mèo tên là Mun.\nMun thích ăn cá. Mun hay ngủ trên ghế."
   },
   {
    "q": "Ai có con mèo?",
@@ -103,8 +103,8 @@ window.LearnLessons.reg({
    ],
    "ok": 0,
    "hint": "Câu đầu: Em ... có một con mèo.",
-   "yes": "Đúng rồi!",
-   "art": "🐱"
+   "yes": "Hay quá! Em Na có mèo.",
+   "art": "Em Na có một con mèo tên là Mun.\nMun thích ăn cá. Mun hay ngủ trên ghế."
   }
  ]
 });

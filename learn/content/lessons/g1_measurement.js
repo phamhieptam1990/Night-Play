@@ -15,11 +15,12 @@ window.LearnLessons.reg({
    "t": "Con nào nặng hơn?",
    "opts": [
     "🐘",
-    "🐜"
+    "🐜",
+    "Bằng nhau"
    ],
    "ok": 0,
    "yes": "Đúng rồi! Con voi nặng hơn nhiều.",
-   "no": "Con nào to hơn thì thường nặng hơn.",
+   "no": "Hãy nghĩ: con nào nâng lên nặng tay hơn?",
    "art": "🐘  🐜"
   },
   {
@@ -27,7 +28,8 @@ window.LearnLessons.reg({
    "t": "Cái nào nhẹ hơn?",
    "opts": [
     "🎈",
-    "🧱"
+    "🧱",
+    "Bằng nhau"
    ],
    "ok": 0,
    "yes": "Giỏi quá! Bóng bay rất nhẹ.",
@@ -54,21 +56,21 @@ window.LearnLessons.reg({
   },
   {
    "k": "say",
-   "t": "Tiền Việt Nam có tờ 1 000, 2 000, 5 000 đồng.",
-   "art": "💵"
+   "t": "Sợi dây nào dài hơn? Đặt hai đầu sát nhau rồi nhìn.",
+   "art": "▬▬▬▬▬▬▬\n▬▬▬▬"
   },
   {
    "k": "choose",
-   "t": "Tờ 2 000 và tờ 5 000. Tất cả?",
+   "t": "Sợi nào dài hơn?",
    "opts": [
-    "7 000",
-    "3 000",
-    "10 000"
+    "Sợi trên",
+    "Sợi dưới",
+    "Bằng nhau"
    ],
    "ok": 0,
-   "yes": "Đúng rồi! 2 000 cộng 5 000 là 7 000.",
-   "no": "Gộp lại thì cộng: 2 cộng 5 là mấy?",
-   "art": "💵💵"
+   "yes": "Đúng rồi! Sợi trên dài hơn.",
+   "no": "Nhìn xem sợi nào kéo ra xa hơn.",
+   "art": "▬▬▬▬▬▬▬▬\n▬▬▬"
   },
   {
    "k": "tapcount",
@@ -91,13 +93,14 @@ window.LearnLessons.reg({
   {
    "q": "Sợi nào ngắn hơn?",
    "opts": [
-    "5 cm",
-    "12 cm"
+    "Sợi dưới",
+    "Sợi trên",
+    "Bằng nhau"
    ],
    "ok": 0,
-   "hint": "Số nhỏ hơn thì ngắn hơn.",
-   "yes": "Đúng rồi!",
-   "art": "5  ⚖️  12"
+   "hint": "Sợi ngắn hơn là sợi chạm ít chỗ hơn.",
+   "yes": "Giỏi quá! Sợi dưới ngắn hơn.",
+   "art": "▬▬▬▬▬▬▬▬▬\n▬▬▬▬"
   },
   {
    "q": "Đồng hồ chỉ mấy giờ?",
@@ -108,7 +111,7 @@ window.LearnLessons.reg({
    ],
    "ok": 0,
    "hint": "Kim ngắn chỉ số 8 nên là 8 giờ.",
-   "yes": "Đúng rồi!",
+   "yes": "Hay quá! Kim ngắn chỉ số 8.",
    "art": "🕗"
   },
   {
@@ -120,7 +123,7 @@ window.LearnLessons.reg({
    ],
    "ok": 0,
    "hint": "Đếm tiếp: Thứ hai, Thứ ba, ...",
-   "yes": "Đúng rồi!",
+   "yes": "Đúng rồi! Sau Thứ ba là Thứ tư.",
    "art": "📅"
   }
  ]

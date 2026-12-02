@@ -15,7 +15,7 @@ ok(["A", "Ă", "Â", "B", "C", "D"].every(c => caps.includes(c)), "thiếu bạn
 for (const k of keys) { const d = B[k]; ok(d.name && d.say && d.obj && /^#[0-9a-f]{6}$/i.test(d.c), k + ": thiếu trường"); ok(d.rhyme.length <= 90, k + ": vè dài "
   + d.rhyme.length); ok(/[.!]$/.test(d.rhyme) && !/\?/.test(d.rhyme), k + ": vè phải kết bằng . hoặc !"); }
 const ext = Object.keys(LEARN_BUDDIES_EXT), needs = ext.map(k => LEARN_BUDDIES_EXT[k].need);
-ok(ext.length === 12 && needs.every((n, i) => n > 0 && (!i || n > needs[i - 1])), "luật mở bạn mở rộng phải tăng dần");
+ok(ext.length === 8 && needs.every((n, i) => n > 0 && (!i || n > needs[i - 1])), "luật mở bạn mở rộng phải tăng dần");
 /* mỗi ô khoá phải có gợi ý rõ + đường đi, không có dấu ? */
 for (const k of keys) { const h = L.buddy(k); ok(h.text.length > 20 && h.short && h.href && h.cta, k + ": thiếu gợi ý"); ok(!/\?/.test(h.short + h.text), k + ": gợi ý có dấu ?"); }
 /* bài làm quen có thật và bạn nằm đúng bài */
@@ -24,8 +24,8 @@ for (const k of Object.keys(L.LESSON)) { const l = L.LESSON[k], f = "learn/conte
 ok(keys.filter(k => !/^\d+$/.test(k) && !LEARN_BUDDIES_EXT[k]).every(k => L.LESSON[k]) && keys.filter(k => /^\d+$/.test(k)).every(k => L.LESSON[k]), "bạn lớp 1 thiếu bài");
 /* mở theo vòng chơi: 5 câu = 1 vòng, sync thêm vào album */
 localStorage.setItem("learn:m:toan", JSON.stringify({ a: { n: 8 }, b: { n: 12 } })); ok(L.rounds() === 4, "4 vòng, được " + L.rounds());
-let f = L.sync(); ok(f.join() === "k,l,m" && Album.has("k") && !Album.has("n"), "sync " + f); ok(L.sync().length === 0, "sync lần 2 không được thêm nữa");
-ok(L.buddy("n").pct === 80 && L.buddy("n").text.includes("4/5"), "tiến độ bạn N: " + L.buddy("n").text);
+let f = L.sync(); ok(f.join() === "k" && Album.has("k") && !Album.has("p"), "sync " + f); ok(L.sync().length === 0, "sync lần 2 không được thêm nữa");
+ok(L.buddy("p").pct === 57 && L.buddy("p").text.includes("4/7"), "tiến độ bạn P: " + L.buddy("p").text);
 /* huy hiệu chủ đề khớp chương trình */
 const cur = LEARN_CURRICULUM, want = []; for (const s of ["toan", "tviet", "tanh"]) for (const g of cur.subjects[s].grades) if (g.grade >= 3) g.topics.forEach(t => want.push(t.id));
 const have = LEARN_BADGES35.map(t => t.id); ok(want.length === have.length && want.every(i => have.includes(i)), "badges-g35 không khớp curriculum (" + have.length + "/" + want.length + ")");

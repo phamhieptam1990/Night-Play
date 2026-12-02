@@ -3,7 +3,7 @@
 //  3) mức thành thạo  4) chọn câu thích ứng (ưu tiên kỹ năng hay sai)  5) xuất theo lược đồ cho AI
 const fs = require("fs"), path = require("path"), vm = require("vm"), root = path.join(__dirname, "..", "..");
 global.window = global;
-for (const f of ["learn/content/curriculum.js", "learn/content/bank.js"]) vm.runInThisContext(fs.readFileSync(path.join(root, f), "utf8"));
+for (const f of ["learn/content/curriculum.js", "learn/content/bank.js", ...fs.readdirSync(path.join(root, "learn/content")).filter(x => /^bank-.*\.js$/.test(x)).sort((a, b) => (/-(lib|util)\.js$/.test(b) - /-(lib|util)\.js$/.test(a)) || (a < b ? -1 : 1)).map(x => "learn/content/" + x)]) vm.runInThisContext(fs.readFileSync(path.join(root, f), "utf8"));
 const E = require(path.join(root, "learn/engine.js")), CUR = window.LEARN_CURRICULUM, BANK = window.LEARN_BANK;
 let bad = 0, checks = 0; const ko = m => { bad++; console.log("  ✗ " + m); }, ok = (c, m) => { checks++; if (!c) ko(m); };
 const mem = {}; const fresh = () => { for (const k in mem) delete mem[k]; E.use({ get: k => (k in mem ? mem[k] : null), set: (k, v) => { mem[k] = v; } }); };
@@ -23,12 +23,19 @@ for (const b of BANK) {
   ok(Array.isArray(b.grades) && b.grades.length && b.grades.every(g => sk.grades.includes(g)), w + "lớp ngoài phạm vi kỹ năng");
   ok([1, 2, 3, 4, 5].includes(b.diff), w + "diff 1–3"); ok(["fill_blank", "choose", "word_problem", "emoji_word", "dialogue"].includes(b.type), w + "type lạ");
   const stems = typeof b.stem === "string" ? [b.stem] : [b.stem.vi, b.stem.en]; ok(stems.every(x => x && x.length >= 1 && x.length <= 160), w + "stem rỗng/quá dài");
+  if (b.passage !== undefined) { ok(typeof b.passage === "string" && b.passage.length >= 80 && b.passage.length <= 600, w + "passage cần 80–600 ký tự (có " + String(b.passage).length + ")"); ok(!!b.set, w + "câu có passage cần trường set"); ok(b.skill === "reading_short", w + "passage chỉ dùng cho reading_short"); }
+  else ok(!b.set, w + "có set nhưng không có passage");
   if (b.type === "fill_blank") ok(stems.every(x => /_{2,}/.test(x)) || /\?$/.test(stems[0]), w + "fill_blank cần chỗ trống __");
   ok(b.answer && String(b.answer).length <= 24, w + "đáp án rỗng/quá dài (>24 ký tự, tràn nút)");
   if (b.type === "emoji_word") ok(b.wrong === null, w + "emoji_word có wrong:null");
   else { ok(Array.isArray(b.wrong) && b.wrong.length >= 3, w + "cần >= 3 đáp án sai"); const vals = (b.wrong || []).map(x => String(x[0])); ok(new Set(vals).size === vals.length, w + "đáp án sai trùng nhau"); ok(!vals.includes(String(b.answer)), w + "đáp án sai trùng đáp án đúng"); ok((b.wrong || []).every(x => E.TAGS.includes(x[1])), w + "mã lỗi không hợp lệ: " + (b.wrong || []).map(x => x[1])); ok(vals.every(v => v.length <= 24), w + "đáp án sai quá dài"); }
   for (const g of b.grades) { const t = E.topicOf(b.skill, g); ok(topicIds.has(t), w + "chủ đề không có trong chương trình: " + t + " (lớp " + g + ")"); }
 }
+
+{ const sets = {}; for (const b of BANK) if (b.set) (sets[b.set] = sets[b.set] || []).push(b);
+  for (const [k, v] of Object.entries(sets)) { ok(v.length >= 2 && v.length <= 4, "bộ đoạn " + k + " cần 2–4 câu, có " + v.length); ok(v.every(x => x.passage === v[0].passage && String(x.grades) === String(v[0].grades)), "bộ đoạn " + k + ": passage/lớp phải giống nhau");
+    ok(new Set(v.map(x => x.stem)).size === v.length, "bộ đoạn " + k + ": đề trùng nhau"); }
+  console.log("   " + Object.keys(sets).length + " bộ đoạn đọc hiểu dài"); }
 
 /* 2) bộ sinh câu */
 console.log("2) sinh câu theo kỹ năng (300 lần × lớp × ngôn ngữ)");
@@ -122,7 +129,7 @@ for (const sj of ["toan", "tviet", "tanh"]) for (let g = 1; g <= 5; g++) for (co
       const key = plainQ(q) + "|" + (q.speak || ""), w = wordQ(q);
       if (keys.has(key)) { rep.exact++; sample = `${sj} lớp ${g} ${lang}: trùng đề "${plainQ(q).slice(0, 40)}"`; } keys.add(key);
       if (w && words.has(w)) { rep.word++; sample = `${sj} lớp ${g} ${lang}: cùng từ "${w}" ở câu ${words.get(w)} và ${k}`; } if (w) words.set(w, k);
-      if (!mixed && q.skill) sk[q.skill] = (sk[q.skill] || 0) + 1;
+      if (!mixed && q.skill && !(q.set && r.some((x, j) => j < k && x.set === q.set))) sk[q.skill] = (sk[q.skill] || 0) + 1;
     });
     if (!mixed && E.skillsFor(sj, g).length >= 5 && Object.values(sk).some(c => c > 1)) { rep.skill++; sample = `${sj} lớp ${g}: lặp kỹ năng ${JSON.stringify(sk)}`; }
   }

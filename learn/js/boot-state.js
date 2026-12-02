@@ -15,9 +15,10 @@ let lang = "vi", subj = "toan", grade = 1;
 /* kiểm tra theo chủ đề: ?grade&subj&topic=<topic_id> (từ trang lop/); sai mã hoặc đổi môn/lớp thì bỏ */
 if(window.LearnSlot){ LearnSlot.set(grade, subj); if(window.Farm) Farm.resetCache(); }   /* vườn theo lớp × môn: phần thưởng chảy vào đúng vườn */
 let TOPIC_ID = null, ROUND_N = 5, FOCUS = null;   /* vòng thường 5 câu; "Luyện thêm" 10 câu, "Ôn chỗ hay sai" */
+try{ const fc = new URLSearchParams(location.search).get("focus"); if(["weak", "hard", "review"].includes(fc)) FOCUS = fc; }catch(e){}   /* ?focus=review|weak|hard (thẻ gợi ý ở lop/) */
 try{ const tp = new URLSearchParams(location.search).get("topic"); if(tp && window.LearnEngine && LearnEngine.topicSkills(subj, grade, tp).length) TOPIC_ID = tp; }catch(e){}
 /* B12: lớp 1 vào thẳng trang kiểm tra mà chưa học xong chủ đề nào → đưa về bài làm quen đầu tiên (bỏ qua khi xem thử ?qk, ?trip, ?mission, ?free=1) */
-try{ const u = new URLSearchParams(location.search); if(!TOPIC_ID && grade === 1 && window.LearnPath && !u.get("qk") && !u.get("trip") && !u.get("mission") && !u.get("free")){
+try{ const u = new URLSearchParams(location.search); if(!TOPIC_ID && grade === 1 && window.LearnPath && !u.get("qk") && !u.get("trip") && !u.get("mission") && !u.get("free") && !u.get("focus")){
   const nx = LearnPath.next(subj, grade); if(nx && nx.index === 0 && nx.hasLesson) location.replace("lop/bai.html?" + new URLSearchParams({ grade, subj, topic: nx.id }
   ).toString()); } }catch(e){}
 /* không nhảy bài: chủ đề phải mở (xong chủ đề trước) mới làm kiểm tra theo chủ đề */

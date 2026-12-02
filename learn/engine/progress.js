@@ -81,7 +81,9 @@
     /* xoá toàn bộ tiến độ học của bé (giữ cài đặt giao diện) */
     function resetAll() { ["toan", "tviet", "tanh"].forEach(function (s) { EP.backend.set("learn:m:" + s, "{}"); }); EP.backend.set("learn:err",
         "{}"); EP.backend.set("learn:day", "{}");
-        EP.backend.set(DK, "{}"); }
+        EP.backend.set(DK, "{}");
+      /* khoá cá nhân hoá (learn/personal/: lịch ôn rv, bài xếp lớp pl) cũng xoá */
+      try { if (typeof localStorage !== "undefined") Object.keys(localStorage).forEach(function (k) { if (/^learn:pf:[A-Za-z0-9_-]+:(rv|pl):/.test(k)) localStorage.removeItem(k); }); } catch (x) {} }
     /* opts = { kind: dạng câu ("mc", "pop", "typein"…), hint: true nếu bé đã xem gợi ý } → bằng chứng cho mức thành thạo 4 bậc */
     function record(subj, skill, ok, tag, opts) {
       if (!SK[skill] && !TRACKED[skill]) return null;

@@ -52,7 +52,7 @@ window.LearnLessons.reg({
    ],
    "ok": 0,
    "yes": "Đúng rồi! Bánh xe hình tròn.",
-   "no": "Hình nào tròn trịa, lăn được?",
+   "no": "Hình nào tròn, không có góc?",
    "art": "🛞"
   },
   {
@@ -65,8 +65,8 @@ window.LearnLessons.reg({
    ],
    "ok": 0,
    "yes": "Giỏi quá! Tam giác có 3 cạnh.",
-   "no": "Tam giác: tam là ba đó.",
-   "art": "3️⃣ cạnh"
+   "no": "Đếm các cạnh: hình có 3 cạnh là tam giác.",
+   "art": "🔺"
   },
   {
    "k": "choose",
@@ -79,43 +79,39 @@ window.LearnLessons.reg({
    "ok": 0,
    "yes": "Đúng rồi! Hình vuông.",
    "no": "Nghĩ tới viên gạch men vuông.",
-   "art": "4️⃣ cạnh bằng nhau"
+   "art": "🟦"
   },
   {
    "k": "say",
    "t": "Còn các bạn hình khối nữa nè! Chạm vào từng bạn nhé.",
    "shapes": [
     "cube",
-    "cuboid",
-    "sphere",
-    "cylinder"
+    "cuboid"
    ]
   },
   {
    "k": "choose",
-   "t": "Quả bóng giống khối nào?",
+   "t": "Viên xúc xắc giống khối nào?",
    "opts": [
-    "shape:sphere",
     "shape:cube",
-    "shape:cylinder"
+    "shape:cuboid"
    ],
    "ok": 0,
-   "yes": "Đúng rồi! Quả bóng là khối cầu.",
-   "no": "Khối nào lăn tròn được?",
-   "art": "⚽"
+   "yes": "Đúng rồi! Xúc xắc là khối lập phương.",
+   "no": "Các mặt đều là hình vuông.",
+   "art": "🎲"
   },
   {
    "k": "choose",
-   "t": "Lon nước giống khối nào?",
+   "t": "Viên gạch giống khối nào?",
    "opts": [
-    "shape:cylinder",
     "shape:cuboid",
-    "shape:sphere"
+    "shape:cube"
    ],
    "ok": 0,
-   "yes": "Giỏi quá! Lon nước là khối trụ.",
-   "no": "Lon nước tròn và cao, đứng được.",
-   "art": "🥫"
+   "yes": "Giỏi quá! Viên gạch là khối hộp chữ nhật.",
+   "no": "Các mặt của gạch là hình chữ nhật.",
+   "art": "🧱"
   },
   {
    "k": "sum",
@@ -124,7 +120,7 @@ window.LearnLessons.reg({
     "Hình tròn: không có góc",
     "Hình vuông: 4 cạnh bằng nhau",
     "Hình tam giác: 3 cạnh",
-    "Khối cầu, khối trụ, khối hộp là các hình khối"
+    "Khối lập phương, khối hộp chữ nhật là các hình khối"
    ]
   }
  ],
@@ -138,20 +134,20 @@ window.LearnLessons.reg({
    ],
    "ok": 0,
    "hint": "Cửa có 2 cạnh dài và 2 cạnh ngắn.",
-   "yes": "Đúng rồi!",
+   "yes": "Đúng rồi! Cửa hình chữ nhật.",
    "art": "🚪"
   },
   {
-   "q": "Hình nào có 3 cạnh?",
+   "q": "Hình nào không có góc?",
    "opts": [
-    "shape:triangle",
+    "shape:circle",
     "shape:square",
-    "shape:circle"
+    "shape:triangle"
    ],
    "ok": 0,
-   "hint": "Tam là ba. Đếm 3 cạnh nào!",
-   "yes": "Đúng rồi!",
-   "art": "3️⃣ cạnh"
+   "hint": "Hình tròn tròn trịa, không có góc.",
+   "yes": "Giỏi quá! Hình tròn không có góc.",
+   "art": "❓"
   },
   {
    "q": "Quyển vở hình gì?",
@@ -162,20 +158,19 @@ window.LearnLessons.reg({
    ],
    "ok": 0,
    "hint": "Quyển vở có 2 cạnh dài, 2 cạnh ngắn.",
-   "yes": "Đúng rồi!",
+   "yes": "Hay quá! Quyển vở hình chữ nhật.",
    "art": "📒"
   },
   {
-   "q": "Hộp bánh giống khối nào?",
+   "q": "Hộp bút giống khối nào?",
    "opts": [
     "shape:cuboid",
-    "shape:sphere",
-    "shape:cylinder"
+    "shape:cube"
    ],
    "ok": 0,
-   "hint": "Hộp bánh có các mặt chữ nhật.",
-   "yes": "Đúng rồi!",
-   "art": "🎁"
+   "hint": "Hộp bút có các mặt là hình chữ nhật.",
+   "yes": "Đúng rồi! Hộp bút là khối hộp chữ nhật.",
+   "art": "📦"
   }
  ]
 });

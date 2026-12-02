@@ -1,6 +1,6 @@
 function showQ(){
   const t = T[lang], b = bank[cur]; tries = 0; locked = false; dots(); advUi();
-  $("q").dataset.ic = t.si[subj]; $("ql").textContent = b.lab || t.q[subj]; $("qt").innerHTML = b.q; { const L = String(b.q).replace(/<[^>]+>/g, "").length;
+  $("q").dataset.ic = t.si[subj]; $("ql").textContent = b.lab || t.q[subj]; $("qt").innerHTML = b.q; { const ps = $("psg"); ps.hidden = !b.passage; ps.textContent = b.passage || ""; ps.scrollTop = 0; $("q").classList.toggle("hasp", !!b.passage); psgFade(); } { const L = String(b.q).replace(/<[^>]+>/g, "").length;
     $("qt").classList.toggle("mid", L > 16 && L <= 40); $("qt").classList.toggle("long", L > 40); $("q").classList.toggle("short", L <= 16);
     const T = String(b.q).replace(/<[^>]+>/g, "").trim(); $("qt").classList.toggle("eq", /^[\d\s+−×÷=?<>().,%\/-]+$/.test(T) && /[+−×÷=<>?]/.test(T));
     $("qt").classList.toggle("pic", T.length > 0 && T.length <= 12 && !/[\p{L}\p{N}]/u.test(T.replace(/[\u200d\ufe0f]/g, ""))); } const q = $("q"); q.classList.remove("pop");

@@ -8,12 +8,7 @@ window.LearnLessons.reg({
   "screens": [
     {
       "k": "say",
-      "t": "Hôm nay mình học: Viết văn bản.",
-      "art": "📖"
-    },
-    {
-      "k": "say",
-      "t": "Bài văn có ba phần: mở bài, thân bài, kết bài.",
+      "t": "Mở bài giới thiệu đề tài, thân bài tả chi tiết, kết bài nêu cảm nghĩ.",
       "art": "📖"
     },
     {
@@ -23,7 +18,7 @@ window.LearnLessons.reg({
     },
     {
       "k": "choose",
-      "t": "Phần nào giới thiệu đề tài?",
+      "t": "Câu \"Sân trường em có một cây phượng cổ thụ.\" thuộc phần nào?",
       "opts": [
         "Mở bài",
         "Kết bài",
@@ -31,11 +26,11 @@ window.LearnLessons.reg({
       ],
       "ok": 0,
       "yes": "Đúng rồi! Đáp án là Mở bài.",
-      "no": "Phần đầu của bài."
+      "no": "Câu này giới thiệu cây sẽ tả."
     },
     {
       "k": "choose",
-      "t": "Phần nào kể, tả chi tiết?",
+      "t": "Câu \"Thân cây to, vỏ sần sùi, tán lá xanh um.\" thuộc phần nào?",
       "opts": [
         "Kết bài",
         "Mở bài",
@@ -43,11 +38,11 @@ window.LearnLessons.reg({
       ],
       "ok": 2,
       "yes": "Đúng rồi! Đáp án là Thân bài.",
-      "no": "Phần giữa, dài nhất."
+      "no": "Câu này tả chi tiết cái cây."
     },
     {
       "k": "choose",
-      "t": "Phần nào nêu cảm nghĩ và kết thúc?",
+      "t": "Câu \"Em rất yêu cây phượng của trường.\" thuộc phần nào?",
       "opts": [
         "Kết bài",
         "Mở bài",
@@ -55,7 +50,7 @@ window.LearnLessons.reg({
       ],
       "ok": 0,
       "yes": "Đúng rồi! Đáp án là Kết bài.",
-      "no": "Phần cuối của bài."
+      "no": "Câu này nêu tình cảm của em về cây."
     },
     {
       "k": "sum",
@@ -71,8 +66,8 @@ window.LearnLessons.reg({
       "q": "Bài tả cây phượng, ý nào đúng đề?",
       "opts": [
         "Hoa phượng đỏ rực",
-        "Con mèo ngủ",
-        "Em đi chợ"
+        "Hoa hồng thơm ngát",
+        "Hoa mai vàng rực"
       ],
       "ok": 0,
       "hint": "Đúng đề là nói về cây phượng.",
@@ -82,22 +77,22 @@ window.LearnLessons.reg({
       "q": "Rà soát bài viết là gì?",
       "opts": [
         "Đọc lại, sửa ý và lỗi",
-        "Xoá hết",
-        "Nộp luôn"
+        "Chỉ đếm số dòng",
+        "Chỉ sửa nét chữ"
       ],
       "ok": 0,
       "hint": "Kiểm tra lại cho tốt.",
       "yes": "Đúng rồi!"
     },
     {
-      "q": "Câu nào là câu mở bài hay?",
+      "q": "Bài tả cây phượng. Câu nào là câu mở bài hay?",
       "opts": [
-        "Ăn cơm chưa?",
-        "Em yêu cây phượng.",
-        "Hết rồi."
+        "Thân phượng sần sùi.",
+        "Sân trường có cây phượng",
+        "Hè hết, em nhớ phượng."
       ],
       "ok": 1,
-      "hint": "Giới thiệu đề tài.",
+      "hint": "Câu mở bài giới thiệu cây sẽ tả.",
       "yes": "Đúng rồi!"
     }
   ]

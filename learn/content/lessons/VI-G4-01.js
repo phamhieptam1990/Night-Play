@@ -8,12 +8,12 @@ window.LearnLessons.reg({
   "screens": [
     {
       "k": "say",
-      "t": "Đọc văn học: tìm nhân vật, việc xảy ra và bài học rút ra.",
+      "t": "Đọc văn học: tìm nhân vật, việc xảy ra, rồi nghĩ về việc họ làm để rút bài học.",
       "art": "👤 Ai? 📖 Việc gì? 💡 Bài học"
     },
     {
       "k": "say",
-      "t": "Thành ngữ là câu nói quen thuộc có nghĩa bóng.",
+      "t": "Tục ngữ, thành ngữ là câu nói quen thuộc, thường có nghĩa bóng.",
       "art": "Ăn quả nhớ kẻ trồng cây"
     },
     {
@@ -23,7 +23,7 @@ window.LearnLessons.reg({
     },
     {
       "k": "choose",
-      "t": "Thành ngữ \"Ăn quả nhớ kẻ trồng cây\" khuyên ta điều gì?",
+      "t": "Tục ngữ \"Ăn quả nhớ kẻ trồng cây\" khuyên ta điều gì?",
       "opts": [
         "Trồng nhiều cây",
         "Ăn nhiều quả",
@@ -49,30 +49,30 @@ window.LearnLessons.reg({
     },
     {
       "k": "choose",
-      "t": "Trong truyện, nhân vật là ai?",
+      "t": "Thỏ ngủ quên giữa đường, Rùa cứ bò đều và về đích trước. Ai thắng cuộc?",
       "opts": [
-        "Tên cuốn sách",
-        "Người, vật trong truyện",
-        "Tên tác giả"
+        "Không ai",
+        "Rùa",
+        "Thỏ"
       ],
       "ok": 1,
-      "yes": "Đúng! Nhân vật.",
-      "no": "Nhân vật là đối tượng làm nên câu chuyện.",
-      "art": "👤"
+      "yes": "Đúng! Rùa kiên trì nên thắng.",
+      "no": "Xem ai về đích trước.",
+      "art": "🐢"
     },
     {
       "k": "sum",
       "t": "Em nhớ nhé!",
       "pts": [
         "Tìm nhân vật, sự việc và bài học",
-        "Thành ngữ thường có nghĩa bóng",
+        "Tục ngữ, thành ngữ thường có nghĩa bóng",
         "Từ trái nghĩa có nghĩa ngược nhau"
       ]
     }
   ],
   "tryit": [
     {
-      "q": "Thành ngữ \"Có công mài sắt có ngày nên kim\" nói về?",
+      "q": "Tục ngữ \"Có công mài sắt có ngày nên kim\" nói về?",
       "opts": [
         "Làm đồ sắt",
         "Mua kim",
@@ -96,15 +96,15 @@ window.LearnLessons.reg({
       "art": "siêng năng ↔ ?"
     },
     {
-      "q": "Bài học của câu chuyện thường nằm ở đâu?",
+      "q": "Em rút ra bài học của truyện bằng cách nào?",
       "opts": [
-        "Phần kết",
-        "Tên truyện",
-        "Tên tác giả"
+        "Xem nhân vật làm gì",
+        "Chỉ đọc tên truyện",
+        "Chỉ xem tranh minh hoạ"
       ],
       "ok": 0,
-      "hint": "Câu chuyện thường kết thúc bằng điều rút ra.",
-      "yes": "Đúng! Phần kết.",
+      "hint": "Nghĩ xem nhân vật đã làm gì và rồi ra sao.",
+      "yes": "Đúng! Từ việc làm và kết quả.",
       "art": "💡"
     }
   ]
