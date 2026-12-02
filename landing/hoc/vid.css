@@ -1,0 +1,13 @@
+/* Video demo trong khung điện thoại (landing Học Vui). Video dựng bởi scripts/video/; điều khiển bởi vid.js. */
+.vscr{padding:0;background:#0E1020}
+.vscr .vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#0E1020}
+.vplay,.vsnd{position:absolute;display:grid;place-items:center;border:0;cursor:pointer;color:#fff;background:rgba(10,12,28,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:50%;transition:transform .15s,opacity .2s}
+.vplay{left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;opacity:0;pointer-events:none}
+.vscr[data-paused] .vplay{opacity:1;pointer-events:auto}
+.vsnd{right:12px;bottom:14px;width:46px;height:46px;font-size:22px}
+.vplay:hover,.vsnd:hover{transform:scale(1.08)}
+.vplay:focus-visible,.vsnd:focus-visible{outline:3px solid var(--sg);outline-offset:2px}
+.vwrap{display:grid;justify-items:center}
+.vwrap .dev{animation:none}
+.devbox .vdev{margin:0 auto}
+@media (prefers-reduced-motion:reduce){.vplay,.vsnd{transition:none}}

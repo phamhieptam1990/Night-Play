@@ -20,7 +20,9 @@ const head = (sl, kind, lazy) => `<span class="hd" data-m="${MK[sl]}"><img src="
     ' loading="lazy" decoding="async"' : ""}></span>`;
 const ICON = { "toan": "🔢", "tieng-viet": "📖", "tieng-anh": "🔤" };
 
-const L = require("./gen-landing-text.js"), S = require("./gen-landing-subjects.js"), { HUBT, PAR } = require("./gen-landing-hub-text.js");
+/* shared/guard.js (chống nhúng iframe lạ, khoá phóng to) nạp đầu <head> bằng đường dẫn tương đối theo độ sâu thư mục */
+const guard = (dir, html) => html.replace("<head>\n", `<head>\n<script src="${path.relative(dir, path.join(__dirname, "../../shared/guard.js")).split(path.sep).join("/")}"></script>\n`);
+const VID = require("./gen-landing-video.js"), L = require("./gen-landing-text.js"), S = require("./gen-landing-subjects.js"), { HUBT, PAR } = require("./gen-landing-hub-text.js");
 const BASE = "https://nightplay.vn";
 /* ---------- menu di động (< 760px): ngăn kéo dưới thanh trên ---------- */
 const MENU = {
@@ -73,9 +75,6 @@ function page(l, sl) {
   const t = L[l], s = S[sl][l], url = `${BASE}${t.prefix}${sl}/`;
   const vi = `${BASE}${L.vi.prefix}${sl}/`, en = `${BASE}${L.en.prefix}${sl}/`;
   const learn = `/learn/lop/index.html?subj=${KEY[sl]}&lang=${l}`;
-  const bubbles = s.scr.b.map((b, i) => `<span class="bub" style="--c:${b[1]};left:${b[2]}%;top:${b[3]}%;--w:${b[4]}px;--f:${b[0].length > 2 ? 15 :
-      22}px;--t:${5 + i}s">${esc(b[0])}</span>`).join("");
-  const row = s.scr.row.map(r => `<b${r[1] ? ' class="ok"' : ""}>${esc(r[0])}</b>`).join("");
   const faq = [...s.faq, ...t.common_faq].map(f => `<details class="card"><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");
   const chat = s.chat.map(m => m[0] === "ai" ? `<div class="msg ai"><span class="av" aria-hidden="true">${head(sl, "base",
       1)}</span><span><small>${MAS[sl].n} (${l === "vi" ? "gia sư" :
@@ -114,6 +113,7 @@ function page(l, sl) {
 <link rel="stylesheet" href="/shared/fonts.css">
 <link rel="stylesheet" href="/shared/theme.css">
 <link rel="stylesheet" href="/hoc/hoc.css">
+<link rel="stylesheet" href="/hoc/vid.css">
 <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 </head>
 <body class="${CLS[sl]}" data-lang="${l}">
@@ -140,10 +140,9 @@ ${menuHtml(l, sl, ["cachhoc", "giasu", "tinhnang", "lop", "trochoi", "chuongtrin
       <div class="cta"><a class="btn big" href="${learn}">${t.cta} →</a><a class="btn ghost" href="#chuongtrinh">${t.ctaSub}</a></div>
       <ul class="badges">${s.badges.map(b => `<li>${esc(b)}</li>`).join("")}</ul>
     </div>
-    <div class="devbox" aria-hidden="true">
+    <div class="devbox">
       <img class="mi hmas" ${mi(sl)} src="${asset(sl, "happy")}" width="200" height="200" alt="${MAS[sl].n}"><span class="float b">⭐</span>
-      <div class="dev"><div class="scr"><div class="sb"><b>9:41</b><b>⭐ 120</b></div><div class="q">${esc(
-          s.scr.q)}</div><div class="field">${bubbles}</div><div class="row">${row}</div></div></div>
+      ${VID.phone(sl, l)}${VID.ld(sl, l)}
     </div>
   </div>
 </section>
@@ -233,6 +232,7 @@ ${s.exam ? `<section class="sec" id="luyenthi"><div class="wrap">
 </div></footer>
 <div class="sticky" id="sticky"><a class="btn" href="${learn}">${t.sticky} →</a></div>
 <script src="/hoc/hoc.js" defer></script>
+<script src="/hoc/vid.js" defer></script>
 </body>
 </html>
 `;
@@ -245,8 +245,8 @@ let n = 0;
 for (const l of ["vi", "en"]) for (const sl of SUBJ) {
   const dir = path.join(root, "landing", l === "vi" ? "hoc" : "en/hoc", sl);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "index.html"), page(l, sl)); n++;
+  fs.writeFileSync(path.join(dir, "index.html"), guard(dir, page(l, sl))); n++;
 }
-for (const l of ["vi", "en"]) { const dir = path.join(root, "landing", l === "vi" ? "hoc" : "en/hoc"); fs.writeFileSync(path.join(dir, "index.html"), hubPage(l)); n++;
-  const pd = path.join(dir, PAR[l].slug); fs.mkdirSync(pd, { recursive: true }); fs.writeFileSync(path.join(pd, "index.html"), parentPage(l)); n++; }
+for (const l of ["vi", "en"]) { const dir = path.join(root, "landing", l === "vi" ? "hoc" : "en/hoc"); fs.writeFileSync(path.join(dir, "index.html"), guard(dir, hubPage(l))); n++;
+  const pd = path.join(dir, PAR[l].slug); fs.mkdirSync(pd, { recursive: true }); fs.writeFileSync(path.join(pd, "index.html"), guard(pd, parentPage(l))); n++; }
 console.log("✓ đã sinh", n, "trang landing Học Vui (gồm 2 trang hub /hoc/)");

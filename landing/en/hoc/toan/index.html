@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="/shared/fonts.css">
 <link rel="stylesheet" href="/shared/theme.css">
 <link rel="stylesheet" href="/hoc/hoc.css">
+<link rel="stylesheet" href="/hoc/vid.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Fun Math for Grades 1–5 and preparing for Grade 6","description":"Primary math through mini-games, a mascot tutor that hints step by step, a progress page for parents and preparing for Grade 6. Follows Vietnam’s 2018 curriculum.","provider":{"@type":"Organization","name":"Play Hub","url":"https://nightplay.vn/"},"inLanguage":"en","educationalLevel":"Primary school"}</script>
 </head>
 <body class="s-toan" data-lang="en">
@@ -56,9 +57,11 @@
       <div class="cta"><a class="btn big" href="/learn/lop/index.html?subj=toan&lang=en">Try it now →</a><a class="btn ghost" href="#chuongtrinh">See the learning map</a></div>
       <ul class="badges"><li>Follows the 2018 curriculum</li><li>Step-by-step hints</li><li>Progress page for parents</li></ul>
     </div>
-    <div class="devbox" aria-hidden="true">
+    <div class="devbox">
       <img class="mi hmas" data-mas="mochi" tabindex="0" role="button" src="/shared/art/learn/math/math_happy.svg" width="200" height="200" alt="Mochi"><span class="float b">⭐</span>
-      <div class="dev"><div class="scr"><div class="sb"><b>9:41</b><b>⭐ 120</b></div><div class="q">Pop two bubbles that add up to 10</div><div class="field"><span class="bub" style="--c:#FF5A7A;left:12%;top:8%;--w:56px;--f:22px;--t:5s">3</span><span class="bub" style="--c:#34B9FF;left:58%;top:14%;--w:56px;--f:22px;--t:6s">7</span><span class="bub" style="--c:#FFB020;left:30%;top:40%;--w:60px;--f:22px;--t:7s">4</span><span class="bub" style="--c:#7C5CFF;left:66%;top:52%;--w:54px;--f:22px;--t:8s">6</span><span class="bub" style="--c:#2DD4A0;left:8%;top:62%;--w:52px;--f:22px;--t:9s">5</span></div><div class="row"><b>4 + 6</b><b class="ok">3 + 7</b><b>5 + 4</b></div></div></div>
+      <div class="dev vdev"><div class="scr vscr"><video class="vid" data-vid="/hoc/video/toan-en.mp4?v=tpepru" poster="/hoc/video/toan-en.jpg?v=tpepru" width="720" height="1480" muted playsinline loop preload="none" aria-label="Watch Mochi teach math: 20-second video"></video>
+      <button class="vplay" type="button" aria-label="Play video"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+      <button class="vsnd" type="button" data-on="Mute" data-off="Turn sound on" aria-label="Turn sound on" aria-pressed="false"><span aria-hidden="true">🔇</span></button></div></div><script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Watch Mochi teach math: 20-second video","description":"Pop bubbles that add up to 10, Mochi hints when wrong, parents see where kids struggle.","thumbnailUrl":"https://nightplay.vn/hoc/video/toan-en.jpg","contentUrl":"https://nightplay.vn/hoc/video/toan-en.mp4","uploadDate":"2026-12-02","duration":"PT20S","inLanguage":"en","isFamilyFriendly":true,"embedUrl":"https://nightplay.vn/en/hoc/toan/"}</script>
     </div>
   </div>
 </section>
@@ -134,5 +137,6 @@
 </div></footer>
 <div class="sticky" id="sticky"><a class="btn" href="/learn/lop/index.html?subj=toan&lang=en">Try it now →</a></div>
 <script src="/hoc/hoc.js" defer></script>
+<script src="/hoc/vid.js" defer></script>
 </body>
 </html>
