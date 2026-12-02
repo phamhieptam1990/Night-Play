@@ -28,6 +28,18 @@
   }
   /* có giọng đọc (speechSynthesis + voice.js) thì cho câu NGHE; không thì placement.js tự bỏ câu nghe như cũ */
   function canSpeak() { try { return !!(window.Voice && window.speechSynthesis && window.SpeechSynthesisUtterance && window.LearnListen); } catch (e) { return false; } }
+  /* ĐỌC ĐỀ: mặc định tự đọc (như bài học, learn:auto), có nút 🔊 đọc lại; chạm "Bắt đầu" là cử chỉ mở loa cho iPhone */
+  var AUTO = (function () { try { return localStorage.getItem("learn:auto") !== "0"; } catch (e) { return true; } })();
+  function readQ(t, force) {
+    t = String(t || "").replace(/<[^>]+>/g, " ").replace(/[\u{1F000}-\u{1FFFF}☀-➿⭐️]/gu, "").replace(/\s+/g, " ").trim();
+    t = t.replace(/(\s*[:·•]\s*){2,}/g, " ").replace(/\s+([?!.,])/g, "$1");   /* bỏ chấm tròn ": : :" của hình đếm */
+    var now = Date.now(); if (!force && t === readQ.last && now - readQ.at < 2500) return; readQ.last = t; readQ.at = now;
+    if (!t || !window.Voice || !(force || AUTO)) return;
+    var mc = document.querySelector(".xmas"); if (mc) { mc.classList.add("talk"); setTimeout(function () { mc.classList.remove("talk"); }, Math.min(6000, 900 + t.length * 70)); }
+    (subj === "tanh" && Voice.sayMix ? Voice.sayMix : Voice.say)(t, subj, vi ? "vi" : "en", { profile: "lesson", fail: function (why) {
+      var h = $("vh"); if (h && why === "novoice") { h.hidden = false; h.textContent = vi ? "🔇 Máy chưa có giọng đọc. Nhờ ba mẹ bật giọng đọc trong Cài đặt nhé." : "🔇 No voice on this device."; } } });
+  }
+  var PH = ["Em thử câu này nhé!", "Nghe mình đọc nhé!", "Em làm được mà!", "Câu tiếp theo nè!", "Cố lên em ơi!"], PHE = ["Try this one!", "Listen to me!", "You can do it!", "Next one!", "Keep going!"];
   function begin() { sess = Pl.start(subj, grade, { lang: lang, listen: canSpeak() }); $("bar").hidden = false; show(); }
   function show() {
     var b = sess.next(); if (!b) return finish();
@@ -45,6 +57,13 @@
       $("m").querySelector(".xq").insertBefore(host, $("m").querySelector(".xq .t")); lis = LearnListen.mount(env, b.speak);
       host.querySelector(".lsn-tx").textContent = vi ? "Nghe và chọn" : "Listen and choose"; b.lis = lis;
     }
+    var mas = document.createElement("div"); mas.className = "xmas";
+    mas.innerHTML = '<button type="button" class="xface" aria-label="' + esc(vi ? "Nghe lại" : "Listen again") + '"><img src="' + esc(face) + '" alt=""><i>🔊</i></button><div class="xbub">'
+      + esc(b.listen ? (vi ? "Nghe và chọn đáp án đúng nhé!" : "Listen and choose!") : (vi ? PH[(n - 1) % PH.length] : PHE[(n - 1) % PHE.length])) + '</div>';
+    $("m").insertBefore(mas, $("m").firstChild);
+    var rd = txt; mas.querySelector(".xface").onclick = function () { if (b.listen) { var lb = $("m").querySelector(".lsn-btn"); if (lb) lb.click(); } else readQ(rd, true); };
+    var vh = document.createElement("div"); vh.id = "vh"; vh.className = "xvh"; vh.hidden = true; $("m").appendChild(vh);
+    if (!b.listen) readQ(txt);
     var xa = $("xa"); b.o.forEach(function (o) { var bt = document.createElement("button"); bt.type = "button"; bt.className = long ? "long"
       : ""; bt.textContent = o.v; bt.onclick = function () { pick(bt, o, b); }; xa.appendChild(bt); });
     $("dk").onclick = function () { pick(null, { ok: 0, tag: "other" }, b); };

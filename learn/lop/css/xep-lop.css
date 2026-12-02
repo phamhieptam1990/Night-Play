@@ -33,3 +33,4 @@ button,a{font:inherit;color:inherit}button{border:0;background:none;cursor:point
 .xstart{padding:12px 14px;border-radius:18px;background:var(--panel);border:2px solid var(--k1);font-weight:900;font-size:clamp(17px,4.8vw,21px);overflow-wrap:anywhere}
 @media (max-height:520px){.xa{grid-template-columns:repeat(4,1fr)}.xa button{min-height:52px}.xcard img{width:44px;height:44px}}
 .xq .lsn-btn{--c1:var(--k1);margin:4px 0 8px}.xq .lsn-ic{font-size:clamp(36px,10vw,52px)}
+.xvh{font-size:13px;font-weight:700;color:var(--ink2);text-align:center;padding:4px 8px}
