@@ -13,5 +13,6 @@
 @media (orientation:landscape) and (max-height:600px){.psg{flex-direction:row;gap:8px 22px;padding:12px 24px}.psg-b{width:120px}.psg-e{font-size:72px}}
 @media (prefers-reduced-motion:reduce){.psg-e,.psg-m{animation:none}}
 /* iPhone Safari: sau pop/push liên tục thanh địa chỉ thu nhỏ, vùng nhìn thấy cao hơn vùng fixed → lộ nền trang (dải xanh lá). Phủ theo chiều cao LỚN NHẤT (lvh) + nền trang cùng màu khi màn chào hiện */
-.psg{bottom:auto;height:100vh;height:100lvh;min-height:100%}
+.psg{overflow:visible}
+.psg::before{content:"";position:absolute;left:0;right:0;top:0;height:100vh;height:100lvh;min-height:100%;background:inherit;z-index:-1;pointer-events:none}   /* nền phủ lvh, nhưng NỘI DUNG căn giữa theo vùng nhìn thấy (inset:0) → không lệch đáy */
 html:has(.psg),body:has(.psg){background:#2D2A7A!important}
