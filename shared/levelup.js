@@ -54,7 +54,8 @@
     var ov = el("div", "nplp"); ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", V ? "Chọn level" : "Choose level");
     var sh = el("div", "nplp-sheet"), hd = el("div", "nplp-head"), cx = ib("nplp-x", ICON.close, V ? "Đóng" : "Close");
     hd.appendChild(el("b", "nplp-t", V ? "Level" : "Levels")); hd.appendChild(cx); sh.appendChild(hd);
-    var gr = el("div", "nplp-grid");
+    var gr = el("div", "nplp-grid"), land = window.matchMedia && matchMedia("(orientation:landscape) and (max-height:480px)").matches;
+    gr.style.setProperty("--cols", land ? Math.max(3, Math.min(7, Math.ceil(N / 2))) : N <= 4 ? Math.max(2, N) : N <= 6 ? 3 : N <= 8 ? 4 : N <= 10 ? 5 : N <= 12 ? 4 : 5);   /* số cột theo số ô: không để hàng lẻ, ô không quá to */
     for (var k = 0; k < N; k++) (function (k) {
       var open = k <= d.u, st = Math.max(0, Math.min(3, +d.s[k] || 0)), c = el("button", "nplp-c" + (open ? "" : " lock") + (k === cur ? " now" : ""));
       c.type = "button"; c.disabled = !open; c.setAttribute("aria-label", (V ? "Level " : "Level ") + (k + 1) + (open ? "" : (V ? " (khoá)" : " (locked)")));
@@ -100,7 +101,7 @@
   NP.start = function () { clear(); return oStart && oStart.apply(NP, arguments); };
 
   window.NPLevel = {
-    attach: function (c) { cfg = c && (c.levels = Math.min(10, c.levels | 0)) > 1 && typeof c.cur === "function" && typeof c.go === "function" ? c : null; },
+    attach: function (c) { cfg = c && (c.levels = Math.min(14, c.levels | 0)) > 1 && typeof c.cur === "function" && typeof c.go === "function" ? c : null; },
     boost: function (i) { return cfg && i >= cfg.levels ? Math.min(EXTRA, i - cfg.levels + 1) : 0; },
     unlocked: function () { return load().u; }, stars: function () { return load().s; },
     /* mở bảng chọn level từ ngoài (nút "Level" trong Control Center ở màn chọn, shared/cc.js); has() = game có level để chọn */
