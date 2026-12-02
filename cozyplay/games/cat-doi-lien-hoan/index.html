@@ -134,8 +134,8 @@ const GID="cat-doi-lien-hoan",$=id=>document.getElementById(id),MAXS=3000;const 
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const pickLang=()=>{const q=new URLSearchParams(location.search).get("lang");let st=null;try{st=localStorage.getItem("lang")}catch(e){}return [q,st].find(x=>x==="vi"||x==="en")||(/^vi/i.test(navigator.language||"")?"vi":"en")};
 let LANG=pickLang();document.documentElement.lang=LANG;const L2=a=>LANG==="vi"?a[0]:a[1];
-const TYPES=[["🍰","Cổ điển","Classic"],["⏱️","Đua giờ","Time race"],["🙈","Không vạch","No guide"],["🌀","Lưỡi rung","Shaky blade"]];
-const I18={"vi":{"daily":"Thử thách hôm nay","dS":"Cả nước cùng một đề","done":"Hôm nay bạn được {s} · chơi lại để cao hơn","free":"🎲 Ván ngẫu nhiên","copied":"Đã chép — dán cho bạn bè nhé!","skin":"Giao diện","trial":"🎈 Dùng thử 1 ván","go":"Mở Night Pass","tried":"Hôm nay bạn đã dùng thử rồi","chL":"Thử thách này dùng loại “{t}” (Night Pass). Dùng thử 1 ván để nhận thách.","ch":"Bạn bị thách!","chGo":"Vào chơi","tgt":"⚔ Mục tiêu {n}","beat":"Vượt bạn bè rồi! 🎉","vsC":"Thách đấu: bạn {a} — người gửi {b}","won":"Bạn giỏi hơn! 🎉","lose":"Chưa bằng, thử lại nhé!","tie":"Hòa!","rem":"Chơi lại cùng đề","near":"Chỉ thiếu {n} điểm là vượt bạn bè! 🔥","nearB":"Chỉ thiếu {n} điểm là phá kỷ lục! 🔥","nearGo":"Bấm ↻ chơi lại đúng đề này","cmb":["Hay!","Giỏi!","Tuyệt!","Siêu hạng!"],"clipBusy":"Đang tạo video…","clipNo":"Chưa quay được video trên thiết bị này","rec":"🏆 Kỷ lục mới!","best":"🏆 Kỷ lục {n}","sub":"Kéo ngón tay để đặt lưỡi dao, nhả tay là cắt — phải cắt ĐÚNG GIỮA! Nửa to hơn được giữ lại, phóng lên thành miếng kế tiếp: cắt liên hoàn thật nhiều nhát, lệch nhiều là mất mạng.","note":"Mỗi ngày cả nước cùng một miếng bánh · khoe điểm để rủ bạn bè thử","sc":"Điểm","lv":"Mạng","wv":"Nhát","tm":"Giờ","ex":"Combo","scL":"Điểm","perf":"Chuẩn!","hint0":"Đặt ngón ở đâu cũng được rồi kéo: lưỡi dao đi theo. Nhả tay để cắt, canh cho đúng giữa (hai mũi tên đỏ chỉ giữa). Lệch quá dung sai ± là mất 1 mạng.","hint1":"Đua giờ: cắt đủ các nhát trước khi đồng hồ về 0. Vẫn phải cắt đúng giữa — cắt ẩu là mất mạng.","hint2":"Không vạch: không có mũi tên chỉ giữa. Nhìn kỹ cạnh miếng bánh và canh bằng mắt!","hint3":"Lưỡi rung: lưỡi dao run qua lại, nhả tay đúng lúc nó lướt qua giữa nhé.","end":"Hết lượt!","win":"Cắt xong rồi! 🎉","lives":"Hết mạng!","time":"Hết giờ!","endS":"Bạn đạt {n} điểm","rt":["Tập sự","Tay dao ổn","Tay dao khéo","Cao thủ","Bậc thầy cắt đôi"],"tx":"✂️ Cắt Đôi Liên Hoàn · {t}\nMình được {n} điểm!\n{l}","ask":"Bạn cắt đúng giữa giỏi hơn mình không?","lockP":"Loại Đua giờ, Không vạch, Lưỡi rung và 3 giao diện (Ngọc Bích, Laser Neon, Xưởng Mộc) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.","chP":"Bạn bè được {s} điểm với đúng miếng bánh này. Bạn cắt chuẩn hơn không?","rankHint":"Chơi “Thử thách hôm nay” để lên bảng điểm nhé!","tut":"Đặt ngón tay ở đâu cũng được rồi kéo — lưỡi dao đi theo. Nhả tay để cắt ĐÚNG GIỮA nhé!","title":"Cắt Đôi Liên Hoàn"},"en":{"daily":"Today's challenge","dS":"Everyone gets the same one","done":"Today you scored {s} · play again to beat it","free":"🎲 Random round","copied":"Copied — paste it to a friend!","skin":"Theme","trial":"🎈 Try 1 round","go":"Get Night Pass","tried":"You already used today's trial","chL":"This challenge uses the “{t}” type (Night Pass). Try one round to accept.","ch":"You're challenged!","chGo":"Play now","tgt":"⚔ Target {n}","beat":"You passed your friend! 🎉","vsC":"Challenge: you {a} — sender {b}","won":"You did better! 🎉","lose":"Not quite — try again!","tie":"Tie!","rem":"Replay this one","near":"Only {n} points short of beating your friend! 🔥","nearB":"Only {n} points short of your record! 🔥","nearGo":"Tap ↻ to replay this exact one","cmb":["Nice!","Great!","Awesome!","Legend!"],"clipBusy":"Making your video…","clipNo":"This device can't record video","rec":"🏆 New record!","best":"🏆 Best {n}","sub":"Drag to place the blade, release to cut — cut dead CENTER! The bigger half is kept and grows into the next piece: chain as many cuts as you can, but big misses cost lives.","note":"Everyone gets the same cake each day · share your score to dare friends","sc":"Score","lv":"Lives","wv":"Cut","tm":"Time","ex":"Combo","scL":"Score","perf":"Perfect!","hint0":"Put your finger anywhere and drag: the blade follows. Release to cut right in the middle (the red arrows mark it). Missing by more than the ± tolerance costs a life.","hint1":"Time race: finish every cut before the clock hits 0. You still need centered cuts — sloppy cuts cost lives.","hint2":"No guide: no arrows marking the middle. Eyeball the edges of the cake!","hint3":"Shaky blade: the blade jitters side to side — release just as it sweeps past the middle.","end":"Game over!","win":"All cut! 🎉","lives":"Out of lives!","time":"Time's up!","endS":"You scored {n}","rt":["Rookie","Steady knife","Skilled knife","Expert","Halving master"],"tx":"✂️ Chain Halves · {t}\nI scored {n}!\n{l}","ask":"Can you cut closer to the middle than me?","lockP":"Time race, No guide, Shaky blade and 3 themes (Jade, Neon laser, Woodshop) are for Night Pass. Try one round a day or unlock everything.","chP":"A friend scored {s} on this exact cake. Can you cut it cleaner?","rankHint":"Play “Today's challenge” to make the leaderboard!","tut":"Put your finger anywhere and drag — the blade follows. Release to cut dead CENTER!","title":"Chain Halves"}};
+const TYPES=[["🍰","Cắt đôi","Halving"],["⏱️","Đua giờ","Time race"],["🙈","Không vạch","No guide"],["🌀","Lưỡi rung","Shaky blade"]];
+const I18={"vi":{"daily":"Thử thách hôm nay","dS":"Cả nước cùng một đề","done":"Hôm nay bạn được {s} · chơi lại để cao hơn","free":"🎲 Ván ngẫu nhiên","copied":"Đã chép — dán cho bạn bè nhé!","skin":"Giao diện","trial":"🎈 Dùng thử 1 ván","go":"Mở Night Pass","tried":"Hôm nay bạn đã dùng thử rồi","chL":"Thử thách này dùng loại “{t}” (Night Pass). Dùng thử 1 ván để nhận thách.","ch":"Bạn bị thách!","chGo":"Vào chơi","tgt":"⚔ Mục tiêu {n}","beat":"Vượt bạn bè rồi! 🎉","vsC":"Thách đấu: bạn {a} — người gửi {b}","won":"Bạn giỏi hơn! 🎉","lose":"Chưa bằng, thử lại nhé!","tie":"Hòa!","rem":"Chơi lại cùng đề","near":"Chỉ thiếu {n} điểm là vượt bạn bè! 🔥","nearB":"Chỉ thiếu {n} điểm là phá kỷ lục! 🔥","nearGo":"Bấm ↻ chơi lại đúng đề này","cmb":["Hay!","Giỏi!","Tuyệt!","Siêu hạng!"],"clipBusy":"Đang tạo video…","clipNo":"Chưa quay được video trên thiết bị này","rec":"🏆 Kỷ lục mới!","best":"🏆 Kỷ lục {n}","sub":"Cắt đôi cái bánh ĐÚNG GIỮA, rồi cắt đôi tiếp nửa còn lại, rồi nửa của nửa… 1/2, 1/4, 1/8! Phần càng nhỏ càng khó cắt chuẩn, lệch nhiều là mất mạng.","note":"Mỗi ngày cả nước cùng một miếng bánh · khoe điểm để rủ bạn bè thử","sc":"Điểm","lv":"Mạng","wv":"Nhát","tm":"Giờ","ex":"Combo","scL":"Điểm","perf":"Chuẩn!","hint0":"Đặt ngón ở đâu cũng được rồi kéo: lưỡi dao đi theo. Nhả tay để cắt ĐÚNG GIỮA phần đang cắt (mũi tên đỏ chỉ giữa); phần cắt rời xuống khay, phần còn lại vào giữa để cắt tiếp. Lệch quá dung sai ± là mất 1 mạng.","hint1":"Đua giờ: cắt đôi liên hoàn đủ các nhát trước khi đồng hồ về 0. Vẫn phải cắt đúng giữa — cắt ẩu là mất mạng.","hint2":"Không vạch: không có mũi tên chỉ giữa. Nhìn kỹ hai đầu miếng bánh và canh bằng mắt!","hint3":"Lưỡi rung: lưỡi dao run qua lại, nhả tay đúng lúc nó lướt qua giữa nhé.","end":"Hết lượt!","win":"Cắt xong rồi! 🎉","lives":"Hết mạng!","time":"Hết giờ!","endS":"Bạn đạt {n} điểm","rt":["Tập sự","Tay dao ổn","Tay dao khéo","Cao thủ","Bậc thầy cắt đôi"],"tx":"✂️ Cắt Đôi Liên Hoàn · {t}\nMình được {n} điểm!\n{l}","ask":"Bạn cắt đúng giữa giỏi hơn mình không?","lockP":"Loại Đua giờ, Không vạch, Lưỡi rung và 3 giao diện (Ngọc Bích, Laser Neon, Xưởng Mộc) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.","chP":"Bạn bè được {s} điểm với đúng miếng bánh này. Bạn cắt chuẩn hơn không?","rankHint":"Chơi “Thử thách hôm nay” để lên bảng điểm nhé!","tut":"Kéo để đặt lưỡi dao, nhả tay để cắt ĐÔI đúng giữa — rồi cắt tiếp nửa còn lại nhé!","title":"Cắt Đôi Liên Hoàn"},"en":{"daily":"Today's challenge","dS":"Everyone gets the same one","done":"Today you scored {s} · play again to beat it","free":"🎲 Random round","copied":"Copied — paste it to a friend!","skin":"Theme","trial":"🎈 Try 1 round","go":"Get Night Pass","tried":"You already used today's trial","chL":"This challenge uses the “{t}” type (Night Pass). Try one round to accept.","ch":"You're challenged!","chGo":"Play now","tgt":"⚔ Target {n}","beat":"You passed your friend! 🎉","vsC":"Challenge: you {a} — sender {b}","won":"You did better! 🎉","lose":"Not quite — try again!","tie":"Tie!","rem":"Replay this one","near":"Only {n} points short of beating your friend! 🔥","nearB":"Only {n} points short of your record! 🔥","nearGo":"Tap ↻ to replay this exact one","cmb":["Nice!","Great!","Awesome!","Legend!"],"clipBusy":"Making your video…","clipNo":"This device can't record video","rec":"🏆 New record!","best":"🏆 Best {n}","sub":"Cut the cake in half dead CENTER, then halve the remaining half, then half of that… 1/2, 1/4, 1/8! The smaller the piece, the harder to cut true — big misses cost lives.","note":"Everyone gets the same cake each day · share your score to dare friends","sc":"Score","lv":"Lives","wv":"Cut","tm":"Time","ex":"Combo","scL":"Score","perf":"Perfect!","hint0":"Put your finger anywhere and drag: the blade follows. Release to cut the current piece dead center (red arrows mark it); the cut-off part drops into the tray and the rest slides to the middle for the next cut. Missing by more than ± costs a life.","hint1":"Time race: finish the whole chain of halvings before the clock hits 0. You still need centered cuts — sloppy cuts cost lives.","hint2":"No guide: no arrows marking the middle. Eyeball the ends of the piece!","hint3":"Shaky blade: the blade jitters side to side — release just as it sweeps past the middle.","end":"Game over!","win":"All cut! 🎉","lives":"Out of lives!","time":"Time's up!","endS":"You scored {n}","rt":["Rookie","Steady knife","Skilled knife","Expert","Halving master"],"tx":"✂️ Chain Halves · {t}\nI scored {n}!\n{l}","ask":"Can you cut closer to the middle than me?","lockP":"Time race, No guide, Shaky blade and 3 themes (Jade, Neon laser, Woodshop) are for Night Pass. Try one round a day or unlock everything.","chP":"A friend scored {s} on this exact cake. Can you cut it cleaner?","rankHint":"Play “Today's challenge” to make the leaderboard!","tut":"Drag to place the blade, release to cut in half dead center — then halve what is left!","title":"Chain Halves"}};
 const T=(k,o)=>{const g=(O,p)=>p.split(".").reduce((a,c)=>a&&a[c],O);let s=g(I18[LANG],k);if(s==null)s=g(I18.vi,k);if(typeof s==="string"&&o)for(const x in o)s=s.split("{"+x+"}").join(o[x]);return s};
 const isDark=()=>document.documentElement.dataset.theme==="dark";
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -165,12 +165,13 @@ const cv=$("cv")||null;
 const isProSk=()=>!!PF.skins[PF.skinSel]&&PF.skinSel!=="basic";
 function proFx(n){const h=$("play");if(!h)return;for(let i=0;i<(n>=12?2:1);i++){const r=document.createElement("i");r.className="pfx"+(i?" b":"");h.appendChild(r);setTimeout(()=>r.remove(),1100)}h.classList.remove("pglow");void h.offsetWidth;h.classList.add("pglow");setTimeout(()=>h.classList.remove("pglow"),800)}
 const SF=n=>n;
-/* Cắt Đôi Liên Hoàn — luật + sinh đề. Một miếng bánh hình chữ nhật hiện ra; người chơi kéo ngón tay (kéo tương đối, ngón không che miếng) để đặt lưỡi dao rồi nhả tay là cắt, MỤC TIÊU: cắt ĐÚNG GIỮA.
-   Cắt dọc cạnh dài hơn (nên hướng cắt đổi xen kẽ); nửa to hơn được giữ lại, phóng lên đầy khung thành miếng kế tiếp (liên hoàn n nhát). Lệch quá dung sai (tol, tính theo cạnh) = mất 1 trong 3 mạng.
-   Đề sinh TẤT ĐỊNH theo hạt giống (sub(seed,7)): miếng bánh, hình dạng đầu, vị trí lưỡi dao lúc bắt đầu mỗi nhát. */
-const W = 360, H = 480, CD_MAX = 10, LIVES = 3, DS = 300, CY = 236;
-/* 10 level hữu hạn: n = số nhát, tol = dung sai (phần cạnh, 0,5 ± tol), g = vạch giữa (2 luôn có, 1 chỉ 2 nhát đầu, 0 không có), tl = giới hạn giây mỗi nhát (0 = không), wob = biên độ lưỡi rung (phần cạnh).
-   Level 10 (cuối) phi nhân: dung sai 0,4% cạnh (≈ 1 px), 24 nhát, 1,2 giây mỗi nhát, lưỡi rung mạnh — người thường không qua được. */
+/* Cắt Đôi Liên Hoàn — luật + sinh đề. Một cái bánh nguyên (thanh ngang) được cắt đôi ĐÚNG GIỮA (nhát 1 → 1/2), rồi NỬA CÒN LẠI lại cắt đôi (→ 1/4), rồi 1/8, 1/16… liên hoàn.
+   Người chơi kéo ngón tay (kéo tương đối) để đặt lưỡi dao rồi nhả tay là cắt. Phần cắt rời bay xuống khay và xếp thành chuỗi 1/2, 1/4, 1/8… (hiện rõ phân số); phần còn lại trượt vào GIỮA khung và giữ nguyên cỡ thật (nhỏ dần 1/2, 1/4…), không phóng to.
+   Độ lệch đo theo phần đang cắt; dung sai tol của nhát k (tính theo phần đó) = min(0,4, tol×1,12^k) — phần càng nhỏ càng khó vì cả bước kéo lẫn mắt đều phải chuẩn từng điểm ảnh. Lệch quá = mất 1 trong 3 mạng.
+   Đề sinh TẤT ĐỊNH theo hạt giống (sub(seed,7)): món bánh, vị trí lưỡi dao lúc bắt đầu mỗi nhát, bên bị cắt rời mỗi nhát. */
+const W = 360, H = 480, CD_MAX = 10, LIVES = 3, CK_X = 20, CK_W = 320, CK_Y = 84, CK_H = 108, TOLG = 1.12;
+/* 10 level hữu hạn: n = số nhát liên hoàn, tol = dung sai nhát đầu (phần của miếng đang cắt, 0,5 ± tol), g = vạch giữa (2 luôn có, 1 chỉ 2 nhát đầu, 0 không có), tl = giới hạn giây mỗi nhát (0 = không), wob = biên độ lưỡi rung (phần của miếng đang cắt).
+   Level 10 (cuối) phi nhân: dung sai 0,4% phần đang cắt (nhát đầu), 24 nhát liên hoàn (phần cuối nhỏ cỡ 1/16 triệu cái bánh), 1,2 giây mỗi nhát, lưỡi rung mạnh — người thường không qua được. */
 const LVC = [{ n: 6, tol: .15, g: 2, tl: 0, wob: 0 }, { n: 7, tol: .12, g: 2, tl: 0, wob: 0 }, { n: 8, tol: .1, g: 2, tl: 9, wob: 0 }, { n: 8, tol: .08, g: 1, tl: 8, wob: 0 },
   { n: 9, tol: .07, g: 1, tl: 7, wob: 0 }, { n: 10, tol: .06, g: 1, tl: 6, wob: .006 }, { n: 10, tol: .05, g: 0, tl: 5, wob: .01 }, { n: 12, tol: .04, g: 0, tl: 4, wob: .014 },
   { n: 14, tol: .03, g: 0, tl: 3, wob: .02 }, { n: 24, tol: .004, g: 0, tl: 1.2, wob: .04 }];
@@ -179,15 +180,17 @@ const LVN = [["🐣", "Nhập môn", "Rookie"], ["🌿", "Thường", "Normal"],
 /* loại chơi: 0 Cổ điển · 1 Đua giờ (đồng hồ tổng) · 2 Không vạch (bỏ vạch giữa) · 3 Lưỡi rung (lưỡi dao rung qua lại) */
 const CFG = [{ clock: 0, ng: 0, wb: 0 }, { clock: 1, ng: 0, wb: 0 }, { clock: 0, ng: 1, wb: 0 }, { clock: 0, ng: 0, wb: .02 }];
 const PERF = .008;   /* lệch ≤ 0,8% cạnh = "Chuẩn!" */
+const tolAt = (tol, k) => Math.min(.4, tol * Math.pow(TOLG, k));   /* dung sai tương đối của nhát thứ k (0 = nhát đầu) */
+const fracTxt = k => "1/" + Math.pow(2, k);                          /* nhát k (1,2,3…) cắt rời phần 1/2^k */
 function genRounds(seed, L) {
-  const R = sub(seed, 7), asp = 1 + R() * .8, wide = R() < .5, rs = [];
-  for (let i = 0; i < L.n; i++) { const s = R() < .5 ? -1 : 1; rs.push({ b0: .5 + s * (.14 + .2 * R()) }); }
-  return { pw: wide ? asp : 1, ph: wide ? 1 : asp, item: Math.floor(R() * 4), rs };
+  const R = sub(seed, 7), rs = [];
+  for (let i = 0; i < L.n; i++) { const s = R() < .5 ? -1 : 1; rs.push({ b0: .5 + s * (.14 + .2 * R()), side: R() < .5 ? -1 : 1 }); }
+  return { item: Math.floor(R() * 4), rs };
 }
-const axisOf = (w, h) => w >= h ? "x" : "y";
-const rectOf = (w, h) => { const s = DS / Math.max(w, h); return { x: W / 2 - w * s / 2, y: CY - h * s / 2, w: w * s, h: h * s }; };
+/* hình chữ nhật (toạ độ canvas) của đoạn s = {x, len} (đơn vị: chiều dài cả cái bánh) */
+const rectOf = s => ({ x: CK_X + s.x * CK_W, y: CK_Y, w: s.len * CK_W, h: CK_H });
 
-/* Cắt Đôi Liên Hoàn — vòng chơi: startRound (đặt lưỡi dao) → kéo/nhả → cut (chấm độ lệch, chia đôi, giữ nửa to) → hoạt ảnh → nhát kế. 3 mạng; thắng khi cắt đủ n nhát.
+/* Cắt Đôi Liên Hoàn — vòng chơi: startRound (đặt lưỡi dao) → kéo/nhả → cut (chấm độ lệch so với đúng giữa phần đang cắt, cắt rời một bên xuống khay, phần còn lại trượt vào giữa khung, không phóng to) → hoạt ảnh → nhát kế. 3 mạng; thắng khi cắt đủ n nhát.
    Điểm: quỹ 1900 chia đều theo số nhát, mỗi nhát được base×(0,3 + 0,7×độ chuẩn)×(1 + 0,05×combo, tối đa +40%); thắng cộng 100 điểm mỗi mạng còn lại (tối đa 3000). */
 const rankIdx = s => s >= 2300 ? 4 : s >= 1800 ? 3 : s >= 1200 ? 2 : s >= 600 ? 1 : 0;
 const scoreOf = D => Math.min(MAXS, Math.round(D.pts) + D.bonus);
@@ -198,29 +201,30 @@ const bladeAt = D => Math.max(.02, Math.min(.98, D.rd.b + wobOf(D)));
 function newGame(seed, mode, t, ch) {
   const lv = lvOf(seed, mode); seed = seed - seed % 3 + lv % 3;   /* độ khó nằm trong hạt giống → chia sẻ/thách đấu/đấu lại đúng ván */
   const L = LVC[Math.min(lv, CD_MAX - 1)], C = CFG[t] || CFG[0], g = genRounds(seed, L);
-  const D = { seed, mode, t, lv, L, CF: C, ch: ch || null, n: L.n, tol: L.tol, guide: C.ng ? 0 : L.g, tl: L.tl, wob: L.wob + C.wb, rounds: g.rs, item: g.item, pw: g.pw, ph: g.ph, m: 1, ri: -1, rd: null, an: null,
+  const D = { seed, mode, t, lv, L, CF: C, ch: ch || null, n: L.n, tol: L.tol, guide: C.ng ? 0 : L.g, tl: L.tl, wob: L.wob + C.wb, rounds: g.rs, item: g.item, seg: { x: 0, len: 1 }, cuts: [], m: 1, ri: -1, rd: null, an: null,
     lives: LIVES, pts: 0, bonus: 0, combo: 0, best: 0, ok: 0, perf: 0, base: 1900 / L.n, time: 0, clk: 0, lim: 0, over: false, reason: "end", flash: 0, shake: 0, pops: [], drag: null, beat: false, prevBest: 0, dur: 1e9, _q: 0 };
   if (C.clock) D.lim = D.clk = 8 + L.n * 3.2;   /* đua giờ: tổng giờ = thời gian một người chơi khá + dư */
   startRound(D); return D;
 }
 function startRound(D) {
-  D.ri++; const r = D.rounds[Math.min(D.ri, D.n - 1)]; D.rd = { b: r.b0, t: 0, axis: axisOf(D.pw, D.ph) }; D.drag = null; D.an = null;
+  D.ri++; const r = D.rounds[Math.min(D.ri, D.n - 1)]; D.rd = { b: r.b0, t: 0, axis: "x", side: r.side }; D.drag = null; D.an = null;
 }
-function lineLen(D) { const R = rectOf(D.pw, D.ph); return D.rd.axis === "x" ? R.w : R.h; }
+const tolOf = D => tolAt(D.tol, Math.max(0, D.ri));   /* dung sai của nhát hiện tại */
+function lineLen(D) { return Math.max(60, rectOf(D.seg).w); }   /* bước kéo: ít nhất 1/60 phần — phần nhỏ thì khó đặt chuẩn */
 function nudge(D, d) { if (D && !D.over && !D.an) D.rd.b = Math.max(.02, Math.min(.98, D.rd.b + d)); }
-/* cắt tại vị trí lưỡi dao hiện tại (auto = hết giờ nhát). Trả độ lệch (phần cạnh) */
+/* cắt tại vị trí lưỡi dao hiện tại (auto = hết giờ nhát). Trả độ lệch (phần của miếng đang cắt) */
 function cut(D, auto) {
   if (!D || D.over || D.an || !D.rd) return null;
-  const p = bladeAt(D), err = Math.abs(p - .5), good = err <= D.tol, perfect = err <= PERF, ax = D.rd.axis, R0 = rectOf(D.pw, D.ph), keepFirst = p >= .5, kf = Math.max(p, 1 - p);
-  let acc = 0; if (good) { acc = 1 - err / D.tol; D.combo++; D.best = Math.max(D.best, D.combo); D.ok++; if (perfect) D.perf++; sfx.ok(D.combo); }
+  const p = bladeAt(D), err = Math.abs(p - .5), tol = tolOf(D), good = err <= tol, perfect = err <= PERF, S = D.seg, side = D.rd.side;
+  let acc = 0; if (good) { acc = 1 - err / tol; D.combo++; D.best = Math.max(D.best, D.combo); D.ok++; if (perfect) D.perf++; sfx.ok(D.combo); }
   else { D.lives--; D.combo = 0; D.flash = 1; D.shake = .5; sfx.bad(); if (window.NPFx) NPFx.buzz([40, 30, 40]); }
   const gain = good ? Math.round(D.base * (.3 + .7 * acc) * (1 + Math.min(D.combo, 8) * .05)) : 0; D.pts += gain;
-  const K = Object.assign({}, R0), X = Object.assign({}, R0), dir = keepFirst ? 1 : -1, line = ax === "x" ? R0.x + R0.w * p : R0.y + R0.h * p;
-  if (ax === "x") { if (keepFirst) { K.w = R0.w * p; X.x = R0.x + K.w; X.w = R0.w - K.w; } else { K.x = R0.x + R0.w * p; K.w = R0.w - R0.w * p; X.w = R0.w * p; } D.pw *= kf; }
-  else { if (keepFirst) { K.h = R0.h * p; X.y = R0.y + K.h; X.h = R0.h - K.h; } else { K.y = R0.y + R0.h * p; K.h = R0.h - R0.h * p; X.h = R0.h * p; } D.ph *= kf; }
-  D.m *= kf; const pe = Math.round((p - .5) * 1000) / 10;
-  D.pops.push({ s: perfect ? T("perf") : (pe > 0 ? "+" : "") + pe.toFixed(1) + "%", c: good ? (perfect ? "#ffe066" : "#fff") : "#ff6b6b", t: .9, x: ax === "x" ? line : W / 2, y: ax === "x" ? R0.y - 8 : line - 8 });
-  D.an = { t: 0, dur: .8, K, X, R1: rectOf(D.pw, D.ph), ax, line, dir, p, good, gain }; D.drag = null; D.last = { err, good, auto: !!auto }; hud();
+  const cl = side < 0 ? p : 1 - p, from = rectOf(S), line = from.x + from.w * p;   /* bên bị cắt rời chiếm cl phần của miếng */
+  const X = { x: side < 0 ? S.x : S.x + S.len * p, len: S.len * cl }, K = { x: side < 0 ? S.x + S.len * p : S.x, len: S.len * (1 - cl) };
+  const k = D.cuts.length + 1, ent = { len: X.len, k, good, lab: good ? fracTxt(k) : "≈" + Math.max(1, Math.round(X.len * 100)) + "%" }; D.cuts.push(ent); D.seg = { x: (1 - K.len) / 2, len: K.len }; D.m = K.len;   /* phần còn lại dời vào GIỮA khung, giữ nguyên cỡ thật */
+  const pe = Math.round((p - .5) * 1000) / 10;
+  D.pops.push({ s: perfect ? T("perf") : (pe > 0 ? "+" : "") + pe.toFixed(1) + "%", c: good ? (perfect ? "#ffe066" : "#fff") : "#ff6b6b", t: .9, x: line, y: CK_Y - 8 });
+  D.an = { t: 0, dur: .8, X: rectOf(X), K: rectOf(K), K2: rectOf(D.seg), line, side, good, gain, ent }; D.drag = null; D.last = { err, good, auto: !!auto }; hud();
   if (perfect) { sfx.chuan(D.combo); burst(good ? 8 : 0); }
   return err;
 }
@@ -258,12 +262,12 @@ function endChips(D) {
   return [lv[0] + " " + L2([lv[1], lv[2]]), TYPES[D.t][0] + " " + L2([TYPES[D.t][1], TYPES[D.t][2]]), "✂️ " + D.ok + "/" + D.n, "🎯 " + D.perf, "🔥 ×" + D.best, (D.prevBest > 0 && n > D.prevBest) ? T("rec") : ""];
 }
 const shareT = D => L2([LVN[Math.min(D.lv, CD_MAX - 1)][1], LVN[Math.min(D.lv, CD_MAX - 1)][2]]) + " · " + L2([TYPES[D.t][1], TYPES[D.t][2]]);
-function snapP(D) {   /* chơi hộ / tiếp tục ván dở: nhát đang cắt + mạng + điểm + kích thước miếng (đề phụ thuộc người chơi nên lưu hẳn) */
+function snapP(D) {   /* chơi hộ / tiếp tục ván dở: nhát đang cắt + mạng + điểm + phần còn lại + chuỗi phần đã cắt (đề phụ thuộc người chơi nên lưu hẳn) */
   if (!D || D.over || D.ri < 1) return null;
-  return { r: D.ri, l: D.lives, p: Math.round(D.pts), c: D.combo, b: D.best, k: D.ok, f: D.perf, w: Math.round(D.pw * 1e4) / 1e4, h: Math.round(D.ph * 1e4) / 1e4, m: Math.round(D.m * 1e5) / 1e5, t: Math.round(D.time * 10) / 10, cl: Math.round(D.clk * 10) / 10 };
+  return { r: D.ri, l: D.lives, p: Math.round(D.pts), c: D.combo, b: D.best, k: D.ok, f: D.perf, sx: D.seg.x, m: D.seg.len, cu: D.cuts.map(a => [a.len, a.k, a.good ? 1 : 0, a.lab]), t: Math.round(D.time * 10) / 10, cl: Math.round(D.clk * 10) / 10 };
 }
 function restoreP(D, p) {
-  D.ri = Math.max(0, Math.min(D.n - 1, +p.r || 0)) - 1; D.pw = Math.max(.01, +p.w || D.pw); D.ph = Math.max(.01, +p.h || D.ph); D.m = Math.max(.001, +p.m || 1); startRound(D);
+  D.ri = Math.max(0, Math.min(D.n - 1, +p.r || 0)) - 1; D.m = Math.max(1e-7, +p.m || 1); D.seg = { x: Math.max(0, +p.sx || 0), len: D.m }; D.cuts = (p.cu || []).map(a => ({ len: +a[0], k: +a[1], good: !!a[2], lab: a[3] })); startRound(D);
   D.lives = Math.max(1, Math.min(LIVES, +p.l || LIVES)); D.pts = Math.max(0, +p.p || 0); D.combo = Math.max(0, +p.c || 0); D.best = Math.max(D.combo, +p.b || 0); D.ok = +p.k || 0; D.perf = +p.f || 0;
   D.time = +p.t || 0; if (D.CF.clock && p.cl > 0) D.clk = Math.min(D.lim, +p.cl); hud();
 }
@@ -287,7 +291,7 @@ window.NPLevel && NPLevel.attach({ levels: CD_MAX, endless: false, cur: () => G 
   go: i => { DIF = Math.min(i, CD_MAX - 1); LS.set("cd-lv", DIF); if (PF.pro && PF.pro.trial) PF.lockPro(); begin(newSeed(), "free", G ? G.t : TY, null); } });
 
 /* Cắt Đôi Liên Hoàn — vẽ canvas (nền, miếng bánh, lưỡi dao + vạch giữa, hoạt ảnh nửa rơi / nửa phóng to, thanh giờ/tiến độ), kéo/nhả/phím, thẻ chia sẻ.
-   Giao diện (skinOf) đổi: nền bg(), màu + hình miếng items[[emoji,màu1,màu2]] + edge + pc() vẽ riêng, lưỡi blade/knife, hiệu ứng fx(). */
+   Khay phần đã cắt dưới bánh. Giao diện (skinOf) đổi: nền bg(), màu + hình miếng items[[emoji,màu1,màu2]] + edge + pc() vẽ riêng, lưỡi blade/knife, hiệu ứng fx(). */
 const ctx = cv.getContext("2d"); let SC = 1;
 const BASIC = { items: [["🍰", "#fff3d6", "#f0c987"], ["🧀", "#ffe680", "#f2b630"], ["🍞", "#f6d9a8", "#d9a05a"], ["🍫", "#b5693f", "#6b3a1f"]], edge: "#8a5a2b", blade: ["#ffffff", "#b9c6d8"], knife: "✂️", guide: "#e04848", cg: ["#ffb86b", "#7a3a14"] };
 const SKN = () => Object.assign({}, BASIC, skinOf());
@@ -295,23 +299,23 @@ function rr(c, x, y, w, h, r) { c.beginPath(); c.roundRect ? c.roundRect(x, y, w
 function bgBasic(c, w, h, tm, dk) {   /* khăn trải bàn caro xanh ngọc: miếng bánh kem nổi bật */
   const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, dk ? "#173a38" : "#bfe6df"); g.addColorStop(1, dk ? "#0c2321" : "#7fc4b8"); c.fillStyle = g; c.fillRect(0, 0, w, h);
   c.fillStyle = dk ? "rgba(255,255,255,.05)" : "rgba(255,255,255,.3)"; for (let y = 0; y < h; y += 60) for (let x = (y / 60 % 2) * 60; x < w; x += 120) c.fillRect(x, y, 60, 60);
-  c.fillStyle = dk ? "rgba(0,0,0,.25)" : "rgba(40,90,80,.18)"; c.beginPath(); c.ellipse(w / 2, CY + 8, DS * .62, DS * .5, 0, 0, 6.283); c.fill();
+  c.fillStyle = dk ? "rgba(0,0,0,.25)" : "rgba(40,90,80,.18)"; c.beginPath(); c.ellipse(w / 2, CK_Y + CK_H / 2 + 10, CK_W * .62, CK_H * .75, 0, 0, 6.283); c.fill();
 }
-function drawPiece(c, sk, r, D, a) {   /* một miếng (r = hình chữ nhật hiển thị) */
-  const it = sk.items[D.item % sk.items.length], m = Math.min(r.w, r.h), rad = Math.max(4, m * .1);
+function drawPiece(c, sk, r, D, a, noEmoji) {   /* một miếng (r = hình chữ nhật hiển thị) */
+  const it = sk.items[D.item % sk.items.length], m = Math.min(r.w, r.h), rad = Math.min(r.w / 2, Math.max(2, m * .1));
   c.save(); c.globalAlpha = a; c.fillStyle = "rgba(0,0,0,.25)"; rr(c, r.x + 3, r.y + 7, r.w, r.h, rad); c.fill();
   const g = c.createLinearGradient(r.x, r.y, r.x, r.y + r.h); g.addColorStop(0, it[1]); g.addColorStop(1, it[2]); c.fillStyle = g; rr(c, r.x, r.y, r.w, r.h, rad); c.fill();
   c.save(); rr(c, r.x, r.y, r.w, r.h, rad); c.clip();
   if (sk.pc) sk.pc(c, r, D.time, it); else { c.fillStyle = "rgba(255,255,255,.28)"; c.fillRect(r.x, r.y, r.w, r.h * .16); c.strokeStyle = "rgba(120,70,20,.16)"; c.lineWidth = Math.max(1, m * .012);
     for (let k = 1; k < 5; k++) { c.beginPath(); c.moveTo(r.x, r.y + r.h * k / 5); c.lineTo(r.x + r.w, r.y + r.h * k / 5); c.stroke(); } }
-  c.font = Math.round(m * .46) + "px Inter,system-ui,sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.globalAlpha = a * .9; c.fillStyle = "#000"; c.fillText(it[0], r.x + r.w / 2, r.y + r.h / 2 + m * .03);
-  c.restore(); c.globalAlpha = a; c.lineWidth = 3; c.strokeStyle = sk.edge; rr(c, r.x, r.y, r.w, r.h, rad); c.stroke(); c.restore(); c.textBaseline = "alphabetic";
+  c.font = Math.round(m * .46) + "px Inter,system-ui,sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.globalAlpha = a * .9; c.fillStyle = "#000"; if (!noEmoji && m >= 14) c.fillText(it[0], r.x + r.w / 2, r.y + r.h / 2 + m * .03);
+  c.restore(); c.globalAlpha = a; c.lineWidth = m < 14 ? 1.5 : 3; c.strokeStyle = sk.edge; rr(c, r.x, r.y, r.w, r.h, rad); c.stroke(); c.restore(); c.textBaseline = "alphabetic";
 }
 function tri(c, x, y, s, dx, dy, col) {   /* tam giác chỉ vào điểm giữa (dx,dy = hướng chỉ) */
   c.fillStyle = col; c.beginPath(); c.moveTo(x, y); c.lineTo(x - dy * s - dx * s * 1.4, y + dx * s - dy * s * 1.4); c.lineTo(x + dy * s - dx * s * 1.4, y - dx * s - dy * s * 1.4); c.closePath(); c.fill();
 }
 function drawBlade(c, sk, D, R, pos) {
-  const ax = D.rd.axis, x = ax === "x" ? R.x + R.w * pos : R.x + R.w / 2, y = ax === "y" ? R.y + R.h * pos : R.y + R.h / 2, a = 22;
+  const ax = "x", x = R.x + R.w * pos, y = R.y + R.h / 2, a = 22;
   c.save(); if (sk.bladeGlow) { c.shadowColor = sk.bladeGlow; c.shadowBlur = 14; }
   const x0 = ax === "x" ? x : R.x - a, y0 = ax === "x" ? R.y - a : y, x1 = ax === "x" ? x : R.x + R.w + a, y1 = ax === "x" ? R.y + R.h + a : y;
   c.lineCap = "round"; c.strokeStyle = sk.blade[1]; c.lineWidth = 8; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
@@ -320,21 +324,33 @@ function drawBlade(c, sk, D, R, pos) {
   c.font = "15px Inter,system-ui,sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#000"; c.fillText(sk.knife, ax === "x" ? x : x1, (ax === "x" ? y1 : y) + 1); c.textBaseline = "alphabetic";
 }
 function guideOn(D) { return D.guide === 2 || (D.guide === 1 && D.ri < 2); }
+function drawTray(c, D, sk) {   /* khay các phần đã cắt rời: chuỗi 1/2, 1/4, 1/8… tích dần (nhát mới nhất đang bay xuống) */
+  const n = D.cuts.length, rh = Math.min(30, 164 / Math.max(1, n)), gp = Math.min(4, rh * .15), TY = 252;
+  c.textAlign = "left"; c.font = "800 13px Inter,system-ui,sans-serif"; c.fillStyle = "rgba(255,255,255,.85)"; c.fillText("✂️ " + L2(["Phần đã cắt", "Pieces cut off"]), CK_X, TY - 8);
+  D.cuts.forEach((e, i) => {
+    const y = TY + i * rh, w = Math.max(2, e.len * CK_W), f = D.an && D.an.ent === e ? Math.min(1, D.an.t / .5) : 1, s = f * f * (3 - 2 * f);
+    const r = D.an && D.an.ent === e ? { x: D.an.X.x + (CK_X - D.an.X.x) * s, y: D.an.X.y + (y - D.an.X.y) * s, w: D.an.X.w + (w - D.an.X.w) * s, h: D.an.X.h + (rh - gp - D.an.X.h) * s } : { x: CK_X, y, w, h: rh - gp };
+    drawPiece(c, sk, r, D, e.good ? 1 : .6, rh < 20);
+    if (f >= 1 && rh >= 13) { c.font = "800 " + Math.min(14, Math.round(rh * .6)) + "px Inter,system-ui,sans-serif"; c.fillStyle = e.good ? "#fff" : "#ffb0a8"; c.strokeStyle = "rgba(0,0,0,.55)"; c.lineWidth = 3; c.textBaseline = "middle"; c.textAlign = "left";
+      c.strokeText(e.lab, CK_X + w + 6, y + (rh - gp) / 2); c.fillText(e.lab, CK_X + w + 6, y + (rh - gp) / 2); c.textBaseline = "alphabetic"; }
+  });
+}
 function paintPiece(c, D, sk, tm) {
-  if (D.an) {   /* hoạt ảnh: nửa bị bỏ rơi xuống + mờ, nửa giữ lại phóng to về khung */
-    const A = D.an, f = Math.min(1, A.t / A.dur), e = f * f * (3 - 2 * f), k = Math.min(1, A.t / .45), kk = k * k * (3 - 2 * k), lerp = (a, b) => a + (b - a) * kk;
-    const X = Object.assign({}, A.X); if (A.ax === "x") X.x += A.dir * 34 * e; else X.y += A.dir * 34 * e; X.y += 70 * f * f;
-    drawPiece(c, sk, X, D, Math.max(0, 1 - f * 1.15));
-    drawPiece(c, sk, { x: lerp(A.K.x, A.R1.x), y: lerp(A.K.y, A.R1.y), w: lerp(A.K.w, A.R1.w), h: lerp(A.K.h, A.R1.h) }, D, 1);
-    if (A.t < .25) { c.save(); c.globalAlpha = 1 - A.t / .25; c.strokeStyle = A.good ? "#fff" : "#ff6b6b"; c.lineWidth = 5; c.lineCap = "round"; c.beginPath();
-      if (A.ax === "x") { c.moveTo(A.line, A.K.y - 20); c.lineTo(A.line, A.K.y + Math.max(A.K.h, A.X.h) + 20); } else { c.moveTo(A.K.x - 20, A.line); c.lineTo(A.K.x + Math.max(A.K.w, A.X.w) + 20, A.line); } c.stroke(); c.restore(); }
+  const full = rectOf({ x: 0, len: 1 }); c.save(); c.setLineDash([6, 5]); c.strokeStyle = "rgba(255,255,255,.4)"; c.lineWidth = 2; rr(c, full.x, full.y, full.w, full.h, 12); c.stroke(); c.restore();   /* bóng cái bánh nguyên */
+  drawTray(c, D, sk);
+  if (D.an) {   /* hoạt ảnh: phần cắt rời bay xuống khay (vẽ trong khay), phần còn lại trượt vào giữa khung */
+    const A = D.an, k = Math.min(1, Math.max(0, (A.t - .15) / .5)), kk = k * k * (3 - 2 * k), lerp = (a, b) => a + (b - a) * kk;
+    const X = A.X;
+    drawPiece(c, sk, { x: lerp(A.K.x, A.K2.x), y: A.K.y, w: A.K.w, h: A.K.h }, D, 1);
+    if (A.t < .25) { c.save(); c.globalAlpha = 1 - A.t / .25; c.strokeStyle = A.good ? "#fff" : "#ff6b6b"; c.lineWidth = 5; c.lineCap = "round"; c.beginPath(); c.moveTo(A.line, X.y - 20); c.lineTo(A.line, X.y + X.h + 20); c.stroke(); c.restore(); }
     return;
   }
-  const R = rectOf(D.pw, D.ph); drawPiece(c, sk, R, D, 1);
+  const R = rectOf(D.seg); drawPiece(c, sk, R, D, 1);
   if (D.over || !D.rd) return;
-  if (guideOn(D)) { const ax = D.rd.axis, gx = R.x + R.w / 2, gy = R.y + R.h / 2;
-    if (ax === "x") { tri(c, gx, R.y - 2, 7, 0, 1, sk.guide); tri(c, gx, R.y + R.h + 2, 7, 0, -1, sk.guide); } else { tri(c, R.x - 2, gy, 7, 1, 0, sk.guide); tri(c, R.x + R.w + 2, gy, 7, -1, 0, sk.guide); } }
+  if (guideOn(D)) { const gx = R.x + R.w / 2; tri(c, gx, R.y - 2, 7, 0, 1, sk.guide); tri(c, gx, R.y + R.h + 2, 7, 0, -1, sk.guide); }
   drawBlade(c, sk, D, R, bladeAt(D));
+  c.textAlign = "center"; c.font = "800 15px Inter,system-ui,sans-serif"; c.fillStyle = "#fff"; c.strokeStyle = "rgba(0,0,0,.5)"; c.lineWidth = 3;
+  const t = L2(["Cắt đôi phần " + (D.ri ? fracTxt(D.ri) : "nguyên"), "Halve the " + (D.ri ? fracTxt(D.ri) : "whole") + " piece"]); c.strokeText(t, W / 2, CK_Y - 20); c.fillText(t, W / 2, CK_Y - 20);
 }
 function paint(c, D, tm, dk, withBg) {
   const sk = SKN(); if (withBg !== false) { if (sk.bg) sk.bg(c, W, H, tm, dk); else bgBasic(c, W, H, tm, dk); } if (!D) return;
@@ -342,7 +358,7 @@ function paint(c, D, tm, dk, withBg) {
   for (const p of D.pops) { c.globalAlpha = Math.min(1, p.t / .3); c.fillStyle = p.c; c.strokeStyle = "rgba(0,0,0,.6)"; c.lineWidth = 4; c.font = "800 22px Inter,system-ui,sans-serif"; const y = Math.max(78, p.y) - (1 - p.t / .9) * 26; c.strokeText(p.s, p.x, y); c.fillText(p.s, p.x, y); }
   c.globalAlpha = 1; c.restore();
   c.font = "22px Inter,system-ui,sans-serif"; c.textAlign = "left"; c.fillStyle = "#000"; for (let i = 0; i < LIVES; i++) { c.globalAlpha = i < D.lives ? 1 : .3; c.fillText(i < D.lives ? "❤️" : "🖤", 14 + i * 30, 36); } c.globalAlpha = 1;
-  const wt = "⚖ " + Math.max(1, Math.round(1000 * D.m)) + " g", tol = "± " + (D.tol * 100 < 1 ? (D.tol * 100).toFixed(1) : Math.round(D.tol * 100)) + "%";
+  const tl_ = tolOf(D) * 100, wt = "⚖ " + (D.seg.len >= .01 ? Math.round(D.seg.len * 1000) / 10 + "%" : "<1%"), tol = "± " + (tl_ < 1 ? tl_.toFixed(1) : Math.round(tl_)) + "%";
   c.font = "800 15px Inter,system-ui,sans-serif"; const pw = c.measureText(wt).width + 24, pw2 = c.measureText(tol).width + 24;
   rr(c, W - 12 - pw, 14, pw, 32, 16); c.fillStyle = "rgba(0,0,0,.55)"; c.fill(); rr(c, W - 20 - pw - pw2, 14, pw2, 32, 16); c.fillStyle = "rgba(0,0,0,.4)"; c.fill();
   c.fillStyle = "#fff"; c.textAlign = "center"; c.fillText(wt, W - 12 - pw / 2, 35); c.fillText(tol, W - 20 - pw - pw2 / 2, 35);
@@ -463,7 +479,7 @@ const proP=passToken()&&!(window.NP&&NP.helper)?PF.loadPro(false).catch(()=>{}):
 if(window.NP&&NP.helper){const HS=NP.initialState&&typeof NP.initialState==="object"?NP.initialState:{};const seed=Number.isInteger(HS.seed)&&HS.seed>=0&&HS.seed<=4294967295?HS.seed:newSeed();const ht=Number.isInteger(HS.t)&&HS.t>=0&&HS.t<TYPES.length?HS.t:0;$("bBoard").hidden=true;
  const go=()=>{begin(seed,"challenge",ht,null);if(HS.p&&typeof HS.p==="object")try{restoreP(G,HS.p)}catch(e){}};if(/^h\.\d{13}\.[A-Za-z0-9_-]{43}$/.test(HS.tk||""))PF.loadPro(false,HS.tk).then(()=>{if(/^[a-z0-9]{3,10}$/.test(HS.sk||"")&&PF.skins[HS.sk])PF.skinSel=HS.sk}).catch(()=>{}).finally(go);else go()}
 else{const c0=parseCh(location.hash);if(c0)proP.then(()=>openCh(c0));else if(location.hash==="#daily")begin(fnv(GID+"|"+dayKey()),"daily",0,null)}
-window.CD={get G(){return G},get DIF(){return DIF},set DIF(v){DIF=v},CD_MAX,LVC,begin,newGame,scoreOf,parseCh,drawCard,shareText,shareLink,fnv,dayKey,dayNo,finish,genRounds,cut,step,startRound,snapP,restoreP,bladeAt,rectOf,
+window.CD={get G(){return G},get DIF(){return DIF},set DIF(v){DIF=v},CD_MAX,LVC,begin,newGame,scoreOf,parseCh,drawCard,shareText,shareLink,fnv,dayKey,dayNo,finish,genRounds,cut,step,startRound,snapP,restoreP,bladeAt,rectOf,tolOf,
  playTo(D,n){D=D||G;for(let i=0;i<n&&!D.over;i++){D.rd.b=.5;D.time=0;cut(D);step(D,1)}return{ri:D.ri,over:D.over,score:scoreOf(D)}},
  bot(D,sd){D=D||G;const R=sub(D.seed,99);for(let s=0;s<60*900&&!D.over;s++){if(D.rd&&!D.an){const e=(R()-.5)*2*sd;D.wob=0;D.rd.b=.5+e;cut(D)}step(D,1/60)}return{over:D.over,reason:D.reason,ri:D.ri,lives:D.lives,ok:D.ok,score:scoreOf(D)}},
  finishNow(D){D=D||G;D.over=true;finish(D)}};

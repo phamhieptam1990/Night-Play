@@ -1,4 +1,4 @@
-/* Cắt Đôi Liên Hoàn — vòng chơi: startRound (đặt lưỡi dao) → kéo/nhả → cut (chấm độ lệch, chia đôi, giữ nửa to) → hoạt ảnh → nhát kế. 3 mạng; thắng khi cắt đủ n nhát.
+/* Cắt Đôi Liên Hoàn — vòng chơi: startRound (đặt lưỡi dao) → kéo/nhả → cut (chấm độ lệch so với đúng giữa phần đang cắt, cắt rời một bên xuống khay, phần còn lại trượt vào giữa khung, không phóng to) → hoạt ảnh → nhát kế. 3 mạng; thắng khi cắt đủ n nhát.
    Điểm: quỹ 1900 chia đều theo số nhát, mỗi nhát được base×(0,3 + 0,7×độ chuẩn)×(1 + 0,05×combo, tối đa +40%); thắng cộng 100 điểm mỗi mạng còn lại (tối đa 3000). */
 const rankIdx = s => s >= 2300 ? 4 : s >= 1800 ? 3 : s >= 1200 ? 2 : s >= 600 ? 1 : 0;
 const scoreOf = D => Math.min(MAXS, Math.round(D.pts) + D.bonus);
@@ -9,29 +9,30 @@ const bladeAt = D => Math.max(.02, Math.min(.98, D.rd.b + wobOf(D)));
 function newGame(seed, mode, t, ch) {
   const lv = lvOf(seed, mode); seed = seed - seed % 3 + lv % 3;   /* độ khó nằm trong hạt giống → chia sẻ/thách đấu/đấu lại đúng ván */
   const L = LVC[Math.min(lv, CD_MAX - 1)], C = CFG[t] || CFG[0], g = genRounds(seed, L);
-  const D = { seed, mode, t, lv, L, CF: C, ch: ch || null, n: L.n, tol: L.tol, guide: C.ng ? 0 : L.g, tl: L.tl, wob: L.wob + C.wb, rounds: g.rs, item: g.item, pw: g.pw, ph: g.ph, m: 1, ri: -1, rd: null, an: null,
+  const D = { seed, mode, t, lv, L, CF: C, ch: ch || null, n: L.n, tol: L.tol, guide: C.ng ? 0 : L.g, tl: L.tl, wob: L.wob + C.wb, rounds: g.rs, item: g.item, seg: { x: 0, len: 1 }, cuts: [], m: 1, ri: -1, rd: null, an: null,
     lives: LIVES, pts: 0, bonus: 0, combo: 0, best: 0, ok: 0, perf: 0, base: 1900 / L.n, time: 0, clk: 0, lim: 0, over: false, reason: "end", flash: 0, shake: 0, pops: [], drag: null, beat: false, prevBest: 0, dur: 1e9, _q: 0 };
   if (C.clock) D.lim = D.clk = 8 + L.n * 3.2;   /* đua giờ: tổng giờ = thời gian một người chơi khá + dư */
   startRound(D); return D;
 }
 function startRound(D) {
-  D.ri++; const r = D.rounds[Math.min(D.ri, D.n - 1)]; D.rd = { b: r.b0, t: 0, axis: axisOf(D.pw, D.ph) }; D.drag = null; D.an = null;
+  D.ri++; const r = D.rounds[Math.min(D.ri, D.n - 1)]; D.rd = { b: r.b0, t: 0, axis: "x", side: r.side }; D.drag = null; D.an = null;
 }
-function lineLen(D) { const R = rectOf(D.pw, D.ph); return D.rd.axis === "x" ? R.w : R.h; }
+const tolOf = D => tolAt(D.tol, Math.max(0, D.ri));   /* dung sai của nhát hiện tại */
+function lineLen(D) { return Math.max(60, rectOf(D.seg).w); }   /* bước kéo: ít nhất 1/60 phần — phần nhỏ thì khó đặt chuẩn */
 function nudge(D, d) { if (D && !D.over && !D.an) D.rd.b = Math.max(.02, Math.min(.98, D.rd.b + d)); }
-/* cắt tại vị trí lưỡi dao hiện tại (auto = hết giờ nhát). Trả độ lệch (phần cạnh) */
+/* cắt tại vị trí lưỡi dao hiện tại (auto = hết giờ nhát). Trả độ lệch (phần của miếng đang cắt) */
 function cut(D, auto) {
   if (!D || D.over || D.an || !D.rd) return null;
-  const p = bladeAt(D), err = Math.abs(p - .5), good = err <= D.tol, perfect = err <= PERF, ax = D.rd.axis, R0 = rectOf(D.pw, D.ph), keepFirst = p >= .5, kf = Math.max(p, 1 - p);
-  let acc = 0; if (good) { acc = 1 - err / D.tol; D.combo++; D.best = Math.max(D.best, D.combo); D.ok++; if (perfect) D.perf++; sfx.ok(D.combo); }
+  const p = bladeAt(D), err = Math.abs(p - .5), tol = tolOf(D), good = err <= tol, perfect = err <= PERF, S = D.seg, side = D.rd.side;
+  let acc = 0; if (good) { acc = 1 - err / tol; D.combo++; D.best = Math.max(D.best, D.combo); D.ok++; if (perfect) D.perf++; sfx.ok(D.combo); }
   else { D.lives--; D.combo = 0; D.flash = 1; D.shake = .5; sfx.bad(); if (window.NPFx) NPFx.buzz([40, 30, 40]); }
   const gain = good ? Math.round(D.base * (.3 + .7 * acc) * (1 + Math.min(D.combo, 8) * .05)) : 0; D.pts += gain;
-  const K = Object.assign({}, R0), X = Object.assign({}, R0), dir = keepFirst ? 1 : -1, line = ax === "x" ? R0.x + R0.w * p : R0.y + R0.h * p;
-  if (ax === "x") { if (keepFirst) { K.w = R0.w * p; X.x = R0.x + K.w; X.w = R0.w - K.w; } else { K.x = R0.x + R0.w * p; K.w = R0.w - R0.w * p; X.w = R0.w * p; } D.pw *= kf; }
-  else { if (keepFirst) { K.h = R0.h * p; X.y = R0.y + K.h; X.h = R0.h - K.h; } else { K.y = R0.y + R0.h * p; K.h = R0.h - R0.h * p; X.h = R0.h * p; } D.ph *= kf; }
-  D.m *= kf; const pe = Math.round((p - .5) * 1000) / 10;
-  D.pops.push({ s: perfect ? T("perf") : (pe > 0 ? "+" : "") + pe.toFixed(1) + "%", c: good ? (perfect ? "#ffe066" : "#fff") : "#ff6b6b", t: .9, x: ax === "x" ? line : W / 2, y: ax === "x" ? R0.y - 8 : line - 8 });
-  D.an = { t: 0, dur: .8, K, X, R1: rectOf(D.pw, D.ph), ax, line, dir, p, good, gain }; D.drag = null; D.last = { err, good, auto: !!auto }; hud();
+  const cl = side < 0 ? p : 1 - p, from = rectOf(S), line = from.x + from.w * p;   /* bên bị cắt rời chiếm cl phần của miếng */
+  const X = { x: side < 0 ? S.x : S.x + S.len * p, len: S.len * cl }, K = { x: side < 0 ? S.x + S.len * p : S.x, len: S.len * (1 - cl) };
+  const k = D.cuts.length + 1, ent = { len: X.len, k, good, lab: good ? fracTxt(k) : "≈" + Math.max(1, Math.round(X.len * 100)) + "%" }; D.cuts.push(ent); D.seg = { x: (1 - K.len) / 2, len: K.len }; D.m = K.len;   /* phần còn lại dời vào GIỮA khung, giữ nguyên cỡ thật */
+  const pe = Math.round((p - .5) * 1000) / 10;
+  D.pops.push({ s: perfect ? T("perf") : (pe > 0 ? "+" : "") + pe.toFixed(1) + "%", c: good ? (perfect ? "#ffe066" : "#fff") : "#ff6b6b", t: .9, x: line, y: CK_Y - 8 });
+  D.an = { t: 0, dur: .8, X: rectOf(X), K: rectOf(K), K2: rectOf(D.seg), line, side, good, gain, ent }; D.drag = null; D.last = { err, good, auto: !!auto }; hud();
   if (perfect) { sfx.chuan(D.combo); burst(good ? 8 : 0); }
   return err;
 }
@@ -69,12 +70,12 @@ function endChips(D) {
   return [lv[0] + " " + L2([lv[1], lv[2]]), TYPES[D.t][0] + " " + L2([TYPES[D.t][1], TYPES[D.t][2]]), "✂️ " + D.ok + "/" + D.n, "🎯 " + D.perf, "🔥 ×" + D.best, (D.prevBest > 0 && n > D.prevBest) ? T("rec") : ""];
 }
 const shareT = D => L2([LVN[Math.min(D.lv, CD_MAX - 1)][1], LVN[Math.min(D.lv, CD_MAX - 1)][2]]) + " · " + L2([TYPES[D.t][1], TYPES[D.t][2]]);
-function snapP(D) {   /* chơi hộ / tiếp tục ván dở: nhát đang cắt + mạng + điểm + kích thước miếng (đề phụ thuộc người chơi nên lưu hẳn) */
+function snapP(D) {   /* chơi hộ / tiếp tục ván dở: nhát đang cắt + mạng + điểm + phần còn lại + chuỗi phần đã cắt (đề phụ thuộc người chơi nên lưu hẳn) */
   if (!D || D.over || D.ri < 1) return null;
-  return { r: D.ri, l: D.lives, p: Math.round(D.pts), c: D.combo, b: D.best, k: D.ok, f: D.perf, w: Math.round(D.pw * 1e4) / 1e4, h: Math.round(D.ph * 1e4) / 1e4, m: Math.round(D.m * 1e5) / 1e5, t: Math.round(D.time * 10) / 10, cl: Math.round(D.clk * 10) / 10 };
+  return { r: D.ri, l: D.lives, p: Math.round(D.pts), c: D.combo, b: D.best, k: D.ok, f: D.perf, sx: D.seg.x, m: D.seg.len, cu: D.cuts.map(a => [a.len, a.k, a.good ? 1 : 0, a.lab]), t: Math.round(D.time * 10) / 10, cl: Math.round(D.clk * 10) / 10 };
 }
 function restoreP(D, p) {
-  D.ri = Math.max(0, Math.min(D.n - 1, +p.r || 0)) - 1; D.pw = Math.max(.01, +p.w || D.pw); D.ph = Math.max(.01, +p.h || D.ph); D.m = Math.max(.001, +p.m || 1); startRound(D);
+  D.ri = Math.max(0, Math.min(D.n - 1, +p.r || 0)) - 1; D.m = Math.max(1e-7, +p.m || 1); D.seg = { x: Math.max(0, +p.sx || 0), len: D.m }; D.cuts = (p.cu || []).map(a => ({ len: +a[0], k: +a[1], good: !!a[2], lab: a[3] })); startRound(D);
   D.lives = Math.max(1, Math.min(LIVES, +p.l || LIVES)); D.pts = Math.max(0, +p.p || 0); D.combo = Math.max(0, +p.c || 0); D.best = Math.max(D.combo, +p.b || 0); D.ok = +p.k || 0; D.perf = +p.f || 0;
   D.time = +p.t || 0; if (D.CF.clock && p.cl > 0) D.clk = Math.min(D.lim, +p.cl); hud();
 }
