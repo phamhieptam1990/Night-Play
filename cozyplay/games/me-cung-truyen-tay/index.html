@@ -187,12 +187,12 @@ function move(d,one,nosnap){if(!G||G.over)return false;hideRule();const [r0,c0]=
  if(G.combo>=3)comboFx();
  const nd=G.D[r][c];if(G.t===1&&!(r===G.n-1&&c===G.n-1)){const delta=G.lastD-nd;sfx.warm(delta);G.hint=delta>0?T("hot"):T("cold");if(window.NPFx)NPFx.buzz(delta>0?[10,10,20]:12)}else G.hint="";G.lastD=nd;
  if(G.t===2&&G.moves%7===0)shiftWalls();
- if(!(r===G.n-1&&c===G.n-1)&&inkCheck())return true;
+ if((G.fast||!(r===G.n-1&&c===G.n-1))&&inkCheck())return true;
  if(r===G.n-1&&c===G.n-1){G.over=true;finishRun();return true}
  updHud();draw();return true}
 const PAINT=["🔴","🟡","🔵"];
 /* Mực loang: mặt mực lan ra từ ô xuất phát theo số ô đã đi (không theo giờ nên có thể suy nghĩ thoải mái) */
-function inkCheck(){if(G.t!==4||G.over)return false;G.inkD=Math.floor((G.steps-8)/3);const [r,c]=G.pos;G.maxDS=Math.max(G.maxDS,G.DS[r][c]);if(G.DS[r][c]<=G.inkD){G.over=true;G.why="ink";G.time=Math.floor((performance.now()-(G.t0||performance.now()))/1000);G.score=Math.min(300,Math.round(300*G.maxDS/Math.max(1,G.shortest)));sfx.bump();NPJuice.shake($("cvw"));if(window.NPFx)NPFx.buzz([30,20,60]);draw();setTimeout(()=>showEnd(),700);return true}return false}
+function inkCheck(){if((G.t!==4&&!G.fast)||G.over)return false;G.inkD=G.fast?Math.floor(G.steps*1.1)-1:Math.floor((G.steps-8)/3);const [r,c]=G.pos;G.maxDS=Math.max(G.maxDS,G.DS[r][c]);if(G.DS[r][c]<=G.inkD){G.over=true;G.why="ink";G.time=Math.floor((performance.now()-(G.t0||performance.now()))/1000);G.score=Math.min(300,Math.round(300*G.maxDS/Math.max(1,G.shortest)));sfx.bump();NPJuice.shake($("cvw"));if(window.NPFx)NPFx.buzz([30,20,60]);draw();setTimeout(()=>showEnd(),700);return true}return false}
 function comboFx(){const k=G.combo,tier=Math.min(3,k-3);NPJuice.text($("play"),L2([I18.vi.cmb[tier],I18.en.cmb[tier]])+" ×"+k,{color:NPJuice.tierColor(tier),top:"30%"});sfx.combo(k);const st=$("sMv").parentNode;st.classList.remove("pulse");void st.offsetWidth;st.classList.add("pulse");if(k>=5){NPJuice.flash($("play"));if(window.NPFx)NPFx.buzz([20,15,30])}}
 function shiftWalls(){const R=sub(G.seed,7000+G.shiftK++),n=G.n,m=G.m;let changed=0;for(let tries=0;tries<12&&changed<3;tries++){const r=Math.floor(R()*n),c=Math.floor(R()*n),d=R()<.5?1:2;if(d===1&&c>=n-1)continue;if(d===2&&r>=n-1)continue;const prev=d===1?m.E[r][c]:m.S[r][c];if(d===1)m.E[r][c]=!prev;else m.S[r][c]=!prev;
   const Dg=bfs(m,n-1,n-1),ok=Dg[G.pos[0]][G.pos[1]]>=0&&Dg[0][0]>=0;if(!ok){if(d===1)m.E[r][c]=prev;else m.S[r][c]=prev}else{changed++;G.flash.push({r,c,d,t:1})}}
@@ -244,7 +244,7 @@ function renderMaze(x,S,g,opts){opts=opts||{};const n=g.n,m=g.m,sk=skinOf(),st=s
   x.strokeStyle=wall;x.lineWidth=Math.max(2,cs*.09);x.shadowColor="rgba(0,0,0,.18)";x.shadowBlur=cs*.1;x.beginPath();for(const g of segs){x.moveTo(g[0],g[1]);x.lineTo(g[2],g[3])}x.stroke();x.shadowBlur=0}
  x.shadowBlur=0;
 
- if(g.t===4&&g.DS){x.save();for(let r=0;r<n;r++)for(let c=0;c<n;c++){const d=g.DS[r][c];if(d<0)continue;if(d<=g.inkD){x.fillStyle="rgba(12,10,22,.9)";x.fillRect(ox+c*cs-.5,oy+r*cs-.5,cs+1,cs+1)}else if(d===g.inkD+1&&!opts.full){x.fillStyle="rgba(12,10,22,"+(.22+.12*Math.sin(Date.now()/160))+")";x.fillRect(ox+c*cs,oy+r*cs,cs,cs)}}x.restore()}
+ if((g.t===4||g.fast)&&g.DS){x.save();for(let r=0;r<n;r++)for(let c=0;c<n;c++){const d=g.DS[r][c];if(d<0)continue;if(d<=g.inkD){x.fillStyle="rgba(12,10,22,.9)";x.fillRect(ox+c*cs-.5,oy+r*cs-.5,cs+1,cs+1)}else if(d===g.inkD+1&&!opts.full){x.fillStyle="rgba(12,10,22,"+(.22+.12*Math.sin(Date.now()/160))+")";x.fillRect(ox+c*cs,oy+r*cs,cs,cs)}}x.restore()}
  /* xem trước đường sẽ đi khi rê chuột + gợi ý */
  if(!opts.full&&g.pv&&g.pv.at){x.save();x.setLineDash([cs*.18,cs*.14]);x.lineWidth=Math.max(2,cs*.16);x.lineCap="round";x.strokeStyle=g.pv.bad?"rgba(210,60,60,.55)":"rgba(40,160,90,.75)";x.beginPath();x.moveTo(cx(g.pos[1]),cy(g.pos[0]));for(const p of g.pv.cells)x.lineTo(cx(p[1]),cy(p[0]));x.stroke();x.setLineDash([]);const a=g.pv.at;x.lineWidth=Math.max(2,cs*.1);x.beginPath();x.arc(cx(a[1]),cy(a[0]),cs*.36,0,6.283);x.stroke();x.restore()}
  if(!opts.full&&g.hn){const d=g.hn.d,[r,c]=g.pos,tr=r+DIRS[d][0],tc=c+DIRS[d][1];x.save();x.fillStyle="rgba(255,200,40,.5)";x.fillRect(ox+tc*cs+cs*.08,oy+tr*cs+cs*.08,cs*.84,cs*.84);x.font=Math.floor(cs*.6)+"px sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillStyle="#7a4a00";x.fillText(["▲","▶","▼","◀"][d],cx(tc),cy(tr));x.restore()}
@@ -287,9 +287,9 @@ function showEnd(){if(!G)return;const sv=getSave();sv.total++;sv.best=Math.max(s
  const helper=!!(window.NP&&NP.helper);$("bShare").hidden=helper;$("bAgain").hidden=helper;$("bBoard").hidden=helper;$("bHome").hidden=helper}
 const rematch=()=>{if(!G)return;const g=G;if(PF.pro&&PF.pro.trial)PF.lockPro();begin(g.seed,g.mode,g.t,g.ch,g.custom,g.n)};
 function again(){if(!G)return;const t=G.t;if(PF.pro&&PF.pro.trial)PF.lockPro();begin(newSeed(),"free",t,null)}
-const MZ_LV=[6,7,8,9,10,11,12,14,15];   /* trần 9 level: cỡ mê cung 6→15 ô (ô ≥ 22px trên 360px; SZMAX=15 là kẹp cứng; mê cung DFS luôn có đường đi) */
-const MZ_X=i=>{const B=NPLevel.boost(i);return B?Math.min(SZLV-SZMAX,Math.ceil(B/3)):0};   /* vượt trần: cỡ 15 → 16 (bậc 1-3) → 17 (4-6) → 18 (7+); G.lv nhớ level đang chơi */
-window.NPLevel&&NPLevel.attach({levels:MZ_LV.length,endless:true,cur:()=>{if(!G)return -1;if(G.lv!=null)return G.lv;let k=0;MZ_LV.forEach((n,i)=>{if(G.n>=n)k=i});return k},won:()=>!!G&&!G.why,skip:()=>!G||G.mode!=="free"||!!G.ch||G.t===3,go:i=>{const nl=MZ_LV.length,x=i>=nl?MZ_X(i):0;SZ=clampN(MZ_LV[Math.min(i,nl-1)],SZMIN,SZMAX);LS.set("mz-size",SZ);if(PF.pro&&PF.pro.trial)PF.lockPro();begin(newSeed(),"free",G?G.t:TY,null,null,x?SZ+x:undefined);if(G&&i>=nl)G.lv=i}});
+const MZ_LV=[6,7,8,9,10,11,12,14,15,15];   /* 10 level hữu hạn: cỡ 6→15 ô (level 1-9); level 10 = Mực loang cực nhanh ở cỡ 15 (mực đuổi 1.1 ô/bước, không đầu hàng: BẤT KHẢ với người thường, kể cả đi đúng đường ngắn nhất cũng bị nuốt sau ~10 bước) */
+const MZ_LAST=MZ_LV.length-1;
+window.NPLevel&&NPLevel.attach({levels:MZ_LV.length,endless:false,cur:()=>{if(!G)return -1;if(G.lv!=null)return G.lv;let k=0;MZ_LV.slice(0,MZ_LAST).forEach((n,i)=>{if(G.n>=n)k=i});return k},won:()=>!!G&&!G.why,skip:()=>!G||G.mode!=="free"||!!G.ch||G.t===3,go:i=>{i=Math.max(0,Math.min(i,MZ_LAST));SZ=clampN(MZ_LV[i],SZMIN,SZMAX);if(i<MZ_LAST)LS.set("mz-size",SZ);if(PF.pro&&PF.pro.trial)PF.lockPro();begin(newSeed(),"free",i===MZ_LAST?0:(G?G.t:TY),null,null,i===MZ_LAST?SZ:undefined);if(G){G.lv=i;if(i===MZ_LAST){G.fast=true;G.DS=bfs(G.m,0,0);syncTb();draw()}}}});
 /* ===== CHIA SẺ ===== */
 function shareLink(){const o={s:G.custom?0:G.seed,sc:G.score,t:G.t,n:G.n};if(G.custom)o.m=bitsToB64(G.custom);return location.origin+"/api/share/"+GID+"?ch="+b64e(o)+(LANG==="en"?"&l=en":"")}
 function shareText(){return TYPES[G.t][0]+" "+T("share")+(G.custom?" ✏️":"")+(G.mode==="daily"?" #"+dayNo(dayKey()):"")+"\n⏱ "+G.time+"s · ⭐ "+G.got.size+"/3 · 🏅 "+G.score+(G.maxCombo>2?" · 🔥×"+G.maxCombo:"")+(G.ch?"\n⚔ "+G.score+" vs "+G.ch.sc+(G.score>G.ch.sc?" 🎉":""):"")+"\n"+T("ask")+"\n"+shareLink()}
@@ -320,10 +320,10 @@ function walkPath(cells,nosnap){if(!G||G.over||!cells||!cells.length)return fals
  G.moves++;G.steps+=cnt;if(wrongOrder)toast(T("order",{c:wrongOrder}),1100);if(newCells>0){G.combo++;G.maxCombo=Math.max(G.maxCombo,G.combo)}else G.combo=0;sfx.mv();if(gotStar){sfx.star();toast((G.t===5?PAINT[G.got.size-1]+" ":"⭐ ")+G.got.size+"/3",800)}if(G.combo>=3)comboFx();
  const [r,c]=G.pos,nd=G.D[r][c];if(G.t===1&&!done){const delta=G.lastD-nd;sfx.warm(delta);G.hint=delta>0?T("hot"):T("cold")}else G.hint="";G.lastD=nd;
  if(G.t===2&&G.moves%7===0)shiftWalls();
- if(!done&&inkCheck())return true;
+ if((G.fast||!done)&&inkCheck())return true;
  if(done){G.over=true;finishRun();return true}updHud();draw();return true}
 function snap(){G.hist.push({pos:G.pos.slice(),pl:G.path.length,got:[...G.got],moves:G.moves,bumps:G.bumps,wasted:G.wasted,combo:G.combo,lastD:G.lastD});if(G.hist.length>300)G.hist.shift()}
-function undo(){if(!G||G.over||!G.hist.length)return false;if(G.t===2||G.t===4){toast(T("undoNo"),1400);return false}const h=G.hist.pop();G.path.length=h.pl;G.visited=new Set(G.path.map(p=>p[0]+","+p[1]));G.pos=h.pos.slice();G.got=new Set(h.got);G.moves=h.moves;G.bumps=h.bumps;G.wasted=h.wasted;G.combo=h.combo;G.lastD=h.lastD;G.undos++;G.pv=null;G.hn=null;G.hint="";sfx.bump();updHud();draw();return true}
+function undo(){if(!G||G.over||!G.hist.length)return false;if(G.t===2||G.t===4||G.fast){toast(T("undoNo"),1400);return false}const h=G.hist.pop();G.path.length=h.pl;G.visited=new Set(G.path.map(p=>p[0]+","+p[1]));G.pos=h.pos.slice();G.got=new Set(h.got);G.moves=h.moves;G.bumps=h.bumps;G.wasted=h.wasted;G.combo=h.combo;G.lastD=h.lastD;G.undos++;G.pv=null;G.hn=null;G.hint="";sfx.bump();updHud();draw();return true}
 function hintNow(){if(!G||G.over)return;if(G.hints>=3){toast(T("hintMax"),1400);return}const [r,c]=G.pos;let best=-1,bd=1e9;for(let d=0;d<4;d++){if(!openAt(G.m,r,c,d))continue;const v=G.D[r+DIRS[d][0]][c+DIRS[d][1]];if(v>=0&&v<bd){bd=v;best=d}}if(best<0)return;G.hints++;G.hn={d:best,until:performance.now()+1800};toast(T("hintUsed",{n:3-G.hints}),1200);updHud();draw();setTimeout(()=>{if(G&&G.hn&&performance.now()>=G.hn.until-50){G.hn=null;draw()}},1850)}
 function clickMove(cell){if(!G||G.over||!cell)return;const [r,c]=G.pos;if(cell[0]===r&&cell[1]===c)return;const pth=planPath(r,c,cell[0],cell[1]);if(!pth){G.bumps++;G.combo=0;sfx.bump();toast(T("darkClick"),1500);updHud();return}walkPath(pth)}
 let pdown=null;
@@ -337,7 +337,7 @@ cv.addEventListener("pointerup",e=>{if(!pdown)return;const pd=pdown;pdown=null;i
 cv.addEventListener("pointercancel",()=>{pdown=null});
 function toggleMode(){STEP_MODE=!STEP_MODE;LS.set("mz-step",STEP_MODE);syncTb();toast(T(STEP_MODE?"modeStep":"modeGlide"),1300)}
 function togglePad(){PAD_ON=!PAD_ON;LS.set("mz-pad",PAD_ON);syncTb()}
-function syncTb(){$("tbMode").textContent=STEP_MODE?"🦶":"⚡";$("tbMode").title=T(STEP_MODE?"modeStep":"modeGlide");$("tbUndo").hidden=!!(G&&(G.t===2||G.t===4));$("tbPad").classList.toggle("on",PAD_ON);$("dpad").hidden=!PAD_ON}
+function syncTb(){$("tbMode").textContent=STEP_MODE?"🦶":"⚡";$("tbMode").title=T(STEP_MODE?"modeStep":"modeGlide");$("tbUndo").hidden=!!(G&&(G.t===2||G.t===4||G.fast));$("tbPad").classList.toggle("on",PAD_ON);$("dpad").hidden=!PAD_ON}
 $("tbMode").onclick=toggleMode;$("tbUndo").onclick=undo;$("tbHint").onclick=hintNow;$("tbPad").onclick=togglePad;
 [["dpU",0],["dpR",1],["dpD",2],["dpL",3]].forEach(([id,d])=>{$(id).onclick=()=>{if(G&&!G.over)move(d)}});
 addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey){if((e.key==="z"||e.key==="Z")&&G&&!G.over&&!$("game").hidden){e.preventDefault();undo()}return}

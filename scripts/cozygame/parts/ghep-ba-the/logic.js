@@ -4,15 +4,14 @@ const rankIdx = n => n >= 3200 ? 4 : n >= 2200 ? 3 : n >= 1300 ? 2 : n >= 600 ? 
 const scoreOf = D => D.pts + D.bonus;
 const remain = D => D.C.time ? Math.max(0, D.C.time - D.time) : 0;
 const leftOf = D => D.tiles.reduce((a, t) => a + (t.on ? 1 : 0), 0);
-/* LEVEL (trần GB_MAX = 6): mỗi level chỉnh số loại hình K (≤12), số ô khay sl (≥5), số tầng đè thêm big (≤2), lượt hoàn tác un, giờ đua tg (nhân, ≥0.6). Ván hôm nay/thách đấu luôn level 0. */
-const GB_LV = [{ K: 8, sl: 7, big: 0, un: 1, tg: 1, mx: .4 }, { K: 9, sl: 7, big: 1, un: 1, tg: 1, mx: .5 }, { K: 10, sl: 6, big: 1, un: 1, tg: .9, mx: .6 }, { K: 11, sl: 6, big: 2, un: 0, tg: .8, mx: .75 }, { K: 12, sl: 5, big: 4, un: 0, tg: .7, mx: .9 }, { K: 12, sl: 5, big: 7, un: 0, tg: .6, mx: 1 }];
+/* LEVEL (bảng hữu hạn GB_MAX = 7, level cuối bất khả: khay 4 ô + 10 tầng đè): mỗi level chỉnh số loại hình K (≤12), số ô khay sl (≥5), số tầng đè thêm big (≤2), lượt hoàn tác un, giờ đua tg (nhân, ≥0.6). Ván hôm nay/thách đấu luôn level 0. */
+const GB_LV = [{ K: 8, sl: 7, big: 0, un: 1, tg: 1, mx: .4 }, { K: 9, sl: 7, big: 1, un: 1, tg: 1, mx: .5 }, { K: 10, sl: 6, big: 1, un: 1, tg: .9, mx: .6 }, { K: 11, sl: 6, big: 2, un: 0, tg: .8, mx: .75 }, { K: 12, sl: 5, big: 4, un: 0, tg: .7, mx: .9 }, { K: 12, sl: 5, big: 7, un: 0, tg: .6, mx: 1 }, { K: 12, sl: 4, big: 10, un: 0, tg: .3, mx: 1 }];
 const GB_MAX = GB_LV.length, GB_K = "gt-lvu";
-let GBL = Math.max(0, Math.min(GB_MAX + 29, Math.floor(+LS.get(GB_K, 0)) || 0));   /* i >= GB_MAX: vượt trần, NPLevel.boost(i) = 1..30 bậc */
+let GBL = Math.max(0, Math.min(GB_MAX - 1, Math.floor(+LS.get(GB_K, 0)) || 0));   /* vượt bảng chỉ lặp level cuối */
 function newGame(seed, mode, t, ch, lvForce) {
-  const lx = lvForce != null ? lvForce : (mode === "free" && !ch ? GBL : 0), X0 = GB_LV[Math.max(0, Math.min(GB_MAX - 1, lx))], B = window.NPLevel ? NPLevel.boost(lx) : 0;
-  /* vượt trần: mỗi bậc thêm tầng đè (tối đa +3, tức big 10), thêm loại hình (≤ số icon), giờ đua ngắn dần (tg ≥ .36, sàn 45 giây) */
-  const X = Object.assign({}, X0, B ? { K: X0.K + Math.min(4, B >> 1), big: X0.big + Math.min(3, Math.ceil(B / 4)), tg: Math.max(.36, X0.tg - .01 * B) } : {});
-  const C = Object.assign({}, CFG[t]); C.K = Math.max(C.K, X.K); C.big = Math.max(C.big, X.big); if (C.time) C.time = Math.max(B ? 45 : 54, Math.round(C.time * X.tg));
+  const lx = lvForce != null ? lvForce : (mode === "free" && !ch ? GBL : 0), X0 = GB_LV[Math.max(0, Math.min(GB_MAX - 1, lx))];
+  const X = X0;
+  const C = Object.assign({}, CFG[t]); C.K = Math.max(C.K, X.K); C.big = Math.max(C.big, X.big); if (C.time) C.time = Math.max(lx >= GB_MAX - 1 ? 20 : 54, Math.round(C.time * X.tg));
   SLOTS = X.sl;
   const sk = skinOf(), icons = sk.icons || ICONS, KK = Math.min(C.K, icons.length), ps = shuffle(icons.map((_, i) => i), sub(seed, 31)).slice(0, KK);
   const base = buildTiles(sk.layers || randomPile(sub(seed, 17)), C.big);

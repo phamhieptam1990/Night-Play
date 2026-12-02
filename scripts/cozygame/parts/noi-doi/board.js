@@ -3,14 +3,14 @@
    Toạ độ ô: bàn C×R nằm trong lưới (C+2)×(R+2) có viền trống bao quanh; ô thẻ là x 1..C, y 1..R. Ván sinh từ hạt giống, luôn có ít nhất một nước đi. */
 const W = 360, H = 480, BOARD_T = 12, BOARD_B = 10;
 const ICONS = ["🌸", "🌻", "🌷", "🌹", "🌺", "🍀", "🌼", "💐", "🍁", "🍄", "🌿", "🪷"];
-/* Độ khó (trần ND_MAX = 6): c×r = số cột × hàng thẻ, K = số loại hình, tpp = giây mỗi đôi (0 = không giới hạn giờ),
+/* Độ khó (bảng hữu hạn ND_MAX = 7, level cuối bất khả): c×r = số cột × hàng thẻ, K = số loại hình, tpp = giây mỗi đôi (0 = không giới hạn giờ),
    em = số lần nối sai tối đa (0 = vô hạn) */
 const LVC = [{ c: 6, r: 7, K: 8, tpp: 0, em: 0 }, { c: 8, r: 8, K: 10, tpp: 0, em: 0 },
   { c: 8, r: 10, K: 12, tpp: 0, em: 0 },
-  { c: 8, r: 10, K: 12, tpp: 4.2, em: 0 }, { c: 8, r: 10, K: 12, tpp: 3.4, em: 8 }, { c: 8, r: 10, K: 12, tpp: 2.8, em: 5 }];
+  { c: 8, r: 10, K: 12, tpp: 4.2, em: 0 }, { c: 8, r: 10, K: 12, tpp: 3.4, em: 8 }, { c: 8, r: 10, K: 12, tpp: 2.8, em: 5 }, { c: 8, r: 10, K: 12, tpp: .6, em: 1 }];
 const ND_MAX = LVC.length;
 const LVN = [["🌱", "Dễ", "Easy"], ["🌿", "Thường", "Normal"], ["🔥", "Khó", "Hard"], ["⚡", "Rất khó", "Expert"], ["💀", "Cực khó", "Insane"],
-  ["👑", "Bậc thầy", "Master"]];
+  ["👑", "Bậc thầy", "Master"], ["☠️", "Bất khả", "Impossible"]];
 /* loại chơi: 0 Cổ điển (free) · 1 Đua giờ · 2 Rơi xuống (thẻ trong cột rơi lấp chỗ trống)
    · 3 Xáo liên tục (30 giây xáo lại) */
 const CFG = [{ time: 0, grav: 0, shuf: 0 }, { time: 1, grav: 0, shuf: 0 }, { time: 0, grav: 1, shuf: 0 }, { time: 0, grav: 0, shuf: 30 }];

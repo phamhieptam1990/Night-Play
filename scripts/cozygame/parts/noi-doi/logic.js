@@ -5,13 +5,12 @@ const rankIdx = n => n >= 2600 ? 4 : n >= 1700 ? 3 : n >= 1000 ? 2 : n >= 450 ? 
 const scoreOf = D => D.pts + D.bonus;
 const remain = D => D.C2 ? Math.max(0, D.limit - D.time - D.pen) : 0;
 const leftOf = D => D.tiles.reduce((a, t) => a + (t.on ? 1 : 0), 0) / 2;
-let DIF = (() => { const v = Math.floor(+LS.get("nd-lv", 1)); return v >= 0 && v < ND_MAX + 30 ? v : 1; })();   /* cho phép vượt trần (level tự nâng) */
-const lvOf = (seed, mode) => mode === "free" ? DIF : seed % 3;
+let DIF = (() => { const v = Math.floor(+LS.get("nd-lv", 1)); return v >= 0 && v < ND_MAX ? v : v >= ND_MAX ? ND_MAX - 1 : 1; })();   /* vượt bảng chỉ lặp level cuối */
+const lvOf = (seed, mode) => mode === "free" ? Math.min(DIF, ND_MAX - 1) : seed % 3;
 function newGame(seed, mode, t, ch) {
   const lv = lvOf(seed, mode); seed = seed - seed % 3 + lv % 3;   /* độ khó nằm trong hạt giống → chia sẻ/thách đấu/đấu lại đúng ván */
-  const B = Math.max(0, lv - (ND_MAX - 1)), LC0 = Object.assign({}, LVC[Math.min(lv, ND_MAX - 1)]), sk = skinOf(), icons = sk.icons || ICONS;
+  const LC0 = Object.assign({}, LVC[Math.min(lv, ND_MAX - 1)]), sk = skinOf(), icons = sk.icons || ICONS;
   const LC = Object.assign({}, LC0, { K: Math.min(LC0.K, icons.length) }), C = Object.assign({}, CFG[t]);
-  if (B) { LC.tpp = Math.max(1.6, +((LC.tpp || 2.8) * (1 - .04 * B)).toFixed(2)); if (LC.em) LC.em = Math.max(2, LC.em - B); }
   if (LC.tpp) C.time = 1;
   const ps = shuffle(icons.map((_, i) => i), sub(seed, 31)).slice(0, LC.K), tiles = [];
   for (let y = 1; y <= LC.r; y++) for (let x = 1; x <= LC.c; x++) tiles.push({ i: tiles.length, x, y, k: 0, on: true, sh: 0, oy: 0 });
@@ -131,7 +130,7 @@ function onLang(D) { hud(); }
 new MutationObserver(() => { if (!$("home").hidden) renderLevels(); }).observe($("home"), { attributes: true, attributeFilter: ["hidden"] });
 document.addEventListener("click", e => { if (e.target.closest && e.target.closest("#bLang")) setTimeout(renderLevels, 0); });
 renderLevels();
-/* lên level khi kết thúc màn (shared/levelup.js): level = bảng LVC (trần ND_MAX = 6); chỉ ván dọn sạch bàn mới mở level tiếp */
-window.NPLevel && NPLevel.attach({ levels: ND_MAX, endless: true, cur: () => G ? G.lv : -1, won: () => !!G && G.reason === "win",
+/* lên level khi kết thúc màn (shared/levelup.js): level = bảng LVC (7 level hữu hạn); chỉ ván dọn sạch bàn mới mở level tiếp */
+window.NPLevel && NPLevel.attach({ levels: ND_MAX, endless: false, cur: () => G ? G.lv : -1, won: () => !!G && G.reason === "win",
   skip: () => !G || G.mode !== "free" || !!G.ch,
-  go: i => { DIF = i; LS.set("nd-lv", i); if (PF.pro && PF.pro.trial) PF.lockPro(); begin(newSeed(), "free", G ? G.t : TY, null); } });
+  go: i => { DIF = Math.min(i, ND_MAX - 1); LS.set("nd-lv", DIF); if (PF.pro && PF.pro.trial) PF.lockPro(); begin(newSeed(), "free", G ? G.t : TY, null); } });

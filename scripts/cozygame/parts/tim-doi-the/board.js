@@ -7,10 +7,10 @@ const PILE = [
   { l: 1, oy: 1, rows: ["1:#####", "1:#####", "1:#####"] },
   { l: 2, oy: 2, rows: ["2:####", "2:####"] }
 ];
-/* Độ khó (trần TD_MAX = 6): K = số loại hoa (≤12), n = giới hạn số thẻ (0 = đủ bố cục), big = số tầng đè thêm, em = số lần chạm sai tối đa (0 = vô hạn), ns = 1: HẾT NƯỚC ĐI LÀ THUA (không tự xáo), tpp = giây cho mỗi cặp (0 = không hẹn giờ). 0-2 là Dễ/Thường/Khó cũ (ván hôm nay + thách đấu chỉ dùng 0-2). */
-const LVC = [{ K: 6, n: 30, big: 0, em: 0, ns: 0, tpp: 0 }, { K: 8, n: 0, big: 0, em: 0, ns: 0, tpp: 0 }, { K: 10, n: 0, big: 1, em: 0, ns: 0, tpp: 0 }, { K: 10, n: 0, big: 1, em: 0, ns: 1, tpp: 0 }, { K: 8, n: 0, big: 3, em: 10, ns: 1, tpp: 2.8 }, { K: 6, n: 0, big: 4, em: 4, ns: 1, tpp: 2.1 }];
+/* Độ khó (bảng hữu hạn TD_MAX = 7, level cuối bất khả): K = số loại hoa (≤12), n = giới hạn số thẻ (0 = đủ bố cục), big = số tầng đè thêm, em = số lần chạm sai tối đa (0 = vô hạn), ns = 1: HẾT NƯỚC ĐI LÀ THUA (không tự xáo), tpp = giây cho mỗi cặp (0 = không hẹn giờ). 0-2 là Dễ/Thường/Khó cũ (ván hôm nay + thách đấu chỉ dùng 0-2). */
+const LVC = [{ K: 6, n: 30, big: 0, em: 0, ns: 0, tpp: 0 }, { K: 8, n: 0, big: 0, em: 0, ns: 0, tpp: 0 }, { K: 10, n: 0, big: 1, em: 0, ns: 0, tpp: 0 }, { K: 10, n: 0, big: 1, em: 0, ns: 1, tpp: 0 }, { K: 8, n: 0, big: 3, em: 10, ns: 1, tpp: 2.8 }, { K: 6, n: 0, big: 4, em: 4, ns: 1, tpp: 2.1 }, { K: 12, n: 0, big: 6, em: 1, ns: 1, tpp: .5 }];
 const TD_MAX = LVC.length;
-const LVN = [["🌱", "Dễ", "Easy"], ["🌿", "Thường", "Normal"], ["🔥", "Khó", "Hard"], ["⚡", "Rất khó", "Expert"], ["💀", "Cực khó", "Insane"], ["👑", "Bậc thầy", "Master"]];
+const LVN = [["🌱", "Dễ", "Easy"], ["🌿", "Thường", "Normal"], ["🔥", "Khó", "Hard"], ["⚡", "Rất khó", "Expert"], ["💀", "Cực khó", "Insane"], ["👑", "Bậc thầy", "Master"], ["☠️", "Bất khả", "Impossible"]];
 const CFG = [{ time: 0, hid: 0, shuf: 0 }, { time: 0, hid: 1, shuf: 0 }, { time: 0, hid: 0, shuf: 20 }, { time: 1, hid: 0, shuf: 0 }];
 function buildTiles(LY, C) {
   let ts = [];

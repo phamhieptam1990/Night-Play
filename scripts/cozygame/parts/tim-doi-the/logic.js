@@ -4,11 +4,11 @@ const rankIdx = n => n >= 2300 ? 4 : n >= 1500 ? 3 : n >= 900 ? 2 : n >= 400 ? 1
 const scoreOf = D => D.pts + D.bonus;
 const remain = D => D.C.time ? Math.max(0, D.limit - D.time - D.pen) : 0;
 const leftOf = D => D.tiles.reduce((a, t) => a + (t.on ? 1 : 0), 0) / 2;
-let DIF = (() => { const v = Math.floor(+LS.get("td-lv", 1)); return v >= 0 && v < TD_MAX + 30 ? v : 1; })();   /* cho phép vượt trần (level tự nâng) */
-const lvOf = (seed, mode) => mode === "free" ? DIF : seed % 3;
+let DIF = (() => { const v = Math.floor(+LS.get("td-lv", 1)); return v >= 0 && v < TD_MAX ? v : v >= TD_MAX ? TD_MAX - 1 : 1; })();   /* vượt bảng chỉ lặp level cuối */
+const lvOf = (seed, mode) => mode === "free" ? Math.min(DIF, TD_MAX - 1) : seed % 3;
 function newGame(seed, mode, t, ch) {
   const lv = lvOf(seed, mode); seed = seed - seed % 3 + lv % 3;   /* độ khó nằm trong hạt giống → chia sẻ/thách đấu/đấu lại đúng ván */
-  const B = Math.max(0, lv - (TD_MAX - 1)), LC0 = Object.assign({}, LVC[Math.min(lv, TD_MAX - 1)]), sk = skinOf(), icons = sk.icons || ICONS, LC = Object.assign({}, LC0, { K: Math.min(LC0.K, icons.length) }), C = Object.assign({}, CFG[t]); if (B) { LC.tpp = Math.max(1.4, +(LC.tpp * (1 - .03 * B)).toFixed(2)); if (LC.em) LC.em = Math.max(2, LC.em - Math.floor(B / 5)); }   /* vượt trần: giây/cặp ngắn dần (sàn 1.4s), ít lượt chạm sai hơn (sàn 2) */
+  const LC0 = Object.assign({}, LVC[Math.min(lv, TD_MAX - 1)]), sk = skinOf(), icons = sk.icons || ICONS, LC = Object.assign({}, LC0, { K: Math.min(LC0.K, icons.length) }), C = Object.assign({}, CFG[t]);
   if (LC.tpp) C.time = 1;
   const ps = shuffle(icons.map((_, i) => i), sub(seed, 31)).slice(0, LC.K);
   const base = buildTiles(sk.layers || randomPile(sub(seed, 17)), LC);
@@ -102,13 +102,13 @@ function restoreP(D, p) {
 }
 function renderLevels() {
   let b = $("lvs"); if (!b) { b = document.createElement("div"); b.className = "lvs"; b.id = "lvs"; $("home").insertBefore(b, $("tys")); }
-  b.innerHTML = ""; LVN.slice(0, 3).forEach((t, i) => { const e = document.createElement("button"); e.type = "button"; e.className = "lv" + (DIF === i || (i === 2 && DIF > 2) ? " on" : "");   /* 3 chip cố định; level 4-6 chỉ mở bằng lên level */ e.textContent = t[0] + " " + L2([t[1], t[2]]); e.onclick = () => { DIF = i; LS.set("td-lv", i); renderLevels(); }; b.appendChild(e); });
+  b.innerHTML = ""; LVN.slice(0, 3).forEach((t, i) => { const e = document.createElement("button"); e.type = "button"; e.className = "lv" + (DIF === i || (i === 2 && DIF > 2) ? " on" : "");   /* 3 chip cố định; level 4-6 chỉ mở bằng lên level */ e.textContent = t[0] + " " + L2([t[1], t[2]]); e.onclick = () => { DIF = i; LS.set("td-lv", DIF); renderLevels(); }; b.appendChild(e); });
 }
 function onBegin(D) { fitCanvas(); const u = $("tdH"); if (u && !u._b) { u._b = 1; u.onclick = () => useHint(G); } }
 function onLang(D) { hud(); }
 new MutationObserver(() => { if (!$("home").hidden) renderLevels(); }).observe($("home"), { attributes: true, attributeFilter: ["hidden"] });
 document.addEventListener("click", e => { if (e.target.closest && e.target.closest("#bLang")) setTimeout(renderLevels, 0); });
 renderLevels();
-/* lên level khi kết thúc màn (shared/levelup.js): level = bảng LVC (trần TD_MAX = 6); chỉ ván dọn sạch bàn mới mở level tiếp */
-window.NPLevel && NPLevel.attach({ levels: TD_MAX, endless: true, cur: () => G ? G.lv : -1, won: () => !!G && G.reason === "win", skip: () => !G || G.mode !== "free" || !!G.ch,
-  go: i => { DIF = i; LS.set("td-lv", i); if (PF.pro && PF.pro.trial) PF.lockPro(); begin(newSeed(), "free", G ? G.t : TY, null); } });
+/* lên level khi kết thúc màn (shared/levelup.js): level = bảng LVC (7 level hữu hạn); chỉ ván dọn sạch bàn mới mở level tiếp */
+window.NPLevel && NPLevel.attach({ levels: TD_MAX, endless: false, cur: () => G ? G.lv : -1, won: () => !!G && G.reason === "win", skip: () => !G || G.mode !== "free" || !!G.ch,
+  go: i => { DIF = Math.min(i, TD_MAX - 1); LS.set("td-lv", DIF); if (PF.pro && PF.pro.trial) PF.lockPro(); begin(newSeed(), "free", G ? G.t : TY, null); } });

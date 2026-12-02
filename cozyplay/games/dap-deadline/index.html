@@ -530,7 +530,9 @@ DD.diffs.normal={id:"normal",stay:1,gap:1,score:1};
 /* ĐỘ KHÓ: MỞ CHO MỌI NGƯỜI (không cần Night Pass): Dễ / Thường / Khó / Điên. Nhân điểm theo độ khó (0,8 / 1 / 1,3 / 1,7) */
 DD.diffs.easy={id:"easy",stay:1.25,gap:1.15,score:.8};DD.diffs.hard={id:"hard",stay:.82,gap:.85,score:1.3};DD.diffs.rage={id:"rage",stay:.65,gap:.7,score:1.7};
 /* level 5-8 (chỉ mở qua popup Chọn level, không có chip): sâu ở lại ngắn dần, ra dày dần, điểm nhân tăng (≤2,3 để không vượt trần điểm máy chủ) */
-[[.58,.62,1.85],[.52,.55,2],[.47,.5,2.15],[.42,.45,2.3]].forEach((x,i)=>{DD.diffs["lv"+(i+5)]={id:"lv"+(i+5),stay:x[0],gap:x[1],score:x[2]}});
+/* level 9 = bậc trung gian; level 10 = CỰC ĐOAN, người thường không đập kịp: sâu chỉ ló ~.14× thời gian Thường, ra dày ~.16× */
+const DD_X={lv5:[.58,.62,1.85],lv6:[.52,.55,2],lv7:[.47,.5,2.15],lv8:[.42,.45,2.3],lv9:[.36,.38,2.3],lv10:[.14,.16,2.3]};
+Object.keys(DD_X).forEach(k=>{DD.diffs[k]={id:k,stay:DD_X[k][0],gap:DD_X[k][1],score:DD_X[k][2]}});
 let mode=DD.modes.classic,diff=DD.diffs.normal,runT0=0;
 DD.pk=(k,pr)=>pk(k,pr);
 DD.g={get PESTS(){return PESTS},get COFFEE(){return COFFEE},ROUND,$,cells,say:t=>say(t),render:()=>render(),end:()=>end(),
@@ -806,12 +808,11 @@ function resumeRound(by){
   paused=false;pausedBy=null;runT0+=performance.now()-pauseT;$("pauseOv").hidden=true;pauseTxt(false);clearInterval(tickT);tickT=setInterval(tick,100);spawn();hudPulse(2500);syncPauseBtn();
 }
 let endInfo=null,ovKind="start",endAtDD=0;
-/* lên level cuối màn (shared/levelup.js): trần 8 = Dễ/Thường/Khó/Cực khó + 4 level thêm (lv5-lv8); chế độ khoá độ khó và thách đấu không dùng */
-const DD_LV=["easy","normal","hard","rage","lv5","lv6","lv7","lv8"];
-/* i >= 8 (vượt trần, NPLevel.boost 1..30): id "lv<i+1>", sâu ở lại ×.97/bậc (≥.35), ra dày ×.97/bậc (≥.35), điểm nhân giữ 2,3 */
-const ddLvId=i=>i<DD_LV.length?DD_LV[i]:"lv"+(i+1),ddLvIdx=id=>{const j=DD_LV.indexOf(id);return j>=0?j:/^lv\d+$/.test(id)?+id.slice(2)-1:-1};
-function ddLvDiff(i){const id=ddLvId(i);if(!DD.diffs[id]){const B=window.NPLevel?NPLevel.boost(i):0,f=Math.pow(.97,B);DD.diffs[id]={id,stay:Math.max(.35,.42*f),gap:Math.max(.35,.45*f),score:2.3}}return id}
-window.NPLevel&&NPLevel.attach({levels:DD_LV.length,host:"#overlay",dupe:"#againBtn",endless:true,cur:()=>mode.lockDiff?-1:ddLvIdx(diff.id),skip:()=>!!(mode.lockDiff||(typeof CH!=="undefined"&&CH)||(window.NP&&NP.helper)),go:i=>{DD.sel.diff=i<DD_LV.length?DD_LV[i]:ddLvDiff(i);start()}});
+/* lên level cuối màn (shared/levelup.js): 10 level hữu hạn = Dễ/Thường/Khó/Cực khó + 6 level thêm (lv5-lv10, lv10 bất khả); chế độ khoá độ khó và thách đấu không dùng */
+const DD_LV=["easy","normal","hard","rage","lv5","lv6","lv7","lv8","lv9","lv10"];
+const ddLvId=i=>DD_LV[Math.max(0,Math.min(i,DD_LV.length-1))],ddLvIdx=id=>DD_LV.indexOf(id);
+function ddLvDiff(i){const id=ddLvId(i);if(!DD.diffs[id]&&DD_X[id])DD.diffs[id]={id,stay:DD_X[id][0],gap:DD_X[id][1],score:DD_X[id][2]};return id}
+window.NPLevel&&NPLevel.attach({levels:DD_LV.length,host:"#overlay",dupe:"#againBtn",endless:false,cur:()=>mode.lockDiff?-1:ddLvIdx(diff.id),skip:()=>!!(mode.lockDiff||(typeof CH!=="undefined"&&CH)||(window.NP&&NP.helper)),go:i=>{DD.sel.diff=ddLvDiff(i);start()}});
 function end(){
   endSecs=roundSecs();endMood=mood;
   running=false;paused=false;pausedBy=null;$("pauseOv").hidden=true;syncPauseBtn();clearTimeout(hudT);document.body.classList.remove("hud-dim");clearInterval(tickT);clearTimeout(spawnT);cells.forEach(c=>{clearTimeout(c.timer);hide(c)});
@@ -1091,7 +1092,7 @@ DD.fetchTicket=function(){   /* vé cho bạn bè chơi hộ; tự thử lại k
 addEventListener("online",()=>{if(!DD.ticket)DD.fetchTicket();if(!DD.pro&&passToken()&&!(window.NP&&NP.helper))DD.loadPro(false).catch(()=>{})});
 setInterval(()=>{if(!DD.ticket||Date.now()-(DD.ticketAt||0)>20*36e5)DD.fetchTicket()},60000);
 DD.lockPro=function(){   /* hết lượt dùng thử: trả về bản miễn phí */
-  for(const k of ["endless","daily","boss"])delete DD.modes[k];for(const k of ["easy","hard","rage","lv5","lv6","lv7","lv8"])delete DD.diffs[k];delete DD.skins.cafe;delete DD.skins.retro;delete DD.skins.neon;delete DD.skins.sakura;for(const k of ["g4","g5","g6"])delete DD.grids[k];delete DD.packs.animals;delete DD.packs.lover;
+  for(const k of ["endless","daily","boss"])delete DD.modes[k];for(const k of ["easy","hard","rage","lv5","lv6","lv7","lv8","lv9","lv10"])delete DD.diffs[k];delete DD.skins.cafe;delete DD.skins.retro;delete DD.skins.neon;delete DD.skins.sakura;for(const k of ["g4","g5","g6"])delete DD.grids[k];delete DD.packs.animals;delete DD.packs.lover;
   DD.pro=null;DD.hooks.onHit=null;DD.hooks.onEnd=null;if(DD.baseThwack)window.thwack=DD.baseThwack;DD.want=Object.assign(DD.want||{},{mode:"classic",diff:"normal",skin:"default",grid:"g3",pack:"deadline"});DD.refresh();
 };
 $("setupBtn").addEventListener("click",()=>{ if(running){say(t("busy"));return} DD.refresh();openSheet("setup") });
