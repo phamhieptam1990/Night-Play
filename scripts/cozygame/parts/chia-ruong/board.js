@@ -1,7 +1,7 @@
 /* Chia Ruộng — bàn + sinh đề. Mảnh ruộng là một hình ô vuông không đều; người chơi chia thành các VÙNG liền nhau, mỗi vùng ĐÚNG n ô
    ("Chính xác n", kiểu Precision). Đề dựng bằng cách ghép k vùng n ô sát nhau nên LUÔN có ít nhất một lời giải (D.sol); sinh theo hạt giống nên mọi
    người cùng ngày thấy cùng một mảnh ruộng. Ô được đánh số 0..m-1 theo thứ tự hàng; D.at[x+y*gw] = số thứ tự ô hoặc -1 (ngoài ruộng). */
-const W = 360, H = 480, PADT = 40, PADB = 12, TRAY_H = 66, PADX = 14, ROT_EVERY = 25;
+const W = 360, H = 480, PADT = 48, PADB = 12, TRAY_H = 104, PADX = 14, ROT_EVERY = 25;
 /* Độ khó (trần CR_MAX = 14): n = số ô mỗi vùng, k = số vùng. Vượt trần (level tự nâng) thì thêm vùng, tới n+1 ở bậc 6+ */
 /* mx = trộn nhiều cỡ vùng trong MỘT đề (n = cỡ lớn nhất); sh = 1: đề CHO SẴN các hình cố định trong khay, chỉ được ghép đúng các hình đó (xoay/lật được) */
 const LVC = [{ n: 3, k: 4 }, { n: 3, k: 6, sh: 1 }, { n: 4, k: 6, sh: 1, mx: [3, 4] }, { fix: "castle" }, { n: 4, k: 8 }, { fix: "house", sh: 1 },

@@ -30,14 +30,14 @@ function fillCell(c, sk, x, y, s, col, part, i, grow) {
 function paintTray(c, D, sk) {
   const map = {}; D.tray.forEach((k, i) => { const m = map[k] || (map[k] = { k, n: 0, left: 0 }); m.n++; if (!D.used[i]) m.left++; });
   const items = Object.values(map).map(m => { const p = keyPts(m.k); return Object.assign(m, { p, w: Math.max(...p.map(q => q[0])) + 1, h: Math.max(...p.map(q => q[1])) + 1 }); });
-  let m = 11, rows; for (; m >= 5; m--) { rows = []; let row = [], wd = 0; for (const it of items) { const w = it.w * m + 16; if (wd + w > W - 2 * PADX && row.length) { rows.push(row); row = []; wd = 0; } row.push(it); wd += w; } rows.push(row); if (rows.length <= 2) break; }
+  let m = 17, rows; for (; m >= 6; m--) { rows = []; let row = [], wd = 0; for (const it of items) { const w = it.w * m + 30; if (wd + w > W - 2 * PADX && row.length) { rows.push(row); row = []; wd = 0; } row.push(it); wd += w; } rows.push(row); if (rows.length <= 2) break; }
   const y0 = H - TRAY_H - 4, rh = (TRAY_H - 4) / rows.length; rr(c, PADX - 6, y0, W - 2 * PADX + 12, TRAY_H, 12); c.fillStyle = "rgba(20,14,40,.62)"; c.fill();
   rows.forEach((row, ri) => {
-    const tw = row.reduce((a, it) => a + it.w * m + 16, 0); let x = (W - tw) / 2 + 4, cy = y0 + 2 + ri * rh + rh / 2;
+    const tw = row.reduce((a, it) => a + it.w * m + 30, 0); let x = (W - tw) / 2 + 4, cy = y0 + 2 + ri * rh + rh / 2;
     for (const it of row) {
       const oy = cy - it.h * m / 2; c.globalAlpha = it.left ? 1 : .3;
-      for (const [px, py] of it.p) { c.fillStyle = it.left ? "#ffd24a" : "#9aa"; c.fillRect(x + px * m, oy + py * m, m - 1.5, m - 1.5); }
-      c.fillStyle = "#fff"; c.font = "800 11px Inter,system-ui,sans-serif"; c.textAlign = "left"; c.textBaseline = "middle"; c.fillText(it.left ? "×" + it.left : "✓", x + it.w * m + 3, cy); x += it.w * m + 16;
+      for (const [px, py] of it.p) { c.fillStyle = it.left ? "#ffd24a" : "#9aa"; c.fillRect(x + px * m, oy + py * m, m - 2, m - 2); }
+      c.fillStyle = "#fff"; c.font = "800 16px Inter,system-ui,sans-serif"; c.textAlign = "left"; c.textBaseline = "middle"; c.fillText(it.left ? "×" + it.left : "✓", x + it.w * m + 4, cy); x += it.w * m + 30;
     }
   }); c.globalAlpha = 1; c.textBaseline = "alphabetic"; c.textAlign = "center";
 }
@@ -71,16 +71,16 @@ function paint(c, D, tm, dk, withBg) {
   c.textAlign = "center"; c.textBaseline = "middle";
   for (const r of D.regions) {   /* số ô đang có / cần: ở ô cuối của vùng chưa đủ */
     if (isDone(D, r)) continue; const l = r.cells[r.cells.length - 1], [vx, vy] = vpos(D, D.cells[l].x, D.cells[l].y);
-    c.font = "800 " + Math.round(cs * .36) + "px Inter,system-ui,sans-serif"; c.fillStyle = "#fff"; c.strokeStyle = "rgba(0,0,0,.55)"; c.lineWidth = 3;
+    c.font = "800 " + Math.round(cs * .44) + "px Inter,system-ui,sans-serif"; c.fillStyle = "#fff"; c.strokeStyle = "rgba(0,0,0,.55)"; c.lineWidth = 3;
     const t = D.mix ? "" + r.cells.length : r.cells.length + "/" + D.n, px = g.x0 + (vx + .5) * cs, py = g.y0 + (vy + .5) * cs; c.strokeText(t, px, py); c.fillText(t, px, py);
   }
   if (D.cur) { const l = D.cur.cells[D.cur.cells.length - 1], [vx, vy] = vpos(D, D.cells[l].x, D.cells[l].y); c.strokeStyle = "#fff"; c.lineWidth = 3; c.beginPath(); c.arc(g.x0 + (vx + .5) * cs, g.y0 + (vy + .5) * cs, cs * .42, 0, 6.283); c.stroke(); }
   c.restore(); c.textBaseline = "alphabetic";
   if (D.sh) paintTray(c, D, sk);
   /* thẻ luật: "Mỗi vùng đúng n ô" */
-  const tx = T(D.mix ? "rulem" : "rule", { n: D.n }), nsq = D.mix ? 0 : D.n; c.font = "800 13px Inter,system-ui,sans-serif"; const tw = c.measureText(tx).width + nsq * 10 + 30, bx = (W - tw) / 2;
-  rr(c, bx, 8, tw, 26, 13); c.fillStyle = "rgba(20,14,40,.72)"; c.fill(); c.strokeStyle = "rgba(255,255,255,.35)"; c.lineWidth = 1; c.stroke();
-  for (let i = 0; i < nsq; i++) { c.fillStyle = "#ffd24a"; c.fillRect(bx + 12 + i * 10, 15, 8, 12); } c.fillStyle = "#fff"; c.textAlign = "left"; c.fillText(tx, bx + 20 + nsq * 10, 25); c.textAlign = "center";
+  const tx = T(D.mix ? "rulem" : "rule", { n: D.n }), nsq = D.mix ? 0 : D.n; c.font = "800 16px Inter,system-ui,sans-serif"; const tw = c.measureText(tx).width + nsq * 13 + 34, bx = (W - tw) / 2;
+  rr(c, bx, 8, tw, 32, 16); c.fillStyle = "rgba(20,14,40,.72)"; c.fill(); c.strokeStyle = "rgba(255,255,255,.35)"; c.lineWidth = 1; c.stroke();
+  for (let i = 0; i < nsq; i++) { c.fillStyle = "#ffd24a"; c.fillRect(bx + 14 + i * 13, 16, 10, 16); } c.fillStyle = "#fff"; c.textAlign = "left"; c.fillText(tx, bx + 22 + nsq * 13, 30); c.textAlign = "center";
   if (D.flash > 0) { c.fillStyle = "rgba(255,60,60," + D.flash * .26 + ")"; c.fillRect(0, 0, W, H); }
   if (D.CF.time && !D.over) { const f = Math.max(0, remain(D) / D.limit); c.fillStyle = "rgba(255,255,255,.22)"; c.fillRect(0, H - 6, W, 6); c.fillStyle = f < .25 ? "#ff4a3d" : "#ffb23d"; c.fillRect(0, H - 6, W * f, 6); }
   if (sk.fx) sk.fx(c, W, H, tm, dk);
