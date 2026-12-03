@@ -68,6 +68,42 @@
       if (o) location.replace(o.getAttribute("href").split("?")[0] + location.search + location.hash);
     }
   } catch (e) {}
+  /* menu: khi màn không đủ rộng, các liên kết gom vào nút ☰ (không tràn, không vỡ hàng) */
+  var nav = d.querySelector(".ng-links"),
+    tools = d.querySelector(".top .tools");
+  if (nav && tools) {
+    var en = lang === "en",
+      btn = d.createElement("button");
+    btn.type = "button";
+    btn.className = "ico ng-menu";
+    btn.setAttribute("aria-label", en ? "Menu" : "Menu");
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", "ngNav");
+    nav.id = "ngNav";
+    btn.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+    tools.insertBefore(btn, tools.firstChild);
+    var setMenu = function (o) {
+      nav.classList.toggle("open", o);
+      btn.setAttribute("aria-expanded", o ? "true" : "false");
+    };
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      setMenu(!nav.classList.contains("open"));
+    });
+    d.addEventListener("click", function (e) {
+      if (nav.classList.contains("open") && !nav.contains(e.target)) setMenu(false);
+    });
+    d.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("open")) {
+        setMenu(false);
+        btn.focus();
+      }
+    });
+    nav.addEventListener("click", function (e) {
+      if (e.target.closest("a")) setMenu(false);
+    });
+  }
   var y = d.getElementById("yr");
   if (y) y.textContent = new Date().getFullYear();
 })();

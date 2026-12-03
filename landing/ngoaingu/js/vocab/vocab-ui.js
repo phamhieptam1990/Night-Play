@@ -5,6 +5,7 @@ import { card } from "./card.js";
 import { flash } from "./flash.js";
 import { langTabs, viewToggle, slider } from "./vocab-slider.js";
 import { icon } from "../icons.js";
+import { loader } from "../loader.js";
 const el = (tag, cls, txt) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -245,7 +246,7 @@ export async function mountVocab(root, T, ui, opts) {
     S.q = q;
     if (!q) return refresh();
     upTabs();
-    view.replaceChildren(el("p", "ng-hint", t("loading")));
+    view.replaceChildren(loader(t("loading")));
     const r = await Dict.lookup(q, S.filter);
     if (S.q !== q) return;
     results(q, r);

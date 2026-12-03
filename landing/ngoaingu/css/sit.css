@@ -1,7 +1,11 @@
 /* Kho tình huống: bộ lọc, lưới thẻ tình huống, trang chi tiết (nhập vai dùng kiểu rp-* trong plan.css). */
+.st-list {
+  display: grid;
+  gap: 18px;
+}
 .st-top {
   display: grid;
-  gap: 12px;
+  gap: 14px;
 }
 .st-filters {
   display: grid;

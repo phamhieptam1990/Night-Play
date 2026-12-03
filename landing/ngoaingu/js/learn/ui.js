@@ -5,6 +5,7 @@ import * as Progress from "./progress.js";
 import { romaji } from "./lang-rules/ja.js";
 import { el, ring, stars, diff, confetti, avatar } from "./ui-parts.js";
 import { icon } from "../icons.js";
+import { loader } from "../loader.js";
 const LANGS = [
   ["en", "English"],
   ["ja", "日本語"],
@@ -65,7 +66,7 @@ export function mount(root, E, T, titles, ui) {
   function pick() {
     const w = el("div", "ng-pick");
     if (!S.data) {
-      w.appendChild(el("p", "ng-hint", t("loading")));
+      w.appendChild(loader(t("loading")));
       return w;
     }
     let tot = 0,

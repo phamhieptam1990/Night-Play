@@ -84,3 +84,9 @@ Cập nhật: 2026-12-03. Flow gốc: docs/FLOW-LANDING-NGOAINGU.md · checklist
 - practice.css: bài tập dùng chung (xây câu, điền từ, nhập vai) tách khỏi plan.css. sit.css: trang kho tình huống.
 - Đã kiểm: Chrome thật chạy đủ EN thường + đổi vai + chế độ khó + JA (bank, interview) + KO (doctor), lọc, lưu tiến độ; mobile 390 không tràn; Lighthouse tình huống VI 96, EN 95, trợ năng 100.
 - Chưa: gắn gợi ý "tình huống cùng chủ đề" ở bước 4 của Lộ trình; nội dung JA/KO cần người bản ngữ duyệt.
+
+## Cập nhật 11 — Menu gọn + màn tải (2026-12-03, CHƯA commit/deploy)
+- Menu: dưới 1240px các liên kết gom vào nút ☰ (theme-lang.js tạo nút; Esc/bấm ngoài để đóng) nên không tràn; cụm nút phải luôn nằm bên phải. Đã đo 4 trang × 7 độ rộng: không tràn, đúng một trong hai (menu ngang/nút ☰) hiện.
+- Khối đầu danh sách tình huống có khoảng cách (nút Ngẫu nhiên không còn dính).
+- Màn tải: khối .ng-loader có sẵn trong HTML (linh vật nhún + chấm) cho khu luyện tập, từ vựng, lộ trình, tình huống; js/loader.js dùng lại khi đổi ngôn ngữ/tra từ; lỗi mạng hiện thông báo + nút "Thử lại"; lần nạp thất bại KHÔNG bị lưu cache (đã sửa lỗi bấm thử lại vẫn lỗi). css/loader.css.
+- Đã kiểm: giả lập tải chậm 1,8s (loader hiện, biến mất khi xong), chặn mạng rồi Thử lại (nạp lại được 26 thẻ); Lighthouse 94-99, trợ năng 100.

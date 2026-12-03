@@ -5,6 +5,7 @@ import * as Store from "./store.js";
 import { builder, filler } from "./builder.js";
 import { roleplay } from "./roleplay.js";
 import { icon } from "../icons.js";
+import { loader, loadError } from "../loader.js";
 import { romaji } from "../learn/lang-rules/ja.js";
 const el = (tag, cls, txt) => {
   const e = document.createElement(tag);
@@ -45,13 +46,18 @@ export async function mount(root, T, ui, load) {
       b.setAttribute("aria-selected", on);
       b.onclick = async () => {
         if (on) return;
-        try {
-          DATA = await load(l);
-        } catch (e) {
-          return;
-        }
-        lang = l;
-        go(1);
+        const run = async () => {
+          root.replaceChildren(loader(t("loading")));
+          try {
+            DATA = await load(l);
+          } catch (e) {
+            root.replaceChildren(loadError(t("loadFail"), t("retry"), run));
+            return;
+          }
+          lang = l;
+          go(1);
+        };
+        run();
       };
       langs.appendChild(b);
     });

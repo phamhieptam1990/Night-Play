@@ -3,6 +3,7 @@ import { createEngine } from "./learn/engine.js";
 import { mount } from "./learn/ui.js";
 import * as Lessons from "./learn/lessons.js";
 import * as Progress from "./learn/progress.js";
+import { loadError } from "./loader.js";
 const ui = document.body.getAttribute("data-lang") === "en" ? "en" : "vi";
 async function boot() {
   const zone = document.getElementById("hoc");
@@ -30,4 +31,13 @@ async function boot() {
     }),
   );
 }
-boot();
+boot().catch(() => {
+  const z = document.getElementById("hoc");
+  if (z)
+    z.replaceChildren(
+      loadError(
+        ui === "vi" ? "Không tải được dữ liệu. Hãy kiểm tra mạng rồi thử lại." : "Could not load the data. Check your connection and try again.",
+        ui === "vi" ? "Thử lại" : "Try again",
+      ),
+    );
+});

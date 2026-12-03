@@ -3,6 +3,7 @@ import * as Speech from "../learn/speech.js";
 import { roleplay } from "../plan/roleplay.js";
 import { romaji } from "../learn/lang-rules/ja.js";
 import { icon } from "../icons.js";
+import { loader, loadError } from "../loader.js";
 const el = (tag, cls, txt) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -60,9 +61,18 @@ export async function mount(root, T, ui, loadData) {
       b.setAttribute("aria-selected", on);
       b.onclick = async () => {
         if (on) return;
-        DATA = await loadData(l);
-        lang = l;
-        go(null);
+        const run = async () => {
+          root.replaceChildren(loader(t("loading")));
+          try {
+            DATA = await loadData(l);
+          } catch (e) {
+            root.replaceChildren(loadError(t("loadFail"), t("retry"), run));
+            return;
+          }
+          lang = l;
+          go(null);
+        };
+        run();
       };
       box.appendChild(b);
     });
