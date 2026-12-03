@@ -9,3 +9,61 @@
 }
 /* `font:` viết tắt đặt lại font-feature-settings nên phải áp cho MỌI phần tử và dùng !important */
 *,*::before,*::after{font-feature-settings:"cv05"!important}
+
+/* Giao diện tối: nút gradient màu môn + chữ đen → màu môn pha tối, chữ trắng (sinh từ các luật nền gradient + #0b1020 trong learn/**) */
+:root[data-theme=dark] .pz-go{background:color-mix(in srgb,var(--k2) 58%,#000);color:#fff}
+:root[data-theme=dark] .go2{background:color-mix(in srgb,var(--c2) 58%,#000);color:#fff}
+:root[data-theme=dark] .nx{background:color-mix(in srgb,var(--c2) 58%,#000);color:#fff}
+:root[data-theme=dark] .step button.go{background:color-mix(in srgb,var(--k2) 58%,#000);color:#fff}
+:root[data-theme=dark] .dlg .acts .ok{background:color-mix(in srgb,var(--k2) 58%,#000);color:#fff}
+:root[data-theme=dark] .q .n{background:color-mix(in srgb,var(--k2) 58%,#000);color:#fff}
+:root[data-theme=dark] .btn{background:color-mix(in srgb,var(--k2) 58%,#000);color:#fff}
+:root[data-theme=dark] .chips button[aria-pressed=true]{background:color-mix(in srgb,var(--k2) 58%,#000);color:#fff}
+:root[data-theme=dark] .xbtn{background:color-mix(in srgb,var(--k2) 58%,#000);color:#fff}
+:root[data-theme=dark] .num{background:color-mix(in srgb,var(--k2) 58%,#000);color:#fff}
+:root[data-theme=dark] .cta{background:color-mix(in srgb,var(--k2) 58%,#000);color:#fff}
+:root[data-theme=dark] .pb{background:color-mix(in srgb,var(--k2) 58%,#000);color:#fff}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:color-mix(in srgb,var(--k2) 58%,#000);color:#fff}
+:root[data-theme=dark] .nxt{background:color-mix(in srgb,var(--k2) 58%,#000);color:#fff}
+:root[data-theme=dark] .tkey.go{background:color-mix(in srgb,var(--k2) 58%,#000);color:#fff}
+:root[data-theme=dark] .qspk{background:color-mix(in srgb,var(--k2) 58%,#000);color:#fff}
+:root[data-theme=dark] .bigbtn{background:color-mix(in srgb,var(--k2) 58%,#000);color:#fff}
+:root[data-theme=dark] .round.go{background:color-mix(in srgb,var(--k2) 58%,#000);color:#fff}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme]) .pz-go{background:color-mix(in srgb,var(--k2) 58%,#000);color:#fff}
+:root:not([data-theme]) .go2{background:color-mix(in srgb,var(--c2) 58%,#000);color:#fff}
+:root:not([data-theme]) .nx{background:color-mix(in srgb,var(--c2) 58%,#000);color:#fff}
+:root:not([data-theme]) .step button.go{background:color-mix(in srgb,var(--k2) 58%,#000);color:#fff}
+:root:not([data-theme]) .dlg .acts .ok{background:color-mix(in srgb,var(--k2) 58%,#000);color:#fff}
+:root:not([data-theme]) .q .n{background:color-mix(in srgb,var(--k2) 58%,#000);color:#fff}
+:root:not([data-theme]) .btn{background:color-mix(in srgb,var(--k2) 58%,#000);color:#fff}
+:root:not([data-theme]) .chips button[aria-pressed=true]{background:color-mix(in srgb,var(--k2) 58%,#000);color:#fff}
+:root:not([data-theme]) .xbtn{background:color-mix(in srgb,var(--k2) 58%,#000);color:#fff}
+:root:not([data-theme]) .num{background:color-mix(in srgb,var(--k2) 58%,#000);color:#fff}
+:root:not([data-theme]) .cta{background:color-mix(in srgb,var(--k2) 58%,#000);color:#fff}
+:root:not([data-theme]) .pb{background:color-mix(in srgb,var(--k2) 58%,#000);color:#fff}
+:root:not([data-theme]) .chip[aria-pressed=true]{background:color-mix(in srgb,var(--k2) 58%,#000);color:#fff}
+:root:not([data-theme]) .nxt{background:color-mix(in srgb,var(--k2) 58%,#000);color:#fff}
+:root:not([data-theme]) .tkey.go{background:color-mix(in srgb,var(--k2) 58%,#000);color:#fff}
+:root:not([data-theme]) .qspk{background:color-mix(in srgb,var(--k2) 58%,#000);color:#fff}
+:root:not([data-theme]) .bigbtn{background:color-mix(in srgb,var(--k2) 58%,#000);color:#fff}
+:root:not([data-theme]) .round.go{background:color-mix(in srgb,var(--k2) 58%,#000);color:#fff}
+}
+
+/* tối: nút loa đang bật và huy hiệu nền màu môn + chữ đen → màu môn pha tối, chữ trắng */
+:root[data-theme=dark] .it b{background:color-mix(in srgb,var(--c1) 58%,#000);color:#fff}
+:root[data-theme=dark] .endw .acts .ic .cnt{background:color-mix(in srgb,var(--c1) 58%,#000);color:#fff}
+:root[data-theme=dark] .nd.st-cur .lb{background:color-mix(in srgb,var(--k1) 58%,#000);color:#fff}
+:root[data-theme=dark] .nspk.on .sp{background:color-mix(in srgb,var(--k1) 58%,#000);color:#fff}
+:root[data-theme=dark] .spk.on{background:color-mix(in srgb,var(--k1) 58%,#000);color:#fff}
+:root[data-theme=dark] .spkb.on{background:color-mix(in srgb,var(--k1) 58%,#000);color:#fff}
+:root[data-theme=dark] .it .cn{background:color-mix(in srgb,var(--k1) 58%,#000);color:#fff}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme]) .it b{background:color-mix(in srgb,var(--c1) 58%,#000);color:#fff}
+:root:not([data-theme]) .endw .acts .ic .cnt{background:color-mix(in srgb,var(--c1) 58%,#000);color:#fff}
+:root:not([data-theme]) .nd.st-cur .lb{background:color-mix(in srgb,var(--k1) 58%,#000);color:#fff}
+:root:not([data-theme]) .nspk.on .sp{background:color-mix(in srgb,var(--k1) 58%,#000);color:#fff}
+:root:not([data-theme]) .spk.on{background:color-mix(in srgb,var(--k1) 58%,#000);color:#fff}
+:root:not([data-theme]) .spkb.on{background:color-mix(in srgb,var(--k1) 58%,#000);color:#fff}
+:root:not([data-theme]) .it .cn{background:color-mix(in srgb,var(--k1) 58%,#000);color:#fff}
+}
