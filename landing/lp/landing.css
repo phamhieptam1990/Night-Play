@@ -183,14 +183,14 @@ p{margin:0}
 .plan .pd{font-weight:700;color:var(--ink2)}
 .plan .pn{font-size:15px;color:var(--muted)}
 .plan.best{border:2px solid var(--accent);background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 18%,var(--panel)),var(--panel));box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 40%,transparent),0 10px 36px color-mix(in srgb,var(--accent) 38%,transparent);padding-top:30px}
-.plan .badge{position:absolute;top:-13px;left:20px;white-space:nowrap;font-size:13px;font-weight:800;line-height:1;background-color:#6A48F0;background-image:linear-gradient(90deg,#6A48F0,#C2410C);color:#fff;padding:7px 12px;border-radius:99px}
+.plan .badge{position:absolute;top:-13px;left:20px;white-space:nowrap;font-size:13px;font-weight:800;line-height:1;background-color:#C2410C;background-image:none;color:#fff;padding:7px 12px;border-radius:99px}
 @media (min-width:600px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1000px){.plans{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 /* ===== Giao diện đêm kiểu Night Pass ===== */
-.btn.big,.btn.sm{background-color:var(--accent);background-image:linear-gradient(90deg,var(--accent),#C2410C);border-color:transparent;color:#fff}
-html[data-theme=dark] .btn.big,html[data-theme=dark] .btn.sm{color:#12141F;background-image:linear-gradient(90deg,var(--accent),#FF9A6B)}
-html[data-theme=dark] .btn.big{box-shadow:0 6px 28px rgba(124,92,255,.45)}
+.btn.big,.btn.sm{background-color:#C2410C;background-image:none;border-color:#C2410C;color:#fff;box-shadow:0 4px 0 #8F2F08}
+html[data-theme=dark] .btn.big,html[data-theme=dark] .btn.sm{color:#12141F;background-color:#FF9A6B;background-image:none;border-color:#FF9A6B;box-shadow:0 4px 0 #B8562C}
+
 .btn.ghost{background:transparent;background-image:none}
 .btn.white{background:#fff;background-image:none;color:#1F1B18}
 html[data-theme=dark] body{background:#12141F linear-gradient(180deg,#12141F 0,#1A1640 55%,#12141F 100%) fixed}
@@ -287,7 +287,7 @@ html[data-theme=dark] .top{background:rgba(18,20,31,.85)}
 /* ===== Mục phụ huynh ===== */
 .pgrid{display:grid;gap:28px;align-items:center}
 .psub{font-size:18px;color:var(--ink2);margin-bottom:16px}
-.chip-free{display:inline-block;font-size:13px;font-weight:800;padding:4px 10px;border-radius:99px;background-color:#6A48F0;background-image:linear-gradient(90deg,#6A48F0,#C2410C);color:#fff;margin-right:6px;vertical-align:middle}
+.chip-free{display:inline-block;font-size:13px;font-weight:800;padding:4px 10px;border-radius:99px;background-color:#C2410C;background-image:none;color:#fff;margin-right:6px;vertical-align:middle}
 .pcards{display:grid;gap:12px}
 .pcard{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:22px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow)}
 .pi{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 35%,var(--panel)),var(--panel));border:1px solid var(--line)}
@@ -358,7 +358,7 @@ main p a:not(.btn){transition:color .18s ease,text-decoration-color .18s ease}
 .flinks a{transition:background-color .18s ease,color .18s ease}
 @media (hover:hover) and (pointer:fine){
  .btn:hover{transform:translateY(-2px)}
- .btn.big:hover,.btn.sm:hover{background-position:100% 0;box-shadow:0 10px 30px color-mix(in srgb,var(--accent) 55%,transparent),0 4px 18px rgba(255,90,31,.35)}
+ .btn.big:hover,.btn.sm:hover{box-shadow:0 6px 0 #8F2F08}html[data-theme=dark] .btn.big:hover,html[data-theme=dark] .btn.sm:hover{box-shadow:0 6px 0 #B8562C}
  .btn.ghost:hover{border-color:var(--accent);background-color:color-mix(in srgb,var(--accent) 12%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 50%,transparent)}
  .btn.white:hover{box-shadow:0 8px 26px rgba(255,255,255,.35)}
  .door.pop:hover{border-color:#FF8A55}.door.night:hover{border-color:#A18BFF}

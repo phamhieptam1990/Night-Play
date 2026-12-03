@@ -2,7 +2,7 @@
    Không còn nền TRẮNG + icon ĐEN: vòng tròn kính tối bán trong suốt (rgba(22,17,48,.72) + blur 10px + viền sáng mảnh + bóng + quầng tím trong), icon TRẮNG, ở CẢ giao diện sáng lẫn tối.
    Nút chính (⋯ mở menu) = gradient tím-cam, icon trắng. Cỡ nút = --tap-lg (56px), icon 26-28px. :active co 0.94. Chỉ ~4 phần tử dùng backdrop-filter (nhẹ).
    Pop Play (trẻ em): cùng kiểu nhưng viền dày hơn + quầng màu nhấn của game (--accent) thay tím. Bài đo: scripts/cozygame/check-glass.js. */
-:root{--tap-lg:56px;--gl-bg:rgba(22,17,48,.72);--gl-bd:rgba(255,255,255,.2);--gl-ink:#fff;--gl-glow:rgba(124,92,255,.3);--gl-main:linear-gradient(135deg,#6C4BF2,#C2410C)}
+:root{--tap-lg:56px;--gl-bg:rgba(22,17,48,.72);--gl-bd:rgba(255,255,255,.2);--gl-ink:#fff;--gl-glow:rgba(124,92,255,.3);--gl-main:linear-gradient(0deg,#C2410C,#C2410C)}
 
 /* MỌI CỠ (điện thoại, iPad, máy tính) + sáng/tối: nút icon trong game cùng kiểu kính tối, icon trắng (GAME_RULES 0a-18). Cỡ chỉ đổi ở khối điện thoại dọc bên dưới. */
 :is(.top .ib,.top .icon-btn,#bBk,#bBack,#homeBtn,#bSkin,#bBoard,#bRe,#restartBtn,#bSnd,#soundBtn,#bHelp,#phBtn,#bLang,#langBtn,#bCam,#bShr,#pauseBtn,#undoBtn,#resetBtn,.skinBtn,button.sk,#hlpX,#bOpts):not(.it){
@@ -12,7 +12,7 @@
 button.sk.on,button.sk[aria-pressed=true],button.sk.sel{border-color:#fff!important;box-shadow:0 0 0 2px var(--accent,#7C5CFF),0 4px 14px rgba(0,0,0,.38)!important}
 :is(.top .ib,.top .icon-btn,#bSkin,#bBoard,#bRe,#restartBtn,#pauseBtn,#undoBtn,#resetBtn,.skinBtn,button.sk):disabled{opacity:.5}
 /* nút chính nổi (Hỏi/đọc to): gradient tím-cam */
-#askBtn{background:var(--gl-main)!important;background-image:var(--gl-main)!important;color:#fff!important;border:1px solid rgba(255,255,255,.4)!important;box-shadow:0 5px 16px rgba(108,75,242,.5),0 2px 6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.3)!important}
+#askBtn{background:var(--gl-main)!important;background-image:var(--gl-main)!important;color:#fff!important;border:1px solid rgba(255,255,255,.4)!important;box-shadow:0 5px 16px rgba(194,65,12,.5),0 2px 6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.3)!important}
 @media (max-width:520px) and (orientation:portrait){
   .top button:not(.it):not(.chip):not(.pill),#bBk,#bBack,#homeBtn,#npPmBk,#npFab,#npPmFab,#bSnd,#soundBtn,#hlpX{
     box-sizing:border-box!important;width:var(--tap-lg)!important;height:var(--tap-lg)!important;min-width:var(--tap-lg)!important;min-height:var(--tap-lg)!important;padding:0!important;border-radius:50%!important;
@@ -23,7 +23,7 @@ button.sk.on,button.sk[aria-pressed=true],button.sk.sel{border-color:#fff!import
   .top button:not(.it):not(.chip):not(.pill):active,#bBk:active,#bBack:active,#homeBtn:active,#npPmBk:active,#npFab:active,#npPmFab:active,#hlpX:active{transform:scale(.94)!important}
   .top button svg,#bBk svg,#bBack svg,#npPmBk svg,#hlpX svg{width:28px!important;height:28px!important;stroke-width:2.4;color:var(--gl-ink)!important;filter:none!important}
   /* nút chính nổi: gradient tím-cam */
-  #npFab,#npPmFab{background:var(--gl-main)!important;border-color:rgba(255,255,255,.4)!important;box-shadow:0 5px 16px rgba(108,75,242,.5),0 2px 6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.3)!important}
+  #npFab,#npPmFab{background:var(--gl-main)!important;border-color:rgba(255,255,255,.4)!important;box-shadow:0 5px 16px rgba(194,65,12,.5),0 2px 6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.3)!important}
   #npFab svg,#npPmFab svg{width:28px!important;height:28px!important}
   /* âm thanh tắt: icon mờ 60% */
   #bSnd.off,#soundBtn.off,#bSnd[aria-pressed=false],#soundBtn[aria-pressed=false],#soundBtn[aria-label$="(off)"]{opacity:.6}
@@ -77,7 +77,7 @@ html:root #home .ty.ty.lock .e{filter:grayscale(.45) opacity(.85)}
 .ib2:not([data-l]){padding:0!important;display:flex!important;align-items:center;justify-content:center;text-align:center;line-height:1;box-sizing:border-box;
   background:var(--gl-bg)!important;background-image:none!important;color:var(--gl-ink)!important;border:1px solid var(--gl-bd)!important;
   box-shadow:0 4px 14px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 14px var(--gl-glow)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);text-shadow:none!important;text-decoration:none}
-.ib2.main:not([data-l]){background:var(--gl-main)!important;border-color:rgba(255,255,255,.4)!important;box-shadow:0 5px 16px rgba(108,75,242,.5),0 2px 6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.3)!important}
+.ib2.main:not([data-l]){background:var(--gl-main)!important;border-color:rgba(255,255,255,.4)!important;box-shadow:0 5px 16px rgba(194,65,12,.5),0 2px 6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.3)!important}
 .ib2:not([data-l])>svg{display:block;margin:0;flex:none;color:var(--gl-ink)!important;stroke-width:2.4}
 .ib2:not([data-l]):disabled{opacity:.5}
 
