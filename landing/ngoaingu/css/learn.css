@@ -87,7 +87,7 @@ html[data-theme="dark"] .ng-zone {
 .ng-meter i {
   display: block;
   height: 100%;
-  background: var(--accent);
+  background: linear-gradient(90deg, var(--accent), #ff4fa3);
   border-radius: 12px;
   transition: width 0.5s;
 }

@@ -429,22 +429,14 @@ html[data-theme="dark"] .ng-vf li {
 .ng-vf li {
   min-width: 0;
 }
-/* nút chính: màu đặc cam (không gradient tím→cam), chữ chắc tay như Night Pass */
-.btn.big,
-.btn.sm {
-  background-color: #c2410c;
-  background-image: none;
-  border-color: #c2410c;
-  color: #fff;
-  box-shadow: 0 4px 0 #8f2f08;
-}
+/* nút chính: sáng giữ gradient tím→cam của landing.css; tối dùng cam đặc chữ trắng */
 html[data-theme="dark"] .btn.big,
 html[data-theme="dark"] .btn.sm {
-  background-color: #ff9a6b;
+  background-color: #db4e0f;
   background-image: none;
-  border-color: #ff9a6b;
-  color: #12141f;
-  box-shadow: 0 4px 0 #b8562c;
+  border-color: #db4e0f;
+  color: #fff;
+  box-shadow: 0 4px 0 #8f2f08;
 }
 /* điện thoại: giữ nút ngôn ngữ và sáng/tối ngay trên thanh (landing.css mặc định giấu) */
 @media (max-width: 999px) {

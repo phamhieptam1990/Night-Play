@@ -241,7 +241,7 @@
   box-shadow: none;
 }
 .ng-round.send {
-  background: var(--accent);
+  background: linear-gradient(135deg, var(--accent), #ff4fa3);
   color: #fff;
   box-shadow: 0 6px 14px color-mix(in srgb, var(--accent) 40%, transparent);
 }
