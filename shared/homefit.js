@@ -8,7 +8,7 @@
   var SEC = "#npResume,.dbar,.abar", moved = [], more = null, ov = null, busy = false, raf = 0, obs = null, OPT = { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] };
   var css = document.createElement("style");
   css.textContent =
-    "#nfMore{box-sizing:border-box;flex:none;align-self:flex-end;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;padding:0;color:#fff;cursor:pointer;background:linear-gradient(135deg,#6C4BF2,#C2410C);border:1px solid rgba(255,255,255,.4);box-shadow:0 6px 18px rgba(108,75,242,.5),inset 0 1px 0 rgba(255,255,255,.3)}" +
+    "#nfMore{box-sizing:border-box;flex:none;align-self:flex-end;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;padding:0;color:#fff;cursor:pointer;background:linear-gradient(0deg,#C2410C,#C2410C);border:1px solid rgba(255,255,255,.4);box-shadow:0 6px 18px rgba(194,65,12,.5),inset 0 1px 0 rgba(255,255,255,.3)}" +
     "#nfMore svg{width:28px;height:28px}#nfMore:active{transform:scale(.94)}" +
     "#nfOv{position:absolute;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;background:rgba(8,6,22,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}#nfOv[hidden]{display:none!important}" +
     "#nfCard{box-sizing:border-box;width:100%;max-width:420px;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:26px;background:linear-gradient(165deg,#2b2064,#171236 62%,#120e2b);border:2px solid rgba(170,150,255,.6);box-shadow:0 10px 36px rgba(0,0,0,.55),0 0 28px rgba(124,92,255,.38),inset 0 1px 0 rgba(255,255,255,.18)}" +

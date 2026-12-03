@@ -53,13 +53,13 @@
 
   /* ---------- hộp nhập mã ---------- */
   var css = document.createElement("style");
-  css.textContent = "#evtBtn{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px auto 0;min-height:44px;padding:0 18px;border-radius:999px;border:0;cursor:pointer;font:800 var(--fs-label,15px)/1 var(--font,system-ui,sans-serif);color:#fff;background:linear-gradient(135deg,rgba(108,75,242,.9),rgba(194,65,12,.85));box-shadow:0 4px 14px rgba(108,75,242,.45)}" +
+  css.textContent = "#evtBtn{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px auto 0;min-height:44px;padding:0 18px;border-radius:999px;border:0;cursor:pointer;font:800 var(--fs-label,15px)/1 var(--font,system-ui,sans-serif);color:#fff;background:linear-gradient(135deg,rgba(194,65,12,.9),rgba(194,65,12,.85));box-shadow:0 4px 14px rgba(194,65,12,.45)}" +
     "#evtBtn:active{transform:scale(.97)}#evtDlg{position:fixed;inset:0;z-index:2147483001;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;background:rgba(8,6,22,.78);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}#evtDlg[hidden]{display:none}" +
     "#evtCard{width:min(100%,360px);box-sizing:border-box;padding:20px 18px 18px;border-radius:24px;color:#fff;text-align:center;background:linear-gradient(165deg,#2b2064,#171236 62%,#120e2b);border:1px solid rgba(170,150,255,.35);box-shadow:0 18px 48px rgba(0,0,0,.55),0 0 28px rgba(124,92,255,.3);font-family:var(--font,system-ui,sans-serif)}" +
     "#evtCard h3{margin:0 0 6px;font:800 var(--fs-title,22px)/1.15 var(--font,system-ui,sans-serif)}#evtCard p{margin:0 0 14px;font:600 var(--fs-body,16px)/1.35 var(--font,system-ui,sans-serif);opacity:.9}" +
     "#evtIn{width:100%;box-sizing:border-box;height:56px;border-radius:16px;border:1.5px solid rgba(170,150,255,.45);background:rgba(255,255,255,.08);color:#fff;text-align:center;font:800 28px/1 var(--font,system-ui,sans-serif);letter-spacing:.35em;text-indent:.35em;outline:0}#evtIn:focus{border-color:#fff}" +
     "#evtMsg{min-height:22px;margin:10px 0 0;font:700 var(--fs-note,14px)/1.3 var(--font,system-ui,sans-serif)}#evtMsg.bad{color:#ffb4a8}#evtMsg.ok{color:#9ff0c4}" +
-    "#evtRow{display:flex;gap:10px;margin-top:12px}#evtRow button{flex:1;min-height:48px;border-radius:999px;border:0;cursor:pointer;font:800 var(--fs-btn,17px)/1 var(--font,system-ui,sans-serif);color:#fff}#evtGo{background:linear-gradient(135deg,#6C4BF2,#C2410C)}#evtX{flex:0 0 auto!important;padding:0 20px;background:rgba(255,255,255,.12)}#evtGo[disabled]{opacity:.55}";
+    "#evtRow{display:flex;gap:10px;margin-top:12px}#evtRow button{flex:1;min-height:48px;border-radius:999px;border:0;cursor:pointer;font:800 var(--fs-btn,17px)/1 var(--font,system-ui,sans-serif);color:#fff}#evtGo{background:linear-gradient(0deg,#C2410C,#C2410C)}#evtX{flex:0 0 auto!important;padding:0 20px;background:rgba(255,255,255,.12)}#evtGo[disabled]{opacity:.55}";
   document.head.appendChild(css);
   var dlg = null;
   function build() {

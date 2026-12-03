@@ -116,7 +116,7 @@
         "#npWelcomeCard .nw-row{display:flex;gap:10px;margin-top:14px}" +
         "#npWelcomeCard button{flex:1 1 0;min-width:0;min-height:48px;border-radius:999px;font:800 16px/1 Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}" +
         "#npWelcomeCard .nw-s{background:transparent;color:#F1F2FF;border:1px solid rgba(167,150,255,.55)}" +
-        "#npWelcomeCard .nw-p{flex:1.4 1 0;color:#fff;border:1px solid rgba(255,255,255,.4);background:linear-gradient(135deg,#6C4BF2,#C2410C);box-shadow:0 5px 16px rgba(108,75,242,.5),inset 0 1px 0 rgba(255,255,255,.3)}" +
+        "#npWelcomeCard .nw-p{flex:1.4 1 0;color:#fff;border:1px solid rgba(255,255,255,.4);background:linear-gradient(0deg,#C2410C,#C2410C);box-shadow:0 5px 16px rgba(194,65,12,.5),inset 0 1px 0 rgba(255,255,255,.3)}" +
         "#npWelcomeCard button:focus-visible{outline:2px solid #fff;outline-offset:2px}#npWelcomeCard button:active{transform:translateY(1px)}" +
         "@media (max-height:520px){#npWelcomeCard{padding:12px 14px 10px;border-radius:20px}#npWelcomeCard .nw-dots{margin-bottom:6px}#npWelcomeCard h2{font-size:17px}#npWelcomeCard p{font-size:14px;line-height:1.3}#npWelcomeCard .nw-row{margin-top:10px}#npWelcomeCard button{min-height:44px;font-size:15px}}" +
         "@media (prefers-reduced-motion:reduce){#npWelcomeRing,#npWelcomeCard,#npWelcomeCard.in{animation:none;transition:none}}";
