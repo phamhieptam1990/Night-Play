@@ -1,5 +1,183 @@
 [
   {
+    "id": "dau-toan-danh-quai",
+    "date": "2026-12-03",
+    "type": "game",
+    "group": "pop",
+    "gameId": "dau-toan-danh-quai",
+    "name": {
+      "vi": "Đấu Toán Đánh Quái",
+      "en": "Math Duel"
+    },
+    "tagline": {
+      "vi": "Trả lời phép tính đúng để nhân vật đánh quái, combo càng cao đòn càng mạnh.",
+      "en": "Answer sums correctly to make your hero hit the monster, and the longer the combo the harder it hits."
+    },
+    "body": {
+      "vi": "Mỗi lượt có một phép tính, trả lời đúng thì nhân vật phóng to đánh giữa màn; đúng liên tiếp tạo combo, nhân vật tiến hoá qua 5 dạng và mỗi màn có quái riêng. Câu hỏi lấy từ ngân hàng lớn nên ít khi trùng. Bản miễn phí chơi sân phòng thí nghiệm xanh; Night Pass mở ba giao diện đổi cả sân đấu, bảng phép tính và nút đáp án.",
+      "en": "Each turn gives you one sum; answer right and your hero zooms in to strike in the middle of the screen. Correct answers in a row build a combo, the hero evolves through 5 forms and every stage has its own monster. Questions come from a large bank, so repeats are rare. The free version plays the green laboratory arena; Night Pass adds three looks that reshape the arena, the sum board and the answer buttons."
+    },
+    "facts": {
+      "vi": [
+        "Hỏi đáp theo lượt, không đồng hồ chung",
+        "Combo liên tiếp và nhân vật tiến hoá qua 5 dạng",
+        "Ba giao diện: Võ Đài Neon, Xứ Kẹo Ngọt, Trạm Vũ Trụ"
+      ],
+      "en": [
+        "Turn-based questions, no shared clock",
+        "Combos in a row and a hero that evolves through 5 forms",
+        "Three looks: Neon Arena, Candy Land, Space Station"
+      ]
+    },
+    "image": "/moi/img/dau-toan-danh-quai.webp",
+    "og": "/moi/img/og-dau-toan-danh-quai.png",
+    "cta": {
+      "href": "/popplay/#dau-toan-danh-quai",
+      "label": {
+        "vi": "Chơi ngay",
+        "en": "Play now"
+      }
+    },
+    "nightPass": true,
+    "shot": {
+      "skin": "arcade",
+      "js": "(async()=>{const w=t=>new Promise(r=>setTimeout(r,t));document.getElementById('h3Play').click();await w(1200);const g=document.getElementById('hwGo');if(g)g.click();await w(3200)})()"
+    }
+  },
+  {
+    "id": "dau-tu-danh-quai",
+    "date": "2026-12-03",
+    "type": "game",
+    "group": "pop",
+    "gameId": "dau-tu-danh-quai",
+    "name": {
+      "vi": "Đấu Từ Đánh Quái",
+      "en": "Word Duel"
+    },
+    "tagline": {
+      "vi": "Chọn đúng từ để nhân vật đánh quái, học chữ như chơi game đối kháng.",
+      "en": "Pick the right word to make your hero hit the monster, and learn words like a fighting game."
+    },
+    "body": {
+      "vi": "Mỗi lượt có một câu hỏi về từ, chọn đúng thì nhân vật đánh quái; đúng liên tiếp tạo combo và nhân vật tiến hoá qua 5 dạng. Bản miễn phí chơi sân Lớp Học Vui; Night Pass mở ba giao diện đổi hẳn hình khối, màu và nền, hero đổi màu theo giao diện.",
+      "en": "Each turn asks a word question, and the right answer makes your hero strike the monster; correct answers in a row build a combo and the hero evolves through 5 forms. The free version plays the Fun Classroom arena; Night Pass adds three looks that change shapes, colours and backgrounds, and the hero changes colour with each look."
+    },
+    "facts": {
+      "vi": [
+        "Hỏi đáp theo lượt, không đồng hồ chung",
+        "Combo liên tiếp và nhân vật tiến hoá qua 5 dạng",
+        "Ba giao diện: Võ Đài Neon, Xứ Kẹo Ngọt, Hang Rồng Chữ"
+      ],
+      "en": [
+        "Turn-based questions, no shared clock",
+        "Combos in a row and a hero that evolves through 5 forms",
+        "Three looks: Neon Arena, Candy Land, Word Dragon Cave"
+      ]
+    },
+    "image": "/moi/img/dau-tu-danh-quai.webp",
+    "og": "/moi/img/og-dau-tu-danh-quai.png",
+    "cta": {
+      "href": "/popplay/#dau-tu-danh-quai",
+      "label": {
+        "vi": "Chơi ngay",
+        "en": "Play now"
+      }
+    },
+    "nightPass": true,
+    "shot": {
+      "skin": "arcade",
+      "js": "(async()=>{const w=t=>new Promise(r=>setTimeout(r,t));document.getElementById('h3Play').click();await w(1200);const g=document.getElementById('hwGo');if(g)g.click();await w(3200)})()"
+    }
+  },
+  {
+    "id": "ban-bi-khe-hep",
+    "date": "2026-12-03",
+    "type": "game",
+    "group": "cozy",
+    "gameId": "ban-bi-khe-hep",
+    "name": {
+      "vi": "Bắn Bi Qua Khe Hẹp",
+      "en": "Marble Through the Gap"
+    },
+    "tagline": {
+      "vi": "Kéo ná, bắn viên bi lọt khe hẹp giữa hai bức tường.",
+      "en": "Pull the sling and shoot the marble through the narrow gap between two walls."
+    },
+    "body": {
+      "vi": "Bạn kéo ná ngắm rồi bắn viên bi cho lọt khe hẹp trên tường; khe càng về sau càng hẹp. Bản miễn phí chơi loại cơ bản; Night Pass mở ba loại riêng (Đua giờ, Khép nhanh, Khe lắc) và ba giao diện đổi nền, tường, khe, viên bi và ná.",
+      "en": "You pull the sling back to aim and shoot the marble through the narrow gap in the wall, and the gap gets tighter as you go. The free version plays the basic mode; Night Pass adds three modes (Race the Clock, Closing Fast, Shaking Gap) and three looks that change the background, wall, gap, marble and sling."
+    },
+    "facts": {
+      "vi": [
+        "Ba loại riêng: Đua giờ, Khép nhanh, Khe lắc",
+        "Ba giao diện: Tường Thành, Tường Băng, Cổng Sao"
+      ],
+      "en": [
+        "Three modes: Race the Clock, Closing Fast, Shaking Gap",
+        "Three looks: Castle Wall, Ice Wall, Star Gate"
+      ]
+    },
+    "image": "/moi/img/ban-bi-khe-hep.webp",
+    "og": "/moi/img/og-ban-bi-khe-hep.png",
+    "cta": {
+      "href": "/cozyplay/#ban-bi-khe-hep",
+      "label": {
+        "vi": "Chơi ngay",
+        "en": "Play now"
+      }
+    },
+    "nightPass": true,
+    "shot": {
+      "skin": "castle",
+      "js": "(async()=>{const w=t=>new Promise(r=>setTimeout(r,t));document.getElementById('h3Play').click();await w(1200);const g=document.getElementById('hwGo');if(g)g.click();await w(3200)})()"
+    }
+  },
+  {
+    "id": "noi-doi",
+    "date": "2026-11-26",
+    "type": "game",
+    "group": "cozy",
+    "gameId": "noi-doi",
+    "name": {
+      "vi": "Nối Đôi",
+      "en": "Link Pairs"
+    },
+    "tagline": {
+      "vi": "Nối hai thẻ giống nhau bằng đường có tối đa hai chỗ rẽ.",
+      "en": "Connect two matching tiles with a path that bends at most twice."
+    },
+    "body": {
+      "vi": "Bạn chạm hai thẻ giống nhau, nếu nối được bằng đường không quá hai chỗ rẽ thì cả hai biến mất; xoá hết thẻ là thắng. Bản miễn phí chơi Vườn Hoa với ba độ khó; Night Pass mở ba loại (Đua giờ, Rơi xuống, Xáo liên tục) và ba giao diện đổi kiểu thẻ, nền và màu đường nối.",
+      "en": "You tap two matching tiles, and if a path with no more than two bends links them, both disappear; clear every tile to win. The free version plays Flower Garden with three difficulties; Night Pass adds three modes (Race the Clock, Falling, Constant Shuffle) and three looks that change the tile style, background and path colour."
+    },
+    "facts": {
+      "vi": [
+        "Ba độ khó trong bản miễn phí",
+        "Ba loại: Đua giờ, Rơi xuống, Xáo liên tục",
+        "Ba giao diện: Rừng Rậm, Phố Ẩm Thực, Đồ Chơi Bé"
+      ],
+      "en": [
+        "Three difficulties in the free version",
+        "Three modes: Race the Clock, Falling, Constant Shuffle",
+        "Three looks: Jungle, Food Street, Toy Box"
+      ]
+    },
+    "image": "/moi/img/noi-doi.webp",
+    "og": "/moi/img/og-noi-doi.png",
+    "cta": {
+      "href": "/cozyplay/#noi-doi",
+      "label": {
+        "vi": "Chơi ngay",
+        "en": "Play now"
+      }
+    },
+    "nightPass": true,
+    "shot": {
+      "skin": "jungle",
+      "js": "(async()=>{const w=t=>new Promise(r=>setTimeout(r,t));document.getElementById('h3Play').click();await w(1200);const g=document.getElementById('hwGo');if(g)g.click();await w(3200)})()"
+    }
+  },
+  {
     "id": "xay-cau-tre",
     "date": "2026-11-09",
     "type": "game",

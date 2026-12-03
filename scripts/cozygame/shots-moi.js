@@ -20,7 +20,7 @@ ${img ? `<div style="position:absolute;right:90px;top:40px;width:330px;height:55
   const PORT = await new Promise(r => { const t = require("net").createServer().listen(0, () => { const p = t.address().port; t.close(() => r(p)); }); });
   const srv = spawn("python3", ["-m", "http.server", String(PORT), "--bind", "127.0.0.1"], { cwd: root, stdio: "ignore" }); await wait(1200);
   const br = await puppeteer.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: "new", args: ["--mute-audio"] });
-  const og = async (name, html) => { const pg = await br.newPage(); await pg.setViewport({ width: 1200, height: 630 }); await pg.setContent(html); await wait(400); const f = path.join(out, name); let b = await pg.screenshot({ type: "png" }); await pg.close();
+  const og = async (name, html) => { const pg = await br.newPage(); await pg.setViewport({ width: 1200, height: 630 }); await pg.setContent(html, { waitUntil: "load" }); await pg.evaluate(() => Promise.all([...document.images].map(i => (i.decode ? i.decode().catch(() => 0) : 0)))); await wait(500); const f = path.join(out, name); let b = await pg.screenshot({ type: "png" }); await pg.close();
     /* PNG nền chuyển màu rất nặng: giảm bảng màu bằng sharp (có sẵn trong node_modules; không có thì để nguyên và bài đo sẽ báo) */
     try { const sharp = require(path.join(root, "node_modules", "sharp")); for (const c of [192, 128, 96, 64, 48]) { b = await sharp(b).png({ palette: true, colours: c, dither: 0.6, effort: 8 }).toBuffer(); if (b.length <= OGMAX) break; } } catch (e) { console.log("  (không có sharp, giữ PNG gốc)"); }
     fs.writeFileSync(f, b); const n = b.length; console.log(name, n + " bytes" + (n > OGMAX ? "  ✗ > 120KB" : "")); if (n > OGMAX) process.exitCode = 1; };
@@ -40,12 +40,12 @@ ${img ? `<div style="position:absolute;right:90px;top:40px;width:330px;height:55
       if (!ok) { console.log("  ✗ " + s.id + ": không có skin " + k); process.exitCode = 1; }
       await wait(700);
     }
-    if (s.shot && s.shot.js) { await cx.evaluate(s.shot.js); await wait(700); }
+    if (s.shot && s.shot.js) { await cx.evaluate(s.shot.js); await wait(2200); }
     if (!(await guardPortal(pg, s.id))) { await pg.close(); continue; }
     let q = 72, buf; do { buf = await pg.screenshot({ type: "webp", quality: q }); q -= 6; } while (buf.length > MAX && q > 20);
     fs.writeFileSync(path.join(out, s.id + ".webp"), buf); console.log(s.id + ".webp", buf.length + " bytes (q" + (q + 6) + ")");
     await pg.close();
-    const img = "data:image/webp;base64," + buf.toString("base64");
+    const img = "data:image/webp;base64," + Buffer.from(buf).toString("base64");
     await og("og-" + s.id + ".png", ogHtml(s.type === "skin" ? "Giao diện mới" : "Game mới", s.name.vi, s.tagline.vi, img));
   }
   if (!only.length) await og("og-moi.png", ogHtml("Mới · New", "Mới trên Play Hub", "Game mới và giao diện Night Pass mới · New games and Night Pass looks", ""));

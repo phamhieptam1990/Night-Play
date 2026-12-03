@@ -4,6 +4,7 @@ Khi tạo hoặc sửa BẤT KỲ game nào, đọc và làm theo [GAME_RULES.md
 
 - Trả lời người dùng bằng tiếng Việt.
 - **Mỗi game mới PHẢI có linh vật riêng ngay lần làm đầu** (GAME_RULES.md mục 0 bước 5); chưa có linh vật thì chưa báo xong.
+- **Mỗi game mới PHẢI được thêm vào trang Mới (`landing/moi/launches.json` + ảnh chụp thật bằng `scripts/cozygame/shots-moi.js`)** (GAME_RULES.md mục 0 bước 6); chưa có thì chưa báo xong.
 - Khi vẽ/đổi linh vật hoặc skin 2D (SVG): đọc và làm theo [docs/MASCOT-ART-RULES.md](docs/MASCOT-ART-RULES.md) trước (hai phong cách Pop / Night tách bạch, không vẽ tự do).
 - Game Cozy sinh tự động: sửa `scripts/cozygame/specs/<id>.js` + `tpl.html`, rồi `node scripts/cozygame/gen.js all`; không sửa tay file `cozyplay/games/<id>/index.html` được sinh ra.
 - Trước mỗi commit chạy `NODE_PATH=<thư mục puppeteer-core> node scripts/cozygame/check.js` (phải "✓ tất cả đạt").
