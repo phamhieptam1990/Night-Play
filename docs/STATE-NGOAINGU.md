@@ -90,3 +90,9 @@ Cập nhật: 2026-12-03. Flow gốc: docs/FLOW-LANDING-NGOAINGU.md · checklist
 - Khối đầu danh sách tình huống có khoảng cách (nút Ngẫu nhiên không còn dính).
 - Màn tải: khối .ng-loader có sẵn trong HTML (linh vật nhún + chấm) cho khu luyện tập, từ vựng, lộ trình, tình huống; js/loader.js dùng lại khi đổi ngôn ngữ/tra từ; lỗi mạng hiện thông báo + nút "Thử lại"; lần nạp thất bại KHÔNG bị lưu cache (đã sửa lỗi bấm thử lại vẫn lỗi). css/loader.css.
 - Đã kiểm: giả lập tải chậm 1,8s (loader hiện, biến mất khi xong), chặn mạng rồi Thử lại (nạp lại được 26 thẻ); Lighthouse 94-99, trợ năng 100.
+
+## Cập nhật 12 (2026-12-03)
+- Menu header: đo chỗ thật (`fit()` trong theme-lang.js) thay vì breakpoint cố định; sửa tràn ngang 360px (.ng-vt). Chưa commit.
+- Kho tình huống 26 → 50 (EN/JA/KO, cùng id/thứ tự); số "50" đã sửa trong i18n (sp.desc, sp.lead, vocab.sitd).
+- Lộ trình bước 4: chỉ tính xong khi điểm TB ≥ 40, thấp hơn có nút "Làm lại tình huống"; luôn có link "Luyện thêm tình huống cùng chủ đề" (map day.ic → chủ đề kho tình huống, plan-ui.js `mountRp`).
+- Chưa deploy (sw.js vẫn v822; khi deploy bump v823).

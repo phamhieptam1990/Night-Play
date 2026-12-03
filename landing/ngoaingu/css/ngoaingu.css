@@ -8,20 +8,29 @@
 .top .bar .tools {
   margin-left: auto;
 }
+.top .wrap.bar {
+  max-width: 1280px;
+}
 .ng-menu {
   display: inline-flex;
 }
-/* màn đủ rộng: menu ngang; hẹp hơn: nút ☰ mở bảng liên kết */
-@media (min-width: 1240px) {
-  .top .bar .tools {
-    margin-left: 0;
-  }
-  .ng-links {
-    display: flex;
-  }
-  .ng-menu {
-    display: none;
-  }
+/* vừa chỗ (JS đo, thêm class ng-navfit): menu ngang; không vừa: nút ☰ mở bảng liên kết */
+.ng-links.measure {
+  display: flex;
+  position: absolute;
+  visibility: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.ng-navfit .top .bar .tools {
+  margin-left: 0;
+}
+.ng-navfit .ng-links {
+  display: flex;
+  white-space: nowrap;
+}
+.ng-navfit .ng-menu {
+  display: none;
 }
 .ng-links.open {
   display: flex;
@@ -338,6 +347,7 @@ html[data-theme="dark"] .ng-lang {
 /* thẻ giới thiệu mục Từ vựng trên landing */
 .ng-vt {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
   max-width: 820px;
   margin: 0 auto;
@@ -409,4 +419,13 @@ html[data-theme="dark"] .ng-lang {
 html[data-theme="dark"] .ng-vform,
 html[data-theme="dark"] .ng-vf li {
   background: rgba(27, 30, 47, 0.72);
+}
+
+.ng-vform,
+.ng-vtry,
+.ng-vf {
+  min-width: 0;
+}
+.ng-vf li {
+  min-width: 0;
 }

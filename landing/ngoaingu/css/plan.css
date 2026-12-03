@@ -437,3 +437,5 @@ html[data-theme="dark"] .planpg .vt-tab.on {
     max-width: 1000px;
   }
 }
+.pl-rpmore{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:12px}
+.pl-rpmore .pb-msg{flex:1 1 100%;margin:0}

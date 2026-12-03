@@ -68,15 +68,16 @@
       if (o) location.replace(o.getAttribute("href").split("?")[0] + location.search + location.hash);
     }
   } catch (e) {}
-  /* menu: khi màn không đủ rộng, các liên kết gom vào nút ☰ (không tràn, không vỡ hàng) */
+  /* menu: ĐO chỗ trống thật. Vừa thì hiện menu ngang, không vừa (nhiều liên kết, chữ dài, màn hẹp) thì gom vào nút ☰ (không đè lên tên trang) */
   var nav = d.querySelector(".ng-links"),
-    tools = d.querySelector(".top .tools");
-  if (nav && tools) {
-    var en = lang === "en",
-      btn = d.createElement("button");
+    tools = d.querySelector(".top .tools"),
+    bar = d.querySelector(".top .bar"),
+    brand = d.querySelector(".top .brand");
+  if (nav && tools && bar && brand) {
+    var btn = d.createElement("button");
     btn.type = "button";
     btn.className = "ico ng-menu";
-    btn.setAttribute("aria-label", en ? "Menu" : "Menu");
+    btn.setAttribute("aria-label", "Menu");
     btn.setAttribute("aria-expanded", "false");
     btn.setAttribute("aria-controls", "ngNav");
     nav.id = "ngNav";
@@ -87,6 +88,22 @@
       nav.classList.toggle("open", o);
       btn.setAttribute("aria-expanded", o ? "true" : "false");
     };
+    var fit = function () {
+      root.classList.remove("ng-navfit");
+      setMenu(false);
+      nav.classList.add("measure");
+      var need = brand.offsetWidth + nav.scrollWidth + tools.offsetWidth + 48,
+        room = bar.clientWidth - parseFloat(getComputedStyle(bar).paddingLeft) * 2;
+      nav.classList.remove("measure");
+      root.classList.toggle("ng-navfit", need <= room);
+    };
+    var t0 = 0;
+    addEventListener("resize", function () {
+      clearTimeout(t0);
+      t0 = setTimeout(fit, 80);
+    });
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(fit);
+    fit();
     btn.addEventListener("click", function (e) {
       e.stopPropagation();
       setMenu(!nav.classList.contains("open"));

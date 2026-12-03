@@ -110,6 +110,61 @@ export async function mount(root, T, ui, load) {
     c.appendChild(hd);
     return c;
   };
+  /* chủ đề của ngày → chủ đề kho tình huống (để gợi ý luyện thêm) */
+  const SIT_TOPIC = {
+    food: "food",
+    directions: "directions",
+    shopping: "shopping",
+    hotel: "hotel",
+    travel: "travel",
+    health: "health",
+    work: "work",
+    jobs: "work",
+    tech: "tech",
+    school: "school",
+    numbers: "city",
+    time: "city",
+  };
+  const SIT_FIRST = {
+    food: "restaurant",
+    shopping: "clothes",
+    directions: "walk",
+    hotel: "checkin",
+    travel: "flight",
+    health: "doctor",
+    work: "interview",
+    tech: "support",
+    city: "bank",
+    smalltalk: "event",
+    school: "teacher",
+  };
+  const sitBase = ui === "vi" ? "/ngoaingu/tinh-huong/" : "/en/ngoaingu/situations/";
+  /* bước 4: chỉ tính xong khi điểm trung bình ≥ 40; thấp hơn thì cho làm lại; luôn gợi ý luyện thêm cùng chủ đề */
+  function mountRp(r, d) {
+    const box = el("div", "pl-rpbox");
+    r.appendChild(box);
+    const run = () => {
+      box.replaceChildren(
+        roleplay(d.d, t, ui, lang, (avg) => {
+          if (avg >= 40) mark(d, "r", Math.max(1, avg));
+          const tail = el("div", "pl-rpmore");
+          if (avg < 40) {
+            tail.appendChild(el("p", "pb-msg", t("p.rp.low")));
+            const b = el("button", "ng-btn go", t("p.rp.retry"));
+            b.type = "button";
+            b.onclick = run;
+            tail.appendChild(b);
+          }
+          const tp = SIT_TOPIC[d.ic] || "smalltalk",
+            a = el("a", "ng-link", t("p.rp.more"));
+          a.href = sitBase + "#" + lang + "-" + SIT_FIRST[tp];
+          tail.appendChild(a);
+          box.appendChild(tail);
+        }),
+      );
+    };
+    run();
+  }
   const mark = (d, k, extra) => {
     const was = Store.getDay(lang, plan, d.n).st[k];
     Store.patchDay(lang, plan, d.n, (x) => {
@@ -323,7 +378,7 @@ export async function mount(root, T, ui, load) {
     v.appendChild(f);
     const r = card(4, t("p.s4"), "r", st);
     r.dataset.step = "r";
-    r.appendChild(roleplay(d.d, t, ui, lang, (avg) => mark(d, "r", Math.max(1, avg))));
+    mountRp(r, d);
     v.appendChild(r);
     v.appendChild(task(d, st));
     v.appendChild(finish(d));
