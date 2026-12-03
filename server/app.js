@@ -1191,6 +1191,7 @@ route("GET", /^\/api\/health$/, async () => {
 /* ===== ĐIỂM VÀO ===== */
 /* Mã sự kiện 6 số (server/events.js): người chơi nhập mã → dùng các giao diện admin đã tích trong khoảng ngày của sự kiện */
 const learn = require("./learn")({ route, out, limited, noTable, db, readToken, deviceVerdict, ctxOf, bearerOf, issueToken, userIdForEmail: (c, e, create) => userIdForEmail(c, e, create), normEmail, validEmail, env });
+require("./roleplay")({ route, out, limited, env });   // AI nhập vai luyện nói (Học thử ngay của Ngoại Ngữ); tắt khi thiếu khoá hoặc ROLEPLAY_ENABLED=off
 require("./parent-pw")({ route, out, db, limited, ipHash, sendMail, hmac, safeEq, normEmail, validEmail });   // đặt lại mật khẩu phụ huynh bằng mã email
 const events = require("./events")({ route, out, limited, hmac, safeEq, ipHash, adminGuard, noTable, b64u, db });
 async function handle({ method, pathname, query = new URLSearchParams(), headers = {}, bodyText = "", ip = "" }) {

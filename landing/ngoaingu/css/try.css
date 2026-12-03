@@ -1,0 +1,372 @@
+/* Trang Học thử ngay (js/try-main.js, js/rp/*): chọn bối cảnh, hội thoại AI, kết quả. Dùng token màu của site; sáng/tối tự theo. */
+.tp-app {
+  display: grid;
+  gap: 16px;
+  max-width: 860px;
+  margin-inline: auto;
+}
+.rp-setup {
+  display: grid;
+  gap: 18px;
+}
+.rp-sec {
+  display: grid;
+  gap: 10px;
+}
+.rp-sec h3 {
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.rp-setup .ng-tabs {
+  max-width: 460px;
+}
+.rp-beta {
+  margin: -8px 0 0;
+}
+.rp-lv {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 460px;
+}
+.rp-chip {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  padding: 10px 6px;
+  min-height: 56px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  text-align: center;
+}
+.rp-chip b {
+  font-size: 17px;
+}
+.rp-chip span {
+  white-space: nowrap;
+  font-size: 12.5px;
+  color: var(--ink2);
+}
+.rp-chip.on {
+  border: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+}
+.rp-chip:focus-visible,
+.rp-scene:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.rp-scenes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 10px;
+}
+.rp-scene {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  transition:
+    transform 0.18s,
+    border-color 0.18s,
+    box-shadow 0.18s;
+}
+.rp-scene:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 24px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+.rp-scene .ic {
+  grid-row: 1 / 3;
+}
+.rp-scene b {
+  font-size: 16px;
+  line-height: 1.25;
+  padding-right: 22px; /* chừa chỗ cho nhãn trình độ góc phải */
+}
+.rp-scene small {
+  color: var(--ink2);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.rp-scene em {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted);
+}
+.rp-priv {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+/* hội thoại */
+.rp-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 6px;
+}
+.rp-head b {
+  flex: 1;
+  min-width: 0;
+  font-size: 17px;
+}
+.rp-turn {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--muted);
+}
+.rp-mode {
+  margin: 0 0 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, #ffb020 12%, transparent);
+}
+.rp-wait {
+  color: var(--muted);
+  font-style: italic;
+}
+.rp-tip {
+  display: grid;
+  gap: 2px;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #12141f;
+  border-left: 3px solid #ffb020;
+}
+.rp-tip small {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8a5a00;
+}
+.rp-tip span {
+  font-size: 13px;
+  color: #3b3858;
+}
+.rp-hintbox[hidden] {
+  display: none;
+}
+.rp-hintbox {
+  display: grid;
+  gap: 2px;
+}
+.rp-hintbox small {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+/* kết quả */
+.rp-report {
+  display: grid;
+  gap: 12px;
+}
+.rp-report h3 {
+  margin: 0;
+  font-size: 22px;
+}
+.rp-sum {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.rp-blk {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.rp-blk h4 {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.rp-mis {
+  display: grid;
+  gap: 2px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.rp-mis:last-child {
+  border: 0;
+  padding: 0;
+}
+.rp-mis small {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.rp-mis s {
+  color: var(--warn);
+}
+.rp-mis b {
+  color: var(--ok);
+  font-size: 17px;
+}
+.rp-mis span {
+  font-size: 13.5px;
+  color: var(--ink2);
+}
+.rp-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rp-word {
+  display: grid;
+  gap: 0;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.rp-word small {
+  color: var(--ink2);
+}
+.rp-best b {
+  font-size: 18px;
+  line-height: 1.4;
+}
+.rp-report .ng-actions a.ng-btn {
+  text-decoration: none;
+}
+@media (max-width: 480px) {
+  .rp-lv {
+    gap: 6px;
+  }
+  .rp-chip span {
+    font-size: 11.5px;
+  }
+  .rp-report .ng-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rp-report .ng-actions .ng-btn {
+    grid-column: auto;
+  }
+}
+@media (max-width: 380px) {
+  .tp-app {
+    gap: 12px;
+  }
+  .rp-head b {
+    font-size: 15.5px;
+  }
+  .rp-turn {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .rp-scene {
+    grid-template-columns: 40px minmax(0, 1fr);
+    column-gap: 10px;
+    padding: 10px;
+  }
+  .rp-scene .ic {
+    width: 40px;
+    height: 40px;
+  }
+  .rp-chip {
+    padding: 8px 4px;
+  }
+  /* >= 16px: dưới mức này iOS Safari tự phóng to trang khi bấm vào ô nhập và làm lệch/cắt bên phải */
+  .rp-ctl .ng-input {
+    font-size: 16px;
+  }
+}
+
+/* đang hội thoại / xem kết quả: chỉ giữ khung trò chuyện */
+body.tp-focus .vp-hero,
+body.tp-focus .foot {
+  display: none;
+}
+body.tp-focus .pl-body {
+  padding-top: 16px;
+  min-height: calc(100svh - 56px);
+}
+.rp-back {
+  all: unset;
+  cursor: pointer;
+  box-sizing: border-box;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  font-size: 20px;
+  font-weight: 800;
+}
+.rp-back:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.rp-head .rp-mode {
+  flex: 1;
+  margin: 0;
+}
+
+/* iPhone SE / Safari: không để cột lưới tự rộng theo nội dung dài, cắt tràn ngang ở gốc trang */
+body.trypg {
+  overflow-x: clip;
+}
+body.trypg .pl-body,
+body.trypg .pl-wrap,
+body.trypg .pl-app,
+.tp-app,
+.rp-setup,
+.rp-sec,
+.rp-box,
+.rp-log,
+.rp-ctl,
+.rp-report,
+.rp-scenes,
+.rp-lv {
+  min-width: 0;
+  max-width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+}
+.rp-lv {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.rp-scenes {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+}
+.rp-scene,
+.rp-b,
+.rp-blk,
+.rp-head b {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.rp-head {
+  min-width: 0;
+}

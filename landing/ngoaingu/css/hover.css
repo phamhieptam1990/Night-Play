@@ -128,6 +128,11 @@ html[data-theme="dark"] {
   outline: 3px solid var(--hv);
   outline-offset: 2px;
 }
+/* ô nhập nằm TRONG khung (tra từ, soạn tin): khung ngoài đã có viền focus (:focus-within), ô bên trong không thêm viền thứ hai */
+:root :is(.vs-form, .ng-form) input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
 :root .ng-hero h1,
 :root .vp-hero h1 {
   transition:

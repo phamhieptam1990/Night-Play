@@ -107,8 +107,9 @@ html[data-theme="dark"] .vc-w {
   border-radius: 12px;
   box-shadow: 0 8px 22px var(--np-glow);
 }
-html[data-theme="dark"] .vc-mic {
-  color: #12141f;
+html[data-theme="dark"] .vc-mic:not(:disabled) {
+  background: var(--fill, #db4e0f); /* cam đậm + chữ trắng, cùng token với các nút cam khác */
+  color: var(--on-fill, #fff);
 }
 .vc-mic .ic {
   background: #fff;

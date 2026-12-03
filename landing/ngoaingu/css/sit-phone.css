@@ -1,0 +1,132 @@
+/* Hộp thoại nhập vai (Kho tình huống + Lộ trình) trên điện thoại ≤ 480px: hết tràn ngang, bong bóng dùng trọn bề ngang. Nạp sau cùng. */
+/* điểm dừng khi cuộn tới: chừa thanh đầu trang cố định phía trên */
+.ng-chat,
+.ng-fb,
+.ng-hintbox,
+.rp-ctl,
+.rp-b,
+.rp-hintbox,
+.st-stage,
+.st-after,
+.pl-card {
+  scroll-margin-top: 76px;
+  scroll-margin-bottom: 20px;
+}
+@media (max-width: 480px) {
+  /* mọi cột lưới không được rộng hơn khung (thanh soạn tin đẩy trang tràn ngang) */
+  .st-list,
+  .st-top,
+  .st-detail,
+  .rp-box,
+  .rp-log,
+  .rp-ctl,
+  .pl-card {
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+  }
+  .pl-card,
+  .st-card {
+    padding: 12px;
+  }
+  .rp-box {
+    gap: 10px;
+  }
+  /* bong bóng: câu tiếng đích bên trái, nút loa bên phải cùng hàng; nghĩa/cách đọc xuống dưới full-width */
+  .rp-b {
+    max-width: 100%;
+    padding: 10px 8px 10px 12px;
+    grid-template-columns: minmax(0, 1fr) 36px;
+    column-gap: 8px;
+    align-items: start;
+  }
+  .rp-b > * {
+    grid-column: 1 / -1;
+  }
+  .rp-b > .rp-t {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 18px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .rp-b > .rp-hear {
+    position: static;
+    grid-column: 2;
+    grid-row: 1;
+    width: 36px;
+    height: 36px;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+  .rp-b.b {
+    max-width: 92%;
+    padding-right: 12px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rp-b.b > .rp-t {
+    grid-column: 1;
+  }
+  /* thanh soạn tin */
+  .rp-ctl .ng-form {
+    gap: 6px;
+    padding: 5px;
+  }
+  .rp-ctl .ng-input {
+    width: 0;
+    padding-left: 8px;
+    font-size: 16px;
+    text-overflow: ellipsis;
+  }
+  .rp-ctl .ng-round {
+    width: 48px;
+    height: 48px;
+  }
+  .rp-st {
+    text-align: center;
+  }
+  .rp-hintbox {
+    padding: 10px 12px;
+  }
+  /* Đổi vai / Chế độ khó: hai công tắc gọn một hàng, bỏ dòng mô tả (xem ở nhãn) */
+  .st-modes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .st-mode {
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 12px;
+    align-content: center;
+  }
+  .st-mode span {
+    display: none;
+  }
+  /* hàng nút trong thẻ (Nghe tất cả / Đọc chậm / Hiện nghĩa / Cách đọc): 2 cột đều nhau, nút lẻ cuối chiếm cả hàng */
+  .pl-acts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .pl-acts > * {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+    padding-inline: 8px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  .pl-acts > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .pb-acts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pb-acts .ng-btn {
+    width: 100%;
+  }
+  .pb-opts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

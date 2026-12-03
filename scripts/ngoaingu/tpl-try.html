@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="{{htmllang}}" data-app="hub">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{tp.title}}</title>
+<meta name="description" content="{{tp.desc}}">
+<link rel="canonical" href="https://nightplay.vn{{try_path}}">
+<link rel="alternate" hreflang="vi" href="https://nightplay.vn/ngoaingu/hoc-thu/">
+<link rel="alternate" hreflang="en" href="https://nightplay.vn/en/ngoaingu/try/">
+<link rel="alternate" hreflang="x-default" href="https://nightplay.vn/ngoaingu/hoc-thu/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="{{brand.name}}"><meta property="og:title" content="{{tp.title}}">
+<meta property="og:description" content="{{tp.desc}}"><meta property="og:url" content="https://nightplay.vn{{try_path}}"><meta property="og:locale" content="{{ogloc}}">
+<meta name="theme-color" content="#F6F4F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12141F" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/ngoaingu/assets/mascot.svg">
+<script>
+try{var t=localStorage.getItem("theme")}catch(e){}
+document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+</script>
+<link rel="preload" href="/shared/fonts/inter-var-latin-vi.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/shared/fonts.css">
+<link rel="stylesheet" href="/shared/theme.css">
+<link rel="stylesheet" href="/lp/landing.css">
+<link rel="stylesheet" href="/ngoaingu/css/ngoaingu.css">
+<link rel="stylesheet" href="/ngoaingu/css/loader.css">
+<link rel="stylesheet" href="/ngoaingu/css/learn.css">
+<link rel="stylesheet" href="/ngoaingu/css/chat.css">
+<link rel="stylesheet" href="/ngoaingu/css/polish.css">
+<link rel="stylesheet" href="/ngoaingu/css/vocab.css">
+<link rel="stylesheet" href="/ngoaingu/css/vocab-card.css">
+<link rel="stylesheet" href="/ngoaingu/css/nightcard.css">
+<link rel="stylesheet" href="/ngoaingu/css/vocab-page.css">
+<link rel="stylesheet" href="/ngoaingu/css/practice.css">
+<link rel="stylesheet" href="/ngoaingu/css/plan.css">
+<link rel="stylesheet" href="/ngoaingu/css/sit.css">
+<link rel="stylesheet" href="/ngoaingu/css/dark.css">
+<link rel="stylesheet" href="/ngoaingu/css/hover.css">
+<link rel="stylesheet" href="/ngoaingu/css/sit-phone.css">
+<link rel="stylesheet" href="/ngoaingu/css/feedback.css">
+<link rel="stylesheet" href="/ngoaingu/css/try.css">
+</head>
+<body data-lang="{{lang}}" class="vp planpg trypg">
+<a class="skip" href="#main">{{skip}}</a>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="{{path}}" aria-label="{{brand.name}}"><img src="/ngoaingu/assets/mascot.svg" width="38" height="38" alt=""><span>{{brand.name}}</span></a>
+  <nav class="links ng-links" aria-label="{{nav.label}}"><a href="{{path}}">{{nav.learn}}</a><a href="{{plan_path}}">{{nav.plan}}</a><a href="{{sit_path}}">{{nav.sitlib}}</a><a href="{{vocab_path}}">{{nav.vocab}}</a><a href="{{path}}#hoidap">{{nav.faq}}</a></nav>
+  <div class="tools">
+   <a class="lang" href="{{other_try}}" hreflang="{{other_lang}}" lang="{{other_lang}}" data-set-lang="{{other_lang}}" aria-label="{{langsw.aria}}">{{other_label}}</a>
+   <button class="ico" id="themeBtn" type="button" aria-label="{{theme.aria}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+   <a class="btn sm" href="{{try_path}}" aria-current="page">{{nav.cta}}</a>
+  </div>
+ </div>
+</header>
+<main id="main">
+<section class="vp-hero" id="top">
+ <div class="wrap vp-hero-in">
+  <div class="vp-hero-txt">
+   <p class="vp-crumb"><a href="{{path}}">{{vp.crumb}}</a> / {{tp.crumb}}</p>
+   <h1>{{tp.h1}}</h1>
+   <p class="lead">{{tp.lead}}</p>
+  </div>
+ </div>
+</section>
+<section class="pl-body" id="lotrinh">
+ <div class="wrap pl-wrap"><div id="tryApp" class="pl-app tp-app"><div class="ng-loader" role="status"><img src="/ngoaingu/assets/mascot.svg" width="76" height="76" alt=""><span>{{load.txt}}</span><span class="dots"><i></i><i></i><i></i></span></div><noscript>{{zone.noscript}}</noscript></div></div>
+</section>
+</main>
+<footer class="foot">
+ <div class="wrap"><div class="fcols">
+  <div class="fl"><a class="brand" href="{{path}}" aria-label="{{brand.name}}"><img src="/ngoaingu/assets/mascot.svg" width="34" height="34" alt=""><span>{{brand.name}}</span></a>
+   <p class="copy">&copy; <span id="yr">2026</span> {{brand.name}} · <a class="lang" href="{{other_try}}" hreflang="{{other_lang}}" lang="{{other_lang}}" data-set-lang="{{other_lang}}">{{other_name}}</a></p></div>
+  <div class="fr"><nav class="flinks" aria-label="{{foot.nav}}"><a href="/">{{foot.hub}}</a><a href="/voice.html">{{foot.voice}}</a><a href="{{sources_path}}">{{foot.sources}}</a><a href="/privacy.html">{{foot.privacy}}</a><a href="/terms.html">{{foot.terms}}</a><a href="mailto:support@nightplay.vn">{{foot.contact}}</a></nav></div>
+ </div>
+  <p class="vp-srcnote"><b>{{vp.src}}.</b> {{vp.srcText}}</p></div>
+</footer>
+<script src="/shared/tts.js"></script>
+<script src="/ngoaingu/js/theme-lang.js"></script>
+<script type="module" src="/ngoaingu/js/try-main.js"></script>
+</body>
+</html>

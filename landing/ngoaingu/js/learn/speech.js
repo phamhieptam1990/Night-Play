@@ -1,4 +1,5 @@
 /* Web Speech API: nhận giọng + đọc theo mã en-US / ja-JP / ko-KR. Không hỗ trợ -> báo để giao diện chuyển sang gõ chữ. */
+import * as Bubble from "./stt-bubble.js";
 export const CODE = { en: "en-US", ja: "ja-JP", ko: "ko-KR" };
 const SR = typeof window !== "undefined" && (window.SpeechRecognition || window.webkitSpeechRecognition);
 export const canListen = () => !!SR;
@@ -42,20 +43,39 @@ export function listen(lang, cb) {
   } catch (e) {}
   const r = (rec = new SR());
   r.lang = CODE[lang];
-  r.interimResults = false;
+  r.interimResults = true;
   r.maxAlternatives = 1;
   r.continuous = false;
-  let got = false;
+  let got = false,
+    last = "";
+  const stop = () => {
+    try {
+      r.stop();
+    } catch (e) {}
+  };
+  Bubble.open(lang, stop);
   r.onresult = (e) => {
-    got = true;
-    cb.onText && cb.onText(e.results[0][0].transcript);
+    const res = e.results[e.results.length - 1],
+      x = res[0].transcript;
+    last = x;
+    Bubble.update(x);
+    if (res.isFinal && !got) {
+      got = true;
+      cb.onText && cb.onText(x);
+    }
   };
   r.onerror = (e) => {
+    Bubble.close();
     const c = e.error === "not-allowed" || e.error === "service-not-allowed" ? "denied" : e.error === "no-speech" ? "nospeech" : "other";
     cb.onError && cb.onError(c);
   };
   r.onend = () => {
+    Bubble.close();
     if (rec === r) rec = null;
+    if (!got && last.trim()) {
+      got = true;
+      cb.onText && cb.onText(last);
+    }
     cb.onEnd && cb.onEnd(got);
   };
   try {
@@ -63,11 +83,7 @@ export function listen(lang, cb) {
   } catch (e) {
     cb.onError && cb.onError("other");
   }
-  return () => {
-    try {
-      r.stop();
-    } catch (e) {}
-  };
+  return stop;
 }
 if (canSpeak()) {
   try {

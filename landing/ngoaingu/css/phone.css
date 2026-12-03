@@ -1,0 +1,154 @@
+/* Khung luyện tập trên điện thoại (≤ 480px): bỏ tràn ngang, bớt thẻ lồng thẻ, nút xếp gọn. Nạp SAU polish.css. */
+/* điểm dừng khi cuộn tới: chừa thanh đầu trang cố định phía trên */
+.ng-chat,
+.ng-fb,
+.ng-hintbox,
+.rp-ctl,
+.rp-b,
+.rp-hintbox,
+.st-stage,
+.st-after {
+  scroll-margin-top: 76px;
+  scroll-margin-bottom: 20px;
+}
+@media (max-width: 480px) {
+  /* khung luyện tràn sát hai mép màn hình (bù lề trang 16px) để chữ có tối đa bề ngang */
+  .ng-zone {
+    grid-template-columns: minmax(0, 1fr);
+    margin-inline: -16px;
+    padding: 10px 8px;
+    gap: 10px;
+    border-inline: 0;
+    border-radius: 0;
+  }
+  /* hàng ngôn ngữ + điểm: không được rộng hơn khung */
+  .ng-head {
+    min-width: 0;
+    gap: 6px;
+  }
+  .ng-tabs {
+    min-width: 0;
+    padding: 3px;
+  }
+  .ng-tab {
+    min-width: 0;
+    min-height: 42px;
+    font-size: 13.5px;
+    padding: 0 2px;
+  }
+  .ng-pill {
+    flex: none;
+    padding: 0 10px;
+    gap: 8px;
+    min-height: 48px;
+  }
+  .ng-stat {
+    font-size: 13.5px;
+  }
+  /* khung chat: ít đệm hơn, câu của người đối diện dùng hết bề ngang */
+  .ng-chat {
+    padding: 6px;
+    gap: 8px;
+  }
+  .ng-row {
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .ng-av {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+  .ng-bubble {
+    padding: 10px 12px 12px;
+  }
+  /* nút loa nằm góc phải, chỉ dòng nhãn nhường chỗ; câu chính không bị nén */
+  .ng-bubble small {
+    display: block;
+    min-height: 28px;
+    padding-right: 40px;
+  }
+  .ng-bubble .ng-main {
+    margin-top: 4px;
+  }
+  .ng-bubble.me {
+    max-width: 94%;
+  }
+  .ng-main {
+    font-size: 19px;
+  }
+  .ng-ico {
+    right: 6px;
+    top: 6px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+  /* thanh soạn tin: cột lưới không được rộng hơn khung (iPhone SE 320–375px) */
+  .ng-chat,
+  .ng-comp {
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+  }
+  .ng-form .ng-input {
+    width: 0;
+    padding-left: 8px;
+    font-size: 16px;
+    text-overflow: ellipsis;
+  }
+  .ng-form {
+    gap: 6px;
+    padding: 5px;
+  }
+  .ng-round {
+    width: 48px;
+    height: 48px;
+  }
+  .ng-comp-info {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 0;
+  }
+  /* dòng hướng dẫn lúc rảnh bỏ đi (micro đã có biểu tượng); chỉ hiện khi đang nghe hoặc có cảnh báo */
+  .ng-status:not(.rec):not(.warn) {
+    display: none;
+  }
+  .ng-status {
+    font-size: 13px;
+    text-align: center;
+  }
+  /* Gợi ý trả lời: nút chữ nhẹ, không còn thanh viền đậm */
+  .ng-comp-info .ng-link {
+    box-sizing: border-box;
+    justify-content: center;
+    width: 100%;
+    min-height: 40px;
+    padding: 0 12px;
+    border: 0;
+    background: transparent;
+    font-size: 14.5px;
+  }
+  /* nút sau nhận xét gọn trên MỘT hàng: [loa chỉ biểu tượng] [Thử lại] [Câu kế → nổi bật] */
+  .ng-actions {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: 8px;
+  }
+  .ng-actions .ng-btn {
+    min-width: 0;
+    padding: 0 8px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  .ng-actions .ng-btn.hear {
+    padding: 0;
+  }
+  .ng-actions .ng-btn.hear span {
+    display: none;
+  }
+  .ng-actions .ng-btn .ic {
+    margin-right: 0;
+  }
+}
+}

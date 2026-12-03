@@ -1,5 +1,6 @@
 /* Trang Lộ trình: chọn 7 hoặc 30 ngày, dải chọn ngày, và mỗi ngày gồm 5 bước:
    1 câu ngắn cần nhớ (nghe) · 2 xây câu · 3 điền từ · 4 tình huống thực tế (nhập vai) · 5 nhiệm vụ nói (thu âm + tiêu chí tự chấm). */
+import { record } from "./recorder.js";
 import * as Speech from "../learn/speech.js";
 import * as Store from "./store.js";
 import { builder, filler } from "./builder.js";
@@ -25,7 +26,7 @@ export async function mount(root, T, ui, load) {
     showRead = true,
     slow = false,
     showVi = ui === "vi",
-    recorder = null;
+    stopRec = null;
   const list = () => DATA[plan];
   const L = (d, k, ke) => (ui === "vi" ? d[k] : d[ke] || d[k]);
   const clamp = () => (cur = Math.max(1, Math.min(list().length, cur || 1)));
@@ -103,10 +104,14 @@ export async function mount(root, T, ui, load) {
     });
     return c;
   }
+  /* icon SVG của từng bước (assets/icons/, sinh bởi scripts/ngoaingu/gen-icons.js) */
+  const STEP_ICON = { s: "phrases", b: "puzzle", f: "pencil", r: "smalltalk", k: "speak" };
   const card = (num, title, doneKey, st) => {
     const c = el("section", "pl-card" + (st[doneKey] ? " ok" : "")),
-      hd = el("div", "pl-h");
-    hd.append(el("span", "pl-n", String(num)), el("h3", "", title));
+      hd = el("div", "pl-h"),
+      ic = el("span", "pl-ic");
+    ic.append(icon(STEP_ICON[doneKey] || "phrases", 40), el("span", "pl-n", String(num)));
+    hd.append(ic, el("h3", "", title));
     c.appendChild(hd);
     return c;
   };
@@ -272,26 +277,22 @@ export async function mount(root, T, ui, load) {
     au.controls = true;
     au.hidden = true;
     rec.onclick = async () => {
-      if (recorder && recorder.state === "recording") {
-        recorder.stop();
+      if (stopRec) {
+        stopRec();
         return;
       }
-      try {
-        const s = await navigator.mediaDevices.getUserMedia({ audio: true }),
-          chunks = [];
-        recorder = new MediaRecorder(s);
-        recorder.ondataavailable = (e) => chunks.push(e.data);
-        recorder.onstop = () => {
-          s.getTracks().forEach((x) => x.stop());
-          au.src = URL.createObjectURL(new Blob(chunks));
+      stopRec = await record({
+        lang,
+        text: L(d, "k", "ke"),
+        onStart: () => (rec.lastChild.textContent = t("p.task.stop")),
+        onStop: (url) => {
+          stopRec = null;
+          au.src = url;
           au.hidden = false;
           rec.lastChild.textContent = t("p.task.re");
-        };
-        recorder.start();
-        rec.lastChild.textContent = t("p.task.stop");
-      } catch (e) {
-        msg.textContent = t("p.task.nomic");
-      }
+        },
+        onError: () => (msg.textContent = t("p.task.nomic")),
+      });
     };
     const cr = el("div", "pl-crit"),
       saved = Store.getDay(lang, plan, d.n).crit;

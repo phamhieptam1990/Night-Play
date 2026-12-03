@@ -1,0 +1,77 @@
+/* Nút menu chân trang (js/foot-menu.js): chỉ hiện trên điện thoại */
+.foot-menu {
+  display: none;
+}
+@media (max-width: 599px) {
+  .foot .wrap {
+    position: relative;
+  }
+  .foot .fr {
+    position: absolute;
+    top: 0;
+    right: 16px;
+    width: auto;
+    z-index: 20;
+  }
+  .foot-menu {
+    all: unset;
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .foot-menu svg {
+    width: 22px;
+    height: 22px;
+  }
+  .foot-menu:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .foot-menu[aria-expanded="true"] {
+    border-color: var(--accent);
+  }
+  /* danh sách liên kết: ẩn, mở thành thẻ nổi dưới nút */
+  .foot .flinks {
+    display: none;
+  }
+  .foot .flinks.open {
+    display: grid;
+    gap: 2px;
+    position: absolute;
+    bottom: 52px; /* mở lên trên: chân trang nằm cuối trang, mở xuống sẽ bị cắt */
+    right: 0;
+    width: min(290px, calc(100vw - 32px));
+    box-sizing: border-box;
+    padding: 6px;
+    border-radius: 14px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    box-shadow: 0 14px 32px rgba(27, 20, 66, 0.28);
+  }
+  .foot .flinks.open a {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+  .foot .flinks.open a:hover {
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+  .foot .fl {
+    padding-right: 56px;
+  }
+}

@@ -1,0 +1,211 @@
+/* Trang Từ vựng trên điện thoại / máy tính bảng (≤ 899px): đầu trang gọn, chủ đề dạng thẻ ngang, thanh chủ đề dính khi cuộn. Nạp SAU các css vocab-*. */
+@media (max-width: 899px) {
+  /* đầu trang: bỏ đoạn mô tả dài, ô tìm kiếm lên cao */
+  .vp-hero {
+    padding-block: 18px 14px;
+  }
+  .vp-hero-in {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .vp-search,
+  .vs-box {
+    min-width: 0;
+  }
+  .vp-search .vs-form {
+    gap: 6px;
+  }
+  .vp-search .vs-go {
+    padding: 0 14px;
+  }
+  .vp-hero-txt {
+    gap: 6px;
+  }
+  .vp-hero h1 {
+    font-size: clamp(24px, 7vw, 32px);
+    line-height: 1.15;
+  }
+  .vp-hero .lead {
+    display: none;
+  }
+  /* bộ lọc ngôn ngữ: 4 nút ngang bằng nhau, vừa khít bề ngang */
+  .vp-search .vs-filters {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    gap: 6px;
+  }
+  .vp-search .vs-chip {
+    justify-content: center;
+    min-width: 0;
+    padding: 0 6px;
+    min-height: 42px;
+    font-size: 15px;
+  }
+  /* từ gợi ý "Thử:" một hàng, vuốt ngang, không xuống dòng */
+  .ng-vtry {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .ng-vtry::-webkit-scrollbar {
+    display: none;
+  }
+  .ng-vtry > * {
+    flex: none;
+  }
+  /* thanh chủ đề: dính ngay dưới thanh đầu trang khi cuộn, nhỏ gọn, mép mờ báo còn cuộn được */
+  .vs-tabs.vp-nav {
+    position: sticky;
+    top: var(--ng-hdr, 56px); /* thanh chủ đề dính theo thanh đầu trang: lên sát mép khi thanh đó ẩn */
+    transition: top 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+    z-index: 30;
+    margin-inline: -16px;
+    padding: 8px 16px;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    scroll-padding-inline: 16px; /* chip đầu không bị snap sát mép trái */
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 28px), transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 28px), transparent 100%);
+  }
+  .vs-tabs.vp-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .vp-item {
+    min-height: 44px;
+    padding: 0 14px 0 6px;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .vp-item .vp-ic {
+    width: 30px;
+    height: 30px;
+  }
+  .vp-item .vp-ic .ic {
+    width: 28px;
+    height: 28px;
+  }
+  /* tổng quan: ba số liệu gọn, câu hướng dẫn dài bỏ đi */
+  .vp-stats {
+    gap: 8px;
+  }
+  .vp-stat {
+    padding: 10px 12px;
+  }
+  .vp-stat b {
+    font-size: 20px;
+  }
+  .vp-stat span {
+    font-size: 12.5px;
+  }
+  .vp-main .ng-hint {
+    display: none;
+  }
+  /* chủ đề: thẻ NGANG (icon trái, tên + số từ phải), thấp ~64px, 2 cột đều nhau */
+  .vs-topics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .vs-topic {
+    grid-template-columns: 40px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 10px;
+    row-gap: 0;
+    align-items: center;
+    padding: 10px 12px 10px 10px;
+    min-height: 64px;
+    border-radius: 14px;
+  }
+  .vs-topic .vs-ic {
+    grid-row: 1 / 3;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    display: grid;
+    place-items: center;
+  }
+  .vs-topic .vs-ic .ic {
+    width: 40px;
+    height: 40px;
+  }
+  .vs-topic b {
+    font-size: 14.5px;
+    line-height: 1.2;
+    align-self: end;
+    overflow-wrap: anywhere;
+  }
+  .vs-topic small {
+    font-size: 12.5px;
+    align-self: start;
+  }
+}
+@media (min-width: 560px) and (max-width: 899px) {
+  .vs-topics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Thẻ từ: icon loa của ô dịch nằm góc phải (img, không phải <i> như trước) nên không còn làm ô cao thêm một hàng */
+.vc-tile > .ic {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.8;
+}
+/* Thẻ từ gọn trên điện thoại */
+@media (max-width: 480px) {
+  .vc {
+    gap: 8px;
+    padding: 12px 12px 12px 16px;
+    border-radius: 14px;
+  }
+  .vc-top .vc-round,
+  .vc-wrap .vc-round {
+    width: 40px;
+    height: 40px;
+    outline-width: 2px;
+  }
+  .vc-w {
+    font-size: clamp(24px, 7.5vw, 30px);
+  }
+  .vc-r {
+    margin-top: -6px;
+    font-size: 16px;
+  }
+  .vc-m {
+    font-size: 17px;
+    line-height: 1.3;
+  }
+  .vc-ex,
+  .vc-exvi {
+    padding-block: 6px;
+    font-size: 15px;
+  }
+  .vc-trs {
+    gap: 6px;
+  }
+  .vc-tile {
+    min-height: 52px;
+    padding: 8px 32px 8px 10px;
+  }
+  .vc-tile b {
+    font-size: 18px;
+  }
+  .vc-tile > .ic {
+    right: 6px;
+    width: 20px;
+    height: 20px;
+  }
+  .vc-mic {
+    min-height: 44px;
+  }
+}

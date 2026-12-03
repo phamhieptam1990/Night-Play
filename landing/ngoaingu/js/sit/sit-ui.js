@@ -1,9 +1,19 @@
 /* Kho tình huống: lọc theo chủ đề/trình độ/từ khoá, chọn ngẫu nhiên, mở một tình huống để nhập vai (có ĐỔI VAI và CHẾ ĐỘ KHÓ), lưu điểm cao nhất. */
+import { focusTo } from "../focus-to.js";
 import * as Speech from "../learn/speech.js";
 import { roleplay } from "../plan/roleplay.js";
 import { romaji } from "../learn/lang-rules/ja.js";
 import { icon } from "../icons.js";
 import { loader, loadError } from "../loader.js";
+/* tiêu đề thẻ có icon SVG: [icon] [h3] */
+function cardHead(name, text) {
+  const hd = document.createElement("div"),
+    h = document.createElement("h3");
+  hd.className = "pl-h";
+  h.textContent = text;
+  hd.append(icon(name, 40), h);
+  return hd;
+}
 const el = (tag, cls, txt) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -172,7 +182,7 @@ export async function mount(root, T, ui, loadData) {
     if (r.n) tx.appendChild(el("p", "st-best", "✓ " + t("st.best", { n: r.best })));
     hero.appendChild(tx);
     const tips = el("div", "pl-card");
-    tips.appendChild(el("h3", "", t("st.tips")));
+    tips.appendChild(cardHead("bulb", t("st.tips")));
     s.tips.forEach(([txt, vi, rd]) => {
       const row = el("div", "pl-row"),
         b = el("button", "ng-ico pl-sp");
@@ -203,7 +213,7 @@ export async function mount(root, T, ui, loadData) {
       tog(t("st.hard"), t("st.hardHint"), hard, () => ((hard = !hard), draw())),
     );
     const rp = el("div", "pl-card");
-    rp.appendChild(el("h3", "", t("p.s4")));
+    rp.appendChild(cardHead("smalltalk", t("p.s4")));
     const stage = el("div", "st-stage"),
       after = el("div", "st-after");
     stage.appendChild(
@@ -226,6 +236,7 @@ export async function mount(root, T, ui, loadData) {
           const i = DATA.list.findIndex((x) => x.id === s.id);
           rd.onclick = () => go(DATA.list[(i + 1) % DATA.list.length].id);
           after.replaceChildren(again, rd, nx);
+          focusTo(after, "nearest");
         },
         { swap, hard },
       ),
@@ -247,8 +258,7 @@ export async function mount(root, T, ui, loadData) {
     const y = window.scrollY,
       s = cur && find(cur);
     root.replaceChildren(s ? detail(s) : listView());
-    if (!s) window.scrollTo(0, 0);
-    else window.scrollTo(0, y);
+    window.scrollTo(0, y); /* bấm chip lọc / công tắc không được nhảy lên đầu trang */
   }
   function go(id) {
     cur = id;
@@ -257,7 +267,7 @@ export async function mount(root, T, ui, loadData) {
       history.replaceState(null, "", id ? "#" + (lang === "en" ? "" : lang + "-") + id : location.pathname + location.search);
     } catch (e) {}
     draw();
-    if (id) root.scrollIntoView({ block: "start" });
+    root.scrollIntoView({ block: "start" }); /* vào chi tiết hoặc về danh sách: đưa khối lên đầu khung nhìn */
   }
   addEventListener("hashchange", async () => {
     const m = /^#(?:(en|ja|ko)-)?([a-z]+)$/.exec(location.hash);

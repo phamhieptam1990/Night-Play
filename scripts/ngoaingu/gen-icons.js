@@ -39,6 +39,11 @@ const TILE = {
   jobs: ["#FFB27A", "#E0641E"],
   hobbies: ["#7FE0D0", "#18A89A"],
   money: ["#FFE066", "#E0A800"],
+  phrases: ["#8FB8FF", "#3F6FE8"],
+  puzzle: ["#D9A6FF", "#9B4FE0"],
+  pencil: ["#FFE27A", "#F0A020"],
+  speak: ["#FF9A9A", "#E5484D"],
+  bulb: ["#FFE45C", "#FF9F1C"],
 };
 /* glyph: {F} = tô trắng (gradient kem), {S} = nét trắng, {T} = màu đậm của ô (khoét), {O} = trắng mờ */
 const G = {
@@ -72,6 +77,11 @@ const G = {
   jobs: `<path d="M14 40a18 18 0 0 1 36 0z" fill="{F}"/><rect x="11" y="40" width="42" height="7" rx="3.5" fill="{F}"/><rect x="28" y="19" width="8" height="12" rx="2" fill="{T}" opacity=".45"/>`,
   hobbies: `<circle cx="32" cy="32" r="18" fill="{F}"/><path d="M32 20l8 6-3 10H27l-3-10z" fill="{T}" opacity=".7"/>`,
   money: `<circle cx="32" cy="32" r="18" fill="{F}"/><circle cx="32" cy="32" r="12" fill="none" stroke="{T}" stroke-width="2.5" opacity=".5"/><path d="M32 23v18M37 27c-1-2-9-2-9 2s9 2 9 6-8 4-10 1" stroke="{T}" stroke-width="3" stroke-linecap="round" fill="none"/>`,
+  phrases: `<rect x="11" y="14" width="42" height="29" rx="10" fill="{F}"/><path d="M22 42l-4 10 13-10z" fill="{F}"/><path d="M21 25h22M21 33h13" stroke="{T}" stroke-width="3.5" stroke-linecap="round" fill="none"/>`,
+  puzzle: `<rect x="11" y="31" width="19" height="19" rx="5.500" fill="{F}"/><rect x="34" y="31" width="19" height="19" rx="5.500" fill="{F}"/><rect x="22.500" y="12" width="19" height="19" rx="5.500" fill="{O}"/>`,
+  pencil: `<g transform="rotate(45 32 32)"><rect x="25.500" y="9" width="13" height="34" rx="3.500" fill="{F}"/><path d="M25.500 43h13L32 55z" fill="{F}"/><rect x="25.500" y="14" width="13" height="6" fill="{T}" opacity=".45"/></g>`,
+  speak: `<rect x="25" y="11" width="14" height="26" rx="7" fill="{F}"/><path d="M18 31c0 9 6 14 14 14s14-5 14-14M32 45v7M24 52h16" stroke="{S}" stroke-width="3.800" stroke-linecap="round" fill="none"/>`,
+  bulb: `<path d="M32 11c-9 0-14 6.500-14 13 0 5.500 3.500 8.500 5.500 12v4h17v-4c2-3.500 5.500-6.500 5.500-12 0-6.500-5-13-14-13z" fill="{F}"/><rect x="25.500" y="43" width="13" height="4.500" rx="2.250" fill="{O}"/><rect x="28" y="49.500" width="8" height="4" rx="2" fill="{O}"/>`,
 };
 
 function tile(name) {

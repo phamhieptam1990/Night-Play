@@ -48,7 +48,7 @@ export function builder(sentences, t, ui, lang, onDone) {
     let failed = false;
     box.appendChild(clue(vi, en, ui, t, lang));
     const row = el("div", "pb-row"),
-      bank = el("div", "pb-bank"),
+      bank = el("div", "pb-bank pb-words"),
       msg = el("p", "pb-msg"),
       acts = el("div", "pb-acts");
     row.setAttribute("aria-live", "polite");
@@ -137,11 +137,11 @@ export function filler(items, pool, t, ui, lang, onDone) {
     const sen = el("p", "pb-sen");
     const parts = s.split("___");
     sen.append(parts[0]);
-    const slot = el("span", "pb-slot", "_____");
+    const slot = el("span", "pb-slot", "\u00a0"); /* chỗ trống chỉ có MỘT gạch chân (border-bottom), không dùng ký tự _ */
     sen.appendChild(slot);
     sen.append(parts[1] || "");
     sen.lang = lang;
-    const wrap = el("div", "pb-bank"),
+    const wrap = el("div", "pb-bank pb-opts"),
       msg = el("p", "pb-msg"),
       acts = el("div", "pb-acts");
     msg.setAttribute("role", "status");

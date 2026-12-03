@@ -5,6 +5,8 @@ import { card } from "./card.js";
 import { flash } from "./flash.js";
 import { langTabs, viewToggle, slider } from "./vocab-slider.js";
 import { icon } from "../icons.js";
+import { tuneInput } from "../kbd-attrs.js";
+import * as Speech from "../learn/speech.js";
 import { loader } from "../loader.js";
 const el = (tag, cls, txt) => {
   const e = document.createElement(tag);
@@ -45,8 +47,7 @@ export async function mountVocab(root, T, ui, opts) {
   inp.type = "search";
   inp.placeholder = t("v.ph");
   inp.setAttribute("aria-label", t("v.ph"));
-  inp.autocomplete = "off";
-  inp.spellcheck = false;
+  tuneInput(inp, "search");
   inp.setAttribute("role", "combobox");
   inp.setAttribute("aria-expanded", "false");
   inp.setAttribute("aria-controls", "vsSug");
@@ -58,7 +59,38 @@ export async function mountVocab(root, T, ui, opts) {
   clr.setAttribute("aria-label", t("v.clear"));
   const go = el("button", "vs-go", t("v.search"));
   go.type = "submit";
-  form.append(inp, clr, go);
+  /* tra bằng giọng nói: bấm micro, nói một từ, tự tra (tiếng theo bộ lọc; "Tất cả" dùng tiếng Anh) */
+  const mic = el("button", "vs-mic");
+  mic.type = "button";
+  mic.setAttribute("aria-label", t("mic"));
+  mic.title = t("mic");
+  mic.appendChild(icon("mic", 24));
+  mic.hidden = !Speech.canListen();
+  let stopMic = null;
+  mic.onclick = () => {
+    if (stopMic) {
+      stopMic();
+      return;
+    }
+    const keep = inp.placeholder;
+    mic.classList.add("rec");
+    stopMic = Speech.listen(S.filter === "all" ? "en" : S.filter, {
+      onText: (x) => {
+        inp.value = x.replace(/[.。!?？！]+$/, "").trim();
+        clr.hidden = !inp.value;
+        run(inp.value);
+      },
+      onEnd: () => {
+        stopMic = null;
+        mic.classList.remove("rec");
+      },
+      onError: (c) => {
+        inp.placeholder = c === "denied" ? t("micDenied") : t("nospeech");
+        setTimeout(() => (inp.placeholder = keep), 3500);
+      },
+    });
+  };
+  form.append(inp, clr, mic, go);
   box.append(form, list);
   const chips = el("div", "vs-filters");
   chips.setAttribute("role", "group");

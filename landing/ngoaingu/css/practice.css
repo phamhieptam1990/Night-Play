@@ -83,7 +83,7 @@
 }
 .pb-slot {
   display: inline-block;
-  min-width: 70px;
+  min-width: 84px;
   padding: 0 8px;
   margin: 0 4px;
   border-bottom: 3px solid var(--np-gold);
@@ -205,4 +205,67 @@ html[data-theme="dark"] .rp-b.b {
   border-radius: 12px;
   background: color-mix(in srgb, var(--np-gold) 12%, transparent);
   border: 1px dashed var(--np-gold);
+}
+/* đáp án điền từ: các nút chia đều cột, cùng chiều rộng */
+.pb-opts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+}
+.pb-opts .pb-tile {
+  justify-content: center;
+  text-align: center;
+}
+.pb-acts .ng-btn {
+  flex: 1;
+}
+/* kho từ xây câu: các thẻ chia đều cột, cùng chiều rộng và căn giữa */
+.pb-words {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+}
+.pb-words .pb-tile {
+  justify-content: center;
+  text-align: center;
+  min-width: 0;
+  padding: 0 8px;
+  overflow-wrap: anywhere;
+}
+/* thẻ Tình huống thực tế: nhãn "Đến lượt bạn" + nghĩa gợi ý, hai nút phụ đều nhau, không để khoảng trống cuối thẻ */
+.rp-you {
+  display: grid;
+  gap: 2px;
+  padding-left: 12px;
+  border-left: 3px solid var(--accent);
+}
+.rp-yl {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.rp-yv {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.rp-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.rp-row .ng-link {
+  box-sizing: border-box;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 12px;
+  border: 1px solid var(--np-edge);
+  background: var(--panel);
+  font-size: 15px;
+}
+.rp-st:empty,
+.st-after:empty {
+  display: none;
 }

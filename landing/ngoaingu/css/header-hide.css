@@ -1,0 +1,16 @@
+/* Thanh đầu trang tự ẩn khi cuộn xuống (js/header-hide.js) */
+:root {
+  --ng-hdr: 56px;
+}
+header.top {
+  transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: transform;
+}
+html.hdr-hide header.top {
+  transform: translateY(-100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  header.top {
+    transition: none;
+  }
+}

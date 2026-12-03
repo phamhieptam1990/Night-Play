@@ -64,7 +64,10 @@ export function score(transcript, item, lang, mode) {
   let best = null;
   accepted(item).forEach((t) => {
     const r = against(R, lang, said, t);
-    if (r && (!best || r.fine + r.order > best.fine + best.order)) best = r;
+    if (r && (!best || r.fine + r.order > best.fine + best.order)) {
+      best = r;
+      best.text = t;
+    }
   });
   if (!said || !best) return { fluency: 0, grammar: 0, pronunciation: mode === "voice" ? 0 : null, tips: [{ code: "empty" }], best: null };
   const lenOk = Math.min(1, best.A.length / Math.max(best.B.length * 0.7, 1));
@@ -84,6 +87,7 @@ export function score(transcript, item, lang, mode) {
     grammar,
     pronunciation,
     tips,
+    target: best.text,
     best: Math.round((fluency + grammar + (pronunciation == null ? (fluency + grammar) / 2 : pronunciation)) / 3),
   };
 }

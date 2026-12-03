@@ -6,6 +6,9 @@ import { romaji } from "./lang-rules/ja.js";
 import { el, ring, stars, diff, confetti, avatar } from "./ui-parts.js";
 import { icon } from "../icons.js";
 import { loader } from "../loader.js";
+import { rebuild } from "../hold-height.js";
+import { focusTo } from "../focus-to.js";
+import { tuneInput } from "../kbd-attrs.js";
 const LANGS = [
   ["en", "English"],
   ["ja", "日本語"],
@@ -15,6 +18,9 @@ export function mount(root, E, T, titles, ui) {
   const t = (k, v) => String(T[k] != null ? T[k] : k).replace(/\{(\w+)\}/g, (m, n) => (v && v[n] != null ? v[n] : ""));
   const S = E.state;
   let showRead = true,
+    prevPhase = "",
+    prevKey = "",
+    prevHint = false,
     stopMic = null,
     micState = "",
     notice = "",
@@ -190,9 +196,7 @@ export function mount(root, E, T, titles, ui) {
       inp = el("input", "ng-input");
     inp.type = "text";
     inp.lang = S.lang;
-    inp.autocomplete = "off";
-    inp.autocapitalize = "off";
-    inp.spellcheck = false;
+    tuneInput(inp, "chat", S.lang);
     inp.placeholder = t("typeHere");
     inp.setAttribute("aria-label", t("typeHere"));
     let comp = false;
@@ -289,8 +293,10 @@ export function mount(root, E, T, titles, ui) {
     bars.appendChild(bar(t("pro"), r.pronunciation));
     w.appendChild(bars);
     const m = el("div", "ng-model");
-    m.appendChild(el("small", "", t("model") + " · " + t("diffLegend")));
-    m.appendChild(diff(it.a, S.said, S.lang, it.r));
+    const mh = el("div", "ng-mh");
+    mh.append(el("b", "", t("model")), el("small", "", t("diffLegend")));
+    m.appendChild(mh);
+    m.appendChild(diff(r.target || it.a, S.said, S.lang, it.r)); /* tô màu theo ĐÚNG câu mẫu đã dùng để chấm (có thể là bản thay thế) */
     if (it.r && S.lang !== "en") m.appendChild(el("div", "ng-read", S.lang === "ja" ? it.r + "\n" + romaji(it.r) : it.r));
     m.appendChild(el("div", "ng-tr", ui === "vi" ? it.avi : it.aen));
     w.appendChild(m);
@@ -300,7 +306,7 @@ export function mount(root, E, T, titles, ui) {
     w.appendChild(el("p", "ng-est", t("est")));
     const row = el("div", "ng-actions");
     row.append(
-      btn("ng-btn", "", () => hear(it.a, S.lang), icon("speaker", 22), el("span", "", t("hearModel"))),
+      btn("ng-btn hear", t("hearModel"), () => hear(it.a, S.lang), icon("speaker", 22), el("span", "", t("hearModel"))),
       btn("ng-btn", "", () => E.retry(), el("span", "", "↺ " + t("retry"))),
       btn("ng-btn go", "", () => E.next(), el("span", "", t("next") + " →")),
     );
@@ -329,6 +335,10 @@ export function mount(root, E, T, titles, ui) {
     return w;
   }
   function render() {
+    /* đang tải dữ liệu (đổi tiếng) thì giữ chiều cao khung, tránh trang co ngắn rồi nhảy lên đầu */
+    rebuild(root, draw, !S.data);
+  }
+  function draw() {
     root.replaceChildren(head());
     if (S.phase === "pick-situation" || !S.sit) {
       root.appendChild(pick());
@@ -345,6 +355,29 @@ export function mount(root, E, T, titles, ui) {
     chat.appendChild(bubble(it));
     root.appendChild(chat);
     root.appendChild(S.phase === "feedback" ? feedback(it) : answer(it));
+    /* Thử lại / Câu kế: đưa hộp thoại (câu của người đối diện + ô trả lời) lên đầu khung nhìn, vì nút vừa bấm nằm sâu trong khối nhận xét dài */
+    const key = S.sit + ":" + S.idx;
+    if (S.phase === "answer" && (prevPhase === "feedback" || (prevKey && prevKey !== key))) scrollToChat(chat);
+    /* bấm nút xong thì nhìn thẳng vào chỗ vừa đổi: kết quả chấm / khung gợi ý */
+    if (S.phase === "feedback" && prevPhase !== "feedback") {
+      /* màn rộng: giữ nguyên vị trí trang (khung đủ chỗ, không tự cuộn); điện thoại: đưa kết quả lên đầu khung nhìn */
+      if (!matchMedia("(min-width: 900px)").matches) focusTo(root.querySelector(".ng-fb"), "start");
+    }
+    if (hintOpen && !prevHint) focusTo(root.querySelector(".ng-hintbox"), "nearest");
+    prevHint = hintOpen;
+    prevPhase = S.phase;
+    prevKey = key;
+  }
+  function scrollToChat(chat) {
+    requestAnimationFrame(() => {
+      const hd = document.querySelector("header.top"),
+        off = hd && getComputedStyle(hd).position !== "static" ? hd.getBoundingClientRect().height : 0,
+        top0 = chat.getBoundingClientRect().top;
+      if (top0 >= off && top0 < innerHeight * 0.45) return; /* đã thấy đầu khung chat: không cuộn thêm */
+      const y = top0 + scrollY - off - 12,
+        reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      scrollTo({ top: Math.max(0, y), behavior: reduce ? "auto" : "smooth" });
+    });
   }
   E.on(() => {
     lastGain = S.phase === "feedback" ? S.gain || 0 : 0;

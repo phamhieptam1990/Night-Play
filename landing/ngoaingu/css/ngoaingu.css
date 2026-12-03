@@ -491,3 +491,18 @@ html[data-theme="dark"] .btn.sm {
 .top .ng-links.open a + a {
   border-top: 1px solid var(--line);
 }
+
+/* nút lớn không được rộng hơn khung (tiếng Anh: "Open the practice area" rộng 324px làm trang tràn ở 320px) */
+.btn {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+@media (max-width: 480px) {
+  .btn.big {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.2;
+    padding: 8px 20px;
+    font-size: 18px;
+  }
+}

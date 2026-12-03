@@ -2,6 +2,9 @@
 import * as Speech from "../learn/speech.js";
 import { score } from "../learn/scoring.js";
 import { icon } from "../icons.js";
+import { hold, release } from "../hold-height.js";
+import { focusTo } from "../focus-to.js";
+import { tuneInput } from "../kbd-attrs.js";
 import { romaji } from "../learn/lang-rules/ja.js";
 const el = (tag, cls, txt) => {
   const e = document.createElement(tag);
@@ -38,14 +41,16 @@ export function roleplay(lines, t, ui, lang, onDone, opts) {
       b.appendChild(h);
     }
     log.appendChild(b);
-    b.scrollIntoView({ block: "nearest" });
+    focusTo(b, "nearest");
     return b;
   };
   function next() {
+    hold(ctl); /* ctl rỗng trong lúc AI nói: giữ chiều cao để trang không co và tự cuộn lên đầu */
     ctl.replaceChildren();
     if (i >= lines.length) {
       const avg = nB ? Math.round(total / nB) : 0;
       ctl.appendChild(el("p", "pb-msg ok", t("p.rp.done", { n: avg })));
+      release(ctl);
       onDone(avg);
       return;
     }
@@ -59,7 +64,10 @@ export function roleplay(lines, t, ui, lang, onDone, opts) {
   }
   function turn(model, vi, rd) {
     ctl.replaceChildren();
-    ctl.appendChild(el("p", "rp-you", t("p.rp.you") + (ui === "vi" && !opts.hard ? " — " + vi : "")));
+    const you = el("p", "rp-you");
+    you.appendChild(el("span", "rp-yl", t("p.rp.you")));
+    if (ui === "vi" && !opts.hard && vi) you.appendChild(el("span", "rp-yv", vi));
+    ctl.appendChild(you);
     const hint = el("button", "ng-link", t("p.rp.hint"));
     hint.type = "button";
     const hb = el("div", "rp-hintbox");
@@ -70,14 +78,13 @@ export function roleplay(lines, t, ui, lang, onDone, opts) {
     if (lang === "ja" && rd) hb.appendChild(el("div", "rp-rd", rd + " · " + romaji(rd)));
     hint.onclick = () => {
       hb.hidden = !hb.hidden;
+      if (!hb.hidden) focusTo(hb, "nearest");
     };
     const f = el("form", "ng-form"),
       inp = el("input", "ng-input");
     inp.type = "text";
     inp.lang = lang;
-    inp.autocomplete = "off";
-    inp.autocapitalize = "off";
-    inp.spellcheck = false;
+    tuneInput(inp, "chat", lang);
     inp.placeholder = t("typeHere");
     inp.setAttribute("aria-label", t("typeHere"));
     const mic = el("button", "ng-round mic"),
@@ -97,6 +104,8 @@ export function roleplay(lines, t, ui, lang, onDone, opts) {
     ctl.append(f, st, el("div", "rp-row", ""));
     ctl.lastChild.append(hint, skip);
     ctl.appendChild(hb);
+    release(ctl);
+    focusTo(ctl, "nearest"); /* lượt của bạn: thấy luôn ô nhập */
     function submit(text, mode) {
       const r = score(text, { a: model, r: rd || "", alt: [] }, lang, mode),
         s = r.best || 0;
@@ -151,7 +160,10 @@ export function roleplay(lines, t, ui, lang, onDone, opts) {
   }
   const go = el("button", "ng-btn go", t("p.rp.start"));
   go.type = "button";
-  go.onclick = next;
+  go.onclick = () => {
+    next();
+    focusTo(box.closest(".pl-card") || box, "start"); /* bấm Bắt đầu: đưa thẻ khung chat lên đầu khung nhìn */
+  };
   ctl.appendChild(go);
   return box;
 }

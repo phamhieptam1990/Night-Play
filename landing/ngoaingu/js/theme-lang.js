@@ -121,6 +121,19 @@
       if (e.target.closest("a")) setMenu(false);
     });
   }
+  /* chân trang gọn trên điện thoại: nạp bộ gom liên kết thành 1 nút menu */
+  var kb = d.createElement("script");
+  kb.src = "/ngoaingu/js/kbd-focus.js";
+  kb.defer = true;
+  d.body.appendChild(kb);
+  var hh = d.createElement("script");
+  hh.src = "/ngoaingu/js/header-hide.js";
+  hh.defer = true;
+  d.body.appendChild(hh);
+  var fm = d.createElement("script");
+  fm.src = "/ngoaingu/js/foot-menu.js";
+  fm.defer = true;
+  d.body.appendChild(fm);
   var y = d.getElementById("yr");
   if (y) y.textContent = new Date().getFullYear();
 })();

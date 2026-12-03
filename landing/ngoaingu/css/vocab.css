@@ -54,6 +54,37 @@
 .vs-clear:hover {
   background: var(--bg);
 }
+.vs-mic {
+  all: unset;
+  cursor: pointer;
+  box-sizing: border-box;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+  border: 1px solid var(--line);
+  transition:
+    background 0.18s,
+    border-color 0.18s;
+}
+.vs-mic[hidden] {
+  display: none;
+}
+.vs-mic:hover {
+  border-color: var(--accent);
+}
+.vs-mic.rec {
+  background: color-mix(in srgb, var(--warn) 16%, var(--panel));
+  border-color: var(--warn);
+  animation: ng-pulse 1.2s infinite;
+}
+.vs-mic:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
 .vs-go {
   all: unset;
   cursor: pointer;
