@@ -1,0 +1,288 @@
+# Kho tình huống (EN). Khối: "== id|chủ đề (id icon)|trình độ|tiêu đề VI|tiêu đề EN|bối cảnh VI|bối cảnh EN". T: cụm hữu ích en|vi (2 dòng). D: vai (A đối tác, B bạn)|câu en|nghĩa vi.
+== restaurant|food|A1|Gọi món ở nhà hàng|Ordering at a restaurant|Bạn vào nhà hàng và gọi bữa tối.|You walk into a restaurant and order dinner.
+T: Could we have a table for two?|Cho chúng tôi bàn cho hai người.
+T: I'm allergic to peanuts.|Tôi bị dị ứng đậu phộng.
+D: A|Good evening! Table for how many?|Chào buổi tối! Bàn cho mấy người ạ?
+D: B|Table for two, please.|Cho mình bàn hai người.
+D: A|Right this way. Here are your menus.|Mời đi lối này. Thực đơn của bạn đây.
+D: B|Thank you. What do you recommend?|Cảm ơn. Bạn gợi ý món gì?
+D: A|The grilled fish is very popular.|Cá nướng rất được ưa chuộng.
+D: B|Great, I'll have the grilled fish and a salad.|Tuyệt, cho mình cá nướng và một phần salad.
+D: A|Anything to drink?|Bạn uống gì không?
+D: B|Just water, please. Thank you!|Chỉ nước lọc thôi. Cảm ơn!
+== booking|food|A2|Đặt bàn qua điện thoại|Booking a table by phone|Bạn gọi điện đặt bàn cho tối thứ Sáu.|You call to book a table for Friday evening.
+T: I'd like to make a reservation.|Mình muốn đặt bàn.
+T: Could you confirm that by text?|Bạn xác nhận bằng tin nhắn được không?
+D: A|Hello, Green Garden Restaurant. How can I help you?|Nhà hàng Green Garden xin nghe. Tôi giúp gì được bạn?
+D: B|Hi, I'd like to make a reservation for Friday.|Chào, mình muốn đặt bàn vào thứ Sáu.
+D: A|What time and how many people?|Mấy giờ và bao nhiêu người ạ?
+D: B|Seven o'clock, for four people.|Bảy giờ, bốn người.
+D: A|Sorry, seven is full. Is seven thirty OK?|Xin lỗi, bảy giờ đã kín. Bảy giờ rưỡi được không?
+D: B|Seven thirty is fine. The name is Minh.|Bảy giờ rưỡi được. Tên là Minh.
+D: A|Great, a table for four at seven thirty, under Minh.|Vâng, bàn bốn người lúc bảy giờ rưỡi, tên Minh.
+D: B|Perfect. Could you confirm that by text?|Tuyệt. Bạn xác nhận bằng tin nhắn được không?
+== clothes|shopping|A1|Mua quần áo|Buying clothes|Bạn đi mua một chiếc áo khoác.|You go to buy a jacket.
+T: Do you have this in a larger size?|Có cỡ lớn hơn không?
+T: Where is the fitting room?|Phòng thử đồ ở đâu?
+D: A|Hi! Are you looking for something?|Chào! Bạn đang tìm gì à?
+D: B|Yes, I'm looking for a jacket.|Vâng, mình đang tìm một chiếc áo khoác.
+D: A|What size are you?|Bạn mặc cỡ nào?
+D: B|Medium. Do you have this in blue?|Cỡ M. Có màu xanh không?
+D: A|Yes. The fitting room is over there.|Có. Phòng thử đồ ở đằng kia.
+D: B|Thank you. How much is it?|Cảm ơn. Giá bao nhiêu?
+D: A|It's forty dollars.|Bốn mươi đô.
+D: B|OK, I'll take it.|Được, mình lấy.
+== returns|shopping|A2|Đổi trả hàng|Returning an item|Bạn muốn đổi một chiếc áo bị lỗi.|You want to exchange a defective shirt.
+T: I'd like to return this.|Mình muốn trả lại cái này.
+T: Do you have the receipt?|Bạn có hoá đơn không?
+D: A|Hello. How can I help you?|Xin chào. Tôi giúp gì được bạn?
+D: B|Hi, I bought this shirt yesterday, but it has a hole.|Chào, hôm qua mình mua áo này nhưng bị thủng.
+D: A|I'm sorry about that. Do you have the receipt?|Tôi rất tiếc. Bạn có hoá đơn không?
+D: B|Yes, here it is.|Có, đây ạ.
+D: A|Would you like a refund or an exchange?|Bạn muốn hoàn tiền hay đổi hàng?
+D: B|An exchange, please. The same size.|Đổi hàng nhé. Cùng cỡ.
+D: A|No problem. Please wait a moment.|Không sao. Vui lòng đợi một chút.
+D: B|Thank you for your help.|Cảm ơn bạn đã giúp.
+== walk|directions|A1|Hỏi đường đi bộ|Asking for walking directions|Bạn hỏi đường tới bảo tàng.|You ask the way to the museum.
+T: How do I get to the museum?|Đi tới bảo tàng thế nào?
+T: Is it within walking distance?|Đi bộ tới được không?
+D: B|Excuse me, how do I get to the museum?|Xin lỗi, đi tới bảo tàng thế nào?
+D: A|Go straight for two blocks, then turn right.|Đi thẳng hai dãy phố rồi rẽ phải.
+D: B|Is it within walking distance?|Đi bộ tới được không?
+D: A|Yes, about ten minutes.|Được, khoảng mười phút.
+D: B|Is there a bank near there?|Gần đó có ngân hàng không?
+D: A|Yes, next to the museum.|Có, cạnh bảo tàng.
+D: B|Thank you so much!|Cảm ơn bạn nhiều!
+D: A|You're welcome. Have a nice day!|Không có gì. Chúc một ngày tốt lành!
+== taxi|directions|A2|Đi taxi ra sân bay|Taking a taxi to the airport|Bạn bắt taxi ra sân bay.|You take a taxi to the airport.
+T: Could you take me to the airport?|Bạn chở tôi ra sân bay được không?
+T: Please stop here.|Làm ơn dừng ở đây.
+D: A|Hello! Where to?|Chào! Bạn đi đâu?
+D: B|To the airport, please.|Ra sân bay nhé.
+D: A|Sure. Do you have any luggage?|Được. Bạn có hành lý không?
+D: B|Yes, one suitcase. How long will it take?|Có, một va li. Mất bao lâu?
+D: A|About thirty minutes, if there's no traffic.|Khoảng ba mươi phút nếu không kẹt xe.
+D: B|OK. Could you use the meter, please?|Được. Bạn bật đồng hồ giúp nhé?
+D: A|Of course.|Dĩ nhiên rồi.
+D: B|Please stop here. How much is it?|Làm ơn dừng ở đây. Bao nhiêu tiền?
+== checkin|hotel|A1|Nhận phòng khách sạn|Checking in to a hotel|Bạn đến khách sạn đã đặt phòng.|You arrive at the hotel you booked.
+T: I have a reservation under Minh.|Mình đặt phòng tên Minh.
+T: Is breakfast included?|Có gồm bữa sáng không?
+D: A|Welcome! Do you have a reservation?|Chào mừng! Bạn có đặt phòng chưa?
+D: B|Yes, under the name Minh.|Rồi, tên Minh.
+D: A|May I see your passport, please?|Cho tôi xem hộ chiếu của bạn.
+D: B|Here you are. Is breakfast included?|Đây ạ. Có gồm bữa sáng không?
+D: A|Yes, from seven to ten. Here is your key.|Có, từ bảy đến mười giờ. Chìa khoá của bạn đây.
+D: B|Thank you. What is the Wi-Fi password?|Cảm ơn. Mật khẩu Wi-Fi là gì?
+D: A|It's on the card. Enjoy your stay!|Có trên tấm thẻ. Chúc bạn ở vui vẻ!
+D: B|Thanks!|Cảm ơn!
+== roomproblem|hotel|A2|Báo sự cố trong phòng|Reporting a room problem|Điều hoà trong phòng không chạy.|The air conditioner in your room is not working.
+T: There is a problem with the air conditioner.|Điều hoà có vấn đề.
+T: Could someone come and check it?|Có ai đến kiểm tra giúp được không?
+D: B|Hello, this is room 305. The air conditioner isn't working.|Chào, đây là phòng 305. Điều hoà không chạy.
+D: A|I'm sorry about that. Since when?|Tôi rất tiếc. Từ khi nào vậy?
+D: B|Since this evening.|Từ tối nay.
+D: A|I'll send someone right away.|Tôi sẽ cử người lên ngay.
+D: B|How long will it take?|Mất bao lâu?
+D: A|About ten minutes.|Khoảng mười phút.
+D: B|Thank you. Could I also have an extra blanket?|Cảm ơn. Cho mình thêm một cái chăn nữa được không?
+D: A|Of course.|Dĩ nhiên rồi.
+== flight|travel|A2|Làm thủ tục bay|Checking in for a flight|Bạn làm thủ tục tại quầy sân bay.|You check in at the airport counter.
+T: Can I have a window seat?|Cho mình ghế cạnh cửa sổ.
+T: One suitcase to check in.|Một va li ký gửi.
+D: A|Good morning. May I see your passport and ticket?|Chào buổi sáng. Cho xem hộ chiếu và vé.
+D: B|Here you are.|Của bạn đây.
+D: A|Would you like a window or an aisle seat?|Bạn muốn ghế cửa sổ hay lối đi?
+D: B|A window seat, please.|Cho mình ghế cửa sổ.
+D: A|Do you have any bags to check in?|Bạn có hành lý ký gửi không?
+D: B|Yes, one suitcase.|Có, một va li.
+D: A|Here is your boarding pass. Gate twelve, boarding at nine.|Thẻ lên máy bay của bạn. Cổng mười hai, lên máy bay lúc chín giờ.
+D: B|Thank you very much.|Cảm ơn bạn nhiều.
+== immigration|travel|B1|Qua cửa nhập cảnh|Going through immigration|Nhân viên nhập cảnh hỏi bạn vài câu.|The immigration officer asks you a few questions.
+T: I'm here on vacation.|Mình đến du lịch.
+T: I'll stay for five days.|Mình ở năm ngày.
+D: A|Good afternoon. What is the purpose of your visit?|Chào buổi chiều. Mục đích chuyến đi của bạn là gì?
+D: B|I'm here on vacation.|Mình đến du lịch.
+D: A|How long will you stay?|Bạn ở bao lâu?
+D: B|For five days.|Năm ngày.
+D: A|Where will you stay?|Bạn ở đâu?
+D: B|At the Sunrise Hotel in the city center.|Ở khách sạn Sunrise trong trung tâm.
+D: A|Do you have a return ticket?|Bạn có vé khứ hồi không?
+D: B|Yes, here it is.|Có, đây ạ.
+D: A|Enjoy your trip.|Chúc chuyến đi vui vẻ.
+== doctor|health|A2|Khám bệnh|Seeing a doctor|Bạn bị sốt và đau họng nên đi khám.|You have a fever and a sore throat and see a doctor.
+T: I've had a fever since yesterday.|Mình bị sốt từ hôm qua.
+T: Is it serious?|Có nghiêm trọng không?
+D: A|Hello. What seems to be the problem?|Chào bạn. Bạn gặp vấn đề gì?
+D: B|I have a sore throat and a fever.|Mình bị đau họng và sốt.
+D: A|How long have you felt this way?|Bạn bị thế này bao lâu rồi?
+D: B|Since yesterday.|Từ hôm qua.
+D: A|Let me check. Open your mouth, please.|Để tôi khám. Bạn há miệng ra.
+D: B|Is it serious?|Có nghiêm trọng không?
+D: A|No, it's just a cold. Take this medicine twice a day.|Không, chỉ là cảm lạnh. Uống thuốc này hai lần một ngày.
+D: B|Thank you, doctor.|Cảm ơn bác sĩ.
+== pharmacy|health|A1|Mua thuốc ở hiệu thuốc|At the pharmacy|Bạn cần thuốc giảm đau đầu.|You need something for a headache.
+T: Do you have something for a headache?|Bạn có thuốc đau đầu không?
+T: How often should I take it?|Tôi nên uống bao nhiêu lần?
+D: B|Excuse me, do you have something for a headache?|Xin lỗi, bạn có thuốc đau đầu không?
+D: A|Yes. Do you have any allergies?|Có. Bạn có bị dị ứng gì không?
+D: B|No, I don't.|Không.
+D: A|Take one tablet every six hours.|Uống một viên mỗi sáu giờ.
+D: B|How much is it?|Giá bao nhiêu?
+D: A|It's five dollars.|Năm đô.
+D: B|Here you are. Thank you!|Của bạn đây. Cảm ơn!
+D: A|Get well soon!|Chúc bạn mau khoẻ!
+== interview|work|B1|Phỏng vấn xin việc|A job interview|Bạn phỏng vấn cho vị trí nhà thiết kế.|You interview for a designer position.
+T: I have three years of experience.|Mình có ba năm kinh nghiệm.
+T: I'm a fast learner.|Mình học nhanh.
+D: A|Thank you for coming. Please tell me about yourself.|Cảm ơn bạn đã đến. Hãy giới thiệu về bạn.
+D: B|Thank you. I'm a designer with three years of experience.|Cảm ơn. Mình là nhà thiết kế có ba năm kinh nghiệm.
+D: A|Why do you want to work here?|Sao bạn muốn làm ở đây?
+D: B|Because I like your projects and I want to learn more.|Vì mình thích các dự án của công ty và muốn học thêm.
+D: A|What is your biggest strength?|Điểm mạnh lớn nhất của bạn là gì?
+D: B|I'm a fast learner and I work well in a team.|Mình học nhanh và làm việc nhóm tốt.
+D: A|Do you have any questions for us?|Bạn có câu hỏi nào cho chúng tôi không?
+D: B|Yes, what does a typical day look like?|Có, một ngày làm việc điển hình trông thế nào?
+== meeting|work|B1|Họp nhóm|A team meeting|Bạn bổ sung ý kiến trong cuộc họp tuần.|You add your input in the weekly meeting.
+T: Can I add something?|Mình bổ sung được không?
+T: Let's move on to the next point.|Ta chuyển sang ý tiếp theo nhé.
+D: A|Let's start. First, the schedule for next week.|Bắt đầu nhé. Trước hết là lịch tuần sau.
+D: B|Can I add something? The client wants the report on Thursday.|Mình bổ sung được không? Khách muốn báo cáo vào thứ Năm.
+D: A|Thursday? That's tight. Can we finish by then?|Thứ Năm à? Gấp đấy. Ta xong kịp không?
+D: B|I think so, if we start tomorrow.|Mình nghĩ là được nếu bắt đầu từ mai.
+D: A|Good. Who will write the first draft?|Tốt. Ai viết bản nháp đầu?
+D: B|I can do it. I'll send it to you on Tuesday.|Mình làm được. Thứ Ba mình gửi bạn.
+D: A|Great. Let's move on to the next point.|Tuyệt. Ta chuyển sang ý tiếp theo.
+D: B|Sure.|Vâng.
+== dayoff|work|A2|Xin nghỉ phép|Asking for a day off|Bạn xin sếp nghỉ một ngày.|You ask your boss for a day off.
+T: Could I take a day off on Friday?|Mình xin nghỉ thứ Sáu được không?
+T: I'll finish my work before I go.|Mình sẽ xong việc trước khi nghỉ.
+D: B|Excuse me, do you have a minute?|Xin lỗi, sếp có chút thời gian không?
+D: A|Sure. What is it?|Có chứ. Chuyện gì vậy?
+D: B|Could I take a day off on Friday? I have an appointment.|Mình xin nghỉ thứ Sáu được không? Mình có hẹn.
+D: A|Is your work finished?|Công việc của bạn xong chưa?
+D: B|Yes, I'll finish everything before I go.|Rồi, mình sẽ xong hết trước khi nghỉ.
+D: A|OK, that's fine.|Được, không sao.
+D: B|Thank you very much.|Cảm ơn sếp nhiều.
+D: A|No problem.|Không có gì.
+== support|tech|B1|Gọi hỗ trợ khách hàng|Calling customer support|Bạn không đăng nhập được tài khoản.|You can't log in to your account.
+T: I can't log in to my account.|Mình không đăng nhập được.
+T: Could you stay on the line?|Bạn giữ máy giúp mình nhé?
+D: A|Customer support. How can I help you?|Hỗ trợ khách hàng đây. Tôi giúp gì được bạn?
+D: B|Hi, I can't log in to my account.|Chào, mình không đăng nhập được tài khoản.
+D: A|Have you tried resetting your password?|Bạn đã thử đặt lại mật khẩu chưa?
+D: B|Yes, but I didn't get the email.|Rồi, nhưng mình không nhận được email.
+D: A|Let me check your email address. What is it?|Để tôi kiểm tra địa chỉ email. Là gì ạ?
+D: B|It's minh at example dot com.|Là minh a còng example chấm com.
+D: A|I see the problem. I'll send it again now.|Tôi thấy lỗi rồi. Tôi gửi lại ngay.
+D: B|Thank you. Could you stay on the line?|Cảm ơn. Bạn giữ máy giúp mình nhé?
+== sim|tech|A2|Mua SIM và gói data|Buying a SIM card|Bạn mua SIM trả trước khi đi du lịch.|You buy a prepaid SIM while travelling.
+T: I'd like a prepaid SIM card.|Mình muốn SIM trả trước.
+T: How much data is included?|Gói gồm bao nhiêu dung lượng?
+D: B|Hi, I'd like a prepaid SIM card.|Chào, mình muốn mua SIM trả trước.
+D: A|Sure. How long will you stay?|Được. Bạn ở bao lâu?
+D: B|Two weeks.|Hai tuần.
+D: A|We have a plan with ten gigabytes for fifteen dollars.|Có gói mười gigabyte giá mười lăm đô.
+D: B|Is calling included?|Gói có gồm gọi điện không?
+D: A|Yes, one hundred minutes.|Có, một trăm phút.
+D: B|OK, I'll take it. Can you set it up for me?|Được, mình lấy. Bạn cài giúp mình được không?
+D: A|Of course.|Dĩ nhiên.
+== textmeet|tech|A1|Hẹn bạn qua tin nhắn|Making plans by text|Bạn nhắn tin hẹn bạn đi ăn trưa.|You text a friend to plan lunch.
+T: Are you free this weekend?|Cuối tuần này bạn rảnh không?
+T: I'm on my way.|Mình đang trên đường tới.
+D: A|Hey! Are you free this weekend?|Này! Cuối tuần này bạn rảnh không?
+D: B|Yes, I'm free on Saturday.|Có, thứ Bảy mình rảnh.
+D: A|Let's meet for lunch. Where?|Gặp nhau ăn trưa nhé. Ở đâu?
+D: B|How about the cafe near the station?|Quán cà phê gần ga thì sao?
+D: A|Sounds good. What time?|Nghe ổn. Mấy giờ?
+D: B|Noon. See you there!|Mười hai giờ. Hẹn gặp ở đó!
+D: A|See you!|Hẹn gặp!
+D: B|I'm on my way.|Mình đang trên đường tới.
+== bank|city|B1|Mở tài khoản ngân hàng|Opening a bank account|Bạn đến ngân hàng để mở tài khoản.|You go to a bank to open an account.
+T: I'd like to open an account.|Mình muốn mở tài khoản.
+T: What documents do I need?|Mình cần giấy tờ gì?
+D: B|Hello, I'd like to open an account.|Chào, mình muốn mở tài khoản.
+D: A|Of course. Do you have a passport or ID?|Vâng. Bạn có hộ chiếu hoặc CCCD không?
+D: B|Yes, here is my passport. What other documents do I need?|Có, hộ chiếu của mình đây. Mình cần giấy tờ gì nữa?
+D: A|Proof of address, like a rental contract.|Giấy chứng minh địa chỉ, như hợp đồng thuê nhà.
+D: B|I have it here. Is there a monthly fee?|Mình có đây. Có phí hàng tháng không?
+D: A|No, it's free. Please sign here.|Không, miễn phí. Vui lòng ký ở đây.
+D: B|Thank you. Can I get a debit card today?|Cảm ơn. Hôm nay mình lấy thẻ ghi nợ được không?
+D: A|It will arrive in five days.|Thẻ sẽ đến sau năm ngày.
+== post|city|A2|Gửi bưu kiện|Sending a package|Bạn gửi một bưu kiện ra nước ngoài.|You send a package abroad.
+T: I'd like to send this package to Canada.|Mình muốn gửi bưu kiện này tới Canada.
+T: How long will it take to arrive?|Mất bao lâu để tới nơi?
+D: B|Hello, I'd like to send this package to Canada.|Chào, mình muốn gửi bưu kiện này tới Canada.
+D: A|Let me weigh it. It's two kilos.|Để tôi cân. Hai ký.
+D: B|How long will it take to arrive?|Mất bao lâu để tới nơi?
+D: A|Express takes five days. Standard takes ten.|Chuyển phát nhanh năm ngày, thường mười ngày.
+D: B|I'll take express. How much is it?|Mình chọn nhanh. Giá bao nhiêu?
+D: A|It's thirty dollars. Please fill in this form.|Ba mươi đô. Vui lòng điền mẫu này.
+D: B|Here you go. Thank you.|Đây ạ. Cảm ơn.
+D: A|Here is your receipt.|Hoá đơn của bạn đây.
+== event|smalltalk|A1|Làm quen ở một sự kiện|Meeting people at an event|Bạn nói chuyện với người mới gặp.|You chat with someone you just met.
+T: Nice to meet you. I'm Minh.|Rất vui được gặp. Mình là Minh.
+T: What do you do?|Bạn làm nghề gì?
+D: A|Hi, I'm Anna. Are you new here?|Chào, mình là Anna. Bạn mới đến à?
+D: B|Yes, I'm Minh. Nice to meet you.|Vâng, mình là Minh. Rất vui được gặp bạn.
+D: A|Nice to meet you too. What do you do?|Mình cũng vậy. Bạn làm nghề gì?
+D: B|I'm a teacher. And you?|Mình là giáo viên. Còn bạn?
+D: A|I work in marketing.|Mình làm marketing.
+D: B|That sounds interesting! Do you like it?|Nghe thú vị đấy! Bạn có thích không?
+D: A|Yes, very much.|Có, rất thích.
+D: B|Great. It was nice talking to you.|Tuyệt. Rất vui được nói chuyện với bạn.
+== neighbor|smalltalk|A1|Gặp hàng xóm mới|Meeting a new neighbor|Bạn mới chuyển nhà và gặp hàng xóm.|You just moved in and meet your neighbor.
+T: I just moved in.|Mình mới chuyển đến.
+T: Let me know if you need anything.|Cần gì cứ báo mình.
+D: A|Hello! Are you my new neighbor?|Chào! Bạn là hàng xóm mới à?
+D: B|Yes, I just moved in. My name is Minh.|Vâng, mình mới chuyển đến. Mình là Minh.
+D: A|Welcome! I'm Tom. I live next door.|Chào mừng! Mình là Tom. Mình ở nhà bên cạnh.
+D: B|Nice to meet you, Tom. Is the area quiet?|Rất vui được gặp, Tom. Khu này có yên tĩnh không?
+D: A|Yes, very quiet. There is a market two streets away.|Có, rất yên tĩnh. Có chợ cách hai con phố.
+D: B|That's great. Thanks for the information.|Tuyệt. Cảm ơn thông tin.
+D: A|Let me know if you need anything.|Cần gì cứ báo mình.
+D: B|I will. Thank you!|Mình sẽ báo. Cảm ơn!
+== rent|home|B1|Hỏi thuê căn hộ|Renting an apartment|Bạn gọi hỏi về căn hộ cho thuê.|You call about an apartment for rent.
+T: How much is the rent per month?|Giá thuê mỗi tháng bao nhiêu?
+T: Are utilities included?|Có gồm điện nước không?
+D: B|Hello, I'm calling about the apartment for rent.|Chào, mình gọi về căn hộ cho thuê.
+D: A|Yes, it's still available. It has two bedrooms.|Vâng, vẫn còn. Căn có hai phòng ngủ.
+D: B|How much is the rent per month?|Giá thuê mỗi tháng là bao nhiêu?
+D: A|Four hundred dollars.|Bốn trăm đô.
+D: B|Are utilities included?|Có gồm điện nước không?
+D: A|No, you pay for electricity and water.|Không, bạn tự trả điện nước.
+D: B|Could I see the apartment this weekend?|Cuối tuần này mình xem nhà được không?
+D: A|Sure. How about Saturday at ten?|Được. Thứ Bảy lúc mười giờ nhé?
+== repair|home|A2|Báo hỏng và nhờ sửa|Asking for a repair|Bồn rửa bếp nhà bạn bị rò nước.|Your kitchen sink is leaking.
+T: The sink is leaking.|Bồn rửa bị rò nước.
+T: When can he come?|Khi nào anh ấy đến được?
+D: B|Hello, the kitchen sink is leaking.|Chào, bồn rửa bếp bị rò nước.
+D: A|I'm sorry to hear that. Since when?|Tôi rất tiếc. Từ khi nào?
+D: B|Since this morning. There is water on the floor.|Từ sáng nay. Có nước trên sàn.
+D: A|Please turn off the water. I'll send a plumber.|Hãy khoá nước. Tôi sẽ cử thợ sửa ống nước.
+D: B|When can he come?|Khi nào anh ấy đến được?
+D: A|Tomorrow morning at nine.|Sáng mai lúc chín giờ.
+D: B|Thank you. I'll be at home.|Cảm ơn. Mình sẽ ở nhà.
+D: A|See you tomorrow.|Hẹn mai gặp.
+== teacher|school|A2|Hỏi giảng viên|Asking your teacher|Bạn hỏi thầy cô về bài tập chưa hiểu.|You ask your teacher about a homework question.
+T: I have a question about the homework.|Em có câu hỏi về bài tập.
+T: Could you explain it again?|Thầy giải thích lại được không?
+D: B|Excuse me, I have a question about the homework.|Xin lỗi, em có câu hỏi về bài tập.
+D: A|Of course. What is it?|Dĩ nhiên. Câu hỏi gì?
+D: B|I don't understand number three. Could you explain it again?|Em không hiểu câu ba. Thầy giải thích lại được không?
+D: A|Sure. First, read the text carefully.|Được. Trước tiên đọc kỹ đoạn văn.
+D: B|Oh, I see. When is the deadline?|À, em hiểu rồi. Hạn nộp khi nào ạ?
+D: A|Next Monday.|Thứ Hai tuần sau.
+D: B|Thank you very much.|Em cảm ơn thầy nhiều.
+D: A|You're welcome.|Không có gì.
+== course|school|A2|Đăng ký khoá học|Signing up for a course|Bạn đăng ký một khoá tiếng Anh buổi tối.|You sign up for an evening English course.
+T: I'd like to sign up for a course.|Mình muốn đăng ký khoá học.
+T: What time are the classes?|Lớp học vào mấy giờ?
+D: B|Hello, I'd like to sign up for an English course.|Chào, mình muốn đăng ký khoá tiếng Anh.
+D: A|Sure. What level are you?|Được. Trình độ của bạn là gì?
+D: B|Beginner.|Mới bắt đầu.
+D: A|We have a class on Monday and Wednesday evenings.|Có lớp tối thứ Hai và thứ Tư.
+D: B|What time are the classes?|Lớp học vào mấy giờ?
+D: A|From six to eight.|Từ sáu đến tám giờ.
+D: B|How much is the course?|Khoá học bao nhiêu tiền?
+D: A|It's two hundred dollars for two months.|Hai trăm đô cho hai tháng.

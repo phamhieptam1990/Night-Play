@@ -12,6 +12,8 @@ const count = (l) => {
   }
 };
 const VOCAB = { vi: "/ngoaingu/tu-vung/", en: "/en/ngoaingu/vocab/" };
+const PLAN = { vi: "/ngoaingu/lo-trinh/", en: "/en/ngoaingu/plans/" };
+const SIT = { vi: "/ngoaingu/tinh-huong/", en: "/en/ngoaingu/situations/" };
 const SRC = { vi: "/ngoaingu/nguon-du-lieu/", en: "/en/ngoaingu/sources/" };
 let COUNT = {},
   TOPICS = [];
@@ -24,6 +26,8 @@ try {
 const PAGES = [
   { tpl: "tpl.html", out: { vi: "landing/ngoaingu/index.html", en: "landing/en/ngoaingu/index.html" } },
   { tpl: "tpl-vocab.html", out: { vi: "landing/ngoaingu/tu-vung/index.html", en: "landing/en/ngoaingu/vocab/index.html" }, vocab: true },
+  { tpl: "tpl-plan.html", out: { vi: "landing/ngoaingu/lo-trinh/index.html", en: "landing/en/ngoaingu/plans/index.html" } },
+  { tpl: "tpl-sit.html", out: { vi: "landing/ngoaingu/tinh-huong/index.html", en: "landing/en/ngoaingu/situations/index.html" } },
   { tpl: "tpl-sources.html", out: { vi: "landing/ngoaingu/nguon-du-lieu/index.html", en: "landing/en/ngoaingu/sources/index.html" } },
 ];
 for (const pg of PAGES) {
@@ -35,6 +39,10 @@ for (const pg of PAGES) {
     d.other_vocab = VOCAB[l === "vi" ? "en" : "vi"];
     d["n.topics"] = String(TOPICS.length);
     d["n.words"] = String(TOPICS.reduce((a, t) => a + t.words.en.length, 0));
+    d.sit_path = SIT[l];
+    d.other_sit = SIT[l === "vi" ? "en" : "vi"];
+    d.plan_path = PLAN[l];
+    d.other_plan = PLAN[l === "vi" ? "en" : "vi"];
     d.sources_path = SRC[l];
     d.other_sources = SRC[l === "vi" ? "en" : "vi"];
     for (const k of ["en", "ja", "ko"]) d["n." + k] = (COUNT[k] || 0).toLocaleString(l === "vi" ? "vi-VN" : "en-US");

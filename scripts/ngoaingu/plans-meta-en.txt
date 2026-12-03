@@ -1,0 +1,38 @@
+# Bản tiếng Anh của tiêu đề, mục tiêu, nhiệm vụ, tiêu chí cho giao diện EN. Dòng: plan(7|30)|ngày|tiêu đề|mục tiêu|nhiệm vụ|tiêu chí1|tiêu chí2|...
+7|1|Greetings and self-introduction|Greet, say your name, home and job in 30 seconds|Introduce yourself for 30 seconds: name, home, job, then ask "How about you?". Record and listen back.|Say your name, home and job|Ask How about you|No pause over 3 seconds
+7|2|Numbers, time and prices|Hear and say numbers, times and prices smoothly|Read aloud 5 phone numbers, 5 prices and 3 times, then record.|Read at least 4 of 5 numbers correctly|Say 3 times correctly|Repeat no more than once
+7|3|Ordering and paying|Order, ask for water and pay with short polite phrases|Play the customer: order 1 dish and 1 drink, ask for water and pay. Record.|Cover ordering, a drink and paying|Use I'd like and please|Speak smoothly without rereading
+7|4|Asking directions|Ask for and understand basic directions|Ask for 3 places (station, bank, hospital) and repeat the directions in your own words.|Ask for all 3 places|Repeat left, right and straight correctly|Open with Excuse me
+7|5|Shopping and bargaining|Ask price and size, try on, bargain and decide|Role-play asking the price and size, bargaining and deciding to buy. Record.|Include a bargaining line|Include I'll take it|Ask for a size or to try it on
+7|6|Getting around and hotels|Check in, ask the check-out time and about transport|Role-play hotel check-in and asking the way to the airport. Record.|Give your name and the booking|Ask the check-out time|Ask about transport to the airport
+7|7|Asking for help and emergencies|Ask for help and handle problems, then review the week|Review the week: say 5 emergency phrases, then introduce yourself and order food in a continuous 2 minutes. Record.|Use Could you at least twice|Speak 2 minutes, no pause over 3 seconds|Recall the 5 emergency phrases
+30|1|Introducing yourself|Say 6 sentences about yourself|Say at least 6 sentences introducing yourself, record and listen back.|Six full sentences|No pause over 3 seconds|At most 2 basic mistakes
+30|2|Family|Talk about family in short sentences|Say 6 sentences about your family: how many people, who does what.|Mention how many people|Give the job or age of at least 2 people
+30|3|Your day|Tell your daily schedule with times|Tell your day in 6 sentences with times.|At least 4 times|Use at and by correctly
+30|4|Hobbies|Say likes and dislikes with a short reason|Say 6 sentences about hobbies, with both likes and dislikes.|Both like and dislike|At least 1 reason
+30|5|Asking and answering|Ask and answer the basic questions yourself|Ask and answer all 4 questions yourself, playing both roles.|Both asking and answering|Last time without looking
+30|6|Numbers, time, money|Read phone numbers, prices and times|Read 5 phone numbers, 5 prices and 3 times.|At most 1 mistake|Read smoothly without pauses
+30|7|Week 1 review: short sentences|Combine name, family, day and hobbies for 3 minutes|Speak for 3 minutes about yourself: name, family, a day, hobbies.|Full 3 minutes|No more than 3 pauses over 3 seconds
+30|8|Restaurant|Order, ask for water, pay|Role-play ordering 3 items and paying.|Ordering, asking for the bill and thanks|Use please
+30|9|Shopping|Ask price and size, bargain, decide|Role-play asking the size, bargaining and deciding to buy.|At least 1 bargaining line|One closing line
+30|10|Directions|Ask for 3 places and repeat directions|Ask for 3 places and repeat the directions.|Repeat the route correctly|Use Excuse me
+30|11|Hotel and airport|Check in and ask about the gate|Role-play hotel check-in and asking for the gate.|All 4 model sentences used|State your name clearly
+30|12|Phone calls and appointments|Call and set a date and time|Role-play a phone call to arrange a meeting.|Agree a clear day and time|Open and close the call politely
+30|13|Asking for help and apologizing|Use please and sorry at the right moments|Say 3 situations asking for help and 2 apologizing.|Use please at least twice|Use sorry at least twice
+30|14|Week 2 review: real situations|Role-play any 2 situations, 2 minutes each|Role-play any 2 situations from week 2, 2 minutes each.|No pause over 3 seconds|Cover the key idea in each situation
+30|15|Describing your job|Say workplace, duties and years|Describe your job in 6 sentences.|Workplace, duties and years|No pause over 3 seconds
+30|16|Meetings and opinions|Agree, doubt and suggest|Give 3 opinions about a work topic.|At least 1 agreement|At least 1 doubt|One suggestion
+30|17|Email and messages|Write and read aloud a short email|Write a 5-sentence email asking for something, then read it aloud.|Greeting, purpose, request and thanks|Read aloud smoothly
+30|18|Telling past stories|Use the past tense to tell about yesterday|Tell about yesterday in 6 sentences.|Past tense in at least 4 sentences|At least 1 negative past sentence
+30|19|Future plans|Talk about next week's plans|Say your plans for next week in 6 sentences.|Use will, going to and want to|No pause over 3 seconds
+30|20|Comparing and giving reasons|Compare two things and explain your choice|Compare two things and say why you choose one.|A comparison with better than|A reason with because|A contrast with but
+30|21|Week 3 review: work stories|Tell a work story for 3 minutes|Tell a work story for 3 minutes.|Full 3 minutes|Past tense and a reason
+30|22|Small talk|Start a chat with someone new|Role-play a 3 minute chat with someone you just met.|Ask How about you at least twice|Keep chatting for 3 minutes
+30|23|Follow-up questions|Keep a conversation going with follow-ups|A 5 minute conversation where you may only ask follow-up questions.|Keep going for 5 minutes|At least 4 different follow-up questions
+30|24|When you don't understand|Ask to repeat, slow down, ask meanings|Role-play hearing something hard and asking again 3 times.|Never silent, always able to ask again|Use Could you at least twice
+30|25|Feelings and congratulations|Congratulate and express feelings with emotion|Say 3 congratulations and 3 sentences about feelings.|Voice has emotion, not flat|At least 3 congratulations
+30|26|Opinions|State opinions with reasons|State an opinion on a topic with at least 2 reasons.|A clear opinion|At least 2 reasons
+30|27|Mock interview|Answer 4 common interview questions|Answer 4 interview questions in 3 to 4 sentences each.|Each answer is complete|No freezing over 3 seconds
+30|28|Free talk for 10 minutes|Speak continuously on a topic you choose|Talk for 10 minutes on any topic, with a friend or alone.|Full 10 minutes|Get through blanks with Let me think
+30|29|Record 3 minutes|Record, listen back, find repeated mistakes|Record 3 minutes freely, listen back, find 3 repeated mistakes.|Point out exactly 3 mistakes|Fix at least 1 when speaking again
+30|30|Wrap-up|Compare your Day 1 and Day 30 recordings|Listen to your Day 1 and Day 30 recordings, compare and name 3 improvements.|Name at least 3 concrete improvements|Use complete sentences

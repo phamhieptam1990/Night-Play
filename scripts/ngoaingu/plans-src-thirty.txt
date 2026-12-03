@@ -1,0 +1,450 @@
+# Lộ trình 30 ngày (EN). Cùng định dạng plans-src-seven.txt.
+== 1|intro|Tự giới thiệu|Nói 6 câu giới thiệu bản thân
+S: Hi, my name is Lan.|Chào, mình tên là Lan.
+S: I'm from Da Nang.|Mình đến từ Đà Nẵng.
+S: I work as a teacher.|Mình làm giáo viên.
+S: I'm learning English because I want a better job.|Mình học tiếng Anh vì muốn có việc tốt hơn.
+S: Nice to meet you!|Rất vui được gặp bạn!
+F: I ___ as a teacher.|Mình làm giáo viên.|work
+F: I'm learning English ___ I want a better job.|Mình học tiếng Anh vì muốn có việc tốt hơn.|because
+W: so,but
+D: A|Tell me about yourself.|Hãy giới thiệu về bạn.
+D: B|My name is Lan. I'm from Da Nang and I work as a teacher.|Mình là Lan, đến từ Đà Nẵng và làm giáo viên.
+D: A|Why are you learning English?|Sao bạn học tiếng Anh?
+D: B|Because I want to talk with foreigners.|Vì mình muốn nói chuyện với người nước ngoài.
+K: Nói ít nhất 6 câu tự giới thiệu, thu âm và nghe lại.
+C: Đủ 6 câu|Không dừng quá 3 giây|Tối đa 2 lỗi cơ bản
+== 2|family|Gia đình|Nói về người thân bằng câu ngắn
+S: I have a big family.|Gia đình mình đông người.
+S: My father is a driver.|Bố mình là tài xế.
+S: I have two brothers.|Mình có hai anh em trai.
+S: I live with my parents.|Mình sống với bố mẹ.
+S: I love my family.|Mình yêu gia đình mình.
+F: I ___ two brothers.|Mình có hai anh em trai.|have
+F: My father ___ a driver.|Bố mình là tài xế.|is
+W: has,are
+D: A|Do you have any brothers or sisters?|Bạn có anh chị em không?
+D: B|Yes, I have two brothers.|Có, mình có hai anh em trai.
+D: A|What does your father do?|Bố bạn làm nghề gì?
+D: B|He is a driver.|Ông ấy là tài xế.
+K: Nói 6 câu về gia đình bạn: bao nhiêu người, ai làm gì.
+C: Có số người trong nhà|Có nghề hoặc tuổi của ít nhất 2 người
+== 3|time|Một ngày của bạn|Kể lịch một ngày với giờ giấc
+S: I wake up at six.|Mình thức dậy lúc sáu giờ.
+S: I go to work by motorbike.|Mình đi làm bằng xe máy.
+S: I start work at eight.|Mình bắt đầu làm lúc tám giờ.
+S: I have lunch at noon.|Mình ăn trưa lúc mười hai giờ.
+S: I go home at five.|Mình về nhà lúc năm giờ.
+F: I wake ___ at six.|Mình thức dậy lúc sáu giờ.|up
+F: I go to work ___ motorbike.|Mình đi làm bằng xe máy.|by
+W: on,in
+D: A|What time do you wake up?|Bạn thức dậy lúc mấy giờ?
+D: B|I wake up at six.|Mình thức dậy lúc sáu giờ.
+D: A|How do you go to work?|Bạn đi làm bằng gì?
+D: B|I go to work by motorbike.|Mình đi làm bằng xe máy.
+K: Kể một ngày của bạn bằng 6 câu có giờ.
+C: Có ít nhất 4 mốc giờ|Dùng đúng at và by
+== 4|hobbies|Sở thích|Nói thích và không thích, kèm lý do ngắn
+S: I like reading books.|Mình thích đọc sách.
+S: I don't like cold weather.|Mình không thích trời lạnh.
+S: In my free time, I watch movies.|Lúc rảnh mình xem phim.
+S: I really enjoy cooking.|Mình rất thích nấu ăn.
+S: It makes me happy.|Nó làm mình vui.
+F: I ___ reading books.|Mình thích đọc sách.|like
+F: I ___ like cold weather.|Mình không thích trời lạnh.|don't
+W: not,doesn't
+D: A|What do you like to do?|Bạn thích làm gì?
+D: B|I like reading books and cooking.|Mình thích đọc sách và nấu ăn.
+D: A|Do you like sports?|Bạn có thích thể thao không?
+D: B|Not really. I don't like running.|Không hẳn. Mình không thích chạy bộ.
+K: Nói 6 câu về sở thích, có cả thích và không thích.
+C: Có cả câu thích và không thích|Có ít nhất 1 lý do
+== 5|smalltalk|Hỏi và đáp thông tin|Tự hỏi và tự trả lời các câu cơ bản
+S: What is your name?|Bạn tên là gì?
+S: Where are you from?|Bạn đến từ đâu?
+S: What do you do?|Bạn làm nghề gì?
+S: How old are you?|Bạn bao nhiêu tuổi?
+S: Why do you learn English?|Sao bạn học tiếng Anh?
+F: ___ are you from?|Bạn đến từ đâu?|Where
+F: What do you ___?|Bạn làm nghề gì?|do
+W: does,Who
+D: A|What is your name?|Bạn tên là gì?
+D: B|My name is Nam. What is your name?|Mình tên là Nam. Còn bạn?
+D: A|I'm Anna. Where are you from?|Mình là Anna. Bạn đến từ đâu?
+D: B|I'm from Hue. And you?|Mình đến từ Huế. Còn bạn?
+K: Tự hỏi và tự trả lời đủ 4 câu, nói cả hai vai.
+C: Nói cả hỏi lẫn đáp|Không nhìn bài khi nói lần cuối
+== 6|numbers|Số, giờ, tiền|Đọc số điện thoại, giá và giờ
+S: It's eight o'clock.|Bây giờ là tám giờ.
+S: How much is this?|Cái này bao nhiêu?
+S: It's ten dollars.|Giá mười đô.
+S: My number is zero nine one two.|Số của mình là không chín một hai.
+S: It's half past three.|Ba giờ rưỡi.
+F: How ___ is this?|Cái này bao nhiêu?|much
+F: It's half ___ three.|Ba giờ rưỡi.|past
+W: after,many
+D: A|What time is it?|Mấy giờ rồi?
+D: B|It's half past three.|Ba giờ rưỡi.
+D: A|And how much is the ticket?|Còn vé bao nhiêu?
+D: B|It's ten dollars.|Mười đô.
+K: Đọc 5 số điện thoại, 5 mức giá, 3 mốc giờ.
+C: Sai không quá 1 chỗ|Đọc trơn không ngắt quãng
+== 7|verbs|Ôn tuần 1: xây câu ngắn|Ghép tên, gia đình, một ngày, sở thích thành 3 phút liên tục
+S: My name is Minh.|Mình tên là Minh.
+S: I have a small family.|Gia đình mình nhỏ.
+S: I wake up at six every day.|Mỗi ngày mình thức dậy lúc sáu giờ.
+S: I like playing guitar.|Mình thích chơi ghi-ta.
+S: How about you?|Còn bạn thì sao?
+F: I ___ up at six every day.|Mỗi ngày mình thức dậy lúc sáu giờ.|wake
+F: I like ___ guitar.|Mình thích chơi ghi-ta.|playing
+W: play,played
+D: A|Hi! Tell me about yourself.|Chào! Hãy kể về bạn.
+D: B|My name is Minh. I have a small family.|Mình là Minh. Gia đình mình nhỏ.
+D: A|What do you do every day?|Mỗi ngày bạn làm gì?
+D: B|I wake up at six and I like playing guitar. How about you?|Mình dậy lúc sáu giờ và thích chơi ghi-ta. Còn bạn?
+K: Nói liên tục 3 phút về bản thân: tên, gia đình, một ngày, sở thích.
+C: Đủ 3 phút|Dừng quá 3 giây không quá 3 lần
+== 8|food|Nhà hàng|Gọi món, xin nước, thanh toán
+S: Can I see the menu, please?|Cho mình xem thực đơn.
+S: I'd like a coffee and a sandwich.|Cho mình cà phê và bánh mì kẹp.
+S: Can I have some water?|Cho mình xin nước.
+S: It was delicious!|Ngon lắm!
+S: Can I have the bill, please?|Cho mình thanh toán.
+F: I'd ___ a coffee.|Cho mình một ly cà phê.|like
+F: Can I ___ the bill, please?|Cho mình thanh toán.|have
+W: want,see
+D: A|Are you ready to order?|Bạn gọi món chưa?
+D: B|Yes, I'd like a coffee and a sandwich, please.|Rồi, cho mình cà phê và bánh mì kẹp.
+D: A|Anything else?|Bạn cần gì nữa không?
+D: B|No, that's all. Can I have the bill, please?|Không, thế thôi. Cho mình thanh toán.
+K: Nhập vai gọi 3 món và thanh toán.
+C: Có đủ gọi món, hỏi hoá đơn, cảm ơn|Dùng please
+== 9|shopping|Mua sắm|Hỏi giá, hỏi cỡ, trả giá, chốt mua
+S: How much is this shirt?|Cái áo này bao nhiêu?
+S: Do you have a smaller size?|Bạn có cỡ nhỏ hơn không?
+S: It's too expensive.|Đắt quá.
+S: Can I get a discount?|Giảm giá được không?
+S: OK, I'll take it.|Được, mình lấy.
+F: Do you ___ a smaller size?|Bạn có cỡ nhỏ hơn không?|have
+F: Can I get a ___?|Giảm giá được không?|discount
+W: price,sale
+D: A|Can I help you?|Tôi giúp gì được bạn?
+D: B|Yes, do you have a smaller size?|Vâng, bạn có cỡ nhỏ hơn không?
+D: A|Here you go. It's thirty dollars.|Đây ạ. Ba mươi đô.
+D: B|It's too expensive. Can I get a discount?|Đắt quá. Giảm giá được không?
+K: Nhập vai hỏi cỡ, trả giá, quyết định mua.
+C: Có ít nhất 1 câu trả giá|Có 1 câu chốt mua
+== 10|directions|Hỏi đường|Hỏi 3 địa điểm và nhắc lại chỉ dẫn
+S: Excuse me, where is the bank?|Xin lỗi, ngân hàng ở đâu?
+S: Is it far from here?|Chỗ đó có xa không?
+S: Go straight.|Đi thẳng.
+S: Turn left at the corner.|Rẽ trái ở góc đường.
+S: It's on your right.|Nó ở bên phải bạn.
+F: Turn ___ at the corner.|Rẽ trái ở góc đường.|left
+F: Is it ___ from here?|Chỗ đó có xa không?|far
+W: near,right
+D: B|Excuse me, where is the bank?|Xin lỗi, ngân hàng ở đâu?
+D: A|Go straight and turn left at the corner.|Đi thẳng và rẽ trái ở góc đường.
+D: B|Is it far from here?|Chỗ đó có xa không?
+D: A|No, it's on your right.|Không, nó ở bên phải bạn.
+K: Hỏi đường 3 địa điểm và nhắc lại chỉ dẫn.
+C: Nhắc lại đúng hướng đi|Dùng Excuse me
+== 11|hotel|Khách sạn và sân bay|Nhận phòng và hỏi cổng bay
+S: I have a reservation.|Mình đã đặt phòng.
+S: Where is gate five?|Cổng số năm ở đâu?
+S: What time is check-out?|Mấy giờ trả phòng?
+S: Can I have a window seat?|Cho mình ghế cạnh cửa sổ.
+S: Here is my passport.|Hộ chiếu của mình đây.
+F: Where is gate ___?|Cổng số năm ở đâu?|five
+F: Can I have a window ___?|Cho mình ghế cạnh cửa sổ.|seat
+W: room,six
+D: A|Good evening. Do you have a reservation?|Chào buổi tối. Bạn đã đặt phòng chưa?
+D: B|Yes, I have a reservation. Here is my passport.|Rồi, mình đã đặt. Hộ chiếu của mình đây.
+D: A|Thank you. Check-out is at noon.|Cảm ơn. Trả phòng lúc mười hai giờ.
+D: B|Thanks. Where is the airport bus?|Cảm ơn. Xe buýt sân bay ở đâu?
+K: Nhập vai check-in khách sạn và hỏi cổng bay.
+C: Có đủ 4 câu mẫu trong hội thoại|Nói rõ tên khi đặt phòng
+== 12|tech|Gọi điện và hẹn lịch|Gọi điện, hẹn ngày giờ
+S: Hello, this is Tuan.|Xin chào, Tuấn đây.
+S: Can I speak to Anna?|Cho mình nói chuyện với Anna.
+S: Are you free on Friday?|Thứ Sáu bạn rảnh không?
+S: Let's meet at three.|Gặp nhau lúc ba giờ nhé.
+S: See you then!|Hẹn gặp lúc đó!
+F: Are you ___ on Friday?|Thứ Sáu bạn rảnh không?|free
+F: Let's ___ at three.|Gặp nhau lúc ba giờ nhé.|meet
+W: busy,see
+D: B|Hello, this is Tuan. Can I speak to Anna?|Xin chào, Tuấn đây. Cho mình nói chuyện với Anna.
+D: A|Speaking. Hi, Tuan!|Anna đây. Chào Tuấn!
+D: B|Are you free on Friday?|Thứ Sáu bạn rảnh không?
+D: A|Yes! Let's meet at three.|Có! Gặp nhau lúc ba giờ nhé.
+K: Nhập vai gọi điện hẹn gặp.
+C: Chốt được ngày và giờ rõ ràng|Mở đầu và kết thúc cuộc gọi lịch sự
+== 13|greet|Nhờ giúp và xin lỗi|Dùng please và sorry đúng lúc
+S: Could you help me, please?|Bạn giúp mình được không?
+S: Sorry, I'm late.|Xin lỗi, mình đến muộn.
+S: No problem.|Không sao đâu.
+S: Could you repeat that, please?|Bạn nhắc lại được không?
+S: Thank you so much.|Cảm ơn bạn nhiều.
+F: ___ you help me, please?|Bạn giúp mình được không?|Could
+F: Sorry, I'm ___.|Xin lỗi, mình đến muộn.|late
+W: Can't,early
+D: B|Excuse me, could you help me, please?|Xin lỗi, bạn giúp mình được không?
+D: A|Sure. What do you need?|Được. Bạn cần gì?
+D: B|Could you repeat that, please? Sorry, I didn't understand.|Bạn nhắc lại được không? Xin lỗi, mình chưa hiểu.
+D: A|No problem.|Không sao.
+K: Nói 3 tình huống nhờ giúp và 2 tình huống xin lỗi.
+C: Dùng please ít nhất 2 lần|Dùng sorry ít nhất 2 lần
+== 14|smalltalk|Ôn tuần 2: tình huống thực tế|Nhập vai 2 tình huống bất kỳ, mỗi tình huống 2 phút
+S: Can I see the menu, please?|Cho mình xem thực đơn.
+S: Excuse me, where is the station?|Xin lỗi, nhà ga ở đâu?
+S: How much is this?|Cái này bao nhiêu?
+S: Thank you so much!|Cảm ơn bạn nhiều!
+F: Excuse ___, where is the station?|Xin lỗi, nhà ga ở đâu?|me
+F: ___ I see the menu, please?|Cho mình xem thực đơn.|Can
+W: you,Do
+D: A|Welcome! Can I help you?|Chào mừng! Tôi giúp gì được bạn?
+D: B|Hi! Can I see the menu, please?|Chào! Cho mình xem thực đơn.
+D: A|Here you go.|Của bạn đây.
+D: B|Thank you so much! Excuse me, where is the station?|Cảm ơn nhiều! Xin lỗi, nhà ga ở đâu?
+K: Đóng vai 2 tình huống bất kỳ của tuần 2, mỗi tình huống 2 phút.
+C: Không dừng quá 3 giây|Nói đủ ý trong mỗi tình huống
+== 15|work|Giới thiệu công việc|Nói nơi làm, nhiệm vụ, số năm
+S: I work at a travel company.|Mình làm ở một công ty du lịch.
+S: I'm responsible for customer service.|Mình phụ trách chăm sóc khách hàng.
+S: I work with a small team.|Mình làm việc với một nhóm nhỏ.
+S: I've worked here for three years.|Mình làm ở đây ba năm rồi.
+S: I like my job.|Mình thích công việc của mình.
+F: I've worked here ___ three years.|Mình làm ở đây ba năm rồi.|for
+F: I'm ___ for customer service.|Mình phụ trách chăm sóc khách hàng.|responsible
+W: since,able
+D: A|What do you do?|Bạn làm nghề gì?
+D: B|I work at a travel company. I'm responsible for customer service.|Mình làm ở công ty du lịch, phụ trách chăm sóc khách hàng.
+D: A|How long have you worked there?|Bạn làm ở đó bao lâu rồi?
+D: B|I've worked here for three years.|Mình làm ở đây ba năm rồi.
+K: Giới thiệu công việc bằng 6 câu.
+C: Có nơi làm, nhiệm vụ, số năm|Không dừng quá 3 giây
+== 16|jobs|Họp và nêu ý kiến|Đồng ý, không chắc, đề xuất
+S: I think we should start earlier.|Mình nghĩ ta nên bắt đầu sớm hơn.
+S: I agree with you.|Mình đồng ý với bạn.
+S: I'm not sure about that.|Mình chưa chắc về điều đó.
+S: Let me explain.|Để mình giải thích.
+S: That's a good idea.|Ý hay đấy.
+F: I ___ we should start earlier.|Mình nghĩ ta nên bắt đầu sớm hơn.|think
+F: I ___ with you.|Mình đồng ý với bạn.|agree
+W: say,agrees
+D: A|I think we should start the project next week.|Mình nghĩ ta nên bắt đầu dự án tuần sau.
+D: B|I'm not sure about that. Let me explain.|Mình chưa chắc. Để mình giải thích.
+D: A|OK, go ahead.|Được, bạn nói đi.
+D: B|I think we should start earlier. That's a good idea, right?|Mình nghĩ ta nên bắt đầu sớm hơn. Ý hay chứ?
+K: Đưa 3 ý kiến về một chủ đề công việc.
+C: Có ít nhất 1 câu đồng ý|Có ít nhất 1 câu không chắc|Có 1 câu đề xuất
+== 17|tech|Email và tin nhắn|Viết và đọc to một email ngắn
+S: Hi Anna, I hope you're well.|Chào Anna, mong bạn khoẻ.
+S: I'm writing to ask about the meeting.|Mình viết để hỏi về cuộc họp.
+S: Could you send me the report?|Bạn gửi mình báo cáo được không?
+S: I need it by Friday.|Mình cần nó trước thứ Sáu.
+S: Thanks and best regards.|Cảm ơn và trân trọng.
+F: I'm ___ to ask about the meeting.|Mình viết để hỏi về cuộc họp.|writing
+F: I need it ___ Friday.|Mình cần nó trước thứ Sáu.|by
+W: on,at
+D: A|Did you send the email?|Bạn gửi email chưa?
+D: B|Yes, I asked Anna to send me the report.|Rồi, mình nhờ Anna gửi báo cáo.
+D: A|When do you need it?|Bạn cần khi nào?
+D: B|I need it by Friday.|Mình cần trước thứ Sáu.
+K: Viết 1 email 5 câu xin một thứ gì đó rồi đọc to.
+C: Có chào, mục đích, đề nghị, cảm ơn|Đọc to trơn tru
+== 18|time|Kể chuyện quá khứ|Dùng thì quá khứ để kể hôm qua
+S: Yesterday, I went to the market.|Hôm qua mình đi chợ.
+S: I met my friend there.|Mình gặp bạn ở đó.
+S: We had coffee.|Tụi mình uống cà phê.
+S: It was great.|Vui lắm.
+S: I didn't like the traffic.|Mình không thích kẹt xe.
+F: Yesterday, I ___ to the market.|Hôm qua mình đi chợ.|went
+F: I ___ like the traffic.|Mình không thích kẹt xe.|didn't
+W: go,don't
+D: A|What did you do yesterday?|Hôm qua bạn làm gì?
+D: B|I went to the market and I met my friend.|Mình đi chợ và gặp bạn.
+D: A|Did you have fun?|Bạn có vui không?
+D: B|Yes, it was great. We had coffee.|Có, vui lắm. Tụi mình uống cà phê.
+K: Kể chuyện hôm qua bằng 6 câu.
+C: Dùng đúng quá khứ ít nhất 4 câu|Có ít nhất 1 câu phủ định quá khứ
+== 19|travel|Kế hoạch tương lai|Nói kế hoạch tuần tới
+S: Tomorrow, I will call my boss.|Ngày mai mình sẽ gọi sếp.
+S: I'm going to visit my parents.|Mình sắp về thăm bố mẹ.
+S: Next month, I want to start a course.|Tháng sau mình muốn học một khoá.
+S: I hope I pass the test.|Mình hy vọng đỗ bài thi.
+S: I'm excited.|Mình háo hức.
+F: Tomorrow, I ___ call my boss.|Ngày mai mình sẽ gọi sếp.|will
+F: I'm ___ to visit my parents.|Mình sắp về thăm bố mẹ.|going
+W: want,go
+D: A|What are your plans for next week?|Kế hoạch tuần tới của bạn là gì?
+D: B|I'm going to visit my parents.|Mình sắp về thăm bố mẹ.
+D: A|And next month?|Còn tháng sau?
+D: B|I want to start a course. I hope I pass the test.|Mình muốn học một khoá. Mình hy vọng đỗ bài thi.
+K: Nói kế hoạch tuần tới bằng 6 câu.
+C: Dùng will, going to và want to|Không dừng quá 3 giây
+== 20|adjectives|So sánh và nêu lý do|So sánh 2 thứ và giải thích lựa chọn
+S: This phone is better than that one.|Điện thoại này tốt hơn cái kia.
+S: I like it because it's fast.|Mình thích vì nó nhanh.
+S: It's cheaper, but the camera is not good.|Nó rẻ hơn nhưng camera không tốt.
+S: That's why I choose this one.|Vì vậy mình chọn cái này.
+S: I'm happy with it.|Mình hài lòng với nó.
+F: This is ___ than that one.|Cái này tốt hơn cái kia.|better
+F: I like it ___ it's fast.|Mình thích vì nó nhanh.|because
+W: so,best
+D: A|Which phone do you like?|Bạn thích điện thoại nào?
+D: B|I like this one because it's fast.|Mình thích cái này vì nó nhanh.
+D: A|But it's more expensive.|Nhưng nó đắt hơn.
+D: B|It's cheaper, but the camera is not good. That's why I choose this one.|Nó rẻ hơn nhưng camera không tốt. Vì vậy mình chọn cái này.
+K: So sánh 2 thứ và nói lý do chọn.
+C: Có so sánh better than|Có lý do với because|Có câu đối lập với but
+== 21|work|Ôn tuần 3: kể chuyện công việc|Kể một câu chuyện công việc 3 phút
+S: Last week, I had a big meeting.|Tuần trước mình có một cuộc họp lớn.
+S: I was nervous because it was important.|Mình lo vì nó quan trọng.
+S: I explained my plan.|Mình trình bày kế hoạch.
+S: My boss liked it.|Sếp thích nó.
+S: Next time, I will be ready.|Lần sau mình sẽ sẵn sàng.
+F: I ___ nervous because it was important.|Mình lo vì nó quan trọng.|was
+F: Next time, I ___ be ready.|Lần sau mình sẽ sẵn sàng.|will
+W: is,am
+D: A|How was your meeting?|Cuộc họp của bạn thế nào?
+D: B|It was great. I explained my plan and my boss liked it.|Rất tốt. Mình trình bày kế hoạch và sếp thích.
+D: A|Were you nervous?|Bạn có lo không?
+D: B|Yes, because it was important. Next time, I will be ready.|Có, vì nó quan trọng. Lần sau mình sẽ sẵn sàng.
+K: Kể một câu chuyện công việc 3 phút.
+C: Đủ 3 phút|Có quá khứ và lý do
+== 22|smalltalk|Small talk|Bắt chuyện với người mới gặp
+S: Hi, how's it going?|Chào, dạo này sao rồi?
+S: Nice weather today!|Hôm nay trời đẹp nhỉ!
+S: What did you do on the weekend?|Cuối tuần bạn làm gì?
+S: How about you?|Còn bạn thì sao?
+S: See you later!|Hẹn gặp lại!
+F: ___ about you?|Còn bạn thì sao?|How
+F: Nice ___ today!|Hôm nay trời đẹp nhỉ!|weather
+W: whether,What
+D: A|Hi, how's it going?|Chào, dạo này sao rồi?
+D: B|Good, thanks! Nice weather today, isn't it?|Ổn, cảm ơn! Hôm nay trời đẹp nhỉ?
+D: A|Yes! What did you do on the weekend?|Ừ! Cuối tuần bạn làm gì?
+D: B|I stayed home and rested. How about you?|Mình ở nhà nghỉ ngơi. Còn bạn?
+K: Nhập vai trò chuyện 3 phút với người mới gặp.
+C: Hỏi lại How about you ít nhất 2 lần|Trò chuyện đủ 3 phút
+== 23|smalltalk|Hỏi tiếp để kéo dài|Duy trì hội thoại bằng câu hỏi tiếp
+S: Really? What happened?|Thật sao? Chuyện gì xảy ra?
+S: Why is that?|Tại sao vậy?
+S: Tell me more.|Kể thêm đi.
+S: That sounds interesting!|Nghe thú vị đấy!
+S: What about you?|Còn bạn?
+F: Tell me ___.|Kể thêm đi.|more
+F: That ___ interesting!|Nghe thú vị đấy!|sounds
+W: sound,most
+D: A|I went to Da Lat last week.|Tuần trước mình đi Đà Lạt.
+D: B|Really? What happened?|Thật sao? Có chuyện gì?
+D: A|It rained a lot.|Trời mưa rất nhiều.
+D: B|Why is that? Tell me more.|Sao vậy? Kể thêm đi.
+K: Hội thoại 5 phút, bạn chỉ được hỏi tiếp.
+C: Duy trì đủ 5 phút|Dùng ít nhất 4 câu hỏi tiếp khác nhau
+== 24|school|Khi chưa hiểu|Hỏi lại, nhờ nói chậm, hỏi nghĩa từ
+S: Sorry, could you repeat that?|Xin lỗi, bạn nhắc lại được không?
+S: Could you speak more slowly?|Bạn nói chậm hơn được không?
+S: What does deadline mean?|Deadline nghĩa là gì?
+S: Do you mean the last day?|Ý bạn là ngày cuối cùng à?
+S: Oh, I see.|À, mình hiểu rồi.
+F: Could you speak more ___?|Bạn nói chậm hơn được không?|slowly
+F: What does deadline ___?|Deadline nghĩa là gì?|mean
+W: slow,say
+D: A|The deadline is next Monday.|Hạn chót là thứ Hai tuần sau.
+D: B|Sorry, could you repeat that? What does deadline mean?|Xin lỗi, bạn nhắc lại được không? Deadline nghĩa là gì?
+D: A|It's the last day to finish.|Là ngày cuối để hoàn thành.
+D: B|Oh, I see. Thank you!|À, mình hiểu rồi. Cảm ơn!
+K: Nhập vai nghe câu khó và hỏi lại 3 lần.
+C: Không im lặng, luôn hỏi lại được|Dùng Could you ít nhất 2 lần
+== 25|feelings|Cảm xúc và lời chúc|Chúc mừng và nói cảm xúc với giọng có cảm xúc
+S: Congratulations!|Chúc mừng!
+S: That's great news!|Tin tuyệt quá!
+S: I'm so happy for you.|Mình mừng cho bạn.
+S: I'm really tired today.|Hôm nay mình rất mệt.
+S: But I'm excited.|Nhưng mình háo hức.
+F: I'm so happy ___ you.|Mình mừng cho bạn.|for
+F: That's great ___!|Tin tuyệt quá!|news
+W: new,of
+D: A|I got the job!|Mình nhận được việc rồi!
+D: B|Congratulations! That's great news!|Chúc mừng! Tin tuyệt quá!
+D: A|Thank you! I'm really excited.|Cảm ơn! Mình rất háo hức.
+D: B|I'm so happy for you.|Mình mừng cho bạn.
+K: Nói 3 câu chúc mừng và 3 câu về cảm xúc.
+C: Giọng có cảm xúc, không đọc đều đều|Có ít nhất 3 câu chúc mừng
+== 26|adjectives|Quan điểm|Nêu ý kiến kèm lý do
+S: In my opinion, learning online is good.|Theo mình, học online là tốt.
+S: I agree because it saves time.|Mình đồng ý vì nó tiết kiệm thời gian.
+S: I disagree. I think we need practice.|Mình không đồng ý. Mình nghĩ cần luyện tập.
+S: It depends on the person.|Còn tuỳ từng người.
+S: That's my view.|Đó là quan điểm của mình.
+F: In my ___, learning online is good.|Theo mình, học online là tốt.|opinion
+F: It ___ on the person.|Còn tuỳ từng người.|depends
+W: depend,view
+D: A|Do you think learning online is good?|Bạn nghĩ học online có tốt không?
+D: B|In my opinion, yes. It saves time.|Theo mình là có. Nó tiết kiệm thời gian.
+D: A|But some people disagree.|Nhưng có người không đồng ý.
+D: B|It depends on the person. That's my view.|Còn tuỳ từng người. Đó là quan điểm của mình.
+K: Nêu quan điểm về 1 chủ đề, có ít nhất 2 lý do.
+C: Có ý kiến rõ ràng|Có ít nhất 2 lý do
+== 27|jobs|Phỏng vấn giả lập|Trả lời 4 câu phỏng vấn thường gặp
+S: Tell me about yourself.|Hãy giới thiệu về bạn.
+S: My strength is I learn fast.|Điểm mạnh của mình là học nhanh.
+S: I want this job because I like challenges.|Mình muốn việc này vì mình thích thử thách.
+S: Do you have any questions?|Bạn có câu hỏi nào không?
+S: Thank you for your time.|Cảm ơn bạn đã dành thời gian.
+F: My ___ is I learn fast.|Điểm mạnh của mình là học nhanh.|strength
+F: I like ___.|Mình thích thử thách.|challenges
+W: challenge,weakness
+D: A|Tell me about yourself.|Hãy giới thiệu về bạn.
+D: B|My name is Hoa and I'm a designer.|Mình là Hoa, mình làm thiết kế.
+D: A|Why do you want this job?|Sao bạn muốn công việc này?
+D: B|Because I like challenges. Thank you for your time.|Vì mình thích thử thách. Cảm ơn bạn đã dành thời gian.
+K: Trả lời 4 câu phỏng vấn, mỗi câu 3 đến 4 câu.
+C: Mỗi câu trả lời đủ ý|Không đứng hình quá 3 giây
+== 28|smalltalk|Hội thoại tự do 10 phút|Nói liền mạch về chủ đề tự chọn
+S: Hi, how are you today?|Chào, hôm nay bạn thế nào?
+S: I'm good. I'm learning English.|Mình ổn. Mình đang học tiếng Anh.
+S: What do you like about it?|Bạn thích điều gì ở đó?
+S: I like meeting new people.|Mình thích gặp người mới.
+S: Let me think.|Để mình nghĩ đã.
+F: Let me ___.|Để mình nghĩ đã.|think
+F: I like meeting new ___.|Mình thích gặp người mới.|people
+W: thinks,persons
+D: A|Hi, how are you today?|Chào, hôm nay bạn thế nào?
+D: B|I'm good. I'm learning English. How about you?|Mình ổn. Mình đang học tiếng Anh. Còn bạn?
+D: A|I work in marketing.|Mình làm marketing.
+D: B|What do you like about it?|Bạn thích điều gì ở đó?
+K: Nói chuyện 10 phút, chủ đề tự chọn, với một người bạn hoặc tự nói.
+C: Đủ 10 phút|Tự xoay xở khi bí bằng Let me think
+== 29|tech|Ghi âm 3 phút|Ghi âm, nghe lại, tìm lỗi lặp
+S: Today I will talk about my week.|Hôm nay mình sẽ nói về tuần của mình.
+S: On Saturday, I met my friends.|Thứ Bảy mình gặp bạn bè.
+S: It was fun.|Vui lắm.
+S: Next week, I will practice more.|Tuần sau mình sẽ luyện nhiều hơn.
+S: That's all. Thank you.|Hết rồi. Cảm ơn.
+F: Today I ___ talk about my week.|Hôm nay mình sẽ nói về tuần của mình.|will
+F: On Saturday, I ___ my friends.|Thứ Bảy mình gặp bạn bè.|met
+W: meet,meeting
+D: A|Are you ready to record?|Bạn sẵn sàng ghi âm chưa?
+D: B|Yes. Today I will talk about my week.|Rồi. Hôm nay mình sẽ nói về tuần của mình.
+D: A|Great. Start when you are ready.|Tốt. Bắt đầu khi bạn sẵn sàng.
+D: B|On Saturday, I met my friends. It was fun.|Thứ Bảy mình gặp bạn bè. Vui lắm.
+K: Ghi âm 3 phút tự do, nghe lại, tìm 3 lỗi lặp lại.
+C: Chỉ ra đúng 3 lỗi|Sửa được ít nhất 1 lỗi khi nói lại
+== 30|feelings|Tổng kết|So sánh bản ghi âm Ngày 1 và Ngày 30
+S: Thirty days ago, I could speak a few sentences.|Ba mươi ngày trước mình chỉ nói được vài câu.
+S: Now I can talk about my day and my work.|Giờ mình nói được về ngày của mình và công việc.
+S: I'm still making mistakes.|Mình vẫn còn mắc lỗi.
+S: But I feel more confident.|Nhưng mình tự tin hơn.
+S: I will keep practicing.|Mình sẽ tiếp tục luyện tập.
+F: I feel more ___.|Mình tự tin hơn.|confident
+F: I will keep ___.|Mình sẽ tiếp tục luyện tập.|practicing
+W: confidence,practice
+D: A|How do you feel after thirty days?|Sau ba mươi ngày bạn thấy thế nào?
+D: B|I feel more confident. Now I can talk about my day and my work.|Mình tự tin hơn. Giờ mình nói được về ngày và công việc.
+D: A|Do you still make mistakes?|Bạn còn mắc lỗi không?
+D: B|Yes, but I will keep practicing.|Còn, nhưng mình sẽ tiếp tục luyện tập.
+K: Nghe bản ghi âm Ngày 1 và Ngày 30, so sánh, nói 3 điểm tiến bộ.
+C: Nói được ít nhất 3 điểm tiến bộ cụ thể|Nói bằng câu hoàn chỉnh

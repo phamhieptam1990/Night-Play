@@ -1,0 +1,418 @@
+# KO 30 ngày: bản dịch từng dòng của plans-src-thirty.txt. S: câu|romanization|nghĩa Việt thay thế (tuỳ chọn). F: câu có ___|đáp án|nghĩa Việt thay thế (tuỳ chọn). D: câu||nghĩa Việt thay thế (tuỳ chọn).
+== 1
+S: 안녕하세요, 저는 란이에요.|annyeonghaseyo, jeoneun ranieyo
+S: 다낭에서 왔어요.|danangeseo wasseoyo
+S: 저는 교사로 일해요.|jeoneun gyosaro ilhaeyo
+S: 더 좋은 일을 하고 싶어서 한국어를 배워요.|deo joeun ireul hago sipeoseo hangugeoreul baewoyo|Mình học tiếng Hàn vì muốn có việc tốt hơn.
+S: 만나서 반가워요!|manaseo bangawoyo
+F: 저는 교사로 ___.|일해요
+F: 더 좋은 일을 하고 싶___ 한국어를 배워요.|어서|Mình học tiếng Hàn vì muốn có việc tốt hơn.
+W: 지만,으면
+D: A|자기소개 해 주세요.
+D: B|저는 란이에요. 다낭에서 왔고 교사로 일해요.
+D: A|왜 한국어를 배워요?||Sao bạn học tiếng Hàn?
+D: B|외국 사람과 이야기하고 싶어서요.
+== 2
+S: 우리 가족은 대가족이에요.|uri gajogeun daegajogieyo
+S: 아버지는 운전기사예요.|abeojineun unjeongisayeyo
+S: 남자 형제가 두 명 있어요.|namja hyeongjega du myeong isseoyo
+S: 부모님과 같이 살아요.|bumonimgwa gachi sarayo
+S: 가족을 사랑해요.|gajogeul saranghaeyo
+F: 남자 형제가 두 명 ___.|있어요
+F: 아버지는 운전기사___.|예요
+W: 없어요,이에요
+D: A|형제가 있어요?
+D: B|네, 남자 형제가 두 명 있어요.
+D: A|아버지는 무슨 일을 하세요?
+D: B|운전기사세요.
+== 3
+S: 여섯 시에 일어나요.|yeoseot sie ireonayo
+S: 오토바이로 출근해요.|otobairo chulgeunhaeyo
+S: 여덟 시에 일을 시작해요.|yeodeol sie ireul sijakaeyo
+S: 열두 시에 점심을 먹어요.|yeoldu sie jeomsimeul meogeoyo
+S: 다섯 시에 집에 가요.|daseot sie jibe gayo
+F: 여섯 시에 ___.|일어나요
+F: 오토바이___ 출근해요.|로
+W: 자요,에서
+D: A|몇 시에 일어나요?
+D: B|여섯 시에 일어나요.
+D: A|어떻게 출근해요?
+D: B|오토바이로 출근해요.
+== 4
+S: 책 읽는 것을 좋아해요.|chaek ingneun geoseul joahaeyo
+S: 추운 날씨는 안 좋아해요.|chuun nalssineun an joahaeyo
+S: 시간이 있을 때 영화를 봐요.|sigani isseul ttae yeonghwareul bwayo
+S: 요리를 정말 좋아해요.|yorireul jeongmal joahaeyo
+S: 기분이 좋아져요.|gibuni joajyeoyo
+F: 책 읽는 것을 ___.|좋아해요
+F: 추운 날씨는 ___ 좋아해요.|안
+W: 잘,못
+D: A|뭘 좋아해요?
+D: B|책 읽기와 요리를 좋아해요.
+D: A|운동은 좋아해요?
+D: B|별로요. 달리기는 안 좋아해요.
+== 5
+S: 이름이 뭐예요?|ireumi mwoyeyo
+S: 어디에서 왔어요?|eodieseo wasseoyo
+S: 무슨 일을 해요?|museun ireul haeyo
+S: 몇 살이에요?|myeot sarieyo
+S: 왜 한국어를 배워요?|wae hangugeoreul baewoyo|Sao bạn học tiếng Hàn?
+F: ___에서 왔어요?|어디
+F: 무슨 일을 ___?|해요
+W: 누구,언제
+D: A|이름이 뭐예요?
+D: B|저는 남이에요. 이름이 뭐예요?
+D: A|저는 안나예요. 어디에서 왔어요?
+D: B|후에에서 왔어요. 당신은요?
+== 6
+S: 여덟 시예요.|yeodeol siyeyo
+S: 이거 얼마예요?|igeo eolmayeyo
+S: 십 달러예요.|sip dalleoyeyo
+S: 제 번호는 공 구 일 이예요.|je beonhoneun gong gu il iyeyo
+S: 세 시 반이에요.|se si banieyo
+F: 이거 ___예요?|얼마
+F: 세 시 ___이에요.|반
+W: 몇,분
+D: A|지금 몇 시예요?
+D: B|세 시 반이에요.
+D: A|그럼 표는 얼마예요?
+D: B|십 달러예요.
+== 7
+S: 제 이름은 민이에요.|je ireumeun minieyo
+S: 저는 작은 가족이에요.|jeoneun jageun gajogieyo
+S: 매일 여섯 시에 일어나요.|maeil yeoseot sie ireonayo
+S: 기타 치는 것을 좋아해요.|gita chineun geoseul joahaeyo
+S: 당신은요?|dangsineunyo
+F: 매일 여섯 시에 ___.|일어나요
+F: 기타 ___ 것을 좋아해요.|치는
+W: 자요,쳐요
+D: A|안녕하세요! 자기소개 해 주세요.
+D: B|저는 민이에요. 작은 가족이에요.
+D: A|매일 뭐 해요?
+D: B|여섯 시에 일어나고 기타 치는 것을 좋아해요. 당신은요?
+== 8
+S: 메뉴 좀 보여 주세요.|menyu jom boyeo juseyo
+S: 커피와 샌드위치 주세요.|keopiwa saendeuwichi juseyo
+S: 물 좀 주세요.|mul jom juseyo
+S: 맛있었어요!|masisseosseoyo
+S: 계산해 주세요.|gyesanhae juseyo
+F: 커피 한 잔 ___.|주세요
+F: ___해 주세요.|계산
+W: 드세요,시켜요
+D: A|주문하시겠어요?
+D: B|네, 커피와 샌드위치 주세요.
+D: A|더 필요한 것 있으세요?
+D: B|아니요, 괜찮아요. 계산해 주세요.
+== 9
+S: 이 셔츠 얼마예요?|i syeocheu eolmayeyo
+S: 더 작은 사이즈 있어요?|deo jageun saijeu isseoyo
+S: 너무 비싸요.|neomu bissayo
+S: 할인해 주세요.|harinhae juseyo
+S: 좋아요, 이걸로 할게요.|joayo, igeolro halgeyo
+F: 더 작은 사이즈 ___?|있어요
+F: ___해 주세요.|할인
+W: 없어요,가격
+D: A|어서 오세요.
+D: B|네, 더 작은 사이즈 있어요?
+D: A|여기 있어요. 삼만 원이에요.
+D: B|너무 비싸요. 할인해 주세요.
+== 10
+S: 실례합니다. 은행이 어디예요?|silyehamnida. eunhaengi eodiyeyo
+S: 여기에서 멀어요?|yeogieseo meoreoyo
+S: 쭉 가세요.|jjuk gaseyo
+S: 모퉁이에서 왼쪽으로 가세요.|motungieseo oenjjogeuro gaseyo
+S: 오른쪽에 있어요.|oreunjjoge isseoyo
+F: 모퉁이에서 ___으로 가세요.|왼쪽
+F: 여기에서 ___?|멀어요
+W: 오른쪽,가까워요
+D: B|실례합니다. 은행이 어디예요?
+D: A|쭉 가서 모퉁이에서 왼쪽으로 가세요.
+D: B|여기에서 멀어요?
+D: A|아니요, 오른쪽에 있어요.
+== 11
+S: 예약했어요.|yeyakhaesseoyo
+S: 오 번 게이트가 어디예요?|o beon geiteuga eodiyeyo
+S: 체크아웃은 몇 시예요?|chekeuauseun myeot siyeyo
+S: 창가 자리로 주세요.|changga jariro juseyo
+S: 여기 제 여권이에요.|yeogi je yeogwonieyo
+F: ___ 번 게이트가 어디예요?|오
+F: 창가 ___로 주세요.|자리
+W: 육,방
+D: A|안녕하세요. 예약하셨어요?
+D: B|네, 예약했어요. 여기 제 여권이에요.
+D: A|감사합니다. 체크아웃은 정오예요.
+D: B|감사합니다. 공항 버스는 어디예요?
+== 12
+S: 여보세요, 뚜안이에요.|yeoboseyo, ttuanieyo
+S: 안나 씨와 통화할 수 있어요?|anna ssiwa tonghwahal su isseoyo
+S: 금요일에 시간 있어요?|geumyoire sigan isseoyo
+S: 세 시에 만나요.|se sie mannayo
+S: 그때 봐요!|geuttae bwayo
+F: 금요일에 ___ 있어요?|시간
+F: 세 시에 ___.|만나요
+W: 약속,가요
+D: B|여보세요, 뚜안이에요. 안나 씨와 통화할 수 있어요?
+D: A|저예요. 안녕, 뚜안!
+D: B|금요일에 시간 있어요?
+D: A|네! 세 시에 만나요.
+== 13
+S: 도와주시겠어요?|dowajusigesseoyo
+S: 늦어서 죄송해요.|neujeoseo joesonghaeyo
+S: 괜찮아요.|gwaenchanayo
+S: 다시 말해 주세요.|dasi malhae juseyo
+S: 정말 감사합니다.|jeongmal gamsahamnida
+F: ___주시겠어요?|도와
+F: 늦어서 ___.|죄송해요
+W: 감사해요,일찍
+D: B|실례합니다. 도와주시겠어요?
+D: A|그럼요. 뭐가 필요해요?
+D: B|다시 말해 주세요. 죄송해요, 이해하지 못했어요.
+D: A|괜찮아요.
+== 14
+S: 메뉴 좀 보여 주세요.|menyu jom boyeo juseyo
+S: 실례합니다. 역이 어디예요?|silyehamnida. yeogi eodiyeyo
+S: 이거 얼마예요?|igeo eolmayeyo
+S: 정말 감사합니다!|jeongmal gamsahamnida
+F: ___합니다. 역이 어디예요?|실례
+F: 메뉴 좀 ___ 주세요.|보여
+W: 죄송,주어
+D: A|어서 오세요! 도와 드릴까요?
+D: B|안녕하세요! 메뉴 좀 보여 주세요.
+D: A|여기 있어요.
+D: B|정말 감사합니다! 실례합니다. 역이 어디예요?
+== 15
+S: 저는 여행사에서 일해요.|jeoneun yeohaengsaeseo ilhaeyo
+S: 고객 서비스를 담당해요.|gogaek seobiseureul damdanghaeyo
+S: 작은 팀에서 일해요.|jageun timeseo ilhaeyo
+S: 여기서 삼 년째 일하고 있어요.|yeogiseo sam nyeonjjae ilhago isseoyo
+S: 제 일을 좋아해요.|je ireul joahaeyo
+F: 여기서 삼 ___째 일하고 있어요.|년
+F: 고객 서비스를 ___해요.|담당
+W: 월,관리
+D: A|무슨 일을 해요?
+D: B|여행사에서 일해요. 고객 서비스를 담당해요.
+D: A|거기서 얼마나 일했어요?
+D: B|삼 년째 일하고 있어요.
+== 16
+S: 더 일찍 시작해야 해요.|deo iljjik sijakaeya haeyo
+S: 저도 동의해요.|jeodo donguihaeyo
+S: 잘 모르겠어요.|jal moreugesseoyo
+S: 설명해 드릴게요.|seolmyeonghae deurilgeyo
+S: 좋은 생각이에요.|joeun saenggagieyo
+F: 더 일찍 시작해야 ___.|해요
+F: 저도 ___해요.|동의
+W: 있어요,반대
+D: A|다음 주에 프로젝트를 시작하면 좋겠어요.
+D: B|잘 모르겠어요. 설명해 드릴게요.
+D: A|네, 말씀하세요.
+D: B|더 일찍 시작해야 해요. 좋은 생각이죠?
+== 17
+S: 안나 씨, 잘 지내세요?|anna ssi, jal jinaeseyo
+S: 회의에 대해 문의드려요.|hoeuie daehae munuiddeuryeoyo
+S: 보고서를 보내 주시겠어요?|bogoseoreul bonae jusigesseoyo
+S: 금요일까지 필요해요.|geumyoilkkaji piryohaeyo
+S: 감사합니다.|gamsahamnida
+F: 회의에 대해 ___드려요.|문의
+F: 금요일___ 필요해요.|까지
+W: 부터,보고
+D: A|이메일 보냈어요?
+D: B|네, 안나 씨에게 보고서를 부탁했어요.
+D: A|언제까지 필요해요?
+D: B|금요일까지 필요해요.
+== 18
+S: 어제 시장에 갔어요.|eoje sijange gasseoyo
+S: 거기서 친구를 만났어요.|geogiseo chingureul mannasseoyo
+S: 커피를 마셨어요.|keopireul masyeosseoyo
+S: 정말 좋았어요.|jeongmal joasseoyo
+S: 교통은 안 좋았어요.|gyotongeun an joasseoyo
+F: 어제 시장에 ___.|갔어요
+F: 교통은 안 ___.|좋았어요
+W: 가요,좋아요
+D: A|어제 뭐 했어요?
+D: B|시장에 가서 친구를 만났어요.
+D: A|재미있었어요?
+D: B|네, 정말 좋았어요. 커피를 마셨어요.
+== 19
+S: 내일 상사에게 전화할 거예요.|naeil sangsaege jeonhwahal georeyo
+S: 부모님을 뵈러 갈 거예요.|bumonimeul boereo gal georeyo
+S: 다음 달에 수업을 시작하고 싶어요.|daeum dare sueobeul sijakago sipeoyo
+S: 시험에 합격하길 바라요.|siheome hapgyeokagil barayo
+S: 설레요.|seolleyo
+F: 내일 상사에게 전화할 ___.|거예요
+F: 부모님을 ___ 갈 거예요.|뵈러
+W: 거야,봐서
+D: A|다음 주 계획이 뭐예요?
+D: B|부모님을 뵈러 갈 거예요.
+D: A|다음 달은요?
+D: B|수업을 시작하고 싶어요. 시험에 합격하길 바라요.
+== 20
+S: 이 휴대폰이 저것보다 좋아요.|i hyudaeponi jeogeotboda joayo
+S: 빨라서 좋아해요.|ppallaseo joahaeyo
+S: 더 싸지만 카메라는 안 좋아요.|deo ssajiman kamerareun an joayo
+S: 그래서 이걸로 골라요.|geuraeseo igeolro gollayo
+S: 만족해요.|manjokaeyo
+F: 이 휴대폰이 저것___ 좋아요.|보다
+F: 빨라___ 좋아해요.|서
+W: 도,고
+D: A|어떤 휴대폰이 좋아요?
+D: B|빨라서 이게 좋아요.
+D: A|하지만 더 비싸요.
+D: B|더 싸지만 카메라는 안 좋아요. 그래서 이걸로 골라요.
+== 21
+S: 지난주에 큰 회의가 있었어요.|jinanjue keun hoeuiga isseosseoyo
+S: 중요해서 긴장했어요.|jungyohaeseo ginjanghaesseoyo
+S: 계획을 설명했어요.|gyehoegeul seolmyeonghaesseoyo
+S: 상사가 좋아했어요.|sangsaga joahaesseoyo
+S: 다음에는 준비할게요.|daeumeneun junbihalgeyo
+F: 중요해서 ___.|긴장했어요
+F: 다음에는 ___.|준비할게요
+W: 긴장해요,준비했어요
+D: A|회의는 어땠어요?
+D: B|좋았어요. 계획을 설명했고 상사가 좋아했어요.
+D: A|긴장했어요?
+D: B|네, 중요해서요. 다음에는 준비할게요.
+== 22
+S: 안녕하세요, 잘 지내요?|annyeonghaseyo, jal jinaeyo
+S: 오늘 날씨 좋네요!|oneul nalssi jonneyo
+S: 주말에 뭐 했어요?|jumare mwo haesseoyo
+S: 당신은요?|dangsineunyo
+S: 나중에 봐요!|najunge bwayo
+F: 오늘 ___ 좋네요!|날씨
+F: 당신___?|은요
+W: 기분,이요
+D: A|안녕하세요, 잘 지내요?
+D: B|네, 좋아요! 오늘 날씨 좋네요.
+D: A|그러네요! 주말에 뭐 했어요?
+D: B|집에서 쉬었어요. 당신은요?
+== 23
+S: 정말요? 무슨 일이 있었어요?|jeongmallyo? museun iri isseosseoyo
+S: 왜요?|waeyo
+S: 더 말해 주세요.|deo malhae juseyo
+S: 재미있겠네요!|jaemiitgenneyo
+S: 당신은요?|dangsineunyo
+F: ___ 말해 주세요.|더
+F: 재미있___네요!|겠
+W: 좀,었
+D: A|지난주에 달랏에 갔어요.
+D: B|정말요? 무슨 일이 있었어요?
+D: A|비가 많이 왔어요.
+D: B|왜요? 더 말해 주세요.
+== 24
+S: 죄송하지만 다시 말해 주세요.|joesonghajiman dasi malhae juseyo
+S: 좀 더 천천히 말해 주세요.|jom deo cheoncheonhi malhae juseyo
+S: '마감'이 무슨 뜻이에요?|magami museun tteusieyo
+S: 마지막 날이라는 뜻이에요?|majimak nariraneun tteusieyo
+S: 아, 알겠어요.|a, algesseoyo
+F: 좀 더 ___ 말해 주세요.|천천히
+F: '마감'이 무슨 ___이에요?|뜻
+W: 빨리,말
+D: A|마감은 다음 주 월요일이에요.
+D: B|죄송하지만 다시 말해 주세요. '마감'이 무슨 뜻이에요?
+D: A|끝내야 하는 마지막 날이에요.
+D: B|아, 알겠어요. 감사합니다!
+== 25
+S: 축하해요!|chukahaeyo
+S: 정말 좋은 소식이에요!|jeongmal joeun sosigieyo
+S: 저도 정말 기뻐요.|jeodo jeongmal gippeoyo|Mình mừng cho bạn.
+S: 오늘은 정말 피곤해요.|oneureun jeongmal pigonhaeyo
+S: 하지만 설레요.|hajiman seolleyo
+F: 저도 정말 ___.|기뻐요|Mình mừng cho bạn.
+F: 정말 좋은 ___이에요!|소식
+W: 슬퍼요,날씨
+D: A|취직했어요!
+D: B|축하해요! 정말 좋은 소식이에요!
+D: A|고마워요! 정말 설레요.
+D: B|저도 정말 기뻐요.
+== 26
+S: 제 생각에는 온라인 학습이 좋아요.|je saenggageneun onrain hakseubi joayo
+S: 시간을 절약해서 동의해요.|siganeul jeoryakaeseo donguihaeyo
+S: 저는 반대예요. 연습이 필요하다고 생각해요.|jeoneun bandaeyeyo. yeonseubi piryohadago saenggakaeyo
+S: 사람에 따라 달라요.|sarame ttara dallayo
+S: 그게 제 생각이에요.|geuge je saenggagieyo
+F: 제 ___에는 온라인 학습이 좋아요.|생각
+F: 사람에 ___ 달라요.|따라
+W: 의견,위해
+D: A|온라인 학습이 좋다고 생각해요?
+D: B|제 생각에는 좋아요. 시간을 절약해요.
+D: A|하지만 반대하는 사람도 있어요.
+D: B|사람에 따라 달라요. 그게 제 생각이에요.
+== 27
+S: 자기소개 해 주세요.|jagisogae hae juseyo
+S: 제 장점은 빨리 배우는 거예요.|je jangjeomeun ppalli baeuneun georeyo
+S: 도전을 좋아해서 이 일을 하고 싶어요.|dojeoneul joahaeseo i ireul hago sipeoyo
+S: 질문 있으세요?|jilmun isseuseyo
+S: 시간 내 주셔서 감사합니다.|sigan nae jusyeoseo gamsahamnida
+F: 제 ___은 빨리 배우는 거예요.|장점
+F: ___을 좋아해요.|도전
+W: 단점,일
+D: A|자기소개 해 주세요.
+D: B|저는 호아예요. 디자이너예요.
+D: A|왜 이 일을 하고 싶어요?
+D: B|도전을 좋아해서요. 시간 내 주셔서 감사합니다.
+== 28
+S: 안녕하세요, 오늘 어때요?|annyeonghaseyo, oneul eottaeyo
+S: 좋아요. 한국어를 배우고 있어요.|joayo. hangugeoreul baeugo isseoyo|Mình ổn. Mình đang học tiếng Hàn.
+S: 그게 어떤 점이 좋아요?|geuge eotteon jeomi joayo
+S: 새로운 사람을 만나는 게 좋아요.|saeroun sarameul mannaneun ge joayo
+S: 잠깐 생각해 볼게요.|jamkkan saenggakae bolgeyo
+F: 잠깐 ___ 볼게요.|생각해
+F: 새로운 ___을 만나는 게 좋아요.|사람
+W: 생각,일
+D: A|안녕하세요, 오늘 어때요?
+D: B|좋아요. 한국어를 배우고 있어요. 당신은요?||Mình ổn. Mình đang học tiếng Hàn. Còn bạn?
+D: A|저는 마케팅 일을 해요.
+D: B|그 일의 어떤 점이 좋아요?
+== 29
+S: 오늘은 제 한 주에 대해 말할게요.|oneureun je han jue daehae malhalgeyo
+S: 토요일에 친구들을 만났어요.|toyoire chingudeureul mannasseoyo
+S: 재미있었어요.|jaemiisseosseoyo
+S: 다음 주에는 더 연습할게요.|daeum jueneun deo yeonseuphalgeyo
+S: 이상입니다. 감사합니다.|isangimnida. gamsahamnida
+F: 오늘은 제 한 주에 대해 ___.|말할게요
+F: 토요일에 친구들을 ___.|만났어요
+W: 말해요,만나요
+D: A|녹음할 준비 됐어요?
+D: B|네. 오늘은 제 한 주에 대해 말할게요.
+D: A|좋아요. 준비되면 시작하세요.
+D: B|토요일에 친구들을 만났어요. 재미있었어요.
+== 30
+S: 삼십 일 전에는 몇 문장밖에 말 못 했어요.|samsip il jeoneneun myeot munjangbakke mal mot haesseoyo
+S: 지금은 하루와 일에 대해 말할 수 있어요.|jigeumeun haruwa ire daehae malhal su isseoyo
+S: 아직도 실수를 해요.|ajikdo silsureul haeyo
+S: 하지만 더 자신감이 생겼어요.|hajiman deo jasingami saenggyeosseoyo
+S: 계속 연습할 거예요.|gyesok yeonseuphal georeyo
+F: 더 ___이 생겼어요.|자신감|Mình tự tin hơn.
+F: 계속 ___ 거예요.|연습할
+W: 시간,포기할
+D: A|삼십 일 뒤에 기분이 어때요?
+D: B|더 자신감이 생겼어요. 이제 하루와 일에 대해 말할 수 있어요.
+D: A|아직도 실수를 해요?
+D: B|네, 하지만 계속 연습할 거예요.
+# --- tiêu chí/nhiệm vụ viết riêng cho ngôn ngữ này (bản Anh nhắc từ tiếng Anh) ---
+@@ 3
+C: Có ít nhất 4 mốc giờ|Dùng đúng trợ từ 에 (giờ) và 로 (phương tiện)
+CE: At least 4 times|Use the particles 에 (time) and 로 (means) correctly
+@@ 8
+C: Có đủ gọi món, hỏi hoá đơn, cảm ơn|Dùng 주세요
+CE: Ordering, asking for the bill and thanks|Use 주세요
+@@ 10
+C: Nhắc lại đúng hướng đi|Mở đầu bằng 실례합니다
+CE: Repeat the route correctly|Open with 실례합니다
+@@ 13
+C: Dùng cách nhờ lịch sự (도와주시겠어요) ít nhất 2 lần|Dùng lời xin lỗi (죄송해요) ít nhất 2 lần
+CE: Use the polite request (도와주시겠어요) at least twice|Use an apology (죄송해요) at least twice
+@@ 19
+C: Nói được việc sẽ làm, việc sắp làm và việc muốn làm (싶어요)|Không dừng quá 3 giây
+CE: Say what you will do, are about to do and want to do (싶어요)|No pause over 3 seconds
+@@ 20
+C: Có so sánh hai thứ (보다)|Có lý do (-아서/어서)|Có câu đối lập (-지만)
+CE: A comparison of two things (보다)|A reason (-아서/어서)|A contrast (-지만)
+@@ 22
+C: Hỏi lại 당신은요 ít nhất 2 lần|Trò chuyện đủ 3 phút
+CE: Ask 당신은요 at least twice|Keep chatting for 3 minutes
+@@ 24
+C: Không im lặng, luôn hỏi lại được|Dùng câu nhờ nhắc lại hoặc nói chậm ít nhất 2 lần
+CE: Never silent, always able to ask again|Ask to repeat or slow down at least twice
+@@ 28
+C: Đủ 10 phút|Tự xoay xở khi bí bằng 잠깐 생각해 볼게요
+CE: Full 10 minutes|Get through blanks with 잠깐 생각해 볼게요

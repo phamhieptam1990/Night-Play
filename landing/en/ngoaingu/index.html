@@ -29,6 +29,8 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/ngoaingu/css/polish.css">
 <link rel="stylesheet" href="/ngoaingu/css/polish-hero.css">
 <link rel="stylesheet" href="/ngoaingu/css/polish-cards.css">
+<link rel="stylesheet" href="/ngoaingu/css/nightcard.css">
+<link rel="stylesheet" href="/ngoaingu/css/plan.css">
 <link rel="stylesheet" href="/ngoaingu/css/hover.css">
 </head>
 <body data-lang="en">
@@ -36,7 +38,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <header class="top">
  <div class="wrap bar">
   <a class="brand" href="/en/ngoaingu/" aria-label="Fun Languages"><img src="/ngoaingu/assets/mascot.svg" width="38" height="38" alt=""><span>Fun Languages</span></a>
-  <nav class="links ng-links" aria-label="Main"><a href="#ngonngu">Three languages</a><a href="#tinhhuong">Situations</a><a href="/en/ngoaingu/vocab/">Vocabulary</a><a href="#hoidap">FAQ</a></nav>
+  <nav class="links ng-links" aria-label="Main"><a href="#ngonngu">Three languages</a><a href="#tinhhuong">Situations</a><a href="/en/ngoaingu/plans/">Plans</a><a href="/en/ngoaingu/situations/">Situations</a><a href="/en/ngoaingu/vocab/">Vocabulary</a><a href="#hoidap">FAQ</a></nav>
   <div class="tools">
    <a class="lang" href="/ngoaingu/" hreflang="vi" lang="vi" data-set-lang="vi" aria-label="Switch to Vietnamese">VI</a>
    <button class="ico" id="themeBtn" type="button" aria-label="Toggle light/dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
@@ -79,7 +81,16 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
   <button class="ng-sit" type="button" data-pick-sit="shopping"><img class="ng-sit-ic" src="/ngoaingu/assets/icons/shopping.svg" width="48" height="48" alt=""><b>Shopping</b><span>Ask the price, try things on, gentle haggling</span></button>
  </div>
 </div></section>
-<section class="sec" id="tuvung"><div class="wrap">
+<section class="sec" id="lotrinh"><div class="wrap">
+ <h2>7 and 30 day plans</h2><p class="center ng-sub">For English, Japanese and Korean. 5 steps a day: short sentences, building, fill-ins, role-play, speaking task.</p>
+ <div class="ng-plans">
+  <a class="ng-plancard" href="/en/ngoaingu/plans/#7-1"><img src="/ngoaingu/assets/icons/greet.svg" width="56" height="56" alt=""><b>7-day survival</b><span>Greetings, numbers and prices, ordering, directions, shopping, hotel, asking for help.</span></a>
+  <a class="ng-plancard" href="/en/ngoaingu/plans/#30-1"><img src="/ngoaingu/assets/icons/time.svg" width="56" height="56" alt=""><b>30-day fluency</b><span>From self-introduction to mock interviews, ending with 3 minutes of non-stop speaking.</span></a>
+ <a class="ng-plancard" href="/en/ngoaingu/situations/"><img src="/ngoaingu/assets/icons/smalltalk.svg" width="56" height="56" alt=""><b>Situation library</b><span>26 real-life situations with role swap and hard mode, in English, Japanese and Korean.</span></a>
+ </div>
+ <p class="center"><a class="btn big" href="/en/ngoaingu/plans/">See the plans</a> <a class="btn ghost" href="/en/ngoaingu/situations/">Open the situation library</a></p>
+</div></section>
+<section class="sec alt" id="tuvung"><div class="wrap">
  <h2>Vocabulary</h2><p class="center ng-sub">Look up tens of thousands of English, Japanese and Korean words; browse topics, listen, practice and review with flashcards.</p>
  <div class="ng-vt">
   <form class="ng-vform" action="/en/ngoaingu/vocab/" method="get" role="search"><input name="q" type="search" placeholder="Type a word: English, 日本語, 한국어 or Vietnamese" aria-label="Type a word: English, 日本語, 한국어 or Vietnamese" autocomplete="off"><button class="btn" type="submit">Look up</button></form>
@@ -92,11 +103,11 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
   <p class="center"><a class="btn big" href="/en/ngoaingu/vocab/">Open the vocabulary page</a></p>
  </div>
 </div></section>
-<section class="sec alt" id="cach"><div class="wrap">
+<section class="sec" id="cach"><div class="wrap">
  <h2>How practice works</h2>
  <ol class="steps"><li>Pick a language: English, Japanese or Korean.</li><li>Pick a situation, then read or hear the other person's line.</li><li>Answer by voice or by typing.</li><li>See an estimated score and tips, hear the model line, then retry or move on.</li></ol>
 </div></section>
-<section class="sec" id="phanhoi"><div class="wrap narrow">
+<section class="sec alt" id="phanhoi"><div class="wrap narrow">
  <h2>Feedback after every line</h2><p class="center ng-sub">After you answer you get three scores and a few concrete tips.</p>
  <div class="ng-fbx">
   <span class="ng-badge">Illustration</span>
@@ -107,12 +118,12 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
  </div>
  <p class="fine center">Scores are an estimate from simple rules on your device, not a replacement for a teacher.</p>
 </div></section>
-<section class="sec alt" id="riengtu"><div class="wrap narrow">
+<section class="sec" id="riengtu"><div class="wrap narrow">
  <h2>Privacy</h2>
  <ul class="perks ng-perks"><li>The microphone only turns on when you press the speak button.</li><li>We do not record your audio: speech recognition is handled by your own browser, the way that browser does it.</li><li>Progress is stored in your browser; clearing site data removes it.</li></ul>
  <p class="center"><a href="/privacy.html">Read the privacy policy</a></p>
 </div></section>
-<section class="sec" id="hoidap"><div class="wrap narrow">
+<section class="sec alt" id="hoidap"><div class="wrap narrow">
  <h2>FAQ</h2>
  <div class="faq">
   <details><summary>Do I need to install an app?</summary><p>No. Open the page and start; it works on phones and computers.</p></details>

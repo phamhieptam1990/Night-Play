@@ -1,0 +1,131 @@
+# KO 7 ngày: bản dịch từng dòng của plans-src-seven.txt. S: câu|romanization|(nghĩa Việt thay thế, tuỳ chọn). F: câu có ___|đáp án. W: từ gây nhiễu. D: câu.
+== 1
+S: 만나서 반갑습니다.|manaseo bangapseumnida
+S: 제 이름은 란이에요.|je ireumeun ranieyo
+S: 저는 베트남에서 왔어요.|jeoneun beteunameseo wasseoyo
+S: 저는 하노이에 살아요.|jeoneun hanoie sarayo
+S: 저는 학생이에요.|jeoneun haksaengieyo
+S: 당신은요?|dangsineunyo
+F: 제 ___은 란이에요.|이름
+F: 저는 베트남___ 왔어요.|에서
+F: 만나서 ___.|반갑습니다
+W: 에,이,감사합니다
+D: A|안녕하세요? 이름이 뭐예요?
+D: B|안녕하세요? 저는 란이에요. 만나서 반가워요.
+D: A|어디에서 왔어요?
+D: B|베트남에서 왔어요. 당신은요?
+D: A|저는 캐나다에서 왔어요. 저도 반가워요!
+== 2
+S: 지금 몇 시예요?|jigeum myeot siyeyo
+S: 세 시예요.|se siyeyo
+S: 이거 얼마예요?|igeo eolmayeyo
+S: 이십 달러예요.|isip dalleoyeyo
+S: 다시 말해 주세요.|dasi malhae juseyo
+F: 지금 ___ 시예요?|몇
+F: 이거 ___예요?|얼마
+F: 십 ___예요.|달러
+W: 무슨,어디,시
+D: B|실례합니다. 지금 몇 시예요?
+D: A|세 시 반이에요.
+D: B|감사합니다. 이 표는 얼마예요?
+D: A|십오 달러예요.
+== 3
+S: 메뉴 좀 보여 주세요.|menyu jom boyeo juseyo
+S: 커피 한 잔 주세요.|keopi han jan juseyo
+S: 설탕은 빼 주세요.|seoltangeun ppae juseyo
+S: 물 좀 주세요.|mul jom juseyo
+S: 계산해 주세요.|gyesanhae juseyo
+S: 정말 맛있었어요!|jeongmal masisseosseoyo
+F: 커피 한 잔 ___.|주세요
+F: ___해 주세요.|계산
+F: 정말 ___!|맛있었어요
+W: 드세요,시켜요,맛없었어요
+D: A|어서 오세요. 주문하시겠어요?
+D: B|네, 국수 하나 주세요.
+D: A|음료는 뭘로 드릴까요?
+D: B|물만 주세요.
+D: A|여기 있습니다. 맛있게 드세요!
+D: B|감사합니다! 계산해 주세요.
+== 4
+S: 실례합니다. 역이 어디예요?|silyehamnida. yeogi eodiyeyo
+S: 여기에서 멀어요?|yeogieseo meoreoyo
+S: 쭉 가세요.|jjuk gaseyo
+S: 모퉁이에서 왼쪽으로 가세요.|motungieseo oenjjogeuro gaseyo
+S: 오른쪽에 있어요.|oreunjjoge isseoyo
+S: 정말 감사합니다!|jeongmal gamsahamnida
+F: 은행이 ___예요?|어디
+F: 모퉁이에서 ___으로 가세요.|왼쪽
+F: ___에 있어요.|오른쪽
+W: 뭐,위
+D: B|실례합니다. 역이 어디예요?
+D: A|쭉 가서 왼쪽으로 가세요.
+D: B|여기에서 멀어요?
+D: A|아니요, 걸어서 오 분쯤 걸려요.
+D: B|정말 감사합니다!
+== 5
+S: 이 셔츠 얼마예요?|i syeocheu eolmayeyo
+S: 더 작은 사이즈 있어요?|deo jageun saijeu isseoyo
+S: 입어 봐도 돼요?|ibeo bwado dwaeyo
+S: 너무 비싸요.|neomu bissayo
+S: 할인해 주세요.|harinhae juseyo
+S: 좋아요, 이걸로 할게요.|joayo, igeolro halgeyo
+F: 입어 봐도 ___?|돼요
+F: 너무 ___.|비싸요
+F: 이걸로 ___.|할게요
+W: 안돼요,싸요,주세요
+D: A|어서 오세요. 도와 드릴까요?
+D: B|네, 이 셔츠 얼마예요?
+D: A|삼만 원이에요.
+D: B|너무 비싸요. 할인해 주세요.
+D: A|좋아요, 이만 오천 원이에요.
+D: B|좋아요, 이걸로 할게요.
+== 6
+S: 예약했어요.|yeyakhaesseoyo
+S: 체크아웃은 몇 시예요?|chekeuauseun myeot siyeyo
+S: 오 번 게이트가 어디예요?|o beon geiteuga eodiyeyo
+S: 창가 자리로 주세요.|changga jariro juseyo
+S: 이 버스 공항에 가요?|i beoseu gonghange gayo
+S: 얼마나 걸려요?|eolmana geollyeoyo
+F: ___했어요.|예약
+F: 체크아웃은 ___ 시예요?|몇
+F: 얼마나 ___?|걸려요
+W: 계산,무슨,가요
+D: A|어서 오세요! 예약하셨어요?
+D: B|네, 민 이름으로 예약했어요.
+D: A|좋아요. 체크아웃은 열두 시예요.
+D: B|감사합니다. 공항 버스는 어디예요?
+D: A|밖에 있어요. 왼쪽이에요.
+== 7
+S: 도와주세요.|dowajuseyo
+S: 이해가 안 돼요.|ihaega an dwaeyo
+S: 천천히 말해 주세요.|cheoncheonhi malhae juseyo
+S: 길을 잃었어요.|gireul ireosseoyo
+S: 의사가 필요해요.|uisaga piryohaeyo
+S: 경찰을 불러 주세요.|gyeongchareul bulleo juseyo
+F: 저를 ___ 주세요.|도와
+F: 의사가 ___.|필요해요
+F: 길을 ___.|잃었어요
+W: 불러,찾았어요,원해요
+D: A|괜찮아요? 무슨 일이에요?
+D: B|길을 잃었어요. 도와주세요.
+D: A|그럼요. 어디에 가고 싶어요?
+D: B|호텔이요. 천천히 말해 주세요.
+D: A|문제없어요. 따라오세요.
+# --- tiêu chí/nhiệm vụ viết riêng cho ngôn ngữ này (bản Anh nhắc từ tiếng Anh) ---
+@@ 1
+K: Tự giới thiệu 30 giây: tên, nơi ở, nghề, rồi hỏi lại bằng 당신은요? Thu âm và nghe lại.
+KE: Introduce yourself for 30 seconds: name, home, job, then ask back with 당신은요? Record and listen back.
+C: Nói đủ tên, nơi ở và nghề|Có câu hỏi lại 당신은요|Không dừng quá 3 giây
+CE: Say your name, home and job|Ask 당신은요 back|No pause over 3 seconds
+@@ 3
+C: Có đủ gọi món, đồ uống, thanh toán|Dùng 주세요 đúng chỗ|Nói trơn, không đọc lại
+CE: Cover ordering, a drink and paying|Use 주세요 correctly|Speak smoothly without rereading
+@@ 4
+C: Hỏi đủ 3 địa điểm|Nhắc lại đúng hướng trái, phải, thẳng|Mở đầu bằng 실례합니다
+CE: Ask for all 3 places|Repeat left, right and straight correctly|Open with 실례합니다
+@@ 5
+C: Có câu trả giá|Có câu chốt mua (이걸로 할게요)|Hỏi được cỡ hoặc xin thử đồ
+CE: Include a bargaining line|Include a closing line (이걸로 할게요)|Ask for a size or to try it on
+@@ 7
+C: Dùng cách nhờ lịch sự (주시겠어요 / 주세요) ít nhất 2 lần|Nói đủ 2 phút, không dừng quá 3 giây|Nhắc lại được 5 câu cứu nguy
+CE: Use the polite request (주시겠어요 / 주세요) at least twice|Speak 2 minutes, no pause over 3 seconds|Recall the 5 emergency phrases

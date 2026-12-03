@@ -1,0 +1,127 @@
+# Lộ trình 7 ngày (EN). Khối ngày: "== n|icon|tiêu đề|mục tiêu", S: câu ngắn en|vi, F: điền từ "câu có ___|nghĩa|đáp án", W: từ gây nhiễu, D: hội thoại A|en|vi (A = đối tác, B = bạn), K: nhiệm vụ, C: tiêu chí (cách nhau |)
+== 1|greet|Chào hỏi và tự giới thiệu|Chào, nói tên, nơi ở, nghề trong 30 giây
+S: Hi! Nice to meet you.|Chào bạn! Rất vui được gặp bạn.
+S: My name is Lan.|Tên mình là Lan.
+S: I'm from Vietnam.|Mình đến từ Việt Nam.
+S: I live in Hanoi.|Mình sống ở Hà Nội.
+S: I'm a student.|Mình là sinh viên.
+S: How about you?|Còn bạn thì sao?
+F: My name ___ Lan.|Tên mình là Lan.|is
+F: I ___ from Vietnam.|Mình đến từ Việt Nam.|am
+F: Nice to ___ you.|Rất vui được gặp bạn.|meet
+W: are,have
+D: A|Hi! What's your name?|Chào! Bạn tên là gì?
+D: B|Hi! My name is Lan. Nice to meet you.|Chào! Mình là Lan. Rất vui được gặp bạn.
+D: A|Where are you from?|Bạn đến từ đâu?
+D: B|I'm from Vietnam. How about you?|Mình đến từ Việt Nam. Còn bạn?
+D: A|I'm from Canada. Nice to meet you too!|Mình đến từ Canada. Mình cũng rất vui!
+K: Tự giới thiệu 30 giây: tên, nơi ở, nghề, rồi hỏi lại "How about you?". Thu âm và nghe lại.
+C: Nói đủ tên, nơi ở và nghề|Có câu hỏi lại How about you|Không dừng quá 3 giây
+== 2|numbers|Số, giờ và giá tiền|Nghe và nói số, giờ, giá không vấp
+S: What time is it?|Mấy giờ rồi?
+S: It's three o'clock.|Bây giờ là ba giờ.
+S: How much is this?|Cái này giá bao nhiêu?
+S: It's twenty dollars.|Giá hai mươi đô.
+S: Can you say that again?|Bạn nói lại được không?
+F: ___ time is it?|Mấy giờ rồi?|What
+F: How ___ is this?|Cái này giá bao nhiêu?|much
+F: It's ten ___.|Giá mười đô.|dollars
+W: many,hours
+D: B|Excuse me, what time is it?|Xin lỗi, mấy giờ rồi?
+D: A|It's half past three.|Ba giờ rưỡi.
+D: B|Thanks. How much is this ticket?|Cảm ơn. Vé này bao nhiêu?
+D: A|It's fifteen dollars.|Mười lăm đô.
+K: Đọc to 5 số điện thoại, 5 mức giá và 3 mốc giờ bất kỳ, thu âm lại.
+C: Đọc đúng ít nhất 4/5 số|Nói đúng 3 mốc giờ|Không phải đọc lại quá 1 lần
+== 3|food|Gọi món và thanh toán|Gọi món, xin nước, thanh toán bằng câu ngắn lịch sự
+S: Can I see the menu, please?|Cho mình xem thực đơn.
+S: I'd like a coffee, please.|Cho mình một ly cà phê.
+S: No sugar, please.|Không đường nhé.
+S: Can I have some water?|Cho mình xin nước.
+S: Can I have the bill, please?|Cho mình thanh toán.
+S: It was delicious!|Ngon lắm!
+F: I'd ___ a coffee, please.|Cho mình một ly cà phê.|like
+F: Can I ___ the bill?|Cho mình thanh toán.|have
+F: It was ___!|Ngon lắm!|delicious
+W: want,bad
+D: A|Hi! Are you ready to order?|Chào! Bạn gọi món chưa?
+D: B|Yes, I'd like a noodle soup, please.|Rồi, cho mình một tô mì.
+D: A|Anything to drink?|Bạn uống gì không?
+D: B|Just water, please.|Chỉ nước lọc thôi.
+D: A|Here you go. Enjoy your meal!|Của bạn đây. Chúc ngon miệng!
+D: B|Thank you! Can I have the bill, please?|Cảm ơn! Cho mình thanh toán.
+K: Nhập vai khách: gọi 1 món ăn, 1 đồ uống, xin nước và thanh toán. Thu âm.
+C: Có đủ gọi món, đồ uống, thanh toán|Dùng I'd like và please|Nói trơn, không đọc lại
+== 4|directions|Hỏi đường|Hỏi và nghe hiểu chỉ đường cơ bản
+S: Excuse me, where is the station?|Xin lỗi, nhà ga ở đâu?
+S: Is it far from here?|Chỗ đó có xa không?
+S: Go straight.|Đi thẳng.
+S: Turn left at the corner.|Rẽ trái ở góc đường.
+S: It's on your right.|Nó ở bên phải bạn.
+S: Thank you so much!|Cảm ơn bạn nhiều!
+F: Where ___ the bank?|Ngân hàng ở đâu?|is
+F: Turn ___ at the corner.|Rẽ trái ở góc đường.|left
+F: It's ___ your right.|Nó ở bên phải bạn.|on
+W: right,in
+D: B|Excuse me, where is the station?|Xin lỗi, nhà ga ở đâu?
+D: A|Go straight, then turn left.|Đi thẳng rồi rẽ trái.
+D: B|Is it far from here?|Chỗ đó có xa không?
+D: A|No, it's about five minutes on foot.|Không, đi bộ khoảng năm phút.
+D: B|Great, thank you so much!|Tuyệt, cảm ơn bạn nhiều!
+K: Hỏi đường 3 địa điểm (nhà ga, ngân hàng, bệnh viện) rồi nhắc lại chỉ dẫn bằng lời của bạn.
+C: Hỏi đủ 3 địa điểm|Nhắc lại đúng hướng trái, phải, thẳng|Mở đầu bằng Excuse me
+== 5|shopping|Mua sắm và trả giá|Hỏi giá, cỡ, thử đồ, trả giá và chốt mua
+S: How much is this shirt?|Cái áo này bao nhiêu?
+S: Do you have a smaller size?|Bạn có cỡ nhỏ hơn không?
+S: Can I try it on?|Mình thử được không?
+S: It's too expensive.|Đắt quá.
+S: Can I get a discount?|Giảm giá được không?
+S: OK, I'll take it.|Được, mình lấy cái này.
+F: Can I try it ___?|Mình thử được không?|on
+F: It's too ___.|Đắt quá.|expensive
+F: I'll ___ it.|Mình lấy cái này.|take
+W: cheap,buy
+D: A|Hi! Can I help you?|Chào! Tôi giúp gì được bạn?
+D: B|Yes, how much is this shirt?|Vâng, cái áo này bao nhiêu?
+D: A|It's thirty dollars.|Ba mươi đô.
+D: B|It's too expensive. Can I get a discount?|Đắt quá. Giảm giá được không?
+D: A|OK, twenty-five dollars.|Được, hai mươi lăm đô.
+D: B|Great, I'll take it.|Tuyệt, mình lấy cái này.
+K: Nhập vai hỏi giá, hỏi cỡ, trả giá và chốt mua. Thu âm.
+C: Có câu trả giá|Có câu chốt I'll take it|Hỏi được cỡ hoặc xin thử đồ
+== 6|hotel|Đi lại và khách sạn|Nhận phòng, hỏi giờ trả phòng, hỏi phương tiện
+S: I have a reservation.|Mình đã đặt phòng.
+S: What time is check-out?|Mấy giờ trả phòng?
+S: Where is gate five?|Cổng số năm ở đâu?
+S: Can I have a window seat?|Cho mình ghế cạnh cửa sổ.
+S: Does this bus go to the airport?|Xe buýt này đi sân bay không?
+S: How long does it take?|Mất bao lâu?
+F: I have a ___.|Mình đã đặt phòng.|reservation
+F: What time is ___?|Mấy giờ trả phòng?|check-out
+F: How ___ does it take?|Mất bao lâu?|long
+W: short,booking
+D: A|Welcome! Do you have a reservation?|Chào mừng! Bạn đã đặt phòng chưa?
+D: B|Yes, I have a reservation under Minh.|Rồi, mình đặt phòng tên Minh.
+D: A|Great. Check-out is at noon.|Tốt. Trả phòng lúc mười hai giờ.
+D: B|Thank you. Where is the airport bus?|Cảm ơn. Xe buýt sân bay ở đâu?
+D: A|It's outside, on your left.|Ở bên ngoài, bên trái bạn.
+K: Nhập vai nhận phòng khách sạn và hỏi đường ra sân bay. Thu âm.
+C: Nói được tên và việc đặt phòng|Hỏi giờ trả phòng|Hỏi được phương tiện ra sân bay
+== 7|health|Nhờ giúp và tình huống khẩn|Xin giúp đỡ và xử lý khi gặp sự cố, rồi ôn cả tuần
+S: Could you help me, please?|Bạn giúp mình được không?
+S: I don't understand.|Mình không hiểu.
+S: Could you speak more slowly?|Bạn nói chậm hơn được không?
+S: I'm lost.|Mình bị lạc.
+S: I need a doctor.|Mình cần bác sĩ.
+S: Please call the police.|Làm ơn gọi cảnh sát.
+F: Could you ___ me, please?|Bạn giúp mình được không?|help
+F: I ___ a doctor.|Mình cần bác sĩ.|need
+F: I'm ___ in this city.|Mình bị lạc trong thành phố này.|lost
+W: want,found
+D: A|Are you OK? What's the problem?|Bạn ổn không? Có chuyện gì vậy?
+D: B|I'm lost. Could you help me, please?|Mình bị lạc. Bạn giúp mình được không?
+D: A|Sure. Where do you want to go?|Được. Bạn muốn đi đâu?
+D: B|To the hotel. Could you speak more slowly, please?|Về khách sạn. Bạn nói chậm hơn được không?
+D: A|No problem. Follow me.|Không sao. Đi theo tôi.
+K: Ôn cả tuần: nói 5 câu cứu nguy, rồi tự giới thiệu và gọi món liền mạch 2 phút. Thu âm.
+C: Dùng Could you ít nhất 2 lần|Nói đủ 2 phút, không dừng quá 3 giây|Nhắc lại được 5 câu cứu nguy

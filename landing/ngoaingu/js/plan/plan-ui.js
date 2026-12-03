@@ -1,0 +1,374 @@
+/* Trang Lộ trình: chọn 7 hoặc 30 ngày, dải chọn ngày, và mỗi ngày gồm 5 bước:
+   1 câu ngắn cần nhớ (nghe) · 2 xây câu · 3 điền từ · 4 tình huống thực tế (nhập vai) · 5 nhiệm vụ nói (thu âm + tiêu chí tự chấm). */
+import * as Speech from "../learn/speech.js";
+import * as Store from "./store.js";
+import { builder, filler } from "./builder.js";
+import { roleplay } from "./roleplay.js";
+import { icon } from "../icons.js";
+import { romaji } from "../learn/lang-rules/ja.js";
+const el = (tag, cls, txt) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (txt != null) e.textContent = txt;
+  return e;
+};
+const STEPS = ["s", "b", "f", "r", "k"];
+export async function mount(root, T, ui, load) {
+  const t = (k, v) => String(T[k] != null ? T[k] : k).replace(/\{(\w+)\}/g, (m, n) => (v && v[n] != null ? v[n] : ""));
+  const h = /^#(?:(en|ja|ko)-)?(7|30)-(\d+)$/.exec(location.hash),
+    last = Store.getLast();
+  let lang = h && h[1] ? h[1] : "en",
+    DATA = await load(lang),
+    plan = h ? (h[2] === "7" ? "seven" : "thirty") : last.plan,
+    cur = h ? +h[3] : last.day,
+    showRead = true,
+    slow = false,
+    showVi = ui === "vi",
+    recorder = null;
+  const list = () => DATA[plan];
+  const L = (d, k, ke) => (ui === "vi" ? d[k] : d[ke] || d[k]);
+  const clamp = () => (cur = Math.max(1, Math.min(list().length, cur || 1)));
+  function topBar() {
+    const bar = el("div", "pl-top");
+    const langs = el("div", "vt-tabs");
+    langs.setAttribute("role", "tablist");
+    [
+      ["en", "English"],
+      ["ja", "日本語"],
+      ["ko", "한국어"],
+    ].forEach(([l, n]) => {
+      const on = l === lang,
+        b = el("button", "vt-tab" + (on ? " on" : ""), n);
+      b.type = "button";
+      b.lang = l;
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", on);
+      b.onclick = async () => {
+        if (on) return;
+        try {
+          DATA = await load(l);
+        } catch (e) {
+          return;
+        }
+        lang = l;
+        go(1);
+      };
+      langs.appendChild(b);
+    });
+    const plans = el("div", "pl-plans");
+    [
+      ["seven", "p.plan7", "p.plan7d"],
+      ["thirty", "p.plan30", "p.plan30d"],
+    ].forEach(([k, a, d]) => {
+      const b = el("button", "pl-plan" + (plan === k ? " on" : ""));
+      b.type = "button";
+      b.setAttribute("aria-pressed", plan === k);
+      b.append(el("b", "", t(a)), el("span", "", t(d)));
+      b.onclick = () => {
+        plan = k;
+        cur = Store.getLast().plan === k ? Store.getLast().day : 1;
+        go(cur);
+      };
+      plans.appendChild(b);
+    });
+    const n = Store.doneCount(lang, plan),
+      tot = list().length,
+      sum = el("div", "pl-sum"),
+      m = el("div", "ng-meter"),
+      i = el("i");
+    i.style.width = (n / tot) * 100 + "%";
+    m.appendChild(i);
+    sum.append(el("b", "", t("p.progress", { a: n, b: tot })), m);
+    bar.append(langs, plans, sum);
+    return bar;
+  }
+  function chips() {
+    const c = el("div", "pl-chips");
+    c.setAttribute("role", "group");
+    c.setAttribute("aria-label", t("p.day", { n: "" }).trim());
+    list().forEach((d) => {
+      const done = Store.getDay(lang, plan, d.n).done,
+        b = el("button", "pl-chip" + (d.n === cur ? " cur" : "") + (done ? " done" : ""), String(d.n));
+      b.type = "button";
+      b.setAttribute("aria-label", t("p.day", { n: d.n }) + ": " + L(d, "t", "te"));
+      b.setAttribute("aria-current", d.n === cur ? "step" : "false");
+      b.onclick = () => go(d.n);
+      c.appendChild(b);
+    });
+    return c;
+  }
+  const card = (num, title, doneKey, st) => {
+    const c = el("section", "pl-card" + (st[doneKey] ? " ok" : "")),
+      hd = el("div", "pl-h");
+    hd.append(el("span", "pl-n", String(num)), el("h3", "", title));
+    c.appendChild(hd);
+    return c;
+  };
+  const mark = (d, k, extra) => {
+    const was = Store.getDay(lang, plan, d.n).st[k];
+    Store.patchDay(lang, plan, d.n, (x) => {
+      x.st[k] = extra || 1;
+    });
+    if (!was) {
+      const ch = root.querySelector(".pl-steps");
+      if (ch) ch.replaceWith(steps(d));
+      const sec = root.querySelector('[data-step="' + k + '"]');
+      if (sec) sec.classList.add("ok");
+      const fin = root.querySelector(".pl-fin");
+      if (fin) fin.replaceWith(finish(d));
+    }
+  };
+  /* cập nhật gọn sau khi đổi tiêu chí: không dựng lại cả ngày (giữ nguyên tiến trình các bài tập) */
+  function refresh(d) {
+    const day = Store.getDay(lang, plan, d.n);
+    const ch = root.querySelector(".pl-steps");
+    if (ch) ch.replaceWith(steps(d));
+    const sec = root.querySelector('[data-step="k"]');
+    if (sec) sec.classList.toggle("ok", !!day.st.k);
+    const fin = root.querySelector(".pl-fin");
+    if (fin) fin.replaceWith(finish(d));
+  }
+  function steps(d) {
+    const st = Store.getDay(lang, plan, d.n).st,
+      w = el("div", "pl-steps");
+    w.setAttribute("role", "img");
+    w.setAttribute("aria-label", Store.stepsDone({ st }) + "/5");
+    STEPS.forEach((k) => w.appendChild(el("i", st[k] ? "on" : "")));
+    return w;
+  }
+  function shorts(d, st) {
+    const c = card(1, t("p.s1"), "s", st);
+    c.dataset.step = "s";
+    const ul = el("div", "pl-list");
+    d.s.forEach(([en, vi, rd]) => {
+      const r = el("div", "pl-row"),
+        b = el("button", "ng-ico pl-sp");
+      b.type = "button";
+      b.setAttribute("aria-label", t("hear"));
+      b.appendChild(icon("speaker", 26));
+      b.onclick = () => {
+        if (!Speech.speak(en, lang, { rate: slow ? 0.6 : 0.9 })) note.textContent = t("noVoice");
+        mark(d, "s");
+      };
+      const tx = el("div", "pl-tx"),
+        e = el("b", "", en);
+      e.lang = lang;
+      tx.appendChild(e);
+      if (lang !== "en" && showRead && rd) {
+        const rl = el("small", "pl-rd", lang === "ja" ? rd + " · " + romaji(rd) : rd);
+        tx.appendChild(rl);
+      }
+      if (showVi && ui === "vi") tx.appendChild(el("small", "", vi));
+      r.append(b, tx);
+      ul.appendChild(r);
+    });
+    const acts = el("div", "pl-acts"),
+      all = el("button", "ng-btn go"),
+      sl = el("button", "ng-btn" + (slow ? " on" : ""), "🐢 " + t("p.slow")),
+      vi = el("button", "ng-btn" + (showVi ? " on" : ""), t("p.showVi")),
+      note = el("p", "ng-note");
+    all.type = sl.type = vi.type = "button";
+    all.append(icon("speaker", 22), el("span", "", t("p.listenAll")));
+    all.onclick = () => {
+      const seq = (i) => {
+        if (i >= d.s.length) return mark(d, "s");
+        if (!Speech.speak(d.s[i][0], lang, { rate: slow ? 0.6 : 0.9, onend: () => setTimeout(() => seq(i + 1), 450) }))
+          note.textContent = t("noVoice");
+      };
+      seq(0);
+    };
+    sl.onclick = () => {
+      slow = !slow;
+      sl.classList.toggle("on", slow);
+    };
+    vi.onclick = () => {
+      showVi = !showVi;
+      draw();
+    };
+    acts.append(all, sl);
+    if (ui === "vi") acts.appendChild(vi);
+    if (lang !== "en") {
+      const rdb = el("button", "ng-btn" + (showRead ? " on" : ""), t("readTog"));
+      rdb.type = "button";
+      rdb.onclick = () => {
+        showRead = !showRead;
+        draw(true);
+      };
+      acts.appendChild(rdb);
+    }
+    c.append(ul, acts, note);
+    return c;
+  }
+  function task(d, st) {
+    const c = card(5, t("p.s5"), "k", st);
+    c.dataset.step = "k";
+    c.appendChild(el("p", "pl-task", L(d, "k", "ke")));
+    const rec = el("button", "ng-btn"),
+      au = el("audio", "pl-audio"),
+      msg = el("p", "ng-note");
+    rec.type = "button";
+    rec.append(icon("mic", 24), el("span", "", t("p.task.rec")));
+    au.controls = true;
+    au.hidden = true;
+    rec.onclick = async () => {
+      if (recorder && recorder.state === "recording") {
+        recorder.stop();
+        return;
+      }
+      try {
+        const s = await navigator.mediaDevices.getUserMedia({ audio: true }),
+          chunks = [];
+        recorder = new MediaRecorder(s);
+        recorder.ondataavailable = (e) => chunks.push(e.data);
+        recorder.onstop = () => {
+          s.getTracks().forEach((x) => x.stop());
+          au.src = URL.createObjectURL(new Blob(chunks));
+          au.hidden = false;
+          rec.lastChild.textContent = t("p.task.re");
+        };
+        recorder.start();
+        rec.lastChild.textContent = t("p.task.stop");
+      } catch (e) {
+        msg.textContent = t("p.task.nomic");
+      }
+    };
+    const cr = el("div", "pl-crit"),
+      saved = Store.getDay(lang, plan, d.n).crit;
+    cr.appendChild(el("h4", "", t("p.task.crit")));
+    L(d, "c", "ce").forEach((txt, i) => {
+      const lb = el("label", "pl-ck"),
+        cb = el("input");
+      cb.type = "checkbox";
+      cb.checked = !!saved[i];
+      cb.onchange = () => {
+        Store.patchDay(lang, plan, d.n, (v) => {
+          v.crit[i] = cb.checked;
+          v.st.k = d.c.every((_, j) => v.crit[j]) ? 1 : 0;
+        });
+        refresh(d);
+      };
+      lb.append(cb, el("span", "", txt));
+      cr.appendChild(lb);
+    });
+    c.append(rec, au, msg, cr);
+    return c;
+  }
+  function finish(d) {
+    const day = Store.getDay(lang, plan, d.n),
+      w = el("div", "pl-fin"),
+      n = Store.stepsDone(day),
+      b = el("button", "ng-btn go pl-finb" + (day.done ? " on" : ""));
+    b.type = "button";
+    if (day.done) {
+      b.textContent = "✓ " + t("p.finished");
+      b.onclick = () => {
+        Store.patchDay(lang, plan, d.n, (x) => (x.done = false));
+        draw(true);
+      };
+    } else {
+      b.textContent = t("p.finish");
+      b.disabled = n < 5;
+      if (n < 5) {
+        const miss = STEPS.filter((k) => !day.st[k]).map((k) => t("p.s" + (STEPS.indexOf(k) + 1)));
+        w.appendChild(el("p", "ng-hint", t("p.missing", { x: miss.join(", ") })));
+      }
+      b.onclick = () => {
+        let first = false;
+        Store.patchDay(lang, plan, d.n, (x) => {
+          if (!x.xp) {
+            x.xp = 1;
+            first = true;
+          }
+          x.done = true;
+        });
+        if (first) Store.bonus(plan === "seven" ? 25 : 20);
+        draw(true);
+        if (typeof window.__plpop === "function") window.__plpop();
+      };
+    }
+    w.appendChild(b);
+    return w;
+  }
+  function dayView(d) {
+    const day = Store.getDay(lang, plan, d.n),
+      st = day.st,
+      v = el("div", "pl-day");
+    const hero = el("div", "pl-hero");
+    hero.appendChild(icon(d.ic, 64, "pl-ic"));
+    const tx = el("div", "pl-ht");
+    tx.append(el("small", "", t("p.day", { n: d.n })), el("h2", "", L(d, "t", "te")), el("p", "", t("p.goal") + ": " + L(d, "g", "ge")));
+    hero.append(tx, steps(d));
+    v.appendChild(hero);
+    v.appendChild(shorts(d, st));
+    const b = card(2, t("p.s2"), "b", st);
+    b.dataset.step = "b";
+    b.appendChild(el("p", "pl-hint", t("p.build.hint")));
+    const minTok = lang === "en" ? 3 : 2,
+      pick = d.s
+        .map((x) => ({ en: x[0], vi: x[1], tk: x[3] || x[0].split(" ") }))
+        .filter((x) => x.tk.length >= minTok)
+        .slice(0, 3);
+    b.appendChild(builder(pick, t, ui, lang, (sc) => mark(d, "b", Math.max(1, sc))));
+    v.appendChild(b);
+    const f = card(3, t("p.s3"), "f", st);
+    f.dataset.step = "f";
+    f.appendChild(el("p", "pl-hint", t("p.fill.hint")));
+    f.appendChild(filler(d.f, d.f.map((x) => x[2]).concat(d.w), t, ui, lang, (sc) => mark(d, "f", Math.max(1, sc))));
+    v.appendChild(f);
+    const r = card(4, t("p.s4"), "r", st);
+    r.dataset.step = "r";
+    r.appendChild(roleplay(d.d, t, ui, lang, (avg) => mark(d, "r", Math.max(1, avg))));
+    v.appendChild(r);
+    v.appendChild(task(d, st));
+    v.appendChild(finish(d));
+    const nav = el("div", "pl-nav"),
+      pv = el("button", "ng-btn", t("p.prev")),
+      nx = el("button", "ng-btn go", t("p.nextday"));
+    pv.type = nx.type = "button";
+    pv.disabled = cur <= 1;
+    nx.disabled = cur >= list().length;
+    pv.onclick = () => go(cur - 1);
+    nx.onclick = () => go(cur + 1);
+    nav.append(pv, nx);
+    v.appendChild(nav);
+    return v;
+  }
+  function draw(keepScroll) {
+    clamp();
+    const y = window.scrollY;
+    root.replaceChildren(topBar(), chips(), dayView(list()[cur - 1]));
+    const c = root.querySelector(".pl-chip.cur");
+    if (c && c.scrollIntoView) c.scrollIntoView({ inline: "center", block: "nearest" });
+    if (keepScroll) window.scrollTo(0, y);
+  }
+  function go(n) {
+    cur = n;
+    clamp();
+    Store.setLast(plan, cur);
+    try {
+      if (window.speechSynthesis) speechSynthesis.cancel();
+      history.replaceState(null, "", "#" + (lang === "en" ? "" : lang + "-") + (plan === "seven" ? 7 : 30) + "-" + cur);
+    } catch (e) {}
+    draw();
+    root.scrollIntoView({ block: "start" });
+  }
+  clamp();
+  draw();
+  /* đổi #7-3 / #30-12 trên cùng trang (ví dụ bấm từ thẻ giới thiệu) thì chuyển ngày tương ứng */
+  addEventListener("hashchange", async () => {
+    const m = /^#(?:(en|ja|ko)-)?(7|30)-(\d+)$/.exec(location.hash);
+    if (!m) return;
+    const l = m[1] || lang;
+    if (l !== lang) {
+      try {
+        DATA = await load(l);
+      } catch (e) {
+        return;
+      }
+      lang = l;
+    }
+    plan = m[2] === "7" ? "seven" : "thirty";
+    go(+m[3]);
+  });
+  return { go };
+}

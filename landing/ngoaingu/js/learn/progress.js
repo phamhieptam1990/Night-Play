@@ -64,3 +64,18 @@ export function starsFor(lang, sit) {
 export function doneCount(lang, sit) {
   return get(lang, sit).done.length;
 }
+
+/* cộng XP trực tiếp (lộ trình ngày), cập nhật chuỗi ngày như khi chấm câu */
+export function addXp(n) {
+  const d = load();
+  d.xp = (d.xp || 0) + n;
+  const t = day();
+  if (d.day !== t) {
+    const y = new Date(Date.now() - 864e5),
+      yd = y.getFullYear() + "-" + (y.getMonth() + 1) + "-" + y.getDate();
+    d.streak = d.day === yd ? (d.streak || 0) + 1 : 1;
+    d.day = t;
+  }
+  save(d);
+  return n;
+}

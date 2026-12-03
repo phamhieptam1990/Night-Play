@@ -60,3 +60,27 @@ Cập nhật: 2026-12-03. Flow gốc: docs/FLOW-LANDING-NGOAINGU.md · checklist
 - Gói EN: 8.789 -> 57.925 từ (build-dict.js --cmu cmudict.dict --freq freq.txt, lọc kaikki theo CMUdict); ví dụ Tatoeba EN 6.698 từ. Gói data/dict ~5,2MB nén, 15MB trên đĩa.
 - Bộ thử 300 từ vẫn đạt (EN 100%, JA 98,3%, KO 100%).
 - JA/KO vẫn dùng JMdict common 22.671 + Wiktionary KO 35.457; chưa mở rộng.
+
+## Cập nhật 8 — Lộ trình 7 và 30 ngày (2026-12-03, CHƯA commit)
+- Trang: /ngoaingu/lo-trinh/ (VI) và /en/ngoaingu/plans/ (EN); thẻ giới thiệu ở landing + mục "Lộ trình" trên menu mọi trang. Tiến độ ở localStorage "ng-plan"; hoàn thành ngày +25 XP (7 ngày) / +20 XP (30 ngày), dùng chung XP/chuỗi ngày với khu luyện tập.
+- Mỗi ngày 5 bước: (1) câu ngắn cần nhớ (nghe, đọc chậm, nghĩa Việt) (2) xây câu: chạm từ theo thứ tự (3) điền từ còn thiếu (4) tình huống thực tế nhập vai (đối tác nói, bạn nói/gõ, chấm ước lượng) (5) nhiệm vụ nói: thu âm + tiêu chí tự chấm. Hoàn thành ngày khi đủ 5 bước.
+- Dữ liệu: scripts/ngoaingu/plans-src-seven.txt, plans-src-thirty.txt (VI) + plans-meta-en.txt (tiêu đề/mục tiêu/nhiệm vụ/tiêu chí tiếng Anh) -> `node scripts/ngoaingu/build-plans.js` sinh data/plans/en.json (có kiểm: đủ trường, đáp án điền từ, ≥2 lượt B). Nguồn nằm ở scripts, không sửa tay data/plans/en.json.
+- Mới CHỈ có tiếng Anh; JA/KO hiện "Sắp có" (cần soạn plans-src cho JA/KO + người bản ngữ duyệt; khung đã sẵn: tab ngôn ngữ ở plan-ui.js).
+- Đã kiểm: Chrome thật chạy hết một ngày bằng tự động (xây câu, điền từ, nhập vai, tiêu chí, hoàn thành, tải lại còn tiến độ), mobile 390 không tràn, Lighthouse lộ trình VI 97/100/100/100, EN 95/100/100/100.
+- Bài học: KHÔNG đặt class `plan` cho body (trùng .plan thẻ gói giá của landing.css).
+
+## Cập nhật 9 — Lộ trình JA + KO, bỏ gradient ở trang Lộ trình (2026-12-03, CHƯA commit)
+- Lộ trình 7 và 30 ngày có đủ EN, JA, KO (tab ngôn ngữ ở đầu trang; tiến độ riêng từng ngôn ngữ; hash #ja-7-3, #ko-30-12).
+- Nguồn JA/KO: scripts/ngoaingu/plans-src-{ja,ko}-{seven,thirty}.txt là bản dịch TỪNG DÒNG của bản Anh (cùng số S/F/D, cùng vai A/B); nghĩa Việt, tiêu đề, mục tiêu lấy từ bản Anh trừ khi dòng có nghĩa Việt thay thế; khối "@@ n" cuối file ghi đè nhiệm vụ/tiêu chí (K/KE/C/CE) cho ngày bản Anh nhắc từ tiếng Anh. `node scripts/ngoaingu/build-plans.js` sinh data/plans/{en,ja,ko}.json và kiểm khớp từng dòng.
+- JA: cụm (dấu cách trong nguồn) để xếp câu, cách đọc hiragana + romaji (chỉ ghi khi câu có chữ Hán); KO: romanization viết tay. Cần người bản ngữ duyệt cả JA lẫn KO.
+- Trang Lộ trình: bong bóng người học, ô ngày đang chọn, thanh bước dùng MỘT màu tím đặc (không gradient tím-cam). Gradient còn ở nút .btn của landing.css và tab ở trang từ vựng.
+- Đã kiểm: Chrome thật chạy hết 5 ngày mẫu (JA 7/30, KO 7/30) không lỗi; Lighthouse lộ trình VI 94, EN 97, trợ năng 100.
+
+## Cập nhật 10 — Kho tình huống (2026-12-03, CHƯA commit)
+- Trang: /ngoaingu/tinh-huong/ (VI), /en/ngoaingu/situations/ (EN); mục "Kho tình huống" trên menu mọi trang + thẻ thứ ba ở landing; có trong sitemap.
+- 26 tình huống × 3 ngôn ngữ (EN/JA/KO), mỗi tình huống 8–9 lượt thoại, 2 cụm hữu ích, trình độ A1/A2/B1, 12 chủ đề (Ăn uống, Mua sắm, Đi lại, Khách sạn, Du lịch, Sức khoẻ, Công việc, Công nghệ, Thành phố, Làm quen, Nhà ở, Học tập). Lọc theo chủ đề/trình độ/từ khoá, nút Ngẫu nhiên (ưu tiên tình huống chưa luyện), điểm cao nhất lưu ở localStorage "ng-sit" riêng từng ngôn ngữ.
+- ĐỔI VAI (bạn đóng bên A, đối tác nói câu của B) và CHẾ ĐỘ KHÓ (ẩn nghĩa tiếng Việt) = tùy chọn opts của js/plan/roleplay.js: nhân đôi giá trị mỗi tình huống không cần soạn thêm.
+- Nguồn: scripts/ngoaingu/sit-src-{en,ja,ko}.txt (JA/KO dịch từng dòng của EN, JA viết hoàn toàn bằng kana nên không cần cách đọc) -> `node scripts/ngoaingu/build-situations.js` sinh data/situations/{en,ja,ko}.json và kiểm khớp từng dòng/vai. THÊM TÌNH HUỐNG MỚI: thêm khối "== id|..." vào cả 3 tệp nguồn rồi chạy bộ sinh.
+- practice.css: bài tập dùng chung (xây câu, điền từ, nhập vai) tách khỏi plan.css. sit.css: trang kho tình huống.
+- Đã kiểm: Chrome thật chạy đủ EN thường + đổi vai + chế độ khó + JA (bank, interview) + KO (doctor), lọc, lưu tiến độ; mobile 390 không tràn; Lighthouse tình huống VI 96, EN 95, trợ năng 100.
+- Chưa: gắn gợi ý "tình huống cùng chủ đề" ở bước 4 của Lộ trình; nội dung JA/KO cần người bản ngữ duyệt.

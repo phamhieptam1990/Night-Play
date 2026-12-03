@@ -29,6 +29,8 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/ngoaingu/css/polish.css">
 <link rel="stylesheet" href="/ngoaingu/css/polish-hero.css">
 <link rel="stylesheet" href="/ngoaingu/css/polish-cards.css">
+<link rel="stylesheet" href="/ngoaingu/css/nightcard.css">
+<link rel="stylesheet" href="/ngoaingu/css/plan.css">
 <link rel="stylesheet" href="/ngoaingu/css/hover.css">
 </head>
 <body data-lang="{{lang}}">
@@ -36,7 +38,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <header class="top">
  <div class="wrap bar">
   <a class="brand" href="{{path}}" aria-label="{{brand.name}}"><img src="/ngoaingu/assets/mascot.svg" width="38" height="38" alt=""><span>{{brand.name}}</span></a>
-  <nav class="links ng-links" aria-label="{{nav.label}}"><a href="#ngonngu">{{nav.langs}}</a><a href="#tinhhuong">{{nav.sit}}</a><a href="{{vocab_path}}">{{nav.vocab}}</a><a href="#hoidap">{{nav.faq}}</a></nav>
+  <nav class="links ng-links" aria-label="{{nav.label}}"><a href="#ngonngu">{{nav.langs}}</a><a href="#tinhhuong">{{nav.sit}}</a><a href="{{plan_path}}">{{nav.plan}}</a><a href="{{sit_path}}">{{nav.sitlib}}</a><a href="{{vocab_path}}">{{nav.vocab}}</a><a href="#hoidap">{{nav.faq}}</a></nav>
   <div class="tools">
    <a class="lang" href="{{other_path}}" hreflang="{{other_lang}}" lang="{{other_lang}}" data-set-lang="{{other_lang}}" aria-label="{{langsw.aria}}">{{other_label}}</a>
    <button class="ico" id="themeBtn" type="button" aria-label="{{theme.aria}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
@@ -79,7 +81,16 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
   <button class="ng-sit" type="button" data-pick-sit="shopping"><img class="ng-sit-ic" src="/ngoaingu/assets/icons/shopping.svg" width="48" height="48" alt=""><b>{{s.shopping}}</b><span>{{s.shopping.d}}</span></button>
  </div>
 </div></section>
-<section class="sec" id="tuvung"><div class="wrap">
+<section class="sec" id="lotrinh"><div class="wrap">
+ <h2>{{vocab.plans}}</h2><p class="center ng-sub">{{vocab.plansd}}</p>
+ <div class="ng-plans">
+  <a class="ng-plancard" href="{{plan_path}}#7-1"><img src="/ngoaingu/assets/icons/greet.svg" width="56" height="56" alt=""><b>{{vocab.p7}}</b><span>{{vocab.p7d}}</span></a>
+  <a class="ng-plancard" href="{{plan_path}}#30-1"><img src="/ngoaingu/assets/icons/time.svg" width="56" height="56" alt=""><b>{{vocab.p30}}</b><span>{{vocab.p30d}}</span></a>
+ <a class="ng-plancard" href="{{sit_path}}"><img src="/ngoaingu/assets/icons/smalltalk.svg" width="56" height="56" alt=""><b>{{vocab.sit}}</b><span>{{vocab.sitd}}</span></a>
+ </div>
+ <p class="center"><a class="btn big" href="{{plan_path}}">{{vocab.plansgo}}</a> <a class="btn ghost" href="{{sit_path}}">{{vocab.sitgo}}</a></p>
+</div></section>
+<section class="sec alt" id="tuvung"><div class="wrap">
  <h2>{{vocab.h2}}</h2><p class="center ng-sub">{{vocab.sub}}</p>
  <div class="ng-vt">
   <form class="ng-vform" action="{{vocab_path}}" method="get" role="search"><input name="q" type="search" placeholder="{{vocab.ph}}" aria-label="{{vocab.ph}}" autocomplete="off"><button class="btn" type="submit">{{vocab.search}}</button></form>
@@ -92,11 +103,11 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
   <p class="center"><a class="btn big" href="{{vocab_path}}">{{vocab.cta}}</a></p>
  </div>
 </div></section>
-<section class="sec alt" id="cach"><div class="wrap">
+<section class="sec" id="cach"><div class="wrap">
  <h2>{{how.h2}}</h2>
  <ol class="steps"><li>{{how.1}}</li><li>{{how.2}}</li><li>{{how.3}}</li><li>{{how.4}}</li></ol>
 </div></section>
-<section class="sec" id="phanhoi"><div class="wrap narrow">
+<section class="sec alt" id="phanhoi"><div class="wrap narrow">
  <h2>{{fb.h2}}</h2><p class="center ng-sub">{{fb.sub}}</p>
  <div class="ng-fbx">
   <span class="ng-badge">{{fb.badge}}</span>
@@ -107,12 +118,12 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
  </div>
  <p class="fine center">{{fb.note}}</p>
 </div></section>
-<section class="sec alt" id="riengtu"><div class="wrap narrow">
+<section class="sec" id="riengtu"><div class="wrap narrow">
  <h2>{{priv.h2}}</h2>
  <ul class="perks ng-perks"><li>{{priv.1}}</li><li>{{priv.2}}</li><li>{{priv.3}}</li></ul>
  <p class="center"><a href="/privacy.html">{{priv.link}}</a></p>
 </div></section>
-<section class="sec" id="hoidap"><div class="wrap narrow">
+<section class="sec alt" id="hoidap"><div class="wrap narrow">
  <h2>{{faq.h2}}</h2>
  <div class="faq">
   <details><summary>{{faq.q1}}</summary><p>{{faq.a1}}</p></details>

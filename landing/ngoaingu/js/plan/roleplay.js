@@ -1,0 +1,157 @@
+/* Tình huống thực tế nhập vai: đối tác (A) nói trước, đến lượt bạn (B) thì nói hoặc gõ câu trả lời; chấm ước lượng so với câu mẫu. */
+import * as Speech from "../learn/speech.js";
+import { score } from "../learn/scoring.js";
+import { icon } from "../icons.js";
+import { romaji } from "../learn/lang-rules/ja.js";
+const el = (tag, cls, txt) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (txt != null) e.textContent = txt;
+  return e;
+};
+/* opts.swap: đổi vai (bạn đóng bên A, đối tác nói các câu của B); opts.hard: ẩn nghĩa tiếng Việt để nghe và nói không nhìn gợi ý */
+export function roleplay(lines, t, ui, lang, onDone, opts) {
+  opts = opts || {};
+  if (opts.swap) lines = lines.map((x) => [x[0] === "A" ? "B" : "A"].concat(x.slice(1)));
+  const box = el("div", "rp-box"),
+    log = el("div", "rp-log"),
+    ctl = el("div", "rp-ctl");
+  log.setAttribute("aria-live", "polite");
+  box.append(log, ctl);
+  let i = 0,
+    total = 0,
+    nB = 0,
+    stopMic = null;
+  const bubble = (who, en, vi, extra) => {
+    const b = el("div", "rp-b " + who),
+      m = el("div", "rp-t", en);
+    m.lang = lang;
+    b.appendChild(m);
+    if (vi) b.appendChild(el("small", "", vi));
+    if (extra) b.appendChild(extra);
+    if (who === "a") {
+      const h = el("button", "rp-hear");
+      h.type = "button";
+      h.setAttribute("aria-label", t("hear"));
+      h.appendChild(icon("speaker", 22));
+      h.onclick = () => Speech.speak(en, lang);
+      b.appendChild(h);
+    }
+    log.appendChild(b);
+    b.scrollIntoView({ block: "nearest" });
+    return b;
+  };
+  function next() {
+    ctl.replaceChildren();
+    if (i >= lines.length) {
+      const avg = nB ? Math.round(total / nB) : 0;
+      ctl.appendChild(el("p", "pb-msg ok", t("p.rp.done", { n: avg })));
+      onDone(avg);
+      return;
+    }
+    const [who, en, vi, rd] = lines[i];
+    if (who === "A") {
+      bubble("a", en, ui === "vi" && !opts.hard ? vi : "");
+      Speech.speak(en, lang);
+      i++;
+      setTimeout(next, 250);
+    } else turn(en, vi, rd);
+  }
+  function turn(model, vi, rd) {
+    ctl.replaceChildren();
+    ctl.appendChild(el("p", "rp-you", t("p.rp.you") + (ui === "vi" && !opts.hard ? " — " + vi : "")));
+    const hint = el("button", "ng-link", t("p.rp.hint"));
+    hint.type = "button";
+    const hb = el("div", "rp-hintbox");
+    hb.hidden = true;
+    const hm = el("b", "", model);
+    hm.lang = lang;
+    hb.appendChild(hm);
+    if (lang === "ja" && rd) hb.appendChild(el("div", "rp-rd", rd + " · " + romaji(rd)));
+    hint.onclick = () => {
+      hb.hidden = !hb.hidden;
+    };
+    const f = el("form", "ng-form"),
+      inp = el("input", "ng-input");
+    inp.type = "text";
+    inp.lang = lang;
+    inp.autocomplete = "off";
+    inp.autocapitalize = "off";
+    inp.spellcheck = false;
+    inp.placeholder = t("typeHere");
+    inp.setAttribute("aria-label", t("typeHere"));
+    const mic = el("button", "ng-round mic"),
+      send = el("button", "ng-round send");
+    mic.type = "button";
+    mic.setAttribute("aria-label", t("mic"));
+    mic.appendChild(icon("mic", 28));
+    mic.disabled = !Speech.canListen();
+    send.type = "submit";
+    send.setAttribute("aria-label", t("send"));
+    send.appendChild(el("span", "", "➤"));
+    f.append(inp, mic, send);
+    const st = el("p", "rp-st");
+    st.setAttribute("role", "status");
+    const skip = el("button", "ng-link", t("p.rp.skip"));
+    skip.type = "button";
+    ctl.append(f, st, el("div", "rp-row", ""));
+    ctl.lastChild.append(hint, skip);
+    ctl.appendChild(hb);
+    function submit(text, mode) {
+      const r = score(text, { a: model, r: rd || "", alt: [] }, lang, mode),
+        s = r.best || 0;
+      total += s;
+      nB++;
+      const chip = el("span", "rp-score " + (s >= 80 ? "ok" : s >= 50 ? "mid" : "low"), t("p.score", { n: s }));
+      bubble("b", text, "", chip);
+      if (s < 80) bubble("m", model, "", null).classList.add("model");
+      i++;
+      next();
+    }
+    let comp = false;
+    inp.addEventListener("compositionstart", () => (comp = true));
+    inp.addEventListener("compositionend", () => (comp = false));
+    f.onsubmit = (e) => {
+      e.preventDefault();
+      if (comp) return;
+      const v = inp.value.trim();
+      if (v) submit(v, "type");
+    };
+    mic.onclick = () => {
+      if (stopMic) {
+        stopMic();
+        return;
+      }
+      st.textContent = t("listening");
+      mic.classList.add("rec");
+      stopMic = Speech.listen(lang, {
+        onText: (x) => {
+          stopMic = null;
+          submit(x, "voice");
+        },
+        onEnd: () => {
+          stopMic = null;
+          mic.classList.remove("rec");
+        },
+        onError: (c) => {
+          stopMic = null;
+          st.textContent = c === "denied" ? t("micDenied") : t("nospeech");
+        },
+      });
+    };
+    skip.onclick = () => {
+      i++;
+      nB++;
+      bubble("m", model, "", null).classList.add("model");
+      next();
+    };
+    setTimeout(() => {
+      if (!matchMedia("(pointer:coarse)").matches) inp.focus({ preventScroll: true });
+    }, 0);
+  }
+  const go = el("button", "ng-btn go", t("p.rp.start"));
+  go.type = "button";
+  go.onclick = next;
+  ctl.appendChild(go);
+  return box;
+}

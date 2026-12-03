@@ -29,6 +29,8 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/ngoaingu/css/polish.css">
 <link rel="stylesheet" href="/ngoaingu/css/polish-hero.css">
 <link rel="stylesheet" href="/ngoaingu/css/polish-cards.css">
+<link rel="stylesheet" href="/ngoaingu/css/nightcard.css">
+<link rel="stylesheet" href="/ngoaingu/css/plan.css">
 <link rel="stylesheet" href="/ngoaingu/css/hover.css">
 </head>
 <body data-lang="vi">
@@ -36,7 +38,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <header class="top">
  <div class="wrap bar">
   <a class="brand" href="/ngoaingu/" aria-label="Học Vui Ngoại Ngữ"><img src="/ngoaingu/assets/mascot.svg" width="38" height="38" alt=""><span>Học Vui Ngoại Ngữ</span></a>
-  <nav class="links ng-links" aria-label="Chính"><a href="#ngonngu">Ba ngôn ngữ</a><a href="#tinhhuong">Tình huống</a><a href="/ngoaingu/tu-vung/">Từ vựng</a><a href="#hoidap">Hỏi đáp</a></nav>
+  <nav class="links ng-links" aria-label="Chính"><a href="#ngonngu">Ba ngôn ngữ</a><a href="#tinhhuong">Tình huống</a><a href="/ngoaingu/lo-trinh/">Lộ trình</a><a href="/ngoaingu/tinh-huong/">Kho tình huống</a><a href="/ngoaingu/tu-vung/">Từ vựng</a><a href="#hoidap">Hỏi đáp</a></nav>
   <div class="tools">
    <a class="lang" href="/en/ngoaingu/" hreflang="en" lang="en" data-set-lang="en" aria-label="Đổi sang tiếng Anh">EN</a>
    <button class="ico" id="themeBtn" type="button" aria-label="Đổi giao diện sáng/tối"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
@@ -79,7 +81,16 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
   <button class="ng-sit" type="button" data-pick-sit="shopping"><img class="ng-sit-ic" src="/ngoaingu/assets/icons/shopping.svg" width="48" height="48" alt=""><b>Mua sắm</b><span>Hỏi giá, thử đồ, mặc cả nhẹ</span></button>
  </div>
 </div></section>
-<section class="sec" id="tuvung"><div class="wrap">
+<section class="sec" id="lotrinh"><div class="wrap">
+ <h2>Lộ trình 7 và 30 ngày</h2><p class="center ng-sub">Cho tiếng Anh, Nhật, Hàn. Mỗi ngày 5 bước: câu ngắn, xây câu, điền từ, nhập vai, nhiệm vụ nói.</p>
+ <div class="ng-plans">
+  <a class="ng-plancard" href="/ngoaingu/lo-trinh/#7-1"><img src="/ngoaingu/assets/icons/greet.svg" width="56" height="56" alt=""><b>7 ngày sống sót</b><span>Chào hỏi, số và giá, gọi món, hỏi đường, mua sắm, khách sạn, nhờ giúp.</span></a>
+  <a class="ng-plancard" href="/ngoaingu/lo-trinh/#30-1"><img src="/ngoaingu/assets/icons/time.svg" width="56" height="56" alt=""><b>30 ngày nói liền mạch</b><span>Từ tự giới thiệu đến phỏng vấn giả lập, kết thúc bằng 3 phút nói liên tục.</span></a>
+ <a class="ng-plancard" href="/ngoaingu/tinh-huong/"><img src="/ngoaingu/assets/icons/smalltalk.svg" width="56" height="56" alt=""><b>Kho tình huống</b><span>26 tình huống đời thực, có đổi vai và chế độ khó, cho cả Anh, Nhật, Hàn.</span></a>
+ </div>
+ <p class="center"><a class="btn big" href="/ngoaingu/lo-trinh/">Xem lộ trình</a> <a class="btn ghost" href="/ngoaingu/tinh-huong/">Mở kho tình huống</a></p>
+</div></section>
+<section class="sec alt" id="tuvung"><div class="wrap">
  <h2>Từ vựng</h2><p class="center ng-sub">Tra hàng chục nghìn từ Anh, Nhật, Hàn; duyệt theo chủ đề, nghe, luyện nói và ôn bằng thẻ ghi nhớ.</p>
  <div class="ng-vt">
   <form class="ng-vform" action="/ngoaingu/tu-vung/" method="get" role="search"><input name="q" type="search" placeholder="Gõ một từ: tiếng Anh, 日本語, 한국어 hoặc tiếng Việt" aria-label="Gõ một từ: tiếng Anh, 日本語, 한국어 hoặc tiếng Việt" autocomplete="off"><button class="btn" type="submit">Tra từ</button></form>
@@ -92,11 +103,11 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
   <p class="center"><a class="btn big" href="/ngoaingu/tu-vung/">Mở trang từ vựng</a></p>
  </div>
 </div></section>
-<section class="sec alt" id="cach"><div class="wrap">
+<section class="sec" id="cach"><div class="wrap">
  <h2>Cách học hoạt động</h2>
  <ol class="steps"><li>Chọn tiếng muốn học: Anh, Nhật hoặc Hàn.</li><li>Chọn một tình huống, đọc hoặc nghe câu của người đối diện.</li><li>Trả lời bằng giọng nói hoặc gõ chữ.</li><li>Xem điểm ước lượng, gợi ý sửa, nghe câu mẫu rồi thử lại hoặc sang câu kế.</li></ol>
 </div></section>
-<section class="sec" id="phanhoi"><div class="wrap narrow">
+<section class="sec alt" id="phanhoi"><div class="wrap narrow">
  <h2>Phản hồi sau mỗi câu</h2><p class="center ng-sub">Sau khi trả lời, bạn thấy ba điểm và một vài gợi ý cụ thể.</p>
  <div class="ng-fbx">
   <span class="ng-badge">Mẫu minh hoạ</span>
@@ -107,12 +118,12 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
  </div>
  <p class="fine center">Điểm là ước lượng bằng luật đơn giản trên máy bạn, không thay thế người chấm.</p>
 </div></section>
-<section class="sec alt" id="riengtu"><div class="wrap narrow">
+<section class="sec" id="riengtu"><div class="wrap narrow">
  <h2>Riêng tư</h2>
  <ul class="perks ng-perks"><li>Micro chỉ bật khi bạn bấm nút nói.</li><li>Chúng tôi không thu âm thanh của bạn: nhận dạng giọng nói do chính trình duyệt xử lý, theo cách trình duyệt đó làm.</li><li>Tiến độ lưu trong trình duyệt, xoá dữ liệu trang là mất.</li></ul>
  <p class="center"><a href="/privacy.html">Đọc chính sách bảo mật</a></p>
 </div></section>
-<section class="sec" id="hoidap"><div class="wrap narrow">
+<section class="sec alt" id="hoidap"><div class="wrap narrow">
  <h2>Hỏi đáp</h2>
  <div class="faq">
   <details><summary>Có cần cài app không?</summary><p>Không. Mở trang là học, dùng được trên điện thoại và máy tính.</p></details>

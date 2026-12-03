@@ -9,7 +9,7 @@ export function voiceFor(lang) {
     p = lang;
   return vs.find((v) => v.lang === CODE[lang]) || vs.find((v) => v.lang && v.lang.toLowerCase().indexOf(p) === 0) || null;
 }
-export function speak(text, lang) {
+export function speak(text, lang, opt) {
   if (!canSpeak() || !text) return false;
   const v = voiceFor(lang);
   if (!v) return false;
@@ -18,7 +18,8 @@ export function speak(text, lang) {
     const u = new SpeechSynthesisUtterance(text);
     u.lang = CODE[lang];
     u.voice = v;
-    u.rate = 0.9;
+    u.rate = (opt && opt.rate) || 0.9;
+    if (opt && opt.onend) u.onend = opt.onend;
     speechSynthesis.speak(u);
     return true;
   } catch (e) {

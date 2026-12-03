@@ -1,0 +1,208 @@
+/* Bài tập dùng chung cho Lộ trình và Kho tình huống: xây câu, điền từ, nhập vai (rp-*). */
+/* xây câu + điền từ */
+.pb-box {
+  display: grid;
+  gap: 12px;
+}
+.pb-vi {
+  margin: 0;
+  font-weight: 700;
+  color: var(--ink2);
+}
+.pb-count {
+  color: var(--muted);
+  font-weight: 700;
+}
+.pb-row,
+.pb-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pb-row {
+  min-height: 62px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 2px dashed var(--np-edge);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  align-items: center;
+}
+.pb-row.ok {
+  border: 2px solid var(--ok);
+}
+.pb-row.bad {
+  border: 2px solid var(--warn);
+}
+.pb-ph {
+  color: var(--muted);
+  font-size: 14px;
+}
+.pb-tile {
+  all: unset;
+  cursor: pointer;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+  font-size: 17px;
+  background: var(--panel);
+  border: 1px solid var(--np-edge);
+  box-shadow: 0 3px 0 var(--np-edge);
+  transition:
+    transform 0.12s,
+    opacity 0.12s;
+}
+.pb-tile.in {
+  background: color-mix(in srgb, var(--accent) 14%, var(--panel));
+}
+.pb-tile:disabled {
+  opacity: 0.35;
+  cursor: default;
+  box-shadow: none;
+}
+.pb-tile.bad {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+.pb-tile:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+.pb-tile:focus-visible {
+  outline: 3px solid var(--hv, #ff5a1f);
+  outline-offset: 2px;
+}
+.pb-sen {
+  margin: 0;
+  font-size: clamp(20px, 4vw, 26px);
+  font-weight: 700;
+  line-height: 1.5;
+}
+.pb-slot {
+  display: inline-block;
+  min-width: 70px;
+  padding: 0 8px;
+  margin: 0 4px;
+  border-bottom: 3px solid var(--np-gold);
+  text-align: center;
+  color: var(--np-gold);
+}
+.pb-slot.ok {
+  color: var(--ok);
+  border-color: var(--ok);
+}
+.pb-msg {
+  margin: 0;
+  font-weight: 700;
+  min-height: 1.4em;
+}
+.pb-msg.ok {
+  color: var(--ok);
+}
+.pb-msg.bad {
+  color: var(--warn);
+}
+.pb-acts {
+  display: flex;
+  gap: 8px;
+}
+/* nhập vai */
+.rp-box {
+  display: grid;
+  gap: 12px;
+}
+.rp-log {
+  display: grid;
+  gap: 8px;
+}
+.rp-b {
+  position: relative;
+  max-width: 88%;
+  padding: 10px 44px 10px 14px;
+  border-radius: 14px 14px 14px 4px;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border: 1px solid var(--np-edge);
+  display: grid;
+  gap: 2px;
+  animation: ng-in 0.25s;
+}
+.rp-b small {
+  color: var(--ink2);
+}
+.rp-b .rp-t {
+  font-weight: 700;
+  font-size: 17px;
+}
+.rp-b.b {
+  justify-self: end;
+  padding-right: 14px;
+  border-radius: 14px 14px 4px 14px;
+  background: var(--np-grad);
+  color: #fff;
+  border-color: transparent;
+}
+html[data-theme="dark"] .rp-b.b {
+  color: #12141f;
+}
+.rp-b.m.model {
+  justify-self: start;
+  background: color-mix(in srgb, var(--np-gold) 12%, transparent);
+  border: 1px dashed var(--np-gold);
+  padding-right: 14px;
+  font-size: 14px;
+}
+.rp-hear {
+  all: unset;
+  cursor: pointer;
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+}
+.rp-score {
+  justify-self: start;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #12141f;
+}
+.rp-score.ok {
+  color: #0b7a3b;
+}
+.rp-score.low {
+  color: #c62828;
+}
+.rp-ctl {
+  display: grid;
+  gap: 8px;
+}
+.rp-you {
+  margin: 0;
+  font-weight: 800;
+}
+.rp-row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.rp-st {
+  margin: 0;
+  min-height: 1.2em;
+  font-size: 14px;
+  color: var(--ink2);
+}
+.rp-hintbox {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--np-gold) 12%, transparent);
+  border: 1px dashed var(--np-gold);
+}

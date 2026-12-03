@@ -1,0 +1,439 @@
+/* Trang Lộ trình 7/30 ngày — phong cách Night Pass (token --np-* từ nightcard.css). */
+.pl-body {
+  padding: 8px 0 clamp(40px, 6vw, 80px);
+}
+.pl-wrap {
+  max-width: 860px;
+}
+.pl-app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-height: 600px;
+  align-content: start;
+}
+.pl-top {
+  display: grid;
+  gap: 12px;
+}
+.pl-soon {
+  margin-left: 6px;
+  font-size: 10px;
+  opacity: 0.8;
+}
+.vt-tab:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.pl-plans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.pl-plan {
+  all: unset;
+  cursor: pointer;
+  box-sizing: border-box;
+  display: grid;
+  gap: 2px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--np-card);
+  border: 1px solid var(--np-edge);
+  transition:
+    transform 0.18s,
+    box-shadow 0.18s,
+    border-color 0.18s;
+}
+.pl-plan b {
+  font-size: 20px;
+}
+.pl-plan span {
+  font-size: 13px;
+  color: var(--ink2);
+}
+.pl-plan.on {
+  box-shadow: 0 10px 28px var(--np-glow);
+  border-color: var(--accent);
+  background:
+    linear-gradient(var(--np-card), var(--np-card)) padding-box,
+    var(--np-grad) border-box;
+  border: 2px solid transparent;
+}
+.pl-plan:focus-visible {
+  outline: 3px solid var(--hv, #ff5a1f);
+  outline-offset: 2px;
+}
+.pl-sum {
+  display: grid;
+  gap: 6px;
+}
+.pl-sum b {
+  font-size: 14px;
+  color: var(--ink2);
+}
+.pl-chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 6px 2px 10px;
+  scrollbar-width: thin;
+}
+.pl-chip {
+  all: unset;
+  cursor: pointer;
+  box-sizing: border-box;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  background: var(--np-card);
+  border: 1px solid var(--np-edge);
+  color: var(--ink);
+}
+.pl-chip.done {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+.pl-chip.done::after {
+  content: "✓";
+  position: absolute;
+  font-size: 9px;
+  margin-top: 28px;
+}
+.pl-chip.cur {
+  background: var(--np-grad);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 6px 16px var(--np-glow);
+}
+html[data-theme="dark"] .pl-chip.cur {
+  color: #12141f;
+}
+.pl-chip:focus-visible {
+  outline: 3px solid var(--hv, #ff5a1f);
+  outline-offset: 2px;
+}
+.pl-day {
+  display: grid;
+  gap: 16px;
+}
+.pl-hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--np-card);
+  border: 1px solid var(--np-edge);
+  box-shadow: 0 12px 34px var(--np-glow);
+}
+.pl-ic {
+  filter: drop-shadow(0 6px 8px rgba(27, 20, 66, 0.25));
+}
+.pl-ht small {
+  color: var(--np-gold);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.pl-ht h2 {
+  margin: 2px 0 4px;
+  font-size: clamp(22px, 4vw, 30px);
+}
+.pl-ht p {
+  margin: 0;
+  color: var(--ink2);
+  font-size: 15px;
+}
+.pl-steps {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 6px;
+}
+.pl-steps i {
+  flex: 1;
+  height: 6px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.pl-steps i.on {
+  background: var(--np-grad);
+}
+.pl-card {
+  display: grid;
+  gap: 12px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--np-card);
+  border: 1px solid var(--np-edge);
+  box-shadow: 0 8px 26px color-mix(in srgb, var(--np-glow) 60%, transparent);
+}
+.pl-card.ok {
+  border-color: var(--ok);
+}
+.pl-h {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pl-h h3 {
+  margin: 0;
+  font-size: 18px;
+  flex: 1;
+}
+.pl-n {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  background: var(--np-grad);
+  color: #fff;
+}
+html[data-theme="dark"] .pl-n {
+  color: #12141f;
+}
+.pl-card.ok .pl-h::after {
+  content: "✓";
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ok);
+  color: #fff;
+  font-weight: 800;
+}
+.pl-hint {
+  margin: 0;
+  color: var(--ink2);
+  font-size: 14px;
+}
+.pl-list {
+  display: grid;
+}
+.pl-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--np-edge) 60%, transparent);
+}
+.pl-row:last-child {
+  border-bottom: 0;
+}
+.pl-sp {
+  position: static;
+  transform: none;
+  flex: none;
+}
+.pl-tx {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.pl-tx b {
+  font-size: 19px;
+}
+.pl-tx small {
+  color: var(--ink2);
+  font-size: 14px;
+}
+.pl-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pl-acts .ng-btn.on {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.pl-task {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+.pl-audio {
+  width: 100%;
+}
+.pl-crit {
+  display: grid;
+  gap: 8px;
+}
+.pl-crit h4 {
+  margin: 0;
+  font-size: 14px;
+  color: var(--np-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.pl-ck {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  border: 1px solid var(--np-edge);
+  cursor: pointer;
+}
+.pl-ck input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--ok);
+}
+.pl-fin {
+  display: grid;
+  gap: 8px;
+  justify-items: stretch;
+}
+.pl-finb {
+  min-height: 56px;
+  font-size: 17px;
+  border-radius: 12px;
+}
+.pl-finb:disabled {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--muted);
+  border-color: var(--np-edge);
+}
+.pl-finb.on {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #fff;
+}
+.pl-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+/* thẻ giới thiệu trên landing */
+.ng-plans {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  max-width: 820px;
+  margin: 0 auto 22px;
+}
+@media (min-width: 700px) {
+  .ng-plans {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.ng-plancard {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 14px;
+  align-items: center;
+  padding: 18px 20px;
+  border-radius: 16px;
+  text-decoration: none;
+  background: var(--np-card, var(--panel));
+  border: 1px solid var(--np-edge, var(--line));
+  box-shadow: 0 10px 28px var(--np-glow, rgba(0, 0, 0, 0.1));
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+}
+.ng-plancard img {
+  grid-row: 1 / 3;
+  filter: drop-shadow(0 5px 6px rgba(27, 20, 66, 0.2));
+}
+.ng-plancard b {
+  font-size: 20px;
+}
+.ng-plancard span {
+  color: var(--ink2);
+  font-size: 14px;
+}
+.ng-plancard:hover {
+  transform: translateY(-4px);
+  border-color: var(--hv, #ff5a1f);
+}
+@media (max-width: 520px) {
+  .pl-hero {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+  .pl-plans {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.pb-hear {
+  justify-self: start;
+}
+.pl-rd {
+  color: var(--accent);
+  font-weight: 600;
+}
+.rp-rd {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+.pl-tx b:lang(ja),
+.pb-tile:lang(ja),
+.pb-sen:lang(ja) {
+  line-break: strict;
+}
+.pl-tx b:lang(ko),
+.pb-sen:lang(ko) {
+  word-break: keep-all;
+}
+/* màu đặc thay cho chuyển màu tím-cam: trang Lộ trình không dùng gradient nền */
+.rp-b.b {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+html[data-theme="dark"] .rp-b.b {
+  color: var(--on-accent);
+}
+.rp-b.b small,
+.rp-b.b .rp-t {
+  color: inherit;
+}
+.pl-chip.cur,
+.pl-n,
+.pl-steps i.on,
+.planpg .vt-tab.on,
+.planpg .vt-segb.on {
+  background: var(--accent);
+  box-shadow: none;
+}
+.pl-chip.cur,
+.pl-n,
+.planpg .vt-tab.on {
+  color: var(--on-accent);
+}
+html[data-theme="dark"] .pl-chip.cur,
+html[data-theme="dark"] .pl-n,
+html[data-theme="dark"] .planpg .vt-tab.on {
+  color: var(--on-accent);
+}
+.pl-plan.on {
+  background: var(--np-card);
+  border: 2px solid var(--accent);
+  box-shadow: none;
+}
+.pl-card::before,
+.pl-hero::before {
+  display: none;
+}
+.planpg .ng-meter i {
+  background: var(--accent);
+}
+
+@media (min-width: 900px) {
+  .ng-plans {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 1000px;
+  }
+}
