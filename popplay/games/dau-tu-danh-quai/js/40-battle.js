@@ -27,6 +27,7 @@ Q.start = function (g) {
   Object.assign(g, { idx, L, qs: buildQuestions(g.t, idx, n), qi: 0, mi: 0, mhp: hpOf({ L }, 0), hp: L.hp, combo: 0, maxCombo: 0, pts: 0, wrong: 0, kills: 0, busy: true, lost: false });
   const form = formOfIdx(Math.max(unlockedIdx(), idx)), seen = LS.get(K("form"), 0), evo = !HELPER && form > seen;
   g.form = evo ? seen : form;
+  $("stage").className = "";   /* gỡ "done"/"cine" của ván trước (không gỡ thì ván/level kế bị ẩn bảng câu hỏi) */
   $("stage").innerHTML = '<div class="bt" id="bt"><div class="hw f' + g.form + '" id="heroW"><div class="hearts" id="hearts"></div><div class="hero" id="hero">'
     + heroSvg(g.form) + '</div><div class="cmb" id="cmb"></div></div>' +
     '<div class="mw" id="monW"><div class="mhp"><i class="gh" id="mhg"></i><i class="rd" id="mhr"></i></div><div class="mnm" id="mnm"></div><div class="mon" id="mon"></div></div></div>' +
