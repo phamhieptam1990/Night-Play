@@ -5,13 +5,13 @@
   var T = function () { return VP_TXT[root.lang === "en" ? "en" : "vi"]; };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
-  var LANGS = ["vi", "en"], supported = !!window.speechSynthesis && !!window.SpeechSynthesisUtterance, tries = 0;
+  var LANGS = ["vi", "en", "ja", "ko"], CAP = { vi: "Vi", en: "En", ja: "Ja", ko: "Ko" }, supported = !!window.speechSynthesis && !!window.SpeechSynthesisUtterance, tries = 0;
 
-  function preview(lang, voice) { NPTTS.speak(lang === "vi" ? T().sampleVi : T().sampleEn, { lang: lang, voice: voice || null, force: true }); }
+  function preview(lang, voice) { NPTTS.speak(T()["sample" + CAP[lang]], { lang: lang, voice: voice || null, force: true }); }
   function card(lang) {
     var t = T(), vs = NPTTS.voices(lang), want = NPTTS.prefs()[lang], cur = vs.some(function (v) { return v.voiceURI === want; }) ? want : "";
-    var h = '<section class="card" aria-labelledby="h-' + lang + '"><h2 id="h-' + lang + '">' + esc(lang === "vi" ? t.langVi : t.langEn) + '</h2><p class="sub">' + esc(lang === "vi" ? t.subVi : t.subEn) + "</p>";
-    if (!vs.length) return h + '<p class="help"><b>' + esc(lang === "vi" ? t.noneVi : t.noneEn) + "</b>" + esc(t.howTo) + "</p></section>";
+    var h = '<section class="card" aria-labelledby="h-' + lang + '"><h2 id="h-' + lang + '">' + esc(t["lang" + CAP[lang]]) + '</h2><p class="sub">' + esc(t["sub" + CAP[lang]]) + "</p>";
+    if (!vs.length) return h + '<p class="help"><b>' + esc(t["none" + CAP[lang]]) + "</b>" + esc(t.howTo) + "</p></section>";
     var row = function (uri, name, small, label, idx) {
       return '<li><label class="vo"><input type="radio" name="v-' + lang + '" value="' + esc(uri) + '"' + (uri === cur ? " checked" : "") + '><span class="nm">' + esc(name) + (small ? "<small>" + esc(small) + "</small>" : "") +
         '</span><button type="button" class="play" data-l="' + lang + '" data-i="' + idx + '" aria-label="' + esc(label) + '">' + SPK + "</button></label></li>";

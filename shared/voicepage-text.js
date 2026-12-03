@@ -8,6 +8,9 @@ window.VP_TXT = {
     sampleVi: "Xin chào! Mình là bạn đồng hành của bé. Cùng học và chơi nhé!", sampleEn: "Hello! I am your learning buddy. Let's play and learn together!",
     speed: "Tốc độ đọc", slow: "Chậm", normal: "Chuẩn", fast: "Nhanh", speedNote: "Đọc chậm có thể nghe rè trên một số máy; nên để Chuẩn.",
     loading: "Đang tải danh sách giọng của máy…", reset: "Về mặc định", saved: "Đã lưu trên máy này, không gửi đi đâu. Một số câu trong Học Vui có giọng thu sẵn nên sẽ giữ nguyên.",
+    langJa: "Tiếng Nhật", langKo: "Tiếng Hàn", subJa: "Dùng ở Học Vui Ngoại Ngữ (tiếng Nhật)", subKo: "Dùng ở Học Vui Ngoại Ngữ (tiếng Hàn)",
+    sampleJa: "こんにちは。いっしょに れんしゅう しましょう。", sampleKo: "안녕하세요. 같이 연습해요.",
+    noneJa: "Máy chưa có giọng tiếng Nhật. ", noneKo: "Máy chưa có giọng tiếng Hàn. ",
     noneVi: "Máy chưa có giọng tiếng Việt. ", noneEn: "Máy chưa có giọng tiếng Anh. ",
     howTo: "iPhone/iPad: Cài đặt → Trợ năng → Nội dung đã đọc → Giọng nói → thêm giọng. Android: Cài đặt → Quản lý chung → Chuyển văn bản thành giọng nói, hoặc cài \"Dịch vụ giọng nói của Google\". Windows: Cài đặt → Thời gian và ngôn ngữ → Giọng nói. Mac: Cài đặt → Trợ năng → Nội dung đã đọc.",
     noApi: "Trình duyệt này không hỗ trợ giọng đọc. Hãy thử Chrome, Safari hoặc Edge."
@@ -20,6 +23,9 @@ window.VP_TXT = {
     sampleVi: "Xin chào! Mình là bạn đồng hành của bé. Cùng học và chơi nhé!", sampleEn: "Hello! I am your learning buddy. Let's play and learn together!",
     speed: "Reading speed", slow: "Slow", normal: "Normal", fast: "Fast", speedNote: "Slow speech can sound rough on some devices; Normal is best.",
     loading: "Loading your device's voices…", reset: "Reset to default", saved: "Saved on this device only, never sent anywhere. Some Học Vui lines use pre-recorded voices and stay the same.",
+    langJa: "Japanese", langKo: "Korean", subJa: "Used in Fun Languages (Japanese)", subKo: "Used in Fun Languages (Korean)",
+    sampleJa: "こんにちは。いっしょに れんしゅう しましょう。", sampleKo: "안녕하세요. 같이 연습해요.",
+    noneJa: "No Japanese voice on this device. ", noneKo: "No Korean voice on this device. ",
     noneVi: "No Vietnamese voice on this device. ", noneEn: "No English voice on this device. ",
     howTo: "iPhone/iPad: Settings → Accessibility → Spoken Content → Voices. Android: Settings → General management → Text-to-speech, or install \"Speech Services by Google\". Windows: Settings → Time & language → Speech. Mac: Settings → Accessibility → Spoken Content.",
     noApi: "This browser does not support speech. Try Chrome, Safari or Edge."

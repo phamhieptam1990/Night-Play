@@ -5,16 +5,16 @@
    (Khu chợ đã báo lỗi này). Đừng đặt u.rate / u.pitch rải rác trong từng game; cần khác thì truyền opts.rate ở đây.
    force: đọc kể cả khi game đang tắt tiếng (nút loa "nghe" do người chơi chủ động bấm) — bridge.js chặn giọng khi tắt tiếng trừ khi npForce.
    NGƯỜI DÙNG TỰ CHỌN (trang voice.html): giọng cho từng ngôn ngữ + tốc độ, lấy từ CHÍNH MÁY của họ (speechSynthesis.getVoices), lưu trên máy (localStorage "np_voice").
-   NPTTS.voices(lang) · NPTTS.prefs() · NPTTS.setVoice(lang, voiceURI|"") · NPTTS.setRate(r) · NPTTS.reset() · NPTTS.rate()
+   NPTTS.voices(lang) (lang: vi|en|ja|ko; ja/ko dùng cho Học Vui Ngoại Ngữ) · NPTTS.prefs() · NPTTS.setVoice(lang, voiceURI|"") · NPTTS.setRate(r) · NPTTS.reset() · NPTTS.rate()
    Giọng trẻ con / chất lượng cao hơn do tệp thu sẵn của Học Vui (learn/voice.js) đảm nhiệm. */
 (function (root) {
   "use strict";
-  var ss = root.speechSynthesis, TAG = { vi: "vi-VN", en: "en-US" }, cache = {}, KEY = "np_voice";
+  var ss = root.speechSynthesis, TAG = { vi: "vi-VN", en: "en-US", ja: "ja-JP", ko: "ko-KR" }, cache = {}, KEY = "np_voice";
   function prefs() { try { var o = JSON.parse(root.localStorage.getItem(KEY)); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; } }
   function savePrefs(o) { try { root.localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} cache = {}; }
   function rate() { var r = +prefs().rate; return r >= .7 && r <= 1.3 ? r : 1; }
   function langOf(v) { return v.lang && v.lang.toLowerCase().replace("_", "-").indexOf("vi") === 0 ? "vi" : "en"; }
-  var norm = function (l) { return /^vi/i.test(String(l || "")) ? "vi" : "en"; };
+  var norm = function (l) { var m = /^(vi|ja|ko)/i.exec(String(l || "")); return m ? m[1].toLowerCase() : "en"; };
   /* chấm điểm giọng: loại giọng hề/lạ của macOS, tránh giọng nam trầm, ưu tiên giọng nữ tự nhiên, chất lượng cao, cài sẵn trong máy */
   function score(v, tag) {
     var n = (v.name || "").toLowerCase(), sc = 0;

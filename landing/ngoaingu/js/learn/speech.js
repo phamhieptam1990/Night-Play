@@ -3,8 +3,11 @@ export const CODE = { en: "en-US", ja: "ja-JP", ko: "ko-KR" };
 const SR = typeof window !== "undefined" && (window.SpeechRecognition || window.webkitSpeechRecognition);
 export const canListen = () => !!SR;
 export const canSpeak = () => typeof speechSynthesis !== "undefined" && typeof SpeechSynthesisUtterance !== "undefined";
+/* Giọng đọc DÙNG CHUNG với cả site: shared/tts.js (NPTTS) đọc cài đặt của người dùng ở /voice.html (giọng + tốc độ cho en/ja/ko, lưu "np_voice"). Không có NPTTS thì dùng cách cũ. */
+const shared = () => (typeof window !== "undefined" && window.NPTTS) || null;
 export function voiceFor(lang) {
   if (!canSpeak()) return null;
+  if (shared()) return shared().pickVoice(lang);
   const vs = speechSynthesis.getVoices() || [],
     p = lang;
   return vs.find((v) => v.lang === CODE[lang]) || vs.find((v) => v.lang && v.lang.toLowerCase().indexOf(p) === 0) || null;
@@ -13,6 +16,7 @@ export function speak(text, lang, opt) {
   if (!canSpeak() || !text) return false;
   const v = voiceFor(lang);
   if (!v) return false;
+  if (shared()) return shared().speak(text, { lang, rate: (opt && opt.rate) || 0.9, force: true, onend: opt && opt.onend });
   try {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
