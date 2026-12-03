@@ -1,0 +1,464 @@
+/* Mục Từ vựng: thẻ từ (kết quả tìm / chủ đề / sổ từ) và thẻ ghi nhớ. */
+.vc {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 18px 20px 16px;
+  border-radius: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  min-width: 0;
+  overflow: hidden;
+  transition:
+    transform 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.vc::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: linear-gradient(180deg, var(--accent), #ff4fa3);
+}
+.vc:hover {
+  border-color: var(--accent);
+  box-shadow: 0 14px 30px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+.vc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.vc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.vc-lang {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.vc-pos {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink2);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 2px 10px;
+}
+.vc-round {
+  all: unset;
+  cursor: pointer;
+  box-sizing: border-box;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  font-size: 20px;
+  line-height: 1;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  transition:
+    background 0.18s,
+    border-color 0.18s,
+    transform 0.15s,
+    color 0.18s;
+}
+.vc-round:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+  transform: scale(1.08);
+}
+.vc-round:active {
+  transform: scale(0.94);
+}
+.vc-round.hear {
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+  width: 50px;
+  height: 50px;
+}
+.vc-round.hear:hover {
+  background: color-mix(in srgb, var(--accent) 22%, var(--bg));
+}
+.vc-round.save {
+  color: var(--muted);
+  font-size: 22px;
+}
+.vc-round.save.on {
+  color: #e5484d;
+  border-color: #e5484d;
+  background: color-mix(in srgb, #e5484d 12%, var(--bg));
+}
+.vc-round:focus-visible,
+.vc-tile:focus-visible,
+.vc-mic:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.vc-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.vc-w {
+  margin: 0;
+  font-size: clamp(26px, 2.6vw, 34px);
+  line-height: 1.15;
+  overflow-wrap: break-word;
+  word-break: normal;
+  flex: 1;
+  min-width: 0;
+}
+.vc-r {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 17px;
+  margin-top: -4px;
+}
+.vc-m {
+  font-weight: 800;
+  font-size: clamp(20px, 3vw, 24px);
+  line-height: 1.25;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+.vc-gl {
+  color: var(--ink2);
+  font-size: 15px;
+  margin-top: -4px;
+}
+.vc-ex {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink2);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.vc-ex::before {
+  content: "“";
+  color: var(--accent);
+  font-weight: 800;
+  margin-right: 2px;
+}
+.vc-ex::after {
+  content: "”";
+  color: var(--accent);
+  font-weight: 800;
+  margin-left: 2px;
+}
+.vc-trs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.vc-tile {
+  all: unset;
+  cursor: pointer;
+  box-sizing: border-box;
+  position: relative;
+  display: grid;
+  gap: 1px;
+  padding: 10px 40px 10px 12px;
+  min-height: 60px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  transition:
+    border-color 0.18s,
+    transform 0.18s,
+    background 0.18s;
+}
+.vc-tile small {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+.vc-tile b {
+  font-size: 19px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.vc-tile span {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.vc-tile i {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-style: normal;
+  font-size: 16px;
+  opacity: 0.55;
+  transition:
+    opacity 0.18s,
+    transform 0.18s;
+}
+.vc-tile:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+}
+.vc-tile:hover i {
+  opacity: 1;
+  transform: translateY(-50%) scale(1.15);
+}
+.vc-mic {
+  all: unset;
+  cursor: pointer;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
+  color: var(--accent);
+  font-weight: 800;
+  transition:
+    background 0.18s,
+    transform 0.15s;
+}
+.vc-mic:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.vc-mic:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.vc-mic.rec {
+  background: var(--warn);
+  border-color: var(--warn);
+  color: #fff;
+  animation: ng-pulse 1.2s infinite;
+}
+.vc-mic-i {
+  font-size: 18px;
+}
+.vc-meter {
+  height: 10px;
+  border-radius: 12px;
+  background: var(--line);
+  overflow: hidden;
+}
+.vc-meter i {
+  display: block;
+  height: 100%;
+  border-radius: 12px;
+  transition: width 0.6s;
+}
+.vc-meter.ok i {
+  background: var(--ok);
+}
+.vc-meter.mid i {
+  background: #ffb020;
+}
+.vc-meter.low i {
+  background: var(--warn);
+}
+.vc-note {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink2);
+}
+.vc-note.ok {
+  color: var(--ok);
+  font-weight: 700;
+}
+.vc-note.mid {
+  color: #b26a00;
+  font-weight: 700;
+}
+.vc-src {
+  font-size: 12px;
+  color: var(--muted);
+}
+/* kết quả tìm: thẻ đầu nổi bật rộng hơn; một kết quả thì canh giữa */
+.vs-grid.has-feat .vc:first-child {
+  grid-column: 1/-1;
+}
+.vs-grid.single {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 720px;
+  margin: 0 auto;
+  width: 100%;
+}
+@media (min-width: 900px) {
+  .vs-grid.has-feat .vc:first-child {
+    padding: 24px 28px 20px;
+  }
+  .vs-grid.has-feat .vc:first-child .vc-w {
+    font-size: 52px;
+  }
+}
+html[data-theme="dark"] .vc {
+  background: rgba(27, 30, 47, 0.72);
+}
+.vs-none {
+  padding: 18px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.vs-none p {
+  margin: 0;
+}
+.vs-near {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* thẻ ghi nhớ */
+.fl-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.fl-count {
+  margin-left: auto;
+  font-weight: 800;
+}
+.fl-prog {
+  height: 8px;
+  border-radius: 12px;
+  background: var(--line);
+  overflow: hidden;
+}
+.fl-prog i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+.fl-card {
+  all: unset;
+  cursor: pointer;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  gap: 10px;
+  min-height: min(46vh, 320px);
+  padding: 26px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, var(--panel), color-mix(in srgb, var(--accent) 10%, var(--panel)));
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow);
+  position: relative;
+  animation: ng-in 0.25s;
+}
+.fl-card.flip {
+  border-color: var(--accent);
+}
+.fl-face {
+  display: grid;
+  gap: 10px;
+}
+.fl-w {
+  font-size: clamp(34px, 7vw, 56px);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.fl-r {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 18px;
+}
+.fl-m {
+  font-size: clamp(24px, 5vw, 34px);
+  font-weight: 800;
+}
+.fl-ex {
+  color: var(--ink2);
+  font-style: italic;
+}
+.fl-tr {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.fl-hint {
+  position: absolute;
+  bottom: 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.fl-card:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.fl-done {
+  text-align: center;
+  display: grid;
+  gap: 12px;
+  padding: 30px 8px;
+}
+.fl-done h3,
+.fl-done p {
+  margin: 0;
+}
+html[data-theme="dark"] .vc,
+html[data-theme="dark"] .vs-topic,
+html[data-theme="dark"] .vs-form {
+  background: rgba(27, 30, 47, 0.72);
+}
+@media (hover: none) {
+  .vs-topic:hover {
+    transform: none;
+  }
+}
+.vc-auto {
+  font-size: 14px;
+  color: var(--ink2);
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, #ffb020 10%, var(--bg));
+  border: 1px dashed #e5a100;
+}
+
+.vc-exvi {
+  margin: -6px 0 0;
+  padding: 0 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.vc-ex + .vc-exvi {
+  margin-top: -4px;
+}
+
+.vc-tile {
+  padding-right: 34px;
+}
+.vc-tile b {
+  overflow-wrap: break-word;
+}
+@media (max-width: 380px) {
+  .vc-trs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

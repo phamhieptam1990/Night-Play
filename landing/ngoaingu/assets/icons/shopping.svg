@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img"><defs>
+<linearGradient id="bshopping" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFA3DB"/><stop offset="1" stop-color="#E1479E"/></linearGradient>
+<linearGradient id="wshopping" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9E4FF"/></linearGradient>
+<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE66D"/><stop offset="1" stop-color="#FFB020"/></linearGradient>
+</defs>
+<rect x="4" y="8" width="56" height="52" rx="18" fill="#E1479E" opacity=".55"/>
+<rect x="4" y="4" width="56" height="52" rx="18" fill="url(#bshopping)"/>
+<ellipse cx="26" cy="13" rx="17" ry="6.500" fill="#fff" opacity=".38"/>
+<g transform="translate(0 2.500)"><path d="M25 29v-6a7 7 0 0 1 14 0v6" stroke="rgba(0,0,0,.18)" stroke-width="3.5" fill="none"/><path d="M15 27h34l-3 21a4.5 4.5 0 0 1-4.5 4H22.500a4.500 4.500 0 0 1-4.500-4z" fill="rgba(0,0,0,.18)"/><circle cx="26" cy="33" r="2" fill="transparent"/><circle cx="38" cy="33" r="2" fill="transparent"/></g>
+<g><path d="M25 29v-6a7 7 0 0 1 14 0v6" stroke="#fff" stroke-width="3.5" fill="none"/><path d="M15 27h34l-3 21a4.5 4.5 0 0 1-4.5 4H22.500a4.500 4.500 0 0 1-4.500-4z" fill="url(#wshopping)"/><circle cx="26" cy="33" r="2" fill="#E1479E"/><circle cx="38" cy="33" r="2" fill="#E1479E"/></g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img"><defs>
+<linearGradient id="bclothes" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9AA2"/><stop offset="1" stop-color="#E2455C"/></linearGradient>
+<linearGradient id="wclothes" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9E4FF"/></linearGradient>
+<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE66D"/><stop offset="1" stop-color="#FFB020"/></linearGradient>
+</defs>
+<rect x="4" y="8" width="56" height="52" rx="18" fill="#E2455C" opacity=".55"/>
+<rect x="4" y="4" width="56" height="52" rx="18" fill="url(#bclothes)"/>
+<ellipse cx="26" cy="13" rx="17" ry="6.500" fill="#fff" opacity=".38"/>
+<g transform="translate(0 2.500)"><path d="M22 16l-10 7 5 9 5-3v22h20V29l5 3 5-9-10-7c-2 4-6 6-10 6s-8-2-10-6z" fill="rgba(0,0,0,.18)"/></g>
+<g><path d="M22 16l-10 7 5 9 5-3v22h20V29l5 3 5-9-10-7c-2 4-6 6-10 6s-8-2-10-6z" fill="url(#wclothes)"/></g>
+</svg>

@@ -1,0 +1,62 @@
+# TRẠNG THÁI: Landing Học Vui Ngoại Ngữ — đọc FILE NÀY ĐẦU TIÊN khi tiếp tục
+Cập nhật: 2026-12-03. Flow gốc: docs/FLOW-LANDING-NGOAINGU.md · checklist: docs/CHECKLIST-NGOAINGU.md
+
+## Đã viết, đã chụp ảnh + chạy thử phiên gõ chữ 3 tiếng (CHƯA commit; css/polish.css = hover/layout)
+- Build: `node scripts/ngoaingu/build.js` (tpl.html + scripts/ngoaingu/i18n/{vi,en}.json -> landing/ngoaingu/index.html, landing/en/ngoaingu/index.html); `node scripts/ngoaingu/check-i18n.js` (đã ✓).
+- Trang tĩnh đủ section mục 4 (từ vựng đang là chỗ "Sắp có"), linh vật `landing/ngoaingu/assets/mascot.svg` (Mực Tí, nháp theo Night style, CHỜ duyệt).
+- Khu học: landing/ngoaingu/js/{main.js,theme-lang.js,learn/{engine,ui,scoring,speech,progress,lessons}.js,learn/lang-rules/{en,ja,ko}.js}, js/i18n/{vi,en}.json, css/{ngoaingu,learn}.css.
+- Dữ liệu: data/situations.json + data/lessons.{en,ja,ko}.json (10 tình huống × 3 câu mỗi tiếng). JA/KO CẦN người bản ngữ duyệt.
+- Đã kiểm bằng node: scoring chấm đúng 90/90 câu mẫu (≥95), romaji kana chạy; chưa xử lý は→wa trong romaji (nhỏ).
+
+## Việc kế tiếp (theo thứ tự)
+1. Chụp ảnh thật (VI/EN × sáng/tối × 390/1280) và tự xem; sửa lỗi bố cục. Máy chủ tĩnh: gốc là landing/ rồi tới thư mục repo (cho /shared). puppeteer-core đã cài ở thư mục scratchpad phiên trước (có thể mất, cài lại `npm i puppeteer-core@23`).
+2. Chạy thử một phiên mỗi tiếng bằng gõ chữ (có IME) + micro; tải lại còn tiến độ.
+3. Thêm sitemap/hreflang cho /ngoaingu/ vào landing/sitemap.xml, liên kết từ landing chính (nếu chủ site muốn); sw.js bump nếu deploy.
+4. GĐ4b từ vựng: topics.json + build-dict.js (kaikki, JMdict, Tatoeba, CMUdict) + lookup/search/card + trang Nguồn dữ liệu — cần tải nguồn lớn, chưa làm.
+5. GĐ5–6: Lighthouse, quét chuỗi cấm (Hala…), kiểm số dòng tệp.
+
+## Lưu ý phiên này
+- Hệ thống từ chối chạy máy chủ tĩnh + Chrome (puppeteer) nên chưa chụp ảnh được; cần chủ site cho phép hoặc tự chạy.
+
+## Cập nhật cuối phiên (2026-12-03)
+- Đã chụp ảnh VI/EN × sáng/tối × 390/1280, sửa tràn ngang + layout, thêm css/polish.css (hover/focus/nhấn). Đã chạy phiên gõ chữ EN/JA/KO + tải lại còn tiến độ: không lỗi JS.
+- Từ vựng: data/vocab/topics.json (EN 12×20), scripts/ngoaingu/build-dict.js, js/vocab/shard-key.js (dùng chung trình duyệt + bộ sinh). data/dict/ đã có ja (~115 mảnh) + ko (20 mảnh), ~4,9MB chưa nén (~1,7MB nén).
+- Nguồn tải tạm ở scratchpad (có thể mất): jmdict-eng-common (github scriptin/jmdict-simplified), kaikki.org Korean jsonl, google-10000-english freq.txt. Gói EN: `curl -s https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl | node scripts/ngoaingu/build-dict.js --en - --freq freq.txt` (3,4GB stream).
+- Còn: lookup.js/search.js/normalize.js/card.js + giao diện mục Từ vựng, trang Nguồn dữ liệu (LICENSES.txt đã sinh), nghĩa VI ngoài chủ đề (Tatoeba/MyMemory), bộ thử 300 từ, sitemap, Lighthouse, quét chuỗi cấm.
+
+## Cập nhật 2 (cùng ngày): làm lại khu học + mục Từ vựng (người dùng chê "quá đơn giản")
+- Khu học (learn/ui.js + ui-parts.js, css/learn.css + feedback.css): chat có linh vật, vòng điểm + sao + XP + chuỗi ngày (progress.js), tô màu từ đúng/thiếu, pháo giấy ≥90, nút mic to có xung nhịp, chọn tình huống có icon/sao/thanh tiến độ.
+- Từ vựng (js/vocab/*, css/vocab.css + vocab-card.css): ô tìm có gợi ý (bàn phím + IME compositionend), lọc EN/JA/KO, tra ngược nghĩa VI/romaji, đưa dạng chia về gốc (EN/JA/KO), 12 chủ đề × 20 từ có bản tương đương EN/JA/KO (data/vocab/topics.json + topics-ja-ko.json, JA/KO chờ người bản ngữ duyệt), thẻ từ (nghe, luyện nói chấm điểm, lưu), Sổ từ, thẻ ghi nhớ, API dự phòng (dictionaryapi.dev, Wiktionary REST), báo thiếu từ.
+- Sửa lỗi bộ sinh: tên tệp mảnh dùng cả khoá (shardFile trong js/vocab/shard-key.js). Đã sinh lại JA/KO.
+- GÓI EN (data/dict/en-*.json) đang sinh nền từ kaikki 3,4GB; nếu chưa có `en-*.json` thì chạy lại lệnh ở mục trước. Thiếu thì tiếng Anh vẫn tra được qua chủ đề + API.
+- Đã kiểm trình duyệt: ảnh VI/EN × sáng/tối × 390/1280 không tràn ngang; phiên gõ chữ 3 tiếng; tra 10 từ mẫu. CHƯA: micro thật/IME thật, bộ thử 300 từ, trang Nguồn dữ liệu riêng, sitemap, Lighthouse, quét chuỗi cấm, commit.
+
+## Cập nhật 3 (cùng ngày)
+- TRANG TỪ VỰNG RIÊNG: VI /ngoaingu/tu-vung/, EN /en/ngoaingu/vocab/ (scripts/ngoaingu/tpl-vocab.html, js/vocab-main.js, css/vocab-page.css; mountVocab(..., {page:true}) có thanh bên chủ đề, thống kê, ?q= ?lang= ?topic=). Landing chỉ còn thẻ giới thiệu + ô tìm chuyển sang trang riêng. build.js sinh 4 trang; sitemap đã thêm.
+- ICON: bỏ emoji, dùng SVG 3D mềm sinh bởi scripts/ngoaingu/gen-icons.js -> assets/icons/ (30 icon; js/icons.js). Sửa icon thì sửa bộ sinh, không sửa tay.
+- Card luyện tập làm lại: hàng tiêu đề 1 dòng, khung chat, thanh soạn tin (ô gõ + micro tròn + gửi), ô gợi ý (css/chat.css). Hero landing làm lại (nhãn + linh vật, nút CTA, 3 ý có tick). Bỏ hết gạch chân (đã quét hover 4 trang).
+- Đã kiểm: ảnh VI/EN × sáng/tối × 390/1280, phiên gõ chữ 3 tiếng, trang từ vựng (tra, chủ đề, thẻ ghi nhớ), quét hover. CHƯA: micro/IME thật, bộ thử 300 từ, Lighthouse, quét chuỗi cấm, commit.
+- Gói EN data/dict/en-*.json vẫn đang sinh nền (lệnh ở trên); xong thì cập nhật meta.count.en tự động.
+
+## Cập nhật 4
+- Gói EN ĐÃ sinh: data/dict/en-*.json (26 mảnh, 8.789 từ thông dụng, IPA + nghĩa Anh); meta.count = ja 22.671 / ko 35.457 / en 8.789. Tổng data/dict ~2,7MB nén.
+- Giao diện: bỏ màu xanh/tím ở menu (trung tính: chữ mực, mục đang chọn nền xám/viên đậm), hover mới (nhấc nhẹ, icon nghiêng, thanh chỉ mục ở thanh bên), GIẢM BO GÓC (nút/chip 10-12px, thẻ 14-16px; không còn viên thuốc 99px).
+
+## Cập nhật 5 — các mục còn dở đã xong (2026-12-03)
+- Bộ thử: `NODE_PATH=<puppeteer-core> node scripts/ngoaingu/check-vocab.js` (chạy offline, chặn API): EN 310 từ 100%, JA 300 từ 98%, KO 300 từ 100%, 0 lỗi, độ trễ trung vị <1ms.
+- Tra KO bằng romanization (gomapseumnida -> 고맙습니다) + nghĩa Việt dịch máy MyMemory cho từ ngoài chủ đề (nhãn "dịch tự động") + ví dụ có bản dịch Việt từ Tatoeba (scripts/ngoaingu/build-examples.js; EN 4.199 từ, JA 4.728, KO 358; nguồn tải ở scratchpad, tệp .tsv giải nén).
+- Trang Nguồn dữ liệu: /ngoaingu/nguon-du-lieu/ và /en/ngoaingu/sources/ (tpl-sources.html), link ở chân trang, có sitemap.
+- Lighthouse (mobile giả lập): hiệu năng 96-99, trợ năng 100, thực hành tốt 100, SEO 100 cho 5 trang. Sửa CLS bằng giữ chỗ vùng dựng JS; sửa aria-required-children; sửa canonical trang nguồn.
+- Quét chuỗi cấm = 0. Tệp dài: polish.css đã tách (polish-hero.css, polish-cards.css); còn vocab-ui.js 425, vocab-page.css ~500, vocab-card.css ~450 (trong mức cho phép ≤600).
+- VIỆC CÒN LẠI (không tự làm được): micro thật + IME thật trên máy người dùng; người bản ngữ duyệt chủ đề/bài JA, KO; commit/deploy (chưa được yêu cầu).
+
+## Cập nhật 6
+- Card từ vựng làm lại theo NIGHT PASS (css/nightcard.css, token lấy từ shared/nightpass-ui.css): kính mờ viền tím, vầng sáng, nhãn vàng, nút gradient tím->cam; sáng/tối đều có.
+- Màn chủ đề: tab ngôn ngữ (English/日本語/한국어) + công tắc Slide/Danh sách (nhớ lựa chọn ở localStorage "ng-tview") + slide trượt (js/vocab/vocab-slider.js: vuốt, nút trước/sau, phím ←/→, thanh tiến độ). Lưới thẻ tự co (min 300px) nên không còn ngắt giữa chữ.
+- Lighthouse sau thay đổi: từ vựng VI 94 / EN 95, trợ năng 100.
+
+## Cập nhật 7 — mở rộng bộ từ vựng (2026-12-03)
+- Chủ đề: 12 -> 24 chủ đề, 540 từ (data/vocab/topics.json + topics-ja-ko.json), thêm 12 icon (gen-icons.js, 42 icon). Số chủ đề/số từ trên trang tự lấy từ dữ liệu (build.js: n.topics, n.words).
+- Gói EN: 8.789 -> 57.925 từ (build-dict.js --cmu cmudict.dict --freq freq.txt, lọc kaikki theo CMUdict); ví dụ Tatoeba EN 6.698 từ. Gói data/dict ~5,2MB nén, 15MB trên đĩa.
+- Bộ thử 300 từ vẫn đạt (EN 100%, JA 98,3%, KO 100%).
+- JA/KO vẫn dùng JMdict common 22.671 + Wiktionary KO 35.457; chưa mở rộng.

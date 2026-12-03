@@ -117,4 +117,52 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/hoc/parents/"/>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://nightplay.vn/ngoaingu/</loc>
+    <lastmod>__BUILD_DATE__</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/ngoaingu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/ngoaingu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/ngoaingu/"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nightplay.vn/en/ngoaingu/</loc>
+    <lastmod>__BUILD_DATE__</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/ngoaingu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/ngoaingu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/ngoaingu/"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nightplay.vn/ngoaingu/tu-vung/</loc>
+    <lastmod>__BUILD_DATE__</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/ngoaingu/tu-vung/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/ngoaingu/vocab/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/ngoaingu/tu-vung/"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nightplay.vn/en/ngoaingu/vocab/</loc>
+    <lastmod>__BUILD_DATE__</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/ngoaingu/tu-vung/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/ngoaingu/vocab/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/ngoaingu/tu-vung/"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nightplay.vn/ngoaingu/nguon-du-lieu/</loc>
+    <lastmod>__BUILD_DATE__</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/ngoaingu/nguon-du-lieu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/ngoaingu/sources/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/ngoaingu/nguon-du-lieu/"/>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://nightplay.vn/en/ngoaingu/sources/</loc>
+    <lastmod>__BUILD_DATE__</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/ngoaingu/nguon-du-lieu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/ngoaingu/sources/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/ngoaingu/nguon-du-lieu/"/>
+    <priority>0.5</priority>
+  </url>
 </urlset>

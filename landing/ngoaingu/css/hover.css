@@ -1,0 +1,144 @@
+/* Hover theo Pop Play (popplay/index.html): màu nhấn cam, nền ám 14%, thẻ nổi + bóng cam, nút nổi có vầng sáng, icon lắc nhẹ.
+   Nạp CUỐI CÙNG ở mọi trang để thắng các luật hover cũ. Chỉ chạy khi có chuột (hover:hover); tắt chuyển động khi prefers-reduced-motion. */
+:root {
+  --hv: #ff5a1f;
+  --hv-bg: color-mix(in srgb, var(--hv) 14%, transparent);
+  --hv-glow: color-mix(in srgb, var(--hv) 32%, transparent);
+}
+html[data-theme="dark"] {
+  --hv: #ff7a45;
+}
+@keyframes ng-wiggle {
+  0% {
+    rotate: 0deg;
+  }
+  30% {
+    rotate: -3deg;
+  }
+  60% {
+    rotate: 2.5deg;
+  }
+  100% {
+    rotate: 0deg;
+  }
+}
+@media (hover: hover) {
+  /* A. menu và liên kết chữ: nền cam 14% + chữ cam, không nhích lên (giống menu Pop Play) */
+  :root :is(.ng-links a, .foot .lang, .flinks a, .sec p > a:not(.btn), .vp-crumb a, .ng-vtry a, .ng-link):hover,
+  :root :is(.ng-links a, .foot .lang, .flinks a, .sec p > a:not(.btn), .vp-crumb a, .ng-vtry a, .ng-link):focus-visible {
+    background: var(--hv-bg);
+    color: var(--hv);
+    border-color: transparent;
+    box-shadow: none;
+    transform: none;
+    opacity: 1;
+  }
+  :root .top .ng-links a.cur:hover {
+    background: var(--hv-bg);
+    color: var(--hv);
+  }
+  /* B. điều khiển nhỏ (chip, tab, mục thanh bên, nút phụ, nút icon): viền + chữ cam, nền cam nhạt */
+  :root
+    :is(
+      .vs-chip,
+      .vs-tab,
+      .vp-item,
+      .ng-tab,
+      .ng-btn,
+      .ng-round.ghost,
+      .ng-round.mic,
+      .ng-toggle,
+      .vc-round,
+      .vc-tile,
+      .vc-mic,
+      .vc-chip,
+      .lang,
+      .ico,
+      .ng-ico,
+      .btn.ghost
+    ):not(.on):not(.go):not(.send):hover {
+    background: var(--hv-bg);
+    border-color: var(--hv);
+    color: var(--hv);
+    box-shadow: none;
+    transform: none;
+  }
+  :root .vp-item:not(.on):hover {
+    transform: translateX(3px);
+    border-color: transparent;
+  }
+  :root .vc-tile:hover b,
+  :root .vc-tile:hover span {
+    color: var(--hv);
+  }
+  :root .vs-chip.on:hover,
+  :root .vs-tab.on:hover,
+  :root .vp-item.on:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  /* C. thẻ: phóng nhẹ + bóng cam, viền cam (giống .tile của Pop Play) */
+  :root :is(.ng-lang, .ng-sit, .vs-topic, .vc, .ng-chip, .ng-vf li, .vs-stat, .ng-fbx):hover {
+    border-color: var(--hv);
+    box-shadow: 0 14px 30px var(--hv-glow);
+    transform: translateY(-4px) scale(1.015);
+  }
+  :root :is(.steps li, .ng-perks li):hover {
+    border-color: var(--hv);
+    box-shadow: 0 8px 22px var(--hv-glow);
+    transform: translateX(4px);
+  }
+  :root .faq details:hover,
+  :root .faq details[open] {
+    border-color: var(--hv);
+  }
+  :root .faq summary:hover {
+    color: var(--hv);
+  }
+  :root .ng-lang:hover::before {
+    background: linear-gradient(90deg, var(--hv), #ffb020);
+  }
+  :root .ng-lang:hover .ng-glyph {
+    background: var(--hv);
+    color: #fff;
+  }
+  :root :is(.ng-sit, .vs-topic, .ng-chip, .ng-vf li, .vc):hover :is(.ic, .ng-sit-ic, .ng-ci, img) {
+    animation: ng-wiggle 0.5s ease 0.05s;
+  }
+  :root .ng-sit:hover::after {
+    color: var(--hv);
+  }
+  :root .ng-sit:hover::before {
+    background: var(--hv);
+    color: #fff;
+  }
+  /* D. nút chính: nổi lên + vầng sáng màu thương hiệu (giống .joinpill) */
+  :root :is(.btn:not(.ghost), .ng-btn.go, .vs-go, .ng-round.send):hover {
+    transform: translateY(-2px) scale(1.04);
+    filter: brightness(1.08);
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  :root .ng-hero h1:hover,
+  :root .vp-hero h1:hover {
+    color: var(--hv);
+    text-shadow: 0 4px 24px var(--hv-glow);
+  }
+}
+:root :is(a, button, summary, input):focus-visible {
+  outline: 3px solid var(--hv);
+  outline-offset: 2px;
+}
+:root .ng-hero h1,
+:root .vp-hero h1 {
+  transition:
+    color 0.2s,
+    text-shadow 0.2s;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root * {
+    animation: none !important;
+  }
+  :root :is(.ng-lang, .ng-sit, .vs-topic, .vc, .ng-chip, .ng-vf li, .btn, .ng-btn, .vp-item):hover {
+    transform: none !important;
+  }
+}

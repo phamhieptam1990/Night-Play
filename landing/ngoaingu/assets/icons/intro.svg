@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img"><defs>
+<linearGradient id="bintro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#84E6CC"/><stop offset="1" stop-color="#25B896"/></linearGradient>
+<linearGradient id="wintro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9E4FF"/></linearGradient>
+<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE66D"/><stop offset="1" stop-color="#FFB020"/></linearGradient>
+</defs>
+<rect x="4" y="8" width="56" height="52" rx="18" fill="#25B896" opacity=".55"/>
+<rect x="4" y="4" width="56" height="52" rx="18" fill="url(#bintro)"/>
+<ellipse cx="26" cy="13" rx="17" ry="6.500" fill="#fff" opacity=".38"/>
+<g transform="translate(0 2.500)"><rect x="12" y="18" width="40" height="28" rx="7" fill="rgba(0,0,0,.18)"/><circle cx="24.500" cy="29" r="4.500" fill="transparent"/><path d="M16.500 41c0-4.500 3.500-6.500 8-6.500s8 2 8 6.500z" fill="transparent"/><rect x="36" y="26" width="12" height="3.500" rx="1.750" fill="transparent" opacity=".6"/><rect x="36" y="33" width="9" height="3.500" rx="1.750" fill="transparent" opacity=".6"/></g>
+<g><rect x="12" y="18" width="40" height="28" rx="7" fill="url(#wintro)"/><circle cx="24.500" cy="29" r="4.500" fill="#25B896"/><path d="M16.500 41c0-4.500 3.500-6.500 8-6.500s8 2 8 6.500z" fill="#25B896"/><rect x="36" y="26" width="12" height="3.500" rx="1.750" fill="#25B896" opacity=".6"/><rect x="36" y="33" width="9" height="3.500" rx="1.750" fill="#25B896" opacity=".6"/></g>
+</svg>

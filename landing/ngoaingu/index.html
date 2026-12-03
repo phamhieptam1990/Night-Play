@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="vi" data-app="hub">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Học Vui Ngoại Ngữ: học tiếng Anh, Nhật, Hàn ngay trên web</title>
+<meta name="description" content="Chọn tiếng Anh, tiếng Nhật hoặc tiếng Hàn rồi luyện câu ngắn theo tình huống ngay trong trình duyệt. Không cài app, không tài khoản.">
+<link rel="canonical" href="https://nightplay.vn/ngoaingu/">
+<link rel="alternate" hreflang="vi" href="https://nightplay.vn/ngoaingu/">
+<link rel="alternate" hreflang="en" href="https://nightplay.vn/en/ngoaingu/">
+<link rel="alternate" hreflang="x-default" href="https://nightplay.vn/ngoaingu/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Học Vui Ngoại Ngữ"><meta property="og:title" content="Học Vui Ngoại Ngữ: học tiếng Anh, Nhật, Hàn ngay trên web">
+<meta property="og:description" content="Chọn tiếng Anh, tiếng Nhật hoặc tiếng Hàn rồi luyện câu ngắn theo tình huống ngay trong trình duyệt. Không cài app, không tài khoản."><meta property="og:url" content="https://nightplay.vn/ngoaingu/"><meta property="og:locale" content="vi_VN">
+<meta name="theme-color" content="#F6F4F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12141F" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/ngoaingu/assets/mascot.svg">
+<script>
+try{var t=localStorage.getItem("theme")}catch(e){}
+document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+</script>
+<link rel="preload" href="/shared/fonts/inter-var-latin-vi.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/shared/fonts.css">
+<link rel="stylesheet" href="/shared/theme.css">
+<link rel="stylesheet" href="/lp/landing.css">
+<link rel="stylesheet" href="/ngoaingu/css/ngoaingu.css">
+<link rel="stylesheet" href="/ngoaingu/css/learn.css">
+<link rel="stylesheet" href="/ngoaingu/css/chat.css">
+<link rel="stylesheet" href="/ngoaingu/css/feedback.css">
+<link rel="stylesheet" href="/ngoaingu/css/polish.css">
+<link rel="stylesheet" href="/ngoaingu/css/polish-hero.css">
+<link rel="stylesheet" href="/ngoaingu/css/polish-cards.css">
+<link rel="stylesheet" href="/ngoaingu/css/hover.css">
+</head>
+<body data-lang="vi">
+<a class="skip" href="#main">Bỏ qua tới nội dung</a>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="/ngoaingu/" aria-label="Học Vui Ngoại Ngữ"><img src="/ngoaingu/assets/mascot.svg" width="38" height="38" alt=""><span>Học Vui Ngoại Ngữ</span></a>
+  <nav class="links ng-links" aria-label="Chính"><a href="#ngonngu">Ba ngôn ngữ</a><a href="#tinhhuong">Tình huống</a><a href="/ngoaingu/tu-vung/">Từ vựng</a><a href="#hoidap">Hỏi đáp</a></nav>
+  <div class="tools">
+   <a class="lang" href="/en/ngoaingu/" hreflang="en" lang="en" data-set-lang="en" aria-label="Đổi sang tiếng Anh">EN</a>
+   <button class="ico" id="themeBtn" type="button" aria-label="Đổi giao diện sáng/tối"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+   <a class="btn sm" href="#hoc">Học thử ngay</a>
+  </div>
+ </div>
+</header>
+<main id="main">
+<section class="hero ng-hero" id="top">
+ <div class="wrap ng-hero-in">
+  <div class="ng-hero-txt">
+   <div class="ng-hero-top">
+    <img class="ng-mascot" src="/ngoaingu/assets/mascot.svg" width="120" height="120" alt="Mực Tí, linh vật của trang">
+    <div class="ng-eyebrow"><b>Học Vui Ngoại Ngữ</b><span class="ng-lp"><i lang="en">English</i><i lang="ja">日本語</i><i lang="ko">한국어</i></span></div>
+   </div>
+   <h1>Mở trang, chọn một thứ tiếng, nói câu đầu tiên.</h1>
+   <p class="lead">Tiếng Anh, tiếng Nhật, tiếng Hàn: luyện câu ngắn theo tình huống đời thường, ngay trong trình duyệt. Không cài app, không tài khoản.</p>
+   <div class="ng-cta"><a class="btn big" href="#hoc">Học thử ngay</a><a class="btn ghost" href="/ngoaingu/tu-vung/">Từ vựng</a></div>
+   <ul class="ng-points"><li><img src="/ngoaingu/assets/icons/check.svg" width="22" height="22" alt="">Chạy ngay trên web</li><li><img src="/ngoaingu/assets/icons/check.svg" width="22" height="22" alt="">Nói hoặc gõ đều được</li><li><img src="/ngoaingu/assets/icons/check.svg" width="22" height="22" alt="">Tiến độ lưu trên máy bạn</li></ul>
+  </div>
+  <div class="ng-zone" id="hoc" role="region" aria-label="Khu luyện tập"><noscript>Cần bật JavaScript để dùng khu luyện tập.</noscript></div>
+ </div>
+</section>
+<section class="sec" id="ngonngu"><div class="wrap">
+ <h2>Ba ngôn ngữ, ba lộ trình</h2><p class="center ng-sub">Mỗi tiếng có bộ bài riêng, soạn theo cách người bản xứ nói chuyện hằng ngày.</p>
+ <div class="ng-langs">
+  <article class="ng-lang"><span class="ng-glyph" aria-hidden="true">A</span><h3>Tiếng Anh</h3><p>Hội thoại hằng ngày, đi làm, du lịch</p><q class="ng-ex">Could I get the check, please?</q><p class="ng-cnt" data-count="en">10 bài tình huống</p><button class="btn sm" type="button" data-pick-lang="en">Học tiếng Anh</button></article>
+  <article class="ng-lang"><span class="ng-glyph" aria-hidden="true">あ</span><h3>Tiếng Nhật</h3><p>Mức vào đầu, thể です/ます, kèm cách đọc kana</p><q class="ng-ex" lang="ja">お会計をお願いします。</q><p class="ng-cnt" data-count="ja">10 bài tình huống</p><button class="btn sm" type="button" data-pick-lang="ja">Học tiếng Nhật</button></article>
+  <article class="ng-lang"><span class="ng-glyph" aria-hidden="true">한</span><h3>Tiếng Hàn</h3><p>Mức vào đầu, thể 해요, kèm phiên âm Latin</p><q class="ng-ex" lang="ko">계산서 좀 주세요.</q><p class="ng-cnt" data-count="ko">10 bài tình huống</p><button class="btn sm" type="button" data-pick-lang="ko">Học tiếng Hàn</button></article>
+ </div>
+</div></section>
+<section class="sec alt" id="tinhhuong"><div class="wrap">
+ <h2>Học theo tình huống</h2><p class="center ng-sub">Chọn nơi bạn sắp phải mở lời, bài mở ngay ở khu luyện tập phía trên.</p>
+ <div class="ng-sits">
+  <button class="ng-sit" type="button" data-pick-sit="food"><img class="ng-sit-ic" src="/ngoaingu/assets/icons/food.svg" width="48" height="48" alt=""><b>Gọi món</b><span>Ngồi xuống quán, xin thực đơn, gọi món, thanh toán</span></button>
+  <button class="ng-sit" type="button" data-pick-sit="directions"><img class="ng-sit-ic" src="/ngoaingu/assets/icons/directions.svg" width="48" height="48" alt=""><b>Hỏi đường</b><span>Tìm nhà ga, hỏi khoảng cách, nghe chỉ đường</span></button>
+  <button class="ng-sit" type="button" data-pick-sit="intro"><img class="ng-sit-ic" src="/ngoaingu/assets/icons/intro.svg" width="48" height="48" alt=""><b>Tự giới thiệu</b><span>Tên, nơi ở, công việc, sở thích trong vài câu</span></button>
+  <button class="ng-sit" type="button" data-pick-sit="work"><img class="ng-sit-ic" src="/ngoaingu/assets/icons/work.svg" width="48" height="48" alt=""><b>Đi làm</b><span>Họp nhanh, nhờ giúp đỡ, hẹn lịch</span></button>
+  <button class="ng-sit" type="button" data-pick-sit="travel"><img class="ng-sit-ic" src="/ngoaingu/assets/icons/travel.svg" width="48" height="48" alt=""><b>Du lịch</b><span>Làm thủ tục bay, hỏi giờ, báo mất đồ</span></button>
+  <button class="ng-sit" type="button" data-pick-sit="shopping"><img class="ng-sit-ic" src="/ngoaingu/assets/icons/shopping.svg" width="48" height="48" alt=""><b>Mua sắm</b><span>Hỏi giá, thử đồ, mặc cả nhẹ</span></button>
+ </div>
+</div></section>
+<section class="sec" id="tuvung"><div class="wrap">
+ <h2>Từ vựng</h2><p class="center ng-sub">Tra hàng chục nghìn từ Anh, Nhật, Hàn; duyệt theo chủ đề, nghe, luyện nói và ôn bằng thẻ ghi nhớ.</p>
+ <div class="ng-vt">
+  <form class="ng-vform" action="/ngoaingu/tu-vung/" method="get" role="search"><input name="q" type="search" placeholder="Gõ một từ: tiếng Anh, 日本語, 한국어 hoặc tiếng Việt" aria-label="Gõ một từ: tiếng Anh, 日本語, 한국어 hoặc tiếng Việt" autocomplete="off"><button class="btn" type="submit">Tra từ</button></form>
+  <p class="ng-vtry"><span>Thử:</span><a href="/ngoaingu/tu-vung/?q=bread">bread</a><a href="/ngoaingu/tu-vung/?q=%E9%A3%9F%E3%81%B9%E3%82%8B" lang="ja">食べる</a><a href="/ngoaingu/tu-vung/?q=%EB%A8%B9%EB%8B%A4" lang="ko">먹다</a><a href="/ngoaingu/tu-vung/?q=b%C3%A1nh%20m%C3%AC" lang="vi">bánh mì</a></p>
+  <ul class="ng-vf">
+   <li><img src="/ngoaingu/assets/icons/food.svg" width="56" height="56" alt=""><b>24 chủ đề</b><span>Từ có bản Anh, Nhật, Hàn, nghĩa Việt và ví dụ</span></li>
+   <li><img src="/ngoaingu/assets/icons/cards.svg" width="56" height="56" alt=""><b>Thẻ ghi nhớ</b><span>Lật thẻ, tự chấm nhớ hay chưa nhớ</span></li>
+   <li><img src="/ngoaingu/assets/icons/heart.svg" width="56" height="56" alt=""><b>Sổ từ riêng</b><span>Lưu từ yêu thích ngay trên máy bạn</span></li>
+  </ul>
+  <p class="center"><a class="btn big" href="/ngoaingu/tu-vung/">Mở trang từ vựng</a></p>
+ </div>
+</div></section>
+<section class="sec alt" id="cach"><div class="wrap">
+ <h2>Cách học hoạt động</h2>
+ <ol class="steps"><li>Chọn tiếng muốn học: Anh, Nhật hoặc Hàn.</li><li>Chọn một tình huống, đọc hoặc nghe câu của người đối diện.</li><li>Trả lời bằng giọng nói hoặc gõ chữ.</li><li>Xem điểm ước lượng, gợi ý sửa, nghe câu mẫu rồi thử lại hoặc sang câu kế.</li></ol>
+</div></section>
+<section class="sec" id="phanhoi"><div class="wrap narrow">
+ <h2>Phản hồi sau mỗi câu</h2><p class="center ng-sub">Sau khi trả lời, bạn thấy ba điểm và một vài gợi ý cụ thể.</p>
+ <div class="ng-fbx">
+  <span class="ng-badge">Mẫu minh hoạ</span>
+  <p><small>Bạn nói</small><br><span lang="en">“Can I get check please”</span></p>
+  <p><small>Câu mẫu</small><br><span lang="en">“Could I get the check, please?”</span></p>
+  <div class="ng-bars"><div><span>Trôi chảy</span><i style="--v:82%"></i></div><div><span>Ngữ pháp</span><i style="--v:64%"></i></div><div><span>Phát âm</span><i style="--v:75%"></i></div></div>
+  <p class="ng-tip">Gợi ý: thêm “please” cuối câu cho lịch sự hơn.</p>
+ </div>
+ <p class="fine center">Điểm là ước lượng bằng luật đơn giản trên máy bạn, không thay thế người chấm.</p>
+</div></section>
+<section class="sec alt" id="riengtu"><div class="wrap narrow">
+ <h2>Riêng tư</h2>
+ <ul class="perks ng-perks"><li>Micro chỉ bật khi bạn bấm nút nói.</li><li>Chúng tôi không thu âm thanh của bạn: nhận dạng giọng nói do chính trình duyệt xử lý, theo cách trình duyệt đó làm.</li><li>Tiến độ lưu trong trình duyệt, xoá dữ liệu trang là mất.</li></ul>
+ <p class="center"><a href="/privacy.html">Đọc chính sách bảo mật</a></p>
+</div></section>
+<section class="sec" id="hoidap"><div class="wrap narrow">
+ <h2>Hỏi đáp</h2>
+ <div class="faq">
+  <details><summary>Có cần cài app không?</summary><p>Không. Mở trang là học, dùng được trên điện thoại và máy tính.</p></details>
+  <details><summary>Có miễn phí không?</summary><p>Khu luyện tập hiện mở dùng thử, không cần tài khoản. Chính sách về sau sẽ ghi rõ ở đây.</p></details>
+  <details><summary>Micro dùng thế nào?</summary><p>Bấm nút nói, cho phép micro khi trình duyệt hỏi, nói xong sẽ tự dừng. Không có micro thì gõ chữ.</p></details>
+  <details><summary>Sao không nghe được giọng Nhật hoặc Hàn?</summary><p>Máy cần có giọng đọc tương ứng. Trên điện thoại hãy thêm giọng trong phần cài đặt giọng nói; không có giọng thì bạn vẫn luyện bằng cách gõ.</p></details>
+ </div>
+</div></section>
+<section class="sec endcta center" id="cuoi"><div class="wrap">
+ <h2>Thử một câu ngay bây giờ</h2><p>Mất chưa đến một phút, không cần đăng ký.</p><p><a class="btn big" href="#hoc">Mở khu luyện tập</a></p>
+</div></section>
+</main>
+<footer class="foot">
+ <div class="wrap"><div class="fcols">
+  <div class="fl"><a class="brand" href="/ngoaingu/" aria-label="Học Vui Ngoại Ngữ"><img src="/ngoaingu/assets/mascot.svg" width="34" height="34" alt=""><span>Học Vui Ngoại Ngữ</span></a>
+   <p class="copy">&copy; <span id="yr">2026</span> Học Vui Ngoại Ngữ · <a class="lang" href="/en/ngoaingu/" hreflang="en" lang="en" data-set-lang="en">English</a></p></div>
+  <div class="fr"><nav class="flinks" aria-label="Chân trang"><a href="/">Play Hub</a><a href="/ngoaingu/nguon-du-lieu/">Nguồn dữ liệu</a><a href="/privacy.html">Chính sách bảo mật</a><a href="/terms.html">Điều khoản sử dụng</a><a href="mailto:support@nightplay.vn">Liên hệ: support@nightplay.vn</a></nav></div>
+ </div></div>
+</footer>
+<script src="/ngoaingu/js/theme-lang.js"></script>
+<script type="module" src="/ngoaingu/js/main.js"></script>
+</body>
+</html>

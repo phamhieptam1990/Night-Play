@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img"><defs>
+<linearGradient id="bdirections" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9494"/><stop offset="1" stop-color="#E5484D"/></linearGradient>
+<linearGradient id="wdirections" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9E4FF"/></linearGradient>
+<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE66D"/><stop offset="1" stop-color="#FFB020"/></linearGradient>
+</defs>
+<rect x="4" y="8" width="56" height="52" rx="18" fill="#E5484D" opacity=".55"/>
+<rect x="4" y="4" width="56" height="52" rx="18" fill="url(#bdirections)"/>
+<ellipse cx="26" cy="13" rx="17" ry="6.500" fill="#fff" opacity=".38"/>
+<g transform="translate(0 2.500)"><path d="M32 12c-9 0-14 6.500-14 14 0 10 14 25 14 25s14-15 14-25c0-7.500-5-14-14-14z" fill="rgba(0,0,0,.18)"/><circle cx="32" cy="26" r="5.500" fill="transparent"/></g>
+<g><path d="M32 12c-9 0-14 6.500-14 14 0 10 14 25 14 25s14-15 14-25c0-7.500-5-14-14-14z" fill="url(#wdirections)"/><circle cx="32" cy="26" r="5.500" fill="#E5484D"/></g>
+</svg>

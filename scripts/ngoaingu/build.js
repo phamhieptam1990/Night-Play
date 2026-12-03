@@ -1,0 +1,53 @@
+/* Sinh các trang tĩnh từ tpl*.html + i18n/*.json: landing (VI/EN) và trang Từ vựng riêng (VI/EN). Không sửa tay HTML sinh ra.
+   VI: landing/ngoaingu/index.html, landing/ngoaingu/tu-vung/index.html · EN: landing/en/ngoaingu/index.html, landing/en/ngoaingu/vocab/index.html */
+const fs = require("fs"),
+  path = require("path");
+const root = path.join(__dirname, "..", "..");
+const dataDir = path.join(root, "landing", "ngoaingu", "data");
+const count = (l) => {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(dataDir, "lessons." + l + ".json"), "utf8")).situations.length;
+  } catch (e) {
+    return 0;
+  }
+};
+const VOCAB = { vi: "/ngoaingu/tu-vung/", en: "/en/ngoaingu/vocab/" };
+const SRC = { vi: "/ngoaingu/nguon-du-lieu/", en: "/en/ngoaingu/sources/" };
+let COUNT = {},
+  TOPICS = [];
+try {
+  TOPICS = JSON.parse(fs.readFileSync(path.join(dataDir, "vocab", "topics.json"), "utf8")).topics;
+} catch (e) {}
+try {
+  COUNT = JSON.parse(fs.readFileSync(path.join(dataDir, "dict", "meta.json"), "utf8")).count || {};
+} catch (e) {}
+const PAGES = [
+  { tpl: "tpl.html", out: { vi: "landing/ngoaingu/index.html", en: "landing/en/ngoaingu/index.html" } },
+  { tpl: "tpl-vocab.html", out: { vi: "landing/ngoaingu/tu-vung/index.html", en: "landing/en/ngoaingu/vocab/index.html" }, vocab: true },
+  { tpl: "tpl-sources.html", out: { vi: "landing/ngoaingu/nguon-du-lieu/index.html", en: "landing/en/ngoaingu/sources/index.html" } },
+];
+for (const pg of PAGES) {
+  const tpl = fs.readFileSync(path.join(__dirname, pg.tpl), "utf8");
+  for (const l of ["vi", "en"]) {
+    const d = JSON.parse(fs.readFileSync(path.join(__dirname, "i18n", l + ".json"), "utf8"));
+    d.ogloc = l === "vi" ? "vi_VN" : "en_US";
+    d.vocab_path = VOCAB[l];
+    d.other_vocab = VOCAB[l === "vi" ? "en" : "vi"];
+    d["n.topics"] = String(TOPICS.length);
+    d["n.words"] = String(TOPICS.reduce((a, t) => a + t.words.en.length, 0));
+    d.sources_path = SRC[l];
+    d.other_sources = SRC[l === "vi" ? "en" : "vi"];
+    for (const k of ["en", "ja", "ko"]) d["n." + k] = (COUNT[k] || 0).toLocaleString(l === "vi" ? "vi-VN" : "en-US");
+    if (pg.vocab) d.path = d.path; /* trang từ vựng dùng path của landing cho liên kết "Luyện nói"; canonical dùng vocab_path */
+    for (const k of ["en", "ja", "ko"]) d["count." + k] = count(k);
+    for (const k of Object.keys(d)) if (typeof d[k] === "string") d[k] = d[k].replace(/\{\{(n\.\w+)\}\}/g, (m, kk) => d[kk]);
+    const html = tpl.replace(/\{\{([\w.]+)\}\}/g, (m, k) => {
+      if (!(k in d)) throw new Error("thiếu khoá " + k + " ở " + l);
+      return String(d[k]).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+    });
+    const out = path.join(root, pg.out[l]);
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    fs.writeFileSync(out, html);
+    console.log("✓", pg.out[l]);
+  }
+}

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" data-app="hub">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fun Languages: learn English, Japanese and Korean in your browser</title>
+<meta name="description" content="Pick English, Japanese or Korean and practice short lines for everyday situations right in your browser. No app, no account.">
+<link rel="canonical" href="https://nightplay.vn/en/ngoaingu/">
+<link rel="alternate" hreflang="vi" href="https://nightplay.vn/ngoaingu/">
+<link rel="alternate" hreflang="en" href="https://nightplay.vn/en/ngoaingu/">
+<link rel="alternate" hreflang="x-default" href="https://nightplay.vn/ngoaingu/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Fun Languages"><meta property="og:title" content="Fun Languages: learn English, Japanese and Korean in your browser">
+<meta property="og:description" content="Pick English, Japanese or Korean and practice short lines for everyday situations right in your browser. No app, no account."><meta property="og:url" content="https://nightplay.vn/en/ngoaingu/"><meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#F6F4F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12141F" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/ngoaingu/assets/mascot.svg">
+<script>
+try{var t=localStorage.getItem("theme")}catch(e){}
+document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+</script>
+<link rel="preload" href="/shared/fonts/inter-var-latin-vi.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/shared/fonts.css">
+<link rel="stylesheet" href="/shared/theme.css">
+<link rel="stylesheet" href="/lp/landing.css">
+<link rel="stylesheet" href="/ngoaingu/css/ngoaingu.css">
+<link rel="stylesheet" href="/ngoaingu/css/learn.css">
+<link rel="stylesheet" href="/ngoaingu/css/chat.css">
+<link rel="stylesheet" href="/ngoaingu/css/feedback.css">
+<link rel="stylesheet" href="/ngoaingu/css/polish.css">
+<link rel="stylesheet" href="/ngoaingu/css/polish-hero.css">
+<link rel="stylesheet" href="/ngoaingu/css/polish-cards.css">
+<link rel="stylesheet" href="/ngoaingu/css/hover.css">
+</head>
+<body data-lang="en">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="/en/ngoaingu/" aria-label="Fun Languages"><img src="/ngoaingu/assets/mascot.svg" width="38" height="38" alt=""><span>Fun Languages</span></a>
+  <nav class="links ng-links" aria-label="Main"><a href="#ngonngu">Three languages</a><a href="#tinhhuong">Situations</a><a href="/en/ngoaingu/vocab/">Vocabulary</a><a href="#hoidap">FAQ</a></nav>
+  <div class="tools">
+   <a class="lang" href="/ngoaingu/" hreflang="vi" lang="vi" data-set-lang="vi" aria-label="Switch to Vietnamese">VI</a>
+   <button class="ico" id="themeBtn" type="button" aria-label="Toggle light/dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+   <a class="btn sm" href="#hoc">Try it now</a>
+  </div>
+ </div>
+</header>
+<main id="main">
+<section class="hero ng-hero" id="top">
+ <div class="wrap ng-hero-in">
+  <div class="ng-hero-txt">
+   <div class="ng-hero-top">
+    <img class="ng-mascot" src="/ngoaingu/assets/mascot.svg" width="120" height="120" alt="Inky, the site mascot">
+    <div class="ng-eyebrow"><b>Fun Languages</b><span class="ng-lp"><i lang="en">English</i><i lang="ja">日本語</i><i lang="ko">한국어</i></span></div>
+   </div>
+   <h1>Open the page, pick a language, say your first line.</h1>
+   <p class="lead">English, Japanese, Korean: practice short lines for everyday situations right in your browser. No app, no account.</p>
+   <div class="ng-cta"><a class="btn big" href="#hoc">Try it now</a><a class="btn ghost" href="/en/ngoaingu/vocab/">Vocabulary</a></div>
+   <ul class="ng-points"><li><img src="/ngoaingu/assets/icons/check.svg" width="22" height="22" alt="">Runs right on the web</li><li><img src="/ngoaingu/assets/icons/check.svg" width="22" height="22" alt="">Speak or type, either works</li><li><img src="/ngoaingu/assets/icons/check.svg" width="22" height="22" alt="">Progress stays on your device</li></ul>
+  </div>
+  <div class="ng-zone" id="hoc" role="region" aria-label="Practice area"><noscript>JavaScript is needed for the practice area.</noscript></div>
+ </div>
+</section>
+<section class="sec" id="ngonngu"><div class="wrap">
+ <h2>Three languages, three paths</h2><p class="center ng-sub">Each language has its own set of lessons, written the way people actually talk day to day.</p>
+ <div class="ng-langs">
+  <article class="ng-lang"><span class="ng-glyph" aria-hidden="true">A</span><h3>English</h3><p>Daily talk, work, travel</p><q class="ng-ex">Could I get the check, please?</q><p class="ng-cnt" data-count="en">10 situation lessons</p><button class="btn sm" type="button" data-pick-lang="en">Study English</button></article>
+  <article class="ng-lang"><span class="ng-glyph" aria-hidden="true">あ</span><h3>Japanese</h3><p>Starter level, です/ます style, with kana readings</p><q class="ng-ex" lang="ja">お会計をお願いします。</q><p class="ng-cnt" data-count="ja">10 situation lessons</p><button class="btn sm" type="button" data-pick-lang="ja">Study Japanese</button></article>
+  <article class="ng-lang"><span class="ng-glyph" aria-hidden="true">한</span><h3>Korean</h3><p>Starter level, 해요 style, with Latin romanization</p><q class="ng-ex" lang="ko">계산서 좀 주세요.</q><p class="ng-cnt" data-count="ko">10 situation lessons</p><button class="btn sm" type="button" data-pick-lang="ko">Study Korean</button></article>
+ </div>
+</div></section>
+<section class="sec alt" id="tinhhuong"><div class="wrap">
+ <h2>Learn by situation</h2><p class="center ng-sub">Pick the place where you are about to speak up; the lesson opens in the practice area above.</p>
+ <div class="ng-sits">
+  <button class="ng-sit" type="button" data-pick-sit="food"><img class="ng-sit-ic" src="/ngoaingu/assets/icons/food.svg" width="48" height="48" alt=""><b>Ordering food</b><span>Sit down, ask for the menu, order, pay</span></button>
+  <button class="ng-sit" type="button" data-pick-sit="directions"><img class="ng-sit-ic" src="/ngoaingu/assets/icons/directions.svg" width="48" height="48" alt=""><b>Asking directions</b><span>Find the station, ask how far, follow directions</span></button>
+  <button class="ng-sit" type="button" data-pick-sit="intro"><img class="ng-sit-ic" src="/ngoaingu/assets/icons/intro.svg" width="48" height="48" alt=""><b>Introducing yourself</b><span>Name, home, job, hobbies in a few lines</span></button>
+  <button class="ng-sit" type="button" data-pick-sit="work"><img class="ng-sit-ic" src="/ngoaingu/assets/icons/work.svg" width="48" height="48" alt=""><b>At work</b><span>A quick meeting, asking for help, setting a time</span></button>
+  <button class="ng-sit" type="button" data-pick-sit="travel"><img class="ng-sit-ic" src="/ngoaingu/assets/icons/travel.svg" width="48" height="48" alt=""><b>Travel</b><span>Check in for a flight, ask the time, report a lost item</span></button>
+  <button class="ng-sit" type="button" data-pick-sit="shopping"><img class="ng-sit-ic" src="/ngoaingu/assets/icons/shopping.svg" width="48" height="48" alt=""><b>Shopping</b><span>Ask the price, try things on, gentle haggling</span></button>
+ </div>
+</div></section>
+<section class="sec" id="tuvung"><div class="wrap">
+ <h2>Vocabulary</h2><p class="center ng-sub">Look up tens of thousands of English, Japanese and Korean words; browse topics, listen, practice and review with flashcards.</p>
+ <div class="ng-vt">
+  <form class="ng-vform" action="/en/ngoaingu/vocab/" method="get" role="search"><input name="q" type="search" placeholder="Type a word: English, 日本語, 한국어 or Vietnamese" aria-label="Type a word: English, 日本語, 한국어 or Vietnamese" autocomplete="off"><button class="btn" type="submit">Look up</button></form>
+  <p class="ng-vtry"><span>Try:</span><a href="/en/ngoaingu/vocab/?q=bread">bread</a><a href="/en/ngoaingu/vocab/?q=%E9%A3%9F%E3%81%B9%E3%82%8B" lang="ja">食べる</a><a href="/en/ngoaingu/vocab/?q=%EB%A8%B9%EB%8B%A4" lang="ko">먹다</a><a href="/en/ngoaingu/vocab/?q=b%C3%A1nh%20m%C3%AC" lang="vi">bánh mì</a></p>
+  <ul class="ng-vf">
+   <li><img src="/ngoaingu/assets/icons/food.svg" width="56" height="56" alt=""><b>24 topics</b><span>Words with English, Japanese and Korean forms, meaning and examples</span></li>
+   <li><img src="/ngoaingu/assets/icons/cards.svg" width="56" height="56" alt=""><b>Flashcards</b><span>Flip cards and mark what you remember</span></li>
+   <li><img src="/ngoaingu/assets/icons/heart.svg" width="56" height="56" alt=""><b>Personal notebook</b><span>Save favorite words right on your device</span></li>
+  </ul>
+  <p class="center"><a class="btn big" href="/en/ngoaingu/vocab/">Open the vocabulary page</a></p>
+ </div>
+</div></section>
+<section class="sec alt" id="cach"><div class="wrap">
+ <h2>How practice works</h2>
+ <ol class="steps"><li>Pick a language: English, Japanese or Korean.</li><li>Pick a situation, then read or hear the other person's line.</li><li>Answer by voice or by typing.</li><li>See an estimated score and tips, hear the model line, then retry or move on.</li></ol>
+</div></section>
+<section class="sec" id="phanhoi"><div class="wrap narrow">
+ <h2>Feedback after every line</h2><p class="center ng-sub">After you answer you get three scores and a few concrete tips.</p>
+ <div class="ng-fbx">
+  <span class="ng-badge">Illustration</span>
+  <p><small>You said</small><br><span lang="en">“Can I get check please”</span></p>
+  <p><small>Model line</small><br><span lang="en">“Could I get the check, please?”</span></p>
+  <div class="ng-bars"><div><span>Fluency</span><i style="--v:82%"></i></div><div><span>Grammar</span><i style="--v:64%"></i></div><div><span>Pronunciation</span><i style="--v:75%"></i></div></div>
+  <p class="ng-tip">Tip: add “please” at the end to sound more polite.</p>
+ </div>
+ <p class="fine center">Scores are an estimate from simple rules on your device, not a replacement for a teacher.</p>
+</div></section>
+<section class="sec alt" id="riengtu"><div class="wrap narrow">
+ <h2>Privacy</h2>
+ <ul class="perks ng-perks"><li>The microphone only turns on when you press the speak button.</li><li>We do not record your audio: speech recognition is handled by your own browser, the way that browser does it.</li><li>Progress is stored in your browser; clearing site data removes it.</li></ul>
+ <p class="center"><a href="/privacy.html">Read the privacy policy</a></p>
+</div></section>
+<section class="sec" id="hoidap"><div class="wrap narrow">
+ <h2>FAQ</h2>
+ <div class="faq">
+  <details><summary>Do I need to install an app?</summary><p>No. Open the page and start; it works on phones and computers.</p></details>
+  <details><summary>Is it free?</summary><p>The practice area is open to try, no account needed. Any future policy will be stated here.</p></details>
+  <details><summary>How does the microphone work?</summary><p>Press speak, allow the microphone when the browser asks, and it stops when you finish. No microphone? Type instead.</p></details>
+  <details><summary>Why can't I hear Japanese or Korean?</summary><p>Your device needs a matching voice. On a phone, add the voice in speech settings; without it you can still practice by typing.</p></details>
+ </div>
+</div></section>
+<section class="sec endcta center" id="cuoi"><div class="wrap">
+ <h2>Try one line right now</h2><p>It takes under a minute, no sign-up.</p><p><a class="btn big" href="#hoc">Open the practice area</a></p>
+</div></section>
+</main>
+<footer class="foot">
+ <div class="wrap"><div class="fcols">
+  <div class="fl"><a class="brand" href="/en/ngoaingu/" aria-label="Fun Languages"><img src="/ngoaingu/assets/mascot.svg" width="34" height="34" alt=""><span>Fun Languages</span></a>
+   <p class="copy">&copy; <span id="yr">2026</span> Fun Languages · <a class="lang" href="/ngoaingu/" hreflang="vi" lang="vi" data-set-lang="vi">Tiếng Việt</a></p></div>
+  <div class="fr"><nav class="flinks" aria-label="Footer"><a href="/">Play Hub</a><a href="/en/ngoaingu/sources/">Data sources</a><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms of use</a><a href="mailto:support@nightplay.vn">Contact: support@nightplay.vn</a></nav></div>
+ </div></div>
+</footer>
+<script src="/ngoaingu/js/theme-lang.js"></script>
+<script type="module" src="/ngoaingu/js/main.js"></script>
+</body>
+</html>

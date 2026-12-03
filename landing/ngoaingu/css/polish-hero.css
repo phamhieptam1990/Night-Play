@@ -1,0 +1,145 @@
+/* Landing: hero (nền trang trí, linh vật, khối chữ, nút, 3 ý có tick). */
+/* hero: nền trang trí + linh vật nhún nhẹ */
+.ng-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.ng-hero::before,
+.ng-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 12px;
+  filter: blur(60px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+.ng-hero::before {
+  width: 340px;
+  height: 340px;
+  right: -80px;
+  top: -60px;
+  background: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.ng-hero::after {
+  width: 300px;
+  height: 300px;
+  left: -90px;
+  bottom: -80px;
+  background: color-mix(in srgb, #ff4fa3 30%, transparent);
+}
+.ng-mascot {
+  transition: transform 0.4s var(--ng-ease);
+  transform-origin: 50% 90%;
+  cursor: pointer;
+}
+.ng-mascot:hover {
+  transform: rotate(-6deg) scale(1.08);
+}
+.badges li {
+  background: color-mix(in srgb, var(--ok) 14%, var(--panel));
+  border: 1px solid color-mix(in srgb, var(--ok) 35%, var(--line));
+  border-radius: 12px;
+  padding: 4px 12px;
+}
+/* hero: khối chữ có thứ bậc rõ (nhãn + linh vật cùng hàng, tiêu đề cân đối, nút, 3 ý có tick) */
+.ng-hero-txt {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  align-content: center;
+}
+.ng-hero-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ng-hero-top .ng-mascot {
+  width: 76px;
+  height: 76px;
+  flex: none;
+}
+.ng-eyebrow {
+  display: grid;
+  gap: 6px;
+}
+.ng-eyebrow b {
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.ng-lp {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ng-lp i {
+  font-style: normal;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 3px 12px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--ink2);
+}
+.ng-hero h1 {
+  font-size: clamp(30px, 5.2vw, 50px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.ng-hero .lead {
+  font-size: clamp(16px, 2vw, 19px);
+  max-width: 30em;
+  line-height: 1.55;
+}
+.ng-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+}
+.ng-cta .btn {
+  width: auto;
+  flex: 0 1 auto;
+}
+.ng-cta .btn.big {
+  flex: 1 1 200px;
+  max-width: 260px;
+}
+.ng-cta .btn.ghost {
+  flex: 0 1 auto;
+  min-height: 52px;
+  padding: 0 24px;
+  font-size: 17px;
+}
+.ng-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  color: var(--ink2);
+  font-weight: 700;
+  font-size: 15px;
+}
+.ng-points li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ng-points img {
+  flex: none;
+}
+@media (min-width: 960px) {
+  .ng-hero-top .ng-mascot {
+    width: 104px;
+    height: 104px;
+  }
+  .ng-points {
+    gap: 10px;
+  }
+}

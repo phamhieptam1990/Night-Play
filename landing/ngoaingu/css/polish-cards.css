@@ -1,0 +1,155 @@
+/* Landing: thẻ ngôn ngữ và thẻ tình huống (icon 3D, mũi tên, hover). */
+/* thẻ ngôn ngữ */
+.ng-lang {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.25s var(--ng-ease),
+    box-shadow 0.25s,
+    border-color 0.25s;
+}
+.ng-lang::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), #ff4fa3);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ng-ease);
+}
+.ng-lang:hover,
+.ng-lang:focus-within {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: 0 18px 36px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+.ng-lang:hover::before,
+.ng-lang:focus-within::before {
+  transform: scaleX(1);
+}
+.ng-glyph {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 16%, var(--bg));
+  color: var(--accent);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+  transition:
+    transform 0.3s var(--ng-ease),
+    background 0.3s,
+    color 0.3s;
+}
+.ng-lang:hover .ng-glyph {
+  transform: rotate(-8deg) scale(1.08);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.ng-ex {
+  background: var(--bg);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  padding: 8px 12px;
+  width: 100%;
+  font-size: 18px;
+}
+.ng-lang .btn {
+  width: 100%;
+  margin-top: 6px;
+}
+/* thẻ tình huống: số thứ tự + mũi tên */
+.ng-sits {
+  counter-reset: sit;
+}
+.ng-sit {
+  position: relative;
+  counter-increment: sit;
+  padding-left: 64px;
+  padding-right: 44px;
+  transition:
+    transform 0.22s var(--ng-ease),
+    box-shadow 0.22s,
+    border-color 0.22s,
+    background 0.22s;
+}
+.ng-sit::before {
+  content: counter(sit);
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
+  color: var(--accent);
+  transition:
+    background 0.22s,
+    color 0.22s;
+}
+.ng-sit::after {
+  content: "→";
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translate(-6px, -50%);
+  opacity: 0;
+  color: var(--accent);
+  font-weight: 800;
+  transition:
+    transform 0.22s var(--ng-ease),
+    opacity 0.22s;
+}
+.ng-sit:hover,
+.ng-sit:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+.ng-sit:hover::before {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.ng-sit:hover::after,
+.ng-sit:focus-visible::after {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+.ng-sit:active {
+  transform: translateY(-1px) scale(0.99);
+}
+/* thẻ tình huống dùng icon 3D thay số thứ tự */
+.ng-sit {
+  padding-left: 80px;
+}
+.ng-sit::before {
+  display: none;
+}
+.ng-sit-ic {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  filter: drop-shadow(0 4px 5px rgba(27, 20, 66, 0.2));
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ng-sit:hover .ng-sit-ic {
+  transform: translateY(-50%) scale(1.1) rotate(-4deg);
+}
+
+.ng-links a {
+  transition:
+    background 0.18s,
+    color 0.18s;
+}
+.ng-links a:hover,
+.ng-links a:focus-visible {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+}

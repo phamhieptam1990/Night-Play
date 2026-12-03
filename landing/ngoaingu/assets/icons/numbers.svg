@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img"><defs>
+<linearGradient id="bnumbers" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7AD7F0"/><stop offset="1" stop-color="#2A8FC8"/></linearGradient>
+<linearGradient id="wnumbers" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9E4FF"/></linearGradient>
+<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE66D"/><stop offset="1" stop-color="#FFB020"/></linearGradient>
+</defs>
+<rect x="4" y="8" width="56" height="52" rx="18" fill="#2A8FC8" opacity=".55"/>
+<rect x="4" y="4" width="56" height="52" rx="18" fill="url(#bnumbers)"/>
+<ellipse cx="26" cy="13" rx="17" ry="6.500" fill="#fff" opacity=".38"/>
+<g transform="translate(0 2.500)"><rect x="15" y="15" width="34" height="34" rx="8" fill="rgba(0,0,0,.18)"/><circle cx="24" cy="24" r="3.2" fill="transparent"/><circle cx="40" cy="24" r="3.2" fill="transparent"/><circle cx="32" cy="32" r="3.2" fill="transparent"/><circle cx="24" cy="40" r="3.2" fill="transparent"/><circle cx="40" cy="40" r="3.2" fill="transparent"/></g>
+<g><rect x="15" y="15" width="34" height="34" rx="8" fill="url(#wnumbers)"/><circle cx="24" cy="24" r="3.2" fill="#2A8FC8"/><circle cx="40" cy="24" r="3.2" fill="#2A8FC8"/><circle cx="32" cy="32" r="3.2" fill="#2A8FC8"/><circle cx="24" cy="40" r="3.2" fill="#2A8FC8"/><circle cx="40" cy="40" r="3.2" fill="#2A8FC8"/></g>
+</svg>

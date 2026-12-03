@@ -1,0 +1,159 @@
+/* Thẻ từ: từ gốc + nút nghe, cách đọc (EN: IPA; JA: kana + romaji; KO: romanization), loại từ, nghĩa theo ngôn ngữ giao diện,
+   ví dụ, bản tương đương EN/JA/KO (bấm để nghe), luyện nói có thanh % khớp, lưu sổ từ, nhãn nguồn. */
+import * as Speech from "../learn/speech.js";
+import * as NB from "./notebook.js";
+import { score } from "../learn/scoring.js";
+import { romaji } from "../learn/lang-rules/ja.js";
+import { icon } from "../icons.js";
+import { autoVi } from "./dict.js";
+const el = (tag, cls, txt) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (txt != null) e.textContent = txt;
+  return e;
+};
+const NAMES = { en: "English", ja: "日本語", ko: "한국어" };
+const SHORT = { en: "EN", ja: "JA", ko: "KO" };
+export function reading(e) {
+  if (e.lang === "ja") return e.r && e.r !== e.w ? e.r + " · " + romaji(e.r) : romaji(e.w);
+  if (e.lang === "ko") return e.r;
+  return e.r ? (/^[/[]/.test(e.r) ? e.r : "/" + e.r + "/") : "";
+}
+const uniq = (s) => [...new Set(String(s || "").split("; "))].join("; ");
+export function say(e, t, note) {
+  if (!Speech.speak(e.w, e.lang)) {
+    note.textContent = t("noVoice");
+    note.hidden = false;
+  }
+}
+function round(cls, ico, label) {
+  const b = el("button", "vc-round " + cls);
+  b.appendChild(typeof ico === "string" ? el("span", "", ico) : ico);
+  b.type = "button";
+  b.setAttribute("aria-label", label);
+  b.title = label;
+  return b;
+}
+export function card(e, ctx, opts) {
+  const { t, ui } = ctx;
+  const c = el("article", "vc" + (opts && opts.cls ? " " + opts.cls : ""));
+  const note = el("p", "vc-note");
+  note.hidden = true;
+  note.setAttribute("role", "status");
+  /* hàng đầu: nhãn ngôn ngữ + loại từ, nút lưu bên phải */
+  const top = el("div", "vc-top"),
+    tags = el("div", "vc-tags");
+  tags.appendChild(el("span", "vc-lang", NAMES[e.lang]));
+  if (e.pos) tags.appendChild(el("span", "vc-pos", t("pos." + e.pos) !== "pos." + e.pos ? t("pos." + e.pos) : e.pos));
+  const save = round("save" + (NB.has(e) ? " on" : ""), icon(NB.has(e) ? "heart" : "heart-off", 28), t("v.save"));
+  save.setAttribute("aria-pressed", NB.has(e));
+  save.onclick = () => {
+    const on = NB.toggle(e);
+    save.classList.toggle("on", on);
+    save.replaceChildren(icon(on ? "heart" : "heart-off", 28));
+    save.setAttribute("aria-pressed", on);
+    if (ctx.onChange) ctx.onChange();
+  };
+  top.append(tags, save);
+  c.appendChild(top);
+  /* từ + nút nghe + cách đọc */
+  const wr = el("div", "vc-wrap"),
+    w = el("h3", "vc-w", e.w);
+  w.lang = e.lang;
+  const hear = round("hear", icon("speaker", 30), t("v.hear"));
+  hear.onclick = () => say(e, t, note);
+  wr.append(w, hear);
+  c.appendChild(wr);
+  const rd = reading(e);
+  if (rd) c.appendChild(el("div", "vc-r", rd));
+  /* nghĩa */
+  const gl = uniq(e.gloss),
+    main = ui === "vi" && e.vi ? e.vi : gl || e.vi || "";
+  if (main) c.appendChild(el("div", "vc-m", main));
+  if (ui === "vi" && e.vi && gl) c.appendChild(el("div", "vc-gl", gl));
+  if (ui === "vi" && !e.vi && e.gloss && opts && opts.auto) {
+    const au = el("div", "vc-auto");
+    au.hidden = true;
+    c.appendChild(au);
+    autoVi(e.gloss).then((v) => {
+      if (v) {
+        au.textContent = "≈ " + v + " · " + t("v.auto");
+        au.hidden = false;
+      }
+    });
+  }
+  if (e.ex && !(e.exlang && e.exlang !== "en" && ui !== "vi")) {
+    const x = el("p", "vc-ex", e.ex);
+    x.lang = e.exlang || "en";
+    c.appendChild(x);
+    if (e.exvi && ui === "vi") {
+      const v = el("p", "vc-exvi", e.exvi);
+      v.lang = "vi";
+      c.appendChild(v);
+    }
+  }
+  /* bản tương đương ở ngôn ngữ khác: mỗi ngôn ngữ một ô, bấm để nghe */
+  const tr = e.tr ? Object.keys(e.tr) : [];
+  if (tr.length) {
+    const box = el("div", "vc-trs");
+    tr.forEach((l) => {
+      const b = el("button", "vc-tile");
+      b.type = "button";
+      b.setAttribute("aria-label", NAMES[l] + ": " + e.tr[l].w + " — " + t("v.hear"));
+      b.appendChild(el("small", "", SHORT[l]));
+      const ww = el("b", "", e.tr[l].w);
+      ww.lang = l;
+      b.appendChild(ww);
+      if (e.tr[l].r) b.appendChild(el("span", "", e.tr[l].r));
+      b.appendChild(icon("speaker", 22));
+      b.onclick = () => {
+        if (!Speech.speak(e.tr[l].w, l)) {
+          note.textContent = t("noVoice");
+          note.hidden = false;
+        }
+      };
+      box.appendChild(b);
+    });
+    c.appendChild(box);
+  }
+  /* luyện nói: một nút rộng, kết quả hiện thanh % khớp */
+  const mic = el("button", "vc-mic");
+  mic.type = "button";
+  mic.appendChild(icon("mic", 26));
+  mic.appendChild(el("span", "", t("v.speak")));
+  const meter = el("div", "vc-meter"),
+    mi = el("i");
+  meter.hidden = true;
+  meter.appendChild(mi);
+  if (!Speech.canListen()) {
+    mic.disabled = true;
+    mic.title = t("noMic");
+  }
+  mic.onclick = () => {
+    note.hidden = false;
+    note.className = "vc-note";
+    note.textContent = t("listening");
+    mic.disabled = true;
+    mic.classList.add("rec");
+    Speech.listen(e.lang, {
+      onText: (x) => {
+        const s = score(x, { a: e.w, r: e.lang === "ja" ? e.r : "", alt: [] }, e.lang, "voice");
+        meter.hidden = false;
+        mi.style.width = s.best + "%";
+        meter.className = "vc-meter " + (s.best >= 80 ? "ok" : s.best >= 50 ? "mid" : "low");
+        note.textContent = t("v.heard", { x }) + " · " + t("v.match", { n: s.best });
+        note.className = "vc-note " + (s.best >= 80 ? "ok" : "mid");
+      },
+      onError: (k) => {
+        note.textContent = k === "denied" ? t("micDenied") : t("nospeech");
+      },
+      onEnd: () => {
+        mic.disabled = !Speech.canListen();
+        mic.classList.remove("rec");
+      },
+    });
+  };
+  c.append(mic, meter, note);
+  if (e.src && e.src !== "topic") c.appendChild(el("div", "vc-src", t("v.src." + e.src)));
+  return c;
+}

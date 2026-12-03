@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="{{htmllang}}" data-app="hub">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<link rel="canonical" href="https://nightplay.vn{{path}}">
+<link rel="alternate" hreflang="vi" href="https://nightplay.vn/ngoaingu/">
+<link rel="alternate" hreflang="en" href="https://nightplay.vn/en/ngoaingu/">
+<link rel="alternate" hreflang="x-default" href="https://nightplay.vn/ngoaingu/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="{{brand.name}}"><meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{desc}}"><meta property="og:url" content="https://nightplay.vn{{path}}"><meta property="og:locale" content="{{ogloc}}">
+<meta name="theme-color" content="#F6F4F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12141F" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/ngoaingu/assets/mascot.svg">
+<script>
+try{var t=localStorage.getItem("theme")}catch(e){}
+document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+</script>
+<link rel="preload" href="/shared/fonts/inter-var-latin-vi.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/shared/fonts.css">
+<link rel="stylesheet" href="/shared/theme.css">
+<link rel="stylesheet" href="/lp/landing.css">
+<link rel="stylesheet" href="/ngoaingu/css/ngoaingu.css">
+<link rel="stylesheet" href="/ngoaingu/css/learn.css">
+<link rel="stylesheet" href="/ngoaingu/css/chat.css">
+<link rel="stylesheet" href="/ngoaingu/css/feedback.css">
+<link rel="stylesheet" href="/ngoaingu/css/polish.css">
+<link rel="stylesheet" href="/ngoaingu/css/polish-hero.css">
+<link rel="stylesheet" href="/ngoaingu/css/polish-cards.css">
+<link rel="stylesheet" href="/ngoaingu/css/hover.css">
+</head>
+<body data-lang="{{lang}}">
+<a class="skip" href="#main">{{skip}}</a>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="{{path}}" aria-label="{{brand.name}}"><img src="/ngoaingu/assets/mascot.svg" width="38" height="38" alt=""><span>{{brand.name}}</span></a>
+  <nav class="links ng-links" aria-label="{{nav.label}}"><a href="#ngonngu">{{nav.langs}}</a><a href="#tinhhuong">{{nav.sit}}</a><a href="{{vocab_path}}">{{nav.vocab}}</a><a href="#hoidap">{{nav.faq}}</a></nav>
+  <div class="tools">
+   <a class="lang" href="{{other_path}}" hreflang="{{other_lang}}" lang="{{other_lang}}" data-set-lang="{{other_lang}}" aria-label="{{langsw.aria}}">{{other_label}}</a>
+   <button class="ico" id="themeBtn" type="button" aria-label="{{theme.aria}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+   <a class="btn sm" href="#hoc">{{nav.cta}}</a>
+  </div>
+ </div>
+</header>
+<main id="main">
+<section class="hero ng-hero" id="top">
+ <div class="wrap ng-hero-in">
+  <div class="ng-hero-txt">
+   <div class="ng-hero-top">
+    <img class="ng-mascot" src="/ngoaingu/assets/mascot.svg" width="120" height="120" alt="{{mascot.alt}}">
+    <div class="ng-eyebrow"><b>{{brand.name}}</b><span class="ng-lp"><i lang="en">English</i><i lang="ja">日本語</i><i lang="ko">한국어</i></span></div>
+   </div>
+   <h1>{{hero.h1}}</h1>
+   <p class="lead">{{hero.lead}}</p>
+   <div class="ng-cta"><a class="btn big" href="#hoc">{{hero.cta}}</a><a class="btn ghost" href="{{vocab_path}}">{{nav.vocab}}</a></div>
+   <ul class="ng-points"><li><img src="/ngoaingu/assets/icons/check.svg" width="22" height="22" alt="">{{hero.tag1}}</li><li><img src="/ngoaingu/assets/icons/check.svg" width="22" height="22" alt="">{{hero.tag2}}</li><li><img src="/ngoaingu/assets/icons/check.svg" width="22" height="22" alt="">{{hero.tag3}}</li></ul>
+  </div>
+  <div class="ng-zone" id="hoc" role="region" aria-label="{{zone.label}}"><noscript>{{zone.noscript}}</noscript></div>
+ </div>
+</section>
+<section class="sec" id="ngonngu"><div class="wrap">
+ <h2>{{langs.h2}}</h2><p class="center ng-sub">{{langs.sub}}</p>
+ <div class="ng-langs">
+  <article class="ng-lang"><span class="ng-glyph" aria-hidden="true">A</span><h3>{{l.en.name}}</h3><p>{{l.en.lv}}</p><q class="ng-ex">{{l.en.ex}}</q><p class="ng-cnt" data-count="en">{{count.en}} {{l.count}}</p><button class="btn sm" type="button" data-pick-lang="en">{{l.en.go}}</button></article>
+  <article class="ng-lang"><span class="ng-glyph" aria-hidden="true">あ</span><h3>{{l.ja.name}}</h3><p>{{l.ja.lv}}</p><q class="ng-ex" lang="ja">{{l.ja.ex}}</q><p class="ng-cnt" data-count="ja">{{count.ja}} {{l.count}}</p><button class="btn sm" type="button" data-pick-lang="ja">{{l.ja.go}}</button></article>
+  <article class="ng-lang"><span class="ng-glyph" aria-hidden="true">한</span><h3>{{l.ko.name}}</h3><p>{{l.ko.lv}}</p><q class="ng-ex" lang="ko">{{l.ko.ex}}</q><p class="ng-cnt" data-count="ko">{{count.ko}} {{l.count}}</p><button class="btn sm" type="button" data-pick-lang="ko">{{l.ko.go}}</button></article>
+ </div>
+</div></section>
+<section class="sec alt" id="tinhhuong"><div class="wrap">
+ <h2>{{sit.h2}}</h2><p class="center ng-sub">{{sit.sub}}</p>
+ <div class="ng-sits">
+  <button class="ng-sit" type="button" data-pick-sit="food"><img class="ng-sit-ic" src="/ngoaingu/assets/icons/food.svg" width="48" height="48" alt=""><b>{{s.food}}</b><span>{{s.food.d}}</span></button>
+  <button class="ng-sit" type="button" data-pick-sit="directions"><img class="ng-sit-ic" src="/ngoaingu/assets/icons/directions.svg" width="48" height="48" alt=""><b>{{s.directions}}</b><span>{{s.directions.d}}</span></button>
+  <button class="ng-sit" type="button" data-pick-sit="intro"><img class="ng-sit-ic" src="/ngoaingu/assets/icons/intro.svg" width="48" height="48" alt=""><b>{{s.intro}}</b><span>{{s.intro.d}}</span></button>
+  <button class="ng-sit" type="button" data-pick-sit="work"><img class="ng-sit-ic" src="/ngoaingu/assets/icons/work.svg" width="48" height="48" alt=""><b>{{s.work}}</b><span>{{s.work.d}}</span></button>
+  <button class="ng-sit" type="button" data-pick-sit="travel"><img class="ng-sit-ic" src="/ngoaingu/assets/icons/travel.svg" width="48" height="48" alt=""><b>{{s.travel}}</b><span>{{s.travel.d}}</span></button>
+  <button class="ng-sit" type="button" data-pick-sit="shopping"><img class="ng-sit-ic" src="/ngoaingu/assets/icons/shopping.svg" width="48" height="48" alt=""><b>{{s.shopping}}</b><span>{{s.shopping.d}}</span></button>
+ </div>
+</div></section>
+<section class="sec" id="tuvung"><div class="wrap">
+ <h2>{{vocab.h2}}</h2><p class="center ng-sub">{{vocab.sub}}</p>
+ <div class="ng-vt">
+  <form class="ng-vform" action="{{vocab_path}}" method="get" role="search"><input name="q" type="search" placeholder="{{vocab.ph}}" aria-label="{{vocab.ph}}" autocomplete="off"><button class="btn" type="submit">{{vocab.search}}</button></form>
+  <p class="ng-vtry"><span>{{vocab.try}}</span><a href="{{vocab_path}}?q=bread">bread</a><a href="{{vocab_path}}?q=%E9%A3%9F%E3%81%B9%E3%82%8B" lang="ja">食べる</a><a href="{{vocab_path}}?q=%EB%A8%B9%EB%8B%A4" lang="ko">먹다</a><a href="{{vocab_path}}?q=b%C3%A1nh%20m%C3%AC" lang="vi">bánh mì</a></p>
+  <ul class="ng-vf">
+   <li><img src="/ngoaingu/assets/icons/food.svg" width="56" height="56" alt=""><b>{{vocab.f1}}</b><span>{{vocab.f1d}}</span></li>
+   <li><img src="/ngoaingu/assets/icons/cards.svg" width="56" height="56" alt=""><b>{{vocab.f2}}</b><span>{{vocab.f2d}}</span></li>
+   <li><img src="/ngoaingu/assets/icons/heart.svg" width="56" height="56" alt=""><b>{{vocab.f3}}</b><span>{{vocab.f3d}}</span></li>
+  </ul>
+  <p class="center"><a class="btn big" href="{{vocab_path}}">{{vocab.cta}}</a></p>
+ </div>
+</div></section>
+<section class="sec alt" id="cach"><div class="wrap">
+ <h2>{{how.h2}}</h2>
+ <ol class="steps"><li>{{how.1}}</li><li>{{how.2}}</li><li>{{how.3}}</li><li>{{how.4}}</li></ol>
+</div></section>
+<section class="sec" id="phanhoi"><div class="wrap narrow">
+ <h2>{{fb.h2}}</h2><p class="center ng-sub">{{fb.sub}}</p>
+ <div class="ng-fbx">
+  <span class="ng-badge">{{fb.badge}}</span>
+  <p><small>{{fb.ex.said}}</small><br><span lang="en">“Can I get check please”</span></p>
+  <p><small>{{fb.ex.model}}</small><br><span lang="en">“Could I get the check, please?”</span></p>
+  <div class="ng-bars"><div><span>{{fb.flu}}</span><i style="--v:82%"></i></div><div><span>{{fb.gra}}</span><i style="--v:64%"></i></div><div><span>{{fb.pro}}</span><i style="--v:75%"></i></div></div>
+  <p class="ng-tip">{{fb.tip}}</p>
+ </div>
+ <p class="fine center">{{fb.note}}</p>
+</div></section>
+<section class="sec alt" id="riengtu"><div class="wrap narrow">
+ <h2>{{priv.h2}}</h2>
+ <ul class="perks ng-perks"><li>{{priv.1}}</li><li>{{priv.2}}</li><li>{{priv.3}}</li></ul>
+ <p class="center"><a href="/privacy.html">{{priv.link}}</a></p>
+</div></section>
+<section class="sec" id="hoidap"><div class="wrap narrow">
+ <h2>{{faq.h2}}</h2>
+ <div class="faq">
+  <details><summary>{{faq.q1}}</summary><p>{{faq.a1}}</p></details>
+  <details><summary>{{faq.q2}}</summary><p>{{faq.a2}}</p></details>
+  <details><summary>{{faq.q3}}</summary><p>{{faq.a3}}</p></details>
+  <details><summary>{{faq.q4}}</summary><p>{{faq.a4}}</p></details>
+ </div>
+</div></section>
+<section class="sec endcta center" id="cuoi"><div class="wrap">
+ <h2>{{end.h2}}</h2><p>{{end.p}}</p><p><a class="btn big" href="#hoc">{{end.cta}}</a></p>
+</div></section>
+</main>
+<footer class="foot">
+ <div class="wrap"><div class="fcols">
+  <div class="fl"><a class="brand" href="{{path}}" aria-label="{{brand.name}}"><img src="/ngoaingu/assets/mascot.svg" width="34" height="34" alt=""><span>{{brand.name}}</span></a>
+   <p class="copy">&copy; <span id="yr">2026</span> {{brand.name}} · <a class="lang" href="{{other_path}}" hreflang="{{other_lang}}" lang="{{other_lang}}" data-set-lang="{{other_lang}}">{{other_name}}</a></p></div>
+  <div class="fr"><nav class="flinks" aria-label="{{foot.nav}}"><a href="/">{{foot.hub}}</a><a href="{{sources_path}}">{{foot.sources}}</a><a href="/privacy.html">{{foot.privacy}}</a><a href="/terms.html">{{foot.terms}}</a><a href="mailto:support@nightplay.vn">{{foot.contact}}</a></nav></div>
+ </div></div>
+</footer>
+<script src="/ngoaingu/js/theme-lang.js"></script>
+<script type="module" src="/ngoaingu/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img"><defs>
+<linearGradient id="bschool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93E693"/><stop offset="1" stop-color="#2FB45A"/></linearGradient>
+<linearGradient id="wschool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9E4FF"/></linearGradient>
+<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE66D"/><stop offset="1" stop-color="#FFB020"/></linearGradient>
+</defs>
+<rect x="4" y="8" width="56" height="52" rx="18" fill="#2FB45A" opacity=".55"/>
+<rect x="4" y="4" width="56" height="52" rx="18" fill="url(#bschool)"/>
+<ellipse cx="26" cy="13" rx="17" ry="6.500" fill="#fff" opacity=".38"/>
+<g transform="translate(0 2.500)"><path d="M32 21c-5-3-12-3-18-1v26c6-2 13-2 18 1z" fill="rgba(0,0,0,.18)"/><path d="M32 21c5-3 12-3 18-1v26c-6-2-13-2-18 1z" fill="rgba(0,0,0,.18)"/><path d="M32 22v25" stroke="transparent" stroke-width="2" opacity=".55"/><path d="M19 28c3-1 6-1 9 0M19 34c3-1 6-1 9 0M36 28c3-1 6-1 9 0M36 34c3-1 6-1 9 0" stroke="transparent" stroke-width="2" stroke-linecap="round" opacity=".4" fill="none"/></g>
+<g><path d="M32 21c-5-3-12-3-18-1v26c6-2 13-2 18 1z" fill="url(#wschool)"/><path d="M32 21c5-3 12-3 18-1v26c-6-2-13-2-18 1z" fill="url(#wschool)"/><path d="M32 22v25" stroke="#2FB45A" stroke-width="2" opacity=".55"/><path d="M19 28c3-1 6-1 9 0M19 34c3-1 6-1 9 0M36 28c3-1 6-1 9 0M36 34c3-1 6-1 9 0" stroke="#2FB45A" stroke-width="2" stroke-linecap="round" opacity=".4" fill="none"/></g>
+</svg>

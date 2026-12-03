@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img"><defs>
+<linearGradient id="bmedical" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8EE6B5"/><stop offset="1" stop-color="#18A864"/></linearGradient>
+<linearGradient id="wmedical" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9E4FF"/></linearGradient>
+<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE66D"/><stop offset="1" stop-color="#FFB020"/></linearGradient>
+</defs>
+<rect x="4" y="8" width="56" height="52" rx="18" fill="#18A864" opacity=".55"/>
+<rect x="4" y="4" width="56" height="52" rx="18" fill="url(#bmedical)"/>
+<ellipse cx="26" cy="13" rx="17" ry="6.500" fill="#fff" opacity=".38"/>
+<g transform="translate(0 2.500)"><g transform="rotate(-40 32 32)"><rect x="10" y="24" width="44" height="16" rx="8" fill="rgba(0,0,0,.18)"/><path d="M32 24v16" stroke="transparent" stroke-width="2.5" opacity=".5"/></g></g>
+<g><g transform="rotate(-40 32 32)"><rect x="10" y="24" width="44" height="16" rx="8" fill="url(#wmedical)"/><path d="M32 24v16" stroke="#18A864" stroke-width="2.5" opacity=".5"/></g></g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img"><defs>
+<linearGradient id="btime" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A6AEFF"/><stop offset="1" stop-color="#5463F0"/></linearGradient>
+<linearGradient id="wtime" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9E4FF"/></linearGradient>
+<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE66D"/><stop offset="1" stop-color="#FFB020"/></linearGradient>
+</defs>
+<rect x="4" y="8" width="56" height="52" rx="18" fill="#5463F0" opacity=".55"/>
+<rect x="4" y="4" width="56" height="52" rx="18" fill="url(#btime)"/>
+<ellipse cx="26" cy="13" rx="17" ry="6.500" fill="#fff" opacity=".38"/>
+<g transform="translate(0 2.500)"><circle cx="32" cy="33" r="17" fill="rgba(0,0,0,.18)"/><path d="M32 33V22M32 33l8 5" stroke="transparent" stroke-width="3.5" stroke-linecap="round" fill="none"/><circle cx="32" cy="33" r="2.5" fill="transparent"/><circle cx="19" cy="15" r="4.5" fill="rgba(0,0,0,.18)"/><circle cx="45" cy="15" r="4.5" fill="rgba(0,0,0,.18)"/></g>
+<g><circle cx="32" cy="33" r="17" fill="url(#wtime)"/><path d="M32 33V22M32 33l8 5" stroke="#5463F0" stroke-width="3.5" stroke-linecap="round" fill="none"/><circle cx="32" cy="33" r="2.5" fill="#5463F0"/><circle cx="19" cy="15" r="4.5" fill="url(#wtime)"/><circle cx="45" cy="15" r="4.5" fill="url(#wtime)"/></g>
+</svg>

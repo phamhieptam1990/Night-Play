@@ -1,0 +1,33 @@
+/* Khởi động khu luyện tập: nạp chữ động theo data-lang, ghép engine + giao diện, nối các nút chọn tiếng/tình huống ở các section tĩnh. */
+import { createEngine } from "./learn/engine.js";
+import { mount } from "./learn/ui.js";
+import * as Lessons from "./learn/lessons.js";
+import * as Progress from "./learn/progress.js";
+const ui = document.body.getAttribute("data-lang") === "en" ? "en" : "vi";
+async function boot() {
+  const zone = document.getElementById("hoc");
+  if (!zone) return;
+  const [T, titles] = await Promise.all([fetch("/ngoaingu/js/i18n/" + ui + ".json").then((r) => r.json()), Lessons.loadTitles()]);
+  const E = createEngine();
+  mount(zone, E, T, titles, ui);
+  const go = () => {
+    zone.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  };
+  const first = Progress.lastLang();
+  await E.setLang(["en", "ja", "ko"].indexOf(first) >= 0 ? first : "en");
+  document.querySelectorAll("[data-pick-lang]").forEach((b) =>
+    b.addEventListener("click", async () => {
+      await E.setLang(b.getAttribute("data-pick-lang"));
+      go();
+    }),
+  );
+  document.querySelectorAll("[data-pick-sit]").forEach((b) =>
+    b.addEventListener("click", async () => {
+      if (!E.state.lang) await E.setLang("en");
+      if (!E.state.data) await E.setLang(E.state.lang);
+      E.pickSituation(b.getAttribute("data-pick-sit"), 0);
+      go();
+    }),
+  );
+}
+boot();

@@ -1,0 +1,9 @@
+Gói từ điển này được SINH TỰ ĐỘNG từ các nguồn mở (scripts/ngoaingu/build-dict.js). Không sửa tay.
+
+JMdict (jmdict-simplified, Electronic Dictionary Research and Development Group, EDRDG): CC BY-SA 4.0, https://www.edrdg.org/edrdg/licence.html
+Wiktionary qua kaikki.org (Wiktextract, Tatu Ylonen) cho tiếng Anh và tiếng Hàn: CC BY-SA 4.0 và GFDL, https://kaikki.org/
+Danh sách từ thông dụng: google-10000-english (first20hours), dùng chỉ để chọn từ tiếng Anh nào được đưa vào gói.
+Tatoeba (https://tatoeba.org, CC BY 2.0 FR): câu ví dụ kèm bản dịch tiếng Việt, tệp ex-*.json; tác giả các câu ghi ở tatoeba.org.
+Nghĩa tiếng Việt ở chủ đề tự soạn (data/vocab/topics.json) do chủ site soạn.
+
+Phần dữ liệu từ điển trong thư mục này được phân phối lại theo CC BY-SA 4.0 (ghi công + chia sẻ tương tự).

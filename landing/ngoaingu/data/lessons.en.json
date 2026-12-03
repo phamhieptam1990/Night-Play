@@ -1,0 +1,42 @@
+{"lang":"en","level":"A1–A2","fmt":["p","pvi","pen","a","avi","aen","r","alt"],"situations":[
+{"id":"greet","items":[
+["Hi there! How's it going?","Chào bạn! Dạo này thế nào?","","Pretty good, thanks. How about you?","Khá ổn, cảm ơn. Còn bạn?","","","Good, thank you. And you?|I'm good, thanks. You?"],
+["Good morning! Did you sleep well?","Chào buổi sáng! Bạn ngủ ngon không?","","Yes, I slept really well. Thank you for asking.","Có, mình ngủ rất ngon. Cảm ơn bạn đã hỏi.","","","I slept well, thanks."],
+["It was nice meeting you. See you tomorrow!","Rất vui được gặp bạn. Mai gặp lại nhé!","","Nice meeting you too. See you tomorrow!","Mình cũng rất vui. Mai gặp nhé!","","","Nice to meet you too. See you!"]]},
+{"id":"intro","items":[
+["What's your name?","Bạn tên là gì?","","My name is Lan. Nice to meet you.","Tên mình là Lan. Rất vui được gặp bạn.","","","I'm Lan. Nice to meet you."],
+["Where are you from?","Bạn đến từ đâu?","","I'm from Vietnam. I live in Hanoi.","Mình đến từ Việt Nam. Mình sống ở Hà Nội.","","","I am from Vietnam. I live in Hanoi."],
+["What do you do?","Bạn làm nghề gì?","","I work as a designer, and I love drawing in my free time.","Mình làm thiết kế, và thích vẽ lúc rảnh.","","","I'm a designer. I like drawing in my free time."]]},
+{"id":"food","items":[
+["Welcome! Are you ready to order?","Chào mừng! Bạn gọi món chưa?","","Yes, I would like a bowl of noodles, please.","Rồi, cho mình một tô mì nhé.","","","Yes, can I have a bowl of noodles, please?|I'd like a bowl of noodles, please."],
+["Would you like something to drink?","Bạn muốn uống gì không?","","Just water, please, with no ice.","Chỉ nước lọc thôi, không đá nhé.","","","Water with no ice, please."],
+["Anything else for you?","Bạn cần gì thêm không?","","No, that's all. Could I get the check, please?","Không, thế thôi. Cho mình thanh toán nhé.","","","That's all, thanks. Could I have the check, please?"]]},
+{"id":"directions","items":[
+["Excuse me, can I help you?","Xin lỗi, tôi giúp gì được bạn?","","Yes, how do I get to the train station?","Vâng, đi đến ga tàu thế nào ạ?","","","Yes, where is the train station?"],
+["Go straight and turn left at the second light.","Đi thẳng rồi rẽ trái ở đèn thứ hai.","","Thank you. Is it far from here?","Cảm ơn bạn. Chỗ đó có xa đây không?","","","Thanks. Is it far?"],
+["It's about a ten-minute walk.","Đi bộ khoảng mười phút.","","Great, thank you so much for your help.","Tuyệt, cảm ơn bạn đã giúp nhiều.","","","Great, thanks for your help."]]},
+{"id":"shopping","items":[
+["Hi! Are you looking for something?","Chào bạn! Bạn đang tìm gì à?","","I'm looking for a blue jacket in medium.","Mình tìm áo khoác màu xanh cỡ M.","","","I'm looking for a medium blue jacket."],
+["Here you go. Would you like to try it on?","Của bạn đây. Bạn muốn thử không?","","Yes, where is the fitting room?","Có, phòng thử đồ ở đâu ạ?","","","Yes, where can I try it on?"],
+["It's thirty dollars.","Giá ba mươi đô.","","That sounds good. Can I pay by card?","Được đó. Mình trả bằng thẻ được không?","","","Okay. Can I pay with a card?"]]},
+{"id":"travel","items":[
+["Good afternoon. May I see your passport?","Chào bạn. Cho tôi xem hộ chiếu nhé?","","Sure, here you are.","Vâng, của bạn đây.","","","Of course, here it is."],
+["Would you like a window seat or an aisle seat?","Bạn muốn ghế cạnh cửa sổ hay lối đi?","","A window seat, please.","Cho mình ghế cửa sổ nhé.","","","I'd like a window seat, please."],
+["Your flight leaves from gate twelve.","Chuyến bay của bạn khởi hành ở cổng mười hai.","","Thank you. What time does boarding start?","Cảm ơn. Mấy giờ bắt đầu lên máy bay?","","","Thanks. When does boarding begin?"]]},
+{"id":"work","items":[
+["Do you have a minute to talk about the schedule?","Bạn có chút thời gian bàn về lịch không?","","Sure. Let me finish this email first.","Được. Để mình viết xong email này đã.","","","Of course. I'll just finish this email."],
+["Could you send me the report by Friday?","Bạn gửi báo cáo cho mình trước thứ Sáu được không?","","Yes, I will send it on Thursday afternoon.","Được, chiều thứ Năm mình sẽ gửi.","","","Sure, I'll send it Thursday afternoon."],
+["Can we meet at ten tomorrow?","Mai mình họp lúc mười giờ được không?","","Ten works for me. See you then.","Mười giờ ổn với mình. Hẹn gặp lúc đó.","","","Ten is fine. See you then."]]},
+{"id":"hotel","items":[
+["Welcome. Do you have a reservation?","Chào mừng. Bạn có đặt phòng chưa?","","Yes, I booked a room under the name Minh.","Rồi, mình đặt phòng tên Minh.","","","Yes, I have a reservation under Minh."],
+["How many nights will you stay?","Bạn ở mấy đêm?","","Three nights, until Sunday.","Ba đêm, đến Chủ nhật.","","","For three nights, until Sunday."],
+["Breakfast is from seven to ten.","Bữa sáng từ bảy đến mười giờ.","","Thank you. Could I have the Wi-Fi password?","Cảm ơn. Cho mình mật khẩu Wi-Fi nhé?","","","Thanks. What is the Wi-Fi password?"]]},
+{"id":"health","items":[
+["What seems to be the problem?","Bạn gặp vấn đề gì vậy?","","I have a headache and a sore throat.","Mình bị đau đầu và đau họng.","","","I have a headache and sore throat."],
+["How long have you felt this way?","Bạn bị thế này bao lâu rồi?","","Since yesterday morning.","Từ sáng hôm qua.","","","It started yesterday morning."],
+["Take this medicine twice a day.","Uống thuốc này hai lần một ngày.","","Okay. Should I take it before or after meals?","Vâng. Uống trước hay sau bữa ăn ạ?","","","Okay. Before or after meals?"]]},
+{"id":"smalltalk","items":[
+["The weather is lovely today, isn't it?","Hôm nay trời đẹp nhỉ?","","Yes, it's perfect for a walk.","Vâng, rất hợp để đi dạo.","","","Yes, perfect for a walk."],
+["What do you like to do on weekends?","Cuối tuần bạn thích làm gì?","","I usually meet friends or watch movies.","Mình thường gặp bạn bè hoặc xem phim.","","","I usually see friends or watch movies."],
+["Have you been learning English for long?","Bạn học tiếng Anh lâu chưa?","","About a year, and I practice every day.","Khoảng một năm, và mình luyện mỗi ngày.","","","For about a year. I practice daily."]]}
+]}

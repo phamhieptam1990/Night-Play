@@ -1,0 +1,42 @@
+{"lang":"ko","level":"TOPIK 1","fmt":["p","pvi","pen","a","avi","aen","r","alt"],"situations":[
+{"id":"greet","items":[
+["안녕하세요? 잘 지내요?","Xin chào. Bạn khỏe không?","Hello. How are you?","네, 잘 지내요. 당신은요?","Vâng, mình khỏe. Còn bạn?","Yes, I'm doing well. And you?","ne, jal jinaeyo. dangsineunyo?",""],
+["좋은 아침이에요. 잘 잤어요?","Chào buổi sáng. Bạn ngủ ngon không?","Good morning. Did you sleep well?","네, 잘 잤어요. 고마워요.","Vâng, mình ngủ ngon. Cảm ơn.","Yes, I slept well. Thank you.","ne, jal jasseoyo. gomawoyo.",""],
+["오늘 고마웠어요. 내일 봐요.","Hôm nay cảm ơn bạn. Mai gặp nhé.","Thanks for today. See you tomorrow.","저도 고마웠어요. 내일 봐요.","Mình cũng cảm ơn. Mai gặp nhé.","Thank you too. See you tomorrow.","jeodo gomawosseoyo. naeil bwayo.",""]]},
+{"id":"intro","items":[
+["이름이 뭐예요?","Bạn tên là gì?","What is your name?","저는 란이에요. 만나서 반가워요.","Mình là Lan. Rất vui được gặp bạn.","I'm Lan. Nice to meet you.","jeoneun ranieyo. mannaseo bangawoyo.",""],
+["어디에서 왔어요?","Bạn đến từ đâu?","Where are you from?","베트남에서 왔어요. 하노이에 살아요.","Mình đến từ Việt Nam. Mình sống ở Hà Nội.","I'm from Vietnam. I live in Hanoi.","beteunameseo wasseoyo. hanoie sarayo.",""],
+["무슨 일을 해요?","Bạn làm nghề gì?","What do you do?","디자이너예요. 쉬는 날에는 그림을 그려요.","Mình là nhà thiết kế. Ngày nghỉ mình vẽ tranh.","I'm a designer. On days off I draw.","dijaineoyeyo. swineun nareneun geurimeul geuryeoyo.",""]]},
+{"id":"food","items":[
+["어서 오세요. 주문하시겠어요?","Xin chào. Bạn gọi món chưa ạ?","Welcome. Would you like to order?","냉면 하나 주세요.","Cho mình một phần mì lạnh.","One cold noodles, please.","naengmyeon hana juseyo.",""],
+["마실 것은 뭘로 드릴까요?","Bạn muốn uống gì ạ?","What would you like to drink?","물 주세요. 얼음은 빼 주세요.","Cho mình nước. Đừng bỏ đá nhé.","Water, please. No ice, please.","mul juseyo. eoreumeun ppae juseyo.",""],
+["더 필요한 것 있으세요?","Bạn cần gì thêm không ạ?","Do you need anything else?","아니요, 괜찮아요. 계산서 주세요.","Không, đủ rồi. Cho mình hóa đơn.","No, that's all. The check, please.","aniyo, gwaenchanayo. gyesanseo juseyo.",""]]},
+{"id":"directions","items":[
+["도와 드릴까요?","Tôi giúp gì được bạn không?","Can I help you?","네, 지하철역이 어디예요?","Vâng, ga tàu điện ngầm ở đâu ạ?","Yes, where is the subway station?","ne, jihacheolyeogi eodiyeyo?",""],
+["쭉 가서 두 번째 신호등에서 왼쪽으로 가세요.","Đi thẳng rồi rẽ trái ở đèn thứ hai.","Go straight and turn left at the second light.","고맙습니다. 여기에서 멀어요?","Cảm ơn bạn. Chỗ đó có xa đây không?","Thank you. Is it far from here?","gomapseumnida. yeogieseo meoreoyo?",""],
+["걸어서 십 분쯤 걸려요.","Đi bộ mất khoảng mười phút.","It takes about ten minutes on foot.","알겠어요. 감사합니다.","Mình hiểu rồi. Cảm ơn bạn.","Got it. Thank you.","algesseoyo. gamsahamnida.",""]]},
+{"id":"shopping","items":[
+["어서 오세요. 찾으시는 거 있어요?","Xin chào. Bạn đang tìm gì ạ?","Welcome. Are you looking for something?","파란색 재킷을 찾아요.","Mình đang tìm áo khoác màu xanh.","I'm looking for a blue jacket.","paransaek jaekiseul chajayo.",""],
+["여기 있어요. 입어 보실래요?","Đây ạ. Bạn muốn mặc thử không?","Here you go. Would you like to try it on?","네, 탈의실이 어디예요?","Có, phòng thử đồ ở đâu ạ?","Yes, where is the fitting room?","ne, taruisiri eodiyeyo?",""],
+["삼만 원이에요.","Giá ba mươi nghìn won.","It's 30,000 won.","카드로 계산해도 돼요?","Mình trả bằng thẻ được không?","Can I pay by card?","kadeuro gyesanhaedo dwaeyo?",""]]},
+{"id":"travel","items":[
+["여권을 보여 주세요.","Xin cho xem hộ chiếu.","Please show your passport.","네, 여기 있어요.","Vâng, của bạn đây.","Yes, here it is.","ne, yeogi isseoyo.",""],
+["창가 자리와 복도 자리 중에 어느 쪽이 좋아요?","Bạn muốn ghế cạnh cửa sổ hay lối đi?","Window seat or aisle seat?","창가 자리로 주세요.","Cho mình ghế cạnh cửa sổ.","A window seat, please.","changga jariro juseyo.",""],
+["탑승구는 열두 번이에요.","Cổng lên máy bay là số mười hai.","Your gate is number twelve.","고맙습니다. 몇 시에 탑승해요?","Cảm ơn. Mấy giờ lên máy bay ạ?","Thank you. What time is boarding?","gomapseumnida. myeot sie tapseunghaeyo?",""]]},
+{"id":"work","items":[
+["잠깐 시간 괜찮아요?","Bạn có chút thời gian không?","Do you have a moment?","네, 괜찮아요. 이 메일만 쓰고 갈게요.","Vâng, được. Mình viết xong email này rồi qua.","Yes, sure. I'll finish this email and come over.","ne, gwaenchanayo. i meilman sseugo galgeyo.",""],
+["금요일까지 보고서를 보내 줄 수 있어요?","Bạn gửi báo cáo trước thứ Sáu được không?","Can you send me the report by Friday?","네, 목요일 오후에 보낼게요.","Vâng, chiều thứ Năm mình sẽ gửi.","Yes, I'll send it Thursday afternoon.","ne, mogyoil ohue bonaelgeyo.",""],
+["내일 열 시에 회의할까요?","Mai họp lúc mười giờ nhé?","Shall we meet at ten tomorrow?","열 시 좋아요. 내일 봐요.","Mười giờ được. Mai gặp nhé.","Ten is good. See you tomorrow.","yeol si joayo. naeil bwayo.",""]]},
+{"id":"hotel","items":[
+["어서 오세요. 예약하셨어요?","Xin chào. Bạn đã đặt phòng chưa ạ?","Welcome. Do you have a reservation?","네, 민 이름으로 예약했어요.","Rồi, mình đặt với tên Minh.","Yes, I booked under Minh.","ne, min ireumeuro yeyakhaesseoyo.",""],
+["며칠 묵으실 거예요?","Bạn ở mấy ngày ạ?","How many days will you stay?","삼 박이에요. 일요일까지 있어요.","Ba đêm, đến Chủ nhật.","Three nights, until Sunday.","sam bagieyo. iryoilkkaji isseoyo.",""],
+["조식은 일곱 시부터 열 시까지예요.","Bữa sáng từ bảy đến mười giờ.","Breakfast is seven to ten.","고맙습니다. 체크아웃은 몇 시예요?","Cảm ơn. Trả phòng lúc mấy giờ ạ?","Thank you. What time is check-out?","gomapseumnida. chekeuauseun myeot siyeyo?",""]]},
+{"id":"health","items":[
+["어디가 안 좋으세요?","Bạn thấy không khỏe ở đâu?","What seems to be wrong?","머리가 아프고 목도 아파요.","Mình đau đầu và đau họng.","I have a headache and a sore throat.","meoriga apeugo mokdo apayo.",""],
+["언제부터 그랬어요?","Bạn bị từ khi nào?","Since when?","어제 아침부터요.","Từ sáng hôm qua.","Since yesterday morning.","eoje achimbuteoyo.",""],
+["이 약을 하루에 두 번 드세요.","Hãy uống thuốc này hai lần một ngày.","Take this medicine twice a day.","네, 식사 전에 먹어요, 후에 먹어요?","Vâng, uống trước hay sau bữa ăn ạ?","Okay, before or after meals?","ne, siksa jeone meogeoyo, hue meogeoyo?",""]]},
+{"id":"smalltalk","items":[
+["오늘 날씨가 참 좋네요.","Hôm nay trời đẹp thật nhỉ.","The weather is really nice today.","그러네요. 산책하기 딱 좋아요.","Đúng vậy. Rất hợp để đi dạo.","It is. It's perfect for a walk.","geureoneyo. sanchaekhagi ttak joayo.",""],
+["주말에는 뭐 해요?","Cuối tuần bạn làm gì?","What do you do on weekends?","친구를 만나거나 영화를 봐요.","Mình gặp bạn bè hoặc xem phim.","I meet friends or watch movies.","chingureul mannageona yeonghwareul bwayo.",""],
+["한국어를 공부한 지 오래됐어요?","Bạn học tiếng Hàn lâu chưa?","Have you studied Korean for long?","일 년쯤 됐어요. 매일 연습해요.","Khoảng một năm. Mình luyện mỗi ngày.","About a year. I practice every day.","il nyeonjjeum dwaesseoyo. maeil yeonseuphaeyo.",""]]}
+]}

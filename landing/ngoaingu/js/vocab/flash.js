@@ -1,0 +1,114 @@
+/* Ôn thẻ ghi nhớ: lật thẻ, "chưa nhớ"/"đã nhớ", thanh tiến độ, tổng kết cuối phiên. Điểm Leitner lưu vào sổ từ nếu từ đã lưu. */
+import * as Speech from "../learn/speech.js";
+import * as NB from "./notebook.js";
+import { reading } from "./card.js";
+import { icon } from "../icons.js";
+const el = (tag, cls, txt) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (txt != null) e.textContent = txt;
+  return e;
+};
+export function flash(root, words, ctx, onClose) {
+  const { t, ui } = ctx,
+    deck = words.slice().sort(() => Math.random() - 0.5);
+  let i = 0,
+    flipped = false,
+    ok = 0;
+  const miss = [];
+  function front(e) {
+    const d = el("div", "fl-face");
+    const w = el("div", "fl-w", e.w);
+    w.lang = e.lang;
+    d.appendChild(w);
+    const r = reading(e);
+    if (r) d.appendChild(el("div", "fl-r", r));
+    return d;
+  }
+  function back(e) {
+    const d = el("div", "fl-face");
+    d.appendChild(el("div", "fl-m", ui === "vi" && e.vi ? e.vi : e.gloss || e.vi));
+    if (e.ex) {
+      const x = el("div", "fl-ex", "“" + e.ex + "”");
+      x.lang = "en";
+      d.appendChild(x);
+    }
+    Object.keys(e.tr || {}).forEach((l) => {
+      const s = el("div", "fl-tr", e.tr[l].w + (e.tr[l].r ? " · " + e.tr[l].r : ""));
+      s.lang = l;
+      d.appendChild(s);
+    });
+    return d;
+  }
+  function render() {
+    root.replaceChildren();
+    const bar = el("div", "fl-top"),
+      close = el("button", "ng-link", "← " + t("v.back"));
+    close.type = "button";
+    close.onclick = onClose;
+    bar.appendChild(close);
+    bar.appendChild(el("span", "fl-count", Math.min(i + 1, deck.length) + "/" + deck.length));
+    root.appendChild(bar);
+    const prog = el("div", "fl-prog"),
+      pi = el("i");
+    pi.style.width = (i / deck.length) * 100 + "%";
+    prog.appendChild(pi);
+    root.appendChild(prog);
+    if (i >= deck.length) {
+      const d = el("div", "fl-done");
+      d.appendChild(el("h3", "", t("v.flDone")));
+      d.appendChild(el("p", "", t("v.flScore", { a: ok, b: deck.length })));
+      const row = el("div", "ng-actions");
+      if (miss.length) {
+        const r = el("button", "ng-btn go", t("v.flRedo", { n: miss.length }));
+        r.type = "button";
+        r.onclick = () => {
+          root.replaceChildren();
+          flash(root, miss, ctx, onClose);
+        };
+        row.appendChild(r);
+      }
+      const b = el("button", "ng-btn", t("v.back"));
+      b.type = "button";
+      b.onclick = onClose;
+      row.appendChild(b);
+      d.appendChild(row);
+      root.appendChild(d);
+      return;
+    }
+    const e = deck[i],
+      card = el("button", "fl-card" + (flipped ? " flip" : ""));
+    card.type = "button";
+    card.setAttribute("aria-label", t("v.flip"));
+    card.appendChild(flipped ? back(e) : front(e));
+    card.appendChild(el("span", "fl-hint", flipped ? "" : t("v.flip")));
+    card.onclick = () => {
+      flipped = !flipped;
+      render();
+    };
+    root.appendChild(card);
+    const row = el("div", "ng-actions"),
+      snd = el("button", "ng-btn");
+    snd.appendChild(icon("speaker", 26));
+    snd.type = "button";
+    snd.setAttribute("aria-label", t("v.hear"));
+    snd.onclick = () => Speech.speak(e.w, e.lang);
+    const no = el("button", "ng-btn", "✗ " + t("v.flNo")),
+      yes = el("button", "ng-btn go");
+    yes.append(icon("check", 24), el("span", "", t("v.flYes")));
+    no.type = yes.type = "button";
+    const next = (good) => {
+      if (good) ok++;
+      else miss.push(e);
+      NB.grade(e, good);
+      i++;
+      flipped = false;
+      render();
+    };
+    no.onclick = () => next(false);
+    yes.onclick = () => next(true);
+    row.append(snd, no, yes);
+    root.appendChild(row);
+  }
+  render();
+}

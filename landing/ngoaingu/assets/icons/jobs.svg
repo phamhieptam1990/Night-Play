@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img"><defs>
+<linearGradient id="bjobs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB27A"/><stop offset="1" stop-color="#E0641E"/></linearGradient>
+<linearGradient id="wjobs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9E4FF"/></linearGradient>
+<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE66D"/><stop offset="1" stop-color="#FFB020"/></linearGradient>
+</defs>
+<rect x="4" y="8" width="56" height="52" rx="18" fill="#E0641E" opacity=".55"/>
+<rect x="4" y="4" width="56" height="52" rx="18" fill="url(#bjobs)"/>
+<ellipse cx="26" cy="13" rx="17" ry="6.500" fill="#fff" opacity=".38"/>
+<g transform="translate(0 2.500)"><path d="M14 40a18 18 0 0 1 36 0z" fill="rgba(0,0,0,.18)"/><rect x="11" y="40" width="42" height="7" rx="3.5" fill="rgba(0,0,0,.18)"/><rect x="28" y="19" width="8" height="12" rx="2" fill="transparent" opacity=".45"/></g>
+<g><path d="M14 40a18 18 0 0 1 36 0z" fill="url(#wjobs)"/><rect x="11" y="40" width="42" height="7" rx="3.5" fill="url(#wjobs)"/><rect x="28" y="19" width="8" height="12" rx="2" fill="#E0641E" opacity=".45"/></g>
+</svg>

@@ -1,0 +1,42 @@
+{"lang":"ja","level":"JLPT N5","fmt":["p","pvi","pen","a","avi","aen","r","alt"],"situations":[
+{"id":"greet","items":[
+["こんにちは。お元気ですか。","Xin chào. Bạn khỏe không?","Hello. How are you?","はい、元気です。あなたはどうですか。","Vâng, mình khỏe. Còn bạn thì sao?","Yes, I'm fine. How about you?","はい、げんきです。あなたはどうですか。","はい、元気です。あなたはいかがですか。"],
+["おはようございます。よく寝ましたか。","Chào buổi sáng. Bạn ngủ ngon không?","Good morning. Did you sleep well?","はい、よく寝ました。ありがとうございます。","Vâng, mình ngủ ngon. Cảm ơn bạn.","Yes, I slept well. Thank you.","はい、よくねました。ありがとうございます。",""],
+["今日はありがとうございました。また明日。","Hôm nay cảm ơn bạn. Mai gặp lại.","Thank you for today. See you tomorrow.","こちらこそ、ありがとうございました。また明日。","Mình mới là người cảm ơn. Mai gặp nhé.","Thank you too. See you tomorrow.","こちらこそ、ありがとうございました。またあした。",""]]},
+{"id":"intro","items":[
+["お名前は何ですか。","Bạn tên là gì?","What is your name?","わたしはランです。よろしくお願いします。","Mình là Lan. Rất mong được giúp đỡ.","I'm Lan. Nice to meet you.","わたしはランです。よろしくおねがいします。","ランです。よろしくお願いします。"],
+["どこから来ましたか。","Bạn đến từ đâu?","Where are you from?","ベトナムから来ました。ハノイに住んでいます。","Mình đến từ Việt Nam. Mình sống ở Hà Nội.","I'm from Vietnam. I live in Hanoi.","ベトナムからきました。ハノイにすんでいます。",""],
+["お仕事は何ですか。","Bạn làm nghề gì?","What do you do for work?","デザイナーです。休みの日は絵を描きます。","Mình là nhà thiết kế. Ngày nghỉ mình vẽ tranh.","I'm a designer. On my days off I draw.","デザイナーです。やすみのひはえをかきます。",""]]},
+{"id":"food","items":[
+["いらっしゃいませ。ご注文はお決まりですか。","Xin chào quý khách. Bạn chọn món chưa?","Welcome. Have you decided what to order?","ラーメンを一つお願いします。","Cho mình một tô ramen.","One ramen, please.","ラーメンをひとつおねがいします。","ラーメンを一つください。"],
+["お飲み物はいかがですか。","Bạn dùng đồ uống gì không?","Would you like something to drink?","お水をお願いします。氷はいりません。","Cho mình nước lọc. Không cần đá.","Water, please. No ice needed.","おみずをおねがいします。こおりはいりません。",""],
+["以上でよろしいですか。","Vậy là đủ rồi ạ?","Is that everything?","はい、お会計をお願いします。","Vâng, cho mình thanh toán.","Yes, the check please.","はい、おかいけいをおねがいします。",""]]},
+{"id":"directions","items":[
+["どうしましたか。","Có chuyện gì vậy ạ?","Is something wrong?","すみません、駅はどこですか。","Xin lỗi, nhà ga ở đâu ạ?","Excuse me, where is the station?","すみません、えきはどこですか。",""],
+["まっすぐ行って、二つ目の信号を左に曲がってください。","Hãy đi thẳng rồi rẽ trái ở đèn tín hiệu thứ hai.","Go straight and turn left at the second light.","ありがとうございます。ここから遠いですか。","Cảm ơn bạn. Chỗ đó có xa đây không?","Thank you. Is it far from here?","ありがとうございます。ここからとおいですか。",""],
+["歩いて十分ぐらいです。","Đi bộ khoảng mười phút.","About ten minutes on foot.","分かりました。ありがとうございました。","Mình hiểu rồi. Cảm ơn bạn.","I understand. Thank you.","わかりました。ありがとうございました。",""]]},
+{"id":"shopping","items":[
+["いらっしゃいませ。何かお探しですか。","Xin chào. Bạn đang tìm gì ạ?","Welcome. Are you looking for something?","青いジャケットを探しています。","Mình đang tìm áo khoác màu xanh.","I'm looking for a blue jacket.","あおいジャケットをさがしています。",""],
+["こちらです。試着しますか。","Đây ạ. Bạn có muốn thử không?","Here it is. Would you like to try it on?","はい、試着室はどこですか。","Có, phòng thử đồ ở đâu ạ?","Yes, where is the fitting room?","はい、しちゃくしつはどこですか。",""],
+["三千円です。","Giá ba nghìn yên.","It's 3,000 yen.","カードで払えますか。","Mình trả bằng thẻ được không?","Can I pay by card?","カードではらえますか。",""]]},
+{"id":"travel","items":[
+["パスポートを見せてください。","Xin cho xem hộ chiếu.","Please show me your passport.","はい、どうぞ。","Vâng, mời bạn.","Yes, here you go.","はい、どうぞ。",""],
+["窓側と通路側、どちらがいいですか。","Bạn muốn ghế cạnh cửa sổ hay lối đi?","Window side or aisle side?","窓側をお願いします。","Cho mình ghế cạnh cửa sổ.","Window side, please.","まどがわをおねがいします。",""],
+["搭乗口は十二番です。","Cổng lên máy bay là số mười hai.","Your gate is number twelve.","ありがとうございます。何時に搭乗が始まりますか。","Cảm ơn. Mấy giờ bắt đầu lên máy bay?","Thank you. What time does boarding start?","ありがとうございます。なんじにとうじょうがはじまりますか。",""]]},
+{"id":"work","items":[
+["少しお時間よろしいですか。","Bạn có chút thời gian không ạ?","Do you have a moment?","はい、大丈夫です。このメールを書いてからでもいいですか。","Vâng, được ạ. Để mình viết xong email này được không?","Yes, that's fine. Can I do it after I write this email?","はい、だいじょうぶです。このメールをかいてからでもいいですか。",""],
+["金曜日までに報告書を送ってもらえますか。","Bạn gửi báo cáo trước thứ Sáu được không?","Could you send me the report by Friday?","はい、木曜日の午後に送ります。","Vâng, chiều thứ Năm mình sẽ gửi.","Yes, I'll send it Thursday afternoon.","はい、もくようびのごごにおくります。",""],
+["明日の十時に会議はどうですか。","Họp lúc mười giờ ngày mai thì sao?","How about a meeting at ten tomorrow?","十時で大丈夫です。よろしくお願いします。","Mười giờ được ạ. Nhờ bạn nhé.","Ten o'clock is fine. Thank you.","じゅうじでだいじょうぶです。よろしくおねがいします。",""]]},
+{"id":"hotel","items":[
+["いらっしゃいませ。ご予約はありますか。","Xin chào. Bạn đã đặt phòng chưa ạ?","Welcome. Do you have a reservation?","はい、ミンの名前で予約しました。","Rồi, mình đã đặt với tên Minh.","Yes, I booked under the name Minh.","はい、ミンのなまえでよやくしました。",""],
+["何泊のご予定ですか。","Bạn dự định ở mấy đêm?","How many nights are you staying?","三泊です。日曜日までです。","Ba đêm, đến Chủ nhật.","Three nights, until Sunday.","さんぱくです。にちようびまでです。",""],
+["朝食は七時から十時までです。","Bữa sáng từ bảy đến mười giờ.","Breakfast is from seven to ten.","ありがとうございます。チェックアウトは何時ですか。","Cảm ơn. Trả phòng lúc mấy giờ ạ?","Thank you. What time is check-out?","ありがとうございます。チェックアウトはなんじですか。",""]]},
+{"id":"health","items":[
+["どうしましたか。","Bạn bị sao vậy?","What's the matter?","頭が痛くて、のども痛いです。","Mình đau đầu và đau họng.","I have a headache and a sore throat.","あたまがいたくて、のどもいたいです。",""],
+["いつからですか。","Từ bao giờ vậy?","Since when?","昨日の朝からです。","Từ sáng hôm qua.","Since yesterday morning.","きのうのあさからです。",""],
+["この薬を一日二回飲んでください。","Hãy uống thuốc này hai lần một ngày.","Please take this medicine twice a day.","はい、食事の前ですか、後ですか。","Vâng, trước hay sau bữa ăn ạ?","Okay, before or after meals?","はい、しょくじのまえですか、あとですか。",""]]},
+{"id":"smalltalk","items":[
+["今日はいい天気ですね。","Hôm nay trời đẹp nhỉ.","Nice weather today, isn't it?","そうですね。散歩にぴったりです。","Đúng vậy. Rất hợp để đi dạo.","It is. It's perfect for a walk.","そうですね。さんぽにぴったりです。",""],
+["週末は何をしますか。","Cuối tuần bạn làm gì?","What do you do on weekends?","友達に会ったり、映画を見たりします。","Mình gặp bạn bè hoặc xem phim.","I meet friends and watch movies.","ともだちにあったり、えいがをみたりします。",""],
+["日本語を勉強して長いですか。","Bạn học tiếng Nhật lâu chưa?","Have you been studying Japanese long?","一年ぐらいです。毎日練習しています。","Khoảng một năm. Mình luyện tập mỗi ngày.","About a year. I practice every day.","いちねんぐらいです。まいにちれんしゅうしています。",""]]}
+]}

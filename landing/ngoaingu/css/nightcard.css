@@ -1,0 +1,306 @@
+/* Thẻ từ + tab + slide theo phong cách NIGHT PASS (shared/nightpass-ui.css): thẻ kính mờ viền mảnh tím, vầng sáng tím,
+   điểm nhấn vàng, nút gradient tím->cam. Token sáng/tối lấy y hệt bảng của Night Pass. Nạp SAU vocab-card.css, TRƯỚC hover.css. */
+:root {
+  --np-grad: linear-gradient(90deg, #6a48f0, #c2410c);
+  --np-glow: rgba(106, 72, 240, 0.32);
+  --np-gold: #b7791f;
+  --np-card: linear-gradient(160deg, #ffffff, #eee8ff);
+  --np-edge: color-mix(in srgb, var(--accent) 50%, var(--line));
+}
+html[data-theme="dark"] {
+  --np-grad: linear-gradient(90deg, #9b83ff, #ff9a6b);
+  --np-glow: rgba(124, 92, 255, 0.45);
+  --np-gold: #ffd66b;
+  --np-card: linear-gradient(160deg, rgba(44, 36, 104, 0.97), rgba(22, 24, 42, 0.97));
+}
+/* nền trang tối có vầng tím + vàng như Night Pass */
+html[data-theme="dark"] .vp-body {
+  background:
+    radial-gradient(620px 360px at 90% 0%, rgba(124, 92, 255, 0.22), transparent),
+    radial-gradient(480px 300px at 0% 100%, rgba(255, 200, 90, 0.08), transparent);
+}
+/* thẻ từ */
+.vc {
+  background: var(--np-card);
+  border: 1px solid var(--np-edge);
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 16%, transparent),
+    0 14px 40px var(--np-glow);
+  overflow: hidden;
+}
+.vc::before {
+  inset: 0 0 auto 0;
+  width: auto;
+  height: 3px;
+  background: var(--np-grad);
+}
+html[data-theme="dark"] .vc {
+  background: var(--np-card);
+}
+.vc-lang {
+  background: color-mix(in srgb, var(--np-gold) 16%, transparent);
+  color: var(--np-gold);
+  border: 1px solid color-mix(in srgb, var(--np-gold) 45%, transparent);
+  letter-spacing: 0.04em;
+}
+.vc-pos {
+  background: transparent;
+  border: 1px solid var(--np-edge);
+  color: var(--ink2);
+}
+.vc-w {
+  color: var(--ink);
+}
+html[data-theme="dark"] .vc-w {
+  text-shadow: 0 0 22px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.vc-r {
+  color: var(--accent);
+}
+.vc-m {
+  border-top: 0;
+  padding-top: 12px;
+  position: relative;
+}
+.vc-m::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--np-edge), transparent);
+}
+.vc-ex {
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  border-left: 3px solid var(--np-gold);
+  border-radius: 6px 12px 12px 6px;
+}
+.vc-ex::before,
+.vc-ex::after {
+  color: var(--np-gold);
+}
+.vc-tile {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--line));
+  border-radius: 12px;
+}
+.vc-tile small {
+  color: var(--np-gold);
+}
+.vc-tile span {
+  color: var(--accent);
+}
+.vc-round,
+.vc-round.hear {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--line));
+  border-radius: 12px;
+}
+.vc-round.save.on {
+  background: color-mix(in srgb, #ff4fa3 16%, transparent);
+  border-color: #ff4fa3;
+}
+.vc-mic {
+  background: var(--np-grad);
+  border: 0;
+  color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 22px var(--np-glow);
+}
+html[data-theme="dark"] .vc-mic {
+  color: #12141f;
+}
+.vc-mic .ic {
+  background: #fff;
+  border-radius: 50%;
+  padding: 4px;
+  width: 30px;
+  height: 30px;
+}
+.vc-mic:disabled {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--muted);
+  box-shadow: none;
+}
+.vc-mic.rec {
+  background: var(--warn);
+  color: #fff;
+}
+.vc-src {
+  color: var(--muted);
+}
+.vc-auto {
+  background: color-mix(in srgb, var(--np-gold) 12%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--np-gold) 55%, transparent);
+  border-radius: 10px;
+}
+/* ô chủ đề + ô thống kê: kính mờ viền mảnh */
+.vs-topic,
+.vp-stat,
+.vs-none {
+  background: var(--np-card);
+  border: 1px solid var(--np-edge);
+  border-radius: 14px;
+  box-shadow: 0 8px 26px color-mix(in srgb, var(--np-glow) 70%, transparent);
+}
+.vp-stat b {
+  background: var(--np-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* tab ngôn ngữ + công tắc kiểu xem */
+.vt-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.vt-tabs,
+.vt-seg {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  border: 1px solid var(--np-edge);
+}
+.vt-tab,
+.vt-segb {
+  all: unset;
+  cursor: pointer;
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--ink2);
+  transition:
+    background 0.18s,
+    color 0.18s;
+}
+.vt-tab.on,
+.vt-segb.on {
+  background: var(--np-grad);
+  color: #fff;
+  box-shadow: 0 4px 14px var(--np-glow);
+}
+html[data-theme="dark"] .vt-tab.on,
+html[data-theme="dark"] .vt-segb.on {
+  color: #12141f;
+}
+.vt-tab:focus-visible,
+.vt-segb:focus-visible {
+  outline: 3px solid var(--hv, #ff5a1f);
+  outline-offset: 2px;
+}
+/* slide */
+.vs-slider {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+}
+.vs-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 6px 2px 28px;
+  margin: -6px -2px 0;
+  outline: none;
+}
+.vs-track::-webkit-scrollbar {
+  display: none;
+}
+.vs-track:focus-visible {
+  outline: 3px solid var(--hv, #ff5a1f);
+  outline-offset: 2px;
+  border-radius: 16px;
+}
+.vs-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: center;
+}
+.vs-slide .vc {
+  min-height: 420px;
+  padding: 22px 24px 20px;
+}
+.vc.slide .vc-w {
+  font-size: clamp(34px, 7vw, 52px);
+}
+.vc.slide .vc-m {
+  font-size: clamp(22px, 4vw, 28px);
+}
+.vs-sbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.vs-snav {
+  all: unset;
+  cursor: pointer;
+  box-sizing: border-box;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  line-height: 1;
+  font-weight: 800;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border: 1px solid var(--np-edge);
+  color: var(--ink);
+}
+.vs-snav:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.vs-snav:focus-visible {
+  outline: 3px solid var(--hv, #ff5a1f);
+  outline-offset: 2px;
+}
+.vs-smid {
+  flex: 1;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.vs-cnt {
+  font-size: 14px;
+  color: var(--ink2);
+  text-align: center;
+}
+.vs-prog {
+  height: 6px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  overflow: hidden;
+}
+.vs-prog i {
+  display: block;
+  height: 100%;
+  background: var(--np-grad);
+  border-radius: 99px;
+  transition: width 0.3s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vs-track {
+    scroll-behavior: auto;
+  }
+}
+
+.vs-slide .vc {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 16%, transparent),
+    0 8px 16px color-mix(in srgb, var(--np-glow) 75%, transparent);
+}

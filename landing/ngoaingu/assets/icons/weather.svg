@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img"><defs>
+<linearGradient id="bweather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE784"/><stop offset="1" stop-color="#FFA41F"/></linearGradient>
+<linearGradient id="wweather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9E4FF"/></linearGradient>
+<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE66D"/><stop offset="1" stop-color="#FFB020"/></linearGradient>
+</defs>
+<rect x="4" y="8" width="56" height="52" rx="18" fill="#FFA41F" opacity=".55"/>
+<rect x="4" y="4" width="56" height="52" rx="18" fill="url(#bweather)"/>
+<ellipse cx="26" cy="13" rx="17" ry="6.500" fill="#fff" opacity=".38"/>
+<g transform="translate(0 2.500)"><circle cx="42" cy="23" r="9" fill="url(#sun)"/><path d="M19 47a9 9 0 0 1-1-18 12 12 0 0 1 23-2 9 9 0 0 1 4 20z" fill="rgba(0,0,0,.18)"/></g>
+<g><circle cx="42" cy="23" r="9" fill="url(#sun)"/><path d="M19 47a9 9 0 0 1-1-18 12 12 0 0 1 23-2 9 9 0 0 1 4 20z" fill="url(#wweather)"/></g>
+</svg>
