@@ -484,3 +484,18 @@ html[data-theme="dark"] .btn.sm {
     padding: 0 6px;
   }
 }
+/* menu thả xuống (điện thoại): chữ và nền theo theme, không dùng chữ sáng của bảng tối trong landing.css */
+.top .ng-links.open {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  right: 16px;
+  left: auto;
+}
+.top .ng-links.open a {
+  color: var(--ink);
+  background: transparent;
+  font-weight: 700;
+}
+.top .ng-links.open a + a {
+  border-top: 1px solid var(--line);
+}
