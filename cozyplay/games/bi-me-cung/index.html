@@ -136,7 +136,7 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.par
 const pickLang=()=>{const q=new URLSearchParams(location.search).get("lang");let st=null;try{st=localStorage.getItem("lang")}catch(e){}return [q,st].find(x=>x==="vi"||x==="en")||(/^vi/i.test(navigator.language||"")?"vi":"en")};
 let LANG=pickLang();document.documentElement.lang=LANG;const L2=a=>LANG==="vi"?a[0]:a[1];
 const TYPES=[["🧭","Cổ điển","Classic"],["⏱️","Đua giờ","Time race"],["👣","Ít nước","Few moves"],["🌫️","Sương mù","Fog"]];
-const I18={"vi":{"daily":"Thử thách hôm nay","dS":"Cả nước cùng một đề","done":"Hôm nay bạn được {s} · chơi lại để cao hơn","free":"🎲 Ván ngẫu nhiên","copied":"Đã chép — dán cho bạn bè nhé!","skin":"Giao diện","trial":"🎈 Dùng thử 1 ván","go":"Mở Night Pass","tried":"Hôm nay bạn đã dùng thử rồi","chL":"Thử thách này dùng loại “{t}” (Night Pass). Dùng thử 1 ván để nhận thách.","ch":"Bạn bị thách!","chGo":"Vào chơi","tgt":"⚔ Mục tiêu {n}","beat":"Vượt bạn bè rồi! 🎉","vsC":"Thách đấu: bạn {a} — người gửi {b}","won":"Bạn giỏi hơn! 🎉","lose":"Chưa bằng, thử lại nhé!","tie":"Hòa!","rem":"Chơi lại cùng đề","near":"Chỉ thiếu {n} điểm là vượt bạn bè! 🔥","nearB":"Chỉ thiếu {n} điểm là phá kỷ lục! 🔥","nearGo":"Bấm ↻ chơi lại đúng đề này","cmb":["Hay!","Giỏi!","Tuyệt!","Siêu hạng!"],"clipBusy":"Đang tạo video…","clipNo":"Chưa quay được video trên thiết bị này","rec":"🏆 Kỷ lục mới!","best":"🏆 Kỷ lục {n}","sub":"Viên bi CHỈ lăn thẳng: vuốt một hướng, bi lăn cho tới khi đụng tường. Lăn qua hố đen là thắng — ăn đủ 3 sao và đi ít lần lăn nhất để được nhiều điểm!","note":"Mỗi ngày cả nước cùng một mê cung · khoe điểm để rủ bạn bè thử","sc":"Điểm","tm":"Giờ","ex":"Sao","scL":"Điểm","hint0":"Vuốt (hoặc chạm cạnh viên bi) để chọn hướng — bi lăn thẳng tới khi đụng tường. Lăn qua hố đen để thắng. Ngắn nhất {n} lần lăn!","hint1":"Đua giờ: tới hố đen trước khi hết giờ. Làm lại bị trừ 4 giây. Ngắn nhất {n} lần lăn!","hint2":"Ít nước: số lần lăn có hạn (👣 là số còn lại), làm lại tốn 1 lần. Nghĩ kỹ trước khi vuốt — ngắn nhất {n} lần lăn!","hint3":"Sương mù: chỉ thấy tường gần viên bi và những ô đã đi qua. Vừa lăn vừa nhớ đường — ngắn nhất {n} lần lăn!","end":"Hết lượt!","win":"Bi vào hố rồi! 🎉","time":"Hết giờ!","moves":"Hết nước!","endS":"Bạn đạt {n} điểm","rt":["Tập sự","Lăn khá","Tay lăn khéo","Cao thủ","Bậc thầy mê cung"],"tx":"🔵 Bi Trượt Mê Cung · {t}\nMình được {n} điểm!\n{l}","ask":"Bạn lăn bi giỏi hơn mình không?","lockP":"Loại Đua giờ, Ít nước, Sương mù và 3 giao diện (Hang Băng, Hầm Dung Nham, Mê Cung Sao) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.","chP":"Bạn bè được {s} điểm với đúng mê cung này. Bạn lăn giỏi hơn không?","rankHint":"Chơi “Thử thách hôm nay” để lên bảng điểm nhé!","tut":"Vuốt một hướng — bi lăn thẳng tới khi đụng tường. Lăn qua hố đen để thắng!","hint":"Gợi ý","redo":"Làm lại","rule":"Chỉ lăn thẳng · ngắn nhất {n}","title":"Bi Trượt Mê Cung"},"en":{"daily":"Today's challenge","dS":"Everyone gets the same one","done":"Today you scored {s} · play again to beat it","free":"🎲 Random round","copied":"Copied — paste it to a friend!","skin":"Theme","trial":"🎈 Try 1 round","go":"Get Night Pass","tried":"You already used today's trial","chL":"This challenge uses the “{t}” type (Night Pass). Try one round to accept.","ch":"You're challenged!","chGo":"Play now","tgt":"⚔ Target {n}","beat":"You passed your friend! 🎉","vsC":"Challenge: you {a} — sender {b}","won":"You did better! 🎉","lose":"Not quite — try again!","tie":"Tie!","rem":"Replay this one","near":"Only {n} points short of beating your friend! 🔥","nearB":"Only {n} points short of your record! 🔥","nearGo":"Tap ↻ to replay this exact one","cmb":["Nice!","Great!","Awesome!","Legend!"],"clipBusy":"Making your video…","clipNo":"This device can't record video","rec":"🏆 New record!","best":"🏆 Best {n}","sub":"The marble ONLY rolls in straight lines: swipe a direction and it rolls until it hits a wall. Roll over the black hole to win — grab all 3 stars with the fewest rolls for more points!","note":"Everyone gets the same maze each day · share your score to dare friends","sc":"Score","tm":"Time","ex":"Stars","scL":"Score","hint0":"Swipe (or tap beside the marble) to pick a direction — it rolls straight until it hits a wall. Roll over the black hole to win. Shortest: {n} rolls!","hint1":"Time race: reach the black hole before time runs out. Resetting costs 4 s. Shortest: {n} rolls!","hint2":"Few moves: rolls are limited (👣 is how many are left), resetting costs one. Think before you swipe — shortest: {n} rolls!","hint3":"Fog: you only see walls near the marble and cells you have passed. Remember the way as you roll — shortest: {n} rolls!","end":"Game over!","win":"In the hole! 🎉","time":"Time's up!","moves":"Out of moves!","endS":"You scored {n}","rt":["Rookie","Rolling along","Smooth roller","Expert","Maze master"],"tx":"🔵 Marble Slide Maze · {t}\nI scored {n}!\n{l}","ask":"Can you roll the marble better than me?","lockP":"Time race, Few moves, Fog and 3 themes (Ice cave, Lava vault, Star maze) are for Night Pass. Try one round a day or unlock everything.","chP":"A friend scored {s} on this exact maze. Can you do better?","rankHint":"Play “Today's challenge” to make the leaderboard!","tut":"Swipe a direction — the marble rolls straight until it hits a wall. Roll over the black hole to win!","hint":"Hint","redo":"Reset","rule":"Straight lines only · best {n}","title":"Marble Slide Maze"}};
+const I18={"vi":{"daily":"Thử thách hôm nay","dS":"Cả nước cùng một đề","done":"Hôm nay bạn được {s} · chơi lại để cao hơn","free":"🎲 Ván ngẫu nhiên","copied":"Đã chép — dán cho bạn bè nhé!","skin":"Giao diện","trial":"🎈 Dùng thử 1 ván","go":"Mở Night Pass","tried":"Hôm nay bạn đã dùng thử rồi","chL":"Thử thách này dùng loại “{t}” (Night Pass). Dùng thử 1 ván để nhận thách.","ch":"Bạn bị thách!","chGo":"Vào chơi","tgt":"⚔ Mục tiêu {n}","beat":"Vượt bạn bè rồi! 🎉","vsC":"Thách đấu: bạn {a} — người gửi {b}","won":"Bạn giỏi hơn! 🎉","lose":"Chưa bằng, thử lại nhé!","tie":"Hòa!","rem":"Chơi lại cùng đề","near":"Chỉ thiếu {n} điểm là vượt bạn bè! 🔥","nearB":"Chỉ thiếu {n} điểm là phá kỷ lục! 🔥","nearGo":"Bấm ↻ chơi lại đúng đề này","cmb":["Hay!","Giỏi!","Tuyệt!","Siêu hạng!"],"clipBusy":"Đang tạo video…","clipNo":"Chưa quay được video trên thiết bị này","rec":"🏆 Kỷ lục mới!","best":"🏆 Kỷ lục {n}","sub":"Viên bi CHỈ lăn thẳng: vuốt một hướng, bi lăn cho tới khi đụng tường. Mê cung nhiều tầng nối bằng ô thang. Lăn qua hố đen là thắng — ăn đủ 3 sao và đi ít lần lăn nhất để được nhiều điểm!","note":"Mỗi ngày cả nước cùng một mê cung · khoe điểm để rủ bạn bè thử","sc":"Điểm","tm":"Giờ","ex":"Sao","scL":"Điểm","hint0":"Vuốt (hoặc chạm cạnh viên bi) để chọn hướng — bi lăn thẳng tới khi đụng tường. Lăn qua hố đen để thắng. Ngắn nhất {n} lần lăn!","hint1":"Đua giờ: tới hố đen trước khi hết giờ. Làm lại bị trừ 4 giây. Ngắn nhất {n} lần lăn!","hint2":"Ít nước: số lần lăn có hạn (👣 là số còn lại), làm lại tốn 1 lần. Nghĩ kỹ trước khi vuốt — ngắn nhất {n} lần lăn!","hint3":"Sương mù: chỉ thấy tường gần viên bi và những ô đã đi qua. Vừa lăn vừa nhớ đường — ngắn nhất {n} lần lăn!","end":"Hết lượt!","win":"Bi vào hố rồi! 🎉","time":"Hết giờ!","moves":"Hết nước!","endS":"Bạn đạt {n} điểm","rt":["Tập sự","Lăn khá","Tay lăn khéo","Cao thủ","Bậc thầy mê cung"],"tx":"🔵 Bi Trượt Mê Cung · {t}\nMình được {n} điểm!\n{l}","ask":"Bạn lăn bi giỏi hơn mình không?","lockP":"Loại Đua giờ, Ít nước, Sương mù và 3 giao diện (Hang Băng, Hầm Dung Nham, Mê Cung Sao) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.","chP":"Bạn bè được {s} điểm với đúng mê cung này. Bạn lăn giỏi hơn không?","rankHint":"Chơi “Thử thách hôm nay” để lên bảng điểm nhé!","tut":"Vuốt một hướng — bi lăn thẳng tới khi đụng tường. Lăn qua hố đen để thắng!","hint":"Gợi ý","redo":"Làm lại","rule":"Chỉ lăn thẳng · ngắn nhất {n}","fl":"Tầng","stairs":"Lăn vào ô thang ▲/▼ để lên/xuống tầng khác (số là tầng đến); tránh ô bẫy ✕ kẻo rơi về điểm xuất phát. Chạm số tầng để xem tầng khác.","title":"Bi Trượt Mê Cung"},"en":{"daily":"Today's challenge","dS":"Everyone gets the same one","done":"Today you scored {s} · play again to beat it","free":"🎲 Random round","copied":"Copied — paste it to a friend!","skin":"Theme","trial":"🎈 Try 1 round","go":"Get Night Pass","tried":"You already used today's trial","chL":"This challenge uses the “{t}” type (Night Pass). Try one round to accept.","ch":"You're challenged!","chGo":"Play now","tgt":"⚔ Target {n}","beat":"You passed your friend! 🎉","vsC":"Challenge: you {a} — sender {b}","won":"You did better! 🎉","lose":"Not quite — try again!","tie":"Tie!","rem":"Replay this one","near":"Only {n} points short of beating your friend! 🔥","nearB":"Only {n} points short of your record! 🔥","nearGo":"Tap ↻ to replay this exact one","cmb":["Nice!","Great!","Awesome!","Legend!"],"clipBusy":"Making your video…","clipNo":"This device can't record video","rec":"🏆 New record!","best":"🏆 Best {n}","sub":"The marble ONLY rolls in straight lines: swipe a direction and it rolls until it hits a wall. The maze has several floors linked by stair tiles. Roll over the black hole to win — grab all 3 stars with the fewest rolls for more points!","note":"Everyone gets the same maze each day · share your score to dare friends","sc":"Score","tm":"Time","ex":"Stars","scL":"Score","hint0":"Swipe (or tap beside the marble) to pick a direction — it rolls straight until it hits a wall. Roll over the black hole to win. Shortest: {n} rolls!","hint1":"Time race: reach the black hole before time runs out. Resetting costs 4 s. Shortest: {n} rolls!","hint2":"Few moves: rolls are limited (👣 is how many are left), resetting costs one. Think before you swipe — shortest: {n} rolls!","hint3":"Fog: you only see walls near the marble and cells you have passed. Remember the way as you roll — shortest: {n} rolls!","end":"Game over!","win":"In the hole! 🎉","time":"Time's up!","moves":"Out of moves!","endS":"You scored {n}","rt":["Rookie","Rolling along","Smooth roller","Expert","Maze master"],"tx":"🔵 Marble Slide Maze · {t}\nI scored {n}!\n{l}","ask":"Can you roll the marble better than me?","lockP":"Time race, Few moves, Fog and 3 themes (Ice cave, Lava vault, Star maze) are for Night Pass. Try one round a day or unlock everything.","chP":"A friend scored {s} on this exact maze. Can you do better?","rankHint":"Play “Today's challenge” to make the leaderboard!","tut":"Swipe a direction — the marble rolls straight until it hits a wall. Roll over the black hole to win!","hint":"Hint","redo":"Reset","rule":"Straight lines only · best {n}","fl":"Floor","stairs":"Roll onto a stair tile ▲/▼ to change floor (the number is the floor you reach); avoid ✕ trap tiles or you fall back to the start. Tap a floor number to peek at it.","title":"Marble Slide Maze"}};
 const T=(k,o)=>{const g=(O,p)=>p.split(".").reduce((a,c)=>a&&a[c],O);let s=g(I18[LANG],k);if(s==null)s=g(I18.vi,k);if(typeof s==="string"&&o)for(const x in o)s=s.split("{"+x+"}").join(o[x]);return s};
 const isDark=()=>document.documentElement.dataset.theme==="dark";
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -169,56 +169,70 @@ const SF=n=>n;
 /* Bi Trượt Mê Cung — bàn + sinh đề. Mê cung là lưới gw×gh ô, tường nằm trên CẠNH giữa hai ô (wr = tường bên phải ô, wd = tường dưới ô).
    Viên bi CHỈ đi đường thẳng: chọn một hướng, bi lăn cho tới khi đụng tường (hoặc rơi xuống HỐ ĐÍCH nếu lăn qua). Đề sinh theo hạt giống nên mọi người cùng ngày thấy cùng một mê cung,
    và LUÔN giải được (đích được chọn từ các ô bi tới được, D.par = số lần lăn ít nhất, D.sol = một lời giải ngắn nhất). */
-const W = 360, H = 480, PADT = 54, PADB = 16, PADX = 14;
-/* Độ khó (12 level hữu hạn; level 12 bất khả: tường dày, đua giờ 10 giây): w×h = số ô, wl = số đoạn tường chèn thêm, min = số lần lăn tối thiểu mong muốn. Vượt bảng chỉ lặp level cuối */
-const LVC = [{ w: 5, h: 6, wl: 8, min: 3 }, { w: 5, h: 7, wl: 10, min: 4 }, { w: 6, h: 7, wl: 13, min: 5 }, { w: 6, h: 8, wl: 15, min: 6 }, { w: 7, h: 8, wl: 18, min: 7 }, { w: 7, h: 9, wl: 21, min: 8 },
-  { w: 8, h: 9, wl: 24, min: 9 }, { w: 8, h: 9, wl: 27, min: 10 }, { w: 8, h: 9, wl: 30, min: 11 }, { w: 8, h: 9, wl: 33, min: 12 }, { w: 8, h: 9, wl: 36, min: 12 }, { w: 8, h: 9, wl: 46, min: 18 }];
+const W = 360, H = 520, PADT = 78, PADB = 14, PADX = 14;
+/* Mê cung NHIỀU TẦNG (12 level hữu hạn; level 12 bất khả: tường dày, đua giờ 10 giây): w×h = số ô mỗi tầng, F = số tầng, wl = số đoạn tường chèn thêm MỖI tầng, pp = số cặp ô thang nối hai tầng liền nhau,
+   tp = số ô bẫy mỗi tầng, min = số lần lăn tối thiểu mong muốn. Ô chỉ số phẳng: i = tầng*N + y*gw + x (N = gw*gh). Vượt bảng chỉ lặp level cuối */
+const LVC = [{ w: 5, h: 6, F: 1, wl: 8, pp: 0, tp: 0, min: 3 }, { w: 5, h: 6, F: 2, wl: 7, pp: 1, tp: 0, min: 5 }, { w: 5, h: 7, F: 2, wl: 9, pp: 1, tp: 1, min: 6 }, { w: 6, h: 7, F: 3, wl: 9, pp: 1, tp: 1, min: 8 },
+  { w: 6, h: 8, F: 3, wl: 11, pp: 1, tp: 2, min: 10 }, { w: 6, h: 8, F: 4, wl: 11, pp: 1, tp: 2, min: 12 }, { w: 7, h: 8, F: 4, wl: 13, pp: 1, tp: 2, min: 14 }, { w: 7, h: 9, F: 5, wl: 14, pp: 1, tp: 3, min: 16 },
+  { w: 7, h: 9, F: 5, wl: 16, pp: 1, tp: 3, min: 18 }, { w: 8, h: 9, F: 5, wl: 18, pp: 2, tp: 3, min: 20 }, { w: 8, h: 9, F: 6, wl: 18, pp: 2, tp: 4, min: 22 }, { w: 8, h: 9, F: 6, wl: 22, pp: 2, tp: 5, min: 40 }];
 const BM_MAX = LVC.length;
 const LVN = [["🌱", "Dễ", "Easy"], ["🌿", "Thường", "Normal"], ["🍀", "Khá", "Fair"], ["🔥", "Khó", "Hard"], ["⚡", "Rất khó", "Expert"], ["🧭", "Lạc lối", "Lost"], ["💀", "Cực khó", "Insane"],
   ["🧠", "Thiên tài", "Genius"], ["👑", "Bậc thầy", "Master"], ["🐉", "Rồng lửa", "Dragon"], ["💎", "Kim cương", "Diamond"], ["🏆", "Huyền thoại", "Legend"]];
 /* loại chơi: 0 Cổ điển · 1 Đua giờ (hết giờ thua) · 2 Ít nước (số lần lăn có hạn) · 3 Sương mù (chỉ thấy tường gần bi và những ô đã đi qua) */
 const CFG = [{ time: 0, moves: 0, fog: 0 }, { time: 1, moves: 0, fog: 0 }, { time: 0, moves: 1, fog: 0 }, { time: 0, moves: 0, fog: 1 }];
 const DX = [1, 0, -1, 0], DY = [0, 1, 0, -1], DN = ["→", "↓", "←", "↑"];
-/* có tường chắn khi đi từ ô i theo hướng d (0 phải, 1 xuống, 2 trái, 3 lên)? Viền ngoài luôn là tường */
+/* có tường chắn khi đi từ ô i theo hướng d (0 phải, 1 xuống, 2 trái, 3 lên)? Viền ngoài mỗi tầng luôn là tường */
 function blockedAt(M, i, d) {
-  const x = i % M.gw, y = (i / M.gw) | 0;
+  const l = i % M.N, x = l % M.gw, y = (l / M.gw) | 0;
   if (d === 0) return x + 1 >= M.gw || !!M.wr[i];
   if (d === 1) return y + 1 >= M.gh || !!M.wd[i];
   if (d === 2) return x === 0 || !!M.wr[i - 1];
   return y === 0 || !!M.wd[i - M.gw];
 }
 const stepIdx = (M, i, d) => i + (d === 0 ? 1 : d === 1 ? M.gw : d === 2 ? -1 : -M.gw);
-/* lăn từ ô i theo hướng d: trả về danh sách ô đi qua (không gồm ô xuất phát), dừng tại tường hoặc tại hố đích (goal, gồm cả ô đích) */
+const stopAt = (M, c, goal) => c === goal || M.link[c] >= 0 || !!M.trap[c];   /* hố đích, ô thang, ô bẫy: bi dừng ngay tại đó */
+/* nơi bi thật sự nằm sau khi dừng ở ô e: ô thang → ô thang đối diện (tầng khác); ô bẫy → rơi về điểm xuất phát; còn lại tại chỗ */
+const landOf = (M, e) => M.link[e] >= 0 ? M.link[e] : M.trap[e] ? M.start : e;
+/* lăn từ ô i theo hướng d: trả về danh sách ô đi qua (không gồm ô xuất phát), dừng tại tường hoặc tại ô đặc biệt (gồm cả ô đó); không bao giờ rời tầng */
 function slidePath(M, i, d, goal) {
   const out = []; let c = i;
-  while (!blockedAt(M, c, d)) { c = stepIdx(M, c, d); out.push(c); if (c === goal) break; }
+  while (!blockedAt(M, c, d)) { c = stepIdx(M, c, d); out.push(c); if (stopAt(M, c, goal)) break; }
   return out;
 }
-/* BFS theo "điểm dừng": dist[i] = số lần lăn ít nhất để dừng ở ô i (hoặc rơi vào đích). prev/pd để dựng lại lời giải */
+/* BFS theo "điểm dừng": dist[i] = số lần lăn ít nhất để dừng ở ô i (hoặc rơi vào đích). prev/pd để dựng lại lời giải. Thang đổi tầng, bẫy quay về start tính như một lần lăn */
 function bfs(M, start, goal) {
-  const n = M.gw * M.gh, dist = new Int16Array(n).fill(-1), prev = new Int16Array(n).fill(-1), pd = new Int8Array(n).fill(-1), q = [start]; dist[start] = 0;
+  const n = M.F * M.N, dist = new Int16Array(n).fill(-1), prev = new Int16Array(n).fill(-1), pd = new Int8Array(n).fill(-1), q = [start]; dist[start] = 0;
   for (let h = 0; h < q.length; h++) {
     const c = q[h]; if (c === goal) continue;
-    for (let d = 0; d < 4; d++) { const p = slidePath(M, c, d, goal); if (!p.length) continue; const e = p[p.length - 1]; if (dist[e] < 0) { dist[e] = dist[c] + 1; prev[e] = c; pd[e] = d; q.push(e); } }
+    for (let d = 0; d < 4; d++) { const p = slidePath(M, c, d, goal); if (!p.length) continue; const e = landOf(M, p[p.length - 1]); if (dist[e] < 0) { dist[e] = dist[c] + 1; prev[e] = c; pd[e] = d; q.push(e); } }
   }
   return { dist, prev, pd, order: q };
 }
 function solFrom(B, goal) { const s = []; for (let c = goal; B.prev[c] >= 0; c = B.prev[c]) s.unshift(B.pd[c]); return s; }
-/* chèn các đoạn tường dài 1-3 cạnh vào lưới trống (đoạn thẳng, dọc hoặc ngang) */
-function sprinkle(M, R, k) {
+/* chèn các đoạn tường dài 1-3 cạnh vào một tầng (đoạn thẳng, dọc hoặc ngang); base = chỉ số ô đầu của tầng */
+function sprinkle(M, R, k, base) {
   for (let j = 0; j < k; j++) {
     const horiz = R() < .5, len = 1 + Math.floor(R() * 3); let x = Math.floor(R() * M.gw), y = Math.floor(R() * M.gh);
     for (let s = 0; s < len; s++) {
-      if (horiz) { if (x + s >= M.gw || y + 1 >= M.gh) break; M.wd[y * M.gw + x + s] = 1; } else { if (y + s >= M.gh || x + 1 >= M.gw) break; M.wr[(y + s) * M.gw + x] = 1; }
+      if (horiz) { if (x + s >= M.gw || y + 1 >= M.gh) break; M.wd[base + y * M.gw + x + s] = 1; } else { if (y + s >= M.gh || x + 1 >= M.gw) break; M.wr[base + (y + s) * M.gw + x] = 1; }
     }
   }
 }
+/* đặt thang (cặp ô cùng toạ độ ở hai tầng liền nhau) và bẫy; trả về false nếu không đủ chỗ */
+function placeSpecials(M, R, L) {
+  const used = new Set([M.start]), pick = f => { for (let k = 0; k < 40; k++) { const c = f * M.N + Math.floor(R() * M.N); if (!used.has(c)) return c; } return -1; };
+  for (let f = 0; f + 1 < M.F; f++) for (let k = 0; k < L.pp; k++) {
+    for (let t = 0; t < 40; t++) { const c = pick(f); if (c < 0) break; const e = c + M.N; if (used.has(e)) continue; used.add(c); used.add(e); M.link[c] = e; M.link[e] = c; break; }
+  }
+  for (let f = 0; f < M.F; f++) for (let k = 0; k < L.tp; k++) { const c = pick(f); if (c >= 0) { used.add(c); M.trap[c] = 1; } }
+}
 function genMaze(seed, L, bonus) {
-  const R = sub(seed, 17), gw = L.w, gh = L.h, n = gw * gh, want = L.min + Math.floor(bonus / 2); let best = null;
-  for (let tr = 0; tr < 90; tr++) {
-    const M = { gw, gh, wr: new Uint8Array(n), wd: new Uint8Array(n), start: 0, goal: 0, stars: [] };
-    sprinkle(M, R, L.wl + Math.floor(bonus * 1.5) + (tr > 40 ? 3 : 0)); M.start = Math.floor(R() * n);
-    const A = bfs(M, M.start, -1), cand = A.order.filter(c => c !== M.start).sort((a, b) => A.dist[b] - A.dist[a] || a - b).slice(0, 4);
+  const R = sub(seed, 17), gw = L.w, gh = L.h, N = gw * gh, F = L.F, n = N * F, want = L.min + Math.floor((bonus || 0) / 2); let best = null;
+  for (let tr = 0; tr < 600 && !(best && tr >= 120); tr++) {
+    const M = { gw, gh, N, F, wr: new Uint8Array(n), wd: new Uint8Array(n), link: new Int16Array(n).fill(-1), trap: new Uint8Array(n), start: 0, goal: 0, stars: [] };
+    for (let f = 0; f < F; f++) sprinkle(M, R, L.wl + (tr > 40 ? 3 : 0), f * N);
+    M.start = Math.floor(R() * N); placeSpecials(M, R, L);
+    const A = bfs(M, M.start, -1), top = (F - 1) * N, cand = A.order.filter(c => c >= top && c !== M.start && M.link[c] < 0 && !M.trap[c]).sort((a, b) => A.dist[b] - A.dist[a] || a - b).slice(0, 4);
     for (const g of cand) {
       const B = bfs(M, M.start, g); if (B.dist[g] < 1) continue;
       if (!best || B.dist[g] > best.par) best = { M, goal: g, par: B.dist[g], sol: solFrom(B, g) };
@@ -228,8 +242,8 @@ function genMaze(seed, L, bonus) {
   const M = best.M; M.goal = best.goal;
   const seen = new Set(), pool = [];   /* sao: nằm trên các ô bi có thể lăn qua nhưng KHÔNG nằm trên lời giải ngắn nhất → phải đi đường vòng mới ăn được */
   const A = bfs(M, M.start, M.goal); for (const c of A.order) { if (c === M.goal) continue; for (let d = 0; d < 4; d++) for (const p of slidePath(M, c, d, M.goal)) if (!seen.has(p)) { seen.add(p); pool.push(p); } }
-  const onSol = new Set(); { let c = M.start; for (const d of best.sol) for (const p of slidePath(M, c, d, M.goal)) { onSol.add(p); c = p; } }
-  const off = pool.filter(c => c !== M.start && c !== M.goal && !onSol.has(c)), pick = (off.length >= 3 ? off : pool.filter(c => c !== M.start && c !== M.goal)).slice();
+  const onSol = new Set(); { let c = M.start; for (const d of best.sol) { const P = slidePath(M, c, d, M.goal); for (const p of P) onSol.add(p); c = landOf(M, P[P.length - 1]); } }
+  const okc = c => c !== M.start && c !== M.goal && M.link[c] < 0 && !M.trap[c], off = pool.filter(c => okc(c) && !onSol.has(c)), pick = (off.length >= 3 ? off : pool.filter(okc)).slice();
   for (let i = pick.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [pick[i], pick[j]] = [pick[j], pick[i]]; }
   M.stars = pick.slice(0, 3); return { M, par: best.par, sol: best.sol };
 }
@@ -245,13 +259,14 @@ const lvOf = (seed, mode) => mode === "free" ? Math.min(DIF, BM_MAX - 1) : seed 
 function newGame(seed, mode, t, ch) {
   const lv = lvOf(seed, mode); seed = seed - seed % 3 + lv % 3;   /* độ khó nằm trong hạt giống → chia sẻ/thách đấu/đấu lại đúng ván */
   const L = LVC[Math.min(lv, BM_MAX - 1)], F = genMaze(seed, L, 0), IMP = mode === "free" && lv >= BM_MAX - 1, C = IMP ? { time: 1, moves: 0, fog: 0 } : CFG[t] || CFG[0];   /* level 12: ép đua giờ 10 giây */
-  const D = { seed, mode, t, lv, CF: C, ch: ch || null, M: F.M, gw: F.M.gw, gh: F.M.gh, par: F.par, sol: F.sol, pos: F.M.start, dirs: [], got: new Set(), seen: new Set(), anim: null, queue: -1,
+  const D = { seed, mode, t, lv, CF: C, ch: ch || null, M: F.M, gw: F.M.gw, gh: F.M.gh, N: F.M.N, F: F.M.F, view: null, warp: null, par: F.par, sol: F.sol, pos: F.M.start, dirs: [], got: new Set(), seen: new Set(), anim: null, queue: -1,
     fx: [], pops: [], hint: null, hints: 3, erases: 0, moves: 0, pen: 0, pts: 0, bonus: 0, over: false, reason: "end", time: 0, flash: 0, shake: 0, fall: 0, trail: [], trailT: 0, beat: false, prevBest: 0, dur: 1e9 };
   D.limit = IMP ? 10 : Math.round(F.par * 3.2 + 14); D.maxMoves = C.moves ? F.par + Math.max(3, Math.ceil(F.par * .6)) : 0; look(D, D.pos); return D;
 }
-function look(D, c) {   /* sương mù: đánh dấu ô đã thấy (bán kính 1 quanh bi) */
-  const x = c % D.gw, y = (c / D.gw) | 0;
-  for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const X = x + dx, Y = y + dy; if (X >= 0 && Y >= 0 && X < D.gw && Y < D.gh) D.seen.add(Y * D.gw + X); }
+const floorOf = (D, c) => Math.floor(c / D.N);
+function look(D, c) {   /* sương mù: đánh dấu ô đã thấy (bán kính 1 quanh bi, trong cùng tầng) */
+  const b = floorOf(D, c) * D.N, l = c - b, x = l % D.gw, y = (l / D.gw) | 0;
+  for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const X = x + dx, Y = y + dy; if (X >= 0 && Y >= 0 && X < D.gw && Y < D.gh) D.seen.add(b + Y * D.gw + X); }
 }
 function collect(D, c, quiet) {
   if (!D.M.stars.includes(c) || D.got.has(c)) return; D.got.add(c); D.pts += 60;
@@ -259,23 +274,27 @@ function collect(D, c, quiet) {
 }
 /* lăn bi theo hướng d. quiet = áp dụng tức thì, không hiệu ứng (khôi phục ván / bài đo). Trả true nếu bi đã lăn (đếm 1 lần lăn) */
 function roll(D, d, quiet) {
-  if (D.over || D.fall > 0) return false; if (D.anim) { if (!quiet) D.queue = d; return false; }
+  if (D.over || D.fall > 0) return false; if (D.anim || D.warp) { if (!quiet) D.queue = d; return false; }
   const path = slidePath(D.M, D.pos, d, D.M.goal);
   if (!path.length) { if (!quiet) { D.shake = .6; sfx.bump(); } return false; }
-  D.moves++; D.dirs.push(d); D.hint = null;
-  if (quiet) { for (const c of path) { collect(D, c, true); look(D, c); } D.pos = path[path.length - 1]; if (D.pos === D.M.goal) winNow(D, true); else if (D.CF.moves && D.moves >= D.maxMoves) loseNow(D, "moves", true); return true; }
+  D.moves++; D.dirs.push(d); D.hint = null; D.view = null;
+  if (quiet) { for (const c of path) { collect(D, c, true); look(D, c); } D.pos = landOf(D.M, path[path.length - 1]); look(D, D.pos); if (D.pos === D.M.goal) winNow(D, true); else if (D.CF.moves && D.moves >= D.maxMoves) loseNow(D, "moves", true); return true; }
   D.anim = { from: D.pos, path, t: 0, k: 0, d, dur: .07 + path.length * .06 }; D.trail = []; sfx.roll(path.length); return true;
 }
 function endRoll(D) {
   const a = D.anim; D.anim = null; D.pos = a.path[a.path.length - 1]; D.trail = [a.from].concat(a.path.slice(0, -1)); D.trailT = .5;
   if (D.pos === D.M.goal) { D.fall = .5; sfx.fall(); return; }
-  sfx.stop(); D.shake = .25; hud();
-  if (D.CF.moves && D.moves >= D.maxMoves) { loseNow(D, "moves"); return; }
+  const to = landOf(D.M, D.pos);
+  if (to !== D.pos) { D.warp = { t: .5, to, sw: false, trap: !!D.M.trap[D.pos] }; if (D.warp.trap) sfx.bad2(); else sfx.up(); return; }   /* ô thang / bẫy: bi chui xuống rồi hiện ở nơi khác */
+  sfx.stop(); D.shake = .25; afterRoll(D);
+}
+function afterRoll(D) {
+  hud(); if (D.CF.moves && D.moves >= D.maxMoves) { loseNow(D, "moves"); return; }
   if (D.queue >= 0) { const q = D.queue; D.queue = -1; roll(D, q); }
 }
 function restart(D) {
   if (D.over || (!D.dirs.length && !D.anim)) return false;
-  D.anim = null; D.queue = -1; D.pos = D.M.start; D.dirs = []; D.got = new Set(); D.pts = 0; D.seen = new Set(); look(D, D.pos); D.hint = null; D.trail = [];
+  D.anim = null; D.warp = null; D.view = null; D.queue = -1; D.pos = D.M.start; D.dirs = []; D.got = new Set(); D.pts = 0; D.seen = new Set(); look(D, D.pos); D.hint = null; D.trail = [];
   D.erases++; if (D.CF.time) D.pen += 4; if (D.CF.moves) D.moves++; sfx.bad2(); if (D.CF.moves && D.moves >= D.maxMoves) loseNow(D, "moves"); return true;
 }
 function winNow(D, quiet) {
@@ -284,11 +303,11 @@ function winNow(D, quiet) {
   D.over = true; D.reason = "win"; if (quiet) return; sfx.end(); NPJuice.confetti($("play"), 24, CONF); burst(14); setTimeout(() => { if (G === D) finish(D); }, 900);
 }
 function loseNow(D, why, quiet) {
-  if (D.over) return; D.over = true; D.reason = why; D.anim = null; D.queue = -1; if (quiet) return; D.flash = 1; sfx.bad(); if (window.NPFx) NPFx.buzz([40, 30, 40]);
+  if (D.over) return; D.over = true; D.reason = why; D.anim = null; D.warp = null; D.queue = -1; if (quiet) return; D.flash = 1; sfx.bad(); if (window.NPFx) NPFx.buzz([40, 30, 40]);
   setTimeout(() => { if (G === D) finish(D); }, 900);
 }
 function useHint(D) {
-  if (!D || D.over || D.hints <= 0 || D.anim || D.fall > 0) return false;
+  if (!D || D.over || D.hints <= 0 || D.anim || D.warp || D.fall > 0) return false;
   const B = bfs(D.M, D.pos, D.M.goal), g = D.M.goal; if (B.dist[g] < 1) return false; let c = g; while (B.prev[c] !== D.pos && B.prev[c] >= 0) c = B.prev[c];
   D.hint = { d: B.pd[c], t: 2.6 }; D.hints--; sfx.up(); hud(); return true;
 }
@@ -299,6 +318,8 @@ function step(D, dt) {
   D.flash = Math.max(0, D.flash - dt * 2.5); D.shake = Math.max(0, D.shake - dt * 3); D.trailT = Math.max(0, D.trailT - dt);
   const a = D.anim;
   if (a) { a.t += dt; const kk = Math.min(a.path.length, Math.floor(Math.min(1, a.t / a.dur) * a.path.length + 1e-6)); while (a.k < kk) { collect(D, a.path[a.k], false); look(D, a.path[a.k]); a.k++; } if (a.t >= a.dur) endRoll(D); }
+  const w = D.warp;
+  if (w) { w.t -= dt; if (w.t <= .25 && !w.sw) { w.sw = true; D.pos = w.to; D.view = null; D.trail = []; look(D, D.pos); D.shake = .2; } if (w.t <= 0) { D.warp = null; afterRoll(D); } }
   if (D.fall > 0) { D.fall -= dt; if (D.fall <= 0) { D.fall = 0; winNow(D); } }
   if (D.CF.time && remain(D) <= 0 && D.fall <= 0) { loseNow(D, "time"); return; }
   if (Math.floor(D.time * 4) !== D._q) { D._q = Math.floor(D.time * 4); hud(); }
@@ -315,7 +336,7 @@ function burst(n) {
 }
 const mmss = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
 function HUD(D) {
-  const u = $("bmH"); if (u) { u.textContent = "💡 " + T("hint") + " ×" + D.hints; u.disabled = D.hints <= 0 || D.over || !!D.anim; }
+  const u = $("bmH"); if (u) { u.textContent = "💡 " + T("hint") + " ×" + D.hints; u.disabled = D.hints <= 0 || D.over || !!D.anim || !!D.warp; }
   const v = $("bmU"); if (v) { v.textContent = "↺ " + T("redo"); v.disabled = D.over || !D.dirs.length; }
   return [[scoreOf(D), "sc"], [D.CF.time ? Math.ceil(remain(D)) + "s" : D.CF.moves ? "👣 " + movesLeft(D) : mmss(D.time), "tm"], [D.got.size + "/" + D.M.stars.length, "ex"]];
 }
@@ -340,7 +361,7 @@ function renderLevels() {
     e.textContent = t[0] + " " + L2([t[1], t[2]]); e.onclick = () => { DIF = i; LS.set("bm-lv", i); renderLevels(); }; b.appendChild(e);
   });
 }
-function ruleText() { return G ? T("hint" + G.t, { n: G.par }) : ""; }
+function ruleText() { return G ? T("hint" + G.t, { n: G.par }) + (G.F > 1 ? " " + T("stairs") : "") : ""; }
 function onBegin(D) { fitCanvas(); const u = $("bmH"); if (u && !u._b) { u._b = 1; u.onclick = () => useHint(G); $("bmU").onclick = () => { if (G && restart(G)) hud(); }; } $("gHint").textContent = ruleText(); }
 function onLang(D) { $("gHint").textContent = ruleText(); hud(); }
 new MutationObserver(() => { if (!$("home").hidden) renderLevels(); }).observe($("home"), { attributes: true, attributeFilter: ["hidden"] });
@@ -365,7 +386,7 @@ function geo(D) {
   const aw = W - 2 * PADX, ah = H - PADT - PADB, cs = Math.min(aw / D.gw, ah / D.gh);
   return { cs, x0: (W - D.gw * cs) / 2, y0: PADT + (ah - D.gh * cs) / 2 };
 }
-const cx = (g, i, D) => g.x0 + ((i % D.gw) + .5) * g.cs, cy = (g, i, D) => g.y0 + (((i / D.gw) | 0) + .5) * g.cs;
+const cx = (g, i, D) => g.x0 + (((i % D.N) % D.gw) + .5) * g.cs, cy = (g, i, D) => g.y0 + ((((i % D.N) / D.gw) | 0) + .5) * g.cs;
 function ballPos(D, g) {   /* toạ độ bi (pixel) + tỉ lệ rơi hố */
   const a = D.anim; if (!a) return [cx(g, D.pos, D), cy(g, D.pos, D)];
   const p = Math.min(1, a.t / a.dur), e = p * .5 + p * p * .5, pts = [a.from].concat(a.path), f = e * a.path.length, i = Math.min(a.path.length - 1, Math.floor(f)), q = f - i;
@@ -373,13 +394,17 @@ function ballPos(D, g) {   /* toạ độ bi (pixel) + tỉ lệ rơi hố */
 }
 function starPath(c, x, y, r) { c.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rad = k % 2 ? r * .45 : r; c[k ? "lineTo" : "moveTo"](x + Math.cos(a) * rad, y + Math.sin(a) * rad); } c.closePath(); }
 const wallVis = (D, i, j) => !D.CF.fog || D.seen.has(i) || (j != null && D.seen.has(j));
-function paintWalls(c, D, g, sk) {
-  const cs = g.cs, lw = Math.max(4, cs * .17), segs = [], M = D.M;
+function wallSegs(D, g, f) {   /* các đoạn tường của tầng f */
+  const cs = g.cs, M = D.M, b = f * D.N, segs = [];
   for (let y = 0; y < D.gh; y++) for (let x = 0; x < D.gw; x++) {
-    const i = y * D.gw + x, X = g.x0 + x * cs, Y = g.y0 + y * cs;
+    const i = b + y * D.gw + x, X = g.x0 + x * cs, Y = g.y0 + y * cs;
     if (M.wr[i] && x + 1 < D.gw && wallVis(D, i, i + 1)) segs.push([X + cs, Y, X + cs, Y + cs]);
     if (M.wd[i] && y + 1 < D.gh && wallVis(D, i, i + D.gw)) segs.push([X, Y + cs, X + cs, Y + cs]);
   }
+  return segs;
+}
+function paintWalls(c, D, g, sk, f) {
+  const cs = g.cs, lw = Math.max(4, cs * .17), segs = wallSegs(D, g, f);
   const line = (L, w, col, dx, dy) => { c.beginPath(); for (const s of L) { c.moveTo(s[0] + dx, s[1] + dy); c.lineTo(s[2] + dx, s[3] + dy); } c.lineWidth = w; c.strokeStyle = col; c.lineCap = "round"; c.stroke(); };
   const bx = g.x0, by = g.y0, bw = D.gw * cs, bh = D.gh * cs, brd = [[bx, by, bx + bw, by], [bx + bw, by, bx + bw, by + bh], [bx + bw, by + bh, bx, by + bh], [bx, by + bh, bx, by]];
   line(segs.concat(brd), lw + 1, sk.wallSh, 0, lw * .35);
@@ -387,21 +412,27 @@ function paintWalls(c, D, g, sk) {
   line(segs.concat(brd), Math.max(1.5, lw * .32), sk.wallHi, -lw * .12, -lw * .14);
 }
 function paint(c, D, tm, dk, withBg) {
+  paintBoard(c, D, tm, dk, withBg); if (D) paintTop(c, D, tm, dk);
+}
+function paintBoard(c, D, tm, dk, withBg) {
   const sk = SKN(); if (withBg !== false) { if (sk.bg) sk.bg(c, W, H, tm, dk); else bgBasic(c, W, H, tm, dk); } if (!D) return;
-  const g = geo(D), cs = g.cs, M = D.M, sh = D.shake > 0 ? Math.sin(D.time * 70) * 3 * D.shake : 0, R = cs * .34;
+  const g = geo(D), cs = g.cs, M = D.M, bf = floorOf(D, D.pos), fv = D.view != null ? D.view : bf, B0 = fv * D.N, sh = D.shake > 0 ? Math.sin(D.time * 70) * 3 * D.shake : 0, R = cs * .34;
   c.save(); c.translate(sh, 0);
   c.fillStyle = "rgba(0,0,0,.28)"; rr(c, g.x0 - 3, g.y0 + 5, D.gw * cs + 6, D.gh * cs + 4, 10); c.fill();
   for (let y = 0; y < D.gh; y++) for (let x = 0; x < D.gw; x++) { c.fillStyle = (x + y) % 2 ? sk.floorA : sk.floorB; c.fillRect(g.x0 + x * cs, g.y0 + y * cs, cs + .5, cs + .5); }
   if (sk.fl) sk.fl(c, D, g, tm);
-  if (D.CF.fog) { c.fillStyle = "rgba(8,10,28,.8)"; for (let i = 0; i < D.gw * D.gh; i++) if (!D.seen.has(i) && i !== M.goal) c.fillRect(g.x0 + (i % D.gw) * cs, g.y0 + ((i / D.gw) | 0) * cs, cs + .5, cs + .5); }
-  c.strokeStyle = "rgba(255,255,255,.7)"; c.lineWidth = 2; c.setLineDash([4, 5]); c.beginPath(); c.arc(cx(g, M.start, D), cy(g, M.start, D), cs * .26, 0, 6.283); c.stroke(); c.setLineDash([]);   /* ô xuất phát */
+  if (D.F > 1 && !D.CF.fog) for (const nf of [fv - 1, fv + 1]) if (nf >= 0 && nf < D.F) { const sg = wallSegs(D, g, nf); c.save(); c.globalAlpha = .17; c.strokeStyle = sk.wall; c.lineWidth = Math.max(2, cs * .12); c.lineCap = "round"; c.setLineDash([cs * .18, cs * .12]); c.beginPath(); for (const q of sg) { c.moveTo(q[0], q[1]); c.lineTo(q[2], q[3]); } c.stroke(); c.restore(); }   /* tầng kề hiện mờ phía sau */
+  if (D.CF.fog) { c.fillStyle = "rgba(8,10,28,.8)"; for (let i = 0; i < D.N; i++) if (!D.seen.has(B0 + i) && B0 + i !== M.goal) c.fillRect(g.x0 + (i % D.gw) * cs, g.y0 + ((i / D.gw) | 0) * cs, cs + .5, cs + .5); }
+  if (floorOf(D, M.start) === fv) { c.strokeStyle = "rgba(255,255,255,.7)"; c.lineWidth = 2; c.setLineDash([4, 5]); c.beginPath(); c.arc(cx(g, M.start, D), cy(g, M.start, D), cs * .26, 0, 6.283); c.stroke(); c.setLineDash([]); }   /* ô xuất phát */
+  paintSpecials(c, D, g, fv, tm);
   const gx = cx(g, M.goal, D), gy = cy(g, M.goal, D), hg = c.createRadialGradient(gx, gy, 1, gx, gy, cs * .4); hg.addColorStop(0, "#000"); hg.addColorStop(.7, sk.holeA); hg.addColorStop(1, sk.holeB);   /* hố đích */
-  c.fillStyle = hg; c.beginPath(); c.arc(gx, gy, cs * .4, 0, 6.283); c.fill(); c.strokeStyle = "rgba(255,255,255,.85)"; c.lineWidth = 2.5; c.beginPath(); c.arc(gx, gy, cs * (.4 + .03 * Math.sin(tm * 4)), 0, 6.283); c.stroke();
-  for (const s of M.stars) if (!D.got.has(s) && (!D.CF.fog || D.seen.has(s))) { const X = cx(g, s, D), Y = cy(g, s, D) + Math.sin(tm * 3 + s) * 1.5; starPath(c, X, Y, cs * .27); c.fillStyle = sk.star; c.fill(); c.strokeStyle = "rgba(0,0,0,.45)"; c.lineWidth = 1.6; c.stroke(); }
-  paintWalls(c, D, g, sk);
-  const [bx0, by0] = ballPos(D, g), fl = D.fall > 0 ? D.fall / .5 : 1, bx = D.fall > 0 ? gx + (bx0 - gx) * fl : bx0, by = D.fall > 0 ? gy + (by0 - gy) * fl : by0, r = R * (D.fall > 0 ? .2 + .8 * fl : 1);
+  if (floorOf(D, M.goal) === fv) { c.fillStyle = hg; c.beginPath(); c.arc(gx, gy, cs * .4, 0, 6.283); c.fill(); c.strokeStyle = "rgba(255,255,255,.85)"; c.lineWidth = 2.5; c.beginPath(); c.arc(gx, gy, cs * (.4 + .03 * Math.sin(tm * 4)), 0, 6.283); c.stroke(); }
+  for (const s of M.stars) if (floorOf(D, s) === fv && !D.got.has(s) && (!D.CF.fog || D.seen.has(s))) { const X = cx(g, s, D), Y = cy(g, s, D) + Math.sin(tm * 3 + s) * 1.5; starPath(c, X, Y, cs * .27); c.fillStyle = sk.star; c.fill(); c.strokeStyle = "rgba(0,0,0,.45)"; c.lineWidth = 1.6; c.stroke(); }
+  paintWalls(c, D, g, sk, fv);
+  const [bx0, by0] = ballPos(D, g), wp = D.warp ? Math.abs(D.warp.t - .25) / .25 : 1, fl = D.fall > 0 ? D.fall / .5 : 1, bx = D.fall > 0 ? gx + (bx0 - gx) * fl : bx0, by = D.fall > 0 ? gy + (by0 - gy) * fl : by0, r = R * (D.fall > 0 ? .2 + .8 * fl : 1) * Math.max(.05, wp);
+  if (bf !== fv) { c.restore(); return; }
   if (D.anim) { c.strokeStyle = "rgba(255,255,255,.35)"; c.lineWidth = r * .9; c.lineCap = "round"; c.beginPath(); c.moveTo(cx(g, D.anim.from, D), cy(g, D.anim.from, D)); c.lineTo(bx, by); c.stroke(); }
-  else if (D.trailT > 0 && D.trail.length) { c.strokeStyle = "rgba(255,255,255," + D.trailT * .5 + ")"; c.lineWidth = r * .9; c.lineCap = "round"; c.beginPath(); c.moveTo(cx(g, D.trail[0], D), cy(g, D.trail[0], D)); c.lineTo(bx, by); c.stroke(); }
+  else if (D.trailT > 0 && D.trail.length && floorOf(D, D.trail[0]) === bf) { c.strokeStyle = "rgba(255,255,255," + D.trailT * .5 + ")"; c.lineWidth = r * .9; c.lineCap = "round"; c.beginPath(); c.moveTo(cx(g, D.trail[0], D), cy(g, D.trail[0], D)); c.lineTo(bx, by); c.stroke(); }
   c.fillStyle = "rgba(0,0,0,.3)"; c.beginPath(); c.ellipse(bx + r * .12, by + r * .55, r * .95, r * .45, 0, 0, 6.283); c.fill();
   const bg = c.createRadialGradient(bx - r * .35, by - r * .4, r * .1, bx, by, r * 1.05); bg.addColorStop(0, sk.marbleA); bg.addColorStop(1, sk.marbleB);
   c.save(); if (sk.glow) { c.shadowColor = sk.marbleB; c.shadowBlur = 10; } c.fillStyle = bg; c.beginPath(); c.arc(bx, by, r, 0, 6.283); c.fill(); c.restore();
@@ -411,12 +442,42 @@ function paint(c, D, tm, dk, withBg) {
     c.beginPath(); c.moveTo(cs * .22, 0); c.lineTo(-cs * .14, -cs * .2); c.lineTo(-cs * .14, cs * .2); c.closePath(); c.fill(); c.stroke(); c.restore();
   }
   c.restore();
-  const tx = T("rule", { n: D.par }); c.font = "800 16px Inter,system-ui,sans-serif"; const tw = c.measureText(tx).width + 40, rx = (W - tw) / 2;
+}
+function paintTop(c, D, tm, dk) {
+  const sk = SKN(), tx = T("rule", { n: D.par }); c.font = "800 16px Inter,system-ui,sans-serif"; const tw = c.measureText(tx).width + 40, rx = (W - tw) / 2;
   rr(c, rx, 8, tw, 32, 16); c.fillStyle = "rgba(20,14,40,.72)"; c.fill(); c.strokeStyle = "rgba(255,255,255,.35)"; c.lineWidth = 1; c.stroke();
   c.fillStyle = sk.marbleB; c.beginPath(); c.arc(rx + 17, 24, 7, 0, 6.283); c.fill(); c.fillStyle = "#fff"; c.textAlign = "left"; c.textBaseline = "middle"; c.fillText(tx, rx + 30, 25); c.textAlign = "center"; c.textBaseline = "alphabetic";
+  if (D.F > 1) paintTabs(c, D, sk);
   if (D.flash > 0) { c.fillStyle = "rgba(255,60,60," + D.flash * .26 + ")"; c.fillRect(0, 0, W, H); }
   if (D.CF.time && !D.over) { const f = Math.max(0, remain(D) / D.limit); c.fillStyle = "rgba(255,255,255,.22)"; c.fillRect(0, H - 6, W, 6); c.fillStyle = f < .25 ? "#ff4a3d" : "#ffb23d"; c.fillRect(0, H - 6, W * f, 6); }
   if (sk.fx) sk.fx(c, W, H, tm, dk);
+}
+/* ô thang (cặp ▲/▼ ghi số tầng đích) và ô bẫy (hố đỏ: rơi về điểm xuất phát) của tầng đang xem */
+function paintSpecials(c, D, g, fv, tm) {
+  const M = D.M, cs = g.cs, b = fv * D.N; c.textAlign = "center"; c.textBaseline = "middle";
+  for (let l = 0; l < D.N; l++) {
+    const i = b + l; if (D.CF.fog && !D.seen.has(i)) continue; const X = cx(g, i, D), Y = cy(g, i, D);
+    if (M.link[i] >= 0) {
+      const up = floorOf(D, M.link[i]) > fv, k = cs * (.36 + .02 * Math.sin(tm * 5)); rr(c, X - k, Y - k, k * 2, k * 2, cs * .12); c.fillStyle = up ? "#ffb23d" : "#3fd0c0"; c.fill(); c.strokeStyle = "#fff"; c.lineWidth = 2; c.stroke();
+      c.fillStyle = "#2a1608"; c.font = "800 " + Math.round(cs * .36) + "px Inter,system-ui,sans-serif"; c.fillText((up ? "▲" : "▼") + (floorOf(D, M.link[i]) + 1), X, Y + 1);
+    } else if (M.trap[i]) {
+      c.fillStyle = "#3a0a12"; c.beginPath(); c.arc(X, Y, cs * .3, 0, 6.283); c.fill(); c.strokeStyle = "#ff5a5a"; c.lineWidth = 2; c.setLineDash([3, 3]); c.stroke(); c.setLineDash([]);
+      c.fillStyle = "#ff7a7a"; c.font = "800 " + Math.round(cs * .34) + "px Inter,system-ui,sans-serif"; c.fillText("✕", X, Y + 1);
+    }
+  }
+  c.textAlign = "center"; c.textBaseline = "alphabetic";
+}
+const tabR = (i, F) => { const w = 36, gp = 5, tot = F * w + (F - 1) * gp; return [W - 12 - tot + i * (w + gp), 46, w, 26]; };
+function paintTabs(c, D, sk) {   /* hàng nhãn tầng: tầng đang xem tô đậm, chấm bi = tầng bi đang ở, chấm đen = tầng có hố đích; chạm để xem tầng khác */
+  const bf = floorOf(D, D.pos), fv = D.view != null ? D.view : bf;
+  c.font = "800 15px Inter,system-ui,sans-serif"; c.textAlign = "left"; c.textBaseline = "middle"; c.fillStyle = isDark() ? "#fff" : "#2a1608"; c.fillText(T("fl") + " " + (fv + 1) + "/" + D.F, 14, 59);
+  for (let i = 0; i < D.F; i++) {
+    const [x, y, w, h] = tabR(i, D.F); rr(c, x, y, w, h, 9); c.fillStyle = i === fv ? "#ffb23d" : "rgba(20,14,40,.55)"; c.fill(); c.strokeStyle = i === bf ? "#fff" : "rgba(255,255,255,.3)"; c.lineWidth = i === bf ? 2 : 1; c.stroke();
+    c.textAlign = "center"; c.fillStyle = i === fv ? "#2a1608" : "#fff"; c.fillText(i + 1, x + w / 2 - (i === bf || floorOf(D, D.M.goal) === i ? 5 : 0), y + h / 2 + 1);
+    if (i === bf) { c.fillStyle = sk.marbleB; c.beginPath(); c.arc(x + w - 8, y + 8, 4.5, 0, 6.283); c.fill(); c.strokeStyle = "#fff"; c.lineWidth = 1; c.stroke(); }
+    if (floorOf(D, D.M.goal) === i) { c.fillStyle = "#000"; c.beginPath(); c.arc(x + w - 8, y + h - 8, 4.5, 0, 6.283); c.fill(); c.strokeStyle = "#fff"; c.lineWidth = 1; c.stroke(); }
+  }
+  c.textAlign = "center"; c.textBaseline = "alphabetic";
 }
 function draw() { if (!ctx || !cv.width) return; const D = G, c = ctx; c.setTransform(SC, 0, 0, SC, 0, 0); c.clearRect(0, 0, W, H); paint(c, D, D ? D.time : 0, isDark()); }
 function fitCanvas() {
@@ -428,7 +489,7 @@ new ResizeObserver(fitCanvas).observe($("cvw"));
 const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; };
 const dirOf = (dx, dy) => Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 0 : 2) : (dy > 0 ? 1 : 3);
 let down = null;
-cv.addEventListener("pointerdown", e => { const D = G; if (!D || D.over || paused) return; if (e.pointerType === "mouse" && e.button !== 0) return; e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (_) {} down = { p: pt(e), fired: false }; });
+cv.addEventListener("pointerdown", e => { const D = G; if (!D || D.over || paused) return; if (e.pointerType === "mouse" && e.button !== 0) return; e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (_) {} const q = pt(e); if (D.F > 1 && q[1] > 42 && q[1] < 76) { for (let i = 0; i < D.F; i++) { const [x, , w] = tabR(i, D.F); if (q[0] >= x - 2 && q[0] <= x + w + 2) { D.view = i === floorOf(D, D.pos) ? null : i; } } return; } down = { p: q, fired: false }; });
 cv.addEventListener("pointermove", e => {   /* vuốt: đủ dài là lăn ngay, không cần nhấc tay */
   const D = G; if (!down || down.fired || !D || D.over) return; const p = pt(e), dx = p[0] - down.p[0], dy = p[1] - down.p[1];
   if (Math.hypot(dx, dy) > geo(D).cs * .45) { down.fired = true; roll(D, dirOf(dx, dy)); hud(); }

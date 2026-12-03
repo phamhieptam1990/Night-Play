@@ -1,0 +1,17 @@
+/* Đấu Toán Đánh Quái — ngang (điện thoại 844x390): sân đấu bên TRÁI, bảng phép tính bên PHẢI; màn chọn 4 ô một hàng. Dọc giữ khung PopQ 3:4. */
+@media (max-height:520px) and (min-aspect-ratio:11/10){
+  :root{--w:calc(100vw - 292px)}
+  .play{aspect-ratio:auto;height:calc(100dvh - 16px);border-radius:20px}
+  .side{width:260px}
+  .duel{flex-direction:row}.field{flex:11 1 0}.qpanel{flex:8 1 0;border-top:0;border-left:.9cqmin solid rgba(255,255,255,.55);justify-content:center}
+  .qcard{flex:1 1 0;max-height:none}
+.ans{flex:1.5 1 0;grid-template-columns:1fr;grid-template-rows:repeat(3,1fr);gap:2cqmin}
+.ab{font-size:max(22px,min(9cqmin,11cqh));min-height:44px}
+.ab.sm{font-size:max(20px,min(8cqmin,10cqh))}
+.ab::before{display:none}
+.qpanel{gap:2cqmin;padding:2.4cqmin}
+  .fighter.me{width:min(calc(36cqw*var(--hs,1)),calc(62cqh*var(--hs,1)))}.fighter.foe{width:min(calc(34cqw*var(--fs,1)),calc(60cqh*var(--fs,1)))}
+  .hcard{display:none}
+  .tiles{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr}
+  .ov{overflow:hidden;gap:1.6cqmin;padding:2.4cqmin}.ov .hwArt{display:none}.ov h2{font-size:6.6cqmin}
+}

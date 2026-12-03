@@ -13,8 +13,9 @@ function newGame(seed, mode, t, ch) {
   const LC = Object.assign({}, LC0, { K: Math.min(LC0.K, icons.length) }), C = Object.assign({}, CFG[t]);
   if (LC.tpp) C.time = 1;
   const ps = shuffle(icons.map((_, i) => i), sub(seed, 31)).slice(0, LC.K), tiles = [];
-  for (let y = 1; y <= LC.r; y++) for (let x = 1; x <= LC.c; x++) tiles.push({ i: tiles.length, x, y, k: 0, on: true, sh: 0, oy: 0 });
-  const D = { seed, mode, t, lv, C: LC.c, R: LC.r, CF: C, LC, ps, ch: ch || null, tiles, pops: [], fx: [], hist: [], sel: -1, hint: null, hints: 3, shuf: 0, errs: 0, pairs: 0, line: null,
+  const M = shapeOf(LC.s); LC.c = M.c; LC.r = M.r;
+  for (const [x, y] of M.cells) tiles.push({ i: tiles.length, x, y, k: 0, on: true, sh: 0, oy: 0 });
+  const D = { seed, mode, t, lv, C: LC.c, R: LC.r, M, CF: C, LC, ps, ch: ch || null, tiles, pops: [], fx: [], hist: [], sel: -1, hint: null, hints: 3, shuf: 0, errs: 0, pairs: 0, line: null,
     pts: 0, bonus: 0, combo: 0, maxCombo: 0, pen: 0, C2: C.time ? 1 : 0, nextShuf: C.shuf, over: false, reason: "end", time: 0, dur: 1e9, beat: false, shake: 0, flash: 0 };
   D.limit = Math.round((LC.tpp || 3.4) * tiles.length / 2); D.geo = geo(LC.c, LC.r); mkGrid(D);
   const kinds = pairKinds(tiles.length, LC.K, ps, sub(seed, 17)); if (!deal(D, a => sub(seed, 60 + a), kinds)) tiles.forEach((t, j) => { t.k = kinds[j]; });
@@ -28,8 +29,8 @@ function reshuffle(D, quiet) {
 /* Rơi xuống: mỗi cột dồn thẻ xuống đáy (giữ thứ tự), cập nhật ô + hoạt ảnh trượt */
 function dropAll(D, quiet) {
   for (let x = 1; x <= D.C; x++) {
-    const col = D.tiles.filter(t => t.on && t.x === x).sort((a, b) => b.y - a.y);
-    col.forEach((t, j) => { const ny = D.R - j; if (!quiet && ny !== t.y) t.oy -= (ny - t.y) * D.geo.ch; t.y = ny; });
+    const col = D.tiles.filter(t => t.on && t.x === x).sort((a, b) => b.y - a.y), ys = D.M.cells.filter(q => q[0] === x).map(q => q[1]).sort((a, b) => b - a);
+    col.forEach((t, j) => { const ny = ys[j]; if (!quiet && ny !== t.y) t.oy -= (ny - t.y) * D.geo.ch; t.y = ny; });
   }
 }
 function tryLink(D, a, b) {

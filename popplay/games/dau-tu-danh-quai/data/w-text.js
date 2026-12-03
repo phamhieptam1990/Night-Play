@@ -1,0 +1,30 @@
+"use strict";
+/* Đấu Từ Đánh Quái — từ vựng KHÔNG có hình (dùng cho dạng nghĩa, chữ cái, khác loại). Dùng lại addW của words.js. Bậc 1 dễ → 3 khó. Nhóm thêm: sc trường lớp, jb nghề, pl
+   nơi chốn, tm thời gian, nu số. */
+addW("sc", 1, "pen,cái bút,|desk,cái bàn học,|bag,cái cặp,|paper,tờ giấy,|class,lớp học,");
+addW("sc", 2, "eraser,cục tẩy,|notebook,quyển vở,|board,cái bảng,|lesson,bài học,|student,học sinh,|library,thư viện,|scissors,cái kéo,|glue,hồ dán,");
+addW("sc", 3, "homework,bài tập về nhà,|exam,bài kiểm tra,|dictionary,từ điển,|playground,sân chơi,|crayon,bút sáp màu,|calculator,máy tính bỏ túi,");
+addW("jb", 2, "doctor,bác sĩ,|nurse,y tá,|farmer,nông dân,|driver,tài xế,|singer,ca sĩ,|cook,đầu bếp,|pilot,phi công,|police,cảnh sát,");
+addW("jb", 3, "baker,thợ làm bánh,|firefighter,lính cứu hỏa,|artist,họa sĩ,|dentist,nha sĩ,|builder,thợ xây,|engineer,kỹ sư,|astronaut,phi hành gia,|waiter,bồi bàn,");
+addW("pl", 1, "home,nhà,|school,trường học,|park,công viên,|zoo,sở thú,|farm,nông trại,");
+addW("pl", 2, "shop,cửa hàng,|market,cái chợ,|hospital,bệnh viện,|beach,bãi biển,|garden,khu vườn,|kitchen,nhà bếp,|bedroom,phòng ngủ,|bridge,cây cầu,");
+addW("pl", 3, "bakery,tiệm bánh,|airport,sân bay,|station,nhà ga,|cinema,rạp chiếu phim,|jungle,rừng rậm,|village,ngôi làng,|museum,viện bảo tàng,|supermarket,siêu thị,");
+addW("tm", 1, "day,ngày,|night,đêm,|morning,buổi sáng,|today,hôm nay,");
+addW("tm", 2, "afternoon,buổi chiều,|evening,buổi tối,|week,tuần,|month,tháng,|year,năm,|Monday,thứ Hai,|Tuesday,thứ Ba,|Friday,thứ Sáu,|Sunday,Chủ nhật,|yesterday,hôm qua,|tomorrow,ngày mai,");
+addW("tm", 3, "Wednesday,thứ Tư,|Thursday,thứ Năm,|Saturday,thứ Bảy,|January,tháng Một,|spring,mùa xuân,|summer,mùa hè,|autumn,mùa thu,|winter,mùa đông,|birthday,sinh nhật,|holiday,kỳ nghỉ,");
+addW("nu", 2, "eleven,mười một,|twelve,mười hai,|twenty,hai mươi,|thirty,ba mươi,|hundred,một trăm,|zero,không,");
+addW("an", 2, "tiger,con hổ,|mouse,con chuột,|deer,con nai,|spider,con nhện,|bat,con dơi,|panda,gấu trúc,|zebra,ngựa vằn,|parrot,con vẹt,");
+addW("an", 3, "shark,cá mập,|whale,cá voi,|dolphin,cá heo,|penguin,chim cánh cụt,|kangaroo,chuột túi,|camel,con lạc đà,|crocodile,cá sấu,|octopus,con bạch tuộc,|squirrel,con sóc,|eagle,đại bàng,");
+addW("fo", 2, "water,nước,|juice,nước ép,|soup,món súp,|noodles,mì,|sugar,đường,|salt,muối,|lemon,quả chanh,|potato,khoai tây,|onion,củ hành,|cheese,phô mai,|meat,thịt,|tea,trà,");
+addW("fo", 3, "butter,bơ,|honey,mật ong,|pepper,hạt tiêu,|sandwich,bánh sandwich,|pancake,bánh kếp,|cereal,ngũ cốc,|vegetable,rau củ,|breakfast,bữa sáng,|dinner,bữa tối,");
+addW("bo", 1, "head,cái đầu,|hand,bàn tay,|face,khuôn mặt,|hair,tóc,");
+addW("bo", 2, "arm,cánh tay,|neck,cái cổ,|knee,đầu gối,|finger,ngón tay,|shoulder,bờ vai,|back,cái lưng,|stomach,cái bụng,");
+addW("cl", 2, "coat,áo khoác,|skirt,chân váy,|boots,đôi ủng,|gloves,đôi găng tay,|jacket,áo jacket,|pants,quần dài,");
+addW("th", 2, "bottle,cái chai,|spoon,cái thìa,|fork,cái nĩa,|plate,cái đĩa,|table,cái bàn,|lamp,cái đèn,|phone,điện thoại,|toy,đồ chơi,|doll,búp bê,|robot,người máy,");
+addW("we", 2, "sunny,có nắng,|windy,có gió,|rainy,có mưa,|cloudy,nhiều mây,|storm,cơn bão,|sky,bầu trời,|river,dòng sông,|sea,biển,|hill,ngọn đồi,");
+addW("we", 3, "thunder,sấm,|lightning,tia chớp,|island,hòn đảo,|forest,khu rừng,|desert,sa mạc,|lake,cái hồ,|earth,Trái Đất,|planet,hành tinh,|season,mùa,");
+addW("fa", 3, "uncle,chú/bác,|aunt,cô/dì,|cousin,anh chị em họ,|parents,bố mẹ,|family,gia đình,|neighbor,hàng xóm,");
+addW("ac", 2, "play,chơi,|dance,nhảy múa,|wash,rửa,|wait,chờ,|listen,lắng nghe,|look,nhìn,|ask,hỏi,|help,giúp đỡ,|buy,mua,|wear,mặc,");
+addW("ac", 3, "borrow,mượn,|travel,đi du lịch,|visit,đến thăm,|build,xây dựng,|brush,đánh (răng),|answer,trả lời,|carry,mang vác,|push,đẩy,|pull,kéo,");
+addW("ad", 2, "pretty,xinh đẹp,|funny,hài hước,|kind,tốt bụng,|lazy,lười biếng,|brave,dũng cảm,|young,trẻ,|heavy,nặng,");
+addW("ad", 3, "delicious,ngon,|expensive,đắt,|cheap,rẻ,|dangerous,nguy hiểm,|beautiful,đẹp,|favorite,yêu thích,|important,quan trọng,|clever,thông minh,|noisy,ồn ào,|empty,trống rỗng,");

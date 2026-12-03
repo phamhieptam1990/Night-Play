@@ -21,6 +21,7 @@ window.NPS = (function () {
     "cho-hang-kieu-viet": { name: { vi: "Chở Hàng Kiểu Việt", en: "Overloaded Rider" }, url: "cozyplay/games/cho-hang-kieu-viet/index.html", board: true, site: "cozyplay" },
     "xe-ca-phe": { name: { vi: "Xe Cà Phê Của Tôi", en: "My Coffee Cart" }, url: "cozyplay/games/xe-ca-phe/index.html", board: true, site: "cozyplay" },
     "duong-ray": { name: { vi: "Đường Ray", en: "Rail Rush" }, url: "cozyplay/games/duong-ray/index.html", board: true, site: "cozyplay" },
+    "ban-bi-khe-hep": { name: { vi: "Bắn Bi Qua Khe Hẹp", en: "Marble Through the Gap" }, url: "cozyplay/games/ban-bi-khe-hep/index.html", board: true, site: "cozyplay" },
     "bi-phu-het-me-cung": { name: { vi: "Bi Phủ Hết Mê Cung", en: "Marble Paint Maze" }, url: "cozyplay/games/bi-phu-het-me-cung/index.html", board: true, site: "cozyplay" },
     "cham-nguoc": { name: { vi: "Chạm Theo Chiều Ngược", en: "Reverse Tap" }, url: "cozyplay/games/cham-nguoc/index.html", board: true, site: "cozyplay" },
     "giu-cham": { name: { vi: "Giữ Chấm Trong Đường Hẹp", en: "Dot in the Lane" }, url: "cozyplay/games/giu-cham/index.html", board: true, site: "cozyplay" },
@@ -69,7 +70,9 @@ window.NPS = (function () {
     "thap-vong-mau": { name: { vi: "Tháp Vòng Màu", en: "Rainbow Rings" }, url: "popplay/games/thap-vong-mau/index.html", board: true, kids: true, site: "popplay" },
     "me-cung-toan": { name: { vi: "Mê Cung Toán Nhanh", en: "Quick Math Maze" }, url: "popplay/games/me-cung-toan/index.html", board: true, kids: true, site: "popplay" },
     "doan-quoc-gia": { name: { vi: "Đoán Quốc Gia", en: "Guess the Country" }, url: "popplay/games/doan-quoc-gia/index.html", board: true, kids: true, site: "popplay" },
+    "dau-tu-danh-quai": { name: { vi: "Đấu Từ Đánh Quái", en: "Word Duel" }, url: "popplay/games/dau-tu-danh-quai/index.html", board: true, kids: true, site: "popplay" },
     "kham-pha-vu-tru": { name: { vi: "Khám Phá Vũ Trụ", en: "Space Explorer" }, url: "popplay/games/kham-pha-vu-tru/index.html", board: true, kids: true, site: "popplay" },
+    "dau-toan-danh-quai": { name: { vi: "Đấu Toán Đánh Quái", en: "Math Duel" }, url: "popplay/games/dau-toan-danh-quai/index.html", board: true, kids: true, site: "popplay" },
     "sudoku-con-vat": { name: { vi: "Sudoku Con Vật", en: "Animal Sudoku" }, url: "popplay/games/sudoku-con-vat/index.html", board: true, kids: true, site: "popplay" },
     "lang-cua-be": { name: { vi: "Làng Của Bé", en: "Baby's Village" }, url: "popplay/games/lang-cua-be/index.html", board: true, kids: true, site: "popplay" },
   };

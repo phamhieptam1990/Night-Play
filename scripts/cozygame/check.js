@@ -27,6 +27,7 @@ const GAMES = {
   "giu-cham": { g: "GK", pre: "GK.playTo(G,60);" },
   "cat-doi-lien-hoan": { g: "CD", pre: "CD.playTo(G,3);" },
   "tha-bong": { g: "TX", pre: "TX.playTo(G,2);" },
+  "ban-bi-khe-hep": { g: "BK", pre: "BK.playTo(G,2);" },
   "thoi-bong": { g: "BB", pre: "BB.playTo(G,2);" },
   "xep-chong": { g: "XT", pre: "XT.playTo(G,3);" },
   "bi-duong-hep": { g: "BH", pre: "BH.playTo(G,2);" },

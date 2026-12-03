@@ -170,14 +170,13 @@ const SF=n=>n;
    Toạ độ ô: bàn C×R nằm trong lưới (C+2)×(R+2) có viền trống bao quanh; ô thẻ là x 1..C, y 1..R. Ván sinh từ hạt giống, luôn có ít nhất một nước đi. */
 const W = 360, H = 480, BOARD_T = 12, BOARD_B = 10;
 const ICONS = ["🌸", "🌻", "🌷", "🌹", "🌺", "🍀", "🌼", "💐", "🍁", "🍄", "🌿", "🪷"];
-/* Độ khó (bảng hữu hạn ND_MAX = 7, level cuối bất khả): c×r = số cột × hàng thẻ, K = số loại hình, tpp = giây mỗi đôi (0 = không giới hạn giờ),
-   em = số lần nối sai tối đa (0 = vô hạn) */
-const LVC = [{ c: 6, r: 7, K: 8, tpp: 0, em: 0 }, { c: 8, r: 8, K: 10, tpp: 0, em: 0 },
-  { c: 8, r: 10, K: 12, tpp: 0, em: 0 },
-  { c: 8, r: 10, K: 12, tpp: 4.2, em: 0 }, { c: 8, r: 10, K: 12, tpp: 3.4, em: 8 }, { c: 8, r: 10, K: 12, tpp: 2.8, em: 5 }, { c: 8, r: 10, K: 12, tpp: .6, em: 1 }];
+/* Bảng level hữu hạn ND_MAX = 7, mỗi level một HÌNH bàn riêng (shapes.js) + nền riêng (levelbg.js), số đôi tăng dần, level cuối bất khả.
+   s = hình bàn, K = số loại hình, tpp = giây mỗi đôi (0 = không giới hạn giờ), em = số lần nối sai tối đa (0 = vô hạn) */
+const LVC = [{ s: "square", K: 6, tpp: 0, em: 0 }, { s: "diamond", K: 8, tpp: 0, em: 0 }, { s: "heart", K: 10, tpp: 0, em: 0 },
+  { s: "cross", K: 12, tpp: 4.6, em: 0 }, { s: "zigzag", K: 12, tpp: 3.6, em: 8 }, { s: "ring", K: 12, tpp: 3, em: 5 }, { s: "islands", K: 12, tpp: .6, em: 1 }];
 const ND_MAX = LVC.length;
-const LVN = [["🌱", "Dễ", "Easy"], ["🌿", "Thường", "Normal"], ["🔥", "Khó", "Hard"], ["⚡", "Rất khó", "Expert"], ["💀", "Cực khó", "Insane"],
-  ["👑", "Bậc thầy", "Master"], ["☠️", "Bất khả", "Impossible"]];
+const LVN = [["🟦", "Ô Vuông", "Square"], ["💎", "Kim Cương", "Diamond"], ["❤️", "Trái Tim", "Heart"], ["➕", "Chữ Thập", "Cross"],
+  ["⚡", "Ziczac", "Zigzag"], ["⭕", "Vòng Tròn", "Ring"], ["☠️", "Bất khả: Bốn Đảo", "Impossible: Four Isles"]];
 /* loại chơi: 0 Cổ điển (free) · 1 Đua giờ · 2 Rơi xuống (thẻ trong cột rơi lấp chỗ trống)
    · 3 Xáo liên tục (30 giây xáo lại) */
 const CFG = [{ time: 0, grav: 0, shuf: 0 }, { time: 1, grav: 0, shuf: 0 }, { time: 0, grav: 1, shuf: 0 }, { time: 0, grav: 0, shuf: 30 }];
@@ -231,6 +230,58 @@ function pairKinds(n, K, ps, R) {   /* n thẻ (chẵn): mỗi đôi một loạ
   const out = []; for (let p = 0; p < n / 2; p++) out.push(seq[p], seq[p]); return out;
 }
 
+/* Nối Đôi — hình dáng bàn theo level: mỗi hình là một mặt nạ ô (x,y từ 1) cắt từ lưới C×R; ô ngoài hình để trống (đường nối đi qua được).
+   Số thẻ luôn chẵn (bỏ bớt một ô nếu lẻ). Kết quả {c, r, cells:[[x,y]...]} xác định, không phụ thuộc hạt giống. */
+const ascii = rows => rows.reduce((a, row, y) => { for (let x = 0; x < row.length; x++) if (row[x] === "#") a.push([x + 1, y + 1]); return a; }, []);
+function byFn(c, r, f) { const a = []; for (let y = 0; y < r; y++) for (let x = 0; x < c; x++) if (f(x, y)) a.push([x + 1, y + 1]); return a; }
+const SHAPES = {
+  square: () => byFn(5, 4, () => true),
+  diamond: () => byFn(7, 7, (x, y) => Math.abs(x - 3) + Math.abs(y - 3) <= 3),
+  heart: () => ascii([".##..##.", "########", "########", ".######.", "..####..", "...##..."]),
+  cross: () => byFn(9, 9, (x, y) => (x >= 3 && x <= 5) || (y >= 3 && y <= 5)),
+  zigzag: () => byFn(10, 8, (x, y) => { const o = [0, 1, 2, 3, 3, 2, 1, 0][y]; return x >= o && x < o + 7; }),
+  ring: () => byFn(11, 11, (x, y) => { const d = Math.hypot(x - 5, y - 5); return d <= 5.3 && d >= 2.3; }),
+  islands: () => byFn(11, 9, (x, y) => x !== 5 && y !== 4)
+};
+function shapeOf(name) {
+  const cells = SHAPES[name]().slice(); if (cells.length % 2) cells.splice(Math.floor(cells.length / 2), 1);
+  return { c: Math.max(...cells.map(q => q[0])), r: Math.max(...cells.map(q => q[1])), cells };
+}
+
+/* Nối Đôi — NỀN RIÊNG TỪNG LEVEL (vẽ canvas): gradient màu + hoạ tiết + vật trôi riêng. Giao diện basic: nền này phủ kín;
+   giao diện Night Pass (có sk.bg): vẽ nền giao diện trước rồi phủ nền level lên với độ mờ a, nên vẫn thấy skin lẫn level. */
+const LBG = [
+  { a: "#cfeaff", b: "#f3fbff", da: "#15233a", db: "#0d1626", pc: "#ffffff", pat: "cloud", em: ["🦋", "🐝"] },
+  { a: "#e2cfff", b: "#fbefff", da: "#241741", db: "#150d29", pc: "#8a5ad6", pat: "lat", em: ["💎", "✨"] },
+  { a: "#ffcfe0", b: "#fff1f6", da: "#3a1527", db: "#240c18", pc: "#e0507e", pat: "float", em: ["💗", "🌸"] },
+  { a: "#ffd9a0", b: "#fff6e3", da: "#3a2512", db: "#241608", pc: "#f08a1c", pat: "rays", em: ["☀️", "🔥"] },
+  { a: "#bdf0cf", b: "#effcf2", da: "#0f3022", db: "#08201a", pc: "#1f9a5a", pat: "zig", em: ["🍃", "⚡"] },
+  { a: "#a9d4ff", b: "#e6f4ff", da: "#0b2a4f", db: "#06182e", pc: "#2a7ad0", pat: "rip", em: ["🌊", "🫧"] },
+  { a: "#ffa8a8", b: "#ffe6e6", da: "#3b0d12", db: "#1a0508", pc: "#d01f2e", pat: "star", em: ["💀", "⚡"] }
+];
+function lvPat(c, w, h, tm, p, col) {
+  c.strokeStyle = c.fillStyle = col; c.lineWidth = 2;
+  if (p === "cloud") for (let i = 0; i < 6; i++) { c.beginPath(); c.ellipse(((i * 97 + tm * 8) % (w + 80)) - 40, 40 + i * 70, 46, 14, 0, 0, 6.283); c.fill(); }
+  else if (p === "lat") for (let i = -2; i < 12; i++) for (let j = -1; j < 9; j++) {
+    const x = i * 40 + (j % 2) * 20 + (tm * 6) % 40, y = j * 55; c.beginPath(); c.moveTo(x, y - 20); c.lineTo(x + 14, y); c.lineTo(x, y + 20); c.lineTo(x - 14, y); c.closePath(); c.stroke(); }
+  else if (p === "float") for (let i = 0; i < 12; i++) {
+    const x = (i * 71) % w, y = h - ((tm * (14 + i % 4 * 5) + i * 83) % (h + 40)) + 20; c.font = (14 + i % 3 * 8) + "px sans-serif"; c.fillText("♥", x, y);
+  }
+  else if (p === "rays") for (let i = 0; i < 14; i++) { const a = i / 14 * 6.283 + tm * .05; c.beginPath(); c.moveTo(w / 2, h * .45); c.arc(w / 2, h * .45, 700, a, a + .13); c.closePath(); c.fill(); }
+  else if (p === "zig") for (let j = 0; j < 12; j++) {
+    c.beginPath(); for (let i = 0; i <= 12; i++) { const x = i * 32 - (tm * 10) % 64, y = j * 44 + (i % 2) * 14; i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); }
+  else if (p === "rip") for (let i = 0; i < 9; i++) { c.beginPath(); c.arc(w * .5, h * .5, 30 + i * 46 + (tm * 14) % 46, 0, 6.283); c.stroke(); }
+  else if (p === "star") for (let i = 0; i < 22; i++) {
+    c.font = (10 + i % 4 * 6) + "px sans-serif"; c.fillText(i % 3 ? "✦" : "✶", (i * 53) % w, ((i * 97 + Math.sin(tm + i) * 6) % h));
+  }
+}
+function lvBg(c, tm, dk, lv, a) {
+  const B = LBG[Math.min(Math.max(lv | 0, 0), LBG.length - 1)], g = c.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, dk ? B.da : B.a); g.addColorStop(1, dk ? B.db : B.b); c.save(); c.textAlign = "left"; c.textBaseline = "alphabetic"; c.globalAlpha = a; c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.globalAlpha = (dk ? .1 : B.pat === "cloud" ? .7 : .16) * (a < 1 ? 1.4 : 1); lvPat(c, W, H, tm, B.pat, dk ? "#ffffff" : B.pc); c.globalAlpha = a < 1 ? .5 : .55;
+  c.font = "20px " + EMO; B.em.forEach((e, i) => c.fillText(e, ((tm * (22 + i * 9) + i * 140) % (W + 40)) - 20, 60 + i * 150 + Math.sin(tm * 2 + i) * 10)); c.restore();
+}
+
 /* Nối Đôi — luật: chạm một thẻ rồi chạm thẻ GIỐNG nó; nếu nối được bằng đường ≤ 2 chỗ rẽ qua ô trống thì cả đôi
    biến mất. Dọn sạch bàn là thắng. Hết nước đi thì tự xáo lại. Loại Rơi xuống: thẻ trong cột rơi xuống lấp chỗ trống sau mỗi đôi. */
 const COMBO_MAX = 8, POP_T = .4, LINE_T = .35;
@@ -246,8 +297,9 @@ function newGame(seed, mode, t, ch) {
   const LC = Object.assign({}, LC0, { K: Math.min(LC0.K, icons.length) }), C = Object.assign({}, CFG[t]);
   if (LC.tpp) C.time = 1;
   const ps = shuffle(icons.map((_, i) => i), sub(seed, 31)).slice(0, LC.K), tiles = [];
-  for (let y = 1; y <= LC.r; y++) for (let x = 1; x <= LC.c; x++) tiles.push({ i: tiles.length, x, y, k: 0, on: true, sh: 0, oy: 0 });
-  const D = { seed, mode, t, lv, C: LC.c, R: LC.r, CF: C, LC, ps, ch: ch || null, tiles, pops: [], fx: [], hist: [], sel: -1, hint: null, hints: 3, shuf: 0, errs: 0, pairs: 0, line: null,
+  const M = shapeOf(LC.s); LC.c = M.c; LC.r = M.r;
+  for (const [x, y] of M.cells) tiles.push({ i: tiles.length, x, y, k: 0, on: true, sh: 0, oy: 0 });
+  const D = { seed, mode, t, lv, C: LC.c, R: LC.r, M, CF: C, LC, ps, ch: ch || null, tiles, pops: [], fx: [], hist: [], sel: -1, hint: null, hints: 3, shuf: 0, errs: 0, pairs: 0, line: null,
     pts: 0, bonus: 0, combo: 0, maxCombo: 0, pen: 0, C2: C.time ? 1 : 0, nextShuf: C.shuf, over: false, reason: "end", time: 0, dur: 1e9, beat: false, shake: 0, flash: 0 };
   D.limit = Math.round((LC.tpp || 3.4) * tiles.length / 2); D.geo = geo(LC.c, LC.r); mkGrid(D);
   const kinds = pairKinds(tiles.length, LC.K, ps, sub(seed, 17)); if (!deal(D, a => sub(seed, 60 + a), kinds)) tiles.forEach((t, j) => { t.k = kinds[j]; });
@@ -261,8 +313,8 @@ function reshuffle(D, quiet) {
 /* Rơi xuống: mỗi cột dồn thẻ xuống đáy (giữ thứ tự), cập nhật ô + hoạt ảnh trượt */
 function dropAll(D, quiet) {
   for (let x = 1; x <= D.C; x++) {
-    const col = D.tiles.filter(t => t.on && t.x === x).sort((a, b) => b.y - a.y);
-    col.forEach((t, j) => { const ny = D.R - j; if (!quiet && ny !== t.y) t.oy -= (ny - t.y) * D.geo.ch; t.y = ny; });
+    const col = D.tiles.filter(t => t.on && t.x === x).sort((a, b) => b.y - a.y), ys = D.M.cells.filter(q => q[0] === x).map(q => q[1]).sort((a, b) => b - a);
+    col.forEach((t, j) => { const ny = ys[j]; if (!quiet && ny !== t.y) t.oy -= (ny - t.y) * D.geo.ch; t.y = ny; });
   }
 }
 function tryLink(D, a, b) {
@@ -372,13 +424,6 @@ window.NPLevel && NPLevel.attach({ levels: ND_MAX, endless: false, cur: () => G 
 const ctx = cv.getContext("2d"); let SC = 1;
 const EMO = "'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
 function rr(c, x, y, w, h, r) { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); }
-function bgBasic(c, w, h, tm, dk) {
-  const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, dk ? "#15233a" : "#d6ecff"); g.addColorStop(1, dk ? "#0d1626" : "#f3fbff");
-  c.fillStyle = g; c.fillRect(0, 0, w, h); c.fillStyle = dk ? "rgba(255,255,255,.06)" : "rgba(255,255,255,.7)";
-  for (let i = 0; i < 6; i++) { const x = ((i * 97 + tm * 8) % (w + 80)) - 40, y = 40 + i * 70; c.beginPath(); c.ellipse(x, y, 46, 14, 0, 0, 6.283); c.fill(); }
-  c.font = "20px " + EMO; c.globalAlpha = .5;
-  ["🦋", "🐝"].forEach((e, i) => c.fillText(e, ((tm * (22 + i * 9) + i * 140) % (w + 40)) - 20, 60 + i * 150 + Math.sin(tm * 2 + i) * 10)); c.globalAlpha = 1;
-}
 /* một thẻ ô (x,y theo pixel, kích thước tw×th): đáy dày + mặt + hình; hl = viền chọn / gợi ý */
 function drawTile(c, sk, x, y, tw, th, ic, hl, s) {
   const e = Math.max(2, th * .09), r = (sk.rad || 9) * (tw / 40) * s;
@@ -396,9 +441,10 @@ function paintLine(c, D) {
   pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.stroke(); c.strokeStyle = skinOf().line || "#2fe05a"; c.lineWidth = 5; c.stroke(); c.restore();
 }
 function paint(c, D, tm, dk, withBg) {
-  const sk = skinOf(); if (withBg !== false) { if (sk.bg) sk.bg(c, W, H, tm, dk); else bgBasic(c, W, H, tm, dk); } if (!D) return;
+  const sk = skinOf(); if (withBg !== false) { const lv = D ? D.lv : DIF; if (sk.bg) { sk.bg(c, W, H, tm, dk); lvBg(c, tm, dk, lv, .42); } else lvBg(c, tm, dk, lv, 1); } if (!D) return;
   const g = D.geo, sh = D.shake > 0 ? Math.sin(D.time * 80) * 4 * D.shake : 0, pulse = D.hint ? (Math.sin(D.time * 12) > 0 ? "#ffd24a" : "#ff5a3d") : null;
-  c.save(); c.translate(sh, 0); rr(c, g.x0 - 6, g.y0 - 6, g.cw * D.C + 12, g.ch * D.R + 12, 14); c.fillStyle = sk.board || (dk ? "rgba(255,255,255,.07)" : "rgba(255,255,255,.45)"); c.fill();
+  c.save(); c.translate(sh, 0); c.fillStyle = sk.board || (dk ? "rgba(255,255,255,.09)" : "rgba(255,255,255,.5)");
+  for (const [mx, my] of D.M.cells) { const [px, py] = cellXY(D, mx, my); rr(c, px - 3, py - 3, g.cw + 6, g.ch + 6, 9); c.fill(); }
   for (const t of D.tiles) {
     if (!t.on) continue; const [x, y] = cellXY(D, t.x, t.y), k = t.sh > 0 ? Math.sin(t.sh * 60) * 2 : 0, isSel = D.sel === t.i, isH = D.hint && (D.hint.a === t.i || D.hint.b === t.i);
     drawTile(c, sk, x + 1.2 + k, y + 1.2 + (t.oy || 0) - (isSel ? 3 : 0), g.cw - 2.4, g.ch - 2.4, t.k, isSel ? "#ffd24a" : isH ? pulse : null, 1);

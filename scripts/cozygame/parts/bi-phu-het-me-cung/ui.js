@@ -8,7 +8,7 @@ function HUD(D) {
 }
 function endChips(D) {
   const n = scoreOf(D), lv = LVN[Math.min(D.lv, BP_MAX - 1)];
-  return [lv[0] + " " + L2([lv[1], lv[2]]), TYPES[D.t][0] + " " + L2([TYPES[D.t][1], TYPES[D.t][2]]), "👣 " + D.moves + "/" + D.par, "🎨 " + D.ncov + "/" + D.nFree, (D.prevBest > 0 && n > D.prevBest) ? T("rec") : ""];
+  return [lv[0] + " " + L2([lv[1], lv[2]]), TYPES[D.t][0] + " " + L2([TYPES[D.t][1], TYPES[D.t][2]]), "👣 " + D.moves + "/" + D.par, "🎨 " + D.ncov + "/" + D.nFree, D.nz > 1 ? "🏢 " + D.nz : "", (D.prevBest > 0 && n > D.prevBest) ? T("rec") : ""];
 }
 const shareT = D => L2([LVN[Math.min(D.lv, BP_MAX - 1)][1], LVN[Math.min(D.lv, BP_MAX - 1)][2]]) + " · " + L2([TYPES[D.t][1], TYPES[D.t][2]]);
 function snapP(D) {

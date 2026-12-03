@@ -43,7 +43,7 @@ module.exports = {
       sk: { basic: ["Flower garden", "Flower garden"], jungle: ["Jungle", "Jungle"], food: ["Food street", "Food street"], toy: ["Toy box", "Toy box"] } }
   },
   sfx: `{ok:()=>tone(620,.06,"triangle",.08),bad:()=>tone(150,.22,"sawtooth",.07),end:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.18,"triangle",.09,i*.09)),combo:n=>{const b=440*Math.pow(1.122,Math.min(n/3,8));[0,1,2].forEach(i=>tone(b*(1+i*.25),.1,"triangle",.09,i*.05))},up:()=>{[660,880].forEach((f,i)=>tone(f,.1,"triangle",.09,i*.06))}}`,
-  gameJs: ["board", "logic", "render"].map(part).join("\n"),
+  gameJs: ["board", "shapes", "levelbg", "logic", "render"].map(part).join("\n"),
   drawCard: "",
   wire: { dvi: "Chạm hai thẻ giống nhau, nối được bằng đường tối đa 2 chỗ rẽ qua ô trống thì cả đôi biến mất. 3 độ khó, dọn sạch bàn càng nhanh càng nhiều điểm!", den: "Tap two matching tiles; link them with a path of at most 2 turns through empty cells and the pair vanishes. 3 difficulty levels — clear the board fast for more points!",
     c1: "#4aa8ff", c2: "#10306b", emoji: "🔗", artKey: "linkpairs",

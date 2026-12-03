@@ -29,6 +29,7 @@ const GAMES = [
   { id: "bi-phu-het-me-cung", url: "cozyplay/games/bi-phu-het-me-cung/index.html", chips: "#lvs>button", start: "document.getElementById('bFree').click()", end: "try{G.over=true;finish(G)}catch(e){}" },
   { id: "sep-di-ngang", url: "cozyplay/games/sep-di-ngang/index.html", chips: "#lvs>button", start: "document.getElementById('bFree').click()", end: "try{G.over=true;finish(G)}catch(e){}" },
   { id: "cham-nguoc", url: "cozyplay/games/cham-nguoc/index.html", chips: "#lvs>button", start: "document.getElementById('bFree').click()", end: "try{G.over=true;finish(G)}catch(e){}" },
+  { id: "ban-bi-khe-hep", url: "cozyplay/games/ban-bi-khe-hep/index.html", chips: "#lvs>button", start: "document.getElementById('bFree').click()", end: "try{G.over=true;finish(G)}catch(e){}" },
   { id: "tha-bong", url: "cozyplay/games/tha-bong/index.html", chips: "#lvs>button", start: "document.getElementById('bFree').click()", end: "try{G.over=true;finish(G)}catch(e){}" },
   { id: "xep-chong", url: "cozyplay/games/xep-chong/index.html", chips: "#lvs>button", start: "document.getElementById('bFree').click()", end: "try{G.over=true;finish(G)}catch(e){}" },
   { id: "giu-cham", url: "cozyplay/games/giu-cham/index.html", chips: "#lvs>button", start: "document.getElementById('bFree').click()", end: "try{G.over=true;finish(G)}catch(e){}" },

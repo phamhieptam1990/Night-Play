@@ -2,13 +2,6 @@
 const ctx = cv.getContext("2d"); let SC = 1;
 const EMO = "'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
 function rr(c, x, y, w, h, r) { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); }
-function bgBasic(c, w, h, tm, dk) {
-  const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, dk ? "#15233a" : "#d6ecff"); g.addColorStop(1, dk ? "#0d1626" : "#f3fbff");
-  c.fillStyle = g; c.fillRect(0, 0, w, h); c.fillStyle = dk ? "rgba(255,255,255,.06)" : "rgba(255,255,255,.7)";
-  for (let i = 0; i < 6; i++) { const x = ((i * 97 + tm * 8) % (w + 80)) - 40, y = 40 + i * 70; c.beginPath(); c.ellipse(x, y, 46, 14, 0, 0, 6.283); c.fill(); }
-  c.font = "20px " + EMO; c.globalAlpha = .5;
-  ["🦋", "🐝"].forEach((e, i) => c.fillText(e, ((tm * (22 + i * 9) + i * 140) % (w + 40)) - 20, 60 + i * 150 + Math.sin(tm * 2 + i) * 10)); c.globalAlpha = 1;
-}
 /* một thẻ ô (x,y theo pixel, kích thước tw×th): đáy dày + mặt + hình; hl = viền chọn / gợi ý */
 function drawTile(c, sk, x, y, tw, th, ic, hl, s) {
   const e = Math.max(2, th * .09), r = (sk.rad || 9) * (tw / 40) * s;
@@ -26,9 +19,10 @@ function paintLine(c, D) {
   pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.stroke(); c.strokeStyle = skinOf().line || "#2fe05a"; c.lineWidth = 5; c.stroke(); c.restore();
 }
 function paint(c, D, tm, dk, withBg) {
-  const sk = skinOf(); if (withBg !== false) { if (sk.bg) sk.bg(c, W, H, tm, dk); else bgBasic(c, W, H, tm, dk); } if (!D) return;
+  const sk = skinOf(); if (withBg !== false) { const lv = D ? D.lv : DIF; if (sk.bg) { sk.bg(c, W, H, tm, dk); lvBg(c, tm, dk, lv, .42); } else lvBg(c, tm, dk, lv, 1); } if (!D) return;
   const g = D.geo, sh = D.shake > 0 ? Math.sin(D.time * 80) * 4 * D.shake : 0, pulse = D.hint ? (Math.sin(D.time * 12) > 0 ? "#ffd24a" : "#ff5a3d") : null;
-  c.save(); c.translate(sh, 0); rr(c, g.x0 - 6, g.y0 - 6, g.cw * D.C + 12, g.ch * D.R + 12, 14); c.fillStyle = sk.board || (dk ? "rgba(255,255,255,.07)" : "rgba(255,255,255,.45)"); c.fill();
+  c.save(); c.translate(sh, 0); c.fillStyle = sk.board || (dk ? "rgba(255,255,255,.09)" : "rgba(255,255,255,.5)");
+  for (const [mx, my] of D.M.cells) { const [px, py] = cellXY(D, mx, my); rr(c, px - 3, py - 3, g.cw + 6, g.ch + 6, 9); c.fill(); }
   for (const t of D.tiles) {
     if (!t.on) continue; const [x, y] = cellXY(D, t.x, t.y), k = t.sh > 0 ? Math.sin(t.sh * 60) * 2 : 0, isSel = D.sel === t.i, isH = D.hint && (D.hint.a === t.i || D.hint.b === t.i);
     drawTile(c, sk, x + 1.2 + k, y + 1.2 + (t.oy || 0) - (isSel ? 3 : 0), g.cw - 2.4, g.ch - 2.4, t.k, isSel ? "#ffd24a" : isH ? pulse : null, 1);

@@ -23,6 +23,7 @@ const MODS = {   // require LITERAL (bundler không gộp được require độ
   "giu-cham": () => require("./pro/giu-cham"),
   "cat-doi-lien-hoan": () => require("./pro/cat-doi-lien-hoan"),
   "tha-bong": () => require("./pro/tha-bong"),
+  "ban-bi-khe-hep": () => require("./pro/ban-bi-khe-hep"),
   "thoi-bong": () => require("./pro/thoi-bong"),
   "xep-chong": () => require("./pro/xep-chong"),
   "bi-duong-hep": () => require("./pro/bi-duong-hep"),
@@ -49,7 +50,9 @@ const MODS = {   // require LITERAL (bundler không gộp được require độ
   "thap-vong-mau": () => require("./pro/thap-vong-mau"),
   "me-cung-toan": () => require("./pro/me-cung-toan"),
   "doan-quoc-gia": () => require("./pro/doan-quoc-gia"),
+  "dau-tu-danh-quai": () => require("./pro/dau-tu-danh-quai"),
   "kham-pha-vu-tru": () => require("./pro/kham-pha-vu-tru"),
+  "dau-toan-danh-quai": () => require("./pro/dau-toan-danh-quai"),
   "sudoku-con-vat": () => require("./pro/sudoku-con-vat"),
   "ve-chu-quai-vat": () => require("./pro/ve-chu-quai-vat"),
 };
