@@ -1,14 +1,14 @@
 /* Thẻ từ + tab + slide theo phong cách NIGHT PASS (shared/nightpass-ui.css): thẻ kính mờ viền mảnh tím, vầng sáng tím,
    điểm nhấn vàng, nút gradient tím->cam. Token sáng/tối lấy y hệt bảng của Night Pass. Nạp SAU vocab-card.css, TRƯỚC hover.css. */
 :root {
-  --np-grad: linear-gradient(90deg, #6a48f0, #c2410c);
+  --np-grad: linear-gradient(0deg, #c2410c, #c2410c);
   --np-glow: rgba(106, 72, 240, 0.32);
   --np-gold: #b7791f;
   --np-card: linear-gradient(160deg, #ffffff, #eee8ff);
   --np-edge: color-mix(in srgb, var(--accent) 50%, var(--line));
 }
 html[data-theme="dark"] {
-  --np-grad: linear-gradient(90deg, #9b83ff, #ff9a6b);
+  --np-grad: linear-gradient(0deg, #ff9a6b, #ff9a6b);
   --np-glow: rgba(124, 92, 255, 0.45);
   --np-gold: #ffd66b;
   --np-card: linear-gradient(160deg, rgba(44, 36, 104, 0.97), rgba(22, 24, 42, 0.97));
@@ -97,8 +97,8 @@ html[data-theme="dark"] .vc-w {
   border-radius: 12px;
 }
 .vc-round.save.on {
-  background: color-mix(in srgb, #ff4fa3 16%, transparent);
-  border-color: #ff4fa3;
+  background: color-mix(in srgb, #ff7a45 16%, transparent);
+  border-color: #ff7a45;
 }
 .vc-mic {
   background: var(--np-grad);

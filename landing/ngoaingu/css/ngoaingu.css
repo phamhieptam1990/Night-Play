@@ -429,3 +429,58 @@ html[data-theme="dark"] .ng-vf li {
 .ng-vf li {
   min-width: 0;
 }
+/* nút chính: màu đặc cam (không gradient tím→cam), chữ chắc tay như Night Pass */
+.btn.big,
+.btn.sm {
+  background-color: #c2410c;
+  background-image: none;
+  border-color: #c2410c;
+  color: #fff;
+  box-shadow: 0 4px 0 #8f2f08;
+}
+html[data-theme="dark"] .btn.big,
+html[data-theme="dark"] .btn.sm {
+  background-color: #ff9a6b;
+  background-image: none;
+  border-color: #ff9a6b;
+  color: #12141f;
+  box-shadow: 0 4px 0 #b8562c;
+}
+/* điện thoại: giữ nút ngôn ngữ và sáng/tối ngay trên thanh (landing.css mặc định giấu) */
+@media (max-width: 999px) {
+  .top .tools .lang,
+  .top #themeBtn {
+    display: inline-flex;
+  }
+  .top .tools {
+    gap: 6px;
+  }
+  .top .tools .btn.sm {
+    padding: 0 12px;
+    font-size: 16px;
+  }
+}
+@media (max-width: 339px) {
+  .top .tools > .lang,
+  .top #themeBtn {
+    display: inline-flex;
+  }
+}
+@media (max-width: 360px) {
+  .top .bar {
+    gap: 4px;
+  }
+  .top .tools {
+    gap: 4px;
+  }
+  .top .tools .btn.sm {
+    padding: 0 8px;
+    font-size: 15px;
+  }
+  .top .tools .lang,
+  .top #themeBtn,
+  .top .tools .ng-menu {
+    min-width: 38px;
+    padding: 0 6px;
+  }
+}

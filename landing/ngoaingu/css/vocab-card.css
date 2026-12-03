@@ -23,7 +23,7 @@
   top: 0;
   bottom: 0;
   width: 5px;
-  background: linear-gradient(180deg, var(--accent), #ff4fa3);
+  background: var(--accent);
 }
 .vc:hover {
   border-color: var(--accent);

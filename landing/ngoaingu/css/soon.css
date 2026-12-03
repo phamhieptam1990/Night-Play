@@ -1,0 +1,42 @@
+/* Trang "Sắp ra mắt": một khối giữa trang, linh vật + tiêu đề + nút sang phần đã mở. */
+.soon-hero {
+  min-height: calc(100svh - 56px);
+  display: flex;
+  align-items: center;
+  padding: 40px 0;
+}
+.soon-in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+.soon-tag {
+  margin: 0;
+  padding: 4px 14px;
+  border: 1px solid var(--np-edge, currentColor);
+  border-radius: 8px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 14px;
+  color: var(--np-gold, #b7791f);
+}
+.soon-in h1 {
+  margin: 0;
+}
+.soon-in .lead {
+  max-width: 560px;
+  margin: 0;
+}
+.soon-in .ng-cta {
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.soon-note {
+  margin: 8px 0 0;
+  font-size: 15px;
+  opacity: 0.85;
+}

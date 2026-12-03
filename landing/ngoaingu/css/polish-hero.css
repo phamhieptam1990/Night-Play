@@ -27,7 +27,7 @@
   height: 300px;
   left: -90px;
   bottom: -80px;
-  background: color-mix(in srgb, #ff4fa3 30%, transparent);
+  background: color-mix(in srgb, #ff7a45 30%, transparent);
 }
 .ng-mascot {
   transition: transform 0.4s var(--ng-ease);
