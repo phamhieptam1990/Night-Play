@@ -2,7 +2,7 @@
    Không còn nền TRẮNG + icon ĐEN: vòng tròn kính tối bán trong suốt (rgba(22,17,48,.72) + blur 10px + viền sáng mảnh + bóng + quầng tím trong), icon TRẮNG, ở CẢ giao diện sáng lẫn tối.
    Nút chính (⋯ mở menu) = gradient tím-cam, icon trắng. Cỡ nút = --tap-lg (56px), icon 26-28px. :active co 0.94. Chỉ ~4 phần tử dùng backdrop-filter (nhẹ).
    Pop Play (trẻ em): cùng kiểu nhưng viền dày hơn + quầng màu nhấn của game (--accent) thay tím. Bài đo: scripts/cozygame/check-glass.js. */
-:root{--tap-lg:56px;--gl-bg:rgba(22,17,48,.72);--gl-bd:rgba(255,255,255,.2);--gl-ink:#fff;--gl-glow:rgba(124,92,255,.3);--gl-main:linear-gradient(0deg,#C2410C,#C2410C)}
+:root{--tap-lg:56px;--gl-bg:rgba(84,72,170,.82);--gl-bd:rgba(255,255,255,.42);--gl-ink:#fff;--gl-glow:rgba(124,92,255,.3);--gl-main:linear-gradient(0deg,#C2410C,#C2410C)}
 
 /* MỌI CỠ (điện thoại, iPad, máy tính) + sáng/tối: nút icon trong game cùng kiểu kính tối, icon trắng (GAME_RULES 0a-18). Cỡ chỉ đổi ở khối điện thoại dọc bên dưới. */
 :is(.top .ib,.top .icon-btn,#bBk,#bBack,#homeBtn,#bSkin,#bBoard,#bRe,#restartBtn,#bSnd,#soundBtn,#bHelp,#phBtn,#bLang,#langBtn,#bCam,#bShr,#pauseBtn,#undoBtn,#resetBtn,.skinBtn,button.sk,#hlpX,#bOpts):not(.it){

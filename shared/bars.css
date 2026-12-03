@@ -42,3 +42,10 @@ footer>.bars-pop{left:12px;bottom:calc(100% + 8px);transform-origin:bottom left}
 .bars-pop #langMenu + nav,.bars-pop #langMenu + .bars-sep + nav{margin-top:2px}
 .bars-pop .bars-sep-old{border:0;border-top:1px solid var(--line,#ddd);margin:4px 6px;width:auto}
 @media print{.bars-more,.bars-pop{display:none}}
+/* giao diện tối: nút ⋯ và menu sáng hơn (không còn gần đen), mục đang chọn cam đậm chữ trắng */
+html[data-theme=dark] .bars-more{background:rgba(84,72,170,.9);color:#fff;border-color:rgba(255,255,255,.5);box-shadow:0 4px 14px rgba(0,0,0,.4)}
+html[data-theme=dark] .bars-pop{background:linear-gradient(165deg,#3b3586,#26235c);border-color:rgba(190,170,255,.5);box-shadow:0 18px 50px rgba(0,0,0,.5)}
+html[data-theme=dark] .bars-pop > .ico,html[data-theme=dark] .bars-pop > .back,html[data-theme=dark] .bars-pop > .pill,html[data-theme=dark] .bars-pop > .ns-pill,html[data-theme=dark] .bars-pop nav > a,html[data-theme=dark] .bars-pop nav > button{border-top-color:rgba(255,255,255,.14)!important}
+html[data-theme=dark] .bars-pop .ico svg,html[data-theme=dark] .bars-pop .pill svg{background:rgba(255,255,255,.14);color:#fff}
+html[data-theme=dark] .bars-pop #langMenu{background:rgba(0,0,0,.25)!important}
+html[data-theme=dark] .bars-pop #langMenu button[aria-pressed=true]{background:#db4e0f!important;color:#fff!important}

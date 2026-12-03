@@ -118,7 +118,7 @@ html.np-cc-land.np-cc-home.np-cc-nofab #ccOpen{display:grid}
 html[data-npgrad] #ccRoot .pn{background:linear-gradient(color-mix(in srgb,var(--ccbg) 58%,transparent),color-mix(in srgb,var(--ccbg) 58%,transparent)),var(--npg,var(--ccbg));border-color:color-mix(in srgb,var(--ccac) 55%,transparent)}
 html[data-npgrad] #ccRoot .ml{background:linear-gradient(color-mix(in srgb,var(--ccbg) 72%,transparent),color-mix(in srgb,var(--ccbg) 72%,transparent)),var(--npg,var(--ccbg))}
 html[data-npgrad] #ccRoot .m.act{background:var(--ccfill,var(--ccac));color:var(--ccon,var(--on,#fff))}
-html[data-npgrad] #ccRoot .m.act *{color:var(--on,#fff)}
+html[data-npgrad] #ccRoot .m.act *{color:var(--ccon,var(--on,#fff))}
 html[data-npgrad] #ccRoot .dif .fill{background:var(--ccac)}
 
 /* hàng CHỦ ĐỀ: viên màu gradient, vuốt ngang nếu không vừa */
@@ -343,7 +343,7 @@ html:has(.sheet:not([hidden]),.ov:not([hidden]):not(#ovStart),#hlpOv:not([hidden
 
 /* NÚT LOA đang bật = màu NHẤN của game/giao diện (theo skin/Night Pass), chữ/icon tương phản; tắt = nền kính như nút tròn khác */
 #ccRoot .m.snd.act,#ccRoot .card.bar .m.snd.act{background:var(--ccfill,var(--ccac))!important;color:var(--ccon,var(--on,#fff))!important}
-#ccRoot .m.snd.act svg,#ccRoot .m.snd.act *{color:var(--on,#fff)!important;fill:currentColor}
+#ccRoot .m.snd.act svg,#ccRoot .m.snd.act *{color:var(--ccon,var(--on,#fff))!important;fill:currentColor}
 #ccRoot .m.snd:not(.act){background:color-mix(in srgb,var(--ccink) 16%,var(--ccbg))}
 
 /* đã đóng (mất .in) → KHÔNG chặn chạm dù chưa kịp ẩn (game đang tạm dừng có thể đóng băng hẹn giờ) và ẩn hẳn sau lớp mờ */

@@ -17,7 +17,7 @@ button.ico,.bars-more,#lock,#findFab,.rb{padding:0;line-height:0}
 [data-theme=dark] .ico svg.moon{display:none}
 
 /* CHỈ nút icon tròn/vuông; MỤC MENU ⋯ (.bars-pop *) bị loại bằng :not(.bars-pop *) — kiểu mục menu nằm ở bars.css (GAME_RULES 0a-18). NÚT ICON KÍNH TỐI Night Pass cho trang cổng / hub /play/ / Chơi cùng lúc, MỌI cỡ, sáng + tối (GAME_RULES 0a-18; game: shared/glass.css). Không đổi cỡ/căn lề; icon trắng (cả thẻ <a> không còn xanh liên kết). */
-:root{--gl-bg:rgba(22,17,48,.72);--gl-bd:rgba(255,255,255,.2);--gl-glow:rgba(124,92,255,.3);--gl-main:linear-gradient(0deg,#C2410C,#C2410C)}
+:root{--gl-bg:rgba(84,72,170,.82);--gl-bd:rgba(255,255,255,.42);--gl-glow:rgba(124,92,255,.3);--gl-main:linear-gradient(0deg,#C2410C,#C2410C)}
 :is(.ico,a.ico,button.ico,#findFab,#lock,.rb,.np-btn):not(.pri):not(.on):not(.bars-pop *){
   background:var(--gl-bg)!important;background-image:none!important;color:#fff!important;border:1px solid var(--gl-bd)!important;
   box-shadow:0 4px 14px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 14px var(--gl-glow)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);text-shadow:none}

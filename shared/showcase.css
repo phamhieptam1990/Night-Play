@@ -150,7 +150,7 @@ html[data-app=popplay] .sc-play{background:#E8500F;box-shadow:0 4px 0 #A83A08}
 }
 /* mũi tên đổi game: chỉ khi có chuột (cảm ứng vuốt ngang trên sân khấu) */
 .sc-nav{position:absolute;z-index:3;top:50%;width:44px;height:44px;margin-top:-22px;padding:0;border-radius:50%;display:none;place-items:center;cursor:pointer;color:#fff;
-  background:var(--gl-bg,rgba(22,17,48,.72));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.28);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+  background:var(--gl-bg,rgba(84,72,170,.82));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.28);box-shadow:0 4px 14px rgba(0,0,0,.35)}
 .sc-nav svg{width:22px;height:22px}
 .sc-prev{left:calc(46% + 8px)}.sc-next{right:10px}
 @media (hover:hover) and (pointer:fine){.sc-nav{display:grid}}
