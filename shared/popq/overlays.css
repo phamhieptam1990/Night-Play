@@ -6,7 +6,7 @@
 @keyframes shake{20%{transform:translateX(-1.4cqw)}40%{transform:translateX(1.4cqw)}60%{transform:translateX(-1cqw)}80%{transform:translateX(1cqw)}}
 .ctl{flex:none;display:flex;gap:4cqw;align-items:center;justify-content:center;padding:2cqw 3cqw;background:color-mix(in srgb,var(--sp) 86%,transparent);z-index:1}
 .ib2{width:13cqw;height:13cqw;border-radius:50%;background:var(--panel);color:var(--ink);box-shadow:var(--shadow);font-size:6cqw;display:grid;place-items:center;
-  flex:none;min-width:38px;min-height:38px}.ib2.main{width:17cqw;height:17cqw;font-size:8cqw;background:var(--accent);color:var(--on-accent)}
+  flex:none;min-width:38px;min-height:38px}.ib2.main{width:17cqw;height:17cqw;font-size:8cqw;background:var(--fill,var(--accent));color:var(--on-fill,var(--on-accent))}
 .ib2:active{transform:scale(.92)}.ib2:disabled{opacity:.4}
 .ib,.ib2{border:1.5px solid color-mix(in srgb,currentColor 42%,transparent)!important}
 .toast{position:absolute;left:4cqw;right:4cqw;bottom:24cqw;top:auto;transform:none;width:auto;max-width:none;z-index:9;display:flex;align-items:center;gap:3cqw;
@@ -27,7 +27,7 @@
 .reward{font-size:20cqw;line-height:1;animation:newpop .9s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes newpop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
 .row{display:flex;gap:2.6cqw;flex-wrap:wrap;justify-content:center}
-.btnbig{background:var(--accent);color:var(--on-accent);border-radius:999px;padding:2.6cqw 7cqw;font-size:var(--fs-btn,18px);font-weight:800;
+.btnbig{background:var(--fill,var(--accent));color:var(--on-fill,var(--on-accent));border-radius:999px;padding:2.6cqw 7cqw;font-size:var(--fs-btn,18px);font-weight:800;
   box-shadow:0 1.2cqw 0 color-mix(in srgb,var(--accent) 55%,#000)}
 .ghost{background:var(--panel);color:var(--ink);border-radius:999px;padding:2.2cqw 5cqw;font-size:var(--fs-btn,18px);font-weight:800;box-shadow:var(--shadow)}
 .near{margin:0;text-align:center;font:800 var(--fs-body,17px)/1.25 var(--display);color:var(--accent);padding:1.6cqw 4cqw;border-radius:4cqw;

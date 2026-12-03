@@ -44,7 +44,7 @@ a.mark{min-height:44px;text-decoration:none;color:inherit}a.mark:hover span{colo
 .tools{position:relative;display:flex;gap:10px;align-items:center}
 .ico{width:44px;height:44px;border-radius:50%;background:var(--panel);box-shadow:var(--shadow);display:grid;place-items:center}
 .ico svg{width:22px;height:22px}
-.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap;box-shadow:var(--shadow)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;background:var(--fill,var(--accent));color:var(--on-fill,var(--on-accent));font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap;box-shadow:var(--shadow)}
 .pill svg{width:20px;height:20px;flex:none}
 @media (max-width:520px){.pill{width:44px;padding:0}.pill span{display:none}}
 .sun{display:none}[data-theme=dark] .sun{display:block}[data-theme=dark] .moon{display:none}
@@ -55,7 +55,7 @@ a.mark{min-height:44px;text-decoration:none;color:inherit}a.mark:hover span{colo
 /* Ngôn ngữ: công tắc VI | EN luôn hiện, một chạm là đổi (thay cho nút địa cầu + danh sách thả xuống) */
 #langMenu{position:static;display:inline-flex;min-width:0;width:auto;padding:3px;border-radius:22px;background:var(--panel);box-shadow:var(--shadow);top:auto;right:auto}
 #langMenu button{display:inline-block;width:auto;height:38px;padding:0 14px;border-radius:19px;background:none;color:var(--muted);font-size:15px;font-weight:800;text-align:center}
-#langMenu button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+#langMenu button[aria-pressed=true]{background:var(--fill,var(--accent));color:var(--on-fill,var(--on-accent))}
 @media (max-width:520px){#langMenu button{padding:0 11px;height:34px;font-size:14px}}
 /* ===== HUB = ỨNG DỤNG, KHÔNG PHẢI LANDING: một màn hình, không cuộn (GAME_RULES 0a). Hệ quỹ đạo dùng chung với landing (shared/orbit.css + shared/orbit.js). ===== */
 html,body{background:var(--bg)}body{background:transparent}
@@ -72,7 +72,7 @@ html[data-theme=dark] .hubsys .orbstage{background:radial-gradient(circle at 50%
 .side{flex:none;width:100%;min-width:0;max-width:560px;display:grid;gap:clamp(6px,1.4dvh,14px);justify-items:center;text-align:center}
 h1{margin:0;font-size:clamp(22px,min(6vw,3.8dvh),44px);line-height:1.1;letter-spacing:-.6px;font-weight:800}
 .sub{margin:0;color:var(--ink2);font-size:clamp(14px,2dvh,17px);max-width:34em}
-.joinpill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;background:var(--accent);color:var(--on-accent,#fff);font-weight:800;font-size:14px;text-decoration:none;box-shadow:var(--shadow);border:0;cursor:pointer}.joinpill{transition:transform .18s,box-shadow .18s,filter .18s}
+.joinpill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;background:var(--fill,var(--accent));color:var(--on-fill,var(--on-accent));font-weight:800;font-size:14px;text-decoration:none;box-shadow:var(--shadow);border:0;cursor:pointer}.joinpill{transition:transform .18s,box-shadow .18s,filter .18s}
 @media (hover:hover){.joinpill:hover{transform:translateY(-2px) scale(1.05);box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 55%,transparent);filter:brightness(1.1)}}
 .joinpill:active{transform:scale(.96);filter:brightness(.95)}
 @media (prefers-reduced-motion:reduce){.joinpill{transition:none}.joinpill:hover{transform:none}}.side .joinpill{justify-self:start;align-self:flex-start}.joinpill:focus-visible{outline:3px solid var(--accent);outline-offset:3px}

@@ -23,7 +23,7 @@
 .np-ok{background:color-mix(in srgb,#2fbf71 22%,var(--panel));border-color:#2fbf71}
 .np-top ol{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
 .np-top li{display:flex;align-items:center;gap:8px;min-height:28px;font-weight:700;font-size:13.5px}
-.np-top li i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);font:800 12px/1 var(--font);font-style:normal}
+.np-top li i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--fill,var(--accent));color:var(--on-fill,var(--on-accent));font:800 12px/1 var(--font);font-style:normal}
 .np-top li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .np-top li b{font-weight:800}
 .np-note{margin:8px 0 0;color:var(--muted);font-size:12.5px;font-weight:600}
@@ -31,7 +31,7 @@
 .np-acts .np-btn{padding:0 8px;gap:6px;font-size:13px;white-space:nowrap}
 .np-btn svg{width:20px;height:20px;flex:none;color:var(--accent)}
 .np-btn:hover,.np-btn:focus-visible{background:color-mix(in srgb,var(--accent) 14%,var(--panel));outline:none}
-.np-btn.pri{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}.np-btn.pri svg{color:var(--on-accent)}
+.np-btn.pri{background:var(--fill,var(--accent));color:var(--on-fill,var(--on-accent));border-color:var(--accent)}.np-btn.pri svg{color:var(--on-accent)}
 .np-link{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:6px;border-radius:99px;font-weight:800;font-size:13.5px;color:var(--accent);text-decoration:none;border:2px solid transparent}
 .np-link:hover,.np-link:focus-visible{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));outline:none}
 .np-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
@@ -41,7 +41,7 @@
 .np-res .np-t b{font-size:14px}
 .np-res .np-t small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:2px}
 .np-res .np-play{display:none}   /* cả thẻ là vùng bấm; bỏ nút ▶ riêng để chữ không bị bóp (cột 240px) */
-.np-play{flex:none;width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center}.np-play svg{width:20px;height:20px}
+.np-play{flex:none;width:44px;height:44px;border-radius:50%;background:var(--fill,var(--accent));color:var(--on-fill,var(--on-accent));display:grid;place-items:center}.np-play svg{width:20px;height:20px}
 .np-sug{display:block;position:relative}
 .np-sl-track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x;border-radius:18px}
 .np-sl-track::-webkit-scrollbar{display:none}

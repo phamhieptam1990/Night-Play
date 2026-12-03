@@ -146,7 +146,7 @@ html:not([data-theme=dark]) #ovStart #stH{color:#2b2064}
 /* HÀNG CHỌN ĐỘ KHÓ (Pop): BỎ khung viền/nền bao quanh và gạch màu dưới từng nút; 3 nút rời nhau, nền nhạt, nút đang chọn = màu nhấn đặc */
 html:root #home .lvs,html:root .lvs{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;gap:8px!important}
 html:root .lvs .lvb,html:root .lvs .lv{border:0!important;border-bottom:0!important;box-shadow:none!important;background:rgba(255,255,255,.14)!important;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:999px}
-html:root .lvs .lvb.on,html:root .lvs .lv.on{background:var(--accent)!important;color:var(--on-accent,#fff)!important}
+html:root .lvs .lvb.on,html:root .lvs .lv.on{background:var(--fill,var(--accent))!important;color:var(--on-fill,var(--on-accent))!important}
 html[data-theme=light]:root .lvs .lvb:not(.on){background:rgba(255,255,255,.85)!important}
 
 /* NÚT 🎨 CHỌN GIAO DIỆN trong thẻ Pop: nền TRẮNG KEM + viền violet (nền cam chọi với thẻ cam/nâu → xấu); ở cả theme sáng lẫn tối */
