@@ -190,7 +190,23 @@ const BARE = {
     HEART,
   ),
 };
+/* Bộ glyph đơn sắc (trắng, nét dày 5, đầu tròn) cho các nút trên nền gradient: màn gọi của Học thử. Tô màu bằng CSS (nền nút), không có gradient/bóng. */
+const GL = (d) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${d}</g></svg>\n`;
+const GLYPH = {
+  "g-mic": GL('<rect x="24" y="9" width="16" height="28" rx="8"/><path d="M16 30c0 10 7 17 16 17s16-7 16-17M32 47v9M24 56h16"/>'),
+  "g-chat": GL('<path d="M13 14h38a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H31l-12 10V44h-6a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z"/><path d="M22 25h20M22 34h11"/>'),
+  "g-speaker": GL('<path d="M10 24h10l14-11v38L20 40H10z"/><path d="M43 23c4 5 4 13 0 18M50 16c8 9 8 23 0 32"/>'),
+  "g-mute": GL('<path d="M10 24h10l14-11v38L20 40H10z"/><path d="M43 24l14 16M57 24L43 40"/>'),
+  "g-bulb": GL('<path d="M32 8a16 16 0 0 0-9 29c2 2 3 4 3 7h12c0-3 1-5 3-7A16 16 0 0 0 32 8z"/><path d="M26 52h12M28 58h8"/>'),
+  "g-speed": GL('<path d="M10 46a22 22 0 1 1 44 0"/><path d="M32 46l10-14"/>'),
+  "g-scene": GL('<path d="M12 22h34M38 12l10 10-10 10M52 42H18M26 32l-10 10 10 10"/>'),
+  "g-stop": GL('<rect x="16" y="16" width="32" height="32" rx="7"/>'),
+};
 let n = 0;
+Object.keys(GLYPH).forEach((k) => {
+  fs.writeFileSync(path.join(OUT, k + ".svg"), GLYPH[k]);
+  n++;
+});
 Object.keys(TILE).forEach((k) => {
   fs.writeFileSync(path.join(OUT, k + ".svg"), tile(k));
   n++;

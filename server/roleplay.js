@@ -2,7 +2,7 @@
 /* AI NHẬP VAI luyện nói (Học thử ngay của Ngoại Ngữ): docs/PLAN-NGOAINGU-HOC-THU-AI-NHAP-VAI.md mục 4.2, 4.3, 4.5, 6.
    - Khoá chỉ từ env ANTHROPIC_API_KEY. Thiếu khoá / ROLEPLAY_ENABLED=off / hết trần chi phí / lỗi AI -> mã không-2xx kèm {fallback:true}
      để trình duyệt chuyển sang kịch bản cố định.
-   - Env tuỳ chọn: ROLEPLAY_SESSIONS_PER_DAY (3), ROLEPLAY_TURNS_PER_HOUR (30), ROLEPLAY_DAILY_CAP (3000 đơn vị/ngày; lượt=1, báo cáo=4).
+   - Env tuỳ chọn: ROLEPLAY_FREE_MINUTES (10 phút/ngày miễn phí; 1 phút ≈ ROLEPLAY_TURNS_PER_MIN=2 lượt, trần lượt/ngày/IP; gói trả phí truyền opts.minutesOf), ROLEPLAY_TURNS_PER_HOUR (30), ROLEPLAY_DAILY_CAP (3000 đơn vị/ngày; lượt=1, báo cáo=4).
    - Lọc nghiêm đầu vào/đầu ra (trẻ <13): roleplay-filter.js. Prompt: roleplay-prompts.js. Validator: roleplay-check.js.
    - KHÔNG lưu hội thoại; chỉ log số liệu ẩn danh (độ dài, độ trễ, mã). */
 const F = require("./roleplay-filter");
@@ -11,21 +11,17 @@ const V = require("./roleplay-check");
 const { callClaude, streamClaude } = require("./roleplay-llm");
 const { turnEvents } = require("./roleplay-stream");
 
-let SCENARIOS = {};
-try {
-  for (const s of require("../landing/ngoaingu/data/roleplay/scenarios.json").scenarios) SCENARIOS[s.id] = s;
-} catch (e) {
-  console.error("roleplay: không đọc được scenarios.json");
-}
+const S = require("./roleplay-scenes");   // bối cảnh dựng từ kho tình huống (nguồn duy nhất) + "free-chat"
 
 const fb = (out, status, reason) => out(status, { fallback: true, error: reason });
 const roleOf = (x) => (x && (x.r === "a" || x.role === "assistant") ? "assistant" : "user");
 const textOf = (x) => (x && (typeof x.t === "string" ? x.t : typeof x.content === "string" ? x.content : typeof x.text === "string" ? x.text : "")) || "";
 
 /* bối cảnh: ưu tiên scenarioId (dữ liệu tin cậy); tương thích cũ: brief do trình duyệt gửi - phải qua lọc như văn bản người dùng */
-function pickScenario(body) {
+function pickScenario(body, level) {
   const id = String(body.scenarioId || "");
-  if (SCENARIOS[id]) return SCENARIOS[id];
+  const sc = S.get(id, level);
+  if (sc) return sc;
   const b = body.brief;
   if (!id && b && typeof b === "object") {
     const parts = [b.title, b.situation, b.role].map((x) => F.checkInput(String(x || "").slice(0, 200)));
@@ -73,21 +69,22 @@ module.exports = function install({ route, out, limited, env, ipHash }, opts = {
   const wantsSse = (body, headers) => body.stream === true || /text\/event-stream/.test(String((headers && headers.accept) || ""));
   const reply200 = (body, headers, r) => (wantsSse(body, headers) ? out(200, sse(r.reply, r), "text/event-stream; charset=utf-8") : out(200, r));
 
+  /* trạng thái công khai (không dữ liệu cá nhân): trình duyệt biết AI có sẵn không để thẻ "Trò chuyện tự do" báo rõ cần AI */
+  route("GET", /^\/api\/roleplay\/status$/, async () => out(200, { ai: !ready() }));
+
   route("POST", /^\/api\/roleplay\/turn$/, async ({ body, ip, headers }) => {
     const t0 = Date.now(), why = ready();
     if (why) return fb(out, 503, why);
     if (body.lang && body.lang !== "en") return out(400, { fallback: true, error: "lang" });
-    const sc = pickScenario(body);
+    const level = Object.hasOwn(P.LEVELS, body.level) ? body.level : "A2";
+    const sc = pickScenario(body, level);
     if (!sc) return out(400, { fallback: true, error: "scenario" });
-    const level = P.LEVELS[body.level] ? body.level : "A2";
     const who = hash(ip);
     if (await limited("rp:t:" + who, num("ROLEPLAY_TURNS_PER_HOUR", 30), 3600000)) return out(429, { fallback: true, error: "rate_limited" });
 
     const hist = cleanHistory(body.history);
     let userText = body.userText;
     if (userText == null && hist.length && hist[hist.length - 1].role === "user") userText = hist.pop().content;   // tương thích cũ: lượt người học nằm cuối history
-    const isStart = !hist.length;
-    if (isStart && (await limited("rp:s:" + who, num("ROLEPLAY_SESSIONS_PER_DAY", 3), 86400000))) return out(429, { fallback: true, error: "session_limit" });
 
     if (userText == null || userText === "") {   // mở đầu phiên: lời chào có sẵn của nhân vật, không tốn LLM
       if (hist.length) return out(400, { fallback: true, error: "empty" });
@@ -103,6 +100,10 @@ module.exports = function install({ route, out, limited, env, ipHash }, opts = {
     }
     const turns = hist.filter((m) => m.role === "user").length + 1;
     if (turns > P.MAX_TURNS + 1) return reply200(body, headers, { reply: "Great job today! See you next time.", done: true });
+    /* hạn mức theo thời gian/ngày: phút (mặc định miễn phí 10; gói trả phí 30/60/120 qua opts.minutesOf(headers)) × số lượt mỗi phút ≈ trần lượt/ngày/IP.
+       Trình duyệt tự đếm phút hiển thị; đây là trần cứng ở server nếu client bị xoá/giả. */
+    const mins = Math.max(1, +(opts.minutesOf ? await opts.minutesOf(headers) : 0) || num("ROLEPLAY_FREE_MINUTES", 10));
+    if (await limited("rp:d:" + who, Math.ceil(mins * num("ROLEPLAY_TURNS_PER_MIN", 2)), 86400000)) return out(429, { fallback: true, error: "time_limit", minutes: mins });
     if (!(await budget(1))) return fb(out, 503, "budget");
 
     const messages = hist.concat([{ role: "user", content: ci.text }]);
@@ -138,9 +139,9 @@ module.exports = function install({ route, out, limited, env, ipHash }, opts = {
   route("POST", /^\/api\/roleplay\/report$/, async ({ body, ip }) => {
     const t0 = Date.now(), why = ready();
     if (why) return fb(out, 503, why);
-    const sc = pickScenario(body);
+    const level = Object.hasOwn(P.LEVELS, body.level) ? body.level : "A2";
+    const sc = pickScenario(body, level);
     if (!sc) return out(400, { fallback: true, error: "scenario" });
-    const level = P.LEVELS[body.level] ? body.level : "A2";
     if (await limited("rp:r:" + hash(ip), 8, 3600000)) return out(429, { fallback: true, error: "rate_limited" });
     const hist = cleanHistory(body.history);
     const learner = hist.filter((m) => m.role === "user" && m.content !== "(start the scene)").map((m) => m.content);

@@ -27,6 +27,7 @@ export function report(root, t, lang, d, sit, ui, on) {
     bars.append(bar(t("rp.vocab"), r.scores.vocab), bar(t("gra"), r.scores.grammar), bar(t("flu"), r.scores.fluency));
     w.appendChild(bars);
     if (r.summary) w.appendChild(el("p", "rp-sum", r.summary));
+    if (r.level) w.appendChild(el("p", "ng-hint rp-est", t("rp.estLevel", { l: r.level })));
     if (r.mistakes.length) {
       const s = el("section", "rp-blk");
       s.appendChild(el("h4", "", t("rp.mist")));
@@ -65,7 +66,7 @@ export function report(root, t, lang, d, sit, ui, on) {
   else w.appendChild(el("p", "ng-hint", t("rp.noReport", { n: d.lines || 0 })));
   w.appendChild(el("p", "ng-est", t("rp.ai")));
   const row = el("div", "ng-actions"),
-    again = el("button", "ng-btn", t("rp.other")),
+    again = el("button", "ng-btn", t("rp.playOn")),
     go = el("a", "ng-btn go", t("rp.cta"));
   again.type = "button";
   again.onclick = on;

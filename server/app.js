@@ -217,9 +217,10 @@ const out = (status, body, type) => ({ status, body, type });   // type: trả v
 
 route("POST", /^\/api\/orders$/, async ({ body, ip }) => {
   if (await limited("o:" + ip, 10)) return out(429, { error: "rate_limited" });
-  const isLearn = body.product === "learn";
-  if (isLearn && !learn.on()) return out(404, { error: "learn_off" });
-  const plan = isLearn ? learn.plans()[body.plan] : PLANS[body.plan];   // Plus: gói learn_* ở server/learn.js; game: PLANS (id learn_* không có ở đây nên không lẫn)
+  const product = body.product === "learn" ? "learn" : body.product === "ngai" ? "ngai" : "game";
+  if (product === "learn" && !learn.on()) return out(404, { error: "learn_off" });
+  if (product === "ngai" && !ngai.on()) return out(404, { error: "ngai_off" });
+  const plan = product === "learn" ? learn.plans()[body.plan] : product === "ngai" ? ngai.plans()[body.plan] : PLANS[body.plan];   // mỗi sản phẩm một bảng giá (id learn_* / ngai* không lẫn với game)
   const email = normEmail(body.email);
   if (!plan) return out(400, { error: "bad_plan" });
   if (!validEmail(email)) return out(400, { error: "bad_email" });
@@ -231,12 +232,12 @@ route("POST", /^\/api\/orders$/, async ({ body, ip }) => {
       order = await db.tx(async c => {
         const userId = await userIdForEmail(c, email, true);
         const { rows: [o] } = await c.query(
-          isLearn
-            ? `insert into orders(id, code, user_id, email, plan, amount, method, expires_at, product)
-               values ($1, $2, $3, $4, $5, $6, $7, now() + make_interval(mins => $8), 'learn') returning code, expires_at`
-            : `insert into orders(id, code, user_id, email, plan, amount, method, expires_at)
-               values ($1, $2, $3, $4, $5, $6, $7, now() + make_interval(mins => $8)) returning code, expires_at`,
-          [id, newCode(), userId, email, body.plan, plan.amount, method, CFG.orderTtlMin]);
+          product === "game"
+            ? `insert into orders(id, code, user_id, email, plan, amount, method, expires_at)
+               values ($1, $2, $3, $4, $5, $6, $7, now() + make_interval(mins => $8)) returning code, expires_at`
+            : `insert into orders(id, code, user_id, email, plan, amount, method, expires_at, product)
+               values ($1, $2, $3, $4, $5, $6, $7, now() + make_interval(mins => $8), $9) returning code, expires_at`,
+          product === "game" ? [id, newCode(), userId, email, body.plan, plan.amount, method, CFG.orderTtlMin] : [id, newCode(), userId, email, body.plan, plan.amount, method, CFG.orderTtlMin, product]);
         return o;
       });
     } catch (e) { if (!(e.code === "23505" && /code/.test(e.constraint || ""))) throw e; }   // trùng mã → thử mã khác
@@ -262,7 +263,7 @@ route("GET", /^\/api\/orders\/([a-f0-9]{32})$/, async ({ m, headers }) => {
         if (!r.rowCount) return out(200, { ...base, token: null, claimed: true });
       } catch (e) { if (!noTable(e)) throw e; }
     }
-    return out(200, { ...base, ...(await issueToken(o.user_id, ms(o.exp), o.plan, headers["x-device-pub"], learn.isLearnPlan(o.plan) ? "learn" : undefined)) });
+    return out(200, { ...base, ...(await issueToken(o.user_id, ms(o.exp), o.plan, headers["x-device-pub"], learn.isLearnPlan(o.plan) ? "learn" : ngai.isNgaiPlan(o.plan) ? "ngai" : undefined)) });
   }
   if (Date.now() > ms(o.expires_at)) return out(200, { status: "expired" });
   return out(200, { status: "pending" });
@@ -295,12 +296,13 @@ route("POST", /^\/api\/webhook\/sepay$/, async ({ headers, body }) => {
       `insert into txs(id, amount, content, account, order_id, result, raw) values ($1, $2, $3, $4, $5, $6, $7)
        on conflict (id) do nothing returning id`,
       [txId, amount, content.slice(0, 200), account, order && result !== "wrong_account" ? order.id : null, result, JSON.stringify(body).slice(0, 4000)]);
-    if (ins.rowCount === 1 && result === "granted") await (learn.isLearnPlan(order.plan) ? learn.grant(c, order, txId) : grant(c, order, txId));
+    if (ins.rowCount === 1 && result === "granted") await (learn.isLearnPlan(order.plan) ? learn.grant(c, order, txId) : ngai.isNgaiPlan(order.plan) ? ngai.grant(c, order, txId) : grant(c, order, txId));
   });
   return out(200, { success: true });
 });
 
 route("GET", /^\/api\/pass$/, async ({ headers, query }) => {
+  if (query.get("product") === "ngai") return ngai.passRoute(headers);   // Gói AI Ngoại Ngữ: token a:"ngai", bảng ng_passes
   if (query.get("product") === "learn") return learn.passRoute(headers);   // Học Vui Plus: token a:"learn", bảng learn_passes
   const t = readToken(bearerOf(headers));
   if (!t) return out(401, { active: false, reason: "token" });
@@ -1192,7 +1194,8 @@ route("GET", /^\/api\/health$/, async () => {
 /* ===== ĐIỂM VÀO ===== */
 /* Mã sự kiện 6 số (server/events.js): người chơi nhập mã → dùng các giao diện admin đã tích trong khoảng ngày của sự kiện */
 const learn = require("./learn")({ route, out, limited, noTable, db, readToken, deviceVerdict, ctxOf, bearerOf, issueToken, userIdForEmail: (c, e, create) => userIdForEmail(c, e, create), normEmail, validEmail, env });
-require("./roleplay")({ route, out, limited, env, ipHash });   // AI nhập vai luyện nói (Học thử ngay của Ngoại Ngữ); khoá ANTHROPIC_API_KEY; thiếu khoá hoặc ROLEPLAY_ENABLED=off thì báo fallback
+const ngai = require("./ngai")({ route, out, noTable, db, readToken, deviceVerdict, ctxOf, bearerOf, env });   // gói AI Ngoại Ngữ (NGAI=on mới bán)
+require("./roleplay")({ route, out, limited, env, ipHash }, { minutesOf: ngai.minutesOf });   // AI nhập vai luyện nói (Học thử ngay của Ngoại Ngữ); khoá ANTHROPIC_API_KEY; thiếu khoá hoặc ROLEPLAY_ENABLED=off thì báo fallback
 require("./parent-pw")({ route, out, db, limited, ipHash, sendMail, hmac, safeEq, normEmail, validEmail });   // đặt lại mật khẩu phụ huynh bằng mã email
 const events = require("./events")({ route, out, limited, hmac, safeEq, ipHash, adminGuard, noTable, b64u, db });
 async function handle({ method, pathname, query = new URLSearchParams(), headers = {}, bodyText = "", ip = "" }) {

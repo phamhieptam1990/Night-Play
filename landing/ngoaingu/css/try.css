@@ -26,92 +26,15 @@
 .rp-beta {
   margin: -8px 0 0;
 }
-.rp-lv {
-  display: grid;
+.rp-lv.pl-plans {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  max-width: 460px;
 }
-.rp-chip {
-  all: unset;
-  box-sizing: border-box;
-  cursor: pointer;
-  display: grid;
-  gap: 2px;
+.rp-lv .pl-plan {
   justify-items: center;
-  padding: 10px 6px;
-  min-height: 56px;
-  border-radius: 12px;
-  background: var(--panel);
-  border: 1px solid var(--line);
   text-align: center;
 }
-.rp-chip b {
-  font-size: 17px;
-}
-.rp-chip span {
-  white-space: nowrap;
-  font-size: 12.5px;
-  color: var(--ink2);
-}
-.rp-chip.on {
-  border: 2px solid var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, var(--panel));
-}
-.rp-chip:focus-visible,
-.rp-scene:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
-}
-.rp-scenes {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
-  gap: 10px;
-}
-.rp-scene {
-  all: unset;
-  box-sizing: border-box;
-  cursor: pointer;
-  position: relative;
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
-  column-gap: 12px;
-  align-items: center;
-  padding: 12px;
-  border-radius: 14px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  transition:
-    transform 0.18s,
-    border-color 0.18s,
-    box-shadow 0.18s;
-}
-.rp-scene:hover {
-  transform: translateY(-3px);
-  border-color: var(--accent);
-  box-shadow: 0 12px 24px color-mix(in srgb, var(--accent) 20%, transparent);
-}
-.rp-scene .ic {
-  grid-row: 1 / 3;
-}
-.rp-scene b {
-  font-size: 16px;
-  line-height: 1.25;
-  padding-right: 22px; /* chừa chỗ cho nhãn trình độ góc phải */
-}
-.rp-scene small {
-  color: var(--ink2);
-  font-size: 12.5px;
-  line-height: 1.35;
-}
-.rp-scene em {
-  position: absolute;
-  right: 10px;
-  top: 8px;
-  font-style: normal;
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--muted);
+.rp-lv .pl-plan b {
+  font-size: 18px;
 }
 .rp-priv {
   margin: 0;
@@ -262,9 +185,6 @@
   .rp-lv {
     gap: 6px;
   }
-  .rp-chip span {
-    font-size: 11.5px;
-  }
   .rp-report .ng-actions {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -282,18 +202,6 @@
   .rp-turn {
     font-size: 12px;
     white-space: nowrap;
-  }
-  .rp-scene {
-    grid-template-columns: 40px minmax(0, 1fr);
-    column-gap: 10px;
-    padding: 10px;
-  }
-  .rp-scene .ic {
-    width: 40px;
-    height: 40px;
-  }
-  .rp-chip {
-    padding: 8px 4px;
   }
   /* >= 16px: dưới mức này iOS Safari tự phóng to trang khi bấm vào ô nhập và làm lệch/cắt bên phải */
   .rp-ctl .ng-input {
@@ -339,7 +247,6 @@ body.trypg {
   overflow-x: clip;
 }
 body.trypg .pl-body,
-body.trypg .pl-wrap,
 body.trypg .pl-app,
 .tp-app,
 .rp-setup,
@@ -348,19 +255,10 @@ body.trypg .pl-app,
 .rp-log,
 .rp-ctl,
 .rp-report,
-.rp-scenes,
 .rp-lv {
   min-width: 0;
   max-width: 100%;
-  grid-template-columns: minmax(0, 1fr);
 }
-.rp-lv {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-.rp-scenes {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
-}
-.rp-scene,
 .rp-b,
 .rp-blk,
 .rp-head b {
@@ -371,3 +269,38 @@ body.trypg .pl-app,
   min-width: 0;
 }
 .rp-note{display:block;margin-top:6px;opacity:.85}
+
+/* thẻ bối cảnh gọn như hàng của Kho từ vựng: icon trái, tiêu đề + mô tả phải */
+.vs-topics.rp-scenes {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 10px;
+}
+.rp-scenes .vs-topic {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  row-gap: 2px;
+  align-items: center;
+  align-content: center;
+  justify-items: start;
+  text-align: left;
+  min-height: 76px;
+  padding: 10px 12px;
+}
+.rp-scenes .vs-topic .vs-ic {
+  grid-row: 1 / 3;
+  margin: 0;
+}
+.rp-scenes .vs-topic b {
+  font-size: 16px;
+  line-height: 1.25;
+}
+.rp-scenes .vs-topic small {
+  font-size: 12.5px;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

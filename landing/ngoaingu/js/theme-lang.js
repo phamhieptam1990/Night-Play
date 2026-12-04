@@ -83,7 +83,44 @@
     nav.id = "ngNav";
     btn.innerHTML =
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
-    tools.insertBefore(btn, tools.firstChild);
+    tools.appendChild(btn);   // nút ☰ nằm sát PHẢI thanh trên (sau nút Học thử ngay)
+    /* Đổi ngôn ngữ + sáng/tối nằm TRONG menu thả xuống khi menu gom (≥ vừa chỗ thì giữ 2 nút ở thanh trên; CSS: nav-icons.css) */
+    var langA = d.querySelector(".top .tools a.lang"),
+      themeB = d.getElementById("themeBtn"),
+      vi = lang === "vi",
+      isDark = function () {
+        return root.dataset.theme === "dark";
+      };
+    if (langA) {
+      var li = d.createElement("a");
+      li.className = "ng-mi ng-mi-lang";
+      li.href = langA.getAttribute("href");
+      li.setAttribute("hreflang", langA.getAttribute("hreflang") || "");
+      li.setAttribute("data-set-lang", langA.getAttribute("data-set-lang") || "");
+      li.textContent = langA.getAttribute("aria-label") || langA.textContent;
+      nav.appendChild(li);
+      li.addEventListener("click", function () {
+        if (location.search) li.href = li.getAttribute("href").split("?")[0] + location.search;
+        try {
+          localStorage.setItem("lang", li.getAttribute("data-set-lang"));
+          sessionStorage.setItem("lsel", "1");
+        } catch (e) {}
+      });
+    }
+    if (themeB) {
+      var ti = d.createElement("button");
+      ti.type = "button";
+      ti.className = "ng-mi ng-mi-theme";
+      var paintT = function () {
+        ti.textContent = isDark() ? (vi ? "Giao diện sáng" : "Light theme") : vi ? "Giao diện tối" : "Dark theme";
+      };
+      ti.addEventListener("click", function () {
+        themeB.click();
+        paintT();
+      });
+      paintT();
+      nav.appendChild(ti);
+    }
     var setMenu = function (o) {
       nav.classList.toggle("open", o);
       btn.setAttribute("aria-expanded", o ? "true" : "false");

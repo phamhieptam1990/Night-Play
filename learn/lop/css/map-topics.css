@@ -26,6 +26,8 @@
 .acts2{display:flex;gap:10px;margin-top:10px}
 .cta{flex:1;min-height:50px;padding:0 16px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;text-decoration:none;
   color:#0b1020;background:linear-gradient(90deg,var(--k1),var(--k2))}
+:root[data-theme="light"] .cta:not(.ghost){color:#fff;text-shadow:0 1px 3px rgba(60,20,40,.45)}   /* giao diện sáng: chữ nút Chơi màu trắng */
+@media (prefers-color-scheme:light){:root:not([data-theme]) .cta:not(.ghost){color:#fff;text-shadow:0 1px 3px rgba(60,20,40,.45)}}
 .cta.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
 .more{flex:none;min-height:50px;padding:0 16px;border-radius:99px;display:inline-flex;align-items:center;font-weight:900;font-size:14px;text-decoration:none;color:var(--ink);
   border:2px solid var(--line);background:var(--panel)}

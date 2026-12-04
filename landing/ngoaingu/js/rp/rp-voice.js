@@ -1,0 +1,302 @@
+/* Giọng cho hội thoại AI nhập vai: (1) hàng đợi đọc theo câu khi chữ đang stream, không đọc chồng; (2) "chế độ gọi": micro tự mở sau khi AI đọc xong,
+   tự gửi khi người học im lặng, tạm tắt khi AI đang đọc. Logic tách câu/hàng đợi là hàm thuần (test: scripts/ngoaingu/test-rp-voice.js). */
+import * as Speech from "../learn/speech.js";
+
+const END = /[.!?…]+["')\]”’]*(?=\s)|[。！？]+["')\]”’」』]*|\n+/g;
+const ABBR = /\b(?:mr|mrs|ms|dr|prof|st|sr|jr|vs|etc|no|e\.g|i\.e)\.$/i;
+const LONG = 140;
+
+/* Cắt phần đã đủ câu khỏi bộ đệm. final=true: phần còn lại cũng thành câu. Trả { sents, rest }. Câu quá ngắn (<4 ký tự) gộp với câu sau. */
+export function splitSentences(buf, final) {
+  const sents = [];
+  let from = 0,
+    m;
+  END.lastIndex = 0;
+  while ((m = END.exec(buf))) {
+    const cut = m.index + m[0].length,
+      piece = buf.slice(from, cut);
+    if (ABBR.test(piece.trim()) || piece.trim().length < 4) continue;
+    sents.push(piece.trim());
+    from = cut;
+  }
+  let rest = buf.slice(from);
+  while (rest.length > LONG) {   // không có dấu câu mà dài: ngắt ở dấu phẩy/khoảng trắng gần cuối
+    const k = Math.max(rest.lastIndexOf(", ", LONG), rest.lastIndexOf("; ", LONG)),
+      c = k > 40 ? k + 1 : rest.lastIndexOf(" ", LONG);
+    if (c < 40) break;
+    sents.push(rest.slice(0, c).trim());
+    rest = rest.slice(c);
+  }
+  if (final && rest.trim()) {
+    sents.push(rest.trim());
+    rest = "";
+  }
+  return { sents, rest };
+}
+
+/* Hàng đợi đọc. say(text, rate, onend) -> false nếu không đọc được (không có giọng). Mỗi câu đọc xong mới tới câu sau.
+   feed(delta) khi stream; finish(full, replace) khi có bản cuối; stop() xoá hàng, huỷ lệnh đang đọc; on.state(bool đang đọc); on.idle() khi đọc hết.
+   Phụ đề karaoke (rp-sub.js): on.sent(text, rate) -> hooks {start, boundary, end(real), skip} cho từng câu (say nhận hooks làm tham số 4); on.stop() khi dừng. */
+export function createSpeaker(say, on, timers) {
+  const T = timers || { set: (f, ms) => setTimeout(f, ms), clear: (id) => clearTimeout(id) };   // bọc lại: gọi setTimeout với this khác window sẽ lỗi "Illegal invocation"
+  let q = [],
+    buf = "",
+    fed = "",
+    playing = false,
+    closed = true,
+    gen = 0,
+    wd = 0,
+    slow = false;
+  const rate = () => (slow ? 0.7 : 1);
+  const state = (v) => on.state && on.state(v);
+  function maybeIdle() {
+    if (playing || q.length || !closed) return;
+    state(false);
+    const g = gen;
+    T.set(() => g === gen && on.idle && on.idle(), 0);
+  }
+  function pump() {
+    if (playing) return;
+    if (!q.length) return maybeIdle();
+    const text = q.shift(),
+      g = gen;
+    playing = true;
+    let over = false;
+    const h = (on.sent && on.sent(text, rate())) || {};
+    const done = (src) => {
+      if (over || g !== gen) return;
+      over = true;
+      T.clear(wd);
+      playing = false;
+      if (h.end) h.end(src !== "wd");
+      pump();
+    };
+    state(true);
+    const ok = say(text, rate(), done, h);
+    if (!ok) return (h.skip && h.skip(), done());
+    wd = T.set(() => done("wd"), Math.max(5000, (text.length * 130) / rate()));   // máy không báo onend (lỗi Chrome/Safari): tự sang câu kế
+  }
+  const push = (s) => {
+    q.push(s);
+    pump();
+  };
+  return {
+    open() {
+      closed = false;
+      buf = fed = "";
+    },
+    feed(d) {
+      closed = false;
+      fed += d;
+      buf += d;
+      const r = splitSentences(buf, false);
+      buf = r.rest;
+      r.sents.forEach(push);
+    },
+    /* bản cuối từ server: nếu khác phần đã đọc (replace / chuẩn hoá) thì dừng và đọc lại bản an toàn, ngược lại đọc nốt phần còn lại */
+    finish(full, replace) {
+      full = String(full || "");
+      if (replace || !full.startsWith(fed)) {
+        this.stop();
+        closed = false;
+        splitSentences(full, true).sents.forEach(push);
+      } else {
+        buf += full.slice(fed.length);
+        splitSentences(buf, true).sents.forEach(push);
+      }
+      buf = "";
+      fed = full;
+      closed = true;
+      pump();
+    },
+    /* đọc một đoạn có sẵn (nút nghe lại / không stream) */
+    say(text) {
+      this.stop();
+      this.finish(text, true);
+    },
+    stop() {
+      gen++;
+      T.clear(wd);
+      q = [];
+      buf = "";
+      playing = false;
+      closed = true;
+      try {
+        if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
+      } catch (e) {}
+      if (on.stop) on.stop();
+      state(false);
+    },
+    setSlow(v) {
+      slow = !!v;
+    },
+    get slow() {
+      return slow;
+    },
+    get busy() {
+      return playing || q.length > 0;
+    },
+  };
+}
+
+const iOS = () => typeof navigator !== "undefined" && (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
+/* chế độ gọi chỉ khi có nhận dạng giọng và không phải Safari iOS (kém ổn định); còn lại: gõ chữ + đọc to */
+export const canCall = () => Speech.canListen() && !iOS();
+const LOW = 0.6,
+  MAX_TRY = 3,
+  SILENCE = 60000;   // kiểu bấm-để-gửi: không tự gửi khi im lặng; người học bấm micro/thẻ để gửi (send())
+
+/* opts: { lang, canOpen(): composer sẵn sàng, onSubmit(text), onReview(text): độ tin cậy thấp -> cho sửa, onNotice(key), onMascot(state), onCall(bool),
+   onInterim(text, finLen): chữ nhận dạng trực tiếp, sub: phụ đề karaoke (rp-sub.js create) } */
+export function createVoice(o) {
+  let stopMic = null,
+    inCall = false,
+    tries = 0,
+    paused = false,
+    speaking = false,
+    gone = false,
+    retried = false,
+    warned = false,
+    pending = false,
+    unlocked = false,
+    sess = 0,
+    heard = "";
+  const blocked = () => !unlocked && typeof navigator !== "undefined" && !!navigator.userActivation && !navigator.userActivation.hasBeenActive;
+  const mascot = () => o.onMascot && o.onMascot(stopMic ? "listen" : speaking ? "speak" : "think");
+  const speaker = createSpeaker(
+    (text, rate, onend, h) => {
+      const mute = o.muted && o.muted(),
+        stuck = !mute && blocked();   // chưa có cử chỉ người dùng: Chrome chặn tự phát tiếng
+      if (mute || stuck) {   // không đọc: chữ + phụ đề ảo chạy theo nhịp đọc rồi sang câu kế
+        if (stuck) {
+          pending = true;
+          if (!warned) ((warned = true), o.onBlocked && o.onBlocked());
+        }
+        h && h.skip && h.skip();
+        setTimeout(onend, Math.max(500, (text.length * 75) / rate));
+        return true;
+      }
+      return Speech.speak(text, o.lang, { rate, onend, onstart: h && h.start, onboundary: h && h.boundary });
+    },
+    {
+      sent: (text, r) => o.sub && o.sub.startSpeak(text, { rate: Speech.rateOf ? Speech.rateOf(r) : r, lang: o.lang }),
+      stop: () => o.sub && o.sub.halt(),
+      state: (v) => {
+        speaking = v;
+        if (v) closeMic();
+        if (!v) o.onMascot && o.onMascot(stopMic ? "listen" : "idle");
+        else mascot();
+      },
+      idle: () => (o.sub && o.sub.finish(), tryOpen()),
+    },
+  );
+  function closeMic() {
+    const s = stopMic;
+    sess++;   // bỏ kết quả của lần nghe cũ: đóng micro chủ động thì không tự gửi chữ dở dang
+    stopMic = null;
+    if (s) s();
+  }
+  function setCall(v) {
+    inCall = v;
+    o.onCall && o.onCall(v);
+  }
+  function tryOpen() {
+    if (gone || !inCall || paused || stopMic || speaker.busy || !o.canOpen()) return;
+    heard = "";
+    const my = ++sess,
+      live = () => my === sess;
+    const mine = (stopMic = Speech.listen(o.lang, {
+      silenceMs: SILENCE,
+      hold: true,
+      onStart: () => o.onMascot && o.onMascot("listen"),
+      onInterim: (x, fl) => live() && ((heard = x.trim()), o.onInterim && o.onInterim(x, fl)),
+      onText: (x, conf) => {
+        if (!live()) return;
+        tries = 0;
+        stopMic = null;
+        if (conf > 0 && conf < LOW) {   // nghe không chắc: hiện cho người học sửa, tạm dừng vòng nghe tới lượt AI kế
+          paused = true;
+          o.onReview(x);
+        } else o.onSubmit(x);
+      },
+      onError: (c) => {
+        if (!live()) return;
+        stopMic = null;
+        if (c === "denied" || c === "unsupported") {
+          o.onNotice(c === "denied" ? "micDenied" : "noMic");
+          exit();
+        } else retry(c);
+      },
+      onEnd: (got) => {
+        if (!live()) return;
+        if (stopMic === mine) stopMic = null;
+        if (!got && inCall && !paused && !speaker.busy && !retried) retry("nospeech");
+        retried = false;
+        if (!stopMic) o.onMascot && o.onMascot(speaking ? "speak" : "idle");
+      },
+    }));
+  }
+  function retry(code) {
+    retried = true;
+    if (++tries > MAX_TRY) {
+      o.onNotice(code === "nospeech" ? "rp.callNoSpeech" : "rp.callFail");
+      return exit();
+    }
+    if (code === "nospeech") o.onNotice("nospeech");
+    setTimeout(tryOpen, 350);
+  }
+  function exit() {
+    closeMic();
+    tries = 0;
+    paused = false;
+    setCall(false);
+    o.onMascot && o.onMascot(speaking ? "speak" : "idle");
+  }
+  const hide = () => document.hidden && (speaker.stop(), exit());
+  document.addEventListener("visibilitychange", hide);
+  return {
+    speaker,
+    get inCall() {
+      return inCall;
+    },
+    /* bấm micro/thẻ người học: đang nghe và đã có chữ -> gửi ngay; đang nghe chưa có chữ -> thoát gọi; chưa nghe -> bắt đầu nghe */
+    tap() {
+      if (stopMic && heard) return stopMic();
+      this.toggleCall();
+    },
+    toggleCall() {
+      if (inCall) return exit();
+      tries = 0;
+      paused = false;
+      setCall(true);
+      tryOpen();
+    },
+    resume() {   // AI trả lời xong / người học vừa gửi: cho vòng nghe chạy tiếp ở lượt sau
+      paused = false;
+      if (!speaker.busy) tryOpen();
+    },
+    pause() {
+      closeMic();
+    },
+    /* cử chỉ đầu tiên của người dùng (chạm bất kỳ đâu): mở khoá giọng; trả true nếu trước đó có câu bị chặn (cần đọc lại câu AI đang chờ) */
+    unlock() {
+      const was = pending;
+      unlocked = true;
+      pending = false;
+      return was;
+    },
+    get blocked() {
+      return blocked();
+    },
+    userActive() {   // người học gõ/nói: AI im ngay
+      speaker.stop();
+    },
+    exit,
+    destroy() {
+      gone = true;
+      document.removeEventListener("visibilitychange", hide);
+      speaker.stop();
+      exit();
+    },
+  };
+}

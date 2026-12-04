@@ -2,7 +2,7 @@
 
 Mục tiêu: mọi linh vật/skin do code (SVG vẽ tay), **cùng một hệ thống**, hai phong cách tách bạch cho hai nhóm người dùng. Không vẽ "tự do", không dùng ảnh bitmap, không gọi AI/máy chủ lúc chơi (xem GAME_RULES.md: offline, không lag).
 
-Trạng thái: **đã có 2 con MẪU (bản 2, vẽ lại theo luật khuôn mặt chữ ký + đạo cụ nhận diện + skin riêng + màu ăn theo nền) CHỜ DUYỆT** — Pop: Chim Bay (`shared/art/mascot-pop-pop-fly.svg`), Night: Xin Nghỉ (`shared/art/mascot-night-xin-nghi.svg`), mỗi con đủ 5 skin (1 miễn phí = Mặc định, 4 trả phí). CHƯA nhúng vào game nào. Xem: mở `shared/art/preview.html` qua máy chủ tĩnh. Chủ site duyệt xong mới sửa số mục 3 (nếu cần) rồi mới nhân ra các game còn lại. Bài đo: `node scripts/cozygame/check-art.js`.
+Trạng thái: **đã có 2 con MẪU (bản 2, vẽ lại theo luật khuôn mặt chữ ký + đạo cụ nhận diện + skin riêng + màu ăn theo nền) CHỜ DUYỆT** — Pop: Chim Bay (`shared/art/mascot-pop-pop-fly.svg`), Night: Xin Nghỉ (`shared/art/mascot-night-xin-nghi.svg`), mỗi con đủ 5 skin (1 miễn phí = Mặc định, 4 trả phí). CHƯA nhúng vào game nào. Thêm: **Bạn nhập vai Ngoại Ngữ (họ Mực Tí, phong cách MỀM theo mục 12, 8 bối cảnh) CHỜ DUYỆT** — `landing/ngoaingu/assets/rp/*.svg` (sinh bởi `scripts/ngoaingu/gen-rp-mascot.js`), CSS `css/rp-mascot.css`, API `js/rp/rp-mascot.js`. Xem: mở `shared/art/preview.html` qua máy chủ tĩnh. Chủ site duyệt xong mới sửa số mục 3 (nếu cần) rồi mới nhân ra các game còn lại. Bài đo: `node scripts/cozygame/check-art.js`.
 
 ## 0. TÓM TẮT CÁC QUYẾT ĐỊNH CỦA CHỦ SITE (đọc trước, mọi mục dưới đều theo đây)
 1. **Mỗi game 1 linh vật**; **5 skin mỗi linh vật, 1 miễn phí** (Mặc định), 4 trả phí (Huy hiệu, Chủ đề riêng, Dạ quang, Siêu sao). Danh mục 32 game: [MASCOT-CATALOG.md](MASCOT-CATALOG.md).
@@ -185,3 +185,12 @@ Nguồn: `scripts/art/gen-night3d.js` + `scripts/art/night3d-skins.js` → `shar
 - **Màu theo theme**: thân dùng biến `--p1/--p2` (qua `--g0/--g1/--g2`) nên 8 theme đổi được bảng màu linh vật.
 - **Nối vào game**: `mascot-art.js` tự nạp `nighthero.css` khi game có `#hHero`/`#cwHero`, chặn `hHero.textContent=` xoá SVG; game Cozy sinh tự động nạp script qua `tpl.html`; game viết tay (10 game) đã thêm `<script src=".../mascot-art.js">`. Mini: `pos:"br"`, `lift` (px) nâng mini lên khi game có hàng nút ở đáy (Sống Sót, Xe Cà Phê).
 - Xem tất cả skin: `shared/art/night3d-skins.html`; bản duyệt mặc định: `shared/art/night3d-sheet.html`.
+
+## 12. NGOẠI LỆ: linh vật nhập vai Ngoại Ngữ dùng phong cách MỀM (yêu cầu người dùng 2026-12-04, CHỜ DUYỆT)
+Người dùng chấm bản sticker Night của màn gọi Học thử 4/10 (mặt lệch, cứng, lệch tông nền gradient ấm) và yêu cầu rõ vẽ theo phong cách mềm của trang Học Vui (chú cú). Vì vậy riêng "bạn nhập vai" (`landing/ngoaingu/assets/rp/*.svg`, KHÔNG áp cho game Night Play) dùng:
+- Thân gradient xuyên tâm (sáng góc trên-trái) + xúc tu gradient dọc; viền mảnh 3,5 = màu thân pha 55% đen (cùng tông, không viền tím đêm chung); vệt bóng trắng đỉnh đầu (opacity .55); má hồng; bóng elip `--ink` .2 dưới chân.
+- Mắt to tròn cân đối (rx 14,5 ry 17, tối `#25173F`) + 2 chấm sáng (5,2 trên-phải, 2,5 dưới-trái); miệng cười rõ; 4 xúc tu mềm cuộn đầu. Giữ nhận diện họ Mực Tí: tai nghe (cốc `c2`, vòng `c3`) + anten (ẩn khi mũ che hẳn: cơm trưa, ô mưa). Bảng màu thân 8 bối cảnh giữ như bản cũ.
+- Hoạt ảnh: mỗi mắt chớp quanh tâm của chính nó (cùng keyframes → hai mắt luôn cân); miệng nói là phần tử riêng co giãn từ mép trên (scaleY .55↔1), không dùng CSS `d:`; nghĩ = miệng "hmm" riêng + mắt liếc + bong bóng; nghe = sóng hai bên + cốc tai nghe nhấp nháy.
+- Sinh bởi `scripts/ngoaingu/gen-rp-mascot.js` + `scripts/ngoaingu/rp-mascot-acc.js` (phụ kiện); id gradient `rpg-<id>-*`, `rp-mascot.js` đổi hậu tố theo từng bản nhúng.
+- Kính râm (người dùng duyệt bạch tuộc mới 2026-12-04, xin thêm kính cho ngầu): ask-way phi công, shop-clothes tròn, new-friend vuông; buddy KHÔNG kính. Sinh bởi `scripts/ngoaingu/rp-mascot-shades.js`. Gọng cùng tông viền, mắt kính gradient tối + vệt sáng; thanh gọng nằm dưới cốc tai nghe; mắt ẩn sau kính (không ló mép dưới). Nghĩ = kính trượt xuống, mắt + lông mày ló lên; thỉnh thoảng có tia sáng lướt qua kính (`.rpm-glint`, tắt khi reduced-motion).
+Chủ site duyệt xong mới bỏ chữ CHỜ DUYỆT; nếu không duyệt thì quay về bản sticker Night (git).

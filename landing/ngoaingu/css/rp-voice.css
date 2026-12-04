@@ -1,0 +1,26 @@
+/* Học thử: nút micro trong ô gõ + nút đọc chậm. Nạp sau try-chat.css. */
+.ng-round.mic[hidden] {
+  display: none;
+}
+.ng-round.mic[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--warn) 22%, var(--panel));
+  border-color: var(--warn);
+}
+.rp-slow {
+  margin-left: auto;
+  min-width: 44px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: inherit;
+  font: inherit;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+}
+.rp-slow[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, var(--panel));
+}

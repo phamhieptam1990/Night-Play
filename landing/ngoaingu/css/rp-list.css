@@ -1,0 +1,216 @@
+/* Màn chọn bối cảnh học thử: thẻ "Trò chuyện tự do" nổi bật, ô tìm nhanh, nút xem thêm, nhãn mức nhỏ trên thẻ. Thẻ thường dùng .vs-topic có sẵn. */
+.rp-scenebox {
+  display: grid;
+  gap: 10px;
+}
+.rp-scenebox .vs-topic {
+  position: relative;
+}
+.rp-free.vs-topic {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 12px;
+  width: 100%;
+  height: auto;
+  min-height: 84px;
+  padding: 14px 14px 16px;
+  overflow: visible;
+  box-sizing: border-box;
+  border: 2px solid var(--brand, #ff7a1a);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--brand, #ff7a1a) 14%, var(--panel)), var(--panel));
+  text-align: left;
+}
+.rp-free .vs-ic {
+  grid-row: 1 / 3;
+  width: 56px;
+  height: 56px;
+  margin: 0;
+  display: grid;
+  place-items: center;
+}
+.rp-free .vs-ic .ic {
+  width: 52px;
+  height: 52px;
+}
+.rp-free b,
+.rp-free small {
+  margin: 0;
+}
+.rp-scenebox .vs-topic b {
+  padding-right: 18px;
+}
+.rp-free.off {
+  opacity: 0.7;
+}
+.rp-free b {
+  font-size: 17px;
+}
+.rp-badge {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  background: var(--brand, #ff7a1a);
+  color: #fff;
+}
+.rp-lvtag {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  font: 800 10px/1 var(--font);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  opacity: 0.85;
+}
+.rp-search {
+  width: 100%;
+  box-sizing: border-box;
+}
+.rp-count {
+  margin: -4px 0 0;
+}
+.rp-more {
+  justify-self: center;
+}
+.rp-need {
+  margin: 0;
+}
+.rp-est {
+  margin: 4px 0 0;
+}
+@media (min-width: 900px) {
+  .rp-scenes.vs-topics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+/* bảng chọn tình huống phủ toàn màn (rp-pick.js) */
+.rp-pick {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  --bg: #f6f2ff;   /* trang học thử không có biến theme chung: tự khai báo theo sáng/tối để bảng đặc, chữ đọc được */
+  --panel: #fff;
+  --ink: #1c1833;
+  --muted: #6b6488;
+  --line: #cfc6ea;
+  --accent: #6a48f0;
+  background: var(--bg);
+  color: var(--ink);
+}
+.rp-pick-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--np-edge, rgba(128, 128, 128, 0.25));
+  font-size: 17px;
+}
+.rp-pick-x {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+.rp-pick-b {
+  flex: 1;
+  overflow: auto;
+  display: grid;
+  align-content: start;
+  grid-template-columns: minmax(0, 1fr);   /* không để thẻ rộng hơn màn */
+  gap: 10px;
+  padding: 14px 16px 24px;
+  width: 100%;
+  max-width: 860px;
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+.rp-priv {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+/* chọn tính cách nhân vật (rp-persona.js): hàng viên cuộn ngang, đang chọn viền đậm */
+.rp-persona {
+  margin: 0 0 10px;
+}
+.rp-persona-t {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+.rp-persona-l {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 6px;
+  scrollbar-width: none;
+}
+.rp-persona-l::-webkit-scrollbar {
+  display: none;
+}
+.rp-pers {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px 0 5px;
+  border-radius: 22px;
+  border: 2px solid var(--line);
+  background: var(--panel);
+  color: inherit;
+  font: 700 14px/1 var(--font);
+  cursor: pointer;
+}
+.rp-pers[aria-checked="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, var(--panel));
+}
+.rp-pers-av {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 14%, var(--panel)) center / cover no-repeat;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+}
+@media (max-width: 560px) {
+  .rp-pick .rp-scenes.vs-topics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+html[data-theme="dark"] .rp-pick {
+  --bg: #1b1226;
+  --panel: #2a1d38;
+  --ink: #fff;
+  --muted: #cbbfd8;
+  --line: #4a3a5c;
+  --accent: #ff9a4d;
+}
+.rp-pick .rp-free.vs-topic {
+  height: max-content;   /* cao theo nội dung: mô tả dài 3 dòng không được tràn ra ngoài thẻ */
+  align-self: start;
+  grid-template-rows: auto auto;
+  padding-bottom: 16px;
+}
+.rp-pick .rp-free small {
+  line-height: 1.4;
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+  white-space: normal;
+}

@@ -257,6 +257,12 @@ html[data-theme="dark"] .pl-n {
   transform: none;
   flex: none;
 }
+/* polish.css đặt .ng-ico:hover = translateY(-50%) (nút loa neo giữa theo top:50%); nút loa trong hàng là static nên bị nhảy lên: chỉ phóng nhẹ, không dịch */
+.ng-ico.pl-sp:hover,
+.ng-ico.pl-sp:active,
+.ng-ico.pl-sp:focus {
+  transform: scale(1.06);
+}
 .pl-tx {
   display: grid;
   gap: 2px;

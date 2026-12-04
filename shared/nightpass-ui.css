@@ -15,7 +15,7 @@ html[data-np][data-app][data-theme=dark]{
   --bg:#12141F; --card:#1B1E2F; --ink:#F1F2FF; --ink2:#C9CCF0; --muted:#A9AEDA;
   --accent:#9B83FF; --on-accent:#12141F; --hero1:#1A1640; --panel:#1B1E2F; --line:rgba(167,150,255,.28);
   --shadow:0 6px 22px rgba(0,0,0,.45); --ok:#3ddc84; --warn:#FF8F94;
-  --np-grad:linear-gradient(90deg,#9B83FF,#FF9A6B); --np-on:#12141F; --np-glow:rgba(124,92,255,.45); --np-gold:#FFD66B;
+  --np-grad:linear-gradient(0deg,#C9460B,#C9460B); --np-on:#fff; --np-glow:rgba(201,70,11,.45);   /* nút chính giao diện tối: cam đặc chữ trắng (4,8:1) */ --np-gold:#FFD66B;
 }
 html[data-np]{--np-serif:var(--font);--np-glass:rgba(27,30,47,.72)}
 

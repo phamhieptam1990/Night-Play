@@ -79,13 +79,13 @@ html[data-theme="dark"] .ng-chip.ok {
 }
 /* nút/tab đang chọn: cam đậm chữ trắng (không dùng nền tím nhạt chữ đen) */
 html[data-theme="dark"] :is(.ng-tab.on, .vt-tab.on, .ng-btn.go, .btn:not(.ghost), .ng-badge, .pl-chip.cur, .pl-n, .vs-go) {
-  background: #db4e0f;
+  background: #c9460b;
   background-image: none;
-  border-color: #db4e0f;
+  border-color: #c9460b;
   color: #fff;
 }
 html[data-theme="dark"] :is(.ng-tab.on, .vt-tab.on, .ng-btn.go, .pl-chip.cur, .pl-n, .vs-go, [aria-pressed="true"].ng-chip, .st-f.on, .st-chip.on, button[aria-pressed="true"]) {
   color: #fff !important;
-  background: #db4e0f;
-  border-color: #db4e0f;
+  background: #c9460b;
+  border-color: #c9460b;
 }

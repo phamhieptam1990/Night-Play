@@ -19,7 +19,7 @@ function harness({ env = {}, llm, hits } = {}) {
 }
 /* LLM giả: trả đúng thứ test yêu cầu qua nội dung lượt người học */
 const okTurn = (o) => ({ obj: Object.assign({ reply: "Nice! What else would you like?", tip_better: "", tip_why_vi: "", done: false }, o), usage: { input_tokens: 50, output_tokens: 20 } });
-const base = { scenarioId: "cafe-order", lang: "en", level: "A2" };
+const base = { scenarioId: "coffee", lang: "en", level: "A2" };
 
 let pass = 0, fail = 0;
 const t = (name, cond, extra) => {
@@ -91,15 +91,15 @@ const t = (name, cond, extra) => {
   t("lang không phải en -> 400", r.status === 400);
 
   /* 5. Rate-limit, trần chi phí */
-  const rl = harness({ env: { ANTHROPIC_API_KEY: "x", ROLEPLAY_SESSIONS_PER_DAY: "3", ROLEPLAY_TURNS_PER_HOUR: "30" }, llm: async () => okTurn() });
+  const rl = harness({ env: { ANTHROPIC_API_KEY: "x", ROLEPLAY_FREE_MINUTES: "2", ROLEPLAY_TURNS_PER_MIN: "2", ROLEPLAY_TURNS_PER_HOUR: "30" }, llm: async () => okTurn() });
   const st = [];
-  for (let i = 0; i < 4; i++) st.push((await rl.call("/api/roleplay/turn", { ...base, userText: "hello", history: [] })).status);
-  t("phiên thứ 4/ngày bị chặn 429", st.join() === "200,200,200,429", st.join());
-  const hr = harness({ env: { ANTHROPIC_API_KEY: "x", ROLEPLAY_TURNS_PER_HOUR: "5", ROLEPLAY_SESSIONS_PER_DAY: "99" }, llm: async () => okTurn() });
+  for (let i = 0; i < 5; i++) st.push((await rl.call("/api/roleplay/turn", { ...base, userText: "hello", history: [] })).status);
+  t("hết phút miễn phí/ngày -> lượt thứ 5 bị chặn 429", st.join() === "200,200,200,200,429", st.join());
+  const hr = harness({ env: { ANTHROPIC_API_KEY: "x", ROLEPLAY_TURNS_PER_HOUR: "5", ROLEPLAY_FREE_MINUTES: "999" }, llm: async () => okTurn() });
   const s2 = [];
   for (let i = 0; i < 7; i++) s2.push((await hr.call("/api/roleplay/turn", { ...base, userText: "hello", history: [{ r: "a", t: "Hi!" }] })).status);
   t("lượt thứ 6/giờ bị chặn 429", s2.join() === "200,200,200,200,200,429,429", s2.join());
-  const cap = harness({ env: { ANTHROPIC_API_KEY: "x", ROLEPLAY_DAILY_CAP: "2", ROLEPLAY_SESSIONS_PER_DAY: "99" }, llm: async () => okTurn() });
+  const cap = harness({ env: { ANTHROPIC_API_KEY: "x", ROLEPLAY_DAILY_CAP: "2", ROLEPLAY_FREE_MINUTES: "999" }, llm: async () => okTurn() });
   const s3 = [];
   for (let i = 0; i < 4; i++) s3.push((await cap.call("/api/roleplay/turn", { ...base, userText: "hello", history: [] }, {}, "ip" + i)).status);
   t("trần chi phí ngày -> 503 fallback", s3.join() === "200,200,503,503", s3.join());
@@ -115,13 +115,14 @@ const t = (name, cond, extra) => {
   r = await sp.call("/api/roleplay/turn", { ...base, userText: "hi", history: [], stream: true }, {}, "z");
   t("SSE", r.status === 200 && /text\/event-stream/.test(r.type) && /event: delta/.test(r.body) && /event: done/.test(r.body), r.body);
   r = await sp.call("/api/roleplay/turn", { ...base, history: [] }, {}, "o");
-  t("opener không gọi LLM", r.status === 200 && /cafe/i.test(r.body.reply));
+  t("opener không gọi LLM", r.status === 200 && /What can I get/.test(r.body.reply));
   r = await sp.call("/api/roleplay/report", { ...base, pronunciation: 77, history: [{ r: "a", t: "Hi!" }, { r: "b", t: "I want latte" }] });
   t("report gọi mô hình mạnh (kind=report)", seen.kind === "report" || r.status === 502 || r.status === 200);
   console.log("logs mẫu (ẩn danh): " + JSON.stringify(sp.logs[0]));
   const logBlob = JSON.stringify(sp.logs);
   t("log không chứa nội dung/IP", !/latte|1\.1\.1\.1|hello/i.test(logBlob), logBlob);
 
+  await require("./test-roleplay-scenes")(t);
   await require("./test-roleplay-stream")(t);
   console.log("stream: đã chạy ca thử stream");
   console.log(fail ? "✗ " + fail + " lỗi, " + pass + " đạt" : "✓ tất cả đạt (" + pass + " kiểm)");

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="rpm" role="img" aria-label="Bạn học mới" style="--line:#1C4673;--c1:#3E9BFF;--c2:#FF4FA3;--c3:#D7FF3F">
+<title>Bạn học mới</title>
+<defs><radialGradient id="rpg-new-friend-b" cx=".36" cy=".26" r=".85"><stop offset="0" stop-color="#8FC5FF"/><stop offset=".55" stop-color="#3E9BFF"/><stop offset="1" stop-color="#327CCC"/></radialGradient>
+<linearGradient id="rpg-new-friend-t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E9BFF"/><stop offset="1" stop-color="#327CCC"/></linearGradient>
+<linearGradient id="rpg-new-friend-e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF84BF"/><stop offset="1" stop-color="#E0468F"/></linearGradient>
+<linearGradient id="rpg-new-friend-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E5FF82"/><stop offset="1" stop-color="#D7FF3F"/></linearGradient>
+<linearGradient id="rpg-new-friend-g" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#4A3A78"/><stop offset=".55" stop-color="#22163F"/><stop offset="1" stop-color="#120A24"/></linearGradient></defs>
+<ellipse class="rpm-shadow" cx="128" cy="228" rx="70" ry="8" fill="#2A1640" opacity=".2"/>
+<g class="rpm-waves" fill="none" stroke="var(--wave,#1C4673)" stroke-width="4.5" stroke-linecap="round"><path class="w1" d="M22 106q-8 14 0 28"/>
+<path class="w2" d="M12 96q-15 24 0 48"/><path class="w1" d="M234 106q8 14 0 28"/><path class="w2" d="M244 96q15 24 0 48"/></g>
+<g class="rpm-all"><g class="rpm-body" stroke="#1C4673" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+
+<g fill="url(#rpg-new-friend-t)"><path d="M74 150c-10 22-26 36-40 42-8 4-6 14 4 14 26 0 50-14 62-40z"/><path d="M100 164c-2 22-8 38-16 48-5 7 2 14 10 10 18-9 30-30 32-56z"/><path d="M156 164c2 22 8 38 16 48 5 7-2 14-10 10-18-9-30-30-32-56z"/><path d="M182 150c10 22 26 36 40 42 8 4 6 14-4 14-26 0-50-14-62-40z"/></g>
+<g fill="#8FC5FF" stroke="none" opacity=".75"><circle cx="52" cy="190" r="3.2"/><circle cx="66" cy="180" r="3.6"/><circle cx="96" cy="206" r="3.2"/>
+<circle cx="104" cy="192" r="3.6"/><circle cx="160" cy="206" r="3.2"/><circle cx="152" cy="192" r="3.6"/><circle cx="204" cy="190" r="3.2"/><circle cx="190" cy="180" r="3.6"/></g>
+<g class="rpm-ant"><path d="M128 40V20" fill="none" stroke="#1C4673" stroke-width="4" stroke-linecap="round"/><circle cx="128" cy="14" r="8" fill="url(#rpg-new-friend-a)" stroke="#1C4673" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="125" cy="11" r="2.6" fill="#fff" opacity=".8"/></g>
+<path d="M128 36C80 36 50 72 50 116c0 30 16 50 40 56h76c24-6 40-26 40-56 0-44-30-80-78-80z" fill="url(#rpg-new-friend-b)"/>
+<ellipse cx="96" cy="64" rx="22" ry="10" transform="rotate(-24 96 64)" fill="#fff" opacity=".55" stroke="none"/><circle cx="124" cy="50" r="4" fill="#fff" opacity=".5" stroke="none"/>
+<g stroke="none"><ellipse cx="80" cy="140" rx="11" ry="7" fill="#FF8FB3" opacity=".8"/><ellipse cx="176" cy="140" rx="11" ry="7" fill="#FF8FB3" opacity=".8"/></g>
+<g class="rpm-look" stroke="none"><g class="rpm-eye"><ellipse cx="102" cy="116" rx="14.5" ry="17" fill="#25173F"/><ellipse cx="102" cy="125" rx="8" ry="4.5" fill="#8FC5FF" opacity=".35"/><circle cx="107" cy="109" r="5.2" fill="#fff"/><circle cx="97" cy="123" r="2.5" fill="#fff"/></g><g class="rpm-eye"><ellipse cx="154" cy="116" rx="14.5" ry="17" fill="#25173F"/><ellipse cx="154" cy="125" rx="8" ry="4.5" fill="#8FC5FF" opacity=".35"/><circle cx="159" cy="109" r="5.2" fill="#fff"/><circle cx="149" cy="123" r="2.5" fill="#fff"/></g></g>
+<path class="rpm-smile" d="M116 143q12 12 24 0" fill="none" stroke-width="4.5"/>
+<clipPath id="rpg-new-friend-c"><path d="M85 102h34a6 6 0 0 1 6 6v13a6 6 0 0 1-6 6h-34a6 6 0 0 1-6-6v-13a6 6 0 0 1 6-6zM137 102h34a6 6 0 0 1 6 6v13a6 6 0 0 1-6 6h-34a6 6 0 0 1-6-6v-13a6 6 0 0 1 6-6z"/></clipPath><g class="rpm-shades"><path d="M80 106L56 104M176 106L200 104" fill="none" stroke="#1C4673" stroke-width="5"/><path d="M127 106q1-4 2 0" fill="none" stroke="#1C4673" stroke-width="5"/><path class="rpm-rim" d="M85 102h34a6 6 0 0 1 6 6v13a6 6 0 0 1-6 6h-34a6 6 0 0 1-6-6v-13a6 6 0 0 1 6-6zM137 102h34a6 6 0 0 1 6 6v13a6 6 0 0 1-6 6h-34a6 6 0 0 1-6-6v-13a6 6 0 0 1 6-6z" fill="none" stroke="#fff" stroke-width="8.5" opacity="0"/><path d="M85 102h34a6 6 0 0 1 6 6v13a6 6 0 0 1-6 6h-34a6 6 0 0 1-6-6v-13a6 6 0 0 1 6-6zM137 102h34a6 6 0 0 1 6 6v13a6 6 0 0 1-6 6h-34a6 6 0 0 1-6-6v-13a6 6 0 0 1 6-6z" fill="url(#rpg-new-friend-g)" stroke="#1C4673" stroke-width="5"/><g clip-path="url(#rpg-new-friend-c)" stroke="none"><path class="rpm-glint" d="M62 140l30-50h18l-30 50zM86 140l30-50h7l-30 50z" fill="#fff" opacity="0"/></g><g fill="#fff" stroke="none" opacity=".75"><path d="M89 110q2-8 10-9l-2 4q-5 1-6 7z"/><path d="M141 110q2-8 10-9l-2 4q-5 1-6 7z"/><circle cx="112" cy="121" r="2.2"/><circle cx="164" cy="121" r="2.2"/></g></g><path class="rpm-brow" d="M88 88q12-8 26-2M168 88q-12-8-26-2" fill="none" stroke="#1C4673" stroke-width="5"/>
+<path class="rpm-hmm" d="M120 147q4-3 8 0t8 0" fill="none" stroke-width="4"/>
+<g class="rpm-open"><path d="M113 141q15 3 30 0c0 12-6 20-15 20s-15-8-15-20z" fill="#4A1838" stroke-width="3"/>
+<path d="M120 155q8-6 16 0-3 5-8 5t-8-5z" fill="#FF7A9A" stroke="none"/></g>
+<path d="M48 114C44 58 82 26 128 26s84 32 80 88" fill="none" stroke="#1C4673" stroke-width="12"/>
+<path d="M48 114C44 58 82 26 128 26s84 32 80 88" fill="none" stroke="url(#rpg-new-friend-a)" stroke-width="6.5"/>
+<rect class="rpm-ear" x="33" y="98" width="27" height="44" rx="13" fill="url(#rpg-new-friend-e)"/><rect class="rpm-ear" x="196" y="98" width="27" height="44" rx="13" fill="url(#rpg-new-friend-e)"/>
+<g fill="#fff" opacity=".45" stroke="none"><rect x="38" y="104" width="6" height="16" rx="3"/><rect x="201" y="104" width="6" height="16" rx="3"/></g>
+<g class="rpm-acc"><path d="M86 160c-5 16-5 30 1 46" fill="none" stroke="#1C4673" stroke-width="13"/><path d="M86 160c-5 16-5 30 1 46" fill="none" stroke="#FFB84D" stroke-width="8"/><path d="M170 160c5 16 5 30-1 46" fill="none" stroke="#1C4673" stroke-width="13"/><path d="M170 160c5 16 5 30-1 46" fill="none" stroke="#FFB84D" stroke-width="8"/><rect x="108" y="174" width="40" height="26" rx="7" fill="#fff"/><path d="M110 181h36" stroke="#FF4FA3" stroke-width="5"/><path d="M118 192h20" stroke="#3E9BFF" stroke-width="3"/></g>
+</g></g>
+<g class="rpm-bubble" stroke="#1C4673" stroke-width="3"><rect x="184" y="4" width="60" height="32" rx="16" fill="#fff"/>
+<circle class="d1" cx="200" cy="20" r="4.2" fill="#1C4673" stroke="none"/><circle class="d2" cx="214" cy="20" r="4.2" fill="#1C4673" stroke="none"/>
+<circle class="d3" cx="228" cy="20" r="4.2" fill="#1C4673" stroke="none"/><circle cx="178" cy="42" r="5" fill="#fff"/><circle cx="170" cy="52" r="3" fill="#fff"/></g>
+</svg>

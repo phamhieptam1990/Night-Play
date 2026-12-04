@@ -1,0 +1,336 @@
+/* Ngăn kéo "Hội thoại" của màn gọi: kính mờ tông theo bảng màu bối cảnh (--t/--m/--b/--k từ rp-call-skin.css), bong bóng kính + gradient cùng tông nút mic,
+   thanh nhập pill, nút phụ viên thuốc kính. Nạp sau rp-call*.css, rp-snd.css. */
+.rp-call .rp-scrim {
+  background: rgba(8, 6, 24, 0.5);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+.rp-call .rp-sheet {
+  --g1: rgba(255, 255, 255, 0.14);
+  --g2: rgba(255, 255, 255, 0.28);
+  --si: #fff; /* chữ chính trên kính tối */
+  --si2: rgba(255, 255, 255, 0.78); /* chữ phụ */
+  height: min(75dvh, 640px);
+  color: #fff;
+  border: 0;
+  border-radius: 28px 28px 0 0;
+  background:
+    radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--m) 38%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--k) 86%, #1b1030), color-mix(in srgb, var(--k) 96%, #000));
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow: inset 0 1px 0 var(--g2), 0 -16px 48px rgba(0, 0, 0, 0.42);
+}
+.rp-call .rp-sheet:not([hidden]) {
+  animation: rp-sheet-up 0.32s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.rp-call .rp-scrim:not([hidden]) {
+  animation: rp-fade 0.25s both;
+}
+@keyframes rp-sheet-up {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+@keyframes rp-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rp-call .rp-sheet:not([hidden]),
+  .rp-call .rp-scrim:not([hidden]) {
+    animation: none;
+  }
+}
+@media (min-width: 900px) {
+  .rp-call .rp-sheet {
+    bottom: 24px;
+    border-radius: 28px;
+    box-shadow: inset 0 1px 0 var(--g2), 0 24px 60px rgba(0, 0, 0, 0.5);
+  }
+}
+.rp-call .rp-sheet::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 40px;
+  height: 5px;
+  margin-left: -20px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.4);
+}
+.rp-call .rp-sheet-h {
+  padding: 22px 16px 10px;
+  border: 0;
+  touch-action: none;
+}
+.rp-sheet-t {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.rp-call .rp-sheet .rp-sheet-t b,
+.rp-call .rp-sheet .rp-sheet-sub {
+  color: #fff;
+}
+.rp-sheet-t b {
+  font-size: 18px;
+}
+.rp-sheet-sub {
+  font-size: 12.5px;
+  opacity: 0.7;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html .rp-call .rp-sheet .rp-sheet-x {
+  width: 40px;
+  height: 40px;
+  color: var(--si);
+  background: var(--g1);
+  box-shadow: inset 0 0 0 1px var(--g2);
+}
+.rp-call .rp-sheet .rp-sheet-x:hover {
+  background: var(--g2);
+}
+/* lịch sử */
+.rp-call .rp-sheet .rp-log {
+  gap: 10px;
+  padding: 6px 14px 12px;
+  scroll-behavior: smooth;
+}
+.rp-empty {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 10px;
+  min-height: 160px;
+  font-weight: 700;
+  font-size: 14px;
+  opacity: 0.85;
+  text-align: center;
+}
+.rp-empty-av,
+.rp-call .rp-b.a::before {
+  display: block;
+  border-radius: 50%;
+  background: var(--av) center / 82% no-repeat, rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+}
+.rp-empty-av {
+  width: 64px;
+  height: 64px;
+}
+.rp-call .rp-sheet .rp-b {
+  max-width: 86%;
+  padding: 10px 14px;
+  border: 0;
+  color: #fff;
+  font-size: 16px;
+}
+.rp-call .rp-sheet .rp-b .rp-t {
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.rp-call .rp-sheet .rp-b.a {
+  position: relative;
+  margin-left: 36px;
+  max-width: calc(86% - 36px);
+  padding-right: 48px;
+  border-radius: 18px 18px 18px 6px;
+  background: var(--g1);
+  box-shadow: inset 0 0 0 1px var(--g2);
+}
+.rp-call .rp-b.a::before {
+  content: "";
+  position: absolute;
+  left: -36px;
+  bottom: 0;
+  width: 28px;
+  height: 28px;
+}
+.rp-call .rp-sheet .rp-b.b {
+  border-radius: 18px 18px 6px 18px;
+  background: linear-gradient(145deg, #d9480f, #c2255c); /* cùng tông nút mic nhưng đậm hơn để chữ trắng đạt >= 4.5:1 */
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+.rp-call .rp-sheet .rp-wait {
+  font-style: italic;
+  opacity: 0.8;
+}
+.rp-call .rp-sheet .rp-hear {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  top: auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--g1);
+  box-shadow: inset 0 0 0 1px var(--g2);
+  cursor: pointer;
+}
+.rp-call .rp-sheet .rp-hear:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+.rp-call .rp-sheet .rp-hear img {
+  width: 18px;
+  height: 18px;
+  filter: brightness(0) invert(1);
+}
+.rp-call .rp-sheet .rp-note {
+  color: #fff;
+  opacity: 0.8;
+}
+/* thẻ "Nói tự nhiên hơn" */
+.rp-call .rp-sheet .rp-tip {
+  margin-top: 8px;
+  gap: 3px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border-left: 3px solid #ffd166;
+  background: rgba(20, 10, 40, 0.62);
+  color: #fff;
+}
+.rp-call .rp-sheet .rp-tip small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #ffd166;
+}
+.rp-call .rp-sheet .rp-tip small img {
+  width: 16px;
+  height: 16px;
+  filter: brightness(0) saturate(100%) invert(86%) sepia(40%) saturate(900%) hue-rotate(340deg);
+}
+html .rp-call .rp-sheet .rp-tip b {
+  color: var(--si);
+  font-size: 14.5px;
+}
+html .rp-call .rp-sheet .rp-tip span {
+  font-size: 12.5px;
+  color: var(--si2);
+}
+/* thanh nhập + nút phụ */
+.rp-call .rp-sheet .rp-ctl {
+  position: relative;
+  gap: 10px;
+  padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+  border: 0;
+  overflow: visible;
+}
+.rp-call .rp-sheet .ng-form {
+  min-height: 48px;
+  padding: 4px 4px 4px 6px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--g1);
+  box-shadow: inset 0 0 0 1px var(--g2);
+}
+.rp-call .rp-sheet .ng-form:focus-within {
+  box-shadow: inset 0 0 0 2px #fff;
+}
+.rp-call .rp-sheet .ng-form .ng-input {
+  color: #fff;
+  min-height: 40px;
+  font-size: 16px;
+}
+.rp-call .rp-sheet .ng-form .ng-input::placeholder {
+  color: rgba(255, 255, 255, 0.72);
+}
+.rp-call .rp-sheet .ng-round.send {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(145deg, #ffb02e, #ff7a3d 55%, #ff4f7b);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+.rp-call .rp-sheet .rp-st {
+  margin: 0;
+  min-height: 0;
+  font-size: 12.5px;
+  opacity: 0.8;
+}
+.rp-call .rp-sheet .rp-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+html .rp-call .rp-sheet .rp-row .rp-pill {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 18px 0 14px;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  color: var(--si);
+  font: 700 14px/1 var(--font);
+  text-decoration: none;
+  cursor: pointer;
+}
+.rp-call .rp-sheet .rp-row .rp-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 22px;
+  background: var(--g1);
+  box-shadow: inset 0 0 0 1px var(--g2);
+}
+.rp-call .rp-sheet .rp-row .rp-pill.end::before {
+  background: color-mix(in srgb, #e0344c 50%, var(--k));
+  box-shadow: inset 0 0 0 1px rgba(255, 200, 195, 0.55);
+}
+.rp-call .rp-sheet .rp-pill img {
+  width: 20px;
+  height: 20px;
+}
+.rp-call .rp-sheet .rp-pill:disabled {
+  opacity: 0.45;
+}
+.rp-call .rp-sheet .rp-pill:focus-visible,
+.rp-call .rp-sheet .ng-round:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+/* gợi ý: thẻ nổi phía trên thanh nhập, không đẩy bố cục. Chữ dùng biến --si/--si2 (trước đây b/span lấy màu ink của trang nên tối trên nền tối) */
+.rp-call .rp-sheet .rp-hintbox {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: calc(100% - 6px);
+  z-index: 2;
+  padding: 10px 14px;
+  border: 0;
+  border-left: 3px solid #ffd166;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--k) 55%, #2a1a40);
+  color: var(--si);
+  box-shadow: inset 0 0 0 1px var(--g2), 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+html .rp-call .rp-sheet .rp-hintbox small {
+  color: #ffd166;
+}
+html .rp-call .rp-sheet .rp-hintbox b {
+  color: var(--si);
+  font-size: 16px;
+  font-weight: 800;
+}
+html .rp-call .rp-sheet .rp-hintbox span {
+  color: var(--si2);
+  font-size: 13px;
+}

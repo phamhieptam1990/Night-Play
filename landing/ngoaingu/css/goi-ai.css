@@ -1,0 +1,217 @@
+/* Trang mua gói AI Ngoại Ngữ: chỉ phần RIÊNG (chọn chu kỳ tháng/năm, 3 thẻ bậc phút). Nền/khung giống Night Pass: goi-ai-base.css + /shared/nightpass-ui.css. */
+.cycle {
+  display: flex;
+  gap: 4px;
+  width: fit-content;
+  margin: 0 auto 14px;
+  padding: 4px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+  border: 1px solid var(--line);
+}
+.cycle button {
+  min-height: 40px;
+  padding: 0 22px;
+  border-radius: 99px;
+  background: none;
+  color: var(--ink2);
+  font-weight: 800;
+}
+.cycle button[aria-checked="true"] {
+  background: var(--np-grad, var(--accent));
+  color: var(--np-on, var(--on-accent));
+}
+.plans {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 760px) {
+  .plans {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+main {
+  overflow-y: auto;
+}
+/* giao diện tối: nút/nhãn đang chọn dùng cam đặc chữ trắng như các nút chính của Ngoại Ngữ (thay gradient tím-cam chữ tối của Night Pass) */
+html[data-np][data-app][data-theme="dark"] {
+  --np-grad: linear-gradient(0deg, #c9460b, #c9460b);
+  --np-on: #fff;
+  --np-glow: rgba(201, 70, 11, 0.45);
+}
+html[data-theme="dark"] .cta {
+  box-shadow: 0 4px 0 #7d2806;
+}
+html[data-theme="dark"] .cta:disabled {
+  opacity: 0.6;   /* nút đang xử lý đơn */
+  cursor: wait;
+}
+/* điện thoại nhỏ (iPhone SE 320–375px): bước 2 không tràn mép phải, tên bậc không xuống dòng, bớt chữ thương hiệu ở thanh trên */
+.pay {
+  grid-template-columns: minmax(0, 1fr);
+}
+.pay .card,
+.pay .sum li {
+  min-width: 0;
+}
+.plan .ph h3 {
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  .mark span:last-child {
+    display: none;
+  }
+  .plan .ph h3 {
+    font-size: 15px;
+  }
+  .sum li .chip {
+    white-space: normal;
+    text-align: right;
+  }
+}
+/* bảng so sánh trên màn hẹp: cột tính năng đủ rộng (không bẻ từng chữ), 2 cột còn lại chia đều */
+#cmp {
+  width: 100%;
+  table-layout: fixed;
+}
+#cmp th:first-child,
+#cmp td:first-child {
+  width: 40%;
+}
+#cmp th,
+#cmp td {
+  padding-inline: 10px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 420px) {
+  #cmp td,
+  #cmp th {
+    font-size: 13px;
+  }
+}
+@media (max-width: 340px) {
+  .plan .price {
+    font-size: 21px;
+  }
+  .plan .price small {
+    font-size: 11px;
+  }
+  .plan .ph h3 {
+    font-size: 14px;
+  }
+  #cmp th {
+    letter-spacing: 0;
+    font-size: 11px;
+  }
+  #cmp th,
+  #cmp td {
+    padding-inline: 6px;
+  }
+  #cmp .ck {
+    display: none;
+  }
+}
+/* dòng phụ (≈ giá/tháng, % tiết kiệm): thẻ tháng để trống → điện thoại ẩn hẳn để nội dung thẻ căn giữa, không chừa khoảng trống dưới; máy tính giữ chiều cao để 3 thẻ đều */
+.plan .per {
+  min-height: 1.4em;
+}
+@media (max-width: 760px) {
+  .plan .per:empty {
+    display: none;
+  }
+  .plan {
+    align-content: center;
+  }
+}
+@media (max-width: 760px) {
+  .plan .per {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0 8px;
+  }
+  .plan .per:empty {
+    display: none;
+  }
+  .plan .save {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 420px) {
+  .plan .price {
+    font-size: 20px;   /* giá năm 1.990.000đ không tràn quá lề phải của thẻ */
+    white-space: nowrap;
+    justify-self: end;
+  }
+}
+@media (max-width: 340px) {
+  .plan {
+    display: flex;   /* màn rất hẹp: tên bậc, giá, dòng phụ xếp dọc, mọi thẻ cùng lề */
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .plan .ph {
+    width: 100%;
+  }
+  .plan .per {
+    justify-content: flex-start;
+  }
+}
+/* tiêu đề bảng so sánh: cột "Miễn phí" không dính cột "Gói AI" */
+#cmp th:nth-child(2),
+#cmp td:nth-child(2) {
+  padding-right: 14px;
+}
+#cmp th.pro,
+#cmp td.pro {
+  padding-left: 14px;
+}
+@media (max-width: 340px) {
+  #cmp th:first-child,
+  #cmp td:first-child {
+    width: 36%;
+  }
+  #cmp th:nth-child(2),
+  #cmp td:nth-child(2) {
+    width: 28%;
+    padding-right: 10px;
+  }
+  #cmp th.pro,
+  #cmp td.pro {
+    padding-left: 10px;
+  }
+}
+/* cột "Miễn phí" căn giữa trong ô → cách đều lề cột "Tính năng" và nền cam của "Gói AI" */
+#cmp th:nth-child(2),
+#cmp td:nth-child(2) {
+  text-align: center;
+  padding-inline: 12px;
+}
+#cmp th.pro,
+#cmp td.pro {
+  padding-left: 18px;
+}
+@media (max-width: 420px) {
+  #cmp th {
+    letter-spacing: 0.02em;
+    font-size: 12px;
+  }
+  #cmp th:first-child,
+  #cmp td:first-child {
+    width: 35%;
+  }
+  #cmp th:nth-child(2),
+  #cmp td:nth-child(2) {
+    width: 30%;
+    padding-inline: 6px;
+  }
+}
+/* đơn hàng: tên gói và nhãn "60 phút/ngày · Tháng" không bẻ dòng dở dang; màn hẹp thì nhãn xuống hàng riêng */
+.sum li.hd {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+.sum li.hd .chip {
+  white-space: nowrap;
+  text-align: left;
+}

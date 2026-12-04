@@ -86,7 +86,7 @@
   .ng-hero {
     padding: 36px 0 48px;
     align-items: center;
-    min-height: calc(100svh - 56px);
+    min-height: min(calc(100svh - 56px), 620px);   /* iPad dọc / màn cao: không kéo hero cao hết màn → bớt khoảng trống */
   }
   .ng-hero-in {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
@@ -432,11 +432,11 @@ html[data-theme="dark"] .ng-vf li {
 /* nút chính: sáng giữ gradient tím→cam của landing.css; tối dùng cam đặc chữ trắng */
 html[data-theme="dark"] .btn.big,
 html[data-theme="dark"] .btn.sm {
-  background-color: #db4e0f;
+  background-color: #c9460b;
   background-image: none;
-  border-color: #db4e0f;
+  border-color: #c9460b;
   color: #fff;
-  box-shadow: 0 4px 0 #8f2f08;
+  box-shadow: 0 4px 0 #7d2806;
 }
 /* điện thoại: giữ nút ngôn ngữ và sáng/tối ngay trên thanh (landing.css mặc định giấu) */
 @media (max-width: 999px) {
@@ -505,4 +505,7 @@ html[data-theme="dark"] .btn.sm {
     padding: 8px 20px;
     font-size: 18px;
   }
+}
+#goi-ai p + p {
+  margin-top: 18px; /* khoảng cách giữa mô tả và nút "Xem Gói AI" */
 }

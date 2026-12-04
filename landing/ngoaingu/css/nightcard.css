@@ -8,7 +8,7 @@
   --np-edge: color-mix(in srgb, var(--accent) 50%, var(--line));
 }
 html[data-theme="dark"] {
-  --np-grad: linear-gradient(0deg, #db4e0f, #db4e0f);
+  --np-grad: linear-gradient(0deg, #c9460b, #c9460b);
   --np-glow: rgba(124, 92, 255, 0.45);
   --np-gold: #ffd66b;
   --np-card: linear-gradient(160deg, rgba(44, 36, 104, 0.97), rgba(22, 24, 42, 0.97));
@@ -108,7 +108,7 @@ html[data-theme="dark"] .vc-w {
   box-shadow: 0 8px 22px var(--np-glow);
 }
 html[data-theme="dark"] .vc-mic:not(:disabled) {
-  background: var(--fill, #db4e0f); /* cam đậm + chữ trắng, cùng token với các nút cam khác */
+  background: var(--fill, #c9460b); /* cam đậm + chữ trắng, cùng token với các nút cam khác */
   color: var(--on-fill, #fff);
 }
 .vc-mic .ic {

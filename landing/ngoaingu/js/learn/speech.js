@@ -17,22 +17,28 @@ export function speak(text, lang, opt) {
   if (!canSpeak() || !text) return false;
   const v = voiceFor(lang);
   if (!v) return false;
-  if (shared()) return shared().speak(text, { lang, rate: (opt && opt.rate) || 0.9, force: true, onend: opt && opt.onend });
+  const o = opt || {};
+  if (shared()) return shared().speak(text, { lang, rate: o.rate || 0.9, force: true, onend: o.onend, onstart: o.onstart, onboundary: o.onboundary });
   try {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = CODE[lang];
     u.voice = v;
     u.rate = (opt && opt.rate) || 0.9;
-    if (opt && opt.onend) u.onend = opt.onend;
+    if (o.onend) u.onend = o.onend;
+    if (o.onstart) u.onstart = o.onstart;
+    if (o.onboundary) u.onboundary = o.onboundary;   // phụ đề karaoke: charIndex của từ đang đọc (giọng nào không phát thì phụ đề tự ước lượng)
     speechSynthesis.speak(u);
     return true;
   } catch (e) {
     return false;
   }
 }
+/* tốc độ thật của câu đọc: NPTTS nhân thêm tốc độ người dùng chọn ở /voice.html (để phụ đề ước lượng đúng nhịp) */
+export const rateOf = (r) => Math.max(0.5, Math.min(2, (r || 0.9) * (shared() && shared().rate ? shared().rate() : 1)));
 let rec = null;
-/* listen(lang, {onText, onEnd, onError}); trả về hàm dừng. onError(code): "denied" | "nospeech" | "unsupported" | "other" */
+/* listen(lang, {onText(text, conf), onInterim(text, finLen), onEnd, onError, onStart, silenceMs}); trả về hàm dừng. onError(code): "denied" | "nospeech" | "unsupported" | "other".
+   silenceMs > 0: chế độ liên tục, tự dừng và gửi onText khi im lặng chừng đó (kết quả cuối cũng kích hoạt). conf = độ tin cậy 0..1 (0 = không rõ). */
 export function listen(lang, cb) {
   if (!SR) {
     cb.onError && cb.onError("unsupported");
@@ -45,26 +51,46 @@ export function listen(lang, cb) {
   r.lang = CODE[lang];
   r.interimResults = true;
   r.maxAlternatives = 1;
-  r.continuous = false;
+  r.continuous = !!cb.silenceMs;
   let got = false,
-    last = "";
+    last = "",
+    conf = 0,
+    tm = 0;
+  const fire = () => {
+    clearTimeout(tm);
+    if (got || !last.trim()) return;
+    got = true;
+    cb.onText && cb.onText(last, conf);
+  };
   const stop = () => {
     try {
       r.stop();
     } catch (e) {}
   };
   Bubble.open(lang, stop);
+  r.onstart = () => cb.onStart && cb.onStart();
   r.onresult = (e) => {
-    const res = e.results[e.results.length - 1],
-      x = res[0].transcript;
+    let x = "",
+      fin = false,
+      finLen = 0;
+    for (let i = r.continuous ? 0 : e.results.length - 1; i < e.results.length; i++) {
+      x += e.results[i][0].transcript;
+      fin = e.results[i].isFinal;
+      if (fin) finLen = x.length;
+      conf = e.results[i][0].confidence || 0;
+    }
     last = x;
     Bubble.update(x);
-    if (res.isFinal && !got) {
-      got = true;
-      cb.onText && cb.onText(x);
+    if (cb.onInterim) cb.onInterim(x, finLen);
+    clearTimeout(tm);
+    if (cb.silenceMs) tm = setTimeout(() => (fire(), stop()), cb.silenceMs);
+    if (fin && !cb.hold) {   // hold: giữ chữ tới khi người học tự bấm gửi (stop -> onend -> fire), không tự gửi khi dứt câu
+      fire();
+      if (r.continuous) stop();
     }
   };
   r.onerror = (e) => {
+    clearTimeout(tm);
     Bubble.close();
     const c = e.error === "not-allowed" || e.error === "service-not-allowed" ? "denied" : e.error === "no-speech" ? "nospeech" : "other";
     cb.onError && cb.onError(c);
@@ -72,10 +98,7 @@ export function listen(lang, cb) {
   r.onend = () => {
     Bubble.close();
     if (rec === r) rec = null;
-    if (!got && last.trim()) {
-      got = true;
-      cb.onText && cb.onText(last);
-    }
+    fire();
     cb.onEnd && cb.onEnd(got);
   };
   try {

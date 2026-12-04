@@ -76,3 +76,6 @@
 .sols li.last{background:rgba(74,222,128,.28);font-size:20px;font-weight:900;color:#FFE08A}
 .hbox.sol .hbtn button{min-height:56px;font-size:19px}
 @media (orientation:landscape) and (max-height:500px){.hbox.sol .hcard{max-height:94vh;max-height:calc(100dvh - 16px);padding:10px 14px}.sols{gap:5px}.sols li{font-size:16px;padding:6px 10px 6px 38px}.sols li::before{top:6px}.hbox.sol .hbtn button{min-height:46px}}
+/* giao diện sáng: nút Tiếp chữ trắng (nền cam đậm hơn để đọc rõ) */
+:root[data-theme="light"] .hbtn .hnext{color:#fff;text-shadow:0 1px 3px rgba(90,40,0,.5);background:linear-gradient(145deg,#FFB020,#F08A00)}
+@media (prefers-color-scheme:light){:root:not([data-theme]) .hbtn .hnext{color:#fff;text-shadow:0 1px 3px rgba(90,40,0,.5);background:linear-gradient(145deg,#FFB020,#F08A00)}}

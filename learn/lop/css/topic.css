@@ -46,3 +46,6 @@ ul.l{margin:0;padding-left:20px}ul.l li{margin:4px 0}
 .site-upd.fixed{position:fixed;left:0;right:0;bottom:calc(2px + env(safe-area-inset-bottom));width:auto;padding:0;text-align:center;font-size:9.5px;line-height:11px;opacity:.55;pointer-events:none;z-index:1}
 /* dòng "Cập nhật lần cuối" nằm cuối trang (trong luồng), không đè nội dung khi cuộn */
 
+/* giao diện sáng: chữ nút gradient màu trắng */
+:root[data-theme="light"] .btn:not(.ghost){color:#fff;text-shadow:0 1px 3px rgba(20,30,60,.45)}
+@media (prefers-color-scheme:light){:root:not([data-theme]) .btn:not(.ghost){color:#fff;text-shadow:0 1px 3px rgba(20,30,60,.45)}}

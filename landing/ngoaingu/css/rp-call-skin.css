@@ -1,0 +1,331 @@
+/* Màn gọi: nền gradient RỰC theo bối cảnh (màu BỔ SUNG với thân linh vật cho nổi), nút tròn lớn viền trắng, chữ trắng đậm có bóng cùng tông. Nạp sau rp-call.css.
+   Chỉ màu/nền/bóng; bố cục ở rp-call.css. Mỗi bối cảnh: --t (quầng sáng sau linh vật) / --m (giữa) / --b (đáy) / --k (tông tối: bóng chữ, nút phụ, nền phụ đề).
+   Linh vật: phong cách mềm (docs/MASCOT-ART-RULES.md mục 12). */
+.rp-call {
+  --t: #ffe6b0;
+  --m: #ff9f6e;
+  --b: #e8506e;
+  --k: #5a1a3a;
+  /* viền chữ thật (8 hướng, tông --k) + quầng mềm: chữ trắng nổi trên nền rực */
+  --sh: 1.5px 0 0 var(--k), -1.5px 0 0 var(--k), 0 1.5px 0 var(--k), 0 -1.5px 0 var(--k), 1px 1px 0 var(--k), -1px -1px 0 var(--k),
+    1px -1px 0 var(--k), -1px 1px 0 var(--k), 0 3px 2px color-mix(in srgb, var(--k) 60%, transparent), 0 0 12px color-mix(in srgb, var(--k) 55%, transparent);
+  position: relative;
+  isolation: isolate;
+  color: #fff;
+}
+/* thân tím → đào/san hô; xanh dương → vàng-cam; xanh lá → hồng-tím; hồng → ngọc-teal; cam → xanh dương-tím; teal → san hô; vàng → tím-xanh; xanh chàm → vàng cam */
+.rp-call[data-sc="cafe-order"] { --t: #ffe6b0; --m: #ff9f6e; --b: #e8506e; --k: #5a1a3a; }
+.rp-call[data-sc="new-friend"] { --t: #fff0b0; --m: #ffb84a; --b: #ff6b3d; --k: #6a1c40; }
+.rp-call[data-sc="lost-toy"] { --t: #ffd9f2; --m: #e98ad6; --b: #9a4ccc; --k: #3e1450; }
+.rp-call[data-sc="shop-clothes"] { --t: #cbfff1; --m: #48d3c0; --b: #11909a; --k: #063f46; }
+.rp-call[data-sc="ask-way"] { --t: #d4e6ff; --m: #74a2ff; --b: #5a4fd8; --k: #1c1858; }
+.rp-call[data-sc="pet-shop"] { --t: #ffe2d6; --m: #ff9a84; --b: #e0506a; --k: #5a1626; }
+.rp-call[data-sc="school-lunch"] { --t: #e2dcff; --m: #8f7ff2; --b: #4c46c6; --k: #1a1656; }
+.rp-call[data-sc="rainy-day"] { --t: #fff6d4; --m: #ffd166; --b: #f59a3c; --k: #5b1f52; }
+.rp-call::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 130% 100% at 50% 40%, transparent 62%, color-mix(in srgb, var(--b) 40%, transparent) 100%),
+    radial-gradient(ellipse 80% 40% at 50% 22%, var(--t) 0%, color-mix(in srgb, var(--t) 40%, transparent) 45%, transparent 75%),
+    linear-gradient(180deg, var(--m) 0%, var(--m) 30%, var(--b) 100%);
+}
+html[data-theme="dark"] .rp-call {
+  --k: color-mix(in srgb, var(--b) 35%, #0a0620);
+}
+/* tối: SÂU nhưng giàu sắc (pha với chàm đậm, không pha xám) */
+html[data-theme="dark"] .rp-call::before {
+  background:
+    radial-gradient(ellipse 130% 100% at 50% 40%, transparent 60%, color-mix(in srgb, var(--b) 30%, #0a0620) 100%),
+    radial-gradient(ellipse 80% 40% at 50% 22%, color-mix(in srgb, var(--m) 62%, #1a0f40) 0%, transparent 75%),
+    linear-gradient(180deg, color-mix(in srgb, var(--b) 50%, #160c38) 0%, color-mix(in srgb, var(--b) 42%, #120a30) 35%,
+      color-mix(in srgb, var(--b) 30%, #0a0622) 100%);
+}
+/* hàng đầu: tiêu đề có viền chữ; ←, 1× và "Lượt" là KÍNH MỜ (khác hẳn nút micro) */
+.rp-call {
+  --glass: linear-gradient(rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.16)), color-mix(in srgb, var(--k) 80%, transparent);
+  --glass-line: rgba(255, 255, 255, 0.45);
+}
+.rp-call > .rp-head b {
+  color: #fff;
+  text-shadow: var(--sh);
+  font-weight: 900;
+  letter-spacing: 0.01em;
+}
+.rp-call > .rp-head .rp-turn {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--glass-line);
+  -webkit-backdrop-filter: blur(10px) saturate(1.4);
+  backdrop-filter: blur(10px) saturate(1.4);
+  text-shadow: 0 1px 2px color-mix(in srgb, var(--k) 70%, transparent);
+}
+.rp-call .rp-back,
+.rp-call .rp-slow,
+html .rp-call .rp-slow[aria-pressed] {
+  position: relative;
+  isolation: isolate;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 800;
+  background: none;
+  box-shadow: none;
+  text-shadow: 0 1px 2px color-mix(in srgb, var(--k) 70%, transparent);
+}
+.rp-call .rp-back::before,
+.rp-call .rp-slow::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--glass-line), 0 3px 10px color-mix(in srgb, var(--k) 25%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(1.4);
+  backdrop-filter: blur(10px) saturate(1.4);
+}
+.rp-call .rp-back { font-size: 20px; }
+.rp-call .rp-slow { font-size: 13px; }
+/* linh vật: quầng sáng mềm phía sau + viền sáng nhẹ + bóng màu tông nền (bóng elip dưới chân nằm trong SVG, rp-mascot.css) */
+.rp-call .rp-top {
+  position: relative;
+}
+.rp-call .rp-top::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 118%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, #fff 70%, var(--t)) 0%, color-mix(in srgb, var(--t) 55%, transparent) 38%, transparent 68%);
+  opacity: 0.85;
+  z-index: 0;
+  pointer-events: none;
+}
+html[data-theme="dark"] .rp-call .rp-top::before {
+  background: radial-gradient(circle, color-mix(in srgb, var(--m) 70%, transparent) 0%, color-mix(in srgb, var(--m) 28%, transparent) 40%, transparent 68%);
+  opacity: 0.75;
+}
+.rp-call .rp-top::after {
+  display: block;
+  content: "";
+  position: absolute;
+  top: auto;
+  left: 50%;
+  bottom: 2%;
+  width: 56%;
+  height: 12px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--k) 50%, transparent), transparent 70%);
+  z-index: 1;
+}
+.rp-call .rp-top > .rp-mascot-slot {
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.85)) drop-shadow(0 10px 12px color-mix(in srgb, var(--k) 45%, transparent));
+}
+/* trạng thái + phụ đề: trắng đậm, có bóng để đọc rõ trên gradient */
+.rp-call .rp-status,
+.rp-call .rp-sub {
+  color: #fff;
+  text-shadow: var(--sh);
+}
+.rp-call .rp-sub {
+  text-shadow: 0 1px 2px color-mix(in srgb, var(--k) 70%, transparent);
+}
+/* phụ đề trên tấm kính tối cùng tông nền (đạt ≥ 4.5:1 trên mọi nền) */
+.rp-call .rp-sub {
+  padding: 8px 14px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--k) 62%, transparent);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.rp-call .rp-me {
+  color: #fff;
+  opacity: 1;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--k) 58%, transparent);
+  text-shadow: 0 1px 2px color-mix(in srgb, var(--k) 70%, transparent);
+}
+.rp-call .rp-stage[data-st="listen"] .rp-status {
+  color: #fff4d6;
+}
+/* 4 thanh sóng: trắng sáng, quầng màu + bóng tối cùng tông để nổi trên nền rực */
+.rp-call .rp-wave {
+  --c: #fff;
+}
+.rp-call .rp-wave i {
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.9), 0 0 18px var(--t), 0 2px 6px color-mix(in srgb, var(--k) 45%, transparent);
+}
+.rp-call .rp-stage[data-st="listen"] .rp-wave {
+  --c: #fff4d6;
+}
+.rp-call .rp-notice {
+  color: #fff;
+  background: color-mix(in srgb, var(--k) 60%, transparent);
+  text-shadow: none;
+}
+/* dock: MIC = nút chính duy nhất (tròn lớn gradient viền trắng). "Hội thoại" / "Kết thúc" = VIÊN THUỐC kính mờ (icon 20px + chữ),
+   hai bên mic, cao 44px; nền vẽ ở ::before vì rp-call.css ép background:none !important lên .rp-d */
+.rp-call .rp-dock {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  gap: 6px;
+}
+.rp-call.no-mic .rp-dock {
+  grid-template-columns: auto auto;
+  justify-content: center;
+  gap: 16px;
+}
+.rp-call .rp-d {
+  color: #fff;
+  font-size: 13px;
+  text-shadow: var(--sh);
+}
+.rp-call .rp-d-list,
+.rp-call .rp-d-end {
+  position: relative;
+  isolation: isolate;
+  justify-self: center;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+  width: auto;
+  height: 44px;
+  margin-top: 24px;
+  padding: 0 16px 0 13px;
+  border-radius: 22px;
+  font-size: 14px;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px color-mix(in srgb, var(--k) 70%, transparent);
+  transition: transform 0.12s ease;
+}
+.rp-call.no-mic .rp-d-list,
+.rp-call.no-mic .rp-d-end {
+  margin-top: 4px;
+}
+.rp-call .rp-d-list::before,
+.rp-call .rp-d-end::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 22px;   /* rp-call.css đặt border-radius:0 lên .rp-d (đặc hơn) nên không dùng inherit */
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--glass-line), 0 4px 12px color-mix(in srgb, var(--k) 28%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(1.4);
+  backdrop-filter: blur(10px) saturate(1.4);
+  transition: box-shadow 0.15s, background 0.15s;
+}
+/* Kết thúc: kính pha san hô đỏ để phân biệt hành động dừng */
+.rp-call .rp-d-end::before {
+  background: linear-gradient(rgba(255, 190, 180, 0.14), rgba(255, 190, 180, 0.14)),
+    color-mix(in srgb, color-mix(in srgb, #e0344c 50%, var(--k)) 86%, transparent);
+  box-shadow: inset 0 0 0 1px rgba(255, 200, 195, 0.55), 0 4px 12px color-mix(in srgb, var(--k) 28%, transparent);
+}
+.rp-call .rp-d-list:hover::before,
+.rp-call .rp-d-end:hover::before,
+.rp-call .rp-d-list[aria-expanded="true"]::before {
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.85), 0 4px 14px color-mix(in srgb, var(--k) 35%, transparent);
+}
+.rp-call .rp-d-list:active,
+.rp-call .rp-d-end:active {
+  transform: scale(0.95);
+}
+.rp-call .rp-d-list:focus-visible,
+.rp-call .rp-d-end:focus-visible,
+.rp-call .rp-back:focus-visible,
+.rp-call .rp-slow:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  border-radius: 24px;
+}
+.rp-call .rp-d-list > .rp-ic,
+.rp-call .rp-d-end > .rp-ic {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.rp-call .rp-d-list img,
+.rp-call .rp-d-end img {
+  width: 20px;
+  height: 20px;
+}
+.rp-call .rp-d-mic > .rp-ic {
+  width: 92px;
+  height: 92px;
+  margin-top: 0;
+  padding: 0;
+  border: 5px solid #fff;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.55), transparent 38%),
+    linear-gradient(145deg, #ffc23d, #ff7a3d 55%, #ff4f7b);
+  box-shadow: 0 8px 0 color-mix(in srgb, var(--k) 55%, transparent), 0 14px 22px color-mix(in srgb, var(--k) 40%, transparent);
+}
+.rp-call .rp-d-mic img {
+  width: 42px;
+  height: 42px;
+}
+.rp-call .rp-d-mic[aria-pressed="true"] > .rp-ic {
+  border: 5px solid #fff;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.5), transparent 38%),
+    linear-gradient(145deg, #ff8a80, #e5484d);
+}
+.rp-call .rp-x {
+  font-size: 22px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rp-call .rp-d-mic[aria-pressed="true"] > .rp-ic {
+    animation: rp-halo 1.4s ease-out infinite;
+  }
+}
+@keyframes rp-halo {
+  0% {
+    box-shadow: 0 8px 0 rgba(60, 25, 55, 0.42), 0 0 0 0 rgba(255, 255, 255, 0.55);
+  }
+  100% {
+    box-shadow: 0 8px 0 rgba(60, 25, 55, 0.42), 0 0 0 20px rgba(255, 255, 255, 0);
+  }
+}
+/* ngăn kéo hội thoại nằm trong .rp-call (chữ trắng) nhưng nền theo giao diện sáng/tối của trang */
+.rp-call .rp-sheet {
+  color: var(--ink);
+}
+.rp-call .rp-sheet .rp-sheet-x {
+  color: var(--ink);
+}
+/* nhãn "Nói chuyện" dưới nút micro: ẩn khỏi mắt nhưng giữ cho trình đọc màn hình */
+.rp-call .rp-d-mic > small {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

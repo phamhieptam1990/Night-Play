@@ -1,14 +1,18 @@
-/* Học thử: màn chat cao đúng khung nhìn (100dvh), tin nhắn cuộn bên trong, thanh nhập + nút dính đáy. Nạp sau try.css. */
+/* Học thử: màn chat cao đúng khung nhìn (100dvh), header + chân trang site ẩn; bố cục màn gọi ở rp-call.css. Nạp sau try.css. */
 html:has(body.tp-focus .rp-log),
 body.tp-focus:has(.rp-log) {
   height: 100%;
   overflow: hidden;
 }
+body.tp-focus:has(.rp-log) > header.top,
+body.tp-focus:has(.rp-log) > .skip {
+  display: none;
+}
 body.tp-focus:has(.rp-log) .pl-body {
-  height: calc(100vh - 56px);
-  height: calc(100dvh - 56px);
+  height: 100vh;
+  height: 100dvh;
   min-height: 0;
-  padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+  padding: max(8px, env(safe-area-inset-top)) 0 max(10px, env(safe-area-inset-bottom));
   box-sizing: border-box;
   overflow: hidden;
 }
@@ -18,34 +22,12 @@ body.tp-focus:has(.rp-log) .tp-app {
   min-height: 0;
   margin-block: 0;
 }
+body.tp-focus:has(.rp-log) .pl-wrap {
+  max-width: 480px;
+  margin-inline: auto;
+}
 body.tp-focus:has(.rp-log) .tp-app {
   display: block;
-}
-.rp-box:has(.rp-log) {
-  height: 100%;
-  min-height: 0;
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  gap: 8px;
-}
-.rp-box > .rp-log {
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-  align-content: start;
-  padding-bottom: 4px;
-}
-.rp-box > .rp-ctl {
-  max-height: 46dvh;
-  overflow-y: auto;
-  padding-top: 8px;
-  padding-bottom: env(safe-area-inset-bottom);
-  background: var(--bg);
-  border-top: 1px solid var(--line);
-}
-.rp-box > .rp-log .rp-b {
-  scroll-margin: 0;
 }
 /* thông báo hết lượt / lỗi AI (màu đỏ) đủ tương phản trên nền tối */
 .rp-head .rp-mode,
@@ -63,10 +45,7 @@ html[data-theme="dark"] .rp-ctl .ng-note {
   padding: 6px 10px;
   border-radius: 10px;
 }
-/* nút "Bắt đầu tình huống" (kịch bản cố định): cao vừa phải, giữa hàng điều khiển, không giãn kín ô lưới */
-.rp-box > .rp-ctl {
-  align-content: start;
-}
+/* nút "Bắt đầu tình huống" (kịch bản cố định): cao vừa phải, giữa hàng điều khiển */
 .rp-ctl > .ng-btn.go {
   align-self: start;
   justify-self: center;

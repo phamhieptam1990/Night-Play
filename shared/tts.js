@@ -52,7 +52,7 @@
       cancel();
       var u = new SpeechSynthesisUtterance(text), v = o.voice || pickVoice(lang);
       u.lang = TAG[lang]; u.rate = Math.max(.5, Math.min(2, (o.rate || 1) * rate())); u.pitch = 1; if (o.volume != null) u.volume = o.volume; if (v) u.voice = v; if (o.force) u.npForce = true;
-      if (o.onstart) u.onstart = o.onstart; if (o.onend) u.onend = o.onend; if (o.onerror) u.onerror = o.onerror;
+      if (o.onstart) u.onstart = o.onstart; if (o.onend) u.onend = o.onend; if (o.onerror) u.onerror = o.onerror; if (o.onboundary) u.onboundary = o.onboundary;
       if (o.delay) setTimeout(function () { try { ss.speak(u); } catch (e) { if (o.onerror) o.onerror(e); } }, o.delay); else ss.speak(u);   /* delay: Chrome/Safari hay rơi tiếng nếu speak() ngay sau cancel() */
       return true;
     } catch (e) { if (o.onerror) o.onerror(e); return false; }

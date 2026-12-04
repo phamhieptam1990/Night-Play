@@ -1,6 +1,7 @@
 "use strict";
 /* Validator đầu ra LLM (lượt thoại + báo cáo): ép đúng schema cố định, cắt độ dài, lọc từng chuỗi bằng roleplay-filter. */
 const F = require("./roleplay-filter");
+const SC = require("./roleplay-scenes");
 
 const int100 = (v) => Math.max(0, Math.min(100, Math.round(Number(v) || 0)));
 const s = (v) => (typeof v === "string" ? v : "");
@@ -16,8 +17,10 @@ function validateTurn(o, { userText, turns, maxTurns }) {
   const b = F.checkOutput(s(o.tip_better || (o.tip && o.tip.better)).slice(0, 400), "en");
   const w = F.checkAux(s(o.tip_why_vi || (o.tip && (o.tip.why_vi || o.tip.why))).slice(0, 400));
   if (b.ok && w.ok && b.text.length <= 200 && b.text.toLowerCase() !== String(userText || "").toLowerCase()) tip = { better: b.text, why_vi: w.text.slice(0, 160), why: w.text.slice(0, 160) };
-  return { ok: true, value: { reply, tip, done: o.done === true || turns >= maxTurns } };
+  return { ok: true, value: { reply, tip, done: o.done === true || turns >= maxTurns, switch: cleanSwitch(o.switch) } };
 }
+/* switch: chỉ nhận id có trong kho tình huống (không nhận free-chat); còn lại bỏ */
+const cleanSwitch = (v) => (typeof v === "string" && v !== SC.FREE && SC.has(v) ? v : "");
 
 /* learner: mảng câu người học đã nói (để loại "mistakes" bịa) */
 function validateReport(o, { learner, pronunciation }) {
@@ -49,7 +52,9 @@ function validateReport(o, { learner, pronunciation }) {
   const summary_vi = aux(o.summary_vi || o.summary, 300);
   if (!summary_vi) return { ok: false, kind: "summary" };
   const p = pronunciation == null ? null : int100(pronunciation);
+  const lv = String(o.level == null ? "" : o.level).trim().toUpperCase();
   const v = {
+    level: /^(A1|A2|B1|B2)$/.test(lv) ? lv : null,   // mức lạ -> null (giao diện bỏ qua, không đổi mức đã lưu)
     scores: { ...(p == null ? {} : { pronunciation: p }), vocab: int100(sc.vocab), grammar: int100(sc.grammar), fluency: int100(sc.fluency) },
     mistakes: mistakes.map((m) => ({ ...m, why: m.why_vi })),
     newWords,

@@ -16,23 +16,42 @@ export function flash(root, words, ctx, onClose) {
     flipped = false,
     ok = 0;
   const miss = [];
+  /* hình minh hoạ: icon chủ đề của từ (chỗ này sẽ nhận hình riêng từng từ e.img khi có); lỗi tải ảnh thì ẩn, không để khung vỡ */
+  function pic(e) {
+    const p = el("div", "fl-pic");
+    const im = e.img ? Object.assign(new Image(), { src: e.img, alt: "", width: 84, height: 84 }) : icon(e.topic || "phrases", 84);
+    im.onerror = () => p.remove();
+    p.appendChild(im);
+    return p;
+  }
+  /* câu ngắn hay dùng + nút nghe (chạm câu = đọc to; stopPropagation để không lật thẻ) */
+  function sentence(e) {
+    if (!e.ex) return null;
+    const b = el("button", "fl-say");
+    b.type = "button";
+    b.setAttribute("aria-label", t("v.hear"));
+    b.append(icon("speaker", 22), Object.assign(el("span", "", e.ex), { lang: "en" }));
+    b.onclick = (ev) => (ev.stopPropagation(), Speech.speak(e.ex, "en"));
+    return b;
+  }
   function front(e) {
     const d = el("div", "fl-face");
+    d.appendChild(pic(e));
     const w = el("div", "fl-w", e.w);
     w.lang = e.lang;
     d.appendChild(w);
     const r = reading(e);
     if (r) d.appendChild(el("div", "fl-r", r));
+    const x = sentence(e);
+    if (x) d.appendChild(x);   // câu ngắn hay dùng ngay mặt trước: nghe câu trong ngữ cảnh trước khi lật
     return d;
   }
   function back(e) {
     const d = el("div", "fl-face");
+    d.appendChild(pic(e));
     d.appendChild(el("div", "fl-m", ui === "vi" && e.vi ? e.vi : e.gloss || e.vi));
-    if (e.ex) {
-      const x = el("div", "fl-ex", "“" + e.ex + "”");
-      x.lang = "en";
-      d.appendChild(x);
-    }
+    const x = sentence(e);
+    if (x) d.appendChild(x);
     Object.keys(e.tr || {}).forEach((l) => {
       const s = el("div", "fl-tr", e.tr[l].w + (e.tr[l].r ? " · " + e.tr[l].r : ""));
       s.lang = l;
@@ -77,17 +96,20 @@ export function flash(root, words, ctx, onClose) {
       return;
     }
     const e = deck[i],
-      card = el("button", "fl-card" + (flipped ? " flip" : ""));
-    card.type = "button";
+      card = el("div", "fl-card" + (flipped ? " flip" : ""));   // div role=button: bên trong có nút nghe câu (không lồng button trong button)
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
     card.setAttribute("aria-label", t("v.flip"));
     card.appendChild(flipped ? back(e) : front(e));
     card.appendChild(el("span", "fl-hint", flipped ? "" : t("v.flip")));
-    card.onclick = () => {
+    const flip = () => {
       flipped = !flipped;
       render();
     };
+    card.onclick = flip;
+    card.onkeydown = (ev) => (ev.key === "Enter" || ev.key === " ") && (ev.preventDefault(), flip());
     root.appendChild(card);
-    const row = el("div", "ng-actions"),
+    const row = el("div", "ng-actions fl-act"),
       snd = el("button", "ng-btn");
     snd.appendChild(icon("speaker", 26));
     snd.type = "button";

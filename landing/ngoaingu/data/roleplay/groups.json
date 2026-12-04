@@ -1,0 +1,20 @@
+{
+  "_note": "Bảng nhóm: mỗi tình huống của kho (data/situations/en.json) dùng MỘT trong các linh vật + nền + bảng gradient có sẵn (variants). byId thắng byTopic (theo trường ic của kho). Trò chuyện tự do dùng buddy.",
+  "variants": ["cafe-order", "new-friend", "lost-toy", "shop-clothes", "ask-way", "pet-shop", "school-lunch", "rainy-day"],
+  "free": "buddy",
+  "byTopic": {
+    "food": "cafe-order",
+    "shopping": "shop-clothes",
+    "directions": "ask-way",
+    "travel": "ask-way",
+    "smalltalk": "new-friend",
+    "school": "school-lunch",
+    "work": "school-lunch",
+    "health": "lost-toy",
+    "tech": "pet-shop",
+    "city": "pet-shop",
+    "hotel": "rainy-day",
+    "home": "rainy-day"
+  },
+  "byId": { "colleague": "new-friend", "askhelp": "new-friend", "gift": "pet-shop" }
+}

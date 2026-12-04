@@ -1,0 +1,53 @@
+/* Nền 3 lớp theo bối cảnh phía sau linh vật (đầu khung chat) + ảnh xem trước mờ trên thẻ chọn. CHỜ DUYỆT.
+   SVG sinh bởi scripts/ngoaingu/gen-rp-bg.js. Chỉ transform/opacity; tắt hết hoạt ảnh khi prefers-reduced-motion. */
+.rp-bg-host {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+}
+.rp-bg-host > * { position: relative; z-index: 2; }
+.rp-bg-host > .rp-bg { position: absolute; inset: 0; z-index: 0; line-height: 0; pointer-events: none; }
+.rp-bg-host > .rp-bg .rpbg { display: block; width: 100%; height: 100%; }
+/* lớp phủ để chữ đọc rõ: trong suốt ở đỉnh, đặc dần về màu nền trang ở đáy (nơi có tiêu đề + nút) */
+.rp-bg-host::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent 0, transparent 50%, color-mix(in srgb, var(--bg) 62%, transparent) 72%, color-mix(in srgb, var(--bg) 88%, transparent) 100%);
+}
+html[data-theme="dark"] .rp-bg-host::after {
+  background: linear-gradient(to bottom, rgba(18, 16, 43, 0.42) 0, rgba(18, 16, 43, 0.5) 50%, color-mix(in srgb, var(--bg) 80%, transparent) 72%, color-mix(in srgb, var(--bg) 92%, transparent) 100%);
+}
+.rp-bg-host .rp-head { padding: 6px 10px; }
+
+/* chuyển động nền rất nhẹ */
+.rpbg .a-drift, .rpbg .a-glow, .rpbg .a-steam, .rpbg .a-float, .rpbg .a-bub, .rpbg .a-rain, .rpbg .a-twinkle, .rpbg .a-drip {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rpbg .a-drift { animation: npa-bg-drift 18s ease-in-out infinite alternate; }
+  .rpbg .a-glow { animation: npa-bg-glow 3.4s ease-in-out infinite; }
+  .rpbg .a-steam { animation: npa-bg-steam 3s ease-out infinite; }
+  .rpbg .a-float { animation: npa-bg-float 4.2s ease-in-out infinite alternate; }
+  .rpbg .a-bub { animation: npa-bg-bub 3.4s ease-in infinite; }
+  .rpbg .a-rain { animation: npa-bg-rain 1.1s linear infinite; }
+  .rpbg .a-twinkle { animation: npa-bg-glow 2.8s ease-in-out infinite; }
+  .rpbg .a-drip { animation: npa-bg-drip 6s ease-in infinite; }
+  .rpbg .d2 { animation-delay: -1.1s; }
+  .rpbg .d3 { animation-delay: -2.2s; }
+}
+@keyframes npa-bg-drift { from { transform: translateX(-10px); } to { transform: translateX(14px); } }
+@keyframes npa-bg-glow { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@keyframes npa-bg-steam { 0% { transform: translateY(6px); opacity: 0; } 30% { opacity: 0.9; } 100% { transform: translateY(-10px); opacity: 0; } }
+@keyframes npa-bg-float { from { transform: translateY(2px); } to { transform: translateY(-5px); } }
+@keyframes npa-bg-bub { 0% { transform: translateY(8px); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(-16px); opacity: 0; } }
+@keyframes npa-bg-rain { 0% { transform: translateY(-18px); opacity: 0; } 25% { opacity: 0.9; } 100% { transform: translateY(26px); opacity: 0; } }
+@keyframes npa-bg-drip { 0%, 60% { transform: translateY(0); } 100% { transform: translateY(12px); opacity: 0.2; } }

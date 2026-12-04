@@ -1,0 +1,67 @@
+/* Bạn nhập vai (họ Mực Tí, phong cách MỀM theo trang Học Vui — CHỜ DUYỆT) — 4 trạng thái: idle / listen / think / speak.
+   SVG do scripts/ngoaingu/gen-rp-mascot.js sinh; chỉ transform/opacity; tắt hết hoạt ảnh khi prefers-reduced-motion.
+   Mỗi mắt (.rpm-eye) chớp quanh tâm của CHÍNH nó (cùng một keyframes) nên hai mắt luôn cân; miệng nói co giãn từ mép trên. */
+.rpm-wrap { display: block; width: 100%; aspect-ratio: 1; line-height: 0; }
+.rpm-wrap .rpm { display: block; width: 100%; height: 100%; overflow: visible; }
+.rpm-wrap[data-fallback] img { width: 100%; height: 100%; }
+.rp-call .rpm-wrap { --wave: rgba(255, 255, 255, 0.95); }
+.rp-call .rpm-wrap .rpm-shadow { opacity: 0.32; }
+/* SVG đã có bóng elip sát chân: tắt bóng ::after của màn gọi (rp-call-skin.css) khi linh vật SVG đã nạp, tránh hai bóng chồng/lơ lửng */
+.rp-call .rp-top:has(> .rpm-wrap > svg)::after { display: none; }
+.rpm-wrap.sm { width: 44px; }
+.rpm-wrap.lg { width: 120px; }
+
+/* gốc biến đổi: chính phần tử */
+.rpm-wrap .rpm-all, .rpm-wrap .rpm-body, .rpm-wrap .rpm-look, .rpm-wrap .rpm-eye, .rpm-wrap .rpm-open, .rpm-wrap .rpm-ear,
+.rpm-wrap .rpm-ant, .rpm-wrap .rpm-shades, .rpm-wrap .rpm-brow, .rpm-wrap .rpm-bubble circle, .rpm-wrap .rpm-waves path, .rpm-wrap .rpm-shadow {
+  transform-box: fill-box; transform-origin: center;
+}
+.rpm-wrap .rpm-all, .rpm-wrap .rpm-body { transform-origin: 50% 100%; }
+.rpm-wrap .rpm-ant { transform-origin: 50% 100%; }
+.rpm-wrap .rpm-open { transform-origin: 50% 0; }
+
+/* trạng thái tĩnh (không cần hoạt ảnh vẫn đọc được) */
+.rpm-wrap .rpm-waves, .rpm-wrap .rpm-bubble, .rpm-wrap .rpm-open, .rpm-wrap .rpm-hmm { opacity: 0; }
+.rpm-wrap[data-state="listen"] .rpm-waves, .rpm-wrap[data-state="think"] .rpm-bubble { opacity: 1; }
+.rpm-wrap[data-state="speak"] .rpm-open, .rpm-wrap.speaking .rpm-open { opacity: 1; }
+.rpm-wrap[data-state="speak"] .rpm-smile, .rpm-wrap.speaking .rpm-smile { opacity: 0; }
+.rpm-wrap[data-state="think"] .rpm-smile { opacity: 0; }
+.rpm-wrap[data-state="think"] .rpm-hmm { opacity: 1; }
+.rpm-wrap[data-state="think"] .rpm-look { transform: translate(4px, -4px); }
+.rpm-wrap[data-state="think"] .rpm-body { transform: rotate(-3deg); }
+.rpm-wrap[data-state="listen"] .rpm-look { transform: scale(1.06); }
+/* kính râm (ask-way, shop-clothes, new-friend): khi nghĩ kính trượt xuống sống mũi, mắt + lông mày ló lên trên kính */
+.rpm-wrap .rpm-brow { opacity: 0; transform: translateY(4px); }
+.rpm-wrap:has(.rpm-shades):not([data-state="think"]) .rpm-look { opacity: 0; }   /* mắt không ló dưới mép kính */
+.rpm-wrap[data-state="think"] .rpm-shades { transform: translateY(11px); }
+.rpm-wrap[data-state="think"]:has(.rpm-shades) .rpm-look { transform: translate(3px, -8px); }
+html[data-theme="dark"] .rpm-wrap .rpm-rim { opacity: 0.55; }
+.rpm-wrap[data-state="think"] .rpm-brow { opacity: 1; transform: translateY(-8px); }
+.rpm-wrap .rpm-shades, .rpm-wrap .rpm-brow { transition: transform 0.3s ease, opacity 0.2s; }
+.rpm-wrap .rpm-eye, .rpm-wrap .rpm-look, .rpm-wrap .rpm-smile, .rpm-wrap .rpm-hmm { transition: transform 0.25s ease, opacity 0.15s; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rpm-wrap .rpm-eye { animation: npa-rp-blink 4.2s infinite; }
+  .rpm-wrap:has(.rpm-shades):not([data-state="think"]) .rpm-eye { animation: none; }   /* mắt sau kính: không cần chớp */
+  .rpm-wrap .rpm-glint { animation: npa-rp-glint 5.5s ease-in-out 1s infinite; }
+  .rpm-wrap .rpm-all { animation: npa-rp-breathe 3.6s ease-in-out infinite; }
+  .rpm-wrap[data-state="listen"] .rpm-ear { animation: npa-rp-ear 1.1s ease-in-out infinite; }
+  .rpm-wrap[data-state="listen"] .rpm-waves .w1 { animation: npa-rp-wave 1.2s ease-out infinite; }
+  .rpm-wrap[data-state="listen"] .rpm-waves .w2 { animation: npa-rp-wave 1.2s ease-out 0.35s infinite; }
+  .rpm-wrap[data-state="think"] .rpm-ant { animation: npa-rp-ant 1.6s ease-in-out infinite; }
+  .rpm-wrap[data-state="think"] .rpm-bubble .d1 { animation: npa-rp-dot 1.2s infinite; }
+  .rpm-wrap[data-state="think"] .rpm-bubble .d2 { animation: npa-rp-dot 1.2s 0.2s infinite; }
+  .rpm-wrap[data-state="think"] .rpm-bubble .d3 { animation: npa-rp-dot 1.2s 0.4s infinite; }
+  .rpm-wrap[data-state="speak"] .rpm-open, .rpm-wrap.speaking .rpm-open { animation: npa-rp-talk 0.36s ease-in-out infinite alternate; }
+  .rpm-wrap[data-state="speak"] .rpm-all, .rpm-wrap.speaking .rpm-all { animation: npa-rp-hop 0.72s ease-in-out infinite; }
+}
+/* chớp: nhắm nhanh rồi mở, hai mắt cùng nhịp */
+@keyframes npa-rp-blink { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(0.08); } }
+@keyframes npa-rp-glint { 0% { transform: translateX(0); opacity: 0; } 3% { opacity: 1; } 14%, 100% { transform: translateX(112px); opacity: 0; } }
+@keyframes npa-rp-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, 0.985); } }
+@keyframes npa-rp-hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes npa-rp-ant { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+@keyframes npa-rp-ear { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+@keyframes npa-rp-wave { 0% { opacity: 0; } 35% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes npa-rp-dot { 0%, 70%, 100% { transform: translateY(0); opacity: 0.45; } 30% { transform: translateY(-4px); opacity: 1; } }
+@keyframes npa-rp-talk { from { transform: scaleY(0.55); } to { transform: scaleY(1); } }

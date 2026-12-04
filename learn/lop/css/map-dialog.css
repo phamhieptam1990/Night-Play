@@ -8,3 +8,7 @@
 .dlg .hint{font-size:13px;color:var(--muted);margin:6px 0}.dlg .err{color:#EF4444;font-size:13px;font-weight:800;min-height:18px}
 .dlg .acts{display:flex;gap:10px;margin-top:8px}.dlg .acts button{flex:1;min-height:52px;border-radius:99px;font-weight:900;font-size:17px;border:2px solid var(--line);background:var(--panel)}
 .dlg .acts .ok{background:linear-gradient(90deg,var(--k1),var(--k2));color:#0b1020;border:0}
+
+/* giao diện sáng: chữ nút gradient màu trắng */
+:root[data-theme="light"] .dlg .acts .ok{color:#fff;text-shadow:0 1px 3px rgba(20,30,60,.45)}
+@media (prefers-color-scheme:light){:root:not([data-theme]) .dlg .acts .ok{color:#fff;text-shadow:0 1px 3px rgba(20,30,60,.45)}}

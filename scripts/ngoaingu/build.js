@@ -15,6 +15,7 @@ const VOCAB = { vi: "/ngoaingu/tu-vung/", en: "/en/ngoaingu/vocab/" };
 const PLAN = { vi: "/ngoaingu/lo-trinh/", en: "/en/ngoaingu/plans/" };
 const SIT = { vi: "/ngoaingu/tinh-huong/", en: "/en/ngoaingu/situations/" };
 const TRY = { vi: "/ngoaingu/hoc-thu/", en: "/en/ngoaingu/try/" };
+const PAY = { vi: "/ngoaingu/goi-ai/", en: "/ngoaingu/goi-ai/?lang=en" };   // trang mua gói AI (một trang, hai ngôn ngữ)
 const SOON = { vi: "/ngoaingu/sap-ra-mat/", en: "/en/ngoaingu/coming-soon/" };
 const SRC = { vi: "/ngoaingu/nguon-du-lieu/", en: "/en/ngoaingu/sources/" };
 let COUNT = {},
@@ -46,6 +47,7 @@ for (const pg of PAGES) {
     d.sit_path = SIT[l];
     d.other_sit = SIT[l === "vi" ? "en" : "vi"];
     d.plan_path = PLAN[l];
+    d.pay_path = PAY[l];
     d.other_plan = PLAN[l === "vi" ? "en" : "vi"];
     d.try_path = TRY[l];
     d.other_try = TRY[l === "vi" ? "en" : "vi"];

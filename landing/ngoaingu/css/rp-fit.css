@@ -1,0 +1,89 @@
+/* Màn gọi vừa khít màn nhỏ (320x568 ... 412x915, ngang 667x375): không cuộn trang; linh vật/sóng/phụ đề co theo chiều cao. Nạp sau rp-call*.css. */
+body.tp-focus:has(.rp-log) .pl-body {
+  height: 100vh;
+  height: -webkit-fill-available;
+  height: 100dvh;
+}
+.rp-box.rp-call {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+.rp-stage {
+  gap: 4px;
+}
+.rp-stage .rp-sub {
+  margin-top: 6px;
+}
+@media (max-height: 760px) {
+  html .rp-call .rp-top > .rp-mascot-slot {
+    width: min(250px, 25dvh);
+  }
+  .rp-wave {
+    height: 30px;
+  }
+  .rp-stage .rp-sub {
+    font-size: 17px;
+    min-height: 2.8em;
+    -webkit-line-clamp: 2;
+  }
+  .rp-me:empty {
+    display: none;
+  }
+  .rp-me {
+    min-height: 0;
+  }
+}
+@media (max-height: 620px) {
+  html .rp-call .rp-top > .rp-mascot-slot {
+    width: max(120px, 22dvh);
+  }
+  .rp-wave {
+    height: 22px;
+  }
+  .rp-status {
+    font-size: 13px;
+  }
+  .rp-stage .rp-sub {
+    font-size: 16px;
+  }
+  .rp-call .rp-d-list,
+  .rp-call .rp-d-end {
+    margin-top: 16px;
+  }
+}
+/* ngang (điện thoại xoay): khung thấp, linh vật nhỏ, bỏ dòng trạng thái */
+@media (max-height: 480px) {
+  html .rp-call .rp-top > .rp-mascot-slot {
+    width: max(64px, 18dvh);
+  }
+  html .rp-call .rp-status,
+  html .rp-call .rp-wave {
+    display: none;
+  }
+  .rp-stage .rp-sub {
+    font-size: 15px;
+    min-height: 1.4em;
+    margin-top: 0;
+  }
+  .rp-call .rp-d-list,
+  .rp-call .rp-d-end {
+    margin-top: 8px;
+  }
+}
+/* màn rất hẹp (320px): dock co lại để 3 nút một hàng vừa khít */
+@media (max-width: 360px) {
+  html .rp-call .rp-dock {
+    grid-template-columns: minmax(0, 1fr) 84px minmax(0, 1fr);
+    gap: 2px;
+  }
+  html .rp-call .rp-d-list,
+  html .rp-call .rp-d-end {
+    padding: 0 10px 0 9px;
+    gap: 5px;
+    font-size: 12.5px;
+  }
+  html .rp-call .rp-d-mic > .rp-ic {
+    width: 80px;
+    height: 80px;
+  }
+}

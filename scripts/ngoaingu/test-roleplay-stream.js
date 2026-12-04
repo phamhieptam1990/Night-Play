@@ -34,7 +34,7 @@ module.exports = async function run(t) {
     const routes = [];
     let n = 0;
     install({ route: (m, re, fn) => routes.push({ re, fn }), out, limited: async () => false, env: (k, d) => (k === "ANTHROPIC_API_KEY" ? "x" : d), ipHash: (x) => x }, { llmStream, llm: extra.llm, log: () => {} });
-    return (body) => routes.find((r) => r.re.test("/api/roleplay/turn")).fn({ body: { scenarioId: "cafe-order", lang: "en", level: "A2", userText: "I want a latte", history: [], ...body }, ip: "i" + ++n, headers: {} });
+    return (body) => routes.find((r) => r.re.test("/api/roleplay/turn")).fn({ body: { scenarioId: "coffee", lang: "en", level: "A2", userText: "I want a latte", history: [], ...body }, ip: "i" + ++n, headers: {} });
   };
   const text = (ev) => ev.filter((e) => e.name === "delta").map((e) => e.data.t).join("");
 

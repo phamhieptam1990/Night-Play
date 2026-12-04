@@ -1,17 +1,19 @@
-/* Trang "Học thử ngay": chọn bối cảnh → hội thoại AI nhập vai (hoặc kịch bản có sẵn khi AI không dùng được) → kết quả. */
-import { loadScenes } from "./rp/rp-scenes.js";
+/* Trang "Học thử ngay": vào THẲNG màn gọi AI (trò chuyện tự do với bạn Buddy), không màn chọn. Tình huống là tuỳ chọn (nút "Tình huống" trong màn gọi);
+   deep link: ?s=<id kho> vào thẳng một tình huống, ?pick=1 mở sẵn danh sách. Khi AI không dùng được: vẫn trong màn gọi, tự chạy một tình huống kịch bản của kho (chế độ cơ bản). */
+import { loadScenes, freeSit } from "./rp/rp-scenes.js";
 import { loadError } from "./loader.js";
-import { setup } from "./rp/rp-setup.js";
 import { chat } from "./rp/rp-chat.js";
 import { report } from "./rp/rp-report.js";
-import { roleplay } from "./plan/roleplay.js";
-import { el } from "./learn/ui-parts.js";
+import { openPick } from "./rp/rp-pick.js";
+import { applyPersona } from "./rp/rp-persona.js";
+import { createLocal, pickScript } from "./rp/rp-local.js";
+import { aiStatus } from "./rp/rp-list.js";
+import { setLevel, startLevel } from "./rp/rp-level.js";
 import * as Limit from "./rp/rp-limit.js";
 const ui = document.body.getAttribute("data-lang") === "en" ? "en" : "vi";
 (async () => {
   const root = document.getElementById("tryApp");
   if (!root) return;
-  const load = loadScenes;
   let T = {};
   try {
     T = await fetch("/ngoaingu/js/i18n/" + ui + ".json").then((r) => r.json());
@@ -20,51 +22,59 @@ const ui = document.body.getAttribute("data-lang") === "en" ? "en" : "vi";
     return;
   }
   const t = (k, v) => String(T[k] != null ? T[k] : k).replace(/\{(\w+)\}/g, (m, n) => (v && v[n] != null ? v[n] : ""));
-  /* vào hội thoại / kết quả: ẩn tiêu đề trang và chân trang, chỉ còn khung trò chuyện (CSS body.tp-focus) */
-  const focus = (on) => document.body.classList.toggle("tp-focus", on);
-  const home = (first) => {
-    focus(false);
+  document.body.classList.add("tp-focus"); /* chỉ còn khung gọi: ẩn tiêu đề/chân trang (CSS body.tp-focus) */
+  const landing = ui === "vi" ? "/ngoaingu/" : "/en/ngoaingu/";
+  let cur = null,
+    ai = await aiStatus(); /* false = AI chưa bật: chạy chế độ cơ bản ngay, không hỏi gì */
+  const stop = () => {
+    cur && cur.stop && cur.stop();
+    cur = null;
     if (window.speechSynthesis) speechSynthesis.cancel();
-    setup(root, t, ui, load, start);
-    if (first !== true) root.scrollIntoView({ block: "start" }); /* lần mở trang đầu: giữ nguyên, để thấy tiêu đề */
   };
-  /* chế độ cơ bản: kịch bản có sẵn của tình huống (plan/roleplay.js), tính điểm bằng luật cục bộ */
-  function scripted(c, why) {
-    focus(true);
-    const w = el("div", "rp-box"),
-      bar = el("div", "rp-head"),
-      back = el("button", "rp-back", "←");
-    back.type = "button";
-    back.setAttribute("aria-label", t("rp.other"));
-    back.onclick = () => home();
-    bar.append(back, el("p", "ng-note rp-mode", why || t("rp.basic")));
-    w.appendChild(bar);
-    const stage = el("div", "st-stage");
-    stage.appendChild(
-      roleplay(c.sit.d, t, ui, c.lang, (avg) => {
-        const b = el("button", "ng-btn go", t("rp.report"));
-        b.type = "button";
-        b.onclick = () => (focus(true), report(root, t, c.lang, { ai: null, avg, lines: (c.sit.d || []).filter((x) => x[0] === "B").length }, c.sit, ui, home));
-        stage.appendChild(b);
-      }),
-    );
-    w.appendChild(stage);
-    root.replaceChildren(w);
-    root.scrollIntoView({ block: "start" });
-  }
-  function start(c) {
-    if (!Limit.canUse()) return scripted(c, t("rp.limit", { n: Limit.max }));
-    Limit.bump();
-    focus(true);
-    root.scrollIntoView({ block: "start" });
-    chat(root, {
+  const fresh = () => start({ lang: "en", level: startLevel(), sit: applyPersona(freeSit(t, "buddy")) });
+  const pick = () => openPick({ load: loadScenes, t, ui, onPick: (s) => start({ lang: "en", level: startLevel(), sit: applyPersona(s) }) });
+  const byId = async (id) => (await loadScenes()).list.find((s) => s.id === id);
+  /* chế độ cơ bản (AI chưa bật / lỗi / hết lượt): vẫn ở trong màn gọi, tự chạy một tình huống kịch bản của kho (rp-local.js); đổi tình huống qua menu loa */
+  async function runLocal(c) {
+    stop();
+    const d = await loadScenes(),
+      sit = c.sit.free ? pickScript(d.list) : c.sit,
+      loc = createLocal(sit, t("rp.modelLine"));
+    cur = chat(root, {
       ...c,
+      sit,
+      api: loc.api,
       t,
       ui,
-      onBack: () => home(),
-      onFail: () => scripted(c, t("rp.aiFail")),
-      onDone: (rep, st) => (focus(true), report(root, t, c.lang, { ai: rep, lines: st.lines }, c.sit, ui, home)),
+      onBack: () => (location.href = landing),
+      onPick: pick,
+      onDone: (rep, st) => report(root, t, c.lang, { ai: null, avg: loc.avg(), lines: st.lines }, sit, ui, fresh),
     });
   }
-  home(true);
+  /* switched: AI/người học đổi tình huống ngay trong màn gọi; hạn mức tính theo phút trong cuộc gọi, không theo phiên */
+  async function start(c, switched) {
+    stop();
+    if (ai !== false && Limit.canUse()) {
+      cur = chat(root, {
+        ...c,
+        t,
+        ui,
+        switched: !!switched,
+        limit: Limit,   // đếm phút AI mỗi ngày (rp-limit.js)
+        onBack: () => (location.href = landing),
+        onPick: pick,
+        onSwitch: async (id) => {
+          const s = await byId(id);
+          s && start({ ...c, sit: applyPersona(s) }, true);
+        },
+        onFail: () => ((ai = false), runLocal(c)),
+        onDone: (rep, st) => (rep && setLevel(rep.level), report(root, t, c.lang, { ai: rep, lines: st.lines }, c.sit, ui, fresh)),
+      });
+    } else await runLocal(c);
+  }
+  const q = new URLSearchParams(location.search),
+    want = /^[a-z0-9_-]{1,32}$/.test(q.get("s") || "") ? await byId(q.get("s")).catch(() => null) : null;
+  if (want) start({ lang: "en", level: startLevel(), sit: applyPersona(want) });
+  else fresh();
+  if (q.get("pick") === "1") pick();
 })();

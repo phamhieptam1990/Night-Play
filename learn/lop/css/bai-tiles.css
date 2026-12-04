@@ -37,3 +37,7 @@
   .say{flex-direction:column;align-items:center;flex:0 0 36%;justify-content:center}.bub::before{display:none}.stage{flex:1}.ib{height:40px;min-width:44px}.top{padding-top:6px}
   .foot{padding-bottom:6px}.nx,.bk{min-height:46px}.mas{width:64px;height:64px}.art,.g1 .art{font-size:44px}.opts{gap:6px}.opt{min-height:44px}
   .opt.pic{min-height:60px;font-size:38px}.opt.num{min-height:50px;font-size:30px}.pill,.trylab{font-size:11px}}
+
+/* giao diện sáng: chữ nút gradient màu trắng */
+:root[data-theme="light"] .go2,:root[data-theme="light"] .nx{color:#fff;text-shadow:0 1px 3px rgba(20,30,60,.45)}
+@media (prefers-color-scheme:light){:root:not([data-theme]) .go2,:root:not([data-theme]) .nx{color:#fff;text-shadow:0 1px 3px rgba(20,30,60,.45)}}

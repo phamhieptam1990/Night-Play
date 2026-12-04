@@ -1,0 +1,76 @@
+/* Icon cho menu thả xuống của các trang Ngoại Ngữ (.ng-links.open): chọn theo đích của liên kết (VI + EN), icon 3D mềm có sẵn trong assets/icons. Không đổi HTML. */
+.ng-links.open a::before {
+  content: "";
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin-right: 12px;
+  background: var(--i) center / contain no-repeat;
+}
+.ng-links.open a {
+  --i: url(/ngoaingu/assets/icons/home.svg);   /* mặc định (trang chủ); các dòng dưới đổi theo đích */
+  display: flex;
+  align-items: center;
+}
+.ng-links.open a[href^="#ngonngu"] { --i: url(/ngoaingu/assets/icons/speak.svg); }
+.ng-links.open a[href*="#tinhhuong"] { --i: url(/ngoaingu/assets/icons/smalltalk.svg); }
+.ng-links.open a[href*="lo-trinh"],
+.ng-links.open a[href*="/plans/"] { --i: url(/ngoaingu/assets/icons/time.svg); }
+.ng-links.open a[href*="tinh-huong/"],
+.ng-links.open a[href*="/situations/"] { --i: url(/ngoaingu/assets/icons/phrases.svg); }
+.ng-links.open a[href*="tu-vung"],
+.ng-links.open a[href*="/vocab/"] { --i: url(/ngoaingu/assets/icons/cards.svg); }
+.ng-links.open a[href*="goi-ai"] { --i: url(/ngoaingu/assets/icons/bolt.svg); }
+.ng-links.open a[href*="hoc-thu"],
+.ng-links.open a[href*="/try/"] { --i: url(/ngoaingu/assets/icons/mic.svg); }
+.ng-links.open a[href*="#hoidap"] { --i: url(/ngoaingu/assets/icons/bulb.svg); }
+.ng-links.open a[href*="nguon-du-lieu"],
+.ng-links.open a[href*="/sources/"] { --i: url(/ngoaingu/assets/icons/notebook.svg); }
+.ng-links.open a[href*="sap-ra-mat"],
+.ng-links.open a[href*="coming-soon"] { --i: url(/ngoaingu/assets/icons/star.svg); }
+
+/* Đổi ngôn ngữ + sáng/tối: dòng cuối menu thả xuống; ở chế độ menu gom thì ẨN 2 nút trên thanh, ở chế độ menu ngang (ng-navfit) thì ngược lại */
+.ng-links .ng-mi {
+  display: none;
+}
+html:not(.ng-navfit) .ng-links.open .ng-mi {
+  display: flex;
+}
+.ng-links.open .ng-mi-lang {
+  --i: url(/ngoaingu/assets/icons/intro.svg);
+  margin-top: 6px;
+  border-top: 1px solid var(--line);
+}
+.ng-links.open .ng-mi-theme {
+  --i: url(/ngoaingu/assets/icons/weather.svg);
+}
+.ng-links.open button.ng-mi {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;   /* chữ thẳng hàng với các dòng liên kết phía trên */
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: var(--ink);
+  font-weight: 700;
+  border-top: 1px solid var(--line);
+}
+.ng-links.open button.ng-mi::before {
+  content: "";
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin-right: 12px;
+  background: var(--i) center / contain no-repeat;
+}
+html:not(.ng-navfit) .top .tools :is(a.lang, #themeBtn) {
+  display: none !important;
+}
+
+/* nút ☰ sát phải thanh trên (sau nút Học thử ngay) */
+.top .tools .ng-menu {
+  order: 99;
+}
