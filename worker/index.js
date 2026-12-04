@@ -33,6 +33,20 @@ export default {
     const ip = request.headers.get("cf-connecting-ip") || String(headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
     globalThis.__cfCtx = ctx;   // để db.js đóng kết nối sau khi trả lời
     const r = await core.handle({ method: request.method, pathname: url.pathname, query: url.searchParams, headers, bodyText, ip });
+    if (r.stream) {   // SSE thật: ghi từng đoạn khi route sinh ra (roleplay/turn); route khác không có r.stream nên giữ nguyên
+      const it = r.stream[Symbol.asyncIterator](), enc = new TextEncoder();
+      const body = new ReadableStream({
+        async pull(c) {
+          try { const n = await it.next(); if (n.done) c.close(); else c.enqueue(enc.encode(n.value)); }
+          catch (e) { try { c.enqueue(enc.encode("event: error\ndata: {\"fallback\":true,\"error\":\"ai_failed\"}\n\n")); c.close(); } catch (x) {} }
+        },
+        cancel() {   // khách ngắt: huỷ ngay fetch Anthropic (it.return() có thể xếp hàng chờ nếu generator đang await)
+          try { if (r.cancel) r.cancel(); } catch (e) {}
+          try { it.return(); } catch (e) {}
+        },
+      });
+      return new Response(body, { status: r.status, headers: { ...JSON_H, "Content-Type": r.type || "text/event-stream", "Cache-Control": "no-cache, no-store, no-transform", "X-Accel-Buffering": "no" } });
+    }
     return new Response(r.type ? String(r.body) : JSON.stringify(r.body), { status: r.status, headers: { ...JSON_H, "Content-Type": r.type || JSON_H["Content-Type"] } });
   }
 };

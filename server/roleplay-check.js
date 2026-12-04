@@ -1,0 +1,62 @@
+"use strict";
+/* Validator đầu ra LLM (lượt thoại + báo cáo): ép đúng schema cố định, cắt độ dài, lọc từng chuỗi bằng roleplay-filter. */
+const F = require("./roleplay-filter");
+
+const int100 = (v) => Math.max(0, Math.min(100, Math.round(Number(v) || 0)));
+const s = (v) => (typeof v === "string" ? v : "");
+
+/* trả {ok:true, value:{reply,tip?,done}} | {ok:false, kind} - kind báo lý do bị loại */
+function validateTurn(o, { userText, turns, maxTurns }) {
+  if (!o || typeof o !== "object" || typeof o.reply !== "string") return { ok: false, kind: "shape" };
+  const rep = F.checkOutput(o.reply.slice(0, 1200), "en");
+  if (!rep.ok) return { ok: false, kind: "reply_" + rep.kind };
+  let reply = rep.text;
+  if (reply.length > F.MAX_REPLY) reply = reply.slice(0, F.MAX_REPLY).replace(/[^.!?]*$/, "").trim() || reply.slice(0, F.MAX_REPLY);
+  let tip;
+  const b = F.checkOutput(s(o.tip_better || (o.tip && o.tip.better)).slice(0, 400), "en");
+  const w = F.checkAux(s(o.tip_why_vi || (o.tip && (o.tip.why_vi || o.tip.why))).slice(0, 400));
+  if (b.ok && w.ok && b.text.length <= 200 && b.text.toLowerCase() !== String(userText || "").toLowerCase()) tip = { better: b.text, why_vi: w.text.slice(0, 160), why: w.text.slice(0, 160) };
+  return { ok: true, value: { reply, tip, done: o.done === true || turns >= maxTurns } };
+}
+
+/* learner: mảng câu người học đã nói (để loại "mistakes" bịa) */
+function validateReport(o, { learner, pronunciation }) {
+  if (!o || typeof o !== "object" || !o.scores || typeof o.scores !== "object") return { ok: false, kind: "shape" };
+  const sc = o.scores;
+  if (["vocab", "grammar", "fluency"].some((k) => typeof sc[k] !== "number" || !isFinite(sc[k]))) return { ok: false, kind: "scores" };
+  const lines = learner.map((x) => F.norm(x));
+  const seen = (said) => {
+    const n = F.norm(said);
+    return n.length > 1 && lines.some((l) => l.includes(n) || n.includes(l));
+  };
+  const aux = (v, n) => {
+    const r = F.checkAux(s(v).slice(0, 600));
+    return r.ok ? r.text.slice(0, n) : "";
+  };
+  const en = (v, n) => {
+    const r = F.checkOutput(s(v).slice(0, 600), "en");
+    return r.ok ? r.text.slice(0, n) : "";
+  };
+  const mistakes = (Array.isArray(o.mistakes) ? o.mistakes : [])
+    .map((m) => ({ said: en(m && m.said, 200), better: en(m && m.better, 200), why_vi: aux(m && (m.why_vi || m.why), 160) }))
+    .filter((m) => m.said && m.better && seen(m.said))
+    .slice(0, 3);
+  const newWords = (Array.isArray(o.newWords) ? o.newWords : [])
+    .map((x) => ({ word: en(x && x.word, 40), vi: aux(x && x.vi, 80) }))
+    .filter((x) => x.word && x.word.split(" ").length <= 3)
+    .slice(0, 3);
+  const betterVersion = en(o.betterVersion || o.better, 240);
+  const summary_vi = aux(o.summary_vi || o.summary, 300);
+  if (!summary_vi) return { ok: false, kind: "summary" };
+  const p = pronunciation == null ? null : int100(pronunciation);
+  const v = {
+    scores: { ...(p == null ? {} : { pronunciation: p }), vocab: int100(sc.vocab), grammar: int100(sc.grammar), fluency: int100(sc.fluency) },
+    mistakes: mistakes.map((m) => ({ ...m, why: m.why_vi })),
+    newWords,
+    betterVersion,
+    summary_vi,
+  };
+  return { ok: true, value: { ...v, better: betterVersion, summary: summary_vi } };   // alias better/summary cho giao diện hiện tại
+}
+
+module.exports = { validateTurn, validateReport };

@@ -213,6 +213,7 @@ async function grant(c, order, txId) {
 const routes = [];
 const route = (method, re, fn) => routes.push({ method, re, fn });
 const out = (status, body, type) => ({ status, body, type });   // type: trả văn bản thô (vd. JavaScript) thay vì JSON
+/* Route stream (SSE) trả thêm r.stream = AsyncIterable<string> (không có body). Adapter: worker/index.js + server/server.js ghi dần; netlify/functions/api.js gom lại (Functions v1 không stream). */
 
 route("POST", /^\/api\/orders$/, async ({ body, ip }) => {
   if (await limited("o:" + ip, 10)) return out(429, { error: "rate_limited" });
@@ -1191,7 +1192,7 @@ route("GET", /^\/api\/health$/, async () => {
 /* ===== ĐIỂM VÀO ===== */
 /* Mã sự kiện 6 số (server/events.js): người chơi nhập mã → dùng các giao diện admin đã tích trong khoảng ngày của sự kiện */
 const learn = require("./learn")({ route, out, limited, noTable, db, readToken, deviceVerdict, ctxOf, bearerOf, issueToken, userIdForEmail: (c, e, create) => userIdForEmail(c, e, create), normEmail, validEmail, env });
-require("./roleplay")({ route, out, limited, env });   // AI nhập vai luyện nói (Học thử ngay của Ngoại Ngữ); tắt khi thiếu khoá hoặc ROLEPLAY_ENABLED=off
+require("./roleplay")({ route, out, limited, env, ipHash });   // AI nhập vai luyện nói (Học thử ngay của Ngoại Ngữ); khoá ANTHROPIC_API_KEY; thiếu khoá hoặc ROLEPLAY_ENABLED=off thì báo fallback
 require("./parent-pw")({ route, out, db, limited, ipHash, sendMail, hmac, safeEq, normEmail, validEmail });   // đặt lại mật khẩu phụ huynh bằng mã email
 const events = require("./events")({ route, out, limited, hmac, safeEq, ipHash, adminGuard, noTable, b64u, db });
 async function handle({ method, pathname, query = new URLSearchParams(), headers = {}, bodyText = "", ip = "" }) {

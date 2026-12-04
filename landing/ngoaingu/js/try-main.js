@@ -1,4 +1,5 @@
 /* Trang "Học thử ngay": chọn bối cảnh → hội thoại AI nhập vai (hoặc kịch bản có sẵn khi AI không dùng được) → kết quả. */
+import { loadScenes } from "./rp/rp-scenes.js";
 import { loadError } from "./loader.js";
 import { setup } from "./rp/rp-setup.js";
 import { chat } from "./rp/rp-chat.js";
@@ -10,15 +11,7 @@ const ui = document.body.getAttribute("data-lang") === "en" ? "en" : "vi";
 (async () => {
   const root = document.getElementById("tryApp");
   if (!root) return;
-  const cache = {},
-    load = (l) =>
-      cache[l] ||
-      (cache[l] = fetch("/ngoaingu/data/situations/" + l + ".json")
-        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(l))))
-        .catch((e) => {
-          delete cache[l];
-          throw e;
-        }));
+  const load = loadScenes;
   let T = {};
   try {
     T = await fetch("/ngoaingu/js/i18n/" + ui + ".json").then((r) => r.json());

@@ -1,3 +1,6 @@
+/* Hợp đồng: POST /api/roleplay/turn {scenarioId,lang,level,history[{r:'a'|'b',t}],userText?,turn} → {reply,tip?{better,why_vi},done,filtered?,note_vi?};
+   POST /api/roleplay/report {scenarioId,lang,level,history,pronunciation?} → {scores,mistakes,newWords,betterVersion,summary_vi}.
+   Mã không phải 2xx (kèm {fallback:true}: 503 no_key/off/budget, 429 rate_limited/session_limit) hoặc 404/timeout → ném lỗi, giao diện chuyển sang kịch bản. */
 /* Gọi AI nhập vai (server/roleplay.js). Lỗi / hết hạn mức → ném lỗi để giao diện chuyển chế độ kịch bản. */
 export async function post(path, body) {
   const ctl = new AbortController(),
@@ -10,9 +13,61 @@ export async function post(path, body) {
     clearTimeout(to);
   }
 }
-/* mô tả tình huống gửi cho AI (luôn tiếng Anh để AI hiểu rõ; AI không nhận dữ liệu cá nhân nào) */
-export const briefOf = (sit) => ({
-  title: sit.te || sit.t,
-  situation: sit.ste || sit.st,
-  role: "the other person in this scene (the learner is the person described as 'you')",
-});
+/* Lượt thoại dạng stream (SSE): onDelta(chữ mới) gọi ngay khi chữ tới; trả về dữ liệu của sự kiện "done" ({reply,tip?,done,replace?...}).
+   Server không hỗ trợ stream (trả JSON thường / host gom đệm) vẫn chạy: đọc cả thân rồi xử lý như nhau. Lỗi/404/timeout/sự kiện error → ném lỗi. */
+export async function postStream(path, body, onDelta) {
+  const ctl = new AbortController();
+  let to = setTimeout(() => ctl.abort(), 10000);   // chờ byte đầu; sau đó là hạn im lặng giữa hai mảnh
+  const bump = () => {
+    clearTimeout(to);
+    to = setTimeout(() => ctl.abort(), 9000);
+  };
+  try {
+    const r = await fetch("/api/roleplay/" + path, { method: "POST", headers: { "content-type": "application/json", accept: "text/event-stream" }, body: JSON.stringify({ ...body, stream: true }), signal: ctl.signal });
+    if (!r.ok) throw new Error("http " + r.status);
+    if (!/event-stream/.test(r.headers.get("content-type") || "")) return await r.json();
+    let fin = null,
+      buf = "";
+    const handle = (blk) => {
+      const name = (/^event:\s*(\S+)/m.exec(blk) || [])[1],
+        dl = /^data:\s*(.*)$/m.exec(blk);
+      if (!name || !dl) return;
+      let d;
+      try {
+        d = JSON.parse(dl[1]);
+      } catch (e) {
+        return;
+      }
+      if (name === "delta" && d.t) onDelta(String(d.t));
+      else if (name === "done") fin = d;
+      else if (name === "error") throw new Error("stream " + (d.error || "error"));
+    };
+    const eat = (final) => {
+      let k;
+      while ((k = buf.indexOf("\n\n")) >= 0) {
+        handle(buf.slice(0, k));
+        buf = buf.slice(k + 2);
+      }
+      if (final && buf.trim()) handle(buf);
+    };
+    if (r.body && r.body.getReader) {
+      const rd = r.body.getReader(),
+        dec = new TextDecoder();
+      for (;;) {
+        const { value, done } = await rd.read();
+        if (done) break;
+        bump();
+        buf += dec.decode(value, { stream: true }).replace(/\r\n/g, "\n");
+        eat(false);
+      }
+      eat(true);
+    } else {
+      buf = (await r.text()).replace(/\r\n/g, "\n");
+      eat(true);
+    }
+    if (!fin || !fin.reply) throw new Error("stream incomplete");
+    return fin;
+  } finally {
+    clearTimeout(to);
+  }
+}

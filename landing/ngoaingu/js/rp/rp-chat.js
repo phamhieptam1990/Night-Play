@@ -4,11 +4,10 @@ import { el } from "../learn/ui-parts.js";
 import { icon } from "../icons.js";
 import { focusTo } from "../focus-to.js";
 import { tuneInput } from "../kbd-attrs.js";
-import { post, briefOf } from "./rp-api.js";
+import { post, postStream } from "./rp-api.js";
 const MAX = 8;
 export function chat(root, o) {
   const { lang, level, sit, t, ui } = o,
-    brief = briefOf(sit),
     hist = [];
   let turns = 0,
     busy = false,
@@ -51,7 +50,7 @@ export function chat(root, o) {
       h.type = "button";
       h.setAttribute("aria-label", t("hear"));
       h.appendChild(icon("speaker", 22));
-      h.onclick = () => Speech.speak(text, lang);
+      h.onclick = () => Speech.speak(m.textContent, lang);
       b.appendChild(h);
     }
     log.appendChild(b);
@@ -77,17 +76,32 @@ export function chat(root, o) {
   }
   async function ai(userBubble) {
     wait(true);
+    let b = null,
+      shown = "";
     try {
-      const r = await post("turn", { lang, level, brief, history: hist, turn: turns });
+      const last = hist[hist.length - 1],
+        mine = last && last.r === "b";
+      const r = await postStream("turn", { scenarioId: sit.id, lang, level, history: mine ? hist.slice(0, -1) : hist, userText: mine ? last.t : undefined, turn: turns }, (d) => {
+        if (!b) {   // chữ đầu tiên: bỏ "đang gõ", mở bong bóng; ô nhập vẫn khoá tới khi xong
+          log.querySelector(".rp-wait")?.remove();
+          b = bubble("a", "");
+        }
+        shown += d;
+        b.querySelector(".rp-t").textContent = shown;
+        focusTo(b, "nearest");
+      });
       wait(false);
       if (!r || !r.reply) throw new Error("empty");
+      if (!b) b = bubble("a", r.reply);
+      else if (r.replace || r.reply !== shown) b.querySelector(".rp-t").textContent = r.reply;   // server thay bản an toàn / chuẩn hoá
       hist.push({ r: "a", t: r.reply });
-      bubble("a", r.reply);
+      if (r.filtered && r.note_vi && ui === "vi") b.appendChild(el("small", "rp-note", r.note_vi));
       Speech.speak(r.reply, lang);
       if (r.tip && userBubble) userBubble.appendChild(tipOf(r.tip));
       if (r.done || turns >= MAX) finish();
       else composer();
     } catch (e) {
+      if (b) b.remove();   // bỏ phần chữ dở dang, cho thử lại lượt
       wait(false);
       if (!hist.length) return o.onFail();
       retry(userBubble);
@@ -112,7 +126,7 @@ export function chat(root, o) {
     let rep = null;
     if (mine) {
       try {
-        rep = await post("report", { lang, level, brief, history: hist });
+        rep = await post("report", { scenarioId: sit.id, lang, level, history: hist });
       } catch (e) {}
     }
     o.onDone(rep, { lines: mine, said: hist.filter((x) => x.r === "b").map((x) => x.t) });

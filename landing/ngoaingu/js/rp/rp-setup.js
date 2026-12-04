@@ -2,7 +2,8 @@
 import { el } from "../learn/ui-parts.js";
 import { icon } from "../icons.js";
 const LV = ["A1", "A2", "B1"],
-  NAME = { en: "English", ja: "日本語", ko: "한국어" };
+  ALL = { en: "English", ja: "日本語", ko: "한국어" },
+  NAME = { en: ALL.en }; /* bản đầu chỉ EN; thêm ja/ko vào NAME khi người bản ngữ duyệt xong */
 const KEY = "ng-rp-pref";
 const pref = () => {
   try {
@@ -37,13 +38,12 @@ export function setup(root, t, ui, load, onStart) {
       grid.replaceChildren(el("p", "ng-note", t("loadFail")));
       return;
     }
-    let list = data.list.filter((s) => s.lv === S.level);
-    if (list.length < 4) list = data.list;
+    const list = data.list;
     grid.replaceChildren(
       ...list.slice(0, 8).map((s) => {
         const b = el("button", "rp-scene");
         b.type = "button";
-        b.append(icon(s.ic, 44), el("b", "", ui === "vi" ? s.t : s.te), el("small", "", ui === "vi" ? s.st : s.ste), el("em", "", s.lv));
+        b.append(icon(s.ic, 44), el("b", "", ui === "vi" ? s.t : s.te), el("small", "", ui === "vi" ? s.st : s.ste));
         b.onclick = () => onStart({ lang: S.lang, level: S.level, sit: s });
         return b;
       }),
@@ -78,7 +78,7 @@ export function setup(root, t, ui, load, onStart) {
     origPaint();
     beta.hidden = S.lang === "en";
   };
-  w.append(sec(t("rp.lang"), tabs), beta, sec(t("rp.level"), lv), sec(t("rp.scene"), grid), el("p", "rp-priv", t("rp.privacy")));
+  w.append(...(Object.keys(NAME).length > 1 ? [sec(t("rp.lang"), tabs), beta] : []), sec(t("rp.level"), lv), sec(t("rp.scene"), grid), el("p", "rp-priv", t("rp.privacy")));
   root.replaceChildren(w);
   paint();
   scenes();

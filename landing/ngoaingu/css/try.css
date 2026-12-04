@@ -370,3 +370,4 @@ body.trypg .pl-app,
 .rp-head {
   min-width: 0;
 }
+.rp-note{display:block;margin-top:6px;opacity:.85}

@@ -13,7 +13,8 @@ exports.handler = async event => {
   const headers = Object.fromEntries(Object.entries(event.headers || {}).map(([k, v]) => [k.toLowerCase(), v]));
   const bodyText = event.body ? (event.isBase64Encoded ? Buffer.from(event.body, "base64").toString() : event.body) : "";
   const ip = headers["x-nf-client-connection-ip"] || String(headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
-  const r = await handle({ method: event.httpMethod, pathname, query: new URLSearchParams(event.queryStringParameters || {}), headers, bodyText, ip });
+  let r = await handle({ method: event.httpMethod, pathname, query: new URLSearchParams(event.queryStringParameters || {}), headers, bodyText, ip });
+  if (r.stream) { let all = ""; for await (const c of r.stream) all += c; r = { status: r.status, type: r.type, body: all }; }   // Functions v1 không stream: gom rồi trả một lần (client vẫn đọc được SSE)
   return {
     statusCode: r.status,
     headers: { "Content-Type": r.type || "application/json; charset=utf-8", "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" },

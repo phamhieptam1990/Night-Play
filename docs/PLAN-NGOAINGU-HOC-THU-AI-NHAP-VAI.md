@@ -1,6 +1,6 @@
 # Kế hoạch: trang "Học thử ngay" — AI nhập vai luyện nói (Ngoại Ngữ)
 
-Cập nhật: 2026-12-03 · Trạng thái: **KẾ HOẠCH, chưa làm** · Liên quan: docs/STATE-NGOAINGU.md, docs/FLOW-LANDING-NGOAINGU.md (mục 0: độc lập, không nhái halaenglish), docs/LEARN-MASCOT-AI-CONTRACT.md
+Cập nhật: 2026-12-04 (thêm mục 4.6: 5 năng lực AI) · Trạng thái: **KẾ HOẠCH, chưa làm** · Liên quan: docs/STATE-NGOAINGU.md, docs/FLOW-LANDING-NGOAINGU.md (mục 0: độc lập, không nhái halaenglish), docs/LEARN-MASCOT-AI-CONTRACT.md
 
 ## 1. Mục tiêu
 Nút **"Học thử ngay"** (hero + header, hiện đang trỏ `/ngoaingu/sap-ra-mat/`) mở một trang **học thử không cần đăng nhập**: người dùng chọn một tình huống, **AI đóng vai** (nhân viên quán cà phê, lễ tân khách sạn, người bạn mới quen…), hội thoại bằng giọng nói/gõ chữ, cuối phiên nhận **nhận xét + điểm + câu nói mẫu**. Cảm giác giống app luyện nói có AI nhập vai (như Hala English) nhưng **sản phẩm, thương hiệu, giao diện tự tạo** (xem ràng buộc mục 9).
@@ -65,6 +65,17 @@ Tái dùng: `speech.js`, `scoring.js` (chấm phát âm so từ), `progress.js` 
 - LLM lỗi/timeout 8 s/hết ngân sách → chuyển **kịch bản cố định** từ `data/lessons.*.json` (đã có), hiển thị nhãn "chế độ cơ bản", vẫn chấm được.
 - Mất mạng → thông báo + giữ hội thoại, cho thử lại lượt.
 
+### 4.6 Năm năng lực cốt lõi (bổ sung 2026-12-04) — làm được, theo 2 giai đoạn
+| # | Năng lực | GĐ1 (rẻ, chạy ngay) | GĐ4 (chính xác hơn, tốn ngân sách) |
+|---|---|---|---|
+| 1 | **Hội thoại AI + nhập vai** (ngữ cảnh, giữ vai, phản hồi theo diễn biến) | LLM nhỏ + system prompt vai/nhiệm vụ/trình độ, gửi `history ≤ 16` (mục 4.3) | Trí nhớ dài hơn, nhiều nhân vật, bối cảnh tự đặt |
+| 2 | **ASR** (nói EN, nhận cả VI → văn bản ngay) | Web Speech API (`speech.js`), đặt `lang` theo ngữ cảnh: EN khi nhập vai, `vi-VN` khi người học hỏi bằng tiếng Việt ("nghĩa là gì?"); luôn có gõ chữ | STT server (Whisper-class), tự nhận diện song ngữ EN/VI, có độ tin cậy từng từ |
+| 3 | **Đánh giá phát âm** (âm tiết, trọng âm, ngữ điệu; chuẩn Anh-Mỹ) | So văn bản STT với câu mẫu + độ tin cậy từng từ qua `scoring.js` → báo từ nói sai (mức TỪ). **Không để LLM bịa điểm phát âm** | Dịch vụ chấm phát âm chuyên dụng (điểm theo âm vị/âm tiết/trọng âm/ngữ điệu, vd Azure Pronunciation Assessment, giọng en-US) — cần khoá + ngân sách; tự làm từ đầu là không thực tế |
+| 4 | **NLP: bắt lỗi ngữ pháp + gợi ý tự nhiên hơn** | Cùng lượt gọi LLM: trả `tip{better, why_vi}` (mục 4.3), hiện thẻ "Nói tự nhiên hơn" không chặn hội thoại | Phân loại lỗi (thì, mạo từ, giới từ…) → thống kê lỗi lặp của người học, ôn đúng chỗ yếu |
+| 5 | **TTS nhân vật** (nhiều ngữ điệu/vùng miền để luyện nghe) | Giọng trình duyệt, nút 0.7×/1×, chọn giọng Anh-Mỹ/Anh-Anh/Úc nếu máy có | TTS neural server, mỗi nhân vật 1 giọng + cảm xúc, **cache theo câu**; chọn vùng miền trong cài đặt "luyện nghe" |
+
+Độ trễ vòng nói→nghe mục tiêu < 2,5 s: STT liên tục (interim) → gửi khi dừng nói → stream chữ → TTS bắt đầu đọc từng câu ngay khi đủ câu (không đợi hết). Nhân vật chính của trang là **linh vật riêng của Ngoại Ngữ** (Mực Tí / avatar tự vẽ), không dùng hình thỏ hay tài sản của app khác (mục 9).
+
 ## 5. Nội dung
 - 8 bối cảnh × 3 tiếng (EN trước; JA/KO đánh dấu "bản thử — chờ người bản ngữ duyệt" như hiện nay). Mỗi bối cảnh: `id, vai AI, tên nhân vật, mô tả VI/EN, mục tiêu 3 bước, câu mở đầu theo trình độ, 6 cụm gợi ý, icon`.
 - Nhân vật AI: 8 avatar SVG **tự vẽ** theo quy tắc `docs/MASCOT-ART-RULES.md` (phong cách Night), bám họ Mực Tí; chưa duyệt thì dùng nháp và ghi chú CHỜ DUYỆT.
@@ -85,15 +96,17 @@ Sự kiện ẩn danh (qua cơ chế sự kiện sẵn có của server): `rp_op
 - [ ] Chốt danh sách 8 bối cảnh + tên/tính cách nhân vật.
 
 **GĐ1 — Khung không AI (1–2 ngày)**
-- [ ] Trang `/ngoaingu/hoc-thu/` + build.js + i18n VI/EN; đổi 2 nút "Học thử ngay" từ `sap-ra-mat` sang trang mới (landing + header + sitemap + hreflang).
-- [ ] Màn chọn ngôn ngữ/trình độ/bối cảnh, màn chat dùng **kịch bản cố định** (chạy được hoàn toàn offline), màn kết quả.
-- [ ] Chụp ảnh VI/EN × sáng/tối × 390/1280, tự xem, không tràn ngang.
+- [x] Trang `/ngoaingu/hoc-thu/` + build.js + i18n VI/EN; đổi 2 nút "Học thử ngay" từ `sap-ra-mat` sang trang mới (landing + header + sitemap + hreflang).
+- [x] Màn chọn ngôn ngữ/trình độ/bối cảnh, màn chat dùng **kịch bản cố định** (chạy được hoàn toàn offline), màn kết quả.
+- [x] Chụp ảnh VI/EN × sáng/tối × 390/1280, tự xem, không tràn ngang.
 
 **GĐ2 — AI nhập vai (2–3 ngày)**
-- [ ] `server/roleplay.js`: `/turn` (stream) + `/report` + rate-limit + công tắc tắt + validator JSON.
+- [x] `server/roleplay.js` (+ `-filter/-prompts/-check/-llm.js`): `/turn` (SSE khi `stream:true`/Accept) + `/report` + rate-limit + công tắc tắt + validator JSON. Bộ thử: `node scripts/ngoaingu/test-roleplay.js` (66 hội thoại mẫu + LLM giả, 133 kiểm đạt). Chờ chủ site cấp `ANTHROPIC_API_KEY` để thử thật.
 - [ ] `rp-api.js` stream + fallback về kịch bản; thẻ "nói tự nhiên hơn".
-- [ ] Prompt theo 3 trình độ × 8 bối cảnh; bộ thử 30 hội thoại mẫu (cả cố tình lạc đề/chửi/inject) kiểm vai không vỡ.
+- [x] (phần server) Prompt 3 trình độ × 8 bối cảnh (`server/roleplay-prompts.js`, bối cảnh `landing/ngoaingu/data/roleplay/scenarios.json`); bộ thử 30 hội thoại mẫu (cả cố tình lạc đề/chửi/inject) kiểm vai không vỡ. (đã chạy với LLM giả; chưa thử vai thật khi chưa có khoá)
 - [ ] Báo cáo cuối phiên + lưu từ mới vào Sổ từ + XP/chuỗi.
+- [ ] (4.6) Chấm phát âm mức từ: lấy độ tin cậy từng từ của STT, tô màu từ sai trong bong bóng, bấm từ để nghe mẫu.
+- [ ] (4.6) STT đổi `lang` EN↔VI khi người học hỏi bằng tiếng Việt; AI trả lời ngắn bằng VI rồi quay lại vai.
 
 **GĐ3 — Giọng nói & hoàn thiện (2 ngày)**
 - [ ] Micro + gõ chữ, nút nói chậm/nghe lại/gợi ý/dịch; kiểm trên Chrome, Safari iOS, Android.
@@ -102,6 +115,8 @@ Sự kiện ẩn danh (qua cơ chế sự kiện sẵn có của server): `rp_op
 
 **GĐ4 — Mở rộng (sau khi có số liệu)**
 - [ ] STT/TTS neural phía server, cache TTS; chấm phát âm theo âm vị.
+- [ ] (4.6) Dịch vụ chấm phát âm chuyên dụng (âm tiết/trọng âm/ngữ điệu, en-US) — cần chủ site cấp khoá + ngân sách; thử A/B xem có tăng giữ chân không.
+- [ ] (4.6) TTS nhiều giọng/vùng miền cho từng nhân vật + cài đặt "luyện nghe"; thống kê lỗi ngữ pháp lặp của người học.
 - [ ] Bối cảnh tự do ("tự đặt tình huống"), nhiều nhân vật, lịch sử phiên cho người đã đăng nhập.
 - [ ] JA/KO duyệt bởi người bản ngữ trước khi bỏ nhãn "bản thử".
 
@@ -118,5 +133,11 @@ Chỉ lấy **ý tưởng thể loại** (AI nhập vai luyện nói). Tên, log
 | JA/KO sai tự nhiên | Nhãn "bản thử" + nhờ người bản ngữ duyệt |
 | Trang học thử không chuyển đổi | Đo funnel, CTA sau kết quả, thử A/B bối cảnh mặc định |
 
-## 11. Câu hỏi cần chủ site chốt
+## 11. Quyết định đã chốt (2026-12-04)
+- LLM: **Claude (Anthropic)**, khoá `ANTHROPIC_API_KEY` chỉ ở server (chưa cấp → server chạy chế độ fallback kịch bản). Lượt thoại: Haiku; báo cáo: mô hình mạnh hơn.
+- Ngôn ngữ bản đầu: **chỉ EN** (JA/KO sau).
+- Đối tượng: **gồm cả trẻ dưới 13**, không bắt đăng nhập → bắt buộc lọc nội dung nghiêm (đầu vào + đầu ra), prompt an toàn trẻ em, không hỏi thông tin cá nhân, bối cảnh phù hợp lứa tuổi, mục 6 áp dụng ở mức chặt nhất cho MỌI người dùng.
+- Phạm vi làm ngay: GĐ1 + GĐ2.
+
+## 11b. (Cũ) Câu hỏi đã được trả lời ở mục 11
 1. Nhà cung cấp LLM và ngân sách/ngày? 2. Học thử mở cho tiếng nào ở bản đầu (đề xuất: chỉ EN, JA/KO sau)? 3. Có cần đăng nhập để lưu kết quả ngay bản đầu không (đề xuất: không)? 4. Đối tượng chính có gồm trẻ dưới 13 không (ảnh hưởng mục 6)?

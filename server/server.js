@@ -101,6 +101,12 @@ const server = http.createServer(async (req, res) => {
   try { if (req.method === "POST") bodyText = await readBody(req); }
   catch (e) { return send(res, e.code || 400, { error: e.message }); }
   const r = await handle({ method: req.method, pathname: url.pathname, query: url.searchParams, headers: req.headers, bodyText, ip: clientIp(req) });
+  if (r.stream) {   // SSE thật: ghi từng đoạn
+    res.writeHead(r.status, { "Content-Type": r.type || "text/event-stream", "Cache-Control": "no-store", "X-Accel-Buffering": "no" });
+    const it = r.stream[Symbol.asyncIterator](); res.on("close", () => { try { it.return(); } catch (e) {} });
+    for (;;) { const n = await it.next(); if (n.done || res.destroyed) break; res.write(n.value); }
+    return res.end();
+  }
   send(res, r.status, r.body, r.type);
 });
 
