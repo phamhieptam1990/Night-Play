@@ -14,6 +14,7 @@ import { lockView } from "./rp-lock.js";
 import { ack } from "./rp-react.js";
 import { createIdle } from "./rp-idle.js";
 import { openMemory } from "./rp-memui.js";
+import { planChip, openPlan } from "./rp-plan.js";
 const MAX = 8;
 export function chat(root, o) {
   const { lang, level, sit, t, ui } = o,
@@ -27,12 +28,17 @@ export function chat(root, o) {
     ended = false;
   const bs = (sit.d || []).filter((x) => x[0] === "B");
   /* hạn mức phút/ngày: cộng 5 giây một lần khi màn gọi đang hiện; hết giờ thì báo, đợi linh vật nói xong rồi kết thúc (ra báo cáo) */
-  const lim = o.limit;
+  const lim = o.limit,
+    planLim = o.plan || o.limit;   // o.plan: chế độ cơ bản chỉ hiện chip + tờ gói, không đếm giờ
   let upT = 0;
+  const chip = planLim ? planChip({ t, lim: planLim, onOpen: () => openPlan({ t, ui, lim: planLim }) }) : null;   // chip gói AI ở thanh đầu (đồng hồ + số phút còn)
   const tick = lim && setInterval(() => {
     if (ended || document.hidden) return;
+    if (chip) chip.update();
     if (lim.add(5) > 0 || upT) return;
     say("rp.timeUp");
+    if (chip) chip.update();
+    openPlan({ t, ui, lim, auto: true });   // hết giờ: tờ gói tự mở đúng lúc người học cần
     upT = setInterval(() => !ended && !busy && !sp.busy && (clearInterval(upT), finish()), 700);
   }, 5000);
   const stopTick = () => (clearInterval(tick), clearInterval(upT));
@@ -99,7 +105,7 @@ export function chat(root, o) {
   const sp = voice.speaker,
     snd = createSound(t, sp, box, o.onPick, ui2.stage, [
       ...(lim ? [{ info: true, label: t("rp.timeLeft", { n: Math.ceil(lim.remaining() / 60) }) }] : []),
-      ...(lim ? [{ ic: "g-speed", label: t("rp.upgrade"), fn: () => (location.href = "/ngoaingu/goi-ai/") }] : []),
+      ...(planLim ? [{ ic: "g-speed", label: t("rp.upgrade"), fn: () => openPlan({ t, ui, lim: planLim }) }] : []),
       { ic: "g-bulb", label: t("rp.mem"), fn: () => openMemory({ t }) },
       { ic: "g-chat", label: ui2.x.list, fn: () => ui2.open(ui2.sheet.hidden) },
       { ic: "g-stop", label: ui2.x.end, cls: "end", fn: () => ui2.end() },
@@ -141,6 +147,7 @@ export function chat(root, o) {
     head.replaceChildren(
       back,
       el("b", "", ui === "vi" ? sit.t : sit.te),
+      ...(chip ? [chip] : []),
       snd.btn,
     );
   }

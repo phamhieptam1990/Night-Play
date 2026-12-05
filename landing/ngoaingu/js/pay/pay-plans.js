@@ -49,12 +49,10 @@ export const renderNext = () => {
   $("next").disabled = !p;   // luôn bấm được; chưa bán thì hộp thoại báo lý do
 };
 export function renderCmp() {
-  const crown = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>',
-    row = (l, a, b) => `<tr><td>${T(l)}</td><td class="fr">${a}</td><td class="pro">${CK}${b}</td></tr>`;
+  const crown = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>';
   $("cmp").innerHTML =
     `<thead><tr><th>${T("feat")}</th><th>${T("free")}</th><th class="pro">${crown}${T("pass")}</th></tr></thead><tbody>` +
-    `<tr><td>${T("f1")}</td><td class="fr">${T("f1a")}</td><td class="pro">${CK}30 / 60 / 120</td></tr>` +
-    row("f2", T("f2a"), T("f2a")) + row("f3", T("f3a"), T("f3a")) + "</tbody>";
+    `<tr><td>${T("f1")}</td><td class="fr">${T("f1a")}</td><td class="pro">${CK}30 / 60 / 120</td></tr>` + "</tbody>";   // chỉ giữ dòng KHÁC nhau giữa miễn phí và gói; "nhận xét cuối phiên", "kịch bản khi hết giờ" ai cũng có nên bỏ
 }
 export function renderMethods() {
   const box = $("methods");

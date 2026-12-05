@@ -39,3 +39,7 @@ Ký hiệu: `[x]` xong · `[ ]` chưa · `[~]` đang làm · Cập nhật 2026-1
 - [x] Token phiên có chữ ký + hết hạn 45 phút (server/roleplay-session.js, client rp-session.js): /turn và /report không token → 401. Xin token: đúng trang (Sec-Fetch-Site/Origin), thử thách 14 bit (~0,13–0,6 s, chạy trong màn chào), thử thách dùng một lần, 8 token/giờ/IP, mỗi token 30 lượt. Bộ thử 21 kiểm + thử thật (curl trần → 401/403).
 - [ ] CÒN HỞ (cần chủ site): kẻ cố tình giả trình duyệt (script tự đặt header + giải thử thách) vẫn xin được token, chỉ bị giới hạn 8 token/giờ/IP × 30 lượt. Chặn thật cần Cloudflare Turnstile (khoá site). Bản thân hạn mức theo IP/ngày + `ROLEPLAY_DAILY_CAP` (khuyên 300) + số dư Anthropic vẫn là lớp cuối.
 - [ ] Giới hạn theo thiết bị (không chỉ IP) và cảnh báo khi trần ngày đạt 80%
+
+## Gói AI trong khung chat (2026-12-05)
+- [x] Chip gói ở thanh đầu (đồng hồ + số phút còn; viền vàng khi có gói, đỏ khi hết) + tờ gói bật ngay trên chat (gói đang dùng, thanh phút, 3 bậc kèm giá từ /api/ngai/plans, chọn → trang mua `?plan=…`, mua xong có nút quay lại khung chat); hết giờ thì tờ gói tự mở; chế độ cơ bản cũng có chip. js/rp/rp-plan.js + css/rp-plan.css. Thử thật 3 trạng thái (miễn phí 7 phút / gói 60 / hết giờ 0).
+- [x] Trang mua gói: bỏ 2 dòng "Nhận xét cuối phiên", "Kịch bản khi hết giờ" khỏi bảng so sánh (ai cũng có, không phân biệt) theo yêu cầu chủ site

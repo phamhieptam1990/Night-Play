@@ -47,6 +47,7 @@ const ui = document.body.getAttribute("data-lang") === "en" ? "en" : "vi";
       ...c,
       sit,
       api: loc.api,
+      plan: Limit,   // chế độ cơ bản vẫn hiện chip gói + tờ gói (không đếm giờ)
       t,
       ui,
       onBack: () => (location.href = landing),
