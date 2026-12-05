@@ -19,7 +19,7 @@ Ký hiệu: `[x]` xong · `[ ]` chưa · `[~]` đang làm · Cập nhật 2026-1
 - [x] Cảm xúc → dáng/nét mặt/quầng bằng CSS trên các nhóm SVG có sẵn (rp-mood.css, window.RpMascot.setMood) + nhịp im lặng 9 s (rp-idle.js, tối đa 2 lần). Thử thật: proud/sympathetic áp dụng; im 11 s → "Take your time, I'm here." Lỗi bắt được lúc thử: clearTimeout "Illegal invocation" (đã sửa)
 
 ## C. Hình
-- [ ] 8 biểu cảm × 9 linh vật (gen-rp-mascot.js) + trang review, chờ duyệt
+- [~] 8 biểu cảm × 9 linh vật ĐÃ VẼ (lớp `.rpm-mx` trong gen-rp-mascot.js, bật bằng rp-mood.css theo data-mood; giữ chữ ký khuôn mặt, kính đen không vẽ mắt nhắm) + trang duyệt nội bộ `/ngoaingu/review/mood.html` — **CHỜ CHỦ SITE DUYỆT HÌNH** (xem ảnh lưới Đồng cảm/Tự hào/Tinh nghịch…); chưa kiểm ảnh 40px theo quy tắc nhận diện
 
 ## D. Hoàn thiện
 - [x] "Quên tất cả" (2 bước) + tải bản sao + xem "AI nhớ gì" ở menu ⋯ (rp-memui.js); mục Quyền riêng tư VI/EN trong privacy.html + dựng lại legal/*.pdf; bản trên máy được nhận vào server lần đầu có gói
@@ -29,3 +29,8 @@ Ký hiệu: `[x]` xong · `[ ]` chưa · `[~]` đang làm · Cập nhật 2026-1
 - [ ] Commit + push gói: popup tuổi → màn chào (vòng tiến độ, cổng bắt đầu), 13+ bỏ lọc + prompt riêng, sửa lỗi `switch`, bỏ chữ trạng thái/micro, tông màu nền (phụ đề/sóng/micro), sw v857
 - [ ] Đo tương phản 9 cảnh; kiểm EN/giao diện tối
 - [ ] Nối giọng thật (Kokoro/VieNeu) — chờ chủ site nghe mẫu (scratchpad/vieneu/*.wav) và chọn VPS
+
+## Việc cần người làm (không tự làm được)
+- [ ] CHỦ SITE: chạy migration trên DB dev rồi thử route bằng gói dev: `npm run db:migrate:dev` — LƯU Ý DB dev hiện có 184 người dùng và đang thiếu CẢ 012 (sửa ràng buộc `orders`) LẪN 013; mình không tự chạy vì không chắc đây không phải dữ liệu thật. Nên tạo nhánh Neon để thử trước.
+- [ ] CHỦ SITE: duyệt hình biểu cảm (mục C) và nghe mẫu giọng VieNeu/Kokoro
+- [ ] Commit/push đã commit 369e5791 (chưa push); gói biểu cảm mặt + trang duyệt (sw v861) chưa commit

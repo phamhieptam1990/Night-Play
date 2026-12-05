@@ -1,0 +1,16 @@
+/* Trang duyệt biểu cảm linh vật (review/mood.html): lưới mọi linh vật × mọi cảm xúc, nền tối. Nội bộ. */
+body { margin: 0; font: 15px/1.5 system-ui, sans-serif; color: #fff; background: #140d2b; }
+main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 1.3rem; margin: 8px 0; }
+.note { color: rgba(255, 255, 255, 0.7); margin: 0 0 12px; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.bar button { padding: 8px 14px; font: inherit; color: #fff; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 99px; background: rgba(255, 255, 255, 0.08); }
+.bar button[aria-pressed="true"] { background: #6b4dff; border-color: #fff; }
+.big { display: grid; place-items: center; min-height: 260px; margin: 0 0 16px; border-radius: 20px; background: radial-gradient(circle at 50% 30%, #3b2a78, #1a1233); }
+.big .rpm-wrap { width: 220px; }
+.big b { display: block; text-align: center; margin: 4px 0 10px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.cell { padding: 8px; text-align: center; cursor: pointer; border-radius: 16px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); }
+.cell:hover { background: rgba(255, 255, 255, 0.12); }
+.cell .rpm-wrap { width: 110px; margin: 0 auto; }
+.cell small { display: block; color: rgba(255, 255, 255, 0.75); }

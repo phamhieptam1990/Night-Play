@@ -3,7 +3,7 @@
 // Phong cách MỀM theo trang Học Vui (yêu cầu người dùng 2026-12-04, xem docs/MASCOT-ART-RULES.md mục 12):
 // thân gradient, viền mảnh cùng tông đậm của thân, vệt bóng đỉnh đầu, má hồng, mắt to tròn 2 chấm sáng, bóng elip dưới chân.
 // Ra: landing/ngoaingu/assets/rp/<id>.svg (buddy + 8 bối cảnh). TỆP SINH TỰ ĐỘNG: sửa ở đây rồi chạy lại.
-// Lớp cho CSS (css/rp-mascot.css): rpm-all > rpm-body, rpm-look > rpm-eye, rpm-smile, rpm-hmm, rpm-open, rpm-ear, rpm-ant, rpm-waves, rpm-bubble.
+// Lớp cho CSS (css/rp-mascot.css, css/rp-mood.css): rpm-mx (lớp biểu cảm, bật theo data-mood), rpm-all > rpm-body, rpm-look > rpm-eye, rpm-smile, rpm-hmm, rpm-open, rpm-ear, rpm-ant, rpm-waves, rpm-bubble.
 const fs = require("fs");
 const path = require("path");
 const OUT = path.join(__dirname, "../../landing/ngoaingu/assets/rp");
@@ -39,6 +39,23 @@ const PAL = {
   "rainy-day": ["#5B7BFF", "#FF4FA3", "#D7FF3F", "Bạn ngày mưa"],
 };
 
+/* LỚP BIỂU CẢM (chờ chủ site duyệt hình; docs/PLAN-NGOAINGU-AI-TRI-NHO-CAM-XUC.md mục 3.4). Giữ nguyên chữ ký khuôn mặt (mắt to tròn 2 chấm sáng, má hồng):
+   chỉ thêm biến thể NHỎ theo MASCOT-ART-RULES: độ cong miệng, chân mày, mắt nhắm cong ^^ (mí mắt), dấu phụ (mồ hôi, tia sáng). Mặc định ẩn hết (opacity 0);
+   css/rp-mood.css bật theo [data-mood]. Toạ độ khớp khuôn mặt hiện có: mắt (102,116) và (154,116), miệng quanh y=143. */
+const MOOD_LAYER = (line) => `<g class="rpm-mx" fill="none" stroke="${line}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+<path class="m-big" d="M110 141q18 19 36 0"/>
+<path class="m-side" d="M117 147q9 7 23-4"/>
+<path class="m-soft" d="M118 152q10-8 20 0"/>
+<ellipse class="m-o" cx="128" cy="151" rx="6" ry="8" fill="#4A1838" stroke-width="3"/>
+<path class="m-tongue" d="M122 150q6 12 12 0z" fill="#FF7A9A" stroke="none"/>
+<path class="m-arc-l" d="M88 122q14-20 28 0"/><path class="m-arc-r" d="M140 122q14-20 28 0"/>
+<path class="m-bcl" d="M88 91q14-10 28-3"/><path class="m-bcr" d="M140 99q14 0 28 2"/>
+<path class="m-bsl" d="M88 99q14-1 28-12"/><path class="m-bsr" d="M140 87q14 11 28 12"/>
+<path class="m-bul" d="M88 89q14-10 28-2"/><path class="m-bur" d="M140 87q14-8 28 2"/>
+<path class="m-drop" d="M188 98q-8 12 0 16q8-4 0-16z" fill="#9AD9FF" stroke-width="2.5"/>
+<g class="m-spark" fill="#FFF3A0" stroke="none"><path d="M46 70l3.2 7.6 7.6 3.2-7.6 3.2-3.2 7.6-3.2-7.6-7.6-3.2 7.6-3.2z"/><path d="M212 64l2.6 6.4 6.4 2.6-6.4 2.6-2.6 6.4-2.6-6.4-6.4-2.6 6.4-2.6z"/></g>
+</g>
+`;
 function svg(id) {
   const [c1, c2, c3, vi] = PAL[id];
   const a = ACC[id] || {};
@@ -74,7 +91,7 @@ ${ant}
 <g class="rpm-look" stroke="none">${eye(102)}${eye(154)}</g>
 <path class="rpm-smile" d="M116 143q12 12 24 0" fill="none" stroke-width="4.5"/>
 ${a.shades ? SHADES(a.shades, k, g) : ""}
-<path class="rpm-hmm" d="M120 147q4-3 8 0t8 0" fill="none" stroke-width="4"/>
+${MOOD_LAYER(line)}<path class="rpm-hmm" d="M120 147q4-3 8 0t8 0" fill="none" stroke-width="4"/>
 <g class="rpm-open"><path d="M113 141q15 3 30 0c0 12-6 20-15 20s-15-8-15-20z" fill="#4A1838" stroke-width="3"/>
 <path d="M120 155q8-6 16 0-3 5-8 5t-8-5z" fill="#FF7A9A" stroke="none"/></g>
 <path d="M48 114C44 58 82 26 128 26s84 32 80 88" fill="none" stroke="${line}" stroke-width="12"/>
