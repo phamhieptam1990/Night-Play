@@ -88,7 +88,7 @@ export function chat(root, o) {
       say("rp.checkText");
       mas("idle");
     },
-    onNotice: say,
+    onNotice: (k) => (say(k), /^(micDenied|noMic)$/.test(k) && ui2.open(true)),   // micro bị từ chối / không hỗ trợ: tự mở ô gõ chữ để vẫn luyện được
     muted: isMuted,
     onBlocked: () => snd.show(),   // trình duyệt chặn tự phát tiếng: popup nhỏ, không chặn màn
     sub: ui2.sub,

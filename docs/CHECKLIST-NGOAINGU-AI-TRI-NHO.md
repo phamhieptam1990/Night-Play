@@ -54,3 +54,4 @@ Ký hiệu: `[x]` xong · `[ ]` chưa · `[~]` đang làm · Cập nhật 2026-1
 ## Trang nghe thử giọng (2026-12-05)
 - [x] /ngoaingu/review/voice.html: ĐỦ 26 giọng VieNeu (nam/nữ, Bắc/Trung/Nam, 5 phong cách) × 1 câu Anh + 1 câu Việt, so với giọng máy hiện tại; lọc theo giới tính/vùng/phong cách/đã chọn; chọn Ổn/Tạm/Không; sao chép kết quả. Mẫu .wav (18 MB) sinh bằng scratchpad/vieneu/gen_all.py vào landing/ngoaingu/review/voices/ và KHÔNG commit (.gitignore) → chỉ nghe được trên server local của máy này.
 - [ ] Giọng Kokoro (tiếng Anh) chưa có mẫu: cần cài kokoro-onnx + tải mô hình (~340 MB)
+- [x] Micro bị từ chối/không hỗ trợ: chỉ dẫn từng bước cấp quyền (ổ khoá → Micro → Cho phép) + TỰ MỞ ô gõ chữ để vẫn luyện được (trước đó thông báo chỉ là một dòng thụ động, thẻ micro biến mất, không có lối đi tiếp). Thử ở trình duyệt chưa cấp quyền: ô gõ mở + focus.
