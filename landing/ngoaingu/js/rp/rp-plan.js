@@ -55,13 +55,22 @@ export async function openPlan({ t, ui, lim, auto }) {
   ok.focus();
   const ps = await load();   // sau khi hiện tờ: giá về sau cũng được
   if (!ps) return list.appendChild(el("p", "rp-mem-note", t("rp.planSoon")));
-  [30, 60, 120].forEach((m) => {
+  /* hướng người dùng NÂNG CẤP số phút mỗi ngày: có gói thì chỉ mời các bậc CAO HƠN (đang ở bậc cao nhất thì nói rõ phút làm mới vào ngày mai);
+     chưa có gói thì mời cả 3 bậc và gợi ý bậc giữa. Server: mua bậc mới thay bậc cũ và cộng dồn hạn (server/ngai.js grant), không tính theo tỉ lệ. */
+  const cur = lim.minutes(),
+    tiers = [30, 60, 120].filter((m) => !pro || m >= cur);
+  if (pro && cur >= 120) list.appendChild(el("p", "rp-mem-note", t("rp.planTop")));
+  tiers.forEach((m) => {
     const p = ps.find((x) => x.id === "ngai" + m + "_month");
     if (!p) return;
-    const b = el("button", "rp-plan-tier" + (m === lim.minutes() && pro ? " on" : "")),
-      go = "/ngoaingu/goi-ai/?plan=" + p.id + "&lang=" + ui;
+    const mine = pro && m === cur,
+      b = el("button", "rp-plan-tier" + (mine ? " on" : "") + (!pro && m === 60 ? " rec" : "")),
+      go = "/ngoaingu/goi-ai/?plan=" + p.id + "&lang=" + ui,
+      tag = mine ? t("rp.planNow") : pro ? t("rp.planUpTo", { m: m - cur }) : m === 60 ? t("rp.planPop") : "";
     b.type = "button";
-    b.append(el("b", "", t("rp.planMin", { m })), el("small", "", price(p.amount, ui) + " / " + t("rp.planMonth")));
+    const l = el("span", "rp-plan-l");
+    l.append(el("b", "", t("rp.planMin", { m })), ...(tag ? [el("i", "rp-plan-tag", tag)] : []));
+    b.append(l, el("small", "", price(p.amount, ui) + " / " + t("rp.planMonth")));
     b.onclick = () => (location.href = go);
     list.appendChild(b);
   });

@@ -183,88 +183,13 @@
   box-shadow: 0 0 0 3px rgba(157, 180, 255, 0.45), 0 8px 20px rgba(0, 0, 0, 0.35);
   transform: scale(1.08);
 }
-.rp-wl-go {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 88px;
-  height: 88px;
-  margin-top: 26px; /* chừa chỗ cho vòng sóng, không đè lên thanh tiến độ */
-  color: #fff;
-  cursor: pointer;
-  border: 0;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #8b6bff, #4f8bff 60%, #3fd0e0);
-  box-shadow: 0 14px 34px rgba(79, 139, 255, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.4), inset 0 -4px 10px rgba(30, 20, 120, 0.35);
-  animation: rp-wl-breathe 2s ease-in-out infinite;
-  transition: transform 0.15s;
-}
-/* hai vòng sóng lan ra so le + vệt sáng quét qua nút */
-.rp-wl-go::before,
-.rp-wl-go::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 2px solid rgba(143, 168, 255, 0.9);
-  pointer-events: none;
-  animation: rp-wl-ring 2s ease-out infinite;
-}
-.rp-wl-go::after {
-  animation-delay: 1s;
-}
-.rp-wl-go svg {
-  position: relative;
-  width: 40px;
-  height: 40px;
-  margin-left: 5px;
-  filter: drop-shadow(0 2px 4px rgba(20, 10, 90, 0.45));
-}
-.rp-wl-go:not(:disabled):active {
-  transform: scale(0.94);
-}
-.rp-wl-go:disabled {
-  cursor: not-allowed;
-  opacity: 0.4;
-  animation: none;
-  box-shadow: none;
-}
-.rp-wl-go:disabled::before,
-.rp-wl-go:disabled::after {
-  display: none;
-}
-@keyframes rp-wl-breathe {
-  0%,
-  100% {
-    transform: scale(1);
-    box-shadow: 0 14px 34px rgba(79, 139, 255, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.4), inset 0 -4px 10px rgba(30, 20, 120, 0.35);
-  }
-  50% {
-    transform: scale(1.07);
-    box-shadow: 0 16px 46px rgba(79, 209, 229, 0.75), inset 0 2px 0 rgba(255, 255, 255, 0.5), inset 0 -4px 10px rgba(30, 20, 120, 0.3);
-  }
-}
-@keyframes rp-wl-ring {
-  0% {
-    transform: scale(1);
-    opacity: 0.85;
-  }
-  100% {
-    transform: scale(1.9);
-    opacity: 0;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  .rp-wl-go,
-  .rp-wl-go::before,
-  .rp-wl-go::after,
   .rp-welcome.need-age .rp-wl-age {
     animation: none;
   }
 }
 .rp-wl-age:focus-visible,
-.rp-welcome .rp-pers:focus-visible,
-.rp-wl-go:focus-visible {
+.rp-welcome .rp-pers:focus-visible {
   outline: 3px solid #fff;
   outline-offset: 3px;
 }
@@ -284,7 +209,7 @@
   z-index: 900; /* trên mọi lớp của màn gọi (kể cả micro ở đáy) */
   display: grid;
   place-items: start center;
-  padding-top: 58dvh; /* ngay dưới linh vật, tránh nút micro ở đáy */
+  padding-top: 62dvh; /* ngay dưới linh vật, tránh nút micro ở đáy */
   background: rgba(8, 6, 24, 0.38);
   -webkit-backdrop-filter: blur(2px);
   backdrop-filter: blur(2px);

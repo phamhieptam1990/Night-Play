@@ -11,3 +11,6 @@
 .rp-plan-tier small { color: rgba(255, 255, 255, 0.78); font-size: 0.85rem; }
 .rp-plan-tier.on { border-color: #ffd166; background: rgba(255, 209, 102, 0.16); }
 .rp-plan-tier:focus-visible, .rp-chip:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.rp-plan-l { display: grid; gap: 3px; justify-items: start; }
+.rp-plan-tag { font-style: normal; font-size: 0.74rem; font-weight: 800; padding: 2px 8px; border-radius: 99px; color: #2a1a40; background: #ffd166; }
+.rp-plan-tier.rec { border-color: #ffd166; }

@@ -1,0 +1,90 @@
+/* Nút BẮT ĐẦU tròn (màn chào .rp-wl-go và cổng trong màn gọi .rp-gate-go, rp-welcome.js / rp-gate.js). Cùng ngôn ngữ với nút micro (rp-ucard.css):
+   viền trắng dày, gradient theo tông nền của cảnh (--m/--b/--k; màn chào không có thì dùng tím-xanh), bóng đáy đặc để "nhấn xuống" được, vòng sóng trắng mảnh.
+   Không dùng viền focus cam của site: vòng focus tự vẽ bằng bóng, chỉ hiện khi bấm phím. */
+.rp-wl-go {
+  --go-a: var(--m, #8b6bff);
+  --go-b: var(--b, #4f8bff);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin-top: 28px; /* chừa chỗ cho vòng sóng */
+  padding: 0;
+  color: #fff;
+  cursor: pointer;
+  border: 5px solid #fff;
+  border-radius: 50%;
+  outline: none !important;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.55), transparent 38%),
+    linear-gradient(145deg, color-mix(in srgb, var(--go-a) 80%, #fff), var(--go-a) 48%, var(--go-b));
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--k, #1a1233) 55%, transparent), 0 16px 32px rgba(0, 0, 0, 0.32);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  animation: rp-go-float 2.2s ease-in-out infinite;
+}
+.rp-wl-go svg {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  margin-left: 5px; /* tam giác lệch phải một chút cho cân mắt */
+  filter: drop-shadow(0 2px 3px rgba(20, 10, 70, 0.4));
+}
+/* hai vòng sóng trắng mảnh lan ra so le (bám mép ngoài của viền trắng) */
+.rp-wl-go::before,
+.rp-wl-go::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+  animation: rp-go-ring 2.2s ease-out infinite;
+}
+.rp-wl-go::after {
+  animation-delay: 1.1s;
+}
+.rp-wl-go:not(:disabled):active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--k, #1a1233) 55%, transparent), 0 8px 18px rgba(0, 0, 0, 0.3);
+}
+.rp-wl-go:focus-visible {
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--k, #1a1233) 55%, transparent), 0 0 0 5px rgba(255, 255, 255, 0.4), 0 0 0 9px rgba(255, 255, 255, 0.9);
+}
+.rp-wl-go:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+  filter: grayscale(0.4);
+  animation: none;
+  box-shadow: none;
+}
+.rp-wl-go:disabled::before,
+.rp-wl-go:disabled::after {
+  display: none;
+}
+.rp-gate-go {
+  margin: 0;
+}
+@keyframes rp-go-float {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes rp-go-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rp-wl-go,
+  .rp-wl-go::before,
+  .rp-wl-go::after {
+    animation: none;
+  }
+}

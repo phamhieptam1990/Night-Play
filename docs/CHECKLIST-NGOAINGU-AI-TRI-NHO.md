@@ -43,3 +43,5 @@ Ký hiệu: `[x]` xong · `[ ]` chưa · `[~]` đang làm · Cập nhật 2026-1
 ## Gói AI trong khung chat (2026-12-05)
 - [x] Chip gói ở thanh đầu (đồng hồ + số phút còn; viền vàng khi có gói, đỏ khi hết) + tờ gói bật ngay trên chat (gói đang dùng, thanh phút, 3 bậc kèm giá từ /api/ngai/plans, chọn → trang mua `?plan=…`, mua xong có nút quay lại khung chat); hết giờ thì tờ gói tự mở; chế độ cơ bản cũng có chip. js/rp/rp-plan.js + css/rp-plan.css. Thử thật 3 trạng thái (miễn phí 7 phút / gói 60 / hết giờ 0).
 - [x] Trang mua gói: bỏ 2 dòng "Nhận xét cuối phiên", "Kịch bản khi hết giờ" khỏi bảng so sánh (ai cũng có, không phân biệt) theo yêu cầu chủ site
+- [x] Hướng NÂNG CẤP phút mỗi ngày trong tờ gói: có gói thì chỉ mời bậc cao hơn (kèm "+N phút mỗi ngày"), đang ở 120 thì nói rõ phút làm mới ngày mai; chưa có gói thì mời 3 bậc, gợi ý 60 "Phổ biến". Chưa làm GÓI NGÀY: cần chủ site chốt giá + thêm loại gói vào orders (migration) + logic cấp quyền một ngày.
+- [x] Nút bắt đầu mới (css/rp-go.css): cùng kiểu nút micro (viền trắng dày, gradient theo tông cảnh, nhấn xuống), bỏ vòng focus cam, vòng sóng trắng mảnh
