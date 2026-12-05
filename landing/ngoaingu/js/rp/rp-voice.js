@@ -207,7 +207,7 @@ export function createVoice(o) {
     heard = "";
     const my = ++sess,
       live = () => my === sess;
-    const mine = (stopMic = Speech.listen(o.lang, {
+    const mine = (stopMic = Speech.listen((o.recLang && o.recLang()) || o.lang, {
       silenceMs: SILENCE,
       hold: true,
       onStart: () => o.onMascot && o.onMascot("listen"),

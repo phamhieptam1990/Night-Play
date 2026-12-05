@@ -207,3 +207,7 @@ html .rp-call .rp-ucard {
   width: min(100%, 600px);
   justify-self: center;
 }
+/* nút EN/VI chọn ngôn ngữ nhận dạng giọng nói (rp-stt-lang.js): góc trên phải thẻ micro */
+.rp-ucard { position: relative; }
+.rp-stt { position: absolute; top: 8px; right: 10px; min-width: 36px; height: 28px; padding: 0 9px; font: 800 12px/1 inherit; letter-spacing: 0.04em; color: #fff; cursor: pointer; border: 1.5px solid rgba(255, 255, 255, 0.6); border-radius: 99px; background: rgba(255, 255, 255, 0.16); }
+.rp-stt:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }

@@ -16,6 +16,7 @@ import { createIdle } from "./rp-idle.js";
 import { openMemory } from "./rp-memui.js";
 import { planChip, openPlan } from "./rp-plan.js";
 import { stars } from "./rp-stars.js";
+import { expectLang, sttChip } from "./rp-stt-lang.js";
 const MAX = 8;
 export function chat(root, o) {
   const { lang, level, sit, t, ui } = o,
@@ -79,8 +80,12 @@ export function chat(root, o) {
     if (stEl) stEl.textContent = t(k);
     ui2.note(k ? t(k) : "");
   };
+  let sttOverride = "";   // người học ép EN/VI bằng nút trên thẻ micro (chỉ trong phiên)
+  const lastAi = () => (hist.filter((x) => x.r === "a").pop() || {}).t || "";
+  const recLang = () => expectLang({ ui, level, last: lastAi(), override: sttOverride });   // ngôn ngữ nhận dạng giọng nói: theo câu cuối của AI (chế độ song ngữ)
   const voice = createVoice({
     lang,
+    recLang,
     canOpen: () => !busy && !ended && !!ctl.querySelector(".ng-form"),
     onSubmit: (x) => submit(x),
     onReview: (x) => {   // nghe chưa chắc: đưa vào ô gõ cho người học sửa rồi tự bấm Gửi
@@ -137,6 +142,8 @@ export function chat(root, o) {
   const tapMic = () => (hasMic ? voice.tap() : ui2.open(true));   // bấm micro hoặc thẻ: đang nói -> gửi cho linh vật; không có micro: mở ô gõ
   ui2.mic.onclick = (e) => (e.stopPropagation(), tapMic());
   ui2.card.onclick = tapMic;
+  const sttBtn = ui === "vi" && hasMic ? sttChip({ label: t("rp.sttLang"), get: recLang, set: (l) => (sttOverride = l) }) : null;   // nút EN/VI: ép ngôn ngữ nhận dạng giọng nói
+  if (sttBtn) ui2.card.appendChild(sttBtn);
   ui2.end = () => (turns ? finish() : (voice.destroy(), (ended = true), o.onBack && o.onBack()));
   function drawHead() {
     const back = el("button", "rp-back", "←");
@@ -223,6 +230,7 @@ export function chat(root, o) {
       else if (r.replace || r.reply !== shown) b.querySelector(".rp-t").textContent = r.reply;   // server thay bản an toàn / chuẩn hoá
       hist.push({ r: "a", t: r.reply });
       mood(r.mood);
+      if (sttBtn) sttBtn.paint();   // câu cuối của AI đổi → ngôn ngữ nhận dạng dự kiến đổi
       if (r.filtered && r.note_vi && ui === "vi") b.appendChild(el("small", "rp-note", r.note_vi));
       sp.finish(r.reply, r.replace);   // bản an toàn thay thế (hoặc khác phần đã đọc): dừng giọng đang đọc, đọc bản mới
       if (r.tip && userBubble) userBubble.appendChild(tipOf(r.tip));
