@@ -255,6 +255,30 @@ html .rp-call .rp-sheet .rp-tip span {
   background: linear-gradient(145deg, #ffb02e, #ff7a3d 55%, #ff4f7b);
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
 }
+/* micro trong khung gõ chữ: cùng tông cảnh với nút micro lớn, nhỏ hơn, nằm trái nút gửi */
+.rp-call .rp-sheet .ng-round.mic {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  margin-right: 4px;
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--m, #ff9f6e) 80%, #fff), var(--m, #ff9f6e) 48%, var(--b, #e8506e));
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+.rp-call .rp-sheet .ng-round.mic svg,
+.rp-call .rp-sheet .ng-round.mic svg * {
+  color: #fff;
+  stroke: #fff;
+}
+.rp-call .rp-sheet .ng-round.mic[hidden] {
+  display: none;
+}
+.rp-call .rp-sheet .ng-round.mic.rec {
+  background: linear-gradient(145deg, #ff8a80, #e5484d);
+  border-color: #fff;
+}
 .rp-call .rp-sheet .rp-st {
   margin: 0;
   min-height: 0;

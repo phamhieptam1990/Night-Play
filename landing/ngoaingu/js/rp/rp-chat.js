@@ -22,7 +22,8 @@ export function chat(root, o) {
     api = o.api || { post, postStream },   // o.api: chế độ cơ bản (rp-local.js) chạy kịch bản kho ngay trong màn gọi
 
     hist = [];
-  let turns = 0,
+  let cMic = null,   // nút micro trong khung gõ chữ (dựng lại mỗi lượt)
+    turns = 0,
     busy = false,
     hintI = 0,
     stEl = null,
@@ -97,6 +98,7 @@ export function chat(root, o) {
     onCall: (on) => {
       ui2.mic.classList.toggle("rec", on);
       ui2.mic.setAttribute("aria-pressed", String(on));
+      if (cMic) (cMic.classList.toggle("rec", on), cMic.setAttribute("aria-pressed", String(on)));
       if (!on) ui2.me("");
       ui2.state(cur, on);
       if (stEl && (on || stEl.textContent === t("rp.callOn"))) stEl.textContent = on ? t("rp.callOn") : "";   // thoát gọi do lỗi: giữ thông báo lỗi
@@ -298,8 +300,10 @@ export function chat(root, o) {
     inp.setAttribute("aria-label", t("typeHere"));
     mic.type = "button";
     mic.setAttribute("aria-label", t("mic"));
-    mic.appendChild(icon("mic", 28));
-    mic.hidden = true;   // nút micro lớn nằm ở đáy màn (rp-call.js)
+    mic.appendChild(icon("g-mic", 22));
+    mic.hidden = !hasMic;   // micro NGAY trong khung trò chuyện (cạnh nút gửi); bấm → đóng ngăn kéo và vào chế độ gọi (hands-free) để thấy linh vật + chữ đang nói
+    mic.onclick = () => (ui2.open(false), tapMic());
+    cMic = mic;
     mic.setAttribute("aria-pressed", String(voice.inCall));
     mic.title = t("rp.call");
     mic.classList.toggle("rec", voice.inCall);
