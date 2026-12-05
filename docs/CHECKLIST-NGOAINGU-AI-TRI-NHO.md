@@ -26,8 +26,8 @@ Ký hiệu: `[x]` xong · `[ ]` chưa · `[~]` đang làm · Cập nhật 2026-1
 - [ ] Đo firstMs / quay lại phiên 2 / chi phí; kiểm Safari iOS
 
 ## Việc dở ngoài phạm vi này (từ phiên 2026-12-05, chưa commit)
-- [ ] Commit + push gói: popup tuổi → màn chào (vòng tiến độ, cổng bắt đầu), 13+ bỏ lọc + prompt riêng, sửa lỗi `switch`, bỏ chữ trạng thái/micro, tông màu nền (phụ đề/sóng/micro), sw v857
-- [ ] Đo tương phản 9 cảnh; kiểm EN/giao diện tối
+- [x] Gói popup tuổi → màn chào … sw v857: đã commit + push (445284be). Các commit sau (369e5791, ba130077, bd62c99a, sw v861+) CHƯA push
+- [x] Đo tương phản chữ chưa đọc trên 9 cảnh theo công thức CSS: trước 3,8 (< 4,5) → sau khi pha 32% trắng + kính 72%: ≈4,7 (đã đọc ≥ 6,3). Phép đo tính toán, chưa đo pixel thật. CÒN: kiểm giao diện tối (data-theme="dark") và bản EN bằng mắt
 - [ ] Nối giọng thật (Kokoro/VieNeu) — chờ chủ site nghe mẫu (scratchpad/vieneu/*.wav) và chọn VPS
 
 ## Việc cần người làm (không tự làm được)

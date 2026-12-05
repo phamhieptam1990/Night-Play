@@ -52,7 +52,7 @@
 }
 /* chữ chưa đọc lấy tông MÀU NỀN của cảnh (--m, pha nhẹ trắng để đủ tương phản trên kính tối), đọc rồi sáng dần (--t) và từ đang đọc trắng hẳn */
 .rps-k .rps-t {
-  color: color-mix(in srgb, var(--m) 78%, #fff);
+  color: color-mix(in srgb, var(--m) 68%, #fff);
 }
 .rps-k .rps-t.rd {
   color: color-mix(in srgb, var(--t) 65%, #fff);
