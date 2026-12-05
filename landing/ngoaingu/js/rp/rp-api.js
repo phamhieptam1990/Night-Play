@@ -36,7 +36,7 @@ export async function post(path, body) {
 }
 /* Lượt thoại dạng stream (SSE): onDelta(chữ mới) gọi ngay khi chữ tới; trả về dữ liệu của sự kiện "done" ({reply,tip?,done,replace?...}).
    Server không hỗ trợ stream (trả JSON thường / host gom đệm) vẫn chạy: đọc cả thân rồi xử lý như nhau. Lỗi/404/timeout/sự kiện error → ném lỗi. */
-export async function postStream(path, body, onDelta) {
+export async function postStream(path, body, onDelta, onMood) {   // onMood(m): sự kiện "mood" tới TRƯỚC câu chữ (chỉnh giọng/biểu cảm sớm)
   const ctl = new AbortController();
   let to = setTimeout(() => ctl.abort(), 10000);   // chờ byte đầu; sau đó là hạn im lặng giữa hai mảnh
   const bump = () => {
@@ -60,6 +60,7 @@ export async function postStream(path, body, onDelta) {
         return;
       }
       if (name === "delta" && d.t) onDelta(String(d.t));
+      else if (name === "mood" && onMood && d.mood) onMood(String(d.mood));
       else if (name === "done") fin = d;
       else if (name === "error") throw new Error("stream " + (d.error || "error"));
     };

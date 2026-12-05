@@ -25,6 +25,7 @@ export function createSound(t, sp, box, onPick, stage, extra) {
   (extra || []).forEach((it) => {   // mục thêm của màn gọi: Hội thoại, Kết thúc
     const b = el("button", "rp-mi " + (it.cls || "") + (it.info ? " info" : ""));
     b.type = "button";
+    if (it.node) return menu.append(it.node);   // phần tử tự dựng (hàng chỉnh cỡ chữ)
     if (it.info) return (b.disabled = true), b.append(el("span", "rp-mi-t", it.label)), menu.append(b);   // dòng thông tin (còn bao nhiêu phút), không bấm được
     fill(b, it.ic, it.label);
     b.onclick = () => (open(false), it.fn());

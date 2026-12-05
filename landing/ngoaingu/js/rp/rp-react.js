@@ -7,12 +7,23 @@ const SAD = /\b(sick|sad|tired|worried|worry|bad|hate|lost|died|dead|hurt|pain|p
 const HAPPY = /\b(great|love|loved|awesome|amazing|won|win|promotion|passed|birthday|excited|best|wonderful|happy|finally|got the job)\b/i;
 const ASK = /\?\s*$|^(what|why|how|when|where|who|which|can|could|do|does|did|is|are|should|would)\b/i;
 const LINES = {
-  sad: ["Mm, I'm listening.", "Oh... go on."],
-  happy: ["Oh wow!", "Ooh, nice!"],
-  ask: ["Hmm, good question.", "Ooh, let me think."],
-  long: ["Mm-hm, I see.", "Right, got it."],
-  short: ["Okay!", "Mm-hm!", "Sure!"],
+  /* phản hồi theo nội dung (ack): mỗi loại nhiều câu, đi qua "túi xáo trộn" nên không lặp liền nhau. sad KHÔNG có dấu "!" (đồng cảm, không hớn hở) */
+  sad: ["Mm, I'm listening.", "Oh... go on.", "I hear you.", "Oh, that sounds hard.", "Mm, tell me more.", "I'm here, go on.", "Oh no... okay.", "Take your time."],
+  happy: ["Oh wow!", "Ooh, nice!", "That's great!", "Yay, love that!", "Awesome!", "Oh, how fun!", "Well done!", "Brilliant!", "That's so cool!", "Ahh, lovely!"],
+  ask: ["Hmm, good question.", "Ooh, let me think.", "Great question!", "Mm, let me see.", "Ah, interesting one.", "Hmm, hold on.", "Oh, I like that.", "Good one, hmm.", "Ooh, tricky one!", "Mm, good thought."],
+  long: ["Mm-hm, I see.", "Right, got it.", "Ahh, okay.", "I follow you.", "Oh, I get it.", "Mm, makes sense.", "Okay, noted.", "Yes, yes, I see.", "Right, right.", "Ah, that's clear."],
+  short: ["Okay!", "Mm-hm!", "Sure!", "Right!", "Got it!", "Ooh!", "Alright!", "Yep!", "Nice!", "Oh, okay!"],
+  /* lúc chờ chép chữ + AI nghĩ (chưa biết người học nói gì → câu trung tính); stall = chờ lâu hơn ~5 s */
+  wait: ["Hmm, let me think.", "Ooh, interesting!", "Let me see...", "Mm-hm, one sec.", "Ahh, I see.", "Okay, okay...", "Oh, good one!", "Give me a sec.", "Mm, I'm thinking.", "Oh, nice one!",
+    "Hold on a moment.", "Ahh, right.", "Let me think...", "Ooh, okay!", "Hmm, hmm...", "Wait, wait...", "Oh, I see!", "Mm, good point.", "Ah, one second.", "Let's see...",
+    "Okay, got you.", "Ooh, I like it.", "Give me a moment.", "Oh, really?"],
+  stall: ["Still thinking...", "Almost there!", "Just a moment.", "Hang on, nearly there.", "Bear with me!", "One more second.", "Hmm, still here.", "Nearly done!", "Thanks for waiting.", "Give me a tick."],
+  /* bản tiếng Việt cho người mới (A1-A2, giao diện Việt): đọc bằng giọng Việt (rp-chat.js chọn ngẫu nhiên giữa hai bản) */
+  waitVi: ["Để mình nghĩ nhé.", "Ừm, hay đấy!", "Chờ mình chút nhé.", "À, mình hiểu rồi.", "Câu này hay nha!", "Để xem nào...", "Mình nghe rồi nè.", "Khoan, mình nghĩ đã.", "Ồ, thú vị đấy!", "Được rồi, đợi chút.", "Ừm, mình đang nghĩ.", "Ồ, vậy hả?"],
+  stallVi: ["Sắp xong rồi nè!", "Chờ mình xíu nhé.", "Mình đang nghĩ nè.", "Gần xong rồi nha!", "Cảm ơn bạn nhé.", "Thêm một chút nữa."],
 };
+/* biểu cảm ngẫu nhiên của linh vật lúc chờ (đều có trong danh sách MOODS của server) */
+const WAIT_MOODS = ["curious", "playful", "surprised", "excited"];
 /* trả { kind, line } hoặc null nếu không có gì đáng nói */
 export function pick(text, rnd = Math.random) {
   const s = String(text || "").trim();
@@ -21,11 +32,33 @@ export function pick(text, rnd = Math.random) {
   const a = LINES[kind];
   return { kind, line: a[Math.floor(rnd() * a.length)] };
 }
-/* nói ngay; trả về true nếu đã nói (để báo server) */
+/* giọng biểu cảm theo mood AI chọn (mood tới trước câu chữ): nhân vào tốc độ + cao độ khi đọc. Nhẹ tay: máy đọc quá cao/nhanh nghe giả. */
+export const TONES = {
+  happy: { rate: 1.04, pitch: 1.1 }, excited: { rate: 1.1, pitch: 1.18 }, curious: { rate: 1, pitch: 1.08 }, sympathetic: { rate: 0.92, pitch: 0.92 },
+  proud: { rate: 1, pitch: 1.05 }, surprised: { rate: 1.05, pitch: 1.16 }, playful: { rate: 1.06, pitch: 1.12 }, neutral: {},
+};
+/* "túi xáo trộn": đi hết mọi phần tử rồi mới xáo lại, và phần tử đầu của lượt mới KHÁC phần tử cuối lượt cũ → không bao giờ lặp liền nhau */
+const bags = {}, lastOf = {};
+export function bag(name, arr, rnd = Math.random) {
+  let b = bags[name];
+  if (!b || !b.length) {
+    b = bags[name] = arr.slice();
+    for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
+    if (b.length > 1 && b[0] === lastOf[name]) b.push(b.shift());
+  }
+  return (lastOf[name] = b.shift());
+}
+export const waitMood = () => bag("mood", WAIT_MOODS);
+const canTalk = (muted) => !(muted || !canSpeak() || (typeof navigator !== "undefined" && navigator.userActivation && !navigator.userActivation.hasBeenActive));
+/* nói ngay; trả về true nếu đã nói (để báo server). Câu chọn theo loại nội dung nhưng qua túi xáo trộn: không lặp lại câu vừa nói */
 export function ack(text, { muted } = {}) {
-  if (muted || !canSpeak()) return false;
-  if (typeof navigator !== "undefined" && navigator.userActivation && !navigator.userActivation.hasBeenActive) return false;
+  if (!canTalk(muted)) return false;
   const p = pick(text);
-  return !!(p && speak(p.line, "en", { rate: 1.05 }));
+  return !!(p && speak(bag(p.kind, LINES[p.kind]), "en", { rate: 1.05 }));
+}
+/* nói câu đệm khi vừa bấm gửi (kind "wait") hoặc khi chờ quá lâu (kind "stall"); trả về true nếu đã nói */
+export function filler(kind, { muted, vi } = {}) {
+  const k = vi && LINES[kind + "Vi"] ? kind + "Vi" : kind;   // vi: câu tiếng Việt (giọng Việt) cho người mới
+  return canTalk(muted) && !!LINES[k] && !!speak(bag(k, LINES[k]), vi && k !== kind ? "vi" : "en", { rate: 1.05 });
 }
 export { LINES };

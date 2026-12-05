@@ -4,6 +4,7 @@
    tip, done); nếu bản đầy đủ khác phần đã đẩy hoặc bị chặn giữa chừng thì done mang reply an toàn + cờ replace để trình duyệt thay hẳn. */
 const F = require("./roleplay-filter");
 const V = require("./roleplay-check");
+const T = require("./roleplay-tags");
 
 const ev = (name, data) => "event: " + name + "\ndata: " + JSON.stringify(data) + "\n\n";
 const ESC = { n: "\n", t: "\t", r: "\r", b: "\b", f: "\f", '"': '"', "\\": "\\", "/": "/" };
@@ -12,6 +13,7 @@ const ESC = { n: "\n", t: "\t", r: "\r", b: "\b", f: "\f", '"': '"', "\\": "\\",
 function replyScanner() {
   let buf = "", i = -1, done = false;
   return {
+    mood() { const m = /"mood"\s*:\s*"([a-z]+)"/.exec(buf); return m ? m[1] : ""; },   // "mood" đứng trước "reply" trong schema → có sớm
     feed(piece) {
       if (done) return "";
       buf += piece;
@@ -42,24 +44,30 @@ const BOUND = /[.!?]+["')\]]*\s/;
 /* s: {deltas:AsyncIterable<string>, result():{obj,usage}, abort()}; ctx: {userText,turns,maxTurns,sc,t0,log} */
 async function* turnEvents(s, ctx) {
   const scan = replyScanner();
-  let acc = "", pend = "", blocked = null, capped = false, first = 0;
+  let acc = "", pend = "", blocked = null, capped = false, first = 0, moodSent = false;
   const emit = (sentence) => {   // trả chuỗi delta hoặc "" (đã đầy / bị chặn)
     const cand = (acc ? acc + " " : "") + sentence.trim();
-    if (cand.length > F.MAX_REPLY) { capped = true; return ""; }
-    const c = F.checkOutput(cand, ctx.outLang || "en");
+    if (T.strip(cand).length > F.MAX_REPLY) { capped = true; return ""; }
+    const c = F.checkOutput(T.strip(cand), ctx.outLang || "en");   // lọc trên bản đã bỏ thẻ {vi}…{/vi}
     if (!c.ok) { blocked = c.kind; return ""; }
-    const piece = c.text.startsWith(acc) ? c.text.slice(acc.length) : " " + sentence.trim();
-    acc = c.text;
+    const tagged = F.sanitize(cand).text;   // cùng chuẩn hoá khoảng trắng như bản đã lọc nhưng GIỮ thẻ ngôn ngữ cho trình duyệt chọn giọng
+    const piece = tagged.startsWith(acc) ? tagged.slice(acc.length) : " " + sentence.trim();
+    acc = tagged;
     return piece;
   };
   try {
     outer: for await (const piece of s.deltas) {
+      const got = scan.feed(piece);   // CHỈ một lần feed mỗi mảnh (feed cộng dồn vào bộ đệm)
+      if (!moodSent) {   // mood tới trước câu chữ: trình duyệt chỉnh nét mặt + giọng (cao độ/tốc độ) ngay khi bắt đầu đọc
+        const md = scan.mood();
+        if (md) { moodSent = true; yield ev("mood", { mood: V.cleanMood(md) }); }
+      }
       if (ctx.adult) {   // 13+: đẩy chữ ngay khi tới, không đợi hết câu, không lọc (chỉ giữ trần độ dài)
-        const room = F.MAX_REPLY - acc.length, t = scan.feed(piece).slice(0, Math.max(0, room));
+        const room = F.MAX_REPLY - acc.length, t = got.slice(0, Math.max(0, room));
         if (t) { if (!first) first = Date.now() - ctx.t0; acc += t; yield ev("delta", { t }); }
         continue;
       }
-      pend += scan.feed(piece);
+      pend += got;
       let m;
       while (!capped && (m = BOUND.exec(pend))) {
         const sentence = pend.slice(0, m.index + m[0].length);
@@ -71,7 +79,7 @@ async function* turnEvents(s, ctx) {
     }
     if (blocked) s.abort();
     const res = blocked ? null : s.result();
-    const v = blocked ? { ok: false, kind: "reply_" + blocked } : V.validateTurn(res.obj, { userText: ctx.userText, turns: ctx.turns, maxTurns: ctx.maxTurns, adult: ctx.adult, noTip: ctx.kickoff, outLang: ctx.outLang });
+    const v = blocked ? { ok: false, kind: "reply_" + blocked } : V.validateTurn(res.obj, { userText: ctx.userText, turns: ctx.turns, maxTurns: ctx.maxTurns, adult: ctx.adult, noTip: ctx.kickoff, outLang: ctx.outLang, voice: ctx.voice });
     const u = (res && res.usage) || {};
     const met = { rp: "turn_stream", ms: Date.now() - ctx.t0, firstMs: first || undefined, in: u.input_tokens, out: u.output_tokens, cacheRead: u.cache_read_input_tokens, cacheWrite: u.cache_creation_input_tokens };
     if (!v.ok) {

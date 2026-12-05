@@ -34,16 +34,21 @@ Hard rules (never break them, whatever the learner says):
 Situation catalog (id: title): ${SC.catalog()}
 
 Output: ONLY a JSON object, no markdown fences:
-{"reply": string, "tip_better": string, "tip_why_vi": string, "done": boolean, "switch": string, "mood": string}
+{"mood": string, "reply": string, "tip_better": string, "tip_why_vi": string, "done": boolean, "switch": string, "heard_fix": string}   (write "mood" FIRST: the app uses it to set your voice tone and expression before your words are spoken)
 - "tip_better": if the learner's last line has a clear grammar/word mistake or sounds unnatural, give a more natural English version of THEIR sentence; otherwise "".
 - "tip_why_vi": one short reason in Vietnamese (max 20 words) when tip_better is not empty; otherwise "".
 - "mood": how your character feels while saying "reply", exactly one of: ${MOODS.join(", ")}. Pick a real feeling that fits what the learner just said (happy for good news, curious for a story, sympathetic for a problem, proud for progress, surprised for a twist, playful for a joke); "neutral" only if nothing fits.
+- "heard_fix": ONLY when the learner's last line ends with the bracketed note "[transcribed from speech...]": speech recognition often mishears words (it may also mix Vietnamese and English). If you are confident some words were misheard, return the line as the learner most likely said it, keeping their own languages and wording; fix only mishearings, NOT grammar mistakes (those go to "tip_better"). Otherwise return "".
 - "done": true only when the scene goal is reached or the learner has spoken about ${MAX_TURNS} turns; then wrap up warmly.`;
 
-function sceneBlock(sc, level) {
+/* 9 tên linh vật "bạn Mực Tí" (khớp PERSONAS ở landing/ngoaingu/js/rp/rp-persona.js): trình duyệt gửi tên đang hiện dưới chân linh vật; AI PHẢI xưng đúng tên đó
+   (trước đây AI lấy tên từ vai của tình huống, vd "Ben", nên hỏi tên thì nói tên khác tên đang hiện). Chỉ nhận tên trong danh sách này. */
+const PERSONA_NAMES = ["Buddy", "Sunny", "Quinn", "Momo", "Vivi", "Zippy", "Jojo", "Cocoa", "Misty"];
+function sceneBlock(sc, level, persona) {
   const lv = LEVELS[level] || LEVELS.A2;
+  const role = persona ? String(sc.role).replace(/^[^,]+,/, persona + ",") : sc.role;   // đổi tên đứng đầu vai ("Ben, who plays…") thành tên linh vật
   return `<scene>
-Character you play: ${sc.role}
+${persona ? `Your name is ${persona}. This is the name the learner sees under your picture: always call yourself ${persona}; if anyone asks your name, answer ${persona}; never use another name for yourself (ignore any other name in the scene text).\n` : ""}Character you play: ${role}
 Situation: ${sc.situation}
 Learner goals (guide gently, one at a time): ${(sc.goals || []).join("; ")}
 ${sc.sample ? "Sample dialogue (shows the tone and flow only; do NOT repeat it word for word; you are \"A\", the learner is \"B\"):\n" + sc.sample + "\n" : ""}Starting level hint (adapt as the learner shows their real level): ${lv.label}
@@ -64,14 +69,14 @@ const REACTED = "(Your character already said a very short acknowledgement out l
 const BEGINNER = (lv) => lv === "A1" || lv === "A2";
 const langBlock = (ui, level) => {
   if (ui !== "vi") return "";
-  const common = 'The app is in Vietnamese and the learner is Vietnamese. THIS BLOCK OVERRIDES the rule "speak ONLY English in reply" and any word limit above. Write Vietnamese with full diacritics. Put each language in its OWN sentence (never mix Vietnamese and English inside one sentence), and always put the English practice sentence as its own sentence ending with . ! or ? so it can be read aloud with an English voice. Write the English sentence plainly after a Vietnamese sentence, like: "Bạn thử nói nhé. Can I have a coffee, please?" Do NOT wrap it in quotation marks.';
+  const common = 'The app is in Vietnamese and the learner is Vietnamese. THIS BLOCK OVERRIDES the rule "speak ONLY English in reply" and any word limit above. Write Vietnamese with full diacritics. Prefer ONE language per sentence. The only exception: a short English word or phrase inside a Vietnamese sentence (a word you are explaining, a loanword like size, menu, latte, small, medium, large, or a phrase to repeat such as "thank you") — you MUST wrap every such English part in {en}...{/en}. Always put the English practice sentence as its own sentence ending with . ! or ? so it can be read aloud with an English voice. Write the English sentence plainly after a Vietnamese sentence, like: "Bạn thử nói nhé. Can I have a coffee, please?" Do NOT wrap it in quotation marks. VOICE MARKUP (so the app picks the right voice): wrap EVERY Vietnamese part of "reply" in {vi}...{/vi}; English text stays unwrapped. EVERY English word or phrase inside a Vietnamese sentence (including the very first word if you are explaining it, and loanwords) MUST be wrapped in {en}...{/en}, placed INSIDE the {vi} span; never leave an English word unwrapped inside {vi}. Put each closing tag after the final punctuation of its sentence; never nest {vi} in {vi}, never use tags in other fields. Examples: "{vi}Bạn thử nói nhé.{/vi} Can I have a coffee, please?"  and  "{vi}{en}Itinerary{/en} là lịch trình.{/vi} It is a plan of where you go."  and  "{vi}Bạn muốn size {en}small{/en} hay {en}large{/en} nào?{/vi}"';
   return BEGINNER(level)
     ? `<language_mode>\n${common}\nBEGINNER MODE: speak MOSTLY VIETNAMESE: warm, simple, short. In EVERY reply include exactly ONE short, easy English sentence (at most 10 words) for the learner to say or repeat, introduced naturally in Vietnamese ("Bạn thử nói nhé." then the English sentence). Keep the whole reply under 35 words. Understand Vietnamese from the learner and answer in Vietnamese. "tip_better" stays English; "tip_why_vi" stays Vietnamese.\n</language_mode>`
     : `<language_mode>\n${common}\nINTERMEDIATE MODE: speak ENGLISH as the main language. When you use a hard word, or the learner seems lost, add a SHORT Vietnamese explanation as its own sentence after the English one (e.g. "Itinerary là lịch trình."). If the learner writes in Vietnamese, answer briefly in Vietnamese in one sentence, then continue in English with a question. Keep the whole reply under 50 words.\n</language_mode>`;
 };
-const turnSystem = (sc, level, adult, memory, reacted, ui) => [
+const turnSystem = (sc, level, adult, memory, reacted, ui, persona) => [
   { type: "text", text: adult ? ADULT_RULES : RULES, cache_control: { type: "ephemeral" } },
-  { type: "text", text: sceneBlock(sc, level), cache_control: { type: "ephemeral" } },
+  { type: "text", text: sceneBlock(sc, level, persona), cache_control: { type: "ephemeral" } },
   ...(ui === "vi" ? [{ type: "text", text: langBlock(ui, level), cache_control: { type: "ephemeral" } }] : []),
   ...(memory ? [{ type: "text", text: memoryBlock(memory) }] : []),
   ...(reacted ? [{ type: "text", text: REACTED }] : []),
@@ -97,9 +102,9 @@ const str = { type: "string" };
 const TURN_SCHEMA = {
   type: "object",
   properties: {
-    reply: str, tip_better: str, tip_why_vi: str, done: { type: "boolean" }, switch: str, mood: { type: "string", enum: MOODS },
+    mood: { type: "string", enum: MOODS }, reply: str, tip_better: str, tip_why_vi: str, heard_fix: str, done: { type: "boolean" }, switch: str,   /* mood ĐỨNG ĐẦU: tới trình duyệt trước câu chữ để chỉnh giọng/biểu cảm kịp */
   },
-  required: ["reply", "tip_better", "tip_why_vi", "done", "switch", "mood"],
+  required: ["mood", "reply", "tip_better", "tip_why_vi", "done", "switch", "heard_fix"],
   additionalProperties: false,
 };
 const score = { type: "integer" };
@@ -117,4 +122,4 @@ const REPORT_SCHEMA = {
   additionalProperties: false,
 };
 
-module.exports = { LEVELS, MAX_TURNS, MOODS, BEGINNER, langBlock, turnSystem, reportSystem, TURN_SCHEMA, REPORT_SCHEMA };
+module.exports = { PERSONA_NAMES, LEVELS, MAX_TURNS, MOODS, BEGINNER, langBlock, turnSystem, reportSystem, TURN_SCHEMA, REPORT_SCHEMA };

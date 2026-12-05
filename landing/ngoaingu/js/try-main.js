@@ -14,12 +14,25 @@ import { openPlan } from "./rp/rp-plan.js";
 import { welcome } from "./rp/rp-welcome.js";
 import { sync as syncMemory } from "./rp/rp-memory.js";
 import { ensure as ensureSession } from "./rp/rp-session.js";
+import { post, postStream } from "./rp/rp-api.js";
+import { withFast, withStats } from "./rp/rp-fast.js";
+import { withIntents } from "./rp/rp-intents.js";
+import * as Speech from "./learn/speech.js";
 const ui = document.body.getAttribute("data-lang") === "en" ? "en" : "vi";
-/* đang trong khung chat/gọi AI: cập nhật phiên bản (shared/offline.js) KHÔNG được tự tải lại trang giữa cuộc trò chuyện; bản mới nhận ở lần mở trang sau */
-document.documentElement.setAttribute("data-np-busy", "");
+/* Cập nhật phiên bản (shared/offline.js): lúc đang hiện "Đang tải…" / màn chào thì ĐƯỢC tự tải lại bản mới; chỉ khi đã vào cuộc trò chuyện mới đặt cờ data-np-busy
+   (không ngắt giữa chừng). Vì vậy vào khung chat luôn lên bản mới nhất trước khi bắt đầu. */
+const busy = () => document.documentElement.setAttribute("data-np-busy", "");
+/* kiểm tra bản mới NGAY (không đợi 4 giây như mặc định); có bản mới thì offline.js làm tươi cache rồi tự tải lại: ở đây chỉ chờ tối đa ~9 giây để không bắt đầu tải mô hình trước khi trang tải lại */
+async function latestFirst() {
+  try {
+    const p = window.npCheckNow && window.npCheckNow();
+    if (p && (await Promise.race([p, new Promise((r) => setTimeout(() => r(false), 3000))]))) await new Promise((r) => setTimeout(r, 9000));
+  } catch (e) {}
+}
 (async () => {
   const root = document.getElementById("tryApp");
   if (!root) return;
+  await latestFirst();
   let T = {};
   try {
     T = await fetch("/ngoaingu/js/i18n/" + ui + ".json").then((r) => r.json());
@@ -71,6 +84,7 @@ document.documentElement.setAttribute("data-np-busy", "");
         t,
         ui,
         switched: !!switched,
+        api: withStats(withFast(c.sit, ui, c.level, withIntents({ post, postStream }))),   // đường nhanh, KHÔNG gọi AI: (1) ý định quen thuộc (rp-intents.js), (2) đúng câu kịch bản (rp-fast.js); withStats đếm tỉ lệ trúng
         limit: Limit,   // đếm phút AI mỗi ngày (rp-limit.js)
         onBack: () => (location.href = landing),
         onPick: pick,
@@ -90,8 +104,9 @@ document.documentElement.setAttribute("data-np-busy", "");
       const done = () => ok(speechSynthesis.getVoices());
       speechSynthesis.getVoices().length ? done() : (speechSynthesis.addEventListener("voiceschanged", done, { once: true }), setTimeout(done, 1500));
     });
-    await welcome({ t, ui, tasks: [{ k: "rp.prepData", p: loadScenes() }, { k: "rp.prepAi", p: aiStatus() }, { k: "rp.prepVoice", p: voices }, { k: "rp.prepMemory", p: syncMemory() }, { k: "rp.prepSession", p: ensureSession() }] });
+    await welcome({ t, ui, tasks: [{ k: "rp.prepData", p: loadScenes() }, { k: "rp.prepAi", p: aiStatus() }, { k: "rp.prepVoice", p: voices }, { k: "rp.prepMemory", p: syncMemory() }, { k: "rp.prepSession", p: ensureSession() }].concat(Speech.needsLocal() ? [{ k: "rp.prepStt", p: Speech.ready() }] : []) });
   }
+  busy();   // đã qua màn chào: từ đây là cuộc trò chuyện, không tự tải lại giữa chừng
   const q = new URLSearchParams(location.search),
     want = /^[a-z0-9_-]{1,32}$/.test(q.get("s") || "") ? await byId(q.get("s")).catch(() => null) : null;
   if (want) start({ lang: "en", level: startLevel(), sit: applyPersona(want) });

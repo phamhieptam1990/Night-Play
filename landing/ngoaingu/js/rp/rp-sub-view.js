@@ -19,6 +19,7 @@ export function createView(el) {
     base = 0,
     fs = 0,
     fadeT = 0;
+  document.addEventListener("rp-fs", () => (fs = 0));   // đổi cỡ chữ: tính lại số chữ mỗi trang
   function leave(how) {
     const old = pg;
     pg = null;
@@ -64,6 +65,7 @@ export function createView(el) {
           t = mk("span", "rps-t", w.t);
         o.style.setProperty("--d", after + Math.min(i * step, 460) + "ms");
         t.dataset.t = w.t;
+        if (w.hl) t.classList.add("hl");
         o.appendChild(t);
         p.appendChild(o);
         if (w.sp && i < words.length - 1) p.appendChild(document.createTextNode(" "));

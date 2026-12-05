@@ -1,0 +1,190 @@
+/* Màn kết thúc phiên (rp-report.js) cùng tông với màn gọi: nền gradient theo bối cảnh, thẻ kính mờ, chữ trắng có viền, nút tròn viền trắng.
+   Bảng màu theo bối cảnh dùng chung ở rp-call-skin.css (.rp-end[data-sc]). Hộp "AI nhớ gì" (.rp-mem) dùng cùng biến ở rp-mem.css. Nạp SAU try.css/feedback.css. */
+.rp-end,
+.rp-mem {
+  --t: #ffe6b0;
+  --m: #ff9f6e;
+  --b: #e8506e;
+  --k: #5a1a3a;
+  --sh: 1.5px 0 0 var(--k), -1.5px 0 0 var(--k), 0 1.5px 0 var(--k), 0 -1.5px 0 var(--k), 1px 1px 0 var(--k), -1px -1px 0 var(--k),
+    1px -1px 0 var(--k), -1px 1px 0 var(--k), 0 3px 2px color-mix(in srgb, var(--k) 60%, transparent), 0 0 12px color-mix(in srgb, var(--k) 55%, transparent);
+  --glass: linear-gradient(rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.16)), color-mix(in srgb, var(--k) 80%, transparent);
+  --glass-line: rgba(255, 255, 255, 0.45);
+  --glass-card: linear-gradient(rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.16)),
+    color-mix(in srgb, var(--k) 84%, transparent);   /* thẻ lớn: kính đủ đậm để chữ trắng/vàng đạt tương phản ≥ 4.5:1 ở mọi bối cảnh */
+  color: #fff;
+}
+html[data-theme="dark"] .rp-end,
+html[data-theme="dark"] .rp-mem {
+  --k: color-mix(in srgb, var(--b) 35%, #0a0620);
+}
+/* chỉ còn nội dung kết quả: ẩn thanh đầu trang như màn gọi */
+body.tp-focus:has(.rp-end) > header.top,
+body.tp-focus:has(.rp-end) > .skip {
+  display: none;
+}
+body.tp-focus:has(.rp-end) .pl-body {
+  min-height: 100dvh;
+  padding: max(16px, env(safe-area-inset-top)) 0 max(22px, env(safe-area-inset-bottom));
+}
+.rp-report.rp-end {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 480px);
+  margin-inline: auto;
+  gap: 14px;
+}
+.rp-end::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 130% 100% at 50% 40%, transparent 62%, color-mix(in srgb, var(--b) 40%, transparent) 100%),
+    radial-gradient(ellipse 80% 40% at 50% 16%, var(--t) 0%, color-mix(in srgb, var(--t) 40%, transparent) 45%, transparent 75%),
+    linear-gradient(180deg, var(--m) 0%, var(--m) 30%, var(--b) 100%);
+}
+html[data-theme="dark"] .rp-end::before {
+  background:
+    radial-gradient(ellipse 130% 100% at 50% 40%, transparent 60%, color-mix(in srgb, var(--b) 30%, #0a0620) 100%),
+    radial-gradient(ellipse 80% 40% at 50% 16%, color-mix(in srgb, var(--m) 62%, #1a0f40) 0%, transparent 75%),
+    linear-gradient(180deg, color-mix(in srgb, var(--b) 50%, #160c38) 0%, color-mix(in srgb, var(--b) 42%, #120a30) 35%, color-mix(in srgb, var(--b) 30%, #0a0622) 100%);
+}
+html .rp-end h3 {
+  margin: 4px 0 0;
+  text-align: center;
+  font-size: 26px;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: var(--sh);
+}
+/* thẻ kính: điểm tổng, ba chỉ số, các khối nhận xét */
+html .rp-end .ng-score,
+html .rp-end .ng-bar,
+html .rp-end .rp-blk,
+html .rp-end .rp-sum,
+html .rp-end .rp-est,
+html .rp-end .ng-est,
+html .rp-end .ng-hint {
+  color: #fff;
+  border: 0;
+  background: var(--glass-card);
+  box-shadow: inset 0 0 0 1px var(--glass-line), 0 6px 18px color-mix(in srgb, var(--k) 25%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(1.4);
+  backdrop-filter: blur(10px) saturate(1.4);
+}
+html .rp-end .ng-score,
+html .rp-end .rp-blk,
+html .rp-end .rp-sum {
+  border-radius: 22px;
+}
+html .rp-end .rp-sum,
+html .rp-end .rp-est,
+html .rp-end .ng-est,
+html .rp-end .ng-hint {
+  padding: 10px 14px;
+  border-radius: 18px;
+}
+html .rp-end .ng-ring .bg {
+  stroke: rgba(255, 255, 255, 0.28);
+}
+html .rp-end .ng-ring .fg {
+  stroke: #fff;
+}
+html .rp-end .ng-ring-t b,
+html .rp-end .ng-verdict {
+  color: #fff;
+  text-shadow: var(--sh);
+}
+html .rp-end .ng-ring-t small,
+html .rp-end .ng-side small,
+html .rp-end .ng-bar span {
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 1px 2px color-mix(in srgb, var(--k) 70%, transparent);
+}
+html .rp-end .ng-bar b {
+  color: #fff;
+  text-shadow: 0 1px 3px color-mix(in srgb, var(--k) 70%, transparent);
+}
+html .rp-end .ng-bar i {
+  background: rgba(255, 255, 255, 0.25);
+}
+html .rp-end .ng-bar i::after,
+html .rp-end .ng-bar i::before {
+  background: #fff;
+}
+html .rp-end .rp-sum,
+html .rp-end .rp-est,
+html .rp-end .ng-est,
+html .rp-end .ng-hint {
+  margin: 0;
+  color: #fff;
+  text-shadow: 0 1px 3px color-mix(in srgb, var(--k) 75%, transparent);
+}
+html .rp-end .rp-sum {
+  font-weight: 700;
+  text-align: center;
+  padding: 14px 16px;
+}
+html .rp-end .rp-est,
+html .rp-end .ng-est {
+  font-size: 13px;
+  text-align: center;
+  opacity: 0.9;
+}
+html .rp-end .rp-blk h4,
+html .rp-end .rp-mis small {
+  color: rgba(255, 255, 255, 0.82);
+}
+html .rp-end .rp-mis {
+  border-bottom-color: rgba(255, 255, 255, 0.28);
+}
+html .rp-end .rp-mis s {
+  color: #ffd4d4;
+}
+html .rp-end .rp-mis b {
+  color: #e4ffee;
+  text-shadow: 0 1px 3px color-mix(in srgb, var(--k) 60%, transparent);
+}
+html .rp-end .rp-mis span {
+  color: rgba(255, 255, 255, 0.9);
+}
+html .rp-end .rp-word {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--glass-line);
+}
+html .rp-end .rp-word small {
+  color: rgba(255, 255, 255, 0.85);
+}
+html .rp-end .rp-best b {
+  color: #fff;
+}
+/* nút: "Chơi tiếp" kính viền trắng; "Học tiếp…" nút trắng nổi, chữ theo tông nền */
+html .rp-end .ng-actions {
+  gap: 10px;
+}
+html .rp-end .ng-actions .ng-btn {
+  min-height: 54px;
+  border-radius: 18px;
+  font-weight: 800;
+  text-shadow: none;
+}
+html .rp-end .ng-actions .ng-btn:not(.go) {
+  color: #fff;
+  border: 0;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 2px #fff, 0 6px 16px color-mix(in srgb, var(--k) 30%, transparent);
+  text-shadow: 0 1px 2px color-mix(in srgb, var(--k) 70%, transparent);
+}
+html .rp-end .ng-actions .ng-btn.go {
+  color: color-mix(in srgb, var(--b) 62%, #1a0820);
+  border: 0;
+  background: #fff;
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--k) 45%, transparent);
+}
+html .rp-end .ng-btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}

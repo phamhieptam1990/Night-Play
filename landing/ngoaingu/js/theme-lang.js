@@ -171,6 +171,10 @@
   fm.src = "/ngoaingu/js/foot-menu.js";
   fm.defer = true;
   d.body.appendChild(fm);
+  var sw = d.createElement("script");
+  sw.src = "/ngoaingu/js/stt-warm.js";   // tải ngầm mô hình nghe trên máy (chỉ máy không có Web Speech API)
+  sw.defer = true;
+  d.body.appendChild(sw);
   var y = d.getElementById("yr");
   if (y) y.textContent = new Date().getFullYear();
 })();

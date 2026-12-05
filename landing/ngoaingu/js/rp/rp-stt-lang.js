@@ -5,8 +5,9 @@
    - Còn lại (người khá, giao diện EN, chưa có câu nào) → "en". Người học có thể ép bằng nút EN/VI (override), giữ trong phiên.
    expectLang là hàm thuần (test: scripts/ngoaingu/test-rp-stt.js). */
 const VI = /[ăâđêôơưáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]/i;
+/* không dùng lookbehind (?<=): Safari iOS < 16.4 báo lỗi cú pháp và làm cả trang kẹt ở "Đang tải" */
 const lastSentence = (t) => {
-  const parts = String(t || "").replace(/\s+/g, " ").trim().split(/(?<=[.!?…])["')\]”’]*\s+|\s*:\s+(?=["“])/).filter((x) => x.trim().length > 1);
+  const parts = String(t || "").replace(/\s+/g, " ").trim().replace(/([.!?…]["')\]”’]*)\s+/g, "$1\u0001").split(/\u0001|\s*:\s+(?=["“])/).filter((x) => x.trim().length > 1);
   return parts.length ? parts[parts.length - 1] : "";
 };
 export function expectLang({ ui, level, last, override }) {

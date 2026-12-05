@@ -3,9 +3,19 @@
   if (!("serviceWorker" in navigator)) return;
   var host = location.hostname;
   if (location.protocol !== "https:" && host !== "localhost" && host !== "127.0.0.1") return;   // service worker chỉ chạy trên https (hoặc localhost)
+  /* DEV (localhost): KHÔNG dùng service worker (nó trả ngay tệp đã lưu nên sửa code mà vẫn thấy bản cũ, và không có NP_BUILD để tự báo bản mới) → gỡ SW + xoá cache cũ.
+     Muốn thử offline ở localhost: localStorage.np_dev_sw = "1". */
+  if (host === "localhost" || host === "127.0.0.1") {
+    var devSw = false; try { devSw = localStorage.getItem("np_dev_sw") === "1"; } catch (e) {}
+    if (!devSw) {
+      try { navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }); } catch (e) {}
+      try { if (window.caches) caches.keys().then(function (ks) { ks.forEach(function (k) { if (/^np-shell-/.test(k)) caches.delete(k); }); }); } catch (e) {}
+      return;
+    }
+  }
   /* Cài SW nhẹ; phần còn lại của SHELL (offline đầy đủ) tải NỀN khi trang đã tải xong + trình duyệt rảnh, mạng không yếu/tiết kiệm dữ liệu (sw.js "precache") */
   var bg = function (reg) {
-    var c = navigator.connection || {}; if (c.saveData || /(^|-)2g$/.test(c.effectiveType || "")) return;
+    var c = navigator.connection || {}; if (window.NP_NO_PRECACHE || c.saveData || /(^|-)2g$/.test(c.effectiveType || "")) return;   // NP_NO_PRECACHE: trang (vd. Học thử Ngoại Ngữ) chỉ cần kiểm bản mới, không tải nền cả kho game
     var run = function () { try { var w = reg.active || navigator.serviceWorker.controller; if (w) w.postMessage({ np: "precache" }); } catch (e) {} };
     var idle = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 1); })(run, { timeout: 8000 }); };
     setTimeout(idle, 3000);
@@ -70,14 +80,16 @@
     setTimeout(function () { wait = false; if (atMain()) { pend = null; reload(j.id, j.ver); } }, 1500);   // vào ván trong 1,5 giây này thì thôi, chờ lần ra màn chính sau
   };
   setInterval(apply, 2000);
+  /* trả Promise<true> nếu có bản mới (và đã bắt đầu cập nhật), <false> nếu không / lỗi. Lộ ra window.npCheckNow: khung chat AI gọi NGAY lúc đang hiện "Đang tải…" */
   var check = function () {
-    if (busy || document.visibilityState === "hidden") return; busy = true;
-    fetch("/version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-      busy = false; if (!j || !j.id || j.id === NP_BUILD) return;
-      if (get() === j.id) return;                        // đã thử tải lại cho mã này mà vẫn khác: không lặp vô hạn
-      pend = j; apply();
-    }).catch(function () { busy = false; });
+    if (busy || document.visibilityState === "hidden") return Promise.resolve(false); busy = true;
+    return fetch("/version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      busy = false; if (!j || !j.id || j.id === NP_BUILD) return false;
+      if (get() === j.id) return false;                  // đã thử tải lại cho mã này mà vẫn khác: không lặp vô hạn
+      pend = j; apply(); return true;
+    }).catch(function () { busy = false; return false; });
   };
+  window.npCheckNow = check;
   document.addEventListener("visibilitychange", check);
   addEventListener("online", check);
   try { navigator.serviceWorker.addEventListener("controllerchange", check); } catch (e) {}

@@ -11,17 +11,21 @@ import { isMuted, unlockAudio } from "./rp-sound.js";
 import { startGate, gatePassed } from "./rp-gate.js";
 import { tapped } from "./rp-welcome.js";
 import { lockView } from "./rp-lock.js";
-import { ack } from "./rp-react.js";
-import { createIdle } from "./rp-idle.js";
+import { ack, filler, waitMood, TONES } from "./rp-react.js";
+import { strip, createStripper } from "./rp-tags.js";
+import { createIdle, NUDGES, NUDGES_VI } from "./rp-idle.js";
 import { openMemory } from "./rp-memui.js";
+import { row as fontRow } from "./rp-fontsize.js";
+import { row as listenerRow } from "./rp-listener.js";
 import { planChip, openPlan } from "./rp-plan.js";
 import { stars } from "./rp-stars.js";
 import { expectLang, sttChip } from "./rp-stt-lang.js";
+import * as Speech from "../learn/speech.js";
+import { PERSONAS } from "./rp-persona.js";
 const MAX = 8;
 export function chat(root, o) {
   const { lang, level, sit, t, ui } = o,
     api = o.api || { post, postStream },   // o.api: chế độ cơ bản (rp-local.js) chạy kịch bản kho ngay trong màn gọi
-
     hist = [];
   let cMic = null,   // nút micro trong khung gõ chữ (dựng lại mỗi lượt)
     turns = 0,
@@ -54,6 +58,7 @@ export function chat(root, o) {
     box = el("div", "rp-box rp-call"),
     slot = ui2.slot;
   box.dataset.sc = /^[a-z0-9-]{1,32}$/.test(sit.sc || sit.id) ? sit.sc || sit.id : "buddy";   // bảng gradient nền theo bối cảnh (rp-call-skin.css)
+  const personaName = (PERSONAS.find((p) => p[0] === box.dataset.sc) || PERSONAS[0])[3];   // tên hiện dưới chân linh vật; gửi server để AI xưng ĐÚNG tên này
   log.setAttribute("aria-live", "polite");
   ui2.host.append(log);
   box.append(head, ui2.stage, ui2.card, stars());   // stars(): sao lấp lánh rơi làm nền (position:fixed, không chiếm ô lưới)
@@ -68,13 +73,17 @@ export function chat(root, o) {
   root.replaceChildren(box);
   /* linh vật (rp-mascot.js nạp riêng): chưa nạp thì bỏ qua. think = chờ AI, speak = đang đọc, listen = micro mở, idle = còn lại */
   let cur = "idle";
+  let tSend = 0, voiceMood = "", sending = false, waited = false, stallT = 0;   // sending: đã bấm gửi (chờ chép chữ); waited: đã nói câu đệm lúc bấm gửi → khỏi nói tiếng đệm lần nữa ở submit; stallT: hẹn giờ câu "chờ lâu"
   const mas = (s) => {
-    cur = busy && s === "idle" ? "think" : s;
+    if (s === "listen") sending = false;
+    cur = s === "idle" ? (sp.busy ? "speak" : busy || sending ? "think" : "idle") : s;   // "nghỉ" mà giọng còn đang đọc/còn câu chờ (luồng chữ xong trước giọng) = vẫn "speak" → thẻ mic KHÔNG hiện giữa chừng rồi ẩn lại; sending: vừa bấm gửi, đang chép chữ
     window.RpMascot?.set?.(cur);
     ui2.state(cur, voice.inCall);
   };
   try {
     window.RpMascot?.mount?.(slot, sit.sc || sit.id);
+    /* tên bạn Mực Tí (theo tính cách đang dùng = bảng màu box.dataset.sc) dưới chân linh vật; bối cảnh không có trong danh sách → Buddy */
+    if (slot.parentElement && !slot.parentElement.querySelector(".rp-name")) slot.parentElement.appendChild(el("span", "rp-name", personaName));
   } catch (e) {}
   const say = (k, raw) => {
     const txt = k ? t(k) + (raw ? " (" + raw + ")" : "") : "";   // raw: mã lỗi gốc của trình duyệt, giúp chẩn đoán
@@ -86,9 +95,9 @@ export function chat(root, o) {
   const recLang = () => expectLang({ ui, level, last: lastAi(), override: sttOverride });   // ngôn ngữ nhận dạng giọng nói: theo câu cuối của AI (chế độ song ngữ)
   const voice = createVoice({
     lang,
-    recLang,
+    recLang, tone: () => TONES[voiceMood] || {},   // giọng biểu cảm theo mood của lượt trả lời đang đọc
     canOpen: () => !busy && !ended && !!ctl.querySelector(".ng-form"),
-    onSubmit: (x) => submit(x),
+    onSubmit: (x) => submit(x, true),   // true: lời nói qua micro → AI sửa lỗi nghe nhầm (heard_fix) rồi ghi lại vào hộp thoại
     onReview: (x) => {   // nghe chưa chắc: đưa vào ô gõ cho người học sửa rồi tự bấm Gửi
       const i = ctl.querySelector(".ng-input");
       if (i) (i.value = x), ui2.open(true);
@@ -99,8 +108,18 @@ export function chat(root, o) {
     muted: isMuted,
     onBlocked: () => snd.show(),   // trình duyệt chặn tự phát tiếng: popup nhỏ, không chặn màn
     sub: ui2.sub,
-    onInterim: (x, fl) => ui2.me(x, fl, true),
+    onInterim: (x, fl) => ui2.me(x, fl, true),   // chữ HIỆN DẦN lúc người học nói (thẻ người học); bấm mic để gửi thì dừng stream
     onMascot: mas,
+    onIdle: () => !ended && !busy && idle.arm(),   // đếm 9 s im lặng chỉ SAU KHI AI đọc xong (trước đây đếm từ lúc nhận xong chữ nên câu mở đầu dài bị nhắc chen vào lúc mic vừa hiện)
+    onSend: () => {   // người học bấm micro để gửi: mờ micro ngay (gỡ khi nghe lượt mới, rp-call.js state), linh vật biểu cảm + nói một câu đệm ngẫu nhiên trong lúc chép chữ / AI nghĩ
+      ui2.card.classList.add("sent"), ui2.sub.clear();   // ẨN NGAY thẻ mic + lời AI cũ (phụ đề): màn chỉ còn linh vật đang nghĩ + câu đệm
+      tSend = performance.now();   // đo độ trễ bấm gửi → AI bắt đầu trả lời (mục tiêu < 2 s), in ở console
+      sending = true;
+      waited = filler("wait", { muted: isMuted(), vi: viBeg && Math.random() < 0.5 });
+      mood(waitMood());
+      mas("think");
+    },
+    onStatus: (x) => ui2.note(x),   // "Đang chuẩn bị bộ nghe 37%…" / "Đang chép chữ…" (bong bóng nghe bị ẩn trong màn gọi)
     onCall: (on) => {
       ui2.mic.classList.toggle("rec", on);
       ui2.mic.setAttribute("aria-pressed", String(on));
@@ -115,7 +134,9 @@ export function chat(root, o) {
     snd = createSound(t, sp, box, o.onPick, ui2.stage, [
       ...(lim ? [{ info: true, label: t("rp.timeLeft", { n: Math.ceil(lim.remaining() / 60) }) }] : []),
       ...(planLim ? [{ ic: "g-speed", label: t("rp.upgrade"), fn: () => openPlan({ t, ui, lim: planLim }) }] : []),
-      { ic: "g-bulb", label: t("rp.mem"), fn: () => openMemory({ t }) },
+      { node: fontRow(t) },   // chỉnh cỡ chữ (lưu trên máy)
+      ...(Speech.canListen() ? [{ node: listenerRow(t, ui, box.dataset.sc) }] : []),   // chọn bộ nghe (Tai Thính / Thiên Nhĩ / Tai Nhanh): tự ẩn nếu máy chỉ có một lựa chọn
+      { ic: "g-bulb", label: t("rp.mem"), fn: () => openMemory({ t, sc: box.dataset.sc }) },
       { ic: "g-chat", label: ui2.x.list, fn: () => ui2.open(ui2.sheet.hidden) },
       { ic: "g-stop", label: ui2.x.end, cls: "end", fn: () => ui2.end() },
     ]);
@@ -136,29 +157,22 @@ export function chat(root, o) {
   );
   const mood = (m) => window.RpMascot?.setMood?.(m);   // cảm xúc AI → nét mặt/dáng linh vật (rp-mood.css)
   let reacted = false;   // đã nói tiếng đệm tức thì ở lượt này (báo server để AI không mở đầu bằng tiếng đệm nữa)
-  const idle = createIdle({   // im > 9 s: linh vật nhẹ nhàng hỏi một câu có sẵn (tối đa 2 lần)
+  const viBeg = ui === "vi" && (level === "A1" || level === "A2");   // người mới + giao diện Việt: câu đệm/nhắc có cả tiếng Việt
+  const idle = createIdle({ lines: viBeg ? [...NUDGES_VI, ...NUDGES] : NUDGES,   // im > 9 s: linh vật nhẹ nhàng hỏi một câu có sẵn (tối đa 2 lần)
     say: (line) => (mood("curious"), sp.say(line)),
     active: () => !busy && !ended && !sp.busy && !voice.inCall && !document.hidden && !ctl.querySelector(".ng-input")?.value,
   });
   const tapMic = () => (hasMic ? voice.tap() : (say("noMic"), ui2.open(true)));   // bấm micro hoặc thẻ: đang nói -> gửi cho linh vật; không có micro: mở ô gõ
   ui2.mic.onclick = (e) => (e.stopPropagation(), tapMic());
   ui2.card.onclick = tapMic;
-  const sttBtn = ui === "vi" && hasMic ? sttChip({ label: t("rp.sttLang"), get: recLang, set: (l) => (sttOverride = l) }) : null;   // nút EN/VI: ép ngôn ngữ nhận dạng giọng nói
+  const sttBtn = ui === "vi" && hasMic && Speech.hasNative() ?   /* nút EN/VI chỉ có nghĩa với Web Speech (một tiếng mỗi lần); Whisper tự nhận tiếng nên ẩn */  sttChip({ label: t("rp.sttLang"), get: recLang, set: (l) => (sttOverride = l) }) : null;   // nút EN/VI: ép ngôn ngữ nhận dạng giọng nói
   if (sttBtn) ui2.card.appendChild(sttBtn);
   ui2.end = () => (turns ? finish() : (voice.destroy(), (ended = true), o.onBack && o.onBack()));
   function drawHead() {
-    const back = el("button", "rp-back", "←");
-    back.type = "button";
-    back.setAttribute("aria-label", t("rp.leave"));
-    back.onclick = () => {
-      voice.destroy();
-      ended = true;
-      o.onBack && o.onBack();
-    };
+    /* không có nút ← ở đầu: thoát qua menu ⋯ → "Kết thúc" (ui2.end). Chip số phút AI nằm góc trái. */
     head.replaceChildren(
-      back,
-      el("b", "", ui === "vi" ? sit.t : sit.te),
       ...(chip ? [chip] : []),
+      el("b", "", ui === "vi" ? sit.t : sit.te),
       snd.btn,
     );
   }
@@ -173,7 +187,7 @@ export function chat(root, o) {
       h.type = "button";
       h.setAttribute("aria-label", t("hear"));
       h.appendChild(icon("speaker", 22));
-      h.onclick = () => (voice.pause(), sp.say(m.textContent));
+      h.onclick = () => (voice.pause(), sp.say(b.dataset.raw || m.textContent));   // dataset.raw: bản còn thẻ ngôn ngữ để đọc lại đúng giọng
       b.appendChild(h);
     }
     log.querySelector(".rp-empty")?.remove();
@@ -204,32 +218,49 @@ export function chat(root, o) {
   }
   async function ai(userBubble) {
     wait(true);
+    clearTimeout(stallT);
+    stallT = setTimeout(() => {   // chờ AI > 5 s mà chưa có chữ nào: linh vật nói thêm một câu + đổi biểu cảm (khác câu trước)
+      if (!ended && busy) (filler("stall", { muted: isMuted(), vi: viBeg && Math.random() < 0.5 }), mood(waitMood()));
+    }, 5000);
     sp.open();
+    voiceMood = "";
+    const strp = createStripper();   // thẻ ngôn ngữ {vi}…{/vi} chỉ để chọn giọng: chữ hiển thị luôn bỏ thẻ
     let b = null,
       shown = "";
     ui2.sub.clear();
     try {
       const last = hist[hist.length - 1],
         mine = last && last.r === "b";
-      const r = await api.postStream("turn", { scenarioId: sit.id, lang, level, ui, history: mine ? hist.slice(0, -1) : hist, userText: mine ? last.t : undefined, turn: turns, ...(reacted ? { reacted: true } : {}), ...(o.switched ? { switched: true } : {}) }, (d) => {
+      const r = await api.postStream("turn", { scenarioId: sit.id, lang, level, ui, persona: personaName, history: mine ? hist.slice(0, -1) : hist, userText: mine ? last.t : undefined, turn: turns, ...(mine && last.v ? { voice: true } : {}), ...(reacted ? { reacted: true } : {}), ...(o.switched ? { switched: true } : {}) }, (d) => {
         if (ended) return;   // đã đổi tình huống / thoát giữa chừng
-        if (!b) {   // chữ đầu tiên: bỏ "đang gõ", mở bong bóng; ô nhập vẫn khoá tới khi xong
+        clearTimeout(stallT);
+      if (!b) {   // chữ đầu tiên: bỏ "đang gõ", mở bong bóng; ô nhập vẫn khoá tới khi xong
           log.querySelector(".rp-wait")?.remove();
           b = bubble("a", "");
         }
-        shown += d;
-        ui2.sub.appendText(d, { lang, first: (x) => splitSentences(x, true).sents[0] || x });   // giọng chậm: hiện trước đúng câu đầu sẽ đọc
+        if (tSend && !shown) console.log("[chat] bấm gửi → AI bắt đầu trả lời: " + Math.round(performance.now() - tSend) + " ms"), (tSend = 0);
+        const clean = strp.push(d);
+        shown += clean;
+        ui2.sub.appendText(clean, { lang, first: (x) => splitSentences(x, true).sents[0] || x });   // giọng chậm: hiện trước đúng câu đầu sẽ đọc
         sp.feed(d);
         b.querySelector(".rp-t").textContent = shown;
         focusTo(b, "nearest");
-      });
+      }, (m) => ((voiceMood = m), mood(m)));   // mood tới trước câu chữ: nét mặt + giọng biểu cảm ngay từ chữ đầu
       wait(false);
       if (ended) return;
       if (!r || !r.reply) throw new Error("empty");
-      ui2.sub.setText(r.reply, { replace: r.replace || !r.reply.startsWith(shown) });
-      if (!b) b = bubble("a", r.reply);
-      else if (r.replace || r.reply !== shown) b.querySelector(".rp-t").textContent = r.reply;   // server thay bản an toàn / chuẩn hoá
-      hist.push({ r: "a", t: r.reply });
+      const plain = strip(r.reply);   // bản hiển thị / lưu lịch sử: bỏ thẻ ngôn ngữ
+      if (b) b.dataset.raw = r.reply;
+      ui2.sub.setText(plain, { replace: r.replace || !plain.startsWith(shown) });
+      if (!b) (b = bubble("a", plain)), (b.dataset.raw = r.reply);
+      else if (r.replace || plain !== shown) b.querySelector(".rp-t").textContent = plain;   // server thay bản an toàn / chuẩn hoá
+      if (r.heard && mine) {   // AI đã sửa lỗi nghe nhầm: ghi bản đúng vào hộp thoại + lịch sử + thẻ của người học
+        last.t = r.heard;
+        const m = userBubble && userBubble.querySelector(".rp-t");
+        if (m) m.textContent = r.heard;
+        ui2.me(r.heard, r.heard.length, false);
+      }
+      hist.push({ r: "a", t: plain });
       mood(r.mood);
       if (sttBtn) sttBtn.paint();   // câu cuối của AI đổi → ngôn ngữ nhận dạng dự kiến đổi
       if (r.filtered && r.note_vi && ui === "vi") b.appendChild(el("small", "rp-note", r.note_vi));
@@ -241,8 +272,9 @@ export function chat(root, o) {
         return;
       }
       if (r.done || turns >= MAX) finish();
-      else (composer(), voice.resume(), idle.arm());
+      else (composer(), voice.resume());
     } catch (e) {
+      clearTimeout(stallT);
       if (b) b.remove();   // bỏ phần chữ dở dang, cho thử lại lượt
       sp.stop();
       wait(false);
@@ -279,7 +311,7 @@ export function chat(root, o) {
     unlock();
     o.onDone(rep, { lines: mine, said: hist.filter((x) => x.r === "b").map((x) => x.t) });
   }
-  function submit(text) {
+  function submit(text, viaVoice) {   // viaVoice (không đặt tên "voice": sẽ che đối tượng voice của khung chat)
     text = text.trim();
     if (!text || busy) return;
     sp.stop();
@@ -287,9 +319,11 @@ export function chat(root, o) {
     idle.cancel();
     window.RpMascot?.nod?.();   // gật đầu ngay + tiếng đệm ngắn trước khi AI trả lời (cảm giác trả lời liền)
     mood("neutral");
-    reacted = ack(text, { muted: isMuted() });
+    sending = false;
+    reacted = waited || ack(text, { muted: isMuted() });   // đã nói câu đệm lúc bấm gửi thì không nói thêm tiếng đệm
+    waited = false;
     turns++;
-    hist.push({ r: "b", t: text });
+    hist.push({ r: "b", t: text, ...(viaVoice ? { v: 1 } : {}) });
     ui2.me(text, text.length, false);
     ui2.note("");
     ui2.turn();   // sang lượt: hiệu ứng thay cho viên "Lượt x/8" (số lượt vẫn đếm để kết thúc ở lượt 8)

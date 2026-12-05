@@ -80,7 +80,9 @@ module.exports = function install({ route, out, limited, env, ipHash, hmac }, op
   const reply200 = (body, headers, r) => (wantsSse(body, headers) ? out(200, sse(r.reply, r), "text/event-stream; charset=utf-8") : out(200, r));
 
   /* lời mở đầu có sẵn: giao diện tiếng Việt + người mới (A1-A2) → thêm bản dịch tiếng Việt (câu Anh trước, câu Việt sau, mỗi câu một ngôn ngữ) */
-  const openerOf = (sc, level, ui) => (ui === "vi" && P.BEGINNER(level) && sc.openerVi ? (sc.openerHead || sc.opener || "Hello!") + " " + sc.openerVi : sc.opener || "Hello! Shall we start?");
+  /* bản song ngữ: phần tiếng Việt bọc {vi}…{/vi} (xem roleplay-tags.js) để giọng đọc chọn đúng giọng, không phải đoán */
+  const openerOf = (sc, level, ui, persona) => (persona && sc.id === S.FREE ? openerBase(sc, level, ui).replace(/\bBuddy\b/g, persona) : openerBase(sc, level, ui));   // câu chào tự do xưng đúng tên linh vật
+  const openerBase = (sc, level, ui) => (ui === "vi" && P.BEGINNER(level) && sc.openerVi ? (sc.openerHead || sc.opener || "Hello!") + " {vi}" + sc.openerVi + "{/vi}" : sc.opener || "Hello! Shall we start?");
 
   /* bộ nhớ người học → đoạn ngắn đưa vào prompt. 13+ có gói AI: bản trên server (xuyên thiết bị). Khách / dưới 13: chỉ bản trên máy do trình duyệt gửi
      (KHÔNG tin: ép lại hình + lọc từng chuỗi bằng ng-memory). Lỗi gì cũng trả rỗng - bộ nhớ không được làm hỏng cuộc trò chuyện. */
@@ -101,20 +103,27 @@ module.exports = function install({ route, out, limited, env, ipHash, hmac }, op
   route("POST", /^\/api\/roleplay\/turn$/, async ({ body, ip, headers }) => {
     const t0 = Date.now(), why = ready();
     if (why) return fb(out, 503, why);
-    const ns = await noSession(headers);
-    if (ns) return ns;
     if (body.lang && body.lang !== "en") return out(400, { fallback: true, error: "lang" });
     const level = Object.hasOwn(P.LEVELS, body.level) ? body.level : "A2";
     const sc = pickScenario(body, level);
     if (!sc) return out(400, { fallback: true, error: "scenario" });
     const who = hash(ip);
-    if (await limited("rp:t:" + who, num("ROLEPLAY_TURNS_PER_HOUR", 30), 3600000)) return out(429, { fallback: true, error: "rate_limited" });
 
-    const ui = body.ui === "vi" ? "vi" : "en";   // ngôn ngữ giao diện của người học: "vi" → chế độ song ngữ theo trình độ (roleplay-prompts.js langBlock)
+    const ui = body.ui === "vi" ? "vi" : "en";
+    const persona = P.PERSONA_NAMES.includes(body.persona) ? body.persona : "";   // tên linh vật đang hiện ở trình duyệt (chỉ nhận trong danh sách)   // ngôn ngữ giao diện của người học: "vi" → chế độ song ngữ theo trình độ (roleplay-prompts.js langBlock)
     const adult = body.adult === true;   // người dùng tự chọn 13+ ở cửa chọn tuổi: bỏ lọc nội dung để phản hồi nhanh; dưới 13 / không rõ thì lọc chặt
     const hist = cleanHistory(body.history, adult, ui);
     let userText = body.userText;
     if (userText == null && hist.length && hist[hist.length - 1].role === "user") userText = hist.pop().content;   // tương thích cũ: lượt người học nằm cuối history
+
+    /* TỐC ĐỘ: trước khi gọi AI, các việc I/O ĐỘC LẬP chạy SONG SONG thay vì tuần tự (mỗi việc là một vòng tới cơ sở dữ liệu, ~55 ms ở dev, nhiều hơn ở Worker):
+       kiểm phiên + hạn mức theo giờ chạy cùng lúc, đồng thời bắt đầu sẵn tra số phút của gói và bộ nhớ người học (chỉ lượt thường, không phải lời mở đầu). */
+    const early = userText != null && userText !== "";
+    const minsP = early && opts.minutesOf ? Promise.resolve(opts.minutesOf(headers)).catch(() => 0) : null;
+    const memP = early ? memoryFor(body, headers, adult) : null;   // memoryFor không ném lỗi (trả rỗng)
+    const [ns, hrOver] = await Promise.all([noSession(headers), limited("rp:t:" + who, num("ROLEPLAY_TURNS_PER_HOUR", 30), 3600000)]);
+    if (ns) return ns;
+    if (hrOver) return out(429, { fallback: true, error: "rate_limited" });
 
     let kickoff = false, memText = null;
     if (userText == null || userText === "") {   // mở đầu phiên
@@ -122,12 +131,12 @@ module.exports = function install({ route, out, limited, env, ipHash, hmac }, op
       memText = await memoryFor(body, headers, adult);
       if (!(memText && sc.id === S.FREE)) {   // chưa có gì để nhớ / đang vào một tình huống cụ thể: lời chào có sẵn của nhân vật, không tốn LLM
         log({ rp: "opener", ms: Date.now() - t0 });
-        return reply200(body, headers, { reply: openerOf(sc, level, ui), done: false });
+        return reply200(body, headers, { reply: openerOf(sc, level, ui, persona), done: false });
       }
       kickoff = true;   // có bộ nhớ + trò chuyện tự do: AI chủ động bắt chuyện (1 lượt LLM, đi qua đủ hạn mức/ngân sách như lượt thường)
       userText = KICKOFF;
     }
-    const opener = () => reply200(body, headers, { reply: openerOf(sc, level, ui), done: false });   // lui về câu có sẵn nếu AI mở đầu lỗi
+    const opener = () => reply200(body, headers, { reply: openerOf(sc, level, ui, persona), done: false });   // lui về câu có sẵn nếu AI mở đầu lỗi
     const ci = kickoff ? { ok: true, text: KICKOFF } : adult ? F.checkInputLite(userText) : F.checkInput(userText);
     if (!ci.ok) {
       if (ci.kind === "empty" || ci.kind === "too_long") return out(400, { fallback: true, error: ci.kind });
@@ -139,30 +148,43 @@ module.exports = function install({ route, out, limited, env, ipHash, hmac }, op
     if (turns > P.MAX_TURNS + 1) return reply200(body, headers, { reply: "Great job today! See you next time.", done: true });
     /* hạn mức theo thời gian/ngày: phút (mặc định miễn phí 10; gói trả phí 30/60/120 qua opts.minutesOf(headers)) × số lượt mỗi phút ≈ trần lượt/ngày/IP.
        Trình duyệt tự đếm phút hiển thị; đây là trần cứng ở server nếu client bị xoá/giả. */
-    const mins = Math.max(1, +(opts.minutesOf ? await opts.minutesOf(headers) : 0) || num("ROLEPLAY_FREE_MINUTES", 10));
-    if (await limited("rp:d:" + who, Math.ceil(mins * num("ROLEPLAY_TURNS_PER_MIN", 2)), 86400000)) return out(429, { fallback: true, error: "time_limit", minutes: mins });
-    if (!(await budget(1))) return fb(out, 503, "budget");
+    /* TỐC ĐỘ: hạn mức NGÀY + ngân sách chung chạy NỀN (gate), song song với việc dựng prompt và MỞ KẾT NỐI AI (đường stream): AI mất ~0,8 s nên các vòng DB này nằm gọn trong đó.
+       Bị chặn → huỷ ngay kết nối AI vừa mở (chưa có byte nào tới người học). Lượt đã qua kiểm phiên + hạn mức GIỜ nên số lần "mở rồi huỷ" bị chặn trần (30/giờ/IP).
+       Ngân sách chỉ tính SAU hạn mức ngày (request bị chặn không tiêu ngân sách chung). */
+    const gate = async () => {
+      /* hạn mức theo thời gian/ngày: phút (mặc định miễn phí 10; gói trả phí 30/60/120 qua opts.minutesOf(headers)) × số lượt mỗi phút ≈ trần lượt/ngày/IP.
+         Trình duyệt tự đếm phút hiển thị; đây là trần cứng ở server nếu client bị xoá/giả. */
+      const mins = Math.max(1, +(minsP ? await minsP : opts.minutesOf ? await opts.minutesOf(headers) : 0) || num("ROLEPLAY_FREE_MINUTES", 10));
+      if (await limited("rp:d:" + who, Math.ceil(mins * num("ROLEPLAY_TURNS_PER_MIN", 2)), 86400000)) return out(429, { fallback: true, error: "time_limit", minutes: mins });
+      if (!(await budget(1))) return fb(out, 503, "budget");
+      return null;
+    };
+    const gateP = gate();
 
-    const messages = hist.concat([{ role: "user", content: ci.text }]);
-    if (memText === null) memText = await memoryFor(body, headers, adult);
+    const voice = body.voice === true && !kickoff;   // lời người học đến từ nhận dạng giọng nói: cho AI sửa lỗi nghe nhầm (heard_fix)
+    const messages = hist.concat([{ role: "user", content: ci.text + (voice ? "\n[transcribed from speech; may contain misheard words]" : "") }]);
+    if (memText === null) memText = memP ? await memP : await memoryFor(body, headers, adult);
     if (wantsSse(body, headers) && llmStream) {   // stream thật: chữ đầu tới trình duyệt ngay khi câu đầu qua lọc; adapter đọc r.stream (xem app.js)
-      let s;
-      try {
-        s = await llmStream({ kind: "turn", system: P.turnSystem(sc, level, adult, memText, body.reacted === true, ui), messages, schema: P.TURN_SCHEMA });
-      } catch (e) {
-        log({ rp: "turn_error", code: String((e && e.status) || (e && e.message) || "err").slice(0, 30), ms: Date.now() - t0 });
+      let err = null;
+      const sP = llmStream({ kind: "turn", system: P.turnSystem(sc, level, adult, memText, body.reacted === true, ui, persona), messages, schema: P.TURN_SCHEMA }).catch((e) => ((err = e), null));
+      const [blocked, s] = await Promise.all([gateP, sP]);
+      if (blocked) { if (s && s.abort) s.abort(); return blocked; }   // bị chặn (hạn mức ngày / ngân sách): huỷ kết nối AI vừa mở
+      if (err || !s) {
+        log({ rp: "turn_error", code: String((err && err.status) || (err && err.message) || "err").slice(0, 30), ms: Date.now() - t0 });
         return kickoff ? opener() : fb(out, 502, "ai_failed");
       }
-      return { status: 200, type: "text/event-stream; charset=utf-8", cancel: () => s.abort(), stream: turnEvents(s, { adult, kickoff, outLang: ui, userText: ci.text, turns, maxTurns: P.MAX_TURNS, sc, t0, log }) };
+      return { status: 200, type: "text/event-stream; charset=utf-8", cancel: () => s.abort(), stream: turnEvents(s, { adult, kickoff, outLang: ui, userText: ci.text, voice, turns, maxTurns: P.MAX_TURNS, sc, t0, log }) };
     }
+    const blocked2 = await gateP;
+    if (blocked2) return blocked2;
     let res;
     try {
-      res = await llm({ kind: "turn", system: P.turnSystem(sc, level, adult, memText, body.reacted === true, ui), messages, schema: P.TURN_SCHEMA });
+      res = await llm({ kind: "turn", system: P.turnSystem(sc, level, adult, memText, body.reacted === true, ui, persona), messages, schema: P.TURN_SCHEMA });
     } catch (e) {
       log({ rp: "turn_error", code: String((e && e.status) || (e && e.message) || "err").slice(0, 30), ms: Date.now() - t0 });
       return kickoff ? opener() : fb(out, 502, "ai_failed");
     }
-    const v = V.validateTurn(res.obj, { userText: ci.text, turns, maxTurns: P.MAX_TURNS, adult, noTip: kickoff, outLang: ui });
+    const v = V.validateTurn(res.obj, { userText: ci.text, turns, maxTurns: P.MAX_TURNS, adult, noTip: kickoff, outLang: ui, voice });
     const u = res.usage || {};
     const met = { rp: "turn", ms: Date.now() - t0, inLen: ci.text.length, in: u.input_tokens, out: u.output_tokens, cacheRead: u.cache_read_input_tokens, cacheWrite: u.cache_creation_input_tokens };
     if (!v.ok) {   // đầu ra vi phạm (link, hỏi thông tin cá nhân, lạc ngôn ngữ...): thay bằng câu an toàn trong bối cảnh

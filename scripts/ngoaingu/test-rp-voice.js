@@ -1,9 +1,10 @@
 "use strict";
 /* Test logic tách câu + hàng đợi đọc (landing/ngoaingu/js/rp/rp-voice.js) bằng Node, không cần trình duyệt. Chạy: node scripts/ngoaingu/test-rp-voice.js */
 const fs = require("fs"), os = require("os"), path = require("path"), assert = require("assert");
-const src = fs.readFileSync(path.join(__dirname, "../../landing/ngoaingu/js/rp/rp-voice.js"), "utf8").replace(/import \* as Speech from "[^"]+";/, "const Speech = { canListen: () => false, speak: () => false, listen: () => () => {} };");
+const src = fs.readFileSync(path.join(__dirname, "../../landing/ngoaingu/js/rp/rp-voice.js"), "utf8").replace(/import \* as Speech from "[^"]+";/, "const Speech = { canListen: () => false, speak: () => false, listen: () => () => {} };").replace(/import \{ isTeen \} from "[^"]+";/, "const isTeen = () => false;");
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "rpv-")), f = path.join(dir, "rp-voice.mjs");
-fs.writeFileSync(f, src.replace("./rp-lang-seg.js", "./rp-lang-seg.mjs"));
+fs.writeFileSync(f, src.replace("./rp-lang-seg.js", "./rp-lang-seg.mjs").replace("./rp-tags.js", "./rp-tags.mjs"));
+fs.copyFileSync(path.join(__dirname, "../../landing/ngoaingu/js/rp/rp-tags.js"), path.join(dir, "rp-tags.mjs"));
 fs.copyFileSync(path.join(__dirname, "../../landing/ngoaingu/js/rp/rp-lang-seg.js"), path.join(dir, "rp-lang-seg.mjs"));
 let ok = 0;
 const t = (n, fn) => (fn(), ok++, console.log("  ✓ " + n));
@@ -16,6 +17,85 @@ import(f).then(async ({ splitSentences: S, createSpeaker }) => {
   t("Việt rồi Anh trong ngoặc kép", () => assert.deepStrictEqual(L('Bạn thử nói "Table for two" nhé.'), ["vi:Bạn thử nói", 'en:"Table for two"', "vi:nhé."]));
   t("âm tiết Việt không dấu (cho, con) không bị tách sang giọng Anh", () => assert.deepStrictEqual(L("Bạn cho con mèo ăn nhé."), ["vi:Bạn cho con mèo ăn nhé."]));
   t("từ trung tính đứng trước chữ Anh đi theo giọng Anh", () => assert.deepStrictEqual(L("Hãy nói no, thank you nhé."), ["vi:Hãy nói", "en:no, thank you", "vi:nhé."]));
+  t("âm tiết Việt không dấu (xin, em, anh, nam) KHÔNG bị đọc giọng Anh", () => {
+    assert.deepStrictEqual(L("Xin chào, em khỏe không?"), ["vi:Xin chào, em khỏe không?"]);
+    assert.deepStrictEqual(L("Anh Nam ăn cơm chưa?"), ["vi:Anh Nam ăn cơm chưa?"]);
+  });
+  t("Anh + Việt: 'em' không dấu đi theo tiếng Việt đứng sau", () => assert.deepStrictEqual(L("Hello em, tôi là Nam."), ["en:Hello", "vi:em, tôi là Nam."]));
+  t("từ Anh có f,w,z,j là tiếng Anh rõ ràng: cụm liền nhau đổi giọng, từ lẻ theo giọng Việt", () => {
+    assert.deepStrictEqual(L("Bạn thử nói coffee with milk nhé."), ["vi:Bạn thử nói", "en:coffee with milk", "vi:nhé."]);
+    assert.deepStrictEqual(L("Bạn thử nói coffee và with nhé."), ["vi:Bạn thử nói coffee và with nhé."]);
+  });
+  /* thẻ ngôn ngữ AI đánh dấu {vi}…{/vi} (rp-tags.js) */
+  const { runs: R, strip: ST, createStripper: CS, hasTags, voiceSegs: VS } = await import(path.join(dir, "rp-tags.mjs"));
+  /* TỐC ĐỘ: feed(d, whole=true) = d là một CÂU hoàn chỉnh (server trẻ < 13) → nói NGAY, không đợi câu sau */
+  const mkSp = () => { const spoken = [], sp = createSpeaker((text, r, onend) => (spoken.push(text), true), { state() {} }, { set: () => 0, clear: () => {} }); return { sp, spoken }; };
+  t("tốc độ: feed(câu, true) nói ngay; mặc định (false) vẫn đợi câu sau như cũ", () => {
+    const a = mkSp(); a.sp.open(); a.sp.feed("Hi, I'm Buddy!", true);
+    assert.deepStrictEqual(a.spoken, ["Hi, I'm Buddy!"]);
+    const b = mkSp(); b.sp.open(); b.sp.feed("Hi, I'm Buddy!");
+    assert.deepStrictEqual(b.spoken, []);
+  });
+  t("tốc độ: câu nói ngay không bị đọc lại ở finish (fed là chữ thật)", () => {
+    const a = mkSp(); a.sp.open(); a.sp.feed("Hi, I'm Buddy!", true); a.sp.feed(" What would you like?", true);
+    a.sp.finish("Hi, I'm Buddy! What would you like?", false);
+    assert.deepStrictEqual(a.spoken.length, 1);   // câu 1 đang đọc (say chưa gọi onend) → hàng đợi giữ câu 2; không có bản đọc lại câu 1
+    assert.ok(!a.spoken.slice(1).includes("Hi, I'm Buddy!"));
+  });
+  t("tốc độ: mảnh kết thúc bằng thẻ đóng sau dấu chấm cũng coi là hết câu", () => {
+    const a = mkSp(); a.sp.open(); a.sp.feed("{vi}Chào bạn!{/vi}", true);
+    assert.deepStrictEqual(a.spoken, ["{vi}Chào bạn!{/vi}"]);
+  });
+  t("thẻ: strip bỏ thẻ + mẩu thẻ dở ở cuối", () => { assert.strictEqual(ST("{vi}Xin chào.{/vi} Hello"), "Xin chào. Hello"); assert.strictEqual(ST("Hello {v"), "Hello "); assert.strictEqual(ST("Hi {/vi"), "Hi "); });
+  t("thẻ: hasTags", () => { assert(hasTags("a {vi}b{/vi}")); assert(!hasTags("a b")); });
+  t("thẻ: bộ bỏ thẻ cho luồng ghép được thẻ bị cắt giữa hai mảnh", () => { const c = CS(); const out = ["{v", "i}Xin ", "chào.{/", "vi} Hel", "lo"].map((d) => c.push(d)).join(""); assert.strictEqual(out, "Xin chào. Hello"); });
+  t("thẻ: runs tách đoạn Việt / mặc định, at khớp chữ đã bỏ thẻ", () => {
+    const st = { stack: [], seen: false }, r = R("{vi}Bạn thử nói nhé.{/vi} Can I have a coffee, please?", st);
+    assert.deepStrictEqual(r.runs.map((x) => (x.lang || "def") + ":" + x.text.trim()), ["vi:Bạn thử nói nhé.", "def:Can I have a coffee, please?"]);
+    assert.ok(r.runs.every((x) => r.plain.slice(x.at, x.at + x.text.length) === x.text));
+    assert.strictEqual(st.stack.length, 0);
+  });
+  t("thẻ: mở ở câu này đóng ở câu sau (trạng thái mang sang)", () => {
+    const st = { stack: [], seen: false };
+    assert.strictEqual(R("{vi}Xin chào.", st).runs[0].lang, "vi"); assert.strictEqual(st.stack.length, 1);
+    assert.strictEqual(R("Bạn khỏe không?{/vi}", st).runs[0].lang, "vi"); assert.strictEqual(st.stack.length, 0);
+    assert.strictEqual(R("Fine, thanks.", st).runs[0].lang, null);
+  });
+  t("thẻ: dấu câu đứng riêng gộp vào đoạn trước (không đọc 'chấm' bằng giọng khác)", () => assert.deepStrictEqual(R("{vi}Xin chào{/vi}.", { stack: [], seen: false }).runs.map((x) => x.text), ["Xin chào."]));
+  t("thẻ: tách câu không cắt ngang thẻ đóng ngay sau dấu chấm", () => assert.deepStrictEqual(S("{vi}Bạn thử nói nhé.{/vi} Can I have a coffee, please?", true).sents, ["{vi}Bạn thử nói nhé.{/vi}", "Can I have a coffee, please?"]));
+  /* kế hoạch đọc một câu (voiceSegs): thẻ + đoán cho phần không thẻ */
+  const V = (x, st = { stack: [], seen: false }) => VS(x, st, "en", G).map((s) => s.lang + ":" + s.text.trim());
+  t("AI dùng {en} nhưng QUÊN {vi}: phần Việt không thẻ vẫn giọng Việt (không bị đọc giọng Anh)", () => assert.deepStrictEqual(V("Bạn có thể chọn {en}one{/en}, {en}two{/en} hoặc {en}three{/en}."), ["vi:Bạn có thể chọn", "en:one, two", "vi:hoặc", "en:three."]));
+  t("không thẻ nào: đoán như cũ", () => assert.deepStrictEqual(V("Bạn có thể chọn one, two hoặc three."), ["vi:Bạn có thể chọn", "en:one, two", "vi:hoặc three."]));
+  t("đủ thẻ: theo thẻ", () => assert.deepStrictEqual(V("{vi}Bạn có thể chọn {en}one{/en}, {en}two{/en} hoặc {en}three{/en}.{/vi}"), ["vi:Bạn có thể chọn", "en:one, two", "vi:hoặc", "en:three."]));
+  t("câu Anh thuần có {en} thừa: vẫn Anh", () => assert.deepStrictEqual(V("What would you like? {en}Coffee{/en} or tea?"), ["en:What would you like?", "en:Coffee", "en:or tea?"]));
+  t("thẻ {en} lồng trong {vi}: từ đang giải nghĩa đọc giọng Anh, phần còn lại giọng Việt", () => {
+    const st = { stack: [], seen: false }, r = R("{vi}{en}Itinerary{/en} là lịch trình.{/vi} It is a plan.", st);
+    assert.deepStrictEqual(r.runs.map((x) => (x.lang || "def") + ":" + x.text.trim()), ["en:Itinerary", "vi:là lịch trình.", "def:It is a plan."]);
+    assert.ok(r.runs.every((x) => r.plain.slice(x.at, x.at + x.text.length) === x.text));
+    assert.strictEqual(st.stack.length, 0);
+  });
+  t("thẻ {en}: trạng thái lồng mang sang câu sau (en mở ở câu này, đóng ở câu sau)", () => {
+    const st = { stack: [], seen: false };
+    assert.strictEqual(R("{vi}Bạn nói {en}thank", st).runs[1].lang, "en"); assert.deepStrictEqual(st.stack, ["vi", "en"]);
+    assert.strictEqual(R("you very much{/en} nhé.{/vi}", st).runs[0].lang, "en"); assert.deepStrictEqual(st.stack, []);
+  });
+  t("thẻ: strip/stripper hiểu cả {en}, mẩu thẻ dở {e / {/en", () => {
+    assert.strictEqual(ST("{vi}{en}Itinerary{/en} là lịch trình.{/vi}"), "Itinerary là lịch trình.");
+    assert.strictEqual(ST("Hi {/en"), "Hi "); assert.strictEqual(ST("Hi {e"), "Hi ");
+    const c = CS(); assert.strictEqual(["{vi}{e", "n}Hel", "lo{/e", "n}"].map((d) => c.push(d)).join(""), "Hello");
+  });
+  t("thẻ: tách câu không cắt ngang {/en} / {/vi} đứng ngay sau dấu chấm", () => assert.deepStrictEqual(S("{vi}Nói {en}Thank you.{/en}{/vi} Next one here.", true).sents, ["{vi}Nói {en}Thank you.{/en}{/vi}", "Next one here."]));
+  t("thẻ: từ Việt KHÔNG dấu trong thẻ vẫn đọc giọng Việt (không còn đoán theo chữ cái)", () => {
+    const r = R("{vi}Xin chào em{/vi} nice to meet you", { stack: [], seen: false });
+    assert.deepStrictEqual(r.runs.map((x) => (x.lang || "def") + ":" + x.text.trim()), ["vi:Xin chào em", "def:nice to meet you"]);
+  });
+  t("từ Anh LẺ giữa câu Việt (latte, menu) KHÔNG cắt vụn sang giọng Anh", () => {
+    assert.deepStrictEqual(L("Bạn muốn uống latte hay cappuccino nào?"), ["vi:Bạn muốn uống latte hay cappuccino nào?"]);
+    assert.deepStrictEqual(L("Mình có sẵn menu đây."), ["vi:Mình có sẵn menu đây."]);
+    assert.deepStrictEqual(L("Bạn thử dùng email để gửi nhé."), ["vi:Bạn thử dùng email để gửi nhé."]);
+  });
+  t("cụm Anh liền nhau (≥ 2 từ rõ ràng) giữa câu Việt vẫn giọng Anh", () => assert.deepStrictEqual(L("Hãy nói thank you với cô ấy nhé."), ["vi:Hãy nói", "en:thank you", "vi:với cô ấy nhé."]));
   t("các đoạn ghép lại đúng bằng câu gốc, at khớp vị trí", () => {
     const x = 'Từ "apple" nghĩa là quả táo, còn "banana" là quả chuối.', g = G(x, "en");
     assert.strictEqual(g.map((s) => s.text).join(""), x);

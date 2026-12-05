@@ -1,6 +1,7 @@
 /* Màn kết quả phiên: báo cáo AI (scores/mistakes/newWords/better/summary) hoặc điểm trung bình của chế độ kịch bản. */
 import { el, ring, confetti } from "../learn/ui-parts.js";
 import { icon } from "../icons.js";
+import { row as fontRow } from "./rp-fontsize.js";
 const bar = (label, v) => {
   const d = el("div", "ng-bar");
   d.append(el("span", "", label));
@@ -11,10 +12,11 @@ const bar = (label, v) => {
 };
 /* d: { ai: report|null, avg?: number, lines: number } */
 export function report(root, t, lang, d, sit, ui, on) {
-  const w = el("div", "rp-report");
+  const w = el("div", "rp-report rp-end");   // rp-end: cùng tông màn gọi (rp-end.css); data-sc chọn bảng màu theo bối cảnh
+  w.dataset.sc = /^[a-z0-9-]{1,32}$/.test(sit.sc || sit.id) ? sit.sc || sit.id : "buddy";
   const r = d.ai,
     overall = r ? Math.round((r.scores.vocab + r.scores.grammar + r.scores.fluency) / 3) : d.avg || 0;
-  w.appendChild(el("h3", "", t("rp.tryDone")));
+  w.append(el("h3", "", t("rp.tryDone")), fontRow(t, "end"));
   const top = el("div", "ng-score"),
     side = el("div", "ng-side");
   top.appendChild(ring(overall, t("rp.overall")));

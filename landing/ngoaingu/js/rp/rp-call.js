@@ -50,6 +50,9 @@ export function buildCall(ui, canMic, lang) {
   card.append(hint, me, mic);   // thẻ người học: gợi ý + chữ đang nói (stream) + micro; ẩn khi linh vật nói (rp-ucard.css)
   stage.append(top, wave, status, sub, note);   // thẻ người học nằm ngoài stage, sát đáy màn (chat.js)
   stage.dataset.st = "idle";
+  let began = false;   // đã có ít nhất một lượt AI nói/nghĩ
+  card.classList.add("off");
+  setTimeout(() => { began = true; if (stage.dataset.st === "idle" || stage.dataset.st === "listen") card.classList.remove("off"); }, 8000);   // dự phòng: AI không mở đầu (lỗi/chế độ cơ bản) → vẫn hiện thẻ
   const subs = subtitle(sub),
     mine = live(me, lang),
     dots = el("span", "rps-dots");
@@ -59,7 +62,9 @@ export function buildCall(ui, canMic, lang) {
     stage, sheet, scrim, slot, host, mic, card, close, sheetSub, x, input: null,
     state(s, inCall) {
       stage.dataset.st = s;
-      card.classList.toggle("off", s === "speak" || s === "think");   // linh vật nói/nghĩ: ẩn thẻ + mic, nói xong tự hiện (giữ chỗ để không giật bố cục)
+      if (s === "listen" || !inCall) card.classList.remove("sent");   // mic mờ (đã gửi) cho tới khi nghe lượt mới / thoát gọi
+      if (s === "speak" || s === "think") began = true;
+      card.classList.toggle("off", s === "speak" || s === "think" || !began);   // chưa có lượt AI nào: ẩn sẵn (tránh hiện rồi ẩn khi AI mở đầu); sau lượt đầu mới hiện   // linh vật nói/nghĩ: ẩn thẻ + mic, nói xong tự hiện (giữ chỗ để không giật bố cục)
       hint.textContent = inCall && canMic ? x.h1 : "";   // chờ bấm micro: không hiện chữ "Bấm micro để nói" (nhãn nằm ở aria-label của nút micro)
       /* dòng trạng thái KHÔNG hiện chữ (Đang nghe/nói/nghĩ, Đến lượt bạn): chỉ giữ cho trình đọc màn hình; trạng thái nhìn thấy qua linh vật, sóng và ba chấm */
       const sr = el("span", "rps-sr", s === "idle" ? (canMic && !inCall ? x.tap : x.idle) : x[s]);

@@ -120,6 +120,11 @@ const LEAD = 60,   // tô sáng sớm một chút cho khớp tai
   GAP = 140,
   PREVIEW = 1600;   // stream có chữ mà giọng chưa đọc sau chừng này ms: hiện trước câu đầu
 
+/* Giao diện tiếng Việt, lượt trả lời có cả tiếng Việt lẫn tiếng Anh: câu tiếng Anh là câu người học cần nói theo → tô nổi (không áp cho lượt toàn tiếng Anh) */
+const VIX = /[ăâđêôơưáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]/i;
+export const accent = (text, lang, reply) =>
+  lang === "en" && typeof document !== "undefined" && document.documentElement.lang !== "en" && !VIX.test(text) && /[a-z]{3,}/i.test(text) && VIX.test(reply || "");
+
 /* Mô hình không đụng DOM. view: { cap(lang), page(words, base, how, karaoke), mark(i), rest(), leave(how) }.
    env: { raf, caf, now, set, clear, micro } (mặc định của trình duyệt) — test truyền đồng hồ giả. */
 export function createModel(view, env) {
@@ -142,8 +147,10 @@ export function createModel(view, env) {
     buf = "",
     lang0 = "en";
   const job = (text, o) => {
-    const lang = (o && o.lang) || lang0;
-    return { text: String(text || "").trim(), lang, words: tokenize(text, lang), rate: (o && o.rate) || 1, virtual: false, bd: false, started: false,
+    const lang = (o && o.lang) || lang0,
+      words = tokenize(text, lang);
+    if (accent(text, lang, buf)) words.forEach((w) => (w.hl = true));   // câu tiếng Anh trong lượt trộn Việt + Anh: tô nổi màu (rp-fs.css .rps-t.hl)
+    return { text: String(text || "").trim(), lang, words, rate: (o && o.rate) || 1, virtual: false, bd: false, started: false,
       t0: 0, idx: -1, tgt: -1, page: -1, chunks: null, tl: null, done: false, dead: false, preview: false };
   };
   function show(j, p, how) {

@@ -2,23 +2,32 @@
 /* Validator đầu ra LLM (lượt thoại + báo cáo): ép đúng schema cố định, cắt độ dài, lọc từng chuỗi bằng roleplay-filter. */
 const F = require("./roleplay-filter");
 const SC = require("./roleplay-scenes");
+const T = require("./roleplay-tags");
 
 const int100 = (v) => Math.max(0, Math.min(100, Math.round(Number(v) || 0)));
 const s = (v) => (typeof v === "string" ? v : "");
 
 /* trả {ok:true, value:{reply,tip?,done}} | {ok:false, kind} - kind báo lý do bị loại */
-function validateTurn(o, { userText, turns, maxTurns, adult, noTip, outLang }) {
+function validateTurn(o, { userText, turns, maxTurns, adult, noTip, outLang, voice }) {
   if (!o || typeof o !== "object" || typeof o.reply !== "string") return { ok: false, kind: "shape" };
   const chk = adult ? F.checkOutputLite : (x) => F.checkOutput(x, outLang || "en");   // adult (13+): không lọc nội dung
-  const rep = chk(o.reply.slice(0, 1200));
+  const rep = chk(T.strip(o.reply).slice(0, 1200));   // bộ lọc luôn kiểm trên bản đã BỎ thẻ ngôn ngữ {vi}…{/vi}
   if (!rep.ok) return { ok: false, kind: "reply_" + rep.kind };
   let reply = rep.text;
   if (reply.length > F.MAX_REPLY) reply = reply.slice(0, F.MAX_REPLY).replace(/[^.!?]*$/, "").trim() || reply.slice(0, F.MAX_REPLY);
+  const tagged = T.normalize(F.sanitize(o.reply.slice(0, 1200)).text);
+  if (tagged !== reply && T.strip(tagged) === reply) reply = tagged;   // còn đúng nội dung đã lọc → giữ thẻ để chọn giọng; bị cắt/sửa → bỏ thẻ (trình duyệt tự đoán)
   let tip;
   const b = chk(s(o.tip_better || (o.tip && o.tip.better)).slice(0, 400));
   const w = (adult ? F.checkOutputLite : F.checkAux)(s(o.tip_why_vi || (o.tip && (o.tip.why_vi || o.tip.why))).slice(0, 400));
   if (!noTip && b.ok && w.ok && b.text.length <= 200 && b.text.toLowerCase() !== String(userText || "").toLowerCase()) tip = { better: b.text, why_vi: w.text.slice(0, 160), why: w.text.slice(0, 160) };
-  return { ok: true, value: { reply, tip, done: o.done === true || turns >= maxTurns, switch: cleanSwitch(o.switch, userText), mood: cleanMood(o.mood) } };
+  /* heard_fix: chỉ khi lời người học đến từ giọng nói; câu đã sửa lỗi nghe nhầm, qua cùng bộ lọc, ngắn, khác bản gốc */
+  let heard;
+  if (voice) {
+    const h = (adult ? F.checkInputLite : F.checkInput)(s(o.heard_fix).trim().slice(0, 300));   // là lời của người học: lọc như đầu vào (không ép tiếng Anh)
+    if (h.ok && h.text && h.text.length <= 300 && h.text.toLowerCase() !== String(userText || "").toLowerCase()) heard = h.text;
+  }
+  return { ok: true, value: { reply, tip, heard, done: o.done === true || turns >= maxTurns, switch: cleanSwitch(o.switch, userText), mood: cleanMood(o.mood) } };
 }
 /* switch: chỉ nhận id có trong kho tình huống (không nhận free-chat); còn lại bỏ */
 /* và chỉ khi lời người học có ý muốn luyện/đồng ý (AI hay đặt switch chỉ vì người học nhắc một chủ đề, làm hội thoại đứt giữa chừng) */
@@ -69,4 +78,4 @@ function validateReport(o, { learner, pronunciation }) {
   return { ok: true, value: { ...v, better: betterVersion, summary: summary_vi } };   // alias better/summary cho giao diện hiện tại
 }
 
-module.exports = { validateTurn, validateReport };
+module.exports = { validateTurn, validateReport, cleanMood };

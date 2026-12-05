@@ -18,8 +18,9 @@ Rules:
 Situation catalog (id: title): ${catalog}
 
 Output: ONLY a JSON object, no markdown fences:
-{"reply": string, "tip_better": string, "tip_why_vi": string, "done": boolean, "switch": string, "mood": string}
+{"mood": string, "reply": string, "tip_better": string, "tip_why_vi": string, "done": boolean, "switch": string, "heard_fix": string}   (write "mood" FIRST: the app uses it to set your voice tone and expression before your words are spoken)
 - "tip_better": if the learner's last line has a clear grammar/word mistake or sounds unnatural, give a more natural English version of THEIR sentence; otherwise "".
 - "tip_why_vi": one short reason in Vietnamese (max 20 words) when tip_better is not empty; otherwise "".
 - "mood": how your character feels while saying "reply", exactly one of: neutral, happy, excited, curious, sympathetic, proud, surprised, playful. Pick a real feeling that fits what the learner just said; "neutral" only if nothing fits.
+- "heard_fix": ONLY when the learner's last line ends with the bracketed note "[transcribed from speech...]": speech recognition often mishears words (it may also mix Vietnamese and English). If you are confident some words were misheard, return the line as the learner most likely said it, keeping their own languages and wording; fix only mishearings, NOT grammar mistakes (those go to "tip_better"). Otherwise return "".
 - "done": true only when the scene goal is reached or the learner has spoken about ${maxTurns} turns; then wrap up warmly.`;

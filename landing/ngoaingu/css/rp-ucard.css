@@ -41,6 +41,14 @@ html .rp-box.rp-call {
   transform: translateY(10px);
   pointer-events: none;
 }
+/* vừa bấm micro để GỬI: dừng stream chữ và ẨN thẻ + micro ngay (giống lúc linh vật nói/nghĩ), hiện lại khi tới lượt nghe kế */
+.rp-ucard.sent {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
 .rp-ucard-h:empty {
   display: none;   /* chờ bấm micro: không có chữ hướng dẫn */
 }
@@ -124,7 +132,7 @@ html .rp-call > .rp-head b {
   max-width: min(100%, 820px);
 }
 html .rp-call .rp-top > .rp-mascot-slot {
-  width: min(clamp(96px, 50vmin, 420px), 36dvh);
+  width: min(clamp(120px, 74vmin, 520px), 40dvh);   /* linh vật chiếm phần lớn khoảng trống giữa màn (trước 50vmin/36dvh nhìn quá nhỏ) */
 }
 .rp-ucard {
   width: 100%;   /* thẻ mic full ngang bằng hàng đầu */
@@ -209,5 +217,22 @@ html .rp-call .rp-ucard {
 }
 /* nút EN/VI chọn ngôn ngữ nhận dạng giọng nói (rp-stt-lang.js): góc trên phải thẻ micro */
 .rp-ucard { position: relative; }
-.rp-stt { position: absolute; top: 8px; right: 10px; min-width: 36px; height: 28px; padding: 0 9px; font: 800 12px/1 inherit; letter-spacing: 0.04em; color: #fff; cursor: pointer; border: 1.5px solid rgba(255, 255, 255, 0.6); border-radius: 99px; background: rgba(255, 255, 255, 0.16); }
+.rp-stt {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  min-width: 36px;
+  height: 28px;
+  padding: 0 9px;
+  font: 800 12px/1 inherit;
+  letter-spacing: 0.04em;
+  color: #fff;
+  cursor: pointer;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.16);
+}
 .rp-stt:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* chờ chạm lớp nút phát (cử chỉ đầu tiên): chưa hiện thẻ micro, tránh hiện rồi ẩn khi AI bắt đầu nói */
+.rp-call:has(.rp-gate) .rp-ucard { visibility: hidden; }

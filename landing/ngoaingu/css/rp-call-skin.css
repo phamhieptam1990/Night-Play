@@ -14,14 +14,30 @@
   color: #fff;
 }
 /* thân tím → đào/san hô; xanh dương → vàng-cam; xanh lá → hồng-tím; hồng → ngọc-teal; cam → xanh dương-tím; teal → san hô; vàng → tím-xanh; xanh chàm → vàng cam */
-.rp-call[data-sc="cafe-order"] { --t: #ffe6b0; --m: #ff9f6e; --b: #e8506e; --k: #5a1a3a; }
-.rp-call[data-sc="new-friend"] { --t: #fff0b0; --m: #ffb84a; --b: #ff6b3d; --k: #6a1c40; }
-.rp-call[data-sc="lost-toy"] { --t: #ffd9f2; --m: #e98ad6; --b: #9a4ccc; --k: #3e1450; }
-.rp-call[data-sc="shop-clothes"] { --t: #cbfff1; --m: #48d3c0; --b: #11909a; --k: #063f46; }
-.rp-call[data-sc="ask-way"] { --t: #d4e6ff; --m: #74a2ff; --b: #5a4fd8; --k: #1c1858; }
-.rp-call[data-sc="pet-shop"] { --t: #ffe2d6; --m: #ff9a84; --b: #e0506a; --k: #5a1626; }
-.rp-call[data-sc="school-lunch"] { --t: #e2dcff; --m: #8f7ff2; --b: #4c46c6; --k: #1a1656; }
-.rp-call[data-sc="rainy-day"] { --t: #fff6d4; --m: #ffd166; --b: #f59a3c; --k: #5b1f52; }
+.rp-call[data-sc="cafe-order"],
+.rp-end[data-sc="cafe-order"],
+.rp-mem[data-sc="cafe-order"] { --t: #ffe6b0; --m: #ff9f6e; --b: #e8506e; --k: #5a1a3a; }
+.rp-call[data-sc="new-friend"],
+.rp-end[data-sc="new-friend"],
+.rp-mem[data-sc="new-friend"] { --t: #fff0b0; --m: #ffb84a; --b: #ff6b3d; --k: #6a1c40; }
+.rp-call[data-sc="lost-toy"],
+.rp-end[data-sc="lost-toy"],
+.rp-mem[data-sc="lost-toy"] { --t: #ffd9f2; --m: #e98ad6; --b: #9a4ccc; --k: #3e1450; }
+.rp-call[data-sc="shop-clothes"],
+.rp-end[data-sc="shop-clothes"],
+.rp-mem[data-sc="shop-clothes"] { --t: #cbfff1; --m: #48d3c0; --b: #11909a; --k: #063f46; }
+.rp-call[data-sc="ask-way"],
+.rp-end[data-sc="ask-way"],
+.rp-mem[data-sc="ask-way"] { --t: #d4e6ff; --m: #74a2ff; --b: #5a4fd8; --k: #1c1858; }
+.rp-call[data-sc="pet-shop"],
+.rp-end[data-sc="pet-shop"],
+.rp-mem[data-sc="pet-shop"] { --t: #ffe2d6; --m: #ff9a84; --b: #e0506a; --k: #5a1626; }
+.rp-call[data-sc="school-lunch"],
+.rp-end[data-sc="school-lunch"],
+.rp-mem[data-sc="school-lunch"] { --t: #e2dcff; --m: #8f7ff2; --b: #4c46c6; --k: #1a1656; }
+.rp-call[data-sc="rainy-day"],
+.rp-end[data-sc="rainy-day"],
+.rp-mem[data-sc="rainy-day"] { --t: #fff6d4; --m: #ffd166; --b: #f59a3c; --k: #5b1f52; }
 .rp-call::before {
   content: "";
   position: fixed;
@@ -98,6 +114,9 @@ html .rp-call .rp-slow[aria-pressed] {
 }
 .rp-call .rp-back { font-size: 20px; }
 .rp-call .rp-slow { font-size: 13px; }
+/* nút menu ⋯: nền trong suốt (xuyên qua), chỉ còn dấu ⋯ trắng có viền chữ */
+.rp-call .rp-menubtn::before { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.rp-call .rp-menubtn { font-size: 26px; line-height: 1; text-shadow: var(--sh); }
 /* linh vật: quầng sáng mềm phía sau + viền sáng nhẹ + bóng màu tông nền (bóng elip dưới chân nằm trong SVG, rp-mascot.css) */
 .rp-call .rp-top {
   position: relative;

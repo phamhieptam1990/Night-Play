@@ -1,0 +1,54 @@
+/* Cỡ chữ tuỳ chỉnh (rp-fontsize.js đặt --rp-fs lên <html>: 0.9 / 1 / 1.2 / 1.45) + chữ cần chú ý nổi màu (.hl). Nạp sau rp-ucard.css / rp-sheet.css / rp-end.css. */
+/* màn gọi: nhân vào các cỡ chữ đọc (phụ đề + thẻ người học = --fs-t; trạng thái, chú thích = --fs-s/--fs-m) */
+.rp-call {
+  --fs-s: calc(clamp(12px, 1.2vmin + 8px, 16px) * var(--rp-fs, 1));
+  --fs-m: calc(clamp(14px, 1.5vmin + 9px, 20px) * var(--rp-fs, 1));
+  --fs-t: calc(clamp(16px, 1.6vmin + 10px, 26px) * var(--rp-fs, 1));
+}
+html .rp-call .rp-ucard .rp-me { font-size: var(--fs-t); }
+.rp-call .rp-sheet .rp-b,
+.rp-call .rp-sheet .rp-b .rp-t { font-size: calc(16px * var(--rp-fs, 1)); }
+html .rp-call .rp-sheet .rp-tip b { font-size: calc(15px * var(--rp-fs, 1)); }
+html .rp-call .rp-sheet .rp-tip span { font-size: calc(13px * var(--rp-fs, 1)); }
+/* màn kết quả + hộp "AI nhớ gì": phóng cả khối nội dung (trang cuộn được nên không vỡ bố cục); nền cố định ::before không bị phóng */
+.rp-end > *:not(.rp-fs-row) { zoom: var(--rp-fs, 1); }
+.rp-mem-box > * { zoom: var(--rp-fs, 1); }
+/* hàng chỉnh cỡ chữ: trong menu ⋯ (giống mục menu) và ở đầu màn kết quả */
+.rp-fs-row { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 10px 0 8px; color: #fff; font: 700 14px/1.2 var(--font); }
+.rp-fs-ic { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: rgba(255, 255, 255, 0.16); font-weight: 800; font-size: 13px; }
+.rp-fs-t { flex: 1; min-width: 0; }
+.rp-fs-b {
+  all: unset;
+  box-sizing: border-box;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #fff;
+  font: 800 14px/1 var(--font);
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+.rp-fs-b.big { font-size: 20px; }
+.rp-fs-b:disabled { opacity: 0.35; cursor: default; }
+.rp-fs-b:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.rp-fs-dots { flex: none; display: flex; gap: 4px; }
+.rp-fs-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.3); }
+.rp-fs-dots i.on { background: #ffe27a; }
+.rp-fs-row.end {
+  justify-self: end;
+  width: min(100%, 300px);
+  min-height: 44px;
+  padding: 4px 8px;
+  border-radius: 99px;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--glass-line);
+  text-shadow: 0 1px 2px color-mix(in srgb, var(--k) 70%, transparent);
+}
+/* chữ cần chú ý: vàng sáng nổi trên nền gradient (đủ tương phản với chữ trắng thường): câu tiếng Anh cần nói theo, câu mẫu, từ mới, gợi ý */
+.rps-k .rps-t.hl, .rps-k .rps-t.hl.rd, .rps-pg.rps-rest .rps-t.hl { color: #ffe27a; }
+.rps-k .rps-t.hl.on { color: #fff3b8; }
+html .rp-call .rp-sheet .rp-tip b, html .rp-end .rp-best b, html .rp-end .rp-word b { color: #ffe27a; }
