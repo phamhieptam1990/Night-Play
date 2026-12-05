@@ -1,0 +1,10 @@
+/* Sao rơi nền màn gọi (rp-stars.js). Nằm dưới nội dung: z-index -1, đứng SAU ::before (nền gradient) trong cùng ngữ cảnh xếp chồng của .rp-call. */
+.rp-call > .rp-stars { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.rp-star { position: absolute; top: -8%; left: var(--x); width: var(--s); height: var(--s); color: color-mix(in srgb, var(--t, #fff3c4) 55%, #fff); opacity: 0; will-change: transform, opacity; animation: rp-star-fall var(--d) linear var(--dl) infinite, rp-star-twinkle var(--tw) ease-in-out var(--dl) infinite; }
+.rp-star svg { display: block; width: 100%; height: 100%; fill: currentColor; filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 9px currentColor); }
+.rp-star.dot { border-radius: 50%; background: currentColor; box-shadow: 0 0 6px 1px currentColor; }
+@keyframes rp-star-fall { from { transform: translate3d(0, 0, 0) rotate(0deg); } to { transform: translate3d(var(--dr), 112dvh, 0) rotate(180deg); } }
+@keyframes rp-star-twinkle { 0%, 100% { opacity: calc(var(--o) * 0.3); } 50% { opacity: var(--o); } }
+@media (prefers-reduced-motion: reduce) {
+  .rp-star { top: calc(var(--x) * 0.9); animation: rp-star-twinkle 4s ease-in-out infinite; opacity: 0.4; }
+}

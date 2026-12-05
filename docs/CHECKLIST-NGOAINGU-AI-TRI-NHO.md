@@ -45,3 +45,4 @@ Ký hiệu: `[x]` xong · `[ ]` chưa · `[~]` đang làm · Cập nhật 2026-1
 - [x] Trang mua gói: bỏ 2 dòng "Nhận xét cuối phiên", "Kịch bản khi hết giờ" khỏi bảng so sánh (ai cũng có, không phân biệt) theo yêu cầu chủ site
 - [x] Hướng NÂNG CẤP phút mỗi ngày trong tờ gói: có gói thì chỉ mời bậc cao hơn (kèm "+N phút mỗi ngày"), đang ở 120 thì nói rõ phút làm mới ngày mai; chưa có gói thì mời 3 bậc, gợi ý 60 "Phổ biến". Chưa làm GÓI NGÀY: cần chủ site chốt giá + thêm loại gói vào orders (migration) + logic cấp quyền một ngày.
 - [x] Nút bắt đầu mới (css/rp-go.css): cùng kiểu nút micro (viền trắng dày, gradient theo tông cảnh, nhấn xuống), bỏ vòng focus cam, vòng sóng trắng mảnh
+- [x] Sao lấp lánh rơi làm nền màn gọi (js/rp/rp-stars.js + css/rp-stars.css): 22 ngôi sao 4 cánh + chấm sáng, màu theo tông cảnh, chỉ transform/opacity, 60 fps, giảm chuyển động thì đứng yên nhấp nháy nhẹ, không đổi bố cục

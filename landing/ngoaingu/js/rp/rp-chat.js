@@ -15,6 +15,7 @@ import { ack } from "./rp-react.js";
 import { createIdle } from "./rp-idle.js";
 import { openMemory } from "./rp-memui.js";
 import { planChip, openPlan } from "./rp-plan.js";
+import { stars } from "./rp-stars.js";
 const MAX = 8;
 export function chat(root, o) {
   const { lang, level, sit, t, ui } = o,
@@ -53,7 +54,7 @@ export function chat(root, o) {
   box.dataset.sc = /^[a-z0-9-]{1,32}$/.test(sit.sc || sit.id) ? sit.sc || sit.id : "buddy";   // bảng gradient nền theo bối cảnh (rp-call-skin.css)
   log.setAttribute("aria-live", "polite");
   ui2.host.append(log);
-  box.append(head, ui2.stage, ui2.card);
+  box.append(head, ui2.stage, ui2.card, stars());   // stars(): sao lấp lánh rơi làm nền (position:fixed, không chiếm ô lưới)
   ui2.host.append(ctl);   // ô gõ luôn trong ngăn kéo "Hội thoại": dock luôn 3 cột một hàng (kể cả không có nhận dạng giọng)
   const scId = /^[a-z0-9-]{1,32}$/.test(sit.sc || sit.id) ? sit.sc || sit.id : "buddy",
     empty = el("div", "rp-empty");
