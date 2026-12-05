@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Nghe thử giọng AI</title>
+<link rel="stylesheet" href="/ngoaingu/css/voice-review.css">
+</head>
+<body>
+<main>
+  <h1>Nghe thử giọng AI (Học thử)</h1>
+  <p class="note">So <b>giọng máy hiện tại</b> (do trình duyệt/thiết bị của bạn đọc) với <b>giọng VieNeu v3 Turbo</b> (mô hình mở, giấy phép Apache-2.0, chạy trên CPU). Bấm ▶ để nghe, chọn mức bạn thấy ổn cho từng giọng, cuối trang bấm "Sao chép kết quả" rồi gửi cho mình. Trang nội bộ, chưa công khai.</p>
+  <p class="warn" id="warn" hidden></p>
+  <div class="bar"><button id="stop" type="button">Dừng tất cả</button><button id="copy" type="button">Sao chép kết quả</button><span id="msg" role="status"></span></div>
+  <div id="list"></div>
+  <section class="summary"><h2>Kết quả của bạn</h2><pre id="sum">Chưa chọn gì.</pre></section>
+</main>
+<script type="module" src="/ngoaingu/js/voice-review.js"></script>
+</body>
+</html>

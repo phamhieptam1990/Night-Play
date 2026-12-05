@@ -12,12 +12,12 @@ const ours = { host: "nightplay.vn", "sec-fetch-site": "same-origin" };
 const lead0 = (buf, bits) => { let n = 0; for (const b of buf) { if (b === 0) { n += 8; continue; } n += Math.clz32(b) - 24; break; } return n >= bits; };
 const solve = (ch, bits) => { for (let n = 0; ; n++) if (lead0(crypto.createHash("sha256").update(ch + ":" + n).digest(), bits)) return n; };
 
-function mk(env = {}) {
+function mk(env = {}, extra = {}) {
   const routes = [], counters = new Map();
   const limited = async (k, max) => { const n = (counters.get(k) || 0) + 1; counters.set(k, n); return n > max; };
   const out = (status, body) => ({ status, body });
   const llm = async () => ({ obj: { reply: "Nice!", tip_better: "", tip_why_vi: "", done: false, switch: "", mood: "happy" }, usage: {} });
-  install({ route: (m, re, fn) => routes.push({ m, re, fn }), out, limited, env: (k, d) => ({ ANTHROPIC_API_KEY: "x", ...env }[k] ?? d), ipHash: (x) => "h" + x, hmac }, { llm, log: () => {} });
+  install({ route: (m, re, fn) => routes.push({ m, re, fn }), out, limited, env: (k, d) => ({ ANTHROPIC_API_KEY: "x", ...env }[k] ?? d), ipHash: (x) => "h" + x, hmac }, { llm, log: () => {}, ...extra });
   return (m, path, o = {}) => routes.find((r) => r.m === m && r.re.test(path)).fn({ body: o.body || {}, ip: o.ip || "1.1.1.1", headers: o.headers || {}, query: new URLSearchParams() });
 }
 const turnBody = { scenarioId: "restaurant", lang: "en", level: "B1", userText: "I would like a coffee" };
@@ -92,6 +92,32 @@ const turnBody = { scenarioId: "restaurant", lang: "en", level: "B1", userText: 
   t("ROLEPLAY_SESSION=off: không cần token", r.status === 200);
   r = await c4("GET", "/api/roleplay/session", { headers: {} });
   t("…và route xin token báo off", r.status === 200 && r.body.off === true);
+
+  /* 7. Cloudflare Turnstile (chặn bot thật): chỉ bật khi có đủ 2 khoá; mã sai/thiếu/đã dùng → 403 */
+  const used = new Set();
+  const tsVerify = async (secret, resp) => secret === "sec" && resp === "good" && !used.has(resp + used.size) && (used.add("x"), true);
+  const c5 = mk({ TURNSTILE_SECRET: "sec", TURNSTILE_SITEKEY: "site123", ROLEPLAY_SESSIONS_PER_HOUR: "50" }, { tsVerify });
+  const g5 = await c5("GET", "/api/roleplay/session", { headers: ours });
+  t("bật Turnstile: server báo khoá công khai cho trình duyệt", g5.status === 200 && g5.body.ts === "site123");
+  const post5 = async (cf) => { const g = await c5("GET", "/api/roleplay/session", { headers: ours }); return c5("POST", "/api/roleplay/session", { headers: ours, body: { challenge: g.body.challenge, nonce: solve(g.body.challenge, g.body.bits), cf } }); };
+  r = await post5(undefined);
+  t("thiếu mã Turnstile (dù giải đúng thử thách) → 403 bot", r.status === 403 && r.body.error === "bot", JSON.stringify(r.body));
+  r = await post5("bad");
+  t("mã Turnstile sai → 403 bot", r.status === 403 && r.body.error === "bot");
+  r = await post5("good");
+  t("mã Turnstile đúng + thử thách đúng → cấp token", r.status === 200 && /^v1\./.test(r.body.sid));
+  const c6 = mk({ TURNSTILE_SECRET: "sec" }, { tsVerify });
+  r = await c6("GET", "/api/roleplay/session", { headers: ours });
+  t("chỉ có khoá bí mật, thiếu khoá công khai → không bật (không khoá chết người dùng)", r.status === 200 && r.body.ts === undefined);
+  r = await mk()("GET", "/api/roleplay/session", { headers: ours });
+  t("chưa đặt khoá: không có trường ts", r.body.ts === undefined);
+  const realFetch = global.fetch;
+  global.fetch = async () => { throw new Error("net"); };   // Cloudflare không với tới được
+  const c7 = mk({ TURNSTILE_SECRET: "sec", TURNSTILE_SITEKEY: "k", ROLEPLAY_SESSIONS_PER_HOUR: "50" });   // dùng bộ xác minh mặc định (fetch thật, ở đây bị giả lỗi)
+  const g7 = await c7("GET", "/api/roleplay/session", { headers: ours });
+  r = await c7("POST", "/api/roleplay/session", { headers: ours, body: { challenge: g7.body.challenge, nonce: solve(g7.body.challenge, g7.body.bits), cf: "any" } });
+  global.fetch = realFetch;
+  t("Cloudflare lỗi mạng khi xác minh → từ chối (403 bot), KHÔNG cấp token", r.status === 403 && r.body.error === "bot" && !r.body.sid, JSON.stringify(r));
 
   console.log(fail ? "✗ " + fail + " lỗi, " + pass + " đạt" : "✓ tất cả đạt (" + pass + " kiểm)");
   process.exit(fail ? 1 : 0);

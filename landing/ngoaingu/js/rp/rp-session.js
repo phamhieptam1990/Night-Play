@@ -27,6 +27,35 @@ async function solve(ch, bits) {
   }
   return null;
 }
+/* Cloudflare Turnstile: server báo `ts` (khoá công khai) thì lấy mã từ một widget gần như vô hình (chỉ hiện khi Cloudflare cần người thật bấm). Hết 20 s thì bỏ → không có token → chế độ cơ bản. */
+let tsLoad = null;
+const loadTs = () => (tsLoad = tsLoad || new Promise((ok, no) => {
+  if (window.turnstile) return ok();
+  const s = document.createElement("script");
+  s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+  s.async = true;
+  s.onload = () => ok();
+  s.onerror = () => ((tsLoad = null), no(new Error("ts")));
+  document.head.appendChild(s);
+}));
+async function turnstileToken(sitekey) {
+  await loadTs();
+  return new Promise((ok) => {
+    const box = document.createElement("div");
+    box.style.cssText = "position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:2000";
+    document.body.appendChild(box);
+    const done = (v) => {
+      clearTimeout(to);
+      try {
+        window.turnstile.remove(id);
+      } catch (e) {}
+      box.remove();
+      ok(v);
+    };
+    const to = setTimeout(() => done(null), 20000);
+    const id = window.turnstile.render(box, { sitekey, appearance: "interaction-only", callback: (tok) => done(tok), "error-callback": () => done(null), "timeout-callback": () => done(null) });
+  });
+}
 async function acquire() {
   try {
     if (!(window.crypto && crypto.subtle)) return null;
@@ -36,7 +65,9 @@ async function acquire() {
     if (j.off) return null;   // server không đòi token
     const nonce = await solve(j.challenge, j.bits);
     if (nonce == null) return null;
-    const r = await fetch("/api/roleplay/session", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ challenge: j.challenge, nonce }) });
+    const cf = j.ts ? await turnstileToken(j.ts) : undefined;   // chỉ khi server bật Turnstile
+    if (j.ts && !cf) return null;
+    const r = await fetch("/api/roleplay/session", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ challenge: j.challenge, nonce, cf }) });
     if (!r.ok) return null;
     const t = await r.json();
     tok = t.sid;

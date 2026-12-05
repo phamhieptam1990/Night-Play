@@ -12,7 +12,7 @@ Ký hiệu: `[x]` xong · `[ ]` chưa · `[~]` đang làm · Cập nhật 2026-1
 - [x] Mở đầu chủ động từ bộ nhớ (2026-12-05): chỉ khi có bộ nhớ + trò chuyện tự do → 1 lượt LLM (đi qua hạn mức/ngân sách như lượt thường, không tip/switch); chưa có bộ nhớ hoặc vào tình huống cụ thể → câu chào có sẵn (0 đồng); AI lỗi → lui về câu có sẵn. Bộ thử 32 kiểm. Thử thật: "Hi again! … Last time we practised asking for a day off, and you learned "deadline"…"
 
 - [x] Đồng bộ lai (2026-12-05): `rp-memory.js` lưu `ng-rp-mem`; đầu phiên người 13+ có gói kéo server MỘT lần (thanh tiến độ màn chào); mỗi lượt gửi bản gọn (~660 B); server ưu tiên bản client, không đọc DB mỗi lượt; /report trả hồ sơ mới (13+ có gói: gộp vào DB gốc; khách/dưới 13: gộp không lưu) → trình duyệt lưu. Thử đầu-cuối: phiên 1 → ng-rp-mem 690 B → phiên 2 gửi memory 659 B. Bộ thử 27 kiểm.
-- [ ] Chạy migration 013 trên DB thật + thử route GET/DELETE bằng gói AI dev (`npm run pass:dev`)
+- [x] Migration 012 + 013 đã chạy trên DB DEV (2026-12-05, chủ site cho phép): `node server/db/migrate.js dev`. Thử lớp lưu trữ trên DB dev thật bằng người dùng tạm (đã dọn): learn/of/GET/DELETE đều đúng, 7 kiểm. CÒN: production chưa chạy migration (cần trước khi bật NGAI=on)
 
 ## B. Cảm giác "liền"
 - [x] Gật đầu tức thì + tiếng đệm ngắn có sẵn theo cảm xúc nội dung (rp-react.js; cờ `reacted` → AI khỏi lặp). Thử thật: tiếng đệm phát 5 ms sau khi gửi
@@ -31,7 +31,7 @@ Ký hiệu: `[x]` xong · `[ ]` chưa · `[~]` đang làm · Cập nhật 2026-1
 - [ ] Nối giọng thật (Kokoro/VieNeu) — chờ chủ site nghe mẫu (scratchpad/vieneu/*.wav) và chọn VPS
 
 ## Việc cần người làm (không tự làm được)
-- [ ] CHỦ SITE: chạy migration trên DB dev rồi thử route bằng gói dev: `npm run db:migrate:dev` — LƯU Ý DB dev hiện có 184 người dùng và đang thiếu CẢ 012 (sửa ràng buộc `orders`) LẪN 013; mình không tự chạy vì không chắc đây không phải dữ liệu thật. Nên tạo nhánh Neon để thử trước.
+- [x] (đã xong) migration DB dev — xem trên
 - [ ] CHỦ SITE: duyệt hình biểu cảm (mục C) và nghe mẫu giọng VieNeu/Kokoro
 - [ ] PUSH: 8 commit local chưa push (từ 369e5791 đến 8ae64549, sw v870). Production đang ở sw v857
 
@@ -46,3 +46,10 @@ Ký hiệu: `[x]` xong · `[ ]` chưa · `[~]` đang làm · Cập nhật 2026-1
 - [x] Hướng NÂNG CẤP phút mỗi ngày trong tờ gói: có gói thì chỉ mời bậc cao hơn (kèm "+N phút mỗi ngày"), đang ở 120 thì nói rõ phút làm mới ngày mai; chưa có gói thì mời 3 bậc, gợi ý 60 "Phổ biến". Chưa làm GÓI NGÀY: cần chủ site chốt giá + thêm loại gói vào orders (migration) + logic cấp quyền một ngày.
 - [x] Nút bắt đầu mới (css/rp-go.css): cùng kiểu nút micro (viền trắng dày, gradient theo tông cảnh, nhấn xuống), bỏ vòng focus cam, vòng sóng trắng mảnh
 - [x] Sao lấp lánh rơi làm nền màn gọi (js/rp/rp-stars.js + css/rp-stars.css): 22 ngôi sao 4 cánh + chấm sáng, màu theo tông cảnh, chỉ transform/opacity, 60 fps, giảm chuyển động thì đứng yên nhấp nháy nhẹ, không đổi bố cục
+
+## Chặn bot bằng Cloudflare Turnstile (2026-12-05)
+- [x] Code xong: server/roleplay-session.js (bật khi có đủ TURNSTILE_SITEKEY + TURNSTILE_SECRET; thiếu mã/sai/Cloudflare lỗi → 403 bot) + rp-session.js (nạp widget, lấy mã, gửi kèm). Bộ thử 28 kiểm; thử thật với khoá thử nghiệm của Cloudflare (1x…AA): tải widget, xác minh, cấp token, lượt chat đầu 200.
+- [ ] CHỦ SITE: tạo widget Turnstile (Cloudflare → Turnstile → Add widget, domain nightplay.vn, chế độ Managed), rồi đặt TURNSTILE_SITEKEY (Text) + TURNSTILE_SECRET (Secret) ở Worker và deploy. Chưa đặt = chỉ còn PoW + giới hạn.
+
+## Trang nghe thử giọng (2026-12-05)
+- [x] /ngoaingu/review/voice.html: so giọng máy hiện tại với 4 giọng VieNeu (Minh Quân, Trúc Ly, Mai Anh, Adam) × 4 câu (2 Anh, 2 Việt); chọn Ổn/Tạm/Không, sao chép kết quả. Mẫu .wav (6 MB) sinh bằng scratchpad/vieneu/gen.py vào landing/ngoaingu/review/voice/ và KHÔNG commit (.gitignore) → chỉ nghe được trên server local của máy này.

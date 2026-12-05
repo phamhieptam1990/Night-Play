@@ -67,7 +67,7 @@ module.exports = function install({ route, out, limited, env, ipHash, hmac }, op
   const day = () => new Date().toISOString().slice(0, 10);
 
   /* token phiên (roleplay-session.js): chỉ bật khi có hmac (chạy thật); bộ thử không truyền hmac thì không đòi token */
-  const sess = createSession({ hmac, limited, env, hash, num });
+  const sess = createSession({ hmac, limited, env, hash, num, tsVerify: opts.tsVerify });
   sess.install(route, out);
   const noSession = async (headers) => { const e = await sess.guard(headers); return e ? out(e === "session" ? 401 : 429, { fallback: true, error: e }) : null; };
 
