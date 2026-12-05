@@ -1,9 +1,14 @@
 /* Token PHIÊN của AI nhập vai (server/roleplay-session.js): vào khung chat thì xin một token có chữ ký + hết hạn, gửi kèm mỗi lượt (header x-rp-session).
    Gọi API mà không có token hợp lệ thì server từ chối. Xin token = GET thử thách → giải (hash có 14 bit 0 ở đầu, ~0,3 s) → POST nghiệm.
    Cần WebCrypto (https hoặc localhost); không có thì không xin được token và trang tự chạy chế độ cơ bản. Luôn resolve (không chặn màn chào). */
+const KEY = "ng-rp-sid";   // giữ token qua các lần tải lại trang (mỗi lần tải mà xin token mới thì mau chạm giới hạn token/giờ/IP → AI bị chặn → chế độ cơ bản)
 let tok = null,
   exp = 0,
   pending = null;
+try {
+  const v = JSON.parse(localStorage.getItem(KEY) || "null");
+  if (v && v.exp > Date.now() + 60000 && typeof v.tok === "string") ((tok = v.tok), (exp = v.exp));
+} catch (e) {}
 export const sessionHeader = () => (tok && Date.now() < exp ? { "x-rp-session": tok } : {});
 
 const lead0 = (h, bits) => {
@@ -72,6 +77,9 @@ async function acquire() {
     const t = await r.json();
     tok = t.sid;
     exp = Date.now() + (t.ttl || 0) - 30000;   // trừ 30 s dự phòng đồng hồ lệch
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ tok, exp }));
+    } catch (e) {}
     return tok;
   } catch (e) {
     return null;

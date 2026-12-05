@@ -13,12 +13,20 @@ async function send(url, init) {
   if (r.status === 401 && (await ensureSession(true))) r = await go();
   return r;
 }
+/* lỗi HTTP kèm mã lý do của server ({error:"time_limit"|"rate_limited"|"session"|…}) để giao diện nói rõ vì sao AI không chạy */
+async function httpError(r) {
+  let code = "";
+  try {
+    code = (await r.json()).error || "";
+  } catch (e) {}
+  return Object.assign(new Error("http " + r.status), { status: r.status, code });
+}
 export async function post(path, body) {
   const ctl = new AbortController(),
     to = setTimeout(() => ctl.abort(), 12000);
   try {
     const r = await send("/api/roleplay/" + path, { method: "POST", headers: { "content-type": "application/json", ...authHeaders() }, body: JSON.stringify({ ...body, adult: isTeen(), memory: forSend() }), signal: ctl.signal });
-    if (!r.ok) throw new Error("http " + r.status);
+    if (!r.ok) throw await httpError(r);
     const j = await r.json();
     if (path === "report" && j && j.memory) saveMemory(j.memory);   // server gộp phiên vừa xong vào hồ sơ và trả bản mới
     return j;
@@ -37,7 +45,7 @@ export async function postStream(path, body, onDelta) {
   };
   try {
     const r = await send("/api/roleplay/" + path, { method: "POST", headers: { "content-type": "application/json", accept: "text/event-stream", ...authHeaders() }, body: JSON.stringify({ ...body, stream: true, adult: isTeen(), memory: forSend() }), signal: ctl.signal });
-    if (!r.ok) throw new Error("http " + r.status);
+    if (!r.ok) throw await httpError(r);
     if (!/event-stream/.test(r.headers.get("content-type") || "")) return await r.json();
     let fin = null,
       buf = "";

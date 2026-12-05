@@ -221,11 +221,12 @@ export function createVoice(o) {
           o.onReview(x);
         } else o.onSubmit(x);
       },
-      onError: (c) => {
+      onError: (c, raw) => {
         if (!live()) return;
         stopMic = null;
-        if (c === "denied" || c === "unsupported") {
-          o.onNotice(c === "denied" ? "micDenied" : "noMic");
+        const KEY = { denied: "micDenied", unsupported: "noMic", service: "micService", network: "micNetwork", nomic: "micNone" };
+        if (KEY[c]) {   // lỗi không tự hết: nói rõ lý do (kèm mã gốc để chẩn đoán) rồi thoát chế độ gọi, KHÔNG thử lại vòng lặp
+          o.onNotice(KEY[c], raw || c);
           exit();
         } else retry(c);
       },

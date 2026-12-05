@@ -10,6 +10,7 @@ import { createLocal, pickScript } from "./rp/rp-local.js";
 import { aiStatus } from "./rp/rp-list.js";
 import { setLevel, startLevel } from "./rp/rp-level.js";
 import * as Limit from "./rp/rp-limit.js";
+import { openPlan } from "./rp/rp-plan.js";
 import { welcome } from "./rp/rp-welcome.js";
 import { sync as syncMemory } from "./rp/rp-memory.js";
 import { ensure as ensureSession } from "./rp/rp-session.js";
@@ -38,7 +39,9 @@ const ui = document.body.getAttribute("data-lang") === "en" ? "en" : "vi";
   const pick = () => openPick({ load: loadScenes, t, ui, onPick: (s) => start({ lang: "en", level: startLevel(), sit: applyPersona(s) }) });
   const byId = async (id) => (await loadScenes()).list.find((s) => s.id === id);
   /* chế độ cơ bản (AI chưa bật / lỗi / hết lượt): vẫn ở trong màn gọi, tự chạy một tình huống kịch bản của kho (rp-local.js); đổi tình huống qua menu loa */
-  async function runLocal(c) {
+  /* lý do vào chế độ cơ bản → câu nói rõ cho người học (trước đây âm thầm chuyển, người dùng tưởng AI hỏng) */
+  const WHY = { minutes: "rp.noAiMinutes", time_limit: "rp.noAiMinutes", busy: "rp.noAiBusy", fail: "rp.aiFail" };
+  async function runLocal(c, why) {
     stop();
     const d = await loadScenes(),
       sit = c.sit.free ? pickScript(d.list) : c.sit,
@@ -48,12 +51,14 @@ const ui = document.body.getAttribute("data-lang") === "en" ? "en" : "vi";
       sit,
       api: loc.api,
       plan: Limit,   // chế độ cơ bản vẫn hiện chip gói + tờ gói (không đếm giờ)
+      notice: WHY[why] ? t(WHY[why]) : undefined,
       t,
       ui,
       onBack: () => (location.href = landing),
       onPick: pick,
       onDone: (rep, st) => report(root, t, c.lang, { ai: null, avg: loc.avg(), lines: st.lines }, sit, ui, fresh),
     });
+    if (why === "minutes" || why === "time_limit") setTimeout(() => openPlan({ t, ui, lim: Limit, auto: true }), 700);   // hết phút: mở tờ gói để mua thêm / nâng cấp
   }
   /* switched: AI/người học đổi tình huống ngay trong màn gọi; hạn mức tính theo phút trong cuộc gọi, không theo phiên */
   async function start(c, switched) {
@@ -71,10 +76,10 @@ const ui = document.body.getAttribute("data-lang") === "en" ? "en" : "vi";
           const s = await byId(id);
           s && start({ ...c, sit: applyPersona(s) }, true);
         },
-        onFail: () => ((ai = false), runLocal(c)),
+        onFail: (e) => ((ai = false), runLocal(c, e && e.code === "time_limit" ? "time_limit" : e && /rate_limited|session|budget/.test(e.code || "") ? "busy" : "fail")),
         onDone: (rep, st) => (rep && setLevel(rep.level), report(root, t, c.lang, { ai: rep, lines: st.lines }, c.sit, ui, fresh)),
       });
-    } else await runLocal(c);
+    } else await runLocal(c, ai === false ? undefined : "minutes");
   }
   /* màn chào: tải dữ liệu/giọng (thanh tiến độ thật) trong lúc người học chọn tuổi + tính cách. Luôn hiện; khách cũ chỉ thấy thanh tải rồi tự vào chat. Thêm việc nặng (vd mô hình giọng) = thêm vào tasks. */
   {

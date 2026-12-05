@@ -75,7 +75,7 @@ module.exports = function createSession({ hmac, limited, env, hash, num, tsVerif
     route("POST", /^\/api\/roleplay\/session$/, async ({ body, ip, headers }) => {
       if (!on()) return out(200, { off: true });
       if (!fromOurPage(headers)) return out(403, { fallback: true, error: "origin" });
-      if (await limited("rp:i:" + hash(ip), num("ROLEPLAY_SESSIONS_PER_HOUR", 8), 3600000)) return out(429, { fallback: true, error: "rate_limited" });
+      if (await limited("rp:i:" + hash(ip), num("ROLEPLAY_SESSIONS_PER_HOUR", 30), 3600000)) return out(429, { fallback: true, error: "rate_limited" });
       if (!solved(body.challenge, body.nonce)) return out(400, { fallback: true, error: "challenge" });
       if (tsOn()) {   // Turnstile: chưa có mã / mã sai / đã dùng → từ chối
         const cf = typeof body.cf === "string" ? body.cf.slice(0, 2048) : "";

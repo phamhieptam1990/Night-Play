@@ -92,8 +92,10 @@ export function listen(lang, cb) {
   r.onerror = (e) => {
     clearTimeout(tm);
     Bubble.close();
-    const c = e.error === "not-allowed" || e.error === "service-not-allowed" ? "denied" : e.error === "no-speech" ? "nospeech" : "other";
-    cb.onError && cb.onError(c);
+    /* mã lỗi của trình duyệt → mã gọn: denied = chưa cấp quyền micro; service = trình duyệt chặn dịch vụ nhận dạng (hay gặp ở trình duyệt nhúng trong IDE/Electron, hoặc tắt trong cài đặt);
+       network = không kết nối được dịch vụ nhận dạng (Chrome gửi âm thanh lên máy chủ Google); nomic = không có micro */
+    const c = e.error === "not-allowed" ? "denied" : e.error === "service-not-allowed" ? "service" : e.error === "network" ? "network" : e.error === "audio-capture" ? "nomic" : e.error === "no-speech" ? "nospeech" : "other";
+    cb.onError && cb.onError(c, e.error);
   };
   r.onend = () => {
     Bubble.close();

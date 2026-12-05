@@ -1,4 +1,4 @@
-/* Hội thoại với AI nhập vai. opts: { lang, level, sit, t, ui, onDone(report|null, stats), onFail() } */
+/* Hội thoại với AI nhập vai. opts: { lang, level, sit, t, ui, onDone(report|null, stats), onFail(err), notice } */
 import { el } from "../learn/ui-parts.js";
 import { icon } from "../icons.js";
 import { focusTo } from "../focus-to.js";
@@ -76,9 +76,10 @@ export function chat(root, o) {
   try {
     window.RpMascot?.mount?.(slot, sit.sc || sit.id);
   } catch (e) {}
-  const say = (k) => {
-    if (stEl) stEl.textContent = t(k);
-    ui2.note(k ? t(k) : "");
+  const say = (k, raw) => {
+    const txt = k ? t(k) + (raw ? " (" + raw + ")" : "") : "";   // raw: mã lỗi gốc của trình duyệt, giúp chẩn đoán
+    if (stEl) stEl.textContent = txt;
+    ui2.note(txt);
   };
   let sttOverride = "";   // người học ép EN/VI bằng nút trên thẻ micro (chỉ trong phiên)
   const lastAi = () => (hist.filter((x) => x.r === "a").pop() || {}).t || "";
@@ -94,7 +95,7 @@ export function chat(root, o) {
       say("rp.checkText");
       mas("idle");
     },
-    onNotice: (k) => (say(k), /^(micDenied|noMic)$/.test(k) && ui2.open(true)),   // micro bị từ chối / không hỗ trợ: tự mở ô gõ chữ để vẫn luyện được
+    onNotice: (k, raw) => say(k, raw),   // lý do micro không dùng được hiện ngay trên màn chính (không tự mở ngăn hội thoại: người học đang muốn NÓI)
     muted: isMuted,
     onBlocked: () => snd.show(),   // trình duyệt chặn tự phát tiếng: popup nhỏ, không chặn màn
     sub: ui2.sub,
@@ -139,7 +140,7 @@ export function chat(root, o) {
     say: (line) => (mood("curious"), sp.say(line)),
     active: () => !busy && !ended && !sp.busy && !voice.inCall && !document.hidden && !ctl.querySelector(".ng-input")?.value,
   });
-  const tapMic = () => (hasMic ? voice.tap() : ui2.open(true));   // bấm micro hoặc thẻ: đang nói -> gửi cho linh vật; không có micro: mở ô gõ
+  const tapMic = () => (hasMic ? voice.tap() : (say("noMic"), ui2.open(true)));   // bấm micro hoặc thẻ: đang nói -> gửi cho linh vật; không có micro: mở ô gõ
   ui2.mic.onclick = (e) => (e.stopPropagation(), tapMic());
   ui2.card.onclick = tapMic;
   const sttBtn = ui === "vi" && hasMic ? sttChip({ label: t("rp.sttLang"), get: recLang, set: (l) => (sttOverride = l) }) : null;   // nút EN/VI: ép ngôn ngữ nhận dạng giọng nói
@@ -245,7 +246,8 @@ export function chat(root, o) {
       if (b) b.remove();   // bỏ phần chữ dở dang, cho thử lại lượt
       sp.stop();
       wait(false);
-      if (!hist.length) return voice.destroy(), o.onFail();
+      if (e && e.code === "time_limit") (say("rp.noAiMinutes"), planLim && openPlan({ t, ui, lim: planLim, auto: true }));   // server báo hết lượt trong ngày: nói rõ + mở tờ gói
+      if (!hist.length) return voice.destroy(), o.onFail(e);
       retry(userBubble);
     }
   }
@@ -356,6 +358,7 @@ export function chat(root, o) {
     if (!matchMedia("(pointer:coarse)").matches && (!hasMic || !ui2.sheet.hidden)) setTimeout(() => inp.focus({ preventScroll: true }), 0);
   }
   drawHead();
+  if (o.notice) ui2.note(o.notice);   // vì sao đang ở chế độ cơ bản (hết phút AI / quá tải…)
   /* cuộc gọi đầu của lượt vào trang: chưa bấm gì thì hiện cổng bắt đầu (linh vật chưa nói); đổi tình huống giữa cuộc gọi (o.switched) hoặc vừa bấm nút chơi ở màn chào thì vào luôn */
   if (tapped || o.switched || gatePassed()) ai(null);
   else startGate(box, t, () => (unlockAudio(), voice.unlock(), snd.hide(), (opened = true), ai(null)));
