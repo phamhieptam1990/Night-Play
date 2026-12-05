@@ -1,6 +1,6 @@
 # Kế hoạch: giọng đọc thật cho Học thử (Ngoại Ngữ)
 
-Cập nhật: 2026-12-05 · Trạng thái: **ĐÃ CHỌN GIỌNG TIẾNG ANH, CHƯA LÀM** · Liên quan: docs/PLAN-NGOAINGU-AI-TRI-NHO-CAM-XUC.md, docs/CHECKLIST-NGOAINGU-AI-TRI-NHO.md
+Cập nhật: 2026-12-05 · Trạng thái: **ĐÃ CHỌN GIỌNG (Anh + Việt), CHƯA LÀM** · Liên quan: docs/PLAN-NGOAINGU-AI-TRI-NHO-CAM-XUC.md, docs/CHECKLIST-NGOAINGU-AI-TRI-NHO.md
 
 ## 1. Giọng đã duyệt (chủ site nghe ở /ngoaingu/review/voice.html?set=kokoro, 2026-12-05)
 Kokoro-82M (Apache-2.0, CPU), chọn "Ổn" 7 giọng (số đo: F0 = cao độ trung bình, lấy từ librosa.yin, chỉ là gợi ý):
@@ -13,7 +13,11 @@ Kokoro-82M (Apache-2.0, CPU), chọn "Ổn" 7 giọng (số đo: F0 = cao độ 
 | am_adam | Nam Mỹ | 124 Hz | 2388 |
 | am_fenrir | Nam Mỹ | 134 Hz | 2662 |
 | am_liam | Nam Mỹ | 122 Hz | 2307 |
-**CHƯA nhận kết quả duyệt VieNeu (tiếng Việt)** — chờ chủ site dán kết quả tab VieNeu. Chưa chọn giọng "giống thỏ"/dễ thương.
+### Tiếng Việt: VieNeu v3 Turbo (Apache-2.0, CPU) — chủ site duyệt 2026-12-05
+- **Ổn:** Minh Quân (Nam, Bắc, mặc định), Trúc Ly (Nữ, Bắc, tự nhiên), Thùy Dung (Nữ, giọng Nam, tin tức), Mỹ Duyên (Nữ, giọng Nam, đọc truyện).
+- **Tạm:** Ngọc Trân, Thái Sơn, Thanh Bình, Kim Thanh, Adam, Quốc Tuấn.
+- **Không chọn bản "Dễ thương" (nâng tông) nào** → bỏ hướng nâng tông; dùng giọng gốc. Chưa có giọng "giống thỏ".
+- Đề xuất: giọng Việt cho phần giải thích song ngữ = **Trúc Ly** (tính cách nữ) / **Minh Quân** (tính cách nam); Thùy Dung, Mỹ Duyên để dự phòng giọng Nam bộ. Phần tiếng Việt chủ yếu là chữ, ít đọc → ưu tiên rẻ.
 
 ## 2. Đề xuất gán giọng cho 9 tính cách (rp-persona.js) — DỰA TRÊN SỐ ĐO, CHƯA NGHE, chủ site chỉnh được
 | Tính cách (id) | Giọng |
@@ -40,11 +44,11 @@ Dùng chung 2 giọng cho 4 tính cách vì chỉ chọn được 7 giọng; có
 - [ ] **espeak-ng**: gói espeakng-loader KHÔNG chạy trên macOS/Python 3.14 (đã thử). Trên VPS Linux cần kiểm riêng (cài espeak-ng hệ thống hoặc Python 3.11/3.12). Mẫu hiện tại tạo bằng âm vị viết sẵn cho 2 câu cố định → **chưa kiểm Kokoro với câu bất kỳ**.
 - [ ] **Giấy phép**: Kokoro Apache-2.0 nhưng espeak-ng là GPL-3 → cân nhắc trước khi chạy thương mại (hoặc dùng bộ G2P khác như misaki + từ điển, cần kiểm).
 - [ ] Độ trễ: đo thời gian tạo 1 câu trên VPS thật (máy Mac Apple: Kokoro ~0,4–0,7 s/câu 4 s âm thanh; VPS yếu hơn).
-- [ ] Giọng tiếng Việt: VieNeu v3 Turbo (đã có 26 giọng + biến thể nâng tông); chờ chủ site duyệt.
+- [x] Giọng tiếng Việt: đã duyệt (xem mục 1).
 
 ## 5. Checklist
 - [x] Duyệt giọng tiếng Anh (Kokoro) — 7 giọng
-- [ ] Duyệt giọng tiếng Việt (VieNeu) — chờ kết quả
+- [x] Duyệt giọng tiếng Việt (VieNeu) — 4 giọng Ổn
 - [ ] Chốt VPS + kiểm espeak-ng trên Linux
 - [ ] Dịch vụ TTS (Kokoro + VieNeu) trên VPS + cổng /api/roleplay/tts có cache + token phiên
 - [ ] Gắn vào rp-voice.js (phát theo câu, lui về giọng máy), gán giọng theo tính cách
