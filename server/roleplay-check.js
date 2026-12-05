@@ -18,10 +18,12 @@ function validateTurn(o, { userText, turns, maxTurns, adult }) {
   const b = chk(s(o.tip_better || (o.tip && o.tip.better)).slice(0, 400));
   const w = (adult ? F.checkOutputLite : F.checkAux)(s(o.tip_why_vi || (o.tip && (o.tip.why_vi || o.tip.why))).slice(0, 400));
   if (b.ok && w.ok && b.text.length <= 200 && b.text.toLowerCase() !== String(userText || "").toLowerCase()) tip = { better: b.text, why_vi: w.text.slice(0, 160), why: w.text.slice(0, 160) };
-  return { ok: true, value: { reply, tip, done: o.done === true || turns >= maxTurns, switch: cleanSwitch(o.switch) } };
+  return { ok: true, value: { reply, tip, done: o.done === true || turns >= maxTurns, switch: cleanSwitch(o.switch, userText) } };
 }
 /* switch: chỉ nhận id có trong kho tình huống (không nhận free-chat); còn lại bỏ */
-const cleanSwitch = (v) => (typeof v === "string" && v !== SC.FREE && SC.has(v) ? v : "");
+/* và chỉ khi lời người học có ý muốn luyện/đồng ý (AI hay đặt switch chỉ vì người học nhắc một chủ đề, làm hội thoại đứt giữa chừng) */
+const WANT = /\b(practi[sc]e|role[\s-]?play|situation|scene|act(?:ing)? (?:it )?out|pretend|simulate|let'?s (?:do|try|start|play|go)|can we (?:do|try|start|play)|i (?:want|would like|d like) to (?:do|try|play|practi[sc]e)|yes|yeah|yep|sure|okay|ok|ready|go ahead|sounds good|why not)\b/i;
+const cleanSwitch = (v, userText) => (typeof v === "string" && v !== SC.FREE && SC.has(v) && WANT.test(String(userText || "")) ? v : "");
 
 /* learner: mảng câu người học đã nói (để loại "mistakes" bịa) */
 function validateReport(o, { learner, pronunciation }) {

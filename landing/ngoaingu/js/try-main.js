@@ -10,7 +10,7 @@ import { createLocal, pickScript } from "./rp/rp-local.js";
 import { aiStatus } from "./rp/rp-list.js";
 import { setLevel, startLevel } from "./rp/rp-level.js";
 import * as Limit from "./rp/rp-limit.js";
-import { getAge, askAge } from "./rp/rp-age.js";
+import { welcome } from "./rp/rp-welcome.js";
 const ui = document.body.getAttribute("data-lang") === "en" ? "en" : "vi";
 (async () => {
   const root = document.getElementById("tryApp");
@@ -73,7 +73,15 @@ const ui = document.body.getAttribute("data-lang") === "en" ? "en" : "vi";
       });
     } else await runLocal(c);
   }
-  if (!getAge()) await askAge(t);   /* chọn tuổi trước khi vào: dưới 13 → lọc chặt, 13+ → bỏ lọc cho nhanh */
+  /* màn chào: tải dữ liệu/giọng (thanh tiến độ thật) trong lúc người học chọn tuổi + tính cách. Luôn hiện; khách cũ chỉ thấy thanh tải rồi tự vào chat. Thêm việc nặng (vd mô hình giọng) = thêm vào tasks. */
+  {
+    const voices = new Promise((ok) => {
+      if (!window.speechSynthesis) return ok();
+      const done = () => ok(speechSynthesis.getVoices());
+      speechSynthesis.getVoices().length ? done() : (speechSynthesis.addEventListener("voiceschanged", done, { once: true }), setTimeout(done, 1500));
+    });
+    await welcome({ t, ui, tasks: [{ k: "rp.prepData", p: loadScenes() }, { k: "rp.prepAi", p: aiStatus() }, { k: "rp.prepVoice", p: voices }] });
+  }
   const q = new URLSearchParams(location.search),
     want = /^[a-z0-9_-]{1,32}$/.test(q.get("s") || "") ? await byId(q.get("s")).catch(() => null) : null;
   if (want) start({ lang: "en", level: startLevel(), sit: applyPersona(want) });

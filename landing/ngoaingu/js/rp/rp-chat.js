@@ -8,6 +8,8 @@ import { createVoice, canCall, splitSentences } from "./rp-voice.js";
 import { buildCall } from "./rp-call.js";
 import { createSound } from "./rp-sndui.js";
 import { isMuted, unlockAudio } from "./rp-sound.js";
+import { startGate, gatePassed } from "./rp-gate.js";
+import { tapped } from "./rp-welcome.js";
 import { lockView } from "./rp-lock.js";
 const MAX = 8;
 export function chat(root, o) {
@@ -319,6 +321,8 @@ export function chat(root, o) {
     if (!matchMedia("(pointer:coarse)").matches && (!hasMic || !ui2.sheet.hidden)) setTimeout(() => inp.focus({ preventScroll: true }), 0);
   }
   drawHead();
-  ai(null);
+  /* cuộc gọi đầu của lượt vào trang: chưa bấm gì thì hiện cổng bắt đầu (linh vật chưa nói); đổi tình huống giữa cuộc gọi (o.switched) hoặc vừa bấm nút chơi ở màn chào thì vào luôn */
+  if (tapped || o.switched || gatePassed()) ai(null);
+  else startGate(box, t, () => (unlockAudio(), voice.unlock(), snd.hide(), (opened = true), ai(null)));
   return { stop: () => ((ended = true), stopTick(), voice.destroy(), unlock()) };
 }

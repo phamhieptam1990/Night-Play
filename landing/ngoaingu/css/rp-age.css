@@ -1,55 +1,294 @@
-/* Popup chọn độ tuổi trước khi vào cuộc gọi AI (rp-age.js). Kính tối, hai nút lớn dễ chạm. */
-.rp-age {
+/* Màn chào không chữ (rp-welcome.js): linh vật, thanh tiến độ, hai thẻ tuổi lớn, lưới avatar tính cách, nút chơi tròn. Cuộn dọc được trên màn thấp. */
+.rp-welcome {
   position: fixed;
   inset: 0;
   z-index: 1000;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  background: rgba(8, 6, 24, 0.66);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  overflow-y: auto;
+  padding: 20px 16px;
+  background: radial-gradient(110% 60% at 50% 0%, #4a34a0, #140d2b 72%);
+  --line: rgba(255, 255, 255, 0.22); /* biến màu cho viên tính cách (rp-list.css) */
+  --panel: rgba(255, 255, 255, 0.1);
+  --accent: #9db4ff;
+  --font: inherit;
 }
-.rp-age-box {
-  width: min(100%, 380px);
-  padding: 24px 20px 20px;
-  color: #fff;
-  text-align: center;
-  border-radius: 24px;
-  background: linear-gradient(180deg, #2a1f4d, #1a1233);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 20px 60px rgba(0, 0, 0, 0.5);
-}
-.rp-age-box h2 {
-  margin: 0 0 8px;
-  font-size: 1.25rem;
-}
-.rp-age-box p {
-  margin: 0 0 18px;
-  font-size: 0.95rem;
-  line-height: 1.45;
-  color: rgba(255, 255, 255, 0.78);
-}
-.rp-age-row {
+.rp-wl-box {
+  width: min(100%, 440px);
+  margin: auto;
   display: grid;
-  gap: 10px;
+  justify-items: center;
+  gap: 22px;
+  color: #fff;
 }
-.rp-age-btn {
-  min-height: 52px;
-  padding: 12px 16px;
-  font: inherit;
-  font-weight: 700;
+.rp-wl-mas {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  filter: drop-shadow(0 10px 24px rgba(124, 92, 255, 0.55));
+  animation: rp-wl-bob 2.4s ease-in-out infinite;
+}
+.rp-welcome.ready .rp-wl-mas {
+  animation: none;
+}
+@keyframes rp-wl-bob {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rp-wl-mas {
+    animation: none;
+  }
+}
+.rp-wl-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* vòng tiến độ quanh linh vật: vòng đầy dần theo việc tải, vòng sáng nhỏ quay liên tục, tải xong thì vòng toả sáng */
+.rp-wl-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 172px;
+  height: 172px;
+}
+.rp-wl-ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+.rp-wl-ring circle {
+  fill: none;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+}
+.rp-wl-track {
+  stroke: rgba(255, 255, 255, 0.13);
+}
+.rp-wl-arc {
+  stroke: url(#rpWlG);
+  filter: drop-shadow(0 0 4px rgba(79, 209, 197, 0.8));
+  transition: stroke-dashoffset 0.55s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+.rp-wl-spin {
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 2;
+  stroke-dasharray: 10 280;
+  transform-origin: 50% 50%;
+  animation: rp-wl-turn 1.6s linear infinite;
+}
+@keyframes rp-wl-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.rp-welcome.ready .rp-wl-spin {
+  display: none;
+}
+.rp-welcome.ready .rp-wl-ring {
+  animation: rp-wl-glow 1.8s ease-in-out infinite;
+}
+@keyframes rp-wl-glow {
+  50% {
+    filter: drop-shadow(0 0 14px rgba(79, 209, 197, 0.85));
+    transform: scale(1.04);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rp-wl-spin,
+  .rp-welcome.ready .rp-wl-ring {
+    animation: none;
+  }
+}
+.rp-wl-ages {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.rp-wl-age {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 18px 8px 16px;
   color: #fff;
   cursor: pointer;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.12);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.08);
+  transition: transform 0.15s, background 0.2s, border-color 0.2s;
 }
-.rp-age-teen {
-  border-color: transparent;
-  background: linear-gradient(135deg, #7c5cff, #4f8bff);
+.rp-wl-face {
+  display: block;
+  width: 64px;
+  height: 64px;
 }
-.rp-age-btn:focus-visible {
+.rp-wl-age b {
+  font: 800 1.6rem/1 inherit;
+  letter-spacing: 0.02em;
+}
+.rp-wl-age[aria-checked="true"] {
+  transform: translateY(-3px);
+  border-color: #fff;
+  background: linear-gradient(145deg, #7c5cff, #4f8bff);
+  box-shadow: 0 12px 30px rgba(79, 139, 255, 0.45);
+}
+.rp-welcome.need-age .rp-wl-age {
+  animation: rp-wl-nudge 1.8s ease-in-out infinite;
+}
+@keyframes rp-wl-nudge {
+  50% {
+    border-color: rgba(255, 255, 255, 0.55);
+  }
+}
+.rp-welcome .rp-persona.bare {
+  width: 100%;
+  margin: 0;
+}
+.rp-welcome .rp-persona.bare .rp-persona-l {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  overflow: visible;
+  padding: 4px;
+}
+.rp-welcome .rp-pers {
+  justify-self: center;
+  width: 100%;
+  max-width: 64px;
+  aspect-ratio: 1;
+  min-height: 0;
+  padding: 4px;
+  justify-content: center;
+  border-radius: 50%;
+}
+.rp-welcome .rp-pers-av {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+}
+.rp-welcome .rp-pers-av:not([style]) {
+  padding: 22%;
+}
+.rp-welcome .rp-pers[aria-checked="true"] {
+  border-color: #fff;
+  background: rgba(157, 180, 255, 0.35);
+  box-shadow: 0 0 0 3px rgba(157, 180, 255, 0.45), 0 8px 20px rgba(0, 0, 0, 0.35);
+  transform: scale(1.08);
+}
+.rp-wl-go {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  margin-top: 26px; /* chừa chỗ cho vòng sóng, không đè lên thanh tiến độ */
+  color: #fff;
+  cursor: pointer;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8b6bff, #4f8bff 60%, #3fd0e0);
+  box-shadow: 0 14px 34px rgba(79, 139, 255, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.4), inset 0 -4px 10px rgba(30, 20, 120, 0.35);
+  animation: rp-wl-breathe 2s ease-in-out infinite;
+  transition: transform 0.15s;
+}
+/* hai vòng sóng lan ra so le + vệt sáng quét qua nút */
+.rp-wl-go::before,
+.rp-wl-go::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(143, 168, 255, 0.9);
+  pointer-events: none;
+  animation: rp-wl-ring 2s ease-out infinite;
+}
+.rp-wl-go::after {
+  animation-delay: 1s;
+}
+.rp-wl-go svg {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  margin-left: 5px;
+  filter: drop-shadow(0 2px 4px rgba(20, 10, 90, 0.45));
+}
+.rp-wl-go:not(:disabled):active {
+  transform: scale(0.94);
+}
+.rp-wl-go:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+  animation: none;
+  box-shadow: none;
+}
+.rp-wl-go:disabled::before,
+.rp-wl-go:disabled::after {
+  display: none;
+}
+@keyframes rp-wl-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 14px 34px rgba(79, 139, 255, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.4), inset 0 -4px 10px rgba(30, 20, 120, 0.35);
+  }
+  50% {
+    transform: scale(1.07);
+    box-shadow: 0 16px 46px rgba(79, 209, 229, 0.75), inset 0 2px 0 rgba(255, 255, 255, 0.5), inset 0 -4px 10px rgba(30, 20, 120, 0.3);
+  }
+}
+@keyframes rp-wl-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rp-wl-go,
+  .rp-wl-go::before,
+  .rp-wl-go::after,
+  .rp-welcome.need-age .rp-wl-age {
+    animation: none;
+  }
+}
+.rp-wl-age:focus-visible,
+.rp-welcome .rp-pers:focus-visible,
+.rp-wl-go:focus-visible {
   outline: 3px solid #fff;
-  outline-offset: 2px;
+  outline-offset: 3px;
+}
+@media (max-height: 640px) {
+  .rp-wl-mas {
+    width: 84px;
+    height: 84px;
+  }
+  .rp-wl-box {
+    gap: 14px;
+  }
+}
+/* cổng bắt đầu trong màn gọi (rp-gate.js): phủ mờ nhẹ, nút chơi tròn nằm dưới linh vật */
+.rp-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 900; /* trên mọi lớp của màn gọi (kể cả micro ở đáy) */
+  display: grid;
+  place-items: start center;
+  padding-top: 58dvh; /* ngay dưới linh vật, tránh nút micro ở đáy */
+  background: rgba(8, 6, 24, 0.38);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+.rp-gate-go {
+  margin: 0;
 }

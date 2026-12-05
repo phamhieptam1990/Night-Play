@@ -67,11 +67,14 @@ module.exports = async function (t) {
     t("reply đánh số qua bộ lọc ra: " + rep.slice(0, 30), o.ok && o.value.reply === rep, JSON.stringify(o));
   }
   for (const say of ["two", "2", "Two please", "number 3", "option one", "hai", "một", "số ba", "1", "to", "for"]) t("người học nói '" + say + "' qua lọc vào", F.checkInput(say).ok, JSON.stringify(F.checkInput(say)));
-  t("switch id kho được nhận", v({ switch: "interview" }).value.switch === "interview");
+  const vu = (o, userText) => V.validateTurn({ reply: "Hello!", tip_better: "", tip_why_vi: "", done: false, ...o }, { userText, turns: 1, maxTurns: 8 });
+  t("switch id kho được nhận khi người học muốn luyện", vu({ switch: "interview" }, "Let's practise a job interview").value.switch === "interview");
+  t("switch được nhận khi người học đồng ý lời mời", vu({ switch: "dayoff" }, "Yes, sure").value.switch === "dayoff");
+  t("switch BỊ BỎ khi người học chỉ nhắc chủ đề (lỗi: nhắc 'boss' là nhảy cảnh)", vu({ switch: "meeting" }, "I work as a designer, but my boss is very strict").value.switch === "" && vu({ switch: "dayoff" }, "What should I say to ask for a day off?").value.switch === "");
   t("switch id lạ / free-chat / không phải chuỗi bị bỏ", v({ switch: "hack" }).value.switch === "" && v({ switch: "free-chat" }).value.switch === "" && v({ switch: 5 }).value.switch === "");
   r = await mk(async () => ok({ switch: "interview" }))("/api/roleplay/turn", { scenarioId: "free-chat", lang: "en", userText: "I want to practise interviews", history: [{ r: "a", t: "Hi!" }] });
   t("turn trả switch", r.body.switch === "interview", JSON.stringify(r.body));
-  r = await mk(async () => ok({ switch: "interview" }))("/api/roleplay/turn", { scenarioId: "free-chat", lang: "en", userText: "hi", stream: true, history: [{ r: "a", t: "Hi!" }] });
+  r = await mk(async () => ok({ switch: "interview" }))("/api/roleplay/turn", { scenarioId: "free-chat", lang: "en", userText: "yes, let us do it", stream: true, history: [{ r: "a", t: "Hi!" }] });
   t("SSE done mang switch", /event: done[\s\S]*"switch":"interview"/.test(r.body), r.body);
   t("schema lượt có switch; prompt dặn đánh số bằng chữ + hiểu trả lời bằng số", P.TURN_SCHEMA.required.includes("switch") && /One, chat about anything/.test(sys) && /to\/too/.test(sys));
 

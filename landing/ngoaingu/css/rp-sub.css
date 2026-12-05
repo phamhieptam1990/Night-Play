@@ -20,6 +20,7 @@
 .rps-pg {
   display: block;
   grid-area: 1 / 1;
+  justify-self: center;   /* ô lưới tự co theo chữ (fit-content): câu ngắn nằm giữa một dòng, câu dài vẫn xuống dòng trong khung */
   word-spacing: 0.1em;   /* chừa chỗ cho từ đang đọc phóng 1.06 không dính từ bên cạnh */
 }
 .rps-w {
@@ -35,7 +36,7 @@
   position: relative;
   z-index: 0;
   transform-origin: 50% 62%;
-  transition: opacity 0.16s ease, transform 0.16s ease;
+  transition: opacity 0.16s ease, transform 0.16s ease, color 0.2s ease;
 }
 /* quầng sáng của từ đang đọc: lớp chữ trong suốt chỉ có bóng, nằm sau chữ; bật/tắt bằng opacity */
 .rps-t::before {
@@ -49,14 +50,15 @@
   transition: opacity 0.18s ease;
   pointer-events: none;
 }
+/* chữ chưa đọc lấy tông MÀU NỀN của cảnh (--m, pha nhẹ trắng để đủ tương phản trên kính tối), đọc rồi sáng dần (--t) và từ đang đọc trắng hẳn */
 .rps-k .rps-t {
-  opacity: 0.55;
+  color: color-mix(in srgb, var(--m) 78%, #fff);
 }
 .rps-k .rps-t.rd {
-  opacity: 0.8;
+  color: color-mix(in srgb, var(--t) 65%, #fff);
 }
 .rps-k .rps-t.on {
-  opacity: 1;
+  color: #fff;
   transform: scale(1.06);
 }
 .rps-k .rps-t.on::before {
@@ -64,6 +66,7 @@
 }
 .rps-pg.rps-rest .rps-t {
   opacity: 1;
+  color: #fff;
   transition-duration: 0.4s;
 }
 .rps-pg.rps-rest .rps-t::before {

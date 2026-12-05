@@ -60,9 +60,10 @@ export function buildCall(ui, canMic, lang) {
     state(s, inCall) {
       stage.dataset.st = s;
       card.classList.toggle("off", s === "speak" || s === "think");   // linh vật nói/nghĩ: ẩn thẻ + mic, nói xong tự hiện (giữ chỗ để không giật bố cục)
-      hint.textContent = inCall && canMic ? x.h1 : x.h0;
-      if (s === "think") return status.replaceChildren(dots, el("span", "rps-sr", x.think));   // ba chấm nhún thay chữ "Đang nghĩ…"
-      status.textContent = s === "idle" ? (canMic && !inCall ? x.tap : x.idle) : x[s];
+      hint.textContent = inCall && canMic ? x.h1 : "";   // chờ bấm micro: không hiện chữ "Bấm micro để nói" (nhãn nằm ở aria-label của nút micro)
+      /* dòng trạng thái KHÔNG hiện chữ (Đang nghe/nói/nghĩ, Đến lượt bạn): chỉ giữ cho trình đọc màn hình; trạng thái nhìn thấy qua linh vật, sóng và ba chấm */
+      const sr = el("span", "rps-sr", s === "idle" ? (canMic && !inCall ? x.tap : x.idle) : x[s]);
+      status.replaceChildren(...(s === "think" ? [dots, sr] : [sr]));
     },
     sub: subs,
     /* chữ người học: live=true -> đang nói (mờ nghiêng + con trỏ), finLen = phần đã chốt */
