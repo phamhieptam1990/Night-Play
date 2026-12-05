@@ -265,7 +265,7 @@ input[type=search].field::-webkit-search-cancel-button{-webkit-appearance:none}
 @media (max-width:520px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1000px) and (max-height:640px){.kpis{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media (max-width:640px){.site-foot .mark,#copy{display:none}.site-foot{padding:2px 12px}.site-foot nav a{padding:5px 0;font-size:12.5px}}
-#v-events:not([hidden]){overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:16px}#v-events>.card{flex:none}
+#v-events:not([hidden]),#v-aicodes:not([hidden]){overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:16px}#v-events>.card,#v-aicodes>.card{flex:none}
 .evnew h3,.evlist h3{margin:0 0 4px;font-size:16px}.evhint{margin:0 0 12px;color:var(--ink2);font-size:13px;line-height:1.4}
 .evform{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:14px}.evf{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--ink2)}.evf .field{width:100%;border-radius:10px;min-width:0;font-size:15px;color:var(--ink)}
 .evskinhd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.evcount{font-size:12px;color:var(--ink2)}.evskinhd .grow{flex:1}
@@ -345,6 +345,7 @@ input[type=search].field::-webkit-search-cancel-button{-webkit-appearance:none}
       <button class="tab" role="tab" id="tab-orders" data-tab="orders" aria-controls="v-orders" aria-selected="false" tabindex="-1" data-i18n="tabOrders"></button>
       <button class="tab" role="tab" id="tab-passes" data-tab="passes" aria-controls="v-passes" aria-selected="false" tabindex="-1" data-i18n="tabPasses"></button>
       <button class="tab" role="tab" id="tab-events" data-tab="events" aria-controls="v-events" aria-selected="false" tabindex="-1" data-i18n="tabEvents"></button>
+      <button class="tab" role="tab" id="tab-aicodes" data-tab="aicodes" aria-controls="v-aicodes" aria-selected="false" tabindex="-1">Mã AI</button>
     </nav>
     <button class="btn ico" id="moreBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tools" data-i18n-attr="aria-label:menu;title:menu"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></button>
     <div class="tools" id="tools">
@@ -503,6 +504,7 @@ input[type=search].field::-webkit-search-cancel-button{-webkit-appearance:none}
       </div>
       <div class="card evlist"><h3 data-i18n="evListTitle"></h3><div id="evList"></div></div>
     </section>
+    <section class="view" id="v-aicodes" role="tabpanel" aria-labelledby="tab-aicodes" hidden></section>
   </main>
 </div>
 <div id="dBack" hidden></div>
@@ -749,7 +751,7 @@ function setLang(l, save) {
 document.addEventListener("click", e => { const b = e.target.closest("[data-lang]"); if (b) setLang(b.dataset.lang, true); });
 
 /* ---------- tab ---------- */
-const TABS = ["overview", "review", "orders", "passes", "events"];
+const TABS = ["overview", "review", "orders", "passes", "events", "aicodes"];
 function selectTab(name, focus) {
   if (!TABS.includes(name)) name = "overview";
   tab = name;
@@ -763,6 +765,7 @@ function selectTab(name, focus) {
   if (location.hash.slice(1) !== name) history.replaceState(null, "", "#" + name);
   if (name === "overview") { if (stats) renderOverview(); }
   else if (name === "events") loadEvents();
+  else if (name === "aicodes") loadAiCodes();   // admin/ai-codes.js
   else loadList(curList());
 }
 document.querySelector("nav.tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) selectTab(b.dataset.tab); });
@@ -1223,6 +1226,7 @@ $("fMail").href = "mailto:" + ((window.SITE && SITE.email) || "");
 applyStatic();
 start();
 </script>
+<script src="ai-codes.js"></script>
 <script src="../shared/updated.js"></script>
 <script src="../shared/bars.js"></script>
 </body>

@@ -14,3 +14,10 @@
 .rp-plan-l { display: grid; gap: 3px; justify-items: start; }
 .rp-plan-tag { font-style: normal; font-size: 0.74rem; font-weight: 800; padding: 2px 8px; border-radius: 99px; color: #2a1a40; background: #ffd166; }
 .rp-plan-tier.rec { border-color: #ffd166; }
+.rp-code { margin-top: 16px; padding-top: 4px; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+.rp-code-row { display: flex; gap: 8px; margin-top: 8px; }
+.rp-code-in { flex: 1; min-width: 0; height: 46px; padding: 0 14px; font: 800 1.1rem/1 inherit; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; border: 2px solid rgba(255, 255, 255, 0.28); border-radius: 14px; background: rgba(255, 255, 255, 0.08); }
+.rp-code-in::placeholder { letter-spacing: 0; font-weight: 600; text-transform: none; color: rgba(255, 255, 255, 0.55); }
+.rp-code-in:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.rp-code-msg { margin-top: 8px; min-height: 1.2em; }
+.rp-code-msg.bad { color: #ffb4a8; }

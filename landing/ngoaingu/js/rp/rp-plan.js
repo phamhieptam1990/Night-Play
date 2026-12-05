@@ -3,6 +3,7 @@
 import { el } from "../learn/ui-parts.js";
 import { icon } from "../icons.js";
 import { readPass, isActive, passMinutes } from "./rp-pass.js";
+import { codeRow } from "./rp-code.js";
 
 let plans;
 const load = () => (plans = plans || fetch("/api/ngai/plans").then((r) => (r.ok ? r.json() : null)).then((j) => (j && j.on ? j.plans : null)).catch(() => null));
@@ -44,7 +45,7 @@ export async function openPlan({ t, ui, lim, auto }) {
   box.append(bar, el("p", "rp-mem-note", t("rp.timeLeft", { n: left(lim) })));
   if (pro && isActive(pass)) box.appendChild(el("p", "rp-mem-note", t("rp.planUntil", { d: new Date(pass.exp).toLocaleDateString(ui === "vi" ? "vi-VN" : "en-GB") })));
   const list = el("div", "rp-plan-list");
-  box.appendChild(list);
+  box.append(list, codeRow({ t, ui }));
   const ok = el("button", "rp-mem-btn main", t("rp.close"));
   ok.type = "button";
   ok.onclick = close;

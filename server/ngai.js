@@ -12,7 +12,8 @@ const PLANS_NGAI = {
   ngai120_year:  { amount: 1990000, days: 365, min: 120 }
 };
 const isNgaiPlan = p => String(p).startsWith("ngai");
-const minutesOfPlan = p => (PLANS_NGAI[p] ? PLANS_NGAI[p].min : p === "admin" ? 120 : 0);
+/* gói mua: tra bảng; gói cấp bằng mã sự kiện (server/ng-codes.js) tên "ngai<phút>_event" → đọc phút từ tên; "admin" = 120 */
+const minutesOfPlan = p => { const m = /^ngai(30|60|120)_event$/.exec(String(p)); return PLANS_NGAI[p] ? PLANS_NGAI[p].min : m ? +m[1] : p === "admin" ? 120 : 0; };
 const ms = x => (x ? new Date(x).getTime() : 0);
 
 module.exports = function install(d) {
