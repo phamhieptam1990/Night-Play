@@ -1,6 +1,7 @@
 /* Giọng cho hội thoại AI nhập vai: (1) hàng đợi đọc theo câu khi chữ đang stream, không đọc chồng; (2) "chế độ gọi": micro tự mở sau khi AI đọc xong,
    tự gửi khi người học im lặng, tạm tắt khi AI đang đọc. Logic tách câu/hàng đợi là hàm thuần (test: scripts/ngoaingu/test-rp-voice.js). */
 import * as Speech from "../learn/speech.js";
+import { segments } from "./rp-lang-seg.js";
 
 const END = /[.!?…]+["')\]”’]*(?=\s)|[。！？]+["')\]”’」』]*|\n+|:(?=\s+["“])/g;   // + dấu hai chấm trước ngoặc kép: tách "Bạn thử nói nhé:" (giọng Việt) khỏi câu Anh trong ngoặc (giọng Anh)
 const ABBR = /\b(?:mr|mrs|ms|dr|prof|st|sr|jr|vs|etc|no|e\.g|i\.e)\.$/i;
@@ -141,8 +142,6 @@ export function createSpeaker(say, on, timers) {
 
 const iOS = () => typeof navigator !== "undefined" && (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
 /* chế độ gọi chỉ khi có nhận dạng giọng và không phải Safari iOS (kém ổn định); còn lại: gõ chữ + đọc to */
-/* câu có chữ cái tiếng Việt có dấu → đọc bằng giọng Việt (AI song ngữ viết mỗi ngôn ngữ một câu riêng) */
-const VI_RE = /[ăâđêôơưáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]/i;
 export const canCall = () => Speech.canListen() && !iOS();
 const LOW = 0.6,
   MAX_TRY = 3,
@@ -165,6 +164,23 @@ export function createVoice(o) {
     heard = "";
   const blocked = () => !unlocked && typeof navigator !== "undefined" && !!navigator.userActivation && !navigator.userActivation.hasBeenActive;
   const mascot = () => o.onMascot && o.onMascot(stopMic ? "listen" : speaking ? "speak" : "think");
+  let chain = 0;   // số lượt đọc: câu cũ bị dừng/thay thì các đoạn còn lại của nó không được tự đọc tiếp
+  /* một câu có thể trộn Việt + Anh ("Itinerary là lịch trình."): đọc lần lượt từng đoạn bằng đúng giọng; phụ đề nhận charIndex đã cộng vị trí đoạn */
+  function speakSegs(text, rate, onend, h) {
+    const segs = segments(text, o.lang),
+      my = ++chain;
+    const play = (i) => {
+      const s = segs[i],
+        last = i === segs.length - 1;
+      return Speech.speak(s.text, s.lang, {
+        rate,
+        onstart: i === 0 && h ? h.start : undefined,
+        onboundary: h && h.boundary ? (ev) => h.boundary({ name: ev && ev.name, charIndex: ((ev && ev.charIndex) | 0) + s.at }) : undefined,
+        onend: () => my === chain && (last ? onend() : play(i + 1) || onend()),   // đoạn sau không có giọng: bỏ qua, coi như xong câu
+      });
+    };
+    return play(0);
+  }
   const speaker = createSpeaker(
     (text, rate, onend, h) => {
       const mute = o.muted && o.muted(),
@@ -178,11 +194,11 @@ export function createVoice(o) {
         setTimeout(onend, Math.max(500, (text.length * 75) / rate));
         return true;
       }
-      return Speech.speak(text, VI_RE.test(text) ? "vi" : o.lang, { rate, onend, onstart: h && h.start, onboundary: h && h.boundary });
+      return speakSegs(text, rate, onend, h);
     },
     {
       sent: (text, r) => o.sub && o.sub.startSpeak(text, { rate: Speech.rateOf ? Speech.rateOf(r) : r, lang: o.lang }),
-      stop: () => o.sub && o.sub.halt(),
+      stop: () => (chain++, o.sub && o.sub.halt()),
       state: (v) => {
         speaking = v;
         if (v) closeMic();

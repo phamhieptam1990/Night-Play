@@ -2,11 +2,26 @@
 /* Test logic tách câu + hàng đợi đọc (landing/ngoaingu/js/rp/rp-voice.js) bằng Node, không cần trình duyệt. Chạy: node scripts/ngoaingu/test-rp-voice.js */
 const fs = require("fs"), os = require("os"), path = require("path"), assert = require("assert");
 const src = fs.readFileSync(path.join(__dirname, "../../landing/ngoaingu/js/rp/rp-voice.js"), "utf8").replace(/import \* as Speech from "[^"]+";/, "const Speech = { canListen: () => false, speak: () => false, listen: () => () => {} };");
-const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "rpv-")), "rp-voice.mjs");
-fs.writeFileSync(f, src);
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), "rpv-")), f = path.join(dir, "rp-voice.mjs");
+fs.writeFileSync(f, src.replace("./rp-lang-seg.js", "./rp-lang-seg.mjs"));
+fs.copyFileSync(path.join(__dirname, "../../landing/ngoaingu/js/rp/rp-lang-seg.js"), path.join(dir, "rp-lang-seg.mjs"));
 let ok = 0;
 const t = (n, fn) => (fn(), ok++, console.log("  ✓ " + n));
-import(f).then(({ splitSentences: S, createSpeaker }) => {
+import(f).then(async ({ splitSentences: S, createSpeaker }) => {
+  const { segments: G } = await import(path.join(dir, "rp-lang-seg.mjs"));
+  const L = (x, tg = "en") => G(x, tg).map((s) => s.lang + ":" + s.text.trim());
+  t("câu thuần Anh → 1 đoạn en", () => assert.deepStrictEqual(L("Can I have a coffee, please?"), ["en:Can I have a coffee, please?"]));
+  t("câu thuần Việt → 1 đoạn vi", () => assert.deepStrictEqual(L("Bạn muốn uống gì nhỉ?"), ["vi:Bạn muốn uống gì nhỉ?"]));
+  t("Anh + Việt trong cùng câu", () => assert.deepStrictEqual(L("Itinerary là lịch trình."), ["en:Itinerary", "vi:là lịch trình."]));
+  t("Việt rồi Anh trong ngoặc kép", () => assert.deepStrictEqual(L('Bạn thử nói "Table for two" nhé.'), ["vi:Bạn thử nói", 'en:"Table for two"', "vi:nhé."]));
+  t("âm tiết Việt không dấu (cho, con) không bị tách sang giọng Anh", () => assert.deepStrictEqual(L("Bạn cho con mèo ăn nhé."), ["vi:Bạn cho con mèo ăn nhé."]));
+  t("từ trung tính đứng trước chữ Anh đi theo giọng Anh", () => assert.deepStrictEqual(L("Hãy nói no, thank you nhé."), ["vi:Hãy nói", "en:no, thank you", "vi:nhé."]));
+  t("các đoạn ghép lại đúng bằng câu gốc, at khớp vị trí", () => {
+    const x = 'Từ "apple" nghĩa là quả táo, còn "banana" là quả chuối.', g = G(x, "en");
+    assert.strictEqual(g.map((s) => s.text).join(""), x);
+    assert.ok(g.every((s) => x.slice(s.at, s.at + s.text.length) === s.text) && g[0].at === 0);
+  });
+  t("ngôn ngữ đang học là tiếng Nhật: chữ Nhật theo giọng ja", () => assert.deepStrictEqual(L("Bạn thử nói こんにちは nhé.", "ja"), ["vi:Bạn thử nói", "ja:こんにちは", "vi:nhé."]));
   t("tách câu thường, giữ phần dở", () => {
     const r = S("Hi there. How are you? I am", false);
     assert.deepStrictEqual(r.sents, ["Hi there.", "How are you?"]);
