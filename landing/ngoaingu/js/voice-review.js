@@ -1,8 +1,9 @@
 /* Trang nghe thử giọng AI: nạp review/voices/manifest.json (script sinh mẫu), hiện đủ các giọng VieNeu (lọc theo giới tính / vùng / phong cách), mỗi giọng có 1 câu Anh + 1 câu Việt,
    so với giọng máy hiện tại; chọn mức Ổn/Tạm/Không cho từng giọng, lưu vào máy, sao chép bản tổng hợp. Nội bộ. */
-const KEY = "ng-voice-review-2";
+const SET = new URLSearchParams(location.search).get("set") === "kokoro" ? "kokoro" : "vieneu";   // ?set=kokoro: bộ giọng Kokoro (tiếng Anh); mặc định VieNeu
+const KEY = "ng-voice-review-2" + (SET === "kokoro" ? "-kokoro" : "");
 const LEVELS = [["ok", "Ổn"], ["mid", "Tạm"], ["bad", "Không"]];
-const DIR = "/ngoaingu/review/voices/";
+const DIR = SET === "kokoro" ? "/ngoaingu/review/voices-kokoro/" : "/ngoaingu/review/voices/";
 const $ = (id) => document.getElementById(id);
 const mk = (tag, cls, txt) => {
   const e = document.createElement(tag);
@@ -60,9 +61,10 @@ function pick(id) {
   return box;
 }
 function clip(v, lang) {
-  const c = v.clips[lang],
-    wrap = mk("div", "clip");
-  wrap.appendChild(mk("small", "", lang === "vi" ? "Tiếng Việt" : "English"));
+  const c = v.clips[lang];
+  if (c === undefined) return null;   // bộ giọng không có ngôn ngữ này (Kokoro: chỉ tiếng Anh)
+  const wrap = mk("div", "clip");
+  wrap.appendChild(mk("small", "", { vi: "Tiếng Việt", en: "English", en2: "English · câu đồng cảm" }[lang] || lang));
   if (!c || c.error) {
     wrap.appendChild(mk("em", "", "lỗi tạo mẫu"));
     return wrap;
@@ -80,7 +82,7 @@ function card(v) {
     tags = mk("div", "tags");
   h.append(mk("b", "", (v.star ? "★ " : "") + v.name));
   [v.gender, "Giọng " + v.region, v.style, ...(v.f0 ? ["cao độ ~" + v.f0 + " Hz"] : [])].forEach((t) => tags.appendChild(mk("span", "tag", t)));
-  c.append(h, tags, clip(v, "en"), clip(v, "vi"), pick(v.id));
+  c.append(h, tags, ...["en", "en2", "vi"].map((k) => clip(v, k)).filter(Boolean), pick(v.id));
   return c;
 }
 function chips(key, label, values) {
@@ -119,16 +121,21 @@ async function init() {
   } catch (e) {}
   if (!man || !man.voices) {
     $("warn").hidden = false;
-    $("warn").textContent = "Chưa có tệp mẫu (review/voices/manifest.json). Chạy script sinh mẫu rồi tải lại trang.";
+    $("warn").textContent = "Chưa có tệp mẫu (" + DIR + "manifest.json). Chạy script sinh mẫu rồi tải lại trang.";
     return;
   }
   const uniq = (k) => [...new Set(man.voices.map((v) => v[k]))];
   const f = $("filters");
-  f.append(chips("gender", "Giới tính", uniq("gender")), chips("region", "Vùng", uniq("region")), chips("style", "Phong cách", uniq("style")), chips("vote", "Đã chọn", ["ok", "mid", "bad"]));
+  f.append(chips("gender", "Giới tính", uniq("gender")), chips("region", man.regionLabel || "Vùng", uniq("region")), chips("style", "Phong cách", uniq("style")), chips("vote", "Đã chọn", ["ok", "mid", "bad"]));
   f.querySelectorAll(".chips")[3].querySelectorAll("button").forEach((b, i) => i && (b.textContent = LEVELS[i - 1][1]));
-  $("ref").append(mk("span", "", "Câu mẫu · "), machine("en", man.en), machine("vi", man.vi));
+  $("ref").append(mk("span", "", "Câu mẫu · "), machine("en", man.en), ...(man.vi ? [machine("vi", man.vi)] : []));
   $("en").textContent = man.en;
-  $("vi").textContent = man.vi;
+  if (man.vi) $("vi").textContent = man.vi;
+  else $("viLine").hidden = true;
+  if (man.title) $("title").textContent = man.title;
+  if (man.note) $("note").innerHTML = "";
+  if (man.note) $("note").textContent = man.note;
+  document.querySelectorAll(".tabs a").forEach((a) => a.setAttribute("aria-current", String(a.dataset.set === SET)));
   draw();
   summary();
 }
