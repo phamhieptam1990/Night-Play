@@ -4,28 +4,29 @@ import { el } from "../learn/ui-parts.js";
 import { speak } from "../learn/speech.js";
 import { SPARK } from "./rp-svg.js";
 const KEY = "ng-rp-persona";
+/* [id, Việt, Anh, TÊN]: 9 bạn Mực Tí (họ Mực Tí), tên ngắn dễ đọc cho người học tiếng Anh. "Thân thiện" tên Buddy vì trò chuyện tự do của AI cũng xưng Buddy. */
 export const PERSONAS = [
-  ["buddy", "Thân thiện", "Friendly"],
-  ["cafe-order", "Vui vẻ", "Cheerful"],
-  ["new-friend", "Tò mò", "Curious"],
-  ["lost-toy", "Quan tâm", "Caring"],
-  ["shop-clothes", "Sành điệu", "Stylish"],
-  ["ask-way", "Năng động", "Energetic"],
-  ["pet-shop", "Hài hước", "Playful"],
-  ["school-lunch", "Ấm áp", "Warm"],
-  ["rainy-day", "Điềm tĩnh", "Calm"],
+  ["buddy", "Thân thiện", "Friendly", "Buddy"],
+  ["cafe-order", "Vui vẻ", "Cheerful", "Sunny"],
+  ["new-friend", "Tò mò", "Curious", "Quinn"],
+  ["lost-toy", "Quan tâm", "Caring", "Momo"],
+  ["shop-clothes", "Sành điệu", "Stylish", "Vivi"],
+  ["ask-way", "Năng động", "Energetic", "Zippy"],
+  ["pet-shop", "Hài hước", "Playful", "Jojo"],
+  ["school-lunch", "Ấm áp", "Warm", "Cocoa"],
+  ["rainy-day", "Điềm tĩnh", "Calm", "Misty"],
 ];
 /* câu chào ngắn của từng tính cách, đọc thành tiếng khi chạm avatar ở màn chào (cần thao tác người dùng nên không bị chặn autoplay) */
 const HELLO = {
   buddy: "Hi! I'm Buddy. Let's chat!",
-  "cafe-order": "Hey hey! I'm so happy to see you!",
-  "new-friend": "Oh, hi! Tell me, what are you into?",
-  "lost-toy": "Hello, I'm here for you. How are you today?",
-  "shop-clothes": "Hey there. Looking good today!",
-  "ask-way": "Hi! Come on, let's go, let's talk!",
-  "pet-shop": "Hi! Did you hear the one about the octopus?",
-  "school-lunch": "Hello, dear. Come in, make yourself at home.",
-  "rainy-day": "Hello. Take a breath. We have all the time.",
+  "cafe-order": "Hey hey! I'm Sunny, and I'm so happy to see you!",
+  "new-friend": "Oh, hi! I'm Quinn. Tell me, what are you into?",
+  "lost-toy": "Hello, I'm Momo, and I'm here for you. How are you today?",
+  "shop-clothes": "Hey there, I'm Vivi. Looking good today!",
+  "ask-way": "Hi! I'm Zippy. Come on, let's go, let's talk!",
+  "pet-shop": "Hi! I'm Jojo. Did you hear the one about the octopus?",
+  "school-lunch": "Hello, dear, I'm Cocoa. Come in, make yourself at home.",
+  "rainy-day": "Hello, I'm Misty. Take a breath. We have all the time.",
   "": "Hello! I'll pick a style for you.",
 };
 const RATE = { "cafe-order": 1.05, "ask-way": 1.05, "rainy-day": 0.8, "school-lunch": 0.85 };
@@ -56,7 +57,7 @@ export function personaRow(ui, t, bare) {   // bare: chỉ avatar, không chữ 
     const on = list.querySelector('[aria-checked="true"]');   // viên đang chọn luôn nằm trong tầm nhìn (hàng cuộn ngang)
     if (on) list.scrollTo({ left: on.offsetLeft - list.clientWidth / 2 + on.clientWidth / 2 });
   };
-  items.forEach(([id, vi, en]) => {
+  items.forEach(([id, vi, en, name]) => {
     const b = el("button", "rp-pers"),
       av = el("i", "rp-pers-av");
     b.type = "button";
@@ -64,9 +65,10 @@ export function personaRow(ui, t, bare) {   // bare: chỉ avatar, không chữ 
     b.setAttribute("role", "radio");
     if (id) av.style.backgroundImage = "url(/ngoaingu/assets/rp/" + id + ".svg)";
     else av.innerHTML = SPARK;   // SVG nội bộ, thay emoji
-    b.setAttribute("aria-label", ui === "vi" ? vi : en);
-    b.title = ui === "vi" ? vi : en;
-    bare ? b.append(av) : b.append(av, el("span", "", ui === "vi" ? vi : en));
+    const label = name ? name + " · " + (ui === "vi" ? vi : en) : ui === "vi" ? vi : en;   // "Sunny · Vui vẻ"
+    b.setAttribute("aria-label", label);
+    b.title = label;
+    bare ? b.append(av) : b.append(av, el("span", "", name || (ui === "vi" ? vi : en)));
     b.onclick = () => (setPersona(id), paint(), bare && speak(HELLO[id], "en", { rate: RATE[id] || 0.95 }));   // màn chào: nghe thử giọng/tính cách
     list.append(b);
   });
