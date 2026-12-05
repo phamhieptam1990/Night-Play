@@ -34,3 +34,8 @@ Ký hiệu: `[x]` xong · `[ ]` chưa · `[~]` đang làm · Cập nhật 2026-1
 - [ ] CHỦ SITE: chạy migration trên DB dev rồi thử route bằng gói dev: `npm run db:migrate:dev` — LƯU Ý DB dev hiện có 184 người dùng và đang thiếu CẢ 012 (sửa ràng buộc `orders`) LẪN 013; mình không tự chạy vì không chắc đây không phải dữ liệu thật. Nên tạo nhánh Neon để thử trước.
 - [ ] CHỦ SITE: duyệt hình biểu cảm (mục C) và nghe mẫu giọng VieNeu/Kokoro
 - [ ] Commit/push đã commit 369e5791 (chưa push); gói biểu cảm mặt + trang duyệt (sw v861) chưa commit
+
+## Chống spam / gọi API trực tiếp (2026-12-05)
+- [x] Token phiên có chữ ký + hết hạn 45 phút (server/roleplay-session.js, client rp-session.js): /turn và /report không token → 401. Xin token: đúng trang (Sec-Fetch-Site/Origin), thử thách 14 bit (~0,13–0,6 s, chạy trong màn chào), thử thách dùng một lần, 8 token/giờ/IP, mỗi token 30 lượt. Bộ thử 21 kiểm + thử thật (curl trần → 401/403).
+- [ ] CÒN HỞ (cần chủ site): kẻ cố tình giả trình duyệt (script tự đặt header + giải thử thách) vẫn xin được token, chỉ bị giới hạn 8 token/giờ/IP × 30 lượt. Chặn thật cần Cloudflare Turnstile (khoá site). Bản thân hạn mức theo IP/ngày + `ROLEPLAY_DAILY_CAP` (khuyên 300) + số dư Anthropic vẫn là lớp cuối.
+- [ ] Giới hạn theo thiết bị (không chỉ IP) và cảnh báo khi trần ngày đạt 80%

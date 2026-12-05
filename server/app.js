@@ -1196,7 +1196,7 @@ route("GET", /^\/api\/health$/, async () => {
 const learn = require("./learn")({ route, out, limited, noTable, db, readToken, deviceVerdict, ctxOf, bearerOf, issueToken, userIdForEmail: (c, e, create) => userIdForEmail(c, e, create), normEmail, validEmail, env });
 const ngai = require("./ngai")({ route, out, noTable, db, readToken, deviceVerdict, ctxOf, bearerOf, env });   // gói AI Ngoại Ngữ (NGAI=on mới bán)
 const ngMem = require("./ng-memory")({ route, out, noTable, db, readToken, deviceVerdict, bearerOf, ngai });   // bộ nhớ học tập của AI nhập vai (chỉ tóm tắt, gói AI còn hạn; docs/PLAN-NGOAINGU-AI-TRI-NHO-CAM-XUC.md)
-require("./roleplay")({ route, out, limited, env, ipHash }, { minutesOf: ngai.minutesOf, memory: ngMem });   // AI nhập vai luyện nói (Học thử ngay của Ngoại Ngữ); khoá ANTHROPIC_API_KEY; thiếu khoá hoặc ROLEPLAY_ENABLED=off thì báo fallback
+require("./roleplay")({ route, out, limited, env, ipHash, hmac }, { minutesOf: ngai.minutesOf, memory: ngMem });   // AI nhập vai luyện nói (Học thử ngay của Ngoại Ngữ); khoá ANTHROPIC_API_KEY; thiếu khoá hoặc ROLEPLAY_ENABLED=off thì báo fallback
 require("./parent-pw")({ route, out, db, limited, ipHash, sendMail, hmac, safeEq, normEmail, validEmail });   // đặt lại mật khẩu phụ huynh bằng mã email
 const events = require("./events")({ route, out, limited, hmac, safeEq, ipHash, adminGuard, noTable, b64u, db });
 async function handle({ method, pathname, query = new URLSearchParams(), headers = {}, bodyText = "", ip = "" }) {

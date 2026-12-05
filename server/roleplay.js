@@ -2,6 +2,7 @@
 /* AI NHẬP VAI luyện nói (Học thử ngay của Ngoại Ngữ): docs/PLAN-NGOAINGU-HOC-THU-AI-NHAP-VAI.md mục 4.2, 4.3, 4.5, 6.
    - Khoá chỉ từ env ANTHROPIC_API_KEY. Thiếu khoá / ROLEPLAY_ENABLED=off / hết trần chi phí / lỗi AI -> mã không-2xx kèm {fallback:true}
      để trình duyệt chuyển sang kịch bản cố định.
+   - TOKEN PHIÊN (roleplay-session.js): /turn và /report đòi header x-rp-session (xin qua GET+POST /api/roleplay/session, thử thách 14 bit, chỉ từ trình duyệt đúng trang); ROLEPLAY_SESSION=off để tắt khẩn cấp; ROLEPLAY_SESSION_CALLS (30 lượt/token), ROLEPLAY_SESSIONS_PER_HOUR (8 token/giờ/IP).
    - Env tuỳ chọn: ROLEPLAY_FREE_MINUTES (10 phút/ngày miễn phí; 1 phút ≈ ROLEPLAY_TURNS_PER_MIN=2 lượt, trần lượt/ngày/IP; gói trả phí truyền opts.minutesOf), ROLEPLAY_TURNS_PER_HOUR (30), ROLEPLAY_DAILY_CAP (3000 đơn vị/ngày; lượt=1, báo cáo=4).
    - Lọc nghiêm đầu vào/đầu ra (trẻ <13): roleplay-filter.js. Prompt: roleplay-prompts.js. Validator: roleplay-check.js.
    - KHÔNG lưu hội thoại; chỉ log số liệu ẩn danh (độ dài, độ trễ, mã). */
@@ -11,6 +12,7 @@ const P = require("./roleplay-prompts");
 const V = require("./roleplay-check");
 const { callClaude, streamClaude } = require("./roleplay-llm");
 const { turnEvents } = require("./roleplay-stream");
+const createSession = require("./roleplay-session");
 
 const S = require("./roleplay-scenes");
 /* lượt mở đầu CHỦ ĐỘNG (khi có bộ nhớ, ở trò chuyện tự do): AI tự bắt chuyện thay vì câu chào có sẵn. Chuỗi này do server tạo (tin cậy), không phải lời người học. */
@@ -53,7 +55,7 @@ const sse = (reply, final) => {
   return ev.join("");
 };
 
-module.exports = function install({ route, out, limited, env, ipHash }, opts = {}) {
+module.exports = function install({ route, out, limited, env, ipHash, hmac }, opts = {}) {
   const log = opts.log || ((o) => console.log(JSON.stringify(o)));
   const hash = ipHash || ((x) => x);
   const on = () => env("ROLEPLAY_ENABLED", "on") !== "off";
@@ -63,6 +65,11 @@ module.exports = function install({ route, out, limited, env, ipHash }, opts = {
   const llm = opts.llm || ((a) => callClaude({ key: key(), ...a }));
   const num = (k, d) => Math.max(1, +env(k, String(d)) || d);
   const day = () => new Date().toISOString().slice(0, 10);
+
+  /* token phiên (roleplay-session.js): chỉ bật khi có hmac (chạy thật); bộ thử không truyền hmac thì không đòi token */
+  const sess = createSession({ hmac, limited, env, hash, num });
+  sess.install(route, out);
+  const noSession = async (headers) => { const e = await sess.guard(headers); return e ? out(e === "session" ? 401 : 429, { fallback: true, error: e }) : null; };
 
   async function budget(units) {
     for (let i = 0; i < units; i++) if (await limited("rp:cap:" + day(), num("ROLEPLAY_DAILY_CAP", 3000), 86400000)) return false;
@@ -91,6 +98,8 @@ module.exports = function install({ route, out, limited, env, ipHash }, opts = {
   route("POST", /^\/api\/roleplay\/turn$/, async ({ body, ip, headers }) => {
     const t0 = Date.now(), why = ready();
     if (why) return fb(out, 503, why);
+    const ns = await noSession(headers);
+    if (ns) return ns;
     if (body.lang && body.lang !== "en") return out(400, { fallback: true, error: "lang" });
     const level = Object.hasOwn(P.LEVELS, body.level) ? body.level : "A2";
     const sc = pickScenario(body, level);
@@ -164,6 +173,8 @@ module.exports = function install({ route, out, limited, env, ipHash }, opts = {
   route("POST", /^\/api\/roleplay\/report$/, async ({ body, ip, headers }) => {
     const t0 = Date.now(), why = ready();
     if (why) return fb(out, 503, why);
+    const ns = await noSession(headers);
+    if (ns) return ns;
     const level = Object.hasOwn(P.LEVELS, body.level) ? body.level : "A2";
     const sc = pickScenario(body, level);
     if (!sc) return out(400, { fallback: true, error: "scenario" });

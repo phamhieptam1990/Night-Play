@@ -3,13 +3,21 @@
    Mã không phải 2xx (kèm {fallback:true}: 503 no_key/off/budget, 429 rate_limited/session_limit) hoặc 404/timeout → ném lỗi, giao diện chuyển sang kịch bản. */
 import { authHeaders } from "./rp-pass.js";
 import { isTeen } from "./rp-age.js";   // 13+ → server bỏ lọc nội dung
+import { sessionHeader, ensure as ensureSession } from "./rp-session.js";   // token phiên: gọi API không có token hợp lệ thì server từ chối
 import { forSend, set as saveMemory } from "./rp-memory.js";   // bộ nhớ học tập: gửi bản gọn kèm mỗi lượt, lưu bản mới server trả cuối phiên
 /* Gọi AI nhập vai (server/roleplay.js). Lỗi / hết hạn mức → ném lỗi để giao diện chuyển chế độ kịch bản. */
+/* gửi kèm token phiên; server báo 401 (token hỏng/hết hạn) thì xin token mới rồi thử lại đúng một lần */
+async function send(url, init) {
+  const go = () => fetch(url, { ...init, headers: { ...init.headers, ...sessionHeader() } });
+  let r = await go();
+  if (r.status === 401 && (await ensureSession(true))) r = await go();
+  return r;
+}
 export async function post(path, body) {
   const ctl = new AbortController(),
     to = setTimeout(() => ctl.abort(), 12000);
   try {
-    const r = await fetch("/api/roleplay/" + path, { method: "POST", headers: { "content-type": "application/json", ...authHeaders() }, body: JSON.stringify({ ...body, adult: isTeen(), memory: forSend() }), signal: ctl.signal });
+    const r = await send("/api/roleplay/" + path, { method: "POST", headers: { "content-type": "application/json", ...authHeaders() }, body: JSON.stringify({ ...body, adult: isTeen(), memory: forSend() }), signal: ctl.signal });
     if (!r.ok) throw new Error("http " + r.status);
     const j = await r.json();
     if (path === "report" && j && j.memory) saveMemory(j.memory);   // server gộp phiên vừa xong vào hồ sơ và trả bản mới
@@ -28,7 +36,7 @@ export async function postStream(path, body, onDelta) {
     to = setTimeout(() => ctl.abort(), 9000);
   };
   try {
-    const r = await fetch("/api/roleplay/" + path, { method: "POST", headers: { "content-type": "application/json", accept: "text/event-stream", ...authHeaders() }, body: JSON.stringify({ ...body, stream: true, adult: isTeen(), memory: forSend() }), signal: ctl.signal });
+    const r = await send("/api/roleplay/" + path, { method: "POST", headers: { "content-type": "application/json", accept: "text/event-stream", ...authHeaders() }, body: JSON.stringify({ ...body, stream: true, adult: isTeen(), memory: forSend() }), signal: ctl.signal });
     if (!r.ok) throw new Error("http " + r.status);
     if (!/event-stream/.test(r.headers.get("content-type") || "")) return await r.json();
     let fin = null,
