@@ -30,11 +30,11 @@ function pickScenario(body, level) {
   return null;
 }
 /* history từ trình duyệt KHÔNG tin được: lượt nào không qua lọc bị bỏ; xen kẽ user/assistant, bắt đầu bằng user */
-function cleanHistory(h) {
+function cleanHistory(h, adult) {
   const out = [];
   for (const x of (Array.isArray(h) ? h : []).slice(-16)) {
     const role = roleOf(x), raw = textOf(x).slice(0, 700);
-    const c = role === "user" ? F.checkInput(raw) : F.checkOutput(raw, "en");
+    const c = adult ? F.checkInputLite(raw) : role === "user" ? F.checkInput(raw) : F.checkOutput(raw, "en");
     if (!c.ok) continue;
     const last = out[out.length - 1];
     if (last && last.role === role) last.content += " " + c.text;
@@ -82,7 +82,8 @@ module.exports = function install({ route, out, limited, env, ipHash }, opts = {
     const who = hash(ip);
     if (await limited("rp:t:" + who, num("ROLEPLAY_TURNS_PER_HOUR", 30), 3600000)) return out(429, { fallback: true, error: "rate_limited" });
 
-    const hist = cleanHistory(body.history);
+    const adult = body.adult === true;   // người dùng tự chọn 13+ ở cửa chọn tuổi: bỏ lọc nội dung để phản hồi nhanh; dưới 13 / không rõ thì lọc chặt
+    const hist = cleanHistory(body.history, adult);
     let userText = body.userText;
     if (userText == null && hist.length && hist[hist.length - 1].role === "user") userText = hist.pop().content;   // tương thích cũ: lượt người học nằm cuối history
 
@@ -91,7 +92,7 @@ module.exports = function install({ route, out, limited, env, ipHash }, opts = {
       log({ rp: "opener", ms: Date.now() - t0 });
       return reply200(body, headers, { reply: sc.opener || "Hello! Shall we start?", done: false });
     }
-    const ci = F.checkInput(userText);
+    const ci = adult ? F.checkInputLite(userText) : F.checkInput(userText);
     if (!ci.ok) {
       if (ci.kind === "empty" || ci.kind === "too_long") return out(400, { fallback: true, error: ci.kind });
       log({ rp: "filtered_in", kind: ci.kind, ms: Date.now() - t0 });
@@ -110,21 +111,21 @@ module.exports = function install({ route, out, limited, env, ipHash }, opts = {
     if (wantsSse(body, headers) && llmStream) {   // stream thật: chữ đầu tới trình duyệt ngay khi câu đầu qua lọc; adapter đọc r.stream (xem app.js)
       let s;
       try {
-        s = await llmStream({ kind: "turn", system: P.turnSystem(sc, level), messages, schema: P.TURN_SCHEMA });
+        s = await llmStream({ kind: "turn", system: P.turnSystem(sc, level, adult), messages, schema: P.TURN_SCHEMA });
       } catch (e) {
         log({ rp: "turn_error", code: String((e && e.status) || (e && e.message) || "err").slice(0, 30), ms: Date.now() - t0 });
         return fb(out, 502, "ai_failed");
       }
-      return { status: 200, type: "text/event-stream; charset=utf-8", cancel: () => s.abort(), stream: turnEvents(s, { userText: ci.text, turns, maxTurns: P.MAX_TURNS, sc, t0, log }) };
+      return { status: 200, type: "text/event-stream; charset=utf-8", cancel: () => s.abort(), stream: turnEvents(s, { adult, userText: ci.text, turns, maxTurns: P.MAX_TURNS, sc, t0, log }) };
     }
     let res;
     try {
-      res = await llm({ kind: "turn", system: P.turnSystem(sc, level), messages, schema: P.TURN_SCHEMA });
+      res = await llm({ kind: "turn", system: P.turnSystem(sc, level, adult), messages, schema: P.TURN_SCHEMA });
     } catch (e) {
       log({ rp: "turn_error", code: String((e && e.status) || (e && e.message) || "err").slice(0, 30), ms: Date.now() - t0 });
       return fb(out, 502, "ai_failed");
     }
-    const v = V.validateTurn(res.obj, { userText: ci.text, turns, maxTurns: P.MAX_TURNS });
+    const v = V.validateTurn(res.obj, { userText: ci.text, turns, maxTurns: P.MAX_TURNS, adult });
     const u = res.usage || {};
     const met = { rp: "turn", ms: Date.now() - t0, inLen: ci.text.length, in: u.input_tokens, out: u.output_tokens, cacheRead: u.cache_read_input_tokens, cacheWrite: u.cache_creation_input_tokens };
     if (!v.ok) {   // đầu ra vi phạm (link, hỏi thông tin cá nhân, lạc ngôn ngữ...): thay bằng câu an toàn trong bối cảnh

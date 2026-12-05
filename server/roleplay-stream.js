@@ -54,6 +54,11 @@ async function* turnEvents(s, ctx) {
   };
   try {
     outer: for await (const piece of s.deltas) {
+      if (ctx.adult) {   // 13+: đẩy chữ ngay khi tới, không đợi hết câu, không lọc (chỉ giữ trần độ dài)
+        const room = F.MAX_REPLY - acc.length, t = scan.feed(piece).slice(0, Math.max(0, room));
+        if (t) { if (!first) first = Date.now() - ctx.t0; acc += t; yield ev("delta", { t }); }
+        continue;
+      }
       pend += scan.feed(piece);
       let m;
       while (!capped && (m = BOUND.exec(pend))) {
@@ -66,7 +71,7 @@ async function* turnEvents(s, ctx) {
     }
     if (blocked) s.abort();
     const res = blocked ? null : s.result();
-    const v = blocked ? { ok: false, kind: "reply_" + blocked } : V.validateTurn(res.obj, { userText: ctx.userText, turns: ctx.turns, maxTurns: ctx.maxTurns });
+    const v = blocked ? { ok: false, kind: "reply_" + blocked } : V.validateTurn(res.obj, { userText: ctx.userText, turns: ctx.turns, maxTurns: ctx.maxTurns, adult: ctx.adult });
     const u = (res && res.usage) || {};
     const met = { rp: "turn_stream", ms: Date.now() - ctx.t0, firstMs: first || undefined, in: u.input_tokens, out: u.output_tokens, cacheRead: u.cache_read_input_tokens, cacheWrite: u.cache_creation_input_tokens };
     if (!v.ok) {

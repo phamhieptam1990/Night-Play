@@ -7,15 +7,16 @@ const int100 = (v) => Math.max(0, Math.min(100, Math.round(Number(v) || 0)));
 const s = (v) => (typeof v === "string" ? v : "");
 
 /* trả {ok:true, value:{reply,tip?,done}} | {ok:false, kind} - kind báo lý do bị loại */
-function validateTurn(o, { userText, turns, maxTurns }) {
+function validateTurn(o, { userText, turns, maxTurns, adult }) {
   if (!o || typeof o !== "object" || typeof o.reply !== "string") return { ok: false, kind: "shape" };
-  const rep = F.checkOutput(o.reply.slice(0, 1200), "en");
+  const chk = adult ? F.checkOutputLite : (x) => F.checkOutput(x, "en");   // adult (13+): không lọc nội dung
+  const rep = chk(o.reply.slice(0, 1200));
   if (!rep.ok) return { ok: false, kind: "reply_" + rep.kind };
   let reply = rep.text;
   if (reply.length > F.MAX_REPLY) reply = reply.slice(0, F.MAX_REPLY).replace(/[^.!?]*$/, "").trim() || reply.slice(0, F.MAX_REPLY);
   let tip;
-  const b = F.checkOutput(s(o.tip_better || (o.tip && o.tip.better)).slice(0, 400), "en");
-  const w = F.checkAux(s(o.tip_why_vi || (o.tip && (o.tip.why_vi || o.tip.why))).slice(0, 400));
+  const b = chk(s(o.tip_better || (o.tip && o.tip.better)).slice(0, 400));
+  const w = (adult ? F.checkOutputLite : F.checkAux)(s(o.tip_why_vi || (o.tip && (o.tip.why_vi || o.tip.why))).slice(0, 400));
   if (b.ok && w.ok && b.text.length <= 200 && b.text.toLowerCase() !== String(userText || "").toLowerCase()) tip = { better: b.text, why_vi: w.text.slice(0, 160), why: w.text.slice(0, 160) };
   return { ok: true, value: { reply, tip, done: o.done === true || turns >= maxTurns, switch: cleanSwitch(o.switch) } };
 }

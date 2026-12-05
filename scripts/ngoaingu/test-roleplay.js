@@ -125,6 +125,19 @@ const t = (name, cond, extra) => {
   await require("./test-roleplay-scenes")(t);
   await require("./test-roleplay-stream")(t);
   console.log("stream: đã chạy ca thử stream");
+  /* 13+ (adult:true): bỏ lọc nội dung nhưng vẫn cắt HTML + giới hạn độ dài; dưới 13 / không cờ: lọc như cũ */
+  {
+    let calls = 0;
+    const ha = harness({ env: { ANTHROPIC_API_KEY: "x" }, llm: async () => (calls++, okTurn({ reply: "That is a stupid idea, but fine. Go on?" })) });
+    const kid = await ha.call("/api/roleplay/turn", { ...base, userText: "you are stupid" });
+    t("kid: lọc từ xấu trước LLM", kid.body.filtered === "badword" && calls === 0, JSON.stringify(kid.body));
+    const teen = await ha.call("/api/roleplay/turn", { ...base, adult: true, userText: "you are stupid" });
+    t("13+: qua thẳng LLM, không lọc", teen.status === 200 && !teen.body.filtered && calls === 1 && /stupid idea/.test(teen.body.reply), JSON.stringify(teen.body));
+    const html = await ha.call("/api/roleplay/turn", { ...base, adult: true, userText: "<b>hi</b> there" });
+    t("13+: vẫn bỏ thẻ HTML", html.status === 200 && !html.body.filtered, JSON.stringify(html.body));
+    const long = await ha.call("/api/roleplay/turn", { ...base, adult: true, userText: "a ".repeat(400) });
+    t("13+: vẫn chặn quá dài", long.status === 400);
+  }
   console.log(fail ? "✗ " + fail + " lỗi, " + pass + " đạt" : "✓ tất cả đạt (" + pass + " kiểm)");
   process.exit(fail ? 1 : 0);
 })();

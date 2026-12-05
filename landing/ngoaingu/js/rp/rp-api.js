@@ -2,12 +2,13 @@
    POST /api/roleplay/report {scenarioId,lang,level,history,pronunciation?} → {scores,mistakes,newWords,betterVersion,summary_vi}.
    Mã không phải 2xx (kèm {fallback:true}: 503 no_key/off/budget, 429 rate_limited/session_limit) hoặc 404/timeout → ném lỗi, giao diện chuyển sang kịch bản. */
 import { authHeaders } from "./rp-pass.js";
+import { isTeen } from "./rp-age.js";   // 13+ → server bỏ lọc nội dung
 /* Gọi AI nhập vai (server/roleplay.js). Lỗi / hết hạn mức → ném lỗi để giao diện chuyển chế độ kịch bản. */
 export async function post(path, body) {
   const ctl = new AbortController(),
     to = setTimeout(() => ctl.abort(), 12000);
   try {
-    const r = await fetch("/api/roleplay/" + path, { method: "POST", headers: { "content-type": "application/json", ...authHeaders() }, body: JSON.stringify(body), signal: ctl.signal });
+    const r = await fetch("/api/roleplay/" + path, { method: "POST", headers: { "content-type": "application/json", ...authHeaders() }, body: JSON.stringify({ ...body, adult: isTeen() }), signal: ctl.signal });
     if (!r.ok) throw new Error("http " + r.status);
     return await r.json();
   } finally {
@@ -24,7 +25,7 @@ export async function postStream(path, body, onDelta) {
     to = setTimeout(() => ctl.abort(), 9000);
   };
   try {
-    const r = await fetch("/api/roleplay/" + path, { method: "POST", headers: { "content-type": "application/json", accept: "text/event-stream", ...authHeaders() }, body: JSON.stringify({ ...body, stream: true }), signal: ctl.signal });
+    const r = await fetch("/api/roleplay/" + path, { method: "POST", headers: { "content-type": "application/json", accept: "text/event-stream", ...authHeaders() }, body: JSON.stringify({ ...body, stream: true, adult: isTeen() }), signal: ctl.signal });
     if (!r.ok) throw new Error("http " + r.status);
     if (!/event-stream/.test(r.headers.get("content-type") || "")) return await r.json();
     let fin = null,

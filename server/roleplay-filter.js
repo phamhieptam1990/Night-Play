@@ -107,6 +107,20 @@ function checkAux(s) {
   return { ok: true, text };
 }
 
+/* Chế độ 13+: chỉ làm sạch HTML/điều khiển + giới hạn độ dài, KHÔNG lọc nội dung (để phản hồi nhanh, hội thoại tự nhiên) */
+function checkInputLite(s) {
+  if (typeof s !== "string") return { ok: false, kind: "empty" };
+  if (s.length > MAX_USER * 2) return { ok: false, kind: "too_long" };
+  const { text } = sanitize(s);
+  if (!text) return { ok: false, kind: "empty" };
+  if (text.length > MAX_USER) return { ok: false, kind: "too_long" };
+  return { ok: true, text };
+}
+const checkOutputLite = (s) => {
+  const { text } = sanitize(s);
+  return text ? { ok: true, text } : { ok: false, kind: "empty" };
+};
+
 /* câu thay thế an toàn, kéo người học về bối cảnh (không gọi LLM) */
 const REDIRECT = {
   default: "Let's get back to our scene.",
@@ -136,4 +150,4 @@ function redirect(kind, sceneLine) {
   return { reply: (base + line).slice(0, MAX_REPLY), note_vi: REDIRECT_VI[kind] || REDIRECT_VI.default };
 }
 
-module.exports = { MAX_USER, MAX_REPLY, norm, sanitize, checkInput, checkOutput, checkAux, redirect };
+module.exports = { MAX_USER, MAX_REPLY, norm, sanitize, checkInput, checkInputLite, checkOutput, checkOutputLite, checkAux, redirect };

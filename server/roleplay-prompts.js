@@ -3,6 +3,7 @@
    khối 1 (luật chung, giống mọi phiên) và khối 2 (bối cảnh + trình độ). Không chèn giờ/ID ngẫu nhiên vào đây. */
 
 const SC = require("./roleplay-scenes");
+const adultRules = require("./roleplay-prompts-adult");
 const LEVELS = {
   A1: { words: 12, label: "CEFR A1: very simple, common words, ONE short sentence (max 12 words), present tense" },
   A2: { words: 20, label: "CEFR A2: simple everyday words, 1-2 short sentences (max 20 words)" },
@@ -47,8 +48,9 @@ Never exceed ${lv.words} words in "reply".
 </scene>`;
 }
 /* system dạng mảng khối (cache_control ở cuối mỗi khối ổn định) */
-const turnSystem = (sc, level) => [
-  { type: "text", text: RULES, cache_control: { type: "ephemeral" } },
+const ADULT_RULES = adultRules(SC.catalog(), MAX_TURNS);   // 13+ (Ngoại Ngữ): giọng tự nhiên, thoải mái hơn; dưới 13 dùng RULES chặt
+const turnSystem = (sc, level, adult) => [
+  { type: "text", text: adult ? ADULT_RULES : RULES, cache_control: { type: "ephemeral" } },
   { type: "text", text: sceneBlock(sc, level), cache_control: { type: "ephemeral" } },
 ];
 
