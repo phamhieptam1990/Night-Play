@@ -1,0 +1,51 @@
+# Kế hoạch: giọng đọc thật cho Học thử (Ngoại Ngữ)
+
+Cập nhật: 2026-12-05 · Trạng thái: **ĐÃ CHỌN GIỌNG TIẾNG ANH, CHƯA LÀM** · Liên quan: docs/PLAN-NGOAINGU-AI-TRI-NHO-CAM-XUC.md, docs/CHECKLIST-NGOAINGU-AI-TRI-NHO.md
+
+## 1. Giọng đã duyệt (chủ site nghe ở /ngoaingu/review/voice.html?set=kokoro, 2026-12-05)
+Kokoro-82M (Apache-2.0, CPU), chọn "Ổn" 7 giọng (số đo: F0 = cao độ trung bình, lấy từ librosa.yin, chỉ là gợi ý):
+| Giọng | Giới/vùng | F0 | Độ sáng |
+|---|---|---|---|
+| af_heart | Nữ Mỹ | 199 Hz | 2828 |
+| af_bella | Nữ Mỹ | 203 Hz | 3195 |
+| af_sarah | Nữ Mỹ | 195 Hz | 3002 |
+| bf_alice | Nữ Anh | 222 Hz | 2452 |
+| am_adam | Nam Mỹ | 124 Hz | 2388 |
+| am_fenrir | Nam Mỹ | 134 Hz | 2662 |
+| am_liam | Nam Mỹ | 122 Hz | 2307 |
+**CHƯA nhận kết quả duyệt VieNeu (tiếng Việt)** — chờ chủ site dán kết quả tab VieNeu. Chưa chọn giọng "giống thỏ"/dễ thương.
+
+## 2. Đề xuất gán giọng cho 9 tính cách (rp-persona.js) — DỰA TRÊN SỐ ĐO, CHƯA NGHE, chủ site chỉnh được
+| Tính cách (id) | Giọng |
+|---|---|
+| Thân thiện (buddy, mặc định) | af_heart |
+| Vui vẻ (cafe-order) | af_bella |
+| Tò mò (new-friend) | am_fenrir |
+| Quan tâm (lost-toy) | af_sarah |
+| Sành điệu (shop-clothes) | bf_alice |
+| Năng động (ask-way) | am_adam |
+| Hài hước (pet-shop) | am_liam |
+| Ấm áp (school-lunch) | af_sarah |
+| Điềm tĩnh (rainy-day) | am_liam |
+Dùng chung 2 giọng cho 4 tính cách vì chỉ chọn được 7 giọng; có thể thêm bớt khi chủ site duyệt tiếp.
+
+## 3. Kiến trúc đề xuất
+- **Dịch vụ TTS riêng trên VPS CPU** (Linux): Kokoro (en) và VieNeu (vi) sau một API HTTP nhỏ `POST /tts {voice,text,lang}` → wav/mp3. KHÔNG chạy được trên Cloudflare Worker.
+- **Cổng trong Worker** `/api/roleplay/tts`: bắt buộc token phiên (cùng cơ chế /turn), giới hạn độ dài ≤ 300 ký tự + tần suất, **cache theo hash(voice+lang+text)** ở R2/KV (cùng câu lần sau miễn phí), trả `audio/mpeg`.
+- **Trình duyệt**: hàng đợi đọc (rp-voice.js) gọi cổng theo từng câu, phát bằng `Audio`; lỗi/chậm > 2 s → **lui về giọng máy** (speechSynthesis) như hiện nay; phụ đề karaoke ước lượng theo thời lượng (không có sự kiện từng từ).
+- Cảm xúc: Kokoro/VieNeu KHÔNG có nút cảm xúc; chỉ chênh nhẹ tốc độ theo `mood` (không đổi cao độ) + nét mặt linh vật gánh phần còn lại.
+
+## 4. Việc phải xử lý trước khi làm
+- [ ] **VPS**: chủ site chốt thuê (cỡ 5–10 USD/tháng, chi phí cố định) hay phương án khác.
+- [ ] **espeak-ng**: gói espeakng-loader KHÔNG chạy trên macOS/Python 3.14 (đã thử). Trên VPS Linux cần kiểm riêng (cài espeak-ng hệ thống hoặc Python 3.11/3.12). Mẫu hiện tại tạo bằng âm vị viết sẵn cho 2 câu cố định → **chưa kiểm Kokoro với câu bất kỳ**.
+- [ ] **Giấy phép**: Kokoro Apache-2.0 nhưng espeak-ng là GPL-3 → cân nhắc trước khi chạy thương mại (hoặc dùng bộ G2P khác như misaki + từ điển, cần kiểm).
+- [ ] Độ trễ: đo thời gian tạo 1 câu trên VPS thật (máy Mac Apple: Kokoro ~0,4–0,7 s/câu 4 s âm thanh; VPS yếu hơn).
+- [ ] Giọng tiếng Việt: VieNeu v3 Turbo (đã có 26 giọng + biến thể nâng tông); chờ chủ site duyệt.
+
+## 5. Checklist
+- [x] Duyệt giọng tiếng Anh (Kokoro) — 7 giọng
+- [ ] Duyệt giọng tiếng Việt (VieNeu) — chờ kết quả
+- [ ] Chốt VPS + kiểm espeak-ng trên Linux
+- [ ] Dịch vụ TTS (Kokoro + VieNeu) trên VPS + cổng /api/roleplay/tts có cache + token phiên
+- [ ] Gắn vào rp-voice.js (phát theo câu, lui về giọng máy), gán giọng theo tính cách
+- [ ] Đo độ trễ vòng nói→nghe; kiểm Safari iOS (phát Audio cần cử chỉ người dùng — đã có cổng bắt đầu)
