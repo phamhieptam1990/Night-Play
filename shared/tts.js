@@ -42,7 +42,18 @@
   var DG = { ch: "chờ", gh: "gờ", gi: "giờ", kh: "khờ", ng: "ngờ", ngh: "ngờ", nh: "nhờ", ph: "phờ", qu: "quờ", th: "thờ", tr: "trờ" };
   function viFix(t) {
     t = String(t).replace(/(^|[^A-Za-z\u00C0-\u1EF9])(ngh|ch|gh|gi|kh|ng|nh|ph|qu|th|tr)(?![A-Za-z\u00C0-\u1EF9])/gi, function (m, a, d) { return a + DG[d.toLowerCase()]; });
-    return t.replace(/\s*\+\s*/g, " cộng ").replace(/\s+cộng\s+/g, ", cộng, ");
+    t = t.replace(/\s*\+\s*/g, " cộng ").replace(/\s+cộng\s+/g, ", cộng, ");
+    return babyFix(t);
+  }
+  /* Giọng máy đọc sai từ "bé" (ra "bớ") trên mọi máy: "bé" chỉ em nhỏ → đọc "em" (cùng 2 ký tự nên phụ đề karaoke không lệch). GIỮ NGUYÊN khi "bé" nghĩa là NHỎ
+     ("số bé nhất", "từ bé đến lớn", "bé xíu", "to hay bé"). Cùng quy tắc với learn/voice.js (spoken); áp hai lần không sao. */
+  function babyFix(text) {
+    return text.replace(/(^|[^A-Za-z\u00C0-\u1EF9])([Bb])é(?![A-Za-z\u00C0-\u1EF9])/g, function (m, a, b, off) {
+      var after = text.slice(off + m.length, off + m.length + 9).trim(), before = text.slice(Math.max(0, off - 7), off + a.length);
+      if (/^(xíu|nhỏ|tí|bỏng|hơn|nhất|quá|con|gái|trai|xinh|như|lắm)(?![A-Za-z\u00C0-\u1EF9])/.test(after) || /(^|[^A-Za-z\u00C0-\u1EF9])(em|số|hình|cái|chiếc|quả|to|nhỏ|con) $/.test(before)) return m;
+      if (/(lớn|to\b|nhỏ|dài|ngắn|nặng|nhẹ|cao|thấp|nhiều|ít|dần|giảm|tăng)/i.test(text.slice(Math.max(0, off - 16), off + m.length + 16).replace(m, " "))) return m;
+      return a + (b === "B" ? "Em" : "em");
+    });
   }
   function speak(text, o) {
     o = o || {}; text = String(text == null ? "" : text); var lang = norm(o.lang);
@@ -59,5 +70,5 @@
   }
   function setVoice(lang, uri) { var o = prefs(); lang = norm(lang); if (uri) o[lang] = uri; else delete o[lang]; savePrefs(o); }
   function setRate(r) { var o = prefs(); r = +r; if (r === 1 || !(r >= .7 && r <= 1.3)) delete o.rate; else o.rate = r; savePrefs(o); }
-  root.NPTTS = { viFix: viFix, speak: speak, cancel: cancel, pickVoice: pickVoice, voices: voices, prefs: prefs, setVoice: setVoice, setRate: setRate, rate: rate, reset: function () { savePrefs({}); }, score: score, langOf: langOf };
+  root.NPTTS = { viFix: viFix, babyFix: babyFix, speak: speak, cancel: cancel, pickVoice: pickVoice, voices: voices, prefs: prefs, setVoice: setVoice, setRate: setRate, rate: rate, reset: function () { savePrefs({}); }, score: score, langOf: langOf };
 })(window);
