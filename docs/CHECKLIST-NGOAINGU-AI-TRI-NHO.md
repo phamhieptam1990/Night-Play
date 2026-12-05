@@ -52,4 +52,5 @@ Ký hiệu: `[x]` xong · `[ ]` chưa · `[~]` đang làm · Cập nhật 2026-1
 - [ ] CHỦ SITE: tạo widget Turnstile (Cloudflare → Turnstile → Add widget, domain nightplay.vn, chế độ Managed), rồi đặt TURNSTILE_SITEKEY (Text) + TURNSTILE_SECRET (Secret) ở Worker và deploy. Chưa đặt = chỉ còn PoW + giới hạn.
 
 ## Trang nghe thử giọng (2026-12-05)
-- [x] /ngoaingu/review/voice.html: so giọng máy hiện tại với 4 giọng VieNeu (Minh Quân, Trúc Ly, Mai Anh, Adam) × 4 câu (2 Anh, 2 Việt); chọn Ổn/Tạm/Không, sao chép kết quả. Mẫu .wav (6 MB) sinh bằng scratchpad/vieneu/gen.py vào landing/ngoaingu/review/voice/ và KHÔNG commit (.gitignore) → chỉ nghe được trên server local của máy này.
+- [x] /ngoaingu/review/voice.html: ĐỦ 26 giọng VieNeu (nam/nữ, Bắc/Trung/Nam, 5 phong cách) × 1 câu Anh + 1 câu Việt, so với giọng máy hiện tại; lọc theo giới tính/vùng/phong cách/đã chọn; chọn Ổn/Tạm/Không; sao chép kết quả. Mẫu .wav (18 MB) sinh bằng scratchpad/vieneu/gen_all.py vào landing/ngoaingu/review/voices/ và KHÔNG commit (.gitignore) → chỉ nghe được trên server local của máy này.
+- [ ] Giọng Kokoro (tiếng Anh) chưa có mẫu: cần cài kokoro-onnx + tải mô hình (~340 MB)

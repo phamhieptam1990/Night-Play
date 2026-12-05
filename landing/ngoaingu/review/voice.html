@@ -10,10 +10,12 @@
 <body>
 <main>
   <h1>Nghe thử giọng AI (Học thử)</h1>
-  <p class="note">So <b>giọng máy hiện tại</b> (do trình duyệt/thiết bị của bạn đọc) với <b>giọng VieNeu v3 Turbo</b> (mô hình mở, giấy phép Apache-2.0, chạy trên CPU). Bấm ▶ để nghe, chọn mức bạn thấy ổn cho từng giọng, cuối trang bấm "Sao chép kết quả" rồi gửi cho mình. Trang nội bộ, chưa công khai.</p>
+  <p class="note">Đủ <b>26 giọng VieNeu v3 Turbo</b> (mô hình mở, Apache-2.0, chạy CPU): nam/nữ, giọng Bắc/Trung/Nam, nhiều phong cách. Mỗi giọng có một câu <b>tiếng Anh</b> và một câu <b>tiếng Việt</b>. Bấm ▶ để nghe, chọn Ổn / Tạm / Không cho từng giọng, cuối trang bấm "Sao chép kết quả" rồi gửi cho mình. Trang nội bộ.</p>
   <p class="warn" id="warn" hidden></p>
-  <div class="bar"><button id="stop" type="button">Dừng tất cả</button><button id="copy" type="button">Sao chép kết quả</button><span id="msg" role="status"></span></div>
-  <div id="list"></div>
+  <section class="refbox"><div id="ref" class="ref"></div><p class="line"><span class="tag">EN</span><span id="en"></span></p><p class="line"><span class="tag">VI</span><span id="vi"></span></p></section>
+  <div id="filters" class="filters"></div>
+  <div class="bar"><button id="stop" type="button">Dừng tất cả</button><button id="copy" type="button">Sao chép kết quả</button><span id="count"></span><span id="msg" role="status"></span></div>
+  <div id="list" class="vgrid"></div>
   <section class="summary"><h2>Kết quả của bạn</h2><pre id="sum">Chưa chọn gì.</pre></section>
 </main>
 <script type="module" src="/ngoaingu/js/voice-review.js"></script>

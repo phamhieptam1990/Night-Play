@@ -73,7 +73,7 @@ function serveStatic(req, res, pathname) {
       const tag = `<script>new EventSource("/__reload").onmessage=()=>location.reload()</script>`;
       buf = Buffer.from(String(buf).replace(/<\/body>/i, tag + "</body>"));
     }
-    res.writeHead(200, { "Content-Type": MIME[path.extname(file)] || "application/octet-stream", "X-Content-Type-Options": "nosniff" });
+    res.writeHead(200, { "Content-Type": MIME[path.extname(file)] || "application/octet-stream", "Content-Length": buf.length, "X-Content-Type-Options": "nosniff" });   // Content-Length: để âm thanh biết thời lượng + tua được
     res.end(buf);
   });
 }

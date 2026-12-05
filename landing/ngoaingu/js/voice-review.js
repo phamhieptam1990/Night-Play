@@ -1,6 +1,8 @@
-/* Trang nghe thử giọng AI: nạp review/voice/manifest.json (do script sinh mẫu), hiện từng câu với giọng máy hiện tại + các giọng VieNeu, lưu lựa chọn vào máy, sao chép bản tổng hợp. Nội bộ. */
-const KEY = "ng-voice-review";
+/* Trang nghe thử giọng AI: nạp review/voices/manifest.json (script sinh mẫu), hiện đủ các giọng VieNeu (lọc theo giới tính / vùng / phong cách), mỗi giọng có 1 câu Anh + 1 câu Việt,
+   so với giọng máy hiện tại; chọn mức Ổn/Tạm/Không cho từng giọng, lưu vào máy, sao chép bản tổng hợp. Nội bộ. */
+const KEY = "ng-voice-review-2";
 const LEVELS = [["ok", "Ổn"], ["mid", "Tạm"], ["bad", "Không"]];
+const DIR = "/ngoaingu/review/voices/";
 const $ = (id) => document.getElementById(id);
 const mk = (tag, cls, txt) => {
   const e = document.createElement(tag);
@@ -8,7 +10,9 @@ const mk = (tag, cls, txt) => {
   if (txt != null) e.textContent = txt;
   return e;
 };
-let votes = {};
+let votes = {},
+  man = null,
+  flt = { gender: "", region: "", style: "", vote: "" };
 try {
   votes = JSON.parse(localStorage.getItem(KEY) || "{}") || {};
 } catch (e) {}
@@ -21,9 +25,23 @@ const stopAll = () => {
   document.querySelectorAll("audio").forEach((a) => a.pause());
   if (window.speechSynthesis) speechSynthesis.cancel();
 };
-/* chỉ một âm thanh phát một lúc */
-document.addEventListener("play", (e) => document.querySelectorAll("audio").forEach((a) => a !== e.target && a.pause()), true);
+document.addEventListener("play", (e) => document.querySelectorAll("audio").forEach((a) => a !== e.target && a.pause()), true);   // chỉ một âm thanh phát một lúc
 
+function machine(lang, text) {
+  const b = mk("button", "play", "▶ " + (lang === "vi" ? "Máy đọc câu Việt" : "Máy đọc câu Anh"));
+  b.type = "button";
+  b.onclick = () => {
+    stopAll();
+    if (!window.speechSynthesis) return;
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang === "vi" ? "vi-VN" : "en-US";
+    const v = speechSynthesis.getVoices().find((x) => x.lang.replace("_", "-").toLowerCase().startsWith(lang));
+    if (v) u.voice = v;
+    u.rate = 0.95;
+    speechSynthesis.speak(u);
+  };
+  return b;
+}
 function pick(id) {
   const box = mk("div", "pick");
   LEVELS.forEach(([k, label]) => {
@@ -40,68 +58,82 @@ function pick(id) {
   });
   return box;
 }
-function machine(line) {
-  const row = mk("div", "row"),
-    who = mk("div", "who", "Giọng máy hiện tại");
-  who.appendChild(mk("small", "", "trình duyệt / thiết bị của bạn"));
-  const b = mk("button", "play", "▶ Nghe");
-  b.type = "button";
-  b.onclick = () => {
-    stopAll();
-    if (!window.speechSynthesis) return;
-    const u = new SpeechSynthesisUtterance(line.text);
-    u.lang = line.lang === "vi" ? "vi-VN" : "en-US";
-    const v = speechSynthesis.getVoices().find((x) => x.lang.replace("_", "-").toLowerCase().startsWith(u.lang.toLowerCase().slice(0, 2)));
-    if (v) u.voice = v;
-    u.rate = 0.95;
-    speechSynthesis.speak(u);
-  };
-  row.append(who, b, pick("machine-" + line.id));
-  return row;
+function clip(v, lang) {
+  const c = v.clips[lang],
+    wrap = mk("div", "clip");
+  wrap.appendChild(mk("small", "", lang === "vi" ? "Tiếng Việt" : "English"));
+  if (!c || c.error) {
+    wrap.appendChild(mk("em", "", "lỗi tạo mẫu"));
+    return wrap;
+  }
+  const a = mk("audio");
+  a.controls = true;
+  a.preload = "none";
+  a.src = DIR + c.file;
+  wrap.appendChild(a);
+  return wrap;
+}
+function card(v) {
+  const c = mk("article", "voice"),
+    h = mk("header"),
+    tags = mk("div", "tags");
+  h.append(mk("b", "", (v.star ? "★ " : "") + v.name));
+  [v.gender, "Giọng " + v.region, v.style].forEach((t) => tags.appendChild(mk("span", "tag", t)));
+  c.append(h, tags, clip(v, "en"), clip(v, "vi"), pick(v.id));
+  return c;
+}
+function chips(key, label, values) {
+  const box = mk("div", "chips");
+  box.appendChild(mk("span", "lbl", label));
+  ["", ...values].forEach((val) => {
+    const b = mk("button", "", val || "Tất cả");
+    b.type = "button";
+    b.setAttribute("aria-pressed", String(flt[key] === val));
+    b.onclick = () => {
+      flt[key] = val;
+      box.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      draw();
+    };
+    box.appendChild(b);
+  });
+  return box;
+}
+function draw() {
+  const list = $("list");
+  list.replaceChildren();
+  const show = man.voices.filter((v) => (!flt.gender || v.gender === flt.gender) && (!flt.region || v.region === flt.region) && (!flt.style || v.style === flt.style) && (!flt.vote || votes[v.id] === flt.vote));
+  show.forEach((v) => list.appendChild(card(v)));
+  $("count").textContent = show.length + " / " + man.voices.length + " giọng";
 }
 function summary() {
-  const lines = [];
-  for (const [id, v] of Object.entries(votes)) if (v) lines.push(id + ": " + LEVELS.find((l) => l[0] === v)[1]);
-  $("sum").textContent = lines.length ? lines.sort().join("\n") : "Chưa chọn gì.";
+  const by = { ok: [], mid: [], bad: [] };
+  man.voices.forEach((v) => votes[v.id] && by[votes[v.id]].push(v.name + " (" + v.gender + ", " + v.region + ", " + v.style + ")"));
+  const out = LEVELS.filter(([k]) => by[k].length).map(([k, l]) => l + ":\n  - " + by[k].join("\n  - "));
+  $("sum").textContent = out.length ? out.join("\n") : "Chưa chọn gì.";
 }
 async function init() {
-  let man = [];
   try {
-    man = await (await fetch("/ngoaingu/review/voice/manifest.json")).json();
+    man = await (await fetch(DIR + "manifest.json")).json();
   } catch (e) {}
-  if (!man.length) {
+  if (!man || !man.voices) {
     $("warn").hidden = false;
-    $("warn").textContent = "Chưa có tệp mẫu (review/voice/manifest.json). Chạy lại script sinh mẫu rồi tải lại trang.";
+    $("warn").textContent = "Chưa có tệp mẫu (review/voices/manifest.json). Chạy script sinh mẫu rồi tải lại trang.";
     return;
   }
-  const lines = [];
-  man.forEach((m) => lines.find((l) => l.id === m.line) || lines.push({ id: m.line, lang: m.lang, text: m.text }));
-  const list = $("list");
-  lines.forEach((line) => {
-    const card = mk("section", "card");
-    const p = mk("p", "txt");
-    p.append(mk("span", "tag", line.lang === "vi" ? "Tiếng Việt" : "English"), line.text);
-    card.append(p, machine(line));
-    man.filter((m) => m.line === line.id).forEach((m) => {
-      const row = mk("div", "row"),
-        who = mk("div", "who", m.name),
-        a = mk("audio");
-      who.appendChild(mk("small", "", "VieNeu · " + m.sec + " s · tạo " + m.synth + " s"));
-      a.controls = true;
-      a.preload = "none";
-      a.src = "/ngoaingu/review/voice/" + m.file;
-      row.append(who, a, pick(m.voice + "-" + line.id));
-      card.appendChild(row);
-    });
-    list.appendChild(card);
-  });
+  const uniq = (k) => [...new Set(man.voices.map((v) => v[k]))];
+  const f = $("filters");
+  f.append(chips("gender", "Giới tính", uniq("gender")), chips("region", "Vùng", uniq("region")), chips("style", "Phong cách", uniq("style")), chips("vote", "Đã chọn", ["ok", "mid", "bad"]));
+  f.querySelectorAll(".chips")[3].querySelectorAll("button").forEach((b, i) => i && (b.textContent = LEVELS[i - 1][1]));
+  $("ref").append(mk("span", "", "Câu mẫu · "), machine("en", man.en), machine("vi", man.vi));
+  $("en").textContent = man.en;
+  $("vi").textContent = man.vi;
+  draw();
   summary();
 }
 $("stop").onclick = stopAll;
 $("copy").onclick = async () => {
-  const txt = $("sum").textContent;
   try {
-    await navigator.clipboard.writeText(txt);
+    await navigator.clipboard.writeText($("sum").textContent);
     $("msg").textContent = "Đã sao chép";
   } catch (e) {
     $("msg").textContent = "Không sao chép được, hãy chọn và copy thủ công";
