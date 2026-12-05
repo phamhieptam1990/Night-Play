@@ -56,6 +56,7 @@
   var atMain = function () {
     try {
       var st = document.getElementById("stage"); if (st && /^\/(play|cozyplay|popplay)\/(index\.html)?$/.test(location.pathname)) return !st.classList.contains("on");   /* #stage chỉ là khung game của TRANG CỔNG; game có #stage riêng thì không tính */
+      if (document.documentElement.hasAttribute("data-np-busy")) return false;   /* trang tự đặt khi đang làm việc không được ngắt (vd. khung chat AI Ngoại Ngữ): không tự tải lại */
       if (document.querySelector("[data-npa-veil],[data-npa-ghost]") || document.documentElement.classList.contains("np-playing")) return false;
       var h = document.getElementById("home"), o = document.getElementById("ovStart");
       if (h || o) return !!((h && !h.hidden) || (o && !o.hidden));

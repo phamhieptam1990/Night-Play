@@ -15,6 +15,8 @@ import { welcome } from "./rp/rp-welcome.js";
 import { sync as syncMemory } from "./rp/rp-memory.js";
 import { ensure as ensureSession } from "./rp/rp-session.js";
 const ui = document.body.getAttribute("data-lang") === "en" ? "en" : "vi";
+/* đang trong khung chat/gọi AI: cập nhật phiên bản (shared/offline.js) KHÔNG được tự tải lại trang giữa cuộc trò chuyện; bản mới nhận ở lần mở trang sau */
+document.documentElement.setAttribute("data-np-busy", "");
 (async () => {
   const root = document.getElementById("tryApp");
   if (!root) return;
