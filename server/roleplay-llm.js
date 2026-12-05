@@ -6,7 +6,7 @@ const API = "https://api.anthropic.com/v1/messages";
 const MODELS = { turn: "claude-haiku-5-5", report: "claude-sonnet-5-5" };
 
 function body(kind, system, messages, schema, structured, model) {
-  const b = { model, max_tokens: kind === "turn" ? 400 : 1200, system, messages, output_config: { effort: "low" } };
+  const b = { model, max_tokens: kind === "turn" ? 250 : 1200, system, messages, output_config: { effort: "low" } };
   if (kind === "turn") b.thinking = { type: "disabled" };   // Haiku 5.5: tắt thinking được khi effort <= high; Sonnet 5.5 thì bỏ trống (thinking luôn bật, effort thấp)
   if (structured) b.output_config.format = { type: "json_schema", schema };
   return b;
