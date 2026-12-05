@@ -1,9 +1,9 @@
 /* Trang nghe thử giọng AI: nạp review/voices/manifest.json (script sinh mẫu), hiện đủ các giọng VieNeu (lọc theo giới tính / vùng / phong cách), mỗi giọng có 1 câu Anh + 1 câu Việt,
    so với giọng máy hiện tại; chọn mức Ổn/Tạm/Không cho từng giọng, lưu vào máy, sao chép bản tổng hợp. Nội bộ. */
-const SET = new URLSearchParams(location.search).get("set") === "kokoro" ? "kokoro" : "vieneu";   // ?set=kokoro: bộ giọng Kokoro (tiếng Anh); mặc định VieNeu
-const KEY = "ng-voice-review-2" + (SET === "kokoro" ? "-kokoro" : "");
+const SET = ["kokoro", "azure"].includes(new URLSearchParams(location.search).get("set")) ? new URLSearchParams(location.search).get("set") : "vieneu";   // ?set=kokoro (Anh) | ?set=azure (có cảm xúc, thử Anh+Việt); mặc định VieNeu
+const KEY = "ng-voice-review-2" + (SET === "vieneu" ? "" : "-" + SET);
 const LEVELS = [["ok", "Ổn"], ["mid", "Tạm"], ["bad", "Không"]];
-const DIR = SET === "kokoro" ? "/ngoaingu/review/voices-kokoro/" : "/ngoaingu/review/voices/";
+const DIR = { vieneu: "/ngoaingu/review/voices/", kokoro: "/ngoaingu/review/voices-kokoro/", azure: "/ngoaingu/review/voices-azure/" }[SET];
 const $ = (id) => document.getElementById(id);
 const mk = (tag, cls, txt) => {
   const e = document.createElement(tag);
@@ -64,7 +64,7 @@ function clip(v, lang) {
   const c = v.clips[lang];
   if (c === undefined) return null;   // bộ giọng không có ngôn ngữ này (Kokoro: chỉ tiếng Anh)
   const wrap = mk("div", "clip");
-  wrap.appendChild(mk("small", "", { vi: "Tiếng Việt", en: "English", en2: "English · câu đồng cảm" }[lang] || lang));
+  wrap.appendChild(mk("small", "", (man.clipLabels && man.clipLabels[lang]) || { vi: "Tiếng Việt", en: "English", en2: "English · câu đồng cảm" }[lang] || lang));
   if (!c || c.error) {
     wrap.appendChild(mk("em", "", "lỗi tạo mẫu"));
     return wrap;
@@ -81,8 +81,8 @@ function card(v) {
     h = mk("header"),
     tags = mk("div", "tags");
   h.append(mk("b", "", (v.star ? "★ " : "") + v.name));
-  [v.gender, "Giọng " + v.region, v.style, ...(v.f0 ? ["cao độ ~" + v.f0 + " Hz"] : [])].forEach((t) => tags.appendChild(mk("span", "tag", t)));
-  c.append(h, tags, ...["en", "en2", "vi"].map((k) => clip(v, k)).filter(Boolean), pick(v.id));
+  [v.gender, SET === "azure" ? v.region : "Giọng " + v.region, v.style, ...(v.f0 ? ["cao độ ~" + v.f0 + " Hz"] : []), ...(v.unsupported && v.unsupported.length ? ["không hỗ trợ: " + v.unsupported.map((x) => x.split(" ")[0]).join(", ")] : [])].forEach((t) => tags.appendChild(mk("span", "tag", t)));
+  c.append(h, tags, ...Object.keys(v.clips).map((k) => clip(v, k)).filter(Boolean), pick(v.id));
   return c;
 }
 function chips(key, label, values) {

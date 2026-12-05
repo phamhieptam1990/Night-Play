@@ -53,3 +53,9 @@ Dùng chung 2 giọng cho 4 tính cách vì chỉ chọn được 7 giọng; có
 - [ ] Dịch vụ TTS (Kokoro + VieNeu) trên VPS + cổng /api/roleplay/tts có cache + token phiên
 - [ ] Gắn vào rp-voice.js (phát theo câu, lui về giọng máy), gán giọng theo tính cách
 - [ ] Đo độ trễ vòng nói→nghe; kiểm Safari iOS (phát Audio cần cử chỉ người dùng — đã có cổng bắt đầu)
+
+## 6. Chủ site: "2 bộ giọng chưa ưng vì chưa có cảm xúc" (2026-12-05) → thử Azure AI Speech
+- VieNeu/Kokoro không điều khiển được cảm xúc (VieNeu: tham số `style` đã bị bỏ; Kokoro: không có). Hướng có cảm xúc, rẻ: **Azure AI Speech** — có kiểu giọng (cheerful/empathetic/excited…) cho nhiều giọng tiếng Anh; **tiếng Việt (HoaiMy/NamMinh) tài liệu Microsoft KHÔNG liệt kê kiểu giọng** → phải kiểm bằng tai. Giá tham khảo ~15 USD/triệu ký tự (HD ~22), miễn phí 500.000 ký tự/tháng (≈500 phút AI nói). Google Chirp 3 HD có tiếng Việt, 30 USD/triệu ký tự, không rõ cách điều khiển cảm xúc.
+- [x] Script `scripts/ngoaingu/gen-voice-azure.js` + tab "Azure (có cảm xúc)" ở trang duyệt (9 giọng thử × 4 sắc thái; ghi nhận giọng nào KHÔNG hỗ trợ sắc thái nào). Đã kiểm giao diện bằng manifest giả lập.
+- [ ] CHỦ SITE: tạo Speech resource MIỄN PHÍ (F0) trên Azure → chạy `AZURE_SPEECH_KEY=… AZURE_SPEECH_REGION=… node scripts/ngoaingu/gen-voice-azure.js` (cần mạng; sandbox của Claude chặn nên mình không chạy được) → nghe tab Azure.
+- [ ] Nếu Azure có cảm xúc tiếng Việt đủ tốt: kiến trúc đổi thành gọi API Azure từ Worker (KHÔNG cần VPS, KHÔNG cần espeak-ng/GPL), cache theo câu + sắc thái, ánh xạ `mood` → kiểu giọng (happy→cheerful, sympathetic→empathetic, excited→excited…). Khoá Azure chỉ ở Secret của Worker.
