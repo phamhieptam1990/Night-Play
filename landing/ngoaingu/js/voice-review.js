@@ -10,7 +10,8 @@ const mk = (tag, cls, txt) => {
   if (txt != null) e.textContent = txt;
   return e;
 };
-let votes = {},
+let sortF0 = false,
+  votes = {},
   man = null,
   flt = { gender: "", region: "", style: "", vote: "" };
 try {
@@ -78,7 +79,7 @@ function card(v) {
     h = mk("header"),
     tags = mk("div", "tags");
   h.append(mk("b", "", (v.star ? "★ " : "") + v.name));
-  [v.gender, "Giọng " + v.region, v.style].forEach((t) => tags.appendChild(mk("span", "tag", t)));
+  [v.gender, "Giọng " + v.region, v.style, ...(v.f0 ? ["cao độ ~" + v.f0 + " Hz"] : [])].forEach((t) => tags.appendChild(mk("span", "tag", t)));
   c.append(h, tags, clip(v, "en"), clip(v, "vi"), pick(v.id));
   return c;
 }
@@ -102,6 +103,7 @@ function draw() {
   const list = $("list");
   list.replaceChildren();
   const show = man.voices.filter((v) => (!flt.gender || v.gender === flt.gender) && (!flt.region || v.region === flt.region) && (!flt.style || v.style === flt.style) && (!flt.vote || votes[v.id] === flt.vote));
+  if (sortF0) show.sort((a, b) => (b.f0 || 0) - (a.f0 || 0));   // xếp theo cao độ trung bình giảm dần (đo bằng librosa.yin)
   show.forEach((v) => list.appendChild(card(v)));
   $("count").textContent = show.length + " / " + man.voices.length + " giọng";
 }
@@ -130,6 +132,7 @@ async function init() {
   draw();
   summary();
 }
+$("sort").onclick = () => ((sortF0 = !sortF0), $("sort").setAttribute("aria-pressed", String(sortF0)), draw());
 $("stop").onclick = stopAll;
 $("copy").onclick = async () => {
   try {
