@@ -18,7 +18,8 @@ Rules:
 Situation catalog (id: title): ${catalog}
 
 Output: ONLY a JSON object, no markdown fences:
-{"reply": string, "tip_better": string, "tip_why_vi": string, "done": boolean, "switch": string}
+{"reply": string, "tip_better": string, "tip_why_vi": string, "done": boolean, "switch": string, "mood": string}
 - "tip_better": if the learner's last line has a clear grammar/word mistake or sounds unnatural, give a more natural English version of THEIR sentence; otherwise "".
 - "tip_why_vi": one short reason in Vietnamese (max 20 words) when tip_better is not empty; otherwise "".
+- "mood": how your character feels while saying "reply", exactly one of: neutral, happy, excited, curious, sympathetic, proud, surprised, playful. Pick a real feeling that fits what the learner just said; "neutral" only if nothing fits.
 - "done": true only when the scene goal is reached or the learner has spoken about ${maxTurns} turns; then wrap up warmly.`;

@@ -11,6 +11,9 @@ import { isMuted, unlockAudio } from "./rp-sound.js";
 import { startGate, gatePassed } from "./rp-gate.js";
 import { tapped } from "./rp-welcome.js";
 import { lockView } from "./rp-lock.js";
+import { ack } from "./rp-react.js";
+import { createIdle } from "./rp-idle.js";
+import { openMemory } from "./rp-memui.js";
 const MAX = 8;
 export function chat(root, o) {
   const { lang, level, sit, t, ui } = o,
@@ -97,6 +100,7 @@ export function chat(root, o) {
     snd = createSound(t, sp, box, o.onPick, ui2.stage, [
       ...(lim ? [{ info: true, label: t("rp.timeLeft", { n: Math.ceil(lim.remaining() / 60) }) }] : []),
       ...(lim ? [{ ic: "g-speed", label: t("rp.upgrade"), fn: () => (location.href = "/ngoaingu/goi-ai/") }] : []),
+      { ic: "g-bulb", label: t("rp.mem"), fn: () => openMemory({ t }) },
       { ic: "g-chat", label: ui2.x.list, fn: () => ui2.open(ui2.sheet.hidden) },
       { ic: "g-stop", label: ui2.x.end, cls: "end", fn: () => ui2.end() },
     ]);
@@ -115,6 +119,12 @@ export function chat(root, o) {
     },
     true,
   );
+  const mood = (m) => window.RpMascot?.setMood?.(m);   // cảm xúc AI → nét mặt/dáng linh vật (rp-mood.css)
+  let reacted = false;   // đã nói tiếng đệm tức thì ở lượt này (báo server để AI không mở đầu bằng tiếng đệm nữa)
+  const idle = createIdle({   // im > 9 s: linh vật nhẹ nhàng hỏi một câu có sẵn (tối đa 2 lần)
+    say: (line) => (mood("curious"), sp.say(line)),
+    active: () => !busy && !ended && !sp.busy && !voice.inCall && !document.hidden && !ctl.querySelector(".ng-input")?.value,
+  });
   const tapMic = () => (hasMic ? voice.tap() : ui2.open(true));   // bấm micro hoặc thẻ: đang nói -> gửi cho linh vật; không có micro: mở ô gõ
   ui2.mic.onclick = (e) => (e.stopPropagation(), tapMic());
   ui2.card.onclick = tapMic;
@@ -183,7 +193,7 @@ export function chat(root, o) {
     try {
       const last = hist[hist.length - 1],
         mine = last && last.r === "b";
-      const r = await api.postStream("turn", { scenarioId: sit.id, lang, level, history: mine ? hist.slice(0, -1) : hist, userText: mine ? last.t : undefined, turn: turns, ...(o.switched ? { switched: true } : {}) }, (d) => {
+      const r = await api.postStream("turn", { scenarioId: sit.id, lang, level, history: mine ? hist.slice(0, -1) : hist, userText: mine ? last.t : undefined, turn: turns, ...(reacted ? { reacted: true } : {}), ...(o.switched ? { switched: true } : {}) }, (d) => {
         if (ended) return;   // đã đổi tình huống / thoát giữa chừng
         if (!b) {   // chữ đầu tiên: bỏ "đang gõ", mở bong bóng; ô nhập vẫn khoá tới khi xong
           log.querySelector(".rp-wait")?.remove();
@@ -202,6 +212,7 @@ export function chat(root, o) {
       if (!b) b = bubble("a", r.reply);
       else if (r.replace || r.reply !== shown) b.querySelector(".rp-t").textContent = r.reply;   // server thay bản an toàn / chuẩn hoá
       hist.push({ r: "a", t: r.reply });
+      mood(r.mood);
       if (r.filtered && r.note_vi && ui === "vi") b.appendChild(el("small", "rp-note", r.note_vi));
       sp.finish(r.reply, r.replace);   // bản an toàn thay thế (hoặc khác phần đã đọc): dừng giọng đang đọc, đọc bản mới
       if (r.tip && userBubble) userBubble.appendChild(tipOf(r.tip));
@@ -211,7 +222,7 @@ export function chat(root, o) {
         return;
       }
       if (r.done || turns >= MAX) finish();
-      else (composer(), voice.resume());
+      else (composer(), voice.resume(), idle.arm());
     } catch (e) {
       if (b) b.remove();   // bỏ phần chữ dở dang, cho thử lại lượt
       sp.stop();
@@ -253,6 +264,10 @@ export function chat(root, o) {
     if (!text || busy) return;
     sp.stop();
     voice.pause();
+    idle.cancel();
+    window.RpMascot?.nod?.();   // gật đầu ngay + tiếng đệm ngắn trước khi AI trả lời (cảm giác trả lời liền)
+    mood("neutral");
+    reacted = ack(text, { muted: isMuted() });
     turns++;
     hist.push({ r: "b", t: text });
     ui2.me(text, text.length, false);
@@ -291,7 +306,7 @@ export function chat(root, o) {
       e.preventDefault();
       if (!comp) submit(inp.value);
     };
-    inp.addEventListener("input", () => voice.userActive());
+    inp.addEventListener("input", () => (voice.userActive(), idle.cancel()));
     const st = el("p", "rp-st");
     st.setAttribute("role", "status");
     stEl = st;
@@ -324,5 +339,5 @@ export function chat(root, o) {
   /* cuộc gọi đầu của lượt vào trang: chưa bấm gì thì hiện cổng bắt đầu (linh vật chưa nói); đổi tình huống giữa cuộc gọi (o.switched) hoặc vừa bấm nút chơi ở màn chào thì vào luôn */
   if (tapped || o.switched || gatePassed()) ai(null);
   else startGate(box, t, () => (unlockAudio(), voice.unlock(), snd.hide(), (opened = true), ai(null)));
-  return { stop: () => ((ended = true), stopTick(), voice.destroy(), unlock()) };
+  return { stop: () => ((ended = true), idle.cancel(), stopTick(), voice.destroy(), unlock()) };
 }

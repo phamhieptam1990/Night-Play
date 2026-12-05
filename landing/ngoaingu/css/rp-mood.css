@@ -1,0 +1,31 @@
+/* Cảm xúc của linh vật (rp-mascot.js setMood/nod): dùng các nhóm SVG có sẵn (thân .rpm-body, mắt .rpm-look, miệng .rpm-smile/.rpm-open), không đụng hoạt ảnh nói/nghe/nghĩ.
+   Biểu cảm khuôn mặt vẽ riêng chờ chủ site duyệt (docs/PLAN-NGOAINGU-AI-TRI-NHO-CAM-XUC.md mục 3.4). Quầng sáng đổi màu theo cảm xúc. */
+.rpm-wrap { --mood: transparent; transition: filter 0.4s ease; filter: drop-shadow(0 0 16px var(--mood)); }
+.rpm-wrap[data-mood="happy"] { --mood: rgba(255, 214, 102, 0.55); }
+.rpm-wrap[data-mood="excited"] { --mood: rgba(255, 120, 160, 0.6); }
+.rpm-wrap[data-mood="curious"] { --mood: rgba(120, 200, 255, 0.5); }
+.rpm-wrap[data-mood="sympathetic"] { --mood: rgba(170, 150, 255, 0.5); }
+.rpm-wrap[data-mood="proud"] { --mood: rgba(255, 190, 80, 0.6); }
+.rpm-wrap[data-mood="surprised"] { --mood: rgba(255, 255, 255, 0.55); }
+.rpm-wrap[data-mood="playful"] { --mood: rgba(120, 255, 200, 0.5); }
+/* dáng/nét mặt (khi KHÔNG đang nói, để không chồng hoạt ảnh miệng) */
+.rpm-wrap[data-mood="curious"] .rpm-body { transform: rotate(5deg); }
+.rpm-wrap[data-mood="curious"]:not([data-state="think"]) .rpm-look { transform: translate(3px, -3px) scale(1.05); }
+.rpm-wrap[data-mood="sympathetic"] .rpm-body { transform: rotate(-4deg) translateY(2px); }
+.rpm-wrap[data-mood="sympathetic"] .rpm-look { transform: translateY(1.5px) scale(0.96); }
+.rpm-wrap[data-mood="sympathetic"]:not([data-state="speak"]) .rpm-smile { opacity: 0.7; }
+.rpm-wrap[data-mood="proud"] .rpm-body { transform: translateY(-4px) scale(1.03); }
+.rpm-wrap[data-mood="happy"] .rpm-look, .rpm-wrap[data-mood="excited"] .rpm-look { transform: scale(1.06); }
+.rpm-wrap[data-mood="surprised"] .rpm-look { transform: scale(1.18); }
+.rpm-wrap[data-mood="surprised"]:not([data-state="speak"]) .rpm-open { opacity: 1; }
+.rpm-wrap[data-mood="surprised"]:not([data-state="speak"]) .rpm-smile { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .rpm-wrap[data-mood="excited"]:not([data-state="speak"]) .rpm-body { animation: rp-mood-bounce 0.7s ease-in-out infinite; }
+  .rpm-wrap[data-mood="playful"] .rpm-body { animation: rp-mood-wiggle 1s ease-in-out infinite; }
+  .rpm-wrap[data-mood="surprised"] .rpm-body { animation: rp-mood-pop 0.45s ease-out 1; }
+  .rpm-wrap.nod .rpm-body { animation: rp-mood-nod 0.6s ease-in-out 1; }
+}
+@keyframes rp-mood-bounce { 50% { transform: translateY(-7px); } }
+@keyframes rp-mood-wiggle { 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
+@keyframes rp-mood-pop { 0% { transform: scale(1); } 40% { transform: scale(1.1); } 100% { transform: scale(1); } }
+@keyframes rp-mood-nod { 30% { transform: translateY(5px) rotate(2deg); } 60% { transform: translateY(-1px); } }

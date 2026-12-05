@@ -89,4 +89,6 @@ function get(id, level, rnd) {
 }
 /* danh mục (id: tiêu đề) để AI biết các tình huống có thể "switch" tới */
 const catalog = () => LIST.map((s) => s.id + ": " + s.te).join("; ");
-module.exports = { FREE, has, get, catalog, ids: () => LIST.map((s) => s.id), topicsFor, TOPIC };
+/* tiêu đề tiếng Anh của tình huống (cho bộ nhớ người học); free-chat không có tiêu đề -> rỗng */
+const titleOf = (id) => (BY.get(String(id)) || {}).te || "";
+module.exports = { FREE, has, get, catalog, titleOf, ids: () => LIST.map((s) => s.id), topicsFor, TOPIC };

@@ -11,6 +11,7 @@ import { aiStatus } from "./rp/rp-list.js";
 import { setLevel, startLevel } from "./rp/rp-level.js";
 import * as Limit from "./rp/rp-limit.js";
 import { welcome } from "./rp/rp-welcome.js";
+import { sync as syncMemory } from "./rp/rp-memory.js";
 const ui = document.body.getAttribute("data-lang") === "en" ? "en" : "vi";
 (async () => {
   const root = document.getElementById("tryApp");
@@ -80,7 +81,7 @@ const ui = document.body.getAttribute("data-lang") === "en" ? "en" : "vi";
       const done = () => ok(speechSynthesis.getVoices());
       speechSynthesis.getVoices().length ? done() : (speechSynthesis.addEventListener("voiceschanged", done, { once: true }), setTimeout(done, 1500));
     });
-    await welcome({ t, ui, tasks: [{ k: "rp.prepData", p: loadScenes() }, { k: "rp.prepAi", p: aiStatus() }, { k: "rp.prepVoice", p: voices }] });
+    await welcome({ t, ui, tasks: [{ k: "rp.prepData", p: loadScenes() }, { k: "rp.prepAi", p: aiStatus() }, { k: "rp.prepVoice", p: voices }, { k: "rp.prepMemory", p: syncMemory() }] });
   }
   const q = new URLSearchParams(location.search),
     want = /^[a-z0-9_-]{1,32}$/.test(q.get("s") || "") ? await byId(q.get("s")).catch(() => null) : null;

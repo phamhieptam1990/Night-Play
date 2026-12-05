@@ -1,0 +1,14 @@
+/* Hộp "AI nhớ gì" (rp-memui.js): kính tối, chip nhỏ, hai nút phụ + nút chính. */
+.rp-mem { position: fixed; inset: 0; z-index: 950; display: grid; place-items: center; padding: 16px; background: rgba(8, 6, 24, 0.6); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.rp-mem-box { width: min(100%, 400px); max-height: 86dvh; overflow-y: auto; padding: 20px 18px 16px; color: #fff; border-radius: 22px; background: linear-gradient(180deg, #2a1f4d, #1a1233); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 20px 60px rgba(0, 0, 0, 0.5); }
+.rp-mem-box h2 { margin: 0 0 10px; font-size: 1.15rem; }
+.rp-mem-box h3 { margin: 14px 0 6px; font-size: 0.82rem; font-weight: 700; color: rgba(255, 255, 255, 0.7); text-transform: uppercase; letter-spacing: 0.04em; }
+.rp-mem-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.rp-mem-chip { padding: 5px 10px; font-size: 0.85rem; border-radius: 99px; background: rgba(255, 255, 255, 0.12); }
+.rp-mem-note, .rp-mem-empty { margin: 12px 0 0; font-size: 0.9rem; line-height: 1.4; color: rgba(255, 255, 255, 0.78); }
+.rp-mem-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.rp-mem-btn { min-height: 46px; padding: 8px 10px; font: inherit; font-weight: 700; color: #fff; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 14px; background: rgba(255, 255, 255, 0.1); }
+.rp-mem-btn.danger { border-color: rgba(255, 120, 120, 0.6); color: #ffd2d2; }
+.rp-mem-btn.main { width: 100%; margin-top: 8px; border: 0; background: linear-gradient(135deg, #7c5cff, #4f8bff); }
+.rp-mem-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.rp-mem-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }

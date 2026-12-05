@@ -71,7 +71,7 @@ async function* turnEvents(s, ctx) {
     }
     if (blocked) s.abort();
     const res = blocked ? null : s.result();
-    const v = blocked ? { ok: false, kind: "reply_" + blocked } : V.validateTurn(res.obj, { userText: ctx.userText, turns: ctx.turns, maxTurns: ctx.maxTurns, adult: ctx.adult });
+    const v = blocked ? { ok: false, kind: "reply_" + blocked } : V.validateTurn(res.obj, { userText: ctx.userText, turns: ctx.turns, maxTurns: ctx.maxTurns, adult: ctx.adult, noTip: ctx.kickoff });
     const u = (res && res.usage) || {};
     const met = { rp: "turn_stream", ms: Date.now() - ctx.t0, firstMs: first || undefined, in: u.input_tokens, out: u.output_tokens, cacheRead: u.cache_read_input_tokens, cacheWrite: u.cache_creation_input_tokens };
     if (!v.ok) {

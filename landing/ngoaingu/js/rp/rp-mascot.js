@@ -79,5 +79,22 @@
     mounted = mounted.filter(function (el) { return el.isConnected; });
     mounted.forEach(apply);
   }
-  window.RpMascot = { mount: mount, set: set, states: STATES.slice() };
+  /* cảm xúc của AI (server ép về danh sách này): đổi nét mặt/dáng linh vật bằng CSS (rp-mood.css); neutral = bình thường */
+  var MOODS = ["neutral", "happy", "excited", "curious", "sympathetic", "proud", "surprised", "playful"];
+  function setMood(m) {
+    var v = MOODS.indexOf(m) < 0 ? "neutral" : m;
+    mounted = mounted.filter(function (el) { return el.isConnected; });
+    mounted.forEach(function (el) { el.setAttribute("data-mood", v); });
+  }
+  /* gật đầu tức thì khi người học vừa nói xong (trước khi AI trả lời) */
+  function nod() {
+    mounted = mounted.filter(function (el) { return el.isConnected; });
+    mounted.forEach(function (el) {
+      el.classList.remove("nod");
+      void el.offsetWidth;
+      el.classList.add("nod");
+      setTimeout(function () { el.classList.remove("nod"); }, 700);
+    });
+  }
+  window.RpMascot = { mount: mount, set: set, setMood: setMood, nod: nod, states: STATES.slice(), moods: MOODS.slice() };
 })();
