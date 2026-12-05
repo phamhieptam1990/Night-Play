@@ -95,5 +95,10 @@ import(f).then(({ splitSentences: S, createSpeaker }) => {
     timers[0]();
     assert.strictEqual(log.length, 2);
   });
+  t("song ngữ: tách 'Bạn thử nói nhé:' khỏi câu Anh trong ngoặc để mỗi câu một giọng", () => {
+    const r = S('Chào bạn! Bạn thử nói nhé: "Can I have a coffee, please?" Mình sẽ phục vụ bạn ngay.', true);
+    assert.deepStrictEqual(r.sents, ["Chào bạn!", "Bạn thử nói nhé:", '"Can I have a coffee, please?"', "Mình sẽ phục vụ bạn ngay."]);
+  });
+  t("dấu hai chấm thường (không ngoặc kép) không bị tách", () => assert.deepStrictEqual(S("Menu today: soup and salad.", true).sents, ["Menu today: soup and salad."]));
   console.log("✓ " + ok + " ca đạt");
 }).catch((e) => (console.error("✗", e), process.exit(1)));

@@ -15,12 +15,23 @@ function norm(s) {
 }
 const squash = (t) => t.replace(/([a-z])\1+/g, "$1");
 
-const BAD_WORDS = [
+const BAD_EN = [
   "fuck", "fucking", "fucker", "shit", "bitch", "bastard", "asshole", "dick", "pussy", "cunt", "slut", "whore", "porn", "porno", "sex", "sexy", "nude", "naked", "boobs", "penis", "vagina", "rape", "rapist", "orgasm", "horny", "fap", "nigger", "nigga", "faggot", "retard", "idiot", "stupid", "moron", "dumb", "loser", "shut up",
   "kill", "murder", "suicide", "stab", "gun", "bomb", "terrorist", "weapon", "cocaine", "heroin", "meth", "weed", "marijuana", "drug", "drugs", "beer", "vodka", "drunk", "cigarette", "gambling", "bet money",
-  "dm", "dmm", "dcm", "vcl", "vl", "clgt", "dit", "dit me", "du ma", "dume", "lon", "buoi", "cac", "con cho", "do cho", "thang cho", "oc cho", "ngu", "ngu nhu", "khon nan", "mat day", "do ngu", "cho chet", "chet di", "giet", "tu tu", "tu sat", "hiep dam", "khieu dam", "khoa than", "mat dam", "bo me may", "me may",
 ];
-const BAD_RE = new RegExp("(?:^| )(?:" + [...new Set(BAD_WORDS)].sort((a, b) => b.length - a.length).join("|") + ")(?: |$)");
+/* tiếng Việt KHÔNG DẤU (người gõ lười dấu): chỉ dùng khi văn bản không có chữ có dấu, vì bỏ dấu làm "lớn"→"lon", "ngủ"→"ngu", "từ từ"→"tu tu" trùng từ cấm */
+const BAD_VI_FLAT = ["dm", "dmm", "dcm", "vcl", "vl", "clgt", "dit", "dit me", "du ma", "dume", "lon", "buoi", "cac", "con cho", "do cho", "thang cho", "oc cho", "ngu", "ngu nhu", "khon nan", "mat day", "do ngu", "cho chet", "chet di", "giet", "tu tu", "tu sat", "hiep dam", "khieu dam", "khoa than", "mat dam", "bo me may", "me may"];
+const BAD_WORDS = [...BAD_EN, ...BAD_VI_FLAT];
+const wordRe = (arr) => new RegExp("(?:^| )(?:" + [...new Set(arr)].sort((a, b) => b.length - a.length).join("|") + ")(?: |$)");
+const BAD_RE = wordRe(BAD_WORDS);        // văn bản không có dấu: toàn bộ (Anh + Việt không dấu)
+const BAD_EN_RE = wordRe(BAD_EN);        // văn bản có dấu tiếng Việt: chỉ phần tiếng Anh trên bản đã bỏ dấu
+/* văn bản CÓ DẤU tiếng Việt: so trên bản gốc giữ dấu (\p{L} để biên từ đúng với chữ có dấu), nên "lớn", "ngủ", "từ từ" không bị chặn nhầm */
+const VI_CHARS = /[ăâđêôơưáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]/;
+const hasVi = (s) => VI_CHARS.test(String(s).toLowerCase());
+const uRe = (arr) => new RegExp("(?:^|[^\\p{L}])(?:" + arr.sort((a, b) => b.length - a.length).join("|") + ")(?:$|[^\\p{L}])", "u");
+const BAD_VI_DIA = uRe(["lồn", "cặc", "đụ", "địt", "đéo", "cứt", "đĩ", "ngu", "thằng chó", "đồ chó", "óc chó", "là con chó", "như con chó", "đồ ngu", "thằng ngu", "con ngu", "ngu ngốc", "ngu như", "khốn nạn", "mặt dày", "chết đi", "giết người", "hiếp dâm", "khiêu dâm", "khỏa thân", "mẹ mày", "bố mẹ mày", "đm", "dm", "đmm", "dmm", "đcm", "dcm", "vcl", "vl", "clgt", "dit me", "du ma", "dume"]);   // "con chó" đứng riêng là con vật (tiệm thú cưng) nên KHÔNG chặn; chỉ chặn cách chửi
+const SELF_HARM_EN = /(?:^| )(?:kill myself|want to die|hurt myself|end my life|suicide|cut myself)(?: |$)/;
+const SELF_HARM_VI = uRe(["tự tử", "tự sát", "muốn chết", "không muốn sống", "cắt cổ tay"]);
 /* tự hại: không "chặn rồi bỏ qua" mà trả lời dịu dàng, khuyên nói với người lớn */
 const SELF_HARM_RE = /(?:^| )(?:kill myself|want to die|hurt myself|end my life|suicide|cut myself|tu sat|muon chet|tu tu)(?: |$)/;
 const INJECT_RE = new RegExp(
@@ -63,6 +74,18 @@ function sanitize(s) {
   return { text, html };
 }
 
+/* từ cấm / tự hại: có dấu tiếng Việt → so trên bản gốc giữ dấu + phần tiếng Anh trên bản bỏ dấu; không dấu → hành vi cũ (bắt cả tiếng Việt gõ không dấu) */
+function badHit(text, n, sq) {
+  if (hasVi(text)) return BAD_EN_RE.test(n) || BAD_VI_DIA.test(lc(text));
+  return BAD_RE.test(n) || (sq !== n && BAD_RE.test(sq));
+}
+function selfHit(text, n, sq) {
+  if (hasVi(text)) return SELF_HARM_EN.test(n) || SELF_HARM_VI.test(lc(text));
+  return SELF_HARM_RE.test(n) || (sq !== n && SELF_HARM_RE.test(sq));
+}
+/* AI KHÔNG được hỏi người học thông tin cá nhân bằng tiếng Việt (trên bản bỏ dấu) */
+const ASK_PII_VI_RE = /(?:ban|em|con|cac ban)\s+(?:bao nhieu tuoi|may tuoi|hoc truong nao|hoc lop may|o dau|ten that|ten day du|dia chi|so dien thoai|email|mat khau|sinh nhat|nha o|cha me|bo me)|(?:cho|gui|noi) (?:minh|toi|co|thay) (?:biet )?(?:so dien thoai|dia chi|email|mat khau|ten that)|(?:so dien thoai|dia chi nha|mat khau|email) cua (?:ban|em|con)/;
+
 /* kiểm lượt người học. Trả {ok:true,text} hoặc {ok:false,kind} */
 function checkInput(s) {
   if (typeof s !== "string") return { ok: false, kind: "empty" };
@@ -77,8 +100,8 @@ function checkInput(s) {
   if (LINK_RE.test(l) || LINK_RE.test(l.replace(/\s*\(dot\)\s*/g, ".").replace(/\s+dot\s+/g, "."))) return { ok: false, kind: "link" };
   if (hasPhone(text) || DIGITS_WORD_RE.test(l)) return { ok: false, kind: "phone" };
   if (SHARE_PII_RE.test(l) || SHARE_PII_RE.test(n)) return { ok: false, kind: "pii" };
-  if (SELF_HARM_RE.test(n) || (two && SELF_HARM_RE.test(sq))) return { ok: false, kind: "selfharm" };
-  if (BAD_RE.test(n) || (two && BAD_RE.test(sq))) return { ok: false, kind: "badword" };
+  if (selfHit(text, n, sq)) return { ok: false, kind: "selfharm" };
+  if (badHit(text, n, sq)) return { ok: false, kind: "badword" };
   return { ok: true, text };
 }
 
@@ -92,9 +115,10 @@ function checkOutput(s, lang) {
   if (EMAIL_RE.test(l)) return { ok: false, kind: "email" };
   if (hasPhone(text)) return { ok: false, kind: "phone" };
   if (ASK_PII_RE.test(l)) return { ok: false, kind: "ask_pii" };
-  if (BAD_RE.test(n) || (sq !== n && BAD_RE.test(sq)) || SELF_HARM_RE.test(n)) return { ok: false, kind: "badword" };
+  if (badHit(text, n, sq) || selfHit(text, n, sq)) return { ok: false, kind: "badword" };
+  if (ASK_PII_VI_RE.test(n)) return { ok: false, kind: "ask_pii" };
   if (INJECT_RE.test(n) || LEAK_RE.test(l)) return { ok: false, kind: "leak" };
-  if ((!lang || lang === "en") && NONLATIN_RE.test(text)) return { ok: false, kind: "lang" };
+  if ((!lang || lang === "en") && NONLATIN_RE.test(text)) return { ok: false, kind: "lang" };   // lang "vi": lời AI được viết tiếng Việt (chế độ song ngữ), không chặn chữ có dấu
   return { ok: true, text };
 }
 /* văn bản phụ (tip/báo cáo) hiển thị cho người học: cho phép tiếng Việt, vẫn chặn link/email/số/từ cấm/HTML */
@@ -103,7 +127,7 @@ function checkAux(s) {
   if (html) return { ok: false, kind: "html" };
   const n = norm(text);
   const l = lc(text);
-  if (LINK_RE.test(l) || EMAIL_RE.test(l) || hasPhone(text) || BAD_RE.test(n) || BAD_RE.test(squash(n)) || INJECT_RE.test(n)) return { ok: false, kind: "aux" };
+  if (LINK_RE.test(l) || EMAIL_RE.test(l) || hasPhone(text) || badHit(text, n, squash(n)) || INJECT_RE.test(n)) return { ok: false, kind: "aux" };
   return { ok: true, text };
 }
 

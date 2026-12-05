@@ -64,6 +64,8 @@ function freeScene(level, rnd) {
     goals: ["ask what the learner wants to do and follow it", "when useful, speak 2-3 numbered options (One, ... Two, ...) for what to do next", "keep every topic healthy and everyday; if it drifts to anything unsuitable, kindly steer back to a friendly topic"],
     sample: "",
     opener: "Hi, I'm Buddy! What would you like to do? One, chat about anything. Two, practise a situation. Three, learn new words.",
+    openerHead: "Hi, I'm Buddy!",   // phần Anh ngắn khi ghép với bản Việt (người mới + giao diện VI): chào ngắn rồi menu bằng tiếng Việt, khỏi đọc menu hai lần
+    openerVi: "Chào bạn! Bạn muốn làm gì nào? Một, trò chuyện về bất cứ điều gì. Hai, luyện một tình huống. Ba, học từ mới.",
     fallbackLine: "Let's talk about something fun. What do you like to do after school?",
   };
 }
@@ -76,6 +78,7 @@ function sceneOf(s, level) {
     goals: goalsOf(s),
     sample: sampleOf(s),
     opener: first[0] === "A" ? fit(clip(first[1], 200), level) : GENERIC_OPEN,
+    openerVi: first[0] === "A" && first[2] ? clip(first[2], 200) : "Xin chào! Mình giúp được gì cho bạn nào?",   // bản dịch tiếng Việt của câu mở đầu (cho chế độ song ngữ)
     fallbackLine: "Let's get back to our scene. " + (first[0] === "A" ? fit(clip(first[1], 200), "A1") : "How can I help you?"),
   };
 }

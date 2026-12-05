@@ -1,6 +1,6 @@
 /* Web Speech API: nhận giọng + đọc theo mã en-US / ja-JP / ko-KR. Không hỗ trợ -> báo để giao diện chuyển sang gõ chữ. */
 import * as Bubble from "./stt-bubble.js";
-export const CODE = { en: "en-US", ja: "ja-JP", ko: "ko-KR" };
+export const CODE = { en: "en-US", ja: "ja-JP", ko: "ko-KR", vi: "vi-VN" };
 const SR = typeof window !== "undefined" && (window.SpeechRecognition || window.webkitSpeechRecognition);
 export const canListen = () => !!SR;
 export const canSpeak = () => typeof speechSynthesis !== "undefined" && typeof SpeechSynthesisUtterance !== "undefined";

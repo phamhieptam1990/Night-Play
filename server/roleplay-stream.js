@@ -46,7 +46,7 @@ async function* turnEvents(s, ctx) {
   const emit = (sentence) => {   // trả chuỗi delta hoặc "" (đã đầy / bị chặn)
     const cand = (acc ? acc + " " : "") + sentence.trim();
     if (cand.length > F.MAX_REPLY) { capped = true; return ""; }
-    const c = F.checkOutput(cand, "en");
+    const c = F.checkOutput(cand, ctx.outLang || "en");
     if (!c.ok) { blocked = c.kind; return ""; }
     const piece = c.text.startsWith(acc) ? c.text.slice(acc.length) : " " + sentence.trim();
     acc = c.text;
@@ -71,7 +71,7 @@ async function* turnEvents(s, ctx) {
     }
     if (blocked) s.abort();
     const res = blocked ? null : s.result();
-    const v = blocked ? { ok: false, kind: "reply_" + blocked } : V.validateTurn(res.obj, { userText: ctx.userText, turns: ctx.turns, maxTurns: ctx.maxTurns, adult: ctx.adult, noTip: ctx.kickoff });
+    const v = blocked ? { ok: false, kind: "reply_" + blocked } : V.validateTurn(res.obj, { userText: ctx.userText, turns: ctx.turns, maxTurns: ctx.maxTurns, adult: ctx.adult, noTip: ctx.kickoff, outLang: ctx.outLang });
     const u = (res && res.usage) || {};
     const met = { rp: "turn_stream", ms: Date.now() - ctx.t0, firstMs: first || undefined, in: u.input_tokens, out: u.output_tokens, cacheRead: u.cache_read_input_tokens, cacheWrite: u.cache_creation_input_tokens };
     if (!v.ok) {

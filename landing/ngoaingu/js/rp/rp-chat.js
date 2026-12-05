@@ -203,7 +203,7 @@ export function chat(root, o) {
     try {
       const last = hist[hist.length - 1],
         mine = last && last.r === "b";
-      const r = await api.postStream("turn", { scenarioId: sit.id, lang, level, history: mine ? hist.slice(0, -1) : hist, userText: mine ? last.t : undefined, turn: turns, ...(reacted ? { reacted: true } : {}), ...(o.switched ? { switched: true } : {}) }, (d) => {
+      const r = await api.postStream("turn", { scenarioId: sit.id, lang, level, ui, history: mine ? hist.slice(0, -1) : hist, userText: mine ? last.t : undefined, turn: turns, ...(reacted ? { reacted: true } : {}), ...(o.switched ? { switched: true } : {}) }, (d) => {
         if (ended) return;   // đã đổi tình huống / thoát giữa chừng
         if (!b) {   // chữ đầu tiên: bỏ "đang gõ", mở bong bóng; ô nhập vẫn khoá tới khi xong
           log.querySelector(".rp-wait")?.remove();
@@ -261,7 +261,7 @@ export function chat(root, o) {
     let rep = null;
     if (mine) {
       try {
-        rep = await api.post("report", { scenarioId: sit.id, lang, level, history: hist });
+        rep = await api.post("report", { scenarioId: sit.id, lang, level, ui, history: hist });
       } catch (e) {}
     }
     voice.destroy();

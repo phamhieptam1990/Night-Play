@@ -7,9 +7,9 @@ const int100 = (v) => Math.max(0, Math.min(100, Math.round(Number(v) || 0)));
 const s = (v) => (typeof v === "string" ? v : "");
 
 /* trả {ok:true, value:{reply,tip?,done}} | {ok:false, kind} - kind báo lý do bị loại */
-function validateTurn(o, { userText, turns, maxTurns, adult, noTip }) {
+function validateTurn(o, { userText, turns, maxTurns, adult, noTip, outLang }) {
   if (!o || typeof o !== "object" || typeof o.reply !== "string") return { ok: false, kind: "shape" };
-  const chk = adult ? F.checkOutputLite : (x) => F.checkOutput(x, "en");   // adult (13+): không lọc nội dung
+  const chk = adult ? F.checkOutputLite : (x) => F.checkOutput(x, outLang || "en");   // adult (13+): không lọc nội dung
   const rep = chk(o.reply.slice(0, 1200));
   if (!rep.ok) return { ok: false, kind: "reply_" + rep.kind };
   let reply = rep.text;

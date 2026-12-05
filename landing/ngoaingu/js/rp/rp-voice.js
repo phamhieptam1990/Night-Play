@@ -2,7 +2,7 @@
    tự gửi khi người học im lặng, tạm tắt khi AI đang đọc. Logic tách câu/hàng đợi là hàm thuần (test: scripts/ngoaingu/test-rp-voice.js). */
 import * as Speech from "../learn/speech.js";
 
-const END = /[.!?…]+["')\]”’]*(?=\s)|[。！？]+["')\]”’」』]*|\n+/g;
+const END = /[.!?…]+["')\]”’]*(?=\s)|[。！？]+["')\]”’」』]*|\n+|:(?=\s+["“])/g;   // + dấu hai chấm trước ngoặc kép: tách "Bạn thử nói nhé:" (giọng Việt) khỏi câu Anh trong ngoặc (giọng Anh)
 const ABBR = /\b(?:mr|mrs|ms|dr|prof|st|sr|jr|vs|etc|no|e\.g|i\.e)\.$/i;
 const LONG = 140;
 
@@ -141,6 +141,8 @@ export function createSpeaker(say, on, timers) {
 
 const iOS = () => typeof navigator !== "undefined" && (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
 /* chế độ gọi chỉ khi có nhận dạng giọng và không phải Safari iOS (kém ổn định); còn lại: gõ chữ + đọc to */
+/* câu có chữ cái tiếng Việt có dấu → đọc bằng giọng Việt (AI song ngữ viết mỗi ngôn ngữ một câu riêng) */
+const VI_RE = /[ăâđêôơưáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]/i;
 export const canCall = () => Speech.canListen() && !iOS();
 const LOW = 0.6,
   MAX_TRY = 3,
@@ -176,7 +178,7 @@ export function createVoice(o) {
         setTimeout(onend, Math.max(500, (text.length * 75) / rate));
         return true;
       }
-      return Speech.speak(text, o.lang, { rate, onend, onstart: h && h.start, onboundary: h && h.boundary });
+      return Speech.speak(text, VI_RE.test(text) ? "vi" : o.lang, { rate, onend, onstart: h && h.start, onboundary: h && h.boundary });
     },
     {
       sent: (text, r) => o.sub && o.sub.startSpeak(text, { rate: Speech.rateOf ? Speech.rateOf(r) : r, lang: o.lang }),

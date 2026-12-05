@@ -59,9 +59,20 @@ Use this only to be a friendlier tutor who remembers the learner: greet or follo
 </learner_memory>`;
 /* người học vừa nghe một tiếng đệm ngắn có sẵn ("Mm-hm", "Oh wow") do trình duyệt đọc ngay: AI vào thẳng nội dung, không lặp tiếng đệm */
 const REACTED = "(Your character already said a very short acknowledgement out loud, like \"Mm-hm\" or \"Oh wow\", the moment the learner finished. Do not open your reply with another interjection or acknowledgement; go straight to your response.)";
-const turnSystem = (sc, level, adult, memory, reacted) => [
+/* CHẾ ĐỘ NGÔN NGỮ khi giao diện là tiếng Việt (ui="vi"): song ngữ THEO TRÌNH ĐỘ. Người mới (A1-A2): chủ yếu tiếng Việt + MỘT câu tiếng Anh ngắn để bắt chước;
+   khá hơn (B1-B2): tiếng Anh là chính, giải nghĩa tiếng Việt ngắn trong ngoặc khi cần. Mỗi câu chỉ một ngôn ngữ để giọng đọc chọn đúng giọng. Ghi đè luật "chỉ tiếng Anh" ở khối trên. */
+const BEGINNER = (lv) => lv === "A1" || lv === "A2";
+const langBlock = (ui, level) => {
+  if (ui !== "vi") return "";
+  const common = 'The app is in Vietnamese and the learner is Vietnamese. THIS BLOCK OVERRIDES the rule "speak ONLY English in reply" and any word limit above. Write Vietnamese with full diacritics. Put each language in its OWN sentence (never mix Vietnamese and English inside one sentence), and always put the English practice sentence as its own sentence ending with . ! or ? so it can be read aloud with an English voice. Write the English sentence plainly after a Vietnamese sentence, like: "Bạn thử nói nhé. Can I have a coffee, please?" Do NOT wrap it in quotation marks.';
+  return BEGINNER(level)
+    ? `<language_mode>\n${common}\nBEGINNER MODE: speak MOSTLY VIETNAMESE: warm, simple, short. In EVERY reply include exactly ONE short, easy English sentence (at most 10 words) for the learner to say or repeat, introduced naturally in Vietnamese ("Bạn thử nói nhé." then the English sentence). Keep the whole reply under 35 words. Understand Vietnamese from the learner and answer in Vietnamese. "tip_better" stays English; "tip_why_vi" stays Vietnamese.\n</language_mode>`
+    : `<language_mode>\n${common}\nINTERMEDIATE MODE: speak ENGLISH as the main language. When you use a hard word, or the learner seems lost, add a SHORT Vietnamese explanation as its own sentence after the English one (e.g. "Itinerary là lịch trình."). If the learner writes in Vietnamese, answer briefly in Vietnamese in one sentence, then continue in English with a question. Keep the whole reply under 50 words.\n</language_mode>`;
+};
+const turnSystem = (sc, level, adult, memory, reacted, ui) => [
   { type: "text", text: adult ? ADULT_RULES : RULES, cache_control: { type: "ephemeral" } },
   { type: "text", text: sceneBlock(sc, level), cache_control: { type: "ephemeral" } },
+  ...(ui === "vi" ? [{ type: "text", text: langBlock(ui, level), cache_control: { type: "ephemeral" } }] : []),
   ...(memory ? [{ type: "text", text: memoryBlock(memory) }] : []),
   ...(reacted ? [{ type: "text", text: REACTED }] : []),
 ];
@@ -106,4 +117,4 @@ const REPORT_SCHEMA = {
   additionalProperties: false,
 };
 
-module.exports = { LEVELS, MAX_TURNS, MOODS, turnSystem, reportSystem, TURN_SCHEMA, REPORT_SCHEMA };
+module.exports = { LEVELS, MAX_TURNS, MOODS, BEGINNER, langBlock, turnSystem, reportSystem, TURN_SCHEMA, REPORT_SCHEMA };
