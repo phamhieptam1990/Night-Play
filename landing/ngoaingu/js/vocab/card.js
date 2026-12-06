@@ -7,6 +7,7 @@ import { romaji } from "../learn/lang-rules/ja.js";
 import { icon } from "../icons.js";
 import { autoVi } from "./dict.js";
 import { switchTo } from "./pivot.js";
+import { attachMore, ipaOf } from "./more.js";
 const el = (tag, cls, txt) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -87,7 +88,18 @@ export function card(e, ctx, opts) {
   wr.append(w, hear);
   c.appendChild(wr);
   const rd = reading(e);
-  if (rd) c.appendChild(el("div", "vc-r", rd));
+  const rdEl = el("div", "vc-r", rd);
+  rdEl.hidden = !rd;
+  c.appendChild(rdEl);
+  /* tiếng Anh chưa có IPA trong gói offline: bổ sung từ API (có cache) */
+  if (!rd && e.lang === "en" && /^[a-z' -]+$/i.test(e.w))
+    ipaOf(e.w.toLowerCase()).then((p) => {
+      if (p) {
+        e.r = p;
+        rdEl.textContent = reading(e);
+        rdEl.hidden = false;
+      }
+    });
   /* nghĩa */
   const gl = uniq(e.gloss),
     main = ui === "vi" && e.vi ? e.vi : gl || e.vi || "";
@@ -114,6 +126,8 @@ export function card(e, ctx, opts) {
       c.appendChild(v);
     }
   }
+  /* nút ⋯: tối đa 10 câu ví dụ có dịch (chỉ hiện khi từ có đủ câu) */
+  c.appendChild(attachMore(e, top, t));
   /* bản tương đương ở ngôn ngữ khác: mỗi ngôn ngữ một ô, bấm để nghe */
   const tr = e.tr ? Object.keys(e.tr) : [];
   if (tr.length) {

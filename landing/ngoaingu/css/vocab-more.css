@@ -1,0 +1,14 @@
+/* Nút ⋯ và bảng 10 câu ví dụ trên thẻ từ (js/vocab/more.js) */
+.vc-top .vc-more { color: var(--ink2); margin-left: auto; }
+.vc-more.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.vc-more-box { margin: 10px 0 2px; padding: 10px 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
+.vc-more-box[hidden] { display: none; }
+.vc-more-h { font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+.vc-more-l { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.vc-more-l li { padding: 8px 0; border-top: 1px solid var(--line); }
+.vc-more-l li:first-child { border-top: 0; }
+.vc-more-s { all: unset; cursor: pointer; display: flex; align-items: flex-start; gap: 8px; min-height: 32px; width: 100%; box-sizing: border-box; }
+.vc-more-s:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+.vc-more-s img { flex: none; margin-top: 2px; }
+.vc-more-t { font-weight: 700; line-height: 1.4; color: var(--ink); }
+.vc-more-v { display: block; margin: 2px 0 0 28px; font-size: 14px; line-height: 1.4; color: var(--ink2); }

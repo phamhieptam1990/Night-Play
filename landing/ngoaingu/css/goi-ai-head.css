@@ -1,0 +1,18 @@
+/* Header trang Gói AI: cùng kiểu với header các trang Ngoại Ngữ khác (cao 56px, nút 44px bo 12px, viền mảnh, không đổ bóng). */
+.nav{height:56px;padding:0 16px;gap:12px}
+.mark{font-size:18px;min-height:44px}
+.mark .mk{width:38px;height:38px;align-items:center;justify-content:center}
+.mark img{display:block;width:38px;height:38px}
+.tools{gap:8px}
+.ico,.back,#langMenu{height:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);box-shadow:none}
+.ico{width:44px;padding:0}
+.ico svg{width:22px;height:22px;display:block}
+.back{padding:0 16px;font-size:15px;font-weight:700;line-height:1}
+#langMenu{align-items:center;padding:3px;gap:2px}
+#langMenu button{height:36px;min-width:40px;padding:0 10px;border-radius:9px;font-size:14px;font-weight:700;line-height:1}
+@media (max-width:520px){
+  .nav{padding:0 12px;gap:6px}
+  .tools{gap:6px}
+  .back{width:44px;padding:0}
+  #langMenu button{min-width:34px;padding:0 8px}
+}

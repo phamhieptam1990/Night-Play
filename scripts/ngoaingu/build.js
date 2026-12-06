@@ -27,10 +27,10 @@ try {
   COUNT = JSON.parse(fs.readFileSync(path.join(dataDir, "dict", "meta.json"), "utf8")).count || {};
 } catch (e) {}
 const PAGES = [
-  { tpl: "tpl.html", out: { vi: "landing/ngoaingu/index.html", en: "landing/en/ngoaingu/index.html" } },
-  { tpl: "tpl-vocab.html", out: { vi: "landing/ngoaingu/tu-vung/index.html", en: "landing/en/ngoaingu/vocab/index.html" }, vocab: true },
-  { tpl: "tpl-plan.html", out: { vi: "landing/ngoaingu/lo-trinh/index.html", en: "landing/en/ngoaingu/plans/index.html" } },
-  { tpl: "tpl-sit.html", out: { vi: "landing/ngoaingu/tinh-huong/index.html", en: "landing/en/ngoaingu/situations/index.html" } },
+  { cur: "learn", tpl: "tpl.html", out: { vi: "landing/ngoaingu/index.html", en: "landing/en/ngoaingu/index.html" } },
+  { cur: "vocab", tpl: "tpl-vocab.html", out: { vi: "landing/ngoaingu/tu-vung/index.html", en: "landing/en/ngoaingu/vocab/index.html" }, vocab: true },
+  { cur: "plan", tpl: "tpl-plan.html", out: { vi: "landing/ngoaingu/lo-trinh/index.html", en: "landing/en/ngoaingu/plans/index.html" } },
+  { cur: "sit", tpl: "tpl-sit.html", out: { vi: "landing/ngoaingu/tinh-huong/index.html", en: "landing/en/ngoaingu/situations/index.html" } },
   { tpl: "tpl-try.html", out: { vi: "landing/ngoaingu/hoc-thu/index.html", en: "landing/en/ngoaingu/try/index.html" } },
   { tpl: "tpl-soon.html", out: { vi: "landing/ngoaingu/sap-ra-mat/index.html", en: "landing/en/ngoaingu/coming-soon/index.html" } },
   { tpl: "tpl-sources.html", out: { vi: "landing/ngoaingu/nguon-du-lieu/index.html", en: "landing/en/ngoaingu/sources/index.html" } },
@@ -59,7 +59,10 @@ for (const pg of PAGES) {
     if (pg.vocab) d.path = d.path; /* trang từ vựng dùng path của landing cho liên kết "Luyện nói"; canonical dùng vocab_path */
     for (const k of ["en", "ja", "ko"]) d["count." + k] = count(k);
     for (const k of Object.keys(d)) if (typeof d[k] === "string") d[k] = d[k].replace(/\{\{(n\.\w+)\}\}/g, (m, kk) => d[kk]);
-    const html = tpl.replace(/\{\{([\w.]+)\}\}/g, (m, k) => {
+    /* Menu chính DUY NHẤT cho mọi trang Ngoại Ngữ (cùng mục, cùng thứ tự); trang hiện tại được đánh dấu */
+    const NAV = [["learn", d.path, "nav.learn"], ["plan", PLAN[l], "nav.plan"], ["sit", SIT[l], "nav.sitlib"], ["vocab", VOCAB[l], "nav.vocab"], ["pay", PAY[l], "nav.pay"], ["faq", d.path + "#hoidap", "nav.faq"]];
+    const navHtml = NAV.map(([k, h, t]) => `<a href="${h}"${k === pg.cur ? ' aria-current="page" class="cur"' : ""}>${d[t]}</a>`).join("");
+    const html = tpl.replace("<!--NAV-->", navHtml).replace(/\{\{([\w.]+)\}\}/g, (m, k) => {
       if (!(k in d)) throw new Error("thiếu khoá " + k + " ở " + l);
       return String(d[k]).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
     });
