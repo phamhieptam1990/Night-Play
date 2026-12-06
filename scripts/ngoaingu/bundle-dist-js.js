@@ -1,7 +1,7 @@
 /* Build (chỉ dist): gộp chuỗi ~70 module ES của trang Ngoại Ngữ thành vài gói rút gọn (esbuild, chia chunk dùng chung) tại dist/ngoaingu/js-b/.
    Lý do: mỗi module một lượt chờ mạng, nối tiếp nhau -> trên máy yếu / mạng chậm trang Học thử hiện rất trễ. Nguồn trong landing/ không đổi.
    Chỗ nào chạy module bằng URL tuyệt đối (stt-warm.js) thì trỏ sang bản gói để dùng CHUNG một bản module (không tải mô hình hai lần).
-   Tắt: NO_BUNDLE_JS=1. Worker (stt/whisper-worker.js) giữ nguyên, không gộp. */
+   Mặc định TẮT; bật: BUNDLE_JS=1. Worker (stt/whisper-worker.js) giữ nguyên, không gộp. */
 const fs = require("fs"),
   path = require("path");
 const esbuild = require("esbuild");
