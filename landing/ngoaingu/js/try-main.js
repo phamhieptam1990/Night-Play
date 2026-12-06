@@ -17,6 +17,8 @@ import { ensure as ensureSession } from "./rp/rp-session.js";
 import { post, postStream } from "./rp/rp-api.js";
 import { withFast, withStats } from "./rp/rp-fast.js";
 import { withIntents } from "./rp/rp-intents.js";
+import { withKb } from "./rp/rp-kb.js";
+import * as Dict from "./vocab/dict.js";
 import * as Speech from "./learn/speech.js";
 const ui = document.body.getAttribute("data-lang") === "en" ? "en" : "vi";
 /* Cập nhật phiên bản (shared/offline.js): lúc đang hiện "Đang tải…" / màn chào thì ĐƯỢC tự tải lại bản mới; chỉ khi đã vào cuộc trò chuyện mới đặt cờ data-np-busy
@@ -94,6 +96,23 @@ async function latestFirst() {
     });
     if (why === "minutes" || why === "time_limit") setTimeout(() => openPlan({ t, ui, lim: Limit, auto: true }), 700);   // hết phút: mở tờ gói để mua thêm / nâng cấp
   }
+  /* kho tri thức tại chỗ (rp-kb.js): dạy từ từ bộ từ vựng, từ theo chủ đề, chuyển tình huống từ Kho, và lưu/lấy câu hỏi hay gặp để bớt gọi AI */
+  const topicsP = () => (topicsP.p = topicsP.p || fetch("/ngoaingu/data/vocab/topics.json").then((r) => r.json()).then((j) => j.topics));
+  const kb = (c) =>
+    withKb(
+      { post, postStream },
+      {
+        storage: localStorage,
+        topics: topicsP,
+        grammar: () => (kb.g = kb.g || fetch("/ngoaingu/data/roleplay/grammar.json").then((r) => r.json()).then((j) => j.list)),
+        scene: () => c.sit,
+        scenes: async () => (await loadScenes(c.lang)).list,
+        word: async (q) => {
+          const r = await Dict.lookup(q, "en");
+          return r && (r.kind === "exact" || r.kind === "reverse") ? r.list[0] : null;
+        },
+      },
+    );
   /* switched: AI/người học đổi tình huống ngay trong màn gọi; hạn mức tính theo phút trong cuộc gọi, không theo phiên */
   async function start(c, switched) {
     stop();
@@ -103,7 +122,7 @@ async function latestFirst() {
         t,
         ui,
         switched: !!switched,
-        api: c.lang === "en" ? withStats(withFast(c.sit, ui, c.level, withIntents({ post, postStream }))) : { post, postStream },   // đường nhanh, KHÔNG gọi AI: (1) ý định quen thuộc (rp-intents.js), (2) đúng câu kịch bản (rp-fast.js); withStats đếm tỉ lệ trúng
+        api: c.lang === "en" ? withStats(withFast(c.sit, ui, c.level, withIntents(kb(c)))) : kb(c),   // đường nhanh, KHÔNG gọi AI: (1) ý định quen thuộc (rp-intents.js), (2) đúng câu kịch bản (rp-fast.js); withStats đếm tỉ lệ trúng
         limit: Limit,   // đếm phút AI mỗi ngày (rp-limit.js)
         onBack: () => (location.href = landing),
         onPick: pick,

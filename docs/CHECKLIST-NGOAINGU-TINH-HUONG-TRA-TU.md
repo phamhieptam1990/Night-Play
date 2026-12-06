@@ -27,3 +27,11 @@ Chủ site đã chốt (hỏi 1 lần): luyện câu 3→6, kho tình huống 8�
 - [x] Tự hạ: cờ ng-stt-boot đặt lúc bắt đầu tải mô hình, xoá khi sẵn sàng; còn cờ ở lần vào sau (tab bị tắt giữa chừng) → tự chuyển Tai Nhẹ.
 - [x] Nhả bộ nhớ: 4 phút không chép chữ thì tắt worker; lần nói kế tự tải lại từ bộ nhớ đệm.
 - [ ] Chưa đo trên iPhone/Android thật; cân nhắc thêm Web Speech làm mặc định trên máy rất yếu.
+
+## F. Bớt gọi AI (rp-kb.js, giữa ý định quen thuộc và AI)
+- [x] Dạy từ lấy từ bộ từ vựng/từ điển (dict.lookup); 3 từ theo chủ đề từ topics.json; "luyện X" chuyển tình huống trong Kho (r.switch); liệt kê tình huống.
+- [x] Câu hỏi hay gặp: AI trả lời lần đầu thì lưu (localStorage ng-rp-faq, 200 câu × 3 biến thể), lần sau lấy lên. Chỉ câu hỏi độc lập, không thông tin riêng, không có tên linh vật.
+- [x] test-rp-kb.js (18 kiểm). Chỉ chạy được khi AI bật (chế độ cơ bản đã dùng kịch bản).
+- [x] Kho FAQ DÙNG CHUNG trên server (server/rp-faq.js, migration 015_rp_faq.sql): trả lời đã qua bộ lọc đầu ra mới được lưu; tách khoá 13+ / dưới 13; TTL 30 ngày; thiếu bảng thì tự bỏ qua. Cần CHẠY MIGRATION 015 khi deploy.
+- [x] Ngữ pháp ("difference between much and many", 20 mục tay soạn ở data/roleplay/grammar.json) và cụm hữu ích của tình huống ("what can I say?") trả ngay.
+- [ ] Chưa thử với AI thật + DB thật (bài thử dùng kho giả).

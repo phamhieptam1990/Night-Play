@@ -1,0 +1,23 @@
+{"fmt":"k: các từ khoá phải cùng xuất hiện trong câu hỏi; en: lời giải ngắn (≤ 2 câu) + ví dụ; vi: bản tiếng Việt. Soạn tay, cho rp-kb.js (không gọi AI).","list":[
+{"k":["a","an"],"en":"Use \"an\" before a vowel sound, like \"an apple\", and \"a\" before a consonant sound, like \"a book\".","vi":"Dùng \"an\" trước âm nguyên âm, như \"an apple\"; dùng \"a\" trước âm phụ âm, như \"a book\"."},
+{"k":["much","many"],"en":"Use \"many\" with things you can count, like many books. Use \"much\" with things you can't count, like much water.","vi":"\"Many\" đi với danh từ đếm được (many books); \"much\" đi với danh từ không đếm được (much water)."},
+{"k":["do","does"],"en":"Use \"does\" with he, she and it, like \"She does her homework\". Use \"do\" with I, you, we and they.","vi":"\"Does\" dùng với he, she, it; \"do\" dùng với I, you, we, they."},
+{"k":["is","are"],"en":"Use \"is\" for one person or thing, like \"He is tall\". Use \"are\" for more than one, or with you, like \"They are friends\".","vi":"\"Is\" cho một người/vật; \"are\" cho nhiều người/vật hoặc với you."},
+{"k":["was","were"],"en":"Use \"was\" with I, he, she and it, like \"I was happy\". Use \"were\" with you, we and they.","vi":"\"Was\" dùng với I, he, she, it; \"were\" dùng với you, we, they."},
+{"k":["have","has"],"en":"Use \"has\" with he, she and it, like \"She has a cat\". Use \"have\" with I, you, we and they.","vi":"\"Has\" dùng với he, she, it; \"have\" dùng với I, you, we, they."},
+{"k":["some","any"],"en":"Use \"some\" in sentences and offers, like \"I have some water\". Use \"any\" in questions and negatives, like \"Do you have any milk?\"","vi":"\"Some\" dùng trong câu khẳng định và lời mời; \"any\" dùng trong câu hỏi và câu phủ định."},
+{"k":["in","on","at"],"en":"Use \"at\" for exact times and places (at 5 o'clock), \"on\" for days (on Monday), and \"in\" for months, years and long times (in July).","vi":"\"At\" cho giờ/địa điểm cụ thể; \"on\" cho ngày; \"in\" cho tháng, năm, khoảng thời gian dài."},
+{"k":["its","it's"],"en":"\"It's\" means \"it is\", like \"It's cold\". \"Its\" shows belonging, like \"The dog wants its ball\".","vi":"\"It's\" là \"it is\"; \"its\" là \"của nó\"."},
+{"k":["there","their"],"en":"\"There\" is a place, like \"Sit there\". \"Their\" means belonging to them, like \"their house\".","vi":"\"There\" là chỗ đó; \"their\" là \"của họ\"."},
+{"k":["your","you're"],"en":"\"You're\" means \"you are\", like \"You're kind\". \"Your\" shows belonging, like \"your bag\".","vi":"\"You're\" là \"you are\"; \"your\" là \"của bạn\"."},
+{"k":["make","do"],"en":"Use \"make\" for creating things, like make a cake. Use \"do\" for tasks and activities, like do homework.","vi":"\"Make\" là tạo ra thứ gì đó (make a cake); \"do\" là làm việc/hoạt động (do homework)."},
+{"k":["say","tell"],"en":"Use \"say\" for the words, like \"She said hello\". Use \"tell\" with a person, like \"She told me a story\".","vi":"\"Say\" đi với lời nói; \"tell\" đi kèm người nghe (tell me)."},
+{"k":["since","for"],"en":"Use \"for\" with a length of time, like \"for two years\". Use \"since\" with a starting point, like \"since 2020\".","vi":"\"For\" đi với khoảng thời gian; \"since\" đi với mốc thời gian bắt đầu."},
+{"k":["a","the"],"en":"Use \"a\" or \"an\" for something new or any one, like \"I saw a dog\". Use \"the\" for something both of us know, like \"The dog was cute\".","vi":"\"A/an\" cho điều chưa xác định; \"the\" cho điều cả hai đã biết."},
+{"k":["past","tense"],"en":"For the past, many verbs add -ed, like \"walked\". Some change form, like go becomes went and eat becomes ate.","vi":"Quá khứ: nhiều động từ thêm -ed (walked); một số đổi dạng (go → went, eat → ate)."},
+{"k":["plural"],"en":"Most nouns add -s for more than one, like \"books\". Some change, like child becomes children and man becomes men.","vi":"Số nhiều thường thêm -s (books); một số đổi dạng (child → children, man → men)."},
+{"k":["can","could"],"en":"\"Can\" is for ability, like \"I can swim\". \"Could\" is more polite for requests, like \"Could you help me?\"","vi":"\"Can\" nói về khả năng; \"could\" lịch sự hơn khi nhờ vả."},
+{"k":["will","going"],"en":"Use \"going to\" for plans you already made, like \"I'm going to visit my aunt\". Use \"will\" for quick decisions, like \"I'll help you\".","vi":"\"Going to\" cho kế hoạch đã định; \"will\" cho quyết định ngay lúc nói."},
+{"k":["this","that"],"en":"Use \"this\" for things near you and \"that\" for things far from you.","vi":"\"This\" cho vật ở gần; \"that\" cho vật ở xa."},
+{"k":["ask","politely"],"en":"To ask politely, say \"Could I have...?\", \"Could you tell me...?\" or add \"please\".","vi":"Hỏi lịch sự: \"Could I have...?\", \"Could you tell me...?\" hoặc thêm \"please\"."}
+]}

@@ -5,7 +5,7 @@ const install = require("../../server/roleplay");
 const CASES = require("./test-roleplay-cases");
 
 const mkEnv = (o) => (k, d) => (o[k] !== undefined ? o[k] : d);
-function harness({ env = {}, llm, hits } = {}) {
+function harness({ env = {}, llm, hits, faq } = {}) {
   const routes = [], counters = new Map(), logs = [];
   const limited = async (key, max) => {
     const n = (counters.get(key) || 0) + 1;
@@ -13,7 +13,7 @@ function harness({ env = {}, llm, hits } = {}) {
     return n > max;
   };
   const out = (status, body, type) => ({ status, body, type });
-  install({ route: (m, re, fn) => routes.push({ m, re, fn }), out, limited, env: mkEnv(env), ipHash: (x) => "h" + x }, { llm, log: (o) => logs.push(o) });
+  install({ route: (m, re, fn) => routes.push({ m, re, fn }), out, limited, env: mkEnv(env), ipHash: (x) => "h" + x }, { llm, faq, log: (o) => logs.push(o) });
   const call = (path, body, headers = {}, ip = "1.1.1.1") => routes.find((r) => r.re.test(path)).fn({ body, ip, headers });
   return { call, logs, counters };
 }
@@ -100,6 +100,22 @@ const t = (name, cond, extra) => {
     t("lang " + lg + ": lời mở đầu là tiếng đó, không gọi AI", r.status === 200 && !/[A-Za-z]{4}/.test(r.body.reply), r.body.reply);
   }
 
+  /* 4b. Kho câu hỏi hay gặp dùng chung: lần 2 cùng câu hỏi độc lập không gọi AI; câu phụ thuộc ngữ cảnh / thông tin riêng / có tên linh vật thì không lưu */
+  const FAQ = require("../../server/rp-faq"), store = new Map();
+  const fake = { get: async (k) => store.get(k) || null, put: async (k, v) => void store.set(k, v) };
+  let fc = 0;
+  const hf = harness({ env: { ANTHROPIC_API_KEY: "x" }, faq: fake, llm: async () => (fc++, okTurn({ reply: "I like eggs for breakfast.", mood: "happy" })) });
+  const q = { ...base, scenarioId: "free-chat", ui: "en", history: [] };
+  let a = await hf.call("/api/roleplay/turn", { ...q, userText: "What do you like to eat for breakfast?" }, {}, "f1");
+  t("FAQ lần 1: gọi AI + lưu", fc === 1 && store.size === 1 && a.body.reply === "I like eggs for breakfast.");
+  a = await hf.call("/api/roleplay/turn", { ...q, userText: "what do you like to eat for breakfast" }, {}, "f2");
+  t("FAQ lần 2 (khác dấu câu/hoa thường): không gọi AI", fc === 1 && a.body.cached === true && a.body.reply === "I like eggs for breakfast.", JSON.stringify(a.body));
+  a = await hf.call("/api/roleplay/turn", { ...q, userText: "What do you like to eat for breakfast?", adult: true }, {}, "f3");
+  t("FAQ: nhóm 13+ tách khoá riêng (không lấy câu của nhóm dưới 13)", fc === 2 && store.size === 2);
+  await hf.call("/api/roleplay/turn", { ...q, userText: "Why do you say that?" }, {}, "f4");
+  await hf.call("/api/roleplay/turn", { ...q, userText: "My name is Lan and where do I live?" }, {}, "f5");
+  t("FAQ: câu phụ thuộc ngữ cảnh / thông tin riêng không lưu", store.size === 2);
+  t("FAQ keyOf: câu thường không có khoá", FAQ.keyOf({ text: "I want a latte", scene: "x", tl: "en", level: "A2", ui: "en" }) === null);
   /* 5. Rate-limit, trần chi phí */
   const rl = harness({ env: { ANTHROPIC_API_KEY: "x", ROLEPLAY_FREE_MINUTES: "2", ROLEPLAY_TURNS_PER_MIN: "2", ROLEPLAY_TURNS_PER_HOUR: "30" }, llm: async () => okTurn() });
   const st = [];

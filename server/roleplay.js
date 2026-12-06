@@ -16,6 +16,7 @@ const createSession = require("./roleplay-session");
 
 const S = require("./roleplay-scenes");
 const LG = require("./roleplay-lang");
+const FAQ = require("./rp-faq");
 /* lượt mở đầu CHỦ ĐỘNG (khi có bộ nhớ, ở trò chuyện tự do): AI tự bắt chuyện thay vì câu chào có sẵn. Chuỗi này do server tạo (tin cậy), không phải lời người học. */
 const KICKOFF = "(The learner has just opened the app. Start the conversation yourself: greet them warmly in your own words, show you remember them by mentioning ONE specific thing from the learner memory (a recent topic or a word they learned), and offer ONE small easy suggestion for today. At most 2 short sentences, end with a question.)";   // bối cảnh dựng từ kho tình huống (nguồn duy nhất) + "free-chat"
 
@@ -151,6 +152,16 @@ module.exports = function install({ route, out, limited, env, ipHash, hmac }, op
     if (turns > P.MAX_TURNS + 1) return reply200(body, headers, { reply: "Great job today! See you next time.", done: true });
     /* hạn mức theo thời gian/ngày: phút (mặc định miễn phí 10; gói trả phí 30/60/120 qua opts.minutesOf(headers)) × số lượt mỗi phút ≈ trần lượt/ngày/IP.
        Trình duyệt tự đếm phút hiển thị; đây là trần cứng ở server nếu client bị xoá/giả. */
+    /* KHO CÂU HỎI HAY GẶP dùng chung (rp-faq.js): câu hỏi độc lập đã có câu trả lời (đã qua lọc) thì trả luôn, KHÔNG gọi AI, không tốn hạn mức ngày/ngân sách */
+    const fk = opts.faq && !kickoff ? FAQ.keyOf({ text: ci.text, scene: sc.id, tl, level, ui, adult }) : null;
+    if (fk) {
+      const hit = await opts.faq.get(fk);
+      if (hit && hit.r) {
+        log({ rp: "faq_hit", ms: Date.now() - t0 });
+        return reply200(body, headers, { reply: hit.r, mood: hit.m || "neutral", done: turns >= P.MAX_TURNS, cached: true });
+      }
+    }
+    const saveFaq = (v) => { if (fk && v && v.reply && !v.done && !v.switch && !P.PERSONA_NAMES.some((n) => v.reply.includes(n))) opts.faq.put(fk, { r: v.reply, m: v.mood }); };
     /* TỐC ĐỘ: hạn mức NGÀY + ngân sách chung chạy NỀN (gate), song song với việc dựng prompt và MỞ KẾT NỐI AI (đường stream): AI mất ~0,8 s nên các vòng DB này nằm gọn trong đó.
        Bị chặn → huỷ ngay kết nối AI vừa mở (chưa có byte nào tới người học). Lượt đã qua kiểm phiên + hạn mức GIỜ nên số lần "mở rồi huỷ" bị chặn trần (30/giờ/IP).
        Ngân sách chỉ tính SAU hạn mức ngày (request bị chặn không tiêu ngân sách chung). */
@@ -176,7 +187,7 @@ module.exports = function install({ route, out, limited, env, ipHash, hmac }, op
         log({ rp: "turn_error", code: String((err && err.status) || (err && err.message) || "err").slice(0, 30), ms: Date.now() - t0 });
         return kickoff ? opener() : fb(out, 502, "ai_failed");
       }
-      return { status: 200, type: "text/event-stream; charset=utf-8", cancel: () => s.abort(), stream: turnEvents(s, { adult, kickoff, outLang, userText: ci.text, voice, turns, maxTurns: P.MAX_TURNS, sc, t0, log }) };
+      return { status: 200, type: "text/event-stream; charset=utf-8", cancel: () => s.abort(), stream: turnEvents(s, { adult, kickoff, outLang, userText: ci.text, voice, turns, onOk: saveFaq, maxTurns: P.MAX_TURNS, sc, t0, log }) };
     }
     const blocked2 = await gateP;
     if (blocked2) return blocked2;
@@ -196,6 +207,7 @@ module.exports = function install({ route, out, limited, env, ipHash, hmac }, op
       return reply200(body, headers, { reply: r.reply, done: turns >= P.MAX_TURNS, filtered: "out:" + v.kind });
     }
     log({ ...met, outLen: v.value.reply.length });
+    saveFaq(v.value);
     return reply200(body, headers, v.value);
   });
 

@@ -89,6 +89,7 @@ async function* turnEvents(s, ctx) {
       return;
     }
     ctx.log({ ...met, outLen: v.value.reply.length });
+    ctx.onOk && ctx.onOk(v.value);
     const rest = v.value.reply.startsWith(acc) ? v.value.reply.slice(acc.length) : null;
     if (rest) yield ev("delta", { t: rest });
     yield ev("done", { ...v.value, replace: rest === null && acc.length > 0 });
