@@ -1,5 +1,6 @@
 /* Nút ⋯ và bảng 10 câu ví dụ trên thẻ từ (js/vocab/more.js) */
 .vc-top .vc-more { color: var(--ink2); margin-left: auto; }
+.vc-round.vc-more[hidden] { display: none; } /* .vc-round dùng all:unset nên phải ép ẩn */
 .vc-more.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .vc-more-box { margin: 10px 0 2px; padding: 10px 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
 .vc-more-box[hidden] { display: none; }
@@ -12,3 +13,11 @@
 .vc-more-s img { flex: none; margin-top: 2px; }
 .vc-more-t { font-weight: 700; line-height: 1.4; color: var(--ink); }
 .vc-more-v { display: block; margin: 2px 0 0 28px; font-size: 14px; line-height: 1.4; color: var(--ink2); }
+/* Thẻ đang mở danh sách câu: chiếm cả hàng lưới, chỉ giữ hàng nút, từ, phiên âm và danh sách */
+.vc.vc-more-on { grid-column: 1 / -1; }
+.vc.vc-more-on > :not(.vc-top):not(.vc-wrap):not(.vc-r):not(.vc-more-box) { display: none; }
+.vc.vc-more-on .vc-more-box { margin-top: 6px; }
+@media (min-width: 720px) {
+  .vc-more-l { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+  .vc-more-l li:nth-child(2) { border-top: 0; }
+}

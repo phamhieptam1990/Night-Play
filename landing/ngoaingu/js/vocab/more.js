@@ -75,6 +75,7 @@ export function attachMore(e, host, t) {
     btn.setAttribute("aria-expanded", open);
     btn.classList.toggle("on", open);
     box.hidden = !open;
+    if (host.parentNode) host.parentNode.classList.toggle("vc-more-on", open); /* mở: thẻ chỉ còn từ + IPA + danh sách câu */
     if (open && !box.childNodes.length) {
       box.appendChild(el("div", "vc-more-h", t("v.moreH", { n: list.length })));
       const ol = el("ol", "vc-more-l");
