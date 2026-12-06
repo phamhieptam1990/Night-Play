@@ -1,5 +1,5 @@
 /* Cầu nối tới worker Whisper: nạp mô hình (một lần), hàng đợi chép chữ tuần tự, báo tiến độ tải. Bộ nghe (models.js) do người học chọn; đổi bộ nghe = dựng lại worker. */
-import { whisperCurrent } from "./models.js";
+import { whisperCurrent, markBoot } from "./models.js";
 let w = null, ready = false, nextId = 1, queue = Promise.resolve(), pct = 0, fail = null;
 const waiters = new Map(), progress = new Set();
 export const state = () => ({ ready, pct, fail });
@@ -7,21 +7,36 @@ export const onProgress = (f) => (progress.add(f), () => progress.delete(f));
 function spawn() {
   if (w) return w;
   w = new Worker("/ngoaingu/js/stt/whisper-worker.js", { type: "module" });
+  markBoot(true);   // cờ "đang tải": còn nguyên ở lần vào sau = tab đã bị tắt giữa chừng (hết bộ nhớ) → models.js tự hạ xuống bản nhẹ
   w.postMessage({ type: "cfg", cfg: whisperCurrent() });
   w.onmessage = (e) => {
     const m = e.data || {};
     if (m.type === "progress") { pct = m.pct; progress.forEach((f) => f(pct)); }
-    else if (m.type === "ready") { ready = true; pct = 100; progress.forEach((f) => f(100)); }
-    else if (m.type === "error") fail = m.message;
+    else if (m.type === "ready") { ready = true; pct = 100; markBoot(false); progress.forEach((f) => f(100)); }
+    else if (m.type === "error") { fail = m.message; markBoot(false); }
     else if (m.type === "result" && waiters.has(m.id)) { waiters.get(m.id)(m); waiters.delete(m.id); }
   };
   w.onerror = (e) => { fail = (e && e.message) || "worker"; waiters.forEach((r) => r({ text: "", error: fail })); waiters.clear(); };
   return w;
 }
 export const supported = () => typeof Worker !== "undefined" && typeof WebAssembly !== "undefined";
-export function preload() { try { spawn().postMessage({ type: "load" }); } catch (e) { fail = String(e); } }
+export function preload() { armIdle(); try { spawn().postMessage({ type: "load" }); } catch (e) { fail = String(e); } }
 /* chép một đoạn PCM 16 kHz; language: "english" | "korean" | "japanese" | null (tự nhận, cho câu trộn nhiều tiếng). Các lượt xếp hàng, không chạy song song. */
+/* nhả bộ nhớ khi để yên: 4 phút không chép chữ thì tắt worker (mô hình chiếm vài trăm MB); lần chép kế tiếp tự dựng lại từ bộ nhớ đệm, mất vài giây */
+const IDLE_MS = 240000;
+let idleT = 0;
+const armIdle = () => {
+  clearTimeout(idleT);
+  idleT = setTimeout(() => (w && waiters.size === 0 ? release() : w && armIdle()), IDLE_MS);
+};
+function release() {
+  if (!w) return;
+  w.terminate();
+  w = null; ready = false; pct = 0;
+  progress.forEach((f) => f(0));
+}
 export function transcribe(pcm, language) {
+  armIdle();
   const run = () => new Promise((ok) => {
     const id = nextId++;
     waiters.set(id, ok);

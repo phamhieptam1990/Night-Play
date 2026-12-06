@@ -15,3 +15,15 @@ Chủ site đã chốt (hỏi 1 lần): luyện câu 3→6, kho tình huống 8�
 - [ ] Thứ tự nét jamo tự soạn, cần người Hàn xem lại (ㅓ/ㅕ/ㄹ).
 ## Chưa làm / chờ chủ site
 - [ ] Chưa commit/deploy (cần bump sw.js khi deploy).
+
+## D. Đổi ngôn ngữ luyện ngay trong phiên chat AI (trang Học thử)
+- [x] Server: `lang` nhận en|ja|ko (roleplay-lang.js: khối prompt ghi đè, lọc đầu ra kiểu "vi" cho chữ không Latin); bối cảnh dựng từ kho ja/ko (roleplay-scenes.js); báo cáo biết tiếng đang luyện. test-roleplay.js thêm ca ja/ko.
+- [x] Client: menu ⋯ → "Ngôn ngữ đang luyện" (rp-langrow.js); try-main.js chạy lại cùng tình huống bằng tiếng mới, nhớ lựa chọn (ng-rp-lang); STT/Whisper theo tiếng đích; đường nhanh/ý định chỉ bật cho tiếng Anh.
+- [ ] Chưa thử với AI thật (chỉ thử chế độ cơ bản trên Chrome + bài thử có mock). Bộ lọc từ cấm cho đầu ra ja/ko còn yếu (chỉ có từ Anh/Việt) — cần danh sách từ cấm Nhật/Hàn trước khi mở cho trẻ <13.
+- [ ] Bộ nhớ người học + giọng Kokoro chỉ có cho tiếng Anh; ja/ko dùng giọng trình duyệt.
+
+## E. Whisper nặng / máy hết bộ nhớ (stt/models.js, stt/engine.js)
+- [x] Thêm bộ nghe "Tai Nhẹ" (Whisper base, ~77 MB WASM / ~110 MB WebGPU ước tính); điện thoại, iPad, ≤4 GB RAM, ≤4 nhân mặc định dùng bản này.
+- [x] Tự hạ: cờ ng-stt-boot đặt lúc bắt đầu tải mô hình, xoá khi sẵn sàng; còn cờ ở lần vào sau (tab bị tắt giữa chừng) → tự chuyển Tai Nhẹ.
+- [x] Nhả bộ nhớ: 4 phút không chép chữ thì tắt worker; lần nói kế tự tải lại từ bộ nhớ đệm.
+- [ ] Chưa đo trên iPhone/Android thật; cân nhắc thêm Web Speech làm mặc định trên máy rất yếu.

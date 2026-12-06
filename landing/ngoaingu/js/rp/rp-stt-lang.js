@@ -10,7 +10,11 @@ const lastSentence = (t) => {
   const parts = String(t || "").replace(/\s+/g, " ").trim().replace(/([.!?…]["')\]”’]*)\s+/g, "$1\u0001").split(/\u0001|\s*:\s+(?=["“])/).filter((x) => x.trim().length > 1);
   return parts.length ? parts[parts.length - 1] : "";
 };
-export function expectLang({ ui, level, last, override }) {
+export function expectLang({ ui, level, last, override, target }) {
+  const r = expectLang0({ ui, level, last, override });
+  return r === "en" && target ? target : r;   // tiếng đang luyện là Nhật/Hàn: "en" nghĩa là tiếng đang luyện
+}
+function expectLang0({ ui, level, last, override }) {
   if (override === "en" || override === "vi") return override;
   if (ui !== "vi") return "en";
   const s = lastSentence(last);

@@ -34,7 +34,8 @@ export function filler(text, k) {
 }
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 /* sit.d: [["A"|"B", en, vi], ...]. Trả { api: {post, postStream}, avg() }; vi: lời giải thích câu mẫu (tiếng Việt khi giao diện VI) */
-export function createLocal(sit, why) {
+export function createLocal(sit, why, lang) {
+  lang = lang || "en";
   const d = sit.d || [],
     As = d.filter((x) => x[0] === "A"),
     Bs = d.filter((x) => x[0] === "B"),
@@ -48,10 +49,10 @@ export function createLocal(sit, why) {
       tip;
     if (k > 0) {
       const exp = Bs[k - 1];
-      const sc = exp ? score(body.userText, { a: exp[1], r: "", alt: [] }, "en", "type") : null;
+      const sc = exp ? score(body.userText, { a: exp[1], r: "", alt: [] }, lang, "type") : null;
       if (sc) scores.push(sc.best || 0);
       if (exp && (!sc || (sc.best || 0) < 60)) {
-        pre = filler(body.userText, k);
+        pre = lang === "en" ? filler(body.userText, k) : "";
         tip = { better: exp[1], why: why };
       }
     }

@@ -15,6 +15,7 @@ const { turnEvents } = require("./roleplay-stream");
 const createSession = require("./roleplay-session");
 
 const S = require("./roleplay-scenes");
+const LG = require("./roleplay-lang");
 /* lượt mở đầu CHỦ ĐỘNG (khi có bộ nhớ, ở trò chuyện tự do): AI tự bắt chuyện thay vì câu chào có sẵn. Chuỗi này do server tạo (tin cậy), không phải lời người học. */
 const KICKOFF = "(The learner has just opened the app. Start the conversation yourself: greet them warmly in your own words, show you remember them by mentioning ONE specific thing from the learner memory (a recent topic or a word they learned), and offer ONE small easy suggestion for today. At most 2 short sentences, end with a question.)";   // bối cảnh dựng từ kho tình huống (nguồn duy nhất) + "free-chat"
 
@@ -25,7 +26,7 @@ const textOf = (x) => (x && (typeof x.t === "string" ? x.t : typeof x.content ==
 /* bối cảnh: ưu tiên scenarioId (dữ liệu tin cậy); tương thích cũ: brief do trình duyệt gửi - phải qua lọc như văn bản người dùng */
 function pickScenario(body, level) {
   const id = String(body.scenarioId || "");
-  const sc = S.get(id, level);
+  const sc = S.get(id, level, null, LG.norm(body.lang));
   if (sc) return sc;
   const b = body.brief;
   if (!id && b && typeof b === "object") {
@@ -103,7 +104,8 @@ module.exports = function install({ route, out, limited, env, ipHash, hmac }, op
   route("POST", /^\/api\/roleplay\/turn$/, async ({ body, ip, headers }) => {
     const t0 = Date.now(), why = ready();
     if (why) return fb(out, 503, why);
-    if (body.lang && body.lang !== "en") return out(400, { fallback: true, error: "lang" });
+    if (body.lang && !["en", "ja", "ko"].includes(body.lang)) return out(400, { fallback: true, error: "lang" });
+    const tl = LG.norm(body.lang);   // ngôn ngữ đang luyện (en | ja | ko)
     const level = Object.hasOwn(P.LEVELS, body.level) ? body.level : "A2";
     const sc = pickScenario(body, level);
     if (!sc) return out(400, { fallback: true, error: "scenario" });
@@ -112,7 +114,8 @@ module.exports = function install({ route, out, limited, env, ipHash, hmac }, op
     const ui = body.ui === "vi" ? "vi" : "en";
     const persona = P.PERSONA_NAMES.includes(body.persona) ? body.persona : "";   // tên linh vật đang hiện ở trình duyệt (chỉ nhận trong danh sách)   // ngôn ngữ giao diện của người học: "vi" → chế độ song ngữ theo trình độ (roleplay-prompts.js langBlock)
     const adult = body.adult === true;   // người dùng tự chọn 13+ ở cửa chọn tuổi: bỏ lọc nội dung để phản hồi nhanh; dưới 13 / không rõ thì lọc chặt
-    const hist = cleanHistory(body.history, adult, ui);
+    const outLang = LG.outLang(tl, ui);   // ngôn ngữ cho bộ lọc đầu ra (ja/ko cho phép chữ không Latin)
+    const hist = cleanHistory(body.history, adult, outLang);
     let userText = body.userText;
     if (userText == null && hist.length && hist[hist.length - 1].role === "user") userText = hist.pop().content;   // tương thích cũ: lượt người học nằm cuối history
 
@@ -166,25 +169,25 @@ module.exports = function install({ route, out, limited, env, ipHash, hmac }, op
     if (memText === null) memText = memP ? await memP : await memoryFor(body, headers, adult);
     if (wantsSse(body, headers) && llmStream) {   // stream thật: chữ đầu tới trình duyệt ngay khi câu đầu qua lọc; adapter đọc r.stream (xem app.js)
       let err = null;
-      const sP = llmStream({ kind: "turn", system: P.turnSystem(sc, level, adult, memText, body.reacted === true, ui, persona), messages, schema: P.TURN_SCHEMA }).catch((e) => ((err = e), null));
+      const sP = llmStream({ kind: "turn", system: P.turnSystem(sc, level, adult, memText, body.reacted === true, ui, persona, tl), messages, schema: P.TURN_SCHEMA }).catch((e) => ((err = e), null));
       const [blocked, s] = await Promise.all([gateP, sP]);
       if (blocked) { if (s && s.abort) s.abort(); return blocked; }   // bị chặn (hạn mức ngày / ngân sách): huỷ kết nối AI vừa mở
       if (err || !s) {
         log({ rp: "turn_error", code: String((err && err.status) || (err && err.message) || "err").slice(0, 30), ms: Date.now() - t0 });
         return kickoff ? opener() : fb(out, 502, "ai_failed");
       }
-      return { status: 200, type: "text/event-stream; charset=utf-8", cancel: () => s.abort(), stream: turnEvents(s, { adult, kickoff, outLang: ui, userText: ci.text, voice, turns, maxTurns: P.MAX_TURNS, sc, t0, log }) };
+      return { status: 200, type: "text/event-stream; charset=utf-8", cancel: () => s.abort(), stream: turnEvents(s, { adult, kickoff, outLang, userText: ci.text, voice, turns, maxTurns: P.MAX_TURNS, sc, t0, log }) };
     }
     const blocked2 = await gateP;
     if (blocked2) return blocked2;
     let res;
     try {
-      res = await llm({ kind: "turn", system: P.turnSystem(sc, level, adult, memText, body.reacted === true, ui, persona), messages, schema: P.TURN_SCHEMA });
+      res = await llm({ kind: "turn", system: P.turnSystem(sc, level, adult, memText, body.reacted === true, ui, persona, tl), messages, schema: P.TURN_SCHEMA });
     } catch (e) {
       log({ rp: "turn_error", code: String((e && e.status) || (e && e.message) || "err").slice(0, 30), ms: Date.now() - t0 });
       return kickoff ? opener() : fb(out, 502, "ai_failed");
     }
-    const v = V.validateTurn(res.obj, { userText: ci.text, turns, maxTurns: P.MAX_TURNS, adult, noTip: kickoff, outLang: ui, voice });
+    const v = V.validateTurn(res.obj, { userText: ci.text, turns, maxTurns: P.MAX_TURNS, adult, noTip: kickoff, outLang, voice });
     const u = res.usage || {};
     const met = { rp: "turn", ms: Date.now() - t0, inLen: ci.text.length, in: u.input_tokens, out: u.output_tokens, cacheRead: u.cache_read_input_tokens, cacheWrite: u.cache_creation_input_tokens };
     if (!v.ok) {   // đầu ra vi phạm (link, hỏi thông tin cá nhân, lạc ngôn ngữ...): thay bằng câu an toàn trong bối cảnh
@@ -205,19 +208,20 @@ module.exports = function install({ route, out, limited, env, ipHash, hmac }, op
     const sc = pickScenario(body, level);
     if (!sc) return out(400, { fallback: true, error: "scenario" });
     if (await limited("rp:r:" + hash(ip), 8, 3600000)) return out(429, { fallback: true, error: "rate_limited" });
-    const hist = cleanHistory(body.history, body.adult === true, body.ui === "vi" ? "vi" : "en");
+    const tl = LG.norm(body.lang),
+      hist = cleanHistory(body.history, body.adult === true, LG.outLang(tl, body.ui === "vi" ? "vi" : "en"));
     const learner = hist.filter((m) => m.role === "user" && m.content !== "(start the scene)").map((m) => m.content);
     if (!learner.length) return out(400, { fallback: true, error: "empty" });
     if (!(await budget(4))) return fb(out, 503, "budget");
     const transcript = hist.map((m) => (m.role === "user" ? "learner: " : "partner: ") + m.content).join("\n");
     let res;
     try {
-      res = await llm({ kind: "report", system: P.reportSystem(sc, level), messages: [{ role: "user", content: transcript }], schema: P.REPORT_SCHEMA });
+      res = await llm({ kind: "report", system: P.reportSystem(sc, level, tl), messages: [{ role: "user", content: transcript }], schema: P.REPORT_SCHEMA });
     } catch (e) {
       log({ rp: "report_error", code: String((e && e.status) || (e && e.message) || "err").slice(0, 30), ms: Date.now() - t0 });
       return fb(out, 502, "ai_failed");
     }
-    const v = V.validateReport(res.obj, { learner, pronunciation: body.pronunciation });
+    const v = V.validateReport(res.obj, { learner, pronunciation: body.pronunciation, tl });
     log({ rp: "report", ok: v.ok, kind: v.kind, ms: Date.now() - t0, inLen: transcript.length });
     if (!v.ok) return fb(out, 502, "ai_failed");
     /* bộ nhớ sau phiên: 13+ có gói AI -> gộp vào bản trong DB (xuyên thiết bị); khách / dưới 13 -> gộp không lưu (stateless) từ bản trình duyệt gửi lên, trả về để lưu trên máy */

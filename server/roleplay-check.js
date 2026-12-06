@@ -37,7 +37,7 @@ const WANT = /\b(practi[sc]e|role[\s-]?play|situation|scene|act(?:ing)? (?:it )?
 const cleanSwitch = (v, userText) => (typeof v === "string" && v !== SC.FREE && SC.has(v) && WANT.test(String(userText || "")) ? v : "");
 
 /* learner: mảng câu người học đã nói (để loại "mistakes" bịa) */
-function validateReport(o, { learner, pronunciation }) {
+function validateReport(o, { learner, pronunciation, tl }) {
   if (!o || typeof o !== "object" || !o.scores || typeof o.scores !== "object") return { ok: false, kind: "shape" };
   const sc = o.scores;
   if (["vocab", "grammar", "fluency"].some((k) => typeof sc[k] !== "number" || !isFinite(sc[k]))) return { ok: false, kind: "scores" };
@@ -51,7 +51,7 @@ function validateReport(o, { learner, pronunciation }) {
     return r.ok ? r.text.slice(0, n) : "";
   };
   const en = (v, n) => {
-    const r = F.checkOutput(s(v).slice(0, 600), "en");
+    const r = F.checkOutput(s(v).slice(0, 600), tl && tl !== "en" ? "vi" : "en");
     return r.ok ? r.text.slice(0, n) : "";
   };
   const mistakes = (Array.isArray(o.mistakes) ? o.mistakes : [])

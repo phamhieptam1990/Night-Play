@@ -10,6 +10,15 @@ try {
   console.error("roleplay: không đọc được kho tình huống");
 }
 const BY = new Map(LIST.map((s) => [s.id, s]));
+/* bản Nhật/Hàn của cùng kho (cùng id, cùng số dòng, cùng vai): dùng cho phần hội thoại mẫu / mục tiêu / câu mở đầu khi luyện tiếng đó */
+const TL = {};
+for (const l of ["ja", "ko"]) {
+  try {
+    TL[l] = new Map(require("../landing/ngoaingu/data/situations/" + l + ".json").list.map((s) => [s.id, s]));
+  } catch (e) {
+    TL[l] = new Map();
+  }
+}
 const RANK = { A1: 1, A2: 2, B1: 3, B2: 4 };
 const WORDS = { A1: 12, A2: 20, B1: 35, B2: 45 };
 const NAMES = ["Mina", "Sam", "Lily", "Ben", "Anna", "Tom", "Nora", "Leo"];
@@ -55,7 +64,16 @@ function topicsFor(level) {
   for (const s of LIST) if ((RANK[s.lv] || 2) <= r && TOPIC[s.ic]) seen.add(s.ic);
   return [...seen];
 }
-function freeScene(level, rnd) {
+const FREE_TL = {
+  ja: { opener: "こんにちは、Buddyです。 なにを したいですか。 いち、じゆうに はなす。 に、じょうきょうを れんしゅうする。 さん、あたらしい ことばを まなぶ。", head: "こんにちは、Buddyです。", fb: "たのしい はなしを しましょう。 がっこうの あとで なにを しますか。" },
+  ko: { opener: "안녕하세요, Buddy예요! 뭐 하고 싶어요? 하나, 자유롭게 이야기해요. 둘, 상황을 연습해요. 셋, 새 단어를 배워요.", head: "안녕하세요, Buddy예요!", fb: "재미있는 이야기를 해요. 학교 끝나고 뭐 해요?" },
+};
+function freeScene(level, rnd, tl) {
+  const f = FREE_TL[tl];
+  const sc = freeBase();
+  return f ? { ...sc, role: sc.role.replace("English", tl === "ja" ? "Japanese" : "Korean"), opener: f.opener, openerHead: f.head, fallbackLine: f.fb, tl } : sc;
+}
+function freeBase() {
   return {
     id: FREE,
     free: true,
@@ -69,8 +87,25 @@ function freeScene(level, rnd) {
     fallbackLine: "Let's talk about something fun. What do you like to do after school?",
   };
 }
-function sceneOf(s, level) {
-  const name = NAMES[LIST.indexOf(s) % NAMES.length], first = s.d[0];
+function sceneOf(s, level, tl) {
+  const name = NAMES[LIST.indexOf(s) % NAMES.length],
+    x = tl !== "en" && TL[tl] && TL[tl].get(s.id);
+  if (x) {
+    const f = x.d[0],
+      first = f[0] === "A" ? clip(f[1], 200) : "";
+    return {
+      id: s.id,
+      tl,
+      role: name + ', who plays side "A" of this scene, ' + (ROLE[s.ic] || "a friendly, polite person"),
+      situation: clip(s.te, 80) + ". " + clip(s.ste, 160) + " The learner plays side \"B\".",
+      goals: goalsOf(x),
+      sample: sampleOf(x),
+      opener: first || (tl === "ja" ? "こんにちは。 なにを おてつだいしましょうか。" : "안녕하세요. 뭘 도와드릴까요?"),
+      openerVi: f[0] === "A" && f[2] ? clip(f[2], 200) : "Xin chào! Mình giúp được gì cho bạn nào?",
+      fallbackLine: first || (tl === "ja" ? "はなしを つづけましょう。" : "이야기를 계속해요."),
+    };
+  }
+  const first = s.d[0];
   return {
     id: s.id,
     role: name + ', who plays side "A" of this scene, ' + (ROLE[s.ic] || "a friendly, polite person"),
@@ -84,11 +119,12 @@ function sceneOf(s, level) {
 }
 const has = (id) => id === FREE || BY.has(String(id));
 /* trả bối cảnh theo id (null nếu id lạ); level quyết định độ dài câu mở đầu; rnd chỉ dùng cho gợi ý ngẫu nhiên của trò chuyện tự do */
-function get(id, level, rnd) {
+function get(id, level, rnd, tl) {
   id = String(id || "");
-  if (id === FREE) return freeScene(level, rnd || Math.random);
+  tl = tl || "en";
+  if (id === FREE) return freeScene(level, rnd || Math.random, tl);
   const s = BY.get(id);
-  return s ? sceneOf(s, level) : null;
+  return s ? sceneOf(s, level, tl) : null;
 }
 /* danh mục (id: tiêu đề) để AI biết các tình huống có thể "switch" tới */
 const catalog = () => LIST.map((s) => s.id + ": " + s.te).join("; ");

@@ -1,0 +1,39 @@
+/* Hàng chọn ngôn ngữ đang luyện trong menu ⋯ (rp-langrow.js) */
+.rp-lg-row {
+  display: grid;
+  gap: 6px;
+  padding: 8px 12px;
+}
+.rp-lg-t {
+  font-size: 13px;
+  font-weight: 800;
+  opacity: 0.85;
+}
+.rp-lg-seg {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.rp-lg-b {
+  all: unset;
+  cursor: pointer;
+  box-sizing: border-box;
+  flex: 1;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  font-weight: 800;
+  font-size: 15px;
+}
+.rp-lg-b.on {
+  background: var(--np-grad, #7c5cff);
+  color: #fff;
+}
+.rp-lg-b:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}

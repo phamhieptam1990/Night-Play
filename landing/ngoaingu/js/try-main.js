@@ -1,6 +1,6 @@
 /* Trang "Học thử ngay": vào THẲNG màn gọi AI (trò chuyện tự do với bạn Buddy), không màn chọn. Tình huống là tuỳ chọn (nút "Tình huống" trong màn gọi);
    deep link: ?s=<id kho> vào thẳng một tình huống, ?pick=1 mở sẵn danh sách. Khi AI không dùng được: vẫn trong màn gọi, tự chạy một tình huống kịch bản của kho (chế độ cơ bản). */
-import { loadScenes, freeSit } from "./rp/rp-scenes.js";
+import { loadScenes, freeSit, FREE } from "./rp/rp-scenes.js";
 import { loadError } from "./loader.js";
 import { chat } from "./rp/rp-chat.js";
 import { report } from "./rp/rp-report.js";
@@ -43,6 +43,18 @@ async function latestFirst() {
   const t = (k, v) => String(T[k] != null ? T[k] : k).replace(/\{(\w+)\}/g, (m, n) => (v && v[n] != null ? v[n] : ""));
   document.body.classList.add("tp-focus"); /* chỉ còn khung gọi: ẩn tiêu đề/chân trang (CSS body.tp-focus) */
   const landing = ui === "vi" ? "/ngoaingu/" : "/en/ngoaingu/";
+  /* ngôn ngữ đang luyện (en | ja | ko): đổi được ngay trong cuộc gọi (menu ⋯ → Ngôn ngữ đang luyện), nhớ trên máy */
+  let L = "en";
+  try {
+    const v = localStorage.getItem("ng-rp-lang");
+    if (v === "ja" || v === "ko") L = v;
+  } catch (e) {}
+  const setL = (l) => {
+    L = l;
+    try {
+      localStorage.setItem("ng-rp-lang", l);
+    } catch (e) {}
+  };
   let cur = null,
     ai = await aiStatus(); /* false = AI chưa bật: chạy chế độ cơ bản ngay, không hỏi gì */
   const stop = () => {
@@ -50,17 +62,23 @@ async function latestFirst() {
     cur = null;
     if (window.speechSynthesis) speechSynthesis.cancel();
   };
-  const fresh = () => start({ lang: "en", level: startLevel(), sit: applyPersona(freeSit(t, "buddy")) });
-  const pick = () => openPick({ load: loadScenes, t, ui, onPick: (s) => start({ lang: "en", level: startLevel(), sit: applyPersona(s) }) });
-  const byId = async (id) => (await loadScenes()).list.find((s) => s.id === id);
+  const fresh = () => start({ lang: L, level: startLevel(), sit: applyPersona(freeSit(t, "buddy")) });
+  const pick = () => openPick({ load: () => loadScenes(L), t, ui, onPick: (s) => start({ lang: L, level: startLevel(), sit: applyPersona(s) }) });
+  const byId = async (id, l) => (await loadScenes(l || L)).list.find((s) => s.id === id);
+  /* đổi ngôn ngữ luyện: chạy lại CÙNG tình huống bằng tiếng mới (trò chuyện tự do thì mở lại trò chuyện tự do) */
+  const langTo = (c) => async (l) => {
+    const s = c.sit.id === FREE ? freeSit(t, "buddy") : await byId(c.sit.id, l).catch(() => null);
+    setL(l);
+    start({ ...c, lang: l, sit: applyPersona(s || freeSit(t, "buddy")) }, true);
+  };
   /* chế độ cơ bản (AI chưa bật / lỗi / hết lượt): vẫn ở trong màn gọi, tự chạy một tình huống kịch bản của kho (rp-local.js); đổi tình huống qua menu loa */
   /* lý do vào chế độ cơ bản → câu nói rõ cho người học (trước đây âm thầm chuyển, người dùng tưởng AI hỏng) */
   const WHY = { minutes: "rp.noAiMinutes", time_limit: "rp.noAiMinutes", busy: "rp.noAiBusy", fail: "rp.aiFail" };
   async function runLocal(c, why) {
     stop();
-    const d = await loadScenes(),
+    const d = await loadScenes(c.lang),
       sit = c.sit.free ? pickScript(d.list) : c.sit,
-      loc = createLocal(sit, t("rp.modelLine"));
+      loc = createLocal(sit, t("rp.modelLine"), c.lang);
     cur = chat(root, {
       ...c,
       sit,
@@ -71,6 +89,7 @@ async function latestFirst() {
       ui,
       onBack: () => (location.href = landing),
       onPick: pick,
+      onLang: langTo({ ...c, sit }),   // giữ đúng tình huống kịch bản đang chạy khi đổi ngôn ngữ
       onDone: (rep, st) => report(root, t, c.lang, { ai: null, avg: loc.avg(), lines: st.lines }, sit, ui, fresh),
     });
     if (why === "minutes" || why === "time_limit") setTimeout(() => openPlan({ t, ui, lim: Limit, auto: true }), 700);   // hết phút: mở tờ gói để mua thêm / nâng cấp
@@ -84,10 +103,11 @@ async function latestFirst() {
         t,
         ui,
         switched: !!switched,
-        api: withStats(withFast(c.sit, ui, c.level, withIntents({ post, postStream }))),   // đường nhanh, KHÔNG gọi AI: (1) ý định quen thuộc (rp-intents.js), (2) đúng câu kịch bản (rp-fast.js); withStats đếm tỉ lệ trúng
+        api: c.lang === "en" ? withStats(withFast(c.sit, ui, c.level, withIntents({ post, postStream }))) : { post, postStream },   // đường nhanh, KHÔNG gọi AI: (1) ý định quen thuộc (rp-intents.js), (2) đúng câu kịch bản (rp-fast.js); withStats đếm tỉ lệ trúng
         limit: Limit,   // đếm phút AI mỗi ngày (rp-limit.js)
         onBack: () => (location.href = landing),
         onPick: pick,
+        onLang: langTo(c),
         onSwitch: async (id) => {
           const s = await byId(id);
           s && start({ ...c, sit: applyPersona(s) }, true);
@@ -104,12 +124,12 @@ async function latestFirst() {
       const done = () => ok(speechSynthesis.getVoices());
       speechSynthesis.getVoices().length ? done() : (speechSynthesis.addEventListener("voiceschanged", done, { once: true }), setTimeout(done, 1500));
     });
-    await welcome({ t, ui, tasks: [{ k: "rp.prepData", p: loadScenes() }, { k: "rp.prepAi", p: aiStatus() }, { k: "rp.prepVoice", p: voices }, { k: "rp.prepMemory", p: syncMemory() }, { k: "rp.prepSession", p: ensureSession() }].concat(Speech.needsLocal() ? [{ k: "rp.prepStt", p: Speech.ready() }] : []) });
+    await welcome({ t, ui, tasks: [{ k: "rp.prepData", p: loadScenes(L) }, { k: "rp.prepAi", p: aiStatus() }, { k: "rp.prepVoice", p: voices }, { k: "rp.prepMemory", p: syncMemory() }, { k: "rp.prepSession", p: ensureSession() }].concat(Speech.needsLocal() ? [{ k: "rp.prepStt", p: Speech.ready() }] : []) });
   }
   busy();   // đã qua màn chào: từ đây là cuộc trò chuyện, không tự tải lại giữa chừng
   const q = new URLSearchParams(location.search),
     want = /^[a-z0-9_-]{1,32}$/.test(q.get("s") || "") ? await byId(q.get("s")).catch(() => null) : null;
-  if (want) start({ lang: "en", level: startLevel(), sit: applyPersona(want) });
+  if (want) start({ lang: L, level: startLevel(), sit: applyPersona(want) });
   else fresh();
   if (q.get("pick") === "1") pick();
 })();

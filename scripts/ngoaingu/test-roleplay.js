@@ -87,8 +87,18 @@ const t = (name, cond, extra) => {
   t("report sai schema -> 502 fallback", r.status === 502 && r.body.fallback);
   r = await junk.call("/api/roleplay/turn", { scenarioId: "khong-co", lang: "en", userText: "hi" });
   t("scenario lạ -> 400", r.status === 400 && r.body.fallback);
-  r = await junk.call("/api/roleplay/turn", { ...base, lang: "ja", userText: "hi" });
-  t("lang không phải en -> 400", r.status === 400);
+  r = await junk.call("/api/roleplay/turn", { ...base, lang: "fr", userText: "hi" });
+  t("lang ngoài en/ja/ko -> 400", r.status === 400);
+  /* luyện tiếng Nhật/Hàn: bối cảnh theo ngôn ngữ, khối prompt ghi đè, lời AI không Latin không bị loại */
+  for (const [lg, line] of [["ja", "いらっしゃいませ。 なにを めしあがりますか。"], ["ko", "어서 오세요. 뭐 드릴까요?"]]) {
+    let sys = "";
+    const jl = harness({ env: { ANTHROPIC_API_KEY: "x" }, llm: async (a) => ((sys = JSON.stringify(a.system)), { obj: { mood: "happy", reply: line, tip_better: "", tip_why_vi: "", done: false, switch: "", heard_fix: "" }, usage: {} }) });
+    r = await jl.call("/api/roleplay/turn", { scenarioId: "restaurant", lang: lg, level: "A1", ui: "en", userText: "hello", history: [] });
+    t("lang " + lg + ": 200, giữ chữ không Latin", r.status === 200 && r.body.reply === line, JSON.stringify(r.body));
+    t("lang " + lg + ": prompt có khối practice_language", /practice_language/.test(sys) && /Speak ONLY (Japanese|Korean)/.test(sys));
+    r = await jl.call("/api/roleplay/turn", { scenarioId: "restaurant", lang: lg, level: "A1", ui: "en", history: [] });
+    t("lang " + lg + ": lời mở đầu là tiếng đó, không gọi AI", r.status === 200 && !/[A-Za-z]{4}/.test(r.body.reply), r.body.reply);
+  }
 
   /* 5. Rate-limit, trần chi phí */
   const rl = harness({ env: { ANTHROPIC_API_KEY: "x", ROLEPLAY_FREE_MINUTES: "2", ROLEPLAY_TURNS_PER_MIN: "2", ROLEPLAY_TURNS_PER_HOUR: "30" }, llm: async () => okTurn() });

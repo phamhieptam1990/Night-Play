@@ -17,6 +17,7 @@ import { createIdle, NUDGES, NUDGES_VI } from "./rp-idle.js";
 import { openMemory } from "./rp-memui.js";
 import { row as fontRow } from "./rp-fontsize.js";
 import { row as listenerRow } from "./rp-listener.js";
+import { row as langRow } from "./rp-langrow.js";
 import { planChip, openPlan } from "./rp-plan.js";
 import { stars } from "./rp-stars.js";
 import { expectLang, sttChip } from "./rp-stt-lang.js";
@@ -92,7 +93,7 @@ export function chat(root, o) {
   };
   let sttOverride = "";   // người học ép EN/VI bằng nút trên thẻ micro (chỉ trong phiên)
   const lastAi = () => (hist.filter((x) => x.r === "a").pop() || {}).t || "";
-  const recLang = () => expectLang({ ui, level, last: lastAi(), override: sttOverride });   // ngôn ngữ nhận dạng giọng nói: theo câu cuối của AI (chế độ song ngữ)
+  const recLang = () => expectLang({ ui, level, last: lastAi(), override: sttOverride, target: lang });   // ngôn ngữ nhận dạng giọng nói: theo câu cuối của AI (chế độ song ngữ)
   const voice = createVoice({
     lang,
     recLang, tone: () => TONES[voiceMood] || {},   // giọng biểu cảm theo mood của lượt trả lời đang đọc
@@ -134,6 +135,7 @@ export function chat(root, o) {
     snd = createSound(t, sp, box, o.onPick, ui2.stage, [
       ...(lim ? [{ info: true, label: t("rp.timeLeft", { n: Math.ceil(lim.remaining() / 60) }) }] : []),
       ...(planLim ? [{ ic: "g-speed", label: t("rp.upgrade"), fn: () => openPlan({ t, ui, lim: planLim }) }] : []),
+      ...(o.onLang ? [{ node: langRow(t, lang, o.onLang) }] : []),   // đổi ngôn ngữ đang luyện (EN/JA/KO)
       { node: fontRow(t) },   // chỉnh cỡ chữ (lưu trên máy)
       ...(Speech.canListen() ? [{ node: listenerRow(t, ui, box.dataset.sc) }] : []),   // chọn bộ nghe (Tai Thính / Thiên Nhĩ / Tai Nhanh): tự ẩn nếu máy chỉ có một lựa chọn
       { ic: "g-bulb", label: t("rp.mem"), fn: () => openMemory({ t, sc: box.dataset.sc }) },

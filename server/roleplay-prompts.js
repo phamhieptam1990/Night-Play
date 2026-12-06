@@ -4,6 +4,7 @@
 
 const SC = require("./roleplay-scenes");
 const adultRules = require("./roleplay-prompts-adult");
+const LG = require("./roleplay-lang");
 const LEVELS = {
   A1: { words: 12, label: "CEFR A1: very simple, common words, ONE short sentence (max 12 words), present tense" },
   A2: { words: 20, label: "CEFR A2: simple everyday words, 1-2 short sentences (max 20 words)" },
@@ -74,10 +75,10 @@ const langBlock = (ui, level) => {
     ? `<language_mode>\n${common}\nBEGINNER MODE: speak MOSTLY VIETNAMESE: warm, simple, short. In EVERY reply include exactly ONE short, easy English sentence (at most 10 words) for the learner to say or repeat, introduced naturally in Vietnamese ("Bạn thử nói nhé." then the English sentence). Keep the whole reply under 35 words. Understand Vietnamese from the learner and answer in Vietnamese. "tip_better" stays English; "tip_why_vi" stays Vietnamese.\n</language_mode>`
     : `<language_mode>\n${common}\nINTERMEDIATE MODE: speak ENGLISH as the main language. When you use a hard word, or the learner seems lost, add a SHORT Vietnamese explanation as its own sentence after the English one (e.g. "Itinerary là lịch trình."). If the learner writes in Vietnamese, answer briefly in Vietnamese in one sentence, then continue in English with a question. Keep the whole reply under 50 words.\n</language_mode>`;
 };
-const turnSystem = (sc, level, adult, memory, reacted, ui, persona) => [
+const turnSystem = (sc, level, adult, memory, reacted, ui, persona, tl) => [
   { type: "text", text: adult ? ADULT_RULES : RULES, cache_control: { type: "ephemeral" } },
   { type: "text", text: sceneBlock(sc, level, persona), cache_control: { type: "ephemeral" } },
-  ...(ui === "vi" ? [{ type: "text", text: langBlock(ui, level), cache_control: { type: "ephemeral" } }] : []),
+  ...(tl && tl !== "en" ? [{ type: "text", text: "<practice_language>\n" + LG.overlay(tl, ui, level) + "\n</practice_language>", cache_control: { type: "ephemeral" } }] : ui === "vi" ? [{ type: "text", text: langBlock(ui, level), cache_control: { type: "ephemeral" } }] : []),
   ...(memory ? [{ type: "text", text: memoryBlock(memory) }] : []),
   ...(reacted ? [{ type: "text", text: REACTED }] : []),
 ];
@@ -93,9 +94,10 @@ Return ONLY JSON:
  "betterVersion": string (the learner's best line rewritten more naturally),
  "summary_vi": string (Vietnamese, 1-2 encouraging sentences, no personal data)}
 "said" must be copied from the learner's lines. No links, emails, phone numbers or HTML anywhere.`;
-const reportSystem = (sc, level) => [
+const reportSystem = (sc, level, tl) => [
   { type: "text", text: REPORT_RULES, cache_control: { type: "ephemeral" } },
   { type: "text", text: sceneBlock(sc, level).replace(/Never exceed.*\n/, ""), cache_control: { type: "ephemeral" } },
+  ...(tl && tl !== "en" ? [{ type: "text", text: LG.reportNote(tl) }] : []),
 ];
 
 const str = { type: "string" };
