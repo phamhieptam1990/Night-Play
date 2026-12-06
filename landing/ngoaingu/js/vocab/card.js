@@ -6,6 +6,7 @@ import { score } from "../learn/scoring.js";
 import { romaji } from "../learn/lang-rules/ja.js";
 import { icon } from "../icons.js";
 import { autoVi } from "./dict.js";
+import { switchTo } from "./pivot.js";
 const el = (tag, cls, txt) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -56,6 +57,27 @@ export function card(e, ctx, opts) {
   };
   top.append(tags, save);
   c.appendChild(top);
+  /* chuyển thẻ qua lại giữa các ngôn ngữ (Anh/Nhật/Hàn) */
+  const vars = (opts && opts.vars) || { [e.lang]: e },
+    langs = [e.lang].concat(Object.keys(e.tr || {}));
+  if (langs.length > 1 && !(opts && opts.cls === "slide")) {
+    const bar = el("div", "vt-tabs vc-lt");
+    bar.setAttribute("role", "tablist");
+    ["en", "ja", "ko"].forEach((l) => {
+      if (langs.indexOf(l) < 0) return;
+      const b = el("button", "vt-tab" + (l === e.lang ? " on" : ""), NAMES[l]);
+      b.type = "button";
+      b.lang = l;
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", l === e.lang);
+      b.onclick = () => {
+        vars[l] = vars[l] || switchTo(e, l);
+        c.replaceWith(card(vars[l], ctx, Object.assign({}, opts, { vars })));
+      };
+      bar.appendChild(b);
+    });
+    c.appendChild(bar);
+  }
   /* từ + nút nghe + cách đọc */
   const wr = el("div", "vc-wrap"),
     w = el("h3", "vc-w", e.w);
@@ -115,7 +137,21 @@ export function card(e, ctx, opts) {
       box.appendChild(b);
     });
     c.appendChild(box);
+    if (e.pivot) c.appendChild(el("p", "vc-pv", t("v.pivot")));
   }
+  /* cách viết: mở/đóng bảng hoạt hình thứ tự nét (nạp lười) */
+  const wbtn = el("button", "vc-write", t("v.write")),
+    wbox = el("div", "vc-wbox");
+  wbtn.type = "button";
+  wbtn.setAttribute("aria-expanded", "false");
+  wbtn.onclick = async () => {
+    const open = wbtn.getAttribute("aria-expanded") === "true";
+    wbtn.setAttribute("aria-expanded", !open);
+    wbtn.textContent = open ? t("v.write") : t("v.writeHide");
+    wbox.replaceChildren();
+    if (!open) wbox.appendChild(await (await import("./write.js")).writePanel(e, t));
+  };
+  c.append(wbtn, wbox);
   /* luyện nói: một nút rộng, kết quả hiện thanh % khớp */
   const mic = el("button", "vc-mic");
   mic.type = "button";

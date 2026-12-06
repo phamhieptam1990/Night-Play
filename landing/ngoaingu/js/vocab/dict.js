@@ -2,6 +2,7 @@
    Lớp AI (backend) để giai đoạn sau: chỉ cần thêm một nguồn ở lookup(). */
 import { shardKey, shardFile } from "./shard-key.js";
 import { detect, strip, hira, forms, lev, romajiToKana } from "./normalize.js";
+import { withPivot } from "./pivot.js";
 const D = "/ngoaingu/data/",
   cache = new Map();
 let topics = null,
@@ -251,7 +252,13 @@ async function withEx(list) {
   }
   return list;
 }
+/* lookup có gắn bản tương đương Anh–Nhật–Hàn (tra chéo) cho kết quả từ điển */
 export async function lookup(q, filter) {
+  const r = await lookup0(q, filter);
+  await withPivot(r.list);
+  return r;
+}
+async function lookup0(q, filter) {
   await loadTopics();
   q = String(q || "").trim();
   if (!q) return { list: [], kind: "none", near: [] };

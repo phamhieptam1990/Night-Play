@@ -1,0 +1,162 @@
+/* Bảng cách viết trong thẻ từ (hoạt hình thứ tự nét, đánh vần) */
+.vc-write {
+  all: unset;
+  cursor: pointer;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 10px;
+  border-radius: 12px;
+  border: 1.5px dashed var(--np-edge, rgba(130, 120, 200, 0.5));
+  font-weight: 800;
+  color: inherit;
+}
+.vc-write:focus-visible,
+.vw-btn:focus-visible,
+.vw-tab:focus-visible,
+.vw-let:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+.vc-write[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--accent, #7c5cff) 14%, transparent);
+}
+.vw {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent, #7c5cff) 8%, transparent);
+  border: 1px solid var(--np-edge, rgba(130, 120, 200, 0.35));
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+.vw-tabs,
+.vw-bar,
+.vw-letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+.vw-tab,
+.vw-btn,
+.vw-let {
+  all: unset;
+  cursor: pointer;
+  box-sizing: border-box;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  border: 1.5px solid var(--np-edge, rgba(130, 120, 200, 0.45));
+}
+.vw-tab {
+  font-size: 22px;
+}
+.vw-tab.on,
+.vw-btn.go,
+.vw-let.on {
+  background: var(--np-grad, #7c5cff);
+  color: #fff;
+  border-color: transparent;
+}
+.vw-btn:disabled {
+  opacity: 0.4;
+}
+.vw-host {
+  width: min(240px, 100%);
+}
+.vw-svg {
+  width: 100%;
+  aspect-ratio: 1;
+  display: block;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.vw-frame {
+  fill: none;
+  stroke: currentColor;
+  stroke-opacity: 0.3;
+  stroke-width: 1;
+}
+.vw-grid {
+  stroke: currentColor;
+  stroke-opacity: 0.18;
+  stroke-dasharray: 3 3;
+}
+.vw-ghost,
+.vw-live {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vw-ghost {
+  stroke: currentColor;
+  stroke-opacity: 0.16;
+  stroke-width: 4;
+}
+.vw-live {
+  stroke: #ff7a45;
+  stroke-width: 4.5;
+}
+.vw-live.p1 {
+  stroke: #4cc9f0;
+}
+.vw-live.p2 {
+  stroke: #9be564;
+}
+.vw-num {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.vw-num.on {
+  opacity: 1;
+}
+.vw-num circle {
+  fill: #ffb703;
+}
+.vw-num text {
+  fill: #1b1b2f;
+  font-size: 6px;
+  font-weight: 800;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.vw-info,
+.vw-none {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 0.85;
+  text-align: center;
+}
+.vw-let {
+  flex-direction: column;
+  min-height: 64px;
+  min-width: 56px;
+}
+.vw-let b {
+  font-size: 24px;
+}
+.vw-let small {
+  font-size: 14px;
+  opacity: 0.8;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vw-live,
+  .vw-num {
+    transition: none !important;
+  }
+}
+.vw-spell {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}

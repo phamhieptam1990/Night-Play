@@ -119,8 +119,9 @@ export function mount(root, E, T, titles, ui) {
   }
   function steps() {
     const d = el("div", "ng-steps");
-    d.setAttribute("aria-label", S.idx + 1 + "/3");
-    for (let i = 0; i < 3; i++) d.appendChild(el("i", i < S.idx ? "done" : i === S.idx ? "cur" : ""));
+    const n = S.data.situations.find((x) => x.id === S.sit).items.length;
+    d.setAttribute("aria-label", S.idx + 1 + "/" + n);
+    for (let i = 0; i < n; i++) d.appendChild(el("i", i < S.idx ? "done" : i === S.idx ? "cur" : ""));
     return d;
   }
   function toolbar() {
@@ -319,12 +320,13 @@ export function mount(root, E, T, titles, ui) {
     const w = el("div", "ng-done"),
       sid = S.sit,
       s = Progress.get(S.lang, sid),
-      tot = Object.keys(s.best).reduce((a, k) => a + Progress.starsOf(s.best[k]), 0);
+      tot = Object.keys(s.best).reduce((a, k) => a + Progress.starsOf(s.best[k]), 0),
+      cnt = S.data.situations.find((x) => x.id === sid).items.length;
     w.appendChild(icon("trophy", 84, "ng-trophy"));
     w.appendChild(el("h3", "", t("doneTitle")));
-    w.appendChild(el("p", "", t("doneText", { n: ttl(sid) })));
-    w.appendChild(stars(tot >= 7 ? 3 : tot >= 4 ? 2 : 1, true));
-    w.appendChild(el("p", "ng-hint", t("doneStars", { n: tot })));
+    w.appendChild(el("p", "", t("doneText", { n: ttl(sid), c: cnt })));
+    w.appendChild(stars(tot >= cnt * 2.3 ? 3 : tot >= cnt * 1.3 ? 2 : 1, true));
+    w.appendChild(el("p", "ng-hint", t("doneStars", { n: tot, m: cnt * 3 })));
     const row = el("div", "ng-actions");
     row.append(
       btn("ng-btn", "", () => E.pickSituation(sid, 0), el("span", "", "↺ " + t("again"))),

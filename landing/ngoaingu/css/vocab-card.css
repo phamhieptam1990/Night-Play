@@ -462,3 +462,17 @@ html[data-theme="dark"] .vs-form {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.vc-lt {
+  margin: 6px 0 2px;
+  align-self: flex-start;
+}
+.vc-lt .vt-tab {
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+.vc-pv {
+  margin: 4px 0 0;
+  font-size: 12px;
+  opacity: 0.7;
+}

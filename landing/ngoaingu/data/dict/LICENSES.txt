@@ -7,3 +7,4 @@ Tatoeba (https://tatoeba.org, CC BY 2.0 FR): câu ví dụ kèm bản dịch ti�
 Nghĩa tiếng Việt ở chủ đề tự soạn (data/vocab/topics.json) do chủ site soạn.
 
 Phần dữ liệu từ điển trong thư mục này được phân phối lại theo CC BY-SA 4.0 (ghi công + chia sẻ tương tự).
+KanjiVG (http://kanjivg.tagaini.net, © Ulrich Apel, CC BY-SA 3.0): thứ tự nét chữ Nhật, thư mục data/strokes/ (sinh bởi scripts/ngoaingu/build-strokes.js). Bản chuyển dạng cùng giấy phép.
