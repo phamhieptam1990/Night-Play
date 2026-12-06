@@ -63,6 +63,8 @@ if (TARGET !== "admin" && !process.env.NO_INLINE_CSS) for (const f of ["index.ht
   });
   fs.writeFileSync(hp, html);
 }
+if (TARGET !== "admin" && !process.env.NO_BUNDLE_CSS) require("./ngoaingu/bundle-dist-css.js").bundle(dist);   // gộp CSS trang Ngoại Ngữ (ít request cho máy yếu)
+if (TARGET !== "admin" && !process.env.NO_BUNDLE_JS) require("./ngoaingu/bundle-dist-js.js").bundle(dist);   // gộp module JS trang Ngoại Ngữ (ít request nối tiếp cho máy yếu)
 /* Gắn ?v=<mã bản> vào mọi <script src>/<link href> .js/.css cục bộ trong HTML của dist: tên tệp không có hash nên trình duyệt (nhất là WebKit/iOS) giữ bản cũ trong bộ nhớ đệm HTTP
    dù reload; địa chỉ đổi mỗi lần build thì chắc chắn phải tải lại. HTML luôn được kiểm tra lại (must-revalidate). Service worker bỏ phần ?query khi lưu cache nên không ảnh hưởng offline. */
 if (BUILD_ID) {

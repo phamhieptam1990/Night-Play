@@ -10,7 +10,11 @@
   try { seen = localStorage.getItem("ng-rp-welcomed") === "1"; } catch (e) {}
   if (!onChat && !(seen && !slow)) return;
   var go = function () {
-    import("/ngoaingu/js/learn/speech.js").then(function (m) { m.warm(); }).catch(function () {});
+    /* máy yếu (điện thoại, ≤4 GB RAM / ≤4 nhân) ở trang ngoài chat: không tải nền */
+    import("/ngoaingu/js/stt/models.js").then(function (md) {
+      if (!onChat && md.weak()) return;
+      return import("/ngoaingu/js/learn/speech.js").then(function (m) { m.warm(); });
+    }).catch(function () {});
   };
   if ("requestIdleCallback" in window) requestIdleCallback(go, { timeout: 4000 });
   else setTimeout(go, 2500);

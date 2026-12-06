@@ -1,6 +1,6 @@
 /* Web Speech API: nhận giọng + đọc theo mã en-US / ja-JP / ko-KR. Không hỗ trợ -> báo để giao diện chuyển sang gõ chữ. */
 import * as Bubble from "./stt-bubble.js";
-import { current } from "../stt/models.js";
+import { current, weak } from "../stt/models.js";
 export const CODE = { en: "en-US", ja: "ja-JP", ko: "ko-KR", vi: "vi-VN" };
 const SR = typeof window !== "undefined" && (window.SpeechRecognition || window.webkitSpeechRecognition);
 /* Không có Web Speech API (iPhone, Firefox): nhận dạng CHẠY TRÊN MÁY bằng Whisper (stt/local.js, tải mô hình lần đầu). hasNative = có API của trình duyệt. */
@@ -12,12 +12,12 @@ export const localOk = () => LOCAL;
 const useLocal = () => LOCAL && !(SR && current().id === "web-speech");
 export const hasNative = () => !!SR && !useLocal();   // true = đang dùng API gốc của trình duyệt
 export const explicitNative = () => !!SR && current().id === "web-speech";   // người học tự chọn Web Speech
-/* Trang nào có micro đều hỏi canListen() để quyết định hiện nút → coi đó là tín hiệu "trang có giọng nói": lên lịch tải sẵn mô hình lúc rảnh (trừ mạng di động/tiết kiệm dữ liệu) */
+/* Tải sẵn mô hình lúc rảnh CHỈ ở trang chat (Học thử) và chỉ máy khoẻ + mạng tốt. Các trang khác (từ vựng…) và máy yếu: để tới lúc bấm micro mới tải, khỏi tốn RAM/mạng nền. */
 const slowNet = () => { const c = typeof navigator !== "undefined" && navigator.connection; return !!c && (c.saveData === true || c.type === "cellular" || /^(slow-2g|2g|3g)$/.test(c.effectiveType || "")); };
 let warmed = false;
 export const canListen = () => {
   const ok = !!SR || LOCAL;
-  if (ok && !warmed) { warmed = true; setTimeout(() => !slowNet() && warm(), 1500); }
+  if (ok && !warmed) { warmed = true; if (/\/(hoc-thu|try)\/?$/.test(location.pathname)) setTimeout(() => !slowNet() && !weak() && warm(), 1500); }
   return ok;
 };
 export const needsLocal = () => useLocal();
