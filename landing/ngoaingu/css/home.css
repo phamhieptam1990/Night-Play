@@ -1,0 +1,25 @@
+/* Khối "Tiếp tục hôm nay" ở trang chủ (người đã có tiến độ). Màu theo token theme sáng/tối. */
+.ng-home { padding-bottom: 6px; }
+.hm-daily > *, .hm-weekly > * { height: 100%; box-sizing: border-box; }
+.ng-home[hidden] { display: none; }
+.ng-home h2 { margin-bottom: 4px; }
+.hm-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 16px; }
+.hm-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 16px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.hm-card h3 { margin: 0; font-size: 16px; color: var(--ink); }
+.hm-card p { margin: 0; font-size: 14px; color: var(--ink2); line-height: 1.4; }
+.hm-card .hm-big { font-size: 19px; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+.hm-card.hm-due.has { border-color: var(--accent); }
+.hm-go { align-self: flex-start; margin-top: auto; width: auto; }
+.hm-go:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.hm-tools { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: flex-start; justify-content: space-between; margin-top: 16px; padding: 12px 4px 0; border-top: 1px solid var(--line); }
+.hm-tools .ng-remind { max-width: 440px; }
+.hm-nexthost:empty { display: none; }
+@media (min-width: 700px) { .hm-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) {
+  .hm-grid { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
+  .hm-goal { grid-row: span 2; }
+  .hm-next, .hm-nexthost { grid-column: span 2; }
+  .hm-week { grid-column: 1 / -1; }
+  .hm-weekly { grid-column: span 2; }
+}
+.hm-tools .ng-sync-badge { opacity: 1 !important; color: var(--ink2); }

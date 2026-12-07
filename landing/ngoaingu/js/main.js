@@ -4,11 +4,13 @@ import { mount } from "./learn/ui.js";
 import * as Lessons from "./learn/lessons.js";
 import * as Progress from "./learn/progress.js";
 import { loadError } from "./loader.js";
+import { mountHome } from "./home/home.js";
 const ui = document.body.getAttribute("data-lang") === "en" ? "en" : "vi";
 async function boot() {
   const zone = document.getElementById("hoc");
   if (!zone) return;
   const [T, titles] = await Promise.all([fetch("/ngoaingu/js/i18n/" + ui + ".json").then((r) => r.json()), Lessons.loadTitles()]);
+  mountHome(document.getElementById("home"), T, ui).catch(() => {}); /* chỉ hiện khi đã có tiến độ */
   const E = createEngine();
   mount(zone, E, T, titles, ui);
   const go = () => {

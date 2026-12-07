@@ -166,3 +166,5 @@
 .st-top .ng-btn.go {
   justify-self: start;
 }
+.st-best { display: inline-flex; align-items: center; gap: 4px; }
+.st-best .ic { flex: none; }

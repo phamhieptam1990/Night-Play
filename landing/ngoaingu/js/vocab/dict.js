@@ -165,17 +165,22 @@ async function api(lang, w) {
   }
   return e;
 }
+/* loại từ / mạo từ tiếng Việt đứng trước danh từ: "con gà", "cái bàn", "quả táo" -> tra theo "gà", "bàn", "táo" */
+const VI_CLS = /^(con|cai|chiec|qua|trai|cay|bong|hoa|chu|nguoi|mot|nhung|cac|moi|the|a|an)\s+/;
 const reverse = (q) => {
-  const s = strip(q);
-  return concepts
-    .filter(
-      (c) =>
-        strip(c.vi)
-          .split(/[,;/ ]+/)
-          .indexOf(s) >= 0 ||
-        (strip(c.vi).indexOf(s) >= 0 && s.length > 2),
-    )
-    .map((c) => entryOf(c, "en"));
+  const full = strip(q);
+  let s = full;
+  while (VI_CLS.test(s) && s.replace(VI_CLS, "").length > 0) s = s.replace(VI_CLS, "");
+  /* khớp theo TỪ nguyên vẹn (không để "con ga" khớp nhầm "con gai"); từ đơn dài >2 ký tự vẫn cho khớp một phần như cũ */
+  const hit = (k) => (c) => {
+    const v = strip(c.vi),
+      parts = v.split(/\s*[,;/]\s*/);
+    if (parts.indexOf(k) >= 0 || (" " + v + " ").replace(/[,;/]/g, " ").indexOf(" " + k + " ") >= 0) return true;
+    return k.indexOf(" ") < 0 && k.length > 2 && v.indexOf(k) >= 0;
+  };
+  let r = concepts.filter(hit(full));
+  if (!r.length && s !== full) r = concepts.filter(hit(s));
+  return r.map((c) => entryOf(c, "en"));
 };
 /* lookup(q, filter) -> {list, kind:"exact"|"reverse"|"prefix"|"none", near:[...]} ; không bao giờ ném lỗi */
 /* KO bằng romanization (gomapseumnida -> 고맙습니다): nạp mọi mảnh KO (~1,5MB) khi cần, so khớp trường romanization */

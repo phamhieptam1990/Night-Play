@@ -98,7 +98,7 @@ const server = http.createServer(async (req, res) => {
     return serveStatic(req, res, url.pathname);
   }
   let bodyText = "";
-  try { if (req.method === "POST") bodyText = await readBody(req, url.pathname === "/api/roleplay/stt" ? 160000 : 10240); }
+  try { if (req.method === "POST") bodyText = await readBody(req, url.pathname === "/api/roleplay/stt" ? 160000 : url.pathname === "/api/ngai/sync" ? 210000 : 10240); }
   catch (e) { return send(res, e.code || 400, { error: e.message }); }
   const r = await handle({ method: req.method, pathname: url.pathname, query: url.searchParams, headers: req.headers, bodyText, ip: clientIp(req) });
   if (r.stream) {   // SSE thật: ghi từng đoạn

@@ -230,10 +230,11 @@ export async function mount(root, T, ui, load) {
     });
     const acts = el("div", "pl-acts"),
       all = el("button", "ng-btn go"),
-      sl = el("button", "ng-btn" + (slow ? " on" : ""), "🐢 " + t("p.slow")),
+      sl = el("button", "ng-btn" + (slow ? " on" : "")),
       vi = el("button", "ng-btn" + (showVi ? " on" : ""), t("p.showVi")),
       note = el("p", "ng-note");
     all.type = sl.type = vi.type = "button";
+    sl.append(icon("g-speed", 20), el("span", "", t("p.slow")));
     all.append(icon("speaker", 22), el("span", "", t("p.listenAll")));
     all.onclick = () => {
       const seq = (i) => {
@@ -322,7 +323,7 @@ export async function mount(root, T, ui, load) {
       b = el("button", "ng-btn go pl-finb" + (day.done ? " on" : ""));
     b.type = "button";
     if (day.done) {
-      b.textContent = "✓ " + t("p.finished");
+      b.replaceChildren(icon("check", 18), document.createTextNode(" " + t("p.finished")));
       b.onclick = () => {
         Store.patchDay(lang, plan, d.n, (x) => (x.done = false));
         draw(true);

@@ -5,6 +5,15 @@ import { roleplay } from "../plan/roleplay.js";
 import { romaji } from "../learn/lang-rules/ja.js";
 import { icon } from "../icons.js";
 import { loader, loadError } from "../loader.js";
+import * as Progress from "../learn/progress.js";
+import { saveBox } from "./save-words.js";
+/* dòng "điểm cao nhất" có dấu tích SVG */
+const best = (tag, txt) => {
+  const e = document.createElement(tag);
+  e.className = "st-best";
+  e.append(icon("check", 14), document.createTextNode(" " + txt));
+  return e;
+};
 /* tiêu đề thẻ có icon SVG: [icon] [h3] */
 function cardHead(name, text) {
   const hd = document.createElement("div"),
@@ -46,7 +55,7 @@ export async function mount(root, T, ui, loadData) {
   let lang = h && h[1] ? h[1] : "en",
     DATA = await loadData(lang),
     cur = h ? h[2] : null,
-    topic = "all",
+    topic = new URLSearchParams(location.search).get("topic") || "all",
     level = "all",
     q = "",
     swap = false,
@@ -117,6 +126,7 @@ export async function mount(root, T, ui, loadData) {
       fb = el("div", "st-filters"),
       tb = el("div", "st-row"),
       lb = el("div", "st-row");
+    if (topic !== "all" && topics.indexOf(topic) < 0) topic = "all"; /* ?topic= lạ thì bỏ lọc */
     tb.appendChild(chip(t("st.all"), topic === "all", () => ((topic = "all"), draw())));
     topics.forEach((ic) => tb.appendChild(chip(t("st.topic." + ic), topic === ic, () => ((topic = ic), draw()), ic)));
     ["all", "A1", "A2", "B1"].forEach((lv) =>
@@ -155,7 +165,7 @@ export async function mount(root, T, ui, loadData) {
       tx.append(el("b", "", T_(s)), el("span", "", S_(s)));
       const meta = el("div", "st-meta");
       meta.append(el("em", "st-lv", s.lv), el("small", "", t("st.turns", { n: s.d.length })));
-      if (r.n) meta.appendChild(el("small", "st-best", "✓ " + t("st.best", { n: r.best })));
+      if (r.n) meta.appendChild(best("small", t("st.best", { n: r.best })));
       tx.appendChild(meta);
       c.appendChild(tx);
       c.onclick = () => go(s.id);
@@ -179,7 +189,7 @@ export async function mount(root, T, ui, loadData) {
     const tx = el("div", "pl-ht"),
       r = rec(lang, s.id);
     tx.append(el("small", "", s.lv + " · " + t("st.topic." + s.ic)), el("h2", "", T_(s)), el("p", "", S_(s)));
-    if (r.n) tx.appendChild(el("p", "st-best", "✓ " + t("st.best", { n: r.best })));
+    if (r.n) tx.appendChild(best("p", t("st.best", { n: r.best })));
     hero.appendChild(tx);
     const tips = el("div", "pl-card");
     tips.appendChild(cardHead("bulb", t("st.tips")));
@@ -224,6 +234,7 @@ export async function mount(root, T, ui, loadData) {
         lang,
         (avg) => {
           addRec(lang, s.id, avg);
+          if (avg >= 40) Progress.record("sit", 1);
           const again = el("button", "ng-btn"),
             nx = el("button", "ng-btn go"),
             rd = el("button", "ng-btn");
@@ -236,6 +247,8 @@ export async function mount(root, T, ui, loadData) {
           const i = DATA.list.findIndex((x) => x.id === s.id);
           rd.onclick = () => go(DATA.list[(i + 1) % DATA.list.length].id);
           after.replaceChildren(again, rd, nx);
+          const sv = saveBox(s, lang, t);
+          if (sv) after.appendChild(sv);
           focusTo(after, "nearest");
         },
         { swap, hard },

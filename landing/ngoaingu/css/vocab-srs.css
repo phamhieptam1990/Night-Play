@@ -1,0 +1,52 @@
+/* khối "Ôn hôm nay" của SRS (Sổ từ + trang chủ đề) */
+.srs-due {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, #fff);
+  color: #1b1840;
+  min-width: 0;
+}
+.srs-due.none {
+  border-color: var(--line);
+  background: transparent;
+}
+.srs-tx {
+  display: grid;
+  gap: 2px;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.srs-tx b {
+  font-size: clamp(18px, 2.6vw, 22px);
+}
+.srs-tx small {
+  opacity: 0.75;
+  line-height: 1.35;
+}
+.srs-go {
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+@media (max-width: 480px) {
+  .srs-go {
+    width: 100%;
+    justify-content: center;
+  }
+}
+html[data-theme="dark"] .srs-due {
+  background: linear-gradient(165deg, rgba(60, 52, 130, 0.55), rgba(22, 24, 48, 0.9));
+  border-color: #ff9a6b;
+  color: #f2efff;
+}
+html[data-theme="dark"] .srs-due.none {
+  background: transparent;
+  border-color: rgba(165, 139, 255, 0.3);
+}

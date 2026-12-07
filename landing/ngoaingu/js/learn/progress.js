@@ -1,4 +1,8 @@
 /* Tiến độ trong localStorage, tách theo ngôn ngữ đang học. Cấu trúc: {last, langs:{en:{sit:{done:[idx], best:{idx:điểm}}}}} */
+import * as Act from "../retention/activity.js";
+import * as Freeze from "../retention/freeze.js";
+import { check as checkBadges } from "../retention/badges.js";
+import { announce } from "../retention/toast.js";
 const KEY = "ng-progress";
 function load() {
   try {
@@ -29,9 +33,49 @@ const day = () => {
   return n.getFullYear() + "-" + (n.getMonth() + 1) + "-" + n.getDate();
 };
 export const starsOf = (p) => (p >= 90 ? 3 : p >= 75 ? 2 : p >= 60 ? 1 : 0);
+/* chuỗi còn sống: đã học hôm nay/hôm qua, hoặc lỡ đúng 1 ngày mà còn lượt đóng băng */
+function liveStreak(d) {
+  if (!d.streak || !d.day) return 0;
+  const g = Freeze.gapDays(d.day);
+  return g <= 1 || (g === 2 && Freeze.available()) ? d.streak : 0;
+}
 export function stats() {
   const d = load();
-  return { xp: d.xp || 0, streak: d.streak || 0 };
+  return { xp: d.xp || 0, streak: liveStreak(d) };
+}
+/* cho cảnh báo "chuỗi sắp mất": freeze = chuỗi sẽ tự dùng đóng băng nếu học hôm nay */
+export function streakInfo() {
+  const d = load(),
+    n = liveStreak(d),
+    doneToday = !!d.day && Freeze.gapDays(d.day) === 0;
+  return { streak: n, doneToday, atRisk: n > 0 && !doneToday, willFreeze: n > 0 && !doneToday && Freeze.gapDays(d.day) === 2, freezeLeft: Freeze.available() };
+}
+/* tăng chuỗi khi có hoạt động trong ngày mới; lỡ đúng 1 ngày thì tự đóng băng (1 lần/tuần) */
+function touchDay(d) {
+  const t = day();
+  if (d.day === t) return;
+  const g = d.day ? Freeze.gapDays(d.day) : 99;
+  if (g === 1) d.streak = (d.streak || 0) + 1;
+  else if (g === 2 && d.streak && Freeze.available()) {
+    Act.markFrozen(Act.dk()); /* ghi ngày DÙNG lượt, tính hạn mức theo tuần */
+    d.streak += 1;
+  } else d.streak = 1;
+  d.best = Math.max(d.best || 0, d.streak);
+  d.day = t;
+}
+/* ghi một hoạt động vào nhật ký ngày (ng-activity): type = speak | review | sit | plan | xp.
+   Nơi khác (sit-ui, vocab flash, plan store) chỉ cần gọi record("sit", 1) / record("review", n). */
+export function record(type, n = 1) {
+  Act.record(type, n);
+  let fresh = [];
+  try {
+    fresh = checkBadges(Math.max(stats().streak, 0), Act.units(Act.today()) >= goalN());
+  } catch (e) {}
+  announce(fresh, stats().streak); /* phát "ng:activity" + toast huy hiệu mới */
+}
+function goalN() {
+  const g = Act.load().goal;
+  return (g && g.n) || 10;
 }
 /* ghi điểm một câu; trả {s, gain}: +10 XP lần đầu đạt >=60, +5 nếu >=90; chuỗi ngày tăng khi có XP trong ngày mới */
 export function mark(lang, sit, idx, pts) {
@@ -46,15 +90,11 @@ export function mark(lang, sit, idx, pts) {
   s.best[idx] = Math.max(s.best[idx] || 0, pts);
   if (gain) {
     d.xp = (d.xp || 0) + gain;
-    const t = day();
-    if (d.day !== t) {
-      const y = new Date(Date.now() - 864e5),
-        yd = y.getFullYear() + "-" + (y.getMonth() + 1) + "-" + y.getDate();
-      d.streak = d.day === yd ? (d.streak || 0) + 1 : 1;
-      d.day = t;
-    }
+    touchDay(d);
   }
   save(d);
+  if (pts > 0) record("speak", 1);
+  if (gain) record("xp", gain);
   return { s, gain };
 }
 export function starsFor(lang, sit) {
@@ -69,13 +109,9 @@ export function doneCount(lang, sit) {
 export function addXp(n) {
   const d = load();
   d.xp = (d.xp || 0) + n;
-  const t = day();
-  if (d.day !== t) {
-    const y = new Date(Date.now() - 864e5),
-      yd = y.getFullYear() + "-" + (y.getMonth() + 1) + "-" + y.getDate();
-    d.streak = d.day === yd ? (d.streak || 0) + 1 : 1;
-    d.day = t;
-  }
+  touchDay(d);
   save(d);
+  record("xp", n);
+  record("plan", 1); /* addXp chỉ được lộ trình (plan/store.js bonus) gọi: mỗi lần = 1 ngày lộ trình hoàn thành */
   return n;
 }

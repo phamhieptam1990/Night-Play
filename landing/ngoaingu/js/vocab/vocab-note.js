@@ -1,0 +1,44 @@
+/* Màn Sổ từ của tôi. C = ngữ cảnh dùng chung từ vocab-ui.js. */
+import * as NB from "./notebook.js";
+import { card } from "./card.js";
+import { flash } from "./flash.js";
+import { dueBox } from "./due-btn.js";
+import { icon } from "../icons.js";
+import { el } from "./vocab-dom.js";
+export function noteView(C) {
+  const { S, t, ui, view } = C;
+  view.replaceChildren();
+  const all = NB.list().filter((e) => S.filter === "all" || e.lang === S.filter),
+    head = el("div", "vs-head");
+  head.appendChild(el("h3", "", t("v.noteTitle")));
+  if (all.length) {
+    const st = el("button", "ng-btn go");
+    st.append(icon("cards", 24), el("span", "", t("v.studyNote")));
+    st.type = "button";
+    st.onclick = () =>
+      flash(view, all, C.ctx, () => {
+        C.refresh();
+      });
+    head.appendChild(st);
+  }
+  view.appendChild(head);
+  if (all.length) view.appendChild(dueBox(view, S.filter, { t, ui }, C.refresh));
+  if (!all.length) {
+    view.appendChild(el("p", "vs-none", t("v.noteEmpty")));
+    return;
+  }
+  const g = el("div", "vs-grid");
+  all.forEach((e) =>
+    g.appendChild(
+      card(e, {
+        t,
+        ui,
+        onChange: () => {
+          C.upTabs();
+          noteView(C);
+        },
+      }),
+    ),
+  );
+  view.appendChild(g);
+}

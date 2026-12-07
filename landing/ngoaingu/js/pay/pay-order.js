@@ -24,7 +24,7 @@ function done(email, d) {
   savePass({ plan: d.plan, exp: new Date(d.exp).toISOString(), email, token: d.token });
   renderStatus();
   renderSum();
-  openDlg(`<div class="ic" aria-hidden="true">👑</div><h3>${T("okTitle")}</h3><p>${T("okTxt")} <b>${fmtDate(d.exp)}</b></p><div class="row"><button class="p" id="go">${T("play")}</button></div>`);
+  openDlg(`<div class="ic" aria-hidden="true"><img src="/ngoaingu/assets/icons/trophy.svg" width="36" height="36" alt=""></div><h3>${T("okTitle")}</h3><p>${T("okTxt")} <b>${fmtDate(d.exp)}</b></p><div class="row"><button class="p" id="go">${T("play")}</button></div>`);
   $("go").onclick = () => (location.href = $("back").href);
 }
 function showOrder(o, email) {
@@ -54,7 +54,7 @@ function showOrder(o, email) {
       if (d.status === "paid") {
         stopTimers();
         if (!d.token) {   // đơn đã được thiết bị khác nhận
-          openDlg(`<div class="ic" aria-hidden="true">🔑</div><h3>${T("okTitle")}</h3><p>${T("paidOther")}</p><div class="row"><button class="p" id="x">${T("close")}</button></div>`);
+          openDlg(`<div class="ic" aria-hidden="true"><img src="/ngoaingu/assets/icons/check.svg" width="36" height="36" alt=""></div><h3>${T("okTitle")}</h3><p>${T("paidOther")}</p><div class="row"><button class="p" id="x">${T("close")}</button></div>`);
           $("x").onclick = closeDlg;
         } else done(email, d);
       } else if (d.status === "expired" || Date.now() > o.expiresAt + 60000) expired();

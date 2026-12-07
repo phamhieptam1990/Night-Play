@@ -16,7 +16,7 @@ html[data-theme="dark"] .sec.alt {
   background: linear-gradient(180deg, rgba(124, 92, 255, 0.07), rgba(255, 154, 107, 0.04));
   border-block: 1px solid rgba(255, 255, 255, 0.06);
 }
-html[data-theme="dark"] :is(.ng-lang, .ng-sit, .ng-plancard, .ng-zone, .pl-card, .st-card, .vt-card, .plan, .feat, .faq details, .steps li) {
+html[data-theme="dark"] :is(.ng-lang, .ng-sit, .ng-plancard, .ng-zone, .pl-card, .st-card, .vt-card, .plan, .feat, .faq details, .steps li, .hm-card, .rt-card, .dl-card, .srs-due) {
   background: linear-gradient(165deg, rgba(48, 42, 112, 0.62), rgba(20, 22, 44, 0.9));
   border: 1px solid rgba(165, 139, 255, 0.28);
   border-top-color: rgba(255, 214, 107, 0.45);

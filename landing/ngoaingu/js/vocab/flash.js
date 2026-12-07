@@ -1,15 +1,17 @@
-/* Ôn thẻ ghi nhớ: lật thẻ, "chưa nhớ"/"đã nhớ", thanh tiến độ, tổng kết cuối phiên. Điểm Leitner lưu vào sổ từ nếu từ đã lưu. */
+/* Ôn thẻ ghi nhớ: lật thẻ, "chưa nhớ"/"đã nhớ", thanh tiến độ, tổng kết cuối phiên. Lịch SRS (srs.js) lưu vào sổ từ nếu từ đã lưu. */
 import * as Speech from "../learn/speech.js";
 import * as NB from "./notebook.js";
 import { reading } from "./card.js";
 import { icon } from "../icons.js";
+import * as Progress from "../learn/progress.js";
 const el = (tag, cls, txt) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
   if (txt != null) e.textContent = txt;
   return e;
 };
-export function flash(root, words, ctx, onClose) {
+export function flash(root, words, ctx, onClose, opts) {
+  const relearn = !!(opts && opts.relearn);   // lượt ôn lại các từ vừa quên: đúng thì hẹn ngày mai, không tăng bậc SRS
   const { t, ui } = ctx,
     deck = words.slice().sort(() => Math.random() - 0.5);
   let i = 0,
@@ -83,7 +85,7 @@ export function flash(root, words, ctx, onClose) {
         r.type = "button";
         r.onclick = () => {
           root.replaceChildren();
-          flash(root, miss, ctx, onClose);
+          flash(root, miss, ctx, onClose, { relearn: true });
         };
         row.appendChild(r);
       }
@@ -122,7 +124,8 @@ export function flash(root, words, ctx, onClose) {
     const next = (good) => {
       if (good) ok++;
       else miss.push(e);
-      NB.grade(e, good);
+      NB.grade(e, good, relearn);
+      Progress.record("review", 1);
       i++;
       flipped = false;
       render();
