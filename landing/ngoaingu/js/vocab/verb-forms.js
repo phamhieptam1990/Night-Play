@@ -23,7 +23,8 @@ const IRR = `be was/were been|become became become|begin began begun|bite bit bi
 |speed sped/speeded sped/speeded|spill spilled/spilt spilled/spilt|spit spat spat|spoil spoiled/spoilt spoiled/spoilt|stride strode stridden|string strung strung|strive strove striven|swell swelled swollen
 |thrust thrust thrust|tread trod trodden|weave wove woven|weep wept wept|wind wound wound|wring wrung wrung|undergo underwent undergone|undertake undertook undertaken|uphold upheld upheld|withhold withheld withheld
 |withstand withstood withstood|misunderstand misunderstood misunderstood|mislead misled misled|mislay mislaid mislaid|oversleep overslept overslept|overtake overtook overtaken|outdo outdid outdone
-|lie lay lain|shrink shrank shrunk|stink stank stunk|sink sank sunk|slink slunk slunk|spring sprang sprung|wed wed/wedded wed/wedded|lose lost lost|fit fit/fitted fit/fitted`;
+|lie lay lain|shrink shrank shrunk|stink stank stunk|sink sank sunk|slink slunk slunk|spring sprang sprung|wed wed/wedded wed/wedded|lose lost lost|fit fit/fitted fit/fitted
+|behold beheld beheld|blend blent/blended blent/blended|bust bust/busted bust/busted|chide chided/chid chided/chidden|dwell dwelt/dwelled dwelt/dwelled|heave heaved/hove heaved/hove|hew hewed hewn/hewed|knit knit/knitted knit/knitted|mow mowed mown/mowed|plead pleaded/pled pleaded/pled|rend rent rent|shave shaved shaven/shaved|smite smote smitten|sneak sneaked/snuck sneaked/snuck|spell spelled/spelt spelled/spelt|strew strewed strewn/strewed|thrive thrived/throve thrived|unwind unwound unwound|wet wet/wetted wet/wetted`;
 const TABLE = {};
 const PREFIX = ["re", "over", "under", "out", "mis", "up", "with", "fore", "un"],
   NOPREFIX = ["relay"]; /* relay (truyền đạt) là động từ thường: relayed */
