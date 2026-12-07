@@ -1,6 +1,7 @@
 .stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border-radius:26px;
   background:color-mix(in srgb,var(--panel) 80%,transparent);border:1px solid var(--line);padding:10px;overflow:hidden;text-align:center}
 .art{font-size:clamp(40px,13vw,72px);line-height:1.25;white-space:pre-line;font-weight:900}
+.art.txt,.g1 .art.txt{font-size:clamp(22px,6vw,36px);line-height:1.4;max-width:100%;overflow-wrap:anywhere;text-align:center}   /* art có CHỮ (câu tiếng Anh): nhỏ hơn hình emoji, không tràn thẻ */
 .g1 .art{font-size:clamp(52px,17vw,88px)}   /* lớp 1: hình to */
 .shp{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}.shp svg{width:clamp(64px,22vw,110px);height:auto}
 .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}

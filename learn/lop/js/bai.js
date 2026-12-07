@@ -97,7 +97,7 @@ function artOf(stage,s){
   if(s.shapes){const w=document.createElement("div");w.className="shp n"+s.shapes.length;LS=window.LearnShapes;
     w.innerHTML=s.shapes.map(h=>LS&&LS.get(h)?LS.html(h):(SH[h]||"")).join("");stage.appendChild(w);
     w.querySelectorAll(".shb").forEach(b=>b.onclick=()=>{const d=LS.get(b.dataset.k);LS.hop(b);ding("ok");say(d.say);mood("happy")})}
-  if(s.art){const a=document.createElement("div");a.className="art";a.textContent=s.art;stage.appendChild(a)}
+  if(s.art){const a=document.createElement("div");a.className=/[A-Za-zÀ-ỹ]{2}/.test(s.art)?"art txt":"art";a.textContent=s.art;stage.appendChild(a)}
   if(s.chips&&s.chips.length){const w=document.createElement("div");w.className="row";s.chips.forEach(x=>{const b=document.createElement("button");b.type="button";
     b.className="enw";b.style.fontSize="clamp(34px,11vw,52px)";b.style.minHeight="76px";b.style.minWidth="76px";b.style.justifyContent="center";b.textContent=x[0];
     b.setAttribute("aria-label",x[1]);b.onclick=()=>{say(x[1])};w.appendChild(b)});stage.appendChild(w)}
@@ -125,7 +125,7 @@ function take(stage,s,nl){
     b.onclick=()=>{if(c>=s.m||b.classList.contains("gone"))return;b.classList.add("gone");c++;if(c===s.m)fin(stage,s.done,nl)};row.appendChild(b)}
 }
 function quiz(stage,s,nl){
-  if(s.art){const a=document.createElement("div");a.className="art";a.textContent=s.art;stage.appendChild(a)}
+  if(s.art){const a=document.createElement("div");a.className=/[A-Za-zÀ-ỹ]{2}/.test(s.art)?"art txt":"art";a.textContent=s.art;stage.appendChild(a)}
   const lEn=window.LearnListen&&LearnListen.text(s,s.t), lis=lEn?LearnListen.mount({sayEn,bub:$("bub"),stage},lEn):null;   /* listen: ẩn chữ, chỉ nghe */
   if(lis) curText=""; else speakIn(s.t);
   const box=document.createElement("div");box.className="opts";stage.appendChild(box);let wrong=0,solved=false;
@@ -225,7 +225,7 @@ function game(stage,s,nl){
     stage.innerHTML=""; const r=R[ri];
     const pr=document.createElement("div");pr.className="gprog";R.forEach((_,i)=>{const d=document.createElement("i");d.className=(i<ri?"on":"")+(i===ri?" cur on":"");
       pr.appendChild(d)});stage.appendChild(pr);
-    if(r.art){const a=document.createElement("div");a.className="art";a.textContent=r.art;stage.appendChild(a)}
+    if(r.art){const a=document.createElement("div");a.className=/[A-Za-zÀ-ỹ]{2}/.test(r.art)?"art txt":"art";a.textContent=r.art;stage.appendChild(a)}
     speakIn(r.say); mood("grade");
     const box=document.createElement("div");box.className="tiles"+(r.opts.length===2?" two":"");stage.appendChild(box);
     const order=shuffle(r.opts.map((t,i)=>({t,ok:i===r.ok}))); let wrong=0,solved=false;
