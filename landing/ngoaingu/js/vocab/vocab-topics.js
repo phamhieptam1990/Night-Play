@@ -5,6 +5,7 @@ import { card } from "./card.js";
 import { flash } from "./flash.js";
 import { dueBox } from "./due-btn.js";
 import { sitLink } from "./topic-link.js";
+import { topicProgress, quickDeck } from "./topic-progress.js";
 import { langTabs, viewToggle, slider } from "./vocab-slider.js";
 import { icon } from "../icons.js";
 import { el } from "./vocab-dom.js";
@@ -37,8 +38,14 @@ export function topicsView(C) {
     b.appendChild(ic);
     b.appendChild(el("b", "", tp.title[ui] || tp.title.en));
     b.appendChild(el("small", "", t("v.nWords", { n: tp.concepts.length })));
-    const saved = tp.concepts.filter((c) => NB.has(Dict.entryOf(c, "en"))).length;
-    if (saved) b.appendChild(el("em", "", "♥ " + saved));
+    const pg = topicProgress(tp);
+    if (pg.saved) {
+      const bar = el("span", "vs-bar"),
+        fill = el("i");
+      fill.style.width = Math.round((pg.saved / pg.total) * 100) + "%";
+      bar.append(fill);
+      b.append(bar, el("em", "", "♥ " + t("v.topicProg", { a: pg.saved, b: pg.total }) + (pg.mastered ? " · " + t("v.topicMast", { n: pg.mastered }) : "")));
+    }
     b.onclick = () => {
       S.topic = tp.id;
       S.sidx = 0;
@@ -76,6 +83,14 @@ export function topicView(C) {
       C.refresh();
     });
   head.appendChild(st);
+  const q = el("button", "ng-btn");
+  q.append(icon("bolt", 24), el("span", "", t("v.study10")));
+  q.type = "button";
+  q.onclick = () =>
+    flash(view, quickDeck(words, 10), C.ctx, () => {
+      C.refresh();
+    });
+  if (words.length > 10) head.appendChild(q);
   view.appendChild(head);
   view.appendChild(sitLink(tp.id, ui, t));
   const bar = el("div", "vt-bar");

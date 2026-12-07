@@ -4,6 +4,7 @@ import * as NB from "./notebook.js";
 import { createSearch } from "./vocab-search.js";
 import { results } from "./vocab-results.js";
 import { topicsView, topicView } from "./vocab-topics.js";
+import { grammarView } from "./grammar-view.js";
 import { noteView } from "./vocab-note.js";
 import { icon } from "../icons.js";
 import { loader } from "../loader.js";
@@ -91,6 +92,14 @@ export async function mountVocab(root, T, ui, opts) {
       S.tab = "topics";
       S.topic = null;
     });
+    item("heart", t("v.tabNote", { n: NB.list().length }), free && S.tab === "notebook", () => {
+      S.tab = "notebook";
+      S.topic = null;
+    }, NB.due().length ? String(NB.due().length) : "");
+    item("pencil", t("g.tab"), free && S.tab === "grammar", () => {
+      S.tab = "grammar";
+      S.topic = null;
+    });
     tabs.appendChild(el("div", "vp-sep", t("v.topicsLabel")));
     topics.forEach((tp) => {
       const saved = tp.concepts.filter((c) => NB.has(Dict.entryOf(c, "en"))).length;
@@ -105,11 +114,6 @@ export async function mountVocab(root, T, ui, opts) {
         saved ? String(saved) : "",
       );
     });
-    tabs.appendChild(el("div", "vp-sep", ""));
-    item("heart", t("v.tabNote", { n: NB.list().length }), free && S.tab === "notebook", () => {
-      S.tab = "notebook";
-      S.topic = null;
-    }, NB.due().length ? String(NB.due().length) : "");
   }
   function upTabs() {
     if (P) return upNav();
@@ -117,6 +121,7 @@ export async function mountVocab(root, T, ui, opts) {
     [
       ["topics", t("v.tabTopics")],
       ["notebook", t("v.tabNote", { n: NB.list().length })],
+      ["grammar", t("g.tab")],
     ].forEach(([k, n]) => {
       const b = el("button", "vs-tab" + (S.tab === k && !S.q ? " on" : ""), n);
       b.type = "button";
@@ -148,7 +153,8 @@ export async function mountVocab(root, T, ui, opts) {
   function refresh() {
     upTabs();
     if (S.q) return run(S.q);
-    if (S.tab === "notebook") noteView(C);
+    if (S.tab === "grammar") grammarView(C);
+    else if (S.tab === "notebook") noteView(C);
     else if (S.topic) topicView(C);
     else topicsView(C);
   }
@@ -161,6 +167,7 @@ export async function mountVocab(root, T, ui, opts) {
       t0 = u.get("topic");
     if (f0 && ["en", "ja", "ko"].indexOf(f0) >= 0) {
       S.filter = f0;
+      S.slang = f0; /* mở thẻ chủ đề đúng ngôn ngữ (từ Lộ trình) */
       upChips();
     }
     if (t0 && topics.some((x) => x.id === t0)) {

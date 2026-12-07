@@ -1,0 +1,28 @@
+/* Ngữ pháp tiếng Nhật theo "đuôi động từ" (tiếng Nhật không có thì như tiếng Anh: chỉ quá khứ / không quá khứ + mức lịch sự). Cùng dạng dữ liệu với grammar-en.js.
+   Bản NHÁP chờ người biết tiếng Nhật duyệt. */
+export const FORMS_JA = [
+  { id: "masu", n: { vi: "Lịch sự: ます (hiện tại / tương lai)", en: "Polite non-past: ます" }, f: "Gốc ます-stem + ます · phủ định: ません",
+    u: { vi: "Việc thường làm, việc sắp làm. Tiếng Nhật không có tương lai riêng: dùng cùng dạng này kèm từ chỉ thời gian.", en: "Habits and future actions. Japanese has no separate future: the same form plus a time word." }, k: "毎朝, 明日, 来週, 今晩",
+    ex: [["毎朝コーヒーを飲みます。", "Mỗi sáng tôi uống cà phê."], ["明日学校へ行きます。", "Ngày mai tôi đi học."], ["来週、日本へ行きます。", "Tuần sau tôi sẽ đi Nhật."]],
+    tip: { vi: "Không cần thêm từ \"sẽ\": 明日 + ます là đủ nghĩa tương lai.", en: "No \"will\" needed: 明日 + ます already means future." } },
+  { id: "mashita", n: { vi: "Lịch sự: ました (quá khứ)", en: "Polite past: ました" }, f: "Gốc ます-stem + ました · phủ định: ませんでした",
+    u: { vi: "Việc đã xảy ra xong.", en: "Finished past actions." }, k: "昨日, 先週, さっき",
+    ex: [["昨日、友達に会いました。", "Hôm qua tôi đã gặp bạn."], ["朝ご飯を食べました。", "Tôi đã ăn sáng."], ["先週、京都へ行きました。", "Tuần trước tôi đã đi Kyoto."]],
+    tip: { vi: "Phủ định quá khứ là ませんでした (không phải ませんました).", en: "Past negative is ませんでした." } },
+  { id: "masen", n: { vi: "Phủ định lịch sự: ません", en: "Polite negative: ません" }, f: "Gốc ます-stem + ません",
+    u: { vi: "Không làm / sẽ không làm.", en: "Do not / will not." }, k: "全然, あまり, 今日は",
+    ex: [["肉を食べません。", "Tôi không ăn thịt."], ["今日は学校へ行きません。", "Hôm nay tôi không đi học."], ["昨日は勉強しませんでした。", "Hôm qua tôi đã không học."]],
+    tip: { vi: "あまり / 全然 đi với dạng phủ định.", en: "あまり / 全然 go with the negative." } },
+  { id: "te", n: { vi: "Dạng て", en: "て-form" }, f: "Động từ → て/で (đổi theo đuôi) · ください · ている",
+    u: { vi: "Nhờ vả (〜てください), đang làm (〜ている), nối hành động.", en: "Requests (〜てください), ongoing (〜ている), linking actions." }, k: "ください, いる, から",
+    ex: [["ちょっと待ってください。", "Xin chờ một chút."], ["今、ご飯を食べています。", "Bây giờ tôi đang ăn cơm."], ["朝起きて、顔を洗います。", "Sáng dậy rồi rửa mặt."]],
+    tip: { vi: "Đổi đuôi theo nhóm: 飲む→飲んで, 書く→書いて, 話す→話して, 行く→行って (ngoại lệ).", en: "Endings change by group: 飲む→飲んで, 書く→書いて, 話す→話して, 行く→行って (exception)." } },
+  { id: "plain", n: { vi: "Dạng thường: ない / た", en: "Plain forms: ない / た" }, f: "Phủ định: 〜ない · quá khứ: 〜た · quá khứ phủ định: 〜なかった",
+    u: { vi: "Nói thân mật với bạn bè, người nhà; cũng dùng trong câu văn.", en: "Casual speech with friends and family; also in writing." }, k: "友達, 家族",
+    ex: [["私は肉を食べない。", "Tôi không ăn thịt."], ["昨日、映画を見た。", "Hôm qua tôi đã xem phim."], ["一緒に行かない？", "Cùng đi không?"]],
+    tip: { vi: "Dạng thường chỉ dùng với người thân; với người lạ hay cấp trên dùng ます.", en: "Plain form is for close people; use ます with strangers or superiors." } },
+  { id: "tai", n: { vi: "Muốn làm gì: 〜たい", en: "Want to: 〜たい" }, f: "Gốc ます-stem + たいです",
+    u: { vi: "Nói điều mình muốn làm.", en: "Say what you want to do." }, k: "行きたい, 食べたい, 飲みたい",
+    ex: [["水が飲みたいです。", "Tôi muốn uống nước."], ["日本へ行きたいです。", "Tôi muốn đi Nhật."], ["何が食べたいですか。", "Bạn muốn ăn gì?"]],
+    tip: { vi: "Dùng cho ngôi thứ nhất và câu hỏi; nói người khác muốn thì dùng 〜たがる.", en: "Use for yourself and in questions; for others use 〜たがる." } },
+];

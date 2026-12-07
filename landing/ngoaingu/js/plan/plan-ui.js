@@ -5,6 +5,10 @@ import * as Speech from "../learn/speech.js";
 import * as Store from "./store.js";
 import { builder, filler } from "./builder.js";
 import { roleplay } from "./roleplay.js";
+import { SIT_TOPIC, SIT_FIRST } from "./sit-map.js";
+import * as Keep from "./keep.js";
+import { tenseCard } from "./grammar-card.js";
+import { vocabLink } from "./topic-links.js";
 import { icon } from "../icons.js";
 import { loader, loadError } from "../loader.js";
 import { romaji } from "../learn/lang-rules/ja.js";
@@ -28,6 +32,7 @@ export async function mount(root, T, ui, load) {
     showVi = ui === "vi",
     stopRec = null;
   const list = () => DATA[plan];
+  const kcx = () => ({ t, lang, plan, list: list(), root });
   const L = (d, k, ke) => (ui === "vi" ? d[k] : d[ke] || d[k]);
   const clamp = () => (cur = Math.max(1, Math.min(list().length, cur || 1)));
   function topBar() {
@@ -99,7 +104,8 @@ export async function mount(root, T, ui, load) {
       b.type = "button";
       b.setAttribute("aria-label", t("p.day", { n: d.n }) + ": " + L(d, "t", "te"));
       b.setAttribute("aria-current", d.n === cur ? "step" : "false");
-      b.onclick = () => go(d.n);
+      if (Keep.isLocked(kcx(), d.n)) b.classList.add("lock");
+      b.onclick = () => Keep.allowed(kcx(), d.n) && go(d.n);
       c.appendChild(b);
     });
     return c;
@@ -114,34 +120,6 @@ export async function mount(root, T, ui, load) {
     hd.append(ic, el("h3", "", title));
     c.appendChild(hd);
     return c;
-  };
-  /* chủ đề của ngày → chủ đề kho tình huống (để gợi ý luyện thêm) */
-  const SIT_TOPIC = {
-    food: "food",
-    directions: "directions",
-    shopping: "shopping",
-    hotel: "hotel",
-    travel: "travel",
-    health: "health",
-    work: "work",
-    jobs: "work",
-    tech: "tech",
-    school: "school",
-    numbers: "city",
-    time: "city",
-  };
-  const SIT_FIRST = {
-    food: "restaurant",
-    shopping: "clothes",
-    directions: "walk",
-    hotel: "checkin",
-    travel: "flight",
-    health: "doctor",
-    work: "interview",
-    tech: "support",
-    city: "bank",
-    smalltalk: "event",
-    school: "teacher",
   };
   const sitBase = ui === "vi" ? "/ngoaingu/tinh-huong/" : "/en/ngoaingu/situations/";
   /* bước 4: chỉ tính xong khi điểm trung bình ≥ 40; thấp hơn thì cho làm lại; luôn gợi ý luyện thêm cùng chủ đề */
@@ -176,6 +154,7 @@ export async function mount(root, T, ui, load) {
       x.st[k] = extra || 1;
     });
     if (!was) {
+      if (k === "s") Keep.quickCredit({ t, root });
       const ch = root.querySelector(".pl-steps");
       if (ch) ch.replaceWith(steps(d));
       const sec = root.querySelector('[data-step="' + k + '"]');
@@ -346,6 +325,7 @@ export async function mount(root, T, ui, load) {
         });
         if (first) Store.bonus(plan === "seven" ? 25 : 20);
         draw(true);
+        if (first) Keep.afterFinish({ t, lang, plan, list: list(), root });
         if (typeof window.__plpop === "function") window.__plpop();
       };
     }
@@ -363,6 +343,8 @@ export async function mount(root, T, ui, load) {
     hero.append(tx, steps(d));
     v.appendChild(hero);
     v.appendChild(shorts(d, st));
+    const vl = vocabLink(d, lang, ui, t); /* mở từ vựng cùng chủ đề của ngày */
+    if (vl) v.appendChild(vl);
     const b = card(2, t("p.s2"), "b", st);
     b.dataset.step = "b";
     b.appendChild(el("p", "pl-hint", t("p.build.hint")));
@@ -378,6 +360,8 @@ export async function mount(root, T, ui, load) {
     f.appendChild(el("p", "pl-hint", t("p.fill.hint")));
     f.appendChild(filler(d.f, d.f.map((x) => x[2]).concat(d.w), t, ui, lang, (sc) => mark(d, "f", Math.max(1, sc))));
     v.appendChild(f);
+    const tc = tenseCard(d.n, lang, t, ui); /* tuỳ chọn: luyện thì của ngày (không tính điểm) */
+    if (tc) v.appendChild(tc);
     const r = card(4, t("p.s4"), "r", st);
     r.dataset.step = "r";
     mountRp(r, d);
@@ -391,7 +375,7 @@ export async function mount(root, T, ui, load) {
     pv.disabled = cur <= 1;
     nx.disabled = cur >= list().length;
     pv.onclick = () => go(cur - 1);
-    nx.onclick = () => go(cur + 1);
+    nx.onclick = () => Keep.allowed(kcx(), cur + 1) && go(cur + 1);
     nav.append(pv, nx);
     v.appendChild(nav);
     return v;
@@ -399,7 +383,9 @@ export async function mount(root, T, ui, load) {
   function draw(keepScroll) {
     clamp();
     const y = window.scrollY;
-    root.replaceChildren(topBar(), chips(), dayView(list()[cur - 1]));
+    const kc = { t, T, ui, lang, plan, list: list(), go, root },
+      all = Store.doneCount(lang, plan) >= list().length;
+    root.replaceChildren(topBar(), Keep.today(kc), Keep.milestones(kc), ...(all ? [Keep.doneCard(kc)] : []), chips(), Keep.review({ ...kc, cur }), dayView(list()[cur - 1]), Keep.remind(kc));
     const c = root.querySelector(".pl-chip.cur");
     if (c && c.scrollIntoView) c.scrollIntoView({ inline: "center", block: "nearest" });
     if (keepScroll) window.scrollTo(0, y);

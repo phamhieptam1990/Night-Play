@@ -2,12 +2,17 @@
 .vc-top .vc-more { color: var(--ink2); margin-left: auto; }
 .vc-round.vc-more[hidden] { display: none; } /* .vc-round dùng all:unset nên phải ép ẩn */
 .vc-more.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.vc-more-box { margin: 10px 0 2px; padding: 10px 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
+.vc-more-box { margin: 10px 0 2px; padding: 12px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 7%, var(--bg)); border: 1px solid var(--line); }
 .vc-more-box[hidden] { display: none; }
 .vc-more-h { font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
-.vc-more-l { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
-.vc-more-l li { padding: 8px 0; border-top: 1px solid var(--line); }
-.vc-more-l li:first-child { border-top: 0; }
+.vc-more-l { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+/* mỗi câu là một thẻ nổi: nền gradient Night Pass, viền mảnh, vạch nhấn bên trái, đổ bóng nhẹ */
+.vc-more-l li {
+  padding: 10px 12px; border-radius: 12px; background: var(--np-card); border: 1px solid var(--np-edge);
+  border-left: 4px solid var(--accent); box-shadow: 0 6px 16px color-mix(in srgb, var(--np-glow) 55%, transparent);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.vc-more-l li:hover { transform: translateY(-2px); box-shadow: 0 10px 22px var(--np-glow); }
 .vc-more-s { all: unset; cursor: pointer; display: flex; align-items: flex-start; gap: 8px; min-height: 32px; width: 100%; box-sizing: border-box; }
 .vc-more-s:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
 .vc-more-s img { flex: none; margin-top: 2px; }
@@ -18,6 +23,5 @@
 .vc.vc-more-on > :not(.vc-top):not(.vc-wrap):not(.vc-r):not(.vc-more-box) { display: none; }
 .vc.vc-more-on .vc-more-box { margin-top: 6px; }
 @media (min-width: 720px) {
-  .vc-more-l { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
-  .vc-more-l li:nth-child(2) { border-top: 0; }
+  .vc-more-l { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 }

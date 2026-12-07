@@ -1,0 +1,4 @@
+/* Thanh tiến độ theo chủ đề trên thẻ chủ đề từ vựng (js/vocab/topic-progress.js) + nút mở từ vựng từ Lộ trình */
+.vs-topic .vs-bar { display: block; width: 100%; height: 6px; margin-top: 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.vs-topic .vs-bar i { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
+.pk-vocab { display: inline-flex; align-items: center; margin: 0 0 14px; text-decoration: none; }

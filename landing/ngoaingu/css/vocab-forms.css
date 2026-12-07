@@ -1,0 +1,12 @@
+/* Hàng "Các dạng" của động từ tiếng Anh trên thẻ từ (js/vocab/verb-forms.js) */
+.vc-forms { margin: 10px 0 2px; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 7%, var(--bg)); border: 1px solid var(--line); }
+.vc-forms-h { font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; }
+.vc-forms-r { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 8px; }
+.vc-form { all: unset; cursor: pointer; box-sizing: border-box; display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 10px;
+  background: var(--panel); border: 1px solid var(--line); min-height: 44px; }
+.vc-form small { font-size: 11px; color: var(--muted); }
+.vc-form b { font-size: 16px; color: var(--ink); overflow-wrap: anywhere; }
+.vc-form:hover { border-color: var(--accent); }
+.vc-form:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.vc-forms-3 { margin-top: 8px; font-size: 13px; color: var(--ink2); }
+.vc.vc-more-on > .vc-forms { display: none; }

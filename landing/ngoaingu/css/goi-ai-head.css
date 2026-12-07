@@ -7,6 +7,8 @@
 .ico,.back,#langMenu{height:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);box-shadow:none}
 .ico{width:44px;padding:0}
 .ico svg{width:22px;height:22px;display:block}
+.ico .sun,[data-theme=dark] .ico .moon{display:none}   /* .ico svg ở trên đè .sun{display:none} của goi-ai-base.css nên hiện cả trăng lẫn mặt trời */
+[data-theme=dark] .ico .sun{display:block}
 .back{padding:0 16px;font-size:15px;font-weight:700;line-height:1}
 #langMenu{align-items:center;padding:3px;gap:2px}
 #langMenu button{height:36px;min-width:40px;padding:0 10px;border-radius:9px;font-size:14px;font-weight:700;line-height:1}

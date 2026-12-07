@@ -8,6 +8,7 @@ import { icon } from "../icons.js";
 import { autoVi } from "./dict.js";
 import { switchTo } from "./pivot.js";
 import { attachMore, ipaOf } from "./more.js";
+import { formsRow } from "./verb-forms.js";
 const el = (tag, cls, txt) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -105,6 +106,8 @@ export function card(e, ctx, opts) {
     main = ui === "vi" && e.vi ? e.vi : gl || e.vi || "";
   if (main) c.appendChild(el("div", "vc-m", main));
   if (ui === "vi" && e.vi && gl) c.appendChild(el("div", "vc-gl", gl));
+  const fr = formsRow(e, t); /* động từ tiếng Anh: hàng "Các dạng" (nguyên thể / quá khứ / phân từ II / V-ing) */
+  if (fr) c.appendChild(fr);
   if (ui === "vi" && !e.vi && e.gloss && opts && opts.auto) {
     const au = el("div", "vc-auto");
     au.hidden = true;
