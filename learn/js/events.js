@@ -20,7 +20,6 @@ $("mAgain").onclick = () => { closeMenu(); start(); };
 $("mInfo").onclick = () => { closeMenu(); openInfo(); };
 $("mParent").onclick = () => { closeMenu(); location.href = "parent/?lang=" + lang; };
 $("mMusic").onclick = () => { MUSIC = !MUSIC; ls("learn:music", MUSIC ? "1" : "0"); musicUi(); if(MUSIC) musicStart(); else musicStop(); };
-$("mVoiceMode").onclick = () => { if(window.Voice && Voice.setMode){ Voice.setMode(Voice.mode() === "sys" ? "rec" : "sys"); voiceModeUi(); if(AUTO) speak(); } };   /* đổi xong đọc lại câu đang hiện bằng nguồn giọng mới */
 musicUi();
 LearnLimit.guard({ busy: () => $("res").hidden && $("sheet").hidden, copy: () => { const u = PARENT_COPY.UI[lang];
   return { t: u.lock.t, p: u.lock.p, hub: u.lock.hub, parent: u.lock.parent, hubUrl: hubUrl(), parentUrl: "parent/?lang=" + lang }; } });

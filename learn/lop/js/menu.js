@@ -6,8 +6,10 @@
   if (!hd || hd.querySelector(".mnb")) return;
   var ql = new URLSearchParams(location.search).get("lang"), sl = ""; try { sl = localStorage.getItem("lang") || ""; } catch (x) {}
   var lang = (ql === "en" || ql === "vi") ? ql : (sl === "en" ? "en" : D.documentElement.lang === "en" ? "en" : "vi"), vi = lang === "vi", other = vi ? "en" : "vi";
-  var L = vi ? { menu: "Menu", themeD: "Giao diện tối", themeL: "Giao diện sáng", lang: "English" } : { menu: "Menu", themeD: "Dark theme", themeL: "Light theme", lang: "Tiếng Việt" };
+  var L = vi ? { menu: "Menu", themeD: "Giao diện tối", themeL: "Giao diện sáng", lang: "English", vRec: "Giọng: thu sẵn (bấm để đổi sang giọng máy)", vSys: "Giọng: máy (bấm để đổi sang thu sẵn)" } : { menu: "Menu", themeD: "Dark theme", themeL: "Light theme", lang: "Tiếng Việt", vRec: "Voice: recorded (tap for device voice)", vSys: "Voice: device (tap for recorded)" };
   var IC = {
+    mic: '<rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/>',
+    bot: '<rect x="4.5" y="7.5" width="15" height="11" rx="3" fill="currentColor"/><circle cx="9.5" cy="13" r="1.6" fill="#fff"/><circle cx="14.5" cy="13" r="1.6" fill="#fff"/><path d="M12 7.5V4M12 4h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
     dots: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/>',
     moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" fill="currentColor"/>',
     sun: '<circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
@@ -25,6 +27,12 @@
   var th = el("button", "ib mni", ""); th.type = "button"; th.setAttribute("role", "menuitem");
   var lg = el("button", "ib mni", svg(IC.lang)); lg.type = "button"; lg.setAttribute("role", "menuitem"); lg.setAttribute("aria-label", L.lang); lg.title = L.lang;
   function paintTheme() { var n = dark() ? L.themeL : L.themeD; th.innerHTML = svg(dark() ? IC.sun : IC.moon); th.setAttribute("aria-label", n); th.title = n; }
+  /* GIỌNG: thu sẵn (mp3) ⇄ giọng máy; cùng khoá "learn:voice" với learn/voice.js */
+  var vm = el("button", "ib mni", ""); vm.type = "button"; vm.setAttribute("role", "menuitem");
+  function vsys() { try { return localStorage.getItem("learn:voice") === "sys"; } catch (x) { return false; } }
+  function paintVoice() { var n = vsys() ? L.vSys : L.vRec; vm.innerHTML = svg(vsys() ? IC.bot : IC.mic); vm.setAttribute("aria-label", n); vm.title = n; }
+  paintVoice(); if (!/bai\.html/.test(location.pathname)) pop.appendChild(vm);   /* chỉ ở trang Chương trình học, không đặt trong bài học */
+  vm.onclick = function () { var m = vsys() ? "rec" : "sys"; if (window.Voice && Voice.setMode) Voice.setMode(m); else { try { localStorage.setItem("learn:voice", m); } catch (x) {} } paintVoice(); };
   paintTheme(); pop.appendChild(lg); pop.appendChild(th);
   hd.appendChild(btn); hd.appendChild(pop);
   function close() { pop.hidden = true; btn.setAttribute("aria-expanded", "false"); }
