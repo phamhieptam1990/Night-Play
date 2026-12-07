@@ -1,6 +1,6 @@
 /* Tạo shared/audio/voice/index.json từ các tệp thu sẵn: node scripts/learn/voice-index.js
-   Cấu trúc thư mục: shared/audio/voice/<nhân_vật>/<mã>.mp3|webm|m4a  (mã = Voice.key, xem danh-sach-cau.csv do voice-list.js sinh).
-   index.json = { "<nhân_vật>/<mã>": "mp3" }. Game chỉ thử phát tệp có trong danh sách này, câu khác đọc bằng giọng máy NGAY trong cú chạm. */
+   Cấu trúc thư mục: shared/audio/voice/<en|vi>/<mã>.mp3|webm|m4a  (mã = Voice.key, xem danh-sach-cau.csv do voice-list.js sinh).
+   index.json = { "<en|vi>/<mã>": "mp3" }. Game chỉ thử phát tệp có trong danh sách này, câu khác đọc bằng giọng máy NGAY trong cú chạm. */
 "use strict";
 const fs = require("fs"), path = require("path");
 const dir = path.join(__dirname, "../../shared/audio/voice"), idx = {};

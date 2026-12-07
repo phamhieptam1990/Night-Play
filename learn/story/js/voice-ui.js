@@ -16,7 +16,7 @@
     if (V.speak) V.speak(text, K.subj, K.lang, opt); else V.say(text, K.subj, K.voiceLang(text), opt);
     var quiet = 0, t0 = Date.now();   /* hết đọc thì nút tự về trạng thái nghỉ */
     poll = setInterval(function () {
-      var sp = root.speechSynthesis && root.speechSynthesis.speaking; quiet = sp ? 0 : quiet + 1;
+      var sp = root.Voice && root.Voice.speaking ? root.Voice.speaking() : root.speechSynthesis && root.speechSynthesis.speaking; quiet = sp ? 0 : quiet + 1;
       if ((quiet >= 3 && Date.now() - t0 > 1500) || Date.now() - t0 > 45000) { clearInterval(poll); if (cur === b) { mark(b, false); cur = null; } }
     }, 500);
   }

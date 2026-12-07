@@ -34,7 +34,7 @@
         done: function () { root.__storyHeard = text; if (root.__storySaying === text) root.__storySaying = ""; } }); root.__storySaying = text; } catch (e) {}   /* chỉ khi ĐỌC XONG trọn câu mới ghi nhận "đã nghe": cảnh truyện bỏ qua đọc lại câu này; bị ngắt giữa chừng thì cảnh đọc lại đủ */
     }
     /* hết giờ dự kiến mà giọng vẫn đang đọc thì CHỜ đọc xong rồi mới thu nhỏ (trước đây đóng đúng giờ và cắt ngang câu); tối đa thêm ~10 giây */
-    var waits = 0, fin = function () { var sp = root.speechSynthesis && root.speechSynthesis.speaking; if (sp && el && waits++ < 20) { t1 = setTimeout(fin, 500); return; } end(); };
+    var waits = 0, fin = function () { var sp = root.Voice && root.Voice.speaking ? root.Voice.speaking() : root.speechSynthesis && root.speechSynthesis.speaking; if (sp && el && waits++ < 20) { t1 = setTimeout(fin, 500); return; } end(); };
     t1 = setTimeout(fin, Math.min(9000, Math.max(2800, text.length * 85 + 1400)));
     return true;   /* true = đã phóng to đọc */
   }

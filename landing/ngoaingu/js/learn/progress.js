@@ -105,6 +105,15 @@ export function doneCount(lang, sit) {
   return get(lang, sit).done.length;
 }
 
+/* giữ chuỗi ngày bằng một hoạt động nhẹ (lộ trình: xong bước 1 "nghe câu cần nhớ"); trả true nếu hôm nay chưa tính chuỗi trước đó */
+export function keepStreak() {
+  const was = streakInfo().doneToday,
+    d = load();
+  touchDay(d);
+  save(d);
+  record("speak", 1);
+  return !was;
+}
 /* cộng XP trực tiếp (lộ trình ngày), cập nhật chuỗi ngày như khi chấm câu */
 export function addXp(n) {
   const d = load();

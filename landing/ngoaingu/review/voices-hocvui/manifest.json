@@ -1,0 +1,254 @@
+{
+ "title": "Nghe thử giọng Học Vui (câu thật)",
+ "note": "Các giọng đã duyệt, đọc câu thật của Học Vui bằng cách sinh MỚI (đọc nguyên câu, nén 96 kbps, độ to đều). Dòng đầu là bản ĐANG DÙNG (cách cũ) để so. Chọn Ổn / Tạm / Không rồi bấm Sao chép kết quả.",
+ "regionLabel": "Giọng",
+ "en": "Carrot is lost in the forest! Help them find the way home in 5 steps.",
+ "clipLabels": {
+  "en": "Câu truyện",
+  "en2": "Câu hỏi",
+  "en3": "Từ đơn",
+  "en4": "Câu đồng cảm (như bản đã duyệt)"
+ },
+ "voices": [
+  {
+   "id": "af-bella-cu",
+   "name": "af_bella (bản ĐANG DÙNG: tách đoạn, 32 kbps)",
+   "gender": "Nữ",
+   "region": "Mỹ",
+   "style": "Cách sinh cũ",
+   "star": false,
+   "clips": {
+    "en": {
+     "file": "af-bella-cu-en.mp3",
+     "sec": 4.07,
+     "synth": 0
+    },
+    "en2": {
+     "file": "af-bella-cu-en2.mp3",
+     "sec": 3.11,
+     "synth": 0
+    },
+    "en3": {
+     "file": "af-bella-cu-en3.mp3",
+     "sec": 0.68,
+     "synth": 0
+    },
+    "en4": {
+     "file": "af-bella-cu-en4.mp3",
+     "sec": 5.8,
+     "synth": 0
+    }
+   }
+  },
+  {
+   "id": "af-bella",
+   "name": "af_bella (mới: nguyên câu, 96 kbps)",
+   "gender": "Nữ",
+   "region": "Mỹ",
+   "style": "Cách sinh mới",
+   "star": false,
+   "clips": {
+    "en": {
+     "file": "af-bella-en.mp3",
+     "sec": 4.47,
+     "synth": 0
+    },
+    "en2": {
+     "file": "af-bella-en2.mp3",
+     "sec": 3.26,
+     "synth": 0
+    },
+    "en3": {
+     "file": "af-bella-en3.mp3",
+     "sec": 0.53,
+     "synth": 0
+    },
+    "en4": {
+     "file": "af-bella-en4.mp3",
+     "sec": 6.26,
+     "synth": 0
+    }
+   }
+  },
+  {
+   "id": "af-heart",
+   "name": "af_heart (mới: nguyên câu, 96 kbps)",
+   "gender": "Nữ",
+   "region": "Mỹ",
+   "style": "Cách sinh mới",
+   "star": false,
+   "clips": {
+    "en": {
+     "file": "af-heart-en.mp3",
+     "sec": 4.32,
+     "synth": 0
+    },
+    "en2": {
+     "file": "af-heart-en2.mp3",
+     "sec": 3.15,
+     "synth": 0
+    },
+    "en3": {
+     "file": "af-heart-en3.mp3",
+     "sec": 0.56,
+     "synth": 0
+    },
+    "en4": {
+     "file": "af-heart-en4.mp3",
+     "sec": 5.97,
+     "synth": 0
+    }
+   }
+  },
+  {
+   "id": "af-sarah",
+   "name": "af_sarah (mới: nguyên câu, 96 kbps)",
+   "gender": "Nữ",
+   "region": "Mỹ",
+   "style": "Cách sinh mới",
+   "star": false,
+   "clips": {
+    "en": {
+     "file": "af-sarah-en.mp3",
+     "sec": 4.19,
+     "synth": 0
+    },
+    "en2": {
+     "file": "af-sarah-en2.mp3",
+     "sec": 2.97,
+     "synth": 0
+    },
+    "en3": {
+     "file": "af-sarah-en3.mp3",
+     "sec": 0.65,
+     "synth": 0
+    },
+    "en4": {
+     "file": "af-sarah-en4.mp3",
+     "sec": 6.09,
+     "synth": 0
+    }
+   }
+  },
+  {
+   "id": "bf-alice",
+   "name": "bf_alice (mới: nguyên câu, 96 kbps)",
+   "gender": "Nữ",
+   "region": "Anh",
+   "style": "Cách sinh mới",
+   "star": false,
+   "clips": {
+    "en": {
+     "file": "bf-alice-en.mp3",
+     "sec": 4.22,
+     "synth": 0
+    },
+    "en2": {
+     "file": "bf-alice-en2.mp3",
+     "sec": 3.18,
+     "synth": 0
+    },
+    "en3": {
+     "file": "bf-alice-en3.mp3",
+     "sec": 0.7,
+     "synth": 0
+    },
+    "en4": {
+     "file": "bf-alice-en4.mp3",
+     "sec": 5.91,
+     "synth": 0
+    }
+   }
+  },
+  {
+   "id": "am-adam",
+   "name": "am_adam (mới: nguyên câu, 96 kbps)",
+   "gender": "Nam",
+   "region": "Mỹ",
+   "style": "Cách sinh mới",
+   "star": false,
+   "clips": {
+    "en": {
+     "file": "am-adam-en.mp3",
+     "sec": 4.18,
+     "synth": 0
+    },
+    "en2": {
+     "file": "am-adam-en2.mp3",
+     "sec": 2.8,
+     "synth": 0
+    },
+    "en3": {
+     "file": "am-adam-en3.mp3",
+     "sec": 0.57,
+     "synth": 0
+    },
+    "en4": {
+     "file": "am-adam-en4.mp3",
+     "sec": 5.81,
+     "synth": 0
+    }
+   }
+  },
+  {
+   "id": "am-fenrir",
+   "name": "am_fenrir (mới: nguyên câu, 96 kbps)",
+   "gender": "Nam",
+   "region": "Mỹ",
+   "style": "Cách sinh mới",
+   "star": false,
+   "clips": {
+    "en": {
+     "file": "am-fenrir-en.mp3",
+     "sec": 4.31,
+     "synth": 0
+    },
+    "en2": {
+     "file": "am-fenrir-en2.mp3",
+     "sec": 2.84,
+     "synth": 0
+    },
+    "en3": {
+     "file": "am-fenrir-en3.mp3",
+     "sec": 0.6,
+     "synth": 0
+    },
+    "en4": {
+     "file": "am-fenrir-en4.mp3",
+     "sec": 6.1,
+     "synth": 0
+    }
+   }
+  },
+  {
+   "id": "am-liam",
+   "name": "am_liam (mới: nguyên câu, 96 kbps)",
+   "gender": "Nam",
+   "region": "Mỹ",
+   "style": "Cách sinh mới",
+   "star": false,
+   "clips": {
+    "en": {
+     "file": "am-liam-en.mp3",
+     "sec": 4.08,
+     "synth": 0
+    },
+    "en2": {
+     "file": "am-liam-en2.mp3",
+     "sec": 2.8,
+     "synth": 0
+    },
+    "en3": {
+     "file": "am-liam-en3.mp3",
+     "sec": 0.64,
+     "synth": 0
+    },
+    "en4": {
+     "file": "am-liam-en4.mp3",
+     "sec": 5.61,
+     "synth": 0
+    }
+   }
+  }
+ ]
+}

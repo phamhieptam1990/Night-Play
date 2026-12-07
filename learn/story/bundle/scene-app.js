@@ -333,7 +333,7 @@
     if (o.lang || !V.speak) { var vl = K.voiceLang(text); V.say(text, K.subj, o.lang || (K.subj === "tanh" && !o.vi && vl !== "vi" ? "en" : vl), opt); }
     else V.speak(text, K.subj, K.lang, opt);   /* tách đoạn Việt / Anh theo giao diện + môn (learn/voice.js) */
     var t0 = Date.now(), quiet = 0;
-    poll = setInterval(function () { var sp = root.speechSynthesis && root.speechSynthesis.speaking; quiet = sp ? 0 : quiet + 1;
+    poll = setInterval(function () { var sp = root.Voice && root.Voice.speaking ? root.Voice.speaking() : root.speechSynthesis && root.speechSynthesis.speaking; quiet = sp ? 0 : quiet + 1;
       if ((quiet >= 3 && Date.now() - t0 > 1500) || Date.now() - t0 > 40000) { clearInterval(poll); mark(false); if (S.onEnd) S.onEnd(); } }, 500);
   }
   var S = {

@@ -1,8 +1,8 @@
 /* GIỌNG ĐỌC CHUNG cho Học Vui (game học, vườn, kho, ao, nhà). MỘT cửa duy nhất: Voice.say(text, nhân_vật, ngôn_ngữ).
-   Thứ tự: (1) tệp giọng THU SẴN  shared/audio/voice/<nhân_vật>/<mã>.mp3  (giọng thật / giọng AI chất lượng cao, phát offline);
+   Thứ tự: (1) tệp giọng THU SẴN  shared/audio/voice/<en|vi>/<mã>.mp3  (giọng thật / giọng AI chất lượng cao, phát offline);
            (2) nếu chưa có tệp thì dùng giọng máy (speechSynthesis) nhưng CHỌN giọng tốt nhất của máy + chỉnh cao độ/tốc độ riêng từng nhân vật.
    Muốn đổi giọng cho một câu = thả tệp mp3 đúng tên vào thư mục, không sửa code. Danh sách câu cần thu: node scripts/learn/voice-list.js.
-   Mã tệp = Voice.key(nhân_vật, text); tệp thu sẵn phải có trong shared/audio/voice/index.json (node scripts/learn/voice-index.js). Hồ sơ giọng từng nhân vật ở PROFILE (pitch >1 = cao/trẻ con hơn). */
+   Mã tệp = Voice.key(ngôn_ngữ, text), thư mục = en|vi; tệp thu sẵn phải có trong shared/audio/voice/index.json (node scripts/learn/voice-index.js). Hồ sơ giọng từng nhân vật ở PROFILE (pitch >1 = cao/trẻ con hơn). */
 (function (root) {
   "use strict";
   var BASE = (function () { try { var s = document.currentScript && document.currentScript.src; if (s) return s.replace(/learn\/voice\.js.*$/, "shared/audio/voice/"); } catch (e) {} return "/shared/audio/voice/"; })();
@@ -30,11 +30,14 @@
       return a + (b === "B" ? "Em" : "em");
     });
   }
-  function key(who, text) { var s = who + "|" + String(text).replace(/\s+/g, " ").trim(), h = 5381, i; for (i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return h.toString(16); }
+  /* chuẩn hoá để khoá KHÔNG phụ thuộc hoa/thường và dấu câu: "Hello!", "hello?" và "Hello" dùng chung một tệp */
+  function norm(t) { return String(t).toLowerCase().replace(/<[^>]+>/g, " ").replace(/[^\p{L}\p{N}\s'\u2019-]/gu, " ").replace(/\s+/g, " ").trim(); }
+  function key(who, text) { var s = who + "|" + norm(text), h = 5381, i; for (i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return h.toString(16); }
   var ss = root.speechSynthesis, curAudio = null;
   /* chọn giọng máy: dùng chung shared/tts.js (giọng người dùng tự chọn ở voice.html, không thì giọng tốt nhất của máy). Trang nạp voice.js PHẢI nạp shared/tts.js trước. */
   function pickVoice(lang) { return root.NPTTS ? NPTTS.pickVoice(lang) : null; }
-  function stopAudio() { if (curAudio) { try { curAudio.pause(); } catch (e) {} curAudio = null; } }
+  var stoppers = [];   /* mô-đun phụ (voice-parts.js) đăng ký hàm dừng của nó */
+  function stopAudio() { if (curAudio) { try { curAudio.pause(); } catch (e) {} curAudio = null; } stoppers.forEach(function (f) { try { f(); } catch (e) {} }); }
   function stop() { mixId++; machine.seq = (machine.seq | 0) + 1; clearTimeout(machine.t); if (machine.cur) machine.cur.started = true;   /* huỷ cả câu đang chờ/thử lại: không đọc lại câu cũ, câu mới không phải chờ */
     try { if (ss && (ss.speaking || ss.pending)) ss.cancel(); } catch (e) {} stopAudio(); }
   /* giọng máy. QUAN TRỌNG: đọc NGAY trong cú chạm (Safari/iPhone chỉ cho phát trong cú chạm); chỉ hủy giọng đang đọc dở khi THẬT SỰ đang đọc,
@@ -82,16 +85,16 @@
      Chưa có tệp index.json (hoặc câu chưa có trong đó) thì đọc bằng giọng máy NGAY, không đợi tải tệp (đợi tải làm mất cú chạm của bé, giọng máy bị chặn). */
   var EXT = ["mp3", "webm", "m4a"], index = null;
   try { if (root.fetch) root.fetch(BASE + "index.json").then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { index = j && typeof j === "object" ? j : {}; }).catch(function () { index = {}; }); } catch (e) {}
-  var mixId = 0;
+  var mixId = 0, mixLive = 0;
   function say(text, who, lang, opt) { mixId++; say1(text, who, lang, opt); }
   function say1(text, who, lang, opt) {
     who = who || "def"; lang = lang || "vi"; text = String(text || "").trim(); if (!text) return; opt = opt || {};
     if (lang === "en" && onlyVi(text)) lang = "vi";
-    var k = key(who, text), ext = index && index[who + "/" + k];
+    var k = key(lang, text), id = lang + "/" + k, ext = index && index[id];   /* khoá theo (ngôn ngữ, câu): một giọng chung, mọi nhân vật/môn dùng chung tệp */
     stopAudio();
-    if (!ext || EXT.indexOf(ext) < 0) return machine(text, who, lang, opt);
+    if (!ext || EXT.indexOf(ext) < 0) { if (api.tryParts && api.tryParts(text, lang, opt)) return; return machine(text, who, lang, opt); }   /* đề có số: ghép tệp số + khung câu, thiếu mảnh nào thì giọng máy */
     if (ss && (ss.speaking || ss.pending)) { try { ss.cancel(); } catch (e) {} }
-    var a = new Audio(BASE + who + "/" + k + "." + ext); curAudio = a;
+    var a = new Audio(BASE + id + "." + ext); curAudio = a;
     a.onerror = function () { if (curAudio === a) machine(text, who, lang, opt); };
     a.onended = function () { if (opt.done) opt.done(true); };
     var pr = a.play(); if (pr && pr.catch) pr.catch(function () { if (curAudio === a) machine(text, who, lang, opt); });
@@ -143,9 +146,9 @@
     text = String(text || "").trim(); if (!text) return;
     var segs = splitMix(text, lang === "en" ? "en" : "vi");
     if (segs.length < 2 || segs.every(function (x) { return x.l === segs[0].l; })) return say(text, who, segs.length ? segs[0].l : lang, opt);
-    var id = ++mixId, i = 0; opt = opt || {};
+    var id = ++mixId, i = 0; opt = opt || {}; mixLive = id;
     (function next() {
-      if (id !== mixId || i >= segs.length) { if (id === mixId && opt.done) opt.done(true); return; }
+      if (id !== mixId || i >= segs.length) { if (id === mixId) { mixLive = 0; if (opt.done) opt.done(true); } return; }
       var sg = segs[i++], o = {}; for (var k in opt) o[k] = opt[k]; o.done = next;
       say1(sg.t, who, sg.l, o);
     })();
@@ -162,7 +165,12 @@
     if (ui === "en" || who === "tanh") return sayMix(text, who, ui, opt);
     return say(text, who, "vi", opt);
   }
-  var api = { spoken: spoken, speak: speak, sayMix: sayMix, splitMix: splitMix, EXT: EXT, index: function () { return index; }, say: say, stop: stop, key: key, pickVoice: pickVoice, PROFILE: PROFILE, BASE: BASE, voices: function () { return ss ? ss.getVoices() : []; } };
+  /* ĐANG ĐỌC? giọng máy, tệp thu sẵn, các mảnh ghép (voice-parts.js) hoặc cả câu đọc lẫn Việt+Anh đang chạy. Các trang chờ "đọc xong rồi mới ẩn/đóng" PHẢI hỏi hàm này
+     (chỉ hỏi speechSynthesis.speaking thì tệp mp3 không được tính, nên linh vật và chữ bị ẩn khi clip còn đang đọc). */
+  function speaking() {
+    return !!((ss && (ss.speaking || ss.pending)) || (curAudio && !curAudio.paused && !curAudio.ended) || (api.partsPlaying && api.partsPlaying()) || (mixLive && mixLive === mixId));
+  }
+  var api = { speaking: speaking, spoken: spoken, speak: speak, sayMix: sayMix, splitMix: splitMix, EXT: EXT, index: function () { return index; }, say: say, stop: stop, key: key, norm: norm, onStop: function (f) { stoppers.push(f); }, pickVoice: pickVoice, PROFILE: PROFILE, BASE: BASE, voices: function () { return ss ? ss.getVoices() : []; } };
   if (ss && ss.addEventListener) ss.addEventListener("voiceschanged", function () {});
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Voice = api;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -11,15 +11,16 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td,th{padding:8px;bord
 <div class="row"><button class="p" id="go" type="button">▶ Nghe giọng này</button><button id="auto" type="button">🔊 Giọng tự chọn của game</button><button id="rec" type="button">🎙️ Phát tệp thu sẵn</button></div>
 <p id="msg" class="n"></p>
 <h3>Mọi giọng có trên máy này</h3><table><thead><tr><th>Tên</th><th>Ngôn ngữ</th><th>Loại</th></tr></thead><tbody id="tb"></tbody></table>
-</div><script src="../shared/tts.js"></script><script src="voice.js"></script><script>
+</div><script src="../shared/tts.js"></script><script src="voice.js"></script><script src="voice-parts.js"></script><script>
 var $=function(i){return document.getElementById(i)},ss=window.speechSynthesis;
 function list(){var vs=(ss&&ss.getVoices())||[],lg=$("lg").value,pre=lg==="vi"?"vi":"en";$("vo").innerHTML="<option value=''>(tự chọn tốt nhất)</option>"+vs.filter(function(v){return v.lang.toLowerCase().indexOf(pre)===0}).map(function(v){return "<option value='"+v.name+"'>"+v.name+" ("+v.lang+(v.localService?"":", online")+")</option>"}).join("");
 $("tb").innerHTML=vs.map(function(v){return "<tr><td>"+v.name+"</td><td>"+v.lang+"</td><td>"+(v.localService?"trên máy":"online")+"</td></tr>"}).join("")||"<tr><td colspan=3>Máy này chưa có giọng nào.</td></tr>";
 var b=Voice.pickVoice(lg);$("msg").textContent=b?"Game sẽ tự chọn: "+b.name+" ("+b.lang+")":"Máy chưa có giọng "+(lg==="vi"?"tiếng Việt":"tiếng Anh")+" — nên dùng giọng thu sẵn."}
 if(ss){list();ss.onvoiceschanged=list}
-$("lg").onchange=list;$("pi").oninput=function(){$("pv").textContent=this.value};$("ra").oninput=function(){$("rv").textContent=this.value};
+var SMP={vi:$("t").value,en:"Carrot is lost in the forest! Help them find the way home in 5 steps."},cur="vi";
+$("lg").onchange=function(){SMP[cur]=$("t").value;cur=$("lg").value;$("t").value=SMP[cur];list()};$("pi").oninput=function(){$("pv").textContent=this.value};$("ra").oninput=function(){$("rv").textContent=this.value};
 $("who").onchange=function(){var p=Voice.PROFILE[this.value]||Voice.PROFILE.def;$("pi").value=p.pitch;$("ra").value=p.rate;$("pv").textContent=p.pitch;$("rv").textContent=p.rate};
 $("go").onclick=function(){if(!ss)return;ss.cancel();var u=new SpeechSynthesisUtterance($("t").value);u.lang=$("lg").value==="vi"?"vi-VN":"en-US";u.pitch=+$("pi").value;u.rate=+$("ra").value;var n=$("vo").value,v=ss.getVoices().filter(function(x){return x.name===n})[0]||Voice.pickVoice($("lg").value);if(v)u.voice=v;ss.speak(u)};
 $("auto").onclick=function(){Voice.say($("t").value,$("who").value,$("lg").value)};
-$("rec").onclick=function(){var k=Voice.key($("who").value,$("t").value),a=new Audio(Voice.BASE+$("who").value+"/"+k+".mp3");a.onerror=function(){$("msg").textContent="Chưa có tệp thu sẵn cho câu này. Tên tệp cần có: "+$("who").value+"/"+k+".mp3"};a.onplaying=function(){$("msg").innerHTML="<span class=ok>✓ Đang phát tệp thu sẵn</span> "+$("who").value+"/"+k+".mp3"};a.play().catch(function(){})};
+$("rec").onclick=function(){var k=Voice.key($("lg").value,$("t").value),a=new Audio(Voice.BASE+$("lg").value+"/"+k+".mp3");a.onerror=function(){$("msg").textContent="Chưa có tệp thu sẵn cho câu này. Tên tệp cần có: "+$("lg").value+"/"+k+".mp3"};a.onplaying=function(){$("msg").innerHTML="<span class=ok>✓ Đang phát tệp thu sẵn</span> "+$("lg").value+"/"+k+".mp3"};a.play().catch(function(){})};
 </script></body></html>

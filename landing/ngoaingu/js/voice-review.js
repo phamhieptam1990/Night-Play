@@ -1,9 +1,9 @@
 /* Trang nghe thử giọng AI: nạp review/voices/manifest.json (script sinh mẫu), hiện đủ các giọng VieNeu (lọc theo giới tính / vùng / phong cách), mỗi giọng có 1 câu Anh + 1 câu Việt,
    so với giọng máy hiện tại; chọn mức Ổn/Tạm/Không cho từng giọng, lưu vào máy, sao chép bản tổng hợp. Nội bộ. */
-const SET = ["kokoro", "azure"].includes(new URLSearchParams(location.search).get("set")) ? new URLSearchParams(location.search).get("set") : "vieneu";   // ?set=kokoro (Anh) | ?set=azure (có cảm xúc, thử Anh+Việt); mặc định VieNeu
+const SET = ["kokoro", "azure", "hocvui"].includes(new URLSearchParams(location.search).get("set")) ? new URLSearchParams(location.search).get("set") : "vieneu";   // ?set=kokoro (Anh) | ?set=azure (có cảm xúc, thử Anh+Việt); mặc định VieNeu
 const KEY = "ng-voice-review-2" + (SET === "vieneu" ? "" : "-" + SET);
 const LEVELS = [["ok", "Ổn"], ["mid", "Tạm"], ["bad", "Không"]];
-const DIR = { vieneu: "/ngoaingu/review/voices/", kokoro: "/ngoaingu/review/voices-kokoro/", azure: "/ngoaingu/review/voices-azure/" }[SET];
+const DIR = { vieneu: "/ngoaingu/review/voices/", kokoro: "/ngoaingu/review/voices-kokoro/", azure: "/ngoaingu/review/voices-azure/", hocvui: "/ngoaingu/review/voices-hocvui/" }[SET];
 const $ = (id) => document.getElementById(id);
 const mk = (tag, cls, txt) => {
   const e = document.createElement(tag);
