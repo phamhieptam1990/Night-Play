@@ -5,6 +5,7 @@
   if (!root.NPTTS || !root.Voice || root.NPTTS.__voiceBridge) return;
   var orig = root.NPTTS.speak, V = root.Voice;
   root.NPTTS.speak = function (text, o) {
+    if (V.mode && V.mode() === "sys") return orig.apply(this, arguments);   /* người dùng chọn giọng máy */
     try {
       var lang = o && o.lang === "en" ? "en" : "vi", idx = V.index && V.index();
       if (idx && text && idx[lang + "/" + V.key(lang, text)]) { V.say(text, "", lang, { fail: function () {} }); return true; }

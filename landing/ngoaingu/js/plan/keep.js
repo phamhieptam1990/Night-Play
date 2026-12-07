@@ -101,12 +101,17 @@ export function doneCard(c) {
 /* thẻ nhắc học (công tắc + chọn giờ; chỉ dùng được khi đã đăng nhập) */
 export function remind(c) {
   const w = el("section", "pk-remind"),
-    host = el("div", "pk-remind-h");
-  w.append(el("h3", "", c.t("k.remindH")), el("p", "", c.t("k.remindP")), host);
+    head = el("div", "pk-remind-top"),
+    txt = el("div", "pk-remind-t"),
+    host = el("div", "pk-remind-h"),
+    sync = el("div", "pk-sync"),
+    ic = el("span", "pk-remind-ic");
+  ic.appendChild(icon("time", 44));
+  txt.append(el("h3", "", c.t("k.remindH")), el("p", "", c.t("k.remindP")));
+  head.append(ic, txt);
   mountRemindToggle(host, { t: c.t, ui: c.ui });
-  const sync = el("div", "pk-sync");
   mountSyncBadge(sync, { t: c.t, ui: c.ui });
-  w.appendChild(sync);
+  w.append(head, host, sync);
   return w;
 }
 /* sau khi bấm Hoàn thành ngày: chạm mốc thì báo; xong hết lộ trình thì cuộn tới thẻ chúc mừng */

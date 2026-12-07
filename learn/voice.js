@@ -85,18 +85,34 @@
      Chưa có tệp index.json (hoặc câu chưa có trong đó) thì đọc bằng giọng máy NGAY, không đợi tải tệp (đợi tải làm mất cú chạm của bé, giọng máy bị chặn). */
   var EXT = ["mp3", "webm", "m4a"], index = null;
   try { if (root.fetch) root.fetch(BASE + "index.json").then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { index = j && typeof j === "object" ? j : {}; }).catch(function () { index = {}; }); } catch (e) {}
+  /* CHẾ ĐỘ GIỌNG: "rec" = tệp thu sẵn (mặc định), "sys" = giọng máy của thiết bị. Người dùng đổi ở menu ⋯ của Học Vui; lưu localStorage "learn:voice". */
+  function mode() { try { return localStorage.getItem("learn:voice") === "sys" ? "sys" : "rec"; } catch (e) { return "rec"; } }
+  function setMode(m) { try { localStorage.setItem("learn:voice", m === "sys" ? "sys" : "rec"); } catch (e) {} stop(); }
   var mixId = 0, mixLive = 0;
+  /* TẢI SẴN các đoạn của câu đọc lẫn Việt+Anh: mọi đoạn bắt đầu tải cùng lúc ngay khi bé chạm, đoạn sau đã sẵn sàng khi đoạn trước đọc xong (trước đây mỗi đoạn mới bắt đầu tải khi tới lượt nên chậm) */
+  var pre = {};
+  function preload(text, lang) {
+    text = String(text || "").trim(); if (!text || !index || mode() === "sys") return;
+    if (lang === "en" && onlyVi(text)) lang = "vi";
+    var id = lang + "/" + key(lang, text), ext = index[id];
+    if (!ext || EXT.indexOf(ext) < 0 || pre[id]) return;
+    try { var a = new Audio(); a.preload = "auto"; a.src = BASE + id + "." + ext; pre[id] = a; } catch (e) {}
+  }
   function say(text, who, lang, opt) { mixId++; say1(text, who, lang, opt); }
   function say1(text, who, lang, opt) {
     who = who || "def"; lang = lang || "vi"; text = String(text || "").trim(); if (!text) return; opt = opt || {};
     if (lang === "en" && onlyVi(text)) lang = "vi";
     var k = key(lang, text), id = lang + "/" + k, ext = index && index[id];   /* khoá theo (ngôn ngữ, câu): một giọng chung, mọi nhân vật/môn dùng chung tệp */
     stopAudio();
+    if (mode() === "sys") return machine(text, who, lang, opt);   /* người dùng chọn giọng máy */
     if (!ext || EXT.indexOf(ext) < 0) { if (api.tryParts && api.tryParts(text, lang, opt)) return; return machine(text, who, lang, opt); }   /* đề có số: ghép tệp số + khung câu, thiếu mảnh nào thì giọng máy */
     if (ss && (ss.speaking || ss.pending)) { try { ss.cancel(); } catch (e) {} }
-    var a = new Audio(BASE + id + "." + ext); curAudio = a;
+    var a = pre[id] || new Audio(BASE + id + "." + ext); delete pre[id]; curAudio = a;   /* mảnh đã tải sẵn (preload) thì phát ngay */
     a.onerror = function () { if (curAudio === a) machine(text, who, lang, opt); };
-    a.onended = function () { if (opt.done) opt.done(true); };
+    var fired = false, iv = 0, fin = function () { if (fired) return; fired = true; clearInterval(iv); if (opt.done) opt.done(true); };
+    a.onended = fin;
+    /* đoạn GIỮA của câu đọc lẫn: báo xong sớm ~90 ms trước cuối (đuôi clip chỉ còn khoảng lặng + đệm mp3) để đoạn kế vào liền, không có nhịp chờ khi đổi giọng */
+    if (opt.early) iv = setInterval(function () { if (curAudio !== a) return clearInterval(iv); if (a.duration && isFinite(a.duration) && a.duration - a.currentTime < 0.09) fin(); }, 25);
     var pr = a.play(); if (pr && pr.catch) pr.catch(function () { if (curAudio === a) machine(text, who, lang, opt); });
   }
 
@@ -147,9 +163,10 @@
     var segs = splitMix(text, lang === "en" ? "en" : "vi");
     if (segs.length < 2 || segs.every(function (x) { return x.l === segs[0].l; })) return say(text, who, segs.length ? segs[0].l : lang, opt);
     var id = ++mixId, i = 0; opt = opt || {}; mixLive = id;
+    pre = {}; segs.slice(0, 8).forEach(function (sg) { preload(sg.t, sg.l); });
     (function next() {
       if (id !== mixId || i >= segs.length) { if (id === mixId) { mixLive = 0; if (opt.done) opt.done(true); } return; }
-      var sg = segs[i++], o = {}; for (var k in opt) o[k] = opt[k]; o.done = next;
+      var sg = segs[i++], o = {}; for (var k in opt) o[k] = opt[k]; o.done = next;; o.early = i < segs.length;
       say1(sg.t, who, sg.l, o);
     })();
   }
@@ -170,7 +187,7 @@
   function speaking() {
     return !!((ss && (ss.speaking || ss.pending)) || (curAudio && !curAudio.paused && !curAudio.ended) || (api.partsPlaying && api.partsPlaying()) || (mixLive && mixLive === mixId));
   }
-  var api = { speaking: speaking, spoken: spoken, speak: speak, sayMix: sayMix, splitMix: splitMix, EXT: EXT, index: function () { return index; }, say: say, stop: stop, key: key, norm: norm, onStop: function (f) { stoppers.push(f); }, pickVoice: pickVoice, PROFILE: PROFILE, BASE: BASE, voices: function () { return ss ? ss.getVoices() : []; } };
+  var api = { mode: mode, setMode: setMode, speaking: speaking, spoken: spoken, speak: speak, sayMix: sayMix, splitMix: splitMix, EXT: EXT, index: function () { return index; }, say: say, stop: stop, key: key, norm: norm, onStop: function (f) { stoppers.push(f); }, pickVoice: pickVoice, PROFILE: PROFILE, BASE: BASE, voices: function () { return ss ? ss.getVoices() : []; } };
   if (ss && ss.addEventListener) ss.addEventListener("voiceschanged", function () {});
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Voice = api;
 })(typeof window !== "undefined" ? window : globalThis);

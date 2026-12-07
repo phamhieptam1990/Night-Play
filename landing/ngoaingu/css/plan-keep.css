@@ -20,9 +20,6 @@
 .pk-done h3 { margin: 4px 0 0; font-size: 22px; color: var(--ink); }
 .pk-done p { margin: 0; color: var(--ink2); }
 .pk-done-b { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 10px; }
-.pk-remind { margin: 18px 0 0; padding: 16px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); }
-.pk-remind h3 { margin: 0 0 4px; font-size: 17px; color: var(--ink); }
-.pk-remind p { margin: 0 0 10px; font-size: 14px; color: var(--ink2); }
 .pk-pop { position: sticky; top: 8px; z-index: 5; margin: 0 0 12px; padding: 12px 16px; border-radius: 14px; background: var(--accent); color: var(--on-accent);
   font-weight: 800; text-align: center; animation: pk-in 0.35s ease; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); }
 @keyframes pk-in { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
@@ -38,4 +35,34 @@
 .pk-rev-s { all: unset; cursor: pointer; display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--ink); }
 .pk-rev-s:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
 .pk-rev-l small { display: block; margin-left: 28px; color: var(--ink2); }
-.pk-sync { margin-top: 10px; }
+/* thẻ nhắc học: đầu thẻ (biểu tượng + tiêu đề), khung công tắc riêng, dải đồng bộ cách bằng đường kẻ */
+.pk-remind { margin: 18px 0 0; padding: 16px; border-radius: 16px; background: var(--np-card, var(--panel)); border: 1px solid var(--np-edge, var(--line));
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 12%, transparent); display: grid; gap: 14px; }
+.pk-remind-top { display: flex; align-items: center; gap: 14px; }
+.pk-remind-ic { flex: none; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 16px; background: color-mix(in srgb, var(--accent) 14%, var(--panel)); }
+.pk-remind-t h3 { margin: 0 0 2px; font-size: 18px; color: var(--ink); }
+.pk-remind-t p { margin: 0; font-size: 14px; line-height: 1.4; color: var(--ink2); }
+.pk-remind-h { padding: 12px 14px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); }
+.pk-remind-h .ng-remind-row { justify-content: space-between; gap: 12px; }
+.pk-remind-h .ng-remind-row > span { flex: 1 1 auto; font-weight: 700; }
+/* công tắc kiểu bật/tắt thay cho ô tích */
+.pk-remind-h .ng-remind-sw { appearance: none; -webkit-appearance: none; width: 48px; height: 28px; border-radius: 999px; background: var(--line); position: relative; order: 2; transition: background 0.2s; }
+.pk-remind-h .ng-remind-sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); transition: transform 0.2s; }
+.pk-remind-h .ng-remind-sw:checked { background: var(--accent); }
+.pk-remind-h .ng-remind-sw:checked::after { transform: translateX(20px); }
+.pk-remind-h .ng-remind-sw:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pk-remind-h .ng-remind-hour { order: 1; }
+.pk-remind-h .ng-remind-row + .ng-remind-note { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.pk-sync { padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink2); }
+@media (max-width: 480px) { .pk-remind-ic { width: 48px; height: 48px; } .pk-remind-t h3 { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .pk-remind-h .ng-remind-sw, .pk-remind-h .ng-remind-sw::after { transition: none; } }
+/* trạng thái CHƯA đăng nhập: lời mời bên trái, nút Đăng nhập nổi bật bên phải (màn hẹp: xếp dọc, nút full chiều ngang) */
+.pk-remind-h .ng-remind:not(:has(.ng-remind-row)) { flex-direction: row; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.pk-remind-h .ng-remind:not(:has(.ng-remind-row)) .ng-remind-note { flex: 1 1 220px; font-size: 14px; }
+.pk-remind-h .ng-remind-link { align-self: center; flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 12px;
+  background: var(--accent); color: var(--on-accent); font-weight: 800; box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 60%, #000); transition: transform 0.12s, box-shadow 0.12s; }
+.pk-remind-h .ng-remind-link:hover { transform: translateY(-1px); }
+.pk-remind-h .ng-remind-link:active { transform: translateY(3px); box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 60%, #000); }
+.pk-remind-h .ng-remind-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 480px) { .pk-remind-h .ng-remind:not(:has(.ng-remind-row)) .ng-remind-link { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .pk-remind-h .ng-remind-link { transition: none; } }
