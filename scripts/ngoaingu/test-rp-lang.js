@@ -63,7 +63,7 @@ const VI_REPLY = "Tuyệt vời! Bạn gọi món rất tốt. Bạn thử nói 
   r = await call("/api/roleplay/turn", { scenarioId: "restaurant", lang: "en", level: "A2", ui: "en" });
   t("mở đầu A2 + giao diện EN: chỉ tiếng Anh", r.status === 200 && !/[ạảãàáăâêôơưđ]/i.test(r.body.reply));
   r = await call("/api/roleplay/turn", { scenarioId: "free-chat", lang: "en", level: "A2", ui: "vi" });
-  t("trò chuyện tự do A2 + VI: menu mở đầu có tiếng Việt", /Buddy/.test(r.body.reply) && /Bạn muốn làm gì/.test(r.body.reply), r.body.reply);
+  t("trò chuyện tự do A2 + VI: menu mở đầu có tiếng Việt", /Bubi/.test(r.body.reply) && /Bạn muốn làm gì/.test(r.body.reply), r.body.reply);
 
   /* 5. bộ lọc tiếng Việt có dấu */
   for (const ok of ["Hôm nay bạn ngủ ngon không?", "Con cá này rất lớn", "Hãy nói từ từ nhé", "Tôi muốn uống một lon nước", "Tôi có một con chó rất dễ thương", "Bạn nói rất tốt, cứ thử nữa nhé"])

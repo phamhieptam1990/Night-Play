@@ -75,7 +75,6 @@ export async function mountVocab(root, T, ui, opts) {
     const keep = inp.placeholder;
     mic.classList.add("rec");
     stopMic = Speech.listen(S.filter === "all" ? "en" : S.filter, {
-      mixed: S.filter === "all",   // tìm từ không chọn ngôn ngữ: Whisper tự nhận (Việt/Anh/Nhật/Hàn)
       onText: (x) => {
         inp.value = x.replace(/[.。!?？！]+$/, "").trim();
         clr.hidden = !inp.value;

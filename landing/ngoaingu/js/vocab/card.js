@@ -176,8 +176,7 @@ export function card(e, ctx, opts) {
   meter.hidden = true;
   meter.appendChild(mi);
   if (!Speech.canListen()) {
-    mic.disabled = true;
-    mic.title = t("noMic");
+    mic.hidden = true;
   }
   mic.onclick = () => {
     note.hidden = false;
@@ -198,7 +197,6 @@ export function card(e, ctx, opts) {
         note.textContent = k === "denied" ? t("micDenied") : t("nospeech");
       },
       onEnd: () => {
-        mic.disabled = !Speech.canListen();
         mic.classList.remove("rec");
       },
     });

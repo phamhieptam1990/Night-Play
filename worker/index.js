@@ -37,8 +37,8 @@ export default {
       const it = r.stream[Symbol.asyncIterator](), enc = new TextEncoder();
       const body = new ReadableStream({
         async pull(c) {
-          try { const n = await it.next(); if (n.done) c.close(); else c.enqueue(enc.encode(n.value)); }
-          catch (e) { try { c.enqueue(enc.encode("event: error\ndata: {\"fallback\":true,\"error\":\"ai_failed\"}\n\n")); c.close(); } catch (x) {} }
+          try { const n = await it.next(); if (n.done) c.close(); else c.enqueue(typeof n.value === "string" ? enc.encode(n.value) : n.value); }   // chuỗi (SSE) hoặc byte (âm thanh roleplay/tts)
+          catch (e) { try { if (/audio/.test(r.type || "")) c.close(); else { c.enqueue(enc.encode("event: error\ndata: {\"fallback\":true,\"error\":\"ai_failed\"}\n\n")); c.close(); } } catch (x) {} }
         },
         cancel() {   // khách ngắt: huỷ ngay fetch Anthropic (it.return() có thể xếp hàng chờ nếu generator đang await)
           try { if (r.cancel) r.cancel(); } catch (e) {}
@@ -47,6 +47,7 @@ export default {
       });
       return new Response(body, { status: r.status, headers: { ...JSON_H, "Content-Type": r.type || "text/event-stream", "Cache-Control": "no-cache, no-store, no-transform", "X-Accel-Buffering": "no" } });
     }
+    if (r.body instanceof Uint8Array) return new Response(r.body, { status: r.status, headers: { ...JSON_H, "Content-Type": r.type || "application/octet-stream" } });   // âm thanh (roleplay/tts)
     return new Response(r.type ? String(r.body) : JSON.stringify(r.body), { status: r.status, headers: { ...JSON_H, "Content-Type": r.type || JSON_H["Content-Type"] } });
   }
 };

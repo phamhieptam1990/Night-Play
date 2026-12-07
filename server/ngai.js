@@ -57,7 +57,12 @@ module.exports = function install(d) {
     if (!on()) return off();
     return out(200, { on: true, plans: Object.keys(PLANS_NGAI).map(id => ({ id, ...PLANS_NGAI[id] })) });
   });
-  return { PLANS_NGAI, isNgaiPlan, minutesOfPlan, plans: () => PLANS_NGAI, grant, stateOf, passRoute, minutesOf, on };
+  /* mã người dùng của gói AI (để đếm hạn mức theo TÀI KHOẢN, vd. STT đa ngôn ngữ); "" nếu không có gói hợp lệ. Không ném lỗi. */
+  async function userOf(headers) {
+    if (!on()) return "";
+    try { const t = readToken(bearerOf(headers), "ngai"); return t && (await deviceVerdict(t, null)) === "ok" && (await stateOf(t.u)).minutes > 0 ? String(t.u) : ""; } catch (e) { return ""; }
+  }
+  return { PLANS_NGAI, isNgaiPlan, minutesOfPlan, plans: () => PLANS_NGAI, grant, stateOf, passRoute, minutesOf, userOf, on };
 };
 module.exports.PLANS_NGAI = PLANS_NGAI;
 module.exports.minutesOfPlan = minutesOfPlan;

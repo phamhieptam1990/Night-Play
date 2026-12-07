@@ -21,7 +21,7 @@ globalThis.localStorage = { _: {}, getItem(k) { return this._[k] || null; }, set
   t("chào: hello / Hi there! / good morning / Hey Quinn", hit("Hello", "greet") && hit("Hi there!", "greet") && hit("Good morning.", "greet") && hit("hey quinn", "greet"));
   t("cảm ơn: thanks / Thank you very much / thanks a lot", hit("Thanks", "thanks") && hit("Thank you very much.", "thanks") && hit("OK, thanks a lot!", "thanks"));
   t("How are you? (cả 'how's it going')", hit("How are you?", "how") && hit("How's it going?", "how") && hit("how are you today", "how"));
-  t("hỏi tên: what's your name / Who are you? → xưng đúng tên linh vật (Quinn)", /Quinn/.test(I("What's your name?").reply) && hit("Who are you?", "nameAsk") && !/Buddy/.test(I("what is your name please").reply));
+  t("hỏi tên: what's your name / Who are you? → xưng đúng tên linh vật (Quinn)", /Quinn/.test(I("What's your name?").reply) && hit("Who are you?", "nameAsk") && !/Bubi/.test(I("what is your name please").reply));
   t("tạm biệt kết thúc phiên (done=true)", I("Bye!").done === true && I("See you later").done === true && I("Good night").done === true);
   t("nice to meet you (too) / xin lỗi", hit("Nice to meet you too", "niceMeet") && hit("I'm sorry", "apology"));
   t("'my name is X' → không lặp tên thật, nhắc dùng biệt danh", /nickname/.test(I("My name is Hiep").reply) && !/Hiep/.test(I("My name is Hiep").reply));

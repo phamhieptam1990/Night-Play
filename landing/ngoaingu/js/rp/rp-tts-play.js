@@ -1,0 +1,153 @@
+/* GIỌNG ĐỌC STREAM TỪ MÁY CHỦ (Kokoro tiếng Anh + VieNeu tiếng Việt qua /api/roleplay/tts), có dự phòng giọng máy. rp-voice.js dùng speak() ở đây thay cho Speech.speak.
+   - Mỗi câu = một Clip: tải PCM 16-bit 24 kHz theo MẨU (mẩu đầu tới là phát ngay bằng WebAudio, các mẩu sau nối liền không khe).
+   - prefetch(text, lang): xin clip ngay khi câu vào hàng đợi → câu sau đã có sẵn âm thanh khi câu trước đọc xong. Cache theo (tiếng+giọng+chữ), tối đa 24 clip.
+   - Dự phòng: chưa có mẩu nào sau 4,5 s / lỗi trước khi có tiếng / AudioContext bị chặn → Speech.speak (giọng máy) NGAY. Lỗi liên tiếp 3 lần hoặc máy chủ báo không có giọng → tắt 5 phút.
+   - stop(): dừng phát, HUỶ các clip đang tải dở (huỷ cả kết nối tới máy chủ giọng). */
+import * as Speech from "../learn/speech.js";
+import { streamBinary, getJson } from "./rp-api.js";
+import { getPersona } from "./rp-persona.js";
+import { chosen } from "./rp-voice-pick.js";
+import { voiceSegs } from "./rp-tags.js";
+import { segments } from "./rp-lang-seg.js";   // bé tự chọn giọng (ưu tiên hơn giọng gán theo linh vật)
+
+/* giọng theo tính cách (bảng giọng đã duyệt: docs/PLAN-NGOAINGU-TTS-GIONG-THAT.md mục 2); tiếng Việt: nữ Trúc Ly, nam theo VI_MALE */
+const EN = { buddy: "af_heart", "cafe-order": "af_bella", "new-friend": "am_fenrir", "lost-toy": "af_sarah", "shop-clothes": "bf_alice", "ask-way": "am_adam", "pet-shop": "am_liam", "school-lunch": "af_sarah", "rainy-day": "am_liam" };
+const VI_FEMALE = { "cafe-order": "Mỹ Duyên", "lost-toy": "Thùy Dung", "shop-clothes": "Kim Thanh", "school-lunch": "Thục Đoan" };   // còn lại (Bubi) = Trúc Ly
+const VI_MALE = { "new-friend": "Hải Đăng", "ask-way": "Quốc Tuấn", "pet-shop": "Thái Sơn", "rainy-day": "Hải Đăng" };   // giọng nam tiếng Việt chủ site chọn: Hải Đăng, Quốc Tuấn, Thái Sơn
+export const voiceFor = (lang, persona) => {
+  const mine = chosen(lang);
+  if (mine) return mine;
+  const p = persona === undefined ? getPersona() : persona;
+  return lang === "vi" ? VI_MALE[p] || VI_FEMALE[p] || "Trúc Ly" : EN[p] || EN.buddy;
+};
+const SR = 24000, WAIT = 4500, MAX = 48;
+let avail = null, off = 0, fails = 0, gen = 0, cur = null, ctx = null;
+const cache = new Map();   // key → Clip
+const usable = (lang) => !!(typeof window !== "undefined" && (window.AudioContext || window.webkitAudioContext) && (lang === "en" || lang === "vi") && Date.now() > off);
+const bad = () => { if (++fails >= 3) { off = Date.now() + 300000; fails = 0; } };
+const audio = () => ctx || (ctx = new (window.AudioContext || window.webkitAudioContext)());
+async function status() {
+  if (avail === null) avail = getJson("tts/status").then((j) => !!(j && j.tts), () => false);
+  const ok = await avail;
+  if (!ok) off = Date.now() + 300000;
+  return ok;
+}
+
+/* một câu đang tải/đã tải: bufs = các mẩu Float32; subs = người đang nghe mẩu mới */
+class Clip {
+  constructor() { this.bufs = []; this.subs = new Set(); this.done = false; this.err = false; this.carry = null; this.keep = false; this.ctl = new AbortController(); }
+  push(u8) {
+    if (this.carry) { const m = new Uint8Array(this.carry.length + u8.length); m.set(this.carry); m.set(u8, this.carry.length); u8 = m; this.carry = null; }
+    if (u8.length % 2) { this.carry = u8.slice(-1); u8 = u8.subarray(0, u8.length - 1); }
+    if (!u8.length) return;
+    const n = u8.length / 2, f = new Float32Array(n), dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+    for (let i = 0; i < n; i++) f[i] = dv.getInt16(i * 2, true) / 32768;
+    this.bufs.push(f);
+    this.subs.forEach((fn) => fn());
+  }
+  finish(err) { this.done = true; this.err = err; this.subs.forEach((fn) => fn()); }
+  abort() { if (!this.done) { this.ctl.abort(); this.finish(true); } }
+}
+function clip(text, lang, keep) {
+  const key = lang + "|" + voiceFor(lang) + "|" + text;
+  let c = cache.get(key);
+  if (c && c.done && c.err) { cache.delete(key); c = null; }
+  if (c && keep) c.keep = true;
+  if (!c) {
+    c = new Clip();
+    c.keep = !!keep;   // keep: câu đệm/đáp án dự kiến → KHÔNG bị huỷ khi dừng lượt
+    cache.set(key, c);
+    const mine = c;
+    status().then((ok) => (ok ? streamBinary("tts", { text, lang, voice: voiceFor(lang) }, { signal: mine.ctl.signal, onChunk: (u) => mine.push(u) }).then(() => (fails = 0, mine.finish(false))) : mine.finish(true)))
+      .catch(() => { if (!mine.ctl.signal.aborted) bad(); mine.finish(true); });
+    if (cache.size > MAX) { const k = cache.keys().next().value; cache.get(k).abort(); cache.delete(k); }
+  }
+  return c;
+}
+export function prefetch(text, lang, keep) { if (usable(lang) && text && text.length <= 300) { kickWarm(); clip(text, lang, keep); } }
+/* tải sẵn các đoạn của CẢ MỘT câu trả lời dự kiến (đường nhanh theo kịch bản: biết trước AI sẽ nói gì) */
+export function prefetchReply(text, target) { voiceSegs(text, { stack: [], seen: false }, target || "en", segments).forEach((s) => prefetch(s.text, s.lang, true)); }
+/* clip đã có mẩu âm thanh đầu → phát gần như tức thì */
+export const isReady = (text, lang) => { const c = cache.get(lang + "|" + voiceFor(lang) + "|" + text); return !!(c && c.bufs.length); };
+/* giọng máy chủ đang dùng được (chưa tắt, chưa biết là không có) → các câu đệm chưa tải sẵn thì BỎ QUA thay vì đọc giọng máy lệch giọng */
+export const serverOn = (lang) => { if (avail === null) status(); return usable(lang) && avail !== false; };
+/* khởi động nóng các câu đệm cho giọng hiện tại (danh sách do rp-react.js đăng ký): tải TUẦN TỰ, chậm rãi, để không chen câu đang đọc */
+let listFn = null, warmedFor = "", warmGen = 0;
+export const setWarmList = (f) => { listFn = f; };
+function kickWarm(delay) {
+  const id = voiceFor("en") + "|" + voiceFor("vi");
+  if (!listFn || warmedFor === id) return;
+  warmedFor = id;   // đổi giọng → bộ câu đệm của giọng mới được tải lại (vòng tải cũ tự dừng)
+  setTimeout(() => warm(listFn()), delay === undefined ? 1500 : delay);
+}
+export async function warm(items) {
+  const my = ++warmGen;
+  if (!(await status())) return;
+  for (const [text, lang] of items) {
+    if (my !== warmGen || !usable(lang)) break;
+    const c = clip(text, lang, true);
+    await new Promise((res) => { if (c.done) return res(); const f = () => { if (c.done) { c.subs.delete(f); res(); } }; c.subs.add(f); });
+    await new Promise((r) => setTimeout(r, 250));
+  }
+}
+/* màn chào: bắt đầu tải NGAY và đợi tới khi có ít nhất `min` câu đệm sẵn (hoặc hết `ms`, hoặc không có giọng máy chủ) rồi mới coi là xong; phần còn lại tải tiếp nền */
+export function warmNow(min, ms) {
+  const t0 = Date.now();
+  return new Promise((res) => {
+    const tick = async () => {
+      if (!listFn || !usable("en") || !(await status())) return res();
+      kickWarm(0);
+      const items = listFn(), n = items.filter(([t, l]) => isReady(t, l)).length;
+      if (n >= Math.min(min || 6, items.length) || Date.now() - t0 > (ms || 25000)) return res();
+      setTimeout(tick, 300);
+    };
+    tick();
+  });
+}
+export function stop() {
+  gen++;
+  if (cur) { cur(); cur = null; }
+  for (const [k, c] of cache) if (!c.done && !c.keep) { c.abort(); cache.delete(k); }   // huỷ cả kết nối tới máy chủ giọng
+}
+
+/* cùng chữ ký Speech.speak(text, lang, {rate, pitch, onstart, onboundary, onend}) → true nếu đã nhận lệnh đọc */
+export function speak(text, lang, o) {
+  o = o || {};
+  if (!usable(lang) || text.length > 300) return Speech.speak(text, lang, o);
+  kickWarm();
+  if (cur) { cur(); cur = null; }   // như cancel() của giọng máy: câu mới cắt câu/đệm đang phát (không chồng tiếng)
+  const my = ++gen, c = clip(text, lang), rate = Math.max(0.5, Math.min(1.5, o.rate || 1));
+  let mode = "wait", done = false, idx = 0, at = 0, started = false, srcs = [];
+  const fin = () => { if (!done) { done = true; c.subs.delete(sched); o.onend && o.onend(); } };
+  const fall = () => { if (mode === "fb") return; mode = "fb"; c.subs.delete(sched); stopSrc(); if (!Speech.speak(text, lang, o)) fin(); };
+  const stopSrc = () => { srcs.forEach((s) => { try { s.onended = null; s.stop(); } catch (e) {} }); srcs = []; };
+  const check = () => { if (c.done && idx >= c.bufs.length && !srcs.length) (c.err && !started ? fall() : fin()); };
+  function sched() {
+    if (my !== gen || mode === "fb") return;
+    const a = audio();
+    while (idx < c.bufs.length) {
+      const f = c.bufs[idx++], b = a.createBuffer(1, f.length, SR);
+      b.copyToChannel(f, 0);
+      const s = a.createBufferSource();
+      s.buffer = b;
+      s.playbackRate.value = rate;
+      s.connect(a.destination);
+      const t = Math.max(a.currentTime + 0.04, at);
+      s.start(t);
+      at = t + f.length / SR / rate;
+      if (!started) { started = true; mode = "play"; clearTimeout(wait); setTimeout(() => my === gen && o.onstart && o.onstart(), Math.max(0, (t - a.currentTime) * 1000)); }
+      srcs.push(s);
+      s.onended = () => { srcs = srcs.filter((x) => x !== s); if (my === gen) check(); };
+    }
+    check();
+  }
+  const wait = setTimeout(() => { if (mode === "wait" && !started) { bad(); c.abort(); fall(); } }, WAIT);
+  cur = () => { clearTimeout(wait); c.subs.delete(sched); stopSrc(); mode = "fb"; };
+  try {
+    const a = audio();
+    a.resume().then(() => { if (a.state !== "running" && my === gen && !started) fall(); }, () => my === gen && !started && fall());
+  } catch (e) { return Speech.speak(text, lang, o); }
+  c.subs.add(sched);
+  sched();
+  return true;
+}

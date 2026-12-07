@@ -52,3 +52,11 @@ html .rp-call .rp-sheet .rp-tip span { font-size: calc(13px * var(--rp-fs, 1)); 
 .rps-k .rps-t.hl, .rps-k .rps-t.hl.rd, .rps-pg.rps-rest .rps-t.hl { color: #ffe27a; }
 .rps-k .rps-t.hl.on { color: #fff3b8; }
 html .rp-call .rp-sheet .rp-tip b, html .rp-end .rp-best b, html .rp-end .rp-word b { color: #ffe27a; }
+/* chọn giọng nói (rp-voice-pick.js): cùng kiểu hàng với chỉnh cỡ chữ */
+.rp-vp { cursor: pointer; }
+.rp-vp-sel { all: unset; box-sizing: border-box; flex: none; max-width: 46%; min-height: 34px; padding: 0 28px 0 12px; border-radius: 12px; cursor: pointer; color: #fff; font: 700 13px/34px var(--font); background: rgba(255, 255, 255, 0.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center; }
+.rp-vp-sel option { color: #222; }
+/* hàng bật/tắt "Tự gửi khi mình dừng nói" (menu ⋯) */
+button.rp-as { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 0 10px 0 8px; color: #fff; font: 700 14px/1.2 var(--font); cursor: pointer; }
+.rp-as-v { flex: none; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); font-size: 12px; }
+.rp-as[aria-checked="true"] .rp-as-v { background: #2fbf71; }

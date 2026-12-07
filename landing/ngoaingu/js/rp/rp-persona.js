@@ -4,9 +4,9 @@ import { el } from "../learn/ui-parts.js";
 import { speak } from "../learn/speech.js";
 import { SPARK } from "./rp-svg.js";
 const KEY = "ng-rp-persona";
-/* [id, Việt, Anh, TÊN]: 9 bạn Mực Tí (họ Mực Tí), tên ngắn dễ đọc cho người học tiếng Anh. "Thân thiện" tên Buddy vì trò chuyện tự do của AI cũng xưng Buddy. */
+/* [id, Việt, Anh, TÊN]: 9 bạn Mực Tí (họ Mực Tí), tên ngắn dễ đọc cho người học tiếng Anh. "Thân thiện" tên Bubi vì trò chuyện tự do của AI cũng xưng Bubi. */
 export const PERSONAS = [
-  ["buddy", "Thân thiện", "Friendly", "Buddy"],
+  ["buddy", "Thân thiện", "Friendly", "Bubi"],
   ["cafe-order", "Vui vẻ", "Cheerful", "Sunny"],
   ["new-friend", "Tò mò", "Curious", "Quinn"],
   ["lost-toy", "Quan tâm", "Caring", "Momo"],
@@ -18,7 +18,7 @@ export const PERSONAS = [
 ];
 /* câu chào ngắn của từng tính cách, đọc thành tiếng khi chạm avatar ở màn chào (cần thao tác người dùng nên không bị chặn autoplay) */
 const HELLO = {
-  buddy: "Hi! I'm Buddy. Let's chat!",
+  buddy: "Hi! I'm Bubi. Let's chat!",
   "cafe-order": "Hey hey! I'm Sunny, and I'm so happy to see you!",
   "new-friend": "Oh, hi! I'm Quinn. Tell me, what are you into?",
   "lost-toy": "Hello, I'm Momo, and I'm here for you. How are you today?",

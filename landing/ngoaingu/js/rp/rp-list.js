@@ -25,7 +25,7 @@ export function sceneList(o) {
     more = el("button", "ng-btn rp-more"),
     sr = el("input", "st-search rp-search"),
     cnt = el("p", "ng-hint rp-count");
-  free.querySelector("small").textContent = ai === false ? t("rp.freeNeedAi") : ui === "vi" ? t("rp.freeDesc") : "Pick any friendly topic and talk with Buddy.";
+  free.querySelector("small").textContent = ai === false ? t("rp.freeNeedAi") : ui === "vi" ? t("rp.freeDesc") : "Pick any friendly topic and talk with Bubi.";
   const badge = el("span", "rp-badge", t("rp.needAi"));
   free.appendChild(badge);
   badge.hidden = ai !== false;

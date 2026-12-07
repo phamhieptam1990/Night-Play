@@ -78,9 +78,9 @@ module.exports = async function run(t) {
   t("persona: tên ngoài danh sách bị bỏ (không chèn vào prompt)", !/Evil|Your name is/.test(JSON.stringify(seen.system)));
   const op = await mk(mkStream(J({ reply: "x" })))({ scenarioId: "free-chat", persona: "Misty", ui: "vi", level: "A2", userText: "" });
   const opBody = typeof op.body === "string" ? JSON.parse(op.body) : op.body;
-  t("persona: câu chào tự do xưng đúng tên linh vật (Misty, không phải Buddy)", opBody && /Misty/.test(opBody.reply) && !/Buddy/.test(opBody.reply), JSON.stringify(opBody));
+  t("persona: câu chào tự do xưng đúng tên linh vật (Misty, không phải Bubi)", opBody && /Misty/.test(opBody.reply) && !/Bubi/.test(opBody.reply), JSON.stringify(opBody));
   const Pp = require("../../server/roleplay-prompts");
-  t("persona: PERSONA_NAMES khớp 9 tên linh vật", ["Buddy", "Sunny", "Quinn", "Momo", "Vivi", "Zippy", "Jojo", "Cocoa", "Misty"].every((n) => Pp.PERSONA_NAMES.includes(n)) && Pp.PERSONA_NAMES.length === 9);
+  t("persona: PERSONA_NAMES khớp 9 tên linh vật", ["Bubi", "Sunny", "Quinn", "Momo", "Vivi", "Zippy", "Jojo", "Cocoa", "Misty"].every((n) => Pp.PERSONA_NAMES.includes(n)) && Pp.PERSONA_NAMES.length === 9);
 
   /* 1d. TỐC ĐỘ: các việc I/O trước khi gọi AI chạy SONG SONG. Mỗi việc (kiểm phiên, hạn mức giờ/ngày, ngân sách, số phút của gói) giả 60 ms:
      tuần tự ≥ 5 × 60 = 300 ms; bố cục 3 vòng ≈ 180 ms. Đo thời gian từ lúc vào route tới lúc gọi llmStream. */

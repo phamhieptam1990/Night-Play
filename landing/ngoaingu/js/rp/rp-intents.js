@@ -69,7 +69,7 @@ const lastAi = (h) => { for (let i = (h || []).length - 1; i >= 0; i--) if (h[i]
 export function intentReply(said, ctx = {}, rnd = Math.random) {
   const s = norm(said);
   if (!s || s.split(" ").length > 9) return null;   // dài: gần như chắc có nội dung thật → AI
-  const last = lastAi(ctx.history), name = ctx.persona || "Buddy";
+  const last = lastAi(ctx.history), name = ctx.persona || "Bubi";
   const beginner = ctx.ui === "vi" && (ctx.level === "A1" || ctx.level === "A2");
   for (const it of INTENTS) {
     if (!it.re.test(s)) continue;

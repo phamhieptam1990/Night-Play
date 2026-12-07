@@ -16,3 +16,4 @@ landing/ngoaingu/review/voice/
 landing/ngoaingu/review/voices/
 landing/ngoaingu/review/voices-kokoro/
 landing/ngoaingu/review/voices-azure/
+tts-server/.venv/

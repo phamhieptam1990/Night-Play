@@ -1,4 +1,4 @@
-/* Trang "Học thử ngay": vào THẲNG màn gọi AI (trò chuyện tự do với bạn Buddy), không màn chọn. Tình huống là tuỳ chọn (nút "Tình huống" trong màn gọi);
+/* Trang "Học thử ngay": vào THẲNG màn gọi AI (trò chuyện tự do với bạn Bubi), không màn chọn. Tình huống là tuỳ chọn (nút "Tình huống" trong màn gọi);
    deep link: ?s=<id kho> vào thẳng một tình huống, ?pick=1 mở sẵn danh sách. Khi AI không dùng được: vẫn trong màn gọi, tự chạy một tình huống kịch bản của kho (chế độ cơ bản). */
 import { loadScenes, freeSit, FREE } from "./rp/rp-scenes.js";
 import { loadError } from "./loader.js";
@@ -16,6 +16,7 @@ import { sync as syncMemory } from "./rp/rp-memory.js";
 import { ensure as ensureSession } from "./rp/rp-session.js";
 import { post, postStream } from "./rp/rp-api.js";
 import { withFast, withStats } from "./rp/rp-fast.js";
+import { prefetchReply, warmNow } from "./rp/rp-tts-play.js";
 import { withIntents } from "./rp/rp-intents.js";
 import { withKb } from "./rp/rp-kb.js";
 import * as Dict from "./vocab/dict.js";
@@ -122,7 +123,7 @@ async function latestFirst() {
         t,
         ui,
         switched: !!switched,
-        api: c.lang === "en" ? withStats(withFast(c.sit, ui, c.level, withIntents(kb(c)))) : kb(c),   // đường nhanh, KHÔNG gọi AI: (1) ý định quen thuộc (rp-intents.js), (2) đúng câu kịch bản (rp-fast.js); withStats đếm tỉ lệ trúng
+        api: c.lang === "en" ? withStats(withFast(c.sit, ui, c.level, withIntents(kb(c)), (txt) => prefetchReply(txt, c.lang))) : kb(c),   // đường nhanh, KHÔNG gọi AI: (1) ý định quen thuộc (rp-intents.js), (2) đúng câu kịch bản (rp-fast.js); withStats đếm tỉ lệ trúng
         limit: Limit,   // đếm phút AI mỗi ngày (rp-limit.js)
         onBack: () => (location.href = landing),
         onPick: pick,
@@ -143,7 +144,7 @@ async function latestFirst() {
       const done = () => ok(speechSynthesis.getVoices());
       speechSynthesis.getVoices().length ? done() : (speechSynthesis.addEventListener("voiceschanged", done, { once: true }), setTimeout(done, 1500));
     });
-    await welcome({ t, ui, tasks: [{ k: "rp.prepData", p: loadScenes(L) }, { k: "rp.prepAi", p: aiStatus() }, { k: "rp.prepVoice", p: voices }, { k: "rp.prepMemory", p: syncMemory() }, { k: "rp.prepSession", p: ensureSession() }].concat(Speech.needsLocal() ? [{ k: "rp.prepStt", p: Speech.ready() }] : []) });
+    await welcome({ t, ui, tasks: [{ k: "rp.prepData", p: loadScenes(L) }, { k: "rp.prepAi", p: aiStatus() }, { k: "rp.prepVoice", p: voices }, { k: "rp.prepFiller", p: warmNow(6, 25000) }, { k: "rp.prepMemory", p: syncMemory() }, { k: "rp.prepSession", p: ensureSession() }] });
   }
   busy();   // đã qua màn chào: từ đây là cuộc trò chuyện, không tự tải lại giữa chừng
   const q = new URLSearchParams(location.search),

@@ -163,6 +163,14 @@
   kb.src = "/ngoaingu/js/kbd-focus.js";
   kb.defer = true;
   d.body.appendChild(kb);
+  var ki = d.createElement("script");   /* bàn phím ảo che ô nhập: js/kbd-inset.js + css/kbd-inset.css */
+  ki.src = "/ngoaingu/js/kbd-inset.js";
+  ki.defer = true;
+  d.body.appendChild(ki);
+  var kc = d.createElement("link");
+  kc.rel = "stylesheet";
+  kc.href = "/ngoaingu/css/kbd-inset.css";
+  d.head.appendChild(kc);
   var hh = d.createElement("script");
   hh.src = "/ngoaingu/js/header-hide.js";
   hh.defer = true;
@@ -171,10 +179,6 @@
   fm.src = "/ngoaingu/js/foot-menu.js";
   fm.defer = true;
   d.body.appendChild(fm);
-  var sw = d.createElement("script");
-  sw.src = "/ngoaingu/js/stt-warm.js";   // tải ngầm mô hình nghe trên máy (chỉ máy không có Web Speech API)
-  sw.defer = true;
-  d.body.appendChild(sw);
   var y = d.getElementById("yr");
   if (y) y.textContent = new Date().getFullYear();
 })();

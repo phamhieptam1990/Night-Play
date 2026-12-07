@@ -1,0 +1,14 @@
+/* Né bàn phím ảo (biến --kb/--vvh do js/kbd-inset.js đặt khi bàn phím mở). Lớp neo đáy / phủ toàn màn co lại đúng phần nhìn thấy. */
+html.kb-open .rp-call .rp-sheet {
+  bottom: var(--kb);
+  height: min(75dvh, 640px, calc(var(--vvh) - 12px));
+  padding-bottom: 0;
+  animation: none;
+}
+html.kb-open .rp-call .rp-scrim { bottom: var(--kb); }
+html.kb-open .rp-mem,
+html.kb-open .rp-pick,
+html.kb-open .rp-welcome { bottom: var(--kb); }
+html.kb-open .rp-mem-box { max-height: calc(var(--vvh) - 32px); }
+/* trang cuộn thường (Từ vựng, Tình huống, Lộ trình…): chừa chỗ để ô nhập ở cuối trang cuộn lên được trên bàn phím */
+html.kb-open body:not(:has(.rp-log)) { padding-bottom: var(--kb); }

@@ -77,6 +77,9 @@
     filter 0.18s,
     background 0.18s;
 }
+.ng-round[hidden] {
+  display: none;   /* mic ẩn khi trình duyệt không có Web Speech API */
+}
 .ng-round.ghost {
   width: 44px;
   height: 44px;

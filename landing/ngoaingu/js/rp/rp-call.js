@@ -2,6 +2,7 @@
    Chỉ dựng DOM và đổi chữ/trạng thái; logic chat ở rp-chat.js, giọng ở rp-voice.js. */
 import { el } from "../learn/ui-parts.js";
 import { icon } from "../icons.js";
+import { glyph } from "./rp-glyph.js";
 import { create as subtitle, live } from "./rp-sub.js";
 const TX = {
   vi: { listen: "Đang nghe…", think: "Đang nghĩ…", speak: "Đang nói…", idle: "Đến lượt bạn", tap: "Bấm micro để nói", list: "Hội thoại", close: "Đóng", end: "Kết thúc", mic: "Nói chuyện", h0: "Bấm micro để nói", h1: "Đang nghe… nói xong bấm để gửi", menu: "Menu" },
@@ -26,10 +27,11 @@ export function buildCall(ui, canMic, lang) {
     sheetSub = el("small", "rp-sheet-sub"),
     host = el("div", "rp-sheet-body"),
     mic = el("button", "rp-umic"),
-    close = el("button", "rp-sheet-x", "×");
+    close = el("button", "rp-sheet-x");
   wave.setAttribute("aria-hidden", "true");
   for (let i = 0; i < 4; i++) wave.appendChild(el("i"));
   status.setAttribute("role", "status");
+  close.append(glyph("close", 22));
   close.type = "button";
   close.setAttribute("aria-label", x.close);
   const ttl = el("div", "rp-sheet-t");

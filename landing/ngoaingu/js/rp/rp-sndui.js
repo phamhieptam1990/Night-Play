@@ -1,6 +1,7 @@
 /* Nút loa ở thanh trên (menu: Bật/Tắt tiếng, Tốc độ 1×/0.7×) + popup nhỏ "Chạm để bật tiếng" khi trình duyệt chặn tự phát tiếng. Logic mở khoá ở rp-chat.js/rp-sound.js. */
 import { el } from "../learn/ui-parts.js";
 import { icon } from "../icons.js";
+import { glyph } from "./rp-glyph.js";
 import { isMuted, setMuted } from "./rp-sound.js";
 export function createSound(t, sp, box, onPick, stage, extra) {
   const btn = el("button", "rp-slow rp-snd rp-menubtn"),
@@ -42,7 +43,7 @@ export function createSound(t, sp, box, onPick, stage, extra) {
   };
   function paint() {
     const m = isMuted();
-    btn.replaceChildren(el("span", "rp-dots3", "⋯"));   // nút menu duy nhất (gom loa, hội thoại, kết thúc)
+    btn.replaceChildren(glyph("more", 26));   // nút menu duy nhất (gom loa, hội thoại, kết thúc)
     btn.setAttribute("aria-label", "Menu");
     fill(mute, m ? "g-mute" : "g-speaker", m ? t("rp.unmute") : t("rp.mute"));
     fill(speed, "g-speed", t("rp.speed"), sp.slow ? "0.7×" : "1×");

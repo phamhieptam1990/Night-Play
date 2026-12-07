@@ -1,4 +1,4 @@
-/* Nút đóng chỉ có icon × ở góc trên phải hộp thoại kính (.rp-mem-box): rp-listener.js, rp-memui.js. label: chữ cho trình đọc màn hình. */
+/* Nút đóng chỉ có icon × ở góc trên phải hộp thoại kính (.rp-mem-box): rp-memui.js. label: chữ cho trình đọc màn hình. */
 const NS = "http://www.w3.org/2000/svg";
 export function xBtn(label, onClick) {
   const b = document.createElement("button"),

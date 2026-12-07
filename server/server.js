@@ -29,7 +29,7 @@ const clientIp = req => (TRUST_PROXY && String(req.headers["x-forwarded-for"] ||
 
 function send(res, code, obj, type) {
   res.writeHead(code, { "Content-Type": type || "application/json; charset=utf-8", "Cache-Control": "no-store" });
-  res.end(type ? String(obj) : JSON.stringify(obj));
+  res.end(obj instanceof Uint8Array ? Buffer.from(obj) : type ? String(obj) : JSON.stringify(obj));   // Uint8Array: âm thanh (roleplay/tts)
 }
 function readBody(req, limit = 10240) {
   return new Promise((resolve, reject) => {
@@ -98,7 +98,7 @@ const server = http.createServer(async (req, res) => {
     return serveStatic(req, res, url.pathname);
   }
   let bodyText = "";
-  try { if (req.method === "POST") bodyText = await readBody(req); }
+  try { if (req.method === "POST") bodyText = await readBody(req, url.pathname === "/api/roleplay/stt" ? 160000 : 10240); }
   catch (e) { return send(res, e.code || 400, { error: e.message }); }
   const r = await handle({ method: req.method, pathname: url.pathname, query: url.searchParams, headers: req.headers, bodyText, ip: clientIp(req) });
   if (r.stream) {   // SSE thật: ghi từng đoạn

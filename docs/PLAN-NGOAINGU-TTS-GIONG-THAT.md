@@ -1,3 +1,5 @@
+> **2026-12-06: CHỌN phương án tự chạy Kokoro (Anh) + VieNeu (Việt) bằng `tts-server/` (đã chạy thử trên Mac, có stream). Azure/Edge/Gemini/OpenAI đã loại. Việc còn lại và số đo: docs/PLAN-NGOAINGU-HOC-THU-PIPELINE-STREAM.md. Các mục dưới đây là lịch sử.**
+
 # Kế hoạch: giọng đọc thật cho Học thử (Ngoại Ngữ)
 
 Cập nhật: 2026-12-05 · Trạng thái: **ĐÃ CHỌN GIỌNG (Anh + Việt), CHƯA LÀM** · Liên quan: docs/PLAN-NGOAINGU-AI-TRI-NHO-CAM-XUC.md, docs/CHECKLIST-NGOAINGU-AI-TRI-NHO.md

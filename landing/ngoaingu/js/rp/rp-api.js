@@ -6,11 +6,12 @@ import { isTeen } from "./rp-age.js";   // 13+ → server bỏ lọc nội dung
 import { sessionHeader, ensure as ensureSession } from "./rp-session.js";   // token phiên: gọi API không có token hợp lệ thì server từ chối
 import { forSend, set as saveMemory } from "./rp-memory.js";   // bộ nhớ học tập: gửi bản gọn kèm mỗi lượt, lưu bản mới server trả cuối phiên
 /* Gọi AI nhập vai (server/roleplay.js). Lỗi / hết hạn mức → ném lỗi để giao diện chuyển chế độ kịch bản. */
+const needLogin = (r) => r.clone().json().then((j) => !!j && j.error === "login", () => false);
 /* gửi kèm token phiên; server báo 401 (token hỏng/hết hạn) thì xin token mới rồi thử lại đúng một lần */
 async function send(url, init) {
   const go = () => fetch(url, { ...init, headers: { ...init.headers, ...sessionHeader() } });
   let r = await go();
-  if (r.status === 401 && (await ensureSession(true))) r = await go();
+  if (r.status === 401 && !(await needLogin(r)) && (await ensureSession(true))) r = await go();   // 401 {error:"login"} = cần đăng nhập, xin token phiên mới cũng vô ích
   return r;
 }
 /* lỗi HTTP kèm mã lý do của server ({error:"time_limit"|"rate_limited"|"session"|…}) để giao diện nói rõ vì sao AI không chạy */
@@ -92,4 +93,21 @@ export async function postStream(path, body, onDelta, onMood) {   // onMood(m): 
   } finally {
     clearTimeout(to);
   }
+}
+/* Âm thanh giọng đọc STREAM (rp-tts-play.js): POST /api/roleplay/tts {stream:true} → mẩu PCM tới là onChunk(Uint8Array) ngay. signal để huỷ. Lỗi HTTP → ném lỗi (giao diện lùi giọng máy). */
+export async function streamBinary(path, body, { signal, onChunk }) {
+  const r = await send("/api/roleplay/" + path, { method: "POST", headers: { "content-type": "application/json", ...authHeaders() }, body: JSON.stringify({ ...body, stream: true }), signal });
+  if (!r.ok) throw await httpError(r);
+  if (!r.body || !r.body.getReader) return onChunk(new Uint8Array(await r.arrayBuffer()));
+  const rd = r.body.getReader();
+  for (;;) {
+    const { value, done } = await rd.read();
+    if (done) return;
+    if (value && value.length) onChunk(value);
+  }
+}
+export async function getJson(path) {
+  const r = await fetch("/api/roleplay/" + path);
+  if (!r.ok) throw await httpError(r);
+  return r.json();
 }

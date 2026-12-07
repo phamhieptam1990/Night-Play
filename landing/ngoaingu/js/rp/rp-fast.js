@@ -21,13 +21,16 @@ export function matches(said, exp) {
   return !!r && (r.best || 0) >= THRESH && !(r.tips || []).some((t) => t.code === "short");
 }
 /* base: { post, postStream } của rp-api.js. ui/level quyết định có kèm lời dịch tiếng Việt (người mới + giao diện Việt, như câu chào song ngữ của server). Trả api cùng giao diện. */
-export function withFast(sit, ui, level, base) {
+export function withFast(sit, ui, level, base, onExpect) {
   const d = (sit && sit.d) || [],
     As = d.filter((x) => x[0] === "A"),
     Bs = d.filter((x) => x[0] === "B"),
     beginner = ui === "vi" && (level === "A1" || level === "A2");
+  const replyOf = (a) => a[1] + (beginner && a[2] ? " {vi}" + a[2] + "{/vi}" : "");   // lời đối tác đúng như sẽ nói
   let alive = d.length >= 2 && d[0][0] === "A" && Bs.length > 0,   // kịch bản bắt đầu bằng lời đối tác (A) mới có "câu mong đợi" rõ ràng
     hits = 0;
+  const expect = () => alive && onExpect && As[hits + 1] && Bs[hits] && onExpect(replyOf(As[hits + 1]));   // biết trước câu sẽ đáp nếu người học nói đúng → tải sẵn giọng
+  expect();
   return {
     ...base,
     async postStream(path, body, onDelta, onMood) {
@@ -36,7 +39,8 @@ export function withFast(sit, ui, level, base) {
           nextA = As[hits + 1];
         if (body.turn === hits + 1 && exp && nextA && matches(body.userText, exp[1])) {
           hits++;
-          const reply = nextA[1] + (beginner && nextA[2] ? " {vi}" + nextA[2] + "{/vi}" : "");
+          setTimeout(expect, 0);   // tải sẵn câu đáp kế tiếp ngay
+          const reply = replyOf(nextA);
           onMood && onMood("happy");
           onDelta(reply);
           // heard: câu mẫu chuẩn thay cho chữ nhận dạng (nếu nói bằng giọng và chữ khác câu mẫu) — rp-chat ghi vào hộp thoại như heard_fix của AI

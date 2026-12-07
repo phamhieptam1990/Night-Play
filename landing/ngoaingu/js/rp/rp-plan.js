@@ -1,24 +1,23 @@
-/* GÓI AI gắn vào khung chat: chip (đồng hồ + số phút còn hôm nay) ở thanh đầu; bấm → tờ gói: gói đang dùng, thanh phút đã dùng, 3 bậc phút để chọn mua.
+/* GÓI AI gắn vào khung chat: dòng số phút còn hôm nay dưới tên linh vật ở thanh đầu; bấm → tờ gói: gói đang dùng, thanh phút đã dùng, 3 bậc phút để chọn mua.
    Chọn bậc → trang mua (/ngoaingu/goi-ai/?plan=…), mua xong có nút quay lại khung chat. Hết giờ thì tờ gói tự mở. Giá lấy từ GET /api/ngai/plans (NGAI=on mới có). */
 import { el } from "../learn/ui-parts.js";
 import { icon } from "../icons.js";
 import { readPass, isActive, passMinutes } from "./rp-pass.js";
 import { codeRow } from "./rp-code.js";
+export { loginThen } from "./rp-login.js";   // tờ đăng nhập email + OTP (rp-chat.js nhập qua đây cho gọn)
 
 let plans;
 const load = () => (plans = plans || fetch("/api/ngai/plans").then((r) => (r.ok ? r.json() : null)).then((j) => (j && j.on ? j.plans : null)).catch(() => null));
 const left = (lim) => Math.ceil(lim.remaining() / 60);
 
-/* chip trên thanh đầu: icon đồng hồ + số phút còn; viền vàng khi có gói. update() gọi lại khi thời gian đổi. */
-export function planChip({ t, lim, onOpen }) {
-  const b = el("button", "rp-chip"),
-    n = el("span", "rp-chip-n");
+/* dòng nhỏ dưới tên linh vật ở thanh đầu: "Còn N phút AI hôm nay"; vàng khi có gói, đỏ khi hết. Bấm → tờ gói. update() gọi lại khi thời gian đổi. */
+export function planLine({ t, lim, onOpen }) {
+  const b = el("button", "rp-tl");
   b.type = "button";
-  b.append(icon("g-speed", 18), n);
   b.setAttribute("aria-label", t("rp.planOpen"));
   b.onclick = onOpen;
   b.update = () => {
-    n.textContent = String(left(lim));
+    b.textContent = t("rp.timeLeft", { n: left(lim) });
     b.classList.toggle("pro", passMinutes() > 0);
     b.classList.toggle("zero", lim.remaining() <= 0);
   };

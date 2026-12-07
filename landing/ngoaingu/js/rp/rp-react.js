@@ -2,6 +2,7 @@
    (~1-2 s). Không tốn mạng. Chọn theo nội dung (khen/hỏi/buồn/thường) để không lạc cảm xúc; server được báo `reacted` để AI khỏi mở đầu bằng tiếng đệm nữa.
    pick() là hàm thuần (test). ack() đọc bằng giọng chung, chỉ khi không tắt tiếng và máy đã cho phép phát tiếng. */
 import { speak, canSpeak } from "../learn/speech.js";
+import * as TTS from "./rp-tts-play.js";   // giọng máy chủ (cùng giọng với AI); câu đệm phải được tải sẵn thì mới phát (tức thì)
 
 const SAD = /\b(sick|sad|tired|worried|worry|bad|hate|lost|died|dead|hurt|pain|problem|angry|stress(?:ed)?|lonely|afraid|scared|cry|crying|sorry|failed|fired|broke|broken)\b/i;
 const HAPPY = /\b(great|love|loved|awesome|amazing|won|win|promotion|passed|birthday|excited|best|wonderful|happy|finally|got the job)\b/i;
@@ -50,15 +51,29 @@ export function bag(name, arr, rnd = Math.random) {
 }
 export const waitMood = () => bag("mood", WAIT_MOODS);
 const canTalk = (muted) => !(muted || !canSpeak() || (typeof navigator !== "undefined" && navigator.userActivation && !navigator.userActivation.hasBeenActive));
-/* nói ngay; trả về true nếu đã nói (để báo server). Câu chọn theo loại nội dung nhưng qua túi xáo trộn: không lặp lại câu vừa nói */
+/* ƯU TIÊN câu ĐÃ tải sẵn giọng máy chủ (phát tức thì, cùng giọng AI), không lặp câu vừa nói; chưa có câu nào sẵn → túi xáo trộn như cũ */
+const lastReady = {};
+function choose(name, arr, lang) {
+  const r = arr.filter((l) => TTS.isReady(l, lang) && l !== lastReady[name]);
+  if (!r.length) return bag(name, arr);
+  return (lastReady[name] = r[Math.floor(Math.random() * r.length)]);
+}
+/* đọc câu đệm: đã sẵn → giọng máy chủ; giọng máy chủ đang bật nhưng chưa sẵn → bỏ qua (tránh đổi giọng giữa chừng); không có giọng máy chủ → giọng máy như cũ */
+const say = (text, lang, o) => (TTS.isReady(text, lang) ? TTS.speak(text, lang, o) : TTS.serverOn(lang) ? false : speak(text, lang, o));
+/* nói ngay; trả về true nếu đã nói (để báo server). Câu chọn theo loại nội dung, không lặp lại câu vừa nói */
 export function ack(text, { muted } = {}) {
   if (!canTalk(muted)) return false;
   const p = pick(text);
-  return !!(p && speak(bag(p.kind, LINES[p.kind]), "en", { rate: 1.05 }));
+  return !!(p && say(choose(p.kind, LINES[p.kind], "en"), "en", { rate: 1.05 }));
 }
 /* nói câu đệm khi vừa bấm gửi (kind "wait") hoặc khi chờ quá lâu (kind "stall"); trả về true nếu đã nói */
 export function filler(kind, { muted, vi } = {}) {
   const k = vi && LINES[kind + "Vi"] ? kind + "Vi" : kind;   // vi: câu tiếng Việt (giọng Việt) cho người mới
-  return canTalk(muted) && !!LINES[k] && !!speak(bag(k, LINES[k]), vi && k !== kind ? "vi" : "en", { rate: 1.05 });
+  const lang = vi && k !== kind ? "vi" : "en";
+  return canTalk(muted) && !!LINES[k] && !!say(choose(k, LINES[k], lang), lang, { rate: 1.05 });
 }
+/* danh sách câu đệm tải sẵn (nhóm nhỏ mỗi loại, nhiều loại nhất trước): [[text, lang], ...] */
+const head = (k, n, lang) => (LINES[k] || []).slice(0, n).map((x) => [x, lang]);
+export const warmItems = () => [...head("wait", 6, "en"), ...head("short", 4, "en"), ...head("ask", 3, "en"), ...head("long", 3, "en"), ...head("happy", 3, "en"), ...head("sad", 3, "en"), ...head("stall", 2, "en"), ...head("waitVi", 3, "vi"), ...head("stallVi", 1, "vi")];
+TTS.setWarmList(warmItems);
 export { LINES };

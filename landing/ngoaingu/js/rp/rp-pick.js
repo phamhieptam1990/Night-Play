@@ -1,5 +1,6 @@
 /* Chọn tình huống = TUỲ CHỌN: bảng phủ toàn màn trên màn gọi (danh sách từ kho: trò chuyện tự do, tìm nhanh, xem thêm). Chọn xong → onPick(sit), bảng đóng. */
 import { el } from "../learn/ui-parts.js";
+import { glyph } from "./rp-glyph.js";
 import { sceneList, aiStatus } from "./rp-list.js";
 import { getLevel } from "./rp-level.js";
 import { personaRow } from "./rp-persona.js";
@@ -7,12 +8,13 @@ export async function openPick({ load, t, ui, onPick }) {
   if (document.querySelector(".rp-pick")) return;
   const ov = el("div", "rp-pick"),
     head = el("div", "rp-pick-h"),
-    x = el("button", "rp-pick-x", "×"),
+    x = el("button", "rp-pick-x"),
     body = el("div", "rp-pick-b"),
     prev = document.activeElement;
   ov.setAttribute("role", "dialog");
   ov.setAttribute("aria-modal", "true");
   ov.setAttribute("aria-label", t("rp.pickTitle"));
+  x.append(glyph("close", 22));
   x.type = "button";
   x.setAttribute("aria-label", t("rp.close"));
   const close = () => {

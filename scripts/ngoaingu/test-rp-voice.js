@@ -1,7 +1,7 @@
 "use strict";
 /* Test logic tách câu + hàng đợi đọc (landing/ngoaingu/js/rp/rp-voice.js) bằng Node, không cần trình duyệt. Chạy: node scripts/ngoaingu/test-rp-voice.js */
 const fs = require("fs"), os = require("os"), path = require("path"), assert = require("assert");
-const src = fs.readFileSync(path.join(__dirname, "../../landing/ngoaingu/js/rp/rp-voice.js"), "utf8").replace(/import \* as Speech from "[^"]+";/, "const Speech = { canListen: () => false, speak: () => false, listen: () => () => {} };").replace(/import \{ isTeen \} from "[^"]+";/, "const isTeen = () => false;");
+const src = fs.readFileSync(path.join(__dirname, "../../landing/ngoaingu/js/rp/rp-voice.js"), "utf8").replace(/import \* as Speech from "[^"]+";/, "const Speech = { canListen: () => false, speak: () => false, listen: () => () => {} };").replace(/import \{ isTeen \} from "[^"]+";/, "const isTeen = () => false;").replace(/import \{ silenceMs, isOn as autoOn \} from "[^"]+";/, "const silenceMs = () => 800, autoOn = () => true;").replace(/import \* as TTS from "[^"]+";/, "const TTS = { speak: () => false, stop: () => {}, prefetch: () => {} };");
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "rpv-")), f = path.join(dir, "rp-voice.mjs");
 fs.writeFileSync(f, src.replace("./rp-lang-seg.js", "./rp-lang-seg.mjs").replace("./rp-tags.js", "./rp-tags.mjs"));
 fs.copyFileSync(path.join(__dirname, "../../landing/ngoaingu/js/rp/rp-tags.js"), path.join(dir, "rp-tags.mjs"));
@@ -30,17 +30,26 @@ import(f).then(async ({ splitSentences: S, createSpeaker }) => {
   const { runs: R, strip: ST, createStripper: CS, hasTags, voiceSegs: VS } = await import(path.join(dir, "rp-tags.mjs"));
   /* TỐC ĐỘ: feed(d, whole=true) = d là một CÂU hoàn chỉnh (server trẻ < 13) → nói NGAY, không đợi câu sau */
   const mkSp = () => { const spoken = [], sp = createSpeaker((text, r, onend) => (spoken.push(text), true), { state() {} }, { set: () => 0, clear: () => {} }); return { sp, spoken }; };
+  t("xả sớm: câu đầu chưa hết đã đọc vế đầu ở dấu phẩy (≥ 14 ký tự), câu sau theo luật cũ", () => {
+    const a = mkSp(); a.sp.open();
+    ["Great choice today,", " what would you", " like to drink? Hot", " or iced?"].forEach((d) => a.sp.feed(d));
+    assert.deepStrictEqual(a.spoken, ["Great choice today,"]);
+    const b = mkSp(); b.sp.open(); ["Sure, ", "one coffee coming up."].forEach((d) => b.sp.feed(d));
+    assert.deepStrictEqual(b.spoken, []);   // vế ngắn (< 14 ký tự) không cắt
+    const c = mkSp(); c.sp.open(); ["It costs 1,000 dong in total", " today."].forEach((d) => c.sp.feed(d));
+    assert.deepStrictEqual(c.spoken, []);   // số có dấu phẩy không phải chỗ ngắt
+  });
   t("tốc độ: feed(câu, true) nói ngay; mặc định (false) vẫn đợi câu sau như cũ", () => {
-    const a = mkSp(); a.sp.open(); a.sp.feed("Hi, I'm Buddy!", true);
-    assert.deepStrictEqual(a.spoken, ["Hi, I'm Buddy!"]);
-    const b = mkSp(); b.sp.open(); b.sp.feed("Hi, I'm Buddy!");
+    const a = mkSp(); a.sp.open(); a.sp.feed("Hi, I'm Bubi!", true);
+    assert.deepStrictEqual(a.spoken, ["Hi, I'm Bubi!"]);
+    const b = mkSp(); b.sp.open(); b.sp.feed("Hi, I'm Bubi!");
     assert.deepStrictEqual(b.spoken, []);
   });
   t("tốc độ: câu nói ngay không bị đọc lại ở finish (fed là chữ thật)", () => {
-    const a = mkSp(); a.sp.open(); a.sp.feed("Hi, I'm Buddy!", true); a.sp.feed(" What would you like?", true);
-    a.sp.finish("Hi, I'm Buddy! What would you like?", false);
+    const a = mkSp(); a.sp.open(); a.sp.feed("Hi, I'm Bubi!", true); a.sp.feed(" What would you like?", true);
+    a.sp.finish("Hi, I'm Bubi! What would you like?", false);
     assert.deepStrictEqual(a.spoken.length, 1);   // câu 1 đang đọc (say chưa gọi onend) → hàng đợi giữ câu 2; không có bản đọc lại câu 1
-    assert.ok(!a.spoken.slice(1).includes("Hi, I'm Buddy!"));
+    assert.ok(!a.spoken.slice(1).includes("Hi, I'm Bubi!"));
   });
   t("tốc độ: mảnh kết thúc bằng thẻ đóng sau dấu chấm cũng coi là hết câu", () => {
     const a = mkSp(); a.sp.open(); a.sp.feed("{vi}Chào bạn!{/vi}", true);

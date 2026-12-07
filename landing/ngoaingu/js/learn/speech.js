@@ -1,28 +1,11 @@
 /* Web Speech API: nhận giọng + đọc theo mã en-US / ja-JP / ko-KR. Không hỗ trợ -> báo để giao diện chuyển sang gõ chữ. */
 import * as Bubble from "./stt-bubble.js";
-import { current } from "../stt/models.js";
 export const CODE = { en: "en-US", ja: "ja-JP", ko: "ko-KR", vi: "vi-VN" };
 const SR = typeof window !== "undefined" && (window.SpeechRecognition || window.webkitSpeechRecognition);
-/* Không có Web Speech API (iPhone, Firefox): nhận dạng CHẠY TRÊN MÁY bằng Whisper (stt/local.js, tải mô hình lần đầu). hasNative = có API của trình duyệt. */
-const LOCAL = typeof window !== "undefined" && typeof Worker !== "undefined" && typeof WebAssembly !== "undefined" && !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) && !!(window.AudioContext || window.webkitAudioContext);
-/* Người học chọn bộ nghe ở menu ⋯ (stt/models.js, rp-listener.js): Whisper (Tai Thính / Thiên Nhĩ) hoặc Web Speech (Tai Nhanh). Mặc định = Whisper nếu máy chạy được; Web Speech là dự phòng.
-   useLocal() đọc lựa chọn MỖI LẦN gọi nên đổi bộ nghe có hiệu lực ngay, không cần tải lại trang. Lựa chọn nào máy không hỗ trợ thì giao diện ẩn đi (nativeOk / localOk). */
+/* QUY TẮC: chỉ hiện micro khi trình duyệt có Web Speech API; không có thì ẨN micro (người học gõ chữ). Không dùng nhận dạng chạy trên máy (đã gỡ Whisper). */
 export const nativeOk = () => !!SR;
-export const localOk = () => LOCAL;
-const useLocal = () => LOCAL && !(SR && current().id === "web-speech");
-export const hasNative = () => !!SR && !useLocal();   // true = đang dùng API gốc của trình duyệt
-export const explicitNative = () => !!SR && current().id === "web-speech";   // người học tự chọn Web Speech
-/* Trang nào có micro đều hỏi canListen() để quyết định hiện nút → coi đó là tín hiệu "trang có giọng nói": lên lịch tải sẵn mô hình lúc rảnh (trừ mạng di động/tiết kiệm dữ liệu) */
-const slowNet = () => { const c = typeof navigator !== "undefined" && navigator.connection; return !!c && (c.saveData === true || c.type === "cellular" || /^(slow-2g|2g|3g)$/.test(c.effectiveType || "")); };
-let warmed = false;
-export const canListen = () => {
-  const ok = !!SR || LOCAL;
-  if (ok && !warmed) { warmed = true; setTimeout(() => !slowNet() && warm(), 1500); }
-  return ok;
-};
-export const needsLocal = () => useLocal();
-export const ready = (ms) => (useLocal() ? import("../stt/local.js").then((m) => m.whenReady(ms || 120000)).catch(() => false) : Promise.resolve(true));   // chờ mô hình nghe trên máy tải xong (có hạn giờ)
-export const warm = () => { if (useLocal()) import("../stt/local.js").then((m) => m.preload()).catch(() => {}); };   // tải sẵn mô hình lúc rảnh (gọi từ stt-warm.js)
+export const hasNative = () => !!SR;
+export const canListen = () => !!SR;
 export const canSpeak = () => typeof speechSynthesis !== "undefined" && typeof SpeechSynthesisUtterance !== "undefined";
 /* Giọng đọc DÙNG CHUNG với cả site: shared/tts.js (NPTTS) đọc cài đặt của người dùng ở /voice.html (giọng + tốc độ cho en/ja/ko, lưu "np_voice"). Không có NPTTS thì dùng cách cũ. */
 const shared = () => (typeof window !== "undefined" && window.NPTTS) || null;
@@ -61,13 +44,6 @@ let rec = null;
 /* listen(lang, {onText(text, conf), onInterim(text, finLen), onEnd, onError, onStart, silenceMs}); trả về hàm dừng. onError(code): "denied" | "nospeech" | "unsupported" | "other".
    silenceMs > 0: chế độ liên tục, tự dừng và gửi onText khi im lặng chừng đó (kết quả cuối cũng kích hoạt). conf = độ tin cậy 0..1 (0 = không rõ). */
 export function listen(lang, cb) {
-  if (useLocal()) {
-    let stop = null, early = false;
-    const nat = () => (SR ? listenNative(lang, cb) : (cb.onError && cb.onError("unsupported"), () => {}));   // Whisper không dùng được → dự phòng Web Speech (nếu có)
-    /* mô hình chưa tải: listenLocal hiện màn loading kèm phần trăm rồi mới mở micro (không lùi sang Web Speech). Chỉ khi mô hình TẢI LỖI mới dùng Web Speech (nếu máy có) */
-    import("../stt/local.js").then((m) => (early ? cb.onEnd && cb.onEnd(false) : m.usable() ? (stop = m.listenLocal(lang, cb)) : (stop = nat())), () => !early && (stop = nat()));
-    return () => ((early = true), stop && stop());
-  }
   return listenNative(lang, cb);
 }
 function listenNative(lang, cb) {

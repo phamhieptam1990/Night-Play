@@ -1,3 +1,5 @@
+# ĐÃ GỠ (2026-12-06): Whisper/nhận dạng trên máy đã bị xoá khỏi dự án theo yêu cầu chủ site. Quy tắc hiện tại: có Web Speech API thì hiện mic, không có thì ẩn mic (gõ chữ). Nội dung dưới đây chỉ còn là lịch sử.
+
 # Checklist: nhận dạng giọng CHẠY TRÊN MÁY (Whisper) cho máy không có Web Speech API (iPhone, Firefox)
 Ký hiệu: `[x]` xong · `[ ]` chưa · `[~]` viết xong nhưng CHƯA thử trên máy thật
 

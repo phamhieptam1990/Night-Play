@@ -1,5 +1,6 @@
 /* Gói AI Ngoại Ngữ đang có trên thiết bị này: { plan, exp (ISO), token, email } trong localStorage "ngai_pass" (trang mua: js/pay/*, giống Night Pass).
    Quyền thật nằm ở server (ng_passes); ở đây chỉ để biết số phút hiển thị và gửi token kèm mỗi lượt AI. */
+import { readAcct } from "./rp-acct.js";
 const KEY = "ngai_pass";
 export function readPass() {
   try {
@@ -19,8 +20,10 @@ export function passMinutes(p = readPass()) {
   const m = isActive(p) && /^ngai(30|60|120)_/.exec(String(p.plan));
   return m ? +m[1] : 0;
 }
-/* header Authorization cho lượt gọi AI (chỉ khi có gói còn hạn và token) */
+/* header Authorization cho lượt gọi AI: gói trả phí còn hạn thì dùng token gói; không thì dùng token TÀI KHOẢN miễn phí (rp-acct.js) nếu đã đăng nhập */
 export function authHeaders() {
   const p = readPass();
-  return isActive(p) && p.token ? { authorization: "Bearer " + p.token } : {};
+  if (isActive(p) && p.token) return { authorization: "Bearer " + p.token };
+  const a = readAcct();
+  return a ? { authorization: "Bearer " + a.token } : {};
 }

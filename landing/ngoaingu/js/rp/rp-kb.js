@@ -91,7 +91,7 @@ export function faqPut(key, reply, mood, st) {
   if (keys.length > FAQ_MAX) keys.sort((a, b) => all[a].t - all[b].t).slice(0, keys.length - FAQ_MAX).forEach((k) => delete all[k]);
   try { st.setItem(FAQ_KEY, JSON.stringify(all)); } catch (e2) {}
 }
-const PERSONA = /\b(?:Buddy|Sunny|Quinn|Momo|Vivi|Zippy|Jojo|Cocoa|Misty)\b/;   // câu có tên linh vật: không lưu chung (mỗi bạn một tên)
+const PERSONA = /\b(?:Bubi|Sunny|Quinn|Momo|Vivi|Zippy|Jojo|Cocoa|Misty)\b/;   // câu có tên linh vật: không lưu chung (mỗi bạn một tên)
 /* ---- ghép câu trả lời ---- */
 const vi = (ctx, s) => (ctx.ui === "vi" && s ? " {vi}" + s + "{/vi}" : "");
 export function wordReply(e, ctx) {
@@ -124,6 +124,7 @@ export function withKb(base, deps) {
     async postStream(path, body, onDelta, onMood) {
       if (path !== "turn" || !body || !body.userText) return base.postStream(path, body, onDelta, onMood);
       const ctx = { ui: body.ui, lang: body.lang || "en", level: body.level, sit: body.scenarioId }, said = body.userText;
+      let asked = false;   // đã gọi AI thật chưa: lỗi từ chính lần gọi đó (login / hết giờ / quá tải) phải ném ra, KHÔNG gọi AI lần hai (nhân đôi hạn mức)
       try {
         if (ctx.lang === "en") {
           const w = wordAsked(said);
@@ -143,11 +144,13 @@ export function withKb(base, deps) {
         }
         const key = faqKey(said, ctx), hit = key && faqGet(key, st, rnd);
         if (hit) return done(onDelta, onMood, { ...hit, intent: "kb-faq" });
+        asked = true;
         const r = await base.postStream(path, body, onDelta, onMood);
         if (key && r && !r.fast && r.reply && !r.switch && !r.done && !r.filtered && !r.heard && !PERSONA.test(r.reply)) faqPut(key, String(r.reply), r.mood, st);
         return r;
       } catch (e) {
-        return base.postStream(path, body, onDelta, onMood);
+        if (asked) throw e;
+        return base.postStream(path, body, onDelta, onMood);   // lỗi ở bước tra kho cục bộ (không phải ở AI): lùi về AI
       }
     },
   };

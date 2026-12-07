@@ -15,10 +15,11 @@ import { ack, filler, waitMood, TONES } from "./rp-react.js";
 import { strip, createStripper } from "./rp-tags.js";
 import { createIdle, NUDGES, NUDGES_VI } from "./rp-idle.js";
 import { openMemory } from "./rp-memui.js";
-import { row as fontRow } from "./rp-fontsize.js";
-import { row as listenerRow } from "./rp-listener.js";
+import { backButton } from "./rp-backbtn.js";
+import { createUnsent } from "./rp-unsent.js";
+import { settingsRows } from "./rp-menu-rows.js";
 import { row as langRow } from "./rp-langrow.js";
-import { planChip, openPlan } from "./rp-plan.js";
+import { planLine, openPlan, loginThen } from "./rp-plan.js";
 import { stars } from "./rp-stars.js";
 import { expectLang, sttChip } from "./rp-stt-lang.js";
 import * as Speech from "../learn/speech.js";
@@ -39,13 +40,13 @@ export function chat(root, o) {
   const lim = o.limit,
     planLim = o.plan || o.limit;   // o.plan: chế độ cơ bản chỉ hiện chip + tờ gói, không đếm giờ
   let upT = 0;
-  const chip = planLim ? planChip({ t, lim: planLim, onOpen: () => openPlan({ t, ui, lim: planLim }) }) : null;   // chip gói AI ở thanh đầu (đồng hồ + số phút còn)
+  const tline = planLim ? planLine({ t, lim: planLim, onOpen: () => openPlan({ t, ui, lim: planLim }) }) : null;   // dòng nhỏ dưới tên linh vật: số phút AI còn (bấm mở tờ gói)
   const tick = lim && setInterval(() => {
     if (ended || document.hidden) return;
-    if (chip) chip.update();
+    if (tline) tline.update();
     if (lim.add(5) > 0 || upT) return;
     say("rp.timeUp");
-    if (chip) chip.update();
+    if (tline) tline.update();
     openPlan({ t, ui, lim, auto: true });   // hết giờ: tờ gói tự mở đúng lúc người học cần
     upT = setInterval(() => !ended && !busy && !sp.busy && (clearInterval(upT), finish()), 700);
   }, 5000);
@@ -75,15 +76,18 @@ export function chat(root, o) {
   /* linh vật (rp-mascot.js nạp riêng): chưa nạp thì bỏ qua. think = chờ AI, speak = đang đọc, listen = micro mở, idle = còn lại */
   let cur = "idle";
   let tSend = 0, voiceMood = "", sending = false, waited = false, stallT = 0;   // sending: đã bấm gửi (chờ chép chữ); waited: đã nói câu đệm lúc bấm gửi → khỏi nói tiếng đệm lần nữa ở submit; stallT: hẹn giờ câu "chờ lâu"
+  let lastHeard = "";   // chữ nhận dạng gần nhất (để hiện lại nếu gửi không thành)
+  const un = createUnsent({ card: ui2.card, me: ui2.me, say: (k) => say(k), release: () => ((sending = false), (waited = false)), settle: () => mas("idle"),
+    setInput: (x) => { const i = ctl.querySelector(".ng-input"); if (i && x) i.value = x; } });   // gửi không thành → thẻ hiện lại + chữ + dòng báo (rp-unsent.js)
   const mas = (s) => {
-    if (s === "listen") sending = false;
+    if (s === "listen") (sending = false), un.clear();
     cur = s === "idle" ? (sp.busy ? "speak" : busy || sending ? "think" : "idle") : s;   // "nghỉ" mà giọng còn đang đọc/còn câu chờ (luồng chữ xong trước giọng) = vẫn "speak" → thẻ mic KHÔNG hiện giữa chừng rồi ẩn lại; sending: vừa bấm gửi, đang chép chữ
     window.RpMascot?.set?.(cur);
     ui2.state(cur, voice.inCall);
   };
   try {
     window.RpMascot?.mount?.(slot, sit.sc || sit.id);
-    /* tên bạn Mực Tí (theo tính cách đang dùng = bảng màu box.dataset.sc) dưới chân linh vật; bối cảnh không có trong danh sách → Buddy */
+    /* tên bạn Mực Tí (theo tính cách đang dùng = bảng màu box.dataset.sc) dưới chân linh vật; bối cảnh không có trong danh sách → Bubi */
     if (slot.parentElement && !slot.parentElement.querySelector(".rp-name")) slot.parentElement.appendChild(el("span", "rp-name", personaName));
   } catch (e) {}
   const say = (k, raw) => {
@@ -99,28 +103,23 @@ export function chat(root, o) {
     recLang, tone: () => TONES[voiceMood] || {},   // giọng biểu cảm theo mood của lượt trả lời đang đọc
     canOpen: () => !busy && !ended && !!ctl.querySelector(".ng-form"),
     onSubmit: (x) => submit(x, true),   // true: lời nói qua micro → AI sửa lỗi nghe nhầm (heard_fix) rồi ghi lại vào hộp thoại
-    onReview: (x) => {   // nghe chưa chắc: đưa vào ô gõ cho người học sửa rồi tự bấm Gửi
-      const i = ctl.querySelector(".ng-input");
-      if (i) (i.value = x), ui2.open(true);
-      say("rp.checkText");
-      mas("idle");
-    },
-    onNotice: (k, raw) => say(k, raw),   // lý do micro không dùng được hiện ngay trên màn chính (không tự mở ngăn hội thoại: người học đang muốn NÓI)
+    onReview: (x) => (un.fail(x), say("rp.checkText")),   // nghe chưa chắc: hiện chữ trên thẻ + đưa vào ô gõ; bấm micro để gửi, hoặc sửa trong Hội thoại
+    onNotice: (k, raw) => (sending && un.fail(lastHeard), say(k, raw)),   // lỗi mic lúc đang gửi: hiện lại thẻ trước, rồi nêu lý do   // lý do micro không dùng được hiện ngay trên màn chính (không tự mở ngăn hội thoại: người học đang muốn NÓI)
     muted: isMuted,
     onBlocked: () => snd.show(),   // trình duyệt chặn tự phát tiếng: popup nhỏ, không chặn màn
     sub: ui2.sub,
-    onInterim: (x, fl) => ui2.me(x, fl, true),   // chữ HIỆN DẦN lúc người học nói (thẻ người học); bấm mic để gửi thì dừng stream
+    onInterim: (x, fl) => ((lastHeard = x), ui2.me(x, fl, true)),   // chữ HIỆN DẦN lúc người học nói (thẻ người học); bấm mic để gửi thì dừng stream
     onMascot: mas,
     onIdle: () => !ended && !busy && idle.arm(),   // đếm 9 s im lặng chỉ SAU KHI AI đọc xong (trước đây đếm từ lúc nhận xong chữ nên câu mở đầu dài bị nhắc chen vào lúc mic vừa hiện)
     onSend: () => {   // người học bấm micro để gửi: mờ micro ngay (gỡ khi nghe lượt mới, rp-call.js state), linh vật biểu cảm + nói một câu đệm ngẫu nhiên trong lúc chép chữ / AI nghĩ
       ui2.card.classList.add("sent"), ui2.sub.clear();   // ẨN NGAY thẻ mic + lời AI cũ (phụ đề): màn chỉ còn linh vật đang nghĩ + câu đệm
+      un.arm(() => sending && !busy, () => lastHeard);   // 5 s mà chưa gửi đi được → hiện lại thẻ + chữ
       tSend = performance.now();   // đo độ trễ bấm gửi → AI bắt đầu trả lời (mục tiêu < 2 s), in ở console
       sending = true;
       waited = filler("wait", { muted: isMuted(), vi: viBeg && Math.random() < 0.5 });
       mood(waitMood());
       mas("think");
     },
-    onStatus: (x) => ui2.note(x),   // "Đang chuẩn bị bộ nghe 37%…" / "Đang chép chữ…" (bong bóng nghe bị ẩn trong màn gọi)
     onCall: (on) => {
       ui2.mic.classList.toggle("rec", on);
       ui2.mic.setAttribute("aria-pressed", String(on));
@@ -133,11 +132,9 @@ export function chat(root, o) {
   });
   const sp = voice.speaker,
     snd = createSound(t, sp, box, o.onPick, ui2.stage, [
-      ...(lim ? [{ info: true, label: t("rp.timeLeft", { n: Math.ceil(lim.remaining() / 60) }) }] : []),
       ...(planLim ? [{ ic: "g-speed", label: t("rp.upgrade"), fn: () => openPlan({ t, ui, lim: planLim }) }] : []),
       ...(o.onLang ? [{ node: langRow(t, lang, o.onLang) }] : []),   // đổi ngôn ngữ đang luyện (EN/JA/KO)
-      { node: fontRow(t) },   // chỉnh cỡ chữ (lưu trên máy)
-      ...(Speech.canListen() ? [{ node: listenerRow(t, ui, box.dataset.sc) }] : []),   // chọn bộ nghe (Tai Thính / Thiên Nhĩ / Tai Nhanh): tự ẩn nếu máy chỉ có một lựa chọn
+      ...settingsRows(t),   // cỡ chữ, giọng nói, tự gửi khi dừng nói (lưu trên máy)
       { ic: "g-bulb", label: t("rp.mem"), fn: () => openMemory({ t, sc: box.dataset.sc }) },
       { ic: "g-chat", label: ui2.x.list, fn: () => ui2.open(ui2.sheet.hidden) },
       { ic: "g-stop", label: ui2.x.end, cls: "end", fn: () => ui2.end() },
@@ -164,19 +161,17 @@ export function chat(root, o) {
     say: (line) => (mood("curious"), sp.say(line)),
     active: () => !busy && !ended && !sp.busy && !voice.inCall && !document.hidden && !ctl.querySelector(".ng-input")?.value,
   });
-  const tapMic = () => (hasMic ? voice.tap() : (say("noMic"), ui2.open(true)));   // bấm micro hoặc thẻ: đang nói -> gửi cho linh vật; không có micro: mở ô gõ
-  ui2.mic.onclick = (e) => (e.stopPropagation(), tapMic());
-  ui2.card.onclick = tapMic;
-  const sttBtn = ui === "vi" && hasMic && Speech.hasNative() ?   /* nút EN/VI chỉ có nghĩa với Web Speech (một tiếng mỗi lần); Whisper tự nhận tiếng nên ẩn */  sttChip({ label: t("rp.sttLang"), get: recLang, set: (l) => (sttOverride = l) }) : null;   // nút EN/VI: ép ngôn ngữ nhận dạng giọng nói
+  const tapMic = () => (un.text ? submit(un.take(), true) : hasMic ? voice.tap() : (say("noMic"), ui2.open(true)));   // bấm micro hoặc thẻ: đang nói -> gửi cho linh vật; không có micro: mở ô gõ
+  ui2.mic.onclick = (e) => (e.stopPropagation(), tapMic()), (ui2.card.onclick = tapMic);
+  const sttBtn = ui === "vi" && hasMic && Speech.hasNative() ?    sttChip({ label: t("rp.sttLang"), get: recLang, set: (l) => (sttOverride = l) }) : null;   // nút EN/VI: ép ngôn ngữ nhận dạng giọng nói
   if (sttBtn) ui2.card.appendChild(sttBtn);
   ui2.end = () => (turns ? finish() : (voice.destroy(), (ended = true), o.onBack && o.onBack()));
   function drawHead() {
-    /* không có nút ← ở đầu: thoát qua menu ⋯ → "Kết thúc" (ui2.end). Chip số phút AI nằm góc trái. */
-    head.replaceChildren(
-      ...(chip ? [chip] : []),
-      el("b", "", ui === "vi" ? sit.t : sit.te),
-      snd.btn,
-    );
+    /* thanh đầu: [← quay lại] [tên linh vật + số phút AI còn] [⋯ menu]. ← = "Kết thúc" (có lượt nói thì ra báo cáo). */
+    const back = backButton(t("rp.backAria"), () => ui2.end());
+    const ttl = el("div", "rp-ttl");
+    ttl.append(el("b", "", personaName), ...(tline ? [tline] : []));
+    head.replaceChildren(back, ttl, snd.btn);
   }
   function bubble(who, text, extra) {
     const b = el("div", "rp-b " + who),
@@ -281,14 +276,15 @@ export function chat(root, o) {
       sp.stop();
       wait(false);
       if (e && e.code === "time_limit") (say("rp.noAiMinutes"), planLim && openPlan({ t, ui, lim: planLim, auto: true }));   // server báo hết lượt trong ngày: nói rõ + mở tờ gói
+      if (e && e.code === "login") return loginThen({ t, ui, run: () => ai(userBubble), later: () => retry(userBubble, "rp.loginNeed") });   // hết 3 lượt thử: đăng nhập rồi gửi lại ĐÚNG lượt vừa nói
       if (!hist.length) return voice.destroy(), o.onFail(e);
       retry(userBubble);
     }
   }
-  function retry(userBubble) {
+  function retry(userBubble, key) {
     ctl.replaceChildren();
     ui2.open(true);
-    ctl.appendChild(el("p", "ng-note", t("rp.aiFail")));
+    ctl.appendChild(el("p", "ng-note", t(key || "rp.aiFail")));
     const r = el("button", "ng-btn go", t("rp.retryTurn")),
       f = el("button", "ng-btn", t("rp.end"));
     r.type = f.type = "button";
@@ -315,7 +311,9 @@ export function chat(root, o) {
   }
   function submit(text, viaVoice) {   // viaVoice (không đặt tên "voice": sẽ che đối tượng voice của khung chat)
     text = text.trim();
-    if (!text || busy) return;
+    if (!text) return;
+    if (busy) return un.fail(text);   // AI còn đang trả lời: không bỏ rơi câu nói, hiện lại để gửi sau
+    un.clear();
     sp.stop();
     voice.pause();
     idle.cancel();

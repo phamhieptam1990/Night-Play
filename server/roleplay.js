@@ -13,6 +13,7 @@ const V = require("./roleplay-check");
 const { callClaude, streamClaude } = require("./roleplay-llm");
 const { turnEvents } = require("./roleplay-stream");
 const createSession = require("./roleplay-session");
+const makeWho = require("./roleplay-who");
 
 const S = require("./roleplay-scenes");
 const LG = require("./roleplay-lang");
@@ -71,6 +72,7 @@ module.exports = function install({ route, out, limited, env, ipHash, hmac }, op
   /* token phiên (roleplay-session.js): chỉ bật khi có hmac (chạy thật); bộ thử không truyền hmac thì không đòi token */
   const sess = createSession({ hmac, limited, env, hash, num, tsVerify: opts.tsVerify });
   sess.install(route, out);
+  const whoOf = makeWho(sess, hash);   // khoá hạn mức theo mã phiên, không theo IP (roleplay-who.js)
   const noSession = async (headers) => { const e = await sess.guard(headers); return e ? out(e === "session" ? 401 : 429, { fallback: true, error: e }) : null; };
 
   async function budget(units) {
@@ -83,7 +85,7 @@ module.exports = function install({ route, out, limited, env, ipHash, hmac }, op
 
   /* lời mở đầu có sẵn: giao diện tiếng Việt + người mới (A1-A2) → thêm bản dịch tiếng Việt (câu Anh trước, câu Việt sau, mỗi câu một ngôn ngữ) */
   /* bản song ngữ: phần tiếng Việt bọc {vi}…{/vi} (xem roleplay-tags.js) để giọng đọc chọn đúng giọng, không phải đoán */
-  const openerOf = (sc, level, ui, persona) => (persona && sc.id === S.FREE ? openerBase(sc, level, ui).replace(/\bBuddy\b/g, persona) : openerBase(sc, level, ui));   // câu chào tự do xưng đúng tên linh vật
+  const openerOf = (sc, level, ui, persona) => (persona && sc.id === S.FREE ? openerBase(sc, level, ui).replace(/\bBubi\b/g, persona) : openerBase(sc, level, ui));   // câu chào tự do xưng đúng tên linh vật
   const openerBase = (sc, level, ui) => (ui === "vi" && P.BEGINNER(level) && sc.openerVi ? (sc.openerHead || sc.opener || "Hello!") + " {vi}" + sc.openerVi + "{/vi}" : sc.opener || "Hello! Shall we start?");
 
   /* bộ nhớ người học → đoạn ngắn đưa vào prompt. 13+ có gói AI: bản trên server (xuyên thiết bị). Khách / dưới 13: chỉ bản trên máy do trình duyệt gửi
@@ -110,7 +112,7 @@ module.exports = function install({ route, out, limited, env, ipHash, hmac }, op
     const level = Object.hasOwn(P.LEVELS, body.level) ? body.level : "A2";
     const sc = pickScenario(body, level);
     if (!sc) return out(400, { fallback: true, error: "scenario" });
-    const who = hash(ip);
+    const who = whoOf(headers, ip);
 
     const ui = body.ui === "vi" ? "vi" : "en";
     const persona = P.PERSONA_NAMES.includes(body.persona) ? body.persona : "";   // tên linh vật đang hiện ở trình duyệt (chỉ nhận trong danh sách)   // ngôn ngữ giao diện của người học: "vi" → chế độ song ngữ theo trình độ (roleplay-prompts.js langBlock)
@@ -123,6 +125,7 @@ module.exports = function install({ route, out, limited, env, ipHash, hmac }, op
     /* TỐC ĐỘ: trước khi gọi AI, các việc I/O ĐỘC LẬP chạy SONG SONG thay vì tuần tự (mỗi việc là một vòng tới cơ sở dữ liệu, ~55 ms ở dev, nhiều hơn ở Worker):
        kiểm phiên + hạn mức theo giờ chạy cùng lúc, đồng thời bắt đầu sẵn tra số phút của gói và bộ nhớ người học (chỉ lượt thường, không phải lời mở đầu). */
     const early = userText != null && userText !== "";
+    const acctP = opts.accountOf ? Promise.resolve(opts.accountOf(headers)).catch(() => "") : Promise.resolve("");   // tài khoản (gói trả phí hoặc free đã đăng nhập): "" nếu chưa đăng nhập
     const minsP = early && opts.minutesOf ? Promise.resolve(opts.minutesOf(headers)).catch(() => 0) : null;
     const memP = early ? memoryFor(body, headers, adult) : null;   // memoryFor không ném lỗi (trả rỗng)
     const [ns, hrOver] = await Promise.all([noSession(headers), limited("rp:t:" + who, num("ROLEPLAY_TURNS_PER_HOUR", 30), 3600000)]);
@@ -150,6 +153,8 @@ module.exports = function install({ route, out, limited, env, ipHash, hmac }, op
     }
     const turns = hist.filter((m) => m.role === "user").length + 1;
     if (turns > P.MAX_TURNS + 1) return reply200(body, headers, { reply: "Great job today! See you next time.", done: true });
+    /* ĐĂNG NHẬP (NG_FREE=on): nói thử ROLEPLAY_ANON_TURNS (3) lượt không cần tài khoản; lượt sau phải có tài khoản (gói trả phí hoặc email+OTP) để phút free tính theo tài khoản. Đếm theo history đã lọc, không tin trình duyệt. */
+    if (!kickoff && opts.freeLogin && opts.freeLogin() && turns > num("ROLEPLAY_ANON_TURNS", 3) && !(await acctP)) return out(401, { fallback: true, error: "login" });
     /* hạn mức theo thời gian/ngày: phút (mặc định miễn phí 10; gói trả phí 30/60/120 qua opts.minutesOf(headers)) × số lượt mỗi phút ≈ trần lượt/ngày/IP.
        Trình duyệt tự đếm phút hiển thị; đây là trần cứng ở server nếu client bị xoá/giả. */
     /* KHO CÂU HỎI HAY GẶP dùng chung (rp-faq.js): câu hỏi độc lập đã có câu trả lời (đã qua lọc) thì trả luôn, KHÔNG gọi AI, không tốn hạn mức ngày/ngân sách */
@@ -169,7 +174,9 @@ module.exports = function install({ route, out, limited, env, ipHash, hmac }, op
       /* hạn mức theo thời gian/ngày: phút (mặc định miễn phí 10; gói trả phí 30/60/120 qua opts.minutesOf(headers)) × số lượt mỗi phút ≈ trần lượt/ngày/IP.
          Trình duyệt tự đếm phút hiển thị; đây là trần cứng ở server nếu client bị xoá/giả. */
       const mins = Math.max(1, +(minsP ? await minsP : opts.minutesOf ? await opts.minutesOf(headers) : 0) || num("ROLEPLAY_FREE_MINUTES", 10));
-      if (await limited("rp:d:" + who, Math.ceil(mins * num("ROLEPLAY_TURNS_PER_MIN", 2)), 86400000)) return out(429, { fallback: true, error: "time_limit", minutes: mins });
+      /* người có gói AI: trần NGÀY tính theo TÀI KHOẢN (không đổi theo phiên/máy/IP, đổi thiết bị hay xoá dữ liệu cũng không có thêm phút); người miễn phí: theo mã phiên */
+      const uid = await acctP;
+      if (await limited("rp:d:" + (uid ? "u" + uid : who), Math.ceil(mins * num("ROLEPLAY_TURNS_PER_MIN", 2)), 86400000)) return out(429, { fallback: true, error: "time_limit", minutes: mins });
       if (!(await budget(1))) return fb(out, 503, "budget");
       return null;
     };
@@ -219,7 +226,7 @@ module.exports = function install({ route, out, limited, env, ipHash, hmac }, op
     const level = Object.hasOwn(P.LEVELS, body.level) ? body.level : "A2";
     const sc = pickScenario(body, level);
     if (!sc) return out(400, { fallback: true, error: "scenario" });
-    if (await limited("rp:r:" + hash(ip), 8, 3600000)) return out(429, { fallback: true, error: "rate_limited" });
+    if (await limited("rp:r:" + whoOf(headers, ip), 8, 3600000)) return out(429, { fallback: true, error: "rate_limited" });
     const tl = LG.norm(body.lang),
       hist = cleanHistory(body.history, body.adult === true, LG.outLang(tl, body.ui === "vi" ? "vi" : "en"));
     const learner = hist.filter((m) => m.role === "user" && m.content !== "(start the scene)").map((m) => m.content);
@@ -242,6 +249,8 @@ module.exports = function install({ route, out, limited, env, ipHash, hmac }, op
     if (!mem) mem = NM.merge(body.memory, delta);
     return out(200, { ...v.value, memory: mem });
   });
+  require("./roleplay-stt")({ route, out, limited, env, hash }, { noSession, num, log, minutesOf: opts.minutesOf, userOf: opts.userOf, stt: opts.stt, whoOf });   // nghe đa ngôn ngữ (Groq Whisper, chỉ người có gói): roleplay-stt.js
+  require("./roleplay-tts")({ route, out, limited, env, hash }, { noSession, num, log, tts: opts.tts, ttsStream: opts.ttsStream, whoOf });   // giọng đọc (dịch vụ tts-server: Kokoro + VieNeu): roleplay-tts.js
   return { on, available };
 };
 module.exports.cleanHistory = cleanHistory;

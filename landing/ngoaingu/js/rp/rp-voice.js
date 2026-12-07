@@ -4,8 +4,12 @@ import * as Speech from "../learn/speech.js";
 import { segments } from "./rp-lang-seg.js";
 import { strip, voiceSegs } from "./rp-tags.js";
 import { isTeen } from "./rp-age.js";
+import { silenceMs, isOn as autoOn } from "./rp-autosend.js";
+import * as TTS from "./rp-tts-play.js";   // giọng máy chủ (Kokoro/VieNeu) có dự phòng giọng máy
 
 const END = /[.!?…]+(?:["')\]”’]|\{\/(?:vi|en)\})*(?=\s)|[。！？]+["')\]”’」』]*|\n+|:(?=\s+["“])/g;   // + dấu hai chấm trước ngoặc kép: tách "Bạn thử nói nhé:" (giọng Việt) khỏi câu Anh trong ngoặc (giọng Anh)
+/* XẢ SỚM: câu đầu của lượt chưa tới dấu chấm mà đã có một vế (≥ 14 ký tự) kết thúc bằng dấu phẩy/chấm phẩy/hai chấm/gạch dài rồi tới chữ kế → đọc ngay vế đó (tiếng đầu ra sớm hơn cả một câu) */
+const EARLY = /^([^\n]{14,}?[,;:—，、：])\s+(?=\S)/;
 const ABBR = /\b(?:mr|mrs|ms|dr|prof|st|sr|jr|vs|etc|no|e\.g|i\.e)\.$/i;
 const LONG = 140;
 
@@ -47,6 +51,7 @@ export function createSpeaker(say, on, timers) {
     fed = "",
     playing = false,
     closed = true,
+    first = true,
     gen = 0,
     wd = 0,
     slow = false;
@@ -81,11 +86,13 @@ export function createSpeaker(say, on, timers) {
   }
   const push = (s) => {
     q.push(s);
+    on.queued && on.queued(s);
     pump();
   };
   return {
     open() {
       closed = false;
+      first = true;
       buf = fed = "";
     },
     /* whole = true: mỗi mảnh d là MỘT CÂU hoàn chỉnh (server lọc theo câu cho trẻ < 13, đã bỏ khoảng trắng cuối) → thêm khoảng trắng ảo để câu được nói NGAY khi tới,
@@ -97,6 +104,11 @@ export function createSpeaker(say, on, timers) {
       const r = splitSentences(buf, false);
       buf = r.rest;
       r.sents.forEach(push);
+      if (r.sents.length) first = false;
+      else if (first) {
+        const m = EARLY.exec(buf);
+        if (m) { push(m[1].trim()); buf = buf.slice(m[0].length); first = false; }
+      }
     },
     /* bản cuối từ server: nếu khác phần đã đọc (replace / chuẩn hoá) thì dừng và đọc lại bản an toàn, ngược lại đọc nốt phần còn lại */
     finish(full, replace) {
@@ -121,6 +133,7 @@ export function createSpeaker(say, on, timers) {
     },
     stop() {
       gen++;
+      first = true;
       T.clear(wd);
       q = [];
       buf = "";
@@ -144,12 +157,10 @@ export function createSpeaker(say, on, timers) {
   };
 }
 
-const iOS = () => typeof navigator !== "undefined" && (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
-/* chế độ gọi khi có nhận dạng giọng (API gốc hoặc trên máy), trừ Safari iOS có API gốc (kém ổn định); còn lại: gõ chữ + đọc to */
-export const canCall = () => Speech.canListen() && (!iOS() || !Speech.hasNative() || Speech.explicitNative());   // iOS có API gốc thì kém ổn định → bỏ, trừ khi người học TỰ chọn; iOS không dùng API gốc → nhận dạng trên máy (stt/local.js)
+/* chế độ gọi: có Web Speech API thì hiện mic, không thì ẩn (gõ chữ + đọc to), kể cả iOS */
+export const canCall = () => Speech.canListen();
 const LOW = 0.6,
-  MAX_TRY = 3,
-  SILENCE = 60000;   // kiểu bấm-để-gửi: không tự gửi khi im lặng; người học bấm micro/thẻ để gửi (send())
+  MAX_TRY = 3;   // thời gian im lặng để tự gửi: rp-autosend.js (tắt → kiểu bấm micro/thẻ để gửi)
 
 /* opts: { lang, canOpen(): composer sẵn sàng, onSubmit(text), onReview(text): độ tin cậy thấp -> cho sửa, onNotice(key), onMascot(state), onCall(bool),
    onInterim(text, finLen): chữ nhận dạng trực tiếp, sub: phụ đề karaoke (rp-sub.js create) } */
@@ -166,12 +177,14 @@ export function createVoice(o) {
     unlocked = false,
     sess = 0,
     voiced = false,
+    sentTap = false,
     heard = "";
   const blocked = () => !unlocked && typeof navigator !== "undefined" && !!navigator.userActivation && !navigator.userActivation.hasBeenActive;
   const mascot = () => o.onMascot && o.onMascot(stopMic ? "listen" : speaking ? "speak" : "think");
   let chain = 0;   // số lượt đọc: câu cũ bị dừng/thay thì các đoạn còn lại của nó không được tự đọc tiếp
   /* một câu có thể trộn Việt + Anh ("Itinerary là lịch trình."): đọc lần lượt từng đoạn bằng đúng giọng; phụ đề nhận charIndex đã cộng vị trí đoạn */
-  let tagSt = { stack: [], seen: false };   // trạng thái thẻ {vi} mang qua các câu của MỘT lượt trả lời
+  let tagSt = { stack: [], seen: false },   // trạng thái thẻ {vi} mang qua các câu của MỘT lượt trả lời
+    ptag = { stack: [], seen: false };   // bản riêng cho việc tải sẵn (đi trước tagSt theo hàng đợi)
   function speakSegs(text, rate, onend, h) {
     const tone = (o.tone && o.tone()) || {},   // giọng biểu cảm theo mood: { rate, pitch } nhân vào (rp-chat.js toneOf)
       // đoạn có thẻ → theo thẻ; đoạn KHÔNG thẻ (AI quên {vi}) → đoán theo chữ cái (rp-tags.js voiceSegs)
@@ -181,7 +194,7 @@ export function createVoice(o) {
     const play = (i) => {
       const s = segs[i],
         last = i === segs.length - 1;
-      return Speech.speak(s.text, s.lang, {
+      return TTS.speak(s.text, s.lang, {
         rate: rate * (tone.rate || 1),
         pitch: tone.pitch,
         onstart: i === 0 && h ? h.start : undefined,
@@ -207,8 +220,9 @@ export function createVoice(o) {
       return speakSegs(text, rate, onend, h);
     },
     {
+      queued: (text) => !(o.muted && o.muted()) && voiceSegs(text, ptag, o.lang, segments).forEach((s) => TTS.prefetch(s.text, s.lang)),   // tải sẵn clip ngay khi câu vào hàng đợi
       sent: (text, r) => o.sub && o.sub.startSpeak(strip(text), { rate: Speech.rateOf ? Speech.rateOf(r) : r, lang: o.lang }),
-      stop: () => (chain++, o.sub && o.sub.halt()),
+      stop: () => (chain++, TTS.stop(), o.sub && o.sub.halt()),
       state: (v) => {
         speaking = v;
         if (v) closeMic();
@@ -223,7 +237,7 @@ export function createVoice(o) {
   /* mỗi lượt trả lời mở lại trạng thái thẻ {vi}; dừng/đọc lại từ đầu cũng vậy */
   for (const k of ["open", "stop"]) {
     const f = speaker[k];
-    speaker[k] = function () { tagSt = { stack: [], seen: false }; return f.apply(this, arguments); };
+    speaker[k] = function () { tagSt = { stack: [], seen: false }; ptag = { stack: [], seen: false }; return f.apply(this, arguments); };
   }
   function closeMic() {
     const s = stopMic;
@@ -239,15 +253,15 @@ export function createVoice(o) {
     if (gone || !inCall || paused || stopMic || speaker.busy || !o.canOpen()) return;
     heard = "";
     voiced = false;
-    const my = ++sess,
+    sentTap = false;
+    const auto = autoOn(),
+      my = ++sess,
       live = () => my === sess;
     const mine = (stopMic = Speech.listen((o.recLang && o.recLang()) || o.lang, {
-      silenceMs: SILENCE,
-      hold: true,
-      mixed: typeof document !== "undefined" && document.documentElement.lang !== "en",   // giao diện Việt: câu hay trộn Việt + Anh → Whisper tự nhận tiếng
+      silenceMs: silenceMs(),   // bật tự gửi: im ~0,8 s sau chữ cuối là gửi; tắt: giữ chữ tới khi bé bấm
+      hold: !auto,
       waitModel: true,   // khung chat đã đợi mô hình ở màn chào: không lùi sang Web Speech giữa chừng
       onVoice: () => live() && (voiced = true),   // VAD thấy tiếng nói: bấm micro lúc này là GỬI (chữ có thể chưa chép xong)
-      onStatus: (x) => live() && o.onStatus && o.onStatus(x),   // trạng thái nghe trên máy (đang tải mô hình / đang chép chữ)
       onStart: () => o.onMascot && o.onMascot("listen"),
       onInterim: (x, fl) => live() && ((heard = x.trim()), o.onInterim && o.onInterim(x, fl)),
       onText: (x, conf) => {
@@ -257,7 +271,10 @@ export function createVoice(o) {
         if (conf > 0 && conf < LOW) {   // nghe không chắc: hiện cho người học sửa, tạm dừng vòng nghe tới lượt AI kế
           paused = true;
           o.onReview(x);
-        } else o.onSubmit(x);
+        } else {
+          if (!sentTap && o.onSend) o.onSend();   // tự gửi (không bấm): cũng mờ thẻ mic + nói câu đệm tức thì như khi bấm gửi
+          o.onSubmit(x);
+        }
       },
       onError: (c, raw) => {
         if (!live()) return;
@@ -302,7 +319,7 @@ export function createVoice(o) {
     },
     /* bấm micro/thẻ người học: đang nghe và đã có chữ -> gửi ngay; đang nghe chưa có chữ -> thoát gọi; chưa nghe -> bắt đầu nghe */
     tap() {
-      if (stopMic && (heard || voiced)) return (o.onSend && o.onSend(), stopMic());   // bấm để GỬI: báo cho giao diện mờ micro ngay
+      if (stopMic && (heard || voiced)) return ((sentTap = true), o.onSend && o.onSend(), stopMic());   // bấm để GỬI: báo cho giao diện mờ micro ngay
       this.toggleCall();
     },
     toggleCall() {

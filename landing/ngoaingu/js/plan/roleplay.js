@@ -92,7 +92,7 @@ export function roleplay(lines, t, ui, lang, onDone, opts) {
     mic.type = "button";
     mic.setAttribute("aria-label", t("mic"));
     mic.appendChild(icon("mic", 28));
-    mic.disabled = !Speech.canListen();
+    mic.hidden = !Speech.canListen();
     send.type = "submit";
     send.setAttribute("aria-label", t("send"));
     send.appendChild(el("span", "", "➤"));

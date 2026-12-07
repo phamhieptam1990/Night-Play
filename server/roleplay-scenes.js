@@ -65,8 +65,8 @@ function topicsFor(level) {
   return [...seen];
 }
 const FREE_TL = {
-  ja: { opener: "こんにちは、Buddyです。 なにを したいですか。 いち、じゆうに はなす。 に、じょうきょうを れんしゅうする。 さん、あたらしい ことばを まなぶ。", head: "こんにちは、Buddyです。", fb: "たのしい はなしを しましょう。 がっこうの あとで なにを しますか。" },
-  ko: { opener: "안녕하세요, Buddy예요! 뭐 하고 싶어요? 하나, 자유롭게 이야기해요. 둘, 상황을 연습해요. 셋, 새 단어를 배워요.", head: "안녕하세요, Buddy예요!", fb: "재미있는 이야기를 해요. 학교 끝나고 뭐 해요?" },
+  ja: { opener: "こんにちは、Bubiです。 なにを したいですか。 いち、じゆうに はなす。 に、じょうきょうを れんしゅうする。 さん、あたらしい ことばを まなぶ。", head: "こんにちは、Bubiです。", fb: "たのしい はなしを しましょう。 がっこうの あとで なにを しますか。" },
+  ko: { opener: "안녕하세요, Bubi예요! 뭐 하고 싶어요? 하나, 자유롭게 이야기해요. 둘, 상황을 연습해요. 셋, 새 단어를 배워요.", head: "안녕하세요, Bubi예요!", fb: "재미있는 이야기를 해요. 학교 끝나고 뭐 해요?" },
 };
 function freeScene(level, rnd, tl) {
   const f = FREE_TL[tl];
@@ -77,12 +77,12 @@ function freeBase() {
   return {
     id: FREE,
     free: true,
-    role: "Buddy, a friendly English tutor and chat friend who follows what the learner wants",
+    role: "Bubi, a friendly English tutor and chat friend who follows what the learner wants",
     situation: "Free chat tutor session. Do what the learner asks: chat about a friendly everyday topic, practise a situation from the catalog (use the \"switch\" field), teach new words on a topic, explain a grammar point briefly, fix a sentence, speak slower or simpler, or translate a short phrase. Never force a script.",
     goals: ["ask what the learner wants to do and follow it", "when useful, speak 2-3 numbered options (One, ... Two, ...) for what to do next", "keep every topic healthy and everyday; if it drifts to anything unsuitable, kindly steer back to a friendly topic"],
     sample: "",
-    opener: "Hi, I'm Buddy! What would you like to do? One, chat about anything. Two, practise a situation. Three, learn new words.",
-    openerHead: "Hi, I'm Buddy!",   // phần Anh ngắn khi ghép với bản Việt (người mới + giao diện VI): chào ngắn rồi menu bằng tiếng Việt, khỏi đọc menu hai lần
+    opener: "Hi, I'm Bubi! What would you like to do? One, chat about anything. Two, practise a situation. Three, learn new words.",
+    openerHead: "Hi, I'm Bubi!",   // phần Anh ngắn khi ghép với bản Việt (người mới + giao diện VI): chào ngắn rồi menu bằng tiếng Việt, khỏi đọc menu hai lần
     openerVi: "Chào bạn! Bạn muốn làm gì nào? Một, trò chuyện về bất cứ điều gì. Hai, luyện một tình huống. Ba, học từ mới.",
     fallbackLine: "Let's talk about something fun. What do you like to do after school?",
   };

@@ -44,7 +44,7 @@ Output: ONLY a JSON object, no markdown fences:
 
 /* 9 tên linh vật "bạn Mực Tí" (khớp PERSONAS ở landing/ngoaingu/js/rp/rp-persona.js): trình duyệt gửi tên đang hiện dưới chân linh vật; AI PHẢI xưng đúng tên đó
    (trước đây AI lấy tên từ vai của tình huống, vd "Ben", nên hỏi tên thì nói tên khác tên đang hiện). Chỉ nhận tên trong danh sách này. */
-const PERSONA_NAMES = ["Buddy", "Sunny", "Quinn", "Momo", "Vivi", "Zippy", "Jojo", "Cocoa", "Misty"];
+const PERSONA_NAMES = ["Bubi", "Sunny", "Quinn", "Momo", "Vivi", "Zippy", "Jojo", "Cocoa", "Misty"];
 function sceneBlock(sc, level, persona) {
   const lv = LEVELS[level] || LEVELS.A2;
   const role = persona ? String(sc.role).replace(/^[^,]+,/, persona + ",") : sc.role;   // đổi tên đứng đầu vai ("Ben, who plays…") thành tên linh vật

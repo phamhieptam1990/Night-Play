@@ -55,5 +55,11 @@ const mem = { _: {}, getItem(k) { return this._[k] || null; }, setItem(k, v) { t
   t("câu thường vẫn qua AI", aiCalls === 2 && !r.fast);
   const jp = await api.postStream("turn", { userText: "What does cook mean?", ui: "vi", lang: "ja", scenarioId: "free-chat", history: [] }, () => {});
   t("tiếng Nhật/Hàn: không dùng dạy từ tiếng Anh (qua AI)", !jp.fast);
+  /* AI báo lỗi (login / hết giờ / quá tải): ném ra đúng một lần, KHÔNG gọi AI lần hai */
+  let tries = 0;
+  const bad = K.withKb({ postStream: async () => { tries++; throw Object.assign(new Error("http 401"), { status: 401, code: "login" }); } }, { storage: mem, rnd: () => 0.1, topics: async () => topics, grammar: async () => bank, scene: () => ({ tips: [] }), scenes: async () => scenes, word: async () => null });
+  let thrown = null;
+  try { await bad.postStream("turn", { userText: "A completely new unusual sentence here", ui: "vi", lang: "en", scenarioId: "free-chat", history: [] }, () => {}); } catch (e) { thrown = e; }
+  t("AI báo lỗi: ném đúng mã (login) và chỉ gọi AI MỘT lần", thrown && thrown.code === "login" && tries === 1, "tries=" + tries);
   console.log("✓ tất cả đạt (" + ok + " kiểm)");
 })().catch((e) => { console.error("✗ " + e.message); process.exit(1); });

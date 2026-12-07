@@ -24,4 +24,4 @@ export function sortByLevel(list, est) {
   return list.map((s, i) => [s, i]).sort((a, b) => d(a[0]) - d(b[0]) || a[1] - b[1]).map((x) => x[0]);
 }
 /* mục "Trò chuyện tự do" (không có hội thoại mẫu → không có kịch bản dự phòng) */
-export const freeSit = (t, group) => ({ id: FREE, ic: "smalltalk", lv: "", t: t("rp.free"), te: "Free chat", st: t("rp.freeDesc"), ste: "Pick any friendly topic and talk with Buddy.", d: [], tips: [], sc: group || "buddy", free: true });
+export const freeSit = (t, group) => ({ id: FREE, ic: "smalltalk", lv: "", t: t("rp.free"), te: "Free chat", st: t("rp.freeDesc"), ste: "Pick any friendly topic and talk with Bubi.", d: [], tips: [], sc: group || "buddy", free: true });

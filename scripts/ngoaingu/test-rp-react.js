@@ -2,7 +2,7 @@
 /* Test phản hồi tức thì + nhịp im lặng (rp-react.js, rp-idle.js) bằng Node, không cần trình duyệt: node scripts/ngoaingu/test-rp-react.js */
 const fs = require("fs"), os = require("os"), path = require("path"), assert = require("assert");
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "rpr-")), base = path.join(__dirname, "../../landing/ngoaingu/js/rp/");
-fs.writeFileSync(path.join(dir, "rp-react.mjs"), fs.readFileSync(base + "rp-react.js", "utf8").replace(/import \{[^}]+\} from "[^"]+";/, "const speak = () => true, canSpeak = () => true;"));
+fs.writeFileSync(path.join(dir, "rp-react.mjs"), fs.readFileSync(base + "rp-react.js", "utf8").replace(/import \{[^}]+\} from "[^"]+";/, "const speak = () => true, canSpeak = () => true;").replace(/import \* as TTS from "[^"]+";/, "const TTS = { isReady: () => false, serverOn: () => false, speak: () => true, setWarmList: () => {} };"));
 fs.copyFileSync(base + "rp-idle.js", path.join(dir, "rp-idle.mjs"));
 let ok = 0;
 const t = (n, fn) => (fn(), ok++);
