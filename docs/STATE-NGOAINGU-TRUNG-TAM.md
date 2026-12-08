@@ -38,6 +38,6 @@ Cách làm (chủ site chốt 2026-12-08): Claude chính làm "chuyên gia/ngư�
 7. ~~EN B1 (10 chương) + thi~~ xong + merge 2026-12-09 (đề server/ng-exam/en-b1.js; cần rà IPA/tiếng Việt)
 8. ~~EN B2 (10 chương) + thi~~ xong + merge 2026-12-09 (đề en-b2; dùng "got" kiểu Anh-Anh vài chỗ, cần rà) → TIẾNG ANH ĐỦ A1–B2
 9. JA A1 ~~xong + merge 2026-12-09~~ (đề ja-a1; đã sửa 2026-12-09: rp-norm.js + ja-kana-map.js chuẩn hoá kanji↔kana (thêm cụm mustUse có kanji thì bổ sung bảng), hub hiện thông báo chờ duyệt (c.reviewNote)) ; A2 ~~xong + merge 2026-12-09~~ (đề ja-a2) → còn B1, B2 (mỗi cấp 10 chương + thi; nhãn "chờ người bản ngữ duyệt")
-10. KO A1 ~~xong 2026-12-09~~ (10 chương + đề ko-a1, nhãn "chờ người bản ngữ duyệt"; còn A2, B1, B2)
+10. KO A1 ~~xong 2026-12-09~~ (đề ko-a1); A2 ~~xong + merge 2026-12-09~~ (đề ko-a2) → còn B1, B2
 11. Luyện thi: IELTS Speaking/Writing, TOEIC nghe-đọc, JLPT N5→N3, TOPIK I→II (đề tự soạn)
 12. GĐ7: trang Mới (launches.json + ảnh shots-moi), sitemap, Lighthouse, kiểm chữ pháp lý chứng chỉ
