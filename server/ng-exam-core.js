@@ -1,14 +1,20 @@
 "use strict";
 /* LÕI THUẦN của bài thi cuối cấp Ngoại Ngữ (không DB, không mạng): lấy mẫu đề theo seed, bỏ đáp án, chấm tự động, quy tắc đạt, giới hạn lượt thi, mã chứng chỉ.
-   Dùng bởi server/ng-course.js; thử bằng scripts/ngoaingu/test-ng-exam.js. Đề nằm ở server/data/ng-exam/<lang>-<level>.js. */
+   Dùng bởi server/ng-course.js; thử bằng scripts/ngoaingu/test-ng-exam.js. Đề nằm ở server/ng-exam/<lang>-<level>.js (hoặc env NG_EXAM_BANK_JSON). */
 const crypto = require("crypto");
 
-const EXAMS = { "en-a1": () => require("./data/ng-exam/en-a1") };
+const EXAMS = { "en-a1": () => require("./ng-exam/en-a1") };
+/* Có env NG_EXAM_BANK_JSON (chuỗi JSON {"en-a1": {lang, level, minutes, take, bank:{listening,reading}, writing, speaking}}) thì dùng nó thay tệp trong repo. */
+function envBank(key) {
+  const raw = process.env.NG_EXAM_BANK_JSON;
+  if (!raw) return null;
+  try { const j = JSON.parse(raw); return j && j[key] && j[key].bank ? j[key] : null; } catch (e) { return null; }
+}
 const SKILLS = ["listening", "reading", "writing", "speaking"];
 const PASS_TOTAL = 70, PASS_SKILL = 50, MAX_TRIES = 3, WINDOW_MS = 7 * 86400000, EXAM_MS = 45 * 60000;
 const CODE_ALPHA = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";   // bỏ 0/O/1/I/L cho dễ đọc
 
-const examOf = (lang, level) => { const f = EXAMS[String(lang).toLowerCase() + "-" + String(level).toLowerCase()]; return f ? f() : null; };
+const examOf = (lang, level) => { const k = String(lang).toLowerCase() + "-" + String(level).toLowerCase(), f = EXAMS[k]; return envBank(k) || (f ? f() : null); };
 const levelNeedsPlan = (level) => String(level).toUpperCase() !== "A1";   // A1 miễn phí; A2+ cần gói AI
 
 /* PRNG xác định (mulberry32) từ chuỗi seed */
@@ -31,7 +37,7 @@ function paper(exam, seed) {
 }
 /* Bản gửi cho trình duyệt: KHÔNG có a, kw, min */
 function strip(p) {
-  const item = (x) => { const o = { id: x.id, q: x.q, choices: x.choices }; if (x.tts) o.tts = x.tts; if (x.text) o.text = x.text; return o; };
+  const item = (x) => { const o = { id: x.id, q: x.q, choices: x.choices }; if (x.tts) { o.audio = x.tts; o.hide = true; } if (x.text) o.text = x.text; return o; };
   return { listening: p.listening.map(item), reading: p.reading.map(item), writing: p.writing.map((x) => ({ id: x.id, prompt: x.prompt })), speaking: p.speaking.map((x) => ({ id: x.id, prompt: x.prompt })) };
 }
 /* answers: {id: chỉ số đáp án}; thiếu/sai kiểu = sai. Trả {pct 0..100, right, n} */
@@ -61,12 +67,4 @@ const cleanName = (s) => String(s || "").replace(/[\u0000-\u001f\u007f<>]/g, "")
 /* Tên chỉ công khai khi người học chọn hiện VÀ không phải trẻ em (<13) */
 const publicName = (row) => (row.show_name && !row.kid && row.display_name ? row.display_name : null);
 
-/* Chấm dự phòng khi LLM không dùng được: đếm từ, số câu, từ gợi ý, dấu câu. Trần 75 để không cho điểm tuyệt đối khi chưa có người/AI đọc. */
-function heuristic(text, p) {
-  const t = String(text || "").trim(), words = t.toLowerCase().match(/[a-z']+/g) || [];
-  if (words.length < 3) return 0;
-  const len = Math.min(1, words.length / p.min), sent = Math.min(1, (t.match(/[.!?]/g) || []).length / 3);
-  const kw = Math.min(1, words.filter((w) => p.kw.includes(w)).length / 3), cap = /^[A-Z]/.test(t) ? 1 : 0.5;
-  return Math.round(75 * (0.4 * len + 0.2 * sent + 0.3 * kw + 0.1 * cap));
-}
-module.exports = { EXAMS, SKILLS, PASS_TOTAL, PASS_SKILL, MAX_TRIES, WINDOW_MS, EXAM_MS, examOf, levelNeedsPlan, rng, sample, paper, strip, gradeAuto, total, passes, canStart, certCode, CODE_RE, cleanName, publicName, heuristic, clamp };
+module.exports = { EXAMS, SKILLS, PASS_TOTAL, PASS_SKILL, MAX_TRIES, WINDOW_MS, EXAM_MS, examOf, levelNeedsPlan, rng, sample, paper, strip, gradeAuto, total, passes, canStart, certCode, CODE_RE, cleanName, publicName, clamp };

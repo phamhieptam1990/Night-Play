@@ -8,8 +8,16 @@ const t = (n, c, x) => (c ? (ok++, console.log("  ✓ " + n)) : (bad++, console.
 const exam = core.examOf("en", "A1");
 
 console.log("đề + lấy mẫu");
+{
+  const keep = process.env.NG_EXAM_BANK_JSON;
+  process.env.NG_EXAM_BANK_JSON = JSON.stringify({ "en-a1": { lang: "en", level: "A1", minutes: 45, take: { listening: 1, reading: 1, writing: 1, speaking: 1 }, bank: { listening: [], reading: [] }, writing: [], speaking: [] } });
+  t("NG_EXAM_BANK_JSON thay tệp đề", core.examOf("en", "A1").take.listening === 1);
+  process.env.NG_EXAM_BANK_JSON = "{hỏng";
+  t("NG_EXAM_BANK_JSON hỏng → dùng tệp", core.examOf("en", "A1").bank.listening.length >= 24);
+  if (keep === undefined) delete process.env.NG_EXAM_BANK_JSON; else process.env.NG_EXAM_BANK_JSON = keep;
+}
 const b = exam.bank;
-t("ngân hàng ≥ 30 câu tự chấm", b.listening.length + b.reading.length >= 30, b.listening.length + "+" + b.reading.length);
+t("ngân hàng: nghe ≥ 24 và đọc ≥ 24", b.listening.length >= 24 && b.reading.length >= 24, b.listening.length + "+" + b.reading.length);
 const ids = [...b.listening, ...b.reading, ...exam.writing, ...exam.speaking].map((x) => x.id);
 t("id không trùng", new Set(ids).size === ids.length);
 t("đáp án hợp lệ", [...b.listening, ...b.reading].every((x) => Number.isInteger(x.a) && x.a >= 0 && x.a < x.choices.length && x.choices.length >= 2));
@@ -21,7 +29,7 @@ t("mỗi lượt 20 câu tự chấm + 2 viết + 2 nói", p1.listening.length +
 t("không trùng câu trong một đề", new Set(p1.listening.concat(p1.reading).map((x) => x.id)).size === 20);
 const s = JSON.stringify(core.strip(p1));
 t("bản gửi client không có đáp án", !/"a":/.test(s) && !/"kw"/.test(s) && !/"min"/.test(s));
-t("bản gửi vẫn có câu hỏi + lựa chọn + tts", /"choices"/.test(s) && /"tts"/.test(s) && /"prompt"/.test(s));
+t("bản gửi vẫn có câu hỏi + lựa chọn + audio (hide:true), không có tts", /"choices"/.test(s) && /"audio"/.test(s) && /"hide":true/.test(s) && !/"tts"/.test(s) && /"prompt"/.test(s));
 
 console.log("chấm điểm");
 const all = (k) => Object.fromEntries(p1[k].map((x) => [x.id, x.a]));
@@ -64,14 +72,13 @@ const wp = p1.writing, goodText = "My name is Lan. I am ten years old. I live in
   const r2 = await gradeOpen({ kind: "writing", prompts: wp, answers: { [wp[0].id]: goodText, [wp[1].id]: goodText }, llm: bomb, budget: async () => true });
   t("điểm LLM bị kẹp 0..5", r2.per[wp[0].id] === 100 && r2.per[wp[1].id] === 0);
   const r3 = await gradeOpen({ kind: "writing", prompts: wp, answers: { [wp[0].id]: goodText, [wp[1].id]: goodText }, llm: async () => { throw new Error("x"); }, budget: async () => true });
-  t("LLM lỗi → heuristic, ≤ 75", r3.via === "heuristic" && r3.pct > 0 && r3.pct <= 75, JSON.stringify(r3));
+  t("LLM lỗi → pending (không chấm tạm)", r3.pending === true && r3.pct === undefined, JSON.stringify(r3));
   const r4 = await gradeOpen({ kind: "writing", prompts: wp, answers: { [wp[0].id]: goodText }, llm: null });
-  t("không có LLM → heuristic", r4.via === "heuristic");
+  t("không có LLM → pending", r4.pending === true);
   const r5 = await gradeOpen({ kind: "speaking", prompts: p1.speaking, answers: {}, llm: mock, budget: async () => true });
   t("bỏ trống = 0, không gọi LLM", r5.pct === 0 && r5.via === "empty");
   const r6 = await gradeOpen({ kind: "writing", prompts: wp, answers: { [wp[0].id]: goodText, [wp[1].id]: goodText }, llm: mock, budget: async () => false });
-  t("hết ngân sách → heuristic", r6.via === "heuristic");
-  t("heuristic: câu rác thấp", core.heuristic("asdf qwer zxcv", wp[0]) < 20 && core.heuristic("", wp[0]) === 0);
+  t("hết ngân sách → pending", r6.pending === true);
 
   console.log("API (DB giả)");
   await api();
@@ -86,11 +93,15 @@ async function api() {
     async query(sql, a = []) {
       sql = sql.replace(/\s+/g, " ");
       if (/^select pg_advisory/.test(sql)) return { rows: [] };
-      if (/^select id, seed, started_at, finished_at from ng_exam_attempt/.test(sql)) return { rows: attempts.filter((x) => x.user_id === a[0] && x.lang === a[1] && x.level === a[2]).sort((x, y) => y.started_at - x.started_at) };
-      if (/^insert into ng_exam_attempt/.test(sql)) { const r = { id: "00000000-0000-4000-8000-" + String(++nid).padStart(12, "0"), user_id: a[0], lang: a[1], level: a[2], seed: a[3], started_at: new Date(T.now), finished_at: null }; attempts.push(r); return { rows: [r] }; }
+      if (/^select id, seed, started_at, finished_at from ng_exam_attempt/.test(sql)) return { rows: attempts.filter((x) => x.user_id === a[0] && x.lang === a[1] && x.level === a[2] && x.status !== "pending_grade").sort((x, y) => y.started_at - x.started_at) };
+      if (/^insert into ng_exam_attempt/.test(sql)) { const r = { id: "00000000-0000-4000-8000-" + String(++nid).padStart(12, "0"), user_id: a[0], lang: a[1], level: a[2], seed: a[3], started_at: new Date(T.now), finished_at: null, status: "open" }; attempts.push(r); return { rows: [r] }; }
       if (/^update ng_exam_attempt set finished_at/.test(sql)) { const r = attempts.find((x) => x.id === a[0] && x.user_id === a[1] && !x.finished_at); if (r) r.finished_at = new Date(T.now); return { rows: r ? [r] : [] }; }
-      if (/^update ng_exam_attempt set scores/.test(sql)) { const r = attempts.find((x) => x.id === a[0]); Object.assign(r, { scores: JSON.parse(a[1]), total: a[2], passed: a[3] }); return { rows: [] }; }
-      if (/^select started_at from ng_exam_attempt/.test(sql)) return { rows: attempts.filter((x) => x.user_id === a[0] && x.lang === a[1] && x.level === a[2]) };
+      if (/^update ng_exam_attempt set scores/.test(sql)) { const r = attempts.find((x) => x.id === a[0]); Object.assign(r, { scores: JSON.parse(a[1]), total: a[2], passed: a[3], status: "done", answers: null }); return { rows: [] }; }
+      if (/^select started_at from ng_exam_attempt/.test(sql)) return { rows: attempts.filter((x) => x.user_id === a[0] && x.lang === a[1] && x.level === a[2] && x.status !== "pending_grade") };
+      if (/^update ng_exam_attempt set status = 'done' where/.test(sql)) { attempts.find((x) => x.id === a[0]).status = "done"; return { rows: [] }; }
+      if (/^update ng_exam_attempt set status = 'pending_grade', answers/.test(sql)) { Object.assign(attempts.find((x) => x.id === a[0]), { status: "pending_grade", answers: JSON.parse(a[1]) }); return { rows: [] }; }
+      if (/^update ng_exam_attempt set status = 'pending_grade' where/.test(sql)) { attempts.find((x) => x.id === a[0]).status = "pending_grade"; return { rows: [] }; }
+      if (/^update ng_exam_attempt set status = 'grading'/.test(sql)) { const r = attempts.find((x) => x.id === a[0] && x.user_id === a[1] && x.status === "pending_grade"); if (r) r.status = "grading"; return { rows: r ? [r] : [] }; }
       if (/^select code from ng_cert/.test(sql)) return { rows: certs.filter((c) => c.user_id === a[0] && c.lang === a[1] && c.level === a[2] && !c.revoked).slice(0, 1) };
       if (/^insert into ng_cert/.test(sql)) { certs.push({ code: a[0], user_id: a[1], display_name: a[2], show_name: a[3], kid: a[4], lang: a[5], level: a[6], scores: JSON.parse(a[7]), issued_at: new Date(T.now), revoked: false }); return { rows: [] }; }
       if (/^select display_name, show_name/.test(sql)) return { rows: certs.filter((c) => c.code === a[0]) };
@@ -103,7 +114,7 @@ async function api() {
   const T = { now: Date.parse("2026-12-08T10:00:00Z") };
   const out = (status, body) => ({ status, body });
   install({ route: (m, re, fn) => routes.push({ m, re, fn }), out, limited: async () => false, db, ipHash: (x) => x, noTable: () => false, env: (k, d) => d,
-    ngai: { userOf: async (h) => h.plan || "" }, accountOf: async (h) => h.user || "", llm: async ({ messages }) => ({ obj: { items: [...messages[0].content.matchAll(/<answer id="(\w+)"/g)].map((m) => ({ id: m[1], task: 4, language: 4, accuracy: 4 })) } }), now: () => T.now });
+    ready: () => T.ready !== false, ngai: { userOf: async (h) => h.plan || "" }, accountOf: async (h) => h.user || "", llm: async ({ messages }) => T.llmFail ? Promise.reject(new Error("x")) : ({ obj: { items: [...messages[0].content.matchAll(/<answer id="(\w+)"/g)].map((m) => ({ id: m[1], task: 4, language: 4, accuracy: 4 })) } }), now: () => T.now });
   const call = (m, path, headers, body) => { for (const r of routes) { const x = path.match(r.re); if (x && r.m === m) return r.fn({ m: x, headers: headers || {}, body: body || {}, ip: "1.1.1.1" }); } throw new Error("no route " + path); };
   const U = { user: "u1" };
   const solve = (sec, good) => ({
@@ -161,6 +172,33 @@ async function api() {
   const s8 = await call("POST", "/api/ng/exam/start", { user: "u4" }, { lang: "en", level: "A1" });
   T.now += 50 * 60000;
   t("nộp sau 47 phút → 410 expired", (await call("POST", "/api/ng/exam/submit", { user: "u4" }, { attemptId: s8.body.attemptId, answers: {} })).status === 410);
+
+  console.log("AI chấm lỗi / chưa sẵn sàng");
+  T.ready = false;
+  const nAtt = attempts.length;
+  const g503 = await call("POST", "/api/ng/exam/start", { user: "u6" }, { lang: "en", level: "A1" });
+  t("chưa có AI chấm → start 503 grader_unavailable, không tốn lượt", g503.status === 503 && g503.body.error === "grader_unavailable" && attempts.length === nAtt);
+  T.ready = true;
+  const s9 = await call("POST", "/api/ng/exam/start", { user: "u6" }, { lang: "en", level: "A1" });
+  T.llmFail = true;
+  const pend = await call("POST", "/api/ng/exam/submit", { user: "u6" }, { attemptId: s9.body.attemptId, answers: cheat(seedOf(s9.body.attemptId), s9.body.sections), name: "Zed", showName: true });
+  t("LLM lỗi lúc nộp → {pending:true}, không cấp chứng chỉ", pend.status === 200 && pend.body.pending === true && !pend.body.cert && !certs.some((c) => c.user_id === "u6"));
+  t("lượt lưu pending_grade kèm bài làm", attempts.find((x) => x.id === s9.body.attemptId).status === "pending_grade" && !!attempts.find((x) => x.id === s9.body.attemptId).answers);
+  const s10 = await call("POST", "/api/ng/exam/start", { user: "u6" }, { lang: "en", level: "A1" });
+  t("lượt pending không tính vào giới hạn (vẫn còn 2 sau lượt mới)", s10.status === 200 && s10.body.attemptsLeft === 2, JSON.stringify(s10.body.attemptsLeft));
+  const rg1 = await call("POST", "/api/ng/exam/regrade", { user: "u6" }, { attemptId: s9.body.attemptId });
+  t("regrade khi LLM còn lỗi → vẫn pending, giữ nguyên trạng thái", rg1.body.pending === true && attempts.find((x) => x.id === s9.body.attemptId).status === "pending_grade");
+  T.ready = false;
+  t("regrade khi chưa có AI → 503", (await call("POST", "/api/ng/exam/regrade", { user: "u6" }, { attemptId: s9.body.attemptId })).status === 503);
+  T.ready = true;
+  t("regrade lượt của người khác → 409", (await call("POST", "/api/ng/exam/regrade", { user: "u7" }, { attemptId: s9.body.attemptId })).status === 409);
+  T.llmFail = false;
+  const rg2 = await call("POST", "/api/ng/exam/regrade", { user: "u6" }, { attemptId: s9.body.attemptId });
+  t("regrade thành công → chấm xong, đạt, có chứng chỉ", rg2.body.passed === true && core.CODE_RE.test(rg2.body.cert.code) && rg2.body.graded.writing === "llm", JSON.stringify(rg2.body));
+  const zc = await call("GET", "/api/ng/cert/" + rg2.body.cert.code);
+  t("regrade giữ lựa chọn tên đã gửi lúc nộp", zc.body.name === "Zed");
+  t("regrade lần nữa → 409 not_pending", (await call("POST", "/api/ng/exam/regrade", { user: "u6" }, { attemptId: s9.body.attemptId })).status === 409);
+  t("regrade attemptId rác → 400", (await call("POST", "/api/ng/exam/regrade", { user: "u6" }, { attemptId: "x" })).status === 400);
 
   console.log("tiến độ");
   const pr = (await call("POST", "/api/ng/course/progress", U, { progress: { "en-a1-u1-l1": { done: 1, score: 80, at: T.now - 5000 }, "en-a1-u1": { test: 90, at: T.now }, "zz-a1-u1-l1": { done: 1, score: 1 }, "evil": { done: 1 }, "en-a1-u2-l3": { done: 0, score: 50 } } })).body.progress;

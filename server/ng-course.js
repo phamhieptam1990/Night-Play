@@ -2,7 +2,8 @@
 /* KHOÁ HỌC Ngoại Ngữ phía máy chủ (docs/API-NG-EXAM.md; kế hoạch docs/PLAN-NGOAINGU-TRUNG-TAM.md GĐ3). Cần đăng nhập miễn phí (ng-free) hoặc gói AI.
    - POST /api/ng/course/progress {progress}      → gộp tiến độ theo điểm cao nhất, trả bản đã gộp
    - POST /api/ng/exam/start  {lang, level}       → {attemptId, sections (KHÔNG đáp án), expiresAt}
-   - POST /api/ng/exam/submit {attemptId, answers, name?, showName?, kid?} → chấm ở máy chủ; đạt thì cấp chứng chỉ
+   - POST /api/ng/exam/submit {attemptId, answers, name?, showName?, kid?} → chấm ở máy chủ; đạt thì cấp chứng chỉ; AI chấm lỗi → {pending:true}
+   - POST /api/ng/exam/regrade {attemptId} → chấm lại lượt pending_grade
    - GET  /api/ng/cert/:code                      → công khai: xác minh chứng chỉ (tên chỉ hiện khi người học cho phép và không phải trẻ em) */
 const crypto = require("crypto");
 const core = require("./ng-exam-core");
@@ -39,7 +40,7 @@ function toProgress(rows) {
 
 module.exports = function install(d) {
   const { route, out, limited, db, ipHash, noTable, accountOf, ngai, env } = d;
-  const llm = d.llm || null, now = d.now || (() => Date.now());
+  const llm = d.llm || null, ready = d.ready || (() => !!llm), now = d.now || (() => Date.now());
   const budget = d.budget || (async () => {
     const day = new Date().toISOString().slice(0, 10), cap = Math.max(1, +env("ROLEPLAY_DAILY_CAP", "3000") || 3000);
     return !(await limited("rp:cap:" + day, cap, 86400000));
@@ -72,12 +73,13 @@ module.exports = function install(d) {
     const lang = String((body && body.lang) || "").toLowerCase(), level = String((body && body.level) || "").toUpperCase();
     const exam = core.examOf(lang, level);
     if (!exam) return out(404, { error: "no_exam" });
+    if (!ready()) return out(503, { error: "grader_unavailable" });   // chưa chấm được viết/nói thì không cho thi (không tốn lượt)
     if (core.levelNeedsPlan(level) && !(ngai && (await ngai.userOf(headers)))) return out(402, { error: "plan_required" });
     if (await limited("ex:" + u, 30, 3600000)) return out(429, { error: "rate_limited" });
     try {
       const r = await db.tx(async (c) => {
         await c.query("select pg_advisory_xact_lock(hashtext($1))", ["ngexam:" + u]);
-        const { rows } = await c.query("select id, seed, started_at, finished_at from ng_exam_attempt where user_id = $1 and lang = $2 and level = $3 and started_at > now() - interval '7 days' order by started_at desc", [u, lang, level]);
+        const { rows } = await c.query("select id, seed, started_at, finished_at from ng_exam_attempt where user_id = $1 and lang = $2 and level = $3 and status <> 'pending_grade' and started_at > now() - interval '7 days' order by started_at desc", [u, lang, level]);
         const open = rows.find((x) => !x.finished_at && now() - +new Date(x.started_at) < core.EXAM_MS);
         if (open) return { id: open.id, seed: open.seed, at: +new Date(open.started_at), left: core.canStart(rows, now()).left };
         const g = core.canStart(rows, now());
@@ -91,32 +93,56 @@ module.exports = function install(d) {
     } catch (e) { return migr(e); }
   });
 
+  /* Chấm một lượt đã đóng (finished_at đã đặt). Chấm viết/nói bằng LLM lỗi → lưu "pending_grade" (không tính vào giới hạn 3 lượt, không cấp chứng chỉ) để /exam/regrade. */
+  async function finish(u, id, a, ans, meta) {
+    const exam = core.examOf(a.lang, a.level), p = core.paper(exam, a.seed);
+    const li = core.gradeAuto(p.listening, ans.listening), re = core.gradeAuto(p.reading, ans.reading);
+    const [wr, sp] = await Promise.all([
+      gradeOpen({ kind: "writing", prompts: p.writing, answers: ans.writing, llm, budget }),
+      gradeOpen({ kind: "speaking", prompts: p.speaking, answers: ans.speaking, llm, budget }),
+    ]);
+    if (wr.pending || sp.pending) {
+      await db.query("update ng_exam_attempt set status = 'pending_grade', answers = $2::jsonb where id = $1", [id, JSON.stringify({ ans, meta })]);
+      return out(200, { pending: true, attemptId: id });
+    }
+    const scores = { listening: li.pct, reading: re.pct, writing: wr.pct, speaking: sp.pct }, total = core.total(scores), passed = core.passes(scores, total);
+    const cert = passed ? await issue(u, a, scores, meta) : null;
+    await db.query("update ng_exam_attempt set scores = $2::jsonb, total = $3, passed = $4, status = 'done', answers = null where id = $1", [id, JSON.stringify(scores), total, passed]);
+    const { rows: all } = await db.query("select started_at from ng_exam_attempt where user_id = $1 and lang = $2 and level = $3 and status <> 'pending_grade' and started_at > now() - interval '7 days'", [u, a.lang, a.level]);
+    return out(200, {
+      scores, total, passed, rule: { total: core.PASS_TOTAL, skill: core.PASS_SKILL }, wrong: { listening: li.n - li.right, reading: re.n - re.right },
+      graded: { writing: wr.via, speaking: sp.via }, cert, attemptsLeft: core.canStart(all, now()).left,
+    });
+  }
+  const metaOf = (b) => ({ name: b && b.name, showName: !!(b && b.showName === true), kid: !!(b && b.kid === true) });
+
   route("POST", /^\/api\/ng\/exam\/submit$/, async ({ headers, body }) => {
     const u = await login(headers);
     if (!u) return out(401, { error: "login" });
     const id = String((body && body.attemptId) || "");
     if (!UUID.test(id)) return out(400, { error: "bad_input" });
     if (await limited("exs:" + u, 20, 3600000)) return out(429, { error: "rate_limited" });
-    const ans = (body && body.answers) || {};
     try {
       const { rows: [a] } = await db.query("update ng_exam_attempt set finished_at = now() where id = $1 and user_id = $2 and finished_at is null returning lang, level, seed, started_at", [id, u]);
       if (!a) return out(409, { error: "not_open" });   // không có / không của bạn / đã nộp rồi
-      if (now() - +new Date(a.started_at) > core.EXAM_MS + 120000) return out(410, { error: "expired" });
-      const exam = core.examOf(a.lang, a.level), p = core.paper(exam, a.seed);
-      const li = core.gradeAuto(p.listening, ans.listening), re = core.gradeAuto(p.reading, ans.reading);
-      const [wr, sp] = await Promise.all([
-        gradeOpen({ kind: "writing", prompts: p.writing, answers: ans.writing, llm, budget }),
-        gradeOpen({ kind: "speaking", prompts: p.speaking, answers: ans.speaking, llm, budget }),
-      ]);
-      const scores = { listening: li.pct, reading: re.pct, writing: wr.pct, speaking: sp.pct }, total = core.total(scores), passed = core.passes(scores, total);
-      let cert = null;
-      if (passed) cert = await issue(u, a, scores, body);
-      await db.query("update ng_exam_attempt set scores = $2::jsonb, total = $3, passed = $4 where id = $1", [id, JSON.stringify(scores), total, passed]);
-      const { rows: all } = await db.query("select started_at from ng_exam_attempt where user_id = $1 and lang = $2 and level = $3 and started_at > now() - interval '7 days'", [u, a.lang, a.level]);
-      return out(200, {
-        scores, total, passed, rule: { total: core.PASS_TOTAL, skill: core.PASS_SKILL }, wrong: { listening: li.n - li.right, reading: re.n - re.right },
-        graded: { writing: wr.via, speaking: sp.via }, cert, attemptsLeft: core.canStart(all, now()).left,
-      });
+      if (now() - +new Date(a.started_at) > core.EXAM_MS + 120000) { await db.query("update ng_exam_attempt set status = 'done' where id = $1", [id]); return out(410, { error: "expired" }); }
+      return await finish(u, id, a, (body && body.answers) || {}, metaOf(body));
+    } catch (e) { return migr(e); }
+  });
+
+  route("POST", /^\/api\/ng\/exam\/regrade$/, async ({ headers, body }) => {
+    const u = await login(headers);
+    if (!u) return out(401, { error: "login" });
+    const id = String((body && body.attemptId) || "");
+    if (!UUID.test(id)) return out(400, { error: "bad_input" });
+    if (!ready()) return out(503, { error: "grader_unavailable" });
+    if (await limited("exr:" + u, 20, 3600000)) return out(429, { error: "rate_limited" });
+    try {
+      const { rows: [a] } = await db.query("update ng_exam_attempt set status = 'grading' where id = $1 and user_id = $2 and status = 'pending_grade' returning lang, level, seed, started_at, answers", [id, u]);
+      if (!a) return out(409, { error: "not_pending" });
+      const saved = a.answers || {};
+      try { return await finish(u, id, a, saved.ans || {}, saved.meta || {}); }
+      catch (e) { await db.query("update ng_exam_attempt set status = 'pending_grade' where id = $1", [id]); throw e; }
     } catch (e) { return migr(e); }
   });
 

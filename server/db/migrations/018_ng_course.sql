@@ -23,7 +23,9 @@ CREATE TABLE IF NOT EXISTS ng_exam_attempt (
   finished_at timestamptz,
   scores      jsonb,                                 -- {listening, reading, writing, speaking} 0..100
   total       real,
-  passed      boolean
+  passed      boolean,
+  status      text NOT NULL DEFAULT 'open',          -- open | pending_grade (AI chấm lỗi, chờ /exam/regrade, KHÔNG tính vào giới hạn lượt) | done
+  answers     jsonb                                  -- chỉ giữ khi pending_grade (để chấm lại), xoá khi xong
 );
 CREATE INDEX IF NOT EXISTS ng_exam_attempt_user_idx ON ng_exam_attempt (user_id, lang, level, started_at DESC);
 

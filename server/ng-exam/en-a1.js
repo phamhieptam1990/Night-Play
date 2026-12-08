@@ -1,6 +1,8 @@
 "use strict";
-/* ĐỀ THI CUỐI CẤP Tiếng Anh A1 - CHỈ Ở MÁY CHỦ (đáp án KHÔNG bao giờ gửi cho trình duyệt; xem server/ng-exam-core.js strip()).
-   Ngân hàng: nghe 14 + đọc 16 câu tự chấm (mỗi lượt lấy mẫu 10 + 10), viết 3 đề (lấy 2), nói 3 đề (lấy 2), chấm bằng LLM theo thang CEFR A1.
+/* ĐỀ THI CUỐI CẤP Tiếng Anh A1. Đáp án KHÔNG bao giờ gửi cho trình duyệt (xem server/ng-exam-core.js strip()).
+   LƯU Ý: đề CÔNG KHAI trong repo, chỉ không được phục vụ tĩnh (nằm ngoài landing/). Khi có nhiều người thi sẽ chuyển sang ngân hàng lớn qua
+   biến môi trường NG_EXAM_BANK_URL; đã hỗ trợ sẵn NG_EXAM_BANK_JSON (chuỗi JSON {"en-a1": {...cùng hình dạng module.exports dưới đây}}) dùng thay tệp này.
+   Ngân hàng: nghe 24 + đọc 24 câu tự chấm (mỗi lượt lấy mẫu 10 + 10), viết 3 đề (lấy 2), nói 3 đề (lấy 2), chấm bằng LLM theo thang CEFR A1.
    Từ vựng/ngữ pháp lấy từ 10 chương scripts/ngoaingu/course/src/en/a1 (chào hỏi, gia đình, số, đồ ăn, nhà cửa, thì hiện tại đơn, giờ giấc...). */
 const L = (vi, en) => ({ vi, en });
 const mc = (id, q, choices, a, extra) => ({ id, q, choices, a, ...extra });
@@ -22,6 +24,16 @@ const listening = [
   mc("l12", L("Bạn ấy có bao nhiêu anh em trai?", "How many brothers does the speaker have?"), ["One", "Two", "Three"], 1, { tts: "I have two brothers and no sisters." }),
   mc("l13", L("Bạn ấy thức dậy lúc mấy giờ?", "What time does he get up?"), ["6:00", "6:30", "7:00"], 1, { tts: "He gets up at half past six every day." }),
   mc("l14", L("Họ đi đâu?", "Where are they going?"), ["To the market", "To the park", "To school"], 2, { tts: "We are going to school now. The bus is here." }),
+  mc("l15", L("Con mèo ở đâu?", "Where is the cat?"), ["On the sofa", "In the box", "Under the bed"], 1, { tts: "The cat is in the box. It is sleeping." }),
+  mc("l16", L("Người nói có mấy cuốn sách?", "How many books does the speaker have?"), ["Three", "Five", "Seven"], 1, { tts: "I have five books in my bag." }),
+  mc("l17", L("Sinh nhật của Mai là ngày nào?", "When is Mai's birthday?"), ["In May", "In March", "In June"], 0, { tts: "Mai's birthday is in May. She will be eleven." }),
+  mc("l18", L("Bạn ấy thích môn nào?", "Which subject does he like?"), ["Maths", "Art", "Sport"], 1, { tts: "He likes art. He doesn't like maths." }),
+  mc("l19", L("Họ ăn trưa ở đâu?", "Where do they have lunch?"), ["At home", "At school", "At a cafe"], 1, { tts: "We have lunch at school with our friends." }),
+  mc("l20", L("Anh ấy mặc gì?", "What is he wearing?"), ["A blue shirt", "A red coat", "A green hat"], 0, { tts: "Look at Tom. He is wearing a blue shirt and black shoes." }),
+  mc("l21", L("Siêu thị ở đâu?", "Where is the supermarket?"), ["Next to the bank", "Behind the school", "Opposite the park"], 0, { tts: "The supermarket is next to the bank." }),
+  mc("l22", L("Bạn ấy biết làm gì?", "What can she do?"), ["Swim", "Dance", "Sing"], 0, { tts: "She can swim very well, but she can't dance." }),
+  mc("l23", L("Bữa tiệc vào thứ mấy?", "What day is the party?"), ["Friday", "Saturday", "Sunday"], 1, { tts: "The party is on Saturday at four o'clock." }),
+  mc("l24", L("Gia đình có mấy người?", "How many people are in the family?"), ["Three", "Four", "Five"], 2, { tts: "There are five people in my family: my parents, my brother, my sister and me." }),
 ];
 
 const T_ANNA = "Hi! My name is Anna. I'm nine. I live in Da Nang with my mum, dad and little brother.";
@@ -32,6 +44,11 @@ const T_NOTE = "Hi Tom, I'm at the library. I will be home at five o'clock. Plea
 const T_SAM = "Sam goes to school by bike. It takes ten minutes. His sister walks because her school is near.";
 const T_POOL = "Swimming pool. No running. Children under ten must be with an adult.";
 const T_HOA = "My name is Hoa. I like English and maths, but music is my favourite subject. We have music on Friday.";
+
+const T_LIB = "The library opens at nine and closes at five. You can borrow three books for two weeks. Please be quiet.";
+const T_MAI = "Mai gets up at six. She has breakfast and goes to school by bus. After school she does her homework and plays with her dog.";
+const T_FOOD = "Welcome to Sun Cafe. Tea is two dollars. Coffee is three dollars. A sandwich is four dollars. We don't sell pizza.";
+const T_WEATH = "It is winter in Hanoi. It is cold and cloudy. In the south it is hot and sunny, so my cousins wear T-shirts all year.";
 
 const reading = [
   mc("r01", L("Tên cô bé là gì?", "What is the girl's name?"), ["Anna", "Amy", "Ann"], 0, { text: T_ANNA }),
@@ -50,6 +67,14 @@ const reading = [
   mc("r14", L("Ai phải đi cùng người lớn?", "Who must be with an adult?"), ["Children under ten", "Children over ten", "Everyone"], 0, { text: T_POOL }),
   mc("r15", L("Hoa thích môn nào nhất?", "What is Hoa's favourite subject?"), ["Maths", "English", "Music"], 2, { text: T_HOA }),
   mc("r16", L("Đúng hay sai: Hoa học nhạc vào thứ Sáu.", "True or false: Hoa has music on Friday."), TF, 0, { text: T_HOA }),
+  mc("r17", L("Thư viện đóng cửa lúc mấy giờ?", "When does the library close?"), ["4 o'clock", "5 o'clock", "9 o'clock"], 1, { text: T_LIB }),
+  mc("r18", L("Đúng hay sai: Bạn có thể mượn năm cuốn sách.", "True or false: You can borrow five books."), TF, 1, { text: T_LIB }),
+  mc("r19", L("Mai đến trường bằng gì?", "How does Mai go to school?"), ["By bus", "By bike", "On foot"], 0, { text: T_MAI }),
+  mc("r20", L("Sau giờ học Mai làm gì?", "What does Mai do after school?"), ["Watches TV", "Does homework", "Goes shopping"], 1, { text: T_MAI }),
+  mc("r21", L("Một ly cà phê giá bao nhiêu?", "How much is a coffee?"), ["Two dollars", "Three dollars", "Four dollars"], 1, { text: T_FOOD }),
+  mc("r22", L("Đúng hay sai: Quán bán pizza.", "True or false: The cafe sells pizza."), TF, 1, { text: T_FOOD }),
+  mc("r23", L("Mùa đông ở Hà Nội thế nào?", "What is winter in Hanoi like?"), ["Hot and sunny", "Cold and cloudy", "Warm and rainy"], 1, { text: T_WEATH }),
+  mc("r24", L("Đúng hay sai: Ở miền Nam trời nóng.", "True or false: It is hot in the south."), TF, 0, { text: T_WEATH }),
 ];
 
 /* Đề viết/nói (chấm LLM). kw: từ gợi ý để chấm dự phòng khi LLM không dùng được; min: số từ tối thiểu mong đợi. */
