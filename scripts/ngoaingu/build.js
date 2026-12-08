@@ -19,6 +19,7 @@ const TRY = { vi: "/ngoaingu/hoc-thu/", en: "/en/ngoaingu/try/" };
 const PAY = { vi: "/ngoaingu/goi-ai/", en: "/ngoaingu/goi-ai/?lang=en" };   // trang mua gói AI (một trang, hai ngôn ngữ)
 const HOC = { vi: "/ngoaingu/hoc/", en: "/en/ngoaingu/learn/" };
 const SOON = { vi: "/ngoaingu/sap-ra-mat/", en: "/en/ngoaingu/coming-soon/" };
+const CERT = { vi: "/ngoaingu/chung-chi/", en: "/en/ngoaingu/certificate/" };   // trang xác minh chứng chỉ (tpl-cert.html)
 const SRC = { vi: "/ngoaingu/nguon-du-lieu/", en: "/en/ngoaingu/sources/" };
 let COUNT = {},
   TOPICS = [];
@@ -36,6 +37,7 @@ const PAGES = [
   { cur: "hub", tpl: "tpl-hoc.html", out: { vi: "landing/ngoaingu/hoc/index.html", en: "landing/en/ngoaingu/learn/index.html" } },
   { tpl: "tpl-try.html", out: { vi: "landing/ngoaingu/hoc-thu/index.html", en: "landing/en/ngoaingu/try/index.html" } },
   { tpl: "tpl-soon.html", out: { vi: "landing/ngoaingu/sap-ra-mat/index.html", en: "landing/en/ngoaingu/coming-soon/index.html" } },
+  { tpl: "tpl-cert.html", out: { vi: "landing/ngoaingu/chung-chi/index.html", en: "landing/en/ngoaingu/certificate/index.html" } },
   { tpl: "tpl-sources.html", out: { vi: "landing/ngoaingu/nguon-du-lieu/index.html", en: "landing/en/ngoaingu/sources/index.html" } },
 ];
 for (const pg of PAGES) {
@@ -58,6 +60,8 @@ for (const pg of PAGES) {
     d.other_hoc = HOC[l === "vi" ? "en" : "vi"];
     d.soon_path = SOON[l];
     d.other_soon = SOON[l === "vi" ? "en" : "vi"];
+    d.cert_path = CERT[l];
+    d.other_cert = CERT[l === "vi" ? "en" : "vi"];
     d.sources_path = SRC[l];
     d.other_sources = SRC[l === "vi" ? "en" : "vi"];
     for (const k of ["en", "ja", "ko"]) d["n." + k] = (COUNT[k] || 0).toLocaleString(l === "vi" ? "vi-VN" : "en-US");

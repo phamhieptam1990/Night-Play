@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi" data-app="hub">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xác minh chứng chỉ | Học Vui Ngoại Ngữ</title>
+<meta name="description" content="Nhập mã chứng chỉ để kiểm tra chứng chỉ hoàn thành khoá của Học Vui Ngoại Ngữ.">
+<link rel="canonical" href="https://nightplay.vn/ngoaingu/chung-chi/">
+<link rel="alternate" hreflang="vi" href="https://nightplay.vn/ngoaingu/chung-chi/">
+<link rel="alternate" hreflang="en" href="https://nightplay.vn/en/ngoaingu/certificate/">
+<link rel="alternate" hreflang="x-default" href="https://nightplay.vn/ngoaingu/chung-chi/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Học Vui Ngoại Ngữ"><meta property="og:title" content="Xác minh chứng chỉ | Học Vui Ngoại Ngữ">
+<meta property="og:description" content="Nhập mã chứng chỉ để kiểm tra chứng chỉ hoàn thành khoá của Học Vui Ngoại Ngữ."><meta property="og:url" content="https://nightplay.vn/ngoaingu/chung-chi/"><meta property="og:locale" content="vi_VN">
+<meta name="theme-color" content="#F6F4F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12141F" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/ngoaingu/assets/mascot.svg">
+<script>
+try{var t=localStorage.getItem("theme")}catch(e){}
+document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+</script>
+<link rel="preload" href="/shared/fonts/inter-var-latin-vi.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/shared/fonts.css">
+<link rel="stylesheet" href="/shared/theme.css">
+<link rel="stylesheet" href="/lp/landing.css">
+<link rel="stylesheet" href="/ngoaingu/css/ngoaingu.css">
+<link rel="stylesheet" href="/ngoaingu/css/nav-icons.css">
+<link rel="stylesheet" href="/ngoaingu/css/learn.css">
+<link rel="stylesheet" href="/ngoaingu/css/chat.css">
+<link rel="stylesheet" href="/ngoaingu/css/polish.css">
+<link rel="stylesheet" href="/ngoaingu/css/dark.css">
+<link rel="stylesheet" href="/ngoaingu/css/cert.css">
+<link rel="stylesheet" href="/ngoaingu/css/cert-print.css" media="print">
+<link rel="stylesheet" href="/ngoaingu/css/hover.css">
+</head>
+<body data-lang="vi" class="certp">
+<a class="skip" href="#main">Bỏ qua tới nội dung</a>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="/ngoaingu/" aria-label="Học Vui Ngoại Ngữ"><img src="/ngoaingu/assets/mascot.svg" width="38" height="38" alt=""><span>Học Vui Ngoại Ngữ</span></a>
+  <nav class="links ng-links" aria-label="Chính"><a href="/ngoaingu/hoc/">Trung tâm</a><a href="/ngoaingu/">Luyện nói</a><a href="/ngoaingu/lo-trinh/">Lộ trình</a><a href="/ngoaingu/tinh-huong/">Kho tình huống</a><a href="/ngoaingu/tu-vung/">Từ vựng</a><a href="/ngoaingu/goi-ai/">Gói AI</a><a href="/ngoaingu/#hoidap">Hỏi đáp</a></nav>
+  <div class="tools">
+   <a class="lang" href="/en/ngoaingu/certificate/" hreflang="en" lang="en" data-set-lang="en" aria-label="Đổi sang tiếng Anh">EN</a>
+   <button class="ico" id="themeBtn" type="button" aria-label="Đổi giao diện sáng/tối"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+   <a class="btn sm" href="/ngoaingu/sap-ra-mat/">Học thử ngay</a>
+  </div>
+ </div>
+</header>
+<main id="main">
+<section class="cert-hero"><div class="wrap narrow">
+ <h1>Xác minh chứng chỉ</h1>
+ <p class="lead">Nhập mã trên chứng chỉ (dạng NG-EN-A1-XXXXXX) để xem chứng chỉ có thật không.</p>
+ <form id="certForm" class="cert-form" autocomplete="off">
+  <label for="certCode">Mã chứng chỉ</label>
+  <div class="cert-row"><input id="certCode" name="m" type="text" inputmode="text" maxlength="32" placeholder="NG-EN-A1-XXXXXX" autocapitalize="characters" spellcheck="false" required>
+   <button class="btn" type="submit">Kiểm tra</button></div>
+ </form>
+ <p id="certMsg" class="cert-msg" role="status" aria-live="polite"></p>
+</div></section>
+<section class="cert-sec"><div class="wrap narrow">
+ <article id="certCard" class="cert-card" hidden data-loading="Đang kiểm tra…" data-invalid="Không tìm thấy chứng chỉ với mã này. Hãy kiểm tra lại từng ký tự." data-error="Chưa kiểm tra được lúc này. Bạn thử lại sau nhé." data-badfmt="Mã chưa đúng dạng NG-EN-A1-XXXXXX."
+  data-anon="Học viên" data-lang="vi" data-l-en="Tiếng Anh" data-l-ja="Tiếng Nhật" data-l-ko="Tiếng Hàn">
+  <div class="cert-brand"><img src="/ngoaingu/assets/mascot.svg" width="72" height="72" alt=""><span>Học Vui Ngoại Ngữ</span></div>
+  <p class="cert-of">Chứng chỉ hoàn thành khoá</p>
+  <h2 id="certCourse" class="cert-course"></h2>
+  <p class="cert-to">Cấp cho</p>
+  <p id="certName" class="cert-name"></p>
+  <p class="cert-valid"><span aria-hidden="true">&#10003;</span> Chứng chỉ hợp lệ</p>
+  <h3 class="cert-sk-h">Điểm theo kỹ năng</h3>
+  <ul class="cert-skills" id="certSkills">
+   <li data-k="listening"><span>Nghe</span><i><b></b></i><em></em></li>
+   <li data-k="reading"><span>Đọc</span><i><b></b></i><em></em></li>
+   <li data-k="writing"><span>Viết</span><i><b></b></i><em></em></li>
+   <li data-k="speaking"><span>Nói</span><i><b></b></i><em></em></li>
+  </ul>
+  <dl class="cert-meta"><div><dt>Ngày cấp</dt><dd id="certDate"></dd></div><div><dt>Mã chứng chỉ</dt><dd id="certId"></dd></div></dl>
+  <p class="cert-note">Chứng chỉ hoàn thành khoá của Học Vui Ngoại Ngữ, cấp độ theo mô tả CEFR; không phải chứng chỉ quốc tế.</p>
+ </article>
+ <div id="certActions" class="cert-actions" hidden><button class="btn" id="certPrint" type="button">In / Lưu PDF</button><p>Muốn lưu PDF: bấm In rồi chọn &quot;Lưu dưới dạng PDF&quot;.</p></div>
+</div></section>
+</main>
+<footer class="foot">
+ <div class="wrap"><div class="fcols">
+  <div class="fl"><a class="brand" href="/ngoaingu/" aria-label="Học Vui Ngoại Ngữ"><img src="/ngoaingu/assets/mascot.svg" width="34" height="34" alt=""><span>Học Vui Ngoại Ngữ</span></a>
+   <p class="copy">&copy; <span id="yr">2026</span> Học Vui Ngoại Ngữ · <a class="lang" href="/en/ngoaingu/certificate/" hreflang="en" lang="en" data-set-lang="en">English</a></p><p class="bct-foot"><a href="https://online.gov.vn/nen-tang/b8cbe783-cdb4-45c1-ab08-80acf4fb7079" target="_blank" rel="noopener" title="Đã thông báo Bộ Công Thương"><img src="https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaThongBao.png" alt="Đã thông báo Bộ Công Thương" width="97" height="36" loading="lazy"></a></p></div>
+  <div class="fr"><nav class="flinks" aria-label="Chân trang"><a href="/">Play Hub</a><a href="/voice.html">Giọng đọc</a><a href="/ngoaingu/goi-ai/">Gói AI</a><a href="/ngoaingu/chung-chi/">Nguồn dữ liệu</a><a href="/privacy.html">Chính sách bảo mật</a><a href="/terms.html">Điều khoản sử dụng</a><a href="mailto:support@nightplay.vn">Liên hệ: support@nightplay.vn</a></nav></div>
+ </div>
+  </div>
+</footer>
+<script src="/ngoaingu/js/theme-lang.js"></script>
+<script src="/ngoaingu/js/cert.js"></script>
+</body>
+</html>
