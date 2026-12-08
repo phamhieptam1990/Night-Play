@@ -35,7 +35,7 @@ Cách làm (chủ site chốt 2026-12-08): Claude chính làm "chuyên gia/ngư�
 5. ~~GĐ3~~ [ĐÃ MERGE 346dd0ec + migration 018 production 2026-12-09; trước đó: XONG + duyệt 01:00, commit 2fa66732 trong WORKTREE .claude/worktrees/agent-ac0111e869f154a7f nhánh worktree-agent-ac0111e869f154a7f; 78 test ✓; đề ở server/ng-exam/, không cấp chứng chỉ khi chưa có LLM, pending_grade + regrade. MERGE sau 7:00; migration 018 production cần chủ site đồng ý] GĐ3 máy chủ: bảng Postgres + API tiến độ/thi/chứng chỉ; đề thi cuối cấp EN A1 (4 kỹ năng, đề + đáp án chỉ ở máy chủ: server/data/ng-exam/en-a1.*); trang xác minh chứng chỉ + PDF
 0a. ~~UI thi cuối cấp trong hub~~ xong + merge 2026-12-09 (js/course/exam-*.js, css/course-exam.css; link chứng chỉ dùng ?m=; chưa thử server thật)
 6. ~~EN A2 (10 chương) + thi cuối cấp~~ xong + merge 2026-12-09 (100 từ, đề server/ng-exam/en-a2.js; dùng chung src/en/a1/h.js; cần rà IPA/tiếng Việt; thẻ thi trong hub mới có đề A1+A2)
-7. EN B1 (10 chương) + thi
+7. ~~EN B1 (10 chương) + thi~~ xong + merge 2026-12-09 (đề server/ng-exam/en-b1.js; cần rà IPA/tiếng Việt)
 8. EN B2 (10 chương) + thi
 9. JA A1 → B2 (mỗi cấp 10 chương + thi; nhãn "chờ người bản ngữ duyệt")
 10. KO A1 → B2 (như JA)
