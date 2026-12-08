@@ -14,6 +14,7 @@ const EXAMS = {
   "ko-a2": () => require("./ng-exam/ko-a2"),
   "ja-b1": () => require("./ng-exam/ja-b1"),
   "ko-b1": () => require("./ng-exam/ko-b1"),
+  "ja-b2": () => require("./ng-exam/ja-b2"),
 };
 /* Có env NG_EXAM_BANK_JSON (chuỗi JSON {"en-a1": {lang, level, minutes, take, bank:{listening,reading}, writing, speaking}}) thì dùng nó thay tệp trong repo. */
 function envBank(key) {
