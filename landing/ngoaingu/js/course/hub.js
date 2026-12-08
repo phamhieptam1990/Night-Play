@@ -14,6 +14,7 @@ export function renderHub(root, S) {
   w.append(head(S), langTabs(S));
   const langs = (index && index.langs) || {},
     lv = (langs[lang] && langs[lang].levels) || {};
+  if (!kid && Object.keys((langs[lang] && langs[lang].prep) || {}).length) w.append(prepJump(t));   // lối tắt xuống mục Luyện thi
   if (kid) w.append(guide(t(course ? "c.guideHub" : "c.guideSoon")));
   if (course) w.append(continueCard(S));
   w.append(levelMap(S, lv));
@@ -24,6 +25,19 @@ export function renderHub(root, S) {
   w.append(certs(S, lv));
   if (!kid) w.append(prepSection(S));   /* luyện thi: chỉ người lớn */
   root.replaceChildren(w);
+}
+function prepJump(t) {
+  const b = el("button", "cs-prepjump");
+  b.type = "button";
+  b.append(icon("pencil", 18), el("span", "", t("c.prepJump")), el("span", "cs-arr", "↓"));
+  b.onclick = () => {
+    const sec = document.getElementById("csPrep");
+    if (!sec) return;
+    sec.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    const h = sec.querySelector("h3");
+    h && (h.tabIndex = -1, h.focus({ preventScroll: true }));
+  };
+  return b;
 }
 function head(S) {
   const { t, kid } = S,

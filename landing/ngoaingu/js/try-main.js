@@ -131,7 +131,7 @@ async function latestFirst() {
     };
     return {
       trk,
-      api: Lesson.wrapApi({ post, postStream }, lesson, lesson.goal.en, onSay),
+      api: Lesson.wrapApi({ post, postStream }, lesson, lesson.goal.en, onSay, c.lesson.lv),
       track: (base) => Lesson.tracked(base, onSay),   // chế độ cơ bản: giữ kịch bản của kho, chỉ so khớp chip
       mount: (note) => (bar = goalBar(root.querySelector(".rp-box"), root.querySelector(".rp-head"), lesson, ui, note)),
       done(rep) {

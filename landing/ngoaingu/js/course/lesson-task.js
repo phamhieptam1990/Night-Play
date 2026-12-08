@@ -5,6 +5,18 @@ import * as Speech from "../learn/speech.js";
 import { score as scoreOf } from "../learn/scoring.js";
 import { diff } from "../learn/ui-parts.js";
 import { icon } from "../icons.js";
+/* mục tiêu độ dài lấy từ đề (bản tiếng Anh): "600-700 characters" | "about 250 words" | "up to 50 characters" → {min,max,about?} hoặc null */
+export function targetOf(L) {
+  const x = String((L.prompt && L.prompt.en) || "").replace(/(\d),(\d{3})/g, "$1$2");
+  let m = /(\d{2,4})\s*[–-]\s*(\d{2,4})\s*(word|character)/i.exec(x);
+  if (m) return { min: +m[1], max: +m[2] };
+  m = /about (\d{2,4}) (word|character)/i.exec(x);
+  if (m) return { min: Math.round(+m[1] * 0.9), max: Math.round(+m[1] * 1.1), about: +m[1] };
+  m = /up to (\d{2,4}) (word|character)/i.exec(x);
+  return m ? { max: +m[1] } : null;
+}
+/* en đếm từ; ja/ko đếm ký tự (không tính khoảng trắng/xuống dòng) */
+export const countOf = (txt, lang) => (lang === "en" ? (txt.trim().match(/\S+/g) || []).length : txt.replace(/\s/g, "").length);
 export function taskSteps(L, ctx) {
   const { ui, lang, t } = ctx,
     model = (L.model && L.model.t) || "",
@@ -16,7 +28,7 @@ export function taskSteps(L, ctx) {
     let best = -1,
       stopFn = null,
       busy = false;
-    w.append(el("p", "cs-prompt", loc(L.prompt, ui)));
+    w.append(el("h2", "cs-ttl", loc(L.title, ui)), el("p", "cs-prompt", loc(L.prompt, ui)));
     const mw = el("div", "cs-model");
     mw.append(el("small", "", t("model")), el("p", "", model));
     mw.children[1].lang = lang;
@@ -64,14 +76,30 @@ export function taskSteps(L, ctx) {
       input.append(mic, hint);
     } else {
       const ta = el("textarea", "ng-input cs-ta");
-      ta.rows = 3;
+      ta.rows = L.kind === "write" ? 6 : 3;
       ta.lang = lang;
       ta.placeholder = t("c.typeAnswer");
       ta.setAttribute("aria-label", t("c.typeAnswer"));
       const sub = el("button", "ng-btn go", t("c.submit"));
       sub.type = "button";
       sub.onclick = () => ta.value.trim() && show(ta.value, "type");
-      input.append(ta, sub);
+      input.append(ta);
+      if (L.kind === "write") {
+        const tg = targetOf(L),
+          cnt = el("small", "cs-count"),
+          unit = t(lang === "en" ? "c.words" : "c.chars"),
+          upd = () => {
+            const n = countOf(ta.value, lang);
+            cnt.textContent = n + (tg ? " / " + (tg.about ? "~" + tg.about : tg.min ? tg.min + "–" + tg.max : "≤ " + tg.max) : "") + " " + unit;
+            cnt.classList.toggle("over", !!tg && n > tg.max);
+            ta.style.height = "auto";
+            ta.style.height = ta.scrollHeight + "px";
+          };
+        ta.addEventListener("input", upd);
+        upd();
+        input.append(cnt);
+      }
+      input.append(sub);
     }
     w.append(mw, input, res);
     if ((L.rubric || []).length) {

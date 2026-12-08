@@ -12,3 +12,5 @@
 .cs-ptx small { color: var(--ink2); font-size: 13px; font-weight: 700; }
 .cs-pnote { color: var(--ink2); font-size: 12px; overflow-wrap: anywhere; }
 .cs-prepnote { margin: 0; padding: 10px 12px; border-radius: 12px; border: 1px dashed var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--panel)); font-size: 14px; color: var(--ink); overflow-wrap: anywhere; }
+.cs-prepjump { display: inline-flex; align-items: center; gap: 6px; justify-self: start; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--accent); background: var(--panel); color: var(--ink); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+.cs-prepjump:hover { background: color-mix(in srgb, var(--accent) 12%, var(--panel)); }
