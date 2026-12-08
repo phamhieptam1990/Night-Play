@@ -1,0 +1,47 @@
+/* In / Lưu PDF chứng chỉ: chỉ giữ thẻ chứng chỉ, nền trắng, mực đen. Nạp với media="print". */
+@page {
+  size: A4 landscape;
+  margin: 14mm;
+}
+html,
+body {
+  background: #fff !important;
+  color: #000 !important;
+}
+.top,
+.foot,
+.skip,
+.cert-hero,
+.cert-actions,
+.ng-links {
+  display: none !important;
+}
+.cert-sec {
+  padding: 0;
+}
+.cert-card {
+  box-shadow: none;
+  border: 3px solid #333;
+  background: #fff;
+  color: #000;
+  break-inside: avoid;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.cert-card *,
+.cert-note,
+.cert-to,
+.cert-of,
+.cert-sk-h,
+.cert-meta dt {
+  color: #000 !important;
+}
+.cert-skills i {
+  background: #ddd;
+}
+.cert-skills b {
+  background: #333;
+}
+.cert-valid {
+  background: #eee;
+}
