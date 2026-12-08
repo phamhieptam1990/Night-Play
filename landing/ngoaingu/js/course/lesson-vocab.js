@@ -27,7 +27,7 @@ export function vocabSteps(L, ctx) {
     face.type = "button";
     face.setAttribute("aria-label", t("c.flip"));
     front.append(el("b", "cs-word", w.t));
-    if (w.ipa) front.append(el("span", "cs-ipa", "/" + String(w.ipa).replace(/^\/|\/$/g, "") + "/"));
+    if (w.ipa) front.append(el("span", "cs-ipa", (lang === "en" ? "/" + String(w.ipa).replace(/^\/|\/$/g, "") + "/" : String(w.ipa))));
     front.append(el("small", "", t("c.tapFlip")));
     backs.append(el("b", "cs-mean", mean(w, ui)));
     if (w.ex) {
