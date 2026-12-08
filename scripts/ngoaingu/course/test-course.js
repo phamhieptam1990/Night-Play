@@ -84,7 +84,7 @@ function course(file, lang, lv) {
   c.units.forEach((u, i) => {
     const w = u.id;
     const want = `${lang}-${lv.toLowerCase()}-u${i + 1}`;
-    if (u.id !== want || u.n !== i + 1 || !/^[a-z]+-a\d-u\d+$/.test(u.id)) err(w, "id/n sai, cần " + want);
+    if (u.id !== want || u.n !== i + 1 || !/^[a-z]+-[ab]\d-u\d+$/.test(u.id)) err(w, "id/n sai, cần " + want);
     uid(u.id, w); bil(u.title, w + ".title", true);
     for (const k of ["vi", "en"]) { if (!u.cando || !u.cando[k] || !u.cando[k].length) err(w, "cando." + k + " rỗng"); (u.cando[k] || []).forEach(s => str(s, w + ".cando")); }
     if (!u.lessons || u.lessons.length !== 5) return err(w, "cần đúng 5 bài");
