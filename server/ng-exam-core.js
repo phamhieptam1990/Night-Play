@@ -3,7 +3,7 @@
    Dùng bởi server/ng-course.js; thử bằng scripts/ngoaingu/test-ng-exam.js. Đề nằm ở server/ng-exam/<lang>-<level>.js (hoặc env NG_EXAM_BANK_JSON). */
 const crypto = require("crypto");
 
-const EXAMS = { "en-a1": () => require("./ng-exam/en-a1") };
+const EXAMS = { "en-a1": () => require("./ng-exam/en-a1"), "en-a2": () => require("./ng-exam/en-a2") };
 /* Có env NG_EXAM_BANK_JSON (chuỗi JSON {"en-a1": {lang, level, minutes, take, bank:{listening,reading}, writing, speaking}}) thì dùng nó thay tệp trong repo. */
 function envBank(key) {
   const raw = process.env.NG_EXAM_BANK_JSON;

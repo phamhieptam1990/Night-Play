@@ -100,8 +100,15 @@ let units = 0;
 for (const [lang, L] of Object.entries(idx.langs))
   for (const [lv, v] of Object.entries(L.levels)) {
     if (v.soon) continue;
-    units += course(path.join(DIR, lang, lv.toLowerCase() + ".json"), lang, lv);
-    if (v.units !== units && !errs.length) { /* index.units khớp từng khoá */ }
+    const n = course(path.join(DIR, lang, lv.toLowerCase() + ".json"), lang, lv);
+    if (v.units !== n) err(lang + lv, `index.units ${v.units} ≠ ${n}`);
+    units += n;
+  }
+/* mọi tệp khoá có sẵn đều phải được index liệt kê (và đã được kiểm ở trên) */
+for (const lang of fs.readdirSync(DIR).filter(f => fs.statSync(path.join(DIR, f)).isDirectory()))
+  for (const f of fs.readdirSync(path.join(DIR, lang))) {
+    const v = idx.langs[lang] && idx.langs[lang].levels[f.replace(".json", "").toUpperCase()];
+    if (!v || v.soon) err(lang + "/" + f, "có tệp khoá nhưng index không liệt kê");
   }
 if (errs.length) { console.error("✗ " + errs.length + " lỗi:\n" + errs.slice(0, 60).join("\n")); process.exit(1); }
 console.log(`✓ khoá học hợp lệ (${units} chương)`);
