@@ -37,10 +37,10 @@ Từ lúc người học dứt lời tới tiếng AI đầu tiên: mục tiêu 
 - [ ] Dọn khoá thừa trong `server/.env.development` (`OPENAI_API_KEY`, `GEMINI_API_KEY` không còn mã nào dùng) — chủ site tự xoá.
 
 ### C. STT Groq: phần trình duyệt (server đã có `/api/roleplay/stt`, test giả đạt)
-- [ ] Thử Groq thật bằng một đoạn âm thanh mẫu (en/vi/ja/ko + câu trộn); đặt `GROQ_API_KEY` ở Secret Worker.
-- [ ] `rp-stt-cloud.js`: thu mic, phát hiện lúc dứt lời (`@ricky0123/vad-web`, không gửi đoạn trống), cắt ≤ 15 s, gửi base64, hiện chữ.
-- [ ] `rp-stt-mode.js` + định tuyến trong `learn/speech.js`: menu ⋯ → "Cách nghe" (Một ngôn ngữ / Đa ngôn ngữ), khoá + "Mở bằng gói" khi chưa có gói, đồng hồ "còn X phút hôm nay", hết phút → về Một ngôn ngữ hoặc gõ chữ.
-- [ ] Quy tắc hiện mic: có Web Speech **hoặc** (có gói và còn phút); thêm dòng gợi ý "dùng Chrome/Edge/Safari…" khi trình duyệt không hỗ trợ.
+- [x] Thử Groq thật bằng đoạn âm thanh mẫu (2026-12-08, câu Việt–Anh do VieNeu đọc, lang auto): ra đúng "Hôm nay mình muốn gọi một ly coffee please. Can I have a small latte?". Còn thử en/ja/ko thuần + giọng người thật.
+- [~] `js/stt/cloud.js`: thu mic bằng MediaRecorder (opus/aac), phát hiện bắt đầu/dứt lời bằng mức âm (KHÔNG dùng @ricky0123/vad-web), cắt ≤ 13,5 s, gửi base64 lên /stt. VIẾT XONG, CHƯA thử với mic thật (máy dev không có trình duyệt tự động).
+- [~] `rp/rp-stt-mode.js` + `Speech.setCloud` trong `learn/speech.js`: menu ⋯ → "Cách nghe" (Một ngôn ngữ / Đa ngôn ngữ); chưa có gói → khoá + "Cần gói AI" mở tờ gói. Người nhập MÃ SỰ KIỆN (gói ngai30/60/120_event) được tính là có gói. Lỗi cổng → tự lùi Web Speech ở phiên đó.
+- [ ] Đồng hồ "còn X phút hôm nay" cho STT; thông báo khi hết phút / lùi về Web Speech.
 - [ ] Sửa trang Quyền riêng tư: chế độ Đa ngôn ngữ gửi âm thanh tới Groq, không lưu.
 - [ ] Kiểm thử ja/ko/vi-en bằng câu thật (Whisper hay "sửa" câu sai ngữ pháp → không dùng làm điểm phát âm).
 

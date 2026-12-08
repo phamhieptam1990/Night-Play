@@ -279,6 +279,7 @@ export function createVoice(o) {
       onError: (c, raw) => {
         if (!live()) return;
         stopMic = null;
+        if (c === "quota") { o.onNotice("sttQuota"); return retry("quota"); }   // hết phút nghe đa ngôn ngữ: báo, rồi nghe tiếp bằng Web Speech
         const KEY = { denied: "micDenied", unsupported: "noMic", service: "micService", network: "micNetwork", nomic: "micNone" };
         if (KEY[c]) {   // lỗi không tự hết: nói rõ lý do (kèm mã gốc để chẩn đoán) rồi thoát chế độ gọi, KHÔNG thử lại vòng lặp
           o.onNotice(KEY[c], raw || c);

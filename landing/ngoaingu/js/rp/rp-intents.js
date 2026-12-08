@@ -70,7 +70,7 @@ export function intentReply(said, ctx = {}, rnd = Math.random) {
   const s = norm(said);
   if (!s || s.split(" ").length > 9) return null;   // dài: gần như chắc có nội dung thật → AI
   const last = lastAi(ctx.history), name = ctx.persona || "Bubi";
-  const beginner = ctx.ui === "vi" && (ctx.level === "A1" || ctx.level === "A2");
+  const beginner = ctx.ui === "vi" && (ctx.level === "A1" || ctx.level === "A2") && !ctx.free;   // tình huống kịch bản: người mới có lời Việt như cũ; trò chuyện tự do: không dịch lại
   for (const it of INTENTS) {
     if (!it.re.test(s)) continue;
     if (it.ctx && !it.ctx.test(last)) continue;

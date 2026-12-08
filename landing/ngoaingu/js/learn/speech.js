@@ -43,8 +43,11 @@ export const rateOf = (r) => Math.max(0.5, Math.min(2, (r || 0.9) * (shared() &&
 let rec = null;
 /* listen(lang, {onText(text, conf), onInterim(text, finLen), onEnd, onError, onStart, silenceMs}); trả về hàm dừng. onError(code): "denied" | "nospeech" | "unsupported" | "other".
    silenceMs > 0: chế độ liên tục, tự dừng và gửi onText khi im lặng chừng đó (kết quả cuối cũng kích hoạt). conf = độ tin cậy 0..1 (0 = không rõ). */
+/* bộ nghe đám mây (Groq Whisper, rp/rp-stt-mode.js đăng ký): đang bật thì dùng thay cho Web Speech; lỗi thì tự lùi về Web Speech ở lần nghe sau */
+let cloud = null;
+export const setCloud = (c) => { cloud = c; };
 export function listen(lang, cb) {
-  return listenNative(lang, cb);
+  return cloud && cloud.on() ? cloud.listen(lang, cb) : listenNative(lang, cb);
 }
 function listenNative(lang, cb) {
   if (!SR) {

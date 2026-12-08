@@ -2,4 +2,5 @@
 import { row as fontRow } from "./rp-fontsize.js";
 import { row as modeRow } from "./rp-voice-mode.js";
 import { row as autoRow } from "./rp-autosend.js";
-export const settingsRows = (t, lang) => [{ node: fontRow(t) }, { node: modeRow(t, lang) }, { node: autoRow(t) }];
+import { row as sttRow } from "./rp-stt-mode.js";
+export const settingsRows = (t, lang, onLocked) => [{ node: fontRow(t) }, { node: modeRow(t, lang) }, { node: sttRow(t, onLocked) }, { node: autoRow(t) }];

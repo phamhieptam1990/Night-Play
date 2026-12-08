@@ -86,8 +86,8 @@ module.exports = function install({ route, out, limited, env, ipHash, hmac }, op
   /* lời mở đầu có sẵn: giao diện tiếng Việt + người mới (A1-A2) → thêm bản dịch tiếng Việt (câu Anh trước, câu Việt sau, mỗi câu một ngôn ngữ) */
   /* bản song ngữ: phần tiếng Việt bọc {vi}…{/vi} (xem roleplay-tags.js) để giọng đọc chọn đúng giọng, không phải đoán */
   const openerOf = (sc, level, ui, persona) => (persona && sc.id === S.FREE ? openerBase(sc, level, ui).replace(/\bBubi\b/g, persona) : openerBase(sc, level, ui));   // câu chào tự do xưng đúng tên linh vật
-  const OPENER_VI = false;   // true: lời mở đầu người mới kèm bản dịch Việt (nghe như "nói Anh rồi dịch" → tắt, chỉ nói tiếng Anh tự nhiên)
-  const openerBase = (sc, level, ui) => (OPENER_VI && ui === "vi" && P.BEGINNER(level) && sc.openerVi ? (sc.openerHead || sc.opener || "Hello!") + " {vi}" + sc.openerVi + "{/vi}" : sc.opener || "Hello! Shall we start?");
+  const OPENER_VI = false;   // true: lời mở đầu TRÒ CHUYỆN TỰ DO của người mới cũng kèm bản dịch Việt (nghe như "nói Anh rồi dịch" → tắt). Tình huống kịch bản: luôn kèm như cũ
+  const openerBase = (sc, level, ui) => ((OPENER_VI || sc.id !== S.FREE) && ui === "vi" && P.BEGINNER(level) && sc.openerVi ? (sc.openerHead || sc.opener || "Hello!") + " {vi}" + sc.openerVi + "{/vi}" : sc.opener || "Hello! Shall we start?");
 
   /* bộ nhớ người học → đoạn ngắn đưa vào prompt. 13+ có gói AI: bản trên server (xuyên thiết bị). Khách / dưới 13: chỉ bản trên máy do trình duyệt gửi
      (KHÔNG tin: ép lại hình + lọc từng chuỗi bằng ng-memory). Lỗi gì cũng trả rỗng - bộ nhớ không được làm hỏng cuộc trò chuyện. */
