@@ -22,6 +22,15 @@ const ids = [...b.listening, ...b.reading, ...exam.writing, ...exam.speaking].ma
 t("id không trùng", new Set(ids).size === ids.length);
 t("đáp án hợp lệ", [...b.listening, ...b.reading].every((x) => Number.isInteger(x.a) && x.a >= 0 && x.a < x.choices.length && x.choices.length >= 2));
 t("nghe có tts, đọc có text", b.listening.every((x) => x.tts) && b.reading.every((x) => x.text));
+for (const key of Object.keys(core.EXAMS)) {   // mọi đề đã đăng ký (en-a1, en-a2…) cùng hình dạng
+  const [lg, lv] = key.split("-"), ex = core.examOf(lg, lv), bk = ex.bank, all = [...bk.listening, ...bk.reading, ...ex.writing, ...ex.speaking];
+  t(key + ": ≥24 nghe + ≥24 đọc + ≥3 viết + ≥3 nói, level đúng", bk.listening.length >= 24 && bk.reading.length >= 24 && ex.writing.length >= 3 && ex.speaking.length >= 3 && ex.level.toLowerCase() === lv);
+  t(key + ": id không trùng, đáp án hợp lệ, nghe có tts, đọc có text", new Set(all.map((x) => x.id)).size === all.length &&
+    [...bk.listening, ...bk.reading].every((x) => Number.isInteger(x.a) && x.a >= 0 && x.a < x.choices.length && new Set(x.choices).size === x.choices.length) && bk.listening.every((x) => x.tts) && bk.reading.every((x) => x.text));
+  t(key + ": đáp án nghe không dồn một vị trí", [0, 1, 2].every((i) => bk.listening.filter((x) => x.a === i).length >= 3));
+  const pp = core.paper(ex, "x");
+  t(key + ": mỗi lượt 10+10 nghe/đọc + 2 viết + 2 nói, bản gửi không lộ đáp án", pp.listening.length === 10 && pp.reading.length === 10 && pp.writing.length === 2 && pp.speaking.length === 2 && !/"a":|"kw"/.test(JSON.stringify(core.strip(pp))));
+}
 const p1 = core.paper(exam, "seed-1"), p1b = core.paper(exam, "seed-1"), p2 = core.paper(exam, "seed-2");
 t("cùng seed → cùng đề", JSON.stringify(p1) === JSON.stringify(p1b));
 t("khác seed → khác đề", JSON.stringify(p1) !== JSON.stringify(p2));
@@ -126,10 +135,8 @@ async function api() {
 
   t("chưa đăng nhập → 401", (await call("POST", "/api/ng/exam/start", {}, { lang: "en", level: "A1" })).status === 401);
   t("đề không tồn tại → 404", (await call("POST", "/api/ng/exam/start", U, { lang: "en", level: "C2" })).status === 404);
-  core.EXAMS["en-a2"] = () => ({ ...exam, level: "A2" });   // chỉ để thử quy tắc gói: đề A2 thật chưa có
   t("A2 không có gói AI → 402 plan_required", (await call("POST", "/api/ng/exam/start", U, { lang: "en", level: "A2" })).body.error === "plan_required");
   t("A2 có gói AI → 200", (await call("POST", "/api/ng/exam/start", { user: "u5", plan: "ngai30" }, { lang: "en", level: "A2" })).status === 200);
-  delete core.EXAMS["en-a2"];
   const st = await call("POST", "/api/ng/exam/start", U, { lang: "en", level: "A1" });
   t("start 200 + attemptId + 45 phút", st.status === 200 && st.body.attemptId && st.body.expiresAt === T.now + 45 * 60000 && st.body.attemptsLeft === 2);
   t("payload start không lộ đáp án", !/"a":|"kw"|"seed"/.test(JSON.stringify(st.body)));

@@ -13,17 +13,17 @@ function shuffle(w) {
   const r = w.map((x, i) => [x, (i * 7 + 3) % (w.length + 2)]).sort((p, q) => p[1] - q[1]).map(p => p[0]);
   return r.join(" ") === w.join(" ") ? r.reverse() : r;
 }
-const lesson = (n, k, type, title, body) => ({ id: `en-a1-u${n}-l${k}`, type, title, ...body });
+const lesson = (lv, n, k, type, title, body) => ({ id: `en-${lv}-u${n}-l${k}`, type, title, ...body });
 /* unit({n,title,cando,vocab,grammar,listen,ai,task,test}) -> Unit đủ 5 bài theo thứ tự */
-function unit(n, u) {
+function unit(n, u, lv = "a1") {
   return {
-    id: `en-a1-u${n}`, n, title: u.title, cando: u.cando, review: "draft",
+    id: `en-${lv}-u${n}`, n, title: u.title, cando: u.cando, review: "draft",
     lessons: [
-      lesson(n, 1, "vocab", u.vocab.title, { words: u.vocab.words }),
-      lesson(n, 2, "grammar", u.grammar.title, u.grammar.body),
-      lesson(n, 3, "listen", u.listen.title, u.listen.body),
-      lesson(n, 4, "ai", u.ai.title, u.ai.body),
-      lesson(n, 5, "task", u.task.title, u.task.body),
+      lesson(lv, n, 1, "vocab", u.vocab.title, { words: u.vocab.words }),
+      lesson(lv, n, 2, "grammar", u.grammar.title, u.grammar.body),
+      lesson(lv, n, 3, "listen", u.listen.title, u.listen.body),
+      lesson(lv, n, 4, "ai", u.ai.title, u.ai.body),
+      lesson(lv, n, 5, "task", u.task.title, u.task.body),
     ],
     test: { pass: 0.7, items: u.test },
   };
