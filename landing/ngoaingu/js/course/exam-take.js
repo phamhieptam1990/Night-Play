@@ -1,4 +1,4 @@
-/* Màn làm bài thi: đồng hồ 45 phút, 4 phần (nghe, đọc, viết, nói) từng bước, bước cuối có tên (người lớn) rồi nộp. */
+/* Màn làm bài thi: đồng hồ theo expiresAt (thời gian từng đề), 4 phần (nghe, đọc, viết, nói) từng bước, bước cuối có tên (người lớn) rồi nộp. */
 import { el } from "./parts.js";
 import { section, answered } from "./exam-view.js";
 const SECS = ["listening", "reading", "writing", "speaking"];

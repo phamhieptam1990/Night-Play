@@ -15,6 +15,7 @@ const EXAMS = {
   "ja-b1": () => require("./ng-exam/ja-b1"),
   "ko-b1": () => require("./ng-exam/ko-b1"),
   "ja-b2": () => require("./ng-exam/ja-b2"),
+  "ko-b2": () => require("./ng-exam/ko-b2"),
 };
 /* Có env NG_EXAM_BANK_JSON (chuỗi JSON {"en-a1": {lang, level, minutes, take, bank:{listening,reading}, writing, speaking}}) thì dùng nó thay tệp trong repo. */
 function envBank(key) {
@@ -79,4 +80,6 @@ const cleanName = (s) => String(s || "").replace(/[\u0000-\u001f\u007f<>]/g, "")
 /* Tên chỉ công khai khi người học chọn hiện VÀ không phải trẻ em (<13) */
 const publicName = (row) => (row.show_name && !row.kid && row.display_name ? row.display_name : null);
 
-module.exports = { EXAMS, SKILLS, PASS_TOTAL, PASS_SKILL, MAX_TRIES, WINDOW_MS, EXAM_MS, examOf, levelNeedsPlan, rng, sample, paper, strip, gradeAuto, total, passes, canStart, certCode, CODE_RE, cleanName, publicName, clamp };
+/* Thời gian làm bài theo đề (minutes trong ngân hàng đề), mặc định 45 phút. */
+const examMs = (exam) => ((exam && +exam.minutes) || 45) * 60000;
+module.exports = { examMs, EXAMS, SKILLS, PASS_TOTAL, PASS_SKILL, MAX_TRIES, WINDOW_MS, EXAM_MS, examOf, levelNeedsPlan, rng, sample, paper, strip, gradeAuto, total, passes, canStart, certCode, CODE_RE, cleanName, publicName, clamp };

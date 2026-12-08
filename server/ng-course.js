@@ -80,7 +80,7 @@ module.exports = function install(d) {
       const r = await db.tx(async (c) => {
         await c.query("select pg_advisory_xact_lock(hashtext($1))", ["ngexam:" + u]);
         const { rows } = await c.query("select id, seed, started_at, finished_at from ng_exam_attempt where user_id = $1 and lang = $2 and level = $3 and status <> 'pending_grade' and started_at > now() - interval '7 days' order by started_at desc", [u, lang, level]);
-        const open = rows.find((x) => !x.finished_at && now() - +new Date(x.started_at) < core.EXAM_MS);
+        const open = rows.find((x) => !x.finished_at && now() - +new Date(x.started_at) < core.examMs(exam));
         if (open) return { id: open.id, seed: open.seed, at: +new Date(open.started_at), left: core.canStart(rows, now()).left };
         const g = core.canStart(rows, now());
         if (!g.ok) return { limit: g.retryAt };
@@ -89,7 +89,7 @@ module.exports = function install(d) {
         return { id: a.id, seed, at: +new Date(a.started_at), left: g.left - 1 };
       });
       if (r.limit) return out(429, { error: "attempt_limit", retryAt: r.limit });
-      return out(200, { attemptId: r.id, lang, level, minutes: exam.minutes, expiresAt: r.at + core.EXAM_MS, attemptsLeft: r.left, sections: core.strip(core.paper(exam, r.seed)) });
+      return out(200, { attemptId: r.id, lang, level, minutes: exam.minutes, expiresAt: r.at + core.examMs(exam), attemptsLeft: r.left, sections: core.strip(core.paper(exam, r.seed)) });
     } catch (e) { return migr(e); }
   });
 
@@ -125,7 +125,7 @@ module.exports = function install(d) {
     try {
       const { rows: [a] } = await db.query("update ng_exam_attempt set finished_at = now() where id = $1 and user_id = $2 and finished_at is null returning lang, level, seed, started_at", [id, u]);
       if (!a) return out(409, { error: "not_open" });   // không có / không của bạn / đã nộp rồi
-      if (now() - +new Date(a.started_at) > core.EXAM_MS + 120000) { await db.query("update ng_exam_attempt set status = 'done' where id = $1", [id]); return out(410, { error: "expired" }); }
+      if (now() - +new Date(a.started_at) > core.examMs(core.examOf(a.lang, a.level)) + 120000) { await db.query("update ng_exam_attempt set status = 'done' where id = $1", [id]); return out(410, { error: "expired" }); }
       return await finish(u, id, a, (body && body.answers) || {}, metaOf(body));
     } catch (e) { return migr(e); }
   });
