@@ -1,0 +1,58 @@
+/* Thi cuối cấp: thẻ ở màn cấp, giới thiệu, làm bài (đồng hồ, 4 phần), kết quả, chờ chấm. Màu theo token site, không gradient. */
+.cs-exam { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: center; padding: 14px; border-radius: 16px; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--panel)); }
+.cs-exam.lock { border-color: var(--line); border-style: dashed; background: var(--panel); }
+.cs-exam.lock > img { filter: grayscale(1); opacity: 0.6; }
+.cs-exam h3 { margin: 0; font-size: 18px; }
+.cs-exam > p, .cs-exam > button, .cs-exam > a { grid-column: 1 / -1; }
+.cs-exam p { margin: 0; font-size: 14px; color: var(--ink2); }
+.cs-exam-miss { font-weight: 700; color: var(--ink); }
+.cs-exam-go { width: 100%; min-height: 52px; font-size: 16px; }
+.cs-exam-cert { color: var(--accent); font-weight: 800; font-size: 14px; overflow-wrap: anywhere; min-height: 44px; display: inline-flex; align-items: center; }
+/* giới thiệu + lỗi */
+.cs-examintro { display: grid; gap: 14px; max-width: 640px; margin-inline: auto; width: 100%; min-width: 0; }
+.cs-examintro h2 { margin: 0; }
+.cs-exam-rules { margin: 0; padding-left: 20px; display: grid; gap: 6px; color: var(--ink2); }
+.cs-exam-loginmsg, .cs-exam-errmsg { margin: 0; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); font-weight: 700; overflow-wrap: anywhere; }
+.cs-exam-errmsg { border-color: color-mix(in srgb, #d93a3a 55%, var(--line)); }
+.cs-exam-login { min-height: 52px; font-size: 16px; }
+.cs-exam-wait { text-align: center; padding: 40px 0; font-size: 16px; }
+/* làm bài */
+.cs-exam-take { max-width: 700px; }
+.cs-exam-ttl { color: var(--ink); flex: 1; min-width: 0; font-size: 15px; overflow-wrap: anywhere; }
+.cs-exam-clock { flex: none; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); font-variant-numeric: tabular-nums; font-size: 14px; }
+.cs-exam-clock.warn { border-color: #d93a3a; color: var(--ink); background: color-mix(in srgb, #d93a3a 16%, var(--panel)); }
+.cs-exam-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.cs-exam-tab { all: unset; box-sizing: border-box; cursor: pointer; min-height: 52px; display: grid; justify-items: center; align-content: center; gap: 1px; padding: 4px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); font-weight: 800; font-size: 14px; text-align: center; }
+.cs-exam-tab small { font-size: 12px; color: var(--ink2); font-weight: 700; }
+.cs-exam-tab.on { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--panel)); }
+.cs-exam-tab:focus-visible, .cs-exam-in:focus-visible, .cs-exam-cert:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.cs-eqs { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.cs-eq { display: grid; gap: 10px; justify-items: start; padding: 14px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel); min-width: 0; }
+.cs-eq > * { max-width: 100%; }
+.cs-en { color: var(--ink2); font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+.cs-etext { margin: 0; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 7%, var(--bg, var(--panel))); font-size: 16px; overflow-wrap: anywhere; }
+.cs-eq .cs-choices, .cs-eq .cs-exam-ta { width: 100%; }
+.cs-choice.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--panel)); }
+.cs-exam-cnt { color: var(--ink2); font-size: 12px; justify-self: end; }
+.cs-exam-sp { display: grid; gap: 8px; justify-items: center; width: 100%; }
+.cs-exam-said { margin: 0; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); width: 100%; overflow-wrap: anywhere; }
+.cs-exam-name { display: grid; gap: 8px; padding: 14px; border-radius: 16px; border: 1px dashed var(--line); }
+.cs-exam-in { width: 100%; min-height: 44px; }
+.cs-exam-chk { display: flex; gap: 10px; align-items: center; min-height: 44px; font-size: 14px; }
+.cs-exam-chk input { width: 22px; height: 22px; flex: none; }
+.cs-exam-foot { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; padding: 4px 0 max(8px, env(safe-area-inset-bottom)); }
+.cs-exam-foot .ng-btn { min-height: 52px; }
+/* kết quả */
+.cs-exam-res { max-width: 560px; margin-inline: auto; }
+.cs-exam-sk { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; width: 100%; }
+.cs-exam-sk li { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); text-align: left; }
+.cs-exam-sk li.low { border-color: #d93a3a; }
+.cs-exam-sk b { font-size: 18px; }
+.cs-exam-sk small { grid-column: 1 / -1; color: var(--ink2); }
+.cs-exam-bar { grid-column: 1 / -1; height: 8px; border-radius: 5px; background: var(--line); position: relative; overflow: hidden; }
+.cs-exam-bar::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p, 0%); background: var(--accent); }
+.cs-exam-certbox { display: grid; justify-items: center; gap: 6px; width: 100%; padding: 16px; border-radius: 16px; border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--panel)); }
+.cs-exam-code { font-size: 22px; letter-spacing: 0.04em; overflow-wrap: anywhere; }
+.cs-exam-res .ng-btn { min-height: 48px; text-decoration: none; }
+.cs-exam-msg { min-height: 1.4em; }
+@media (max-width: 420px) { .cs-exam-tab { font-size: 13px; } .cs-exam-foot { grid-template-columns: 1fr 1.6fr; } }

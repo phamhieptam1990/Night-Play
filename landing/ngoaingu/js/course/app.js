@@ -7,6 +7,7 @@ import { play } from "./player.js";
 import { TRY } from "./lesson-ai.js";
 import * as Store from "./store.js";
 import { settle } from "./ai-return.js";
+import { runExam } from "./exam-run.js";
 import { loadError } from "../loader.js";
 const POS = "ng-course-pos";
 const readPos = () => {
@@ -18,6 +19,8 @@ const readPos = () => {
 };
 const route = () => {
   const m = decodeURIComponent(location.hash.slice(1)).split("/");
+  const ex = m[0] === "exam" && /^([a-z]{2})-([a-z]\d)$/.exec(m[1] || "");
+  if (ex) return { exam: true, lang: ex[1], level: ex[2].toUpperCase() };
   const u = /^([a-z]{2})-([a-z]\d)-u\d+$/.exec(m[0] || "");
   return u ? { unit: m[0], what: m[1] || null, lang: u[1], level: u[2].toUpperCase() } : {};
 };
@@ -69,8 +72,9 @@ export function mount(root, T, ui) {
     const file = ready(lang, level) ? lvOf(lang)[level].file : null;
     S.course = file ? await loadLevel(file) : null;
     if (my !== tok) return;
-    document.body.classList.toggle("cs-playing", !!(r.what && S.course));
+    document.body.classList.toggle("cs-playing", !!((r.what || r.exam) && S.course));
     window.scrollTo(0, 0);
+    if (r.exam && S.course) return runExam(root, { t, ui, lang, level, kid: S.kid, exit: S.home });
     const unit = S.course && r.unit && S.course.units.find((u) => u.id === r.unit),
       idx = unit ? S.course.units.indexOf(unit) : -1;
     if (unit && Store.unlocked(S.course, idx, S.kid)) {
