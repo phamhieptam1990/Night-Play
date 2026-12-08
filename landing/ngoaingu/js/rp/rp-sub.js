@@ -116,6 +116,7 @@ export function wordAtChar(words, ci) {
 export const calibrate = (k, actual, est) => (est > 0 && actual > 0 ? Math.min(2.2, Math.max(0.5, k * Math.sqrt(Math.min(2, Math.max(0.5, actual / est))))) : k);
 
 const LEAD = 60,   // tô sáng sớm một chút cho khớp tai
+  BD_STALL = 900,   // giọng đã báo boundary nhưng im quá chừng này ms: coi như hết boundary, chạy ước lượng tiếp
   TAIL = 260,   // phụ đề ảo (không có giọng) giữ thêm chút sau từ cuối
   GAP = 140,
   PREVIEW = 1600;   // stream có chữ mà giọng chưa đọc sau chừng này ms: hiện trước câu đầu
@@ -170,8 +171,13 @@ export function createModel(view, env) {
     loop = 0;
     const j = cur;
     if (!j || j.done) return;
-    if (j.bd) return setIdx(j, j.tgt);   // boundary: chỉ áp chỉ số mới nhất, không lặp khung
-    const ms = E.now() - j.t0 + LEAD;
+    const now = E.now();
+    if (j.bd) {   // boundary: áp chỉ số mới nhất; giọng ngừng báo từ quá BD_STALL ms (đoạn đọc bằng giọng máy chủ không có boundary) thì quay lại ước lượng, không đứng im
+      setIdx(j, j.tgt);
+      if (now - j.lastB >= BD_STALL) setIdx(j, wordAt(j.tl.at, now - j.t0 + LEAD));
+      return (loop = E.raf(tick));   // vòng lặp chạy tiếp để phát hiện giọng ngừng báo
+    }
+    const ms = now - j.t0 + LEAD;
     setIdx(j, wordAt(j.tl.at, ms));
     if (j.virtual && ms > j.tl.total + TAIL) return end(j, false);
     loop = E.raf(tick);
@@ -231,6 +237,7 @@ export function createModel(view, env) {
         boundary(ev) {
           if (j !== cur || j.done || !ev || (ev.name && ev.name !== "word")) return;
           j.bd = true;
+          j.lastB = E.now();
           j.tgt = wordAtChar(j.words, ev.charIndex | 0);
           kick();   // gom: nhiều sự kiện trong một khung chỉ vẽ một lần
         },

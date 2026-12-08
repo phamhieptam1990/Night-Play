@@ -127,8 +127,10 @@ import(path.join(dir, "rp-sub.mjs")).then((M) => {
     h.boundary({ name: "word", charIndex: w[2].s });
     r.step(16);
     assert.deepStrictEqual(r.view.marks, [2]);
-    r.step(2000);   // không còn chạy theo đồng hồ
+    r.step(500);   // còn boundary mới (chưa quá BD_STALL): không chạy theo đồng hồ
     assert.deepStrictEqual(r.view.marks, [2]);
+    r.step(2000);   // giọng ngừng báo boundary quá 900 ms: quay lại ước lượng, chữ không đứng im
+    assert.ok(r.view.marks[r.view.marks.length - 1] > 2, "hết boundary thì chạy tiếp theo ước lượng");
     h.boundary({ name: "sentence", charIndex: 0 });   // không phải từ: bỏ qua
     h.boundary({ name: "word", charIndex: w[w.length - 1].s });
     r.step(16);
