@@ -26,7 +26,7 @@ export const voiceFor = (lang, persona) => {
 const one = () => mode() === "one";   // popup "Kiểu giọng" (rp-voice-mode.js): split | one | device
 const srvLang = (lang) => (lang === "en" && one() ? "vi" : lang);   // "một giọng" chỉ áp cho tiếng Anh (VieNeu đọc được Anh); Nhật/Hàn không có
 const srvVoice = (lang) => voiceFor(srvLang(lang));
-const SR = 24000, WAIT = 4500, MAX = 48, MINBUF = 1.6;   // MINBUF: giây âm thanh phải có sẵn mới bắt đầu phát (máy chủ chỉ nhanh ~1,5× thời gian thực → phát ngay mẩu đầu thì mẩu sau tới trễ, giọng giật)
+const SR = 24000, WAIT = 4500, MAX = 48, MINBUF = 1.0;   // MINBUF: giây âm thanh phải có sẵn mới bắt đầu phát (máy chủ chỉ nhanh ~1,5× thời gian thực → phát ngay mẩu đầu thì mẩu sau tới trễ, giọng giật)
 let avail = null, off = 0, fails = 0, gen = 0, cur = null, ctx = null;
 const cache = new Map();   // key → Clip
 const langs = new Set(["en", "vi"]);   // ngôn ngữ máy chủ giọng đọc được (cập nhật từ tts/status)
