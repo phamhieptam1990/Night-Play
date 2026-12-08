@@ -6,7 +6,8 @@
 import * as Speech from "../learn/speech.js";
 import { streamBinary, getJson } from "./rp-api.js";
 import { getPersona } from "./rp-persona.js";
-import { chosen } from "./rp-voice-pick.js";
+import { chosen, chosenDevice } from "./rp-voice-pick.js";
+import { mode } from "./rp-voice-mode.js";
 import { voiceSegs } from "./rp-tags.js";
 import { segments } from "./rp-lang-seg.js";   // bé tự chọn giọng (ưu tiên hơn giọng gán theo linh vật)
 
@@ -18,25 +19,27 @@ export const voiceFor = (lang, persona) => {
   const mine = chosen(lang);
   if (mine) return mine;
   const p = persona === undefined ? getPersona() : persona;
-  return lang === "vi" ? VI_MALE[p] || VI_FEMALE[p] || "Trúc Ly" : EN[p] || EN.buddy;
+  return lang === "vi" ? VI_MALE[p] || VI_FEMALE[p] || "Trúc Ly" : lang === "ja" ? "jf_alpha" : lang === "ko" ? "KR" : EN[p] || EN.buddy;
 };
 /* MỘT GIỌNG: VieNeu đọc được cả tiếng Anh xen trong câu Việt → mọi đoạn (Việt lẫn Anh) gửi lên giọng VieNeu của linh vật, hết xen kẽ hai chất giọng và hết khe giữa các đoạn.
-   Muốn quay lại hai giọng (Kokoro Anh + VieNeu Việt): localStorage.setItem("ng-voice-mode","split"). */
-const one = () => { try { return localStorage.getItem("ng-voice-mode") !== "split"; } catch (e) { return true; } };
-const srvLang = (lang) => (one() ? "vi" : lang);
+   Chế độ do người học chọn trong menu ⋯ (rp-voice-mode.js); "device" = không gọi máy chủ, dùng giọng máy. */
+const one = () => mode() === "one";   // popup "Kiểu giọng" (rp-voice-mode.js): split | one | device
+const srvLang = (lang) => (lang === "en" && one() ? "vi" : lang);   // "một giọng" chỉ áp cho tiếng Anh (VieNeu đọc được Anh); Nhật/Hàn không có
 const srvVoice = (lang) => voiceFor(srvLang(lang));
 const SR = 24000, WAIT = 4500, MAX = 48, MINBUF = 1.6;   // MINBUF: giây âm thanh phải có sẵn mới bắt đầu phát (máy chủ chỉ nhanh ~1,5× thời gian thực → phát ngay mẩu đầu thì mẩu sau tới trễ, giọng giật)
 let avail = null, off = 0, fails = 0, gen = 0, cur = null, ctx = null;
 const cache = new Map();   // key → Clip
-const usable = (lang) => !!(typeof window !== "undefined" && (window.AudioContext || window.webkitAudioContext) && (lang === "en" || lang === "vi") && Date.now() > off);
+const langs = new Set(["en", "vi"]);   // ngôn ngữ máy chủ giọng đọc được (cập nhật từ tts/status)
+const usable = (lang) => !!(typeof window !== "undefined" && mode() !== "device" && (window.AudioContext || window.webkitAudioContext) && langs.has(lang) && Date.now() > off);
 const bad = () => { if (++fails >= 3) { off = Date.now() + 300000; fails = 0; } };
 const audio = () => ctx || (ctx = new (window.AudioContext || window.webkitAudioContext)());
 async function status() {
-  if (avail === null) avail = getJson("tts/status").then((j) => !!(j && j.tts), () => false);
+  if (avail === null) avail = getJson("tts/status").then((j) => (j && Array.isArray(j.langs) && j.langs.forEach((l) => langs.add(l)), !!(j && j.tts)), () => false);
   const ok = await avail;
   if (!ok) off = Date.now() + 300000;
   return ok;
 }
+if (typeof window !== "undefined") setTimeout(() => mode() !== "device" && status(), 0);   // hỏi sớm máy chủ đọc được ngôn ngữ nào (tiếng Nhật), để câu đầu không phải dùng giọng máy
 
 /* một câu đang tải/đã tải: bufs = các mẩu Float32; subs = người đang nghe mẩu mới */
 class Clip {
@@ -117,7 +120,7 @@ export function stop() {
 
 /* cùng chữ ký Speech.speak(text, lang, {rate, pitch, onstart, onboundary, onend}) → true nếu đã nhận lệnh đọc */
 export function speak(text, lang, o) {
-  o = o || {};
+  o = { ...(o || {}), voiceName: chosenDevice(lang) || undefined };   // mọi đường lui về giọng máy đều dùng giọng máy người học đã chọn cho môn này
   if (!usable(lang) || text.length > 300) return Speech.speak(text, lang, o);
   kickWarm();
   if (cur) { cur(); cur = null; }   // như cancel() của giọng máy: câu mới cắt câu/đệm đang phát (không chồng tiếng)

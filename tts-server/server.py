@@ -5,7 +5,7 @@
          POST /tts.wav (cùng thân) → một tệp WAV đầy đủ (để nghe thử/đo).   GET /health, GET /voices.
    Header trả về: X-Sample-Rate, X-First-Chunk-Ms (độ trễ tới câu đầu, ở dòng cuối của trailer không có nên gửi qua log).
    Giấy phép: Kokoro Apache-2.0; espeak-ng (GPL-3) do kokoro-onnx dùng để đổi chữ → âm vị: cân nhắc trước khi chạy thương mại. VieNeu: Apache-2.0, bản fp32 CPU (ONNX), tự tải mô hình từ Hugging Face lần đầu; SDK mặc định chèn watermark vào âm thanh (apply_watermark=True). """
-import io, json, os, re, struct, sys, threading, time
+import io, json, os, re, struct, sys, threading, time, urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import numpy as np
@@ -15,6 +15,7 @@ from kokoro_onnx import Kokoro
 
 DIR = os.path.expanduser(os.environ.get("KOKORO_DIR", "~/Downloads"))
 PORT = int(os.environ.get("PORT", "8787"))
+MELO = os.environ.get("MELO_URL", "http://127.0.0.1:8788")   # dịch vụ giọng Hàn (melo_ko.py)
 HOST = os.environ.get("HOST", "127.0.0.1")   # đặt 0.0.0.0 khi chạy trên VPS (kèm TTS_KEY)
 KEY = os.environ.get("TTS_KEY", "")   # có đặt thì mọi yêu cầu /tts* phải kèm header x-tts-key
 K = Kokoro(os.path.join(DIR, os.environ.get("KOKORO_MODEL", "kokoro-v1.0.onnx")), os.path.join(DIR, "voices-v1.0.bin"))   # KOKORO_MODEL=kokoro-quant-convinteger.onnx: bản lượng tử (nhẹ hơn)
@@ -35,7 +36,7 @@ MAXC = 300
 def chunks(text):
     """Cắt thành các đoạn để stream: câu đầu xả SỚM ở dấu phẩy nếu đã ≥ 25 ký tự; các câu sau theo dấu chấm."""
     text = re.sub(r"\s+", " ", text).strip()
-    parts = [p.strip() for p in re.findall(r"[^.!?…]+[.!?…]*", text) if p.strip()]
+    parts = [p.strip() for p in re.findall(r"[^.!?…。！？]+[.!?…。！？]*", text) if p.strip()]
     if parts and len(parts[0]) >= 40:
         m = re.search(r"^(.{25,}?[,;:—])\s+(.+)$", parts[0])
         if m: parts[0:1] = [m.group(1), m.group(2)]
@@ -50,6 +51,14 @@ def to24k(a, sr):
     if sr == 48000: n = len(a) // 2 * 2; return (a[:n:2] + a[1:n:2]) / 2   # 48 kHz → 24 kHz (trung bình hai mẫu)
     return np.interp(np.linspace(0, len(a) - 1, int(len(a) * SR / sr)), np.arange(len(a)), a).astype(np.float32)
 
+_JA = None
+def ja_g2p():
+    global _JA
+    if _JA is None:
+        from misaki import ja
+        _JA = ja.JAG2P()
+    return _JA
+
 def synth(text, voice, speed, lang):
     if lang == "vi":
         if VN is None: raise RuntimeError("no_vieneu")
@@ -57,9 +66,17 @@ def synth(text, voice, speed, lang):
             for a in VN.infer_stream(re.sub(r"\s+", " ", text).strip(), voice=voice):
                 yield pcm16(to24k(a, 48000))
         return
+    if lang == "ko":   # tiếng Hàn: dịch vụ MeloTTS riêng (tts-server/melo_ko.py, cổng 8788, Python 3.11) trả PCM 24 kHz theo từng câu
+        for c in chunks(text):
+            r = urllib.request.Request(MELO + "/pcm", data=json.dumps({"text": c, "speed": speed}).encode(), headers={"content-type": "application/json"})
+            with urllib.request.urlopen(r, timeout=60) as f: yield f.read()
+        return
     for c in chunks(text):
         with LOCK_K:
-            a, _ = K.create(c, voice=voice, speed=speed, lang=lang)
+            if lang == "ja":   # tiếng Nhật: đổi chữ (cả chữ Hán) → âm vị bằng misaki rồi đưa thẳng vào Kokoro (espeak-ng không đọc được chữ Hán)
+                a, _ = K.create(ja_g2p()(c), voice=voice, speed=speed, lang="ja", is_phonemes=True)
+            else:
+                a, _ = K.create(c, voice=voice, speed=speed, lang=lang)
         yield pcm16(a)
 
 def wav(data):
@@ -85,9 +102,11 @@ class H(BaseHTTPRequestHandler):
             text = str(b.get("text") or "")[:MAXC + 1]
             vi = str(b.get("lang")).lower() == "vi"
             if vi: voice = b.get("voice") if b.get("voice") in VN_VOICES else (VN_DEFAULT if VN else None)
+            elif str(b.get("lang")).lower() == "ko": voice = "KR"
+            elif str(b.get("lang")).lower() == "ja": voice = b.get("voice") if str(b.get("voice")).startswith("j") and b.get("voice") in VOICES else "jf_alpha"
             else: voice = b.get("voice") if b.get("voice") in VOICES else "af_heart"
             speed = max(0.6, min(1.4, float(b.get("speed") or 1.0)))
-            lang = "vi" if vi else ("en-gb" if str(b.get("lang")).lower() == "en-gb" else "en-us")
+            lang = "vi" if vi else ("ko" if str(b.get("lang")).lower() == "ko" else "ja" if str(b.get("lang")).lower() == "ja" else ("en-gb" if str(b.get("lang")).lower() == "en-gb" else "en-us"))
             if vi and VN is None: return self._json(503, {"error": "no_vieneu"})
         except Exception:
             return self._json(400, {"error": "bad_request"})

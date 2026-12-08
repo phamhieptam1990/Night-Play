@@ -1,5 +1,5 @@
 "use strict";
-/* Cổng giọng đọc cho Học thử: POST /api/roleplay/tts {text, lang:"en"|"vi", voice?, stream?} → stream:true: audio/L16 (PCM 16-bit mono 24 kHz) CHUNKED, mẩu nào xong là gửi ngay; không: một tệp audio/wav.
+/* Cổng giọng đọc cho Học thử: POST /api/roleplay/tts {text, lang:"en"|"vi"|"ja"|"ko", voice?, stream?} → stream:true: audio/L16 (PCM 16-bit mono 24 kHz) CHUNKED, mẩu nào xong là gửi ngay; không: một tệp audio/wav.
    Nhà cung cấp: dịch vụ tự chạy `tts-server/` (Kokoro tiếng Anh + VieNeu tiếng Việt) qua TTS_SERVER_URL (+ TTS_SERVER_KEY gửi ở header x-tts-key). Chưa đặt URL → {fallback:true,error:"no_provider"} và trình duyệt dùng giọng máy.
    Cùng token phiên như /turn; text ≤ 300 ký tự, bỏ thẻ {vi}/{en}, qua lọc đầu ra; hạn mức theo giờ + trần ký tự/ngày; CACHE theo hash(giọng+chữ) bằng Cache API của Cloudflare (+ bộ nhớ tạm).
    Env: TTS_ENABLED=off (tắt), TTS_SERVER_URL, TTS_SERVER_KEY, ROLEPLAY_TTS_PER_HOUR (400), ROLEPLAY_TTS_CHARS_DAY (60000/IP/ngày), ROLEPLAY_TTS_DAILY_CAP (20000 đơn vị 100 ký tự/ngày toàn site).
@@ -10,7 +10,8 @@ const { strip } = require("./roleplay-tags");
 const WC = globalThis.crypto || require("crypto").webcrypto;
 const MAXC = 300;
 const mem = new Map();   // bộ nhớ tạm trong một instance (tối đa 60 câu)
-const DEFAULT = { en: "af_heart", vi: "Trúc Ly" };
+const DEFAULT = { en: "af_heart", vi: "Trúc Ly", ja: "jf_alpha", ko: "KR" };
+const LANGS = (env) => String(env("TTS_LANGS", "en,vi,ja,ko")).split(",").map((x) => x.trim()).filter(Boolean);   // ngôn ngữ dịch vụ giọng đọc được (mặc định en,vi,ja,ko; bớt ngôn ngữ nào dịch vụ chưa chạy bằng biến TTS_LANGS)
 const OKVOICE = /^[\p{L}\p{N}_ -]{2,30}$/u;
 
 const pcmToWav = (pcm) => {
@@ -48,14 +49,15 @@ module.exports = function install({ route, out, limited, env, hash }, { noSessio
     return { abort: () => ctl.abort(), async *[Symbol.asyncIterator]() { for (;;) { const { value, done } = await rd.read(); if (done) return; if (value && value.length) yield value; } } };
   });
 
-  route("GET", /^\/api\/roleplay\/tts\/status$/, async () => out(200, { tts: !ready() }));
+  route("GET", /^\/api\/roleplay\/tts\/status$/, async () => out(200, { tts: !ready(), langs: LANGS(env) }));
 
   route("POST", /^\/api\/roleplay\/tts$/, async ({ body, ip, headers }) => {
     const t0 = Date.now(), why = ready();
     if (why) return fb(503, why);
     const ns = await noSession(headers, "tts");
     if (ns) return ns;
-    const lang = body.lang === "vi" ? "vi" : "en";
+    const lang = ["vi", "ja", "ko"].includes(body.lang) ? body.lang : "en";
+    if (!LANGS(env).includes(lang)) return fb(400, "lang");   // dịch vụ giọng chưa đọc được ngôn ngữ này → trình duyệt lui về giọng máy
     const text = strip(String(body.text || "")).replace(/\s+/g, " ").trim().slice(0, MAXC + 1);
     if (!text || text.length > MAXC) return out(400, { fallback: true, error: text ? "too_long" : "empty" });
     if (!F.checkOutput(text, lang).ok) return fb(422, "filtered");   // câu không qua lọc thì không đọc

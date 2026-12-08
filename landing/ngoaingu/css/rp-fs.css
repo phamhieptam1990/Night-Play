@@ -60,3 +60,10 @@ html .rp-call .rp-sheet .rp-tip b, html .rp-end .rp-best b, html .rp-end .rp-wor
 button.rp-as { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 0 10px 0 8px; color: #fff; font: 700 14px/1.2 var(--font); cursor: pointer; }
 .rp-as-v { flex: none; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); font-size: 12px; }
 .rp-as[aria-checked="true"] .rp-as-v { background: #2fbf71; }
+/* menu ⋯: các hàng thêm sau (cỡ chữ, kiểu giọng, tự gửi, chọn ngôn ngữ) cũng đổi theo cỡ chữ tuỳ chỉnh như "Bật tiếng", "Tốc độ đọc" (cùng --fs-s) */
+.rp-menu .rp-fs-row, .rp-menu .rp-as, .rp-menu .rp-vm-row { font-size: var(--fs-s); }
+.rp-menu .rp-as-v, .rp-menu .rp-vm-v { font-size: calc(var(--fs-s) * 0.86); }
+.rp-menu .rp-lg-t { font-size: calc(var(--fs-s) * 0.9); }
+.rp-menu .rp-lg-b { font-size: var(--fs-s); }
+/* popup "Kiểu giọng": cùng cách với hộp "AI nhớ gì" (phóng cả nội dung theo cỡ chữ) */
+.rp-vm-box > * { zoom: var(--rp-fs, 1); }

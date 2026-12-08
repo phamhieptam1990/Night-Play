@@ -18,10 +18,10 @@ export function voiceFor(lang) {
 }
 export function speak(text, lang, opt) {
   if (!canSpeak() || !text) return false;
-  const v = voiceFor(lang);
+  const o = opt || {},
+    v = (o.voiceName && (speechSynthesis.getVoices() || []).find((x) => x.name === o.voiceName)) || voiceFor(lang);   // voiceName: giọng máy người học chọn riêng (rp-voice-pick.js)
   if (!v) return false;
-  const o = opt || {};
-  if (shared()) return shared().speak(text, { lang, rate: o.rate || 0.9, pitch: o.pitch, force: true, onend: o.onend, onstart: o.onstart, onboundary: o.onboundary });
+  if (shared() && !o.voiceName) return shared().speak(text, { lang, rate: o.rate || 0.9, pitch: o.pitch, force: true, onend: o.onend, onstart: o.onstart, onboundary: o.onboundary });
   try {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);

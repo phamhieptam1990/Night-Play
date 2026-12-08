@@ -17,3 +17,5 @@ landing/ngoaingu/review/voices/
 landing/ngoaingu/review/voices-kokoro/
 landing/ngoaingu/review/voices-azure/
 tts-server/.venv/
+tts-server/.venv-melo/
+__pycache__/

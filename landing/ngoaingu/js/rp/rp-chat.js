@@ -134,7 +134,7 @@ export function chat(root, o) {
     snd = createSound(t, sp, box, o.onPick, ui2.stage, [
       ...(planLim ? [{ ic: "g-speed", label: t("rp.upgrade"), fn: () => openPlan({ t, ui, lim: planLim }) }] : []),
       ...(o.onLang ? [{ node: langRow(t, lang, o.onLang) }] : []),   // đổi ngôn ngữ đang luyện (EN/JA/KO)
-      ...settingsRows(t),   // cỡ chữ, giọng nói, tự gửi khi dừng nói (lưu trên máy)
+      ...settingsRows(t, lang),   // cỡ chữ, giọng nói, tự gửi khi dừng nói (lưu trên máy)
       { ic: "g-bulb", label: t("rp.mem"), fn: () => openMemory({ t, sc: box.dataset.sc }) },
       { ic: "g-chat", label: ui2.x.list, fn: () => ui2.open(ui2.sheet.hidden) },
       { ic: "g-stop", label: ui2.x.end, cls: "end", fn: () => ui2.end() },

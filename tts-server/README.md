@@ -24,3 +24,11 @@ VieNeu (giọng Trúc Ly, đã khởi động nóng): câu đầu ra sau ~0,17�
 ## Stream (2026-12-06)
 `POST /tts` trả PCM theo mẩu; cổng Worker `/api/roleplay/tts` với `{"stream":true}` chuyển tiếp từng mẩu (audio/L16) và trình duyệt phát ngay bằng WebAudio (rp-tts-play.js).
 Đo qua cổng trên Mac: tiếng Việt (VieNeu) byte đầu ~0,8 s; tiếng Anh (Kokoro fp32) ~1,5–2,2 s; với `KOKORO_MODEL=kokoro-quant-convinteger.onnx` (bản lượng tử) ~1,1 s (chất giọng chưa nghe duyệt).
+
+## Tiếng Nhật + tiếng Hàn (2026-12-08)
+- **Nhật (`lang:"ja"`)**: Kokoro (giọng jf_alpha, jf_gongitsune, jf_nezumi, jf_tebukuro, jm_kumo). espeak-ng không đọc được chữ Hán → server đổi chữ → âm vị bằng `misaki[ja]` (`pip install "misaki[ja]"` trong `.venv`, dùng fugashi + unidic-lite, không cần biên dịch) rồi đưa vào Kokoro (`is_phonemes=True`).
+- **Hàn (`lang:"ko"`)**: Kokoro KHÔNG có giọng Hàn → dùng MeloTTS (MIT, một giọng "KR") trong `.venv-melo` (Python 3.11: `brew install python@3.11`, `pip install git+https://github.com/myshell-ai/MeloTTS.git`, `pip install "setuptools<81" unidic-lite`).
+  Chạy `tts-server/.venv-melo/bin/python tts-server/melo_ko.py` (cổng 8788); `server.py` chuyển lang `ko` sang đó. Lần đầu tải mô hình ~140 s.
+  Gỡ `mecab-python3` khỏi `.venv-melo` (đè thư mục `mecab` của python-mecab-ko vì macOS không phân biệt hoa thường) và sửa `melo/text/japanese.py`: `MeCab = None` khi không có, `_TAGGER = MeCab.Tagger() if MeCab else None`.
+- Đo (Mac): Nhật 1,6 s âm thanh / 0,7 s; Hàn 2,9 s âm thanh / 1,9 s (nhanh ~1,5× thời gian thực).
+- launchd: `vn.nightplay.tts-server`, `vn.nightplay.tts-tunnel`, `vn.nightplay.tts-melo` (~/Library/LaunchAgents). Cổng Worker: biến `TTS_LANGS` (mặc định en,vi,ja,ko).
