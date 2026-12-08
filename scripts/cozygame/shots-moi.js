@@ -25,6 +25,7 @@ ${img ? `<div style="position:absolute;right:90px;top:40px;width:330px;height:55
     try { const sharp = require(path.join(root, "node_modules", "sharp")); for (const c of [192, 128, 96, 64, 48]) { b = await sharp(b).png({ palette: true, colours: c, dither: 0.6, effort: 8 }).toBuffer(); if (b.length <= OGMAX) break; } } catch (e) { console.log("  (không có sharp, giữ PNG gốc)"); }
     fs.writeFileSync(f, b); const n = b.length; console.log(name, n + " bytes" + (n > OGMAX ? "  ✗ > 120KB" : "")); if (n > OGMAX) process.exitCode = 1; };
   for (const s of L) {
+    if (s.type === "app") continue;   // mục app: chụp bằng shots-moi-app.js
     const portal = s.group === "pop" ? "popplay" : "cozyplay", dir = portal + "/games/" + s.gameId + "/index.html";
     const pg = await br.newPage(); await pg.setViewport({ width: 400, height: 520, deviceScaleFactor: 1.2, isMobile: true, hasTouch: true });
     await pg.evaluateOnNewDocument(() => { try { localStorage.setItem("theme", "dark"); localStorage.setItem("lang", "vi"); localStorage.setItem("np-sound", "0"); localStorage.setItem("np-welcome-seen", "1"); localStorage.setItem("pophelp-seen:" + location.pathname.split("/").slice(-2)[0], "1"); for (const k of ["bg", "vn", "cb", "mt", "nn", "og", "ss", "sv", "xc", "xn", "dd", "xcp", "dr", "mz", "gc", "gm", "ch", "bh"]) localStorage.setItem(k + "-tut", "1"); speechSynthesis.speak = () => {}; } catch (e) {} });

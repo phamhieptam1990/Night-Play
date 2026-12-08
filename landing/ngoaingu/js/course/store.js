@@ -1,5 +1,6 @@
 /* Tiến độ khoá học trong localStorage "ng-course-v1": {<lessonId>:{done:1,score,at}, <unitId>:{test:score,at}}. Điểm 0..100. */
 import * as Progress from "../learn/progress.js";
+import { pushSoon } from "./sync.js";
 const KEY = "ng-course-v1";
 const read = () => {
   try {
@@ -12,6 +13,7 @@ const write = (d) => {
   try {
     localStorage.setItem(KEY, JSON.stringify(d));
   } catch (e) {}
+  pushSoon();
 };
 export const lessonOf = (id) => read()[id] || null;
 export const testOf = (unitId) => {

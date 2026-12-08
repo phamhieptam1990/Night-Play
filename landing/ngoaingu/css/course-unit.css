@@ -55,3 +55,8 @@
 .cs-result.no .ng-ring .fg { stroke: #e5603a; }
 .cs-actions { display: grid; gap: 10px; width: 100%; max-width: 420px; margin-top: 6px; }
 .cs-actions .ng-btn { width: 100%; }
+/* điện thoại: trong chương/bài ẩn khối tiêu đề lớn (đã có nút ← Trung tâm trong chương) */
+@media (max-width: 640px) {
+  .cs-inner .vp-hero { display: none; }
+  .cs-inner .pl-body { padding-top: 14px; }
+}

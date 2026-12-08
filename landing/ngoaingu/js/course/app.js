@@ -9,6 +9,7 @@ import * as Store from "./store.js";
 import { settle } from "./ai-return.js";
 import { runExam } from "./exam-run.js";
 import { loadError } from "../loader.js";
+import { pull } from "./sync.js";
 const POS = "ng-course-pos";
 const readPos = () => {
   try {
@@ -74,6 +75,7 @@ export function mount(root, T, ui) {
     S.course = file ? await loadLevel(file) : null;
     if (my !== tok) return;
     document.body.classList.toggle("cs-playing", !!((r.what || r.exam) && S.course));
+    document.body.classList.toggle("cs-inner", !!((r.unit || r.exam) && S.course)); /* trong chương/bài: điện thoại ẩn khối tiêu đề lớn */
     window.scrollTo(0, 0);
     if (r.exam && S.course) return runExam(root, { t, ui, lang, level, kid: S.kid, exit: S.home });
     const unit = S.course && r.unit && S.course.units.find((u) => u.id === r.unit),
@@ -96,5 +98,8 @@ export function mount(root, T, ui) {
     renderHub(root, S);
   }
   addEventListener("hashchange", () => render().catch(S.failed));
-  return render().catch(S.failed);
+  /* đã đăng nhập: gộp tiến độ máy chủ rồi vẽ lại nếu máy đổi (không chặn lần vẽ đầu; không vẽ lại giữa bài) */
+  const first = render().catch(S.failed);
+  pull().then((ch) => ch && !document.body.classList.contains("cs-playing") && render().catch(S.failed)).catch(() => {});
+  return first;
 }
