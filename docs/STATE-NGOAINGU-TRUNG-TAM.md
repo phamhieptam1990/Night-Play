@@ -33,6 +33,7 @@ Cách làm (chủ site chốt 2026-12-08): Claude chính làm "chuyên gia/ngư�
 3. ~~EN A1 chương 3–10~~ xong + duyệt 2026-12-08 (120 từ không trùng; u04 sit đổi neighbor cho hợp trẻ em; cần người rà IPA; chương 10 hơi dày)
 4. ~~GĐ2~~ xong + duyệt 2026-12-08 23:40 (vòng điểm theo bài, AI tắt vẫn tích chip + ghi tiến độ; mất AI giữa bài mới kiểm bằng đọc code) GĐ2 giáo viên AI (server/roleplay-lesson.js, js/rp/rp-lesson*.js, css/rp-lesson.css, test-rp-lesson.js) chế độ bài học (hoc-thu ?lesson=…: prompt theo goal/mustUse, chấm rubric, trả kết quả về tiến độ)
 5. ~~GĐ3~~ [ĐÃ MERGE 346dd0ec + migration 018 production 2026-12-09; trước đó: XONG + duyệt 01:00, commit 2fa66732 trong WORKTREE .claude/worktrees/agent-ac0111e869f154a7f nhánh worktree-agent-ac0111e869f154a7f; 78 test ✓; đề ở server/ng-exam/, không cấp chứng chỉ khi chưa có LLM, pending_grade + regrade. MERGE sau 7:00; migration 018 production cần chủ site đồng ý] GĐ3 máy chủ: bảng Postgres + API tiến độ/thi/chứng chỉ; đề thi cuối cấp EN A1 (4 kỹ năng, đề + đáp án chỉ ở máy chủ: server/data/ng-exam/en-a1.*); trang xác minh chứng chỉ + PDF
+0a. ~~UI thi cuối cấp trong hub~~ xong + merge 2026-12-09 (js/course/exam-*.js, css/course-exam.css; link chứng chỉ dùng ?m=; chưa thử server thật)
 6. EN A2 (10 chương) + thi cuối cấp
 7. EN B1 (10 chương) + thi
 8. EN B2 (10 chương) + thi
