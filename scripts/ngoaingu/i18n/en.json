@@ -234,7 +234,7 @@
 "cert.l.en": "English",
 "cert.l.ja": "Japanese",
 "cert.l.ko": "Korean",
-"cert.note": "Course completion certificate of Fun Languages (Học Vui Ngoại Ngữ); levels follow CEFR descriptions; it is not an international certificate.",
+"cert.note": "Online course completion record from Fun Languages (Học Vui Ngoại Ngữ); levels refer to CEFR descriptions. It is not an international language certificate or a state-issued qualification and does not replace them.",
 "cert.print": "Print / Save as PDF",
 "cert.hint": "To save a PDF: press Print, then choose \"Save as PDF\"."
 }
