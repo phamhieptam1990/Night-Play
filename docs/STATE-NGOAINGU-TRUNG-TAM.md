@@ -38,6 +38,7 @@ Cách làm (chủ site chốt 2026-12-08): Claude chính làm "chuyên gia/ngư�
 7. ~~EN B1 (10 chương) + thi~~ xong + merge 2026-12-09 (đề server/ng-exam/en-b1.js; cần rà IPA/tiếng Việt)
 8. EN B2 (10 chương) + thi
 9. JA A1 ~~xong + merge 2026-12-09~~ (đề ja-a1; việc dở: STT Nhật trả kanji, mustUse viết kana → cần chuẩn hoá kanji↔kana trong rp-lesson.js; tiêu đề khoá có "chờ người bản ngữ duyệt" nhưng hub chưa hiện) → còn A2, B1, B2 (mỗi cấp 10 chương + thi; nhãn "chờ người bản ngữ duyệt")
+10. KO A1 ~~xong 2026-12-09~~ (10 chương + đề ko-a1, nhãn "chờ người bản ngữ duyệt"; còn A2, B1, B2)
 10. KO A1 → B2 (như JA)
 11. Luyện thi: IELTS Speaking/Writing, TOEIC nghe-đọc, JLPT N5→N3, TOPIK I→II (đề tự soạn)
 12. GĐ7: trang Mới (launches.json + ảnh shots-moi), sitemap, Lighthouse, kiểm chữ pháp lý chứng chỉ
