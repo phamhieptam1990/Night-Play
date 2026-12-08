@@ -3,11 +3,11 @@
    Lượt thoại: claude-haiku-5-5 (tắt thinking, effort thấp) - Báo cáo: claude-sonnet-5-5 (effort thấp). Cả hai: prompt caching ở system. */
 
 const API = "https://api.anthropic.com/v1/messages";
-const MODELS = { turn: "claude-haiku-5-5", report: "claude-sonnet-5-5" };
+const MODELS = { turn: "claude-haiku-5-5", trans: "claude-haiku-5-5", report: "claude-sonnet-5-5" };
 
 function body(kind, system, messages, schema, structured, model) {
-  const b = { model, max_tokens: kind === "turn" ? 250 : 1200, system, messages, output_config: { effort: "low" } };
-  if (kind === "turn") b.thinking = { type: "disabled" };   // Haiku 5.5: tắt thinking được khi effort <= high; Sonnet 5.5 thì bỏ trống (thinking luôn bật, effort thấp)
+  const b = { model, max_tokens: kind === "turn" ? 250 : kind === "trans" ? 500 : 1200, system, messages, output_config: { effort: "low" } };
+  if (kind === "turn" || kind === "trans") b.thinking = { type: "disabled" };   // Haiku 5.5: tắt thinking được khi effort <= high; Sonnet 5.5 thì bỏ trống (thinking luôn bật, effort thấp)
   if (structured) b.output_config.format = { type: "json_schema", schema };
   return b;
 }
@@ -29,7 +29,7 @@ async function callClaude({ key, kind, system, messages, schema, model, structur
       method: "POST",
       headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
       body: JSON.stringify(body(kind, system, messages, schema, use, m)),
-      signal: AbortSignal.timeout(timeoutMs || (kind === "turn" ? 8000 : 20000)),
+      signal: AbortSignal.timeout(timeoutMs || (kind === "turn" || kind === "trans" ? 8000 : 20000)),
     });
     if (r.status === 400 && use) continue;   // có thể do định dạng schema chưa được hỗ trợ: thử lại không schema (validator vẫn chặn)
     if (!r.ok) throw Object.assign(new Error("anthropic " + r.status), { status: r.status });

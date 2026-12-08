@@ -159,6 +159,7 @@ export function createModel(view, env) {
     j.page = p;
     const [a, b] = j.chunks[p];
     view.page(j.words.slice(a, b), a, how, true);
+    if (view.vi) view.vi(j.text);   // dòng dịch tiếng Việt dưới trang (rp-vi-sub.js)
   }
   function setIdx(j, i, back) {
     i = Math.min(Math.max(i, -1), j.words.length - 1);

@@ -2,6 +2,7 @@
 /* chip EN/VI và nút Hội thoại trong thẻ micro: hình giữ nguyên, vùng chạm nới ra 44px bằng ::after */
 .rp-stt::after,
 .rp-cchat::after,
+.rp-cstop::after,
 .rp-call .rp-sheet .rp-hear::after {
   content: "";
   position: absolute;

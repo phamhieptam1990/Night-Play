@@ -250,6 +250,7 @@ module.exports = function install({ route, out, limited, env, ipHash, hmac }, op
     if (!mem) mem = NM.merge(body.memory, delta);
     return out(200, { ...v.value, memory: mem });
   });
+  require("./roleplay-vitrans")({ route, out, limited, env }, { noSession, num, log, llm, whoOf, ready });   // bản dịch tiếng Việt dưới phụ đề (gọi riêng sau "done"): roleplay-vitrans.js
   require("./roleplay-stt")({ route, out, limited, env, hash }, { noSession, num, log, minutesOf: opts.minutesOf, userOf: opts.userOf, stt: opts.stt, whoOf });   // nghe đa ngôn ngữ (Groq Whisper, chỉ người có gói): roleplay-stt.js
   require("./roleplay-tts")({ route, out, limited, env, hash }, { noSession, num, log, tts: opts.tts, ttsStream: opts.ttsStream, whoOf });   // giọng đọc (dịch vụ tts-server: Kokoro + VieNeu): roleplay-tts.js
   return { on, available };

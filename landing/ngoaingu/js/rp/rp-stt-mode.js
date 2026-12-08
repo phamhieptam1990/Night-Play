@@ -5,7 +5,7 @@ import * as Speech from "../learn/speech.js";
 import { glyph } from "./rp-glyph.js";
 import { post, getJson } from "./rp-api.js";
 import { passMinutes } from "./rp-pass.js";
-import { listenCloud, supported, isBroken } from "../stt/cloud.js";
+import { listenCloud, supported, isBroken, unlock } from "../stt/cloud.js";
 const KEY = "ng-stt-mode";
 export const mode = () => {
   try { return localStorage.getItem(KEY) === "multi" ? "multi" : "one"; } catch (e) { return "one"; }
@@ -23,7 +23,7 @@ const agreed = () => { try { return localStorage.getItem("ng-stt-consent") === "
 let T = null;   // hàm dịch (lấy khi menu dựng hàng Cách nghe)
 const askConsent = (t) => agreed() || (window.confirm(t) && (localStorage.setItem("ng-stt-consent", "1"), true));
 Speech.setCloud({ on: () => mode() === "multi" && canMulti() && !isBroken(), can: () => canMulti() && !isBroken(),
-  ask: () => { try { return askConsent((T ? T("rp.sttConsent") : "Âm thanh được gửi tới dịch vụ nhận dạng giọng nói (không lưu). Đồng ý?")); } catch (e) { return false; } }, listen: (lang, cb) => listenCloud(lang, cb, post, addUsed) });
+  ask: () => { try { return askConsent((T ? T("rp.sttConsent") : "Âm thanh được gửi tới dịch vụ nhận dạng giọng nói (không lưu). Đồng ý?")); } catch (e) { return false; } }, unlock, listen: (lang, cb) => listenCloud(lang, cb, post, addUsed) });
 /* onLocked(): mở tờ gói khi chưa có gói */
 export function row(t, onLocked) {
   T = t;

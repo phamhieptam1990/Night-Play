@@ -187,7 +187,9 @@
   function speaking() {
     return !!((ss && (ss.speaking || ss.pending)) || (curAudio && !curAudio.paused && !curAudio.ended) || (api.partsPlaying && api.partsPlaying()) || (mixLive && mixLive === mixId));
   }
-  var api = { mode: mode, setMode: setMode, speaking: speaking, spoken: spoken, speak: speak, sayMix: sayMix, splitMix: splitMix, EXT: EXT, index: function () { return index; }, say: say, stop: stop, key: key, norm: norm, onStop: function (f) { stoppers.push(f); }, pickVoice: pickVoice, PROFILE: PROFILE, BASE: BASE, voices: function () { return ss ? ss.getVoices() : []; } };
+  /* tệp mp3 đang phát của câu hiện tại (null khi giọng máy / câu đọc lẫn nhiều đoạn): bóng thoại linh vật (js/talk-overlay.js) chạy chữ theo currentTime/duration */
+  function current() { return mixLive && mixLive === mixId ? null : curAudio; }
+  var api = { current: current, mode: mode, setMode: setMode, speaking: speaking, spoken: spoken, speak: speak, sayMix: sayMix, splitMix: splitMix, EXT: EXT, index: function () { return index; }, say: say, stop: stop, key: key, norm: norm, onStop: function (f) { stoppers.push(f); }, pickVoice: pickVoice, PROFILE: PROFILE, BASE: BASE, voices: function () { return ss ? ss.getVoices() : []; } };
   if (ss && ss.addEventListener) ss.addEventListener("voiceschanged", function () {});
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Voice = api;
 })(typeof window !== "undefined" ? window : globalThis);

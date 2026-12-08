@@ -35,6 +35,18 @@ export async function post(path, body) {
     clearTimeout(to);
   }
 }
+/* Gọi nhẹ (bản dịch phụ đề): không kèm bộ nhớ học tập; lỗi/timeout → ném lỗi, nơi gọi bỏ qua. */
+export async function postLite(path, body) {
+  const ctl = new AbortController(),
+    to = setTimeout(() => ctl.abort(), 9000);
+  try {
+    const r = await send("/api/roleplay/" + path, { method: "POST", headers: { "content-type": "application/json", ...authHeaders() }, body: JSON.stringify({ ...body, adult: isTeen() }), signal: ctl.signal });
+    if (!r.ok) throw await httpError(r);
+    return await r.json();
+  } finally {
+    clearTimeout(to);
+  }
+}
 /* Lượt thoại dạng stream (SSE): onDelta(chữ mới) gọi ngay khi chữ tới; trả về dữ liệu của sự kiện "done" ({reply,tip?,done,replace?...}).
    Server không hỗ trợ stream (trả JSON thường / host gom đệm) vẫn chạy: đọc cả thân rồi xử lý như nhau. Lỗi/404/timeout/sự kiện error → ném lỗi. */
 export async function postStream(path, body, onDelta, onMood) {   // onMood(m): sự kiện "mood" tới TRƯỚC câu chữ (chỉnh giọng/biểu cảm sớm)

@@ -23,21 +23,21 @@ const ICON = { "toan": "🔢", "tieng-viet": "📖", "tieng-anh": "🔤" };
 /* shared/guard.js (chống nhúng iframe lạ, khoá phóng to) nạp đầu <head> bằng đường dẫn tương đối theo độ sâu thư mục */
 const guard = (dir, html) => html.replace("<head>\n", `<head>\n<script src="${path.relative(dir, path.join(__dirname, "../../shared/guard.js")).split(path.sep).join("/")}"></script>\n`);
 const VID = require("./gen-landing-video.js"), L = require("./gen-landing-text.js"), S = require("./gen-landing-subjects.js"), { HUBT, PAR } = require("./gen-landing-hub-text.js");
-const BASE = "https://nightplay.vn";
+const BASE = "https://nightplay.vn", SPK = require("./gen-landing-speak.js");
 /* ---------- menu di động (< 760px): ngăn kéo dưới thanh trên ---------- */
 const MENU = {
   vi: { open: "Mở menu", close: "Đóng menu", hub: "Tổng quan Học Vui", subjects: "Môn học", onpage: "Trong trang", cta: "Vào học thử",
         sec: { mon: "Chọn môn", cachhoc: "Cách học", giasu: "Gợi ý", tinhnang: "Tính năng", lop: "Linh vật theo lớp", trochoi: "Trò chơi",
             chuongtrinh: "Chương trình", luyenthi:
             "Chuẩn bị lên lớp 6", phuhuynh: "Phụ huynh", antoan: "An toàn", hoi: "Hỏi đáp" },
-        more: [["/hoc/phu-huynh/", "Dành cho phụ huynh"], ["/", "Play Hub"], ["/popplay/", "Pop Play"], ["/cozyplay/", "Night Play"],
+        more: [["/hoc/phu-huynh/", "Dành cho phụ huynh"], ["/", "Play Hub"], ["/ngoaingu/", "Ngoại Ngữ"], ["/popplay/", "Pop Play"], ["/cozyplay/", "Night Play"],
             ["/privacy.html", "Quyền riêng tư"], ["/terms.html",
             "Điều khoản"], ["mailto:support@nightplay.vn", "Liên hệ"]] },
   en: { open: "Open menu", close: "Close menu", hub: "Fun Learning overview", subjects: "Subjects", onpage: "On this page", cta: "Try it now",
         sec: { mon: "Pick a subject", cachhoc: "How it works", giasu: "Hints", tinhnang: "Features", lop: "Mascot by grade", trochoi: "Games",
             chuongtrinh: "Curriculum", luyenthi:
             "Grade 6 prep", phuhuynh: "Parents", antoan: "Safety", hoi: "FAQ" },
-        more: [["/en/hoc/parents/", "For parents"], ["/en/", "Play Hub"], ["/popplay/", "Pop Play"], ["/cozyplay/", "Night Play"], ["/privacy.html",
+        more: [["/en/hoc/parents/", "For parents"], ["/en/", "Play Hub"], ["/en/ngoaingu/", "Languages"], ["/popplay/", "Pop Play"], ["/cozyplay/", "Night Play"], ["/privacy.html",
             "Privacy"], ["/terms.html", "Terms"],
             ["mailto:support@nightplay.vn", "Contact"]] }
 };
@@ -114,6 +114,7 @@ function page(l, sl) {
 <link rel="stylesheet" href="/shared/theme.css">
 <link rel="stylesheet" href="/hoc/hoc.css">
 <link rel="stylesheet" href="/hoc/vid.css">
+<link rel="stylesheet" href="/hoc/speak.css">
 <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 </head>
 <body class="${CLS[sl]}" data-lang="${l}">
@@ -146,7 +147,7 @@ ${menuHtml(l, sl, ["cachhoc", "giasu", "tinhnang", "lop", "trochoi", "chuongtrin
     </div>
   </div>
 </section>
-
+${sl === "tieng-anh" ? SPK.card(l) : ""}
 <section class="sec alt" id="cachhoc"><div class="wrap">
   <h2 class="reveal">${esc(s.stepsH)}</h2>
   <ol class="steps reveal">${s.steps.map(x => `<li class="card"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></li>`).join("")}</ol>
@@ -226,7 +227,7 @@ ${s.exam ? `<section class="sec" id="luyenthi"><div class="wrap">
 </div></section>
 </main>
 <footer class="foot"><div class="wrap">
-  <nav class="fl" aria-label="Footer"><a href="${t.home}">${t.back}</a><a href="${t.prefix}${PAR[l].slug}/">${l === "vi" ? "Dành cho phụ huynh" :
+  <nav class="fl" aria-label="Footer"><a href="${t.home}">${t.back}</a>${SPK.foot(l)}<a href="${t.prefix}${PAR[l].slug}/">${l === "vi" ? "Dành cho phụ huynh" :
       "For parents"}</a><a href="/popplay/">${t.foot[0]}</a><a href="/cozyplay/">${t.foot[1]}</a><a href="/privacy.html">${t.foot[2]}</a><a href="/terms.html">${t.foot[3]}</a><a href="mailto:support@nightplay.vn">${t.foot[4]}</a></nav>
   <p>&copy; <span id="yr">2026</span> Play Hub</p>
 </div></footer>

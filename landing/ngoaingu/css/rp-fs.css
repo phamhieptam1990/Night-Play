@@ -38,14 +38,16 @@ html .rp-call .rp-sheet .rp-tip span { font-size: calc(13px * var(--rp-fs, 1)); 
 .rp-fs-dots { flex: none; display: flex; gap: 4px; }
 .rp-fs-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.3); }
 .rp-fs-dots i.on { background: #ffe27a; }
+/* màn kết quả: cùng mép trái/phải và bo góc với các thẻ kính bên dưới (rp-end.css), không thụt lệch */
 .rp-fs-row.end {
-  justify-self: end;
-  width: min(100%, 300px);
-  min-height: 44px;
-  padding: 4px 8px;
-  border-radius: 99px;
-  background: var(--glass);
-  box-shadow: inset 0 0 0 1px var(--glass-line);
+  justify-self: stretch;
+  width: auto;
+  box-sizing: border-box;
+  min-height: 52px;
+  padding: 6px 10px 6px 12px;
+  border-radius: 22px;
+  background: var(--glass-card);
+  box-shadow: inset 0 0 0 1px var(--glass-line), 0 6px 18px color-mix(in srgb, var(--k) 25%, transparent);
   text-shadow: 0 1px 2px color-mix(in srgb, var(--k) 70%, transparent);
 }
 /* chữ cần chú ý: vàng sáng nổi trên nền gradient (đủ tương phản với chữ trắng thường): câu tiếng Anh cần nói theo, câu mẫu, từ mới, gợi ý */

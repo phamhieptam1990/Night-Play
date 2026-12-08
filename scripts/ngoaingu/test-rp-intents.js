@@ -6,6 +6,7 @@ const js = path.join(__dirname, "../../landing/ngoaingu/js/");
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "rpi-"));
 fs.writeFileSync(path.join(dir, "package.json"), '{"type":"module"}');
 fs.copyFileSync(js + "learn/scoring.js", path.join(dir, "scoring.js"));
+fs.copyFileSync(js + "rp/rp-vi-sub.js", path.join(dir, "rp-vi-sub.js"));
 fs.cpSync(js + "learn/lang-rules", path.join(dir, "lang-rules"), { recursive: true });
 fs.writeFileSync(path.join(dir, "rp-fast.js"), fs.readFileSync(js + "rp/rp-fast.js", "utf8").replace("../learn/scoring.js", "./scoring.js"));
 fs.copyFileSync(js + "rp/rp-intents.js", path.join(dir, "rp-intents.js"));

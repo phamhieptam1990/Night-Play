@@ -1,5 +1,48 @@
 [
   {
+    "id": "ngoai-ngu",
+    "date": "2026-12-08",
+    "type": "app",
+    "group": "app",
+    "name": {
+      "vi": "Học Vui Ngoại Ngữ",
+      "en": "Hoc Vui Languages"
+    },
+    "tagline": {
+      "vi": "Luyện nói tiếng Anh, Nhật, Hàn với AI nhập vai ngay trên trình duyệt.",
+      "en": "Practise speaking English, Japanese and Korean with a role-playing AI, right in your browser."
+    },
+    "body": {
+      "vi": "Chọn một tình huống đời thường, AI đóng vai người đối diện và bạn nói hoặc gõ câu trả lời; cuối phiên có điểm và cách nói tự nhiên hơn. Có sẵn lộ trình 7 và 30 ngày, kho 50 tình huống và từ vựng 24 chủ đề. Học thử không cần cài app hay tài khoản; chọn dưới 13 tuổi thì nội dung được lọc chặt hơn.",
+      "en": "Pick an everyday situation and the AI plays the other person while you speak or type your reply; at the end you get a score and a more natural way to say it. There are 7 and 30 day paths, 50 situations and vocabulary in 24 topics. The trial needs no app and no account; choosing under 13 filters the content more strictly."
+    },
+    "facts": {
+      "vi": [
+        "Tiếng Anh, tiếng Nhật, tiếng Hàn trong cùng một nơi",
+        "Nói hoặc gõ đều được, AI đóng vai người đối diện",
+        "Miễn phí 10 phút AI mỗi ngày; gói 30 phút, 60 phút hoặc 2 tiếng mỗi ngày nếu cần luyện nhiều hơn",
+        "Chọn độ tuổi trước khi học: dưới 13 tuổi lọc nội dung chặt hơn"
+      ],
+      "en": [
+        "English, Japanese and Korean in one place",
+        "Speak or type; the AI plays the other person",
+        "10 free AI minutes a day; 30 minute, 60 minute or 2 hour daily plans if you want more practice",
+        "Pick an age group before you start: under 13 gets stricter content filtering"
+      ]
+    },
+    "image": "/moi/img/ngoai-ngu.webp",
+    "og": "/moi/img/og-ngoai-ngu.png",
+    "cta": {
+      "href": "/ngoaingu/hoc-thu/",
+      "label": {
+        "vi": "Học thử ngay",
+        "en": "Try it now"
+      }
+    },
+    "nightPass": false,
+    "page": true
+  },
+  {
     "id": "dau-toan-danh-quai",
     "date": "2026-12-03",
     "type": "game",

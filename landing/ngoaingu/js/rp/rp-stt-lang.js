@@ -22,14 +22,16 @@ function expectLang0({ ui, level, last, override }) {
   if (!VI.test(s)) return "en";                                   // câu Anh cuối → người học nói tiếng Anh
   return level === "A1" || level === "A2" ? "vi" : "en";          // AI hỏi bằng tiếng Việt: người mới trả lời tiếng Việt, người khá vẫn luyện nói tiếng Anh
 }
-/* nút nhỏ "EN"/"VI" trên thẻ micro: bấm để ép ngôn ngữ nhận dạng. get(): ngôn ngữ đang dùng; set(l): ép. Chỉ hiện khi giao diện tiếng Việt. */
-export function sttChip({ label, get, set }) {
+/* nút nhỏ "EN"/"VI" trên thẻ micro: bấm để ép ngôn ngữ nhận dạng. get(): ngôn ngữ đang dùng; set(l): ép. Chỉ hiện khi giao diện tiếng Việt.
+   cloud(): đang nghe bằng Groq (tự nhận ngôn ngữ) → ẨN nút (nút chỉ có nghĩa với Web Speech). onFallback(lý do): Groq vừa chuyển hẳn sang Web Speech. */
+export function sttChip({ label, get, set, cloud, onFallback }) {
   const b = document.createElement("button");
   b.type = "button";
   b.className = "rp-stt";
   b.setAttribute("aria-label", label);
   b.title = label;
-  b.paint = () => (b.textContent = get().toUpperCase());
+  b.paint = () => ((b.textContent = get().toUpperCase()), (b.hidden = !!(cloud && cloud())));
+  if (typeof window !== "undefined") window.addEventListener("ng-stt-fallback", (e) => (b.paint(), onFallback && onFallback(e.detail)));
   b.onclick = (e) => {
     e.stopPropagation();   // thẻ micro cũng có onclick (bật/tắt micro)
     set(get() === "vi" ? "en" : "vi");

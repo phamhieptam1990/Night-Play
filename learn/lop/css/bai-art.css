@@ -1,0 +1,4 @@
+/* Phép tính trong hình minh hoạ (js/bai-art.js): cỡ chữ vừa phải, không xuống dòng giữa biểu thức (JS tự co cho vừa khung). Nạp SAU bai-wide.css. */
+.art.math,.g1 .art.math{display:block;width:100%;max-width:100%;box-sizing:border-box;white-space:pre;text-align:center;overflow:hidden;
+  font-size:clamp(28px,9vw,56px);line-height:1.3;font-variant-numeric:tabular-nums}
+@media (min-width:700px){.art.math,.g1 .art.math{font-size:clamp(36px,min(9vh,6vw),88px)}}

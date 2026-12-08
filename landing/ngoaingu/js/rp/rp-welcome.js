@@ -57,6 +57,10 @@ export function welcome({ t, ui, tasks }) {
     go.innerHTML = PLAY;
     ages.setAttribute("role", "radiogroup");
     ages.setAttribute("aria-label", t("rp.ageTitle"));
+    try {   // ?age=kid|teen (liên kết từ trang Mới / quảng cáo): chọn sẵn tuổi, giá trị khác bỏ qua; người học vẫn đổi được
+      const qa = new URLSearchParams(location.search).get("age");
+      if (qa === "kid" || qa === "teen") setAge(qa);
+    } catch (e) {}
     let finished = 0,
       age = getAge();
     const returning = !!age && seen();   // khách cũ: không hỏi lại gì

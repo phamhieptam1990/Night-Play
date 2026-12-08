@@ -5,9 +5,10 @@ import { createPaint } from "./rp-paint.js"; import { stop as ttsStop } from "./
 import { tipOf } from "./rp-tipbox.js";
 import { focusTo } from "../focus-to.js";
 import { tuneInput } from "../kbd-attrs.js";
-import { post, postStream } from "./rp-api.js";
+import { post, postStream, postLite } from "./rp-api.js";
 import { createVoice, canCall, splitSentences } from "./rp-voice.js";
 import { buildCall } from "./rp-call.js";
+import { createTick } from "./rp-tick.js";
 import { createSound } from "./rp-sndui.js";
 import { isMuted, unlockAudio } from "./rp-sound.js";
 import { startGate, gatePassed } from "./rp-gate.js";
@@ -25,7 +26,7 @@ import { planLine, openPlan, loginThen } from "./rp-plan.js";
 import { stars } from "./rp-stars.js";
 import { expectLang, sttChip } from "./rp-stt-lang.js";
 import * as Speech from "../learn/speech.js";
-import { PERSONAS } from "./rp-persona.js"; import { more } from "./rp-more.js"; import { chatBtn } from "./rp-card-chat.js";
+import { PERSONAS } from "./rp-persona.js"; import { more } from "./rp-more.js"; import { chatBtn, stopBtn } from "./rp-card-chat.js"; import * as Vi from "./rp-vi-sub.js";
 const MAX = 60;   // trần chống spam; giới hạn thật là phút (o.limit)
 export function chat(root, o) {
   const { lang, level, sit, t, ui } = o,
@@ -43,16 +44,16 @@ export function chat(root, o) {
     planLim = o.plan || o.limit;   // o.plan: chế độ cơ bản chỉ hiện chip + tờ gói, không đếm giờ
   let upT = 0;
   const tline = planLim ? planLine({ t, lim: planLim, onOpen: () => openPlan({ t, ui, lim: planLim }) }) : null;   // dòng nhỏ dưới tên linh vật: số phút AI còn (bấm mở tờ gói)
-  const tick = lim && setInterval(() => {
-    if (ended || document.hidden) return;
-    if (tline) tline.update();
-    if (lim.add(5) > 0 || upT) return;
-    say("rp.timeUp");
-    if (tline) tline.update();
-    openPlan({ t, ui, lim, auto: true });   // hết giờ: tờ gói tự mở đúng lúc người học cần
-    upT = setInterval(() => !ended && !busy && !sp.busy && (clearInterval(upT), finish()), 700);
-  }, 5000);
-  const stopTick = () => (clearInterval(tick), clearInterval(upT));
+  const tick = lim && createTick({
+    lim, stopped: () => ended, onTick: () => tline && tline.update(),   // đồng hồ dừng khi mở menu/popup/ngăn Hội thoại (rp-tick.js)
+    onUp() {
+      say("rp.timeUp");
+      if (tline) tline.update();
+      openPlan({ t, ui, lim, auto: true });   // hết giờ: tờ gói tự mở đúng lúc người học cần
+      upT = setInterval(() => !ended && !busy && !sp.busy && (clearInterval(upT), finish()), 700);
+    },
+  });
+  const stopTick = () => (tick && tick.stop(), clearInterval(upT));
   const unlock = lockView();   // không cuộn / không zoom trong màn gọi
   const hasMic = canCall(),
     ui2 = buildCall(ui, hasMic, lang),
@@ -137,7 +138,7 @@ export function chat(root, o) {
     snd = createSound(t, sp, box, o.onPick, ui2.stage, [
       ...(planLim ? [{ ic: "g-speed", label: t("rp.upgrade"), fn: () => openPlan({ t, ui, lim: planLim }) }] : []),
       ...(o.onLang ? [{ node: langRow(t, lang, o.onLang) }] : []),   // đổi ngôn ngữ đang luyện (EN/JA/KO)
-      ...settingsRows(t, lang, () => openPlan({ t, ui, lim: planLim })),   // cỡ chữ, giọng nói, tự gửi khi dừng nói (lưu trên máy)
+      ...settingsRows(t, lang, () => openPlan({ t, ui, lim: planLim }), ui),   // cỡ chữ, giọng nói, tự gửi khi dừng nói (lưu trên máy)
       { ic: "g-bulb", label: t("rp.mem"), fn: () => openMemory({ t, sc: box.dataset.sc }) },
       { ic: "g-chat", label: ui2.x.list, fn: () => ui2.open(ui2.sheet.hidden) },
       { ic: "g-stop", label: ui2.x.end, cls: "end", fn: () => ui2.end() },
@@ -159,16 +160,17 @@ export function chat(root, o) {
   );
   const mood = (m) => window.RpMascot?.setMood?.(m);   // cảm xúc AI → nét mặt/dáng linh vật (rp-mood.css)
   let reacted = false;   // đã nói tiếng đệm tức thì ở lượt này (báo server để AI không mở đầu bằng tiếng đệm nữa)
-  const viBeg = ui === "vi" && (level === "A1" || level === "A2");   // người mới + giao diện Việt: câu đệm/nhắc có cả tiếng Việt
+  const viBeg = ui === "vi" && (level === "A1" || level === "A2"); Vi.begin({ ui, level, lang, remote: api.local ? null : (l, ss) => postLite("translate", { lang: l, sentences: ss }).then((r) => r && r.t) });   // người mới + giao diện Việt: câu đệm/nhắc có cả tiếng Việt
   const idle = createIdle({ lines: viBeg ? [...NUDGES_VI, ...NUDGES] : NUDGES,   // im > 9 s: linh vật nhẹ nhàng hỏi một câu có sẵn (tối đa 2 lần)
     say: (line) => (mood("curious"), sp.say(line)),
     active: () => !busy && !ended && !sp.busy && !voice.inCall && !document.hidden && !ctl.querySelector(".ng-input")?.value,
   });
   const tapMic = () => (unlockAudio(), un.text ? submit(un.take(), true) : hasMic ? voice.tap() : (say("noMic"), ctl.querySelector(".ng-input")?.focus()));   // bấm micro hoặc thẻ: đang nói -> gửi cho linh vật; không có micro: mở ô gõ
   ui2.mic.onclick = (e) => (e.stopPropagation(), tapMic()), (ui2.card.onclick = tapMic);
-  const sttBtn = ui === "vi" && hasMic && Speech.hasNative() ?    sttChip({ label: t("rp.sttLang"), get: recLang, set: (l) => (sttOverride = l) }) : null;   // nút EN/VI: ép ngôn ngữ nhận dạng giọng nói
+  const sttBtn = ui === "vi" && hasMic && Speech.hasNative() ?    sttChip({ label: t("rp.sttLang"), get: recLang, set: (l) => (sttOverride = l),
+    cloud: Speech.cloudOn, onFallback: (why) => say("rp.sttFallback", why) }) : null;   // Groq: ẩn EN/VI; bị chuyển sang Web Speech: báo rõ lý do   // nút EN/VI: ép ngôn ngữ nhận dạng giọng nói
   if (sttBtn) ui2.card.appendChild(sttBtn);
-  if (hasMic) ui2.card.appendChild(chatBtn(ui2.x.list, () => ui2.open(true)));
+  ui2.card.append(...(hasMic ? [chatBtn(ui2.x.list, () => ui2.open(true))] : []), stopBtn(ui2.x.end, () => ui2.end()));   // Hội thoại (trái) + Dừng (dưới phải)
   ui2.end = () => (turns ? finish() : (voice.destroy(), (ended = true), o.onBack && o.onBack()));
   function drawHead() {
     /* thanh đầu: [← quay lại] [tên linh vật + số phút AI còn] [⋯ menu]. ← = "Kết thúc" (có lượt nói thì ra báo cáo). */
@@ -253,7 +255,7 @@ export function chat(root, o) {
         if (m) m.textContent = r.heard;
         ui2.me(r.heard, r.heard.length, false);
       }
-      hist.push({ r: "a", t: plain });
+      hist.push({ r: "a", t: plain }); if (!r.filtered) Vi.bubble(b, plain, r.reply);   // bản dịch Việt dưới câu (tới sau)
       mood(r.mood);
       if (sttBtn) sttBtn.paint();   // câu cuối của AI đổi → ngôn ngữ nhận dạng dự kiến đổi
       if (r.filtered && r.note_vi && ui === "vi") b.appendChild(el("small", "rp-note", r.note_vi));

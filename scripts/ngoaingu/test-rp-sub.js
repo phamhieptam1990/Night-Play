@@ -3,7 +3,9 @@
    Chạy: node scripts/ngoaingu/test-rp-sub.js */
 const fs = require("fs"), os = require("os"), path = require("path"), assert = require("assert");
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "rps-")), src = path.join(__dirname, "../../landing/ngoaingu/js/rp");
-fs.writeFileSync(path.join(dir, "rp-sub-view.mjs"), fs.readFileSync(path.join(src, "rp-sub-view.js"), "utf8"));
+fs.writeFileSync(path.join(dir, "rp-vi-sub.js"), fs.readFileSync(path.join(src, "rp-vi-sub.js"), "utf8"));
+fs.writeFileSync(path.join(dir, "rp-sub-view.mjs"), fs.readFileSync(path.join(src, "rp-sub-view.js"), "utf8").replace("./rp-vi-sub.js", "./rp-vi-sub.mjs"));
+fs.copyFileSync(path.join(dir, "rp-vi-sub.js"), path.join(dir, "rp-vi-sub.mjs"));
 fs.writeFileSync(path.join(dir, "rp-sub.mjs"), fs.readFileSync(path.join(src, "rp-sub.js"), "utf8").replace("./rp-sub-view.js", "./rp-sub-view.mjs"));
 let ok = 0;
 const t = (n, fn) => (fn(), ok++, console.log("  ✓ " + n));

@@ -1,12 +1,20 @@
 /* NGHE ĐA NGÔN NGỮ qua Groq Whisper (server/roleplay-stt.js, chỉ người có gói AI): thu mic bằng MediaRecorder (nén opus/aac, ≤ 15 s), tự biết lúc người học BẮT ĐẦU / DỨT LỜI bằng mức âm
    (không cần thư viện VAD), gửi base64 lên /api/roleplay/stt, nhận chữ. Cùng hợp đồng Speech.listen(lang, {onStart,onText,onInterim,onEnd,onError,silenceMs}); mỗi lần chỉ nghe MỘT câu rồi dừng.
    Hàm trả về: stop() = nếu ĐÃ có tiếng nói thì KẾT THÚC và GỬI (như Web Speech stop → onend → onText), chưa nói gì thì huỷ; stop.cancel() = huỷ hẳn, không gửi (đóng mic chủ động).
-   Chỉ lỗi cổng (chưa có gói / hết phút / 401 / 403) mới tắt bộ nghe đám mây ở phiên này; lỗi mạng/5xx → onError("other") để thử lại, 3 lần liền mới tạm tắt. */
+   CHUYỂN HẲN sang Web Speech (cả phiên) CHỈ khi server báo chưa có gói / hết phút (fallback() phát sự kiện "ng-stt-fallback" kèm lý do để giao diện báo rõ);
+   lỗi phiên 401/403, AudioContext chưa chạy, mạng/5xx → thử lại, lỗi LIỀN 3 lần mới chuyển. unlock(): gọi TRONG cú chạm mic để AudioContext chạy được (iPhone/iPad). lỗi mạng/5xx → onError("other") để thử lại, 3 lần liền mới tạm tắt. */
 const MIMES = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
 const MAX_TH = 0.05, MIN_TH = 0.008, NOISE_X = 2.5, CAL_MS = 300, MIN_VOICE_MS = 250;   // ngưỡng tiếng nói = max(MIN_TH, nền ồn × NOISE_X); cần ≥ MIN_VOICE_MS có tiếng mới gửi (loại tiếng "cụp")
 const START_POLLS = 2, POLL = 50, PREROLL = 1200, WAIT = 9000, MAX = 13500, MIN_BYTES = 1500, MAX_FAILS = 3;
-let broken = false, fails = 0, shared = null;
-const GATE = (e) => e && (e.code === "stt_quota" || e.code === "need_plan" || e.status === 401 || e.status === 403);
+let broken = false, fails = 0, shared = null, why = "";
+const GATE = (e) => e && (e.code === "stt_quota" || e.code === "need_plan");
+/* chuyển hẳn sang Web Speech: ghi lý do + báo giao diện (rp-stt-lang.js ẩn/hiện nút EN/VI, rp-chat.js hiện dòng báo) */
+function fallback(r) {
+  broken = true;
+  why = String(r || "error");
+  try { console.warn("[stt] chuyển sang Web Speech: " + why); window.dispatchEvent(new CustomEvent("ng-stt-fallback", { detail: why })); } catch (e) {}
+}
+const fail = (r) => { if (++fails >= MAX_FAILS) fallback(r + " x" + fails); };
 /* MỘT AudioContext dùng lại cho cả module (iOS giới hạn số context + dễ kẹt "suspended"): tạo lười, resume mỗi lần, đợi tối đa ~1 s */
 async function getCtx() {
   if (!shared || shared.state === "closed") shared = new (window.AudioContext || window.webkitAudioContext)();
@@ -16,6 +24,15 @@ async function getCtx() {
 const mime = () => (typeof MediaRecorder !== "undefined" && MediaRecorder.isTypeSupported ? MIMES.find((m) => MediaRecorder.isTypeSupported(m)) : "") || "";
 export const supported = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && mime() && (window.AudioContext || window.webkitAudioContext));
 export const isBroken = () => broken;
+export const brokenWhy = () => why;
+/* gọi đồng bộ TRONG cử chỉ người dùng (bấm mic): tạo/resume AudioContext chung — tạo sau await getUserMedia thì iPhone để "suspended" */
+export function unlock() {
+  try {
+    if (!(window.AudioContext || window.webkitAudioContext)) return;
+    if (!shared || shared.state === "closed") shared = new (window.AudioContext || window.webkitAudioContext)();
+    if (shared.state !== "running") shared.resume().catch(() => {});
+  } catch (e) {}
+}
 const b64 = (blob) => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1] || ""); r.onerror = no; r.readAsDataURL(blob); });
 
 /* post(path, body) → JSON (rp-api.js post): ném lỗi có .code khi server từ chối */
@@ -54,8 +71,8 @@ export function listenCloud(lang, cb, post, onSec) {
       end(true);
     } catch (e) {
       if (stopped) return;
-      if (GATE(e)) { broken = true; return end(false, e.code === "stt_quota" || e.code === "need_plan" ? "quota" : "other"); }   // chưa có gói / hết phút: các lần nghe sau dùng Web Speech
-      if (++fails >= MAX_FAILS) broken = true;   // mạng chập chờn: thử lại; lỗi liền 3 lần mới tạm tắt
+      if (GATE(e)) { fallback(e.code); return end(false, e.code === "stt_quota" ? "quota" : "other"); }   // chưa có gói / hết phút: các lần nghe sau dùng Web Speech
+      fail(e && (e.code || e.status) ? String(e.code || e.status) : "network");   // phiên/mạng chập chờn: thử lại; lỗi liền 3 lần mới chuyển
       end(false, "other");
     }
   };
@@ -75,7 +92,7 @@ export function listenCloud(lang, cb, post, onSec) {
     try {
       const ctx = await getCtx();
       if (stopped) return quit();
-      if (!ctx) { broken = true; return end(false, "other"); }   // AudioContext không chạy (iOS chưa mở khoá âm thanh): lần nghe sau lùi về Web Speech
+      if (!ctx) { fail("audio"); return end(false, "other"); }   // AudioContext chưa chạy: thử lại (lần bấm mic sau unlock() trong cú chạm); 3 lần liền mới chuyển
       const an = ctx.createAnalyser(), buf = new Float32Array(1024);
       an.fftSize = 1024;
       src = ctx.createMediaStreamSource(stream);

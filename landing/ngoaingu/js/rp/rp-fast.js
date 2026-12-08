@@ -2,6 +2,7 @@
    của đối tác (A) từ kịch bản: 0 ms thay vì ~1 s chờ AI, và không tốn lượt AI. Chỉ chạy khi CHẮC CHẮN khớp (điểm ≥ 93, độ dài sát câu mẫu); lệch một lần là tắt hẳn đường nhanh trong
    phiên và giao cho AI (lịch sử gồm cả các lượt kịch bản nên AI nối tiếp liền mạch). Bọc ngoài api của rp-api.js (cùng giao diện post/postStream), không đụng rp-chat.js. */
 import { score } from "../learn/scoring.js";
+import { put } from "./rp-vi-sub.js";
 export const THRESH = 93;
 /* viết tắt → dạng đầy đủ ("I'd like" = "I would like"): lệch kiểu này không được làm hỏng việc khớp câu */
 const CONTR = [["i'd", "i would"], ["i'm", "i am"], ["i'll", "i will"], ["i've", "i have"], ["it's", "it is"], ["that's", "that is"], ["what's", "what is"], ["here's", "here is"], ["there's", "there is"], ["how's", "how is"], ["who's", "who is"], ["where's", "where is"],
@@ -26,7 +27,7 @@ export function withFast(sit, ui, level, base, onExpect) {
     As = d.filter((x) => x[0] === "A"),
     Bs = d.filter((x) => x[0] === "B"),
     beginner = ui === "vi" && (level === "A1" || level === "A2");
-  const replyOf = (a) => a[1] + (beginner && a[2] ? " {vi}" + a[2] + "{/vi}" : "");   // lời đối tác đúng như sẽ nói
+  const replyOf = (a) => (put(a[1], a[2]), a[1]) + (beginner && a[2] ? " {vi}" + a[2] + "{/vi}" : "");   // lời đối tác đúng như sẽ nói
   let alive = d.length >= 2 && d[0][0] === "A" && Bs.length > 0,   // kịch bản bắt đầu bằng lời đối tác (A) mới có "câu mong đợi" rõ ràng
     hits = 0;
   const expect = () => alive && onExpect && As[hits + 1] && Bs[hits] && onExpect(replyOf(As[hits + 1]));   // biết trước câu sẽ đáp nếu người học nói đúng → tải sẵn giọng

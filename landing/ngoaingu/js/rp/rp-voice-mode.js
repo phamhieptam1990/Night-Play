@@ -6,6 +6,8 @@ import { el } from "../learn/ui-parts.js";
 import { glyph } from "./rp-glyph.js";
 import { stopSample } from "./rp-voice-cards.js";
 import { row as voiceRow, deviceRow } from "./rp-voice-pick.js";   // chọn giọng người nói: Anh và Việt chọn riêng, nằm TRONG popup này
+import { xBtn } from "./rp-xbtn.js";
+import { inCall } from "./rp-skin-vars.js";   // khung kính .rp-mem cùng tông bối cảnh màn gọi (như "AI nhớ gì")
 const KEY = "ng-voice-mode";
 export const MODES = ["split", "one", "device"];
 export const mode = () => {
@@ -16,7 +18,7 @@ const save = (v) => { try { localStorage.setItem(KEY, v); } catch (e) {} };
 /* lang = môn đang học (en | ja | ko). Nhật: Kokoro (không có "Một giọng"); Hàn: máy chủ chưa đọc được → giọng của môn là GIỌNG MÁY (chọn trong số giọng cài sẵn) */
 function openDialog(t, lang, onPick) {
   const en = lang === "en", srv = true, modes = en ? MODES : MODES.filter((m) => m !== "one"), cur = () => (modes.includes(mode()) ? mode() : "split");
-  const ov = el("div", "rp-vm-ov"), vEn = srv ? voiceRow(t, lang) : deviceRow(t, lang), vDev = srv ? deviceRow(t, lang) : vEn, vVi = voiceRow(t, "vi"), box = el("div", "rp-vm-box"), list = el("div", "rp-vm-list"), prev = document.activeElement;
+  const ov = el("div", "rp-mem rp-vm-ov"), vEn = srv ? voiceRow(t, lang) : deviceRow(t, lang), vDev = srv ? deviceRow(t, lang) : vEn, vVi = voiceRow(t, "vi"), box = el("div", "rp-mem-box rp-vm-box"), list = el("div", "rp-vm-list"), prev = document.activeElement;
   ov.setAttribute("role", "dialog");
   ov.setAttribute("aria-modal", "true");
   ov.setAttribute("aria-label", t("rp.vmode"));
@@ -40,11 +42,12 @@ function openDialog(t, lang, onPick) {
     b.onclick = () => { save(m); paint(); onPick && onPick(m); };
     list.append(b);
   });
-  const ok = el("button", "rp-vm-ok", t("rp.vmClose"));
+  const ok = el("button", "rp-mem-btn main rp-vm-ok", t("rp.vmClose"));
   ok.type = "button";
   ok.onclick = close;
   [vEn, vVi, vDev].forEach((v) => v.classList.add("rp-vm-vp"));
-  box.append(el("h3", "", t("rp.vmode")), list, vEn, vVi, vDev, ok);
+  box.append(xBtn(t("rp.close"), close), el("h2", "", t("rp.vmode")), list, vEn, vVi, vDev, ok);
+  inCall(ov);
   ov.append(box);
   ov.onclick = (e) => e.target === ov && close();
   document.addEventListener("keydown", key, true);

@@ -4,6 +4,7 @@ import { el } from "../learn/ui-parts.js";
 import { icon } from "../icons.js";
 import { readPass, isActive, passMinutes } from "./rp-pass.js";
 import { codeRow } from "./rp-code.js";
+import { xBtn } from "./rp-xbtn.js";
 export { loginThen } from "./rp-login.js";   // tờ đăng nhập email + OTP (rp-chat.js nhập qua đây cho gọn)
 
 let plans;
@@ -36,6 +37,7 @@ export async function openPlan({ t, ui, lim, auto }) {
     used = Math.min(total, total - lim.remaining());
   box.setAttribute("role", "dialog");
   box.setAttribute("aria-modal", "true");
+  box.append(xBtn(t("rp.close"), close));
   box.appendChild(el("h2", "", auto ? t("rp.planUp") : pro ? t("rp.planYou", { m: lim.minutes() }) : t("rp.planFree", { m: lim.minutes() })));
   const bar = el("div", "rp-plan-bar"),
     fill = el("i");

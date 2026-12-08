@@ -23,18 +23,19 @@ const O = "https://nightplay.vn";
   const R = f => path.join(dist, f), rd = f => fs.existsSync(R(f)) ? fs.readFileSync(R(f), "utf8") : "";
   const L = JSON.parse(fs.readFileSync(path.join(root, "landing", "moi", "launches.json"), "utf8"));
   const ids = new Map(); for (const m of fs.readFileSync(path.join(root, "shared", "multi-games.js"), "utf8").matchAll(/^\s*"([a-z0-9-]+)":\s*\{\s*portal:\s*"(cozyplay|popplay)"/gm)) ids.set(m[1], m[2]);
-  note(L.length >= 5 && L.length <= 8 + 4, "dữ liệu", "cần 5-12 mục, có " + L.length);
+  note(L.length >= 5 && L.length <= 16, "dữ liệu", "cần 5-16 mục, có " + L.length);
   note(!fs.existsSync(R("moi/launches.json")), "dist", "launches.json không được công khai");
 
   /* 1) dữ liệu + ảnh */
   for (const x of L) {
     const t = "mục " + x.id;
-    note(ids.get(x.gameId) === (x.group === "pop" ? "popplay" : "cozyplay"), t, "gameId/cổng không khớp shared/multi-games.js");
-    note(x.cta.href === "/" + (x.group === "pop" ? "popplay" : "cozyplay") + "/#" + x.gameId, t, "cta.href sai: " + x.cta.href);
+    if (x.type === "app") note(/^\/[a-z0-9\/-]+\/$/.test(x.cta.href) && fs.existsSync(R(x.cta.href.slice(1) + "index.html")), t, "cta.href app phải là trang có thật: " + x.cta.href);
+    else { note(ids.get(x.gameId) === (x.group === "pop" ? "popplay" : "cozyplay"), t, "gameId/cổng không khớp shared/multi-games.js");
+    note(x.cta.href === "/" + (x.group === "pop" ? "popplay" : "cozyplay") + "/#" + x.gameId, t, "cta.href sai: " + x.cta.href); }
     for (const l of ["vi", "en"]) { const n = x.body[l].split(/(?<=[.!?])\s+/).length; note(n >= 2 && n <= 4, t, "body." + l + " phải 2-4 câu, có " + n); note(!/\[CẦN/.test(JSON.stringify(x)), t, "còn placeholder"); }
     try { const b = fs.readFileSync(R(x.image)); note(b.length <= 45 * 1024 && b.slice(0, 4).toString() === "RIFF" && b.slice(8, 12).toString() === "WEBP", t, "ảnh phải WebP <=45KB (" + b.length + ")"); } catch (e) { note(false, t, "thiếu ảnh " + x.image); }
     try { const b = fs.readFileSync(R(x.og)); note(b.readUInt32BE(16) === 1200 && b.readUInt32BE(20) === 630 && b.length <= 120 * 1024, t, "og phải PNG 1200x630 <=120KB (" + b.length + ")"); } catch (e) { note(false, t, "thiếu og " + x.og); }
-    const page = x.type === "game" || x.page === true;
+    const page = x.type === "game" || x.type === "app" || x.page === true;
     for (const l of ["vi", "en"]) note(fs.existsSync(R((l === "en" ? "en/" : "") + "moi/" + x.id + "/index.html")) === page, t, "trang riêng " + l + (page ? " thiếu" : " không được có"));
   }
   try { const b = fs.readFileSync(R("moi/img/og-moi.png")); note(b.readUInt32BE(16) === 1200 && b.readUInt32BE(20) === 630 && b.length <= 120 * 1024, "og-moi", "phải 1200x630 <=120KB"); } catch (e) { note(false, "og-moi", "thiếu"); }
@@ -42,7 +43,7 @@ const O = "https://nightplay.vn";
 
   /* 2) HTML tĩnh */
   const pages = [];   // [file, lang, kind, launch]
-  for (const l of ["vi", "en"]) { const b = (l === "en" ? "en/" : "") + "moi/"; pages.push([b + "index.html", l, "list", null]); for (const x of L.filter(y => y.type === "game" || y.page)) pages.push([b + x.id + "/index.html", l, "detail", x]); }
+  for (const l of ["vi", "en"]) { const b = (l === "en" ? "en/" : "") + "moi/"; pages.push([b + "index.html", l, "list", null]); for (const x of L.filter(y => y.type === "game" || y.type === "app" || y.page)) pages.push([b + x.id + "/index.html", l, "detail", x]); }
   const unesc = s => s.replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
   for (const [f, l, kind, x] of pages) {
     const h = rd(f), tg = f, url = O + "/" + f.replace(/index\.html$/, ""), alt = l === "vi" ? "en" : "vi";
@@ -65,7 +66,7 @@ const O = "https://nightplay.vn";
     if (ld) { const g = ld["@graph"] || [], ty = t => g.filter(y => y["@type"] === t); note(g.every(y => !y.aggregateRating && !y.review && !(y.about && (y.about.aggregateRating || y.about.review))), tg, "JSON-LD có rating/review");
       note(ty("Organization").length === 1 && ty("WebSite").length === 1 && ty("BreadcrumbList").length === 1, tg, "JSON-LD thiếu Organization/WebSite/BreadcrumbList");
       if (kind === "list") { const c = ty("CollectionPage")[0]; note(c && c.mainEntity && c.mainEntity.itemListElement.length === L.length, tg, "ItemList phải đủ " + L.length + " mục"); }
-      else { const a = ty("NewsArticle")[0]; note(a && a.headline === x.name[l] && a.datePublished === x.date && a.image[0] === O + x.og && a.mainEntityOfPage === url && a.inLanguage === l, tg, "NewsArticle sai headline/ngày/ảnh/url"); note(a && a.about && a.about["@type"] === "VideoGame" && a.about.url === O + x.cta.href && a.about.offers.price === "0", tg, "about VideoGame sai"); } }
+      else { const a = ty("NewsArticle")[0]; note(a && a.headline === x.name[l] && a.datePublished === x.date && a.image[0] === O + x.og && a.mainEntityOfPage === url && a.inLanguage === l, tg, "NewsArticle sai headline/ngày/ảnh/url"); note(a && a.about && a.about["@type"] === (x.type === "app" ? "WebApplication" : "VideoGame") && a.about.url === O + x.cta.href && a.about.offers.price === "0", tg, "about VideoGame sai"); } }
     /* nội dung */
     const imgs = [...h.matchAll(/<img\b[^>]*>/g)].map(m => m[0]).filter(s => /\/moi\/img\//.test(s));
     note(imgs.length >= 1 && imgs.every(s => /width="\d+"/.test(s) && /height="\d+"/.test(s) && /alt="[^"]+"/.test(s)), tg, "ảnh thiếu width/height/alt");

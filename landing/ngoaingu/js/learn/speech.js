@@ -53,6 +53,8 @@ let rec = null;
 /* bộ nghe đám mây (Groq Whisper, rp/rp-stt-mode.js đăng ký): đang bật thì dùng thay cho Web Speech; lỗi thì tự lùi về Web Speech ở lần nghe sau */
 let cloud = null;
 export const setCloud = (c) => { cloud = c; };
+export const cloudOn = () => !!(cloud && cloud.on());   // đang nghe bằng Groq (không phải Web Speech)
+export const cloudUnlock = () => { try { cloud && cloud.unlock && cloud.unlock(); } catch (e) {} };   // gọi trong cú chạm mic
 export function listen(lang, cb) {
   return cloud && (cloud.on() || (!SR && cloud.can && cloud.can() && cloud.ask && cloud.ask())) ? cloud.listen(lang, cb) : listenNative(lang, cb);
 }

@@ -1,3 +1,4 @@
+const SPK = require("./gen-landing-speak.js");
 // Trang hub /hoc/ và trang phụ huynh của landing Học Vui (một phần của scripts/learn/gen-landing.js)
 "use strict";
 const VID = require("./gen-landing-video.js");
@@ -45,7 +46,7 @@ function hubPage(l) {
 <link rel="icon" type="image/svg+xml" sizes="any" href="/shared/favicon.svg">
 <script>try{var t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");</script>
 <link rel="preload" href="/shared/fonts/inter-var-latin-vi.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/shared/fonts.css"><link rel="stylesheet" href="/shared/theme.css"><link rel="stylesheet" href="/hoc/hoc.css"><link rel="stylesheet" href="/hoc/vid.css">
+<link rel="stylesheet" href="/shared/fonts.css"><link rel="stylesheet" href="/shared/theme.css"><link rel="stylesheet" href="/hoc/hoc.css"><link rel="stylesheet" href="/hoc/vid.css"><link rel="stylesheet" href="/hoc/speak.css">
 <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 </head>
 <body class="s-hub" data-lang="${l}">
@@ -68,7 +69,7 @@ ${menuHtml(l, null, ["mon", "cachhoc", "tinhnang", "antoan", "hoi"])}
         "toan", "happy")}" width="360" height="360" alt=""></div><div class="tcs">${tcs}</div></div></div></section>
 ${VID.hubSection(l, `/learn/lop/index.html?lang=${l}`, h.try)}
 <section class="sec alt" id="mon"><div class="wrap"><h2 class="reveal">${esc(h.pickH)}</h2><p class="sub reveal">${esc(
-    h.pickSub)}</p><div class="hubgrid">${cards}</div></div></section>
+    h.pickSub)}</p><div class="hubgrid">${cards}</div>${SPK.strip(l)}</div></section>
 <section class="sec slogan" id="khauhieu" aria-label="${esc(t.slogan[0])}"><div class="aur" aria-hidden="true"><i></i><i></i></div><div class="wrap">
   <p class="sl sl1 reveal">${esc(t.slogan[0])}</p><p class="sl sl2 reveal">${esc(t.slogan[1])}</p><p class="sl sl3 reveal">${esc(t.slogan[2])}</p>
 </div></section>
@@ -87,7 +88,7 @@ ${VID.hubSection(l, `/learn/lop/index.html?lang=${l}`, h.try)}
 <section class="endcta"><div class="wrap"><h2>${esc(h.kick)}</h2><p class="sub">${esc(
     h.lead)}</p><a class="btn white big" href="/learn/lop/index.html?lang=${l}">${h.try} →</a></div></section>
 </main>
-<footer class="foot"><div class="wrap"><nav class="fl" aria-label="Footer"><a href="${t.home}">${t.back}</a><a href="${t.prefix}${PAR[l].slug}/">${l === "vi" ?
+<footer class="foot"><div class="wrap"><nav class="fl" aria-label="Footer"><a href="${t.home}">${t.back}</a>${SPK.foot(l)}<a href="${t.prefix}${PAR[l].slug}/">${l === "vi" ?
     "Dành cho phụ huynh" :
     "For parents"}</a><a href="/popplay/">${t.foot[0]}</a><a href="/cozyplay/">${t.foot[1]}</a><a href="/privacy.html">${t.foot[2]}</a><a href="/terms.html">${t.foot[3]}</a><a href="mailto:support@nightplay.vn">${t.foot[4]}</a></nav><p>&copy; <span id="yr">2026</span> Play Hub</p></div></footer>
 <div class="sticky" id="sticky"><a class="btn" href="/learn/lop/index.html?lang=${l}">${t.sticky} →</a></div>
@@ -162,7 +163,7 @@ ${menuHtml(l, null, ["tinhnang", "phuhuynh", "antoan", "hoi"])}
 <section class="sec" id="hoi"><div class="wrap"><h2 class="reveal">${esc(h.faqH)}</h2><div class="faq" style="margin-top:28px">${faq}</div></div></section>
 <section class="endcta"><div class="wrap"><h2>${esc(h.kick)}</h2><p class="sub">${esc(h.lead)}</p><a class="btn white big" href="${open}">${h.open} →</a></div></section>
 </main>
-<footer class="foot"><div class="wrap"><nav class="fl" aria-label="Footer"><a href="${t.home}">${t.back}</a><a href="${pre}">${t.brand}</a><a href="${t.prefix}${PAR[l].slug}/">${l === "vi" ?
+<footer class="foot"><div class="wrap"><nav class="fl" aria-label="Footer"><a href="${t.home}">${t.back}</a><a href="${pre}">${t.brand}</a>${SPK.foot(l)}<a href="${t.prefix}${PAR[l].slug}/">${l === "vi" ?
     "Dành cho phụ huynh" :
     "For parents"}</a><a href="/popplay/">${t.foot[0]}</a><a href="/cozyplay/">${t.foot[1]}</a><a href="/privacy.html">${t.foot[2]}</a><a href="/terms.html">${t.foot[3]}</a><a href="mailto:support@nightplay.vn">${t.foot[4]}</a></nav><p>&copy; <span id="yr">2026</span> Play Hub</p></div></footer>
 <div class="sticky" id="sticky"><a class="btn" href="${open}">${h.open} →</a></div>

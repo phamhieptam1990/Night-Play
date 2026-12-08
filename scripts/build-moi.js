@@ -19,11 +19,11 @@ const T = {
     title: "Mới trên Play Hub: game mới và giao diện Night Pass mới",
     desc: "Game mới và giao diện Night Pass mới của Play Hub: xem ảnh chụp thật, ngày ra mắt, cách chơi và chơi ngay trên trình duyệt, không quảng cáo, không cài đặt.",
     h1: "Mới trên Play Hub", lead: "Game mới và giao diện Night Pass mới, kèm ảnh chụp thật từ game đang chạy.",
-    older: "Các lần ra mắt trước", skins: "Giao diện mới", fresh: "Mới", game: "Game mới", skin: "Giao diện mới", np: "👑 Night Pass", all: "Xem tất cả", detail: "Xem chi tiết", play: "Chơi ngay",
+    older: "Các lần ra mắt trước", skins: "Giao diện mới", fresh: "Mới", game: "Game mới", app: "Ứng dụng mới", skin: "Giao diện mới", np: "👑 Night Pass", all: "Xem tất cả", detail: "Xem chi tiết", play: "Chơi ngay",
     facts: "Có gì trong lần ra mắt này", more: "Các lần ra mắt khác", ready: "Sẵn sàng chơi một ván?", back: "← Xem tất cả", crumbHome: "Trang chủ", crumbNew: "Mới",
     alt: n => "Ảnh chụp màn hình " + n, brand: "Play Hub", skip: "Bỏ qua tới nội dung", mainNav: "Chính", footNav: "Footer", themeLbl: "Đổi giao diện sáng/tối", themeTxt: "Giao diện sáng/tối",
     navHome: "Trang chủ", navGame: "Game", navNew: "Mới", navNP: "Night Pass", langName: "English", langShort: "EN", langAria: "English", langAttr: "en",
-    f: { pop: "Pop Play", night: "Night Play", np: "Night Pass", priv: "Chính sách bảo mật", terms: "Điều khoản sử dụng", docs: "Tài liệu", mail: "Liên hệ: support@nightplay.vn", news: "Mới" },
+    f: { pop: "Pop Play", night: "Night Play", np: "Night Pass", priv: "Chính sách bảo mật", terms: "Điều khoản sử dụng", docs: "Tài liệu", lang: "Ngoại Ngữ", langHref: "/ngoaingu/", mail: "Liên hệ: support@nightplay.vn", news: "Mới" },
     freeNote: "Chơi miễn phí; Night Pass là gói tuỳ chọn.", pubAria: "Ngày ra mắt"
   },
   en: {
@@ -31,11 +31,11 @@ const T = {
     title: "New on Play Hub: new games and new Night Pass looks",
     desc: "New games and new Night Pass looks on Play Hub: real screenshots, launch dates, how each one plays, and play now in your browser with no ads and no install.",
     h1: "New on Play Hub", lead: "New games and new Night Pass looks, with real screenshots from the running game.",
-    older: "Earlier launches", skins: "New looks", fresh: "New", game: "New game", skin: "New look", np: "👑 Night Pass", all: "See all", detail: "Read more", play: "Play now",
+    older: "Earlier launches", skins: "New looks", fresh: "New", game: "New game", app: "New app", skin: "New look", np: "👑 Night Pass", all: "See all", detail: "Read more", play: "Play now",
     facts: "What is in this launch", more: "More launches", ready: "Ready for a round?", back: "← See all", crumbHome: "Home", crumbNew: "New",
     alt: n => "Screenshot of " + n, brand: "Play Hub", skip: "Skip to content", mainNav: "Main", footNav: "Footer", themeLbl: "Toggle light/dark theme", themeTxt: "Light / Dark",
     navHome: "Home", navGame: "Games", navNew: "New", navNP: "Night Pass", langName: "Tiếng Việt", langShort: "VI", langAria: "Tiếng Việt", langAttr: "vi",
-    f: { pop: "Pop Play", night: "Night Play", np: "Night Pass", priv: "Privacy Policy", terms: "Terms of Use", docs: "Documents", mail: "Contact: support@nightplay.vn", news: "New" },
+    f: { pop: "Pop Play", night: "Night Play", np: "Night Pass", priv: "Privacy Policy", terms: "Terms of Use", docs: "Documents", lang: "Languages", langHref: "/en/ngoaingu/", mail: "Contact: support@nightplay.vn", news: "New" },
     freeNote: "Free to play; Night Pass is an optional pass.", pubAria: "Launch date"
   }
 };
@@ -49,16 +49,19 @@ function load() {
   const seen = new Set();
   for (const x of L) {
     const w = "moi: mục " + x.id + ": ";
-    for (const k of ["id", "date", "type", "group", "gameId", "name", "tagline", "body", "image", "og", "cta", "nightPass"]) if (x[k] === undefined) throw new Error(w + "thiếu trường " + k);
+    const app = x.type === "app";   // ra mắt không phải game (vd Ngoại Ngữ): group "app", không có gameId, cta.href là đường dẫn trong site
+    for (const k of ["id", "date", "type", "group", "name", "tagline", "body", "image", "og", "cta", "nightPass"]) if (x[k] === undefined) throw new Error(w + "thiếu trường " + k);
     if (!/^[a-z0-9-]+$/.test(x.id) || seen.has(x.id)) throw new Error(w + "id sai/trùng"); seen.add(x.id);
     if (!/^\d{4}-\d\d-\d\d$/.test(x.date)) throw new Error(w + "date phải YYYY-MM-DD");
-    if (!["game", "skin"].includes(x.type) || !["cozy", "pop"].includes(x.group)) throw new Error(w + "type/group sai");
+    if (!app && x.gameId === undefined) throw new Error(w + "thiếu trường gameId");
+    if (!["game", "skin", "app"].includes(x.type) || !["cozy", "pop", "app"].includes(x.group) || app !== (x.group === "app")) throw new Error(w + "type/group sai");
     for (const k of ["name", "tagline", "body"]) for (const l of ["vi", "en"]) if (!x[k][l]) throw new Error(w + k + "." + l + " rỗng");
     const portal = x.group === "pop" ? "popplay" : "cozyplay";
+    if (app) { if (!/^\/[a-z0-9\/-]+\/$/.test(x.cta.href) || !fs.existsSync(path.join(root, "landing", x.cta.href.replace(/^\//, ""), "index.html"))) throw new Error(w + "cta.href phải là đường dẫn trang có thật"); } else {
     if (!ids.has(x.gameId + ":" + portal)) throw new Error(w + "gameId " + x.gameId + " không có trong shared/multi-games.js (cổng " + portal + ")");
-    if (x.cta.href !== "/" + portal + "/#" + x.gameId) throw new Error(w + "cta.href phải là /" + portal + "/#" + x.gameId);
+    if (x.cta.href !== "/" + portal + "/#" + x.gameId) throw new Error(w + "cta.href phải là /" + portal + "/#" + x.gameId); }
     for (const f of [x.image, x.og]) if (!fs.existsSync(path.join(root, "landing", f.replace(/^\//, "")))) throw new Error(w + "thiếu file " + f + " (chạy scripts/cozygame/shots-moi.js)");
-    x.page = x.type === "game" || x.page === true;
+    x.page = x.type === "game" || x.type === "app" || x.page === true;
   }
   for (let i = 1; i < L.length; i++) if (L[i].date > L[i - 1].date) throw new Error("moi: launches.json phải sắp mới nhất trước (" + L[i].id + ")");
   return L;
@@ -137,7 +140,7 @@ function foot(l) {
    </div>
    <div class="fr">
    <nav class="flinks" id="flinks" aria-label="${t.footNav}">
-    <a href="/popplay/">${f.pop}</a><a href="/cozyplay/">${f.night}</a><a href="${t.base}">${f.news}</a><a href="/subscribe.html">${f.np}</a>
+    <a href="/popplay/">${f.pop}</a><a href="/cozyplay/">${f.night}</a><a href="${f.langHref}">${f.lang}</a><a href="${t.base}">${f.news}</a><a href="/subscribe.html">${f.np}</a>
     <a href="/privacy.html">${f.priv}</a><a href="/terms.html">${f.terms}</a><a href="/documents.html?lang=${t.lang||(f.docs==="Documents"?"en":"vi")}">${f.docs}</a>
     <a href="mailto:support@nightplay.vn">${f.mail}</a>
    </nav>
@@ -155,7 +158,7 @@ function foot(l) {
 }
 const chips = (x, l, today, withDate) => {
   const t = T[l], fresh = daysBetween(x.date, today) <= 14 && daysBetween(x.date, today) >= 0;
-  return `<p class="mchips">${fresh ? `<span class="chip new">${t.fresh}</span>` : ""}<span class="chip ${x.group}">${x.type === "skin" ? t.skin : t.game}</span>${x.nightPass ? `<span class="chip np">${t.np}</span>` : ""}${withDate !== false ? `<time datetime="${x.date}" aria-label="${t.pubAria}">${fmtDate(x.date, l)}</time>` : ""}</p>`;
+  return `<p class="mchips">${fresh ? `<span class="chip new">${t.fresh}</span>` : ""}<span class="chip ${x.group === "app" ? "cozy" : x.group}">${x.type === "skin" ? t.skin : x.type === "app" ? t.app : t.game}</span>${x.nightPass ? `<span class="chip np">${t.np}</span>` : ""}${withDate !== false ? `<time datetime="${x.date}" aria-label="${t.pubAria}">${fmtDate(x.date, l)}</time>` : ""}</p>`;
 };
 const shot = (x, l, first) => `<div class="mshot"><img src="${x.image}" width="480" height="624" alt="${esc(T[l].alt(x.name[l]))}"${first ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></div>`;
 const feat = (x, l, today, o) => {
@@ -238,7 +241,8 @@ function detailPage(L, x, l, today) {
   const ld = { "@context": "https://schema.org", "@graph": [org, site(l), {
     "@type": "NewsArticle", "@id": canon + "#article", mainEntityOfPage: canon, url: canon, headline: x.name[l], description: desc, inLanguage: l, datePublished: x.date, dateModified: x.date,
     image: [ORIGIN + x.og], author: { "@id": ORIGIN + "/#org" }, publisher: { "@id": ORIGIN + "/#org" },
-    about: { "@type": "VideoGame", name: x.type === "skin" ? x.name[l] : x.name[l], url: ORIGIN + "/" + portal + "/#" + x.gameId, genre: ["Puzzle", "Casual"], applicationCategory: "Game", operatingSystem: "Any (web browser)", playMode: "SinglePlayer", inLanguage: l, offers: { "@type": "Offer", price: "0", priceCurrency: "VND" } } },
+    about: x.type === "app" ? { "@type": "WebApplication", name: x.name[l], url: ORIGIN + x.cta.href, applicationCategory: "EducationalApplication", operatingSystem: "Any (web browser)", inLanguage: l, offers: { "@type": "Offer", price: "0", priceCurrency: "VND" } }
+      : { "@type": "VideoGame", name: x.name[l], url: ORIGIN + "/" + portal + "/#" + x.gameId, genre: ["Puzzle", "Casual"], applicationCategory: "Game", operatingSystem: "Any (web browser)", playMode: "SinglePlayer", inLanguage: l, offers: { "@type": "Offer", price: "0", priceCurrency: "VND" } } },
     crumbs(l, { name: x.name[l], url: canon })] };
   const others = L.filter(y => y.id !== x.id).slice(0, 3);
   let h = head(l, { title, desc, canon, vi: pageUrl(x, "vi"), en: pageUrl(x, "en"), og: x.og, ogType: "article", ld, other: T[t.other].base + x.id + "/" });

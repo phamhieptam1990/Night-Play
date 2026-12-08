@@ -1,5 +1,6 @@
 /* Phần DOM của phụ đề karaoke (rp-sub.js). Chỉ đổi lớp CSS (opacity/transform ở rp-sub.css), đọc kích thước một lần mỗi trang, không đọc-ghi xen kẽ.
    createView(el): trang câu AI đang đọc. createLive(el, tok): chữ người học đang nói (mờ nghiêng + con trỏ, chốt từ khi có kết quả cuối). */
+import { enabled, needs, get } from "./rp-vi-sub.js";
 const mk = (tag, cls, txt) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -18,13 +19,22 @@ export function createView(el) {
     st = [],
     base = 0,
     fs = 0,
-    fadeT = 0;
-  document.addEventListener("rp-fs", () => (fs = 0));   // đổi cỡ chữ: tính lại số chữ mỗi trang
+    fadeT = 0,
+    vt = "",
+    vs = null;
+  document.addEventListener("rp-fs", () => (fs = 0));
+  /* bản dịch tiếng Việt (rp-vi-sub.js) tới sau câu: điền vào ô đã giữ chỗ dưới trang đang hiện */
+  const fill = () => {
+    const v = vs && vt && get(vt);
+    if (v && !vs.textContent) (vs.textContent = v), requestAnimationFrame(() => vs && vs.classList.add("in"));
+  };
+  document.addEventListener("rp-vi", fill);   // đổi cỡ chữ: tính lại số chữ mỗi trang
   function leave(how) {
     const old = pg;
     pg = null;
     spans = [];
     st = [];
+    vs = null;
     if (how === "clear") {
       el.classList.add("rps-fade");
       clearTimeout(fadeT);
@@ -75,6 +85,15 @@ export function createView(el) {
       if (how === "swap") p.classList.add("in-swap");
       el.appendChild(p);
       pg = p;
+    },
+    /* trang vừa hiện thuộc câu `text`: giữ chỗ một dòng dịch (nếu bật + câu đáng dịch) rồi điền khi có bản dịch */
+    vi(text) {
+      vs = null;
+      vt = text;
+      if (!pg || !enabled() || !needs(text)) return;
+      pg.appendChild((vs = mk("span", "rps-vi")));
+      vs.setAttribute("lang", "vi");
+      fill();
     },
     /* i = chỉ số từ trong cả câu: < i đã đọc, = i đang đọc, > i chưa đọc. Chỉ đổi lớp những từ đổi trạng thái. */
     mark(i) {

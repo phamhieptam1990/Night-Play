@@ -44,7 +44,7 @@ html[data-theme="dark"] .rp-mem-box { background: linear-gradient(180deg, color-
 .rp-mem-btn.main { width: 100%; margin-top: 8px; color: color-mix(in srgb, var(--b) 62%, #1a0820); background: #fff; box-shadow: 0 8px 20px color-mix(in srgb, var(--k) 40%, transparent); }
 .rp-mem-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .rp-mem-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-/* nút đóng: chỉ icon ×, góc trên phải hộp */
+/* nút đóng: chỉ icon ×, góc trên phải hộp; chuẩn chung cho mọi popup của màn gọi (44px chạm, kính tròn viền trắng) */
 .rp-mem-x {
   position: absolute;
   top: 10px;
@@ -52,8 +52,8 @@ html[data-theme="dark"] .rp-mem-box { background: linear-gradient(180deg, color-
   z-index: 2;
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   color: #fff;
   cursor: pointer;
@@ -63,4 +63,4 @@ html[data-theme="dark"] .rp-mem-box { background: linear-gradient(180deg, color-
   box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.7);
 }
 .rp-mem-x:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-.rp-mem-box > h2 { padding-inline: 44px; }   /* chừa chỗ cho nút × ở hai bên để tiêu đề vẫn căn giữa */
+.rp-mem-box > h2 { padding-inline: 48px; }   /* chừa chỗ cho nút × ở hai bên để tiêu đề vẫn căn giữa */

@@ -1,6 +1,7 @@
 /* Chế độ cơ bản (không có AI): chạy kịch bản `d` của kho tình huống NGAY TRONG màn gọi, qua cùng giao diện postStream/post của rp-api.js.
    Đối tác (A) nói đúng câu kế của kịch bản; câu người học được chấm nhẹ (scoring.js) và có câu đệm ngắn theo từ khoá cho bớt máy móc (không giả vờ hiểu). */
 import { score } from "../learn/scoring.js";
+import { put } from "./rp-vi-sub.js";
 /* tình huống kiểu người lớn/nhạy cảm: không tự chọn cho người dùng (vẫn chọn tay được qua menu) */
 const NOT_KID = new Set("immigration bank rent exchange interview complaint noise support lostbag warranty doctor dentist appointment pharmacy meeting dayoff hotelbook checkout roomproblem sim".split(" "));
 const KEY = "ng-rp-last";
@@ -41,6 +42,7 @@ export function createLocal(sit, why, lang) {
     Bs = d.filter((x) => x[0] === "B"),
     aFirst = d[0] && d[0][0] === "A",
     scores = [];
+  As.forEach((a) => put(a[1], a[2]));   // cột tiếng Việt của kịch bản → bản dịch dưới phụ đề (rp-vi-sub.js)
   const nextA = (k) => As[aFirst ? k : k - 1];
   async function postStream(path, body, onDelta) {
     await wait(350);
@@ -62,7 +64,7 @@ export function createLocal(sit, why, lang) {
     return { reply, tip, done: !a || !nextA(k + 1) };
   }
   return {
-    api: { postStream, post: () => Promise.reject(new Error("local")) },
+    api: { postStream, post: () => Promise.reject(new Error("local")), local: true },
     avg: () => (scores.length ? Math.round(scores.reduce((x, y) => x + y, 0) / scores.length) : 0),
   };
 }

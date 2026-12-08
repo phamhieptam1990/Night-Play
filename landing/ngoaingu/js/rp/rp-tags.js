@@ -47,6 +47,33 @@ export function runs(text, st) {
    AI hay quên {vi} quanh phần tiếng Việt khi đã dùng {en}; nếu tin thẻ tuyệt đối thì "Bạn có thể chọn" bị đọc giọng Anh. Chưa có thẻ nào trong cả lượt → đoán cả câu như trước. */
 export function voiceSegs(text, st, target, guess) {
   const tg = runs(text, st);
-  if (!st.seen) return guess(tg.plain, target);
-  return tg.runs.flatMap((r) => (r.lang ? [{ text: r.text, lang: r.lang, at: r.at }] : guess(r.text, target).map((s) => ({ ...s, at: r.at + s.at }))));
+  const segs = !st.seen ? guess(tg.plain, target) : tg.runs.flatMap((r) => (r.lang ? [{ text: r.text, lang: r.lang, at: r.at }] : guess(r.text, target).map((s) => ({ ...s, at: r.at + s.at }))));
+  return target === "ja" || target === "ko" ? splitCjk(segs, target) : segs;
+}
+/* CHỮ NHẬT/HÀN luôn đọc bằng giọng tiếng đang luyện: AI hay để từ Nhật/Hàn NẰM TRONG câu Việt ("{vi}こんにちは là xin chào.{/vi}", "Từ「ありがとう」nghĩa là…")
+   hoặc dính liền chữ Việt không dấu cách → trước đây cả đoạn đọc giọng Việt, giọng Việt bỏ qua chữ Nhật/Hàn = "AI chỉ đọc tiếng Việt". Tách các cụm chữ Nhật/Hàn
+   (kèm dấu câu Nhật và khoảng trắng giữa hai cụm) ra đoạn riêng; cụm chỉ có dấu câu thì giữ nguyên. */
+const CJK = /[\u3000-\u303f\u3040-\u30ff\u31f0-\u31ff\u3400-\u9fff\uf900-\ufaff\uff01-\uff9f\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]+(?:\s+[\u3000-\u303f\u3040-\u30ff\u31f0-\u31ff\u3400-\u9fff\uf900-\ufaff\uff01-\uff9f\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]+)*/g;
+const LETTER = /[\u3040-\u30ff\u31f0-\u31ff\u3400-\u9fff\uf900-\ufaff\uff66-\uff9f\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]/;
+const LATIN = /[A-Za-z\u00C0-\u1EF9](?:[A-Za-z\u00C0-\u1EF9'’\s-]*[A-Za-z\u00C0-\u1EF9])?/g;
+export function splitCjk(segs, target) {
+  const out = [];
+  const add = (text, lang, at) => {
+    if (!text) return;
+    const last = out[out.length - 1];
+    if (last && (last.lang === lang || !/[\p{L}\p{N}]/u.test(text))) last.text += text;   // đoạn chỉ có dấu câu/khoảng trắng: gộp vào đoạn trước
+    else out.push({ text, lang, at });
+  };
+  for (const s of segs) {
+    const mine = s.lang === target, re = mine ? LATIN : CJK, other = mine ? "vi" : target;   // đoạn Nhật/Hàn: cụm chữ La-tinh (tiếng Việt chen vào) → giọng Việt
+    let from = 0;
+    for (const m of s.text.matchAll(re)) {
+      if (!mine && !LETTER.test(m[0])) continue;
+      add(s.text.slice(from, m.index), s.lang, s.at + from);
+      add(m[0], other, s.at + m.index);
+      from = m.index + m[0].length;
+    }
+    add(s.text.slice(from), s.lang, s.at + from);
+  }
+  return out;
 }

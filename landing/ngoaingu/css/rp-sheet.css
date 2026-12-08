@@ -77,7 +77,8 @@
   color: #fff;
 }
 .rp-sheet-t b {
-  font-size: 18px;
+  font-size: 1.3rem;   /* cùng cỡ/độ đậm tiêu đề các popup kính (.rp-mem-box h2) */
+  font-weight: 900;
 }
 .rp-sheet-sub {
   font-size: 12.5px;
@@ -86,12 +87,12 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-html .rp-call .rp-sheet .rp-sheet-x {
-  width: 40px;
-  height: 40px;
-  color: var(--si);
-  background: var(--g1);
-  box-shadow: inset 0 0 0 1px var(--g2);
+html .rp-call .rp-sheet .rp-sheet-x {   /* × chuẩn chung với .rp-mem-x: 44px, kính tròn viền trắng */
+  width: 44px;
+  height: 44px;
+  color: #fff;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.7);
 }
 .rp-call .rp-sheet .rp-sheet-x:hover {
   background: var(--g2);

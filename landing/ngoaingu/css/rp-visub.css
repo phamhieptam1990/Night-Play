@@ -1,0 +1,49 @@
+/* Bản dịch tiếng Việt nhỏ, mờ hơn dưới câu AI (js/rp/rp-vi-sub.js): dòng phụ đề karaoke (.rps-vi) và bong bóng "Hội thoại" (.rp-vi). Tắt bằng html.rp-visub-off. */
+.rps-vi {
+  display: block;
+  min-height: 1.3em;   /* giữ chỗ trước khi bản dịch tới: khỏi nhảy bố cục */
+  margin: 5px auto 0;
+  max-width: 92%;
+  font-size: 0.74em;
+  font-weight: 500;
+  line-height: 1.3;
+  word-spacing: normal;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.rps-vi.in {
+  opacity: 0.74;
+}
+.rps-pg.out .rps-vi {
+  opacity: 0;
+}
+.rp-b > .rp-vi {
+  grid-column: 1 / -1;
+  font-size: 13.5px;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.35;
+  opacity: 0.78;
+  animation: rps-fadein 0.5s ease backwards;
+}
+html.rp-visub-off .rps-vi,
+html.rp-visub-off .rp-b > .rp-vi {
+  display: none;
+}
+.rp-vr-ic {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+@media (max-height: 480px) {
+  .rps-vi {
+    margin-top: 2px;
+    font-size: 0.7em;
+    -webkit-line-clamp: 1;
+  }
+}

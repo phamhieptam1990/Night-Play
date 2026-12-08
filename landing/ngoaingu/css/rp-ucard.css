@@ -253,3 +253,22 @@ html .rp-call .rp-ucard {
   background: rgba(255, 255, 255, 0.16);
 }
 .rp-cchat:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+/* nút Dừng (rp-card-chat.js stopBtn): góc dưới phải thẻ micro, cùng cỡ nút Hội thoại, tông đỏ như mục Kết thúc trong menu */
+.rp-cstop {
+  position: absolute;
+  bottom: 8px;
+  right: 10px;
+  width: 36px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: #fff;
+  cursor: pointer;
+  border: 1.5px solid rgba(255, 160, 160, 0.75);
+  border-radius: 99px;
+  background: rgba(229, 62, 62, 0.85);
+}
+/* không có chip EN/VI (nghe bằng Groq, giao diện tiếng Anh): nút Dừng lên góc trên phải, đối xứng nút Hội thoại */
+.rp-ucard:not(:has(.rp-stt:not([hidden]))) .rp-cstop { top: 8px; bottom: auto; }
+.rp-cstop:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }

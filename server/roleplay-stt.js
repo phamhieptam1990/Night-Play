@@ -5,7 +5,7 @@
    Lỗi → {fallback:true,error}: need_plan (chưa có gói) | stt_quota (hết phút hôm nay) | session | off | no_key | too_long | bad_audio | stt_failed | rate_limited.
    Đếm theo đơn vị 5 giây (1 lần limited() = 5 s) để ít vòng DB; sau khi Groq trả thời lượng thật, đoạn nào dài hơn khai báo thì tính bù. */
 const UNIT = 5, MAX_SEC = 15, MAX_B64 = 130000;
-const MODEL = "whisper-large-v3";
+const MODEL = "whisper-large-v3-turbo";   // rẻ ~3 lần, nhanh hơn large-v3
 const EXT = { "audio/webm": "webm", "audio/ogg": "ogg", "audio/mp4": "m4a", "audio/mpeg": "mp3", "audio/wav": "wav", "audio/x-wav": "wav", "audio/aac": "m4a" };
 const JUNK = /^(thank you\.?|thanks for watching\.?|you|bye\.?|\.+|cảm ơn các bạn đã xem video\.?|ご視聴ありがとうございました。?|시청해 주셔서 감사합니다\.?)$/i;   // Whisper hay bịa các câu này khi gần như im lặng
 
