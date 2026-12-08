@@ -153,3 +153,6 @@
   .cs-lv small { font-size: 11px; }
   .cs-cert small { display: none; }
 }
+
+/* Tiếng Hàn có dấu cách giữa từ: chỉ xuống dòng ở dấu cách (không cắt "입니/다"); từ quá dài vẫn được ngắt */
+[data-course-lang="ko"]{word-break:keep-all;overflow-wrap:anywhere}

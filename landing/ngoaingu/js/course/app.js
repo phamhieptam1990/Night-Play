@@ -69,6 +69,7 @@ export function mount(root, T, ui) {
     if (!level || (!ready(lang, level) && !(S.index && lvOf(lang)[level]))) level = LEVELS.find((v) => ready(lang, v)) || "A1";
     S.lang = lang;
     S.level = level;
+    root.dataset.courseLang = lang; /* tiếng Hàn: không ngắt giữa một từ (css course.css) */
     const file = ready(lang, level) ? lvOf(lang)[level].file : null;
     S.course = file ? await loadLevel(file) : null;
     if (my !== tok) return;
