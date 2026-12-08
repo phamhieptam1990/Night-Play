@@ -1,0 +1,45 @@
+# TRẠNG THÁI: Trung tâm Ngoại Ngữ — đọc FILE NÀY ĐẦU TIÊN khi tiếp tục
+Kế hoạch: docs/PLAN-NGOAINGU-TRUNG-TAM.md · checklist: docs/CHECKLIST-NGOAINGU-TRUNG-TAM.md
+Cách làm (chủ site chốt 2026-12-08): Claude chính làm "chuyên gia/người chốt", giao việc cho Agent model **sonnet**, duyệt kết quả (xem ảnh thật), cập nhật tệp này + checklist sau mỗi mốc. Không push khi chưa được bảo "deploy". Hết quota → cron tự resume sau giờ reset (00:50) và làm tiếp.
+
+## Quy tắc cho mọi agent giao diện
+- Bắt buộc tự kiểm tương phản: `NODE_PATH=<pp>/node_modules node scripts/check-contrast.js <url…> --theme=both --w=390` (+ --w=1280, --ls=ng-rp-age=kid, --click=sel) phải ra "✓ tương phản đạt"; nền ảnh/gradient tự nhìn ảnh. pp hiện ở /private/tmp/claude-501/s/899998385054/scratchpad/pp (cần -r noyargs.js với Node 26).
+
+## Hợp đồng dữ liệu khoá học (đã chốt — mọi agent theo đúng)
+- Nguồn soạn tay: `scripts/ngoaingu/course/src/<lang>/<level>.js` (module.exports = object khoá). Bộ sinh: `node scripts/ngoaingu/course/gen.js` → `landing/ngoaingu/data/course/<lang>/<level>.json` + `landing/ngoaingu/data/course/index.json`. Kiểm: `node scripts/ngoaingu/course/test-course.js`.
+- Khoá: `{lang, level:"A1", title:{vi,en}, review:"draft"|"ok", units:[Unit]}`
+- Unit: `{id:"en-a1-u1", n, title:{vi,en}, cando:{vi:[..],en:[..]}, review, lessons:[Lesson×5], test:{pass:0.7, items:[Item]}}`
+- Lesson chung: `{id:"en-a1-u1-l1", type, title:{vi,en}, kidSkip?:bool}`; theo type:
+  - `vocab`: `words:[{t, vi, en?, ipa?, ex?, exVi?}]` (8–12 từ)
+  - `grammar`: `point:{vi,en}, rule:{vi,en}, examples:[{t,vi}], quiz:[Item]`
+  - `listen`: `dialog:[{who:"A"|"B", t, vi}], quiz:[Item]`
+  - `ai`: `goal:{vi,en}, mustUse:[chuỗi], opener:{t,vi}, persona?:id, sit?:id tình huống có sẵn, rubric:[{k, vi, en}]`
+  - `task`: `kind:"speak"|"write", prompt:{vi,en}, model:{t,vi}, rubric:[{k,vi,en}]`
+- Item: `{kind:"mc"|"fill"|"order"|"listen", q:{vi,en}|chuỗi, t?:câu đích, choices?:[..], a: chỉ số|chuỗi|mảng, why?:{vi,en}}`
+- index.json: `{langs:{en:{levels:{A1:{units:n, review:"draft", file:"/ngoaingu/data/course/en/a1.json"}, A2:{soon:true},...}}, ja:{...}, ko:{...}}}`
+- Tiến độ trình duyệt: localStorage `ng-course-v1` = `{<lessonId>:{done:1, score, at}, <unitId>:{test:score, at}}`. Tuổi dùng chung `ng-rp-age` ("kid"|"teen").
+
+## Đang chạy
+- 2026-12-08 22:20: Agent A (sonnet) GĐ0 trang Trung tâm /ngoaingu/hoc/ + trình phát bài (tpl-hoc.html, js/course/*, css/course*); Agent B (sonnet) GĐ1 EN A1: gen.js + test-course.js + chương 1–2 rồi DỪNG chờ duyệt (src/en/a1*).
+- Cron tự tiếp tục: job mỗi giờ phút :57 (chỉ chạy khi phiên rảnh; chỉ sống trong phiên Claude hiện tại, tự hết hạn sau 30 ngày; đóng phiên thì mở phiên mới và nói "làm tiếp trung tâm"). Hết hàng đợi thì tự xoá job.
+
+## Mốc gấp
+- Chủ site muốn TEST lúc 7:00 sáng 2026-12-09: ưu tiên trang /ngoaingu/hoc/ + EN A1 10 chương + chế độ bài học AI chạy trơn; duyệt xong trước 6:30. CHỦ SITE ĐÃ CHO PHÉP tự deploy ~6:30 sáng 2026-12-09 NẾU ĐẠT (cron 6:27: kiểm test + build + Chrome + tương phản; đạt thì bump sw, commit, push; không đạt thì không deploy, ghi lý do). Chỉ áp dụng cho lần 6:30 này. Agent C (sonnet) GĐ2 đang chạy từ 22:45.
+
+## TẠM DỪNG GIAO VIỆC tới sau deploy 6:30 (2026-12-09)
+- Không giao việc nào ghi vào nhánh chính trước khi deploy 6:30 xong (tránh lọt việc dở vào bản test 7:00). Sau 7:00: merge GĐ3 (chủ site ĐÃ ĐỒNG Ý 2026-12-09 ~01:05 cả việc chạy migration 018 trên production: `node server/db/migrate.js production --yes` SAU khi merge, rồi deploy khi chủ site nói deploy), giao (a) UI thi cuối cấp trong hub theo docs/API-NG-EXAM.md (sau merge), (b) EN A2 nội dung (mục 6).
+
+## Hàng đợi (làm theo thứ tự; xong mục nào gạch mục đó, ghi ngày)
+Định nghĩa XONG một cấp: đủ chương, mỗi chương đủ 5 bài + kiểm tra chương; test-course.js ✓; trình phát chạy hết các bài trên Chrome (ảnh 390/1280, sáng/tối, trẻ em/người lớn); có bài thi cuối cấp ở máy chủ.
+1. ~~GĐ0~~ xong + duyệt 2026-12-09 00:10 (nối GĐ2 cùng tab + tự tích, loa 0.6×/câu ví dụ, IPA /…/, khoá gọn, link trang chủ; tương phản ✓). CÒN: trang Mới (shots-moi chưa chụp được trang app), ng-sync tiến độ, ẩn khối tiêu đề lớn ở màn chương trên điện thoại GĐ0 trang Trung tâm (tpl-hoc.html, js/course/*, css/course*.css, course-main.js)
+2. ~~EN A1 chương 1–2 + gen.js + test-course.js~~ xong + duyệt 2026-12-08 (quy ước: grammar 4 quiz, listen 4 quiz, test 12 = 4mc/4fill/2order/2listen; IPA kiểu US thống nhất; nguồn src/en/a1/uNN.js + h.js)
+3. ~~EN A1 chương 3–10~~ xong + duyệt 2026-12-08 (120 từ không trùng; u04 sit đổi neighbor cho hợp trẻ em; cần người rà IPA; chương 10 hơi dày)
+4. ~~GĐ2~~ xong + duyệt 2026-12-08 23:40 (vòng điểm theo bài, AI tắt vẫn tích chip + ghi tiến độ; mất AI giữa bài mới kiểm bằng đọc code) GĐ2 giáo viên AI (server/roleplay-lesson.js, js/rp/rp-lesson*.js, css/rp-lesson.css, test-rp-lesson.js) chế độ bài học (hoc-thu ?lesson=…: prompt theo goal/mustUse, chấm rubric, trả kết quả về tiến độ)
+5. [XONG + duyệt 01:00, commit 2fa66732 trong WORKTREE .claude/worktrees/agent-ac0111e869f154a7f nhánh worktree-agent-ac0111e869f154a7f; 78 test ✓; đề ở server/ng-exam/, không cấp chứng chỉ khi chưa có LLM, pending_grade + regrade. MERGE sau 7:00; migration 018 production cần chủ site đồng ý] GĐ3 máy chủ: bảng Postgres + API tiến độ/thi/chứng chỉ; đề thi cuối cấp EN A1 (4 kỹ năng, đề + đáp án chỉ ở máy chủ: server/data/ng-exam/en-a1.*); trang xác minh chứng chỉ + PDF
+6. EN A2 (10 chương) + thi cuối cấp
+7. EN B1 (10 chương) + thi
+8. EN B2 (10 chương) + thi
+9. JA A1 → B2 (mỗi cấp 10 chương + thi; nhãn "chờ người bản ngữ duyệt")
+10. KO A1 → B2 (như JA)
+11. Luyện thi: IELTS Speaking/Writing, TOEIC nghe-đọc, JLPT N5→N3, TOPIK I→II (đề tự soạn)
+12. GĐ7: trang Mới (launches.json + ảnh shots-moi), sitemap, Lighthouse, kiểm chữ pháp lý chứng chỉ

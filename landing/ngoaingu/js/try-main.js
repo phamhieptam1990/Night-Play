@@ -19,6 +19,10 @@ import { withFast, withStats } from "./rp/rp-fast.js";
 import { prefetchReply, warmNow } from "./rp/rp-tts-play.js";
 import { withIntents } from "./rp/rp-intents.js";
 import { withKb } from "./rp/rp-kb.js";
+import * as Lesson from "./rp/rp-lesson.js";
+import { goalBar } from "./rp/rp-lesson-bar.js";
+import { addResult, summarize } from "./rp/rp-lesson-end.js";
+import { getAge } from "./rp/rp-age.js";
 import * as Dict from "./vocab/dict.js";
 import * as Speech from "./learn/speech.js";
 const ui = document.body.getAttribute("data-lang") === "en" ? "en" : "vi";
@@ -81,11 +85,12 @@ async function latestFirst() {
     stop();
     const d = await loadScenes(c.lang),
       sit = c.sit.free ? pickScript(d.list) : c.sit,
-      loc = createLocal(sit, t("rp.modelLine"), c.lang);
+      loc = createLocal(sit, t("rp.modelLine"), c.lang),
+      LS = c.lesson ? c.ctl || lessonCtl(c) : null;   // bài học mà AI không dùng được: vẫn luyện mẫu câu, chấm theo cụm
     cur = chat(root, {
       ...c,
       sit,
-      api: loc.api,
+      api: LS ? LS.track(loc.api) : loc.api,
       plan: Limit,   // chế độ cơ bản vẫn hiện chip gói + tờ gói (không đếm giờ)
       notice: WHY[why] ? t(WHY[why]) : undefined,
       t,
@@ -93,8 +98,9 @@ async function latestFirst() {
       onBack: () => (location.href = landing),
       onPick: pick,
       onLang: langTo({ ...c, sit }),   // giữ đúng tình huống kịch bản đang chạy khi đổi ngôn ngữ
-      onDone: (rep, st) => report(root, t, c.lang, { ai: null, avg: loc.avg(), lines: st.lines }, sit, ui, fresh),
+      onDone: LS ? () => LS.done(null) : (rep, st) => report(root, t, c.lang, { ai: null, avg: loc.avg(), lines: st.lines }, sit, ui, fresh),
     });
+    LS && LS.mount(ui === "vi" ? "AI đang bận — bạn vẫn luyện được các mẫu câu" : "The AI is busy — you can still practise the phrases");
     if (why === "minutes" || why === "time_limit") setTimeout(() => openPlan({ t, ui, lim: Limit, auto: true }), 700);   // hết phút: mở tờ gói để mua thêm / nâng cấp
   }
   /* kho tri thức tại chỗ (rp-kb.js): dạy từ từ bộ từ vựng, từ theo chủ đề, chuyển tình huống từ Kho, và lưu/lấy câu hỏi hay gặp để bớt gọi AI */
@@ -114,28 +120,65 @@ async function latestFirst() {
         },
       },
     );
+  /* điều khiển một lần học bài AI: api bọc (opener + {goal,mustUse}), thanh mục tiêu tích cụm, màn kết quả có rubric + nút quay lại (rp-lesson*.js) */
+  const lessonCtl = (c) => {
+    const { lesson, unitId } = c.lesson,
+      trk = c.ctl ? c.ctl.trk : Lesson.track(lesson);   // c.ctl: chạy lại (AI mất) vẫn giữ cụm đã tích
+    let bar = null;
+    const onSay = (x) => {
+      const got = trk.add(x);
+      bar && bar.tick(got);
+    };
+    return {
+      trk,
+      api: Lesson.wrapApi({ post, postStream }, lesson, lesson.goal.en, onSay),
+      track: (base) => Lesson.tracked(base, onSay),   // chế độ cơ bản: giữ kịch bản của kho, chỉ so khớp chip
+      mount: (note) => (bar = goalBar(root.querySelector(".rp-box"), root.querySelector(".rp-head"), lesson, ui, note)),
+      done(rep) {
+        const sum = summarize(trk, rep, lesson);   // vòng tổng + nhận xét theo điểm bài học khi không có báo cáo AI
+        report(root, t, c.lang, { ai: rep, avg: sum, lines: trk.lines.length }, c.sit, ui, () => start({ ...c, ctl: undefined }));
+        addResult(root, { lesson, unitId, trk, rep, turns: trk.lines.length, ui });
+      },
+    };
+  };
   /* switched: AI/người học đổi tình huống ngay trong màn gọi; hạn mức tính theo phút trong cuộc gọi, không theo phiên */
   async function start(c, switched) {
     stop();
     if (ai !== false && Limit.canUse()) {
+      const LS = c.lesson ? lessonCtl(c) : null;   // bài học AI (?lesson=): chỉ AI thật, không đường nhanh/kho tri thức, không đổi tình huống/ngôn ngữ giữa chừng
       cur = chat(root, {
         ...c,
         t,
         ui,
         switched: !!switched,
-        api: c.lang === "en" ? withStats(withFast(c.sit, ui, c.level, withIntents(kb(c)), (txt) => prefetchReply(txt, c.lang))) : kb(c),   // đường nhanh, KHÔNG gọi AI: (1) ý định quen thuộc (rp-intents.js), (2) đúng câu kịch bản (rp-fast.js); withStats đếm tỉ lệ trúng
+        api: LS ? LS.api : c.lang === "en" ? withStats(withFast(c.sit, ui, c.level, withIntents(kb(c)), (txt) => prefetchReply(txt, c.lang))) : kb(c),   // đường nhanh, KHÔNG gọi AI: (1) ý định quen thuộc (rp-intents.js), (2) đúng câu kịch bản (rp-fast.js); withStats đếm tỉ lệ trúng
         limit: Limit,   // đếm phút AI mỗi ngày (rp-limit.js)
         onBack: () => (location.href = landing),
-        onPick: pick,
-        onLang: langTo(c),
-        onSwitch: async (id) => {
+        onPick: LS ? undefined : pick,
+        onLang: LS ? undefined : langTo(c),
+        onSwitch: LS ? undefined : async (id) => {
           const s = await byId(id);
           s && start({ ...c, sit: applyPersona(s) }, true);
         },
-        onFail: (e) => ((ai = false), runLocal(c, e && e.code === "time_limit" ? "time_limit" : e && /rate_limited|session|budget/.test(e.code || "") ? "busy" : "fail")),
-        onDone: (rep, st) => (rep && setLevel(rep.level), report(root, t, c.lang, { ai: rep, lines: st.lines }, c.sit, ui, fresh)),
+        onFail: (e) => ((ai = false), runLocal({ ...c, ctl: LS }, e && e.code === "time_limit" ? "time_limit" : e && /rate_limited|session|budget/.test(e.code || "") ? "busy" : "fail")),
+        onDone: LS ? (rep) => LS.done(rep) : (rep, st) => (rep && setLevel(rep.level), report(root, t, c.lang, { ai: rep, lines: st.lines }, c.sit, ui, fresh)),
       });
+      LS && LS.mount();
     } else await runLocal(c, ai === false ? undefined : "minutes");
+  }
+  /* bài học AI (?lesson=<id>): bỏ màn chào + chọn tình huống, vào thẳng cuộc gọi đúng ngôn ngữ/nhân vật/tình huống của bài. Chưa chọn tuổi thì vẫn hiện màn chào (cổng tuổi). */
+  const q = new URLSearchParams(location.search),
+    lessonId = /^[a-z0-9-]{1,32}$/.test(q.get("lesson") || "") ? q.get("lesson") : "",
+    LD = lessonId ? await Lesson.load(lessonId) : null;
+  const startLesson = async () => {
+    const { lesson } = LD,
+      base = (await loadScenes(LD.lang).then((d) => d.list.find((x) => x.id === lesson.sit)).catch(() => null)) || freeSit(t, "buddy");
+    start({ lang: LD.lang, level: LD.level, sit: { ...base, sc: lesson.persona || base.sc }, lesson: LD });
+  };
+  if (LD && getAge()) {
+    await ensureSession().catch(() => {});
+    busy();
+    return startLesson();
   }
   /* màn chào: tải dữ liệu/giọng (thanh tiến độ thật) trong lúc người học chọn tuổi + tính cách. Luôn hiện; khách cũ chỉ thấy thanh tải rồi tự vào chat. Thêm việc nặng (vd mô hình giọng) = thêm vào tasks. */
   {
@@ -147,8 +190,8 @@ async function latestFirst() {
     await welcome({ t, ui, tasks: [{ k: "rp.prepData", p: loadScenes(L) }, { k: "rp.prepAi", p: aiStatus() }, { k: "rp.prepVoice", p: voices }, { k: "rp.prepFiller", p: warmNow(6, 25000) }, { k: "rp.prepMemory", p: syncMemory() }, { k: "rp.prepSession", p: ensureSession() }] });
   }
   busy();   // đã qua màn chào: từ đây là cuộc trò chuyện, không tự tải lại giữa chừng
-  const q = new URLSearchParams(location.search),
-    want = /^[a-z0-9_-]{1,32}$/.test(q.get("s") || "") ? await byId(q.get("s")).catch(() => null) : null;
+  if (LD) return startLesson();   // chưa chọn tuổi: đã qua cổng tuổi ở màn chào, vào bài học
+  const want = /^[a-z0-9_-]{1,32}$/.test(q.get("s") || "") ? await byId(q.get("s")).catch(() => null) : null;
   if (want) start({ lang: L, level: startLevel(), sit: applyPersona(want) });
   else fresh();
   if (q.get("pick") === "1") pick();

@@ -1,0 +1,155 @@
+/* Trung tâm học: màn hub (tab tiếng, bản đồ cấp, Học tiếp, danh sách chương, chứng chỉ). Màu theo token site, không gradient. */
+.cs-app { max-width: 860px; margin-inline: auto; width: 100%; min-height: 480px; }
+.cs-hub { display: grid; gap: 16px; min-width: 0; }
+.cs-head { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: space-between; }
+.cs-hint { margin: 0; color: var(--ink2); font-size: 15px; flex: 1 1 220px; min-width: 0; }
+.cs-stats { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.cs-stat { display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); font-size: 14px; }
+.cs-agebtn {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  min-height: 36px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink2);
+}
+.cs-agebtn:focus-visible, .cs-lang:focus-visible, .cs-lv:focus-visible, .cs-unit:focus-visible, .cs-lesson:focus-visible, .cs-go:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.cs-langs { display: flex; gap: 8px; flex-wrap: wrap; }
+.cs-lang {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+}
+.cs-lang.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+/* Học tiếp */
+.cs-cont { display: grid; gap: 8px; padding: 14px; border-radius: 16px; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--panel)); }
+.cs-cont.all { text-align: center; }
+.cs-go { width: 100%; min-height: 64px; padding: 10px 18px; justify-content: flex-start; gap: 14px; text-align: left; font-size: 17px; }
+.cs-golab { display: grid; gap: 2px; min-width: 0; }
+.cs-golab small { opacity: 0.85; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+.cs-golab b { overflow-wrap: anywhere; }
+.cs-cu { color: var(--ink2); font-size: 13px; }
+/* bản đồ cấp */
+.cs-levels { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; position: relative; }
+.cs-levels li { min-width: 0; }
+.cs-lv {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  width: 100%;
+  min-height: 72px;
+  padding: 10px 8px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cs-lv b { font-size: 22px; }
+.cs-lv small { color: var(--ink2); font-size: 12px; }
+.cs-lv.on { border-color: var(--accent); border-width: 2px; box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 28%, transparent); }
+.cs-lv.soon { opacity: 0.55; cursor: not-allowed; border-style: dashed; }
+.cs-lvbar { position: absolute; inset: auto 0 0 0; height: 5px; background: var(--line); }
+.cs-lvbar::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p, 0%); background: var(--accent); }
+/* chương */
+.cs-units { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.cs-unit {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  min-height: 76px;
+}
+.cs-unit .ng-ring { flex: none; width: 52px; height: 52px; }
+.cs-unit .ng-ring-t b { font-size: 13px; }
+.cs-unit .ng-ring-t small { display: none; }
+.cs-utx { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.cs-utx small { color: var(--ink2); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+.cs-utx b { font-size: 17px; overflow-wrap: anywhere; }
+.cs-can { font-size: 13px; color: var(--ink2); }
+.cs-umeta { font-size: 12px; color: var(--muted); }
+.cs-draft {
+  font-style: normal;
+  justify-self: start;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 1px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--np-gold, #b7791f);
+  color: var(--ink2);
+}
+.cs-unit.done { border-color: color-mix(in srgb, #2faa68 60%, var(--line)); }
+.cs-unit.lock > * { opacity: 0.6; }
+.cs-unit.lock { cursor: not-allowed; }
+.cs-lockic { color: var(--muted); display: inline-flex; flex: none; }
+.cs-unit img.ic { flex: none; }
+.cs-soonbox { display: grid; gap: 10px; justify-items: start; padding: 18px; border-radius: 16px; border: 1px dashed var(--line); background: var(--panel); }
+.cs-soonbox p { margin: 0; color: var(--ink2); }
+/* chứng chỉ */
+.cs-certs { padding: 14px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel); }
+.cs-certs h3 { margin: 0 0 4px; font-size: 18px; }
+.cs-certs p { margin: 0 0 10px; color: var(--ink2); font-size: 14px; }
+.cs-certrow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.cs-cert { display: grid; justify-items: center; gap: 2px; padding: 10px 4px; border-radius: 12px; border: 1px dashed var(--line); text-align: center; }
+.cs-cert.lock img { filter: grayscale(1); opacity: 0.5; }
+.cs-cert small { font-size: 11px; color: var(--muted); }
+/* chọn tuổi */
+.cs-age { display: grid; gap: 14px; justify-items: center; text-align: center; padding: 20px 0; }
+.cs-age > .ng-av { width: 84px; height: 84px; }
+.cs-age h2 { margin: 0; }
+.cs-ages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 520px; }
+.cs-agecard {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 18px 10px;
+  min-height: 180px;
+  border-radius: 18px;
+  border: 2px solid var(--line);
+  background: var(--panel);
+  text-align: center;
+  align-content: center;
+}
+.cs-agecard:hover, .cs-agecard:focus-visible { border-color: var(--accent); outline: none; }
+.cs-aface { width: 84px; height: 84px; display: block; }
+.cs-agecard b { font-size: 17px; }
+.cs-agecard small { color: var(--ink2); font-size: 13px; }
+@media (max-width: 520px) {
+  .cs-levels, .cs-certrow { gap: 6px; }
+  .cs-lv b { font-size: 19px; }
+  .cs-lv small { font-size: 11px; }
+  .cs-cert small { display: none; }
+}

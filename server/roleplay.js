@@ -18,6 +18,7 @@ const makeWho = require("./roleplay-who");
 const S = require("./roleplay-scenes");
 const LG = require("./roleplay-lang");
 const FAQ = require("./rp-faq");
+const LESSON = require("./roleplay-lesson");
 /* lượt mở đầu CHỦ ĐỘNG (khi có bộ nhớ, ở trò chuyện tự do): AI tự bắt chuyện thay vì câu chào có sẵn. Chuỗi này do server tạo (tin cậy), không phải lời người học. */
 const KICKOFF = "(The learner has just opened the app. Start the conversation yourself: greet them warmly in your own words, show you remember them by mentioning ONE specific thing from the learner memory (a recent topic or a word they learned), and offer ONE small easy suggestion for today. At most 2 short sentences, end with a question.)";   // bối cảnh dựng từ kho tình huống (nguồn duy nhất) + "free-chat"
 
@@ -117,6 +118,7 @@ module.exports = function install({ route, out, limited, env, ipHash, hmac }, op
 
     const ui = body.ui === "vi" ? "vi" : "en";
     const persona = P.PERSONA_NAMES.includes(body.persona) ? body.persona : "";   // tên linh vật đang hiện ở trình duyệt (chỉ nhận trong danh sách)   // ngôn ngữ giao diện của người học: "vi" → chế độ song ngữ theo trình độ (roleplay-prompts.js langBlock)
+    const lesson = LESSON.validate(body.lesson);   // chế độ bài học: {goal, mustUse} đã kiểm tra, hoặc null
     const adult = body.adult === true;   // người dùng tự chọn 13+ ở cửa chọn tuổi: bỏ lọc nội dung để phản hồi nhanh; dưới 13 / không rõ thì lọc chặt
     const outLang = LG.outLang(tl, ui);   // ngôn ngữ cho bộ lọc đầu ra (ja/ko cho phép chữ không Latin)
     const hist = cleanHistory(body.history, adult, outLang);
@@ -159,7 +161,7 @@ module.exports = function install({ route, out, limited, env, ipHash, hmac }, op
     /* hạn mức theo thời gian/ngày: phút (mặc định miễn phí 10; gói trả phí 30/60/120 qua opts.minutesOf(headers)) × số lượt mỗi phút ≈ trần lượt/ngày/IP.
        Trình duyệt tự đếm phút hiển thị; đây là trần cứng ở server nếu client bị xoá/giả. */
     /* KHO CÂU HỎI HAY GẶP dùng chung (rp-faq.js): câu hỏi độc lập đã có câu trả lời (đã qua lọc) thì trả luôn, KHÔNG gọi AI, không tốn hạn mức ngày/ngân sách */
-    const fk = opts.faq && !kickoff ? FAQ.keyOf({ text: ci.text, scene: sc.id, tl, level, ui, adult }) : null;
+    const fk = opts.faq && !kickoff && !lesson ? FAQ.keyOf({ text: ci.text, scene: sc.id, tl, level, ui, adult }) : null;
     if (fk) {
       const hit = await opts.faq.get(fk);
       if (hit && hit.r) {
@@ -188,7 +190,7 @@ module.exports = function install({ route, out, limited, env, ipHash, hmac }, op
     if (memText === null) memText = memP ? await memP : await memoryFor(body, headers, adult);
     if (wantsSse(body, headers) && llmStream) {   // stream thật: chữ đầu tới trình duyệt ngay khi câu đầu qua lọc; adapter đọc r.stream (xem app.js)
       let err = null;
-      const sP = llmStream({ kind: "turn", system: P.turnSystem(sc, level, adult, memText, body.reacted === true, ui, persona, tl), messages, schema: P.TURN_SCHEMA }).catch((e) => ((err = e), null));
+      const sP = llmStream({ kind: "turn", system: P.turnSystem(sc, level, adult, memText, body.reacted === true, ui, persona, tl, lesson), messages, schema: P.TURN_SCHEMA }).catch((e) => ((err = e), null));
       const [blocked, s] = await Promise.all([gateP, sP]);
       if (blocked) { if (s && s.abort) s.abort(); return blocked; }   // bị chặn (hạn mức ngày / ngân sách): huỷ kết nối AI vừa mở
       if (err || !s) {
@@ -201,7 +203,7 @@ module.exports = function install({ route, out, limited, env, ipHash, hmac }, op
     if (blocked2) return blocked2;
     let res;
     try {
-      res = await llm({ kind: "turn", system: P.turnSystem(sc, level, adult, memText, body.reacted === true, ui, persona, tl), messages, schema: P.TURN_SCHEMA });
+      res = await llm({ kind: "turn", system: P.turnSystem(sc, level, adult, memText, body.reacted === true, ui, persona, tl, lesson), messages, schema: P.TURN_SCHEMA });
     } catch (e) {
       log({ rp: "turn_error", code: String((e && e.status) || (e && e.message) || "err").slice(0, 30), ms: Date.now() - t0 });
       return kickoff ? opener() : fb(out, 502, "ai_failed");

@@ -1,0 +1,21 @@
+/* Chế độ bài học (rp-lesson-bar.js): thanh mục tiêu + cụm cần dùng dưới thanh đầu màn gọi; phần rubric ở màn kết quả (rp-lesson-end.js). */
+.rp-box.rp-call.has-lesson { grid-template-rows: auto auto minmax(0, 1fr) auto; }
+.rp-box.rp-call.has-lesson.no-mic { grid-template-rows: auto auto minmax(0, 1fr) auto auto; }
+.rp-lesson { display: grid; gap: 6px; padding: 8px 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28); backdrop-filter: blur(8px); color: inherit; position: relative; z-index: 2; }
+.rp-lesson-g { margin: 0; font-size: 13px; line-height: 1.3; font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.rp-lesson-c { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 1px; }
+.rp-lesson-c::-webkit-scrollbar { display: none; }
+.rp-lesson-chip { flex: none; padding: 3px 10px; border-radius: 999px; font-size: 12px; line-height: 1.4; border: 1px solid rgba(255, 255, 255, 0.4); background: rgba(255, 255, 255, 0.1); white-space: nowrap; transition: background 0.25s, transform 0.25s; }
+.rp-lesson-chip.on { background: #1fa971; border-color: #1fa971; color: #fff; font-weight: 700; transform: scale(1.04); }
+.rp-lesson-chip.on::before { content: "\2713\00a0"; }
+@media (max-height: 460px) { .rp-lesson { padding: 4px 10px; gap: 3px; } .rp-lesson-g { -webkit-line-clamp: 1; font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { .rp-lesson-chip { transition: none; } }
+/* kết quả */
+.rp-rub { margin: 10px 0; display: grid; gap: 6px; }
+.rp-rub h4 { margin: 0; font-size: 15px; }
+.rp-rub-n { margin: 0; font-size: 12px; opacity: 0.75; }
+.rp-rub-ph { display: flex; flex-wrap: wrap; gap: 6px; }
+.rp-rub-ph span { padding: 2px 9px; border-radius: 999px; font-size: 12px; border: 1px solid currentColor; opacity: 0.6; }
+.rp-rub-ph span.on { background: #1fa971; border-color: #1fa971; color: #fff; opacity: 1; }
+.rp-rub-ph span.on::before { content: "\2713\00a0"; }
+.rp-lesson-n { margin: 0; font-size: 12px; font-weight: 600; color: #ffe08a; }

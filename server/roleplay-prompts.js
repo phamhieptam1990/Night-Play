@@ -5,6 +5,7 @@
 const SC = require("./roleplay-scenes");
 const adultRules = require("./roleplay-prompts-adult");
 const LG = require("./roleplay-lang");
+const LESSON = require("./roleplay-lesson");
 const LEVELS = {
   A1: { words: 12, label: "CEFR A1: very simple, common words, ONE short sentence (max 12 words), present tense" },
   A2: { words: 20, label: "CEFR A2: simple everyday words, 1-2 short sentences (max 20 words)" },
@@ -78,12 +79,13 @@ const langBlock = (ui, level, free) => {
     ? `<language_mode>\n${common}\n${beg}\n</language_mode>`
     : `<language_mode>\n${common}\nINTERMEDIATE MODE: speak ENGLISH as the main language. When you use a hard word, or the learner seems lost, add a SHORT Vietnamese explanation as its own sentence after the English one (e.g. "Itinerary là lịch trình."). If the learner writes in Vietnamese, answer briefly in Vietnamese in one sentence, then continue in English with a question. Keep the whole reply under 50 words.\n</language_mode>`;
 };
-const turnSystem = (sc, level, adult, memory, reacted, ui, persona, tl) => [
+const turnSystem = (sc, level, adult, memory, reacted, ui, persona, tl, lesson) => [
   { type: "text", text: adult ? ADULT_RULES : RULES, cache_control: { type: "ephemeral" } },
   { type: "text", text: sceneBlock(sc, level, persona), cache_control: { type: "ephemeral" } },
   ...(tl && tl !== "en" ? [{ type: "text", text: "<practice_language>\n" + LG.overlay(tl, ui, level) + "\n</practice_language>", cache_control: { type: "ephemeral" } }] : ui === "vi" ? [{ type: "text", text: langBlock(ui, level, sc && sc.id === "free-chat"), cache_control: { type: "ephemeral" } }] : []),
   ...(memory ? [{ type: "text", text: memoryBlock(memory) }] : []),
   ...(reacted ? [{ type: "text", text: REACTED }] : []),
+  ...(lesson ? [{ type: "text", text: LESSON.block(lesson) }] : []),   // chế độ bài học (roleplay-lesson.js)
 ];
 
 const REPORT_RULES = `You are a kind English teacher writing a short end-of-session review for a child or beginner after a role-play.

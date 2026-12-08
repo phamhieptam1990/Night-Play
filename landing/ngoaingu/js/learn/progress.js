@@ -124,3 +124,14 @@ export function addXp(n) {
   record("plan", 1); /* addXp chỉ được lộ trình (plan/store.js bonus) gọi: mỗi lần = 1 ngày lộ trình hoàn thành */
   return n;
 }
+
+/* cộng XP bài học/kiểm tra chương của Trung tâm (js/course): tính chuỗi ngày + một hoạt động "luyện" */
+export function addCourseXp(n) {
+  const d = load();
+  d.xp = (d.xp || 0) + n;
+  touchDay(d);
+  save(d);
+  record("speak", 1);
+  record("xp", n);
+  return n;
+}

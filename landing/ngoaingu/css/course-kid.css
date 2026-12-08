@@ -1,0 +1,41 @@
+/* Trung tâm học: chế độ trẻ em (linh vật dẫn, nút to, chữ to hơn, bo tròn hơn). */
+.cs-guide { display: flex; gap: 10px; align-items: center; }
+.cs-guide .ng-av { width: 56px; height: 56px; flex: none; }
+.cs-bubble {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-weight: 700;
+  position: relative;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.cs-bubble::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transform: translateY(-50%) rotate(45deg);
+}
+.kid .cs-lang, .kid .cs-lv, .cs-unitview.kid .cs-lesson, .kid .cs-unit { border-radius: 20px; }
+.kid .cs-unit, .cs-unitview.kid .cs-lesson { min-height: 84px; }
+.kid .cs-utx b, .cs-unitview.kid .cs-ltx b { font-size: 19px; }
+.kid .cs-go { min-height: 76px; font-size: 19px; }
+.kid .cs-choice { min-height: 64px; font-size: 19px; border-radius: 18px; }
+.kid .cs-check, .cs-play.kid .cs-check { min-height: 60px; font-size: 18px; border-radius: 16px; }
+.cs-play.kid .cs-qt { font-size: 22px; }
+.cs-play.kid .cs-wchip { min-height: 52px; font-size: 18px; border-radius: 14px; }
+.cs-play.kid .cs-bar { height: 14px; }
+.cs-play.kid .cs-flip { min-height: 260px; border-radius: 26px; }
+.cs-play.kid .cs-say { min-width: 52px; min-height: 52px; }
+.cs-play.kid .cs-say.big { min-width: 76px; min-height: 76px; }
+.kid .cs-lv b { font-size: 24px; }
+.cs-result .cs-guide { justify-content: center; }
+@media (max-width: 520px) { .cs-bubble { font-size: 14px; } }

@@ -1,0 +1,168 @@
+/* Trung tâm học: trình phát bài (thanh trên, câu hỏi, thẻ từ, ngữ pháp, hội thoại, AI, nhiệm vụ). */
+.cs-play { display: grid; gap: 14px; min-width: 0; max-width: 640px; margin-inline: auto; width: 100%; }
+.cs-ptop { display: flex; align-items: center; gap: 10px; }
+.cs-bar { flex: 1; height: 10px; border-radius: 6px; background: var(--line); overflow: hidden; min-width: 40px; }
+.cs-bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 6px; transition: width 0.3s; }
+.cs-ptitle { display: none; }
+.cs-stage { display: grid; gap: 12px; min-width: 0; }
+.cs-info, .cs-item { display: grid; gap: 14px; min-width: 0; }
+.cs-foot { display: grid; gap: 8px; padding: 4px 0 max(8px, env(safe-area-inset-bottom)); }
+.cs-check { width: 100%; min-height: 52px; font-size: 16px; }
+.cs-q { display: grid; gap: 10px; justify-items: start; }
+.cs-qt { margin: 0; font-size: 19px; font-weight: 800; overflow-wrap: anywhere; }
+.cs-target {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.cs-say {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  font-weight: 700;
+  font-size: 13px;
+  flex: none;
+}
+.cs-say.big { min-width: 64px; min-height: 64px; border-radius: 18px; }
+.cs-say:focus-visible, .cs-choice:focus-visible, .cs-wchip:focus-visible, .cs-mic:focus-visible, .cs-flip:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.cs-listen { display: flex; gap: 10px; align-items: center; }
+.cs-choices { display: grid; gap: 10px; }
+.cs-choices.cs-inline { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
+.cs-choice {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  min-height: 54px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: var(--panel);
+  font-weight: 700;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+.cs-choice.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--panel)); }
+.cs-choice.right { border-color: #2faa68; background: color-mix(in srgb, #2faa68 16%, var(--panel)); }
+.cs-choice.wrong { border-color: #e5603a; background: color-mix(in srgb, #e5603a 14%, var(--panel)); }
+.cs-line { min-height: 60px; padding: 8px; border-radius: 14px; border: 2px dashed var(--line); display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; }
+.cs-bank { display: flex; flex-wrap: wrap; gap: 8px; }
+.cs-wchip {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+}
+.cs-wchip:disabled { opacity: 0.3; cursor: default; }
+.cs-line .cs-wchip { border-color: var(--accent); }
+.cs-input { width: 100%; min-height: 52px; font-size: 18px; }
+.cs-fb { min-height: 0; }
+.cs-fb.ok, .cs-fb.bad { padding: 10px 14px; border-radius: 12px; }
+.cs-fb.ok { background: color-mix(in srgb, #2faa68 16%, var(--panel)); }
+.cs-fb.bad { background: color-mix(in srgb, #e5603a 14%, var(--panel)); }
+.cs-why { margin: 6px 0 0; color: var(--ink2); font-size: 14px; }
+/* thẻ từ */
+.cs-card { display: grid; gap: 12px; justify-items: center; }
+.cs-count { margin: 0; color: var(--ink2); font-size: 13px; font-weight: 700; }
+.cs-flip {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  width: 100%;
+  min-height: 230px;
+  border-radius: 20px;
+  border: 2px solid var(--accent);
+  background: var(--panel);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  text-align: center;
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.cs-flip .cs-backs, .cs-flip.flipped .cs-front { display: none; }
+.cs-flip.flipped .cs-backs { display: grid; }
+.cs-front, .cs-backs { display: grid; gap: 8px; justify-items: center; min-width: 0; max-width: 100%; }
+.cs-word { font-size: clamp(30px, 9vw, 44px); overflow-wrap: anywhere; }
+.cs-ipa { color: var(--ink2); font-size: 18px; }
+.cs-front small { color: var(--muted); }
+.cs-mean { font-size: clamp(24px, 7vw, 34px); overflow-wrap: anywhere; }
+.cs-ex { margin: 0; font-size: 17px; overflow-wrap: anywhere; }
+.cs-exvi { color: var(--ink2); font-size: 14px; }
+.cs-row { display: flex; gap: 10px; justify-content: center; }
+/* ngữ pháp */
+.cs-rule { display: grid; gap: 12px; }
+.cs-rule h3 { margin: 0; font-size: 22px; }
+.cs-ruletxt {
+  margin: 0;
+  white-space: pre-line;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 9%, var(--panel));
+  border: 1px solid var(--line);
+}
+.cs-examples { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cs-examples li { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); }
+.cs-extxt { display: grid; flex: 1; min-width: 0; }
+.cs-extxt b { overflow-wrap: anywhere; }
+.cs-extxt span { color: var(--ink2); font-size: 14px; }
+/* hội thoại */
+.cs-dialog { display: grid; gap: 12px; }
+.cs-dialog > .cs-row { flex-wrap: wrap; justify-content: flex-start; }
+.cs-lines { display: grid; gap: 10px; }
+.cs-ln { display: flex; gap: 8px; align-items: center; }
+.cs-ln.b { flex-direction: row-reverse; }
+.cs-lb { max-width: 80%; padding: 10px 14px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); display: grid; gap: 2px; }
+.cs-ln.b .cs-lb { background: color-mix(in srgb, var(--accent) 12%, var(--panel)); }
+.cs-ln.now .cs-lb { border-color: var(--accent); border-width: 2px; }
+.cs-lt { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.cs-lv { color: var(--ink2); font-size: 13px; }
+.cs-tog[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--panel)); }
+/* AI + nhiệm vụ */
+.cs-ai, .cs-task { display: grid; gap: 10px; }
+.cs-goal { display: grid; gap: 2px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--panel)); }
+.cs-goal b { font-size: 18px; }
+.cs-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.cs-chips li { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--accent); font-weight: 700; font-size: 14px; }
+.cs-opener, .cs-model { display: grid; gap: 3px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); justify-items: start; }
+.cs-opener p, .cs-model p { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.cs-opener span, .cs-model span { color: var(--ink2); font-size: 14px; }
+.cs-rubric { margin: 0; padding-left: 20px; color: var(--ink2); font-size: 14px; }
+.cs-open { text-decoration: none; width: 100%; min-height: 52px; }
+.cs-prompt { margin: 0; font-size: 19px; font-weight: 800; }
+.cs-input-wrap { display: grid; gap: 8px; justify-items: center; }
+.cs-mic { all: unset; box-sizing: border-box; cursor: pointer; width: 76px; height: 76px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; }
+.cs-mic.on { animation: cs-pulse 1.1s infinite; }
+@keyframes cs-pulse { 50% { box-shadow: 0 0 0 14px color-mix(in srgb, var(--accent) 25%, transparent); } }
+.cs-ta { width: 100%; font-size: 17px; }
+.cs-tres { display: grid; gap: 6px; }
+.cs-tscore { font-size: 20px; }
+@media (prefers-reduced-motion: reduce) { .cs-mic.on { animation: none; } .cs-bar i { transition: none; } }
+/* đang học: ẩn khối tiêu đề trang cho rộng chỗ */
+.cs-playing .vp-hero { display: none; }
+.cs-playing .pl-body { padding-top: 14px; }
+.cs-say span { font-size: 13px; font-weight: 800; }
+.cs-say.lab { min-height: 48px; padding: 0 14px; }
+.cs-row { flex-wrap: wrap; }
