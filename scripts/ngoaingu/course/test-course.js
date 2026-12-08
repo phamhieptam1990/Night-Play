@@ -25,15 +25,18 @@ function item(it, w) {
     if (it.kind === "listen") str(it.t, w + ".t");
   } else if (it.kind === "fill") {
     str(it.a, w + ".a"); str(it.t, w + ".t");
+    if (it.choices && !it.choices.includes(it.a)) err(w, "fill: choices phải chứa đáp án a");
     if (typeof it.t === "string" && !it.t.includes("___")) err(w, "fill thiếu ___");
   } else {
     if (!Array.isArray(it.a) || !Array.isArray(it.choices) || !same(it.a, it.choices)) err(w, "order: a phải là hoán vị của choices");
     if (it.a && it.choices && it.a.join(" ") === it.choices.join(" ")) err(w, "order: choices chưa xáo");
   }
 }
-const seen = new Set(), vocabSeen = new Set();
+const seen = new Set(); let vocabSeen = new Set(), curLang = "en";
 const IRR = { go: "went", see: "saw", have: "has", eat: "ate", buy: "bought", get: "got", is: "was", are: "were", do: "did", make: "made" };
-const exHas = (ex, t) => { ex = (ex || "").toLowerCase(); t = t.toLowerCase(); return ex.includes(t.slice(0, Math.max(2, t.length - 1))) || (IRR[t] && ex.includes(IRR[t])); };
+const exHas = (ex, t) => {
+  if (curLang === "ja") return (ex || "").includes(t.replace(/(ます|です)$/, "") || t);   // tiếng Nhật: không tách từ, bỏ đuôi ます/です để khớp các dạng chia
+  ex = (ex || "").toLowerCase(); t = t.toLowerCase(); return ex.includes(t.slice(0, Math.max(2, t.length - 1))) || (IRR[t] && ex.includes(IRR[t])); };
 const uid = (id, w) => { if (seen.has(id)) err(w, "id trùng " + id); seen.add(id); };
 function lesson(l, u, k) {
   const w = `${u.id}.l${k + 1}`;
@@ -45,7 +48,7 @@ function lesson(l, u, k) {
     if (!l.words || l.words.length < 8 || l.words.length > 12) err(w, "vocab cần 8–12 từ");
     (l.words || []).forEach((x, i) => {
       ["t", "vi", "ipa", "ex", "exVi"].forEach(f => str(x[f], `${w}.words[${i}].${f}`));
-      if (/[ːɒɐ]/.test(x.ipa || "")) err(w, `ipa kiểu UK/dấu dài (dùng US, không ː): ${x.t} /${x.ipa}/`);
+      if (curLang === "en" && /[ːɒɐ]/.test(x.ipa || "")) err(w, `ipa kiểu UK/dấu dài (dùng US, không ː): ${x.t} /${x.ipa}/`);
       if (!exHas(x.ex, x.t)) err(w, `ex không chứa từ "${x.t}": ${x.ex}`);
       if (vocabSeen.has(x.t.toLowerCase())) err(w, `từ trùng giữa các chương: ${x.t}`); vocabSeen.add(x.t.toLowerCase());
     });
@@ -78,6 +81,8 @@ function rubric(r, w) {
 }
 function course(file, lang, lv) {
   const c = JSON.parse(fs.readFileSync(file, "utf8"));
+  if (curLang !== lang) vocabSeen = new Set();
+  curLang = lang;   // trùng từ chỉ kiểm trong cùng một ngôn ngữ
   if (c.lang !== lang || c.level !== lv) err(file, "lang/level sai");
   bil(c.title, "course.title", true);
   if (!["draft", "ok"].includes(c.review)) err("course", "review sai");

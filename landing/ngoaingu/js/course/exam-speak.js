@@ -10,7 +10,7 @@ export function speakItem(q, A, X) {
     const ta = el("textarea", "ng-input cs-ta cs-exam-ta");
     ta.rows = 3;
     ta.maxLength = 700;
-    ta.lang = "en";
+    ta.lang = X.lang || "en";
     ta.value = A.speaking[q.id] || "";
     ta.placeholder = t("exam.typeSpeak");
     ta.setAttribute("aria-label", t("exam.typeSpeak"));
@@ -36,7 +36,7 @@ export function speakItem(q, A, X) {
     busy = true;
     mic.classList.add("on");
     hint.textContent = t("listening");
-    stop = Speech.listen("en", {
+    stop = Speech.listen(X.lang || "en", {
       onText: (txt) => ((A.speaking[q.id] = txt), paint(), X.onChange()),
       onError: (code) => {
         hint.textContent = t(code === "denied" ? "micDenied" : code === "nospeech" ? "nospeech" : "noMic");

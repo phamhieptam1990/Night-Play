@@ -23,10 +23,10 @@ function mcCard(q, n, sec, A, X) {
   c.append(el("small", "cs-en", t("exam.qn", { n })));
   if (sec === "listening") {
     /* chữ `audio` KHÔNG được hiện (hide:true): chỉ phát giọng; nhãn nút không chứa nội dung câu */
-    c.append(speakBtn(q.audio, "en", t, "cs-exam-play", 0.85, t("exam.play")));
+    c.append(speakBtn(q.audio, X.lang || "en", t, "cs-exam-play", 0.85, t("exam.play")));
   } else if (q.text) {
     const p = el("p", "cs-etext", q.text);
-    p.lang = "en";
+    p.lang = X.lang || "en";
     c.append(p);
   }
   c.append(el("p", "cs-qt", loc(q.q, ui)), choices(q, A, sec, X.onChange));
@@ -41,7 +41,7 @@ function textCard(q, n, sec, A, X) {
     cnt = el("small", "cs-exam-cnt", "");
   ta.rows = 5;
   ta.maxLength = 700;
-  ta.lang = "en";
+  ta.lang = X.lang || "en";
   ta.value = A.writing[q.id] || "";
   ta.placeholder = t("exam.writePh");
   ta.setAttribute("aria-label", t("exam.writePh"));
