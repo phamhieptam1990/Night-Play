@@ -199,6 +199,18 @@ import(f).then(async ({ splitSentences: S, createSpeaker }) => {
     timers[0]();
     assert.strictEqual(log.length, 2);
   });
+  t("watchdog: trước khi có tiếng chờ lâu (9 s), có tiếng rồi mới tính lại hạn ngắn", () => {
+    const tm = [], log = [];
+    let hk;
+    const sp = createSpeaker((x, r, d, h) => (hk = h, log.push(x), true), { sent: () => ({ start() {} }) }, { set: (f, ms) => { const o = { f, ms, off: false }; tm.push(o); return o; }, clear: (o) => { if (o) o.off = true; } });
+    sp.say("Hi there. Next one is here.");
+    assert.strictEqual(tm[tm.length - 1].ms, 9000);
+    hk.start();
+    const last = tm[tm.length - 1];
+    assert.ok(tm[0].off && last.ms >= 4500 && last.ms < 9000, "ms=" + last.ms);
+    last.f();
+    assert.strictEqual(log.length, 2);
+  });
   t("song ngữ: tách 'Bạn thử nói nhé:' khỏi câu Anh trong ngoặc để mỗi câu một giọng", () => {
     const r = S('Chào bạn! Bạn thử nói nhé: "Can I have a coffee, please?" Mình sẽ phục vụ bạn ngay.', true);
     assert.deepStrictEqual(r.sents, ["Chào bạn!", "Bạn thử nói nhé:", '"Can I have a coffee, please?"', "Mình sẽ phục vụ bạn ngay."]);

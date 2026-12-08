@@ -1,7 +1,7 @@
 /* Phản hồi TỨC THÌ (cảm giác AI trả lời liền): ngay khi người học gửi câu, linh vật gật đầu + nói một tiếng đệm ngắn có sẵn ("Mm-hm", "Oh wow") TRƯỚC khi AI trả lời
    (~1-2 s). Không tốn mạng. Chọn theo nội dung (khen/hỏi/buồn/thường) để không lạc cảm xúc; server được báo `reacted` để AI khỏi mở đầu bằng tiếng đệm nữa.
    pick() là hàm thuần (test). ack() đọc bằng giọng chung, chỉ khi không tắt tiếng và máy đã cho phép phát tiếng. */
-import { speak, canSpeak } from "../learn/speech.js";
+import { canSpeak } from "../learn/speech.js";
 import * as TTS from "./rp-tts-play.js";   // giọng máy chủ (cùng giọng với AI); câu đệm phải được tải sẵn thì mới phát (tức thì)
 
 const SAD = /\b(sick|sad|tired|worried|worry|bad|hate|lost|died|dead|hurt|pain|problem|angry|stress(?:ed)?|lonely|afraid|scared|cry|crying|sorry|failed|fired|broke|broken)\b/i;
@@ -58,8 +58,9 @@ function choose(name, arr, lang) {
   if (!r.length) return bag(name, arr);
   return (lastReady[name] = r[Math.floor(Math.random() * r.length)]);
 }
-/* đọc câu đệm: đã sẵn → giọng máy chủ; giọng máy chủ đang bật nhưng chưa sẵn → bỏ qua (tránh đổi giọng giữa chừng); không có giọng máy chủ → giọng máy như cũ */
-const say = (text, lang, o) => (TTS.isReady(text, lang) ? TTS.speak(text, lang, o) : TTS.serverOn(lang) ? false : speak(text, lang, o));
+/* đọc câu đệm: đã sẵn → giọng máy chủ; giọng máy chủ đang bật nhưng chưa sẵn → bỏ qua (tránh đổi giọng giữa chừng); không có giọng máy chủ → giọng máy như cũ.
+   filler:true = kênh riêng của rp-tts-play: speaker.stop() lúc gửi KHÔNG cắt câu đệm; câu AI đầu tới thì chờ câu đệm xong (≤ 1,2 s) */
+const say = (text, lang, o) => (TTS.isReady(text, lang) || !TTS.serverOn(lang) ? TTS.speak(text, lang, { ...o, filler: true }) : false);
 /* nói ngay; trả về true nếu đã nói (để báo server). Câu chọn theo loại nội dung, không lặp lại câu vừa nói */
 export function ack(text, { muted } = {}) {
   if (!canTalk(muted)) return false;

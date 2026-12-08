@@ -1,6 +1,8 @@
 /* Hội thoại với AI nhập vai. opts: { lang, level, sit, t, ui, onDone(report|null, stats), onFail(err), notice } */
 import { el } from "../learn/ui-parts.js";
 import { icon } from "../icons.js";
+import { createPaint } from "./rp-paint.js"; import { stop as ttsStop } from "./rp-tts-play.js";
+import { tipOf } from "./rp-tipbox.js";
 import { focusTo } from "../focus-to.js";
 import { tuneInput } from "../kbd-attrs.js";
 import { post, postStream } from "./rp-api.js";
@@ -162,7 +164,7 @@ export function chat(root, o) {
     say: (line) => (mood("curious"), sp.say(line)),
     active: () => !busy && !ended && !sp.busy && !voice.inCall && !document.hidden && !ctl.querySelector(".ng-input")?.value,
   });
-  const tapMic = () => (un.text ? submit(un.take(), true) : hasMic ? voice.tap() : (say("noMic"), ctl.querySelector(".ng-input")?.focus()));   // bấm micro hoặc thẻ: đang nói -> gửi cho linh vật; không có micro: mở ô gõ
+  const tapMic = () => (unlockAudio(), un.text ? submit(un.take(), true) : hasMic ? voice.tap() : (say("noMic"), ctl.querySelector(".ng-input")?.focus()));   // bấm micro hoặc thẻ: đang nói -> gửi cho linh vật; không có micro: mở ô gõ
   ui2.mic.onclick = (e) => (e.stopPropagation(), tapMic()), (ui2.card.onclick = tapMic);
   const sttBtn = ui === "vi" && hasMic && Speech.hasNative() ?    sttChip({ label: t("rp.sttLang"), get: recLang, set: (l) => (sttOverride = l) }) : null;   // nút EN/VI: ép ngôn ngữ nhận dạng giọng nói
   if (sttBtn) ui2.card.appendChild(sttBtn);
@@ -194,15 +196,6 @@ export function chat(root, o) {
     focusTo(b, "nearest");
     return b;
   }
-  const tipOf = (tip) => {
-    const d = el("div", "rp-tip");
-    const sm = el("small");
-    sm.append(icon("g-bulb", 16), t("rp.tip"));
-    d.append(sm, el("b", "", tip.better));
-    d.querySelector("b").lang = lang;
-    if (tip.why) d.appendChild(el("span", "", tip.why));
-    return d;
-  };
   function wait(on) {
     busy = on;
     let w = log.querySelector(".rp-wait");
@@ -226,6 +219,7 @@ export function chat(root, o) {
     const strp = createStripper();   // thẻ ngôn ngữ {vi}…{/vi} chỉ để chọn giọng: chữ hiển thị luôn bỏ thẻ
     let b = null,
       shown = "";
+    const paint = createPaint((x) => b && ((b.querySelector(".rp-t").textContent = x), focusTo(b, "nearest")));   // gom vẽ bong bóng + cuộn theo khung hình (giọng + phụ đề vẫn nhận chữ ngay)
     ui2.sub.clear();
     try {
       const last = hist[hist.length - 1],
@@ -242,9 +236,9 @@ export function chat(root, o) {
         shown += clean;
         ui2.sub.appendText(clean, { lang, first: (x) => splitSentences(x, true).sents[0] || x });   // giọng chậm: hiện trước đúng câu đầu sẽ đọc
         sp.feed(d);
-        b.querySelector(".rp-t").textContent = shown;
-        focusTo(b, "nearest");
+        paint.set(shown);
       }, (m) => ((voiceMood = m), mood(m)));   // mood tới trước câu chữ: nét mặt + giọng biểu cảm ngay từ chữ đầu
+      paint.flush();
       wait(false);
       if (ended) return;
       if (!r || !r.reply) throw new Error("empty");
@@ -264,7 +258,7 @@ export function chat(root, o) {
       if (sttBtn) sttBtn.paint();   // câu cuối của AI đổi → ngôn ngữ nhận dạng dự kiến đổi
       if (r.filtered && r.note_vi && ui === "vi") b.appendChild(el("small", "rp-note", r.note_vi));
       sp.finish(r.reply, r.replace);   // bản an toàn thay thế (hoặc khác phần đã đọc): dừng giọng đang đọc, đọc bản mới
-      if (r.tip && userBubble) userBubble.appendChild(tipOf(r.tip));
+      if (r.tip && userBubble) userBubble.appendChild(tipOf(t, lang, r.tip));
       if (r.switch && o.onSwitch) {   // AI quyết định đổi vai/bối cảnh: đợi đọc xong rồi chuyển trong cùng màn gọi
         const go = () => (ended ? 0 : sp.busy ? setTimeout(go, 400) : o.onSwitch(r.switch));
         setTimeout(go, 700);
@@ -274,6 +268,7 @@ export function chat(root, o) {
       else (composer(), voice.resume());
     } catch (e) {
       clearTimeout(stallT);
+      paint.drop();
       if (b) b.remove();   // bỏ phần chữ dở dang, cho thử lại lượt
       sp.stop();
       wait(false);
@@ -307,6 +302,7 @@ export function chat(root, o) {
       } catch (e) {}
     }
     voice.destroy();
+    ttsStop(true);   // kết thúc cuộc gọi: cắt cả câu đệm đang phát
     stopTick();
     unlock();
     o.onDone(rep, { lines: mine, said: hist.filter((x) => x.r === "b").map((x) => x.t) });
@@ -316,7 +312,7 @@ export function chat(root, o) {
     if (!text) return;
     if (busy) return un.fail(text);   // AI còn đang trả lời: không bỏ rơi câu nói, hiện lại để gửi sau
     un.clear();
-    sp.stop();
+    if (sp.busy) sp.stop();   // chỉ dừng khi AI còn đang đọc: không có thì KHÔNG gọi (stop cắt cả câu đệm vừa phát lúc bấm gửi)
     voice.pause();
     idle.cancel();
     window.RpMascot?.nod?.();   // gật đầu ngay + tiếng đệm ngắn trước khi AI trả lời (cảm giác trả lời liền)
@@ -398,5 +394,5 @@ export function chat(root, o) {
   /* cuộc gọi đầu của lượt vào trang: chưa bấm gì thì hiện cổng bắt đầu (linh vật chưa nói); đổi tình huống giữa cuộc gọi (o.switched) hoặc vừa bấm nút chơi ở màn chào thì vào luôn */
   if (tapped || o.switched || gatePassed()) ai(null);
   else startGate(box, t, () => (unlockAudio(), voice.unlock(), snd.hide(), (opened = true), ai(null)));
-  return { stop: () => ((ended = true), idle.cancel(), stopTick(), voice.destroy(), unlock()) };
+  return { stop: () => ((ended = true), idle.cancel(), stopTick(), voice.destroy(), ttsStop(true), unlock()) };
 }

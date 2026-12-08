@@ -203,5 +203,46 @@ import(path.join(dir, "rp-sub.mjs")).then((M) => {
     assert.strictEqual(r.view.page.length, 0);
     assert.deepStrictEqual(r.view.leaves, ["clear"]);
   });
+  t("giọng thật chưa started: karaoke KHÔNG chạy trước giọng; start() -> bắt đầu từ từ 0", () => {
+    const r = rig(), m = createModel(r.v, r.env);
+    const h = m.startSpeak("Welcome to our little cafe today.", { lang: "en" });
+    r.flush();
+    r.step(3000);   // giọng máy chủ đệm + mạng 3 s
+    assert.ok(r.view.marks.every((x) => x < 0), "chưa tô từ nào khi giọng chưa phát: " + r.view.marks);
+    h.start();
+    r.step(16);
+    assert.ok(Math.max(...r.view.marks) <= 0, "bắt đầu từ từ đầu");
+    r.step(1000);
+    assert.ok(Math.max(...r.view.marks) >= 2, "rồi chạy theo giọng");
+  });
+  t("giọng thật quá 6 s không start: chạy ước lượng (không đứng im); start sau đó không lùi", () => {
+    const r = rig(), m = createModel(r.v, r.env);
+    const h = m.startSpeak("Welcome to our little cafe today.", { lang: "en" });
+    r.flush();
+    r.step(5800);
+    assert.ok(r.view.marks.every((x) => x < 0));
+    r.step(1500);
+    const hi = Math.max(...r.view.marks);
+    assert.ok(hi >= 1, "đã chạy ước lượng: " + hi);
+    h.start();
+    r.step(16);
+    assert.ok(r.view.marks[r.view.marks.length - 1] >= hi, "không lùi");
+  });
+  t("seg(at): đoạn 2 của câu trộn phát -> đặt lại đồng hồ tới từ tại ký tự at, không lùi", () => {
+    const r = rig(), m = createModel(r.v, r.env);
+    const s = "Xin chào bạn, hello my friend how are you today?";
+    const h = m.startSpeak(s, { lang: "en" });
+    r.flush();
+    h.start();
+    r.step(100);
+    const at = s.indexOf("how"), w = tokenize(s, "en"), want = wordAtChar(w, at);
+    h.seg(at);
+    r.step(16);
+    assert.ok(r.view.marks[r.view.marks.length - 1] >= want, "nhảy tới từ của đoạn 2");
+    const top = Math.max(...r.view.marks);
+    h.seg(0);   // đoạn cũ hơn: không lùi
+    r.step(16);
+    assert.ok(r.view.marks[r.view.marks.length - 1] >= top);
+  });
   console.log("✓ " + ok + " ca đạt");
 }).catch((e) => (console.error("✗", e), process.exit(1)));

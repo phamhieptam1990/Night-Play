@@ -11,7 +11,8 @@ const END = /[.!?…]+(?:["')\]”’]|\{\/(?:vi|en)\})*(?=\s)|[。！？]+["')\
 /* XẢ SỚM: câu đầu của lượt chưa tới dấu chấm mà đã có một vế (≥ 14 ký tự) kết thúc bằng dấu phẩy/chấm phẩy/hai chấm/gạch dài rồi tới chữ kế → đọc ngay vế đó (tiếng đầu ra sớm hơn cả một câu) */
 const EARLY = /^([^\n]{14,}?[,;:—，、：])\s+(?=\S)/;
 const ABBR = /\b(?:mr|mrs|ms|dr|prof|st|sr|jr|vs|etc|no|e\.g|i\.e)\.$/i;
-const LONG = 140;
+const LONG = 140,
+  WAIT_SRV = 9000;
 
 /* Cắt phần đã đủ câu khỏi bộ đệm. final=true: phần còn lại cũng thành câu. Trả { sents, rest }. Câu quá ngắn (<4 ký tự) gộp với câu sau. */
 export function splitSentences(buf, final) {
@@ -80,9 +81,11 @@ export function createSpeaker(say, on, timers) {
       pump();
     };
     state(true);
-    const ok = say(text, rate(), done, h);
+    const arm = (ms) => { T.clear(wd); wd = T.set(() => done("wd"), ms); };   // máy không báo onend (lỗi Chrome/Safari): tự sang câu kế
+    const h2 = { ...h, start() { arm(Math.max(3000, (text.length * 130) / rate()) + 1500); return h.start && h.start.apply(h, arguments); } };   // có tiếng rồi: hạn tính lại từ lúc đó
+    const ok = say(text, rate(), done, h2);
     if (!ok) return (h.skip && h.skip(), done());
-    wd = T.set(() => done("wd"), Math.max(5000, (text.length * 130) / rate()));   // máy không báo onend (lỗi Chrome/Safari): tự sang câu kế
+    arm(WAIT_SRV);   // trước khi có tiếng: giọng máy chủ có thể mất tới ~4,5 s mới phát (rồi mới lùi giọng máy)
   }
   const push = (s) => {
     q.push(s);
@@ -160,7 +163,9 @@ export function createSpeaker(say, on, timers) {
 /* chế độ gọi: có Web Speech API thì hiện mic, không thì ẩn (gõ chữ + đọc to), kể cả iOS */
 export const canCall = () => Speech.canListen();
 const LOW = 0.6,
-  MAX_TRY = 3;   // thời gian im lặng để tự gửi: rp-autosend.js (tắt → kiểu bấm micro/thẻ để gửi)
+  MAX_TRY = 3,
+  MAX_QUIET = 20,   // im lặng: cứ nghe lại, tới ngần này lần liền mới thôi
+  MAX_NET = 2;   // lỗi mạng của Web Speech: thử lại tối đa ngần này lần. Thời gian im lặng để tự gửi: rp-autosend.js
 
 /* opts: { lang, canOpen(): composer sẵn sàng, onSubmit(text), onReview(text): độ tin cậy thấp -> cho sửa, onNotice(key), onMascot(state), onCall(bool),
    onInterim(text, finLen): chữ nhận dạng trực tiếp, sub: phụ đề karaoke (rp-sub.js create) } */
@@ -168,6 +173,9 @@ export function createVoice(o) {
   let stopMic = null,
     inCall = false,
     tries = 0,
+    quiet = 0,
+    netTry = 0,
+    wasCall = false,
     paused = false,
     speaking = false,
     gone = false,
@@ -197,7 +205,7 @@ export function createVoice(o) {
       return TTS.speak(s.text, s.lang, {
         rate: rate * (tone.rate || 1),
         pitch: tone.pitch,
-        onstart: i === 0 && h ? h.start : undefined,
+        onstart: h ? (i === 0 ? h.start : h.seg ? () => h.seg(s.at) : undefined) : undefined,   // đoạn sau của câu trộn: báo vị trí chữ cho phụ đề (h.seg nếu có)
         onboundary: h && h.boundary ? (ev) => h.boundary({ name: ev && ev.name, charIndex: ((ev && ev.charIndex) | 0) + s.at }) : undefined,
         onend: () => my === chain && (last ? onend() : play(i + 1) || onend()),   // đoạn sau không có giọng: bỏ qua, coi như xong câu
       });
@@ -221,7 +229,7 @@ export function createVoice(o) {
     },
     {
       queued: (text) => !(o.muted && o.muted()) && voiceSegs(text, ptag, o.lang, segments).forEach((s) => TTS.prefetch(s.text, s.lang)),   // tải sẵn clip ngay khi câu vào hàng đợi
-      sent: (text, r) => o.sub && o.sub.startSpeak(strip(text), { rate: Speech.rateOf ? Speech.rateOf(r) : r, lang: o.lang }),
+      sent: (text, r) => o.sub && o.sub.startSpeak(strip(text), { rate: r * ((((o.tone && o.tone()) || {}).rate) || 1), lang: o.lang }),   // tốc độ giọng thực: r × nhịp mood (rp-sub tự hiệu chỉnh phần còn lại)
       stop: () => (chain++, TTS.stop(), o.sub && o.sub.halt()),
       state: (v) => {
         speaking = v;
@@ -243,7 +251,7 @@ export function createVoice(o) {
     const s = stopMic;
     sess++;   // bỏ kết quả của lần nghe cũ: đóng micro chủ động thì không tự gửi chữ dở dang
     stopMic = null;
-    if (s) s();
+    if (s) (s.cancel || s)();   // đóng chủ động: huỷ, không gửi
   }
   function setCall(v) {
     inCall = v;
@@ -266,7 +274,7 @@ export function createVoice(o) {
       onInterim: (x, fl) => live() && ((heard = x.trim()), o.onInterim && o.onInterim(x, fl)),
       onText: (x, conf) => {
         if (!live()) return;
-        tries = 0;
+        tries = quiet = netTry = 0;
         stopMic = null;
         if (conf > 0 && conf < LOW) {   // nghe không chắc: hiện cho người học sửa, tạm dừng vòng nghe tới lượt AI kế
           paused = true;
@@ -280,6 +288,7 @@ export function createVoice(o) {
         if (!live()) return;
         stopMic = null;
         if (c === "quota") { o.onNotice("sttQuota"); return retry("quota"); }   // hết phút nghe đa ngôn ngữ: báo, rồi nghe tiếp bằng Web Speech
+        if (c === "network" && ++netTry <= MAX_NET) return retry("net");   // mạng chập chờn: thử lại trước khi báo
         const KEY = { denied: "micDenied", unsupported: "noMic", service: "micService", network: "micNetwork", nomic: "micNone" };
         if (KEY[c]) {   // lỗi không tự hết: nói rõ lý do (kèm mã gốc để chẩn đoán) rồi thoát chế độ gọi, KHÔNG thử lại vòng lặp
           o.onNotice(KEY[c], raw || c);
@@ -297,21 +306,26 @@ export function createVoice(o) {
   }
   function retry(code) {
     retried = true;
-    if (++tries > MAX_TRY) {
-      o.onNotice(code === "nospeech" ? "rp.callNoSpeech" : "rp.callFail");
+    if (code === "nospeech") {   // im lặng không phải lỗi: không thoát gọi sớm, chỉ báo lần đầu
+      if (++quiet > MAX_QUIET) { o.onNotice("rp.callNoSpeech"); return exit(); }
+      if (quiet === 1) o.onNotice("nospeech");
+    } else if (code !== "net" && ++tries > MAX_TRY) {
+      o.onNotice("rp.callFail");
       return exit();
     }
-    if (code === "nospeech") o.onNotice("nospeech");
     setTimeout(tryOpen, 350);
   }
   function exit() {
     closeMic();
-    tries = 0;
+    tries = quiet = netTry = 0;
     paused = false;
     setCall(false);
     o.onMascot && o.onMascot(speaking ? "speak" : "idle");
   }
-  const hide = () => document.hidden && (speaker.stop(), exit());
+  const hide = () => {
+    if (document.hidden) { wasCall = wasCall || inCall; speaker.stop(); exit(); }   // nền: tắt mic + giọng, nhớ đang gọi
+    else if (wasCall && !gone) { wasCall = false; setCall(true); tryOpen(); }   // quay lại: bật lại vòng nghe
+  };
   document.addEventListener("visibilitychange", hide);
   return {
     speaker,
@@ -324,8 +338,9 @@ export function createVoice(o) {
       this.toggleCall();
     },
     toggleCall() {
-      if (inCall) return exit();
-      tries = 0;
+      if (inCall) return (wasCall = false, exit());
+      tries = quiet = netTry = 0;
+      wasCall = false;
       paused = false;
       setCall(true);
       tryOpen();
@@ -350,7 +365,7 @@ export function createVoice(o) {
     userActive() {   // người học gõ/nói: AI im ngay
       speaker.stop();
     },
-    exit,
+    exit() { wasCall = false; exit(); },   // người dùng chủ động thoát: không tự bật lại
     destroy() {
       gone = true;
       document.removeEventListener("visibilitychange", hide);

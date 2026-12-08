@@ -1,0 +1,44 @@
+/* Màn gọi "Học thử": vùng chạm ≥44px cho các nút nhỏ + màn ngang thấp không cắt thông báo. Nạp CUỐI CÙNG (sau rp-name.css) để thắng các luật cũ. */
+/* chip EN/VI và nút Hội thoại trong thẻ micro: hình giữ nguyên, vùng chạm nới ra 44px bằng ::after */
+.rp-stt::after,
+.rp-cchat::after,
+.rp-call .rp-sheet .rp-hear::after {
+  content: "";
+  position: absolute;
+  inset: -8px -4px;
+}
+.rp-call .rp-sheet .rp-hear::after { inset: -6px; }
+/* chip "Còn N phút AI" ở thanh đầu: cao 14px → vùng chạm 44px (padding bù bằng margin âm, bố cục không đổi; nới lên phía tên linh vật vì phía dưới bị sân khấu đè) */
+.rp-tl {
+  padding-block: 26px 4px;
+  margin-block: -26px -4px;
+}
+/* ngăn kéo Hội thoại: nút đóng, mic, gửi 44px */
+html .rp-call .rp-sheet .rp-sheet-x {
+  width: 44px;
+  height: 44px;
+}
+.rp-call .rp-sheet .ng-form {
+  min-height: 52px;
+}
+.rp-call .rp-sheet .ng-round.send,
+.rp-call .rp-sheet .ng-round.mic {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+}
+/* chỉnh cỡ chữ (menu ⋯ và màn kết quả) */
+.rp-fs-b {
+  width: 44px;
+  height: 44px;
+}
+/* màn ngang thấp (điện thoại xoay): linh vật nhỏ lại để phụ đề + thông báo "AI đang bận" nằm trọn trong sân khấu, không bị cắt */
+@media (max-height: 480px) {
+  html body .rp-call .rp-top > .rp-mascot-slot {
+    width: clamp(64px, 24dvh, 100px);
+  }
+  .rp-call .rp-notice {
+    padding: 4px 10px;
+    font-size: 13px;
+  }
+}

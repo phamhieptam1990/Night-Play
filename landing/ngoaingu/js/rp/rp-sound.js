@@ -1,3 +1,4 @@
+import * as TTS from "./rp-tts-play.js";
 /* Tắt tiếng (chỉ hiện chữ + phụ đề ảo) lưu trên máy; mở khoá âm thanh khi trình duyệt chặn tự phát tiếng. */
 const KEY = "ng-rp-mute";
 export const isMuted = () => {
@@ -12,7 +13,7 @@ export function setMuted(v) {
     localStorage.setItem(KEY, v ? "1" : "0");
   } catch (e) {}
 }
-/* gọi TRONG cử chỉ người dùng: phát một câu rỗng để mở khoá speechSynthesis (và AudioContext nếu có) */
+/* gọi TRONG cử chỉ người dùng: phát một câu rỗng để mở khoá speechSynthesis + mở khoá AudioContext chung */
 export function unlockAudio() {
   try {
     if (typeof speechSynthesis !== "undefined") {
@@ -21,12 +22,5 @@ export function unlockAudio() {
       speechSynthesis.speak(u);
     }
   } catch (e) {}
-  try {
-    const A = window.AudioContext || window.webkitAudioContext;
-    if (A) {
-      const c = new A();
-      c.resume && c.resume();
-      setTimeout(() => c.close && c.close(), 300);
-    }
-  } catch (e) {}
+  TTS.unlock();   // AudioContext CHUNG của giọng máy chủ: phải tạo/resume ngay trong cử chỉ (trước đây ctx dùng một lần rồi đóng, ctx thật tạo sau ngoài cử chỉ → iPhone không tiếng)
 }

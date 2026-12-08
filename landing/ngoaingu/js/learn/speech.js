@@ -21,7 +21,12 @@ export function speak(text, lang, opt) {
   const o = opt || {},
     v = (o.voiceName && (speechSynthesis.getVoices() || []).find((x) => x.name === o.voiceName)) || voiceFor(lang);   // voiceName: giọng máy người học chọn riêng (rp-voice-pick.js)
   if (!v) return false;
-  if (shared() && !o.voiceName) return shared().speak(text, { lang, rate: o.rate || 0.9, pitch: o.pitch, force: true, onend: o.onend, onstart: o.onstart, onboundary: o.onboundary });
+  /* Chrome báo onerror (interrupted / not-allowed / synthesis-failed) THAY cho onend → không bắt thì câu treo tới watchdog: onerror gọi onend đúng một lần.
+     Vừa cancel() mà speak() ngay thì Chrome/Safari hay rơi tiếng (shared/tts.js:67) → khi máy đang nói/đang chờ thì trễ ~60 ms. */
+  let ended = false;
+  const end = () => { if (ended) return; ended = true; o.onend && o.onend(); };
+  const delay = speechSynthesis.speaking || speechSynthesis.pending ? 60 : 0;
+  if (shared() && !o.voiceName) return shared().speak(text, { lang, rate: o.rate || 0.9, pitch: o.pitch, force: true, delay, onend: end, onerror: end, onstart: o.onstart, onboundary: o.onboundary });
   try {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
@@ -29,10 +34,12 @@ export function speak(text, lang, opt) {
     u.voice = v;
     u.rate = (opt && opt.rate) || 0.9;
     if (o.pitch) u.pitch = Math.max(0.5, Math.min(2, o.pitch));
-    if (o.onend) u.onend = o.onend;
+    u.onend = end;
+    u.onerror = end;
     if (o.onstart) u.onstart = o.onstart;
     if (o.onboundary) u.onboundary = o.onboundary;   // phụ đề karaoke: charIndex của từ đang đọc (giọng nào không phát thì phụ đề tự ước lượng)
-    speechSynthesis.speak(u);
+    if (delay) setTimeout(() => { try { speechSynthesis.speak(u); } catch (e) { end(); } }, delay);
+    else speechSynthesis.speak(u);
     return true;
   } catch (e) {
     return false;

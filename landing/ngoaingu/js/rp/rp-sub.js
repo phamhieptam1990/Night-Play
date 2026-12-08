@@ -119,6 +119,7 @@ const LEAD = 60,   // tô sáng sớm một chút cho khớp tai
   BD_STALL = 900,   // giọng đã báo boundary nhưng im quá chừng này ms: coi như hết boundary, chạy ước lượng tiếp
   TAIL = 260,   // phụ đề ảo (không có giọng) giữ thêm chút sau từ cuối
   GAP = 140,
+  START_WAIT = 6000,   // giọng thật chưa onstart sau chừng này ms: chạy ước lượng (tránh đứng im mãi); trước đó phụ đề CHỜ giọng, không chạy trước
   PREVIEW = 1600;   // stream có chữ mà giọng chưa đọc sau chừng này ms: hiện trước câu đầu
 
 /* Giao diện tiếng Việt, lượt trả lời có cả tiếng Việt lẫn tiếng Anh: câu tiếng Anh là câu người học cần nói theo → tô nổi (không áp cho lượt toàn tiếng Anh) */
@@ -152,7 +153,7 @@ export function createModel(view, env) {
       words = tokenize(text, lang);
     if (accent(text, lang, buf)) words.forEach((w) => (w.hl = true));   // câu tiếng Anh trong lượt trộn Việt + Anh: tô nổi màu (rp-fs.css .rps-t.hl)
     return { text: String(text || "").trim(), lang, words, rate: (o && o.rate) || 1, virtual: false, bd: false, started: false,
-      t0: 0, idx: -1, tgt: -1, page: -1, chunks: null, tl: null, done: false, dead: false, preview: false };
+      t0: 0, off: 0, idx: -1, tgt: -1, page: -1, chunks: null, tl: null, done: false, dead: false, preview: false };
   };
   function show(j, p, how) {
     j.page = p;
@@ -177,7 +178,8 @@ export function createModel(view, env) {
       if (now - j.lastB >= BD_STALL) setIdx(j, wordAt(j.tl.at, now - j.t0 + LEAD));
       return (loop = E.raf(tick));   // vòng lặp chạy tiếp để phát hiện giọng ngừng báo
     }
-    const ms = now - j.t0 + LEAD;
+    if (j.off && now - j.t0 < j.off) return (loop = E.raf(tick));   // câu thật chưa started: giữ nguyên (chưa tô từ nào), chờ giọng
+    const ms = now - j.t0 - j.off + LEAD;
     setIdx(j, wordAt(j.tl.at, ms));
     if (j.virtual && ms > j.tl.total + TAIL) return end(j, false);
     loop = E.raf(tick);
@@ -193,6 +195,7 @@ export function createModel(view, env) {
     j.chunks = adopt ? cur.chunks : chunk(j.words, view.cap(j.lang));
     j.tl = timeline(j.words, j.lang, j.rate * (j.virtual ? 1.1 : 1), k);
     j.t0 = E.now();
+    j.off = j.virtual || j.started || j.preview ? 0 : START_WAIT;
     cur = j;
     if (adopt) (j.page = 0), setIdx(j, -1, true);
     else show(j, 0, swap ? "swap" : "next");
@@ -232,7 +235,18 @@ export function createModel(view, env) {
         start() {
           if (j.started) return;
           j.started = true;
-          if (j === cur && !j.bd) j.t0 = E.now() - (j.idx >= 0 ? j.tl.at[j.idx] : 0);   // giữ từ đang sáng, không lùi
+          j.off = 0;
+          if (j === cur && !j.bd) j.t0 = E.now() - (j.idx >= 0 ? j.tl.at[j.idx] : 0);   // giọng thật bắt đầu: tính từ từ 0 (hoặc giữ từ đang sáng nếu đã chạy ước lượng do chờ quá lâu), không lùi
+        },
+        /* đoạn thứ 2+ của câu trộn Việt/Anh bắt đầu phát, ở vị trí ký tự `at` của câu: đặt lại đồng hồ cho từ đang sáng = từ tại `at` (không lùi) */
+        seg(at) {
+          if (j !== cur || j.done || !j.started) return;
+          const i = Math.max(j.idx, wordAtChar(j.words, at | 0));
+          j.off = 0;
+          j.t0 = E.now() - j.tl.at[i];
+          if (j.bd) j.lastB = E.now();
+          setIdx(j, i);
+          kick();
         },
         boundary(ev) {
           if (j !== cur || j.done || !ev || (ev.name && ev.name !== "word")) return;
