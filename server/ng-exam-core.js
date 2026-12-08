@@ -4,8 +4,12 @@
 const crypto = require("crypto");
 
 const EXAMS = {
-  "en-a1": () => require("./ng-exam/en-a1"), "en-a2": () => require("./ng-exam/en-a2"), "en-b1": () => require("./ng-exam/en-b1"),
-  "en-b2": () => require("./ng-exam/en-b2"), "ja-a1": () => require("./ng-exam/ja-a1"),
+  "en-a1": () => require("./ng-exam/en-a1"),
+  "en-a2": () => require("./ng-exam/en-a2"),
+  "en-b1": () => require("./ng-exam/en-b1"),
+  "en-b2": () => require("./ng-exam/en-b2"),
+  "ja-a1": () => require("./ng-exam/ja-a1"),
+  "ko-a1": () => require("./ng-exam/ko-a1"),
 };
 /* Có env NG_EXAM_BANK_JSON (chuỗi JSON {"en-a1": {lang, level, minutes, take, bank:{listening,reading}, writing, speaking}}) thì dùng nó thay tệp trong repo. */
 function envBank(key) {
