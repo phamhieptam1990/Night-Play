@@ -21,6 +21,8 @@ const t = (n, c, x) => (c ? (ok++, console.log("  ✓ " + n)) : (bad++, console.
   t("mục hỏng bị bỏ", Object.keys(r.merged).length === 0);
   r = m({ a: { done: 1, score: 0, at: 1 } }, { a: { done: 1, score: 0, at: 1 } });
   t("điểm 0 vẫn là bài đã xong", r.merged.a && r.merged.a.done === 1);
+  r = m({ "en-ielts-u1-l1": { done: 1, score: 70, at: 1 } }, { "en-ielts-u1-l1": { done: 1, score: 90, at: 2 }, "en-toeic-u2": { test: 66, at: 2 } });
+  t("id khoá luyện thi (en-ielts-…) gộp như bình thường", r.merged["en-ielts-u1-l1"].score === 90 && r.merged["en-toeic-u2"].test === 66 && r.changed);
   console.log(bad ? "✗ " + bad + " lỗi" : "✓ " + ok + " đạt");
   process.exit(bad ? 1 : 0);
 })();

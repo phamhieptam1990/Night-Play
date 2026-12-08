@@ -32,6 +32,7 @@ function item(it, w) {
     if (it.a && it.choices && it.a.join(" ") === it.choices.join(" ")) err(w, "order: choices chưa xáo");
   }
 }
+let prepMode = false;
 const seen = new Set(); let vocabSeen = new Set(), curLang = "en";
 const IRR = { go: "went", see: "saw", have: "has", eat: "ate", buy: "bought", get: "got", is: "was", are: "were", do: "did", make: "made" };
 const exHas = (ex, t) => {
@@ -47,7 +48,7 @@ function lesson(l, u, k) {
   if (l.type === "vocab") {
     if (!l.words || l.words.length < 8 || l.words.length > 12) err(w, "vocab cần 8–12 từ");
     (l.words || []).forEach((x, i) => {
-      ["t", "vi", "ipa", "ex", "exVi"].forEach(f => str(x[f], `${w}.words[${i}].${f}`));
+      (prepMode ? ["t", "vi", "ex", "exVi"] : ["t", "vi", "ipa", "ex", "exVi"]).forEach(f => str(x[f], `${w}.words[${i}].${f}`));   // luyện thi: cụm dài, ipa không bắt buộc
       if (curLang === "en" && /[ːɒɐ]/.test(x.ipa || "")) err(w, `ipa kiểu UK/dấu dài (dùng US, không ː): ${x.t} /${x.ipa}/`);
       if (!exHas(x.ex, x.t)) err(w, `ex không chứa từ "${x.t}": ${x.ex}`);
       if (vocabSeen.has(x.t.toLowerCase())) err(w, `từ trùng giữa các chương: ${x.t}`); vocabSeen.add(x.t.toLowerCase());
@@ -79,17 +80,24 @@ function rubric(r, w) {
   if (!r || r.length !== 3) return err(w, "rubric cần 3 tiêu chí");
   r.forEach((x, i) => { str(x.k, `${w}.rubric${i}.k`); bil(x, `${w}.rubric${i}`, true); });
 }
-function course(file, lang, lv) {
+function course(file, lang, lv, prep) {
   const c = JSON.parse(fs.readFileSync(file, "utf8"));
+  prepMode = !!prep;
+  if (prep) {
+    if (c.level !== lv || c.prep !== true) err(file, "khoá luyện thi cần level=" + lv + " và prep:true");
+    bil(c.note, "course.note", true);
+    if (!/không phải đề thi thật/i.test(c.note.vi) || !/not real exam papers/i.test(c.note.en)) err("course.note", "thiếu lời tuyên bố không phải đề thật");
+    if (!/không liên kết/i.test(c.note.vi) || !/not affiliated/i.test(c.note.en)) err("course.note", "thiếu lời tuyên bố không liên kết");
+  }
   if (curLang !== lang) vocabSeen = new Set();
   curLang = lang;   // trùng từ chỉ kiểm trong cùng một ngôn ngữ
-  if (c.lang !== lang || c.level !== lv) err(file, "lang/level sai");
+  if (c.lang !== lang || (!prep && c.level !== lv)) err(file, "lang/level sai");
   bil(c.title, "course.title", true);
   if (!["draft", "ok"].includes(c.review)) err("course", "review sai");
   c.units.forEach((u, i) => {
     const w = u.id;
     const want = `${lang}-${lv.toLowerCase()}-u${i + 1}`;
-    if (u.id !== want || u.n !== i + 1 || !/^[a-z]+-[ab]\d-u\d+$/.test(u.id)) err(w, "id/n sai, cần " + want);
+    if (u.id !== want || u.n !== i + 1 || !(prep ? /^[a-z]+-[a-z]{3,12}-u\d+$/ : /^[a-z]+-[ab]\d-u\d+$/).test(u.id)) err(w, "id/n sai, cần " + want);
     uid(u.id, w); bil(u.title, w + ".title", true);
     for (const k of ["vi", "en"]) { if (!u.cando || !u.cando[k] || !u.cando[k].length) err(w, "cando." + k + " rỗng"); (u.cando[k] || []).forEach(s => str(s, w + ".cando")); }
     if (!u.lessons || u.lessons.length !== 5) return err(w, "cần đúng 5 bài");
@@ -109,9 +117,19 @@ for (const [lang, L] of Object.entries(idx.langs))
     if (v.units !== n) err(lang + lv, `index.units ${v.units} ≠ ${n}`);
     units += n;
   }
+for (const [lang, L] of Object.entries(idx.langs))
+  for (const [id, v] of Object.entries(L.prep || {})) {
+    if (!/^[a-z]{3,12}$/.test(id)) err(lang + " prep " + id, "id sai");
+    bil(v.title, `index ${lang} prep ${id}.title`, true); bil(v.note, `index ${lang} prep ${id}.note`, true);
+    const n = course(path.join(DIR, lang, "prep-" + id + ".json"), lang, id, true);
+    if (v.units !== n) err(lang + " prep " + id, `index.units ${v.units} ≠ ${n}`);
+    units += n;
+  }
 /* mọi tệp khoá có sẵn đều phải được index liệt kê (và đã được kiểm ở trên) */
 for (const lang of fs.readdirSync(DIR).filter(f => fs.statSync(path.join(DIR, f)).isDirectory()))
   for (const f of fs.readdirSync(path.join(DIR, lang))) {
+    const pm = /^prep-([a-z]+)\.json$/.exec(f);
+    if (pm) { if (!(idx.langs[lang] && idx.langs[lang].prep && idx.langs[lang].prep[pm[1]])) err(lang + "/" + f, "tệp luyện thi không có trong index"); continue; }
     const v = idx.langs[lang] && idx.langs[lang].levels[f.replace(".json", "").toUpperCase()];
     if (!v || v.soon) err(lang + "/" + f, "có tệp khoá nhưng index không liệt kê");
   }

@@ -214,4 +214,6 @@ async function api() {
   t("gộp theo điểm cao nhất (80 giữ, thêm bài mới)", pr2["en-a1-u1-l1"].score === 80 && pr2["en-a1-u2-l1"].score === 100 && pr2["en-a1-u1"].test === 90);
   t("người khác không thấy tiến độ của u1", Object.keys((await call("POST", "/api/ng/course/progress", { user: "u9" }, { progress: {} })).body.progress).length === 0);
   t("chưa đăng nhập → 401", (await call("POST", "/api/ng/course/progress", {}, { progress: {} })).status === 401);
+  const pp = (await call("POST", "/api/ng/course/progress", { user: "u10" }, { progress: { "en-ielts-u1-l4": { done: 1, score: 77, at: T.now }, "en-ielts-u2": { test: 85, at: T.now }, "en-toeic-u6-l1": { done: 1, score: 60, at: T.now }, "en-evil-u1-l1": { done: 1, score: 99 }, "en-ielts-u1-l9x": { done: 1 } } })).body.progress;
+  t("tiến độ khoá luyện thi (ielts/toeic) được lưu, id lạ bị bỏ", pp["en-ielts-u1-l4"].score === 77 && pp["en-ielts-u2"].test === 85 && pp["en-toeic-u6-l1"].score === 60 && Object.keys(pp).length === 3, JSON.stringify(pp));
 }

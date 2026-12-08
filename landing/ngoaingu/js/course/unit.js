@@ -12,7 +12,8 @@ export function renderUnit(root, S, unit) {
     back = el("button", "cs-back wide", "← " + t("c.hub")),
     inf = Store.unitInfo(unit, kid);
   back.type = "button";
-  back.onclick = S.home;
+  back.onclick = unit.id.split("-")[1].length > 2 ? () => S.openPrep(unit.id.split("-")[1]) : S.home;   /* khoá luyện thi: về danh sách chương của khoá */
+  if (unit.id.split("-")[1].length > 2) back.textContent = "← " + t("p.back");
   w.append(back, el("small", "cs-ukick", t("c.unitN", { n: unit.n })), el("h2", "", loc(unit.title, ui)));
   if (kid) w.append(guide(t("c.guideUnit")));
   const can = (unit.cando && (unit.cando[ui] || unit.cando.vi)) || [];
@@ -43,7 +44,7 @@ export function renderUnit(root, S, unit) {
   ic.append(icon("trophy", 28));
   const tx = el("span", "cs-ltx");
   tx.append(
-    el("small", "", t("c.testPassNeed", { p: Store.passOf(unit) })),
+    el("small", "", t(unit.id.split("-")[1].length > 2 ? "p.goal" : "c.testPassNeed", { p: Store.passOf(unit) })),
     el("b", "", t("c.unitTest")),
   );
   if (inf.test != null) tx.append(el("span", "cs-umeta", t("c.testScore", { n: inf.test })));

@@ -1,7 +1,7 @@
 /* Chế độ bài học của giáo viên AI (hoc-thu/?lesson=<id>): nạp bài từ dữ liệu khoá học, nhận diện cụm đã dùng, bọc api gửi kèm {goal, mustUse}.
    Hợp đồng dữ liệu: docs/STATE-NGOAINGU-TRUNG-TAM.md (bài type "ai": goal, mustUse, opener, persona, sit, rubric). */
 import { isCJK, saidCJK } from "./rp-norm.js";
-const ID =/^([a-z]{2})-([a-z]\d)-u(\d+)-l(\d+)$/;
+const ID = /^([a-z]{2})-([a-z]\d|[a-z]{3,12})-u(\d+)-l(\d+)$/;   // cấp (a1) hoặc khoá luyện thi (ielts)
 /* so khớp không phân biệt hoa/thường, bỏ dấu câu và dấu nháy: "What's your name?" ~ "whats your name" (theo ranh giới từ, "at" không khớp "that") */
 export const norm = (s) => " " + String(s || "").toLowerCase().replace(/[‘’`']/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim() + " ";
 export const said = (text, phrase) => (isCJK(phrase) ? saidCJK(text, phrase) : norm(text).includes(norm(phrase)));
@@ -12,7 +12,8 @@ export async function load(id) {
   try {
     const lang = m[1], level = m[2].toUpperCase();
     const idx = await fetch("/ngoaingu/data/course/index.json").then((r) => r.json());
-    const lv = idx.langs && idx.langs[lang] && idx.langs[lang].levels[level];
+    const L = idx.langs && idx.langs[lang],
+      lv = L && (m[2].length === 2 ? L.levels[level] : L.prep && L.prep[m[2]]);
     if (!lv || !lv.file) return null;
     const course = await fetch(lv.file).then((r) => r.json());
     const unitId = id.replace(/-l\d+$/, ""),

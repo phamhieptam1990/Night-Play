@@ -53,8 +53,8 @@ export function unitInfo(unit, kid) {
     n = done + (test != null && test >= pass ? 1 : 0);
   return { done, total: ls.length, test, passed: test != null && test >= pass, pct: Math.round((n / total) * 100), all: done === ls.length };
 }
-/* chương n+1 mở khi bài kiểm tra chương n đạt; chương đầu luôn mở */
-export const unlocked = (course, i, kid) => i === 0 || unitInfo(course.units[i - 1], kid).passed;
+/* chương n+1 mở khi bài kiểm tra chương n đạt; chương đầu luôn mở; khoá luyện thi (course.prep) mở hết */
+export const unlocked = (course, i, kid) => i === 0 || !!course.prep || unitInfo(course.units[i - 1], kid).passed;
 /* việc kế tiếp: bài chưa xong đầu tiên của chương mở, rồi kiểm tra chương; hết thì null */
 export function next(course, kid) {
   for (let i = 0; i < course.units.length; i++) {

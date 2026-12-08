@@ -6,6 +6,7 @@ import { ring } from "../learn/ui-parts.js";
 import { stats } from "../learn/progress.js";
 import { icon } from "../icons.js";
 import { examCard } from "./exam-card.js";
+import { prepSection } from "./prep.js";
 const NAME = { en: "English", ja: "日本語", ko: "한국어" };
 export function renderHub(root, S) {
   const { t, ui, kid, index, lang, level, course } = S,
@@ -21,6 +22,7 @@ export function renderHub(root, S) {
   else w.append(soon(S));
   if (course) w.append(examCard(S));
   w.append(certs(S, lv));
+  if (!kid) w.append(prepSection(S));   /* luyện thi: chỉ người lớn */
   root.replaceChildren(w);
 }
 function head(S) {

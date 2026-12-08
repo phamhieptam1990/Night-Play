@@ -10,6 +10,7 @@ import { settle } from "./ai-return.js";
 import { runExam } from "./exam-run.js";
 import { loadError } from "../loader.js";
 import { pull } from "./sync.js";
+import { prepOf, renderPrep } from "./prep.js";
 const POS = "ng-course-pos";
 const readPos = () => {
   try {
@@ -22,7 +23,10 @@ const route = () => {
   const m = decodeURIComponent(location.hash.slice(1)).split("/");
   const ex = m[0] === "exam" && /^([a-z]{2})-([a-z]\d)$/.exec(m[1] || "");
   if (ex) return { exam: true, lang: ex[1], level: ex[2].toUpperCase() };
-  const u = /^([a-z]{2})-([a-z]\d)-u\d+$/.exec(m[0] || "");
+  const pp = m[0] === "prep" && /^([a-z]{2})-([a-z]{3,12})$/.exec(m[1] || "");   /* #prep/en-ielts: danh sách chương khoá luyện thi */
+  if (pp) return { prep: pp[2], lang: pp[1] };
+  const u = /^([a-z]{2})-([a-z]\d|[a-z]{3,12})-u\d+$/.exec(m[0] || "");
+  if (u && u[2].length > 2) return { unit: m[0], what: m[1] || null, lang: u[1], prep: u[2] };   /* chương luyện thi (en-ielts-u1) */
   return u ? { unit: m[0], what: m[1] || null, lang: u[1], level: u[2].toUpperCase() } : {};
 };
 export function mount(root, T, ui) {
@@ -32,7 +36,7 @@ export function mount(root, T, ui) {
   /* quay về từ hoc-thu: ?u=<unitId> -> mở thẳng chương (hash), bỏ query; cộng XP bài AI vừa học xong */
   try {
     const q = new URLSearchParams(location.search).get("u");
-    if (q && /^[a-z]{2}-[a-z]\d-u\d+$/.test(q)) {
+    if (q && /^[a-z]{2}-([a-z]\d|[a-z]{3,12})-u\d+$/.test(q)) {
       settle();
       history.replaceState(null, "", location.pathname + "#" + q);
     }
@@ -52,8 +56,25 @@ export function mount(root, T, ui) {
     S.level = level;
     go("");
   };
+  S.openPrep = (id) => go("#prep/" + S.lang + "-" + id);
   S.toggleMode = () => (setKid(!isKid()), render());
   S.failed = () => root.replaceChildren(loadError(t("loadFail"), t("retry"), () => location.reload()));
+  function renderPrepRoute(r, lang) {
+    const unit = r.unit && S.course.units.find((u) => u.id === r.unit);
+    document.body.classList.toggle("cs-playing", !!(unit && r.what));
+    document.body.classList.toggle("cs-inner", true);
+    window.scrollTo(0, 0);
+    if (!unit) return renderPrep(root, S, r.prep);
+    const lesson = r.what && r.what !== "test" ? unit.lessons.find((l) => l.id === r.what) : null;
+    if (r.what === "test" || lesson) {
+      return play({
+        host: root, unit, lesson, lang, t, ui, kid: false,
+        onExit: () => S.open(unit.id), onRetry: () => render(),
+        next: () => { const n = Store.next(S.course, false); return n ? () => S.open(n.unit.id, n.test ? "test" : n.lesson.id) : null; },
+      });
+    }
+    return renderUnit(root, S, unit);
+  }
   async function render() {
     const my = ++tok;
     if (!hasAge()) return chooseAge(root, t, render);
@@ -71,6 +92,12 @@ export function mount(root, T, ui) {
     S.lang = lang;
     S.level = level;
     root.dataset.courseLang = lang; /* tiếng Hàn: không ngắt giữa một từ (css course.css) */
+    if (r.prep && !S.kid && prepOf(S.index, lang, r.prep)) {   /* khoá luyện thi: chỉ người lớn, mở hết chương, không chứng chỉ */
+      S.lang = lang;
+      S.course = await loadLevel(prepOf(S.index, lang, r.prep).file);
+      if (my !== tok) return;
+      if (S.course) return renderPrepRoute(r, lang);
+    }
     const file = ready(lang, level) ? lvOf(lang)[level].file : null;
     S.course = file ? await loadLevel(file) : null;
     if (my !== tok) return;

@@ -9,7 +9,9 @@ const crypto = require("crypto");
 const core = require("./ng-exam-core");
 const { gradeOpen } = require("./ng-exam-llm");
 
-const LESSON = /^([a-z]{2})-([a-c][12])-u(\d{1,2})-l([1-9])$/, UNIT = /^([a-z]{2})-([a-c][12])-u(\d{1,2})$/;
+/* cấp A1..B2 hoặc id khoá luyện thi (danh sách trắng PREP: en-ielts-u1-l1; level lưu IN HOA như cấp) */
+const PREP = "ielts|toeic|jlpt|topik", LV = `([a-c][12]|${PREP})`;
+const LESSON = new RegExp(`^([a-z]{2})-${LV}-u(\\d{1,2})-l([1-9])$`), UNIT = new RegExp(`^([a-z]{2})-${LV}-u(\\d{1,2})$`);
 const LANGS = new Set(["en", "ja", "ko"]), UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const MAX_ENTRIES = 600;
 

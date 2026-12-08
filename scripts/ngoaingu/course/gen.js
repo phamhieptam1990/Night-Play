@@ -18,7 +18,17 @@ for (const lang of LANGS) {
     levels[lv] = { units: course.units.length, review: course.review, file: "/ngoaingu/data/course/" + rel };
     console.log("✓", rel, course.units.length, "chương");
   }
-  index.langs[lang] = { levels };
+  /* khoá luyện thi: src/<lang>/prep-<id>.js -> <lang>/prep-<id>.json; index.langs.<lang>.prep.<id> */
+  const prep = {};
+  const dir = path.join(SRC, lang);
+  for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter(x => /^prep-[a-z]+\.js$/.test(x)).sort() : []) {
+    const id = f.slice(5, -3), course = require(path.join(dir, f));
+    const rel = `${lang}/prep-${id}.json`;
+    fs.writeFileSync(path.join(OUT, rel), JSON.stringify(course));
+    prep[id] = { title: course.title, units: course.units.length, review: course.review, note: course.note, file: "/ngoaingu/data/course/" + rel };
+    console.log("✓", rel, course.units.length, "chương (luyện thi)");
+  }
+  index.langs[lang] = Object.keys(prep).length ? { levels, prep } : { levels };
 }
 fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, "index.json"), JSON.stringify(index));
