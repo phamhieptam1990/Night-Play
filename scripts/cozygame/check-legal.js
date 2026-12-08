@@ -190,7 +190,7 @@ const VPS = quick ? [[320, 568], [667, 375], [1440, 900]] : [[320, 568], [390, 8
   /* báo cáo placeholder cho chủ site */
   const list = [...holes.entries()];
   console.log("\n== Placeholder còn lại cho chủ site điền/xác nhận: " + list.length + " mục khác nhau");
-  if (!/^\d{6,}/.test(lic.trim())) console.log("   ! Số xác nhận thông báo Bộ Công Thương CHƯA có: đang hiển thị trạng thái \"đang làm thủ tục\". Khi được cấp, điền số vào shared/site.js (license), chạy lại node scripts/build-legal-pdf.js.");
+  if (!/^\d{6,}/.test(lic.trim()) && !/licenseUrl:\s*"https:\/\/online\.gov\.vn\//.test(SITEJS)) console.log("   ! Số xác nhận thông báo Bộ Công Thương CHƯA có: đang hiển thị trạng thái \"đang làm thủ tục\". Khi được cấp, điền số vào shared/site.js (license), chạy lại node scripts/build-legal-pdf.js.");
   list.forEach(([k, n]) => console.log("   - " + k + (n > 1 ? " (x" + n + ")" : "")));
   console.log("\n" + (fails.length ? "✗ " + fails.length + " lỗi" : "✓ trang pháp lý đạt"));
   process.exit(fails.length ? 1 : 0);

@@ -220,3 +220,4 @@ html[data-theme=light]:root.npl #play[data-scr="home"] #home #bFree{color:var(--
 html[data-theme=light]:root.npl #play[data-scr="home"] #home .npl-strip>:is(#bDaily,.dbtn){background:rgba(20,16,50,.06)!important;border:1.5px solid rgba(20,16,50,.28)!important}
 html[data-theme=light]:root.npl #play[data-scr="home"] #home #bSkin svg,html[data-theme=light]:root.npl #play[data-scr="home"] #home #bSkin svg *{color:var(--ink)!important;stroke:var(--ink)!important}
 html[data-theme=light]:root.npl #play[data-scr="home"] #home #npResume .npr-go,html[data-theme=light]:root.npl #play[data-scr="home"] #home #npResume .npr-tx{color:var(--ink)!important}
+.site-foot .bct{display:inline-flex;line-height:0}.site-foot .bct img{height:30px;width:80px}   /* logo Đã thông báo Bộ Công Thương: thấp bằng hàng chân trang (trang sách ngang 667×375 không bị cắt) */

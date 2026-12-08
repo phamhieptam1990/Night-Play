@@ -8,7 +8,8 @@ window.SITE = {
   address:   "B2.09.06 Chung cư 4S Linh Đông, Linh Đông, Thủ Đức, Hồ Chí Minh",
   phone:     "0906315080",
   taxId:     "Cung cấp cho cơ quan nhà nước có thẩm quyền khi được yêu cầu / Provided to competent state authorities upon request",   // KHÔNG ghi số định danh/CCCD vào file công khai (check-legal.js quét); số thật chỉ nhập trong hồ sơ đăng ký Bộ Công Thương
-  license:   "Đang làm thủ tục thông báo với Bộ Công Thương / Notification with the Ministry of Industry and Trade in progress",   // có số xác nhận thì thay bằng số
+  license:   "Đã thông báo Bộ Công Thương / Notified to the Ministry of Industry and Trade",   // đã được xác nhận (logo + liên kết ở chân trang)
+  licenseUrl: "https://online.gov.vn/nen-tang/b8cbe783-cdb4-45c1-ab08-80acf4fb7079",   // trang tra cứu công khai online.gov.vn
   email:     "support@nightplay.vn",
   domain:    "nightplay.vn",
   updated:   "2026-11-10",       // ngày hiển thị ở chân trang (fallback)
