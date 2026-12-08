@@ -12,7 +12,7 @@ const LEVELS = {
   B1: { words: 35, label: "CEFR B1: natural everyday English, 1-2 sentences (max 35 words)" },
   B2: { words: 45, label: "CEFR B2: fluent natural English, 1-3 sentences (max 45 words)" },
 };
-const MAX_TURNS = 60;   // chỉ là trần chống spam; thời lượng thật do hạn mức phút quyết định
+const MAX_TURNS = 300;   // nới cho gói trả phí (gói 120 phút = 600 lượt/ngày); miễn phí vẫn bị trần ngày 50 lượt chặn trước; chỉ là trần chống spam, thời lượng thật do hạn mức phút quyết định
 /* cảm xúc của nhân vật mỗi lượt: AI chỉ được chọn trong danh sách này (validator ép lại; giao diện đổi nét mặt linh vật theo đây) */
 const MOODS = ["neutral", "happy", "excited", "curious", "sympathetic", "proud", "surprised", "playful"];
 

@@ -131,7 +131,10 @@ module.exports = function install({ route, out, limited, env, ipHash, hmac }, op
     const acctP = opts.accountOf ? Promise.resolve(opts.accountOf(headers)).catch(() => "") : Promise.resolve("");   // tài khoản (gói trả phí hoặc free đã đăng nhập): "" nếu chưa đăng nhập
     const minsP = early && opts.minutesOf ? Promise.resolve(opts.minutesOf(headers)).catch(() => 0) : null;
     const memP = early ? memoryFor(body, headers, adult) : null;   // memoryFor không ném lỗi (trả rỗng)
-    const [ns, hrOver] = await Promise.all([noSession(headers), limited("rp:t:" + who, num("ROLEPLAY_TURNS_PER_HOUR", 120), 3600000)]);
+    const [ns, hrOver] = await Promise.all([noSession(headers), (async () => {   // gói trả phí: trần giờ nới bằng trần ngày của gói (chỉ còn hạn mức phút/ngày giới hạn); miễn phí giữ 120 lượt/giờ
+        const pm = minsP ? await minsP : 0;
+        return limited("rp:t:" + who, pm ? Math.max(num("ROLEPLAY_TURNS_PER_HOUR", 120), Math.ceil(pm * num("ROLEPLAY_TURNS_PER_MIN", 5))) : num("ROLEPLAY_TURNS_PER_HOUR", 120), 3600000);
+      })()]);
     if (ns) return ns;
     if (hrOver) return out(429, { fallback: true, error: "rate_limited" });
 
