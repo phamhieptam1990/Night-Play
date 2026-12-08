@@ -189,7 +189,7 @@ p{margin:0}
 
 /* ===== Giao diện đêm kiểu Night Pass ===== */
 .btn.big,.btn.sm{background-color:var(--accent);background-image:linear-gradient(90deg,var(--accent),#C2410C);border-color:transparent;color:#fff}
-html[data-theme=dark] .btn.big,html[data-theme=dark] .btn.sm{color:#fff;background-color:#DB4E0F;background-image:none;border-color:#DB4E0F;box-shadow:0 4px 0 #8F2F08}
+html[data-theme=dark] .btn.big,html[data-theme=dark] .btn.sm{color:#fff;background-color:#C2410C;background-image:none;border-color:#C2410C;box-shadow:0 4px 0 #8F2F08}
 
 .btn.ghost{background:transparent;background-image:none}
 .btn.white{background:#fff;background-image:none;color:#1F1B18}
