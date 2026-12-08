@@ -4,6 +4,7 @@
    device = giọng có sẵn trong máy (Web Speech), không gọi máy chủ giọng */
 import { el } from "../learn/ui-parts.js";
 import { glyph } from "./rp-glyph.js";
+import { stopSample } from "./rp-voice-cards.js";
 import { row as voiceRow, deviceRow } from "./rp-voice-pick.js";   // chọn giọng người nói: Anh và Việt chọn riêng, nằm TRONG popup này
 const KEY = "ng-voice-mode";
 export const MODES = ["split", "one", "device"];
@@ -19,7 +20,7 @@ function openDialog(t, lang, onPick) {
   ov.setAttribute("role", "dialog");
   ov.setAttribute("aria-modal", "true");
   ov.setAttribute("aria-label", t("rp.vmode"));
-  const close = () => { document.removeEventListener("keydown", key, true); ov.remove(); prev && prev.focus && prev.focus(); };
+  const close = () => { stopSample(); document.removeEventListener("keydown", key, true); ov.remove(); prev && prev.focus && prev.focus(); };
   const key = (e) => { if (e.key === "Escape") { e.stopPropagation(); close(); } };
   const paint = () => {
     const m = cur();

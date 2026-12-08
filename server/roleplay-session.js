@@ -67,7 +67,7 @@ module.exports = function createSession({ hmac, limited, env, hash, num, tsVerif
     if (!on()) return null;
     const v = verify(headers && headers["x-rp-session"]);
     if (!v.ok) return "session";
-    if (kind === "tts" ? await limited("rp:st:" + v.id, num("ROLEPLAY_SESSION_TTS_CALLS", 400), TOKEN_TTL) : await limited("rp:s:" + v.id, num("ROLEPLAY_SESSION_CALLS", 30), TOKEN_TTL)) return "session_limit";
+    if (kind === "tts" ? await limited("rp:st:" + v.id, num("ROLEPLAY_SESSION_TTS_CALLS", 400), TOKEN_TTL) : await limited("rp:s:" + v.id, num("ROLEPLAY_SESSION_CALLS", 200), TOKEN_TTL)) return "session_limit";
     return null;
   }
   function install(route, out) {

@@ -194,3 +194,14 @@ html .rp-end .ng-btn:focus-visible {
   outline: 3px solid #fff;
   outline-offset: 3px;
 }
+/* màn kết quả luôn cuộn được trên điện thoại: gỡ mọi khoá cuộn còn sót từ màn gọi (rp-locked, html/body cao cố định) */
+html:has(.rp-end),
+html:has(.rp-end) body {
+  height: auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: auto;
+  touch-action: pan-y pinch-zoom;
+  -webkit-overflow-scrolling: touch;
+}

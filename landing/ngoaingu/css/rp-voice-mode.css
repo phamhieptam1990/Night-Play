@@ -6,11 +6,14 @@
 .rp-vm-box { width: min(100%, 420px); max-height: 92vh; overflow: auto; padding: 18px; border-radius: 22px; color: #fff; background: #2a1840; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.18); font-family: var(--font); }
 .rp-vm-box h3 { margin: 0 0 12px; font-size: 18px; }
 .rp-vm-list { display: grid; gap: 10px; }
-.rp-vm-opt { all: unset; box-sizing: border-box; display: grid; gap: 4px; padding: 12px 14px 12px 44px; position: relative; border-radius: 16px; cursor: pointer; background: rgba(255, 255, 255, 0.08); box-shadow: inset 0 0 0 2px transparent; }
-.rp-vm-opt b { font-size: 15px; }
-.rp-vm-opt span { font-size: 13px; line-height: 1.35; color: rgba(255, 255, 255, 0.78); }
-.rp-vm-opt::before { content: ""; position: absolute; left: 14px; top: 16px; width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.7); }
-.rp-vm-opt[aria-checked="true"] { background: rgba(255, 226, 122, 0.16); box-shadow: inset 0 0 0 2px #ffe27a; }
+.rp-vm-opt { all: unset; box-sizing: border-box; display: grid; gap: 4px; padding: 14px 16px 14px 48px; position: relative; border-radius: 16px; cursor: pointer;
+  background: linear-gradient(165deg, rgba(48, 42, 112, 0.62), rgba(20, 22, 44, 0.9)); border: 1px solid rgba(165, 139, 255, 0.28); border-top-color: rgba(255, 214, 107, 0.45);
+  box-shadow: 0 10px 28px rgba(4, 3, 20, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08); transition: transform 0.18s, border-color 0.18s; }
+.rp-vm-opt:hover { transform: translateY(-2px); border-color: #ff9a6b; }
+.rp-vm-opt b { font-size: 17px; }
+.rp-vm-opt span { font-size: 14px; line-height: 1.35; color: rgba(255, 255, 255, 0.78); }
+.rp-vm-opt::before { content: ""; position: absolute; left: 16px; top: 18px; width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.7); }
+.rp-vm-opt[aria-checked="true"] { border-color: #ff9a6b; box-shadow: 0 14px 34px rgba(4, 3, 20, 0.6), 0 0 0 2px #ff9a6b; }
 .rp-vm-opt[aria-checked="true"]::before { background: #ffe27a; box-shadow: inset 0 0 0 4px #2a1840, 0 0 0 2px #ffe27a; }
 .rp-vm-opt:focus-visible, .rp-vm-ok:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .rp-vm-ok { all: unset; box-sizing: border-box; display: block; width: 100%; min-height: 48px; margin-top: 14px; border-radius: 16px; text-align: center; font: 800 15px/48px var(--font); color: #fff; background: #c9460b; cursor: pointer; }
@@ -18,3 +21,23 @@
 .rp-vm-vp[hidden] { display: none; }
 .rp-vm-vp .rp-fs-t { flex: 1 1 auto; }
 .rp-vm-vp .rp-vp-sel { max-width: 55%; }
+/* danh sách thẻ giọng (rp-voice-cards.js): bấm thẻ = nghe audio thu sẵn + chọn */
+.rp-vc.rp-vm-vp { display: block; padding: 10px; }
+.rp-vc.rp-vm-vp[hidden] { display: none; }
+.rp-vc .rp-fs-t { display: block; margin: 0 0 8px 2px; }
+.rp-vc-grid { display: grid; gap: 10px; }
+/* thẻ giống thẻ Ngoại Ngữ (.ng-plancard, dark.css): nền gradient tím, viền tím + viền trên vàng, nhấc lên khi chạm */
+.rp-vc-card { all: unset; box-sizing: border-box; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 16px; cursor: pointer;
+  background: linear-gradient(165deg, rgba(48, 42, 112, 0.62), rgba(20, 22, 44, 0.9)); border: 1px solid rgba(165, 139, 255, 0.28); border-top-color: rgba(255, 214, 107, 0.45);
+  box-shadow: 0 10px 28px rgba(4, 3, 20, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08); transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s; }
+.rp-vc-card img { filter: drop-shadow(0 5px 6px rgba(27, 20, 66, 0.35)); }
+.rp-vc-t { display: grid; gap: 2px; min-width: 0; }
+.rp-vc-t b { font-size: 18px; }
+.rp-vc-t small { font-size: 14px; color: rgba(255, 255, 255, 0.72); }
+.rp-vc-pl { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.14); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3); }
+.rp-vc-card:hover { transform: translateY(-3px); border-color: #ff9a6b; }
+.rp-vc-card.on .rp-vc-pl { background: #ffe27a; color: #2a1840; animation: rp-vc-pulse 0.9s ease-in-out infinite alternate; }
+.rp-vc-card[aria-checked="true"] { border-color: #ff9a6b; box-shadow: 0 14px 34px rgba(4, 3, 20, 0.6), 0 0 0 2px #ff9a6b; }
+.rp-vc-card:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@keyframes rp-vc-pulse { to { transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .rp-vc-card.on .rp-vc-pl { animation: none; } .rp-vc-card:hover { transform: none; } }

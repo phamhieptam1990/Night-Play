@@ -2,8 +2,8 @@
 /* AI NHẬP VAI luyện nói (Học thử ngay của Ngoại Ngữ): docs/PLAN-NGOAINGU-HOC-THU-AI-NHAP-VAI.md mục 4.2, 4.3, 4.5, 6.
    - Khoá chỉ từ env ANTHROPIC_API_KEY. Thiếu khoá / ROLEPLAY_ENABLED=off / hết trần chi phí / lỗi AI -> mã không-2xx kèm {fallback:true}
      để trình duyệt chuyển sang kịch bản cố định.
-   - TOKEN PHIÊN (roleplay-session.js): /turn và /report đòi header x-rp-session (xin qua GET+POST /api/roleplay/session, thử thách 14 bit, chỉ từ trình duyệt đúng trang); ROLEPLAY_SESSION=off để tắt khẩn cấp; ROLEPLAY_SESSION_CALLS (30 lượt/token), ROLEPLAY_SESSIONS_PER_HOUR (30 token/giờ/IP).
-   - Env tuỳ chọn: ROLEPLAY_FREE_MINUTES (10 phút/ngày miễn phí; 1 phút ≈ ROLEPLAY_TURNS_PER_MIN=2 lượt, trần lượt/ngày/IP; gói trả phí truyền opts.minutesOf), ROLEPLAY_TURNS_PER_HOUR (30), ROLEPLAY_DAILY_CAP (3000 đơn vị/ngày; lượt=1, báo cáo=4).
+   - TOKEN PHIÊN (roleplay-session.js): /turn và /report đòi header x-rp-session (xin qua GET+POST /api/roleplay/session, thử thách 14 bit, chỉ từ trình duyệt đúng trang); ROLEPLAY_SESSION=off để tắt khẩn cấp; ROLEPLAY_SESSION_CALLS (200 lượt/token), ROLEPLAY_SESSIONS_PER_HOUR (30 token/giờ/IP).
+   - Env tuỳ chọn: ROLEPLAY_FREE_MINUTES (10 phút/ngày miễn phí; 1 phút ≈ ROLEPLAY_TURNS_PER_MIN=2 lượt, trần lượt/ngày/IP; gói trả phí truyền opts.minutesOf), ROLEPLAY_TURNS_PER_HOUR (120), ROLEPLAY_DAILY_CAP (3000 đơn vị/ngày; lượt=1, báo cáo=4).
    - Lọc nghiêm đầu vào/đầu ra (trẻ <13): roleplay-filter.js. Prompt: roleplay-prompts.js. Validator: roleplay-check.js.
    - KHÔNG lưu hội thoại; chỉ log số liệu ẩn danh (độ dài, độ trễ, mã). */
 const F = require("./roleplay-filter");
@@ -129,7 +129,7 @@ module.exports = function install({ route, out, limited, env, ipHash, hmac }, op
     const acctP = opts.accountOf ? Promise.resolve(opts.accountOf(headers)).catch(() => "") : Promise.resolve("");   // tài khoản (gói trả phí hoặc free đã đăng nhập): "" nếu chưa đăng nhập
     const minsP = early && opts.minutesOf ? Promise.resolve(opts.minutesOf(headers)).catch(() => 0) : null;
     const memP = early ? memoryFor(body, headers, adult) : null;   // memoryFor không ném lỗi (trả rỗng)
-    const [ns, hrOver] = await Promise.all([noSession(headers), limited("rp:t:" + who, num("ROLEPLAY_TURNS_PER_HOUR", 30), 3600000)]);
+    const [ns, hrOver] = await Promise.all([noSession(headers), limited("rp:t:" + who, num("ROLEPLAY_TURNS_PER_HOUR", 120), 3600000)]);
     if (ns) return ns;
     if (hrOver) return out(429, { fallback: true, error: "rate_limited" });
 

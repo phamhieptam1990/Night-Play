@@ -64,7 +64,12 @@ export function codeRow({ t, ui }) {
     say(t("rp.codeOk", { m: r.d.minutes, d: new Date(r.d.exp).toLocaleDateString(ui === "vi" ? "vi-VN" : "en-GB") }));
     const start = el("button", "rp-mem-btn main", t("rp.codeStart"));
     start.type = "button";
-    start.onclick = () => location.reload();
+    start.onclick = () => {   // có gói rồi thì bật luôn "Đa ngôn ngữ" (Groq) nếu bạn đồng ý gửi âm thanh; không thì mic cứ dùng Web Speech như cũ
+      try {
+        if (localStorage.getItem("ng-stt-consent") === "1" || window.confirm(t("rp.sttConsent"))) (localStorage.setItem("ng-stt-consent", "1"), localStorage.setItem("ng-stt-mode", "multi"));
+      } catch (e) {}
+      location.reload();
+    };
     wrap.appendChild(start);
     start.focus();
   };

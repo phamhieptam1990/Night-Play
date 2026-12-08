@@ -75,6 +75,7 @@ export function report(root, t, lang, d, sit, ui, on) {
   go.href = ui === "vi" ? "/ngoaingu/tinh-huong/" : "/en/ngoaingu/situations/";
   row.append(again, go);
   w.appendChild(row);
+  document.documentElement.classList.remove("rp-locked");   // chắc chắn mở khoá cuộn cho màn kết quả (đường kết thúc nào cũng vậy)
   root.replaceChildren(w);
   if (overall >= 90) confetti(w);
 }

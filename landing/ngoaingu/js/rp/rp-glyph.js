@@ -5,6 +5,7 @@ const D = {
   more: ["M5 12h.01M12 12h.01M19 12h.01", 3.6],   // ba chấm = nét rất ngắn đầu tròn
   close: ["M6 6l12 12M18 6L6 18", 2.6],
   bolt: ["M13 2.5L5 13.5h6l-1 8 8-11h-6z", 1.8],
+  play: ["M8 5.5v13l11-6.5z", 2.2],   // tam giác phát
   voice: ["M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4", 2.4],   // sóng âm = giọng nói
 };
 export function glyph(name, size) {
@@ -18,7 +19,7 @@ export function glyph(name, size) {
   s.setAttribute("focusable", "false");
   s.setAttribute("class", "rp-glyph");
   p.setAttribute("d", d);
-  p.setAttribute("fill", name === "bolt" ? "currentColor" : "none");
+  p.setAttribute("fill", name === "bolt" || name === "play" ? "currentColor" : "none");
   p.setAttribute("stroke", "currentColor");
   p.setAttribute("stroke-width", String(w));
   p.setAttribute("stroke-linecap", "round");
