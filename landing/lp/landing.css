@@ -561,3 +561,5 @@ html[data-theme=dark] :is(.plan,.feat,.gcard,.faq details,.steps li){background:
 html[data-theme=dark] :is(.feat,.gcard,.plan):hover{border-color:#FF9A6B;box-shadow:0 14px 34px rgba(4,3,20,.6),0 0 0 1px rgba(255,154,107,.45)}
 html[data-theme=dark] :is(.plan .badge,.chip-free){background-color:#DB4E0F;background-image:none}
 .bct-row{margin-top:8px}.bct{display:inline-block;line-height:0}   /* logo Đã thông báo Bộ Công Thương */
+.bct-foot{margin:10px 0 0;line-height:0}.bct-foot a{display:inline-block}.bct-foot img{height:36px;width:97px}   /* logo Đã thông báo Bộ Công Thương (scripts/bct-badge.js) */
+.fl>.bct-foot{flex-basis:100%;margin-top:4px}   /* chân trang Ngoại Ngữ: logo xuống hàng riêng dưới dòng ©, không chen giữa chữ và menu */

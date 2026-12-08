@@ -24,6 +24,7 @@ const ICON = { "toan": "🔢", "tieng-viet": "📖", "tieng-anh": "🔤" };
 const guard = (dir, html) => html.replace("<head>\n", `<head>\n<script src="${path.relative(dir, path.join(__dirname, "../../shared/guard.js")).split(path.sep).join("/")}"></script>\n`);
 const VID = require("./gen-landing-video.js"), L = require("./gen-landing-text.js"), S = require("./gen-landing-subjects.js"), { HUBT, PAR } = require("./gen-landing-hub-text.js");
 const BASE = "https://nightplay.vn", SPK = require("./gen-landing-speak.js");
+const BCT = require("../bct-badge.js");
 /* ---------- menu di động (< 760px): ngăn kéo dưới thanh trên ---------- */
 const MENU = {
   vi: { open: "Mở menu", close: "Đóng menu", hub: "Tổng quan Học Vui", subjects: "Môn học", onpage: "Trong trang", cta: "Vào học thử",
@@ -229,7 +230,7 @@ ${s.exam ? `<section class="sec" id="luyenthi"><div class="wrap">
 <footer class="foot"><div class="wrap">
   <nav class="fl" aria-label="Footer"><a href="${t.home}">${t.back}</a>${SPK.foot(l)}<a href="${t.prefix}${PAR[l].slug}/">${l === "vi" ? "Dành cho phụ huynh" :
       "For parents"}</a><a href="/popplay/">${t.foot[0]}</a><a href="/cozyplay/">${t.foot[1]}</a><a href="/privacy.html">${t.foot[2]}</a><a href="/terms.html">${t.foot[3]}</a><a href="mailto:support@nightplay.vn">${t.foot[4]}</a></nav>
-  <p>&copy; <span id="yr">2026</span> Play Hub</p>
+  <p>&copy; <span id="yr">2026</span> Play Hub</p>${BCT(l)}
 </div></footer>
 <div class="sticky" id="sticky"><a class="btn" href="${learn}">${t.sticky} →</a></div>
 <script src="/hoc/hoc.js" defer></script>

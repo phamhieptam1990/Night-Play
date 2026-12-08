@@ -1,0 +1,20 @@
+/* Giao diện SÁNG trang Ngoại Ngữ: mọi thẻ cùng một kiểu (nền trắng, viền --line, bóng --shadow, bo 16px).
+   Trước đây thẻ Lộ trình nền tím + viền tím (nightcard.css), thẻ Tình huống/Từ vựng bo 14px, icon Từ vựng lệch hàng. Nạp sau cùng. */
+html:not([data-theme="dark"]) .ng-plancard {
+  background: var(--panel);
+  border-color: var(--line);
+  box-shadow: var(--shadow);
+}
+html:not([data-theme="dark"]) :is(.ng-plancard, .ng-sit, .ng-vf li, .ng-lang) {
+  border-radius: 16px;
+}
+/* thẻ Từ vựng: icon cùng ô 56px, tiêu đề các thẻ thẳng hàng */
+.ng-vf li {
+  grid-template-rows: 56px auto auto;
+  align-content: start;
+}
+.ng-vf img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}

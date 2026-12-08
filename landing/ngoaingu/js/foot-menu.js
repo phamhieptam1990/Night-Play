@@ -1,4 +1,4 @@
-/* Chân trang trên điện thoại: gom các liên kết (Play Hub, Giọng đọc, Nguồn dữ liệu, Chính sách, Điều khoản, Liên hệ) vào MỘT nút menu. Từ 600px trở lên nút ẩn và liên kết hiện như cũ (CSS). */
+/* Chân trang Ngoại Ngữ (mọi cỡ màn hình): gom các liên kết (Play Hub, Giọng đọc, Gói AI, Nguồn dữ liệu, Chính sách, Điều khoản, Liên hệ) vào MỘT nút menu ⋯ cho gọn. */
 (function () {
   var d = document,
     nav = d.querySelector(".foot .flinks"),

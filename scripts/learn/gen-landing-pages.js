@@ -1,4 +1,5 @@
 const SPK = require("./gen-landing-speak.js");
+const BCT = require("../bct-badge.js");
 // Trang hub /hoc/ và trang phụ huynh của landing Học Vui (một phần của scripts/learn/gen-landing.js)
 "use strict";
 const VID = require("./gen-landing-video.js");
@@ -90,7 +91,7 @@ ${VID.hubSection(l, `/learn/lop/index.html?lang=${l}`, h.try)}
 </main>
 <footer class="foot"><div class="wrap"><nav class="fl" aria-label="Footer"><a href="${t.home}">${t.back}</a>${SPK.foot(l)}<a href="${t.prefix}${PAR[l].slug}/">${l === "vi" ?
     "Dành cho phụ huynh" :
-    "For parents"}</a><a href="/popplay/">${t.foot[0]}</a><a href="/cozyplay/">${t.foot[1]}</a><a href="/privacy.html">${t.foot[2]}</a><a href="/terms.html">${t.foot[3]}</a><a href="mailto:support@nightplay.vn">${t.foot[4]}</a></nav><p>&copy; <span id="yr">2026</span> Play Hub</p></div></footer>
+    "For parents"}</a><a href="/popplay/">${t.foot[0]}</a><a href="/cozyplay/">${t.foot[1]}</a><a href="/privacy.html">${t.foot[2]}</a><a href="/terms.html">${t.foot[3]}</a><a href="mailto:support@nightplay.vn">${t.foot[4]}</a></nav><p>&copy; <span id="yr">2026</span> Play Hub</p>${BCT(l)}</div></footer>
 <div class="sticky" id="sticky"><a class="btn" href="/learn/lop/index.html?lang=${l}">${t.sticky} →</a></div>
 <script src="/hoc/hoc.js" defer></script>
 <script src="/hoc/vid.js" defer></script>
@@ -165,7 +166,7 @@ ${menuHtml(l, null, ["tinhnang", "phuhuynh", "antoan", "hoi"])}
 </main>
 <footer class="foot"><div class="wrap"><nav class="fl" aria-label="Footer"><a href="${t.home}">${t.back}</a><a href="${pre}">${t.brand}</a>${SPK.foot(l)}<a href="${t.prefix}${PAR[l].slug}/">${l === "vi" ?
     "Dành cho phụ huynh" :
-    "For parents"}</a><a href="/popplay/">${t.foot[0]}</a><a href="/cozyplay/">${t.foot[1]}</a><a href="/privacy.html">${t.foot[2]}</a><a href="/terms.html">${t.foot[3]}</a><a href="mailto:support@nightplay.vn">${t.foot[4]}</a></nav><p>&copy; <span id="yr">2026</span> Play Hub</p></div></footer>
+    "For parents"}</a><a href="/popplay/">${t.foot[0]}</a><a href="/cozyplay/">${t.foot[1]}</a><a href="/privacy.html">${t.foot[2]}</a><a href="/terms.html">${t.foot[3]}</a><a href="mailto:support@nightplay.vn">${t.foot[4]}</a></nav><p>&copy; <span id="yr">2026</span> Play Hub</p>${BCT(l)}</div></footer>
 <div class="sticky" id="sticky"><a class="btn" href="${open}">${h.open} →</a></div>
 <script src="/hoc/hoc.js" defer></script>
 </body>

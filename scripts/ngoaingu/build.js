@@ -2,6 +2,7 @@
    VI: landing/ngoaingu/index.html, landing/ngoaingu/tu-vung/index.html · EN: landing/en/ngoaingu/index.html, landing/en/ngoaingu/vocab/index.html */
 const fs = require("fs"),
   path = require("path");
+const BCT = require("../bct-badge.js");
 const root = path.join(__dirname, "..", "..");
 const dataDir = path.join(root, "landing", "ngoaingu", "data");
 const count = (l) => {
@@ -66,9 +67,10 @@ for (const pg of PAGES) {
       if (!(k in d)) throw new Error("thiếu khoá " + k + " ở " + l);
       return String(d[k]).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
     });
+    const html2 = html.replace(/(<p class="copy">[\s\S]*?<\/p>)/, (m) => m + BCT(l));   // logo Bộ Công Thương dưới dòng ©
     const out = path.join(root, pg.out[l]);
     fs.mkdirSync(path.dirname(out), { recursive: true });
-    fs.writeFileSync(out, html);
+    fs.writeFileSync(out, html2);
     console.log("✓", pg.out[l]);
   }
 }
