@@ -23,11 +23,8 @@ Cách làm (chủ site chốt 2026-12-08): Claude chính làm "chuyên gia/ngư�
 - 2026-12-08 22:20: Agent A (sonnet) GĐ0 trang Trung tâm /ngoaingu/hoc/ + trình phát bài (tpl-hoc.html, js/course/*, css/course*); Agent B (sonnet) GĐ1 EN A1: gen.js + test-course.js + chương 1–2 rồi DỪNG chờ duyệt (src/en/a1*).
 - Cron tự tiếp tục: job mỗi giờ phút :57 (chỉ chạy khi phiên rảnh; chỉ sống trong phiên Claude hiện tại, tự hết hạn sau 30 ngày; đóng phiên thì mở phiên mới và nói "làm tiếp trung tâm"). Hết hàng đợi thì tự xoá job.
 
-## Mốc gấp
-- Chủ site muốn TEST lúc 7:00 sáng 2026-12-09: ưu tiên trang /ngoaingu/hoc/ + EN A1 10 chương + chế độ bài học AI chạy trơn; duyệt xong trước 6:30. CHỦ SITE ĐÃ CHO PHÉP tự deploy ~6:30 sáng 2026-12-09 NẾU ĐẠT (cron 6:27: kiểm test + build + Chrome + tương phản; đạt thì bump sw, commit, push; không đạt thì không deploy, ghi lý do). Chỉ áp dụng cho lần 6:30 này. Agent C (sonnet) GĐ2 đang chạy từ 22:45.
-
-## TẠM DỪNG GIAO VIỆC tới sau deploy 6:30 (2026-12-09)
-- Không giao việc nào ghi vào nhánh chính trước khi deploy 6:30 xong (tránh lọt việc dở vào bản test 7:00). Sau 7:00: merge GĐ3 (chủ site ĐÃ ĐỒNG Ý 2026-12-09 ~01:05 cả việc chạy migration 018 trên production: `node server/db/migrate.js production --yes` SAU khi merge, rồi deploy khi chủ site nói deploy), giao (a) UI thi cuối cấp trong hub theo docs/API-NG-EXAM.md (sau merge), (b) EN A2 nội dung (mục 6).
+## Mốc đã qua
+- 2026-12-09 ~01:05: deploy c73da513 (sw v913) hub + EN A1 + GĐ2. ~01:20: merge GĐ3 (346dd0ec, chưa push), migration 018 đã chạy production.
 
 ## Hàng đợi (làm theo thứ tự; xong mục nào gạch mục đó, ghi ngày)
 Định nghĩa XONG một cấp: đủ chương, mỗi chương đủ 5 bài + kiểm tra chương; test-course.js ✓; trình phát chạy hết các bài trên Chrome (ảnh 390/1280, sáng/tối, trẻ em/người lớn); có bài thi cuối cấp ở máy chủ.
@@ -35,7 +32,7 @@ Cách làm (chủ site chốt 2026-12-08): Claude chính làm "chuyên gia/ngư�
 2. ~~EN A1 chương 1–2 + gen.js + test-course.js~~ xong + duyệt 2026-12-08 (quy ước: grammar 4 quiz, listen 4 quiz, test 12 = 4mc/4fill/2order/2listen; IPA kiểu US thống nhất; nguồn src/en/a1/uNN.js + h.js)
 3. ~~EN A1 chương 3–10~~ xong + duyệt 2026-12-08 (120 từ không trùng; u04 sit đổi neighbor cho hợp trẻ em; cần người rà IPA; chương 10 hơi dày)
 4. ~~GĐ2~~ xong + duyệt 2026-12-08 23:40 (vòng điểm theo bài, AI tắt vẫn tích chip + ghi tiến độ; mất AI giữa bài mới kiểm bằng đọc code) GĐ2 giáo viên AI (server/roleplay-lesson.js, js/rp/rp-lesson*.js, css/rp-lesson.css, test-rp-lesson.js) chế độ bài học (hoc-thu ?lesson=…: prompt theo goal/mustUse, chấm rubric, trả kết quả về tiến độ)
-5. [XONG + duyệt 01:00, commit 2fa66732 trong WORKTREE .claude/worktrees/agent-ac0111e869f154a7f nhánh worktree-agent-ac0111e869f154a7f; 78 test ✓; đề ở server/ng-exam/, không cấp chứng chỉ khi chưa có LLM, pending_grade + regrade. MERGE sau 7:00; migration 018 production cần chủ site đồng ý] GĐ3 máy chủ: bảng Postgres + API tiến độ/thi/chứng chỉ; đề thi cuối cấp EN A1 (4 kỹ năng, đề + đáp án chỉ ở máy chủ: server/data/ng-exam/en-a1.*); trang xác minh chứng chỉ + PDF
+5. ~~GĐ3~~ [ĐÃ MERGE 346dd0ec + migration 018 production 2026-12-09; trước đó: XONG + duyệt 01:00, commit 2fa66732 trong WORKTREE .claude/worktrees/agent-ac0111e869f154a7f nhánh worktree-agent-ac0111e869f154a7f; 78 test ✓; đề ở server/ng-exam/, không cấp chứng chỉ khi chưa có LLM, pending_grade + regrade. MERGE sau 7:00; migration 018 production cần chủ site đồng ý] GĐ3 máy chủ: bảng Postgres + API tiến độ/thi/chứng chỉ; đề thi cuối cấp EN A1 (4 kỹ năng, đề + đáp án chỉ ở máy chủ: server/data/ng-exam/en-a1.*); trang xác minh chứng chỉ + PDF
 6. EN A2 (10 chương) + thi cuối cấp
 7. EN B1 (10 chương) + thi
 8. EN B2 (10 chương) + thi
