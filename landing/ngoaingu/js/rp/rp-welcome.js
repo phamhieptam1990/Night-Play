@@ -3,9 +3,10 @@
    nút tròn "chơi" mở khi đã chọn tuổi VÀ tải xong. Nhãn chỉ ở aria-label/title. tasks: [{ k: khoá i18n, p: Promise }]; việc lỗi vẫn tính là xong (có chế độ dự phòng). */
 import { el } from "../learn/ui-parts.js";
 import { getAge, setAge } from "./rp-age.js";
-import { personaRow } from "./rp-persona.js";
+import { personaRow, getPersona } from "./rp-persona.js";
 import { KID, TEEN } from "./rp-svg.js";
 import { unlockAudio } from "./rp-sound.js";
+import { inlineMas } from "./rp-mas-inline.js";
 
 export let tapped = false;   // true nếu người học vừa BẤM nút chơi ở màn chào → đã có cử chỉ, màn gọi khỏi hiện cổng bắt đầu
 const SEEN = "ng-rp-welcomed";   // đã qua màn chọn lần đầu
@@ -37,13 +38,13 @@ export function welcome({ t, ui, tasks }) {
   return new Promise((done) => {
     const wrap = el("div", "rp-welcome"),
       box = el("div", "rp-wl-box"),
-      mas = el("img", "rp-wl-mas"),
+      mas = el("div", "rp-wl-mas"),
       bar = el("div", "rp-wl-ring"),
       status = el("span", "rp-wl-sr"),
       go = el("button", "rp-wl-go"),
       ages = el("div", "rp-wl-ages");
-    mas.src = "/ngoaingu/assets/mascot.svg";
-    mas.alt = "";
+    mas.setAttribute("aria-hidden", "true");
+    inlineMas(mas, getPersona() || "buddy");   // linh vật lớn = linh vật đang chọn (Tự động → Bubi)
     bar.setAttribute("role", "progressbar");
     bar.setAttribute("aria-valuemin", "0");
     bar.setAttribute("aria-valuemax", "100");
@@ -85,7 +86,7 @@ export function welcome({ t, ui, tasks }) {
       b.setAttribute("aria-label", t(k));
       f.innerHTML = face;   // SVG nội bộ (rp-svg.js), không phải dữ liệu người dùng
       f.setAttribute("aria-hidden", "true");
-      b.append(f, el("b", "", tag));
+      b.append(f, el("b", "", t(k)));   // chỉ một dòng chữ rõ nghĩa ("Dưới 13 tuổi" / "Từ 13 tuổi trở lên"), bỏ nhãn "<13" / "13+"
       b.onclick = () => ((age = v), setAge(v), paint());
       ages.appendChild(b);
     }
@@ -104,7 +105,7 @@ export function welcome({ t, ui, tasks }) {
     };
     go.onclick = () => !go.disabled && ((tapped = true), enter());
     box.append(bar, status);
-    if (!returning) box.append(ages, personaRow(ui, t, true), go);
+    if (!returning) box.append(ages, personaRow(ui, t, true, (id) => inlineMas(mas, id || "buddy")), go);
     wrap.appendChild(box);
     document.body.appendChild(wrap);
     paint();

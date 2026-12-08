@@ -45,7 +45,7 @@ export function setPersona(v) {
 }
 export const applyPersona = (sit) => (getPersona() ? { ...sit, sc: getPersona() } : sit);
 /* hàng chọn tính cách: nút "Tự động" + 9 viên có avatar linh vật; cuộn ngang trên màn hẹp */
-export function personaRow(ui, t, bare) {   // bare: chỉ avatar, không chữ (màn chào); nhãn nằm ở aria-label/title
+export function personaRow(ui, t, bare, onPick) {   // bare: chỉ avatar, không chữ (màn chào); nhãn nằm ở aria-label/title
   const row = el("div", "rp-persona" + (bare ? " bare" : "")),
     list = el("div", "rp-persona-l");
   bare ? list.setAttribute("aria-label", ui === "vi" ? "Tính cách nhân vật" : "Character personality") : row.append(el("b", "rp-persona-t", ui === "vi" ? "Tính cách nhân vật" : "Character personality"));
@@ -69,7 +69,7 @@ export function personaRow(ui, t, bare) {   // bare: chỉ avatar, không chữ 
     b.setAttribute("aria-label", label);
     b.title = label;
     bare ? b.append(av) : b.append(av, el("span", "", name || (ui === "vi" ? vi : en)));
-    b.onclick = () => (setPersona(id), paint(), bare && speak(HELLO[id], "en", { rate: RATE[id] || 0.95 }));   // màn chào: nghe thử giọng/tính cách
+    b.onclick = () => (setPersona(id), paint(), onPick && onPick(id), bare && speak(HELLO[id], "en", { rate: RATE[id] || 0.95 }));   // màn chào: nghe thử giọng/tính cách
     list.append(b);
   });
   setTimeout(paint, 0);   // chờ gắn vào DOM mới đo được

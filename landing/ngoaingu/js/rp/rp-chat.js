@@ -23,7 +23,7 @@ import { planLine, openPlan, loginThen } from "./rp-plan.js";
 import { stars } from "./rp-stars.js";
 import { expectLang, sttChip } from "./rp-stt-lang.js";
 import * as Speech from "../learn/speech.js";
-import { PERSONAS } from "./rp-persona.js"; import { more } from "./rp-more.js";
+import { PERSONAS } from "./rp-persona.js"; import { more } from "./rp-more.js"; import { chatBtn } from "./rp-card-chat.js";
 const MAX = 60;   // trần chống spam; giới hạn thật là phút (o.limit)
 export function chat(root, o) {
   const { lang, level, sit, t, ui } = o,
@@ -166,6 +166,7 @@ export function chat(root, o) {
   ui2.mic.onclick = (e) => (e.stopPropagation(), tapMic()), (ui2.card.onclick = tapMic);
   const sttBtn = ui === "vi" && hasMic && Speech.hasNative() ?    sttChip({ label: t("rp.sttLang"), get: recLang, set: (l) => (sttOverride = l) }) : null;   // nút EN/VI: ép ngôn ngữ nhận dạng giọng nói
   if (sttBtn) ui2.card.appendChild(sttBtn);
+  if (hasMic) ui2.card.appendChild(chatBtn(ui2.x.list, () => ui2.open(true)));
   ui2.end = () => (turns ? finish() : (voice.destroy(), (ended = true), o.onBack && o.onBack()));
   function drawHead() {
     /* thanh đầu: [← quay lại] [tên linh vật + số phút AI còn] [⋯ menu]. ← = "Kết thúc" (có lượt nói thì ra báo cáo). */
