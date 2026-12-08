@@ -1,6 +1,6 @@
 /* So khớp cụm mustUse Nhật/Hàn/Anh trong chế độ bài học (rp-lesson.js said / track). Chạy: node scripts/ngoaingu/test-rp-lesson-match.js */
 (async () => {
-  const { said, track } = await import("../../landing/ngoaingu/js/rp/rp-lesson.js");
+  const { said, track, levelCode } = await import("../../landing/ngoaingu/js/rp/rp-lesson.js");
   const fs = require("fs"), path = require("path");
   let bad = 0;
   const is = (name, text, phrase, want = true) => {
@@ -34,6 +34,10 @@
       for (const u of JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")).units)
         for (const l of u.lessons) for (const p of l.mustUse || []) if (!said(p, p)) (bad++, console.log("  ✗ tự khớp " + p));
   }
+  const lc = (a, w) => { const g = levelCode(...a); if (g !== w) bad++; console.log((g === w ? "  ✓ " : "  ✗ ") + "levelCode " + a.join(",") + " → " + g); };
+  lc(["en", "b2", 3], "B2"); lc(["en", "ielts", 5], "IELTS"); lc(["en", "toeic", 2], "TOEIC");
+  lc(["ja", "jlpt", 2], "N5"); lc(["ja", "jlpt", 5], "N4"); lc(["ja", "jlpt", 8], "N3");
+  lc(["ko", "topik", 3], "TOPIK1"); lc(["ko", "topik", 8], "TOPIK2");
   console.log(bad ? bad + " lỗi" : "✓ tất cả đạt");
   process.exit(bad ? 1 : 0);
 })();

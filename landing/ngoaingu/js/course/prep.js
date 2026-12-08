@@ -13,6 +13,7 @@ export function prepSection(S) {
     ids = Object.keys(all);
   const sec = el("section", "cs-prep");
   if (!ids.length) return sec;
+  sec.id = "csPrep";
   sec.setAttribute("aria-labelledby", "csPrepH");
   const h = el("h3", "", t("p.title"));
   h.id = "csPrepH";

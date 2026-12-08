@@ -85,7 +85,7 @@ const turnSystem = (sc, level, adult, memory, reacted, ui, persona, tl, lesson) 
   ...(tl && tl !== "en" ? [{ type: "text", text: "<practice_language>\n" + LG.overlay(tl, ui, level) + "\n</practice_language>", cache_control: { type: "ephemeral" } }] : ui === "vi" ? [{ type: "text", text: langBlock(ui, level, sc && sc.id === "free-chat"), cache_control: { type: "ephemeral" } }] : []),
   ...(memory ? [{ type: "text", text: memoryBlock(memory) }] : []),
   ...(reacted ? [{ type: "text", text: REACTED }] : []),
-  ...(lesson ? [{ type: "text", text: LESSON.block(lesson) }] : []),   // chế độ bài học (roleplay-lesson.js)
+  ...(lesson ? [{ type: "text", text: LESSON.block(lesson, adult) }] : []),   // chế độ bài học (roleplay-lesson.js)
 ];
 
 const REPORT_RULES = `You are a kind English teacher writing a short end-of-session review for a child or beginner after a role-play.
