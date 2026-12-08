@@ -44,7 +44,7 @@ module.exports = async function (t) {
     t("opener " + id, r.status === 200 && r.body.reply && !("choices" in r.body), JSON.stringify(r.body));
   }
   let r = await call("/api/roleplay/turn", { scenarioId: "free-chat", lang: "en", history: [] });
-  t("free-chat mở lời có lựa chọn ĐÁNH SỐ nói ra", /Bubi/.test(r.body.reply) && /One, .*Two, .*Three,/.test(r.body.reply) && F.checkOutput(r.body.reply, "en").ok, r.body.reply);
+  t("free-chat mở lời tự nhiên (chào + xã giao, KHÔNG đọc thực đơn đánh số)", /Bubi/.test(r.body.reply) && !/One, .*Two, /.test(r.body.reply) && /\?/.test(r.body.reply) && F.checkOutput(r.body.reply, "en").ok, r.body.reply);
   r = await call("/api/roleplay/turn", { scenarioId: "khong-co", lang: "en", userText: "hi" });
   t("id lạ 400", r.status === 400);
   r = await call("/api/roleplay/turn", { scenarioId: "free-chat", lang: "en", level: "B2", userText: "I want to practise an interview", history: [] });

@@ -3,6 +3,7 @@
 import { el } from "../learn/ui-parts.js";
 import { icon } from "../icons.js";
 import { glyph } from "./rp-glyph.js";
+import { more } from "./rp-more.js";
 import { create as subtitle, live } from "./rp-sub.js";
 const TX = {
   vi: { listen: "Đang nghe…", think: "Đang nghĩ…", speak: "Đang nói…", idle: "Đến lượt bạn", tap: "Bấm micro để nói", list: "Hội thoại", close: "Đóng", end: "Kết thúc", mic: "Nói chuyện", h0: "Bấm micro để nói", h1: "Đang nghe… nói xong bấm để gửi", menu: "Menu" },
@@ -75,7 +76,7 @@ export function buildCall(ui, canMic, lang) {
     sub: subs,
     /* chữ người học: live=true -> đang nói (mờ nghiêng + con trỏ), finLen = phần đã chốt */
     me: (t, finLen, isLive) => (card.classList.toggle("has", !!t), mine.set(t || "", finLen, isLive)),
-    note: (t) => (note.textContent = t || ""),
+    note: (t, full) => more(note, t, full),
     /* chuyển lượt (rp-turn.css): chạy lại hoạt ảnh bằng cách gỡ lớp rồi gắn ở khung sau, không đọc layout */
     turn() {
       clearTimeout(goT);

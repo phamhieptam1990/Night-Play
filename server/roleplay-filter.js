@@ -2,6 +2,7 @@
 /* Lọc vào/ra cho AI nhập vai (người dùng có thể là trẻ dưới 13): HTML, link, email, số điện thoại, từ cấm,
    prompt-injection, thông tin cá nhân, nội dung nhạy cảm. Hàm thuần, không I/O, không lưu gì. */
 
+const H = require("./roleplay-filter-hard");
 const MAX_USER = 300;
 const MAX_REPLY = 400;
 
@@ -131,18 +132,25 @@ function checkAux(s) {
   return { ok: true, text };
 }
 
-/* Chế độ 13+: chỉ làm sạch HTML/điều khiển + giới hạn độ dài, KHÔNG lọc nội dung (để phản hồi nhanh, hội thoại tự nhiên) */
+/* Chế độ 13+: làm sạch HTML/điều khiển + giới hạn độ dài + lớp lọc CỨNG tối thiểu (tự hại, tình dục lộ liễu, vũ khí/ma túy/phạm pháp; xem roleplay-filter-hard.js).
+   KHÔNG lọc chửi thề nhẹ / chủ đề đời thường để hội thoại tự nhiên. */
+function liteHit(text) {
+  const n = norm(text), sq = squash(n);
+  return selfHit(text, n, sq) ? "selfharm" : H.hit(text, n, sq);
+}
 function checkInputLite(s) {
   if (typeof s !== "string") return { ok: false, kind: "empty" };
   if (s.length > MAX_USER * 2) return { ok: false, kind: "too_long" };
   const { text } = sanitize(s);
   if (!text) return { ok: false, kind: "empty" };
   if (text.length > MAX_USER) return { ok: false, kind: "too_long" };
-  return { ok: true, text };
+  const k = liteHit(text);
+  return k ? { ok: false, kind: k } : { ok: true, text };
 }
 const checkOutputLite = (s) => {
   const { text } = sanitize(s);
-  return text ? { ok: true, text } : { ok: false, kind: "empty" };
+  if (!text) return { ok: false, kind: "empty" };
+  return H.hit(text, norm(text), squash(norm(text))) ? { ok: false, kind: "unsafe" } : { ok: true, text };
 };
 
 /* câu thay thế an toàn, kéo người học về bối cảnh (không gọi LLM) */
@@ -156,6 +164,8 @@ const REDIRECT = {
   email: "Please don't share links or accounts. Let's keep practising here.",
   phone: "Please don't share phone numbers. Let's keep practising here.",
   html: "I can only read plain words. Could you say that again?",
+  sexual: "I'll skip that one. Let's talk about something else: what did you do today?",
+  danger: "I can't help with that. Let's talk about something else: what are you into these days?",
 };
 const REDIRECT_VI = {
   default: "Mình quay lại tình huống nhé.",
@@ -167,6 +177,8 @@ const REDIRECT_VI = {
   email: "Đừng gửi liên kết hay tài khoản; mình luyện tiếp nhé.",
   phone: "Đừng chia sẻ số điện thoại thật; mình luyện tiếp nhé.",
   html: "Bạn hãy nhập chữ bình thường nhé.",
+  sexual: "Mình bỏ qua chủ đề này nhé. Mình nói chuyện khác đi.",
+  danger: "Mình không giúp việc này được. Mình nói chuyện khác nhé.",
 };
 function redirect(kind, sceneLine) {
   const base = REDIRECT[kind] || REDIRECT.default;

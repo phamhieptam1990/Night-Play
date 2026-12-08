@@ -20,9 +20,13 @@ const used = () => { try { const v = JSON.parse(localStorage.getItem(UK) || "nul
 const addUsed = (sec) => { try { localStorage.setItem(UK, JSON.stringify({ d: day(), s: used() + Math.max(0, sec) })); } catch (e) {} window.dispatchEvent(new Event("ng-stt-used")); };
 export const minutesLeft = () => Math.max(0, Math.ceil(cap - used() / 60));
 const agreed = () => { try { return localStorage.getItem("ng-stt-consent") === "1"; } catch (e) { return false; } };
-Speech.setCloud({ on: () => mode() === "multi" && canMulti() && !isBroken(), listen: (lang, cb) => listenCloud(lang, cb, post, addUsed) });
+let T = null;   // hàm dịch (lấy khi menu dựng hàng Cách nghe)
+const askConsent = (t) => agreed() || (window.confirm(t) && (localStorage.setItem("ng-stt-consent", "1"), true));
+Speech.setCloud({ on: () => mode() === "multi" && canMulti() && !isBroken(), can: () => canMulti() && !isBroken(),
+  ask: () => { try { return askConsent((T ? T("rp.sttConsent") : "Âm thanh được gửi tới dịch vụ nhận dạng giọng nói (không lưu). Đồng ý?")); } catch (e) { return false; } }, listen: (lang, cb) => listenCloud(lang, cb, post, addUsed) });
 /* onLocked(): mở tờ gói khi chưa có gói */
 export function row(t, onLocked) {
+  T = t;
   const b = el("button", "rp-fs-row rp-as"), ic = el("span", "rp-fs-ic"), lb = el("span", "rp-fs-t", t("rp.sttMode")), v = el("span", "rp-as-v");
   ic.append(glyph("voice", 18));
   b.type = "button";

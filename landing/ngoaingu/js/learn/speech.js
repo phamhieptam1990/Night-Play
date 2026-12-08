@@ -5,7 +5,7 @@ const SR = typeof window !== "undefined" && (window.SpeechRecognition || window.
 /* QUY TẮC: chỉ hiện micro khi trình duyệt có Web Speech API; không có thì ẨN micro (người học gõ chữ). Không dùng nhận dạng chạy trên máy (đã gỡ Whisper). */
 export const nativeOk = () => !!SR;
 export const hasNative = () => !!SR;
-export const canListen = () => !!SR;
+export const canListen = () => !!SR || !!(cloud && cloud.can && cloud.can());   // trình duyệt không có Web Speech (Firefox, webview…): có gói AI thì vẫn nghe bằng bộ nghe đám mây
 export const canSpeak = () => typeof speechSynthesis !== "undefined" && typeof SpeechSynthesisUtterance !== "undefined";
 /* Giọng đọc DÙNG CHUNG với cả site: shared/tts.js (NPTTS) đọc cài đặt của người dùng ở /voice.html (giọng + tốc độ cho en/ja/ko, lưu "np_voice"). Không có NPTTS thì dùng cách cũ. */
 const shared = () => (typeof window !== "undefined" && window.NPTTS) || null;
@@ -47,7 +47,7 @@ let rec = null;
 let cloud = null;
 export const setCloud = (c) => { cloud = c; };
 export function listen(lang, cb) {
-  return cloud && cloud.on() ? cloud.listen(lang, cb) : listenNative(lang, cb);
+  return cloud && (cloud.on() || (!SR && cloud.can && cloud.can() && cloud.ask && cloud.ask())) ? cloud.listen(lang, cb) : listenNative(lang, cb);
 }
 function listenNative(lang, cb) {
   if (!SR) {

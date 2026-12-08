@@ -23,8 +23,8 @@ import { planLine, openPlan, loginThen } from "./rp-plan.js";
 import { stars } from "./rp-stars.js";
 import { expectLang, sttChip } from "./rp-stt-lang.js";
 import * as Speech from "../learn/speech.js";
-import { PERSONAS } from "./rp-persona.js";
-const MAX = 8;
+import { PERSONAS } from "./rp-persona.js"; import { more } from "./rp-more.js";
+const MAX = 60;   // trần chống spam; giới hạn thật là phút (o.limit)
 export function chat(root, o) {
   const { lang, level, sit, t, ui } = o,
     api = o.api || { post, postStream },   // o.api: chế độ cơ bản (rp-local.js) chạy kịch bản kho ngay trong màn gọi
@@ -64,7 +64,8 @@ export function chat(root, o) {
   log.setAttribute("aria-live", "polite");
   ui2.host.append(log);
   box.append(head, ui2.stage, ui2.card, stars());   // stars(): sao lấp lánh rơi làm nền (position:fixed, không chiếm ô lưới)
-  ui2.host.append(ctl);   // ô gõ luôn trong ngăn kéo "Hội thoại": dock luôn 3 cột một hàng (kể cả không có nhận dạng giọng)
+  if (hasMic) ui2.host.append(ctl);   // có mic: ô gõ nằm trong ngăn kéo "Hội thoại"
+  else (box.classList.add("no-mic"), box.append(ctl));   // không có mic: ô gõ + nút gửi ra ngoài màn cho tiện (thẻ micro ẩn, CSS .no-mic)
   const scId = /^[a-z0-9-]{1,32}$/.test(sit.sc || sit.id) ? sit.sc || sit.id : "buddy",
     empty = el("div", "rp-empty");
   ui2.sheet.style.setProperty("--av", "url(/ngoaingu/assets/rp/" + scId + ".svg)");   // avatar linh vật trong bong bóng AI
@@ -91,9 +92,9 @@ export function chat(root, o) {
     if (slot.parentElement && !slot.parentElement.querySelector(".rp-name")) slot.parentElement.appendChild(el("span", "rp-name", personaName));
   } catch (e) {}
   const say = (k, raw) => {
-    const txt = k ? t(k) + (raw ? " (" + raw + ")" : "") : "";   // raw: mã lỗi gốc của trình duyệt, giúp chẩn đoán
-    if (stEl) stEl.textContent = txt;
-    ui2.note(txt);
+    const txt = k ? t(k) + (raw ? " (" + raw + ")" : "") : "", sh = k === "noMic" ? t("noMicShort") : "";   // raw: mã lỗi gốc của trình duyệt; noMic: gọn, bấm mới xổ đủ
+    more(stEl, sh || txt, sh && txt);
+    ui2.note(sh || txt, sh && txt);
   };
   let sttOverride = "";   // người học ép EN/VI bằng nút trên thẻ micro (chỉ trong phiên)
   const lastAi = () => (hist.filter((x) => x.r === "a").pop() || {}).t || "";
@@ -161,7 +162,7 @@ export function chat(root, o) {
     say: (line) => (mood("curious"), sp.say(line)),
     active: () => !busy && !ended && !sp.busy && !voice.inCall && !document.hidden && !ctl.querySelector(".ng-input")?.value,
   });
-  const tapMic = () => (un.text ? submit(un.take(), true) : hasMic ? voice.tap() : (say("noMic"), ui2.open(true)));   // bấm micro hoặc thẻ: đang nói -> gửi cho linh vật; không có micro: mở ô gõ
+  const tapMic = () => (un.text ? submit(un.take(), true) : hasMic ? voice.tap() : (say("noMic"), ctl.querySelector(".ng-input")?.focus()));   // bấm micro hoặc thẻ: đang nói -> gửi cho linh vật; không có micro: mở ô gõ
   ui2.mic.onclick = (e) => (e.stopPropagation(), tapMic()), (ui2.card.onclick = tapMic);
   const sttBtn = ui === "vi" && hasMic && Speech.hasNative() ?    sttChip({ label: t("rp.sttLang"), get: recLang, set: (l) => (sttOverride = l) }) : null;   // nút EN/VI: ép ngôn ngữ nhận dạng giọng nói
   if (sttBtn) ui2.card.appendChild(sttBtn);

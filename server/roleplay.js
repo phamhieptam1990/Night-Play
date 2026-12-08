@@ -87,7 +87,7 @@ module.exports = function install({ route, out, limited, env, ipHash, hmac }, op
   /* bản song ngữ: phần tiếng Việt bọc {vi}…{/vi} (xem roleplay-tags.js) để giọng đọc chọn đúng giọng, không phải đoán */
   const openerOf = (sc, level, ui, persona) => (persona && sc.id === S.FREE ? openerBase(sc, level, ui).replace(/\bBubi\b/g, persona) : openerBase(sc, level, ui));   // câu chào tự do xưng đúng tên linh vật
   const OPENER_VI = false;   // true: lời mở đầu TRÒ CHUYỆN TỰ DO của người mới cũng kèm bản dịch Việt (nghe như "nói Anh rồi dịch" → tắt). Tình huống kịch bản: luôn kèm như cũ
-  const openerBase = (sc, level, ui) => ((OPENER_VI || sc.id !== S.FREE) && ui === "vi" && P.BEGINNER(level) && sc.openerVi ? (sc.openerHead || sc.opener || "Hello!") + " {vi}" + sc.openerVi + "{/vi}" : sc.opener || "Hello! Shall we start?");
+  const openerBase = (sc, level, ui) => (sc.id === S.FREE && sc.openers && !OPENER_VI ? sc.openers[Math.floor(Math.random() * sc.openers.length)] : (OPENER_VI || sc.id !== S.FREE) && ui === "vi" && P.BEGINNER(level) && sc.openerVi ? (sc.openerHead || sc.opener || "Hello!") + " {vi}" + sc.openerVi + "{/vi}" : sc.opener || "Hello! Shall we start?");
 
   /* bộ nhớ người học → đoạn ngắn đưa vào prompt. 13+ có gói AI: bản trên server (xuyên thiết bị). Khách / dưới 13: chỉ bản trên máy do trình duyệt gửi
      (KHÔNG tin: ép lại hình + lọc từng chuỗi bằng ng-memory). Lỗi gì cũng trả rỗng - bộ nhớ không được làm hỏng cuộc trò chuyện. */
@@ -177,7 +177,7 @@ module.exports = function install({ route, out, limited, env, ipHash, hmac }, op
       const mins = Math.max(1, +(minsP ? await minsP : opts.minutesOf ? await opts.minutesOf(headers) : 0) || num("ROLEPLAY_FREE_MINUTES", 10));
       /* người có gói AI: trần NGÀY tính theo TÀI KHOẢN (không đổi theo phiên/máy/IP, đổi thiết bị hay xoá dữ liệu cũng không có thêm phút); người miễn phí: theo mã phiên */
       const uid = await acctP;
-      if (await limited("rp:d:" + (uid ? "u" + uid : who), Math.ceil(mins * num("ROLEPLAY_TURNS_PER_MIN", 2)), 86400000)) return out(429, { fallback: true, error: "time_limit", minutes: mins });
+      if (await limited("rp:d:" + (uid ? "u" + uid : who), Math.ceil(mins * num("ROLEPLAY_TURNS_PER_MIN", 5)), 86400000)) return out(429, { fallback: true, error: "time_limit", minutes: mins });
       if (!(await budget(1))) return fb(out, 503, "budget");
       return null;
     };
