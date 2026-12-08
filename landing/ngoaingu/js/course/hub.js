@@ -16,6 +16,7 @@ export function renderHub(root, S) {
   if (kid) w.append(guide(t(course ? "c.guideHub" : "c.guideSoon")));
   if (course) w.append(continueCard(S));
   w.append(levelMap(S, lv));
+  if (course && course.review === "draft" && lang !== "en") w.append(el("p", "cs-review", t("c.reviewNote")));
   if (course) w.append(unitList(S));
   else w.append(soon(S));
   if (course) w.append(examCard(S));

@@ -1,9 +1,10 @@
 /* Chế độ bài học của giáo viên AI (hoc-thu/?lesson=<id>): nạp bài từ dữ liệu khoá học, nhận diện cụm đã dùng, bọc api gửi kèm {goal, mustUse}.
    Hợp đồng dữ liệu: docs/STATE-NGOAINGU-TRUNG-TAM.md (bài type "ai": goal, mustUse, opener, persona, sit, rubric). */
-const ID = /^([a-z]{2})-([a-z]\d)-u(\d+)-l(\d+)$/;
+import { isCJK, saidCJK } from "./rp-norm.js";
+const ID =/^([a-z]{2})-([a-z]\d)-u(\d+)-l(\d+)$/;
 /* so khớp không phân biệt hoa/thường, bỏ dấu câu và dấu nháy: "What's your name?" ~ "whats your name" (theo ranh giới từ, "at" không khớp "that") */
 export const norm = (s) => " " + String(s || "").toLowerCase().replace(/[‘’`']/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim() + " ";
-export const said = (text, phrase) => norm(text).includes(norm(phrase));
+export const said = (text, phrase) => (isCJK(phrase) ? saidCJK(text, phrase) : norm(text).includes(norm(phrase)));
 /* id → { lesson, unitId, lang, level }; null nếu id lạ / chưa có khoá / không phải bài "ai" */
 export async function load(id) {
   const m = ID.exec(id || "");

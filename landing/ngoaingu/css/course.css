@@ -156,3 +156,12 @@
 
 /* Tiếng Hàn có dấu cách giữa từ: chỉ xuống dòng ở dấu cách (không cắt "입니/다"); từ quá dài vẫn được ngắt */
 [data-course-lang="ko"]{word-break:keep-all;overflow-wrap:anywhere}
+.cs-review {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--np-gold, #b7791f);
+  color: var(--ink2);
+  font-size: 13px;
+  line-height: 1.4;
+}
