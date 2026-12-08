@@ -184,6 +184,12 @@ html .rp-end .ng-actions .ng-btn.go {
   background: #fff;
   box-shadow: 0 8px 22px color-mix(in srgb, var(--k) 45%, transparent);
 }
+/* giao diện tối: dark.css ép chữ trắng cho .ng-btn.go → nền trắng của nút này làm chữ biến mất; dùng nền cam như các nút chính */
+html[data-theme="dark"] .rp-end .ng-actions .ng-btn.go {
+  color: #fff;
+  background: #c9460b;
+  background-image: none;
+}
 html .rp-end .ng-btn:focus-visible {
   outline: 3px solid #fff;
   outline-offset: 3px;

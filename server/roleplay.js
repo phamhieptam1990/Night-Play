@@ -73,7 +73,7 @@ module.exports = function install({ route, out, limited, env, ipHash, hmac }, op
   const sess = createSession({ hmac, limited, env, hash, num, tsVerify: opts.tsVerify });
   sess.install(route, out);
   const whoOf = makeWho(sess, hash);   // khoá hạn mức theo mã phiên, không theo IP (roleplay-who.js)
-  const noSession = async (headers) => { const e = await sess.guard(headers); return e ? out(e === "session" ? 401 : 429, { fallback: true, error: e }) : null; };
+  const noSession = async (headers, kind) => { const e = await sess.guard(headers, kind); return e ? out(e === "session" ? 401 : 429, { fallback: true, error: e }) : null; };
 
   async function budget(units) {
     for (let i = 0; i < units; i++) if (await limited("rp:cap:" + day(), num("ROLEPLAY_DAILY_CAP", 3000), 86400000)) return false;

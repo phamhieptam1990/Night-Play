@@ -53,7 +53,7 @@ module.exports = function install({ route, out, limited, env, hash }, { noSessio
   route("POST", /^\/api\/roleplay\/tts$/, async ({ body, ip, headers }) => {
     const t0 = Date.now(), why = ready();
     if (why) return fb(503, why);
-    const ns = await noSession(headers);
+    const ns = await noSession(headers, "tts");
     if (ns) return ns;
     const lang = body.lang === "vi" ? "vi" : "en";
     const text = strip(String(body.text || "")).replace(/\s+/g, " ").trim().slice(0, MAXC + 1);

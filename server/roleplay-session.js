@@ -63,11 +63,11 @@ module.exports = function createSession({ hmac, limited, env, hash, num, tsVerif
     return { ok: true, id: p[2] };
   }
   /* kiểm một lần gọi AI: có token đúng + chưa quá số lượt của token. Trả null nếu được, hoặc mã lỗi. */
-  async function guard(headers) {
+  async function guard(headers, kind) {   // kind="tts": bộ đếm RIÊNG (mỗi câu đọc là một lần gọi, không được ăn vào 30 lượt trò chuyện của token)
     if (!on()) return null;
     const v = verify(headers && headers["x-rp-session"]);
     if (!v.ok) return "session";
-    if (await limited("rp:s:" + v.id, num("ROLEPLAY_SESSION_CALLS", 30), TOKEN_TTL)) return "session_limit";
+    if (kind === "tts" ? await limited("rp:st:" + v.id, num("ROLEPLAY_SESSION_TTS_CALLS", 400), TOKEN_TTL) : await limited("rp:s:" + v.id, num("ROLEPLAY_SESSION_CALLS", 30), TOKEN_TTL)) return "session_limit";
     return null;
   }
   function install(route, out) {
