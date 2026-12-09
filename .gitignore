@@ -19,3 +19,7 @@ landing/ngoaingu/review/voices-azure/
 tts-server/.venv/
 tts-server/.venv-melo/
 __pycache__/
+
+# tệp trung gian sinh lại được (build-vocab-jlpt/topik work)
+scripts/ngoaingu/vocab-src/ja/work/
+scripts/ngoaingu/vocab-src/ko-topik/work/

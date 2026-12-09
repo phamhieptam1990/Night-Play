@@ -46,7 +46,7 @@ export async function levelView(C, host, pack) {
   host.replaceChildren(hero(pack.icon, T.title, T.hint));
   const idx = await get(pack.dir + "/index.json");
   const chips = el("div", "vcf-lvcards");
-  pack.levels.forEach((l) => {
+  pack.levels.filter((l) => idx.levels[l]).forEach((l) => {
     const info = pack.info(ui, l),
       b = el("button", "vcf-lvcard" + (st.lvl === l ? " on" : ""));
     b.type = "button";
@@ -69,7 +69,8 @@ export async function levelView(C, host, pack) {
     more = el("button", "ng-btn vcf-more", T.more);
   more.type = "button";
   const note = el("p", "ng-hint vcf-draft", T.draft);
-  host.append(chips, inp, note, list, more);
+  const ex = pack.extra ? pack.extra(C, host, pack, () => draw()) : null;
+  host.append(...[chips, ex, inp, note, list, more].filter(Boolean));
   const all = (await Promise.all(idx.levels[st.lvl].shards.map((s) => get(pack.dir + "/" + s.file)))).flat();
   const draw = () => {
     const q = st.q.trim().toLowerCase(),

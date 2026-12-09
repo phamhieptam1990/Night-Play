@@ -39,10 +39,10 @@ Bản này thắng mọi chỗ khác nhau giữa hai plan chi tiết: [PLAN-NGOA
 - [x] A. Khung level-pack.js, CEFR chuyển sang khung (đã thử Chrome thật, 6 cấp + 60 từ; chưa deploy)
 - [x] B0. Xác minh giấy phép Nhật → phương án B (JMdict)
 - [x] B0. Xác minh giấy phép Hàn → phương án A (학습용 어휘, KOGL 1)
-- [ ] B1. Bộ sinh + N5
-- [ ] B1. Bộ sinh + TOPIK 1
-- [ ] C. Bật tab theo ngôn ngữ
-- [ ] D. Kiểm + deploy đợt 1
+- [x] B1. Bộ sinh + N5
+- [x] B1. Bộ sinh + TOPIK 1
+- [x] C. Bật tab theo ngôn ngữ
+- [x] D. Kiểm + deploy đợt 1 (v2026.12.09-3)
 - [ ] E. Các cấp còn lại (Nhật)
 - [ ] E. Các cấp còn lại (Hàn)
 - [ ] F. Ghi công + rà + nối sổ từ

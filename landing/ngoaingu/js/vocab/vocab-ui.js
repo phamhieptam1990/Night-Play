@@ -8,9 +8,13 @@ import { grammarView } from "./grammar-view.js";
 import { gramLibView } from "./gram-lib-view.js";
 import { noteView } from "./vocab-note.js";
 import { cefrView, tx as cefrTx } from "./vocab-cefr.js";
+import { packView, packTitle } from "./level-packs-jako.js";
 import { icon } from "../icons.js";
 import { loader } from "../loader.js";
 import { el } from "./vocab-dom.js";
+/* tab "Theo cấp" theo bộ lọc ngôn ngữ: en/all → CEFR + IELTS, ja → JLPT, ko → TOPIK */
+const LEVEL_TABS = { all: ["cefr", "ielts"], en: ["cefr", "ielts"], ja: ["jlpt"], ko: ["topik"] };
+const LEVEL_ICON = { cefr: "lv-cefr", ielts: "lv-ielts", jlpt: "lv-cefr", topik: "lv-cefr" };
 const FILTERS = [
   ["all", "all"],
   ["en", "EN"],
@@ -51,6 +55,7 @@ export async function mountVocab(root, T, ui, opts) {
     opts.sideHost.appendChild(tabs);
     root.append(view);
   } else root.append(box, chips, tabs, view);
+  const levelLabel = (k) => (k === "jlpt" || k === "topik" ? packTitle(k, ui) : cefrTx(ui)[k]);
   function upChips() {
     chips.replaceChildren();
     FILTERS.forEach(([k, n]) => {
@@ -60,7 +65,7 @@ export async function mountVocab(root, T, ui, opts) {
       if (k !== "all") b.lang = k;
       b.onclick = () => {
         S.filter = k;
-        if ((k === "ja" || k === "ko") && (S.tab === "cefr" || S.tab === "ielts")) (S.tab = "topics"), (S.topic = null);
+        if (/^(cefr|ielts|jlpt|topik)$/.test(S.tab) && LEVEL_TABS[k].indexOf(S.tab) < 0) (S.tab = "topics"), (S.topic = null);
         upChips();
         refresh();
       };
@@ -107,8 +112,7 @@ export async function mountVocab(root, T, ui, opts) {
       S.tab = "gramlib";
       S.topic = null;
     });
-    /* CEFR/IELTS chỉ có dữ liệu tiếng Anh: ẩn khi lọc Nhật/Hàn (làm JLPT/TOPIK: docs/CHECKLIST-VOCAB-JLPT-TOPIK.md) */
-    (S.filter === "ja" || S.filter === "ko" ? [] : [["cefr", "lv-cefr"], ["ielts", "lv-ielts"]]).forEach(([k, ic]) => item(ic, cefrTx(ui)[k], free && S.tab === k, () => ((S.tab = k), (S.topic = null))));
+    LEVEL_TABS[S.filter].forEach((k) => item(LEVEL_ICON[k], levelLabel(k), free && S.tab === k, () => ((S.tab = k), (S.topic = null))));
     tabs.appendChild(el("div", "vp-sep", t("v.topicsLabel")));
     topics.forEach((tp) => {
       const saved = tp.concepts.filter((c) => NB.has(Dict.entryOf(c, "en"))).length;
@@ -132,10 +136,8 @@ export async function mountVocab(root, T, ui, opts) {
       ["notebook", t("v.tabNote", { n: NB.list().length })],
       ["grammar", t("g.tab")],
       ["gramlib", t("gl.tab")],
-      ["cefr", cefrTx(ui).cefr],
-      ["ielts", cefrTx(ui).ielts],
+      ...LEVEL_TABS[S.filter].map((k) => [k, levelLabel(k)]),
     ]
-      .filter(([k]) => !((S.filter === "ja" || S.filter === "ko") && (k === "cefr" || k === "ielts")))
       .forEach(([k, n]) => {
       const b = el("button", "vs-tab" + (S.tab === k && !S.q ? " on" : ""), n);
       b.type = "button";
@@ -171,6 +173,7 @@ export async function mountVocab(root, T, ui, opts) {
     else if (S.tab === "gramlib") gramLibView(C);
     else if (S.tab === "notebook") noteView(C);
     else if (S.tab === "cefr" || S.tab === "ielts") cefrView(C);
+    else if (S.tab === "jlpt" || S.tab === "topik") packView(C);
     else if (S.topic) topicView(C);
     else topicsView(C);
   }
