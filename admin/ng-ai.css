@@ -1,0 +1,28 @@
+/* TAB "AI & TRUY CẬP" của trang admin (admin/ng-ai.js). Dùng biến màu có sẵn của admin/index.html. */
+#v-ngai{display:flex;flex-direction:column;gap:14px;overflow:auto}
+.nga-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nga-bar .field{width:auto;min-width:120px}
+.nga-sites{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.nga-site{padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.nga-site.main{border-color:var(--ink2)}
+.nga-site b{font-size:14px}.nga-site .v{font-size:24px;font-weight:600;line-height:1.25}.nga-site small{color:var(--ink2);font-size:12px}
+.nga-spark{display:flex;align-items:flex-end;gap:2px;height:34px;margin-top:6px}
+.nga-spark i{flex:1;min-width:2px;background:var(--ink2);border-radius:2px 2px 0 0;opacity:.75}
+.nga-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.nga-wrap{overflow-x:auto;overflow-y:hidden;padding-bottom:2px}
+.nga-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.nga-tbl th,.nga-tbl td{text-align:left;padding:8px 10px;border-top:1px solid var(--grid);white-space:nowrap;vertical-align:middle}
+.nga-tbl th{font-weight:500;color:var(--ink2);font-size:12px;border-top:0}
+.nga-tbl td.n{text-align:right;font-variant-numeric:tabular-nums}
+.nga-tbl small{display:block;color:var(--muted);font-size:11.5px;white-space:normal;max-width:220px}
+.nga-st{display:inline-block;padding:2px 8px;border-radius:8px;font-size:12px;border:1px solid var(--grid)}
+.nga-st.bad{color:var(--bad-text);border-color:var(--bad-text)}.nga-st.ok{color:var(--st-good)}
+.nga-act{display:flex;gap:6px;flex-wrap:wrap}.nga-act .btn{min-height:32px;padding:4px 10px;font-size:12px}
+.nga-ai-days{display:flex;align-items:flex-end;gap:3px;height:70px}
+.nga-ai-days i{flex:1;min-width:3px;background:var(--ink2);border-radius:3px 3px 0 0;opacity:.8}
+@media (max-width:760px){
+.nga-wrap{overflow:visible}
+.nga-tbl,.nga-tbl tbody,.nga-tbl tr,.nga-tbl td{display:block;width:auto}.nga-tbl thead{display:none}
+.nga-tbl tr{border-top:1px solid var(--grid);padding:10px 0}.nga-tbl td{border:0;padding:3px 0;white-space:normal;display:flex;justify-content:space-between;gap:12px;text-align:right}
+.nga-tbl td::before{content:attr(data-l);color:var(--ink2);font-size:12px;text-align:left;flex:none}.nga-tbl td:first-child{font-weight:600;text-align:left}.nga-tbl td:first-child::before,.nga-tbl td:last-child::before{content:none}
+.nga-tbl td:first-child{flex-direction:column;gap:0}.nga-tbl small{max-width:none}.nga-act{justify-content:flex-start;padding-top:6px}.nga-bar .field{flex:1;min-height:44px;font-size:16px}.nga-act .btn{min-height:40px}}

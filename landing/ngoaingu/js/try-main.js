@@ -80,7 +80,7 @@ async function latestFirst() {
   };
   /* chế độ cơ bản (AI chưa bật / lỗi / hết lượt): vẫn ở trong màn gọi, tự chạy một tình huống kịch bản của kho (rp-local.js); đổi tình huống qua menu loa */
   /* lý do vào chế độ cơ bản → câu nói rõ cho người học (trước đây âm thầm chuyển, người dùng tưởng AI hỏng) */
-  const WHY = { minutes: "rp.noAiMinutes", time_limit: "rp.noAiMinutes", busy: "rp.noAiBusy", fail: "rp.aiFail" };
+  const WHY = { minutes: "rp.noAiMinutes", time_limit: "rp.noAiMinutes", busy: "rp.noAiBusy", blocked: "rp.noAiBlocked", fail: "rp.aiFail" };
   async function runLocal(c, why) {
     stop();
     const d = await loadScenes(c.lang),
@@ -160,7 +160,7 @@ async function latestFirst() {
           const s = await byId(id);
           s && start({ ...c, sit: applyPersona(s) }, true);
         },
-        onFail: (e) => ((ai = false), runLocal({ ...c, ctl: LS }, e && e.code === "time_limit" ? "time_limit" : e && /rate_limited|session|budget/.test(e.code || "") ? "busy" : "fail")),
+        onFail: (e) => ((ai = false), runLocal({ ...c, ctl: LS }, e && (e.code === "time_limit" || e.code === "blocked") ? e.code : e && /rate_limited|session|budget/.test(e.code || "") ? "busy" : "fail")),
         onDone: LS ? (rep) => LS.done(rep) : (rep, st) => (rep && setLevel(rep.level), report(root, t, c.lang, { ai: rep, lines: st.lines }, c.sit, ui, fresh)),
       });
       LS && LS.mount();

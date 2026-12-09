@@ -373,7 +373,7 @@ route("POST", /^\/api\/restore\/verify$/, async ({ body, ip, headers }) => {
 
 const TZ = "Asia/Ho_Chi_Minh";   // ngày thống kê tính theo giờ Việt Nam
 /* ===== THỐNG KÊ TRUY CẬP (ẩn danh; không lưu IP, UA hay mã định danh lâu dài) ===== */
-const SITES = new Set(["home", "popplay", "cozyplay", "subscribe"]);
+const SITES = new Set(["home", "popplay", "cozyplay", "subscribe", "learn", "ngoaingu"]);   // learn = Học Vui, ngoaingu = Học Vui Ngoại Ngữ (chỉ đếm lượt mở trang)
 const clean = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, n);
 const TODAY = "(now() at time zone $1)::date";
 /* Body: { e: view|play|beat|stop, s: site, g: id game, n: tên game, i: mã phiên chơi (ngẫu nhiên, 1 lần chơi) } */
@@ -1198,7 +1198,9 @@ const ngai = require("./ngai")({ route, out, noTable, db, readToken, deviceVerdi
 const ngMem = require("./ng-memory")({ route, out, noTable, db, readToken, deviceVerdict, bearerOf, ngai });   // bộ nhớ học tập của AI nhập vai (chỉ tóm tắt, gói AI còn hạn; docs/PLAN-NGOAINGU-AI-TRI-NHO-CAM-XUC.md)
 const ngFree = require("./ng-free")({ route, out, limited, db, hmac, env, ipHash, normEmail, validEmail, sendMail, userIdForEmail, signToken, readToken, bearerOf, safeEq, noTable });   // tài khoản miễn phí Ngoại Ngữ (email + OTP): phút free tính theo tài khoản, NG_FREE=on mới bật
 require("./ng-sync")({ route, out, limited, db, ipHash, noTable, ngFree });   // đồng bộ tiến độ Ngoại Ngữ theo tài khoản email (≤200 KB/người; docs/CHECKLIST-NGOAINGU-GIU-CHAN.md mục C)
-require("./roleplay")({ route, out, limited, env, ipHash, hmac }, { minutesOf: ngai.minutesOf, userOf: ngai.userOf, accountOf: async (h) => (await ngai.userOf(h)) || ngFree.freeAccount(h), freeLogin: ngFree.on, memory: ngMem, faq: require("./rp-faq").create({ db, noTable }) });   // AI nhập vai luyện nói (Học thử ngay của Ngoại Ngữ); khoá ANTHROPIC_API_KEY; thiếu khoá hoặc ROLEPLAY_ENABLED=off thì báo fallback
+require("./admin-sites")({ route, out, adminGuard, db, noTable });   // admin: lượt truy cập theo site + lượt AI mỗi ngày
+const aiCtrl = require("./ng-ai-ctrl")({ route, out, limited, adminGuard, db, noTable });   // admin kiểm soát AI theo tài khoản (migration 019)
+require("./roleplay")({ route, out, limited, env, ipHash, hmac }, { aiCtrl, minutesOf: ngai.minutesOf, userOf: ngai.userOf, accountOf: async (h) => (await ngai.userOf(h)) || ngFree.freeAccount(h), freeLogin: ngFree.on, memory: ngMem, faq: require("./rp-faq").create({ db, noTable }) });   // AI nhập vai luyện nói (Học thử ngay của Ngoại Ngữ); khoá ANTHROPIC_API_KEY; thiếu khoá hoặc ROLEPLAY_ENABLED=off thì báo fallback
 require("./ng-course")({ route, out, limited, db, ipHash, noTable, env, ngai, ready: () => !!env("ANTHROPIC_API_KEY", ""), accountOf: async (h) => (await ngai.userOf(h)) || ngFree.freeAccount(h), llm: (a) => require("./roleplay-llm").callClaude({ key: env("ANTHROPIC_API_KEY", ""), ...a }) });   // khoá học: tiến độ, thi cuối cấp, chứng chỉ (docs/API-NG-EXAM.md); thiếu ANTHROPIC_API_KEY thì chấm viết/nói bằng heuristic
 require("./ng-remind")({ route, out, limited, db, hmac, safeEq, env, sendMail, noTable, accountOf: async (h) => (await ngai.userOf(h)) || ngFree.freeAccount(h) });   // nhắc học qua email (NG_REMIND=on; cron gọi /api/ngai/remind/cron kèm NG_REMIND_CRON_SECRET)
 require("./parent-pw")({ route, out, db, limited, ipHash, sendMail, hmac, safeEq, normEmail, validEmail });   // đặt lại mật khẩu phụ huynh bằng mã email

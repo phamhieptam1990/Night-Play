@@ -179,11 +179,15 @@ module.exports = function install({ route, out, limited, env, ipHash, hmac }, op
     const gate = async () => {
       /* hạn mức theo thời gian/ngày: phút (mặc định miễn phí 10; gói trả phí 30/60/120 qua opts.minutesOf(headers)) × số lượt mỗi phút ≈ trần lượt/ngày/IP.
          Trình duyệt tự đếm phút hiển thị; đây là trần cứng ở server nếu client bị xoá/giả. */
-      const mins = Math.max(1, +(minsP ? await minsP : opts.minutesOf ? await opts.minutesOf(headers) : 0) || num("ROLEPLAY_FREE_MINUTES", 10));
+      let mins = Math.max(1, +(minsP ? await minsP : opts.minutesOf ? await opts.minutesOf(headers) : 0) || num("ROLEPLAY_FREE_MINUTES", 10));
       /* người có gói AI: trần NGÀY tính theo TÀI KHOẢN (không đổi theo phiên/máy/IP, đổi thiết bị hay xoá dữ liệu cũng không có thêm phút); người miễn phí: theo mã phiên */
       const uid = await acctP;
+      const ctl = uid && opts.aiCtrl ? await opts.aiCtrl.check(uid) : {};   // admin: chặn / đè số phút theo tài khoản (server/ng-ai-ctrl.js)
+      if (ctl.blocked) { opts.aiCtrl.record(uid, "blocked"); return out(403, { fallback: true, error: "blocked" }); }
+      if (ctl.minutes) mins = ctl.minutes;
       if (await limited("rp:d:" + (uid ? "u" + uid : who), Math.ceil(mins * num("ROLEPLAY_TURNS_PER_MIN", 5)), 86400000)) return out(429, { fallback: true, error: "time_limit", minutes: mins });
       if (!(await budget(1))) return fb(out, 503, "budget");
+      if (uid && opts.aiCtrl) opts.aiCtrl.record(uid, "turns");   // sổ lượt dùng theo tài khoản (admin xem)
       return null;
     };
     const gateP = gate();
@@ -256,7 +260,7 @@ module.exports = function install({ route, out, limited, env, ipHash, hmac }, op
     return out(200, { ...v.value, memory: mem });
   });
   require("./roleplay-vitrans")({ route, out, limited, env }, { noSession, num, log, llm, whoOf, ready });   // bản dịch tiếng Việt dưới phụ đề (gọi riêng sau "done"): roleplay-vitrans.js
-  require("./roleplay-stt")({ route, out, limited, env, hash }, { noSession, num, log, minutesOf: opts.minutesOf, userOf: opts.userOf, stt: opts.stt, whoOf });   // nghe đa ngôn ngữ (Groq Whisper, chỉ người có gói): roleplay-stt.js
+  require("./roleplay-stt")({ route, out, limited, env, hash }, { noSession, num, log, minutesOf: opts.minutesOf, userOf: opts.userOf, stt: opts.stt, whoOf, aiCtrl: opts.aiCtrl });   // nghe đa ngôn ngữ (Groq Whisper, chỉ người có gói): roleplay-stt.js
   require("./roleplay-tts")({ route, out, limited, env, hash }, { noSession, num, log, tts: opts.tts, ttsStream: opts.ttsStream, whoOf });   // giọng đọc (dịch vụ tts-server: Kokoro + VieNeu): roleplay-tts.js
   return { on, available };
 };

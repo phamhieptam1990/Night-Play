@@ -28,7 +28,7 @@ function clean(j) {
   return !t || !/[\p{L}\p{N}]/u.test(t) || JUNK.test(t) ? "" : t.slice(0, 400);
 }
 
-module.exports = function install({ route, out, limited, env, hash }, { noSession, num, log, minutesOf, userOf, stt, whoOf }) {
+module.exports = function install({ route, out, limited, env, hash }, { noSession, num, log, minutesOf, userOf, stt, whoOf, aiCtrl }) {
   const ready = () => (env("STT_ENABLED", "on") === "off" ? "off" : !stt && !env("GROQ_API_KEY", "") ? "no_key" : null);
   const day = () => new Date().toISOString().slice(0, 10);
   const fb = (s, e, x) => out(s, { fallback: true, error: e, ...(x || {}) });
@@ -43,6 +43,7 @@ module.exports = function install({ route, out, limited, env, hash }, { noSessio
     const mins = minutesOf ? await Promise.resolve(minutesOf(headers)).catch(() => 0) : 0;
     const uid = userOf ? await Promise.resolve(userOf(headers)).catch(() => "") : "";
     if (!(mins > 0) || !uid) return fb(402, "need_plan");   // không có gói (hoặc token gói không hợp lệ): không dùng đa ngôn ngữ
+    if (aiCtrl && (await aiCtrl.check(uid)).blocked) { aiCtrl.record(uid, "blocked"); return fb(403, "blocked"); }   // admin chặn tài khoản (server/ng-ai-ctrl.js)
     const mime = Object.hasOwn(EXT, String(body.mime).split(";")[0]) ? String(body.mime).split(";")[0] : "";
     const b64 = typeof body.audio === "string" ? body.audio : "";
     const ms = Math.round(+body.ms);
@@ -57,6 +58,7 @@ module.exports = function install({ route, out, limited, env, hash }, { noSessio
       const audio = Buffer.from(b64, "base64");
       j = stt ? await stt({ audio, mime, lang }) : await groq({ key: env("GROQ_API_KEY", ""), audio, mime, lang });
     } catch (e) { log({ stt: "error", code: String((e && e.code) || (e && e.message) || "err").slice(0, 30), ms: Date.now() - t0 }); return fb(502, "stt_failed"); }
+    if (aiCtrl) aiCtrl.record(uid, "stt");
     const sec = Math.max(0, +j.duration || ms / 1000);
     const extra = Math.ceil(sec / UNIT) - units;   // khai báo thiếu → tính bù (không chặn đoạn này)
     if (extra > 0) await over(uid, extra);

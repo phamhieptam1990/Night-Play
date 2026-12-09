@@ -275,6 +275,7 @@ export function chat(root, o) {
       sp.stop();
       wait(false);
       if (e && e.code === "time_limit") (say("rp.noAiMinutes"), planLim && openPlan({ t, ui, lim: planLim, auto: true }));   // server báo hết lượt trong ngày: nói rõ + mở tờ gói
+      if (e && e.code === "blocked") return say("rp.noAiBlocked");   // admin chặn tài khoản: nói rõ, không thử lại
       if (e && e.code === "login") return loginThen({ t, ui, run: () => ai(userBubble), later: () => retry(userBubble, "rp.loginNeed") });   // hết 3 lượt thử: đăng nhập rồi gửi lại ĐÚNG lượt vừa nói
       if (!hist.length) return voice.destroy(), o.onFail(e);
       retry(userBubble);
