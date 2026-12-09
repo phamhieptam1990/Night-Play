@@ -6,7 +6,7 @@ function speak(){
      không bao giờ để máy đọc từng hình ("chùm nho, chùm nho, chùm nho, dâu tây…"). Hình nằm ở hàng đếm/bảng dưới câu hỏi thì bỏ qua khi đọc. */
   const EMO = /\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*/gu;
   const nameE = e => (window.LearnTypes && LearnTypes.nameOf && LearnTypes.nameOf(e, vi ? "vi" : "en")) || "";
-  const cleanSpeak = html => { let t = String(html).split(/<br\s*\/?>/i).map(x => x.replace(/<[^>]+>/g, "")).filter(x => x.trim() && (/\p{L}/u.test(x.replace(EMO,
+  const cleanSpeak = html => { let t = String(html).replace(/<\/(b|strong|span|i|em)>/gi, " ").replace(/<\/(td|th)>/gi, ", ").replace(/<\/(tr|p|div|li|caption)>/gi, "<br>").split(/<br\s*\/?>/i).map(x => x.replace(/<[^>]+>/g, "")).filter(x => x.trim() && (/\p{L}/u.test(x.replace(EMO,
     "")) || !EMO.test((EMO.lastIndex = 0, x)))).join(". ");   /* bỏ các dòng chỉ có hình (hàng đếm), giữ dòng có chữ (bảng, đề nhiều dòng) */ const seen = {};
     t = t.replace(EMO, e => { if(seen[e]) return ""; seen[e] = 1; return nameE(e) ? " " + nameE(e) + " " : " "; }); return t.replace(/\s\/\s/g, ", ").replace(/\s+/g, " ").trim();
     };
