@@ -20,7 +20,9 @@ export function speak(text, lang, opt) {
   if (!canSpeak() || !text) return false;
   const o = opt || {},
     v = (o.voiceName && (speechSynthesis.getVoices() || []).find((x) => x.name === o.voiceName)) || voiceFor(lang);   // voiceName: giọng máy người học chọn riêng (rp-voice-pick.js)
-  if (!v) return false;
+  /* Chrome Android (vd. Samsung Galaxy A34) thường trả getVoices() RỖNG (danh sách nạp muộn hoặc không lộ giọng của máy) dù máy vẫn đọc được theo mã ngôn ngữ:
+     danh sách rỗng thì cứ đọc theo u.lang (máy tự chọn giọng); chỉ báo "chưa có giọng" khi máy có giọng nhưng KHÔNG có giọng nào cho tiếng này. */
+  if (!v && (speechSynthesis.getVoices() || []).length) return false;
   /* Chrome báo onerror (interrupted / not-allowed / synthesis-failed) THAY cho onend → không bắt thì câu treo tới watchdog: onerror gọi onend đúng một lần.
      Vừa cancel() mà speak() ngay thì Chrome/Safari hay rơi tiếng (shared/tts.js:67) → khi máy đang nói/đang chờ thì trễ ~60 ms. */
   let ended = false;
@@ -31,7 +33,7 @@ export function speak(text, lang, opt) {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = CODE[lang];
-    u.voice = v;
+    if (v) u.voice = v;
     u.rate = (opt && opt.rate) || 0.9;
     if (o.pitch) u.pitch = Math.max(0.5, Math.min(2, o.pitch));
     u.onend = end;

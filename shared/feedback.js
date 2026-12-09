@@ -11,7 +11,7 @@
   var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "/shared/feedback.css"; document.head.appendChild(css);
   var el = function (t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   var btn = el("button", "np-fb-btn"); btn.id = "np-fb-btn"; btn.type = "button"; btn.setAttribute("aria-haspopup", "dialog"); btn.setAttribute("aria-label", T.btn);
-  btn.appendChild(el("b", "", "💬")); btn.appendChild(el("span", "", T.btn));
+  btn.appendChild(el("span", "np-fb-ic", "💬")); btn.appendChild(el("span", "np-fb-tx", T.btn));
   var ov = el("div", "np-fb-ov"), box = el("div", "np-fb-box"); box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", T.h); ov.appendChild(box);
   var kind, ta, ct, hp, msg, go, cnt, log;
   var XI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
@@ -59,7 +59,4 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && ov.classList.contains("on")) close(); });
   if (host) { box.classList.add("inline"); close = function () { build(); ta.focus(); }; build(); host.appendChild(box); return; }
   build(); document.body.append(btn, ov);
-  /* độ rộng khi mở rộng = icon + chữ + đệm hai bên đều nhau (đo theo chữ thật, vi/en khác độ dài) */
-  var fit = function () { var sp = btn.querySelector("span"), prev = sp.style.maxWidth; sp.style.maxWidth = "none"; var w = sp.scrollWidth; sp.style.maxWidth = prev; if (w) btn.style.setProperty("--fbw", (36 - 3 + w + 14) + "px"); };
-  fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
