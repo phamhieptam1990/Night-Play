@@ -35,6 +35,10 @@ if (fs.existsSync(upd)) {
   let sha = ""; try { sha = require("child_process").execSync("git rev-parse --short HEAD", { cwd: path.join(__dirname, ".."), stdio: ["ignore", "pipe", "ignore"] }).toString().trim(); } catch (e) {}
   fs.writeFileSync(upd, 'window.SITE_BUILD = "' + day + '";window.SITE_VER = "' + ver + '";window.SITE_SHA = "' + sha + '";\n' + fs.readFileSync(upd, "utf8"));
 }
+/* Nút Góp ý: scripts/feedback-inject.js. Tắt bằng NO_FEEDBACK=1. */
+if (TARGET !== "admin" && !process.env.NO_FEEDBACK) console.log("Góp ý:", require("./feedback-inject.js").apply(dist), "trang");
+/* SEO cho các trang còn lại (og/twitter/JSON-LD): scripts/seo-pages.js. Tắt bằng NO_SEO=1. */
+if (TARGET !== "admin" && !process.env.NO_SEO) console.log("SEO:", require("./seo-pages.js").apply(dist), "trang");
 let BUILD_ID = "";
 /* Mã bản build: ghi vào dist/version.json và vào đầu shared/offline.js (NP_BUILD) để trang đang mở so sánh và nhắc tải lại khi có bản mới */
 if (TARGET !== "admin") {

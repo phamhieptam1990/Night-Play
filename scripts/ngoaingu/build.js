@@ -3,6 +3,7 @@
 const fs = require("fs"),
   path = require("path");
 const BCT = require("../bct-badge.js");
+const SEO = require("./seo.js");
 const root = path.join(__dirname, "..", "..");
 const dataDir = path.join(root, "landing", "ngoaingu", "data");
 const count = (l) => {
@@ -75,7 +76,7 @@ for (const pg of PAGES) {
       if (!(k in d)) throw new Error("thiếu khoá " + k + " ở " + l);
       return String(d[k]).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
     });
-    const html2 = html.replace(/(<p class="copy">[\s\S]*?<\/p>)/, (m) => m + BCT(l));   // logo Bộ Công Thương dưới dòng ©
+    const html2 = SEO.build(html.replace(/(<p class="copy">[\s\S]*?<\/p>)/, (m) => m + BCT(l)), l, pg);   // logo Bộ Công Thương dưới dòng ©
     const out = path.join(root, pg.out[l]);
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, html2);

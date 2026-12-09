@@ -73,6 +73,9 @@ function serveStatic(req, res, pathname) {
       const tag = `<script>new EventSource("/__reload").onmessage=()=>location.reload()</script>`;
       buf = Buffer.from(String(buf).replace(/<\/body>/i, tag + "</body>"));
     }
+    if (file.endsWith(".html")) {   // bản dev phục vụ từ mã nguồn (không qua build): chèn nút Góp ý như scripts/build.js
+      try { const FI = require("../scripts/feedback-inject.js"), h = String(buf), r = path.relative(STATIC_ROOT, file).split(path.sep).join("/").replace(/^landing\//, ""); if (FI.eligible(r, h)) buf = Buffer.from(FI.inject(h)); } catch (e) {}
+    }
     res.writeHead(200, { "Content-Type": MIME[path.extname(file)] || "application/octet-stream", "Content-Length": buf.length, "X-Content-Type-Options": "nosniff" });   // Content-Length: để âm thanh biết thời lượng + tua được
     res.end(buf);
   });
