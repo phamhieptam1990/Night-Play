@@ -138,6 +138,12 @@ async function limited(key, max, windowMs = 60000) {
   if (Math.random() < 0.02) sweep().catch(() => {});
   return r.count > max;
 }
+/* Số lượt ĐÃ dùng trong khung hiện tại của một khoá giới hạn (không tính thêm). Trả { used, resetMin } để giao diện hiện "còn N lượt". Lỗi/thiếu bảng: used 0. */
+async function peek(key, windowMs = 60000) {
+  const bucket = Math.floor(Date.now() / windowMs), resetMin = Math.max(1, Math.ceil(((bucket + 1) * windowMs - Date.now()) / 60000));
+  try { const { rows: [r] } = await db.query("select count from rate_limits where key = $1 and bucket = $2", [key, bucket]); return { used: r ? r.count : 0, resetMin }; }
+  catch (e) { return { used: 0, resetMin }; }
+}
 async function sweep() {
   await db.query("delete from rate_limits where expires_at < now()");
   await db.query("delete from otps where exp < now()");
@@ -1204,7 +1210,7 @@ require("./feedback")({ route, out, limited, adminGuard, db, noTable, sendMail, 
 const aiCtrl = require("./ng-ai-ctrl")({ route, out, limited, adminGuard, db, noTable });   // admin kiểm soát AI theo tài khoản (migration 019)
 require("./roleplay")({ route, out, limited, env, ipHash, hmac }, { aiCtrl, minutesOf: ngai.minutesOf, userOf: ngai.userOf, accountOf: async (h) => (await ngai.userOf(h)) || ngFree.freeAccount(h), freeLogin: ngFree.on, memory: ngMem, faq: require("./rp-faq").create({ db, noTable }) });   // AI nhập vai luyện nói (Học thử ngay của Ngoại Ngữ); khoá ANTHROPIC_API_KEY; thiếu khoá hoặc ROLEPLAY_ENABLED=off thì báo fallback
 require("./ng-course")({ route, out, limited, db, ipHash, noTable, env, ngai, ready: () => !!env("ANTHROPIC_API_KEY", ""), accountOf: async (h) => (await ngai.userOf(h)) || ngFree.freeAccount(h), llm: (a) => require("./roleplay-llm").callClaude({ key: env("ANTHROPIC_API_KEY", ""), ...a }) });   // khoá học: tiến độ, thi cuối cấp, chứng chỉ (docs/API-NG-EXAM.md); thiếu ANTHROPIC_API_KEY thì chấm viết/nói bằng heuristic
-require("./ng-ielts-writing")({ route, out, limited, env, ready: () => !!env("ANTHROPIC_API_KEY", ""), accountOf: async (h) => (await ngai.userOf(h)) || ngFree.freeAccount(h), llm: (a) => require("./roleplay-llm").callClaude({ key: env("ANTHROPIC_API_KEY", ""), ...a }) });   // chấm bài viết IELTS bằng AI (docs/CHECKLIST-NGOAINGU-LUYEN-THI-MO-RONG.md làn A)
+require("./ng-ielts-writing")({ route, out, limited, peek, env, ready: () => !!env("ANTHROPIC_API_KEY", ""), accountOf: async (h) => (await ngai.userOf(h)) || ngFree.freeAccount(h), llm: (a) => require("./roleplay-llm").callClaude({ key: env("ANTHROPIC_API_KEY", ""), ...a }) });   // chấm bài viết IELTS bằng AI (docs/CHECKLIST-NGOAINGU-LUYEN-THI-MO-RONG.md làn A)
 require("./ng-remind")({ route, out, limited, db, hmac, safeEq, env, sendMail, noTable, accountOf: async (h) => (await ngai.userOf(h)) || ngFree.freeAccount(h) });   // nhắc học qua email (NG_REMIND=on; cron gọi /api/ngai/remind/cron kèm NG_REMIND_CRON_SECRET)
 require("./parent-pw")({ route, out, db, limited, ipHash, sendMail, hmac, safeEq, normEmail, validEmail });   // đặt lại mật khẩu phụ huynh bằng mã email
 require("./ng-codes")({ route, out, limited, hmac, ipHash, adminGuard, noTable, db, readToken, bearerOf, deviceVerdict, issueToken, parsePub, jwkKid, ngai });   // mã sự kiện cấp phút AI Ngoại Ngữ (admin tạo, người học nhập ở khung chat)

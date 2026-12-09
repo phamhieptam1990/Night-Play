@@ -10,6 +10,7 @@ const LEVEL = {
   B1: "B1 level: clear everyday language with some connected sentences; avoid rare idioms.",
   B2: "B2 level: natural fluent language, some abstract topics and opinions; still clear, no heavy slang.",
   C1: "C1 level: fluent, natural language with complex sentences, common idioms and collocations, hedging and nuance (e.g. 'it could be argued', 'I'd say'), abstract and professional topics; no need to simplify, but stay clear and never talk down to the learner.",
+  C2: "C2 level: native-like, precise language: subtle shades of meaning, idioms and figurative language, irony and understatement, formal and informal register switched naturally, rapid and abstract discussion; do not simplify, but stay courteous and clear.",
 };
 const EXAM = {
   IELTS: "IELTS Speaking examiner style at about B2 level: a neutral, polite examiner. Ask a mix of familiar-topic questions, then ones that need opinions, reasons and comparisons. Ask follow-up 'why?' questions and sometimes push for longer, more developed answers. Do not teach during the test; only recast gently.",

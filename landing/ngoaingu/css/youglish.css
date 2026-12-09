@@ -1,0 +1,18 @@
+/* Nút "Nghe người thật nói" (js/vocab/youglish.js) */
+.vc-real { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.vc-real-a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 12px; font-weight: 800; text-decoration: none; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line)); background: color-mix(in srgb, var(--accent) 8%, var(--bg)); }
+.vc-real-a:hover { background: var(--accent); color: var(--on-accent); }
+.vc-real-a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.vc-real-s { font-size: 12px; color: var(--muted); }
+.vc-real-b { cursor: pointer; font-family: inherit; font-size: inherit; }
+.vc-real-b:hover { background: var(--accent); color: var(--on-accent); }
+.vc-yg { flex: 1 1 100%; margin-top: 6px; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: color-mix(in srgb, var(--accent) 5%, var(--bg)); }
+.vc-yg-msg { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+.vc-yg-msg:empty { display: none; }
+.vc-yg-body { display: flex; flex-wrap: wrap; gap: 8px; overflow-x: auto; }
+.vc-yg-w { max-width: 100%; }
+.vc-yg-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.vc-yg-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 12px; font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; color: var(--accent); background: var(--bg); border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.vc-yg-ok { background: var(--accent); color: var(--on-accent); }
+.vc-yg-undo { min-height: 44px; padding: 0 8px; background: none; border: 0; font: inherit; font-size: 12px; color: var(--muted); text-decoration: underline; cursor: pointer; }
+.vc-yg-btn:focus-visible, .vc-yg-undo:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }

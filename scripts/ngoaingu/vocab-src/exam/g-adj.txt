@@ -1,0 +1,95 @@
+absolute||Không dùng "very absolute"; thường "absolutely".|Avoid "very absolute"; use "absolutely".|absolute necessity; absolutely essential; absolute poverty|Clean water is an absolute necessity for health.|Nước sạch là điều tuyệt đối cần thiết cho sức khoẻ.
+accessible|"Accessible to/for".|"Accessible to" people; opposite "inaccessible".|easily accessible; accessible to all; wheelchair accessible|Online courses are accessible to learners worldwide.|Khoá học trực tuyến dễ tiếp cận với người học toàn cầu.
+accurate||Adverb "accurately".|accurate information; highly accurate; accurate data|Journalists must provide accurate information.|Nhà báo phải đưa thông tin chính xác.
+acute||Serious/sharp.|acute shortage; acute pain; acute problem|There is an acute shortage of affordable housing.|Có sự thiếu hụt trầm trọng nhà ở giá rẻ.
+adverse||Formal: harmful.|adverse effect; adverse weather; adverse conditions|Long working hours have adverse effects on health.|Giờ làm việc dài có tác động bất lợi đến sức khoẻ.
+aggressive||Both negative and "assertive".|aggressive behaviour; aggressive marketing; become aggressive|Violent games may make children more aggressive.|Trò chơi bạo lực có thể khiến trẻ hung hăng hơn.
+alarming||Worrying.|alarming rate; alarming increase; alarming trend|Obesity is rising at an alarming rate.|Béo phì đang tăng với tốc độ đáng báo động.
+ambitious|"Ambitious" khác "ambiguous" (mơ hồ).|Don't confuse with "ambiguous".|ambitious plan; highly ambitious; ambitious young people|The government has set ambitious targets for emissions.|Chính phủ đặt mục tiêu giảm khí thải đầy tham vọng.
+ample||Formal: more than enough.|ample opportunity; ample evidence; ample space|Students have ample opportunity to practise speaking.|Học sinh có nhiều cơ hội luyện nói.
+arbitrary||Random.|arbitrary decision; arbitrary rules|Arbitrary rules frustrate employees.|Quy định tuỳ tiện làm nhân viên bực bội.
+beneficial|"Beneficial to/for".|beneficial to; highly beneficial; mutually beneficial|Regular exercise is beneficial to mental health.|Tập thể dục đều đặn có lợi cho sức khoẻ tinh thần.
+bleak||Not promising.|bleak future; bleak outlook; bleak prospects|The outlook for the fishing industry is bleak.|Triển vọng ngành đánh cá ảm đạm.
+chronic||Long-lasting.|chronic disease; chronic shortage; chronic stress|Chronic stress can damage physical health.|Căng thẳng kéo dài có thể tổn hại sức khoẻ thể chất.
+clear-cut||Hyphen.|clear-cut answer; clear-cut case|There is no clear-cut answer to this problem.|Không có câu trả lời rõ ràng cho vấn đề này.
+collective||Group.|collective responsibility; collective effort; collective action|Tackling pollution needs collective effort.|Giải quyết ô nhiễm cần nỗ lực chung.
+compulsory||Opposite optional.|compulsory education; compulsory military service; make compulsory|Compulsory education ends at sixteen in many countries.|Giáo dục bắt buộc kết thúc ở tuổi mười sáu tại nhiều nước.
+concrete||Specific, not abstract.|concrete evidence; concrete steps; concrete example|Governments need to take concrete steps to reduce pollution.|Chính phủ cần thực hiện những bước cụ thể để giảm ô nhiễm.
+consistent||"Consistent with".|consistent with; consistently high; consistent effort|Consistent practice leads to fluency.|Luyện tập đều đặn dẫn đến sự trôi chảy.
+contemporary||Modern; also "of the same time".|contemporary society; contemporary art; contemporary issues|Contemporary society relies heavily on technology.|Xã hội đương đại phụ thuộc nhiều vào công nghệ.
+conventional||Traditional.|conventional methods; conventional wisdom; conventional medicine|Conventional teaching methods may not suit all learners.|Phương pháp dạy truyền thống có thể không hợp mọi người học.
+cost-effective||Hyphen.|cost-effective solution; highly cost-effective|Public transport is a cost-effective way to cut congestion.|Giao thông công cộng là cách tiết kiệm chi phí để giảm ùn tắc.
+critical||"Critical" = quan trọng hoặc phê phán.|critical thinking; critical role; critical of|Critical thinking is a vital skill for students.|Tư duy phản biện là kỹ năng thiết yếu với học sinh.
+decisive||Determining result.|decisive action; decisive factor; play a decisive role|Governments must take decisive action on climate change.|Chính phủ phải hành động quyết liệt về biến đổi khí hậu.
+disadvantaged||Social disadvantage.|disadvantaged groups; disadvantaged backgrounds; socially disadvantaged|Scholarships help students from disadvantaged backgrounds.|Học bổng giúp sinh viên có hoàn cảnh khó khăn.
+disproportionate||Out of proportion.|disproportionate impact; disproportionate share|Poor communities suffer a disproportionate share of pollution.|Cộng đồng nghèo chịu phần ô nhiễm không cân xứng.
+dramatic||Sudden and large.|dramatic increase; dramatic change; dramatic effect|There has been a dramatic increase in online shopping.|Mua sắm trực tuyến tăng đột biến.
+drastic||Extreme measures.|drastic measures; drastic action; drastic change|Drastic measures are needed to reduce emissions.|Cần biện pháp quyết liệt để giảm phát thải.
+durable||Long-lasting.|durable goods; highly durable; durable materials|Durable products reduce waste.|Sản phẩm bền giúp giảm rác thải.
+economic||Khác "economical" (tiết kiệm).|"Economic" = about economy; "economical" = cheap to use.|economic growth; economic development; economic crisis|Economic growth should not come at the expense of nature.|Tăng trưởng kinh tế không nên đánh đổi bằng thiên nhiên.
+effective||Khác "efficient".|"Effective" = works; "efficient" = no waste.|effective way; highly effective; effective measures|Short, regular lessons are more effective than long ones.|Bài học ngắn, đều đặn hiệu quả hơn bài dài.
+eligible||"Eligible for".|eligible for; eligible candidates; be eligible to|Low-income students are eligible for free meals.|Học sinh thu nhập thấp được hưởng bữa ăn miễn phí.
+eminent||Famous and respected.|eminent scientist; eminent professor|Eminent scientists warn about the risks of AI.|Các nhà khoa học danh tiếng cảnh báo rủi ro của AI.
+empirical||Based on observation.|empirical evidence; empirical research|Empirical evidence supports the benefits of reading.|Bằng chứng thực nghiệm ủng hộ lợi ích của việc đọc.
+equivalent||"Equivalent to".|equivalent to; roughly equivalent; equivalent of|A year of study abroad is equivalent to several years at home in language gain.|Một năm du học tương đương nhiều năm ở nhà về tiến bộ ngôn ngữ.
+explicit||Clear and direct.|explicit instruction; explicit content; explicit rules|Explicit rules help students understand expectations.|Quy định rõ ràng giúp học sinh hiểu điều được mong đợi.
+extensive||Large in area/amount.|extensive research; extensive damage; extensive use|Extensive research supports this view.|Nhiều nghiên cứu sâu rộng ủng hộ quan điểm này.
+external||Opposite internal.|external factors; external pressure; external examiner|External factors such as family income affect performance.|Các yếu tố bên ngoài như thu nhập gia đình ảnh hưởng thành tích.
+fair||"Fair" nghĩa công bằng.|fair trade; fair competition; fair share|Everyone deserves a fair chance of success.|Mọi người xứng đáng có cơ hội thành công công bằng.
+fertile||Soil/mind.|fertile land; fertile soil; fertile ground|Fertile land supports high crop yields.|Đất màu mỡ cho năng suất cây trồng cao.
+flexible||"Flexible hours".|flexible working hours; flexible approach; highly flexible|Flexible working hours help parents.|Giờ làm linh hoạt giúp các bậc cha mẹ.
+frequent||Verb has different stress.|frequent travel; frequent use; frequently asked|Frequent exercise reduces illness.|Tập thể dục thường xuyên giảm bệnh tật.
+genuine||"Genuine" khác "generous".|genuine interest; genuine concern; genuine need|Genuine interest in a subject improves learning.|Sự hứng thú thật sự với môn học cải thiện việc học.
+global||"Global" & "worldwide".|global warming; global economy; global issue|Global warming is a pressing issue.|Nóng lên toàn cầu là vấn đề cấp bách.
+gradual||Slow and steady.|gradual change; gradual increase; gradual decline|There has been a gradual increase in life expectancy.|Tuổi thọ tăng dần.
+hazardous||Dangerous.|hazardous waste; hazardous materials; hazardous to health|Hazardous waste must be handled with care.|Chất thải nguy hại phải được xử lý cẩn thận.
+holistic||Whole-person.|holistic approach; holistic education; holistic view|A holistic approach to health includes mind and body.|Cách tiếp cận toàn diện về sức khoẻ gồm cả tinh thần lẫn thể chất.
+hostile||Unfriendly.|hostile environment; hostile attitude|Some workplaces have a hostile environment.|Một số nơi làm việc có môi trường thù địch.
+immense||Very large.|immense pressure; immense benefit; immense value|Students face immense pressure to succeed.|Học sinh chịu áp lực thành công rất lớn.
+immediate||Immediate = ngay.|immediate action; immediate effect; immediate family|Immediate action is needed to reduce plastic waste.|Cần hành động ngay để giảm rác nhựa.
+inclusive||Includes everyone.|inclusive education; inclusive society; inclusive of|Inclusive education benefits all children.|Giáo dục hoà nhập có lợi cho mọi trẻ.
+inherent||Built-in.|inherent risk; inherent in; inherent value|There are inherent risks in any investment.|Mọi khoản đầu tư đều tiềm ẩn rủi ro.
+influential||Adjective.|highly influential; influential figure; influential role|Teachers are influential figures in children's lives.|Giáo viên là nhân vật có ảnh hưởng lớn đến cuộc sống trẻ.
+informal||Opposite formal.|informal learning; informal setting; informal language|Informal learning happens outside the classroom.|Học phi chính quy diễn ra ngoài lớp học.
+innovative||Adjective of innovation.|innovative idea; innovative approach; highly innovative|Innovative companies attract talented staff.|Các công ty đổi mới thu hút nhân tài.
+intense||"Intense" khác "intensive".|intense competition; intense pressure; intense heat|Intense competition drives companies to improve.|Cạnh tranh gay gắt thúc đẩy công ty cải tiến.
+internal||Inside.|internal factors; internal migration; internal affairs|Internal migration has increased urban populations.|Di cư nội địa làm tăng dân số đô thị.
+irrelevant||"Irrelevant to".|irrelevant to; largely irrelevant; become irrelevant|Some school subjects seem irrelevant to modern life.|Một số môn học dường như không liên quan đến đời sống hiện đại.
+legitimate||Valid.|legitimate concern; legitimate reason; legitimate business|Parents have legitimate concerns about online safety.|Phụ huynh có lo ngại chính đáng về an toàn trực tuyến.
+lucrative||Profitable.|lucrative job; lucrative business; highly lucrative|Many graduates seek lucrative careers abroad.|Nhiều sinh viên tốt nghiệp tìm sự nghiệp sinh lợi ở nước ngoài.
+marginal||Small.|marginal increase; marginal benefit; marginal groups|The policy had only a marginal effect.|Chính sách chỉ có tác động nhỏ.
+mutual||Both sides.|mutual respect; mutual benefit; mutual understanding|Mutual understanding reduces conflict.|Hiểu nhau làm giảm xung đột.
+negligible||So small it can be ignored.|negligible impact; negligible effect; negligible amount|The cost of the change is negligible.|Chi phí của sự thay đổi là không đáng kể.
+notorious||Famous for something bad.|notorious for; notorious traffic; notoriously difficult|The city is notorious for its traffic jams.|Thành phố nổi tiếng vì ùn tắc.
+obsolete||Out of date.|become obsolete; obsolete technology; rapidly obsolete|Technology quickly becomes obsolete.|Công nghệ nhanh chóng lỗi thời.
+optimal||Best possible.|optimal conditions; optimal level; optimal use|Sleep is needed for optimal brain function.|Ngủ cần thiết cho não hoạt động tối ưu.
+outdated||One word.|outdated methods; outdated system; become outdated|Outdated teaching methods fail to engage students.|Phương pháp giảng dạy lỗi thời không thu hút học sinh.
+overwhelming||Strong effect.|overwhelming majority; overwhelming evidence; feel overwhelmed|The overwhelming majority of people support recycling.|Đại đa số người dân ủng hộ tái chế.
+persistent||Continuing.|persistent problem; persistent effort; persistent unemployment|Persistent unemployment affects mental health.|Thất nghiệp kéo dài ảnh hưởng sức khoẻ tinh thần.
+practical||"Practical skills".|practical skills; practical experience; practical solution|Practical experience is as valuable as theory.|Kinh nghiệm thực hành quý như lý thuyết.
+primary||Main; "primary school".|primary school; primary cause; primary concern|Cost is the primary concern for most families.|Chi phí là mối quan tâm hàng đầu của hầu hết gia đình.
+profound||Deep.|profound effect; profound impact; profound change|Technology has had a profound effect on education.|Công nghệ có tác động sâu sắc đến giáo dục.
+radical||Extreme change.|radical change; radical reform; radical solution|Radical reform of the tax system is needed.|Cần cải cách triệt để hệ thống thuế.
+reliable||"Reliable source".|reliable source; reliable information; highly reliable|Choose reliable sources of information online.|Hãy chọn nguồn thông tin đáng tin trên mạng.
+remarkable||Notable.|remarkable progress; remarkable achievement; remarkably quickly|The country has made remarkable progress in education.|Quốc gia đạt tiến bộ đáng kể trong giáo dục.
+renewable||"Renewable energy".|renewable energy; renewable resources; renewable sources|Renewable energy will replace fossil fuels.|Năng lượng tái tạo sẽ thay thế nhiên liệu hoá thạch.
+resilient||Can recover.|resilient economy; resilient children; highly resilient|Resilient children cope better with failure.|Trẻ kiên cường đối phó thất bại tốt hơn.
+rigid||Not flexible.|rigid rules; rigid system; rigid structure|Rigid timetables leave little room for creativity.|Thời khoá biểu cứng nhắc ít chỗ cho sáng tạo.
+robust||Strong.|robust economy; robust evidence; robust growth|A robust economy creates jobs.|Nền kinh tế vững mạnh tạo việc làm.
+scarce||Not enough.|scarce resources; become scarce; water is scarce|Fresh water is becoming increasingly scarce.|Nước ngọt ngày càng khan hiếm.
+selective||Careful in choosing.|selective schools; selective attention; highly selective|Highly selective universities admit few applicants.|Các trường đại học tuyển chọn khắt khe nhận ít thí sinh.
+skeptical||British "sceptical".|sceptical about; remain sceptical|Many people remain sceptical about electric cars.|Nhiều người vẫn hoài nghi xe điện.
+sophisticated||Advanced.|sophisticated technology; sophisticated system; highly sophisticated|Sophisticated software detects online fraud.|Phần mềm tinh vi phát hiện gian lận trực tuyến.
+spontaneous||Unplanned.|spontaneous decision; spontaneous reaction|Children learn through spontaneous play.|Trẻ học qua vui chơi tự phát.
+steady||Even and continuous.|steady growth; steady decline; steady progress|Steady progress is better than quick but uneven gains.|Tiến bộ đều đặn tốt hơn tiến nhanh nhưng thất thường.
+stringent||Strict rules.|stringent regulations; stringent measures; stringent standards|Stringent regulations protect consumers.|Quy định nghiêm ngặt bảo vệ người tiêu dùng.
+subtle||Delicate.|subtle difference; subtle change; subtle influence|Advertising has a subtle influence on children.|Quảng cáo có ảnh hưởng tinh vi đến trẻ.
+superficial||Shallow.|superficial knowledge; superficial level; superficial changes|Rote learning leads to superficial knowledge.|Học vẹt dẫn đến kiến thức hời hợt.
+tangible||Real, concrete.|tangible benefits; tangible results; tangible evidence|Exercise brings tangible benefits for health.|Tập thể dục mang lại lợi ích hữu hình cho sức khoẻ.
+temporary||Not permanent.|temporary job; temporary solution; temporary basis|Temporary jobs offer little security.|Việc làm tạm thời ít an toàn.
+thorough||Spelling.|thorough research; thorough understanding; thoroughly examine|A thorough understanding of grammar helps writing.|Hiểu thấu ngữ pháp giúp viết tốt.
+tremendous||Very great.|tremendous impact; tremendous progress; tremendous potential|The internet has had a tremendous impact on education.|Internet đã tác động rất lớn đến giáo dục.
+ubiquitous||Everywhere.|ubiquitous technology; become ubiquitous; ubiquitous presence|Smartphones have become ubiquitous.|Điện thoại thông minh đã có mặt khắp nơi.
+universal||For all.|universal access; universal language; universal healthcare|Universal healthcare ensures care for everyone.|Chăm sóc y tế toàn dân đảm bảo mọi người được chăm sóc.
+vital||Extremely important.|vital role; vital importance; vital for|Sleep is vital for children's development.|Ngủ là thiết yếu cho sự phát triển của trẻ.
+voluntary||Opposite compulsory.|voluntary work; voluntary basis; voluntary organisation|Voluntary work helps people gain experience.|Làm tình nguyện giúp mọi người có kinh nghiệm.

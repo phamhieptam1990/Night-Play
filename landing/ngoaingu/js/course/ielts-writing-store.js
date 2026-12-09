@@ -23,6 +23,11 @@ export async function grade(body) {
     return r.ok ? { ok: true, d: j } : { ok: false, status: r.status, code: j.error || "http", d: j };
   } catch (e) { return { ok: false, status: 0, code: "net" }; }
 }
+/* hạn mức chấm còn lại {limit,left,resetMin} hoặc null (chưa đăng nhập / lỗi) */
+export async function quota() {
+  if (!loggedIn()) return null;
+  try { const r = await fetch("/api/ng/ielts/quota", { headers: authHeaders() }); return r.ok ? await r.json() : null; } catch (e) { return null; }
+}
 export const history = () => (Array.isArray(read(HIST)) ? read(HIST) : []);
 export function addHistory(e) {
   write(HIST, [{ ...e, id: Date.now().toString(36), at: Date.now() }, ...history()].slice(0, 15));

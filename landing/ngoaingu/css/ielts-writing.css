@@ -67,3 +67,10 @@
 .cs-iwlink { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 12px 0; }
 .cs-iwlink small { color: var(--ink2); font-size: 13px; line-height: 1.4; }
 .cs-iwbtn { min-height: 44px; }
+/* hạn mức chấm còn lại (P5-1) */
+.iw-quota { margin: 8px 0 0; font-size: 14px; font-weight: 700; color: var(--ink2); }
+.iw-quota:empty { display: none; }
+.iw-quota.low { color: #b45309; }
+.iw-quota.none { color: #b3261e; }
+html[data-theme="dark"] .iw-quota.low { color: #fbbf24; }
+html[data-theme="dark"] .iw-quota.none { color: #ff8a80; }

@@ -59,7 +59,14 @@ export function openEditor(host, X, task, p, back) {
   count();
   const go = el("button", "ng-btn go iw-go", tt("grade"));
   go.type = "button";
-  const note = el("p", "iw-small", tt("note"));
+  const note = el("p", "iw-small", tt("note")), qt = el("p", "iw-quota");
+  qt.setAttribute("role", "status");
+  const paintQ = (q) => {
+    if (!q) { qt.textContent = ""; qt.className = "iw-quota"; return; }
+    qt.textContent = q.left <= 0 ? tt("quotaNone", { m: q.limit, t: q.resetMin }) : q.left <= 3 ? tt("quotaLow", { n: q.left, m: q.limit }) : tt("quota", { n: q.left, m: q.limit });
+    qt.className = "iw-quota" + (q.left <= 0 ? " none" : q.left <= 3 ? " low" : "");
+  };
+  St.quota().then(paintQ);
   const say = (text, cls) => { msg.textContent = text; msg.className = "iw-msg" + (cls ? " " + cls : ""); };
   async function run() {
     const n = St.words(ta.value);
@@ -74,6 +81,7 @@ export function openEditor(host, X, task, p, back) {
     const essay = ta.value, r = await St.grade({ task, promptId: p.id, essay, ui: X.ui });
     go.disabled = false;
     go.textContent = tt("grade");
+    if (r.d && r.d.quota) paintQ(r.d.quota);
     if (!r.ok) return say(tt(ERR[r.code] || (r.code === "too_short" ? "tooShort" : "err"), { n }), "warn");
     if (r.d.pending) { say(tt("pending"), "warn"); go.textContent = tt("retry"); return; }
     stopTimer();
@@ -82,7 +90,7 @@ export function openEditor(host, X, task, p, back) {
     renderResult(host, tt, r.d, { task, essay, title: p.title }, { again: () => openEditor(host, X, task, p, back), other: back });
   }
   go.onclick = run;
-  w.append(lab, ta, bar, msg, go, note);
+  w.append(lab, ta, bar, msg, go, qt, note);
   host.replaceChildren(w);
   window.scrollTo(0, 0);
 }

@@ -2,6 +2,7 @@
 import { h } from "../retention/dom.js";
 import { mountGoalRing } from "../retention/goal.js";
 import { mountWeekStats } from "../retention/stats.js";
+import { mountXpTree } from "../retention/xp-tree.js";
 import { mountSyncBadge } from "../retention/sync.js";
 import { mountRemindToggle } from "../retention/remind-ui.js";
 import { mountDailyWord, mountWeeklySit } from "../retention/daily.js";
@@ -30,6 +31,7 @@ export async function mountHome(sec, T, ui) {
       return d;
     };
   mountGoalRing(mk("rt-card hm-goal"), T);
+  mountXpTree(mk("rt-card hm-tree"), T);
   grid.append(planCard(P, lang, t), dueCard(P, t));
   const nextHost = mk("hm-nexthost");
   mountWeekStats(mk("rt-card hm-week"), T);

@@ -72,6 +72,14 @@ const obj = () => ({ ta: { band: 6.3, comment: "ok" }, cc: { band: 6, comment: "
   t("không có khoá → pending, không gọi LLM", (await call(U, base)).body.pending === true && T.calls.length === n0);
   T.ready = true; T.limit = true;
   t("vượt hạn mức theo tài khoản → 429", (await call(U, base)).status === 429);
+  console.log("hạn mức còn lại");
+  const qroute = routes.find((r) => r.m === "GET"), qa = await qroute.fn({ m: [], headers: {}, body: {}, ip: "1.1.1.1" }), qb = await qroute.fn({ m: [], headers: U, body: {}, ip: "1.1.1.1" });
+  t("GET quota: chưa đăng nhập → 401", qa.status === 401);
+  t("GET quota: có tài khoản → {limit:12, left:12, resetMin}", qb.status === 200 && qb.body.limit === 12 && qb.body.left === 12 && qb.body.resetMin > 0, JSON.stringify(qb.body));
+  T.limit = true;
+  const q429 = await call(U, base);
+  t("429 kèm quota để giao diện hiện 'hết lượt'", q429.status === 429 && q429.body.quota && q429.body.quota.limit === 12);
+  T.limit = false;
   console.log(`\n${ok} đạt, ${bad} lỗi`);
   console.log(bad ? "✗ có lỗi" : "✓ tất cả đạt");
   process.exit(bad ? 1 : 0);

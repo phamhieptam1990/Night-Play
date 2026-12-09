@@ -11,6 +11,7 @@ const VI = {
   overall: "Band tổng", of9: "trên 9", crit: "Bốn tiêu chí", ta1: "Task Achievement", ta2: "Task Response", cc: "Coherence & Cohesion", lr: "Lexical Resource", gra: "Grammar Range & Accuracy",
   errors: "Lỗi cần sửa", orig: "Bạn viết", fix: "Nên viết", why: "Vì sao", tips: "Cách nâng band", model: "Đoạn viết lại mẫu (khoảng band 8)", yourEssay: "Bài của bạn", showEssay: "Xem lại bài của bạn", again: "Viết lại bài này", other: "Chọn đề khác",
   types: { opinion: "Ý kiến", discussion: "Hai quan điểm", advantage: "Lợi và hại", problem: "Vấn đề và giải pháp", twopart: "Hai câu hỏi", line: "Đường", bar: "Cột", pie: "Tròn", table: "Bảng", process: "Quy trình", map: "Bản đồ" },
+  quota: "Còn {n}/{m} lượt chấm trong giờ này", quotaNone: "Đã hết {m} lượt chấm trong giờ này. Lượt mới sau khoảng {t} phút.", quotaLow: "Chỉ còn {n}/{m} lượt chấm trong giờ này",
   kid: "Mục này dành cho người lớn.",
   lessonBtn: "Chấm bài viết bằng AI (băng điểm IELTS)", lessonHint: "Viết bài đầy đủ rồi nhận band, lỗi cụ thể và bài mẫu ở công cụ chấm IELTS ({t}).",
 };
@@ -25,6 +26,7 @@ const EN = {
   pending: "The AI cannot mark right now (limit reached or busy). Your essay is kept on this device: press Mark again in a few minutes. We never give a fake mark.", retry: "Mark again", prep: "IELTS practice",
   overall: "Overall band", of9: "out of 9", crit: "The four criteria", errors: "Mistakes to fix", orig: "You wrote", fix: "Better", why: "Why", tips: "How to raise your band", model: "Model rewrite (about band 8)", yourEssay: "Your essay", showEssay: "Show your essay", again: "Write this one again", other: "Choose another prompt",
   types: { opinion: "Opinion", discussion: "Discussion", advantage: "Advantages", problem: "Problem-solution", twopart: "Two questions", line: "Line", bar: "Bar", pie: "Pie", table: "Table", process: "Process", map: "Map" },
+  quota: "{n}/{m} marking turns left this hour", quotaNone: "All {m} marking turns for this hour are used. New turns in about {t} min.", quotaLow: "Only {n}/{m} marking turns left this hour",
   kid: "This section is for adults.",
   lessonBtn: "Mark my writing with AI (IELTS band)", lessonHint: "Write a full essay and get a band, specific mistakes and a model in the IELTS marker ({t}).",
 };

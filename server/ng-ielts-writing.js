@@ -63,13 +63,16 @@ function normalize(o) {
 }
 
 module.exports = function install(d) {
-  const { route, out, limited, env } = d, llm = d.llm || null, ready = d.ready || (() => !!llm);
+  const { route, out, limited, env } = d, peek = d.peek || (async () => ({ used: 0, resetMin: 60 })), llm = d.llm || null, ready = d.ready || (() => !!llm);
   const budget = d.budget || (async () => {
     const day = new Date().toISOString().slice(0, 10), cap = Math.max(1, +env("ROLEPLAY_DAILY_CAP", "3000") || 3000);
     return !(await limited("rp:cap:" + day, cap, 86400000));
   });
   const login = async (h) => { try { return (await d.accountOf(h)) || ""; } catch (e) { return ""; } };
 
+  const LIMIT = 12, HOUR = 3600000;   // 12 bài chấm / giờ / tài khoản
+  /* hạn mức còn lại (không tiêu lượt): { limit, left, resetMin } */
+  const quota = async (u) => { const q = await peek("iw:" + u, HOUR); return { limit: LIMIT, left: Math.max(0, LIMIT - q.used), resetMin: q.resetMin }; };
   route("POST", /^\/api\/ng\/ielts\/writing$/, async ({ headers, body }) => {
     const u = await login(headers);
     if (!u) return out(401, { error: "login" });
@@ -81,17 +84,21 @@ module.exports = function install(d) {
     const n = words(essay);
     if (essay.length > MAX_CHARS || n > MAX_WORDS) return out(400, { error: "too_long", words: n, max: MAX_WORDS });
     if (n < HARD_MIN) return out(400, { error: "too_short", words: n, min: MIN[task] });
-    if (await limited("iw:" + u, 12, 3600000)) return out(429, { error: "rate_limited" });
+    if (await limited("iw:" + u, LIMIT, HOUR)) return out(429, { error: "rate_limited", quota: await quota(u) });
     const warn = n < MIN[task] ? { under: true, words: n, min: MIN[task] } : null;
-    if (!llm || !ready() || !(await budget())) return out(200, { pending: true, words: n });   // không có khoá / hết ngân sách: không chấm giả
+    if (!llm || !ready() || !(await budget())) return out(200, { pending: true, words: n, quota: await quota(u) });   // không có khoá / hết ngân sách: không chấm giả
     const vi = b.ui !== "en";
     const system = RUBRIC.replace("{TASK}", task === 1 ? "Task 1" : "Task 2").replace("{TA}", task === 1 ? "Task Achievement (overview, key features, accurate data, comparisons)" : "Task Response (position, ideas, development, all parts of the question answered)")
       .replace("{LEN}", warn ? `The essay has only ${n} words but the minimum is ${MIN[task]}: it is under length, so it cannot score above band 5.5 for the task criterion.` : `The minimum length (${MIN[task]} words) is met.`).replace("{LANG}", vi ? "Vietnamese" : "English");
     const content = `<prompt>${p.prompt}${task === 2 ? "\n" + p.question : ""}</prompt>\n` + (task === 1 ? `<data>\n${describe(p)}\n</data>\n` : "") + `<essay>\n${essay}\n</essay>`;
     try {
       const res = await llm({ kind: "report", system, messages: [{ role: "user", content }], schema: SCHEMA, maxTokens: 3000, timeoutMs: 60000 });
-      return out(200, { ok: true, ...normalize(res && res.obj), words: n, warn, task, promptId: p.id });
-    } catch (e) { return out(200, { pending: true, words: n }); }
+      return out(200, { ok: true, ...normalize(res && res.obj), words: n, warn, task, promptId: p.id, quota: await quota(u) });
+    } catch (e) { return out(200, { pending: true, words: n, quota: await quota(u) }); }
+  });
+  route("GET", /^\/api\/ng\/ielts\/quota$/, async ({ headers }) => {
+    const u = await login(headers);
+    return u ? out(200, await quota(u)) : out(401, { error: "login" });
   });
 };
 module.exports.words = words;

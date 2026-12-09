@@ -1,7 +1,10 @@
 /* "Nghe người thật nói": liên kết ra YouGlish (tab mới) cho từ đang tra. Chỉ truyền từ + ngôn ngữ, không nhúng, không gửi dữ liệu người dùng.
    Ẩn khi chế độ trẻ em (nội dung YouTube không lọc). Giọng máy (nút loa) vẫn là dự phòng. */
+import { embedPanel } from "./youglish-embed.js";
+/* CÔNG TẮC: đặt false để gỡ nút "Xem ngay tại đây" (nhúng widget), chỉ còn liên kết mở tab mới. Dùng nếu YouGlish từ chối cho site có gói trả phí. */
+export const EMBED = false;
 const PATH = { en: "english", ja: "japanese", ko: "korean" };
-const isKid = () => {
+export const isKid = () => {
   try { return localStorage.getItem("ng-rp-age") === "kid"; } catch (e) { return false; }
 };
 export function youglishUrl(w, lang) {
@@ -23,6 +26,14 @@ export function youglishRow(e, t) {
   const s = document.createElement("span");
   s.className = "vc-real-s";
   s.textContent = t("v.real.src");
-  box.append(a, s);
+  const btn = document.createElement("button"),
+    panel = embedPanel(e, t, url, (o) => btn.setAttribute("aria-expanded", String(o)));
+  btn.type = "button";
+  btn.className = "vc-real-a vc-real-b";
+  btn.textContent = t("v.yg.open");
+  btn.setAttribute("aria-expanded", "false");
+  btn.onclick = () => btn.setAttribute("aria-expanded", String(panel.toggle()));
+  if (EMBED) box.append(btn, a, s, panel.el);
+  else box.append(a, s);
   return box;
 }

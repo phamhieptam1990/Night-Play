@@ -1,5 +1,5 @@
 "use strict";
-/* Chấm bài VIẾT và NÓI của thi cuối cấp bằng LLM theo thang CEFR của cấp thi (A1…C1, mặc định A1; dùng chung callClaude của roleplay-llm.js, trần chi phí chung ROLEPLAY_DAILY_CAP).
+/* Chấm bài VIẾT và NÓI của thi cuối cấp bằng LLM theo thang CEFR của cấp thi (A1…C2, mặc định A1; dùng chung callClaude của roleplay-llm.js, trần chi phí chung ROLEPLAY_DAILY_CAP).
    Lỗi / hết ngân sách / thiếu khoá → trả {pending:true} (KHÔNG chấm tạm, KHÔNG cấp chứng chỉ; lượt được lưu để chấm lại). Nội dung người học không bao giờ được coi là lệnh. */
 const core = require("./ng-exam-core");
 
@@ -16,6 +16,7 @@ const RANGE = {
   B1: "B1 range: connected text on familiar topics with reasons, experiences and opinions, a mix of tenses and some linking words (English: present perfect, conditionals 0/1, relative clauses, because/although; Japanese: ～と思います, ～ことがある, conditional ば/たら, passive/causative basics; Korean: -(으)면, -는데, -(으)ㄴ 적이 있다, -기 때문에). 5 = organised, fairly varied language with only slips.",
   B2: "B2 range: clear, detailed, well-organised text; argues a point of view, weighs advantages and disadvantages, uses a good range of vocabulary and complex sentences, appropriate linking (English: conditionals 2/3, passive, reported speech, wish/should have, concession; Japanese: ～ものの, ～に対して, ～わけではない, plain/formal register control; Korean: -(으)ㄹ 뿐만 아니라, -는 반면, -더라도, indirect speech). 5 = fluent, precise, natural with few errors.",
   C1: "C1 range: well-structured, fluent and flexible language for academic, professional and abstract topics; wide vocabulary with collocations and idiomatic expressions, hedging, nuance and register control, cohesive devices, complex and varied structures such as inversion, cleft sentences and nominalisation (English). 5 = sophisticated, precise, natural, easy to follow; occasional slips only.",
+  C2: "C2 range: effortless, precise and flexible command of language across any topic; subtle shades of meaning, idiom and figurative language, convincing rhetoric, elevated or informal register switched at will, complex structures used naturally and sparingly rather than for show. 5 = near-native, nuanced, elegant and fully controlled.",
 };
 const ACC = {
   A1: "how correct and understandable the sentences are (small spelling mistakes are fine at A1). 0 = not understandable.",
@@ -23,6 +24,7 @@ const ACC = {
   B1: "grammatical control and clarity: errors in complex structures are tolerated, but common structures should be mostly right and the meaning always clear. 0 = not understandable.",
   B2: "grammatical control: good accuracy, few errors and none that cause misunderstanding; spelling, punctuation and register are mostly right. Repeated basic errors lower the mark.",
   C1: "high grammatical accuracy and consistency: only rare, non-systematic slips; spelling, punctuation and register must be controlled. Basic errors or unnatural phrasing clearly lower the mark.",
+  C2: "near-flawless accuracy: errors are very rare and do not distract; precise word choice, natural collocation, idiom and register throughout. Any repeated slips or awkward phrasing lower the mark noticeably.",
 };
 const LEVELS = Object.keys(RANGE);
 const rubric = (level) => {

@@ -91,7 +91,7 @@ const wp = p1.writing, goodText = "My name is Lan. I am ten years old. I live in
 
   let sys = "";
   const spy = async ({ system, messages }) => { sys = system; return mock({ messages }); };
-  for (const lv of ["A1", "A2", "B1", "B2", "C1"]) {
+  for (const lv of ["A1", "A2", "B1", "B2", "C1", "C2"]) {
     await gradeOpen({ lang: "en", level: lv, kind: "writing", prompts: wp, answers: { [wp[0].id]: goodText }, llm: spy, budget: async () => true });
     t("prompt chấm đúng cấp " + lv, sys.includes("CEFR level " + lv + " ") && !/\{(LANG|KIND)\}/.test(sys) && (lv === "A1") === sys.includes("do NOT reward advanced language more than A1"));
   }
@@ -147,7 +147,7 @@ async function api() {
   const cheat = (seed, sec) => { const p = core.paper(exam, seed); return { ...solve(sec, true), listening: Object.fromEntries(p.listening.map((x) => [x.id, x.a])), reading: Object.fromEntries(p.reading.map((x) => [x.id, x.a])) }; };
 
   t("chưa đăng nhập → 401", (await call("POST", "/api/ng/exam/start", {}, { lang: "en", level: "A1" })).status === 401);
-  t("đề không tồn tại → 404", (await call("POST", "/api/ng/exam/start", U, { lang: "en", level: "C2" })).status === 404);
+  t("đề không tồn tại → 404", (await call("POST", "/api/ng/exam/start", U, { lang: "en", level: "C3" })).status === 404);
   t("A2 không có gói AI → 402 plan_required", (await call("POST", "/api/ng/exam/start", U, { lang: "en", level: "A2" })).body.error === "plan_required");
   t("A2 có gói AI → 200", (await call("POST", "/api/ng/exam/start", { user: "u5", plan: "ngai30" }, { lang: "en", level: "A2" })).status === 200);
   const st = await call("POST", "/api/ng/exam/start", U, { lang: "en", level: "A1" });

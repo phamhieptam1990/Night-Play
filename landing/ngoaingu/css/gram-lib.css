@@ -1,0 +1,66 @@
+/* Tra ngữ pháp độc lập A1–C2 (js/vocab/gram-lib-*.js). Dùng biến theme sẵn có; chữ nhỏ nhất 13px. */
+.gl-head { display: flex; flex-direction: column; gap: 10px; }
+.gl-head h3 { margin: 0; }
+.gl-find { width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; }
+.gl-find:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.gl-lvls { flex-wrap: wrap; margin: 0; }
+.gl-count { margin: 0; font-size: 14px; color: var(--ink2); }
+.gl-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+@media (min-width: 640px) { .gl-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .gl-grid { grid-template-columns: repeat(3, 1fr); } }
+.gl-card { all: unset; cursor: pointer; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 14px; background: var(--np-card, var(--panel));
+  border: 1px solid var(--np-edge, var(--line)); color: var(--ink); min-height: 44px; }
+.gl-card:hover { border-color: var(--accent); }
+.gl-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.gl-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.gl-name { font-size: 16px; line-height: 1.3; color: var(--ink); }
+.gl-sub { font-size: 14px; color: var(--ink2); line-height: 1.3; }
+.gl-fm { margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--ink2); overflow-wrap: anywhere; }
+.gl-lv { display: inline-block; min-width: 34px; text-align: center; padding: 2px 8px; border-radius: 999px; font-size: 13px; font-weight: 800; color: #fff; background: #4b5563; }
+.gl-lv-A1 { background: #15803d; } .gl-lv-A2 { background: #0f766e; } .gl-lv-B1 { background: #1d4ed8; }
+.gl-lv-B2 { background: #6d28d9; } .gl-lv-C1 { background: #b45309; } .gl-lv-C2 { background: #b91c1c; }
+.gl-pips { display: inline-flex; gap: 4px; }
+.gl-pips i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--line); box-sizing: border-box; }
+.gl-pips i.part { background: color-mix(in srgb, var(--accent) 45%, transparent); border-color: var(--accent); }
+.gl-pips i.full { background: #1f9d55; border-color: #1f9d55; }
+/* trang chi tiết */
+.gl-detail { display: flex; flex-direction: column; gap: 12px; }
+.gl-back { align-self: flex-start; }
+.gl-dh h3 { margin: 6px 0 0; font-size: 22px; color: var(--ink); }
+.gl-en { margin: 2px 0 0; color: var(--ink2); font-size: 15px; }
+.gl-sec { padding: 12px 14px; border-radius: 14px; background: var(--np-card, var(--panel)); border: 1px solid var(--np-edge, var(--line)); }
+.gl-sec h4, .gl-test h4 { margin: 0 0 8px; font-size: 16px; color: var(--ink); }
+.gl-u { margin: 0; line-height: 1.5; color: var(--ink2); font-size: 15px; }
+.gl-ex { margin: 0; }
+.gl-exrow { display: flex; flex-direction: column; gap: 2px; }
+.gl-exact { margin: 2px 0 0 28px; }
+.gl-exrow small { font-size: 14px; }
+.gl-draft { margin: 0; font-size: 13px; color: var(--ink2); }
+.gl-test { padding: 12px 14px; border-radius: 14px; background: var(--np-card, var(--panel)); border: 1px solid var(--np-edge, var(--line)); border-left: 4px solid var(--accent); }
+.gl-hint { margin: 0 0 8px; font-size: 14px; color: var(--ink2); }
+.gl-modes { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 640px) { .gl-modes { grid-template-columns: repeat(3, 1fr); } }
+.gl-mode { all: unset; cursor: pointer; box-sizing: border-box; display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; min-height: 44px; border-radius: 12px; background: var(--panel); border: 2px solid var(--line); color: var(--ink); }
+.gl-mode b { font-size: 17px; } .gl-mode span { font-size: 14px; color: var(--ink2); } .gl-mode small { font-size: 13px; font-weight: 700; color: var(--ink2); }
+.gl-mode:hover { border-color: var(--accent); }
+.gl-mode:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.gl-mode.full { border-color: #1f9d55; }
+.gl-mode-e b { color: #15803d; } .gl-mode-v b { color: #b45309; } .gl-mode-h b { color: #b91c1c; }
+html[data-theme="dark"] .gl-mode-e b { color: #4ade80; } html[data-theme="dark"] .gl-mode-v b { color: #fbbf24; } html[data-theme="dark"] .gl-mode-h b { color: #f87171; }
+/* bài kiểm */
+.gl-quiz { display: grid; gap: 10px; }
+.gl-prog { margin: 0; font-size: 14px; font-weight: 700; color: var(--ink2); }
+.gl-q { padding-left: 48px; }
+.gl-s { display: flex; flex-direction: column; gap: 4px; }
+.gl-tag { align-self: flex-start; font-size: 13px; font-weight: 800; padding: 2px 8px; border-radius: 8px; background: color-mix(in srgb, var(--accent) 14%, var(--panel)); color: var(--ink); }
+.gl-line { font-weight: 800; font-size: 17px; line-height: 1.4; color: var(--ink); }
+.gl-o { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; margin-top: 12px; }
+.gl-o.col1 { grid-template-columns: 1fr; }
+.gl-b.gq-b { white-space: normal; text-align: left; font-size: 15px; padding: 10px 12px; line-height: 1.35; }
+.gl-m { margin: 8px 0 0; font-size: 14px; color: var(--ink2); line-height: 1.4; }
+.gl-m:empty { display: none; }
+.gl-why { font-weight: 600; }
+.gl-end:not(:empty) { padding: 14px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 12%, var(--panel)); border: 1px solid var(--np-edge, var(--line)); text-align: center; display: grid; gap: 8px; }
+.gl-sc { font-size: 18px; color: var(--ink); }
+.gl-act { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+@media (max-width: 480px) { .gl-q { padding-left: 44px; } }

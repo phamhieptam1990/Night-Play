@@ -1,4 +1,4 @@
-/* Màn Trung tâm: chọn tiếng, bản đồ cấp A1-C1, "Học tiếp", danh sách chương (vòng tiến độ + khoá), khu chứng chỉ. */
+/* Màn Trung tâm: chọn tiếng, bản đồ cấp A1-C2, "Học tiếp", danh sách chương (vòng tiến độ + khoá), khu chứng chỉ. */
 import { el, guide, lockIcon } from "./parts.js";
 import { LANGS, LEVELS, loc } from "./data.js";
 import * as Store from "./store.js";

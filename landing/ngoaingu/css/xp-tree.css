@@ -1,0 +1,13 @@
+/* Thẻ "Rạn san hô" (retention/xp-tree.js): hình bên trái, tên giai đoạn + thanh XP bên phải. Dùng biến theme của trang (theo bạn Mực Tí đã chọn). */
+.xt-card { display: flex; align-items: center; gap: 14px; }
+/* nền "nước biển" cố định (sáng) để hình luôn rõ ở cả theme sáng và tối */
+.xt-pic { flex: none; width: 96px; height: 96px; border-radius: 18px; background: linear-gradient(180deg, #d9f1ff, #a8dcf5); border: 1px solid var(--line); overflow: hidden; }
+.xt-art { display: block; width: 100%; height: 100%; }
+.xt-info { flex: 1; min-width: 0; }
+.xt-info h3 { margin: 0 0 2px; font-size: 14px; color: var(--ink2); font-weight: 700; }
+.xt-stage { margin: 0 0 8px; font-size: 20px; font-weight: 900; color: var(--ink); line-height: 1.15; }
+.xt-bar { height: 10px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.xt-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #35c98a, #7c4dff); transition: width 0.4s ease; }
+.xt-hint { margin: 6px 0 0; font-size: 13.5px; color: var(--ink2); }
+@media (max-width: 420px) { .xt-pic { width: 76px; height: 76px; } .xt-stage { font-size: 18px; } }
+@media (prefers-reduced-motion: reduce) { .xt-bar i { transition: none; } }
