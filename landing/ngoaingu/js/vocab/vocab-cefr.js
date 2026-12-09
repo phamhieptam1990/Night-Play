@@ -8,21 +8,21 @@ const TXT = {
   vi: {
     cefr: "Theo cấp CEFR", ielts: "Chủ đề IELTS", hint: "Chọn cấp để xem từ tiếng Anh theo khung CEFR (A1 dễ nhất, C2 khó nhất).",
     ihint: "25 chủ đề IELTS: từ và cụm band 6–8, câu mẫu, ý tưởng và câu mở đoạn cho Speaking/Writing.", words: "từ", items: "mục", find: "Lọc trong cấp này…",
-    more: "Xem thêm", back: "← Chủ đề IELTS", all: "Tất cả", band: "Band", ideas: "Ý tưởng mẫu", openers: "Câu mở đoạn", speaking: "Nói", writing: "Viết",
-    draft: "Bản nháp: nghĩa và ví dụ do AI soạn, đang chờ người rà.", empty: "Không có từ nào khớp.", fail: "Không tải được dữ liệu.", listen: "Nghe",
+    back: "← Chủ đề IELTS", all: "Tất cả", band: "Band", ideas: "Ý tưởng mẫu", openers: "Câu mở đoạn", speaking: "Nói", writing: "Viết",
+    empty: "Không có từ nào khớp.", fail: "Không tải được dữ liệu.", listen: "Nghe",
   },
   en: {
     cefr: "By CEFR level", ielts: "IELTS topics", hint: "Pick a level to browse English words by CEFR (A1 easiest, C2 hardest).",
     ihint: "25 IELTS topics: band 6–8 words and collocations, sample sentences, ideas and paragraph openers for Speaking/Writing.", words: "words", items: "items", find: "Filter this level…",
-    more: "Show more", back: "← IELTS topics", all: "All", band: "Band", ideas: "Sample ideas", openers: "Paragraph openers", speaking: "Speaking", writing: "Writing",
-    draft: "Draft: meanings and examples are AI-written, awaiting human review.", empty: "No matching words.", fail: "Could not load data.", listen: "Listen",
+    back: "← IELTS topics", all: "All", band: "Band", ideas: "Sample ideas", openers: "Paragraph openers", speaking: "Speaking", writing: "Writing",
+    empty: "No matching words.", fail: "Could not load data.", listen: "Listen",
   },
 };
 export const tx = (ui) => TXT[ui === "vi" ? "vi" : "en"];
 const get = LP.get;
 const css = LP.css;
 const hero = LP.hero;
-const st = { lvl: "A1", n: 60, q: "", topic: null, band: 0 };
+const st = { lvl: "A1", page: 0, q: "", topic: null, band: 0 };
 /* bộ CEFR (en): cấu hình cho khung level-pack.js */
 const CEFR = {
   id: "cefr", dir: "en-cefr", levels: ["A1", "A2", "B1", "B2", "C1", "C2"], icon: "lv-cefr", lang: "en", st,
@@ -63,7 +63,7 @@ async function topicDetail(C, host) {
     st.topic = null;
     ieltsView(C, host);
   };
-  host.replaceChildren(back, el("h3", "vs-ttl", d.title[C.ui === "vi" ? "vi" : "en"]), el("p", "ng-hint vcf-draft", T.draft));
+  host.replaceChildren(back, el("h3", "vs-ttl", d.title[C.ui === "vi" ? "vi" : "en"]));
   const chips = el("div", "vs-filters");
   [0, 6, 7, 8].forEach((b) => {
     const c = el("button", "vs-chip" + (st.band === b ? " on" : ""), b ? T.band + " " + b : T.all);

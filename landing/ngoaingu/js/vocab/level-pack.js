@@ -1,9 +1,10 @@
 /* Khung "từ vựng theo cấp" dùng chung: CEFR (en), JLPT (ja), TOPIK (ko). Mỗi bộ là một cấu hình `pack`:
-   { id, dir, levels, icon, lang, st, tx(ui) -> {title,hint,words,find,more,draft,empty,listen}, info(ui,l) -> [tên, mô tả], row(e,ui,pack) -> <li>, match(e,q) }
+   { id, dir, levels, icon, lang, st, tx(ui) -> {title,hint,words,find,more,empty,listen}, info(ui,l) -> [tên, mô tả], row(e,ui,pack) -> <li>, match(e,q) }
    Dữ liệu: data/vocab/<dir>/index.json (+ shard); xem docs/PLAN-NGOAINGU-JLPT-TOPIK-CHOT.md. */
 import { el } from "./vocab-dom.js";
 import { icon } from "../icons.js";
 import * as Speech from "../learn/speech.js";
+import { drawPager } from "../pager.js";
 const D = "/ngoaingu/data/vocab/";
 const cache = {};
 export const get = (p) => cache[p] || (cache[p] = fetch(D + p).then((r) => (r.ok ? r.json() : Promise.reject(r.status))));
@@ -39,6 +40,7 @@ export function row(w, ex, exVi, meta, vi, pack, ui, say) {
   li.append(h, el("div", "vcf-vi", vi), el("div", "vcf-ex", ex), el("div", "vcf-exvi", exVi));
   return li;
 }
+const PAGE = 50;
 export async function levelView(C, host, pack) {
   const { ui } = C,
     T = pack.tx(ui),
@@ -55,7 +57,7 @@ export async function levelView(C, host, pack) {
     b.append(el("b", "vcf-lv", l), el("span", "vcf-lvn", info[0]), el("span", "vcf-lvd", info[1]), el("small", "", idx.levels[l].n + " " + T.words));
     b.onclick = () => {
       st.lvl = l;
-      st.n = 60;
+      st.page = 0;
       levelView(C, host, pack);
     };
     chips.appendChild(b);
@@ -66,27 +68,26 @@ export async function levelView(C, host, pack) {
   inp.setAttribute("aria-label", T.find);
   inp.value = st.q;
   const list = el("ul", "vcf-list"),
-    more = el("button", "ng-btn vcf-more", T.more);
-  more.type = "button";
-  const note = el("p", "ng-hint vcf-draft", T.draft);
+    pager = el("nav", "vcf-pager");
   const ex = pack.extra ? pack.extra(C, host, pack, () => draw()) : null;
-  host.append(...[chips, ex, inp, note, list, more].filter(Boolean));
+  host.append(...[chips, ex, inp, pager, list].filter(Boolean));
   const all = (await Promise.all(idx.levels[st.lvl].shards.map((s) => get(pack.dir + "/" + s.file)))).flat();
-  const draw = () => {
+  const draw = (keepTop) => {
     const q = st.q.trim().toLowerCase(),
-      f = q ? all.filter((e) => pack.match(e, q)) : all;
-    list.replaceChildren(...f.slice(0, st.n).map((e) => pack.row(e, ui, pack)));
+      f = q ? all.filter((e) => pack.match(e, q)) : all,
+      pages = Math.max(1, Math.ceil(f.length / PAGE));
+    st.page = Math.min(st.page || 0, pages - 1);
+    list.replaceChildren(...f.slice(st.page * PAGE, (st.page + 1) * PAGE).map((e) => pack.row(e, ui, pack)));
     if (!f.length) list.appendChild(el("li", "ng-hint", T.empty));
-    more.hidden = f.length <= st.n;
-    more.textContent = T.more + " (" + Math.min(60, f.length - st.n) + "+)";
+    drawPager(pager, st.page, pages, ui, (n) => {
+      st.page = n;
+      draw();
+      pager.scrollIntoView({ block: "start", behavior: "smooth" });
+    });
   };
   inp.oninput = () => {
     st.q = inp.value;
-    st.n = 60;
-    draw();
-  };
-  more.onclick = () => {
-    st.n += 60;
+    st.page = 0;
     draw();
   };
   draw();

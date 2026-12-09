@@ -4,18 +4,18 @@ import { el } from "./vocab-dom.js";
 import * as LP from "./level-pack.js";
 const T2 = (vi, en) => (ui) => (ui === "vi" ? vi : en);
 const COMMON = {
-  vi: { words: "từ", find: "Lọc trong cấp này…", more: "Xem thêm", empty: "Không có từ nào khớp.", listen: "Nghe", fail: "Không tải được dữ liệu." },
-  en: { words: "words", find: "Filter this level…", more: "Show more", empty: "No matching words.", listen: "Listen", fail: "Could not load data." },
+  vi: { words: "từ", find: "Lọc trong cấp này…", empty: "Không có từ nào khớp.", listen: "Nghe", fail: "Không tải được dữ liệu." },
+  en: { words: "words", find: "Filter this level…", empty: "No matching words.", listen: "Listen", fail: "Could not load data." },
 };
 const LANG = { vi: "vi", en: "en" };
 const TXT = {
   jlpt: {
-    vi: { title: "Theo cấp JLPT", hint: "Từ tiếng Nhật theo cấp tham khảo N5 (dễ nhất) đến N1. Cấp là ước lượng theo tần suất, không phải danh sách chính thức của JLPT.", draft: "Bản nháp: nghĩa, ví dụ và furigana do AI soạn, đang chờ người bản ngữ rà.", furi: "Furigana", romaji: "Romaji" },
-    en: { title: "By JLPT level", hint: "Japanese words by reference level N5 (easiest) to N1. Levels are frequency-based estimates, not the official JLPT list.", draft: "Draft: meanings, examples and furigana are AI-written, awaiting native review.", furi: "Furigana", romaji: "Romaji" },
+    vi: { title: "Theo cấp JLPT", hint: "Từ tiếng Nhật theo cấp tham khảo N5 (dễ nhất) đến N1. Cấp là ước lượng theo tần suất, không phải danh sách chính thức của JLPT.", furi: "Furigana", romaji: "Romaji" },
+    en: { title: "By JLPT level", hint: "Japanese words by reference level N5 (easiest) to N1. Levels are frequency-based estimates, not the official JLPT list.", furi: "Furigana", romaji: "Romaji" },
   },
   topik: {
-    vi: { title: "Theo cấp TOPIK", hint: "Từ tiếng Hàn theo cấp tham khảo TOPIK 1 (dễ nhất) đến 6. Cấp là ước lượng theo danh sách của Viện Quốc ngữ, không phải danh sách chính thức của kỳ thi.", draft: "Bản nháp: nghĩa và ví dụ do AI soạn, đang chờ người bản ngữ rà." },
-    en: { title: "By TOPIK level", hint: "Korean words by reference level TOPIK 1 (easiest) to 6. Levels are estimates based on the National Institute of Korean Language list, not the official exam list.", draft: "Draft: meanings and examples are AI-written, awaiting native review." },
+    vi: { title: "Theo cấp TOPIK", hint: "Từ tiếng Hàn theo cấp tham khảo TOPIK 1 (dễ nhất) đến 6. Cấp là ước lượng theo danh sách của Viện Quốc ngữ, không phải danh sách chính thức của kỳ thi." },
+    en: { title: "By TOPIK level", hint: "Korean words by reference level TOPIK 1 (easiest) to 6. Levels are estimates based on the National Institute of Korean Language list, not the official exam list." },
   },
 };
 export const packTitle = (k, ui) => TXT[k][LANG[ui] || "en"].title;
@@ -50,7 +50,7 @@ const KINFO = {
 };
 const opt = { furi: true, ro: false };
 const JLPT = {
-  id: "jlpt", dir: "ja-jlpt", levels: ["N5", "N4", "N3", "N2", "N1"], icon: "lv-cefr", lang: "ja", st: { lvl: "N5", n: 60, q: "" },
+  id: "jlpt", dir: "ja-jlpt", levels: ["N5", "N4", "N3", "N2", "N1"], icon: "lv-cefr", lang: "ja", st: { lvl: "N5", page: 0, q: "" },
   tx: tx("jlpt"),
   info: (ui, l) => JINFO[l](ui),
   match: (e, q) => [e.w, e.r, e.ro].some((s) => s && s.toLowerCase().indexOf(q) === 0) || e.vi.toLowerCase().indexOf(q) >= 0,
@@ -75,7 +75,7 @@ const JLPT = {
   },
 };
 const TOPIK = {
-  id: "topik", dir: "ko-topik", levels: ["1", "2", "3", "4", "5", "6"], icon: "lv-cefr", lang: "ko", st: { lvl: "1", n: 60, q: "" },
+  id: "topik", dir: "ko-topik", levels: ["1", "2", "3", "4", "5", "6"], icon: "lv-cefr", lang: "ko", st: { lvl: "1", page: 0, q: "" },
   tx: tx("topik"),
   info: (ui, l) => KINFO[l](ui),
   match: (e, q) => [e.w, e.rom, e.hanja].some((s) => s && s.toLowerCase().indexOf(q) === 0) || e.vi.toLowerCase().indexOf(q) >= 0,

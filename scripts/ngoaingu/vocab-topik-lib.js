@@ -10,8 +10,7 @@ const ROOT = path.join(__dirname, "..", ".."),
   OUT = path.join(ROOT, "landing", "ngoaingu", "data", "vocab", "ko-topik");
 const LEVELS = ["1", "2", "3", "4", "5", "6"];
 /* mức nguồn -> các cấp; cấp đầu của mỗi mức lấy N từ tần suất cao nhất, cấp sau lấy phần còn lại (cấp 2 = phần còn lại mức A) */
-const SPLIT = { A: { first: "1", n: 700, rest: "2" }, B: { first: "3", frac: 0.5, rest: "4" }, C: { first: "5", frac: 0.55, rest: "6" } };
-const QUOTA = { 1: 700 };
+const QUOTA = { 1: 700, 2: 1000, 3: 1000, 4: 1000, 5: 1000, 6: 900 };
 const POSMAP = { 명: "noun", 의: "noun", 동: "verb", 형: "adj", 부: "adv", 대: "pron", 수: "num", 관: "det", 감: "intj", 불: "conj" };
 const clean = (w) => w.replace(/\d+$/, "");
 const hanjaOf = (s) => (/^[一-鿿]+-?$/.test(s || "") ? s.replace("-", "") : "");
@@ -40,13 +39,16 @@ function glossIndex() {
 function pickWords(lvls) {
   const all = readList(),
     out = [];
-  for (const band of ["A", "B", "C"]) {
-    const sp = SPLIT[band],
-      pool = all.filter((x) => x.band === band).sort((a, b) => a.rank - b.rank || (a.w < b.w ? -1 : 1)),
-      n = sp.n || Math.round(pool.length * sp.frac);
-    pool.forEach((x, i) => out.push({ ...x, lvl: i < n ? sp.first : sp.rest, rom: romanize(x.w) }));
-  }
-  return out.filter((x) => !lvls || lvls.includes(x.lvl)).sort((a, b) => LEVELS.indexOf(a.lvl) - LEVELS.indexOf(b.lvl) || a.rank - b.rank);
+  /* nối mức A, B, C (mỗi mức theo hạng tần suất) rồi cắt tuần tự theo QUOTA; cấp cuối nhận phần còn lại -> độ khó tăng đều */
+  const seq = [];
+  for (const band of ["A", "B", "C"]) seq.push(...all.filter((x) => x.band === band).sort((a, b) => a.rank - b.rank || (a.w < b.w ? -1 : 1)));
+  let i = 0;
+  LEVELS.forEach((lv, k) => {
+    const n = k === LEVELS.length - 1 ? seq.length - i : QUOTA[lv];
+    seq.slice(i, i + n).forEach((x) => out.push({ ...x, lvl: lv, rom: romanize(x.w) }));
+    i += n;
+  });
+  return out.filter((x) => !lvls || lvls.includes(x.lvl));
 }
 /* nghĩa soạn mới: vocab-src/ko-topik/vi/*.tsv (từ \t loại từ \t nghĩa Việt \t câu ví dụ \t dịch câu) */
 function authored() {

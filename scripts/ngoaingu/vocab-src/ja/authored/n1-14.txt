@@ -1,0 +1,100 @@
+記者@@きしゃ@@phóng viên, nhà báo@@{記者|きしゃ}は{事件|じけん}の{真相|しんそう}を{追|お}って{取材|しゅざい}を{続|つづ}けた。@@Phóng viên tiếp tục đưa tin để lần theo sự thật vụ việc.
+記録@@きろく@@ghi chép; kỷ lục@@{彼|かれ}は{百|ひゃく}メートル{走|そう}で{大会|たいかい}{新記録|しんきろく}を{出|だ}した。@@Anh ấy lập kỷ lục mới của giải ở nội dung chạy một trăm mét.
+議員@@ぎいん@@nghị sĩ, đại biểu@@{彼|かれ}は{三期|さんき}{連続|れんぞく}で{市議会|しぎかい}{議員|ぎいん}を{務|つと}めている。@@Ông ấy giữ chức hội đồng thành phố ba nhiệm kỳ liên tiếp.
+議会@@ぎかい@@quốc hội, nghị viện@@{予算案|よさんあん}は{議会|ぎかい}で{可決|かけつ}された。@@Dự toán ngân sách đã được thông qua tại nghị viện.
+金利@@きんり@@lãi suất@@{中央銀行|ちゅうおうぎんこう}が{金利|きんり}を{引|ひ}き{上|あ}げると{発表|はっぴょう}した。@@Ngân hàng trung ương thông báo sẽ tăng lãi suất.
+軍事@@ぐんじ@@quân sự@@{両国|りょうこく}の{軍事|ぐんじ}{衝突|しょうとつ}を{避|さ}けるために{交渉|こうしょう}が{行|おこな}われた。@@Đàm phán được tiến hành để tránh xung đột quân sự giữa hai nước.
+景気@@けいき@@tình hình kinh tế@@{景気|けいき}が{回復|かいふく}して、{求人|きゅうじん}が{増|ふ}えてきた。@@Kinh tế phục hồi nên tin tuyển dụng tăng lên.
+決議@@けつぎ@@nghị quyết@@{総会|そうかい}で{決議|けつぎ}が{採択|さいたく}された。@@Nghị quyết đã được thông qua tại đại hội.
+結果@@けっか@@kết quả@@{努力|どりょく}の{結果|けっか}、{志望|しぼう}{校|こう}に{合格|ごうかく}した。@@Nhờ kết quả nỗ lực, tôi đã đỗ trường mình mong muốn.
+見方@@みかた@@cách nhìn, quan điểm@@{物事|ものごと}は{見方|みかた}によって{全|まった}く{違|ちが}って{見|み}える。@@Sự việc nhìn theo cách khác nhau sẽ thấy hoàn toàn khác.
+現場@@げんば@@hiện trường@@{警察|けいさつ}は{事件|じけん}の{現場|げんば}を{封鎖|ふうさ}した。@@Cảnh sát đã phong tỏa hiện trường vụ án.
+現地@@げんち@@tại chỗ, địa phương@@{記者|きしゃ}が{現地|げんち}から{被害|ひがい}の{状況|じょうきょう}を{伝|つた}えた。@@Phóng viên đưa tin từ hiện trường về tình hình thiệt hại.
+言葉@@ことば@@lời nói, từ ngữ@@{彼|かれ}の{優|やさ}しい{言葉|ことば}に{救|すく}われた。@@Tôi được cứu rỗi bởi những lời nói dịu dàng của anh ấy.
+個人@@こじん@@cá nhân@@{個人|こじん}{情報|じょうほう}の{取|と}り{扱|あつか}いには{十分|じゅうぶん}な{注意|ちゅうい}が{必要|ひつよう}だ。@@Việc xử lý thông tin cá nhân cần hết sức chú ý.
+午前@@ごぜん@@buổi sáng, trước 12 giờ@@{会議|かいぎ}は{午前|ごぜん}{九|く}{時|じ}に{始|はじ}まる。@@Cuộc họp bắt đầu lúc chín giờ sáng.
+候補@@こうほ@@ứng cử viên, ứng viên@@{彼|かれ}は{次期|じき}{社長|しゃちょう}の{有力|ゆうりょく}{候補|こうほ}と{見|み}られている。@@Anh ấy được xem là ứng viên sáng giá cho vị trí giám đốc kế nhiệm.
+効果@@こうか@@hiệu quả@@この{薬|くすり}は{飲|の}んですぐに{効果|こうか}が{現|あらわ}れる。@@Thuốc này uống xong là có hiệu quả ngay.
+合意@@ごうい@@đồng thuận, thỏa thuận@@{両者|りょうしゃ}は{長|なが}い{協議|きょうぎ}の{末|すえ}、{合意|ごうい}に{達|たっ}した。@@Hai bên đã đạt được thỏa thuận sau thời gian dài thương lượng.
+国家@@こっか@@quốc gia@@{国家|こっか}の{安全|あんぜん}を{守|まも}ることは{政府|せいふ}の{重要|じゅうよう}な{責任|せきにん}だ。@@Bảo vệ an ninh quốc gia là trách nhiệm quan trọng của chính phủ.
+今後@@こんご@@từ nay về sau@@{今後|こんご}の{課題|かだい}について、{関係者|かんけいしゃ}で{話|はな}し{合|あ}った。@@Những người liên quan đã bàn bạc về các vấn đề sắp tới.
+参加@@さんか@@tham gia@@{彼|かれ}はボランティア{活動|かつどう}に{積極的|せっきょくてき}に{参加|さんか}している。@@Anh ấy tích cực tham gia hoạt động tình nguyện.
+姿勢@@しせい@@tư thế; thái độ@@{長時間|ちょうじかん}{悪|わる}い{姿勢|しせい}で{座|すわ}ると{腰|こし}を{痛|いた}める。@@Ngồi lâu với tư thế xấu sẽ làm đau lưng.
+子供@@こども@@trẻ em@@{子供|こども}の{成長|せいちょう}は{親|おや}にとって{何|なに}よりの{喜|よろこ}びだ。@@Sự trưởng thành của con là niềm vui lớn nhất với cha mẹ.
+市内@@しない@@trong thành phố@@{市内|しない}の{観光|かんこう}はバスで{回|まわ}るのが{便利|べんり}だ。@@Tham quan trong thành phố thì đi vòng bằng xe buýt là tiện.
+市民@@しみん@@thị dân, công dân@@{市民|しみん}の{声|こえ}を{反映|はんえい}した{政策|せいさく}が{求|もと}められている。@@Chính sách phản ánh tiếng nói của người dân đang được mong đợi.
+指導@@しどう@@hướng dẫn, chỉ đạo@@{先生|せんせい}の{丁寧|ていねい}な{指導|しどう}のおかげで、{論文|ろんぶん}が{完成|かんせい}した。@@Nhờ sự hướng dẫn tận tình của thầy mà luận văn đã hoàn thành.
+支援@@しえん@@hỗ trợ, chi viện@@{被災地|ひさいち}への{支援|しえん}{物資|ぶっし}が{届|とど}けられた。@@Hàng cứu trợ đã được gửi đến vùng bị thiên tai.
+施設@@しせつ@@cơ sở, công trình@@この{町|まち}には{高齢者|こうれいしゃ}{向|む}けの{施設|しせつ}が{多|おお}い。@@Thị trấn này có nhiều cơ sở dành cho người cao tuổi.
+資金@@しきん@@vốn, nguồn tiền@@{新|あたら}しい{事業|じぎょう}を{始|はじ}めるための{資金|しきん}を{集|あつ}めている。@@Tôi đang huy động vốn để bắt đầu công việc kinh doanh mới.
+事件@@じけん@@vụ án, sự việc@@{町|まち}で{起|お}きた{事件|じけん}は{大|おお}きく{報道|ほうどう}された。@@Vụ việc xảy ra trong thị trấn được đưa tin rộng rãi.
+事実@@じじつ@@sự thật@@{彼|かれ}の{主張|しゅちょう}が{事実|じじつ}かどうか{確|たし}かめる{必要|ひつよう}がある。@@Cần xác minh xem lời khẳng định của anh ta có phải sự thật không.
+時代@@じだい@@thời đại@@{時代|じだい}の{変化|へんか}に{合|あ}わせて、{会社|かいしゃ}も{変|か}わらなければならない。@@Theo sự thay đổi của thời đại, công ty cũng phải thay đổi.
+自身@@じしん@@bản thân@@{自分自身|じぶんじしん}を{信|しん}じることが{成功|せいこう}への{第一歩|だいいっぽ}だ。@@Tin vào chính bản thân là bước đầu tiên dẫn đến thành công.
+自然@@しぜん@@thiên nhiên, tự nhiên@@{豊|ゆた}かな{自然|しぜん}を{守|まも}るための{活動|かつどう}が{広|ひろ}がっている。@@Các hoạt động bảo vệ thiên nhiên phong phú đang lan rộng.
+自宅@@じたく@@nhà riêng@@{彼|かれ}は{感染|かんせん}を{防|ふせ}ぐために{自宅|じたく}で{待機|たいき}している。@@Anh ấy ở nhà chờ để tránh lây nhiễm.
+自分@@じぶん@@bản thân, mình@@{自分|じぶん}で{決|き}めたことは、{最後|さいご}までやり{通|とお}すべきだ。@@Việc tự mình quyết định thì nên làm đến cùng.
+自由@@じゆう@@tự do@@{表現|ひょうげん}の{自由|じゆう}は{民主主義|みんしゅしゅぎ}の{基本|きほん}だ。@@Tự do biểu đạt là nền tảng của dân chủ.
+実施@@じっし@@thực thi, tiến hành@@{新|あたら}しい{制度|せいど}は{来月|らいげつ}から{実施|じっし}される。@@Chế độ mới sẽ được thực thi từ tháng sau.
+書記@@しょき@@thư ký, người ghi chép@@{会議|かいぎ}の{書記|しょき}を{務|つと}めて、{議事録|ぎじろく}を{作成|さくせい}した。@@Tôi làm thư ký cuộc họp và soạn biên bản.
+女子@@じょし@@nữ, con gái@@{女子|じょし}サッカーの{試合|しあい}に{大勢|おおぜい}の{観客|かんきゃく}が{集|あつ}まった。@@Rất đông khán giả đã tụ tập xem trận bóng đá nữ.
+場所@@ばしょ@@nơi chốn, địa điểm@@{集合|しゅうごう}{場所|ばしょ}を{間違|まちが}えて、{全員|ぜんいん}を{待|ま}たせてしまった。@@Tôi nhầm địa điểm tập trung nên để mọi người phải chờ.
+審議@@しんぎ@@thẩm nghị, xem xét@@{法案|ほうあん}は{委員会|いいんかい}で{慎重|しんちょう}に{審議|しんぎ}された。@@Dự luật đã được xem xét thận trọng tại ủy ban.
+人気@@にんき@@được ưa chuộng@@この{店|みせ}は{地元|じもと}でも{人気|にんき}の{高|たか}いレストランだ。@@Quán này là nhà hàng được ưa chuộng ngay cả ở địa phương.
+世界@@せかい@@thế giới@@{彼|かれ}の{作品|さくひん}は{世界|せかい}の{多|おお}くの{国|くに}で{翻訳|ほんやく}されている。@@Tác phẩm của ông được dịch ở nhiều nước trên thế giới.
+制度@@せいど@@chế độ, hệ thống@@{税|ぜい}の{制度|せいど}は{複雑|ふくざつ}で{理解|りかい}しにくい。@@Hệ thống thuế phức tạp và khó hiểu.
+政治@@せいじ@@chính trị@@{若者|わかもの}の{政治|せいじ}{離|ばな}れが{問題|もんだい}になっている。@@Việc giới trẻ thờ ơ với chính trị đang trở thành vấn đề.
+政府@@せいふ@@chính phủ@@{政府|せいふ}は{新|あたら}しい{経済|けいざい}{対策|たいさく}を{発表|はっぴょう}した。@@Chính phủ đã công bố đối sách kinh tế mới.
+組織@@そしき@@tổ chức@@{彼|かれ}は{大|おお}きな{組織|そしき}の{中|なか}で{管理職|かんりしょく}を{務|つと}めている。@@Anh ấy giữ vị trí quản lý trong một tổ chức lớn.
+捜査@@そうさ@@điều tra (hình sự)@@{警察|けいさつ}は{容疑者|ようぎしゃ}の{行方|ゆくえ}を{捜査|そうさ}している。@@Cảnh sát đang điều tra tung tích nghi phạm.
+相手@@あいて@@đối phương, đối tác@@{相手|あいて}の{立場|たちば}に{立|た}って{考|かんが}えることが{大切|たいせつ}だ。@@Điều quan trọng là đứng ở vị trí đối phương để suy nghĩ.
+大手@@おおて@@công ty lớn, hãng lớn@@{彼|かれ}は{大手|おおて}{企業|きぎょう}への{就職|しゅうしょく}が{決|き}まった。@@Anh ấy đã được nhận vào một doanh nghiệp lớn.
+男子@@だんし@@nam, con trai@@{男子|だんし}{生徒|せいと}の{数|かず}が{年々|ねんねん}{減|へ}っている。@@Số học sinh nam đang giảm dần qua từng năm.
+地域@@ちいき@@khu vực, vùng@@{地域|ちいき}の{人|ひと}たちが{協力|きょうりょく}して{祭|まつ}りを{開|ひら}いた。@@Người dân trong vùng hợp sức tổ chức lễ hội.
+地元@@じもと@@địa phương, quê nhà@@{彼|かれ}は{地元|じもと}に{戻|もど}って{家業|かぎょう}を{継|つ}いだ。@@Anh ấy trở về quê và kế nghiệp gia đình.
+地方@@ちほう@@địa phương, vùng miền@@{地方|ちほう}では{人口|じんこう}の{減少|げんしょう}が{深刻|しんこく}になっている。@@Ở các vùng miền, tình trạng giảm dân số đang trở nên nghiêm trọng.
+程度@@ていど@@mức độ@@{被害|ひがい}の{程度|ていど}は、{調査|ちょうさ}が{終|お}わるまで{分|わ}からない。@@Mức độ thiệt hại sẽ chưa biết cho đến khi điều tra xong.
+都内@@とない@@trong nội thành Tokyo@@{都内|とない}の{家賃|やちん}は{年々|ねんねん}{上昇|じょうしょう}している。@@Tiền thuê nhà trong nội thành Tokyo tăng dần qua từng năm.
+投資@@とうし@@đầu tư@@{彼|かれ}は{将来|しょうらい}のために{株|かぶ}に{投資|とうし}している。@@Anh ấy đầu tư cổ phiếu để chuẩn bị cho tương lai.
+当時@@とうじ@@lúc đó, thời đó@@{当時|とうじ}の{私|わたし}は、まだ{幼|おさな}くて{何|なに}も{分|わ}からなかった。@@Hồi đó tôi còn nhỏ nên chẳng hiểu gì.
+同時@@どうじ@@cùng lúc@@{二|ふた}つの{仕事|しごと}を{同時|どうじ}に{進|すす}めるのは{大変|たいへん}だ。@@Tiến hành hai việc cùng lúc thật vất vả.
+派遣@@はけん@@phái cử, điều động@@{政府|せいふ}は{被災地|ひさいち}に{救助隊|きゅうじょたい}を{派遣|はけん}した。@@Chính phủ đã phái đội cứu hộ đến vùng thiên tai.
+批判@@ひはん@@phê phán@@{彼|かれ}の{発言|はつげん}は{各方面|かくほうめん}から{批判|ひはん}を{浴|あ}びた。@@Phát ngôn của anh ấy bị chỉ trích từ nhiều phía.
+被告@@ひこく@@bị cáo@@{被告|ひこく}は{法廷|ほうてい}で{無罪|むざい}を{主張|しゅちょう}した。@@Bị cáo đã khẳng định mình vô tội tại phiên tòa.
+舞台@@ぶたい@@sân khấu@@{彼女|かのじょ}は{初|はじ}めて{大|おお}きな{舞台|ぶたい}に{立|た}った。@@Lần đầu tiên cô ấy đứng trên một sân khấu lớn.
+部分@@ぶぶん@@bộ phận, phần@@{文章|ぶんしょう}の{一部分|いちぶぶん}だけを{取|と}り{上|あ}げて{批判|ひはん}するのは{不公平|ふこうへい}だ。@@Chỉ lấy một phần của bài viết ra để chỉ trích là không công bằng.
+部門@@ぶもん@@bộ phận, ngành@@{彼|かれ}は{営業|えいぎょう}{部門|ぶもん}の{責任者|せきにんしゃ}を{務|つと}めている。@@Anh ấy là người phụ trách bộ phận kinh doanh.
+分野@@ぶんや@@lĩnh vực@@{彼|かれ}は{医学|いがく}の{分野|ぶんや}で{優|すぐ}れた{業績|ぎょうせき}を{残|のこ}した。@@Ông ấy để lại thành tựu xuất sắc trong lĩnh vực y học.
+文化@@ぶんか@@văn hóa@@{異|こと}なる{文化|ぶんか}を{尊重|そんちょう}する{姿勢|しせい}が{大切|たいせつ}だ。@@Thái độ tôn trọng các nền văn hóa khác nhau là điều quan trọng.
+平和@@へいわ@@hòa bình@@{世界|せかい}の{平和|へいわ}を{願|ねが}って{人々|ひとびと}は{祈|いの}りを{捧|ささ}げた。@@Mọi người cầu nguyện cho hòa bình thế giới.
+変化@@へんか@@thay đổi, biến đổi@@{気候|きこう}の{変化|へんか}が{農作物|のうさくぶつ}に{影響|えいきょう}を{与|あた}えている。@@Biến đổi khí hậu đang ảnh hưởng đến nông sản.
+本部@@ほんぶ@@trụ sở chính@@{事故|じこ}の{連絡|れんらく}を{受|う}けて、{本部|ほんぶ}に{対策|たいさく}{会議|かいぎ}が{設|もう}けられた。@@Nhận tin tai nạn, trụ sở chính lập cuộc họp đối phó.
+野党@@やとう@@đảng đối lập@@{野党|やとう}は{政府|せいふ}の{予算案|よさんあん}に{強|つよ}く{反対|はんたい}した。@@Đảng đối lập kịch liệt phản đối dự toán của chính phủ.
+与党@@よとう@@đảng cầm quyền@@{与党|よとう}は{法案|ほうあん}の{成立|せいりつ}を{急|いそ}いでいる。@@Đảng cầm quyền đang gấp rút cho dự luật thành luật.
+理由@@りゆう@@lý do@@{欠席|けっせき}の{理由|りゆう}を{詳|くわ}しく{説明|せつめい}してください。@@Xin hãy giải thích chi tiết lý do vắng mặt.
+立場@@たちば@@lập trường, vị thế@@{彼|かれ}は{難|むずか}しい{立場|たちば}に{置|お}かれている。@@Anh ấy đang ở vào một vị thế khó khăn.
+歴史@@れきし@@lịch sử@@この{町|まち}には{千年|せんねん}を{超|こ}える{歴史|れきし}がある。@@Thị trấn này có lịch sử hơn một nghìn năm.
+和平@@わへい@@hòa bình, hòa giải@@{両国|りょうこく}の{和平|わへい}{交渉|こうしょう}がようやく{始|はじ}まった。@@Đàm phán hòa bình giữa hai nước cuối cùng đã bắt đầu.
+一時@@いちじ@@một thời gian; tạm thời@@{大雪|おおゆき}のため、{電車|でんしゃ}は{一時|いちじ}{運転|うんてん}を{見合|みあ}わせた。@@Vì tuyết lớn, tàu tạm thời ngừng chạy.
+今年@@ことし@@năm nay@@{今年|ことし}こそ{資格試験|しかくしけん}に{合格|ごうかく}したい。@@Năm nay tôi nhất định muốn đỗ kỳ thi chứng chỉ.
+二人@@ふたり@@hai người@@{二人|ふたり}は{長|なが}い{年月|としつき}を{共|とも}に{過|す}ごしてきた。@@Hai người đã cùng nhau trải qua nhiều năm tháng dài.
+意向@@いこう@@ý định, ý hướng@@{社長|しゃちょう}の{意向|いこう}を{確|たし}かめてから{返事|へんじ}をします。@@Tôi sẽ trả lời sau khi xác nhận ý định của giám đốc.
+気持ち@@きもち@@cảm giác, tâm trạng@@{相手|あいて}の{気持|きも}ちを{考|かんが}えずに{発言|はつげん}してしまった。@@Tôi lỡ phát ngôn mà không nghĩ đến cảm xúc của đối phương.
+事態@@じたい@@tình hình, sự thể@@{事態|じたい}は{予想|よそう}より{深刻|しんこく}になりつつある。@@Tình hình đang trở nên nghiêm trọng hơn dự đoán.
+戦後@@せんご@@thời hậu chiến@@{戦後|せんご}の{混乱|こんらん}の{中|なか}で、{彼|かれ}は{家族|かぞく}を{養|やしな}った。@@Giữa cảnh hỗn loạn hậu chiến, ông đã nuôi sống gia đình.
+医療@@いりょう@@y tế, chữa bệnh@@{高齢化|こうれいか}で{医療|いりょう}{費|ひ}が{増|ふ}え{続|つづ}けている。@@Do già hóa dân số, chi phí y tế cứ tăng mãi.
+一般@@いっぱん@@thông thường, phổ biến@@この{制度|せいど}は{一般|いっぱん}の{人|ひと}にはまだ{知|し}られていない。@@Chế độ này vẫn chưa được người dân thông thường biết đến.
+一番@@いちばん@@nhất; số một@@{彼|かれ}はクラスで{一番|いちばん}{成績|せいせき}がいい。@@Anh ấy có thành tích tốt nhất lớp.
+一方@@いっぽう@@mặt khác; một bên@@{都会|とかい}は{便利|べんり}な{一方|いっぽう}、{生活費|せいかつひ}が{高|たか}い。@@Thành phố tiện lợi nhưng mặt khác chi phí sinh hoạt lại cao.
+援助@@えんじょ@@viện trợ, giúp đỡ@@{彼|かれ}は{両親|りょうしん}の{経済的|けいざいてき}な{援助|えんじょ}を{受|う}けて{留学|りゅうがく}した。@@Anh ấy du học nhờ sự hỗ trợ kinh tế của bố mẹ.
+会員@@かいいん@@hội viên@@{会員|かいいん}になると、{様々|さまざま}な{割引|わりびき}が{受|う}けられる。@@Trở thành hội viên thì được hưởng nhiều ưu đãi giảm giá.
+会見@@かいけん@@họp báo, buổi tiếp kiến@@{首相|しゅしょう}は{記者|きしゃ}{会見|かいけん}で{新|あたら}しい{方針|ほうしん}を{述|の}べた。@@Thủ tướng nêu phương châm mới tại buổi họp báo.
+会社@@かいしゃ@@công ty@@{彼|かれ}は{十年|じゅうねん}{勤|つと}めた{会社|かいしゃ}を{辞|や}めて{独立|どくりつ}した。@@Anh ấy nghỉ công ty đã làm mười năm để ra làm riêng.
+会談@@かいだん@@hội đàm@@{両国|りょうこく}の{首脳|しゅのう}は{三|みっ}{時間|じかん}にわたって{会談|かいだん}した。@@Lãnh đạo hai nước đã hội đàm suốt ba tiếng.
+解決@@かいけつ@@giải quyết@@{問題|もんだい}の{解決|かいけつ}には{双方|そうほう}の{歩|あゆ}み{寄|よ}りが{必要|ひつよう}だ。@@Giải quyết vấn đề cần cả hai bên nhượng bộ.
+回復@@かいふく@@hồi phục@@{手術|しゅじゅつ}の{後|あと}、{彼|かれ}の{体力|たいりょく}は{順調|じゅんちょう}に{回復|かいふく}している。@@Sau phẫu thuật, thể lực của anh ấy đang hồi phục thuận lợi.
+改革@@かいかく@@cải cách@@{政府|せいふ}は{教育|きょういく}{制度|せいど}の{改革|かいかく}に{取|と}り{組|く}んでいる。@@Chính phủ đang nỗ lực cải cách chế độ giáo dục.
+改正@@かいせい@@sửa đổi (luật)@@{法律|ほうりつ}が{改正|かいせい}され、{来年|らいねん}から{施行|しこう}される。@@Luật đã được sửa đổi và sẽ có hiệu lực từ năm sau.
+海外@@かいがい@@nước ngoài@@{彼|かれ}は{仕事|しごと}で{頻繁|ひんぱん}に{海外|かいがい}へ{出張|しゅっちょう}する。@@Anh ấy thường xuyên đi công tác nước ngoài.
+開発@@かいはつ@@phát triển, khai thác@@{新|あたら}しい{技術|ぎじゅつ}の{開発|かいはつ}に{多額|たがく}の{費用|ひよう}がかかった。@@Phát triển công nghệ mới tốn một khoản chi phí lớn.
+外交@@がいこう@@ngoại giao@@{政府|せいふ}は{平和|へいわ}{的|てき}な{外交|がいこう}を{進|すす}めている。@@Chính phủ đang thúc đẩy ngoại giao theo hướng hòa bình.
