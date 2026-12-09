@@ -21,7 +21,7 @@ p{margin:0}
 @media (min-width:520px){.top .brand span{position:static;width:auto;height:auto;overflow:visible;clip:auto}}
 .top{position:sticky;top:0;z-index:50;height:56px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:12px;height:56px}
-.brand{white-space:nowrap;min-width:44px;display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:18px;min-height:44px}
+.brand{flex:0 0 auto;white-space:nowrap;min-width:44px;display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:18px;min-height:44px}
 .links{display:none;margin-left:auto;gap:4px}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:12px;text-decoration:none;font-weight:600;color:var(--ink2)}
 .links a:hover{color:var(--accent)}
@@ -551,7 +551,9 @@ main p a:not(.btn){transition:color .18s ease,text-decoration-color .18s ease}
 @media (min-width:1000px){
  .fl{flex:0 0 auto}.fl .brand{white-space:nowrap}.fl .copy{white-space:nowrap}
  .fr{flex:1 1 0;min-width:0;max-width:none;justify-content:flex-end}
- .flinks{justify-content:flex-end}
+ .flinks{justify-content:flex-end;gap:0 2px}
+ .flinks a{min-height:32px;padding:0 7px;font-size:13.5px}
+ .foot{padding:16px 0 12px}.foot .op{margin-top:6px;font-size:13px}.foot .op p{margin:0}
 }
 
 /* ===== Tối: thêm chiều sâu (thẻ nền chuyển màu, viền sáng trên vàng, hover cam) ===== */
