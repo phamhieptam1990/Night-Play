@@ -1,13 +1,9 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Feedback · Play Hub</title><meta name="description" content="Ideas, bugs or kind words — we read every message."><link rel="canonical" href="https://nightplay.vn/en/feedback/">
-<link rel="stylesheet" href="/shared/feedback-page.css"></head>
-<body><main class="fp-wrap"><div class="fp-top"><a href="/en/">← Back to home</a></div>
-<div class="fp-card"><h1>Send us feedback</h1><p class="sub">Ideas, bugs or kind words — we read every message.</p>
-<form id="fp-form" onsubmit="return false"><div class="fp-kinds" role="group" aria-label="Send us feedback"><button type="button" data-k="idea" aria-pressed="true">💡 Idea</button><button type="button" data-k="bug" aria-pressed="false">🐞 Bug</button><button type="button" data-k="praise" aria-pressed="false">💜 Praise</button><button type="button" data-k="other" aria-pressed="false">Other</button></div>
-<textarea id="fp-text" maxlength="2000" placeholder="What would you like to tell us?" aria-label="What would you like to tell us?"></textarea><div class="fp-count" id="fp-count">0/2000</div>
-<input id="fp-contact" type="text" maxlength="120" autocomplete="email" placeholder="Your email or Zalo (optional, so we can reply)" aria-label="Your email or Zalo (optional, so we can reply)">
-<input id="fp-hp" class="fp-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-<div class="fp-row"><span class="m" id="fp-msg" role="status"></span><button class="fp-go" id="fp-go" type="button">Send</button></div></form>
-<div class="fp-done" id="fp-done" hidden><div>Thank you! We got your message 💜</div><button class="fp-go" id="fp-again" type="button">Send another</button></div></div></main>
-<script src="/shared/feedback-page.js" defer></script></body></html>
+<link rel="stylesheet" href="/shared/feedback-page.css"><link rel="stylesheet" href="/shared/feedback.css"></head>
+<body><main class="fp-wrap"><a class="fp-back" href="/en/">← Back to home</a>
+<h1>Feedback for Play Hub</h1><p class="fp-sub">Ideas, bugs or kind words — we read every message.</p>
+<div id="np-fb-inline"></div>
+<p class="fp-foot">No ads, no personal tracking. You can send feedback anonymously.</p></main>
+<script src="/shared/feedback.js" defer></script></body></html>

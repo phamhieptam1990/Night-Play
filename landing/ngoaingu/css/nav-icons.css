@@ -50,7 +50,7 @@ html:not(.ng-navfit) .ng-links.open .ng-mi {
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 12px;   /* chữ thẳng hàng với các dòng liên kết phía trên */
+  gap: 0;   /* giống liên kết: khoảng icon–chữ là margin-right của ::before; landing.css chỉ thêm gap 12px dưới 1000px (xem media bên dưới) */
   min-height: 48px;
   padding: 0 12px;
   border-radius: 8px;
@@ -73,4 +73,16 @@ html:not(.ng-navfit) .top .tools :is(a.lang, #themeBtn) {
 /* nút ☰ sát phải thanh trên (sau nút Học thử ngay) */
 .top .tools .ng-menu {
   order: 99;
+}
+/* hai dòng cuối menu (đổi ngôn ngữ, giao diện sáng/tối): chữ canh TRÁI thẳng hàng với các liên kết phía trên, không canh giữa */
+.ng-links.open .ng-mi,
+.ng-links.open button.ng-mi {
+  justify-content: flex-start;
+  text-align: left;
+  border-radius: 0;   /* viền trên của dòng không bị cong ở hai đầu */
+}
+@media (max-width: 999px) {
+  .ng-links.open button.ng-mi {
+    gap: 12px;   /* landing.css đặt gap 12px cho .links.open a ở cỡ này; nút phải bằng để chữ thẳng cột */
+  }
 }
