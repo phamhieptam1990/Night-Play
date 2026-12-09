@@ -31,10 +31,17 @@
   color: var(--on-accent);
 }
 /* Thẻ đang chọn (cấp khoá học…) ở giao diện sáng: nền nhấn + viền dày + dấu ✓ */
-:root:root:root:not([data-theme="dark"]) :is(.cs-lv.on, .cs-lang.on, .cs-agecard.on) {
+:root:root:root:not([data-theme="dark"]) :is(.cs-lv.on, .cs-agecard.on) {
   background: color-mix(in srgb, var(--accent) 16%, var(--panel));
   border: 2px solid var(--accent);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent), 0 10px 26px color-mix(in srgb, var(--accent) 28%, transparent);
 }
 :root:root:root:not([data-theme="dark"]) .cs-lv.on b { color: var(--accent); }
 :root:root:root:not([data-theme="dark"]) .cs-lv.on b::after { content: " ✓"; font-size: 0.7em; }
+/* tab ngôn ngữ ở Trung tâm: nền nhấn đặc + chữ sáng (chữ trắng trên nền nhạt là lỗi) */
+:root:root:root:not([data-theme="dark"]) .cs-lang.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 35%, transparent);
+}

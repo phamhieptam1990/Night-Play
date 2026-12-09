@@ -121,8 +121,62 @@
       paintT();
       nav.appendChild(ti);
     }
+    /* 3 nút của thanh trên (bạn đồng hành, cỡ chữ Aa, độ tuổi) cũng nằm trong menu: dòng menu bấm hộ nút gốc (nút gốc do script khác tạo muộn hơn) */
+    var extra = [
+      ["ptBtn", "pt", vi ? "Chọn bạn đồng hành" : "Pick your buddy", "/ngoaingu/assets/icons/star.svg"],
+      ["fsBtn", "fs", vi ? "Cỡ chữ" : "Text size", "/ngoaingu/assets/icons/pencil.svg"],
+      ["agBtn", "ag", vi ? "Độ tuổi" : "Age mode", "/ngoaingu/assets/icons/school.svg"],
+    ];
+    /* menu ngang (đủ chỗ): ☰ vẫn hiện và mở bảng nhỏ chỉ có 3 công cụ này; menu gom: nằm trong bảng chính */
+    var xpop = d.createElement("div");
+    xpop.className = "ng-links ng-xpop";
+    nav.parentNode.appendChild(xpop);
+    /* ngôn ngữ + sáng/tối cũng có trong bảng nhỏ này (nút trên thanh đã ẩn hẳn) */
+    if (langA) {
+      var l2 = nav.querySelector(".ng-mi-lang").cloneNode(true);
+      l2.addEventListener("click", function () {
+        if (location.search) l2.href = l2.getAttribute("href").split("?")[0] + location.search;
+        try {
+          localStorage.setItem("lang", l2.getAttribute("data-set-lang"));
+          sessionStorage.setItem("lsel", "1");
+        } catch (e) {}
+      });
+      xpop.appendChild(l2);
+    }
+    if (themeB) {
+      var t2 = nav.querySelector(".ng-mi-theme").cloneNode(true);
+      t2.addEventListener("click", function () {
+        themeB.click();
+        t2.textContent = isDark() ? (vi ? "Giao diện sáng" : "Light theme") : vi ? "Giao diện tối" : "Dark theme";
+      });
+      xpop.appendChild(t2);
+    }
+    var addExtra = function () {
+      extra.forEach(function (x) {
+        var src = d.getElementById(x[0]);
+        if (!src || nav.querySelector(".ng-mi-" + x[1])) return;
+        [nav, xpop].forEach(function (host) {
+          var b = d.createElement("button");
+          b.type = "button";
+          b.className = "ng-mi ng-mi-x ng-mi-" + x[1];
+          b.style.setProperty("--i", "url(" + x[3] + ")");
+          b.textContent = x[2];
+          b.addEventListener("click", function (e) {
+            e.stopPropagation();
+            setMenu(false);
+            src.click();
+          });
+          host.insertBefore(b, host.querySelector(".ng-mi-lang") || null);
+        });
+      });
+    };
+    [200, 500, 1200].forEach(function (ms) {
+      setTimeout(addExtra, ms);
+    });
     var setMenu = function (o) {
-      nav.classList.toggle("open", o);
+      var navfit = root.classList.contains("ng-navfit");
+      nav.classList.toggle("open", o && !navfit);
+      xpop.classList.toggle("open", o && navfit);
       btn.setAttribute("aria-expanded", o ? "true" : "false");
     };
     var fit = function () {
@@ -143,13 +197,13 @@
     fit();
     btn.addEventListener("click", function (e) {
       e.stopPropagation();
-      setMenu(!nav.classList.contains("open"));
+      setMenu(!(nav.classList.contains("open") || xpop.classList.contains("open")));
     });
     d.addEventListener("click", function (e) {
-      if (nav.classList.contains("open") && !nav.contains(e.target)) setMenu(false);
+      if ((nav.classList.contains("open") || xpop.classList.contains("open")) && !nav.contains(e.target) && !xpop.contains(e.target)) setMenu(false);
     });
     d.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && nav.classList.contains("open")) {
+      if (e.key === "Escape" && (nav.classList.contains("open") || xpop.classList.contains("open"))) {
         setMenu(false);
         btn.focus();
       }

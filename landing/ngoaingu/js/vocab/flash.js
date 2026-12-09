@@ -111,7 +111,9 @@ export function flash(root, words, ctx, onClose, opts) {
       render();
     };
     card.onclick = flip;
-    card.onkeydown = (ev) => (ev.key === "Enter" || ev.key === " ") && (ev.preventDefault(), flip());
+    card.onkeydown = (ev) => {
+      if (ev.key === "Enter" || ev.key === " ") (ev.preventDefault(), flip());
+    };
     root.appendChild(card);
     const row = el("div", "ng-actions fl-act"),
       snd = el("button", "ng-btn");

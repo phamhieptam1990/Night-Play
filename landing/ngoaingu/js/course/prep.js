@@ -41,7 +41,7 @@ export function renderPrep(root, S, id) {
     w = el("div", "cs-unitview cs-prepview"),
     back = el("button", "cs-back wide", "← " + t("c.hub"));
   back.type = "button";
-  back.onclick = S.home;
+  back.onclick = () => S.back(S.home);
   w.append(back, el("small", "cs-ukick", t("p.title")), el("h2", "", loc(course.title, ui)));
   const meta = prepOf(S.index, S.lang, id) || course;
   const note = el("p", "cs-prepnote", noteOf(meta, t, ui));

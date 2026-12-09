@@ -26,7 +26,7 @@ export function play(o) {
   back.type = "button";
   back.textContent = "←";
   back.setAttribute("aria-label", t("c.back"));
-  back.onclick = o.onExit;
+  back.onclick = o.onBack || o.onExit;
   bar.append(fill);
   bar.setAttribute("role", "progressbar");
   const ttl = el("b", "cs-ptitle", L ? loc(L.title, ui) : t("c.unitTest"));

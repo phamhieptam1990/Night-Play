@@ -50,6 +50,9 @@ async function latestFirst() {
   const t = (k, v) => String(T[k] != null ? T[k] : k).replace(/\{(\w+)\}/g, (m, n) => (v && v[n] != null ? v[n] : ""));
   document.body.classList.add("tp-focus"); /* chỉ còn khung gọi: ẩn tiêu đề/chân trang (CSS body.tp-focus) */
   const landing = ui === "vi" ? "/ngoaingu/" : "/en/ngoaingu/";
+  /* ← về trang vừa xem nếu tab có lịch sử (không dùng referrer: máy chủ đặt no-referrer); mở thẳng thì về trang chủ Ngoại Ngữ */
+  const goBack = () => (history.length > 1 ? history.back() : (location.href = landing));
+
   /* ngôn ngữ đang luyện (en | ja | ko): đổi được ngay trong cuộc gọi (menu ⋯ → Ngôn ngữ đang luyện), nhớ trên máy */
   let L = "en";
   try {
@@ -95,7 +98,7 @@ async function latestFirst() {
       notice: WHY[why] ? t(WHY[why]) : undefined,
       t,
       ui,
-      onBack: () => (location.href = landing),
+      onBack: goBack,
       onPick: pick,
       onLang: langTo({ ...c, sit }),   // giữ đúng tình huống kịch bản đang chạy khi đổi ngôn ngữ
       onDone: LS ? () => LS.done(null) : (rep, st) => report(root, t, c.lang, { ai: null, avg: loc.avg(), lines: st.lines }, sit, ui, fresh),
@@ -153,7 +156,7 @@ async function latestFirst() {
         switched: !!switched,
         api: LS ? LS.api : c.lang === "en" ? withStats(withFast(c.sit, ui, c.level, withIntents(kb(c)), (txt) => prefetchReply(txt, c.lang))) : kb(c),   // đường nhanh, KHÔNG gọi AI: (1) ý định quen thuộc (rp-intents.js), (2) đúng câu kịch bản (rp-fast.js); withStats đếm tỉ lệ trúng
         limit: Limit,   // đếm phút AI mỗi ngày (rp-limit.js)
-        onBack: () => (location.href = landing),
+        onBack: goBack,
         onPick: LS ? undefined : pick,
         onLang: LS ? undefined : langTo(c),
         onSwitch: LS ? undefined : async (id) => {

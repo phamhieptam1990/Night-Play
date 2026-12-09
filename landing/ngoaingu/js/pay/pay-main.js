@@ -76,3 +76,13 @@ setupLang();
 loadPlans().then(applyLang);
 applyLang();
 try { history.replaceState(null, ""); } catch (e) {}
+/* ← ở đầu trang: có trang trước trong tab thì lùi về đó (máy chủ đặt Referrer-Policy no-referrer nên không dò theo referrer được); mở thẳng thì về nơi chỉ định trong href */
+{
+  const bk = document.getElementById("back");
+  if (bk)
+    bk.addEventListener("click", (e) => {
+      if (history.length <= 1) return;
+      e.preventDefault();
+      history.back();
+    });
+}

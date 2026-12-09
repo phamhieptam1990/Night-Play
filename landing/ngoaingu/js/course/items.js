@@ -123,7 +123,9 @@ export function renderItem(item, ctx) {
       inp.placeholder = t("c.typeAnswer");
       inp.setAttribute("aria-label", t("c.typeAnswer"));
       inp.oninput = () => arm(inp.value.trim().length > 0);
-      inp.onkeydown = (e) => e.key === "Enter" && !checkBtn.disabled && !e.isComposing && checkBtn.click();
+      inp.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !checkBtn.disabled && !e.isComposing) checkBtn.click();   // không dùng onkeydown trả về false: nó chặn mọi phím
+      });
       getAns = () => inp.value;
       box.append(inp);
       setTimeout(() => kind === "fill" && inp.focus(), 60);

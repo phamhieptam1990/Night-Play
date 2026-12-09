@@ -29,9 +29,6 @@
   display: flex;
   white-space: nowrap;
 }
-.ng-navfit .ng-menu {
-  display: none;
-}
 .ng-links.open {
   display: flex;
   flex-direction: column;

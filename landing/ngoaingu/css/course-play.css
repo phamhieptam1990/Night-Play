@@ -134,8 +134,10 @@
 .cs-lines { display: grid; gap: 10px; }
 .cs-ln { display: flex; gap: 8px; align-items: center; }
 .cs-ln.b { flex-direction: row-reverse; }
-.cs-lb { max-width: 80%; padding: 10px 14px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); display: grid; gap: 2px; }
-.cs-ln.b .cs-lb { background: color-mix(in srgb, var(--accent) 12%, var(--panel)); }
+.cs-lb { max-width: 88%; padding: 10px 10px 10px 14px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); display: flex; gap: 8px; align-items: center; }
+.cs-ltx { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.cs-lb .cs-say { flex: none; }
+.cs-ln.b .cs-lb { background: color-mix(in srgb, var(--accent) 20%, var(--panel)); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
 .cs-ln.now .cs-lb { border-color: var(--accent); border-width: 2px; }
 .cs-lt { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
 .cs-lvi { color: var(--ink2); font-size: 13px; }

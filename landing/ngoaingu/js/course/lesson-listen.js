@@ -18,8 +18,10 @@ export function listenSteps(L, ctx) {
         vi = el("small", "cs-lvi", ln.vi || "");
       tx.lang = lang;
       vi.hidden = !showVi;
-      bub.append(tx, vi);
-      row.append(bub, speakBtn(ln.t, lang, t, "inline"));
+      const txt = el("div", "cs-ltx");
+      txt.append(tx, vi);
+      bub.append(txt, speakBtn(ln.t, lang, t, "inline"));   // loa nằm TRONG thẻ thoại
+      row.append(bub);
       list.append(row);
       lines.push({ row, ln, vi });
     });

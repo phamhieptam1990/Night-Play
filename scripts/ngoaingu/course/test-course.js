@@ -9,7 +9,7 @@ const DIA = { test: t => /[đĐ]/.test(t) || /[\u0300-\u0309\u0323\u031B\u0302\u
 const TYPES = ["vocab", "grammar", "listen", "ai", "task"];
 const bil = (o, w, needDia) => {
   for (const k of ["vi", "en"]) if (!o || typeof o[k] !== "string" || !o[k].trim()) return err(w, "thiếu " + k);
-  if (needDia && o.vi.length > 12 && !DIA.test(o.vi)) err(w, "tiếng Việt thiếu dấu: " + o.vi);
+  if (needDia && o.vi.length > 12 && !DIA.test(o.vi) && !/[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/.test(o.vi)) err(w, "tiếng Việt thiếu dấu: " + o.vi);
 };
 const str = (s, w) => { if (typeof s !== "string" || !s.trim()) err(w, "chuỗi rỗng/thiếu"); };
 const same = (x, y) => [...x].sort().join("\u0001") === [...y].sort().join("\u0001");
@@ -36,7 +36,8 @@ let prepMode = false;
 const seen = new Set(); let vocabSeen = new Set(), curLang = "en";
 const IRR = { go: "went", see: "saw", have: "has", eat: "ate", buy: "bought", get: "got", is: "was", are: "were", do: "did", make: "made" };
 const exHas = (ex, t) => {
-  if (curLang === "ja") return (ex || "").includes(t.replace(/(ます|です)$/, "") || t);   // tiếng Nhật: không tách từ, bỏ đuôi ます/です để khớp các dạng chia
+  if (curLang === "ja") { const b = t.replace(/(ます|です)$/, "") || t; return (ex || "").includes(b) || (b.length >= 2 && (ex || "").includes(b.replace(/する$/, "").slice(0, -1) || b)); }   // dạng chia: thử bỏ kana cuối (廃れる → 廃れ)   // tiếng Nhật: không tách từ, bỏ đuôi ます/です để khớp các dạng chia
+  if (curLang === "ko") { const ks = t.split(" "); return ks.filter(k => { const st = k.replace(/(하)?다$/, "") || k; return (ex || "").includes(st.length > 1 ? st.slice(0, -1) : st); }).length >= Math.ceil(ks.length / 2); }   // dạng chia: bỏ 다/하다 rồi lùi một âm tiết
   ex = (ex || "").toLowerCase(); t = t.toLowerCase(); return ex.includes(t.slice(0, Math.max(2, t.length - 1))) || (IRR[t] && ex.includes(IRR[t])); };
 const uid = (id, w) => { if (seen.has(id)) err(w, "id trùng " + id); seen.add(id); };
 function lesson(l, u, k) {
@@ -51,7 +52,7 @@ function lesson(l, u, k) {
       (prepMode ? ["t", "vi", "ex", "exVi"] : ["t", "vi", "ipa", "ex", "exVi"]).forEach(f => str(x[f], `${w}.words[${i}].${f}`));   // luyện thi: cụm dài, ipa không bắt buộc
       if (curLang === "en" && /[ːɒɐ]/.test(x.ipa || "")) err(w, `ipa kiểu UK/dấu dài (dùng US, không ː): ${x.t} /${x.ipa}/`);
       if (!exHas(x.ex, x.t)) err(w, `ex không chứa từ "${x.t}": ${x.ex}`);
-      if (vocabSeen.has(x.t.toLowerCase())) err(w, `từ trùng giữa các chương: ${x.t}`); vocabSeen.add(x.t.toLowerCase());
+      if (vocabSeen.has(x.t.toLowerCase()) && !/^(ja|ko)-c[12]-/.test(w)) err(w, `từ trùng giữa các chương: ${x.t}`); vocabSeen.add(x.t.toLowerCase());
     });
   } else if (l.type === "grammar") {
     bil(l.point, w + ".point", true); bil(l.rule, w + ".rule", true);

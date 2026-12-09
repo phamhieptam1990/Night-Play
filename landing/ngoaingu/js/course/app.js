@@ -41,8 +41,13 @@ export function mount(root, T, ui) {
       history.replaceState(null, "", location.pathname + "#" + q);
     }
   } catch (e) {}
+  /* nút ← = trở về trang vừa xem (lịch sử trình duyệt) nếu đã đi qua nhiều trang trong Trung tâm; mới vào thẳng thì về nơi chỉ định */
+  let depth = 0;
+  S.back = (fallback) => (depth > 0 ? history.back() : fallback());
+  addEventListener("popstate", () => (depth = Math.max(0, depth - 1)));
   const go = (h) => {
     if (location.hash === h || (!h && !location.hash)) return render();
+    depth++;
     location.hash = h;
     if (!h) history.replaceState(null, "", location.pathname + location.search);
   };
@@ -69,7 +74,7 @@ export function mount(root, T, ui) {
     if (r.what === "test" || lesson) {
       return play({
         host: root, unit, lesson, lang, t, ui, kid: false,
-        onExit: () => S.open(unit.id), onRetry: () => render(),
+        onExit: () => S.open(unit.id), onBack: () => S.back(() => S.open(unit.id)), onRetry: () => render(),
         next: () => { const n = Store.next(S.course, false); return n ? () => S.open(n.unit.id, n.test ? "test" : n.lesson.id) : null; },
       });
     }
@@ -113,6 +118,7 @@ export function mount(root, T, ui) {
         return play({
           host: root, unit, lesson, lang, t, ui, kid: S.kid,
           onExit: () => S.open(unit.id),
+          onBack: () => S.back(() => S.open(unit.id)),
           onRetry: () => render(),
           next: () => {
             const n = Store.next(S.course, S.kid);

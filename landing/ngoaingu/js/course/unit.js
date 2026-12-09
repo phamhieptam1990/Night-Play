@@ -12,7 +12,8 @@ export function renderUnit(root, S, unit) {
     back = el("button", "cs-back wide", "← " + t("c.hub")),
     inf = Store.unitInfo(unit, kid);
   back.type = "button";
-  back.onclick = unit.id.split("-")[1].length > 2 ? () => S.openPrep(unit.id.split("-")[1]) : S.home;   /* khoá luyện thi: về danh sách chương của khoá */
+  const fb = unit.id.split("-")[1].length > 2 ? () => S.openPrep(unit.id.split("-")[1]) : S.home;
+  back.onclick = () => S.back(fb);   /* khoá luyện thi: về danh sách chương của khoá */
   if (unit.id.split("-")[1].length > 2) back.textContent = "← " + t("p.back");
   w.append(back, el("small", "cs-ukick", t("c.unitN", { n: unit.n })), el("h2", "", loc(unit.title, ui)));
   if (kid) w.append(guide(t("c.guideUnit")));

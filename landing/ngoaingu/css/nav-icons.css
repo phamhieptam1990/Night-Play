@@ -66,7 +66,7 @@ html:not(.ng-navfit) .ng-links.open .ng-mi {
   margin-right: 12px;
   background: var(--i) center / contain no-repeat;
 }
-html:not(.ng-navfit) .top .tools :is(a.lang, #themeBtn) {
+html .top .tools :is(a.lang, #themeBtn, #ptBtn, #fsBtn, #agBtn) {
   display: none !important;
 }
 
@@ -85,4 +85,46 @@ html:not(.ng-navfit) .top .tools :is(a.lang, #themeBtn) {
   .ng-links.open button.ng-mi {
     gap: 12px;   /* landing.css đặt gap 12px cho .links.open a ở cỡ này; nút phải bằng để chữ thẳng cột */
   }
+}
+
+/* ba dòng công cụ (bạn đồng hành, cỡ chữ, tuổi) nằm trên dòng ngôn ngữ; dòng đầu có viền trên ngăn với liên kết */
+.ng-links.open .ng-mi-pt {
+  margin-top: 6px;
+}
+
+/* bảng nhỏ của menu ngang: cùng kiểu bảng thả xuống, chỉ chứa 3 công cụ */
+html .ng-xpop:not(.open) {
+  display: none !important;
+}
+html .ng-xpop.open {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 16px;
+  min-width: 240px;
+  padding: 6px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  z-index: 70;
+}
+html .ng-xpop.open .ng-mi {
+  display: flex;
+}
+html .ng-xpop.open .ng-mi-pt {
+  margin-top: 0;
+}
+html .ng-xpop.open .ng-mi-lang {
+  margin-top: 0;
+  border-top: 1px solid var(--line);
+}
+html .ng-xpop.open .ng-mi-theme {
+  --i: url(/ngoaingu/assets/icons/weather.svg);
+}
+/* dòng đổi ngôn ngữ là liên kết: cùng đệm ngang với các dòng nút để icon + chữ thẳng cột */
+.ng-links.open a.ng-mi-lang {
+  padding: 0 12px;
 }
