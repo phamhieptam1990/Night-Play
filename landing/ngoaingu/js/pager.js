@@ -1,5 +1,5 @@
-/* Thanh phân trang dùng chung: ‹ 1 … 4 5 6 … 20 › (ẩn khi chỉ có 1 trang). Dùng ở từ vựng theo cấp, danh sách bối cảnh… */
-const L = { vi: { page: "Trang", prev: "Trang trước", next: "Trang sau" }, en: { page: "Page", prev: "Previous page", next: "Next page" } };
+/* Thanh phân trang dùng chung: ‹ 1 … 4 5 6 … 20 › (ẩn khi chỉ có 1 trang; « trang đầu, » trang cuối). Dùng ở từ vựng theo cấp, danh sách bối cảnh… */
+const L = { vi: { page: "Trang", first: "Trang đầu", prev: "Trang trước", next: "Trang sau", last: "Trang cuối" }, en: { page: "Page", first: "First page", prev: "Previous page", next: "Next page", last: "Last page" } };
 function css() {
   if (document.getElementById("pager-css")) return;
   const l = document.createElement("link");
@@ -28,10 +28,11 @@ export function drawPager(host, cur, pages, ui, go) {
     b.type = "button";
     if (on) b.setAttribute("aria-current", "page");
     b.setAttribute("aria-label", aria || T.page + " " + (n + 1));
-    b.disabled = n < 0 || n >= pages || on;
+    b.disabled = n < 0 || n >= pages || n === cur;
     b.onclick = () => go(n);
     host.appendChild(b);
   };
+  btn("«", 0, false, T.first);
   btn("‹", cur - 1, false, T.prev);
   let last = -1;
   for (let i = 0; i < pages; i++) {
@@ -41,4 +42,5 @@ export function drawPager(host, cur, pages, ui, go) {
     last = i;
   }
   btn("›", cur + 1, false, T.next);
+  btn("»", pages - 1, false, T.last);
 }
