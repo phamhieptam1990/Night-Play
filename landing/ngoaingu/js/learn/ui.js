@@ -28,10 +28,11 @@ export function mount(root, E, T, titles, ui) {
     hintOpen = false;
   const ttl = (id) => (titles[id] || {})[ui] || id;
   const hear = (text, lang) => {
-    if (!Speech.speak(text, lang)) {
+    const noVoice = () => {
       notice = t("noVoice");
       render();
-    }
+    };
+    if (!Speech.speak(text, lang, { onNoVoice: noVoice })) noVoice();
   };
   const btn = (cls, label, onclick, ...kids) => {
     const b = el("button", cls);

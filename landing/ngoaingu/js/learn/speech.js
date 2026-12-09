@@ -20,15 +20,24 @@ export function speak(text, lang, opt) {
   if (!canSpeak() || !text) return false;
   const o = opt || {},
     v = (o.voiceName && (speechSynthesis.getVoices() || []).find((x) => x.name === o.voiceName)) || voiceFor(lang);   // voiceName: giọng máy người học chọn riêng (rp-voice-pick.js)
-  /* Chrome Android (vd. Samsung Galaxy A34) thường trả getVoices() RỖNG (danh sách nạp muộn hoặc không lộ giọng của máy) dù máy vẫn đọc được theo mã ngôn ngữ:
-     danh sách rỗng thì cứ đọc theo u.lang (máy tự chọn giọng); chỉ báo "chưa có giọng" khi máy có giọng nhưng KHÔNG có giọng nào cho tiếng này. */
-  if (!v && (speechSynthesis.getVoices() || []).length) return false;
+  /* Không tìm thấy giọng khớp KHÔNG có nghĩa là máy không đọc được: Chrome/Samsung Internet trên Android hay trả getVoices() rỗng hoặc ghi mã ngôn ngữ lạ ("eng-USA", "en_US"...).
+     Cứ thử đọc theo u.lang (máy tự chọn giọng); chỉ khi trình duyệt báo lỗi mà CHƯA phát được tiếng nào thì gọi o.onNoVoice (giao diện hiện "chưa có giọng đọc"). */
+  let started = false;
+  let wd = 0;
+  const onStart = () => { started = true; clearTimeout(wd); o.onstart && o.onstart(); };
   /* Chrome báo onerror (interrupted / not-allowed / synthesis-failed) THAY cho onend → không bắt thì câu treo tới watchdog: onerror gọi onend đúng một lần.
      Vừa cancel() mà speak() ngay thì Chrome/Safari hay rơi tiếng (shared/tts.js:67) → khi máy đang nói/đang chờ thì trễ ~60 ms. */
   let ended = false;
   const end = () => { if (ended) return; ended = true; o.onend && o.onend(); };
+  const fail = (e) => {
+    clearTimeout(wd);
+    const c = e && e.error;   // interrupted/canceled: do câu khác ngắt (bấm loa liên tiếp), không phải thiếu giọng
+    if (!v && !started && o.onNoVoice && c !== "interrupted" && c !== "canceled") o.onNoVoice();
+    end();
+  };
+  if (!v && o.onNoVoice) wd = setTimeout(() => { if (!started) { o.onNoVoice(); } }, 3000);   // máy im lặng, không báo lỗi cũng không phát: coi như chưa có giọng
   const delay = speechSynthesis.speaking || speechSynthesis.pending ? 60 : 0;
-  if (shared() && !o.voiceName) return shared().speak(text, { lang, rate: o.rate || 0.9, pitch: o.pitch, force: true, delay, onend: end, onerror: end, onstart: o.onstart, onboundary: o.onboundary });
+  if (shared() && !o.voiceName) return shared().speak(text, { lang, rate: o.rate || 0.9, pitch: o.pitch, force: true, delay, onend: end, onerror: fail, onstart: onStart, onboundary: o.onboundary });
   try {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
@@ -37,8 +46,8 @@ export function speak(text, lang, opt) {
     u.rate = (opt && opt.rate) || 0.9;
     if (o.pitch) u.pitch = Math.max(0.5, Math.min(2, o.pitch));
     u.onend = end;
-    u.onerror = end;
-    if (o.onstart) u.onstart = o.onstart;
+    u.onerror = fail;
+    u.onstart = onStart;
     if (o.onboundary) u.onboundary = o.onboundary;   // phụ đề karaoke: charIndex của từ đang đọc (giọng nào không phát thì phụ đề tự ước lượng)
     if (delay) setTimeout(() => { try { speechSynthesis.speak(u); } catch (e) { end(); } }, delay);
     else speechSynthesis.speak(u);
