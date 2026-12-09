@@ -82,7 +82,7 @@ export async function levelView(C, host, pack) {
     drawPager(pager, st.page, pages, ui, (n) => {
       st.page = n;
       draw();
-      pager.scrollIntoView({ block: "start", behavior: "smooth" });
+      pager.scrollIntoView({ block: "nearest" });
     });
   };
   inp.oninput = () => {

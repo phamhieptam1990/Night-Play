@@ -34,13 +34,13 @@ export function drawPager(host, cur, pages, ui, go) {
   };
   btn("«", 0, false, T.first);
   btn("‹", cur - 1, false, T.prev);
-  let last = -1;
-  for (let i = 0; i < pages; i++) {
-    if (i !== 0 && i !== pages - 1 && Math.abs(i - cur) > 1) continue;
-    if (last >= 0 && i - last > 1) host.appendChild(mk("span", "vcf-dots", "…"));
-    btn(String(i + 1), i, i === cur);
-    last = i;
-  }
+  /* luôn đúng 7 ô số/… (nếu có từ 8 trang) để các nút không nhảy khi đổi trang */
+  const slots = [];
+  if (pages <= 7) for (let i = 0; i < pages; i++) slots.push(i);
+  else if (cur <= 3) slots.push(0, 1, 2, 3, 4, -1, pages - 1);
+  else if (cur >= pages - 4) slots.push(0, -1, pages - 5, pages - 4, pages - 3, pages - 2, pages - 1);
+  else slots.push(0, -1, cur - 1, cur, cur + 1, -1, pages - 1);
+  slots.forEach((i) => (i < 0 ? host.appendChild(mk("span", "vcf-dots", "…")) : btn(String(i + 1), i, i === cur)));
   btn("›", cur + 1, false, T.next);
   btn("»", pages - 1, false, T.last);
 }
