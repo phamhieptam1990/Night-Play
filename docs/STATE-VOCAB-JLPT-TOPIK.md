@@ -26,3 +26,7 @@ Quyết định: [PLAN-NGOAINGU-JLPT-TOPIK-CHOT.md](PLAN-NGOAINGU-JLPT-TOPIK-CHO
 ## Ghi chú 19:40 — TOPIK XONG dữ liệu
 - 10 agent soạn xong; chia lại cấp tuần tự theo QUOTA (1:700, 2–5: 1000, 6: 901 = phần còn lại) trong vocab-topik-lib.js; `build-vocab-topik.js build` + `check-vocab-topik.js` ✓ 5601 từ. Chưa commit/deploy.
 - Còn: JLPT (chờ N1 1/3 `n1-01..05`, N4 bù `n4-11..14`; rồi build N5..N1 + check), nút "Xem thêm (60)" đã bỏ dấu +, rồi thử Chrome + sw v961 + commit + deploy.
+
+## Ghi chú 20:00 — dữ liệu XONG, chờ deploy
+- JLPT N5–N1: 4.500 từ, check ✓. TOPIK 1–6: 5.601 từ, check ✓. Phân trang (js/pager.js + css/pager.css) thay "Xem thêm" ở từ vựng theo cấp và rp-list.js; thanh trang ở TRÊN cùng, canh phải. Đã commit local (sw v961), CHƯA push/deploy (cần người dùng nói "deploy": tăng package.json version, tag, push, build, wrangler deploy).
+- Việc sau: ghi công trang nguon-du-lieu, rà người bản ngữ, nối sổ từ/ôn tập.
