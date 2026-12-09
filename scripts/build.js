@@ -99,7 +99,8 @@ fs.writeFileSync(path.join(dist, "_headers"), [
 ].join("\n"));
 /* Địa chỉ cũ của landing (/gioi-thieu/, /gioi-thieu/en/) chuyển vĩnh viễn về / và /en/: _redirects (Cloudflare assets/Netlify) + trang tĩnh dự phòng (meta refresh + canonical) cho host không đọc _redirects */
 if (TARGET !== "admin") {
-  fs.writeFileSync(path.join(dist, "_redirects"), ["/gioi-thieu/en/  /en/  301", "/gioi-thieu/en  /en/  301", "/gioi-thieu/  /  301", "/gioi-thieu  /  301", ""].join("\n"));
+  fs.writeFileSync(path.join(dist, "_redirects"), ["/gioi-thieu/en/  /en/  301", "/gioi-thieu/en  /en/  301", "/gioi-thieu/  /  301", "/gioi-thieu  /  301", "/google3c394dfd6adb6f09.html  /google-verify.txt  200", ""].join("\n"));
+  fs.writeFileSync(path.join(dist, "google-verify.txt"), "google-site-verification: google3c394dfd6adb6f09.html");   // Search Console: tệp .html bị Cloudflare chuyển 307 sang đường dẫn bỏ đuôi, nên phục vụ bằng rewrite 200
   for (const [dir, to] of [["gioi-thieu", "/"], ["gioi-thieu/en", "/en/"]]) {
     fs.mkdirSync(path.join(dist, dir), { recursive: true });
     fs.writeFileSync(path.join(dist, dir, "index.html"), '<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Play Hub</title><meta name="robots" content="noindex"><link rel="canonical" href="https://nightplay.vn' + to + '"><meta http-equiv="refresh" content="0;url=' + to + '"></head><body><a href="' + to + '">Play Hub</a></body></html>\n');
