@@ -4,7 +4,7 @@ const fs = require("fs"), os = require("os"), path = require("path"), assert = r
 const src = fs.readFileSync(path.join(__dirname, "../../landing/ngoaingu/js/rp/rp-voice.js"), "utf8").replace(/import \* as Speech from "[^"]+";/, "const Speech = { canListen: () => false, speak: () => false, listen: () => () => {} };").replace(/import \{ isTeen \} from "[^"]+";/, "const isTeen = () => false;").replace(/import \{ silenceMs, isOn as autoOn \} from "[^"]+";/, "const silenceMs = () => 800, autoOn = () => true;").replace(/import \* as TTS from "[^"]+";/, "const TTS = { speak: () => false, stop: () => {}, prefetch: () => {} };");
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "rpv-")), f = path.join(dir, "rp-voice.mjs");
 fs.writeFileSync(f, src.replace("./rp-lang-seg.js", "./rp-lang-seg.mjs").replace("./rp-tags.js", "./rp-tags.mjs"));
-fs.copyFileSync(path.join(__dirname, "../../landing/ngoaingu/js/rp/rp-tags.js"), path.join(dir, "rp-tags.mjs"));
+fs.writeFileSync(path.join(dir, "rp-tags.mjs"), fs.readFileSync(path.join(__dirname, "../../landing/ngoaingu/js/rp/rp-tags.js"), "utf8").replace("./rp-lang-seg.js", "./rp-lang-seg.mjs"));
 fs.copyFileSync(path.join(__dirname, "../../landing/ngoaingu/js/rp/rp-lang-seg.js"), path.join(dir, "rp-lang-seg.mjs"));
 let ok = 0;
 const t = (n, fn) => (fn(), ok++, console.log("  ✓ " + n));
@@ -30,6 +30,11 @@ import(f).then(async ({ splitSentences: S, createSpeaker }) => {
   const { runs: R, strip: ST, createStripper: CS, hasTags, voiceSegs: VS } = await import(path.join(dir, "rp-tags.mjs"));
   /* TỐC ĐỘ: feed(d, whole=true) = d là một CÂU hoàn chỉnh (server trẻ < 13) → nói NGAY, không đợi câu sau */
   const mkSp = () => { const spoken = [], sp = createSpeaker((text, r, onend) => (spoken.push(text), true), { state() {} }, { set: () => 0, clear: () => {} }); return { sp, spoken }; };
+  t("học tiếng Nhật: cụm tiếng Anh chen trong câu đọc bằng giọng Anh, không phải giọng Việt", () => {
+    const L = (x) => VS(x, { stack: [], seen: false }, "ja", G).map((s) => s.lang + ":" + s.text);
+    assert.deepStrictEqual(L("Hãy nói: How are you? bằng tiếng Nhật."), ["vi:Hãy nói: ", "en:How are you? ", "vi:bằng tiếng Nhật."]);
+    assert.ok(L("Xin chao ban, 私は学生です。")[0].startsWith("vi:Xin chao ban"));
+  });
   t("xả sớm: câu đầu chưa hết đã đọc vế đầu ở dấu phẩy (≥ 14 ký tự), câu sau theo luật cũ", () => {
     const a = mkSp(); a.sp.open();
     ["Great choice today,", " what would you", " like to drink? Hot", " or iced?"].forEach((d) => a.sp.feed(d));

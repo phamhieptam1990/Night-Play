@@ -1,6 +1,7 @@
 /* Thẻ ngôn ngữ AI đánh dấu trong lời trả lời (chế độ song ngữ): {vi}…{/vi} bọc phần TIẾNG VIỆT; {en}…{/en} bọc từ/cụm TIẾNG ANH nằm TRONG câu Việt;
    phần không bọc = tiếng đang luyện. Máy chủ giữ thẻ nguyên vẹn (server/roleplay-tags.js, cùng cú pháp). Thẻ CHỈ để chọn giọng đọc: chữ hiển thị (bong bóng, phụ đề, lịch sử)
    luôn bỏ thẻ. Hàm thuần, test: scripts/ngoaingu/test-rp-voice.js. */
+import { VI_RE, viSyllable } from "./rp-lang-seg.js";
 const TAG = /\{\/?(?:vi|en)\}/gi;
 const PART = /\{\/?(?:v|vi|e|en)?$/i;   // thẻ đang đến dở ở cuối mảnh: "{", "{/", "{v", "{vi", "{e", "{/en"…
 export const hasTags = (t) => /\{\/?(?:vi|en)\}/i.test(String(t || ""));
@@ -56,6 +57,8 @@ export function voiceSegs(text, st, target, guess) {
 const CJK = /[\u3000-\u303f\u3040-\u30ff\u31f0-\u31ff\u3400-\u9fff\uf900-\ufaff\uff01-\uff9f\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]+(?:\s+[\u3000-\u303f\u3040-\u30ff\u31f0-\u31ff\u3400-\u9fff\uf900-\ufaff\uff01-\uff9f\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]+)*/g;
 const LETTER = /[\u3040-\u30ff\u31f0-\u31ff\u3400-\u9fff\uf900-\ufaff\uff66-\uff9f\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]/;
 const LATIN = /[A-Za-z\u00C0-\u1EF9](?:[A-Za-z\u00C0-\u1EF9'’\s-]*[A-Za-z\u00C0-\u1EF9])?/g;
+/* cụm chữ La-tinh chen trong đoạn Nhật/Hàn: có dấu Việt hoặc toàn âm tiết Việt không dấu ("xin chao") → "vi"; còn lại (How are you?, coffee) → "en" (giọng Anh, không để giọng Việt đọc chữ Anh) */
+const latinLang = (run) => (VI_RE.test(run) || run.split(/[\s'’-]+/).filter(Boolean).every((w) => viSyllable(w)) ? "vi" : "en");
 export function splitCjk(segs, target) {
   const out = [];
   const add = (text, lang, at) => {
@@ -65,12 +68,12 @@ export function splitCjk(segs, target) {
     else out.push({ text, lang, at });
   };
   for (const s of segs) {
-    const mine = s.lang === target, re = mine ? LATIN : CJK, other = mine ? "vi" : target;   // đoạn Nhật/Hàn: cụm chữ La-tinh (tiếng Việt chen vào) → giọng Việt
+    const mine = s.lang === target, re = mine ? LATIN : CJK, other = mine ? null : target;   // đoạn Nhật/Hàn: cụm chữ La-tinh → giọng Việt hoặc Anh (latinLang)
     let from = 0;
     for (const m of s.text.matchAll(re)) {
       if (!mine && !LETTER.test(m[0])) continue;
       add(s.text.slice(from, m.index), s.lang, s.at + from);
-      add(m[0], other, s.at + m.index);
+      add(m[0], mine ? latinLang(m[0]) : other, s.at + m.index);
       from = m.index + m[0].length;
     }
     add(s.text.slice(from), s.lang, s.at + from);
