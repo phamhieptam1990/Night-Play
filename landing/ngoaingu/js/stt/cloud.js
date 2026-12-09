@@ -8,6 +8,9 @@ const MAX_TH = 0.05, MIN_TH = 0.008, NOISE_X = 2.5, CAL_MS = 300, MIN_VOICE_MS =
 const START_POLLS = 2, POLL = 50, PREROLL = 1200, WAIT = 9000, MAX = 13500, MIN_BYTES = 1500, MAX_FAILS = 3;
 let broken = false, fails = 0, shared = null, why = "";
 const GATE = (e) => e && (e.code === "stt_quota" || e.code === "need_plan");
+/* gợi ý ngữ cảnh gửi kèm mỗi đoạn (câu cuối của AI): rp-chat.js đặt qua setHint(() => câu) */
+let hintFn = () => "";
+export const setHint = (f) => { hintFn = typeof f === "function" ? f : () => ""; };
 /* chuyển hẳn sang Web Speech: ghi lý do + báo giao diện (rp-stt-lang.js ẩn/hiện nút EN/VI, rp-chat.js hiện dòng báo) */
 function fallback(r) {
   broken = true;
@@ -61,7 +64,7 @@ export function listenCloud(lang, cb, post, onSec) {
     const blob = new Blob(r._c, { type: String(r.mimeType || type).split(";")[0] });
     if (blob.size < MIN_BYTES) return end(false, "nospeech");
     try {
-      const j = await post("stt", { audio: await b64(blob), mime: blob.type, ms: Math.min(ms, 15000), lang: "auto" });
+      const j = await post("stt", { audio: await b64(blob), mime: blob.type, ms: Math.min(ms, 15000), lang: "auto", hint: String(hintFn() || "").slice(-200) });
       if (stopped) return;
       onSec && onSec(+(j && j.sec) || 0);   // giây đã tính vào hạn mức ngày (đồng hồ ở rp-stt-mode.js)
       const text = j && String(j.text || "").trim();

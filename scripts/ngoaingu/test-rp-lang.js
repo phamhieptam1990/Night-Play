@@ -34,7 +34,7 @@ const VI_REPLY = "Tuyệt vời! Bạn gọi món rất tốt. Bạn thử nói 
   seen.length = 0;
   await mk("Nice!")("/api/roleplay/turn", { ...base, level: "A2" });
   t("không gửi ui: coi là EN", !sys(seen[0]).includes("language_mode"));
-  t("langBlock: bắt AI mỗi ngôn ngữ một câu riêng (để chọn đúng giọng đọc)", /OWN sentence/.test(P.langBlock("vi", "A2")) && /full diacritics/.test(P.langBlock("vi", "B1")));
+  t("langBlock: bắt AI mỗi ngôn ngữ một câu riêng (để chọn đúng giọng đọc)", /own sentence/i.test(P.langBlock("vi", "A2")) && /full diacritics/.test(P.langBlock("vi", "B1")));
 
   /* 2. lời AI tiếng Việt qua bộ lọc (cả trẻ em lẫn 13+) */
   let r = await mk(VI_REPLY)("/api/roleplay/turn", { ...base, level: "A2", ui: "vi" });
@@ -63,7 +63,7 @@ const VI_REPLY = "Tuyệt vời! Bạn gọi món rất tốt. Bạn thử nói 
   r = await call("/api/roleplay/turn", { scenarioId: "restaurant", lang: "en", level: "A2", ui: "en" });
   t("mở đầu A2 + giao diện EN: chỉ tiếng Anh", r.status === 200 && !/[ạảãàáăâêôơưđ]/i.test(r.body.reply));
   r = await call("/api/roleplay/turn", { scenarioId: "free-chat", lang: "en", level: "A2", ui: "vi" });
-  t("trò chuyện tự do A2 + VI: menu mở đầu có tiếng Việt", /Bubi/.test(r.body.reply) && /Bạn muốn làm gì/.test(r.body.reply), r.body.reply);
+  t("trò chuyện tự do A2 + VI: lời chào chỉ tiếng Anh tự nhiên, có tên linh vật (chủ site chỉnh 2026-12-08: không dịch lại, không menu)", /Bubi/.test(r.body.reply) && !/[ạảãàáăâêôơưđ]/i.test(r.body.reply), r.body.reply);
 
   /* 5. bộ lọc tiếng Việt có dấu */
   for (const ok of ["Hôm nay bạn ngủ ngon không?", "Con cá này rất lớn", "Hãy nói từ từ nhé", "Tôi muốn uống một lon nước", "Tôi có một con chó rất dễ thương", "Bạn nói rất tốt, cứ thử nữa nhé"])

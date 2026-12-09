@@ -26,6 +26,7 @@ import { planLine, openPlan, loginThen } from "./rp-plan.js";
 import { stars } from "./rp-stars.js";
 import { expectLang, sttChip } from "./rp-stt-lang.js";
 import * as Speech from "../learn/speech.js";
+import { setHint } from "../stt/cloud.js";
 import { PERSONAS } from "./rp-persona.js"; import { more } from "./rp-more.js"; import { chatBtn, stopBtn } from "./rp-card-chat.js"; import * as Vi from "./rp-vi-sub.js";
 const MAX = 60;   // trần chống spam; giới hạn thật là phút (o.limit)
 export function chat(root, o) {
@@ -101,6 +102,7 @@ export function chat(root, o) {
   };
   let sttOverride = "";   // người học ép EN/VI bằng nút trên thẻ micro (chỉ trong phiên)
   const lastAi = () => (hist.filter((x) => x.r === "a").pop() || {}).t || "";
+  setHint(() => lastAi().replace(/\{\/?(vi|en|ja|ko)\}/g, "").replace(/\s+/g, " ").trim());   // Whisper: câu cuối của AI làm ngữ cảnh nhận dạng
   const recLang = () => expectLang({ ui, level, last: lastAi(), override: sttOverride, target: lang });   // ngôn ngữ nhận dạng giọng nói: theo câu cuối của AI (chế độ song ngữ)
   const voice = createVoice({
     lang,
