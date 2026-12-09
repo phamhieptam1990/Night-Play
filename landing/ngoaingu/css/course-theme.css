@@ -50,3 +50,85 @@
 .iw-ta { border-color: var(--cs-edge); box-shadow: inset 0 1px 6px color-mix(in srgb, var(--cs-glow) 40%, transparent); }
 .iw-score { border-color: var(--cs-on-edge); }
 @media (prefers-reduced-motion: reduce) { .cs-choice, .cs-prepcard, .iw-card { transition: none; transform: none !important; } }
+
+/* ===== Chỉnh màn câu hỏi (ảnh điện thoại 2026-12-09) ===== */
+/* 1) Nút Kiểm tra lúc chưa chọn: rõ là "chưa bấm được" (nền tím nhạt + chữ đậm), không phải nút hỏng */
+html .cs-check:disabled {
+  box-sizing: border-box;
+  opacity: 1;
+  cursor: not-allowed;
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+  color: var(--ink2);
+  border: 2px dashed var(--cs-edge);
+  box-shadow: none;
+}
+/* 2) Hàng nghe: nút loa to và nút "Chậm" cùng cao, cùng bo, thẳng hàng */
+.cs-listen { align-items: stretch; }
+.cs-listen .cs-say.big, .cs-listen .cs-say.lab { min-height: 64px; border-radius: 18px; }
+.cs-listen .cs-say.lab { padding: 0 18px; gap: 8px; }
+.cs-listen .cs-say.lab span { font-size: 15px; }
+.cs-play.kid .cs-listen .cs-say.big, .cs-play.kid .cs-listen .cs-say.lab { min-height: 76px; }
+/* 3) Thẻ đáp án (chế độ sáng): nền ngả tím rõ hơn trắng, viền dày hơn, nổi khối có vạch sáng phía trên */
+html:not([data-theme="dark"]) .cs-choice:not(.on):not(.right):not(.wrong) {
+  background: linear-gradient(160deg, #ffffff, color-mix(in srgb, var(--accent) 16%, #ffffff));
+  border: 2px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  box-shadow: inset 0 1px 0 #fff, 0 6px 16px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+/* Nút trong màn học: luôn vừa khung (viền không làm tràn), nút phụ cùng kiểu thẻ kính */
+.cs-check, .cs-foot .ng-btn, .cs-actions .ng-btn { box-sizing: border-box; }
+.cs-play .ng-btn:not(.go), .cs-foot .ng-btn:not(.go) { background: var(--cs-card); border: 2px solid var(--cs-edge); color: var(--ink); box-shadow: 0 4px 14px color-mix(in srgb, var(--cs-glow) 45%, transparent); }
+/* Đầu màn chương: nhãn thành viên thuốc, tiêu đề to đậm, danh sách "Sau chương này bạn có thể" thành thẻ có dấu ✓ */
+.cs-unitview .cs-ukick { justify-self: start; padding: 5px 12px; border-radius: 999px; color: var(--ink); background: color-mix(in srgb, var(--accent) 14%, transparent); border: 1px solid var(--cs-edge); letter-spacing: 0.06em; }
+.cs-unitview h2 { font-size: clamp(26px, 7vw, 34px); line-height: 1.15; font-weight: 900; }
+.cs-unitview .cs-lab { display: flex; align-items: center; gap: 8px; color: var(--ink2); margin-top: 6px; }
+.cs-unitview .cs-lab::before { content: ""; width: 22px; height: 4px; border-radius: 2px; background: var(--accent); }
+.cs-cando { list-style: none; padding: 12px 14px; border-radius: 16px; background: var(--cs-card); border: 1px solid var(--cs-edge); box-shadow: var(--cs-shadow); color: var(--ink); gap: 10px; }
+.cs-cando li { position: relative; padding-left: 30px; line-height: 1.4; }
+.cs-cando li::before { content: "✓"; position: absolute; left: 0; top: 1px; width: 21px; height: 21px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 12px; font-weight: 900; display: grid; place-items: center; }
+/* ===== Chữ trần -> thẻ/callout: nhãn mục, tiêu đề, ghi chú, danh sách ✓, hint đầu hub ===== */
+.cs-app .cs-lab { display: flex; align-items: center; gap: 8px; color: var(--ink2); margin-top: 6px; letter-spacing: 0.06em; }
+.cs-app .cs-lab::before { content: ""; flex: none; width: 22px; height: 4px; border-radius: 2px; background: var(--accent); }
+.cs-cando, .cs-rubric, .cs-exam-rules { list-style: none; margin: 0; padding: 12px 14px; display: grid; gap: 10px; border-radius: 16px; background: var(--cs-card); border: 1px solid var(--cs-edge); box-shadow: var(--cs-shadow); color: var(--ink); font-size: 15px; }
+.cs-rubric li, .cs-exam-rules li { position: relative; padding-left: 30px; line-height: 1.4; }
+.cs-rubric li::before, .cs-exam-rules li::before { content: "✓"; position: absolute; left: 0; top: 1px; width: 21px; height: 21px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 12px; font-weight: 900; display: grid; place-items: center; }
+/* callout: dòng hint đầu hub + ghi chú (cs-note) có vạch nhấn bên trái và chữ "i" tròn */
+.cs-hint, .cs-note:not(.cs-exam-wait):not(:empty), .cs-prompt {
+  position: relative; box-sizing: border-box; padding: 12px 14px 12px 50px; border-radius: 14px; color: var(--ink); line-height: 1.45;
+  background: color-mix(in srgb, var(--accent) 9%, var(--panel)); border: 1px solid var(--cs-edge); border-left: 4px solid var(--accent);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--cs-glow) 40%, transparent);
+}
+.cs-hint::before, .cs-note:not(.cs-exam-wait):not(:empty)::before { content: "i"; position: absolute; left: 14px; top: 12px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 900 14px/24px Georgia, serif; text-align: center; }
+.cs-hint { flex: 1 1 100%; font-size: 15px; }
+.cs-note.cs-exam-msg:empty { display: none; }
+.cs-prompt { padding-left: 14px; }
+/* tiêu đề to đậm có vạch nhấn */
+.cs-ttl, .cs-rule h3, .cs-certs h3, .cs-prep h3, .cs-exam h3, .cs-examintro h2 { display: flex; align-items: center; gap: 10px; font-weight: 900; line-height: 1.2; }
+.cs-ttl::before, .cs-rule h3::before, .cs-certs h3::before, .cs-prep h3::before, .cs-exam h3::before, .cs-examintro h2::before { content: ""; flex: none; width: 5px; align-self: stretch; min-height: 20px; border-radius: 3px; background: var(--accent); }
+.cs-ttl { font-size: clamp(22px, 6vw, 28px); }
+.cs-ruletxt { border-left: 4px solid var(--accent); border-color: var(--cs-edge); box-shadow: 0 4px 14px color-mix(in srgb, var(--cs-glow) 40%, transparent); line-height: 1.5; }
+.cs-ruletxt { border-left-color: var(--accent); }
+.cs-count { padding: 2px 10px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 12%, transparent); border: 1px solid var(--cs-edge); color: var(--ink); }
+.cs-result h2 { font-size: clamp(26px, 7vw, 32px); font-weight: 900; }
+.cs-rsub { padding: 10px 14px; border-radius: 14px; background: var(--cs-card); border: 1px solid var(--cs-edge); color: var(--ink); }
+.cs-xp { padding: 4px 16px; border-radius: 999px; background: color-mix(in srgb, #e5a000 16%, var(--panel)); border: 1px solid color-mix(in srgb, #e5a000 55%, var(--cs-edge)); color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .cs-hint, .cs-note { transition: none; } }
+/* nhãn nhỏ trong thẻ (mục tiêu, câu mẫu, giáo viên mở đầu, CÂU n) thành viên thuốc */
+.cs-goal > small, .cs-opener > small, .cs-model > small, .cs-en { justify-self: start; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: 0.04em; color: var(--ink); background: color-mix(in srgb, var(--accent) 14%, transparent); border: 1px solid var(--cs-edge); }
+/* chấm IELTS: tiêu đề có vạch nhấn, nhãn mục, ghi chú dạng callout, nhãn nhỏ thành thuốc */
+.iw-pick h2, .iw-edit h2, .iw-pick h3, .iw-sec h3 { display: flex; align-items: center; gap: 10px; font-weight: 900; line-height: 1.2; }
+.iw-pick h2::before, .iw-edit h2::before, .iw-pick h3::before, .iw-sec h3::before { content: ""; flex: none; width: 5px; align-self: stretch; min-height: 18px; border-radius: 3px; background: var(--accent); }
+.iw-pick h2, .iw-edit h2 { font-size: clamp(24px, 6.5vw, 30px); }
+.iw-pick h3, .iw-sec h3 { margin-top: 14px; }
+.iw-pick p.iw-small, .iw-note, .iw-edit p.iw-small {
+  position: relative; box-sizing: border-box; padding: 12px 14px 12px 50px; border-radius: 14px; color: var(--ink); line-height: 1.45; font-size: 14px;
+  background: color-mix(in srgb, var(--accent) 9%, var(--panel)); border: 1px solid var(--cs-edge); border-left: 4px solid var(--accent);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--cs-glow) 40%, transparent);
+}
+.iw-pick p.iw-small::before, .iw-note::before, .iw-edit p.iw-small::before { content: "i"; position: absolute; left: 14px; top: 12px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 900 14px/24px Georgia, serif; text-align: center; }
+.iw-edit .cs-ukick { justify-self: start; padding: 5px 12px; border-radius: 999px; color: var(--ink); background: color-mix(in srgb, var(--accent) 14%, transparent); border: 1px solid var(--cs-edge); letter-spacing: 0.06em; width: fit-content; }
+.iw-lab { display: flex; align-items: center; gap: 8px; }
+.iw-lab::before { content: ""; width: 22px; height: 4px; border-radius: 2px; background: var(--accent); }
+.iw-prompt > small, .iw-ctx small { justify-self: start; padding: 3px 10px; border-radius: 999px; font-weight: 800; color: var(--ink); background: color-mix(in srgb, var(--accent) 14%, transparent); border: 1px solid var(--cs-edge); }
+.iw-count { padding: 4px 12px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 10%, transparent); border: 1px solid var(--cs-edge); color: var(--ink); flex: 0 1 auto; }
+.iw-warn { border-left: 4px solid var(--warn); }
+.iw-model { border-left: 4px solid var(--accent); box-shadow: 0 4px 14px color-mix(in srgb, var(--cs-glow) 40%, transparent); }

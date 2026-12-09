@@ -138,7 +138,7 @@
 .cs-ln.b .cs-lb { background: color-mix(in srgb, var(--accent) 12%, var(--panel)); }
 .cs-ln.now .cs-lb { border-color: var(--accent); border-width: 2px; }
 .cs-lt { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
-.cs-lv { color: var(--ink2); font-size: 13px; }
+.cs-lvi { color: var(--ink2); font-size: 13px; }
 .cs-tog[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--panel)); }
 /* AI + nhiệm vụ */
 .cs-ai, .cs-task { display: grid; gap: 10px; }

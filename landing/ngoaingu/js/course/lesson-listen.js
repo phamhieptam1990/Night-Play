@@ -15,7 +15,7 @@ export function listenSteps(L, ctx) {
       const row = el("div", "cs-ln " + (ln.who === "B" ? "b" : "a")),
         bub = el("div", "cs-lb");
       const tx = el("p", "cs-lt", ln.t),
-        vi = el("small", "cs-lv", ln.vi || "");
+        vi = el("small", "cs-lvi", ln.vi || "");
       tx.lang = lang;
       vi.hidden = !showVi;
       bub.append(tx, vi);
