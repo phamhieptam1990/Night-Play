@@ -30,6 +30,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/shared/fonts.css">
 <link rel="stylesheet" href="/shared/theme.css">
 <link rel="stylesheet" href="/lp/landing.css">
+<link rel="stylesheet" href="/lp/doors.css">
 <link rel="stylesheet" href="/lp/seo-content.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nightplay.vn/#org","name":"Play Hub","url":"https://nightplay.vn/","logo":"https://nightplay.vn/lp/img/logo.svg","email":"support@nightplay.vn"},{"@type":"WebSite","@id":"https://nightplay.vn/#site","url":"https://nightplay.vn/","name":"Play Hub","publisher":{"@id":"https://nightplay.vn/#org"}},{"@type":"Article","@id":"https://nightplay.vn/bai-viet/luyen-noi-ngoai-ngu-voi-giao-vien-ai/#article","headline":"Luyện nói tiếng Anh, Nhật, Hàn với giáo viên AI: cách hoạt động và chi phí","description":"Giáo viên AI của Học Vui Ngoại Ngữ cho bạn luyện nói tiếng Anh, Nhật, Hàn theo tình huống bằng micro hoặc gõ chữ. Cách dùng, giới hạn và giá gói 79.000–199.000đ mỗi tháng.","datePublished":"2026-12-09","dateModified":"2026-12-09","inLanguage":"vi","mainEntityOfPage":"https://nightplay.vn/bai-viet/luyen-noi-ngoai-ngu-voi-giao-vien-ai/","image":"https://nightplay.vn/lp/img/og.png","author":{"@id":"https://nightplay.vn/#org"},"publisher":{"@id":"https://nightplay.vn/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://nightplay.vn/"},{"@type":"ListItem","position":2,"name":"Bài viết","item":"https://nightplay.vn/bai-viet/"},{"@type":"ListItem","position":3,"name":"Luyện nói tiếng Anh, Nhật, Hàn với giáo viên AI: cách hoạt động và chi phí","item":"https://nightplay.vn/bai-viet/luyen-noi-ngoai-ngu-voi-giao-vien-ai/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Có cần cài app không?","acceptedAnswer":{"@type":"Answer","text":"Không. Mở trang là học, dùng được trên điện thoại và máy tính."}},{"@type":"Question","name":"Micro dùng thế nào?","acceptedAnswer":{"@type":"Answer","text":"Bấm nút nói, cho phép micro khi trình duyệt hỏi, nói xong sẽ tự dừng. Không có micro thì gõ chữ."}},{"@type":"Question","name":"Sao không nghe được giọng Nhật hoặc Hàn?","acceptedAnswer":{"@type":"Answer","text":"Máy cần có giọng đọc tương ứng; không có giọng thì bạn vẫn luyện bằng cách gõ."}}]}]}</script>
 </head>
@@ -39,14 +40,23 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
  <div class="wrap bar">
   <a class="brand" href="/" aria-label="Play Hub"><img src="/lp/img/logo.svg" width="34" height="34" alt=""><span>Play Hub</span></a>
   <nav class="links" aria-label="Chính"><a href="/play/">Game</a><a href="/hoc/">Học Vui</a><a href="/ngoaingu/">Ngoại Ngữ</a><a href="/san-pham/">Sản phẩm</a><a href="/bai-viet/">Bài viết</a></nav>
+  <div class="tools">
+   <a class="lang" href="/en/" hreflang="en" lang="en" aria-label="English">EN</a>
+   <button class="ico" id="themeBtn" type="button" aria-label="Đổi giao diện sáng/tối"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+   <a class="btn sm" href="/play/">Chơi ngay</a>
+  </div>
  </div>
+ <nav class="sc-strip" aria-label="Mục chính"><a href="/play/">Game</a><a href="/hoc/">Học Vui</a><a href="/ngoaingu/">Ngoại Ngữ</a><a href="/san-pham/">Sản phẩm</a><a href="/bai-viet/">Bài viết</a></nav>
 </header>
 <main id="main">
-<article class="sc"><div class="wrap">
-<p class="crumb"><a href="/">Trang chủ</a> › <a href="/bai-viet/">Bài viết</a> › Luyện nói tiếng Anh, Nhật, Hàn với giáo viên AI: cách hoạt động và chi phí</p>
+<section class="sc-hero"><div class="wrap">
+<p class="sc-crumb"><a href="/">Trang chủ</a> › <a href="/bai-viet/">Bài viết</a></p>
+<span class="sc-tag">BÀI VIẾT</span>
 <h1>Luyện nói tiếng Anh, Nhật, Hàn với giáo viên AI: cách hoạt động và chi phí</h1>
-<p class="meta">Đăng ngày <time datetime="2026-12-09">09/12/2026</time> · Play Hub</p>
+<p class="sc-meta">Đăng ngày <time datetime="2026-12-09">09/12/2026</time> · Play Hub</p>
 <p class="lead">Rào cản lớn nhất khi học ngoại ngữ là không có người để nói cùng. Giáo viên AI của Học Vui Ngoại Ngữ cho bạn một người đối thoại sẵn sàng mọi lúc, ngay trong trình duyệt.</p>
+</div></section>
+<article class="sc-body"><div class="wrap">
 <h2>Luyện nói hoạt động thế nào?</h2>
 <ol><li>Chọn tiếng Anh, tiếng Nhật hoặc tiếng Hàn rồi chọn một tình huống (gọi món ở nhà hàng, nhận phòng khách sạn, hỏi đường, khám bệnh, qua cửa nhập cảnh…; có 50 tình huống cho tiếng Anh).</li><li>Bấm nút nói và cho phép micro khi trình duyệt hỏi; nói xong hệ thống tự dừng. Không có micro thì gõ chữ.</li><li>Giáo viên AI đóng vai người đối diện, trả lời lại bạn để cuộc trò chuyện đi tiếp; bạn có thể nghe lại câu mẫu và gợi ý ở từng tình huống.</li></ol>
 <h2>Học theo khoá hay luyện tự do?</h2>
@@ -58,11 +68,12 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <h2>Giới hạn cần biết</h2>
 <p>Giáo viên AI là công cụ luyện tập, có thể mắc lỗi; nghe giọng Nhật hoặc Hàn cần máy có giọng đọc tương ứng. Không thay thế giáo viên thật nếu bạn cần chấm điểm chính thức.</p>
 <h2>Câu hỏi thường gặp</h2>
-<details><summary>Có cần cài app không?</summary><p>Không. Mở trang là học, dùng được trên điện thoại và máy tính.</p></details>
+<div class="faq"><details><summary>Có cần cài app không?</summary><p>Không. Mở trang là học, dùng được trên điện thoại và máy tính.</p></details>
 <details><summary>Micro dùng thế nào?</summary><p>Bấm nút nói, cho phép micro khi trình duyệt hỏi, nói xong sẽ tự dừng. Không có micro thì gõ chữ.</p></details>
-<details><summary>Sao không nghe được giọng Nhật hoặc Hàn?</summary><p>Máy cần có giọng đọc tương ứng; không có giọng thì bạn vẫn luyện bằng cách gõ.</p></details>
-<p class="cta"><a class="btn big" href="/ngoaingu/hoc-thu/">Thử luyện nói ngay</a></p>
-<p class="related">Xem thêm: <a href="/san-pham/">Giới thiệu sản phẩm</a> · <a href="/bai-viet/">Tất cả bài viết</a></p>
+<details><summary>Sao không nghe được giọng Nhật hoặc Hàn?</summary><p>Máy cần có giọng đọc tương ứng; không có giọng thì bạn vẫn luyện bằng cách gõ.</p></details></div>
+<div class="sc-cta"><p>Luyện nói tiếng Anh, Nhật, Hàn với giáo viên AI: thử ngay, miễn phí để bắt đầu.</p><a class="btn big" href="/ngoaingu/hoc-thu/">Thử luyện nói ngay</a></div>
+<div class="sc-related"><h2>Đọc tiếp</h2><ul class="sc-cards"><li><a class="sc-card" href="/bai-viet/tu-vung-jlpt-topik-theo-cap/"><h3>Từ vựng JLPT N5–N1 và TOPIK 1–6 theo cấp: cách học bằng bộ từ của Học Vui</h3><span class="more">Đọc bài →</span></a></li><li><a class="sc-card" href="/bai-viet/game-ngan-khong-quang-cao-cho-be/"><h3>Game ngắn không quảng cáo cho bé: Pop Play giúp bố mẹ yên tâm thế nào</h3><span class="more">Đọc bài →</span></a></li></ul>
+<p class="sc-note"><a href="/san-pham/">Giới thiệu sản phẩm</a> · <a href="/bai-viet/">Tất cả bài viết</a></p></div>
 </div></article>
 </main>
 <footer class="foot">
@@ -71,6 +82,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
   <p class="copy">&copy; 2026 Play Hub · nightplay.vn</p>
  </div>
 </footer>
+<script src="/lp/seo-content.js" defer></script>
 <script src="/shared/track.js" defer></script>
 </body>
 </html>

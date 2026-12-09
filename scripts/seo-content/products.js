@@ -48,30 +48,36 @@ const P = {
   },
 };
 const li = (a) => a.map((x) => `<li>${x}</li>`).join("");
+const STY = [["pop", "🎈", "door pop"], ["night", "🌙", "door night"], ["sch", "📚", "door sch"], ["scn", "🌏", "door scn"]];
 function build(c) {
   const alt = [["vi", "/san-pham/"], ["en", "/en/products/"], ["x-default", "/san-pham/"]];
-  const body = `<article class="sc"><div class="wrap">
-<p class="crumb"><a href="${c.lang === "vi" ? "/" : "/en/"}">${c.home}</a> › ${c.h1}</p>
+  const body = `<section class="sc-hero"><div class="wrap">
+<p class="sc-crumb"><a href="${c.lang === "vi" ? "/" : "/en/"}">${c.home}</a> › ${c.h1}</p>
+<span class="sc-tag">${c.lang === "vi" ? "SẢN PHẨM" : "PRODUCTS"}</span>
 <h1>${c.h1}</h1>
 <p class="lead">${c.lead}</p>
-<ul class="cards">${c.prods.map((p) => `<li><h3><a href="${p[1]}">${p[0]}</a></h3><p>${p[2]}</p></li>`).join("")}</ul>
-${c.prods.map((p) => `<section id="${p[1].replace(/\W+/g, "")}"><h2>${p[0]}: ${p[2]}</h2>
-<p><b>${c.labels.who}:</b> ${p[3]}.</p>
+<div class="cta"><a class="btn big" href="${c.ctaH}">${c.cta}</a></div>
+</div></section>
+<div class="sc-body"><div class="wrap">
+<div class="sc-tiles">${c.prods.map((p, i) => `<a class="${STY[i][2]}" href="#${p[1].replace(/\W+/g, "")}"><span class="di" aria-hidden="true">${STY[i][1]}</span><span class="dt"><b>${p[0]}</b><small>${p[2]}</small></span></a>`).join("")}</div>
+${c.prods.map((p, i) => `<section class="sc-prod ${STY[i][0]}" id="${p[1].replace(/\W+/g, "")}">
+<div class="ph"><span class="di" aria-hidden="true">${STY[i][1]}</span><h2>${p[0]}: ${p[2]}</h2></div>
+<p class="who"><b>${c.labels.who}:</b> ${p[3]}.</p>
 <h3>${c.labels.has}</h3><ul>${li(p[4])}</ul>
-<p><b>${c.labels.price}:</b> ${p[5]}.</p>
-<p><a class="btn" href="${p[1]}">${p[0]} →</a></p></section>`).join("\n")}
+<span class="sc-price"><b>${c.labels.price}:</b> ${p[5]}</span><br>
+<a class="btn" href="${p[1]}">${p[0]} →</a></section>`).join("\n")}
 <h2>${c.plansH}</h2>
-<div class="tw"><table><thead><tr>${c.plansHead.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${c.plans.map((r) => `<tr>${r.map((x) => `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
-<p>${c.plansNote}</p>
+<div class="sc-plans">${c.plans.map((r) => `<div class="sc-plan"><b>${r[0]}</b><span class="pp">${r[1]}</span><span>${r[2]}</span></div>`).join("")}</div>
+<p class="sc-note">${c.plansNote}</p>
 <h2>${c.faqH}</h2>
-${c.faq.map((q) => `<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("\n")}
-<p class="cta"><a class="btn big" href="${c.ctaH}">${c.cta}</a>${c.more ? ` <a class="btn ghost" href="${c.moreH}">${c.more}: ${c.moreT}</a>` : ""}</p>
-</div></article>`;
+<div class="faq">${c.faq.map((q) => `<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("\n")}</div>
+${c.more ? `<div class="sc-cta"><p>${c.moreT}</p><a class="btn big" href="${c.moreH}">${c.more}</a></div>` : ""}
+</div></div>`;
   const url = SITE + c.path;
   const graph = [org, site,
     { "@type": "WebPage", "@id": url + "#page", url, name: c.t, description: c.d, inLanguage: c.lang, isPartOf: { "@id": SITE + "/#site" }, about: { "@id": SITE + "/#org" } },
     { "@type": "ItemList", name: c.h1, itemListElement: c.prods.map((p, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "WebApplication", name: p[0], description: p[2], url: SITE + p[1], applicationCategory: i < 2 ? "GameApplication" : "EducationalApplication", operatingSystem: "Web", inLanguage: c.lang, offers: { "@type": "Offer", price: "0", priceCurrency: "VND" } } })) },
     crumbs([[c.home, c.lang === "vi" ? "/" : "/en/"], [c.h1, c.path]]), faq(c.faq)];
-  return page({ lang: c.lang, path: c.path, title: c.t, desc: c.d, alt, body, graph });
+  return page({ langHref: c.lang === "vi" ? "/en/products/" : "/san-pham/", lang: c.lang, path: c.path, title: c.t, desc: c.d, alt, body, graph });
 }
 module.exports = { vi: build(P.vi), en: build(P.en), paths: { vi: P.vi.path, en: P.en.path } };

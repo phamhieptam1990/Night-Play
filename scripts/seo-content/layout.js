@@ -47,6 +47,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/shared/fonts.css">
 <link rel="stylesheet" href="/shared/theme.css">
 <link rel="stylesheet" href="/lp/landing.css">
+<link rel="stylesheet" href="/lp/doors.css">
 <link rel="stylesheet" href="/lp/seo-content.css">
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": o.graph })}</script>
 </head>
@@ -56,7 +57,13 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
  <div class="wrap bar">
   <a class="brand" href="${lang === "vi" ? "/" : "/en/"}" aria-label="Play Hub"><img src="/lp/img/logo.svg" width="34" height="34" alt=""><span>Play Hub</span></a>
   <nav class="links" aria-label="${lang === "vi" ? "Chính" : "Main"}">${links}</nav>
+  <div class="tools">
+   <a class="lang" href="${o.langHref || (lang === "vi" ? "/en/" : "/")}" hreflang="${lang === "vi" ? "en" : "vi"}" lang="${lang === "vi" ? "en" : "vi"}" aria-label="${lang === "vi" ? "English" : "Tiếng Việt"}">${lang === "vi" ? "EN" : "VI"}</a>
+   <button class="ico" id="themeBtn" type="button" aria-label="${lang === "vi" ? "Đổi giao diện sáng/tối" : "Switch light/dark theme"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+   <a class="btn sm" href="/play/">${lang === "vi" ? "Chơi ngay" : "Play now"}</a>
+  </div>
  </div>
+ <nav class="sc-strip" aria-label="${lang === "vi" ? "Mục chính" : "Sections"}">${links}</nav>
 </header>
 <main id="main">
 ${o.body}
@@ -67,6 +74,7 @@ ${o.body}
   <p class="copy">&copy; 2026 Play Hub · nightplay.vn</p>
  </div>
 </footer>
+<script src="/lp/seo-content.js" defer></script>
 <script src="/shared/track.js" defer></script>
 </body>
 </html>
