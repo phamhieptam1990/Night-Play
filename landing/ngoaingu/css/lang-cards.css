@@ -1,0 +1,25 @@
+/* Ba thẻ "Ba ngôn ngữ, ba lộ trình" (trang chủ): (1) BỐ CỤC ĐỀU: thẻ cao bằng nhau, mô tả/ví dụ cao bằng nhau, nút luôn nằm đáy thẻ thẳng hàng;
+   (2) MỖI NGÔN NGỮ MỘT MÀU (--lc, cùng màu với ba thẻ số từ ở trang Từ vựng): Anh xanh dương, Nhật hồng đỏ, Hàn xanh lá. Class ng-lang-en/ja/ko ở scripts/ngoaingu/tpl.html.
+   Nạp SAU card-system.css và hover-fx.css (dùng :root:root + .ng-langs để thắng độ ưu tiên của hover-fx). */
+.ng-lang-en { --lc: #2f7df6; }
+.ng-lang-ja { --lc: #e5486b; }
+.ng-lang-ko { --lc: #1fa97a; }
+:root:root .ng-langs .ng-lang { display: flex; flex-direction: column; align-items: stretch; --lc-d: color-mix(in srgb, var(--lc) 72%, #000); }
+html[data-theme="dark"] .ng-langs .ng-lang { --lc-d: color-mix(in srgb, var(--lc) 55%, #fff); }
+:root:root .ng-langs .ng-lang p:not(.ng-cnt) { min-height: 3.2em; margin: 0 0 12px; }
+:root:root .ng-langs .ng-lang .ng-ex { min-height: 56px; display: flex; align-items: center; box-sizing: border-box; margin: 0 0 12px; border-left-color: var(--lc); background: color-mix(in srgb, var(--lc) 9%, var(--panel)); color: var(--lc-d); }
+:root:root .ng-langs .ng-lang .ng-cnt { margin: 0 0 14px; }
+:root:root .ng-langs .ng-lang .btn { margin-top: auto; }
+/* màu theo ngôn ngữ */
+:root:root .ng-langs .ng-lang { border-color: color-mix(in srgb, var(--lc) 40%, var(--line)); box-shadow: 0 2px 10px color-mix(in srgb, var(--lc) 12%, transparent); }
+:root:root .ng-langs .ng-lang::before { background: linear-gradient(90deg, var(--lc), color-mix(in srgb, var(--lc) 45%, #fff)); }
+:root:root .ng-langs .ng-lang .ng-glyph { background: color-mix(in srgb, var(--lc) 16%, var(--panel)); color: var(--lc-d); }
+:root:root .ng-langs .ng-lang:is(:hover, :focus-within) { border-color: var(--lc); box-shadow: 0 18px 36px color-mix(in srgb, var(--lc) 30%, transparent); }
+:root:root .ng-langs .ng-lang:hover .ng-glyph { background: var(--lc); color: #fff; }
+:root:root .ng-langs .ng-lang .btn:not(.ghost) {
+  background-image: linear-gradient(135deg, color-mix(in srgb, var(--lc) 78%, #000), color-mix(in srgb, var(--lc) 58%, #000));
+  background-color: color-mix(in srgb, var(--lc) 70%, #000);
+  border-color: color-mix(in srgb, var(--lc) 65%, #000);
+  color: #fff;
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--lc) 45%, #000);
+}

@@ -1,0 +1,36 @@
+/* Trang Từ vựng: (1) ô lọc "Lọc trong cấp này..." cùng kiểu kính + viền nhấn như thẻ; (2) ba thẻ số từ (Anh / Nhật / Hàn) ở trang Từ vựng: mỗi tiếng một màu để phân biệt nhanh. Class vp-stat-en/ja/ko do js/vocab/vocab-topics.js đặt.
+   --sc = màu nhấn của thẻ; số lấy màu --sc pha mực để đủ tương phản. Nạp SAU vocab-page.css. */
+.vp-stat-en { --sc: #2f7df6; }
+.vp-stat-ja { --sc: #e5486b; }
+.vp-stat-ko { --sc: #1fa97a; }
+:is(.vp-stat-en, .vp-stat-ja, .vp-stat-ko) {
+  background: linear-gradient(140deg, color-mix(in srgb, var(--sc) 16%, var(--panel)), color-mix(in srgb, var(--sc) 6%, var(--panel)));
+  border: 1.5px solid color-mix(in srgb, var(--sc) 55%, var(--line));
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--sc) 20%, transparent);
+  position: relative;
+  overflow: hidden;
+}
+:is(.vp-stat-en, .vp-stat-ja, .vp-stat-ko)::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5px;
+  background: var(--sc);
+}
+:is(.vp-stat-en, .vp-stat-ja, .vp-stat-ko) b { color: color-mix(in srgb, var(--sc) 55%, var(--ink)); }
+html[data-theme="dark"] :is(.vp-stat-en, .vp-stat-ja, .vp-stat-ko) {
+  background: linear-gradient(140deg, color-mix(in srgb, var(--sc) 26%, #171a2a), color-mix(in srgb, var(--sc) 10%, #171a2a));
+}
+html[data-theme="dark"] :is(.vp-stat-en, .vp-stat-ja, .vp-stat-ko) b { color: color-mix(in srgb, var(--sc) 45%, #fff); }
+:root:root :is(.vp-stat-en, .vp-stat-ja, .vp-stat-ko):hover { border-color: var(--sc); box-shadow: 0 14px 30px color-mix(in srgb, var(--sc) 38%, transparent); }
+/* ô lọc: nền kính, viền màu nhấn nhạt, biểu tượng kính lúp, focus/hover sáng viền + quầng (giống thẻ) */
+:root:root .vcf-find {
+  min-height: 48px; padding: 10px 14px 10px 44px; border-radius: 14px;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 38%, var(--line));
+  background: var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a7fb8' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") no-repeat 14px 50% / 20px;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 12%, transparent);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+:root:root .vcf-find:hover { border-color: var(--accent); }
+:root:root .vcf-find:focus, :root:root .vcf-find:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent), 0 8px 22px color-mix(in srgb, var(--accent) 22%, transparent); }
+html[data-theme="dark"]:root:root .vcf-find { background-color: color-mix(in srgb, var(--accent) 7%, #171a2a); }

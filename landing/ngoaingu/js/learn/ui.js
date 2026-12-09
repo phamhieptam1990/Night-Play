@@ -99,9 +99,14 @@ export function mount(root, E, T, titles, ui) {
       b.appendChild(icon(s.id, 44, "ng-ci"));
       const tx = el("span", "ng-ct");
       tx.appendChild(el("b", "", ttl(s.id)));
-      tx.appendChild(el("small", "", d + "/" + s.items.length));
+      const pr = el("span", "ng-cp"),
+        pb = el("span", "ng-cbar"),
+        pi = el("i");
+      pi.style.width = Math.round((d / s.items.length) * 100) + "%";
+      pb.appendChild(pi);
+      pr.append(stars(sc >= 7 ? 3 : sc >= 4 ? 2 : sc >= 1 ? 1 : 0), el("small", "", d + "/" + s.items.length));
+      tx.append(pr, pb);
       b.appendChild(tx);
-      b.appendChild(stars(sc >= 7 ? 3 : sc >= 4 ? 2 : sc >= 1 ? 1 : 0));
       b.onclick = () => E.pickSituation(s.id, d >= s.items.length ? 0 : d);
       g.appendChild(b);
     });

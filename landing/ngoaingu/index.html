@@ -45,8 +45,13 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/ngoaingu/css/rp-end.css">
 <link rel="stylesheet" href="/ngoaingu/css/daily.css">
 <link rel="stylesheet" href="/ngoaingu/css/light-cards.css">
+<link rel="stylesheet" href="/ngoaingu/css/chip-pro.css">
+<link rel="stylesheet" href="/ngoaingu/css/card-system.css">
+<link rel="stylesheet" href="/ngoaingu/css/lang-cards.css">
+<link rel="stylesheet" href="/ngoaingu/css/hover-fx.css">
 <link rel="stylesheet" href="/ngoaingu/css/persona-theme.css">
 <script src="/ngoaingu/js/persona-theme.js"></script>
+<script src="/ngoaingu/js/card-bar.js" defer></script>
 </head>
 <body data-lang="vi">
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
@@ -57,7 +62,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
   <div class="tools">
    <a class="lang" href="/en/ngoaingu/" hreflang="en" lang="en" data-set-lang="en" aria-label="Đổi sang tiếng Anh">EN</a>
    <button class="ico" id="themeBtn" type="button" aria-label="Đổi giao diện sáng/tối"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
-   <a class="btn sm" href="/ngoaingu/hoc-thu/">Học thử ngay</a>
+   <a class="btn sm" href="/ngoaingu/hoc-thu/">Học cùng AI</a>
   </div>
  </div>
 </header>
@@ -71,7 +76,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
    </div>
    <h1>Mở trang, chọn một thứ tiếng, nói câu đầu tiên.</h1>
    <p class="lead">Tiếng Anh, tiếng Nhật, tiếng Hàn: luyện câu ngắn theo tình huống đời thường, ngay trong trình duyệt. Không cài app, không tài khoản.</p>
-   <div class="ng-cta"><a class="btn big" href="/ngoaingu/hoc-thu/">Học thử ngay</a><a class="btn ghost" href="/ngoaingu/hoc/">Vào Trung tâm học</a></div>
+   <div class="ng-cta"><a class="btn big" href="/ngoaingu/hoc-thu/">Học cùng AI</a><a class="btn ghost" href="/ngoaingu/hoc/">Vào Trung tâm học</a></div>
    <ul class="ng-points"><li><img src="/ngoaingu/assets/icons/check.svg" width="22" height="22" alt="">Chạy ngay trên web</li><li><img src="/ngoaingu/assets/icons/check.svg" width="22" height="22" alt="">Nói hoặc gõ đều được</li><li><img src="/ngoaingu/assets/icons/check.svg" width="22" height="22" alt="">Tiến độ lưu trên máy bạn</li></ul>
   </div>
   <div class="ng-zone" id="hoc" role="region" aria-label="Khu luyện tập"><div class="ng-loader" role="status"><img src="/ngoaingu/assets/mascot.svg" width="76" height="76" alt=""><span>Đang tải…</span><span class="dots"><i></i><i></i><i></i></span></div><noscript>Cần bật JavaScript để dùng khu luyện tập.</noscript></div>
@@ -81,9 +86,9 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <section class="sec" id="ngonngu"><div class="wrap">
  <h2>Ba ngôn ngữ, ba lộ trình</h2><p class="center ng-sub">Mỗi tiếng có bộ bài riêng, soạn theo cách người bản xứ nói chuyện hằng ngày.</p>
  <div class="ng-langs">
-  <article class="ng-lang"><span class="ng-glyph" aria-hidden="true">A</span><h3>Tiếng Anh</h3><p>Hội thoại hằng ngày, đi làm, du lịch</p><q class="ng-ex">Could I get the check, please?</q><p class="ng-cnt" data-count="en">10 bài tình huống</p><button class="btn sm" type="button" data-pick-lang="en">Học tiếng Anh</button></article>
-  <article class="ng-lang"><span class="ng-glyph" aria-hidden="true">あ</span><h3>Tiếng Nhật</h3><p>Mức vào đầu, thể です/ます, kèm cách đọc kana</p><q class="ng-ex" lang="ja">お会計をお願いします。</q><p class="ng-cnt" data-count="ja">10 bài tình huống</p><button class="btn sm" type="button" data-pick-lang="ja">Học tiếng Nhật</button></article>
-  <article class="ng-lang"><span class="ng-glyph" aria-hidden="true">한</span><h3>Tiếng Hàn</h3><p>Mức vào đầu, thể 해요, kèm phiên âm Latin</p><q class="ng-ex" lang="ko">계산서 좀 주세요.</q><p class="ng-cnt" data-count="ko">10 bài tình huống</p><button class="btn sm" type="button" data-pick-lang="ko">Học tiếng Hàn</button></article>
+  <article class="ng-lang ng-lang-en"><span class="ng-glyph" aria-hidden="true">A</span><h3>Tiếng Anh</h3><p>Hội thoại hằng ngày, đi làm, du lịch</p><q class="ng-ex">Could I get the check, please?</q><p class="ng-cnt" data-count="en">10 bài tình huống</p><button class="btn sm" type="button" data-pick-lang="en">Học tiếng Anh</button></article>
+  <article class="ng-lang ng-lang-ja"><span class="ng-glyph" aria-hidden="true">あ</span><h3>Tiếng Nhật</h3><p>Mức vào đầu, thể です/ます, kèm cách đọc kana</p><q class="ng-ex" lang="ja">お会計をお願いします。</q><p class="ng-cnt" data-count="ja">10 bài tình huống</p><button class="btn sm" type="button" data-pick-lang="ja">Học tiếng Nhật</button></article>
+  <article class="ng-lang ng-lang-ko"><span class="ng-glyph" aria-hidden="true">한</span><h3>Tiếng Hàn</h3><p>Mức vào đầu, thể 해요, kèm phiên âm Latin</p><q class="ng-ex" lang="ko">계산서 좀 주세요.</q><p class="ng-cnt" data-count="ko">10 bài tình huống</p><button class="btn sm" type="button" data-pick-lang="ko">Học tiếng Hàn</button></article>
  </div>
 </div></section>
 <section class="sec alt" id="tinhhuong"><div class="wrap">

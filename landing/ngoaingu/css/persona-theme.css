@@ -11,6 +11,9 @@ html[data-persona="school-lunch"] { --pt: #e2dcff; --pm: #8f7ff2; --pb: #4c46c6;
 html[data-persona="rainy-day"] { --pt: #fff6d4; --pm: #ffd166; --pb: #f59a3c; --pk: #5b1f52; }
 html[data-persona="buddy"] { --pt: #e4dcff; --pm: #a78bff; --pb: #6a48f0; --pk: #25173f; }
 
+/* màu hover (hover.css, hover-fx.css) theo bạn đã chọn */
+html[data-persona]:not(#np) { --hv: var(--accent); }
+
 /* sáng: nhấn = màu sâu (--pb) pha đen cho đủ tương phản chữ trắng; nền hero = quầng --pt */
 html[data-persona]:not([data-theme="dark"]):not(#np) {
   --accent: color-mix(in srgb, var(--pb) 62%, #000);

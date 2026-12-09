@@ -1,0 +1,52 @@
+/* Hover NHIỀU KIỂU theo loại thành phần (nạp SAU hover.css, TRƯỚC persona-theme.css). Chỉ chạy khi có chuột; tắt khi prefers-reduced-motion.
+   Màu lấy từ --hv (hover.css; persona-theme.css đổi --hv theo bạn Mực Tí đã chọn). Chỉ transform/opacity/background-position, không đổi bố cục.
+   (:root:root = tăng độ ưu tiên hơn hover.css vì :is(.ng-vf li) kéo độ đặc hiệu lên.) Kiểu: mọi thẻ = như "Ba ngôn ngữ" (nhấc + viền + vạch mép trên); chip = bật phóng + nền tràn; nút chính = vệt sáng quét;
+   menu = gạch chân mọc từ giữa; icon tròn = xoay; linh vật = nhún; hàng bước/FAQ = trượt + vạch bên. */
+@keyframes fx-bob { 0%, 100% { translate: 0 0; } 40% { translate: 0 -5px; } 70% { translate: 0 1px; } }
+@keyframes fx-shine { from { transform: translateX(-130%) skewX(-18deg); } to { transform: translateX(260%) skewX(-18deg); } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* 1+2. MỌI loại thẻ hover giống "Ba ngôn ngữ, ba lộ trình" (polish-cards.css .ng-lang): nhấc 6px, viền màu nhấn, quầng mềm, vạch màu mép trên, icon xoay nhẹ (dùng rotate/scale riêng, KHÔNG đặt transform: nhiều icon như .ng-sit-ic được căn bằng transform translateY).
+     Vạch mép trên dùng inset box-shadow (không dùng ::before vì nhiều thẻ đã dùng ::before/::after cho việc khác). */
+  :root:root :is(.ng-lang, .ng-sit, .vc, .st-card, .vs-topic, .vp-stat, .ng-plancard, .pl-card, .vt-card, .ng-vf li, .ng-fbx, .cs-stat, .cs-lv:not(.soon), .cs-unit, .cs-lesson, .cs-cert, .cs-agecard, .pl-plan, .pk-today, .pk-m, .vcf-topic, .vcf-lvcard, .vcf-row, .ng-chip) {
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s, border-color 0.25s;
+  }
+  :root:root :is(.ng-lang, .ng-sit, .vc, .st-card, .vs-topic, .vp-stat, .ng-plancard, .pl-card, .vt-card, .ng-vf li, .ng-fbx, .cs-stat, .cs-lv:not(.soon), .cs-unit, .cs-lesson, .cs-cert, .cs-agecard, .pl-plan, .pk-today, .pk-m, .vcf-topic, .vcf-lvcard, .vcf-row, .ng-chip):is(:hover, :focus-within) {
+    transform: translateY(-6px);
+    border-color: var(--hv);
+    box-shadow: 0 18px 36px color-mix(in srgb, var(--hv) 26%, transparent);
+    animation: none;
+  }
+  :root:root :is(.ng-lang, .ng-sit, .vc, .st-card, .vs-topic, .vt-card, .ng-plancard, .pl-card, .cs-lv, .cs-unit, .cs-lesson, .vcf-topic, .vcf-lvcard, .vcf-row, .ng-chip):hover :is(.ng-glyph, .ic, .ng-sit-ic, .ng-ci, .st-ic, img) { rotate: -8deg; scale: 1.08; }
+  :root:root :is(.ng-lang, .ng-sit, .vc, .st-card, .vs-topic, .vt-card, .ng-plancard, .pl-card, .cs-lv, .cs-unit, .cs-lesson, .vcf-topic, .vcf-lvcard, .vcf-row, .ng-chip) :is(.ng-glyph, .ic, .ng-sit-ic, .ng-ci, .st-ic, img) { transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), rotate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  /* 3. chip / tab / pill: bật phóng, nền tràn từ trái */
+  :root:root :is(.vs-chip, .vc-chip, .ng-tab, .vt-tab, .pl-chip) {
+    background-image: linear-gradient(var(--hv-bg), var(--hv-bg)); background-repeat: no-repeat; background-size: 0% 100%; background-position: 0 0;
+    transition: background-size 0.25s ease, transform 0.18s cubic-bezier(0.3, 1.6, 0.5, 1), color 0.15s, border-color 0.15s;
+  }
+  :root:root :is(.vs-chip, .vc-chip, .ng-tab, .vt-tab, .pl-chip):not(.on):not(.cur):hover { background-size: 100% 100%; transform: translateY(-2px) scale(1.07); }
+  /* 4. nút chính: vệt sáng quét ngang + nổi */
+  :root:root :is(.btn:not(.ghost), .ng-btn.go, .vs-go) { position: relative; overflow: hidden; isolation: isolate; }
+  :root:root :is(.btn:not(.ghost), .ng-btn.go, .vs-go)::after {
+    content: ""; position: absolute; inset: 0 auto 0 0; width: 40%; z-index: -1; pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent); transform: translateX(-130%) skewX(-18deg);
+  }
+  :root:root :is(.btn:not(.ghost), .ng-btn.go, .vs-go):hover::after { animation: fx-shine 0.7s ease; }
+  /* 5. nút viền (ghost): viền chạy đầy nền từ dưới lên */
+  :root:root .btn.ghost { background-image: linear-gradient(var(--hv-bg), var(--hv-bg)); background-repeat: no-repeat; background-size: 100% 0%; background-position: 0 100%; transition: background-size 0.25s ease, transform 0.18s; }
+  :root:root .btn.ghost:hover { background-size: 100% 100%; transform: translateY(-2px); }
+  /* 6. menu trên: gạch chân mọc từ giữa (không đụng menu thả xuống ☰) */
+  :root:root .top .ng-links:not(.open) a { background-image: linear-gradient(var(--hv), var(--hv)); background-repeat: no-repeat; background-position: 50% calc(100% - 6px); background-size: 0% 2px; transition: background-size 0.25s ease, color 0.15s; }
+  :root:root .top .ng-links:not(.open) a:hover { background-size: 55% 2px; background-color: transparent; }
+  /* 7. icon tròn (đổi giao diện, ngôn ngữ, chọn bạn): xoay + phóng */
+  :root:root :is(.ico, .ng-ico, .vc-round, .vc-mic, .ng-round, .pt-btn) { transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1), background-color 0.15s, border-color 0.15s; }
+  :root:root :is(.ico, .ng-ico, .vc-round, .vc-mic, .ng-round, .pt-btn):hover { transform: rotate(14deg) scale(1.12); }
+  /* 8. linh vật (logo, avatar): nhún lên xuống */
+  :root:root :is(.brand, .mark):hover img { animation: fx-bob 0.6s ease; }
+  :root:root .pt-it:hover img { animation: fx-bob 0.6s ease; }
+  /* 9. bước / lợi ích / FAQ: trượt sang phải + vạch màu bên trái */
+  :root:root :is(.steps li, .ng-perks li, .pl-day, .faq details) { transition: transform 0.2s ease, box-shadow 0.2s, border-color 0.2s; }
+  :root:root :is(.steps li, .ng-perks li, .pl-day):hover { box-shadow: inset 4px 0 0 var(--hv), 0 8px 22px var(--hv-glow); }
+  /* 10. liên kết chữ trong đoạn văn: gạch chân vẽ dần */
+  :root:root :is(.sec p > a:not(.btn), .vp-crumb a, .flinks a) { text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 1.5px; transition: background-size 0.25s ease, color 0.15s; }
+  :root:root :is(.sec p > a:not(.btn), .vp-crumb a, .flinks a):hover { background-size: 100% 1.5px; }
+}

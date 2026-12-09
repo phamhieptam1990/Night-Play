@@ -45,7 +45,7 @@ html .vcf-lvcard.on { background: var(--np-card); color: var(--ink); border-colo
 .vcf-lvcard small { color: var(--ink2); font-size: 12px; font-weight: 700; margin-top: 4px; }
 @media (min-width: 700px) { .vcf-lvcards { grid-template-columns: repeat(3, 1fr); } }
 /* thẻ chủ đề IELTS: icon bên trái, tên + mô tả + số mục bên phải */
-.vcf-topic { align-items: center; justify-content: flex-start; gap: 12px; padding: 12px 14px; min-height: 84px; }
+.vcf-topic { align-items: flex-start; justify-content: flex-start; gap: 12px; padding: 12px 14px; min-height: 84px; }
 .vcf-topic .ic { flex: none; filter: drop-shadow(0 3px 6px color-mix(in srgb, var(--np-glow, #000) 60%, transparent)); }
 .vcf-tt { display: grid; gap: 2px; min-width: 0; }
 .vcf-td { color: var(--ink2); font-size: 13px; line-height: 1.35; }

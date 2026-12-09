@@ -14,7 +14,7 @@ function statsRow(C) {
   const row = el("div", "vp-stat-row vp-stats"),
     nums = {};
   ["en", "ja", "ko"].forEach((l) => {
-    const d = el("div", "vp-stat"),
+    const d = el("div", "vp-stat vp-stat-" + l),
       n = el("b", "", "—");
     nums[l] = n;
     d.append(n, el("span", "", t("v.stat." + l)));

@@ -45,8 +45,13 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/ngoaingu/css/rp-end.css">
 <link rel="stylesheet" href="/ngoaingu/css/daily.css">
 <link rel="stylesheet" href="/ngoaingu/css/light-cards.css">
+<link rel="stylesheet" href="/ngoaingu/css/chip-pro.css">
+<link rel="stylesheet" href="/ngoaingu/css/card-system.css">
+<link rel="stylesheet" href="/ngoaingu/css/lang-cards.css">
+<link rel="stylesheet" href="/ngoaingu/css/hover-fx.css">
 <link rel="stylesheet" href="/ngoaingu/css/persona-theme.css">
 <script src="/ngoaingu/js/persona-theme.js"></script>
+<script src="/ngoaingu/js/card-bar.js" defer></script>
 </head>
 <body data-lang="{{lang}}">
 <a class="skip" href="#main">{{skip}}</a>
@@ -81,9 +86,9 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <section class="sec" id="ngonngu"><div class="wrap">
  <h2>{{langs.h2}}</h2><p class="center ng-sub">{{langs.sub}}</p>
  <div class="ng-langs">
-  <article class="ng-lang"><span class="ng-glyph" aria-hidden="true">A</span><h3>{{l.en.name}}</h3><p>{{l.en.lv}}</p><q class="ng-ex">{{l.en.ex}}</q><p class="ng-cnt" data-count="en">{{count.en}} {{l.count}}</p><button class="btn sm" type="button" data-pick-lang="en">{{l.en.go}}</button></article>
-  <article class="ng-lang"><span class="ng-glyph" aria-hidden="true">あ</span><h3>{{l.ja.name}}</h3><p>{{l.ja.lv}}</p><q class="ng-ex" lang="ja">{{l.ja.ex}}</q><p class="ng-cnt" data-count="ja">{{count.ja}} {{l.count}}</p><button class="btn sm" type="button" data-pick-lang="ja">{{l.ja.go}}</button></article>
-  <article class="ng-lang"><span class="ng-glyph" aria-hidden="true">한</span><h3>{{l.ko.name}}</h3><p>{{l.ko.lv}}</p><q class="ng-ex" lang="ko">{{l.ko.ex}}</q><p class="ng-cnt" data-count="ko">{{count.ko}} {{l.count}}</p><button class="btn sm" type="button" data-pick-lang="ko">{{l.ko.go}}</button></article>
+  <article class="ng-lang ng-lang-en"><span class="ng-glyph" aria-hidden="true">A</span><h3>{{l.en.name}}</h3><p>{{l.en.lv}}</p><q class="ng-ex">{{l.en.ex}}</q><p class="ng-cnt" data-count="en">{{count.en}} {{l.count}}</p><button class="btn sm" type="button" data-pick-lang="en">{{l.en.go}}</button></article>
+  <article class="ng-lang ng-lang-ja"><span class="ng-glyph" aria-hidden="true">あ</span><h3>{{l.ja.name}}</h3><p>{{l.ja.lv}}</p><q class="ng-ex" lang="ja">{{l.ja.ex}}</q><p class="ng-cnt" data-count="ja">{{count.ja}} {{l.count}}</p><button class="btn sm" type="button" data-pick-lang="ja">{{l.ja.go}}</button></article>
+  <article class="ng-lang ng-lang-ko"><span class="ng-glyph" aria-hidden="true">한</span><h3>{{l.ko.name}}</h3><p>{{l.ko.lv}}</p><q class="ng-ex" lang="ko">{{l.ko.ex}}</q><p class="ng-cnt" data-count="ko">{{count.ko}} {{l.count}}</p><button class="btn sm" type="button" data-pick-lang="ko">{{l.ko.go}}</button></article>
  </div>
 </div></section>
 <section class="sec alt" id="tinhhuong"><div class="wrap">
