@@ -1,0 +1,478 @@
+{
+  "slug": "art",
+  "title": {
+    "vi": "Nghệ thuật",
+    "en": "Art & Culture"
+  },
+  "review": "draft",
+  "words": [
+    {
+      "w": "a work of art",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "một tác phẩm nghệ thuật",
+      "ex": "A work of art can express emotions that are difficult to describe in ordinary language.",
+      "exVi": "Một tác phẩm nghệ thuật có thể diễn tả cảm xúc khó mô tả bằng ngôn ngữ thông thường.",
+      "band": 6
+    },
+    {
+      "w": "art gallery",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "phòng trưng bày nghệ thuật",
+      "ex": "The local art gallery offers free entry on weekends to encourage families to visit.",
+      "exVi": "Phòng trưng bày nghệ thuật địa phương miễn phí vào cuối tuần để khuyến khích các gia đình đến xem.",
+      "band": 6
+    },
+    {
+      "w": "cultural heritage",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "di sản văn hóa",
+      "ex": "Protecting cultural heritage helps younger generations understand where their community comes from.",
+      "exVi": "Bảo vệ di sản văn hóa giúp các thế hệ trẻ hiểu cộng đồng mình bắt nguồn từ đâu.",
+      "band": 6
+    },
+    {
+      "w": "traditional crafts",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "nghề thủ công truyền thống",
+      "ex": "Traditional crafts such as weaving and pottery are disappearing as fewer young people learn them.",
+      "exVi": "Các nghề thủ công truyền thống như dệt và gốm đang mai một vì ít người trẻ học chúng.",
+      "band": 6
+    },
+    {
+      "w": "live performance",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "buổi biểu diễn trực tiếp",
+      "ex": "A live performance creates an atmosphere that no recording can fully reproduce.",
+      "exVi": "Một buổi biểu diễn trực tiếp tạo ra bầu không khí mà không bản ghi nào tái hiện trọn vẹn.",
+      "band": 6
+    },
+    {
+      "w": "exhibition",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "triển lãm",
+      "ex": "The exhibition attracted thousands of visitors who were curious about the artist's early sketches.",
+      "exVi": "Triển lãm thu hút hàng nghìn khách tham quan tò mò về các bản phác thảo thời đầu của họa sĩ.",
+      "band": 6
+    },
+    {
+      "w": "creativity",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "tính sáng tạo",
+      "ex": "Art lessons at school nurture creativity, which is valuable in almost every profession.",
+      "exVi": "Các giờ học nghệ thuật ở trường nuôi dưỡng tính sáng tạo, vốn có giá trị trong hầu hết mọi nghề.",
+      "band": 6
+    },
+    {
+      "w": "a talented painter",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "một họa sĩ tài năng",
+      "ex": "A talented painter may spend years developing a personal style before gaining public recognition.",
+      "exVi": "Một họa sĩ tài năng có thể mất nhiều năm phát triển phong cách riêng trước khi được công chúng biết đến.",
+      "band": 6
+    },
+    {
+      "w": "sculpture",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "điêu khắc, tác phẩm điêu khắc",
+      "ex": "The stone sculpture in the town square has become a symbol of the city's history.",
+      "exVi": "Tác phẩm điêu khắc đá ở quảng trường thị trấn đã trở thành biểu tượng lịch sử của thành phố.",
+      "band": 6
+    },
+    {
+      "w": "street art",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "nghệ thuật đường phố",
+      "ex": "Street art can bring colour to neglected areas, although some residents regard it as vandalism.",
+      "exVi": "Nghệ thuật đường phố có thể mang màu sắc đến những khu bị bỏ quên, dù một số cư dân coi đó là phá hoại.",
+      "band": 6
+    },
+    {
+      "w": "museum",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "bảo tàng",
+      "ex": "Museums allow visitors to see original objects that textbooks can only describe in words.",
+      "exVi": "Bảo tàng cho khách xem những hiện vật gốc mà sách giáo khoa chỉ có thể mô tả bằng lời.",
+      "band": 6
+    },
+    {
+      "w": "performing arts",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "nghệ thuật biểu diễn",
+      "ex": "The performing arts, including dance and theatre, often struggle to survive without public support.",
+      "exVi": "Nghệ thuật biểu diễn, gồm múa và sân khấu, thường khó tồn tại nếu thiếu sự hỗ trợ của nhà nước.",
+      "band": 6
+    },
+    {
+      "w": "appreciate art",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "thưởng thức/cảm thụ nghệ thuật",
+      "ex": "Children who visit galleries early are more likely to appreciate art as adults.",
+      "exVi": "Trẻ đến phòng tranh sớm thường biết thưởng thức nghệ thuật hơn khi trưởng thành.",
+      "band": 6
+    },
+    {
+      "w": "classical music",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "nhạc cổ điển",
+      "ex": "Some studies suggest that listening to classical music can help people relax before an exam.",
+      "exVi": "Một số nghiên cứu cho thấy nghe nhạc cổ điển có thể giúp người ta thư giãn trước kỳ thi.",
+      "band": 6
+    },
+    {
+      "w": "a source of inspiration",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "nguồn cảm hứng",
+      "ex": "Nature has long been a source of inspiration for poets, painters and composers.",
+      "exVi": "Thiên nhiên từ lâu đã là nguồn cảm hứng cho nhà thơ, họa sĩ và nhà soạn nhạc.",
+      "band": 6
+    },
+    {
+      "w": "artistic talent",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "tài năng nghệ thuật",
+      "ex": "Artistic talent should be discovered and encouraged early, not dismissed as unrealistic for a career.",
+      "exVi": "Tài năng nghệ thuật nên được phát hiện và khuyến khích sớm chứ không bị gạt đi vì cho là không thực tế.",
+      "band": 6
+    },
+    {
+      "w": "express themselves",
+      "pos": "collocation",
+      "kind": "phrase",
+      "vi": "thể hiện bản thân",
+      "ex": "Music and drawing give shy children another way to express themselves.",
+      "exVi": "Âm nhạc và hội họa cho trẻ nhút nhát một cách khác để thể hiện bản thân.",
+      "band": 6
+    },
+    {
+      "w": "preserve",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "bảo tồn",
+      "ex": "Museums play a vital role in the effort to preserve fragile manuscripts for future generations.",
+      "exVi": "Bảo tàng đóng vai trò thiết yếu trong nỗ lực bảo tồn các bản thảo mong manh cho thế hệ sau.",
+      "band": 6
+    },
+    {
+      "w": "masterpiece",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "kiệt tác",
+      "ex": "Visitors often queue for hours just to glimpse a single masterpiece displayed in the museum.",
+      "exVi": "Du khách thường xếp hàng hàng giờ chỉ để thoáng nhìn một kiệt tác được trưng bày trong bảo tàng.",
+      "band": 7
+    },
+    {
+      "w": "contemporary art",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "nghệ thuật đương đại",
+      "ex": "Contemporary art often challenges viewers to question their assumptions rather than simply admire beauty.",
+      "exVi": "Nghệ thuật đương đại thường thách thức người xem đặt lại giả định thay vì chỉ ngắm cái đẹp.",
+      "band": 7
+    },
+    {
+      "w": "cultural identity",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "bản sắc văn hóa",
+      "ex": "Folk music helps a community maintain its cultural identity in an increasingly globalised world.",
+      "exVi": "Nhạc dân gian giúp cộng đồng giữ bản sắc văn hóa trong một thế giới ngày càng toàn cầu hóa.",
+      "band": 7
+    },
+    {
+      "w": "stimulate the imagination",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "kích thích trí tưởng tượng",
+      "ex": "Storytelling and drawing stimulate the imagination of young children far more than passive screen time.",
+      "exVi": "Kể chuyện và vẽ kích thích trí tưởng tượng của trẻ nhỏ nhiều hơn hẳn việc xem màn hình thụ động.",
+      "band": 7
+    },
+    {
+      "w": "arts funding",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "kinh phí cho nghệ thuật",
+      "ex": "Cuts to arts funding often hit smaller community theatres and independent artists first.",
+      "exVi": "Việc cắt kinh phí cho nghệ thuật thường ảnh hưởng đầu tiên đến các nhà hát cộng đồng nhỏ và nghệ sĩ độc lập.",
+      "band": 7
+    },
+    {
+      "w": "artistic expression",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "sự thể hiện nghệ thuật",
+      "ex": "Freedom of artistic expression is a basic sign of an open and tolerant society.",
+      "exVi": "Tự do thể hiện nghệ thuật là dấu hiệu cơ bản của một xã hội cởi mở và khoan dung.",
+      "band": 7
+    },
+    {
+      "w": "a thought-provoking film",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "một bộ phim gợi nhiều suy ngẫm",
+      "ex": "A thought-provoking film can lead audiences to discuss social issues long after leaving the cinema.",
+      "exVi": "Một bộ phim gợi nhiều suy ngẫm có thể khiến khán giả bàn luận về vấn đề xã hội rất lâu sau khi rời rạp.",
+      "band": 7
+    },
+    {
+      "w": "cultural exchange",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "giao lưu văn hóa",
+      "ex": "Cultural exchange programmes encourage mutual understanding between people from very different backgrounds.",
+      "exVi": "Các chương trình giao lưu văn hóa khuyến khích sự thấu hiểu lẫn nhau giữa người từ nhiều nền tảng khác nhau.",
+      "band": 7
+    },
+    {
+      "w": "a vibrant arts scene",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "đời sống nghệ thuật sôi động",
+      "ex": "A vibrant arts scene can revitalise a city centre and attract both residents and tourists.",
+      "exVi": "Đời sống nghệ thuật sôi động có thể làm hồi sinh trung tâm thành phố và thu hút cả cư dân lẫn du khách.",
+      "band": 7
+    },
+    {
+      "w": "restore",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "phục chế, trùng tu",
+      "ex": "Experts spent three years carefully trying to restore the damaged murals in the old temple.",
+      "exVi": "Các chuyên gia mất ba năm cẩn thận phục chế những bức bích họa bị hư hại trong ngôi đền cổ.",
+      "band": 7
+    },
+    {
+      "w": "a creative outlet",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "lối thoát để sáng tạo",
+      "ex": "Painting at weekends gives many busy professionals a creative outlet and a welcome break from stress.",
+      "exVi": "Vẽ vào cuối tuần cho nhiều người đi làm bận rộn một lối thoát sáng tạo và sự nghỉ ngơi khỏi căng thẳng.",
+      "band": 7
+    },
+    {
+      "w": "pass down",
+      "pos": "collocation",
+      "kind": "phrase",
+      "vi": "truyền lại (qua các thế hệ)",
+      "ex": "Older relatives often pass down folk songs orally, so that grandchildren learn them by heart.",
+      "exVi": "Người lớn tuổi thường truyền miệng các bài dân ca để cháu chắt thuộc lòng.",
+      "band": 7
+    },
+    {
+      "w": "fine art",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "mỹ thuật",
+      "ex": "Fine art courses once focused on technique, but now they also encourage experimentation with digital media.",
+      "exVi": "Các khóa mỹ thuật từng tập trung vào kỹ thuật, nay còn khuyến khích thử nghiệm với phương tiện số.",
+      "band": 7
+    },
+    {
+      "w": "an art form",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "một loại hình nghệ thuật",
+      "ex": "Photography is now widely accepted as an art form rather than just a technical skill.",
+      "exVi": "Nhiếp ảnh ngày nay được chấp nhận rộng rãi như một loại hình nghệ thuật chứ không chỉ là kỹ năng kỹ thuật.",
+      "band": 7
+    },
+    {
+      "w": "admission fee",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "phí vào cửa",
+      "ex": "Lowering the admission fee could encourage more people on low incomes to visit museums.",
+      "exVi": "Giảm phí vào cửa có thể khuyến khích nhiều người thu nhập thấp đến bảo tàng hơn.",
+      "band": 7
+    },
+    {
+      "w": "commercialise",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "thương mại hóa",
+      "ex": "Some musicians worry that trying to commercialise their work may compromise its originality.",
+      "exVi": "Một số nhạc sĩ lo rằng cố thương mại hóa tác phẩm có thể làm mất đi tính độc đáo.",
+      "band": 7
+    },
+    {
+      "w": "evoke emotions",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "gợi lên cảm xúc",
+      "ex": "Great music can evoke emotions that connect listeners across different languages and cultures.",
+      "exVi": "Âm nhạc hay có thể gợi lên cảm xúc kết nối người nghe qua nhiều ngôn ngữ và nền văn hóa.",
+      "band": 8
+    },
+    {
+      "w": "transcend cultural boundaries",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "vượt qua ranh giới văn hóa",
+      "ex": "Great literature has the power to transcend cultural boundaries and speak to readers everywhere.",
+      "exVi": "Văn học vĩ đại có sức mạnh vượt qua ranh giới văn hóa và chạm đến độc giả ở khắp nơi.",
+      "band": 8
+    },
+    {
+      "w": "a window into",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "cánh cửa nhìn vào (một nền văn hóa/thời đại)",
+      "ex": "Historical paintings offer a window into daily life in societies that no longer exist.",
+      "exVi": "Các bức tranh lịch sử mở ra một cánh cửa nhìn vào đời sống thường nhật của những xã hội không còn tồn tại.",
+      "band": 8
+    },
+    {
+      "w": "subjective",
+      "pos": "adj",
+      "kind": "word",
+      "vi": "chủ quan",
+      "ex": "Judging what counts as good art is highly subjective, as tastes vary between people and eras.",
+      "exVi": "Đánh giá thế nào là nghệ thuật hay mang tính chủ quan cao, vì thị hiếu khác nhau giữa người và thời đại.",
+      "band": 8
+    },
+    {
+      "w": "cultural homogenisation",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "sự đồng nhất hóa văn hóa",
+      "ex": "Critics warn that cultural homogenisation may gradually erase the unique traditions of smaller communities.",
+      "exVi": "Người chỉ trích cảnh báo sự đồng nhất hóa văn hóa có thể dần xóa mất truyền thống riêng của các cộng đồng nhỏ.",
+      "band": 8
+    },
+    {
+      "w": "aesthetic value",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "giá trị thẩm mỹ",
+      "ex": "The aesthetic value of a building matters because people spend so much of their lives within cities.",
+      "exVi": "Giá trị thẩm mỹ của công trình rất quan trọng vì con người sống phần lớn đời mình trong thành phố.",
+      "band": 8
+    },
+    {
+      "w": "enrich the cultural landscape",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "làm phong phú bức tranh văn hóa",
+      "ex": "Immigrant artists often enrich the cultural landscape of their adopted country with new ideas and traditions.",
+      "exVi": "Các nghệ sĩ nhập cư thường làm phong phú bức tranh văn hóa nước họ chọn sống bằng ý tưởng và truyền thống mới.",
+      "band": 8
+    },
+    {
+      "w": "intangible heritage",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "di sản phi vật thể",
+      "ex": "Intangible heritage, such as festivals and oral stories, is just as worthy of protection as monuments.",
+      "exVi": "Di sản phi vật thể như lễ hội và truyện kể truyền miệng cũng đáng được bảo vệ như các công trình.",
+      "band": 8
+    },
+    {
+      "w": "on public display",
+      "pos": "collocation",
+      "kind": "phrase",
+      "vi": "được trưng bày công khai",
+      "ex": "Many valuable items are not on public display because museums lack enough space to show them.",
+      "exVi": "Nhiều hiện vật giá trị không được trưng bày công khai vì bảo tàng thiếu không gian.",
+      "band": 8
+    },
+    {
+      "w": "patron of the arts",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "nhà bảo trợ nghệ thuật",
+      "ex": "A wealthy patron of the arts can enable young musicians to study without financial worry.",
+      "exVi": "Một nhà bảo trợ nghệ thuật giàu có có thể giúp nhạc công trẻ học tập mà không lo tài chính.",
+      "band": 8
+    },
+    {
+      "w": "a lasting legacy",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "di sản lâu dài",
+      "ex": "A great architect leaves a lasting legacy that shapes how a city looks for centuries.",
+      "exVi": "Một kiến trúc sư vĩ đại để lại di sản lâu dài định hình diện mạo thành phố qua nhiều thế kỷ.",
+      "band": 8
+    },
+    {
+      "w": "entertainment industry",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "ngành giải trí",
+      "ex": "The entertainment industry employs thousands of people, from actors to lighting technicians and editors.",
+      "exVi": "Ngành giải trí thuê hàng nghìn người, từ diễn viên đến kỹ thuật viên ánh sáng và biên tập viên.",
+      "band": 6
+    }
+  ],
+  "ideas": [
+    {
+      "en": "Art education develops creativity and emotional intelligence, so it should not be removed from school timetables to make room for exam subjects.",
+      "vi": "Giáo dục nghệ thuật phát triển sáng tạo và trí tuệ cảm xúc, nên không nên bị cắt khỏi thời khóa biểu để nhường chỗ cho môn thi."
+    },
+    {
+      "en": "Public money for museums and theatres preserves culture, yet some argue that it should go to more urgent needs such as healthcare.",
+      "vi": "Tiền công cho bảo tàng và nhà hát giữ gìn văn hóa, nhưng có ý kiến cho rằng nên dành cho nhu cầu cấp bách hơn như y tế."
+    },
+    {
+      "en": "Digital technology makes art accessible to more people, although it may reduce the value of seeing original works in person.",
+      "vi": "Công nghệ số đưa nghệ thuật đến nhiều người hơn, dù có thể giảm giá trị của việc xem tác phẩm gốc trực tiếp."
+    },
+    {
+      "en": "Traditional art forms reflect a community's identity and deserve protection, but they must also adapt to remain attractive to younger audiences.",
+      "vi": "Các loại hình nghệ thuật truyền thống phản ánh bản sắc cộng đồng và đáng được bảo vệ, nhưng cũng phải thích nghi để còn hấp dẫn khán giả trẻ."
+    },
+    {
+      "en": "Commercial success can allow artists to make a living, but it may also push them to follow popular trends rather than their own vision.",
+      "vi": "Thành công thương mại giúp nghệ sĩ kiếm sống, nhưng cũng có thể đẩy họ theo xu hướng đại chúng thay vì tầm nhìn riêng."
+    }
+  ],
+  "openers": [
+    {
+      "en": "Well, I wouldn't call myself an art expert, but I do enjoy looking at paintings when I get the chance.",
+      "vi": "À, tôi không dám nhận là chuyên gia nghệ thuật, nhưng tôi thích ngắm tranh mỗi khi có dịp.",
+      "use": "speaking"
+    },
+    {
+      "en": "I think art means different things to different people, so my answer is probably quite personal.",
+      "vi": "Tôi nghĩ nghệ thuật có ý nghĩa khác nhau với mỗi người, nên câu trả lời của tôi có lẽ khá cá nhân.",
+      "use": "speaking"
+    },
+    {
+      "en": "That's an interesting point, because in my hometown there is a strong tradition of music and folk performances.",
+      "vi": "Đó là điểm thú vị, vì ở quê tôi có truyền thống âm nhạc và biểu diễn dân gian rất mạnh.",
+      "use": "speaking"
+    },
+    {
+      "en": "The arts are often regarded as a luxury, but there are strong reasons to believe that they are essential to society.",
+      "vi": "Nghệ thuật thường bị coi là xa xỉ, nhưng có nhiều lý do mạnh mẽ để tin rằng nó thiết yếu với xã hội.",
+      "use": "writing"
+    },
+    {
+      "en": "It is sometimes argued that governments should fund cultural activities, while others believe the market should decide.",
+      "vi": "Đôi khi người ta cho rằng chính phủ nên tài trợ hoạt động văn hóa, còn người khác tin thị trường nên quyết định.",
+      "use": "writing"
+    },
+    {
+      "en": "This essay will discuss why preserving cultural heritage matters and how it can be balanced with modern development.",
+      "vi": "Bài viết này sẽ bàn về lý do bảo tồn di sản văn hóa quan trọng và cách cân bằng nó với phát triển hiện đại.",
+      "use": "writing"
+    }
+  ]
+}

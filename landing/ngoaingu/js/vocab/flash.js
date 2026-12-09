@@ -3,6 +3,7 @@ import * as Speech from "../learn/speech.js";
 import * as NB from "./notebook.js";
 import { reading } from "./card.js";
 import { icon } from "../icons.js";
+import { ensureCss } from "./deck-base.js";
 import * as Progress from "../learn/progress.js";
 const el = (tag, cls, txt) => {
   const e = document.createElement(tag);
@@ -32,8 +33,8 @@ export function flash(root, words, ctx, onClose, opts) {
     const b = el("button", "fl-say");
     b.type = "button";
     b.setAttribute("aria-label", t("v.hear"));
-    b.append(icon("speaker", 22), Object.assign(el("span", "", e.ex), { lang: "en" }));
-    b.onclick = (ev) => (ev.stopPropagation(), Speech.speak(e.ex, "en"));
+    b.append(icon("speaker", 22), Object.assign(el("span", "", e.ex), { lang: e.exl || "en" }));
+    b.onclick = (ev) => (ev.stopPropagation(), Speech.speak(e.ex, e.exl || "en"));
     return b;
   }
   function front(e) {
@@ -54,6 +55,7 @@ export function flash(root, words, ctx, onClose, opts) {
     d.appendChild(el("div", "fl-m", ui === "vi" && e.vi ? e.vi : e.gloss || e.vi));
     const x = sentence(e);
     if (x) d.appendChild(x);
+    if (e.note) (ensureCss(), d.appendChild(el("div", "fl-note", e.note)));   // ghi chú của thẻ tự tạo
     Object.keys(e.tr || {}).forEach((l) => {
       const s = el("div", "fl-tr", e.tr[l].w + (e.tr[l].r ? " · " + e.tr[l].r : ""));
       s.lang = l;

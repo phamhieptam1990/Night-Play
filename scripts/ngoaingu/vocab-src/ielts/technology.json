@@ -1,0 +1,482 @@
+{
+  "slug": "technology",
+  "title": {
+    "vi": "Công nghệ",
+    "en": "Technology"
+  },
+  "review": "draft",
+  "words": [
+    {
+      "w": "artificial intelligence",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "trí tuệ nhân tạo",
+      "ex": "Artificial intelligence is now used to diagnose diseases and detect financial fraud.",
+      "exVi": "Trí tuệ nhân tạo hiện được dùng để chẩn đoán bệnh và phát hiện gian lận tài chính.",
+      "band": 6
+    },
+    {
+      "w": "social media",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "mạng xã hội",
+      "ex": "Social media allows people to stay in touch with friends across the world.",
+      "exVi": "Mạng xã hội cho phép mọi người giữ liên lạc với bạn bè khắp thế giới.",
+      "band": 6
+    },
+    {
+      "w": "smartphone",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "điện thoại thông minh",
+      "ex": "Most teenagers now own a smartphone and use it for several hours every day.",
+      "exVi": "Hầu hết thanh thiếu niên hiện có điện thoại thông minh và dùng nó nhiều giờ mỗi ngày.",
+      "band": 6
+    },
+    {
+      "w": "gadget",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "thiết bị điện tử nhỏ",
+      "ex": "Parents often buy the latest gadget for their children despite its high price.",
+      "exVi": "Cha mẹ thường mua thiết bị mới nhất cho con dù giá cao.",
+      "band": 6
+    },
+    {
+      "w": "internet access",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "truy cập internet",
+      "ex": "Reliable internet access is essential for students studying online.",
+      "exVi": "Truy cập internet ổn định là thiết yếu với học sinh học trực tuyến.",
+      "band": 6
+    },
+    {
+      "w": "online shopping",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "mua sắm trực tuyến",
+      "ex": "Online shopping has forced many traditional high street stores to close.",
+      "exVi": "Mua sắm trực tuyến đã buộc nhiều cửa hàng truyền thống trên phố phải đóng cửa.",
+      "band": 6
+    },
+    {
+      "w": "keep in touch",
+      "pos": "phrase",
+      "kind": "collocation",
+      "vi": "giữ liên lạc",
+      "ex": "Video calls make it easier for families to keep in touch across long distances.",
+      "exVi": "Cuộc gọi video giúp các gia đình giữ liên lạc dễ hơn dù ở xa.",
+      "band": 6
+    },
+    {
+      "w": "automation",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "tự động hóa",
+      "ex": "Automation has increased productivity in factories but also reduced the number of manual jobs.",
+      "exVi": "Tự động hóa đã tăng năng suất ở nhà máy nhưng cũng làm giảm số việc lao động chân tay.",
+      "band": 6
+    },
+    {
+      "w": "cyberbullying",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "bắt nạt trên mạng",
+      "ex": "Cyberbullying can have serious effects on the mental health of young people.",
+      "exVi": "Bắt nạt trên mạng có thể gây ảnh hưởng nghiêm trọng đến sức khỏe tinh thần của người trẻ.",
+      "band": 6
+    },
+    {
+      "w": "spend time online",
+      "pos": "phrase",
+      "kind": "collocation",
+      "vi": "dành thời gian trực tuyến",
+      "ex": "Children who spend time online without supervision may encounter harmful content.",
+      "exVi": "Trẻ em dành thời gian trực tuyến mà không có giám sát có thể gặp nội dung có hại.",
+      "band": 6
+    },
+    {
+      "w": "rely on technology",
+      "pos": "phrase",
+      "kind": "collocation",
+      "vi": "phụ thuộc vào công nghệ",
+      "ex": "Modern workplaces rely on technology for communication, storage and decision making.",
+      "exVi": "Nơi làm việc hiện đại phụ thuộc vào công nghệ để liên lạc, lưu trữ và ra quyết định.",
+      "band": 6
+    },
+    {
+      "w": "breakthrough",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "bước đột phá",
+      "ex": "A medical breakthrough in gene therapy has given hope to patients with rare conditions.",
+      "exVi": "Một bước đột phá y khoa trong liệu pháp gen đã đem lại hy vọng cho bệnh nhân mắc bệnh hiếm.",
+      "band": 6
+    },
+    {
+      "w": "upgrade",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "nâng cấp",
+      "ex": "Companies must regularly upgrade their systems to protect data from new threats.",
+      "exVi": "Các công ty phải thường xuyên nâng cấp hệ thống để bảo vệ dữ liệu khỏi các mối đe dọa mới.",
+      "band": 6
+    },
+    {
+      "w": "user-friendly",
+      "pos": "adj",
+      "kind": "word",
+      "vi": "dễ sử dụng",
+      "ex": "User-friendly apps make it easier for elderly people to use online services.",
+      "exVi": "Ứng dụng dễ sử dụng giúp người lớn tuổi dùng dịch vụ trực tuyến dễ hơn.",
+      "band": 6
+    },
+    {
+      "w": "screen time",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "thời gian dùng màn hình",
+      "ex": "Experts recommend limiting screen time for young children before bedtime.",
+      "exVi": "Các chuyên gia khuyên hạn chế thời gian dùng màn hình của trẻ nhỏ trước giờ ngủ.",
+      "band": 6
+    },
+    {
+      "w": "digital skills",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "kỹ năng số",
+      "ex": "Basic digital skills are now required in almost every profession.",
+      "exVi": "Kỹ năng số cơ bản hiện được yêu cầu trong hầu hết mọi ngành nghề.",
+      "band": 6
+    },
+    {
+      "w": "download",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "tải xuống",
+      "ex": "Students can download lecture notes and revise at any time.",
+      "exVi": "Sinh viên có thể tải xuống bài giảng và ôn tập bất cứ lúc nào.",
+      "band": 6
+    },
+    {
+      "w": "online privacy",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "quyền riêng tư trực tuyến",
+      "ex": "Online privacy is increasingly at risk as companies collect vast amounts of personal data.",
+      "exVi": "Quyền riêng tư trực tuyến ngày càng bị đe dọa khi các công ty thu thập lượng lớn dữ liệu cá nhân.",
+      "band": 6
+    },
+    {
+      "w": "technological advances",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "tiến bộ công nghệ",
+      "ex": "Technological advances have transformed the way people work and communicate.",
+      "exVi": "Tiến bộ công nghệ đã thay đổi cách mọi người làm việc và giao tiếp.",
+      "band": 7
+    },
+    {
+      "w": "data protection",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "bảo vệ dữ liệu",
+      "ex": "Strong data protection laws are needed to prevent the misuse of personal information.",
+      "exVi": "Cần có luật bảo vệ dữ liệu mạnh để ngăn việc lạm dụng thông tin cá nhân.",
+      "band": 7
+    },
+    {
+      "w": "digital divide",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "khoảng cách số",
+      "ex": "The digital divide leaves rural communities with poorer access to online services.",
+      "exVi": "Khoảng cách số khiến cộng đồng nông thôn tiếp cận dịch vụ trực tuyến kém hơn.",
+      "band": 7
+    },
+    {
+      "w": "addictive",
+      "pos": "adj",
+      "kind": "word",
+      "vi": "gây nghiện",
+      "ex": "Many apps are deliberately designed to be addictive so that users keep scrolling.",
+      "exVi": "Nhiều ứng dụng được thiết kế có chủ đích để gây nghiện nhằm khiến người dùng cứ lướt mãi.",
+      "band": 7
+    },
+    {
+      "w": "face-to-face interaction",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "tương tác trực tiếp",
+      "ex": "Heavy use of devices may reduce face-to-face interaction within families.",
+      "exVi": "Việc dùng thiết bị nhiều có thể làm giảm tương tác trực tiếp trong gia đình.",
+      "band": 7
+    },
+    {
+      "w": "cutting-edge",
+      "pos": "adj",
+      "kind": "word",
+      "vi": "tiên tiến nhất",
+      "ex": "Hospitals with cutting-edge equipment can detect illnesses much earlier.",
+      "exVi": "Bệnh viện có thiết bị tiên tiến nhất có thể phát hiện bệnh sớm hơn nhiều.",
+      "band": 7
+    },
+    {
+      "w": "streamline",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "tinh giản, làm gọn quy trình",
+      "ex": "Online forms streamline administrative procedures and save citizens a great deal of time.",
+      "exVi": "Biểu mẫu trực tuyến tinh giản thủ tục hành chính và giúp người dân tiết kiệm nhiều thời gian.",
+      "band": 7
+    },
+    {
+      "w": "make life easier",
+      "pos": "phrase",
+      "kind": "collocation",
+      "vi": "làm cuộc sống dễ dàng hơn",
+      "ex": "Household appliances have made life easier, especially for working parents.",
+      "exVi": "Đồ gia dụng đã làm cuộc sống dễ dàng hơn, đặc biệt với cha mẹ đi làm.",
+      "band": 7
+    },
+    {
+      "w": "misinformation",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "thông tin sai lệch",
+      "ex": "Misinformation spreads quickly on social platforms and can influence public opinion.",
+      "exVi": "Thông tin sai lệch lan nhanh trên các nền tảng xã hội và có thể ảnh hưởng dư luận.",
+      "band": 7
+    },
+    {
+      "w": "revolutionise",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "tạo cuộc cách mạng",
+      "ex": "Mobile banking has revolutionised the way people manage their money.",
+      "exVi": "Ngân hàng di động đã tạo cuộc cách mạng trong cách người ta quản lý tiền.",
+      "band": 7
+    },
+    {
+      "w": "a double-edged sword",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "con dao hai lưỡi",
+      "ex": "Technology is a double-edged sword because it offers convenience but also creates new risks.",
+      "exVi": "Công nghệ là con dao hai lưỡi vì mang lại tiện lợi nhưng cũng tạo ra rủi ro mới.",
+      "band": 7
+    },
+    {
+      "w": "cyber security",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "an ninh mạng",
+      "ex": "Cyber security has become a priority for banks and government departments alike.",
+      "exVi": "An ninh mạng đã trở thành ưu tiên của cả ngân hàng lẫn các cơ quan chính phủ.",
+      "band": 7
+    },
+    {
+      "w": "information overload",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "quá tải thông tin",
+      "ex": "Constant notifications can lead to information overload and reduced concentration.",
+      "exVi": "Thông báo liên tục có thể dẫn đến quá tải thông tin và giảm khả năng tập trung.",
+      "band": 7
+    },
+    {
+      "w": "remote working",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "làm việc từ xa",
+      "ex": "Remote working saves commuting time but may leave employees feeling isolated.",
+      "exVi": "Làm việc từ xa tiết kiệm thời gian đi lại nhưng có thể khiến nhân viên thấy cô lập.",
+      "band": 7
+    },
+    {
+      "w": "obsolete",
+      "pos": "adj",
+      "kind": "word",
+      "vi": "lỗi thời",
+      "ex": "Rapid innovation means that devices can become obsolete within just a few years.",
+      "exVi": "Đổi mới nhanh khiến thiết bị có thể lỗi thời chỉ sau vài năm.",
+      "band": 7
+    },
+    {
+      "w": "harness the power of",
+      "pos": "phrase",
+      "kind": "collocation",
+      "vi": "tận dụng sức mạnh của",
+      "ex": "Researchers hope to harness the power of big data to predict disease outbreaks.",
+      "exVi": "Các nhà nghiên cứu hy vọng tận dụng sức mạnh của dữ liệu lớn để dự báo dịch bệnh.",
+      "band": 8
+    },
+    {
+      "w": "displace workers",
+      "pos": "phrase",
+      "kind": "collocation",
+      "vi": "thay thế người lao động",
+      "ex": "Robots may displace workers in repetitive roles, so retraining programmes are essential.",
+      "exVi": "Robot có thể thay thế người lao động ở các công việc lặp lại nên các chương trình đào tạo lại là thiết yếu.",
+      "band": 8
+    },
+    {
+      "w": "ethical implications",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "hệ quả đạo đức",
+      "ex": "The ethical implications of facial recognition technology deserve careful public debate.",
+      "exVi": "Các hệ quả đạo đức của công nghệ nhận diện khuôn mặt đáng được tranh luận kỹ trong công chúng.",
+      "band": 8
+    },
+    {
+      "w": "ubiquitous",
+      "pos": "adj",
+      "kind": "word",
+      "vi": "có mặt khắp nơi",
+      "ex": "Smartphones have become ubiquitous, even in relatively poor communities.",
+      "exVi": "Điện thoại thông minh đã có mặt khắp nơi, ngay cả trong các cộng đồng khá nghèo.",
+      "band": 8
+    },
+    {
+      "w": "surveillance",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "sự giám sát",
+      "ex": "Increased surveillance may improve security but at the cost of personal freedom.",
+      "exVi": "Giám sát gia tăng có thể cải thiện an ninh nhưng phải đánh đổi bằng tự do cá nhân.",
+      "band": 8
+    },
+    {
+      "w": "erode",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "bào mòn, làm suy giảm",
+      "ex": "Over-reliance on calculators may erode students' basic arithmetic skills.",
+      "exVi": "Quá phụ thuộc máy tính bỏ túi có thể làm suy giảm kỹ năng tính toán cơ bản của học sinh.",
+      "band": 8
+    },
+    {
+      "w": "a seismic shift",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "sự thay đổi mang tính bước ngoặt",
+      "ex": "The spread of the internet brought about a seismic shift in how news is produced.",
+      "exVi": "Sự lan rộng của internet đã tạo ra bước ngoặt trong cách tin tức được tạo ra.",
+      "band": 8
+    },
+    {
+      "w": "algorithm",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "thuật toán",
+      "ex": "An algorithm decides which posts appear first on a user's social media feed.",
+      "exVi": "Một thuật toán quyết định bài đăng nào hiện đầu tiên trên bảng tin mạng xã hội của người dùng.",
+      "band": 8
+    },
+    {
+      "w": "bridge the digital divide",
+      "pos": "phrase",
+      "kind": "collocation",
+      "vi": "thu hẹp khoảng cách số",
+      "ex": "Free public Wi-Fi could help bridge the digital divide in low-income areas.",
+      "exVi": "Wi-Fi công cộng miễn phí có thể giúp thu hẹp khoảng cách số ở khu vực thu nhập thấp.",
+      "band": 8
+    },
+    {
+      "w": "raise concerns about",
+      "pos": "phrase",
+      "kind": "collocation",
+      "vi": "làm dấy lên lo ngại về",
+      "ex": "The rapid growth of generative AI raises concerns about originality and job security.",
+      "exVi": "Sự phát triển nhanh của AI tạo sinh làm dấy lên lo ngại về tính nguyên bản và an toàn việc làm.",
+      "band": 7
+    },
+    {
+      "w": "tech-savvy",
+      "pos": "adj",
+      "kind": "word",
+      "vi": "rành công nghệ",
+      "ex": "Tech-savvy young people often help older relatives set up new devices.",
+      "exVi": "Những người trẻ rành công nghệ thường giúp người thân lớn tuổi cài đặt thiết bị mới.",
+      "band": 6
+    },
+    {
+      "w": "a wealth of information",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "kho thông tin phong phú",
+      "ex": "The internet provides a wealth of information that was once available only in libraries.",
+      "exVi": "Internet cung cấp kho thông tin phong phú mà trước đây chỉ có ở thư viện.",
+      "band": 6
+    },
+    {
+      "w": "become dependent on",
+      "pos": "phrase",
+      "kind": "collocation",
+      "vi": "trở nên phụ thuộc vào",
+      "ex": "Children may become dependent on devices for entertainment and lose interest in outdoor play.",
+      "exVi": "Trẻ em có thể trở nên phụ thuộc vào thiết bị để giải trí và mất hứng thú với chơi ngoài trời.",
+      "band": 6
+    }
+  ],
+  "ideas": [
+    {
+      "en": "Technology improves efficiency and access to information, but it can also weaken personal relationships and attention.",
+      "vi": "Công nghệ cải thiện hiệu quả và khả năng tiếp cận thông tin, nhưng cũng có thể làm yếu quan hệ cá nhân và sự tập trung."
+    },
+    {
+      "en": "Automation may create new kinds of jobs, yet governments must support workers whose roles disappear.",
+      "vi": "Tự động hóa có thể tạo ra loại việc làm mới, nhưng chính phủ phải hỗ trợ những người mất việc."
+    },
+    {
+      "en": "Parents should guide children's use of devices instead of banning them outright, as digital skills are vital.",
+      "vi": "Cha mẹ nên hướng dẫn con dùng thiết bị thay vì cấm hẳn, vì kỹ năng số rất quan trọng."
+    },
+    {
+      "en": "Social media connects people globally, though it can spread false information and encourage unhealthy comparison.",
+      "vi": "Mạng xã hội kết nối con người toàn cầu, dù có thể lan truyền tin sai và khuyến khích so sánh không lành mạnh."
+    },
+    {
+      "en": "Online learning tools widen access to education, but not everyone has equal access to devices and connectivity.",
+      "vi": "Công cụ học trực tuyến mở rộng cơ hội học tập, nhưng không phải ai cũng có thiết bị và kết nối như nhau."
+    },
+    {
+      "en": "Stronger regulation of technology companies could protect privacy without discouraging innovation.",
+      "vi": "Quản lý chặt hơn các công ty công nghệ có thể bảo vệ quyền riêng tư mà không cản trở đổi mới."
+    }
+  ],
+  "openers": [
+    {
+      "en": "Well, I'd say technology plays a huge role in my daily routine, from work to relaxation.",
+      "vi": "Ừm, tôi nghĩ công nghệ đóng vai trò rất lớn trong thói quen hằng ngày của tôi, từ công việc đến thư giãn.",
+      "use": "speaking"
+    },
+    {
+      "en": "Honestly, I use my phone so much that I sometimes wonder whether I'm too dependent on it.",
+      "vi": "Thật lòng, tôi dùng điện thoại nhiều đến mức đôi khi tự hỏi mình có quá phụ thuộc không.",
+      "use": "speaking"
+    },
+    {
+      "en": "I think the biggest change in my lifetime has probably been the spread of the internet.",
+      "vi": "Tôi nghĩ thay đổi lớn nhất trong đời tôi có lẽ là sự lan rộng của internet.",
+      "use": "speaking"
+    },
+    {
+      "en": "Technological progress has undoubtedly transformed modern society, but its consequences are not always positive.",
+      "vi": "Tiến bộ công nghệ chắc chắn đã thay đổi xã hội hiện đại, nhưng hệ quả không phải lúc nào cũng tích cực.",
+      "use": "writing"
+    },
+    {
+      "en": "It is increasingly common for people to spend a large part of their day interacting with screens.",
+      "vi": "Ngày càng phổ biến việc người ta dành phần lớn thời gian trong ngày tương tác với màn hình.",
+      "use": "writing"
+    },
+    {
+      "en": "This essay will discuss both the benefits and the drawbacks of relying heavily on digital devices.",
+      "vi": "Bài viết này sẽ bàn về cả lợi ích và hạn chế của việc phụ thuộc nhiều vào thiết bị số.",
+      "use": "writing"
+    }
+  ]
+}

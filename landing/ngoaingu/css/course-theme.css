@@ -1,0 +1,52 @@
+/* Theme Trung tâm (/ngoaingu/hoc/): thẻ KÍNH + viền tím + vầng sáng, dùng CHUNG token Night Pass với trang Học thử (nightcard.css: --np-card/--np-edge/--np-glow).
+   Muốn đổi theme cả Trung tâm: chỉ sửa khối token --cs-* ngay dưới (mặc định kế thừa Học thử). Chỉ màu/nền/bóng; bố cục ở course*.css. Nạp SAU course-prep.css. */
+:is(.cs-app, .iw-pick, .iw-edit, .iw-res) {
+  --cs-card: var(--np-card);                         /* nền thẻ (gradient) */
+  --cs-edge: var(--np-edge);                         /* viền thẻ */
+  --cs-glow: var(--np-glow);                         /* vầng sáng dưới thẻ */
+  --cs-card-soft: var(--np-card);                    /* thẻ phụ (khoá, sắp có, chứng chỉ) */
+  --cs-on-edge: var(--accent);                       /* viền thẻ đang chọn / hover */
+  --cs-done: #2faa68;                                /* viền bài đã xong */
+  --cs-lift: -2px;                                   /* nhấc thẻ khi hover */
+  --cs-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 14%, transparent), 0 8px 26px color-mix(in srgb, var(--cs-glow) 70%, transparent);
+}
+.cs-stat, .cs-lv, .cs-unit, .cs-lesson, .cs-certs, .cs-soonbox, .cs-agecard, .cs-cert, .cs-exam:not(.lock) {
+  background: var(--cs-card);
+  border-color: var(--cs-edge);
+  box-shadow: var(--cs-shadow);
+}
+.cs-stat, .cs-cert { box-shadow: 0 4px 14px color-mix(in srgb, var(--cs-glow) 55%, transparent); }
+.cs-cert { background: var(--cs-card-soft); }
+.cs-soonbox { border-style: dashed; }
+.cs-lv.soon, .cs-lv.soon:hover { box-shadow: none; transform: none; }
+.cs-cont {
+  background: var(--cs-card);
+  border-color: var(--cs-on-edge);
+  box-shadow: var(--cs-shadow);
+}
+.cs-lang { background: var(--cs-card-soft); border-color: var(--cs-edge); }
+.cs-lang[aria-selected="true"], .cs-lang.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); box-shadow: 0 6px 18px var(--cs-glow); }
+.cs-lv.on { border-color: var(--cs-on-edge); box-shadow: 0 0 0 1px var(--cs-on-edge), 0 10px 26px var(--cs-glow); }
+.cs-lesson.done { border-color: color-mix(in srgb, var(--cs-done) 60%, var(--cs-edge)); }
+.cs-lic { background: color-mix(in srgb, var(--accent) 16%, transparent); box-shadow: inset 0 0 0 1px var(--cs-edge); }
+.cs-lv, .cs-unit, .cs-lesson, .cs-agecard { transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; }
+.cs-lv:not(.soon):hover, .cs-unit:not(.lock):hover, .cs-lesson:hover, .cs-agecard:hover { transform: translateY(var(--cs-lift)); box-shadow: 0 12px 30px var(--cs-glow); border-color: var(--cs-on-edge); }
+@media (prefers-reduced-motion: reduce) { .cs-lv, .cs-unit, .cs-lesson, .cs-agecard { transition: none; transform: none !important; } }
+
+/* ===== Các màn con: trong chương, trình phát bài, thi cuối cấp, Luyện thi, chấm IELTS — dùng cùng token --cs-* ===== */
+.cs-back, .cs-target, .cs-say, .cs-wchip, .cs-flip, .cs-examples li, .cs-lb, .cs-opener, .cs-model, .cs-goal,
+.cs-prep, .cs-prepcard, .cs-eq, .cs-exam-clock, .cs-exam-tab, .cs-exam-sk li, .cs-exam-loginmsg, .cs-exam-errmsg,
+.iw-card, .iw-prompt, .iw-score, .iw-crit, .iw-err, .iw-essay, .iw-tab, .iw-hist {
+  background: var(--cs-card);
+  border-color: var(--cs-edge);
+}
+.cs-target, .cs-flip, .cs-eq, .cs-prep, .cs-prepcard, .cs-goal, .iw-card, .iw-prompt, .iw-score, .iw-crit, .iw-err, .iw-essay { box-shadow: var(--cs-shadow); }
+.cs-examples li, .cs-lb, .cs-opener, .cs-model, .cs-wchip, .cs-say, .cs-exam-sk li { box-shadow: 0 4px 14px color-mix(in srgb, var(--cs-glow) 50%, transparent); }
+.cs-choice:not(.on):not(.right):not(.wrong) { background: var(--cs-card); border-color: var(--cs-edge); box-shadow: 0 4px 14px color-mix(in srgb, var(--cs-glow) 50%, transparent); }
+.cs-choice:not(.on):not(.right):not(.wrong):hover { transform: translateY(var(--cs-lift)); box-shadow: 0 10px 24px var(--cs-glow); border-color: var(--cs-on-edge); }
+.cs-choice.on, .cs-exam-tab.on, .iw-tab.on { border-color: var(--cs-on-edge); box-shadow: 0 0 0 1px var(--cs-on-edge), 0 8px 22px var(--cs-glow); }
+.cs-prepcard, .iw-card { transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; }
+.cs-prepcard:hover, .iw-card:hover { transform: translateY(var(--cs-lift)); box-shadow: 0 12px 30px var(--cs-glow); border-color: var(--cs-on-edge); }
+.iw-ta { border-color: var(--cs-edge); box-shadow: inset 0 1px 6px color-mix(in srgb, var(--cs-glow) 40%, transparent); }
+.iw-score { border-color: var(--cs-on-edge); }
+@media (prefers-reduced-motion: reduce) { .cs-choice, .cs-prepcard, .iw-card { transition: none; transform: none !important; } }

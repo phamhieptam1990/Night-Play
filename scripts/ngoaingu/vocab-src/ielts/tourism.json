@@ -1,0 +1,478 @@
+{
+  "slug": "tourism",
+  "title": {
+    "vi": "Du lịch",
+    "en": "Tourism and travel"
+  },
+  "review": "draft",
+  "words": [
+    {
+      "w": "tourist attraction",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "điểm thu hút khách du lịch",
+      "ex": "The ancient citadel is the most popular tourist attraction in the region and draws millions each year.",
+      "exVi": "Thành cổ là điểm thu hút du khách nổi tiếng nhất vùng và đón hàng triệu lượt mỗi năm.",
+      "band": 6
+    },
+    {
+      "w": "package holiday",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "chuyến du lịch trọn gói",
+      "ex": "A package holiday is convenient for travellers who do not want to organise everything themselves.",
+      "exVi": "Du lịch trọn gói tiện cho người không muốn tự sắp xếp mọi thứ.",
+      "band": 6
+    },
+    {
+      "w": "sightseeing",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "tham quan, ngắm cảnh",
+      "ex": "Most visitors spend their first day sightseeing in the old town before trying the local food.",
+      "exVi": "Hầu hết du khách dành ngày đầu tham quan phố cổ trước khi thử món địa phương.",
+      "band": 6
+    },
+    {
+      "w": "accommodation",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "chỗ ở",
+      "ex": "Affordable accommodation is essential if a destination wants to attract young backpackers.",
+      "exVi": "Chỗ ở giá phải chăng là điều thiết yếu nếu điểm đến muốn thu hút dân du lịch bụi trẻ.",
+      "band": 6
+    },
+    {
+      "w": "destination",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "điểm đến",
+      "ex": "Coastal cities have become a popular destination for both domestic and foreign visitors.",
+      "exVi": "Các thành phố ven biển đã trở thành điểm đến ưa chuộng của cả khách trong nước và nước ngoài.",
+      "band": 6
+    },
+    {
+      "w": "itinerary",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "lịch trình",
+      "ex": "A flexible itinerary allows travellers to change their plans if the weather turns bad.",
+      "exVi": "Lịch trình linh hoạt cho phép du khách thay đổi kế hoạch nếu thời tiết xấu.",
+      "band": 6
+    },
+    {
+      "w": "local cuisine",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "ẩm thực địa phương",
+      "ex": "Trying the local cuisine is, for many people, the highlight of any overseas trip.",
+      "exVi": "Thử ẩm thực địa phương, với nhiều người, là điểm nhấn của mọi chuyến đi nước ngoài.",
+      "band": 6
+    },
+    {
+      "w": "peak season",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "mùa cao điểm",
+      "ex": "Hotel prices rise sharply during the peak season, which puts pressure on budget travellers.",
+      "exVi": "Giá khách sạn tăng mạnh vào mùa cao điểm, gây áp lực cho khách đi tiết kiệm.",
+      "band": 6
+    },
+    {
+      "w": "budget airline",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "hãng bay giá rẻ",
+      "ex": "The rise of the budget airline has made short international trips available to ordinary families.",
+      "exVi": "Sự trỗi dậy của hãng bay giá rẻ đã đưa các chuyến đi quốc tế ngắn đến với gia đình bình thường.",
+      "band": 6
+    },
+    {
+      "w": "go sightseeing",
+      "pos": "phrase",
+      "kind": "phrase",
+      "vi": "đi tham quan",
+      "ex": "Elderly visitors often prefer to go sightseeing by coach rather than on foot.",
+      "exVi": "Du khách lớn tuổi thường thích đi tham quan bằng xe khách hơn là đi bộ.",
+      "band": 6
+    },
+    {
+      "w": "off the beaten track",
+      "pos": "phrase",
+      "kind": "phrase",
+      "vi": "nơi ít người đến, xa lối mòn du lịch",
+      "ex": "Some adventurous travellers deliberately choose places off the beaten track to avoid the crowds.",
+      "exVi": "Một số du khách ưa phiêu lưu cố ý chọn những nơi ít người đến để tránh đám đông.",
+      "band": 6
+    },
+    {
+      "w": "souvenir",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "quà lưu niệm",
+      "ex": "Mass-produced souvenirs are rarely made locally, which reduces the benefit to small communities.",
+      "exVi": "Quà lưu niệm sản xuất hàng loạt hiếm khi làm tại địa phương nên lợi ích cho cộng đồng nhỏ giảm đi.",
+      "band": 6
+    },
+    {
+      "w": "travel agency",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "công ty du lịch, đại lý du lịch",
+      "ex": "Many older customers still prefer to book through a travel agency rather than online.",
+      "exVi": "Nhiều khách lớn tuổi vẫn thích đặt qua công ty du lịch hơn là đặt trực tuyến.",
+      "band": 6
+    },
+    {
+      "w": "backpacker",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "dân du lịch bụi",
+      "ex": "Backpackers tend to spend less per day but stay longer than package tourists.",
+      "exVi": "Dân du lịch bụi thường chi ít hơn mỗi ngày nhưng ở lại lâu hơn khách đi tour trọn gói.",
+      "band": 6
+    },
+    {
+      "w": "visa requirement",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "yêu cầu về thị thực",
+      "ex": "Relaxing visa requirements can quickly boost the number of foreign arrivals.",
+      "exVi": "Nới lỏng yêu cầu thị thực có thể nhanh chóng làm tăng lượng khách nước ngoài.",
+      "band": 7
+    },
+    {
+      "w": "boost the economy",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "thúc đẩy nền kinh tế",
+      "ex": "Tourism can boost the economy by creating jobs in hotels, restaurants and transport.",
+      "exVi": "Du lịch có thể thúc đẩy nền kinh tế bằng việc tạo việc làm ở khách sạn, nhà hàng và vận tải.",
+      "band": 7
+    },
+    {
+      "w": "mass tourism",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "du lịch đại trà",
+      "ex": "Mass tourism often overwhelms small towns that lack the infrastructure to cope.",
+      "exVi": "Du lịch đại trà thường làm quá tải các thị trấn nhỏ thiếu hạ tầng ứng phó.",
+      "band": 7
+    },
+    {
+      "w": "cultural heritage",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "di sản văn hoá",
+      "ex": "Visitor fees can help pay for the protection of cultural heritage sites.",
+      "exVi": "Phí tham quan có thể giúp chi trả cho việc bảo vệ các di tích di sản văn hoá.",
+      "band": 7
+    },
+    {
+      "w": "cultural immersion",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "sự hoà mình vào văn hoá",
+      "ex": "Language courses abroad offer cultural immersion that classroom study alone cannot provide.",
+      "exVi": "Các khoá ngôn ngữ ở nước ngoài mang lại sự hoà mình vào văn hoá mà chỉ học trên lớp không thể có.",
+      "band": 7
+    },
+    {
+      "w": "broaden your horizons",
+      "pos": "phrase",
+      "kind": "phrase",
+      "vi": "mở rộng tầm nhìn",
+      "ex": "Travelling abroad is a good way to broaden your horizons and challenge old stereotypes.",
+      "exVi": "Đi nước ngoài là cách hay để mở rộng tầm nhìn và thách thức những định kiến cũ.",
+      "band": 7
+    },
+    {
+      "w": "put a strain on",
+      "pos": "phrase",
+      "kind": "phrase",
+      "vi": "gây áp lực lên",
+      "ex": "A sudden rise in visitor numbers can put a strain on water supplies and public transport.",
+      "exVi": "Lượng khách tăng đột ngột có thể gây áp lực lên nguồn nước và giao thông công cộng.",
+      "band": 7
+    },
+    {
+      "w": "ecotourism",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "du lịch sinh thái",
+      "ex": "Ecotourism aims to protect natural areas while giving local people a fair income.",
+      "exVi": "Du lịch sinh thái nhằm bảo vệ khu vực thiên nhiên đồng thời đem lại thu nhập công bằng cho dân địa phương.",
+      "band": 7
+    },
+    {
+      "w": "infrastructure",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "cơ sở hạ tầng",
+      "ex": "Investment in transport infrastructure such as roads and airports is vital if remote regions want to develop tourism.",
+      "exVi": "Đầu tư vào đường sá và sân bay là then chốt nếu vùng sâu muốn phát triển du lịch.",
+      "band": 7
+    },
+    {
+      "w": "domestic tourism",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "du lịch nội địa",
+      "ex": "Domestic tourism grew rapidly in many countries when international borders were closed.",
+      "exVi": "Du lịch nội địa tăng nhanh khi biên giới quốc tế đóng cửa.",
+      "band": 7
+    },
+    {
+      "w": "tourist trap",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "bẫy du khách (nơi đắt đỏ, kém chất lượng)",
+      "ex": "Restaurants near famous landmarks are often a tourist trap with high prices and ordinary food.",
+      "exVi": "Nhà hàng gần danh thắng nổi tiếng thường là bẫy du khách với giá cao mà đồ ăn tầm thường.",
+      "band": 7
+    },
+    {
+      "w": "travel broadens the mind",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "đi nhiều hiểu rộng",
+      "ex": "Many people believe that travel broadens the mind, yet some trips offer little real contact with locals.",
+      "exVi": "Nhiều người tin đi nhiều hiểu rộng, nhưng có chuyến đi ít tiếp xúc thật với người địa phương.",
+      "band": 7
+    },
+    {
+      "w": "carbon footprint",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "lượng khí thải các-bon",
+      "ex": "Long-haul flights leave a considerable carbon footprint compared with train journeys.",
+      "exVi": "Các chuyến bay đường dài để lại lượng khí thải các-bon đáng kể so với đi tàu.",
+      "band": 7
+    },
+    {
+      "w": "hospitality industry",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "ngành dịch vụ khách sạn - nhà hàng",
+      "ex": "The hospitality industry employs large numbers of young people, though wages are often low.",
+      "exVi": "Ngành dịch vụ khách sạn nhà hàng thuê nhiều người trẻ, dù lương thường thấp.",
+      "band": 7
+    },
+    {
+      "w": "exploit",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "khai thác (theo hướng bóc lột), lợi dụng",
+      "ex": "Some companies exploit local workers by paying them very little while earning large profits.",
+      "exVi": "Một số công ty bóc lột lao động địa phương bằng cách trả rất ít trong khi thu lợi nhuận lớn.",
+      "band": 7
+    },
+    {
+      "w": "well worth a visit",
+      "pos": "phrase",
+      "kind": "phrase",
+      "vi": "rất đáng đến thăm",
+      "ex": "The small fishing village is well worth a visit for anyone who enjoys quiet scenery.",
+      "exVi": "Làng chài nhỏ rất đáng đến thăm với bất kỳ ai thích cảnh yên tĩnh.",
+      "band": 7
+    },
+    {
+      "w": "scenic",
+      "pos": "adj",
+      "kind": "word",
+      "vi": "có phong cảnh đẹp",
+      "ex": "A scenic railway journey can be more memorable than the destination itself.",
+      "exVi": "Một chuyến tàu qua cảnh đẹp có thể đáng nhớ hơn chính điểm đến.",
+      "band": 7
+    },
+    {
+      "w": "overcrowding",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "tình trạng quá đông",
+      "ex": "Overcrowding at popular sites spoils the experience for visitors and damages fragile monuments.",
+      "exVi": "Tình trạng quá đông ở các điểm nổi tiếng làm hỏng trải nghiệm và gây hại cho di tích mong manh.",
+      "band": 7
+    },
+    {
+      "w": "commercialise",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "thương mại hoá",
+      "ex": "Critics fear that festivals are being commercialised to suit tourists rather than local people.",
+      "exVi": "Người chỉ trích lo rằng lễ hội đang bị thương mại hoá để phục vụ du khách hơn là dân địa phương.",
+      "band": 8
+    },
+    {
+      "w": "cultural erosion",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "sự xói mòn văn hoá",
+      "ex": "Cultural erosion is a real risk when traditions are performed only for paying audiences.",
+      "exVi": "Xói mòn văn hoá là rủi ro thật khi truyền thống chỉ được biểu diễn cho khán giả trả tiền.",
+      "band": 8
+    },
+    {
+      "w": "sustainable tourism",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "du lịch bền vững",
+      "ex": "Sustainable tourism seeks to limit environmental damage while supporting local livelihoods.",
+      "exVi": "Du lịch bền vững tìm cách hạn chế tổn hại môi trường đồng thời hỗ trợ sinh kế địa phương.",
+      "band": 8
+    },
+    {
+      "w": "a double-edged sword",
+      "pos": "phrase",
+      "kind": "phrase",
+      "vi": "con dao hai lưỡi",
+      "ex": "Tourism is a double-edged sword because it brings income but also pollution and rising prices.",
+      "exVi": "Du lịch là con dao hai lưỡi vì mang lại thu nhập nhưng cũng gây ô nhiễm và đẩy giá lên.",
+      "band": 8
+    },
+    {
+      "w": "dependence on tourism",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "sự phụ thuộc vào du lịch",
+      "ex": "Heavy dependence on tourism leaves an economy vulnerable to sudden global shocks.",
+      "exVi": "Phụ thuộc nhiều vào du lịch khiến nền kinh tế dễ bị tổn thương trước cú sốc toàn cầu.",
+      "band": 8
+    },
+    {
+      "w": "authentic",
+      "pos": "adj",
+      "kind": "word",
+      "vi": "chân thực, nguyên bản",
+      "ex": "Travellers increasingly look for authentic experiences rather than staged performances.",
+      "exVi": "Du khách ngày càng tìm trải nghiệm chân thực thay vì các màn trình diễn dàn dựng.",
+      "band": 8
+    },
+    {
+      "w": "degrade",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "làm xuống cấp, suy thoái",
+      "ex": "Uncontrolled development can degrade beaches and coral reefs within a few decades.",
+      "exVi": "Phát triển thiếu kiểm soát có thể làm suy thoái bãi biển và rạn san hô trong vài thập kỷ.",
+      "band": 8
+    },
+    {
+      "w": "gentrification",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "quá trình nâng cấp khu dân cư làm đẩy giá, đẩy dân cũ đi",
+      "ex": "Short-term rentals have accelerated gentrification in many historic city centres.",
+      "exVi": "Dịch vụ thuê ngắn hạn đã đẩy nhanh quá trình đẩy giá nhà ở nhiều trung tâm lịch sử.",
+      "band": 8
+    },
+    {
+      "w": "cap visitor numbers",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "giới hạn lượng khách",
+      "ex": "Some cities now cap visitor numbers to protect residents and fragile sites.",
+      "exVi": "Một số thành phố nay giới hạn lượng khách để bảo vệ cư dân và các di tích mong manh.",
+      "band": 8
+    },
+    {
+      "w": "a once-in-a-lifetime experience",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "trải nghiệm chỉ có một lần trong đời",
+      "ex": "Seeing the northern lights is described by many as a once-in-a-lifetime experience.",
+      "exVi": "Ngắm cực quang được nhiều người mô tả là trải nghiệm chỉ có một lần trong đời.",
+      "band": 8
+    },
+    {
+      "w": "generate revenue",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "tạo ra doanh thu",
+      "ex": "Entrance fees generate revenue that can be reinvested in conservation projects.",
+      "exVi": "Phí vào cửa tạo ra doanh thu có thể tái đầu tư vào các dự án bảo tồn.",
+      "band": 7
+    },
+    {
+      "w": "jet lag",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "mệt mỏi do lệch múi giờ",
+      "ex": "Jet lag can ruin the first few days of a long-distance trip.",
+      "exVi": "Lệch múi giờ có thể làm hỏng vài ngày đầu của chuyến đi đường dài.",
+      "band": 6
+    },
+    {
+      "w": "book in advance",
+      "pos": "phrase",
+      "kind": "phrase",
+      "vi": "đặt trước",
+      "ex": "It is wise to book in advance if you plan to travel during a public holiday.",
+      "exVi": "Nên đặt trước nếu bạn định đi vào dịp nghỉ lễ.",
+      "band": 6
+    },
+    {
+      "w": "raise awareness of",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "nâng cao nhận thức về",
+      "ex": "Documentaries can raise awareness of the environmental cost of mass travel.",
+      "exVi": "Phim tài liệu có thể nâng cao nhận thức về cái giá môi trường của du lịch đại trà.",
+      "band": 8
+    }
+  ],
+  "ideas": [
+    {
+      "en": "Tourism creates jobs and brings money into poorer regions, but it can also damage the environment and raise living costs for residents.",
+      "vi": "Du lịch tạo việc làm và mang tiền về vùng nghèo, nhưng cũng có thể hại môi trường và làm tăng chi phí sinh hoạt của cư dân."
+    },
+    {
+      "en": "Travelling abroad helps people understand other cultures, although short package tours may reinforce stereotypes instead of challenging them.",
+      "vi": "Đi nước ngoài giúp hiểu các nền văn hoá khác, dù tour trọn gói ngắn có thể củng cố định kiến thay vì thách thức chúng."
+    },
+    {
+      "en": "Governments could limit visitor numbers at fragile sites, yet such restrictions may reduce income for local businesses.",
+      "vi": "Chính phủ có thể giới hạn lượng khách ở nơi mong manh, nhưng hạn chế đó có thể giảm thu nhập của doanh nghiệp địa phương."
+    },
+    {
+      "en": "Cheap flights make travel accessible to more people, but frequent flying contributes significantly to global emissions.",
+      "vi": "Vé máy bay rẻ giúp nhiều người đi du lịch hơn, nhưng bay thường xuyên góp phần đáng kể vào khí thải toàn cầu."
+    },
+    {
+      "en": "Tourists should respect local customs, while host communities also have a responsibility to protect their traditions from commercial pressure.",
+      "vi": "Du khách nên tôn trọng phong tục địa phương, còn cộng đồng bản địa cũng có trách nhiệm bảo vệ truyền thống trước áp lực thương mại."
+    }
+  ],
+  "openers": [
+    {
+      "en": "Well, I'd say I'm quite a keen traveller, although I prefer short trips to places that are not too far from home.",
+      "vi": "Tôi khá mê đi du lịch, dù thích những chuyến ngắn tới nơi không quá xa nhà.",
+      "use": "speaking"
+    },
+    {
+      "en": "If I had to choose, I would go for a quiet coastal town rather than a busy capital city.",
+      "vi": "Nếu phải chọn, tôi sẽ chọn thị trấn ven biển yên tĩnh hơn là thủ đô nhộn nhịp.",
+      "use": "speaking"
+    },
+    {
+      "en": "That's a tricky question, because tourism has both clear benefits and some obvious drawbacks for local people.",
+      "vi": "Câu hỏi khó, vì du lịch vừa có lợi ích rõ ràng vừa có vài nhược điểm hiển nhiên cho người địa phương.",
+      "use": "speaking"
+    },
+    {
+      "en": "In recent years, international travel has become far more accessible, and this trend has had significant consequences for many countries.",
+      "vi": "Những năm gần đây, du lịch quốc tế dễ tiếp cận hơn nhiều, và xu hướng này đã có hệ quả đáng kể với nhiều nước.",
+      "use": "writing"
+    },
+    {
+      "en": "Opinions differ on whether the growth of tourism is ultimately beneficial for host communities.",
+      "vi": "Ý kiến khác nhau về việc sự phát triển du lịch rốt cuộc có lợi cho cộng đồng bản địa hay không.",
+      "use": "writing"
+    },
+    {
+      "en": "Although tourism brings undeniable economic advantages, it is also associated with a number of serious problems.",
+      "vi": "Dù du lịch mang lại lợi thế kinh tế không thể chối cãi, nó cũng gắn với một số vấn đề nghiêm trọng.",
+      "use": "writing"
+    }
+  ]
+}

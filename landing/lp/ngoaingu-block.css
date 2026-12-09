@@ -1,13 +1,12 @@
 /* Khối giới thiệu Ngoại Ngữ trên trang chủ */
-.nn{display:grid;gap:18px;justify-items:center;text-align:center;padding:24px 16px;border-radius:26px;background:var(--panel);box-shadow:var(--shadow);border:2px solid color-mix(in srgb,var(--accent) 30%,transparent)}
-.nn-mascot{width:112px;height:112px;object-fit:contain}
-.nn h2{margin:0}
-.nn .hvsub{margin:0 auto}
-.nn-cta{display:grid;gap:12px;width:100%;max-width:520px}
-.nn-cta .btn{white-space:normal;text-align:center;min-height:52px;padding:8px 18px}
-.nn-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;margin:0 -16px}
-.nn-more{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;font-weight:800;color:var(--accent);text-decoration:none}
-.nn-more:hover{background:color-mix(in srgb,var(--accent) 14%,transparent)}
-@media (min-width:760px){.nn{grid-template-columns:150px 1fr;justify-items:start;text-align:left;padding:32px 36px;column-gap:32px}.nn-mascot{width:150px;height:150px;grid-row:1/5;align-self:center}
-.nn h2,.nn .hvsub{margin:0;text-align:left}.nn-cta{grid-template-columns:1fr 1fr}.nn-links{grid-column:2;justify-content:flex-start}}
+.nn{display:grid;gap:12px;justify-items:center;text-align:center;padding:28px 24px;border-radius:26px;color:#fff;background:linear-gradient(135deg,#0A4F5C,#0B7A78);box-shadow:var(--shadow)}
+.nn-mascot{width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.nn h2{margin:0;font-size:32px;color:#fff}
+.nn .hvsub{margin:0 auto;font-size:17px;max-width:30em;color:#fff}
+.nn-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:6px;width:100%}
+.nn-cta .btn{white-space:normal;text-align:center;min-height:48px;padding:8px 22px;font-size:17px}
+.nn-cta .btn.wo{background:transparent;color:#fff;border:2px solid #fff;box-shadow:none}
+.nn-cta .btn.wo:hover{background:rgba(255,255,255,.16)}
+@media (min-width:760px){.nn{grid-template-columns:150px 1fr;justify-items:start;text-align:left;padding:32px 36px;column-gap:32px}.nn-mascot{width:150px;height:150px;grid-row:1/4;align-self:center}
+.nn h2,.nn .hvsub{margin:0;text-align:left}.nn-cta{justify-content:flex-start}}
 @media (min-width:1000px) and (max-width:1279px){.top .links{gap:0}.top .links a{padding:0 8px}}

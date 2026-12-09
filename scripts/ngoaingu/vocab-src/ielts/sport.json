@@ -1,0 +1,469 @@
+{
+  "slug": "sport",
+  "title": {
+    "vi": "Thể thao & thể dục",
+    "en": "Sport & Fitness"
+  },
+  "review": "draft",
+  "words": [
+    {
+      "w": "physical activity",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "hoạt động thể chất",
+      "ex": "Regular physical activity lowers the risk of heart disease and improves mental health at any age.",
+      "exVi": "Hoạt động thể chất đều đặn giảm nguy cơ bệnh tim và cải thiện sức khỏe tinh thần ở mọi lứa tuổi.",
+      "band": 6
+    },
+    {
+      "w": "keep fit",
+      "pos": "collocation",
+      "kind": "phrase",
+      "vi": "giữ dáng, giữ sức khỏe",
+      "ex": "Many people join a gym because they want to keep fit without spending too much time outdoors.",
+      "exVi": "Nhiều người đăng ký phòng tập vì muốn giữ sức khỏe mà không phải tốn nhiều thời gian ngoài trời.",
+      "band": 6
+    },
+    {
+      "w": "a sedentary lifestyle",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "lối sống ít vận động",
+      "ex": "A sedentary lifestyle is closely linked to obesity, back pain and a range of other health problems.",
+      "exVi": "Lối sống ít vận động liên quan chặt chẽ đến béo phì, đau lưng và nhiều vấn đề sức khỏe khác.",
+      "band": 6
+    },
+    {
+      "w": "team sports",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "môn thể thao đồng đội",
+      "ex": "Team sports teach children how to cooperate and to accept both victory and defeat.",
+      "exVi": "Thể thao đồng đội dạy trẻ cách hợp tác và chấp nhận cả thắng lẫn thua.",
+      "band": 6
+    },
+    {
+      "w": "professional athlete",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "vận động viên chuyên nghiệp",
+      "ex": "A professional athlete usually has a short career, so planning for the future is essential.",
+      "exVi": "Vận động viên chuyên nghiệp thường có sự nghiệp ngắn nên việc lên kế hoạch cho tương lai là thiết yếu.",
+      "band": 6
+    },
+    {
+      "w": "take up a sport",
+      "pos": "collocation",
+      "kind": "phrase",
+      "vi": "bắt đầu chơi một môn thể thao",
+      "ex": "It is never too late to take up a sport, even if you have not exercised for years.",
+      "exVi": "Không bao giờ là quá muộn để bắt đầu chơi một môn thể thao, dù đã nhiều năm bạn không tập luyện.",
+      "band": 6
+    },
+    {
+      "w": "compete",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "thi đấu, cạnh tranh",
+      "ex": "Young athletes often compete at regional level before they are selected for national teams.",
+      "exVi": "Các vận động viên trẻ thường thi đấu ở cấp vùng trước khi được chọn vào đội tuyển quốc gia.",
+      "band": 6
+    },
+    {
+      "w": "a balanced diet",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "chế độ ăn cân bằng",
+      "ex": "A balanced diet and regular exercise together form the foundation of a healthy lifestyle.",
+      "exVi": "Chế độ ăn cân bằng cùng với tập luyện đều đặn tạo nên nền tảng của lối sống lành mạnh.",
+      "band": 6
+    },
+    {
+      "w": "sports facilities",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "cơ sở vật chất thể thao",
+      "ex": "Schools with good sports facilities find it easier to encourage students to stay active.",
+      "exVi": "Các trường có cơ sở vật chất thể thao tốt dễ khuyến khích học sinh năng động hơn.",
+      "band": 6
+    },
+    {
+      "w": "stamina",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "sức bền",
+      "ex": "Swimming and cycling are excellent ways to build stamina without putting stress on the joints.",
+      "exVi": "Bơi lội và đạp xe là cách tuyệt vời để xây dựng sức bền mà không gây áp lực lên khớp.",
+      "band": 6
+    },
+    {
+      "w": "obesity",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "béo phì",
+      "ex": "Childhood obesity has become a serious concern as screen time increases and playtime outdoors decreases.",
+      "exVi": "Béo phì ở trẻ em trở thành mối lo lớn khi thời gian dùng màn hình tăng và giờ chơi ngoài trời giảm.",
+      "band": 6
+    },
+    {
+      "w": "work out",
+      "pos": "collocation",
+      "kind": "phrase",
+      "vi": "tập luyện (ở phòng tập)",
+      "ex": "Some people prefer to work out alone, while others find motivation in group classes.",
+      "exVi": "Một số người thích tập luyện một mình, số khác tìm được động lực trong các lớp tập nhóm.",
+      "band": 6
+    },
+    {
+      "w": "be in good shape",
+      "pos": "collocation",
+      "kind": "phrase",
+      "vi": "có vóc dáng/thể trạng tốt",
+      "ex": "Doctors advise older adults to remain active so that they can be in good shape for as long as possible.",
+      "exVi": "Bác sĩ khuyên người lớn tuổi nên năng động để có thể trạng tốt càng lâu càng tốt.",
+      "band": 6
+    },
+    {
+      "w": "spectator",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "khán giả (xem thi đấu)",
+      "ex": "Large stadiums can hold tens of thousands of spectators, creating an electric atmosphere on match days.",
+      "exVi": "Các sân vận động lớn chứa hàng chục nghìn khán giả, tạo bầu không khí sôi động vào ngày thi đấu.",
+      "band": 6
+    },
+    {
+      "w": "fitness level",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "mức độ thể lực",
+      "ex": "Beginners should start gently and increase the intensity as their fitness level improves.",
+      "exVi": "Người mới nên bắt đầu nhẹ nhàng và tăng cường độ khi mức độ thể lực được cải thiện.",
+      "band": 6
+    },
+    {
+      "w": "outdoor activities",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "hoạt động ngoài trời",
+      "ex": "Outdoor activities such as hiking give people a chance to enjoy nature while exercising.",
+      "exVi": "Các hoạt động ngoài trời như đi bộ đường dài cho người ta cơ hội tận hưởng thiên nhiên khi tập luyện.",
+      "band": 6
+    },
+    {
+      "w": "injury",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "chấn thương",
+      "ex": "A serious injury can force even a talented player to give up the sport permanently.",
+      "exVi": "Một chấn thương nghiêm trọng có thể buộc cả cầu thủ tài năng phải bỏ hẳn môn thể thao.",
+      "band": 6
+    },
+    {
+      "w": "good sportsmanship",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "tinh thần thể thao",
+      "ex": "Good sportsmanship means respecting opponents and referees, regardless of the final score.",
+      "exVi": "Tinh thần thể thao tốt nghĩa là tôn trọng đối thủ và trọng tài bất kể tỷ số cuối cùng.",
+      "band": 7
+    },
+    {
+      "w": "promote a healthy lifestyle",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "khuyến khích lối sống lành mạnh",
+      "ex": "Schools can promote a healthy lifestyle by offering nutritious meals and daily physical education.",
+      "exVi": "Trường học có thể khuyến khích lối sống lành mạnh bằng bữa ăn dinh dưỡng và giờ thể dục hằng ngày.",
+      "band": 7
+    },
+    {
+      "w": "build team spirit",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "xây dựng tinh thần đồng đội",
+      "ex": "Playing in a club helps young people build team spirit and develop lasting friendships.",
+      "exVi": "Chơi trong câu lạc bộ giúp người trẻ xây dựng tinh thần đồng đội và những tình bạn lâu dài.",
+      "band": 7
+    },
+    {
+      "w": "a competitive spirit",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "tinh thần cạnh tranh",
+      "ex": "A competitive spirit can motivate children, but excessive pressure may take away their enjoyment.",
+      "exVi": "Tinh thần cạnh tranh có thể thúc đẩy trẻ nhưng áp lực quá mức có thể làm mất đi niềm vui của chúng.",
+      "band": 7
+    },
+    {
+      "w": "endurance",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "sức chịu đựng, sức bền",
+      "ex": "Marathon runners train for months to develop the endurance needed to complete the course.",
+      "exVi": "Vận động viên marathon luyện tập nhiều tháng để có sức bền cần thiết hoàn thành đường chạy.",
+      "band": 7
+    },
+    {
+      "w": "strenuous exercise",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "bài tập nặng, gắng sức",
+      "ex": "Strenuous exercise should be avoided by people with certain heart conditions unless a doctor approves.",
+      "exVi": "Người mắc một số bệnh tim nên tránh bài tập gắng sức trừ khi bác sĩ cho phép.",
+      "band": 7
+    },
+    {
+      "w": "a major sporting event",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "một sự kiện thể thao lớn",
+      "ex": "A major sporting event can bring international attention to a city but also huge construction costs.",
+      "exVi": "Một sự kiện thể thao lớn có thể đem lại sự chú ý quốc tế cho thành phố nhưng cũng kèm chi phí xây dựng khổng lồ.",
+      "band": 7
+    },
+    {
+      "w": "participate in",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "tham gia vào",
+      "ex": "Governments want more citizens to participate in sport because it reduces pressure on healthcare.",
+      "exVi": "Chính phủ muốn nhiều công dân tham gia thể thao hơn vì nó giảm áp lực lên ngành y tế.",
+      "band": 7
+    },
+    {
+      "w": "grassroots sport",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "thể thao phong trào/cơ sở",
+      "ex": "Investment in grassroots sport helps identify talent that might otherwise remain undiscovered.",
+      "exVi": "Đầu tư vào thể thao cơ sở giúp phát hiện tài năng mà nếu không có thể không bao giờ được biết đến.",
+      "band": 7
+    },
+    {
+      "w": "physical education",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "môn giáo dục thể chất",
+      "ex": "Physical education should be treated as seriously as academic subjects, not as an optional extra.",
+      "exVi": "Giáo dục thể chất nên được coi trọng như các môn học thuật, không phải một phần tùy chọn.",
+      "band": 7
+    },
+    {
+      "w": "rehabilitation",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "phục hồi chức năng",
+      "ex": "After a knee operation, rehabilitation can take several months and requires great patience.",
+      "exVi": "Sau ca mổ đầu gối, phục hồi chức năng có thể mất vài tháng và đòi hỏi sự kiên nhẫn lớn.",
+      "band": 7
+    },
+    {
+      "w": "a healthy rivalry",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "sự ganh đua lành mạnh",
+      "ex": "A healthy rivalry between schools can make competitions more exciting for students and parents.",
+      "exVi": "Sự ganh đua lành mạnh giữa các trường có thể làm các cuộc thi hấp dẫn hơn cho học sinh và phụ huynh.",
+      "band": 7
+    },
+    {
+      "w": "raise awareness of",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "nâng cao nhận thức về",
+      "ex": "Public campaigns are needed to raise awareness of the dangers of a sedentary lifestyle.",
+      "exVi": "Cần các chiến dịch công cộng để nâng cao nhận thức về nguy hiểm của lối sống ít vận động.",
+      "band": 7
+    },
+    {
+      "w": "burn calories",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "đốt calo",
+      "ex": "Climbing stairs instead of using the lift is a simple way to burn calories during the day.",
+      "exVi": "Leo cầu thang thay vì đi thang máy là cách đơn giản để đốt calo trong ngày.",
+      "band": 7
+    },
+    {
+      "w": "peak performance",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "phong độ đỉnh cao",
+      "ex": "Athletes need sufficient sleep and recovery time if they hope to reach peak performance.",
+      "exVi": "Vận động viên cần ngủ đủ và có thời gian hồi phục nếu muốn đạt phong độ đỉnh cao.",
+      "band": 7
+    },
+    {
+      "w": "extreme sports",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "thể thao mạo hiểm",
+      "ex": "Extreme sports attract those who seek adrenaline, although the risks of serious injury are considerable.",
+      "exVi": "Thể thao mạo hiểm thu hút những người tìm cảm giác mạnh dù nguy cơ chấn thương nặng là đáng kể.",
+      "band": 7
+    },
+    {
+      "w": "a sense of achievement",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "cảm giác thành tựu",
+      "ex": "Finishing a long race gives runners a sense of achievement that lasts well beyond the event.",
+      "exVi": "Hoàn thành một cuộc đua dài mang lại cho người chạy cảm giác thành tựu kéo dài lâu sau sự kiện.",
+      "band": 7
+    },
+    {
+      "w": "performance-enhancing drugs",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "chất kích thích tăng thành tích",
+      "ex": "The use of performance-enhancing drugs damages the reputation of sport and endangers athletes' health.",
+      "exVi": "Việc dùng chất kích thích tăng thành tích làm hại danh tiếng thể thao và đe dọa sức khỏe vận động viên.",
+      "band": 8
+    },
+    {
+      "w": "foster a sense of belonging",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "nuôi dưỡng cảm giác thuộc về",
+      "ex": "Local clubs foster a sense of belonging, particularly among newcomers to a neighbourhood.",
+      "exVi": "Các câu lạc bộ địa phương nuôi dưỡng cảm giác thuộc về, nhất là với người mới đến khu phố.",
+      "band": 8
+    },
+    {
+      "w": "lifelong habit",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "thói quen suốt đời",
+      "ex": "Children who enjoy exercise at school are more likely to form a lifelong habit of staying active.",
+      "exVi": "Trẻ thích tập luyện ở trường dễ hình thành thói quen vận động suốt đời hơn.",
+      "band": 8
+    },
+    {
+      "w": "the commercialisation of sport",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "sự thương mại hóa thể thao",
+      "ex": "Critics say the commercialisation of sport has placed profit above fairness and the interests of fans.",
+      "exVi": "Người chỉ trích cho rằng thương mại hóa thể thao đã đặt lợi nhuận lên trên sự công bằng và lợi ích người hâm mộ.",
+      "band": 8
+    },
+    {
+      "w": "physically demanding",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "đòi hỏi nhiều thể lực",
+      "ex": "Mountaineering is physically demanding, and climbers must prepare thoroughly for unpredictable weather.",
+      "exVi": "Leo núi đòi hỏi nhiều thể lực và người leo phải chuẩn bị kỹ cho thời tiết khó đoán.",
+      "band": 8
+    },
+    {
+      "w": "instil discipline",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "rèn luyện tính kỷ luật",
+      "ex": "Martial arts can instil discipline in young people and teach them to control their emotions.",
+      "exVi": "Võ thuật có thể rèn tính kỷ luật cho người trẻ và dạy họ kiểm soát cảm xúc.",
+      "band": 8
+    },
+    {
+      "w": "reap the benefits of",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "gặt hái lợi ích từ",
+      "ex": "Employees who exercise regularly often reap the benefits of better concentration and lower stress.",
+      "exVi": "Nhân viên tập luyện đều đặn thường gặt hái lợi ích là tập trung tốt hơn và ít căng thẳng hơn.",
+      "band": 8
+    },
+    {
+      "w": "a gruelling training schedule",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "lịch tập luyện khắc nghiệt",
+      "ex": "Young gymnasts often follow a gruelling training schedule that leaves little time for a normal childhood.",
+      "exVi": "Các vận động viên thể dục dụng cụ trẻ thường theo lịch tập khắc nghiệt, hầu như không còn thời gian cho tuổi thơ bình thường.",
+      "band": 8
+    },
+    {
+      "w": "muscle strength",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "sức mạnh cơ bắp",
+      "ex": "Older people can maintain muscle strength through gentle resistance exercises twice a week.",
+      "exVi": "Người lớn tuổi có thể duy trì sức mạnh cơ bắp bằng các bài tập kháng lực nhẹ hai lần mỗi tuần.",
+      "band": 7
+    },
+    {
+      "w": "recreational",
+      "pos": "adj",
+      "kind": "word",
+      "vi": "mang tính giải trí",
+      "ex": "Many adults play sport at a recreational level purely for relaxation and social contact.",
+      "exVi": "Nhiều người lớn chơi thể thao ở mức giải trí chỉ để thư giãn và giao lưu.",
+      "band": 7
+    },
+    {
+      "w": "leisure time",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "thời gian rảnh",
+      "ex": "People with long working hours often have little leisure time left for any regular exercise.",
+      "exVi": "Những người làm việc nhiều giờ thường còn rất ít thời gian rảnh cho việc tập luyện đều đặn.",
+      "band": 6
+    }
+  ],
+  "ideas": [
+    {
+      "en": "Regular exercise improves both physical and mental health, so governments should make sports facilities affordable and accessible to everyone.",
+      "vi": "Tập luyện đều đặn cải thiện cả sức khỏe thể chất lẫn tinh thần, nên chính phủ cần làm cho cơ sở thể thao rẻ và dễ tiếp cận với mọi người."
+    },
+    {
+      "en": "Team sports can teach cooperation and resilience, although some children may feel excluded if they are not naturally talented.",
+      "vi": "Thể thao đồng đội dạy hợp tác và sự kiên cường, dù một số trẻ có thể thấy bị gạt ra ngoài nếu không có năng khiếu."
+    },
+    {
+      "en": "Hosting international competitions can boost tourism and national pride, but the construction costs may outweigh the long-term benefits.",
+      "vi": "Đăng cai giải đấu quốc tế có thể thúc đẩy du lịch và niềm tự hào dân tộc, nhưng chi phí xây dựng có thể lớn hơn lợi ích lâu dài."
+    },
+    {
+      "en": "Professional athletes serve as role models, yet their huge salaries and occasional scandals may send the wrong message to young fans.",
+      "vi": "Vận động viên chuyên nghiệp là hình mẫu, nhưng mức lương khổng lồ và các bê bối đôi khi có thể gửi thông điệp sai đến người hâm mộ trẻ."
+    },
+    {
+      "en": "Physical education at school is valuable, but it must be balanced with academic demands so that students do not feel overloaded.",
+      "vi": "Giáo dục thể chất ở trường có giá trị, nhưng phải cân bằng với yêu cầu học tập để học sinh không bị quá tải."
+    }
+  ],
+  "openers": [
+    {
+      "en": "Well, I'm not exactly a sporty person, but I do try to stay active whenever my schedule allows it.",
+      "vi": "À, tôi không hẳn là người ham thể thao, nhưng tôi cố gắng năng vận động mỗi khi lịch trình cho phép.",
+      "use": "speaking"
+    },
+    {
+      "en": "I'd say that sport plays quite an important role in my country, especially among young people.",
+      "vi": "Tôi cho rằng thể thao đóng vai trò khá quan trọng ở nước tôi, nhất là với giới trẻ.",
+      "use": "speaking"
+    },
+    {
+      "en": "That's a good question, because people's attitudes to exercise have changed a great deal over the past few years.",
+      "vi": "Đó là câu hỏi hay, vì thái độ của mọi người với việc tập luyện đã thay đổi rất nhiều trong vài năm qua.",
+      "use": "speaking"
+    },
+    {
+      "en": "It is widely recognised that regular physical activity brings significant benefits, yet many people still fail to exercise enough.",
+      "vi": "Người ta công nhận rộng rãi rằng hoạt động thể chất đều đặn mang lại lợi ích đáng kể, nhưng nhiều người vẫn tập không đủ.",
+      "use": "writing"
+    },
+    {
+      "en": "Some people believe that professional sport is a waste of resources, whereas others see it as a source of national pride.",
+      "vi": "Một số người tin thể thao chuyên nghiệp là lãng phí nguồn lực, trong khi người khác xem nó là nguồn tự hào dân tộc.",
+      "use": "writing"
+    },
+    {
+      "en": "This essay will examine both the advantages and the drawbacks of encouraging competition in sport from an early age.",
+      "vi": "Bài viết này sẽ xem xét cả ưu điểm và nhược điểm của việc khuyến khích thi đấu trong thể thao từ sớm.",
+      "use": "writing"
+    }
+  ]
+}

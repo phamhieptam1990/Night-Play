@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img"><defs>
+<linearGradient id="bix-culture" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD27A"/><stop offset="1" stop-color="#E0801E"/></linearGradient>
+<linearGradient id="wix-culture" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9E4FF"/></linearGradient>
+<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE66D"/><stop offset="1" stop-color="#FFB020"/></linearGradient>
+</defs>
+<rect x="4" y="8" width="56" height="52" rx="18" fill="#E0801E" opacity=".55"/>
+<rect x="4" y="4" width="56" height="52" rx="18" fill="url(#bix-culture)"/>
+<ellipse cx="26" cy="13" rx="17" ry="6.500" fill="#fff" opacity=".38"/>
+<g transform="translate(0 2.500)"><path d="M14 18h36v14c0 10-8 17-18 17S14 42 14 32z" fill="rgba(0,0,0,.18)"/><circle cx="25" cy="28" r="3" fill="transparent"/><circle cx="39" cy="28" r="3" fill="transparent"/><path d="M24 38c4 5 12 5 16 0" stroke="transparent" stroke-width="3" stroke-linecap="round" fill="none"/></g>
+<g><path d="M14 18h36v14c0 10-8 17-18 17S14 42 14 32z" fill="url(#wix-culture)"/><circle cx="25" cy="28" r="3" fill="#E0801E"/><circle cx="39" cy="28" r="3" fill="#E0801E"/><path d="M24 38c4 5 12 5 16 0" stroke="#E0801E" stroke-width="3" stroke-linecap="round" fill="none"/></g>
+</svg>

@@ -1,0 +1,502 @@
+{
+ "task": 1,
+ "minWords": 150,
+ "minutes": 20,
+ "prompts": [
+  {
+   "id": "t1-01",
+   "type": "line",
+   "title": "Truy cập internet gia đình",
+   "prompt": "The line graph shows the percentage of households with internet access in four countries between 2000 and 2020.",
+   "chart": {
+    "x": [
+     "2000",
+     "2005",
+     "2010",
+     "2015",
+     "2020"
+    ],
+    "unit": "%",
+    "yTitle": "Households with internet (%)",
+    "max": 100,
+    "series": [
+     {
+      "name": "Norway",
+      "values": [
+       52,
+       78,
+       92,
+       96,
+       98
+      ]
+     },
+     {
+      "name": "Brazil",
+      "values": [
+       5,
+       14,
+       40,
+       58,
+       74
+      ]
+     },
+     {
+      "name": "India",
+      "values": [
+       1,
+       3,
+       8,
+       22,
+       45
+      ]
+     },
+     {
+      "name": "Kenya",
+      "values": [
+       1,
+       2,
+       6,
+       18,
+       34
+      ]
+     }
+    ]
+   },
+   "img": "/ngoaingu/assets/ielts/t1-01.svg",
+   "question": "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+  },
+  {
+   "id": "t1-02",
+   "type": "line",
+   "title": "Vé xem phim bán ra",
+   "prompt": "The line graph shows the number of cinema tickets sold in three formats in one country between 2010 and 2022.",
+   "chart": {
+    "x": [
+     "2010",
+     "2012",
+     "2014",
+     "2016",
+     "2018",
+     "2020",
+     "2022"
+    ],
+    "unit": "m",
+    "yTitle": "Tickets sold (millions)",
+    "max": 60,
+    "series": [
+     {
+      "name": "Standard",
+      "values": [
+       48,
+       46,
+       43,
+       40,
+       36,
+       14,
+       28
+      ]
+     },
+     {
+      "name": "3D",
+      "values": [
+       8,
+       16,
+       22,
+       19,
+       15,
+       5,
+       10
+      ]
+     },
+     {
+      "name": "IMAX",
+      "values": [
+       2,
+       4,
+       7,
+       12,
+       18,
+       6,
+       21
+      ]
+     }
+    ]
+   },
+   "img": "/ngoaingu/assets/ielts/t1-02.svg",
+   "question": "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+  },
+  {
+   "id": "t1-03",
+   "type": "bar",
+   "title": "Phương tiện đi làm",
+   "prompt": "The bar chart compares the percentage of commuters using five means of transport in a European city in 1995 and 2020.",
+   "chart": {
+    "x": [
+     "Car",
+     "Bus",
+     "Train",
+     "Bicycle",
+     "On foot"
+    ],
+    "unit": "%",
+    "yTitle": "Commuters (%)",
+    "max": 50,
+    "series": [
+     {
+      "name": "1995",
+      "values": [
+       46,
+       22,
+       14,
+       6,
+       12
+      ]
+     },
+     {
+      "name": "2020",
+      "values": [
+       31,
+       18,
+       22,
+       19,
+       10
+      ]
+     }
+    ]
+   },
+   "img": "/ngoaingu/assets/ielts/t1-03.svg",
+   "question": "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+  },
+  {
+   "id": "t1-04",
+   "type": "bar",
+   "title": "Sản xuất điện theo nguồn",
+   "prompt": "The bar chart shows how much electricity was produced from four sources in three countries in 2021.",
+   "chart": {
+    "x": [
+     "Germany",
+     "Spain",
+     "Canada"
+    ],
+    "unit": "TWh",
+    "yTitle": "Electricity (terawatt-hours)",
+    "max": 400,
+    "series": [
+     {
+      "name": "Coal",
+      "values": [
+       160,
+       12,
+       8
+      ]
+     },
+     {
+      "name": "Gas",
+      "values": [
+       90,
+       60,
+       70
+      ]
+     },
+     {
+      "name": "Wind",
+      "values": [
+       115,
+       62,
+       36
+      ]
+     },
+     {
+      "name": "Hydro",
+      "values": [
+       20,
+       25,
+       380
+      ]
+     }
+    ]
+   },
+   "img": "/ngoaingu/assets/ielts/t1-04.svg",
+   "question": "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+  },
+  {
+   "id": "t1-05",
+   "type": "pie",
+   "title": "Chi tiêu của hộ gia đình",
+   "prompt": "The pie charts show how an average household in one country spent its income in 1990 and in 2020.",
+   "chart": {
+    "unit": "%",
+    "pies": [
+     {
+      "label": "1990",
+      "slices": [
+       {
+        "name": "Food",
+        "value": 32
+       },
+       {
+        "name": "Housing",
+        "value": 24
+       },
+       {
+        "name": "Transport",
+        "value": 14
+       },
+       {
+        "name": "Leisure",
+        "value": 10
+       },
+       {
+        "name": "Clothing",
+        "value": 12
+       },
+       {
+        "name": "Other",
+        "value": 8
+       }
+      ]
+     },
+     {
+      "label": "2020",
+      "slices": [
+       {
+        "name": "Food",
+        "value": 17
+       },
+       {
+        "name": "Housing",
+        "value": 34
+       },
+       {
+        "name": "Transport",
+        "value": 16
+       },
+       {
+        "name": "Leisure",
+        "value": 17
+       },
+       {
+        "name": "Clothing",
+        "value": 6
+       },
+       {
+        "name": "Other",
+        "value": 10
+       }
+      ]
+     }
+    ]
+   },
+   "img": "/ngoaingu/assets/ielts/t1-05.svg",
+   "question": "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+  },
+  {
+   "id": "t1-06",
+   "type": "table",
+   "title": "Thư viện công cộng bốn thành phố",
+   "prompt": "The table gives information about public libraries in four cities in 2022.",
+   "chart": {
+    "caption": "Public libraries in four cities, 2022",
+    "cols": [
+     "City",
+     "Libraries",
+     "Books (millions)",
+     "Visits (millions)",
+     "Opening hours per week"
+    ],
+    "rows": [
+     [
+      "Toronto",
+      "100",
+      "11.2",
+      "16.5",
+      "62"
+     ],
+     [
+      "Singapore",
+      "28",
+      "7.9",
+      "25.8",
+      "77"
+     ],
+     [
+      "Sydney",
+      "29",
+      "3.1",
+      "7.4",
+      "58"
+     ],
+     [
+      "Oslo",
+      "14",
+      "2.0",
+      "4.6",
+      "49"
+     ]
+    ]
+   },
+   "img": "/ngoaingu/assets/ielts/t1-06.svg",
+   "question": "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+  },
+  {
+   "id": "t1-07",
+   "type": "process",
+   "title": "Quy trình tái chế giấy",
+   "prompt": "The diagram shows the process by which waste paper is recycled to make new paper.",
+   "chart": {
+    "steps": [
+     "Waste paper is collected and delivered to the factory",
+     "Paper is sorted by hand and by machine",
+     "Paper is mixed with water in a large tank (pulping)",
+     "Ink and glue are removed (screening and cleaning)",
+     "Pulp is sprayed onto a moving mesh screen",
+     "Water is drained and pressed out by heavy rollers",
+     "Sheets are dried with hot air and rolled up",
+     "Reels are cut into new paper and sent to shops"
+    ]
+   },
+   "img": "/ngoaingu/assets/ielts/t1-07.svg",
+   "question": "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+  },
+  {
+   "id": "t1-08",
+   "type": "map",
+   "title": "Bản đồ làng Hillton",
+   "prompt": "The maps show the village of Hillton in 2005 and how it looks today.",
+   "chart": {
+    "labels": [
+     "2005",
+     "Today"
+    ],
+    "w": 300,
+    "h": 200,
+    "before": [
+     {
+      "k": "lake",
+      "x": 8,
+      "y": 10,
+      "w": 80,
+      "h": 50,
+      "l": "Lake"
+     },
+     {
+      "k": "road",
+      "x": 0,
+      "y": 92,
+      "w": 300,
+      "h": 14,
+      "l": "Main Road"
+     },
+     {
+      "k": "farm",
+      "x": 110,
+      "y": 12,
+      "w": 90,
+      "h": 64,
+      "l": "Farm"
+     },
+     {
+      "k": "house",
+      "x": 10,
+      "y": 118,
+      "w": 50,
+      "h": 36,
+      "l": "Houses"
+     },
+     {
+      "k": "shop",
+      "x": 128,
+      "y": 116,
+      "w": 46,
+      "h": 30,
+      "l": "Shop"
+     },
+     {
+      "k": "wood",
+      "x": 214,
+      "y": 118,
+      "w": 78,
+      "h": 70,
+      "l": "Forest"
+     },
+     {
+      "k": "house",
+      "x": 64,
+      "y": 156,
+      "w": 50,
+      "h": 30,
+      "l": "Houses"
+     }
+    ],
+    "after": [
+     {
+      "k": "park",
+      "x": 8,
+      "y": 10,
+      "w": 80,
+      "h": 50,
+      "l": "Park"
+     },
+     {
+      "k": "road",
+      "x": 0,
+      "y": 92,
+      "w": 300,
+      "h": 14,
+      "l": "Main Road"
+     },
+     {
+      "k": "house",
+      "x": 110,
+      "y": 12,
+      "w": 90,
+      "h": 64,
+      "l": "New flats"
+     },
+     {
+      "k": "house",
+      "x": 10,
+      "y": 118,
+      "w": 50,
+      "h": 36,
+      "l": "Houses"
+     },
+     {
+      "k": "shop",
+      "x": 128,
+      "y": 116,
+      "w": 100,
+      "h": 30,
+      "l": "Supermarket"
+     },
+     {
+      "k": "car",
+      "x": 214,
+      "y": 154,
+      "w": 78,
+      "h": 36,
+      "l": "Car park"
+     },
+     {
+      "k": "house",
+      "x": 64,
+      "y": 156,
+      "w": 50,
+      "h": 30,
+      "l": "Houses"
+     },
+     {
+      "k": "road",
+      "x": 206,
+      "y": 12,
+      "w": 14,
+      "h": 80,
+      "l": "Bypass"
+     }
+    ]
+   },
+   "img": "/ngoaingu/assets/ielts/t1-08.svg",
+   "question": "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+  }
+ ]
+}

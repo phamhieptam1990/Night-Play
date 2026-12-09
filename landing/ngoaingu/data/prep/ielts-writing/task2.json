@@ -1,0 +1,91 @@
+{
+ "task": 2,
+ "minWords": 250,
+ "minutes": 40,
+ "prompts": [
+  {
+   "id": "t2-01",
+   "type": "opinion",
+   "title": "Học ngoại ngữ ở tiểu học",
+   "prompt": "Some people think that children should start learning a foreign language at primary school, while others believe it is better to wait until secondary school.",
+   "question": "To what extent do you agree or disagree? Give reasons for your answer and include any relevant examples from your own knowledge or experience."
+  },
+  {
+   "id": "t2-02",
+   "type": "opinion",
+   "title": "Chi tiền cho giao thông công cộng",
+   "prompt": "Many people believe that governments should spend more money on public transport than on building new roads.",
+   "question": "To what extent do you agree or disagree? Give reasons for your answer and include any relevant examples from your own knowledge or experience."
+  },
+  {
+   "id": "t2-03",
+   "type": "opinion",
+   "title": "Đại học miễn phí",
+   "prompt": "Some people say that university education should be free for everyone, regardless of family income.",
+   "question": "To what extent do you agree or disagree? Give reasons for your answer and include any relevant examples from your own knowledge or experience."
+  },
+  {
+   "id": "t2-04",
+   "type": "discussion",
+   "title": "Làm việc tại nhà hay văn phòng",
+   "prompt": "Some people believe that working from home is better for employees, while others think working in an office is more productive.",
+   "question": "Discuss both views and give your own opinion. Give reasons for your answer and include any relevant examples from your own knowledge or experience."
+  },
+  {
+   "id": "t2-05",
+   "type": "discussion",
+   "title": "Cách giảm tội phạm",
+   "prompt": "Some people think that the best way to reduce crime is to give longer prison sentences. Others believe there are better alternatives.",
+   "question": "Discuss both views and give your own opinion. Give reasons for your answer and include any relevant examples from your own knowledge or experience."
+  },
+  {
+   "id": "t2-06",
+   "type": "advantage",
+   "title": "Du học: lợi và hại",
+   "prompt": "More and more people are choosing to study at universities in other countries.",
+   "question": "Do the advantages of this trend outweigh the disadvantages? Give reasons for your answer and include any relevant examples from your own knowledge or experience."
+  },
+  {
+   "id": "t2-07",
+   "type": "advantage",
+   "title": "Mua sắm trực tuyến",
+   "prompt": "In many cities, shopping online is replacing visits to local shops.",
+   "question": "Do the advantages of this development outweigh the disadvantages? Give reasons for your answer and include any relevant examples from your own knowledge or experience."
+  },
+  {
+   "id": "t2-08",
+   "type": "problem",
+   "title": "Ít thời gian cho gia đình",
+   "prompt": "In many countries, people are spending less time with their families than in the past.",
+   "question": "What are the causes of this trend, and what can be done to solve it? Give reasons for your answer and include any relevant examples from your own knowledge or experience."
+  },
+  {
+   "id": "t2-09",
+   "type": "problem",
+   "title": "Rác thải nhựa",
+   "prompt": "Plastic waste is a growing problem in oceans and cities around the world.",
+   "question": "What are the main causes, and what measures could be taken to reduce it? Give reasons for your answer and include any relevant examples from your own knowledge or experience."
+  },
+  {
+   "id": "t2-10",
+   "type": "twopart",
+   "title": "Giới trẻ và mạng xã hội",
+   "prompt": "Many young people today spend a large part of their free time on social media.",
+   "question": "Why do you think this is the case? Is it a positive or a negative development? Give reasons for your answer and include any relevant examples from your own knowledge or experience."
+  },
+  {
+   "id": "t2-11",
+   "type": "twopart",
+   "title": "Sống một nơi hay chuyển nhiều nơi",
+   "prompt": "Some people choose to live in the same town all their lives, while others move to different places.",
+   "question": "Why do people choose to do this? Which lifestyle do you think is better? Give reasons for your answer and include any relevant examples from your own knowledge or experience."
+  },
+  {
+   "id": "t2-12",
+   "type": "opinion",
+   "title": "Mục tiêu của trường học",
+   "prompt": "Some people believe that the most important aim of schools is to prepare students for the world of work, not to develop them as individuals.",
+   "question": "To what extent do you agree or disagree? Give reasons for your answer and include any relevant examples from your own knowledge or experience."
+  }
+ ]
+}

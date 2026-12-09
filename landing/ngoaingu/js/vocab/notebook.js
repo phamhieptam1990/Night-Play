@@ -78,3 +78,44 @@ export function reportMissing(q) {
     localStorage.setItem(M, JSON.stringify(a.slice(-100)));
   } catch (e) {}
 }
+/* --- bộ thẻ tự tạo (deck-store.js): thêm thẻ thô / xoá theo id (ghi bia mộ) / sửa tại chỗ. Bản ghi tự tạo có thêm: deck, note, from, exl. --- */
+export const get = (id) => load().find((x) => x.id === id) || null;
+export const bytes = () => {
+  try {
+    return (localStorage.getItem(K) || "").length;
+  } catch (e) {
+    return 0;
+  }
+};
+export function addRaw(items) {
+  const a = load(),
+    have = new Set(a.map((x) => x.id));
+  let n = 0;
+  items.forEach((e) => have.has(e.id) || (have.add(e.id), a.push(e), n++));
+  if (n) {
+    save(a);
+    const ids = new Set(items.map((e) => e.id));
+    saveDel(loadDel().filter((x) => !ids.has(x.id)));
+  }
+  return n;
+}
+export function removeIds(ids) {
+  const s = new Set(ids),
+    a = load(),
+    keep = a.filter((x) => !s.has(x.id)),
+    gone = a.filter((x) => s.has(x.id)).map((x) => x.id);
+  if (!gone.length) return 0;
+  save(keep);
+  saveDel(loadDel().filter((x) => !s.has(x.id)).concat(gone.map((i) => ({ id: i, t: Date.now() }))));
+  return gone.length;
+}
+export function patch(id, fn) {
+  const a = load(),
+    x = a.find((y) => y.id === id);
+  if (!x) return false;
+  fn(x);
+  x.last = Math.max(x.last || 0, Date.now()); // mốc mới để đồng bộ giữ bản sửa
+  save(a);
+  return true;
+}
+export const markDeleted = (id) => saveDel(loadDel().filter((x) => x.id !== id).concat({ id, t: Date.now() }));

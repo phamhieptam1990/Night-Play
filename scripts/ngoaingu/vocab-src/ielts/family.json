@@ -1,0 +1,496 @@
+{
+  "slug": "family",
+  "title": {
+    "vi": "Gia đình & nuôi dạy con",
+    "en": "Family and parenting"
+  },
+  "review": "draft",
+  "words": [
+    {
+      "w": "nuclear family",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "gia đình hạt nhân (cha mẹ và con)",
+      "ex": "The nuclear family has become the most common household type in many urban areas.",
+      "exVi": "Gia đình hạt nhân đã trở thành mô hình hộ phổ biến nhất ở nhiều khu đô thị.",
+      "band": 6
+    },
+    {
+      "w": "extended family",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "đại gia đình (nhiều thế hệ)",
+      "ex": "Living with an extended family means children can learn from grandparents and cousins every day.",
+      "exVi": "Sống cùng đại gia đình nghĩa là trẻ có thể học từ ông bà và anh chị em họ mỗi ngày.",
+      "band": 6
+    },
+    {
+      "w": "bring up",
+      "pos": "phrase",
+      "kind": "phrase",
+      "vi": "nuôi dạy (con)",
+      "ex": "Parents who bring up children in a stable home usually see better school results.",
+      "exVi": "Cha mẹ nuôi dạy con trong mái ấm ổn định thường thấy kết quả học tập tốt hơn.",
+      "band": 6
+    },
+    {
+      "w": "upbringing",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "sự giáo dưỡng, cách nuôi dạy",
+      "ex": "A strict upbringing does not necessarily produce more disciplined adults.",
+      "exVi": "Cách nuôi dạy nghiêm khắc không nhất thiết tạo ra người lớn kỷ luật hơn.",
+      "band": 6
+    },
+    {
+      "w": "single parent",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "cha/mẹ đơn thân",
+      "ex": "A single parent often has to balance full-time work with childcare.",
+      "exVi": "Cha mẹ đơn thân thường phải cân bằng giữa công việc toàn thời gian và chăm con.",
+      "band": 6
+    },
+    {
+      "w": "generation gap",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "khoảng cách thế hệ",
+      "ex": "The generation gap is widest when it comes to technology and social media.",
+      "exVi": "Khoảng cách thế hệ lớn nhất ở công nghệ và mạng xã hội.",
+      "band": 6
+    },
+    {
+      "w": "childcare",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "việc chăm sóc trẻ",
+      "ex": "Affordable childcare allows both parents to remain in the workforce.",
+      "exVi": "Dịch vụ chăm sóc trẻ giá phải chăng cho phép cả hai cha mẹ tiếp tục đi làm.",
+      "band": 6
+    },
+    {
+      "w": "role model",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "hình mẫu, tấm gương",
+      "ex": "Parents act as a role model whether they intend to or not.",
+      "exVi": "Cha mẹ là tấm gương cho con dù có chủ ý hay không.",
+      "band": 6
+    },
+    {
+      "w": "spend quality time",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "dành thời gian chất lượng bên nhau",
+      "ex": "Many working parents struggle to spend quality time with their children on weekdays.",
+      "exVi": "Nhiều cha mẹ đi làm khó dành thời gian chất lượng bên con vào ngày thường.",
+      "band": 6
+    },
+    {
+      "w": "household chores",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "việc nhà",
+      "ex": "Sharing household chores fairly teaches children responsibility from an early age.",
+      "exVi": "Chia việc nhà công bằng dạy trẻ tính trách nhiệm từ sớm.",
+      "band": 6
+    },
+    {
+      "w": "get along with",
+      "pos": "phrase",
+      "kind": "phrase",
+      "vi": "hoà thuận với",
+      "ex": "Siblings who get along with each other often stay close throughout adult life.",
+      "exVi": "Anh chị em hoà thuận với nhau thường gắn bó suốt đời trưởng thành.",
+      "band": 6
+    },
+    {
+      "w": "sibling",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "anh chị em ruột",
+      "ex": "Having a sibling can help a child develop patience and the ability to share.",
+      "exVi": "Có anh chị em ruột giúp trẻ phát triển tính kiên nhẫn và biết chia sẻ.",
+      "band": 6
+    },
+    {
+      "w": "discipline",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "kỷ luật, sự rèn luyện",
+      "ex": "Clear discipline at home helps children understand the limits of acceptable behaviour.",
+      "exVi": "Kỷ luật rõ ràng ở nhà giúp trẻ hiểu giới hạn của hành vi chấp nhận được.",
+      "band": 6
+    },
+    {
+      "w": "look after",
+      "pos": "phrase",
+      "kind": "phrase",
+      "vi": "chăm sóc",
+      "ex": "In many cultures, adult children are expected to look after their elderly parents.",
+      "exVi": "Ở nhiều nền văn hoá, con trưởng thành được kỳ vọng chăm sóc cha mẹ già.",
+      "band": 6
+    },
+    {
+      "w": "family bond",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "sự gắn kết gia đình",
+      "ex": "Regular shared meals strengthen the family bond even in busy households.",
+      "exVi": "Những bữa ăn chung đều đặn củng cố sự gắn kết gia đình ngay cả ở nhà bận rộn.",
+      "band": 6
+    },
+    {
+      "w": "parental guidance",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "sự hướng dẫn của cha mẹ",
+      "ex": "Young children usually need parental guidance when they are using the internet.",
+      "exVi": "Trẻ nhỏ cần sự hướng dẫn của cha mẹ khi dùng internet.",
+      "band": 6
+    },
+    {
+      "w": "work-life balance",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "cân bằng công việc và cuộc sống",
+      "ex": "Flexible schedules help working parents achieve a healthier work-life balance.",
+      "exVi": "Lịch làm việc linh hoạt giúp cha mẹ cân bằng công việc và cuộc sống tốt hơn.",
+      "band": 7
+    },
+    {
+      "w": "raise a child",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "nuôi một đứa trẻ",
+      "ex": "It is expensive to raise a child in a large city, especially with rising housing costs.",
+      "exVi": "Nuôi một đứa trẻ ở thành phố lớn rất tốn kém, nhất là khi giá nhà tăng.",
+      "band": 6
+    },
+    {
+      "w": "nurture",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "nuôi dưỡng, vun đắp",
+      "ex": "Parents should nurture their children's talents instead of forcing them into a fixed path.",
+      "exVi": "Cha mẹ nên vun đắp tài năng của con thay vì ép con theo con đường cố định.",
+      "band": 7
+    },
+    {
+      "w": "authoritative parenting",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "cách nuôi dạy có thẩm quyền nhưng ấm áp",
+      "ex": "Researchers often describe authoritative parenting as firm but warm and supportive.",
+      "exVi": "Các nhà nghiên cứu thường mô tả cách nuôi dạy có thẩm quyền là cứng rắn nhưng ấm áp và hỗ trợ.",
+      "band": 7
+    },
+    {
+      "w": "overprotective",
+      "pos": "adj",
+      "kind": "word",
+      "vi": "bảo bọc quá mức",
+      "ex": "Overprotective parents may prevent children from learning to solve problems independently.",
+      "exVi": "Cha mẹ bảo bọc quá mức có thể ngăn trẻ học cách tự giải quyết vấn đề.",
+      "band": 7
+    },
+    {
+      "w": "instil",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "truyền (giá trị) dần dần vào",
+      "ex": "Families play a central role in instilling honesty and respect in young people.",
+      "exVi": "Gia đình đóng vai trò trung tâm trong việc truyền tính trung thực và sự tôn trọng cho người trẻ.",
+      "band": 7
+    },
+    {
+      "w": "moral values",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "giá trị đạo đức",
+      "ex": "Children usually acquire moral values at home before they encounter them at school.",
+      "exVi": "Trẻ thường tiếp nhận giá trị đạo đức ở nhà trước khi gặp chúng ở trường.",
+      "band": 7
+    },
+    {
+      "w": "peer pressure",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "áp lực từ bạn bè đồng trang lứa",
+      "ex": "Peer pressure can lead teenagers to make decisions their parents would never approve of.",
+      "exVi": "Áp lực bạn bè có thể khiến thiếu niên đưa ra quyết định cha mẹ không bao giờ tán thành.",
+      "band": 7
+    },
+    {
+      "w": "dual-income household",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "gia đình hai nguồn thu nhập",
+      "ex": "A dual-income household is more financially secure, but parents have less free time.",
+      "exVi": "Gia đình hai nguồn thu nhập an toàn tài chính hơn, nhưng cha mẹ ít thời gian rảnh hơn.",
+      "band": 7
+    },
+    {
+      "w": "in loco parentis",
+      "pos": "phrase",
+      "kind": "phrase",
+      "vi": "thay mặt cha mẹ (trong vai trò giám hộ)",
+      "ex": "Teachers act in loco parentis while pupils are at school, which carries legal responsibilities.",
+      "exVi": "Giáo viên thay mặt cha mẹ khi học sinh ở trường, và điều này kéo theo trách nhiệm pháp lý.",
+      "band": 8
+    },
+    {
+      "w": "the elderly",
+      "pos": "noun",
+      "kind": "phrase",
+      "vi": "người cao tuổi",
+      "ex": "The elderly often feel isolated when their children move to other cities for work.",
+      "exVi": "Người cao tuổi thường cảm thấy cô lập khi con cái chuyển sang thành phố khác làm việc.",
+      "band": 7
+    },
+    {
+      "w": "rely on",
+      "pos": "phrase",
+      "kind": "phrase",
+      "vi": "dựa vào, trông cậy vào",
+      "ex": "Many young adults still rely on their parents financially well into their twenties.",
+      "exVi": "Nhiều người trẻ vẫn dựa vào cha mẹ về tài chính đến tận tuổi hai mươi.",
+      "band": 6
+    },
+    {
+      "w": "emotional support",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "sự hỗ trợ tinh thần",
+      "ex": "Teenagers need emotional support from parents more than strict rules.",
+      "exVi": "Thiếu niên cần sự hỗ trợ tinh thần từ cha mẹ hơn là những quy định nghiêm khắc.",
+      "band": 7
+    },
+    {
+      "w": "place a burden on",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "đặt gánh nặng lên",
+      "ex": "Caring for elderly relatives can place a burden on middle-aged adults who also have children.",
+      "exVi": "Chăm sóc người thân lớn tuổi có thể đặt gánh nặng lên người trung niên vốn còn con nhỏ.",
+      "band": 7
+    },
+    {
+      "w": "foster independence",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "nuôi dưỡng tính tự lập",
+      "ex": "Giving children small responsibilities helps foster independence from an early age.",
+      "exVi": "Giao cho trẻ những trách nhiệm nhỏ giúp nuôi dưỡng tính tự lập từ sớm.",
+      "band": 7
+    },
+    {
+      "w": "have a profound influence on",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "có ảnh hưởng sâu sắc đến",
+      "ex": "Family environment can have a profound influence on a child's personality and ambitions.",
+      "exVi": "Môi trường gia đình có thể có ảnh hưởng sâu sắc đến tính cách và hoài bão của trẻ.",
+      "band": 8
+    },
+    {
+      "w": "spoil",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "nuông chiều quá mức",
+      "ex": "Parents who spoil their children with gifts may find it hard to teach them the value of money.",
+      "exVi": "Cha mẹ nuông chiều con bằng quà có thể khó dạy con giá trị của đồng tiền.",
+      "band": 7
+    },
+    {
+      "w": "the formative years",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "những năm tháng định hình (thời thơ ấu)",
+      "ex": "The formative years of a child shape attitudes that often last a lifetime.",
+      "exVi": "Những năm tháng định hình của trẻ tạo nên thái độ thường kéo dài cả đời.",
+      "band": 8
+    },
+    {
+      "w": "screen time",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "thời gian dùng màn hình",
+      "ex": "Limiting screen time encourages children to read, play outdoors and talk to family.",
+      "exVi": "Giới hạn thời gian dùng màn hình khuyến khích trẻ đọc sách, chơi ngoài trời và trò chuyện với gia đình.",
+      "band": 7
+    },
+    {
+      "w": "strike a balance between",
+      "pos": "phrase",
+      "kind": "phrase",
+      "vi": "tìm điểm cân bằng giữa",
+      "ex": "Parents must strike a balance between giving freedom and setting reasonable boundaries.",
+      "exVi": "Cha mẹ phải tìm điểm cân bằng giữa trao tự do và đặt ranh giới hợp lý.",
+      "band": 8
+    },
+    {
+      "w": "child development",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "sự phát triển của trẻ",
+      "ex": "Experts agree that early reading is vital for child development.",
+      "exVi": "Các chuyên gia đồng ý rằng đọc sớm rất quan trọng cho sự phát triển của trẻ.",
+      "band": 7
+    },
+    {
+      "w": "dysfunctional",
+      "pos": "adj",
+      "kind": "word",
+      "vi": "rối loạn chức năng (gia đình không lành mạnh)",
+      "ex": "Growing up in a dysfunctional family can affect a person's relationships for years.",
+      "exVi": "Lớn lên trong gia đình không lành mạnh có thể ảnh hưởng các mối quan hệ của một người nhiều năm.",
+      "band": 8
+    },
+    {
+      "w": "divorce rate",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "tỷ lệ ly hôn",
+      "ex": "A rising divorce rate has changed how society thinks about marriage and commitment.",
+      "exVi": "Tỷ lệ ly hôn tăng đã thay đổi cách xã hội nghĩ về hôn nhân và cam kết.",
+      "band": 7
+    },
+    {
+      "w": "a stable environment",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "môi trường ổn định",
+      "ex": "Children thrive in a stable environment where routines are predictable.",
+      "exVi": "Trẻ phát triển tốt trong môi trường ổn định có nếp sinh hoạt dễ đoán.",
+      "band": 7
+    },
+    {
+      "w": "take responsibility for",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "chịu trách nhiệm về",
+      "ex": "Teenagers should learn to take responsibility for their own mistakes.",
+      "exVi": "Thiếu niên nên học cách chịu trách nhiệm về lỗi của mình.",
+      "band": 6
+    },
+    {
+      "w": "mutual respect",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "sự tôn trọng lẫn nhau",
+      "ex": "A healthy family is built on mutual respect rather than fear.",
+      "exVi": "Một gia đình lành mạnh được xây dựng trên sự tôn trọng lẫn nhau chứ không phải nỗi sợ.",
+      "band": 7
+    },
+    {
+      "w": "strict",
+      "pos": "adj",
+      "kind": "word",
+      "vi": "nghiêm khắc",
+      "ex": "Some children from strict households rebel as soon as they leave home.",
+      "exVi": "Một số trẻ từ gia đình nghiêm khắc nổi loạn ngay khi rời nhà.",
+      "band": 6
+    },
+    {
+      "w": "financial pressure",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "áp lực tài chính",
+      "ex": "Financial pressure is one of the main causes of stress in young families.",
+      "exVi": "Áp lực tài chính là một trong những nguyên nhân chính gây căng thẳng ở gia đình trẻ.",
+      "band": 6
+    },
+    {
+      "w": "cope with",
+      "pos": "phrase",
+      "kind": "phrase",
+      "vi": "đối phó, xoay xở với",
+      "ex": "Teenagers need guidance to cope with exam stress and social expectations.",
+      "exVi": "Thiếu niên cần hướng dẫn để đối phó với áp lực thi cử và kỳ vọng xã hội.",
+      "band": 6
+    },
+    {
+      "w": "cultivate",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "vun trồng, bồi dưỡng",
+      "ex": "Reading together every evening helps cultivate a love of books in young children.",
+      "exVi": "Đọc sách cùng nhau mỗi tối giúp bồi dưỡng tình yêu sách ở trẻ nhỏ.",
+      "band": 8
+    },
+    {
+      "w": "the traditional family structure",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "cấu trúc gia đình truyền thống",
+      "ex": "The traditional family structure is changing as more couples choose to live together without marrying.",
+      "exVi": "Cấu trúc gia đình truyền thống đang thay đổi khi nhiều cặp đôi chọn sống chung mà không kết hôn.",
+      "band": 8
+    },
+    {
+      "w": "accountable",
+      "pos": "adj",
+      "kind": "word",
+      "vi": "có trách nhiệm giải trình",
+      "ex": "Parents should be held accountable if they neglect their children's basic needs.",
+      "exVi": "Cha mẹ nên chịu trách nhiệm nếu bỏ bê nhu cầu cơ bản của con.",
+      "band": 8
+    }
+  ],
+  "ideas": [
+    {
+      "en": "Strict discipline can teach children respect, but too much control may reduce their confidence and creativity.",
+      "vi": "Kỷ luật nghiêm có thể dạy trẻ biết tôn trọng, nhưng kiểm soát quá nhiều có thể giảm sự tự tin và sáng tạo."
+    },
+    {
+      "en": "Grandparents offer valuable care and wisdom, yet living with several generations can cause conflict over lifestyles.",
+      "vi": "Ông bà mang đến sự chăm sóc và trí tuệ quý giá, nhưng sống nhiều thế hệ có thể gây xung đột về lối sống."
+    },
+    {
+      "en": "Both parents working improves household income, although it leaves less time for children's emotional needs.",
+      "vi": "Cả hai cha mẹ đi làm tăng thu nhập gia đình, dù để lại ít thời gian cho nhu cầu tinh thần của trẻ."
+    },
+    {
+      "en": "Parents should set limits on technology use, but outright bans may make children more secretive.",
+      "vi": "Cha mẹ nên đặt giới hạn dùng công nghệ, nhưng cấm hoàn toàn có thể khiến trẻ lén lút hơn."
+    },
+    {
+      "en": "Schools can teach knowledge and skills, but moral values are more effectively learned from family example.",
+      "vi": "Trường dạy được kiến thức và kỹ năng, nhưng giá trị đạo đức học hiệu quả hơn từ tấm gương gia đình."
+    }
+  ],
+  "openers": [
+    {
+      "en": "Well, I'm quite close to my family, and we usually get together for a big meal at the weekend.",
+      "vi": "Tôi khá gần gũi gia đình, và cuối tuần chúng tôi thường tụ họp ăn một bữa lớn.",
+      "use": "speaking"
+    },
+    {
+      "en": "I suppose it depends on the family, but in my experience parents tend to be stricter with their eldest child.",
+      "vi": "Tôi nghĩ tuỳ từng gia đình, nhưng theo kinh nghiệm của tôi cha mẹ hay nghiêm khắc hơn với con cả.",
+      "use": "speaking"
+    },
+    {
+      "en": "That's a really interesting point, because attitudes towards raising children have changed a great deal over time.",
+      "vi": "Điểm này rất thú vị, vì thái độ về nuôi dạy con đã thay đổi rất nhiều theo thời gian.",
+      "use": "speaking"
+    },
+    {
+      "en": "The role of the family in shaping a child's character is widely recognised, yet opinions differ on how much responsibility parents should bear.",
+      "vi": "Vai trò của gia đình trong hình thành tính cách trẻ được thừa nhận rộng rãi, nhưng ý kiến khác nhau về mức trách nhiệm cha mẹ phải gánh.",
+      "use": "writing"
+    },
+    {
+      "en": "In many societies, the structure of the family has altered considerably over the past few decades.",
+      "vi": "Ở nhiều xã hội, cấu trúc gia đình đã thay đổi đáng kể trong vài thập kỷ qua.",
+      "use": "writing"
+    },
+    {
+      "en": "There is no doubt that parents have a strong influence on their children, but other factors also matter.",
+      "vi": "Không nghi ngờ gì cha mẹ ảnh hưởng mạnh đến con, nhưng các yếu tố khác cũng quan trọng.",
+      "use": "writing"
+    }
+  ]
+}

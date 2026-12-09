@@ -5,6 +5,7 @@ import * as Speech from "../learn/speech.js";
 import { score as scoreOf } from "../learn/scoring.js";
 import { diff } from "../learn/ui-parts.js";
 import { icon } from "../icons.js";
+import { iwButton } from "./lesson-task-iw.js";
 /* mục tiêu độ dài lấy từ đề (bản tiếng Anh): "600-700 characters" | "about 250 words" | "up to 50 characters" → {min,max,about?} hoặc null */
 export function targetOf(L) {
   const x = String((L.prompt && L.prompt.en) || "").replace(/(\d),(\d{3})/g, "$1$2");
@@ -107,6 +108,8 @@ export function taskSteps(L, ctx) {
       L.rubric.forEach((x) => r.append(el("li", "", loc(x, ui))));
       w.append(el("small", "cs-lab", t("c.aiRubric")), r);
     }
+    const iw = iwButton(L, ctx, c);
+    if (iw) w.append(iw);
     w.append(foot);
     return w;
   };

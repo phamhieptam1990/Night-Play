@@ -1,0 +1,491 @@
+{
+  "slug": "work",
+  "title": {
+    "vi": "Công việc & nghề nghiệp",
+    "en": "Work & Careers"
+  },
+  "review": "draft",
+  "words": [
+    {
+      "w": "career prospects",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "triển vọng nghề nghiệp",
+      "ex": "A university degree can improve career prospects, though practical skills matter just as much.",
+      "exVi": "Bằng đại học có thể cải thiện triển vọng nghề nghiệp, dù kỹ năng thực tế cũng quan trọng không kém.",
+      "band": 6
+    },
+    {
+      "w": "job satisfaction",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "sự hài lòng trong công việc",
+      "ex": "Job satisfaction often depends more on colleagues and autonomy than on salary alone.",
+      "exVi": "Sự hài lòng trong công việc thường phụ thuộc vào đồng nghiệp và quyền tự chủ hơn là chỉ lương.",
+      "band": 6
+    },
+    {
+      "w": "working hours",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "giờ làm việc",
+      "ex": "Shorter working hours may improve productivity as well as employees' well-being.",
+      "exVi": "Giờ làm việc ngắn hơn có thể cải thiện năng suất cũng như sức khỏe nhân viên.",
+      "band": 6
+    },
+    {
+      "w": "salary",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "tiền lương",
+      "ex": "A high salary can attract talented applicants but does not guarantee loyalty.",
+      "exVi": "Lương cao có thể thu hút ứng viên giỏi nhưng không đảm bảo sự trung thành.",
+      "band": 6
+    },
+    {
+      "w": "promotion",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "sự thăng chức",
+      "ex": "Employees who show initiative are more likely to be considered for promotion.",
+      "exVi": "Nhân viên thể hiện sự chủ động có nhiều khả năng được xét thăng chức.",
+      "band": 6
+    },
+    {
+      "w": "colleague",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "đồng nghiệp",
+      "ex": "Supportive colleagues make a stressful workplace far more bearable.",
+      "exVi": "Đồng nghiệp biết hỗ trợ làm nơi làm việc căng thẳng dễ chịu hơn nhiều.",
+      "band": 6
+    },
+    {
+      "w": "unemployment",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "thất nghiệp",
+      "ex": "High youth unemployment can lead to social problems and lost potential.",
+      "exVi": "Thất nghiệp thanh niên cao có thể dẫn đến vấn đề xã hội và lãng phí tiềm năng.",
+      "band": 6
+    },
+    {
+      "w": "apply for a job",
+      "pos": "phrase",
+      "kind": "collocation",
+      "vi": "nộp đơn xin việc",
+      "ex": "Graduates often apply for a job in a different city to gain independence.",
+      "exVi": "Sinh viên mới tốt nghiệp thường nộp đơn xin việc ở thành phố khác để tự lập.",
+      "band": 6
+    },
+    {
+      "w": "full-time job",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "công việc toàn thời gian",
+      "ex": "Many students take a part-time job, but combining it with a full-time job is rare.",
+      "exVi": "Nhiều sinh viên làm việc bán thời gian, nhưng kết hợp với công việc toàn thời gian thì hiếm.",
+      "band": 6
+    },
+    {
+      "w": "work experience",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "kinh nghiệm làm việc",
+      "ex": "Employers often value work experience as much as academic qualifications.",
+      "exVi": "Nhà tuyển dụng thường coi trọng kinh nghiệm làm việc không kém bằng cấp.",
+      "band": 6
+    },
+    {
+      "w": "meet a deadline",
+      "pos": "phrase",
+      "kind": "collocation",
+      "vi": "kịp hạn chót",
+      "ex": "Learning to meet a deadline is an important skill for any professional.",
+      "exVi": "Học cách kịp hạn chót là kỹ năng quan trọng với mọi người đi làm.",
+      "band": 6
+    },
+    {
+      "w": "workload",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "khối lượng công việc",
+      "ex": "A heavy workload can lead to exhaustion and mistakes.",
+      "exVi": "Khối lượng công việc nặng có thể dẫn đến kiệt sức và sai sót.",
+      "band": 6
+    },
+    {
+      "w": "teamwork",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "làm việc nhóm",
+      "ex": "Teamwork allows employees to combine different strengths and solve complex problems.",
+      "exVi": "Làm việc nhóm cho phép nhân viên kết hợp các thế mạnh khác nhau để giải quyết vấn đề phức tạp.",
+      "band": 6
+    },
+    {
+      "w": "commute",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "đi làm hằng ngày (quãng đường)",
+      "ex": "Employees who commute for two hours a day often feel tired before work even begins.",
+      "exVi": "Nhân viên đi làm hai tiếng mỗi ngày thường thấy mệt trước khi bắt đầu làm việc.",
+      "band": 6
+    },
+    {
+      "w": "self-employed",
+      "pos": "adj",
+      "kind": "word",
+      "vi": "tự kinh doanh",
+      "ex": "Self-employed people enjoy freedom but lack the security of a regular income.",
+      "exVi": "Người tự kinh doanh được tự do nhưng thiếu sự đảm bảo của thu nhập đều đặn.",
+      "band": 6
+    },
+    {
+      "w": "retire",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "nghỉ hưu",
+      "ex": "Many people choose to retire later because they enjoy their work or need the income.",
+      "exVi": "Nhiều người chọn nghỉ hưu muộn hơn vì yêu thích công việc hoặc cần thu nhập.",
+      "band": 6
+    },
+    {
+      "w": "job security",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "sự ổn định việc làm",
+      "ex": "Job security is a priority for many people in times of economic uncertainty.",
+      "exVi": "Sự ổn định việc làm là ưu tiên của nhiều người khi kinh tế bất ổn.",
+      "band": 6
+    },
+    {
+      "w": "career path",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "con đường sự nghiệp",
+      "ex": "Choosing a career path early can narrow a young person's opportunities.",
+      "exVi": "Chọn con đường sự nghiệp quá sớm có thể thu hẹp cơ hội của người trẻ.",
+      "band": 6
+    },
+    {
+      "w": "work-life balance",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "cân bằng giữa công việc và cuộc sống",
+      "ex": "A healthy work-life balance reduces stress and improves family relationships.",
+      "exVi": "Cân bằng giữa công việc và cuộc sống lành mạnh giảm căng thẳng và cải thiện quan hệ gia đình.",
+      "band": 7
+    },
+    {
+      "w": "flexible working hours",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "giờ làm việc linh hoạt",
+      "ex": "Flexible working hours help parents manage childcare and career responsibilities.",
+      "exVi": "Giờ làm việc linh hoạt giúp cha mẹ cân đối việc chăm con và trách nhiệm nghề nghiệp.",
+      "band": 7
+    },
+    {
+      "w": "climb the career ladder",
+      "pos": "phrase",
+      "kind": "collocation",
+      "vi": "thăng tiến trong sự nghiệp",
+      "ex": "Ambitious graduates are eager to climb the career ladder as quickly as possible.",
+      "exVi": "Sinh viên mới ra trường đầy tham vọng muốn thăng tiến trong sự nghiệp nhanh nhất có thể.",
+      "band": 7
+    },
+    {
+      "w": "gain valuable experience",
+      "pos": "phrase",
+      "kind": "collocation",
+      "vi": "tích lũy kinh nghiệm quý giá",
+      "ex": "Volunteering is a good way to gain valuable experience before starting a career.",
+      "exVi": "Làm tình nguyện là cách tốt để tích lũy kinh nghiệm quý giá trước khi bắt đầu sự nghiệp.",
+      "band": 7
+    },
+    {
+      "w": "entrepreneur",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "doanh nhân khởi nghiệp",
+      "ex": "Many young entrepreneurs start businesses online because the initial costs are low.",
+      "exVi": "Nhiều doanh nhân trẻ khởi nghiệp trực tuyến vì chi phí ban đầu thấp.",
+      "band": 7
+    },
+    {
+      "w": "a competitive job market",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "thị trường việc làm cạnh tranh",
+      "ex": "In a competitive job market, additional qualifications can set candidates apart.",
+      "exVi": "Trong thị trường việc làm cạnh tranh, bằng cấp bổ sung có thể giúp ứng viên nổi bật.",
+      "band": 7
+    },
+    {
+      "w": "employee morale",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "tinh thần nhân viên",
+      "ex": "Recognising achievements publicly can raise employee morale significantly.",
+      "exVi": "Ghi nhận thành tích công khai có thể nâng cao tinh thần nhân viên đáng kể.",
+      "band": 7
+    },
+    {
+      "w": "productivity",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "năng suất",
+      "ex": "Productivity tends to fall when employees work excessive overtime.",
+      "exVi": "Năng suất thường giảm khi nhân viên làm thêm giờ quá nhiều.",
+      "band": 7
+    },
+    {
+      "w": "telecommute",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "làm việc từ xa tại nhà",
+      "ex": "Staff who telecommute save time on travel but may miss informal office conversations.",
+      "exVi": "Nhân viên làm việc từ xa tại nhà tiết kiệm thời gian đi lại nhưng có thể thiếu các cuộc trò chuyện thân mật ở văn phòng.",
+      "band": 7
+    },
+    {
+      "w": "job-hop",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "nhảy việc thường xuyên",
+      "ex": "Younger workers are more willing to job-hop in search of better pay and conditions.",
+      "exVi": "Người lao động trẻ sẵn sàng nhảy việc hơn để tìm lương và điều kiện tốt hơn.",
+      "band": 7
+    },
+    {
+      "w": "workplace",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "nơi làm việc",
+      "ex": "A respectful workplace encourages employees to share ideas without fear.",
+      "exVi": "Nơi làm việc tôn trọng khuyến khích nhân viên chia sẻ ý tưởng mà không sợ hãi.",
+      "band": 7
+    },
+    {
+      "w": "a sense of achievement",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "cảm giác thành tựu",
+      "ex": "Completing a challenging project gives employees a sense of achievement.",
+      "exVi": "Hoàn thành một dự án khó mang lại cho nhân viên cảm giác thành tựu.",
+      "band": 7
+    },
+    {
+      "w": "be under pressure",
+      "pos": "phrase",
+      "kind": "collocation",
+      "vi": "chịu áp lực",
+      "ex": "Managers are often under pressure to deliver results within tight budgets.",
+      "exVi": "Quản lý thường chịu áp lực phải đạt kết quả trong ngân sách eo hẹp.",
+      "band": 7
+    },
+    {
+      "w": "on-the-job training",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "đào tạo tại chỗ khi làm việc",
+      "ex": "On-the-job training lets new staff learn directly from experienced colleagues.",
+      "exVi": "Đào tạo tại chỗ cho phép nhân viên mới học trực tiếp từ đồng nghiệp có kinh nghiệm.",
+      "band": 7
+    },
+    {
+      "w": "pay rise",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "tăng lương",
+      "ex": "A pay rise is a tangible way to reward loyal and hardworking staff.",
+      "exVi": "Tăng lương là cách hữu hình để thưởng cho nhân viên trung thành và chăm chỉ.",
+      "band": 7
+    },
+    {
+      "w": "income inequality",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "bất bình đẳng thu nhập",
+      "ex": "Income inequality widens when high-skilled jobs receive far higher pay than routine work.",
+      "exVi": "Bất bình đẳng thu nhập nới rộng khi việc kỹ năng cao được trả cao hơn nhiều so với việc thường nhật.",
+      "band": 8
+    },
+    {
+      "w": "gig economy",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "kinh tế làm việc tự do theo dự án",
+      "ex": "The gig economy offers flexibility but often lacks benefits such as sick pay.",
+      "exVi": "Nền kinh tế làm việc tự do mang lại sự linh hoạt nhưng thường thiếu phúc lợi như lương ốm.",
+      "band": 8
+    },
+    {
+      "w": "glass ceiling",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "trần kính (rào cản thăng tiến)",
+      "ex": "Women in some industries still face a glass ceiling that limits their advancement.",
+      "exVi": "Phụ nữ ở một số ngành vẫn gặp trần kính hạn chế sự thăng tiến.",
+      "band": 8
+    },
+    {
+      "w": "upskill",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "nâng cao kỹ năng",
+      "ex": "Companies increasingly ask employees to upskill so they can adapt to new technology.",
+      "exVi": "Các công ty ngày càng yêu cầu nhân viên nâng cao kỹ năng để thích nghi công nghệ mới.",
+      "band": 8
+    },
+    {
+      "w": "foster a collaborative culture",
+      "pos": "phrase",
+      "kind": "collocation",
+      "vi": "nuôi dưỡng văn hóa hợp tác",
+      "ex": "Leaders who foster a collaborative culture often see higher engagement and retention.",
+      "exVi": "Những nhà lãnh đạo nuôi dưỡng văn hóa hợp tác thường thấy mức gắn kết và giữ chân nhân viên cao hơn.",
+      "band": 8
+    },
+    {
+      "w": "mundane",
+      "pos": "adj",
+      "kind": "word",
+      "vi": "tẻ nhạt, nhàm chán",
+      "ex": "Repetitive and mundane tasks are often the first to be automated.",
+      "exVi": "Các nhiệm vụ lặp đi lặp lại và tẻ nhạt thường là thứ đầu tiên được tự động hóa.",
+      "band": 8
+    },
+    {
+      "w": "a steep learning curve",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "giai đoạn học hỏi khó khăn",
+      "ex": "Starting a new role often involves a steep learning curve in the first few months.",
+      "exVi": "Bắt đầu vị trí mới thường kèm giai đoạn học hỏi khó khăn trong vài tháng đầu.",
+      "band": 8
+    },
+    {
+      "w": "labour market",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "thị trường lao động",
+      "ex": "Changes in the labour market require workers to keep updating their skills.",
+      "exVi": "Thay đổi của thị trường lao động đòi hỏi người lao động liên tục cập nhật kỹ năng.",
+      "band": 7
+    },
+    {
+      "w": "strike a balance between",
+      "pos": "phrase",
+      "kind": "collocation",
+      "vi": "cân bằng giữa",
+      "ex": "It is difficult to strike a balance between ambition and personal well-being.",
+      "exVi": "Rất khó cân bằng giữa tham vọng và sức khỏe cá nhân.",
+      "band": 8
+    },
+    {
+      "w": "redundancy",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "sự cắt giảm nhân sự",
+      "ex": "Redundancy can be a shock, but it also pushes some people towards new careers.",
+      "exVi": "Bị cắt giảm nhân sự có thể là cú sốc, nhưng cũng đẩy một số người sang nghề mới.",
+      "band": 8
+    },
+    {
+      "w": "highly motivated",
+      "pos": "adj",
+      "kind": "collocation",
+      "vi": "có động lực cao",
+      "ex": "Highly motivated employees tend to take initiative and support their teammates.",
+      "exVi": "Nhân viên có động lực cao thường chủ động và hỗ trợ đồng đội.",
+      "band": 7
+    },
+    {
+      "w": "demanding",
+      "pos": "adj",
+      "kind": "word",
+      "vi": "đòi hỏi cao, vất vả",
+      "ex": "A demanding job in healthcare can be rewarding, yet it often leaves little personal time.",
+      "exVi": "Một công việc vất vả trong ngành y có thể xứng đáng, nhưng thường ít thời gian cá nhân.",
+      "band": 6
+    },
+    {
+      "w": "make a living",
+      "pos": "phrase",
+      "kind": "collocation",
+      "vi": "kiếm sống",
+      "ex": "Many artists struggle to make a living from their work alone.",
+      "exVi": "Nhiều nghệ sĩ khó kiếm sống chỉ từ công việc của mình.",
+      "band": 6
+    },
+    {
+      "w": "part-time job",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "công việc bán thời gian",
+      "ex": "A part-time job teaches students responsibility and money management.",
+      "exVi": "Công việc bán thời gian dạy sinh viên trách nhiệm và quản lý tiền.",
+      "band": 6
+    }
+  ],
+  "ideas": [
+    {
+      "en": "A good salary matters, but job satisfaction, flexibility and a supportive environment are equally important for long-term happiness.",
+      "vi": "Lương tốt quan trọng, nhưng sự hài lòng, linh hoạt và môi trường hỗ trợ cũng quan trọng không kém cho hạnh phúc lâu dài."
+    },
+    {
+      "en": "Remote working improves flexibility, although it can weaken team bonds and make it harder to separate work from home life.",
+      "vi": "Làm việc từ xa tăng tính linh hoạt, dù có thể làm yếu gắn kết nhóm và khó tách công việc khỏi đời sống gia đình."
+    },
+    {
+      "en": "Young people benefit from early work experience, provided that it does not interfere with their studies.",
+      "vi": "Người trẻ hưởng lợi từ kinh nghiệm làm việc sớm, miễn là không ảnh hưởng việc học."
+    },
+    {
+      "en": "Employers should invest in training, as skilled staff are more productive and more likely to stay.",
+      "vi": "Nhà tuyển dụng nên đầu tư đào tạo vì nhân viên có kỹ năng làm việc năng suất hơn và dễ ở lại hơn."
+    },
+    {
+      "en": "Automation will eliminate some jobs, yet it may also create demand for new and better-paid roles.",
+      "vi": "Tự động hóa sẽ xóa một số việc, nhưng cũng có thể tạo nhu cầu cho vị trí mới được trả lương cao hơn."
+    },
+    {
+      "en": "Working longer hours does not always lead to better results and may harm health and family life.",
+      "vi": "Làm nhiều giờ hơn không phải lúc nào cũng cho kết quả tốt hơn và có thể hại sức khỏe và đời sống gia đình."
+    }
+  ],
+  "openers": [
+    {
+      "en": "Well, I'd say my work is quite demanding, but I find it rewarding most of the time.",
+      "vi": "Ừm, tôi nghĩ công việc của tôi khá vất vả, nhưng phần lớn thời gian tôi thấy nó đáng giá.",
+      "use": "speaking"
+    },
+    {
+      "en": "To be honest, I've always wanted a job that lets me learn something new every day.",
+      "vi": "Thật lòng, tôi luôn muốn một công việc cho tôi học điều mới mỗi ngày.",
+      "use": "speaking"
+    },
+    {
+      "en": "For me, the most important thing in a job is probably a friendly team and a reasonable workload.",
+      "vi": "Với tôi, điều quan trọng nhất trong công việc có lẽ là đội nhóm thân thiện và khối lượng việc hợp lý.",
+      "use": "speaking"
+    },
+    {
+      "en": "The nature of work has changed dramatically in recent decades, largely due to technological and economic developments.",
+      "vi": "Bản chất công việc đã thay đổi mạnh trong vài thập kỷ qua, phần lớn do phát triển công nghệ và kinh tế.",
+      "use": "writing"
+    },
+    {
+      "en": "It is widely believed that choosing a career is one of the most important decisions in a person's life.",
+      "vi": "Nhiều người tin rằng chọn nghề là một trong những quyết định quan trọng nhất trong đời.",
+      "use": "writing"
+    },
+    {
+      "en": "There are several reasons why many employees struggle to maintain a healthy balance between their professional and private lives.",
+      "vi": "Có nhiều lý do khiến nhiều nhân viên khó giữ sự cân bằng lành mạnh giữa đời sống nghề nghiệp và riêng tư.",
+      "use": "writing"
+    }
+  ]
+}

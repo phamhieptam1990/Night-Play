@@ -42,7 +42,7 @@ export function play(o) {
     bar.setAttribute("aria-valuenow", String(Math.round((i / Math.max(1, steps.length)) * 100)));
     if (i >= steps.length) return finish();
     const c = {
-      t, ui, lang, kid,
+      t, ui, lang, kid, host, onExit: o.onExit,
       last: i === steps.length - 1,
       n: i,
       total: steps.length,

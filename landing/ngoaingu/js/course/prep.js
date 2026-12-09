@@ -4,6 +4,7 @@ import { loc } from "./data.js";
 import * as Store from "./store.js";
 import { ring } from "../learn/ui-parts.js";
 import { icon } from "../icons.js";
+import { ieltsEntry, openIelts } from "./ielts-writing.js";
 export const prepOf = (index, lang, id) => (index && index.langs && index.langs[lang] && index.langs[lang].prep && index.langs[lang].prep[id]) || null;
 const noteOf = (p, t, ui) => loc(p.note, ui) || t("p.note");
 /* thẻ các khoá luyện thi của tiếng đang chọn; không có khoá thì không vẽ gì */
@@ -46,6 +47,7 @@ export function renderPrep(root, S, id) {
   const note = el("p", "cs-prepnote", noteOf(meta, t, ui));
   note.setAttribute("role", "note");
   w.append(note);
+  if (id === "ielts") w.append(ieltsEntry(S, () => openIelts(root, S, () => renderPrep(root, S, id))));   /* công cụ chấm bài viết IELTS bằng AI */
   const list = el("ol", "cs-units");
   course.units.forEach((u) => {
     const inf = Store.unitInfo(u, false),

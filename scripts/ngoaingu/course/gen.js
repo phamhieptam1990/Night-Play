@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 const SRC = path.join(__dirname, "src");
 const OUT = path.join(__dirname, "../../../landing/ngoaingu/data/course");
-const LANGS = ["en", "ja", "ko"], LEVELS = ["A1", "A2", "B1", "B2"];
+const LANGS = ["en", "ja", "ko"], LEVELS = ["A1", "A2", "B1", "B2", "C1"];
 const index = { langs: {} };
 for (const lang of LANGS) {
   const levels = {};

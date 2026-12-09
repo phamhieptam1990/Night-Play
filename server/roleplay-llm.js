@@ -5,8 +5,8 @@
 const API = "https://api.anthropic.com/v1/messages";
 const MODELS = { turn: "claude-haiku-5-5", trans: "claude-haiku-5-5", report: "claude-sonnet-5-5" };
 
-function body(kind, system, messages, schema, structured, model) {
-  const b = { model, max_tokens: kind === "turn" ? 250 : kind === "trans" ? 500 : 1200, system, messages, output_config: { effort: "low" } };
+function body(kind, system, messages, schema, structured, model, maxTokens) {
+  const b = { model, max_tokens: maxTokens || (kind === "turn" ? 250 : kind === "trans" ? 500 : 1200), system, messages, output_config: { effort: "low" } };
   if (kind === "turn" || kind === "trans") b.thinking = { type: "disabled" };   // Haiku 5.5: tắt thinking được khi effort <= high; Sonnet 5.5 thì bỏ trống (thinking luôn bật, effort thấp)
   if (structured) b.output_config.format = { type: "json_schema", schema };
   return b;
@@ -21,14 +21,14 @@ const parseJson = (t) => {
 };
 
 /* trả {obj, usage} hoặc ném lỗi (không kèm nội dung hội thoại / khoá) */
-async function callClaude({ key, kind, system, messages, schema, model, structured = true, timeoutMs, fetchImpl = fetch }) {
+async function callClaude({ key, kind, system, messages, schema, model, structured = true, timeoutMs, maxTokens, fetchImpl = fetch }) {
   const m = model || MODELS[kind];
   for (let attempt = 0; attempt < 2; attempt++) {
     const use = structured && attempt === 0;
     const r = await fetchImpl(API, {
       method: "POST",
       headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
-      body: JSON.stringify(body(kind, system, messages, schema, use, m)),
+      body: JSON.stringify(body(kind, system, messages, schema, use, m, maxTokens)),
       signal: AbortSignal.timeout(timeoutMs || (kind === "turn" || kind === "trans" ? 8000 : 20000)),
     });
     if (r.status === 400 && use) continue;   // có thể do định dạng schema chưa được hỗ trợ: thử lại không schema (validator vẫn chặn)

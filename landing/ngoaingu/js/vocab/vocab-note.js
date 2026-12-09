@@ -5,6 +5,9 @@ import { flash } from "./flash.js";
 import { dueBox } from "./due-btn.js";
 import { icon } from "../icons.js";
 import { el } from "./vocab-dom.js";
+import { deckHome } from "./deck-ui.js";
+import { tx } from "./deck-base.js";
+import { listDecks } from "./deck-store.js";
 export function noteView(C) {
   const { S, t, ui, view } = C;
   view.replaceChildren();
@@ -21,6 +24,10 @@ export function noteView(C) {
       });
     head.appendChild(st);
   }
+  const dk = el("button", "ng-btn", tx("openDecks") + " (" + listDecks().length + ")");
+  dk.type = "button";
+  dk.onclick = () => deckHome(C, () => noteView(C));
+  head.appendChild(dk);
   view.appendChild(head);
   if (all.length) view.appendChild(dueBox(view, S.filter, { t, ui }, C.refresh));
   if (!all.length) {

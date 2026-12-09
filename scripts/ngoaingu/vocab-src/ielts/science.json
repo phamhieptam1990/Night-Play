@@ -1,0 +1,505 @@
+{
+  "slug": "science",
+  "title": {
+    "vi": "Khoa học",
+    "en": "Science"
+  },
+  "review": "draft",
+  "words": [
+    {
+      "w": "scientific research",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "nghiên cứu khoa học",
+      "ex": "Scientific research often takes many years before it produces results with practical value.",
+      "exVi": "Nghiên cứu khoa học thường mất nhiều năm mới cho kết quả có giá trị thực tiễn.",
+      "band": 6
+    },
+    {
+      "w": "conduct an experiment",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "tiến hành thí nghiệm",
+      "ex": "Students learn far more when they conduct an experiment themselves instead of reading about it.",
+      "exVi": "Học sinh học được nhiều hơn khi tự tiến hành thí nghiệm thay vì chỉ đọc.",
+      "band": 6
+    },
+    {
+      "w": "scientific breakthrough",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "bước đột phá khoa học",
+      "ex": "A single scientific breakthrough can transform medicine and improve millions of lives.",
+      "exVi": "Một bước đột phá khoa học có thể thay đổi y học và cải thiện cuộc sống hàng triệu người.",
+      "band": 6
+    },
+    {
+      "w": "laboratory",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "phòng thí nghiệm",
+      "ex": "A modern laboratory requires expensive equipment that many universities cannot afford.",
+      "exVi": "Một phòng thí nghiệm hiện đại cần thiết bị đắt tiền mà nhiều trường đại học không kham nổi.",
+      "band": 6
+    },
+    {
+      "w": "invention",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "phát minh",
+      "ex": "The invention of the printing press helped knowledge spread faster than ever before.",
+      "exVi": "Phát minh máy in giúp tri thức lan nhanh hơn bao giờ hết.",
+      "band": 6
+    },
+    {
+      "w": "discovery",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "khám phá, phát hiện",
+      "ex": "The discovery of antibiotics saved countless people from deadly infections.",
+      "exVi": "Phát hiện ra kháng sinh đã cứu vô số người khỏi các nhiễm trùng chết người.",
+      "band": 6
+    },
+    {
+      "w": "space exploration",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "thám hiểm không gian",
+      "ex": "Critics argue that space exploration is too expensive while problems on Earth remain unsolved.",
+      "exVi": "Người phản đối cho rằng thám hiểm không gian quá đắt khi các vấn đề trên Trái Đất còn chưa giải quyết.",
+      "band": 6
+    },
+    {
+      "w": "carry out research",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "thực hiện nghiên cứu",
+      "ex": "Universities carry out research that private companies are usually unwilling to fund.",
+      "exVi": "Các trường đại học thực hiện nghiên cứu mà doanh nghiệp tư thường không muốn tài trợ.",
+      "band": 6
+    },
+    {
+      "w": "scientist",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "nhà khoa học",
+      "ex": "Scientists have a responsibility to explain their work clearly to the public.",
+      "exVi": "Nhà khoa học có trách nhiệm giải thích công trình của mình rõ ràng cho công chúng.",
+      "band": 6
+    },
+    {
+      "w": "advance",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "tiến bộ",
+      "ex": "Advances in medicine have extended life expectancy in almost every country.",
+      "exVi": "Những tiến bộ y học đã kéo dài tuổi thọ ở hầu hết các nước.",
+      "band": 6
+    },
+    {
+      "w": "medical research",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "nghiên cứu y học",
+      "ex": "Medical research depends heavily on volunteers who agree to take part in clinical trials.",
+      "exVi": "Nghiên cứu y học phụ thuộc nhiều vào tình nguyện viên đồng ý tham gia thử nghiệm lâm sàng.",
+      "band": 6
+    },
+    {
+      "w": "clinical trial",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "thử nghiệm lâm sàng",
+      "ex": "Every new drug must pass a clinical trial before it can be sold.",
+      "exVi": "Mọi loại thuốc mới phải qua thử nghiệm lâm sàng trước khi được bán.",
+      "band": 7
+    },
+    {
+      "w": "renewable energy",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "năng lượng tái tạo",
+      "ex": "Scientific progress has made renewable energy cheaper than fossil fuels in many regions.",
+      "exVi": "Tiến bộ khoa học đã khiến năng lượng tái tạo rẻ hơn nhiên liệu hoá thạch ở nhiều khu vực.",
+      "band": 6
+    },
+    {
+      "w": "artificial intelligence",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "trí tuệ nhân tạo",
+      "ex": "Artificial intelligence is already helping doctors detect diseases earlier than before.",
+      "exVi": "Trí tuệ nhân tạo đã giúp bác sĩ phát hiện bệnh sớm hơn trước.",
+      "band": 6
+    },
+    {
+      "w": "genetic engineering",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "kỹ thuật di truyền",
+      "ex": "Genetic engineering raises hard ethical questions about changing the characteristics of living things.",
+      "exVi": "Kỹ thuật di truyền đặt ra câu hỏi đạo đức khó về việc thay đổi đặc điểm của sinh vật.",
+      "band": 7
+    },
+    {
+      "w": "hypothesis",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "giả thuyết",
+      "ex": "A good hypothesis must be possible to test through observation or experiment.",
+      "exVi": "Một giả thuyết tốt phải có thể kiểm chứng bằng quan sát hoặc thí nghiệm.",
+      "band": 7
+    },
+    {
+      "w": "empirical evidence",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "bằng chứng thực nghiệm",
+      "ex": "Policies should be based on empirical evidence rather than personal opinion.",
+      "exVi": "Chính sách nên dựa trên bằng chứng thực nghiệm chứ không phải ý kiến cá nhân.",
+      "band": 7
+    },
+    {
+      "w": "a growing body of evidence",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "ngày càng nhiều bằng chứng",
+      "ex": "A growing body of evidence suggests that sleep is essential for learning and memory.",
+      "exVi": "Ngày càng nhiều bằng chứng cho thấy giấc ngủ rất cần cho học tập và trí nhớ.",
+      "band": 7
+    },
+    {
+      "w": "come up with",
+      "pos": "phrase",
+      "kind": "phrase",
+      "vi": "nghĩ ra",
+      "ex": "Researchers must come up with creative solutions when experiments do not go as planned.",
+      "exVi": "Nhà nghiên cứu phải nghĩ ra giải pháp sáng tạo khi thí nghiệm không như dự tính.",
+      "band": 6
+    },
+    {
+      "w": "cutting-edge",
+      "pos": "adj",
+      "kind": "word",
+      "vi": "tiên tiến nhất",
+      "ex": "Cutting-edge technology allows scientists to study cells at an unprecedented level of detail.",
+      "exVi": "Công nghệ tiên tiến nhất cho phép nhà khoa học nghiên cứu tế bào chi tiết chưa từng có.",
+      "band": 7
+    },
+    {
+      "w": "pave the way for",
+      "pos": "phrase",
+      "kind": "phrase",
+      "vi": "mở đường cho",
+      "ex": "Early studies on electricity helped to pave the way for the modern digital world.",
+      "exVi": "Các nghiên cứu sớm về điện đã mở đường cho thế giới số hiện đại.",
+      "band": 7
+    },
+    {
+      "w": "fund research",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "tài trợ nghiên cứu",
+      "ex": "Governments should fund research in basic science even when profits are uncertain.",
+      "exVi": "Chính phủ nên tài trợ nghiên cứu khoa học cơ bản ngay cả khi lợi nhuận chưa chắc chắn.",
+      "band": 7
+    },
+    {
+      "w": "peer-reviewed",
+      "pos": "adj",
+      "kind": "word",
+      "vi": "được bình duyệt (bởi chuyên gia cùng ngành)",
+      "ex": "Peer-reviewed studies are generally considered more reliable than claims made on social media.",
+      "exVi": "Các nghiên cứu được bình duyệt thường đáng tin hơn các tuyên bố trên mạng xã hội.",
+      "band": 8
+    },
+    {
+      "w": "ethical concern",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "mối lo ngại về đạo đức",
+      "ex": "Experiments on animals raise an ethical concern for a large part of the public.",
+      "exVi": "Thí nghiệm trên động vật làm dấy lên mối lo ngại đạo đức ở một bộ phận lớn công chúng.",
+      "band": 7
+    },
+    {
+      "w": "scientific literacy",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "hiểu biết khoa học",
+      "ex": "Greater scientific literacy would help citizens judge health claims more critically.",
+      "exVi": "Hiểu biết khoa học cao hơn sẽ giúp công dân đánh giá các tuyên bố sức khoẻ một cách phê phán hơn.",
+      "band": 8
+    },
+    {
+      "w": "automation",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "tự động hoá",
+      "ex": "Automation can raise productivity, but it may also replace workers in routine jobs.",
+      "exVi": "Tự động hoá có thể tăng năng suất, nhưng cũng có thể thay thế người làm việc lặp lại.",
+      "band": 7
+    },
+    {
+      "w": "vaccine",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "vắc-xin",
+      "ex": "The rapid development of a vaccine shows what international cooperation can achieve.",
+      "exVi": "Việc phát triển vắc-xin nhanh chóng cho thấy hợp tác quốc tế có thể đạt được gì.",
+      "band": 7
+    },
+    {
+      "w": "life expectancy",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "tuổi thọ",
+      "ex": "Life expectancy has risen steadily thanks to better hygiene, nutrition and healthcare.",
+      "exVi": "Tuổi thọ đã tăng đều nhờ vệ sinh, dinh dưỡng và y tế tốt hơn.",
+      "band": 7
+    },
+    {
+      "w": "keep pace with",
+      "pos": "phrase",
+      "kind": "phrase",
+      "vi": "theo kịp",
+      "ex": "Laws often struggle to keep pace with the speed of technological change.",
+      "exVi": "Pháp luật thường khó theo kịp tốc độ thay đổi của công nghệ.",
+      "band": 7
+    },
+    {
+      "w": "have far-reaching consequences",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "có hệ quả sâu rộng",
+      "ex": "Gene editing could have far-reaching consequences for many future generations of humans.",
+      "exVi": "Chỉnh sửa gen có thể có hệ quả sâu rộng cho các thế hệ sau.",
+      "band": 8
+    },
+    {
+      "w": "data collection",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "thu thập dữ liệu",
+      "ex": "Accurate data collection is the foundation of every reliable scientific study.",
+      "exVi": "Thu thập dữ liệu chính xác là nền tảng của mọi nghiên cứu khoa học đáng tin cậy.",
+      "band": 7
+    },
+    {
+      "w": "raise ethical questions",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "đặt ra các câu hỏi đạo đức",
+      "ex": "Cloning animals may raise ethical questions that science alone cannot answer.",
+      "exVi": "Nhân bản động vật đặt ra các câu hỏi đạo đức mà riêng khoa học không trả lời được.",
+      "band": 8
+    },
+    {
+      "w": "commercial application",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "ứng dụng thương mại",
+      "ex": "Many scientific ideas only find a commercial application decades after they are first proposed.",
+      "exVi": "Nhiều ý tưởng khoa học chỉ có ứng dụng thương mại sau hàng chục năm kể từ khi được đề xuất.",
+      "band": 8
+    },
+    {
+      "w": "a double-edged sword",
+      "pos": "phrase",
+      "kind": "phrase",
+      "vi": "con dao hai lưỡi",
+      "ex": "Technology is a double-edged sword, since the same tools can heal or harm.",
+      "exVi": "Công nghệ là con dao hai lưỡi, vì cùng một công cụ có thể chữa lành hoặc gây hại.",
+      "band": 8
+    },
+    {
+      "w": "the scientific community",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "cộng đồng khoa học",
+      "ex": "The scientific community generally agrees that human activity is warming the planet.",
+      "exVi": "Cộng đồng khoa học nhìn chung đồng ý rằng hoạt động của con người đang làm Trái Đất nóng lên.",
+      "band": 7
+    },
+    {
+      "w": "innovative",
+      "pos": "adj",
+      "kind": "word",
+      "vi": "đổi mới, sáng tạo",
+      "ex": "Innovative start-ups are developing new ways to clean polluted water.",
+      "exVi": "Các công ty khởi nghiệp sáng tạo đang phát triển cách mới để làm sạch nước ô nhiễm.",
+      "band": 6
+    },
+    {
+      "w": "theory",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "lý thuyết",
+      "ex": "A scientific theory is not just a guess but an explanation supported by evidence.",
+      "exVi": "Lý thuyết khoa học không chỉ là phỏng đoán mà là lời giải thích được bằng chứng ủng hộ.",
+      "band": 6
+    },
+    {
+      "w": "test a theory",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "kiểm chứng một lý thuyết",
+      "ex": "Scientists test a theory by trying to prove it wrong rather than right.",
+      "exVi": "Các nhà khoa học kiểm chứng một lý thuyết bằng cách cố chứng minh nó sai thay vì đúng.",
+      "band": 8
+    },
+    {
+      "w": "curiosity-driven",
+      "pos": "adj",
+      "kind": "word",
+      "vi": "do tò mò thúc đẩy",
+      "ex": "Curiosity-driven research sometimes leads to discoveries nobody was looking for.",
+      "exVi": "Nghiên cứu do tò mò thúc đẩy đôi khi dẫn đến những phát hiện không ai tìm.",
+      "band": 8
+    },
+    {
+      "w": "undermine",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "làm suy yếu",
+      "ex": "Misleading headlines can undermine public trust in genuine scientific findings.",
+      "exVi": "Tiêu đề gây hiểu lầm có thể làm suy yếu lòng tin của công chúng vào phát hiện khoa học thật.",
+      "band": 8
+    },
+    {
+      "w": "reliable",
+      "pos": "adj",
+      "kind": "word",
+      "vi": "đáng tin cậy",
+      "ex": "Results are only reliable if other researchers can repeat the same experiment.",
+      "exVi": "Kết quả chỉ đáng tin cậy nếu các nhà nghiên cứu khác lặp lại được thí nghiệm.",
+      "band": 6
+    },
+    {
+      "w": "make progress",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "đạt tiến bộ",
+      "ex": "Researchers continue to make progress in treating diseases that were once considered incurable.",
+      "exVi": "Các nhà nghiên cứu đã đạt tiến bộ trong điều trị những bệnh từng được coi là không chữa được.",
+      "band": 6
+    },
+    {
+      "w": "rely heavily on",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "phụ thuộc nhiều vào",
+      "ex": "Modern medicine will rely heavily on technology such as scanners and robotic surgery.",
+      "exVi": "Y học hiện đại phụ thuộc nhiều vào công nghệ như máy quét và phẫu thuật robot.",
+      "band": 7
+    },
+    {
+      "w": "accelerate",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "đẩy nhanh",
+      "ex": "Computers have accelerated the analysis of large amounts of scientific data.",
+      "exVi": "Máy tính đã đẩy nhanh việc phân tích lượng lớn dữ liệu khoa học.",
+      "band": 7
+    },
+    {
+      "w": "misuse",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "sự lạm dụng",
+      "ex": "The misuse of scientific knowledge, for example in weapons, remains a serious danger.",
+      "exVi": "Việc lạm dụng tri thức khoa học, ví dụ trong vũ khí, vẫn là mối nguy nghiêm trọng.",
+      "band": 8
+    },
+    {
+      "w": "take for granted",
+      "pos": "phrase",
+      "kind": "phrase",
+      "vi": "coi là điều hiển nhiên",
+      "ex": "People often take for granted conveniences that science made possible, such as clean water.",
+      "exVi": "Người ta thường coi là hiển nhiên những tiện nghi nhờ khoa học, như nước sạch.",
+      "band": 7
+    },
+    {
+      "w": "public funding",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "ngân sách công",
+      "ex": "Public funding ensures that important research is not limited to profitable topics.",
+      "exVi": "Ngân sách công đảm bảo nghiên cứu quan trọng không bị giới hạn ở đề tài sinh lời.",
+      "band": 7
+    },
+    {
+      "w": "trial and error",
+      "pos": "phrase",
+      "kind": "phrase",
+      "vi": "thử và sai",
+      "ex": "Many great inventions were achieved through years of trial and error.",
+      "exVi": "Nhiều phát minh lớn đạt được qua nhiều năm thử và sai.",
+      "band": 7
+    },
+    {
+      "w": "biodiversity",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "đa dạng sinh học",
+      "ex": "Studying biodiversity helps scientists understand how ecosystems respond to climate change.",
+      "exVi": "Nghiên cứu đa dạng sinh học giúp nhà khoa học hiểu hệ sinh thái phản ứng thế nào với biến đổi khí hậu.",
+      "band": 8
+    }
+  ],
+  "ideas": [
+    {
+      "en": "Scientific progress improves health and quality of life, but it also creates new risks that societies must manage carefully.",
+      "vi": "Tiến bộ khoa học cải thiện sức khoẻ và chất lượng sống, nhưng cũng tạo rủi ro mới mà xã hội phải quản lý cẩn thận."
+    },
+    {
+      "en": "Governments should fund basic research, although private companies are often quicker to turn ideas into useful products.",
+      "vi": "Chính phủ nên tài trợ nghiên cứu cơ bản, dù doanh nghiệp tư thường nhanh hơn trong biến ý tưởng thành sản phẩm."
+    },
+    {
+      "en": "Animal testing has contributed to many medical advances, yet many people believe alternative methods should be developed.",
+      "vi": "Thử nghiệm trên động vật đã góp phần vào nhiều tiến bộ y học, nhưng nhiều người cho rằng cần phát triển phương pháp thay thế."
+    },
+    {
+      "en": "Artificial intelligence may increase efficiency, but it could also replace workers and raise questions about privacy.",
+      "vi": "Trí tuệ nhân tạo có thể tăng hiệu quả, nhưng cũng có thể thay thế người lao động và nêu câu hỏi về quyền riêng tư."
+    },
+    {
+      "en": "Teaching science from an early age builds critical thinking, though it should not come at the expense of the arts.",
+      "vi": "Dạy khoa học từ sớm rèn tư duy phản biện, dù không nên đánh đổi bằng việc xem nhẹ nghệ thuật."
+    }
+  ],
+  "openers": [
+    {
+      "en": "Well, I'd say I was never brilliant at science at school, but I've always been curious about how things work.",
+      "vi": "Tôi không giỏi khoa học ở trường, nhưng luôn tò mò về cách mọi thứ vận hành.",
+      "use": "speaking"
+    },
+    {
+      "en": "If I had to name one invention that has changed my life, it would probably be the smartphone.",
+      "vi": "Nếu phải kể một phát minh đã thay đổi cuộc sống tôi, có lẽ là điện thoại thông minh.",
+      "use": "speaking"
+    },
+    {
+      "en": "That's an interesting point, because I think science can help us solve problems but it cannot decide our values.",
+      "vi": "Điểm thú vị, vì tôi nghĩ khoa học giúp ta giải quyết vấn đề nhưng không quyết định thay giá trị của ta.",
+      "use": "speaking"
+    },
+    {
+      "en": "Over the past century, scientific discoveries have transformed almost every aspect of human life.",
+      "vi": "Trong thế kỷ qua, các khám phá khoa học đã thay đổi hầu hết mọi mặt đời sống con người.",
+      "use": "writing"
+    },
+    {
+      "en": "There is ongoing debate about whether governments should prioritise scientific research over other public spending.",
+      "vi": "Vẫn còn tranh luận về việc chính phủ có nên ưu tiên nghiên cứu khoa học hơn các khoản chi công khác hay không.",
+      "use": "writing"
+    },
+    {
+      "en": "Although science has brought enormous benefits, it is important to consider its potential risks as well.",
+      "vi": "Dù khoa học mang lại lợi ích khổng lồ, cũng quan trọng xem xét các rủi ro tiềm tàng của nó.",
+      "use": "writing"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
    - Sổ từ (ng-notebook): hợp theo id; trùng thì giữ bản có lượt ôn mới hơn (last, rồi ivl, rồi box). Xoá từ ghi "bia mộ" {id,t} ở ng-notebook-del (dọn sau 60 ngày): bản ghi có t/last mới hơn bia mộ thì thắng, ngược lại bị xoá.
    - Còn lại (ng-progress, ng-sit, ng-plan, ng-activity, ...): gộp sâu — số lấy lớn hơn (điểm, xp, chuỗi), bool OR (ngày lộ trình đã xong), mảng bool OR từng ô,
      mảng nguyên thuỷ hợp (không trùng), mảng đối tượng có id hợp theo id, chuỗi giữ bản trên máy này (nếu rỗng thì lấy bản kia). */
-export const SYNC_KEYS = ["ng-notebook", "ng-notebook-del", "ng-progress", "ng-sit", "ng-plan", "ng-activity", "ng-streak", "ng-goal", "ng-badges", "ng-stats"]; // khớp KEYS ở server/ng-sync.js
+export const SYNC_KEYS = ["ng-notebook", "ng-notebook-del", "ng-progress", "ng-sit", "ng-plan", "ng-activity", "ng-streak", "ng-goal", "ng-badges", "ng-stats", "ng-decks"]; // khớp KEYS ở server/ng-sync.js
 export const isSyncKey = (k) => SYNC_KEYS.includes(k);
 const isObj = (v) => v && typeof v === "object" && !Array.isArray(v);
 const hasId = (a) => a.length > 0 && a.every((x) => isObj(x) && x.id != null);
@@ -56,6 +56,12 @@ export function mergeNotebook(a, b, tombs) {
     return { ...lose, ...win, ...(ts.length ? { t: Math.min(...ts) } : {}) };
   }).filter(alive);
 }
+/* bộ thẻ tự tạo: hợp theo id; bộ có bia mộ "deck:<id>" mới hơn bộ thì bị xoá */
+export function mergeDecks(a, b, tombs) {
+  const dead = new Map((tombs || []).map((d) => [d.id, d.t]));
+  const l = (v) => (Array.isArray(v) ? v.filter((x) => x && x.id != null) : []);
+  return byId(l(a), l(b), (x, y) => (num(x.t) >= num(y.t) ? { ...y, ...x } : { ...x, ...y })).filter((d) => !dead.has("deck:" + d.id) || num(d.t) > dead.get("deck:" + d.id));
+}
 const parse = (s) => {
   try {
     return typeof s === "string" ? JSON.parse(s) : undefined;
@@ -73,7 +79,7 @@ export function mergeAll(local, remote) {
     const a = parse(L[k]),
       b = parse(R[k]);
     if (a === undefined && b === undefined) continue;
-    const m = k === "ng-notebook" ? mergeNotebook(a, b, tombs) : k === "ng-notebook-del" ? tombs : mergeDeep(a, b);
+    const m = k === "ng-notebook" ? mergeNotebook(a, b, tombs) : k === "ng-notebook-del" ? tombs : k === "ng-decks" ? mergeDecks(a, b, tombs) : mergeDeep(a, b);
     out[k] = JSON.stringify(m);
   }
   return out;

@@ -9,6 +9,7 @@ import { autoVi } from "./dict.js";
 import { switchTo } from "./pivot.js";
 import { attachMore, ipaOf } from "./more.js";
 import { formsRow } from "./verb-forms.js";
+import { youglishRow } from "./youglish.js";
 const el = (tag, cls, txt) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -205,6 +206,8 @@ export function card(e, ctx, opts) {
     });
   };
   c.append(mic, meter, note);
+  const real = youglishRow(e, t);
+  if (real) c.appendChild(real);
   if (e.src && e.src !== "topic") c.appendChild(el("div", "vc-src", t("v.src." + e.src)));
   return c;
 }

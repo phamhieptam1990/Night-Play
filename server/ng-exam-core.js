@@ -8,6 +8,7 @@ const EXAMS = {
   "en-a2": () => require("./ng-exam/en-a2"),
   "en-b1": () => require("./ng-exam/en-b1"),
   "en-b2": () => require("./ng-exam/en-b2"),
+  "en-c1": () => require("./ng-exam/en-c1"),
   "ja-a1": () => require("./ng-exam/ja-a1"),
   "ko-a1": () => require("./ng-exam/ko-a1"),
   "ja-a2": () => require("./ng-exam/ja-a2"),

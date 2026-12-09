@@ -44,6 +44,19 @@ const TILE = {
   pencil: ["#FFE27A", "#F0A020"],
   speak: ["#FF9A9A", "#E5484D"],
   bulb: ["#FFE45C", "#FF9F1C"],
+  "ix-crime": ["#FF9494", "#D93A3A"],
+  "ix-media": ["#8AB2FF", "#3F5FE0"],
+  "ix-globe": ["#7AD7F0", "#2A8FC8"],
+  "ix-transport": ["#FFB27A", "#E0641E"],
+  "ix-culture": ["#FFD27A", "#E0801E"],
+  "ix-science": ["#B0A0FF", "#6A48F0"],
+  "ix-gov": ["#C9A27A", "#8A5A2B"],
+  "ix-sport": ["#FFB65C", "#FF7A2F"],
+  "ix-ageing": ["#86E8AC", "#22B866"],
+  "ix-youth": ["#FF9DBB", "#E94F85"],
+  "ix-ads": ["#FFE45C", "#FF9F1C"],
+  "lv-cefr": ["#86E6CC", "#25B896"],
+  "lv-ielts": ["#FF9A9A", "#E5484D"],
 };
 /* glyph: {F} = tô trắng (gradient kem), {S} = nét trắng, {T} = màu đậm của ô (khoét), {O} = trắng mờ */
 const G = {
@@ -82,6 +95,19 @@ const G = {
   pencil: `<g transform="rotate(45 32 32)"><rect x="25.500" y="9" width="13" height="34" rx="3.500" fill="{F}"/><path d="M25.500 43h13L32 55z" fill="{F}"/><rect x="25.500" y="14" width="13" height="6" fill="{T}" opacity=".45"/></g>`,
   speak: `<rect x="25" y="11" width="14" height="26" rx="7" fill="{F}"/><path d="M18 31c0 9 6 14 14 14s14-5 14-14M32 45v7M24 52h16" stroke="{S}" stroke-width="3.800" stroke-linecap="round" fill="none"/>`,
   bulb: `<path d="M32 11c-9 0-14 6.500-14 13 0 5.500 3.500 8.500 5.500 12v4h17v-4c2-3.500 5.500-6.500 5.500-12 0-6.500-5-13-14-13z" fill="{F}"/><rect x="25.500" y="43" width="13" height="4.500" rx="2.250" fill="{O}"/><rect x="28" y="49.500" width="8" height="4" rx="2" fill="{O}"/>`,
+  "ix-crime": `<path d="M32 12l16 6v13c0 11-7 18-16 21-9-3-16-10-16-21V18z" fill="{F}"/><path d="M25 32l5 5 9-10" stroke="{T}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+  "ix-media": `<rect x="11" y="19" width="42" height="28" rx="6" fill="{F}"/><rect x="16" y="24" width="32" height="18" rx="3" fill="{T}" opacity=".55"/><path d="M24 12l8 7 8-7" stroke="{S}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M24 52h16" stroke="{S}" stroke-width="3.5" stroke-linecap="round"/>`,
+  "ix-globe": `<circle cx="32" cy="32" r="18" fill="{F}"/><ellipse cx="32" cy="32" rx="7.5" ry="18" fill="none" stroke="{T}" stroke-width="2.5" opacity=".6"/><path d="M14 32h36M18 22h28M18 42h28" stroke="{T}" stroke-width="2.5" opacity=".6" fill="none"/>`,
+  "ix-transport": `<path d="M12 38l4-11a5 5 0 0 1 4.700-3.300h22.600A5 5 0 0 1 48 27l4 11v8H12z" fill="{F}"/><path d="M19 28h26l3 8H16z" fill="{T}" opacity=".5"/><circle cx="21" cy="46" r="5.500" fill="{T}"/><circle cx="43" cy="46" r="5.500" fill="{T}"/>`,
+  "ix-culture": `<path d="M14 18h36v14c0 10-8 17-18 17S14 42 14 32z" fill="{F}"/><circle cx="25" cy="28" r="3" fill="{T}"/><circle cx="39" cy="28" r="3" fill="{T}"/><path d="M24 38c4 5 12 5 16 0" stroke="{T}" stroke-width="3" stroke-linecap="round" fill="none"/>`,
+  "ix-science": `<path d="M27 12h10v14l12 21a5 5 0 0 1-4.400 7.500H19.400A5 5 0 0 1 15 47l12-21z" fill="{F}"/><path d="M21 42h22" stroke="{T}" stroke-width="3" opacity=".55"/><circle cx="29" cy="48" r="2.200" fill="{T}" opacity=".6"/><circle cx="37" cy="45" r="1.800" fill="{T}" opacity=".6"/>`,
+  "ix-gov": `<path d="M32 11l22 11H10z" fill="{F}"/><rect x="15" y="26" width="6" height="19" rx="2" fill="{F}"/><rect x="29" y="26" width="6" height="19" rx="2" fill="{F}"/><rect x="43" y="26" width="6" height="19" rx="2" fill="{F}"/><rect x="10" y="48" width="44" height="6" rx="3" fill="{F}"/>`,
+  "ix-sport": `<circle cx="32" cy="32" r="18" fill="{F}"/><path d="M32 14v36M14 32h36M20 19c5 6 5 20 0 26M44 19c-5 6-5 20 0 26" stroke="{T}" stroke-width="2.800" opacity=".6" fill="none"/>`,
+  "ix-ageing": `<path d="M20 12h24M20 52h24" stroke="{S}" stroke-width="4" stroke-linecap="round"/><path d="M22 14h20c0 9-6 14-10 18 4 4 10 9 10 18H22c0-9 6-14 10-18-4-4-10-9-10-18z" fill="{F}"/>`,
+  "ix-youth": `<path d="M26 17a6 6 0 0 1 12 0" stroke="{S}" stroke-width="3.500" fill="none"/><rect x="16" y="19" width="32" height="34" rx="11" fill="{F}"/><rect x="23" y="35" width="18" height="12" rx="4" fill="{T}" opacity=".5"/><path d="M23 29h18" stroke="{T}" stroke-width="3" opacity=".55" stroke-linecap="round"/>`,
+  "ix-ads": `<path d="M12 28h10l22-12v32L22 36H12z" fill="{F}"/><rect x="22" y="38" width="8" height="12" rx="3" fill="{F}"/><path d="M50 26c3 4 3 8 0 12" stroke="{S}" stroke-width="3.500" stroke-linecap="round" fill="none"/>`,
+  "lv-cefr": `<rect x="12" y="40" width="12" height="12" rx="3" fill="{F}"/><rect x="26" y="30" width="12" height="22" rx="3" fill="{F}"/><rect x="40" y="18" width="12" height="34" rx="3" fill="{F}"/>`,
+  "lv-ielts": `<circle cx="32" cy="33" r="19" fill="{F}"/><circle cx="32" cy="33" r="11" fill="{T}" opacity=".5"/><circle cx="32" cy="33" r="4.500" fill="{F}"/><path d="M34 31l14-14" stroke="{S}" stroke-width="3.500" stroke-linecap="round"/>`,
 };
 
 function tile(name) {

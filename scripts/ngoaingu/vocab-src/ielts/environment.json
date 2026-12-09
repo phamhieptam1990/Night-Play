@@ -1,0 +1,473 @@
+{
+  "slug": "environment",
+  "title": {
+    "vi": "Môi trường",
+    "en": "Environment"
+  },
+  "review": "draft",
+  "words": [
+    {
+      "w": "pollution",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "ô nhiễm",
+      "ex": "Air pollution in large cities has become a serious threat to public health.",
+      "exVi": "Ô nhiễm không khí ở các thành phố lớn đã trở thành mối đe dọa nghiêm trọng đối với sức khỏe cộng đồng.",
+      "band": 6
+    },
+    {
+      "w": "global warming",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "sự nóng lên toàn cầu",
+      "ex": "Global warming is causing glaciers to melt and sea levels to rise.",
+      "exVi": "Sự nóng lên toàn cầu đang làm sông băng tan và mực nước biển dâng.",
+      "band": 6
+    },
+    {
+      "w": "renewable energy",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "năng lượng tái tạo",
+      "ex": "Investment in renewable energy can reduce our dependence on fossil fuels.",
+      "exVi": "Đầu tư vào năng lượng tái tạo có thể giảm sự phụ thuộc vào nhiên liệu hóa thạch.",
+      "band": 6
+    },
+    {
+      "w": "fossil fuels",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "nhiên liệu hóa thạch",
+      "ex": "Burning fossil fuels releases large amounts of carbon dioxide into the atmosphere.",
+      "exVi": "Đốt nhiên liệu hóa thạch thải một lượng lớn khí carbon dioxide vào khí quyển.",
+      "band": 6
+    },
+    {
+      "w": "recycle",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "tái chế",
+      "ex": "Households should be encouraged to recycle paper, glass and plastic.",
+      "exVi": "Các hộ gia đình nên được khuyến khích tái chế giấy, thủy tinh và nhựa.",
+      "band": 6
+    },
+    {
+      "w": "landfill",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "bãi chôn lấp rác",
+      "ex": "Much of the food we throw away ends up in landfill and produces harmful gases.",
+      "exVi": "Phần lớn thực phẩm chúng ta bỏ đi kết thúc ở bãi chôn lấp và sinh ra khí độc hại.",
+      "band": 6
+    },
+    {
+      "w": "endangered species",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "loài có nguy cơ tuyệt chủng",
+      "ex": "Habitat destruction is the main reason why so many endangered species are disappearing.",
+      "exVi": "Phá hủy môi trường sống là lý do chính khiến nhiều loài có nguy cơ tuyệt chủng đang biến mất.",
+      "band": 6
+    },
+    {
+      "w": "deforestation",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "nạn phá rừng",
+      "ex": "Deforestation destroys wildlife habitats and contributes to climate change.",
+      "exVi": "Nạn phá rừng hủy hoại môi trường sống của động vật hoang dã và góp phần gây biến đổi khí hậu.",
+      "band": 6
+    },
+    {
+      "w": "natural resources",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "tài nguyên thiên nhiên",
+      "ex": "Countries rich in natural resources must manage them carefully for future generations.",
+      "exVi": "Các nước giàu tài nguyên thiên nhiên phải quản lý cẩn thận cho các thế hệ tương lai.",
+      "band": 6
+    },
+    {
+      "w": "carbon footprint",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "lượng khí thải carbon cá nhân/tổ chức",
+      "ex": "Taking fewer flights is one way individuals can reduce their carbon footprint.",
+      "exVi": "Đi máy bay ít hơn là một cách để cá nhân giảm lượng khí thải carbon của mình.",
+      "band": 6
+    },
+    {
+      "w": "public transport",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "giao thông công cộng",
+      "ex": "Cheap and reliable public transport persuades commuters to leave their cars at home.",
+      "exVi": "Giao thông công cộng rẻ và đáng tin cậy thuyết phục người đi làm để xe ở nhà.",
+      "band": 6
+    },
+    {
+      "w": "plastic waste",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "rác thải nhựa",
+      "ex": "Plastic waste in the oceans harms marine life and enters the food chain.",
+      "exVi": "Rác thải nhựa trong đại dương gây hại cho sinh vật biển và đi vào chuỗi thức ăn.",
+      "band": 6
+    },
+    {
+      "w": "drought",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "hạn hán",
+      "ex": "Prolonged drought has reduced harvests and forced many farmers to abandon their land.",
+      "exVi": "Hạn hán kéo dài đã làm giảm mùa màng và buộc nhiều nông dân bỏ ruộng đất.",
+      "band": 6
+    },
+    {
+      "w": "greenhouse gases",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "khí nhà kính",
+      "ex": "Industry and transport are major sources of greenhouse gases in developed countries.",
+      "exVi": "Công nghiệp và giao thông là nguồn khí nhà kính chính ở các nước phát triển.",
+      "band": 6
+    },
+    {
+      "w": "protect the environment",
+      "pos": "phrase",
+      "kind": "collocation",
+      "vi": "bảo vệ môi trường",
+      "ex": "Everyone has a responsibility to protect the environment in their daily lives.",
+      "exVi": "Mọi người đều có trách nhiệm bảo vệ môi trường trong đời sống hằng ngày.",
+      "band": 6
+    },
+    {
+      "w": "wildlife",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "động vật hoang dã",
+      "ex": "National parks provide a safe refuge for wildlife threatened by urban expansion.",
+      "exVi": "Các vườn quốc gia là nơi trú ẩn an toàn cho động vật hoang dã bị đô thị hóa đe dọa.",
+      "band": 6
+    },
+    {
+      "w": "energy consumption",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "mức tiêu thụ năng lượng",
+      "ex": "Better insulation can significantly cut household energy consumption.",
+      "exVi": "Cách nhiệt tốt hơn có thể cắt giảm đáng kể mức tiêu thụ năng lượng của hộ gia đình.",
+      "band": 6
+    },
+    {
+      "w": "ecosystem",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "hệ sinh thái",
+      "ex": "Removing a single predator can disturb the balance of an entire ecosystem.",
+      "exVi": "Loại bỏ một loài săn mồi có thể phá vỡ cân bằng của cả hệ sinh thái.",
+      "band": 6
+    },
+    {
+      "w": "tackle climate change",
+      "pos": "phrase",
+      "kind": "collocation",
+      "vi": "giải quyết biến đổi khí hậu",
+      "ex": "Governments must work together to tackle climate change effectively.",
+      "exVi": "Các chính phủ phải hợp tác để giải quyết biến đổi khí hậu một cách hiệu quả.",
+      "band": 7
+    },
+    {
+      "w": "reduce the burden on",
+      "pos": "phrase",
+      "kind": "collocation",
+      "vi": "giảm gánh nặng cho",
+      "ex": "Better waste sorting could reduce the burden on overstretched landfill sites.",
+      "exVi": "Phân loại rác tốt hơn có thể giảm gánh nặng cho các bãi chôn lấp đang quá tải.",
+      "band": 7
+    },
+    {
+      "w": "sustainable development",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "phát triển bền vững",
+      "ex": "Sustainable development aims to meet present needs without compromising future generations.",
+      "exVi": "Phát triển bền vững nhằm đáp ứng nhu cầu hiện tại mà không làm tổn hại các thế hệ tương lai.",
+      "band": 7
+    },
+    {
+      "w": "biodiversity",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "đa dạng sinh học",
+      "ex": "Intensive farming has led to a sharp decline in biodiversity across rural areas.",
+      "exVi": "Canh tác thâm canh đã dẫn đến sự suy giảm mạnh về đa dạng sinh học ở vùng nông thôn.",
+      "band": 7
+    },
+    {
+      "w": "emissions",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "khí thải",
+      "ex": "Strict limits on factory emissions have improved air quality in several cities.",
+      "exVi": "Giới hạn nghiêm ngặt về khí thải nhà máy đã cải thiện chất lượng không khí ở nhiều thành phố.",
+      "band": 7
+    },
+    {
+      "w": "raise awareness of",
+      "pos": "phrase",
+      "kind": "collocation",
+      "vi": "nâng cao nhận thức về",
+      "ex": "Campaigns in schools can raise awareness of the importance of conserving water.",
+      "exVi": "Các chiến dịch ở trường có thể nâng cao nhận thức về tầm quan trọng của việc tiết kiệm nước.",
+      "band": 7
+    },
+    {
+      "w": "impose a tax on",
+      "pos": "phrase",
+      "kind": "collocation",
+      "vi": "đánh thuế vào",
+      "ex": "Some governments impose a tax on plastic bags to discourage their use.",
+      "exVi": "Một số chính phủ đánh thuế vào túi nhựa để hạn chế việc sử dụng.",
+      "band": 7
+    },
+    {
+      "w": "habitat loss",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "mất môi trường sống",
+      "ex": "Habitat loss is pushing many amphibians towards extinction.",
+      "exVi": "Mất môi trường sống đang đẩy nhiều loài lưỡng cư tới nguy cơ tuyệt chủng.",
+      "band": 7
+    },
+    {
+      "w": "conserve",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "bảo tồn, tiết kiệm",
+      "ex": "Farmers in dry regions have learned to conserve water through drip irrigation.",
+      "exVi": "Nông dân ở vùng khô hạn đã học cách tiết kiệm nước bằng tưới nhỏ giọt.",
+      "band": 7
+    },
+    {
+      "w": "a throwaway culture",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "văn hóa dùng một lần rồi bỏ",
+      "ex": "A throwaway culture encourages people to replace products instead of repairing them.",
+      "exVi": "Văn hóa dùng một lần rồi bỏ khuyến khích người ta thay mới sản phẩm thay vì sửa chữa.",
+      "band": 7
+    },
+    {
+      "w": "extreme weather events",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "hiện tượng thời tiết cực đoan",
+      "ex": "Extreme weather events such as floods are becoming more frequent worldwide.",
+      "exVi": "Các hiện tượng thời tiết cực đoan như lũ lụt đang trở nên thường xuyên hơn trên toàn thế giới.",
+      "band": 7
+    },
+    {
+      "w": "environmentally friendly",
+      "pos": "adj",
+      "kind": "collocation",
+      "vi": "thân thiện với môi trường",
+      "ex": "Environmentally friendly packaging is gradually replacing single-use plastic.",
+      "exVi": "Bao bì thân thiện với môi trường đang dần thay thế nhựa dùng một lần.",
+      "band": 7
+    },
+    {
+      "w": "urban sprawl",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "sự đô thị hóa lan rộng",
+      "ex": "Urban sprawl consumes farmland and increases dependence on private cars.",
+      "exVi": "Sự đô thị hóa lan rộng chiếm đất nông nghiệp và làm tăng sự phụ thuộc vào xe cá nhân.",
+      "band": 7
+    },
+    {
+      "w": "offset carbon emissions",
+      "pos": "phrase",
+      "kind": "collocation",
+      "vi": "bù đắp lượng khí thải carbon",
+      "ex": "Some airlines allow passengers to offset carbon emissions by funding tree-planting schemes.",
+      "exVi": "Một số hãng bay cho phép hành khách bù đắp lượng khí thải carbon bằng cách tài trợ trồng cây.",
+      "band": 8
+    },
+    {
+      "w": "irreversible damage",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "thiệt hại không thể đảo ngược",
+      "ex": "Delaying action may cause irreversible damage to fragile coral reefs.",
+      "exVi": "Trì hoãn hành động có thể gây thiệt hại không thể đảo ngược cho các rạn san hô mong manh.",
+      "band": 8
+    },
+    {
+      "w": "transition to a low-carbon economy",
+      "pos": "phrase",
+      "kind": "collocation",
+      "vi": "chuyển đổi sang nền kinh tế ít carbon",
+      "ex": "The transition to a low-carbon economy will require major investment in clean infrastructure.",
+      "exVi": "Việc chuyển đổi sang nền kinh tế ít carbon sẽ đòi hỏi đầu tư lớn vào hạ tầng sạch.",
+      "band": 8
+    },
+    {
+      "w": "exacerbate",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "làm trầm trọng thêm",
+      "ex": "Unplanned construction on floodplains can exacerbate the effects of heavy rainfall.",
+      "exVi": "Xây dựng thiếu quy hoạch trên vùng đồng bằng ngập có thể làm trầm trọng thêm tác động của mưa lớn.",
+      "band": 8
+    },
+    {
+      "w": "a pressing issue",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "vấn đề cấp bách",
+      "ex": "Water scarcity is a pressing issue in many parts of the developing world.",
+      "exVi": "Khan hiếm nước là vấn đề cấp bách ở nhiều nơi trên thế giới đang phát triển.",
+      "band": 8
+    },
+    {
+      "w": "degrade",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "làm suy thoái",
+      "ex": "Excessive use of chemical fertilisers can degrade soil quality over time.",
+      "exVi": "Việc lạm dụng phân bón hóa học có thể làm suy thoái chất lượng đất theo thời gian.",
+      "band": 8
+    },
+    {
+      "w": "mitigate the effects of",
+      "pos": "phrase",
+      "kind": "collocation",
+      "vi": "giảm thiểu tác động của",
+      "ex": "Planting mangroves can mitigate the effects of coastal erosion and storms.",
+      "exVi": "Trồng rừng ngập mặn có thể giảm thiểu tác động của xói lở bờ biển và bão.",
+      "band": 8
+    },
+    {
+      "w": "ecological balance",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "cân bằng sinh thái",
+      "ex": "Introducing non-native species can upset the ecological balance of an island.",
+      "exVi": "Đưa loài ngoại lai vào có thể phá vỡ cân bằng sinh thái của một hòn đảo.",
+      "band": 8
+    },
+    {
+      "w": "hold polluters accountable",
+      "pos": "phrase",
+      "kind": "collocation",
+      "vi": "buộc bên gây ô nhiễm chịu trách nhiệm",
+      "ex": "Laws should hold polluters accountable for the cost of cleaning up contaminated land.",
+      "exVi": "Luật pháp nên buộc bên gây ô nhiễm chịu trách nhiệm chi phí dọn dẹp đất bị nhiễm bẩn.",
+      "band": 8
+    },
+    {
+      "w": "waste disposal",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "xử lý rác thải",
+      "ex": "Efficient waste disposal systems are essential in densely populated cities.",
+      "exVi": "Hệ thống xử lý rác thải hiệu quả là thiết yếu ở các thành phố đông dân.",
+      "band": 6
+    },
+    {
+      "w": "eco-friendly",
+      "pos": "adj",
+      "kind": "word",
+      "vi": "thân thiện với môi trường",
+      "ex": "More consumers are choosing eco-friendly products even when they cost slightly more.",
+      "exVi": "Ngày càng nhiều người tiêu dùng chọn sản phẩm thân thiện với môi trường dù giá cao hơn một chút.",
+      "band": 6
+    },
+    {
+      "w": "solar panels",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "tấm pin mặt trời",
+      "ex": "Installing solar panels on rooftops can cut electricity bills in the long run.",
+      "exVi": "Lắp tấm pin mặt trời trên mái nhà có thể giảm hóa đơn điện về lâu dài.",
+      "band": 6
+    },
+    {
+      "w": "a sense of responsibility",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "ý thức trách nhiệm",
+      "ex": "Environmental education fosters a sense of responsibility towards the planet from an early age.",
+      "exVi": "Giáo dục môi trường nuôi dưỡng ý thức trách nhiệm với hành tinh từ khi còn nhỏ.",
+      "band": 7
+    },
+    {
+      "w": "overfishing",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "đánh bắt quá mức",
+      "ex": "Overfishing has depleted fish stocks in many coastal waters.",
+      "exVi": "Đánh bắt quá mức đã làm cạn kiệt trữ lượng cá ở nhiều vùng biển ven bờ.",
+      "band": 7
+    }
+  ],
+  "ideas": [
+    {
+      "en": "Individual lifestyle changes matter, but large-scale solutions require action from governments and major industries.",
+      "vi": "Thay đổi lối sống cá nhân có ý nghĩa, nhưng giải pháp quy mô lớn cần hành động từ chính phủ và các ngành công nghiệp lớn."
+    },
+    {
+      "en": "Green taxes can discourage pollution, though they may disproportionately affect low-income households.",
+      "vi": "Thuế xanh có thể hạn chế ô nhiễm, dù có thể ảnh hưởng không cân xứng tới hộ thu nhập thấp."
+    },
+    {
+      "en": "Developing countries need economic growth, so wealthier nations should help them adopt cleaner technologies.",
+      "vi": "Các nước đang phát triển cần tăng trưởng kinh tế, vì vậy các nước giàu nên giúp họ áp dụng công nghệ sạch hơn."
+    },
+    {
+      "en": "Renewable energy is promising, yet its reliability and initial cost remain obstacles in some regions.",
+      "vi": "Năng lượng tái tạo đầy hứa hẹn, nhưng độ ổn định và chi phí ban đầu vẫn là trở ngại ở một số vùng."
+    },
+    {
+      "en": "Education from an early age can build lasting environmental habits more effectively than penalties.",
+      "vi": "Giáo dục từ sớm có thể xây dựng thói quen bảo vệ môi trường lâu dài hiệu quả hơn hình phạt."
+    },
+    {
+      "en": "Protecting wildlife should be balanced against the needs of local communities who depend on the land.",
+      "vi": "Bảo vệ động vật hoang dã cần được cân bằng với nhu cầu của cộng đồng địa phương sống dựa vào đất đai."
+    }
+  ],
+  "openers": [
+    {
+      "en": "Well, I'd say that the environment is something I've become more aware of in recent years.",
+      "vi": "Ừm, tôi nghĩ mình đã ý thức hơn về môi trường trong những năm gần đây.",
+      "use": "speaking"
+    },
+    {
+      "en": "To be honest, I try to do my bit, like recycling and avoiding single-use plastic.",
+      "vi": "Thật lòng thì tôi cố gắng góp phần, như tái chế và tránh nhựa dùng một lần.",
+      "use": "speaking"
+    },
+    {
+      "en": "I suppose the biggest problem where I live is probably air pollution from traffic.",
+      "vi": "Tôi nghĩ vấn đề lớn nhất nơi tôi sống có lẽ là ô nhiễm không khí do giao thông.",
+      "use": "speaking"
+    },
+    {
+      "en": "Environmental degradation is widely regarded as one of the greatest challenges facing humanity today.",
+      "vi": "Suy thoái môi trường được xem rộng rãi là một trong những thách thức lớn nhất của nhân loại ngày nay.",
+      "use": "writing"
+    },
+    {
+      "en": "There is ongoing debate about whether individuals or governments should bear primary responsibility for protecting the environment.",
+      "vi": "Có tranh luận về việc cá nhân hay chính phủ nên chịu trách nhiệm chính trong bảo vệ môi trường.",
+      "use": "writing"
+    },
+    {
+      "en": "Although economic growth is important, it should not come at the expense of the natural world.",
+      "vi": "Dù tăng trưởng kinh tế quan trọng, nó không nên đánh đổi bằng thế giới tự nhiên.",
+      "use": "writing"
+    }
+  ]
+}

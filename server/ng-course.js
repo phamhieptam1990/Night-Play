@@ -100,8 +100,8 @@ module.exports = function install(d) {
     const exam = core.examOf(a.lang, a.level), p = core.paper(exam, a.seed);
     const li = core.gradeAuto(p.listening, ans.listening), re = core.gradeAuto(p.reading, ans.reading);
     const [wr, sp] = await Promise.all([
-      gradeOpen({ lang: a.lang, kind: "writing", prompts: p.writing, answers: ans.writing, llm, budget }),
-      gradeOpen({ lang: a.lang, kind: "speaking", prompts: p.speaking, answers: ans.speaking, llm, budget }),
+      gradeOpen({ lang: a.lang, level: a.level, kind: "writing", prompts: p.writing, answers: ans.writing, llm, budget }),
+      gradeOpen({ lang: a.lang, level: a.level, kind: "speaking", prompts: p.speaking, answers: ans.speaking, llm, budget }),
     ]);
     if (wr.pending || sp.pending) {
       await db.query("update ng_exam_attempt set status = 'pending_grade', answers = $2::jsonb where id = $1", [id, JSON.stringify({ ans, meta })]);

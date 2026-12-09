@@ -2,6 +2,7 @@
 import { el, speakBtn, shuffle, sayLine } from "./parts.js";
 import { info, itemSteps } from "./steps.js";
 import { loc } from "./data.js";
+import { reviewButton } from "../vocab/add-review.js";
 const mean = (w, ui) => (ui === "en" ? w.en || w.vi : w.vi || w.en);
 export function vocabSteps(L, ctx) {
   const { ui, lang, t } = ctx,
@@ -47,6 +48,7 @@ export function vocabSteps(L, ctx) {
     sl.setAttribute("aria-label", t("c.hear") + ": " + t("c.slow"));
     row.append(sp, sl);
     if (w.ex) row.append(speakBtn(w.ex, lang, t, "lab", 0.85, t("c.hearEx")));
+    row.append(reviewButton({ lang, front: w.t, back: mean(w, ui), ex: w.ex, exl: lang, r: lang === "en" ? w.ipa : "", source: "lesson", ui }));   // "+ Ôn tập"
     b.append(row);
     setTimeout(() => sayLine(w.t, lang, 0.85), 200);
     return info(c, [b], t("c.cont"));

@@ -6,6 +6,7 @@ import { results } from "./vocab-results.js";
 import { topicsView, topicView } from "./vocab-topics.js";
 import { grammarView } from "./grammar-view.js";
 import { noteView } from "./vocab-note.js";
+import { cefrView, tx as cefrTx } from "./vocab-cefr.js";
 import { icon } from "../icons.js";
 import { loader } from "../loader.js";
 import { el } from "./vocab-dom.js";
@@ -100,6 +101,7 @@ export async function mountVocab(root, T, ui, opts) {
       S.tab = "grammar";
       S.topic = null;
     });
+    [["cefr", "lv-cefr"], ["ielts", "lv-ielts"]].forEach(([k, ic]) => item(ic, cefrTx(ui)[k], free && S.tab === k, () => ((S.tab = k), (S.topic = null))));
     tabs.appendChild(el("div", "vp-sep", t("v.topicsLabel")));
     topics.forEach((tp) => {
       const saved = tp.concepts.filter((c) => NB.has(Dict.entryOf(c, "en"))).length;
@@ -122,6 +124,8 @@ export async function mountVocab(root, T, ui, opts) {
       ["topics", t("v.tabTopics")],
       ["notebook", t("v.tabNote", { n: NB.list().length })],
       ["grammar", t("g.tab")],
+      ["cefr", cefrTx(ui).cefr],
+      ["ielts", cefrTx(ui).ielts],
     ].forEach(([k, n]) => {
       const b = el("button", "vs-tab" + (S.tab === k && !S.q ? " on" : ""), n);
       b.type = "button";
@@ -155,6 +159,7 @@ export async function mountVocab(root, T, ui, opts) {
     if (S.q) return run(S.q);
     if (S.tab === "grammar") grammarView(C);
     else if (S.tab === "notebook") noteView(C);
+    else if (S.tab === "cefr" || S.tab === "ielts") cefrView(C);
     else if (S.topic) topicView(C);
     else topicsView(C);
   }

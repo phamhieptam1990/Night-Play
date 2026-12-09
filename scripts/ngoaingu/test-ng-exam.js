@@ -89,6 +89,19 @@ const wp = p1.writing, goodText = "My name is Lan. I am ten years old. I live in
   const r6 = await gradeOpen({ kind: "writing", prompts: wp, answers: { [wp[0].id]: goodText, [wp[1].id]: goodText }, llm: mock, budget: async () => false });
   t("hết ngân sách → pending", r6.pending === true);
 
+  let sys = "";
+  const spy = async ({ system, messages }) => { sys = system; return mock({ messages }); };
+  for (const lv of ["A1", "A2", "B1", "B2", "C1"]) {
+    await gradeOpen({ lang: "en", level: lv, kind: "writing", prompts: wp, answers: { [wp[0].id]: goodText }, llm: spy, budget: async () => true });
+    t("prompt chấm đúng cấp " + lv, sys.includes("CEFR level " + lv + " ") && !/\{(LANG|KIND)\}/.test(sys) && (lv === "A1") === sys.includes("do NOT reward advanced language more than A1"));
+  }
+  await gradeOpen({ lang: "ja", level: "b1", kind: "writing", prompts: wp, answers: { [wp[0].id]: "私は学生です。毎日学校に行きます。" }, llm: spy, budget: async () => true });
+  t("JA B1 (chữ thường) → cấp B1, có tiếng Nhật", sys.includes("CEFR level B1 ") && sys.includes("Japanese") && sys.includes("ば/たら"));
+  await gradeOpen({ kind: "writing", prompts: wp, answers: { [wp[0].id]: goodText }, llm: spy, budget: async () => true });
+  t("không truyền level → giữ A1", sys.includes("CEFR level A1 ") && sys.includes("do NOT reward advanced language more than A1"));
+  await gradeOpen({ lang: "en", level: "ZZ", kind: "writing", prompts: wp, answers: { [wp[0].id]: goodText }, llm: spy, budget: async () => true });
+  t("level lạ → A1", sys.includes("CEFR level A1 "));
+
   console.log("API (DB giả)");
   await api();
   console.log(`\n${ok} đạt, ${bad} lỗi`);

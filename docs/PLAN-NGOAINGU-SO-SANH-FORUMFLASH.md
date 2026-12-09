@@ -58,7 +58,7 @@ Web học tiếng Anh cho người Việt (chỉ tiếng Anh), tập trung IELTS
 - [ ] P1 Chấm Writing Task 1 (ảnh biểu đồ)
 - [ ] P2 Bộ thẻ tự tạo + dán hàng loạt + nhập/xuất CSV
 - [ ] P3 Lớp "lỗi hay gặp / câu band cao" cho thẻ từ EN
-- [ ] P3 Nút "Nghe người thật nói" (YouGlish) trên thẻ từ EN/JA/KO
+- [x] P3 Nút "Nghe người thật nói" (YouGlish) trên thẻ từ EN/JA/KO — bước 1 xong 2026-12-09: liên kết tab mới (js/vocab/youglish.js), có dòng "Nguồn: YouGlish.com", ẩn khi chế độ trẻ em; bước 2 (nhúng) CHƯA làm, cần xin phép YouGlish
 - [ ] P4 Từ vựng CEFR có cấu trúc + 25 chủ đề IELTS
 - [ ] P4 Ngữ pháp tra cứu độc lập + 3 mức khó
 - [ ] P4 EN C1, C2 + thi

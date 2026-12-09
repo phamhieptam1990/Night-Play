@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img"><defs>
+<linearGradient id="bix-sport" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB65C"/><stop offset="1" stop-color="#FF7A2F"/></linearGradient>
+<linearGradient id="wix-sport" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9E4FF"/></linearGradient>
+<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE66D"/><stop offset="1" stop-color="#FFB020"/></linearGradient>
+</defs>
+<rect x="4" y="8" width="56" height="52" rx="18" fill="#FF7A2F" opacity=".55"/>
+<rect x="4" y="4" width="56" height="52" rx="18" fill="url(#bix-sport)"/>
+<ellipse cx="26" cy="13" rx="17" ry="6.500" fill="#fff" opacity=".38"/>
+<g transform="translate(0 2.500)"><circle cx="32" cy="32" r="18" fill="rgba(0,0,0,.18)"/><path d="M32 14v36M14 32h36M20 19c5 6 5 20 0 26M44 19c-5 6-5 20 0 26" stroke="transparent" stroke-width="2.800" opacity=".6" fill="none"/></g>
+<g><circle cx="32" cy="32" r="18" fill="url(#wix-sport)"/><path d="M32 14v36M14 32h36M20 19c5 6 5 20 0 26M44 19c-5 6-5 20 0 26" stroke="#FF7A2F" stroke-width="2.800" opacity=".6" fill="none"/></g>
+</svg>

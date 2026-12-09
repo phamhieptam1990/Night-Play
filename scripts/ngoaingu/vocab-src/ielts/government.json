@@ -1,0 +1,487 @@
+{
+  "slug": "government",
+  "title": {
+    "vi": "Chính phủ & chính sách",
+    "en": "Government & Policy"
+  },
+  "review": "draft",
+  "words": [
+    {
+      "w": "legislation",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "luật pháp, văn bản pháp luật",
+      "ex": "Stricter legislation is often needed to protect consumers from misleading advertising and unsafe products.",
+      "exVi": "Cần có luật chặt chẽ hơn để bảo vệ người tiêu dùng khỏi quảng cáo gây hiểu lầm và sản phẩm không an toàn.",
+      "band": 6
+    },
+    {
+      "w": "public funding",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "kinh phí nhà nước",
+      "ex": "Public funding for libraries has fallen in many regions, forcing some branches to reduce their opening hours.",
+      "exVi": "Kinh phí nhà nước cho thư viện giảm ở nhiều vùng, buộc một số chi nhánh rút ngắn giờ mở cửa.",
+      "band": 6
+    },
+    {
+      "w": "local authorities",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "chính quyền địa phương",
+      "ex": "Local authorities are usually best placed to decide how to improve roads and parks in their own communities.",
+      "exVi": "Chính quyền địa phương thường là bên phù hợp nhất để quyết định cải thiện đường sá và công viên ở cộng đồng mình.",
+      "band": 6
+    },
+    {
+      "w": "taxpayer",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "người đóng thuế",
+      "ex": "Every taxpayer has the right to know how public money is being spent on infrastructure projects.",
+      "exVi": "Mỗi người đóng thuế đều có quyền biết tiền công được chi cho các dự án hạ tầng như thế nào.",
+      "band": 6
+    },
+    {
+      "w": "introduce a law",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "ban hành một đạo luật",
+      "ex": "Many governments have chosen to introduce a law banning smoking in enclosed public places.",
+      "exVi": "Nhiều chính phủ đã chọn ban hành một đạo luật cấm hút thuốc ở nơi công cộng kín.",
+      "band": 6
+    },
+    {
+      "w": "public services",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "dịch vụ công",
+      "ex": "Efficient public services such as healthcare and transport are essential for a fair and functioning society.",
+      "exVi": "Các dịch vụ công hiệu quả như y tế và giao thông là thiết yếu cho một xã hội công bằng và vận hành tốt.",
+      "band": 6
+    },
+    {
+      "w": "regulate",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "quản lý, điều tiết bằng quy định",
+      "ex": "Authorities should regulate food labelling so that shoppers can make informed choices about what they eat.",
+      "exVi": "Nhà chức trách nên quy định việc ghi nhãn thực phẩm để người mua có thể lựa chọn có hiểu biết.",
+      "band": 6
+    },
+    {
+      "w": "tax revenue",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "nguồn thu thuế",
+      "ex": "Higher tax revenue allows a country to invest more in schools, hospitals and public transport.",
+      "exVi": "Nguồn thu thuế cao hơn cho phép quốc gia đầu tư nhiều hơn vào trường học, bệnh viện và giao thông công cộng.",
+      "band": 6
+    },
+    {
+      "w": "national security",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "an ninh quốc gia",
+      "ex": "Some people argue that national security should never be used to justify limiting personal freedom.",
+      "exVi": "Một số người cho rằng an ninh quốc gia không bao giờ nên được dùng để biện minh cho việc hạn chế tự do cá nhân.",
+      "band": 6
+    },
+    {
+      "w": "the electorate",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "cử tri (toàn thể)",
+      "ex": "Politicians must listen to the electorate if they want to keep public trust and win the next election.",
+      "exVi": "Chính trị gia phải lắng nghe cử tri nếu muốn giữ niềm tin của công chúng và thắng cuộc bầu cử tới.",
+      "band": 6
+    },
+    {
+      "w": "policymaker",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "người hoạch định chính sách",
+      "ex": "Policymakers face difficult choices when resources are limited and public demands keep growing.",
+      "exVi": "Người hoạch định chính sách đối mặt với những lựa chọn khó khi nguồn lực hạn chế còn nhu cầu xã hội ngày càng tăng.",
+      "band": 6
+    },
+    {
+      "w": "impose a ban on",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "áp đặt lệnh cấm đối với",
+      "ex": "Several cities have decided to impose a ban on private cars in the historic centre.",
+      "exVi": "Một số thành phố đã quyết định áp đặt lệnh cấm xe cá nhân ở khu trung tâm lịch sử.",
+      "band": 6
+    },
+    {
+      "w": "government spending",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "chi tiêu của chính phủ",
+      "ex": "Rising government spending on healthcare reflects the needs of an ageing population.",
+      "exVi": "Chi tiêu của chính phủ cho y tế tăng phản ánh nhu cầu của dân số già hóa.",
+      "band": 6
+    },
+    {
+      "w": "allocate funds",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "phân bổ ngân quỹ",
+      "ex": "Councils must allocate funds carefully so that both urban and rural areas receive fair support.",
+      "exVi": "Các hội đồng phải phân bổ ngân quỹ cẩn trọng để cả thành thị và nông thôn đều được hỗ trợ công bằng.",
+      "band": 6
+    },
+    {
+      "w": "public opinion",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "dư luận",
+      "ex": "Public opinion can strongly influence whether a controversial policy is accepted or abandoned.",
+      "exVi": "Dư luận có thể ảnh hưởng mạnh đến việc một chính sách gây tranh cãi được chấp nhận hay bị bỏ.",
+      "band": 6
+    },
+    {
+      "w": "enforce",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "thực thi (luật)",
+      "ex": "Laws are meaningless unless the authorities are able to enforce them consistently and fairly.",
+      "exVi": "Luật pháp vô nghĩa nếu nhà chức trách không thể thực thi chúng một cách nhất quán và công bằng.",
+      "band": 6
+    },
+    {
+      "w": "welfare",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "phúc lợi",
+      "ex": "Critics claim that generous welfare may discourage some people from looking for work.",
+      "exVi": "Những người chỉ trích cho rằng phúc lợi hào phóng có thể khiến một số người không muốn tìm việc.",
+      "band": 6
+    },
+    {
+      "w": "a controversial policy",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "một chính sách gây tranh cãi",
+      "ex": "A controversial policy such as raising the retirement age often triggers protests across the country.",
+      "exVi": "Một chính sách gây tranh cãi như nâng tuổi nghỉ hưu thường làm dấy lên biểu tình khắp cả nước.",
+      "band": 6
+    },
+    {
+      "w": "subsidise",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "trợ cấp, bao cấp",
+      "ex": "Governments may subsidise public transport to make travel cheaper and reduce traffic congestion.",
+      "exVi": "Chính phủ có thể trợ cấp giao thông công cộng để việc đi lại rẻ hơn và giảm ùn tắc.",
+      "band": 6
+    },
+    {
+      "w": "bureaucracy",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "bộ máy quan liêu, thủ tục hành chính rườm rà",
+      "ex": "Excessive bureaucracy can discourage small businesses from applying for permits and expanding.",
+      "exVi": "Thủ tục hành chính rườm rà quá mức có thể khiến doanh nghiệp nhỏ ngại xin giấy phép và mở rộng.",
+      "band": 7
+    },
+    {
+      "w": "implement measures",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "thực hiện các biện pháp",
+      "ex": "It is vital to implement measures that protect vulnerable groups during an economic downturn.",
+      "exVi": "Điều quan trọng là thực hiện các biện pháp bảo vệ nhóm dễ tổn thương khi kinh tế suy thoái.",
+      "band": 7
+    },
+    {
+      "w": "allocate resources",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "phân bổ nguồn lực",
+      "ex": "Governments must allocate resources according to priority, not simply according to political pressure.",
+      "exVi": "Chính phủ phải phân bổ nguồn lực theo mức độ ưu tiên, không chỉ theo áp lực chính trị.",
+      "band": 7
+    },
+    {
+      "w": "accountable",
+      "pos": "adj",
+      "kind": "word",
+      "vi": "có trách nhiệm giải trình",
+      "ex": "Elected officials should be held accountable for decisions that affect millions of citizens.",
+      "exVi": "Các quan chức dân cử nên chịu trách nhiệm giải trình cho những quyết định ảnh hưởng đến hàng triệu công dân.",
+      "band": 7
+    },
+    {
+      "w": "transparency",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "sự minh bạch",
+      "ex": "Greater transparency in public spending helps to reduce corruption and rebuild trust in institutions.",
+      "exVi": "Minh bạch hơn trong chi tiêu công giúp giảm tham nhũng và xây lại niềm tin vào các thể chế.",
+      "band": 7
+    },
+    {
+      "w": "intervene in",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "can thiệp vào",
+      "ex": "Some economists believe the state should intervene in the housing market when prices become unaffordable.",
+      "exVi": "Một số nhà kinh tế cho rằng nhà nước nên can thiệp vào thị trường nhà ở khi giá vượt khả năng chi trả.",
+      "band": 7
+    },
+    {
+      "w": "a clear mandate",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "sự ủy nhiệm rõ ràng (từ cử tri)",
+      "ex": "A government with a clear mandate has more legitimacy to carry out major reforms.",
+      "exVi": "Một chính phủ có sự ủy nhiệm rõ ràng thì có tính chính danh hơn để thực hiện cải cách lớn.",
+      "band": 7
+    },
+    {
+      "w": "tighten regulations",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "siết chặt quy định",
+      "ex": "Authorities were forced to tighten regulations after several cases of food poisoning were reported.",
+      "exVi": "Nhà chức trách buộc phải siết chặt quy định sau khi có nhiều ca ngộ độc thực phẩm được báo cáo.",
+      "band": 7
+    },
+    {
+      "w": "a progressive tax system",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "hệ thống thuế lũy tiến",
+      "ex": "A progressive tax system asks wealthier citizens to contribute a larger share of their income.",
+      "exVi": "Hệ thống thuế lũy tiến yêu cầu công dân giàu hơn đóng góp phần thu nhập lớn hơn.",
+      "band": 7
+    },
+    {
+      "w": "public consultation",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "lấy ý kiến công chúng",
+      "ex": "Proper public consultation can prevent planning decisions that local residents strongly oppose.",
+      "exVi": "Việc lấy ý kiến công chúng đúng cách có thể tránh những quyết định quy hoạch mà người dân địa phương phản đối mạnh.",
+      "band": 7
+    },
+    {
+      "w": "political stability",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "sự ổn định chính trị",
+      "ex": "Political stability is a key factor in attracting long-term foreign investment.",
+      "exVi": "Ổn định chính trị là yếu tố then chốt để thu hút đầu tư nước ngoài dài hạn.",
+      "band": 7
+    },
+    {
+      "w": "devolve power to",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "trao quyền cho (cấp địa phương)",
+      "ex": "Some argue that central government should devolve power to regional councils to improve decision-making.",
+      "exVi": "Một số người cho rằng chính quyền trung ương nên trao quyền cho hội đồng vùng để ra quyết định tốt hơn.",
+      "band": 7
+    },
+    {
+      "w": "fiscal policy",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "chính sách tài khóa",
+      "ex": "Sound fiscal policy helps a country keep debt under control while still supporting growth.",
+      "exVi": "Chính sách tài khóa lành mạnh giúp quốc gia kiểm soát nợ mà vẫn hỗ trợ tăng trưởng.",
+      "band": 7
+    },
+    {
+      "w": "curb",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "kiềm chế, hạn chế",
+      "ex": "New taxes on sugary drinks were introduced in an attempt to curb rising obesity rates.",
+      "exVi": "Thuế mới đánh vào đồ uống có đường được áp dụng nhằm kiềm chế tỷ lệ béo phì gia tăng.",
+      "band": 7
+    },
+    {
+      "w": "take decisive action",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "hành động quyết liệt",
+      "ex": "Leaders must take decisive action before environmental damage becomes impossible to reverse.",
+      "exVi": "Các nhà lãnh đạo phải hành động quyết liệt trước khi thiệt hại môi trường không thể đảo ngược.",
+      "band": 7
+    },
+    {
+      "w": "civil liberties",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "các quyền tự do công dân",
+      "ex": "Surveillance measures may threaten civil liberties if they are not carefully limited by law.",
+      "exVi": "Các biện pháp giám sát có thể đe dọa quyền tự do công dân nếu không được pháp luật giới hạn cẩn thận.",
+      "band": 7
+    },
+    {
+      "w": "a social safety net",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "mạng lưới an sinh xã hội",
+      "ex": "A social safety net protects people from poverty when they lose their jobs or fall ill.",
+      "exVi": "Mạng lưới an sinh xã hội bảo vệ người dân khỏi nghèo đói khi mất việc hoặc đau ốm.",
+      "band": 7
+    },
+    {
+      "w": "red tape",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "thủ tục rườm rà",
+      "ex": "Cutting red tape would make it far easier for young entrepreneurs to start new businesses.",
+      "exVi": "Cắt giảm thủ tục rườm rà sẽ giúp doanh nhân trẻ khởi nghiệp dễ dàng hơn nhiều.",
+      "band": 7
+    },
+    {
+      "w": "the burden of taxation",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "gánh nặng thuế",
+      "ex": "The burden of taxation falls most heavily on middle-income families in several countries.",
+      "exVi": "Gánh nặng thuế đè nặng nhất lên các gia đình thu nhập trung bình ở một số nước.",
+      "band": 7
+    },
+    {
+      "w": "paternalistic",
+      "pos": "adj",
+      "kind": "word",
+      "vi": "gia trưởng, can thiệp như cha mẹ",
+      "ex": "Critics describe such laws as paternalistic because they limit what adults may choose for themselves.",
+      "exVi": "Người chỉ trích gọi những luật này là gia trưởng vì chúng hạn chế điều người lớn được tự chọn.",
+      "band": 8
+    },
+    {
+      "w": "political accountability",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "trách nhiệm giải trình chính trị",
+      "ex": "Without political accountability, public officials may be tempted to put personal interests first.",
+      "exVi": "Thiếu trách nhiệm giải trình chính trị, quan chức có thể bị cám dỗ đặt lợi ích cá nhân lên trước.",
+      "band": 8
+    },
+    {
+      "w": "fiscal prudence",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "sự thận trọng về tài khóa",
+      "ex": "Fiscal prudence in good years gives a government room to respond when a crisis arrives.",
+      "exVi": "Sự thận trọng về tài khóa trong những năm thuận lợi cho chính phủ dư địa ứng phó khi khủng hoảng ập đến.",
+      "band": 8
+    },
+    {
+      "w": "unintended consequences",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "hệ quả ngoài ý muốn",
+      "ex": "Well-meaning legislation can have unintended consequences that harm the very people it aims to help.",
+      "exVi": "Luật pháp xuất phát từ thiện ý vẫn có thể gây hệ quả ngoài ý muốn làm hại chính những người nó muốn giúp.",
+      "band": 8
+    },
+    {
+      "w": "a short-term fix",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "giải pháp tạm thời",
+      "ex": "Cash handouts may be a short-term fix, but they do not address the root causes of poverty.",
+      "exVi": "Trợ cấp tiền mặt có thể là giải pháp tạm thời nhưng không giải quyết nguyên nhân gốc của nghèo đói.",
+      "band": 8
+    },
+    {
+      "w": "strike a balance between",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "tìm sự cân bằng giữa",
+      "ex": "Governments must strike a balance between economic growth and the protection of the environment.",
+      "exVi": "Chính phủ phải tìm sự cân bằng giữa tăng trưởng kinh tế và bảo vệ môi trường.",
+      "band": 8
+    },
+    {
+      "w": "erode public trust",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "làm xói mòn niềm tin của công chúng",
+      "ex": "Repeated corruption scandals can erode public trust in democratic institutions.",
+      "exVi": "Các vụ bê bối tham nhũng lặp lại có thể làm xói mòn niềm tin của công chúng vào thể chế dân chủ.",
+      "band": 8
+    },
+    {
+      "w": "the rule of law",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "nhà nước pháp quyền",
+      "ex": "The rule of law ensures that no individual, however powerful, stands above the legal system.",
+      "exVi": "Nhà nước pháp quyền bảo đảm không ai, dù quyền lực đến đâu, đứng trên hệ thống pháp luật.",
+      "band": 8
+    },
+    {
+      "w": "a laissez-faire approach",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "cách tiếp cận để thị trường tự do vận hành",
+      "ex": "A laissez-faire approach may encourage innovation, yet it can also leave vulnerable workers unprotected.",
+      "exVi": "Cách tiếp cận để thị trường tự vận hành có thể khuyến khích đổi mới nhưng cũng có thể khiến người lao động yếu thế không được bảo vệ.",
+      "band": 8
+    }
+  ],
+  "ideas": [
+    {
+      "en": "Governments should invest heavily in public services, because a healthy and educated population benefits the whole economy in the long run.",
+      "vi": "Chính phủ nên đầu tư mạnh vào dịch vụ công, vì dân số khỏe mạnh và có học vấn mang lại lợi ích cho cả nền kinh tế về lâu dài."
+    },
+    {
+      "en": "On the other hand, high taxes needed to fund such services may discourage hard work and reduce the incentive for businesses to expand.",
+      "vi": "Mặt khác, mức thuế cao để tài trợ các dịch vụ đó có thể làm giảm động lực làm việc và việc mở rộng của doanh nghiệp."
+    },
+    {
+      "en": "Strict laws can protect citizens from harm, but they are only effective when they are enforced fairly and the public understands the reasons behind them.",
+      "vi": "Luật nghiêm giúp bảo vệ công dân khỏi tổn hại, nhưng chỉ hiệu quả khi được thực thi công bằng và người dân hiểu lý do."
+    },
+    {
+      "en": "Local authorities understand community needs better, yet central government is often better placed to guarantee equal standards across regions.",
+      "vi": "Chính quyền địa phương hiểu nhu cầu cộng đồng hơn, nhưng chính quyền trung ương thường bảo đảm tiêu chuẩn đồng đều giữa các vùng tốt hơn."
+    },
+    {
+      "en": "Transparency and public consultation make policies more legitimate, although they can slow down decisions that need to be made quickly.",
+      "vi": "Minh bạch và lấy ý kiến công chúng làm chính sách chính danh hơn, dù có thể làm chậm những quyết định cần nhanh."
+    }
+  ],
+  "openers": [
+    {
+      "en": "Well, I would say that the role of the government is quite a debatable topic, so let me explain my view.",
+      "vi": "À, tôi cho rằng vai trò của chính phủ khá đáng bàn, nên để tôi nói rõ quan điểm.",
+      "use": "speaking"
+    },
+    {
+      "en": "To be honest, I don't follow politics very closely, but I do think some policies affect our daily lives directly.",
+      "vi": "Thật lòng thì tôi không theo dõi chính trị sát sao, nhưng tôi nghĩ một số chính sách tác động trực tiếp đến đời sống hằng ngày.",
+      "use": "speaking"
+    },
+    {
+      "en": "That's an interesting question, and I think the answer depends on whether we focus on short-term or long-term benefits.",
+      "vi": "Đó là câu hỏi thú vị, và tôi nghĩ câu trả lời tùy vào việc ta nhìn lợi ích ngắn hạn hay dài hạn.",
+      "use": "speaking"
+    },
+    {
+      "en": "It is often argued that governments should take primary responsibility for solving this problem, but this view deserves careful examination.",
+      "vi": "Người ta thường cho rằng chính phủ nên chịu trách nhiệm chính để giải quyết vấn đề này, nhưng quan điểm đó cần được xem xét kỹ.",
+      "use": "writing"
+    },
+    {
+      "en": "Opinions differ as to whether the state should intervene directly or leave the matter to individuals and businesses.",
+      "vi": "Các ý kiến khác nhau về việc nhà nước nên can thiệp trực tiếp hay để cá nhân và doanh nghiệp tự giải quyết.",
+      "use": "writing"
+    },
+    {
+      "en": "While there are undeniable advantages to stronger regulation, it is equally important to consider its possible drawbacks.",
+      "vi": "Dù quy định chặt chẽ hơn có những lợi ích không thể phủ nhận, cũng cần xem xét những mặt hạn chế có thể có.",
+      "use": "writing"
+    }
+  ]
+}

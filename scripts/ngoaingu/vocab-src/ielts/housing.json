@@ -1,0 +1,469 @@
+{
+  "slug": "housing",
+  "title": {
+    "vi": "Nhà ở",
+    "en": "Housing"
+  },
+  "review": "draft",
+  "words": [
+    {
+      "w": "affordable housing",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "nhà ở giá phải chăng",
+      "ex": "Affordable housing is in short supply in cities where wages have not kept pace with prices.",
+      "exVi": "Nhà ở giá phải chăng khan hiếm ở các thành phố nơi lương không theo kịp giá.",
+      "band": 6
+    },
+    {
+      "w": "housing shortage",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "tình trạng thiếu nhà ở",
+      "ex": "A housing shortage pushes up rents and forces young people to stay with their parents.",
+      "exVi": "Thiếu nhà ở đẩy giá thuê lên và buộc người trẻ ở lại với cha mẹ.",
+      "band": 6
+    },
+    {
+      "w": "property prices",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "giá bất động sản",
+      "ex": "Rising property prices have made home ownership a distant dream for many graduates.",
+      "exVi": "Giá bất động sản tăng khiến việc sở hữu nhà trở thành giấc mơ xa vời với nhiều sinh viên mới ra trường.",
+      "band": 6
+    },
+    {
+      "w": "first-time buyer",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "người mua nhà lần đầu",
+      "ex": "A first-time buyer often needs a large deposit and a stable income.",
+      "exVi": "Người mua nhà lần đầu thường cần khoản đặt cọc lớn và thu nhập ổn định.",
+      "band": 7
+    },
+    {
+      "w": "get on the property ladder",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "bước chân vào thị trường nhà đất",
+      "ex": "Many young adults struggle to get on the property ladder without family help.",
+      "exVi": "Nhiều người trẻ khó bước chân vào thị trường nhà đất nếu không có gia đình giúp đỡ.",
+      "band": 8
+    },
+    {
+      "w": "take out a mortgage",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "vay thế chấp mua nhà",
+      "ex": "Most families have to take out a mortgage that lasts for decades.",
+      "exVi": "Hầu hết các gia đình phải vay thế chấp kéo dài nhiều thập kỷ.",
+      "band": 7
+    },
+    {
+      "w": "monthly rent",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "tiền thuê hàng tháng",
+      "ex": "High monthly rent leaves tenants with little money to save.",
+      "exVi": "Tiền thuê hàng tháng cao khiến người thuê còn ít tiền để tiết kiệm.",
+      "band": 6
+    },
+    {
+      "w": "tenant",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "người thuê nhà",
+      "ex": "A tenant should have clear legal protection against sudden eviction.",
+      "exVi": "Người thuê nhà nên được bảo vệ rõ ràng về mặt pháp lý trước việc bị đuổi đột ngột.",
+      "band": 6
+    },
+    {
+      "w": "landlord",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "chủ nhà",
+      "ex": "A good landlord responds quickly when repairs are needed.",
+      "exVi": "Một chủ nhà tốt phản hồi nhanh khi cần sửa chữa.",
+      "band": 6
+    },
+    {
+      "w": "rent control",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "kiểm soát giá thuê",
+      "ex": "Rent control may help tenants in the short term but discourage investment in new housing.",
+      "exVi": "Kiểm soát giá thuê có thể giúp người thuê ngắn hạn nhưng làm giảm đầu tư vào nhà mới.",
+      "band": 8
+    },
+    {
+      "w": "social housing",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "nhà ở xã hội",
+      "ex": "Social housing provides a safety net for families who cannot afford market rents.",
+      "exVi": "Nhà ở xã hội là lưới an toàn cho các gia đình không đủ khả năng trả giá thuê thị trường.",
+      "band": 7
+    },
+    {
+      "w": "homelessness",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "tình trạng vô gia cư",
+      "ex": "Homelessness is often the result of job loss, family breakdown or health problems.",
+      "exVi": "Vô gia cư thường là hệ quả của mất việc, tan vỡ gia đình hoặc vấn đề sức khoẻ.",
+      "band": 7
+    },
+    {
+      "w": "a roof over their head",
+      "pos": "noun",
+      "kind": "phrase",
+      "vi": "một mái nhà để che mưa nắng",
+      "ex": "Every citizen deserves a roof over their head, regardless of income.",
+      "exVi": "Mọi công dân đều xứng đáng có một mái nhà bất kể thu nhập.",
+      "band": 7
+    },
+    {
+      "w": "overcrowding",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "tình trạng quá đông đúc",
+      "ex": "Overcrowding in poor neighbourhoods can harm children's health and education.",
+      "exVi": "Quá đông đúc ở các khu nghèo có thể gây hại cho sức khoẻ và học tập của trẻ.",
+      "band": 7
+    },
+    {
+      "w": "urbanisation",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "đô thị hoá",
+      "ex": "Rapid urbanisation has put enormous pressure on housing in developing countries.",
+      "exVi": "Đô thị hoá nhanh đã gây áp lực rất lớn lên nhà ở ở các nước đang phát triển.",
+      "band": 7
+    },
+    {
+      "w": "rural-to-urban migration",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "di cư từ nông thôn ra thành thị",
+      "ex": "Rural-to-urban migration is driving up demand for apartments in big cities.",
+      "exVi": "Di cư từ nông thôn ra thành thị đang đẩy nhu cầu căn hộ ở các thành phố lớn lên cao.",
+      "band": 8
+    },
+    {
+      "w": "a high-rise building",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "toà nhà cao tầng",
+      "ex": "A high-rise building can house many families on a small plot of land.",
+      "exVi": "Một toà nhà cao tầng có thể chứa nhiều gia đình trên một mảnh đất nhỏ.",
+      "band": 6
+    },
+    {
+      "w": "apartment block",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "khu chung cư",
+      "ex": "An apartment block with shared facilities can foster a strong sense of community.",
+      "exVi": "Khu chung cư có tiện ích chung có thể nuôi dưỡng tinh thần cộng đồng mạnh.",
+      "band": 6
+    },
+    {
+      "w": "detached house",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "nhà riêng biệt",
+      "ex": "A detached house with a garden is attractive to families but costly to maintain.",
+      "exVi": "Nhà riêng có vườn hấp dẫn các gia đình nhưng tốn kém để bảo dưỡng.",
+      "band": 6
+    },
+    {
+      "w": "terraced house",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "nhà liền kề",
+      "ex": "A terraced house makes efficient use of space in crowded towns.",
+      "exVi": "Nhà liền kề tận dụng không gian hiệu quả ở các thị trấn đông đúc.",
+      "band": 7
+    },
+    {
+      "w": "suburb",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "vùng ngoại ô",
+      "ex": "Many families move to a suburb in search of more space and a quieter life.",
+      "exVi": "Nhiều gia đình chuyển ra vùng ngoại ô để tìm nhiều không gian hơn và cuộc sống yên tĩnh hơn.",
+      "band": 6
+    },
+    {
+      "w": "inner-city",
+      "pos": "adj",
+      "kind": "word",
+      "vi": "nội đô",
+      "ex": "Inner-city areas often have older buildings and limited green space.",
+      "exVi": "Các khu nội đô thường có nhà cũ và ít không gian xanh.",
+      "band": 7
+    },
+    {
+      "w": "a sense of community",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "tinh thần cộng đồng",
+      "ex": "A shared garden can create a sense of community among neighbours.",
+      "exVi": "Một khu vườn chung có thể tạo tinh thần cộng đồng giữa những người hàng xóm.",
+      "band": 6
+    },
+    {
+      "w": "living conditions",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "điều kiện sống",
+      "ex": "Poor living conditions are closely linked to illness and low school attendance.",
+      "exVi": "Điều kiện sống kém gắn liền với bệnh tật và tỷ lệ đi học thấp.",
+      "band": 6
+    },
+    {
+      "w": "slum",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "khu ổ chuột",
+      "ex": "Residents of a slum often lack access to clean water and sanitation.",
+      "exVi": "Cư dân khu ổ chuột thường thiếu nước sạch và vệ sinh.",
+      "band": 7
+    },
+    {
+      "w": "basic amenities",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "tiện ích cơ bản",
+      "ex": "Basic amenities such as electricity and running water should be guaranteed in new developments.",
+      "exVi": "Các tiện ích cơ bản như điện và nước sinh hoạt cần được đảm bảo ở các khu mới.",
+      "band": 7
+    },
+    {
+      "w": "urban regeneration",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "tái thiết đô thị",
+      "ex": "Urban regeneration can bring new life to neglected districts if residents are consulted.",
+      "exVi": "Tái thiết đô thị có thể mang sức sống mới cho khu bị bỏ quên nếu hỏi ý kiến cư dân.",
+      "band": 8
+    },
+    {
+      "w": "gentrification",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "quá trình nâng cấp khu dân cư làm giá tăng",
+      "ex": "Gentrification often pushes long-term residents out of the neighbourhoods they grew up in.",
+      "exVi": "Quá trình nâng cấp khu dân cư làm giá tăng thường đẩy cư dân lâu năm ra khỏi nơi họ lớn lên.",
+      "band": 8
+    },
+    {
+      "w": "property developer",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "nhà phát triển bất động sản",
+      "ex": "A property developer may prefer luxury flats because they bring higher profits.",
+      "exVi": "Nhà phát triển bất động sản có thể thích căn hộ cao cấp vì lợi nhuận cao hơn.",
+      "band": 7
+    },
+    {
+      "w": "planning permission",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "giấy phép xây dựng",
+      "ex": "Slow planning permission procedures can delay new housing projects for years.",
+      "exVi": "Thủ tục cấp phép xây dựng chậm có thể trì hoãn các dự án nhà ở nhiều năm.",
+      "band": 8
+    },
+    {
+      "w": "build on green belt land",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "xây dựng trên đất vành đai xanh",
+      "ex": "Critics oppose plans to build on green belt land because it destroys valuable open space.",
+      "exVi": "Người phản đối chống lại kế hoạch xây dựng trên đất vành đai xanh vì nó phá huỷ không gian mở quý giá.",
+      "band": 8
+    },
+    {
+      "w": "green spaces",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "không gian xanh",
+      "ex": "Green spaces in residential areas improve both physical and mental wellbeing.",
+      "exVi": "Không gian xanh trong khu dân cư cải thiện cả sức khoẻ thể chất lẫn tinh thần.",
+      "band": 6
+    },
+    {
+      "w": "energy-efficient homes",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "nhà tiết kiệm năng lượng",
+      "ex": "Energy-efficient homes cost less to heat and reduce carbon emissions.",
+      "exVi": "Nhà tiết kiệm năng lượng tốn ít chi phí sưởi hơn và giảm phát thải carbon.",
+      "band": 7
+    },
+    {
+      "w": "insulation",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "vật liệu cách nhiệt",
+      "ex": "Better insulation can reduce heating bills dramatically in cold climates.",
+      "exVi": "Cách nhiệt tốt hơn có thể giảm đáng kể hoá đơn sưởi ở vùng khí hậu lạnh.",
+      "band": 7
+    },
+    {
+      "w": "solar panels",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "tấm pin mặt trời",
+      "ex": "Solar panels on rooftops allow families to generate their own electricity.",
+      "exVi": "Tấm pin mặt trời trên mái cho phép các gia đình tự sản xuất điện.",
+      "band": 6
+    },
+    {
+      "w": "offer incentives",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "đưa ra ưu đãi",
+      "ex": "Governments can offer incentives to builders who construct low-cost homes.",
+      "exVi": "Chính phủ có thể đưa ra ưu đãi cho nhà thầu xây nhà giá rẻ.",
+      "band": 7
+    },
+    {
+      "w": "subsidise",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "trợ cấp",
+      "ex": "Some governments subsidise rents for families on very low incomes.",
+      "exVi": "Một số chính phủ trợ cấp tiền thuê cho các gia đình thu nhập rất thấp.",
+      "band": 7
+    },
+    {
+      "w": "a housing bubble",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "bong bóng nhà đất",
+      "ex": "A housing bubble can burst suddenly and leave homeowners in debt.",
+      "exVi": "Bong bóng nhà đất có thể vỡ đột ngột và khiến chủ nhà mắc nợ.",
+      "band": 8
+    },
+    {
+      "w": "speculation",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "sự đầu cơ",
+      "ex": "Property speculation can inflate prices beyond what local people can afford.",
+      "exVi": "Đầu cơ bất động sản có thể thổi giá vượt quá khả năng của người dân địa phương.",
+      "band": 8
+    },
+    {
+      "w": "an extended family",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "gia đình nhiều thế hệ",
+      "ex": "In many Asian cultures, an extended family often lives under the same roof.",
+      "exVi": "Ở nhiều nền văn hoá châu Á, gia đình nhiều thế hệ thường sống chung một mái nhà.",
+      "band": 6
+    },
+    {
+      "w": "live independently",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "sống tự lập",
+      "ex": "Young people want to live independently, but high rents make this difficult.",
+      "exVi": "Người trẻ muốn sống tự lập nhưng giá thuê cao khiến điều đó khó khăn.",
+      "band": 6
+    },
+    {
+      "w": "share accommodation",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "ở ghép",
+      "ex": "Students often share accommodation to cut the cost of living in the city.",
+      "exVi": "Sinh viên thường ở ghép để giảm chi phí sinh hoạt ở thành phố.",
+      "band": 6
+    },
+    {
+      "w": "tackle the housing crisis",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "giải quyết khủng hoảng nhà ở",
+      "ex": "Building more homes is only one way to tackle the housing crisis.",
+      "exVi": "Xây thêm nhà chỉ là một cách để giải quyết khủng hoảng nhà ở.",
+      "band": 8
+    },
+    {
+      "w": "places a strain on",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "gây áp lực lên",
+      "ex": "A growing population places a strain on schools, hospitals and housing alike.",
+      "exVi": "Dân số tăng gây áp lực lên trường học, bệnh viện và nhà ở như nhau.",
+      "band": 7
+    },
+    {
+      "w": "well-connected",
+      "pos": "adj",
+      "kind": "word",
+      "vi": "kết nối thuận tiện",
+      "ex": "A well-connected neighbourhood with good transport links is attractive to commuters.",
+      "exVi": "Khu phố kết nối thuận tiện với giao thông tốt hấp dẫn người đi làm.",
+      "band": 7
+    }
+  ],
+  "ideas": [
+    {
+      "en": "Governments should build more social housing, but they also need to make sure that new homes are well connected to jobs and transport.",
+      "vi": "Chính phủ nên xây thêm nhà ở xã hội nhưng cần bảo đảm nhà mới kết nối tốt với việc làm và giao thông."
+    },
+    {
+      "en": "Rent control protects tenants in the short run, although it can reduce the supply of rental properties over time.",
+      "vi": "Kiểm soát giá thuê bảo vệ người thuê ngắn hạn nhưng có thể làm giảm nguồn cung nhà cho thuê về sau."
+    },
+    {
+      "en": "High-rise buildings use land efficiently, yet some residents miss the privacy and space of a house.",
+      "vi": "Nhà cao tầng dùng đất hiệu quả nhưng một số cư dân tiếc sự riêng tư và không gian của nhà riêng."
+    },
+    {
+      "en": "Building on green land may ease the shortage, but it comes at a cost to the environment and quality of life.",
+      "vi": "Xây trên đất xanh có thể giảm thiếu hụt nhưng phải trả giá bằng môi trường và chất lượng sống."
+    },
+    {
+      "en": "Home ownership gives families security, but renting offers flexibility that suits mobile workers.",
+      "vi": "Sở hữu nhà mang lại sự an toàn cho gia đình nhưng thuê nhà linh hoạt hơn, hợp với người hay di chuyển."
+    }
+  ],
+  "openers": [
+    {
+      "en": "Well, I live in a flat in the city centre, which is small but very convenient for work.",
+      "vi": "À, tôi sống trong căn hộ ở trung tâm, nhỏ nhưng rất tiện đi làm.",
+      "use": "speaking"
+    },
+    {
+      "en": "To be honest, I'd love to own a house with a garden one day, but prices are quite high.",
+      "vi": "Thật lòng tôi muốn có nhà có vườn một ngày nào đó, nhưng giá khá cao.",
+      "use": "speaking"
+    },
+    {
+      "en": "In my neighbourhood, most people know each other, so there's a real sense of community.",
+      "vi": "Ở khu tôi, hầu hết mọi người quen nhau nên có tinh thần cộng đồng thật sự.",
+      "use": "speaking"
+    },
+    {
+      "en": "In many countries, soaring property prices have made it increasingly difficult for young people to buy a home.",
+      "vi": "Ở nhiều nước, giá nhà tăng vọt khiến người trẻ ngày càng khó mua nhà.",
+      "use": "writing"
+    },
+    {
+      "en": "There is no single solution to the housing shortage, and a combination of measures is likely to be needed.",
+      "vi": "Không có giải pháp duy nhất cho thiếu nhà ở và có lẽ cần kết hợp nhiều biện pháp.",
+      "use": "writing"
+    },
+    {
+      "en": "This essay will outline the main causes of the problem and suggest realistic ways to address it.",
+      "vi": "Bài viết sẽ nêu các nguyên nhân chính của vấn đề và đề xuất cách giải quyết thực tế.",
+      "use": "writing"
+    }
+  ]
+}

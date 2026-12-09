@@ -1,0 +1,478 @@
+{
+  "slug": "media",
+  "title": {
+    "vi": "Truyền thông",
+    "en": "Media"
+  },
+  "review": "draft",
+  "words": [
+    {
+      "w": "mass media",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "truyền thông đại chúng",
+      "ex": "The mass media shapes public opinion more than most people realise.",
+      "exVi": "Truyền thông đại chúng định hình dư luận nhiều hơn phần lớn mọi người nhận ra.",
+      "band": 6
+    },
+    {
+      "w": "social media platform",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "nền tảng mạng xã hội",
+      "ex": "A social media platform can spread news within minutes, whether it is accurate or not.",
+      "exVi": "Một nền tảng mạng xã hội có thể lan truyền tin tức chỉ trong vài phút, dù chính xác hay không.",
+      "band": 6
+    },
+    {
+      "w": "news outlet",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "cơ quan báo chí",
+      "ex": "A reliable news outlet checks its sources before publishing a story.",
+      "exVi": "Một cơ quan báo chí đáng tin cậy kiểm tra nguồn tin trước khi đăng bài.",
+      "band": 7
+    },
+    {
+      "w": "breaking news",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "tin nóng",
+      "ex": "Breaking news alerts on phones keep people informed but also add to anxiety.",
+      "exVi": "Thông báo tin nóng trên điện thoại giúp mọi người nắm tin nhưng cũng làm tăng lo âu.",
+      "band": 6
+    },
+    {
+      "w": "spread misinformation",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "lan truyền thông tin sai lệch",
+      "ex": "Anonymous accounts can spread misinformation faster than fact-checkers can respond.",
+      "exVi": "Các tài khoản ẩn danh có thể lan truyền thông tin sai lệch nhanh hơn khả năng phản hồi của người kiểm chứng.",
+      "band": 7
+    },
+    {
+      "w": "fake news",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "tin giả",
+      "ex": "Fake news undermines trust in genuine journalism.",
+      "exVi": "Tin giả làm suy giảm niềm tin vào báo chí chân chính.",
+      "band": 6
+    },
+    {
+      "w": "fact-check",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "kiểm chứng thông tin",
+      "ex": "Readers should fact-check shocking headlines before sharing them.",
+      "exVi": "Độc giả nên kiểm chứng các tiêu đề giật gân trước khi chia sẻ.",
+      "band": 7
+    },
+    {
+      "w": "biased reporting",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "đưa tin thiên lệch",
+      "ex": "Biased reporting makes it difficult for audiences to form balanced opinions.",
+      "exVi": "Đưa tin thiên lệch khiến khán giả khó hình thành ý kiến cân bằng.",
+      "band": 7
+    },
+    {
+      "w": "sensationalism",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "chủ nghĩa giật gân",
+      "ex": "Sensationalism in tabloids often puts clicks before accuracy.",
+      "exVi": "Sự giật gân trên báo lá cải thường đặt lượt xem trước sự chính xác.",
+      "band": 8
+    },
+    {
+      "w": "a hidden agenda",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "mục đích ngầm",
+      "ex": "Some media owners have a hidden agenda that influences how stories are told.",
+      "exVi": "Một số chủ sở hữu truyền thông có mục đích ngầm ảnh hưởng đến cách đưa tin.",
+      "band": 8
+    },
+    {
+      "w": "freedom of the press",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "tự do báo chí",
+      "ex": "Freedom of the press is essential for holding governments accountable.",
+      "exVi": "Tự do báo chí rất cần thiết để buộc chính phủ chịu trách nhiệm giải trình.",
+      "band": 7
+    },
+    {
+      "w": "hold those in power accountable",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "buộc người nắm quyền chịu trách nhiệm",
+      "ex": "Investigative journalism can hold those in power accountable for their decisions.",
+      "exVi": "Báo chí điều tra có thể buộc những người nắm quyền chịu trách nhiệm về quyết định của họ.",
+      "band": 8
+    },
+    {
+      "w": "investigative journalism",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "báo chí điều tra",
+      "ex": "Investigative journalism is expensive, which is why many outlets are cutting it back.",
+      "exVi": "Báo chí điều tra rất tốn kém, nên nhiều cơ quan báo đang cắt giảm.",
+      "band": 7
+    },
+    {
+      "w": "raise public awareness",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "nâng cao nhận thức cộng đồng",
+      "ex": "Documentaries can raise public awareness of issues such as plastic pollution.",
+      "exVi": "Phim tài liệu có thể nâng cao nhận thức cộng đồng về các vấn đề như ô nhiễm nhựa.",
+      "band": 6
+    },
+    {
+      "w": "shape public opinion",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "định hình dư luận",
+      "ex": "Television advertising can shape public opinion during election campaigns.",
+      "exVi": "Quảng cáo truyền hình có thể định hình dư luận trong các chiến dịch bầu cử.",
+      "band": 7
+    },
+    {
+      "w": "a wide audience",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "đông đảo khán giả",
+      "ex": "Online video allows small creators to reach a wide audience at little cost.",
+      "exVi": "Video trực tuyến cho phép người sáng tạo nhỏ tiếp cận đông đảo khán giả với chi phí thấp.",
+      "band": 6
+    },
+    {
+      "w": "target audience",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "đối tượng khán giả mục tiêu",
+      "ex": "Advertisers design campaigns around the interests of their target audience.",
+      "exVi": "Các nhà quảng cáo thiết kế chiến dịch xoay quanh sở thích của đối tượng mục tiêu.",
+      "band": 6
+    },
+    {
+      "w": "influencer",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "người có sức ảnh hưởng",
+      "ex": "An influencer may promote products without clearly telling followers it is paid.",
+      "exVi": "Một người có sức ảnh hưởng có thể quảng bá sản phẩm mà không nói rõ với người theo dõi là được trả tiền.",
+      "band": 7
+    },
+    {
+      "w": "go viral",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "lan truyền chóng mặt",
+      "ex": "A short video can go viral overnight and change someone's life.",
+      "exVi": "Một video ngắn có thể lan truyền chóng mặt qua đêm và thay đổi cuộc đời một người.",
+      "band": 7
+    },
+    {
+      "w": "clickbait",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "tiêu đề câu view",
+      "ex": "Clickbait headlines exploit curiosity without delivering real information.",
+      "exVi": "Tiêu đề câu view khai thác sự tò mò mà không mang lại thông tin thật sự.",
+      "band": 7
+    },
+    {
+      "w": "an echo chamber",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "buồng vang (chỉ nhận ý kiến giống mình)",
+      "ex": "Algorithms can trap users in an echo chamber where they only see familiar views.",
+      "exVi": "Thuật toán có thể nhốt người dùng trong buồng vang nơi họ chỉ thấy các quan điểm quen thuộc.",
+      "band": 8
+    },
+    {
+      "w": "media literacy",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "năng lực hiểu biết truyền thông",
+      "ex": "Schools should teach media literacy so that students can judge sources critically.",
+      "exVi": "Trường học nên dạy năng lực hiểu biết truyền thông để học sinh đánh giá nguồn tin một cách phản biện.",
+      "band": 8
+    },
+    {
+      "w": "rely on",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "dựa vào",
+      "ex": "Many young adults rely on social media rather than newspapers for daily news.",
+      "exVi": "Nhiều người trẻ dựa vào mạng xã hội hơn là báo giấy để theo dõi tin hằng ngày.",
+      "band": 6
+    },
+    {
+      "w": "traditional media",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "truyền thông truyền thống",
+      "ex": "Traditional media has lost readers as audiences move to digital platforms.",
+      "exVi": "Truyền thông truyền thống mất độc giả khi khán giả chuyển sang nền tảng số.",
+      "band": 6
+    },
+    {
+      "w": "a decline in readership",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "sự sụt giảm lượng độc giả",
+      "ex": "A decline in readership has forced many local newspapers to close.",
+      "exVi": "Sự sụt giảm lượng độc giả đã buộc nhiều tờ báo địa phương phải đóng cửa.",
+      "band": 8
+    },
+    {
+      "w": "subscription model",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "mô hình đăng ký trả phí",
+      "ex": "A subscription model helps quality outlets reduce their dependence on advertising.",
+      "exVi": "Mô hình đăng ký trả phí giúp các cơ quan báo chất lượng giảm phụ thuộc vào quảng cáo.",
+      "band": 7
+    },
+    {
+      "w": "advertising revenue",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "doanh thu quảng cáo",
+      "ex": "Falling advertising revenue has weakened the finances of many publishers.",
+      "exVi": "Doanh thu quảng cáo giảm đã làm suy yếu tài chính của nhiều nhà xuất bản.",
+      "band": 7
+    },
+    {
+      "w": "censorship",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "sự kiểm duyệt",
+      "ex": "Censorship may protect children, but it can also limit legitimate debate.",
+      "exVi": "Kiểm duyệt có thể bảo vệ trẻ em, nhưng cũng có thể hạn chế tranh luận chính đáng.",
+      "band": 7
+    },
+    {
+      "w": "invade the privacy of",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "xâm phạm quyền riêng tư",
+      "ex": "Tabloids that invade the privacy of celebrities rarely serve the public interest.",
+      "exVi": "Báo lá cải xâm phạm quyền riêng tư của người nổi tiếng hiếm khi phục vụ lợi ích công.",
+      "band": 7
+    },
+    {
+      "w": "in the public interest",
+      "pos": "collocation",
+      "kind": "phrase",
+      "vi": "vì lợi ích công cộng",
+      "ex": "Publishing the report was justified because it was in the public interest.",
+      "exVi": "Việc đăng báo cáo là chính đáng vì nó vì lợi ích công cộng.",
+      "band": 8
+    },
+    {
+      "w": "the paparazzi",
+      "pos": "noun",
+      "kind": "phrase",
+      "vi": "thợ săn ảnh người nổi tiếng",
+      "ex": "The paparazzi often follow public figures even during private moments.",
+      "exVi": "Các thợ săn ảnh thường theo dõi người nổi tiếng ngay cả trong những khoảnh khắc riêng tư.",
+      "band": 8
+    },
+    {
+      "w": "celebrity culture",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "văn hoá người nổi tiếng",
+      "ex": "Celebrity culture can give young people unrealistic ideas about success.",
+      "exVi": "Văn hoá người nổi tiếng có thể gieo vào giới trẻ những ý niệm phi thực tế về thành công.",
+      "band": 7
+    },
+    {
+      "w": "cyberbullying",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "bắt nạt trên mạng",
+      "ex": "Cyberbullying can follow teenagers home and make it difficult to escape harassment.",
+      "exVi": "Bắt nạt trên mạng có thể theo thiếu niên về tận nhà và khó thoát khỏi sự quấy rối.",
+      "band": 6
+    },
+    {
+      "w": "exposure to violence",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "tiếp xúc với bạo lực",
+      "ex": "Constant exposure to violence on screen may make children less sensitive to it.",
+      "exVi": "Việc liên tục tiếp xúc với bạo lực trên màn hình có thể khiến trẻ bớt nhạy cảm với nó.",
+      "band": 7
+    },
+    {
+      "w": "parental controls",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "kiểm soát của phụ huynh",
+      "ex": "Parental controls help families limit what young children can watch online.",
+      "exVi": "Công cụ kiểm soát của phụ huynh giúp gia đình giới hạn nội dung trẻ nhỏ xem trên mạng.",
+      "band": 6
+    },
+    {
+      "w": "screen time",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "thời gian sử dụng màn hình",
+      "ex": "Excessive screen time is linked to poor sleep among teenagers.",
+      "exVi": "Thời gian dùng màn hình quá mức liên quan đến giấc ngủ kém ở thanh thiếu niên.",
+      "band": 6
+    },
+    {
+      "w": "source of entertainment",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "nguồn giải trí",
+      "ex": "Television remains a major source of entertainment for older generations.",
+      "exVi": "Truyền hình vẫn là nguồn giải trí chính của thế hệ lớn tuổi.",
+      "band": 6
+    },
+    {
+      "w": "keep up with current affairs",
+      "pos": "collocation",
+      "kind": "collocation",
+      "vi": "theo kịp thời sự",
+      "ex": "It is important for citizens to keep up with current affairs in order to vote wisely.",
+      "exVi": "Công dân cần theo kịp thời sự để bỏ phiếu một cách sáng suốt.",
+      "band": 7
+    },
+    {
+      "w": "a reliable source",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "nguồn tin đáng tin cậy",
+      "ex": "Always cite a reliable source when you present statistics in an essay.",
+      "exVi": "Luôn dẫn một nguồn tin đáng tin cậy khi đưa số liệu thống kê vào bài luận.",
+      "band": 6
+    },
+    {
+      "w": "objective",
+      "pos": "adj",
+      "kind": "word",
+      "vi": "khách quan",
+      "ex": "It is difficult for any journalist to remain fully objective on political issues.",
+      "exVi": "Rất khó để nhà báo nào hoàn toàn khách quan về các vấn đề chính trị.",
+      "band": 6
+    },
+    {
+      "w": "manipulate",
+      "pos": "verb",
+      "kind": "word",
+      "vi": "thao túng",
+      "ex": "Political parties may manipulate images to present their leaders more favourably.",
+      "exVi": "Các đảng chính trị có thể thao túng hình ảnh để thể hiện lãnh đạo của họ tốt đẹp hơn.",
+      "band": 7
+    },
+    {
+      "w": "propaganda",
+      "pos": "noun",
+      "kind": "word",
+      "vi": "tuyên truyền",
+      "ex": "State-controlled channels sometimes broadcast propaganda disguised as news.",
+      "exVi": "Các kênh do nhà nước kiểm soát đôi khi phát tuyên truyền được ngụy trang thành tin tức.",
+      "band": 8
+    },
+    {
+      "w": "the digital divide",
+      "pos": "noun",
+      "kind": "phrase",
+      "vi": "khoảng cách số",
+      "ex": "The digital divide means that people without internet access miss out on vital information.",
+      "exVi": "Khoảng cách số khiến những người không có internet bỏ lỡ thông tin thiết yếu.",
+      "band": 8
+    },
+    {
+      "w": "instant access to information",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "truy cập thông tin tức thì",
+      "ex": "Smartphones give users instant access to information on almost any subject.",
+      "exVi": "Điện thoại thông minh cho người dùng truy cập thông tin tức thì về hầu như mọi chủ đề.",
+      "band": 7
+    },
+    {
+      "w": "information overload",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "quá tải thông tin",
+      "ex": "Information overload can leave people feeling exhausted and unable to focus.",
+      "exVi": "Quá tải thông tin có thể khiến mọi người kiệt sức và không thể tập trung.",
+      "band": 8
+    },
+    {
+      "w": "a positive role model",
+      "pos": "noun",
+      "kind": "collocation",
+      "vi": "tấm gương tích cực",
+      "ex": "Athletes who speak out about mental health can be a positive role model for fans.",
+      "exVi": "Các vận động viên lên tiếng về sức khoẻ tâm thần có thể là tấm gương tích cực cho người hâm mộ.",
+      "band": 6
+    }
+  ],
+  "ideas": [
+    {
+      "en": "Social media gives ordinary people a voice, but it also allows false claims to spread faster than corrections.",
+      "vi": "Mạng xã hội cho người bình thường tiếng nói nhưng cũng để tin sai lan nhanh hơn lời đính chính."
+    },
+    {
+      "en": "Independent journalism is vital for democracy, yet it struggles to survive financially in the digital age.",
+      "vi": "Báo chí độc lập rất quan trọng cho dân chủ nhưng khó tồn tại về tài chính trong thời đại số."
+    },
+    {
+      "en": "Governments could regulate online content to protect children, although strict rules risk limiting free speech.",
+      "vi": "Chính phủ có thể quản lý nội dung mạng để bảo vệ trẻ em, dù quy định chặt có nguy cơ hạn chế tự do ngôn luận."
+    },
+    {
+      "en": "Teaching media literacy in schools is a more sustainable solution than banning platforms outright.",
+      "vi": "Dạy hiểu biết truyền thông ở trường là giải pháp bền vững hơn việc cấm hẳn các nền tảng."
+    },
+    {
+      "en": "Advertising funds free content, but it can encourage unhealthy consumer habits, especially among the young.",
+      "vi": "Quảng cáo tài trợ nội dung miễn phí nhưng có thể khuyến khích thói quen tiêu dùng thiếu lành mạnh, nhất là ở giới trẻ."
+    }
+  ],
+  "openers": [
+    {
+      "en": "Well, I mostly get my news from my phone, usually through social media or short video clips.",
+      "vi": "À, tôi chủ yếu xem tin trên điện thoại, thường qua mạng xã hội hoặc video ngắn.",
+      "use": "speaking"
+    },
+    {
+      "en": "To be honest, I don't watch much television these days because I find online content more flexible.",
+      "vi": "Thật lòng thì dạo này tôi ít xem tivi vì thấy nội dung trực tuyến linh hoạt hơn.",
+      "use": "speaking"
+    },
+    {
+      "en": "I suppose it depends on the person, but in my experience young people are heavily influenced by the media.",
+      "vi": "Tôi nghĩ tuỳ người, nhưng theo kinh nghiệm của tôi giới trẻ bị truyền thông ảnh hưởng rất nhiều.",
+      "use": "speaking"
+    },
+    {
+      "en": "Nowadays, the media plays a central role in how people form opinions about world events.",
+      "vi": "Ngày nay, truyền thông đóng vai trò trung tâm trong cách mọi người hình thành quan điểm về sự kiện thế giới.",
+      "use": "writing"
+    },
+    {
+      "en": "There is an ongoing debate about whether social media does more harm than good to society.",
+      "vi": "Đang có tranh luận về việc mạng xã hội gây hại nhiều hơn lợi cho xã hội hay không.",
+      "use": "writing"
+    },
+    {
+      "en": "This essay will argue that, although the media has drawbacks, its benefits are greater when it is properly regulated.",
+      "vi": "Bài viết này sẽ lập luận rằng dù truyền thông có nhược điểm, lợi ích lớn hơn khi được quản lý đúng cách.",
+      "use": "writing"
+    }
+  ]
+}

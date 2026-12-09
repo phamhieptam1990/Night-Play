@@ -6,7 +6,7 @@
    (dùng POST thay PUT vì adapter app.js/server.js/worker chỉ đọc body của POST)
    Chỉ nhận khoá "ng-*" trong danh sách trắng, mỗi giá trị là CHUỖI JSON hợp lệ; tổng ≤ 200 KB. Chỉ tài khoản đăng nhập (NG_FREE=on). */
 const MAX = 200 * 1024;
-const KEYS = /^ng-(notebook|notebook-del|progress|sit|plan|activity|streak|goal|badges|stats)$/;   // thêm khoá mới ở đây + SYNC_KEYS trong js/retention/sync-merge.js
+const KEYS = /^ng-(notebook|notebook-del|progress|sit|plan|activity|streak|goal|badges|stats|decks)$/;   // thêm khoá mới ở đây + SYNC_KEYS trong js/retention/sync-merge.js
 
 function clean(data) {
   if (!data || typeof data !== "object" || Array.isArray(data)) return null;

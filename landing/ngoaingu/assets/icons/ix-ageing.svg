@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img"><defs>
+<linearGradient id="bix-ageing" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86E8AC"/><stop offset="1" stop-color="#22B866"/></linearGradient>
+<linearGradient id="wix-ageing" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9E4FF"/></linearGradient>
+<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE66D"/><stop offset="1" stop-color="#FFB020"/></linearGradient>
+</defs>
+<rect x="4" y="8" width="56" height="52" rx="18" fill="#22B866" opacity=".55"/>
+<rect x="4" y="4" width="56" height="52" rx="18" fill="url(#bix-ageing)"/>
+<ellipse cx="26" cy="13" rx="17" ry="6.500" fill="#fff" opacity=".38"/>
+<g transform="translate(0 2.500)"><path d="M20 12h24M20 52h24" stroke="rgba(0,0,0,.18)" stroke-width="4" stroke-linecap="round"/><path d="M22 14h20c0 9-6 14-10 18 4 4 10 9 10 18H22c0-9 6-14 10-18-4-4-10-9-10-18z" fill="rgba(0,0,0,.18)"/></g>
+<g><path d="M20 12h24M20 52h24" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M22 14h20c0 9-6 14-10 18 4 4 10 9 10 18H22c0-9 6-14 10-18-4-4-10-9-10-18z" fill="url(#wix-ageing)"/></g>
+</svg>
