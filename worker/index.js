@@ -9,7 +9,7 @@ async function load() {
   catch (e) { loadErr = e; console.error("API load error:", e && e.message); }
 }
 const WANT = ["DATABASE_URL", "TOKEN_SECRET", "SEPAY_API_KEY", "BANK_BIN", "BANK_ACCOUNT", "BANK_ACCOUNT_NAME", "BANK_NAME", "ADMIN_KEY", "ORDER_TTL_MIN"];
-const JSON_H = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" };
+const JSON_H = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "Referrer-Policy": "no-referrer", "X-Content-Type-Options": "nosniff" };
 
 export default {
   async fetch(request, env, ctx) {

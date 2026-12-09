@@ -14,6 +14,7 @@
 "use strict";
 const crypto = require("crypto");
 const db = require("./db");
+const guard = require("./api-guard");
 
 /* ===== CẤU HÌNH (biến môi trường) ===== */
 const env = (k, d) => (process.env[k] !== undefined && process.env[k] !== "" ? process.env[k] : d);
@@ -1208,6 +1209,8 @@ require("./parent-pw")({ route, out, db, limited, ipHash, sendMail, hmac, safeEq
 require("./ng-codes")({ route, out, limited, hmac, ipHash, adminGuard, noTable, db, readToken, bearerOf, deviceVerdict, issueToken, parsePub, jwkKid, ngai });   // mã sự kiện cấp phút AI Ngoại Ngữ (admin tạo, người học nhập ở khung chat)
 const events = require("./events")({ route, out, limited, hmac, safeEq, ipHash, adminGuard, noTable, b64u, db });
 async function handle({ method, pathname, query = new URLSearchParams(), headers = {}, bodyText = "", ip = "" }) {
+  const blocked = guard.check({ method, pathname, headers });   // chắn công cụ cào / gọi chéo site (server/guard.js)
+  if (blocked) return out(403, { error: "forbidden" });
   headers = { ...headers, "x-np-method": method, "x-np-path": pathname };   // ghi đè sau khi sao chép: client không giả được
   if (method === "GET" && query.get("event")) {   // /api/pro/<game>.js?event=<token>: giao mã giao diện đã lọc, không qua đường Night Pass
     const em = /^\/api\/pro\/([a-z0-9-]+)\.js$/.exec(pathname);
