@@ -1,0 +1,79 @@
+/* Khung HTML chung cho trang nội dung SEO (giới thiệu sản phẩm, bài viết): đầu trang, chân trang, thẻ meta, JSON-LD. */
+"use strict";
+const SITE = "https://nightplay.vn";
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const NAV = {
+  vi: [["/play/", "Game"], ["/hoc/", "Học Vui"], ["/ngoaingu/", "Ngoại Ngữ"], ["/san-pham/", "Sản phẩm"], ["/bai-viet/", "Bài viết"]],
+  en: [["/play/", "Games"], ["/en/hoc/", "Học Vui"], ["/en/ngoaingu/", "Languages"], ["/en/products/", "Products"]],
+};
+const FOOT = {
+  vi: [["/popplay/", "Pop Play"], ["/cozyplay/", "Night Play"], ["/hoc/", "Học Vui"], ["/ngoaingu/", "Ngoại Ngữ"], ["/san-pham/", "Giới thiệu sản phẩm"], ["/bai-viet/", "Bài viết"], ["/subscribe.html", "Night Pass"], ["/privacy.html", "Chính sách bảo mật"], ["/terms.html", "Điều khoản sử dụng"], ["mailto:support@nightplay.vn", "Liên hệ: support@nightplay.vn"]],
+  en: [["/popplay/", "Pop Play"], ["/cozyplay/", "Night Play"], ["/en/hoc/", "Học Vui"], ["/en/ngoaingu/", "Languages"], ["/en/products/", "Products"], ["/subscribe.html", "Night Pass"], ["/privacy.html", "Privacy"], ["/terms.html", "Terms"], ["mailto:support@nightplay.vn", "support@nightplay.vn"]],
+};
+function page(o) {
+  const lang = o.lang || "vi", url = SITE + o.path, img = SITE + (o.img || "/lp/img/og.png");
+  const alt = o.alt ? o.alt.map((a) => `<link rel="alternate" hreflang="${a[0]}" href="${SITE + a[1]}">`).join("\n") : "";
+  const links = NAV[lang].map((l) => `<a href="${l[0]}">${l[1]}</a>`).join("");
+  const foot = FOOT[lang].map((l) => `<a href="${l[0]}">${l[1]}</a>`).join("");
+  return `<!doctype html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(o.title)}</title>
+<meta name="description" content="${esc(o.desc)}">
+<link rel="canonical" href="${url}">
+${alt}
+<meta property="og:type" content="${o.article ? "article" : "website"}">
+<meta property="og:site_name" content="Play Hub">
+<meta property="og:title" content="${esc(o.title)}">
+<meta property="og:description" content="${esc(o.desc)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${img}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="${lang === "vi" ? "vi_VN" : "en_US"}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(o.title)}">
+<meta name="twitter:description" content="${esc(o.desc)}">
+<meta name="twitter:image" content="${img}">
+<meta name="theme-color" content="#F6F4F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12141F" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/shared/favicon.svg">
+<script>
+try{var t=localStorage.getItem("theme")}catch(e){}
+document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+</script>
+<link rel="stylesheet" href="/shared/fonts.css">
+<link rel="stylesheet" href="/shared/theme.css">
+<link rel="stylesheet" href="/lp/landing.css">
+<link rel="stylesheet" href="/lp/seo-content.css">
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": o.graph })}</script>
+</head>
+<body data-lang="${lang}">
+<a class="skip" href="#main">${lang === "vi" ? "Bỏ qua tới nội dung" : "Skip to content"}</a>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="${lang === "vi" ? "/" : "/en/"}" aria-label="Play Hub"><img src="/lp/img/logo.svg" width="34" height="34" alt=""><span>Play Hub</span></a>
+  <nav class="links" aria-label="${lang === "vi" ? "Chính" : "Main"}">${links}</nav>
+ </div>
+</header>
+<main id="main">
+${o.body}
+</main>
+<footer class="foot">
+ <div class="wrap">
+  <nav class="flinks" aria-label="${lang === "vi" ? "Chân trang" : "Footer"}">${foot}</nav>
+  <p class="copy">&copy; 2026 Play Hub · nightplay.vn</p>
+ </div>
+</footer>
+<script src="/shared/track.js" defer></script>
+</body>
+</html>
+`;
+}
+const org = { "@type": "Organization", "@id": SITE + "/#org", name: "Play Hub", url: SITE + "/", logo: SITE + "/lp/img/logo.svg", email: "support@nightplay.vn" };
+const site = { "@type": "WebSite", "@id": SITE + "/#site", url: SITE + "/", name: "Play Hub", publisher: { "@id": SITE + "/#org" } };
+const crumbs = (items) => ({ "@type": "BreadcrumbList", itemListElement: items.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c[0], item: SITE + c[1] })) });
+const faq = (qa) => ({ "@type": "FAQPage", mainEntity: qa.map((x) => ({ "@type": "Question", name: x[0], acceptedAnswer: { "@type": "Answer", text: x[1] } })) });
+module.exports = { SITE, esc, page, org, site, crumbs, faq };

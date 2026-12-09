@@ -1,0 +1,25 @@
+/* Trang nội dung SEO (giới thiệu sản phẩm, bài viết): cột đọc hẹp, bảng, danh sách; màu theo biến theme của landing. */
+.sc { padding: 32px 0 56px; }
+.sc .wrap { max-width: 820px; }
+.sc h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.2; margin: 8px 0 12px; }
+.sc h2 { font-size: clamp(21px, 3.4vw, 27px); margin: 36px 0 10px; line-height: 1.25; }
+.sc h3 { font-size: 18px; margin: 20px 0 6px; }
+.sc p, .sc li { font-size: 17px; line-height: 1.7; }
+.sc .lead { font-size: 19px; color: var(--ink2, inherit); }
+.sc .meta { font-size: 14px; color: var(--ink2, inherit); }
+.sc .crumb { font-size: 14px; margin: 0; }
+.sc .crumb a { text-decoration: underline; }
+.sc ul, .sc ol { padding-left: 22px; }
+.sc li { margin: 4px 0; }
+.sc .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 16px 0; padding: 0; list-style: none; }
+.sc .cards li { padding: 16px; border-radius: 16px; background: var(--panel, #fff); border: 1px solid var(--line, #ddd); margin: 0; }
+.sc .cards h3 { margin-top: 0; }
+.sc .cards p { margin: 6px 0 0; font-size: 15px; line-height: 1.55; }
+.sc table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 16px; }
+.sc th, .sc td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line, #ddd); }
+.sc .tw { overflow-x: auto; }
+.sc details { border: 1px solid var(--line, #ddd); border-radius: 12px; padding: 10px 14px; margin: 8px 0; background: var(--panel, #fff); }
+.sc summary { font-weight: 700; cursor: pointer; }
+.sc .cta { margin: 28px 0 0; }
+.sc .related { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--line, #ddd); }
+.sc a:not(.btn) { color: var(--accent, #6a5af9); text-decoration: underline; text-underline-offset: 3px; }

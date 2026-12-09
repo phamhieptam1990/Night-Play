@@ -1,0 +1,45 @@
+/* Ba bài viết chuyên sâu (VI) + trang mục lục. Mỗi bài: tiêu đề, mô tả, thân bài, câu hỏi thường gặp; số liệu lấy từ sản phẩm. */
+"use strict";
+const A = [
+  { slug: "tu-vung-jlpt-topik-theo-cap", date: "2026-12-09",
+    t: "Từ vựng JLPT N5–N1 và TOPIK 1–6 theo cấp: cách học bằng bộ từ của Học Vui",
+    d: "Bộ từ vựng JLPT N5–N1 (4.500 từ) và TOPIK 1–6 (5.601 từ) trên Học Vui Ngoại Ngữ: chia theo cấp, có furigana, romaji, ví dụ và nghĩa tiếng Việt. Cách dùng để học hiệu quả.",
+    lead: "Muốn thi JLPT hay TOPIK, việc đầu tiên là biết mình cần học những từ nào ở cấp nào. Học Vui Ngoại Ngữ có hai bộ từ vựng chia sẵn theo cấp, mở ngay trên trình duyệt, không cần tài khoản.",
+    sec: [
+      ["Bộ từ gồm những gì?", ["<b>JLPT:</b> 4.500 từ chia cho năm cấp N5, N4, N3, N2, N1.", "<b>TOPIK:</b> 5.601 từ chia cho sáu cấp TOPIK 1 đến 6.", "Mỗi từ có nghĩa tiếng Việt, một câu ví dụ kèm bản dịch và nút nghe phát âm bằng giọng đọc của máy bạn."], "ul"],
+      ["Furigana, romaji và phân trang", "Với tiếng Nhật, bạn bật hoặc tắt <b>furigana</b> (cách đọc kana trên chữ Hán) và <b>romaji</b>. Với tiếng Hàn có phiên âm Latinh để đọc được ngay cả khi chưa thuộc bảng chữ. Danh sách chia trang, mỗi trang 50 từ, có thanh số trang ở trên cùng để nhảy nhanh tới trang cần ôn."],
+      ["Cách học đề xuất", ["Chọn đúng cấp mục tiêu, không nhảy cấp: học hết cấp thấp rồi mới sang cấp cao.", "Mỗi ngày học một trang (50 từ) bằng cách đọc từ, nghe phát âm, đọc câu ví dụ thành tiếng.", "Ẩn furigana hoặc romaji khi đã quen mặt chữ để tự kiểm tra cách đọc.", "Ôn lại các từ chưa nhớ vào hôm sau thay vì học thêm trang mới."], "ol"],
+      ["Từ vựng đến từ đâu?", "Danh sách cấp độ JLPT lấy từ dữ liệu cộng đồng công khai; nghĩa và ví dụ được biên soạn lại bằng tiếng Việt. Nguồn và giấy phép được ghi công trên trang <a href=\"/ngoaingu/nguon-du-lieu/\">Nguồn dữ liệu</a>. Đây là tài liệu ôn tập, không phải đề thi chính thức."],
+      ["Học xong từ, luyện tiếp thế nào?", "Sau khi quen từ, vào <a href=\"/ngoaingu/hoc/\">Trung tâm học</a> để học theo chương: mỗi chương có ngữ pháp, bài nghe và bài kiểm tra. Khi muốn nói thật, thử <a href=\"/ngoaingu/hoc-thu/\">luyện nói với giáo viên AI</a>."],
+    ],
+    faq: [["Bộ từ JLPT có đủ để thi N1 không?", "Đây là bộ từ vựng ôn tập 4.500 từ chia theo cấp, hữu ích để làm nền; để thi chính thức bạn nên kết hợp thêm đề thi thử và ngữ pháp."], ["Dùng có mất phí không?", "Trang từ vựng theo cấp mở dùng thử, không cần tài khoản."], ["Dùng trên điện thoại được không?", "Được. Trang chạy trên trình duyệt điện thoại và máy tính; nghe phát âm cần máy có giọng đọc tiếng Nhật hoặc Hàn."]],
+    link: ["/ngoaingu/tu-vung/", "Mở trang từ vựng theo cấp"] },
+  { slug: "luyen-noi-ngoai-ngu-voi-giao-vien-ai", date: "2026-12-09",
+    t: "Luyện nói tiếng Anh, Nhật, Hàn với giáo viên AI: cách hoạt động và chi phí",
+    d: "Giáo viên AI của Học Vui Ngoại Ngữ cho bạn luyện nói tiếng Anh, Nhật, Hàn theo tình huống bằng micro hoặc gõ chữ. Cách dùng, giới hạn và giá gói 79.000–199.000đ mỗi tháng.",
+    lead: "Rào cản lớn nhất khi học ngoại ngữ là không có người để nói cùng. Giáo viên AI của Học Vui Ngoại Ngữ cho bạn một người đối thoại sẵn sàng mọi lúc, ngay trong trình duyệt.",
+    sec: [
+      ["Luyện nói hoạt động thế nào?", ["Chọn tiếng Anh, tiếng Nhật hoặc tiếng Hàn rồi chọn một tình huống (gọi món ở nhà hàng, nhận phòng khách sạn, hỏi đường, khám bệnh, qua cửa nhập cảnh…; có 50 tình huống cho tiếng Anh).", "Bấm nút nói và cho phép micro khi trình duyệt hỏi; nói xong hệ thống tự dừng. Không có micro thì gõ chữ.", "Giáo viên AI đóng vai người đối diện, trả lời lại bạn để cuộc trò chuyện đi tiếp; bạn có thể nghe lại câu mẫu và gợi ý ở từng tình huống."], "ol"],
+      ["Học theo khoá hay luyện tự do?", "Bạn có thể học theo <a href=\"/ngoaingu/hoc/\">khoá</a> từ A1 đến C2: mỗi chương có từ vựng, ngữ pháp, bài nghe, một buổi lớp với giáo viên AI và bài kiểm tra. Hoặc vào <a href=\"/ngoaingu/tinh-huong/\">kho tình huống</a> luyện từng câu ngắn. Hoàn thành khoá thì nhận giấy chứng nhận, người khác kiểm tra được bằng mã trên <a href=\"/ngoaingu/chung-chi/\">trang chứng chỉ</a>."],
+      ["Chi phí", "Khu luyện tập dùng thử không cần tài khoản. Giáo viên AI có ba mức theo thời gian nói mỗi ngày:", "table"],
+      ["Mẹo để tiến bộ nhanh", ["Nói thành tiếng, đừng chỉ đọc thầm; sai cũng không sao.", "Luyện đều 10–15 phút mỗi ngày tốt hơn một buổi dài mỗi tuần.", "Học trước 8–10 từ của tình huống rồi mới vào nói.", "Nghe lại câu mẫu bằng nút loa và lặp lại để bắt chước nhịp điệu."], "ul"],
+      ["Giới hạn cần biết", "Giáo viên AI là công cụ luyện tập, có thể mắc lỗi; nghe giọng Nhật hoặc Hàn cần máy có giọng đọc tương ứng. Không thay thế giáo viên thật nếu bạn cần chấm điểm chính thức."],
+    ],
+    table: { head: ["Gói", "Mỗi tháng", "Mỗi năm"], rows: [["30 phút mỗi ngày", "79.000đ", "790.000đ"], ["60 phút mỗi ngày", "129.000đ", "1.290.000đ"], ["120 phút mỗi ngày", "199.000đ", "1.990.000đ"]] },
+    faq: [["Có cần cài app không?", "Không. Mở trang là học, dùng được trên điện thoại và máy tính."], ["Micro dùng thế nào?", "Bấm nút nói, cho phép micro khi trình duyệt hỏi, nói xong sẽ tự dừng. Không có micro thì gõ chữ."], ["Sao không nghe được giọng Nhật hoặc Hàn?", "Máy cần có giọng đọc tương ứng; không có giọng thì bạn vẫn luyện bằng cách gõ."]],
+    link: ["/ngoaingu/hoc-thu/", "Thử luyện nói ngay"] },
+  { slug: "game-ngan-khong-quang-cao-cho-be", date: "2026-12-09",
+    t: "Game ngắn không quảng cáo cho bé: Pop Play giúp bố mẹ yên tâm thế nào",
+    d: "Pop Play là game ngắn cho bé, không quảng cáo, không tài khoản, không ô gõ tên; bố mẹ đặt giờ chơi và khoá màn hình. Những tiêu chí chọn game an toàn cho trẻ nhỏ.",
+    lead: "Bố mẹ chọn game cho con thường lo ba điều: quảng cáo, thông tin cá nhân và việc con chơi quá lâu. Pop Play được làm ra để trả lời đúng ba nỗi lo này.",
+    sec: [
+      ["Tiêu chí chọn game cho bé", ["<b>Không quảng cáo:</b> trẻ nhỏ dễ bấm nhầm vào quảng cáo.", "<b>Không thu thông tin cá nhân:</b> không cần tài khoản, không có ô gõ tên.", "<b>Có kiểm soát thời gian:</b> bố mẹ tự quyết con chơi bao lâu.", "<b>Ván ngắn:</b> một màn hình, vài phút, dễ dừng đúng lúc.", "<b>Có học:</b> chữ, số, màu, nhịp thay vì chỉ giải trí."], "ul"],
+      ["Pop Play làm gì?", "Pop Play là các game ngắn một màn hình cho bé. Không có quảng cáo, không tài khoản, không ô gõ tên. Game chạy ngay trên trình duyệt, không cần cài ứng dụng, và chơi được cả khi mất mạng (sau khi đã mở trang một lần có mạng)."],
+      ["Đặt giờ chơi và khoá màn hình", "Mở Pop Play, giữ nút ổ khoá phụ huynh 3 giây rồi trả lời câu hỏi dành cho người lớn. Trong mục Phụ huynh, chọn giới hạn từ 15 đến 120 phút mỗi ngày và bật hoặc tắt từng game. Hết giờ, game dừng và bé được nhắc đi nghỉ. Với bé còn nhỏ, hãy luôn ngồi cùng con."],
+      ["Từ chơi sang học", "Khi bé đã quen, <a href=\"/hoc/\">Học Vui</a> có Mochi Toán, Mầm Tiếng Việt và Bibi English cho lớp 1–5: bài học là các trò chơi nhỏ, linh vật gợi ý từng bước, và trang theo dõi giúp phụ huynh xem con học gì. Nội dung bám chương trình GDPT 2018."],
+      ["Dữ liệu được thu thập thế nào?", "Chỉ số liệu ẩn danh khi chơi; email chỉ khi mua gói tuỳ chọn. Đọc chi tiết trong <a href=\"/privacy.html\">Chính sách bảo mật</a>."],
+    ],
+    faq: [["Pop Play có miễn phí không?", "Chơi miễn phí tất cả game, không cần tài khoản."], ["Có an toàn cho bé không?", "Pop Play không có tài khoản, quảng cáo hay ô gõ tên; bố mẹ đặt giờ chơi và khoá màn hình. Hãy luôn ngồi cùng bé khi bé còn nhỏ."], ["Mất mạng có chơi được không?", "Được, sau khi bạn đã mở trang một lần có mạng. Các tính năng cần máy chủ (kiểm tra Night Pass, bảng xếp hạng, chơi hộ) thì cần mạng."]],
+    link: ["/popplay/", "Chơi thử Pop Play"] },
+];
+module.exports = A;
