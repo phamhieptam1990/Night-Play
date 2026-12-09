@@ -30,7 +30,7 @@ Bản này thắng mọi chỗ khác nhau giữa hai plan chi tiết: [PLAN-NGOA
 - Người bản ngữ Nhật/Hàn rà bản nháp trước khi bỏ nhãn "nháp".
 
 ## Checklist
-- [ ] A. Khung level-pack.js, CEFR chuyển sang khung
+- [x] A. Khung level-pack.js, CEFR chuyển sang khung (đã thử Chrome thật, 6 cấp + 60 từ; chưa deploy)
 - [ ] B0. Xác minh giấy phép Nhật
 - [ ] B0. Xác minh giấy phép Hàn
 - [ ] B1. Bộ sinh + N5
