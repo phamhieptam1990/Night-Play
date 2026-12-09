@@ -1,0 +1,32 @@
+/* Trạng thái "đang chọn" rõ ở giao diện sáng: chip lọc (Tất cả…) và thẻ cấp CEFR. Nạp SAU persona-theme.css. */
+:root:root:root .vs-chip.on,
+:root:root:root .vs-tab.on,
+:root:root:root .vs-chip.on:hover,
+:root:root:root .vs-tab.on:hover {
+  background-color: var(--ink);
+  background-image: none;
+  border-color: var(--ink);
+  color: var(--bg);
+  box-shadow: none;
+}
+:root:root:root:not([data-theme="dark"]) .vcf-lvcard.on {
+  background: color-mix(in srgb, var(--accent) 16%, var(--panel));
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent), 0 10px 26px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+:root:root:root:not([data-theme="dark"]) .vcf-lvcard.on .vcf-lvn::after {
+  content: " ✓";
+  color: var(--accent);
+}
+/* hover-fx.css đặt background-image + size 0% cho mọi chip/tab nên làm mất nền của trạng thái .on (chữ trắng trên nền nhạt). Trả lại. */
+:root:root:root :is(.vt-tab.on, .ng-tab.on, .vt-segb.on) {
+  background-image: var(--np-grad, linear-gradient(var(--accent), var(--accent)));
+  background-size: 100% 100%;
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
+:root:root:root :is(.vc-chip.on, .pl-chip.cur) {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-size: 100% 100%;
+  color: var(--on-accent);
+}

@@ -60,6 +60,7 @@ export async function mountVocab(root, T, ui, opts) {
       if (k !== "all") b.lang = k;
       b.onclick = () => {
         S.filter = k;
+        if ((k === "ja" || k === "ko") && (S.tab === "cefr" || S.tab === "ielts")) (S.tab = "topics"), (S.topic = null);
         upChips();
         refresh();
       };
@@ -106,7 +107,8 @@ export async function mountVocab(root, T, ui, opts) {
       S.tab = "gramlib";
       S.topic = null;
     });
-    [["cefr", "lv-cefr"], ["ielts", "lv-ielts"]].forEach(([k, ic]) => item(ic, cefrTx(ui)[k], free && S.tab === k, () => ((S.tab = k), (S.topic = null))));
+    /* CEFR/IELTS chỉ có dữ liệu tiếng Anh: ẩn khi lọc Nhật/Hàn (làm JLPT/TOPIK: docs/CHECKLIST-VOCAB-JLPT-TOPIK.md) */
+    (S.filter === "ja" || S.filter === "ko" ? [] : [["cefr", "lv-cefr"], ["ielts", "lv-ielts"]]).forEach(([k, ic]) => item(ic, cefrTx(ui)[k], free && S.tab === k, () => ((S.tab = k), (S.topic = null))));
     tabs.appendChild(el("div", "vp-sep", t("v.topicsLabel")));
     topics.forEach((tp) => {
       const saved = tp.concepts.filter((c) => NB.has(Dict.entryOf(c, "en"))).length;
@@ -132,7 +134,9 @@ export async function mountVocab(root, T, ui, opts) {
       ["gramlib", t("gl.tab")],
       ["cefr", cefrTx(ui).cefr],
       ["ielts", cefrTx(ui).ielts],
-    ].forEach(([k, n]) => {
+    ]
+      .filter(([k]) => !((S.filter === "ja" || S.filter === "ko") && (k === "cefr" || k === "ielts")))
+      .forEach(([k, n]) => {
       const b = el("button", "vs-tab" + (S.tab === k && !S.q ? " on" : ""), n);
       b.type = "button";
       b.setAttribute("role", "tab");
