@@ -1,5 +1,7 @@
 # Từ vựng theo cấp JLPT (Nhật) và TOPIK (Hàn)
 
+Kế hoạch đã chốt: [PLAN-NGOAINGU-JLPT-TOPIK-CHOT.md](PLAN-NGOAINGU-JLPT-TOPIK-CHOT.md) (theo bản đó, checklist ở đó).
+
 Hiện mục "Theo cấp CEFR" và "Chủ đề IELTS" chỉ có tiếng Anh nên bị ẩn khi lọc Nhật/Hàn (js/vocab/vocab-ui.js).
 
 - [ ] Chốt: làm Nhật và Hàn cùng lúc hay lần lượt; số từ mỗi cấp

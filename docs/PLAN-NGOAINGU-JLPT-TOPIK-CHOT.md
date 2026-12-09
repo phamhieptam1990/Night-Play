@@ -1,0 +1,42 @@
+# CHỐT CUỐI: Từ vựng theo cấp JLPT (Nhật) + TOPIK (Hàn)
+
+Bản này thắng mọi chỗ khác nhau giữa hai plan chi tiết: [PLAN-NGOAINGU-JLPT.md](PLAN-NGOAINGU-JLPT.md) và [PLAN-NGOAINGU-TOPIK.md](PLAN-NGOAINGU-TOPIK.md). Hai plan đó vẫn là tài liệu chi tiết (dữ liệu, nguồn, quy trình); chỉ khi mâu thuẫn mới theo bản này. Người chốt: Claude (quản lý), theo yêu cầu "không hỏi lại".
+
+## Quyết định hợp nhất
+
+1. **Một khung chung, không hai module riêng.** Làm `js/vocab/level-pack.js` (cấu hình theo bộ cấp: id tab, nhãn, danh sách cấp, đường dẫn dữ liệu, ngôn ngữ giọng đọc, hàm dựng một dòng từ). CEFR (en), JLPT (ja), TOPIK (ko) đều là cấu hình của khung này. `vocab-cefr.js` chỉ giữ phần riêng IELTS + cấu hình CEFR. Bỏ đề xuất `vocab-jlpt.js` riêng của plan JLPT; giữ `ruby.js` và `level-info-ja/ko.js`, `css/vocab-jlpt.css` / `vocab-topik.css` nhỏ cho chữ riêng.
+2. **Sửa `vocab-ui.js` MỘT lần, theo bảng tab theo ngôn ngữ:** en → cefr + ielts; ja → jlpt; ko → topik; all → cefr + ielts (như cũ). Khi đổi bộ lọc mà tab hiện tại không thuộc bảng mới thì về "Tổng quan". Hiện tại (đã deploy) chỉ ẩn cefr/ielts khi ja/ko; việc bật lại là bước của giai đoạn giao diện.
+3. **Số từ:** JLPT N5 700 / N4 700 / N3 1.100 / N2 1.000 / N1 1.000 (4.500). TOPIK 1 700 / 2 1.000 / 3 1.000 / 4 1.000 / 5 700 / 6 600 (5.000). Nhãn luôn ghi "cấp tham khảo/ước lượng", không dùng logo hay tên chính thức như danh sách chính thức.
+4. **Dữ liệu:** `data/vocab/ja-jlpt/` và `data/vocab/ko-topik/`, cùng dạng index.json + shard 250 mục như `en-cefr/`, toàn bộ `review:"draft"`. Trường theo từng plan (ja: w, r, ro, lvl, pos, vi, ex, exF, exVi; ko: w, lvl, pos, rom, vi, ex, exVi, hanja?). Romaji/romanization do thuật toán sinh, không để AI viết.
+5. **Giấy phép là cổng cứng:** giai đoạn 0 của mỗi ngôn ngữ phải xác minh nguồn (Tanos/Waller cho Nhật; 국립국어원 cho Hàn) TRƯỚC khi viết mã. Nếu không rõ → dùng phương án B (cắt cấp theo tần suất JMdict / OpenSubtitles ko). Ghi công vào `nguon-du-lieu` và `data/dict/LICENSES.txt`; kiểm `git status` tệp đó trước khi sửa.
+6. **Giọng đọc:** Nhật đọc trường kana `r`, Hàn đọc `w`; chỉ phát khi người dùng bấm (không tự phát; xem quy tắc arcade/TTS).
+7. **Giao diện/tương phản:** thẻ cấp dùng lại `.vcf-lvcard` nên `css/active-light.css` đã phủ trạng thái đang chọn ở theme sáng; không viết màu `.on` riêng. Chạy `scripts/check-contrast.js` đến khi ✓; chụp 390×844 và 1280×800, sáng + tối.
+8. **Tệp:** JS/CSS ≤ 400 dòng; tệp sinh có bộ sinh ở `scripts/ngoaingu/` (build-vocab-jlpt.js, build-vocab-topik.js, check-*, vocab-*-lib.js, romanize-ko.js + test).
+
+## Thứ tự làm (chốt)
+
+| Bước | Việc | Xong khi |
+|---|---|---|
+| A | Khung `level-pack.js` + chuyển CEFR sang khung, KHÔNG đổi hành vi (tab EN y như cũ) | Trang EN giống hệt trước, 2 theme |
+| B0 | Xác minh giấy phép nguồn Nhật và Hàn (làm song song) | Ghi kết luận + phương án A/B vào đầu mỗi plan |
+| B1 | Bộ sinh + N5 (700) và TOPIK 1 (700) thử nghiệm | check-*.js ✓, mẫu 30 từ/ngôn ngữ đọc hợp lý |
+| C | Bật tab "Theo cấp JLPT"/"Theo cấp TOPIK" trong vocab-ui.js (bảng tab theo ngôn ngữ) | Lọc ja/ko thấy tab; đổi bộ lọc không văng |
+| D | Kiểm trình duyệt thật + tương phản, rồi deploy đợt 1 (N5 + TOPIK 1) | Ảnh đã tự xem, không lỗi |
+| E | Soạn các cấp còn lại theo đợt: JLPT N4,N3 → N2,N1; TOPIK 2 → 3-4 → 5-6 | Mỗi đợt qua check + deploy |
+| F | Ghi công, rà người bản ngữ (xuất tsv), nối sổ từ/ôn tập; TOPIK nối khoá luyện thi (tuỳ chọn) | Gỡ nhãn nháp CHỈ khi có người bản ngữ duyệt |
+
+## Việc cần người thật (agent không làm thay được)
+- Xác nhận giấy phép nếu điều khoản mơ hồ.
+- Người bản ngữ Nhật/Hàn rà bản nháp trước khi bỏ nhãn "nháp".
+
+## Checklist
+- [ ] A. Khung level-pack.js, CEFR chuyển sang khung
+- [ ] B0. Xác minh giấy phép Nhật
+- [ ] B0. Xác minh giấy phép Hàn
+- [ ] B1. Bộ sinh + N5
+- [ ] B1. Bộ sinh + TOPIK 1
+- [ ] C. Bật tab theo ngôn ngữ
+- [ ] D. Kiểm + deploy đợt 1
+- [ ] E. Các cấp còn lại (Nhật)
+- [ ] E. Các cấp còn lại (Hàn)
+- [ ] F. Ghi công + rà + nối sổ từ
