@@ -25,14 +25,20 @@ Bản này thắng mọi chỗ khác nhau giữa hai plan chi tiết: [PLAN-NGOA
 | E | Soạn các cấp còn lại theo đợt: JLPT N4,N3 → N2,N1; TOPIK 2 → 3-4 → 5-6 | Mỗi đợt qua check + deploy |
 | F | Ghi công, rà người bản ngữ (xuất tsv), nối sổ từ/ôn tập; TOPIK nối khoá luyện thi (tuỳ chọn) | Gỡ nhãn nháp CHỈ khi có người bản ngữ duyệt |
 
+## Kết luận giấy phép (B0, xem [LICENSE-CHECK-JLPT-TOPIK.md](LICENSE-CHECK-JLPT-TOPIK.md))
+- **Nhật: chọn phương án B** (cắt 5 cấp theo cờ tần suất JMdict nf01–nf48/news/ichi, CC BY-SA 4.0). Lý do: trang gốc Tanos/Waller đã chết, chỉ xác minh gián tiếp, nên không dựa vào. Hệ quả: tệp từ vựng sinh từ JMdict (w, r, pos, nghĩa gốc) phải công bố CC BY-SA 4.0 + ghi công; nghĩa Việt và ví dụ AI soạn tách thành trường riêng. Mã app không bị lây share-alike.
+- **Hàn: chọn phương án A** với danh sách 한국어 학습용 어휘 (국립국어원, 2003, 5.965 từ, 3 mức, KOGL loại 1: dùng thương mại + phái sinh được nếu ghi nguồn). Chia 3 mức thành 6 cấp TOPIK bằng tần suất trong mỗi mức. **KHÔNG dùng** bộ 한국어교수학습샘터 trên data.go.kr (cấm thương mại). Sửa PLAN-TOPIK: danh sách là 3 mức (không phải 초/중/고 A/B/C), giấy phép KOGL 1 (không phải CC BY-SA).
+- **Tatoeba** chỉ dùng câu (CC BY 2.0 FR), lọc giấy phép, ghi tên tác giả từng câu. **Tần suất OpenSubtitles ko**: không phụ thuộc, thay bằng tự đếm từ Tatoeba/Wiktionary nếu cần.
+- Đây là kiểm tra kỹ thuật, không phải tư vấn pháp lý.
+
 ## Việc cần người thật (agent không làm thay được)
 - Xác nhận giấy phép nếu điều khoản mơ hồ.
 - Người bản ngữ Nhật/Hàn rà bản nháp trước khi bỏ nhãn "nháp".
 
 ## Checklist
 - [x] A. Khung level-pack.js, CEFR chuyển sang khung (đã thử Chrome thật, 6 cấp + 60 từ; chưa deploy)
-- [ ] B0. Xác minh giấy phép Nhật
-- [ ] B0. Xác minh giấy phép Hàn
+- [x] B0. Xác minh giấy phép Nhật → phương án B (JMdict)
+- [x] B0. Xác minh giấy phép Hàn → phương án A (학습용 어휘, KOGL 1)
 - [ ] B1. Bộ sinh + N5
 - [ ] B1. Bộ sinh + TOPIK 1
 - [ ] C. Bật tab theo ngôn ngữ
