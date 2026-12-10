@@ -39,6 +39,8 @@ ${alt}
 <meta name="twitter:image" content="${img}">
 <meta name="theme-color" content="#F6F4F1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12141F" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/lp/img/favicon-192.png" sizes="192x192">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/shared/favicon.svg">
 <script>
 try{var t=localStorage.getItem("theme")}catch(e){}
