@@ -24,7 +24,7 @@ function phone(id, l) {
 function ld(id, l) {
   const f = `https://nightplay.vn/hoc/video/${FILE[id]}-${l}`, [name, desc] = V[id][l];
   return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "VideoObject", name, description: desc, thumbnailUrl: f + ".jpg", contentUrl: f + ".mp4",
-    uploadDate: "2026-12-02", duration: "PT20S", inLanguage: l, isFamilyFriendly: true, embedUrl: "https://nightplay.vn" + URLS[id][l === "vi" ? 0 : 1] })}</script>`;
+    uploadDate: "2026-12-02T14:30:00+07:00", duration: "PT20S", inLanguage: l, isFamilyFriendly: true })   /* uploadDate có múi giờ; không khai embedUrl vì trang không phải trình phát nhúng (Google chỉ cần contentUrl) */}</script>`;
 }
 /* mục "Xem 20 giây" của trang tổng */
 function hubSection(l, tryHref, tryLabel) {
