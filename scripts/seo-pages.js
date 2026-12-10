@@ -34,7 +34,7 @@ function seo(dist, rel) {
   if (sec && parts.length > 0) crumbs.push({ n: sec.vi, u: SITE + "/" + parts[0] + "/" });
   if (url !== "/" + (parts[0] || "") + "/" && canon !== crumbs[crumbs.length - 1].u) crumbs.push({ n: name, u: canon });
   const graph = [
-    { "@type": "WebSite", "@id": SITE + "/#site", url: SITE + "/", name: "Play Hub", inLanguage: "vi" },
+    { "@type": "WebSite", "@id": SITE + "/#site", url: SITE + "/", name: "Play Hub", alternateName: ["Nightplay", "nightplay.vn"], inLanguage: "vi" },
     { "@type": "WebPage", "@id": canon + "#page", url: canon, name: title, description: desc, inLanguage: lang, isPartOf: { "@id": SITE + "/#site" }, primaryImageOfPage: { "@type": "ImageObject", url: img, width: 1200, height: 630 } },
     { "@type": "BreadcrumbList", itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.n, item: c.u })) },
   ];

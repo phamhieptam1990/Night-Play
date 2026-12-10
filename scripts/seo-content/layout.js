@@ -22,6 +22,7 @@ function page(o) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(o.title)}</title>
 <meta name="description" content="${esc(o.desc)}">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <link rel="canonical" href="${url}">
 ${alt}
 <meta property="og:type" content="${o.article ? "article" : "website"}">
@@ -84,7 +85,7 @@ ${o.body}
 }
 const ABOUT = { vi: 'Play Hub (nightplay.vn) là nền tảng học và chơi trực tuyến chạy ngay trên trình duyệt: game ngắn không quảng cáo, Học Vui cho học sinh lớp 1–5, và Học Vui Ngoại Ngữ giúp luyện tiếng Anh, Nhật, Hàn bằng tra từ vựng, luyện nghe, nghe người thật phát âm và nói với giáo viên AI. Dùng thử miễn phí, không cần tài khoản.', en: 'Play Hub (nightplay.vn) is an online learning and play platform that runs in the browser: short ad-free games, Học Vui for primary school students, and Language Learning for English, Japanese and Korean with vocabulary lookup, listening practice, real-speaker pronunciation clips and an AI speaking teacher. Free to try, no account needed.' };
 const org = { "@type": ["Organization", "EducationalOrganization"], "@id": SITE + "/#org", name: "Play Hub", alternateName: "Nightplay", description: ABOUT.vi, url: SITE + "/", logo: SITE + "/lp/img/logo.svg", email: "support@nightplay.vn" };
-const site = { "@type": "WebSite", "@id": SITE + "/#site", url: SITE + "/", name: "Play Hub", publisher: { "@id": SITE + "/#org" } };
+const site = { "@type": "WebSite", "@id": SITE + "/#site", url: SITE + "/", name: "Play Hub", alternateName: ["Nightplay", "nightplay.vn"], publisher: { "@id": SITE + "/#org" } };
 const crumbs = (items) => ({ "@type": "BreadcrumbList", itemListElement: items.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c[0], item: SITE + c[1] })) });
 const faq = (qa) => ({ "@type": "FAQPage", mainEntity: qa.map((x) => ({ "@type": "Question", name: x[0], acceptedAnswer: { "@type": "Answer", text: x[1] } })) });
 module.exports = { ABOUT, SITE, esc, page, org, site, crumbs, faq };

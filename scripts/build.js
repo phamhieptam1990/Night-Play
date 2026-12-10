@@ -40,6 +40,7 @@ if (fs.existsSync(upd)) {
 if (TARGET !== "admin" && !process.env.NO_FEEDBACK) console.log("Góp ý:", require("./feedback-inject.js").apply(dist), "trang");
 /* SEO cho các trang còn lại (og/twitter/JSON-LD): scripts/seo-pages.js. Tắt bằng NO_SEO=1. */
 if (TARGET !== "admin" && !process.env.NO_SEO) console.log("SEO:", require("./seo-pages.js").apply(dist), "trang");
+if (TARGET !== "admin" && !process.env.NO_SEO) console.log("Sitemap ảnh:", require("./seo-images.js").apply(dist), "ảnh");
 let BUILD_ID = "";
 /* Mã bản build: ghi vào dist/version.json và vào đầu shared/offline.js (NP_BUILD) để trang đang mở so sánh và nhắc tải lại khi có bản mới */
 if (TARGET !== "admin") {

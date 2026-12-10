@@ -8,3 +8,10 @@ Nguyên tắc: chỉ viết điều đúng sự thật về sản phẩm; không
 - [ ] 6. Việc của chủ site (không làm bằng code): Search Console, Bing Webmaster, Reddit/Facebook/Product Hunt, bài đánh giá độc lập
 
 Ghi chú 2026-12-10: mục 1–5 đã làm xong trong cây làm việc, CHƯA commit/deploy (chờ user nói "deploy", bump sw.js → v976). Sau deploy: trình sitemap lên Search Console/Bing, đo `admin` dòng "Lượt mở trang đến từ AI/tìm kiếm".
+
+## Bổ sung 2026-12-10 (theo 4 trang hướng dẫn Google user gửi)
+- [x] Favicon (ico + PNG 48/192 + SVG Mochi nền cam; Google Search không hỗ trợ SVG) — đã deploy v978
+- [x] Sitemap ảnh: scripts/seo-images.js (gọi từ build.js), gom <img> có alt, ảnh nội bộ; 187 ảnh
+- [x] Tên site: WebSite name "Play Hub" + alternateName ["Nightplay","nightplay.vn"] (home VI/EN, khung bài viết, seo-pages)
+- [x] Snippet: không có nosnippet/max-snippet chặn; thêm robots max-snippet:-1, max-image-preview:large cho trang chủ + khung bài viết (chưa deploy)
+- [ ] Chủ site: Search Console → Kiểm tra URL trang chủ → Yêu cầu lập chỉ mục; nộp lại sitemap
