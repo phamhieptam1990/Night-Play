@@ -495,7 +495,7 @@ html.np-menupaused #ccRoot,html.np-menupaused #ccRoot *,html.np-menupaused #ccRo
 @media (orientation:landscape){#ccRoot .pn .ml.opx{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}#ccRoot .pn .ml.opx>.ohd{grid-column:1 / -1}}
 #ccRoot .pn .ml.opx>.ohd{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 0}
 #ccRoot .pn .ml.opx>.ohd b{font:900 20px/1.1 var(--font,system-ui)}
-#ccRoot .pn .ml.opx>.ohd .x{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:inherit;font:800 18px/1 var(--font,system-ui);cursor:pointer}
+#ccRoot .pn .ml.opx>.ohd .x{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:inherit;display:grid;place-items:center;padding:0;cursor:pointer}
 #ccRoot .pn .ml.opx>.og{display:flex!important;flex-direction:column;gap:10px;padding:12px;border-radius:24px;background:rgba(255,255,255,.07);min-width:0}
 #ccRoot .pn .ml.opx .oh{grid-column:auto!important;margin:0!important;height:auto!important;display:block!important;font:800 14px/1.2 var(--font,system-ui)!important;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
 #ccRoot .pn .ml.opx .or{display:grid!important;grid-template-columns:repeat(var(--oc,3),minmax(0,1fr));gap:8px}

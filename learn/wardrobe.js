@@ -40,7 +40,7 @@
   }
   function pick(o) {
     var cur = read(o.game)[o.G + ":" + o.i] || "", d = document.createElement("div"); d.className = "wd"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Trang phục");
-    var h = '<div class="wd-box"><button type="button" class="wd-x" aria-label="Đóng">×</button><div class="wd-g">' + card("", "Tự động", o.base, o.owner, !cur, true);
+    var h = '<div class="wd-box"><button type="button" class="wd-x" aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" style="width:46%;height:46%;display:block"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="wd-g">' + card("", "Tự động", o.base, o.owner, !cur, true);
     SETS.forEach(function (s) { h += card(s[0], s[1], o.base, o.owner, cur === s[0], unlocked(s[0], o.subj)); });
     d.innerHTML = h + "</div></div>"; document.body.appendChild(d);
     function close() { d.remove(); }

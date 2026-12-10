@@ -238,7 +238,7 @@
     if (optRows) {
       var OI = { chipSkins: "🎨", chipGrids: "▦", chipPacks: "🎮", chipPartners: "👥" }, ocard = el("div", "card"), oex = el("div", "ml opx"), oHold = false, oT = 0;
       var openOpt = function () { oex.classList.add("on"); };
-      var ohd = el("div", "ohd"), ohT = el("b"), ohX = el("button", "x"); ohT.textContent = vi() ? "Tùy chọn" : "Options"; ohX.type = "button"; ohX.textContent = "✕"; ohX.setAttribute("aria-label", vi() ? "Đóng" : "Close");
+      var ohd = el("div", "ohd"), ohT = el("b"), ohX = el("button", "x"); ohT.textContent = vi() ? "Tùy chọn" : "Options"; ohX.type = "button"; ohX.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" style="width:46%;height:46%;display:block"><path d="M6 6l12 12M18 6L6 18"/></svg>'; ohX.setAttribute("aria-label", vi() ? "Đóng" : "Close");
       ohX.addEventListener("click", function () { oex.classList.remove("on"); }); ohd.appendChild(ohT); ohd.appendChild(ohX); oex.appendChild(ohd);   /* thanh tiêu đề + nút đóng của popup */
       secs.forEach(function (sec) {
         var box = sec.querySelector(".chips"), chips = [].slice.call(box.children), lab = sec.querySelector("small"), lt = lab ? lab.textContent.trim() : "";

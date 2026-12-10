@@ -4,7 +4,7 @@
 .wbtn svg{width:62%;height:62%}.wbtn:active{transform:scale(.9)}
 .wd{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(20,16,50,.6);padding:12px}
 .wd-box{position:relative;width:min(560px,100%);max-height:92dvh;overflow:auto;border-radius:22px;background:#FFF8E6;border:3px solid #E0B66A;padding:36px 12px 12px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-.wd-x{position:absolute;right:8px;top:6px;width:44px;height:44px;border:0;border-radius:50%;background:#FFD24D;color:#5A3A00;font:900 26px/1 system-ui;cursor:pointer}
+.wd-x{position:absolute;right:8px;top:6px;width:44px;height:44px;border:0;border-radius:50%;background:#FFD24D;color:#5A3A00;display:grid;place-items:center;padding:0;cursor:pointer}
 .wd-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
 .wd-c{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:16px;border:3px solid #E8D7A8;background:#fff;cursor:pointer;font:inherit;min-height:44px}
 .wd-c.on{border-color:#43BE85;box-shadow:0 0 0 3px rgba(67,190,133,.35)}.wd-c.wd-no{opacity:.55;cursor:default}

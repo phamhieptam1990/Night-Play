@@ -13,7 +13,7 @@
     "#nfOv{position:absolute;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;background:rgba(8,6,22,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}#nfOv[hidden]{display:none!important}" +
     "#nfCard{box-sizing:border-box;width:100%;max-width:420px;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:26px;background:linear-gradient(165deg,#2b2064,#171236 62%,#120e2b);border:2px solid rgba(170,150,255,.6);box-shadow:0 10px 36px rgba(0,0,0,.55),0 0 28px rgba(124,92,255,.38),inset 0 1px 0 rgba(255,255,255,.18)}" +
     "#nfList{display:flex;flex-direction:column;gap:10px}#nfList>*{width:100%!important;max-width:none!important;flex:none!important;margin:0!important;min-height:56px;box-sizing:border-box}" +
-    "#nfX{align-self:flex-end;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;padding:0;color:#fff;font:800 22px system-ui;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);cursor:pointer}";
+    "#nfX{align-self:flex-end;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;padding:0;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);cursor:pointer}";
   document.head.appendChild(css);
   var DOTS = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="18.5" cy="12" r="2.2"/></svg>';
   function box() { var a = ["village", "home"]; for (var i = 0; i < a.length; i++) { var e = document.getElementById(a[i]); if (e && !e.hidden && e.offsetParent !== null) return e; } return null; }
@@ -26,7 +26,7 @@
     var host = c.closest(".play") || document.getElementById("play") || c.parentNode;
     if (!ov) {
       ov = document.createElement("div"); ov.id = "nfOv"; ov.hidden = true;
-      ov.innerHTML = '<div id="nfCard" role="dialog" aria-modal="true"><button id="nfX" type="button" aria-label="✕">✕</button><div id="nfList"></div></div>';
+      ov.innerHTML = '<div id="nfCard" role="dialog" aria-modal="true"><button id="nfX" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" style="width:46%;height:46%;display:block"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="nfList"></div></div>';
       ov.addEventListener("click", function (e) { if (e.target === ov || e.target.id === "nfX" || e.target.closest("#nfList>*")) setTimeout(function () { ov.hidden = true; }, 0); });
       addEventListener("keydown", function (e) { if (e.key === "Escape" && ov && !ov.hidden) ov.hidden = true; });
     }
