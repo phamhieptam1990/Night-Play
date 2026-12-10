@@ -1,7 +1,7 @@
 /* GHÉP SỐ + KHUNG CÂU cho giọng thu sẵn (P3). Đề Toán có số ngẫu nhiên ("6 cộng 3 bằng") không thể thu cả câu: cắt đề thành [chữ][số][chữ]…, mỗi mảnh là một tệp
    thu sẵn trong shared/audio/voice/<en|vi>/ (cùng khoá Voice.key). NẾU thiếu dù một mảnh thì KHÔNG phát tệp nào: Voice.say lui về giọng máy cho cả câu (không nửa tệp nửa máy).
    Số 0–999.999 → VoiceParts.numPieces(n, lang) = các mảnh chữ ("125" → ["một trăm", "hai mươi lăm"]); bộ sinh scripts/learn/voice-collect-speak.js dùng CHÍNH hàm này để biết mảnh nào cần tệp.
-   Số thập phân/phân số/số > 999.999 → không ghép (lui về giọng máy). Phát bằng MỘT thẻ <audio> đổi src (iPhone chỉ mở khoá phát cho thẻ đã được chạm). */
+   Số thập phân (23,75 → hai mươi ba, phẩy, bảy mươi lăm) và phân số (1/5 → một, phần, năm) cũng ghép được (partWords); số > 999.999 hoặc mơ hồ → giọng máy. Phát bằng MỘT thẻ <audio> đổi src (iPhone chỉ mở khoá phát cho thẻ đã được chạm). */
 (function (root) {
   "use strict";
   var VI_U = ["không", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín"];
@@ -44,17 +44,37 @@
     for (i = 1; i <= 9; i++) add(numPieces(i * 100, lang));
     add(numPieces(1000, lang)); add(numPieces(1005, lang)); add(numPieces(1050, lang));
     if (lang === "vi") for (i = 1; i <= 9; i++) add(numPieces(100 + i, lang));
+    add([lang === "en" ? "point" : "phẩy", lang === "en" ? "over" : "phần"]);   /* nối số thập phân / phân số */
     return Object.keys(set);
   }
-  /* cắt câu thành mảnh: [{ t: "chữ" }, { n: 125 }, …]; null nếu có số thập phân / quá lớn */
+  /* cắt câu thành mảnh: [{ t: "chữ" }, { n: 125 }, { n: 23, d: "75" } (số thập phân 23,75), { n: 1, f: 5 } (phân số 1/5), …]; null nếu số quá lớn / mơ hồ (1.000, 1,2,3 …) */
   function split(text) {
-    text = String(text || ""); if (/\d[.,]\d|\d\/\d/.test(text)) return null;
-    var out = [], re = /\d+/g, last = 0, m;
-    while ((m = re.exec(text))) { if (m[0].length > 6) return null; if (m.index > last) out.push({ t: text.slice(last, m.index) }); out.push({ n: +m[0] }); last = m.index + m[0].length; }
+    text = String(text || "");
+    var out = [], re = /\d+(?:[.,]\d+|\/\d+)?/g, last = 0, m, pc;
+    while ((m = re.exec(text))) {
+      var tok = m[0], nx = text.charAt(m.index + tok.length), pi = tok.search(/[.,\/]/);
+      if (tok.length > 7 || /\d\/\d+\/\d/.test(text.slice(m.index, m.index + tok.length + 4)) || (pi > 0 && tok.charAt(pi) !== "/" && (/[.,]\d/.test(text.slice(m.index + tok.length, m.index + tok.length + 2)) || tok.length - pi - 1 === 3))) return null;   // 1.000 / 1,2,3 / ngày 1/5/2026 …
+      if (m.index > last) out.push({ t: text.slice(last, m.index) });
+      if (pi < 0) { if (tok.length > 6) return null; pc = { n: +tok }; }
+      else if (tok.charAt(pi) === "/") { pc = { n: +tok.slice(0, pi), f: +tok.slice(pi + 1) }; if (pc.n > 100 || pc.f > 100 || pc.f === 0) return null; }
+      else { pc = { n: +tok.slice(0, pi), d: tok.slice(pi + 1) }; if (pc.n > 999999 || pc.d.length > 4) return null; }
+      out.push(pc); last = m.index + tok.length;
+    }
     if (last < text.length) out.push({ t: text.slice(last) });
     return out.filter(function (p) { return p.n != null || /[\p{L}\p{N}]/u.test(p.t); });
   }
-  var api = { numPieces: numPieces, allNumberPieces: allNumberPieces, split: split };
+  /* một mảnh số (n / thập phân / phân số) → danh sách mảnh chữ để phát; null nếu không đọc được. Thập phân Việt: phần thập phân 1–2 chữ số đọc như số ("23,75" → hai mươi ba, phẩy, bảy mươi lăm),
+     có số 0 đứng đầu hoặc dài hơn thì đọc từng chữ số; tiếng Anh: từng chữ số. Phân số: tử + "phần" (Anh "over") + mẫu. */
+  function partWords(p, lang) {
+    var a = numPieces(p.n, lang); if (!a) return null; a = a.slice();
+    if (p.d != null) {
+      a.push(lang === "en" ? "point" : "phẩy");
+      var d = String(p.d), digits = lang === "en" || d.charAt(0) === "0" || d.length > 2;
+      if (digits) { for (var i = 0; i < d.length; i++) a.push(numPieces(+d.charAt(i), lang)[0]); } else a = a.concat(numPieces(+d, lang));
+    } else if (p.f != null) { var b = numPieces(p.f, lang); if (!b) return null; a.push(lang === "en" ? "over" : "phần"); a = a.concat(b); }
+    return a;
+  }
+  var api = { numPieces: numPieces, allNumberPieces: allNumberPieces, split: split, partWords: partWords };
 
   /* ---- phát (chỉ trong trình duyệt, khi đã nạp learn/voice.js) ---- */
   var el = null, token = 0;
@@ -64,19 +84,20 @@
     var sp = split(text); if (!sp || !sp.some(function (p) { return p.n != null; })) return false;
     var ids = [], i, j, k;
     for (i = 0; i < sp.length; i++) {
-      var ws = sp[i].n != null ? numPieces(sp[i].n, lang) : [sp[i].t];
+      var ws = sp[i].n != null ? partWords(sp[i], lang) : [sp[i].t];
       if (!ws) return false;
       for (j = 0; j < ws.length; j++) { k = lang + "/" + V.key(lang, ws[j]); if (idx[k]) ids.push(V.BASE + k + "." + idx[k]); else if (sp[i].n == null && V.machine) ids.push({ m: ws[j] }); else return false; }   /* mảnh chữ thiếu mp3: chỉ mảnh đó đọc máy, các mảnh khác vẫn mp3 */
     }
     if (ids.length < 2 || !ids.some(function (u) { return typeof u === "string"; })) return false;   /* một mảnh duy nhất đã được Voice.say xử lý như câu thường; toàn mảnh máy thì để đọc máy nguyên câu */
-    var my = ++token; ids.forEach(function (u) { if (typeof u === "string") try { root.fetch(u); } catch (e) {} });   /* làm nóng bộ nhớ đệm để mảnh sau nối ngay */
+    var my = ++token, blobs = {};
+    ids.forEach(function (u) { if (typeof u === "string" && !blobs[u]) try { root.fetch(u).then(function (r) { return r.blob(); }).then(function (b) { blobs[u] = root.URL.createObjectURL(b); }, function () {}); } catch (e) {} });   /* tải SONG SONG mọi mảnh ngay từ đầu; mảnh nào về rồi thì nối bằng blob (không chờ mạng giữa các mảnh) */
     if (!el) el = (V.sharedAudio && V.sharedAudio("parts")) || new Audio(); el.__sil = false;
     var n = 0, ss = root.speechSynthesis; try { if (ss && (ss.speaking || ss.pending)) ss.cancel(); } catch (e) {}
     (function next() {
       if (my !== token) return;
       if (n >= ids.length) { if (opt && opt.done) opt.done(true); return; }
       var cur = ids[n++]; if (typeof cur !== "string") { try { el.pause(); } catch (e) {} V.machine(cur.m, "def", lang, { done: function () { next(); }, fail: function () { next(); } }); return; }
-      el.onended = next; el.onerror = next; el.src = cur;
+      el.onended = next; el.onerror = next; el.src = blobs[cur] || cur;
       var pr = el.play(); if (pr && pr.catch) pr.catch(function () { if (my === token && n === 1) { token++; if (opt && opt.fail) opt.fail("blocked"); } });
     })();
     return true;
