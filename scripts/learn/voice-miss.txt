@@ -47,3 +47,22 @@ vi|Đọc bài: Chú chim sâu. Sáng nào, chim sâu cũng bay vào vườn nh�
 vi|Chú bắt sâu trên những luống cải. Nhờ vậy,
 vi|Hạ không khóc. Em
 vi|Mùa xuân sau, cây đâm chồi
+en|Listen to the order
+en|Drag it to the machine
+en|Hi! I would like two juices, two cups of coffee and four donuts, please.
+en|Hi! I would like four glasses of milk, two apples and four cups of tea, please.
+en|How much is the apple? The apple is 2 dollars.
+vi|Sổ thú con của em
+vi|Chạm chuồng để chơi với thú
+en|Learn to open more shops
+en|Add the flour.
+en|Oops! Not the ice. Add the flour.
+en|Oops! Not the donut. Add the flour.
+en|Get coins and stars
+en|Oops! Not the sugar. Add the flour.
+en|Done? Press the tick
+vi|Chữ số hàng phần mười của số 23,75 là
+vi|Tìm xem mỗi số hơn (hoặc kém) số trước bao nhiêu. Kiểm tra mức chênh đó đúng với CẢ dãy rồi mới cộng (hoặc trừ) cho số cuối. Vậy đáp án là 6,5.
+en|The digit in the ones place of 51.62 is
+en|What number comes next . 2, 2.25, 2.5, 2.75, 3,
+vi|Điền dấu cuối câu: Bạn đang đọc quyển sách gì  chỗ trống

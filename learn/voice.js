@@ -101,6 +101,20 @@
     if (!ext || EXT.indexOf(ext) < 0 || pre[id]) return;
     try { var a = new Audio(); a.preload = "auto"; a.src = BASE + id + "." + ext; pre[id] = a; } catch (e) {}
   }
+  /* Trình duyệt chặn tự phát tiếng khi chưa chạm (vd. bấm Back của Safari rồi trang tự đọc câu đầu): KHÔNG đổi sang giọng máy; giữ câu mới nhất và phát tệp thu sẵn ngay ở cú chạm đầu tiên */
+  var blockedArgs = null, blockedHook = false;
+  function blocked(text, who, lang, opt) {
+    blockedArgs = [text, who, lang, opt]; if (blockedHook) return; blockedHook = true;
+    try { root.dispatchEvent(new Event("voice:blocked")); } catch (e) {}   /* trang truyện nghe sự kiện này để hiện lại màn bật loa */
+    setTimeout(function () {   /* trang không có màn bật loa riêng (Quán Kem, Nhà Bi…) thì hiện nút loa to dùng chung: một chạm mở khoá, rồi phát mp3 đang chờ */
+      if (!blockedArgs || document.getElementById("vbGate") || document.querySelector(".psg,.sgate") || [].some.call(document.querySelectorAll("#spkGate"), function (g) { return !g.hidden; })) return;
+      var g = document.createElement("button"); g.id = "vbGate"; g.type = "button"; g.setAttribute("aria-label", "Bật loa"); g.textContent = "🔊";
+      g.style.cssText = "position:fixed;inset:0;z-index:99999;border:0;margin:0;background:rgba(20,16,50,.72);color:#fff;font-size:30vmin;cursor:pointer;display:grid;place-items:center";
+      g.onclick = function () { g.remove(); }; document.body.appendChild(g);   /* cú chạm này còn chạy trình nghe click của blocked() ở pha capture → phát câu chờ */
+    }, 80);
+    var go = function () { ["click", "touchend", "keydown"].forEach(function (ev) { document.removeEventListener(ev, go, true); }); blockedHook = false; var vg = document.getElementById("vbGate"); if (vg) vg.remove(); var a = blockedArgs; blockedArgs = null; if (a) say1(a[0], a[1], a[2], a[3]); };
+    ["click", "touchend", "keydown"].forEach(function (ev) { document.addEventListener(ev, go, true); });
+  }
   function say(text, who, lang, opt) { mixId++; say1(text, who, lang, opt); }
   function say1(text, who, lang, opt) {
     who = who || "def"; lang = lang || "vi"; text = String(text || "").trim(); if (!text) return; opt = opt || {};
@@ -117,7 +131,7 @@
     a.onended = fin; a.onplaying = function () { if (opt.start) { try { opt.start(); } catch (e) {} } };   /* clip THẬT SỰ bắt đầu phát (đã tải xong) → chữ mới chạy */
     /* đoạn GIỮA của câu đọc lẫn: báo xong sớm ~90 ms trước cuối (đuôi clip chỉ còn khoảng lặng + đệm mp3) để đoạn kế vào liền, không có nhịp chờ khi đổi giọng */
     if (opt.early) iv = setInterval(function () { if (curAudio !== a) return clearInterval(iv); if (a.duration && isFinite(a.duration) && a.duration - a.currentTime < 0.09) fin(); }, 25);
-    var pr = a.play(); if (pr && pr.catch) pr.catch(function () { if (curAudio === a) machine(text, who, lang, opt); });
+    var pr = a.play(); if (pr && pr.catch) pr.catch(function (e) { if (curAudio !== a) return; if (e && e.name === "NotAllowedError") return blocked(text, who, lang, opt); machine(text, who, lang, opt); });
   }
 
   /* ĐỌC LẪN TIẾNG: bài tiếng Anh bật giao diện tiếng Việt có câu vừa Việt vừa Anh ("Hello là xin chào"). Tách câu thành từng đoạn, đoạn
@@ -193,7 +207,7 @@
   }
   /* tệp mp3 đang phát của câu hiện tại (null khi giọng máy / câu đọc lẫn nhiều đoạn): bóng thoại linh vật (js/talk-overlay.js) chạy chữ theo currentTime/duration */
   function current() { return mixLive && mixLive === mixId ? null : curAudio; }
-  var api = { current: current, mode: mode, setMode: setMode, speaking: speaking, spoken: spoken, speak: speak, sayMix: sayMix, splitMix: splitMix, EXT: EXT, index: function () { return index; }, say: say, stop: stop, key: key, norm: norm, onStop: function (f) { stoppers.push(f); }, pickVoice: pickVoice, PROFILE: PROFILE, BASE: BASE, voices: function () { return ss ? ss.getVoices() : []; } };
+  var api = { current: current, mode: mode, setMode: setMode, speaking: speaking, spoken: spoken, speak: speak, sayMix: sayMix, splitMix: splitMix, clearBlocked: function () { blockedArgs = null; }, machine: function (t, w, l, o) { try { var ml = root.__vmiss = root.__vmiss || []; if (ml.length < 500) ml.push(l + "|" + t); } catch (e) {} machine(t, w, l, o); }, EXT: EXT, index: function () { return index; }, say: say, stop: stop, key: key, norm: norm, onStop: function (f) { stoppers.push(f); }, pickVoice: pickVoice, PROFILE: PROFILE, BASE: BASE, voices: function () { return ss ? ss.getVoices() : []; } };
   if (ss && ss.addEventListener) ss.addEventListener("voiceschanged", function () {});
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Voice = api;
 })(typeof window !== "undefined" ? window : globalThis);

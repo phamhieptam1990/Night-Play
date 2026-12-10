@@ -19,7 +19,9 @@
     var b = el("button", "psb" + (cls ? " " + cls : "")); b.type = "button"; b.onclick = function () { set(!on()); }; btns.push(b); if (parent) parent.appendChild(b); paint(); return b;
   }
   /* màn bật loa: hiện MỘT lần mỗi lần mở trang (trình duyệt chặn tiếng tới khi bé chạm; iPhone chỉ mở khoá âm sau một cú chạm) */
+  var lastGate = null;
   function gate(o) {
+    if (!o.again) lastGate = o;
     if (seen) { if (o.start) o.start(on()); return; }
     var g = el("div", "psg"); g.setAttribute("role", "dialog"); g.setAttribute("aria-modal", "true"); g.setAttribute("aria-label", "Bật loa");
     var x = el("button", "psg-x", '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'); x.type = "button"; x.setAttribute("aria-label", "Quay lại");
@@ -33,5 +35,10 @@
     yes.onclick = function () { go(true); }; no.onclick = function () { go(false); };
     document.body.appendChild(g); try { yes.focus({ preventScroll: true }); } catch (e) {}
   }
+  /* tiếng bị trình duyệt chặn (vd. sau nút Back của Safari): hiện lại màn bật loa; cú chạm loa phát ngay câu đang chờ (learn/voice.js). Không chạy lại start của trò. */
+  root.addEventListener("voice:blocked", function () {
+    if (!lastGate || document.querySelector(".psg") || !on() || !document.body) return;
+    seen = false; var o = {}; for (var k in lastGate) o[k] = lastGate[k]; o.start = null; o.again = true; gate(o);
+  });
   root.PlaySound = { on: on, set: set, button: button, gate: gate, onChange: function (f) { subs.push(f); } };
 })(window);

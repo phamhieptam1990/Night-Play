@@ -1,7 +1,7 @@
 /* Trứng / thú con đặt trên chuồng: chủ đề đã xong mà chưa nở → quả trứng lắc lư (chạm để ấp); đã nở → thú con nhún nhảy (chạm nghe tên + từ). Nút sổ sưu tập ở HUD. */
 (function (V) {
   "use strict";
-  function say(t) { try { if (window.NPTTS) NPTTS.speak(t, { lang: "vi" }); } catch (e) {} }
+  function say(t) { try { if (window.Voice) Voice.say(t, "def", "vi", {}); else if (window.NPTTS) NPTTS.speak(t, { lang: "vi" }); } catch (e) {} }
   V.eggBadge = function (it) {   /* trứng kế tiếp chưa nở của chủ đề (tối đa 3: xong bài / qua kiểm tra / 5 sao); hết trứng thì hiện thú con nở gần nhất */
     var G = V.curGrade(), allow = V.eggAllowed(it), idx = 1, left = 0, i, rec, last = null, b = document.createElement("span"); b.setAttribute("role", "button"); b.tabIndex = 0;
     for (i = 1; i <= allow; i++) { var r = V.eggGet(G, it.id, i); if (r.h) last = { r: r, i: i }; else { left++; if (!rec) { rec = r; idx = i; } } }

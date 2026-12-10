@@ -32,5 +32,7 @@
     on.onclick = function () { go(true); }; off.onclick = function () { go(false); };
     document.body.appendChild(g); try { on.focus({ preventScroll: true }); } catch (e) {}
   }
+  /* tiếng bị trình duyệt chặn (vd. sau nút Back của Safari): hiện lại màn bật loa; cú chạm vào nút loa phát ngay câu đang chờ (learn/voice.js) */
+  root.addEventListener("voice:blocked", function () { if (!open && K && document.body) show({ title: (document.title || "").split(" · ")[0].split(" - ")[0], back: "index.html" }); });
   root.StoryGate = { need: need, show: show, isOpen: function () { return open; }, onClose: function (f) { if (open) waits.push(f); else f(); } };
 })(window);

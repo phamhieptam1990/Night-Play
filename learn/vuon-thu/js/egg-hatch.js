@@ -2,7 +2,7 @@
 (function (V) {
   "use strict";
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
-  function say(t) { try { if (window.NPTTS) NPTTS.speak(t, { lang: "vi" }); } catch (e) {} }
+  function say(t) { try { if (window.Voice) Voice.say(t, "def", "vi", {}); else if (window.NPTTS) NPTTS.speak(t, { lang: "vi" }); } catch (e) {} }
   function pool(lesson) {
     var q = (lesson && lesson.tryit || []).filter(function (x) { return x && x.opts && x.opts.length > 1; });
     if (q.length < 3 && lesson) (lesson.screens || []).forEach(function (s) { if (s.k === "choose" && s.opts) q.push({ q: s.t, opts: s.opts, ok: s.ok, art: s.art }); });

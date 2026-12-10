@@ -2,7 +2,7 @@
 (function (V) {
   "use strict";
   V.el = function (t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
-  V.say = function (t) { try { if (window.NPTTS) NPTTS.speak(t, { lang: "vi" }); } catch (e) {} };
+  V.say = function (t) { try { if (window.Voice) Voice.say(t, "def", "vi", {}); else if (window.NPTTS) NPTTS.speak(t, { lang: "vi" }); } catch (e) {} };
   V.shuffle = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
   /* KHUNG GAME TOÀN MÀN HÌNH (thay popup): nền cảnh, thanh trên giống HUD vườn (nút ← tròn kính + tên + ô số), thân fill phần còn lại, KHÔNG cuộn (css/60-gf.css) */
   V.panel = function (title, onClose) {

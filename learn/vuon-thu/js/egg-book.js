@@ -1,7 +1,7 @@
 /* SỔ SƯU TẬP thú con: lưới 5 loài × 3 bậc (Thường / Hiếm / Huyền thoại); ô chưa có là bóng đen dấu "?". Chạm thú đã có để nghe tên + từ. */
 (function (V) {
   "use strict";
-  function say(t) { try { if (window.NPTTS) NPTTS.speak(t, { lang: "vi" }); } catch (e) {} }
+  function say(t) { try { if (window.Voice) Voice.say(t, "def", "vi", {}); else if (window.NPTTS) NPTTS.speak(t, { lang: "vi" }); } catch (e) {} }
   function hyb() {   /* sổ thú lai: 10 ô (5 loài chọn 2) */
     var hy = V.wal().hy, ks = [], i, j, k, h = ""; for (i = 0; i < 5; i++) for (j = i + 1; j < 5; j++) ks.push(V.hyKey(V.SPECIES[i], V.SPECIES[j]));
     ks.forEach(function (k) { h += '<span class="bk-h' + (hy[k] ? " has" : "") + '">' + (hy[k] ? V.hyHtml(k) + "<b>" + V.hyName(k) + "</b>" : "<b>?</b>") + "</span>"; });

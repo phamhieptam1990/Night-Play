@@ -27,5 +27,6 @@
     coin() { tone(1175, .1, "square", .05); tone(1568, .2, "square", .05, .08); }
   };
   QK.cancelSpeech = () => NPTTS.cancel();
-  QK.speak = (text, rate) => sound && !!window.speechSynthesis && NPTTS.speak(text, { lang: "en", rate });   /* giọng chung: shared/tts.js */
+  QK.speak = (text, rate) => { if (!sound) return false; if (window.Voice) { Voice.say(text, "tanh", "en", { profile: "lesson" }); return true; }   /* giọng thu sẵn (R2); chưa nạp voice.js thì giọng máy */
+    return !!window.speechSynthesis && NPTTS.speak(text, { lang: "en", rate }); };   /* giọng chung: shared/tts.js */
 })();

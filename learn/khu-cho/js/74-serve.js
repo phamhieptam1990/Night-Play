@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
-  const say = t => { try { if (window.NPTTS) NPTTS.speak(t, { lang: "en" }); } catch (e) {} };
+  const say = t => { try { if (window.Voice) Voice.say(t, "def", "en", {}); else if (window.NPTTS) NPTTS.speak(t, { lang: "en" }); } catch (e) {} };
   KC.el = el; KC.say = say;
   KC.serve = onEnd => {
     const ov = el("div", "kcx"), card = el("div", "kcx-card"); ov.appendChild(card); document.body.appendChild(ov);

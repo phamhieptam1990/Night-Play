@@ -66,16 +66,17 @@
     for (i = 0; i < sp.length; i++) {
       var ws = sp[i].n != null ? numPieces(sp[i].n, lang) : [sp[i].t];
       if (!ws) return false;
-      for (j = 0; j < ws.length; j++) { k = lang + "/" + V.key(lang, ws[j]); if (!idx[k]) return false; ids.push(V.BASE + k + "." + idx[k]); }
+      for (j = 0; j < ws.length; j++) { k = lang + "/" + V.key(lang, ws[j]); if (idx[k]) ids.push(V.BASE + k + "." + idx[k]); else if (sp[i].n == null && V.machine) ids.push({ m: ws[j] }); else return false; }   /* mảnh chữ thiếu mp3: chỉ mảnh đó đọc máy, các mảnh khác vẫn mp3 */
     }
-    if (ids.length < 2) return false;   /* một mảnh duy nhất đã được Voice.say xử lý như câu thường */
-    var my = ++token; ids.forEach(function (u) { try { root.fetch(u); } catch (e) {} });   /* làm nóng bộ nhớ đệm để mảnh sau nối ngay */
+    if (ids.length < 2 || !ids.some(function (u) { return typeof u === "string"; })) return false;   /* một mảnh duy nhất đã được Voice.say xử lý như câu thường; toàn mảnh máy thì để đọc máy nguyên câu */
+    var my = ++token; ids.forEach(function (u) { if (typeof u === "string") try { root.fetch(u); } catch (e) {} });   /* làm nóng bộ nhớ đệm để mảnh sau nối ngay */
     if (!el) el = new Audio();
     var n = 0, ss = root.speechSynthesis; try { if (ss && (ss.speaking || ss.pending)) ss.cancel(); } catch (e) {}
     (function next() {
       if (my !== token) return;
       if (n >= ids.length) { if (opt && opt.done) opt.done(true); return; }
-      el.onended = next; el.onerror = next; el.src = ids[n++];
+      var cur = ids[n++]; if (typeof cur !== "string") { try { el.pause(); } catch (e) {} V.machine(cur.m, "def", lang, { done: function () { next(); }, fail: function () { next(); } }); return; }
+      el.onended = next; el.onerror = next; el.src = cur;
       var pr = el.play(); if (pr && pr.catch) pr.catch(function () { if (my === token && n === 1) { token++; if (opt && opt.fail) opt.fail("blocked"); } });
     })();
     return true;

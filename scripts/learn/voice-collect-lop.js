@@ -8,7 +8,7 @@ const lessons = [];
 global.window = global; global.LearnLessons = { reg: l => lessons.push(l) };
 for (const f of fs.readdirSync(dir).filter(x => x.endsWith(".js") && x !== "index.js").sort()) { try { require(path.join(dir, f)); } catch (e) { console.log("bỏ qua " + f + ": " + e.message); } }
 let n = 0;
-const VIKEYS = ["t", "yes", "no", "say", "rhyme", "q", "hint", "pts"], ARR = new Set(["pts"]);
+const VIKEYS = ["t", "yes", "no", "say", "rhyme", "q", "hint", "pts", "done", "listen"], ARR = new Set(["pts"]);
 const walk = (o, subj, optEn) => {
   if (Array.isArray(o)) return o.forEach(x => typeof x === "string" ? (c.addUi(x, "vi", subj), n++) : walk(x, subj, optEn));
   if (!o || typeof o !== "object") return;
@@ -27,6 +27,11 @@ lessons.forEach(l => { walk(l.screens, l.subj, false); walk(l.tryit, l.subj, fal
 global.window = global; require("../../learn/content/buddies.js");
 const NUMW = { 0: "không", 1: "một", 2: "hai", 3: "ba", 4: "bốn", 5: "năm", 6: "sáu", 7: "bảy", 8: "tám", 9: "chín", 10: "mười", 11: "mười một", 12: "mười hai" };
 const cap = w => w[0].toUpperCase() + w.slice(1);
+/* màn CHO ĂN: câu kết "Ngon quá! <Số> <tên món>!" (bai.js fin / scene kinds-learn-b) với MỌI tên món có trong bài × mọi số 0–10 (+ bản Anh "Yummy! n!") */
+const FEED = new Set(["quả"]);
+(function f(o) { if (Array.isArray(o)) o.forEach(f); else if (o && typeof o === "object") { if (o.k === "feed" && o.name) FEED.add(o.name); Object.values(o).forEach(f); } })(lessons.map(l => [l.screens, l.tryit]));
+for (const nm of FEED) for (let k = 0; k <= 10; k++) { c.addUi("Ngon quá! " + cap(NUMW[k]) + " " + nm + "!", "vi", "toan"); n++; }
+for (let k = 0; k <= 12; k++) { c.addFixed("en", "Yummy! " + k + "!"); n++; }
 for (const [k, d] of Object.entries(global.LEARN_BUDDIES)) {
   [d.say, d.say + ". " + d.rhyme, d.name, "Bạn này chưa phải. Tìm bạn " + d.say.toLowerCase() + " nhé!", "Giỏi quá! Em tìm hết bạn " + d.say.replace("Số ", "") + "!"].forEach(x => { c.addUi(x, "vi", "toan"); n++; });
   if (/^\d+$/.test(k) && +k <= 10) {
