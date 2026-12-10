@@ -56,7 +56,8 @@
       /* CHỜ giọng thật sự phát (mp3 tải xong) rồi chữ mới chạy; V.onStart gọi go(); dự phòng 4 giây (giọng máy/không có tiếng) */
       var go = function () { clearTimeout(waitT); go = function () {}; sp[0].classList.add("on"); i = 1;
         wordT = setInterval(function () { if (i >= sp.length) { clearInterval(wordT); return; } sp[i - 1].classList.remove("cur"); sp[i].classList.add("on", "cur"); i++; }, step); };
-      F.startWords = function () { go(); }; waitT = setTimeout(function () { go(); }, 4000);
+      F.startWords = function () { go(); }; var muted = false; try { muted = localStorage.getItem("learn:auto") === "0"; } catch (e) {}
+      if (muted) go(); else waitT = setTimeout(function () { go(); }, 4000);   /* tắt tiếng: chữ chạy luôn, không chờ giọng */
     },
     startWords: function () {},
     unwords: function () { clearInterval(wordT); clearTimeout(waitT); F.startWords = function () {}; var b = $("bub"); if (b && b.dataset.full != null) { b.textContent = b.dataset.full; delete b.dataset.full; fitBub(); } },

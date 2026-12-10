@@ -2,6 +2,9 @@
    co thẻ còn ~76px, chữ 9px, hình tí hon); ô trống khi kéo thẻ vào không tràn; màn ngang thấp: linh vật to hơn, bóng thoại không bị cắt. */
 /* --- cỡ tối thiểu của thẻ và chữ/hình trong thẻ (mọi màn) --- */
 .scn .opts{--ow:max(112px,min(38vw,21dvh))}
+/* lưới 4 cột (7–8 ô, vd. bắn bóng) và 3 cột (5/6/9 ô) PHẢI vừa chiều ngang màn dọc: cỡ tối thiểu 112px ở trên làm 4 cột tràn ra ngoài (bóng ở hai mép bị cắt) */
+.scn .opts.n7,.scn .opts.n8{--ow:min(max(72px,min(21vw,13dvh)),calc((100vw - 44px)/4))}
+.scn .opts.n5,.scn .opts.n6,.scn .opts.n9{--ow:min(max(104px,min(28vw,19dvh)),calc((100vw - 36px)/3))}
 .scn .ob.zl .tx{font-size:max(calc(var(--ow)*.3),22px)}.scn .ob.zm .tx{font-size:max(calc(var(--ow)*.19),18px)}
 .scn .ob.zs .tx{font-size:max(calc(var(--ow)*.15),16px)}.scn .ob.zxs .tx{font-size:max(calc(var(--ow)*.115),14px)}
 .scn .tf .ob.zl .tx,.scn .opts.tf .ob.zl .tx{font-size:max(calc(var(--ow)*.42),26px)}.scn .opts.n3 .ob.zl .tx{font-size:max(calc(var(--ow)*.34),24px)}
