@@ -26,7 +26,27 @@ def synth_en(text):
         from kokoro_onnx import Kokoro; d = os.path.expanduser("~/Downloads"); _K = Kokoro(d + "/kokoro-v1.0.onnx", d + "/voices-v1.0.bin")
     a, sr = _K.create(text, voice=VOICE["en"], speed=1.0, lang="en-us"); return np.asarray(a, dtype="float32"), sr
 
+def chunks(text, mx=280):
+    """tts-server từ chối câu > 300 ký tự: tách theo câu (rồi theo dấu phẩy/khoảng trắng nếu một câu vẫn quá dài), gom tối đa mx ký tự mỗi đoạn."""
+    import re
+    parts = []
+    for s in re.split(r"(?<=[.!?…])\s+", text.strip()):
+        while len(s) > mx:
+            k = max(s.rfind(", ", 0, mx), s.rfind(" ", 0, mx)); k = k if k > 40 else mx
+            parts.append(s[:k + 1].strip()); s = s[k + 1:].strip()
+        if s: parts.append(s)
+    out = []
+    for q in parts:
+        if out and len(out[-1]) + 1 + len(q) <= mx: out[-1] += " " + q
+        else: out.append(q)
+    return out
+
 def synth(text, lang):
+    if lang == "vi" and len(text) > 280:
+        sr0 = None; segs = []
+        for c in chunks(text):
+            a, sr0 = synth(c, lang); segs += [tidy(a, sr0), np.zeros(int(sr0 * .3), dtype="float32")]
+        return np.concatenate(segs[:-1]), sr0
     if lang == "en" and "--server-en" not in sys.argv: return synth_en(text)
     body = json.dumps({"text": text, "lang": lang, "voice": VOICE[lang]}).encode()
     req = urllib.request.Request(URL, body, {"content-type": "application/json"})
