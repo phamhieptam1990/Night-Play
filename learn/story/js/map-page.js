@@ -72,6 +72,7 @@
   function boot() {
     story = K.storyFor(topic); document.title = T.title + " · " + K.tx(story.title); $("ttl").textContent = K.tx(story.title);
     if (window.StoryGate && StoryGate.need()) StoryGate.show({ title: K.tx(story.title), back: K.pickUrl(grade, subj) });   /* trang bật loa dùng chung, một lần mỗi phiên */
+    if (window.StoryWarm) StoryWarm.watch(StoryWarm.texts(story));
     panel = StoryPanel.mount($("panel")); draw(true);
     var ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(function () { if (SG.orient($("area")) !== orient) draw(false); else SG.fit($("stage"), $("area")); }) : null;
     if (ro) ro.observe($("area")); else window.addEventListener("resize", function () { draw(false); });

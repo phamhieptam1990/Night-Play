@@ -31,7 +31,7 @@ function start(){
   if(window.LearnLimit && LearnLimit.over()){ $("res").hidden = true; $("sheet").hidden = true; LearnLimit.check(true); return; }   /* hết giờ chơi: không bắt đầu vòng mới */
   musicSwitch();   /* mỗi vòng kiểm tra một bài nhạc khác; đổi môn thì bộ bài của môn đó */
   const t = T[lang]; cur = TRIP ? Story.resumeAt(TRIP.id) : 0; streak = 0; best = 0; roundStars = 0; wrongTags = {}; $("res").hidden = true; $("sheet").hidden = true;
-  $("toMe").hidden = true; gardenBadge(); introPending = !!TRIP; buildRound(); ADV = null; farmOutfit(); showQ(); if(!TRIP) LM.event("start");
+  $("toMe").hidden = true; gardenBadge(); introPending = !!TRIP; buildRound(); if(window.warmRound) warmRound(); ADV = null; farmOutfit(); showQ(); if(!TRIP) LM.event("start");
   if(window.Farm && window.Adventure && !TRIP){ const gr = Farm.greet(subj, lang, c => (T[lang].tag || {})[c] || ""); const c0 = Adventure.chapter(subj, lang); LM.say(gr);
     setTimeout(() => { if(cur === 0 && !locked) LM.say(c0.intro); }, 3600); }
 }

@@ -16,16 +16,20 @@
         var idx = V.index();
         if (!idx) return Date.now() - t0 > 4000 ? end(0) : setTimeout(start, 150);
         var urls = [], seen = {};
-        (items || []).forEach(function (it) {
-          var t = typeof it === "string" ? it : it && it.t, l = (it && it.l) || "vi"; if (!t) return;
+        function add(id, ext) { if (!done[id] && !seen[id]) { seen[id] = 1; urls.push([id, V.BASE + id + "." + ext]); } }
+        function want(t, l, mixed) {
           var id = l + "/" + V.key(l, t), ext = idx[id];
-          if (ext && V.EXT.indexOf(ext) >= 0 && !done[id] && !seen[id]) { seen[id] = 1; urls.push([id, V.BASE + id + "." + ext]); }
-        });
+          if (ext && V.EXT.indexOf(ext) >= 0) return add(id, ext);
+          if (!mixed && V.splitMix) { var segs = V.splitMix(t, l) || []; if (segs.length > 1 || (segs[0] && segs[0].l !== l)) return segs.forEach(function (g) { want(g.t, g.l, true); }); }   /* câu đọc lẫn Việt+Anh: nạp từng đoạn */
+          var P = root.VoiceParts, sp = P && P.split(t); if (!sp) return;   /* đề có số: nạp các mảnh (khung chữ + số) như VoiceParts.tryParts sẽ phát */
+          sp.forEach(function (p) { (p.n != null ? P.numPieces(p.n, l) || [] : [p.t]).forEach(function (w) { var k = l + "/" + V.key(l, w); if (idx[k]) add(k, idx[k]); }); });
+        }
+        (items || []).forEach(function (it) { if (it && it.id) { if (idx[it.id]) add(it.id, idx[it.id]); return; } var t = typeof it === "string" ? it : it && it.t; if (t) want(t, (it && it.l) || "vi", false); });
         var i = 0, active = 0, ok = 0, fin = 0, tot = urls.length;
         if (!tot) return end(0);
         (function pump() {
           if (i >= urls.length && !active) return end(ok);
-          while (active < conc && i < urls.length) {
+          while (active < (opt.concFn ? opt.concFn() : conc) && i < urls.length) {
             (function (u) {
               active++;
               root.fetch(u[1]).then(function (r) { return r.ok ? r.arrayBuffer() : null; }).then(function (b) { if (b) { done[u[0]] = 1; ok++; } }).catch(function () {})
@@ -35,5 +39,9 @@
         })();
       })();
     });
+  };
+  /* nhóm sẵn theo trang: shared/audio/voice/warm.json = { khucho: ["vi/abcd1234", …], … } (sinh bởi scripts/learn/voice-warm-manifest.js) */
+  V.prefetchGroup = function (name, opt) {
+    return root.fetch(V.BASE + "warm.json?v=" + Math.floor(Date.now() / 600000)).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { return V.prefetch((j[name] || []).map(function (id) { return { id: id }; }), opt); }).catch(function () { return 0; });
   };
 })(typeof window !== "undefined" ? window : globalThis);

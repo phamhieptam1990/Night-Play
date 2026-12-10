@@ -1,0 +1,13 @@
+/* vòng tiến độ nạp giọng quanh linh vật (learn/js/voice-load.js) */
+.vl-wrap{position:relative;display:grid;place-items:center;padding:14px;margin:-14px}
+.vl-wrap svg{overflow:visible;position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none;transition:opacity .3s}
+.vl-wrap circle{fill:none;stroke-width:7;stroke-linecap:round}
+.vl-wrap .bg{stroke:rgba(255,255,255,.38)}
+.vl-wrap .fg{stroke:url(#vlg);filter:drop-shadow(0 0 4px rgba(255,170,60,.7));stroke-dasharray:277;stroke-dashoffset:277;transition:stroke-dashoffset .3s ease}
+.vl-wrap.spin .fg{stroke-dasharray:90 277;stroke-dashoffset:0;transform-origin:50% 50%;animation:vls 1.1s linear infinite}
+.vl-wrap.done svg{opacity:0}
+.vl-t{margin:0;font-size:15px;font-weight:800;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+@keyframes vls{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.vl-wrap.spin .fg{animation:none}}
+.sgb:disabled,.psg-b:disabled{opacity:.55;cursor:progress;transform:none;animation:none}
+.vl-abs{padding:0;margin:0;display:block;z-index:3}

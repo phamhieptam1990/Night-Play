@@ -4,7 +4,7 @@
   "use strict";
   var K = root.StoryCore, U = root.SceneU, S = root.SceneT, V = root.SceneVoice, X = root.SceneFx;
   var $ = function (id) { return document.getElementById(id); };
-  var LM = root.LearnMascot, ok = false, nextFn = null, land = false, intro = true, talkT = 0, wordT = 0, saidT = 0;
+  var LM = root.LearnMascot, ok = false, nextFn = null, land = false, intro = true, talkT = 0, wordT = 0, waitT = 0, saidT = 0;
   function isLand() { var s = $("sc"); return s.clientWidth > s.clientHeight * 1.05; }
   function setBg() {
     land = isLand(); $("sc").dataset.o = land ? "l" : "p";
@@ -27,7 +27,7 @@
         LM.show(K.subj, K.grade).then(function (r) { ok = r; if (!r) $("pal").innerHTML = '<img alt="" src="' + K.face(K.subj, K.grade) + '">'; }); }
       else $("pal").innerHTML = '<img alt="" src="' + K.face(K.subj, K.grade) + '">';
       $("pal").onclick = function () { X.cls($("pal"), "hop", 600); F.emote("happy"); X.sfx("tap"); V.say($("bub").textContent); };
-      V.onEnd = function () { setTimeout(F.untalk, 450); }; $("cast").addEventListener("pointerdown", F.untalk); $("sc").addEventListener("pointerdown", function () { if ($("sc").classList.contains("talk")) F.untalk(); }, true);
+      V.onStart = function () { F.startWords(); }; V.onEnd = function () { setTimeout(F.untalk, 450); }; $("cast").addEventListener("pointerdown", F.untalk); $("sc").addEventListener("pointerdown", function () { if ($("sc").classList.contains("talk")) F.untalk(); }, true);
       setBg(); var t = 0; addEventListener("resize", function () { clearTimeout(t); t = setTimeout(setBg, 80); });
       if (typeof ResizeObserver !== "undefined") new ResizeObserver(function () { clearTimeout(t); t = setTimeout(setBg, 60); }).observe($("sc"));
     },
@@ -52,10 +52,14 @@
     words: function (text) {
       var b = $("bub"), ws = String(text).split(/\s+/).filter(Boolean), step = Math.min(420, Math.max(150, (String(text).length * 62) / Math.max(1, ws.length))), i = 0;
       F.unwords(); b.dataset.full = text; b.innerHTML = ""; var sp = ws.map(function (w) { var e = U.el("span", "w"); e.textContent = w; b.appendChild(e); b.appendChild(document.createTextNode(" ")); return e; });
-      if (!sp.length) return; sp[0].classList.add("on"); i = 1;
-      wordT = setInterval(function () { if (i >= sp.length) { clearInterval(wordT); return; } sp[i - 1].classList.remove("cur"); sp[i].classList.add("on", "cur"); i++; }, step);
+      if (!sp.length) return;
+      /* CHỜ giọng thật sự phát (mp3 tải xong) rồi chữ mới chạy; V.onStart gọi go(); dự phòng 4 giây (giọng máy/không có tiếng) */
+      var go = function () { clearTimeout(waitT); go = function () {}; sp[0].classList.add("on"); i = 1;
+        wordT = setInterval(function () { if (i >= sp.length) { clearInterval(wordT); return; } sp[i - 1].classList.remove("cur"); sp[i].classList.add("on", "cur"); i++; }, step); };
+      F.startWords = function () { go(); }; waitT = setTimeout(function () { go(); }, 4000);
     },
-    unwords: function () { clearInterval(wordT); var b = $("bub"); if (b && b.dataset.full != null) { b.textContent = b.dataset.full; delete b.dataset.full; fitBub(); } },
+    startWords: function () {},
+    unwords: function () { clearInterval(wordT); clearTimeout(waitT); F.startWords = function () {}; var b = $("bub"); if (b && b.dataset.full != null) { b.textContent = b.dataset.full; delete b.dataset.full; fitBub(); } },
     emote: function (n, ms) { if (LM && ok) LM.emote(n, ms || 1600); },
     hop: function () { X.cls($("pal"), "hop", 600); },
     clear: function () { F.play.innerHTML = ""; F.play.className = "play"; F.next(false); intro = true; F.untalk(); clearTimeout(saidT); $("sc").classList.remove("said"); },

@@ -22,7 +22,7 @@
   ["pointerdown", "touchstart", "keydown"].forEach(function (ev) { document.addEventListener(ev, retry, { passive: true, capture: true }); });
   function speakNow(text, o) {
     var V = root.Voice; if (!V || !text) return; stop(); hint(""); pending = null; mark(true); o = o || {};
-    var opt = { profile: o.profile || "narr", fail: function (why) { mark(false); silent(why, text, o); } };
+    var opt = { profile: o.profile || "narr", start: function () { if (S.onStart) S.onStart(); }, fail: function (why) { mark(false); silent(why, text, o); } };
     if (o.lang || !V.speak) { var vl = K.voiceLang(text); V.say(text, K.subj, o.lang || (K.subj === "tanh" && !o.vi && vl !== "vi" ? "en" : vl), opt); }
     else V.speak(text, K.subj, K.lang, opt);   /* tách đoạn Việt / Anh theo giao diện + môn (learn/voice.js) */
     var t0 = Date.now(), quiet = 0;

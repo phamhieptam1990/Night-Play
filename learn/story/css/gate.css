@@ -17,3 +17,11 @@
 @media (orientation:landscape) and (max-height:600px){.sgate{flex-direction:row;flex-wrap:nowrap;gap:8px 22px;padding:12px 24px}.sgate .sgs{position:absolute;right:16px;bottom:12px;width:52px;height:52px}.sgate .sgt{font-size:clamp(20px,3.4vw,30px)}.sgate .sgm{width:clamp(110px,46dvh,210px)}.sgate .sgt,.sgate .sgh{flex:0 0 auto}}
 @keyframes gbob{50%{transform:translateY(-6px)}}@keyframes gpulse{50%{transform:scale(1.07)}}
 @media (prefers-reduced-motion:reduce){.sgate .sgm,.sgate .sgb{animation:none}}
+/* vòng tiến độ nạp giọng quanh linh vật (js/voice-warm.js) */
+.sgate .vlw{position:relative;display:grid;place-items:center;padding:14px;margin:-14px}
+.sgate .vlw svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none;transition:opacity .3s}
+.sgate .vlw circle{fill:none;stroke-width:7;stroke-linecap:round}.sgate .vlw .bg{stroke:rgba(255,255,255,.38)}
+.sgate .vlw .fg{stroke:url(#vlwg);filter:drop-shadow(0 0 4px rgba(255,170,60,.7));stroke-dasharray:277;stroke-dashoffset:277;transition:stroke-dashoffset .3s ease}
+.sgate .vlw.spin .fg{stroke-dasharray:90 277;stroke-dashoffset:0;transform-origin:50% 50%;animation:vlws 1.1s linear infinite}
+.sgate .vlw.done svg{opacity:0}.sgate .sgb:disabled{opacity:.55;cursor:progress;animation:none;transform:none}
+@keyframes vlws{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.sgate .vlw.spin .fg{animation:none}}

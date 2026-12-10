@@ -53,5 +53,11 @@
       F.clear(); banner(g, "learn", K.tx(g.story.title)); F.say(K.tx(g.story.learn), { emote: "happy" }); F.next(true, function () { show(0); });
     }).catch(function () { F.clear(); F.say(S.T.missing, { quiet: true }); F.next(true, function () { StoryNav.go(g.mapUrl); }, "map"); });
   }
-  root.SceneLearn = { run: run };
+  /* nạp trước giọng ngay lúc hiện trang bật loa: lời truyện + lời bài học (bản dịch nếu giao diện English) */
+  function warm(g) {
+    if (!root.StoryWarm) return;
+    load(g.topic.id).then(function (L) { if (K.lang === "en" && root.LessonEN) L = root.LessonEN.apply(L); root.StoryWarm.watch(root.StoryWarm.texts(g.story, L)); })
+      .catch(function () { root.StoryWarm.watch(root.StoryWarm.texts(g.story)); });
+  }
+  root.SceneLearn = { run: run, warm: warm };
 })(window);

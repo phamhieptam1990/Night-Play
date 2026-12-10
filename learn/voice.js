@@ -54,7 +54,7 @@
         var u = new SpeechSynthesisUtterance(spoken(text, lang)), p = PROFILE[opt.profile] || PROFILE[who] || PROFILE.def, v = pickVoice(lang), started = false;
         u.lang = LANG[lang] || lang; u.pitch = p.pitch; u.rate = p.rate * (root.NPTTS ? NPTTS.rate() : 1); if (v) u.voice = v;
         var rec = { started: false, at: Date.now() }; machine.cur = rec;
-        u.onstart = function () { started = true; rec.started = true; };
+        u.onstart = function () { started = true; rec.started = true; if (opt.start) { try { opt.start(); } catch (e) {} } };
         u.onboundary = function () { started = true; rec.started = true; };   /* Safari iPhone hay KHÔNG bắn onstart: có tiếng/đã đọc xong cũng tính là đã đọc, để đồng hồ canh không đọc LẠI lần nữa */
         u.onend = function () { started = true; rec.started = true; if (opt.done) opt.done(true); };
         u.onerror = function (e) { if (e && (e.error === "canceled" || e.error === "interrupted")) return; if (opt.fail) opt.fail(e && e.error === "not-allowed" ? "blocked" : (e && e.error) || "error"); };
@@ -83,9 +83,11 @@
     }
   }
   /* DANH SÁCH TỆP THU SẴN: shared/audio/voice/index.json = { "<nhân_vật>/<mã>": "mp3" | "webm" | "m4a" } (tạo bằng node scripts/learn/voice-index.js).
-     Chưa có tệp index.json (hoặc câu chưa có trong đó) thì đọc bằng giọng máy NGAY, không đợi tải tệp (đợi tải làm mất cú chạm của bé, giọng máy bị chặn). */
-  var EXT = ["mp3", "webm", "m4a"], index = null;
-  try { if (root.fetch) root.fetch(BASE + "index.json").then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { index = j && typeof j === "object" ? j : {}; }).catch(function () { index = {}; }); } catch (e) {}
+     Chưa có tệp index.json thì CHỜ tối đa 4 giây (xem idxWait); câu không có trong index.json thì đọc bằng giọng máy. */
+  var EXT = ["mp3", "webm", "m4a"], index = null, waitTok = 0;
+  var idxWait = [], idxReady = function () { var w = idxWait; idxWait = []; w.forEach(function (f) { try { f(); } catch (e) {} }); };
+  /* index.json/warm.json nằm sau Cache Rule 1 năm của R2: gắn ?v=<mốc 10 phút> để bản mới có hiệu lực trong 10 phút (mp3 đặt tên theo mã nên cache lâu được) */  try { if (root.fetch) root.fetch(BASE + "index.json?v=" + Math.floor(Date.now() / 600000)).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { index = j && typeof j === "object" ? j : {}; idxReady(); }).catch(function () { index = {}; idxReady(); }); else index = {}; } catch (e) { index = {}; }
+  /* index.json ở R2 (CDN) có thể về chậm hơn lời đầu tiên → CHỜ nó (tối đa 4 giây, chỉ lời MỚI NHẤT) thay vì đọc ngay bằng giọng máy */
   /* CHẾ ĐỘ GIỌNG: "rec" = tệp thu sẵn (mặc định), "sys" = giọng máy của thiết bị. Người dùng đổi ở menu ⋯ của Học Vui; lưu localStorage "learn:voice". */
   function mode() { try { return localStorage.getItem("learn:voice") === "sys" ? "sys" : "rec"; } catch (e) { return "rec"; } }
   function setMode(m) { try { localStorage.setItem("learn:voice", m === "sys" ? "sys" : "rec"); } catch (e) {} stop(); }
@@ -102,16 +104,17 @@
   function say(text, who, lang, opt) { mixId++; say1(text, who, lang, opt); }
   function say1(text, who, lang, opt) {
     who = who || "def"; lang = lang || "vi"; text = String(text || "").trim(); if (!text) return; opt = opt || {};
+    if (index === null && mode() !== "sys") { var tk = ++waitTok; idxWait.push(function () { if (tk === waitTok) say1(text, who, lang, opt); }); setTimeout(function () { if (tk === waitTok && index === null) { index = {}; idxReady(); } }, 4000); return; }
     if (lang === "en" && onlyVi(text)) lang = "vi";
     var k = key(lang, text), id = lang + "/" + k, ext = index && index[id];   /* khoá theo (ngôn ngữ, câu): một giọng chung, mọi nhân vật/môn dùng chung tệp */
     stopAudio();
     if (mode() === "sys") return machine(text, who, lang, opt);   /* người dùng chọn giọng máy */
-    if (!ext || EXT.indexOf(ext) < 0) { if (api.tryParts && api.tryParts(text, lang, opt)) return; return machine(text, who, lang, opt); }   /* đề có số: ghép tệp số + khung câu, thiếu mảnh nào thì giọng máy */
+    if (!ext || EXT.indexOf(ext) < 0) { if (api.tryParts && api.tryParts(text, lang, opt)) return; try { var ml = root.__vmiss = root.__vmiss || []; if (ml.length < 500) ml.push(lang + "|" + text); } catch (e) {} return machine(text, who, lang, opt); }   /* ghi câu thiếu mp3 (scripts/learn/voice-miss-crawl.js) */   /* đề có số: ghép tệp số + khung câu, thiếu mảnh nào thì giọng máy */
     if (ss && (ss.speaking || ss.pending)) { try { ss.cancel(); } catch (e) {} }
     var a = pre[id] || new Audio(BASE + id + "." + ext); delete pre[id]; curAudio = a;   /* mảnh đã tải sẵn (preload) thì phát ngay */
     a.onerror = function () { if (curAudio === a) machine(text, who, lang, opt); };
     var fired = false, iv = 0, fin = function () { if (fired) return; fired = true; clearInterval(iv); if (opt.done) opt.done(true); };
-    a.onended = fin;
+    a.onended = fin; a.onplaying = function () { if (opt.start) { try { opt.start(); } catch (e) {} } };   /* clip THẬT SỰ bắt đầu phát (đã tải xong) → chữ mới chạy */
     /* đoạn GIỮA của câu đọc lẫn: báo xong sớm ~90 ms trước cuối (đuôi clip chỉ còn khoảng lặng + đệm mp3) để đoạn kế vào liền, không có nhịp chờ khi đổi giọng */
     if (opt.early) iv = setInterval(function () { if (curAudio !== a) return clearInterval(iv); if (a.duration && isFinite(a.duration) && a.duration - a.currentTime < 0.09) fin(); }, 25);
     var pr = a.play(); if (pr && pr.catch) pr.catch(function () { if (curAudio === a) machine(text, who, lang, opt); });

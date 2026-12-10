@@ -329,7 +329,7 @@
   ["pointerdown", "touchstart", "keydown"].forEach(function (ev) { document.addEventListener(ev, retry, { passive: true, capture: true }); });
   function speakNow(text, o) {
     var V = root.Voice; if (!V || !text) return; stop(); hint(""); pending = null; mark(true); o = o || {};
-    var opt = { profile: o.profile || "narr", fail: function (why) { mark(false); silent(why, text, o); } };
+    var opt = { profile: o.profile || "narr", start: function () { if (S.onStart) S.onStart(); }, fail: function (why) { mark(false); silent(why, text, o); } };
     if (o.lang || !V.speak) { var vl = K.voiceLang(text); V.say(text, K.subj, o.lang || (K.subj === "tanh" && !o.vi && vl !== "vi" ? "en" : vl), opt); }
     else V.speak(text, K.subj, K.lang, opt);   /* tách đoạn Việt / Anh theo giao diện + môn (learn/voice.js) */
     var t0 = Date.now(), quiet = 0;
@@ -398,7 +398,7 @@
   "use strict";
   var K = root.StoryCore, U = root.SceneU, S = root.SceneT, V = root.SceneVoice, X = root.SceneFx;
   var $ = function (id) { return document.getElementById(id); };
-  var LM = root.LearnMascot, ok = false, nextFn = null, land = false, intro = true, talkT = 0, wordT = 0, saidT = 0;
+  var LM = root.LearnMascot, ok = false, nextFn = null, land = false, intro = true, talkT = 0, wordT = 0, waitT = 0, saidT = 0;
   function isLand() { var s = $("sc"); return s.clientWidth > s.clientHeight * 1.05; }
   function setBg() {
     land = isLand(); $("sc").dataset.o = land ? "l" : "p";
@@ -421,7 +421,7 @@
         LM.show(K.subj, K.grade).then(function (r) { ok = r; if (!r) $("pal").innerHTML = '<img alt="" src="' + K.face(K.subj, K.grade) + '">'; }); }
       else $("pal").innerHTML = '<img alt="" src="' + K.face(K.subj, K.grade) + '">';
       $("pal").onclick = function () { X.cls($("pal"), "hop", 600); F.emote("happy"); X.sfx("tap"); V.say($("bub").textContent); };
-      V.onEnd = function () { setTimeout(F.untalk, 450); }; $("cast").addEventListener("pointerdown", F.untalk); $("sc").addEventListener("pointerdown", function () { if ($("sc").classList.contains("talk")) F.untalk(); }, true);
+      V.onStart = function () { F.startWords(); }; V.onEnd = function () { setTimeout(F.untalk, 450); }; $("cast").addEventListener("pointerdown", F.untalk); $("sc").addEventListener("pointerdown", function () { if ($("sc").classList.contains("talk")) F.untalk(); }, true);
       setBg(); var t = 0; addEventListener("resize", function () { clearTimeout(t); t = setTimeout(setBg, 80); });
       if (typeof ResizeObserver !== "undefined") new ResizeObserver(function () { clearTimeout(t); t = setTimeout(setBg, 60); }).observe($("sc"));
     },
@@ -446,10 +446,14 @@
     words: function (text) {
       var b = $("bub"), ws = String(text).split(/\s+/).filter(Boolean), step = Math.min(420, Math.max(150, (String(text).length * 62) / Math.max(1, ws.length))), i = 0;
       F.unwords(); b.dataset.full = text; b.innerHTML = ""; var sp = ws.map(function (w) { var e = U.el("span", "w"); e.textContent = w; b.appendChild(e); b.appendChild(document.createTextNode(" ")); return e; });
-      if (!sp.length) return; sp[0].classList.add("on"); i = 1;
-      wordT = setInterval(function () { if (i >= sp.length) { clearInterval(wordT); return; } sp[i - 1].classList.remove("cur"); sp[i].classList.add("on", "cur"); i++; }, step);
+      if (!sp.length) return;
+      /* CHỜ giọng thật sự phát (mp3 tải xong) rồi chữ mới chạy; V.onStart gọi go(); dự phòng 4 giây (giọng máy/không có tiếng) */
+      var go = function () { clearTimeout(waitT); go = function () {}; sp[0].classList.add("on"); i = 1;
+        wordT = setInterval(function () { if (i >= sp.length) { clearInterval(wordT); return; } sp[i - 1].classList.remove("cur"); sp[i].classList.add("on", "cur"); i++; }, step); };
+      F.startWords = function () { go(); }; waitT = setTimeout(function () { go(); }, 4000);
     },
-    unwords: function () { clearInterval(wordT); var b = $("bub"); if (b && b.dataset.full != null) { b.textContent = b.dataset.full; delete b.dataset.full; fitBub(); } },
+    startWords: function () {},
+    unwords: function () { clearInterval(wordT); clearTimeout(waitT); F.startWords = function () {}; var b = $("bub"); if (b && b.dataset.full != null) { b.textContent = b.dataset.full; delete b.dataset.full; fitBub(); } },
     emote: function (n, ms) { if (LM && ok) LM.emote(n, ms || 1600); },
     hop: function () { X.cls($("pal"), "hop", 600); },
     clear: function () { F.play.innerHTML = ""; F.play.className = "play"; F.next(false); intro = true; F.untalk(); clearTimeout(saidT); $("sc").classList.remove("said"); },
@@ -744,7 +748,13 @@
       F.clear(); banner(g, "learn", K.tx(g.story.title)); F.say(K.tx(g.story.learn), { emote: "happy" }); F.next(true, function () { show(0); });
     }).catch(function () { F.clear(); F.say(S.T.missing, { quiet: true }); F.next(true, function () { StoryNav.go(g.mapUrl); }, "map"); });
   }
-  root.SceneLearn = { run: run };
+  /* nạp trước giọng ngay lúc hiện trang bật loa: lời truyện + lời bài học (bản dịch nếu giao diện English) */
+  function warm(g) {
+    if (!root.StoryWarm) return;
+    load(g.topic.id).then(function (L) { if (K.lang === "en" && root.LessonEN) L = root.LessonEN.apply(L); root.StoryWarm.watch(root.StoryWarm.texts(g.story, L)); })
+      .catch(function () { root.StoryWarm.watch(root.StoryWarm.texts(g.story)); });
+  }
+  root.SceneLearn = { run: run, warm: warm };
 })(window);
 
 ;
@@ -1289,6 +1299,7 @@
     var story = K.storyFor(topic), g = { grade: grade, subj: subj, topic: topic, story: story, mapUrl: mapUrl, learnUrl: u("learn"), testUrl: u("test"), nextUrl: nextUrl, hasL: hasL, hasT: hasT, step: step };
     document.title = K.tx(story.title); SceneFrame.init({ back: mapUrl });
     if (window.StorySfx && StorySfx.ambient) { try { StorySfx.ambient(subj); } catch (e) {} }
+    if (step === "learn" && window.SceneLearn && SceneLearn.warm) SceneLearn.warm(g); else if (window.StoryWarm) StoryWarm.watch(StoryWarm.texts(story));
     var run = function () { if (step === "learn") SceneLearn.run(g); else SceneTest.run(g); };
     if (window.StoryGate && StoryGate.need()) StoryGate.show({ title: K.tx(story.title), back: mapUrl }, run); else run();   /* trang bật loa dùng chung (một lần mỗi phiên) trước khi truyện chạy */
   });

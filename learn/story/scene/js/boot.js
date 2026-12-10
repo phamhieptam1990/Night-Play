@@ -17,6 +17,7 @@
     var story = K.storyFor(topic), g = { grade: grade, subj: subj, topic: topic, story: story, mapUrl: mapUrl, learnUrl: u("learn"), testUrl: u("test"), nextUrl: nextUrl, hasL: hasL, hasT: hasT, step: step };
     document.title = K.tx(story.title); SceneFrame.init({ back: mapUrl });
     if (window.StorySfx && StorySfx.ambient) { try { StorySfx.ambient(subj); } catch (e) {} }
+    if (step === "learn" && window.SceneLearn && SceneLearn.warm) SceneLearn.warm(g); else if (window.StoryWarm) StoryWarm.watch(StoryWarm.texts(story));
     var run = function () { if (step === "learn") SceneLearn.run(g); else SceneTest.run(g); };
     if (window.StoryGate && StoryGate.need()) StoryGate.show({ title: K.tx(story.title), back: mapUrl }, run); else run();   /* trang bật loa dùng chung (một lần mỗi phiên) trước khi truyện chạy */
   });

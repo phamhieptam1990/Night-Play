@@ -33,7 +33,8 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="ui2.css">
 <link rel="stylesheet" href="css/wide-tablet.css">
 <link rel="stylesheet" href="css/wide-desktop.css">
-<link rel="stylesheet" href="scratch/scratch.css"></head>
+<link rel="stylesheet" href="scratch/scratch.css"><link rel="stylesheet" href="css/voice-load.css">
+</head>
 <body data-subj="toan">
 <div class="spk-gate" id="spkGate" role="dialog" aria-label="Bật loa" hidden><a class="sgx" id="sgBack" href="/hoc/" aria-label="Quay lại"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><img class="sgm" id="sgMi"
   alt=""><div class="sgw"><button class="sgb" id="sgOn" type="button" aria-label="Bật loa">🔊</button></div><button class="sgs" id="sgOff" type="button"
@@ -138,7 +139,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <script src="content/lessons/index.js"></script>
 <script src="content/parent-copy.js"></script>
 <script src="limit.js"></script>
-<script src="../shared/tts.js"></script><script src="voice.js"></script><script src="voice-parts.js"></script>
+<script src="../shared/tts.js"></script><script src="voice.js"></script><script src="voice-parts.js"></script><script src="voice-prefetch.js"></script><script src="js/voice-load.js"></script>
 <script src="farm.js"></script>
 <script src="habit.js"></script>
 <script src="adventure.js"></script>
@@ -179,7 +180,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <script src="js/result.js"></script>
 <script src="js/sheet-info.js"></script>
 <script src="js/keys.js"></script>
-<script src="js/speak.js"></script>
+<script src="js/speak.js"></script><script src="js/round-warm.js"></script>
 <script src="js/events.js"></script>
 <script src="js/boot.js"></script>
 <script src="icons.js"></script>
