@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Không tìm thấy trang | Play Hub</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12141F">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/shared/favicon.svg">
+<script>
+try{var t=localStorage.getItem("theme")}catch(e){}
+document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+</script>
+<link rel="stylesheet" href="/shared/fonts.css">
+<link rel="stylesheet" href="/shared/theme.css">
+<link rel="stylesheet" href="/lp/landing.css">
+<link rel="stylesheet" href="/lp/doors.css">
+<link rel="stylesheet" href="/lp/seo-content.css">
+<link rel="stylesheet" href="/lp/not-found.css">
+</head>
+<body>
+<main class="nf">
+  <div class="nf-hero">
+    <img class="nf-logo" src="/lp/img/logo.svg" width="84" height="84" alt="">
+    <div class="nf-code" aria-hidden="true">404</div>
+  </div>
+  <h1>Ối, trang này lạc mất rồi</h1>
+  <p>Địa chỉ có thể gõ sai hoặc đã đổi. Mình sẽ đưa bạn về trang chủ sau <b id="nfN">8</b> giây, hoặc chọn một nơi để đi tiếp:</p>
+  <div class="sc-tiles nf-tiles">
+    <a class="door pop" href="/popplay/"><span class="di" aria-hidden="true">🎈</span><span class="dt"><b>Pop Play</b><small>Game cho bé</small></span></a>
+    <a class="door night" href="/cozyplay/"><span class="di" aria-hidden="true">🌙</span><span class="dt"><b>Night Play</b><small>Game cho người lớn</small></span></a>
+    <a class="door sch" href="/hoc/"><span class="di" aria-hidden="true">📚</span><span class="dt"><b>Học Vui</b><small>Bé lớp 1–5</small></span></a>
+    <a class="door scn" href="/ngoaingu/"><span class="di" aria-hidden="true">🌏</span><span class="dt"><b>Ngoại Ngữ</b><small>Anh, Nhật, Hàn</small></span></a>
+  </div>
+  <a class="btn big" href="/">Về trang chủ</a>
+  <p class="nf-en">Page not found. Taking you home in a few seconds.</p>
+</main>
+<script src="/lp/not-found.js"></script>
+</body>
+</html>

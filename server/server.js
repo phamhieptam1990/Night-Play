@@ -49,6 +49,15 @@ try {
   require("../scripts/build-moi.js").build(d); MOI_DEV = d;
   process.on("exit", () => { try { fs.rmSync(d, { recursive: true, force: true }); } catch (e) {} });
 } catch (e) { console.warn("[dev] không sinh được /moi/ cục bộ:", e.message); }
+/* Địa chỉ không có trang: bản thật (Cloudflare "404-page") trả landing/404.html với mã 404; bản dev làm giống. Chỉ cho địa chỉ trang (không đuôi hoặc .html), tệp thiếu khác vẫn 404 JSON. */
+function notFound(res, rel) {
+  const ext = path.extname(rel);
+  if (ext && ext !== ".html") return send(res, 404, { error: "not_found" });
+  fs.readFile(path.join(STATIC_ROOT, "landing", "404.html"), (err, buf) => {
+    if (err) return send(res, 404, { error: "not_found" });
+    res.writeHead(404, { "Content-Type": "text/html; charset=utf-8", "Content-Length": buf.length, "X-Content-Type-Options": "nosniff" }); res.end(buf);
+  });
+}
 function serveStatic(req, res, pathname) {
   let rel; try { rel = decodeURIComponent(pathname); } catch { return send(res, 400, { error: "bad_path" }); }
   /* Địa chỉ thư mục không có "/" cuối (vd /hoc/tieng-anh): chuyển 301 sang có "/" như Cloudflare ở bản thật, thay vì 404 */
@@ -66,9 +75,9 @@ function serveStatic(req, res, pathname) {
   if (!fs.existsSync(file) && MOI_DEV && /^\/(en\/)?moi\//.test(rel)) { const m = path.resolve(MOI_DEV, "." + rel); if (m.startsWith(MOI_DEV + path.sep) && fs.existsSync(m)) { fs.readFile(m, (err, buf) => { if (err) return send(res, 404, { error: "not_found" }); res.writeHead(200, { "Content-Type": MIME[path.extname(m)] || "text/html; charset=utf-8", "X-Content-Type-Options": "nosniff" }); res.end(buf); }); return; } }
   const inRoot = file.startsWith(STATIC_ROOT + path.sep);
   const hidden = path.relative(STATIC_ROOT, file).split(path.sep).some(s => s.startsWith(".") || s === "server" || s === "node_modules" || s === "netlify" || s === "scripts");
-  if (!inRoot || hidden) return send(res, 404, { error: "not_found" });
+  if (!inRoot || hidden) return notFound(res, rel);
   fs.readFile(file, (err, buf) => {
-    if (err) return send(res, 404, { error: "not_found" });
+    if (err) return notFound(res, rel);
     if (DEV && file.endsWith(".html")) {
       const tag = `<script>new EventSource("/__reload").onmessage=()=>location.reload()</script>`;
       buf = Buffer.from(String(buf).replace(/<\/body>/i, tag + "</body>"));
