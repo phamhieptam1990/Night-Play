@@ -16,7 +16,7 @@ function build(html, l, pg) {
   if (!url) return html;
   const vi = l === "vi", brand = vi ? "Học Vui Ngoại Ngữ" : "Fun Languages", home = SITE + (vi ? "/ngoaingu/" : "/en/ngoaingu/"), img = SITE + "/ngoaingu/assets/og/og-" + l + ".png";
   const short = title.split("|")[0].split(":")[0].trim();
-  const org = { "@type": "Organization", "@id": SITE + "/#ngoaingu-org", name: brand, url: home, logo: SITE + "/ngoaingu/assets/mascot.svg", email: "support@nightplay.vn" };
+  const org = { "@type": ["Organization", "EducationalOrganization"], "@id": SITE + "/#ngoaingu-org", name: brand, description: vi ? 'Play Hub (nightplay.vn) là nền tảng học và chơi trực tuyến chạy ngay trên trình duyệt: game ngắn không quảng cáo, Học Vui cho học sinh lớp 1–5, và Học Vui Ngoại Ngữ giúp luyện tiếng Anh, Nhật, Hàn bằng tra từ vựng, luyện nghe, nghe người thật phát âm và nói với giáo viên AI. Dùng thử miễn phí, không cần tài khoản.' : 'Play Hub (nightplay.vn) is an online learning and play platform that runs in the browser: short ad-free games, Học Vui for primary school students, and Language Learning for English, Japanese and Korean with vocabulary lookup, listening practice, real-speaker pronunciation clips and an AI speaking teacher. Free to try, no account needed.', parentOrganization: { "@id": SITE + "/#org" }, url: home, logo: SITE + "/ngoaingu/assets/mascot.svg", email: "support@nightplay.vn" };
   const graph = [
     org,
     { "@type": "WebSite", "@id": home + "#site", url: home, name: brand, inLanguage: vi ? "vi" : "en", publisher: { "@id": org["@id"] } },

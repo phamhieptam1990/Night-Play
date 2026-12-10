@@ -10,7 +10,7 @@ const A = [
       ["Furigana, romaji và phân trang", "Với tiếng Nhật, bạn bật hoặc tắt <b>furigana</b> (cách đọc kana trên chữ Hán) và <b>romaji</b>. Với tiếng Hàn có phiên âm Latinh để đọc được ngay cả khi chưa thuộc bảng chữ. Danh sách chia trang, mỗi trang 50 từ, có thanh số trang ở trên cùng để nhảy nhanh tới trang cần ôn."],
       ["Cách học đề xuất", ["Chọn đúng cấp mục tiêu, không nhảy cấp: học hết cấp thấp rồi mới sang cấp cao.", "Mỗi ngày học một trang (50 từ) bằng cách đọc từ, nghe phát âm, đọc câu ví dụ thành tiếng.", "Ẩn furigana hoặc romaji khi đã quen mặt chữ để tự kiểm tra cách đọc.", "Ôn lại các từ chưa nhớ vào hôm sau thay vì học thêm trang mới."], "ol"],
       ["Từ vựng đến từ đâu?", "Danh sách cấp độ JLPT lấy từ dữ liệu cộng đồng công khai; nghĩa và ví dụ được biên soạn lại bằng tiếng Việt. Nguồn và giấy phép được ghi công trên trang <a href=\"/ngoaingu/nguon-du-lieu/\">Nguồn dữ liệu</a>. Đây là tài liệu ôn tập, không phải đề thi chính thức."],
-      ["Học xong từ, luyện tiếp thế nào?", "Sau khi quen từ, vào <a href=\"/ngoaingu/hoc/\">Trung tâm học</a> để học theo chương: mỗi chương có ngữ pháp, bài nghe và bài kiểm tra. Khi muốn nói thật, thử <a href=\"/ngoaingu/hoc-thu/\">luyện nói với giáo viên AI</a>."],
+      ["Học xong từ, luyện tiếp thế nào?", "Sau khi quen từ, vào <a href=\"/ngoaingu/hoc/\">Trung tâm học</a> để học theo chương: mỗi chương có ngữ pháp, bài nghe và bài kiểm tra. Khi muốn nói thật, thử <a href=\"/ngoaingu/\">luyện nói với giáo viên AI</a>."],
     ],
     faq: [["Bộ từ JLPT có đủ để thi N1 không?", "Đây là bộ từ vựng ôn tập 4.500 từ chia theo cấp, hữu ích để làm nền; để thi chính thức bạn nên kết hợp thêm đề thi thử và ngữ pháp."], ["Dùng có mất phí không?", "Trang từ vựng theo cấp mở dùng thử, không cần tài khoản."], ["Dùng trên điện thoại được không?", "Được. Trang chạy trên trình duyệt điện thoại và máy tính; nghe phát âm cần máy có giọng đọc tiếng Nhật hoặc Hàn."]],
     link: ["/ngoaingu/tu-vung/", "Mở trang từ vựng theo cấp"] },
@@ -27,7 +27,7 @@ const A = [
     ],
     table: { head: ["Gói", "Mỗi tháng", "Mỗi năm"], rows: [["30 phút mỗi ngày", "79.000đ", "790.000đ"], ["60 phút mỗi ngày", "129.000đ", "1.290.000đ"], ["120 phút mỗi ngày", "199.000đ", "1.990.000đ"]] },
     faq: [["Có cần cài app không?", "Không. Mở trang là học, dùng được trên điện thoại và máy tính."], ["Micro dùng thế nào?", "Bấm nút nói, cho phép micro khi trình duyệt hỏi, nói xong sẽ tự dừng. Không có micro thì gõ chữ."], ["Sao không nghe được giọng Nhật hoặc Hàn?", "Máy cần có giọng đọc tương ứng; không có giọng thì bạn vẫn luyện bằng cách gõ."]],
-    link: ["/ngoaingu/hoc-thu/", "Thử luyện nói ngay"] },
+    link: ["/ngoaingu/", "Thử luyện nói ngay"] },
   { slug: "game-ngan-khong-quang-cao-cho-be", date: "2026-12-09",
     t: "Game ngắn không quảng cáo cho bé: Pop Play giúp bố mẹ yên tâm thế nào",
     d: "Pop Play là game ngắn cho bé, không quảng cáo, không tài khoản, không ô gõ tên; bố mẹ đặt giờ chơi và khoá màn hình. Những tiêu chí chọn game an toàn cho trẻ nhỏ.",
@@ -42,4 +42,4 @@ const A = [
     faq: [["Pop Play có miễn phí không?", "Chơi miễn phí tất cả game, không cần tài khoản."], ["Có an toàn cho bé không?", "Pop Play không có tài khoản, quảng cáo hay ô gõ tên; bố mẹ đặt giờ chơi và khoá màn hình. Hãy luôn ngồi cùng bé khi bé còn nhỏ."], ["Mất mạng có chơi được không?", "Được, sau khi bạn đã mở trang một lần có mạng. Các tính năng cần máy chủ (kiểm tra Night Pass, bảng xếp hạng, chơi hộ) thì cần mạng."]],
     link: ["/popplay/", "Chơi thử Pop Play"] },
 ];
-module.exports = A;
+module.exports = A.concat(require("./articles-geo"));

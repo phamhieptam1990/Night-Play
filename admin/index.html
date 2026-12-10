@@ -408,6 +408,7 @@ input[type=search].field::-webkit-search-cancel-button{-webkit-appearance:none}
           <div class="rank" id="plans"></div>
           <div class="hint" id="planHint"></div>
           <div class="hint" id="pwHint"></div>
+          <div class="hint" id="refHint"></div>
         </div>
         <div class="card panel p-games">
           <div class="card-h"><h2 data-i18n="gamesTitle"></h2><span class="sub" id="gamesSub"></span></div>
@@ -553,7 +554,7 @@ const I18N = {
     asof:"Cập nhật {time}", asofTz:"Giờ Việt Nam (GMT+7)", menu:"Tuỳ chọn", panelsLabel:"Chọn khung hiển thị", pnRev:"Doanh thu", pnTraf:"Lưu lượng", pnPlans:"Gói", pnGames:"Game hot", pnLive:"Đang chơi",
     revTitle:"Doanh thu theo ngày", trafTitle:"Lưu lượng truy cập", views:"Lượt truy cập", plays:"Lượt chơi",
     viewTable:"Xem dạng bảng", viewChart:"Xem dạng biểu đồ",
-    paywallHint:"Chế độ khóa: {v} lượt xem · {c} bấm nâng cấp · {t} dùng thử.", plansTitle:"Doanh thu theo gói", ordersN:"{n} đơn", plansHint:"Chỉ tính đơn đã thanh toán trong {n} ngày.",
+    refHint:"Lượt mở trang đến từ AI/tìm kiếm: {l}.", paywallHint:"Chế độ khóa: {v} lượt xem · {c} bấm nâng cấp · {t} dùng thử.", plansTitle:"Doanh thu theo gói", ordersN:"{n} đơn", plansHint:"Chỉ tính đơn đã thanh toán trong {n} ngày.",
     gamesTitle:"Game hot", gamesSub:"theo lượt chơi · {n} ngày", gamesEmpty:"Chưa có lượt chơi nào trong {n} ngày.",
     liveTitle:"Đang chơi", liveSub:"cập nhật mỗi 30 giây", livePeople:"người đang chơi", liveEmpty:"Hiện chưa có ai đang chơi.", liveMore:"và {n} game khác",
     playNote:"trong {n} game", playNone:"Chưa có ai đang chơi",
@@ -607,7 +608,7 @@ const I18N = {
     asof:"Updated {time}", asofTz:"Vietnam time (GMT+7)", menu:"Options", panelsLabel:"Choose panel", pnRev:"Revenue", pnTraf:"Traffic", pnPlans:"Plans", pnGames:"Hot games", pnLive:"Live",
     revTitle:"Revenue by day", trafTitle:"Traffic", views:"Visits", plays:"Plays",
     viewTable:"View as table", viewChart:"View as chart",
-    paywallHint:"Locked modes: {v} views · {c} upgrade clicks · {t} trials.", plansTitle:"Revenue by plan", ordersN:"{n} orders", plansHint:"Paid orders only, last {n} days.",
+    refHint:"Visits from AI/search: {l}.", paywallHint:"Locked modes: {v} views · {c} upgrade clicks · {t} trials.", plansTitle:"Revenue by plan", ordersN:"{n} orders", plansHint:"Paid orders only, last {n} days.",
     gamesTitle:"Top games", gamesSub:"by plays · {n} days", gamesEmpty:"No plays in the last {n} days.",
     liveTitle:"Playing now", liveSub:"refreshes every 30 s", livePeople:"playing now", liveEmpty:"Nobody is playing right now.", liveMore:"and {n} more games",
     playNote:"across {n} games", playNone:"Nobody playing",
@@ -952,6 +953,7 @@ function drawPlans() {
     '<div class="rk-val">' + esc(compact(r.revenue)) + " ₫ <small>· " + esc(t("ordersN", { n: r.orders })) + "</small></div></div></div>").join("");
   const pw = stats.paywall || { view: 0, click: 0, trial: 0 };
   $("planHint").textContent = t("plansHint", { n: days });
+  $("refHint").textContent = (stats.refs || []).length ? t("refHint", { l: stats.refs.map(r => r.src + " " + nf.format(r.n)).join(" · ") }) : "";
   $("pwHint").textContent = pw.view || pw.click || pw.trial ? t("paywallHint", { v: nf.format(pw.view), c: nf.format(pw.click), t: nf.format(pw.trial) }) : "";
 }
 /* game hot: xếp theo lượt chơi trong kỳ; mũi tên so với kỳ liền trước cùng độ dài (có ký hiệu, không chỉ dựa vào màu) */

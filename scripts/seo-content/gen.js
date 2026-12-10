@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Sinh trang SEO nội dung vào landing/: /san-pham/, /en/products/, /bai-viet/ và 3 bài. Chạy: node scripts/seo-content/gen.js (rồi build). */
+/* Sinh trang SEO nội dung vào landing/: /san-pham/, /en/products/, /bai-viet/ và các bài viết. Chạy: node scripts/seo-content/gen.js (rồi build). */
 "use strict";
 const fs = require("fs"), path = require("path");
 const { SITE, page, org, site, crumbs, faq } = require("./layout");

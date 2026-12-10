@@ -28,6 +28,18 @@ window.Track = (() => {
     send({ e: "play", s: cur.s, g: cur.g, n: cur.n, i: cur.i });
     timer = setInterval(beat, BEAT_MS);
   }
+  /* Nguồn đến từ trợ lý AI / công cụ tìm kiếm: chỉ gửi NHÓM THÔ (chatgpt, perplexity, gemini, claude, copilot, google, bing), không gửi địa chỉ trang giới thiệu, không gửi đường dẫn; mỗi lần mở trang một lần. */
+  const REF = [["chatgpt", /(^|\.)(chatgpt\.com|chat\.openai\.com|openai\.com)$/], ["perplexity", /(^|\.)perplexity\.ai$/], ["gemini", /(^|\.)gemini\.google\.com$/], ["claude", /(^|\.)claude\.ai$/],
+    ["copilot", /(^|\.)copilot\.microsoft\.com$/], ["google", /(^|\.)google\.[a-z.]+$/], ["bing", /(^|\.)bing\.com$/]];
+  function refGroup() {
+    try {
+      const u = new URLSearchParams(location.search).get("utm_source"), want = u ? u.toLowerCase().replace(/\.(com|ai)$/, "") : "";
+      const hit = REF.find(r => r[0] === want); if (hit) return hit[0];
+      const hm = /^https?:\/\/([^\/?#:]+)/i.exec(document.referrer || ""), h = hm ? hm[1].toLowerCase() : "";   // (không dùng new URL: tên URL đã là hằng của tệp này)
+      const m = h && REF.find(r => r[1].test(h)); return m ? m[0] : "";
+    } catch (e) { return ""; }
+  }
+  const rg = refGroup(); if (rg) send({ e: "ref", g: rg });
   addEventListener("pagehide", stop);
   return { view: site => send({ e: "view", s: site }), play, stop };
 })();

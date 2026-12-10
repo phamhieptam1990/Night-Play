@@ -381,6 +381,7 @@ route("POST", /^\/api\/restore\/verify$/, async ({ body, ip, headers }) => {
 const TZ = "Asia/Ho_Chi_Minh";   // ngày thống kê tính theo giờ Việt Nam
 /* ===== THỐNG KÊ TRUY CẬP (ẩn danh; không lưu IP, UA hay mã định danh lâu dài) ===== */
 const SITES = new Set(["home", "popplay", "cozyplay", "subscribe", "learn", "ngoaingu"]);   // learn = Học Vui, ngoaingu = Học Vui Ngoại Ngữ (chỉ đếm lượt mở trang)
+const REF_GROUPS = new Set(["chatgpt", "perplexity", "gemini", "claude", "copilot", "google", "bing"]);
 const clean = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, n);
 const TODAY = "(now() at time zone $1)::date";
 /* Body: { e: view|play|beat|stop, s: site, g: id game, n: tên game, i: mã phiên chơi (ngẫu nhiên, 1 lần chơi) } */
@@ -388,7 +389,11 @@ route("POST", /^\/api\/t$/, async ({ body }) => {
   const e = String(body.e || ""), site = String(body.s || "");
   const game = clean(body.g, 40), name = clean(body.n, 40), sid = clean(body.i, 32);
   const okGame = /^[a-z0-9_-]{1,40}$/.test(String(body.g == null ? "" : body.g)), okSid = /^[a-z0-9]{8,32}$/.test(String(body.i == null ? "" : body.i));
-  if (e === "stop") {
+  if (e === "ref") {   // nguồn đến từ AI/công cụ tìm kiếm: chỉ nhóm thô trong danh sách cố định, đếm theo ngày (site "ref")
+    if (!REF_GROUPS.has(String(body.g || ""))) return out(400, { error: "bad_ref" });
+    await db.query(`insert into stats_daily(day, site, game, views) values (${TODAY}, 'ref', $2::text, 1)
+      on conflict (day, site, game) do update set views = stats_daily.views + 1`, [TZ, String(body.g)]);
+  } else if (e === "stop") {
     if (okSid) await db.query("delete from presence where sid = $1", [sid]);
   } else if (!SITES.has(site)) {
     return out(400, { error: "bad_site" });
@@ -451,7 +456,7 @@ route("GET", /^\/api\/admin\/stats$/, async ({ headers, ip, query }) => {
   const denied = await adminGuard(headers, ip); if (denied) return denied;
   const days = Math.min(365, Math.max(1, parseInt(query.get("days"), 10) || 30));
   const { rows: [{ start }] } = await db.query("select (((now() at time zone $1)::date - ($2::int - 1))::timestamp at time zone $1) as start", [TZ, days]);
-  const [tot, daily, plans, users, passes, review, traffic, games, prevGames, live, paywall] = await Promise.all([
+  const [tot, daily, plans, users, passes, review, traffic, games, prevGames, live, refs, paywall] = await Promise.all([
     db.query(`select
         count(*) filter (where status = 'paid' and paid_at >= $1)::int paid_period,
         coalesce(sum(amount) filter (where status = 'paid' and paid_at >= $1), 0)::bigint revenue_period,
@@ -470,7 +475,7 @@ route("GET", /^\/api\/admin\/stats$/, async ({ headers, ip, query }) => {
     db.query(`select count(*)::int n from txs where result <> 'granted'`),
     db.query(`select to_char(d, 'YYYY-MM-DD') as day, coalesce(sum(s.views), 0)::bigint views, coalesce(sum(s.plays), 0)::bigint plays, coalesce(sum(s.play_seconds), 0)::bigint secs
       from generate_series(($1::timestamptz at time zone $2)::date, (now() at time zone $2)::date, interval '1 day') d
-      left join stats_daily s on s.day = d::date group by d order by d`, [start, TZ]),
+      left join stats_daily s on s.day = d::date and s.site <> 'ref' group by d order by d`, [start, TZ]),
     db.query(`select site, game, max(name) as name, sum(plays)::int plays, sum(play_seconds)::bigint secs from stats_daily
       where game <> '' and day >= ($1::timestamptz at time zone $2)::date group by site, game having sum(plays) > 0
       order by plays desc, secs desc limit 8`, [start, TZ]),
@@ -478,6 +483,7 @@ route("GET", /^\/api\/admin\/stats$/, async ({ headers, ip, query }) => {
       where game <> '' and day >= (($1::timestamptz at time zone $2)::date - $3::int) and day < ($1::timestamptz at time zone $2)::date
       group by site, game`, [start, TZ, days]),
     liveNow(),
+    db.query(`select game as src, sum(views)::int n from stats_daily where site = 'ref' and day >= ($1::timestamptz at time zone $2)::date group by game order by n desc`, [start, TZ]),
     db.query(`select split_part(key, ':', 1) as f, split_part(key, ':', 2) as k, sum(n)::int n from paywall_daily where day >= ($1::timestamptz at time zone $2)::date group by 1, 2`, [start, TZ])
   ]);
   const t = tot.rows[0];
@@ -503,6 +509,7 @@ route("GET", /^\/api\/admin\/stats$/, async ({ headers, ip, query }) => {
                avgMin: r.plays ? Math.round(Number(r.secs) / r.plays / 6) / 10 : 0, prevPlays: prev ? prev.plays : 0 };
     }),
     live,
+    refs: refs.rows.map(r => ({ src: r.src, n: r.n })),
     paywall: { view: paywall.rows.filter(r => r.k === "view").reduce((a, r) => a + r.n, 0), click: paywall.rows.filter(r => r.k === "click").reduce((a, r) => a + r.n, 0), trial: paywall.rows.filter(r => r.k === "trial").reduce((a, r) => a + r.n, 0),
       byFeature: paywall.rows.map(r => ({ feature: r.f, kind: r.k, n: r.n })) },
     plans: Object.keys(PLANS).map(id => ({ plan: id, price: PLANS[id].amount, orders: byPlan[id] ? byPlan[id].n : 0, revenue: byPlan[id] ? Number(byPlan[id].revenue) : 0 }))

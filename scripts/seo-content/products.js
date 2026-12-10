@@ -1,11 +1,11 @@
 /* Nội dung trang giới thiệu sản phẩm (VI + EN): mỗi sản phẩm — dành cho ai, có gì, giá. Số liệu lấy từ chính sản phẩm (xem docs). */
 "use strict";
-const { SITE, page, org, site, crumbs, faq } = require("./layout");
+const { ABOUT, SITE, page, org, site, crumbs, faq } = require("./layout");
 const P = {
   vi: {
     path: "/san-pham/", lang: "vi", t: "Giới thiệu sản phẩm Play Hub (nightplay.vn): game ngắn, Học Vui, Học Vui Ngoại Ngữ",
     d: "Play Hub gồm Pop Play cho bé, Night Play cho người lớn, Học Vui cho học sinh lớp 1–5 và Học Vui Ngoại Ngữ (tiếng Anh, Nhật, Hàn). Tính năng, đối tượng và giá từng sản phẩm.",
-    h1: "Play Hub gồm những sản phẩm nào?", lead: "Play Hub (nightplay.vn) là bộ sản phẩm chạy ngay trên trình duyệt: game ngắn không quảng cáo, ứng dụng học cho học sinh tiểu học và khu luyện ngoại ngữ có giáo viên AI. Không cần cài ứng dụng.",
+    h1: "Play Hub gồm những sản phẩm nào?", lead: ABOUT.vi,
     home: "Trang chủ", prods: [
       ["Pop Play", "/popplay/", "Game ngắn cho bé", "Bé nhỏ và bố mẹ (bố mẹ nên ngồi cùng bé)", ["Game một màn hình, học chữ, số, màu, nhịp trong vài phút", "Không quảng cáo, không tài khoản, không ô gõ tên", "Bố mẹ đặt giới hạn 15–120 phút mỗi ngày và bật/tắt từng game trong mục Phụ huynh", "Chạy cả khi mất mạng (sau khi đã mở trang một lần)"], "Miễn phí để chơi"],
       ["Night Play", "/cozyplay/", "Game xả stress cho người lớn", "Người đi làm, sinh viên", ["Game ngắn một màn hình, hợp giờ nghỉ", "Mỗi game có bản cơ bản miễn phí", "Chơi hộ: bạn chơi tiếp ván dở qua link; thách đấu: gửi link để đấu cùng ván", "Không quảng cáo, không theo dõi cá nhân"], "Miễn phí; Night Pass tuỳ chọn mở thêm chế độ, độ khó, giao diện"],
@@ -27,7 +27,7 @@ const P = {
   en: {
     path: "/en/products/", lang: "en", t: "Play Hub products (nightplay.vn): short games, Học Vui, Language Learning",
     d: "Play Hub includes Pop Play for kids, Night Play for adults, Học Vui for primary school and Language Learning (English, Japanese, Korean). Features, audience and prices.",
-    h1: "What products does Play Hub include?", lead: "Play Hub (nightplay.vn) runs in the browser: short ad-free games, learning apps for primary school students and a language practice area with an AI teacher. No app to install.",
+    h1: "What products does Play Hub include?", lead: ABOUT.en,
     home: "Home", prods: [
       ["Pop Play", "/popplay/", "Short games for kids", "Young children and their parents (parents should sit with small children)", ["One-screen games that teach letters, numbers, colours and rhythm in minutes", "No ads, no account, no name box", "Parents set a 15–120 minute daily limit and switch each game on or off in the Parents section", "Works offline (after one visit with a connection)"], "Free to play"],
       ["Night Play", "/cozyplay/", "Stress-relief games for adults", "Working adults, students", ["Short one-screen games for breaks", "Every game has a free basic version", "Play-for-me: a friend continues your game by link; challenge: send a link to compete on the same run", "No ads, no personal tracking"], "Free; optional Night Pass unlocks extra modes, difficulty and themes"],
