@@ -15,6 +15,7 @@ VOICE = {"en": "af_bella", "vi": "Mỹ Duyên"}
 args = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith("--") and sys.argv[i - 1] != "--limit"]
 FORCE, ONLYFIX = "--force" in sys.argv, "--only-fixed" in sys.argv
 LIMIT = next((int(sys.argv[i + 1]) for i, a in enumerate(sys.argv) if a == "--limit"), 0)
+_IDX = json.load(open(os.path.join(OUT, "index.json"), encoding="utf8")) if os.path.exists(os.path.join(OUT, "index.json")) else {}   # mp3 đã có trên R2 (không còn trong repo) nằm trong index.json
 FIX_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "voice-fix.json")
 FIX = json.load(open(FIX_PATH, encoding="utf8")) if os.path.exists(FIX_PATH) else {}
 
@@ -72,7 +73,7 @@ for r in rows:
     lang, f, text = r["ngon_ngu"], r["tep"], r["cau"]; fx = FIX.get(lang + "|" + text)
     if ONLYFIX and not fx: continue
     out = os.path.join(OUT, lang, f)
-    if os.path.exists(out) and not FORCE: skip += 1; continue
+    if (os.path.exists(out) or lang + "/" + os.path.splitext(f)[0] in _IDX) and not FORCE: skip += 1; continue
     if LIMIT and done >= LIMIT: break
     try:
         a, sr = synth(fx or r.get("doc") or text, lang); b = mp3(tidy(a, sr), sr)

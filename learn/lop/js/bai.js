@@ -54,7 +54,17 @@ const SH={
   rect:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="4" y="25" width="92" height="50" rx="6" fill="#34D399" stroke="#fff" stroke-width="4"/></svg>'
 };
 let L=null, steps=[], idx=0, curText="", doneSet={};
+/* NẠP TRƯỚC giọng của cả bài (nằm sau màn bật loa nên bé không phải chờ): mọi lời t/yes/no/say/pts/hint/q + lời các bạn Số/Chữ; màn đầu nạp trước, nối tiếp là phần còn lại */
+function prefetchLesson(){
+  if(!window.Voice||!Voice.prefetch) return; const out=[], VK=["t","yes","no","say","rhyme","q","hint","pts","done"];
+  const walk=o=>{ if(Array.isArray(o)) return o.forEach(walk); if(!o||typeof o!=="object") return;
+    for(const [k,v] of Object.entries(o)){ if(k==="art") continue; if(typeof v==="string"&&VK.includes(k)) out.push({t:strip(v),l:"vi"}); else if(v&&typeof v==="object") walk(v);
+      if((k==="sym"||k==="target")&&window.LearnBuddy&&LearnBuddy.has(v)){ const d=LearnBuddy.get(v); out.push({t:d.say+". "+d.rhyme,l:"vi"},{t:d.say,l:"vi"}); } } };
+  walk(L.screens); walk(L.tryit);
+  if(window.VoiceLoad) VoiceLoad.watch(out); else Voice.prefetch(out,{conc:4,timeout:30000});
+}
 function build(){
+  try{ prefetchLesson(); }catch(e){}
   steps=L.screens.map((s,i)=>({kind:"learn",s,i})).concat(L.tryit.map((s,i)=>({kind:"try",s,i})),[{kind:"end"}]);
   document.title="Học Vui · "+L.title;
   const d=$("dots"); d.innerHTML=""; steps.forEach(()=>d.appendChild(document.createElement("i")));

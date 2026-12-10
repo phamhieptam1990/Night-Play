@@ -24,3 +24,15 @@
 .newbd b{font-size:22px}.newbd.out{opacity:0;transform:translateY(-10px);transition:.45s}
 @keyframes nbin{from{opacity:0;transform:translateY(14px) scale(.7)}}@media (prefers-reduced-motion:reduce){.newbd{animation:none}}
 @keyframes vh{50%{transform:scale(1.04)}}@media (prefers-reduced-motion:reduce){.vhint{animation:none}}
+/* vòng tiến độ nạp giọng quanh linh vật (learn/lop/js/voice-load.js) */
+.spk-gate .vl-wrap{position:relative;display:grid;place-items:center;padding:14px;margin:-14px}
+.spk-gate .vl-wrap svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none;transition:opacity .3s}
+.spk-gate .vl-wrap circle{fill:none;stroke-width:3.4;stroke-linecap:round}
+.spk-gate .vl-wrap .bg{stroke:rgba(255,255,255,.3)}
+.spk-gate .vl-wrap .fg{stroke:#fff;stroke-dasharray:289;stroke-dashoffset:289;transition:stroke-dashoffset .3s ease}
+.spk-gate .vl-wrap.spin .fg{stroke-dasharray:70 289;stroke-dashoffset:0;transform-origin:50% 50%;animation:vls 1.1s linear infinite}
+.spk-gate .vl-wrap.done svg{opacity:0}
+.spk-gate .vl-t{margin:0;font-size:15px;font-weight:800;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+@keyframes vls{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spk-gate .vl-wrap.spin .fg{animation:none}}
+.spk-gate .sgb:disabled{opacity:.55;cursor:progress;transform:none;animation:none}

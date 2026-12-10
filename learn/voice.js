@@ -5,7 +5,8 @@
    Mã tệp = Voice.key(ngôn_ngữ, text), thư mục = en|vi; tệp thu sẵn phải có trong shared/audio/voice/index.json (node scripts/learn/voice-index.js). Hồ sơ giọng từng nhân vật ở PROFILE (pitch >1 = cao/trẻ con hơn). */
 (function (root) {
   "use strict";
-  var BASE = (function () { try { var s = document.currentScript && document.currentScript.src; if (s) return s.replace(/learn\/voice\.js.*$/, "shared/audio/voice/"); } catch (e) {} return "/shared/audio/voice/"; })();
+  /* mp3 thu sẵn nằm ở Cloudflare R2 (voice.nightplay.vn, bucket nightplay-voice; tải lên bằng scripts/learn/voice-r2-upload.sh), không có trong repo/dist. */
+  var BASE = "https://voice.nightplay.vn/";
   /* hồ sơ: pitch/rate cho giọng máy. Nhân vật theo MÔN: toan (Mochi), tviet (Mầm), tanh (Bibi) + bạn trái cây theo môn + Sen Sen */
   var PROFILE = {
     toan:  { pitch: 1, rate: 1 }, tviet: { pitch: 1, rate: .96 }, tanh: { pitch: 1, rate: 1 },

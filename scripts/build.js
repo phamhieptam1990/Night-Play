@@ -12,7 +12,8 @@ fs.mkdirSync(dist, { recursive: true });
 for (const p of PUBLIC) {
   const src = path.join(root, p);
   if (!fs.existsSync(src)) { console.warn("bỏ qua (không tồn tại): " + p); continue; }
-  fs.cpSync(src, path.join(dist, p), { recursive: true, filter: s => !path.basename(s).startsWith(".") });
+  /* mp3 giọng thu sẵn (shared/audio/voice/vi|en) KHÔNG đóng vào dist: phát từ R2 (voice.nightplay.vn, learn/voice.js). Muốn đóng gói như cũ: KEEP_VOICE=1 */
+  fs.cpSync(src, path.join(dist, p), { recursive: true, filter: s => !path.basename(s).startsWith(".") && (process.env.KEEP_VOICE || !/shared\/audio\/voice\/(vi|en)$/.test(s.split(path.sep).join("/"))) });
 }
 /* Landing giới thiệu (landing/*): mỗi mục con được copy lên GỐC dist (/ = index.html VI, /en/, /lp/ = css/js/ảnh, /sitemap.xml, /robots.txt); chỉ site công khai, không có ở admin */
 if (TARGET !== "admin") {

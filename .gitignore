@@ -23,3 +23,7 @@ __pycache__/
 # tệp trung gian sinh lại được (build-vocab-jlpt/topik work)
 scripts/ngoaingu/vocab-src/ja/work/
 scripts/ngoaingu/vocab-src/ko-topik/work/
+
+# mp3 giọng thu sẵn nằm ở Cloudflare R2 (voice.nightplay.vn), không đưa vào git; index.json + danh-sach-*.csv vẫn theo dõi
+shared/audio/voice/vi/
+shared/audio/voice/en/
