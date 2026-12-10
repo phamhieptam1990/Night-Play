@@ -25,9 +25,12 @@
     el.appendChild(b); el.appendChild(m); document.body.appendChild(el); void el.offsetWidth; el.classList.add("on");
     el.addEventListener("pointerdown", end);
     var step = Math.min(420, Math.max(150, text.length * 62 / Math.max(1, ws.length))), i = 0;
-    if (!reduce && sp.length) {
-      sp[0].classList.add("on", "cur"); i = 1;
-      wt = setInterval(function () { if (i >= sp.length) { clearInterval(wt); return; } sp[i - 1].classList.remove("cur"); sp[i].classList.add("on", "cur"); i++; }, step);
+    if (!reduce && sp.length) {   /* chữ chỉ chạy khi giọng THẬT SỰ phát (mp3 tải xong / em chạm bật loa); tắt tiếng thì chạy luôn; tối đa chờ 9 giây */
+      var born = Date.now(), poll = setInterval(function () {
+        var V = root.Voice, ok = !V || !V.began || (Date.now() - born > 250 && V.began()) || Date.now() - born > 9000; if (!ok || !el) { if (!el) clearInterval(poll); return; }
+        clearInterval(poll); sp[0].classList.add("on", "cur"); i = 1;
+        wt = setInterval(function () { if (i >= sp.length) { clearInterval(wt); return; } sp[i - 1].classList.remove("cur"); sp[i].classList.add("on", "cur"); i++; }, step);
+      }, 80);
     }
     if (auto() && root.Voice) {
       try { var V = root.Voice, say = V.speak ? function (t, w, o) { V.speak(t, w, K.lang, o); } : function (t, w, o) { V.say(t, w, K.voiceLang(t), o); }; say(text, K.subj, { profile: "narr", fail: function () { if (root.__storySaying === text) root.__storySaying = ""; },

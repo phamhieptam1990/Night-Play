@@ -70,7 +70,7 @@
     }
     if (ids.length < 2 || !ids.some(function (u) { return typeof u === "string"; })) return false;   /* một mảnh duy nhất đã được Voice.say xử lý như câu thường; toàn mảnh máy thì để đọc máy nguyên câu */
     var my = ++token; ids.forEach(function (u) { if (typeof u === "string") try { root.fetch(u); } catch (e) {} });   /* làm nóng bộ nhớ đệm để mảnh sau nối ngay */
-    if (!el) el = new Audio();
+    if (!el) el = (V.sharedAudio && V.sharedAudio("parts")) || new Audio(); el.__sil = false;
     var n = 0, ss = root.speechSynthesis; try { if (ss && (ss.speaking || ss.pending)) ss.cancel(); } catch (e) {}
     (function next() {
       if (my !== token) return;

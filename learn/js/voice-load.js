@@ -20,15 +20,25 @@
     var t = document.createElement("p"); t.className = "vl-t"; t.setAttribute("role", "status"); t.textContent = "Đang chuẩn bị giọng đọc…";
     w.parentNode.insertBefore(t, w.nextSibling); return { w: w, t: t, fg: w.querySelector(".fg"), on: on };
   }
+  /* KHOÁ nút bật loa ngay khi trang dựng xong (trước cả lúc watch chạy); không ai gọi watch trong 4 giây thì mở lại để khỏi kẹt */
+  var pre = null, watching = false;
+  function lockEarly() {
+    var b = document.getElementById("sgOn"), g = document.getElementById("spkGate"); if (!b || !g || g.hidden || b.disabled) return;
+    pre = b; b.disabled = true; b.setAttribute("aria-busy", "true");
+    setTimeout(function () { if (!watching && pre) { pre.disabled = false; pre.removeAttribute("aria-busy"); } }, 4000);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", lockEarly); else lockEarly();
   root.VoiceLoad = {
     watch: function (items, label) {   /* items: mảng lời {t,l} hoặc TÊN NHÓM (chuỗi) trong warm.json */
-      var V = root.Voice; if (!V || !V.prefetch) return;
+      var V = root.Voice; if (!V || !V.prefetch) return; watching = true;
       var ui = null, over = false;
+      var early = document.getElementById("sgOn") || document.querySelector(".psg-b");   /* KHOÁ nút loa NGAY (không đợi 250 ms vẽ vòng): bé không bấm lọt vào lúc chưa tải */
+      if (early && (early === pre || (!early.disabled && !early.closest("[hidden]")))) { early.disabled = true; early.setAttribute("aria-busy", "true"); } else early = null;
       var t1 = setTimeout(function () { if (over) return; ui = mount(); if (ui && label) ui.t.textContent = label; if (ui) setTimeout(close, 25000); }, 250);   /* mở loa ngay khi có clip đầu (không chờ hết), tối đa 25 giây */
-      var close = function () { if (over) return; over = true; clearTimeout(t1); if (!ui) return; ui.w.classList.add("done"); ui.t.remove(); if (ui.on) { ui.on.disabled = false; ui.on.removeAttribute("aria-busy"); } };
+      var close = function () { if (over) return; over = true; clearTimeout(t1); if (early) { early.disabled = false; early.removeAttribute("aria-busy"); } if (!ui) return; ui.w.classList.add("done"); ui.t.remove(); if (ui.on) { ui.on.disabled = false; ui.on.removeAttribute("aria-busy"); } };
       var pf = typeof items === "string" ? function (o) { return V.prefetchGroup(items, o); } : function (o) { return V.prefetch(items, o); };
-      pf({ conc: 4, concFn: function () { return over ? 2 : 4; }, timeout: 120000, onProgress: function (n, tot) {   /* mở loa ngay khi clip đầu sẵn sàng; phần còn lại tải ngầm 2 luồng để clip bé bấm không bị chen băng thông */
-        var need = Math.min(tot, 1); if (n >= need) return close();
+      pf({ arm: true, conc: 4, concFn: function () { return over ? 2 : 4; }, timeout: 120000, onProgress: function (n, tot) {   /* mở loa ngay khi clip đầu sẵn sàng; phần còn lại tải ngầm 2 luồng để clip bé bấm không bị chen băng thông */
+        var need = Math.min(tot, 1); if (n >= need) { var ar = V.armReady ? V.armReady() : null; return ar && ar.then ? ar.then(close, close) : close(); }   /* mở loa khi clip đầu đã sẵn sàng phát (đã nạp vào phần tử âm thanh) */
         if (!ui || !tot) return; ui.w.classList.remove("spin"); ui.fg.style.strokeDashoffset = String(C * (1 - n / need));
       } }).then(close, close);
     }

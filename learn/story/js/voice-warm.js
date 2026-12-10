@@ -23,9 +23,12 @@
     watch: function (items) {
       var V = root.Voice; if (!V || !V.prefetch) return;
       var ui = null, over = false;
-      var close = function () { if (over) return; over = true; clearTimeout(t1); if (!ui) return; ui.w.classList.add("done"); if (ui.on) { ui.on.disabled = false; ui.on.removeAttribute("aria-busy"); } };
-      var t1 = setTimeout(function () { if (over) return; ui = mount(); if (ui) setTimeout(close, 8000); }, 250);
-      V.prefetch(items, { conc: 4, timeout: 30000, onProgress: function (n, tot) { if (!ui || !tot) return; ui.w.classList.remove("spin"); ui.fg.style.strokeDashoffset = String(C * (1 - n / tot)); } }).then(close, close);
+      var early = document.querySelector(".sgb");   /* khoá nút loa NGAY, không đợi 250 ms vẽ vòng */
+      if (early && !early.disabled) { early.disabled = true; early.setAttribute("aria-busy", "true"); } else early = null;
+      var close = function () { if (over) return; over = true; clearTimeout(t1); if (early) { early.disabled = false; early.removeAttribute("aria-busy"); } if (!ui) return; ui.w.classList.add("done"); if (ui.on) { ui.on.disabled = false; ui.on.removeAttribute("aria-busy"); } };
+      var t1 = setTimeout(function () { if (over) return; ui = mount(); if (ui) setTimeout(close, 25000); }, 250);
+      V.prefetch(items, { arm: true, conc: 4, concFn: function () { return over ? 2 : 4; }, timeout: 120000, onProgress: function (n, tot) {   /* mở loa ngay khi clip đầu đã sẵn sàng phát; phần còn lại nạp ngầm 2 luồng */
+        if (n >= Math.min(tot, 1)) { var ar = V.armReady ? V.armReady() : null; return ar && ar.then ? ar.then(close, close) : close(); } } });
     }
   };
 })(window);

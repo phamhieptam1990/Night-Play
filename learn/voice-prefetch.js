@@ -26,6 +26,7 @@
         }
         (items || []).forEach(function (it) { if (it && it.id) { if (idx[it.id]) add(it.id, idx[it.id]); return; } var t = typeof it === "string" ? it : it && it.t; if (t) want(t, (it && it.l) || "vi", false); });
         var i = 0, active = 0, ok = 0, fin = 0, tot = urls.length;
+        if (opt.arm && urls[0] && V.armUrl) V.armUrl(urls[0][1]);   /* clip đầu nạp thẳng vào phần tử âm thanh dùng chung → bấm bật loa là phát luôn */
         if (!tot) return end(0);
         (function pump() {
           if (i >= urls.length && !active) return end(ok);

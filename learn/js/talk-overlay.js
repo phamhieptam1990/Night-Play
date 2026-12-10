@@ -29,7 +29,7 @@
     function tick() {
       raf = 0; if (my !== seq || !el) return;
       var v = V(), now = Date.now(), talking = !!(v && v.speaking && v.speaking()), a = v && v.current ? v.current() : null;
-      if (!began && (talking || !v || now - born > 1400)) { began = now; t0 = now; }   // có tiếng (hoặc chờ quá lâu: tắt tiếng) mới bắt đầu chạy chữ
+      if (!began && (!v || (v.began ? (now - born > 250 && v.began()) : (talking || now - born > 1400)) || now - born > 9000)) { began = now; t0 = now; }   // chờ tiếng THẬT SỰ phát (mp3 tải xong / chờ chạm loa), tối đa 9 s   // có tiếng (hoặc chờ quá lâu: tắt tiếng) mới bắt đầu chạy chữ
       if (began) {
         if (a && a.duration && isFinite(a.duration) && !a.paused) { if (a.currentTime > 0) mark(idxAt(Math.min(1, a.currentTime / a.duration / share))); }
         else mark(idxAt((now - t0) / est));

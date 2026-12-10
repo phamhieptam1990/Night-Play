@@ -115,6 +115,31 @@
     var go = function () { ["click", "touchend", "keydown"].forEach(function (ev) { document.removeEventListener(ev, go, true); }); blockedHook = false; var vg = document.getElementById("vbGate"); if (vg) vg.remove(); var a = blockedArgs; blockedArgs = null; if (a) say1(a[0], a[1], a[2], a[3]); };
     ["click", "touchend", "keydown"].forEach(function (ev) { document.addEventListener(ev, go, true); });
   }
+  var playTok = 0, shared = {}, SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=";
+  function sharedAudio(name) { if (!shared[name]) { try { shared[name] = new Audio(); } catch (e) { return null; } } return shared[name]; }
+  /* mở khoá các phần tử âm thanh dùng chung ở cú chạm/phím đầu tiên của trang (phát im lặng ngay trong cú chạm) */
+  function unlockAudio() {
+    ["say", "parts"].forEach(function (n) { var a = sharedAudio(n); if (!a || a.__un || a.__armed) return;   /* có clip nạp sẵn: để cú phát thật (trong cú chạm) mở khoá luôn */
+      if (!a.paused && !a.__sil) { a.__un = 1; return; }   /* đang phát clip thật: chính nó đã mở khoá, đừng ngắt */
+      a.__un = 1;
+      try { a.__sil = true; a.src = SILENT; var p = a.play(); if (p && p.then) p.then(function () { if (a.__sil) a.pause(); }, function () { if (a.__sil) a.__un = 0; }); } catch (e) { a.__un = 0; } });   /* bị clip thật ngắt (__sil=false) thì vẫn tính đã mở khoá */
+  }
+  ["pointerdown", "touchend", "click", "keydown"].forEach(function (ev) { try { document.addEventListener(ev, unlockAudio, true); } catch (e) {} });
+  /* ĐÃ THẬT SỰ CÓ TIẾNG chưa? Dùng cho chữ chạy theo giọng: mp3 → currentTime đã nhích (không tính lúc còn đang tải / chờ index / chờ chạm bật loa); giọng máy / ghép → đang nói.
+     Không có gì đang chờ phát (tắt tiếng) → true để chữ chạy luôn. */
+  function began() {
+    if (blockedArgs || idxWait.length) return false;
+    var a = curAudio; if (a) return a.currentTime > 0 || a.ended;
+    if ((api.partsPlaying && api.partsPlaying()) || (ss && (ss.speaking || ss.pending)) || mixLive) return true;
+    return true;
+  }
+  /* NẠP SẴN clip đầu vào phần tử âm thanh dùng chung (màn tải giọng gọi): khi bé chạm bật loa, câu đầu phát NGAY (đã tải + giải mã), không chờ mạng. armReady() = Promise xong khi sẵn sàng (tối đa 2,5 s: iPhone không nạp trước media nên đừng chờ lâu). */
+  var armP = null;
+  function armUrl(url) {
+    var a = sharedAudio("say"); if (!a || (!a.paused && !a.__sil)) return;
+    armP = new Promise(function (res) { var done = function () { res(); }; a.addEventListener("canplaythrough", done, { once: true }); a.addEventListener("error", done, { once: true }); setTimeout(done, 2500); });
+    a.__sil = false; a.__armed = url; a.preload = "auto"; a.src = url; try { a.load(); } catch (e) {}
+  }
   function say(text, who, lang, opt) { mixId++; say1(text, who, lang, opt); }
   function say1(text, who, lang, opt) {
     who = who || "def"; lang = lang || "vi"; text = String(text || "").trim(); if (!text) return; opt = opt || {};
@@ -125,13 +150,16 @@
     if (mode() === "sys") return machine(text, who, lang, opt);   /* người dùng chọn giọng máy */
     if (!ext || EXT.indexOf(ext) < 0) { if (api.tryParts && api.tryParts(text, lang, opt)) return; try { var ml = root.__vmiss = root.__vmiss || []; if (ml.length < 500) ml.push(lang + "|" + text); } catch (e) {} return machine(text, who, lang, opt); }   /* ghi câu thiếu mp3 (scripts/learn/voice-miss-crawl.js) */   /* đề có số: ghép tệp số + khung câu, thiếu mảnh nào thì giọng máy */
     if (ss && (ss.speaking || ss.pending)) { try { ss.cancel(); } catch (e) {} }
-    var a = pre[id] || new Audio(BASE + id + "." + ext); delete pre[id]; curAudio = a;   /* mảnh đã tải sẵn (preload) thì phát ngay */
-    a.onerror = function () { if (curAudio === a) machine(text, who, lang, opt); };
+    /* MỘT phần tử <audio> dùng chung, đã được mở khoá ở cú chạm đầu tiên (xem unlockAudio): iPhone/Safari chỉ chặn phần tử CHƯA từng phát trong cú chạm,
+       còn phần tử đã mở khoá thì sau đó đổi src và phát tự động (câu "Cảm ơn em" sau khi xong màn) không bị chặn → không phải hiện lại màn bật loa giữa bài */
+    var a = sharedAudio("say") || new Audio(); delete pre[id]; curAudio = a; var my = ++playTok; a.__sil = false;
+    a.onerror = function () { if (my === playTok) machine(text, who, lang, opt); };
     var fired = false, iv = 0, fin = function () { if (fired) return; fired = true; clearInterval(iv); if (opt.done) opt.done(true); };
-    a.onended = fin; a.onplaying = function () { if (opt.start) { try { opt.start(); } catch (e) {} } };   /* clip THẬT SỰ bắt đầu phát (đã tải xong) → chữ mới chạy */
+    a.onended = fin; var u = BASE + id + "." + ext; if (a.src !== u) a.src = u; else try { a.currentTime = 0; } catch (e) {}   /* clip đã nạp sẵn (arm) thì phát luôn, không tải lại */
+    a.__armed = ""; a.onplaying = function () { if (opt.start) { try { opt.start(); } catch (e) {} } };   /* clip THẬT SỰ bắt đầu phát (đã tải xong) → chữ mới chạy */
     /* đoạn GIỮA của câu đọc lẫn: báo xong sớm ~90 ms trước cuối (đuôi clip chỉ còn khoảng lặng + đệm mp3) để đoạn kế vào liền, không có nhịp chờ khi đổi giọng */
-    if (opt.early) iv = setInterval(function () { if (curAudio !== a) return clearInterval(iv); if (a.duration && isFinite(a.duration) && a.duration - a.currentTime < 0.09) fin(); }, 25);
-    var pr = a.play(); if (pr && pr.catch) pr.catch(function (e) { if (curAudio !== a) return; if (e && e.name === "NotAllowedError") return blocked(text, who, lang, opt); machine(text, who, lang, opt); });
+    if (opt.early) iv = setInterval(function () { if (my !== playTok) return clearInterval(iv); if (a.duration && isFinite(a.duration) && a.duration - a.currentTime < 0.09) fin(); }, 25);
+    var pr = a.play(); if (pr && pr.catch) pr.catch(function (e) { if (my !== playTok) return; if (e && e.name === "NotAllowedError") return blocked(text, who, lang, opt); machine(text, who, lang, opt); });
   }
 
   /* ĐỌC LẪN TIẾNG: bài tiếng Anh bật giao diện tiếng Việt có câu vừa Việt vừa Anh ("Hello là xin chào"). Tách câu thành từng đoạn, đoạn
@@ -207,7 +235,7 @@
   }
   /* tệp mp3 đang phát của câu hiện tại (null khi giọng máy / câu đọc lẫn nhiều đoạn): bóng thoại linh vật (js/talk-overlay.js) chạy chữ theo currentTime/duration */
   function current() { return mixLive && mixLive === mixId ? null : curAudio; }
-  var api = { current: current, mode: mode, setMode: setMode, speaking: speaking, spoken: spoken, speak: speak, sayMix: sayMix, splitMix: splitMix, clearBlocked: function () { blockedArgs = null; }, machine: function (t, w, l, o) { try { var ml = root.__vmiss = root.__vmiss || []; if (ml.length < 500) ml.push(l + "|" + t); } catch (e) {} machine(t, w, l, o); }, EXT: EXT, index: function () { return index; }, say: say, stop: stop, key: key, norm: norm, onStop: function (f) { stoppers.push(f); }, pickVoice: pickVoice, PROFILE: PROFILE, BASE: BASE, voices: function () { return ss ? ss.getVoices() : []; } };
+  var api = { current: current, mode: mode, setMode: setMode, speaking: speaking, spoken: spoken, speak: speak, sayMix: sayMix, splitMix: splitMix, clearBlocked: function () { blockedArgs = null; }, armUrl: armUrl, armReady: function () { return armP || Promise.resolve(); }, began: began, sharedAudio: sharedAudio, machine: function (t, w, l, o) { try { var ml = root.__vmiss = root.__vmiss || []; if (ml.length < 500) ml.push(l + "|" + t); } catch (e) {} machine(t, w, l, o); }, EXT: EXT, index: function () { return index; }, say: say, stop: stop, key: key, norm: norm, onStop: function (f) { stoppers.push(f); }, pickVoice: pickVoice, PROFILE: PROFILE, BASE: BASE, voices: function () { return ss ? ss.getVoices() : []; } };
   if (ss && ss.addEventListener) ss.addEventListener("voiceschanged", function () {});
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Voice = api;
 })(typeof window !== "undefined" ? window : globalThis);
