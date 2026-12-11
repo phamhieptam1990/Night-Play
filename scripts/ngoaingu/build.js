@@ -21,6 +21,7 @@ const PAY = { vi: "/ngoaingu/goi-ai/", en: "/ngoaingu/goi-ai/?lang=en" };   // t
 const HOC = { vi: "/ngoaingu/hoc/", en: "/en/ngoaingu/learn/" };
 const SOON = { vi: "/ngoaingu/sap-ra-mat/", en: "/en/ngoaingu/coming-soon/" };
 const CERT = { vi: "/ngoaingu/chung-chi/", en: "/en/ngoaingu/certificate/" };   // trang xác minh chứng chỉ (tpl-cert.html)
+const TOOLS = { vi: "/ngoaingu/cong-cu/", en: "/en/ngoaingu/tools/" };   // trang Công cụ (tpl-tools.html)
 const SRC = { vi: "/ngoaingu/nguon-du-lieu/", en: "/en/ngoaingu/sources/" };
 let COUNT = {},
   TOPICS = [];
@@ -59,6 +60,7 @@ const PAGES = [
   { cur: "plan", tpl: "tpl-plan.html", out: { vi: "landing/ngoaingu/lo-trinh/index.html", en: "landing/en/ngoaingu/plans/index.html" } },
   { cur: "sit", tpl: "tpl-sit.html", out: { vi: "landing/ngoaingu/tinh-huong/index.html", en: "landing/en/ngoaingu/situations/index.html" } },
   { cur: "hub", tpl: "tpl-hoc.html", out: { vi: "landing/ngoaingu/hoc/index.html", en: "landing/en/ngoaingu/learn/index.html" } },
+  { cur: "tools", tpl: "tpl-tools.html", out: { vi: "landing/ngoaingu/cong-cu/index.html", en: "landing/en/ngoaingu/tools/index.html" } },
   { tpl: "tpl-try.html", out: { vi: "landing/ngoaingu/hoc-thu/index.html", en: "landing/en/ngoaingu/try/index.html" } },
   { tpl: "tpl-soon.html", out: { vi: "landing/ngoaingu/sap-ra-mat/index.html", en: "landing/en/ngoaingu/coming-soon/index.html" } },
   { tpl: "tpl-cert.html", out: { vi: "landing/ngoaingu/chung-chi/index.html", en: "landing/en/ngoaingu/certificate/index.html" } },
@@ -86,6 +88,8 @@ for (const pg of PAGES) {
     d.other_soon = SOON[l === "vi" ? "en" : "vi"];
     d.cert_path = CERT[l];
     d.other_cert = CERT[l === "vi" ? "en" : "vi"];
+    d.tools_path = TOOLS[l];
+    d.other_tools = TOOLS[l === "vi" ? "en" : "vi"];
     d.sources_path = SRC[l];
     d.other_sources = SRC[l === "vi" ? "en" : "vi"];
     for (const k of ["en", "ja", "ko"]) d["n." + k] = (COUNT[k] || 0).toLocaleString(l === "vi" ? "vi-VN" : "en-US");
@@ -93,7 +97,7 @@ for (const pg of PAGES) {
     for (const k of ["en", "ja", "ko"]) d["count." + k] = count(k);
     for (const k of Object.keys(d)) if (typeof d[k] === "string") d[k] = d[k].replace(/\{\{(n\.\w+)\}\}/g, (m, kk) => d[kk]);
     /* Menu chính DUY NHẤT cho mọi trang Ngoại Ngữ (cùng mục, cùng thứ tự); trang hiện tại được đánh dấu */
-    const NAV = [["hub", HOC[l], "nav.learnhub"], ["learn", d.path, "nav.learn"], ["plan", PLAN[l], "nav.plan"], ["sit", SIT[l], "nav.sitlib"], ["vocab", VOCAB[l], "nav.vocab"], ["pay", PAY[l], "nav.pay"], ["faq", d.path + "#hoidap", "nav.faq"]];
+    const NAV = [["hub", HOC[l], "nav.learnhub"], ["learn", d.path, "nav.learn"], ["plan", PLAN[l], "nav.plan"], ["sit", SIT[l], "nav.sitlib"], ["vocab", VOCAB[l], "nav.vocab"], ["tools", TOOLS[l], "nav.tools"], ["pay", PAY[l], "nav.pay"], ["faq", d.path + "#hoidap", "nav.faq"]];
     const navHtml = NAV.map(([k, h, t]) => `<a href="${h}"${k === pg.cur ? ' aria-current="page" class="cur"' : ""}>${d[t]}</a>`).join("");
     const html = tpl.replace("<!--NAV-->", navHtml).replace(/\{\{([\w.]+)\}\}/g, (m, k) => {
       if (!(k in d)) throw new Error("thiếu khoá " + k + " ở " + l);

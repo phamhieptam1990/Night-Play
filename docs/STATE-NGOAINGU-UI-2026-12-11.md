@@ -23,3 +23,12 @@ Chrome "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"; goto wait
 ## Quy tắc khi chạy lại
 - ≤2–3 agent song song, gom góp ý 1 tin/vòng; agent lịch sử dài → giao agent mới brief ngắn (memory feedback-agent-quota-cost).
 - Thiết kế: tự quyết, không hỏi user (memory feedback-mobile-layout-taste). Dùng 1 tay = tiêu chí chính.
+
+## Cập nhật tối 2026-12-11 (quota reset 2:00 sáng 12/12)
+Xong (chưa commit): inclusive B1–B5 (chỉ còn đo 3G sau deploy); cỡ chữ áp mọi lớp (font-size-layers.css, thanh đáy + dock tối đa 1.25);
+Chữ dễ đọc (easy-read.css); CEFR/IELTS đã học + Chỉ từ + phân trang (cefr-*.js, m-cefr.css); màn ôn 150% (m-vocab-review-inline.css);
+iPad chế độ điện thoại = iframe cột 450px (js/tablet-phone.js). Đã duyệt, làm sau: docs/PLAN-NGOAINGU-CONG-CU.md; Học Vui Chương trình học bố cục app (chờ user chọn thứ tự).
+Đang chạy lúc hết quota (nếu agent chết thì giao lại agent mới, brief ngắn):
+- A. Giao diện rộng 601–1440 khi chữ lớn: css/inclusive-wide.css; trang Từ vựng bỏ menu trái dùng picker "Tổng quan ▾" khi chật. Ảnh: scratchpad/wide/.
+- B. Chế độ tập trung iPad: html.ng-focus, js/focus-mode.js + css/focus-mode.css, header chỉ icon, bỏ breadcrumb/mô tả, footer 1 dòng + ⋯, công tắc trong ☰. Ảnh: scratchpad/focus/.
+Việc nhỏ còn: căn giữa từ trên thẻ trượt ở 150% (font-size-layers.css cuối tệp); ẩn thanh "Tổng quan" khi đang ôn thẻ.

@@ -89,3 +89,14 @@
 - Hàng chỉ chứa 1 liên kết trùng chức năng nút ‹ ("← Đổi gói") thì ẩn trên mobile.
 - `<details>` đóng: Chrome vẫn cho nội dung có khung (content-visibility) — công cụ đo phải bỏ qua (check-contrast.js đã sửa).
 - Bố cục thẻ từ viết cho `.vs-slide` / `.m-dict-view` thì CHẾ ĐỘ DANH SÁCH (`.vs-view .vs-grid > .vc`) không có khung lưới: chỉ nhận luật của phần tử con ⇒ cột tự động, thẻ rộng 696px, chữ xếp từng chữ cái. Thêm chế độ xem mới phải thêm bộ chọn cho CẢ khung `.vc` (xem css/m-vocab-list-v3.css, m-dict-card-v3.css). Hàng nút dưới của danh sách nổi (`position:fixed`) + `padding-bottom` cho danh sách, không để dải trống/đè chữ.
+
+## 6. Inclusive (ai cũng dùng được) — bắt buộc
+Chi tiết + lý do: docs/PLAN-NGOAINGU-INCLUSIVE.md, công cụ đo: `node scripts/ngoaingu/check-inclusive.js <trang> --theme=dark|light` (phải P1:0, P2:0).
+- **Cỡ chữ 150% không vỡ**: cài đặt cỡ chữ (js/font-size.js, `--ng-fs`, khoá ng-rp-fs) phóng `main` + mọi lớp ngoài main (css/font-size-layers.css).
+  Lớp mới gắn vào `<body>` (sheet, popup, màn toàn màn hình) PHẢI thêm vào font-size-layers.css. Không đặt chiều cao cố định cho ô có chữ: dùng min-height,
+  cho chữ xuống dòng thay vì "…", lưới `repeat(auto-fill, minmax(min(100%, 150px), 1fr))` để tự giảm cột. Lớp vá chung: css/m-inclusive.css (nạp cuối).
+- **Không chỉ dùng màu**: đúng/sai, đã học, đang chọn phải có thêm dấu ✓/✗, viền nét đứt hoặc chữ.
+- **Focus thấy rõ**: mọi nút/ô nhập có viền `:focus-visible` (2px --accent); không tắt outline mà không có thay thế. Tab không kẹt vòng.
+- **Có tên**: nút chỉ có icon phải có aria-label; ảnh có alt; mỗi trang 1 h1, heading không nhảy cấp.
+- **Vùng chạm ≥44px**, nút chính ở vùng ngón cái (tâm y ≥55% màn); nút nổi/dock không che nội dung cuối (chừa `--m-fab-safe`).
+- **Chuyển động**: tôn trọng `prefers-reduced-motion`. **Chữ dễ đọc**: công tắc trong Cài đặt (`html[data-ng-read]`), thân chữ ≥15px, giãn dòng ≥1.4.

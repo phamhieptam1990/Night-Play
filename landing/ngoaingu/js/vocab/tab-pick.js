@@ -1,7 +1,8 @@
 /* Trang Từ vựng mobile (≤600px): hàng tab .vp-nav thay bằng MỘT nút chọn mục (icon + tên + ▾); bấm mở popup danh sách 6 mục chính (openPop).
    Bấm một hàng = đóng popup rồi .click() đúng .vp-item gốc. Nút cập nhật theo .vp-item đang chọn (MutationObserver). CSS: css/m-vocab-tabs-v3.css. */
 import { openPop } from "./more-pop.js";
-const mq = matchMedia("(max-width: 600px)");
+/* tạo nút ở mọi màn ≤1100px (CSS quyết định hiện: ≤600px luôn, 601–900px luôn, ≤1100px khi cỡ chữ ≥115%: css/inclusive-wide.css) */
+const mq = matchMedia("(max-width: 1100px)");
 const en = () => document.documentElement.lang === "en";
 const mainItems = (nav) => {
   const sep = nav.querySelector(".vp-sep"), out = [];
@@ -63,9 +64,10 @@ function init() {
   up();
   return true;
 }
-if (mq.matches) {
-  if (!init()) {
-    const mo = new MutationObserver(() => { if (init()) mo.disconnect(); });
-    mo.observe(document.body, { childList: true, subtree: true });
-  }
+function boot() {
+  if (!mq.matches || init()) return;
+  const mo = new MutationObserver(() => { if (init()) mo.disconnect(); });
+  mo.observe(document.body, { childList: true, subtree: true });
 }
+boot();
+mq.addEventListener("change", boot);

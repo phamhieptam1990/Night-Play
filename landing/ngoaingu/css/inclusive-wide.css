@@ -1,0 +1,79 @@
+/* Inclusive cho màn RỘNG (601px trở lên: iPad, máy tính) khi chọn cỡ chữ 115/130/150% (data-ng-fs 2..4, css/font-size.css dùng zoom nên bề rộng thật
+   của nội dung = màn hình / hệ số). Phần ≤600px nằm ở css/m-inclusive.css. Nguyên tắc: lưới tự giảm cột theo chiều rộng thật, chữ xuống dòng thay vì cắt,
+   bố cục 2 cột (thanh bên + nội dung, hero + khung thử) về 1 cột khi nội dung quá hẹp. Cỡ 92/100% không đụng tới. Nạp sau m-inclusive.css. */
+@media (min-width: 601px) {
+  /* câu ví dụ tiếng Nhật không có dấu cách: cho phép ngắt dòng ở ô hẹp (keep-all trước đây làm tràn ô) */
+  :root:root:root .ng-ex { overflow-wrap: anywhere; }
+  /* ---- lưới tự giảm cột (ô tối thiểu 170px trong hệ toạ độ đã phóng) ---- */
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .vs-topics { grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); grid-auto-rows: auto; }
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .ng-sitgrid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); }
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) :is(.ng-langs, .ng-sits, .ng-plans, .ng-vf) {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  }
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .vp-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 125px), 1fr)); }
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .pl-plans, :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .cs-ages {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  }
+
+  /* ---- chữ trong ô xuống dòng, ô cao thêm, số không bị cắt ---- */
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .vs-topic { height: auto; min-width: 0; }
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) :is(.vs-topic b, .vp-stat span, .vp-stat b) {
+    display: block; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; min-width: 0;
+  }
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .vp-stat { min-width: 0; }
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .vp-stat b { font-size: clamp(18px, 3.2vw, 28px); line-height: 1.15; }
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .ng-chip { height: auto; min-width: 0; }
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .ng-chip .ng-ct { min-width: 0; flex: 1 1 0; }
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .ng-chip .ng-ct b {
+    display: block; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; overflow-wrap: anywhere;
+  }
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .ng-chip .ng-cp { flex-wrap: wrap; row-gap: 2px; }
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .st-card { min-width: 0; height: auto; }
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) :is(.st-card, .ng-sit, .ng-lang, .ng-plancard, .pl-card, .cs-stat)
+    :is(b, span, small, p) {
+    overflow-wrap: anywhere;
+  }
+
+  /* ---- hàng nút / chip xuống dòng ---- */
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) :is(.vt-bar, .vs-head, .cs-stats, .st-srow, .sp-picks, .pl-top, .vs-filters,
+    .ng-vtry, .vcf-chips) {
+    flex-wrap: wrap; row-gap: 8px;
+  }
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) :is(.sp-pick-lb, .sp-pick-n, .vp-pick-lb) {
+    overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere;
+  }
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .sitpg .sp-pick { height: auto; min-height: 48px; }
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .cs-agebtn { height: auto; min-height: 40px; white-space: normal; }
+}
+
+/* ---- Từ vựng: BỎ thanh bên trái, dùng nút chọn mục như mobile (.vp-pick, js/vocab/tab-pick.js + css/m-vocab-tabs-v3.css) khi 601–900px (mọi cỡ chữ)
+   hoặc 601–1100px khi cỡ chữ >= 115%; nội dung rộng hết. ---- */
+@media (min-width: 601px) and (max-width: 900px) {
+  :root:root:root:root:root body.vp:not(.srcp) .vp-body .vp-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  :root:root:root:root:root body.vp:not(.srcp) .vp-body #vpSide {
+    position: static; width: 100%; min-height: 0; height: auto; max-height: none; overflow: visible; padding: 0; background: none; border: 0; box-shadow: none;
+  }
+  :root:root:root:root:root body.vp:not(.srcp) .vp-body #vpSide .vs-tabs.vp-nav { display: none; }
+  :root:root:root:root:root body.vp:not(.srcp) .vp-body .vp-pick { display: flex; align-items: center; gap: 10px; width: 100%; height: 56px; padding: 0 16px 0 12px; margin: 0;
+    border-radius: 14px; background: var(--panel); border: 1px solid var(--line); color: var(--ink); font: inherit; font-size: 17px; font-weight: 800; text-align: left; cursor: pointer; }
+}
+@media (min-width: 601px) and (max-width: 1100px) {
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) body.vp:not(.srcp) .vp-body .vp-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) body.vp:not(.srcp) .vp-body #vpSide {
+    position: static; width: 100%; min-height: 0; height: auto; max-height: none; overflow: visible; padding: 0; background: none; border: 0; box-shadow: none;
+  }
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) body.vp:not(.srcp) .vp-body #vpSide .vs-tabs.vp-nav { display: none; }
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) body.vp:not(.srcp) .vp-body .vp-pick {
+    display: flex; align-items: center; gap: 10px; width: 100%; height: 56px; padding: 0 16px 0 12px; margin: 0;
+
+    border-radius: 14px; background: var(--panel); border: 1px solid var(--line); color: var(--ink); font: inherit; font-size: 17px; font-weight: 800; text-align: left; cursor: pointer; }
+}
+/* thanh bên còn lại (>1100px) thu về 200px khi bề rộng thật dưới ~900px: hệ số 1.3 -> 1170px, 1.5 -> 1350px */
+@media (min-width: 1101px) and (max-width: 1170px) { :root:root:root:root:root[data-ng-fs="3"] .vp-body .vp-grid { grid-template-columns: 200px minmax(0, 1fr); gap: 16px; } }
+@media (min-width: 1101px) and (max-width: 1350px) { :root:root:root:root:root[data-ng-fs="4"] .vp-body .vp-grid { grid-template-columns: 200px minmax(0, 1fr); gap: 16px; } }
+@media (min-width: 901px) { :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .vp-body .vp-lb { white-space: normal; overflow-wrap: anywhere; } }
+
+/* ---- Hero trang chủ (chữ + khung thử) về 1 cột khi bề rộng thật dưới ~900px: hệ số 1.15 / 1.3 / 1.5 -> 1035 / 1170 / 1350px ---- */
+@media (min-width: 601px) and (max-width: 1035px) { :root:root:root:root:root[data-ng-fs="2"] .ng-hero-in { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
+@media (min-width: 601px) and (max-width: 1170px) { :root:root:root:root:root[data-ng-fs="3"] .ng-hero-in { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
+@media (min-width: 601px) and (max-width: 1350px) { :root:root:root:root:root[data-ng-fs="4"] .ng-hero-in { grid-template-columns: minmax(0, 1fr); gap: 18px; } }

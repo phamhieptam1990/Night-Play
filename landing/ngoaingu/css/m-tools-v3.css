@@ -1,0 +1,54 @@
+/* Công cụ — mobile v3 (≤600px). Danh sách thẻ + màn viết toàn màn hình (mFs) có thanh hành động ở ĐÁY thân màn, trên thanh điều hướng dưới (m-bar-bottom).
+   Bố cục màn viết (1 màn, không cuộn trang): [đề] → ô viết (lấp phần còn lại) → đếm từ + trạng thái → thanh [Kiểm lỗi · Chấm band]. Tài liệu: docs/MOBILE-STYLE-V3.md */
+@media (max-width: 600px) {
+  :root:root .toolspg .tc-app { padding: 8px 0 calc(12px + max(0, var(--ng-fs, 1) - 1) * 220px); }
+  :root:root .toolspg .tc-list { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 0 12px; }
+  :root:root .toolspg .tc-card { position: relative; min-height: 72px; padding: 10px 14px; border-radius: 24px; gap: 12px; grid-template-columns: 46px minmax(0, 1fr) 14px; }
+  :root:root .toolspg .tc-ic { width: 46px; height: 46px; border-radius: 14px; }
+  :root:root .toolspg .tc-tx b { font-size: 16px; }
+  :root:root .toolspg .tc-bd { position: absolute; top: 8px; right: 12px; padding: 0 8px; font-size: 11px; }
+  :root:root .toolspg .tc-chev { display: none; }
+  :root:root .toolspg .tc-card { grid-template-columns: 46px minmax(0, 1fr); }
+  :root:root .toolspg .tc-d { font-size: 13px; line-height: 1.35; }
+  :root:root .toolspg .tc-card:hover { transform: none; }
+  /* màn viết trong .m-fs-body: cột dọc, thân cao hết màn, ô viết co giãn */
+  .m-fs .tw { display: flex; flex-direction: column; align-items: stretch; gap: 8px; height: 100%; min-height: 0; }
+  .m-fs .tw-main { flex: 1 1 auto; min-height: 0; gap: 8px; }
+  .m-fs .tw-ed { flex: 1 1 auto; min-height: 0; }
+  .m-fs .tw-edw { flex: 1 1 auto; min-height: 140px; height: auto; max-height: none; border-radius: 20px; }
+  .m-fs .tw-mir, .m-fs .tw-ta { font-size: 16px; line-height: 1.55; padding: 12px 14px; }
+  .m-fs .tw-side { padding: 0; background: none; border: 0; }
+  .m-fs .tw-side { display: none; }
+  .m-fs .tw-bar { flex: none; display: flex; gap: 8px; padding: 6px 0 2px; }
+  .m-fs .tw-b { min-height: 48px; padding: 0 12px; font-size: 15px; }
+  .m-fs .tw-b.pri { flex: 2 1 0; }
+  .m-fs .tw-b.sec { flex: 1 1 0; }
+  .m-fs .tw-status { min-height: 0; font-size: 13px; line-height: 1.4; max-height: 3.4em; overflow: auto; }
+  .m-fs .tw-status:empty { display: none; }
+  .m-fs .tw-lt { font-size: 12px; line-height: 1.4; }
+  .m-fs .tw-pop { padding: 8px 44px 8px 12px; }
+  .m-fs .tw-pop-h { font-size: 14px; margin-bottom: 6px; }
+  .m-fs .tw-pop-r, .m-fs .tw-pop-a { display: contents; }
+  .m-fs .tw-pop { display: flex; flex-wrap: wrap; gap: 6px; }
+  .m-fs .tw-pop[hidden] { display: none; }
+  .m-fs .tw-pop-h { flex-basis: 100%; }
+  .m-fs .tw-pop-a { order: 2; }
+  .m-fs .tw-pb-r { gap: 8px; }
+  .m-fs .tw-sel { min-height: 44px; }
+  .m-fs .tw-ptx { -webkit-line-clamp: 2; font-size: 13px; }
+  .m-fs .tw-chart { width: 80px; height: 52px; }
+  .m-fs .tw-own { min-height: 64px; max-height: 96px; }
+  .m-fs .tw-cnt { font-size: 12px; }
+  .m-fs .tr-res { padding-bottom: 8px; }
+  .m-fs .tr-big b { font-size: 52px; }
+  .m-fs .ti-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .m-fs .ti-c { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: center; gap: 4px 10px; padding: 10px 14px; border-radius: 20px; }
+  .m-fs .ti-h { grid-row: 1; } .m-fs .ti-w { grid-row: 1; } .m-fs .ti-d { grid-column: 1 / -1; font-size: 13px; }
+  .m-fs .ti-ipa { font-size: 30px; }
+  .m-fs .ti-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; }
+  .m-fs .ti-tab { flex: none; }
+}
+@media (max-width: 600px) and (max-height: 640px) {
+  .m-fs .tw-lt { display: none; }
+  .m-fs .tw-pb { gap: 4px; }
+}

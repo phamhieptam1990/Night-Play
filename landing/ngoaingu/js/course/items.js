@@ -72,6 +72,7 @@ export function renderItem(item, ctx) {
         b.disabled = true;
         if (i === item.a) b.classList.add("right");
         else if (i === sel) b.classList.add("wrong");
+        if (i === item.a || i === sel) b.setAttribute("aria-label", b.textContent + " — " + t(i === item.a ? "c.right" : "c.wrong"));   // không chỉ báo bằng màu: đọc được đúng/sai
       });
     };
     box.append(list);

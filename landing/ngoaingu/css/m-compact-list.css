@@ -16,7 +16,8 @@
 .cl-chev { flex: none; width: 10px; height: 10px; margin: 0 6px 4px 4px; border-right: 2.5px solid var(--accent); border-bottom: 2.5px solid
     var(--accent); transform: rotate(45deg); transition: transform 0.2s; }
 .cl-row.open .cl-chev { transform: rotate(-135deg); margin-bottom: -4px; }
-.cl-hear { all: unset; box-sizing: border-box; flex: none; width: 48px; display: grid; place-items: center; cursor: pointer; font-size: 20px; border-radius: 16px; }
+.cl-hear { all: unset; box-sizing: border-box; flex: none; width: 44px; height: 44px; align-self: center; margin-right: 6px; display: grid; place-items: center; cursor: pointer;
+  border-radius: 50%; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
 @media (prefers-reduced-motion: reduce) { .cl-row, .cl-chev { transition: none; } }
 @media (max-width: 600px) {
   :root:root:root :is(.vs-grid, .gr-grid).cl-list { gap: 8px; }
@@ -34,3 +35,13 @@
 .cl-vbar { display: flex; margin: 0 0 10px; }
 @media (max-width: 600px) { :root:root:root .m-fs .vs-view .cl-vbar { padding: 4px 14px 0; margin: 0; } :root:root:root .m-fs .cl-vbar + .vs-grid { padding-top: 10px; } }
 .cl-all[hidden] { display: none; }
+/* chữ hai dòng: từ đậm ở trên, nghĩa nhỏ mờ ở dưới (mỗi dòng 1 hàng, cắt ...) */
+.cl-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 1px; padding: 8px 0; }
+:root:root .cl-txt .cl-w { max-width: 100%; font-size: 19px; line-height: 1.2; }
+:root:root .cl-txt .cl-sub { flex: none; font-size: 13px; line-height: 1.3; }
+.cl-main { align-items: center; }
+/* mobile: bỏ mũi tên (bấm cả dòng là mở), từ dài xuống tối đa 2 dòng thay vì cắt "…" */
+@media (max-width: 600px) {
+  :root:root .cl-row:not(.open) .cl-chev { display: none; }
+  :root:root .cl-txt .cl-w { white-space: normal; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+}

@@ -5,7 +5,9 @@
     "pn-search.css",
     "pn-toggle.css",
     "pn-hero.css",
-    "m-persona-neon.css"
+    "m-persona-neon.css",
+    "m-inclusive.css",
+    "inclusive-wide.css"
   ],
   "$js": [
     "persona-hero.js"

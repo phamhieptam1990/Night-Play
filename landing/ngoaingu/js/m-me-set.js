@@ -28,7 +28,7 @@
     r.appendChild(ctl);
     return r;
   }
-  var PCT = ["92%", "100%", "115%", "130%"];
+  var PCT = ["92%", "100%", "115%", "130%", "150%"];
   function sizer(L) {
     var w = d.createElement("div"), dn = d.createElement("button"), up = d.createElement("button"), v = d.createElement("span");
     w.className = "m-fs-step";
@@ -45,6 +45,34 @@
     w.append(dn, v, up); show();
     return w;
   }
+  /* Chữ dễ đọc: công tắc .pn-sw + 1 dòng mô tả; trạng thái ở window.ngRead (js/font-size.js) */
+  function easy(L, IC, en) {
+    var r = d.createElement("div"), b = d.createElement("button"), t = d.createElement("p");
+    r.className = "m-me-row m-me-set";
+    IC.er = IC.er || ["#8b5cf6", '<path d="M4 6h16M4 12h10M4 18h16"/>'];
+    r.innerHTML = '<i class="m-me-i" style="background:' + IC.er[0] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + IC.er[1] + "</svg></i>" +
+      '<span class="m-me-l"></span>';
+    r.querySelector(".m-me-l").textContent = en ? "Easy-read text" : "Chữ dễ đọc";
+    b.type = "button"; b.className = "pn-sw"; b.setAttribute("role", "switch"); b.setAttribute("aria-label", en ? "Easy-read text" : "Chữ dễ đọc");
+    t.className = "m-me-d";
+    t.textContent = en ? "Wider spacing, taller lines, no italics or all-caps." : "Giãn chữ, giãn dòng, bỏ chữ nghiêng và chữ in hoa.";
+    function sync() { b.setAttribute("aria-checked", String(!!window.ngRead())); }
+    b.addEventListener("click", function (e) { e.stopPropagation(); window.ngRead(!window.ngRead()); sync(); });
+    window.addEventListener("ng-read", sync); sync();
+    r.append(b, t); r.classList.add("m-me-er");
+    return r;
+  }
+  /* Giao diện điện thoại (chỉ iPad…, js/tablet-phone.js): công tắc .pn-sw + 1 dòng mô tả */
+  function phoneUi(L, IC) {
+    var P = window.ngPhoneUi, r = d.createElement("div"), b = d.createElement("button"), t = d.createElement("p");
+    r.className = "m-me-row m-me-set m-me-er"; IC.er = IC.er || ["#8b5cf6", '<path d="M4 6h16M4 12h10M4 18h16"/>'];
+    r.innerHTML = '<i class="m-me-i" style="background:' + IC.er[0] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + IC.er[1] + '</svg></i><span class="m-me-l"></span>';
+    r.querySelector(".m-me-l").textContent = P.text.t;
+    b.type = "button"; b.className = "pn-sw"; b.setAttribute("role", "switch"); b.setAttribute("aria-label", P.text.t); b.setAttribute("aria-checked", String(P.on()));
+    t.className = "m-me-d"; t.textContent = P.text.d;
+    b.addEventListener("click", function (e) { e.stopPropagation(); P.set(!P.on()); });
+    r.append(b, t); return r;
+  }
   window.mMeSet = function (L, IC, en) {
     var g = d.createElement("div"); g.className = "m-me-g";
     var th = d.querySelector("#themeBtn,[data-theme-toggle]");
@@ -57,6 +85,8 @@
       reopenNext(); location.href = lg.href;
     })));
     if (d.querySelector(".fs-pop .fs-b")) g.appendChild(row(L, IC, "fs", L.fs, sizer(L)));
+    if (window.ngRead) g.appendChild(easy(L, IC, en));
+    if (window.ngPhoneUi && ngPhoneUi.ok) g.appendChild(phoneUi(L, IC));
     var ag = d.querySelector(".ag-pop .ag-opt"), age = de.dataset.age;
     if (ag) g.appendChild(row(L, IC, "ag", L.ag, seg(L.ag, [["kid", L.kid], ["teen", L.teen]], age, function (v, s) {
       var o = d.querySelector('.ag-pop .ag-opt[data-v="' + v + '"]');

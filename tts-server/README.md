@@ -32,3 +32,8 @@ VieNeu (giọng Trúc Ly, đã khởi động nóng): câu đầu ra sau ~0,17�
   Gỡ `mecab-python3` khỏi `.venv-melo` (đè thư mục `mecab` của python-mecab-ko vì macOS không phân biệt hoa thường) và sửa `melo/text/japanese.py`: `MeCab = None` khi không có, `_TAGGER = MeCab.Tagger() if MeCab else None`.
 - Đo (Mac): Nhật 1,6 s âm thanh / 0,7 s; Hàn 2,9 s âm thanh / 1,9 s (nhanh ~1,5× thời gian thực).
 - launchd: `vn.nightplay.tts-server`, `vn.nightplay.tts-tunnel`, `vn.nightplay.tts-melo` (~/Library/LaunchAgents). Cổng Worker: biến `TTS_LANGS` (mặc định en,vi,ja,ko).
+
+## Kiểm lỗi ngữ pháp (LanguageTool, 2026-12-11)
+Dịch vụ launchd `vn.nightplay.lt` (Java 17 Homebrew + LanguageTool 6.6 ở `~/Library/Application Support/nightplay/languagetool/`, cổng 127.0.0.1:8081, không dữ liệu n-gram).
+`server.py` chuyển tiếp `POST /lt/v2/check` (form-urlencoded, cùng khoá `x-tts-key`) sang đó → dùng chung đường hầm `tts.nightplay.vn`; Node/Worker gọi `${LT_SERVER_URL || TTS_SERVER_URL}/lt/v2/check` (khoá TTS_SERVER_KEY). Cần khởi động lại `vn.nightplay.tts-server` một lần để có đường chuyển tiếp.
+Ngôn ngữ: en-US/GB…, ja-JP (ít luật). KHÔNG có ko, vi.

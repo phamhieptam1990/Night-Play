@@ -254,5 +254,14 @@
 "cert.l.ko": "Tiếng Hàn",
 "cert.note": "Chứng nhận hoàn thành khoá học trực tuyến của Học Vui Ngoại Ngữ; cấp độ tham chiếu mô tả CEFR. Không phải chứng chỉ ngoại ngữ quốc tế hay văn bằng, chứng chỉ do cơ quan nhà nước cấp, không thay thế các chứng chỉ đó.",
 "cert.print": "In / Lưu PDF",
-"cert.hint": "Muốn lưu PDF: bấm In rồi chọn \"Lưu dưới dạng PDF\"."
+"cert.hint": "Muốn lưu PDF: bấm In rồi chọn \"Lưu dưới dạng PDF\".",
+"tools.title": "Công cụ học tiếng Anh: kiểm lỗi ngữ pháp, chấm IELTS Writing, bảng IPA | Học Vui Ngoại Ngữ",
+"tools.desc": "Công cụ miễn phí: kiểm lỗi ngữ pháp tiếng Anh và tiếng Nhật, chấm bài IELTS Writing Task 1 và 2 bằng AI, tra từ điển và bảng IPA 44 âm có phát âm.",
+"tools.crumb": "Công cụ",
+"tools.h1": "Công cụ học ngoại ngữ",
+"tools.lead": "Kiểm lỗi ngữ pháp, chấm IELTS Writing, tra từ và bảng IPA: chọn một công cụ để bắt đầu.",
+"nav.tools": "Công cụ",
+"srcp.r13.n": "LanguageTool (bộ kiểm lỗi ngữ pháp, languagetool.org)",
+"srcp.r13.u": "Chạy trên máy chủ của Học Vui cho trang Công cụ; bài kiểm không gửi cho bên thứ ba, không lưu",
+"srcp.r13.l": "LGPL 2.1 (mã nguồn mở)"
 }

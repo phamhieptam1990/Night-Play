@@ -1,0 +1,23 @@
+/* Ôn thẻ / Ôn nhanh mở NGAY TRONG trang Từ vựng (không phải màn .m-fs): ở cỡ chữ lớn thẻ + 3 nút bị cắt và nằm sau thanh dock.
+   Khung = 1 màn: thẻ cuộn bên trong, hàng 3 nút ghim đáy (trên dock, vùng ngón cái). Nạp CUỐI (tpl-vocab.html m-last). */
+@media (max-width: 600px) {
+  :root:root:root:root:root:root:root body.vp .vp-main:has(> .vs-view > .fl-card, > .vs-view > .fl-done) { display: flex; flex-direction: column; overflow: hidden !important; min-height: 0;
+    padding-bottom: calc((var(--m-fab-safe, 84px) - 20px) / var(--ng-fs, 1)) !important; }   /* chừa dock (không phóng theo cỡ chữ) */
+  :root:root:root body.vp .vp-main > .vs-view:has(> .fl-card, > .fl-done) { flex: 1 1 auto; min-height: 0; height: auto; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+  :root:root:root body.vp .vs-view > .fl-top { flex: none; margin: 0; }
+  :root:root:root body.vp .vs-view > .fl-prog { flex: none; margin: 0; }
+  :root:root:root body.vp .vs-view > .fl-card { flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; align-content: start; }
+  :root:root:root body.vp .vs-view > .fl-done { flex: 1 1 0; min-height: 0; overflow-y: auto; }
+  :root:root:root body.vp .vs-view > .fl-act { flex: none; margin: 0; padding-bottom: 2px; }
+  :root:root:root body.vp .vs-view > .fl-card .fl-pic { width: 72px; height: 72px; }
+  :root:root:root body.vp .vs-view > .fl-card .fl-pic img { width: 52px; height: 52px; }
+  :root:root:root body.vp .vs-view > .fl-card .fl-w { font-size: clamp(28px, 9vw, 44px); line-height: 1.15; overflow-wrap: anywhere; }
+  :root:root:root body.vp .vs-view > .fl-card .fl-say { min-width: 0; }
+  :root:root:root body.vp .vs-view > .fl-card .fl-say span { min-width: 0; overflow-wrap: anywhere; }
+  :root:root:root:root body.vp .vs-view > .fl-act { grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+  :root:root:root:root body.vp .vs-view > .fl-act .ng-btn { min-height: 48px; padding: 4px 6px; gap: 4px; white-space: normal; line-height: 1.1; font-size: 14px; text-align: center; }
+  :root:root:root:root body.vp .vs-view > .fl-act .ng-btn .ic { width: 20px; height: 20px; flex: none; }
+  :root:root:root:root body.vp .vs-view > .fl-top .ng-link { min-height: 44px; padding: 0 12px; }
+  :root:root:root:root:is([data-ng-fs="3"], [data-ng-fs="4"]) body.vp .vs-view > .fl-card .fl-pic { display: none; }   /* 130%+: bỏ hình để thấy từ + câu mẫu */
+  :root:root:root:root body.vp .vs-view > .fl-card .fl-hint { position: static; display: block; margin: 4px 0 8px; text-align: center; }   /* không đè lên câu mẫu khi cuộn */
+}

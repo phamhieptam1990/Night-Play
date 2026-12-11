@@ -5,7 +5,7 @@ Trạng thái: Luyện, Từ điển (mDict.open), Từ vựng, chủ đề Từ
 Phóng chữ: trang chỉ có tối đa 130% (font-size.js, zoom lên `main`); 150/200% được ép bằng `--ng-fs`. Zoom trình duyệt 200% ở 320px = viewport 160px.
 Lưu ý khi đọc: tràn/chồng ở 150% và 200% có mặt ở cả 4 tổ hợp, nghĩa là KHÔNG phụ thuộc ngôn ngữ/theme/linh vật. Nút linh vật `#m-dict-btn` che nội dung đang cuộn được tính riêng (mục F-7).
 
-## Tổng: P1 = 5, P2 = 6, P3 = 8
+## Tổng: P1 = 5, P2 = 6, P3 = 7
 
 ## Bảng lỗi (đã gộp)
 

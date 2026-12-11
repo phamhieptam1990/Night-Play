@@ -55,6 +55,12 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/ngoaingu/css/m-static2.css">
 <script src="/ngoaingu/js/persona-theme.js"></script>
 <link rel="stylesheet" href="/ngoaingu/css/font-size.css">
+<link rel="stylesheet" href="/ngoaingu/css/font-size-layers.css">
+<link rel="stylesheet" href="/ngoaingu/css/easy-read.css">
+<link rel="stylesheet" href="/ngoaingu/css/tablet-phone.css">
+<script src="/ngoaingu/js/tablet-phone.js"></script>
+<link rel="stylesheet" href="/ngoaingu/css/focus-mode.css">
+<script src="/ngoaingu/js/focus-mode.js"></script>
 <script src="/ngoaingu/js/font-size.js"></script>
 <link rel="stylesheet" href="/ngoaingu/css/age-mode.css">
 <script src="/ngoaingu/js/age-mode.js"></script>
@@ -78,6 +84,8 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/ngoaingu/css/pn-toggle.css">
 <link rel="stylesheet" href="/ngoaingu/css/pn-hero.css">
 <link rel="stylesheet" href="/ngoaingu/css/m-persona-neon.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-inclusive.css">
+<link rel="stylesheet" href="/ngoaingu/css/inclusive-wide.css">
 <script src="/ngoaingu/js/persona-hero.js" defer></script>
 <meta property="og:image" content="https://nightplay.vn/ngoaingu/assets/og/og-en.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Fun Languages">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Vocabulary data sources and licenses | Fun Languages"><meta name="twitter:description" content="The dictionaries and services behind the vocabulary section: sources, licenses, coverage and what is still missing."><meta name="twitter:image" content="https://nightplay.vn/ngoaingu/assets/og/og-en.png">
@@ -88,7 +96,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <header class="top">
  <div class="wrap bar">
   <a class="brand" href="/" aria-label="Fun Languages"><img src="/ngoaingu/assets/mascot.svg" width="38" height="38" alt=""><span>Fun Languages</span></a>
-  <nav class="links ng-links" aria-label="Main"><a href="/en/ngoaingu/learn/">Learn</a><a href="/en/ngoaingu/">Practice</a><a href="/en/ngoaingu/plans/">Plans</a><a href="/en/ngoaingu/situations/">Situations</a><a href="/en/ngoaingu/vocab/">Vocabulary</a><a href="/ngoaingu/goi-ai/?lang=en">AI Plan</a><a href="/en/ngoaingu/#hoidap">FAQ</a></nav>
+  <nav class="links ng-links" aria-label="Main"><a href="/en/ngoaingu/learn/">Learn</a><a href="/en/ngoaingu/">Practice</a><a href="/en/ngoaingu/plans/">Plans</a><a href="/en/ngoaingu/situations/">Situations</a><a href="/en/ngoaingu/vocab/">Vocabulary</a><a href="/en/ngoaingu/tools/">Tools</a><a href="/ngoaingu/goi-ai/?lang=en">AI Plan</a><a href="/en/ngoaingu/#hoidap">FAQ</a></nav>
   <div class="tools">
    <a class="lang" href="/ngoaingu/nguon-du-lieu/" hreflang="vi" lang="vi" data-set-lang="vi" aria-label="Switch to Vietnamese">VI</a>
    <button class="ico" id="themeBtn" type="button" aria-label="Toggle light/dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
@@ -124,6 +132,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
   <tr><td data-th="Source">CEFR-J Vocabulary Profile 1.5 (Tono Lab, Tokyo University of Foreign Studies)</td><td data-th="Used for">Assigns CEFR levels A1–B2 to English words in the 5,000-word level list</td><td data-th="License">Free to use incl. commercially, credit required</td></tr>
   <tr><td data-th="Source">Octanove Vocabulary Profile C1/C2 1.0</td><td data-th="Used for">Assigns CEFR levels C1–C2 to English words in the 5,000-word level list</td><td data-th="License">CC BY-SA 4.0</td></tr>
   <tr><td data-th="Source">Vietnamese meanings and examples for CEFR-level words and the 25 IELTS topics</td><td data-th="Used for">AI-drafted and awaiting human review; always labelled “draft” on the Vocabulary page</td><td data-th="License">Site owner</td></tr>
+  <tr><td data-th="Source">LanguageTool (grammar checker, languagetool.org)</td><td data-th="Used for">Runs on the Hoc Vui server for the Tools page; checked text is not sent to third parties or stored</td><td data-th="License">LGPL 2.1 (open source)</td></tr>
   <tr><td data-th="Source">KanjiVG</td><td data-th="Used for">Japanese stroke order (kana and kanji) for the “How to write” panel (© Ulrich Apel, kanjivg.tagaini.net). The converted stroke data keeps the same license</td><td data-th="License">CC BY-SA 3.0</td></tr>
  </tbody></table></div>
 </div></section>
@@ -140,7 +149,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
  <div class="wrap"><div class="fcols">
   <div class="fl"><a class="brand" href="/" aria-label="Fun Languages"><img src="/ngoaingu/assets/mascot.svg" width="34" height="34" alt=""><span>Fun Languages</span></a>
    <p class="copy">&copy; <span id="yr">2026</span> Fun Languages · <a class="lang" href="/ngoaingu/nguon-du-lieu/" hreflang="vi" lang="vi" data-set-lang="vi">Tiếng Việt</a></p><p class="bct-foot"><a href="https://online.gov.vn/nen-tang/b8cbe783-cdb4-45c1-ab08-80acf4fb7079" target="_blank" rel="noopener" title="Notified to the Ministry of Industry and Trade"><img src="https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaThongBao.png" alt="Notified to the Ministry of Industry and Trade" width="97" height="36" loading="lazy"></a></p></div>
-  <div class="fr"><nav class="flinks" aria-label="Footer"><a href="/">Play Hub</a><a href="/voice.html">Voice</a><a href="/ngoaingu/goi-ai/?lang=en">AI Plan</a><a href="/en/ngoaingu/sources/">Data sources</a><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms of use</a><a href="mailto:support@nightplay.vn">Contact: support@nightplay.vn</a></nav></div>
+  <div class="fr"><nav class="flinks" aria-label="Footer"><a href="/">Play Hub</a><a href="/voice.html">Voice</a><a href="/en/ngoaingu/tools/">Tools</a><a href="/ngoaingu/goi-ai/?lang=en">AI Plan</a><a href="/en/ngoaingu/sources/">Data sources</a><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms of use</a><a href="mailto:support@nightplay.vn">Contact: support@nightplay.vn</a></nav></div>
  </div>
   <p class="vp-srcnote"><b>Data sources.</b> Open dictionaries: Wiktionary (kaikki.org) and JMdict, licensed CC BY-SA 4.0. Vietnamese meanings in topics are written by us. Rare words are looked up online.</p></div>
 </footer>

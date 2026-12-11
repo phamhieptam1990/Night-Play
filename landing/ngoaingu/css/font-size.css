@@ -1,4 +1,4 @@
-/* Cỡ chữ cả trang Ngoại Ngữ (js/font-size.js đặt --ng-fs lên <html>, phóng main + chân trang: 0.92 / 1 / 1.15 / 1.3). Nút "Aa" ở thanh trên + hộp chỉnh nhỏ. Không nạp ở trang Học thử (đã có điều khiển riêng). */
+/* Cỡ chữ cả trang Ngoại Ngữ (js/font-size.js đặt --ng-fs lên <html>, phóng main + chân trang: 0.92 / 1 / 1.15 / 1.3 / 1.5). Nút "Aa" ở thanh trên + hộp chỉnh nhỏ. Không nạp ở trang Học thử (đã có điều khiển riêng). */
 /* chỉ phóng phần nội dung + chân trang: thanh trên giữ nguyên để không tràn ngang trên điện thoại */
 body > main, body > .foot { zoom: var(--ng-fs, 1); }
 .fs-btn { flex: none; min-width: 44px; height: 44px; padding: 0 8px; border-radius: 12px; border: 1.5px solid var(--line, #cfc6ea); background: var(--panel, #fff); color: var(--ink, #222); font: 800 15px/1 system-ui, sans-serif; cursor: pointer; }

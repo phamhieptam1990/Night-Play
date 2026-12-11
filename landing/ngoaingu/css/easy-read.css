@@ -1,0 +1,9 @@
+/* "Chữ dễ đọc" (B3, docs/PLAN-NGOAINGU-INCLUSIVE.md): html[data-ng-read="1"] bật từ js/font-size.js, công tắc ở sheet Tôi (js/m-me-set.js).
+   Giãn chữ/từ/dòng cho đoạn văn, mô tả, nghĩa, ví dụ; bỏ chữ nghiêng và chữ in hoa dài; canh trái. KHÔNG đụng từ lớn trên thẻ, biểu tượng, thanh cố định. */
+:root:root:root[data-ng-read="1"] :is(p, li, dd, blockquote, figcaption, summary, [class*="desc"], [class*="mean"], [class*="example"], [class*="-ex"], [class*="note"], [class*="tip"],
+  [class*="hint"], [class*="sub"]):not(:is(h1, h2, h3, [class*="headword"], .vc-word, .vc-big)) {
+  letter-spacing: 0.02em; word-spacing: 0.08em; line-height: 1.65; text-align: left; hyphens: manual;
+}
+:root:root:root[data-ng-read="1"] body *:not(svg, svg *) { font-style: normal; }
+/* chữ in hoa: bỏ, trừ huy hiệu rất ngắn (EN, JA, A1...) */
+:root:root:root[data-ng-read="1"] body *:not(svg, svg *, .badge, .lang, [class*="badge"], [class*="code"], [class*="lvl"]) { text-transform: none; }

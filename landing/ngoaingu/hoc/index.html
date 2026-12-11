@@ -81,6 +81,12 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/ngoaingu/css/tab-active.css">
 <script src="/ngoaingu/js/persona-theme.js"></script>
 <link rel="stylesheet" href="/ngoaingu/css/font-size.css">
+<link rel="stylesheet" href="/ngoaingu/css/font-size-layers.css">
+<link rel="stylesheet" href="/ngoaingu/css/easy-read.css">
+<link rel="stylesheet" href="/ngoaingu/css/tablet-phone.css">
+<script src="/ngoaingu/js/tablet-phone.js"></script>
+<link rel="stylesheet" href="/ngoaingu/css/focus-mode.css">
+<script src="/ngoaingu/js/focus-mode.js"></script>
 <script src="/ngoaingu/js/font-size.js"></script>
 <link rel="stylesheet" href="/ngoaingu/css/age-mode.css">
 <script src="/ngoaingu/js/age-mode.js"></script>
@@ -105,6 +111,8 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/ngoaingu/css/pn-toggle.css">
 <link rel="stylesheet" href="/ngoaingu/css/pn-hero.css">
 <link rel="stylesheet" href="/ngoaingu/css/m-persona-neon.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-inclusive.css">
+<link rel="stylesheet" href="/ngoaingu/css/inclusive-wide.css">
 <script src="/ngoaingu/js/persona-hero.js" defer></script>
 <meta property="og:image" content="https://nightplay.vn/ngoaingu/assets/og/og-vi.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Học Vui Ngoại Ngữ">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Trung tâm học Ngoại Ngữ: khoá tiếng Anh, Nhật, Hàn theo cấp A1 đến B2 (tiếng Anh tới C2) | Học Vui Ngoại Ngữ"><meta name="twitter:description" content="Học theo cấp độ A1 đến B2, tiếng Anh tới C2: từ vựng, ngữ pháp, nghe, lớp với giáo viên AI và kiểm tra từng chương. Bài học miễn phí."><meta name="twitter:image" content="https://nightplay.vn/ngoaingu/assets/og/og-vi.png">
@@ -115,7 +123,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <header class="top">
  <div class="wrap bar">
   <a class="brand" href="/" aria-label="Học Vui Ngoại Ngữ"><img src="/ngoaingu/assets/mascot.svg" width="38" height="38" alt=""><span>Học Vui Ngoại Ngữ</span></a>
-  <nav class="links ng-links" aria-label="Chính"><a href="/ngoaingu/hoc/" aria-current="page" class="cur">Trung tâm</a><a href="/ngoaingu/">Luyện nói</a><a href="/ngoaingu/lo-trinh/">Lộ trình</a><a href="/ngoaingu/tinh-huong/">Kho tình huống</a><a href="/ngoaingu/tu-vung/">Từ vựng</a><a href="/ngoaingu/goi-ai/">Gói AI</a><a href="/ngoaingu/#hoidap">Hỏi đáp</a></nav>
+  <nav class="links ng-links" aria-label="Chính"><a href="/ngoaingu/hoc/" aria-current="page" class="cur">Trung tâm</a><a href="/ngoaingu/">Luyện nói</a><a href="/ngoaingu/lo-trinh/">Lộ trình</a><a href="/ngoaingu/tinh-huong/">Kho tình huống</a><a href="/ngoaingu/tu-vung/">Từ vựng</a><a href="/ngoaingu/cong-cu/">Công cụ</a><a href="/ngoaingu/goi-ai/">Gói AI</a><a href="/ngoaingu/#hoidap">Hỏi đáp</a></nav>
   <div class="tools">
    <a class="lang" href="/en/ngoaingu/learn/" hreflang="en" lang="en" data-set-lang="en" aria-label="Đổi sang tiếng Anh">EN</a>
    <button class="ico" id="themeBtn" type="button" aria-label="Đổi giao diện sáng/tối"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
@@ -141,7 +149,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
  <div class="wrap"><div class="fcols">
   <div class="fl"><a class="brand" href="/" aria-label="Học Vui Ngoại Ngữ"><img src="/ngoaingu/assets/mascot.svg" width="34" height="34" alt=""><span>Học Vui Ngoại Ngữ</span></a>
    <p class="copy">&copy; <span id="yr">2026</span> Học Vui Ngoại Ngữ · <a class="lang" href="/en/ngoaingu/learn/" hreflang="en" lang="en" data-set-lang="en">English</a></p><p class="bct-foot"><a href="https://online.gov.vn/nen-tang/b8cbe783-cdb4-45c1-ab08-80acf4fb7079" target="_blank" rel="noopener" title="Đã thông báo Bộ Công Thương"><img src="https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaThongBao.png" alt="Đã thông báo Bộ Công Thương" width="97" height="36" loading="lazy"></a></p></div>
-  <div class="fr"><nav class="flinks" aria-label="Chân trang"><a href="/">Play Hub</a><a href="/voice.html">Giọng đọc</a><a href="/ngoaingu/goi-ai/">Gói AI</a><a href="/ngoaingu/nguon-du-lieu/">Nguồn dữ liệu</a><a href="/privacy.html">Chính sách bảo mật</a><a href="/terms.html">Điều khoản sử dụng</a><a href="mailto:support@nightplay.vn">Liên hệ: support@nightplay.vn</a></nav></div>
+  <div class="fr"><nav class="flinks" aria-label="Chân trang"><a href="/">Play Hub</a><a href="/voice.html">Giọng đọc</a><a href="/ngoaingu/cong-cu/">Công cụ</a><a href="/ngoaingu/goi-ai/">Gói AI</a><a href="/ngoaingu/nguon-du-lieu/">Nguồn dữ liệu</a><a href="/privacy.html">Chính sách bảo mật</a><a href="/terms.html">Điều khoản sử dụng</a><a href="mailto:support@nightplay.vn">Liên hệ: support@nightplay.vn</a></nav></div>
  </div>
   <p class="vp-srcnote"><b>Nguồn dữ liệu.</b> Từ điển mở: Wiktionary (kaikki.org) và JMdict, giấy phép CC BY-SA 4.0. Nghĩa tiếng Việt ở chủ đề do chúng tôi soạn. Từ hiếm được tra thêm trực tuyến.</p></div>
 </footer>

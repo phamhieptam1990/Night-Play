@@ -15,6 +15,7 @@ from kokoro_onnx import Kokoro
 
 DIR = os.path.expanduser(os.environ.get("KOKORO_DIR", "~/Downloads"))
 PORT = int(os.environ.get("PORT", "8787"))
+LT = os.environ.get("LT_URL", "http://127.0.0.1:8081")   # LanguageTool (kiểm lỗi ngữ pháp)
 MELO = os.environ.get("MELO_URL", "http://127.0.0.1:8788")   # dịch vụ giọng Hàn (melo_ko.py)
 HOST = os.environ.get("HOST", "127.0.0.1")   # đặt 0.0.0.0 khi chạy trên VPS (kèm TTS_KEY)
 KEY = os.environ.get("TTS_KEY", "")   # có đặt thì mọi yêu cầu /tts* phải kèm header x-tts-key
@@ -93,7 +94,17 @@ class H(BaseHTTPRequestHandler):
         if self.path == "/health": return self._json(200, {"ok": True, "sr": SR})
         if self.path == "/voices": return self._json(200, {"en": VOICES, "vi": VN_VOICES})
         self._json(404, {"error": "not_found"})
+    def _lt(self):   # chuyển tiếp kiểm lỗi sang LanguageTool trên máy (vn.nightplay.lt, 127.0.0.1:8081) qua cùng đường hầm + cùng khoá x-tts-key
+        if KEY and self.headers.get("x-tts-key") != KEY: return self._json(401, {"error": "key"})
+        try:
+            n = min(int(self.headers.get("Content-Length") or 0), 20000)
+            r = urllib.request.Request(LT + "/v2/check", self.rfile.read(n), {"Content-Type": "application/x-www-form-urlencoded"})
+            b = urllib.request.urlopen(r, timeout=8).read()
+            self.send_response(200); self.send_header("Content-Type", "application/json"); self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
+        except Exception:
+            self._json(502, {"error": "lt_down"})
     def do_POST(self):
+        if self.path == "/lt/v2/check": return self._lt()
         if self.path not in ("/tts", "/tts.wav"): return self._json(404, {"error": "not_found"})
         if KEY and self.headers.get("x-tts-key") != KEY: return self._json(401, {"error": "key"})
         try:

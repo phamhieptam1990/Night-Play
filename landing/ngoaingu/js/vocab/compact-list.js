@@ -4,6 +4,7 @@
    Dòng và thẻ là anh em trong container (thẻ .vc vẫn là con trực tiếp của .vs-grid nên ăn CSS bố cục Danh sách sẵn có). */
 import { card, say } from "./card.js";
 import { viewToggle } from "./vocab-slider.js";
+import { icon } from "../icons.js";
 const el = (tag, cls, txt) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -50,8 +51,26 @@ function bar(t, mode, onMode, onAll) {
   box.appendChild(sw);
   return { box, sw, knob, lab };
 }
+/* dấu "đã học" ở đầu dòng (tuỳ chọn): mark = { has(item), toggle(item) -> bool, label(item) } */
+function markBtn(row, it, mark) {
+  const b = el("button", "cl-chk");
+  b.type = "button";
+  b.setAttribute("role", "checkbox");
+  const sync = () => {
+    const on = !!mark.has(it);
+    b.setAttribute("aria-checked", on);
+    b.setAttribute("aria-label", mark.label(it, on));
+    row.classList.toggle("done", on);
+  };
+  b.onclick = () => {
+    mark.toggle(it);
+    sync();
+  };
+  sync();
+  return b;
+}
 export function compactList(container, items, o) {
-  const { t, renderCard, label, speak } = o;
+  const { t, renderCard, label, speak, mark } = o;
   let mode = getExp();
   const rows = [], opened = new Set();
   const cards = [];
@@ -66,13 +85,16 @@ export function compactList(container, items, o) {
     main.setAttribute("aria-controls", id);
     const w = el("b", "cl-w", lb.w);
     w.lang = lb.lang || "";
-    main.append(w, el("span", "cl-sub", lb.sub || ""), el("i", "cl-chev"));
+    const txt = el("span", "cl-txt");
+    txt.append(w, el("span", "cl-sub", lb.sub || ""));
+    main.append(txt, el("i", "cl-chev"));
+    if (mark) row.appendChild(markBtn(row, it, mark));
     row.appendChild(main);
     if (speak) {
       const h = el("button", "cl-hear");
       h.type = "button";
       h.setAttribute("aria-label", t("v.hear"));
-      h.textContent = "🔊";
+      h.appendChild(icon("speaker", 22));
       h.onclick = () => speak(it);
       row.appendChild(h);
     }
@@ -133,7 +155,7 @@ export function compactList(container, items, o) {
     ctl.lab.textContent = all ? t("v.closeAll") : t("v.openAll");
   }
   container.classList.add("cl-list");
-  container.appendChild(ctl.box);
+  (o.barHost || container).appendChild(ctl.box);
   items.forEach((it, i) => container.appendChild(mkRow(it, i)));
 }
 /* dùng chung cho mọi trang: view "compact" → danh sách chỉ từ, còn lại → lưới thẻ đầy đủ. opts = tuỳ chọn truyền cho card() */

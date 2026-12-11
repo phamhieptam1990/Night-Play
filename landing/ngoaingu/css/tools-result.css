@@ -1,0 +1,34 @@
+/* Kết quả chấm band (js/tools/t-result.js): band lớn, 4 ô tiêu chí, lỗi (danh sách gọn compact-list), mẹo, đoạn viết lại. */
+.tr-res { display: flex; flex-direction: column; gap: 14px; }
+.tr-top { display: flex; justify-content: center; }
+.tr-big { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 28px; border-radius: 24px; background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+.tr-big b { font-size: 56px; line-height: 1; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+.tr-big small { font-size: 13px; color: var(--muted); }
+.tr-warn { margin: 0; padding: 8px 12px; border-radius: 12px; font-size: 14px; font-weight: 700; background: color-mix(in srgb, var(--accent) 8%, transparent); border: 1px dashed var(--accent); }
+.tr-sec { display: flex; flex-direction: column; gap: 8px; }
+.tr-sec h3 { margin: 0; font-size: 16px; font-weight: 800; }
+.tr-crits { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; }
+.tr-crit { display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); }
+.tr-crit-h { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.tr-crit-h b { font-size: 14px; font-weight: 800; }
+.tr-crit-b { font-size: 22px; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+.tr-bar { height: 6px; border-radius: 99px; background: color-mix(in srgb, var(--accent) 15%, transparent); overflow: hidden; }
+.tr-bar i { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
+.tr-crit-c { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); overflow-wrap: anywhere; }
+.tr-ecard { padding: 10px 14px 12px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 7%, transparent); display: flex; flex-direction: column; gap: 6px; }
+.tr-line { margin: 0; display: flex; flex-direction: column; font-size: 15px; line-height: 1.45; }
+.tr-line small { font-size: 12px; color: var(--muted); font-weight: 700; }
+.tr-q { text-decoration: line-through; text-decoration-color: var(--accent); }
+.tr-f { font-weight: 800; }
+.tr-why { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.tr-tips { margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.55; }
+.tr-model { margin: 0; padding: 12px 14px; border-radius: 14px; font-size: 15px; line-height: 1.6; background: var(--panel); border-left: 3px solid var(--accent); }
+.tr-essay { font-size: 14px; color: var(--muted); }
+.tr-essay summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 800; color: var(--accent); }
+.tr-essay p { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }
+.tr-note { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.tr-again { align-self: stretch; }
+.tr-copy { align-self: flex-start; }
+.tw-resbox:empty { display: none; }
+.tr-again { flex: none; width: 100%; }

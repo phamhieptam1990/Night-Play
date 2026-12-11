@@ -254,5 +254,14 @@
 "cert.l.ko": "Korean",
 "cert.note": "Online course completion record from Fun Languages (Học Vui Ngoại Ngữ); levels refer to CEFR descriptions. It is not an international language certificate or a state-issued qualification and does not replace them.",
 "cert.print": "Print / Save as PDF",
-"cert.hint": "To save a PDF: press Print, then choose \"Save as PDF\"."
+"cert.hint": "To save a PDF: press Print, then choose \"Save as PDF\".",
+"tools.title": "English learning tools: grammar check, IELTS Writing marking, IPA chart | Hoc Vui Languages",
+"tools.desc": "Free tools: grammar check for English and Japanese, AI marking for IELTS Writing Task 1 and 2, a dictionary and a 44-sound IPA chart with audio.",
+"tools.crumb": "Tools",
+"tools.h1": "Language learning tools",
+"tools.lead": "Grammar check, IELTS Writing marking, word lookup and the IPA chart: pick a tool to start.",
+"nav.tools": "Tools",
+"srcp.r13.n": "LanguageTool (grammar checker, languagetool.org)",
+"srcp.r13.u": "Runs on the Hoc Vui server for the Tools page; checked text is not sent to third parties or stored",
+"srcp.r13.l": "LGPL 2.1 (open source)"
 }

@@ -61,6 +61,13 @@
 .cs-choice.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--panel)); }
 .cs-choice.right { border-color: #2faa68; background: color-mix(in srgb, #2faa68 16%, var(--panel)); }
 .cs-choice.wrong { border-color: #e5603a; background: color-mix(in srgb, #e5603a 14%, var(--panel)); }
+/* không chỉ dùng màu (inclusive I2): đúng/sai có thêm dấu ✓ / ✗ ở cuối ô, viền sai nét đứt */
+.cs-choice.right::after, .cs-choice.wrong::after { flex: none; margin-left: auto; padding-left: 10px; font-size: 20px; font-weight: 900; line-height: 1; }
+.cs-choice.right::after { content: "\2713"; color: #1d7a49; }
+.cs-choice.wrong::after { content: "\2717"; color: #b8431f; }
+html[data-theme="dark"] .cs-choice.right::after { color: #6ee7a8; }
+html[data-theme="dark"] .cs-choice.wrong::after { color: #ff9b7a; }
+.cs-choice.wrong { border-style: dashed; }
 .cs-line { min-height: 60px; padding: 8px; border-radius: 14px; border: 2px dashed var(--line); display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; }
 .cs-bank { display: flex; flex-wrap: wrap; gap: 8px; }
 .cs-wchip {

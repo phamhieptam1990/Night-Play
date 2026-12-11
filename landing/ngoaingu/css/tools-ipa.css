@@ -1,0 +1,15 @@
+/* Bảng IPA (js/tools/t-ipa.js): chip nhóm + lưới 44 thẻ âm, mỗi thẻ 2 từ ví dụ bấm nghe + mô tả khẩu hình. */
+.ti { display: flex; flex-direction: column; gap: 12px; }
+.ti-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.ti-tab { all: unset; box-sizing: border-box; min-height: 44px; padding: 0 16px; display: inline-flex; align-items: center; border-radius: 99px; cursor: pointer; font-size: 14px; font-weight: 800;
+  color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.ti-tab.on { color: var(--on-accent); background: var(--accent); }
+.ti-tab.on::before { content: "✓ "; }
+.ti-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 10px; }
+.ti-c { display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 20px; background: var(--glass, var(--panel)); border: 1px solid var(--glass-hi, var(--line)); }
+.ti-ipa { font-size: 34px; line-height: 1.1; font-weight: 800; color: var(--accent); font-family: "Noto Sans", "Segoe UI", system-ui, sans-serif; }
+.ti-w { display: flex; flex-wrap: wrap; gap: 8px; }
+.ti-word { all: unset; box-sizing: border-box; min-height: 44px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 14px; cursor: pointer; font-size: 16px; font-weight: 800;
+  color: var(--ink); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.ti-d { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.ti-note { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }

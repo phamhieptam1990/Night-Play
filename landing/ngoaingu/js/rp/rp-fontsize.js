@@ -1,11 +1,11 @@
 /* Cỡ chữ tuỳ chỉnh cho khung gọi AI + màn kết quả + hộp "AI nhớ gì". Lưu trên máy (ng-rp-fs); đặt biến CSS --rp-fs lên <html> (rp-fs.css nhân vào cỡ chữ đọc).
    row(t): hàng [Aa  Cỡ chữ  A−  ●●○○  A+] cho menu ⋯ và màn kết quả. Đổi cỡ phát sự kiện "rp-fs" để phụ đề tính lại số chữ mỗi trang. */
 import { el } from "../learn/ui-parts.js";
-const STEPS = [0.9, 1, 1.2, 1.45], KEY = "ng-rp-fs";
+const STEPS = [0.92, 1, 1.15, 1.3, 1.5], KEY = "ng-rp-fs";
 let idx = 1;
 try {
   const v = parseInt(localStorage.getItem(KEY), 10);
-  if (v >= 0 && v < STEPS.length) idx = v;
+  if (v >= 0) idx = Math.min(v, STEPS.length - 1);   // chung khoá với js/font-size.js (5 mức)
 } catch (e) {}
 export const scale = () => STEPS[idx];
 function apply() {

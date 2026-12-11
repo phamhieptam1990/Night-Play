@@ -1,0 +1,30 @@
+/* Cỡ chữ (--ng-fs, js/font-size.js) cho các lớp bị dời RA NGOÀI <main>: màn toàn màn hình (m-fs), Tra từ điển, tấm Tôi, menu, tấm chọn, popup, thông báo...
+   Chỉ phóng NỘI DUNG cuộn bên trong (như main), KHÔNG phóng khung cố định (thanh đáy, dock, nút nổi, vỏ .m-fs) để chiều rộng vẫn vừa màn hình. Nạp sau font-size.css. */
+.m-fs-body > :not(.m-dict-host),
+.m-dict-view,
+.m-me-body > *,
+.m-lang-box > *,
+.m-pop-b > *,
+.gm-body > *,
+.ng-convo > *,
+.stt-bubble > *,
+.rt-toast { zoom: var(--ng-fs, 1); }
+/* menu quay: các ô nhỏ + 2 cột, phóng tối đa 1.15 để chữ không tràn ô */
+.m-dial-panel > * { zoom: min(var(--ng-fs, 1), 1.15); }
+/* thanh hành động dính đáy (Bắt đầu tình huống): giữ tối đa 1.15 để không che nội dung (cha .st-detail đã phóng, nên chia lại) */
+.st-detail > .pl-card:has(.st-stage button.go) { zoom: calc(min(var(--ng-fs, 1), 1.15) / var(--ng-fs, 1)); }
+/* 4 nút dưới thẻ từ (Cách viết / Luyện nói / Ví dụ / Người thật): ô hẹp, nội dung chỉ phóng tối đa 0.95 (zoom con chia lại; bề rộng ô giữ nguyên) */
+.m-fs .vc :is(.vc-write, .vc-mic, .vc-round.vc-more, .vc-real-a) { zoom: calc(min(var(--ng-fs, 1), 0.95) / var(--ng-fs, 1)); }
+/* thẻ từ cố định vừa 1 màn ở cỡ 100%: từ cỡ 1.15 trở lên thẻ cao hơn màn, nên cho màn cuộn và thẻ dài theo nội dung (data-ng-fs = chỉ số mức 0..4) */
+:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs-body:has(> .vs-view) { overflow-y: auto; }
+:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .vs-view { height: auto; min-height: 100%; }
+:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .vs-view :is(.vs-slider, .vs-track) { flex: 0 0 auto; }
+:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .vs-view .vs-track > .vs-slide { max-height: none; overflow: visible; justify-content: flex-start; }
+:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .vs-view .vs-slide .vc { max-height: none; overflow: visible; }
+/* trang kiểu app (m-app) cố định bằng chiều cao màn hình: main phóng to hơn màn thì cho cuộn thay vì cắt */
+:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]).m-app main { overflow-y: auto; }
+/* khung cố định (thanh đáy màn toàn màn hình, ô tra từ ở dock): chữ cũng theo cỡ chữ nhưng tối đa 1.25 để thanh không che quá nhiều nội dung */
+.m-fs-bar > *, .m-dk-row > * { zoom: min(var(--ng-fs, 1), 1.25); }
+:root:root:root:root:root:root:root:root .m-fs-bar { height: auto; min-height: var(--m-bar-h, 64px); }
+/* thẻ trượt ở cỡ chữ lớn: ô từ hẹp lại chừa 2 bên cho nút ♡ góc phải, js/vocab/fit-word.js tự co cỡ chữ cho vừa */
+:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .vc.slide .vc-head .vc-w { max-width: calc(100% - 96px); margin-inline: auto; }

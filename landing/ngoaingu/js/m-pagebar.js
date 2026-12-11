@@ -3,9 +3,9 @@
 (function () {
   var d = document, P = location.pathname, en = /^\/en\//.test(P) || d.body.getAttribute("data-lang") === "en" || /[?&]lang=en/.test(location.search);
   var seg = P.replace(/\/+$/, "").split("/").pop(), home = /^\/(en\/)?ngoaingu$/.test(P.replace(/\/+$/, ""));
-  var VI = { "tinh-huong": "Tình huống", "lo-trinh": "Lộ trình", "tu-vung": "Từ vựng", hoc: "Trung tâm", "goi-ai": "Gói AI", "chung-chi": "Chứng chỉ", "sap-ra-mat": "Sắp ra mắt", "nguon-du-lieu": "Nguồn dữ liệu" };
-  var EN = { situations: "Situations", plans: "Plans", vocab: "Vocabulary", learn: "Learn", "goi-ai": "AI plan", certificate: "Certificate", "coming-soon": "Coming soon", sources: "Sources" };
-  var SUB = { "goi-ai": 1, "chung-chi": 1, "nguon-du-lieu": 1, "sap-ra-mat": 1, certificate: 1, sources: 1, "coming-soon": 1 };
+  var VI = { "tinh-huong": "Tình huống", "lo-trinh": "Lộ trình", "tu-vung": "Từ vựng", hoc: "Trung tâm", "goi-ai": "Gói AI", "chung-chi": "Chứng chỉ", "sap-ra-mat": "Sắp ra mắt", "nguon-du-lieu": "Nguồn dữ liệu", "cong-cu": "Công cụ" };
+  var EN = { situations: "Situations", plans: "Plans", vocab: "Vocabulary", learn: "Learn", "goi-ai": "AI plan", certificate: "Certificate", "coming-soon": "Coming soon", sources: "Sources", tools: "Tools" };
+  var SUB = { "goi-ai": 1, "chung-chi": 1, "nguon-du-lieu": 1, "cong-cu": 1, tools: 1, "sap-ra-mat": 1, certificate: 1, sources: 1, "coming-soon": 1 };
   var title = home ? (en ? "Practice" : "Luyện") : (en ? EN[seg] || VI[seg] : VI[seg] || EN[seg]);
   if (!title || /^(hoc-thu|try)$/.test(seg)) return;
   function build() {

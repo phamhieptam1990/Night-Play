@@ -1,0 +1,12 @@
+/* Gợi ý một lần "Dùng giao diện điện thoại?" + hàng công tắc trong popup "Aa" (js/tablet-phone.js). Nằm vùng ngón cái, trên thanh đáy. */
+.ng-phone-ask { position: fixed; z-index: 90; left: 50%; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; align-items: center; gap: 8px;
+  max-width: calc(100vw - 24px); padding: 8px 8px 8px 16px; border-radius: 999px; background: var(--panel, #fff); color: var(--ink, #222);
+  border: 1.5px solid var(--line, #cfc6ea); box-shadow: 0 10px 30px color-mix(in srgb, var(--ink, #222) 30%, transparent); font: 700 15px/1.2 var(--font, inherit); }
+.ng-phone-ask span { flex: 1 1 auto; min-width: 0; }
+.ng-phone-ask button { all: unset; box-sizing: border-box; min-height: 44px; padding: 0 16px; border-radius: 999px; cursor: pointer; font: 800 14px/44px var(--font, inherit); white-space: nowrap; }
+.ng-phone-ask .y { background: var(--accent, #6d5bd0); color: var(--on-accent, #fff); }
+.ng-phone-ask .n { color: var(--muted, #555); }
+.ng-phone-ask button:focus-visible { outline: 2px solid var(--accent, #6d5bd0); outline-offset: 2px; }
+.ng-phone-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line, #cfc6ea); }
+.ng-phone-row span { font: 700 14px/1.2 var(--font, inherit); color: var(--ink, #222); }
+.ng-phone-row p { flex-basis: 100%; margin: 0; font-size: 12px; line-height: 1.35; color: var(--muted, #555); }

@@ -4,8 +4,8 @@
   var d = document, de = d.documentElement, en = d.body.getAttribute("data-lang") === "en" || /^\/en\//.test(location.pathname), root = en ? "/en/ngoaingu/" : "/ngoaingu/", box = null, pushed = false;
   var P = location.pathname;
   var S = function (p) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + "</svg>"; };
-  var T = en ? [["learn/", "Learn"], ["", "Practice"], ["situations/", "Scenes"], ["plans/", "Plan"], ["vocab/", "Words"]] : [["hoc/", "Học"], ["", "Luyện"], ["tinh-huong/", "Tình huống"], ["lo-trinh/", "Lộ trình"], ["tu-vung/", "Từ vựng"]];
-  var IC = [S('<path d="M3 7l9-4 9 4-9 4z"/><path d="M7 9v5c0 1.7 2.2 3 5 3s5-1.3 5-3V9M21 7v6"/>'), S('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'), S('<path d="M4 5h16v11H9l-5 4z"/>'), S('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'), S('<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/>')];
+  var T = en ? [["learn/", "Learn"], ["", "Practice"], ["situations/", "Scenes"], ["plans/", "Plan"], ["vocab/", "Words"], ["tools/", "Tools"]] : [["hoc/", "Học"], ["", "Luyện"], ["tinh-huong/", "Tình huống"], ["lo-trinh/", "Lộ trình"], ["tu-vung/", "Từ vựng"], ["cong-cu/", "Công cụ"]];
+  var IC = [S('<path d="M3 7l9-4 9 4-9 4z"/><path d="M7 9v5c0 1.7 2.2 3 5 3s5-1.3 5-3V9M21 7v6"/>'), S('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'), S('<path d="M4 5h16v11H9l-5 4z"/>'), S('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'), S('<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/>'), S('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>')];
   var L = en ? { dict: "Dictionary", me: "Me", ai: "Learn with AI", menu: "Menu" } : { dict: "Tra từ điển", me: "Tôi", ai: "Học cùng AI", menu: "Menu" };
   function brandName() { var b = d.querySelector(".top .brand"); return (b && b.getAttribute("aria-label")) || "Học Vui Ngoại Ngữ"; }
   function btn() { return d.getElementById("m-dict-btn"); }
@@ -21,7 +21,7 @@
     q.addEventListener("click", function () { close(); if (window.mDict) mDict.open(); });
     var g = d.createElement("div"); g.className = "m-dial-grid";
     T.forEach(function (t, i) {
-      var a = d.createElement("a"), h = root + t[0]; a.className = "m-dial-i" + (i === 0 ? " m-dial-wide" : ""); a.href = h; a.setAttribute("role", "menuitem"); a.innerHTML = IC[i] + "<span>" + t[1] + "</span>";
+      var a = d.createElement("a"), h = root + t[0]; a.className = "m-dial-i" + (i === 0 || i === 5 ? " m-dial-wide" : ""); a.href = h; a.setAttribute("role", "menuitem"); a.innerHTML = IC[i] + "<span>" + t[1] + "</span>";
       if (i === 1 ? P === root || P === root + "index.html" : P.indexOf(h) === 0) a.setAttribute("aria-current", "page");
       g.appendChild(a);
     });

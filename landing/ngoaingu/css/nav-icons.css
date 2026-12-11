@@ -12,8 +12,12 @@
   display: flex;
   align-items: center;
 }
+.ng-links.open a[href="/ngoaingu/"],
+.ng-links.open a[href="/en/ngoaingu/"],
 .ng-links.open a[href^="#ngonngu"] { --i: url(/ngoaingu/assets/icons/speak.svg); }
 .ng-links.open a[href*="#tinhhuong"] { --i: url(/ngoaingu/assets/icons/smalltalk.svg); }
+.ng-links.open a[href*="cong-cu"],
+.ng-links.open a[href*="/tools/"] { --i: url(/ngoaingu/assets/icons/phrases.svg); }
 .ng-links.open a[href*="lo-trinh"],
 .ng-links.open a[href*="/plans/"] { --i: url(/ngoaingu/assets/icons/time.svg); }
 .ng-links.open a[href*="tinh-huong/"],

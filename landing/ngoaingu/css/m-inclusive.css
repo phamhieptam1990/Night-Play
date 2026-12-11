@@ -1,0 +1,58 @@
+/* Inclusive (docs/PLAN-NGOAINGU-INCLUSIVE.md, B1+B2): phóng chữ đến 150% (css/font-size.css dùng zoom nên cột hẹp lại) không được vỡ.
+   Nguyên tắc: cho chữ xuống dòng, ô cao thêm (min-height thay vì cao cố định), lưới tự giảm cột theo chiều rộng thật; cuộn dọc được ở ≥150%.
+   Nạp CUỐI CÙNG (m-pages/pn.json $last, sau persona neon). Mọi bộ chọn tăng độ ưu tiên bằng :root:root… thay vì !important. */
+:root:root { --m-fab-safe: calc(84px + env(safe-area-inset-bottom, 0px)); }   /* nút nổi 56px + cách đáy 12px + 16px dư + tai thỏ: vùng cuộn chừa đủ để không che hàng cuối */
+
+@media (max-width: 600px) {
+  /* ---- F-1 Luyện: lưới thẻ tình huống tự về 1 cột khi hẹp; tên + sao/số xuống dòng, thẻ cao thêm ---- */
+  html:root:root:root:root.m-app .ng-zone:not(.ng-convo) .ng-sitgrid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); }
+  html:root:root:root:root.m-app .ng-chip { height: auto; min-width: 0; }
+  :root:root:root:root .ng-chip .ng-ct { min-width: 0; flex: 1 1 0; }
+  :root:root:root:root .ng-chip .ng-ct b { display: block; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; overflow-wrap: anywhere; }
+  :root:root:root:root .ng-chip .ng-cp { flex-wrap: wrap; row-gap: 2px; }
+
+  /* ---- F-2 Từ vựng: lưới chủ đề tự giảm cột; tên chủ đề hiện đủ (không còn …), thẻ cao thêm ---- */
+  :root:root:root:root body.vp .vs-topics { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); grid-auto-rows: auto; }
+  :root:root:root:root body.vp .vs-topic { height: auto; min-width: 0; }
+  :root:root:root:root body.vp .vs-topic b { display: block; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; overflow-wrap: anywhere; }
+
+  /* ---- F-3 Học: hàng chip + nút "Giao diện" xuống dòng được, chừa chỗ nút EN góc phải ---- */
+  #courseApp .cs-stats { flex-wrap: wrap; row-gap: 6px; }
+  #courseApp .cs-agebtn { height: auto; min-height: 40px; padding: 6px 12px; white-space: normal; text-align: left; line-height: 1.25; }
+  #courseApp .cs-head { box-sizing: border-box; min-width: 0; }
+
+  /* chọn tuổi (lần đầu vào /hoc/): thẻ cao thêm theo chữ thay vì bị ép bằng nhau và đè lên nhau; trang cuộn dọc được */
+  :root:root:root .cs-age { overflow-y: auto; grid-template-rows: auto minmax(min-content, 1fr); }
+  :root:root:root .cs-ages { grid-auto-rows: minmax(min-content, 1fr); height: auto; }
+
+  /* ---- F-4 Chứng chỉ: ô nhập mã + nút "Kiểm tra" không rộng hơn thẻ ---- */
+  body.certp .cert-form, body.certp .cert-row { min-width: 0; max-width: 100%; box-sizing: border-box; }
+  body.certp .cert-row input { width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; font-size: min(18px, 4.6vw); letter-spacing: 0; }
+  body.certp .cert-row .btn { max-width: 100%; box-sizing: border-box; white-space: normal; }
+
+  /* ---- F-5 Tình huống: hàng tìm kiếm xuống dòng; 2 nút chọn chủ đề/cấp xuống dòng, nhãn được xuống 2 dòng ---- */
+  :root:root:root:root .sitpg .st-srow { flex-wrap: wrap; row-gap: var(--m-s2, 8px); }
+  :root:root:root:root .sitpg .st-srow .st-search { flex: 1 1 150px; }
+  :root:root:root:root .sitpg .st-cnt { margin-left: auto; }
+  :root:root:root:root .sitpg .sp-picks { flex-wrap: wrap; }
+  :root:root:root:root .sitpg .sp-pick { height: auto; min-height: 48px; flex: 1 1 140px; padding-block: 6px; }
+  :root:root:root:root .sitpg .sp-pick-tp, :root:root:root:root .sitpg .sp-pick-lv { flex: 1 1 140px; }
+  .sp-pick-lb, .sp-pick-n { overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }
+  :root:root:root .sp-pick-r { height: auto; min-height: 52px; padding-block: 6px; }
+
+  /* ---- F-6 Lộ trình: hàng 7/30 ngày + "0/7" xuống dòng, không đè nút EN ---- */
+  #planApp > .pl-top { flex-wrap: wrap; row-gap: 4px; padding-right: 48px; box-sizing: border-box; }
+  #planApp .pl-top .pl-sum { margin: 0 0 0 auto; }
+}
+
+/* ---- F-9 vùng chạm nút "Lưu" (.vc-round.save) ≥44px: giữ hình 36–40px, ::before trong suốt mở rộng vùng bấm ---- */
+@media (max-width: 600px) {
+  :root:root:root:root:root:root:root:root:root .m-fs .vc-round.save { position: relative; }
+  :root:root:root:root:root:root:root:root:root .m-fs .vs-slide .vc .vc-round.save { position: absolute; }
+  :root:root:root:root:root:root:root:root:root .m-fs .vc-round.save::before { content: ""; position: absolute; inset: -5px; }
+  /* ---- P2 còn lại (lượt kiểm 2026-12-11) ---- */
+  /* ô tra từ ở dock: viền focus thấy được khi đi bằng bàn phím (pn-search tắt outline của input) */
+  html:root:root:root:root:root:root:root:root .m-dk-row :is(.vs-form, .vs-box > form):has(.vs-input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* nhãn nút chọn ngôn ngữ/chủ đề: xuống dòng thay vì "…" khi phóng to */
+  :root:root:root:root .vp-pick-lb { white-space: normal; overflow-wrap: anywhere; text-overflow: clip; }
+}

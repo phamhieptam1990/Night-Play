@@ -26,3 +26,6 @@
 :root:root:root .m-faq .faq details[open] summary::after { transform: rotate(45deg); }
 :root:root:root .m-faq .faq details p { margin: 0 0 14px; padding: 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
 .m-faq summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+/* Hàng "Chữ dễ đọc": công tắc .pn-sw (css/pn-toggle.css) + dòng mô tả nằm dưới, cả hàng xuống dòng */
+.m-me-er { flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+.m-me-er .m-me-d { flex: 1 0 100%; margin: 0 0 2px; padding-left: 40px; font: 400 13px/1.4 var(--font, inherit); color: var(--muted); white-space: normal; }
