@@ -1,3 +1,5 @@
+/* Biến màu nhấn đêm (mặc định vàng/cam; persona-theme.css đổi theo bạn đồng hành). */
+html[data-theme="dark"] { --dk-gold: #ffd66b; --dk-warm: #ff9a6b; --dk-cta: #c9460b; }
 /* Giao diện tối: thêm chiều sâu (nền đêm có sao và quầng sáng, thẻ có viền sáng phía trên, điểm nhấn vàng/cam). Nạp trước hover.css. */
 html[data-theme="dark"] body {
   background:
@@ -13,23 +15,23 @@ html[data-theme="dark"] body {
   background-attachment: fixed;
 }
 html[data-theme="dark"] .sec.alt {
-  background: linear-gradient(180deg, rgba(124, 92, 255, 0.07), rgba(255, 154, 107, 0.04));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 7%, transparent), color-mix(in srgb, var(--dk-warm) 4%, transparent));
   border-block: 1px solid rgba(255, 255, 255, 0.06);
 }
 html[data-theme="dark"] :is(.ng-lang, .ng-sit, .ng-plancard, .ng-zone, .pl-card, .st-card, .vt-card, .plan, .feat, .faq details, .steps li, .hm-card, .rt-card, .dl-card, .srs-due) {
-  background: linear-gradient(165deg, rgba(48, 42, 112, 0.62), rgba(20, 22, 44, 0.9));
-  border: 1px solid rgba(165, 139, 255, 0.28);
-  border-top-color: rgba(255, 214, 107, 0.45);
+  background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 24%, rgba(20, 22, 44, 0.9)), rgba(20, 22, 44, 0.9));
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border-top-color: color-mix(in srgb, var(--dk-gold) 45%, transparent);
   box-shadow:
     0 10px 28px rgba(4, 3, 20, 0.5),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 html[data-theme="dark"] :is(.ng-lang, .ng-sit, .ng-plancard, .st-card, .vt-card):hover {
-  border-color: #ff9a6b;
+  border-color: var(--dk-warm);
   transform: translateY(-3px);
   box-shadow:
     0 14px 34px rgba(4, 3, 20, 0.6),
-    0 0 0 1px rgba(255, 154, 107, 0.45);
+    0 0 0 1px color-mix(in srgb, var(--dk-warm) 45%, transparent);
 }
 html[data-theme="dark"] :is(.ng-lang, .ng-sit, .ng-plancard, .st-card, .vt-card) {
   transition:
@@ -39,30 +41,30 @@ html[data-theme="dark"] :is(.ng-lang, .ng-sit, .ng-plancard, .st-card, .vt-card)
 }
 html[data-theme="dark"] .ng-glyph,
 html[data-theme="dark"] .ng-sit-ic {
-  background: linear-gradient(145deg, rgba(255, 214, 107, 0.22), rgba(124, 92, 255, 0.28));
-  color: #ffd66b;
-  box-shadow: inset 0 0 0 1px rgba(255, 214, 107, 0.35);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--dk-gold) 22%, transparent), color-mix(in srgb, var(--accent) 28%, transparent));
+  color: var(--dk-gold);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dk-gold) 35%, transparent);
 }
 html[data-theme="dark"] .ng-ex {
-  border-left-color: #ffd66b;
-  background: rgba(255, 214, 107, 0.08);
+  border-left-color: var(--dk-gold);
+  background: color-mix(in srgb, var(--dk-gold) 8%, transparent);
 }
 html[data-theme="dark"] .ng-ex :is(b, strong, q) {
-  color: #ffd66b;
+  color: var(--dk-gold);
 }
 html[data-theme="dark"] :is(.sec h2, .center h2)::after {
-  background: linear-gradient(90deg, #ffd66b, #ff9a6b);
+  background: linear-gradient(90deg, var(--dk-gold), var(--dk-warm));
 }
 html[data-theme="dark"] .hero .kick,
 html[data-theme="dark"] .ng-hero small {
-  color: #ffd66b;
+  color: var(--dk-gold);
 }
 html[data-theme="dark"] .ng-ex {
-  color: #ffd66b;
+  color: var(--dk-gold);
 }
 html[data-theme="dark"] .ng-chip {
-  background: linear-gradient(165deg, rgba(60, 52, 130, 0.55), rgba(22, 24, 48, 0.9));
-  border: 1px solid rgba(165, 139, 255, 0.3);
+  background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 28%, rgba(22, 24, 48, 0.9)), rgba(22, 24, 48, 0.9));
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
   transition:
     transform 0.16s,
@@ -70,22 +72,22 @@ html[data-theme="dark"] .ng-chip {
     box-shadow 0.16s;
 }
 html[data-theme="dark"] .ng-chip:hover {
-  border-color: #ff9a6b;
+  border-color: var(--dk-warm);
   transform: translateY(-2px);
-  box-shadow: 0 0 0 1px rgba(255, 154, 107, 0.4);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--dk-warm) 40%, transparent);
 }
 html[data-theme="dark"] .ng-chip.ok {
   border-color: #3ddc97;
 }
 /* nút/tab đang chọn: cam đậm chữ trắng (không dùng nền tím nhạt chữ đen) */
 html[data-theme="dark"] :is(.ng-tab.on, .vt-tab.on, .ng-btn.go, .btn:not(.ghost), .ng-badge, .pl-chip.cur, .pl-n, .vs-go) {
-  background: #c9460b;
+  background: var(--dk-cta);
   background-image: none;
-  border-color: #c9460b;
+  border-color: var(--dk-cta);
   color: #fff;
 }
 html[data-theme="dark"] :is(.ng-tab.on, .vt-tab.on, .ng-btn.go, .pl-chip.cur, .pl-n, .vs-go, [aria-pressed="true"].ng-chip, .st-f.on, .st-chip.on, button[aria-pressed="true"]) {
   color: #fff !important;
-  background: #c9460b;
-  border-color: #c9460b;
+  background: var(--dk-cta);
+  border-color: var(--dk-cta);
 }

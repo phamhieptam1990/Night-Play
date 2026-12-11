@@ -1,6 +1,6 @@
 /* Màn kết quả tra từ (danh sách thẻ, gợi ý "ý bạn là", báo thiếu từ). C = ngữ cảnh dùng chung từ vocab-ui.js. */
 import * as NB from "./notebook.js";
-import { card } from "./card.js";
+import { fillList, listToggle } from "./compact-list.js";
 import { el } from "./vocab-dom.js";
 export function results(C, q, r) {
   const { t, view } = C;
@@ -39,6 +39,7 @@ export function results(C, q, r) {
     return;
   }
   const g = el("div", "vs-grid" + (r.list.length === 1 ? " single" : " has-feat"));
-  r.list.forEach((e) => g.appendChild(card(e, C.ctx, { auto: r.list.length <= 6 })));
+  if (r.list.length > 1 && !view.classList.contains("m-dict-view")) view.insertBefore(listToggle(C.S, t, () => results(C, q, r)), null);
+  fillList(g, C.S.tview, r.list, C.ctx, { auto: r.list.length <= 6 });
   view.appendChild(g);
 }

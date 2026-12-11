@@ -20,7 +20,7 @@
 .vc-more-v { display: block; margin: 2px 0 0 28px; font-size: 14px; line-height: 1.4; color: var(--ink2); }
 /* Thẻ đang mở danh sách câu: chiếm cả hàng lưới, chỉ giữ hàng nút, từ, phiên âm và danh sách */
 .vc.vc-more-on { grid-column: 1 / -1; }
-.vc.vc-more-on > :not(.vc-top):not(.vc-wrap):not(.vc-r):not(.vc-more-box) { display: none; }
+.vc.vc-more-on > :not(.vc-head):not(.vc-more-box) { display: none; }
 .vc.vc-more-on .vc-more-box { margin-top: 6px; }
 @media (min-width: 720px) {
   .vc-more-l { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }

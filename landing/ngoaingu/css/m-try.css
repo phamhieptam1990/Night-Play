@@ -1,0 +1,43 @@
+/* Mobile gọn cho Học thử /hoc-thu/ (gói P4): vòng focus gọn, chú thích nút gọi. Nạp sau rp-*.css. */
+@media (max-width: 600px) {
+  :root:root :is(.rp-wl-age, .rp-welcome .rp-pers, .rp-d):focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+}
+@media (max-width: 600px) and (max-height: 700px) {
+  .rp-wl-mas {
+    width: 72px;
+    height: 72px;
+  }
+}
+@media (max-width: 600px) {
+  .trypg .pl-body {
+    min-height: 0;
+    padding-bottom: 0;
+  }
+  body.trypg > main {
+    overflow: hidden;
+  }
+}
+@media (max-width: 600px) {
+  :root:root body.trypg {
+    box-sizing: border-box;
+    padding-bottom: 0;
+  }
+}
+@media (max-width: 600px) {
+  :root:root body.trypg {
+    height: 100dvh;
+    min-height: 0;
+    max-height: 100dvh;
+    overflow: hidden;
+  }
+  :root:root body.trypg > main,
+  :root:root .trypg .pl-body,
+  :root:root .trypg .pl-wrap,
+  :root:root .trypg .pl-app {
+    min-height: 0;
+    max-height: 100%;
+  }
+}

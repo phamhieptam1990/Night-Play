@@ -30,6 +30,29 @@ try {
 try {
   COUNT = JSON.parse(fs.readFileSync(path.join(dataDir, "dict", "meta.json"), "utf8")).count || {};
 } catch (e) {}
+/* CSS mobile m-*.css (khung chung P1 + mỗi trang): m-tokens ngay sau landing.css, m-base/m-header + tệp m-pages/*.json (khoá = tên tpl, "*" = mọi trang) ngay TRƯỚC persona-theme.css để persona vẫn thắng */
+const MP = {};
+try {
+  const md = path.join(__dirname, "m-pages");
+  for (const f of fs.readdirSync(md).filter((x) => x.endsWith(".json")).sort())
+    for (const [k, v] of Object.entries(JSON.parse(fs.readFileSync(path.join(md, f), "utf8")))) MP[k] = (MP[k] || []).concat(v);
+} catch (e) {}
+const link = (f) => `<link rel="stylesheet" href="/ngoaingu/css/${f}">`;
+function mobileCss(html, tplName) {
+  const files = [...new Set([...(MP["*"] || []), ...(MP[tplName] || [])])];
+  html = html.replace(/(<link rel="stylesheet" href="\/lp\/landing\.css">)/, `$1\n${link("m-tokens.css")}`);
+  const block = files.map(link).join("\n") + "\n";
+  html = /<link rel="stylesheet" href="\/ngoaingu\/css\/persona-theme\.css">/.test(html)
+    ? html.replace(/(<link rel="stylesheet" href="\/ngoaingu\/css\/persona-theme\.css">)/, block + "$1")
+    : html.replace("</head>", block + "</head>");
+  html = html.replace("</head>", `${link("m-fs.css")}\n${link("m-app.css")}\n${link("m-nav.css")}\n${link("m-flat.css")}\n<script src="/ngoaingu/js/m-fs.js" defer></script>\n<script src="/ngoaingu/js/m-app.js" defer></script>\n<script src="/ngoaingu/js/m-pagebar.js" defer></script>\n<script src="/ngoaingu/js/m-lang.js" defer></script>\n<script src="/ngoaingu/js/m-nav.js" defer></script>\n<script src="/ngoaingu/js/m-me.js" defer></script>\n<script src="/ngoaingu/js/m-focus.js" defer></script>\n<script src="/ngoaingu/js/m-bar-bottom.js" defer></script>\n<script type="module" src="/ngoaingu/js/m-dict-fs.js"></script>\n</head>`);   // màn hình riêng toàn màn hình dùng chung (mFs)
+  { const last = [...html.matchAll(/<!--m-last:([\w.-]+)-->\n?/g)].map((m) => m[1]);   // CSS thiết kế mobile v3 của trang: nạp SAU CÙNG (sau m-flat.css)
+    html = html.replace(/<!--m-last:[\w.-]+-->\n?/g, "");
+    if (last.length) html = html.replace("</head>", last.map((f) => link(f)).join("\n") + "\n</head>"); }
+  /* theme "Neon Glass" theo linh vật (m-pages/pn.json): CSS nạp SAU m-flat + CSS v3 của trang để thắng; JS vật thể hero (docs/NGOAINGU-PERSONA-NEON.md) */
+  if (MP["$last"]) html = html.replace("</head>", MP["$last"].map((f) => link(f)).join("\n") + "\n" + (MP["$js"] || []).map((f) => `<script src="/ngoaingu/js/${f}" defer></script>`).join("\n") + "\n</head>");
+  return html.replace('name="viewport" content="width=device-width,initial-scale=1"', 'name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"');   // safe-area (tai thỏ) cho env(safe-area-inset-*)
+}
 const PAGES = [
   { cur: "learn", tpl: "tpl.html", out: { vi: "landing/ngoaingu/index.html", en: "landing/en/ngoaingu/index.html" } },
   { cur: "vocab", tpl: "tpl-vocab.html", out: { vi: "landing/ngoaingu/tu-vung/index.html", en: "landing/en/ngoaingu/vocab/index.html" }, vocab: true },
@@ -76,7 +99,7 @@ for (const pg of PAGES) {
       if (!(k in d)) throw new Error("thiếu khoá " + k + " ở " + l);
       return String(d[k]).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
     });
-    const html2 = SEO.build(html.replace(/(<p class="copy">[\s\S]*?<\/p>)/, (m) => m + BCT(l)), l, pg);   // logo Bộ Công Thương dưới dòng ©
+    const html2 = SEO.build(mobileCss(html, pg.tpl).replace(/(<p class="copy">[\s\S]*?<\/p>)/, (m) => m + BCT(l)), l, pg);   // logo Bộ Công Thương dưới dòng ©
     const out = path.join(root, pg.out[l]);
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, html2);

@@ -1,0 +1,40 @@
+/* Popup sheet đáy dùng chung trên mobile (js/vocab/more-pop.js): câu ví dụ của thẻ từ. Màu chỉ dùng biến theme; trên mọi lớp (mFs, từ điển). */
+.m-pop { position: fixed; inset: 0; z-index: 2147482800; display: flex; flex-direction: column; justify-content: flex-end; }
+.m-pop-scrim { position: absolute; inset: 0; background: color-mix(in srgb, #000 45%, transparent); animation: m-pop-fade .18s both; }
+.m-pop-sheet { position: relative; display: flex; flex-direction: column; max-height: 78dvh; border-radius: 22px 22px 0 0; background: var(--panel, #fff); color: var(--ink, #1d1b26);
+  box-shadow: 0 -10px 30px rgb(0 0 0 / .18); padding-bottom: env(safe-area-inset-bottom); animation: m-pop-up .22s cubic-bezier(.2, .8, .2, 1) both; }
+.m-pop-h { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 6px 0 18px; font-size: 16px; font-weight: 800; border-bottom: 1px solid var(--line, #eee); }
+.m-pop-x { margin-left: auto; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--muted, #777); font-size: 18px; cursor: pointer; }
+.m-pop-b { overflow-y: auto; padding: 4px 14px 14px; overscroll-behavior: contain; }
+.m-pop-b .vc-more-l { list-style: none; margin: 0; padding: 0; }
+.m-pop-b .vc-more-l li { display: grid; gap: 2px; padding: 10px 0; border-top: 1px solid var(--line, #eee); }
+.m-pop-b .vc-more-l li:first-child { border-top: 0; }
+.m-pop-b .vc-more-s { display: flex; align-items: flex-start; gap: 10px; width: 100%; min-height: 40px; padding: 0; border: 0; background: none; color: var(--ink, #1d1b26);
+  text-align: left; font-size: 16px; line-height: 1.4; font-weight: 600; cursor: pointer; }
+.m-pop-b .vc-more-s .ic { flex: none; width: 22px; height: 22px; margin-top: 1px; }
+.m-pop-b .vc-more-v { padding-left: 32px; font-size: 14px; line-height: 1.4; color: var(--muted, #777); }
+@keyframes m-pop-up { from { transform: translateY(100%); } }
+@keyframes m-pop-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .m-pop-sheet, .m-pop-scrim { animation: none; } }
+/* trong popup: danh sách phẳng, không khung từng câu (MOBILE-LAYOUT-RULES 15) — thắng kiểu thẻ của vocab-*.css */
+:root:root:root:root .m-pop-b .vc-more-l li { margin: 0; padding: 10px 2px; background: none; border: 0; border-top: 1px solid var(--line, #eee); border-radius: 0; box-shadow: none; }
+:root:root:root:root .m-pop-b .vc-more-l li:first-child { border-top: 0; }
+:root:root:root:root .m-pop-b .vc-more-s { min-height: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+:root:root:root:root .m-pop-b .vc-more-v { margin: 0; padding: 2px 0 0 32px; }
+/* popup Luyện nói / Cách viết của thẻ từ (js/vocab/card-pop.js) */
+.m-pop-speak { display: grid; justify-items: center; gap: 10px; padding: 14px 6px 10px; text-align: center; }
+.m-ps-w { font-size: 34px; line-height: 1.15; font-weight: 800; color: var(--accent); word-break: keep-all; overflow-wrap: normal; }
+.m-ps-r { margin-top: -6px; font-size: 16px; color: var(--muted, #777); }
+.m-ps-mic { display: grid; place-items: center; width: 84px; height: 84px; margin: 8px 0 2px; border: 0; border-radius: 50%; cursor: pointer;
+  background: var(--accent); color: var(--on-accent, #fff); box-shadow: 0 10px 24px -10px var(--accent); }
+.m-ps-mic .ic { width: 34px; height: 34px; filter: brightness(0) invert(1); }
+html[data-theme="dark"] .m-ps-mic .ic { filter: brightness(0); }
+.m-ps-mic.rec { animation: m-ps-pulse 1.2s ease-in-out infinite; }
+.m-ps-mic:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.m-ps-meter { width: min(260px, 100%); }
+.m-ps-note { min-height: 40px; margin: 0; font-size: 15px; line-height: 1.35; color: var(--ink); }
+.m-ps-note.ok { color: var(--ok, #08805a); font-weight: 700; }
+.m-pop-write { padding: 8px 0 4px; }
+@keyframes m-ps-pulse { 50% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--accent) 22%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .m-ps-mic.rec { animation: none; } }
+:root:root:root .m-pop-write > * { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }

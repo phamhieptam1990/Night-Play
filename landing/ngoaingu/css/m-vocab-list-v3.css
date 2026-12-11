@@ -1,0 +1,39 @@
+/* Chế độ "Danh sách" của màn chủ đề Từ vựng (.vs-view > .vs-grid > .vc, ≤600px): thẻ từ gọn xếp dọc, cuộn trong màn.
+   Gốc lỗi cũ: lưới 60 cột + [hidden] + `> *` + cỡ từ/nghĩa của m-vocab-card.css chỉ nhắm .vs-slide / .m-dict-view, nên thẻ trong danh sách
+   chỉ nhận luật cho phần tử con (vc-head display:contents) mà KHÔNG có khung lưới → cột tự động, thẻ rộng 696px, chữ vỡ.
+   Ở đây cho thẻ danh sách dùng CHÍNH khung lưới đó (hàng 1 từ + ♡ + 🔊 · hàng 2 phiên âm + loại từ · nghĩa · ví dụ · JA/KO · 4 nút đáy).
+   Bộ chọn 🌐/EN-JA-KO riêng của thẻ (.vc-lt) ẩn: JA/KO đã có ở ô dịch, 🌐 chỉ ở thanh trên. Màu chỉ dùng biến theme. */
+@media (max-width: 600px) {
+  :root:root:root:root:root .m-fs .vs-view:where(:not(.m-dict-view)) .vs-grid { display: flex; flex-direction: column; gap: 12px; padding: 44px 14px 16px; box-sizing: border-box; }
+  :root:root:root:root:root .m-fs .vs-view:where(:not(.m-dict-view)) .vs-grid > .vc {
+    display: grid; grid-template-columns: repeat(60, minmax(0, 1fr)); grid-template-rows: none; gap: 10px 0; align-content: start; align-items: center; flex: none; width: 100%; max-width: 100%;
+    height: auto; min-height: 0; max-height: none; overflow: hidden; box-sizing: border-box; padding: 16px 16px 8px; margin: 0; border-radius: 24px; background: var(--panel); background-image: none;
+    border: 1px solid var(--line); position: relative; box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 12px 32px -12px color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  :root:root:root:root:root .m-fs .vs-view:where(:not(.m-dict-view)) .vs-grid > .vc::before, :root:root:root:root:root .m-fs .vs-view:where(:not(.m-dict-view)) .vs-grid > .vc::after { content: none; display: none; }
+  :root:root:root:root:root .m-fs .vs-view:where(:not(.m-dict-view)) .vs-grid > .vc [hidden] { display: none !important; }
+  :root:root:root .m-fs .vs-view:where(:not(.m-dict-view)) .vs-grid > .vc > * { grid-column: 1 / -1; grid-row: auto; min-width: 0; }
+  :root:root:root:root:root .m-fs .vs-view:where(:not(.m-dict-view)) .vs-grid > .vc :is(.vc-lt, .m-lang-btn) { display: none !important; }
+  :root:root:root:root:root .m-fs .vs-view:where(:not(.m-dict-view)) .vs-grid > .vc .vc-w { grid-row: auto; grid-column: 1 / 37; order: 1; margin: 0; text-align: left; justify-self: start;
+    font-size: clamp(26px, 8vw, 36px); line-height: 1.1; white-space: nowrap; overflow-wrap: normal; word-break: keep-all; hyphens: none; max-width: 100%; }
+  :root:root:root:root:root .m-fs .vs-view:where(:not(.m-dict-view)) .vs-grid > .vc .vc-head .vc-round.hear { grid-row: auto; grid-column: 49 / -1; order: 2; justify-self: end; align-self: center; width: 44px; height: 44px; margin: 0; }
+  :root:root:root:root:root .m-fs .vs-view:where(:not(.m-dict-view)) .vs-grid > .vc .vc-round.save { position: static; grid-row: auto; grid-column: 37 / 49; order: 2; justify-self: end; align-self: center; display: grid; place-items: center;
+    width: 44px; height: 44px; min-height: 44px; margin: 0; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); box-shadow: none; font-size: 0; }
+  :root:root:root:root:root .m-fs .vs-view:where(:not(.m-dict-view)) .vs-grid > .vc .vc-round.save::after { content: none; }
+  :root:root:root:root:root .m-fs .vs-view:where(:not(.m-dict-view)) .vs-grid > .vc .vc-head .vc-r { grid-row: auto; grid-column: 1 / 41; order: 3; justify-self: start; margin: 0; }
+  :root:root:root:root:root .m-fs .vs-view:where(:not(.m-dict-view)) .vs-grid > .vc .vc-head .vc-pos { grid-row: auto; grid-column: 41 / -1; order: 4; justify-self: end; margin: 0; background: var(--panel); }
+  :root:root:root:root:root .m-fs .vs-view:where(:not(.m-dict-view)) .vs-grid > .vc .vc-head:has(.vc-r[hidden], .vc-r:empty) .vc-pos { grid-column: 1 / 4; justify-self: start; }
+  :root:root:root:root:root .m-fs .vs-view:where(:not(.m-dict-view)) .vs-grid > .vc .vc-m { grid-row: auto; order: 5; margin: 2px 0 0; padding: 0; text-align: left; font-size: 22px; line-height: 1.2; font-weight: 800; color: var(--ink); }
+  :root:root:root:root:root .m-fs .vs-view:where(:not(.m-dict-view)) .vs-grid > .vc :is(.vc-gl, .vc-auto) { grid-row: auto; text-align: left; margin: 0; }
+  :root:root:root:root:root .m-fs .vs-view:where(:not(.m-dict-view)) .vs-grid > .vc .vc-forms { grid-row: auto; margin: 0; }
+  :root:root:root:root:root .m-fs .vs-view:where(:not(.m-dict-view)) .vs-grid > .vc .vc-ex { grid-row: auto; text-align: left; margin: 0; padding: 1px 0 1px 10px; border-left: 3px solid var(--accent); border-radius: 0; font-size: 15px; }
+  :root:root:root:root:root .m-fs .vs-view:where(:not(.m-dict-view)) .vs-grid > .vc .vc-more-box, :root:root:root:root:root .m-fs .vs-view:where(:not(.m-dict-view)) .vs-grid > .vc .vc-trs { grid-row: auto; margin: 0; }
+  :root:root:root:root:root .m-fs .vs-view:where(:not(.m-dict-view)) .vs-grid > .vc :is(.vc-write, .vc-mic, .vc-round.vc-more, .vc-real-a) { grid-row: auto; height: 46px; margin: 0; }
+  :root:root:root:root:root .m-fs .vs-view:where(:not(.m-dict-view)) .vs-grid > .vc :is(.vc-wbox, .vc-meter, .vc-note, .vc-exm) { grid-row: auto; }
+  /* hàng nút Ôn thẻ / Ôn nhanh nổi đáy, thẻ cuộn trượt dưới lớp mờ (vùng cuộn phủ trọn màn → không dải trống); chừa chỗ ở cuối danh sách */
+  :root:root:root:root:root .m-fs .vs-view:has(> .vs-grid) { position: relative; }
+  :root:root:root:root:root .m-fs .vs-view:has(> .vs-grid) > .vs-head { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; margin: 0; padding: 18px 14px 12px; box-sizing: border-box;
+    background: linear-gradient(to top, color-mix(in srgb, var(--panel) 94%, transparent) 62%, transparent); }
+  :root:root:root:root:root .m-fs .vs-view:has(> .vs-head) > .vs-grid { padding-bottom: 84px; }
+  :root:root:root:root:root .m-fs .vs-view:has(> .vs-grid) > .vs-head .ng-btn { white-space: nowrap; font-size: 14px; padding-inline: 8px; letter-spacing: -.1px; }
+}

@@ -1,0 +1,31 @@
+/* KHUNG APP mobile (≤600px): trang vừa đúng 1 màn hình, không cuộn trang. Bật khi trang có .m-panels (js/m-app.js thêm html.m-app).
+   Header 52px | vùng nội dung (.m-panels: thanh tab + dải panel vuốt ngang scroll-snap, mỗi panel cuộn RIÊNG nếu dài) | chân trang chuyển vào menu ☰.
+   Desktop (>600px): panel xếp dọc như cũ, thanh tab ẩn. Màu chỉ dùng biến theme/persona. */
+.m-tabs { display: none; }
+@media (max-width: 600px) {
+  html.m-app, html.m-app body { height: 100vh; height: 100dvh; overflow: hidden; }
+  html.m-app body { display: flex; flex-direction: column; box-sizing: border-box; }
+  html.m-app header.top { position: relative; flex: none; transform: none; }
+  html.m-app main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+  html.m-app .foot { display: none; }
+  html.m-app .m-panels { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  .m-tabs { flex: none; display: flex; gap: 2px; margin: 6px var(--m-page, 16px); padding: 2px; border-radius: var(--m-r-chip, 999px); box-sizing: border-box; min-height: 44px; align-items: center;
+    background: color-mix(in srgb, var(--accent) 8%, var(--panel)); overflow-x: auto; scrollbar-width: none; }
+  .m-tabs.fade { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+  .m-tabs::-webkit-scrollbar { display: none; }
+  :root:root:root .m-tab { all: unset; box-sizing: border-box; flex: 1 0 auto; height: 40px; padding: 0 12px; display: grid; place-items: center; border-radius: var(--m-r-chip, 999px);
+    font: 600 14px/1 var(--font, inherit); color: var(--ink2); background-color: transparent; background-image: none; cursor: pointer; white-space: nowrap; }
+  :root:root:root .m-tab[aria-selected="true"] { background-color: var(--accent); background-image: linear-gradient(var(--accent), var(--accent)); color: var(--on-accent, #fff); }
+  .m-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .m-track { flex: 1 1 auto; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .m-track::-webkit-scrollbar { display: none; }
+  .m-panel { flex: 0 0 100%; min-width: 0; box-sizing: border-box; scroll-snap-align: start; scroll-snap-stop: always; overflow-y: auto; overscroll-behavior-y: contain;
+    padding: var(--m-s2, 8px) var(--m-page, 16px) calc(var(--m-fab, 44px) + var(--m-s4, 16px) + var(--m-bottom, 0px)); }
+  .m-panel.sec { padding-block-start: var(--m-s2, 8px); }
+  /* các mục chân trang nằm trong menu ☰ (js/m-app.js) */
+  .m-menu-foot { display: grid; gap: 2px; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
+  .m-menu-foot small { padding: 6px 12px; color: var(--muted); font-size: 12px; line-height: 1.4; }
+  .m-menu-foot .bct-foot { padding: 0 12px 6px; }
+  .m-menu-foot .bct-foot img { height: 26px; width: auto; }
+}
+@media (min-width: 601px) { .m-menu-foot { display: none; } }

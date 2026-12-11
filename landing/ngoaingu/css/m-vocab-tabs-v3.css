@@ -1,0 +1,25 @@
+/* Trang Từ vựng mobile (≤600px): hàng tab .vp-nav ẩn, thay bằng một nút chọn mục (.vp-pick, js/vocab/tab-pick.js) + popup danh sách (.vp-pick-l trong .m-pop).
+   Nút: icon mục đang chọn · tên đậm · ▾. Hàng popup 52px, ô icon 30px bo 9px, chip số đếm, ✓ màu nhấn cho mục đang chọn. */
+.vp-pick { display: none; }
+@media (max-width: 600px) {
+  :root:root:root body.vp .vs-tabs.vp-nav, :root:root:root body.vp:not(.srcp) #vpSide .vs-tabs.vp-nav { display: none; }
+  :root:root:root body.vp #vpSide { width: 100%; height: auto; min-height: 0; max-height: none; overflow: visible; flex: none; }
+  :root:root:root body.vp .vp-pick {
+    display: flex; align-items: center; gap: 10px; width: 100%; height: 48px; padding: 0 14px 0 10px; margin: 6px 0; border-radius: 14px;
+    background: var(--panel); border: 1px solid var(--line); color: var(--ink); font: inherit; font-size: 16px; font-weight: 800; text-align: left; cursor: pointer;
+  }
+  :root:root:root body.vp .vp-pick .vp-ic, :root:root:root .vp-pick-r .vp-ic { flex: none; width: 30px; height: 30px; display: grid; place-items: center; }
+  :root:root:root body.vp .vp-pick .vp-ic .ic, :root:root:root .vp-pick-r .vp-ic .ic { width: 28px; height: 28px; }
+  .vp-pick-lb { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .vp-pick-ar { flex: none; color: var(--muted); font-size: 16px; }
+  .vp-pick-l { display: grid; }
+  :root:root:root .vp-pick-r {
+    display: flex; align-items: center; gap: 12px; width: 100%; height: 52px; padding: 0 4px; border: 0; border-top: 1px solid var(--line); border-radius: 0;
+    background: none; color: var(--ink); font: inherit; font-size: 16px; font-weight: 700; text-align: left; cursor: pointer;
+  }
+  :root:root:root .vp-pick-r:first-child { border-top: 0; }
+  :root:root:root .vp-pick-r .vp-ic { border-radius: 9px; overflow: hidden; }
+  .vp-pick-n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .vp-pick-c { flex: none; padding: 2px 9px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink); font-size: 12px; font-weight: 800; }
+  .vp-pick-k { flex: none; width: 22px; text-align: center; color: var(--accent); font-size: 18px; font-weight: 900; }
+}

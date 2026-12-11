@@ -1,0 +1,69 @@
+/* Từ vựng mobile (≤600px): phần trên cùng gọn (nền trang, ô tìm 1 hàng 44px, lọc ngôn ngữ dạng segmented 32px, tab gạch chân 40px),
+   số liệu 1 dòng, thẻ "Ôn ngay" 1 hàng. Nạp sau m-vocab.css. Màu chỉ dùng biến theme/persona. */
+@media (max-width: 600px) {
+  :root:root body.vp .vp-hero.vp-hero:has(#vpSearch) { background: none; padding: 8px 0 0; overflow: visible; }
+  body.vp .vp-hero .vp-hero-in { padding-inline: var(--m-page, 16px); gap: 8px; }
+  /* ô tìm: 🔍 + input + mic (icon trong ô), bỏ nút "Tra từ" (Enter / phím Tìm) */
+  body.vp .vp-search .vs-form {
+    display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 4px 0 12px; border-radius: 12px; box-sizing: border-box;
+    background: var(--panel); border: 1px solid var(--line); box-shadow: none;
+  }
+  body.vp .vp-search .vs-form::before {
+    content: ""; flex: none; width: 18px; height: 18px; background: var(--muted);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  body.vp .vp-hero .vp-search .vs-input { min-height: 42px; padding: 0 4px; font-size: 16px; background: none; border: 0; box-shadow: none; }
+  body.vp .vp-hero .vp-search .vs-go { display: none; }
+  body.vp .vp-search .vs-mic { width: 40px; height: 40px; background: none; border: 0; box-shadow: none; }
+  body.vp .vp-search { min-height: 0; }
+  /* lọc ngôn ngữ: segmented nhỏ 32px */
+  body.vp .vp-hero .vp-search .vs-filters {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; width: 100%; padding: 2px; box-sizing: border-box; border-radius: 10px; margin-top: 8px;
+    background: color-mix(in srgb, var(--accent) 8%, var(--panel)); border: 1px solid var(--line);
+  }
+  body.vp .vp-hero .vp-search .vs-filters > .vs-chip { min-height: 40px; height: 40px; padding: 0 6px; font-size: 13px; border-radius: 8px; border: 0; box-shadow: none; background: none; }
+  body.vp .vp-hero .vp-search .vs-filters > .vs-chip.on { background: var(--accent); color: var(--on-accent); }
+  /* tab: kiểu gạch chân, icon 16px */
+  body.vp .vs-tabs.vp-nav, body.vp:not(.srcp) #vpSide .vs-tabs.vp-nav {
+    gap: 4px; padding: 0 var(--m-page, 16px); margin-inline: calc(var(--m-page, 16px) * -1); min-height: 40px; background: none; border: 0; border-bottom: 1px solid var(--line);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  body.vp .vs-tabs.vp-nav .vp-item {
+    min-height: 40px; height: 40px; padding: 0 10px; gap: 6px; font-size: 14px; border-radius: 0; background: none; box-shadow: none; border: 0;
+    border-bottom: 2px solid transparent; color: var(--ink2);
+  }
+  body.vp .vs-tabs.vp-nav .vp-item.on { background: none; color: var(--accent); border-bottom-color: var(--accent); }
+  body.vp .vs-tabs.vp-nav .vp-item .vp-ic, body.vp .vs-tabs.vp-nav .vp-item .vp-ic .ic { width: 16px; height: 16px; }
+  body.vp .vs-tabs.vp-nav .vp-item em { display: none; }
+  /* vùng cuộn: đệm trên + mờ mép trên để chữ không bị cắt cứng */
+  body.vp:not(.srcp):not(.soonp) #vpMain {
+    padding-top: 8px; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 12px); mask-image: linear-gradient(180deg, transparent 0, #000 12px);
+  }
+  /* số liệu: 1 dòng chữ nhỏ */
+  body.vp .vp-stats { display: flex; flex-wrap: nowrap; justify-content: center; gap: 0; margin: 0 0 8px; }
+  body.vp .vp-stats .vp-stat { display: inline-flex; align-items: baseline; gap: 4px; padding: 0; background: none; border: 0; box-shadow: none; font-size: 13px; }
+  body.vp .vp-stats .vp-stat::before { content: none; display: none; }
+  body.vp .vp-stats .vp-stat + .vp-stat::before { content: "·"; display: inline; position: static; width: auto; height: auto; background: none; margin: 0 8px; color: var(--muted); }
+  body.vp .vp-stats .vp-stat b { font-size: 13px; }
+  body.vp .vp-stats .vp-stat span { font-size: 0; }
+  body.vp .vp-stats .vp-stat span::after { font-size: 13px; color: var(--ink2); }
+  body.vp .vp-stat-en span::after { content: "EN"; }
+  body.vp .vp-stat-ja span::after { content: "JA"; }
+  body.vp .vp-stat-ko span::after { content: "KO"; }
+  /* thẻ "Ôn ngay": 1 hàng */
+  body.vp .srs-due { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 12px; margin: 0 0 8px; border-radius: 12px; }
+  body.vp .srs-due .srs-tx { flex: 1; min-width: 0; }
+  body.vp .srs-due .srs-tx b { font-size: 14px; }
+  body.vp .srs-due .srs-tx small { display: none; }
+  body.vp .srs-due .srs-go { flex: none; min-height: 40px; padding: 0 14px; font-size: 14px; }
+}
+@media (max-width: 600px) {
+  body.vp:not(.srcp):not(.soonp) #vpSide { height: 41px; min-height: 0; overflow: hidden; }
+  body.vp:not(.srcp):not(.soonp) .vp-body .vs-view { gap: 8px; }
+}
+/* v2: hàng lọc ngôn ngữ + hàng số liệu ẩn trên mobile; lọc nằm ở nút tròn trong ô tìm (js/m-vocab-filter.js) */
+@media (max-width: 600px) {
+  body.vp .vp-hero .vp-search .vs-filters, body.vp .vp-stats { display: none; }
+  body.vp .vp-search .vs-form .m-vfilter { width: 40px; height: 40px; }
+}

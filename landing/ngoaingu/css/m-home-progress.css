@@ -1,0 +1,17 @@
+/* Trang chủ Ngoại Ngữ, điện thoại (gói P2): khối "Tiếp tục hôm nay" (người đã có tiến độ): vùng chạm 44px, thẻ cùng nhịp 12px, huy hiệu 3 cột. Chỉ ≤ 600px. */
+@media (max-width: 600px) {
+  .ng-home { padding-bottom: var(--m-sec, 32px); }
+  .hm-grid { gap: var(--m-s3, 12px); margin-top: var(--m-s4, 16px); }
+  :root:root:root .hm-card, :root:root:root .rt-card { padding: var(--m-s4, 16px); }
+  .rt-ring-box { width: 96px; height: 96px; }
+  .rt-lv, .dl-btn, .hm-go, .hm-tools button, .hm-tools .ng-remind-link, .hm-tools a { min-height: var(--m-tap, 44px); box-sizing: border-box; }
+  .rt-lv { padding: 0 var(--m-s3, 12px); font-size: 14px; }
+  .dl-btn { padding: 0 var(--m-s4, 16px); font-size: 14px; }
+  .hm-tools { gap: var(--m-s2, 8px) var(--m-s4, 16px); padding: var(--m-s3, 12px) 0 0; }
+  .hm-tools .ng-remind-link { display: inline-flex; align-items: center; padding: 0; }
+  .rt-badges { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--m-s2, 8px); }
+  .rt-badges li { padding: var(--m-s2, 8px) var(--m-s1, 4px); }
+  .rt-badges img { width: 32px; height: 32px; }
+  .rt-badges span { font-size: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ng-sync-badge button { min-height: var(--m-tap, 44px); display: inline-flex; align-items: center; padding: 0; font-size: 14px; }
+}

@@ -1,0 +1,50 @@
+/* Từ vựng mobile — Ôn thẻ + Ôn nhanh (cùng js/vocab/flash.js), phong cách v3 (docs/MOBILE-STYLE-V3.md). Nạp CUỐI (tpl-vocab.html m-last).
+   Một màn: hàng trên = thanh tiến độ mảnh + bộ đếm; thẻ lấp đầy chiều cao (dải nền nhạt đầu thẻ chứa hình + từ + phiên âm, dưới là câu mẫu/nghĩa);
+   đáy = 3 nút cao 52px: loa · Chưa nhớ · Đã nhớ. Dải nền ::before phủ hàng lưới 1–3 như thẻ từ (m-word-card-v3.css). */
+@media (max-width: 600px) {
+  :root:root:root:root .m-fs-body:has(.vs-view .fl-card) { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+  :root:root:root:root .m-fs .vs-view:has(.fl-card) { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr) auto minmax(0, auto) auto minmax(0, 1fr);
+    column-gap: 12px; row-gap: 10px; padding: 8px 14px calc(12px + var(--m-bottom, 0px)); }
+  :root:root:root:root .m-fs .vs-view:has(.fl-card) .fl-top { display: contents; }
+  :root:root:root:root .m-fs .vs-view:has(.fl-card) .fl-top .ng-link { display: none; }
+  :root:root:root:root .m-fs .vs-view:has(.fl-card) .fl-count { grid-row: 2; grid-column: 2; font-size: 14px; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+  :root:root:root:root .m-fs .vs-view:has(.fl-card) .fl-prog { grid-row: 2; grid-column: 1; align-self: center; height: 6px; margin: 0; border-radius: 99px; overflow: hidden;
+    background: color-mix(in srgb, var(--ink) 10%, transparent); }
+  :root:root:root:root .m-fs .vs-view:has(.fl-card) .fl-prog i { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
+  /* thẻ */
+  :root:root:root:root .m-fs .vs-view .fl-card { grid-row: 3; grid-column: 1 / -1; position: relative; display: flex; flex-direction: column; min-height: 0; max-height: 100%; margin: 0; padding: 0; overflow: hidden;
+    border-radius: 24px; border: 1px solid var(--line); background: var(--panel);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 12px 32px -12px color-mix(in srgb, var(--accent) 35%, transparent); }
+  :root:root:root:root .m-fs .vs-view .fl-face { position: relative; flex: 0 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto auto;
+    align-content: start; justify-items: center; gap: 0; width: 100%; align-self: stretch; box-sizing: border-box; padding: 0 0 36px; overflow-y: auto; }
+  :root:root:root:root .m-fs .vs-view .fl-face::before { content: ""; grid-row: 1 / 4; grid-column: 1; justify-self: stretch; align-self: stretch;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 13%, transparent), color-mix(in srgb, var(--accent) 5%, transparent)); }
+  :root:root:root:root .m-fs .vs-view .fl-face > *:not(.fl-pic) { grid-column: 1; max-width: calc(100% - 36px); }
+  :root:root:root:root .m-fs .vs-view .fl-face > .fl-pic { grid-column: 1; }
+  :root:root:root:root .m-fs .vs-view .fl-face .fl-pic { grid-row: 1; align-self: center; width: 72px; height: 72px; margin: 18px 0 8px; border-radius: 22px; background: var(--panel); }
+  :root:root:root:root .m-fs .vs-view .fl-face .fl-pic img { width: 52px; height: 52px; }
+  :root:root:root:root .m-fs .vs-view .fl-face .fl-w { grid-row: 2; max-width: 100%; margin: 0; text-align: center; font-size: clamp(34px, 11vw, 52px); line-height: 1.1; font-weight: 800; overflow-wrap: anywhere; }
+  :root:root:root:root .m-fs .vs-view .fl-face .fl-r { grid-row: 3; margin: 6px 0 18px; font-size: 17px; font-weight: 700; color: var(--accent); text-align: center; }
+  :root:root:root:root .m-fs .vs-view .fl-face .fl-say { grid-row: 4; align-self: start; justify-self: center; margin: 14px 0 6px; padding: 8px 6px; background: none; border: 0; border-radius: 12px;
+    font-size: 17px; justify-content: center; text-align: center; color: color-mix(in srgb, var(--ink) 85%, transparent); }
+  /* mặt sau: hình + nghĩa trong dải nền, dưới là câu mẫu, ghi chú, bản dịch */
+  :root:root:root:root .m-fs .vs-view .fl-face:not(:has(.fl-w))::before { grid-row: 1 / 3; }
+  :root:root:root:root .m-fs .vs-view .fl-face:not(:has(.fl-w)) { grid-template-rows: auto auto; grid-auto-rows: auto; align-content: start; }
+  :root:root:root:root .m-fs .vs-view .fl-face .fl-m { grid-row: 2; margin: 4px 0 18px; text-align: center; font-size: clamp(26px, 8vw, 34px); line-height: 1.15; font-weight: 800; color: var(--ink); }
+  :root:root:root:root .m-fs .vs-view .fl-face:not(:has(.fl-w)) .fl-say { grid-row: auto; margin: 0 0 8px; }
+  :root:root:root:root .m-fs .vs-view .fl-face .fl-note { grid-row: auto; margin: 0 0 8px; text-align: center; font-size: 14px; color: var(--muted); }
+  :root:root:root:root .m-fs .vs-view .fl-face .fl-tr { grid-row: auto; margin: 2px 0; text-align: center; font-size: 17px; font-weight: 700; color: var(--ink); }
+  :root:root:root:root .m-fs .vs-view .fl-card .fl-hint { position: absolute; left: 0; right: 0; bottom: 12px; margin: 0; text-align: center; font-size: 12px; font-weight: 600; color: var(--muted); }
+  /* nút đáy */
+  :root:root:root:root .m-fs .vs-view .fl-act { grid-row: 4; grid-column: 1 / -1; display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.15fr); gap: 10px; margin: 0; }
+  :root:root:root:root .m-fs .vs-view .fl-act .ng-btn { min-height: 52px; border-radius: 16px; font-size: 16px; font-weight: 800; justify-content: center; padding: 0 8px; }
+  :root:root:root:root .m-fs .vs-view .fl-act .ng-btn:not(.go) { background: var(--panel); border: 1.5px solid var(--line); color: var(--ink); box-shadow: none; }
+  :root:root:root:root .m-fs .vs-view .fl-act .ng-btn:first-child { background: color-mix(in srgb, var(--accent) 12%, transparent); border-color: transparent; }
+}
+@media (max-width: 600px) and (max-height: 640px) {
+  :root:root:root:root .m-fs .vs-view .fl-face .fl-pic { width: 64px; height: 64px; margin-top: 12px; }
+  :root:root:root:root .m-fs .vs-view .fl-face .fl-pic img { width: 46px; height: 46px; }
+  :root:root:root:root .m-fs .vs-view .fl-face .fl-w { font-size: clamp(30px, 10vw, 42px); }
+  :root:root:root:root .m-fs .vs-view .fl-face .fl-r { margin-bottom: 12px; }
+  :root:root:root:root .m-fs .vs-view .fl-act .ng-btn { min-height: 48px; }
+}

@@ -116,7 +116,7 @@ export function builder(sentences, t, ui, lang, onDone) {
         acts.replaceChildren(rs);
       }
     }
-    box.append(el("small", "pb-count", i + 1 + " / " + sentences.length), row, bank, msg, acts);
+    box.append(el("small", "pb-count", i + 1 + " / " + sentences.length), row, bank, acts, msg);
     redraw();
   }
   show();
@@ -177,7 +177,7 @@ export function filler(items, pool, t, ui, lang, onDone) {
       };
       wrap.appendChild(b);
     });
-    box.append(el("small", "pb-count", i + 1 + " / " + items.length), sen, wrap, msg, acts);
+    box.append(el("small", "pb-count", i + 1 + " / " + items.length), sen, wrap, acts, msg);
   }
   show();
   return box;

@@ -1,0 +1,274 @@
+/* Thiết kế V2 (mục 10.2) cho Lộ trình / Tình huống / Trung tâm / Gói AI trên mobile: thẻ phẳng --panel, không glow/gradient/viền màu, một màu nhấn --accent.
+   Nạp SAU persona-theme.css. Chừa chỗ tab bar dưới qua --m-tabbar-h (P1; mặc định 0). */
+@media (max-width: 600px) {
+  :root:root body.planpg:not(.trypg),
+  :root:root body.sitpg,
+  :root:root body.hubpg {
+    box-sizing: border-box;
+    background: var(--bg);
+    padding-bottom: calc(var(--m-tabbar-h, 0px) + env(safe-area-inset-bottom));
+  }
+  :root:root :is(.planpg, .sitpg, .hubpg) :is(.pl-card, .pl-hero, .pk-today, .pk-m, .pl-plan, .st-card, .pk-remind, .st-mode, .cs-agecard, .vt-tabs) {
+    background: var(--panel);
+    background-image: none;
+    border: 1px solid var(--line);
+    box-shadow: none;
+    transform: none;
+  }
+  :root:root :is(.planpg, .sitpg, .hubpg) :is(.pl-card, .pl-hero, .pk-today, .pk-remind, .st-card)::before,
+  :root:root :is(.planpg, .sitpg, .hubpg) .cs-bar {
+    display: none;
+  }
+  /* một màu nhấn: mục đang chọn tô --accent đặc hoặc viền --accent, không glow */
+  :root:root :is(.planpg, .sitpg) :is(.pl-plan.on, .st-mode.on) {
+    border: 1.5px solid var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, var(--panel));
+    box-shadow: none;
+  }
+  :root:root :is(.planpg, .sitpg) :is(.st-chip, .pl-chip, .st-search) {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    box-shadow: none;
+  }
+  :root:root :is(.planpg, .sitpg) :is(.st-chip.on, .pl-chip.cur) {
+    background-image: linear-gradient(var(--accent), var(--accent));
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent, #fff);
+  }
+  /* giao diện tối: nền nhấn sáng nên chữ tối mới đọc được (cùng cách tab-active.css) */
+  html[data-theme="dark"]:root:root :is(.planpg, .sitpg) :is(.st-chip.on, .pl-chip.cur, .st-rnd) {
+    color: #12141f;
+  }
+  :root:root .sitpg .st-rnd {
+    background: var(--accent);
+    color: var(--on-accent);
+    border: 0;
+    box-shadow: none;
+  }
+  :root:root .sitpg .st-chip {
+    min-height: 40px;
+  }
+  :root:root .sitpg .st-chip .ic {
+    width: 20px;
+    height: 20px;
+  }
+  /* chữ 22/17/15/13 */
+  :root:root :is(.planpg, .sitpg, .hubpg) :is(.pl-h h3, .pk-remind-t h3) {
+    font-size: 17px;
+    font-weight: 600;
+  }
+  :root:root .hubpg .cs-age h2 {
+    font-size: 22px;
+    font-weight: 700;
+  }
+  :root:root :is(.planpg, .sitpg) :is(.pl-tx small, .pk-sync, .st-cnt) {
+    font-size: 13px;
+    font-weight: 500;
+  }
+  :root:root :is(.planpg, .sitpg, .hubpg) :is(.pl-tx b, .pb-vi, .pl-hint) {
+    font-weight: 600;
+  }
+  /* icon chủ đề 36px, không khung riêng */
+  :root:root .sitpg .st-ic {
+    width: 36px;
+    height: 36px;
+    filter: none;
+  }
+  :root:root .st-lv {
+    border: 0;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    color: var(--ink2);
+  }
+  :root:root .m-fs .pl-card :is(h3, .pl-h) {
+    color: var(--ink);
+  }
+  /* Gói AI */
+  :root:root .plan {
+    background: var(--panel);
+    background-image: none;
+    border: 1px solid var(--line);
+    box-shadow: none;
+  }
+  :root:root .plan[aria-checked="true"] {
+    border: 1.5px solid var(--accent);
+    background: color-mix(in srgb, var(--accent) 8%, var(--panel));
+  }
+  :root:root .cta {
+    background: var(--accent);
+    background-image: none;
+    color: var(--on-accent);
+    box-shadow: none;
+  }
+  /* màn mở toàn màn hình: nền phẳng */
+  :root:root .m-fs :is(.pl-card, .pl-hero) {
+    box-shadow: none;
+  }
+}
+@media (max-width: 600px) {
+  /* thẻ "Tình huống thực tế" khi CHƯA bắt đầu: rp-glass.css đặt lại --ink/--panel… cho nền kính tối; ở đây lấy lại giá trị theme gốc từ .st-detail */
+  .m-fs .st-detail {
+    --o-ink: var(--ink);
+    --o-ink2: var(--ink2);
+    --o-muted: var(--muted);
+    --o-panel: var(--panel);
+    --o-line: var(--line);
+    --o-on: var(--on-accent);
+  }
+  :root:root:root .m-fs .pl-card:has(.st-stage button.go) {
+    --ink: var(--o-ink);
+    --ink2: var(--o-ink2);
+    --muted: var(--o-muted);
+    --panel: var(--o-panel);
+    --line: var(--o-line);
+    --on-accent: var(--o-on);
+    background: var(--o-panel) !important;
+    background-image: none !important;
+    color: var(--o-ink) !important;
+    border: 1px solid var(--o-line);
+  }
+  :root:root:root .m-fs .pl-card:has(.st-stage button.go) :is(h3, .pl-h, p) {
+    color: var(--o-ink) !important;
+  }
+}
+@media (max-width: 600px) {
+  :root:root:root .m-fs .st-stage .ng-btn.go {
+    background-image: linear-gradient(var(--accent), var(--accent));
+    background-color: var(--accent);
+    color: var(--on-accent, #fff);
+    border: 0;
+    box-shadow: none;
+  }
+  html[data-theme="dark"]:root:root:root .m-fs .st-stage .ng-btn.go {
+    color: #12141f;
+  }
+}
+/* vòng 3 (góp ý duyệt ảnh v2) */
+@media (max-width: 600px) {
+  /* ô ngày đang chọn: nền --accent đặc, chữ --on-accent */
+  :root:root:root .planpg .pl-chip.cur {
+    background-image: linear-gradient(var(--accent), var(--accent));
+    background-color: var(--accent);
+    color: var(--on-accent, #fff);
+    border-color: var(--accent);
+  }
+  /* 7 / 30 ngày: segmented 40px */
+  :root:root .planpg .pl-plans {
+    gap: 0;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+  }
+  :root:root .planpg .pl-plans .pl-plan {
+    min-height: 40px;
+    justify-content: center;
+    text-align: center;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    box-shadow: none;
+    padding: 0 12px;
+  }
+  :root:root:root .planpg .pl-plans .pl-plan.on {
+    background-image: linear-gradient(var(--accent), var(--accent));
+    background-color: var(--accent);
+    color: var(--on-accent, #fff);
+  }
+  :root:root:root .planpg .pl-plans .pl-plan.on b {
+    color: var(--on-accent, #fff);
+  }
+  /* mốc 3/5/7 ngày: 1 hàng chữ nhỏ */
+  :root:root .planpg .pk-m {
+    min-height: 32px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 13px;
+  }
+  :root:root .planpg .pk-m b {
+    font-size: 13px;
+  }
+  /* thẻ nhắc học: 1 hàng chuông + chữ + nút */
+  :root:root .planpg .pk-remind {
+    display: flex;
+    align-items: center;
+    gap: var(--m-s3, 12px);
+    padding: var(--m-s2, 8px) var(--m-s3, 12px);
+  }
+  :root:root .planpg .pk-remind-top {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  :root:root .planpg .pk-remind-h {
+    flex: none;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  :root:root .planpg .ng-remind:has(.ng-remind-link) > .ng-remind-note,
+  :root:root .planpg .pk-sync:has(button) {
+    display: none;
+  }
+  :root:root .planpg .pk-remind .ng-remind-link {
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  /* tình huống: icon cùng hàng tiêu đề, lưới chừa chỗ nút nổi linh vật */
+  :root:root .sitpg .st-card {
+    grid-template-columns: 36px minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--m-s3, 12px);
+  }
+  :root:root .sitpg .st-card .st-tx {
+    gap: 2px;
+  }
+  :root:root .sitpg .st-grid {
+    padding-bottom: var(--m-fab-safe, 72px);
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  :root:root:root:root .planpg .pl-chip.cur {
+    background: var(--accent) !important;
+    color: var(--on-accent, #fff) !important;
+    border-color: var(--accent);
+  }
+  html[data-theme="dark"]:root:root:root:root .planpg .pl-chip.cur {
+    color: #12141f !important;
+  }
+  :root:root .planpg .pk-remind-t {
+    display: none;
+  }
+  :root:root .planpg .pk-remind-h {
+    flex: 1 1 auto;
+  }
+  :root:root .planpg .pk-remind .ng-remind,
+  :root:root .planpg .pk-remind .ng-remind-link {
+    width: 100%;
+  }
+}
+@media (max-width: 600px) {
+  /* nút đăng nhập nhắc học: phẳng, --accent đặc, không viền đáy 3D */
+  :root:root:root .planpg .pk-remind .ng-remind-link {
+    background: var(--accent);
+    background-image: none;
+    box-shadow: none;
+    border: 0;
+    border-bottom: 0;
+    color: var(--on-accent, #fff);
+  }
+  html[data-theme="dark"]:root:root:root .planpg .pk-remind .ng-remind-link {
+    color: #12141f;
+  }
+}
+@media (max-width: 600px) {
+  /* vùng cuộn riêng chừa chỗ nút nổi linh vật để mục cuối cuộn hết không bị che */
+  :root:root .planpg .pl-app {
+    padding-bottom: var(--m-fab-safe, 72px);
+  }
+  :root:root .hubpg .pl-app {
+    padding-bottom: var(--m-fab-safe, 72px);
+  }
+}

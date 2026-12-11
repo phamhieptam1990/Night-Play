@@ -14,14 +14,23 @@ export function createEngine() {
       subs.push(f);
     },
     async setLang(l) {
+      /* đang trong một tình huống thì giữ nguyên tình huống đó khi đổi tiếng (cùng mã ở mọi tiếng), bắt đầu lại từ câu 1; chưa vào thì về màn chọn như cũ */
+      const keep = S.sit && S.phase !== "pick-situation" && S.phase !== "done" ? S.sit : null;
       S.lang = l;
       S.data = null;
-      S.sit = null;
-      S.phase = "pick-situation";
+      S.sit = keep;
+      S.phase = keep ? "show-prompt" : "pick-situation";
       Progress.setLastLang(l);
       emit();
       S.data = await Lessons.load(l);
-      emit();
+      if (keep && S.lang === l && S.data.situations.some((x) => x.id === keep)) {
+        S.idx = 0;
+        E.showPrompt();
+      } else {
+        S.sit = null;
+        S.phase = "pick-situation";
+        emit();
+      }
     },
     pickSituation(id, from) {
       S.sit = id;

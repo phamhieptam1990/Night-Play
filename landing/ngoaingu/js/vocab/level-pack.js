@@ -5,6 +5,7 @@ import { el } from "./vocab-dom.js";
 import { icon } from "../icons.js";
 import * as Speech from "../learn/speech.js";
 import { drawPager } from "../pager.js";
+import { hlWord, hlViet } from "./hl.js";
 const D = "/ngoaingu/data/vocab/";
 const cache = {};
 export const get = (p) => cache[p] || (cache[p] = fetch(D + p).then((r) => (r.ok ? r.json() : Promise.reject(r.status))));
@@ -37,7 +38,11 @@ export function row(w, ex, exVi, meta, vi, pack, ui, say) {
   const li = el("li", "vcf-row"),
     h = el("div", "vcf-h");
   h.append(el("b", "vcf-w", w), el("span", "vcf-ipa", meta[0]), el("span", "vcf-pos", meta[1]), listen(say || w, pack.lang, pack.tx(ui).listen));
-  li.append(h, el("div", "vcf-vi", vi), el("div", "vcf-ex", ex), el("div", "vcf-exvi", exVi));
+  const exEl = el("div", "vcf-ex", ex),
+    exViEl = el("div", "vcf-exvi", exVi);
+  hlWord(exEl, w, pack.lang); /* tô từ đang học trong câu ví dụ */
+  hlViet(exViEl, vi);
+  li.append(h, el("div", "vcf-vi", vi), exEl, exViEl);
   return li;
 }
 const PAGE = 50;

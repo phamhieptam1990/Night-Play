@@ -1,0 +1,48 @@
+/* Trang chủ Ngoại Ngữ, điện thoại (gói P2): hero gọn, khung luyện có lề 16px, nhịp section, tiêu đề canh trái.
+   Chỉ trong @media (max-width: 600px). Màu chỉ dùng biến theme/persona (--accent --ink2 --panel --line ...). Nạp SAU persona-theme.css. */
+@media (max-width: 600px) {
+  /* ---- hero ---- */
+  .ng-hero { padding: var(--m-s3, 12px) 0 var(--m-s4, 16px); }
+  .ng-hero-in { gap: var(--m-s3, 12px); }
+  .ng-hero-txt { gap: var(--m-s2, 8px); }
+  .ng-hero-top .ng-mascot { display: none; }
+  .ng-hero-top { gap: 0; }
+  .ng-eyebrow { display: flex; align-items: center; flex-wrap: wrap; gap: var(--m-s2, 8px) var(--m-s3, 12px); }
+  .ng-eyebrow b { font-size: 12px; }
+  .ng-lp i { font-size: 12px; padding: 2px 10px; }
+  .ng-hero h1 { font-size: 26px; line-height: 1.2; }
+  .ng-hero .lead { font-size: 15px; line-height: 1.45; max-width: var(--m-measure, 34em); margin: 0; }
+  /* đoạn định vị (SEO) giữ trong DOM, chỉ ẩn khỏi mắt trên điện thoại */
+  .ng-hero .ng-about {
+    position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+  }
+  .ng-cta { flex-direction: column; flex-wrap: nowrap; gap: var(--m-s2, 8px); }
+  :root:root .ng-cta .btn { width: 100%; max-width: none; flex: none; min-height: var(--m-btn-h, 48px); justify-content: center; }
+  :root:root .ng-cta .btn.big { min-height: var(--m-btn-h, 48px); font-size: 16px; font-weight: 800; box-shadow: var(--m-shadow-cta, var(--shadow)); }
+  :root:root .ng-cta .btn.ghost { min-height: var(--m-btn-h, 48px); padding: 0 var(--m-s4, 16px); font-size: 16px; border: 1.5px solid var(--accent); color: var(--accent); background: transparent; }
+  .ng-points { display: flex; flex-wrap: wrap; gap: var(--m-s1, 4px) var(--m-s4, 16px); font-size: 13px; font-weight: 700; }
+  .ng-points li { gap: 6px; }
+  .ng-points img { width: 16px; height: 16px; }
+  /* ---- khung luyện: lề 16px như các khối khác, bo 16px ---- */
+  :root:root:root .ng-zone:not(.ng-convo) {
+    margin-inline: 0; padding: var(--m-s3, 12px); gap: var(--m-s2, 8px); min-height: 0;
+    border-radius: var(--m-r-card, 16px); border: 1px solid var(--line);
+  }
+  .ng-zone:not(.ng-convo) .ng-tab { min-height: var(--m-tap, 44px); font-size: 14px; }
+  .ng-zone:not(.ng-convo) .ng-pill { min-height: var(--m-tap, 44px); padding: 0 var(--m-s3, 12px); }
+  .ng-zone:not(.ng-convo) .ng-head { min-height: 50px; }
+  .ng-zone:not(.ng-convo) .ng-sum { gap: var(--m-s1, 4px); }
+  :root:root:root .ng-zone:not(.ng-convo) .ng-sitgrid { gap: var(--m-s3, 12px) var(--m-s2, 8px); }
+  :root:root:root .ng-zone:not(.ng-convo) .ng-chip { min-height: 68px; padding: var(--m-s2, 8px) 10px; gap: var(--m-s2, 8px); border-radius: 14px; }
+  :root:root:root .ng-zone:not(.ng-convo) .ng-chip .ng-ci { width: 28px; height: 28px; padding: 5px; border-radius: 12px; }
+  :root:root:root .ng-zone:not(.ng-convo) .ng-ct b { font-size: 15px; }
+  :root:root:root .ng-zone:not(.ng-convo) .ng-ct { gap: 4px; }
+  /* ---- nhịp section + tiêu đề canh trái ---- */
+  .sec { padding: 20px 0; }
+  .sec h2 { font-size: 24px; line-height: 1.2; text-align: left; margin: 0 0 var(--m-s2, 8px); }
+  .sec h2::after { width: 40px; height: 3px; margin: 6px 0 0; }
+  .sec .center, .sec.center { text-align: left; }
+  .sec p.ng-sub { font-size: 14px; line-height: 1.45; color: var(--ink2); margin: 0 0 var(--m-s3, 12px); text-align: left; max-width: var(--m-measure, 34em); }
+  html:not([data-theme="dark"]) .sec.alt { background: color-mix(in srgb, var(--accent) 5%, var(--bg)); }
+  #hoc { scroll-margin-top: 64px; }
+}

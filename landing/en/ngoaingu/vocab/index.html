@@ -3,7 +3,7 @@
 <head>
 <script src="/shared/noframe.js"></script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>English, Japanese, Korean vocabulary: look up, listen, practice, review | Fun Languages</title>
 <meta name="description" content="Look up tens of thousands of English, Japanese and Korean words. Browse 24 topics, hear pronunciation, practice speaking, save a notebook and review with flashcards. No app.">
 <link rel="canonical" href="https://nightplay.vn/en/ngoaingu/vocab/">
@@ -23,6 +23,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/shared/fonts.css">
 <link rel="stylesheet" href="/shared/theme.css">
 <link rel="stylesheet" href="/lp/landing.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-tokens.css">
 <link rel="stylesheet" href="/ngoaingu/css/ngoaingu.css">
 <link rel="stylesheet" href="/ngoaingu/css/nav-icons.css">
 <link rel="stylesheet" href="/ngoaingu/css/loader.css">
@@ -46,16 +47,69 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/ngoaingu/css/dark.css">
 <link rel="stylesheet" href="/ngoaingu/css/hover.css">
 <link rel="stylesheet" href="/ngoaingu/css/retention.css">
+<link rel="stylesheet" href="/ngoaingu/css/week-card.css">
 <link rel="stylesheet" href="/ngoaingu/css/vocab-phone.css">
 <link rel="stylesheet" href="/ngoaingu/css/card-system.css">
 <link rel="stylesheet" href="/ngoaingu/css/hover-fx.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-base.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-header.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-fab.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-tabbar.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-pagebar.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-lang.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-pop.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-loader.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-fs-bar-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-bar-bottom.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-menu-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-menu-ic-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-menu-rp-v3.css">
 <link rel="stylesheet" href="/ngoaingu/css/persona-theme.css">
+<link rel="stylesheet" href="/ngoaingu/css/tab-active.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-vocab.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-vocab-top.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-vocab-card.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-vocab-flat.css">
 <script src="/ngoaingu/js/persona-theme.js"></script>
 <link rel="stylesheet" href="/ngoaingu/css/font-size.css">
 <script src="/ngoaingu/js/font-size.js"></script>
 <link rel="stylesheet" href="/ngoaingu/css/age-mode.css">
 <script src="/ngoaingu/js/age-mode.js"></script>
 <script src="/ngoaingu/js/card-bar.js" defer></script>
+<script src="/ngoaingu/js/m-vocab-filter.js" defer></script>
+<link rel="stylesheet" href="/ngoaingu/css/m-fs.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-app.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-nav.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-flat.css">
+<script src="/ngoaingu/js/m-fs.js" defer></script>
+<script src="/ngoaingu/js/m-app.js" defer></script>
+<script src="/ngoaingu/js/m-pagebar.js" defer></script>
+<script src="/ngoaingu/js/m-lang.js" defer></script>
+<script src="/ngoaingu/js/m-nav.js" defer></script>
+<script src="/ngoaingu/js/m-me.js" defer></script>
+<script src="/ngoaingu/js/m-focus.js" defer></script>
+<script src="/ngoaingu/js/m-bar-bottom.js" defer></script>
+<script type="module" src="/ngoaingu/js/m-dict-fs.js"></script>
+<link rel="stylesheet" href="/ngoaingu/css/m-vocab-card-bar.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-dict-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-grammar-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-word-card-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-vocab-list-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-dict-card-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-slide-card-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-vocab-home-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-vocab-review-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-gfinder-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-vocab-tabs-content-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-vocab-tabs-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-compact-list.css">
+<link rel="stylesheet" href="/ngoaingu/css/persona-neon.css">
+<link rel="stylesheet" href="/ngoaingu/css/pn-glass.css">
+<link rel="stylesheet" href="/ngoaingu/css/pn-search.css">
+<link rel="stylesheet" href="/ngoaingu/css/pn-toggle.css">
+<link rel="stylesheet" href="/ngoaingu/css/pn-hero.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-persona-neon.css">
+<script src="/ngoaingu/js/persona-hero.js" defer></script>
 <meta property="og:image" content="https://nightplay.vn/ngoaingu/assets/og/og-en.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Fun Languages">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="English, Japanese, Korean vocabulary: look up, listen, practice, review | Fun Languages"><meta name="twitter:description" content="Look up tens of thousands of English, Japanese and Korean words. Browse 24 topics, hear pronunciation, practice speaking, save a notebook and review with flashcards. No app."><meta name="twitter:image" content="https://nightplay.vn/ngoaingu/assets/og/og-en.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","EducationalOrganization"],"@id":"https://nightplay.vn/#ngoaingu-org","name":"Fun Languages","description":"Play Hub (nightplay.vn) is an online learning and play platform that runs in the browser: short ad-free games, Học Vui for primary school students, and Language Learning for English, Japanese and Korean with vocabulary lookup, listening practice, real-speaker pronunciation clips and an AI speaking teacher. Free to try, no account needed.","parentOrganization":{"@id":"https://nightplay.vn/#org"},"url":"https://nightplay.vn/en/ngoaingu/","logo":"https://nightplay.vn/ngoaingu/assets/mascot.svg","email":"support@nightplay.vn"},{"@type":"WebSite","@id":"https://nightplay.vn/en/ngoaingu/#site","url":"https://nightplay.vn/en/ngoaingu/","name":"Fun Languages","inLanguage":"en","publisher":{"@id":"https://nightplay.vn/#ngoaingu-org"}},{"@type":"WebPage","@id":"https://nightplay.vn/en/ngoaingu/vocab/#page","url":"https://nightplay.vn/en/ngoaingu/vocab/","name":"English, Japanese, Korean vocabulary: look up, listen, practice, review | Fun Languages","description":"Look up tens of thousands of English, Japanese and Korean words. Browse 24 topics, hear pronunciation, practice speaking, save a notebook and review with flashcards. No app.","inLanguage":"en","isPartOf":{"@id":"https://nightplay.vn/en/ngoaingu/#site"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://nightplay.vn/ngoaingu/assets/og/og-en.png","width":1200,"height":630}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Fun Languages","item":"https://nightplay.vn/en/ngoaingu/"},{"@type":"ListItem","position":2,"name":"English, Japanese, Korean vocabulary","item":"https://nightplay.vn/en/ngoaingu/vocab/"}]},{"@type":"LearningResource","name":"English, Japanese, Korean vocabulary","description":"Look up tens of thousands of English, Japanese and Korean words. Browse 24 topics, hear pronunciation, practice speaking, save a notebook and review with flashcards. No app.","url":"https://nightplay.vn/en/ngoaingu/vocab/","inLanguage":"en","learningResourceType":"reference","isAccessibleForFree":true,"provider":{"@id":"https://nightplay.vn/#ngoaingu-org"}}]}</script>
@@ -74,6 +128,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
  </div>
 </header>
 <main id="main">
+<div class="m-panels" data-key="vocab"><div class="m-panel" data-title="Vocabulary">
 <section class="vp-hero" id="top">
  <div class="wrap vp-hero-in">
   <div class="vp-hero-txt">
@@ -88,9 +143,10 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <section class="vp-body" id="tuvung">
  <div class="wrap vp-grid">
   <aside id="vpSide" aria-label="Topics and notebook"></aside>
-  <div id="vpMain" class="vp-main"><div class="ng-loader" role="status"><img src="/ngoaingu/assets/mascot.svg" width="76" height="76" alt=""><span>Loading…</span><span class="dots"><i></i><i></i><i></i></span></div><noscript>JavaScript is needed for the practice area.</noscript></div>
+  <div id="vpMain" class="vp-main"><div class="ng-loader" role="status"><span class="ld-stage"><img src="/ngoaingu/assets/mascot.svg" width="76" height="76" alt=""></span><span>Loading…</span><span class="dots"><i></i><i></i><i></i></span></div><noscript>JavaScript is needed for the practice area.</noscript></div>
  </div>
 </section>
+</div></div>
 </main>
 <footer class="foot">
  <div class="wrap"><div class="fcols">
@@ -103,6 +159,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <script src="/shared/tts.js"></script>
 <script src="/ngoaingu/js/theme-lang.js"></script>
 <script type="module" src="/ngoaingu/js/vocab-main.js"></script>
+<script type="module" src="/ngoaingu/js/vocab/tab-pick.js"></script>
 <script src="/shared/track.js"></script><script src="/shared/track-site.js" data-site="ngoaingu"></script>
 </body>
 </html>

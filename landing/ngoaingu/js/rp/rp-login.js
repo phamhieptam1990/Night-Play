@@ -1,6 +1,6 @@
 /* Tờ ĐĂNG NHẬP bằng email + mã 6 số (không mật khẩu) khi server báo {error:"login"} (hết 3 lượt thử, server/ng-free.js).
    loginThen({ t, ui, run, later }): mở tờ; đăng nhập xong gọi run() (gửi lại đúng lượt vừa nói); "Để sau" thì gọi later(). Dùng khung kính .rp-mem như tờ gói (rp-plan.js).
-   Bố cục một cột: tiêu đề → dòng giải thích → ô nhập → thông báo → nút chính → liên kết phụ (bước 2: Gửi lại mã · Đổi email) → Để sau. Kiểu: css/rp-plan.css (.rp-login). */
+   Bố cục một cột: tiêu đề → dòng giải thích → ô nhập → thông báo → nút chính → liên kết phụ (bước 2: Gửi lại mã · Đổi email) → Để sau. Kiểu: css/rp-plan.css (.rp-login) + css/rp-login.css (theo theme, nạp sau). */
 import { el } from "../learn/ui-parts.js";
 import { isTeen } from "./rp-age.js";
 import { saveAcct } from "./rp-acct.js";
@@ -18,6 +18,8 @@ async function call(path, body) {
 const link = (txt) => Object.assign(el("button", "rp-login-link", txt), { type: "button" });
 export function loginThen({ t, ui, run, later }) {
   if (document.querySelector(".rp-login")) return;
+  if (!document.querySelector('link[href="/ngoaingu/css/rp-login.css"]'))   /* kiểu theo theme trang (đè khung kính) */
+    document.head.appendChild(Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/ngoaingu/css/rp-login.css" }));
   const kid = !isTeen(),
     wrap = el("div", "rp-mem rp-login"),
     box = el("div", "rp-mem-box"),

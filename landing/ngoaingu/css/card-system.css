@@ -31,7 +31,7 @@
   .hm-card, .dl-card, .rt-card, .pk-today, .pk-remind, .cs-stat, .cs-lv, .cs-unit, .cs-lesson, .cs-cert, .vp-stat, .ng-vform):not(.x) { position: relative; }
 .cs-bar {
   position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit;
-  background: linear-gradient(90deg, var(--accent), #ff4fa3);
+  background: linear-gradient(90deg, var(--accent), var(--accent-2, #ff4fa3));
   -webkit-mask: linear-gradient(#000 0 0) top / 100% 4px no-repeat; mask: linear-gradient(#000 0 0) top / 100% 4px no-repeat;
   clip-path: inset(0 100% 0 0); transition: clip-path 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }

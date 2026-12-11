@@ -32,9 +32,17 @@
 .gl-sec h4, .gl-test h4 { margin: 0 0 8px; font-size: 16px; color: var(--ink); }
 .gl-u { margin: 0; line-height: 1.5; color: var(--ink2); font-size: 15px; }
 .gl-ex { margin: 0; }
-.gl-exrow { display: flex; flex-direction: column; gap: 2px; }
-.gl-exact { margin: 2px 0 0 28px; }
-.gl-exrow small { font-size: 14px; }
+/* mỗi ví dụ là một hàng thẻ: câu (có loa) + nghĩa bên trái, nút "+ Ôn tập / Đã có" gọn bên phải, dính giữa hàng */
+.gl-ex { display: grid; gap: 8px; }
+.gl-exrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "s a" "t a"; align-items: center; column-gap: 12px; row-gap: 2px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line); background: color-mix(in srgb, var(--ink) 4%, transparent); }
+.gl-exrow > .gr-s { grid-area: s; }
+.gl-exrow > small { grid-area: t; font-size: 14px; margin-left: 0; padding-left: 28px; color: var(--ink2); }
+.gl-exact { grid-area: a; margin: 0; }
+.gl-exact .ar-btn { min-height: 40px; padding: 0 12px; font-size: 13px; }
+@media (max-width: 480px) {
+  .gl-exrow { grid-template-columns: 1fr; grid-template-areas: "s" "t" "a"; }
+  .gl-exact { justify-self: start; margin-left: 28px; margin-top: 4px; }
+}
 .gl-draft { margin: 0; font-size: 13px; color: var(--ink2); }
 .gl-test { padding: 12px 14px; border-radius: 14px; background: var(--np-card, var(--panel)); border: 1px solid var(--np-edge, var(--line)); border-left: 4px solid var(--accent); }
 .gl-hint { margin: 0 0 8px; font-size: 14px; color: var(--ink2); }
@@ -64,3 +72,10 @@ html[data-theme="dark"] .gl-mode-e b { color: #4ade80; } html[data-theme="dark"]
 .gl-sc { font-size: 18px; color: var(--ink); }
 .gl-act { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 @media (max-width: 480px) { .gl-q { padding-left: 44px; } }
+/* đánh số các thẻ mục: 1 Công thức · 2 Cách dùng · 3 Ví dụ · 4 Làm bài kiểm (bộ đếm CSS, cùng kiểu chấm số với thẻ thì) */
+.gl-detail { counter-reset: gl-sec; }
+.gl-sec h4, .gl-test h4 { display: flex; align-items: center; gap: 10px; counter-increment: gl-sec; color: color-mix(in srgb, var(--accent) 78%, var(--ink)); }
+.gl-sec h4::before, .gl-test h4::before { content: counter(gl-sec); flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; font-size: 13px; font-weight: 800; background: var(--accent); color: var(--on-accent); }
+/* phần đầu trang chi tiết (nhãn cấp + tên) nằm trong thẻ như các mục dưới, không trơ trên nền trang */
+.gl-dh { padding: 12px 14px; border-radius: 14px; background: var(--np-card, var(--panel)); border: 1px solid var(--np-edge, var(--line)); border-left: 4px solid var(--accent); }
+.gl-back { background: transparent; box-shadow: none; }

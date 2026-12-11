@@ -1,0 +1,59 @@
+/* Trung tâm học — màn chính sau khi chọn tuổi, thiết kế mobile v3 (docs/MOBILE-LAYOUT-RULES.md). Nạp SAU CÙNG (<!--m-last:…--> trong tpl-hoc.html);
+   mọi bộ chọn có #courseApp để thắng lớp vá cũ. Bố cục: [⚡ 🔥 · Trẻ em … 🌐] → lời chào (không linh vật thứ 2) → thẻ Học tiếp → 6 cấp một hàng → danh sách chương. */
+@media (max-width: 600px) {
+  #courseApp .cs-hub { --cv-soft: color-mix(in srgb, var(--accent) 10%, var(--panel)); position: relative; display: flex; flex-direction: column; gap: 12px; }
+  #courseApp .cs-hub > * { margin: 0; }
+
+  /* hàng trên: số liệu + chế độ tuổi, 🌐 ghép bên phải (không hàng riêng) */
+  #courseApp .cs-head { display: block; padding: 0 48px 0 0; margin: 0; background: none; border: 0; box-shadow: none; }
+  #courseApp .cs-hint { display: none; }
+  #courseApp .cs-stats { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; margin: 0; }
+  #courseApp .cs-stat { display: inline-flex; align-items: center; gap: 4px; height: 36px; min-height: 36px; padding: 0 10px; border-radius: 99px; background: var(--panel);
+    border: 1px solid var(--line); box-shadow: none; font-size: 14px; }
+  #courseApp .cs-stat .ic { width: 18px; height: 18px; }
+  #courseApp .cs-stat .cs-bar, #courseApp .cs-lv .cs-bar, #courseApp .cs-unit .cs-bar { display: none; }
+  #courseApp .cs-agebtn { height: 40px; min-height: 40px; padding: 0 12px; margin: 0 0 0 auto; border-radius: 99px; font-size: 13px; font-weight: 650; white-space: nowrap;
+    background: var(--cv-soft); color: var(--ink); border: 0; box-shadow: none; }
+  #courseApp .cs-hub > .cs-langs .m-lang-btn { position: absolute; top: 0; right: 0; }
+
+  /* lời chào: chữ tiêu đề, không avatar (nút linh vật nổi đã là linh vật duy nhất của màn) */
+  #courseApp .cs-guide { display: block; padding: 0; background: none; border: 0; }
+  #courseApp .cs-guide .ng-av { display: none; }
+  #courseApp .cs-guide .cs-bubble { margin: 2px 0 0; padding: 0; background: none; border: 0; box-shadow: none; font-size: 19px; line-height: 1.3; font-weight: 800; color: var(--ink); }
+  #courseApp .cs-guide .cs-bubble::before, #courseApp .cs-guide .cs-bubble::after { content: none; }
+
+  /* thẻ Học tiếp: một khung, nút lớn bên trong */
+  #courseApp .cs-cont { padding: 12px; border-radius: 22px; background: var(--panel) linear-gradient(color-mix(in srgb, var(--accent) 9%, transparent), transparent 80px);
+    border: 1px solid var(--line); box-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 14px 30px -18px var(--accent); }
+  #courseApp .cs-cont .cs-go { width: 100%; min-height: 64px; margin: 0; border-radius: 16px; justify-content: flex-start; }
+  #courseApp .cs-cont .cs-cu { display: block; margin: 8px 2px 0; font-size: 13px; color: var(--muted); }
+
+  /* 6 cấp: một hàng đều, không bị cắt */
+  #courseApp .cs-levels { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; padding: 0; margin: 0; list-style: none; overflow: visible; }
+  #courseApp .cs-levels li { margin: 0; min-width: 0; }
+  #courseApp .cs-lv { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 100%; min-width: 0; height: 58px;
+    min-height: 58px; padding: 0 2px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); box-shadow: none; overflow: hidden; }
+  #courseApp .cs-lv b { font-size: 17px; line-height: 1; color: var(--ink); }
+  #courseApp .cs-lv small { font-size: 10px; line-height: 1.1; color: var(--muted); white-space: nowrap; }
+  /* "10 chương" giống nhau ở mọi cấp, ô 52px không đủ chỗ → ẩn khỏi mắt (vẫn đọc cho trình đọc màn hình); "Sắp có" vẫn hiện */
+  #courseApp .cs-lv small.cs-lvn { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #courseApp .cs-lv:has(small.cs-lvn) b { font-size: 19px; }
+  #courseApp .cs-lv .cs-lvbar { position: absolute; left: 0; bottom: 0; height: 3px; width: var(--p, 0%); background: var(--accent); }
+  #courseApp .cs-lv.on { background: var(--accent); border-color: var(--accent); }
+  #courseApp .cs-lv.on b, #courseApp .cs-lv.on small { color: var(--on-accent, #fff); }
+
+  /* danh sách chương: hàng gọn, vòng % + chữ, khoá mờ */
+  #courseApp .cs-units { display: flex; flex-direction: column; gap: 8px; padding: 0; margin: 0; list-style: none; }
+  #courseApp .cs-units li { margin: 0; }
+  #courseApp .cs-unit { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px 12px; text-align: left; border-radius: 18px;
+    background: var(--panel); border: 1px solid var(--line); box-shadow: none; }
+  #courseApp .cs-unit .ng-ring { flex: none; width: 44px; height: 44px; }
+  #courseApp .cs-utx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  #courseApp .cs-utx small { font-size: 12px; color: var(--muted); }
+  #courseApp .cs-utx b { font-size: 15px; line-height: 1.3; color: var(--ink); }
+  #courseApp .cs-umeta { font-size: 12px; line-height: 1.35; color: var(--muted); }
+  #courseApp .cs-utx .cs-draft { align-self: flex-start; width: auto; margin-top: 2px; padding: 1px 8px; font-size: 11px; }
+  #courseApp .cs-unit.lock { opacity: 1; background: color-mix(in srgb, var(--panel) 60%, var(--bg)); }
+  #courseApp .cs-unit.lock .cs-utx b { color: var(--muted); }
+  #courseApp .cs-unit .cs-lockic { flex: none; color: var(--muted); }
+}

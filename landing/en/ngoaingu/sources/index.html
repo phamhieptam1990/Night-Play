@@ -3,7 +3,7 @@
 <head>
 <script src="/shared/noframe.js"></script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Vocabulary data sources and licenses | Fun Languages</title>
 <meta name="description" content="The dictionaries and services behind the vocabulary section: sources, licenses, coverage and what is still missing.">
 <link rel="canonical" href="https://nightplay.vn/en/ngoaingu/sources/">
@@ -23,6 +23,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/shared/fonts.css">
 <link rel="stylesheet" href="/shared/theme.css">
 <link rel="stylesheet" href="/lp/landing.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-tokens.css">
 <link rel="stylesheet" href="/ngoaingu/css/ngoaingu.css">
 <link rel="stylesheet" href="/ngoaingu/css/nav-icons.css">
 <link rel="stylesheet" href="/ngoaingu/css/learn.css">
@@ -35,13 +36,49 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/ngoaingu/css/hover.css">
 <link rel="stylesheet" href="/ngoaingu/css/card-system.css">
 <link rel="stylesheet" href="/ngoaingu/css/hover-fx.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-base.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-header.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-fab.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-tabbar.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-pagebar.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-lang.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-pop.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-loader.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-fs-bar-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-bar-bottom.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-menu-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-menu-ic-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-menu-rp-v3.css">
 <link rel="stylesheet" href="/ngoaingu/css/persona-theme.css">
+<link rel="stylesheet" href="/ngoaingu/css/tab-active.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-static.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-static2.css">
 <script src="/ngoaingu/js/persona-theme.js"></script>
 <link rel="stylesheet" href="/ngoaingu/css/font-size.css">
 <script src="/ngoaingu/js/font-size.js"></script>
 <link rel="stylesheet" href="/ngoaingu/css/age-mode.css">
 <script src="/ngoaingu/js/age-mode.js"></script>
 <script src="/ngoaingu/js/card-bar.js" defer></script>
+<link rel="stylesheet" href="/ngoaingu/css/m-fs.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-app.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-nav.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-flat.css">
+<script src="/ngoaingu/js/m-fs.js" defer></script>
+<script src="/ngoaingu/js/m-app.js" defer></script>
+<script src="/ngoaingu/js/m-pagebar.js" defer></script>
+<script src="/ngoaingu/js/m-lang.js" defer></script>
+<script src="/ngoaingu/js/m-nav.js" defer></script>
+<script src="/ngoaingu/js/m-me.js" defer></script>
+<script src="/ngoaingu/js/m-focus.js" defer></script>
+<script src="/ngoaingu/js/m-bar-bottom.js" defer></script>
+<script type="module" src="/ngoaingu/js/m-dict-fs.js"></script>
+<link rel="stylesheet" href="/ngoaingu/css/persona-neon.css">
+<link rel="stylesheet" href="/ngoaingu/css/pn-glass.css">
+<link rel="stylesheet" href="/ngoaingu/css/pn-search.css">
+<link rel="stylesheet" href="/ngoaingu/css/pn-toggle.css">
+<link rel="stylesheet" href="/ngoaingu/css/pn-hero.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-persona-neon.css">
+<script src="/ngoaingu/js/persona-hero.js" defer></script>
 <meta property="og:image" content="https://nightplay.vn/ngoaingu/assets/og/og-en.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Fun Languages">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Vocabulary data sources and licenses | Fun Languages"><meta name="twitter:description" content="The dictionaries and services behind the vocabulary section: sources, licenses, coverage and what is still missing."><meta name="twitter:image" content="https://nightplay.vn/ngoaingu/assets/og/og-en.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","EducationalOrganization"],"@id":"https://nightplay.vn/#ngoaingu-org","name":"Fun Languages","description":"Play Hub (nightplay.vn) is an online learning and play platform that runs in the browser: short ad-free games, Học Vui for primary school students, and Language Learning for English, Japanese and Korean with vocabulary lookup, listening practice, real-speaker pronunciation clips and an AI speaking teacher. Free to try, no account needed.","parentOrganization":{"@id":"https://nightplay.vn/#org"},"url":"https://nightplay.vn/en/ngoaingu/","logo":"https://nightplay.vn/ngoaingu/assets/mascot.svg","email":"support@nightplay.vn"},{"@type":"WebSite","@id":"https://nightplay.vn/en/ngoaingu/#site","url":"https://nightplay.vn/en/ngoaingu/","name":"Fun Languages","inLanguage":"en","publisher":{"@id":"https://nightplay.vn/#ngoaingu-org"}},{"@type":"WebPage","@id":"https://nightplay.vn/en/ngoaingu/sources/#page","url":"https://nightplay.vn/en/ngoaingu/sources/","name":"Vocabulary data sources and licenses | Fun Languages","description":"The dictionaries and services behind the vocabulary section: sources, licenses, coverage and what is still missing.","inLanguage":"en","isPartOf":{"@id":"https://nightplay.vn/en/ngoaingu/#site"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://nightplay.vn/ngoaingu/assets/og/og-en.png","width":1200,"height":630}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Fun Languages","item":"https://nightplay.vn/en/ngoaingu/"},{"@type":"ListItem","position":2,"name":"Vocabulary data sources and licenses","item":"https://nightplay.vn/en/ngoaingu/sources/"}]}]}</script>
@@ -69,10 +106,12 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
   </div>
  </div>
 </section>
-<section class="sec" id="nguon"><div class="wrap narrow">
- <h2>Real coverage</h2><p class="srcp-p">The offline pack currently holds 57,925 common English words, 22,671 common Japanese words and 35,457 Korean words. Common words resolve instantly and work offline after the first load. Rare words may only have an English meaning or need an online lookup; we do not promise that every word is present.</p>
+<div class="m-panels" data-key="src">
+<section class="sec m-panel" id="nguon" data-title="Real coverage"><div class="wrap narrow">
+ <h2>Real coverage</h2><ul class="m-nums" aria-hidden="false"><li><i class="m-t1">A</i><b>English</b><em>57,925</em></li><li><i class="m-t2">あ</i><b>日本語</b><em>22,671</em></li><li><i class="m-t3">한</i><b>한국어</b><em>35,457</em></li></ul>
+ <p class="srcp-p">The offline pack currently holds 57,925 common English words, 22,671 common Japanese words and 35,457 Korean words. Common words resolve instantly and work offline after the first load. Rare words may only have an English meaning or need an online lookup; we do not promise that every word is present.</p>
 </div></section>
-<section class="sec alt"><div class="wrap">
+<section class="sec alt m-panel" data-title="Source"><div class="wrap">
  <div class="srcp-wrap"><table class="srcp-table"><thead><tr><th>Source</th><th>Used for</th><th>License</th></tr></thead><tbody>
   <tr><td data-th="Source">Wiktionary via kaikki.org (Wiktextract)</td><td data-th="Used for">English meanings, parts of speech, English and Korean pronunciations in the offline pack</td><td data-th="License">CC BY-SA 4.0 and GFDL</td></tr>
   <tr><td data-th="Source">JMdict (jmdict-simplified build, EDRDG)</td><td data-th="Used for">Japanese dictionary: written forms, kana readings, parts of speech, English meanings</td><td data-th="License">CC BY-SA 4.0</td></tr>
@@ -88,13 +127,14 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
   <tr><td data-th="Source">KanjiVG</td><td data-th="Used for">Japanese stroke order (kana and kanji) for the “How to write” panel (© Ulrich Apel, kanjivg.tagaini.net). The converted stroke data keeps the same license</td><td data-th="License">CC BY-SA 3.0</td></tr>
  </tbody></table></div>
 </div></section>
-<section class="sec"><div class="wrap narrow">
+<section class="sec m-panel" data-title="Sharing again"><div class="wrap narrow">
  <h2>Sharing again</h2><p class="srcp-p">The dictionary data in the site's data/dict folder is redistributed under CC BY-SA 4.0: credit the original sources and keep the license when reusing it. The license notice ships with the data pack.</p>
 </div></section>
-<section class="sec alt"><div class="wrap narrow">
+<section class="sec alt m-panel" data-title="What is still missing"><div class="wrap narrow">
  <h2>What is still missing</h2>
  <ul class="perks ng-perks srcp-gap"><li>Examples with Vietnamese translations exist only for part of the words (fairly many for English and Japanese, very few for Korean) because Tatoeba does not have enough sentences yet.</li><li>Japanese and Korean topic vocabulary still needs review by native speakers.</li><li>Part of the Vietnamese meanings (the 5,000-word CEFR list and the 25 IELTS topics) are AI-drafted and awaiting human review; they are labelled “draft”.</li></ul>
 </div></section>
+</div>
 </main>
 <footer class="foot">
  <div class="wrap"><div class="fcols">
@@ -106,6 +146,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 </footer>
 <script src="/shared/tts.js"></script>
 <script src="/ngoaingu/js/theme-lang.js"></script>
+<script src="/ngoaingu/js/m-tabs-fade.js"></script>
 <script src="/shared/track.js"></script><script src="/shared/track-site.js" data-site="ngoaingu"></script>
 </body>
 </html>

@@ -1,0 +1,251 @@
+/* Mobile kiểu app (gói P4): Lộ trình, Tình huống, Trung tâm vừa đúng 1 màn hình; danh sách dài cuộn RIÊNG bên trong vùng nội dung. Chân trang chuyển vào menu ☰ (P1). */
+@media (max-width: 600px) {
+  html:has(body.planpg, body.sitpg, body.hubpg) {
+    height: 100dvh;
+    overflow: hidden;
+  }
+  body.planpg,
+  body.sitpg,
+  body.hubpg {
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  body.planpg .vp-hero,
+  body.sitpg .vp-hero,
+  body.hubpg .vp-hero,
+  body.planpg .foot,
+  body.sitpg .foot,
+  body.hubpg .foot {
+    display: none;
+  }
+  body.planpg > main,
+  body.sitpg > main,
+  body.hubpg > main {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .planpg .pl-body,
+  .sitpg .pl-body,
+  .hubpg .pl-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: var(--m-s2, 8px) 0;
+  }
+  .planpg .pl-wrap,
+  .sitpg .pl-wrap,
+  .hubpg .pl-wrap {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .planpg .pl-app,
+  .sitpg .pl-app,
+  .hubpg .pl-app {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  /* Tình huống: bộ lọc cố định, chỉ lưới thẻ cuộn */
+  .sitpg .pl-app {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .sitpg .st-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--m-s2, 8px);
+  }
+  .sitpg .st-top .pl-sum {
+    display: none;
+  }
+  .sitpg .st-top,
+  .sitpg .st-filters {
+    flex: none;
+  }
+  .sitpg .st-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sitpg .st-srow {
+    display: flex;
+    align-items: center;
+    gap: var(--m-s2, 8px);
+  }
+  .sitpg .st-srow .st-search {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+  }
+  .sitpg .st-cnt {
+    flex: none;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink2);
+  }
+  .sitpg .st-rnd {
+    flex: none;
+    width: var(--m-tap, 44px);
+    min-height: var(--m-tap, 44px);
+    padding: 0;
+    justify-content: center;
+  }
+  .sitpg .st-rnd span {
+    display: none;
+  }
+  .sitpg .st-grid {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    align-content: start;
+    padding-bottom: var(--m-s2, 8px);
+  }
+  .st-tx b {
+    min-height: 0;
+  }
+  .planpg .pl-app > * {
+    flex: none;
+  }
+  .planpg .pl-sum .ng-meter {
+    display: none;
+  }
+  .planpg .pl-sum b {
+    font-size: 13px;
+  }
+}
+/* Màn mở toàn màn hình (.m-fs): tiêu đề chỉ ở thanh trên, bỏ thẻ tiêu đề lặp, hàng điều khiển ≤40px */
+@media (max-width: 600px) {
+  .m-fs .st-detail > .pl-hero {
+    display: none;
+  }
+  .m-fs .pl-day > .pl-hero {
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .m-fs .pl-day > .pl-hero > .pl-ic,
+  .m-fs .pl-day > .pl-hero > .pl-ht {
+    display: none;
+  }
+  .m-fs .st-detail,
+  .m-fs .pl-day {
+    gap: var(--m-s2, 8px);
+  }
+  .m-fs .st-mode {
+    min-height: 40px;
+  }
+}
+/* mục 9: nút ⋯ + bảng tuỳ chọn, thanh dưới cố định (hành động chính) */
+@media (max-width: 600px) {
+  .m-fs-more {
+    all: unset;
+    box-sizing: border-box;
+    flex: none;
+    width: var(--m-tap, 44px);
+    height: var(--m-tap, 44px);
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .m-fs-more:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+  .m-fs-menu {
+    position: absolute;
+    top: calc(52px + var(--m-top, 0px));
+    right: var(--m-s2, 8px);
+    z-index: 5;
+    display: grid;
+    gap: var(--m-s2, 8px);
+    min-width: 200px;
+    padding: var(--m-s2, 8px);
+    border-radius: var(--m-r-card, 16px);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+  .m-fs-menu[hidden] {
+    display: none;
+  }
+  .m-fs-menu .st-modes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .m-fs-menu .pl-nav {
+    display: grid;
+    gap: var(--m-s2, 8px);
+  }
+  /* hành động chính dính đáy màn: Hoàn thành ngày / Bắt đầu tình huống */
+  .m-fs .pl-day > .pl-fin,
+  .m-fs .st-detail > .pl-card:has(.st-stage button.go) {
+    position: sticky;
+    bottom: calc(var(--m-s3, 12px) * -1);
+    z-index: 3;
+    margin-inline: calc(var(--m-page, 16px) * -1);
+    padding: var(--m-s2, 8px) var(--m-page, 16px) calc(var(--m-s2, 8px) + var(--m-bottom, 0px));
+    background: var(--panel);
+    border-top: 1px solid var(--line);
+  }
+  .m-fs .pl-day > .pl-fin .pl-finb {
+    min-height: var(--m-btn-h, 48px);
+  }
+}
+@media (max-width: 600px) {
+  .m-fs .st-detail {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100dvh - 52px - var(--m-top, 0px) - 28px - var(--m-bottom, 0px));
+  }
+  .m-fs .st-detail > .pl-card:has(.st-stage button.go) {
+    margin-top: auto;
+    margin-bottom: calc(var(--m-s3, 12px) * -1);
+    border-radius: var(--m-r-card, 16px) var(--m-r-card, 16px) 0 0;
+  }
+}
+/* /hoc/: bài học đang chơi = toàn màn hình (Back trình duyệt đã chạy qua hash của Trung tâm) */
+@media (max-width: 600px) {
+  body.hubpg.cs-playing .pl-app {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    box-sizing: border-box;
+    height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--bg);
+    padding: 12px var(--m-page, 16px) calc(16px + var(--m-bottom, 0px));
+  }
+  html:has(body.cs-playing) #np-fb-btn {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  :root:root .sitpg .pl-app > .st-list {
+    flex: 1 1 0;
+    min-height: 0;
+    max-height: 100%;
+  }
+}
+/* main không chừa đáy: nút nổi đã chừa bằng --m-fab-safe trong vùng cuộn */
+@media (max-width: 600px) {
+  :root:root body:is(.planpg, .hubpg) > main {
+    padding-bottom: 0;
+  }
+}

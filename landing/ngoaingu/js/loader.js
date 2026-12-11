@@ -4,15 +4,20 @@ export function loader(text) {
   w.className = "ng-loader";
   w.setAttribute("role", "status");
   const i = document.createElement("img");
-  i.src = "/ngoaingu/assets/mascot.svg";
+  const id = document.documentElement.getAttribute("data-persona");   /* linh vật của bạn đồng hành đang chọn */
+  i.src = id ? "/ngoaingu/assets/rp/" + id + ".svg" : "/ngoaingu/assets/mascot.svg";
+  i.setAttribute("data-pt-logo", "1");
   i.alt = "";
   i.width = i.height = 76;
+  const st = document.createElement("span");
+  st.className = "ld-stage";
+  st.appendChild(i);
   const s = document.createElement("span");
   s.textContent = text;
   const d = document.createElement("span");
   d.className = "dots";
   d.innerHTML = "<i></i><i></i><i></i>";
-  w.append(i, s, d);
+  w.append(st, s, d);
   return w;
 }
 export function loadError(text, retryText, onRetry) {

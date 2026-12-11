@@ -3,7 +3,7 @@
 (function () {
   var d = document,
     h = d.querySelector("header.top");
-  if (!h) return;
+  if (!h || matchMedia("(max-width: 600px)").matches) return; /* mobile: thanh đáy bằng css/m-bar-bottom.css */
   if (!d.getElementById("header-hide-css")) {
     var l = d.createElement("link");
     l.id = "header-hide-css";

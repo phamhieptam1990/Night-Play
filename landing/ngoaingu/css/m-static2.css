@@ -1,0 +1,41 @@
+/* Trang tĩnh mobile v2 (≤600px): Chứng chỉ / Sắp ra mắt / Nguồn dữ liệu. Nội dung ít thì căn giữa dọc; có ô icon màu; màu chỉ dùng biến theme. Desktop không đổi. */
+.m-ill, .m-ti, .m-nums { display: none; }
+@media (max-width: 600px) {
+  body:is(.certp, .soonp, .srcp) .m-panel { display: flex; flex-direction: column; }
+  body:is(.certp, .soonp, .srcp) .m-panel > :is(.cert-hero, .wrap) { margin-block: auto; }
+  body.srcp .m-t1 { background: var(--accent); }
+  body.srcp .m-t2 { background: color-mix(in srgb, var(--accent) 70%, var(--ink)); }
+  body.srcp .m-t3 { background: color-mix(in srgb, var(--accent) 45%, var(--ink)); }
+  /* chứng chỉ: minh hoạ giấy chứng nhận + thẻ căn giữa */
+  body.certp .m-ill { display: block; width: 132px; height: auto; margin: 0 auto 12px; }
+  .m-ill .p { fill: var(--bg); stroke: var(--line); stroke-width: 2; }
+  .m-ill .l, .m-ill .s { fill: var(--accent); }
+  .m-ill .l2 { fill: var(--line); }
+  .m-ill .r { fill: color-mix(in srgb, var(--accent) 60%, var(--panel)); }
+  .m-ill .k { fill: none; stroke: var(--on-accent); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+  body.certp .cert-hero .lead { text-align: center; }
+  /* sắp ra mắt: khối giữa màn, 2 ô icon, dòng email ở đáy */
+  body.soonp .soon-hero { flex: 1 1 auto; display: flex; padding: 0 var(--m-page, 16px); }
+  body.soonp .soon-in { flex: 1; display: flex; flex-direction: column; align-items: stretch; text-align: center; gap: 12px; padding: 0; }
+  body.soonp .soon-in::before { content: ""; flex: 1 1 0; }
+  body.soonp .soon-in > img { display: none; }
+  body.soonp .soon-tag { align-self: center; margin: 0; }
+  body.soonp .soon-in .lead { margin: 0; font-size: 15px; line-height: 1.45; }
+  body.soonp .ng-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; }
+  body.soonp .ng-cta .btn.big { grid-column: 1 / -1; min-height: 48px; }
+  :root:root body.soonp .m-tile.m-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 92px; height: auto; padding: 10px; border-radius: 16px;
+    background: var(--panel); border: 1px solid var(--line); color: var(--ink); box-shadow: none; background-image: none; font-size: 15px; font-weight: 700; }
+  body.soonp .m-tile .m-ti { display: block; box-sizing: content-box; width: 20px; height: 20px; padding: 8px; border-radius: 9px; color: var(--on-accent); stroke: var(--on-accent); stroke-width: 2.4; fill: none; background: var(--accent); max-width: none; flex: none; }
+  body.soonp .m-tile.m-t2 .m-ti { background: color-mix(in srgb, var(--accent) 70%, var(--ink)); }
+  body.soonp .soon-note { flex: 1 1 0; display: flex; flex-wrap: wrap; align-items: flex-end; align-content: flex-end; justify-content: center; gap: 0 4px; margin: 0; font-size: 13px; color: var(--muted); }
+  /* nguồn dữ liệu: mức phủ dạng hàng icon + tên + số từ; mục "chưa có" có ô số */
+  body.srcp .m-nums { display: grid; gap: 8px; list-style: none; margin: 0 0 12px; padding: 0; }
+  body.srcp .m-nums li { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 14px 8px 10px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); }
+  body.srcp .m-nums i { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; font-style: normal; font-weight: 800; font-size: 17px; color: var(--on-accent); }
+  body.srcp .m-nums b { font-size: 16px; color: var(--ink); }
+  body.srcp .m-nums em { margin-left: auto; font-style: normal; font-weight: 800; font-size: 18px; color: var(--accent); }
+  body.srcp .srcp-p { font-size: 14px; color: var(--ink2); }
+  body.srcp .srcp-gap { counter-reset: g; list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  body.srcp .srcp-gap li { counter-increment: g; display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); font-size: 14px; }
+  body.srcp .srcp-gap li::before { content: counter(g); flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; font-weight: 800; background: var(--accent); color: var(--on-accent); }
+}

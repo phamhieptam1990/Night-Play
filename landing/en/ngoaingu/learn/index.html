@@ -3,7 +3,7 @@
 <head>
 <script src="/shared/noframe.js"></script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Learning hub: English, Japanese and Korean courses from A1 to B2 (English up to C2) | Học Vui Ngoại Ngữ</title>
 <meta name="description" content="Learn level by level, A1 to B2, English up to C2: vocabulary, grammar, listening, AI teacher classes and a test for every unit. Lessons are free.">
 <link rel="canonical" href="https://nightplay.vn/en/ngoaingu/learn/">
@@ -23,6 +23,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/shared/fonts.css">
 <link rel="stylesheet" href="/shared/theme.css">
 <link rel="stylesheet" href="/lp/landing.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-tokens.css">
 <link rel="stylesheet" href="/ngoaingu/css/ngoaingu.css">
 <link rel="stylesheet" href="/ngoaingu/css/nav-icons.css">
 <link rel="stylesheet" href="/ngoaingu/css/loader.css">
@@ -42,8 +43,10 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/ngoaingu/css/vocab-topicbar.css">
 <link rel="stylesheet" href="/ngoaingu/css/rp-mem.css">
 <link rel="stylesheet" href="/ngoaingu/css/rp-plan.css">
+<link rel="stylesheet" href="/ngoaingu/css/rp-glass.css">
 <link rel="stylesheet" href="/ngoaingu/css/rp-end.css">
 <link rel="stylesheet" href="/ngoaingu/css/retention.css">
+<link rel="stylesheet" href="/ngoaingu/css/week-card.css">
 <link rel="stylesheet" href="/ngoaingu/css/remind.css">
 <link rel="stylesheet" href="/ngoaingu/css/dark.css">
 <link rel="stylesheet" href="/ngoaingu/css/hover.css">
@@ -58,13 +61,51 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/ngoaingu/css/course-theme.css">
 <link rel="stylesheet" href="/ngoaingu/css/card-system.css">
 <link rel="stylesheet" href="/ngoaingu/css/hover-fx.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-hoc.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-app-p4.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-base.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-header.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-fab.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-tabbar.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-pagebar.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-lang.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-pop.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-loader.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-fs-bar-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-bar-bottom.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-menu-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-menu-ic-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-menu-rp-v3.css">
 <link rel="stylesheet" href="/ngoaingu/css/persona-theme.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-flat-p4.css">
+<link rel="stylesheet" href="/ngoaingu/css/tab-active.css">
 <script src="/ngoaingu/js/persona-theme.js"></script>
 <link rel="stylesheet" href="/ngoaingu/css/font-size.css">
 <script src="/ngoaingu/js/font-size.js"></script>
 <link rel="stylesheet" href="/ngoaingu/css/age-mode.css">
 <script src="/ngoaingu/js/age-mode.js"></script>
 <script src="/ngoaingu/js/card-bar.js" defer></script>
+<link rel="stylesheet" href="/ngoaingu/css/m-fs.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-app.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-nav.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-flat.css">
+<script src="/ngoaingu/js/m-fs.js" defer></script>
+<script src="/ngoaingu/js/m-app.js" defer></script>
+<script src="/ngoaingu/js/m-pagebar.js" defer></script>
+<script src="/ngoaingu/js/m-lang.js" defer></script>
+<script src="/ngoaingu/js/m-nav.js" defer></script>
+<script src="/ngoaingu/js/m-me.js" defer></script>
+<script src="/ngoaingu/js/m-focus.js" defer></script>
+<script src="/ngoaingu/js/m-bar-bottom.js" defer></script>
+<script type="module" src="/ngoaingu/js/m-dict-fs.js"></script>
+<link rel="stylesheet" href="/ngoaingu/css/m-hoc-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/persona-neon.css">
+<link rel="stylesheet" href="/ngoaingu/css/pn-glass.css">
+<link rel="stylesheet" href="/ngoaingu/css/pn-search.css">
+<link rel="stylesheet" href="/ngoaingu/css/pn-toggle.css">
+<link rel="stylesheet" href="/ngoaingu/css/pn-hero.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-persona-neon.css">
+<script src="/ngoaingu/js/persona-hero.js" defer></script>
 <meta property="og:image" content="https://nightplay.vn/ngoaingu/assets/og/og-en.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Fun Languages">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Learning hub: English, Japanese and Korean courses from A1 to B2 (English up to C2) | Học Vui Ngoại Ngữ"><meta name="twitter:description" content="Learn level by level, A1 to B2, English up to C2: vocabulary, grammar, listening, AI teacher classes and a test for every unit. Lessons are free."><meta name="twitter:image" content="https://nightplay.vn/ngoaingu/assets/og/og-en.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","EducationalOrganization"],"@id":"https://nightplay.vn/#ngoaingu-org","name":"Fun Languages","description":"Play Hub (nightplay.vn) is an online learning and play platform that runs in the browser: short ad-free games, Học Vui for primary school students, and Language Learning for English, Japanese and Korean with vocabulary lookup, listening practice, real-speaker pronunciation clips and an AI speaking teacher. Free to try, no account needed.","parentOrganization":{"@id":"https://nightplay.vn/#org"},"url":"https://nightplay.vn/en/ngoaingu/","logo":"https://nightplay.vn/ngoaingu/assets/mascot.svg","email":"support@nightplay.vn"},{"@type":"WebSite","@id":"https://nightplay.vn/en/ngoaingu/#site","url":"https://nightplay.vn/en/ngoaingu/","name":"Fun Languages","inLanguage":"en","publisher":{"@id":"https://nightplay.vn/#ngoaingu-org"}},{"@type":"WebPage","@id":"https://nightplay.vn/en/ngoaingu/learn/#page","url":"https://nightplay.vn/en/ngoaingu/learn/","name":"Learning hub: English, Japanese and Korean courses from A1 to B2 (English up to C2) | Học Vui Ngoại Ngữ","description":"Learn level by level, A1 to B2, English up to C2: vocabulary, grammar, listening, AI teacher classes and a test for every unit. Lessons are free.","inLanguage":"en","isPartOf":{"@id":"https://nightplay.vn/en/ngoaingu/#site"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://nightplay.vn/ngoaingu/assets/og/og-en.png","width":1200,"height":630}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Fun Languages","item":"https://nightplay.vn/en/ngoaingu/"},{"@type":"ListItem","position":2,"name":"Learning hub","item":"https://nightplay.vn/en/ngoaingu/learn/"}]},{"@type":"Course","name":"Learning hub","description":"Learn level by level, A1 to B2, English up to C2: vocabulary, grammar, listening, AI teacher classes and a test for every unit. Lessons are free.","url":"https://nightplay.vn/en/ngoaingu/learn/","inLanguage":"en","provider":{"@id":"https://nightplay.vn/#ngoaingu-org"},"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"VND","availability":"https://schema.org/InStock"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}]}</script>
@@ -93,7 +134,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
  </div>
 </section>
 <section class="pl-body" id="khoahoc">
- <div class="wrap pl-wrap"><div id="courseApp" class="pl-app cs-app"><div class="ng-loader" role="status"><img src="/ngoaingu/assets/mascot.svg" width="76" height="76" alt=""><span>Loading…</span><span class="dots"><i></i><i></i><i></i></span></div><noscript>JavaScript is needed for the practice area.</noscript></div></div>
+ <div class="wrap pl-wrap"><div id="courseApp" class="pl-app cs-app"><div class="ng-loader" role="status"><span class="ld-stage"><img src="/ngoaingu/assets/mascot.svg" width="76" height="76" alt=""></span><span>Loading…</span><span class="dots"><i></i><i></i><i></i></span></div><noscript>JavaScript is needed for the practice area.</noscript></div></div>
 </section>
 </main>
 <footer class="foot">

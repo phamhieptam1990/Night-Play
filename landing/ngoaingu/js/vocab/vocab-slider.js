@@ -28,14 +28,12 @@ export function langTabs(cur, t, onPick) {
   });
   return box;
 }
-/* công tắc hai nút: Slide | Danh sách */
-export function viewToggle(cur, t, onPick) {
+/* công tắc kiểu xem: Slide | Danh sách | Chỉ từ (keys: rút gọn danh sách nút) */
+export function viewToggle(cur, t, onPick, keys) {
   const box = el("div", "vt-seg");
   box.setAttribute("role", "group");
-  [
-    ["slide", t("v.viewSlide")],
-    ["grid", t("v.viewGrid")],
-  ].forEach(([k, n]) => {
+  const N = { slide: t("v.viewSlide"), grid: t("v.viewGrid"), compact: t("v.viewCompact") };
+  (keys || ["slide", "grid", "compact"]).map((k) => [k, N[k]]).forEach(([k, n]) => {
     const b = el("button", "vt-segb" + (cur === k ? " on" : ""), n);
     b.type = "button";
     b.setAttribute("aria-pressed", cur === k);

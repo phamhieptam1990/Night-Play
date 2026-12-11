@@ -1,0 +1,47 @@
+/* Thanh đầu trang mobile (≤599px): logo | [bạn đồng hành] [Học cùng AI] [☰]. Công cụ phụ (EN, sáng/tối, cỡ chữ, độ tuổi) nằm trong ☰ có nhãn chữ (js/theme-lang.js).
+   Tai thỏ: chừa safe-area-inset-top. Bảng thả xuống rộng gọn trong màn hình. Nạp sau nav-icons.css (nó ẩn #ptBtn bằng !important nên ghi đè cùng độ ưu tiên). */
+@media (max-width: 599px) {
+  :root { --ng-hdr: calc(52px + var(--m-top, 0px)); }
+  header.top { height: var(--ng-hdr); padding-top: var(--m-top, 0px); box-sizing: border-box; }
+  .top .bar { height: 52px; gap: var(--m-s2, 8px); }
+  .top .tools { gap: 4px; }
+  .top .tools .btn.sm { order: 1; white-space: nowrap; }
+  .top .ng-links.open, html .ng-xpop.open { right: var(--m-s3, 12px); left: var(--m-s3, 12px); width: auto; max-width: none; min-width: 0; top: calc(100% - var(--m-top, 0px) + 4px); }
+  .top .ng-links.open { max-height: calc(100vh - var(--ng-hdr) - var(--m-s3, 12px)); max-height: calc(100dvh - var(--ng-hdr) - var(--m-s3, 12px)); overflow-y: auto; overscroll-behavior: contain; }
+  .top .ng-links.open a, .top .ng-links.open button.ng-mi, html .ng-xpop.open .ng-mi { min-height: var(--m-tap, 44px); }
+  .pt-pop, .ag-pop, .fs-pop { top: calc(var(--ng-hdr) + 4px); right: var(--m-s2, 8px); }
+  /* trang con: khối đầu rỗng (chỉ còn tiêu đề ẩn) không được thành dải màu/vạch dưới header */
+  :root:root .vp-hero:not(:has(.vp-search)) { background: none; padding: 0; min-height: 0; border: 0; box-shadow: none; }
+  /* HEADER kiểu app: nền trang trong mờ + 1 vạch hairline; trái monogram + "Ngoại Ngữ"; phải nút AI đặc gọn + ☰ icon thuần. Mỗi màn hình CHỈ 1 linh vật (nút nổi tra từ);
+     chọn bạn đồng hành nằm ĐẦU menu ☰ với avatar bạn đang chọn. */
+  header.top, html[data-theme="dark"] header.top { background: color-mix(in srgb, var(--bg) 90%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line); box-shadow: none; }
+  .top .brand img, .foot .brand img { display: none; }
+  .top .brand { min-width: 0; flex: 1 1 auto; gap: var(--m-s2, 8px); }
+  .top .brand::before { content: "N"; flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: var(--on-accent, #fff); font: 800 15px/1 var(--font, inherit); }
+  html[lang="en"] .top .brand::before { content: "L"; }
+  .top .brand span { position: static; width: auto; height: auto; overflow: visible; clip: auto; font-size: 0; }
+  .top .brand span::after { content: "Ngoại Ngữ"; font: 700 17px/1.1 var(--font, inherit); letter-spacing: -0.2px; color: var(--ink); white-space: nowrap; }
+  html[lang="en"] .top .brand span::after { content: "Languages"; }
+  :root:root .top .tools .btn.sm { position: relative; height: 36px; min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--accent); background-image: none; box-shadow: none; color: var(--on-accent, #fff);
+    font: 600 14px/1 var(--font, inherit); gap: 4px; }
+  .top .tools .btn.sm::before { content: "✦"; font-size: 12px; }
+  .top .tools .btn.sm::after { content: ""; position: absolute; inset: -4px 0; }   /* vùng chạm 44px */
+  :root:root .top .tools .btn.sm:hover { transform: none; background-position: 0 0; }
+  .top .tools .ng-menu { border: 0; border-radius: 50%; background: transparent; box-shadow: none; color: var(--ink); }
+  .top .tools .ng-menu svg { width: 22px; height: 22px; }
+  .top .ng-links.open .ng-mi-pt { order: -1; margin-top: 0; border-top: 0; border-bottom: 1px solid var(--line); --i: url(/ngoaingu/assets/mascot.svg) !important; }
+  .top .ng-links.open .ng-mi-pt::before { width: 32px; height: 32px; margin-left: -2px; }
+  .top .ng-links.open .ng-mi-pt:hover { color: var(--accent); }
+}
+@media (max-width: 599px) {
+html[data-persona="buddy"] .top .ng-links.open .ng-mi-pt { --i: url(/ngoaingu/assets/rp/buddy.svg) !important; }
+html[data-persona="cafe-order"] .top .ng-links.open .ng-mi-pt { --i: url(/ngoaingu/assets/rp/cafe-order.svg) !important; }
+html[data-persona="new-friend"] .top .ng-links.open .ng-mi-pt { --i: url(/ngoaingu/assets/rp/new-friend.svg) !important; }
+html[data-persona="lost-toy"] .top .ng-links.open .ng-mi-pt { --i: url(/ngoaingu/assets/rp/lost-toy.svg) !important; }
+html[data-persona="shop-clothes"] .top .ng-links.open .ng-mi-pt { --i: url(/ngoaingu/assets/rp/shop-clothes.svg) !important; }
+html[data-persona="ask-way"] .top .ng-links.open .ng-mi-pt { --i: url(/ngoaingu/assets/rp/ask-way.svg) !important; }
+html[data-persona="pet-shop"] .top .ng-links.open .ng-mi-pt { --i: url(/ngoaingu/assets/rp/pet-shop.svg) !important; }
+html[data-persona="school-lunch"] .top .ng-links.open .ng-mi-pt { --i: url(/ngoaingu/assets/rp/school-lunch.svg) !important; }
+html[data-persona="rainy-day"] .top .ng-links.open .ng-mi-pt { --i: url(/ngoaingu/assets/rp/rainy-day.svg) !important; }
+}

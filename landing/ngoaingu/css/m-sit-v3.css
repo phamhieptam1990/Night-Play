@@ -1,0 +1,40 @@
+/* Tình huống — màn chi tiết một tình huống (mở trong mFs), thiết kế mobile v3 (docs/MOBILE-LAYOUT-RULES.md). Nạp SAU CÙNG (<!--m-last:…--> trong tpl-sit.html).
+   Bố cục: thẻ bối cảnh (icon + cấp · nhóm + một câu mô tả) → thẻ Cụm hữu ích (hàng gọn, không giãn) → thẻ Tình huống thực tế dồn đáy (nút Bắt đầu). */
+@media (max-width: 600px) {
+  :root:root:root:root:root .m-fs .st-detail { --sv-soft: color-mix(in srgb, var(--accent) 10%, var(--panel)); display: flex; flex-direction: column; gap: 12px;
+    min-height: 100%; padding: 0; box-sizing: border-box; }
+  :root:root:root:root:root .m-fs .st-detail > .st-back { display: none; }
+
+  /* bối cảnh: hiện lại (trước bị ẩn) nhưng gọn — tên tình huống đã ở thanh trên nên bỏ h2 */
+  :root:root:root:root:root .m-fs .st-detail > .pl-hero { display: flex; align-items: center; gap: 12px; margin: 0; padding: 12px 14px; border-radius: 18px;
+    background: var(--sv-soft); border: 0; box-shadow: none; min-height: 0; }
+  :root:root:root:root:root .m-fs .st-detail > .pl-hero .pl-ic { flex: none; width: 40px; height: 40px; margin: 0; }
+  :root:root:root:root:root .m-fs .st-detail > .pl-hero .pl-ht { display: block; min-width: 0; }
+  :root:root:root:root:root .m-fs .st-detail > .pl-hero h2 { display: none; }
+  :root:root:root:root:root .m-fs .st-detail > .pl-hero small { display: block; margin: 0 0 2px; font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: .2px; }
+  :root:root:root:root:root .m-fs .st-detail > .pl-hero p { display: block; margin: 0; font-size: 14.5px; line-height: 1.4; color: var(--ink); }
+
+  /* các thẻ: cao theo nội dung, không kéo giãn hàng */
+  :root:root:root:root:root .m-fs .st-detail > .pl-card { flex: none; display: block; margin: 0; padding: 12px 14px; border-radius: 20px; }
+  :root:root:root:root:root .m-fs .st-detail > .pl-card .cs-bar { display: none; }
+  /* thẻ hội thoại (.rp-box, chữ trắng kiểu kính): nền kính tối riêng theo màu bạn đồng hành — nền mặc định chỉ 14% trắng nên chữ trắng chìm ở theme sáng */
+  :root:root:root:root:root .m-fs .st-detail > .pl-card:has(.rp-box) { border: 0; background-color: #1b1030;
+    background-image: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--pm, #d9726a) 38%, transparent), transparent 70%),
+      linear-gradient(180deg, color-mix(in srgb, var(--pk, #4a1e40) 86%, #1b1030), color-mix(in srgb, var(--pk, #4a1e40) 96%, #000)); }
+  :root:root:root:root:root .m-fs .st-detail > .pl-card:has(.rp-box) .pl-h h3 { color: #fff; }
+  :root:root:root:root:root .m-fs .st-detail > .pl-card .pl-h { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; }
+  :root:root:root:root:root .m-fs .st-detail > .pl-card .pl-h .ic { width: 28px; height: 28px; }
+  :root:root:root:root:root .m-fs .st-detail > .pl-card .pl-h h3 { margin: 0; font-size: 16px; font-weight: 750; }
+  :root:root:root:root:root .m-fs .st-detail .pl-row { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 0; margin: 0; border: 0;
+    border-top: 1px solid var(--line); background: none; flex: none; }
+  :root:root:root:root:root .m-fs .st-detail .pl-h + .pl-row { border-top: 0; }
+  :root:root:root:root:root .m-fs .st-detail .pl-row .pl-sp { flex: none; width: 40px; height: 40px; min-height: 40px; border-radius: 50%; border: 0; background: var(--sv-soft); box-shadow: none; }
+  :root:root:root:root:root .m-fs .st-detail .pl-row .pl-sp .ic { width: 22px; height: 22px; }
+  :root:root:root:root:root .m-fs .st-detail .pl-tx b { display: block; font-size: 16px; line-height: 1.3; font-weight: 650; }
+  :root:root:root:root:root .m-fs .st-detail .pl-tx small { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.35; color: var(--muted); }
+
+  /* thẻ Tình huống thực tế */
+  :root:root:root:root:root .m-fs .st-detail:not(:has(.rp-log:not(:empty))) { justify-content: center; }   /* chưa bắt đầu: cụm thẻ cân giữa màn, không dải trống giữa */
+  :root:root:root:root:root .m-fs .st-detail .st-stage .rp-ctl .ng-btn.go { width: 100%; min-height: 48px; border-radius: 16px; font-size: 15px; }
+  :root:root:root:root:root .m-fs .st-detail .rp-hear { width: 40px; height: 40px; min-width: 40px; min-height: 40px; }   /* vùng chạm ≥ 40 */
+}

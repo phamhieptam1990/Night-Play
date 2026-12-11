@@ -7,6 +7,7 @@ import { icon } from "../icons.js";
 import { loader, loadError } from "../loader.js";
 import * as Progress from "../learn/progress.js";
 import { saveBox } from "./save-words.js";
+import { fsMore } from "../m-fs-more.js";
 /* dòng "điểm cao nhất" có dấu tích SVG */
 const best = (tag, txt) => {
   const e = document.createElement(tag);
@@ -120,7 +121,20 @@ export async function mount(root, T, ui, loadData) {
     rnd.type = "button";
     rnd.append(icon("cards", 22), el("span", "", t("st.random")));
     rnd.onclick = () => go(pickRandom());
-    top.append(langTabs(), sum, rnd);
+    const mob = window.mFs && mFs.isMobile(); /* mobile: nút ngẫu nhiên là icon cạnh ô tìm, tiến độ là chữ nhỏ "n/N" */
+    if (mob) {
+      rnd.setAttribute("aria-label", t("st.random"));
+      rnd.classList.add("st-rnd");
+      const dice = document.createElementNS("http://www.w3.org/2000/svg", "svg"); /* icon xúc xắc nét đơn sắc */
+      dice.setAttribute("viewBox", "0 0 24 24");
+      dice.setAttribute("width", "24");
+      dice.setAttribute("height", "24");
+      dice.setAttribute("aria-hidden", "true");
+      dice.innerHTML =
+        '<rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="8.5" cy="8.5" r="1.4"/><circle cx="15.5" cy="8.5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="8.5" cy="15.5" r="1.4"/><circle cx="15.5" cy="15.5" r="1.4"/></g>';
+      rnd.replaceChildren(dice, el("span", "", t("st.random")));
+      top.append(langTabs());
+    } else top.append(langTabs(), sum, rnd);
     w.appendChild(top);
     const topics = [...new Set(DATA.list.map((s) => s.ic))],
       fb = el("div", "st-filters"),
@@ -141,8 +155,14 @@ export async function mount(root, T, ui, loadData) {
       q = sr.value;
       cards.replaceChildren(...cardList());
     };
-    lb.appendChild(sr);
-    fb.append(tb, lb);
+    if (mob) {
+      const srow = el("div", "st-srow"),
+        cnt = el("span", "st-cnt", done + "/" + DATA.list.length);
+      cnt.title = t("st.progress", { a: done, b: DATA.list.length });
+      srow.append(sr, cnt, rnd);
+      tb.append(...lb.children); /* mobile: chủ đề + trình độ gộp 1 hàng cuộn ngang */
+      fb.append(srow, tb);
+    } else fb.append(sr, tb, lb);
     w.appendChild(fb);
     const cards = el("div", "st-grid");
     cards.append(...cardList());
@@ -210,17 +230,18 @@ export async function mount(root, T, ui, loadData) {
       tips.appendChild(row);
     });
     const modes = el("div", "st-modes");
-    const tog = (label, hint, on, fn) => {
+    const tog = (label, hint, on, fn, ic) => {
       const b = el("button", "st-mode" + (on ? " on" : ""));
       b.type = "button";
+      b.dataset.ic = ic; /* icon của hàng trong menu ⋯ (js/m-fs-more.js) */
       b.setAttribute("aria-pressed", on);
       b.append(el("b", "", label), el("span", "", hint));
       b.onclick = fn;
       return b;
     };
     modes.append(
-      tog(t("st.swap"), t("st.swapHint"), swap, () => ((swap = !swap), draw())),
-      tog(t("st.hard"), t("st.hardHint"), hard, () => ((hard = !hard), draw())),
+      tog(t("st.swap"), t("st.swapHint"), swap, () => ((swap = !swap), draw()), "swap"),
+      tog(t("st.hard"), t("st.hardHint"), hard, () => ((hard = !hard), draw()), "hard"),
     );
     const rp = el("div", "pl-card");
     rp.appendChild(cardHead("smalltalk", t("p.s4")));
@@ -270,9 +291,24 @@ export async function mount(root, T, ui, loadData) {
   function draw() {
     const y = window.scrollY,
       s = cur && find(cur);
+    const mfs = window.mFs && mFs.isMobile();
+    if (mfs && s) {
+      /* mobile: tình huống mở bằng mFs (toàn màn hình, Back/Esc đóng, trả vị trí cuộn); danh sách giữ nguyên bên dưới */
+      const d = detail(s);
+      if (mFs.isOpen() && fsEl) fsEl.replaceWith(d);
+      else {
+        root.replaceChildren(listView(), d);
+        mFs.open(d, { title: T_(s), onClose: () => cur && go(null) });
+      }
+      fsMore(d.querySelector(".st-modes")); /* Đổi vai / Chế độ khó → nút ⋯ */
+      fsEl = d;
+      return;
+    }
+    fsEl = null;
     root.replaceChildren(s ? detail(s) : listView());
     window.scrollTo(0, y); /* bấm chip lọc / công tắc không được nhảy lên đầu trang */
   }
+  let fsEl = null; /* khối chi tiết đang nằm trong màn mFs */
   function go(id) {
     cur = id;
     if (window.speechSynthesis) speechSynthesis.cancel();
@@ -280,7 +316,7 @@ export async function mount(root, T, ui, loadData) {
       history.replaceState(null, "", id ? "#" + (lang === "en" ? "" : lang + "-") + id : location.pathname + location.search);
     } catch (e) {}
     draw();
-    root.scrollIntoView({ block: "start" }); /* vào chi tiết hoặc về danh sách: đưa khối lên đầu khung nhìn */
+    if (!(window.mFs && mFs.isMobile())) root.scrollIntoView({ block: "start" }); /* vào chi tiết hoặc về danh sách: đưa khối lên đầu khung nhìn */
   }
   addEventListener("hashchange", async () => {
     const m = /^#(?:(en|ja|ko)-)?([a-z]+)$/.exec(location.hash);

@@ -1,8 +1,10 @@
 /* Thẻ từ: (1) nút "⋯" mở bảng tối đa 10 câu ví dụ có dịch tiếng Việt (mảnh data/dict/mx-*.json, nạp lười khi có từ);
    (2) phiên âm IPA bổ sung từ API khi gói offline chưa có (tiếng Anh). Không bao giờ ném lỗi. */
+import { openPop, isMobile } from "./more-pop.js";
 import * as Speech from "../learn/speech.js";
 import { icon } from "../icons.js";
 import { shardKey, shardFile } from "./shard-key.js";
+import { hlWord, hlViet } from "./hl.js";
 const D = "/ngoaingu/data/dict/",
   cache = new Map();
 const jget = (u) => {
@@ -71,12 +73,22 @@ export function attachMore(e, host, t) {
     }
   });
   btn.onclick = () => {
+    if (isMobile()) {   /* mobile: mở popup, không xổ trong thẻ */
+      if (!box.childNodes.length) fill();
+      const ol = box.querySelector(".vc-more-l");
+      btn.setAttribute("aria-expanded", "true");
+      openPop(t("v.moreH", { n: list.length }), ol, btn, () => { box.appendChild(ol); btn.setAttribute("aria-expanded", "false"); });
+      return;
+    }
     const open = btn.getAttribute("aria-expanded") !== "true";
     btn.setAttribute("aria-expanded", open);
     btn.classList.toggle("on", open);
     box.hidden = !open;
     if (host.parentNode) host.parentNode.classList.toggle("vc-more-on", open); /* mở: thẻ chỉ còn từ + IPA + danh sách câu */
-    if (open && !box.childNodes.length) {
+    if (open && !box.childNodes.length) fill();
+  };
+  function fill() {
+    {
       box.appendChild(el("div", "vc-more-h", t("v.moreH", { n: list.length })));
       const ol = el("ol", "vc-more-l");
       list.forEach((p) => {
@@ -86,15 +98,17 @@ export function attachMore(e, host, t) {
         s.appendChild(icon("speaker", 20));
         const tx = el("span", "vc-more-t", p[0]);
         tx.lang = e.lang;
+        hlWord(tx, e.w, e.lang);
         s.appendChild(tx);
         s.onclick = () => Speech.speak(p[0], e.lang);
         const vi = el("span", "vc-more-v", p[1]);
         vi.lang = "vi";
+        hlViet(vi, e.vi);
         li.append(s, vi);
         ol.appendChild(li);
       });
       box.appendChild(ol);
     }
-  };
+  }
   return box;
 }

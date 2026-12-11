@@ -1,0 +1,39 @@
+/* Menu ⋯ của màn gọi AI (js/rp/rp-sndui.js, .rp-menu.m-menu) trên mobile: đưa các hàng riêng của màn gọi (kính tối, chữ trắng) về cùng kiểu menu chung (css/m-menu-v3.css):
+   hàng 52px, ô icon 30px màu nhấn, chữ 15/650 màu ink, giá trị bên phải là chip nhạt, hàng bật/tắt (aria-checked) chip màu nhấn, chọn ngôn ngữ + cỡ chữ dùng nút nhạt. */
+@media (max-width: 600px) {
+  :root:root:root .rp-menu :is(.rp-mi, .rp-fs-row, .rp-as, .rp-vm-row) {
+    all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 6px 14px; cursor: pointer;
+    font: 650 15px/1.25 var(--font, inherit); color: var(--ink); text-shadow: none; text-align: left; border-radius: 0; margin: 0;
+  }
+  :root:root:root .rp-menu > :is(.rp-mi, .rp-fs-row, .rp-as, .rp-vm-row, .rp-lg-row) + :is(.rp-mi, .rp-fs-row, .rp-as, .rp-vm-row, .rp-lg-row) { box-shadow: inset 0 1px 0 var(--line); }
+  :root:root:root .rp-menu :is(.rp-mi, .rp-as, .rp-vm-row):hover { background: none; }
+  :root:root:root .rp-menu :is(.rp-mi, .rp-as, .rp-vm-row):active, :root:root:root .rp-menu :is(.rp-mi, .rp-as, .rp-vm-row):focus-visible { background: color-mix(in srgb, var(--accent) 10%, transparent); outline: 0; }
+  :root:root:root .rp-menu .rp-fs-row { cursor: default; }
+  :root:root:root .rp-menu :is(.rp-mi-ic, .rp-fs-ic) {
+    flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--accent); color: var(--on-accent); font-size: 12px; font-weight: 800;
+  }
+  :root:root:root .rp-menu .rp-mi-ic img { width: 18px; height: 18px; }
+  html[data-theme="dark"] .rp-menu .rp-mi-ic img { filter: brightness(0); }
+  :root:root:root .rp-menu .rp-fs-ic .rp-glyph, :root:root:root .rp-menu .rp-fs-ic svg { width: 18px; height: 18px; }
+  :root:root:root .rp-menu :is(.rp-mi-t, .rp-fs-t) { flex: 1 1 auto; min-width: 0; font-size: 15px; font-weight: 650; }
+  :root:root:root .rp-menu :is(.rp-mi-v, .rp-vm-v, .rp-as-v) {
+    flex: none; padding: 3px 10px; border-radius: 99px; background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink); font-size: 13px; font-weight: 700;
+  }
+  :root:root:root .rp-menu .rp-as[aria-checked="true"] .rp-as-v { background: var(--accent); color: var(--on-accent); }
+  :root:root:root .rp-menu .rp-mi.end { margin: 0; border-radius: 0; color: var(--ink); }
+  :root:root:root .rp-menu .rp-mi.end .rp-mi-ic { background: #c81e1e; color: #fff; }
+  html[data-theme="dark"] .rp-menu .rp-mi.end .rp-mi-ic img { filter: none; }
+  :root:root:root .rp-menu .rp-mi.info { min-height: 40px; font-size: 13px; opacity: 1; color: var(--muted); cursor: default; }
+  /* cỡ chữ: nút A- / A+ nhạt, chấm mức */
+  :root:root:root .rp-menu .rp-fs-b { width: 38px; height: 38px; color: var(--ink); background: color-mix(in srgb, var(--ink) 8%, transparent); box-shadow: none; }
+  :root:root:root .rp-menu .rp-fs-b:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  :root:root:root .rp-menu .rp-fs-dots i { background: color-mix(in srgb, var(--ink) 22%, transparent); }
+  :root:root:root .rp-menu .rp-fs-dots i.on { background: var(--accent); }
+  /* ngôn ngữ đang luyện */
+  :root:root:root .rp-menu .rp-lg-row { display: grid; gap: 8px; padding: 10px 14px 12px; }
+  :root:root:root .rp-menu .rp-lg-t { font-size: 12px; font-weight: 600; color: var(--muted); opacity: 1; }
+  :root:root:root .rp-menu .rp-lg-seg { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+  :root:root:root .rp-menu .rp-lg-b { color: var(--ink); font-size: 14px; }
+  :root:root:root .rp-menu .rp-lg-b.on { background: var(--accent); color: var(--on-accent); }
+  :root:root:root .rp-menu .m-lang-btn { color: var(--ink); }
+}

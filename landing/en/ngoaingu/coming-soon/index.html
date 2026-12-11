@@ -3,7 +3,7 @@
 <head>
 <script src="/shared/noframe.js"></script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Coming soon | Fun Languages</title>
 <meta name="description" content="The full Fun Languages experience is coming soon. Meanwhile you can practice situations, plans and vocabulary for free.">
 <meta name="robots" content="noindex">
@@ -24,6 +24,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/shared/fonts.css">
 <link rel="stylesheet" href="/shared/theme.css">
 <link rel="stylesheet" href="/lp/landing.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-tokens.css">
 <link rel="stylesheet" href="/ngoaingu/css/ngoaingu.css">
 <link rel="stylesheet" href="/ngoaingu/css/nav-icons.css">
 <link rel="stylesheet" href="/ngoaingu/css/learn.css">
@@ -37,13 +38,49 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/ngoaingu/css/hover.css">
 <link rel="stylesheet" href="/ngoaingu/css/card-system.css">
 <link rel="stylesheet" href="/ngoaingu/css/hover-fx.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-base.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-header.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-fab.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-tabbar.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-pagebar.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-lang.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-pop.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-loader.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-fs-bar-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-bar-bottom.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-menu-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-menu-ic-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-menu-rp-v3.css">
 <link rel="stylesheet" href="/ngoaingu/css/persona-theme.css">
+<link rel="stylesheet" href="/ngoaingu/css/tab-active.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-static.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-static2.css">
 <script src="/ngoaingu/js/persona-theme.js"></script>
 <link rel="stylesheet" href="/ngoaingu/css/font-size.css">
 <script src="/ngoaingu/js/font-size.js"></script>
 <link rel="stylesheet" href="/ngoaingu/css/age-mode.css">
 <script src="/ngoaingu/js/age-mode.js"></script>
 <script src="/ngoaingu/js/card-bar.js" defer></script>
+<link rel="stylesheet" href="/ngoaingu/css/m-fs.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-app.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-nav.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-flat.css">
+<script src="/ngoaingu/js/m-fs.js" defer></script>
+<script src="/ngoaingu/js/m-app.js" defer></script>
+<script src="/ngoaingu/js/m-pagebar.js" defer></script>
+<script src="/ngoaingu/js/m-lang.js" defer></script>
+<script src="/ngoaingu/js/m-nav.js" defer></script>
+<script src="/ngoaingu/js/m-me.js" defer></script>
+<script src="/ngoaingu/js/m-focus.js" defer></script>
+<script src="/ngoaingu/js/m-bar-bottom.js" defer></script>
+<script type="module" src="/ngoaingu/js/m-dict-fs.js"></script>
+<link rel="stylesheet" href="/ngoaingu/css/persona-neon.css">
+<link rel="stylesheet" href="/ngoaingu/css/pn-glass.css">
+<link rel="stylesheet" href="/ngoaingu/css/pn-search.css">
+<link rel="stylesheet" href="/ngoaingu/css/pn-toggle.css">
+<link rel="stylesheet" href="/ngoaingu/css/pn-hero.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-persona-neon.css">
+<script src="/ngoaingu/js/persona-hero.js" defer></script>
 </head>
 <body data-lang="en" class="vp soonp">
 <a class="skip" href="#main">Skip to content</a>
@@ -59,14 +96,16 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
  </div>
 </header>
 <main id="main">
+<div class="m-panels" data-key="soon"><div class="m-panel" data-title="Coming soon">
 <section class="soon-hero"><div class="wrap narrow soon-in">
  <img src="/ngoaingu/assets/mascot.svg" width="132" height="132" alt="">
  <p class="soon-tag">Coming soon</p>
  <h1>The full learning experience is on its way</h1>
  <p class="lead">We are building the official version with accounts, progress synced across devices and new lessons every week. For now you can still practice everything that is already open below.</p>
- <div class="ng-cta"><a class="btn big" href="/en/ngoaingu/situations/">Practice situations now</a><a class="btn ghost" href="/en/ngoaingu/plans/">Plans</a><a class="btn ghost" href="/en/ngoaingu/vocab/">Vocabulary</a></div>
+ <div class="ng-cta"><a class="btn big" href="/en/ngoaingu/situations/">Practice situations now</a><a class="btn ghost m-tile m-t1" href="/en/ngoaingu/plans/"><svg class="m-ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V9M12 20V4M19 20v-8"/></svg><span>Plans</span></a><a class="btn ghost m-tile m-t2" href="/en/ngoaingu/vocab/"><svg class="m-ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a3 3 0 013 3v12a2 2 0 00-2-2H4zM20 5h-6a3 3 0 00-3 3v12a2 2 0 012-2h7z"/></svg><span>Vocabulary</span></a></div>
  <p class="soon-note">Want to hear when it launches? Email us: <a href="mailto:support@nightplay.vn?subject=Hoc%20Vui%20Ngoai%20Ngu">support@nightplay.vn</a></p>
 </div></section>
+</div></div>
 </main>
 <footer class="foot">
  <div class="wrap"><div class="fcols">

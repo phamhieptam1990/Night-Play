@@ -1,0 +1,37 @@
+/* Menu ⋯ CHUNG của mọi trang (mobile ≤600px): một kiểu duy nhất — bảng rộng 300px neo góc phải dưới nút ⋯, bo 18, nền panel; hàng 52px = ô icon màu 30px + chữ 15/650 (+ dòng nhỏ)
+   + ↗ (mở trang khác) hoặc công tắc (mục bật/tắt, aria-pressed); vạch mảnh giữa hàng. Lớp: .m-menu (bảng), .m-menu-it (hàng), .m-menu-ic (ô icon), .m-menu-sub (dòng nhỏ).
+   Dùng bởi: js/vocab/fs-detail.js (.vfs-menu), js/m-fs-more.js (.m-fs-menu: tình huống, lộ trình), js/rp/rp-sndui.js (.rp-menu: màn gọi AI — hàng riêng xem m-menu-rp-v3.css).
+   Icon theo data-ic: css/m-menu-ic-v3.css. */
+@media (max-width: 600px) {
+  :root:root:root .m-menu {
+    position: absolute; top: calc(52px + var(--m-top, 0px) + 2px); right: 8px; left: auto; z-index: 30; display: block; gap: 0;
+    width: max-content; max-width: calc(100vw - 24px); min-width: min(260px, calc(100vw - 24px));   /* rộng theo chữ, không ép 300px làm xuống dòng */ box-sizing: border-box; padding: 4px 0; max-height: calc(100dvh - 120px); overflow-y: auto; overscroll-behavior: contain;
+    border-radius: 18px; background: var(--panel); border: 1px solid var(--line); color: var(--ink); box-shadow: 0 18px 40px -12px rgb(0 0 0 / .32);
+    -webkit-backdrop-filter: none; backdrop-filter: none; animation: m-menu-in .14s ease-out both; transform-origin: top right;
+  }
+  :root:root:root .m-menu[hidden] { display: none; }
+  :root:root:root .m-menu-it {
+    all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 6px 14px; border-radius: 0; cursor: pointer;
+    font: 650 15px/1.25 var(--font, inherit); color: var(--ink); text-align: left; -webkit-tap-highlight-color: transparent;
+  }
+  :root:root:root .m-menu-it + .m-menu-it { box-shadow: inset 0 1px 0 var(--line); }
+  :root:root:root .m-menu-it:active, :root:root:root .m-menu-it:focus-visible { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+  :root:root:root .m-menu-it:disabled { opacity: .4; cursor: default; }
+  .m-menu-it > span { flex: 1; min-width: 0; display: grid; gap: 1px; }
+  .m-menu-it small, .m-menu-sub { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .m-menu-it[data-ext]::after { content: "↗"; flex: none; font-size: 15px; color: var(--muted); }
+  /* mục bật/tắt: công tắc bên phải (tắt = xám, bật = màu nhấn) */
+  .m-menu-it[aria-pressed]::after {
+    content: ""; flex: none; width: 40px; height: 24px; border-radius: 99px; background-color: color-mix(in srgb, var(--ink) 22%, transparent); --sx: 12px;
+    background-image: radial-gradient(circle 9px at var(--sx) 50%, #fff 97%, transparent 100%);
+  }
+  .m-menu-it[aria-pressed="true"]::after { background-color: var(--accent); --sx: 28px; }
+  .m-menu-ic { flex: none; position: relative; width: 30px; height: 30px; border-radius: 9px; background: var(--c, var(--accent)); }
+  .m-menu-ic::before { content: ""; position: absolute; inset: 6px; background: var(--fg, var(--on-accent)); -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
+}
+/* nút ⋯ trên thanh trên mFs: cùng nút tròn 40px nhạt như .vfs-more của màn chủ đề */
+@media (max-width: 600px) {
+  :root:root .m-fs-bar .m-fs-more { width: 40px; height: 40px; border-radius: 50%; font-size: 20px; background: color-mix(in srgb, var(--ink) 6%, transparent); }
+}
+@keyframes m-menu-in { from { opacity: 0; transform: scale(.96) translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { :root:root:root .m-menu { animation: none; } }

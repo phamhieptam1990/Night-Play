@@ -1,0 +1,18 @@
+/* Bộ đếm "‹ 1/7 ›" của bộ thẻ vuốt ngang trên thanh trên mFs (js/vocab/deck-pager.js tự nạp tệp này) — dùng chung Tra từ điển + Ngữ pháp. ≤600px.
+   Một viên thuốc nền nhạt màu nhấn, hai nút tròn bên trong; kèm ô icon trước tiêu đề màn (Ngữ pháp, Tra từ) cho thanh trên đỡ trơ. */
+@media (max-width: 600px) {
+  .m-fs-bar .m-dict-pg { flex: none; display: flex; align-items: center; gap: 0; height: 36px; margin: 0 6px 0 auto; padding: 0 2px; border-radius: 99px;
+    background: color-mix(in srgb, var(--accent) 10%, transparent); }
+  .m-fs-bar .m-dict-pg[hidden] { display: none; }
+  .m-dict-pg span { min-width: 34px; text-align: center; font: 800 13px/1 var(--font, inherit); color: var(--ink); font-variant-numeric: tabular-nums; }
+  .m-dict-pg button { all: unset; box-sizing: border-box; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; cursor: pointer;
+    font-size: 22px; line-height: 1; padding-bottom: 2px; color: var(--on-accent, #fff); background: var(--accent); }
+  .m-dict-pg button:disabled { color: var(--muted); background: none; cursor: default; }
+  .m-dict-pg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* ô icon trước tiêu đề */
+  .m-fs:is(:has(.gr-grid), :has(.m-dict-view)) .m-fs-title { display: flex; align-items: center; gap: 10px; }
+  .m-fs:is(:has(.gr-grid), :has(.m-dict-view)) .m-fs-title::before { content: ""; flex: none; width: 30px; height: 30px; border-radius: 9px;
+    background: var(--accent) var(--m-fs-ic) center / 18px no-repeat; }
+  .m-fs:has(.gr-grid) .m-fs-title { --m-fs-ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z'/%3E%3Cpath d='M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5'/%3E%3Cpath d='M9 8h7M9 11.5h5'/%3E%3C/svg%3E"); }
+  .m-fs:has(.m-dict-view) .m-fs-title { --m-fs-ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21'/%3E%3C/svg%3E"); }
+}

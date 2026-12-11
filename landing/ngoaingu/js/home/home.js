@@ -8,12 +8,15 @@ import { mountRemindToggle } from "../retention/remind-ui.js";
 import { mountDailyWord, mountWeeklySit } from "../retention/daily.js";
 import { planCard, dueCard, nextCard } from "./cards.js";
 import { hasProgress, currentLang } from "./state.js";
+import { mountStrip } from "./m-progress.js";
+import { mountExtras } from "./m-extras.js";
 const sitList = (lang) =>
   fetch("/ngoaingu/data/situations/" + lang + ".json")
     .then((r) => (r.ok ? r.json() : null))
     .then((j) => (j && j.list) || null)
     .catch(() => null);
 export async function mountHome(sec, T, ui) {
+  if (matchMedia("(max-width: 600px)").matches) mountExtras(T, ui); /* điện thoại cao: thẻ gọn dưới lưới, kể cả người mới */
   if (!sec || !hasProgress()) return;
   const t = (k, v) => {
       let s = T[k] != null ? T[k] : k;
@@ -24,6 +27,11 @@ export async function mountHome(sec, T, ui) {
     P = { plan: sec.dataset.plan, vocab: sec.dataset.vocab, sit: sec.dataset.sit },
     wrap = sec.querySelector(".wrap");
   wrap.replaceChildren(h("h2", "", t("home.title")), h("p", "center ng-sub", t("home.sub")));
+  if (matchMedia("(max-width: 600px)").matches) {
+    mountStrip(wrap, ui); /* điện thoại: chỉ dải tiến độ gọn, bấm mở màn "Tiến độ" (đủ khối, js/home/m-progress.js) */
+    sec.hidden = false;
+    return;
+  }
   const grid = h("div", "hm-grid"),
     mk = (cls) => {
       const d = h("div", cls);

@@ -171,3 +171,6 @@
 .cs-say span { font-size: 13px; font-weight: 800; }
 .cs-say.lab { min-height: 48px; padding: 0 14px; }
 .cs-row { flex-wrap: wrap; }
+/* chỗ trống trong câu điền từ: từ đang gõ/chọn hiện ngay tại chỗ, gạch chân */
+.cs-slot { display: inline-block; min-width: 2.2em; padding: 0 .15em; text-align: center; color: var(--ink2); }
+.cs-slot.on { color: var(--ink); font-weight: 800; border-bottom: 3px solid currentColor; line-height: 1.05; }

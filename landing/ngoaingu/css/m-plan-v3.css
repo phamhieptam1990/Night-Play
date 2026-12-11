@@ -1,0 +1,94 @@
+/* Lộ trình — thiết kế mobile v3 (bản mẫu đã duyệt 2026-12-11; quy tắc docs/MOBILE-LAYOUT-RULES.md).
+   Nạp SAU CÙNG qua <!--m-last:m-plan-v3.css--> trong tpl-plan.html; mọi bộ chọn có #planApp để thắng các lớp vá cũ, không cần !important.
+   Bố cục: [7/30 ngày (nhỏ) … 🌐] → chấm ngày → MỘT thẻ "Hôm nay" (chuỗi + vòng mục tiêu, 5 việc có ô icon màu, nút Bắt đầu + ⚡) → mốc + nhắc học. */
+@media (max-width: 600px) {
+  #planApp { --pv-soft: color-mix(in srgb, var(--accent) 12%, var(--panel)); display: flex; flex-direction: column; gap: 10px;
+    padding: 8px 12px calc(var(--m-fab-safe, 72px) + env(safe-area-inset-bottom)); overflow-y: auto; height: 100%; box-sizing: border-box; }
+  #planApp > * { margin: 0; }
+
+  /* hàng 1: 7 ngày | 30 ngày (nhỏ, trái) + 🌐 (phải) */
+  #planApp > .pl-top { order: 1; display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0; background: none; border: 0; box-shadow: none; }
+  #planApp .pl-plans { display: inline-flex; flex: 0 0 auto; gap: 2px; padding: 0; margin: 0 auto 0 0; border-radius: 99px; background: var(--pv-soft); border: 0; box-shadow: none; width: auto; }
+  #planApp .pl-plans .pl-plan { min-height: 40px; height: 40px; padding: 0 14px; border-radius: 99px; border: 0; background: none; box-shadow: none; color: var(--muted); }
+  #planApp .pl-plans .pl-plan b { font-size: 13px; font-weight: 700; color: inherit; }
+  #planApp .pl-plans .pl-plan.on { background: var(--panel); color: var(--accent); box-shadow: 0 1px 3px rgb(0 0 0 / .12); }
+  #planApp .pl-plans .pl-plan.on b { color: var(--accent); }
+  html[data-theme="dark"] #planApp .pl-plans .pl-plan.on b { color: var(--on-accent); }   /* tối: m-flat.css tô nền màu nhấn (!important) → chữ dùng --on-accent */
+  #planApp .pl-top .m-lang-btn { margin-left: auto; }
+  #planApp .pl-top .pl-sum { display: block; flex: none; margin: 0 48px 0 auto;   /* chừa chỗ nút 🌐 (absolute, góc phải hàng) */
+    padding: 0; background: none; border: 0; }
+  #planApp .pl-top .pl-sum .ng-meter { display: none; }
+  #planApp .pl-top .pl-sum b { font-size: 0; white-space: nowrap; }
+  #planApp .pl-top .pl-sum b::after { content: attr(data-s); font-size: 14px; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  /* hàng 2: chấm ngày — tròn 40px, đủ 7 ngày một hàng; 30 ngày thì cuộn ngang */
+  #planApp > .pl-chips { order: 2; display: flex; gap: 6px; justify-content: space-between; overflow-x: auto; scrollbar-width: none; padding: 2px 0; margin: 0; background: none; border: 0; }
+  #planApp > .pl-chips::-webkit-scrollbar { display: none; }
+  #planApp .pl-chip { flex: 0 0 40px; width: 40px; height: 40px; min-height: 40px; padding: 0; border-radius: 50%; font-weight: 700; font-size: 14px; line-height: 1;
+    background: var(--panel); color: var(--ink); border: 1px solid var(--line); box-shadow: none; }
+  #planApp .pl-chip.lock { color: var(--muted); opacity: .75; }
+  #planApp .pl-chip.done { background: var(--pv-soft); color: var(--accent); border-color: transparent; }
+  #planApp .pl-chip.cur { background: var(--accent); color: var(--on-accent, #fff); border-color: var(--accent);
+    box-shadow: 0 6px 14px -6px var(--accent); }
+
+  /* thẻ chính "Hôm nay" */
+  #planApp > .pk-today { order: 3; display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 0 10px; padding: 14px 14px 12px; border-radius: 22px;
+    background: var(--panel) linear-gradient(color-mix(in srgb, var(--accent) 9%, transparent), transparent 90px); border: 1px solid var(--line);
+    box-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 14px 30px -18px var(--accent); }
+  #planApp .pk-today::before { content: none; }
+  #planApp .pk-left { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; min-width: 0; grid-column: 1 / -1; grid-row: 1; }
+  #planApp .pk-goal { grid-column: 2; grid-row: 1; align-self: start; margin: 0; padding: 0; background: none; border: 0; }
+  #planApp .pk-goal .rt-goal { padding: 0; background: none; border: 0; box-shadow: none; gap: 0; }
+  #planApp .pk-goal .rt-goal-side { display: none; }
+  #planApp .pk-goal .rt-ring-box { width: 46px; height: 46px; }
+  #planApp .pk-left > small { display: none; }
+  #planApp .pk-streak { order: 1; flex: 1 1 100%; display: flex; align-items: center; gap: 6px; min-height: 46px; padding: 0 56px 0 0; margin: 0; background: none; border: 0; }
+  #planApp .pk-streak .ic { width: 22px; height: 22px; flex: none; }
+  #planApp .pk-streak b { font-size: 16px; line-height: 1.25; font-weight: 750; color: var(--ink); }
+  #planApp .pk-warn, #planApp .pk-freeze { order: 2; flex: 1 1 100%; margin: 0 0 4px; font-size: 12px; color: var(--muted); }
+  #planApp .pk-left > .pk-est { display: none; }
+
+  /* 5 việc trong ngày: ô icon màu + tên + › ; xong thì ✓ và gạch */
+  #planApp .pk-steps { order: 3; flex: 1 1 100%; list-style: none; margin: 6px 0 10px; padding: 0; display: block; }
+  #planApp .pk-steps li { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 2px; margin: 0; border: 0; border-top: 1px solid var(--line);
+    background: none; border-radius: 0; cursor: pointer; font-size: 15px; font-weight: 600; color: var(--ink); }
+  #planApp .pk-steps li:first-child { border-top: 0; }
+  #planApp .pk-steps li::after { content: "›"; margin-left: auto; font-size: 20px; line-height: 1; color: var(--muted); }
+  #planApp .pk-steps li:active { background: var(--pv-soft); }
+  #planApp .pk-steps li i { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; font-weight: 800; font-size: 14px; line-height: 1; font-style: normal;
+    color: #fff; background: #b0540a; }
+  #planApp .pk-steps li:nth-child(2) i { background: #1f6fd1; }
+  #planApp .pk-steps li:nth-child(3) i { background: #08805a; }
+  #planApp .pk-steps li:nth-child(4) i { background: #c81e6c; }
+  #planApp .pk-steps li:nth-child(5) i { background: #7440e0; }
+  #planApp .pk-steps li span { color: inherit; }
+  #planApp .pk-steps li.on span { color: var(--muted); text-decoration: line-through; }
+
+  /* nút chính + ⚡ học nhanh (chỉ icon) */
+  #planApp .pk-left > .pk-go { order: 4; flex: 1 1 0; min-height: 48px; margin: 0; border-radius: 16px; font-size: 15px; font-weight: 750;
+    background: var(--accent); color: var(--on-accent, #fff); border: 0; box-shadow: 0 8px 18px -10px var(--accent); }
+  #planApp .pk-left > .pk-go:has(.pk-go-s) { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1.15; }
+  #planApp .pk-go .pk-go-t { white-space: nowrap; }
+  #planApp .pk-go .pk-go-s { display: block; margin: 0; font-size: 12px; font-weight: 600; opacity: .9; white-space: nowrap; text-transform: none; letter-spacing: 0; color: inherit; }
+  #planApp .pk-left > .pk-quick { order: 5; flex: 0 0 48px; width: 48px; min-height: 48px; padding: 0; margin: 0; border-radius: 16px; font-size: 0;
+    background: var(--pv-soft); border: 0; color: var(--ink); box-shadow: none; }
+  #planApp .pk-left > .pk-quick::before { content: "⚡"; font-size: 19px; }
+
+  /* mốc 3/5/7 ngày: một dải nhỏ phẳng; nhắc học: một hàng gọn */
+  #planApp > .pk-ms { order: 4; display: flex; gap: 8px; margin: 0; }
+  #planApp .pk-m { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 8px; border-radius: 14px;
+    background: var(--panel); border: 1px solid var(--line); box-shadow: none; font-size: 13px; }
+  #planApp .pk-m.on { background: var(--pv-soft); border-color: transparent; }
+  #planApp .pk-m .ic { width: 18px; height: 18px; flex: none; }
+  #planApp .pk-m { white-space: nowrap; min-width: 0; }
+  #planApp .pk-ms:has(.pk-m:nth-child(4)) .pk-m { gap: 3px; padding: 0 4px; font-size: 12.5px; }   /* 30 ngày: 4 mốc vẫn 1 dòng */
+  #planApp .pk-ms:has(.pk-m:nth-child(4)) .pk-m .ic { width: 15px; height: 15px; }
+  #planApp .pk-m span { display: none; }
+  #planApp > .pk-remind { order: 5; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 16px; background: var(--panel);
+    border: 1px solid var(--line); box-shadow: none; }
+  #planApp .pk-remind::before { content: none; }
+  #planApp .pk-remind-top { flex: none; margin: 0; }   /* chỉ còn icon: không chiếm chỗ của nút */
+  #planApp .pk-remind-h { flex: 1; min-width: 0; }
+  #planApp .pk-remind .ng-remind-link { width: 100%; padding: 0 10px; white-space: nowrap; min-height: 40px; border-radius: 12px; font-size: 14px; }
+  #planApp > .pk-done { order: 3; }
+}

@@ -10,7 +10,6 @@
     var id = get();
     id ? root.setAttribute("data-persona", id) : root.removeAttribute("data-persona");
     document.querySelectorAll('img[src$="/assets/mascot.svg"], img[data-pt-logo]').forEach(function (im) {
-      if (im.closest(".ng-loader")) return;
       im.setAttribute("data-pt-logo", "1"); im.src = logo(id);
     });
     var b = document.getElementById("ptBtn"); if (b) b.querySelector("img").src = logo(id);

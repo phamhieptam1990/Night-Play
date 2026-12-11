@@ -1,0 +1,25 @@
+/* Học thử — màn chào (chọn tuổi + bạn đồng hành + nút Bắt đầu) trên mobile v3 (docs/MOBILE-LAYOUT-RULES.md). Nạp SAU CÙNG (<!--m-last:…--> trong tpl-try.html).
+   Trước: vòng linh vật 172px + 2 hàng 10 linh vật + nút Bắt đầu bị cắt ở đáy (375×553). Nay: vòng nhỏ, 2 thẻ tuổi thấp, MỘT hàng bạn đồng hành cuộn ngang
+   (có nhãn), nút Bắt đầu luôn thấy. */
+@media (max-width: 600px) {
+  body.trypg .rp-welcome .rp-wl-box { width: 100%; max-width: 440px; padding-inline: 16px; gap: 12px; padding-top: 8px; padding-bottom: 12px; min-height: 100%; box-sizing: border-box; justify-content: center; }
+  body.trypg .rp-welcome .rp-wl-ring { width: 120px; height: 120px; flex: none; }
+  body.trypg .rp-welcome .rp-wl-ring svg { width: 120px; height: 120px; }
+  body.trypg .rp-welcome .rp-wl-mas { width: 64px; height: 64px; }
+  body.trypg .rp-welcome .rp-wl-ages { gap: 10px; width: 100%; }
+  body.trypg .rp-welcome .rp-wl-age { min-height: 0; height: 96px; padding: 10px 8px; gap: 6px; }
+  body.trypg .rp-welcome .rp-wl-face { width: 48px; height: 48px; }
+  body.trypg .rp-welcome .rp-wl-face svg { width: 48px; height: 48px; }
+  body.trypg .rp-welcome .rp-persona.bare, body.trypg .rp-welcome .rp-wl-ages { width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; }
+  /* bạn đồng hành: một hàng cuộn ngang + nhãn (lấy từ aria-label của nhóm) */
+  body.trypg .rp-welcome .rp-persona.bare::before { content: "Chọn bạn đồng hành"; display: block; margin: 0 0 2px 4px; font-size: 13px; font-weight: 700;
+    color: rgba(255, 255, 255, .85); }
+  html[lang="en"] body.trypg .rp-welcome .rp-persona.bare::before { content: "Pick a buddy"; }
+  body.trypg .rp-welcome .rp-persona.bare .rp-persona-l { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 6px 4px 8px;
+    scroll-snap-type: x proximity; max-width: 100%; box-sizing: border-box; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  body.trypg .rp-welcome .rp-persona.bare .rp-persona-l::-webkit-scrollbar { display: none; }
+  body.trypg .rp-welcome .rp-pers { flex: 0 0 52px; width: 52px; max-width: 52px; height: 52px; scroll-snap-align: start; }
+  body.trypg .rp-welcome .rp-pers[aria-checked="true"] { transform: none; }
+  body.trypg .rp-welcome .rp-wl-go { width: 76px; height: 76px; margin-top: 6px; flex: none; }
+  body.trypg .rp-welcome .rp-wl-go svg { width: 34px; height: 34px; }
+}

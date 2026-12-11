@@ -1,6 +1,6 @@
 /* Màn Sổ từ của tôi. C = ngữ cảnh dùng chung từ vocab-ui.js. */
 import * as NB from "./notebook.js";
-import { card } from "./card.js";
+import { fillList, listToggle } from "./compact-list.js";
 import { flash } from "./flash.js";
 import { dueBox } from "./due-btn.js";
 import { icon } from "../icons.js";
@@ -34,18 +34,16 @@ export function noteView(C) {
     view.appendChild(el("p", "vs-none", t("v.noteEmpty")));
     return;
   }
-  const g = el("div", "vs-grid");
-  all.forEach((e) =>
-    g.appendChild(
-      card(e, {
-        t,
-        ui,
-        onChange: () => {
-          C.upTabs();
-          noteView(C);
-        },
-      }),
-    ),
-  );
+  if (all.length > 1) view.appendChild(listToggle(S, t, () => noteView(C)));
+  const g = el("div", "vs-grid"),
+    ctx = {
+      t,
+      ui,
+      onChange: () => {
+        C.upTabs();
+        noteView(C);
+      },
+    };
+  fillList(g, S.tview, all, ctx);
   view.appendChild(g);
 }

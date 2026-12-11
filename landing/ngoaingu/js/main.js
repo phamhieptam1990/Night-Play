@@ -14,6 +14,11 @@ async function boot() {
   const E = createEngine();
   mount(zone, E, T, titles, ui);
   const go = () => {
+    const g = document.querySelector(".m-panels");
+    if (g && document.documentElement.classList.contains("m-app") && window.mApp) {
+      window.mApp.select(g, "luyen"); /* khung app: chuyển về panel Luyện (khung luyện nằm ở đó) */
+      return;
+    }
     zone.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   };
   const first = Progress.lastLang();

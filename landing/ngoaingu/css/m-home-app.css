@@ -1,0 +1,56 @@
+/* Trang chủ Ngoại Ngữ điện thoại, THIẾT KẾ V2 (gói P2): trang = MỘT màn Luyện vừa khít (100dvh − header − tab bar dưới của P1), phẳng, một màu nhấn --accent.
+   Hàng 1: segmented ngôn ngữ + 🔥⚡ nhỏ; hàng 2: tiêu đề + phụ + vạch tiến độ; lưới chủ đề 2 cột cuộn TRONG. Hero/giới thiệu/Tìm hiểu giữ trong DOM (SEO) nhưng ẩn.
+   Chỉ html.m-app (js/m-app.js) và ≤ 600px. Desktop không đổi. Màu chỉ dùng biến theme/persona. Nạp SAU m-home-*.css. */
+@media (max-width: 600px) {
+  /* nền phẳng, bỏ quầng/gradient */
+  html:root:root.m-app:has(#luyen) body { background: var(--bg); background-image: none; }
+  html.m-app .ng-hero::before, html.m-app .ng-hero::after { display: none; }
+  /* chỉ còn panel Luyện; thanh tab panel bỏ (trùng tab bar dưới); các panel giới thiệu ẩn nhưng còn trong DOM */
+  html.m-app .m-panels[data-key="home"] > .m-tabs { display: none; }
+  html.m-app .m-panels[data-key="home"] .m-panel:not(#luyen) { display: none; }
+  html.m-app #luyen { display: flex; flex-direction: column; overflow: hidden; padding: var(--m-s2, 8px) var(--m-page, 16px) 0; }
+  html.m-app #luyen > .ng-home { order: -1; }
+  html.m-app #luyen > .ng-hero { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; padding: 0; background: none; overflow: visible; }
+  html.m-app .ng-hero-in { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; padding: 0; width: 100%; max-width: none; margin: 0; }
+  /* phần giới thiệu/CTA ẩn THẬT (display:none) để không chồng/cắt; h1 + lead (SEO) đưa ra ngoài màn hình */
+  html.m-app .ng-hero-txt :is(.ng-hero-top, .ng-cta, .ng-points, .ng-about) { display: none; }
+  html.m-app .ng-hero-txt { position: fixed; left: -9999px; top: 0; width: 320px; pointer-events: none; }   /* ngoài màn hình: h1 + lead vẫn đọc được (SEO/đọc màn hình), không bị cắt */
+  /* khung luyện: không còn là thẻ nổi, lấp đầy panel */
+  html:root:root:root.m-app .ng-zone:not(.ng-convo) {
+    flex: 1 1 auto; min-height: 0; width: 100%; max-width: none; box-sizing: border-box; margin: 0; padding: 0; gap: var(--m-s2, 8px); background: none; border: 0; border-radius: 0; box-shadow: none;
+    display: flex; flex-direction: column; overflow: hidden; backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  html.m-app .ng-zone:not(.ng-convo) .ng-head { flex: none; min-height: 40px; gap: var(--m-s2, 8px); }
+  html.m-app .ng-zone:not(.ng-convo) .ng-tabs { padding: 0; gap: 2px; border-radius: 12px; background: none; }
+  html.m-app .ng-zone:not(.ng-convo) .ng-tab { min-height: 36px; font-size: 14px; font-weight: 600; }
+  html.m-app .ng-zone:not(.ng-convo) .ng-pill { min-height: 36px; padding: 0 var(--m-s2, 8px); gap: var(--m-s2, 8px); background: none; border: 0; box-shadow: none; }
+  html:root:root:root.m-app .ng-zone:not(.ng-convo) .ng-pill { background: none; border: 0; box-shadow: none; }
+  html.m-app .ng-zone:not(.ng-convo) .ng-stat { font-size: 13px; }
+  html.m-app .ng-zone:not(.ng-convo) .ng-pick { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: var(--m-s2, 8px); }
+  html.m-app .ng-zone:not(.ng-convo) .ng-sum { flex: none; gap: 2px; }
+  html.m-app .ng-zone:not(.ng-convo) .ng-sum b { font-size: 22px; font-weight: 700; line-height: 1.2; }
+  html.m-app .ng-zone:not(.ng-convo) .ng-sum small { font-size: 13px; color: var(--ink2); }
+  html.m-app .ng-zone:not(.ng-convo) .ng-meter { height: 3px; border-radius: 3px; }
+  /* lưới chủ đề 2 cột cuộn trong; thẻ phẳng */
+  html:root:root:root.m-app .ng-zone:not(.ng-convo) .ng-sitgrid {
+    flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; align-content: start; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--m-s3, 12px); padding: 2px 0 calc(var(--m-fab, 52px) + var(--m-s4, 16px)); scrollbar-width: none;
+  }
+  html:root:root:root.m-app .ng-chip {
+    min-height: 72px; padding: var(--m-s3, 12px); gap: var(--m-s2, 8px); border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: none;
+  }
+  html:root:root:root.m-app .ng-chip.ok { background: var(--panel); border-color: var(--ok); }
+  html:root:root:root.m-app .ng-chip .ng-ci { width: 36px; height: 36px; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+  html:root:root:root.m-app .ng-chip .ng-ct b { font-size: 15px; font-weight: 600; }
+  html.m-app .ng-chip .cs-bar, html.m-app .ng-chip .ng-cbar { display: none; }
+  html.m-app .ng-chip .ng-cp small, html.m-app .ng-chip .ng-stars { font-size: 13px; }
+  /* người có tiến độ: MỘT thẻ "Tiếp tục hôm nay" gọn (cao ≤ 88px) trên lưới */
+  html.m-app .ng-home { padding: 0 0 var(--m-s3, 12px); background: none; border: 0; }
+  html.m-app .ng-home .wrap { padding: 0; }
+  html.m-app .ng-home h2, html.m-app .ng-home .ng-sub, html.m-app .ng-home .hm-tools { display: none; }
+  html.m-app .ng-home .hm-grid { display: block; margin: 0; }
+  html.m-app .ng-home .hm-grid > * { display: none; }   /* khối đầy đủ nằm ở màn "Tiến độ" (js/home/m-progress.js); trang chủ chỉ giữ dải .mp-strip */
+  html:root:root:root.m-app .ng-zone:not(.ng-convo) .ng-tabs { padding: 3px; gap: 2px; border: 0; border-radius: 12px; background: color-mix(in srgb, var(--ink) 7%, var(--bg)); box-shadow: none; }
+  html:root:root:root.m-app .ng-zone:not(.ng-convo) .ng-tab { border-radius: 10px; box-shadow: none; filter: none; text-shadow: none; }
+  html:root:root:root.m-app .ng-zone:not(.ng-convo) .ng-tab.on { background: var(--accent); background-image: none; color: var(--on-accent); }
+}

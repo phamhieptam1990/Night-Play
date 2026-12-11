@@ -5,7 +5,8 @@
 .ng-lang-ja { --lc: #e5486b; }
 .ng-lang-ko { --lc: #1fa97a; }
 :root:root .ng-langs .ng-lang { display: flex; flex-direction: column; align-items: stretch; --lc-d: color-mix(in srgb, var(--lc) 72%, #000); }
-html[data-theme="dark"] .ng-langs .ng-lang { --lc-d: color-mix(in srgb, var(--lc) 55%, #fff); }
+/* tối: chữ/ô chữ sáng hơn (selector đủ nặng để thắng dòng :root:root phía trên, trước đây bị đè nên chữ tối trên nền tối) */
+:root:root[data-theme="dark"] .ng-langs .ng-lang { --lc-d: color-mix(in srgb, var(--lc) 45%, #fff); }
 :root:root .ng-langs .ng-lang p:not(.ng-cnt) { min-height: 3.2em; margin: 0 0 12px; }
 :root:root .ng-langs .ng-lang .ng-ex { min-height: 56px; display: flex; align-items: center; box-sizing: border-box; margin: 0 0 12px; border-left-color: var(--lc); background: color-mix(in srgb, var(--lc) 9%, var(--panel)); color: var(--lc-d); }
 :root:root .ng-langs .ng-lang .ng-cnt { margin: 0 0 14px; }

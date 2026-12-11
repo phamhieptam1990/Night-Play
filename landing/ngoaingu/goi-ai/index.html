@@ -17,10 +17,26 @@
 <link rel="stylesheet" href="/shared/nightpass-ui.css">
 <link rel="stylesheet" href="/ngoaingu/css/goi-ai.css">
 <link rel="stylesheet" href="/ngoaingu/css/goi-ai-head.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-goiai.css">
 <link rel="stylesheet" href="/ngoaingu/css/card-system.css">
 <link rel="stylesheet" href="/ngoaingu/css/hover-fx.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-tokens.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-tabbar.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-fab.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-fs.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-bar-bottom.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-nav.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-pagebar.css">
 <link rel="stylesheet" href="/ngoaingu/css/persona-theme.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-flat-p4.css">
 <link rel="stylesheet" href="/ngoaingu/css/active-light.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-goiai-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/persona-neon.css">
+<link rel="stylesheet" href="/ngoaingu/css/pn-glass.css">
+<link rel="stylesheet" href="/ngoaingu/css/pn-search.css">
+<link rel="stylesheet" href="/ngoaingu/css/pn-toggle.css">
+<link rel="stylesheet" href="/ngoaingu/css/pn-hero.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-persona-neon.css">
 <script src="/ngoaingu/js/persona-theme.js"></script>
 <script src="/ngoaingu/js/card-bar.js" defer></script>
 </head>
@@ -50,8 +66,9 @@
     <div class="cycle" id="cycle" role="radiogroup"></div>
     <div class="plans" id="plans" role="radiogroup" aria-label="AI"></div>
     <div class="next"><button class="cta" id="next" type="button"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-    <h2 data-t="compareH"></h2>
-    <table id="cmp"></table>
+    <ul class="perks" id="perks" aria-label="Perks"></ul>
+    <details class="cmpd" id="cmpd"><summary><h2 data-t="compareH"></h2></summary>
+    <table id="cmp"></table></details>
   </section>
 
   <section id="s2" class="step" tabindex="-1" aria-label="2" hidden>
@@ -77,5 +94,13 @@
 
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
 <script type="module" src="/ngoaingu/js/pay/pay-main.js"></script>
+<script src="/ngoaingu/js/pay/pay-back.js" defer></script>
+<script src="/ngoaingu/js/m-fs.js" defer></script>
+<script src="/ngoaingu/js/m-pagebar.js" defer></script>
+<script src="/ngoaingu/js/m-nav.js" defer></script>
+<script src="/ngoaingu/js/m-me.js" defer></script>
+<script src="/ngoaingu/js/m-focus.js" defer></script>
+<script src="/ngoaingu/js/m-bar-bottom.js" defer></script>
+<script type="module" src="/ngoaingu/js/m-dict-fs.js"></script>
 </body>
 </html>

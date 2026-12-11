@@ -3,7 +3,7 @@
 <head>
 <script src="/shared/noframe.js"></script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Fun Languages: learn English, Japanese and Korean in your browser</title>
 <meta name="description" content="Pick English, Japanese or Korean and practice short lines for everyday situations right in your browser. No app, no account.">
 <link rel="canonical" href="https://nightplay.vn/en/ngoaingu/">
@@ -23,11 +23,13 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/shared/fonts.css">
 <link rel="stylesheet" href="/shared/theme.css">
 <link rel="stylesheet" href="/lp/landing.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-tokens.css">
 <link rel="stylesheet" href="/ngoaingu/css/ngoaingu.css">
 <link rel="stylesheet" href="/ngoaingu/css/nav-icons.css">
 <link rel="stylesheet" href="/ngoaingu/css/loader.css">
 <link rel="stylesheet" href="/ngoaingu/css/learn.css">
 <link rel="stylesheet" href="/ngoaingu/css/chat.css">
+<link rel="stylesheet" href="/ngoaingu/css/chat-fb.css">
 <link rel="stylesheet" href="/ngoaingu/css/feedback.css">
 <link rel="stylesheet" href="/ngoaingu/css/polish.css">
 <link rel="stylesheet" href="/ngoaingu/css/polish-hero.css">
@@ -38,10 +40,12 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/ngoaingu/css/dark.css">
 <link rel="stylesheet" href="/ngoaingu/css/hover.css">
 <link rel="stylesheet" href="/ngoaingu/css/retention.css">
+<link rel="stylesheet" href="/ngoaingu/css/week-card.css">
 <link rel="stylesheet" href="/ngoaingu/css/remind.css">
 <link rel="stylesheet" href="/ngoaingu/css/home.css">
 <link rel="stylesheet" href="/ngoaingu/css/rp-mem.css">
 <link rel="stylesheet" href="/ngoaingu/css/rp-plan.css">
+<link rel="stylesheet" href="/ngoaingu/css/rp-glass.css">
 <link rel="stylesheet" href="/ngoaingu/css/rp-end.css">
 <link rel="stylesheet" href="/ngoaingu/css/daily.css">
 <link rel="stylesheet" href="/ngoaingu/css/light-cards.css">
@@ -49,14 +53,54 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/ngoaingu/css/card-system.css">
 <link rel="stylesheet" href="/ngoaingu/css/lang-cards.css">
 <link rel="stylesheet" href="/ngoaingu/css/hover-fx.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-base.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-header.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-fab.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-tabbar.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-pagebar.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-lang.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-pop.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-loader.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-fs-bar-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-bar-bottom.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-menu-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-menu-ic-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-menu-rp-v3.css">
 <link rel="stylesheet" href="/ngoaingu/css/persona-theme.css">
+<link rel="stylesheet" href="/ngoaingu/css/tab-active.css">
 <link rel="stylesheet" href="/ngoaingu/css/xp-tree.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-home.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-home-cards.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-home-progress.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-home-app.css">
 <script src="/ngoaingu/js/persona-theme.js"></script>
 <link rel="stylesheet" href="/ngoaingu/css/font-size.css">
 <script src="/ngoaingu/js/font-size.js"></script>
 <link rel="stylesheet" href="/ngoaingu/css/age-mode.css">
 <script src="/ngoaingu/js/age-mode.js"></script>
 <script src="/ngoaingu/js/card-bar.js" defer></script>
+<link rel="stylesheet" href="/ngoaingu/css/m-fs.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-app.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-nav.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-flat.css">
+<script src="/ngoaingu/js/m-fs.js" defer></script>
+<script src="/ngoaingu/js/m-app.js" defer></script>
+<script src="/ngoaingu/js/m-pagebar.js" defer></script>
+<script src="/ngoaingu/js/m-lang.js" defer></script>
+<script src="/ngoaingu/js/m-nav.js" defer></script>
+<script src="/ngoaingu/js/m-me.js" defer></script>
+<script src="/ngoaingu/js/m-focus.js" defer></script>
+<script src="/ngoaingu/js/m-bar-bottom.js" defer></script>
+<script type="module" src="/ngoaingu/js/m-dict-fs.js"></script>
+<link rel="stylesheet" href="/ngoaingu/css/m-lesson-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-progress-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/persona-neon.css">
+<link rel="stylesheet" href="/ngoaingu/css/pn-glass.css">
+<link rel="stylesheet" href="/ngoaingu/css/pn-search.css">
+<link rel="stylesheet" href="/ngoaingu/css/pn-toggle.css">
+<link rel="stylesheet" href="/ngoaingu/css/pn-hero.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-persona-neon.css">
+<script src="/ngoaingu/js/persona-hero.js" defer></script>
 <meta property="og:image" content="https://nightplay.vn/ngoaingu/assets/og/og-en.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Fun Languages">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Fun Languages: learn English, Japanese and Korean in your browser"><meta name="twitter:description" content="Pick English, Japanese or Korean and practice short lines for everyday situations right in your browser. No app, no account."><meta name="twitter:image" content="https://nightplay.vn/ngoaingu/assets/og/og-en.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","EducationalOrganization"],"@id":"https://nightplay.vn/#ngoaingu-org","name":"Fun Languages","description":"Play Hub (nightplay.vn) is an online learning and play platform that runs in the browser: short ad-free games, Học Vui for primary school students, and Language Learning for English, Japanese and Korean with vocabulary lookup, listening practice, real-speaker pronunciation clips and an AI speaking teacher. Free to try, no account needed.","parentOrganization":{"@id":"https://nightplay.vn/#org"},"url":"https://nightplay.vn/en/ngoaingu/","logo":"https://nightplay.vn/ngoaingu/assets/mascot.svg","email":"support@nightplay.vn"},{"@type":"WebSite","@id":"https://nightplay.vn/en/ngoaingu/#site","url":"https://nightplay.vn/en/ngoaingu/","name":"Fun Languages","inLanguage":"en","publisher":{"@id":"https://nightplay.vn/#ngoaingu-org"}},{"@type":"WebPage","@id":"https://nightplay.vn/en/ngoaingu/#page","url":"https://nightplay.vn/en/ngoaingu/","name":"Fun Languages: learn English, Japanese and Korean in your browser","description":"Pick English, Japanese or Korean and practice short lines for everyday situations right in your browser. No app, no account.","inLanguage":"en","isPartOf":{"@id":"https://nightplay.vn/en/ngoaingu/#site"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://nightplay.vn/ngoaingu/assets/og/og-en.png","width":1200,"height":630}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Fun Languages","item":"https://nightplay.vn/en/ngoaingu/"}]},{"@type":"WebApplication","name":"Fun Languages","url":"https://nightplay.vn/en/ngoaingu/","description":"Pick English, Japanese or Korean and practice short lines for everyday situations right in your browser. No app, no account.","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":["en","ja","ko","vi"],"offers":{"@type":"Offer","price":"0","priceCurrency":"VND","availability":"https://schema.org/InStock"},"publisher":{"@id":"https://nightplay.vn/#ngoaingu-org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need to install an app?","acceptedAnswer":{"@type":"Answer","text":"No. Open the page and start; it works on phones and computers."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"The practice area is open to try, no account needed. Any future policy will be stated here."}},{"@type":"Question","name":"How does the microphone work?","acceptedAnswer":{"@type":"Answer","text":"Press speak, allow the microphone when the browser asks, and it stops when you finish. No microphone? Type instead."}},{"@type":"Question","name":"Why can't I hear Japanese or Korean?","acceptedAnswer":{"@type":"Answer","text":"Your device needs a matching voice. On a phone, add the voice in speech settings; without it you can still practice by typing."}}]}]}</script>
@@ -75,6 +119,8 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
  </div>
 </header>
 <main id="main">
+<div class="m-panels" data-key="home">
+<div class="m-panel" id="luyen" data-title="Practice">
 <section class="hero ng-hero" id="top">
  <div class="wrap ng-hero-in">
   <div class="ng-hero-txt">
@@ -84,15 +130,16 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
    </div>
    <h1>Open the page, pick a language, say your first line.</h1>
    <p class="lead">English, Japanese, Korean: practice short lines for everyday situations right in your browser. No app, no account.</p>
-   <p class="lead" style="font-size:.95em;opacity:.85">Fun Languages is part of Play Hub (nightplay.vn): practise English, Japanese and Korean with vocabulary lookup, listening, real-speaker pronunciation clips and an AI speaking teacher. Free to try, no account needed.</p>
+   <p class="lead ng-about">Fun Languages is part of Play Hub (nightplay.vn): practise English, Japanese and Korean with vocabulary lookup, listening, real-speaker pronunciation clips and an AI speaking teacher. Free to try, no account needed.</p>
    <div class="ng-cta"><a class="btn big" href="/en/ngoaingu/try/">Learn with AI</a><a class="btn ghost" href="/en/ngoaingu/learn/">Open the learning hub</a></div>
    <ul class="ng-points"><li><img src="/ngoaingu/assets/icons/check.svg" width="22" height="22" alt="">Runs right on the web</li><li><img src="/ngoaingu/assets/icons/check.svg" width="22" height="22" alt="">Speak or type, either works</li><li><img src="/ngoaingu/assets/icons/check.svg" width="22" height="22" alt="">Progress stays on your device</li></ul>
   </div>
-  <div class="ng-zone" id="hoc" role="region" aria-label="Practice area"><div class="ng-loader" role="status"><img src="/ngoaingu/assets/mascot.svg" width="76" height="76" alt=""><span>Loading…</span><span class="dots"><i></i><i></i><i></i></span></div><noscript>JavaScript is needed for the practice area.</noscript></div>
+  <div class="ng-zone" id="hoc" role="region" aria-label="Practice area"><div class="ng-loader" role="status"><span class="ld-stage"><img src="/ngoaingu/assets/mascot.svg" width="76" height="76" alt=""></span><span>Loading…</span><span class="dots"><i></i><i></i><i></i></span></div><noscript>JavaScript is needed for the practice area.</noscript></div>
  </div>
 </section>
 <section class="sec alt ng-home" id="home" data-plan="/en/ngoaingu/plans/" data-vocab="/en/ngoaingu/vocab/" data-sit="/en/ngoaingu/situations/" hidden><div class="wrap"></div></section>
-<section class="sec" id="ngonngu"><div class="wrap">
+</div>
+<section class="sec m-panel" id="ngonngu" data-title="Languages"><div class="wrap">
  <h2>Three languages, three paths</h2><p class="center ng-sub">Each language has its own set of lessons, written the way people actually talk day to day.</p>
  <div class="ng-langs">
   <article class="ng-lang ng-lang-en"><span class="ng-glyph" aria-hidden="true">A</span><h3>English</h3><p>Daily talk, work, travel</p><q class="ng-ex">Could I get the check, please?</q><p class="ng-cnt" data-count="en">10 situation lessons</p><button class="btn sm" type="button" data-pick-lang="en">Study English</button></article>
@@ -100,7 +147,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
   <article class="ng-lang ng-lang-ko"><span class="ng-glyph" aria-hidden="true">한</span><h3>Korean</h3><p>Starter level, 해요 style, with Latin romanization</p><q class="ng-ex" lang="ko">계산서 좀 주세요.</q><p class="ng-cnt" data-count="ko">10 situation lessons</p><button class="btn sm" type="button" data-pick-lang="ko">Study Korean</button></article>
  </div>
 </div></section>
-<section class="sec alt" id="tinhhuong"><div class="wrap">
+<section class="sec alt m-panel" id="tinhhuong" data-title="Situations"><div class="wrap">
  <h2>Learn by situation</h2><p class="center ng-sub">Pick the place where you are about to speak up; the lesson opens in the practice area above.</p>
  <div class="ng-sits">
   <button class="ng-sit" type="button" data-pick-sit="food"><img class="ng-sit-ic" src="/ngoaingu/assets/icons/food.svg" width="48" height="48" alt=""><b>Ordering food</b><span>Sit down, ask for the menu, order, pay</span></button>
@@ -111,7 +158,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
   <button class="ng-sit" type="button" data-pick-sit="shopping"><img class="ng-sit-ic" src="/ngoaingu/assets/icons/shopping.svg" width="48" height="48" alt=""><b>Shopping</b><span>Ask the price, try things on, gentle haggling</span></button>
  </div>
 </div></section>
-<section class="sec" id="lotrinh"><div class="wrap">
+<section class="sec m-panel" id="lotrinh" data-title="Plans"><div class="wrap">
  <h2>7 and 30 day plans</h2><p class="center ng-sub">For English, Japanese and Korean. 5 steps a day: short sentences, building, fill-ins, role-play, speaking task.</p>
  <div class="ng-plans">
   <a class="ng-plancard" href="/en/ngoaingu/plans/#7-1"><img src="/ngoaingu/assets/icons/greet.svg" width="56" height="56" alt=""><b>7-day survival</b><span>Greetings, numbers and prices, ordering, directions, shopping, hotel, asking for help.</span></a>
@@ -120,10 +167,10 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
  </div>
  <p class="center"><a class="btn big" href="/en/ngoaingu/plans/">See the plans</a> <a class="btn ghost" href="/en/ngoaingu/situations/">Open the situation library</a></p>
 </div></section>
-<section class="sec alt" id="tuvung"><div class="wrap">
+<section class="sec alt m-panel" id="tuvung" data-title="Vocab"><div class="wrap">
  <h2>Vocabulary</h2><p class="center ng-sub">Look up tens of thousands of English, Japanese and Korean words; browse topics, listen, practice and review with flashcards.</p>
  <div class="ng-vt">
-  <form class="ng-vform" action="/en/ngoaingu/vocab/" method="get" role="search"><input name="q" type="search" placeholder="Type a word: English, 日本語, 한국어 or Vietnamese" aria-label="Type a word: English, 日本語, 한국어 or Vietnamese" autocomplete="off"><button class="btn" type="submit">Look up</button></form>
+  <form class="ng-vform" action="/en/ngoaingu/vocab/" method="get" role="search"><input name="q" type="search" placeholder="Type a word" aria-label="Type a word: English, 日本語, 한국어 or Vietnamese" autocomplete="off"><button class="btn" type="submit">Look up</button></form>
   <p class="ng-vtry"><span>Try:</span><a href="/en/ngoaingu/vocab/?q=bread">bread</a><a href="/en/ngoaingu/vocab/?q=%E9%A3%9F%E3%81%B9%E3%82%8B" lang="ja">食べる</a><a href="/en/ngoaingu/vocab/?q=%EB%A8%B9%EB%8B%A4" lang="ko">먹다</a><a href="/en/ngoaingu/vocab/?q=b%C3%A1nh%20m%C3%AC" lang="vi">bánh mì</a></p>
   <ul class="ng-vf">
    <li><img src="/ngoaingu/assets/icons/food.svg" width="56" height="56" alt=""><b>24 topics</b><span>Words with English, Japanese and Korean forms, meaning and examples</span></li>
@@ -133,6 +180,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
   <p class="center"><a class="btn big" href="/en/ngoaingu/vocab/">Open the vocabulary page</a></p>
  </div>
 </div></section>
+<div class="m-panel m-more" id="timhieu" data-title="More">
 <section class="sec" id="cach"><div class="wrap">
  <h2>How practice works</h2>
  <ol class="steps"><li>Pick a language: English, Japanese or Korean.</li><li>Pick a situation, then read or hear the other person's line.</li><li>Answer by voice or by typing.</li><li>See an estimated score and tips, hear the model line, then retry or move on.</li></ol>
@@ -168,6 +216,8 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <section class="sec endcta center" id="cuoi"><div class="wrap">
  <h2>Try one line right now</h2><p>It takes under a minute, no sign-up.</p><p><a class="btn big" href="/en/ngoaingu/try/">Open the practice area</a></p>
 </div></section>
+</div>
+</div>
 </main>
 <footer class="foot">
  <div class="wrap"><div class="fcols">
@@ -176,6 +226,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
   <div class="fr"><nav class="flinks" aria-label="Footer"><a href="/">Play Hub</a><a href="/voice.html">Voice</a><a href="/ngoaingu/goi-ai/?lang=en">AI Plan</a><a href="/en/ngoaingu/sources/">Data sources</a><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms of use</a><a href="mailto:support@nightplay.vn">Contact: support@nightplay.vn</a></nav></div>
  </div></div>
 </footer>
+<script src="/ngoaingu/js/home/m-fold.js" defer></script>
 <script src="/shared/tts.js"></script>
 <script src="/ngoaingu/js/theme-lang.js"></script>
 <script type="module" src="/ngoaingu/js/main.js"></script>

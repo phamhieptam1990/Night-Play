@@ -42,15 +42,33 @@ export function today(c) {
     const done = Store.stepsDone(Store.getDay(lang, plan, n)),
       b = el("button", "ng-btn go pk-go", done ? t("k.cont", { n, r: 5 - done }) : t("k.start", { n }));
     b.type = "button";
+    const parts = b.textContent.split(" · ");   /* "Tiếp tục ngày 1 · còn 3/5 bước": 2 dòng có chủ đích (dòng nhỏ = số bước) */
+    if (parts.length === 2) { b.textContent = ""; b.append(el("span", "pk-go-t", parts[0]), el("small", "pk-go-s", parts[1])); }
     b.onclick = () => {
       go(n);
       setTimeout(() => scrollToTodo(root, lang, plan, n), 60);
     };
-    left.append(b, el("p", "pk-est", t("k.est", { m: done ? 5 : 8 })));
+    const sd = Store.getDay(lang, plan, n).st, ul = el("ul", "pk-steps"); /* mobile: 5 việc của ngày hiện ngay trong thẻ Hôm nay */
+    ["s", "b", "f", "r", "k"].forEach((k, i) => {
+      const li = el("li", sd[k] ? "on" : "");
+      li.append(el("i", "", sd[k] ? "✓" : String(i + 1)), el("span", "", t("p.s" + (i + 1))));
+      li.dataset.k = k;   // mobile: bấm một việc = mở ngày đó tại đúng bước
+      li.tabIndex = 0;
+      li.setAttribute("role", "button");
+      li.onclick = li.onkeydown = (e) => {
+        if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
+        go(n);
+        setTimeout(() => (document.querySelector('.m-fs [data-step="' + k + '"]') || root.querySelector('[data-step="' + k + '"]') || root)
+          .scrollIntoView({ behavior: "smooth", block: "start" }), 120);   // mobile: ngày mở trong mFs nên tìm cả ngoài root
+      };
+      ul.appendChild(li);
+    });
+    left.append(ul, b, el("p", "pk-est", t("k.est", { m: done ? 5 : 8 })));
     if (!si.doneToday) {
       const q = el("button", "ng-btn pk-quick", t("k.quick"));
       q.type = "button";
       q.title = t("k.quickHint");
+      q.setAttribute("aria-label", t("k.quick"));
       q.onclick = () => {
         go(n);
         setTimeout(() => (root.querySelector('[data-step="s"]') || root).scrollIntoView({ behavior: "smooth", block: "start" }), 60);

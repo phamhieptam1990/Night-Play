@@ -107,7 +107,7 @@ function levelMap(S, lv) {
     b.type = "button";
     b.disabled = !ready;
     b.setAttribute("aria-current", String(L === level));
-    b.append(el("b", "", L), el("small", "", ready ? t("c.nUnits", { n: e.units || 0 }) : t("c.soon")));
+    b.append(el("b", "", L), el("small", ready ? "cs-lvn" : "", ready ? t("c.nUnits", { n: e.units || 0 }) : t("c.soon")));
     if (ready && L === level && course) {
       const bar = el("i", "cs-lvbar");
       bar.style.setProperty("--p", Store.levelPct(course, S.kid) + "%");

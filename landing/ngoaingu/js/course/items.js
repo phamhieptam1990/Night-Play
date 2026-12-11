@@ -96,7 +96,14 @@ export function renderItem(item, ctx) {
     paint();
   } else {
     /* fill hoặc listen không có choices: gõ đáp án; fill có choices thì chạm chọn từ */
-    if (kind === "fill" && item.t) head.append(el("p", "cs-target cs-gap", item.t.replace("___", "＿＿＿")));
+    /* câu có chỗ trống: từ đang gõ/chọn hiện NGAY trong chỗ trống (gạch chân), chưa có thì ＿＿＿ */
+    let paintGap = () => {};
+    if (kind === "fill" && item.t) {
+      const gp = el("p", "cs-target cs-gap"), parts = item.t.split("___"), slot = el("span", "cs-slot", "＿＿＿");
+      gp.append(parts[0], slot, parts.slice(1).join("___"));
+      paintGap = (v) => { const w = String(v || "").trim(); slot.textContent = w || "＿＿＿"; slot.classList.toggle("on", !!w); };
+      head.append(gp);
+    }
     if (item.choices && item.choices.length) {
       const list = el("div", "cs-choices cs-inline");
       let sel = -1;
@@ -107,6 +114,7 @@ export function renderItem(item, ctx) {
           if (locked) return;
           sel = i;
           list.querySelectorAll(".cs-choice").forEach((x, j) => x.classList.toggle("on", j === i));
+          paintGap(item.choices[i]);
           arm(true);
         };
         list.append(b);
@@ -122,7 +130,7 @@ export function renderItem(item, ctx) {
       inp.spellcheck = false;
       inp.placeholder = t("c.typeAnswer");
       inp.setAttribute("aria-label", t("c.typeAnswer"));
-      inp.oninput = () => arm(inp.value.trim().length > 0);
+      inp.oninput = () => (paintGap(inp.value), arm(inp.value.trim().length > 0));
       inp.addEventListener("keydown", (e) => {
         if (e.key === "Enter" && !checkBtn.disabled && !e.isComposing) checkBtn.click();   // không dùng onkeydown trả về false: nó chặn mọi phím
       });
@@ -133,7 +141,7 @@ export function renderItem(item, ctx) {
   }
   const foot = el("div", "cs-foot");
   foot.append(checkBtn);
-  box.append(fb, foot);
+  box.append(foot, fb);   // nút cố định ngay dưới đáp án; thông báo đúng/sai hiện BÊN DƯỚI nút (nút không bị đẩy xuống khi có thông báo)
   return box;
 }
 function chip(w, on) {

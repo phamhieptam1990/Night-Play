@@ -1,3 +1,4 @@
+@import url("foot-frame.css");
 /* Nút menu chân trang (js/foot-menu.js): MỌI cỡ màn hình — liên kết chân trang gom vào một nút ⋯ cho gọn */
 .foot .wrap {
   position: relative;

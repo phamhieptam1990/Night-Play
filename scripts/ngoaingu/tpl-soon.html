@@ -38,6 +38,9 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/ngoaingu/css/card-system.css">
 <link rel="stylesheet" href="/ngoaingu/css/hover-fx.css">
 <link rel="stylesheet" href="/ngoaingu/css/persona-theme.css">
+<link rel="stylesheet" href="/ngoaingu/css/tab-active.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-static.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-static2.css">
 <script src="/ngoaingu/js/persona-theme.js"></script>
 <link rel="stylesheet" href="/ngoaingu/css/font-size.css">
 <script src="/ngoaingu/js/font-size.js"></script>
@@ -59,14 +62,16 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
  </div>
 </header>
 <main id="main">
+<div class="m-panels" data-key="soon"><div class="m-panel" data-title="{{soon.tag}}">
 <section class="soon-hero"><div class="wrap narrow soon-in">
  <img src="/ngoaingu/assets/mascot.svg" width="132" height="132" alt="">
  <p class="soon-tag">{{soon.tag}}</p>
  <h1>{{soon.h1}}</h1>
  <p class="lead">{{soon.lead}}</p>
- <div class="ng-cta"><a class="btn big" href="{{sit_path}}">{{soon.try}}</a><a class="btn ghost" href="{{plan_path}}">{{nav.plan}}</a><a class="btn ghost" href="{{vocab_path}}">{{nav.vocab}}</a></div>
+ <div class="ng-cta"><a class="btn big" href="{{sit_path}}">{{soon.try}}</a><a class="btn ghost m-tile m-t1" href="{{plan_path}}"><svg class="m-ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V9M12 20V4M19 20v-8"/></svg><span>{{nav.plan}}</span></a><a class="btn ghost m-tile m-t2" href="{{vocab_path}}"><svg class="m-ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a3 3 0 013 3v12a2 2 0 00-2-2H4zM20 5h-6a3 3 0 00-3 3v12a2 2 0 012-2h7z"/></svg><span>{{nav.vocab}}</span></a></div>
  <p class="soon-note">{{soon.note}} <a href="mailto:support@nightplay.vn?subject=Hoc%20Vui%20Ngoai%20Ngu">support@nightplay.vn</a></p>
 </div></section>
+</div></div>
 </main>
 <footer class="foot">
  <div class="wrap"><div class="fcols">

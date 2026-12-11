@@ -1,4 +1,6 @@
 /* Mục Từ vựng (điều phối): ô tìm kiếm + bộ lọc EN/JA/KO + thanh tab/điều hướng. Màn hình con: vocab-search/results/topics/note.js. */
+import { watchTabsFade } from "./tabs-fade.js";
+import { initFsDetail } from "./fs-detail.js";
 import * as Dict from "./dict.js";
 import * as NB from "./notebook.js";
 import { createSearch } from "./vocab-search.js";
@@ -27,7 +29,8 @@ export async function mountVocab(root, T, ui, opts) {
   const topics = await Dict.loadTopics();
   const S = { filter: "all", tab: "topics", topic: null, q: "", sug: [], act: -1, slang: "en", tview: "slide", sidx: 0 };
   try {
-    S.tview = localStorage.getItem("ng-tview") === "grid" ? "grid" : "slide";
+    const tv = localStorage.getItem("ng-tview");
+    S.tview = tv === "grid" || tv === "compact" ? tv : "slide";
   } catch (e) {}
   const ctx = {
     t,
@@ -53,6 +56,8 @@ export async function mountVocab(root, T, ui, opts) {
     tabs.classList.add("vp-nav");
     tabs.removeAttribute("role");
     opts.sideHost.appendChild(tabs);
+    watchTabsFade(tabs);
+    initFsDetail(C);
     root.append(view);
   } else root.append(box, chips, tabs, view);
   const levelLabel = (k) => (k === "jlpt" || k === "topik" ? packTitle(k, ui) : cefrTx(ui)[k]);

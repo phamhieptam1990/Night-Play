@@ -1,0 +1,36 @@
+/* Menu ☰ mobile (≤599px, js/m-menu.js): nhóm 1 = điều hướng (hàng 48px, icon riêng từng mục); nhóm 2 = hàng 5 nút CÀI ĐẶT icon tròn 44px + nhãn 11px; cuối = chân trang 12px.
+   Mở menu thì ẩn nút nổi linh vật. Màu chỉ dùng biến theme/persona. */
+@media (max-width: 599px) {
+  html:has(.top .ng-links.open) #m-dict-btn { display: none; }
+  .top .ng-links.m-menu .ng-mi:not(.ng-mi-pt) { display: none !important; }   /* dòng gốc đã chuyển vào hàng cài đặt */
+  .top .ng-links.open a { min-height: 48px; }
+  /* icon riêng đúng nghĩa cho từng mục (bộ icon assets/icons) */
+  .top .ng-links.open a[href$="/hoc/"], .top .ng-links.open a[href$="/learn/"] { --i: url(/ngoaingu/assets/icons/school.svg); }
+  .top .ng-links.open a[href="/ngoaingu/"], .top .ng-links.open a[href="/en/ngoaingu/"] { --i: url(/ngoaingu/assets/icons/mic.svg); }
+  .top .ng-links.open a[href*="lo-trinh"], .top .ng-links.open a[href*="/plans/"] { --i: url(/ngoaingu/assets/icons/directions.svg); }
+  .top .ng-links.open a[href*="tinh-huong"], .top .ng-links.open a[href*="/situations/"] { --i: url(/ngoaingu/assets/icons/smalltalk.svg); }
+  .m-set { order: 20; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; margin-top: 6px; padding: 8px 0 4px; border-top: 1px solid var(--line); }
+  .m-set-b { all: unset; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 2px 0; min-height: 66px; cursor: pointer; color: var(--ink2); font: 600 11px/1.15 var(--font, inherit); text-align: center; }
+  .m-set-ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+  .m-set-ic svg { width: 22px; height: 22px; }
+  .m-set-b:active .m-set-ic { background: color-mix(in srgb, var(--accent) 26%, transparent); }
+  .m-set-b:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 10px; }
+  .m-set-l { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* nút hiện THEME SẼ ĐỔI TỚI: đang sáng → trăng + "Tối"; đang tối → mặt trời + "Sáng" */
+  .m-sun, .m-l-a { display: none; }
+  html[data-theme="dark"] .m-sun, html[data-theme="dark"] .m-l-a { display: inline; }
+  html[data-theme="dark"] .m-moon, html[data-theme="dark"] .m-l-b { display: none; }
+  .top .ng-links.open .m-menu-foot { order: 30; display: flex; flex-wrap: wrap; align-items: center; gap: 0; margin-top: 4px; padding: 6px var(--m-s2, 8px) 2px; border-top: 1px solid var(--line); }
+  .top .ng-links.open .m-menu-foot a.m-fl { gap: 0; display: inline-flex; width: auto; min-height: 32px; padding: 0; border: 0; background: none; font: 500 13px/1.3 var(--font, inherit); color: var(--muted); text-decoration: none; }
+  .top .ng-links.open .m-menu-foot a.m-fl[href*="goi-ai"] { display: none; }
+  .top .ng-links.open .m-menu-foot a.m-fl::before { display: none; }
+  .top .ng-links.open .m-menu-foot a.m-fl:not(:last-of-type)::after { content: "·"; margin: 0 6px; }
+  .top .ng-links.open .m-menu-foot a.m-fl + a.m-fl { border-top: 0; }
+  .m-menu-end { flex: 1 0 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--m-s3, 12px); }
+  .m-menu-end small { flex: 1; min-width: 0; padding: 2px; }
+  .top .ng-links.open .m-menu-end a { display: inline-flex; width: auto; min-height: 0; padding: 0; border: 0; }
+  .top .ng-links.open .m-menu-end a::before { display: none; }
+  .m-menu-end img { height: 28px; width: auto; display: block; }
+  .m-menu-foot small { flex: 1 0 100%; padding: 2px; font-size: 12px; color: var(--muted); }
+}
+}

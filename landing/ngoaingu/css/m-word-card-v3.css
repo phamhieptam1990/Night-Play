@@ -1,0 +1,71 @@
+/* Thẻ từ trong màn chủ đề (Từ vựng → chủ đề, .m-fs, ≤600px) — phong cách thẻ học v3 (docs/MOBILE-STYLE-V3.md). Nạp CUỐI (tpl-vocab.html m-last), đè m-vocab-card.css.
+   Thẻ cao THEO NỘI DUNG, khoảng cách bên trong cố định và chặt (đọc liền một khối, mắt không phải nhảy xa); màn cao thì thẻ nằm giữa,
+   chỗ thừa ra NGOÀI thẻ (trên/dưới) — KHÔNG giãn hàng bên trong (đã thử: từ/nghĩa/nút cách xa nhau, mỏi mắt).
+   Đầu thẻ nền nhạt: từ to giữa · phiên âm + loại từ · 🔊 lớn; ♡ góc phải. Dưới: nghĩa · ví dụ căn giữa · JA/KO · 4 nút có vạch trên.
+   ‹ thanh tiến độ › thành một hàng dưới thẻ (không nổi đè mép thẻ). Hai nút đáy: Ôn nhanh rộng hơn chút.
+   Hàng lưới đặt cứng (grid-row) để dải nền đầu thẻ (::before) phủ đúng hàng 1–3. */
+@media (max-width: 600px) {
+  :root:root:root:root:root .m-fs .vs-view .vs-slide { justify-content: center; padding: 34px 14px 4px; }
+  :root:root:root:root:root .m-fs .vs-view .vs-slide .vc { flex: 0 1 auto; height: auto; min-height: 0; max-height: 100%; row-gap: 0; padding: 10px 18px 4px;
+    grid-template-rows: repeat(15, auto); align-items: start; align-content: stretch; }
+  :root:root:root:root:root .m-fs .vs-view .vs-slide .vc::before { content: ""; display: block; position: static; width: auto; height: auto; inset: auto; opacity: 1; grid-row: 1 / 4; grid-column: 1 / -1; align-self: stretch; margin: -10px -18px 0; border-radius: 23px 23px 0 0;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 13%, transparent), color-mix(in srgb, var(--accent) 5%, transparent)); }
+  /* đầu thẻ */
+  :root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-w { grid-row: 1; grid-column: 1 / -1; justify-self: center; align-self: end; max-width: 100%; margin: 22px 0 4px; text-align: center;
+    font-size: clamp(34px, 11vw, 52px); }
+  :root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-head .vc-r { grid-row: 2; grid-column: 1 / 31; justify-self: end; margin: 0 5px 0 0; font-size: 16px; }
+  :root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-head .vc-pos { grid-row: 2; grid-column: 31 / -1; justify-self: start; margin: 0 0 0 5px; background: var(--panel); }
+  :root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-head:has(.vc-r[hidden], .vc-r:empty) .vc-pos { grid-column: 1 / -1; justify-self: center; margin: 0; }
+  :root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-head .vc-round.hear { grid-row: 3; grid-column: 1 / -1; justify-self: center; align-self: start; width: 60px; height: 60px;
+    margin: 14px 0 18px; box-shadow: 0 10px 22px -10px var(--accent); }
+  :root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-head .vc-round.hear .ic { width: 26px; height: 26px; }
+  :root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-round.save { position: absolute; grid-area: auto; order: 0; top: 10px; right: 10px; left: auto; width: 40px; height: 40px; min-height: 40px;
+    border-color: transparent; background: color-mix(in srgb, var(--panel) 75%, transparent); }
+  /* nghĩa + ví dụ */
+  :root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-m { grid-row: 4; margin: 16px 0 0; text-align: center; font-size: 26px; }
+  :root:root:root:root:root .m-fs .vs-view .vs-slide .vc :is(.vc-gl, .vc-auto) { grid-row: 5; margin: 4px 0 0; text-align: center; }
+  :root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-forms { grid-row: 6; margin: 10px 0 0; }
+  :root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-ex { grid-row: 7; margin: 6px 4px 0; padding: 0; border: 0; text-align: center; font-size: 16px; line-height: 1.35;
+    color: color-mix(in srgb, var(--ink) 80%, transparent); }
+  :root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-more-box { grid-row: 8; }
+  :root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-trs { grid-row: 9; margin: 16px 0 0; }
+  /* 4 nút ở đáy thẻ, vạch mảnh phía trên */
+  :root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc :is(.vc-write, .vc-mic, .vc-round.vc-more, .vc-real-a) { grid-row: 11; height: 58px; margin: 16px 0 0;
+    border-top: 1px solid var(--line); border-radius: 0; }
+  :root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-wbox { grid-row: 12; } :root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-meter { grid-row: 13; }
+  :root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-note { grid-row: 14; } :root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-exm { grid-row: 15; }
+  /* ‹ tiến độ › : một hàng dưới thẻ */
+  /* thẻ + hàng ‹ tiến độ › là MỘT cụm nằm giữa vùng trống (thanh đi liền dưới thẻ, không bị bỏ xa ở đáy) */
+  :root:root:root:root:root .m-fs .vs-view .vs-slider { gap: 0; justify-content: center; }
+  :root:root:root:root:root .m-fs .vs-view .vs-track { flex: 0 1 auto; min-height: 0; }
+  :root:root:root:root:root:root .m-fs .vs-view .vs-track > .vs-slide { height: auto; max-height: 100%; }
+  :root:root:root:root:root .m-fs .vs-view .vs-sbar { position: static; flex: none; display: flex; align-items: center; gap: 12px; height: 44px; margin: 0; padding: 0 14px; }
+  :root:root:root:root:root .m-fs .vs-view .vs-sbar .vs-snav { position: static; transform: none; flex: none; width: 40px; height: 40px; background: var(--panel); box-shadow: none; }
+  :root:root:root:root:root .m-fs .vs-view .vs-smid { flex: 1; min-width: 0; display: block; }
+  :root:root:root:root:root .m-fs .vs-view .vs-smid .vs-prog { position: static; display: block; height: 6px; margin: 0; border-radius: 99px; overflow: hidden;
+    background: color-mix(in srgb, var(--ink) 10%, transparent); }
+  :root:root:root:root:root .m-fs .vs-view .vs-smid .vs-prog i { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
+  /* hai nút đáy: Ôn nhanh (chữ dài hơn) rộng hơn chút để không xuống dòng */
+  :root:root:root:root:root .m-fs .vs-view .vs-head:has(> .ng-btn) { gap: 10px; margin: 8px 14px 0; }
+  :root:root:root:root:root .m-fs .vs-view .vs-head > .ng-btn { flex: 1 1 0; min-width: 0; justify-content: center; gap: 6px; padding: 0 8px; font-size: 14px; letter-spacing: -0.01em; line-height: 1.15; white-space: normal; text-align: center; }
+  :root:root:root:root:root:root .m-fs .vs-view .vs-head > .ng-btn:not(.go) { flex-grow: 1.45; }
+}
+@media (max-width: 600px) and (max-height: 640px) {
+  :root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-w { margin-top: 14px; font-size: clamp(30px, 10vw, 42px); }
+  :root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-head .vc-round.hear { width: 52px; height: 52px; margin: 10px 0 12px; }
+  :root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-m { margin-top: 12px; font-size: 23px; }
+  :root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-trs { margin-top: 12px; }
+  :root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc :is(.vc-write, .vc-mic, .vc-round.vc-more, .vc-real-a) { height: 52px; margin-top: 8px; }
+  :root:root:root:root:root .m-fs .vs-view .vs-sbar { height: 40px; }
+}
+@media (max-width: 600px) and (min-height: 700px) {
+  :root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-w { font-size: clamp(40px, 13vw, 60px); }
+  :root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-head .vc-r { font-size: 18px; }
+  :root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-head .vc-round.hear { width: 68px; height: 68px; margin: 20px 0 24px; }
+  :root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-m { margin-top: 22px; font-size: 30px; }
+  :root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-ex { margin-top: 14px; font-size: 18px; }
+  :root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-trs { margin-top: 22px; }
+  :root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-tile { padding-top: 10px; padding-bottom: 10px; }
+  :root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-tile b { font-size: 22px; }
+  :root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc :is(.vc-write, .vc-mic, .vc-round.vc-more, .vc-real-a) { height: 64px; }
+}

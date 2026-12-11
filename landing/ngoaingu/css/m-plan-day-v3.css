@@ -1,0 +1,56 @@
+/* Màn MỘT NGÀY của Lộ trình trên mobile (mở trong mFs) — thiết kế v3: thanh 5 bước dính trên (js/plan/day-nav.js), mỗi bước một thẻ
+   rõ ràng dễ đọc, chân màn gọn. Nạp SAU CÙNG (<!--m-last:…--> trong tpl-plan.html); tiền tố :root×5 để thắng lớp vá cũ. Quy tắc: docs/MOBILE-LAYOUT-RULES.md. */
+@media (max-width: 600px) {
+  :root:root:root:root:root body.planpg .pl-day { --pd-soft: color-mix(in srgb, var(--accent) 10%, var(--panel)); display: flex; flex-direction: column; gap: 12px; padding: 0 12px 16px; }
+  :root:root:root:root:root body.planpg .pl-day > .pl-hero { display: none; }
+
+  /* thanh 5 bước */
+  :root:root:root:root:root body.planpg .pd-nav { position: sticky; top: -12px; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    margin: 0 -12px; padding: 6px 18px; background: var(--bg); box-shadow: 0 1px 0 var(--line); }
+  :root:root:root:root:root body.planpg .pd-nav::before { content: ""; position: absolute; left: 40px; right: 40px; top: 50%; height: 2px; background: var(--line); z-index: -1; }
+  body.planpg .pd-b { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; }
+  body.planpg .pd-b span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  body.planpg .pd-b i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; font: normal 800 14px/1 Inter, system-ui, sans-serif;
+    color: #fff; background: #b0540a; box-shadow: 0 0 0 3px var(--bg); transition: transform .15s; }
+  body.planpg .pdk-b i { background: #1f6fd1; } body.planpg .pdk-f i { background: #08805a; } body.planpg .pdk-r i { background: #c81e6c; } body.planpg .pdk-k i { background: #7440e0; }
+  body.planpg .pd-b:not(.ok):not(.cur) i { background: var(--panel); color: var(--muted); box-shadow: 0 0 0 3px var(--bg), inset 0 0 0 1.5px var(--line); }
+  body.planpg .pd-b.cur i { transform: scale(1.15); box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--accent); }
+
+  /* thẻ bước */
+  :root:root:root:root:root body.planpg .pl-day > .pl-card:not(:has(.rp-box)) { margin: 0; padding: 14px 14px 12px; border-radius: 20px; background: var(--panel); border: 1px solid var(--line);
+    box-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 10px 24px -18px var(--accent); }
+  :root:root:root:root:root body.planpg .pl-day > .pl-card { margin: 0; border-radius: 20px; scroll-margin-top: 64px; }
+  :root:root:root:root:root body.planpg .pl-day > .pl-card:has(.rp-box) { border: 0; padding: 14px; background-color: #1b1030;
+    background-image: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--pm, #d9726a) 38%, transparent), transparent 70%),
+      linear-gradient(180deg, color-mix(in srgb, var(--pk, #4a1e40) 86%, #1b1030), color-mix(in srgb, var(--pk, #4a1e40) 96%, #000)); }   /* thẻ Tình huống (.rp-box) giữ nền kính tối riêng */
+  :root:root:root:root:root body.planpg .pl-day > .pl-card::before { content: none; }
+  :root:root:root:root:root body.planpg .pl-card .pl-h { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; }
+  :root:root:root:root:root body.planpg .pl-card:not(:has(.rp-box)) .pl-h h3 { margin: 0; font-size: 17px; line-height: 1.25; font-weight: 750; color: var(--ink); }
+  :root:root:root:root:root body.planpg .pl-card .pl-ic .ic { width: 30px; height: 30px; }
+  :root:root:root:root:root body.planpg .pl-card .pl-n { display: none; }
+  :root:root:root:root:root body.planpg .pl-card.ok .pl-h h3::after { content: " ✓"; color: #08805a; }
+
+  /* câu ngắn: nút nghe tròn nhỏ + câu to rõ + nghĩa nhạt */
+  :root:root:root:root:root body.planpg .pl-row { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 0; margin: 0; border: 0; border-top: 1px solid var(--line); background: none; }
+  :root:root:root:root:root body.planpg .pl-list > .pl-row:first-child { border-top: 0; }
+  :root:root:root:root:root body.planpg .pl-row .pl-sp { flex: none; width: 40px; height: 40px; min-height: 40px; border-radius: 50%; border: 0; background: var(--pd-soft); box-shadow: none; }
+  :root:root:root:root:root body.planpg .pl-row .pl-sp .ic { width: 22px; height: 22px; }
+  :root:root:root:root:root body.planpg .pl-tx b { display: block; font-size: 16px; line-height: 1.3; font-weight: 650; color: var(--ink); }
+  :root:root:root:root:root body.planpg .pl-tx small { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.35; color: var(--muted); }
+
+  /* hàng nút của thẻ: một hàng, đều nhau */
+  :root:root:root:root:root body.planpg .pl-acts { display: flex; gap: 6px; margin: 10px 0 0; padding: 0; }
+  :root:root:root:root:root body.planpg .pl-acts .ng-btn { flex: 1 1 auto; min-width: 0; min-height: 42px; height: 42px; padding: 0 6px; gap: 4px; margin: 0; border-radius: 14px; font-size: 13.5px;
+    font-weight: 700; white-space: nowrap; box-shadow: none; }
+  :root:root:root:root:root body.planpg .pl-acts .ng-btn:not(.go) { background: var(--pd-soft); color: var(--ink); border: 0; }
+  :root:root:root:root:root body.planpg .pl-acts .ng-btn .ic { display: none; }   /* 3 nút chữ ngắn vừa 1 hàng ở 360px: bỏ icon */
+
+  /* chân màn: chỉ nút Hoàn thành; danh sách "Còn thiếu" thay bằng ✓ trên thanh bước */
+  :root:root:root:root:root body.planpg .m-fs .pl-fin { bottom: -16px; margin: 0 -12px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--panel); border-top: 1px solid var(--line); box-shadow: none; }
+  :root:root:root:root:root body.planpg .m-fs .pl-fin .ng-hint { display: none; }
+  :root:root:root:root:root body.planpg .m-fs .pl-fin .pl-finb { width: 100%; min-height: 48px; margin: 0; border-radius: 16px; font-size: 15px; font-weight: 750; }
+  /* nút chưa bấm được: nền nhạt, chữ mờ — !important vì m-flat.css tô nền màu nhấn cho .ng-btn.go ở giao diện tối bằng !important */
+  :root:root:root:root:root body.planpg .m-fs .pl-fin .pl-finb:disabled { opacity: 1; background: color-mix(in srgb, var(--accent) 10%, var(--panel)) !important;
+    color: var(--muted) !important; box-shadow: none; }
+  :root:root:root:root:root body.planpg .pl-day .rp-hear { width: 40px; height: 40px; min-width: 40px; min-height: 40px; }
+}

@@ -42,10 +42,15 @@ export function renderPlans() {
     b.onclick = () => ((st.tier = min), refresh(), box.querySelector("[aria-checked=true]")?.focus({ preventScroll: true }));
     box.appendChild(b);
   });
+  /* điện thoại: dải gói vuốt ngang, đưa gói đang chọn vào giữa */
+  const on = box.querySelector("[aria-checked=true]");
+  if (on && matchMedia("(max-width: 599px)").matches) box.scrollLeft = on.offsetLeft - (box.clientWidth - on.offsetWidth) / 2;
 }
 export const renderNext = () => {
   const p = plan();
   $("next").firstChild.textContent = T("toPay") + (p ? " " + vnd(p.amount) : "");
+  const pk = $("perks"); /* quyền lợi ngắn dưới nút thanh toán (hiện trên điện thoại) */
+  if (pk) pk.innerHTML = [T("inc1", { n: st.tier }), T("inc2"), T("inc3")].map((x) => `<li>${CK}${x}</li>`).join("");
   $("next").disabled = !p;   // luôn bấm được; chưa bán thì hộp thoại báo lý do
 };
 export function renderCmp() {

@@ -10,7 +10,7 @@ const SHOW = [30, 60, 120].flatMap((m, i) => [
 ]);
 const q = new URLSearchParams(location.search);
 st.lang = (() => {
-  const l = q.get("lang") || (localStorage.getItem("lang") || navigator.language || "vi").slice(0, 2);
+  const l = q.get("lang") || (localStorage.getItem("lang") || "vi").slice(0, 2);
   return I18N[l] ? l : "vi";
 })();
 const go = (n, push) => {
@@ -21,6 +21,8 @@ const go = (n, push) => {
   if (push) history.pushState({ s: n }, "");
   $("s" + n).focus({ preventScroll: true });
 };
+/* bảng so sánh: mở sẵn trên máy tính, đóng (accordion) trên điện thoại */
+if ($("cmpd") && !matchMedia("(max-width: 600px)").matches) $("cmpd").open = true;
 function applyLang() {
   document.documentElement.lang = st.lang;
   document.querySelectorAll("[data-t]").forEach((e) => (e.textContent = T(e.dataset.t)));

@@ -36,6 +36,9 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/ngoaingu/css/card-system.css">
 <link rel="stylesheet" href="/ngoaingu/css/hover-fx.css">
 <link rel="stylesheet" href="/ngoaingu/css/persona-theme.css">
+<link rel="stylesheet" href="/ngoaingu/css/tab-active.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-static.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-static2.css">
 <script src="/ngoaingu/js/persona-theme.js"></script>
 <link rel="stylesheet" href="/ngoaingu/css/font-size.css">
 <script src="/ngoaingu/js/font-size.js"></script>
@@ -66,10 +69,12 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
   </div>
  </div>
 </section>
-<section class="sec" id="nguon"><div class="wrap narrow">
- <h2>{{srcp.cov.h}}</h2><p class="srcp-p">{{srcp.cov.p}}</p>
+<div class="m-panels" data-key="src">
+<section class="sec m-panel" id="nguon" data-title="{{srcp.cov.h}}"><div class="wrap narrow">
+ <h2>{{srcp.cov.h}}</h2><ul class="m-nums" aria-hidden="false"><li><i class="m-t1">A</i><b>English</b><em>{{n.en}}</em></li><li><i class="m-t2">あ</i><b>日本語</b><em>{{n.ja}}</em></li><li><i class="m-t3">한</i><b>한국어</b><em>{{n.ko}}</em></li></ul>
+ <p class="srcp-p">{{srcp.cov.p}}</p>
 </div></section>
-<section class="sec alt"><div class="wrap">
+<section class="sec alt m-panel" data-title="{{srcp.th.n}}"><div class="wrap">
  <div class="srcp-wrap"><table class="srcp-table"><thead><tr><th>{{srcp.th.n}}</th><th>{{srcp.th.u}}</th><th>{{srcp.th.l}}</th></tr></thead><tbody>
   <tr><td data-th="{{srcp.th.n}}">{{srcp.r1.n}}</td><td data-th="{{srcp.th.u}}">{{srcp.r1.u}}</td><td data-th="{{srcp.th.l}}">{{srcp.r1.l}}</td></tr>
   <tr><td data-th="{{srcp.th.n}}">{{srcp.r2.n}}</td><td data-th="{{srcp.th.u}}">{{srcp.r2.u}}</td><td data-th="{{srcp.th.l}}">{{srcp.r2.l}}</td></tr>
@@ -85,13 +90,14 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
   <tr><td data-th="{{srcp.th.n}}">{{srcp.r9.n}}</td><td data-th="{{srcp.th.u}}">{{srcp.r9.u}}</td><td data-th="{{srcp.th.l}}">{{srcp.r9.l}}</td></tr>
  </tbody></table></div>
 </div></section>
-<section class="sec"><div class="wrap narrow">
+<section class="sec m-panel" data-title="{{srcp.share.h}}"><div class="wrap narrow">
  <h2>{{srcp.share.h}}</h2><p class="srcp-p">{{srcp.share.p}}</p>
 </div></section>
-<section class="sec alt"><div class="wrap narrow">
+<section class="sec alt m-panel" data-title="{{srcp.gap.h}}"><div class="wrap narrow">
  <h2>{{srcp.gap.h}}</h2>
  <ul class="perks ng-perks srcp-gap"><li>{{srcp.gap.1}}</li><li>{{srcp.gap.2}}</li><li>{{srcp.gap.3}}</li></ul>
 </div></section>
+</div>
 </main>
 <footer class="foot">
  <div class="wrap"><div class="fcols">
@@ -103,6 +109,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 </footer>
 <script src="/shared/tts.js"></script>
 <script src="/ngoaingu/js/theme-lang.js"></script>
+<script src="/ngoaingu/js/m-tabs-fade.js"></script>
 <script src="/shared/track.js"></script><script src="/shared/track-site.js" data-site="ngoaingu"></script>
 </body>
 </html>

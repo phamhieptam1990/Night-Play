@@ -35,6 +35,9 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/ngoaingu/css/card-system.css">
 <link rel="stylesheet" href="/ngoaingu/css/hover-fx.css">
 <link rel="stylesheet" href="/ngoaingu/css/persona-theme.css">
+<link rel="stylesheet" href="/ngoaingu/css/tab-active.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-static.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-static2.css">
 <script src="/ngoaingu/js/persona-theme.js"></script>
 <link rel="stylesheet" href="/ngoaingu/css/font-size.css">
 <script src="/ngoaingu/js/font-size.js"></script>
@@ -56,7 +59,9 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
  </div>
 </header>
 <main id="main">
+<div class="m-panels" data-key="cert"><div class="m-panel" data-title="{{cert.h1}}">
 <section class="cert-hero"><div class="wrap narrow">
+ <svg class="m-ill" viewBox="0 0 120 90" aria-hidden="true"><rect x="8" y="6" width="104" height="70" rx="10" class="p"/><rect x="20" y="20" width="52" height="6" rx="3" class="l"/><rect x="20" y="34" width="72" height="5" rx="2.5" class="l2"/><rect x="20" y="45" width="60" height="5" rx="2.5" class="l2"/><path d="M84 54l-6 28 12-7 12 7-6-28z" class="r"/><circle cx="90" cy="52" r="14" class="s"/><path d="M83 52l5 5 9-10" class="k"/></svg>
  <h1>{{cert.h1}}</h1>
  <p class="lead">{{cert.lead}}</p>
  <form id="certForm" class="cert-form" autocomplete="off">
@@ -87,6 +92,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
  </article>
  <div id="certActions" class="cert-actions" hidden><button class="btn" id="certPrint" type="button">{{cert.print}}</button><p>{{cert.hint}}</p></div>
 </div></section>
+</div></div>
 </main>
 <footer class="foot">
  <div class="wrap"><div class="fcols">

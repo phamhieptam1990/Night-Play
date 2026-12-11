@@ -1,0 +1,85 @@
+/* Nhóm "Cài đặt" trong sheet "Tôi" (js/m-me.js): điều khiển NGAY TẠI HÀNG, sheet không đóng khi đổi.
+   Giao diện Sáng|Tối (bấm hộ #themeBtn) · Ngôn ngữ VI|EN (chuyển trang) · Cỡ chữ A− 100% A+ (bấm hộ nút ẩn trong .fs-pop) · Độ tuổi Trẻ em|Người lớn (tải lại trang).
+   Đổi ngôn ngữ / độ tuổi phải tải trang ⇒ đặt cờ sessionStorage "m-me-open" để trang mới tự mở lại sheet. CSS: css/m-me-set.css (tự nạp). */
+(function () {
+  var d = document, de = d.documentElement, FLAG = "m-me-open";
+  if (!d.querySelector('link[href="/ngoaingu/css/m-me-set.css"]')) {
+    var l = d.createElement("link"); l.rel = "stylesheet"; l.href = "/ngoaingu/css/m-me-set.css"; d.head.appendChild(l);
+  }
+  function reopenNext() { try { sessionStorage.setItem(FLAG, "1"); } catch (e) {} }
+  function seg(label, opts, cur, pick) {
+    var g = d.createElement("div"); g.className = "m-seg"; g.setAttribute("role", "radiogroup"); g.setAttribute("aria-label", label);
+    opts.forEach(function (o) {
+      var b = d.createElement("button"); b.type = "button"; b.setAttribute("role", "radio"); b.textContent = o[1];
+      if (o[2]) b.setAttribute("aria-label", o[2]);
+      b.dataset.v = o[0];
+      b.addEventListener("click", function () { if (b.getAttribute("aria-checked") !== "true") pick(o[0], g); });
+      g.appendChild(b);
+    });
+    paint(g, cur);
+    return g;
+  }
+  function paint(g, v) { [].forEach.call(g.children, function (b) { b.setAttribute("aria-checked", String(b.dataset.v === v)); }); }
+  function row(L, IC, key, label, ctl) {
+    var r = d.createElement("div"), t = IC[key];
+    r.className = "m-me-row m-me-set";
+    r.innerHTML = (t ? '<i class="m-me-i" style="background:' + t[0] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + t[1] + "</svg></i>" : "") + '<span class="m-me-l"></span>';
+    r.querySelector(".m-me-l").textContent = label;
+    r.appendChild(ctl);
+    return r;
+  }
+  var PCT = ["92%", "100%", "115%", "130%"];
+  function sizer(L) {
+    var w = d.createElement("div"), dn = d.createElement("button"), up = d.createElement("button"), v = d.createElement("span");
+    w.className = "m-fs-step";
+    dn.type = up.type = "button"; dn.textContent = "A"; up.textContent = "A"; up.className = "big";
+    dn.setAttribute("aria-label", L.fsDn); up.setAttribute("aria-label", L.fsUp);
+    v.setAttribute("aria-live", "polite");
+    function show() {
+      var i = parseInt(de.dataset.ngFs || "1", 10) || 0;
+      v.textContent = PCT[i] || "100%"; dn.disabled = i <= 0; up.disabled = i >= PCT.length - 1;
+    }
+    function hit(sel) { var b = d.querySelector(".fs-pop " + sel); if (b) b.click(); show(); }
+    dn.addEventListener("click", function (e) { e.stopPropagation(); hit(".fs-b:not(.big)"); });
+    up.addEventListener("click", function (e) { e.stopPropagation(); hit(".fs-b.big"); });
+    w.append(dn, v, up); show();
+    return w;
+  }
+  window.mMeSet = function (L, IC, en) {
+    var g = d.createElement("div"); g.className = "m-me-g";
+    var th = d.querySelector("#themeBtn,[data-theme-toggle]");
+    if (th) g.appendChild(row(L, IC, "theme", L.theme, seg(L.theme, [["light", L.lt], ["dark", L.dk]], de.dataset.theme === "dark" ? "dark" : "light", function (v, s) {
+      th.click();
+      setTimeout(function () { paint(s, de.dataset.theme === "dark" ? "dark" : "light"); }, 30);
+    })));
+    var lg = d.querySelector(".top .tools a.lang");
+    if (lg) g.appendChild(row(L, IC, "lang", L.lang, seg(L.lang, [["vi", "VI", "Tiếng Việt"], ["en", "EN", "English"]], en ? "en" : "vi", function () {
+      reopenNext(); location.href = lg.href;
+    })));
+    if (d.querySelector(".fs-pop .fs-b")) g.appendChild(row(L, IC, "fs", L.fs, sizer(L)));
+    var ag = d.querySelector(".ag-pop .ag-opt"), age = de.dataset.age;
+    if (ag) g.appendChild(row(L, IC, "ag", L.ag, seg(L.ag, [["kid", L.kid], ["teen", L.teen]], age, function (v, s) {
+      var o = d.querySelector('.ag-pop .ag-opt[data-v="' + v + '"]');
+      if (!o) return;
+      paint(s, v); reopenNext(); o.click();
+    })));
+    return g;
+  };
+  /* Hỏi đáp: khu #hoidap chỉ có ở trang chủ và bị ẩn trên mobile ⇒ lấy .faq (tại chỗ hoặc tải trang chủ) và mở toàn màn hình bằng mFs */
+  window.mMeSet.faq = function (href, title) {
+    var host = d.createElement("div"); host.className = "m-faq";
+    function show(faq) {
+      if (!faq) { location.href = href; return; }
+      var c = faq.cloneNode(true);
+      [].forEach.call(c.querySelectorAll("details"), function (x) { x.open = false; });
+      host.appendChild(c);
+      if (!(window.mFs && mFs.open(host, { title: title }))) location.href = href;
+    }
+    var here = d.querySelector("#hoidap .faq");
+    if (here) return show(here);
+    fetch(href.split("#")[0]).then(function (r) { return r.text(); }).then(function (t) {
+      show(new DOMParser().parseFromString(t, "text/html").querySelector("#hoidap .faq"));
+    }).catch(function () { location.href = href; });
+  };
+  window.mMeSet.pending = function () { try { var f = sessionStorage.getItem(FLAG); sessionStorage.removeItem(FLAG); return !!f; } catch (e) { return false; } };
+})();

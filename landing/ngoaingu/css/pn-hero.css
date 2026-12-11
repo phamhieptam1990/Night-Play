@@ -1,0 +1,26 @@
+/* Vật thể hero isometric (js/persona-hero.js, docs/NGOAINGU-PERSONA-NEON.md §4): khung, chuyển động, hero desktop. Chỉ transform/opacity, tắt khi giảm chuyển động.
+   Đơn vị trong SVG là viewBox 240 ⇒ -7 ≈ nhấc 2–3px ở 88px, 8px ở 320px. Vị trí trên mobile: css/m-persona-neon.css. */
+.pn-hero { display: block; flex: none; width: var(--pn-s, 96px); height: var(--pn-s, 96px); pointer-events: none; position: relative; }
+.pn-hero:empty { display: none; }
+.pn-hero svg { display: block; width: 100%; height: 100%; overflow: visible; transform: scale(var(--pn-z, 1.22)); transform-origin: 50% 58%; }   /* SVG chừa lề glow ~20/240: phóng nhẹ cho
+  vật thể đủ to */
+.pn-hero.pn-out { opacity: 0; transform: translateY(8px); transition: opacity 0.18s ease-in, transform 0.18s ease-in; }
+.pn-hero.pn-in { animation: pn-pop 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.25) both; transform-origin: 50% 88%; }
+@keyframes pn-pop { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: none; } }
+@keyframes pn-float { 50% { transform: translateY(-7px); } }
+@keyframes pn-breathe { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.85; } }
+@media (prefers-reduced-motion: no-preference) {
+  .pn-hero .pn-iso-obj { animation: pn-float 4s ease-in-out infinite; }
+  .pn-hero .pn-iso-glow { animation: pn-breathe 4s ease-in-out infinite; }
+}
+html:root:not([data-theme="dark"]) .pn-hero .pn-iso-glow { opacity: 0.5; }
+@media (prefers-reduced-motion: reduce) { .pn-hero.pn-out { transition: none; } .pn-hero.pn-in { animation: none; } }
+/* hero desktop: bên phải khối hero, chữ bên trái */
+.pn-hero.pn-desk { display: none; }
+@media (min-width: 761px) {
+  .ng-hero-txt, .vp-hero { position: relative; }
+  .pn-hero.pn-desk { display: block; --pn-s: clamp(150px, 12vw, 170px); --pn-z: 1.05; position: absolute; right: 0; top: -22px; z-index: 0; }
+  .pn-hero.pn-desk:empty { display: none; }
+}
+@media (min-width: 601px) { .pn-hero.pn-home, .pn-hero.pn-sheet { display: none; } }
+@media (min-width: 761px) { .ng-hero-txt > :not(.pn-hero) { position: relative; z-index: 1; } }

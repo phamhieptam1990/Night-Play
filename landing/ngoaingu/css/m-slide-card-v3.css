@@ -1,0 +1,60 @@
+/* Thẻ Slide của Từ vựng (.vs-slide .vc, ≤600px): cùng ngôn ngữ kính neon với thẻ Từ điển/Danh sách (css/m-dict-card-v3.css, II.0d) nhưng GIỮ bố cục 1 màn của m-word-card-v3.css.
+   Dải đầu ánh --nx, chip loại từ tô --nx, ♡ nhỏ viền kính, 🔊 gradient --nx→--cy, JA/KO 2 ô kính, 4 ô hành động có ô icon màu.
+   Phần JA/KO + 4 ô được SINH từ m-dict-card-v3.css (đổi tiền tố chọn thẻ); sửa ở đó rồi sinh lại nếu cần giữ đồng bộ. */
+@media (max-width: 600px) {
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-trs { order: 9; gap: 8px; background: none; border-radius: 0; }
+  :root:root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-tile { padding: 4px 28px 4px 10px; border-radius: 14px; border: 1px solid var(--glass-hi, var(--line));
+    background: color-mix(in srgb, var(--nxx) 9%, var(--glass, transparent)); }
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-tile + .vc-tile { border-left: 1px solid var(--glass-hi, var(--line)); }
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-tile small { display: inline-block; align-self: flex-start; width: max-content; justify-self: start; padding: 1px 7px; border-radius: 8px; font-size: 11px; font-weight: 800; color: var(--ink);
+    background: color-mix(in srgb, var(--nxx) 22%, transparent); }
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-tile b { font-size: 20px; line-height: 1.15; color: var(--ink); }
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-tile span { color: var(--muted); font-size: 13px; }
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc :is(.vc-write, .vc-mic, .vc-round.vc-more, .vc-real-a) { order: 10; height: 66px; min-height: 0; margin: 2px 3px 0; padding: 6px 0 4px; gap: 3px; border-radius: 14px;
+    border: 1px solid var(--glass-hi, var(--line)); background: var(--glass, transparent); color: var(--ink); font: 700 12px/1.1 var(--font, inherit); text-align: center; justify-content: center; align-items: center; white-space: nowrap; }
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-real-a.vc-real-a.vc-real-a { font-size: 0; }
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc :is(.vc-write, .vc-mic, .vc-round.vc-more, .vc-real-a) { grid-column: span 15; }
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc:has(.vc-more[hidden]) :is(.vc-write, .vc-mic, .vc-real-a) { grid-column: span 20; }
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-mic span, :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-round.vc-more::after, :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-real-a::after { color: var(--ink); font-size: 12px; font-weight: 700; }
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-write::before, :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-round.vc-more::before { width: 32px; height: 32px; border-radius: 10px; -webkit-mask: none; mask: none; background-position: center; background-repeat: no-repeat; background-size: 20px; }
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-write { --ic-c: #ff9a4d; }
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-round.vc-more { --ic-c: #5aa8ff; }
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-real-a { --ic-c: #ff5fa8; }
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-write::before { background-color: color-mix(in srgb, #b0540a 18%, transparent); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b0540a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l1-4L16 5l3 3L8 19z'/%3E%3Cpath d='M14 7l3 3'/%3E%3C/svg%3E"); }
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-round.vc-more::before { background-color: color-mix(in srgb, #1f6fd1 18%, transparent); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f6fd1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H9l-5 4z'/%3E%3Cpath d='M8 9h8M8 12.5h5'/%3E%3C/svg%3E"); }
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-mic .ic { width: 32px; height: 32px; padding: 6px; box-sizing: border-box; border-radius: 10px; background: color-mix(in srgb, #7440e0 18%, transparent); }
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-real-a::before { width: 32px; height: 32px; border-radius: 10px; background: color-mix(in srgb, #c81e6c 18%, transparent); color: #c81e6c; font-size: 13px; }
+  html[data-theme="dark"]:root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc :is(.vc-write, .vc-round.vc-more, .vc-real-a)::before { background-color: color-mix(in srgb, var(--ic-c) 32%, transparent); }
+  html[data-theme="dark"]:root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-mic .ic { background: color-mix(in srgb, #7440e0 40%, transparent); }
+  html[data-theme="dark"]:root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-real-a::before { color: #ff7ab8; }
+  html[data-theme="dark"]:root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-write::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffb27a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l1-4L16 5l3 3L8 19z'/%3E%3Cpath d='M14 7l3 3'/%3E%3C/svg%3E"); }
+  html[data-theme="dark"]:root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-round.vc-more::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238fc4ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H9l-5 4z'/%3E%3Cpath d='M8 9h8M8 12.5h5'/%3E%3C/svg%3E"); }
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc::before { background: linear-gradient(180deg, color-mix(in srgb, var(--nx, var(--accent)) 24%, transparent), color-mix(in srgb, var(--nx, var(--accent)) 5%, transparent)); }
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-head .vc-pos { background: color-mix(in srgb, var(--nx, var(--accent)) 14%, transparent); border: 1px solid color-mix(in srgb, var(--nx, var(--accent)) 40%, transparent); color: var(--ink); }
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-head .vc-r { color: var(--accent); font-weight: 700; }
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-round.save { background: var(--glass, var(--panel)); border: 1px solid var(--glass-hi, var(--line)); width: 36px; height: 36px; min-height: 36px; }
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-trs { margin-top: 6px; gap: 8px; background: none; border-radius: 0; }
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc :is(.vc-write, .vc-mic, .vc-round.vc-more, .vc-real-a) { height: 54px; margin: 8px 2px 0; border-top: 1px solid var(--glass-hi, var(--line)); border-radius: 14px; }
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-write { order: 10; } :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-mic { order: 11; } :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-round.vc-more { order: 14; } :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-real-a { order: 15; }
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc { padding-bottom: 12px; }
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-tile small { display: inline-block; width: max-content; padding: 1px 8px; border-radius: 8px; background: color-mix(in srgb, var(--nx, var(--accent)) 22%, transparent); }
+  :root:root:root:root:root:root:root .m-fs .vs-view:has(> .vs-slider) .vs-head .ng-btn { white-space: nowrap; font-size: 13px; padding-inline: 6px; }
+}
+@media (max-width: 600px) {
+  /* ô hành động 54px: mọi icon (::before của Write/Voices/Examples và .ic của Speak) cùng 28px, không co → icon + nhãn thẳng hàng 4 ô */
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc :is(.vc-write, .vc-mic, .vc-round.vc-more, .vc-real-a) { padding: 4px 0; gap: 3px; justify-content: center; line-height: 1.15; }
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc :is(.vc-write, .vc-mic, .vc-round.vc-more, .vc-real-a) > * { line-height: 1.15; margin: 0; }
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc :is(.vc-write, .vc-round.vc-more, .vc-real-a)::before { flex: none; width: 28px; height: 28px; margin: 0; }
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc :is(.vc-round.vc-more, .vc-real-a)::after { display: block; margin: 0; padding: 0; font-family: inherit; font-size: 12px; line-height: 1.15; }
+  /* Voices có chữ ẩn (cỡ 0) vẫn là 1 mục flex → thêm 1 khoảng gap: bỏ gap, đẩy nhãn bằng margin */
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-real-a.vc-real-a { gap: 0; }
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-real-a.vc-real-a::after { margin-top: 3px; }
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-mic .ic { flex: none; width: 28px; height: 28px; padding: 5px; margin: 0; box-sizing: border-box; }
+}
+@media (max-width: 600px) {
+  /* Slide: không có "Người thật" (trẻ em / không có YouGlish) → 3 ô chia đều; thiếu cả "Ví dụ" → 2 ô */
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc:not(:has(.vc-real-a)) :is(.vc-write, .vc-mic, .vc-round.vc-more)
+    { grid-column: span 20; }
+  :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc:not(:has(.vc-real-a)):has(.vc-more[hidden]) :is(.vc-write, .vc-mic)
+    { grid-column: span 30; }
+}

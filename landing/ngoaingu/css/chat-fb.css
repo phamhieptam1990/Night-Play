@@ -1,0 +1,61 @@
+/* Hội thoại luyện nói (Học thử / Tình huống / trang chủ): cùng kiểu hộp Góp ý (shared/feedback.css):
+   bong bóng kính mờ có viền trong, avatar tròn viền, ô nhập viên thuốc có micro + nút gửi tròn cam, gợi ý là nút viên thuốc. Màu theo --ink nên dùng được cả sáng/tối. */
+:root .ng-row { align-items: flex-start; gap: 8px; }
+:root .ng-row > .ng-av { width: 38px; height: 38px; padding: 3px; border-radius: 50%; border: 0; background: color-mix(in srgb, var(--ink) 12%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 55%, transparent); }
+:root .ng-bubble { border: 0; border-radius: 20px 20px 20px 6px; padding: 12px 60px 12px 16px; background: color-mix(in srgb, var(--ink) 11%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 28%, transparent); backdrop-filter: blur(6px); }
+:root .ng-bubble.me { border-radius: 20px 20px 6px 20px; padding: 11px 16px; color: #fff; background: linear-gradient(135deg, #ffa36b, #ff6b3d); box-shadow: 0 6px 16px rgba(255, 107, 61, .35); }
+:root .ng-bubble .ng-ico { border-radius: 50%; border: 0; background: color-mix(in srgb, var(--ink) 12%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 45%, transparent); }
+:root .ng-form { gap: 6px; padding: 6px 6px 6px 14px; border: 0; border-radius: 28px; background: color-mix(in srgb, var(--ink) 11%, transparent); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ink) 80%, transparent); }
+:root .ng-form:focus-within { border: 0; box-shadow: inset 0 0 0 2px var(--ink), 0 0 0 3px color-mix(in srgb, var(--ink) 22%, transparent); }
+:root .ng-form .ng-input { padding: 0 4px; }
+:root .ng-round.mic { border-radius: 50%; width: 44px; height: 44px; border: 0; background: color-mix(in srgb, var(--ink) 12%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 45%, transparent); }
+:root .ng-round.send { border-radius: 50%; width: 44px; height: 44px; color: #fff; background: linear-gradient(135deg, #ffa36b, #ff6b3d); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .9), 0 4px 12px rgba(0, 0, 0, .3); }
+:root .ng-comp-info .ng-link { width: auto; justify-self: center; flex: none; padding: 0 16px; min-height: 40px; border-radius: 999px; text-decoration: none; font-weight: 700; background: color-mix(in srgb, var(--ink) 11%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 40%, transparent); }
+:root .ng-comp-info .ng-link[aria-expanded="true"] { color: #fff; background: linear-gradient(135deg, #ffa36b, #ff6b3d); box-shadow: 0 6px 14px rgba(255, 107, 61, .35); }
+:root .ng-hintbox { border: 0; border-radius: 20px 20px 20px 6px; background: color-mix(in srgb, var(--ink) 11%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, #ffb020 60%, transparent); }
+:root .ng-hintbox small { color: #ffb020; }
+:root[data-theme="light"] .ng-hintbox small { color: #a35f00; }
+/* nền hộp hội thoại giống hộp Góp ý: kính tối theo tông linh vật (--pm/--pk, mặc định tông Bubi), luôn tối ở cả giao diện sáng nên đổi biến màu bên trong */
+:root .ng-zone.ng-convo { --ink: #fff; --muted: rgba(255, 255, 255, .72); --bg: rgba(255, 255, 255, .12); --panel: rgba(255, 255, 255, .14); --line: rgba(255, 255, 255, .3); --ink2: rgba(255, 255, 255, .82); --on-accent: #fff; color: #fff; border-radius: 28px;
+  background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--pm, #d9726a) 38%, transparent), transparent 70%), linear-gradient(180deg, color-mix(in srgb, var(--pk, #4a1e40) 86%, #1b1030), color-mix(in srgb, var(--pk, #4a1e40) 96%, #000));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 24px 60px rgba(0, 0, 0, .45); -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3); }
+:root .ng-zone.ng-convo .ng-chat, :root .ng-zone.ng-convo .ng-comp { background: transparent; }
+:root .ng-zone.ng-convo .ng-comp-info .ng-link { color: #fff; }
+:root .ng-zone.ng-convo .ng-input::placeholder { color: rgba(255, 255, 255, .65); }
+:root .ng-zone.ng-convo .ng-tr, :root .ng-zone.ng-convo .ng-read { color: rgba(255, 255, 255, .85); }
+:root .ng-zone.ng-convo .ng-hintbox small { color: #ffb020; }
+/* ĐIỆN THOẠI: hội thoại mở TOÀN MÀN HÌNH như ngăn Góp ý; ô trả lời dính đáy và nằm TRÊN bàn phím (--kb do js/kbd-inset.js đặt khi gõ) */
+@media (max-width: 700px) {
+  html:has(.ng-zone.ng-convo) { overflow: hidden; }
+  :root:root:root .ng-zone.ng-convo { position: fixed; z-index: 2147482000; inset: 0 0 var(--kb, 0px) 0; margin: 0; border-radius: 0; display: flex; flex-direction: column; gap: 8px; overflow: hidden;
+    padding: calc(10px + env(safe-area-inset-top)) 12px 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  :root:root:root .ng-zone.ng-convo > * { flex: none; min-width: 0; }
+  :root:root:root .ng-zone.ng-convo > .ng-chat { flex: 1 1 auto; min-height: 0; overflow: auto; align-content: start; }
+  :root:root:root .ng-zone.ng-convo > .ng-comp, :root:root:root .ng-zone.ng-convo > .ng-fb { max-height: 62%; overflow: auto; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+  html.kb-open :root:root:root .ng-zone.ng-convo > .ng-comp, html.kb-open .ng-zone.ng-convo > .ng-comp { padding-bottom: 8px; }
+}
+:root:root .ng-zone.ng-convo .ng-bubble.me small { color: #fff; opacity: .9; }
+/* MÁY TÍNH: hộp to giữa màn hình, nền phía sau mờ (scrim do js/learn/fs-convo.js thêm) */
+.ng-convo-scrim { position: fixed; inset: 0; z-index: 2147481999; background: rgba(8, 6, 24, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+@media (min-width: 701px) {
+  html:has(.ng-zone.ng-convo) { overflow: hidden; }
+  :root:root:root .ng-zone.ng-convo { position: fixed; z-index: 2147482000; inset: 0; margin: auto; width: min(780px, 92vw); height: fit-content; max-height: 92dvh; overflow: auto; padding: 22px 24px 20px;
+    -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 30px 80px rgba(0, 0, 0, .55); }
+  :root:root:root .ng-zone.ng-convo .ng-main { font-size: clamp(22px, 2.4vw, 28px); }
+}
+/* hiệu ứng mở/đóng mượt: scrim mờ dần; hộp phóng nhẹ + trượt (máy tính) hoặc trượt lên (điện thoại) */
+@keyframes ng-convo-in { from { opacity: 0; transform: translateY(14px) scale(.965); } to { opacity: 1; transform: none; } }
+@keyframes ng-convo-out { to { opacity: 0; transform: translateY(10px) scale(.975); } }
+@keyframes ng-scrim-in { from { opacity: 0; } }
+@keyframes ng-scrim-out { to { opacity: 0; } }
+:root:root:root .ng-zone.ng-convo { animation: ng-convo-in .34s cubic-bezier(.22, 1, .36, 1) both; will-change: transform, opacity; }
+:root:root:root .ng-zone.ng-convo.ng-convo-out { animation: ng-convo-out .2s ease-in both; pointer-events: none; }
+.ng-convo-scrim { animation: ng-scrim-in .3s ease both; }
+.ng-convo-scrim.out { animation: ng-scrim-out .2s ease both; pointer-events: none; }
+@media (max-width: 700px) { @keyframes ng-convo-in { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: none; } } }
+@media (prefers-reduced-motion: reduce) { :root:root:root .ng-zone.ng-convo, .ng-convo-scrim { animation: none; } }
+
+/* Nút góp ý nổi của toàn trang không đè lên khung hội thoại đang mở */
+body.ng-convo-open #np-fb-btn { display: none; }
+/* Hover tab ngôn ngữ trong khung hội thoại: chữ giữ màu chữ chính (màu nhấn tím đậm chìm trên nền kính tối) */
+:root:root:root .ng-convo .ng-tab:not(.on):hover { color: var(--ink); background-color: color-mix(in srgb, var(--ink) 16%, transparent); }

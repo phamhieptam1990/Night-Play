@@ -1,0 +1,18 @@
+/* Màn tra từ điển toàn màn hình (js/m-dict-fs.js, bên trong .m-fs): ô tra + kết quả tái dùng lớp của trang Từ vựng. Chỉ màu theme/persona. */
+.m-dict-host { display: none; }
+.m-fs .m-dict-host { display: block; }
+.m-fs .m-dict-host .vs-box { margin-bottom: var(--m-s3, 12px); }
+.m-fs .m-dict-hint { margin: var(--m-s6, 24px) 0; color: var(--ink2); text-align: center; display: grid; justify-items: center; gap: var(--m-s3, 12px); }
+.m-dict-mascot { position: relative; display: inline-grid; place-items: center; width: 72px; height: 72px; }
+.m-dict-mascot img { width: 64px; height: 64px; }
+.m-dict-mascot.sm { flex: none; width: 36px; height: 36px; }
+.m-dict-mascot.sm img { width: 30px; height: 30px; }
+.m-dict-mascot .m-q { box-shadow: 0 0 0 2px var(--bg); }
+.m-dict-mascot.sm .m-q { width: 16px; height: 16px; font-size: 11px; top: -3px; right: -3px; }
+.m-fs .m-dict-host .vs-grid { grid-template-columns: minmax(0, 1fr); }
+.m-fs-act { all: unset; box-sizing: border-box; flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; font-size: 22px; line-height: 1;
+  background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.m-fs-act:active { background: color-mix(in srgb, var(--accent) 24%, transparent); }
+.m-fs-act:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.m-dict-host.m-dict-done .vs-sug { display: none !important; }
+.m-fs .vs-clear { min-width: 44px; min-height: 44px; }

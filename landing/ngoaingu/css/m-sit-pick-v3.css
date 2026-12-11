@@ -1,0 +1,26 @@
+/* Trang Tình huống mobile (≤600px): hàng chip lọc .st-row ẩn, thay bằng 2 nút chọn (.sp-pick, js/sit/sit-pick.js) + popup danh sách (.sp-pick-l trong .m-pop).
+   Nút: ô icon · tên đậm · ▾ (Chủ đề rộng, Cấp hẹp). Hàng popup 52px, ô icon 30px bo 9px, ✓ màu nhấn cho mục đang chọn. */
+.sp-picks { display: none; }
+@media (max-width: 600px) {
+  :root:root:root .sitpg .st-filters .st-row { display: none; }
+  :root:root:root .sitpg .st-filters { grid-template-columns: minmax(0, 1fr); } /* cột lưới không nở theo hàng tìm kiếm */
+  :root:root:root .sitpg .sp-picks { display: flex; gap: 8px; width: 100%; margin: 2px 0 6px; }
+  :root:root:root .sitpg .sp-pick {
+    display: flex; align-items: center; gap: 8px; height: 48px; min-width: 0; padding: 0 12px 0 8px; border-radius: 14px; cursor: pointer;
+    background: var(--panel); border: 1px solid var(--line); color: var(--ink); font: inherit; font-size: 15px; font-weight: 800; text-align: left;
+  }
+  :root:root:root .sitpg .sp-pick-tp { flex: 3 1 0; }
+  :root:root:root .sitpg .sp-pick-lv { flex: 2 1 0; }
+  :root:root:root .sp-ic { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; overflow: hidden; font-size: 13px; font-weight: 900; color: var(--accent); }
+  :root:root:root .sp-ic :is(svg, img) { width: 28px; height: 28px; }
+  .sp-pick-lb { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sp-pick-ar { flex: none; color: var(--muted); font-size: 16px; }
+  .sp-pick-l { display: grid; }
+  :root:root:root .sp-pick-r {
+    display: flex; align-items: center; gap: 12px; width: 100%; height: 52px; padding: 0 4px; border: 0; border-top: 1px solid var(--line); border-radius: 0;
+    background: none; color: var(--ink); font: inherit; font-size: 16px; font-weight: 700; text-align: left; cursor: pointer;
+  }
+  :root:root:root .sp-pick-r:first-child { border-top: 0; }
+  .sp-pick-n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sp-pick-k { flex: none; width: 22px; text-align: center; color: var(--accent); font-size: 18px; font-weight: 900; }
+}

@@ -9,8 +9,10 @@ import { autoVi } from "./dict.js";
 import { switchTo } from "./pivot.js";
 import { attachMore, ipaOf } from "./more.js";
 import { formsRow } from "./verb-forms.js";
+import { hlWord, hlViet } from "./hl.js";
 import { youglishRow } from "./youglish.js";
 import { examRow } from "./exam-layer.js";
+import { isMobile } from "./more-pop.js";
 const el = (tag, cls, txt) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -48,8 +50,7 @@ export function card(e, ctx, opts) {
   /* hàng đầu: nhãn ngôn ngữ + loại từ, nút lưu bên phải */
   const top = el("div", "vc-top"),
     tags = el("div", "vc-tags");
-  tags.appendChild(el("span", "vc-lang", NAMES[e.lang]));
-  if (e.pos) tags.appendChild(el("span", "vc-pos", t("pos." + e.pos) !== "pos." + e.pos ? t("pos." + e.pos) : e.pos));
+  const posEl = e.pos ? el("span", "vc-pos", t("pos." + e.pos) !== "pos." + e.pos ? t("pos." + e.pos) : e.pos) : null;
   const save = round("save" + (NB.has(e) ? " on" : ""), icon(NB.has(e) ? "heart" : "heart-off", 28), t("v.save"));
   save.setAttribute("aria-pressed", NB.has(e));
   save.onclick = () => {
@@ -59,8 +60,8 @@ export function card(e, ctx, opts) {
     save.setAttribute("aria-pressed", on);
     if (ctx.onChange) ctx.onChange();
   };
-  top.append(tags, save);
-  c.appendChild(top);
+  top.append(save);
+  const head = el("div", "vc-head");
   /* chuyển thẻ qua lại giữa các ngôn ngữ (Anh/Nhật/Hàn) */
   const vars = (opts && opts.vars) || { [e.lang]: e },
     langs = [e.lang].concat(Object.keys(e.tr || {}));
@@ -81,19 +82,21 @@ export function card(e, ctx, opts) {
       bar.appendChild(b);
     });
     c.appendChild(bar);
-  }
+  } else tags.appendChild(el("span", "vc-lang", NAMES[e.lang]));
   /* từ + nút nghe + cách đọc */
   const wr = el("div", "vc-wrap"),
     w = el("h3", "vc-w", e.w);
   w.lang = e.lang;
   const hear = round("hear", icon("speaker", 30), t("v.hear"));
   hear.onclick = () => say(e, t, note);
-  wr.append(w, hear);
-  c.appendChild(wr);
+  top.append(hear);
   const rd = reading(e);
   const rdEl = el("div", "vc-r", rd);
   rdEl.hidden = !rd;
-  c.appendChild(rdEl);
+  wr.append(tags, w, rdEl);
+  if (posEl) wr.appendChild(posEl);
+  head.append(wr, top);
+  c.appendChild(head);
   /* tiếng Anh chưa có IPA trong gói offline: bổ sung từ API (có cache) */
   if (!rd && e.lang === "en" && /^[a-z' -]+$/i.test(e.w))
     ipaOf(e.w.toLowerCase()).then((p) => {
@@ -124,10 +127,12 @@ export function card(e, ctx, opts) {
   if (e.ex && !(e.exlang && e.exlang !== "en" && ui !== "vi")) {
     const x = el("p", "vc-ex", e.ex);
     x.lang = e.exlang || "en";
+    hlWord(x, e.w, x.lang);
     c.appendChild(x);
     if (e.exvi && ui === "vi") {
       const v = el("p", "vc-exvi", e.exvi);
       v.lang = "vi";
+      hlViet(v, e.vi);
       c.appendChild(v);
     }
   }
@@ -164,6 +169,7 @@ export function card(e, ctx, opts) {
   wbtn.type = "button";
   wbtn.setAttribute("aria-expanded", "false");
   wbtn.onclick = async () => {
+    if (isMobile()) return (await import("./card-pop.js")).writePop(e, t, wbtn);   /* mobile: popup đáy */
     const open = wbtn.getAttribute("aria-expanded") === "true";
     wbtn.setAttribute("aria-expanded", !open);
     wbtn.textContent = open ? t("v.write") : t("v.writeHide");
@@ -184,6 +190,7 @@ export function card(e, ctx, opts) {
     mic.hidden = true;
   }
   mic.onclick = () => {
+    if (isMobile()) return import("./card-pop.js").then((m) => m.speakPop(e, t, mic, reading(e)));
     note.hidden = false;
     note.className = "vc-note";
     note.textContent = t("listening");
@@ -203,6 +210,7 @@ export function card(e, ctx, opts) {
       },
       onEnd: () => {
         mic.classList.remove("rec");
+        mic.disabled = false;   /* cho nói lại */
       },
     });
   };

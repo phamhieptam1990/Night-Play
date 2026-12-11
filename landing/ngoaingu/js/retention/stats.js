@@ -16,7 +16,7 @@ export function mountWeekStats(el, T = {}, opts = {}) {
     bars = h("div", "rt-bars");
   const tiles = h("ul", "rt-tiles");
   [["review", "goal.sReview"], ["speak", "goal.sSpeak"], ["sit", "goal.sSit"], ["xp", "goal.sXp"]].forEach(([k, key]) => {
-    const li = h("li");
+    const li = h("li", "rt-t-" + k);
     li.append(h("b", "", total[k]), h("span", "", tr(T, key)));
     tiles.appendChild(li);
   });
@@ -26,7 +26,7 @@ export function mountWeekStats(el, T = {}, opts = {}) {
       fill = h("i");
     fill.style.height = Math.max(u ? 12 : 4, Math.round((u / max) * 100)) + "%";
     col.title = d.date + ": " + u;
-    col.append(fill, h("span", "", tr(T, "goal.dow" + d.dow)));
+    col.append(h("em", "", u || ""), fill, h("span", "", tr(T, "goal.dow" + d.dow)));
     bars.appendChild(col);
   });
   box.append(h("h3", "", tr(T, "goal.weekTitle")), tiles, bars);

@@ -1,0 +1,27 @@
+/* Nền tảng mobile chung (CHỈ ≤599px; desktop không đổi). Nạp ngay trước persona-theme.css (build.js) để persona vẫn thắng.
+   Gồm: nhịp section, tiêu đề, vùng chạm ≥44px, lề trang, nút góp ý nổi chừa chỗ, vòng focus theo --accent. Màu chỉ dùng biến theme. */
+@media (max-width: 599px) {
+  /* nhịp section: 44px → 32px; tiêu đề canh trái cỡ token, gạch nhấn dưới bên trái */
+  .sec { padding-block: var(--m-sec, 32px); }
+  .sec h2 { font-size: var(--m-fs-h2, 24px); line-height: var(--m-lh-h2, 1.2); text-align: left; margin-bottom: var(--m-sec-head, 10px); }
+  .sec h2::after { margin: 6px 0 0; width: 40px; height: 3px; }
+  .sec .center, .sec .center > p, .sec > .wrap > p.ng-sub, .ng-sub { text-align: left; margin-inline: 0; }
+  .ng-sub { font-size: var(--m-fs-body, 15px); line-height: var(--m-lh-body, 1.45); max-width: var(--m-measure, 34em); margin: 0 0 var(--m-s3, 12px); }
+
+  /* vùng chạm ≥44px cho điều khiển dùng chung (chỉ tệp khung; trang riêng tự lo thành phần của mình) */
+  :is(.btn, a.btn, .chip, .ng-pill, .vs-chip, .ng-link, .lang, .ico, .ng-menu, .pt-btn, .fs-btn, .ag-btn, .foot-menu, .flinks a, .ng-links a, .ng-mi) {
+    min-height: var(--m-tap, 44px);
+  }
+  :is(.lang, .ico, .pt-btn, .fs-btn, .ag-btn, .foot-menu) { min-width: var(--m-tap, 44px); }
+  .foot .copy a.lang, .foot .brand { min-height: var(--m-tap, 44px); display: inline-flex; align-items: center; }
+  :is(.ng-vtry a, .vp-crumb a) { display: inline-flex; align-items: center; min-height: var(--m-tap, 44px); padding-inline: 4px; }
+
+  /* nút góp ý nổi: chừa chỗ ngay trong chân trang (không thêm khoảng trống phía trên) */
+  .foot { padding-bottom: calc(var(--m-fab, 44px) + var(--m-s3, 12px) + var(--m-bottom, 0px)); }
+
+  /* vòng focus nhẹ theo màu nhấn (thay cam dày cứng) */
+  :is(a, button, summary, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* liên kết "Bỏ qua tới nội dung" nằm ngoài màn hình nhưng bóng đổ của nó lòi ra thành vệt mờ ở góc trên trái */
+  .skip:not(:focus):not(:focus-visible) { box-shadow: none; }
+}

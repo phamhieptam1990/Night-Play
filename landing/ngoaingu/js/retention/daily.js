@@ -51,7 +51,7 @@ export async function mountDailyWord(el, { lang = "en", t, ui = "vi" } = {}) {
   big.lang = lang;
   head.append(big);
   if (w.r) head.append(h("span", "dl-read", w.r));
-  const meaning = ui === "vi" ? w.vi : lang === "en" ? w.pos : w.en;
+  const meaning = ui === "vi" ? w.vi : lang === "en" ? (w.en && w.en !== w.w ? w.en : w.pos) : w.en;   /* en học en: nghĩa tiếng Anh, thiếu thì loại từ */
   c.append(head, h("p", "dl-mean", meaning));
   if (w.ex && lang === "en") c.append(h("p", "dl-ex", w.ex));
   const row = h("div", "dl-actions");

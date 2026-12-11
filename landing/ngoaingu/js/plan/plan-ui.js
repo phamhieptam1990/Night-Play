@@ -7,6 +7,8 @@ import { builder, filler } from "./builder.js";
 import { roleplay } from "./roleplay.js";
 import { SIT_TOPIC, SIT_FIRST } from "./sit-map.js";
 import * as Keep from "./keep.js";
+import { taskCard } from "./plan-task.js";
+import { fsMore } from "../m-fs-more.js";
 import { tenseCard } from "./grammar-card.js";
 import { vocabLink } from "./topic-links.js";
 import { icon } from "../icons.js";
@@ -29,8 +31,8 @@ export async function mount(root, T, ui, load) {
     cur = h ? +h[3] : last.day,
     showRead = true,
     slow = false,
-    showVi = ui === "vi",
-    stopRec = null;
+    showVi = ui === "vi";
+  const recState = { stop: null };
   const list = () => DATA[plan];
   const kcx = () => ({ t, lang, plan, list: list(), root });
   const L = (d, k, ke) => (ui === "vi" ? d[k] : d[ke] || d[k]);
@@ -90,7 +92,9 @@ export async function mount(root, T, ui, load) {
       i = el("i");
     i.style.width = (n / tot) * 100 + "%";
     m.appendChild(i);
-    sum.append(el("b", "", t("p.progress", { a: n, b: tot })), m);
+    const pb = el("b", "", t("p.progress", { a: n, b: tot }));
+    pb.dataset.s = n + "/" + tot;   /* mobile: chỉ hiện "0/30" (css/m-plan-v3.css), cả câu vẫn cho trình đọc màn hình */
+    sum.append(pb, m);
     bar.append(langs, plans, sum);
     return bar;
   }
@@ -245,56 +249,7 @@ export async function mount(root, T, ui, load) {
     c.append(ul, acts, note);
     return c;
   }
-  function task(d, st) {
-    const c = card(5, t("p.s5"), "k", st);
-    c.dataset.step = "k";
-    c.appendChild(el("p", "pl-task", L(d, "k", "ke")));
-    const rec = el("button", "ng-btn"),
-      au = el("audio", "pl-audio"),
-      msg = el("p", "ng-note");
-    rec.type = "button";
-    rec.append(icon("mic", 24), el("span", "", t("p.task.rec")));
-    au.controls = true;
-    au.hidden = true;
-    rec.onclick = async () => {
-      if (stopRec) {
-        stopRec();
-        return;
-      }
-      stopRec = await record({
-        lang,
-        text: L(d, "k", "ke"),
-        onStart: () => (rec.lastChild.textContent = t("p.task.stop")),
-        onStop: (url) => {
-          stopRec = null;
-          au.src = url;
-          au.hidden = false;
-          rec.lastChild.textContent = t("p.task.re");
-        },
-        onError: () => (msg.textContent = t("p.task.nomic")),
-      });
-    };
-    const cr = el("div", "pl-crit"),
-      saved = Store.getDay(lang, plan, d.n).crit;
-    cr.appendChild(el("h4", "", t("p.task.crit")));
-    L(d, "c", "ce").forEach((txt, i) => {
-      const lb = el("label", "pl-ck"),
-        cb = el("input");
-      cb.type = "checkbox";
-      cb.checked = !!saved[i];
-      cb.onchange = () => {
-        Store.patchDay(lang, plan, d.n, (v) => {
-          v.crit[i] = cb.checked;
-          v.st.k = d.c.every((_, j) => v.crit[j]) ? 1 : 0;
-        });
-        refresh(d);
-      };
-      lb.append(cb, el("span", "", txt));
-      cr.appendChild(lb);
-    });
-    c.append(rec, au, msg, cr);
-    return c;
-  }
+  const task = (d, st) => taskCard({ t, L, el, icon, lang, plan, card, refresh, rec: recState }, d, st);
   function finish(d) {
     const day = Store.getDay(lang, plan, d.n),
       w = el("div", "pl-fin"),
@@ -372,6 +327,8 @@ export async function mount(root, T, ui, load) {
       pv = el("button", "ng-btn", t("p.prev")),
       nx = el("button", "ng-btn go", t("p.nextday"));
     pv.type = nx.type = "button";
+    pv.dataset.ic = "prev"; /* icon của hàng trong menu ⋯ (js/m-fs-more.js) */
+    nx.dataset.ic = "next";
     pv.disabled = cur <= 1;
     nx.disabled = cur >= list().length;
     pv.onclick = () => go(cur - 1);
@@ -380,15 +337,38 @@ export async function mount(root, T, ui, load) {
     v.appendChild(nav);
     return v;
   }
+  let fs = false, /* mobile: ngày đang mở bằng mFs (toàn màn hình) */
+    fsEl = null;
   function draw(keepScroll) {
     clamp();
-    const y = window.scrollY;
-    const kc = { t, T, ui, lang, plan, list: list(), go, root },
+    const y = window.scrollY,
+      mob = window.mFs && mFs.isMobile(),
+      d = list()[cur - 1],
+      kc = { t, T, ui, lang, plan, list: list(), go, root },
       all = Store.doneCount(lang, plan) >= list().length;
-    root.replaceChildren(topBar(), Keep.today(kc), Keep.milestones(kc), ...(all ? [Keep.doneCard(kc)] : []), chips(), Keep.review({ ...kc, cur }), dayView(list()[cur - 1]), Keep.remind(kc));
+    if (mob && fs && mFs.isOpen() && fsEl) {
+      /* đang mở: chỉ dựng lại nội dung ngày trong màn mFs (giữ vị trí cuộn bên trong) */
+      const bd = fsEl.parentNode,
+        st = bd ? bd.scrollTop : 0,
+        nd = dayView(d),
+        ti = document.querySelector(".m-fs-title");
+      fsEl.replaceWith(nd);
+      if (bd) bd.scrollTop = st;
+      if (ti) ti.textContent = t("p.day", { n: cur }) + ": " + L(d, "t", "te");
+      fsEl = nd;
+      fsMore(nd.querySelector(".pl-nav")); /* ngày trước / sau → nút ⋯ */
+      return;
+    }
+    fsEl = null;
+    const day = !mob || fs ? [dayView(d)] : [];
+    root.replaceChildren(topBar(), Keep.today(kc), Keep.milestones(kc), ...(all ? [Keep.doneCard(kc)] : []), chips(), Keep.review({ ...kc, cur }), Keep.remind(kc), ...day);
     const c = root.querySelector(".pl-chip.cur");
     if (c && c.scrollIntoView) c.scrollIntoView({ inline: "center", block: "nearest" });
-    if (keepScroll) window.scrollTo(0, y);
+    if (mob && fs) {
+      fsEl = day[0];
+      mFs.open(fsEl, { title: t("p.day", { n: cur }) + ": " + L(d, "t", "te"), onClose: () => ((fs = false), (fsEl = null), draw(true)) });
+      fsMore(fsEl.querySelector(".pl-nav"));
+    } else if (keepScroll) window.scrollTo(0, y);
   }
   function go(n) {
     cur = n;
@@ -398,8 +378,9 @@ export async function mount(root, T, ui, load) {
       if (window.speechSynthesis) speechSynthesis.cancel();
       history.replaceState(null, "", "#" + (lang === "en" ? "" : lang + "-") + (plan === "seven" ? 7 : 30) + "-" + cur);
     } catch (e) {}
+    if (window.mFs && mFs.isMobile()) fs = true;
     draw();
-    root.scrollIntoView({ block: "start" });
+    if (!(window.mFs && mFs.isMobile())) root.scrollIntoView({ block: "start" });
   }
   clamp();
   draw();

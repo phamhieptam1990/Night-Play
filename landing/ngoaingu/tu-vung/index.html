@@ -3,7 +3,7 @@
 <head>
 <script src="/shared/noframe.js"></script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Từ vựng Anh, Nhật, Hàn: tra từ, nghe, luyện nói, ôn thẻ | Học Vui Ngoại Ngữ</title>
 <meta name="description" content="Tra hàng chục nghìn từ tiếng Anh, tiếng Nhật, tiếng Hàn. Duyệt 24 chủ đề, nghe phát âm, luyện nói, lưu sổ từ và ôn bằng thẻ ghi nhớ. Không cài app.">
 <link rel="canonical" href="https://nightplay.vn/ngoaingu/tu-vung/">
@@ -23,6 +23,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/shared/fonts.css">
 <link rel="stylesheet" href="/shared/theme.css">
 <link rel="stylesheet" href="/lp/landing.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-tokens.css">
 <link rel="stylesheet" href="/ngoaingu/css/ngoaingu.css">
 <link rel="stylesheet" href="/ngoaingu/css/nav-icons.css">
 <link rel="stylesheet" href="/ngoaingu/css/loader.css">
@@ -46,16 +47,69 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/ngoaingu/css/dark.css">
 <link rel="stylesheet" href="/ngoaingu/css/hover.css">
 <link rel="stylesheet" href="/ngoaingu/css/retention.css">
+<link rel="stylesheet" href="/ngoaingu/css/week-card.css">
 <link rel="stylesheet" href="/ngoaingu/css/vocab-phone.css">
 <link rel="stylesheet" href="/ngoaingu/css/card-system.css">
 <link rel="stylesheet" href="/ngoaingu/css/hover-fx.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-base.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-header.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-fab.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-tabbar.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-pagebar.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-lang.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-pop.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-loader.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-fs-bar-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-bar-bottom.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-menu-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-menu-ic-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-menu-rp-v3.css">
 <link rel="stylesheet" href="/ngoaingu/css/persona-theme.css">
+<link rel="stylesheet" href="/ngoaingu/css/tab-active.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-vocab.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-vocab-top.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-vocab-card.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-vocab-flat.css">
 <script src="/ngoaingu/js/persona-theme.js"></script>
 <link rel="stylesheet" href="/ngoaingu/css/font-size.css">
 <script src="/ngoaingu/js/font-size.js"></script>
 <link rel="stylesheet" href="/ngoaingu/css/age-mode.css">
 <script src="/ngoaingu/js/age-mode.js"></script>
 <script src="/ngoaingu/js/card-bar.js" defer></script>
+<script src="/ngoaingu/js/m-vocab-filter.js" defer></script>
+<link rel="stylesheet" href="/ngoaingu/css/m-fs.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-app.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-nav.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-flat.css">
+<script src="/ngoaingu/js/m-fs.js" defer></script>
+<script src="/ngoaingu/js/m-app.js" defer></script>
+<script src="/ngoaingu/js/m-pagebar.js" defer></script>
+<script src="/ngoaingu/js/m-lang.js" defer></script>
+<script src="/ngoaingu/js/m-nav.js" defer></script>
+<script src="/ngoaingu/js/m-me.js" defer></script>
+<script src="/ngoaingu/js/m-focus.js" defer></script>
+<script src="/ngoaingu/js/m-bar-bottom.js" defer></script>
+<script type="module" src="/ngoaingu/js/m-dict-fs.js"></script>
+<link rel="stylesheet" href="/ngoaingu/css/m-vocab-card-bar.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-dict-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-grammar-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-word-card-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-vocab-list-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-dict-card-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-slide-card-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-vocab-home-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-vocab-review-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-gfinder-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-vocab-tabs-content-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-vocab-tabs-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-compact-list.css">
+<link rel="stylesheet" href="/ngoaingu/css/persona-neon.css">
+<link rel="stylesheet" href="/ngoaingu/css/pn-glass.css">
+<link rel="stylesheet" href="/ngoaingu/css/pn-search.css">
+<link rel="stylesheet" href="/ngoaingu/css/pn-toggle.css">
+<link rel="stylesheet" href="/ngoaingu/css/pn-hero.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-persona-neon.css">
+<script src="/ngoaingu/js/persona-hero.js" defer></script>
 <meta property="og:image" content="https://nightplay.vn/ngoaingu/assets/og/og-vi.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Học Vui Ngoại Ngữ">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Từ vựng Anh, Nhật, Hàn: tra từ, nghe, luyện nói, ôn thẻ | Học Vui Ngoại Ngữ"><meta name="twitter:description" content="Tra hàng chục nghìn từ tiếng Anh, tiếng Nhật, tiếng Hàn. Duyệt 24 chủ đề, nghe phát âm, luyện nói, lưu sổ từ và ôn bằng thẻ ghi nhớ. Không cài app."><meta name="twitter:image" content="https://nightplay.vn/ngoaingu/assets/og/og-vi.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","EducationalOrganization"],"@id":"https://nightplay.vn/#ngoaingu-org","name":"Học Vui Ngoại Ngữ","description":"Play Hub (nightplay.vn) là nền tảng học và chơi trực tuyến chạy ngay trên trình duyệt: game ngắn không quảng cáo, Học Vui cho học sinh lớp 1–5, và Học Vui Ngoại Ngữ giúp luyện tiếng Anh, Nhật, Hàn bằng tra từ vựng, luyện nghe, nghe người thật phát âm và nói với giáo viên AI. Dùng thử miễn phí, không cần tài khoản.","parentOrganization":{"@id":"https://nightplay.vn/#org"},"url":"https://nightplay.vn/ngoaingu/","logo":"https://nightplay.vn/ngoaingu/assets/mascot.svg","email":"support@nightplay.vn"},{"@type":"WebSite","@id":"https://nightplay.vn/ngoaingu/#site","url":"https://nightplay.vn/ngoaingu/","name":"Học Vui Ngoại Ngữ","inLanguage":"vi","publisher":{"@id":"https://nightplay.vn/#ngoaingu-org"}},{"@type":"WebPage","@id":"https://nightplay.vn/ngoaingu/tu-vung/#page","url":"https://nightplay.vn/ngoaingu/tu-vung/","name":"Từ vựng Anh, Nhật, Hàn: tra từ, nghe, luyện nói, ôn thẻ | Học Vui Ngoại Ngữ","description":"Tra hàng chục nghìn từ tiếng Anh, tiếng Nhật, tiếng Hàn. Duyệt 24 chủ đề, nghe phát âm, luyện nói, lưu sổ từ và ôn bằng thẻ ghi nhớ. Không cài app.","inLanguage":"vi","isPartOf":{"@id":"https://nightplay.vn/ngoaingu/#site"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://nightplay.vn/ngoaingu/assets/og/og-vi.png","width":1200,"height":630}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Học Vui Ngoại Ngữ","item":"https://nightplay.vn/ngoaingu/"},{"@type":"ListItem","position":2,"name":"Từ vựng Anh, Nhật, Hàn","item":"https://nightplay.vn/ngoaingu/tu-vung/"}]},{"@type":"LearningResource","name":"Từ vựng Anh, Nhật, Hàn","description":"Tra hàng chục nghìn từ tiếng Anh, tiếng Nhật, tiếng Hàn. Duyệt 24 chủ đề, nghe phát âm, luyện nói, lưu sổ từ và ôn bằng thẻ ghi nhớ. Không cài app.","url":"https://nightplay.vn/ngoaingu/tu-vung/","inLanguage":"vi","learningResourceType":"reference","isAccessibleForFree":true,"provider":{"@id":"https://nightplay.vn/#ngoaingu-org"}}]}</script>
@@ -74,6 +128,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
  </div>
 </header>
 <main id="main">
+<div class="m-panels" data-key="vocab"><div class="m-panel" data-title="Từ vựng">
 <section class="vp-hero" id="top">
  <div class="wrap vp-hero-in">
   <div class="vp-hero-txt">
@@ -88,9 +143,10 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <section class="vp-body" id="tuvung">
  <div class="wrap vp-grid">
   <aside id="vpSide" aria-label="Chủ đề và sổ từ"></aside>
-  <div id="vpMain" class="vp-main"><div class="ng-loader" role="status"><img src="/ngoaingu/assets/mascot.svg" width="76" height="76" alt=""><span>Đang tải…</span><span class="dots"><i></i><i></i><i></i></span></div><noscript>Cần bật JavaScript để dùng khu luyện tập.</noscript></div>
+  <div id="vpMain" class="vp-main"><div class="ng-loader" role="status"><span class="ld-stage"><img src="/ngoaingu/assets/mascot.svg" width="76" height="76" alt=""></span><span>Đang tải…</span><span class="dots"><i></i><i></i><i></i></span></div><noscript>Cần bật JavaScript để dùng khu luyện tập.</noscript></div>
  </div>
 </section>
+</div></div>
 </main>
 <footer class="foot">
  <div class="wrap"><div class="fcols">
@@ -103,6 +159,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <script src="/shared/tts.js"></script>
 <script src="/ngoaingu/js/theme-lang.js"></script>
 <script type="module" src="/ngoaingu/js/vocab-main.js"></script>
+<script type="module" src="/ngoaingu/js/vocab/tab-pick.js"></script>
 <script src="/shared/track.js"></script><script src="/shared/track-site.js" data-site="ngoaingu"></script>
 </body>
 </html>

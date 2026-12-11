@@ -96,7 +96,7 @@ html[data-theme="dark"] {
     color: var(--hv);
   }
   :root .ng-lang:hover::before {
-    background: linear-gradient(90deg, var(--hv), #ffb020);
+    background: linear-gradient(90deg, var(--hv), var(--accent-2, #ffb020));
   }
   :root .ng-lang:hover .ng-glyph {
     background: var(--hv);

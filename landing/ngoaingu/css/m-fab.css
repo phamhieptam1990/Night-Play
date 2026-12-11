@@ -1,0 +1,18 @@
+/* Nút nổi TRA TỪ ĐIỂN trên điện thoại (js/m-dict-fs.js; ≤599px): 48px, góc PHẢI dưới, màu theo --accent/--on-accent (đổi theo bạn đồng hành).
+   Nút góp ý gốc #np-fb-btn (shared/feedback.js, KHÔNG sửa) được ẩn: góp ý nằm ở icon 💬 trên thanh trên của màn tra từ. */
+#m-dict-btn { display: none; }
+@media (max-width: 599px) {
+  #np-fb-btn { display: none; }
+  #m-dict-btn { position: fixed; z-index: 2147482000; right: var(--m-s3, 12px); bottom: calc(var(--m-s3, 12px) + env(safe-area-inset-bottom, 0px)); width: var(--m-fab, 48px); height: var(--m-fab, 48px);
+    padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: var(--accent); color: var(--on-accent, #fff); -webkit-tap-highlight-color: transparent;
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 35%, transparent), inset 0 0 0 1.5px color-mix(in srgb, var(--on-accent, #fff) 45%, transparent); }
+  #m-dict-btn { width: 56px; height: 56px; background: var(--panel); border: 2px solid var(--accent); }
+  #m-dict-btn img { width: 40px; height: 40px; display: block; }
+  #m-dict-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  html.kb-open #m-dict-btn, html.ng-fs-open #m-dict-btn, html.m-focus #m-dict-btn { display: none; }
+  @media (prefers-reduced-motion: no-preference) { #m-dict-btn { animation: m-dict-wig 0.7s 1.2s ease-in-out 1 both; } }
+}
+/* bong bóng "?" ở góc trên (nút nổi, thanh trên và ô trống của màn tra từ) */
+.m-q { position: absolute; top: -4px; right: -4px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 800 14px/1 var(--font, system-ui); font-style: normal;
+  background: var(--accent); color: var(--on-accent, #fff); box-shadow: 0 0 0 2px var(--panel); }
+@keyframes m-dict-wig { 20% { transform: rotate(-10deg); } 45% { transform: rotate(9deg); } 70% { transform: rotate(-5deg); } 100% { transform: none; } }

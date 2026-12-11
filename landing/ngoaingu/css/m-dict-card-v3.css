@@ -1,0 +1,101 @@
+/* Thẻ từ "kính neon" (≤600px): thẻ kết quả Từ điển (.m-dict-view) + thẻ chế độ Danh sách (.vs-view .vs-grid). Nạp động bởi js/m-dict-fs.js, và ở trang Từ vựng (m-last).
+   docs/CHECKLIST-NGOAINGU-PERSONA-NEON.md II.0d. Từ trên xuống: đầu thẻ "word hero" (dải ánh --nx; từ 40px; phiên âm + chip loại từ; ♡ nhỏ + 🔊 điểm sáng duy nhất) ·
+   nghĩa Việt 22px/800 · định nghĩa Anh nhỏ xám ≤3 dòng + "Xem thêm" · ví dụ khối kính vạch trái --nx · JA/KO 2 ô kính · 4 ô hành động · ⓘ gộp chú thích.
+   Màu chỉ token theme (--nx --cy --glow --accent --ink --muted --line --panel); ô icon màu cố định theo MOBILE-STYLE-V3 §3. Bố cục thẻ lưới 60 cột giữ từ m-vocab-card.css. */
+@media (max-width: 600px) {
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc { --nxx: var(--nx, var(--accent)); gap: 9px 0; padding: 16px 16px 14px;
+    background: var(--panel); border: 1px solid color-mix(in srgb, var(--nxx) 32%, var(--line)); box-shadow: 0 0 26px -10px var(--glow, transparent), 0 14px 30px -18px rgb(0 0 0 / .45); }
+  /* đầu thẻ: dải kính ánh màu linh vật, tràn mép thẻ */
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc > .vc-head { order: 1; display: grid; grid-template-columns: max-content max-content minmax(0, 1fr) auto auto; align-items: center;
+    gap: 6px 8px; margin: -16px -16px 2px; padding: 16px 16px 12px; border-radius: 23px 23px 0 0;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--nxx) 22%, transparent), color-mix(in srgb, var(--nxx) 4%, transparent)); }
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc :is(.vc-wrap, .vc-top) { display: contents; }
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-head .vc-w { grid-column: 1 / 4; grid-row: 1; order: 0; margin: 0; max-width: 100%;
+    font-size: clamp(30px, 11vw, 40px); font-weight: 800; color: var(--ink); text-align: left; }
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-head .vc-round.save { grid-column: 4; grid-row: 1; order: 0; width: 36px; height: 36px; min-height: 36px;
+    justify-self: end; background: var(--glass, transparent); border: 1px solid var(--glass-hi, var(--line)); }
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-head .vc-round.save .ic { width: 20px; height: 20px; }
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-head .vc-round.hear { grid-column: 5; grid-row: 1; order: 0; width: 56px; height: 56px; margin: 0; border: 0;
+    background: linear-gradient(135deg, var(--nxx), var(--cy, var(--nxx))); box-shadow: 0 0 20px -2px var(--glow, var(--nxx)), 0 6px 14px -6px var(--nxx); }
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-head .vc-round.hear .ic { width: 26px; height: 26px; filter: brightness(0); opacity: .85; }
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-head .vc-r { grid-column: 1; grid-row: 2; order: 0; margin: 0; white-space: nowrap; font-size: 16px; font-weight: 700; color: var(--accent); }
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-head .vc-pos { grid-column: 2; grid-row: 2; order: 0; justify-self: start; margin: 0; font-size: 12px; padding: 2px 10px;
+    background: color-mix(in srgb, var(--nxx) 14%, transparent); border: 1px solid color-mix(in srgb, var(--nxx) 40%, transparent); color: var(--ink); }
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc :is(.vc-lt, .m-lang-btn) { display: none !important; }
+  /* nghĩa: Việt to lên đầu; định nghĩa Anh nhỏ xám ≤3 dòng */
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc :is(.vc-m, .vc-vi) { order: 5; margin: 2px 0 0; font-size: 22px; line-height: 1.2; font-weight: 800; color: var(--ink);
+    display: block; -webkit-line-clamp: unset; overflow: visible; padding: 0; border: 0; background: none; text-align: left; }
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc :is(.vc-m, .vc-vi).vc-long { font-size: 16px; line-height: 1.35; font-weight: 600; color: var(--ink); display: -webkit-box; -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3; overflow: hidden; }
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc :is(.vc-def, .vc-gl) { order: 6; margin: 0; font-size: 15px; line-height: 1.35; font-weight: 500; color: var(--muted);
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; border: 0; background: none; text-align: left; }
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-defmore { order: 6; justify-self: start; margin: -4px 0 0; padding: 4px 0; border: 0; background: none;
+    font: 700 13px/1.2 var(--font, inherit); color: var(--accent); cursor: pointer; }
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-auto:not(.vc-vi) { display: none; }
+  /* ví dụ: khối kính nhạt, vạch trái --nx, từ khoá --accent đậm */
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-ex { order: 7; padding: 8px 12px; border: 0; border-radius: 16px; font-size: 16px; line-height: 1.35;
+    background: color-mix(in srgb, var(--nxx) 8%, transparent); box-shadow: inset 3px 0 0 var(--nxx); white-space: normal; overflow: visible; text-overflow: clip; }
+  /* JA / KO: 2 ô kính */
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-trs { order: 9; gap: 8px; background: none; border-radius: 0; }
+  :root:root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-tile { padding: 6px 28px 6px 10px; border-radius: 14px; border: 1px solid var(--glass-hi, var(--line));
+    background: color-mix(in srgb, var(--nxx) 9%, var(--glass, transparent)); }
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-tile + .vc-tile { border-left: 1px solid var(--glass-hi, var(--line)); }
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-tile small { display: inline-block; align-self: flex-start; width: max-content; justify-self: start; padding: 1px 7px; border-radius: 8px; font-size: 11px; font-weight: 800; color: var(--ink);
+    background: color-mix(in srgb, var(--nxx) 22%, transparent); }
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-tile b { font-size: 20px; line-height: 1.15; color: var(--ink); }
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-tile span { color: var(--muted); font-size: 13px; }
+  /* chú thích gộp vào ⓘ */
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc :is(.vc-pv, .vc-src) { display: none; }
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-info { order: 30; justify-self: end; margin: -4px 0 0; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%;
+    background: none; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; }
+  /* 4 hành động: 4 ô kính bằng nhau, ô icon 32px bo 10 màu cố định (Cách viết cam · Luyện nói tím · Ví dụ xanh dương · Người thật hồng) + nhãn 12px */
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc :is(.vc-write, .vc-mic, .vc-round.vc-more, .vc-real-a) { order: 10; height: 66px; min-height: 0; margin: 2px 2px 0; padding: 6px 0 4px; gap: 3px; border-radius: 14px;
+    border: 1px solid var(--glass-hi, var(--line)); background: var(--glass, transparent); color: var(--ink); font: 700 12px/1.1 var(--font, inherit); text-align: center; justify-content: center; align-items: center; white-space: nowrap; }
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-real-a.vc-real-a.vc-real-a { font-size: 0; }
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc :is(.vc-write, .vc-mic, .vc-round.vc-more, .vc-real-a) { grid-column: span 15; }
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc:has(.vc-more[hidden]) :is(.vc-write, .vc-mic, .vc-real-a) { grid-column: span 20; }
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-mic span, :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-round.vc-more::after, :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-real-a::after { color: var(--ink); font-size: 12px; font-weight: 700; }
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-write::before, :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-round.vc-more::before { width: 32px; height: 32px; border-radius: 10px; -webkit-mask: none; mask: none; background-position: center; background-repeat: no-repeat; background-size: 20px; }
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-write { --ic-c: #ff9a4d; }
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-round.vc-more { --ic-c: #5aa8ff; }
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-real-a { --ic-c: #ff5fa8; }
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-write::before { background-color: color-mix(in srgb, #b0540a 18%, transparent); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b0540a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l1-4L16 5l3 3L8 19z'/%3E%3Cpath d='M14 7l3 3'/%3E%3C/svg%3E"); }
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-round.vc-more::before { background-color: color-mix(in srgb, #1f6fd1 18%, transparent); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f6fd1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H9l-5 4z'/%3E%3Cpath d='M8 9h8M8 12.5h5'/%3E%3C/svg%3E"); }
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-mic .ic { width: 32px; height: 32px; padding: 6px; box-sizing: border-box; border-radius: 10px; background: color-mix(in srgb, #7440e0 18%, transparent); }
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-real-a::before { width: 32px; height: 32px; border-radius: 10px; background: color-mix(in srgb, #c81e6c 18%, transparent); color: #c81e6c; font-size: 13px; }
+  /* Danh sách gọn hơn: từ 30px, 🔊 44px, không định nghĩa dài; thẻ Slide: chỉ 🔊 điểm sáng + ♡ kính (giữ bố cục 1 màn của m-word-card-v3) */
+  :root:root:root:root:root:root .m-fs .vs-view .vs-grid > .vc .vc-head .vc-w { font-size: clamp(26px, 8.6vw, 32px); }
+  :root:root:root:root:root:root .m-fs .vs-view .vs-grid > .vc .vc-head .vc-round.hear { width: 44px; height: 44px; }
+  :root:root:root:root:root:root .m-fs .vs-view .vs-grid > .vc .vc-head .vc-round.hear .ic { width: 22px; height: 22px; }
+  :root:root:root:root:root:root .m-fs .vs-view .vs-grid > .vc :is(.vc-def, .vc-gl, .vc-defmore) { display: none; }
+  :root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-head .vc-round.hear { background: linear-gradient(135deg, var(--nx, var(--accent)), var(--cy, var(--accent)));
+    box-shadow: 0 0 20px -2px var(--glow, var(--accent)); border: 0; }
+  :root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-head .vc-round.hear .ic { filter: brightness(0); opacity: .85; }
+  /* Từ điển: băng thẻ cao theo thẻ (tối đa --dk-max), bộ đếm ‹ 1/N › liền dưới thẻ ~10px */
+  :root:root:root:root:root:root .m-fs .m-dict-view .vs-grid { flex: 0 1 auto; max-height: var(--dk-max, none); align-items: flex-start; }
+  :root:root:root:root:root:root .m-fs .m-dict-view .vs-grid > .vc { max-height: calc(var(--dk-max, 100%) - 16px); }
+  :root:root:root:root:root:root .m-fs .m-dict-view + .m-dict-pg, :root:root:root:root:root:root .m-fs .m-dict-pg:not(.m-fs-bar .m-dict-pg) { margin-top: 2px; }
+  :root:root:root:root:root:root .m-fs .m-dict-pg[hidden] { display: none !important; }
+  :root:root:root:root:root:root .m-fs .m-dict-view .vs-grid { height: var(--dk-h, auto); }
+  /* tối: ô icon đậm hơn (màu 30%) + nét icon sáng hơn để không chìm */
+  html[data-theme="dark"]:root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc :is(.vc-write, .vc-round.vc-more, .vc-real-a)::before { background-color: color-mix(in srgb, var(--ic-c) 32%, transparent); }
+  html[data-theme="dark"]:root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-mic .ic { background: color-mix(in srgb, #7440e0 40%, transparent); }
+  html[data-theme="dark"]:root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-real-a::before { color: #ff7ab8; }
+  html[data-theme="dark"]:root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-write::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffb27a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l1-4L16 5l3 3L8 19z'/%3E%3Cpath d='M14 7l3 3'/%3E%3C/svg%3E"); }
+  html[data-theme="dark"]:root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-round.vc-more::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238fc4ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H9l-5 4z'/%3E%3Cpath d='M8 9h8M8 12.5h5'/%3E%3C/svg%3E"); }
+}
+@media (max-width: 600px) {
+  /* ô "Người thật" có chữ ẩn cỡ 0 vẫn là 1 mục flex → thêm 1 khoảng gap làm nhãn thấp hơn 3 ô kia: bỏ gap, đẩy nhãn bằng margin */
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-real-a.vc-real-a.vc-real-a { gap: 0; }
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-real-a.vc-real-a.vc-real-a::after { margin-top: 3px; }
+}
+@media (max-width: 600px) {
+  /* hàng ô hành động thiếu ô ("Người thật" nạp sau / không có, "Ví dụ" không có) → chia đều 60 cột, không chừa trống. Xét bằng :has nên tự cập nhật khi ô được thêm */
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc:not(:has(.vc-real-a:not([hidden]))) :is(.vc-write, .vc-mic, .vc-round.vc-more, .vc-real-a),
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc:not(:has(.vc-round.vc-more:not([hidden]))) :is(.vc-write, .vc-mic, .vc-round.vc-more, .vc-real-a)
+    { grid-column: span 20; }
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc:not(:has(.vc-real-a:not([hidden]))):not(:has(.vc-round.vc-more:not([hidden])))
+    :is(.vc-write, .vc-mic, .vc-round.vc-more, .vc-real-a)
+    { grid-column: span 30; }
+}
+}

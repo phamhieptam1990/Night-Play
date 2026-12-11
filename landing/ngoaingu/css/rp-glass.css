@@ -1,0 +1,18 @@
+/* Thẻ "Tình huống thực tế" (nhập vai trong Lộ trình / Học thử / Tình huống): cùng nền kính tối + bong bóng + nút viên thuốc với hộp hội thoại và hộp Góp ý (chat-fb.css).
+   Nạp sau practice.css, plan.css, rp-plan.css, card-system.css. Màu đổi qua biến nên chữ/viền trong thẻ tự đúng ở cả giao diện sáng. */
+:root:root:root .pl-card:has(.rp-box) { --ink: #fff; --muted: rgba(255, 255, 255, .72); --bg: rgba(255, 255, 255, .12); --panel: rgba(255, 255, 255, .14); --line: rgba(255, 255, 255, .3); --ink2: rgba(255, 255, 255, .82); --on-accent: #fff; --np-edge: rgba(255, 255, 255, .3); color: #fff; border: 0;
+  background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--pm, #d9726a) 38%, transparent), transparent 70%), linear-gradient(180deg, color-mix(in srgb, var(--pk, #4a1e40) 86%, #1b1030), color-mix(in srgb, var(--pk, #4a1e40) 96%, #000));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 18px 44px rgba(0, 0, 0, .35); }
+:root:root:root .pl-card:has(.rp-box) :is(h3, .pl-h) { color: #fff; }
+:root:root:root .pl-card:has(.rp-box) .rp-b { border: 0; border-radius: 20px 20px 20px 6px; background: color-mix(in srgb, #fff 11%, transparent); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); color: #fff; }
+:root:root:root .pl-card:has(.rp-box) .rp-b.b { border-radius: 20px 20px 6px 20px; color: #fff; background: linear-gradient(135deg, #ffa36b, #ff6b3d); box-shadow: 0 6px 16px rgba(255, 107, 61, .35); }
+:root:root:root .pl-card:has(.rp-box) .rp-b.b :is(small, .rp-t) { color: #fff; }
+:root:root:root .pl-card:has(.rp-box) .rp-b small { color: rgba(255, 255, 255, .85); }
+:root:root:root .pl-card:has(.rp-box) .rp-hear { color: #fff; }
+:root:root:root .pl-card:has(.rp-box) .rp-yl { color: #ffb020; }
+:root:root:root .pl-card:has(.rp-box) .rp-you { border-left-color: #ffb020; }
+:root:root:root .pl-card:has(.rp-box) .rp-hintbox { border: 0; border-radius: 20px 20px 20px 6px; background: color-mix(in srgb, #fff 11%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, #ffb020 60%, transparent); color: #fff; }
+:root:root:root .pl-card:has(.rp-box) .rp-row .ng-link, :root:root:root .pl-card:has(.rp-box) .pl-rpmore .ng-link { border: 0; border-radius: 999px; font-weight: 700; color: #fff; text-decoration: none; background: color-mix(in srgb, #fff 14%, transparent); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .4); }
+:root:root:root .pl-card:has(.rp-box) .ng-input::placeholder { color: rgba(255, 255, 255, .65); }
+:root:root:root .pl-card:has(.rp-box) .pb-msg.ok { color: #7be0a8; }
+:root:root:root .pl-card:has(.rp-box) .pb-msg.bad { color: #ffcf6b; }

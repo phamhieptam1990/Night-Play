@@ -1,0 +1,13 @@
+{
+  "$last": [
+    "persona-neon.css",
+    "pn-glass.css",
+    "pn-search.css",
+    "pn-toggle.css",
+    "pn-hero.css",
+    "m-persona-neon.css"
+  ],
+  "$js": [
+    "persona-hero.js"
+  ]
+}

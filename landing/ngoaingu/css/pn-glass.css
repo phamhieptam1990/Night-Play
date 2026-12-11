@@ -1,0 +1,126 @@
+/* "Neon Glass" (docs/NGOAINGU-PERSONA-NEON.md §5, §7): thẻ kính, nút, thanh tiến độ, sao, thanh trên/sheet/popup, nút linh vật nổi, ngăn chọn bạn.
+   Chỉ dùng token của persona-neon.css (không hex). Nạp SAU m-flat.css ⇒ `:root` lặp để thắng m-flat (:root×3) mà không cần !important (trừ nút ở chế độ tối, xem dưới).
+   Thẻ trong lưới/danh sách: KÍNH GIẢ (nền gradient trong, không backdrop-filter). Blur thật chỉ cho phần tử nổi: thanh trên, sheet, popup, nút nổi. */
+
+/* ---- thẻ kính ---- */
+html:root:root:root:root :is(.ng-chip, .ng-lang, .ng-sit, .ng-plancard, .pl-card, .st-card, .vt-card, .vs-topic, .vc, .vcf-topic, .vcf-row, .vcf-lvcard, .ng-fbx, .ng-vf li,
+  .steps li, .ng-perks li, .faq details, .hm-card, .dl-card, .rt-card, .pk-today, .pk-remind, .pk-done, .cs-stat, .cs-lv, .cs-unit, .cs-lesson, .cs-cert, .cs-cont,
+  .cs-agecard, .ng-vform, .vp-stat, .plan, .feat, .gcard, .m-me-g, .m-me-buddy, .m-me-pt, .vp-pick, .pn-card) {
+  background: var(--card-bg); background-color: transparent; border: 1px solid var(--card-bd); border-radius: 24px;
+  box-shadow: inset 0 1px 0 var(--card-hi), var(--card-sh); backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+html:root:root:root:root :is(.ng-chip, .vt-card, .st-card, .vs-topic, .cs-lv, .cs-stat, .m-me-buddy) { border-radius: 18px; }   /* thẻ nhỏ trong lưới: bo 16–18 (V3 §3) */
+html:root:root:root:root :is(.cs-stat) { border-radius: 99px; }
+/* thẻ đang chọn / đang học: phát sáng neon rõ hơn hẳn thẻ thường */
+html:root:root:root:root :is(.cs-agecard[aria-checked="true"], .cs-lv.on, .pn-card.on, .vt-card.on, .pl-card.cur, .st-card.on, [aria-selected="true"].ng-chip, .ng-chip.on) {
+  background: linear-gradient(160deg, var(--glass-on), var(--glass)); border-color: color-mix(in srgb, var(--nx) 55%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nx) 30%, transparent), inset 0 1px 0 var(--card-hi), 0 0 28px -6px var(--glow), var(--card-sh);
+}
+html:root:root:root:root .ng-chip.ok { border-color: color-mix(in srgb, var(--ok) 55%, var(--card-bd)); }
+html:root:root:root:root :is(.ng-chip, .ng-lang, .ng-sit, .vt-card, .st-card):is(:hover, :active, :focus-visible) { border-color: color-mix(in srgb, var(--nx) 55%, transparent); }
+/* ô icon chủ đề: giữ màu riêng, thêm bóng ánh màu (không khung) */
+html:root:root:root :is(.ng-chip .ng-ci, .ng-sit-ic) { filter: drop-shadow(0 6px 10px color-mix(in srgb, var(--nk) 35%, transparent)); }
+html:root:root:root:not([data-theme="dark"]) :is(.ng-chip .ng-ci, .ng-sit-ic) { filter: drop-shadow(0 6px 10px color-mix(in srgb, var(--nx) 45%, transparent)); }
+
+/* ---- thanh tiến độ: rãnh kính, phần xong gradient --nx → --cy + glow; sao ---- */
+html:root:root:root :is(.ng-meter, .ng-cbar, .mp-bar, .pl-bar, .cs-lvbar-t) { background: var(--glass); box-shadow: inset 0 0 0 1px var(--glass-hi); }
+html:root:root:root :is(.ng-meter, .ng-cbar) i { background: linear-gradient(90deg, var(--nx), var(--cy)); box-shadow: 0 0 10px -1px var(--glow); }
+html:root:root:root:not([data-theme="dark"]) :is(.ng-meter, .ng-cbar) i { background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--nx))); }
+html:root:root:root .ng-chip.ok .ng-cbar i { background: var(--ok); box-shadow: none; }
+html:root:root:root .ng-stars img[src*="star-off"] { opacity: 0.4; }
+html:root:root:root .ng-stars img:not([src*="star-off"]) { filter: drop-shadow(0 0 6px var(--glow)); }
+html:root:root:root .ng-sum small, html:root:root:root .ng-cp small { color: var(--ink2); }
+
+/* ---- nút chính (gradient neon → cyan, chữ tối; sáng: nền đậm chữ trắng), nút phụ kính; bỏ bóng "đế" đồ chơi ---- */
+html:root:root:root:root :is(.btn:not(.ghost):not(.sm), .ng-btn.go, .vs-go, .cs-go, .rp-go) {
+  background-image: linear-gradient(135deg, var(--nx), color-mix(in srgb, var(--nx) 60%, var(--cy))); background-color: var(--nx);
+  color: var(--on-accent); border: 0; box-shadow: 0 8px 24px -8px var(--glow);
+}
+html:root:root:root:root:not([data-theme="dark"]) :is(.btn:not(.ghost):not(.sm), .ng-btn.go, .vs-go, .cs-go, .rp-go) {
+  background-image: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 78%, var(--nk))); background-color: var(--accent);
+}
+/* !important: m-flat.css tô nền --accent ĐẶC cho nút ở chế độ tối bằng !important; ở đây cần gradient nên đè lại cùng cách */
+html[data-theme="dark"]:root:root:root:root :is(.btn:not(.ghost):not(.sm), .ng-btn.go, .vs-go) {
+  background-image: linear-gradient(135deg, var(--nx), color-mix(in srgb, var(--nx) 60%, var(--cy))) !important; background-color: var(--nx) !important; border-color: transparent !important;
+}
+html:root:root:root:root :is(.btn.ghost, .btn.alt, .ng-btn:not(.go)) {
+  background: var(--glass); border: 1px solid var(--glass-hi); color: var(--ink); box-shadow: none;
+}
+html:root:root:root:root :is(.m-fs-back, .m-lang-btn, .m-fs-act, .vfs-more) { background: var(--glass); box-shadow: inset 0 0 0 1px var(--glass-hi); color: var(--ink); }
+html:root:root:root:root:not([data-theme="dark"]) :is(.m-fs-back, .m-lang-btn, .m-fs-act, .vfs-more) { background: color-mix(in srgb, var(--nx) 14%, transparent); color: var(--accent); }
+
+/* ---- phần tử nổi: thanh trên, mFs, sheet "Tôi", popup, ngăn chọn bạn: blur thật ---- */
+html:root:root:root :is(.top, .m-fs-bar, .m-pop-h) {
+  background: color-mix(in srgb, var(--chrome) 72%, transparent); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid var(--glass-hi); box-shadow: inset 0 -1px 0 color-mix(in srgb, #fff 6%, transparent);
+}
+html:root:root:root:not([data-theme="dark"]) :is(.top, .m-fs-bar, .m-pop-h) { background: color-mix(in srgb, var(--nx) 10%, color-mix(in srgb, #fff 62%, transparent)); }
+html:root:root:root :is(.m-me-sheet, .m-pop-sheet, .pt-pop) {
+  background: linear-gradient(170deg, color-mix(in srgb, var(--nx) 9%, var(--chrome)), var(--chrome) 55%);
+  border: 1px solid var(--glass-hi); box-shadow: inset 0 1px 0 var(--card-hi), 0 -18px 50px -20px var(--glow);
+  -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
+}
+html:root:root:root:not([data-theme="dark"]) :is(.m-me-sheet, .m-pop-sheet, .pt-pop) { background: linear-gradient(170deg, color-mix(in srgb, var(--nx) 22%, #fff), color-mix(in srgb,
+  var(--nx) 8%, #fff) 60%); }
+html:root:root:root .m-fs { background: var(--pn-body); background-attachment: fixed; }
+html:root:root:root .m-me-pt .pt-it[aria-checked="true"], html:root:root:root .pt-it[aria-checked="true"] {
+  background: linear-gradient(160deg, var(--glass-on), var(--glass)); border-color: color-mix(in srgb, var(--nx) 55%, transparent); box-shadow: 0 0 14px -4px var(--glow);
+}
+html:root:root:root .m-me-pt { box-shadow: none; }
+html:root:root:root .m-me-g, html:root:root:root .m-me-pt, html:root:root:root .m-me-buddy { background: var(--glass); box-shadow: inset 0 1px 0 var(--card-hi); }
+html:root:root:root .m-me-sheet .m-me-row + .m-me-row { box-shadow: inset 0 1px 0 var(--glass-hi); }
+
+/* ---- nút linh vật nổi (#m-dict-btn): tối = viền --nx; sáng = vòng --accent 3px + quầng --nx 35% (quầng lệch lên-trái, không lan ra mép màn, GAME_RULES §12) ---- */
+html:root:root:root #m-dict-btn { background: var(--chrome); border-color: var(--nx); box-shadow: -3px -3px 12px -2px var(--glow); }
+html:root:root:root:not([data-theme="dark"]) #m-dict-btn { background: var(--panel); border: 3px solid var(--accent); box-shadow: -3px -3px 12px -2px color-mix(in srgb, var(--nx) 35%,
+  transparent), 0 6px 14px -6px color-mix(in srgb, var(--nk) 45%, transparent); }
+html:root:root:root .m-q { background: var(--accent); color: var(--on-accent); }
+/* chữ "EN" trong nút 🌐 nằm trên nền kính ánh màu: dùng --ink (accent trên nền gradient dễ hụt 4,5:1 ở vài linh vật) */
+html:root:root:root:root:root .m-lang-btn { color: var(--ink); }
+html[data-theme="dark"]:root:root:root:root:root .m-lang-btn { background: color-mix(in srgb, var(--nk) 60%, #05060c); }
+html:root:root:root:root .ng-btn:not(.go) :is(span, b, i) { color: inherit; }
+html:root:root:root:root:not([data-theme="dark"]) :is(.btn.ghost, .btn.alt, .ng-btn:not(.go)) { background: color-mix(in srgb, #fff 78%, transparent); }
+/* thẻ từ (Từ vựng, Từ điển): từ chính chữ --ink rõ trên kính (không tô màu nhấn); phần nhấn trong ví dụ giữ màu linh vật */
+html:root:root:root:root:root .vc .vc-w, html:root:root:root:root:root .vc-w { color: var(--ink); }
+html:root:root:root:root:root .vc .vc-hl { color: var(--accent); }
+/* THANH ĐÁY (css/m-bar-bottom.css): kính theo persona — nền --chrome ~80% + blur thật + viền sáng --glass-hi; bóng dưới không còn (thanh nổi) */
+html:root:root:root:root:root .m-fs > .m-fs-bar { background: color-mix(in srgb, var(--chrome) 80%, transparent); box-shadow: 0 10px 28px -10px rgb(0 0 0 / .5), inset 0 0 0 1px var(--glass-hi); border-color: transparent; }
+/* SÁNG: mọi nút "điểm sáng" (🔊 thẻ từ, nút Tra, nút chính) = --accent đặc, icon/chữ trắng; gradient --nx→--cy chỉ ở tối. Chip/nhãn viền nhẹ ánh --nx (không viền nâu --nk) */
+html:root:root:root:root:root:root:not([data-theme="dark"]) :is(.vc-round.hear, .vs-go, .vc-head .hear) {
+  background: var(--accent); background-image: none; color: var(--on-accent); box-shadow: 0 3px 8px -5px var(--glow);
+}
+html:root:root:root:root:root:root:not([data-theme="dark"]) :is(.vc-round.hear, .vc-head .hear) .ic { filter: brightness(0) invert(1); }
+html:root:root:root:root:root:not([data-theme="dark"]) :is(.vc-pos, .vc-tag, .vc-chip, .vs-chip, .pl-chip, .st-chip, .ng-pill):not(.on):not(.cur) { border-color: color-mix(in srgb, var(--nx) 45%, #fff); }
+html:root:root:root:root:root:root:not([data-theme="dark"]) .m-fs .vs-view .vs-slide .vc .vc-head .vc-round.hear { background: var(--accent); background-image: none; }
+html:root:root:root:root:root:root:not([data-theme="dark"]) .m-fs .vs-view .vs-slide .vc .vc-head .vc-round.hear .ic { filter: brightness(0) invert(1); }
+/* menu nổi của nút linh vật (.m-dial): kính + chữ --ink; mục đang ở = nền kính ánh --nx, viền neon, icon --accent (chữ vẫn --ink cho đủ tương phản) */
+html:root:root:root:root .m-dial-panel { background: linear-gradient(170deg, color-mix(in srgb, var(--nx) 12%, var(--chrome)), var(--chrome) 60%); border: 1px solid var(--glass-hi);
+  box-shadow: inset 0 1px 0 var(--card-hi), 0 14px 34px -14px var(--glow); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); }
+html:root:root:root:root:not([data-theme="dark"]) .m-dial-panel { background: linear-gradient(170deg, color-mix(in srgb, var(--nx) 22%, #fff), color-mix(in srgb, var(--nx) 8%, #fff) 60%); }
+html:root:root:root:root .m-dial-i { background: var(--glass); box-shadow: inset 0 0 0 1px var(--glass-hi); color: var(--ink); }
+html:root:root:root:root .m-dial-i[aria-current="page"] { color: var(--ink); background: linear-gradient(160deg, var(--glass-on), var(--glass)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nx) 55%, transparent), 0 0 18px -6px var(--glow); }
+html:root:root:root:root .m-dial-i[aria-current="page"] svg { color: var(--accent); }
+html:root:root:root:root .m-dial-search { background: var(--glass); box-shadow: inset 0 0 0 1px var(--glass-hi); color: var(--ink); }
+html:root:root:root:root .m-fs .m-dict-hint { color: var(--ink); }
+/* ---- token Night Pass (--np-*, --cs-*) theo linh vật: mọi thẻ dùng token cũ (.gl-card .st-search .cs-cando .cs-exam-rules .cs-prepcard .cs-flip thẻ chứng chỉ…) thành kính ánh màu ----
+   Gốc lỗi: nightcard.css/course-theme.css gán --np-card = gradient navy đặc (tối) / tím nhạt (sáng) cho cả trang, không theo linh vật. */
+html:root:root:root:root, html:root:root:root:root :is(.cs-app, .iw-pick, .iw-edit, .iw-res) {
+  --np-card: var(--card-bg); --np-edge: var(--card-bd); --np-glow: var(--glow);
+  --cs-card: var(--card-bg); --cs-card-soft: var(--card-bg); --cs-edge: var(--card-bd); --cs-glow: var(--glow); --cs-on-edge: color-mix(in srgb, var(--nx) 60%, transparent);
+  --cs-shadow: inset 0 1px 0 var(--card-hi), var(--card-sh);
+}
+html:root:root:root:root :is(.cs-cando, .cs-rubric, .cs-exam-rules, .cs-prepcard, .gl-card, .st-search, .cert-card, .cs-flip, .cs-exam-tab, .cs-target, .cs-goal, .cs-prep) {
+  background-color: transparent; box-shadow: inset 0 1px 0 var(--card-hi), var(--card-sh);
+}
+html:root:root:root:root .cs-flip { border: 1.5px solid color-mix(in srgb, var(--nx) 60%, transparent); box-shadow: inset 0 1px 0 var(--card-hi), 0 0 30px -8px var(--glow), var(--card-sh); }
+/* trình phát bài (toàn màn hình mobile): nền gradient theo linh vật thay nền phẳng --bg */
+@media (max-width: 600px) { html:root:root:root:root body.hubpg.cs-playing .pl-app { background: var(--pn-body); background-attachment: fixed; } }
+/* thẻ bị luật có #id / body.cls đè bằng --panel đặc: #courseApp (m-hoc-v3.css), body.certp (m-static.css), ghi chú Luyện thi → kính theo linh vật */
+html:root:root:root:root #courseApp :is(.cs-stat, .cs-lv:not(.on), .cs-unit:not(.lock), .cs-cont, .cs-lesson, .cs-prepnote, .cs-soonbox, .cs-exam:not(.lock)),
+html:root:root:root:root body.certp .cert-hero .wrap, html:root:root:root:root :is(.cs-prepnote, .cs-soonbox, .cs-exam-loginmsg) {
+  background: var(--card-bg); background-color: transparent; border-color: var(--card-bd); box-shadow: inset 0 1px 0 var(--card-hi), var(--card-sh);
+}
+html:root:root:root:root #courseApp .cs-unit.lock { background: var(--glass); border-color: var(--glass-hi); box-shadow: none; }
+html:root:root:root:root #courseApp .cs-lv.on { background: linear-gradient(160deg, var(--glass-on), var(--glass)); border-color: color-mix(in srgb, var(--nx) 55%, transparent); }
+html:root:root:root:root #courseApp .cs-lv.on :is(b, small) { color: var(--ink); }
+html:root:root:root:root :is(.cs-prepnote, .cs-soonbox) { border-style: dashed; border-color: color-mix(in srgb, var(--nx) 50%, transparent); }

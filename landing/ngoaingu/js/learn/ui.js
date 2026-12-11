@@ -1,5 +1,6 @@
 /* Vẽ khu luyện tập từ trạng thái engine: tab ngôn ngữ + XP/chuỗi ngày, chọn tình huống, khung chat + thanh soạn tin, phản hồi, kết thúc.
    Chữ lấy từ i18n theo data-lang; icon là SVG 3D mềm (js/icons.js). */
+import { setFullscreen } from "./fs-convo.js";
 import * as Speech from "./speech.js";
 import * as Progress from "./progress.js";
 import { romaji } from "./lang-rules/ja.js";
@@ -348,6 +349,8 @@ export function mount(root, E, T, titles, ui) {
   }
   function draw() {
     root.replaceChildren(head());
+    const convo = !(S.phase === "pick-situation" || !S.sit || S.phase === "done");
+    setFullscreen(root, convo, () => E.backToPick());   // điện thoại: toàn màn hình; máy tính: hộp giữa màn hình + nền mờ
     if (S.phase === "pick-situation" || !S.sit) {
       root.appendChild(pick());
       return;

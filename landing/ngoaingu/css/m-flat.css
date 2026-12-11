@@ -1,0 +1,28 @@
+/* PHONG CÁCH PHẲNG mobile (V2 mục 10.2, ≤600px). Nạp SAU CÙNG (build.js). Chỉ ghi đè bằng biến theme/persona (--bg --panel --line --accent --on-accent --ink…), không gán cứng màu.
+   Bỏ: quầng sáng/gradient nền, dải màu sau hero, viền màu, glow, bóng dày, gradient nút, thanh màu hover của thẻ. Không đụng khung hội thoại kính (.ng-convo) và màn gọi Học thử (rp-*). */
+@media (max-width: 600px) {
+  :root:root:root body:not(.tp-focus) { background: var(--bg); background-image: none; }
+  :root:root:root :is(.sec.alt, .sec, .hero, .vp-hero, .ng-hero, .endcta) { background: none; border-block: 0; box-shadow: none; }
+  :root:root:root .sec.alt { background: none; }
+  /* thẻ: nền --panel phẳng, bo 16px, đúng MỘT viền hairline, không bóng/glow */
+  :root:root:root :is(.ng-zone:not(.ng-convo), .ng-chip, .ng-lang, .ng-sit, .ng-plancard, .pl-card, .st-card, .vt-card, .vs-topic, .vc, .vcf-topic, .vcf-row, .vcf-lvcard, .ng-fbx, .ng-vf li,
+    .steps li, .ng-perks li, .faq details, .hm-card, .dl-card, .rt-card, .pk-today, .pk-remind, .pk-done, .cs-stat, .cs-lv, .cs-unit, .cs-lesson, .cs-cert, .ng-vform, .vp-stat, .plan, .feat) {
+    background: var(--panel); background-image: none; border: 1px solid var(--line); border-radius: var(--m-r-card, 16px); box-shadow: none; transform: none; }
+  :root:root:root .cs-bar { display: none; }
+  :root:root:root :is(.ng-chip, .ng-sit, .ng-lang, .vt-card, .st-card):is(:hover, :active, :focus-visible) { transform: none; box-shadow: none; border-color: var(--line); }
+  /* ô icon chủ đề: không khung riêng */
+  :root:root:root :is(.ng-chip .ng-ci, .ng-sit-ic, .ng-glyph) { background: none; box-shadow: none; border: 0; }
+  /* nút chính: nền --accent ĐẶC cao 48; nút phụ: trong suốt, chữ --accent, viền mảnh */
+  :root:root:root :is(.btn:not(.ghost):not(.sm), .ng-btn.go, .vs-go) { min-height: var(--m-btn-h, 48px); background-color: var(--accent); background-image: none; border: 0; box-shadow: none; color: var(--on-accent, #fff); text-shadow: none; }
+  :root:root:root :is(.btn.ghost, .btn.alt, .ng-btn:not(.go)) { min-height: var(--m-btn-h-sm, 44px); background: transparent; background-image: none; box-shadow: none; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+  /* chip / tab: phẳng */
+  :root:root:root :is(.vs-chip, .pl-chip, .ng-pill, .st-chip, .st-f):not(.on):not([aria-pressed="true"]) { background: var(--panel); background-image: none; border: 1px solid var(--line); box-shadow: none; }
+  /* chữ: không glow/gradient */
+  :root:root:root :is(h1, h2, h3, .hero h1, .sec h2) { text-shadow: none; }
+  :root:root:root .sec h2::after { background: var(--accent); }
+  /* tối: MỌI phần tử đặc nền --accent (sáng) dùng chữ --on-accent (tối) — một kiểu duy nhất, ghi đè chữ trắng ép của dark.css */
+  html[data-theme="dark"]:root:root:root :is(.ng-tab.on, .vt-tab.on, .vt-segb.on, .vs-chip.on, .vs-tab.on, .st-chip.on, .st-f.on, .pl-chip.cur, .pl-n, .ng-btn.go, .vs-go,
+    .btn:not(.ghost):not(.sm), .ng-chip.on, [aria-pressed="true"].ng-chip, button[aria-pressed="true"]:not(.m-ti):not(.m-set-b)) {
+    background-color: var(--accent) !important; background-image: none !important; border-color: var(--accent) !important; color: var(--on-accent) !important; }
+  html[data-theme="dark"]:root:root:root :is(.ng-tab.on, .vt-tab.on, .st-chip.on, .ng-btn.go, .btn:not(.ghost):not(.sm)) :is(span, b, i, em, svg) { color: inherit; }
+}

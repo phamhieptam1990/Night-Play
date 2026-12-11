@@ -1,0 +1,11 @@
+/* Tab / công tắc đang chọn (English|日本語|한국어, Slide|Danh sách…): một màu nhấn đặc, giữ nguyên khi rê chuột (hover-fx.css làm mất nền, nightcard.css dùng gradient tím-cam). Nạp SAU persona-theme.css. */
+:root:root:root :is(.vt-tab.on, .vt-segb.on, .ng-tab.on, .vs-chip.on, .vs-tab.on):is(:hover, :focus-visible, :active), :root:root:root :is(.vt-tab.on, .vt-segb.on, .ng-tab.on, .vs-chip.on, .vs-tab.on) {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-size: 100% 100%;
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent, #fff);
+  transform: none;
+}
+/* giao diện tối: nền nhấn sáng nên chữ tối mới đọc được */
+html[data-theme="dark"]:root:root:root :is(.vt-tab.on, .vt-segb.on, .ng-tab.on) { color: #12141f; }

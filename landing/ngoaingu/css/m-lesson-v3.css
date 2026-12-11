@@ -1,0 +1,14 @@
+/* Màn hội thoại bài học trên trang chủ (body.ng-convo-open) — mobile v3 (docs/MOBILE-LAYOUT-RULES.md). Nạp SAU CÙNG (<!--m-last:…--> trong tpl.html).
+   (1) Nút 🌐 của trang chủ không nổi đè lên thanh bài học (đổi tiếng thì thoát ra trang chủ). (2) Công tắc "Cách đọc" (tiếng Nhật/Hàn) có nhãn rõ,
+   viên thuốc mảnh — trước bị tô thành ô vuông màu nhấn chỉ có chấm trắng, không ai hiểu là gì. */
+@media (max-width: 600px) {
+  body.ng-convo-open .ng-head .m-lang-btn { display: none; }
+  html[data-theme]:root:root:root:root:root .ng-bar-top .ng-toggle, :root:root:root:root .ng-bar-top .ng-toggle { gap: 6px; min-height: 40px; height: 40px; padding: 0 12px 0 8px; border-radius: 99px; font-size: 12.5px; font-weight: 700;
+    background: color-mix(in srgb, currentColor 10%, transparent) !important; border: 1px solid color-mix(in srgb, currentColor 28%, transparent) !important;
+    box-shadow: none !important; color: inherit; }
+  :root:root:root:root .ng-bar-top .ng-toggle span:last-child { display: inline; white-space: nowrap; }
+  :root:root:root:root .ng-bar-top .ng-toggle .ng-knob { width: 30px; height: 18px; background: color-mix(in srgb, currentColor 30%, transparent); }
+  :root:root:root:root .ng-bar-top .ng-toggle .ng-knob::after { width: 14px; height: 14px; }
+  :root:root:root:root .ng-bar-top .ng-toggle.on .ng-knob { background: var(--accent); }
+  :root:root:root:root .ng-bar-top .ng-toggle.on .ng-knob::after { transform: translateX(12px); }
+}

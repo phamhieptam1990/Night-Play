@@ -1,0 +1,17 @@
+{
+  "*": [
+    "m-base.css",
+    "m-header.css",
+    "m-fab.css",
+    "m-tabbar.css",
+    "m-pagebar.css",
+    "m-lang.css",
+    "m-pop.css",
+    "m-loader.css",
+    "m-fs-bar-v3.css",
+    "m-bar-bottom.css",
+    "m-menu-v3.css",
+    "m-menu-ic-v3.css",
+    "m-menu-rp-v3.css"
+  ]
+}

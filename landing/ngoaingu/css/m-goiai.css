@@ -1,0 +1,320 @@
+/* Mobile gọn cho Gói AI (gói P4): nhãn "Phổ biến nhất" không đè giá, bước không cắt chữ. */
+@media (max-width: 599px) {
+  .badge {
+    top: -10px;
+    right: 14px;
+    left: auto;
+    line-height: 1;
+    padding: 4px 9px;
+    font-size: 11px;
+  }
+  .steps li {
+    flex: none;
+    padding-right: 2px;
+  }
+  .steps li.bar {
+    flex: 1;
+    min-width: 12px;
+  }
+  .steps li span {
+    white-space: nowrap;
+  }
+  .plan .price {
+    margin-top: 2px;
+  }
+}
+.cmpd > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.cmpd > summary::-webkit-details-marker {
+  display: none;
+}
+.cmpd > summary h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.cmpd > summary h2::after {
+  content: "▾";
+  font-size: 0.8em;
+  color: var(--accent);
+}
+.cmpd[open] > summary h2::after {
+  content: "▴";
+}
+@media (max-width: 599px) {
+  /* các gói vuốt ngang, thấy mép gói kế */
+  .plans {
+    display: flex;
+    gap: var(--m-s3, 12px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    padding: 14px 16px 6px;
+    margin-inline: -16px;
+    scrollbar-width: none;
+  }
+  .plans::-webkit-scrollbar {
+    display: none;
+  }
+  .plan {
+    flex: 0 0 74%;
+    scroll-snap-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: var(--m-s3, 12px) var(--m-s4, 16px);
+  }
+  .plan .price,
+  .plan .per,
+  .plan .desc {
+    text-align: left;
+  }
+  .plan .price {
+    font-size: 24px;
+  }
+  .cmpd {
+    margin-top: var(--m-s3, 12px);
+  }
+  .cmpd > summary {
+    min-height: var(--m-tap, 44px);
+    display: flex;
+    align-items: center;
+  }
+  .cmpd > summary h2 {
+    font-size: 16px;
+  }
+}
+.perks {
+  display: none;
+}
+/* V2 phẳng cho Gói AI trên điện thoại: header gọn 48px, nền --bg, một màu nhấn */
+@media (max-width: 599px) {
+  :root:root html,
+  :root:root body {
+    background: var(--bg);
+    background-image: none;
+  }
+  :root:root body::before,
+  :root:root body::after {
+    display: none;
+  }
+  :root:root .nav {
+    height: 48px;
+    padding: 0 var(--m-s3, 12px) 0 var(--m-page, 16px);
+    background: var(--bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  :root:root .nav .mark .mk,
+  :root:root .nav #themeBtn,
+  :root:root .nav #ptBtn {
+    display: none;
+  }
+  :root:root .nav .mark span:last-child {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  :root:root .nav .back,
+  :root:root .nav #langMenu {
+    height: 40px;
+    min-height: 40px;
+    border: 0;
+    background: transparent;
+  }
+  :root:root .hero {
+    background: none;
+    background-image: none;
+    box-shadow: none;
+    padding: 4px 0 2px;
+  }
+  :root:root .hero h1 {
+    font-size: 22px;
+    font-weight: 700;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+  :root:root .cycle button[aria-checked="true"],
+  :root:root .cycle .on {
+    background: var(--accent);
+    background-image: none;
+    color: var(--on-accent, #fff);
+    box-shadow: none;
+  }
+  :root:root .steps li.on b {
+    background: var(--accent);
+    background-image: none;
+  }
+  .perks {
+    display: grid;
+    gap: var(--m-s2, 8px);
+    list-style: none;
+    margin: var(--m-s4, 16px) 0 0;
+    padding: 0;
+    font-size: 15px;
+    color: var(--ink2);
+  }
+  .perks li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--m-s2, 8px);
+  }
+  .perks .ck {
+    flex: none;
+    color: var(--accent);
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+  }
+  .perks .ck svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+@media (max-width: 599px) {
+  html:root:root:root,
+  html:root:root:root body {
+    background: var(--bg) !important; /* persona-theme.css / nightpass-ui.css đặt gradient + sao bằng !important */
+    background-image: none !important;
+  }
+  html:root:root:root::before,
+  html:root:root:root::after,
+  html:root:root:root body::before,
+  html:root:root:root body::after {
+    display: none !important;
+  }
+  .perks .ck {
+    background: none;
+    color: var(--accent);
+  }
+}
+@media (max-width: 599px) {
+  html[data-theme="dark"]:root:root .steps li.on b {
+    color: #12141f; /* nền nhấn sáng ở giao diện tối */
+  }
+}
+
+/* Thanh trang (m-pagebar) đã có tên "Gói AI": bỏ tiêu đề lặp trong thân trên mobile */
+@media (max-width: 600px) { body .hero h1 { display: none; } }
+/* 3 gói xếp dọc (không cắt hai bên), nút thanh toán ghim đáy, nửa dưới không trống */
+@media (max-width: 599px) {
+  :root:root main > .in {
+    min-height: calc(100vh - 48px);
+    min-height: calc(100dvh - 48px);
+    display: flex;
+    flex-direction: column;
+  }
+  :root:root #s1 {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+  }
+  :root:root #s1 .plans {
+    flex-direction: column;
+    overflow: visible;
+    scroll-snap-type: none;
+    padding: var(--m-s3, 12px) 0 0;
+    margin-inline: 0;
+    gap: var(--m-s2, 8px);
+  }
+  :root:root #s1 .plan {
+    flex: none;
+    width: 100%;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--m-s3, 12px);
+    row-gap: 0;
+    padding: 10px var(--m-s4, 16px);
+    min-height: 56px;
+  }
+  :root:root #s1 .plan .ph {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  :root:root #s1 .plan .price {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    font-size: 20px;
+    margin: 0;
+    text-align: right;
+  }
+  :root:root #s1 .plan .price small {
+    font-size: 12px;
+  }
+  :root:root #s1 .plan .per {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 12px;
+  }
+  :root:root #s1 .plan .inc,
+  :root:root #s1 .plan .valid {
+    display: none;
+  }
+  :root:root #s1 .plan .badge {
+    top: -9px;
+    right: auto;
+    left: 14px;
+  }
+  :root:root #s1 .perks {
+    margin-top: var(--m-s3, 12px);
+  }
+  :root:root #s1 .perks .ck {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+    margin-top: 0;
+  }
+  :root:root #s1 .perks li {
+    align-items: center;
+  }
+  :root:root #s1 .next {
+    order: 9;
+    margin: auto -16px 0;
+    padding: var(--m-s2, 8px) 76px calc(var(--m-s2, 8px) + var(--m-bottom, 0px)) 16px;
+    background: var(--bg);
+  }
+  :root:root #s1 .next .cta {
+    max-width: none;
+    width: 100%;
+    padding: 12px;
+  }
+  :root:root #s1 .plan .price small {
+    display: inline;
+  }
+  :root:root #s1 .cmpd {
+    order: 8;
+    padding-bottom: var(--m-s3, 12px);
+  }
+}
+@media (max-width: 599px) {
+  :root:root .hero {
+    padding: 0;
+  }
+  :root:root #s1 .cycle {
+    margin-block: 4px 0;
+  }
+  :root:root #s1 .plans {
+    padding-top: 10px;
+  }
+  :root:root #s1 .perks {
+    margin-top: var(--m-s2, 8px);
+    gap: 6px;
+  }
+  :root:root #s1 .perks .ck {
+    background: var(--accent);
+    color: var(--on-accent, #fff);
+  }
+  :root:root #s1 .perks .ck svg {
+    width: 16px;
+    height: 16px;
+  }
+}

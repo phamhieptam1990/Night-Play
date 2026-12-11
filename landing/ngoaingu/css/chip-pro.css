@@ -21,7 +21,7 @@
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 16%, transparent);
 }
 :root:root .ng-ct { gap: 5px; }
-:root:root .ng-ct b { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:root:root .ng-ct b { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; line-height: 1.2; overflow-wrap: normal; }
 .ng-cp { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .ng-cp .ng-stars { grid-column: auto; padding: 0; background: none; font-size: 13px; }
 .ng-cp small { font-size: 12px; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }

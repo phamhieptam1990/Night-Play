@@ -276,6 +276,7 @@ Nguyên tắc dự án: game chạy **offline, không lag, không gọi máy ch�
 - Nếu sau này đo thấy máy yếu bị giật, xử lý bằng cách **tách lớp tĩnh/động** hoặc tạm dừng hoạt ảnh ngoài màn hình, **không** bằng cách bỏ bớt vật khỏi cảnh, trừ khi chủ site đồng ý.
 
 ## 7. Trước khi báo "xong"
+- **Giao diện mobile (≤600px) mọi trang**: theo [docs/MOBILE-LAYOUT-RULES.md](docs/MOBILE-LAYOUT-RULES.md); Ngoại Ngữ được `scripts/ngoaingu/check-mobile.js` đo TỰ ĐỘNG trong check.js (cỡ thật 375×553 có thanh địa chỉ) — phải đạt mới commit.
 - [ ] `check.js` "✓ tất cả đạt"
 - [ ] `check-landscape.js` "✓ màn ngang đạt" (nếu đụng bố cục/giao diện)
 - [ ] `check-skins.js` "✓ skin Night Pass đạt" (nếu đụng `server/pro/*.js` hoặc CSS dùng chung)

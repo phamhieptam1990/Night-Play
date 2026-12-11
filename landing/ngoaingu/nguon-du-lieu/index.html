@@ -3,7 +3,7 @@
 <head>
 <script src="/shared/noframe.js"></script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Nguồn dữ liệu từ vựng và giấy phép | Học Vui Ngoại Ngữ</title>
 <meta name="description" content="Từ điển và dịch vụ chúng tôi dùng cho mục từ vựng: nguồn, giấy phép, mức phủ và những điều chưa có.">
 <link rel="canonical" href="https://nightplay.vn/ngoaingu/nguon-du-lieu/">
@@ -23,6 +23,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/shared/fonts.css">
 <link rel="stylesheet" href="/shared/theme.css">
 <link rel="stylesheet" href="/lp/landing.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-tokens.css">
 <link rel="stylesheet" href="/ngoaingu/css/ngoaingu.css">
 <link rel="stylesheet" href="/ngoaingu/css/nav-icons.css">
 <link rel="stylesheet" href="/ngoaingu/css/learn.css">
@@ -35,13 +36,49 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/ngoaingu/css/hover.css">
 <link rel="stylesheet" href="/ngoaingu/css/card-system.css">
 <link rel="stylesheet" href="/ngoaingu/css/hover-fx.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-base.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-header.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-fab.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-tabbar.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-pagebar.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-lang.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-pop.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-loader.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-fs-bar-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-bar-bottom.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-menu-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-menu-ic-v3.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-menu-rp-v3.css">
 <link rel="stylesheet" href="/ngoaingu/css/persona-theme.css">
+<link rel="stylesheet" href="/ngoaingu/css/tab-active.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-static.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-static2.css">
 <script src="/ngoaingu/js/persona-theme.js"></script>
 <link rel="stylesheet" href="/ngoaingu/css/font-size.css">
 <script src="/ngoaingu/js/font-size.js"></script>
 <link rel="stylesheet" href="/ngoaingu/css/age-mode.css">
 <script src="/ngoaingu/js/age-mode.js"></script>
 <script src="/ngoaingu/js/card-bar.js" defer></script>
+<link rel="stylesheet" href="/ngoaingu/css/m-fs.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-app.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-nav.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-flat.css">
+<script src="/ngoaingu/js/m-fs.js" defer></script>
+<script src="/ngoaingu/js/m-app.js" defer></script>
+<script src="/ngoaingu/js/m-pagebar.js" defer></script>
+<script src="/ngoaingu/js/m-lang.js" defer></script>
+<script src="/ngoaingu/js/m-nav.js" defer></script>
+<script src="/ngoaingu/js/m-me.js" defer></script>
+<script src="/ngoaingu/js/m-focus.js" defer></script>
+<script src="/ngoaingu/js/m-bar-bottom.js" defer></script>
+<script type="module" src="/ngoaingu/js/m-dict-fs.js"></script>
+<link rel="stylesheet" href="/ngoaingu/css/persona-neon.css">
+<link rel="stylesheet" href="/ngoaingu/css/pn-glass.css">
+<link rel="stylesheet" href="/ngoaingu/css/pn-search.css">
+<link rel="stylesheet" href="/ngoaingu/css/pn-toggle.css">
+<link rel="stylesheet" href="/ngoaingu/css/pn-hero.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-persona-neon.css">
+<script src="/ngoaingu/js/persona-hero.js" defer></script>
 <meta property="og:image" content="https://nightplay.vn/ngoaingu/assets/og/og-vi.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Học Vui Ngoại Ngữ">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Nguồn dữ liệu từ vựng và giấy phép | Học Vui Ngoại Ngữ"><meta name="twitter:description" content="Từ điển và dịch vụ chúng tôi dùng cho mục từ vựng: nguồn, giấy phép, mức phủ và những điều chưa có."><meta name="twitter:image" content="https://nightplay.vn/ngoaingu/assets/og/og-vi.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","EducationalOrganization"],"@id":"https://nightplay.vn/#ngoaingu-org","name":"Học Vui Ngoại Ngữ","description":"Play Hub (nightplay.vn) là nền tảng học và chơi trực tuyến chạy ngay trên trình duyệt: game ngắn không quảng cáo, Học Vui cho học sinh lớp 1–5, và Học Vui Ngoại Ngữ giúp luyện tiếng Anh, Nhật, Hàn bằng tra từ vựng, luyện nghe, nghe người thật phát âm và nói với giáo viên AI. Dùng thử miễn phí, không cần tài khoản.","parentOrganization":{"@id":"https://nightplay.vn/#org"},"url":"https://nightplay.vn/ngoaingu/","logo":"https://nightplay.vn/ngoaingu/assets/mascot.svg","email":"support@nightplay.vn"},{"@type":"WebSite","@id":"https://nightplay.vn/ngoaingu/#site","url":"https://nightplay.vn/ngoaingu/","name":"Học Vui Ngoại Ngữ","inLanguage":"vi","publisher":{"@id":"https://nightplay.vn/#ngoaingu-org"}},{"@type":"WebPage","@id":"https://nightplay.vn/ngoaingu/nguon-du-lieu/#page","url":"https://nightplay.vn/ngoaingu/nguon-du-lieu/","name":"Nguồn dữ liệu từ vựng và giấy phép | Học Vui Ngoại Ngữ","description":"Từ điển và dịch vụ chúng tôi dùng cho mục từ vựng: nguồn, giấy phép, mức phủ và những điều chưa có.","inLanguage":"vi","isPartOf":{"@id":"https://nightplay.vn/ngoaingu/#site"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://nightplay.vn/ngoaingu/assets/og/og-vi.png","width":1200,"height":630}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Học Vui Ngoại Ngữ","item":"https://nightplay.vn/ngoaingu/"},{"@type":"ListItem","position":2,"name":"Nguồn dữ liệu từ vựng và giấy phép","item":"https://nightplay.vn/ngoaingu/nguon-du-lieu/"}]}]}</script>
@@ -69,10 +106,12 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
   </div>
  </div>
 </section>
-<section class="sec" id="nguon"><div class="wrap narrow">
- <h2>Mức phủ thật</h2><p class="srcp-p">Gói offline hiện có 57.925 từ tiếng Anh thông dụng, 22.671 từ tiếng Nhật thông dụng và 35.457 từ tiếng Hàn. Từ thông dụng có kết quả tức thì, chạy cả khi mất mạng sau lần tải đầu. Từ hiếm có thể chỉ có nghĩa tiếng Anh hoặc phải tra trực tuyến; chúng tôi không hứa từ nào cũng có.</p>
+<div class="m-panels" data-key="src">
+<section class="sec m-panel" id="nguon" data-title="Mức phủ thật"><div class="wrap narrow">
+ <h2>Mức phủ thật</h2><ul class="m-nums" aria-hidden="false"><li><i class="m-t1">A</i><b>English</b><em>57.925</em></li><li><i class="m-t2">あ</i><b>日本語</b><em>22.671</em></li><li><i class="m-t3">한</i><b>한국어</b><em>35.457</em></li></ul>
+ <p class="srcp-p">Gói offline hiện có 57.925 từ tiếng Anh thông dụng, 22.671 từ tiếng Nhật thông dụng và 35.457 từ tiếng Hàn. Từ thông dụng có kết quả tức thì, chạy cả khi mất mạng sau lần tải đầu. Từ hiếm có thể chỉ có nghĩa tiếng Anh hoặc phải tra trực tuyến; chúng tôi không hứa từ nào cũng có.</p>
 </div></section>
-<section class="sec alt"><div class="wrap">
+<section class="sec alt m-panel" data-title="Nguồn"><div class="wrap">
  <div class="srcp-wrap"><table class="srcp-table"><thead><tr><th>Nguồn</th><th>Dùng để làm gì</th><th>Giấy phép</th></tr></thead><tbody>
   <tr><td data-th="Nguồn">Wiktionary qua kaikki.org (Wiktextract)</td><td data-th="Dùng để làm gì">Nghĩa tiếng Anh, loại từ, phiên âm của tiếng Anh và tiếng Hàn trong gói offline</td><td data-th="Giấy phép">CC BY-SA 4.0 và GFDL</td></tr>
   <tr><td data-th="Nguồn">JMdict (bản jmdict-simplified, EDRDG)</td><td data-th="Dùng để làm gì">Từ điển tiếng Nhật: chữ, cách đọc kana, loại từ, nghĩa tiếng Anh</td><td data-th="Giấy phép">CC BY-SA 4.0</td></tr>
@@ -88,13 +127,14 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
   <tr><td data-th="Nguồn">KanjiVG</td><td data-th="Dùng để làm gì">Thứ tự nét chữ Nhật (kana và chữ Hán) cho phần “Cách viết” (© Ulrich Apel, kanjivg.tagaini.net). Dữ liệu nét đã chuyển dạng giữ cùng giấy phép</td><td data-th="Giấy phép">CC BY-SA 3.0</td></tr>
  </tbody></table></div>
 </div></section>
-<section class="sec"><div class="wrap narrow">
+<section class="sec m-panel" data-title="Chia sẻ lại"><div class="wrap narrow">
  <h2>Chia sẻ lại</h2><p class="srcp-p">Phần dữ liệu từ điển trong thư mục data/dict của trang được phân phối lại theo CC BY-SA 4.0: ghi công nguồn gốc và giữ nguyên giấy phép khi dùng lại. Bản ghi giấy phép đi kèm gói dữ liệu.</p>
 </div></section>
-<section class="sec alt"><div class="wrap narrow">
+<section class="sec alt m-panel" data-title="Những điều chưa có"><div class="wrap narrow">
  <h2>Những điều chưa có</h2>
  <ul class="perks ng-perks srcp-gap"><li>Ví dụ có bản dịch tiếng Việt chỉ có cho một phần từ (tiếng Anh và tiếng Nhật khá nhiều, tiếng Hàn rất ít) vì Tatoeba chưa có đủ câu.</li><li>Từ vựng tiếng Nhật, tiếng Hàn ở các chủ đề cần người bản ngữ duyệt thêm.</li><li>Một phần nghĩa tiếng Việt (danh sách 5.000 từ theo cấp CEFR và 25 chủ đề IELTS) do AI soạn, đang chờ người rà; được gắn nhãn “bản nháp”.</li></ul>
 </div></section>
+</div>
 </main>
 <footer class="foot">
  <div class="wrap"><div class="fcols">
@@ -106,6 +146,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 </footer>
 <script src="/shared/tts.js"></script>
 <script src="/ngoaingu/js/theme-lang.js"></script>
+<script src="/ngoaingu/js/m-tabs-fade.js"></script>
 <script src="/shared/track.js"></script><script src="/shared/track-site.js" data-site="ngoaingu"></script>
 </body>
 </html>

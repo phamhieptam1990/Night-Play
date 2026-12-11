@@ -28,6 +28,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/ngoaingu/css/loader.css">
 <link rel="stylesheet" href="/ngoaingu/css/learn.css">
 <link rel="stylesheet" href="/ngoaingu/css/chat.css">
+<link rel="stylesheet" href="/ngoaingu/css/chat-fb.css">
 <link rel="stylesheet" href="/ngoaingu/css/feedback.css">
 <link rel="stylesheet" href="/ngoaingu/css/polish.css">
 <link rel="stylesheet" href="/ngoaingu/css/polish-hero.css">
@@ -38,10 +39,12 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/ngoaingu/css/dark.css">
 <link rel="stylesheet" href="/ngoaingu/css/hover.css">
 <link rel="stylesheet" href="/ngoaingu/css/retention.css">
+<link rel="stylesheet" href="/ngoaingu/css/week-card.css">
 <link rel="stylesheet" href="/ngoaingu/css/remind.css">
 <link rel="stylesheet" href="/ngoaingu/css/home.css">
 <link rel="stylesheet" href="/ngoaingu/css/rp-mem.css">
 <link rel="stylesheet" href="/ngoaingu/css/rp-plan.css">
+<link rel="stylesheet" href="/ngoaingu/css/rp-glass.css">
 <link rel="stylesheet" href="/ngoaingu/css/rp-end.css">
 <link rel="stylesheet" href="/ngoaingu/css/daily.css">
 <link rel="stylesheet" href="/ngoaingu/css/light-cards.css">
@@ -50,7 +53,14 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/ngoaingu/css/lang-cards.css">
 <link rel="stylesheet" href="/ngoaingu/css/hover-fx.css">
 <link rel="stylesheet" href="/ngoaingu/css/persona-theme.css">
+<link rel="stylesheet" href="/ngoaingu/css/tab-active.css">
 <link rel="stylesheet" href="/ngoaingu/css/xp-tree.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-home.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-home-cards.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-home-progress.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-home-app.css">
+<!--m-last:m-lesson-v3.css-->
+<!--m-last:m-progress-v3.css-->
 <script src="/ngoaingu/js/persona-theme.js"></script>
 <link rel="stylesheet" href="/ngoaingu/css/font-size.css">
 <script src="/ngoaingu/js/font-size.js"></script>
@@ -72,6 +82,8 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
  </div>
 </header>
 <main id="main">
+<div class="m-panels" data-key="home">
+<div class="m-panel" id="luyen" data-title="{{tab.train}}">
 <section class="hero ng-hero" id="top">
  <div class="wrap ng-hero-in">
   <div class="ng-hero-txt">
@@ -81,15 +93,16 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
    </div>
    <h1>{{hero.h1}}</h1>
    <p class="lead">{{hero.lead}}</p>
-   <p class="lead" style="font-size:.95em;opacity:.85">{{hero.about}}</p>
+   <p class="lead ng-about">{{hero.about}}</p>
    <div class="ng-cta"><a class="btn big" href="{{try_path}}">{{hero.cta}}</a><a class="btn ghost" href="{{hoc_path}}">{{hero.hub}}</a></div>
    <ul class="ng-points"><li><img src="/ngoaingu/assets/icons/check.svg" width="22" height="22" alt="">{{hero.tag1}}</li><li><img src="/ngoaingu/assets/icons/check.svg" width="22" height="22" alt="">{{hero.tag2}}</li><li><img src="/ngoaingu/assets/icons/check.svg" width="22" height="22" alt="">{{hero.tag3}}</li></ul>
   </div>
-  <div class="ng-zone" id="hoc" role="region" aria-label="{{zone.label}}"><div class="ng-loader" role="status"><img src="/ngoaingu/assets/mascot.svg" width="76" height="76" alt=""><span>{{load.txt}}</span><span class="dots"><i></i><i></i><i></i></span></div><noscript>{{zone.noscript}}</noscript></div>
+  <div class="ng-zone" id="hoc" role="region" aria-label="{{zone.label}}"><div class="ng-loader" role="status"><span class="ld-stage"><img src="/ngoaingu/assets/mascot.svg" width="76" height="76" alt=""></span><span>{{load.txt}}</span><span class="dots"><i></i><i></i><i></i></span></div><noscript>{{zone.noscript}}</noscript></div>
  </div>
 </section>
 <section class="sec alt ng-home" id="home" data-plan="{{plan_path}}" data-vocab="{{vocab_path}}" data-sit="{{sit_path}}" hidden><div class="wrap"></div></section>
-<section class="sec" id="ngonngu"><div class="wrap">
+</div>
+<section class="sec m-panel" id="ngonngu" data-title="{{tab.langs}}"><div class="wrap">
  <h2>{{langs.h2}}</h2><p class="center ng-sub">{{langs.sub}}</p>
  <div class="ng-langs">
   <article class="ng-lang ng-lang-en"><span class="ng-glyph" aria-hidden="true">A</span><h3>{{l.en.name}}</h3><p>{{l.en.lv}}</p><q class="ng-ex">{{l.en.ex}}</q><p class="ng-cnt" data-count="en">{{count.en}} {{l.count}}</p><button class="btn sm" type="button" data-pick-lang="en">{{l.en.go}}</button></article>
@@ -97,7 +110,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
   <article class="ng-lang ng-lang-ko"><span class="ng-glyph" aria-hidden="true">한</span><h3>{{l.ko.name}}</h3><p>{{l.ko.lv}}</p><q class="ng-ex" lang="ko">{{l.ko.ex}}</q><p class="ng-cnt" data-count="ko">{{count.ko}} {{l.count}}</p><button class="btn sm" type="button" data-pick-lang="ko">{{l.ko.go}}</button></article>
  </div>
 </div></section>
-<section class="sec alt" id="tinhhuong"><div class="wrap">
+<section class="sec alt m-panel" id="tinhhuong" data-title="{{tab.sits}}"><div class="wrap">
  <h2>{{sit.h2}}</h2><p class="center ng-sub">{{sit.sub}}</p>
  <div class="ng-sits">
   <button class="ng-sit" type="button" data-pick-sit="food"><img class="ng-sit-ic" src="/ngoaingu/assets/icons/food.svg" width="48" height="48" alt=""><b>{{s.food}}</b><span>{{s.food.d}}</span></button>
@@ -108,7 +121,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
   <button class="ng-sit" type="button" data-pick-sit="shopping"><img class="ng-sit-ic" src="/ngoaingu/assets/icons/shopping.svg" width="48" height="48" alt=""><b>{{s.shopping}}</b><span>{{s.shopping.d}}</span></button>
  </div>
 </div></section>
-<section class="sec" id="lotrinh"><div class="wrap">
+<section class="sec m-panel" id="lotrinh" data-title="{{tab.plans}}"><div class="wrap">
  <h2>{{vocab.plans}}</h2><p class="center ng-sub">{{vocab.plansd}}</p>
  <div class="ng-plans">
   <a class="ng-plancard" href="{{plan_path}}#7-1"><img src="/ngoaingu/assets/icons/greet.svg" width="56" height="56" alt=""><b>{{vocab.p7}}</b><span>{{vocab.p7d}}</span></a>
@@ -117,10 +130,10 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
  </div>
  <p class="center"><a class="btn big" href="{{plan_path}}">{{vocab.plansgo}}</a> <a class="btn ghost" href="{{sit_path}}">{{vocab.sitgo}}</a></p>
 </div></section>
-<section class="sec alt" id="tuvung"><div class="wrap">
+<section class="sec alt m-panel" id="tuvung" data-title="{{tab.vocab}}"><div class="wrap">
  <h2>{{vocab.h2}}</h2><p class="center ng-sub">{{vocab.sub}}</p>
  <div class="ng-vt">
-  <form class="ng-vform" action="{{vocab_path}}" method="get" role="search"><input name="q" type="search" placeholder="{{vocab.ph}}" aria-label="{{vocab.ph}}" autocomplete="off"><button class="btn" type="submit">{{vocab.search}}</button></form>
+  <form class="ng-vform" action="{{vocab_path}}" method="get" role="search"><input name="q" type="search" placeholder="{{vocab.phs}}" aria-label="{{vocab.ph}}" autocomplete="off"><button class="btn" type="submit">{{vocab.search}}</button></form>
   <p class="ng-vtry"><span>{{vocab.try}}</span><a href="{{vocab_path}}?q=bread">bread</a><a href="{{vocab_path}}?q=%E9%A3%9F%E3%81%B9%E3%82%8B" lang="ja">食べる</a><a href="{{vocab_path}}?q=%EB%A8%B9%EB%8B%A4" lang="ko">먹다</a><a href="{{vocab_path}}?q=b%C3%A1nh%20m%C3%AC" lang="vi">bánh mì</a></p>
   <ul class="ng-vf">
    <li><img src="/ngoaingu/assets/icons/food.svg" width="56" height="56" alt=""><b>{{vocab.f1}}</b><span>{{vocab.f1d}}</span></li>
@@ -130,6 +143,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
   <p class="center"><a class="btn big" href="{{vocab_path}}">{{vocab.cta}}</a></p>
  </div>
 </div></section>
+<div class="m-panel m-more" id="timhieu" data-title="{{tab.more}}">
 <section class="sec" id="cach"><div class="wrap">
  <h2>{{how.h2}}</h2>
  <ol class="steps"><li>{{how.1}}</li><li>{{how.2}}</li><li>{{how.3}}</li><li>{{how.4}}</li></ol>
@@ -165,6 +179,8 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <section class="sec endcta center" id="cuoi"><div class="wrap">
  <h2>{{end.h2}}</h2><p>{{end.p}}</p><p><a class="btn big" href="{{try_path}}">{{end.cta}}</a></p>
 </div></section>
+</div>
+</div>
 </main>
 <footer class="foot">
  <div class="wrap"><div class="fcols">
@@ -173,6 +189,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
   <div class="fr"><nav class="flinks" aria-label="{{foot.nav}}"><a href="/">{{foot.hub}}</a><a href="/voice.html">{{foot.voice}}</a><a href="{{pay_path}}">{{nav.pay}}</a><a href="{{sources_path}}">{{foot.sources}}</a><a href="/privacy.html">{{foot.privacy}}</a><a href="/terms.html">{{foot.terms}}</a><a href="mailto:support@nightplay.vn">{{foot.contact}}</a></nav></div>
  </div></div>
 </footer>
+<script src="/ngoaingu/js/home/m-fold.js" defer></script>
 <script src="/shared/tts.js"></script>
 <script src="/ngoaingu/js/theme-lang.js"></script>
 <script type="module" src="/ngoaingu/js/main.js"></script>

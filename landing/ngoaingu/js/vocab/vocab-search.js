@@ -4,6 +4,15 @@ import { icon } from "../icons.js";
 import { tuneInput } from "../kbd-attrs.js";
 import * as Speech from "../learn/speech.js";
 import { el } from "./vocab-dom.js";
+/* xếp gợi ý: khớp đúng > bắt đầu bằng > chứa; cùng hạng thì từ ngắn trước (mục đầu = khớp nhất, ngay sát ô tìm khi danh sách mọc lên từ đáy) */
+export function rankSug(list, q) {
+  const k = q.trim().toLowerCase(),
+    rk = (s) => {
+      const w = s.w.toLowerCase(), r = (s.r || "").toLowerCase();
+      return w === k || r === k ? 0 : w.startsWith(k) || r.startsWith(k) ? 1 : w.includes(k) ? 2 : 3;
+    };
+  return list.map((s, i) => [s, i]).sort((a, b) => rk(a[0]) - rk(b[0]) || a[0].w.length - b[0].w.length || a[1] - b[1]).map((a) => a[0]);
+}
 export function createSearch(C) {
   const { S, t } = C;
   let timer = 0,
@@ -98,8 +107,11 @@ export function createSearch(C) {
       hideSug();
       return;
     }
-    S.sug = await Dict.suggest(q, S.filter);
-    if (my === seq) showSug();
+    const got = await Dict.suggest(q, S.filter);
+    if (my === seq) {
+      S.sug = rankSug(got, q);
+      showSug();
+    }
   }
   inp.addEventListener("compositionstart", () => {
     comp = true;
@@ -119,8 +131,11 @@ export function createSearch(C) {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       if (!S.sug.length) return;
       e.preventDefault();
-      S.act = (S.act + (e.key === "ArrowDown" ? 1 : -1) + S.sug.length) % S.sug.length;
+      const up = getComputedStyle(list).flexDirection === "column-reverse";   /* danh sách mọc lên từ đáy: ↑ = mục xa ô tìm hơn */
+      S.act = (S.act + ((e.key === "ArrowDown") !== up ? 1 : -1) + S.sug.length) % S.sug.length;
       showSug();
+      const a = list.children[S.act];
+      if (a && a.scrollIntoView) a.scrollIntoView({ block: "nearest" });
       inp.setAttribute("aria-activedescendant", "vso" + S.act);
     } else if (e.key === "Enter" && S.act >= 0) {
       e.preventDefault();

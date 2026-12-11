@@ -5,7 +5,7 @@ import { glyph } from "./rp-glyph.js";
 import { isMuted, setMuted } from "./rp-sound.js";
 export function createSound(t, sp, box, onPick, stage, extra) {
   const btn = el("button", "rp-slow rp-snd rp-menubtn"),
-    menu = el("div", "rp-menu"),
+    menu = el("div", "rp-menu m-menu"),
     mute = el("button", "rp-mi"),
     speed = el("button", "rp-mi"),
     scenes = el("button", "rp-mi"),

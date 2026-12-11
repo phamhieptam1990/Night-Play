@@ -9,6 +9,7 @@ import { topicProgress, quickDeck } from "./topic-progress.js";
 import { langTabs, viewToggle, slider } from "./vocab-slider.js";
 import { icon } from "../icons.js";
 import { el } from "./vocab-dom.js";
+import { fillList } from "./compact-list.js";
 function statsRow(C) {
   const { t, ui } = C;
   const row = el("div", "vp-stat-row vp-stats"),
@@ -112,7 +113,7 @@ export function topicView(C) {
     view.appendChild(slider(words, C.ctx, S.sidx, (i) => (S.sidx = i)));
   } else {
     const g = el("div", "vs-grid");
-    words.forEach((e) => g.appendChild(card(e, C.ctx)));
+    fillList(g, S.tview, words, C.ctx);
     view.appendChild(g);
   }
 }

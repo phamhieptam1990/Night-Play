@@ -14,7 +14,11 @@ const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/M
 if (!urls.length) { console.log("Cách dùng: node scripts/check-contrast.js <url> [--w=390] [--theme=both] [--ls=k=v] [--click=sel]"); process.exit(2); }
 
 function measure() {
-  const rgba = (s) => { const m = String(s).match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; };
+  const rgba = (s) => {   // rgb()/rgba() và color(srgb r g b / a) (do color-mix sinh ra, giá trị 0–1)
+    s = String(s); const c = s.match(/color\(srgb\s+([^)]+)\)/);
+    if (c) { const p = c[1].split(/[ ,/]+/).filter(Boolean).map(Number); return { r: p[0] * 255, g: p[1] * 255, b: p[2] * 255, a: p.length > 3 ? p[3] : 1 }; }
+    const m = s.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
+  };
   const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); };
   const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
   const over = (top, bot) => ({ r: top.r * top.a + bot.r * (1 - top.a), g: top.g * top.a + bot.g * (1 - top.a), b: top.b * top.a + bot.b * (1 - top.a), a: 1 });
@@ -46,8 +50,14 @@ function measure() {
     const el = n.parentElement; if (!el || seen.has(el)) continue; seen.add(el);
     const cs = getComputedStyle(el), r = el.getBoundingClientRect();
     if (cs.visibility === "hidden" || +cs.opacity === 0 || r.width < 2 || r.height < 2 || el.closest("[hidden],[aria-hidden=true]")) continue;
+    { const dt = el.closest("details:not([open])"); if (dt && !el.closest("summary")) continue; }   /* nội dung <details> đóng: có khung nhưng không vẽ */
     if (el.closest("svg")) continue;
-    if (r.bottom < 0 || r.top > innerHeight) continue;   // ngoài khung nhìn: cuộn/--click để đo phần khác
+    if (r.bottom < 0 || r.top > innerHeight || r.right <= 0 || r.left >= innerWidth) continue;   // ngoài khung nhìn: cuộn/--click để đo phần khác
+    { // bị lớp phủ (sheet/modal/scrim) che: không đo chữ nằm phía sau
+      const cx = Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), cy = Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2));
+      const top = document.elementFromPoint(cx, cy);
+      if (top && !el.contains(top) && !top.contains(el) && top.closest('[aria-modal="true"], [class*="scrim"], .m-fs')) continue;
+    }
     const fg = rgba(cs.color); if (!fg) continue;
     const bg = bgOf(el), px = parseFloat(cs.fontSize), bold = +cs.fontWeight >= 700;
     const need = px >= 24 || (px >= 18.66 && bold) ? 3 : 4.5;

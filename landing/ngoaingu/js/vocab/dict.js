@@ -3,6 +3,7 @@
 import { shardKey, shardFile } from "./shard-key.js";
 import { detect, strip, hira, forms, lev, romajiToKana } from "./normalize.js";
 import { withPivot } from "./pivot.js";
+import { withCefrVi, sugCefrVi } from "./cefr-vi.js";
 const D = "/ngoaingu/data/",
   cache = new Map();
 let topics = null,
@@ -261,6 +262,7 @@ async function withEx(list) {
 export async function lookup(q, filter) {
   const r = await lookup0(q, filter);
   await withPivot(r.list);
+  await withCefrVi(r.list);   /* từ ngoài chủ đề: nghĩa Việt từ bộ CEFR */
   return r;
 }
 async function lookup0(q, filter) {
@@ -369,7 +371,7 @@ export async function suggest(q, filter) {
       r.pre.concat(r.ex).forEach((e) => push(e));
     }
   }
-  return out;
+  return sugCefrVi(out);
 }
 
 /* số từ trong gói offline (unique, do bộ sinh ghi vào meta.count) + từ chủ đề */
