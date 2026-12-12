@@ -25,8 +25,8 @@
 .ng-links.open a[href*="tu-vung"],
 .ng-links.open a[href*="/vocab/"] { --i: url(/ngoaingu/assets/icons/cards.svg); }
 .ng-links.open a[href*="goi-ai"] { --i: url(/ngoaingu/assets/icons/bolt.svg); }
-.ng-links.open a[href*="hoc-thu"],
-.ng-links.open a[href*="/try/"] { --i: url(/ngoaingu/assets/icons/mic.svg); }
+.ng-links.open a[href*="hoc-cung-ai"],
+.ng-links.open a[href*="/learn-with-ai/"] { --i: url(/ngoaingu/assets/icons/mic.svg); }
 .ng-links.open a[href*="#hoidap"] { --i: url(/ngoaingu/assets/icons/bulb.svg); }
 .ng-links.open a[href*="nguon-du-lieu"],
 .ng-links.open a[href*="/sources/"] { --i: url(/ngoaingu/assets/icons/notebook.svg); }

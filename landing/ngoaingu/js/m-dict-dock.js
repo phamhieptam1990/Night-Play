@@ -82,8 +82,9 @@ export function makeDock(o) {
   function paintRec() {
     const q = inp.value.trim(), focused = d.activeElement === inp;
     const items = (dayW ? [[tx.day + " · " + dayW, dayW, true]] : []).concat(readRec().filter((w) => w !== dayW).slice(0, 6).map((w) => [w, w, false]));
-    const show = !q && !cards().length && (!o.page || focused) && items.length > 0;
-    head.hidden = !(!cards().length && (!o.page || focused)); lbl.textContent = show ? tx.rec : ""; paintLang();
+    const para = !!view.querySelector(".tp");   /* chế độ dịch đoạn (js/vocab/para-trans.js): không chip gần đây / hàng 🌐 */
+    const show = !para && !q && !cards().length && (!o.page || focused) && items.length > 0;
+    head.hidden = para || !(!cards().length && (!o.page || focused)); lbl.textContent = show ? tx.rec : ""; paintLang();
     rec.hidden = !show;
     const sig = items.map((i) => i[0]).join("|");
     if (!show || sig === lastSig) return;

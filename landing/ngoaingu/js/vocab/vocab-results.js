@@ -13,6 +13,9 @@ export function results(C, q, r) {
   if (!r.list.length) {
     const b = el("div", "vs-none");
     b.appendChild(el("p", "", t("v.noneHelp")));
+    const slot = el("div", "tm-slot");   /* thẻ "Dịch máy" (miss-trans.js, nạp lười chỉ khi không có kết quả) nằm trên gợi ý "ý bạn là" */
+    b.appendChild(slot);
+    import("./miss-trans.js").then((m) => slot.isConnected && slot.replaceWith(m.missCard(C, q))).catch(() => slot.remove());
     if (r.near.length) {
       b.appendChild(el("p", "ng-hint", t("v.didYouMean")));
       const row = el("div", "vs-near");

@@ -97,7 +97,7 @@ function mascot() {
 }
 const q = () => { const e = d.createElement("i"); e.className = "m-q"; e.textContent = "?"; e.setAttribute("aria-hidden", "true"); return e; };
 function mount() {
-  if (d.getElementById("m-dict-btn") || /\/(hoc-thu|try)\/?$/.test(location.pathname)) return;   /* trang Từ vựng đã có ô tra: không cần nút nổi */
+  if (d.getElementById("m-dict-btn") || /\/(hoc-cung-ai|learn-with-ai)\/?$/.test(location.pathname)) return;   /* trang Từ vựng đã có ô tra: không cần nút nổi */
   const b = d.createElement("button");
   b.id = "m-dict-btn"; b.type = "button"; b.setAttribute("aria-label", L.btn); b.title = L.btn;
   b.append(mascot(), q());   /* linh vật của bạn đồng hành đang chọn + bong bóng "?" */

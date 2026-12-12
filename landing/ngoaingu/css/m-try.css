@@ -1,4 +1,4 @@
-/* Mobile gọn cho Học thử /hoc-thu/ (gói P4): vòng focus gọn, chú thích nút gọi. Nạp sau rp-*.css. */
+/* Mobile gọn cho Học thử /hoc-cung-ai/ (gói P4): vòng focus gọn, chú thích nút gọi. Nạp sau rp-*.css. */
 @media (max-width: 600px) {
   :root:root :is(.rp-wl-age, .rp-welcome .rp-pers, .rp-d):focus-visible {
     outline: 2px solid #fff;

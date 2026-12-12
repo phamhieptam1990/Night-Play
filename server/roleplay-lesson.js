@@ -1,5 +1,5 @@
 "use strict";
-/* Chế độ "bài học" của giáo viên AI (trang /ngoaingu/hoc-thu/?lesson=…): trình duyệt gửi kèm mỗi lượt {goal, mustUse}; ở đây kiểm tra (không tin trình duyệt)
+/* Chế độ "bài học" của giáo viên AI (trang /ngoaingu/hoc-cung-ai/?lesson=…): trình duyệt gửi kèm mỗi lượt {goal, mustUse}; ở đây kiểm tra (không tin trình duyệt)
    và dựng khối chỉ dẫn ngắn cho prompt. Chuỗi bị cắt độ dài, bỏ ký tự điều khiển và < > { } [ ] (không cho chèn thẻ/lệnh). */
 const MAX_PHRASES = 6, MAX_GOAL = 200, MAX_PHRASE = 60;
 const clean = (v, n) => (typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f<>{}\[\]`]/g, " ").replace(/\s+/g, " ").trim().slice(0, n) : "");

@@ -7,7 +7,7 @@
   var EN = { situations: "Situations", plans: "Plans", vocab: "Vocabulary", learn: "Learn", "goi-ai": "AI plan", certificate: "Certificate", "coming-soon": "Coming soon", sources: "Sources", tools: "Tools" };
   var SUB = { "goi-ai": 1, "chung-chi": 1, "nguon-du-lieu": 1, "cong-cu": 1, tools: 1, "sap-ra-mat": 1, certificate: 1, sources: 1, "coming-soon": 1 };
   var title = home ? (en ? "Practice" : "Luyện") : (en ? EN[seg] || VI[seg] : VI[seg] || EN[seg]);
-  if (!title || /^(hoc-thu|try)$/.test(seg)) return;
+  if (!title || /^(hoc-cung-ai|learn-with-ai)$/.test(seg)) return;
   function build() {
     if (d.querySelector(".m-pagebar")) return;
     var bar = d.createElement("div"), root = en ? "/en/ngoaingu/" : "/ngoaingu/";

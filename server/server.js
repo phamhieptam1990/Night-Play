@@ -60,6 +60,9 @@ function notFound(res, rel) {
 }
 function serveStatic(req, res, pathname) {
   let rel; try { rel = decodeURIComponent(pathname); } catch { return send(res, 400, { error: "bad_path" }); }
+  /* Trang Học thử cũ đã đổi tên (hoc-thu → hoc-cung-ai, try → learn-with-ai): link cũ chuyển 301 về Trung tâm, giống _redirects ở bản thật (scripts/build.js) */
+  const moved = /^\/ngoaingu\/hoc-thu(\/|$)/.test(rel) ? "/ngoaingu/hoc/" : /^\/en\/ngoaingu\/try(\/|$)/.test(rel) ? "/en/ngoaingu/learn/" : "";
+  if (moved) { res.writeHead(301, { Location: moved }); return res.end(); }
   /* Địa chỉ thư mục không có "/" cuối (vd /hoc/tieng-anh): chuyển 301 sang có "/" như Cloudflare ở bản thật, thay vì 404 */
   if (!rel.endsWith("/") && !path.extname(rel)) {
     for (const base of [STATIC_ROOT, path.join(STATIC_ROOT, "landing")]) {
@@ -110,7 +113,7 @@ const server = http.createServer(async (req, res) => {
     return serveStatic(req, res, url.pathname);
   }
   let bodyText = "";
-  try { if (req.method === "POST") bodyText = await readBody(req, url.pathname === "/api/roleplay/stt" ? 160000 : url.pathname === "/api/ngai/sync" ? 210000 : url.pathname === "/api/ng/course/progress" ? 60000 : url.pathname === "/api/ng/ielts/writing" ? 400000 : url.pathname === "/api/ng/lt/check" ? 20000 : 10240); }
+  try { if (req.method === "POST") bodyText = await readBody(req, url.pathname === "/api/roleplay/stt" ? 160000 : url.pathname === "/api/ngai/sync" ? 210000 : url.pathname === "/api/ng/course/progress" ? 60000 : url.pathname === "/api/ng/ielts/writing" ? 400000 : url.pathname === "/api/ng/lt/check" ? 20000 : url.pathname === "/api/ng/ocr" ? 2900000 : 10240); }
   catch (e) { return send(res, e.code || 400, { error: e.message }); }
   const r = await handle({ method: req.method, pathname: url.pathname, query: url.searchParams, headers: req.headers, bodyText, ip: clientIp(req) });
   if (r.stream) {   // SSE thật: ghi từng đoạn

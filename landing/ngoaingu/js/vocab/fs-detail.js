@@ -17,6 +17,7 @@ export function initFsDetail(C) {
   }
   const detail = () => {
     if (S.q) return "“" + S.q + "”";
+    if (S.para) return ui === "en" ? "Translate text" : "Dịch đoạn";   /* chế độ dịch đoạn (para-trans.js) */
     if (S.tab === "grammar") return t("g.tab");
     if (S.tab === "gramlib") return t("gl.tab");
     if (/^(notebook|cefr|ielts|jlpt|topik)$/.test(S.tab)) {   /* Sổ từ, CEFR, IELTS, JLPT, TOPIK: cũng là màn con có ‹ (tên lấy từ mục đang chọn) */

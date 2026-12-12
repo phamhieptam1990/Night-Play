@@ -23,6 +23,43 @@
   to = "/help.html"
   status = 200
 
+# Trang Học thử cũ đã đổi tên (/ngoaingu/hoc-cung-ai/, /en/ngoaingu/learn-with-ai/): link cũ Google còn giữ chuyển vĩnh viễn về Trung tâm
+[[redirects]]
+  from = "/ngoaingu/hoc-thu"
+  to = "/ngoaingu/hoc/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ngoaingu/hoc-thu/"
+  to = "/ngoaingu/hoc/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ngoaingu/hoc-thu/*"
+  to = "/ngoaingu/hoc/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/ngoaingu/try"
+  to = "/en/ngoaingu/learn/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/ngoaingu/try/"
+  to = "/en/ngoaingu/learn/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/ngoaingu/try/*"
+  to = "/en/ngoaingu/learn/"
+  status = 301
+  force = true
+
 # Trang admin không để công cụ tìm kiếm lập chỉ mục (truy cập vẫn cần ADMIN_KEY)
 [[headers]]
   for = "/*"

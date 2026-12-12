@@ -13,13 +13,13 @@
   html:root:root:root:root .ng-pick > .ng-sum > small { grid-column: 2; grid-row: 2; align-self: end; font-size: 14px; font-weight: 700; line-height: 1.25; color: var(--ink); text-align: left; }
   html:root:root:root:root .ng-pick > .ng-sum > .ng-meter { grid-column: 2; grid-row: 3; align-self: start; height: 8px; border-radius: 8px; margin: 0; }
   html:root:root:root:root .ng-pick > .ng-sum > b { display: none; }
-  html:root:root:root:root .ng-pick > .ng-sum:not(:has(.pn-hero:not(:empty))) { padding: 10px 52px 10px 14px; grid-template-columns: minmax(0, 1fr); }
-  html:root:root:root:root .ng-pick > .ng-sum:not(:has(.pn-hero:not(:empty))) > :is(small, .ng-meter) { grid-column: 1; }
+  html:root:root:root:root .ng-pick > .ng-sum:not(.pn-has) { padding: 10px 52px 10px 14px; grid-template-columns: minmax(0, 1fr); }
+  html:root:root:root:root .ng-pick > .ng-sum:not(.pn-has) > :is(small, .ng-meter) { grid-column: 1; }
   /* lưới chủ đề cuộn trong: chừa lề cho bóng thẻ (overflow cắt bóng thành dải lạ) */
   html:root:root:root:root.m-app .ng-zone:not(.ng-convo) .ng-sitgrid { margin-inline: -10px; padding-inline: 10px; }
   /* chọn tuổi */
   html:root:root:root:root .cs-agecard .cs-aface:has(> .pn-age) { width: 96px; height: 96px; display: grid; place-items: center; }
-  html:root:root:root:root .cs-agecard .cs-aface:has(> .pn-age:not(:empty)) > svg { display: none; }
+  html:root:root:root:root .cs-agecard .cs-aface.pn-has > svg { display: none; }
   .pn-hero.pn-age { --pn-s: 96px; }
   /* Từ điển: trạng thái rỗng (chưa tra) có vật thể phía trên linh vật hỏi */
   .pn-hero.pn-dict { --pn-s: 112px; margin-bottom: -6px; }

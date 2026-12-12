@@ -99,9 +99,10 @@ fs.writeFileSync(path.join(dist, "_headers"), [
   "/lp/*.css", "  Cache-Control: no-cache", "",
   "/lp/*.js", "  Cache-Control: no-cache", ""
 ].join("\n"));
-/* Địa chỉ cũ của landing (/gioi-thieu/, /gioi-thieu/en/) chuyển vĩnh viễn về / và /en/: _redirects (Cloudflare assets/Netlify) + trang tĩnh dự phòng (meta refresh + canonical) cho host không đọc _redirects */
+/* Địa chỉ cũ của landing (/gioi-thieu/, /gioi-thieu/en/) chuyển vĩnh viễn về / và /en/; trang Học thử cũ (/ngoaingu/hoc-thu/, /en/ngoaingu/try/) về Trung tâm: _redirects (Cloudflare assets/Netlify) + trang tĩnh dự phòng (meta refresh + canonical) cho host không đọc _redirects */
 if (TARGET !== "admin") {
-  fs.writeFileSync(path.join(dist, "_redirects"), ["/gioi-thieu/en/  /en/  301", "/gioi-thieu/en  /en/  301", "/gioi-thieu/  /  301", "/gioi-thieu  /  301", "/google3c394dfd6adb6f09.html  /google-verify.txt  200", ""].join("\n"));
+  fs.writeFileSync(path.join(dist, "_redirects"), ["/gioi-thieu/en/  /en/  301", "/gioi-thieu/en  /en/  301", "/gioi-thieu/  /  301", "/gioi-thieu  /  301", "/ngoaingu/hoc-thu  /ngoaingu/hoc/  301", "/ngoaingu/hoc-thu/  /ngoaingu/hoc/  301", "/ngoaingu/hoc-thu/*  /ngoaingu/hoc/  301",
+    "/en/ngoaingu/try  /en/ngoaingu/learn/  301", "/en/ngoaingu/try/  /en/ngoaingu/learn/  301", "/en/ngoaingu/try/*  /en/ngoaingu/learn/  301", "/google3c394dfd6adb6f09.html  /google-verify.txt  200", ""].join("\n"));
   fs.writeFileSync(path.join(dist, "google-verify.txt"), "google-site-verification: google3c394dfd6adb6f09.html");   // Search Console: tệp .html bị Cloudflare chuyển 307 sang đường dẫn bỏ đuôi, nên phục vụ bằng rewrite 200
   for (const [dir, to] of [["gioi-thieu", "/"], ["gioi-thieu/en", "/en/"]]) {
     fs.mkdirSync(path.join(dist, dir), { recursive: true });

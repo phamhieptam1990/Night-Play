@@ -33,7 +33,7 @@ export function mount(root, T, ui) {
   const t = (k, v) => String(T[k] != null ? T[k] : k).replace(/\{(\w+)\}/g, (m, n) => (v && v[n] != null ? v[n] : ""));
   const S = { t, ui, tryPath: TRY[ui], index: null, lang: readPos().lang || "en", level: readPos().level || "A1", course: null, kid: false };
   let tok = 0;
-  /* quay về từ hoc-thu: ?u=<unitId> -> mở thẳng chương (hash), bỏ query; cộng XP bài AI vừa học xong */
+  /* quay về từ hoc-cung-ai: ?u=<unitId> -> mở thẳng chương (hash), bỏ query; cộng XP bài AI vừa học xong */
   try {
     const q = new URLSearchParams(location.search).get("u");
     if (q && /^[a-z]{2}-([a-z]\d|[a-z]{3,12})-u\d+$/.test(q)) {

@@ -16,6 +16,8 @@ from kokoro_onnx import Kokoro
 DIR = os.path.expanduser(os.environ.get("KOKORO_DIR", "~/Downloads"))
 PORT = int(os.environ.get("PORT", "8787"))
 LT = os.environ.get("LT_URL", "http://127.0.0.1:8081")   # LanguageTool (kiểm lỗi ngữ pháp)
+TR = os.environ.get("TR_URL", "http://127.0.0.1:5005")   # LibreTranslate (dịch đoạn văn, launchd vn.nightplay.libretranslate)
+OCR = os.environ.get("OCR_URL", "http://127.0.0.1:8790")   # PaddleOCR (đọc chữ trong ảnh, launchd vn.nightplay.ocr, tts-server/ocr_server.py)
 MELO = os.environ.get("MELO_URL", "http://127.0.0.1:8788")   # dịch vụ giọng Hàn (melo_ko.py)
 HOST = os.environ.get("HOST", "127.0.0.1")   # đặt 0.0.0.0 khi chạy trên VPS (kèm TTS_KEY)
 KEY = os.environ.get("TTS_KEY", "")   # có đặt thì mọi yêu cầu /tts* phải kèm header x-tts-key
@@ -103,8 +105,19 @@ class H(BaseHTTPRequestHandler):
             self.send_response(200); self.send_header("Content-Type", "application/json"); self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
         except Exception:
             self._json(502, {"error": "lt_down"})
+    def _fwd(self, url, cap, err):   # chuyển tiếp JSON sang dịch vụ trên máy qua cùng đường hầm + cùng khoá x-tts-key: /tr/translate (LibreTranslate), /ocr (PaddleOCR)
+        if KEY and self.headers.get("x-tts-key") != KEY: return self._json(401, {"error": "key"})
+        try:
+            n = min(int(self.headers.get("Content-Length") or 0), cap)
+            r = urllib.request.Request(url, self.rfile.read(n), {"Content-Type": "application/json"})
+            b = urllib.request.urlopen(r, timeout=20).read()
+            self.send_response(200); self.send_header("Content-Type", "application/json"); self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
+        except Exception:
+            self._json(502, {"error": err})
     def do_POST(self):
         if self.path == "/lt/v2/check": return self._lt()
+        if self.path == "/tr/translate": return self._fwd(TR + "/translate", 20000, "tr_down")   # server/ng-translate.js
+        if self.path == "/ocr": return self._fwd(OCR + "/ocr", 3000000, "ocr_down")   # server/ng-ocr.js
         if self.path not in ("/tts", "/tts.wav"): return self._json(404, {"error": "not_found"})
         if KEY and self.headers.get("x-tts-key") != KEY: return self._json(401, {"error": "key"})
         try:

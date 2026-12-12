@@ -5,7 +5,7 @@
    - --quick: chỉ cỡ thật (375×553, 390×664, 360×600). Thoát mã 1 nếu có lỗi. */
 const { spawn, spawnSync, execSync } = require("child_process"), path = require("path"), http = require("http");
 const root = path.join(__dirname, "..", ".."), args = process.argv.slice(2);
-const PAGES = ["/ngoaingu/", "/ngoaingu/tu-vung/", "/ngoaingu/lo-trinh/", "/ngoaingu/tinh-huong/", "/ngoaingu/hoc/", "/ngoaingu/hoc-thu/",
+const PAGES = ["/ngoaingu/", "/ngoaingu/tu-vung/", "/ngoaingu/lo-trinh/", "/ngoaingu/tinh-huong/", "/ngoaingu/hoc/", "/ngoaingu/hoc-cung-ai/",
   "/ngoaingu/goi-ai/", "/ngoaingu/chung-chi/", "/ngoaingu/sap-ra-mat/", "/ngoaingu/nguon-du-lieu/", "/en/ngoaingu/"];
 const PORT = +(process.env.NG_MOBILE_PORT || 3117), BASE = "http://localhost:" + PORT;
 

@@ -35,10 +35,12 @@ export function mountExtras(T, ui) {
     live.forEach((c) => (c.hidden = false));
     luyen.classList.add("mp-has-x");
     let n = live.length;
-    while (n > 0 && grid.scrollHeight - grid.clientHeight > 1) live[--n].hidden = true;
+    const over = () => grid.scrollHeight - grid.clientHeight > 1 || luyen.scrollHeight - luyen.clientHeight > 1 || [...luyen.querySelectorAll(".ng-hero, .ng-zone")].some((e) => e.scrollHeight - e.clientHeight > 1);   // lưới cuộn, hoặc cả khối tràn, hoặc hero bị ép thấp → bỏ thẻ phụ từ dưới lên
+    while (n > 0 && over()) live[--n].hidden = true;
     if (!n) luyen.classList.remove("mp-has-x");
   };
-  [400, 1200, 2500].forEach((ms) => setTimeout(fit, ms));
+  [400, 1200, 2500, 4500].forEach((ms) => setTimeout(fit, ms));
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", fit);   // thanh địa chỉ Safari co/giãn đổi chiều cao thật
   window.addEventListener("resize", fit);
   window.addEventListener("ng:activity", () => setTimeout(fit, 50));
 }

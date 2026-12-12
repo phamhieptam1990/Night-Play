@@ -246,16 +246,16 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nightplay.vn/ngoaingu/hoc-thu/</loc>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/ngoaingu/hoc-thu/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/ngoaingu/try/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/ngoaingu/hoc-thu/"/>
+    <loc>https://nightplay.vn/ngoaingu/hoc-cung-ai/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/ngoaingu/hoc-cung-ai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/ngoaingu/learn-with-ai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/ngoaingu/hoc-cung-ai/"/>
   </url>
   <url>
-    <loc>https://nightplay.vn/en/ngoaingu/try/</loc>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/ngoaingu/hoc-thu/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/ngoaingu/try/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/ngoaingu/hoc-thu/"/>
+    <loc>https://nightplay.vn/en/ngoaingu/learn-with-ai/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/ngoaingu/hoc-cung-ai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/ngoaingu/learn-with-ai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/ngoaingu/hoc-cung-ai/"/>
   </url>
 <url><loc>https://nightplay.vn/gop-y/</loc></url>
 <url><loc>https://nightplay.vn/en/feedback/</loc></url>

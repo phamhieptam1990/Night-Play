@@ -25,6 +25,7 @@
     load(id).then(function (svg) {
       if (h.getAttribute("data-pn") !== id) return;
       h.innerHTML = svg ? uniq(svg) : "";
+      if (h.parentNode) h.parentNode.classList.toggle("pn-has", !!svg);   /* lớp trên cha thay cho :has(.pn-hero:not(:empty)) — WebKit/iOS không tính lại :has khi chèn SVG sau */
       if (anim && svg) { h.classList.add("pn-in"); setTimeout(function () { h.classList.remove("pn-in"); }, 360); }
     });
   }

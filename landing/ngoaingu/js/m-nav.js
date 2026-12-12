@@ -29,7 +29,7 @@
     var me = d.createElement("button"); me.type = "button"; me.className = "m-dial-me"; me.setAttribute("role", "menuitem");
     me.innerHTML = S('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>') + "<span>" + L.me + "</span>";
     me.addEventListener("click", function () { close(); if (window.mMe) mMe.open(); });
-    var ai = d.querySelector(".top .tools a.btn"), ab = d.createElement("a"); ab.className = "m-dial-ai"; ab.href = ai ? ai.getAttribute("href") : root + (en ? "try/" : "hoc-thu/"); ab.setAttribute("role", "menuitem"); ab.textContent = "✦ " + L.ai;
+    var ai = d.querySelector(".top .tools a.btn"), ab = d.createElement("a"); ab.className = "m-dial-ai"; ab.href = ai ? ai.getAttribute("href") : root + (en ? "learn-with-ai/" : "hoc-cung-ai/"); ab.setAttribute("role", "menuitem"); ab.textContent = "✦ " + L.ai;
     r.append(me, ab); pn.append(br, q, g, r); box.append(sc, pn); d.body.appendChild(box);
     sc.addEventListener("click", function () { close(); });
   }
@@ -59,7 +59,7 @@
   d.addEventListener("keydown", function (e) { if (e.key === "Escape" && isOpen()) close(); });
   window.mNav = { open: open, close: close, toggle: function () { isOpen() ? close() : open(); }, isOpen: isOpen };
   /* Học thử (màn gọi): không có nút nổi, thêm ← nhỏ về trang chủ */
-  if (/\/(hoc-thu|try)\/?$/.test(P)) {
+  if (/\/(hoc-cung-ai|learn-with-ai)\/?$/.test(P)) {
     var go = function () { var a = d.createElement("a"); a.className = "m-home-back"; a.href = root; a.setAttribute("aria-label", en ? "Back to home" : "Về trang chủ"); a.innerHTML = S('<path d="M15 5l-7 7 7 7"/>'); d.body.appendChild(a); };
     if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", go); else go();
   }

@@ -1,0 +1,95 @@
+/* Dịch đoạn trong Từ điển (js/vocab/para-trans.js). Máy tính: thẻ [đầu: tiêu đề · chiều dịch · ⇄ · ✕] → ô viết (tools-write.css) → Kiểm lỗi / Dịch → bản dịch.
+   Điện thoại ≤600px: vừa 1 màn — đầu, BẢN DỊCH (cuộn trong), ô viết lớn dần (tối đa ~30% màn), hàng nút ở vùng ngón cái; nút "Dịch đoạn" tròn trong ô tìm. */
+.vs-para { all: unset; box-sizing: border-box; flex: none; width: 44px; height: 44px; display: inline-grid; place-items: center; border-radius: 50%; cursor: pointer;
+  color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.vs-para svg { width: 22px; height: 22px; }
+.vs-para:focus-visible, .tp button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tp { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 24px; background: var(--panel); border: 1px solid var(--line); color: var(--ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 12px 32px -12px color-mix(in srgb, var(--accent) 35%, transparent); }
+.tp-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.tp-h { flex: none; margin: 0 4px 0 0; font-size: 18px; font-weight: 800; line-height: 1.3; }
+.tp-dir { all: unset; box-sizing: border-box; flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 4px 14px; border-radius: 14px; cursor: pointer;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 0 4px; font-size: 15px; line-height: 1.35; color: var(--ink); background: color-mix(in srgb, var(--accent) 9%, transparent); }
+.tp-dir b { font-weight: 800; }
+.tp-dir i { font-style: normal; color: var(--ink); font-weight: 800; }
+.tp-dir small { font-size: 12px; color: var(--muted); }
+.tp-ic { all: unset; box-sizing: border-box; flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; cursor: pointer;
+  color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.tp-ic svg { width: 22px; height: 22px; }
+.tp-x { color: var(--muted); background: color-mix(in srgb, var(--ink) 7%, transparent); }
+/* ô viết lớn dần theo chữ: lớp gương nằm trong luồng (quyết định chiều cao), ô nhập phủ lên trên */
+.tp .tw-edw { height: auto; min-height: 0; max-height: none; display: grid; }
+.tp .tw-mir { position: relative; inset: auto; min-height: 132px; max-height: 260px; overflow: hidden; }
+.tp .tw-ta { position: absolute; inset: 0; }
+.tp-acts { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.tp-go, .tp-chk, .tp-sm { all: unset; box-sizing: border-box; min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border-radius: 14px; cursor: pointer; font-size: 16px; font-weight: 800; line-height: 1.2; text-align: center; }
+.tp-go { min-width: 120px; color: var(--on-accent, #fff); background: var(--accent); }
+.tp-chk, .tp-sm { color: var(--ink); background: color-mix(in srgb, var(--accent) 11%, transparent); }
+.tp-sm { font-size: 15px; padding: 0 14px; }
+.tp-sm svg { flex: none; width: 20px; height: 20px; color: var(--accent); }
+.tp-go:disabled, .tp-chk:disabled { opacity: .7; cursor: progress; }
+.tp-chk[hidden], .tp-msg[hidden], .tp-out-r[hidden], .tp-out-a[hidden] { display: none; }
+.tp-msg { margin: 0; padding: 8px 12px; border-radius: 12px; font-size: 15px; line-height: 1.45; background: color-mix(in srgb, var(--accent) 9%, transparent); }
+.tp-out { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 16px; background: color-mix(in srgb, var(--accent) 7%, transparent);
+  border-left: 3px solid var(--accent); }
+.tp-out.empty { border-left-style: dashed; }
+.tp-out-h { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.tp-out-t { margin: 0; font-size: 17px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: break-word; }
+.tp-out.empty .tp-out-t { color: var(--muted); font-size: 15px; }
+.tp-out-r { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); font-style: italic; }
+.tp-out-a { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+.tp-eng { margin: 0; font-size: 12px; line-height: 1.4; color: var(--muted); }
+.tp-eng[hidden] { display: none; }
+.tp-cam svg { flex: none; width: 20px; height: 20px; color: var(--accent); }
+.tp-acts .tp-say { margin-right: auto; }
+.tp-say.on { color: var(--on-accent, #fff); background: var(--accent); }   /* đang đọc (bấm lại = dừng) */
+.tp-say.on svg { color: currentColor; }
+.tp-note { margin: 0; font-size: 12px; line-height: 1.45; color: var(--muted); }
+html[data-ng-read] .tp-note, html[data-ng-read] .tp-out-h { font-size: 13px; }
+
+/* thẻ "Dịch máy" khi tra không thấy từ (js/vocab/miss-trans.js) */
+.tm { align-self: stretch; margin: 10px 0; padding: 12px 14px; border-radius: 16px; background: color-mix(in srgb, var(--accent) 8%, transparent); border-left: 3px solid var(--accent); text-align: left; }
+.tm-h { margin: 0 0 4px; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.tm-busy, .tm-note { margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.tm-row { display: flex; align-items: center; gap: 10px; }
+.tm-t { flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; font-size: 17px; line-height: 1.45; color: var(--ink); }
+.tm-out .tm-t { font-size: 22px; font-weight: 800; }
+.tm-say { all: unset; box-sizing: border-box; flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; cursor: pointer;
+  color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.tm-say svg { width: 22px; height: 22px; }
+.tm-say.on { color: var(--on-accent, #fff); background: var(--accent); }
+.tm-say:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 600px) {
+  /* màn toàn màn hình: thẻ lấp chiều cao, chỉ vùng bản dịch cuộn */
+  .m-fs .m-fs-body:has(.tp) { overflow: auto; }   /* 100%: vừa khít, không cuộn; chữ phóng 150–200%: cuộn thay vì cắt */
+  :root:root .m-fs .m-dict-host:has(.tp) { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+  :root:root .m-fs .m-dict-host:has(.tp) > .vs-view, :root:root .m-fs .m-fs-body > .vs-view:has(> .tp) { flex: 1; min-height: 0; height: 100%; display: flex; flex-direction: column; margin: 0; padding: 0; }
+  :root:root .m-fs .tp { flex: 1 1 auto; min-height: 0; margin: 0 -4px; padding: 12px; gap: 8px; }   /* thân màn đã lề 16px: -4px → mép thẻ cách mép màn 12px, thẳng thanh đáy */
+  .tp .tp-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* không hàng tiêu đề trên điện thoại; h2 giữ cho trình đọc màn hình */
+  .tp-head { order: 1; }
+  .tp-dir { font-size: 14px; padding: 4px 12px; }
+  .tp-dir b { white-space: nowrap; }
+  .tp-dir small { display: none; }
+  .tp-out { order: 2; flex: 1 1 auto; min-height: 72px; overflow-y: auto; overscroll-behavior: contain; }
+  .tp-note { order: 3; }
+  .tp:has(.tp-out:not(.empty)) .tp-note { display: none; }
+  .tp-msg { order: 4; font-size: 14px; padding: 6px 10px; }
+  .tp-ed { order: 5; flex: none; }
+  .tp .tw-mir { min-height: 88px; max-height: 30dvh; }
+  .tp .tw-mir, .tp .tw-ta { font-size: 16px; line-height: 1.5; padding: 10px 12px; }
+  .tp .tw-cnt { font-size: 12px; }
+  .tp-acts { order: 6; flex-wrap: nowrap; }
+  .tp-go { flex: 1 1 auto; }
+  .tp-acts .tp-chk { white-space: nowrap; padding: 0 14px; }
+  .tp-acts .tp-cam { width: 46px; padding: 0; margin-right: 0; }   /* điện thoại: chỉ icon máy ảnh (có aria-label) */
+  .tp-cam span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .tp-cam svg { flex: none; width: 22px; height: 22px; }
+  .tp-out-t { font-size: 16px; }
+}
+@media (max-width: 600px) and (max-height: 640px) {
+  :root:root .m-fs .tp { gap: 6px; }
+  .tp .tw-mir { min-height: 72px; max-height: 26dvh; }
+  .tp:has(.tp-out:not(.empty)) .tw-mir { max-height: 18dvh; }   /* đã có bản dịch: nhường chỗ cho thẻ bản dịch */
+}

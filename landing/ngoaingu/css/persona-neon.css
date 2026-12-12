@@ -80,8 +80,12 @@ html:root:not([data-theme="dark"]) {
 }
 /* :root×6 để thắng cả m-vocab-flat.css (body.vp:not(.srcp):not(.soonp), đặc hiệu 0,6,1) và m-home-app.css (:has(#luyen)) — một chỗ cho mọi trang */
 html:root:root:root:root:root:root body, html:root:root:root:root:root:root:has(#luyen) body, html:root:root:root:root:root:root.m-app:has(#luyen) body {
-  background: var(--pn-body); background-attachment: fixed;
+  background: none;
 }
+/* nền đặt trên <html> (không phải body): vùng kéo-nảy/thanh địa chỉ iOS/iPad và đáy trang luôn là gradient theo linh vật, không lộ màu trắng. Màu đáy phẳng làm nền dự phòng. */
+html[data-theme="dark"]:root { --pn-base: var(--bg1); }
+html:root:not([data-theme="dark"]) { --pn-base: color-mix(in srgb, var(--nx) 24%, #fff); }
+html:root:root:root:root:root:root { background: var(--pn-body); background-color: var(--pn-base); background-attachment: fixed; min-height: 100%; overscroll-behavior-y: none; }
 /* nền section xen kẽ + hero desktop theo linh vật (thay các luật cũ trong persona-theme.css) */
 html:root:root .sec.alt { background: color-mix(in srgb, var(--nx) 8%, transparent); }
 html:root:root:root :is(.hero, .vp-hero) {

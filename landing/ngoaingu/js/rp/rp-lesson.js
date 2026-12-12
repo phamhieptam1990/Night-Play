@@ -1,4 +1,4 @@
-/* Chế độ bài học của giáo viên AI (hoc-thu/?lesson=<id>): nạp bài từ dữ liệu khoá học, nhận diện cụm đã dùng, bọc api gửi kèm {goal, mustUse}.
+/* Chế độ bài học của giáo viên AI (hoc-cung-ai/?lesson=<id>): nạp bài từ dữ liệu khoá học, nhận diện cụm đã dùng, bọc api gửi kèm {goal, mustUse}.
    Hợp đồng dữ liệu: docs/STATE-NGOAINGU-TRUNG-TAM.md (bài type "ai": goal, mustUse, opener, persona, sit, rubric). */
 import { isCJK, saidCJK } from "./rp-norm.js";
 const ID = /^([a-z]{2})-([a-z]\d|[a-z]{3,12})-u(\d+)-l(\d+)$/;   // cấp (a1) hoặc khoá luyện thi (ielts)

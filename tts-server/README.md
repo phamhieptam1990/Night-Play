@@ -37,3 +37,17 @@ VieNeu (giọng Trúc Ly, đã khởi động nóng): câu đầu ra sau ~0,17�
 Dịch vụ launchd `vn.nightplay.lt` (Java 17 Homebrew + LanguageTool 6.6 ở `~/Library/Application Support/nightplay/languagetool/`, cổng 127.0.0.1:8081, không dữ liệu n-gram).
 `server.py` chuyển tiếp `POST /lt/v2/check` (form-urlencoded, cùng khoá `x-tts-key`) sang đó → dùng chung đường hầm `tts.nightplay.vn`; Node/Worker gọi `${LT_SERVER_URL || TTS_SERVER_URL}/lt/v2/check` (khoá TTS_SERVER_KEY). Cần khởi động lại `vn.nightplay.tts-server` một lần để có đường chuyển tiếp.
 Ngôn ngữ: en-US/GB…, ja-JP (ít luật). KHÔNG có ko, vi.
+
+## Dịch đoạn văn (LibreTranslate, 2026-12-12)
+Dịch vụ launchd `vn.nightplay.libretranslate` (LibreTranslate 1.10 AGPL + Argos, venv Python 3.11 ở `~/Library/Application Support/nightplay/libretranslate/venv`, mô hình ở `…/libretranslate/data`,
+cổng 127.0.0.1:5005 — 5000 bị AirPlay của macOS chiếm). Chỉ nạp `--load-only vi,en,ja,ko` (ja↔vi, ko↔vi đi vòng qua tiếng Anh). Cài:
+`python3.11 -m venv venv && venv/bin/pip install libretranslate`, rồi `launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/vn.nightplay.libretranslate.plist` (lần đầu tự tải mô hình ~670 MB).
+`server.py` chuyển tiếp `POST /tr/translate` (JSON, cùng khoá `x-tts-key`) sang đó; Node/Worker gọi `${TRANSLATE_SERVER_URL || TTS_SERVER_URL}/tr/translate` (server/ng-translate.js → `/api/ng/translate`).
+RAM ~0,9 GB, đĩa ~1,1 GB (venv 432 MB + mô hình 668 MB).
+
+## Đọc chữ trong ảnh (PaddleOCR, 2026-12-12)
+`tts-server/ocr_server.py` qua launchd `vn.nightplay.ocr` (PaddleOCR 3.8 + paddlepaddle 3.3 CPU, venv Python 3.11 ở `~/Library/Application Support/nightplay/ocr/venv`, mô hình ở `…/ocr/models`),
+cổng 127.0.0.1:8790, nạp sẵn mô hình `OCR_PRELOAD=en,ja,ko` (phát hiện PP-OCRv5_mobile_det + nhận dạng latin / PP-OCRv5_mobile (Nhật) / korean). Cài: `venv/bin/pip install paddlepaddle paddleocr`.
+`server.py` chuyển tiếp `POST /ocr` sang đó; Node/Worker gọi `${OCR_SERVER_URL || TTS_SERVER_URL}/ocr` (server/ng-ocr.js → `/api/ng/ocr`). PaddleOCR chưa có mô hình tiếng Việt: ảnh chữ Việt
+mất dấu → trình duyệt tự đọc lại bằng Tesseract.js (vie). Dự phòng khi máy chủ bận/tắt: Tesseract.js trong trình duyệt (`/shared/vendor/tesseract/`).
+**Bật cho bản thật**: khởi động lại `vn.nightplay.tts-server` một lần (để có `/tr/translate` và `/ocr`) — đường hầm `tts.nightplay.vn` và khoá giữ nguyên, không cần biến môi trường mới trên Netlify.

@@ -1218,6 +1218,8 @@ const aiCtrl = require("./ng-ai-ctrl")({ route, out, limited, adminGuard, db, no
 require("./roleplay")({ route, out, limited, env, ipHash, hmac }, { aiCtrl, minutesOf: ngai.minutesOf, userOf: ngai.userOf, accountOf: async (h) => (await ngai.userOf(h)) || ngFree.freeAccount(h), freeLogin: ngFree.on, memory: ngMem, faq: require("./rp-faq").create({ db, noTable }) });   // AI nhập vai luyện nói (Học thử ngay của Ngoại Ngữ); khoá ANTHROPIC_API_KEY; thiếu khoá hoặc ROLEPLAY_ENABLED=off thì báo fallback
 require("./ng-course")({ route, out, limited, db, ipHash, noTable, env, ngai, ready: () => !!env("ANTHROPIC_API_KEY", ""), accountOf: async (h) => (await ngai.userOf(h)) || ngFree.freeAccount(h), llm: (a) => require("./roleplay-llm").callClaude({ key: env("ANTHROPIC_API_KEY", ""), ...a }) });   // khoá học: tiến độ, thi cuối cấp, chứng chỉ (docs/API-NG-EXAM.md); thiếu ANTHROPIC_API_KEY thì chấm viết/nói bằng heuristic
 require("./ng-lt")({ route, out, limited, env });   // kiểm lỗi ngữ pháp bằng LanguageTool tự chạy trên Mac (docs/PLAN-NGOAINGU-CONG-CU.md C2)
+require("./ng-translate")({ route, out, limited, env });   // dịch đoạn văn (Từ điển) bằng LibreTranslate tự chạy trên Mac, không LLM
+require("./ng-ocr")({ route, out, limited, env });   // đọc chữ trong ảnh (PaddleOCR tự chạy trên Mac) cho Chụp ảnh → dịch
 require("./ng-ielts-writing")({ route, out, limited, peek, env, ready: () => !!env("ANTHROPIC_API_KEY", ""), accountOf: async (h) => (await ngai.userOf(h)) || ngFree.freeAccount(h), llm: (a) => require("./roleplay-llm").callClaude({ key: env("ANTHROPIC_API_KEY", ""), ...a }) });   // chấm bài viết IELTS bằng AI (docs/CHECKLIST-NGOAINGU-LUYEN-THI-MO-RONG.md làn A)
 require("./ng-remind")({ route, out, limited, db, hmac, safeEq, env, sendMail, noTable, accountOf: async (h) => (await ngai.userOf(h)) || ngFree.freeAccount(h) });   // nhắc học qua email (NG_REMIND=on; cron gọi /api/ngai/remind/cron kèm NG_REMIND_CRON_SECRET)
 require("./parent-pw")({ route, out, db, limited, ipHash, sendMail, hmac, safeEq, normEmail, validEmail });   // đặt lại mật khẩu phụ huynh bằng mã email
@@ -1237,7 +1239,7 @@ async function handle({ method, pathname, query = new URLSearchParams(), headers
     try {
       let body = {};
       if (r.method === "POST") {
-        if (Buffer.byteLength(bodyText) > (pathname === "/api/roleplay/stt" ? 160000 : pathname === "/api/ngai/sync" ? 210000 : pathname === "/api/ng/course/progress" ? 60000 : pathname === "/api/ng/ielts/writing" ? 400000 : pathname === "/api/ng/lt/check" ? 20000 : 10240)) return out(413, { error: "too_large" });   // stt: đoạn âm thanh base64 ≤ ~120 KB
+        if (Buffer.byteLength(bodyText) > (pathname === "/api/roleplay/stt" ? 160000 : pathname === "/api/ngai/sync" ? 210000 : pathname === "/api/ng/course/progress" ? 60000 : pathname === "/api/ng/ielts/writing" ? 400000 : pathname === "/api/ng/lt/check" ? 20000 : pathname === "/api/ng/ocr" ? 2900000 : 10240)) return out(413, { error: "too_large" });   // stt: đoạn âm thanh base64 ≤ ~120 KB
         try { body = bodyText ? JSON.parse(bodyText) : {}; } catch { return out(400, { error: "bad_json" }); }
       }
       return await r.fn({ m, query, headers, body: body && typeof body === "object" ? body : {}, ip });

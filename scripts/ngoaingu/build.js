@@ -16,7 +16,7 @@ const count = (l) => {
 const VOCAB = { vi: "/ngoaingu/tu-vung/", en: "/en/ngoaingu/vocab/" };
 const PLAN = { vi: "/ngoaingu/lo-trinh/", en: "/en/ngoaingu/plans/" };
 const SIT = { vi: "/ngoaingu/tinh-huong/", en: "/en/ngoaingu/situations/" };
-const TRY = { vi: "/ngoaingu/hoc-thu/", en: "/en/ngoaingu/try/" };
+const TRY = { vi: "/ngoaingu/hoc-cung-ai/", en: "/en/ngoaingu/learn-with-ai/" };
 const PAY = { vi: "/ngoaingu/goi-ai/", en: "/ngoaingu/goi-ai/?lang=en" };   // trang mua gói AI (một trang, hai ngôn ngữ)
 const HOC = { vi: "/ngoaingu/hoc/", en: "/en/ngoaingu/learn/" };
 const SOON = { vi: "/ngoaingu/sap-ra-mat/", en: "/en/ngoaingu/coming-soon/" };
@@ -61,7 +61,7 @@ const PAGES = [
   { cur: "sit", tpl: "tpl-sit.html", out: { vi: "landing/ngoaingu/tinh-huong/index.html", en: "landing/en/ngoaingu/situations/index.html" } },
   { cur: "hub", tpl: "tpl-hoc.html", out: { vi: "landing/ngoaingu/hoc/index.html", en: "landing/en/ngoaingu/learn/index.html" } },
   { cur: "tools", tpl: "tpl-tools.html", out: { vi: "landing/ngoaingu/cong-cu/index.html", en: "landing/en/ngoaingu/tools/index.html" } },
-  { tpl: "tpl-try.html", out: { vi: "landing/ngoaingu/hoc-thu/index.html", en: "landing/en/ngoaingu/try/index.html" } },
+  { tpl: "tpl-try.html", out: { vi: "landing/ngoaingu/hoc-cung-ai/index.html", en: "landing/en/ngoaingu/learn-with-ai/index.html" } },
   { tpl: "tpl-soon.html", out: { vi: "landing/ngoaingu/sap-ra-mat/index.html", en: "landing/en/ngoaingu/coming-soon/index.html" } },
   { tpl: "tpl-cert.html", out: { vi: "landing/ngoaingu/chung-chi/index.html", en: "landing/en/ngoaingu/certificate/index.html" } },
   { tpl: "tpl-sources.html", out: { vi: "landing/ngoaingu/nguon-du-lieu/index.html", en: "landing/en/ngoaingu/sources/index.html" } },

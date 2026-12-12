@@ -25,7 +25,7 @@ function build(html, l, pg) {
   const crumbs = [{ n: brand, u: home }];
   if (url !== home) crumbs.push({ n: short, u: url });
   graph.push({ "@type": "BreadcrumbList", itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.n, item: c.u })) });
-  const kind = KIND[pg.cur || (/\/(hoc-thu|try)\//.test(url) ? "try" : "")];
+  const kind = KIND[pg.cur || (/\/(hoc-cung-ai|learn-with-ai)\//.test(url) ? "try" : "")];
   const free = { "@type": "Offer", price: "0", priceCurrency: "VND", availability: "https://schema.org/InStock" };
   if (kind === "app") graph.push({ "@type": "WebApplication", name: brand, url, description: desc, applicationCategory: "EducationalApplication", operatingSystem: "Web", inLanguage: vi ? ["vi", "en", "ja", "ko"] : ["en", "ja", "ko", "vi"], offers: free, publisher: { "@id": org["@id"] } });
   if (kind === "course") graph.push({ "@type": "Course", name: short, description: desc, url, inLanguage: vi ? "vi" : "en", provider: { "@id": org["@id"] }, isAccessibleForFree: true, offers: free, hasCourseInstance: { "@type": "CourseInstance", courseMode: "online" } });

@@ -69,7 +69,29 @@ export function createSearch(C) {
       },
     });
   };
-  form.append(inp, clr, mic, go);
+  /* DỊCH ĐOẠN (para-trans.js, nạp khi cần): nút trong ô tìm, hoặc gõ/dán cả câu → chuyển sang chế độ dịch đoạn */
+  const vi = C.ui !== "en", pb = el("button", "vs-para");
+  pb.type = "button";
+  pb.setAttribute("aria-label", vi ? "Dịch đoạn văn" : "Translate text");
+  pb.title = pb.getAttribute("aria-label");
+  pb.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M3 5h9M7.5 3v2M5 5c.8 3.2 3 5.6 6 7M10 5c-.8 3.5-3.2 6.4-6.5 8"/><path d="m12.5 21 4-10 4 10M14 17.5h5"/></svg>';
+  let para = null;
+  if (!document.querySelector('link[href="/ngoaingu/css/para-trans.css"]'))   /* module dùng chung tự nạp CSS của nút (trang Từ vựng + Tra từ điển nổi) */
+    document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/ngoaingu/css/para-trans.css" }));
+  const toPara = async (text) => {
+    para = para || import("./para-trans.js").then((m) => m.paraMode(C));
+    (await para).open(text || "");
+    inp.value = ""; clr.hidden = true;
+  };
+  const long = (s) => import("./para-api.js").then((m) => m.isParagraph(s));
+  pb.addEventListener("mousedown", (e) => e.preventDefault());
+  pb.onclick = () => toPara(inp.value.trim() && inp.value);
+  inp.addEventListener("paste", (e) => {
+    const x = (e.clipboardData && e.clipboardData.getData("text")) || "";
+    long(x).then((y) => y && toPara(x));   /* ô tìm một dòng vẫn nhận chữ dán; toPara chuyển sang ô dịch đoạn rồi xoá ô tìm */
+  });
+  form.append(inp, clr, mic, pb, go);
   box.append(form, list);
   function hideSug() {
     list.hidden = true;
@@ -152,9 +174,10 @@ export function createSearch(C) {
     C.refresh();
     inp.focus();
   };
-  form.onsubmit = (e) => {
+  form.onsubmit = async (e) => {
     e.preventDefault();
     if (comp) return;
+    if (await long(inp.value)) return toPara(inp.value);
     C.run(inp.value);
   };
   return { box, inp, clr, hideSug };
