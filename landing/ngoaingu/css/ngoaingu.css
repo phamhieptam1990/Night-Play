@@ -45,6 +45,8 @@
   border-radius: 12px;
   box-shadow: var(--shadow);
   z-index: 70;
+  max-height: calc(100vh - 96px); max-height: calc(100dvh - 96px);   /* cửa sổ thấp: bảng ☰ cuộn được thay vì bị cắt đáy */
+  overflow-y: auto; overscroll-behavior: contain;
 }
 .ng-links.open a {
   justify-content: flex-start;
