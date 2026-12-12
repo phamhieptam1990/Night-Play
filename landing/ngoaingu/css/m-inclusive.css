@@ -30,13 +30,22 @@
   body.certp .cert-row input { width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; font-size: min(18px, 4.6vw); letter-spacing: 0; }
   body.certp .cert-row .btn { max-width: 100%; box-sizing: border-box; white-space: normal; }
 
-  /* ---- F-5 Tình huống: hàng tìm kiếm xuống dòng; 2 nút chọn chủ đề/cấp xuống dòng, nhãn được xuống 2 dòng ---- */
-  :root:root:root:root .sitpg .st-srow { flex-wrap: wrap; row-gap: var(--m-s2, 8px); }
-  :root:root:root:root .sitpg .st-srow .st-search { flex: 1 1 150px; }
-  :root:root:root:root .sitpg .st-cnt { margin-left: auto; }
-  :root:root:root:root .sitpg .sp-picks { flex-wrap: wrap; }
-  :root:root:root:root .sitpg .sp-pick { height: auto; min-height: 48px; flex: 1 1 140px; padding-block: 6px; }
-  :root:root:root:root .sitpg .sp-pick-tp, :root:root:root:root .sitpg .sp-pick-lv { flex: 1 1 140px; }
+  /* ---- F-5 Tình huống: giữ 2 hàng gọn ở mọi cỡ chữ — [ô tìm · 0/50 · 🎲] rồi [Chủ đề ▾ | Cấp ▾]; ô tìm/nút chọn co lại, nhãn được xuống 2 dòng ---- */
+  :root:root:root:root .sitpg .st-srow { flex-wrap: nowrap; }
+  :root:root:root:root .sitpg .st-srow .st-search { flex: 1 1 0; min-width: 64px; text-overflow: ellipsis; }
+  /* 115–150%: mỗi ô một hàng — [ô tìm · 🌐] / [Chủ đề ▾ · 🎲] / [Trình độ ▾]; bỏ bộ đếm 0/50 (tiến độ vẫn thấy trên từng thẻ) */
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .sitpg .st-filters { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .sitpg :is(.st-srow, .sp-picks) { display: contents; }
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .sitpg .st-srow .st-search { flex: 1 1 100%; order: 0; }
+:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .st-list:has(.st-top > .m-lang-g) .st-search { margin-right: 52px; }   /* chừa nút 🌐 góc phải */
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .sitpg .sp-pick { order: 1; flex: 1 1 0; padding-inline: 12px 10px; gap: 6px; }
+:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .sitpg .sp-pick-lv { order: 3; flex: 1 1 100%; }   /* Trình độ một hàng riêng */
+:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .sitpg :is(.sp-pick-lb, .sp-pick-n) { overflow-wrap: normal; word-break: normal; }
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .sitpg .st-rnd { order: 2; flex: none; width: 48px; align-self: center; }
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .sitpg .st-cnt { display: none; }
+  :root:root:root:root .sitpg .sp-picks { flex-wrap: nowrap; }
+  :root:root:root:root .sitpg .sp-pick { height: auto; min-height: 48px; min-width: 0; padding-block: 6px; }
+  :root:root:root:root .sitpg .sp-pick-tp, :root:root:root:root .sitpg .sp-pick-lv { flex: 1 1 0; }
   .sp-pick-lb, .sp-pick-n { overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }
   :root:root:root .sp-pick-r { height: auto; min-height: 52px; padding-block: 6px; }
 

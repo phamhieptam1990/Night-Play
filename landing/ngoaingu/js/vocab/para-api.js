@@ -4,11 +4,11 @@ export const MAX = 1000;
 const VI_RE = /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹàáèéìíòóùúýõãĩũ]/i;
 /* ngôn ngữ của đoạn văn: hangul → ko; kana/kanji → ja; chữ Việt có dấu → vi; còn lại (chữ Latin) → en; trống → "" */
 export function detect(s) {
-  const t = String(s || "");
+  const t = String(s || "").normalize("NFC");   /* bàn phím iPhone có thể gõ dấu tách rời (a + ̣) → gộp về chữ dựng sẵn */
   if (!t.trim()) return "";
   const ko = (t.match(/[가-힣ㄱ-ㆎ]/g) || []).length, ja = (t.match(/[぀-ヿ一-鿿]/g) || []).length;
   if (ko || ja) return ko >= ja ? "ko" : "ja";
-  return VI_RE.test(t) ? "vi" : "en";
+  return VI_RE.test(t) || /[\u0300-\u0303\u0309\u0323]/.test(t) ? "vi" : "en";
 }
 /* ngôn ngữ đang học: bộ lọc 🌐 (en/ja/ko) → ngôn ngữ đã chọn ở Học thử → tiếng Anh */
 export function studyLang(S) {

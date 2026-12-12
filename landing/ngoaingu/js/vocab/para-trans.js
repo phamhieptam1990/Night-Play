@@ -104,6 +104,10 @@ export function paraMode(C) {
     if (st.busy) return;
     const text = ed.text;
     if (!text.trim()) return say("empty");
+    autoDir();   /* dò lại lúc bấm Dịch (bộ gõ iPhone có thể chưa báo sự kiện gõ) */
+    const sd = detect(text);   /* có dấu hiệu chắc (dấu tiếng Việt, chữ Nhật/Hàn) mà khác chiều đang chọn (kể cả đã bấm ⇄): theo chữ thật */
+    if (sd && sd !== "en" && sd !== st.from) { st.from = sd; if (st.to === sd || sd !== "vi") st.to = sd === "vi" ? studyLang(C.S) : "vi"; }
+    paintDir();
     st.busy = true; go.disabled = true; go.lastChild.textContent = tx.busy; root.setAttribute("aria-busy", "true");
     const r = await translate(st.from, st.to, text);
     st.busy = false; go.disabled = false; go.lastChild.textContent = tx.go; root.removeAttribute("aria-busy");
