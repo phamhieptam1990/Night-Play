@@ -6,6 +6,7 @@ import { importPanel } from "./deck-import.js";
 import { flash } from "./flash.js";
 import { dueOf } from "./deck-util.js";
 import { tx, el, ensureCss, kb } from "./deck-base.js";
+import { pickSelect } from "../ui/pick-select.js";
 const NAMES = { en: "English", ja: "日本語", ko: "한국어" };
 const btn = (txt, cls, fn) => {
   const b = el("button", "dk-btn" + (cls ? " " + cls : ""), txt);
@@ -23,23 +24,21 @@ export function deckHome(C, back) {
   const v = C.view;
   v.replaceChildren();
   const top = el("div", "dk-top");
-  top.append(btn(tx("back"), "link", back), el("h3", "", tx("decks")));
+  top.append(btn(tx("back"), "link dk-back", back), el("h3", "", tx("decks")));
   v.appendChild(top);
   const form = el("form", "dk-new"),
     name = el("input"),
-    sel = el("select");
+    sel = pickSelect({ id: "dkLang", label: tx("lang"), items: S.LANGS.map((l) => ({ v: l, t: NAMES[l] })), value: S.LANGS[0] });
   name.type = "text";
   name.maxLength = 60;
   name.placeholder = tx("deckName");
   name.setAttribute("aria-label", tx("deckName"));
-  sel.setAttribute("aria-label", tx("lang"));
-  S.LANGS.forEach((l) => sel.appendChild(Object.assign(el("option", "", NAMES[l]), { value: l })));
   const go = el("button", "dk-btn go", tx("create"));
   go.type = "submit";
-  form.append(name, sel, go);
+  form.append(name, sel.root, go);
   form.onsubmit = (ev) => {
     ev.preventDefault();
-    const d = S.createDeck(name.value, sel.value);
+    const d = S.createDeck(name.value, sel.value());
     if (d) deckView(C, d.id, () => deckHome(C, back));
   };
   v.appendChild(form);

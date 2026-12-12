@@ -1,0 +1,25 @@
+/* Ngữ cảnh của bộ chọn thay <select> (js/ui/pick-select.js): nhãn ẩn cho trình đọc màn hình, kích thước theo từng màn. Lớp tấm chọn: tools-pick.css */
+.tw-pick-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tw-pick-b:disabled { opacity: 0.5; cursor: default; }
+/* Bộ thẻ: ô chọn ngôn ngữ cạnh ô tên */
+.dk-new .tw-pick { width: auto; flex: 1 1 140px; }
+.dk-new .tw-pick-b { min-height: 44px; border: 2px solid var(--line); border-radius: 12px; font-size: 16px; }
+/* Nhắc học: chọn giờ */
+.ng-remind-row > span { min-width: 0; overflow-wrap: anywhere; }
+.ng-remind-row .tw-pick { width: auto; flex: none; }
+.ng-remind-row .tw-pick-b { min-height: 44px; min-width: 88px; padding: 4px 10px; gap: 6px; border-radius: 10px; font-size: 15px; }
+/* Giọng máy trong popup tối: viên thuốc kính mờ chữ trắng */
+.rp-vp .tw-pick { width: auto; flex: none; max-width: 52%; }
+.rp-vp .tw-pick-b { min-height: 44px; padding: 4px 12px; border: 0; border-radius: 12px; color: #fff; background: rgba(255, 255, 255, 0.16); font: 700 13px/1.25 var(--font, inherit); }
+.rp-vp .tw-pick-c { color: #ffe27a; }
+.tw-pick[hidden] { display: none; }
+/* Bộ thẻ của tôi: điện thoại đã có ‹ ở thanh đáy/trên của màn toàn màn hình, bỏ "← Quay lại" thừa */
+@media (max-width: 600px) { .m-fs .dk-top .dk-back { display: none; } }
+/* Nhắc học (thẻ trong Lộ trình, điện thoại): chuông bên trái; bên phải nhãn một hàng, hàng dưới = chọn giờ + công tắc */
+@media (max-width: 600px) {
+  :root:root .planpg .pk-remind-top { flex: none; }
+  :root:root .planpg .pk-remind-h { flex: 1 1 0; min-width: 0; }
+  :root:root .planpg .ng-remind-row { flex-wrap: wrap; row-gap: 8px; }
+  :root:root .planpg .ng-remind-row > span { flex: 1 1 100%; }
+  :root:root .planpg .ng-remind-row .tw-pick { margin-right: auto; }
+}

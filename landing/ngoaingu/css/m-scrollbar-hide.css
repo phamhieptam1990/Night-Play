@@ -1,0 +1,3 @@
+/* Ẩn thanh cuộn (trắng, xấu) ở mọi vùng cuộn của trang Ngoại Ngữ — máy tính + điện thoại; vẫn cuộn bằng chạm / lăn chuột / bàn phím. Nạp qua m-pages/pn.json. */
+html, body, * { scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display: none; width: 0; height: 0; background: transparent; }

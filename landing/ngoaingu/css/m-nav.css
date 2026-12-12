@@ -3,7 +3,7 @@
 @media (max-width: 600px) {
   .m-dial:not([hidden]) { position: fixed; inset: 0; z-index: 2147482600; display: block; }
   .m-dial-scrim { position: absolute; inset: 0; background: color-mix(in srgb, #000 35%, transparent); animation: m-dial-fade 0.16s both; }
-  .m-dial-panel { position: absolute; right: var(--m-s3, 12px); bottom: calc(env(safe-area-inset-bottom, 0px) + 12px + 56px + 10px); width: min(360px, calc(100vw - 24px)); box-sizing: border-box; padding: 12px; display: grid; gap: 10px;
+  .m-dial-panel { position: absolute; right: var(--m-s3, 12px); bottom: calc(env(safe-area-inset-bottom, 0px) + 12px + 56px * var(--m-fab-k, 1) + 10px); width: min(360px, calc(100vw - 24px)); box-sizing: border-box; padding: 12px; display: grid; gap: 10px;
     border-radius: var(--m-r-sheet, 20px); background: var(--panel); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 8px 28px color-mix(in srgb, #000 22%, transparent); transform-origin: 100% 100%; animation: m-dial-in 0.16s ease-out both; }
   .m-dial.out .m-dial-scrim { animation: m-dial-fade-out 0.16s both; }
   .m-dial.out .m-dial-panel { animation: m-dial-out 0.16s ease-in both; }

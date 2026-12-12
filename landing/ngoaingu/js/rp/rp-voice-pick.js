@@ -2,6 +2,7 @@
    "" = Theo linh vật (giọng gán sẵn cho từng tính cách, rp-tts-play.js). Lưu trên máy (ng-rp-voice-en / ng-rp-voice-vi). Chỉ liệt kê giọng chủ site đã duyệt. */
 import { el } from "../learn/ui-parts.js";
 import { glyph } from "./rp-glyph.js";
+import { pickSelect } from "../ui/pick-select.js";
 const K = { en: "ng-rp-voice-en", vi: "ng-rp-voice-vi", ja: "ng-rp-voice-ja", ko: "ng-rp-voice-ko" }, OLD = "ng-rp-voice";
 import { cardRow } from "./rp-voice-cards.js";
 import { EN_VOICES, VI_VOICES, JA_VOICES, KO_VOICES, LIST } from "./rp-voice-list.js";
@@ -30,25 +31,20 @@ const DV = (lang) => "ng-rp-dv-" + lang, PFX = { en: "en", ja: "ja", ko: "ko" };
 export const chosenDevice = (lang) => (PFX[lang] ? read(DV(lang)) : "");
 const sys = () => (typeof speechSynthesis !== "undefined" && speechSynthesis.getVoices ? speechSynthesis.getVoices() || [] : []);
 export function deviceRow(t, lang, onChange) {
-  const r = el("label", "rp-fs-row rp-vp"),
+  const r = el("div", "rp-fs-row rp-vp"),
     ic = el("span", "rp-fs-ic"),
     lb = el("span", "rp-fs-t", t(lang === "ja" ? "rp.voiceJa" : lang === "ko" ? "rp.voiceKo" : "rp.voiceEn")),
-    sel = el("select", "rp-vp-sel");
+    cur0 = chosenDevice(lang),
+    sel = pickSelect({ id: "rpDv" + lang, label: lb.textContent, items: [{ v: "", t: t("rp.voiceSys") }], value: cur0, cls: "rp-vp-pick",
+      onChange: (v) => { try { v ? localStorage.setItem(DV(lang), v) : localStorage.removeItem(DV(lang)); } catch (e) {} onChange && onChange(v); } });
   ic.append(glyph("voice", 18));
-  sel.setAttribute("aria-label", lb.textContent);
-  sel.dataset.nounlock = "1";
+  sel.root.dataset.nounlock = "1";
   const fill = () => {   // giọng máy nạp chậm (voiceschanged): điền lại khi có
     const cur = chosenDevice(lang), vs = sys().filter((v) => (v.lang || "").toLowerCase().indexOf(PFX[lang]) === 0);
-    sel.replaceChildren(new Option(t("rp.voiceSys"), ""), ...vs.map((v) => new Option(v.name, v.name)));
-    sel.value = vs.some((v) => v.name === cur) ? cur : "";
+    sel.setItems([{ v: "", t: t("rp.voiceSys") }, ...vs.map((v) => ({ v: v.name, t: v.name }))], vs.some((v) => v.name === cur) ? cur : "");
   };
   fill();
   try { speechSynthesis.addEventListener("voiceschanged", fill); } catch (e) {}
-  sel.onclick = (e) => e.stopPropagation();
-  sel.onchange = () => {
-    try { sel.value ? localStorage.setItem(DV(lang), sel.value) : localStorage.removeItem(DV(lang)); } catch (e) {}
-    onChange && onChange(sel.value);
-  };
-  r.append(ic, lb, sel);
+  r.append(ic, lb, sel.root);
   return r;
 }

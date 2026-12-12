@@ -7,6 +7,10 @@
     "pn-hero.css",
     "m-persona-neon.css",
     "m-inclusive.css",
+    "m-close-v3.css",
+    "m-vc-actions.css",
+    "m-fs-gutter.css",
+    "m-scrollbar-hide.css",
     "inclusive-wide.css"
   ],
   "$js": [

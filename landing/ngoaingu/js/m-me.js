@@ -45,7 +45,7 @@
     box = d.createElement("div"); box.className = "m-me"; box.hidden = true;
     var sh = d.createElement("div"), sc = d.createElement("div"), body = d.createElement("div"), h = d.createElement("div"), x = d.createElement("button");
     sc.className = "m-me-scrim"; sh.className = "m-me-sheet"; sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-label", L.me);
-    h.className = "m-me-h"; var bn = d.querySelector(".top .brand"); h.innerHTML = "<b>" + L.me + "</b><small>" + ((bn && bn.getAttribute("aria-label")) || "Học Vui Ngoại Ngữ") + "</small>"; x.type = "button"; x.className = "m-me-x"; x.setAttribute("aria-label", L.close); x.textContent = "✕"; h.appendChild(x);
+    h.className = "m-me-h"; var bn = d.querySelector(".top .brand"); h.innerHTML = "<b>" + L.me + "</b><small>" + ((bn && bn.getAttribute("aria-label")) || "Học Vui Ngoại Ngữ") + "</small>"; x.type = "button"; x.className = "m-me-x"; x.setAttribute("aria-label", L.close); x.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'; h.appendChild(x);
     body.className = "m-me-body";
     body.appendChild(buddy()); body.appendChild(buddyGrid());
     var g1 = d.createElement("div"); g1.className = "m-me-g";

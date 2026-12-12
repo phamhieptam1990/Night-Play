@@ -199,7 +199,7 @@
 }
 
 /* Thanh trang (m-pagebar) đã có tên "Gói AI": bỏ tiêu đề lặp trong thân trên mobile */
-@media (max-width: 600px) { body .hero h1 { display: none; } }
+@media (max-width: 600px) { body .hero h1 { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; } }
 /* 3 gói xếp dọc (không cắt hai bên), nút thanh toán ghim đáy, nửa dưới không trống */
 @media (max-width: 599px) {
   :root:root main > .in {

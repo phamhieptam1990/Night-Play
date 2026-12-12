@@ -1,0 +1,23 @@
+/* Lề ngang GIỮ cỡ thật khi chọn cỡ chữ lớn (115–150%) trên điện thoại: các lớp bị phóng bằng zoom (--ng-fs) nhân luôn padding ngang
+   (16px thành 24px ở 150%) → chia lại bằng calc(Npx / var(--ng-fs)) để sau zoom ra đúng N px thật như 100%. Chữ/icon vẫn to theo cỡ. Nạp sau m-inclusive.css. */
+@media (max-width: 600px) {
+  :root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) {
+    --gx16: calc(16px / var(--ng-fs, 1)); --gx14: calc(14px / var(--ng-fs, 1)); --gx12: calc(12px / var(--ng-fs, 1)); --gx8: calc(8px / var(--ng-fs, 1)); --gx6: calc(6px / var(--ng-fs, 1));
+  }
+  /* biến lề trang --m-page (16px) cho mọi lớp được phóng: m-app/m-home/m-fs dùng var(--m-page) nên tự co theo; khung cố định (thanh đáy, dock) KHÔNG đổi */
+  :root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) :is(body > main, .m-fs-body > :not(.m-dict-host), .m-dict-view, .m-me-body > *, .m-lang-box > *, .tw-pick-box > *, .m-pop-b > *, .gm-body > *) { --m-page: var(--gx16); }
+  :root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) :is(body > main:has(> .in)) { padding-inline: var(--gx16); }
+  :root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .pl-wrap { padding-inline: var(--gx8); }
+  /* thẻ lớn: thẻ từ trượt (.vs-slide / .vc.slide), thẻ hôm nay, thẻ trạng thái Gói AI */
+  :root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) :is(.vs-slide, .pk-today) { padding-inline: var(--gx14); }
+  :root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) :is(.status) { padding-inline: var(--gx14); }
+  /* ô chip / hàng trong thẻ, menu, tấm */
+  :root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) :is(.ng-chip, .m-menu-it, .m-me-g, .pl-card, .st-card) { padding-inline: var(--gx12); }
+  /* màn .m-fs (Tra ngữ pháp, CEFR, IELTS, danh sách từ…): .m-fs-body đã chừa 16px, .vs-view còn padding 14px bị zoom nhân (14×1.5) → lề 37px; bỏ để mép → thẻ ≈ 16px */
+  :root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs-body > .vs-view:not(.m-dict-view) { padding-inline: 0; }
+  /* hàng chip cấp độ cuộn ngang tràn ra mép màn (không cắt cứng ở lề): bù đúng 16px thật */
+  :root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .gl-lvls { margin-inline: calc(var(--gx16) * -1); padding-inline: var(--gx16); scroll-padding-inline: var(--gx16); }
+  /* Công cụ / lưới Từ vựng: lề cộng dồn rồi bị zoom nhân (26px, 24px) → mép màn → thẻ ≈ 16px thật */
+  :root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .toolspg .tc-list { padding-inline: calc(8px / var(--ng-fs, 1)); }
+  :root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .vp-grid { padding-inline: var(--gx16); }
+}

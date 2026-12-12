@@ -52,9 +52,15 @@
   /* nút chưa bấm được: nền nhạt, chữ mờ — !important vì m-flat.css tô nền màu nhấn cho .ng-btn.go ở giao diện tối bằng !important */
   :root:root:root:root:root body.planpg .m-fs .pl-fin .pl-finb:disabled { opacity: 1; background: color-mix(in srgb, var(--accent) 10%, var(--panel)) !important;
     color: var(--muted) !important; box-shadow: none; }
-  :root:root:root:root:root body.planpg .pl-day .rp-hear { width: 40px; height: 40px; min-width: 40px; min-height: 40px; }
+  :root:root:root:root:root body.planpg .pl-day :is(.rp-hear, .ng-ico) { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
   /* trong màn toàn màn hình: thẻ chỉ cách mép 16px (đệm của .m-fs-body), thanh bước + thanh hoàn thành tràn mép */
   :root:root:root:root:root:root body.planpg .m-fs .pl-day { padding: 0 0 16px; }
-  :root:root:root:root:root:root body.planpg .m-fs .pd-nav { margin: 0 -16px; padding: 6px 22px; }
-  :root:root:root:root:root:root body.planpg .m-fs .pl-fin { margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
+  :root:root:root:root:root:root body.planpg .m-fs .pd-nav { margin: 0 calc(-1 * var(--m-page, 16px)); padding: 6px 22px; }
+  :root:root:root:root:root:root body.planpg .m-fs .pl-fin { margin: 0 calc(-1 * var(--m-page, 16px)); padding-left: 16px; padding-right: 16px; }
+  /* hàng ≥3 nút ở cỡ chữ lớn: không ép/cắt chữ — chật thì xuống hàng (≥44px), nhãn được xuống dòng; đáp án ngữ pháp tự chia cột theo bề rộng */
+  :root:root:root:root:root:root body.planpg .pl-acts { flex-wrap: wrap; }
+  :root:root:root:root:root:root body.planpg .pl-acts .ng-btn { flex: 1 1 88px; height: auto; min-height: 44px; padding: 6px 8px; white-space: normal; line-height: 1.2; overflow-wrap: anywhere; }
+  :root:root:root:root:root:root body.planpg .gq-o { grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); }
+  :root:root:root:root:root:root body.planpg .gq-b { white-space: normal; overflow-wrap: anywhere; line-height: 1.2; }
+  :root:root:root:root:root:root body.planpg .pb-tile { min-height: 44px; }
 }

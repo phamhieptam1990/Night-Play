@@ -99,4 +99,14 @@ Chi tiết + lý do: docs/PLAN-NGOAINGU-INCLUSIVE.md, công cụ đo: `node scri
 - **Focus thấy rõ**: mọi nút/ô nhập có viền `:focus-visible` (2px --accent); không tắt outline mà không có thay thế. Tab không kẹt vòng.
 - **Có tên**: nút chỉ có icon phải có aria-label; ảnh có alt; mỗi trang 1 h1, heading không nhảy cấp.
 - **Vùng chạm ≥44px**, nút chính ở vùng ngón cái (tâm y ≥55% màn); nút nổi/dock không che nội dung cuối (chừa `--m-fab-safe`).
+- **Cỡ chữ lớn — luật dựng màn (bài học 2026-12-12, user tự tìm ra hàng loạt lỗi dù công cụ đo báo đạt)**. Màn mới/sửa PHẢI qua đủ:
+  1. Safari iOS bỏ qua `zoom` khi `text-size-adjust` là 100%/none ⇒ chữ đứng yên, khung to. Giữ luật `auto` trong css/font-size.css; không thêm `text-size-adjust: 100%` mới.
+  2. KHÔNG kẹp zoom (`min(var(--ng-fs),1.15)`, `calc(1/var(--ng-fs))`): chữ phải to theo. Thiếu chỗ thì xuống dòng/lưới 2×2/cuộn, không ép nhỏ.
+  3. Lề/gap NGANG không phóng theo chữ: trong lớp bị zoom dùng `calc(Npx / var(--ng-fs))` (biến `--m-page`, `--gxN` ở css/m-fs-gutter.css). Mép màn → mép thẻ ≤16px thật ở 150%; không cộng dồn padding qua nhiều lớp lồng.
+  4. Hàng ≥3 nút / ô chọn cạnh nhau: `flex-wrap` hoặc `grid auto-fit`; ở 115–150% mỗi ô chọn (Chủ đề, Trình độ…) một hàng, ô tìm một hàng riêng. Lưới nút: ô bằng nhau, chỉ 1 nhãn ngắn (nhãn dài để aria), không gán `grid-row` cứng gây hàng trống.
+  5. Nút dính đáy / thanh đáy không được che nội dung: vùng cuộn có `min-height:0` + `overflow-y:auto` + padding-bottom ≥ chiều cao các thanh dính; cuộn hết phải thấy trọn phần tử cuối (màn Tra từ, thẻ từ, chi tiết tình huống).
+  6. Mọi lớp ngoài `main` (menu ⋯, menu ☰, menu linh vật, sheet, popup, bộ chọn, dropdown header) phóng NỘI DUNG `> *` theo `--ng-fs` (font-size-layers.css), khung có `max-height` + cuộn trong, `overflow-x: clip` ở `.m-fs`/`.m-fs-body` để không lắc ngang khi mở trang con.
+  7. Không dùng `<select>` gốc (lệch tông, không theo cỡ chữ): dùng `pickSelect` (js/ui/pick-select.js). Nút đóng ✕: kiểu chung css/m-close-v3.css (tròn 44px, ✕ 20–22px). Ẩn thanh cuộn: css/m-scrollbar-hide.css.
+  8. Kiểm tay bằng puppeteer TRƯỚC khi báo xong, đặt cỡ bằng `localStorage ng-rp-fs` = 1 và 4 (đúng cơ chế người dùng, có `data-ng-fs`), 375×553: MỞ từng trang con/popup/menu/thẻ, cuộn tới đáy, xem ảnh. Đo: chữ ≥1.35×, không tràn ngang, không bị thanh che, lề ≤16px, nút ≥44px. Công cụ đo lúc tải trang (check-inclusive, check-mobile-layout) KHÔNG đủ.
+  9. Sửa xong một chỗ phải mở lại MỌI màn dùng chung lớp/tệp CSS vừa đổi (vd thẻ từ: danh sách chủ đề + thẻ trượt + Tra từ + hàng Ôn thẻ/Ôn nhanh) ở fs 1 + 4 và xem ảnh — đưa một phần tử lên/xuống hay đổi grid thường làm vỡ màn bên cạnh.
 - **Chuyển động**: tôn trọng `prefers-reduced-motion`. **Chữ dễ đọc**: công tắc trong Cài đặt (`html[data-ng-read]`), thân chữ ≥15px, giãn dòng ≥1.4.

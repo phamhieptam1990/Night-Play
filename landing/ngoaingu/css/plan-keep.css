@@ -51,7 +51,7 @@
 .pk-remind-h .ng-remind-sw:checked { background: var(--accent); }
 .pk-remind-h .ng-remind-sw:checked::after { transform: translateX(20px); }
 .pk-remind-h .ng-remind-sw:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.pk-remind-h .ng-remind-hour { order: 1; }
+.pk-remind-h .ng-remind-hour, .pk-remind-h .tw-pick { order: 1; }
 .pk-remind-h .ng-remind-row + .ng-remind-note { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
 .pk-sync { padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink2); }
 @media (max-width: 480px) { .pk-remind-ic { width: 48px; height: 48px; } .pk-remind-t h3 { font-size: 16px; } }

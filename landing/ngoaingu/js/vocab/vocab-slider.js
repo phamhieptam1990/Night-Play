@@ -78,7 +78,17 @@ export function slider(words, ctx, start, onIdx) {
     pi.style.width = ((i + 1) / words.length) * 100 + "%";
     prev.disabled = i === 0;
     next.disabled = i === words.length - 1;
+    fit(i);
     if (onIdx) onIdx(i);
+  }
+  /* chiều cao khung = thẻ đang xem (cỡ chữ lớn: không để thẻ dài nhất của bộ kéo giãn → pager sát thẻ) */
+  function fit(i) {
+    const s = track.children[i || idx()];
+    if (s) track.style.setProperty("--vs-h", parseFloat(getComputedStyle(s).height) + 4 + "px");
+  }
+  if (window.ResizeObserver) {
+    const ro = new ResizeObserver(() => fit());
+    words.forEach((_, i) => ro.observe(track.children[i]));
   }
   prev.onclick = () => go(idx() - 1, true);
   next.onclick = () => go(idx() + 1, true);

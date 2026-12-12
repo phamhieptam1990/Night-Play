@@ -107,3 +107,8 @@
   :root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"], [data-ng-read="1"]) .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-head .vc-round.save { grid-column: 2; grid-row: 2 / 4; align-self: center; }
   :root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"], [data-ng-read="1"]) .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-head .vc-round.hear { grid-column: 3; grid-row: 2 / 4; align-self: center; }
 }
+/* cỡ chữ 115–150%: băng thẻ bị zoom nên max-height (--dk-max là px THẬT) nhân thêm --ng-fs → thẻ cao hơn vùng trống, 4 nút chui dưới hàng loa/tim/pager; chia lại để thẻ vừa vùng trống, dài hơn thì cuộn trong thẻ */
+@media (max-width: 600px) {
+  :root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .m-dict-view .vs-grid { max-height: calc(var(--dk-max, 100%) / var(--ng-fs, 1)); }
+  :root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .m-dict-view .vs-grid > .vc { max-height: calc((var(--dk-max, 100%) - 14px) / var(--ng-fs, 1)); }
+}

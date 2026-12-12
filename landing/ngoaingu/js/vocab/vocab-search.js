@@ -177,6 +177,9 @@ export function createSearch(C) {
   form.onsubmit = async (e) => {
     e.preventDefault();
     if (comp) return;
+    clearTimeout(timer);
+    seq++;   /* bỏ gợi ý đang chờ: bấm tra rồi thì không bật lại danh sách đè lên kết quả */
+    hideSug();
     if (await long(inp.value)) return toPara(inp.value);
     C.run(inp.value);
   };

@@ -1,6 +1,6 @@
 /* Bộ chọn tuỳ biến thay <select> (đề bài IELTS): nút viên thuốc "tên đề ▾" mở tấm chọn đáy (điện thoại) / bảng neo dưới nút (máy tính). Cùng kiểu .m-lang-sheet.
-   pickerBtn({ id, label, own, ownLabel, onPick }) → { root, set(items[{v,t}], value), value() }. role=dialog > listbox > option; Esc, ↑↓, Home/End, Tab giữ trong tấm. CSS: css/tools-pick.css */
-import { el } from "./t-i18n.js";
+   pickerBtn({ id, label, ownLabel?, hideLabel?, cls?, onPick }) → { root, set(items[{v,t}], value), value() }. role=dialog > listbox > option; Esc, ↑↓, Home/End, Tab giữ trong tấm. CSS: css/tools-pick.css */
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const mq = matchMedia("(max-width: 600px)");
 let open = null;
 function close(back) {
@@ -10,18 +10,18 @@ function close(back) {
   if (back) o.btn.focus();
 }
 export function pickerBtn(o) {
-  const root = el("div", "tw-pick"), lab = el("span", "tw-pick-l", o.label), btn = el("button", "tw-pick-b"), tx = el("span", "tw-pick-t"), car = el("i", "tw-pick-c", "▾");
+  const root = el("div", "tw-pick" + (o.cls ? " " + o.cls : "")), lab = el("span", "tw-pick-l" + (o.hideLabel ? " tw-pick-sr" : ""), o.label), btn = el("button", "tw-pick-b"), tx = el("span", "tw-pick-t"), car = el("i", "tw-pick-c", "▾");
   let items = [], val = "";
   lab.id = o.id + "L"; btn.type = "button"; btn.id = o.id; car.setAttribute("aria-hidden", "true");
   btn.setAttribute("aria-haspopup", "dialog"); btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-labelledby", lab.id + " " + o.id + "T"); tx.id = o.id + "T";
   btn.append(tx, car); root.append(lab, btn);
-  const paint = () => { const it = items.find((x) => x.v === val); tx.textContent = it ? it.t : val === "own" ? "✎ " + o.ownLabel : ""; };
+  const paint = () => { const it = items.find((x) => x.v === val); tx.textContent = it ? it.t : val === "own" && o.ownLabel ? "✎ " + o.ownLabel : ""; };
   function show() {
     close(false);
     const sheet = el("div", "tw-pick-sheet"), box = el("div", "tw-pick-box"), h = el("p", "tw-pick-h", o.label), list = el("div", "tw-pick-list");
     box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); h.id = o.id + "H"; box.setAttribute("aria-labelledby", h.id);
     list.setAttribute("role", "listbox"); list.setAttribute("aria-labelledby", h.id);
-    const all = items.concat([{ v: "own", t: "✎ " + o.ownLabel, own: true }]);
+    const all = o.ownLabel ? items.concat([{ v: "own", t: "✎ " + o.ownLabel, own: true }]) : items;
     all.forEach((it) => {
       const on = it.v === val, r = el("button", "tw-pick-it" + (on ? " on" : "") + (it.own ? " own" : ""));
       r.type = "button"; r.setAttribute("role", "option"); r.setAttribute("aria-selected", on ? "true" : "false"); r.tabIndex = -1;
@@ -51,5 +51,5 @@ export function pickerBtn(o) {
     const on = list.querySelector(".tw-pick-it.on") || rows()[0]; on.focus(); on.scrollIntoView({ block: "nearest" });
   }
   btn.onclick = show;
-  return { root, value: () => val, set(list, v) { items = list; val = v; paint(); } };
+  return { root, btn, value: () => val, set(list, v) { items = list; val = v; paint(); } };
 }

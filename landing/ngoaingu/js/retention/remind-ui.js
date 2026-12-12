@@ -2,6 +2,7 @@
    mountRemindToggle(el, { t, ui }) — công tắc bật/tắt + chọn giờ, CHỈ khi đã đăng nhập (js/rp/rp-acct.js); chưa đăng nhập thì hiện gợi ý đăng nhập; chưa khai từ 13 tuổi thì không cho bật.
    reportActivity({ due, streak }) — báo "vừa học" (lần học cuối + số từ đến hạn + chuỗi). Cũng nghe sự kiện window "ng:activity" (detail: {due, streak}) để các module khác báo mà không phải import tệp này.
    Kiểu: css/remind.css. Chuỗi i18n: khoá "remind.*" trong js/i18n/{vi,en}.json. */
+import { pickSelect } from "../ui/pick-select.js";
 import { readAcct } from "../rp/rp-acct.js";
 import { isTeen } from "../rp/rp-age.js";
 
@@ -69,29 +70,22 @@ export function mountRemindToggle(host, opts) {
     const row = mk("label", "ng-remind-row"),
       sw = mk("input", "ng-remind-sw"),
       lab = mk("span", "", t("remind.toggle")),
-      sel = mk("select", "ng-remind-hour"),
+      sel = pickSelect({ id: "ngRemindHour", label: t("remind.hour"), items: Array.from({ length: 19 }, (_, i) => ({ v: i + 5, t: String(i + 5).padStart(2, "0") + ":00" })), value: s.hour >= 5 ? s.hour : 19, onChange: () => save() }),
       msg = mk("p", "ng-remind-note");
     sw.type = "checkbox";
     sw.checked = !!s.enabled;
     sw.setAttribute("role", "switch");
-    for (let h = 5; h <= 23; h++) {
-      const o = mk("option", "", String(h).padStart(2, "0") + ":00");
-      o.value = h;
-      sel.appendChild(o);
-    }
-    sel.value = s.hour >= 5 ? s.hour : 19;
-    sel.setAttribute("aria-label", t("remind.hour"));
-    sel.hidden = !sw.checked;
+    sel.root.hidden = !sw.checked;
     msg.textContent = t("remind.note");
     const save = async () => {
-      sw.disabled = sel.disabled = true;
-      const res = await call("POST", "", { enabled: sw.checked, adult: isTeen(), hour: +sel.value, tz: tz(), lang: ui === "en" ? "en" : "vi", studied: sw.checked && !s.enabled });
-      sw.disabled = sel.disabled = false;
+      sw.disabled = true; sel.setDisabled(true);
+      const res = await call("POST", "", { enabled: sw.checked, adult: isTeen(), hour: +sel.value(), tz: tz(), lang: ui === "en" ? "en" : "vi", studied: sw.checked && !s.enabled });
+      sw.disabled = false; sel.setDisabled(false);
       if (!res || res.status !== 200) {
         sw.checked = !sw.checked;
         msg.textContent = t(res && res.status === 403 ? "remind.under13" : "remind.err");
       } else msg.textContent = t(sw.checked ? "remind.on" : "remind.note");
-      sel.hidden = !sw.checked;
+      sel.root.hidden = !sw.checked;
     };
     sw.onchange = () => {
       if (sw.checked && !isTeen()) {
@@ -100,8 +94,7 @@ export function mountRemindToggle(host, opts) {
       }
       save();
     };
-    sel.onchange = save;
-    row.append(sw, lab, sel);
+    row.append(sw, lab, sel.root);
     box.append(row, msg);
   };
   draw();

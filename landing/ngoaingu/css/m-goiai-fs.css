@@ -1,0 +1,10 @@
+/* Gọi AI ở cỡ chữ 115–150% trên điện thoại (zoom làm cột hẹp lại): thẻ gói xếp dọc (tên / giá / mô tả không đè nhau), 2 bước không tràn ngang. Nạp sau cùng. */
+@media (max-width: 600px) {
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) #s1 .plan { display: flex; flex-direction: column; align-items: flex-start; row-gap: 2px; }
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) #s1 .plan :is(.ph, .per, .price) { grid-column: auto; grid-row: auto; text-align: left; max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .steps { flex-wrap: wrap; max-width: 100%; row-gap: 6px; justify-content: flex-start; }
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .steps li { min-width: 0; flex: 0 1 auto; }
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .steps li span { white-space: normal; }
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .steps li.bar { display: none; }
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .cycle { flex-wrap: wrap; }
+}

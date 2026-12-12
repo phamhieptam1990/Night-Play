@@ -55,7 +55,7 @@
   html.ng-fs-open:not(.m-dk-res) .m-dk-page { display: none; }   /* trang Từ vựng: màn chủ đề / ngữ pháp không cần ô tra nổi */
   :root:root.m-dk-page .vp-main { padding-bottom: calc(var(--dk-h, 72px) + 24px + var(--m-bottom, 0px)); }   /* trang là khung 1 màn: chừa chỗ trong vùng cuộn, không co khung */
   /* trang Từ vựng: nút linh vật (mở menu điều hướng) KHÔNG ẩn — đứng đầu hàng đáy, bên trái ô tìm (vùng ngón cái); có kết quả thì ‹ thế chỗ */
-  html.m-dk-page:not(.ng-fs-open):not(.m-dk-res) #m-dict-btn { left: 12px; right: auto; top: auto; width: 48px; height: 48px;
+  html.m-dk-page:not(.ng-fs-open):not(.m-dk-res) #m-dict-btn { left: 12px; right: auto; top: auto; width: calc(48px * var(--m-fab-k, 1)); height: calc(48px * var(--m-fab-k, 1));
     bottom: calc(var(--dk-kb, 0px) + 8px + var(--m-bottom, 0px)); z-index: 2147482650; }
   html.m-dk-page.m-dk-res #m-dict-btn { display: none; }
   html.m-dk-page:not(.ng-fs-open):not(.m-dk-res) .m-dk-page .m-dk-row { padding-left: 56px; }

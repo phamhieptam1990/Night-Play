@@ -24,7 +24,7 @@
   :root:root .top .tools .btn.sm::after { content: "AI"; position: static; inset: auto; font: 700 14px/1 var(--font, inherit); }
   .top .tools .btn.sm::before { font-size: 13px; }
   /* nút nổi tra từ nằm trên tab bar */
-  #m-dict-btn { bottom: calc(env(safe-area-inset-bottom, 0px) + var(--m-s3, 12px)); width: 56px; height: 56px; }
+  #m-dict-btn { bottom: calc(env(safe-area-inset-bottom, 0px) + var(--m-s3, 12px)); }
   html.ng-sheet-open #m-dict-btn { display: none; }
   html.m-app main { padding-bottom: 0; }
   html.m-app body { padding-bottom: var(--m-tabbar); box-sizing: border-box; }
@@ -37,7 +37,8 @@
     background: var(--bg); color: var(--ink); padding-bottom: env(safe-area-inset-bottom, 0px); animation: m-me-up 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
   .m-me-h { flex: none; display: flex; align-items: baseline; gap: 10px; padding: 12px 8px 4px 20px; font-size: 20px; }
   .m-me-h small { flex: 1; font-size: 13px; color: var(--muted); font-weight: 500; }
-  .m-me-x { all: unset; box-sizing: border-box; width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; color: var(--muted); font-size: 18px; }
+  .m-me-x { all: unset; box-sizing: border-box; width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; color: var(--ink); border-radius: 50%; background: color-mix(in srgb, var(--ink) 8%, transparent); }
+  .m-me-x svg { width: 22px; height: 22px; display: block; }
   .m-me-body { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 4px var(--m-page, 16px) 16px; display: grid; grid-auto-rows: max-content; align-content: start; gap: 12px; }
   .m-me-body > * { min-height: max-content; }
   .m-me-buddy { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: var(--m-r-card, 16px); background: var(--panel); border: 1px solid var(--line); cursor: pointer; }

@@ -10,12 +10,13 @@
 .ng-convo > *,
 .stt-bubble > *,
 .rt-toast { zoom: var(--ng-fs, 1); }
-/* menu quay: các ô nhỏ + 2 cột, phóng tối đa 1.15 để chữ không tràn ô */
-.m-dial-panel > * { zoom: min(var(--ng-fs, 1), 1.15); }
-/* thanh hành động dính đáy (Bắt đầu tình huống): giữ tối đa 1.15 để không che nội dung (cha .st-detail đã phóng, nên chia lại) */
-.st-detail > .pl-card:has(.st-stage button.go) { zoom: calc(min(var(--ng-fs, 1), 1.15) / var(--ng-fs, 1)); }
-/* 4 nút dưới thẻ từ (Cách viết / Luyện nói / Ví dụ / Người thật): ô hẹp, nội dung chỉ phóng tối đa 0.95 (zoom con chia lại; bề rộng ô giữ nguyên) */
-.m-fs .vc :is(.vc-write, .vc-mic, .vc-round.vc-more, .vc-real-a) { zoom: calc(min(var(--ng-fs, 1), 0.95) / var(--ng-fs, 1)); }
+/* menu linh vật (nút nổi): nội dung phóng theo cỡ chữ; khung cố định, cao quá thì cuộn trong khung */
+.m-dial-panel > * { zoom: var(--ng-fs, 1); }
+/* `all: unset` của ô Tra từ điển / nút Tôi xoá luôn zoom thừa kế từ dòng trên → đặt lại để chữ + icon + chiều cao to theo cỡ chữ như các mục khác */
+:root:root .m-dial-panel > :is(.m-dial-search, .m-dial-me) { zoom: var(--ng-fs, 1); }.m-dial-panel { max-height: calc(100dvh - 96px - env(safe-area-inset-bottom, 0px)); overflow-y: auto; overscroll-behavior: contain; }
+.m-dial-panel .m-dial-i span { white-space: normal; overflow-wrap: break-word; }
+:root:root:root:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .m-dial-panel .m-dial-grid { grid-template-columns: minmax(0, 1fr); }   /* 130–150%: 1 cột để chữ không bị bẻ giữa từ */
+/* 4 nút dưới thẻ từ (Cách viết / Luyện nói / Ví dụ / Người thật): to THEO cỡ chữ (zoom của cha); fs 130–150% xếp lưới 2×2, xem css/m-vc-actions.css */
 /* thẻ từ cố định vừa 1 màn ở cỡ 100%: từ cỡ 1.15 trở lên thẻ cao hơn màn, nên cho màn cuộn và thẻ dài theo nội dung (data-ng-fs = chỉ số mức 0..4) */
 :root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs-body:has(> .vs-view) { overflow-y: auto; }
 :root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .vs-view { height: auto; min-height: 100%; }
@@ -29,3 +30,9 @@
 :root:root:root:root:root:root:root:root .m-fs-bar { height: auto; min-height: var(--m-bar-h, 64px); }
 /* thẻ trượt ở cỡ chữ lớn: ô từ vừa chữ (max-content) và căn giữa thẻ, chừa ĐỐI XỨNG 36px mỗi bên (đủ chỗ nút ♡ góc phải), js/vocab/fit-word.js tự co cỡ chữ cho vừa */
 :root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .vc.slide .vc-head .vc-w { width: max-content; max-width: calc(100% - 72px); margin-inline: auto; justify-self: center; text-align: center; }
+/* màn toàn màn hình (m-fs): cắt phần tràn ngang (viền tràn lề .pd-nav/.pl-fin bị zoom, ô trượt…) để trang con không giật/lắc trái-phải; cuộn dọc vẫn được, sticky vẫn chạy */
+.m-fs-body { overflow-x: clip; }
+.m-fs { overflow-x: clip; }
+/* menu thả xuống / bảng chọn mở từ thanh đầu trang hoặc thanh đáy: chỉ phóng NỘI DUNG, khung neo giữ nguyên; quá cao thì cuộn trong khung, không tràn ngang */
+:root:root:root:root:root:root :is(.m-menu, .m-fs-menu, .vfs-menu, .rp-menu, .ng-xpop, .pt-pop, .fs-pop, .ng-links.open) > * { zoom: var(--ng-fs, 1); }
+:is(.m-menu, .m-fs-menu, .vfs-menu, .rp-menu, .ng-xpop, .pt-pop, .fs-pop) { max-height: calc(100dvh - 120px); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; }

@@ -6,8 +6,11 @@
   #m-dict-btn { position: fixed; z-index: 2147482000; right: var(--m-s3, 12px); bottom: calc(var(--m-s3, 12px) + env(safe-area-inset-bottom, 0px)); width: var(--m-fab, 48px); height: var(--m-fab, 48px);
     padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: var(--accent); color: var(--on-accent, #fff); -webkit-tap-highlight-color: transparent;
     box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 35%, transparent), inset 0 0 0 1.5px color-mix(in srgb, var(--on-accent, #fff) 45%, transparent); }
-  #m-dict-btn { width: 56px; height: 56px; background: var(--panel); border: 2px solid var(--accent); }
-  #m-dict-btn img { width: 40px; height: 40px; display: block; }
+  /* to theo cỡ chữ (--ng-fs) nhưng tối đa ×1.3 để không che nội dung; 100% giữ 56px */
+  :root { --m-fab-k: max(1, min(var(--ng-fs, 1), 1.3)); }
+  #m-dict-btn { width: calc(56px * var(--m-fab-k)); height: calc(56px * var(--m-fab-k)); background: var(--panel); border: 2px solid var(--accent); }
+  #m-dict-btn img { width: calc(40px * var(--m-fab-k)); height: calc(40px * var(--m-fab-k)); display: block; }
+  #m-dict-btn .m-q { width: calc(22px * var(--m-fab-k)); height: calc(22px * var(--m-fab-k)); font-size: calc(14px * var(--m-fab-k)); top: calc(-4px * var(--m-fab-k)); right: calc(-4px * var(--m-fab-k)); }
   #m-dict-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
   html.kb-open #m-dict-btn, html.ng-fs-open #m-dict-btn, html.m-focus #m-dict-btn { display: none; }
   @media (prefers-reduced-motion: no-preference) { #m-dict-btn { animation: m-dict-wig 0.7s 1.2s ease-in-out 1 both; } }
