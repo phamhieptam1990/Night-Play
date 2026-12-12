@@ -1,0 +1,39 @@
+/* Bộ chọn đề bài (js/tools/t-pick.js): nút viên thuốc + tấm chọn đáy (≤600px) / bảng neo (máy tính). Màu chỉ dùng biến theme. Cùng kiểu .m-lang-sheet. */
+.tw-pick { display: flex; flex-direction: column; gap: 6px; width: 100%; min-width: 0; }
+.tw-pick-l { font-weight: 800; font-size: 14px; line-height: 1.25; }
+.tw-pick-b { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 6px 14px; border-radius: 14px; cursor: pointer;
+  font-size: 15px; font-weight: 700; line-height: 1.3; color: var(--ink); background: var(--panel); border: 1px solid var(--line); -webkit-tap-highlight-color: transparent; }
+.tw-pick-b:hover { border-color: var(--accent); }
+.tw-pick-b:focus-visible, .tw-pick-it:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tw-pick-t { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.tw-pick-c { flex: none; font-style: normal; font-size: 16px; color: var(--accent); }
+.tw-pick-sheet { position: fixed; inset: 0; z-index: 2147483000; background: transparent; }
+.tw-pick-box { position: fixed; display: flex; flex-direction: column; box-sizing: border-box; overflow: hidden; padding: 6px; border-radius: 14px; color: var(--ink);
+  background: var(--panel); border: 1px solid var(--line); box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.35); }
+.tw-pick-h { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.tw-pick-list { display: flex; flex-direction: column; gap: 4px; overflow-y: auto; overscroll-behavior: contain; }
+.tw-pick-it { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 8px 12px; border-radius: 12px; cursor: pointer;
+  font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--ink); border: 1px solid transparent; }
+.tw-pick-it span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.tw-pick-it em { flex: none; width: 20px; text-align: center; font-style: normal; font-weight: 800; color: var(--accent); }
+.tw-pick-it:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.tw-pick-it.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.tw-pick-it.own { margin-top: 2px; border-top: 1px dashed var(--line); border-radius: 0 0 12px 12px; color: var(--accent); font-weight: 800; }
+@media (max-width: 600px) {
+  .tw-pick-sheet { display: flex; align-items: flex-end; justify-content: center; background: rgba(0, 0, 0, 0.4); }
+  .tw-pick-box { position: static; width: 100%; max-width: 480px; max-height: 70vh; padding: 8px var(--m-page, 16px) calc(12px + env(safe-area-inset-bottom, 0px)); border: 0; border-radius: 20px 20px 0 0;
+    background: var(--bg); box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.25); }
+  .tw-pick-h { position: static; width: auto; height: auto; padding: 8px 4px 10px; overflow: visible; clip-path: none; font: 700 16px/1.2 var(--font, inherit); }
+  .tw-pick-it { min-height: 56px; border: 1px solid var(--line); background: var(--panel); border-radius: 14px; }
+  .tw-pick-it.own { border-top-style: dashed; border-radius: 14px; margin-top: 4px; }
+  .tw-pick-it.on { border-color: var(--accent); }
+  .m-fs .tw-pick-b { min-height: 44px; }
+}
+@media (prefers-reduced-motion: no-preference) { @media (max-width: 600px) { .tw-pick-box { animation: tw-pick-up 0.18s ease-out; } } }
+@keyframes tw-pick-up { from { transform: translateY(24px); opacity: 0; } }
+/* xem ảnh đề cỡ lớn (t-prompt.js zoom): nền mờ + ảnh vừa màn hình + nút đóng 48px */
+.tw-lb { position: fixed; inset: 0; z-index: 2147483001; display: grid; place-items: center; padding: 16px; background: rgba(0, 0, 0, 0.7); cursor: zoom-out; }
+.tw-lb-im { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; background: #fff; }
+.tw-lb-x { all: unset; box-sizing: border-box; position: absolute; top: calc(8px + env(safe-area-inset-top, 0px)); right: 8px; display: grid; place-items: center; width: 48px; height: 48px;
+  border-radius: 50%; cursor: pointer; font-size: 20px; font-weight: 800; color: #fff; background: rgba(0, 0, 0, 0.55); }
+.tw-lb-x:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }

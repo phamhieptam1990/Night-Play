@@ -1,16 +1,18 @@
 /* Công cụ — mobile v3 (≤600px). Danh sách thẻ + màn viết toàn màn hình (mFs) có thanh hành động ở ĐÁY thân màn, trên thanh điều hướng dưới (m-bar-bottom).
    Bố cục màn viết (1 màn, không cuộn trang): [đề] → ô viết (lấp phần còn lại) → đếm từ + trạng thái → thanh [Kiểm lỗi · Chấm band]. Tài liệu: docs/MOBILE-STYLE-V3.md */
 @media (max-width: 600px) {
-  :root:root .toolspg .tc-app { padding: 8px 0 calc(12px + max(0, var(--ng-fs, 1) - 1) * 220px); }
+  :root:root .toolspg .tc-app { padding: 8px 0 calc(12px + clamp(0px, (var(--ng-fs, 1) - 1) * 1000px, var(--m-fab-safe, 84px))); }   /* cỡ chữ >100% thì danh sách dài hơn màn: chừa --m-fab-safe để nút linh vật không che thẻ cuối */
   :root:root .toolspg .tc-list { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 0 12px; }
   :root:root .toolspg .tc-card { position: relative; min-height: 72px; padding: 10px 14px; border-radius: 24px; gap: 12px; grid-template-columns: 46px minmax(0, 1fr) 14px; }
   :root:root .toolspg .tc-ic { width: 46px; height: 46px; border-radius: 14px; }
   :root:root .toolspg .tc-tx b { font-size: 16px; }
-  :root:root .toolspg .tc-bd { position: absolute; top: 8px; right: 12px; padding: 0 8px; font-size: 11px; }
+  :root:root .toolspg .tc-bd { padding: 0 8px; font-size: 11px; }   /* trong dòng (xuống dòng được) để không đè tên công cụ khi phóng chữ */
   :root:root .toolspg .tc-chev { display: none; }
   :root:root .toolspg .tc-card { grid-template-columns: 46px minmax(0, 1fr); }
   :root:root .toolspg .tc-d { font-size: 13px; line-height: 1.35; }
   :root:root .toolspg .tc-card:hover { transform: none; }
+  /* thanh đáy cao 64px (min-height) + cách đáy 8px: chừa 64+8+8 để nút [Chấm band] không bị thanh che; lề 2 bên 12px thẳng hàng với thanh (trước là 16px nên lệch) */
+  :root:root:root:root:root .m-fs:has(.tw) > .m-fs-body { padding-left: 12px; padding-right: 12px; padding-bottom: calc(84px + var(--m-bottom, 0px)); }
   /* màn viết trong .m-fs-body: cột dọc, thân cao hết màn, ô viết co giãn */
   .m-fs .tw { display: flex; flex-direction: column; align-items: stretch; gap: 8px; height: 100%; min-height: 0; }
   .m-fs .tw-main { flex: 1 1 auto; min-height: 0; gap: 8px; }
@@ -33,8 +35,8 @@
   .m-fs .tw-pop[hidden] { display: none; }
   .m-fs .tw-pop-h { flex-basis: 100%; }
   .m-fs .tw-pop-a { order: 2; }
-  .m-fs .tw-pb-r { gap: 8px; }
-  .m-fs .tw-sel { min-height: 44px; }
+  .m-fs .tw-pb-r { gap: 8px; align-items: flex-end; }   /* nút ⓘ thẳng tâm với ô chọn đề (không lấy tâm cả cột có nhãn 'Đề bài') */
+  .m-fs .tw-pb-r .tw-info { margin-bottom: 2px; }
   .m-fs .tw-ptx { -webkit-line-clamp: 2; font-size: 13px; }
   .m-fs .tw-chart { width: 80px; height: 52px; }
   .m-fs .tw-own { min-height: 64px; max-height: 96px; }

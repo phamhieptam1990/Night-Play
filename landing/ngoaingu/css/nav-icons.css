@@ -40,8 +40,9 @@
 html:not(.ng-navfit) .ng-links.open .ng-mi {
   display: flex;
 }
-.ng-links.open .ng-mi-lang {
-  --i: url(/ngoaingu/assets/icons/intro.svg);
+.ng-links.open .ng-mi-lang,
+.ng-links.open a.ng-mi-lang[href] {   /* [href] tăng độ ưu tiên hơn các luật icon theo đích (tu-vung, /vocab/…) */
+  --i: url(/ngoaingu/assets/icons/ix-globe.svg);
   margin-top: 6px;
   border-top: 1px solid var(--line);
 }

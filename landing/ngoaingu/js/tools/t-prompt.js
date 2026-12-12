@@ -2,15 +2,26 @@
    promptBlock({tt, task, ui}) → { root, get() → {id?|text, title, image?} | null, ready() (có đủ đề chưa), onChange }. */
 import { el } from "./t-i18n.js";
 import { loadBank } from "../course/ielts-writing-store.js";
+import { pickerBtn } from "./t-pick.js";
 import { shrink, fromPaste } from "./t-image.js";
+/* Xem ảnh đề cỡ lớn: lớp phủ riêng gắn vào <body> (có nền mờ), đóng bằng bấm / Esc / nút ✕ và LUÔN gỡ cả nền khi đóng; không dùng position:fixed trong khung m-fs (bị kẹt nền). */
+function zoom(src, alt, back) {
+  const ov = el("div", "tw-lb"), im = el("img", "tw-lb-im"), x = el("button", "tw-lb-x", "✕");
+  im.src = src; im.alt = alt; x.type = "button"; x.setAttribute("aria-label", "Đóng / Close");
+  ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", alt);
+  const done = () => { ov.remove(); document.removeEventListener("keydown", kd, true); window.removeEventListener("pagehide", done); if (back && back.isConnected) back.focus(); };
+  const kd = (e) => { if (e.key === "Escape" || e.key === "Tab") { e.preventDefault(); e.stopPropagation(); if (e.key === "Escape") done(); } };
+  ov.onclick = done; x.onclick = done; ov.append(im, x); document.body.append(ov);
+  document.addEventListener("keydown", kd, true); window.addEventListener("pagehide", done); x.focus();
+}
 const KEY = (task) => "ng-tools-prompt-" + task;
 const rd = (k) => { try { return JSON.parse(localStorage.getItem(k) || "{}"); } catch (e) { return {}; } };
 const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 export function promptBlock(o) {
-  const { tt, task } = o, root = el("div", "tw-pb"), row = el("div", "tw-pb-r"), sel = el("select", "tw-sel"), lab = el("label", "tw-lab", tt("prompt"));
+  const { tt, task } = o, root = el("div", "tw-pb"), row = el("div", "tw-pb-r");
   const view = el("div", "tw-pv"), own = el("textarea", "tw-own"), imgRow = el("div", "tw-img"), st = rd(KEY(task));
   let bank = null, image = "", pid = st.pid || "", changed = () => {};
-  sel.id = "twSel" + task; lab.htmlFor = sel.id;
+  const pk = pickerBtn({ id: "twSel" + task, label: tt("prompt"), ownLabel: tt("own"), onPick: (v) => { pid = v; save(); paintView(); paintImg(); changed(); } });
   own.rows = 3; own.placeholder = tt("ownPh"); own.maxLength = 700; own.value = st.own || ""; own.setAttribute("aria-label", tt("ownPh"));
   const save = () => wr(KEY(task), { pid, own: own.value, });
   const cur = () => (bank && bank.prompts.find((p) => p.id === pid)) || null;
@@ -22,7 +33,8 @@ export function promptBlock(o) {
       tx.tabIndex = 0; tx.setAttribute("role", "button"); tx.setAttribute("aria-expanded", "false");
       const tg = () => { const on = tx.classList.toggle("open"); tx.setAttribute("aria-expanded", on); };
       tx.onclick = tg; tx.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tg(); } };
-      if (task === 1 && p.img) { const im = el("img", "tw-chart"); im.src = p.img; im.alt = p.title; im.loading = "lazy"; im.onclick = () => im.classList.toggle("big"); view.append(im); }
+      if (task === 1 && p.img) { const im = el("img", "tw-chart"); im.src = p.img; im.alt = p.title; im.loading = "lazy"; im.tabIndex = 0; im.setAttribute("role", "button"); im.onclick = () => zoom(p.img, p.title, im);
+        im.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); im.click(); } }; view.append(im); }
       view.append(tx);
     }
   }
@@ -45,17 +57,15 @@ export function promptBlock(o) {
     try { image = await shrink(file); } catch (e) { image = ""; imgRow.querySelector(".tw-msg-s").textContent = tt("imgBad"); return; }
     save(); paintImg(); changed();
   }
-  sel.onchange = () => { pid = sel.value; save(); paintView(); paintImg(); changed(); };
   own.oninput = () => { save(); changed(); };
   root.addEventListener("paste", (e) => { if (pid === "own" && task === 1) { const f = fromPaste(e); if (f) { e.preventDefault(); set(f); } } });
-  row.append(lab, sel);
+  row.append(pk.root);
   root.append(row, view, own, imgRow);
   const done = loadBank(task).then((b) => {
     bank = b;
     const ps = (b && b.prompts) || [];
-    sel.replaceChildren(...ps.map((p) => { const op = el("option", "", p.title); op.value = p.id; return op; }), Object.assign(el("option", "", "✎ " + tt("own")), { value: "own" }));
     if (!ps.some((p) => p.id === pid) && pid !== "own") pid = ps.length ? ps[0].id : "own";
-    sel.value = pid; paintView(); paintImg();
+    pk.set(ps.map((p) => ({ v: p.id, t: p.title })), pid); paintView(); paintImg();
   });
   return {
     root, done, onChange(f) { changed = f; },

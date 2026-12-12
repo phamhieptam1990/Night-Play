@@ -4,6 +4,7 @@
 .m-dict-view,
 .m-me-body > *,
 .m-lang-box > *,
+.tw-pick-box > *,
 .m-pop-b > *,
 .gm-body > *,
 .ng-convo > *,
@@ -26,5 +27,5 @@
 /* khung cố định (thanh đáy màn toàn màn hình, ô tra từ ở dock): chữ cũng theo cỡ chữ nhưng tối đa 1.25 để thanh không che quá nhiều nội dung */
 .m-fs-bar > *, .m-dk-row > * { zoom: min(var(--ng-fs, 1), 1.25); }
 :root:root:root:root:root:root:root:root .m-fs-bar { height: auto; min-height: var(--m-bar-h, 64px); }
-/* thẻ trượt ở cỡ chữ lớn: ô từ hẹp lại chừa 2 bên cho nút ♡ góc phải, js/vocab/fit-word.js tự co cỡ chữ cho vừa */
-:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .vc.slide .vc-head .vc-w { max-width: calc(100% - 96px); margin-inline: auto; }
+/* thẻ trượt ở cỡ chữ lớn: ô từ vừa chữ (max-content) và căn giữa thẻ, chừa ĐỐI XỨNG 36px mỗi bên (đủ chỗ nút ♡ góc phải), js/vocab/fit-word.js tự co cỡ chữ cho vừa */
+:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .vc.slide .vc-head .vc-w { width: max-content; max-width: calc(100% - 72px); margin-inline: auto; justify-self: center; text-align: center; }
