@@ -28,8 +28,12 @@ function vvSync() {
     de.style.setProperty("--dk-vvh", Math.round(v.height) + "px");
     de.style.setProperty("--dk-vvt", Math.round(v.offsetTop) + "px");
     de.classList.toggle("m-dk-kb", kb > 80);
+    /* đang gõ ô dịch đoạn (.tp, js/vocab/para-trans.js) chứ không gõ ô tra: ẩn thanh tra kẻo nó nổi lên đè kết quả dịch */
+    const a = d.activeElement;
+    de.classList.toggle("m-dk-kb-tp", kb > 80 && !!a && !!a.closest && !!a.closest(".tp") && !a.closest(".m-dk"));
   };
   v.addEventListener("resize", f); v.addEventListener("scroll", f); f();
+  d.addEventListener("focusin", f); d.addEventListener("focusout", () => setTimeout(f, 0));
 }
 /* o: { ui, box (khối chứa ô tìm), inp, view, S, run(q), close(), page, filterBtn?, mount? }  → { dock, pgMount, sync } */
 export function makeDock(o) {

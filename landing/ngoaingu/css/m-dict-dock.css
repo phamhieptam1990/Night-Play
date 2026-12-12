@@ -16,6 +16,7 @@
   :root:root:root:root:root:root:root:root .m-fs .m-dict-view .vs-grid { padding: 2px 16px 4px; }
   :root:root:root:root:root:root:root:root .m-fs .m-dict-view .vs-grid > .vc { max-height: calc(var(--dk-max, 100%) - 6px); }
   html.m-dk-kb .m-fs:is(:has(.m-dict-host), :has(.m-dict-view)) { top: var(--dk-vvt, 0px); bottom: auto; height: var(--dk-vvh, 100dvh); }
+  html.m-dk-kb-tp .m-dk { display: none; }   /* gõ ô dịch đoạn: thanh tra từ không nổi lên đè kết quả */
   /* ô tìm: ‹ · ô nhập · ✕ · 🎤 · 🌐; nút Tra (🔍) bỏ vì Enter / gợi ý đã tra */
   /* hàng đáy: ‹ (44px, NGOÀI ô) + ô tìm rộng hết phần còn lại; trong ô chỉ 1 nút cuối 40px: 🎤 khi trống, ✕ khi có chữ */
   .m-dk-row { display: flex; align-items: center; gap: 8px; }

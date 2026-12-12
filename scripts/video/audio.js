@@ -3,7 +3,7 @@
 const { execFileSync } = require("child_process");
 const SR = 44100, BPM = 120, BEAT = 60 / BPM, TAU = 2 * Math.PI;
 const mid = (m) => 440 * Math.pow(2, (m - 69) / 12);
-const KEYS = { toan: 0, viet: 5, anh: 2, hub: 7 };            /* chủ âm theo môn (nửa cung so với C) */
+const KEYS = { toan: 0, viet: 5, anh: 2, hub: 7, game: 9, ngoaingu: 4 };            /* chủ âm theo môn (nửa cung so với C) */
 const PROG = [[0, 4, 7], [7, 11, 14], [9, 12, 16], [5, 9, 12]];   /* I – V – vi – IV */
 const PENTA = [0, 2, 4, 7, 9];
 const idx = (t) => Math.floor(t * SR);
@@ -56,7 +56,8 @@ const SFX = {
   ding: (b, t, c) => { tone(b, t, mid(83 + c.key), .5, .22, "pluck"); tone(b, t + .09, mid(88 + c.key), .6, .22, "pluck"); },
   boop: (b, t) => add(b, t, .34 * SR, (x) => Math.sin(TAU * (300 - 330 * x) * x) * env(x, .34, 1.4), .38),
   cheer: (b, t, c) => [0, 4, 7, 12, 16, 19].forEach((n, k) => tone(b, t + k * .06, mid(72 + c.key + n), .8, .17, "pluck")),
-  whoosh: (b, t) => riser(b, t, .45, .22)
+  whoosh: (b, t) => riser(b, t, .45, .22),
+  boom: (b, t) => boom(b, t, .5)
 };
 function voice(buf, t, text, v, ffmpeg) {
   const f = "/tmp/vv_" + process.pid + ".aiff";

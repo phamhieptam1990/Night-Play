@@ -1,0 +1,20 @@
+/* Kiểu sân khấu 1080×1920 cho thẻ mở đầu / thẻ kết / phụ đề / nền. Biến màu --c1 --c2 --ac --ac2 đặt từ theme theo mảng. */
+@font-face{font-family:"Inter";font-weight:100 900;src:url("../../../shared/fonts/inter-var-latin-vi.woff2") format("woff2")}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:"Inter",system-ui,"Apple Color Emoji",sans-serif;color:#fff}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+:where(#stage div,#stage img){position:absolute;left:0;top:0}
+.bg{width:1080px;height:1920px;background:radial-gradient(130% 70% at 50% 0%,var(--c1),var(--c2) 80%)}
+.blob{border-radius:50%;filter:blur(90px);opacity:.45;background:var(--ac2)}
+.spark{border-radius:50%;background:#fff;width:12px;height:12px}
+.hook{left:150px;width:780px;text-align:center;font-weight:900;font-size:112px;line-height:1.12;text-shadow:0 8px 0 rgba(0,0,0,.28)}
+.hook em{font-style:normal;color:var(--ac)}
+.hint{left:150px;width:780px;text-align:center;font-weight:800;font-size:46px;color:rgba(255,255,255,.82)}
+.cap{left:150px;width:780px;height:210px;display:grid;place-items:center;text-align:center;font-weight:900;font-size:60px;line-height:1.16;
+  padding:0 28px;border-radius:40px;background:rgba(10,12,32,.78);border:3px solid rgba(255,255,255,.22);text-shadow:0 4px 0 rgba(0,0,0,.35)}
+.cap b{color:var(--ac)}
+.mask{background:#fff;width:614px;height:1150px;border-radius:44px}
+.ring{width:640px;height:1176px;border-radius:56px;border:6px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06)}
+.ttl{left:150px;width:780px;text-align:center;font-weight:900;font-size:56px;line-height:1.1;text-shadow:0 6px 0 rgba(0,0,0,.28)}
+.pill{left:110px;width:830px;padding:30px 0;border-radius:99px;text-align:center;font-weight:900;font-size:96px;color:#1a1030;background:var(--ac);box-shadow:0 10px 0 rgba(0,0,0,.28)}
+.note{left:150px;width:780px;text-align:center;font-weight:800;font-size:46px;line-height:1.2;color:rgba(255,255,255,.9)}
