@@ -15,3 +15,6 @@ body > main, body > .foot { zoom: var(--ng-fs, 1); }
 .fs-dots { display: flex; gap: 6px; }
 .fs-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line, #cfc6ea); }
 .fs-dots i.on { background: var(--accent, #6d4dff); }
+/* Safari iOS (cả Chrome/Zalo trên iPhone): khi text-size-adjust là 100%/none (lp/landing.css đặt 100%), WebKit iOS tính cỡ chữ = cỡ khai báo × % và BỎ QUA zoom
+   → khung/icon to ra nhưng chữ đứng yên. Chọn cỡ khác 100% thì trả về auto để chữ phóng theo zoom. */
+:root:root:root:not([data-ng-fs="1"]), :root:root:root:not([data-ng-fs="1"]) body { -webkit-text-size-adjust: auto; text-size-adjust: auto; }

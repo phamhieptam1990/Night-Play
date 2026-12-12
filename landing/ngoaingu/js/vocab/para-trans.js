@@ -33,6 +33,8 @@ const svg = (d, w) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor
 const SWAP = svg('<path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>', 2.2), X = svg('<path d="M6 6l12 12M18 6 6 18"/>', 2.4);
 const SPK = svg('<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>');
 const CAM = svg('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>');
+const TRN = svg('<path d="M3 5h9M7.5 3v2M5 5c.8 3.2 3 5.6 6 7M10 5c-.8 3.5-3.2 6.4-6.5 8"/><path d="m12.5 21 4-10 4 10M14 17.5h5"/>');
+const CHK = svg('<path d="M4 15l3.5-9L11 15M5.3 12h4.4"/><path d="m13 15 3 3 5-6"/>');
 const CPY = svg('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/>');
 const btn = (cls, txt, svg) => { const b = el("button", cls); b.type = "button"; if (svg) b.innerHTML = svg; if (txt) b.append(el("span", "", txt)); return b; };
 function loadCss() {
@@ -55,7 +57,7 @@ export function paraMode(C) {
   head.append(h, dir, swap, close);
   const ed = editor({ tt, placeholder: tx.ph, label: tx.ph, draftKey: "ng-tp-draft", jp: true, onChange: changed });
   ed.ta.maxLength = MAX; ed.root.classList.add("tp-ed");
-  const acts = el("div", "tp-acts"), go = btn("tp-go", tx.go), chk = btn("tp-chk", tx.check);
+  const acts = el("div", "tp-acts"), go = btn("tp-go", tx.go, TRN), chk = btn("tp-chk", tx.check, CHK);
   const cam = btn("tp-chk tp-cam", tx.photo, CAM), file = el("input");
   file.type = "file"; file.accept = "image/*"; file.hidden = true; cam.setAttribute("aria-label", tx.photoL); cam.title = tx.photoL;   /* không đặt capture: điện thoại cho chọn Chụp ảnh hoặc Thư viện */
   const said = btn("tp-chk tp-cam tp-say", tx.hear, SPK);   /* 🔊 đọc đoạn gốc theo ngôn ngữ nguồn */
@@ -102,17 +104,17 @@ export function paraMode(C) {
     if (st.busy) return;
     const text = ed.text;
     if (!text.trim()) return say("empty");
-    st.busy = true; go.disabled = true; go.firstChild.textContent = tx.busy; root.setAttribute("aria-busy", "true");
+    st.busy = true; go.disabled = true; go.lastChild.textContent = tx.busy; root.setAttribute("aria-busy", "true");
     const r = await translate(st.from, st.to, text);
-    st.busy = false; go.disabled = false; go.firstChild.textContent = tx.go; root.removeAttribute("aria-busy");
+    st.busy = false; go.disabled = false; go.lastChild.textContent = tx.go; root.removeAttribute("aria-busy");
     if (r.err) return say(r.err);
     say(""); st.res = { to: st.to, text: r.text, reading: r.reading, engine: r.engine }; paintOut();
   }
   async function lint() {
     if (!(st.from === "en" || st.from === "ja")) return say("ltOnly");
-    chk.disabled = true; chk.firstChild.textContent = base("checking");
+    chk.disabled = true; chk.lastChild.textContent = base("checking");
     const r = await check(ed.text, st.from);
-    chk.disabled = false; chk.firstChild.textContent = tx.check;
+    chk.disabled = false; chk.lastChild.textContent = tx.check;
     if (r.err) return say(r.err === "long" ? "tooLong" : r.err);
     if (r.pending) return say("offlineOnly");
     ed.setMatches(r.matches);

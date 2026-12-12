@@ -28,6 +28,7 @@
 .tp-chk, .tp-sm { color: var(--ink); background: color-mix(in srgb, var(--accent) 11%, transparent); }
 .tp-sm { font-size: 15px; padding: 0 14px; }
 .tp-sm svg { flex: none; width: 20px; height: 20px; color: var(--accent); }
+.tp-go svg, .tp-chk svg { flex: none; width: 20px; height: 20px; }
 .tp-go:disabled, .tp-chk:disabled { opacity: .7; cursor: progress; }
 .tp-chk[hidden], .tp-msg[hidden], .tp-out-r[hidden], .tp-out-a[hidden] { display: none; }
 .tp-msg { margin: 0; padding: 8px 12px; border-radius: 12px; font-size: 15px; line-height: 1.45; background: color-mix(in srgb, var(--accent) 9%, transparent); }
@@ -80,12 +81,12 @@ html[data-ng-read] .tp-note, html[data-ng-read] .tp-out-h { font-size: 13px; }
   .tp .tw-mir { min-height: 88px; max-height: 30dvh; }
   .tp .tw-mir, .tp .tw-ta { font-size: 16px; line-height: 1.5; padding: 10px 12px; }
   .tp .tw-cnt { font-size: 12px; }
-  .tp-acts { order: 6; flex-wrap: nowrap; }
-  .tp-go { flex: 1 1 auto; }
-  .tp-acts .tp-chk { white-space: nowrap; padding: 0 14px; }
-  .tp-acts .tp-cam { width: 46px; padding: 0; margin-right: 0; }   /* điện thoại: chỉ icon máy ảnh (có aria-label) */
-  .tp-cam span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .tp-cam svg { flex: none; width: 22px; height: 22px; }
+  .tp-acts { order: 6; flex-wrap: nowrap; }   /* điện thoại: 4 nút chỉ icon (chữ ẩn, vẫn đọc được bằng trình đọc màn hình) */
+  .tp-go { flex: 1 1 auto; min-width: 46px; padding: 0; }
+  .tp-acts .tp-chk { flex: none; width: 46px; padding: 0; }
+  .tp-acts .tp-cam { flex: none; width: 46px; padding: 0; margin-right: 0; }   /* điện thoại: chỉ icon máy ảnh (có aria-label) */
+  .tp-acts button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .tp-acts button svg { flex: none; width: 22px; height: 22px; }
   .tp-out-t { font-size: 16px; }
 }
 @media (max-width: 600px) and (max-height: 640px) {
