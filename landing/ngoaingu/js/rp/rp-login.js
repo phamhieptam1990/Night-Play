@@ -15,8 +15,15 @@ async function call(path, body) {
     return { err: "rp.loginNet" };
   }
 }
+const lang = () => { try { return (localStorage.getItem("lang") || document.documentElement.lang || "vi").slice(0, 2); } catch (e) { return "vi"; } };
+const needConsent = () => {   /* nạp shared/consent.js nếu trang chưa có (nhiều trang dùng tờ này) */
+  if (window.Consent || document.querySelector('script[src*="consent.js"]')) return Promise.resolve();
+  return new Promise((ok) => document.head.appendChild(Object.assign(document.createElement("script"), { src: "/shared/consent.js", onload: ok, onerror: ok })));
+};
 const link = (txt) => Object.assign(el("button", "rp-login-link", txt), { type: "button" });
-export function loginThen({ t, ui, run, later }) {
+export async function loginThen({ t, ui, run, later }) {
+  if (document.querySelector(".rp-login")) return;
+  await needConsent();
   if (document.querySelector(".rp-login")) return;
   if (!document.querySelector('link[href="/ngoaingu/css/rp-login.css"]'))   /* kiểu theo theme trang (đè khung kính) */
     document.head.appendChild(Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/ngoaingu/css/rp-login.css" }));
@@ -25,6 +32,7 @@ export function loginThen({ t, ui, run, later }) {
     box = el("div", "rp-mem-box"),
     note = el("p", "rp-login-note"),
     input = el("input", "rp-code-in rp-login-in"),
+    cst = el("div", "rp-login-cst"),
     msg = el("p", "rp-login-msg"),
     go = Object.assign(el("button", "rp-mem-btn main"), { type: "button" }),
     links = el("div", "rp-login-links"),
@@ -53,9 +61,11 @@ export function loginThen({ t, ui, run, later }) {
     note.textContent = one ? t(kid ? "rp.loginNoteKid" : "rp.loginNote") : t("rp.loginSentTo", { e: email });
     go.textContent = t(one ? "rp.loginSend" : "rp.loginVerify");
     links.hidden = one;
+    cst.hidden = !one;
     input.focus();
   };
   const send = async () => {
+    if (window.Consent && !Consent.ok("cstLogin")) return (say(null), (msg.textContent = Consent.msg(lang())), msg.classList.add("bad"), Consent.fail("cstLogin"), false);
     busy(true);
     say("rp.codeWait");
     const r = await call("start", { email });
@@ -87,8 +97,9 @@ export function loginThen({ t, ui, run, later }) {
   change.onclick = () => ((step = 1), paint(), say(""));
   skip.onclick = () => (close(), later && later());
   input.addEventListener("keydown", (e) => e.key === "Enter" && submit());
+  cst.innerHTML = window.Consent ? Consent.html("cstLogin", lang()) : "";
   links.append(resend, change);
-  box.append(el("h2", "", t("rp.loginTitle")), note, input, msg, go, links, skip);
+  box.append(el("h2", "", t("rp.loginTitle")), note, input, cst, msg, go, links, skip);
   wrap.appendChild(box);
   document.body.appendChild(wrap);
   paint();

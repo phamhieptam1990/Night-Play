@@ -44,3 +44,9 @@ html[data-theme="dark"]:root .rp-login-msg.bad { color: #ff8a80; }
 }
 @keyframes rp-lg-up { from { transform: translateY(40px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { :root:root .rp-login .rp-mem-box { animation: none; } }
+/* ô đồng ý Điều khoản (shared/consent.js): gọn, canh trái, ẩn ở bước nhập mã */
+:root:root .rp-login-cst { margin: -4px 0 -6px; }
+:root:root .rp-login-cst[hidden] { display: none; }
+:root:root .rp-login-cst .cst { margin: 0 !important; min-height: 40px; font-size: 12.5px !important; color: var(--muted); }
+:root:root .rp-login-cst .cst input[type=checkbox] { margin: 9px 10px 9px 0 !important; }
+:root:root .rp-login-cst .cst .cst-t { padding: 9px 0; }

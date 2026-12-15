@@ -1,0 +1,11 @@
+/* Lộ trình (#planApp, body.planpg): thẻ kính theo linh vật thay nền --panel đặc của m-plan-v3.css / m-plan-day-v3.css (cùng token với pn-glass.css).
+   Nạp SAU m-plan-v3.css + pn-glass.css; chỉ nền/viền/bóng, không đụng bố cục. Dùng cho cả theme tối lẫn sáng (token tự đổi theo linh vật). */
+html:root:root:root:root body.planpg :is(#planApp > .pk-today, #planApp > .pk-remind, #planApp .pk-m, #planApp .pk-done, #planApp .pk-rev,
+  .pl-day > .pl-card:not(:has(.rp-box)), #planApp .pl-sum) {
+  background: var(--card-bg); background-color: transparent; border-color: var(--card-bd); box-shadow: inset 0 1px 0 var(--card-hi), var(--card-sh);
+}
+html:root:root:root:root body.planpg #planApp .pl-top .pl-sum { background: none; border: 0; box-shadow: none; }
+html:root:root:root:root body.planpg #planApp .pk-m.on { background: linear-gradient(160deg, var(--glass-on), var(--glass)); border-color: color-mix(in srgb, var(--nx) 55%, transparent); }
+/* chip ngày + công tắc 7/30 ngày: kính nhỏ */
+html:root:root:root:root body.planpg #planApp :is(.pl-chip:not(.cur):not(.done), .pl-plans) { background: var(--glass); border-color: var(--glass-hi); }
+html:root:root:root:root body.planpg #planApp .pl-chip.done { background: var(--glass-on); border-color: color-mix(in srgb, var(--nx) 45%, transparent); }
