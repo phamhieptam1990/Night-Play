@@ -148,10 +148,14 @@ const TYPES=[["☕","Bán 7 ngày","7-day run"],["⚡","Giờ cao điểm","Rush
 const TIERS=[["🛒","Xe đẩy","Cart"],["🏪","Quầy nhỏ","Little stand"],["🏬","Quán cà phê","Café"],["🏙️","Chuỗi cà phê","Café chain"]];
 const TIER_MUL=[1,1.2,1.5,2],TIER_COST=[0,1500,4000,9000];
 /* nguyên liệu: [id, emoji, vi, en, cần pha(giây hệ số)] */
-const INGS={cf:["☕","Cà phê","Coffee",1],milk:["🥛","Sữa đặc","Cond. milk",0],ice:["🧊","Đá","Ice",0],tea:["🍵","Trà","Tea",.8],tac:["🍋","Tắc","Kumquat",0],sugar:["🍬","Đường","Sugar",0],salt:["🧂","Kem muối","Salt cream",0]};
+const INGS={cf:["☕","Cà phê","Coffee",1],milk:["🥛","Sữa đặc","Cond. milk",0],ice:["🧊","Đá","Ice",0],tea:["🍵","Trà","Tea",.8],tac:["🍋","Tắc","Kumquat",0],sugar:["🍬","Đường","Sugar",0],salt:["🧂","Kem muối","Salt cream",0],
+ egg:["🥚","Trứng","Egg",0],coco:["🥥","Cốt dừa","Coconut",0],mat:["🍃","Matcha","Matcha",.8],pch:["🍑","Đào","Peach",0],crm:["🍦","Kem","Cream",0]};
 /* công thức: id → [emoji, vi, en, [nguyên liệu], giá(k), chi phí mở khoá, đồ nóng?] */
 const REC={cfd:["☕","Cà phê đen đá","Iced black",["cf","ice"],15,0,0],cfs:["🥤","Cà phê sữa đá","Iced milk coffee",["cf","milk","ice"],20,0,0],tn:["🍵","Trà nóng","Hot tea",["tea","sugar"],14,0,1],
- bx:["🥛","Bạc xỉu","Bac xiu",["cf","milk","milk","ice"],24,200,0],cfm:["🧂","Cà phê muối","Salt coffee",["cf","salt","ice"],28,300,0],tt:["🍋","Trà tắc","Kumquat tea",["tea","tac","sugar","ice"],20,250,0],cfn:["☕","Cà phê nóng","Hot coffee",["cf","sugar"],14,150,1]};
+ bx:["🥛","Bạc xỉu","Bac xiu",["cf","milk","milk","ice"],24,200,0],cfm:["🧂","Cà phê muối","Salt coffee",["cf","salt","ice"],28,300,0],tt:["🍋","Trà tắc","Kumquat tea",["tea","tac","sugar","ice"],20,250,0],cfn:["☕","Cà phê nóng","Hot coffee",["cf","sugar"],14,150,1],
+ cfe:["🥚","Cà phê trứng","Egg coffee",["cf","egg","sugar"],32,400,1],cfc:["🥥","Cà phê cốt dừa","Coconut coffee",["cf","coco","ice"],30,350,0],
+ mtx:["🍃","Matcha đá xay","Iced matcha",["mat","milk","ice"],30,500,0],ttd:["🍑","Trà đào","Peach tea",["tea","pch","ice","sugar"],26,300,0],
+ mtn:["🍵","Matcha latte nóng","Hot matcha latte",["mat","milk"],26,450,1],cfk:["🍦","Cà phê kem","Cream coffee",["cf","crm","milk","ice"],34,600,0]};
 const START_REC=["cfd","cfs","tn"];
 const EVENTS={none:["","",""],rain:["☔","Mưa to — khách gọi đồ nóng","Heavy rain — hot drinks wanted"],rush:["🏃","Giờ tan tầm — khách đông gấp rưỡi","Rush hour — 1.5× customers"],vip:["👑","Khách VIP ghé quán — tip lớn!","VIP guest — big tips!"],power:["⚡","Mất điện! Đá hết một lúc","Power cut! No ice for a while"],fest:["🎉","Lễ hội — tip gấp đôi","Festival — double tips"],cold:["🥶","Rét đậm — chỉ gọi đồ nóng, tip cao","Cold snap — hot drinks, big tips"]};
 const AVS=["🧑","👩","👨","👵","👴","🧒","👩‍💼","👨‍💼","🧑‍🎓","👮","👩‍🎤","🧑‍🍳"];
@@ -165,7 +169,7 @@ const I18={vi:{rankHint:"Chơi “Ngày thử thách” để lên bảng điể
  tierT:"Nâng cấp quầy",tierD:"Thêm chỗ, khách đông, giá cao hơn",recT:"Công thức mới",ok:"Đã mua!",
  rt:["Chủ xe cà phê tập sự","Chủ quầy cà phê","Ông chủ quán","Bà chủ chuỗi cà phê","Huyền thoại cà phê Việt"],
  tx:"{t} · {r}\n💰 {n}k · ⭐ {s} · 🔥×{c}\n{a}\n{l}",share:"Xe Cà Phê Của Tôi",ask:"Bạn bán được nhiều hơn mình không?",copied:"Đã chép — dán cho bạn bè nhé!",
- skin:"Giao diện",lockP:"Công thức mới, quầy lên Quán/Chuỗi, nhân viên, các cấp nâng cấp cao nhất, chế độ Giờ cao điểm / Quán đêm và giao diện phố đẹp dành cho Night Pass. Dùng thử 1 ngày mỗi ngày hoặc mở khoá tất cả.",trial:"🎈 Dùng thử 1 ngày",go:"Mở Night Pass",tried:"Hôm nay bạn đã dùng thử rồi",chL:"Thử thách này dùng chế độ “{t}” (Night Pass). Dùng thử 1 ngày để nhận thách.",
+ skin:"Giao diện",lockP:"Giao diện phố đẹp (Hà Nội, Đà Lạt, Nha Trang, chợ nổi) dành cho Night Pass. Dùng thử 1 ngày mỗi ngày hoặc mở khoá tất cả.",trial:"🎈 Dùng thử 1 ngày",go:"Mở Night Pass",tried:"Hôm nay bạn đã dùng thử rồi",chL:"Thử thách này dùng chế độ “{t}” (Night Pass). Dùng thử 1 ngày để nhận thách.",
  ch:"Bạn bị thách!",chP:"Bạn bè bán được {s}k trong đúng ngày này, cùng khách và sự kiện. Bạn bán được nhiều hơn không?",chGo:"Mở quán",tgt:"⚔ Mục tiêu {n}k",beat:"Vượt doanh thu bạn bè rồi! 🎉",vsC:"Thách đấu: bạn {a}k — người gửi {b}k",win:"Bạn bán giỏi hơn! 🎉",lose:"Chưa bằng, thử lại nhé!",tie:"Hòa!",rem:"Chơi lại cùng ngày",
  cmb:["Nhanh tay!","Pha chuẩn!","Combo đỉnh!","Barista huyền thoại!"],near:"Chỉ thiếu {n}k là vượt bạn bè! 🔥",nearB:"Chỉ thiếu {n}k là phá kỷ lục! 🔥",nearGo:"Bấm ↻ chơi lại đúng ngày này",
  recH:"📖 Sổ công thức",lk:"🔒",hintCp:"Chạm khách để phục vụ",leg:"↻ Chơi lại cùng ngày · ▶ Tiếp tục",tut:"Chạm ☕ rồi 🧊 để pha cà phê đen đá, sau đó chạm vào khách đang chờ món đó!",
@@ -179,7 +183,7 @@ const I18={vi:{rankHint:"Chơi “Ngày thử thách” để lên bảng điể
  tierT:"Upgrade the stand",tierD:"More seats, more guests, higher prices",recT:"New recipe",ok:"Bought!",
  rt:["Trainee cart owner","Stand owner","Café boss","Chain boss","Legend of Vietnamese coffee"],
  tx:"{t} · {r}\n💰 {n}k · ⭐ {s} · 🔥×{c}\n{a}\n{l}",share:"My Coffee Cart",ask:"Can you sell more than me?",copied:"Copied — paste it to a friend!",
- skin:"Theme",lockP:"New recipes, Café/Chain upgrades, staff, top upgrade levels, Rush hour / Night shift modes and beautiful street themes are for Night Pass. Try one day a day or unlock everything.",trial:"🎈 Try 1 day",go:"Get Night Pass",tried:"You already used today's trial",chL:"This challenge uses the “{t}” mode (Night Pass). Try one day to accept.",
+ skin:"Theme",lockP:"Beautiful street themes (Hanoi, Da Lat, Nha Trang, floating market) are for Night Pass. Try one day a day or unlock everything.",trial:"🎈 Try 1 day",go:"Get Night Pass",tried:"You already used today's trial",chL:"This challenge uses the “{t}” mode (Night Pass). Try one day to accept.",
  ch:"You're challenged!",chP:"A friend made {s}k on this exact day with the same customers and events. Can you sell more?",chGo:"Open the stand",tgt:"⚔ Target {n}k",beat:"You passed your friend's revenue! 🎉",vsC:"Challenge: you {a}k — sender {b}k",win:"You sold more! 🎉",lose:"Not quite — try again!",tie:"Tie!",rem:"Replay this day",
  cmb:["Quick hands!","Perfect brew!","Combo!","Barista legend!"],near:"Only {n}k short of beating your friend! 🔥",nearB:"Only {n}k short of your record! 🔥",nearGo:"Tap ↻ to replay this exact day",
  recH:"📖 Recipe book",lk:"🔒",hintCp:"Tap a customer to serve",leg:"↻ Replay same day · ▶ Continue",tut:"Tap ☕ then 🧊 for an iced black coffee, then tap the customer waiting for it!",
@@ -199,12 +203,11 @@ const newSeed=()=>(Math.random()*4294967296)>>>0;
 function parseCh(h){try{const m=/[#&]ch=([A-Za-z0-9_-]{1,200})/.exec(h||"");if(!m)return null;let t=m[1].replace(/-/g,"+").replace(/_/g,"/");while(t.length%4)t+="=";const o=JSON.parse(decodeURIComponent(escape(atob(t))));
  if(o&&Number.isInteger(o.s)&&o.s>=0&&o.s<=4294967295&&Number.isInteger(o.sc)&&o.sc>=0&&o.sc<=MAXS){const w=o.w===1,t2=w?0:(Number.isInteger(o.t)&&o.t>=0&&o.t<=1?o.t:0);return w?{s:o.s,sc:o.sc,t:0,w:1}:{s:o.s,sc:o.sc,t:t2}}return null}catch(e){return null}}
 /* ===== NIGHT PASS / GIAO DIỆN ===== */
-const PF={pro:null,ticket:null,recPro:null,ingPro:null,evPro:false,limits:{machine:2,chair:2,sign:2,staff:0,tier:1},types:[true,false,false],skins:{basic:{}},skinSel:LS.get("xc-skin","basic")};
+const PF={pro:null,ticket:null,limits:{machine:3,chair:3,sign:3,staff:2,tier:3},types:[true,true,true],skins:{basic:{}},skinSel:LS.get("xc-skin","basic")};
 let TY=(()=>{const v=LS.get("xc-type",0);return Number.isInteger(v)&&v>=0&&v<3?v:0})();
-const tLocked=t=>!PF.types[t];
 const skinOf=()=>PF.skins[PF.skinSel]||PF.skins.basic;
 const CATALOG=[["basic","Vỉa hè Sài Gòn","Saigon sidewalk","🛵"],["hanoi","Phố cổ Hà Nội","Hanoi old quarter","🏮"],["dalat","Đà Lạt sương mù","Misty Da Lat","🌲"],["beach","Biển Nha Trang","Nha Trang beach","🏖️"],["mekong","Chợ nổi miền Tây","Floating market","🛶"]];
-const allRec=()=>Object.assign({},REC,PF.recPro||{}),allIng=()=>Object.assign({},INGS,PF.ingPro||{});
+const allRec=()=>REC,allIng=()=>INGS;
 function applySkin(){const sk=skinOf(),pl=$("play");(pl._v||[]).forEach(k=>pl.style.removeProperty(k));const vv=sk.vl?(isDark()?sk.vd:sk.vl):{};pl._v=Object.keys(vv);for(const k of pl._v)pl.style.setProperty(k,vv[k]);
  $("skCss").textContent=sk.css||"";const d=$("deco");d.innerHTML="";const Ld=sk.deco||["☕","🧋","🛵"],Rr=mulberry32(5);[0,1,2,3,4,5,6,7].forEach(i=>{const e=document.createElement("i");e.textContent=Ld[i%Ld.length];e.style.left=(Rr()*90)+"%";e.style.top=(15+Rr()*80)+"%";e.style.animationDelay=(-Rr()*8)+"s";d.appendChild(e)})}
 addEventListener("storage",e=>{if(e.key==="theme"){document.documentElement.dataset.theme=e.newValue||"light";applySkin()}});
@@ -229,7 +232,7 @@ function setup(mode,t,camp){/* trả về tham số cho một ngày bán */
  return P}
 const DAILY_SETUP=()=>{const c=freshCamp();c.tier=1;c.up={machine:1,chair:1,sign:1,staff:0};c.rec=START_REC.concat(["bx","cfm"]);c.day=3;return c};
 const BLITZ_SETUP=()=>{const c=freshCamp();c.tier=2;c.up={machine:2,chair:2,sign:2,staff:1};c.rec=START_REC.concat(["bx","cfm","tt"]);c.day=5;return c};
-function pickEvent(seed,day,t){const R=sub(seed,900+day),r=R(),pro=PF.evPro||t===2;let e="none";if(r<.4)e="none";else if(r<.55)e="rain";else if(r<.70)e="rush";else if(r<.84)e="vip";else if(r<1)e=pro&&R()<.5?(R()<.5?"fest":"cold"):"power";if(t===2&&e==="none")e=R()<.5?"power":"cold";return e}
+function pickEvent(seed,day,t){const R=sub(seed,900+day),r=R(),pro=true;let e="none";if(r<.4)e="none";else if(r<.55)e="rain";else if(r<.70)e="rush";else if(r<.84)e="vip";else if(r<1)e=pro&&R()<.5?(R()<.5?"fest":"cold"):"power";if(t===2&&e==="none")e=R()<.5?"power":"cold";return e}
 function newDay(P,seed,day,event){const R=sub(seed,day*7+1),D={P,seed,day,event,R,t:0,dur:P.dur,money:0,tips:0,served:0,lost:0,combo:0,maxCombo:0,q:[],cup:[],brew:[],sold:{},cid:0,arr:2.2,stT:12-P.staff*3,power:true,powerEnd:0,hint:LS.get("xc-hint",1)!==0,over:false,beat:false,txt:[],stars:1,vipDone:0};
  if(event==="power")D.powerAt=30+R()*90;return D}
 /* ===== MÔ PHỎNG ===== */
@@ -277,14 +280,14 @@ function renderHome(){const sv=getSave(),k=dayKey(),done=sv.days[k],camp=getCamp
  renderTypes();const ty=TY;if(ty===1){$("cN").textContent="⚡";$("cT").textContent=T("rush");$("cS").textContent=T("rushS")}else{const days=ty===2?5:DAYS;$("cN").textContent=TIERS[Math.min(camp.tier,PF.limits.tier)][0];$("cT").textContent=camp.day>1?T("camp",{d:Math.min(camp.day,days),n:days}):T("campNew");$("cS").textContent=T("campS",{m:camp.money,t:L2(TIERS[Math.min(camp.tier,PF.limits.tier)].slice(1))})}
  $("dN").textContent="📅";$("dT").textContent=T("daily")+" #"+dayNo(k);$("dS").textContent=done!=null?T("done",{s:done}):T("dS");$("bShop").textContent=T("shop");$("hNote").textContent=T("note");$("bShop").disabled=ty===1;
  $("hChips").innerHTML="";[sv.streak?"🔥 "+sv.streak:"",sv.wk?T("best",{n:sv.wk}):""].filter(Boolean).forEach(t=>{const c=document.createElement("span");c.className="chip";c.textContent=t;$("hChips").appendChild(c)})}
-function renderTypes(){const b=$("tys");b.innerHTML="";TYPES.forEach((t,i)=>{const e=document.createElement("button");e.type="button";e.className="ty"+(TY===i?" on":"")+(tLocked(i)?" lock":"");e.innerHTML='<span class="e">'+t[0]+'</span><span class="t">'+L2([t[1],t[2]])+"</span>";e.onclick=()=>{if(tLocked(i)){openPay(i,null);return}TY=i;LS.set("xc-type",i);renderHome()};b.appendChild(e)})}
+function renderTypes(){const b=$("tys");b.innerHTML="";TYPES.forEach((t,i)=>{const e=document.createElement("button");e.type="button";e.className="ty"+(TY===i?" on":"");e.innerHTML='<span class="e">'+t[0]+'</span><span class="t">'+L2([t[1],t[2]])+"</span>";e.onclick=()=>{TY=i;LS.set("xc-type",i);renderHome()};b.appendChild(e)})}
 /* ===== BẮT ĐẦU NGÀY ===== */
 function beginDay(mode,t,seed,camp,day,ch){const P=setup(mode,t,camp),ev=pickEvent(seed,day,t);G=newDay(P,seed,day,ev);G.mode=mode;G.type=t;G.ch=ch||(CHW&&mode==="camp"&&CAMP&&CAMP.wch!=null?{s:seed,sc:CAMP.wch,t:0,w:1}:null);if(G.ch&&G.ch.w&&chCur(G)>G.ch.sc)G.beat=true;show("game");applySkin();buildIngs(G);paintFront(G);$("lane")._k="";$("cupIn")._k=null;$("ttl").textContent=(mode==="daily"?"📅 "+T("daily"):mode==="camp"?TYPES[t][0]+" "+T("camp",{d:day,n:t===2?5:DAYS}):TYPES[t][0]+" "+L2([TYPES[t][1],TYPES[t][2]]));
  if(!LS.get("xc-tut",0)&&mode==="camp"&&day===1){toast(T("tut"),4200)}/* sự kiện đã hiện ở dải #evB, không bật thêm toast che lưới nguyên liệu */
  last=performance.now();window.NP&&NP.start();filmStart();render()}
 /* Thử thách Night Pass (khung chung shared/npchallenge.js): seed cố định; ngưỡng 4000 là mức "giỏi" của game hoặc ƯỚC LƯỢNG (chưa đo bằng người chơi) */
-window.NP_CHALLENGE={id:"xe-ca-phe",start(){if(tLocked(1))return false;CHW=false;beginDay("blitz",1,20261116,BLITZ_SETUP(),1)},judge(r){return !!r&&r.score>=4000&&!!r.extra&&r.extra.mode==="blitz"}};
-function startCamp(){CHW=false;if(tLocked(TY))TY=0;const t=TY;if(t===1){startBlitz();return}CAMP=getCamp(t);if(CAMP.day>(t===2?5:DAYS))CAMP=freshCamp();putCamp(t,CAMP);beginDay("camp",t,CAMP.seed,CAMP,CAMP.day)}
+window.NP_CHALLENGE={id:"xe-ca-phe",start(){CHW=false;beginDay("blitz",1,20261116,BLITZ_SETUP(),1)},judge(r){return !!r&&r.score>=4000&&!!r.extra&&r.extra.mode==="blitz"}};
+function startCamp(){CHW=false;const t=TY;if(t===1){startBlitz();return}CAMP=getCamp(t);if(CAMP.day>(t===2?5:DAYS))CAMP=freshCamp();putCamp(t,CAMP);beginDay("camp",t,CAMP.seed,CAMP,CAMP.day)}
 function startBlitz(){CHW=false;const c=BLITZ_SETUP();beginDay("blitz",1,newSeed(),c,1)}
 function startDaily(){CHW=false;const dk=dayKey();beginDay("daily",0,fnv("xcafe|"+dk),DAILY_SETUP(),3)}
 /* ===== KẾT THÚC NGÀY ===== */
@@ -320,10 +323,8 @@ function paintShop(){const L=$("shL");L.innerHTML="";const lim=PF.limits,c=CAMP;
   e.innerHTML="<b>"+u[1]+" "+L2([u[2],u[3]])+"</b><small>"+L2([u[5],u[6]])+"</small><span class='pp'>"+"●".repeat(lvl)+"○".repeat(maxAll-lvl)+"</span><span class='pr'></span>";e.querySelector(".pr").textContent=atMax?T("max"):locked?T("lockNP"):T("buy",{n:cost});
   e.onclick=()=>{if(atMax)return;if(locked){openPay(0,null);return}if(c.money<cost){toast(T("cant"),1200);return}c.money-=cost;c.up[u[0]]=lvl+1;putCamp(S_t,c);sfx.buy();toast(T("ok"),900);openShop()};L.appendChild(e)});
  /* công thức */
- const recs=Object.entries(allRec()),all=Object.entries(REC).concat(Object.entries(PF.recPro||{})),proIds=PF.recPro?Object.keys(PF.recPro):[];
- const lockedPro=!PF.recPro?["📜"]:null;
- all.forEach(([id,r])=>{if(c.rec.includes(id))return;const e=document.createElement("button");e.type="button";const cost=r[5];e.className="up"+(!(cost<=c.money)?" cant":"");e.innerHTML="<b>"+r[0]+" "+L2([r[1],r[2]])+"</b><small>"+recIconsOf(r)+" · "+r[4]+"k</small><span class='pp'>"+T("recT")+"</span><span class='pr'></span>";e.querySelector(".pr").textContent=T("buy",{n:cost});e.onclick=()=>{if(c.money<cost){toast(T("cant"),1200);return}c.money-=cost;c.rec.push(id);putCamp(S_t,c);sfx.buy();toast(T("ok"),900);openShop()};L.appendChild(e)});
- if(!PF.recPro){const e=document.createElement("button");e.type="button";e.className="up lock";e.innerHTML="<b>🥚🥥 "+L2(["6 công thức Night Pass","6 Night Pass recipes"])+"</b><small>"+L2(["Cà phê trứng, cốt dừa, matcha, trà đào…","Egg coffee, coconut, matcha, peach tea…"])+"</small><span class='pp'>"+T("recT")+"</span><span class='pr'></span>";e.querySelector(".pr").textContent=T("lockNP");e.onclick=()=>openPay(0,null);L.appendChild(e)}}
+ Object.entries(REC).forEach(([id,r])=>{if(c.rec.includes(id))return;const e=document.createElement("button");e.type="button";const cost=r[5];e.className="up"+(!(cost<=c.money)?" cant":"");e.innerHTML="<b>"+r[0]+" "+L2([r[1],r[2]])+"</b><small>"+recIconsOf(r)+" · "+r[4]+"k</small><span class='pp'>"+T("recT")+"</span><span class='pr'></span>";e.querySelector(".pr").textContent=T("buy",{n:cost});e.onclick=()=>{if(c.money<cost){toast(T("cant"),1200);return}c.money-=cost;c.rec.push(id);putCamp(S_t,c);sfx.buy();toast(T("ok"),900);openShop()};L.appendChild(e)});
+ }
 const recIconsOf=r=>r[3].map(i=>allIng()[i][0]).join("");
 $("shGo").onclick=()=>{const t=S_t;CAMP=getCamp(t);beginDay("camp",t,CAMP.seed,CAMP,CAMP.day)};
 $("bShop").onclick=()=>{if(TY===1)return;const t=TY;const c=getCamp(t);if(c.day<=1&&c.money===0){toast(L2(["Bán xong ngày đầu rồi hãy vào cửa hàng","Finish day 1 first"]),1800);return}openShop()};
@@ -369,9 +370,9 @@ $("sumClip").onclick=async()=>{toast(T("clipBusy"),1500);let blob=null;try{blob=
  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:shareText(G)});return}}catch(e){if(e&&e.name==="AbortError")return}
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)};
 /* ===== THÁCH ĐẤU ===== */
-const openCh=c=>{CH=c;$("chH").textContent="⚔ "+T("ch");$("chP").textContent=T(c.w?"chW":"chP",{s:c.sc})+(tLocked(1)&&c.t===1?"\n"+T("chL",{t:L2([TYPES[1][1],TYPES[1][2]])}):"");$("chGo").textContent=c.w?T("chWGo"):c.t===1&&tLocked(1)?T("trial"):T("chGo");$("ovCh").hidden=false};
+const openCh=c=>{CH=c;$("chH").textContent="⚔ "+T("ch");$("chP").textContent=T(c.w?"chW":"chP",{s:c.sc})+"";$("chGo").textContent=c.w?T("chWGo"):T("chGo");$("ovCh").hidden=false};
 $("chNo").onclick=()=>{$("ovCh").hidden=true;CH=null};
-$("chGo").onclick=async()=>{const c=CH;$("ovCh").hidden=true;if(!c)return;if(c.t===1&&tLocked(1)){if(LS.get("xc-trial","")===dayKey()){openPay(1,null);return}try{await PF.loadPro(true);LS.set("xc-trial",dayKey());track(GID+"_skin","trial");PF.trialRestore={ty:TY,sk:PF.skinSel}}catch(e){toast(T("tried"),2200);return}}
+$("chGo").onclick=async()=>{const c=CH;$("ovCh").hidden=true;if(!c)return;
  if(c.w){CHW=true;CAMP=freshCamp();CAMP.seed=c.s;CAMP.wch=c.sc;putCamp(0,CAMP);beginDay("camp",0,CAMP.seed,CAMP,1);return}
  CHW=false;if(c.t===1)beginDay("blitz",1,c.s,BLITZ_SETUP(),1,c);else beginDay("daily",0,c.s,DAILY_SETUP(),3,c)};
 /* ===== NIGHT PASS ===== */
@@ -396,7 +397,7 @@ PF.loadPro=async function(trial,ticket){const tk=ticket||passToken(),cacheable=!
  applySkin();if(!$("home").hidden)renderHome()};
 PF.fetchTicket=function(){const t=passToken();if(!t||(window.NP&&NP.helper)||!PF.pro||PF.pro.trial)return;fetchT("/api/pro/ticket",{method:"POST",headers:{Authorization:"Bearer "+t},cache:"no-store"},6000).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ticket){PF.ticket=j.ticket;PF.ticketAt=Date.now()}}).catch(()=>{})};
 addEventListener("online",()=>{if(!PF.ticket)PF.fetchTicket()});setInterval(()=>{if(PF.pro&&!PF.pro.trial&&(!PF.ticket||Date.now()-(PF.ticketAt||0)>20*36e5))PF.fetchTicket()},60000);
-PF.lockPro=function(){for(const id of Object.keys(PF.skins))if(id!=="basic")delete PF.skins[id];PF.types=[true,false,false];PF.recPro=null;PF.ingPro=null;PF.evPro=false;PF.limits={machine:2,chair:2,sign:2,staff:0,tier:1};PF.pro=null;const r=PF.trialRestore;PF.trialRestore=null;if(r){TY=r.ty;PF.skinSel=r.sk}if(tLocked(TY))TY=0;if(!PF.skins[PF.skinSel])PF.skinSel="basic";applySkin();if(!$("home").hidden)renderHome()};
+PF.lockPro=function(){for(const id of Object.keys(PF.skins))if(id!=="basic")delete PF.skins[id];PF.pro=null;const r=PF.trialRestore;PF.trialRestore=null;if(r){TY=r.ty;PF.skinSel=r.sk}if(!PF.skins[PF.skinSel])PF.skinSel="basic";applySkin();if(!$("home").hidden)renderHome()};
 window.PF=PF;
 if(window.NP&&NP.onPause)NP.onPause(()=>{paused=true},()=>{paused=false;last=performance.now()});
 if(window.NP&&NP.state)NP.state(()=>{if(!G||G.over||G.mode==="camp")return null;const s={t:G.type,m:G.mode==="blitz"?1:0,seed:G.seed};if(PF.pro&&!PF.pro.trial&&PF.ticket){s.tk=PF.ticket;if(PF.skinSel!=="basic"&&PF.skins[PF.skinSel])s.sk=PF.skinSel}return s});

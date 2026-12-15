@@ -26,7 +26,7 @@ module.exports = {
       hint3: "Đua 15 phút: điền xong bàn 9×9 trước khi hết giờ, dư giờ được thưởng điểm.",
       end: "Hết lượt!", win: "Giải xong rồi! 🎉", time: "Hết giờ!", endS: "Bạn đạt {n} điểm", rt: ["Tập sự", "Khéo tay", "Tay nhanh", "Cao thủ", "Bậc thầy Sudoku"],
       tx: "🔢 Sudoku Đêm · {t}\nMình được {n} điểm!\n{l}", ask: "Bạn giải nhanh hơn mình không?",
-      lockP: "Loại Mini 6×6, Sudoku Chéo, Đua 15 phút và 4 giao diện (Bảng Phấn, Neon Đêm, Gỗ Cổ, Kẹo Pastel) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
+      lockP: "Giao diện (Bảng Phấn, Neon Đêm, Gỗ Cổ, Kẹo Pastel) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
       chP: "Bạn bè được {s} điểm với đúng đề này. Bạn giải nhanh hơn không?", rankHint: "Chơi “Thử thách hôm nay” để lên bảng điểm nhé!",
       tut: "Chạm một ô rồi bấm số để điền. Sai sẽ hiện đỏ!",
       sk: { basic: ["Giấy Kẻ Ô", "Paper grid"], chalk: ["Bảng Phấn", "Chalkboard"], neon: ["Neon Đêm", "Neon night"], wood: ["Gỗ Cổ", "Old wood"], candy: ["Kẹo Pastel", "Pastel candy"] } },
@@ -38,7 +38,7 @@ module.exports = {
       hint3: "15 min race: finish the 9×9 before time runs out; spare time earns bonus points.",
       end: "Game over!", win: "Solved! 🎉", time: "Time's up!", endS: "You scored {n}", rt: ["Rookie", "Handy", "Quick hands", "Expert", "Sudoku master"],
       tx: "🔢 Night Sudoku · {t}\nI scored {n}!\n{l}", ask: "Can you solve it faster than me?",
-      lockP: "Mini 6×6, Diagonal, 15 min race and 4 themes (Chalkboard, Neon night, Old wood, Pastel candy) are for Night Pass. Try one round a day or unlock everything.",
+      lockP: "Themes (Chalkboard, Neon night, Old wood, Pastel candy) are for Night Pass. Try one round a day or unlock everything.",
       chP: "A friend scored {s} on this exact puzzle. Can you solve it faster?", rankHint: "Play “Today's challenge” to make the leaderboard!",
       tut: "Tap a cell, then a number. Mistakes show in red!",
       sk: { basic: ["Paper grid", "Paper grid"], chalk: ["Chalkboard", "Chalkboard"], neon: ["Neon night", "Neon night"], wood: ["Old wood", "Old wood"], candy: ["Pastel candy", "Pastel candy"] } }

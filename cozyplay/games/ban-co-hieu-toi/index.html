@@ -37,7 +37,7 @@ body{display:flex;justify-content:center}
 .dbtn{display:flex;align-items:center;gap:3cqw;text-align:left;width:100%}.dbtn .n{font:800 7cqw var(--font)}
 .tys{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqw}.lvs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqw}.lv{border:1.5px solid color-mix(in srgb,var(--ink) 30%,transparent);background:var(--panel);color:var(--ink);border-radius:3cqw;min-height:40px;font:800 3.2cqw var(--body);cursor:pointer}.lv.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,var(--panel))}
 .ty{position:relative;border:1.5px solid color-mix(in srgb,var(--ink) 30%,transparent);background:var(--panel);color:var(--ink);border-radius:3cqw;padding:1.6cqw .6cqw;font:800 2.6cqw var(--body);min-height:44px;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:.6cqw}.ty .e{display:block;font-size:6.8cqw;line-height:1.1}.ty .t{display:flex;align-items:center;justify-content:center;min-height:2.3em;line-height:1.15;overflow-wrap:anywhere}
-.ty.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 20%,var(--panel));box-shadow:0 0 0 .5cqw color-mix(in srgb,var(--accent) 45%,transparent)}.ty.lock{opacity:.8}.ty.lock::after{content:'🔒';position:absolute;top:.4cqw;right:1cqw;font-size:3.4cqw}
+.ty.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 20%,var(--panel));box-shadow:0 0 0 .5cqw color-mix(in srgb,var(--accent) 45%,transparent)}
 /* ván chơi */
 #game{gap:1.6cqw;justify-content:flex-start}
 .stats{display:flex;gap:2cqw}.st{flex:1;background:var(--panel);border:.5cqw solid var(--line);border-radius:3cqw;padding:1cqw 2cqw;text-align:center}.st b{display:block;font:800 5.4cqw var(--font);color:var(--accent);line-height:1.1}.st span{font-size:2.8cqw;color:color-mix(in srgb,var(--ink) 65%,transparent);font-weight:800}
@@ -151,6 +151,7 @@ input.tx{width:100%;min-height:44px;border:1.5px solid color-mix(in srgb,var(--i
   <div class="ov" id="ovPay" hidden><h2>👑 Night Pass</h2><p id="pwP"></p><div class="row" style="flex-wrap:wrap"><button class="btn alt" id="pwNo" type="button">✕</button><button class="btn alt" id="pwTrial" type="button"></button><a class="btn grow" id="pwGo" href="#" style="text-decoration:none;text-align:center"></a></div></div>
   <div class="toast" id="toast" hidden></div>
 </div>
+<script src="packs.js"></script>
 <script>
 "use strict";
 const GID="ban-co-hieu-toi",$=id=>document.getElementById(id);
@@ -199,7 +200,7 @@ const I18={vi:{title:"Bạn Có Hiểu Tôi Không?",sub:"Trả lời 10 câu v�
  bdAdd:"Đã thêm kết quả của {n} ({s}/10) vào bảng",bdNo:"Kết quả này không thuộc bộ câu hỏi trên máy này",bdRes:"{n} đoán đúng {s}/10 câu về người gửi",
  sets:"Bộ của tôi",setN:"Chưa có bộ nào",
  ask:"Bạn có hiểu mình không?",share:"Bạn Có Hiểu Tôi Không?",txtI:"💬 {n} hỏi: Bạn có hiểu mình không?\nĐoán 10 câu mình đã chọn gì — ai đúng nhiều nhất là người hiểu mình nhất!",txtR:"💬 Mình hiểu {n} được {s}/10 · {t}\nBạn có hiểu mình không? Tạo bộ câu hỏi riêng nhé!",
- skin:"Giao diện",lockP:"Gói câu hỏi Cặp đôi / Nhóm công ty / Gia đình, tự viết câu hỏi, bảng không giới hạn, thống kê câu khó và giao diện đẹp dành cho Night Pass. Dùng thử 1 lần mỗi ngày hoặc mở khoá tất cả.",trial:"🎈 Dùng thử 1 lần",go:"Mở Night Pass",tried:"Hôm nay bạn đã dùng thử rồi",
+ skin:"Giao diện",lockP:"Tự viết câu hỏi, bảng không giới hạn, thống kê câu khó và giao diện đẹp dành cho Night Pass. Dùng thử 1 lần mỗi ngày hoặc mở khoá tất cả.",trial:"🎈 Dùng thử 1 lần",go:"Mở Night Pass",tried:"Hôm nay bạn đã dùng thử rồi",
  tryA:"Dùng thử Night Pass: được 1 bộ câu hỏi — xong sẽ khoá lại",sample:"Bộ mẫu của Hiếu",avLock:"Ảnh đại diện này dành cho Night Pass",
  bad:"Link câu hỏi bị hỏng hoặc không hợp lệ"},
  en:{title:"Do You Really Know Me?",sub:"Answer 10 questions about yourself, send the link to friends, your partner or coworkers, and see who knows you best!",make:"Make your own quiz",mS:"10 questions · send the link",mkS:"{n} · 10 questions · {m} mode",board:"📮 My board",demo:"🎮 Try a sample",note:"Answer the questions, then send the link. People guess and send their score back.",
@@ -215,7 +216,7 @@ const I18={vi:{title:"Bạn Có Hiểu Tôi Không?",sub:"Trả lời 10 câu v�
  bdAdd:"Added {n}'s result ({s}/10) to your board",bdNo:"This result doesn't belong to a quiz on this device",bdRes:"{n} guessed {s}/10 about the sender",
  sets:"My quizzes",setN:"No quizzes yet",
  ask:"Do you know me?",share:"Do You Really Know Me?",txtI:"💬 {n} asks: Do you really know me?\nGuess my 10 answers — whoever gets the most knows me best!",txtR:"💬 I know {n} — {s}/10 · {t}\nDo you know me? Make your own quiz!",
- skin:"Theme",lockP:"Couple / Team / Family question packs, writing your own questions, an unlimited board, hardest-question stats and themes are for Night Pass. Try once a day or unlock everything.",trial:"🎈 Try once",go:"Get Night Pass",tried:"You already used today's trial",
+ skin:"Theme",lockP:"Writing your own questions, an unlimited board, hardest-question stats and themes are for Night Pass. Try once a day or unlock everything.",trial:"🎈 Try once",go:"Get Night Pass",tried:"You already used today's trial",
  tryA:"Night Pass trial: 1 quiz — it locks again afterwards",sample:"Hieu's sample quiz",avLock:"This avatar is for Night Pass",
  bad:"This quiz link is broken or invalid"}};
 const T=(k,o)=>{const g=(O,p)=>p.split(".").reduce((a,c)=>a&&a[c],O);let s=g(I18[LANG],k);if(s==null)s=g(I18.vi,k);if(typeof s==="string"&&o)for(const x in o)s=s.split("{"+x+"}").join(o[x]);return s};
@@ -230,9 +231,8 @@ const cleanTx=(s,n)=>String(s==null?"":s).replace(/[<>&`\\]/g,"").replace(/\s+/g
 const perm=(seed,i)=>{const R=sub(seed,200+i),a=[0,1,2,3];for(let k=3;k>0;k--){const j=Math.floor(R()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
 const I=(v,a,z)=>Number.isInteger(v)&&v>=a&&v<=z;
 /* ===== GÓI CÂU HỎI / NIGHT PASS ===== */
-const PF={fq:fq,pro:null,ticket:null,packs:[PACK0,null,null,null],custom:false,unlimited:false,skins:{basic:{}},skinSel:LS.get("bh-skin","basic")};
+const PF={fq:fq,pro:null,ticket:null,packs:[PACK0,...BH_PACKS(fq).slice(1)],custom:false,unlimited:false,skins:{basic:{}},skinSel:LS.get("bh-skin","basic")};
 let MODE=(()=>{const v=LS.get("bh-mode",0);return Number.isInteger(v)&&v>=0&&v<4?v:0})();
-const tLocked=t=>!PF.packs[t];
 const skinOf=()=>PF.skins[PF.skinSel]||PF.skins.basic;
 const CATALOG=[["basic","Cơ bản","Basic","💬"],["boba","Trà sữa","Boba","🧋"],["neon","Đêm neon","Neon night","🌃"],["kraft","Nhật ký giấy","Paper diary","📔"],["sunset","Hoàng hôn","Sunset","🌅"]];
 const SKP={basic:["Màu ấm, gọn gàng","Warm and clean"],boba:["Hồng pastel, chấm trân châu","Pastel pink with pearls"],neon:["Tối, viền neon phát sáng","Dark with glowing neon"],kraft:["Giấy kraft, nét viết tay","Kraft paper, handwriting"],sunset:["Cam tím hoàng hôn","Orange-purple sunset"]};
@@ -263,7 +263,7 @@ const SCR=["home","make","qs","link","result","board"];
 function show(id){S.screen=id;SCR.forEach(s=>$(s).hidden=s!==id);["ovIntro","ovWrite","ovSkin","ovPay"].forEach(o=>$(o).hidden=true);$("bBack").hidden=id==="home";if(id==="home")$("ttl").textContent=T("title")}
 function renderHome(){const sets=getSets(),b=getBoard(),tot=Object.values(b).reduce((n,a)=>n+a.length,0);$("ttl").textContent=T("title");$("hSub").textContent=T("sub");$("mT").textContent=T("make");$("mS").textContent=T("mS");$("bBoardH").textContent=T("board");$("bDemo").textContent=T("demo");$("hNote").textContent=T("note");$("bLang").textContent=LANG==="vi"?"EN":"VI";$("bSnd").textContent=snd()?"🔊":"🔇";
  $("hHero").textContent=skinOf().hero||"💬";renderModes();$("hChips").innerHTML="";[sets.length?T("chips.sets",{n:sets.length}):"",tot?T("chips.ans",{n:tot}):""].filter(Boolean).forEach(t=>{const c=document.createElement("span");c.className="chip";c.textContent=t;$("hChips").appendChild(c)})}
-function renderModes(){const b=$("tys");b.innerHTML="";MODES.forEach((t,i)=>{const e=document.createElement("button");e.type="button";e.className="ty"+(MODE===i?" on":"")+(tLocked(i)?" lock":"");e.innerHTML='<span class="e">'+t[0]+'</span><span class="t">'+L2([t[1],t[2]])+"</span>";e.onclick=()=>{if(tLocked(i)){openPay(i,null);return}MODE=i;LS.set("bh-mode",i);renderModes()};b.appendChild(e)})}
+function renderModes(){const b=$("tys");b.innerHTML="";MODES.forEach((t,i)=>{const e=document.createElement("button");e.type="button";e.className="ty"+(MODE===i?" on":"");e.innerHTML='<span class="e">'+t[0]+'</span><span class="t">'+L2([t[1],t[2]])+"</span>";e.onclick=()=>{MODE=i;LS.set("bh-mode",i);renderModes()};b.appendChild(e)})}
 /* ===== TẠO BỘ CÂU HỎI ===== */
 function openMake(){const nm=cleanName(LS.get("bh-name",""))||"";S={screen:"make",mk:{p:MODE,name:nm,av:LS.get("bh-av",0)}};$("nmL").textContent=T("nameL");$("avL").textContent=T("avL");$("nmI").value=nm;$("nmI").placeholder=T("nameDef");$("mkNote").textContent=T("mkNote");$("mkGo").textContent=T("start");paintAv();show("make");$("ttl").textContent=MODES[MODE][0]+" "+L2([MODES[MODE][1],MODES[MODE][2]])}
 function paintAv(){const b=$("avs");b.innerHTML="";AV.forEach((e,i)=>{const x=document.createElement("button");x.type="button";const lock=i>=AV_FREE&&!PF.unlimited;x.className=(S.mk.av===i?"on":"")+(lock?" lock":"");x.textContent=e;x.onclick=()=>{if(lock){toast(T("avLock"),1800);return}S.mk.av=i;paintAv()};b.appendChild(x)})}
@@ -366,7 +366,7 @@ function chooseSkin(id){PF.skinSel=id;LS.set("bh-skin",id);$("ovSkin").hidden=tr
 function openPay(t,id){payFor={t,id};track(GID+"_skin","view");$("pwP").textContent=T("lockP");$("pwGo").textContent=T("go");$("pwGo").href=subUrl();$("pwTrial").textContent=T("trial");$("pwTrial").hidden=LS.get("bh-trial","")===dayKey();$("ovSkin").hidden=true;$("ovPay").hidden=false}
 const dayKey=()=>new Date(Date.now() + 252e5).toISOString().slice(0, 10);
 $("pwGo").onclick=()=>track(GID+"_skin","click");$("pwNo").onclick=()=>{$("ovPay").hidden=true};
-$("pwTrial").onclick=async()=>{try{await PF.loadPro(true);LS.set("bh-trial",dayKey());track(GID+"_skin","trial");const f=payFor||{t:0,id:null};PF.trialRestore={mode:MODE,sk:PF.skinSel};if(f.t>0)MODE=f.t;if(f.id)PF.skinSel=f.id;$("ovPay").hidden=true;renderHome();toast(T("tryA"),3200);applySkin()}catch(e){toast(T("tried"),2200);$("ovPay").hidden=true}};
+$("pwTrial").onclick=async()=>{try{await PF.loadPro(true);LS.set("bh-trial",dayKey());track(GID+"_skin","trial");const f=payFor||{t:0,id:null};PF.trialRestore={mode:MODE,sk:PF.skinSel};if(f.id)PF.skinSel=f.id;$("ovPay").hidden=true;renderHome();toast(T("tryA"),3200);applySkin()}catch(e){toast(T("tried"),2200);$("ovPay").hidden=true}};
 $("bSkin").onclick=openSkins;$("skX").onclick=()=>$("ovSkin").hidden=true;
 const fetchT=(u,o,ms)=>{const c=new AbortController(),id=setTimeout(()=>c.abort(),ms);return fetch(u,Object.assign({signal:c.signal},o)).finally(()=>clearTimeout(id))};
 PF.loadPro=async function(trial,ticket){const tk=ticket||passToken(),cacheable=!trial&&!ticket;let src=null,r=null;
@@ -379,7 +379,7 @@ PF.loadPro=async function(trial,ticket){const tk=ticket||passToken(),cacheable=!
  applySkin();if(S.screen==="home")renderHome()};
 PF.fetchTicket=function(){const t=passToken();if(!t||(window.NP&&NP.helper)||!PF.pro||PF.pro.trial)return;fetchT("/api/pro/ticket",{method:"POST",headers:{Authorization:"Bearer "+t},cache:"no-store"},6000).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ticket){PF.ticket=j.ticket;PF.ticketAt=Date.now()}}).catch(()=>{})};
 addEventListener("online",()=>{if(!PF.ticket)PF.fetchTicket()});setInterval(()=>{if(PF.pro&&!PF.pro.trial&&(!PF.ticket||Date.now()-(PF.ticketAt||0)>20*36e5))PF.fetchTicket()},60000);
-PF.lockPro=function(){for(const id of Object.keys(PF.skins))if(id!=="basic")delete PF.skins[id];for(let t=1;t<4;t++)PF.packs[t]=null;PF.custom=false;PF.unlimited=false;PF.pro=null;const r=PF.trialRestore;PF.trialRestore=null;if(r){MODE=r.mode;PF.skinSel=r.sk}if(tLocked(MODE))MODE=0;if(!PF.skins[PF.skinSel])PF.skinSel="basic";applySkin();if(S.screen==="home")renderHome()};
+PF.lockPro=function(){for(const id of Object.keys(PF.skins))if(id!=="basic")delete PF.skins[id];PF.custom=false;PF.unlimited=false;PF.pro=null;const r=PF.trialRestore;PF.trialRestore=null;if(r){MODE=r.mode;PF.skinSel=r.sk}if(!PF.skins[PF.skinSel])PF.skinSel="basic";applySkin();if(S.screen==="home")renderHome()};
 window.PF=PF;
 /* chơi hộ: không áp dụng (đây là game xã hội), vẫn khai báo để trang cha không báo lỗi */
 if(window.NP&&NP.onPause)NP.onPause(()=>{},()=>{});if(window.NP&&NP.state)NP.state(()=>null);

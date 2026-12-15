@@ -22,7 +22,7 @@ module.exports = {
       hint1: "Đua 60 giây: trả lời càng nhiều càng tốt. Sai bị trừ 5 giây!", hint2: "Sinh tồn: bạn có 3 mạng, sai 3 lần là dừng.", hint3: "Thử thách khó: mỗi câu chỉ có 12 giây, hết giờ tính là sai.",
       end: "Hoàn thành!", win: "Bắt hết rồi! 🎉", time: "Hết giờ!", dead: "Hết mạng!", endS: "Bạn đạt {n} điểm", rt: ["Dễ bị lừa", "Biết nghi ngờ", "Mắt tinh", "Thám tử giỏi", "Bậc thầy bắt lỗi"],
       tx: "🔍 Bắt Kẻ Nói Dối · {t}\nMình được {n} điểm!\n{l}", ask: "Bạn có bị lừa không?",
-      lockP: "Loại Đua 60 giây, Sinh tồn, Thử thách khó và 3 giao diện (Phim Đen Trắng, Bản Tin Tối, Neon Điều Tra) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
+      lockP: "Giao diện (Phim Đen Trắng, Bản Tin Tối, Neon Điều Tra) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
       chP: "Bạn bè được {s} điểm với đúng đề này. Bạn bắt lỗi giỏi hơn không?", rankHint: "Chơi “Thử thách hôm nay” để lên bảng điểm nhé!",
       tut: "Đọc đoạn văn rồi chọn lỗi lập luận đúng!", right: "Chuẩn rồi!", wrong: "Chưa đúng", late: "Hết giờ", next: "Câu tiếp", fin: "Xem kết quả",
       sk: { basic: ["Thám Tử Phố", "City detective"], noir: ["Phim Đen Trắng", "Film noir"], news: ["Bản Tin Tối", "Evening news"], neon: ["Neon Điều Tra", "Neon case"] } },
@@ -32,7 +32,7 @@ module.exports = {
       hint1: "60 s race: answer as many as you can. A wrong answer costs 5 seconds!", hint2: "Survival: you have 3 lives; 3 mistakes and it's over.", hint3: "Hard mode: only 12 seconds per question; running out counts as wrong.",
       end: "Complete!", win: "All caught! 🎉", time: "Time's up!", dead: "Out of lives!", endS: "You scored {n}", rt: ["Easily fooled", "Healthy doubt", "Sharp eyes", "Good detective", "Fallacy master"],
       tx: "🔍 Fallacy Hunter · {t}\nI scored {n}!\n{l}", ask: "Can you avoid being fooled?",
-      lockP: "60 s race, Survival, Hard mode and 3 themes (Film noir, Evening news, Neon case) are for Night Pass. Try one round a day or unlock everything.",
+      lockP: "Themes (Film noir, Evening news, Neon case) are for Night Pass. Try one round a day or unlock everything.",
       chP: "A friend scored {s} on this exact deal. Can you spot more flaws?", rankHint: "Play “Today's challenge” to make the leaderboard!",
       tut: "Read the text, then pick the right fallacy!", right: "Spot on!", wrong: "Not quite", late: "Too slow", next: "Next", fin: "See results",
       sk: { basic: ["City detective", "City detective"], noir: ["Film noir", "Film noir"], news: ["Evening news", "Evening news"], neon: ["Neon case", "Neon case"] } }

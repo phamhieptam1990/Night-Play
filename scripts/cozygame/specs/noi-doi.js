@@ -25,7 +25,7 @@ module.exports = {
       hint3: "Xáo liên tục: cứ 30 giây các thẻ trên bàn lại đổi hình. Nhìn nhanh, nối nhanh!",
       end: "Hết lượt!", win: "Dọn sạch bàn! 🎉", time: "Hết giờ!", endS: "Bạn đạt {n} điểm", rt: ["Tập sự", "Mắt tinh", "Tay nhanh", "Cao thủ", "Bậc thầy nối đôi"],
       tx: "🔗 Nối Đôi · {t}\nMình được {n} điểm!\n{l}", ask: "Bạn nối nhanh hơn mình không?",
-      lockP: "Loại Đua giờ, Rơi xuống, Xáo liên tục và 3 giao diện (Rừng Rậm, Phố Ẩm Thực, Đồ Chơi Bé) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
+      lockP: "Giao diện (Rừng Rậm, Phố Ẩm Thực, Đồ Chơi Bé) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
       chP: "Bạn bè được {s} điểm với đúng ván này. Bạn nối nhanh hơn không?", rankHint: "Chơi “Thử thách hôm nay” để lên bảng điểm nhé!",
       tut: "Chạm một thẻ, rồi chạm thẻ giống nó — nối được là cả đôi biến mất!", hint: "Gợi ý", shuf: "Hết nước đi — xáo lại bàn!", sets: "{n} đôi",
       sk: { basic: ["Vườn Hoa", "Flower garden"], jungle: ["Rừng Rậm", "Jungle"], food: ["Phố Ẩm Thực", "Food street"], toy: ["Đồ Chơi Bé", "Toy box"] } },
@@ -37,7 +37,7 @@ module.exports = {
       hint3: "Shuffle storm: every 30 seconds the tiles on the board change pictures. Look fast, link fast!",
       end: "Game over!", win: "Board cleared! 🎉", time: "Time's up!", endS: "You scored {n}", rt: ["Rookie", "Sharp eyes", "Quick hands", "Expert", "Link master"],
       tx: "🔗 Link Pairs · {t}\nI scored {n}!\n{l}", ask: "Can you link faster than me?",
-      lockP: "Time race, Falling tiles, Shuffle storm and 3 themes (Jungle, Food street, Toy box) are for Night Pass. Try one round a day or unlock everything.",
+      lockP: "Themes (Jungle, Food street, Toy box) are for Night Pass. Try one round a day or unlock everything.",
       chP: "A friend scored {s} on this exact deal. Can you link faster?", rankHint: "Play “Today's challenge” to make the leaderboard!",
       tut: "Tap a tile, then tap its match — link them and the pair vanishes!", hint: "Hint", shuf: "No moves left — reshuffling!", sets: "{n} pairs",
       sk: { basic: ["Flower garden", "Flower garden"], jungle: ["Jungle", "Jungle"], food: ["Food street", "Food street"], toy: ["Toy box", "Toy box"] } }

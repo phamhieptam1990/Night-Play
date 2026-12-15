@@ -17,7 +17,7 @@ module.exports = {
       sc: "Đã qua", tm: "Còn lại", ex: "Độ lệch", hint0: "Tìm ô có màu hơi khác và chạm vào. Chạm sai bị trừ 5 giây!", hint1: "Xoay sắc: cả lưới QUAY liên tục và các ô lệch SẮC ĐỘ. Chạm sai bị trừ 5 giây!", hint2: "Nhấp nháy: ô khác màu chỉ hiện ra từng lúc. 3 mạng, mỗi cấp 12 giây.", hint3: "Đảo ô: cứ vài giây các ô lại TRÁO vị trí. Chỉ 30 giây, chạm sai trừ 3 giây!",
       end: "Hết giờ!", endS: "Mắt bạn đạt cấp {n}", rt: ["Mắt lờ đờ", "Mắt tạm ổn", "Mắt tinh", "Mắt diều hâu", "Mắt thần"],
       tx: "👁️ Mắt Tinh Không? · {t}\nMắt mình cấp {n}!\n{l}", ask: "Mắt bạn tinh hơn mình không?",
-      lockP: "Loại Xoay sắc, Nhấp nháy, Đảo ô 30 giây và 4 giao diện (Tổ ong mật, Đĩa petri, Bầu trời sao, Tường kính màu) với cách xếp ô và bố cục riêng là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
+      lockP: "Giao diện (Tổ ong mật, Đĩa petri, Bầu trời sao, Tường kính màu) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
       chP: "Bạn bè đạt cấp {s} với đúng dãy màu này. Mắt bạn tinh hơn không?", rankHint: "Chơi “Thử thách hôm nay” để lên bảng điểm nhé!",
       tut: "Tìm ô có màu hơi khác và chạm vào — càng lên cấp càng khó thấy!", pct: "👁 tinh hơn ~{p}% người chơi (ước tính)", lvl: "Cấp {n}", wrong: "Sai rồi! -{n}s", lost: "Mất 1 mạng", late: "Hết giờ cấp này!",
       sk: { basic: ["Bảng màu", "Palette"], hive: ["Tổ ong mật", "Honeycomb"], petri: ["Đĩa petri", "Petri dish"], sky: ["Bầu trời sao", "Starry sky"], wall: ["Tường kính màu", "Stained wall"] } },
@@ -25,7 +25,7 @@ module.exports = {
       sc: "Passed", tm: "Left", ex: "Delta", hint0: "Find the slightly different tile and tap it. A wrong tap costs 5 seconds!", hint1: "Spin hue: the whole grid ROTATES nonstop and tiles differ in HUE. A wrong tap costs 5 seconds!", hint2: "Flicker: the odd tile shows only now and then. 3 lives, 12 seconds a level.", hint3: "Shuffle: every few seconds the tiles SWAP places. Only 30 seconds, a wrong tap costs 3!",
       end: "Time's up!", endS: "Your eyes reached level {n}", rt: ["Sleepy eyes", "Decent eyes", "Sharp eyes", "Hawk eyes", "God eyes"],
       tx: "👁️ Sharp Eyes? · {t}\nMy eyes reached level {n}!\n{l}", ask: "Are your eyes sharper than mine?",
-      lockP: "Spin hue, Flicker, 30 s shuffle and 4 themes (Honeycomb, Petri dish, Starry sky, Stained wall) with their own tile layouts are for Night Pass. Try one round a day or unlock everything.",
+      lockP: "Themes (Honeycomb, Petri dish, Starry sky, Stained wall) are for Night Pass. Try one round a day or unlock everything.",
       chP: "A friend reached level {s} on these exact colours. Are your eyes sharper?", rankHint: "Play “Today's challenge” to make the leaderboard!",
       tut: "Find the slightly different tile and tap it — it gets harder every level!", pct: "👁 sharper than ~{p}% of players (estimate)", lvl: "Level {n}", wrong: "Wrong! -{n}s", lost: "Lost a life", late: "Level timed out!",
       sk: { basic: ["Palette", "Palette"], hive: ["Honeycomb", "Honeycomb"], petri: ["Petri dish", "Petri dish"], sky: ["Starry sky", "Starry sky"], wall: ["Stained wall", "Stained wall"] } }

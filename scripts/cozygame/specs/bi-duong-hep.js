@@ -25,7 +25,7 @@ module.exports = {
       hint3: "Ván lắc: con đường lắc lư như sóng. Đừng chạy theo từng nhịp — hãy lái nhẹ và đều tay.",
       end: "Hết lượt!", win: "Tới đích rồi! 🎉", fall: "Bi rơi mất rồi!", endS: "Bạn đạt {n} điểm", rt: ["Tập sự", "Lăn khá", "Tay lái lụa", "Cao thủ", "Bậc thầy đường hẹp"],
       tx: "🔮 Bi Lăn Trên Đường Hẹp · {t}\nMình được {n} điểm!\n{l}", ask: "Bạn giữ bi trên đường giỏi hơn mình không?",
-      lockP: "Loại Tốc độ, Gió mạnh, Ván lắc và 3 giao diện (Cầu Đá Cổ, Đường Kẹo, Neon Vũ Trụ) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
+      lockP: "Giao diện (Cầu Đá Cổ, Đường Kẹo, Neon Vũ Trụ) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
       chP: "Bạn bè được {s} điểm với đúng con đường này. Bạn lăn giỏi hơn không?", rankHint: "Chơi “Thử thách hôm nay” để lên bảng điểm nhé!",
       tut: "Kéo ngón tay sang trái/phải để lái, chạm để nhảy qua khe. Đừng để bi rơi khỏi đường!", rule: "Kéo để lái · Chạm để nhảy" },
     en: { sub: "The marble ROLLS ON ITS OWN along a narrow floating path: drag left/right to steer, tap to jump over gaps. Slip off the edge and you fall — grab gems and reach the finish gate!",
@@ -36,7 +36,7 @@ module.exports = {
       hint3: "Swaying: the path wobbles like a wave. Don't chase every swing — steer gently and steadily.",
       end: "Game over!", win: "Finish line! 🎉", fall: "The marble fell!", endS: "You scored {n}", rt: ["Rookie", "Rolling along", "Smooth steerer", "Expert", "Narrow-path master"],
       tx: "🔮 Narrow Path Roller · {t}\nI scored {n}!\n{l}", ask: "Can you keep the marble on the path better than me?",
-      lockP: "Speed, Strong wind, Swaying and 3 themes (Ancient stone, Candy road, Cosmic neon) are for Night Pass. Try one round a day or unlock everything.",
+      lockP: "Themes (Ancient stone, Candy road, Cosmic neon) are for Night Pass. Try one round a day or unlock everything.",
       chP: "A friend scored {s} on this exact path. Can you do better?", rankHint: "Play “Today's challenge” to make the leaderboard!",
       tut: "Drag left/right to steer, tap to jump over gaps. Don't let the marble fall off!", rule: "Drag to steer · Tap to jump" }
   },

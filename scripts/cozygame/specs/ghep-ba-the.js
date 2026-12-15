@@ -26,7 +26,7 @@ module.exports = {
       hint3: "Đua 90 giây: dọn hết thẻ trước khi hết giờ — còn dư giây nào được thưởng thêm điểm.",
       end: "Hết lượt!", win: "Dọn sạch bàn! 🎉", full: "Khay đầy rồi!", time: "Hết giờ!", endS: "Bạn đạt {n} điểm", rt: ["Tập sự", "Khéo tay", "Tay nhanh", "Cao thủ", "Bậc thầy ghép thẻ"],
       tx: "🎃 Ghép Ba Thẻ · {t}\nMình được {n} điểm!\n{l}", ask: "Bạn ghép được nhiều hơn mình không?",
-      lockP: "Loại Tầng Tầng, Thẻ Úp, Đua 90 giây và 4 giao diện (Tiệm Kẹo, Đáy Biển, Vườn Trái Cây, Vũ Trụ) với cách xếp thẻ riêng là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
+      lockP: "Giao diện (Tiệm Kẹo, Đáy Biển, Vườn Trái Cây, Vũ Trụ) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
       chP: "Bạn bè được {s} điểm với đúng ván này. Bạn ghép được nhiều hơn không?", rankHint: "Chơi “Thử thách hôm nay” để lên bảng điểm nhé!",
       tut: "Chạm thẻ sáng để cho vào khay. Đủ 3 thẻ giống nhau là biến mất!", undo: "Hoàn tác", noUndo: "Không có thẻ nào để hoàn tác", sets: "{n} bộ ghép",
       sk: { basic: ["Đêm Ma Quái", "Spooky night"], candy: ["Tiệm Kẹo", "Candy shop"], ocean: ["Đáy Biển", "Deep sea"], orchard: ["Vườn Trái Cây", "Orchard"], space: ["Vũ Trụ", "Outer space"] } },
@@ -38,7 +38,7 @@ module.exports = {
       hint3: "90 s race: clear the board before time runs out — spare seconds earn bonus points.",
       end: "Game over!", win: "Board cleared! 🎉", full: "Tray is full!", time: "Time's up!", endS: "You scored {n}", rt: ["Rookie", "Handy", "Quick hands", "Expert", "Tile master"],
       tx: "🎃 Triple Tiles · {t}\nI scored {n}!\n{l}", ask: "Can you match more than me?",
-      lockP: "Deep stack, Face-down, 90 s race and 4 themes (Candy shop, Deep sea, Orchard, Outer space) with their own tile layouts are for Night Pass. Try one round a day or unlock everything.",
+      lockP: "Themes (Candy shop, Deep sea, Orchard, Outer space) are for Night Pass. Try one round a day or unlock everything.",
       chP: "A friend scored {s} on this exact deal. Can you match more?", rankHint: "Play “Today's challenge” to make the leaderboard!",
       tut: "Tap a bright tile to drop it in the tray. 3 matching tiles vanish!", undo: "Undo", noUndo: "Nothing to undo", sets: "{n} sets",
       sk: { basic: ["Spooky night", "Spooky night"], candy: ["Candy shop", "Candy shop"], ocean: ["Deep sea", "Deep sea"], orchard: ["Orchard", "Orchard"], space: ["Outer space", "Outer space"] } }

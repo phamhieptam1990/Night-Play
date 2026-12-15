@@ -30,7 +30,7 @@ module.exports = {
       hint3: "Gió thổi: bóng đảo qua đảo lại, không có thước đo — nhìn mặt bóng và nghe tiếng cót két. Cần {n} điểm.",
       end: "Hết bóng rồi!", win: "Qua màn! 🎉", time: "Hết giờ!", endS: "Bạn đạt {n} điểm", rt: ["Tập sự", "Biết thổi", "Tay thổi khéo", "Cao thủ", "Vua bóng bay"],
       tx: "🎈 Thổi Bóng Bay Sắp Nổ · {t}\nMình được {n} điểm!\n{l}", ask: "Bạn dám thổi liều hơn mình không?",
-      lockP: "Loại Đua giờ, Bóng giả, Gió thổi và 3 giao diện (Tiệc Sinh Nhật, Đại Dương Bóng Nước, Vũ Trụ) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
+      lockP: "Giao diện (Tiệc Sinh Nhật, Đại Dương Bóng Nước, Vũ Trụ) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
       chP: "Bạn bè được {s} điểm với đúng bộ bóng này. Bạn dám liều hơn không?", rankHint: "Chơi “Thử thách hôm nay” để lên bảng điểm nhé!",
       tut: "Giữ tay để thổi bóng, thả tay để chốt điểm. Bóng rung và đỏ mặt là sắp nổ — thả ngay!", close: "Sát nút! ×{n}", boom: "BÙM!", safe: "An toàn", risk: "Mạo hiểm",
       goal: "Mục tiêu {n}", hold: "GIỮ ĐỂ THỔI", release: "THẢ ĐỂ CHỐT" },
@@ -42,7 +42,7 @@ module.exports = {
       hint3: "Windy: the balloon sways and there is no gauge — watch its face and listen for the creaks. Reach {n} points.",
       end: "Out of balloons!", win: "Level clear! 🎉", time: "Time's up!", endS: "You scored {n}", rt: ["Rookie", "Blower", "Smooth blower", "Expert", "Balloon king"],
       tx: "🎈 Balloon Pop Luck · {t}\nI scored {n}!\n{l}", ask: "Dare you push your luck further than me?",
-      lockP: "Time race, Decoy, Windy and 3 themes (Birthday party, Water-bubble ocean, Outer space) are for Night Pass. Try one round a day or unlock everything.",
+      lockP: "Themes (Birthday party, Water-bubble ocean, Outer space) are for Night Pass. Try one round a day or unlock everything.",
       chP: "A friend scored {s} on this exact set of balloons. Dare you go further?", rankHint: "Play “Today's challenge” to make the leaderboard!",
       tut: "Hold to inflate the balloon, release to bank the points. When it shakes and turns red it's about to pop — let go!", close: "Close call! ×{n}", boom: "BOOM!", safe: "Safe", risk: "Risky",
       goal: "Goal {n}", hold: "HOLD TO BLOW", release: "RELEASE TO BANK" }

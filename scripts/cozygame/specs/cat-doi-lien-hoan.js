@@ -24,7 +24,7 @@ module.exports = {
       hint3: "Lưỡi rung: lưỡi dao run qua lại, nhả tay đúng lúc nó lướt qua giữa nhé.",
       end: "Hết lượt!", win: "Cắt xong rồi! 🎉", lives: "Hết mạng!", time: "Hết giờ!", endS: "Bạn đạt {n} điểm", rt: ["Tập sự", "Tay dao ổn", "Tay dao khéo", "Cao thủ", "Bậc thầy cắt đôi"],
       tx: "✂️ Cắt Đôi Liên Hoàn · {t}\nMình được {n} điểm!\n{l}", ask: "Bạn cắt đúng giữa giỏi hơn mình không?",
-      lockP: "Loại Đua giờ, Không vạch, Lưỡi rung và 3 giao diện (Ngọc Bích, Laser Neon, Xưởng Mộc) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
+      lockP: "Giao diện (Ngọc Bích, Laser Neon, Xưởng Mộc) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
       chP: "Bạn bè được {s} điểm với đúng miếng bánh này. Bạn cắt chuẩn hơn không?", rankHint: "Chơi “Thử thách hôm nay” để lên bảng điểm nhé!",
       tut: "Kéo để đặt lưỡi dao, nhả tay để cắt ĐÔI đúng giữa — rồi cắt tiếp nửa còn lại nhé!" },
     en: { sub: "Cut the cake in half dead CENTER, then halve the remaining half, then half of that… 1/2, 1/4, 1/8! The smaller the piece, the harder to cut true — big misses cost lives.",
@@ -35,7 +35,7 @@ module.exports = {
       hint3: "Shaky blade: the blade jitters side to side — release just as it sweeps past the middle.",
       end: "Game over!", win: "All cut! 🎉", lives: "Out of lives!", time: "Time's up!", endS: "You scored {n}", rt: ["Rookie", "Steady knife", "Skilled knife", "Expert", "Halving master"],
       tx: "✂️ Chain Halves · {t}\nI scored {n}!\n{l}", ask: "Can you cut closer to the middle than me?",
-      lockP: "Time race, No guide, Shaky blade and 3 themes (Jade, Neon laser, Woodshop) are for Night Pass. Try one round a day or unlock everything.",
+      lockP: "Themes (Jade, Neon laser, Woodshop) are for Night Pass. Try one round a day or unlock everything.",
       chP: "A friend scored {s} on this exact cake. Can you cut it cleaner?", rankHint: "Play “Today's challenge” to make the leaderboard!",
       tut: "Drag to place the blade, release to cut in half dead center — then halve what is left!" }
   },

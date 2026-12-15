@@ -25,7 +25,7 @@ module.exports = {
       hint3: "Ít khối: chỉ có {n} khối nhưng mỗi cm chiều cao được tính 1,5 lần điểm. Đặt thật khéo!",
       end: "Hết lượt!", win: "Tháp đứng vững! 🎉", fall: "Tháp đổ rồi!", endS: "Bạn đạt {n} điểm", rt: ["Tập sự", "Xếp khá", "Tay xếp khéo", "Cao thủ", "Bậc thầy thăng bằng"],
       tx: "🧱 Xếp Chồng Thăng Bằng · {t}\nMình được {n} điểm!\n{l}", ask: "Bạn xếp tháp cao hơn mình không?",
-      lockP: "Loại Gió mạnh, Bàn lắc, Ít khối và 3 giao diện (Bánh Kẹo, Đồ Chơi, Mèo Đêm) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
+      lockP: "Giao diện (Bánh Kẹo, Đồ Chơi, Mèo Đêm) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
       chP: "Bạn bè được {s} điểm với đúng dãy khối này. Bạn xếp cao hơn không?", rankHint: "Chơi “Thử thách hôm nay” để lên bảng điểm nhé!",
       tut: "Chạm để thả khối, kéo ngang để chọn chỗ. Tháp đổ là thua!", rot: "Xoay", drp: "Thả", rule: "Còn {n} khối" },
     en: { sub: "Drop odd-shaped blocks on top of each other to build the TALLEST tower without it falling! Tap to drop, drag sideways to aim, ↻ to rotate.",
@@ -36,7 +36,7 @@ module.exports = {
       hint3: "Few blocks: only {n} blocks, but every cm of height counts 1.5× points. Place them carefully!",
       end: "Game over!", win: "The tower stands! 🎉", fall: "The tower fell!", endS: "You scored {n}", rt: ["Rookie", "Decent stacker", "Smooth stacker", "Expert", "Balance master"],
       tx: "🧱 Balance Stack · {t}\nI scored {n}!\n{l}", ask: "Can you build a taller tower than me?",
-      lockP: "Strong wind, Rocking table, Few blocks and 3 themes (Sweet treats, Toy box, Night cats) are for Night Pass. Try one round a day or unlock everything.",
+      lockP: "Themes (Sweet treats, Toy box, Night cats) are for Night Pass. Try one round a day or unlock everything.",
       chP: "A friend scored {s} with this exact block sequence. Can you stack higher?", rankHint: "Play “Today's challenge” to make the leaderboard!",
       tut: "Tap to drop a block, drag sideways to aim. If the tower falls, you lose!", rot: "Rotate", drp: "Drop", rule: "{n} blocks left" }
   },

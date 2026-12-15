@@ -1,14 +1,9 @@
 "use strict";
-/* Mã BẢN TRẢ PHÍ của game Chở Hàng Kiểu Việt (Cozy Play): 3 LOẠI đường Night Pass (Chợ Tết gió giật + hàng Tết, Mưa bão xe phản ứng chậm, Đua 60 giây)
-   và 4 giao diện xe (Cub cổ, Ba gác, Xe điện, Xe lôi) — mỗi giao diện có THẾ GIỚI vẽ riêng (hoàng hôn, chợ đêm, phố neon, sông nước), kiểu xe, người lái và bảng màu.
+/* Mã BẢN TRẢ PHÍ của game Chở Hàng Kiểu Việt (Cozy Play): 4 giao diện xe (Cub cổ, Ba gác, Xe điện, Xe lôi) — mỗi giao diện có THẾ GIỚI vẽ riêng (hoàng hôn, chợ đêm, phố neon, sông nước), kiểu xe, người lái và bảng màu.
    Chỉ giao cho người có Night Pass qua GET /api/pro/cho-hang-kieu-viet.js (hoặc dùng thử 1 chuyến / vé chơi hộ), KHÔNG nằm trong thư mục công khai.
    main() chạy trong TRÌNH DUYỆT: không dùng biến ngoài hàm. PF do lõi game cung cấp (PF.K = bộ hàm vẽ). */
 function main(PF, OPTS) {
   "use strict";
-  PF.modeCfg[1] = { wind: .5, cargo: 1, pay: 1.3, cpD: 100, ib: 1.15 };      // Chợ Tết: gió giật, hàng Tết giá cao
-  PF.modeCfg[2] = { lag: 6.6, jit: .8, rain: 1, wind: .3, ib: 1.2, pay: 1.2 };   // Mưa bão: xe phản ứng chậm + gió lốc
-  PF.modeCfg[3] = { time: 60, v0: 6.2, cpD: 80, startItems: 4, pay: 1, ib: 1.2 };           // Đua 60 giây
-  PF.cargoTet = [["🌸", "Cành đào", "Peach branch", .8, 1.2, 28], ["🍊", "Chậu quất", "Kumquat tree", .75, 1.0, 30], ["🥮", "Bánh chưng", "Rice cakes", .8, .5, 14], ["🧧", "Thùng lì xì", "Lucky envelopes", .8, .55, 18], ["🏮", "Đèn lồng", "Lanterns", .6, .7, 12], ["🍬", "Hộp mứt", "Candy box", .8, .45, 12], ["🍾", "Thùng rượu", "Wine crate", .75, .7, 20], ["🎋", "Bó mai", "Apricot bundle", .7, 1.1, 24]];
   const v = (h, s2) => ({
     vl: { "--pbg": "linear-gradient(hsl(" + h + " 75% 90%),hsl(" + h + " 60% 97%))", "--panel": "#ffffff", "--ink": "hsl(" + h + " 45% 14%)", "--muted": "hsl(" + h + " 20% 40%)", "--accent": "hsl(" + h + " 85% 38%)", "--on": "#ffffff", "--line": "hsl(" + h + " 40% 80%)", "--field": "hsl(" + h + " 70% 95%)", "--field2": "hsl(" + h + " 55% 86%)" },
     vd: { "--pbg": "linear-gradient(hsl(" + h + " 45% 17%),hsl(" + h + " 55% 7%))", "--panel": "hsl(" + h + " 32% 22%)", "--ink": "#ffffff", "--muted": "hsl(" + h + " 25% 72%)", "--accent": "hsl(" + h + " 95% 62%)", "--on": "hsl(" + h + " 60% 10%)", "--line": "hsl(" + h + " 30% 34%)", "--field": "hsl(" + h + " 35% 15%)", "--field2": "hsl(" + h + " 40% 24%)" }

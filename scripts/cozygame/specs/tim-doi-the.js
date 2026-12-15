@@ -26,7 +26,7 @@ module.exports = {
       hint3: "Đua giờ: dọn sạch bàn trước khi hết giờ. Chạm sai bị trừ 3 giây!",
       end: "Hết lượt!", win: "Dọn sạch bàn! 🎉", time: "Hết giờ!", endS: "Bạn đạt {n} điểm", rt: ["Tập sự", "Mắt tinh", "Tay nhanh", "Cao thủ", "Bậc thầy ghép đôi"],
       tx: "🌸 Tìm Đôi Thẻ · {t}\nMình được {n} điểm!\n{l}", ask: "Bạn ghép nhanh hơn mình không?",
-      lockP: "Loại Thẻ Úp, Xáo liên tục, Đua giờ và 4 giao diện (Chợ Tết, Rừng Rậm, Phố Ẩm Thực, Đồ Chơi Bé) với cách xếp thẻ riêng là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
+      lockP: "Giao diện (Chợ Tết, Rừng Rậm, Phố Ẩm Thực, Đồ Chơi Bé) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
       chP: "Bạn bè được {s} điểm với đúng ván này. Bạn ghép nhanh hơn không?", rankHint: "Chơi “Thử thách hôm nay” để lên bảng điểm nhé!",
       tut: "Chạm một thẻ sáng, rồi chạm thẻ giống nó — cả đôi biến mất!", hint: "Gợi ý", shuf: "Hết nước đi — xáo lại bàn!", sets: "{n} đôi",
       sk: { basic: ["Vườn Hoa", "Flower garden"], tet: ["Chợ Tết", "Lunar fair"], jungle: ["Rừng Rậm", "Jungle"], food: ["Phố Ẩm Thực", "Food street"], toy: ["Đồ Chơi Bé", "Toy box"] } },
@@ -38,7 +38,7 @@ module.exports = {
       hint3: "Time race: clear the board before time runs out. A wrong tap costs 3 seconds!",
       end: "Game over!", win: "Board cleared! 🎉", time: "Time's up!", endS: "You scored {n}", rt: ["Rookie", "Sharp eyes", "Quick hands", "Expert", "Pair master"],
       tx: "🌸 Match Pairs · {t}\nI scored {n}!\n{l}", ask: "Can you match faster than me?",
-      lockP: "Face-down, Shuffle storm, Time race and 4 themes (Lunar fair, Jungle, Food street, Toy box) with their own tile layouts are for Night Pass. Try one round a day or unlock everything.",
+      lockP: "Themes (Lunar fair, Jungle, Food street, Toy box) are for Night Pass. Try one round a day or unlock everything.",
       chP: "A friend scored {s} on this exact deal. Can you match faster?", rankHint: "Play “Today's challenge” to make the leaderboard!",
       tut: "Tap a bright tile, then tap its match — the pair vanishes!", hint: "Hint", shuf: "No moves left — reshuffling!", sets: "{n} pairs",
       sk: { basic: ["Flower garden", "Flower garden"], tet: ["Lunar fair", "Lunar fair"], jungle: ["Jungle", "Jungle"], food: ["Food street", "Food street"], toy: ["Toy box", "Toy box"] } }

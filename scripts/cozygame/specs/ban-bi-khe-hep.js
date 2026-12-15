@@ -25,7 +25,7 @@ module.exports = {
       hint3: "Khe lắc: khe lắc ngang liên tục. Bắn lệch trước một nhịp để bi tới đúng lúc khe tới!",
       end: "Hết lượt!", win: "Bắn hết 10 viên, giỏi lắm! 🎉", out: "Hết mạng rồi!", time: "Hết giờ!", endS: "Bạn đạt {n} điểm", rt: ["Tập sự", "Ngắm khá", "Tay bắn khéo", "Cao thủ", "Bậc thầy bắn bi"],
       tx: "🔵 Bắn Bi Qua Khe Hẹp · {t}\nMình được {n} điểm!\n{l}", ask: "Bạn bắn chuẩn hơn mình không?",
-      lockP: "Loại Đua giờ, Khép nhanh, Khe lắc và 3 giao diện (Tường Thành, Tường Băng, Cổng Sao) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
+      lockP: "Giao diện (Tường Thành, Tường Băng, Cổng Sao) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
       chP: "Bạn bè được {s} điểm với đúng bức tường này. Bạn bắn giỏi hơn không?", rankHint: "Chơi “Thử thách hôm nay” để lên bảng điểm nhé!",
       tut: "Kéo ngược ra sau như ná rồi nhả tay để bắn. Bi lọt khe thì khe khép lại — đập tường là mất mạng!", rule: "Kéo ngược · Nhả để bắn" },
     en: { sub: "Pull back like a slingshot and let go to shoot the marble through the gap in the wall. Every marble that gets through makes the gap SHRINK, so each shot is harder — chain hits for combos, hit the middle for a bonus!",
@@ -36,7 +36,7 @@ module.exports = {
       hint3: "Wobbly gap: the gap keeps sliding sideways. Shoot a beat early so the marble arrives as the gap does!",
       end: "Game over!", win: "All 10 shot, great! 🎉", out: "Out of lives!", time: "Time's up!", endS: "You scored {n}", rt: ["Rookie", "Fair aim", "Sharp shooter", "Expert", "Marble master"],
       tx: "🔵 Marble Through the Gap · {t}\nI scored {n}!\n{l}", ask: "Can you shoot better than me?",
-      lockP: "Time race, Fast close, Wobbly gap and 3 themes (Castle wall, Ice wall, Star gate) are for Night Pass. Try one round a day or unlock everything.",
+      lockP: "Themes (Castle wall, Ice wall, Star gate) are for Night Pass. Try one round a day or unlock everything.",
       chP: "A friend scored {s} on this exact wall. Can you do better?", rankHint: "Play “Today's challenge” to make the leaderboard!",
       tut: "Pull back like a slingshot, then let go to shoot. A marble through the gap shrinks it — hitting the wall costs a life!", rule: "Pull back · Release to shoot" }
   },

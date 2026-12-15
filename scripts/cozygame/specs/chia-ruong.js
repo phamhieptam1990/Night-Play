@@ -25,7 +25,7 @@ module.exports = {
       hint3: "Xoay bàn: cứ 25 giây mảnh ruộng xoay 90°. Nhìn lại hình rồi vẽ tiếp — mỗi vùng đúng {n} ô!",
       end: "Hết lượt!", win: "Chia xong ruộng! 🎉", time: "Hết giờ!", moves: "Hết nước!", endS: "Bạn đạt {n} điểm", rt: ["Tập sự", "Mắt tinh", "Tay khéo", "Cao thủ", "Bậc thầy chia ruộng"],
       tx: "🌾 Chia Ruộng · {t}\nMình được {n} điểm!\n{l}", ask: "Bạn chia ruộng khéo hơn mình không?",
-      lockP: "Loại Đua giờ, Ít nước, Xoay bàn và 3 giao diện (Ruộng Bậc Thang, Thuỷ Mặc, Đồng Đom Đóm) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
+      lockP: "Giao diện (Ruộng Bậc Thang, Thuỷ Mặc, Đồng Đom Đóm) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
       chP: "Bạn bè được {s} điểm với đúng mảnh ruộng này. Bạn chia khéo hơn không?", rankHint: "Chơi “Thử thách hôm nay” để lên bảng điểm nhé!",
       tut: "Kéo ngón tay qua các ô kề nhau để vẽ một vùng — mỗi vùng phải đủ số ô ghi ở trên!", hint: "Gợi ý", redo: "Làm lại", rule: "Mỗi vùng đúng {n} ô", rulem: "Ghép đúng các hình trong khay", hintm: "Kéo qua các ô kề nhau để vẽ vùng KHỚP một hình trong khay (cỡ khác nhau, rẽ nhánh được). Chạm vào vùng đã vẽ để xoá. Phủ kín mọi ô!", rot: "🔄 Ruộng xoay rồi!", shp: "Đề có khay hình: chỉ ghép đúng các hình trong khay (xoay/lật được), mỗi hình dùng đủ số lần.", badshape: "Hình này không có trong khay!", sets: "{n}/{k} vùng",
       sk: { basic: ["Giấy Ruộng", "Paper field"], terrace: ["Ruộng Bậc Thang", "Rice terraces"], ink: ["Thuỷ Mặc", "Ink wash"], glow: ["Đồng Đom Đóm", "Firefly field"] } },
@@ -37,7 +37,7 @@ module.exports = {
       hint3: "Spinning field: every 25 seconds the field turns 90°. Look again, then keep drawing — each region is exactly {n} cells!",
       end: "Game over!", win: "Field split! 🎉", time: "Time's up!", moves: "Out of moves!", endS: "You scored {n}", rt: ["Rookie", "Sharp eyes", "Skilled hands", "Expert", "Field-splitting master"],
       tx: "🌾 Field Split · {t}\nI scored {n}!\n{l}", ask: "Can you split the field better than me?",
-      lockP: "Time race, Few moves, Spinning field and 3 themes (Rice terraces, Ink wash, Firefly field) are for Night Pass. Try one round a day or unlock everything.",
+      lockP: "Themes (Rice terraces, Ink wash, Firefly field) are for Night Pass. Try one round a day or unlock everything.",
       chP: "A friend scored {s} on this exact field. Can you do better?", rankHint: "Play “Today's challenge” to make the leaderboard!",
       tut: "Drag across neighbouring cells to draw a region — each one needs the number of cells shown above!", hint: "Hint", redo: "Reset", rule: "Each region = {n} cells", rulem: "Fit the shapes from the tray", hintm: "Drag across neighbouring cells to draw a region that MATCHES a shape in the tray (different sizes, branching allowed). Tap a region to erase it. Cover every cell!", rot: "🔄 The field turned!", shp: "This field has a tray of shapes: only use those shapes (turn/flip allowed), each as many times as shown.", badshape: "That shape is not in the tray!", sets: "{n}/{k} regions",
       sk: { basic: ["Paper field", "Paper field"], terrace: ["Rice terraces", "Rice terraces"], ink: ["Ink wash", "Ink wash"], glow: ["Firefly field", "Firefly field"] } }

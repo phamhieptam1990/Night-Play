@@ -1,14 +1,10 @@
 "use strict";
-/* Mã BẢN TRẢ PHÍ của game Gà Mẹ Bắn Trứng (Cozy Play): 4 LOẠI GAME Night Pass (Cứu gà con, Luật quái, Đua 60 giây, Trứng sập) và đường ngắm riêng cho mỗi giao diện,
+/* Mã BẢN TRẢ PHÍ của game Gà Mẹ Bắn Trứng (Cozy Play): đường ngắm riêng (4 loại chơi đã MIỄN PHÍ, nằm ở trang game) cho mỗi giao diện,
    4 giao diện (Phục sinh, Trứng vàng, Cẩm thạch, Neon; "basic" miễn phí nằm sẵn trong trang) và 8 loài HIẾM chỉ Night Pass mới nở ra.
    Chỉ giao cho người có Night Pass qua GET /api/pro/ga-me-ban-trung.js (hoặc dùng thử 1 ván / vé chơi hộ), KHÔNG nằm trong thư mục công khai.
    main() chạy trong TRÌNH DUYỆT: không dùng biến ngoài hàm. PF do lõi game cung cấp. */
 function main(PF, OPTS) {
   "use strict";
-  PF.modeCfg[1] = { rows: 5, colors: 4, chicks: 5, shots: 28, dropEvery: 7 };           // Cứu gà con: giải thoát 5 gà con trước khi hết lượt
-  PF.modeCfg[2] = { rows: 6, colors: 5, shots: 30, bombs: 5, ice: 7, dropEvery: 6 };    // Luật quái: trứng bom nổ lan + trứng băng phải làm tan trước
-  PF.modeCfg[3] = { rows: 6, colors: 5, time: 60, dropEvery: 4 };                       // Đua 60 giây: hàng mới xuống nhanh hơn
-  PF.modeCfg[4] = { rows: 5, colors: 5, push: 12, dropEvery: 99 };                       // Trứng sập: cứ vài giây lại có hàng trứng mới đẩy xuống (cấp độ đổi tốc độ)
   PF.anim2 = [["🐉", "Rồng con", "Baby dragon", 4], ["🦄", "Kỳ lân", "Unicorn", 4], ["🦖", "Khủng long", "T-rex", 4], ["🦕", "Cổ cổ dài", "Long-neck", 4], ["🐲", "Rồng thần", "Dragon", 4], ["🦅", "Đại bàng", "Eagle", 4], ["🦤", "Chim dodo", "Dodo", 4], ["🪽", "Cánh thiên thần", "Angel wing", 4]];
   const mk = (h) => ({
     vl: { "--pbg": "linear-gradient(hsl(" + h + " 75% 90%),hsl(" + h + " 60% 97%))", "--panel": "#ffffff", "--ink": "hsl(" + h + " 45% 14%)", "--muted": "hsl(" + h + " 20% 40%)", "--accent": "hsl(" + h + " 85% 38%)", "--on": "#ffffff", "--line": "hsl(" + h + " 40% 80%)", "--field": "hsl(" + h + " 70% 95%)", "--field2": "hsl(" + h + " 55% 86%)" },

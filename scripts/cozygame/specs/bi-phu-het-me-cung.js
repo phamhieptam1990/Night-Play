@@ -25,7 +25,7 @@ module.exports = {
       hint3: "Sương mù: chỉ thấy ô gần viên bi và những ô đã tô. Vừa lăn vừa nhớ đường — ngắn nhất {n} lần lăn!",
       end: "Hết lượt!", win: "Tô kín hết rồi! 🎉", time: "Hết giờ!", moves: "Hết nước!", endS: "Bạn đạt {n} điểm", rt: ["Tập sự", "Lăn khá", "Tay lăn khéo", "Cao thủ", "Bậc thầy phủ mê cung"],
       tx: "🎨 Bi Phủ Hết Mê Cung · {t}\nMình được {n} điểm!\n{l}", ask: "Bạn tô kín mê cung giỏi hơn mình không?",
-      lockP: "Loại Đua giờ, Ít nước, Sương mù và 3 giao diện (Sân Băng, Hầm Dung Nham, Mê Cung Sao) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
+      lockP: "Giao diện (Sân Băng, Hầm Dung Nham, Mê Cung Sao) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
       chP: "Bạn bè được {s} điểm với đúng mê cung này. Bạn tô giỏi hơn không?", rankHint: "Chơi “Thử thách hôm nay” để lên bảng điểm nhé!",
       tut: "Vuốt một hướng — bi lăn thẳng tới khi đụng đá và tô mọi ô đi qua. Vòng tím ▲▼ là ống chuyển tầng. Tô kín mọi ô của mọi tầng để thắng!", lay: "Tầng {n}/{z}", hint: "Gợi ý", undo: "Hoàn tác", redo: "Làm lại", rule: "Tô kín mọi ô · ngắn nhất {n}" },
     en: { sub: "The marble ONLY rolls in straight lines: swipe a direction and it rolls until it hits a rock. The maze has MULTIPLE FLOORS linked by purple pipes: roll into one and you pop out on another floor. Every tile it rolls over gets painted — paint EVERY tile on ALL floors to win. Fewer rolls, more points!",
@@ -36,7 +36,7 @@ module.exports = {
       hint3: "Fog: you only see tiles near the marble and tiles you have painted. Remember the way as you roll — shortest: {n} rolls!",
       end: "Game over!", win: "All painted! 🎉", time: "Time's up!", moves: "Out of moves!", endS: "You scored {n}", rt: ["Rookie", "Rolling along", "Smooth roller", "Expert", "Maze paint master"],
       tx: "🎨 Marble Paint Maze · {t}\nI scored {n}!\n{l}", ask: "Can you paint the whole maze better than me?",
-      lockP: "Time race, Few moves, Fog and 3 themes (Ice rink, Lava vault, Star maze) are for Night Pass. Try one round a day or unlock everything.",
+      lockP: "Themes (Ice rink, Lava vault, Star maze) are for Night Pass. Try one round a day or unlock everything.",
       chP: "A friend scored {s} on this exact maze. Can you do better?", rankHint: "Play “Today's challenge” to make the leaderboard!",
       tut: "Swipe a direction — the marble rolls straight until it hits a rock, painting every tile on the way. Purple ▲▼ rings are pipes between floors. Paint every tile on every floor to win!", lay: "Floor {n}/{z}", hint: "Hint", undo: "Undo", redo: "Reset", rule: "Paint every tile · best {n}" }
   },

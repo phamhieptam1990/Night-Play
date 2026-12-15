@@ -22,7 +22,7 @@ module.exports = {
       hint1: "Đua 60 giây: trả lời càng nhiều càng tốt. Sai bị trừ 5 giây!", hint2: "Sinh tồn: bạn có 3 mạng, sai 3 lần là dừng.", hint3: "Thử thách khó: mỗi câu chỉ có 12 giây, hết giờ tính là sai.",
       end: "Hoàn thành!", win: "Không bị bẫy! 🎉", time: "Hết giờ!", dead: "Hết mạng!", endS: "Bạn đạt {n} điểm", rt: ["Dễ bị bẫy", "Hơi tỉnh", "Khá tinh", "Khó bị lừa", "Bậc thầy phá bẫy"],
       tx: "😈 Hỏi Xoáy Đáp Xoay · {t}\nMình được {n} điểm!\n{l}", ask: "Bạn có bị bẫy như mình không?",
-      lockP: "Loại Đua 60 giây, Sinh tồn, Thử thách khó và 3 giao diện (Rạp Xiếc, Ảo Thuật Gia, Hố Đen Xoáy) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
+      lockP: "Giao diện (Rạp Xiếc, Ảo Thuật Gia, Hố Đen Xoáy) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
       chP: "Bạn bè được {s} điểm với đúng đề này. Bạn có né được bẫy tốt hơn không?", rankHint: "Chơi “Thử thách hôm nay” để lên bảng điểm nhé!",
       tut: "Đọc kỹ câu đố rồi chọn đáp án. Coi chừng có bẫy!", right: "Không bị bẫy!", wrong: "Dính bẫy rồi", late: "Hết giờ", next: "Câu tiếp", fin: "Xem kết quả",
       sk: { basic: ["Trò Chơi Xoáy", "Twist arcade"], circus: ["Rạp Xiếc", "Circus"], magic: ["Ảo Thuật Gia", "Magician"], space: ["Hố Đen Xoáy", "Black hole"] } },
@@ -32,7 +32,7 @@ module.exports = {
       hint1: "60 s race: answer as many as you can. A wrong answer costs 5 seconds!", hint2: "Survival: you have 3 lives; 3 mistakes and it's over.", hint3: "Hard mode: only 12 seconds per question; running out counts as wrong.",
       end: "Complete!", win: "Never trapped! 🎉", time: "Time's up!", dead: "Out of lives!", endS: "You scored {n}", rt: ["Easily trapped", "Half awake", "Fairly sharp", "Hard to fool", "Trap breaker"],
       tx: "😈 Twist Trap Quiz · {t}\nI scored {n}!\n{l}", ask: "Can you dodge the traps better than me?",
-      lockP: "60 s race, Survival, Hard mode and 3 themes (Circus, Magician, Black hole) are for Night Pass. Try one round a day or unlock everything.",
+      lockP: "Themes (Circus, Magician, Black hole) are for Night Pass. Try one round a day or unlock everything.",
       chP: "A friend scored {s} on this exact deal. Can you dodge the traps better?", rankHint: "Play “Today's challenge” to make the leaderboard!",
       tut: "Read the riddle carefully, then pick an answer. Watch out for traps!", right: "Not trapped!", wrong: "Trapped!", late: "Too slow", next: "Next", fin: "See results",
       sk: { basic: ["Twist arcade", "Twist arcade"], circus: ["Circus", "Circus"], magic: ["Magician", "Magician"], space: ["Black hole", "Black hole"] } }

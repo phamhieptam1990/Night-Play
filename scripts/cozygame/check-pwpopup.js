@@ -25,6 +25,7 @@ const TRIGGER = async () => {
   const tryClick = async sel => { for (const e of document.querySelectorAll(sel)) if (vis(e)) { e.click(); await new Promise(r => setTimeout(r, 350)); if (pay()) return sel; } return null; };
   let r = await tryClick(".skc.lock,.sk.lock"); if (r) return r;
   for (const s of ["#bSkin", "#skinBtn", ".skinBtn", "#openSkins", ".skin-btn", "#bSkins", ".tile .sk", ".band .sk"]) { const b = document.querySelector(s); if (b && vis(b)) { b.click(); await new Promise(r => setTimeout(r, 350)); r = await tryClick(".skc.lock,.sk.lock"); if (r) return s + ">" + r; } }
+  if (typeof openSkins === "function") { try { openSkins(); } catch (e) {} await new Promise(r => setTimeout(r, 350)); r = await tryClick(".skc.lock,.sk.lock"); if (r) return "openSkins>" + r; }
   for (const s of [".ty.lock", ".lv.lock", ".chip.lock", ".hdaily.lock", ".mode.lock", ".card.lock", ".tile.lock"]) { r = await tryClick(s); if (r) return r; }
   return null;
 };

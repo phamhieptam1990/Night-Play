@@ -25,7 +25,7 @@ module.exports = {
       hint3: "Sương mù: chỉ thấy tường gần viên bi và những ô đã đi qua. Vừa lăn vừa nhớ đường — ngắn nhất {n} lần lăn!",
       end: "Hết lượt!", win: "Bi vào hố rồi! 🎉", time: "Hết giờ!", moves: "Hết nước!", endS: "Bạn đạt {n} điểm", rt: ["Tập sự", "Lăn khá", "Tay lăn khéo", "Cao thủ", "Bậc thầy mê cung"],
       tx: "🔵 Bi Trượt Mê Cung · {t}\nMình được {n} điểm!\n{l}", ask: "Bạn lăn bi giỏi hơn mình không?",
-      lockP: "Loại Đua giờ, Ít nước, Sương mù và 3 giao diện (Hang Băng, Hầm Dung Nham, Mê Cung Sao) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
+      lockP: "Giao diện (Hang Băng, Hầm Dung Nham, Mê Cung Sao) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
       chP: "Bạn bè được {s} điểm với đúng mê cung này. Bạn lăn giỏi hơn không?", rankHint: "Chơi “Thử thách hôm nay” để lên bảng điểm nhé!",
       tut: "Vuốt một hướng — bi lăn thẳng tới khi đụng tường. Lăn qua hố đen để thắng!", hint: "Gợi ý", redo: "Làm lại", rule: "Chỉ lăn thẳng · ngắn nhất {n}", fl: "Tầng",
       stairs: "Lăn vào ô thang ▲/▼ để lên/xuống tầng khác (số là tầng đến); tránh ô bẫy ✕ kẻo rơi về điểm xuất phát. Chạm số tầng để xem tầng khác." },
@@ -37,7 +37,7 @@ module.exports = {
       hint3: "Fog: you only see walls near the marble and cells you have passed. Remember the way as you roll — shortest: {n} rolls!",
       end: "Game over!", win: "In the hole! 🎉", time: "Time's up!", moves: "Out of moves!", endS: "You scored {n}", rt: ["Rookie", "Rolling along", "Smooth roller", "Expert", "Maze master"],
       tx: "🔵 Marble Slide Maze · {t}\nI scored {n}!\n{l}", ask: "Can you roll the marble better than me?",
-      lockP: "Time race, Few moves, Fog and 3 themes (Ice cave, Lava vault, Star maze) are for Night Pass. Try one round a day or unlock everything.",
+      lockP: "Themes (Ice cave, Lava vault, Star maze) are for Night Pass. Try one round a day or unlock everything.",
       chP: "A friend scored {s} on this exact maze. Can you do better?", rankHint: "Play “Today's challenge” to make the leaderboard!",
       tut: "Swipe a direction — the marble rolls straight until it hits a wall. Roll over the black hole to win!", hint: "Hint", redo: "Reset", rule: "Straight lines only · best {n}", fl: "Floor",
       stairs: "Roll onto a stair tile ▲/▼ to change floor (the number is the floor you reach); avoid ✕ trap tiles or you fall back to the start. Tap a floor number to peek at it." }

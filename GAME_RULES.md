@@ -4,7 +4,7 @@ Các mục dưới đây đều là lỗi người dùng đã báo ít nhất m�
 Nguyên tắc chung: **không báo "xong" khi chưa tự mở trình duyệt thật, chụp ảnh và nhìn.**
 
 ## 0. Quy trình bắt buộc
-1. Game Cozy mới: viết `scripts/cozygame/specs/<id>.js` (luật chơi, vẽ, ván mẫu) + `server/pro/<id>.js` (Night Pass). KHÔNG sửa tay file sinh ra `cozyplay/games/<id>/index.html`; sửa spec/`tpl.html` rồi chạy `node scripts/cozygame/gen.js all`.
+1. Game Cozy mới: viết `scripts/cozygame/specs/<id>.js` (luật chơi, vẽ, ván mẫu) + `server/pro/<id>.js` (CHỈ giao diện/skin Night Pass; loại chơi, chế độ, độ khó, gói câu hỏi đều nằm trong spec và MIỄN PHÍ). KHÔNG sửa tay file sinh ra `cozyplay/games/<id>/index.html`; sửa spec/`tpl.html` rồi chạy `node scripts/cozygame/gen.js all`.
 2. Thêm game vào bảng `GAMES` trong `scripts/cozygame/check.js` (khung `pre` đưa ván về trạng thái chơi dở).
 3. Chạy `NODE_PATH=<thư mục có puppeteer-core> node scripts/cozygame/check.js` → phải in "✓ tất cả đạt". Commit XONG rồi mới chạy lại (nếu không sẽ báo "file sinh ra khác bản đã commit").
 4. Chụp ảnh thật (puppeteer-core + Chrome, `python3 -m http.server`) ở: 360×640, 380×760, ngang 844×390 và 1200×640; bản free + MỌI giao diện Night Pass; màn home, màn chơi, màn kết thúc, popup. Tự nhìn ảnh.
@@ -95,7 +95,7 @@ Dự án có 3 nhóm: **Cozy Play** (`cozyplay/`: 9 game sinh tự động từ 
 - Bản thân game cũng phải **offline, không lag, không gọi máy chủ lúc chơi, không AI**.
 
 ## 1b. Luồng vào của MỌI game: màn chọn trước, người mới thấy ngay lựa chọn (Đập Deadline từng bị bỏ sót)
-- Vào game là thấy **màn chọn (`<section id="home">`)** như các game Cozy khác: tên + hình, thẻ lớn "#N Thử thách hôm nay", **lưới loại chơi/chế độ** (icon + tên, loại trả phí có 👑 và 🔒), **chọn cấp độ**, nút **Chơi** lớn, hàng phụ "Giao diện & tuỳ chọn". Chọn xong bấm Chơi là vào ván; KHÔNG giấu lựa chọn sau nút ⚙/hộp cài đặt, KHÔNG bắt người chơi mở menu để biết có chế độ.
+- Vào game là thấy **màn chọn (`<section id="home">`)** như các game Cozy khác: tên + hình, thẻ lớn "#N Thử thách hôm nay", **lưới loại chơi/chế độ** (icon + tên; mọi loại đều miễn phí, KHÔNG có 👑/🔒 ở loại chơi), **chọn cấp độ**, nút **Chơi** lớn, hàng phụ "Giao diện & tuỳ chọn". Chọn xong bấm Chơi là vào ván; KHÔNG giấu lựa chọn sau nút ⚙/hộp cài đặt, KHÔNG bắt người chơi mở menu để biết có chế độ.
 - Thanh trên chuẩn: ← (`#bBk`: từ màn chơi/kết thúc về màn chọn; shared/resume.js cũng dựa vào `#home` và `#bBk`), 🏆 `#bBoard`, 🔊 `#bSnd`, EN/VI `#bLang` (nút trống chữ để shared/icons.js đổi sang SVG).
 - Thách đấu (`#ch=`) và chơi hộ thật (`?helper=1`) vào thẳng ván, không qua màn chọn.
 - Màn kết thúc: thẻ kết quả gradient theo màu nhấn + nút "Chơi lại" lớn + hàng nút phụ có nhãn (Khoe điểm, Xếp hạng, Đổi chế độ). Game không có container `cqw` (như Đập Deadline) thì viết CSS bằng px/clamp, không dùng shared/endui.css.
@@ -116,10 +116,11 @@ Dự án có 3 nhóm: **Cozy Play** (`cozyplay/`: 9 game sinh tự động từ 
 - Link không chứa dữ liệu nhạy cảm; hạt giống (seed) phải cho ra đúng cùng ván ở mọi máy.
 
 ## 5. Night Pass phải KHÁC HẲN bản free (lỗi lặp nhiều nhất)
+- **Phạm vi khoá (chủ site chốt 2026-12-15): Night Pass CHỈ khoá GIAO DIỆN (skin).** Loại chơi, chế độ, độ khó, gói câu hỏi, công thức, thử thách ngày... MIỄN PHÍ cho mọi người ở cả Pop Play lẫn Night Play. Chữ công khai chỉ được nói "Night Pass mở giao diện riêng cho từng game" (xem `docs/FREE-VS-NIGHTPASS.md`). Font chữ, màu nền, hiệu ứng, huy hiệu 👑, dùng thử giữ nguyên.
 - Không chỉ đổi màu: mỗi giao diện đổi **bố cục / hình dạng khối chính / nhân vật / hiệu ứng nền động / vật liệu** riêng (xem `server/pro/xay-cau-tre.js`, `ban-co-hieu-toi.js` làm mẫu). Check tự động: ≥4/5 chữ ký bố cục khác nhau giữa free và 4 giao diện.
-- Mỗi loại chơi Night Pass (type 1–3) mở được, đặt `#play.dataset.ty`; combo/hiệu ứng thắng khác bản free; nhân vật theo giao diện (không dùng chung emoji với free).
+- Mọi loại chơi (type 0–3) đều MIỄN PHÍ, đặt `#play.dataset.ty`; mỗi giao diện Night Pass phải hợp với mọi loại; combo/hiệu ứng thắng khác bản free; nhân vật theo giao diện (không dùng chung emoji với free).
 - Giao diện mới không được làm tệ đi các tiêu chí ở mục 1 (chữ trong thẻ, không chìm, không tràn).
-- Popup chọn loại chơi/giao diện: đậm chất Night Pass (viền sáng, 👑, 🔒 + gợi ý cho loại bị khoá). Dùng `shared/typeui.css`.
+- Popup chọn giao diện: đậm chất Night Pass (viền sáng, 👑, 🔒 + gợi ý cho GIAO DIỆN bị khoá); popup chọn loại chơi không có khoá. Dùng `shared/typeui.css`.
 - **CSS của giao diện Night Pass KHÔNG được dùng selector rộng** như `#play .btn{border-radius:50%;width:15cqw;height:15cqw}` (lỗi Sếp Ơi Em Xin Nghỉ, skin zen: thẻ "Tình huống hôm nay" #bDaily cũng là `.btn` nên bị bóp thành vòng tròn 59px, chữ chạy dọc, chữ trắng trên nền pastel). Muốn nút tròn thì nhắm đúng id/class của nút nhỏ đó; thẻ daily/nút Chơi lớn (#bDaily, #startBtn, #bPlay) phải rộng ≥55% khung chơi, cao ≥44px, tương phản ≥4.5:1, không đặt `width/height` cố định trên `.btn` chung.
 - Nền skin ở màn ngang/desktop là `#play::before` (z-index -1) → `#play` phải có `isolation:isolate` (đã có trong `landscape.css`), nếu không nền body che mất nền skin ngoài cột game.
 - **Mọi game/skin Night Pass phải qua `scripts/cozygame/check-skins.js`** (bản nhanh nằm trong check.js; chạy đủ: `node scripts/cozygame/check-skins.js`, hoặc `check-skins.js <id>`; `--shots=<thư mục>` để chụp ảnh).
@@ -215,7 +216,7 @@ Người dùng báo: "game chọn độ khó nhớ đổi theme theo để dễ 
 | Qua Sông, Tháp Vòng Màu, Vẽ Chữ Quái Vật, Tên Lửa Của Bé, Bé Nói Đúng Không, Bố Mẹ 5 Giây, Đoán Tuổi Nào, Nhảy Theo Số, Con Vật Ăn Số | `.lvs > button.on` (Pop) | 3 | đã |
 | Bé Đấu Bố Mẹ | `.lvs > button.on` | 4 (🌱🌿🌳🔥) | đã |
 | Gà Mẹ Bắn Trứng, Chở Hàng Kiểu Việt | `#lvs > .lv.on` + `NPDIF={base:0}` | 3 | đã |
-| Đập Deadline | `#lvs > .lv.on` (Dễ/Thường/Khó/Sếp nổi giận; Dễ/Khó/Sếp thuộc Night Pass; state có `diff`) | 4 | đã |
+| Đập Deadline | `#lvs > .lv.on` (Dễ/Thường/Khó/Sếp nổi giận; mọi mức đều miễn phí; state có `diff`) | 4 | đã |
 | Cánh Nhỏ Phiêu Lưu | `#diffs > .dif.on` (+ `data-diff` đổi tông nền; state có `diff`, thử thách hằng ngày luôn "Thường") | 3 | đã (bảng chung) |
 | Mê Cung Truyền Tay | ô số `#szI` (5–15) → bậc 5/8/11/14 | 4 | đã |
 | Làng Của Bé, Chim Bay Học Vui | cấp tự tăng theo tiến độ, không có bộ chọn | — | không áp dụng |

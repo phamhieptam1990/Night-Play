@@ -25,7 +25,7 @@ module.exports = {
       hint3: "Phòng họp mở: hai màn hình, sếp chọn một màn để nhìn. Chạm từng màn để lén chơi hoặc về làm; nút 💼 đưa cả hai về làm việc. Mục tiêu {n} điểm!",
       end: "Hết giờ làm!", win: "Qua ca an toàn! 🎉", fired: "Bị mời lên phòng!", endS: "Bạn đạt {n} điểm", rt: ["Nhân viên mới", "Lén lút", "Cáo già", "Bậc thầy né sếp", "Huyền thoại văn phòng"],
       tx: "🕶️ Sếp Đi Ngang · {t}\nMình được {n} điểm!\n{l}", ask: "Bạn lén chơi mà không bị sếp bắt được không?",
-      lockP: "Loại Đua giờ, Sếp kép, Phòng họp mở và 3 giao diện (Quán Cà Phê, Tàu Vũ Trụ, Văn Phòng Pixel) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
+      lockP: "Giao diện (Quán Cà Phê, Tàu Vũ Trụ, Văn Phòng Pixel) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
       chP: "Bạn bè được {s} điểm với đúng lịch sếp này. Bạn lén giỏi hơn không?", rankHint: "Chơi “Thử thách hôm nay” để lên bảng điểm nhé!",
       tut: "Chạm màn hình để lén chơi. Nghe bước chân sếp thì chạm lại để về làm việc kịp!", goal: "Mục tiêu {n}", work: "Làm việc", cough: "Khụ khụ!", scoldT: "Làm việc đi!", caughtT: "Bị bắt gặp!", nearT: "Suýt soát!",
       sk: { basic: ["Văn Phòng Xanh", "Blue office"], cafe: ["Quán Cà Phê", "Coffee shop"], ufo: ["Tàu Vũ Trụ", "Spaceship"], pixel: ["Văn Phòng Pixel", "Pixel office"] } },
@@ -37,7 +37,7 @@ module.exports = {
       hint3: "Open office: two screens, and the boss picks one to look at. Tap each screen to slack or work; the 💼 button sends both back to work. Target {n} points!",
       end: "Shift over!", win: "Safe shift! 🎉", fired: "Called into the office!", endS: "You scored {n}", rt: ["New hire", "Sneaky", "Old fox", "Boss-dodging master", "Office legend"],
       tx: "🕶️ Boss Walking By · {t}\nI scored {n}!\n{l}", ask: "Can you slack off without getting caught?",
-      lockP: "Time race, Twin bosses, Open office and 3 themes (Coffee shop, Spaceship, Pixel office) are for Night Pass. Try one round a day or unlock everything.",
+      lockP: "Themes (Coffee shop, Spaceship, Pixel office) are for Night Pass. Try one round a day or unlock everything.",
       chP: "A friend scored {s} on this exact boss schedule. Can you slack better?", rankHint: "Play “Today's challenge” to make the leaderboard!",
       tut: "Tap the screen to slack off. When you hear the boss's footsteps, tap again to get back to work in time!", goal: "Target {n}", work: "Work", cough: "Ahem!", scoldT: "Back to work!", caughtT: "Caught!", nearT: "Phew!",
       sk: { basic: ["Blue office", "Blue office"], cafe: ["Coffee shop", "Coffee shop"], ufo: ["Spaceship", "Spaceship"], pixel: ["Pixel office", "Pixel office"] } }

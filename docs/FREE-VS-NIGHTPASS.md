@@ -4,11 +4,17 @@ Nguồn sự thật cho mọi chữ công khai nói về "bản miễn phí" và
 
 Khi đổi sản phẩm (thêm khoá/mở khoá), cập nhật file này TRƯỚC, rồi sửa chữ công khai cho khớp.
 
+## 0. QUYẾT ĐỊNH CỦA CHỦ SITE (2026-12-15, ghi đè các mục dưới nếu mâu thuẫn)
+
+- Night Pass CHỈ khoá GIAO DIỆN (skin: bố cục, nhân vật, hiệu ứng, vật liệu riêng của từng game). MỌI thứ khác trong game (loại chơi, chế độ, độ khó, gói câu hỏi, công thức, thử thách ngày...) MỞ MIỄN PHÍ cho mọi người, ở cả Pop Play lẫn Night Play (Cozy).
+- Giữ nguyên các thứ cá nhân hoá ngoài game của Night Pass: font chữ, màu nền gradient, hiệu ứng, huy hiệu 👑 trên bảng xếp hạng, dùng thử `NPTrial` (1 lượt/ngày/game, nay là thử giao diện).
+- Các bảng dưới (mục 2, 3.1, 4) là TRẠNG THÁI TRƯỚC quyết định: những dòng "loại chơi/chế độ/độ khó/gói" ở cột Night Pass nay là miễn phí; việc đổi mã do agent khác làm (xem docs/PLAN-LOAI-CHOI-MIEN-PHI.md). Chữ công khai đã khớp quyết định này.
+
 ## 1. Kết luận ngắn
 
 - KHÔNG có giới hạn "3 game" hay "30 phút/ngày" ở bản Free. Cả 32 game (Pop Play 12 + Night Play 20) đều chơi được ngay, không giới hạn thời gian. Con số "3 game / 30 phút" chỉ có trong kế hoạch kinh doanh ban đầu `flow.md` (ghi "giá giả thuyết", ví dụ game Dò mìn/Rắn/2048 không tồn tại) và đã bị chép nhầm vào subscribe.html, landing, terms.
 - Giới hạn thời gian chỉ do PHỤ HUYNH tự đặt (15/30/45/60/90/120 phút/ngày, 0 = không giới hạn): `popplay/index.html:597`, `cozyplay/index.html:605` (`TIME_OPTS`, `prefs.limit`). Miễn phí, không gắn với Night Pass.
-- Night Pass thực chất mở: (a) các CHẾ ĐỘ/loại chơi phụ, (b) GIAO DIỆN (skin) đặc biệt, (c) vài tính năng riêng của một số game (Đập Deadline, Bạn Có Hiểu Tôi Không?, Xe Cà Phê...), (d) huy hiệu 👑 trên bảng xếp hạng. Mỗi game có sẵn 1 chế độ + 1 giao diện cơ bản miễn phí.
+- Night Pass mở: (a) GIAO DIỆN (skin) riêng của từng game, (b) huy hiệu 👑 trên bảng xếp hạng và các tuỳ biến ngoài game (font chữ, màu nền, hiệu ứng). Mọi chế độ/loại chơi/độ khó/gói câu hỏi/tính năng riêng của game là MIỄN PHÍ (quyết định 2026-12-15; mục 0). Mỗi game có sẵn 1 giao diện cơ bản miễn phí.
 - Mã phần trả phí KHÔNG nằm trong file công khai: chỉ giao qua `GET /api/pro/<id>.js` khi có token còn hạn (hoặc vé chơi hộ 24 giờ, hoặc dùng thử 1 lượt/ngày). `server/app.js:850-1062`.
 
 ## 2. Cơ chế khoá
@@ -16,7 +22,7 @@ Khi đổi sản phẩm (thêm khoá/mở khoá), cập nhật file này TRƯỚ
 | Thành phần | Free | Night Pass | Dẫn chứng |
 |---|---|---|---|
 | Mã chế độ/skin | Không tải | Tải `/api/pro/<id>.js`, chạy `main(PF)` | `server/app.js:1018-1066`, `scripts/cozygame/tpl.html:213-221` |
-| Loại chơi (types) | chỉ loại số 0 (`PF.types = TYPES.map((_,i)=>i===0)`) | tất cả | `tpl.html:142-144` (game Cozy sinh tự động) |
+| Loại chơi (types) | (trạng thái cũ: chỉ loại số 0; theo quyết định 2026-12-15: TẤT CẢ miễn phí) | tất cả | `tpl.html:142-144` (game Cozy sinh tự động) |
 | Giao diện | `basic` | thêm 4 skin (hoặc 4 skin mỗi loại) | `server/pro/*.js` (đã chạy kiểm: bảng mục 3) |
 | Dùng thử | 1 lượt/ngày/game/IP (`trial_used` HTTP 429) | không cần | `server/app.js:873,885,897,909,921,1036,1060` |
 | Vé chơi hộ | người có Pass cấp vé 24 giờ cho bạn chơi tiếp đúng chế độ trả phí | | `server/app.js:861-868` |
@@ -27,6 +33,8 @@ Khi đổi sản phẩm (thêm khoá/mở khoá), cập nhật file này TRƯỚ
 Cách đọc: "Free" = chơi được ngay không có Pass (đã xác nhận bằng Chrome: các nút khác có 🔒 và bấm vào hiện hộp mời Night Pass/dùng thử). "Pass" = phần mở thêm. "Thử thách hôm nay/đề hôm nay" (daily), "Chơi ngẫu nhiên", khoe điểm, thách đấu, chơi hộ: MIỄN PHÍ ở mọi game, trừ Đập Deadline (mục 3.1).
 
 ### 3.1 Night Play (Cozy), 20 game
+
+> Bảng này ghi trạng thái TRƯỚC 2026-12-15. Theo quyết định mới, mọi "N loại", chế độ, độ khó, bàn, gói câu hỏi, công thức, thử thách ngày ở cột Night Pass đều chuyển sang miễn phí; cột Night Pass chỉ còn các GIAO DIỆN (và huy hiệu 👑).
 
 | Game | Free | Night Pass mở thêm |
 |---|---|---|
@@ -83,7 +91,7 @@ Không nêu một con số tổng giao diện (như "20 skin") trên trang công
 |---|---|---|
 | "Free: 3 game, 30 phút/ngày, chế độ Cổ điển" (subscribe, landing VI/EN, terms mục 3) | SAI | Đã sửa (bảng mục 3 làm chuẩn) |
 | "Night Pass: Tất cả game, chơi không giới hạn thời gian" (subscribe inc1/inc2/sub, landing perks, terms 4, nhãn nút `upgrade` ở 3 cổng "Night Pass: mở tất cả game") | SAI (Free đã có tất cả game, không giới hạn thời gian) | Đã sửa |
-| "Chế độ Vô tận, Thử thách ngày, Boss, 4 độ khó" như quyền lợi chung | CHỈ ĐÚNG ở Đập Deadline | Đã chuyển thành ví dụ "Ở Đập Deadline..." |
+| "Chế độ Vô tận, Thử thách ngày, Boss, 4 độ khó" như quyền lợi chung | KHÔNG CÒN ĐÚNG (2026-12-15: chế độ/độ khó mở miễn phí) | Đã bỏ khỏi chữ công khai |
 | "Chủ đề, thống kê, huy hiệu: Free = Không" | SAI một phần: Free có 1 giao diện cơ bản/game, thống kê học của Chim Bay Free; chủ đề đặc biệt + thống kê Đập Deadline + huy hiệu 👑 là của Pass | Đã sửa |
 | "Hẹn giờ đi ngủ tự đặt" liệt kê như perk Night Pass | SAI: là giới hạn phút/ngày miễn phí của phụ huynh | Đã bỏ khỏi perk; đổi tên hàng bảng thành "Hẹn giờ chơi do phụ huynh đặt" (cả hai cột ✓) |
 | "Chơi cùng lúc 2–4 game" | LỆCH: điện thoại 2, máy tính bảng 3-4, máy tính 4-6 (`multi.html:250-252`) | Đã sửa thành "2 game trên điện thoại, tới 4–6 trên máy tính bảng/máy tính" |
@@ -103,7 +111,7 @@ Không nêu một con số tổng giao diện (như "20 skin") trên trang công
 ## 5. Việc cần chủ site quyết định
 
 1. Thiết bị: hoặc bật lại `DEVICE_LOCK` (xoá dòng `vars` trong `wrangler.jsonc` rồi deploy, sau khi mọi người đã khôi phục token gắn thiết bị), hoặc sửa chữ ở terms mục 1/8, landing FAQ + JSON-LD, brief, subscribe để không hứa "tối đa 3 thiết bị bị thu hồi". Cho tới lúc đó trang công khai hứa điều code chưa thực thi.
-2. Giá trị của Night Pass đang MỎNG đối với người chơi bình thường: Free đã chơi được hết 32 game, không quảng cáo, không giới hạn thời gian. Night Pass là "thêm phần": chế độ phụ + giao diện + vài tính năng riêng. Gợi ý làm rõ (không đổi sản phẩm ở lượt này):
+2. Giá trị của Night Pass đang MỎNG đối với người chơi bình thường: Free đã chơi được hết 32 game, không quảng cáo, không giới hạn thời gian. Night Pass là "thêm phần": giao diện riêng + huy hiệu + tuỳ biến (font, màu nền, hiệu ứng). Gợi ý làm rõ (không đổi sản phẩm ở lượt này):
    - Nói thẳng trên trang giá: "Game nào cũng chơi miễn phí; Night Pass là bản đẹp và đầy đủ hơn" (đã làm).
    - Dùng "ví dụ" cụ thể mỗi game ngay ở trang giá (ảnh 2-3 skin/chế độ nổi bật) thay vì liệt kê chung chung.
    - Bảng giá trị theo nhóm: Night Play (chế độ phụ + skin + tính năng riêng như Xe Cà Phê/Bạn Có Hiểu Tôi) khác với Pop Play (chỉ skin, dành cho phụ huynh).

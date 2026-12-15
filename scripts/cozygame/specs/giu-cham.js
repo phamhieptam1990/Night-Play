@@ -25,7 +25,7 @@ module.exports = {
       hint3: "Đường tối: chỉ thấy đường quanh chấm. Nhớ hướng rẽ, các chấm trắng mờ là dấu đường đã đi, đích nhấp nháy ở cuối.",
       end: "Hết lượt!", win: "Tới đích rồi! 🎉", time: "Hết giờ!", lives: "Hết mạng!", endS: "Bạn đạt {n} điểm", rt: ["Tập sự", "Tay vững", "Tay khéo", "Cao thủ", "Bậc thầy giữ chấm"],
       tx: "🟡 Giữ Chấm Trong Đường Hẹp · {t}\nMình được {n} điểm!\n{l}", ask: "Bạn giữ chấm vững hơn mình không?",
-      lockP: "Loại Đua giờ, Thành khép mở, Đường tối và 3 giao diện (Ống Thuỷ Tinh, Ray Neon, Dây Điện) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
+      lockP: "Giao diện (Ống Thuỷ Tinh, Ray Neon, Dây Điện) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
       chP: "Bạn bè được {s} điểm với đúng con đường này. Bạn giữ chấm vững hơn không?", rankHint: "Chơi “Thử thách hôm nay” để lên bảng điểm nhé!",
       tut: "Đặt ngón tay ở đâu cũng được rồi kéo — chấm đi theo. Đừng chạm thành đường nhé!", hint: "Gợi ý", redo: "Làm lại", rule: "Kéo để giữ chấm · đừng chạm thành", start: "Chạm và kéo để bắt đầu", cpt: "Điểm kiểm tra!" },
     en: { sub: "Drag your finger to guide the glowing dot along the narrow lane from the start line to the finish — never touch the walls! Put your finger anywhere: the dot follows, and your finger never hides the lane.",
@@ -36,7 +36,7 @@ module.exports = {
       hint3: "Dark lane: you only see the lane around the dot. Remember the turns — faint white dots mark where you've been, the finish blinks at the end.",
       end: "Game over!", win: "Finish line! 🎉", time: "Time's up!", lives: "Out of lives!", endS: "You scored {n}", rt: ["Rookie", "Steady hand", "Smooth hand", "Expert", "Dot master"],
       tx: "🟡 Dot in the Lane · {t}\nI scored {n}!\n{l}", ask: "Can you keep the dot steadier than me?",
-      lockP: "Time race, Closing walls, Dark lane and 3 themes (Glass tube, Neon rail, Live wire) are for Night Pass. Try one round a day or unlock everything.",
+      lockP: "Themes (Glass tube, Neon rail, Live wire) are for Night Pass. Try one round a day or unlock everything.",
       chP: "A friend scored {s} on this exact lane. Can you do better?", rankHint: "Play “Today's challenge” to make the leaderboard!",
       tut: "Put your finger anywhere and drag — the dot follows. Don't touch the walls!", hint: "Hint", redo: "Restart", rule: "Drag to guide the dot · avoid walls", start: "Touch and drag to start", cpt: "Checkpoint!" }
   },

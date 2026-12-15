@@ -25,7 +25,7 @@ module.exports = {
       hint3: "Nhiều đề: mỗi lượt sáng 2-3 ô cùng lúc, chạm đủ ô đáp án cho từng đề (thứ tự tuỳ ý) trước khi hết thanh thời gian.",
       end: "Hết lượt!", win: "Qua màn rồi! 🎉", lives: "Hết mạng!", time: "Hết giờ!", endS: "Bạn đạt {n} điểm", rt: ["Tập sự", "Nhanh tay", "Phản xạ tốt", "Cao thủ", "Bậc thầy chiều ngược"],
       tx: "🐸 Chạm Theo Chiều Ngược · {t}\nMình được {n} điểm!\n{l}", ask: "Bạn chạm ngược giỏi hơn mình không?",
-      lockP: "Loại Đua giờ, Đảo luật, Nhiều đề và 3 giao diện (Phi Hành Gia, Robot Neon, Rừng Xanh) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
+      lockP: "Giao diện (Phi Hành Gia, Robot Neon, Rừng Xanh) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
       chP: "Bạn bè được {s} điểm với đúng chuỗi đề này. Bạn chạm giỏi hơn không?", rankHint: "Chơi “Thử thách hôm nay” để lên bảng điểm nhé!",
       tut: "Ô nào sáng xanh, hãy chạm ô ĐỐI DIỆN. Đề cam ＝ thì chạm chính ô đó!" },
     en: { sub: "Whichever tile lights up, tap the OPPOSITE one! Blue cue: tap across. Orange “FLIP” cue: tap that very tile. Be quick, stay calm — a wrong or late tap costs a life!",
@@ -36,7 +36,7 @@ module.exports = {
       hint3: "Multi-cue: 2-3 tiles light up at once; tap the answer tile for each cue (any order) before the time bar runs out.",
       end: "Game over!", win: "Level cleared! 🎉", lives: "Out of lives!", time: "Time's up!", endS: "You scored {n}", rt: ["Rookie", "Quick hands", "Sharp reflexes", "Expert", "Reverse master"],
       tx: "🐸 Reverse Tap · {t}\nI scored {n}!\n{l}", ask: "Can you reverse-tap better than me?",
-      lockP: "Time race, Flip rules, Multi-cue and 3 themes (Astronaut, Neon robot, Green forest) are for Night Pass. Try one round a day or unlock everything.",
+      lockP: "Themes (Astronaut, Neon robot, Green forest) are for Night Pass. Try one round a day or unlock everything.",
       chP: "A friend scored {s} on this exact cue sequence. Can you do better?", rankHint: "Play “Today's challenge” to make the leaderboard!",
       tut: "When a tile lights up blue, tap the OPPOSITE tile. Orange ＝ means tap that very tile!" }
   },

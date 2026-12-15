@@ -25,7 +25,7 @@ module.exports = {
       hint3: "Bão chữ: cứ 25 giây các chữ thừa đổi khác. Từ cần tìm thì không đổi!",
       end: "Hết lượt!", win: "Tìm đủ từ rồi! 🎉", time: "Hết giờ!", endS: "Bạn đạt {n} điểm", rt: ["Tập sự", "Mắt tinh", "Tay nhanh", "Cao thủ", "Bậc thầy săn chữ"],
       tx: "🔤 Săn Chữ Ẩn · {t}\nMình được {n} điểm!\n{l}", ask: "Bạn tìm từ nhanh hơn mình không?",
-      lockP: "Loại Từ ẩn, Đua giờ, Bão chữ và 4 giao diện (Sở Thú, Phố Ẩm Thực, Vũ Trụ, Biển Xanh) với hình ô chữ và bộ từ riêng là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
+      lockP: "Giao diện (Sở Thú, Phố Ẩm Thực, Vũ Trụ, Biển Xanh) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
       chP: "Bạn bè được {s} điểm với đúng ô chữ này. Bạn tìm nhanh hơn không?", rankHint: "Chơi “Thử thách hôm nay” để lên bảng điểm nhé!",
       tut: "Kéo ngón tay qua hàng chữ thẳng để khoanh từ trong danh sách!", hint: "Gợi ý", sets: "{n} từ", storm: "Bão chữ! Chữ thừa đã đổi!",
       sk: { basic: ["Trở Lại Trường", "Back to school"], zoo: ["Sở Thú", "Zoo"], food: ["Phố Ẩm Thực", "Food street"], space: ["Vũ Trụ", "Outer space"], sea: ["Biển Xanh", "Deep sea"] } },
@@ -37,7 +37,7 @@ module.exports = {
       hint3: "Letter storm: every 25 seconds the spare letters change. The hidden words stay put!",
       end: "Game over!", win: "All words found! 🎉", time: "Time's up!", endS: "You scored {n}", rt: ["Rookie", "Sharp eyes", "Quick hands", "Expert", "Word master"],
       tx: "🔤 Word Hunt · {t}\nI scored {n}!\n{l}", ask: "Can you find words faster than me?",
-      lockP: "Hidden words, Time race, Letter storm and 4 themes (Zoo, Food street, Outer space, Deep sea) with their own grid shapes and word lists are for Night Pass. Try one round a day or unlock everything.",
+      lockP: "Themes (Zoo, Food street, Outer space, Deep sea) are for Night Pass. Try one round a day or unlock everything.",
       chP: "A friend scored {s} on this exact puzzle. Can you find words faster?", rankHint: "Play “Today's challenge” to make the leaderboard!",
       tut: "Drag your finger along a straight line of letters to circle a listed word!", hint: "Hint", sets: "{n} words", storm: "Letter storm! Spare letters changed!",
       sk: { basic: ["Back to school", "Back to school"], zoo: ["Zoo", "Zoo"], food: ["Food street", "Food street"], space: ["Outer space", "Outer space"], sea: ["Deep sea", "Deep sea"] } }

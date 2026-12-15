@@ -25,7 +25,7 @@ module.exports = {
       hint3: "Lỗ nhấp nháy: lỗ chỉ nuốt bóng khi đang sáng. Lỗ tắt là bóng lăn thẳng qua!",
       end: "Hết lượt!", win: "Hết bóng, giỏi lắm! 🎉", out: "Hết mạng rồi!", time: "Hết giờ!", endS: "Bạn đạt {n} điểm", rt: ["Tập sự", "Ngắm khá", "Tay thả khéo", "Cao thủ", "Bậc thầy thả bóng"],
       tx: "⚽ Thả Bóng Vào Lỗ · {t}\nMình được {n} điểm!\n{l}", ask: "Bạn thả bóng chuẩn hơn mình không?",
-      lockP: "Loại Đua giờ, Bóng xoáy, Lỗ nhấp nháy và 3 giao diện (Máy Gắp, Sân Golf, Thiên Hà) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
+      lockP: "Giao diện (Máy Gắp, Sân Golf, Thiên Hà) là của Night Pass. Dùng thử 1 ván mỗi ngày hoặc mở khoá tất cả.",
       chP: "Bạn bè được {s} điểm với đúng sân này. Bạn thả giỏi hơn không?", rankHint: "Chơi “Thử thách hôm nay” để lên bảng điểm nhé!",
       tut: "Giữ rồi kéo ngang để canh, nhả tay để thả bóng. Lỗ đang chạy nên hãy thả trước một nhịp!", rule: "Giữ để canh · Nhả để thả" },
     en: { sub: "The ball hovers above while the holes below keep moving. Hold and drag sideways to line up, release at the right moment to drop it in — chain hits for combos, tiny gold holes pay big!",
@@ -36,7 +36,7 @@ module.exports = {
       hint3: "Blinking: a hole only swallows the ball while lit. A dark hole lets the ball roll right past!",
       end: "Game over!", win: "All balls dropped, great! 🎉", out: "Out of lives!", time: "Time's up!", endS: "You scored {n}", rt: ["Rookie", "Fair aim", "Smooth dropper", "Expert", "Drop master"],
       tx: "⚽ Moving Hole Drop · {t}\nI scored {n}!\n{l}", ask: "Can you drop the ball better than me?",
-      lockP: "Time race, Windy, Blinking and 3 themes (Arcade claw, Golf course, Galaxy) are for Night Pass. Try one round a day or unlock everything.",
+      lockP: "Themes (Arcade claw, Golf course, Galaxy) are for Night Pass. Try one round a day or unlock everything.",
       chP: "A friend scored {s} on this exact course. Can you do better?", rankHint: "Play “Today's challenge” to make the leaderboard!",
       tut: "Hold and drag sideways to aim, release to drop the ball. The holes move, so drop a beat early!", rule: "Hold to aim · Release to drop" }
   },
