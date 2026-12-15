@@ -10,7 +10,7 @@
     t = 0;
   var typing = function () {
     var a = document.activeElement;
-    return !!a && !!a.matches && a.matches("input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]),textarea,[contenteditable=true]");
+    return !!a && !!a.matches && !a.closest(".m-dk") && a.matches("input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]),textarea,[contenteditable=true]");
   };
   var set = function (kb, h) {
     r.style.setProperty("--kb", kb + "px");

@@ -5,7 +5,7 @@
   var d = document;
   var field = function (e) {
     var t = e.target;
-    return t && t.matches && t.matches("input[type=text],input[type=search],input:not([type]),textarea") ? t : null;
+    return t && t.matches && t.matches("input[type=text],input[type=search],input:not([type]),textarea") && !t.closest(".m-dk") ? t : null;   /* ô trong thanh dock Từ điển: m-dict-dock.js tự lo */
   };
   var show = function (el) {
     var vv = window.visualViewport,

@@ -3,12 +3,12 @@
 .m-me-row.m-me-set:active { background: none; }
 .m-me-set .m-me-l { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .m-seg { flex: none; display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 8%, transparent); }
-.m-seg button { all: unset; box-sizing: border-box; min-width: 48px; height: 36px; padding: 0 12px; border-radius: 999px; cursor: pointer; text-align: center;
-  font: 700 14px/36px var(--font, inherit); color: var(--muted); white-space: nowrap; }
+.m-seg button { all: unset; box-sizing: border-box; min-width: 48px; height: 44px; padding: 0 12px; border-radius: 999px; cursor: pointer; text-align: center;
+  font: 700 14px/44px var(--font, inherit); color: var(--muted); white-space: nowrap; }
 .m-seg button[aria-checked="true"] { background: var(--accent); color: var(--on-accent, #fff); box-shadow: 0 2px 6px -2px var(--accent); }
 .m-seg button:focus-visible, .m-fs-step button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .m-fs-step { flex: none; display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 8%, transparent); }
-.m-fs-step button { all: unset; box-sizing: border-box; display: grid; place-items: center; width: 40px; height: 36px; border-radius: 999px; cursor: pointer;
+.m-fs-step button { all: unset; box-sizing: border-box; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; cursor: pointer;
   font: 800 13px/1 var(--font, inherit); color: var(--accent); }
 .m-fs-step button.big { font-size: 19px; }
 .m-fs-step button:disabled { opacity: .35; cursor: default; }
@@ -32,3 +32,11 @@
 /* hàng/thẻ trong sheet "Tôi": con không nhận chạm → chạm đâu cũng trúng chính <a>/<button> của hàng */
 .m-me :is(.m-me-row, .m-me-buddy) { touch-action: manipulation; }
 .m-me :is(.m-me-row, .m-me-buddy) > * { pointer-events: none; }
+/* điều khiển trong hàng cài đặt PHẢI nhận chạm (luật trên chỉ để hàng/thẻ khác; `all: unset` của nút thừa kế "none" nên phải đặt lại từng nút) */
+.m-me .m-me-set :is(.m-seg, .m-fs-step, .m-seg button, .m-fs-step button, .m-fs-step span) { pointer-events: auto; touch-action: manipulation; }
+/* cỡ chữ 115–150%: hàng xuống 2 dòng (icon + nhãn đầy đủ trên, công tắc rộng hết dưới), không cắt "…" */
+:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-me-row.m-me-set:not(.m-me-er) { flex-wrap: wrap; row-gap: 6px; padding-top: 8px; padding-bottom: 8px; }
+:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-me-set .m-me-l { white-space: normal; overflow: visible; text-overflow: clip; flex: 1 1 0; }
+:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-me-set:not(.m-me-er) > :is(.m-seg, .m-fs-step) { flex: 1 0 100%; }
+:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-me-set .m-seg button { flex: 1; min-width: 0; }
+:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-me-set .m-fs-step { justify-content: space-between; }

@@ -57,7 +57,7 @@
     t.className = "m-me-d";
     t.textContent = en ? "Wider spacing, taller lines, no italics or all-caps." : "Giãn chữ, giãn dòng, bỏ chữ nghiêng và chữ in hoa.";
     function sync() { b.setAttribute("aria-checked", String(!!window.ngRead())); }
-    b.addEventListener("click", function (e) { e.stopPropagation(); window.ngRead(!window.ngRead()); sync(); });
+    r.addEventListener("click", function () { window.ngRead(!window.ngRead()); sync(); });   /* cả hàng là vùng chạm (con có pointer-events:none), Enter/Space trên nút cũng nổi bọt lên hàng */
     window.addEventListener("ng-read", sync); sync();
     r.append(b, t); r.classList.add("m-me-er");
     return r;
@@ -70,7 +70,7 @@
     r.querySelector(".m-me-l").textContent = P.text.t;
     b.type = "button"; b.className = "pn-sw"; b.setAttribute("role", "switch"); b.setAttribute("aria-label", P.text.t); b.setAttribute("aria-checked", String(P.on()));
     t.className = "m-me-d"; t.textContent = P.text.d;
-    b.addEventListener("click", function (e) { e.stopPropagation(); P.set(!P.on()); });
+    r.addEventListener("click", function () { P.set(!P.on()); });
     r.append(b, t); return r;
   }
   window.mMeSet = function (L, IC, en) {

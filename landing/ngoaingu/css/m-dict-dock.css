@@ -17,10 +17,9 @@
   :root:root:root:root:root:root:root:root .m-fs .m-dict-view .vs-grid > .vc { max-height: calc(var(--dk-max, 100%) - 6px); }
   /* bàn phím bật: lớp mFs GIỮ phủ kín cả layout viewport (nền đặc, không co/dịch theo visualViewport → iOS không lộ trang dưới); chỉ chừa lề để nội dung nằm trong phần thấy được */
   html.m-dk-kb .m-fs:is(:has(.m-dict-host), :has(.m-dict-view)) { background-color: var(--bg); background-clip: border-box; }
-  :root:root:root:root.m-dk-kb .m-fs:is(:has(.m-dict-host), :has(.m-dict-view)) .m-fs-body { padding-top: calc(var(--m-top, 0px) + 4px + var(--dk-vvt, 0px)); padding-bottom: calc(var(--dk-h, 110px) + 14px + var(--dk-kb, 0px)); }
   html.ng-fs-open, html.ng-fs-open body { overflow: hidden; overscroll-behavior: none; }
   /* đang gõ: dock nền ĐẶC liền sát bàn phím (không thấy xuyên thẻ); JS đo lại --dk-max sau focus/rAF×2/300ms/visualViewport */
-  html.m-dk-kb .m-dk { bottom: 0; padding: 6px 12px 8px; background-color: var(--bg); }
+  html.m-dk-kb .m-dk { top: 0; bottom: auto; transform: translateY(calc(var(--dk-vvt, 0px) + var(--dk-vvh, 100vh) - 100%)); padding: 6px 12px 8px; background-color: var(--bg); }   /* bám đáy visual viewport */
   html.m-dk-kb .m-dk .m-dk-acts { display: none; }   /* đang gõ: chỉ giữ ô nhập sát bàn phím, hàng 🔊 ♡ ⋯ + ‹ 1/N › ẩn (hiện lại khi đóng bàn phím) */
   html.m-dk-kb-tp .m-dk { display: none; }   /* gõ ô dịch đoạn: thanh tra từ không nổi lên đè kết quả */
   /* ô tìm: ‹ · ô nhập · ✕ · 🎤 · 🌐; nút Tra (🔍) bỏ vì Enter / gợi ý đã tra */

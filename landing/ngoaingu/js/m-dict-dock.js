@@ -22,26 +22,24 @@ function vvSync() {
   const v = window.visualViewport;
   if (vvOn || !v) return;
   vvOn = true;
-  let pk = -99, ph = -99, pt = -99, kbT = 0, kbOn = null, tpOn = null, raf = 0;
-  const f = () => {   /* chỉ ghi biến khi giá trị đổi >= 2px: dock không rung theo từng sự kiện iOS */
+  if (/[?&]kbdbg=1/.test(location.search)) import("./kbd-debug.js");
+  let kbOn = null, tpOn = null, raf = 0;
+  /* ĐỒNG BỘ, không ngưỡng/debounce: dock bám visual viewport trực tiếp (CSS: top:0 + translateY(vvt+vvh-100%)) → iOS pan hay không đều sát đáy phần nhìn thấy */
+  const f = () => {
     const kb = Math.max(0, Math.round(innerHeight - v.height - v.offsetTop)), vh = Math.round(v.height), vt = Math.round(v.offsetTop);
-    if (Math.abs(kb - pk) >= 2) { pk = kb; de.style.setProperty("--dk-kb", kb + "px"); }
-    if (Math.abs(vh - ph) >= 2) { ph = vh; de.style.setProperty("--dk-vvh", vh + "px"); }
-    if (Math.abs(vt - pt) >= 2) { pt = vt; de.style.setProperty("--dk-vvt", vt + "px"); }
-    const fa = d.activeElement, typing = !!fa && !!fa.closest && !!fa.closest(".m-dk") && fa.matches("input, textarea") && v.height < 500;   /* Android: bàn phím co cả layout viewport → kb=0 nhưng màn thấp */
-    const on = pk > 80 || typing;
-    if (on !== kbOn) {   /* debounce ~100ms: bật/tắt lớp không chớp */
-      kbOn = on; clearTimeout(kbT);
-      kbT = setTimeout(() => { de.classList.toggle("m-dk-kb", kbOn); window.dispatchEvent(new Event("resize")); }, 100);   /* resize: deck-pager đo --dk-max một lần khi đã ổn định */
-    }
+    de.style.setProperty("--dk-kb", kb + "px"); de.style.setProperty("--dk-vvh", vh + "px"); de.style.setProperty("--dk-vvt", vt + "px");
+    const fa = d.activeElement, typing = !!fa && !!fa.closest && !!fa.closest(".m-dk") && fa.matches("input, textarea");   /* bật theo focus: định vị bám vv đúng cả khi kb≈0 (iOS pan) */
+    const on = kb > 80 || typing;
+    if (on !== kbOn) { kbOn = on; de.classList.toggle("m-dk-kb", on); }
     /* đang gõ ô dịch đoạn (.tp): ẩn thanh tra kẻo nó nổi lên đè kết quả dịch */
-    const tp = pk > 80 && !!fa && !!fa.closest && !!fa.closest(".tp") && !fa.closest(".m-dk");
+    const tp = kb > 80 && !!fa && !!fa.closest && !!fa.closest(".tp") && !fa.closest(".m-dk");
     if (tp !== tpOn) { tpOn = tp; de.classList.toggle("m-dk-kb-tp", tp); }
-    if (on && (scrollY || d.scrollingElement.scrollTop)) window.scrollTo(0, 0);   /* iOS tự cuộn trang khi focus: giữ trang đứng yên */
   };
-  const g = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; f(); }); };
-  v.addEventListener("resize", g); v.addEventListener("scroll", g); f();
-  d.addEventListener("focusin", () => { g(); setTimeout(g, 300); }); d.addEventListener("focusout", () => { setTimeout(g, 0); setTimeout(g, 300); });
+  const g = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; f(); }); };   /* g: chỉ cho focus/blur; vv resize/scroll gọi f thẳng */
+  v.addEventListener("resize", f); v.addEventListener("scroll", f); f();
+  d.addEventListener("focusin", (e) => {
+    g(); setTimeout(g, 300);
+  }); d.addEventListener("focusout", () => { setTimeout(g, 0); setTimeout(g, 300); });
 };
 /* o: { ui, box (khối chứa ô tìm), inp, view, S, run(q), close(), page, filterBtn?, mount? }  → { dock, pgMount, sync } */
 export function makeDock(o) {
@@ -129,7 +127,7 @@ export function makeDock(o) {
   }, { passive: true });
   /* chiều cao thanh đáy → biến CSS để chừa chỗ cho nội dung */
   let lastH = -1;
-  const setH = () => { const h = Math.round(dock.offsetHeight); if (h === lastH) return; lastH = h; de.style.setProperty("--dk-h", h + "px"); window.dispatchEvent(new Event("resize")); };   /* resize: deck-pager đo lại vùng thẻ (--dk-max) */
+  const setH = () => { if (de.classList.contains("m-dk-kb")) return; const h = Math.round(dock.offsetHeight); if (h === lastH) return;   /* bàn phím mở: không đo (hàng acts ẩn) → layout đứng yên */ lastH = h; de.style.setProperty("--dk-h", h + "px"); window.dispatchEvent(new Event("resize")); };   /* resize: deck-pager đo lại vùng thẻ (--dk-max) */
   if (window.ResizeObserver) new ResizeObserver(setH).observe(dock); else setH();
   sync(); paintRec();
   return { dock, pgMount, sync, paintRec };

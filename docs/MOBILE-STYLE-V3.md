@@ -113,6 +113,7 @@ Chi tiết + lý do: docs/PLAN-NGOAINGU-INCLUSIVE.md, công cụ đo: `node scri
 
 ## 7. Thẻ từ / Từ điển / slide — luật bất biến (user đã chốt, 2026-12-15)
 Sửa lỗi này hay làm hỏng điều kia (vd sửa thẻ bị che ⇒ pager Từ điển nhảy lên đầu). Mọi sửa đụng thẻ từ, `.vs-view`, `.m-dict-view`, slide pager, hàng nút đáy, dock tra từ PHẢI giữ đủ 8 điều dưới, kiểm bằng `scripts/ngoaingu/check-card-layout.js` (2 viewport × 2 theme × cỡ chữ 100/150%, các màn Tra từ, Slide chủ đề, Danh sách, bản EN) ra "✓ tất cả đạt" trước khi báo xong/deploy. Thêm luật mới user chốt ⇒ thêm vào đây VÀ vào script.
+Sửa sheet "Tôi" / menu linh vật / hàng Cài đặt (m-me-set.css, m-me-set.js) PHẢI chạy `scripts/ngoaingu/check-me-settings.js` (nút nhận chạm, tap thật đổi giá trị, nhãn không cắt, vùng chạm ≥44px; tối/sáng × 100–150%) ra "✓ tất cả đạt".
 1. **Hàng một tay ở đáy**: 🔊 ♡ ⋯ + pager "‹ n/N ›" cùng MỘT hàng, ngay trên ô tìm/thanh đáy (vùng ngón cái). Pager không bao giờ ở đầu màn.
 2. **Hàng nút đứng yên**: chuyển thẻ cao/thấp khác nhau, y hàng nút không đổi (fixed).
 3. **Thẻ không cuộn trong**: thẻ giãn theo chữ; chỉ có MỘT vùng cuộn (trang/`.m-fs-body`/khung slide), không khung lồng có height + overflow:hidden cắt thẻ.
