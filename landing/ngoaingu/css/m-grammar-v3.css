@@ -2,17 +2,18 @@
    Bỏ tiêu đề + đoạn giới thiệu (thanh trên đã có tên màn); 🌐 + bộ đếm ‹ 1/7 › lên thanh trên (js/vocab/deck-pager.js).
    Mỗi thì một thẻ vuốt ngang, vừa 1 màn: tên thì · công thức 3 dòng có nhãn ＋ − ？ · Dùng khi · chip từ tín hiệu · ví dụ nghe được · lỗi hay gặp · Luyện tập. */
 @media (max-width: 600px) {
-  :root:root .m-fs .m-fs-body:has(.gr-grid) { overflow: hidden; display: flex; flex-direction: column; padding-bottom: 0; }
-  :root:root:root .m-fs .vs-view:has(> .gr-grid) { flex: 1; min-height: 0; display: flex; flex-direction: column; margin: 0; padding: 0; }
+  :root:root .m-fs .m-fs-body:has(.gr-grid) { overflow-x: hidden; overflow-y: auto; }   /* một vùng cuộn duy nhất: thân màn; thẻ giãn theo nội dung */
+  :root:root:root .m-fs .vs-view:has(> .gr-grid) { margin: 0; padding: 0; }
   :root:root:root .m-fs .vs-view:has(> .gr-grid) > h3, :root:root:root .m-fs .vs-view:has(> .gr-grid) > .vs-sub { display: none; }
+  :root:root:root .m-fs .m-fs-body:has(.gr-grid) > .m-dict-pg:not([hidden]) { position: sticky; bottom: 8px; z-index: 3; }   /* bộ đếm ‹ 1/7 › luôn ở đáy vùng cuộn (hàng một tay) */
   .m-fs-bar .m-deck-lang { display: contents; }
   .m-fs-bar .m-deck-lang .vt-tab { display: none; }
   .m-fs-bar .m-deck-lang .m-lang-btn { position: static; flex: none; width: 40px; height: 40px; margin: 0 4px 0 0; }
   /* băng thẻ */
-  :root:root:root:root .m-fs .gr-grid { flex: 1; min-height: 0; display: flex; gap: 10px; align-items: flex-start; width: auto; margin: 0 -16px; padding: 2px 16px 12px;
+  :root:root:root:root .m-fs .gr-grid { flex: none; display: flex; gap: 10px; align-items: flex-start; width: auto; margin: 0 -16px; padding: 2px 16px 12px;
     overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding: 0 16px; overscroll-behavior-x: contain; scrollbar-width: none; grid-template-columns: none; }
   .m-fs .gr-grid::-webkit-scrollbar { display: none; }
-  :root:root:root:root .m-fs .gr-card { flex: 0 0 calc(100% - 24px); box-sizing: border-box; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; margin: 0;
+  :root:root:root:root .m-fs .gr-card { flex: 0 0 calc(100% - 24px); box-sizing: border-box; max-height: none; overflow: visible; margin: 0;
     scroll-snap-align: start; scroll-snap-stop: always; display: flex; flex-direction: column; gap: 12px; padding: 18px 18px 16px; border-radius: 24px;
     background: var(--panel); border: 1px solid var(--line); border-left: 1px solid var(--line);
     box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 12px 32px -12px color-mix(in srgb, var(--accent) 35%, transparent); }

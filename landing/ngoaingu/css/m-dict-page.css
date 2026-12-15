@@ -31,4 +31,6 @@
 /* "Theo nghĩa" cùng hàng với tab Danh sách/Chỉ từ (bên phải), không chiếm hàng riêng */
 @media (max-width: 600px) {
   :root:root:root:root:root:root:root:root .m-fs .m-dict-view .vs-head:has(.vr-tag):has(~ .cl-vbar) { position: absolute; top: 15px; right: 0; margin: 0; z-index: 1; pointer-events: none; }
+  /* chữ lớn: hết chỗ cạnh tab → ẩn nhãn (không đè tab) */
+  :root:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .m-dict-view .vs-head:has(.vr-tag):has(~ .cl-vbar) { display: none; }
 }
