@@ -10,7 +10,7 @@ export function initFsDetail(C) {
     l.rel = "stylesheet"; l.href = new URL("../../css/m-slide-top-row.css", import.meta.url).href; l.dataset.slideTopRow = "";
     document.head.append(l);
   }
-  let prog = false, dk = null;
+  let prog = false, dk = null, dictPg = null;   /* dictPg: hàm wire() của deckPager (bộ đếm ‹ 1/N › vào hàng đáy của dock) */
   /* 1 tay: ô tra của trang xuống đáy màn (js/m-dict-dock.js), kết quả có hàng thao tác 🔊 ♥ ‹ 1/N › ngay trên ô tra */
   const host = inp && inp.closest(".vp-search");
   if (host && matchMedia("(max-width: 600px)").matches) {
@@ -18,6 +18,7 @@ export function initFsDetail(C) {
       dk = makeDock({ ui, box: inp.closest(".vs-box"), mount: host, inp, view, S, run: C.run, page: true, close: () => window.mFs && mFs.isOpen() && mFs.close() });
       document.body.append(dk.dock);
       document.documentElement.classList.add("m-dk-page");
+      if (dictPg) dictPg(dk.pgMount);   /* kết quả ?q= tới trước khi dock nạp xong → bộ đếm đang nằm trong view: dời xuống dock */
     }).catch(() => {});
   }
   const detail = () => {
@@ -56,7 +57,6 @@ export function initFsDetail(C) {
   }
   new MutationObserver(() => requestAnimationFrame(syncCnt)).observe(view, { childList: true, subtree: true, characterData: true });
   /* kết quả tra NGAY trong trang (ô "Tra một từ"): cùng kiểu thẻ + băng vuốt ngang của Tra từ điển (css/m-dict-v3.css, deck-pager.js) */
-  let dictPg = null;
   new MutationObserver(() => {
     const on = !!S.q && !!view.querySelector(":scope > .vs-grid > .vc");
     view.classList.toggle("m-dict-view", on);

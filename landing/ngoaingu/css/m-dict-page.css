@@ -28,3 +28,7 @@
   :root:root:root:root:root:root:root .m-fs .m-dict-view .vr-tag { display: inline-block; font-size: 12px; line-height: 1.2; padding: 3px 10px; border-radius: 999px; color: var(--muted); border: 1px solid var(--line, currentColor); background: transparent; }
   :root:root:root:root:root:root:root .m-fs .m-dict-view > .vr-hint { display: none; }
 }
+/* "Theo nghĩa" cùng hàng với tab Danh sách/Chỉ từ (bên phải), không chiếm hàng riêng */
+@media (max-width: 600px) {
+  :root:root:root:root:root:root:root:root .m-fs .m-dict-view .vs-head:has(.vr-tag):has(~ .cl-vbar) { position: absolute; top: 15px; right: 0; margin: 0; z-index: 1; pointer-events: none; }
+}

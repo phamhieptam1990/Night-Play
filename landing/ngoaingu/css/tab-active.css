@@ -8,4 +8,4 @@
   transform: none;
 }
 /* giao diện tối: nền nhấn sáng nên chữ tối mới đọc được */
-html[data-theme="dark"]:root:root:root :is(.vt-tab.on, .vt-segb.on, .ng-tab.on) { color: #12141f; }
+html[data-theme="dark"]:root:root:root :is(.vt-tab.on, .vt-segb.on, .ng-tab.on, .vs-chip.on, .vs-tab.on) { color: #12141f !important; } /* !important: dark.css ép chữ trắng !important cho mọi [aria-pressed]/.on */

@@ -3,6 +3,7 @@
 Áp cho mọi trang/khu trên điện thoại (Ngoại Ngữ trước, các khu khác khi làm lại). Đọc TRƯỚC khi sửa giao diện ≤600px; kiểm từng dòng trước khi báo xong.
 Chi tiết kỹ thuật + API component: docs/AUDIT-NGOAINGU-MOBILE.md (§4–§14).
 **Cách LÀM một màn đúng phong cách hiện tại (quy trình, nạp CSS, số đo, thành phần mẫu, bài học): [MOBILE-STYLE-V3.md](MOBILE-STYLE-V3.md) — đọc cùng tệp này.**
+**Thẻ từ / Từ điển / slide: 8 luật bất biến ở MOBILE-STYLE-V3.md §7, chạy `scripts/ngoaingu/check-card-layout.js` trước khi báo xong.**
 
 ## 1. Chiều dọc là thứ quý nhất
 1. Điện thoại có thanh địa chỉ + thanh công cụ trình duyệt: vùng nhìn THẬT chỉ ~375×553 (iPhone SE Safari), 390×664 (iPhone 14), 360×600 (Android).

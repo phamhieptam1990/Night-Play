@@ -110,3 +110,15 @@ Chi tiết + lý do: docs/PLAN-NGOAINGU-INCLUSIVE.md, công cụ đo: `node scri
   8. Kiểm tay bằng puppeteer TRƯỚC khi báo xong, đặt cỡ bằng `localStorage ng-rp-fs` = 1 và 4 (đúng cơ chế người dùng, có `data-ng-fs`), 375×553: MỞ từng trang con/popup/menu/thẻ, cuộn tới đáy, xem ảnh. Đo: chữ ≥1.35×, không tràn ngang, không bị thanh che, lề ≤16px, nút ≥44px. Công cụ đo lúc tải trang (check-inclusive, check-mobile-layout) KHÔNG đủ.
   9. Sửa xong một chỗ phải mở lại MỌI màn dùng chung lớp/tệp CSS vừa đổi (vd thẻ từ: danh sách chủ đề + thẻ trượt + Tra từ + hàng Ôn thẻ/Ôn nhanh) ở fs 1 + 4 và xem ảnh — đưa một phần tử lên/xuống hay đổi grid thường làm vỡ màn bên cạnh.
 - **Chuyển động**: tôn trọng `prefers-reduced-motion`. **Chữ dễ đọc**: công tắc trong Cài đặt (`html[data-ng-read]`), thân chữ ≥15px, giãn dòng ≥1.4.
+
+## 7. Thẻ từ / Từ điển / slide — luật bất biến (user đã chốt, 2026-12-15)
+Sửa lỗi này hay làm hỏng điều kia (vd sửa thẻ bị che ⇒ pager Từ điển nhảy lên đầu). Mọi sửa đụng thẻ từ, `.vs-view`, `.m-dict-view`, slide pager, hàng nút đáy, dock tra từ PHẢI giữ đủ 8 điều dưới, kiểm bằng `scripts/ngoaingu/check-card-layout.js` (2 viewport × 2 theme × cỡ chữ 100/150%, các màn Tra từ, Slide chủ đề, Danh sách, bản EN) ra "✓ tất cả đạt" trước khi báo xong/deploy. Thêm luật mới user chốt ⇒ thêm vào đây VÀ vào script.
+1. **Hàng một tay ở đáy**: 🔊 ♡ ⋯ + pager "‹ n/N ›" cùng MỘT hàng, ngay trên ô tìm/thanh đáy (vùng ngón cái). Pager không bao giờ ở đầu màn.
+2. **Hàng nút đứng yên**: chuyển thẻ cao/thấp khác nhau, y hàng nút không đổi (fixed).
+3. **Thẻ không cuộn trong**: thẻ giãn theo chữ; chỉ có MỘT vùng cuộn (trang/`.m-fs-body`/khung slide), không khung lồng có height + overflow:hidden cắt thẻ.
+4. **Không gì che thẻ**: không lớp nền/fade/dock/padding trống đè lên phần thẻ đang hiện.
+5. **Cuộn tới cuối thấy trọn** ô JA/KO của thẻ cuối, sát trên hàng nút (khoảng trống ≤40px); padding-bottom chỉ chừa khi màn đó THẬT có hàng nút fixed.
+6. **Nút đầu thẻ không tràn** với từ dài (vegetable…): nằm trong khung thẻ.
+7. **Không cuộn ngang**.
+8. **Nhãn phụ** ("Theo nghĩa"…) không chiếm hàng riêng: chung hàng với tab Danh sách/Chỉ từ. Câu giải thích dài ẩn trên mobile.
+Thêm: thẻ ôm nội dung (không chiều cao cố định); nút phụ vào menu ⋯; bàn phím mở thì dock không nhảy, "Đi" ẩn bàn phím. Mô phỏng không bắt hết lỗi iOS: chỉ coi là xong khi user xác nhận trên iPhone thật.

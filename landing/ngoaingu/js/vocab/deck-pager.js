@@ -40,7 +40,8 @@ export function deckPager(view, o) {
   }
   window.addEventListener("resize", () => fitH());
   const ro = window.ResizeObserver ? new ResizeObserver(() => fitH()) : null;
-  function wire() {
+  function wire(mount) {
+    if (mount instanceof Element) o.mount = mount;   /* mount tới muộn (dock nạp async) */
     if (!mq.matches) return;
     const fs = view.closest(".m-fs"), bar = fs && fs.querySelector(".m-fs-bar");
     if (!bar) return;
@@ -66,7 +67,7 @@ export function deckPager(view, o) {
     g.addEventListener("scroll", () => raf || (raf = requestAnimationFrame(() => ((raf = 0), upd()))), { passive: true });
     upd();
   }
-  new MutationObserver(wire).observe(view, { childList: true });
+  new MutationObserver(() => wire()).observe(view, { childList: true });
   wire();
   return wire;
 }
