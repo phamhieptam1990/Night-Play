@@ -1,10 +1,16 @@
-/* Màn một ngày của Lộ trình trên mobile (≤600px): thanh 5 bước dính trên cùng — ô icon màu theo bước (cùng màu danh sách "Hôm nay"),
-   ✓ khi xong, ô đang đọc được tô; bấm = cuộn tới thẻ bước đó. Tự gắn khi .pl-day xuất hiện (kể cả trong mFs). Kiểu: css/m-plan-v3.css. */
+/* Màn một ngày của Lộ trình trên mobile (≤600px): thanh 5 bước dạng viên thuốc (giống thanh slide của Từ điển) nằm CHUNG HÀNG với nút "Hoàn thành"
+   ở đáy (trong .pl-fin) — ✓ khi xong, ô đang đọc được tô màu nhấn; bấm = cuộn tới thẻ bước đó. Tự gắn khi .pl-day xuất hiện (kể cả trong mFs);
+   .pl-fin bị dựng lại sau mỗi lần đánh dấu bước nên nav được gắn lại vào .pl-fin mới. Kiểu: css/m-plan-day-v3.css. */
 (() => {
   const mq = matchMedia("(max-width: 600px)"), KEYS = ["s", "b", "f", "r", "k"];
   const scroller = (el) => { for (let a = el.parentElement; a; a = a.parentElement) if (/(auto|scroll)/.test(getComputedStyle(a).overflowY)) return a; return document.scrollingElement; };
+  /* nav nằm trong .pl-fin (cùng hàng nút Hoàn thành); chưa có .pl-fin thì để tạm đầu màn */
+  function dock(day) {
+    const nav = day._pdNav, fin = day.querySelector(".pl-fin");
+    if (fin) { if (nav.parentNode !== fin) fin.prepend(nav); } else if (nav.parentNode !== day) day.prepend(nav);
+  }
   function build(day) {
-    if (day.querySelector(":scope > .pd-nav")) return;
+    if (day._pdNav) { dock(day); return; }
     const nav = document.createElement("nav"), cards = KEYS.map((k) => day.querySelector('[data-step="' + k + '"]'));
     nav.className = "pd-nav";
     nav.setAttribute("aria-label", document.documentElement.lang === "en" ? "Steps" : "Các bước");
@@ -19,9 +25,10 @@
       b.onclick = () => c.scrollIntoView({ behavior: "smooth", block: "start" });
       nav.appendChild(b);
     });
-    day.prepend(nav);
+    day._pdNav = nav;
+    dock(day);
     const sync = () => {
-      const top = nav.getBoundingClientRect().bottom + 8;
+      const top = scroller(day).getBoundingClientRect().top + 8;
       let cur = 0;
       cards.forEach((c, i) => { if (c && c.getBoundingClientRect().top <= top + 40) cur = i; });
       [...nav.children].forEach((b, i) => {

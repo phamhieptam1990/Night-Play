@@ -4,22 +4,23 @@
   :root:root:root:root:root body.planpg .pl-day { --pd-soft: color-mix(in srgb, var(--accent) 10%, var(--panel)); display: flex; flex-direction: column; gap: 12px; padding: 0 12px 16px; }
   :root:root:root:root:root body.planpg .pl-day > .pl-hero { display: none; }
 
-  /* thanh 5 bước */
-  :root:root:root:root:root body.planpg .pd-nav { position: sticky; top: -12px; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 4px;
-    margin: 0 -12px; padding: 6px 18px; background: var(--bg); box-shadow: 0 1px 0 var(--line); }
-  :root:root:root:root:root body.planpg .pd-nav::before { content: ""; position: absolute; left: 40px; right: 40px; top: 50%; height: 2px; background: var(--line); z-index: -1; }
-  body.planpg .pd-b { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; }
+  /* thanh 5 bước: viên thuốc giống thanh slide của Từ điển (css/slide-pager.css), nằm CHUNG HÀNG với nút Hoàn thành ở đáy (day-nav.js gắn vào .pl-fin) */
+  :root:root:root:root:root body.planpg .pd-nav { position: relative; flex: none; display: inline-flex; align-items: center; gap: 2px; box-sizing: border-box; height: 52px; margin: 0; padding: 4px;
+    border-radius: 99px; background: color-mix(in srgb, var(--accent) 12%, var(--panel)); border: 1px solid color-mix(in srgb, var(--accent) 16%, transparent); box-shadow: none; }
+  body.planpg .pd-b { display: grid; place-items: center; width: 40px; height: 44px; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; }
   body.planpg .pd-b span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  body.planpg .pd-b i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; font: normal 800 14px/1 Inter, system-ui, sans-serif;
-    color: #fff; background: #b0540a; box-shadow: 0 0 0 3px var(--bg); transition: transform .15s; }
-  body.planpg .pdk-b i { background: #1f6fd1; } body.planpg .pdk-f i { background: #08805a; } body.planpg .pdk-r i { background: #c81e6c; } body.planpg .pdk-k i { background: #7440e0; }
-  body.planpg .pd-b:not(.ok):not(.cur) i { background: var(--panel); color: var(--muted); box-shadow: 0 0 0 3px var(--bg), inset 0 0 0 1.5px var(--line); }
-  body.planpg .pd-b.cur i { transform: scale(1.15); box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--accent); }
+  body.planpg .pd-b i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; font: normal 800 15px/1 Inter, system-ui, sans-serif;
+    color: var(--muted); background: none; box-shadow: none; transition: transform .15s; }
+  body.planpg .pd-b.ok i { color: #fff; background: #08805a; }
+  body.planpg .pd-b.cur i { color: var(--on-accent, #fff); background: var(--accent); }
+  body.planpg .pd-b.cur.ok i { background: #08805a; box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px var(--accent); }
+  body.planpg .pd-b:active i { transform: scale(.94); }
+  body.planpg .pd-b:focus-visible i { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   /* thẻ bước */
   :root:root:root:root:root body.planpg .pl-day > .pl-card:not(:has(.rp-box)) { margin: 0; padding: 14px 14px 12px; border-radius: 20px; background: var(--panel); border: 1px solid var(--line);
     box-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 10px 24px -18px var(--accent); }
-  :root:root:root:root:root body.planpg .pl-day > .pl-card { margin: 0; border-radius: 20px; scroll-margin-top: 64px; }
+  :root:root:root:root:root body.planpg .pl-day > .pl-card { margin: 0; border-radius: 20px; scroll-margin-top: 8px; }
   :root:root:root:root:root body.planpg .pl-day > .pl-card:has(.rp-box) { border: 0; padding: 14px; background-color: #1b1030;
     background-image: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--pm, #d9726a) 38%, transparent), transparent 70%),
       linear-gradient(180deg, color-mix(in srgb, var(--pk, #4a1e40) 86%, #1b1030), color-mix(in srgb, var(--pk, #4a1e40) 96%, #000)); }   /* thẻ Tình huống (.rp-box) giữ nền kính tối riêng */
@@ -45,22 +46,23 @@
   :root:root:root:root:root body.planpg .pl-acts .ng-btn:not(.go) { background: var(--pd-soft); color: var(--ink); border: 0; }
   :root:root:root:root:root body.planpg .pl-acts .ng-btn .ic { display: none; }   /* 3 nút chữ ngắn vừa 1 hàng ở 360px: bỏ icon */
 
-  /* chân màn: chỉ nút Hoàn thành; danh sách "Còn thiếu" thay bằng ✓ trên thanh bước */
-  :root:root:root:root:root body.planpg .m-fs .pl-fin { bottom: -16px; margin: 0 -12px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--panel); border-top: 1px solid var(--line); box-shadow: none; }
+  /* chân màn: một hàng = viên thuốc 5 bước + nút Hoàn thành (nhãn ngắn); danh sách "Còn thiếu" thay bằng ✓ trên thanh bước. Hàng chật (cỡ chữ lớn) thì nút xuống dòng riêng */
+  :root:root:root:root:root body.planpg .m-fs .pl-fin { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; bottom: -16px; margin: 0 calc(-1 * var(--gx12, 12px)); padding: 10px var(--gx12, 12px) calc(10px + env(safe-area-inset-bottom));   /* = lề .m-fs-body 12px thật (m-card-hug.css); --gx12 chia lại theo zoom cỡ chữ lớn (m-fs-gutter.css) */
+    background: var(--panel); border-top: 1px solid var(--line); box-shadow: none; }
   :root:root:root:root:root body.planpg .m-fs .pl-fin .ng-hint { display: none; }
-  :root:root:root:root:root body.planpg .m-fs .pl-fin .pl-finb { width: 100%; min-height: 48px; margin: 0; border-radius: 16px; font-size: 15px; font-weight: 750; }
+  :root:root:root:root:root body.planpg .m-fs .pl-fin .pl-finb { flex: 1 1 112px; width: auto; min-width: 0; min-height: 52px; margin: 0; padding: 0 12px; border-radius: 99px; font-size: 16px; font-weight: 800; white-space: normal; line-height: 1.15; }
   /* nút chưa bấm được: nền nhạt, chữ mờ — !important vì m-flat.css tô nền màu nhấn cho .ng-btn.go ở giao diện tối bằng !important */
   :root:root:root:root:root body.planpg .m-fs .pl-fin .pl-finb:disabled { opacity: 1; background: color-mix(in srgb, var(--accent) 10%, var(--panel)) !important;
     color: var(--muted) !important; box-shadow: none; }
   :root:root:root:root:root body.planpg .pl-day :is(.rp-hear, .ng-ico) { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
   /* trong màn toàn màn hình: thẻ chỉ cách mép 16px (đệm của .m-fs-body), thanh bước + thanh hoàn thành tràn mép */
   :root:root:root:root:root:root body.planpg .m-fs .pl-day { padding: 0 0 16px; }
-  :root:root:root:root:root:root body.planpg .m-fs .pd-nav { margin: 0 calc(-1 * var(--m-page, 16px)); padding: 6px 22px; }
-  :root:root:root:root:root:root body.planpg .m-fs .pl-fin { margin: 0 calc(-1 * var(--m-page, 16px)); padding-left: 16px; padding-right: 16px; }
   /* hàng ≥3 nút ở cỡ chữ lớn: không ép/cắt chữ — chật thì xuống hàng (≥44px), nhãn được xuống dòng; đáp án ngữ pháp tự chia cột theo bề rộng */
   :root:root:root:root:root:root body.planpg .pl-acts { flex-wrap: wrap; }
   :root:root:root:root:root:root body.planpg .pl-acts .ng-btn { flex: 1 1 88px; height: auto; min-height: 44px; padding: 6px 8px; white-space: normal; line-height: 1.2; overflow-wrap: anywhere; }
   :root:root:root:root:root:root body.planpg .gq-o { grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); }
   :root:root:root:root:root:root body.planpg .gq-b { white-space: normal; overflow-wrap: anywhere; line-height: 1.2; }
   :root:root:root:root:root:root body.planpg .pb-tile { min-height: 44px; }
+  /* nút "Xong bài này" sau khi bấm: đổi thành ✓ đã xong (xanh, khoá) — phản hồi rõ cho người học; !important vì m-flat.css tô nền .ng-btn.go bằng !important */
+  :root:root:root:root:root:root body.planpg .pl-day .pb-acts .ng-btn.pb-done { opacity: 1; background: #08805a !important; color: #fff !important; box-shadow: none; }
 }

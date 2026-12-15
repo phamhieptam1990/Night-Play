@@ -162,6 +162,8 @@ export async function mount(root, T, ui, load) {
         onClose: () => {},
       });
   }
+  /* nơi đang chứa màn Ngày: mobile mở trong mFs (fsEl, nằm NGOÀI root) nên tìm thẻ/thanh bước/nút hoàn thành ở đó, không thì ở root */
+  const host = () => (fsEl && fsEl.isConnected ? fsEl : root);
   const mark = (d, k, extra) => {
     const was = Store.getDay(lang, plan, d.n).st[k];
     Store.patchDay(lang, plan, d.n, (x) => {
@@ -169,22 +171,25 @@ export async function mount(root, T, ui, load) {
     });
     if (!was) {
       if (k === "s") Keep.quickCredit({ t, root });
-      const ch = root.querySelector(".pl-steps");
+      const ch = host().querySelector(".pl-steps");
       if (ch) ch.replaceWith(steps(d));
-      const sec = root.querySelector('[data-step="' + k + '"]');
+      const sec = host().querySelector('[data-step="' + k + '"]');
       if (sec) sec.classList.add("ok");
-      const fin = root.querySelector(".pl-fin");
+      const fin = host().querySelector(".pl-fin");
       if (fin) fin.replaceWith(finish(d));
     }
+    /* xong Xây dựng câu / Điền từ: sau khi nút đổi sang ✓, cuộn mượt sang bước kế để người học thấy có chuyển động */
+    const nxt = { b: "f", f: "r" }[k];
+    if (nxt) setTimeout(() => { const n = host().querySelector('[data-step="' + nxt + '"]'); if (n) n.scrollIntoView({ behavior: "smooth", block: "start" }); }, 700);
   };
   /* cập nhật gọn sau khi đổi tiêu chí: không dựng lại cả ngày (giữ nguyên tiến trình các bài tập) */
   function refresh(d) {
     const day = Store.getDay(lang, plan, d.n);
-    const ch = root.querySelector(".pl-steps");
+    const ch = host().querySelector(".pl-steps");
     if (ch) ch.replaceWith(steps(d));
-    const sec = root.querySelector('[data-step="k"]');
+    const sec = host().querySelector('[data-step="k"]');
     if (sec) sec.classList.toggle("ok", !!day.st.k);
-    const fin = root.querySelector(".pl-fin");
+    const fin = host().querySelector(".pl-fin");
     if (fin) fin.replaceWith(finish(d));
   }
   function steps(d) {
@@ -267,13 +272,16 @@ export async function mount(root, T, ui, load) {
       b = el("button", "ng-btn go pl-finb" + (day.done ? " on" : ""));
     b.type = "button";
     if (day.done) {
-      b.replaceChildren(icon("check", 18), document.createTextNode(" " + t("p.finished")));
+      const sh = window.mFs && mFs.isMobile(); /* mobile: nút chung hàng với thanh bước nên nhãn ngắn */
+      b.replaceChildren(icon("check", 18), document.createTextNode(" " + t(sh ? "p.finishedShort" : "p.finished")));
+      b.setAttribute("aria-label", t("p.finished"));
       b.onclick = () => {
         Store.patchDay(lang, plan, d.n, (x) => (x.done = false));
         draw(true);
       };
     } else {
-      b.textContent = t("p.finish");
+      b.textContent = t(window.mFs && mFs.isMobile() ? "p.finishShort" : "p.finish");
+      b.setAttribute("aria-label", t("p.finish"));
       b.disabled = n < 5;
       if (n < 5) {
         const miss = STEPS.filter((k) => !day.st[k]).map((k) => t("p.s" + (STEPS.indexOf(k) + 1)));

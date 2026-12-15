@@ -31,15 +31,7 @@
     background: var(--panel);
     pointer-events: none;
   }
-  /* Thẻ lồng thẻ ở trang Lộ trình (thẻ bước trong khung màn): bỏ nền/viền/lề ngang của thẻ ngoài,
-     chỉ giữ lề màn, để cột chữ rộng khi cỡ chữ lớn. */
-  :root:root:root:root:root:root:root body.planpg .m-fs .pl-day > .pl-card {
-    background: transparent;
-    border-color: transparent;
-    box-shadow: none;
-    border-radius: 0;
-    padding-inline: 0;
-  }
+  /* Thẻ bước trong màn Ngày giữ khung thẻ v3 (nền --panel + viền + bo 20px, xem m-plan-day-v3.css); không bỏ khung nữa. */
   :root:root:root:root:root:root:root body.planpg .m-fs .m-fs-body {
     padding-inline: max(12px, calc(var(--m-page, 16px) - 4px));
   }

@@ -31,6 +31,14 @@ const norm = (s) =>
     .replace(/[.,!?]/g, "")
     .trim();
 /* sentences: [[en, vi], ...] — ghép lại câu tiếng Anh từ các từ bị xáo trộn */
+/* bấm "Xong bài này": nút đổi ngay sang trạng thái đã xong (✓, khoá) để người học thấy có phản hồi, rồi mới báo bước xong (plan-ui cuộn sang bước kế) */
+function finishStep(btn, done) {
+  if (btn.disabled) return;
+  btn.disabled = true;
+  btn.classList.add("pb-done");
+  btn.textContent = "✓ " + (btn.dataset.done || "");
+  done();
+}
 export function builder(sentences, t, ui, lang, onDone) {
   const box = el("div", "pb-box");
   let i = 0,
@@ -92,11 +100,12 @@ export function builder(sentences, t, ui, lang, onDone) {
         bank.querySelectorAll("button").forEach((b) => (b.disabled = true));
         const nx = el("button", "ng-btn go", i + 1 < sentences.length ? t("p.next") + " →" : t("p.finishStep"));
         nx.type = "button";
+        nx.dataset.done = t("p.stepDone");
         nx.onclick = () => {
           if (i + 1 < sentences.length) {
             i++;
             show();
-          } else onDone(Math.round((firstTry / sentences.length) * 100));
+          } else finishStep(nx, () => onDone(Math.round((firstTry / sentences.length) * 100)));
         };
         acts.replaceChildren(nx);
       } else {
@@ -160,11 +169,12 @@ export function filler(items, pool, t, ui, lang, onDone) {
           wrap.querySelectorAll("button").forEach((x) => (x.disabled = true));
           const nx = el("button", "ng-btn go", i + 1 < items.length ? t("p.next") + " →" : t("p.finishStep"));
           nx.type = "button";
+          nx.dataset.done = t("p.stepDone");
           nx.onclick = () => {
             if (i + 1 < items.length) {
               i++;
               show();
-            } else onDone(Math.round((firstTry / items.length) * 100));
+            } else finishStep(nx, () => onDone(Math.round((firstTry / items.length) * 100)));
           };
           acts.replaceChildren(nx);
         } else {

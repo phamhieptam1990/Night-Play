@@ -14,3 +14,7 @@
   var a = document.getElementById("npOpen"); if (a) a.href = url;
   throw new Error("np-embed-blocked");
 })();
+/* gợi ý mở bằng Chrome/Safari khi đang trong trình duyệt nhúng của Zalo/Messenger/... (shared/inapp-open.js) */
+(function () { var s = document.createElement("script"); s.src = "/shared/inapp-open.js"; s.async = true; (document.head || document.documentElement).appendChild(s); })();
+/* đăng ký service worker để Ngoại Ngữ dùng được khi mất mạng (shared/offline.js; danh sách tải sẵn: ngoaingu/shell.json) */
+(function () { var s = document.createElement("script"); s.src = "/shared/offline.js"; s.defer = true; (document.head || document.documentElement).appendChild(s); })();
