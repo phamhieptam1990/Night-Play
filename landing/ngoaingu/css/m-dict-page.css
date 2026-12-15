@@ -1,0 +1,15 @@
+/* Màn tra từ (.m-dict-view) trên điện thoại, nạp SAU m-vc-actions.css.
+   1) Lưới 4 nút của thẻ (Cách viết / Luyện nói / Ví dụ / Người thật) ở cỡ chữ 115–150%: 2 nút trên mỗi nút 1/2 hàng; thiếu 1 nút ở hàng dưới thì nút còn lại rộng cả hàng
+      (luật "thiếu ô → span 20" của m-dict-card-v3.css có độ ưu tiên cao hơn nên làm 2 nút trên co hẹp, nhãn đè nhau).
+   2) Cỡ chữ 115–150%: BỎ cuộn trong thẻ — thẻ cao theo nội dung, CẢ TRANG (.m-fs-body) cuộn dọc; hàng 🔊 ♥ ‹ 1/N › + ô tra (.m-dk) nổi cố định ở đáy,
+      .m-fs-body đã chừa padding-bottom bằng chiều cao thanh đáy (m-dict-dock.css). Dải trượt ngang không chặn cuộn dọc (touch-action pan-x pan-y). Cuộn về đầu khi đổi thẻ: js/vocab/deck-pager.js. */
+@media (max-width: 600px) {
+  :root:root:root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .vc :is(.vc-write, .vc-mic) { grid-column: span 30; }
+  :root:root:root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .vc:has(.vc-real-a:not([hidden])):not(:has(.vc-round.vc-more:not([hidden]))) .vc-real-a { grid-column: span 60; }
+  :root:root:root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .vc:has(.vc-round.vc-more:not([hidden])):not(:has(.vc-real-a:not([hidden]))) .vc-round.vc-more { grid-column: span 60; }
+}
+@media (max-width: 600px) {
+  :root:root:root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .m-dict-view { flex: 0 0 auto; min-height: auto; justify-content: flex-start; }
+  :root:root:root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .m-dict-view .vs-grid { flex: 0 0 auto; max-height: none; height: auto; overflow-y: hidden; touch-action: pan-x pan-y; }
+  :root:root:root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .m-dict-view .vs-grid > .vc { max-height: none; overflow: visible; touch-action: pan-x pan-y; }
+}

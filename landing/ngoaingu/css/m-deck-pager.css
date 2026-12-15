@@ -1,14 +1,7 @@
 /* Bộ đếm "‹ 1/7 ›" của bộ thẻ vuốt ngang trên thanh trên mFs (js/vocab/deck-pager.js tự nạp tệp này) — dùng chung Tra từ điển + Ngữ pháp. ≤600px.
-   Một viên thuốc nền nhạt màu nhấn, hai nút tròn bên trong; kèm ô icon trước tiêu đề màn (Ngữ pháp, Tra từ) cho thanh trên đỡ trơ. */
+   Kiểu viên thuốc do thanh chuyển dùng chung (css/slide-pager.css); kèm ô icon trước tiêu đề màn (Ngữ pháp, Tra từ) cho thanh trên đỡ trơ. */
 @media (max-width: 600px) {
-  .m-fs-bar .m-dict-pg { flex: none; display: flex; align-items: center; gap: 0; height: 36px; margin: 0 6px 0 auto; padding: 0 2px; border-radius: 99px;
-    background: color-mix(in srgb, var(--accent) 10%, transparent); }
-  .m-fs-bar .m-dict-pg[hidden] { display: none; }
-  .m-dict-pg span { min-width: 34px; text-align: center; font: 800 13px/1 var(--font, inherit); color: var(--ink); font-variant-numeric: tabular-nums; }
-  .m-dict-pg button { all: unset; box-sizing: border-box; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; cursor: pointer;
-    font-size: 22px; line-height: 1; padding-bottom: 2px; color: var(--on-accent, #fff); background: var(--accent); }
-  .m-dict-pg button:disabled { color: var(--muted); background: none; cursor: default; }
-  .m-dict-pg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .m-fs-bar .m-dict-pg { flex: none; margin: 0 6px 0 auto; }
   /* ô icon trước tiêu đề */
   .m-fs:is(:has(.gr-grid), :has(.m-dict-view)) .m-fs-title { display: flex; align-items: center; gap: 10px; }
   .m-fs:is(:has(.gr-grid), :has(.m-dict-view)) .m-fs-title::before { content: ""; flex: none; width: 30px; height: 30px; border-radius: 9px;

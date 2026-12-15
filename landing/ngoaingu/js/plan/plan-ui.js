@@ -4,7 +4,7 @@ import { record } from "./recorder.js";
 import * as Speech from "../learn/speech.js";
 import * as Store from "./store.js";
 import { builder, filler } from "./builder.js";
-import { roleplay } from "./roleplay.js";
+import { openSitPop } from "../sit/sit-pop.js";
 import { SIT_TOPIC, SIT_FIRST } from "./sit-map.js";
 import * as Keep from "./keep.js";
 import { taskCard } from "./plan-task.js";
@@ -128,29 +128,39 @@ export async function mount(root, T, ui, load) {
   const sitBase = ui === "vi" ? "/ngoaingu/tinh-huong/" : "/en/ngoaingu/situations/";
   /* bước 4: chỉ tính xong khi điểm trung bình ≥ 40; thấp hơn thì cho làm lại; luôn gợi ý luyện thêm cùng chủ đề */
   function mountRp(r, d) {
-    const box = el("div", "pl-rpbox");
+    const box = el("div", "pl-rpbox rp-ctl"),
+      go = el("button", "ng-btn go sp-go", t("p.rp.start"));
+    go.type = "button";
+    box.appendChild(go);
     r.appendChild(box);
-    const run = () => {
-      box.replaceChildren(
-        roleplay(d.d, t, ui, lang, (avg) => {
-          if (avg >= 40) mark(d, "r", Math.max(1, avg));
-          const tail = el("div", "pl-rpmore");
-          if (avg < 40) {
-            tail.appendChild(el("p", "pb-msg", t("p.rp.low")));
-            const b = el("button", "ng-btn go", t("p.rp.retry"));
-            b.type = "button";
-            b.onclick = run;
-            tail.appendChild(b);
-          }
-          const tp = SIT_TOPIC[d.ic] || "smalltalk",
-            a = el("a", "ng-link", t("p.rp.more"));
-          a.href = sitBase + "#" + lang + "-" + SIT_FIRST[tp];
-          tail.appendChild(a);
-          box.appendChild(tail);
-        }),
-      );
+    const result = (avg, again) => {
+      const tail = el("div", "pl-rpmore");
+      if (avg < 40) {
+        tail.appendChild(el("p", "pb-msg", t("p.rp.low")));
+        const b = el("button", "ng-btn go", t("p.rp.retry"));
+        b.type = "button";
+        b.onclick = again;
+        tail.appendChild(b);
+      }
+      const tp = SIT_TOPIC[d.ic] || "smalltalk",
+        a = el("a", "ng-link", t("p.rp.more"));
+      a.href = sitBase + "#" + lang + "-" + SIT_FIRST[tp];
+      tail.appendChild(a);
+      return tail;
     };
-    run();
+    go.onclick = () =>
+      openSitPop({
+        s: { t: d.t, te: d.te, ic: d.ic, d: d.d },
+        t,
+        ui,
+        lang,
+        from: go,
+        record: (avg) => {
+          if (avg >= 40) mark(d, "r", Math.max(1, avg));
+        },
+        renderAfter: result,
+        onClose: () => {},
+      });
   }
   const mark = (d, k, extra) => {
     const was = Store.getDay(lang, plan, d.n).st[k];

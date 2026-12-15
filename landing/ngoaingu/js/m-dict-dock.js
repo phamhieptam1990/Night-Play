@@ -5,8 +5,8 @@ import { icon } from "./icons.js";
 const d = document, de = d.documentElement, mq = matchMedia("(max-width: 600px)");
 const KEY = "ng-dict-recent";
 const TX = {
-  vi: { close: "Đóng tra từ", hear: "Nghe", save: "Lưu", saved: "Bỏ lưu", day: "Từ của ngày", rec: "Tra gần đây", acts: "Thao tác với từ" },
-  en: { close: "Close dictionary", hear: "Listen", save: "Save", saved: "Unsave", day: "Word of the day", rec: "Recent", acts: "Word actions" },
+  vi: { close: "Đóng tra từ", hear: "Nghe", more: "Thêm", save: "Lưu", saved: "Bỏ lưu", day: "Từ của ngày", rec: "Tra gần đây", acts: "Thao tác với từ" },
+  en: { close: "Close dictionary", hear: "Listen", more: "More", save: "Save", saved: "Unsave", day: "Word of the day", rec: "Recent", acts: "Word actions" },
 };
 const el = (tag, cls, txt) => { const e = d.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const btn = (cls, label) => { const b = el("button", cls); b.type = "button"; b.setAttribute("aria-label", label); b.title = label; return b; };
@@ -27,7 +27,8 @@ function vvSync() {
     de.style.setProperty("--dk-kb", kb + "px");
     de.style.setProperty("--dk-vvh", Math.round(v.height) + "px");
     de.style.setProperty("--dk-vvt", Math.round(v.offsetTop) + "px");
-    de.classList.toggle("m-dk-kb", kb > 80);
+    const fa = d.activeElement, typing = !!fa && !!fa.closest && !!fa.closest(".m-dk") && fa.matches("input, textarea") && v.height < 500;   /* Android: bàn phím co cả layout viewport → kb=0 nhưng màn thấp */
+    de.classList.toggle("m-dk-kb", kb > 80 || typing);
     /* đang gõ ô dịch đoạn (.tp, js/vocab/para-trans.js) chứ không gõ ô tra: ẩn thanh tra kẻo nó nổi lên đè kết quả dịch */
     const a = d.activeElement;
     de.classList.toggle("m-dk-kb-tp", kb > 80 && !!a && !!a.closest && !!a.closest(".tp") && !a.closest(".m-dk"));
@@ -41,11 +42,13 @@ export function makeDock(o) {
   const tx = TX[o.ui === "en" ? "en" : "vi"], { inp, view, S } = o;
   vvSync();
   const dock = el("div", "m-dk" + (o.page ? " m-dk-page" : "")), rec = el("div", "m-dk-rec"), acts = el("div", "m-dk-acts"), pgMount = el("div", "m-dk-pg");
-  const hear = btn("m-dk-hear", tx.hear), save = btn("m-dk-save", tx.save), x = btn("m-dk-x", tx.close);
+  const hear = btn("m-dk-hear", tx.hear), more = btn("m-dk-more", tx.more), save = btn("m-dk-save", tx.save), x = btn("m-dk-x", tx.close);
+  more.setAttribute("aria-haspopup", "dialog"); more.hidden = true;   /* ⋯ Thêm: Ví dụ / Cách viết / Luyện nói / Giọng thật (js/vocab/card-menu.js) */
+  more.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg>';
   hear.append(icon("speaker", 30)); save.append(icon("heart-off", 24));
   x.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   acts.setAttribute("role", "group"); acts.setAttribute("aria-label", tx.acts); rec.setAttribute("role", "group"); rec.setAttribute("aria-label", tx.rec);
-  acts.append(save, hear, pgMount); acts.hidden = true; rec.hidden = true;
+  acts.append(save, more, hear, pgMount); acts.hidden = true; rec.hidden = true;
   /* hàng đáy: ‹ (ngoài ô) + ô tìm; 🌐 lọc ngôn ngữ nằm ở dòng đầu bảng ngay trên (head) */
   const row = el("div", "m-dk-row"), head = el("div", "m-dk-head"), lbl = el("span", "m-dk-lbl"), lang = btn("m-dk-lang", ""), real = () => dock.querySelector(".m-vfilter");
   lang.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.5 5.7 3.5 9s-1 6.3-3.5 9c-2.5-2.7-3.5-5.7-3.5-9s1-6.3 3.5-9z"/></svg><b></b><i aria-hidden="true">▾</i>';
@@ -69,14 +72,16 @@ export function makeDock(o) {
     return cs.reduce((a, c) => (Math.abs(c.getBoundingClientRect().left + c.offsetWidth / 2 - m) < Math.abs(a.getBoundingClientRect().left + a.offsetWidth / 2 - m) ? c : a), cs[0]);
   };
   const press = (sel) => () => { const c = cur(), b = c && c.querySelector(sel); if (b) b.click(); setTimeout(sync, 0); };
-  hear.addEventListener("click", press(".vc-round.hear")); save.addEventListener("click", press(".vc-round.save"));
+  hear.addEventListener("click", press(".vc-round.hear")); save.addEventListener("click", press(".vc-round.save")); more.addEventListener("click", press(".vc-round.vc-menu"));
   x.addEventListener("click", () => o.close());
   let want = null;
   function sync() {
     const has = cards().length > 0 && !!S.q;
     acts.hidden = !has; dock.classList.toggle("m-dk-res", has);
     de.classList.toggle("m-dk-res", has && o.page);
-    const c = cur(), s = c && c.querySelector(".vc-round.save"), on = !!s && s.getAttribute("aria-pressed") === "true";
+    const c = cur(), s = c && c.querySelector(".vc-round.save");
+    more.hidden = !(c && c.querySelector(".vc-round.vc-menu:not([hidden])"));
+    const  on = !!s && s.getAttribute("aria-pressed") === "true";
     if (s && want !== on) { want = on; save.replaceChildren(icon(on ? "heart" : "heart-off", 24)); save.setAttribute("aria-pressed", on); save.classList.toggle("on", on); }
     if (has && S.q) addRec(S.q);
     paintRec();
@@ -104,7 +109,7 @@ export function makeDock(o) {
   import("./retention/daily-pick.js").then(async (m) => {
     try { const w = m.wordOfDay(await m.loadWords("en"), "en"); dayW = w ? w.w : ""; paintRec(); } catch (e) {}
   });
-  new MutationObserver(() => requestAnimationFrame(sync)).observe(view, { childList: true });
+  new MutationObserver(() => requestAnimationFrame(sync)).observe(view, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
   view.addEventListener("scroll", () => requestAnimationFrame(sync), { capture: true, passive: true });
   inp.addEventListener("input", paintRec); inp.addEventListener("focus", paintRec); inp.addEventListener("blur", () => setTimeout(paintRec, 150));
   /* vuốt xuống từ mép trên vùng kết quả = đóng */
@@ -116,7 +121,8 @@ export function makeDock(o) {
     on = false;
   }, { passive: true });
   /* chiều cao thanh đáy → biến CSS để chừa chỗ cho nội dung */
-  const setH = () => de.style.setProperty("--dk-h", Math.round(dock.offsetHeight) + "px");
+  let lastH = -1;
+  const setH = () => { const h = Math.round(dock.offsetHeight); if (h === lastH) return; lastH = h; de.style.setProperty("--dk-h", h + "px"); window.dispatchEvent(new Event("resize")); };   /* resize: deck-pager đo lại vùng thẻ (--dk-max) */
   if (window.ResizeObserver) new ResizeObserver(setH).observe(dock); else setH();
   sync(); paintRec();
   return { dock, pgMount, sync, paintRec };

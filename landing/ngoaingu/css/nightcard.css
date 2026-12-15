@@ -243,56 +243,7 @@ html[data-theme="dark"] .vt-segb.on {
 .vs-sbar {
   display: flex;
   align-items: center;
-  gap: 14px;
-}
-.vs-snav {
-  all: unset;
-  cursor: pointer;
-  box-sizing: border-box;
-  flex: none;
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  font-size: 28px;
-  line-height: 1;
-  font-weight: 800;
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  border: 1px solid var(--np-edge);
-  color: var(--ink);
-}
-.vs-snav:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-}
-.vs-snav:focus-visible {
-  outline: 3px solid var(--hv, #ff5a1f);
-  outline-offset: 2px;
-}
-.vs-smid {
-  flex: 1;
-  display: grid;
-  gap: 6px;
-  min-width: 0;
-}
-.vs-cnt {
-  font-size: 14px;
-  color: var(--ink2);
-  text-align: center;
-}
-.vs-prog {
-  height: 6px;
-  border-radius: 99px;
-  background: color-mix(in srgb, var(--accent) 16%, transparent);
-  overflow: hidden;
-}
-.vs-prog i {
-  display: block;
-  height: 100%;
-  background: var(--np-grad);
-  border-radius: 99px;
-  transition: width 0.3s;
+  justify-content: center;
 }
 @media (prefers-reduced-motion: reduce) {
   .vs-track {

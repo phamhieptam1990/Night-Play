@@ -1,12 +1,10 @@
 /* Kho tình huống: lọc theo chủ đề/trình độ/từ khoá, chọn ngẫu nhiên, mở một tình huống để nhập vai (có ĐỔI VAI và CHẾ ĐỘ KHÓ), lưu điểm cao nhất. */
-import { focusTo } from "../focus-to.js";
 import * as Speech from "../learn/speech.js";
-import { roleplay } from "../plan/roleplay.js";
+import { rpCard } from "./sit-pop.js";
 import { romaji } from "../learn/lang-rules/ja.js";
 import { icon } from "../icons.js";
 import { loader, loadError } from "../loader.js";
 import * as Progress from "../learn/progress.js";
-import { saveBox } from "./save-words.js";
 import { fsMore } from "../m-fs-more.js";
 /* dòng "điểm cao nhất" có dấu tích SVG */
 const best = (tag, txt) => {
@@ -243,39 +241,25 @@ export async function mount(root, T, ui, loadData) {
       tog(t("st.swap"), t("st.swapHint"), swap, () => ((swap = !swap), draw()), "swap"),
       tog(t("st.hard"), t("st.hardHint"), hard, () => ((hard = !hard), draw()), "hard"),
     );
-    const rp = el("div", "pl-card");
-    rp.appendChild(cardHead("smalltalk", t("p.s4")));
-    const stage = el("div", "st-stage"),
-      after = el("div", "st-after");
-    stage.appendChild(
-      roleplay(
-        s.d,
+    const i = DATA.list.findIndex((x) => x.id === s.id);
+    const rp = rpCard(s, {
+      t,
+      opts: () => ({
         t,
         ui,
         lang,
-        (avg) => {
+        swap,
+        hard,
+        record: (avg) => {
           addRec(lang, s.id, avg);
           if (avg >= 40) Progress.record("sit", 1);
-          const again = el("button", "ng-btn"),
-            nx = el("button", "ng-btn go"),
-            rd = el("button", "ng-btn");
-          again.type = nx.type = rd.type = "button";
-          again.textContent = "↺ " + t("st.again");
-          nx.append(icon("cards", 22), el("span", "", t("st.random")));
-          rd.textContent = t("st.next");
-          again.onclick = () => draw();
-          nx.onclick = () => go(pickRandom());
-          const i = DATA.list.findIndex((x) => x.id === s.id);
-          rd.onclick = () => go(DATA.list[(i + 1) % DATA.list.length].id);
-          after.replaceChildren(again, rd, nx);
-          const sv = saveBox(s, lang, t);
-          if (sv) after.appendChild(sv);
-          focusTo(after, "nearest");
         },
-        { swap, hard },
-      ),
-    );
-    rp.append(stage, after);
+        go: (id) => go(id),
+        pickRandom,
+        nextId: () => DATA.list[(i + 1) % DATA.list.length].id,
+        onClose: (redraw) => redraw && draw(), /* cập nhật dòng "điểm cao nhất" ở trang chi tiết */
+      }),
+    });
     w.append(back, hero, tips, modes, rp);
     if (lang !== "en") {
       const tg = el("button", "ng-btn" + (showRead ? " on" : ""), t("readTog"));

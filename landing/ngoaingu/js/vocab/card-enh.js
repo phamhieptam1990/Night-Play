@@ -26,8 +26,6 @@ export function enhanceCard(c, vi) {
     if (k) { au.dataset.note = k[2]; au.textContent = k[1]; au.classList.add("vc-vi"); if (m) m.classList.add("vc-def"); }
   }
   if (gl) gl.classList.add("vc-def");
-  const mv = c.querySelector(".vc-head .vc-round.vc-more"), mc = c.querySelector(".vc-mic");
-  if (mv && mc && mv.parentElement !== c) mc.insertAdjacentElement("afterend", mv);   /* nút Ví dụ nằm trong .vc-top (đầu thẻ): dời xuống hàng 4 ô hành động */
   c.querySelectorAll(".vc-vi, .vc-m").forEach((t) => t.classList.toggle("vc-long", !t.classList.contains("vc-def") && t.textContent.trim().length > 34));
   c.querySelectorAll(".vc-def, .vc-long").forEach((def) => {   /* nghĩa dài / định nghĩa bị cắt 3 dòng → "Xem thêm" */
     if (def.nextElementSibling?.classList.contains("vc-defmore") || def.scrollHeight <= def.clientHeight + 1) return;

@@ -1,39 +1,30 @@
 /* Bộ thẻ vuốt ngang trên mobile (≤600px) trong màn toàn màn hình (mFs): bộ đếm "‹ 1/5 ›" nằm TRÊN thanh trên (cạnh nút phụ), không chiếm hàng riêng.
    Dùng cho Tra từ điển (.vs-grid > .vc, css/m-dict-v3.css) và Ngữ pháp (.gr-grid > .gr-card, css/m-grammar-v3.css).
    deckPager(view, { grid, item, ui, lang }) — lang: bộ chọn khối 🌐 của màn (.vt-tabs.m-lang-g) để dời lên thanh trên. Trả về hàm wire() (gọi lại khi view đổi). */
+import { slidePager } from "../ui/slide-pager.js";
 const mq = matchMedia("(max-width: 600px)");
-if (!document.querySelector("link[data-deck-pg]")) {   /* kiểu bộ đếm dùng chung */
-  const l = document.createElement("link");
-  l.rel = "stylesheet"; l.href = new URL("../../css/m-deck-pager.css", import.meta.url).href; l.dataset.deckPg = "";
-  document.head.append(l);
-}
+for (const f of ["m-deck-pager", "m-deck-fit"])   /* kiểu bộ đếm + vừa bề ngang/chiều cao băng thẻ */
+  if (!document.querySelector(`link[data-deck-css="${f}"]`)) {
+    const l = document.createElement("link");
+    l.rel = "stylesheet"; l.href = new URL(`../../css/${f}.css`, import.meta.url).href; l.dataset.deckCss = f;
+    document.head.append(l);
+  }
 export function deckPager(view, o) {
   const vi = o.ui !== "en";
-  let nav = null, n, prev, next, g = null, cards = [];
+  let nav = null, pg = null, g = null, cards = [];
   const step = () => (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : g.clientWidth);
   const cur = () => Math.max(0, Math.min(cards.length - 1, Math.round(g.scrollLeft / (step() || 1)) || 0));
   const go = (i) => g && g.scrollTo({ left: Math.max(0, Math.min(cards.length - 1, i)) * step(), behavior: "smooth" });
   function upd() {
     if (!g || !nav) return;
     const i = cur();
-    n.textContent = i + 1 + "/" + cards.length;
+    pg.set(i, cards.length);
     fitH(i);
-    prev.disabled = i === 0; next.disabled = i === cards.length - 1;
   }
   function make() {
-    nav = document.createElement("div");
-    nav.className = "m-dict-pg";
-    const mk = (txt, lab, dir) => {
-      const b = document.createElement("button");
-      b.type = "button"; b.textContent = txt; b.setAttribute("aria-label", lab);
-      b.addEventListener("click", () => go(cur() + dir));
-      return b;
-    };
-    n = document.createElement("span");
-    n.setAttribute("aria-live", "polite");
-    prev = mk("‹", vi ? "Thẻ trước" : "Previous", -1);
-    next = mk("›", vi ? "Thẻ sau" : "Next", 1);
-    nav.append(prev, n, next);
+    pg = slidePager({ prev: vi ? "Thẻ trước" : "Previous", next: vi ? "Thẻ sau" : "Next", onPrev: () => go(cur() - 1), onNext: () => go(cur() + 1) });
+    nav = pg.el;
+    nav.classList.add("m-dict-pg");
   }
   /* chiều cao tối đa của băng thẻ = vùng trống trừ bộ đếm: thẻ + bộ đếm liền một cụm (css/m-dict-card-v3.css đọc --dk-max); thẻ dài hơn thì cuộn trong */
   function fitH(i) {
@@ -56,7 +47,11 @@ export function deckPager(view, o) {
     if (!nav) make();
     const act = bar.querySelector(".m-fs-act"), grid = view.querySelector(o.grid);
     /* thanh đáy (css/m-bar-bottom.css): bộ đếm đặt ngay DƯỚI băng thẻ để luôn thấy; chưa có băng thì tạm để trên thanh */
-    if (o.mount) { if (nav.parentNode !== o.mount) o.mount.append(nav); } else if (grid) { if (nav.previousElementSibling !== grid) grid.after(nav); } else if (nav.parentNode !== bar) bar.insertBefore(nav, act);
+    if (o.mount) {
+      if (nav.parentNode !== o.mount) o.mount.append(nav);
+    } else if (grid) {
+      if (nav.previousElementSibling !== grid) grid.after(nav);
+    } else if (nav.parentNode !== bar) bar.insertBefore(nav, act);
     if (o.lang) {   /* 🌐 của màn lên thanh trên (bỏ bản cũ đã dời trước đó) */
       const l = view.querySelector(o.lang);
       if (l) { bar.querySelectorAll(".m-deck-lang").forEach((x) => x.remove()); l.classList.add("m-deck-lang"); bar.insertBefore(l, act); }

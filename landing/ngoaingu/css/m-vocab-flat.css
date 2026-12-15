@@ -25,7 +25,6 @@
     :root:root:root:root .m-fs .vs-view .vt-tab.on, :root:root:root:root .m-fs .vs-view .vt-segb.on, :root:root:root:root body.vp .vs-chip.on {
     background: var(--accent); color: var(--on-accent); box-shadow: none; background-image: none;
   }
-  .m-fs .vs-view .vs-prog i { background: var(--accent); }
   :root:root body.vp .vc-w, :root:root body.vp .vc-m { text-shadow: none; filter: none; }
   :root:root body.vp .vp-hero .vp-search .vs-form { background: var(--panel); box-shadow: none; }
   /* chừa chỗ cho tab bar dưới (P1: --m-tabbar = 56px + safe-area) */

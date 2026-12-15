@@ -152,3 +152,16 @@
   .mp-pbadges .rt-badges b { font-size: 11px; }
   .mp-pbadges .rt-badges span { display: none; }
 }
+/* ── hero gọn: hình ~110px cột cố định, tên giai đoạn 1 dòng, câu "Còn … XP" ≤ 2 dòng; cỡ chữ ≥125% xếp dọc (hình trên nhỏ, chữ dưới) ── */
+@media (max-width: 600px) {
+  :root:root .mp-hero { grid-template-columns: 110px minmax(0, 1fr); min-height: 0; padding: 8px 14px 8px 4px; }
+  :root:root .mp-pet { width: 110px; height: 110px; }
+  :root:root .mp-pet > svg { left: -15px; top: -18px; width: 140px; height: 140px; }
+  :root:root .mp-fig { left: 8px; top: 1px; width: 94px; height: 94px; }
+  :root:root .mp-stage { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  :root:root :is(.mp-hint, .mp-egg) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  :root:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .mp-hero { grid-template-columns: minmax(0, 1fr); justify-items: stretch; gap: 0; padding: 4px 14px 10px; }
+  :root:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .mp-pet { zoom: .8; justify-self: center; margin-bottom: 8px; }
+  :root:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .mp-hinfo { text-align: center; }
+  :root:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .mp-stage { white-space: normal; }
+}

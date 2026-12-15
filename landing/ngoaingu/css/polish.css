@@ -153,10 +153,17 @@
     background 0.18s,
     border-color 0.18s;
 }
-.ng-ico:hover {
-  transform: translateY(-50%) scale(1.1);
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+/* nút loa không đổi vị trí: chỉ đổi màu, và chỉ khi có chuột (cảm ứng không dính hover) */
+@media (hover: hover) and (pointer: fine) {
+  .ng-ico:hover {
+    transform: scale(1.04);
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+  }
+}
+.ng-ico:active,
+.ng-ico:focus {
+  transform: none;
 }
 .ng-link {
   transition: opacity 0.15s;

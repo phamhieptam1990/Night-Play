@@ -106,10 +106,6 @@ html:not([data-theme="dark"]) body.vp .vc-tile small { color: color-mix(in srgb,
   .m-fs .vs-view .vs-slide { height: 100%; overflow-y: auto; overscroll-behavior: contain; }
   .m-fs .vs-view .vs-slide .vc { min-height: 100%; box-sizing: border-box; padding: 16px 16px 14px; }
   .m-fs .vs-view .vs-sbar { flex: none; gap: 10px; }
-  .m-fs .vs-view .vs-snav { width: 40px; height: 40px; }
-  .m-fs .vs-view .vs-smid { gap: 0; }
-  .m-fs .vs-view .vs-prog { height: 4px; }
-  .m-fs .vs-view .vs-cnt { position: absolute; top: 18px; right: 14px; font-size: 14px; font-weight: 800; }
   .m-fs .vs-view .vs-grid { order: 2; flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 10px; }
   .m-fs .vs-view .vs-grid > * { flex: none; }
 }

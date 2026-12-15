@@ -4,7 +4,7 @@
    menu = gạch chân mọc từ giữa; icon tròn = xoay; linh vật = nhún; hàng bước/FAQ = trượt + vạch bên. */
 @keyframes fx-bob { 0%, 100% { translate: 0 0; } 40% { translate: 0 -5px; } 70% { translate: 0 1px; } }
 @keyframes fx-shine { from { transform: translateX(-130%) skewX(-18deg); } to { transform: translateX(260%) skewX(-18deg); } }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   /* 1+2. MỌI loại thẻ hover giống "Ba ngôn ngữ, ba lộ trình" (polish-cards.css .ng-lang): nhấc 6px, viền màu nhấn, quầng mềm, vạch màu mép trên, icon xoay nhẹ (dùng rotate/scale riêng, KHÔNG đặt transform: nhiều icon như .ng-sit-ic được căn bằng transform translateY).
      Vạch mép trên dùng inset box-shadow (không dùng ::before vì nhiều thẻ đã dùng ::before/::after cho việc khác). */
   :root:root :is(.ng-lang, .ng-sit, .vc, .st-card, .vs-topic, .vp-stat, .ng-plancard, .pl-card, .vt-card, .ng-vf li, .ng-fbx, .cs-stat, .cs-lv:not(.soon), .cs-unit, .cs-lesson, .cs-cert, .cs-agecard, .pl-plan, .pk-today, .pk-m, .vcf-topic, .vcf-lvcard, .vcf-row, .ng-chip) {
@@ -39,7 +39,8 @@
   :root:root .top .ng-links:not(.open) a:hover { background-size: 55% 2px; background-color: transparent; }
   /* 7. icon tròn (đổi giao diện, ngôn ngữ, chọn bạn): xoay + phóng */
   :root:root :is(.ico, .ng-ico, .vc-round, .vc-mic, .ng-round, .pt-btn) { transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1), background-color 0.15s, border-color 0.15s; }
-  :root:root :is(.ico, .ng-ico, .vc-round, .vc-mic, .ng-round, .pt-btn):hover { transform: rotate(14deg) scale(1.12); }
+  :root:root :is(.ico, .vc-round, .vc-mic, .ng-round, .pt-btn):hover { transform: rotate(14deg) scale(1.12); }
+  :root:root .ng-ico:hover { transform: scale(1.04); }
   /* 8. linh vật (logo, avatar): nhún lên xuống */
   :root:root :is(.brand, .mark):hover img { animation: fx-bob 0.6s ease; }
   :root:root .pt-it:hover img { animation: fx-bob 0.6s ease; }

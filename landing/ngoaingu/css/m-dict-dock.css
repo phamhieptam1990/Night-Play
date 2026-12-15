@@ -15,7 +15,11 @@
   :root:root:root:root:root:root:root:root .m-fs .m-dict-view { margin: 0; padding: 0; flex-direction: column; justify-content: center; }   /* thẻ giữa vùng trống trên hàng thao tác */
   :root:root:root:root:root:root:root:root .m-fs .m-dict-view .vs-grid { padding: 2px 16px 4px; }
   :root:root:root:root:root:root:root:root .m-fs .m-dict-view .vs-grid > .vc { max-height: calc(var(--dk-max, 100%) - 6px); }
-  html.m-dk-kb .m-fs:is(:has(.m-dict-host), :has(.m-dict-view)) { top: var(--dk-vvt, 0px); bottom: auto; height: var(--dk-vvh, 100dvh); }
+  /* bàn phím bật: lớp mFs GIỮ phủ kín cả layout viewport (nền đặc, không co/dịch theo visualViewport → iOS không lộ trang dưới); chỉ chừa lề để nội dung nằm trong phần thấy được */
+  html.m-dk-kb .m-fs:is(:has(.m-dict-host), :has(.m-dict-view)) { background-color: var(--bg); background-clip: border-box; }
+  :root:root:root:root.m-dk-kb .m-fs:is(:has(.m-dict-host), :has(.m-dict-view)) .m-fs-body { padding-top: calc(var(--m-top, 0px) + 4px + var(--dk-vvt, 0px)); padding-bottom: calc(var(--dk-h, 110px) + 14px + var(--dk-kb, 0px)); }
+  html.ng-fs-open, html.ng-fs-open body { overflow: hidden; overscroll-behavior: none; }
+  html.m-dk-kb .m-dk .m-dk-acts { display: none; }   /* đang gõ: chỉ giữ ô nhập sát bàn phím, hàng 🔊 ♡ ⋯ + ‹ 1/N › ẩn (hiện lại khi đóng bàn phím) */
   html.m-dk-kb-tp .m-dk { display: none; }   /* gõ ô dịch đoạn: thanh tra từ không nổi lên đè kết quả */
   /* ô tìm: ‹ · ô nhập · ✕ · 🎤 · 🌐; nút Tra (🔍) bỏ vì Enter / gợi ý đã tra */
   /* hàng đáy: ‹ (44px, NGOÀI ô) + ô tìm rộng hết phần còn lại; trong ô chỉ 1 nút cuối 40px: 🎤 khi trống, ✕ khi có chữ */
@@ -77,13 +81,11 @@
   .m-dk-save .ic { width: 24px; height: 24px; }
   /* gợi ý đang mở: ẩn hình minh hoạ + linh vật của màn trống (1 linh vật / màn) */
   .m-dict-host:has(.vs-sug:not([hidden])) .m-dict-hint { visibility: hidden; }
-  .m-dk-hear:active, .m-dk-save:active { transform: scale(.96); }
+  .m-dk-more { order: 2; flex: none; width: 44px; height: 44px; border-radius: 50%; color: var(--ink); background: var(--glass, var(--panel)); border: 1px solid var(--glass-hi, var(--line)); }
+  .m-dk-more[hidden] { display: none; }
+  .m-dk-hear:active, .m-dk-save:active, .m-dk-more:active { transform: scale(.96); }
   .m-dk-pg { order: 3; flex: none; display: flex; margin-left: auto; }
-  .m-dk-pg .m-dict-pg { display: flex; align-items: center; height: 44px; margin: 0; padding: 0 3px; border-radius: 22px; background: color-mix(in srgb, var(--accent) 10%, var(--glass, transparent));
-    border: 1px solid var(--glass-hi, var(--line)); }
   .m-dk-pg .m-dict-pg[hidden] { display: none; }
-  .m-dk-pg .m-dict-pg span { min-width: 40px; font-size: 14px; }
-  .m-dk-pg .m-dict-pg button { width: 42px; height: 42px; font-size: 26px; padding-bottom: 3px; }
   /* chip màn trống: Từ của ngày + Tra gần đây (cuộn ngang, ≥44px) */
   .m-dk-rec { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 2px 4px; }
   .m-dk-rec::-webkit-scrollbar { display: none; }

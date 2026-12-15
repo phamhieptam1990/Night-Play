@@ -9,8 +9,10 @@
     "m-inclusive.css",
     "m-close-v3.css",
     "m-vc-actions.css",
+    "m-dict-page.css",
     "m-fs-gutter.css",
     "m-scrollbar-hide.css",
+    "m-card-hug.css",
     "inclusive-wide.css"
   ],
   "$js": [

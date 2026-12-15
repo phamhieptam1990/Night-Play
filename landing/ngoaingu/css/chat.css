@@ -179,9 +179,11 @@
     transform 0.15s,
     background 0.18s;
 }
-.ng-ico:hover {
-  background: color-mix(in srgb, var(--accent) 22%, var(--bg));
-  transform: scale(1.08);
+@media (hover: hover) and (pointer: fine) {
+  .ng-ico:hover {
+    background: color-mix(in srgb, var(--accent) 22%, var(--bg));
+    transform: scale(1.04);
+  }
 }
 .ng-ico:focus-visible {
   outline: 3px solid var(--accent);

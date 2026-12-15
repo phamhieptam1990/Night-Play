@@ -1,0 +1,31 @@
+/* Màn "Bạn bao nhiêu tuổi?" trên điện thoại: 2 thẻ gọn, nằm trọn 1 màn (kể cả cỡ chữ lớn); cuộn dọc chỉ khi bắt buộc. */
+@media (max-width: 600px) {
+  :root:root:root:root .cs-age {
+    grid-template-rows: auto auto;
+    align-content: center;
+    padding: 4px 10px;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  :root:root:root:root .cs-age::-webkit-scrollbar { display: none; }
+  :root:root:root:root .cs-ages { grid-auto-rows: auto; height: auto; gap: 10px; }
+  :root:root:root:root .cs-agecard {
+    grid-template-columns: 64px minmax(0, 1fr);
+    min-height: 96px;
+    padding: 10px 14px;
+  }
+  :root:root:root:root .cs-agecard .cs-aface,
+  :root:root:root:root .cs-agecard .cs-aface:has(> .pn-age) { width: 64px; height: 64px; }
+  :root:root:root:root .cs-agecard .cs-aface svg { max-height: 64px; width: auto; max-width: 100%; }
+  :root:root:root:root .cs-agecard .cs-aface.pn-has > svg { display: none; }
+  .pn-hero.pn-age { --pn-s: 64px; }
+  /* cỡ chữ lớn: thẻ chật hơn để vẫn vừa màn */
+  :root:root:root:root:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .cs-age { gap: 6px; padding-block: 2px; }
+  :root:root:root:root:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .cs-age h2 { font-size: 19px; }
+  :root:root:root:root:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .cs-ages { gap: 6px; }
+  :root:root:root:root:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .cs-agecard { min-height: 0; padding: 6px 10px; grid-template-columns: 48px minmax(0, 1fr); }
+  :root:root:root:root:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .cs-agecard .cs-aface,
+  :root:root:root:root:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .cs-agecard .cs-aface:has(> .pn-age) { width: 48px; height: 48px; }
+  :root:root:root:root:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .pn-hero.pn-age { --pn-s: 48px; }
+  :root:root:root:root:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .cs-agecard .cs-aface svg { max-height: 48px; }
+}

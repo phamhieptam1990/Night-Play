@@ -1,0 +1,17 @@
+/* Băng thẻ vuốt ngang của màn Tra từ / kết quả Từ vựng trên điện thoại (js/vocab/deck-pager.js tự nạp), thắng m-dict-v3/m-dict-dock/m-dict-page:
+   (1) thẻ ĐANG XEM chiếm trọn bề ngang, KHÔNG lòi thẻ kế ở mép (khoảng cách giữa thẻ >= lề); lề/gap tính theo px thật (chia --ng-fs).
+   (2) cỡ chữ 115–150%: thẻ cao tối đa = vùng trống trên hàng thao tác đáy (--dk-max), dài hơn thì CUỘN TRONG THẺ, không cắt mất phần dưới; không cuộn cả trang. */
+@media (max-width: 600px) {
+  :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .m-dict-view .vs-grid { margin-inline: 0; width: 100%; box-sizing: border-box; padding: 2px calc(12px / var(--ng-fs, 1)) 4px; gap: calc(14px / var(--ng-fs, 1)); scroll-padding: 0 calc(12px / var(--ng-fs, 1)); }
+  :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .m-dict-view .vs-grid > .vc { flex: 0 0 100%; box-sizing: border-box; }
+}
+@media (max-width: 600px) {
+  :root:root:root:root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .m-dict-view .vs-grid { flex: 0 1 auto; max-height: calc(var(--dk-max, 100%) / var(--ng-fs, 1)); height: auto; }
+  :root:root:root:root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .m-dict-view .vs-grid > .vc { max-height: calc((var(--dk-max, 100%) - 14px) / var(--ng-fs, 1)); overflow-y: auto; overscroll-behavior: contain; }
+}
+/* công tắc Danh sách | Chỉ từ phía trên băng thẻ: một hàng gọn (nút cao đúng 44px thật), không đẩy thẻ xuống */
+@media (max-width: 600px) {
+  :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .m-dict-view .cl-vbar { padding: 0; margin: 0; min-height: 0; }
+  :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .m-dict-view .cl-vbar .vt-seg { padding: 3px; gap: 2px; }
+  :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .m-dict-view .cl-vbar .vt-segb { min-height: calc(44px / var(--ng-fs, 1)); padding-block: 0; }
+}

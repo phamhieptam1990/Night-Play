@@ -1,0 +1,44 @@
+/* Nút "⋯ Thêm" của thẻ từ + popup danh sách (js/vocab/card-menu.js, tự nạp). ≤600px: hàng 4 nút dưới thẻ (Cách viết / Luyện nói / Giọng thật / Ví dụ) được gom vào popup.
+   Máy tính (>600px): nút ⋯ ẩn, hàng nút giữ như cũ. Màu chỉ dùng biến theme. */
+.vc .vc-round.vc-menu { display: none; }
+@media (max-width: 600px) {
+  :root:root:root:root:root:root:root:root:root:root:root .m-fs .vc .vc-round.vc-menu:not([hidden]) { display: grid; }
+  :root:root:root:root:root:root:root:root:root:root:root .m-fs .vc :is(.vc-write, .vc-mic, .vc-real, .vc-real-a, .vc-wbox, .vc-round.vc-more) { display: none !important; }
+  :root:root:root:root:root:root:root:root:root:root:root .m-dict-view .vc .vc-head .vc-round.vc-menu { display: none !important; }   /* Tra từ: ⋯ nằm ở hàng thao tác đáy (m-dict-dock) */
+}
+.vcm-list { display: grid; gap: 2px; padding: 4px 0 10px; }
+.vcm-it { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 6px 4px; border-radius: 0; cursor: pointer;
+  font: 700 16px/1.25 var(--font, inherit); color: var(--ink); -webkit-tap-highlight-color: transparent; }
+.vcm-it + .vcm-it { box-shadow: inset 0 1px 0 var(--line); }
+.vcm-it:active, .vcm-it:focus-visible { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.vcm-it:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.vcm-ic { flex: none; width: 40px; height: 40px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 14%, transparent); position: relative; }
+.vcm-ic::after { content: ""; position: absolute; inset: 9px; background: var(--accent); -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
+.vcm-it[data-k="write"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l1-4L16 5l3 3L8 19z'/%3E%3Cpath d='M14 7l3 3'/%3E%3C/svg%3E"); }
+.vcm-it[data-k="mic"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='3' width='6' height='11' rx='3'/%3E%3Cpath d='M5 11a7 7 0 0 0 14 0M12 18v3'/%3E%3C/svg%3E"); }
+.vcm-it[data-k="more"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H9l-5 4z'/%3E%3Cpath d='M8 9.5h8M8 12.5h5'/%3E%3C/svg%3E"); }
+.vcm-it[data-k="real"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5.5v13l11-6.5z' fill='%23000'/%3E%3C/svg%3E"); }
+/* Vị trí nút ⋯ cạnh ♡ 🔊 ở đầu thẻ (≤600px). Thẻ trượt: ♡ nổi góc phải → ⋯ nổi bên trái ♡. Thẻ danh sách: thêm 1 cột lưới đầu thẻ (fs 100%: cột 4 · fs ≥115%: cột 2). */
+@media (max-width: 600px) {
+  :root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-slide .vc .vc-head .vc-round.vc-menu { position: absolute; top: 10px; right: 56px; width: 40px; height: 40px; min-height: 40px; margin: 0; padding: 0; border-radius: 50%; box-sizing: border-box;
+    place-items: center; color: var(--ink); background: var(--glass, var(--panel)); border: 1px solid var(--glass-hi, var(--line)); }
+  :root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-grid > .vc .vc-head .vc-round.vc-menu { width: 36px; height: 36px; min-height: 36px; margin: 0; padding: 0; border-radius: 50%; box-sizing: border-box; place-items: center; color: var(--ink);
+    background: var(--glass, var(--panel)); border: 1px solid var(--glass-hi, var(--line)); }
+  :root:root:root:root:root:root:root:root:root:root:root:not(:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"], [data-ng-read="1"])) .m-fs .vs-view:not(.m-dict-view) .vs-grid > .vc > .vc-head {
+    grid-template-columns: minmax(0, max-content) minmax(0, max-content) minmax(0, 1fr) auto auto auto; }
+  :root:root:root:root:root:root:root:root:root:root:root:not(:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"], [data-ng-read="1"])) .m-fs .vs-view:not(.m-dict-view) .vs-grid > .vc .vc-head :is(.vc-round.vc-menu) { grid-column: 4; grid-row: 1; }
+  :root:root:root:root:root:root:root:root:root:root:root:not(:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"], [data-ng-read="1"])) .m-fs .vs-view:not(.m-dict-view) .vs-grid > .vc .vc-head .vc-round.save { grid-column: 5; }
+  :root:root:root:root:root:root:root:root:root:root:root:not(:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"], [data-ng-read="1"])) .m-fs .vs-view:not(.m-dict-view) .vs-grid > .vc .vc-head .vc-round.hear { grid-column: 6; }
+  :root:root:root:root:root:root:root:root:root:root:root:not(:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"], [data-ng-read="1"])) .m-fs .vs-view:not(.m-dict-view) .vs-grid > .vc .vc-head .vc-pos { grid-column: 4 / 7; }
+}
+@media (max-width: 600px) {
+  :root:root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"], [data-ng-read="1"]) .m-fs .vs-view:not(.m-dict-view) .vs-grid > .vc > .vc-head { grid-template-columns: minmax(max-content, 1fr) auto auto auto; column-gap: 6px; }
+  :root:root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"], [data-ng-read="1"]) .m-fs .vs-view:not(.m-dict-view) .vs-grid > .vc .vc-head .vc-r { white-space: nowrap; }
+  :root:root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"], [data-ng-read="1"]) .m-fs .vs-view:not(.m-dict-view) .vs-grid > .vc .vc-head .vc-round.vc-menu { grid-column: 2; grid-row: 2 / 4; align-self: center; }
+  :root:root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"], [data-ng-read="1"]) .m-fs .vs-view:not(.m-dict-view) .vs-grid > .vc .vc-head .vc-round.save { grid-column: 3; }
+  :root:root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"], [data-ng-read="1"]) .m-fs .vs-view:not(.m-dict-view) .vs-grid > .vc .vc-head .vc-round.hear { grid-column: 4; }
+}
+/* thẻ trượt: ♡ và ⋯ nổi góc trên → chữ từ bắt đầu dưới hai nút, không đè lên (mọi cỡ chữ) */
+@media (max-width: 600px) {
+  :root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-w { margin-top: 44px; }
+}

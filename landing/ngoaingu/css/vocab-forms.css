@@ -9,4 +9,3 @@
 .vc-form:hover { border-color: var(--accent); }
 .vc-form:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .vc-forms-3 { margin-top: 8px; font-size: 13px; color: var(--ink2); }
-.vc.vc-more-on > .vc-forms { display: none; }

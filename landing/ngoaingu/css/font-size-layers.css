@@ -22,7 +22,7 @@
 :root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .vs-view { height: auto; min-height: 100%; }
 :root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .vs-view :is(.vs-slider, .vs-track) { flex: 0 0 auto; }
 :root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .vs-view .vs-track > .vs-slide { max-height: none; overflow: visible; justify-content: flex-start; }
-:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .vs-view .vs-slide .vc { max-height: none; overflow: visible; }
+:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .vs-view .vs-slide .vc { max-height: none; overflow: visible; flex: 0 0 auto; }
 /* trang kiểu app (m-app) cố định bằng chiều cao màn hình: main phóng to hơn màn thì cho cuộn thay vì cắt */
 :root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]).m-app main { overflow-y: auto; }
 /* khung cố định (thanh đáy màn toàn màn hình, ô tra từ ở dock): chữ cũng theo cỡ chữ nhưng tối đa 1.25 để thanh không che quá nhiều nội dung */

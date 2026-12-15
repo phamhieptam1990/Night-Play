@@ -1,6 +1,7 @@
 /* Thẻ từ: từ gốc + nút nghe, cách đọc (EN: IPA; JA: kana + romaji; KO: romanization), loại từ, nghĩa theo ngôn ngữ giao diện,
    ví dụ, bản tương đương EN/JA/KO (bấm để nghe), luyện nói có thanh % khớp, lưu sổ từ, nhãn nguồn. */
 import * as Speech from "../learn/speech.js";
+import { sayActive } from "./say-active.js";
 import * as NB from "./notebook.js";
 import { score } from "../learn/scoring.js";
 import { romaji } from "../learn/lang-rules/ja.js";
@@ -13,6 +14,7 @@ import { hlWord, hlViet } from "./hl.js";
 import { youglishRow } from "./youglish.js";
 import { examRow } from "./exam-layer.js";
 import { isMobile } from "./more-pop.js";
+import { attachMenu } from "./card-menu.js";
 const el = (tag, cls, txt) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -27,8 +29,8 @@ export function reading(e) {
   return e.r ? (/^[/[]/.test(e.r) ? e.r : "/" + e.r + "/") : "";
 }
 const uniq = (s) => [...new Set(String(s || "").split("; "))].join("; ");
-export function say(e, t, note) {
-  if (!Speech.speak(e.w, e.lang)) {
+export function say(e, t, note, btn) {
+  if (!(btn ? sayActive(btn, e.w, e.lang) : Speech.speak(e.w, e.lang))) {
     note.textContent = t("noVoice");
     note.hidden = false;
   }
@@ -88,7 +90,8 @@ export function card(e, ctx, opts) {
     w = el("h3", "vc-w", e.w);
   w.lang = e.lang;
   const hear = round("hear", icon("speaker", 30), t("v.hear"));
-  hear.onclick = () => say(e, t, note);
+  hear.setAttribute("aria-pressed", "false");
+  hear.onclick = () => say(e, t, note, hear);
   top.append(hear);
   const rd = reading(e);
   const rdEl = el("div", "vc-r", rd);
@@ -145,6 +148,7 @@ export function card(e, ctx, opts) {
     tr.forEach((l) => {
       const b = el("button", "vc-tile");
       b.type = "button";
+      b.setAttribute("aria-pressed", "false");
       b.setAttribute("aria-label", NAMES[l] + ": " + e.tr[l].w + " — " + t("v.hear"));
       b.appendChild(el("small", "", SHORT[l]));
       const ww = el("b", "", e.tr[l].w);
@@ -153,7 +157,7 @@ export function card(e, ctx, opts) {
       if (e.tr[l].r) b.appendChild(el("span", "", e.tr[l].r));
       b.appendChild(icon("speaker", 22));
       b.onclick = () => {
-        if (!Speech.speak(e.tr[l].w, l)) {
+        if (!sayActive(b, e.tr[l].w, l)) {
           note.textContent = t("noVoice");
           note.hidden = false;
         }
@@ -219,6 +223,7 @@ export function card(e, ctx, opts) {
   if (real) c.appendChild(real);
   const exam = examRow(e, t, ui);
   if (exam) c.appendChild(exam);
+  attachMenu(c, top, t);   /* điện thoại: ⋯ Thêm gom 4 nút dưới thẻ (css/vc-menu.css) */
   if (e.src && e.src !== "topic") c.appendChild(el("div", "vc-src", t("v.src." + e.src)));
   return c;
 }

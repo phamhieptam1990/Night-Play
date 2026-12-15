@@ -1,6 +1,6 @@
 /* Thẻ từ: (1) nút "⋯" mở bảng tối đa 10 câu ví dụ có dịch tiếng Việt (mảnh data/dict/mx-*.json, nạp lười khi có từ);
    (2) phiên âm IPA bổ sung từ API khi gói offline chưa có (tiếng Anh). Không bao giờ ném lỗi. */
-import { openPop, isMobile } from "./more-pop.js";
+import { openPop } from "./more-pop.js";
 import * as Speech from "../learn/speech.js";
 import { icon } from "../icons.js";
 import { shardKey, shardFile } from "./shard-key.js";
@@ -23,6 +23,12 @@ const el = (tag, cls, txt) => {
   if (txt != null) e.textContent = txt;
   return e;
 };
+function ensureCss() {   /* kiểu popup Ví dụ: css/m-pop-ex.css */
+  if (document.querySelector("link[data-pop-ex]")) return;
+  const l = document.createElement("link");
+  l.rel = "stylesheet"; l.href = "/ngoaingu/css/m-pop-ex.css"; l.dataset.popEx = "";
+  document.head.append(l);
+}
 /* danh sách [câu, bản dịch Việt] hoặc null */
 export async function sentencesOf(lang, w) {
   const m = await jget(D + "meta.json"),
@@ -69,23 +75,18 @@ export function attachMore(e, host, t) {
   sentencesOf(e.lang, e.w).then((l) => {
     if (l && l.length > 1) {
       list = l;
+      btn.dataset.n = l.length;
       btn.hidden = false;
     }
   });
-  btn.onclick = () => {
-    if (isMobile()) {   /* mobile: mở popup, không xổ trong thẻ */
-      if (!box.childNodes.length) fill();
-      const ol = box.querySelector(".vc-more-l");
-      btn.setAttribute("aria-expanded", "true");
-      openPop(t("v.moreH", { n: list.length }), ol, btn, () => { box.appendChild(ol); btn.setAttribute("aria-expanded", "false"); });
-      return;
-    }
-    const open = btn.getAttribute("aria-expanded") !== "true";
-    btn.setAttribute("aria-expanded", open);
-    btn.classList.toggle("on", open);
-    box.hidden = !open;
-    if (host.parentNode) host.parentNode.classList.toggle("vc-more-on", open); /* mở: thẻ chỉ còn từ + IPA + danh sách câu */
-    if (open && !box.childNodes.length) fill();
+  btn.onclick = () => {   /* mọi cỡ màn: mở popup (máy tính = hộp giữa màn hình), không xổ trong thẻ */
+    if (!box.childNodes.length) fill();
+    const ol = box.querySelector(".vc-more-l");
+    btn.setAttribute("aria-expanded", "true");
+    ensureCss();
+    ol.classList.add("m-pop-ex");
+    const back = () => { box.appendChild(ol); btn.setAttribute("aria-expanded", "false"); };
+    openPop(t("v.exTitle") + " · " + e.w, ol, btn, back, t("v.exCount", { n: list.length }));
   };
   function fill() {
     {

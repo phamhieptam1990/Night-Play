@@ -50,8 +50,7 @@
   :root:root:root .sp-pick-r { height: auto; min-height: 52px; padding-block: 6px; }
 
   /* ---- F-6 Lộ trình: hàng 7/30 ngày + "0/7" xuống dòng, không đè nút EN ---- */
-  #planApp > .pl-top { flex-wrap: wrap; row-gap: 4px; padding-right: 48px; box-sizing: border-box; }
-  #planApp .pl-top .pl-sum { margin: 0 0 0 auto; }
+  #planApp > .pl-top { flex-wrap: wrap; row-gap: 4px; box-sizing: border-box; }
   /* lề trái/phải Lộ trình ≈12px thật (trước: .pl-wrap 16 + #planApp 12 cộng dồn = 28px): thẻ rộng hết cột; chia cho --ng-fs vì main bị zoom */
   :root:root:root:root:root .planpg .pl-wrap { padding-inline: calc(12px / var(--ng-fs, 1)); }
   :root:root:root:root:root .planpg #planApp { padding-inline: 0; }
@@ -83,9 +82,8 @@
 
 /* Cỡ chữ ≥ 150%: nút 🌐 (góc phải trên, zoom theo cỡ chữ) có hàng riêng — nội dung trang đẩy xuống thay vì bị nút đè. Dùng --ng-fs trực tiếp (không cần data-ng-fs): 0 ở ≤ 140%, 1 ở ≥ 150% */
 @media (max-width: 600px) {
-  :root:root:root:root:root .st-list:has(.st-top > .m-lang-g), :root:root:root:root:root #planApp.pl-app:has(.pl-top > .m-lang-g) {
+  :root:root:root:root:root .st-list:has(.st-top > .m-lang-g) {
     --ng-big: clamp(0, calc((var(--ng-fs, 1) - 1.4) * 100), 1);
     padding-top: calc(var(--ng-big) * 46px + var(--ng-pt0, 0px));
   }
-  :root:root:root:root:root #planApp.pl-app:has(.pl-top > .m-lang-g) { --ng-pt0: 8px; }
 }

@@ -1,0 +1,6 @@
+/* Màn chủ đề (slide + danh sách), mobile: bỏ hàng nút Ôn thẻ / Ôn nhanh 10 từ — hai mục nằm trong menu ⋯ của thanh màn (js/vocab/fs-detail.js), chỗ trống dành cho thẻ.
+   (Hàng thao tác 🔊 ♡ ⋯ của thẻ trượt: css/m-act-row.css.) */
+@media (max-width: 600px) {
+  :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view:has(> .vt-bar) > .vs-head { display: none; }
+  :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view:has(> .vt-bar):has(> .vs-grid) > .vs-grid { padding-top: 0; padding-bottom: 12px; }
+}

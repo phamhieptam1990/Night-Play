@@ -38,3 +38,17 @@ html[data-theme="dark"] .m-ps-mic .ic { filter: brightness(0); }
 @keyframes m-ps-pulse { 50% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--accent) 22%, transparent); } }
 @media (prefers-reduced-motion: reduce) { .m-ps-mic.rec { animation: none; } }
 :root:root:root .m-pop-write > * { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+/* Máy tính: popup là hộp giữa màn hình (mobile giữ sheet đáy ở trên) */
+@media (min-width: 601px) {
+  .m-pop { align-items: center; justify-content: center; }
+  .m-pop-sheet { width: min(640px, 92vw); max-height: 80dvh; border-radius: 20px; padding-bottom: 0; box-shadow: 0 24px 60px rgb(0 0 0 / .3); animation: m-pop-zoom .2s cubic-bezier(.2, .8, .2, 1) both; }
+  :root:root:root:root .m-pop-sheet { border-radius: 20px; box-shadow: 0 24px 60px rgb(0 0 0 / .3), inset 0 1px 0 var(--card-hi, transparent); overflow: hidden; }
+  .m-pop-h { min-height: 60px; padding: 0 10px 0 24px; font-size: 18px; }
+  .m-pop-b { padding: 6px 24px 20px; }
+  .m-pop-b .vc-more-s { font-size: 17px; min-height: 44px; }
+  .m-pop-b .vc-more-v { padding-left: 32px; font-size: 15px; }
+  .m-pop-b .vc-more-s:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+  .m-pop-b .vc-more-s:hover .vc-more-t { color: var(--accent); }
+  :root:root:root:root .m-pop-b .vc-more-l li:nth-child(2) { border-top: 0; }
+  @keyframes m-pop-zoom { from { opacity: 0; transform: scale(.96); } }
+}

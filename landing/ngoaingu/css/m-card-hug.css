@@ -1,0 +1,46 @@
+/* Thẻ ôm nội dung: thanh "Hoàn thành ngày này" không còn vệt trống 68px dưới nút.
+   Phần nền phủ tới đáy màn (che nội dung cuộn dưới thanh) chuyển sang ::after, thẻ chỉ cao bằng nút + lề. */
+@media (max-width: 600px) {
+  :root:root:root:root:root:root:root body.planpg .m-fs .pl-fin {
+    bottom: 0;
+    margin-bottom: 0;
+    padding-bottom: var(--m-s2, 8px);
+  }
+  :root:root:root:root:root:root:root body.planpg .m-fs .pl-fin::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: calc(68px + var(--m-bottom, 0px));
+    background: var(--panel);
+    pointer-events: none;
+  }
+  :root:root:root:root:root:root:root .m-fs .st-detail > .pl-card:has(.st-stage button.go) {
+    bottom: 0;
+    margin-bottom: 0;
+    padding-bottom: var(--m-s2, 8px);
+  }
+  :root:root:root:root:root:root:root .m-fs .st-detail > .pl-card:has(.st-stage button.go)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: calc(68px + var(--m-bottom, 0px));
+    background: var(--panel);
+    pointer-events: none;
+  }
+  /* Thẻ lồng thẻ ở trang Lộ trình (thẻ bước trong khung màn): bỏ nền/viền/lề ngang của thẻ ngoài,
+     chỉ giữ lề màn, để cột chữ rộng khi cỡ chữ lớn. */
+  :root:root:root:root:root:root:root body.planpg .m-fs .pl-day > .pl-card {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    padding-inline: 0;
+  }
+  :root:root:root:root:root:root:root body.planpg .m-fs .m-fs-body {
+    padding-inline: max(12px, calc(var(--m-page, 16px) - 4px));
+  }
+}

@@ -12,7 +12,7 @@ const el = (tag, cls, txt) => {
   if (txt != null) e.textContent = txt;
   return e;
 };
-/* opts.swap: đổi vai (bạn đóng bên A, đối tác nói các câu của B); opts.hard: ẩn nghĩa tiếng Việt để nghe và nói không nhìn gợi ý */
+/* opts.autoStart: chạy ngay (không nút Bắt đầu); box.stop() tắt mic. opts.swap: đổi vai (bạn đóng bên A, đối tác nói các câu của B); opts.hard: ẩn nghĩa tiếng Việt để nghe và nói không nhìn gợi ý */
 export function roleplay(lines, t, ui, lang, onDone, opts) {
   opts = opts || {};
   if (opts.swap) lines = lines.map((x) => [x[0] === "A" ? "B" : "A"].concat(x.slice(1)));
@@ -157,6 +157,13 @@ export function roleplay(lines, t, ui, lang, onDone, opts) {
     setTimeout(() => {
       if (!matchMedia("(pointer:coarse)").matches) inp.focus({ preventScroll: true });
     }, 0);
+  }
+  box.stop = () => {
+    if (stopMic) stopMic(); /* tắt mic đang nghe (popup đóng) */
+  };
+  if (opts.autoStart) {
+    next(); /* popup Kho tình huống: vào hội thoại ngay, không có nút Bắt đầu */
+    return box;
   }
   const go = el("button", "ng-btn go", t("p.rp.start"));
   go.type = "button";

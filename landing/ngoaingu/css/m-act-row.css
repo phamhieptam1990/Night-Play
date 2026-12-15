@@ -1,0 +1,28 @@
+/* Hàng thao tác dưới băng thẻ trượt (js/vocab/slide-acts.js): 🔊 (nhấn) ♡ ⋯ trái + ‹ n/N › phải — cùng kích thước/khoảng cách với .m-dk-acts của Tra từ (css/m-dict-dock.css).
+   Máy tính: ba nút ẩn (nút gốc trong thẻ giữ nguyên). Mobile: ẩn 🔊 ♡ ⋯ trong thẻ trượt → thẻ chỉ còn nội dung, ngắn hơn. */
+.sa-b { display: none; }
+@media (max-width: 600px) {
+  :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-w { margin-top: 8px; }   /* không còn hàng nút trên đầu thẻ → từ lên sát mép trên */
+  :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc :is(.vc-head .vc-round.hear, .vc-round.save, .vc-head .vc-round.vc-menu) { display: none; }
+  :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view .vs-sbar { display: flex; align-items: center; justify-content: flex-start; gap: 10px; height: 56px; padding: 0 14px; box-sizing: border-box; margin-top: 8px; }
+  :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view .vs-sbar .sp { margin-left: auto; }
+  :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view .vs-sbar .sa-b { all: unset; box-sizing: border-box; cursor: pointer; flex: none; display: grid; place-items: center; border-radius: 50%; color: var(--ink); }
+  :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view .vs-sbar .sa-b[hidden] { display: none; }
+  :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view .vs-sbar .sa-b:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view .vs-sbar .sa-hear { order: 1; width: 52px; height: 52px; background: linear-gradient(135deg, var(--nx, var(--accent)), var(--cy, var(--accent))); box-shadow: 0 0 14px -2px var(--glow, var(--accent)); }
+  :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view .vs-sbar .sa-hear .ic { width: 26px; height: 26px; filter: brightness(0); opacity: .85; }
+  :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view .vs-sbar :is(.sa-save, .sa-more) { order: 2; width: 44px; height: 44px; background: var(--glass, var(--panel)); border: 1px solid var(--glass-hi, var(--line)); }
+  :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view .vs-sbar .sa-save .ic { width: 24px; height: 24px; }
+  :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view .vs-sbar .sp { order: 3; }
+  :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view .vs-sbar .sa-b:active { transform: scale(.96); }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="dark"]) .m-fs .vs-view .vs-sbar .sa-hear { background: var(--accent); }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme="dark"]) .m-fs .vs-view .vs-sbar .sa-hear .ic { filter: brightness(0) invert(1); opacity: 1; }
+  :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view .vs-sbar .sa-hear.speaking { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent), 0 0 0 5px var(--accent); }
+  :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view .vs-sbar .sa-hear.speaking .ic { animation: vc-spk .7s ease-in-out infinite alternate; }
+  /* Hàng thao tác NEO CỐ ĐỊNH ngay trên thanh màn (cách đáy 76px/cỡ chữ), thẻ chiếm vùng giữa với chiều cao cố định: ngắn thì căn giữa trong vùng, dài thì cuộn trong vùng — hàng nút không nhảy lên xuống */
+  :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view .vs-sbar { position: fixed; left: 0; right: auto; width: 100vw; bottom: 76px; zoom: calc(1 / var(--ng-fs, 1)); z-index: 2; margin: 0; }   /* hàng nút giữ cỡ 100% (chỉ chữ phóng) để vừa 375px */
+  :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view .vs-slider { flex: 0 0 auto; display: block; }
+  :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view .vs-track { height: calc((100dvh - 168px) / var(--ng-fs, 1)); max-height: none; }
+  :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view .vs-track > .vs-slide { height: 100%; max-height: none; align-self: stretch; display: flex; flex-direction: column; justify-content: flex-start; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+  :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view .vs-track > .vs-slide > .vc { flex: 0 0 auto; max-height: none; overflow: visible; margin-block: auto; }
+}

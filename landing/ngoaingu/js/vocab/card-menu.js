@@ -1,0 +1,58 @@
+/* Nút "⋯ Thêm" của thẻ từ (điện thoại ≤600px): gom Ví dụ · Cách viết · Luyện nói · Giọng thật vào MỘT popup danh sách thay cho hàng 4 nút dưới thẻ.
+   Mục nào thẻ không có thì ẩn; không còn mục nào thì ẩn nút. Bấm mục = đóng popup rồi bấm đúng nút/liên kết sẵn có của thẻ
+   (css/vc-menu.css giấu hàng 4 nút).
+   Máy tính: nút bị CSS ẩn, hàng nút giữ như cũ. Chuỗi cứng vi/en theo lang trang (chưa vào i18n). */
+import { openPop } from "./more-pop.js";
+const css = () => {
+  if (document.querySelector("link[data-vc-menu]")) return;
+  ["vc-menu", "m-slide-top-row"].forEach((n) => {
+    const l = document.createElement("link");
+    l.rel = "stylesheet"; l.href = new URL("../../css/" + n + ".css", import.meta.url).href; l.dataset.vcMenu = "";
+    document.head.append(l);
+  });
+};
+const vi = () => !/^en/i.test(document.documentElement.lang || "vi");
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+/* [khoá, bộ chọn nút trong thẻ, nhãn vi, nhãn en] */
+const ITEMS = [   /* [khoá, bộ chọn, khoá i18n, vi, en] — không có t() thì dùng chữ vi/en theo lang trang */
+  ["more", ".vc-more", "v.menuEx", "Ví dụ", "Examples"],
+  ["write", ".vc-write", "v.menuWrite", "Cách viết", "Writing"],
+  ["mic", ".vc-mic", "v.menuMic", "Luyện nói", "Speaking"],
+  ["real", ".vc-real-a:not(.vc-real-b)", "v.menuReal", "Giọng thật", "Real voices"],
+];
+export function menuItems(c, t) {
+  return ITEMS.map(([k, sel, key, v, e]) => {
+    const b = c.querySelector(sel);
+    if (!b || b.hidden) return null;
+    const n = k === "more" && b.dataset.n ? " (" + b.dataset.n + ")" : "";
+    return { k, b, label: (t ? t(key) : vi() ? v : e) + n };
+  }).filter(Boolean);
+}
+export function attachMenu(c, host, t) {
+  css();
+  const L = t ? t("v.menuMore") : vi() ? "Thêm" : "More";
+  const btn = el("button", "vc-round vc-menu");
+  btn.type = "button"; btn.hidden = true;
+  btn.setAttribute("aria-haspopup", "dialog"); btn.setAttribute("aria-label", L); btn.title = L;
+  btn.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">'
+    + '<circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg>';
+  host.insertBefore(btn, host.querySelector(".vc-round.save") || host.firstChild);
+  const refresh = () => { btn.hidden = !menuItems(c, t).length; };
+  refresh();
+  new MutationObserver(refresh).observe(c, { subtree: true, attributes: true, attributeFilter: ["hidden"], childList: true });
+  btn.onclick = () => {
+    const items = menuItems(c, t);
+    if (!items.length) return;
+    const list = el("div", "vcm-list");
+    let close = null;
+    items.forEach(({ k, b, label }) => {
+      const it = el("button", "vcm-it");
+      it.type = "button"; it.dataset.k = k;
+      it.append(el("i", "vcm-ic"), el("span", "", label));
+      it.onclick = () => { close(); b.click(); };
+      list.append(it);
+    });
+    close = openPop(L, list, btn);
+  };
+  return btn;
+}

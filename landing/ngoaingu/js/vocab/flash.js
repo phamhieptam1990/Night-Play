@@ -3,6 +3,7 @@ import * as Speech from "../learn/speech.js";
 import * as NB from "./notebook.js";
 import { reading } from "./card.js";
 import { icon } from "../icons.js";
+import { slidePager } from "../ui/slide-pager.js";
 import { ensureCss } from "./deck-base.js";
 import * as Progress from "../learn/progress.js";
 const el = (tag, cls, txt) => {
@@ -70,7 +71,10 @@ export function flash(root, words, ctx, onClose, opts) {
     close.type = "button";
     close.onclick = onClose;
     bar.appendChild(close);
-    bar.appendChild(el("span", "fl-count", Math.min(i + 1, deck.length) + "/" + deck.length));
+    const pg = slidePager({ readonly: true });   /* cùng kiểu thanh chuyển slide, chỉ hiện số (thẻ ôn tự chuyển khi chọn Nhớ/Chưa nhớ) */
+    pg.el.classList.add("fl-count");
+    pg.set(Math.min(i, deck.length - 1), deck.length);
+    bar.appendChild(pg.el);
     root.appendChild(bar);
     const prog = el("div", "fl-prog"),
       pi = el("i");

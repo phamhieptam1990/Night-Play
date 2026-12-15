@@ -1,0 +1,77 @@
+/* Popup hội thoại của Kho tình huống (js/sit/sit-pop.js): máy tính = hộp giữa màn hình + nền mờ; điện thoại (≤600px) = toàn màn hình, trên cả màn mFs.
+   Màu theo theme nằm trọn trong khối cuối tệp (nền đặc + chữ cùng một quy tắc, không phụ thuộc nền gradient có áp hay không). */
+html.sp-lock, html.sp-lock body { overflow: hidden; }
+.sp-wrap { position: fixed; inset: 0; z-index: 2147482900; display: flex; align-items: center; justify-content: center; }
+.sp-scrim { position: absolute; inset: 0; background: color-mix(in srgb, #000 58%, transparent); backdrop-filter: blur(3px); animation: sp-fade .18s both; }
+.sp-dlg.pl-card { position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: min(680px, 92vw); height: min(86dvh, 760px); margin: 0; padding: 0;
+  overflow: hidden; border-radius: 24px; animation: sp-in .22s cubic-bezier(.2, .8, .2, 1) both; }
+.sp-head { flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 16px; border-bottom: 1px solid var(--sp-line); }
+.sp-head > * { zoom: min(var(--ng-fs, 1), 1.25); }
+.sp-head h3 { flex: 1; min-width: 0; margin: 0; font-size: 17px; line-height: 1.25; font-weight: 750; color: var(--sp-ink); overflow-wrap: anywhere; }
+.sp-head .sp-ic { flex: none; width: 32px; height: 32px; }
+.sp-x { all: unset; box-sizing: border-box; position: relative; flex: none; width: 44px; height: 44px; min-width: 44px; border-radius: 50%; cursor: pointer; font-size: 0; line-height: 0;
+  color: var(--sp-ink); background: var(--sp-x); -webkit-tap-highlight-color: transparent; }
+.sp-x::before, .sp-x::after { content: ""; position: absolute; left: 50%; top: 50%; width: 20px; height: 2.4px; margin: -1.2px 0 0 -10px; border-radius: 2px; background: currentColor; }
+.sp-x::before { transform: rotate(45deg); }
+.sp-x::after { transform: rotate(-45deg); }
+.sp-x:focus-visible { outline: 2px solid var(--sp-ink); outline-offset: 2px; }
+.sp-dlg:focus { outline: 0; }
+.sp-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; 
+  box-sizing: border-box; zoom: var(--ng-fs, 1); overflow-y: auto; overscroll-behavior: contain; }
+.sp-body > .rp-box { flex: 1 1 auto; min-height: min-content; display: flex; flex-direction: column; gap: 10px; }
+.sp-body .rp-log { flex: 1 1 auto; min-height: 120px; overflow-y: auto; align-content: start; overscroll-behavior: contain; padding-right: 2px; }
+.sp-body .rp-ctl { flex: none; }
+.sp-after { flex: none; display: grid; gap: 10px; }
+.sp-after:empty { display: none; }
+.sp-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.sp-acts > * { flex: 1 1 auto; justify-content: center; }
+@keyframes sp-in { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+@keyframes sp-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sp-dlg, .sp-scrim { animation: none !important; } }
+@media (max-width: 600px) {
+  .sp-wrap { align-items: stretch; height: 100vh; height: 100dvh; }
+  .sp-dlg.pl-card { width: 100%; height: 100%; border-radius: 0; animation-name: sp-up; }
+  .sp-head { padding-top: calc(10px + env(safe-area-inset-top, 0px)); }
+  .sp-body { padding: 10px calc(14px / var(--ng-fs, 1)) calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .sp-body .rp-ctl .ng-input { font-size: 16px; }
+  @keyframes sp-up { from { transform: translateY(100%); } }
+}
+/* ---- màu theo theme: popup (.sp-dlg) + thẻ Bắt đầu (.sp-card). :not(#sp) thắng rp-glass / pn-glass / m-flat-p4 mà không cần chuỗi :root. Mặc định = tối. ---- */
+.pl-card:is(.sp-dlg, .sp-card):not(#sp) {
+  --sp-ink: #fff; --sp-mut: rgba(255, 255, 255, .78); --sp-line: rgba(255, 255, 255, .22); --sp-x: rgba(255, 255, 255, .16);
+  --sp-bub: rgba(255, 255, 255, .12); --sp-bubline: rgba(255, 255, 255, .24); --sp-btn: rgba(255, 255, 255, .14); --sp-btnline: rgba(255, 255, 255, .4); --sp-btnink: #fff;
+  --sp-own: linear-gradient(135deg, #ffa36b, #ff6b3d); --sp-ownsh: rgba(255, 107, 61, .35); --sp-yl: #ffb020; --sp-hint: #fff; --sp-ok: #7be0a8; --sp-bad: #ffcf6b; --sp-ear: #fff;
+  --ink: #fff; --muted: rgba(255, 255, 255, .78); --ink2: rgba(255, 255, 255, .85); --bg: rgba(255, 255, 255, .12); --panel: rgba(255, 255, 255, .14);
+  --line: rgba(255, 255, 255, .3); --np-edge: rgba(255, 255, 255, .3);
+  color: #fff; border: 0; background-color: #1b1030; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 18px 44px rgba(0, 0, 0, .35);
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--pk, #4a1e40) 86%, #1b1030), color-mix(in srgb, var(--pk, #4a1e40) 96%, #000)); }
+.pl-card.sp-card:not(#sp) { border-radius: 24px;
+  background-image: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--pm, #d9726a) 38%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--pk, #4a1e40) 86%, #1b1030), color-mix(in srgb, var(--pk, #4a1e40) 96%, #000)); }
+html:not([data-theme="dark"]) .pl-card:is(.sp-dlg, .sp-card):not(#sp) {
+  --sp-ink: #1f1b18; --sp-mut: #54504b; --sp-line: rgba(31, 27, 24, .14); --sp-x: rgba(31, 27, 24, .09);
+  --sp-bub: #eaf6f8; --sp-bubline: rgba(31, 27, 24, .14); --sp-btn: #fff; --sp-btnline: var(--accent, #00707b); --sp-btnink: var(--accent, #00707b);
+  --sp-own: linear-gradient(135deg, #d9561f, #b83d12); --sp-ownsh: rgba(184, 61, 18, .28); --sp-yl: #9a5a00; --sp-hint: #1f1b18; --sp-ok: #0a6b3c; --sp-bad: #8a4a00; --sp-ear: var(--accent, #00707b);
+  --ink: #1f1b18; --muted: #54504b; --ink2: #3a3632; --bg: #eaf6f8; --panel: #fff; --line: rgba(31, 27, 24, .18); --np-edge: rgba(31, 27, 24, .14);
+  color: #1f1b18; border: 1px solid rgba(31, 27, 24, .1); background-color: #f4fbfc; box-shadow: inset 0 1px 0 #fff, 0 18px 44px rgba(20, 60, 70, .22);
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--nx, #12b5c4) 14%, #fff), color-mix(in srgb, var(--nx, #12b5c4) 5%, #fff)); }
+html:not([data-theme="dark"]) .pl-card.sp-card:not(#sp) { box-shadow: inset 0 1px 0 #fff, 0 8px 24px rgba(20, 60, 70, .14); }
+/* phần tử con: chỉ đọc biến --sp-* ở trên */
+.pl-card:is(.sp-dlg, .sp-card):not(#sp) :is(h3, .pl-h) { color: var(--sp-ink); }
+.sp-dlg:not(#sp) .rp-b { border: 0; border-radius: 20px 20px 20px 6px; background: var(--sp-bub); box-shadow: inset 0 0 0 1px var(--sp-bubline); color: var(--sp-ink); }
+.sp-dlg:not(#sp) .rp-b.b { border-radius: 20px 20px 6px 20px; color: #fff; background: var(--sp-own); box-shadow: 0 6px 16px var(--sp-ownsh); }
+.sp-dlg:not(#sp) .rp-b.b :is(small, .rp-t) { color: #fff; }
+.sp-dlg:not(#sp) .rp-b small { color: var(--sp-mut); }
+.sp-dlg:not(#sp) .rp-b.b small { color: rgba(255, 255, 255, .92); }
+.sp-dlg:not(#sp) .rp-b > .rp-hear, .sp-dlg:not(#sp) .rp-hear { color: var(--sp-ear); }
+.sp-dlg:not(#sp) .rp-yl { color: var(--sp-yl); }
+.sp-dlg:not(#sp) .rp-you { border-left-color: var(--sp-yl); color: var(--sp-ink); }
+.sp-dlg:not(#sp) .rp-hintbox { border: 0; border-radius: 20px 20px 20px 6px; background: var(--sp-bub); box-shadow: inset 0 0 0 1px var(--sp-yl); color: var(--sp-hint); }
+.sp-dlg:not(#sp) :is(.ng-btn:not(.go), .rp-row .ng-link, .pl-rpmore .ng-link) { border: 1.5px solid var(--sp-btnline); border-radius: 999px; font-weight: 700; color: var(--sp-btnink);
+  text-decoration: none; background: var(--sp-btn); box-shadow: none; }
+.sp-dlg:not(#sp) .ng-btn:not(.go):disabled { opacity: .75; }
+.sp-dlg:not(#sp) .ng-input::placeholder { color: var(--sp-mut); }
+.sp-dlg:not(#sp) .st-save small { color: var(--sp-mut); }
+.sp-dlg:not(#sp) .pb-msg.ok { color: var(--sp-ok); }
+.sp-dlg:not(#sp) .pb-msg.bad { color: var(--sp-bad); }
+@media (max-width: 600px) { .sp-dlg:not(#sp) .rp-b > .rp-hear { width: 44px; height: 44px; min-width: 44px; min-height: 44px; } }

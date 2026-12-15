@@ -8,18 +8,19 @@
 
   /* hàng 1: 7 ngày | 30 ngày (nhỏ, trái) + 🌐 (phải) */
   #planApp > .pl-top { order: 1; display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0; background: none; border: 0; box-shadow: none; }
-  #planApp .pl-plans { display: inline-flex; flex: 0 0 auto; gap: 2px; padding: 0; margin: 0 auto 0 0; border-radius: 99px; background: var(--pv-soft); border: 0; box-shadow: none; width: auto; }
+  #planApp .pl-plans { display: inline-flex; flex: 0 0 auto; order: 1; gap: 2px; padding: 0; margin: 0; border-radius: 99px; background: var(--pv-soft); border: 0; box-shadow: none; width: auto; }
   #planApp .pl-plans .pl-plan { min-height: 40px; height: 40px; padding: 0 14px; border-radius: 99px; border: 0; background: none; box-shadow: none; color: var(--muted); }
   #planApp .pl-plans .pl-plan b { font-size: 13px; font-weight: 700; color: inherit; }
   #planApp .pl-plans .pl-plan.on { background: var(--panel); color: var(--accent); box-shadow: 0 1px 3px rgb(0 0 0 / .12); }
   #planApp .pl-plans .pl-plan.on b { color: var(--accent); }
   html[data-theme="dark"] #planApp .pl-plans .pl-plan.on b { color: var(--on-accent); }   /* tối: m-flat.css tô nền màu nhấn (!important) → chữ dùng --on-accent */
-  #planApp .pl-top .m-lang-btn { margin-left: auto; }
-  #planApp .pl-top .pl-sum { display: block; flex: none; margin: 0 48px 0 auto;   /* chừa chỗ nút 🌐 (absolute, góc phải hàng) */
-    padding: 0; background: none; border: 0; }
+  /* MỘT hàng sát mép trên: [7/30 ngày] [tiến độ 0/30 giữa] [🌐 EN]; cỡ chữ lớn thì tự xuống 2 hàng (wrap) */
+  #planApp > .pl-top { flex-wrap: wrap; row-gap: 6px; }
+  #planApp .pl-top > .m-lang-g > .m-lang-btn { position: static; order: 3; flex: none; margin: 0 0 0 auto; }
+  #planApp .pl-top .pl-sum { display: block; flex: 1 1 auto; text-align: center; margin: 0; padding: 0; background: none; border: 0; order: 2; }
   #planApp .pl-top .pl-sum .ng-meter { display: none; }
   #planApp .pl-top .pl-sum b { font-size: 0; white-space: nowrap; }
-  #planApp .pl-top .pl-sum b::after { content: attr(data-s); font-size: 14px; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+  #planApp .pl-top .pl-sum b::after { content: attr(data-s); font-size: 13px; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
 
   /* hàng 2: chấm ngày — tròn 40px, đủ 7 ngày một hàng; 30 ngày thì cuộn ngang */
   #planApp > .pl-chips { order: 2; display: flex; gap: 6px; justify-content: space-between; overflow-x: auto; scrollbar-width: none; padding: 2px 0; margin: 0; background: none; border: 0; }

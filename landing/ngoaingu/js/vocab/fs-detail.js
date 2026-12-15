@@ -5,6 +5,11 @@ import { deckPager } from "./deck-pager.js";
 export function initFsDetail(C) {
   const { S, t, ui, topics, view, inp, clr } = C;
   initFitWord(view);
+  if (matchMedia("(max-width: 600px)").matches && !document.querySelector("link[data-slide-top-row]")) {   /* ẩn hàng Ôn thẻ/Ôn nhanh cả ở chế độ Danh sách (card-menu.js không chạy) */
+    const l = document.createElement("link");
+    l.rel = "stylesheet"; l.href = new URL("../../css/m-slide-top-row.css", import.meta.url).href; l.dataset.slideTopRow = "";
+    document.head.append(l);
+  }
   let prog = false, dk = null;
   /* 1 tay: ô tra của trang xuống đáy màn (js/m-dict-dock.js), kết quả có hàng thao tác 🔊 ♥ ‹ 1/N › ngay trên ô tra */
   const host = inp && inp.closest(".vp-search");
@@ -46,7 +51,7 @@ export function initFsDetail(C) {
     return [...tr.querySelectorAll(".vs-slide")].find((s) => { const b = s.getBoundingClientRect(); return b.left < r.left + r.width / 2 && b.right > r.left + r.width / 2; }) || null;
   };
   function syncCnt() {
-    const el = view.closest(".m-fs") && view.closest(".m-fs").querySelector(".vfs-cnt"), src = view.querySelector(".vs-cnt");
+    const el = view.closest(".m-fs") && view.closest(".m-fs").querySelector(".vfs-cnt"), src = view.querySelector(".sp-n");
     if (el && src) el.textContent = "· " + src.textContent;
   }
   new MutationObserver(() => requestAnimationFrame(syncCnt)).observe(view, { childList: true, subtree: true, characterData: true });
@@ -104,6 +109,8 @@ export function initFsDetail(C) {
         b.onclick = () => (m.remove(), fn());
         m.appendChild(b);
       };
+      /* Ôn thẻ / Ôn nhanh: hàng nút .vs-head của màn chủ đề bị CSS ẩn trên mobile → vào menu, bấm hộ nút gốc */
+      [...view.querySelectorAll(":scope > .vs-head > .ng-btn")].forEach((bt) => add((bt.textContent || "").trim(), () => bt.click(), bt.classList.contains("go") ? "study" : "quick"));
       if (a) add(a.textContent.replace(/\s*→\s*$/, ""), () => (location.href = a.href), "sit", true);
       offs.forEach((off) => add(off.textContent, () => off.click(), /slide|card|thẻ/i.test(off.textContent) ? "card" : "list"));
       const yg = curSlide() && curSlide().querySelector(".vc-real-a");
@@ -124,7 +131,7 @@ export function initFsDetail(C) {
     const tr = e.target.closest(".vs-track");
     if (!tr) return;
     const r = tr.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
-    const nav = view.querySelectorAll(".vs-snav");
+    const nav = view.querySelectorAll(".vs-sbar .sp-b");
     if (x < 0.16 && nav[0]) nav[0].click();
     else if (x > 0.84 && nav[1]) nav[1].click();
   });

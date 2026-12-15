@@ -21,15 +21,9 @@
   /* bộ đếm "1/20" không còn ở thanh: hiện cạnh thanh tiến độ ở hàng ‹ tiến độ › dưới thẻ */
   :root:root:root:root:root .m-fs-bar .vfs-cnt { display: none; }
   :root:root:root:root:root .m-fs-bar:has(.vfs-cnt) .m-fs-title { flex: 1 1 auto; }
-  :root:root:root:root:root:root .m-fs .vs-view .vs-smid { display: flex; align-items: center; gap: 10px; }
-  :root:root:root:root:root:root .m-fs .vs-view .vs-smid .vs-cnt { display: block; position: static; flex: none; font: 800 13px/1 var(--font, inherit); color: var(--ink); white-space: nowrap; }
-  :root:root:root:root:root:root .m-fs .vs-view .vs-smid .vs-prog { flex: 1 1 auto; min-width: 0; }
   /* bộ đếm của băng thẻ vuốt (Ngữ pháp; js/vocab/deck-pager.js) nằm dưới băng thẻ, giữa màn */
-  :root:root .m-fs .m-dict-pg:not(.m-fs-bar .m-dict-pg) { display: flex; align-items: center; width: fit-content; height: 40px; margin: 10px auto 0; padding: 0 3px; border-radius: 99px;
-    background: color-mix(in srgb, var(--accent) 10%, var(--panel)); }
+  :root:root .m-fs .m-dict-pg:not(.m-fs-bar .m-dict-pg) { width: fit-content; margin: 10px auto 0; }
   :root:root .m-fs .m-dict-pg[hidden] { display: none; }
-  :root:root .m-fs .m-dict-pg span { min-width: 44px; font-size: 14px; }
-  :root:root .m-fs .m-dict-pg button { width: 36px; height: 36px; }
   /* màn thẻ từ (chủ đề): thanh đáy ăn 60px chiều cao → siết khoảng dọc để thẻ vẫn đủ chỗ (viewport 375×553) */
   :root:root:root:root .m-fs .vs-view:has(.vt-bar) { padding-bottom: 0; }
   :root:root:root:root:root .m-fs .vs-view:has(.vt-bar) .vs-head { margin: 8px 14px 0; }

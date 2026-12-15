@@ -1,6 +1,8 @@
 /* Màn chủ đề: tab ngôn ngữ hiển thị, công tắc kiểu xem (Slide / Danh sách) và bộ slide trượt từng thẻ từ
    (vuốt ngang, nút trước/sau, phím ←/→, thanh tiến độ). Không phụ thuộc trạng thái của vocab-ui.js. */
 import { card } from "./card.js";
+import { slidePager } from "../ui/slide-pager.js";
+import { slideActs } from "./slide-acts.js";
 const el = (tag, cls, txt) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -57,27 +59,17 @@ export function slider(words, ctx, start, onIdx) {
     s.appendChild(card(e, ctx, { cls: "slide" }));
     track.appendChild(s);
   });
-  const bar = el("div", "vs-sbar"),
-    prev = el("button", "vs-snav", "‹"),
-    next = el("button", "vs-snav", "›"),
-    mid = el("div", "vs-smid"),
-    cnt = el("b", "vs-cnt"),
-    prog = el("div", "vs-prog"),
-    pi = el("i");
-  prev.type = next.type = "button";
-  prev.setAttribute("aria-label", t("v.prev"));
-  next.setAttribute("aria-label", t("v.next"));
-  prog.appendChild(pi);
-  mid.append(cnt, prog);
-  bar.append(prev, mid, next);
+  const bar = el("div", "vs-sbar");
+  const pg = slidePager({ prev: t("v.prev"), next: t("v.next"), onPrev: () => go(idx() - 1, true), onNext: () => go(idx() + 1, true) }),
+    prev = pg.prev, next = pg.next;
+  bar.append(pg.el);
   const idx = () => Math.max(0, Math.min(words.length - 1, Math.round(track.scrollLeft / Math.max(1, track.clientWidth + 16))));
   const go = (i, smooth) => track.scrollTo({ left: i * (track.clientWidth + 16), behavior: smooth ? "smooth" : "instant" });
+  const syncActs = slideActs(bar, track, () => idx(), t);
   function upd() {
     const i = idx();
-    cnt.textContent = t("v.of", { a: i + 1, b: words.length });
-    pi.style.width = ((i + 1) / words.length) * 100 + "%";
-    prev.disabled = i === 0;
-    next.disabled = i === words.length - 1;
+    pg.set(i, words.length);
+    syncActs();
     fit(i);
     if (onIdx) onIdx(i);
   }
@@ -90,8 +82,6 @@ export function slider(words, ctx, start, onIdx) {
     const ro = new ResizeObserver(() => fit());
     words.forEach((_, i) => ro.observe(track.children[i]));
   }
-  prev.onclick = () => go(idx() - 1, true);
-  next.onclick = () => go(idx() + 1, true);
   track.addEventListener("scroll", () => requestAnimationFrame(upd), { passive: true });
   track.addEventListener("keydown", (e) => {
     if (e.target !== track) return;

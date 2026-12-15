@@ -1,0 +1,18 @@
+/* Popup "Ví dụ · <từ>" (js/vocab/more.js): 1 cột mọi cỡ màn, mỗi câu một hàng — nút loa tròn 40px trái, câu 17–18px đậm, nghĩa 15px. Sheet đáy trên điện thoại, hộp giữa trên máy tính (m-pop.css).
+   Đầu popup: tiêu đề + số câu nhỏ + ✕ tròn 44px (mọi cỡ màn). Màu chỉ dùng biến theme. */
+.m-pop-h { flex-wrap: nowrap; }
+.m-pop-h .m-pop-sub { flex: none; font-size: 13px; font-weight: 600; color: var(--muted, #777); }
+.m-pop-x { margin-left: auto; flex: none; width: 44px; height: 44px; min-width: 44px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; line-height: 1; font-size: 18px;
+  color: var(--ink, #222); background: color-mix(in srgb, var(--ink, #222) 9%, transparent); }
+.m-pop-x:focus:not(:focus-visible) { outline: none; }
+.m-pop-x:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:root:root:root:root:root:root .m-pop-b .vc-more-l.m-pop-ex { display: block; }
+:root:root:root:root:root:root .m-pop-b .m-pop-ex li { display: block; padding: 9px 2px; border-top: 1px solid var(--line, #eee); }
+:root:root:root:root:root:root .m-pop-b .m-pop-ex li:first-child { border-top: 0; }
+:root:root:root:root:root:root .m-pop-b .m-pop-ex .vc-more-s { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 36px; font-size: 17px; font-weight: 800; line-height: 1.35; text-align: left; color: var(--ink); }
+:root:root:root:root:root:root .m-pop-b .m-pop-ex .vc-more-s .ic { flex: none; box-sizing: border-box; width: 32px; height: 32px; margin: 0; padding: 7px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 14%, transparent); }
+:root:root:root:root:root:root .m-pop-b .m-pop-ex .vc-more-s:hover .ic { background: color-mix(in srgb, var(--accent) 24%, transparent); }
+:root:root:root:root:root:root .m-pop-b .m-pop-ex .vc-more-v { margin-top: -2px; padding: 0 0 0 44px; font-size: 15px; line-height: 1.4; color: var(--muted, #777); }
+@media (min-width: 601px) {
+  .m-pop-b .m-pop-ex .vc-more-s { font-size: 18px; }
+}

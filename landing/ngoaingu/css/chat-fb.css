@@ -59,3 +59,7 @@
 body.ng-convo-open #np-fb-btn { display: none; }
 /* Hover tab ngôn ngữ trong khung hội thoại: chữ giữ màu chữ chính (màu nhấn tím đậm chìm trên nền kính tối) */
 :root:root:root .ng-convo .ng-tab:not(.on):hover { color: var(--ink); background-color: color-mix(in srgb, var(--ink) 16%, transparent); }
+/* viền khung hội thoại: bỏ viền sáng 1px quanh màn (lạc tông nền tím); bong bóng: nút loa ở góc, chỉ nhãn đầu né nút, câu chính dùng hết bề rộng */
+:root:root:root .ng-zone.ng-convo { border: 0; }
+:root:root:root .ng-zone.ng-convo .ng-bubble { padding-right: 16px; }
+:root:root:root .ng-zone.ng-convo .ng-bubble > small { display: block; padding-right: 48px; }
