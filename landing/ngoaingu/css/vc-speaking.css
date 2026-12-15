@@ -1,7 +1,12 @@
 /* Trạng thái đang đọc của nút nghe trên thẻ từ (js/vocab/say-active.js): viền + nền màu nhấn, loa nhấp nháy. Không đổi kích thước (viền ngoài bằng box-shadow inset). */
-:root:root:root:root:root:root:root:root:root:root .vc-tile.speaking { background: color-mix(in srgb, var(--accent) 34%, #fff); border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+:root:root:root:root:root:root:root:root:root:root .vc-tile.speaking { background: color-mix(in srgb, var(--accent) 16%, #fff); border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+/* tối: nền đậm (accent trộn vào panel tối) + chữ sáng của thẻ — trước đây nền cyan sáng + chữ trắng ⇒ tương phản ~1.2 */
+html[data-theme="dark"]:root:root:root:root:root:root:root:root:root:root .vc-tile.speaking { background: color-mix(in srgb, var(--accent) 26%, #0b1020); }
+html[data-theme="dark"]:root:root:root:root:root:root:root:root:root:root .vc-tile.speaking :is(b, small, span) { color: #fff; }
 :root:root:root:root:root:root:root:root:root:root .vc-tile.speaking > .ic { opacity: 1; --ty: -50%; animation: vc-spk .7s ease-in-out infinite alternate; }
 :root:root:root:root:root:root:root:root:root:root .vc-round.hear.speaking { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent), 0 0 0 5px var(--accent); }
 :root:root:root:root:root:root:root:root:root:root .vc-round.hear.speaking .ic { animation: vc-spk .7s ease-in-out infinite alternate; }
 @keyframes vc-spk { from { transform: translateY(var(--ty, 0)) scale(1); } to { transform: translateY(var(--ty, 0)) scale(1.18); } }
 @media (prefers-reduced-motion: reduce) { :root:root:root:root:root:root:root:root:root:root .vc-tile.speaking > .ic, :root:root:root:root:root:root:root:root:root:root .vc-round.hear.speaking .ic { animation: none; } }
+/* icon loa xanh nhạt trên nền be: tối đi để đạt ≥3:1 (chỉ sáng; tối đã ≥5:1) */
+html:not([data-theme="dark"]):root:root:root:root:root:root:root:root:root:root .vc-tile.speaking > .ic { filter: brightness(.62) saturate(1.3); }

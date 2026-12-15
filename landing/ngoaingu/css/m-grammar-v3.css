@@ -5,7 +5,10 @@
   :root:root .m-fs .m-fs-body:has(.gr-grid) { overflow-x: hidden; overflow-y: auto; }   /* một vùng cuộn duy nhất: thân màn; thẻ giãn theo nội dung */
   :root:root:root .m-fs .vs-view:has(> .gr-grid) { margin: 0; padding: 0; }
   :root:root:root .m-fs .vs-view:has(> .gr-grid) > h3, :root:root:root .m-fs .vs-view:has(> .gr-grid) > .vs-sub { display: none; }
-  :root:root:root .m-fs .m-fs-body:has(.gr-grid) > .m-dict-pg:not([hidden]) { position: sticky; bottom: 8px; z-index: 3; }   /* bộ đếm ‹ 1/7 › luôn ở đáy vùng cuộn (hàng một tay) */
+  /* bộ đếm ‹ 1/7 › ĐỨNG YÊN ngay trên thanh đáy (fixed, không trôi theo cuộn). Nó nằm trong .vs-view (không phải con trực tiếp của thân) nên rule sticky cũ không bao giờ khớp.
+     Thân chừa thêm 60px đáy để cuối thẻ không bị bộ đếm đè (luật 3/4/5, MOBILE-STYLE-V3 §7). */
+  :root:root:root:root:root .m-fs .m-fs-body:has(.gr-grid) .m-dict-pg:not([hidden]) { position: fixed; left: auto; right: calc(12px / var(--ng-fs, 1)); transform: none; bottom: calc((72px + var(--m-bottom, 0px)) / var(--ng-fs, 1)); margin: 0; z-index: 31; }
+  :root:root:root:root:root .m-fs:has(.gr-grid:not(.cl-list)) > .m-fs-body { padding-bottom: calc(68px + 60px * var(--ng-fs, 1) + var(--m-bottom, 0px)); scroll-padding-bottom: calc(68px + 60px * var(--ng-fs, 1) + var(--m-bottom, 0px)); }
   .m-fs-bar .m-deck-lang { display: contents; }
   .m-fs-bar .m-deck-lang .vt-tab { display: none; }
   .m-fs-bar .m-deck-lang .m-lang-btn { position: static; flex: none; width: 40px; height: 40px; margin: 0 4px 0 0; }

@@ -6,6 +6,7 @@ import * as Speech from "../learn/speech.js";
 import { compactList } from "./compact-list.js";
 import { pagerBar } from "./cefr-pager.js";
 import * as LR from "./learned.js";
+import { allBtn, loadAll } from "./all-levels.js";
 const PAGE = 50;
 /* thẻ đầy đủ của một từ: dùng lại LP.row (li) nhưng là div để nằm cạnh dòng gọn */
 export function cardOf(li) {
@@ -128,12 +129,14 @@ export async function levelView(C, host, pack) {
   const list = el("div", "vcf-list cf-list"),
     pager = el("nav", "cf-pager");
   host.append(cards, inp, fb.box, list, pager);
-  const all = (await Promise.all(idx.levels[st.lvl].shards.map((s) => LP.get(pack.dir + "/" + s.file)))).flat();
+  let all = (await Promise.all(idx.levels[st.lvl].shards.map((s) => LP.get(pack.dir + "/" + s.file)))).flat(),
+    wide = false;
   const lvl = st.lvl,
-    idOf = (e) => LR.cefrId(lvl, e);
+    n = all.length,
+    idOf = (e) => LR.cefrId(wide ? e.lvl : lvl, e);
   const stats = () => {
     const d = LR.count("c:" + lvl + ":");
-    fb.setCount(d, all.length);
+    fb.setCount(d, n);
     lvSmall[lvl].textContent = lvText(lvl);
   };
   const draw = (toTop) => {
@@ -145,7 +148,10 @@ export async function levelView(C, host, pack) {
     const items = f.slice(st.page * PAGE, (st.page + 1) * PAGE);
     if (items.length) {
       learnedList(C, list, items, { barHost: fb.barHost, id: idOf, onMark: stats, label: (e) => ({ w: e.w, sub: e.vi }), card: (e) => cardOf(pack.row(e, ui, pack)) }, T);
-    } else list.appendChild(el("p", "ng-hint", T.empty));
+    } else {
+      list.appendChild(el("p", "ng-hint", T.empty));
+      if (q && !wide) list.appendChild(allBtn(ui, async () => ((all = await loadAll(LP.get, pack)), (wide = true), draw())));
+    }
     pagerBar(pager, st.page, pages, T, (n) => {
       st.page = n;
       draw(true);

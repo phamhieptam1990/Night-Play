@@ -47,7 +47,7 @@
   function paint() {
     var t = T(), q = function (id, v) { $(id).textContent = v; };
     document.documentElement.lang = S.lang; document.title = t.h1; q("brand", t.brand); q("backT", t.back); q("lang", t.lang); q("h1", t.h1); q("sub", t.sub);
-    var soon = $("soon"); soon.textContent = t.soon; soon.hidden = S.on; q("s2T", t.s2T); q("mailL", t.mailL); q("again", t.again);
+    var soon = $("soon"); soon.textContent = t.soon; soon.hidden = S.on; q("s2T", t.s2T); q("mailL", t.mailL); Consent.relabel(S.lang); q("again", t.again);
     q("fpar", t.fpar); q("fp", t.fp); q("ftm", t.ft); var tr = $("trust"); tr.textContent = ""; t.trust.forEach(function (x) { tr.appendChild(el("li", "", x)); });
     steps(); plans(); buttons(); sum(); $("s1").hidden = S.step !== 1; $("s2").hidden = S.step !== 2;
   }

@@ -25,6 +25,7 @@ const go = (n, push) => {
 if ($("cmpd") && !matchMedia("(max-width: 600px)").matches) $("cmpd").open = true;
 function applyLang() {
   document.documentElement.lang = st.lang;
+  if (!$("cstA")) $("cstMain").innerHTML = Consent.html("cstA", st.lang); else Consent.relabel(st.lang);
   document.querySelectorAll("[data-t]").forEach((e) => (e.textContent = T(e.dataset.t)));
   document.title = T("title") + " · Học Vui Ngoại Ngữ";
   $("steps").setAttribute("aria-label", T("stepsL"));

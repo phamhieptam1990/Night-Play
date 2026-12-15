@@ -20,6 +20,8 @@ const RULES = {
 const ONLY = (arg.find((a) => a.startsWith("--only=")) || "").slice(7), VERBOSE = arg.includes("-v");   /* --only=<số thứ tự màn> ; -v: in từng ngữ cảnh lỗi */
 const SCREENS0 = [
   { id: "A:gà", kind: "dict", url: "/ngoaingu/tu-vung/?q=g%C3%A0" },
+  { id: "A:褒める", kind: "dict", url: "/ngoaingu/tu-vung/?q=%E8%A4%92%E3%82%81%E3%82%8B" },
+  { id: "A:homeru", kind: "dict", url: "/ngoaingu/tu-vung/?q=homeru" },
   { id: "A:vegetable", kind: "dict", url: "/ngoaingu/tu-vung/?q=vegetable" },
   { id: "B:slide", kind: "slide", url: "/ngoaingu/tu-vung/" },
   { id: "C:danh-sách", kind: "list", url: "/ngoaingu/tu-vung/" },
@@ -109,6 +111,15 @@ const END_PAGE = `(() => {
     if (r.bottom > clipB + 1) m = "đáy thẻ y" + r.bottom.toFixed(0) + " thấp hơn hàng nút/đáy vùng cuộn y" + clipB.toFixed(0) + (sc ? "" : " (không có vùng cuộn)");
     else if (e && !card.contains(e) && r.bottom - 6 < lim) m = "đáy thẻ bị che bởi " + e.tagName + "." + String(e.className).split(" ")[0];
     else if (sc && gap > 40) m = "đáy thẻ cách hàng nút " + gap.toFixed(0) + "px (>40)";
+    /* lớp giả (::before/::after) có pointer-events:none không bị elementFromPoint thấy → đo hình học: fade/nền đè lên thẻ (ca 褒める, chữ 150%) */
+    if (!m) for (const host of [document.querySelector(".m-dk"), document.documentElement]) for (const ps of ["::before", "::after"]) {
+      if (!host) continue;
+      const cs = getComputedStyle(host, ps);
+      if (cs.content === "none" || cs.display === "none" || cs.position !== "fixed" || cs.backgroundImage === "none" && cs.backgroundColor === "rgba(0, 0, 0, 0)") continue;
+      const hb = host === document.documentElement ? vh : host.getBoundingClientRect().bottom, h = parseFloat(cs.height) || 0, t = hb - h;
+      const ov = Math.min(r.bottom, hb) - Math.max(r.top, t, 0);
+      if (ov > 4 && r.bottom > t) { m = "lớp " + (host.className || "html").toString().split(" ")[0] + ps + " (fade/nền) đè " + ov.toFixed(0) + "px lên thẻ"; break; }
+    }
     ok({ msg: m, scroller: !!sc });
   }, 350));
 })()`;
@@ -154,6 +165,18 @@ async function runScreen(pg, S, ctx, results, shotName) {
   for (const key of ["hear", "pager"]) { const v = ys.map((y) => y[key]).filter((x) => x != null); if (v.length > 1 && Math.max(...v) - Math.min(...v) > 2) (fl[2] = fl[2] || new Set()).add(key + " y đổi " + (Math.max(...v) - Math.min(...v)).toFixed(0) + "px khi chuyển thẻ (cao thẻ " + hs.join("/") + ")"); }
   if (S.kind !== "list" && m0.ncards > 1 && ys.length < 2 && !fl[1]) (fl[2] = fl[2] || new Set()).add("không chuyển được thẻ để đo (không có ›)");
   if (Object.keys(fl).length && SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await pg.screenshot({ path: path.join(SHOTS, shotName + ".png") }); }
+  /* 5b: CUỘN THẬT bằng cử chỉ chạm (không ép scrollTop): vùng cuộn có nội dung dài hơn khung mà vuốt dọc không nhúc nhích = bị chặn (vd overscroll-behavior:contain trên .vs-grid, ca homeru 150%) */
+  if (S.kind === "dict") {
+    const sc0 = await pg.evaluate(() => { const b = document.querySelector(".m-fs-body"); if (!b || b.scrollHeight <= b.clientHeight + 4) return null; b.scrollTop = 0; return b.scrollHeight - b.clientHeight; });
+    if (sc0) {
+      const cdp = await pg.createCDPSession(), vp = pg.viewport();
+      await cdp.send("Input.synthesizeScrollGesture", { x: vp.width / 2, y: vp.height * 0.4, yDistance: -Math.min(300, sc0), speed: 800, gestureSourceType: "touch" });
+      await sleep(400);
+      const st = await pg.evaluate(() => document.querySelector(".m-fs-body").scrollTop);
+      if (st < 8) (fl[5] = fl[5] || new Set()).add("vuốt chạm dọc không cuộn được (scrollTop " + st + ", cần cuộn " + sc0 + "px): vùng cuộn bị chặn");
+      await cdp.detach();
+    }
+  }
   const e5 = await pg.evaluate(withKind(END_PAGE, S.kind));
   if (e5.msg) (fl[5] = fl[5] || new Set()).add(e5.msg);
   for (const [n, set] of Object.entries(fl)) fail(+n, [...set].slice(0, 2).join(" | "));

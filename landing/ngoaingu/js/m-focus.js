@@ -4,7 +4,7 @@
   "use strict";
   if (!matchMedia("(max-width:600px)").matches) return;
   var de = document.documentElement, t = 0;
-  var SKIP = "#m-dict-btn,.m-dial,.m-pagebar,#np-fb-btn,.m-tabbar,.m-me,.skip,header.top,.foot";
+  var SKIP = "#m-dict-btn,.m-dk,.m-dial,.m-pagebar,#np-fb-btn,.m-tabbar,.m-me,.skip,header.top,.foot";
   function focusLike(el) {
     if (el.closest(SKIP) || el.hidden) return false;
     var cs = getComputedStyle(el);

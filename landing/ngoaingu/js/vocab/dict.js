@@ -4,6 +4,7 @@ import { shardKey, shardFile } from "./shard-key.js";
 import { detect, strip, hira, forms, lev, romajiToKana } from "./normalize.js";
 import { withPivot } from "./pivot.js";
 import { withCefrVi, sugCefrVi } from "./cefr-vi.js";
+import { viCards } from "./vi-rev.js";
 const D = "/ngoaingu/data/",
   cache = new Map();
 let topics = null,
@@ -168,16 +169,22 @@ async function api(lang, w) {
 }
 /* loại từ / mạo từ tiếng Việt đứng trước danh từ: "con gà", "cái bàn", "quả táo" -> tra theo "gà", "bàn", "táo" */
 const VI_CLS = /^(con|cai|chiec|qua|trai|cay|bong|hoa|chu|nguoi|mot|nhung|cac|moi|the|a|an)\s+/;
-const reverse = (q) => {
-  const full = strip(q);
+const VI_CLSR = /^(con|cái|chiếc|quả|trái|cây|bông|chú|người|một|những|các|mỗi|the|a|an)\s+/;
+const rawVi = (x) => String(x || "").toLowerCase().normalize("NFC").replace(/\s+/g, " ").trim();
+/* exact=true: khớp NGUYÊN VĂN CÓ DẤU, theo cả nghĩa/cụm (không khớp một phần, không bỏ dấu) */
+const reverse = (q, exact) => {
+  const nz = exact ? rawVi : strip, full = nz(q);
   let s = full;
-  while (VI_CLS.test(s) && s.replace(VI_CLS, "").length > 0) s = s.replace(VI_CLS, "");
+  const CL = exact ? VI_CLSR : VI_CLS;
+  while (CL.test(s) && s.replace(CL, "").length > 0) s = s.replace(CL, "");
   /* khớp theo TỪ nguyên vẹn (không để "con ga" khớp nhầm "con gai"); từ đơn dài >2 ký tự vẫn cho khớp một phần như cũ */
   const hit = (k) => (c) => {
-    const v = strip(c.vi),
+    const v = nz(c.vi),
       parts = v.split(/\s*[,;/]\s*/);
-    if (parts.indexOf(k) >= 0 || (" " + v + " ").replace(/[,;/]/g, " ").indexOf(" " + k + " ") >= 0) return true;
-    return k.indexOf(" ") < 0 && k.length > 2 && v.indexOf(k) >= 0;
+    if (parts.indexOf(k) >= 0) return true;
+    if (exact === 1) return false;   /* vòng 1: chỉ khi CẢ nghĩa/cụm trùng ("phấn" không khớp "phấn khích") */
+    if ((" " + v + " ").replace(/[,;/]/g, " ").indexOf(" " + k + " ") >= 0) return true;
+    return !exact && k.indexOf(" ") < 0 && k.length > 2 && v.indexOf(k) >= 0;
   };
   let r = concepts.filter(hit(full));
   if (!r.length && s !== full) r = concepts.filter(hit(s));
@@ -307,13 +314,25 @@ async function lookup0(q, filter) {
     const o2 = r.ex.length ? r.ex : r.pre;
     if (o2.length) return { list: o2, kind: r.ex.length ? "exact" : "prefix", near: [] };
   }
+  /* tiếng Việt CÓ DẤU: khớp nguyên văn có dấu (chủ đề, rồi chỉ mục vi-rev) trước mọi lớp lỏng/bỏ dấu */
+  if (VI) {
+    const ex = reverse(q, 1);
+    if (ex.length) return { list: ex, kind: "reverse", near: [] };
+    const x = await viCards(q, filter, rawVi(q), VI_CLSR, lookup0, merge, true);
+    if (x) return x;
+    const ex2 = reverse(q, 2);   /* vòng 2: từ nguyên vẹn nằm trong cụm có dấu ("khoá kéo") */
+    if (ex2.length) return { list: ex2, kind: "reverse", near: [] };
+  }
   const rv = d === "en" || d === "?" ? reverse(q) : [];
-  if (!rv.length && VI) return { list: [], kind: "none", near: [] };
   if (rv.length) return { list: rv, kind: "reverse", near: [] };
+  const vr = async () => viCards(q, filter, strip(q), VI_CLS, lookup0, merge);   /* lớp 2: nghĩa Việt từ bộ CEFR/JLPT/TOPIK */
+  if (VI || /\s/.test(q)) { const x = await vr(); if (x) return x; }
+  if (VI) return { list: [], kind: "none", near: [] };
   for (const l of L.length ? L : ["en"]) {
     const e = await api(l, forms(l, q)[0] || q);
     if (e) return { list: [e], kind: "exact", near: [] };
   }
+  { const x = await vr(); if (x) return x; }
   return { list: [], kind: "none", near: await nearby(q, L.length ? L[0] : "en") };
 }
 async function nearby(q, lang) {

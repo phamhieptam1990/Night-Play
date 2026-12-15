@@ -1,6 +1,7 @@
 "use strict";
 /* ---------- quên mật khẩu: email đã đăng ký -> máy chủ gửi mã 6 số -> nhập mã -> đặt mật khẩu mới (API: server/parent-pw.js) ---------- */
 let rStep = 1, rEmail = "";
+$("gr1").insertAdjacentHTML("beforeend", Consent.html("grCst", lang));   /* ô đồng ý Điều khoản + Chính sách (shared/consent.js) */
 function rApi(path, body){
   return fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
     .then(r => r.json().catch(() => ({})).then(j => ({ ok: r.ok, status: r.status, j }))).catch(() => ({ ok: false, status: 0, j: {} }));
@@ -12,6 +13,7 @@ function rShow(n){
   $("gre").placeholder = c.emailLabel; $("gre").setAttribute("aria-label", c.emailLabel); $("grc").placeholder = c.codeLabel; $("grc").setAttribute("aria-label", c.codeLabel);
   $("grn").placeholder = c.newLabel; $("grn").setAttribute("aria-label", c.newLabel); $("grn2").placeholder = c.new2; $("grn2").setAttribute("aria-label", c.new2);
   $("grb").textContent = n === 1 ? c.sendCode : n === 2 ? c.verify : c.recGo; $("grb").disabled = false; $("grx").setAttribute("aria-label", c.back); $("grr").textContent = c.resend; $("grr").hidden = n !== 2;
+  Consent.relabel(lang);
   setTimeout(() => $(n === 1 ? "gre" : n === 2 ? "grc" : "grn").focus(), 50);
 }
 function rSend(){
@@ -24,7 +26,8 @@ function pwResetClose(){ $("grf").hidden = true; $("gpf").hidden = false; $("gP"
 $("grx").onclick = () => { if(rStep > 1) rShow(rStep - 1); else pwResetClose(); };   /* ← ở đầu thẻ: lùi một bước; bước 1 thì về ô mật khẩu */ $("grr").onclick = () => { if(rEmail) rSend(); };
 $("grf").onsubmit = e => {
   e.preventDefault(); const c = PWC();
-  if(rStep === 1){ const em = $("gre").value; $("grb").disabled = true;
+  if(rStep === 1){ if(!Consent.ok("grCst")){ rMsg(Consent.msg(lang)); Consent.fail("grCst"); return; }
+    const em = $("gre").value; $("grb").disabled = true;
     PWD.emailMatches(em).then(r => { if(!r.ok){ $("grb").disabled = false; rMsg(r.why === "wait" ? c.wait(PWD.wait()) : r.why === "email" ? c.emailBad : c.nomatch); return; }
       rEmail = em.trim().toLowerCase(); rSend(); }); return; }
   if(rStep === 2){ $("grb").disabled = true;

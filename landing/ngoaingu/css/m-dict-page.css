@@ -9,13 +9,13 @@
   :root:root:root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .vc:has(.vc-round.vc-more:not([hidden])):not(:has(.vc-real-a:not([hidden]))) .vc-round.vc-more { grid-column: span 60; }
 }
 @media (max-width: 600px) {
-  :root:root:root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .m-dict-view { flex: 0 0 auto; min-height: auto; justify-content: flex-start; }
+  :root:root:root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .m-dict-view { flex: 1 0 auto; min-height: auto; justify-content: flex-start; }
   :root:root:root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .m-dict-view .vs-grid { flex: 0 0 auto; max-height: none; height: auto; overflow-y: hidden; touch-action: pan-x pan-y; }
   :root:root:root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .m-dict-view .vs-grid > .vc { max-height: none; overflow: visible; touch-action: pan-x pan-y; }
 }
 /* Mọi cỡ chữ (kể cả bàn phím mở, vùng nhìn thấp): khung tra KHÔNG bị bóp + cắt (overflow hidden) — thẻ giãn theo chữ, dài hơn vùng trống thì .m-fs-body cuộn; không lớp nào đè (padding-bottom đã chừa dock). */
 @media (max-width: 600px) {
-  :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .m-dict-view { flex: 1 0 auto; min-height: auto; overflow: visible; }
+  :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .m-dict-view { display: flex; flex-direction: column; flex: 1 0 auto; min-height: 100%; overflow: visible; }   /* lấp đủ vùng trống (thân màn đã chừa đáy) để .vs-grid margin-block:auto canh giữa dọc */
   :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .m-dict-view .vs-grid { flex: 0 0 auto; max-height: none; height: auto; overflow-y: hidden; touch-action: pan-x pan-y; }
   :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .m-dict-view .vs-grid > .vc { max-height: none; overflow: visible; touch-action: pan-x pan-y; }
 }
@@ -23,7 +23,7 @@
 /* nhãn "Theo nghĩa" (thay câu dài v.reverse trên điện thoại); desktop: ẩn nhãn, giữ câu */
 .vr-tag { display: none; }
 @media (max-width: 600px) {
-  :root:root:root:root:root:root:root .m-fs .m-dict-view .vs-head:has(.vr-tag) { display: flex; flex: none; order: -1; position: static; inset: auto; height: auto; width: auto; margin: 0 0 6px; padding: 0; background: none; border: 0; box-shadow: none; backdrop-filter: none; }
+  :root:root:root:root:root:root:root .m-fs .m-dict-view .vs-head:has(.vr-tag) { display: flex; flex: none; order: -1; position: static; inset: auto; height: auto; width: auto; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; backdrop-filter: none; }
   :root:root:root:root:root:root:root .m-fs .m-dict-view .vs-head:has(.vr-tag) > h3 { display: none; }
   :root:root:root:root:root:root:root .m-fs .m-dict-view .vr-tag { display: inline-block; font-size: 12px; line-height: 1.2; padding: 3px 10px; border-radius: 999px; color: var(--muted); border: 1px solid var(--line, currentColor); background: transparent; }
   :root:root:root:root:root:root:root .m-fs .m-dict-view > .vr-hint { display: none; }

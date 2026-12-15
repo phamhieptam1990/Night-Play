@@ -1,0 +1,8 @@
+/* Ô đồng ý Điều khoản + Chính sách (shared/consent.js). Màu theo biến theme của trang; !important vì nhiều trang tạo kiểu chung cho label/input. */
+.cst{display:flex!important;align-items:flex-start;gap:0;margin:6px 0 8px!important;min-height:44px;cursor:pointer;color:var(--muted,inherit);font-size:13px!important;line-height:1.4;text-align:left;font-weight:600!important;text-transform:none;letter-spacing:0}
+/* ô vuông 22px + lề 11px = vùng bấm 44px */
+.cst input[type=checkbox]{flex:0 0 auto;width:22px!important;height:22px!important;min-width:22px;min-height:22px;margin:11px 12px 11px 0!important;padding:0!important;border:0!important;box-sizing:border-box;accent-color:var(--accent,#7c5cff);cursor:pointer;background:none!important;box-shadow:none!important}
+.cst .cst-t{flex:1 1 auto;min-width:0;padding:11px 0;overflow-wrap:anywhere}
+.cst a{color:var(--accent,#7c5cff);text-decoration:underline;font-weight:800}
+.cst input[aria-invalid=true]{outline:2px solid var(--warn,#e5484d);outline-offset:3px}
+.cst input[type=checkbox]:focus-visible{outline:3px solid var(--accent,#7c5cff);outline-offset:2px}

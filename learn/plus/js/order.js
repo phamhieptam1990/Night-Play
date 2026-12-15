@@ -20,14 +20,17 @@
       P.pollOrder(order.orderId).then(function (r) { if (r.status === "paid") { stop(); order = null; show(null); say(R.T().paid); root.PlusBoot && root.PlusBoot.refresh(); } });
     }, 4000);
   }
+  R.$("mail").insertAdjacentHTML("afterend", Consent.html("cst", R.S.lang));   /* ô đồng ý Điều khoản + Chính sách (shared/consent.js) */
+  function agreed() { if (Consent.ok("cst")) return true; say(Consent.msg(R.S.lang)); Consent.fail("cst"); return false; }
   function mail() { return R.$("mail").value.trim(); }
   R.$("pay").onclick = function () {
     if (!P || !R.S.on) return;
     if (R.S.trial) return trial();
+    if (!agreed()) return;
     say(""); P.createOrder(R.S.plan, mail()).then(function (r) { if (!r.ok) return say(err(r.error)); order = r.order; show(order); say(R.T().waiting); start(); });
   };
   function trial() {
-    if (!P || !R.S.on) return;
+    if (!P || !R.S.on || !agreed()) return;
     say(""); P.startTrial(mail()).then(function (r) { if (r.ok) { say(R.T().trialOk); root.PlusBoot && root.PlusBoot.refresh(); } else say(err(r.error)); });
   }
   R.$("trial").onclick = function () { if (R.S.step === 1) { R.S.trial = true; R.S.step = 2; R.paint(); } else trial(); };

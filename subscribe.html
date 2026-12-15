@@ -300,6 +300,7 @@ html[data-dens="4"] #s2 input[type=email]{padding:9px 12px}
         <label class="f" for="email" data-t="email"></label>
         <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
         <p class="err" id="emailErr" role="alert"></p>
+        <div id="cstMain"></div>
         <h2 style="margin-top:14px" data-t="methodH"></h2>
         <div class="methods" id="methods" role="radiogroup"></div>
       </div>
@@ -328,6 +329,7 @@ html[data-dens="4"] #s2 input[type=email]{padding:9px 12px}
 
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
 
+<script src="shared/consent.js"></script>
 <script src="shared/track.js"></script>
 <script>window.Track&&Track.view("subscribe")</script>
 <script>
@@ -495,6 +497,7 @@ async function loadDevices(){
   }catch(e){}
 }
 function applyLang(){
+  if(!$("cstA")) $("cstMain").innerHTML = Consent.html("cstA", lang); else Consent.relabel(lang);
   document.documentElement.lang = lang;
   $("steps").setAttribute("aria-label", T("stepsL"));
   document.querySelectorAll("[data-t]").forEach(e => { e.textContent = T(e.dataset.t); });
@@ -565,6 +568,7 @@ function showOrder(o, email){
 async function startPay(){
   const email = $("email").value.trim(), er = $("emailErr");
   if(!validEmail(email)){ $("email").setAttribute("aria-invalid","true"); er.textContent = T("emailBad"); $("email").focus(); return; }
+  if(!Consent.ok("cstA")){ er.textContent = Consent.msg(lang); Consent.fail("cstA"); return; }
   $("email").removeAttribute("aria-invalid"); er.textContent = "";
   const p = plan(), m = method();
 
@@ -595,12 +599,13 @@ function restoreStep1(note){
   if(!PAY_API){ openDlg(`<h3>${T("rTitle")}</h3><p>${T("rNone")}</p><div class="row"><button class="p" id="x">${T("close")}</button></div>`); $("x").onclick = closeDlg; return; }
   openDlg(`<div class="ic" aria-hidden="true">🔑</div><h3>${T("rTitle")}</h3>${note ? `<p class="note" role="status">${T(note)}</p>` : ""}<p class="sub">${T("rEmail")}</p>
     <label class="fld" for="rE">Email</label><input id="rE" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" value="${esc($("email").value.trim())}">
-    <p class="err" id="rErr" role="alert"></p><div class="row"><button class="s" id="x">${T("cancel")}</button><button class="p" id="go">${T("rSend")}</button></div>`);
+    ${Consent.html("cstR", lang)}<p class="err" id="rErr" role="alert"></p><div class="row"><button class="s" id="x">${T("cancel")}</button><button class="p" id="go">${T("rSend")}</button></div>`);
   $("x").onclick = closeDlg;
   $("rE").addEventListener("keydown", e => { if(e.key === "Enter") $("go").click(); });
   $("go").onclick = async () => {
     const email = $("rE").value.trim();
     if(!validEmail(email)){ $("rErr").textContent = T("emailBad"); return; }
+    if(!Consent.ok("cstR")){ $("rErr").textContent = Consent.msg(lang); Consent.fail("cstR"); return; }
     $("go").disabled = true;
     try{ await api("/restore", { method:"POST", body: JSON.stringify({ email }) }); restoreStep2(email); }
     catch(e){ errDlg(e); }

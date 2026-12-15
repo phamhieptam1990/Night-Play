@@ -71,6 +71,7 @@ export async function startPay() {
   }
   $("email").removeAttribute("aria-invalid");
   $("emailErr").textContent = "";
+  if (!Consent.ok("cstA")) { $("emailErr").textContent = Consent.msg(st.lang); return Consent.fail("cstA"); }
   if (!p) return;
   if (!st.on) {   // gói chưa bán (NGAI chưa bật) hoặc mất mạng: báo rõ thay vì nút im lặng
     openDlg(`<div class="ic" aria-hidden="true">⏳</div><h3>${T(st.why === "net" ? "loadFail" : "off")}</h3><div class="row"><button class="p" id="x">${T("close")}</button></div>`);

@@ -6,6 +6,7 @@ import { icon } from "../icons.js";
 import * as Speech from "../learn/speech.js";
 import { drawPager } from "../pager.js";
 import { hlWord, hlViet } from "./hl.js";
+import { allBtn, loadAll } from "./all-levels.js";
 const D = "/ngoaingu/data/vocab/";
 const cache = {};
 export const get = (p) => cache[p] || (cache[p] = fetch(D + p).then((r) => (r.ok ? r.json() : Promise.reject(r.status))));
@@ -76,14 +77,18 @@ export async function levelView(C, host, pack) {
     pager = el("nav", "vcf-pager");
   const ex = pack.extra ? pack.extra(C, host, pack, () => draw()) : null;
   host.append(...[chips, ex, inp, pager, list].filter(Boolean));
-  const all = (await Promise.all(idx.levels[st.lvl].shards.map((s) => get(pack.dir + "/" + s.file)))).flat();
+  let all = (await Promise.all(idx.levels[st.lvl].shards.map((s) => get(pack.dir + "/" + s.file)))).flat(),
+    wide = false;
   const draw = (keepTop) => {
     const q = st.q.trim().toLowerCase(),
       f = q ? all.filter((e) => pack.match(e, q)) : all,
       pages = Math.max(1, Math.ceil(f.length / PAGE));
     st.page = Math.min(st.page || 0, pages - 1);
     list.replaceChildren(...f.slice(st.page * PAGE, (st.page + 1) * PAGE).map((e) => pack.row(e, ui, pack)));
-    if (!f.length) list.appendChild(el("li", "ng-hint", T.empty));
+    if (!f.length) {
+      list.appendChild(el("li", "ng-hint", T.empty));
+      if (q && !wide) list.appendChild(allBtn(ui, async () => ((all = await loadAll(get, pack)), (wide = true), draw())));
+    }
     drawPager(pager, st.page, pages, ui, (n) => {
       st.page = n;
       draw();

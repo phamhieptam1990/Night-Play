@@ -22,8 +22,8 @@
 }
 .rp-wl-mas {
   position: relative;
-  width: 104px;
-  height: 104px;
+  width: 116px;
+  height: 116px;
   filter: drop-shadow(0 10px 24px rgba(124, 92, 255, 0.55));
   animation: rp-wl-bob 2.4s ease-in-out infinite;
 }
@@ -39,6 +39,11 @@
   .rp-wl-mas {
     animation: none;
   }
+}
+.rp-wl-mas > svg, .rp-wl-mas > img {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .rp-wl-sr {
   position: absolute;
@@ -197,8 +202,8 @@
 }
 @media (max-height: 640px) {
   .rp-wl-mas {
-    width: 84px;
-    height: 84px;
+    width: 100px;
+    height: 100px;
   }
   .rp-wl-box {
     gap: 14px;

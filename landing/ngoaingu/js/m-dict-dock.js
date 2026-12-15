@@ -2,6 +2,7 @@
    và ô tra trang Từ vựng (js/vocab/fs-detail.js). Gồm: ‹ đóng trong ô tìm, thanh nằm trên bàn phím (visualViewport), hàng thao tác 🔊 ♥ ‹ 1/N ›,
    chip "Từ của ngày" + "Tra gần đây" ở màn trống, vuốt xuống từ mép trên thẻ để đóng. CSS: css/m-dict-dock.css. Không đổi logic tra / lưu / nghe (bấm hộ nút của thẻ). */
 import { icon } from "./icons.js";
+import { watchDockPad } from "./m-dict-pad.js";
 const d = document, de = d.documentElement, mq = matchMedia("(max-width: 600px)");
 const KEY = "ng-dict-recent";
 const TX = {
@@ -129,6 +130,7 @@ export function makeDock(o) {
   let lastH = -1;
   const setH = () => { if (de.classList.contains("m-dk-kb")) return; const h = Math.round(dock.offsetHeight); if (h === lastH) return;   /* bàn phím mở: không đo (hàng acts ẩn) → layout đứng yên */ lastH = h; de.style.setProperty("--dk-h", h + "px"); window.dispatchEvent(new Event("resize")); };   /* resize: deck-pager đo lại vùng thẻ (--dk-max) */
   if (window.ResizeObserver) new ResizeObserver(setH).observe(dock); else setH();
+  watchDockPad(dock, view, de);
   sync(); paintRec();
   return { dock, pgMount, sync, paintRec };
 }

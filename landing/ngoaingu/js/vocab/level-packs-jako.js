@@ -2,6 +2,7 @@
    Cấp là ƯỚC LƯỢNG (không phải danh sách chính thức); dữ liệu bản nháp. Xem docs/PLAN-NGOAINGU-JLPT-TOPIK-CHOT.md. */
 import { el } from "./vocab-dom.js";
 import * as LP from "./level-pack.js";
+import { viHas } from "./all-levels.js";
 const T2 = (vi, en) => (ui) => (ui === "vi" ? vi : en);
 const COMMON = {
   vi: { words: "từ", find: "Lọc trong cấp này…", empty: "Không có từ nào khớp.", listen: "Nghe", fail: "Không tải được dữ liệu." },
@@ -53,7 +54,7 @@ const JLPT = {
   id: "jlpt", dir: "ja-jlpt", levels: ["N5", "N4", "N3", "N2", "N1"], icon: "lv-cefr", lang: "ja", st: { lvl: "N5", page: 0, q: "" },
   tx: tx("jlpt"),
   info: (ui, l) => JINFO[l](ui),
-  match: (e, q) => [e.w, e.r, e.ro].some((s) => s && s.toLowerCase().indexOf(q) === 0) || e.vi.toLowerCase().indexOf(q) >= 0,
+  match: (e, q) => [e.w, e.r, e.ro].some((s) => s && s.toLowerCase().indexOf(q) === 0) || viHas(e.vi, q),
   row: (e, ui, pack) => {
     const li = LP.row(e.w, "", e.exVi, [opt.ro ? e.ro : e.r, e.pos], e.vi, pack, ui, e.r);
     li.querySelector(".vcf-ex").replaceChildren(ruby(e.exF || e.ex, opt.furi));
@@ -78,7 +79,7 @@ const TOPIK = {
   id: "topik", dir: "ko-topik", levels: ["1", "2", "3", "4", "5", "6"], icon: "lv-cefr", lang: "ko", st: { lvl: "1", page: 0, q: "" },
   tx: tx("topik"),
   info: (ui, l) => KINFO[l](ui),
-  match: (e, q) => [e.w, e.rom, e.hanja].some((s) => s && s.toLowerCase().indexOf(q) === 0) || e.vi.toLowerCase().indexOf(q) >= 0,
+  match: (e, q) => [e.w, e.rom, e.hanja].some((s) => s && s.toLowerCase().indexOf(q) === 0) || viHas(e.vi, q),
   row: (e, ui, pack) => {
     const li = LP.row(e.w, e.ex, e.exVi, [e.rom + (e.hanja ? " · " + e.hanja : ""), e.pos], e.vi, pack, ui);
     li.querySelector(".vcf-w").lang = "ko";

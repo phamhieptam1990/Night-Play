@@ -2,6 +2,7 @@
    Dữ liệu: data/vocab/en-cefr/ (tải theo cấp) và data/vocab/ielts-topics/. Bản nháp chờ người rà (review:"draft"). */
 import { el } from "./vocab-dom.js";
 import * as LP from "./level-pack.js";
+import { viHas } from "./all-levels.js";
 import { icon } from "../icons.js";
 import * as LR from "./learned.js";
 import { levelView, filterBar, learnedList, cardOf, passF } from "./cefr-list.js";
@@ -34,7 +35,7 @@ const CEFR = {
   id: "cefr", dir: "en-cefr", levels: ["A1", "A2", "B1", "B2", "C1", "C2"], icon: "lv-cefr", lang: "en", st,
   tx: (ui) => ({ ...tx(ui), title: tx(ui).cefr }),
   info: (ui, l) => LEVEL_INFO[ui === "vi" ? "vi" : "en"][l],
-  match: (e, q) => e.w.indexOf(q) === 0 || e.vi.toLowerCase().indexOf(q) >= 0,
+  match: (e, q) => e.w.indexOf(q) === 0 || viHas(e.vi, q),
   row: (e, ui, pack) => LP.row(e.w, e.ex, e.exVi, [e.ipa ? "/" + e.ipa + "/" : "", e.pos], e.vi, pack, ui),
 };
 const row = (w, ex, exVi, meta, vi, ui) => LP.row(w, ex, exVi, meta, vi, CEFR, ui);

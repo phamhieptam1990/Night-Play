@@ -6,9 +6,17 @@ function part(k) {
   if (!cache[c]) cache[c] = fetch("/ngoaingu/data/vocab/en-cefr/vi/" + c + ".json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   return cache[c];
 }
+/* bộ tay soạn thêm (vi-extra, scripts/ngoaingu/gen-vi-rev.js): danh từ đời thường không có trong CEFR; nạp 1 mảnh theo chữ đầu */
+const xc = {};
+const xpart = (k) => {
+  const c = /^[a-z]/.test(k) ? k[0] : "_";
+  return xc[c] || (xc[c] = fetch("/ngoaingu/data/vocab/vi-extra/lk/" + c + ".json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
+};
 export async function withCefrVi(list) {
   await Promise.all((list || []).filter((e) => e && e.lang === "en" && !e.vi && e.w).map(async (e) => {
-    const k = String(e.w).toLowerCase().trim(), m = (await part(k))[k];
+    const k = String(e.w).toLowerCase().trim();
+    let m = (await part(k))[k];
+    if (!m) { m = (await xpart(k))[k]; if (m) e.viSrc = "soạn tay"; }
     if (!m) return;
     e.vi = m[0];
     if (!e.ex && m[1]) e.ex = m[1];
@@ -19,7 +27,7 @@ export async function withCefrVi(list) {
 /* gợi ý khi gõ: mục Anh chỉ có định nghĩa Anh → hiện nghĩa Việt CEFR nếu có */
 export async function sugCefrVi(out) {
   await Promise.all((out || []).filter((e) => e.lang === "en").map(async (e) => {
-    const k = String(e.w).toLowerCase().trim(), m = (await part(k))[k];
+    const k = String(e.w).toLowerCase().trim(), m = (await part(k))[k] || (await xpart(k))[k];
     if (m && !/[àáảãạăâđèéẻẽẹêìíỉĩịòóỏõọôơùúủũụưỳýỷỹỵ]/i.test(e.gloss || "")) e.gloss = m[0];
   }));
   return out;

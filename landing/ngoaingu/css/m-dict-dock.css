@@ -10,9 +10,10 @@
   /* bỏ thanh trên của màn (đóng đã ở ‹ đáy) + nút nổi ‹ trên cùng */
   .m-fs:is(:has(.m-dict-host), :has(.m-dict-view)) .m-fs-bar { display: none; }
    html:has(.m-fs .m-dict-host, .m-fs .m-dict-view) .m-peek { display: none !important; }
-  :root:root:root .m-fs:is(:has(.m-dict-host), :has(.m-dict-view)) .m-fs-body { padding-top: calc(var(--m-top, 0px) + 4px); padding-bottom: calc(var(--dk-h, 110px) + 14px + var(--m-bottom, 0px)); }
+  :root:root:root .m-fs:is(:has(.m-dict-host), :has(.m-dict-view)) .m-fs-body { padding-top: calc(var(--m-top, 0px) + 4px); padding-bottom: var(--dk-pad, calc(var(--dk-h, 110px) + 14px + var(--m-bottom, 0px))); }   /* --dk-pad: js/m-dict-pad.js đo thật đỉnh dock → đáy thân */
   /* băng thẻ sát hàng thao tác: thẻ cao tối đa = vùng trống (deck-pager.js đặt --dk-max theo thanh đáy) */
-  :root:root:root:root:root:root:root:root .m-fs .m-dict-view { margin: 0; padding: 0; flex-direction: column; justify-content: center; }   /* thẻ giữa vùng trống trên hàng thao tác */
+  :root:root:root:root:root:root:root:root .m-fs .m-dict-view { margin: 0; padding: 0; flex-direction: column; justify-content: flex-start; }   /* thẻ canh giữa dọc bằng margin-block:auto trên .vs-grid (dòng dưới): thấp hơn vùng trống thì giữa, cao hơn thì sát trên + cuộn (justify-content:center sẽ cắt đầu thẻ) */
+  :root:root:root:root:root:root:root:root .m-fs .m-dict-view .vs-grid { margin-block: auto; }
   :root:root:root:root:root:root:root:root .m-fs .m-dict-view .vs-grid { padding: 2px 16px 4px; }
   :root:root:root:root:root:root:root:root .m-fs .m-dict-view .vs-grid > .vc { max-height: calc(var(--dk-max, 100%) - 6px); }
   /* bàn phím bật: lớp mFs GIỮ phủ kín cả layout viewport (nền đặc, không co/dịch theo visualViewport → iOS không lộ trang dưới); chỉ chừa lề để nội dung nằm trong phần thấy được */
@@ -100,7 +101,7 @@
   :root:root:root:root:root:root:root .m-fs .m-dict-view .vs-grid > .vc .vc-head :is(.vc-round.hear, .vc-round.save) { display: none; }
 }
 @media (max-width: 600px) {
-  /* trang Từ vựng: cụm tra nổi đè lên lưới chủ đề → nền mờ dần từ đáy (màu nền persona) phía sau cụm, nội dung không lộ qua ô tìm/chip */
-  .m-dk-page::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: calc(var(--dk-h, 72px) + 48px + var(--m-bottom, 0px)); z-index: -1; pointer-events: none;
+  /* trang Từ vựng (chỉ khi chưa mở màn con/kết quả: .m-dk có transform nên ::before fixed lộ 48px LÊN TRÊN dock và đè đáy thẻ kết quả, luật 4): cụm tra nổi đè lên lưới chủ đề → nền mờ dần từ đáy (màu nền persona) phía sau cụm, nội dung không lộ qua ô tìm/chip */
+  html:not(.ng-fs-open) .m-dk-page::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: calc(var(--dk-h, 72px) + 48px + var(--m-bottom, 0px)); z-index: -1; pointer-events: none;
     background: linear-gradient(to top, var(--bg1, var(--bg)) 0, var(--bg1, var(--bg)) calc(100% - 40px), color-mix(in srgb, var(--bg1, var(--bg)) 0%, transparent) 100%); }
 }

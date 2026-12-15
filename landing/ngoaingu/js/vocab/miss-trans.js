@@ -4,9 +4,9 @@
 const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
   '<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const TX = {
-  vi: { h: "Dịch máy", note: "Bản dịch máy, chưa có trong từ điển", busy: "Đang dịch…", fail: "Chưa dịch được lúc này.", src: "Nghe chữ gốc", out: "Nghe bản dịch",
+  vi: { h: "Dịch máy", note: "Bản dịch máy, chưa có trong từ điển", mean: "Có phải:", busy: "Đang dịch…", fail: "Chưa dịch được lúc này.", src: "Nghe chữ gốc", out: "Nghe bản dịch",
     stop: "Dừng đọc", engC: "Dịch trên trình duyệt", engG: "Dịch qua Google", L: { vi: "Tiếng Việt", en: "Tiếng Anh", ja: "Tiếng Nhật", ko: "Tiếng Hàn" } },
-  en: { h: "Machine translation", note: "Machine translation, not in the dictionary yet", busy: "Translating…", fail: "Cannot translate right now.", src: "Listen to the original",
+  en: { h: "Machine translation", note: "Machine translation, not in the dictionary yet", mean: "Did you mean:", busy: "Translating…", fail: "Cannot translate right now.", src: "Listen to the original",
     out: "Listen to the translation", stop: "Stop reading", engC: "Translated in your browser", engG: "Translated via Google",
     L: { vi: "Vietnamese", en: "English", ja: "Japanese", ko: "Korean" } },
 };
@@ -33,6 +33,16 @@ export function missCard(C, q) {
     };
     const eng = r.engine === "chrome" ? tx.engC : r.engine === "google" ? tx.engG : "";
     body.replaceWith(row(q, from, tx.src, "tm-src"), row(r.text, to, tx.out, "tm-out"), mk("p", "tm-note", tx.note + (eng ? " · " + eng : "")));
+    /* bản dịch máy VI→EN trùng một từ có trong từ điển → gợi ý bấm ra thẻ đầy đủ */
+    if (from === "vi" && to === "en" && /^[a-z][a-z' -]{0,30}$/i.test(r.text.trim())) {
+      const w = r.text.trim().toLowerCase(), D = await import("./dict.js"), hit = await D.lookup(w, "en");
+      if (card.isConnected && hit.list.some((e) => e.lang === "en" && e.w.toLowerCase() === w) && C.run) {
+        const b = mk("button", "vs-chip tm-mean", tx.mean + " " + w + "?");
+        b.type = "button";
+        b.onclick = () => { C.inp.value = w; C.run(w); };
+        card.appendChild(b);
+      }
+    }
   })().catch(() => { body.textContent = tx.fail; });
   return card;
 }

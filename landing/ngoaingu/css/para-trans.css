@@ -94,3 +94,4 @@ html[data-ng-read] .tp-note, html[data-ng-read] .tp-out-h { font-size: 13px; }
   .tp .tw-mir { min-height: 72px; max-height: 26dvh; }
   .tp:has(.tp-out:not(.empty)) .tw-mir { max-height: 18dvh; }   /* đã có bản dịch: nhường chỗ cho thẻ bản dịch */
 }
+.tm-mean{margin-top:8px}

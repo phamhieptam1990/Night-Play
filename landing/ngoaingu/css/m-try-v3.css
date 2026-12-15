@@ -4,8 +4,8 @@
 @media (max-width: 600px) {
   body.trypg .rp-welcome .rp-wl-box { width: 100%; max-width: 440px; padding-inline: 16px; gap: 12px; padding-top: 8px; padding-bottom: 12px; min-height: 100%; box-sizing: border-box; justify-content: center; }
   body.trypg .rp-welcome .rp-wl-ring { width: 120px; height: 120px; flex: none; }
-  body.trypg .rp-welcome .rp-wl-ring svg { width: 120px; height: 120px; }
-  body.trypg .rp-welcome .rp-wl-mas { width: 64px; height: 64px; }
+  body.trypg .rp-welcome .rp-wl-ring > svg { width: 120px; height: 120px; }
+  body.trypg .rp-welcome .rp-wl-mas { width: 82px; height: 82px; }   /* ~70% đường kính vòng (vòng vẽ r=46/100 của 120px) */
   body.trypg .rp-welcome .rp-wl-ages { gap: 10px; width: 100%; }
   body.trypg .rp-welcome .rp-wl-age { min-height: 0; height: 96px; padding: 10px 8px; gap: 6px; }
   body.trypg .rp-welcome .rp-wl-face { width: 48px; height: 48px; }

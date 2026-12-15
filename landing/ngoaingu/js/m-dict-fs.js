@@ -7,7 +7,7 @@ const L = ui === "vi"
   ? { btn: "Tra từ điển", hint: "Hỏi mình từ nào cũng được: tiếng Anh, Nhật, Hàn hoặc Việt.", fb: "Góp ý", fail: "Không tải được dữ liệu tra từ. Kiểm tra mạng rồi thử lại." }
   : { btn: "Dictionary", hint: "Ask me any word: English, Japanese, Korean or Vietnamese.", fb: "Send feedback", fail: "Could not load the dictionary. Check your connection and try again." };
 const CSS = ["vocab.css", "vocab-card.css", "vocab-card-row.css", "vocab-more.css", "vocab-forms.css", "vocab-phone.css", "vocab-write.css", "youglish.css", "nightcard.css",
-  "m-dict-fs.css", "m-vocab-card.css", "m-dict-v3.css", "m-dict-card-v3.css"];   /* 2 tệp cuối: thẻ kết quả theo bố cục thẻ Từ vựng + băng vuốt ngang (mobile); thanh tìm đáy: css/m-dict-dock.css do js/m-dict-dock.js nạp */
+  "m-dict-fs.css", "m-vocab-card.css", "m-dict-v3.css", "m-dict-card-v3.css", "neon-card-light.css"];   /* 2 tệp cuối: thẻ kết quả theo bố cục thẻ Từ vựng + băng vuốt ngang (mobile); thanh tìm đáy: css/m-dict-dock.css do js/m-dict-dock.js nạp */
 let host = null, built = null;
 function loadCss() {
   CSS.forEach((f) => {

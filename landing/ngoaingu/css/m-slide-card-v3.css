@@ -58,3 +58,7 @@
   :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc:not(:has(.vc-real-a)):has(.vc-more[hidden]) :is(.vc-write, .vc-mic)
     { grid-column: span 30; }
 }
+/* Canh giữa dọc: .vs-slide flex column, thẻ margin-block:auto (m-act-row.css) → thấp hơn vùng trống thì giữa trên/dưới, cao hơn thì sát trên + .vs-slide cuộn (justify-content:center sẽ cắt đầu thẻ khi tràn) */
+@media (max-width: 600px) {
+  :root:root:root:root:root:root:root:root:root .m-fs .vs-view .vs-slide { justify-content: flex-start; }
+}
