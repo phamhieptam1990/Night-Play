@@ -1,0 +1,20 @@
+/* Thẻ từ trong danh sách (Chủ đề → Danh sách / Chỉ từ, CEFR, IELTS, Sổ từ, level-pack; ≤600px): cụm ⋯ ♡ 🔊 KHÔNG BAO GIỜ tràn mép thẻ.
+   Gốc lỗi: m-dict-card-v3.css chỉ xếp 2 nút (♡ 🔊) vào lưới; nút ⋯ (.vc-menu) tự chảy ra cột thừa → từ dài + IPA dài đẩy 🔊 ra ngoài thẻ.
+   Cỡ chữ ≥115% / chữ dễ đọc / màn ≤359px: hàng 1 = cụm nút ở góc phải (40–44px, cách 6px); từ xuống hàng 2 (tự xuống dòng/thu cỡ), IPA hàng 3 (được xuống dòng), loại từ hàng 4.
+   Cỡ 100% (≥360px): giữ bố cục cũ (từ + cụm nút cùng hàng, vừa thẻ). Nạp SAU m-dict-card-v3.css. */
+@media (max-width: 600px) {
+  :is(:root[data-ng-fs="2"], :root[data-ng-fs="3"], :root[data-ng-fs="4"], :root[data-ng-read="1"]):root:root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-head { grid-template-columns: minmax(0, 1fr) auto auto auto; }
+  :is(:root[data-ng-fs="2"], :root[data-ng-fs="3"], :root[data-ng-fs="4"], :root[data-ng-read="1"]):root:root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-head .vc-w { grid-column: 1 / -1; grid-row: 2; }
+  :is(:root[data-ng-fs="2"], :root[data-ng-fs="3"], :root[data-ng-fs="4"], :root[data-ng-read="1"]):root:root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-head .vc-r { grid-column: 1 / -1; grid-row: 3; }
+  :is(:root[data-ng-fs="2"], :root[data-ng-fs="3"], :root[data-ng-fs="4"], :root[data-ng-read="1"]):root:root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-head .vc-pos { grid-column: 1 / -1; grid-row: 4; justify-self: start; }
+}
+@media (max-width: 359px) {
+  :root:root:root:root:root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-head .vc-w { grid-column: 1 / -1; grid-row: 2; }
+  :root:root:root:root:root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-head .vc-r { grid-column: 1 / -1; grid-row: 3; }
+  :root:root:root:root:root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-head .vc-pos { grid-column: 1 / -1; grid-row: 4; justify-self: start; }
+}
+@media (max-width: 600px) {
+  /* nút ⋯ do vc-menu.css đặt (11 :root) — đặt lại cho khớp lưới 4 cột ở đây */
+  :is(:root[data-ng-fs="2"], :root[data-ng-fs="3"], :root[data-ng-fs="4"], :root[data-ng-read="1"]):root:root:root:root:root:root:root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-head .vc-round.vc-menu { grid-column: 2; grid-row: 1; align-self: start; }
+  :is(:root[data-ng-fs="2"], :root[data-ng-fs="3"], :root[data-ng-fs="4"], :root[data-ng-read="1"]):root:root:root:root:root:root:root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-head :is(.vc-round.save, .vc-round.hear) { grid-row: 1; align-self: start; }
+}

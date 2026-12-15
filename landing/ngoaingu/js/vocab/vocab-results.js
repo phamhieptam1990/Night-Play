@@ -8,7 +8,7 @@ export function results(C, q, r) {
   const head = el("div", "vs-head");
   head.appendChild(el("h3", "", r.list.length ? t("v.resFor", { n: r.list.length, q }) : t("v.noneFor", { q })));
   view.appendChild(head);
-  if (r.kind === "reverse") view.appendChild(el("p", "ng-hint", t("v.reverse")));
+  if (r.kind === "reverse") { head.appendChild(el("span", "vr-tag", t("v.reverseTag"))); view.appendChild(el("p", "ng-hint vr-hint", t("v.reverse"))); }
   if (r.kind === "prefix") view.appendChild(el("p", "ng-hint", t("v.prefix")));
   if (!r.list.length) {
     const b = el("div", "vs-none");

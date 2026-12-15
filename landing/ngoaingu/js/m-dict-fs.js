@@ -60,13 +60,13 @@ async function build() {
 }
 async function openDict() {
   const page = d.querySelector("#vpSearch .vs-input");
-  if (page) { if (!d.documentElement.classList.contains("m-dk-page")) window.scrollTo({ top: 0, behavior: "smooth" }); page.focus(); return; }
+  if (page) { if (!d.documentElement.classList.contains("m-dk-page")) window.scrollTo({ top: 0, behavior: "smooth" }); page.focus({ preventScroll: true }); return; }
   if (window.mFs && mFs.isOpen()) return;
   try {
     built = built || build();
     const b = await built;
     if (!mFs.open(host, { title: L.btn })) return;
-    b.inp.focus();
+    b.inp.focus({ preventScroll: true });
   } catch (e) {
     built = null;
     alert(L.fail);

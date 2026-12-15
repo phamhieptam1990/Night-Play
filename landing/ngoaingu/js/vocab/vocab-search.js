@@ -148,6 +148,8 @@ export function createSearch(C) {
     clearTimeout(timer);
     timer = setTimeout(typed, 150);
   });
+  inp.setAttribute("enterkeyhint", "search");
+  const shut = () => { if (matchMedia("(max-width: 600px)").matches) { inp.blur(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } };   /* điện thoại: tra xong đóng bàn phím cho màn rộng ra */
   inp.addEventListener("keydown", (e) => {
     if (comp || e.isComposing) return;
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
@@ -163,6 +165,7 @@ export function createSearch(C) {
       e.preventDefault();
       inp.value = S.sug[S.act].w;
       C.run(inp.value);
+      shut();
     } else if (e.key === "Escape") hideSug();
   });
   inp.addEventListener("blur", () => setTimeout(hideSug, 120));
@@ -182,6 +185,7 @@ export function createSearch(C) {
     hideSug();
     if (await long(inp.value)) return toPara(inp.value);
     C.run(inp.value);
+    shut();
   };
   return { box, inp, clr, hideSug };
 }

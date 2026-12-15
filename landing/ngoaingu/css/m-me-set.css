@@ -29,3 +29,6 @@
 /* Hàng "Chữ dễ đọc": công tắc .pn-sw (css/pn-toggle.css) + dòng mô tả nằm dưới, cả hàng xuống dòng */
 .m-me-er { flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
 .m-me-er .m-me-d { flex: 1 0 100%; margin: 0 0 2px; padding-left: 40px; font: 400 13px/1.4 var(--font, inherit); color: var(--muted); white-space: normal; }
+/* hàng/thẻ trong sheet "Tôi": con không nhận chạm → chạm đâu cũng trúng chính <a>/<button> của hàng */
+.m-me :is(.m-me-row, .m-me-buddy) { touch-action: manipulation; }
+.m-me :is(.m-me-row, .m-me-buddy) > * { pointer-events: none; }

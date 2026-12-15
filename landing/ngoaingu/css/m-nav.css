@@ -37,3 +37,6 @@
 @keyframes m-dial-fade { from { opacity: 0; } }
 @keyframes m-dial-fade-out { to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .m-dial-panel, .m-dial-scrim, .m-dial.out .m-dial-panel, .m-dial.out .m-dial-scrim { animation: none; } }
+/* Mỗi mục menu là MỘT vùng bấm phủ trọn thẻ: con (icon, chữ) không nhận chạm → mọi điểm trên thẻ trả về chính <a>/<button> */
+.m-dial :is(.m-dial-i, .m-dial-search, .m-dial-me, .m-dial-ai) { position: relative; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.m-dial :is(.m-dial-i, .m-dial-search, .m-dial-me, .m-dial-ai) > * { pointer-events: none; }

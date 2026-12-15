@@ -22,20 +22,27 @@ function vvSync() {
   const v = window.visualViewport;
   if (vvOn || !v) return;
   vvOn = true;
-  const f = () => {
-    const kb = Math.max(0, Math.round(innerHeight - v.height - v.offsetTop));
-    de.style.setProperty("--dk-kb", kb + "px");
-    de.style.setProperty("--dk-vvh", Math.round(v.height) + "px");
-    de.style.setProperty("--dk-vvt", Math.round(v.offsetTop) + "px");
+  let pk = -99, ph = -99, pt = -99, kbT = 0, kbOn = null, tpOn = null, raf = 0;
+  const f = () => {   /* chỉ ghi biến khi giá trị đổi >= 2px: dock không rung theo từng sự kiện iOS */
+    const kb = Math.max(0, Math.round(innerHeight - v.height - v.offsetTop)), vh = Math.round(v.height), vt = Math.round(v.offsetTop);
+    if (Math.abs(kb - pk) >= 2) { pk = kb; de.style.setProperty("--dk-kb", kb + "px"); }
+    if (Math.abs(vh - ph) >= 2) { ph = vh; de.style.setProperty("--dk-vvh", vh + "px"); }
+    if (Math.abs(vt - pt) >= 2) { pt = vt; de.style.setProperty("--dk-vvt", vt + "px"); }
     const fa = d.activeElement, typing = !!fa && !!fa.closest && !!fa.closest(".m-dk") && fa.matches("input, textarea") && v.height < 500;   /* Android: bàn phím co cả layout viewport → kb=0 nhưng màn thấp */
-    de.classList.toggle("m-dk-kb", kb > 80 || typing);
-    /* đang gõ ô dịch đoạn (.tp, js/vocab/para-trans.js) chứ không gõ ô tra: ẩn thanh tra kẻo nó nổi lên đè kết quả dịch */
-    const a = d.activeElement;
-    de.classList.toggle("m-dk-kb-tp", kb > 80 && !!a && !!a.closest && !!a.closest(".tp") && !a.closest(".m-dk"));
+    const on = pk > 80 || typing;
+    if (on !== kbOn) {   /* debounce ~100ms: bật/tắt lớp không chớp */
+      kbOn = on; clearTimeout(kbT);
+      kbT = setTimeout(() => { de.classList.toggle("m-dk-kb", kbOn); window.dispatchEvent(new Event("resize")); }, 100);   /* resize: deck-pager đo --dk-max một lần khi đã ổn định */
+    }
+    /* đang gõ ô dịch đoạn (.tp): ẩn thanh tra kẻo nó nổi lên đè kết quả dịch */
+    const tp = pk > 80 && !!fa && !!fa.closest && !!fa.closest(".tp") && !fa.closest(".m-dk");
+    if (tp !== tpOn) { tpOn = tp; de.classList.toggle("m-dk-kb-tp", tp); }
+    if (on && (scrollY || d.scrollingElement.scrollTop)) window.scrollTo(0, 0);   /* iOS tự cuộn trang khi focus: giữ trang đứng yên */
   };
-  v.addEventListener("resize", f); v.addEventListener("scroll", f); f();
-  d.addEventListener("focusin", f); d.addEventListener("focusout", () => setTimeout(f, 0));
-}
+  const g = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; f(); }); };
+  v.addEventListener("resize", g); v.addEventListener("scroll", g); f();
+  d.addEventListener("focusin", () => { g(); setTimeout(g, 300); }); d.addEventListener("focusout", () => { setTimeout(g, 0); setTimeout(g, 300); });
+};
 /* o: { ui, box (khối chứa ô tìm), inp, view, S, run(q), close(), page, filterBtn?, mount? }  → { dock, pgMount, sync } */
 export function makeDock(o) {
   if (!d.querySelector('link[href$="/m-dict-dock.css"]')) d.head.append(Object.assign(el("link"), { rel: "stylesheet", href: "/ngoaingu/css/m-dict-dock.css" }));
