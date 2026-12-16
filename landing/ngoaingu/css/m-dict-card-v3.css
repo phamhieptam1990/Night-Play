@@ -17,7 +17,7 @@
   :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-head .vc-round.save .ic { width: 20px; height: 20px; }
   :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-head .vc-round.hear { grid-column: 5; grid-row: 1; order: 0; width: 56px; height: 56px; margin: 0; border: 0;
     background: linear-gradient(135deg, var(--nxx), var(--cy, var(--nxx))); box-shadow: 0 0 20px -2px var(--glow, var(--nxx)), 0 6px 14px -6px var(--nxx); }
-  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-head .vc-round.hear .ic { width: 26px; height: 26px; filter: brightness(0); opacity: .85; }
+  :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-head .vc-round.hear .ic { width: 26px; height: 26px; filter: none; color: var(--on-hear, #0b0d1a); opacity: 1; }
   :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-head .vc-r { grid-column: 1 / 4; grid-row: 2; order: 0; margin: 0; min-width: 0; overflow-wrap: anywhere; font-size: 16px; font-weight: 700; color: var(--accent); }
   :root:root:root:root:root:root .m-fs :is(.m-dict-view, .vs-view) .vs-grid > .vc .vc-head .vc-pos { grid-column: 4 / 6; grid-row: 2; order: 0; justify-self: end; margin: 0; font-size: 12px; padding: 2px 10px;
     background: color-mix(in srgb, var(--nxx) 14%, transparent); border: 1px solid color-mix(in srgb, var(--nxx) 40%, transparent); color: var(--ink); }
@@ -70,7 +70,7 @@
   :root:root:root:root:root:root .m-fs .vs-view .vs-grid > .vc :is(.vc-def, .vc-gl, .vc-defmore) { display: none; }
   :root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-head .vc-round.hear { background: linear-gradient(135deg, var(--nx, var(--accent)), var(--cy, var(--accent)));
     box-shadow: 0 0 20px -2px var(--glow, var(--accent)); border: 0; }
-  :root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-head .vc-round.hear .ic { filter: brightness(0); opacity: .85; }
+  :root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-head .vc-round.hear .ic { filter: none; color: var(--on-hear, #0b0d1a); opacity: 1; }
   /* Từ điển: băng thẻ cao theo thẻ (tối đa --dk-max), bộ đếm ‹ 1/N › liền dưới thẻ ~10px */
   :root:root:root:root:root:root .m-fs .m-dict-view .vs-grid { flex: 0 1 auto; max-height: var(--dk-max, none); align-items: flex-start; }
   :root:root:root:root:root:root .m-fs .m-dict-view .vs-grid > .vc { max-height: calc(var(--dk-max, 100%) - 16px); }

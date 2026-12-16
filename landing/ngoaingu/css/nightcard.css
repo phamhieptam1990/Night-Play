@@ -256,3 +256,12 @@ html[data-theme="dark"] .vt-segb.on {
     0 0 0 1px color-mix(in srgb, var(--accent) 16%, transparent),
     0 8px 16px color-mix(in srgb, var(--np-glow) 75%, transparent);
 }
+/* TIM: MỘT biến --heart (đỏ) cho mọi nơi có tim (dock, đầu thẻ, hàng thao tác, menu "Mục"/Sổ từ…). Nghỉ = tim viền theo màu chữ (heart-line); đã thả = tim đặc heart-fill màu đỏ.
+   Nút tim đang bật KHÔNG dùng nền --accent của luật chung button[aria-pressed=true] (dark.css/m-flat.css: icon đen/chìm) mà nền trung tính + viền đỏ.
+   Đỏ sáng #d4202f ≥4.5:1 trên nền sáng/kính; tối #ff5d6a ≥5:1 trên nền tối. */
+:root { --heart: #d4202f; --heart-bg: color-mix(in srgb, #d4202f 10%, #fff); }
+html[data-theme="dark"] { --heart: #ff5d6a; --heart-bg: color-mix(in srgb, #ff5d6a 16%, #12142a); }
+html:root:root:root:root svg[data-ic="heart-fill"] { color: var(--heart); filter: none; opacity: 1; }
+html:root:root:root:root:root:root:root:root :is(.vc-round.save, .m-dk-save, .sa-save, .nb-save):is(.on, [aria-pressed="true"]) {
+  background: var(--heart-bg) !important; background-image: none !important; border-color: var(--heart) !important; color: var(--heart) !important; }
+html:root:root:root:root:root:root:root:root :is(.vc-round.save, .m-dk-save, .sa-save):is(.on, [aria-pressed="true"]) .ic { filter: none !important; opacity: 1 !important; }

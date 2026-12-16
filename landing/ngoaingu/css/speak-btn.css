@@ -11,7 +11,7 @@
 :root:root:root .spk-btn.speaking { border-color: var(--accent, #6d4dff); background: color-mix(in srgb, var(--accent, #6d4dff) 16%, var(--panel, #fff));
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #6d4dff) 35%, transparent), 0 0 0 5px var(--accent, #6d4dff); }
 /* tối: cả site tô MỌI nút aria-pressed=true bằng màu nhấn đặc (dark.css/m-flat.css) → loa tối đi để đọc được trên nền sáng */
-html[data-theme="dark"] .spk-btn.speaking .ic { filter: brightness(0); }
+html[data-theme="dark"] .spk-btn.speaking .ic { filter: none; color: var(--on-hear, #0b0d1a); }
 .spk-btn.speaking .ic { animation: spk-pulse .7s ease-in-out infinite alternate; }
 @keyframes spk-pulse { from { transform: scale(1); } to { transform: scale(1.18); } }
 html[data-ng-cb="1"] .spk-btn.speaking { border-style: dashed; border-width: 2px; }
@@ -22,7 +22,7 @@ html[data-ng-cb="1"] .spk-btn.speaking::after { content: "\25A0"; position: abso
 :root:root:root:root:root:root .spk-on.speaking:not(.spk-btn):not(.vc-round):not(.vc-tile) { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #6d4dff) 35%, transparent), 0 0 0 5px var(--accent, #6d4dff); }
 .spk-on.speaking:not(.spk-btn):not(.vc-round):not(.vc-tile) .ic { animation: spk-pulse .7s ease-in-out infinite alternate; }
 /* tối: nút aria-pressed=true được tô nền màu nhấn đặc (dark.css) → loa tối đi để đọc được */
-html[data-theme="dark"] .spk-on.speaking:not(.spk-btn):not(.vc-round):not(.vc-tile) .ic { filter: brightness(0); }
+html[data-theme="dark"] .spk-on.speaking:not(.spk-btn):not(.vc-round):not(.vc-tile) .ic { filter: none; color: var(--on-hear, #0b0d1a); }
 html[data-ng-cb="1"] .spk-on.speaking:not(.spk-btn):not(.vc-round):not(.vc-tile) { outline: 2px dashed currentColor; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .spk-on.speaking .ic { animation: none; } }
 .spk-toast { position: fixed; left: 50%; bottom: calc(88px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 12px); z-index: 99999; max-width: min(92vw, 420px); padding: 10px 16px;

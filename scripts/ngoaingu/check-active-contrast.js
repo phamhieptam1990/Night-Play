@@ -98,6 +98,10 @@ function cssHint(sel, files) { const cls = (sel.root.match(/\.[\w-]+/g) || []).c
       await rec("load");
       // đi sâu vào thẻ từ / bài (nơi có trạng thái đang đọc): bấm chủ đề/thẻ đầu tiên rồi đo như trên
       if (j.pg.key.endsWith("tu-vung")) { await p.waitForSelector(".vs-topic", { timeout: 6000 }).catch(() => {}); await p.evaluate(() => document.querySelector(".vs-topic")?.click()); await p.waitForSelector(".vc-tile", { timeout: 6000 }).catch(() => {}); await new Promise((r) => setTimeout(r, 800)); await rec("card"); }
+      // dock đáy Từ vựng: gõ "home" ở ô tra để hiện nút loa dock (.m-dk-hear) rồi đo cả lúc nghỉ lẫn lúc đang đọc (ép .speaking + aria-pressed)
+      if (j.pg.key.endsWith("tu-vung")) { const inp = await p.$(".m-dk .vs-input"); if (inp) { await inp.click().catch(() => {}); await inp.type("home").catch(() => {}); await p.keyboard.press("Enter"); await new Promise((r) => setTimeout(r, 1500)); await rec("dock-rest");
+        await p.evaluate(() => { const h = document.querySelector(".m-dk-hear"); if (h) { h.classList.add("speaking"); h.setAttribute("aria-pressed", "true"); }
+          document.querySelectorAll(".m-dk-save,.vc-round.save,.sa-save").forEach((b) => { b.classList.add("on"); b.setAttribute("aria-pressed", "true"); }); }); await new Promise((r) => setTimeout(r, 300)); await rec("dock-speaking"); } }
       // ép trạng thái "đang đọc" (TTS không chạy được khi headless): gắn .speaking lên mọi nút/thẻ có thể đọc rồi đo
       await p.addStyleTag({ content: "*,*::before,*::after{transition:none!important;animation-play-state:paused!important}" });
       await p.evaluate((S) => document.querySelectorAll(S).forEach((e) => { e.classList.add("speaking"); if (e.tagName === "BUTTON") e.setAttribute("aria-pressed", "true"); }), FORCE);

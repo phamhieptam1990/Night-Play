@@ -9,9 +9,9 @@
   :root:root:root:root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .m-dict-view .vs-grid { flex: 0 1 auto; max-height: none; height: auto; }
   :root:root:root:root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .m-dict-view .vs-grid > .vc { max-height: none; overflow: visible; }
 }
-/* công tắc Danh sách | Chỉ từ phía trên băng thẻ: một hàng gọn (nút cao đúng 44px thật), không đẩy thẻ xuống */
+/* DÙNG CHUNG hai thanh phân đoạn xếp chồng (.cl-vbar Danh sách/Chỉ từ + .cl-bar Mở 1 thẻ/nhiều thẻ): cùng cao, đệm, bo, cỡ chữ. Công tắc phía trên băng thẻ: một hàng gọn (nút cao đúng 44px thật), không đẩy thẻ xuống */
 @media (max-width: 600px) {
-  :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .m-dict-view .cl-vbar { padding: 0; margin: 0; min-height: 0; }
-  :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .m-dict-view .cl-vbar .vt-seg { padding: 3px; gap: 2px; }
-  :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .m-dict-view .cl-vbar .vt-segb { min-height: calc(44px / var(--ng-fs, 1)); padding-block: 0; }
+  :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view :is(.cl-vbar, .cl-bar) { padding: 0; margin: 0; min-height: 0; }
+  :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view :is(.cl-vbar, .cl-bar) .vt-seg { padding: 3px; gap: 2px; }
+  :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view :is(.cl-vbar, .cl-bar) .vt-segb { min-height: calc(44px / var(--ng-fs, 1)); padding: 0 16px; font-size: 14px; font-weight: 800; }
 }

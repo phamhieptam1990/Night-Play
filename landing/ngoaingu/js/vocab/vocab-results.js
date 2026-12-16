@@ -42,7 +42,8 @@ export function results(C, q, r) {
     return;
   }
   const g = el("div", "vs-grid" + (r.list.length === 1 ? " single" : " has-feat"));
-  if (r.list.length > 1 && !view.classList.contains("m-dict-view")) view.insertBefore(listToggle(C.S, t, () => results(C, q, r)), null);
+  /* thanh Danh sách | Chỉ từ: chỉ bỏ ở overlay Tra từ điển (.m-dict-host). KHÔNG dựa class m-dict-view: trang Từ vựng bật nó sau lần dựng đầu → bấm Chỉ từ dựng lại là mất thanh */
+  if (r.list.length > 1 && !view.closest(".m-dict-host")) view.insertBefore(listToggle(C.S, t, () => results(C, q, r)), null);
   fillList(g, C.S.tview, r.list, C.ctx, { auto: r.list.length <= 6 });
   view.appendChild(g);
 }

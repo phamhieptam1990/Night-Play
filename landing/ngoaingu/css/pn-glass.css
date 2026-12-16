@@ -89,10 +89,10 @@ html:root:root:root:root:root .m-fs > .m-fs-bar { background: color-mix(in srgb,
 html:root:root:root:root:root:root:not([data-theme="dark"]) :is(.vc-round.hear, .vs-go, .vc-head .hear) {
   background: var(--accent); background-image: none; color: var(--on-accent); box-shadow: 0 3px 8px -5px var(--glow);
 }
-html:root:root:root:root:root:root:not([data-theme="dark"]) :is(.vc-round.hear, .vc-head .hear) .ic { filter: brightness(0) invert(1); }
+html:root:root:root:root:root:root:not([data-theme="dark"]) :is(.vc-round.hear, .vc-head .hear) .ic { filter: none; color: var(--on-accent, #fff); }
 html:root:root:root:root:root:not([data-theme="dark"]) :is(.vc-pos, .vc-tag, .vc-chip, .vs-chip, .pl-chip, .st-chip, .ng-pill):not(.on):not(.cur) { border-color: color-mix(in srgb, var(--nx) 45%, #fff); }
 html:root:root:root:root:root:root:not([data-theme="dark"]) .m-fs .vs-view .vs-slide .vc .vc-head .vc-round.hear { background: var(--accent); background-image: none; }
-html:root:root:root:root:root:root:not([data-theme="dark"]) .m-fs .vs-view .vs-slide .vc .vc-head .vc-round.hear .ic { filter: brightness(0) invert(1); }
+html:root:root:root:root:root:root:not([data-theme="dark"]) .m-fs .vs-view .vs-slide .vc .vc-head .vc-round.hear .ic { filter: none; color: var(--on-accent, #fff); }
 /* menu nổi của nút linh vật (.m-dial): kính + chữ --ink; mục đang ở = nền kính ánh --nx, viền neon, icon --accent (chữ vẫn --ink cho đủ tương phản) */
 html:root:root:root:root .m-dial-panel { background: linear-gradient(170deg, color-mix(in srgb, var(--nx) 12%, var(--chrome)), var(--chrome) 60%); border: 1px solid var(--glass-hi);
   box-shadow: inset 0 1px 0 var(--card-hi), 0 14px 34px -14px var(--glow); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); }
