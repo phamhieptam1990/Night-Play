@@ -255,13 +255,14 @@
   color: var(--muted);
 }
 .vs-topic em {
-  position: absolute;
-  right: 12px;
-  top: 12px;
+  position: static;
+  display: block;
+  margin-top: 4px;
   font-style: normal;
   font-size: 12px;
+  line-height: 1.25;
   font-weight: 800;
-  color: #e5484d;
+  color: color-mix(in srgb, #e5484d 62%, var(--ink));
 }
 /* lưới thẻ: cột tự co, mỗi thẻ rộng tối thiểu 300px nên từ không bị ngắt giữa chữ */
 .vs-grid {

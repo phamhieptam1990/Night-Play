@@ -70,10 +70,15 @@ export function makeDock(o) {
     lang.hidden = !real();
   }
   new MutationObserver(paintLang).observe(dock, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
-  const cards = () => [...view.querySelectorAll(".vs-grid > .vc")];
+  const cards = () => [...view.querySelectorAll(".vs-grid > .vc")].filter((c) => !c.hidden);   /* "Chỉ từ": thẻ đã đóng vẫn nằm trong DOM (hidden) → không tính */
   const cur = () => {   /* thẻ đang nằm giữa băng vuốt */
     const g = view.querySelector(".vs-grid"), cs = cards();
     if (!g || !cs.length) return null;
+    if (view.querySelector(".cl-row")) {   /* "Chỉ từ": thẻ xếp dọc, nhiều thẻ cùng mở → chọn thẻ gần giữa vùng nhìn nhất */
+      const vr = view.closest(".m-fs-body") ? view.closest(".m-fs-body").getBoundingClientRect() : view.getBoundingClientRect(), m = (Math.max(vr.top, 0) + Math.min(vr.bottom, innerHeight)) / 2;
+      const dy = (c) => { const r = c.getBoundingClientRect(); return r.top > m ? r.top - m : r.bottom < m ? m - r.bottom : 0; };
+      return cs.reduce((a, c) => (dy(c) < dy(a) ? c : a), cs[0]);
+    }
     const m = g.getBoundingClientRect().left + g.clientWidth / 2;
     return cs.reduce((a, c) => (Math.abs(c.getBoundingClientRect().left + c.offsetWidth / 2 - m) < Math.abs(a.getBoundingClientRect().left + a.offsetWidth / 2 - m) ? c : a), cs[0]);
   };
@@ -89,8 +94,11 @@ export function makeDock(o) {
   new MutationObserver(mirror).observe(view, { subtree: true, attributes: true, attributeFilter: ["class"] });
   function sync() {
     const has = cards().length > 0 && !!S.q;
-    acts.hidden = !has; dock.classList.toggle("m-dk-res", has);
-    de.classList.toggle("m-dk-res", has && o.page);
+    const lst = !!S.q && !!view.querySelector(".cl-row"), res = has || lst;   /* "Chỉ từ": dòng gọn chưa có thẻ nào mở (thẻ dựng lười) vẫn là màn kết quả: ‹ ở dock, thanh đáy của màn ẩn */
+    const multi = lst && cards().length >= 2, solo = has && !multi;   /* MỘT luật cho cả Từ điển + Từ vựng: 1 thẻ (hoặc băng vuốt) → nút ở dock, ẩn nút đầu thẻ; "Mở nhiều thẻ" ≥2 thẻ → nút ở từng thẻ, ẩn hàng nút dock */
+    acts.hidden = !solo; dock.classList.toggle("m-dk-res", res);
+    de.classList.toggle("m-dk-res", res && o.page);
+    de.classList.toggle("m-dk-solo", solo);
     const c = cur(), s = c && c.querySelector(".vc-round.save");
     more.hidden = !(c && c.querySelector(".vc-round.vc-menu:not([hidden])"));
     const  on = !!s && s.getAttribute("aria-pressed") === "true";

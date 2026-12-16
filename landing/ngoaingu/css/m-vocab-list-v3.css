@@ -4,8 +4,12 @@
    Ở đây cho thẻ danh sách dùng CHÍNH khung lưới đó (hàng 1 từ + ♡ + 🔊 · hàng 2 phiên âm + loại từ · nghĩa · ví dụ · JA/KO · 4 nút đáy).
    Bộ chọn 🌐/EN-JA-KO riêng của thẻ (.vc-lt) ẩn: JA/KO đã có ở ô dịch, 🌐 chỉ ở thanh trên. Màu chỉ dùng biến theme. */
 @media (max-width: 600px) {
-  :root:root:root:root:root .m-fs .vs-view:where(:not(.m-dict-view)) .vs-grid { display: flex; flex-direction: column; gap: 12px; padding: 44px 14px 16px; box-sizing: border-box; }
-  :root:root:root:root:root .m-fs .vs-view:where(:not(.m-dict-view)) .vs-grid > .vc {
+  :root:root:root:root:root .m-fs .vs-view:where(:not(.m-dict-view)) .vs-grid { display: flex; flex-direction: column; gap: 12px; padding: 44px 0 16px; box-sizing: border-box; }
+  /* lề trái/phải = đúng 16px của .m-fs-body (không cộng thêm padding 14px của .vs-view / .vs-grid) */
+  /* sau thanh Danh sách | Chỉ từ: không chừa thêm 44px cho nút nổi (thanh đã chiếm chỗ) và bỏ khe grid 14px (nhân zoom) → khoảng cách ≈10px */
+  :root:root:root:root:root:root:root .m-fs .vs-view:where(:not(.m-dict-view)):has(> .cl-vbar) { row-gap: 0; }
+  :root:root:root:root:root:root:root .m-fs .vs-view:where(:not(.m-dict-view)) > .cl-vbar + .vs-grid { padding-top: 10px; }
+  :root:root:root:root:root:root .m-fs .m-fs-body > .vs-view:where(:not(.m-dict-view)):has(> .vs-grid) { padding-inline: 0; }  :root:root:root:root:root .m-fs .vs-view:where(:not(.m-dict-view)) .vs-grid > .vc {
     display: grid; grid-template-columns: repeat(60, minmax(0, 1fr)); grid-template-rows: none; gap: 10px 0; align-content: start; align-items: center; flex: none; width: 100%; max-width: 100%;
     height: auto; min-height: 0; max-height: none; overflow: hidden; box-sizing: border-box; padding: 16px 16px 8px; margin: 0; border-radius: 24px; background: var(--panel); background-image: none;
     border: 1px solid var(--line); position: relative; box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 12px 32px -12px color-mix(in srgb, var(--accent) 35%, transparent);
