@@ -184,6 +184,7 @@ export async function mountVocab(root, T, ui, opts) {
   }
   upChips();
   refresh();
+  if (P) document.addEventListener("ng-lookup", (ev) => { inp.value = ev.detail; clr.hidden = false; run(ev.detail); });   /* chip đồng/trái nghĩa trên thẻ */
   if (P) {
     const u = new URLSearchParams(location.search),
       q0 = u.get("q"),

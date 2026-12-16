@@ -141,6 +141,15 @@ export function initFsDetail(C) {
     const m = window.mFs;
     if (!m || !m.isMobile()) return;
     const ttl = detail();
+    /* CỔNG DUY NHẤT cho Ôn thẻ: view đang hiện thẻ ôn (.fl-top) mà chưa nằm trong màn toàn màn hình (đường vào nào quên/ hụt wrapFlashFs) → mở mFs tại đây,
+       trang cha không còn ô chọn mục "Tổng quan" / nút Quay lại phía trên. Thẻ ôn biến mất (về Tổng quan…) → bỏ cờ, nhánh dưới đóng màn. */
+    const flashing = !!view.querySelector(":scope > .fl-top");
+    if (view.dataset.flashFs && !flashing) delete view.dataset.flashFs;
+    if (flashing && !ttl && !view.closest(".m-fs")) {
+      view.dataset.flashFs = "1";
+      if (m.open(view, { title: t("v.study"), onClose: () => { delete view.dataset.flashFs; !prog && C.refresh(); } })) return;
+      delete view.dataset.flashFs;
+    }
     if (ttl && !view.closest(".m-fs")) {
       m.open(view, { title: ttl, onClose: () => !prog && goBack() });
       decorate(view.closest(".m-fs"));
@@ -149,7 +158,7 @@ export function initFsDetail(C) {
       const el = root.querySelector(".m-fs-title");
       if (el) el.textContent = ttl;
       decorate(root);
-    } else if (view.closest(".m-fs")) {
+    } else if (view.closest(".m-fs") && !view.dataset.flashFs) {
       prog = true;
       m.close();
       setTimeout(() => (prog = false), 400);

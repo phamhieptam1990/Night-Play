@@ -2,6 +2,7 @@
 import * as Speech from "../learn/speech.js";
 import { score } from "../learn/scoring.js";
 import { icon } from "../icons.js";
+import { bindSpeak } from "../ui/speak-btn.js";
 import { hold, release } from "../hold-height.js";
 import { focusTo } from "../focus-to.js";
 import { tuneInput } from "../kbd-attrs.js";
@@ -37,7 +38,7 @@ export function roleplay(lines, t, ui, lang, onDone, opts) {
       h.type = "button";
       h.setAttribute("aria-label", t("hear"));
       h.appendChild(icon("speaker", 22));
-      h.onclick = () => Speech.speak(en, lang);
+      bindSpeak(h, en, lang);
       b.appendChild(h);
     }
     log.appendChild(b);

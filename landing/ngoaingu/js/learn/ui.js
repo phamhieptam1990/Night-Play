@@ -6,6 +6,7 @@ import * as Progress from "./progress.js";
 import { romaji } from "./lang-rules/ja.js";
 import { el, ring, stars, diff, confetti, avatar } from "./ui-parts.js";
 import { icon } from "../icons.js";
+import { bindSpeak } from "../ui/speak-btn.js";
 import { loader } from "../loader.js";
 import { rebuild } from "../hold-height.js";
 import { focusTo } from "../focus-to.js";
@@ -28,12 +29,14 @@ export function mount(root, E, T, titles, ui) {
     lastGain = 0,
     hintOpen = false;
   const ttl = (id) => (titles[id] || {})[ui] || id;
-  const hear = (text, lang) => {
-    const noVoice = () => {
-      notice = t("noVoice");
-      render();
-    };
-    if (!Speech.speak(text, lang, { onNoVoice: noVoice })) noVoice();
+  const noVoice = () => {
+    notice = t("noVoice");
+    render();
+  };
+  const hearBtn = (cls, label, text, ...kids) => {
+    const b = btn(cls, label, null, ...kids);
+    bindSpeak(b, text, S.lang, { onNoVoice: noVoice });
+    return b;
   };
   const btn = (cls, label, onclick, ...kids) => {
     const b = el("button", cls);
@@ -163,7 +166,7 @@ export function mount(root, E, T, titles, ui) {
     row.appendChild(avatar());
     c.appendChild(el("small", "", t("theySay")));
     c.appendChild(textBlock(it.p, S.lang, "", ui === "vi" ? it.pvi : it.pen));
-    const h = btn("ng-ico", t("hear"), () => hear(it.p, S.lang), icon("speaker", 26));
+    const h = hearBtn("ng-ico", t("hear"), it.p, icon("speaker", 26));
     c.appendChild(h);
     row.appendChild(c);
     return row;
@@ -314,7 +317,7 @@ export function mount(root, E, T, titles, ui) {
     w.appendChild(el("p", "ng-est", t("est")));
     const row = el("div", "ng-actions");
     row.append(
-      btn("ng-btn hear", t("hearModel"), () => hear(it.a, S.lang), icon("speaker", 22), el("span", "", t("hearModel"))),
+      hearBtn("ng-btn hear", t("hearModel"), it.a, icon("speaker", 22), el("span", "", t("hearModel"))),
       btn("ng-btn", "", () => E.retry(), el("span", "", "↺ " + t("retry"))),
       btn("ng-btn go", "", () => E.next(), el("span", "", t("next") + " →")),
     );

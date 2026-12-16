@@ -1,5 +1,5 @@
 /* Trang chi tiết một điểm ngữ pháp: công thức, cách dùng, ví dụ (nghe + "+ Ôn tập"), lỗi hay gặp, chọn mức Dễ/Vừa/Khó và làm bài kiểm. */
-import * as Speech from "../learn/speech.js";
+import { bindSpeak } from "../ui/speak-btn.js";
 import { icon } from "../icons.js";
 import { el } from "./vocab-dom.js";
 import { reviewButton } from "./add-review.js";
@@ -32,7 +32,7 @@ function examples(p, C) {
     b.type = "button";
     b.lang = "en";
     b.append(icon("speaker", 20), el("span", "", x[0]));
-    b.onclick = () => Speech.speak(x[0], "en", { rate: 0.9 });
+    bindSpeak(b, x[0], "en", { rate: 0.9 });
     const act = el("div", "gl-exact");
     act.appendChild(reviewButton({ lang: "en", front: x[0], back: x[1], source: "grammar", ui }, "gl-rv"));
     li.append(b, el("small", "", x[1]), act);
@@ -68,6 +68,6 @@ export function detailView(C, p, onBack) {
   }
   menu();
   box.append(back, head, sec("gl.formula", fml), sec("gl.usage", el("p", "gl-u", p.u[L === "vi" ? 0 : 1])), sec("gl.examples", examples(p, C)));
-  box.append(el("p", "gr-tip", t("gl.mistake") + ": " + nb(p.m[L === "vi" ? 0 : 1])), test, el("p", "gl-draft", t("gl.draft")));
+  box.append(el("p", "gr-tip", t("gl.mistake") + ": " + nb(p.m[L === "vi" ? 0 : 1])), test);
   view.replaceChildren(box);
 }

@@ -15,7 +15,7 @@
   .pl-app { position: relative; }
   .pl-top > .m-lang-g > .m-lang-btn { position: absolute; top: 0; right: 0; z-index: 2; }
   .pl-app:has(.pl-top > .m-lang-g) > .pl-chips { padding-right: 48px; box-sizing: border-box; }
-  .m-lang-btn { flex: none; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; box-sizing: border-box; width: 40px; height: 40px; padding: 0;
+  .m-lang-btn { flex: none; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; box-sizing: border-box; width: 44px; height: 44px; padding: 0;
     border: 1.5px solid var(--line); border-radius: 50%; background: var(--panel); color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .m-lang-btn svg { width: 15px; height: 15px; color: var(--accent); }
   .m-lang-btn b { font: 800 10px/1 var(--font, inherit); letter-spacing: 0.02em; }

@@ -73,6 +73,21 @@
     r.addEventListener("click", function () { P.set(!P.on()); });
     r.append(b, t); return r;
   }
+  /* Hỗ trợ mù màu: 3 lựa chọn Tắt | Đỏ-lục | Xanh-vàng (js/colorblind.js, html[data-ng-cb]); hàng xuống dòng để 3 nút đủ rộng */
+  function cbRow(L, IC) {
+    var T = ngCb.text; IC.cb = IC.cb || ["#0ea5e9", '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 8h5M12 16h5"/>'];
+    var r = row(L, IC, "cb", T.t, seg(T.t, ngCb.modes.map(function (m) { return [m, T[m || "off"]]; }), ngCb() || "", function (v, s) { ngCb(v); paint(s, v); }));
+    r.classList.add("m-me-cb"); window.addEventListener("ng-cb", function () { paint(r.querySelector(".m-seg"), ngCb() || ""); });
+    return r;
+  }
+  /* Giọng thật cho nút loa: Bật | Tắt (js/real-voice-set.js, khoá ng-real-voice) */
+  function rvRow(L, IC) {
+    var T = ngRealVoice.text; IC.rv = IC.rv || ["#10b981", '<path d="M4 10v4h3l5 4V6L7 10H4z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/>'];
+    var cur = function () { return ngRealVoice() ? "1" : "0"; };
+    var r = row(L, IC, "rv", T.t, seg(T.t, [["1", T.on], ["0", T.off]], cur(), function (v, s) { ngRealVoice(v === "1"); paint(s, v); }));
+    r.classList.add("m-me-cb"); window.addEventListener("ng-real-voice", function () { paint(r.querySelector(".m-seg"), cur()); });
+    return r;
+  }
   window.mMeSet = function (L, IC, en) {
     var g = d.createElement("div"); g.className = "m-me-g";
     var th = d.querySelector("#themeBtn,[data-theme-toggle]");
@@ -86,6 +101,8 @@
     })));
     if (d.querySelector(".fs-pop .fs-b")) g.appendChild(row(L, IC, "fs", L.fs, sizer(L)));
     if (window.ngRead) g.appendChild(easy(L, IC, en));
+    if (window.ngCb) g.appendChild(cbRow(L, IC));
+    if (window.ngRealVoice) g.appendChild(rvRow(L, IC));
     if (window.ngPhoneUi && ngPhoneUi.ok) g.appendChild(phoneUi(L, IC));
     var ag = d.querySelector(".ag-pop .ag-opt"), age = de.dataset.age;
     if (ag) g.appendChild(row(L, IC, "ag", L.ag, seg(L.ag, [["kid", L.kid], ["teen", L.teen]], age, function (v, s) {

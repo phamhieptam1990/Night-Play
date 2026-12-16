@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img"><defs>
+<linearGradient id="bpractice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C2A8FF"/><stop offset="1" stop-color="#6A48F0"/></linearGradient>
+<linearGradient id="wpractice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9E4FF"/></linearGradient>
+</defs>
+<rect x="4" y="8" width="56" height="52" rx="18" fill="#6A48F0" opacity=".55"/>
+<rect x="4" y="4" width="56" height="52" rx="18" fill="url(#bpractice)"/>
+<ellipse cx="26" cy="13" rx="17" ry="6.500" fill="#fff" opacity=".38"/>
+<g transform="translate(0 2.500)"><rect x="24" y="10" width="16" height="28" rx="8" fill="rgba(0,0,0,.18)"/><path d="M17 31c0 9 6.500 15 15 15s15-6 15-15M32 46v7M24 53h16" stroke="rgba(0,0,0,.18)" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+<g><rect x="24" y="10" width="16" height="28" rx="8" fill="url(#wpractice)"/><path d="M17 31c0 9 6.500 15 15 15s15-6 15-15M32 46v7M24 53h16" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+</svg>

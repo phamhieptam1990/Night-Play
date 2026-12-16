@@ -1,0 +1,85 @@
+/* Hỗ trợ MÙ MÀU: html[data-ng-cb="1"] + data-ng-cbm="rg" (đỏ-lục) | "by" (xanh dương-vàng). Bật ở sheet Tôi / popup Aa (js/colorblind.js), khoá ng-cb.
+   1) Đổi cặp xanh lá/đỏ thành xanh dương/cam (rg) hoặc xanh ngọc/đỏ hồng (by) qua --cb-ok / --cb-bad.
+   2) Thêm dấu KHÔNG dựa màu: ✓/✗, gạch chân, nét đứt, vân sọc. */
+:root:root:root[data-ng-cb="1"] { --cb-ok: #1559b8; --cb-bad: #b84f00; --cb-okf: #e3eefc; --cb-badf: #fdebdb; --ok: var(--cb-ok); --warn: var(--cb-bad);
+  --gs-ok: var(--cb-ok); --gs-no: var(--cb-bad); --sp-ok: var(--cb-ok); --sp-bad: var(--cb-bad); }
+:root:root:root[data-ng-cb="1"][data-ng-cbm="by"] { --cb-ok: #00776f; --cb-bad: #c4153f; --cb-okf: #dff4f1; --cb-badf: #fde4ea; }
+:root:root:root[data-ng-cb="1"][data-theme="dark"] { --cb-ok: #6fb6ff; --cb-bad: #ffa24a; --cb-okf: #14304f; --cb-badf: #4a2a0c; }
+:root:root:root[data-ng-cb="1"][data-theme="dark"][data-ng-cbm="by"] { --cb-ok: #4fe0d2; --cb-bad: #ff7d98; --cb-okf: #0e3a38; --cb-badf: #4a1424; }
+/* ---- đáp án đúng / sai (viền + nền màu + dấu) ---- */
+html[data-ng-cb="1"] :is(.gs-b.ok, .gq-b.ok, .cs-choice.right, .pb-row.ok, .pb-slot.ok, .cs-fb.ok) { border-color: var(--cb-ok); background-color: var(--cb-okf); }
+html[data-ng-cb="1"] :is(.gs-b.no, .gq-b.no, .cs-choice.wrong, .pb-row.bad, .cs-fb.bad) { border-color: var(--cb-bad); background-color: var(--cb-badf); }
+html[data-ng-cb="1"] :is(.gs-b.ok, .gq-b.ok) { box-shadow: 0 3px 0 var(--cb-ok); }
+html[data-ng-cb="1"] :is(.gs-b.no, .gq-b.no) { box-shadow: 0 3px 0 var(--cb-bad); border-style: dashed; }
+html[data-ng-cb="1"] :is(.gs-b, .gq-b):is(.ok, .no) { display: flex; align-items: center; gap: 8px; }
+html[data-ng-cb="1"] :is(.gs-b, .gq-b).ok::after { content: "\2713"; margin-left: auto; font-weight: 900; font-size: 1.25em; color: var(--cb-ok); }
+html[data-ng-cb="1"] :is(.gs-b, .gq-b).no::after { content: "\2717"; margin-left: auto; font-weight: 900; font-size: 1.25em; color: var(--cb-bad); }
+html[data-ng-cb="1"] .cs-choice.right::after { color: var(--cb-ok); }
+html[data-ng-cb="1"] .cs-choice.wrong::after { color: var(--cb-bad); }
+html[data-ng-cb="1"] :is(.cs-fb.ok, .gs-m.ok, .gq-m.ok, .pb-msg.ok, .rp-code-msg.ok)::before { content: "\2713\00a0"; font-weight: 900; }
+html[data-ng-cb="1"] :is(.cs-fb.bad, .gs-m.no, .gq-m.no, .pb-msg.bad, .rp-code-msg.bad, .rp-login-msg.bad, .cert-msg.bad)::before { content: "\2717\00a0"; font-weight: 900; }
+html[data-ng-cb="1"] :is(.gs-m.ok, .gq-m.ok, .pb-msg.ok, .cs-fb.ok, .rt-note.ok, .vc-note.ok, .m-ps-note.ok, .tw-cnt.ok) { color: var(--cb-ok); }
+html[data-ng-cb="1"] :is(.gs-m.no, .gq-m.no, .pb-msg.bad, .cs-fb.bad, .cert-msg.bad, .rp-login-msg.bad) { color: var(--cb-bad); }
+html[data-ng-cb="1"] :is(.pb-tile.bad) { border-style: dashed; color: var(--cb-bad); border-color: var(--cb-bad); }
+html[data-ng-cb="1"] :is(.pb-row.ok, .pb-slot.ok) { border-style: solid; border-width: 3px; }
+html[data-ng-cb="1"] :is(.pb-row.bad) { border-style: dashed; border-width: 3px; }
+html[data-ng-cb="1"] .sp-dlg:not(#sp) .pb-msg.ok { color: var(--cb-ok); }
+html[data-ng-cb="1"] .sp-dlg:not(#sp) .pb-msg.bad { color: var(--cb-bad); }
+/* ---- chấm khớp phát âm / so câu: từ đúng gạch chân liền, từ thiếu gạch sóng + viền, điểm có dấu ---- */
+html[data-ng-cb="1"] .ng-diff .ok { color: var(--cb-ok); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+html[data-ng-cb="1"] .ng-diff .miss { color: var(--cb-bad); background: var(--cb-badf); border-radius: 6px;
+  padding: 0 3px; text-decoration: underline wavy var(--cb-bad); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+html[data-ng-cb="1"] .ng-diff .miss::before { content: "\2717"; font-size: 0.7em; margin-right: 2px; vertical-align: super; }
+html[data-ng-cb="1"] .ng-diff .ok::before { content: "\2713"; font-size: 0.7em; margin-right: 2px; vertical-align: super; text-decoration: none; display: inline-block; }
+html[data-ng-cb="1"] .rp-score.ok { color: var(--cb-ok); }
+html[data-ng-cb="1"] .rp-score.low { color: var(--cb-bad); }
+html[data-ng-cb="1"] .rp-score.ok::before { content: "\2713\00a0"; }
+html[data-ng-cb="1"] .rp-score.low::before { content: "\2717\00a0"; }
+/* ---- thanh mức (khớp phát âm / mức nhớ): ok = đặc, mid = sọc chéo, low = chấm; kèm dấu ở ghi chú ---- */
+html[data-ng-cb="1"] .vc-meter { border: 1.5px solid var(--cb-ok); }
+html[data-ng-cb="1"] .vc-meter.ok i { background: var(--cb-ok); }
+html[data-ng-cb="1"] .vc-meter.mid i { background: repeating-linear-gradient(45deg, var(--ink) 0 3px, #ffb020 3px 8px); }
+html[data-ng-cb="1"] .vc-meter.low i { background: radial-gradient(circle, var(--ink) 1.5px, transparent 1.7px) 0 0 / 6px 6px, var(--cb-bad); }
+html[data-ng-cb="1"] .vc-note.low { color: var(--cb-bad); font-weight: 700; }
+html[data-ng-cb="1"] .vc-note.ok::before { content: "\2713\00a0"; }
+html[data-ng-cb="1"] .vc-note.mid::before { content: "~\00a0"; }
+html[data-ng-cb="1"] .vc-note.low::before, html[data-ng-cb="1"] .vc-note.bad::before { content: "\2717\00a0"; }
+/* ---- chip cấp CEFR / tiến độ / bài đã học / ngày kế hoạch: viền đậm + dấu ✓ ---- */
+html[data-ng-cb="1"] .ng-chip.ok { border-color: var(--cb-ok); border-width: 3px; }
+html[data-ng-cb="1"] .ng-chip.ok .ng-cbar i { background: var(--cb-ok); }
+html[data-ng-cb="1"] .ng-chip.ok .ng-ct > b::after { content: " \2713"; font-weight: 900; color: var(--cb-ok); }
+html[data-ng-cb="1"] .pl-chip.done { border-color: var(--cb-ok); color: var(--cb-ok); border-width: 3px; }
+html:root[data-ng-cb="1"] #planApp .pl-chip.done { border: 3px solid var(--cb-ok); color: var(--cb-ok); background: var(--cb-okf); }
+html:root[data-ng-cb="1"] #planApp .pl-chip.done::after { font-size: 14px; font-weight: 900; margin-top: 24px; }
+html[data-ng-cb="1"] .pl-card.ok { border-color: var(--cb-ok); border-width: 3px; }
+html[data-ng-cb="1"] .pl-card.ok .pl-h::after { background: var(--cb-ok); }
+html[data-ng-cb="1"] body.planpg .pd-b.ok i { background: var(--cb-ok); }
+html[data-ng-cb="1"] body.planpg .pd-b.ok i::after { content: "\2713"; font-size: 11px; position: absolute; margin: 24px 0 0 26px;
+  padding: 1px 3px; border-radius: 8px; background: var(--panel); color: var(--cb-ok); border: 1.5px solid var(--cb-ok); }
+html[data-ng-cb="1"] body.planpg .pd-b { position: relative; }
+html[data-ng-cb="1"] :is(.cs-lesson.done, .cs-unit.done) { border-color: var(--cb-ok); border-width: 2.5px; }
+html[data-ng-cb="1"] .cs-lesson.done .cs-ltx b::after, html[data-ng-cb="1"] .cs-unit.done .cs-utx b::after { content: " \2713"; color: var(--cb-ok); font-weight: 900; }
+html[data-ng-cb="1"] .cs-unit.lock .cs-utx b::after, html[data-ng-cb="1"] .pl-chip.lock::after { content: " \1F512\FE0E"; font-weight: 400; }
+html[data-ng-cb="1"] .cs-unit.lock, html[data-ng-cb="1"] .cs-exam.lock { border-style: dashed; }
+html[data-ng-cb="1"] :is(.vs-chip, .tp-chip, .m-vtab, .cs-tab).done::after { content: " \2713"; color: var(--cb-ok); font-weight: 900; }
+/* ---- nút / lựa chọn đang chọn: gạch chân dày + chữ đậm (không chỉ đổi màu nền) ---- */
+html[data-ng-cb="1"] :is(.m-seg button, [role="radio"]:not(.cs-choice), .pn-tab, .vs-tab, .seg button)[aria-checked="true"],
+html[data-ng-cb="1"] :is(.cs-lv, .cs-lang, .pl-chip, .vs-chip, .tp-chip).on,
+html[data-ng-cb="1"] [role="tab"][aria-selected="true"] { font-weight: 900; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+html[data-ng-cb="1"] :is(.cs-lv, .cs-lang).on { border: 3px solid var(--accent); }
+html[data-ng-cb="1"] .cs-choice.on:not(.right):not(.wrong) { border-width: 3px; border-style: double; }
+html[data-ng-cb="1"] .pn-sw[aria-checked="true"]::before { content: "\2713"; position: absolute; font-size: 12px; font-weight: 900; line-height: 1; z-index: 1; }
+html[data-ng-cb="1"] .pick button[aria-pressed="true"]::before { content: "\2713\00a0"; }
+html[data-ng-cb="1"] .pick button.bad[aria-pressed="true"] { background: var(--cb-bad); }
+html[data-ng-cb="1"] .pick button.bad[aria-pressed="true"]::before { content: "\2717\00a0"; }
+/* ---- mức nhớ SRS / thẻ ôn: nút Chưa nhớ có ✗, Đã nhớ có ✓ (đã có trong chữ), thanh còn lại có vân ---- */
+html[data-ng-cb="1"] .srs-due:not(.none) { border-style: solid; border-width: 3px; }
+html[data-ng-cb="1"] .srs-due.none { border-style: dashed; }
+/* hàng chọn trong popup "Aa" (máy tính) */
+.cb-row { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line, #cfc6ea); display: flex; flex-wrap: wrap; gap: 6px; }
+.cb-row b { flex: 0 0 100%; margin: 0 0 2px; font-size: 14px; }
+.cb-row button { flex: 1 1 auto; min-height: 40px; padding: 4px 10px; border-radius: 12px;
+  border: 1.5px solid var(--line, #cfc6ea); background: var(--bg, #f6f3ff); color: var(--ink, #222); font: 700 13px/1.2 system-ui, sans-serif; cursor: pointer; }
+.cb-row button[aria-checked="true"] { border-color: var(--accent, #6d4dff); box-shadow: inset 0 0 0 1px var(--accent, #6d4dff);
+  font-weight: 900; text-decoration: underline; text-underline-offset: 4px; }
+.cb-row button:focus-visible { outline: 2px solid var(--accent, #6d4dff); outline-offset: 2px; }

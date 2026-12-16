@@ -64,13 +64,14 @@
   .m-me-f p { margin: 0; }
   .m-me-f a { color: var(--muted); text-decoration: none; }
   .m-me-fl { display: flex; flex-wrap: wrap; gap: 6px; }
-  .m-me-fl a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; white-space: nowrap;
+  .m-me-fl a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px; white-space: nowrap;
     border: 1px solid var(--line); background: color-mix(in srgb, var(--ink) 4%, transparent); }
   .m-me-fl a:active { background: color-mix(in srgb, var(--accent) 16%, transparent); }
-  .m-me-mail a { display: inline-flex; align-items: center; min-height: 32px; overflow-wrap: anywhere; }
+  .m-me-mail a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
   .m-me-end { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .m-me-end small { flex: 1; min-width: 0; font-size: 12px; }
   .m-me-f .bct-foot { margin: 0; flex: none; }
+  .m-me-f .bct-foot a { display: flex; align-items: center; min-height: 44px; }
   .m-me-f .bct-foot img { height: 28px; width: auto; display: block; }
   html.ng-sheet-open { overflow: hidden; }
   @view-transition { navigation: auto; }

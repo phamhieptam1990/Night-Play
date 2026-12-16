@@ -1,7 +1,7 @@
 /* Thẻ từ: (1) nút "⋯" mở bảng tối đa 10 câu ví dụ có dịch tiếng Việt (mảnh data/dict/mx-*.json, nạp lười khi có từ);
    (2) phiên âm IPA bổ sung từ API khi gói offline chưa có (tiếng Anh). Không bao giờ ném lỗi. */
 import { openPop } from "./more-pop.js";
-import * as Speech from "../learn/speech.js";
+import { bindSpeak } from "../ui/speak-btn.js";
 import { icon } from "../icons.js";
 import { shardKey, shardFile } from "./shard-key.js";
 import { hlWord, hlViet } from "./hl.js";
@@ -101,7 +101,7 @@ export function attachMore(e, host, t) {
         tx.lang = e.lang;
         hlWord(tx, e.w, e.lang);
         s.appendChild(tx);
-        s.onclick = () => Speech.speak(p[0], e.lang);
+        bindSpeak(s, p[0], e.lang);
         const vi = el("span", "vc-more-v", p[1]);
         vi.lang = "vi";
         hlViet(vi, e.vi);

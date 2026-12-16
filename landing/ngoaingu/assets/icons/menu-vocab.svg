@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img"><defs>
+<linearGradient id="bvocab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86E8AC"/><stop offset="1" stop-color="#22B866"/></linearGradient>
+<linearGradient id="wvocab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9E4FF"/></linearGradient>
+</defs>
+<rect x="4" y="8" width="56" height="52" rx="18" fill="#22B866" opacity=".55"/>
+<rect x="4" y="4" width="56" height="52" rx="18" fill="url(#bvocab)"/>
+<ellipse cx="26" cy="13" rx="17" ry="6.500" fill="#fff" opacity=".38"/>
+<g transform="translate(0 2.500)"><rect x="10" y="17" width="30" height="34" rx="8" fill="rgba(0,0,0,.14)" transform="rotate(-9 25 34)"/><rect x="22" y="13" width="30" height="36" rx="8" fill="rgba(0,0,0,.18)" transform="rotate(7 37 31)"/><path d="M31 27h14M31 35h9" stroke="transparent" stroke-width="3.500" stroke-linecap="round" fill="none" transform="rotate(7 37 31)"/></g>
+<g><rect x="10" y="17" width="30" height="34" rx="8" fill="rgba(255,255,255,.82)" transform="rotate(-9 25 34)"/><rect x="22" y="13" width="30" height="36" rx="8" fill="url(#wvocab)" transform="rotate(7 37 31)"/><path d="M31 27h14M31 35h9" stroke="#22B866" stroke-width="3.500" stroke-linecap="round" fill="none" transform="rotate(7 37 31)"/></g>
+</svg>

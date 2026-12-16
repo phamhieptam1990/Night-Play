@@ -22,7 +22,7 @@ const inPage = {
     const { vis, desc, INT } = window.__h, fab = [...document.querySelectorAll("#m-dict-btn")].filter(vis)[0];
     if (!fab) return { fab: false, hits: [] };
     const sc = [...document.querySelectorAll("*")].filter((e) => { const s = getComputedStyle(e); return /auto|scroll/.test(s.overflowY) && e.scrollHeight > e.clientHeight + 4; });
-    sc.forEach((e) => { e.scrollTop = e.scrollHeight; }); window.scrollTo(0, document.documentElement.scrollHeight);
+    sc.forEach((e) => { e.scrollTop = e.scrollHeight; }); document.documentElement.style.scrollBehavior = "auto"; document.body.style.scrollBehavior = "auto"; window.scrollTo(0, document.documentElement.scrollHeight);
     const f = fab.getBoundingClientRect(), hits = [];
     for (const e of document.body.querySelectorAll("*")) {
       if (e === fab || fab.contains(e) || !vis(e)) continue;
@@ -141,7 +141,8 @@ const call = async (page, name) => { await inject(page); return page.evaluate(in
 async function audit(browser, url, o) {
   const F = []; const add = (p, id, msg, where) => F.push({ p, id, msg, where: where || "" });
   const [w, h] = (o.size || "375x553").split("x").map(Number), shots = [];
-  const page = await browser.newPage(); const cdp = await page.target().createCDPSession();
+  const page = await browser.newPage(); await page.evaluateOnNewDocument(() => { const E = window.EventSource; window.EventSource = function (u, o) { return /__reload/.test(String(u)) ? { close() {}, set onmessage(f) {} } : new E(u, o); }; });   // tắt hot-reload dev
+  const cdp = await page.target().createCDPSession();
   const setSize = (ww, hh, dsf) => page.setViewport({ width: ww, height: hh, deviceScaleFactor: dsf || 2, isMobile: true, hasTouch: true });
   await setSize(w, h);
   await page.evaluateOnNewDocument((ls, theme) => { try { if (theme) localStorage.setItem("theme", theme); ls.forEach((kv) => { const i = kv.indexOf("="); localStorage.setItem(kv.slice(0,

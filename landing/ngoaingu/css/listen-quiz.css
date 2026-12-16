@@ -1,0 +1,59 @@
+/* Luyện nghe: quiz (mc/tf/fill), kết quả, chép chính tả. Đúng/sai = dấu ✓/✗ trong DOM + viền liền (đúng) / nét đứt (sai), không chỉ màu. */
+.lp-qh { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; font-size: 14px; }
+.lp-hear { all: unset; box-sizing: border-box; min-height: 44px; padding: 0 14px; display: inline-flex; align-items: center; gap: 6px; border-radius: 99px; cursor: pointer;
+  font-weight: 800; font-size: 14px; color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.lp-bar { height: 8px; border-radius: 99px; overflow: hidden; background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.lp-bar i { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
+.lp-qt { margin: 12px 0 8px; font-size: 19px; font-weight: 800; line-height: 1.35; }
+.lp-gap { margin: 0 0 8px; padding: 10px 14px; border-radius: 14px; font-size: 18px; line-height: 1.45; background: color-mix(in srgb, var(--accent) 9%, transparent); }
+.lp-chs { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.lp-ch { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 16px; border-radius: 16px; cursor: pointer; font-size: 17px;
+  font-weight: 700; line-height: 1.3; color: var(--ink);
+  background: color-mix(in srgb, var(--accent) 7%, transparent); border: 2px solid color-mix(in srgb, var(--accent) 28%, transparent); }
+.lp-chtx { flex: 1 1 auto; min-width: 0; white-space: normal; overflow-wrap: break-word; word-break: keep-all; }
+.lp-mk { flex: none; font-size: 22px; font-weight: 900; line-height: 1; }
+.lp-ch:disabled { cursor: default; }
+.lp-ch.right { border: 3px solid var(--lp-ok); background: color-mix(in srgb, var(--lp-ok) 14%, transparent); }
+.lp-ch.right .lp-mk { color: var(--lp-ok); }
+.lp-ch.wrong { border: 3px dashed var(--lp-bad); background: color-mix(in srgb, var(--lp-bad) 12%, transparent); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.lp-ch.wrong .lp-mk { color: var(--lp-bad); text-decoration: none; }
+.lp-fb { margin-top: 10px; font-size: 16px; line-height: 1.45; }
+.lp-fb:empty { display: none; }
+.lp-fb.ok > b { color: var(--lp-ok); }
+.lp-fb.bad > b { color: var(--lp-bad); }
+.lp-why { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+/* kết quả */
+.lp-res { display: flex; flex-direction: column; gap: 10px; }
+.lp-score { text-align: center; }
+.lp-h { margin: 0 0 8px; font-size: 16px; font-weight: 800; }
+.lp-big { display: flex; align-items: baseline; justify-content: center; gap: 8px; margin: 0; }
+.lp-big b { font-size: 52px; line-height: 1.1; font-weight: 900; color: var(--accent); }
+.lp-big span { font-size: 17px; font-weight: 700; }
+.lp-sub { margin: 4px 0 0; font-size: 15px; color: var(--muted); }
+.lp-arow { display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 8px 0; font-size: 15px; line-height: 1.4; border-top: 1px solid var(--line); }
+.lp-arow:first-of-type { border-top: 0; }
+.lp-mk2 { flex: none; width: 24px; font-size: 20px; font-weight: 900; text-align: center; }
+.lp-arow.ok .lp-mk2 { color: var(--lp-ok); }
+.lp-arow.bad .lp-mk2 { color: var(--lp-bad); }
+.lp-arow.bad .lp-atx { text-decoration: underline dashed var(--lp-bad); text-underline-offset: 4px; }
+/* chép chính tả */
+.lp-dtop { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 10px 0; }
+.lp-dtop .lp-seg { flex: 1 1 180px; min-width: 0; justify-content: center; }
+.lp-dtop .lp-sp { min-width: 0; flex: 1 1 0; }
+.lp-ta { box-sizing: border-box; width: 100%; min-height: 88px; padding: 12px 14px; border-radius: 16px; resize: none; font: inherit; font-size: 17px; line-height: 1.45; color: var(--ink);
+  background: color-mix(in srgb, var(--panel) 70%, transparent); border: 2px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+.lp-ta:read-only { opacity: 0.85; }
+.lp-hintx { margin: 8px 0 0; font-size: 16px; font-weight: 700; letter-spacing: 0.04em; word-break: break-word; color: var(--accent); }
+.lp-hintx:empty, .lp-dout:empty { display: none; }
+.lp-diff { margin-top: 10px; padding: 12px 14px; border-radius: 16px; font-size: 16px; line-height: 1.5; border: 2px solid var(--lp-ok); background: color-mix(in srgb, var(--lp-ok) 10%,
+  transparent); }
+.lp-diff.mid { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.lp-diff.bad { border: 2px dashed var(--lp-bad); background: color-mix(in srgb, var(--lp-bad) 9%, transparent); }
+.lp-dw { margin: 6px 0 0; font-size: 18px; line-height: 1.8; }
+.lp-w.ok { font-weight: 700; text-decoration: underline solid var(--lp-ok) 2px; text-underline-offset: 5px; }
+.lp-w.miss { font-weight: 800; padding: 0 4px; border-radius: 6px; text-decoration: underline wavy var(--lp-bad) 2px; text-underline-offset: 5px; background: color-mix(in srgb,
+  var(--lp-bad) 14%, transparent); }
+.lp-ex, .lp-lg { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+.lp-cta { margin-top: 12px; justify-content: center; }
+.lp-cta .lp-b { flex: 1 1 140px; }

@@ -1,7 +1,8 @@
 /* Trang Lộ trình: chọn 7 hoặc 30 ngày, dải chọn ngày, và mỗi ngày gồm 5 bước:
    1 câu ngắn cần nhớ (nghe) · 2 xây câu · 3 điền từ · 4 tình huống thực tế (nhập vai) · 5 nhiệm vụ nói (thu âm + tiêu chí tự chấm). */
 import { record } from "./recorder.js";
-import * as Speech from "../learn/speech.js";
+import { speakBest } from "../learn/speak-best.js";
+import { bindSpeak } from "../ui/speak-btn.js";
 import * as Store from "./store.js";
 import { builder, filler } from "./builder.js";
 import { openSitPop } from "../sit/sit-pop.js";
@@ -210,10 +211,7 @@ export async function mount(root, T, ui, load) {
       b.type = "button";
       b.setAttribute("aria-label", t("hear"));
       b.appendChild(icon("speaker", 26));
-      b.onclick = () => {
-        if (!Speech.speak(en, lang, { rate: slow ? 0.6 : 0.9 })) note.textContent = t("noVoice");
-        mark(d, "s");
-      };
+      bindSpeak(b, en, lang, { get rate() { return slow ? 0.6 : 0.9; }, onNoVoice: () => (note.textContent = t("noVoice")), onstart: () => mark(d, "s") });
       const tx = el("div", "pl-tx"),
         e = el("b", "", en);
       e.lang = lang;
@@ -237,7 +235,7 @@ export async function mount(root, T, ui, load) {
     all.onclick = () => {
       const seq = (i) => {
         if (i >= d.s.length) return mark(d, "s");
-        if (!Speech.speak(d.s[i][0], lang, { rate: slow ? 0.6 : 0.9, onend: () => setTimeout(() => seq(i + 1), 450) }))
+        if (!speakBest(d.s[i][0], lang, { rate: slow ? 0.6 : 0.9, onend: () => setTimeout(() => seq(i + 1), 450) }))
           note.textContent = t("noVoice");
       };
       seq(0);

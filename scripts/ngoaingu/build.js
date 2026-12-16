@@ -22,6 +22,9 @@ const HOC = { vi: "/ngoaingu/hoc/", en: "/en/ngoaingu/learn/" };
 const SOON = { vi: "/ngoaingu/sap-ra-mat/", en: "/en/ngoaingu/coming-soon/" };
 const CERT = { vi: "/ngoaingu/chung-chi/", en: "/en/ngoaingu/certificate/" };   // trang xác minh chứng chỉ (tpl-cert.html)
 const TOOLS = { vi: "/ngoaingu/cong-cu/", en: "/en/ngoaingu/tools/" };   // trang Công cụ (tpl-tools.html)
+const LISTEN = { vi: "/ngoaingu/luyen-nghe/", en: "/en/ngoaingu/listening/" };   // trang Luyện nghe (tpl-listen.html)
+const READ = { vi: "/ngoaingu/luyen-doc/", en: "/en/ngoaingu/reading/" };   // trang Luyện đọc (tpl-read.html)
+const PLACE = { vi: "/ngoaingu/kiem-tra-trinh-do/", en: "/en/ngoaingu/placement-test/" };   // trang Kiểm tra trình độ (tpl-place.html)
 const SRC = { vi: "/ngoaingu/nguon-du-lieu/", en: "/en/ngoaingu/sources/" };
 let COUNT = {},
   TOPICS = [];
@@ -52,6 +55,9 @@ function mobileCss(html, tplName) {
     if (last.length) html = html.replace("</head>", last.map((f) => link(f)).join("\n") + "\n</head>"); }
   /* theme "Neon Glass" theo linh vật (m-pages/pn.json): CSS nạp SAU m-flat + CSS v3 của trang để thắng; JS vật thể hero (docs/NGOAINGU-PERSONA-NEON.md) */
   if (MP["$last"]) html = html.replace("</head>", MP["$last"].map((f) => link(f)).join("\n") + "\n" + (MP["$js"] || []).map((f) => `<script src="/ngoaingu/js/${f}" defer></script>`).join("\n") + "\n</head>");
+  { const end = [...html.matchAll(/<!--m-end:([\w.-]+)-->\n?/g)].map((m) => m[1]);   // CSS nạp SAU CÙNG hẳn (sau theme Neon Glass): lớp kính bổ sung của trang tay vá
+    html = html.replace(/<!--m-end:[\w.-]+-->\n?/g, "");
+    if (end.length) html = html.replace("</head>", end.map((f) => link(f)).join("\n") + "\n</head>"); }
   return html.replace('name="viewport" content="width=device-width,initial-scale=1"', 'name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"');   // safe-area (tai thỏ) cho env(safe-area-inset-*)
 }
 const PAGES = [
@@ -60,6 +66,9 @@ const PAGES = [
   { cur: "plan", tpl: "tpl-plan.html", out: { vi: "landing/ngoaingu/lo-trinh/index.html", en: "landing/en/ngoaingu/plans/index.html" } },
   { cur: "sit", tpl: "tpl-sit.html", out: { vi: "landing/ngoaingu/tinh-huong/index.html", en: "landing/en/ngoaingu/situations/index.html" } },
   { cur: "hub", tpl: "tpl-hoc.html", out: { vi: "landing/ngoaingu/hoc/index.html", en: "landing/en/ngoaingu/learn/index.html" } },
+  { cur: "listen", tpl: "tpl-listen.html", out: { vi: "landing/ngoaingu/luyen-nghe/index.html", en: "landing/en/ngoaingu/listening/index.html" } },
+  { cur: "read", tpl: "tpl-read.html", out: { vi: "landing/ngoaingu/luyen-doc/index.html", en: "landing/en/ngoaingu/reading/index.html" } },
+  { cur: "place", tpl: "tpl-place.html", out: { vi: "landing/ngoaingu/kiem-tra-trinh-do/index.html", en: "landing/en/ngoaingu/placement-test/index.html" } },
   { cur: "tools", tpl: "tpl-tools.html", out: { vi: "landing/ngoaingu/cong-cu/index.html", en: "landing/en/ngoaingu/tools/index.html" } },
   { tpl: "tpl-try.html", out: { vi: "landing/ngoaingu/hoc-cung-ai/index.html", en: "landing/en/ngoaingu/learn-with-ai/index.html" } },
   { tpl: "tpl-soon.html", out: { vi: "landing/ngoaingu/sap-ra-mat/index.html", en: "landing/en/ngoaingu/coming-soon/index.html" } },
@@ -67,6 +76,7 @@ const PAGES = [
   { tpl: "tpl-sources.html", out: { vi: "landing/ngoaingu/nguon-du-lieu/index.html", en: "landing/en/ngoaingu/sources/index.html" } },
 ];
 for (const pg of PAGES) {
+  if (process.env.ONLY && !pg.tpl.includes(process.env.ONLY)) continue;   // ONLY=listen node build.js: chỉ sinh trang khớp (không đụng trang đã vá tay)
   const tpl = fs.readFileSync(path.join(__dirname, pg.tpl), "utf8");
   for (const l of ["vi", "en"]) {
     const d = JSON.parse(fs.readFileSync(path.join(__dirname, "i18n", l + ".json"), "utf8"));
@@ -90,6 +100,12 @@ for (const pg of PAGES) {
     d.other_cert = CERT[l === "vi" ? "en" : "vi"];
     d.tools_path = TOOLS[l];
     d.other_tools = TOOLS[l === "vi" ? "en" : "vi"];
+    d.listen_path = LISTEN[l];
+    d.other_listen = LISTEN[l === "vi" ? "en" : "vi"];
+    d.read_path = READ[l];
+    d.other_read = READ[l === "vi" ? "en" : "vi"];
+    d.place_path = PLACE[l];
+    d.other_place = PLACE[l === "vi" ? "en" : "vi"];
     d.sources_path = SRC[l];
     d.other_sources = SRC[l === "vi" ? "en" : "vi"];
     for (const k of ["en", "ja", "ko"]) d["n." + k] = (COUNT[k] || 0).toLocaleString(l === "vi" ? "vi-VN" : "en-US");
@@ -97,10 +113,11 @@ for (const pg of PAGES) {
     for (const k of ["en", "ja", "ko"]) d["count." + k] = count(k);
     for (const k of Object.keys(d)) if (typeof d[k] === "string") d[k] = d[k].replace(/\{\{(n\.\w+)\}\}/g, (m, kk) => d[kk]);
     /* Menu chính DUY NHẤT cho mọi trang Ngoại Ngữ (cùng mục, cùng thứ tự); trang hiện tại được đánh dấu */
-    const NAV = [["hub", HOC[l], "nav.learnhub"], ["learn", d.path, "nav.learn"], ["plan", PLAN[l], "nav.plan"], ["sit", SIT[l], "nav.sitlib"], ["vocab", VOCAB[l], "nav.vocab"], ["tools", TOOLS[l], "nav.tools"], ["pay", PAY[l], "nav.pay"], ["faq", d.path + "#hoidap", "nav.faq"]];
+    const NAV = [["hub", HOC[l], "nav.learnhub"], ["learn", d.path, "nav.learn"], ["plan", PLAN[l], "nav.plan"], ["sit", SIT[l], "nav.sitlib"], ["vocab", VOCAB[l], "nav.vocab"], ["listen", LISTEN[l], "nav.listen"], ["read", READ[l], "nav.read"], ["place", PLACE[l], "nav.place"], ["tools", TOOLS[l], "nav.tools"], ["pay", PAY[l], "nav.pay"], ["faq", d.path + "#hoidap", "nav.faq"]];
     const navHtml = NAV.map(([k, h, t]) => `<a href="${h}"${k === pg.cur ? ' aria-current="page" class="cur"' : ""}>${d[t]}</a>`).join("");
     const html = tpl.replace("<!--NAV-->", navHtml).replace(/\{\{([\w.]+)\}\}/g, (m, k) => {
       if (!(k in d)) throw new Error("thiếu khoá " + k + " ở " + l);
+      if (/_html$/.test(k)) return String(d[k]);   // khoá *_html: chèn HTML thô (link trong chữ i18n), nội dung do ta soạn
       return String(d[k]).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
     });
     const html2 = SEO.build(mobileCss(html, pg.tpl).replace(/(<p class="copy">[\s\S]*?<\/p>)/, (m) => m + BCT(l)), l, pg);   // logo Bộ Công Thương dưới dòng ©

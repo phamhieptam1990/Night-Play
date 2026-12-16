@@ -43,7 +43,7 @@
     overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere;
   }
   :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .sitpg .sp-pick { height: auto; min-height: 48px; }
-  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .cs-agebtn { height: auto; min-height: 40px; white-space: normal; }
+  :root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .cs-agebtn { height: auto; min-height: 44px; white-space: normal; }
 }
 
 /* ---- Từ vựng: BỎ thanh bên trái, dùng nút chọn mục như mobile (.vp-pick, js/vocab/tab-pick.js + css/m-vocab-tabs-v3.css) khi 601–900px (mọi cỡ chữ)

@@ -117,6 +117,8 @@ export function prefetch(text, lang, keep) { if (usable(lang) && text && text.le
 export function prefetchReply(text, target) { voiceSegs(text, { stack: [], seen: false }, target || "en", segments).forEach((s) => prefetch(s.text, s.lang, true)); }
 /* clip đã có mẩu âm thanh đầu → phát gần như tức thì */
 export const isReady = (text, lang) => { const c = cache.get(srvLang(lang) + "|" + srvVoice(lang) + "|" + text); return !!(c && c.bufs.length); };
+/* clip đã tải xong nhưng lỗi (máy chủ 5xx/hết hạn mức…) → nơi gọi lùi giọng máy ngay, khỏi chờ (js/learn/speak-best.js) */
+export const failed = (text, lang) => { const c = cache.get(srvLang(lang) + "|" + srvVoice(lang) + "|" + text); return !!(c && c.done && c.err); };
 /* giọng máy chủ đang dùng được (chưa tắt, chưa biết là không có) → các câu đệm chưa tải sẵn thì BỎ QUA thay vì đọc giọng máy lệch giọng */
 export const serverOn = (lang) => { if (avail === null) status(); return usable(lang) && avail !== false; };
 /* khởi động nóng các câu đệm cho giọng hiện tại (danh sách do rp-react.js đăng ký): tải TUẦN TỰ, chậm rãi, để không chen câu đang đọc */

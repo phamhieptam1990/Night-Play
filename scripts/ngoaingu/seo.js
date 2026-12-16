@@ -8,7 +8,7 @@ const unesc = (s) => String(s).replace(/&lt;/g, "<").replace(/&gt;/g, ">").repla
 const pick = (html, re) => { const m = re.exec(html); return m ? unesc(m[1]) : ""; };
 const strip = (s) => unesc(String(s).replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim();
 /* cur của trang -> loại thực thể: ứng dụng web miễn phí / khoá học / tài liệu */
-const KIND = { learn: "app", sit: "app", try: "app", plan: "course", hub: "course", vocab: "resource", cert: "resource" };
+const KIND = { learn: "app", sit: "app", try: "app", plan: "course", hub: "course", vocab: "resource", listen: "resource", read: "resource", place: "resource", cert: "resource" };
 
 function build(html, l, pg) {
   if (/<meta name="robots" content="noindex/.test(html)) return html;

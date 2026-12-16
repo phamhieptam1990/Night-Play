@@ -2,7 +2,8 @@
    Hai kiểu mở: "one" (mở thẻ này thì thẻ cũ tự đóng) | "all" (mở nhiều thẻ, có công tắc Mở tất cả / Thu gọn). Kiểu mở lưu ng-texp.
    compactList(container, items, { renderCard(item) -> Element, label(item) -> {w, sub, lang}, speak(item), t }) — gắn dòng + thẻ vào container.
    Dòng và thẻ là anh em trong container (thẻ .vc vẫn là con trực tiếp của .vs-grid nên ăn CSS bố cục Danh sách sẵn có). */
-import { card, say } from "./card.js";
+import { card } from "./card.js";
+import { bindSpeak } from "../ui/speak-btn.js";
 import { viewToggle } from "./vocab-slider.js";
 import { icon } from "../icons.js";
 const el = (tag, cls, txt) => {
@@ -95,7 +96,7 @@ export function compactList(container, items, o) {
       h.type = "button";
       h.setAttribute("aria-label", t("v.hear"));
       h.appendChild(icon("speaker", 22));
-      h.onclick = () => speak(it);
+      bindSpeak(h, () => speak(it).w, () => speak(it).lang);   // speak(it) → { w, lang }
       row.appendChild(h);
     }
     main.onclick = () => toggle(i);
@@ -168,7 +169,7 @@ export function fillList(g, view, items, ctx, opts) {
   compactList(g, items, {
     t,
     renderCard: (e) => card(e, ctx, opts),
-    speak: (e) => say(e, t, el("p")),
+    speak: (e) => ({ w: e.w, lang: e.lang }),
     label: (e) => ({ w: e.w, lang: e.lang, sub: (ui === "vi" && e.vi ? e.vi : String(e.gloss || e.vi || "").split("; ")[0]) }),
   });
 }

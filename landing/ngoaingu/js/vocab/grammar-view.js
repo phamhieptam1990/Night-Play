@@ -1,5 +1,5 @@
 /* Tab "Ngữ pháp": thẻ từng thì (Anh) / dạng động từ (Nhật, Hàn): công thức, khi nào dùng, dấu hiệu, 3 câu ví dụ nghe được, lỗi hay gặp; tiếng Anh có thêm bài tập chọn đáp án. */
-import * as Speech from "../learn/speech.js";
+import { bindSpeak } from "../ui/speak-btn.js";
 import { icon } from "../icons.js";
 import { el } from "./vocab-dom.js";
 import { TENSES } from "./grammar-en.js";
@@ -70,7 +70,7 @@ export function grammarView(C) {
       b.type = "button";
       b.append(icon("speaker", 20), el("span", "", p[0]));
       b.lang = glang;
-      b.onclick = () => Speech.speak(p[0], glang, { rate: 0.9 });
+      bindSpeak(b, p[0], glang, { rate: 0.9 });
       li.appendChild(b);
       if (L === "vi") li.appendChild(el("small", "", p[1]));
       ex.appendChild(li);

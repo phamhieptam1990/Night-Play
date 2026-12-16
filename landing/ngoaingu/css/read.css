@@ -1,0 +1,41 @@
+/* Luyện đọc (js/read-main.js, js/read/*): màn đọc, từ bấm được, popup nghĩa, kết quả. Dùng chung khung lp-* của Luyện nghe (listen.css, listen-quiz.css).
+   Màu CHỈ dùng biến theme/persona. Từ khó = nền nhạt + gạch chấm; từ đã lưu = gạch chân liền; từ đang chọn = viền (không chỉ màu). Mobile: m-read-v3.css. */
+.rd-view { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.rd-card { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.rd-card .lp-meta { justify-content: flex-start; }
+.rd-hint { margin: 0; font-size: 14px; line-height: 1.4; color: var(--muted); }
+.rd-text { box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; font-size: 19px; line-height: 1.75; color: var(--ink); border-radius: 14px; outline-offset: 2px; }
+.rd-text:focus-visible { outline: 2px solid var(--accent); }
+.rd-p { margin: 0; overflow-wrap: break-word; }
+.rd-w { cursor: pointer; border-radius: 6px; padding: 1px 0; -webkit-tap-highlight-color: transparent; }
+.rd-w:hover { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+.rd-g { background: color-mix(in srgb, var(--accent) 13%, transparent); border-bottom: 2px dotted var(--accent); }
+.rd-s { text-decoration: underline solid var(--accent) 2px; text-underline-offset: 5px; font-weight: 700; }
+.rd-cur { outline: 2px solid var(--accent); outline-offset: 1px; }
+.rd-on { background: var(--accent); color: var(--on-accent); }
+.rd-tm[aria-pressed="true"] { border-color: var(--accent); }
+.rd-tm svg { flex: none; }
+/* popup nghĩa của từ (nằm trong .m-pop-b) */
+.rd-pop { display: flex; flex-direction: column; gap: 8px; padding: 4px 2px 8px; color: var(--ink); }
+.rd-ptop { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.rd-pw { font-size: clamp(26px, 8vw, 34px); line-height: 1.15; font-weight: 900; overflow-wrap: break-word; min-width: 0; }
+.rd-psub { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; font-size: 15px; color: var(--muted); }
+.rd-psub:empty { display: none; }
+.rd-pos { padding: 1px 10px; border-radius: 99px; font-size: 13px; font-weight: 800; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); }
+.rd-pos[hidden], .rd-pe[hidden], .rd-peek[hidden] { display: none; }
+.rd-pm { margin: 0; font-size: 22px; line-height: 1.35; font-weight: 800; }
+.rd-pm.rd-none { font-size: 16px; font-weight: 600; color: var(--muted); }
+.rd-pe { margin: 0; font-size: 15px; line-height: 1.45; color: var(--muted); }
+.rd-save { min-height: 48px; margin-top: 4px; }
+.rd-save[aria-pressed="true"] { background: color-mix(in srgb, var(--lp-ok, var(--accent)) 18%, transparent); color: var(--ink); border: 2px solid var(--lp-ok, var(--accent)); box-shadow: none; }
+/* quiz: bài đọc xem lại + kết quả */
+.rd-peek { max-height: 36dvh; overflow-y: auto; margin: 8px 0 0; padding: 10px 12px; border-radius: 16px; background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.rd-peek .rd-text { font-size: 16px; line-height: 1.6; gap: 8px; }
+.rd-arow { flex-direction: row; }
+.rd-arow .lp-atx { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.rd-yours { color: var(--ink); font-weight: 700; }
+.lp-arow.rd-arow.bad .lp-atx { text-decoration: none; }
+.rd-arow.bad .lp-atx > b { text-decoration: underline dashed var(--lp-bad); text-underline-offset: 4px; }
+.rd-arow .lp-why { margin: 0; }
+.rd-wpm { font-weight: 800; color: var(--ink); }
+@media (min-width: 601px) { .rd-text { padding: 4px 2px; } }

@@ -47,6 +47,9 @@ Chi tiết kỹ thuật + API component: docs/AUDIT-NGOAINGU-MOBILE.md (§4–§
 NODE_PATH=<puppeteer-core> node scripts/check-mobile-layout.js <trang…> --theme=both [--click=sel] [--ls=ng-rp-persona=cafe-order]
 NODE_PATH=<puppeteer-core> node scripts/check-mobile-layout.js <trang…> --w=375,390,360 --h=553,664,600 --theme=both
 NODE_PATH=<puppeteer-core> node scripts/check-contrast.js <url…> --theme=both --w=375 [--click=sel]
+NODE_PATH=<puppeteer-core> node scripts/ngoaingu/check-fs-squeeze.js <đường dẫn…> [--click=sel]… [--eval=js] [--fs=1,2,3,4] --size=375x553,390x664
 ```
+**Chữ lớn (fs 2–4): chạy check-fs-squeeze.js cho MỌI màn (danh sách, màn bài, quiz, kết quả, popup)** — bắt nút bị nén chữ (>2 dòng, rộng <84px, từ bị bẻ), chữ tràn/cắt, chồng nút/linh vật, vùng cuộn <30% màn, vùng chạm <44px. Quy ước: ở fs 2–4 thanh nút đáy xếp DỌC, mỗi nút một hàng.
+Kiểm console toàn site (chạy khi sửa JS/mẫu dùng chung; bắt lỗi cú pháp ở js chung làm hỏng mọi trang): `NODE_PATH=<puppeteer-core> node scripts/ngoaingu/check-console.js [--only=/cong-cu/]` — mở mọi trang trong landing/ngoaingu + landing/en/ngoaingu ở 375×553, mở thêm menu linh vật + sheet Tôi, báo console.error / pageerror / requestfailed / HTTP ≥400 cùng máy chủ (bỏ API 401/502 do cần đăng nhập/dịch vụ giọng đọc), thoát mã 1 nếu có lỗi. Các check-* tắt hot-reload của máy dev (`/__reload` tải lại trang khi có tệp tĩnh đổi, làm phép đo chập chờn).
 Kiểm cả trạng thái mở (menu linh vật, sheet Tôi, mFs, từ điển). Chụp ảnh ở 375×553 và TỰ NHÌN — gọn, cân đối, không hàng thừa mới xong.
 Không giấu/xoá tính năng để qua kiểm. Lỗi khó thì giao Agent sửa theo nhóm tệp, không vá tay từng chỗ.

@@ -19,9 +19,12 @@ const ITEMS = [   /* [khoá, bộ chọn, khoá i18n, vi, en] — không có t()
   ["write", ".vc-write", "v.menuWrite", "Cách viết", "Writing"],
   ["mic", ".vc-mic", "v.menuMic", "Luyện nói", "Speaking"],
   ["real", ".vc-real-a:not(.vc-real-b)", "v.menuReal", "Giọng thật", "Real voices"],
+  ["img", ".vc-imgbtn", "v.menuImg", "Hình ảnh", "Image"],
+  ["sa", ".vc-sabtn", "v.menuSa", "Đồng nghĩa · Trái nghĩa", "Synonyms · Antonyms"],
 ];
 export function menuItems(c, t) {
-  return ITEMS.map(([k, sel, key, v, e]) => {
+  const mob = matchMedia("(max-width: 600px)").matches;   /* máy tính: 4 nút cũ đã hiện sẵn trong thẻ, menu chỉ chứa mục mới */
+  return ITEMS.filter((it) => mob || it[0] === "img" || it[0] === "sa").map(([k, sel, key, v, e]) => {
     const b = c.querySelector(sel);
     if (!b || b.hidden) return null;
     const n = k === "more" && b.dataset.n ? " (" + b.dataset.n + ")" : "";

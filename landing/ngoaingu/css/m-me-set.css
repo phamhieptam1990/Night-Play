@@ -40,3 +40,11 @@
 :root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-me-set:not(.m-me-er) > :is(.m-seg, .m-fs-step) { flex: 1 0 100%; }
 :root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-me-set .m-seg button { flex: 1; min-width: 0; }
 :root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-me-set .m-fs-step { justify-content: space-between; }
+/* Hàng "Hỗ trợ mù màu": nhãn trên, 3 nút chia đều bên dưới */
+.m-me-set.m-me-cb { flex-wrap: wrap; row-gap: 6px; padding-top: 8px; padding-bottom: 8px; }
+.m-me-set.m-me-cb .m-me-l { white-space: normal; overflow: visible; text-overflow: clip; }
+.m-me-set.m-me-cb > .m-seg { flex: 1 0 100%; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.m-me-set.m-me-cb .m-seg button { min-width: 0; min-height: 44px; height: auto; padding: 6px 4px; white-space: normal; overflow-wrap: anywhere; line-height: 1.15;
+  display: flex; align-items: center; justify-content: center; text-align: center; border-radius: 22px; }
+/* cỡ chữ 130–150%: 3 nút xếp dọc, mỗi nút rộng hết hàng, nhãn không bị ngắt */
+:root:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .m-me-set.m-me-cb > .m-seg { grid-template-columns: 1fr; border-radius: 26px; }

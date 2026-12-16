@@ -1,7 +1,8 @@
 /* Nội dung mới đều đặn: "Từ của ngày" và "Tình huống của tuần". Gắn: mountDailyWord(el,{lang,t,ui}), mountWeeklySit(el,{lang,t,ui}).
    lang = en|ja|ko (tiếng đang học), t(key,vars) = hàm dịch, ui = vi|en. Cần css/daily.css. */
 import { loadWords, wordOfDay, loadSits, sitOfWeek } from "./daily-pick.js";
-import { speak, canSpeak } from "../learn/speech.js";
+import { canSpeak } from "../learn/speech.js";
+import { bindSpeak } from "../ui/speak-btn.js";
 import * as NB from "../vocab/notebook.js";
 import { h } from "./dom.js";
 const HREF = {
@@ -55,7 +56,7 @@ export async function mountDailyWord(el, { lang = "en", t, ui = "vi" } = {}) {
   c.append(head, h("p", "dl-mean", meaning));
   if (w.ex && lang === "en") c.append(h("p", "dl-ex", w.ex));
   const row = h("div", "dl-actions");
-  if (canSpeak()) row.append(btn("dl-listen", tt(t, "daily.listen"), () => speak(w.w, lang)));
+  if (canSpeak()) { const lb = btn("dl-listen", tt(t, "daily.listen"), () => {}); bindSpeak(lb, w.w, lang); row.append(lb); }
   const entry = { lang, w: w.w, r: w.r, pos: w.pos, gloss: w.en, vi: w.vi, ex: w.ex };
   const save = btn("dl-save", "");
   const paint = () => {

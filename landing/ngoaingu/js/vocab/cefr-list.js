@@ -2,7 +2,6 @@
    dấu đã học (learned.js), thanh trang to ở vùng ngón cái (cefr-pager.js). CSS: css/m-cefr.css. */
 import { el } from "./vocab-dom.js";
 import * as LP from "./level-pack.js";
-import * as Speech from "../learn/speech.js";
 import { compactList } from "./compact-list.js";
 import { pagerBar } from "./cefr-pager.js";
 import * as LR from "./learned.js";
@@ -80,7 +79,7 @@ export function learnedList(C, list, items, o, T) {
     t: C.t,
     renderCard: o.card,
     label: (e) => ({ ...o.label(e), lang }),
-    speak: (e) => Speech.speak(e.w, lang),
+    speak: (e) => ({ w: e.w, lang }),
     mark: {
       has: (e) => LR.has(o.id(e)),
       toggle: (e) => {

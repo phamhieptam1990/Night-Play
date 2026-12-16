@@ -3,7 +3,6 @@
 .vcf-lvls { margin: 0; }
 .vcf-find { width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; }
 .vcf-find:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.vcf-draft { font-size: 13px; margin: 0; }
 .vcf-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: 1fr; }
 .vcf-row { padding: 12px 14px; border-radius: 14px; background: var(--np-card, var(--bg)); border: 1px solid var(--np-edge, var(--line)); color: var(--ink); }
 .vcf-h { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }

@@ -1,6 +1,7 @@
 /* Bài tập của một ngày: xây câu (ghép từ theo thứ tự) và điền từ còn thiếu. Mỗi hàm trả về phần tử DOM và gọi onDone(điểm 0-100) khi xong. */
 import * as Speech from "../learn/speech.js";
 import { icon } from "../icons.js";
+import { bindSpeak } from "../ui/speak-btn.js";
 const el = (tag, cls, txt) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -21,7 +22,7 @@ function clue(vi, en, ui, t, lang) {
   const b = el("button", "ng-btn pb-hear");
   b.type = "button";
   b.append(icon("speaker", 22), el("span", "", t("hear")));
-  b.onclick = () => Speech.speak(en, lang);
+  bindSpeak(b, en, lang);
   return b;
 }
 const norm = (s) =>

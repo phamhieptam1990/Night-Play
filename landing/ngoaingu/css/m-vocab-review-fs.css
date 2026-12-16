@@ -28,8 +28,13 @@
   :root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view .fl-act .ng-btn .ic { flex: none; }
   /* nút "✗ Chưa nhớ" giữ MỘT dòng ở mọi cỡ chữ: nhãn không xuống dòng, cột loa gọn, chữ co nhẹ khi 130%+ */
   :root:root:root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .vs-view .fl-act .ng-btn:not(.go):not(:first-child) { white-space: nowrap; padding-inline: 4px; }
-  :root:root:root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .vs-view .fl-act { grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
-  :root:root:root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .vs-view .fl-act .ng-btn { font-size: 14px; }
+  /* 130%+: 2 nút Chưa nhớ / Đã nhớ cùng hàng rộng bằng nhau; nút loa 48px ở hàng riêng giữa thẻ và 2 nút */
+  :root:root:root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .vs-view:has(.fl-card) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto minmax(0, auto) auto auto minmax(0, 1fr); }
+  :root:root:root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .vs-view .fl-act { display: contents; }
+  :root:root:root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .vs-view .fl-act .ng-btn { font-size: 15px; grid-row: 5; }
+  :root:root:root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .vs-view .fl-act .ng-btn:nth-child(2) { grid-column: 1; }
+  :root:root:root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .vs-view .fl-act .ng-btn:nth-child(3) { grid-column: 2; }
+  :root:root:root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .vs-view .fl-act .ng-btn:first-child { grid-row: 4; grid-column: 1 / -1; justify-self: center; width: 48px; min-width: 48px; min-height: 48px; padding: 0; border-radius: 14px; }
   /* 130%+: hình đã ẩn → từ cách mép trên thẻ; bỏ icon ✓ ở nút "Đã nhớ" để nhãn không bị ép xuống dòng */
   :root:root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .vs-view .fl-face :is(.fl-w, .fl-m) { margin-top: 16px; }
   :root:root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .vs-view .fl-act .ng-btn.go .ic { display: none; }

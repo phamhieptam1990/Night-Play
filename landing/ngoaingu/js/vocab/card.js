@@ -1,7 +1,9 @@
 /* Thẻ từ: từ gốc + nút nghe, cách đọc (EN: IPA; JA: kana + romaji; KO: romanization), loại từ, nghĩa theo ngôn ngữ giao diện,
    ví dụ, bản tương đương EN/JA/KO (bấm để nghe), luyện nói có thanh % khớp, lưu sổ từ, nhãn nguồn. */
 import * as Speech from "../learn/speech.js";
-import { sayActive } from "./say-active.js";
+import { speakBest } from "../learn/speak-best.js";
+import { bindSpeak } from "../ui/speak-btn.js";
+import "./say-active.js";   // nạp css/vc-speaking.css (kiểu trạng thái đang đọc của thẻ từ)
 import * as NB from "./notebook.js";
 import { score } from "../learn/scoring.js";
 import { romaji } from "../learn/lang-rules/ja.js";
@@ -15,6 +17,7 @@ import { youglishRow } from "./youglish.js";
 import { examRow } from "./exam-layer.js";
 import { isMobile } from "./more-pop.js";
 import { attachMenu } from "./card-menu.js";
+import { enrichCard } from "./card-synant.js";
 const el = (tag, cls, txt) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -29,11 +32,10 @@ export function reading(e) {
   return e.r ? (/^[/[]/.test(e.r) ? e.r : "/" + e.r + "/") : "";
 }
 const uniq = (s) => [...new Set(String(s || "").split("; "))].join("; ");
-export function say(e, t, note, btn) {
-  if (!(btn ? sayActive(btn, e.w, e.lang) : Speech.speak(e.w, e.lang))) {
-    note.textContent = t("noVoice");
-    note.hidden = false;
-  }
+const noVoice = (note, t) => () => { note.textContent = t("noVoice"); note.hidden = false; };
+export function say(e, t, note) {   // đọc không có nút (danh sách gọn): giọng thật nếu có, không thì giọng máy
+  const miss = noVoice(note, t);
+  if (!speakBest(e.w, e.lang, { onNoVoice: miss })) miss();
 }
 function round(cls, ico, label) {
   const b = el("button", "vc-round " + cls);
@@ -91,7 +93,7 @@ export function card(e, ctx, opts) {
   w.lang = e.lang;
   const hear = round("hear", icon("speaker", 30), t("v.hear"));
   hear.setAttribute("aria-pressed", "false");
-  hear.onclick = () => say(e, t, note, hear);
+  bindSpeak(hear, () => e.w, e.lang, { onNoVoice: noVoice(note, t) });
   top.append(hear);
   const rd = reading(e);
   const rdEl = el("div", "vc-r", rd);
@@ -156,12 +158,7 @@ export function card(e, ctx, opts) {
       b.appendChild(ww);
       if (e.tr[l].r) b.appendChild(el("span", "", e.tr[l].r));
       b.appendChild(icon("speaker", 22));
-      b.onclick = () => {
-        if (!sayActive(b, e.tr[l].w, l)) {
-          note.textContent = t("noVoice");
-          note.hidden = false;
-        }
-      };
+      bindSpeak(b, () => e.tr[l].w, l, { onNoVoice: noVoice(note, t) });
       box.appendChild(b);
     });
     c.appendChild(box);
@@ -223,6 +220,7 @@ export function card(e, ctx, opts) {
   if (real) c.appendChild(real);
   const exam = examRow(e, t, ui);
   if (exam) c.appendChild(exam);
+  enrichCard(c, e, t);   /* EN: ảnh minh hoạ + chip đồng/trái nghĩa */
   attachMenu(c, top, t);   /* điện thoại: ⋯ Thêm gom 4 nút dưới thẻ (css/vc-menu.css) */
   if (e.src && e.src !== "topic") c.appendChild(el("div", "vc-src", t("v.src." + e.src)));
   return c;

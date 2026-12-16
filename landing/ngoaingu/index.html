@@ -77,10 +77,13 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/ngoaingu/css/font-size.css">
 <link rel="stylesheet" href="/ngoaingu/css/font-size-layers.css">
 <link rel="stylesheet" href="/ngoaingu/css/easy-read.css">
+<link rel="stylesheet" href="/ngoaingu/css/colorblind.css">
 <link rel="stylesheet" href="/ngoaingu/css/tablet-phone.css">
 <script src="/ngoaingu/js/tablet-phone.js"></script>
 <link rel="stylesheet" href="/ngoaingu/css/focus-mode.css">
 <script src="/ngoaingu/js/focus-mode.js"></script>
+<script src="/ngoaingu/js/colorblind.js"></script>
+<script src="/ngoaingu/js/real-voice-set.js"></script>
 <script src="/ngoaingu/js/font-size.js"></script>
 <link rel="stylesheet" href="/ngoaingu/css/age-mode.css">
 <script src="/ngoaingu/js/age-mode.js"></script>
@@ -98,13 +101,11 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <script src="/ngoaingu/js/m-focus.js" defer></script>
 <script src="/ngoaingu/js/m-bar-bottom.js" defer></script>
 <script type="module" src="/ngoaingu/js/m-dict-fs.js"></script>
+<link rel="stylesheet" href="/ngoaingu/css/home-prac.css">
 <link rel="stylesheet" href="/ngoaingu/css/m-lesson-v3.css">
 <link rel="stylesheet" href="/ngoaingu/css/m-progress-v3.css">
 <link rel="stylesheet" href="/ngoaingu/css/persona-neon.css">
 <link rel="stylesheet" href="/ngoaingu/css/pn-glass.css">
-<link rel="stylesheet" href="/ngoaingu/css/pn-glass-extra.css">
-<link rel="stylesheet" href="/ngoaingu/css/neon-card-light.css">
-<link rel="stylesheet" href="/ngoaingu/css/neon-card-light-2.css">
 <link rel="stylesheet" href="/ngoaingu/css/pn-search.css">
 <link rel="stylesheet" href="/ngoaingu/css/pn-toggle.css">
 <link rel="stylesheet" href="/ngoaingu/css/pn-hero.css">
@@ -117,7 +118,11 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <link rel="stylesheet" href="/ngoaingu/css/m-scrollbar-hide.css">
 <link rel="stylesheet" href="/ngoaingu/css/m-card-hug.css">
 <link rel="stylesheet" href="/ngoaingu/css/inclusive-wide.css">
+<link rel="stylesheet" href="/ngoaingu/css/m-nav-flat.css">
 <script src="/ngoaingu/js/persona-hero.js" defer></script>
+<link rel="stylesheet" href="/ngoaingu/css/pn-glass-extra.css">
+<link rel="stylesheet" href="/ngoaingu/css/neon-card-light.css">
+<link rel="stylesheet" href="/ngoaingu/css/neon-card-light-2.css">
 <meta property="og:image" content="https://nightplay.vn/ngoaingu/assets/og/og-vi.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Học Vui Ngoại Ngữ">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Học Vui Ngoại Ngữ: học tiếng Anh, Nhật, Hàn ngay trên web"><meta name="twitter:description" content="Chọn tiếng Anh, tiếng Nhật hoặc tiếng Hàn rồi luyện câu ngắn theo tình huống ngay trong trình duyệt. Không cài app, không tài khoản."><meta name="twitter:image" content="https://nightplay.vn/ngoaingu/assets/og/og-vi.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","EducationalOrganization"],"@id":"https://nightplay.vn/#ngoaingu-org","name":"Học Vui Ngoại Ngữ","description":"Play Hub (nightplay.vn) là nền tảng học và chơi trực tuyến chạy ngay trên trình duyệt: game ngắn không quảng cáo, Học Vui cho học sinh lớp 1–5, và Học Vui Ngoại Ngữ giúp luyện tiếng Anh, Nhật, Hàn bằng tra từ vựng, luyện nghe, nghe người thật phát âm và nói với giáo viên AI. Dùng thử miễn phí, không cần tài khoản.","parentOrganization":{"@id":"https://nightplay.vn/#org"},"url":"https://nightplay.vn/ngoaingu/","logo":"https://nightplay.vn/ngoaingu/assets/mascot.svg","email":"support@nightplay.vn"},{"@type":"WebSite","@id":"https://nightplay.vn/ngoaingu/#site","url":"https://nightplay.vn/ngoaingu/","name":"Học Vui Ngoại Ngữ","inLanguage":"vi","publisher":{"@id":"https://nightplay.vn/#ngoaingu-org"}},{"@type":"WebPage","@id":"https://nightplay.vn/ngoaingu/#page","url":"https://nightplay.vn/ngoaingu/","name":"Học Vui Ngoại Ngữ: học tiếng Anh, Nhật, Hàn ngay trên web","description":"Chọn tiếng Anh, tiếng Nhật hoặc tiếng Hàn rồi luyện câu ngắn theo tình huống ngay trong trình duyệt. Không cài app, không tài khoản.","inLanguage":"vi","isPartOf":{"@id":"https://nightplay.vn/ngoaingu/#site"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://nightplay.vn/ngoaingu/assets/og/og-vi.png","width":1200,"height":630}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Học Vui Ngoại Ngữ","item":"https://nightplay.vn/ngoaingu/"}]},{"@type":"WebApplication","name":"Học Vui Ngoại Ngữ","url":"https://nightplay.vn/ngoaingu/","description":"Chọn tiếng Anh, tiếng Nhật hoặc tiếng Hàn rồi luyện câu ngắn theo tình huống ngay trong trình duyệt. Không cài app, không tài khoản.","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":["vi","en","ja","ko"],"offers":{"@type":"Offer","price":"0","priceCurrency":"VND","availability":"https://schema.org/InStock"},"publisher":{"@id":"https://nightplay.vn/#ngoaingu-org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Có cần cài app không?","acceptedAnswer":{"@type":"Answer","text":"Không. Mở trang là học, dùng được trên điện thoại và máy tính."}},{"@type":"Question","name":"Có miễn phí không?","acceptedAnswer":{"@type":"Answer","text":"Khu luyện tập hiện mở dùng thử, không cần tài khoản. Chính sách về sau sẽ ghi rõ ở đây."}},{"@type":"Question","name":"Micro dùng thế nào?","acceptedAnswer":{"@type":"Answer","text":"Bấm nút nói, cho phép micro khi trình duyệt hỏi, nói xong sẽ tự dừng. Không có micro thì gõ chữ."}},{"@type":"Question","name":"Sao không nghe được giọng Nhật hoặc Hàn?","acceptedAnswer":{"@type":"Answer","text":"Máy cần có giọng đọc tương ứng. Trên điện thoại hãy thêm giọng trong phần cài đặt giọng nói; không có giọng thì bạn vẫn luyện bằng cách gõ."}}]}]}</script>
@@ -127,7 +132,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
 <header class="top">
  <div class="wrap bar">
   <a class="brand" href="/" aria-label="Học Vui Ngoại Ngữ"><img src="/ngoaingu/assets/mascot.svg" width="38" height="38" alt=""><span>Học Vui Ngoại Ngữ</span></a>
-  <nav class="links ng-links" aria-label="Chính"><a href="/ngoaingu/hoc/">Trung tâm</a><a href="/ngoaingu/" aria-current="page" class="cur">Luyện nói</a><a href="/ngoaingu/lo-trinh/">Lộ trình</a><a href="/ngoaingu/tinh-huong/">Kho tình huống</a><a href="/ngoaingu/tu-vung/">Từ vựng</a><a href="/ngoaingu/cong-cu/">Công cụ</a><a href="/ngoaingu/goi-ai/">Gói AI</a><a href="/ngoaingu/#hoidap">Hỏi đáp</a></nav>
+  <nav class="links ng-links" aria-label="Chính"><a href="/ngoaingu/hoc/">Trung tâm</a><a href="/ngoaingu/" aria-current="page" class="cur">Luyện nói</a><a href="/ngoaingu/lo-trinh/">Lộ trình</a><a href="/ngoaingu/tinh-huong/">Kho tình huống</a><a href="/ngoaingu/tu-vung/">Từ vựng</a><a href="/ngoaingu/luyen-nghe/">Luyện nghe</a><a href="/ngoaingu/luyen-doc/">Luyện đọc</a><a href="/ngoaingu/kiem-tra-trinh-do/">Kiểm tra trình độ</a><a href="/ngoaingu/cong-cu/">Công cụ</a><a href="/ngoaingu/goi-ai/">Gói AI</a><a href="/ngoaingu/#hoidap">Hỏi đáp</a></nav>
   <div class="tools">
    <a class="lang" href="/en/ngoaingu/" hreflang="en" lang="en" data-set-lang="en" aria-label="Đổi sang tiếng Anh">EN</a>
    <button class="ico" id="themeBtn" type="button" aria-label="Đổi giao diện sáng/tối"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
@@ -183,6 +188,12 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
  <a class="ng-plancard" href="/ngoaingu/tinh-huong/"><img src="/ngoaingu/assets/icons/smalltalk.svg" width="56" height="56" alt=""><b>Kho tình huống</b><span>50 tình huống đời thực, có đổi vai và chế độ khó, cho cả Anh, Nhật, Hàn.</span></a>
  </div>
  <p class="center"><a class="btn big" href="/ngoaingu/lo-trinh/">Xem lộ trình</a> <a class="btn ghost" href="/ngoaingu/tinh-huong/">Mở kho tình huống</a></p>
+ <h3 class="center ng-prac-h">Luyện thêm: nghe, đọc và kiểm tra trình độ</h3>
+ <div class="ng-plans ng-prac">
+  <a class="ng-plancard" href="/ngoaingu/luyen-nghe/"><img src="/ngoaingu/assets/icons/speaker.svg" width="56" height="56" alt=""><b>Luyện nghe</b><span>Nghe hội thoại ngắn, chỉnh tốc độ, làm bài và chép chính tả.</span></a>
+  <a class="ng-plancard" href="/ngoaingu/luyen-doc/"><img src="/ngoaingu/assets/icons/pencil.svg" width="56" height="56" alt=""><b>Luyện đọc</b><span>Đọc đoạn văn theo cấp, bấm từ để xem nghĩa và lưu vào sổ từ.</span></a>
+  <a class="ng-plancard" href="/ngoaingu/kiem-tra-trinh-do/"><img src="/ngoaingu/assets/icons/check.svg" width="56" height="56" alt=""><b>Kiểm tra trình độ</b><span>36 câu, biết ngay bạn đang ở cấp nào để bắt đầu đúng chỗ.</span></a>
+ </div>
 </div></section>
 <section class="sec alt m-panel" id="tuvung" data-title="Từ vựng"><div class="wrap">
  <h2>Từ vựng</h2><p class="center ng-sub">Tra hàng chục nghìn từ Anh, Nhật, Hàn; duyệt theo chủ đề, nghe, luyện nói và ôn bằng thẻ ghi nhớ.</p>
@@ -240,7 +251,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(p
  <div class="wrap"><div class="fcols">
   <div class="fl"><a class="brand" href="/" aria-label="Học Vui Ngoại Ngữ"><img src="/ngoaingu/assets/mascot.svg" width="34" height="34" alt=""><span>Học Vui Ngoại Ngữ</span></a>
    <p class="copy">&copy; <span id="yr">2026</span> Học Vui Ngoại Ngữ · <a class="lang" href="/en/ngoaingu/" hreflang="en" lang="en" data-set-lang="en">English</a></p><p class="bct-foot"><a href="https://online.gov.vn/nen-tang/b8cbe783-cdb4-45c1-ab08-80acf4fb7079" target="_blank" rel="noopener" title="Đã thông báo Bộ Công Thương"><img src="https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaThongBao.png" alt="Đã thông báo Bộ Công Thương" width="97" height="36" loading="lazy"></a></p></div>
-  <div class="fr"><nav class="flinks" aria-label="Chân trang"><a href="/">Play Hub</a><a href="/voice.html">Giọng đọc</a><a href="/ngoaingu/cong-cu/">Công cụ</a><a href="/ngoaingu/goi-ai/">Gói AI</a><a href="/ngoaingu/nguon-du-lieu/">Nguồn dữ liệu</a><a href="/privacy.html">Chính sách bảo mật</a><a href="/terms.html">Điều khoản sử dụng</a><a href="mailto:support@nightplay.vn">Liên hệ: support@nightplay.vn</a></nav></div>
+  <div class="fr"><nav class="flinks" aria-label="Chân trang"><a href="/">Play Hub</a><a href="/voice.html">Giọng đọc</a><a href="/ngoaingu/luyen-nghe/">Luyện nghe</a><a href="/ngoaingu/luyen-doc/">Luyện đọc</a><a href="/ngoaingu/kiem-tra-trinh-do/">Kiểm tra trình độ</a><a href="/ngoaingu/cong-cu/">Công cụ</a><a href="/ngoaingu/goi-ai/">Gói AI</a><a href="/ngoaingu/nguon-du-lieu/">Nguồn dữ liệu</a><a href="/privacy.html">Chính sách bảo mật</a><a href="/terms.html">Điều khoản sử dụng</a><a href="mailto:support@nightplay.vn">Liên hệ: support@nightplay.vn</a></nav></div>
  </div></div>
 </footer>
 <script src="/ngoaingu/js/home/m-fold.js" defer></script>

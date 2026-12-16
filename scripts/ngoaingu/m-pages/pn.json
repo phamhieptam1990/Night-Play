@@ -13,7 +13,8 @@
     "m-fs-gutter.css",
     "m-scrollbar-hide.css",
     "m-card-hug.css",
-    "inclusive-wide.css"
+    "inclusive-wide.css",
+    "m-nav-flat.css"
   ],
   "$js": [
     "persona-hero.js"

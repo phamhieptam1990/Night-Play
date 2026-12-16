@@ -1,0 +1,29 @@
+/* Luyện nghe — mobile v3 (≤600px): trang danh sách. Hàng 1: cấp A1–B2 + chủ đề (một nút xổ popup); dưới là danh sách bài cuộn theo trang,
+  chừa chỗ nút linh vật. Tài liệu: docs/MOBILE-STYLE-V3.md */
+@media (max-width: 600px) {
+  /* 1 màn: trang cố định 100dvh, chỉ danh sách bài cuộn bên trong (cùng kiểu Lộ trình/Tình huống, m-app-p4.css) */
+  html:has(body.lstpg) { height: 100vh; height: 100dvh; overflow: hidden; }
+  body.lstpg { height: 100vh; height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
+  body.lstpg .vp-hero, body.lstpg .foot { display: none; }
+  :root:root body.lstpg > main { padding-bottom: 0; }   /* nút linh vật đã chừa bằng --m-fab-safe trong vùng cuộn */
+  body.lstpg > main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  .lstpg .pl-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; padding: 0; }
+  .lstpg .pl-wrap { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; flex-direction: column; }
+  :root:root .lstpg .lp-app { box-sizing: border-box; flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0; max-width: none;
+    padding: 8px 12px calc(12px + var(--m-fab-safe, 84px)); }
+  :root:root .lstpg .lp-filter { display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin-bottom: 6px; }
+  :root:root .lstpg .lp-lv, :root:root .lstpg .lp-topic { flex: none; width: 100%; box-sizing: border-box; }
+  :root:root .lstpg .lp-sum { margin: 0 4px 8px; font-size: 13px; }
+  :root:root .lstpg .lp-list { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 0; }
+  :root:root .lstpg .lp-row { min-height: 72px; padding: 10px 14px; border-radius: 24px; gap: 12px; grid-template-columns: 46px minmax(0, 1fr); }
+  :root:root .lstpg .lp-row .tc-ic { width: 46px; height: 46px; border-radius: 14px; }
+  :root:root .lstpg .lp-row .tc-chev { display: none; }
+  :root:root .lstpg .lp-row .tc-tx b { font-size: 16px; }
+  :root:root .lstpg .lp-row .tc-d { font-size: 13px; }
+  :root:root .lstpg .lp-row .tc-bd { padding: 0 8px; font-size: 12px; }
+  :root:root .lstpg .lp-lvb { min-height: 44px; font-size: 16px; }
+}
+@media (max-width: 600px) and (max-height: 640px) {
+  :root:root .lstpg .lp-row { min-height: 64px; padding: 8px 12px; }
+  :root:root .lstpg .lp-list { gap: 6px; }
+}

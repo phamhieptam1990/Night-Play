@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img"><defs>
+<linearGradient id="bsituations" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9DBB"/><stop offset="1" stop-color="#E94F85"/></linearGradient>
+<linearGradient id="wsituations" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9E4FF"/></linearGradient>
+</defs>
+<rect x="4" y="8" width="56" height="52" rx="18" fill="#E94F85" opacity=".55"/>
+<rect x="4" y="4" width="56" height="52" rx="18" fill="url(#bsituations)"/>
+<ellipse cx="26" cy="13" rx="17" ry="6.500" fill="#fff" opacity=".38"/>
+<g transform="translate(0 2.500)"><rect x="10" y="14" width="44" height="30" rx="11" fill="rgba(0,0,0,.18)"/><path d="M21 43l-5 11 15-11z" fill="rgba(0,0,0,.18)"/><circle cx="23" cy="29" r="3.200" fill="transparent"/><circle cx="32" cy="29" r="3.200" fill="transparent"/><circle cx="41" cy="29" r="3.200" fill="transparent"/></g>
+<g><rect x="10" y="14" width="44" height="30" rx="11" fill="url(#wsituations)"/><path d="M21 43l-5 11 15-11z" fill="url(#wsituations)"/><circle cx="23" cy="29" r="3.200" fill="#E94F85"/><circle cx="32" cy="29" r="3.200" fill="#E94F85"/><circle cx="41" cy="29" r="3.200" fill="#E94F85"/></g>
+</svg>

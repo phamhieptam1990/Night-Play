@@ -30,7 +30,6 @@ function panel(d, t, ui) {
   q.append(mk("p", "vc-exm-p vc-exm-en", d.s.en));
   if (ui === "vi") q.appendChild(mk("p", "vc-exm-p vc-exm-vi", d.s.vi));
   box.appendChild(section(t("v.exam.sample"), q));
-  box.appendChild(mk("p", "vc-exm-src", t("v.exam.src")));
   return box;
 }
 export function examRow(e, t, ui) {

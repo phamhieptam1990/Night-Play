@@ -18,7 +18,6 @@ export function renderHub(root, S) {
   if (kid) w.append(guide(t(course ? "c.guideHub" : "c.guideSoon")));
   if (course) w.append(continueCard(S));
   w.append(levelMap(S, lv));
-  if (course && course.review === "draft" && lang !== "en") w.append(el("p", "cs-review", t("c.reviewNote")));
   if (course) w.append(unitList(S));
   else w.append(soon(S));
   if (course) w.append(examCard(S));
@@ -59,7 +58,18 @@ function head(S) {
   sw.onclick = S.toggleMode;
   right.append(sw);
   h.append(right);
+  if (!kid) h.append(placeLine(t));
   return h;
+}
+/* 1 dòng gợi ý cấp: đã có kết quả (ng-placement-v1) thì nêu cấp + link làm lại; chưa có thì mời làm bài kiểm tra trình độ */
+function placeLine(t) {
+  let pl = null;
+  try { pl = JSON.parse(localStorage.getItem("ng-placement-v1") || "null"); } catch (e) {}
+  const en = /^\/en\//.test(location.pathname), a = el("a", "cs-placeln");
+  a.href = en ? "/en/ngoaingu/placement-test/" : "/ngoaingu/kiem-tra-trinh-do/";
+  if (pl && typeof pl.level === "string") a.append(el("span", "", t("c.placeLv")), el("b", "", pl.level), el("span", "cs-placere", "· " + t("c.placeRe")));
+  else a.append(el("span", "", t("c.placeAsk")), el("b", "", t("c.placeGo")));
+  return a;
 }
 function langTabs(S) {
   const bar = el("div", "cs-langs");
@@ -138,7 +148,6 @@ function unitList(S) {
     if (can && !kid) tx.append(el("span", "cs-can", can));
     const prog = t("c.lessonsDone", { a: inf.done, b: inf.total }) + (inf.test != null ? " · " + t("c.testScore", { n: inf.test }) : "");
     if (open || i === firstLock) tx.append(el("span", "cs-umeta", open ? prog : i === firstLock ? t("c.locked", { p: Store.passOf(course.units[i - 1]) }) : ""));
-    if (u.review !== "ok") tx.append(el("em", "cs-draft", t("c.draft")));
     b.append(r, tx, open ? icon(inf.passed ? "check" : "star", 24) : lockIcon());
     b.onclick = () => S.open(u.id);
     li.append(b);

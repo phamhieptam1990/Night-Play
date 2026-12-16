@@ -5,7 +5,7 @@ import * as Progress from "../learn/progress.js";
 import { mountGoalRing } from "../retention/goal.js";
 import { mountRemindToggle } from "../retention/remind-ui.js";
 import { mountSyncBadge } from "../retention/sync.js";
-import * as Speech from "../learn/speech.js";
+import { bindSpeak } from "../ui/speak-btn.js";
 import { icon } from "../icons.js";
 const el = (tag, cls, txt) => {
   const e = document.createElement(tag);
@@ -161,7 +161,7 @@ export function review(c) {
       li = el("li");
     b.type = "button";
     b.append(icon("speaker", 20), el("span", "", x[0]));
-    b.onclick = () => Speech.speak(x[0], lang, { rate: 0.9 });
+    bindSpeak(b, x[0], lang, { rate: 0.9 });
     li.append(b, el("small", "", x[1]));
     ul.appendChild(li);
   });

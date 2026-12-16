@@ -71,8 +71,10 @@
       g.classList.add("m-lang-g"); g.appendChild(make(g));
     });
   }
-  var t = 0;
-  function sched() { clearTimeout(t); t = setTimeout(scan, 60); }
-  function init() { scan(); new MutationObserver(sched).observe(d.body, { childList: true, subtree: true }); mq.addEventListener && mq.addEventListener("change", scan); }
+  /* Gom ĐỒNG BỘ trong callback MutationObserver (microtask, chạy trước khi vẽ) để nhóm gốc không kịp hiện một nhịp. Chỉ quét khi có nút được thêm. */
+  function onMut(ms) {
+    for (var i = 0; i < ms.length; i++) if (ms[i].addedNodes.length) { scan(); return; }
+  }
+  function init() { scan(); new MutationObserver(onMut).observe(d.body, { childList: true, subtree: true }); mq.addEventListener && mq.addEventListener("change", scan); }
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); else init();
 })();

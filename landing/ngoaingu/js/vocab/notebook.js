@@ -53,6 +53,7 @@ export function toggle(e) {
     vi: e.vi || "",
     ex: e.ex || "",
     tr: e.tr || null,
+    topic: e.topic || "",
     box: 0,
     ivl: 0,
     due: Date.now(),

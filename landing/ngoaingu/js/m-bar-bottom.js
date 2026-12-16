@@ -16,7 +16,7 @@
       bar.insertBefore(src, more);
     });
   }
-  function sched() { if (!t) t = setTimeout(sync, 60); }
+  function sched() { sync(); } /* đồng bộ trong microtask của MutationObserver: chạy trước khi vẽ, nút không kịp hiện ở hàng trên */
   function boot() { sync(); new MutationObserver(sched).observe(d.body, { childList: true, subtree: true }); }
   if (d.body) boot(); else d.addEventListener("DOMContentLoaded", boot);
 })();

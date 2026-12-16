@@ -1,0 +1,26 @@
+/* Luyện đọc — mobile v3 (≤600px): màn đọc toàn màn hình (mFs). Từ trên xuống: thẻ bài đọc (chip cấp · chủ đề · số từ, gợi ý 1 dòng, đoạn văn CUỘN TRONG khung) rồi thanh nút đáy (⏱ đo tốc độ · Làm bài).
+   Trang không cuộn: khung đoạn văn là vùng cuộn duy nhất của màn đọc. JS: js/read/r-lesson.js. Tài liệu: docs/MOBILE-STYLE-V3.md */
+@media (max-width: 600px) {
+  :root:root:root .m-fs .lp-les:has(.rd-view) { height: 100%; }
+  :root:root .m-fs .lp-les:has(.rd-view) > .lp-body { min-height: 0; }
+  :root:root .m-fs .rd-view { flex: 1 1 auto; min-height: 0; }
+  :root:root .m-fs .rd-card { flex: 1 1 auto; min-height: 0; padding: 12px 14px; }
+  :root:root .m-fs .rd-card .lp-meta { font-size: 12px; }
+  :root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .rd-hint { display: none; }   /* chữ rất lớn: nhường chỗ cho đoạn văn (hướng dẫn nằm ở aria-label) */
+  :root:root .m-fs .rd-hint { font-size: 12px; line-height: 1.35; }
+  :root:root .m-fs .rd-card > .rd-text { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; font-size: 18px; line-height: 1.7; padding: 2px 4px 2px 0; gap: 10px; }
+  :root:root .m-fs .lp-les:has(.rd-view) > .lp-act { margin-top: 0; padding-top: 8px; background: none; }
+  :root:root .m-fs .lp-les:has(.rd-view) > .lp-act .lp-b { flex: 1 1 0; min-width: 0; }
+  :root:root .m-fs .lp-les:has(.rd-view) > .lp-act .lp-b.pri { flex: 1.4 1 0; }
+  :root:root .m-fs .rd-peek { max-height: 30dvh; }
+  :root:root .m-fs .rd-arow .lp-atx b { font-size: 15px; }
+  :root:root .m-pop .rd-pm { font-size: 22px; }
+  :root:root .m-pop .rd-save { width: 100%; }
+}
+@media (max-width: 600px) and (max-height: 640px) {
+  :root:root .m-fs .rd-card > .rd-text { font-size: 17px; line-height: 1.6; }
+}
+/* chữ lớn (115–150%): nút dưới màn bài đọc xếp dọc (thắng flex 1 1 0 ở trên) */
+@media (max-width: 600px) {
+  :root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .lp-les:has(.rd-view) > .lp-act .lp-b, :root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .lp-les:has(.rd-view) > .lp-act .lp-b.pri { flex: none; width: 100%; min-height: 44px; }
+}

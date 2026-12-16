@@ -1,5 +1,5 @@
 /* Kho tình huống: lọc theo chủ đề/trình độ/từ khoá, chọn ngẫu nhiên, mở một tình huống để nhập vai (có ĐỔI VAI và CHẾ ĐỘ KHÓ), lưu điểm cao nhất. */
-import * as Speech from "../learn/speech.js";
+import { bindSpeak } from "../ui/speak-btn.js";
 import { rpCard } from "./sit-pop.js";
 import { romaji } from "../learn/lang-rules/ja.js";
 import { icon } from "../icons.js";
@@ -217,7 +217,7 @@ export async function mount(root, T, ui, loadData) {
       b.type = "button";
       b.setAttribute("aria-label", t("hear"));
       b.appendChild(icon("speaker", 26));
-      b.onclick = () => Speech.speak(txt, lang);
+      bindSpeak(b, txt, lang);
       const x = el("div", "pl-tx"),
         e = el("b", "", txt);
       e.lang = lang;

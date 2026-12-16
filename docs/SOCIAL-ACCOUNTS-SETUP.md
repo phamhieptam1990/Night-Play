@@ -71,6 +71,13 @@ Nguồn: [Lilach Bullock – Facebook cover](https://www.lilachbullock.com/faceb
 5. Bảo mật: Trung tâm tài khoản > Mật khẩu và bảo mật > Xác thực 2 yếu tố > chọn ứng dụng xác thực (chỉ cài được trên app Android/iPhone). Nếu đã bật, lúc liên kết Business Suite sẽ hỏi mã.
 6. Highlights: tạo 3 mục `Game`, `Học Vui`, `Ngoại Ngữ`, ảnh bìa lấy `ig-highlight-game-1080x1920.png`, `ig-highlight-hocvui-1080x1920.png`, `ig-highlight-ngoaingu-1080x1920.png` (cùng thư mục). Highlights cần có ít nhất một Story để tạo; đăng một Story ngắn rồi ghim.
 
+**Kẹt ở "Kiểm tra thông báo trên thiết bị khác / Đang chờ phê duyệt"** (web lẫn app đều hỏi): Instagram đòi một phiên đang đăng nhập sẵn (ở đây là trình duyệt trên Mac) bấm duyệt. Thử lần lượt:
+1. Trên Mac mở đúng trình duyệt đang đăng nhập `nightplayvn` vào instagram.com, tải lại trang: hiện hộp "Đây có phải bạn?" > **Đây là tôi**. Không thấy thì Cài đặt > Trung tâm tài khoản > Mật khẩu và bảo mật > Nơi bạn đăng nhập / Cảnh báo đăng nhập > duyệt.
+2. Xem hộp thư email thương hiệu: thư "Lần thử đăng nhập mới" có nút **Đây là tôi**.
+3. Không còn phiên nào đăng nhập (đã đăng xuất, hoặc phiên Mac cũ đã hết): ở màn chờ bấm ← hoặc **Thử cách khác** > nhận mã qua email/SMS.
+4. Vẫn vòng lặp: màn đăng nhập > **Quên mật khẩu?** > nhập email > mở link trong thư (link đăng nhập thẳng, bỏ qua bước duyệt) rồi đặt mật khẩu mới.
+5. Tài khoản mới tạo thường bị siết vài giờ–24 giờ: đừng thử liên tục (càng thử càng bị khoá lâu), dùng cùng mạng Wi-Fi với máy đã tạo tài khoản, tắt VPN.
+
 ### Bước 3. TikTok doanh nghiệp
 1. Đăng ký bằng email thương hiệu, tên người dùng `nightplayvn` (giống Facebook/Instagram).
 2. Hồ sơ > Sửa hồ sơ: ảnh `avatar-1080.png`, Tên `Play Hub – Game & Học Vui`, tiểu sử bản TikTok.

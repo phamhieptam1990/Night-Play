@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img"><defs>
+<linearGradient id="blearn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8AB2FF"/><stop offset="1" stop-color="#3F5FE0"/></linearGradient>
+<linearGradient id="wlearn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9E4FF"/></linearGradient>
+</defs>
+<rect x="4" y="8" width="56" height="52" rx="18" fill="#3F5FE0" opacity=".55"/>
+<rect x="4" y="4" width="56" height="52" rx="18" fill="url(#blearn)"/>
+<ellipse cx="26" cy="13" rx="17" ry="6.500" fill="#fff" opacity=".38"/>
+<g transform="translate(0 2.500)"><path d="M32 15L9 27l23 12 23-12z" fill="rgba(0,0,0,.18)"/><path d="M18 34v9c0 4 6.500 7 14 7s14-3 14-7v-9l-14 7z" fill="rgba(0,0,0,.14)"/><path d="M53 28v15" stroke="rgba(0,0,0,.18)" stroke-width="3.500" stroke-linecap="round" fill="none"/><circle cx="53" cy="45" r="3" fill="rgba(0,0,0,.18)"/></g>
+<g><path d="M32 15L9 27l23 12 23-12z" fill="url(#wlearn)"/><path d="M18 34v9c0 4 6.500 7 14 7s14-3 14-7v-9l-14 7z" fill="rgba(255,255,255,.82)"/><path d="M53 28v15" stroke="#fff" stroke-width="3.500" stroke-linecap="round" fill="none"/><circle cx="53" cy="45" r="3" fill="url(#wlearn)"/></g>
+</svg>

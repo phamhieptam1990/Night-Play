@@ -1,0 +1,15 @@
+# Kế hoạch: Nút loa dùng chung + ưu tiên giọng thật (Ngoại Ngữ)
+Chủ site đồng ý 2026-12-16. Hiện trạng: ~31 tệp gọi Speech.speak (js/learn/speech.js: giọng người dùng chọn → giọng máy tự chấm điểm); giọng thật (Kokoro/VieNeu/Melo qua /api/roleplay/tts, js/rp/rp-tts-play.js, tự lùi về giọng máy) chỉ dùng ở nhập vai, para-speak.js và mục 'Giọng thật' của thẻ từ. Nút loa mỗi nơi tự dựng (icon("speaker") ~21 chỗ, emoji 🔊 ~30 chỗ), chỉ thẻ từ có trạng thái đang đọc (js/vocab/say-active.js + css/vc-speaking.css).
+
+## Đích
+1. `js/ui/speak-btn.js` (một hàm `speakBtn(text, lang, opts)` tạo nút + `bindSpeak(btn, getText, lang, opts)` gắn vào nút có sẵn): icon speaker chung (js/icons.js), 3 cỡ (sm 32 / md 44 / lg 56 ≥ vùng chạm), trạng thái đang đọc (.speaking, aria-pressed/aria-busy, đổi icon/vòng sáng + dấu không dựa màu cho mù màu), bấm lại = dừng, bấm nút khác tắt nút trước, nhãn trợ năng i18n, thông báo 'chưa có giọng' thống nhất. CSS riêng `css/speak-btn.css` (dùng biến theme/persona + --cb-*), thay thế vc-speaking.css (giữ tương thích).
+2. `Speech.speakBest(text, lang, opts)` trong module mới `js/learn/speak-best.js` (KHÔNG làm phình speech.js): ưu tiên giọng thật khi (a) bật cài đặt 'Giọng thật' (mặc định BẬT) và (b) máy chủ giọng đang sống (cache trạng thái /api/roleplay/tts/status ~60 s, đã có cơ chế tắt 5 phút khi lỗi) và (c) văn bản ≤ ~280 ký tự; nếu không → Speech.speak (giọng máy) NGAY, không chờ. Giọng thật: clip chưa có sẵn mà quá hạn ngắn (≈1,2 s cho từ/câu ngắn) → phát giọng máy, tiếp tục tải clip để lần sau có cache (cache clip theo (lang+giọng+chữ) tối đa ~60, từ vựng hay gặp). Tôn trọng 'voiceName' của nhập vai và cài đặt /voice.html. Arcade/không dùng (đã quyết trước: TTS làm lag iPhone) — chỉ trang Ngoại Ngữ.
+3. Cài đặt 'Giọng thật cho nút loa' (Bật/Tắt) trong nhóm Cài đặt (m-me-set.js mobile + popup Aa máy tính, như công tắc mù màu), lưu localStorage ng-real-voice. Tắt = hành vi cũ.
+4. Chuyển dần mọi nút loa sang speakBtn/bindSpeak: danh sách tệp trong mục 3; emoji 🔊 → icon.
+5. Tải máy chủ: MAXP stream sẵn có; không prefetch hàng loạt (chỉ prefetch từ kế tiếp trong slide/danh sách đang xem, tối đa 1–2).
+
+## Phân kỳ (mỗi giai đoạn: Sonnet code, Claude duyệt ảnh + chạy kiểm)
+- P1 lõi: speak-btn.js + speak-btn.css + speak-best.js + công tắc cài đặt + trang thử nghiệm; chuyển thẻ từ (card.js, slide-acts.js, card-menu.js: thay say-active) làm mẫu. Đo: lần bấm đầu có giọng thật ≤ ~1,2 s hoặc rơi về giọng máy; máy chủ tắt → vẫn đọc ngay.
+- P2 chuyển: khoá học (js/course/*), nhập vai/tình huống (js/rp, js/sit), Tra từ/dict, ngữ pháp, công cụ, flashcard/ôn tập, từ điển, CEFR/IELTS list.
+- P3 chuyển: trang mới Luyện nghe/Luyện đọc/Kiểm tra trình độ (SAU khi N3, N4 xong — hiện chúng đang sửa các tệp đó).
+- P4 kiểm: check-mobile-layout, check-contrast, check-inclusive (P1:0 P2:0), check-card-layout 8 luật, check-i18n; ảnh nút loa 3 cỡ × thường/đang đọc × sáng/tối × fs1/4; mù màu giả lập; thử tắt máy chủ giọng (kill tts-server) xem lùi về giọng máy; tai nghe thật do chủ site thử.

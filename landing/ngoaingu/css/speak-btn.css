@@ -1,0 +1,31 @@
+/* Nút loa dùng chung (js/ui/speak-btn.js): 3 cỡ sm 32 / md 44 / lg 56 (vùng chạm luôn ≥44 nhờ ::before), trạng thái .speaking (vòng sáng + loa nhấp nháy),
+   thông báo "chưa có giọng".
+   Chỉ nút do speakBtn() tạo (.spk-btn) có kiểu riêng; nút có sẵn gắn bằng bindSpeak giữ nguyên kiểu của nó (thẻ từ: css/vc-speaking.css).
+   Mù màu (html[data-ng-cb]): trạng thái đang đọc còn có viền nét đứt + dấu ■ ở góc, không chỉ dựa màu. */
+.spk-btn { all: unset; box-sizing: border-box; position: relative; flex: none; display: inline-grid; place-items: center; border-radius: 50%; cursor: pointer;
+  background: var(--panel, #fff); border: 1px solid var(--line, #d9d2ee); color: var(--accent, #6d4dff); -webkit-tap-highlight-color: transparent; }
+.spk-btn::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
+.spk-sm { width: 32px; height: 32px; } .spk-md { width: 44px; height: 44px; } .spk-lg { width: 56px; height: 56px; }
+.spk-btn:active { transform: scale(.96); }
+.spk-btn:focus-visible { outline: 3px solid var(--accent, #6d4dff); outline-offset: 2px; }
+:root:root:root .spk-btn.speaking { border-color: var(--accent, #6d4dff); background: color-mix(in srgb, var(--accent, #6d4dff) 16%, var(--panel, #fff));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #6d4dff) 35%, transparent), 0 0 0 5px var(--accent, #6d4dff); }
+/* tối: cả site tô MỌI nút aria-pressed=true bằng màu nhấn đặc (dark.css/m-flat.css) → loa tối đi để đọc được trên nền sáng */
+html[data-theme="dark"] .spk-btn.speaking .ic { filter: brightness(0); }
+.spk-btn.speaking .ic { animation: spk-pulse .7s ease-in-out infinite alternate; }
+@keyframes spk-pulse { from { transform: scale(1); } to { transform: scale(1.18); } }
+html[data-ng-cb="1"] .spk-btn.speaking { border-style: dashed; border-width: 2px; }
+html[data-ng-cb="1"] .spk-btn.speaking::after { content: "\25A0"; position: absolute; right: -4px; bottom: -4px; width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center;
+  font: 700 9px/1 system-ui, sans-serif; background: var(--accent, #6d4dff); color: var(--on-accent, #fff); }
+@media (prefers-reduced-motion: reduce) { .spk-btn.speaking .ic { animation: none; } }
+/* nút có sẵn gắn bằng bindSpeak (.spk-on): giữ kiểu/cỡ riêng, chỉ thêm vòng sáng + loa nhấp nháy khi đang đọc (thẻ từ có kiểu riêng ở vc-speaking.css) */
+:root:root:root:root:root:root .spk-on.speaking:not(.spk-btn):not(.vc-round):not(.vc-tile) { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #6d4dff) 35%, transparent), 0 0 0 5px var(--accent, #6d4dff); }
+.spk-on.speaking:not(.spk-btn):not(.vc-round):not(.vc-tile) .ic { animation: spk-pulse .7s ease-in-out infinite alternate; }
+/* tối: nút aria-pressed=true được tô nền màu nhấn đặc (dark.css) → loa tối đi để đọc được */
+html[data-theme="dark"] .spk-on.speaking:not(.spk-btn):not(.vc-round):not(.vc-tile) .ic { filter: brightness(0); }
+html[data-ng-cb="1"] .spk-on.speaking:not(.spk-btn):not(.vc-round):not(.vc-tile) { outline: 2px dashed currentColor; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .spk-on.speaking .ic { animation: none; } }
+.spk-toast { position: fixed; left: 50%; bottom: calc(88px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 12px); z-index: 99999; max-width: min(92vw, 420px); padding: 10px 16px;
+  border-radius: 14px; background: var(--ink, #1b1740); color: var(--panel, #fff); font: 600 14px/1.4 var(--font, system-ui, sans-serif); text-align: center;
+  opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+.spk-toast.on { opacity: 1; transform: translate(-50%, 0); }

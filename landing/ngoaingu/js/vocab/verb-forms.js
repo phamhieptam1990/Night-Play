@@ -1,6 +1,6 @@
 /* Các dạng của động từ tiếng Anh: nguyên thể · quá khứ · phân từ II · V-ing · ngôi thứ ba số ít. Bảng bất quy tắc + quy tắc -ed/-ing/-s.
    Chỉ dùng cho động từ MỘT từ (không phải cụm động từ). Hàm thuần, không đụng DOM; formsRow() dựng hàng chip gọn cho thẻ từ. */
-import * as Speech from "../learn/speech.js";
+import { bindSpeak } from "../ui/speak-btn.js";
 import { jaVerbForms } from "./verb-forms-ja.js";
 import { koVerbForms } from "./verb-forms-ko.js";
 /* "base past pp" (past/pp có thể là "a/b": cả hai đều đúng, dạng đầu phổ biến hơn) */
@@ -99,7 +99,7 @@ export function formsRow(e, t) {
     b.type = "button";
     b.append(el("small", "", t(k)), el("b", "", v));
     b.lang = e.lang;
-    b.onclick = () => Speech.speak(v.split("/")[0], e.lang, { rate: 0.9 });
+    bindSpeak(b, v.split("/")[0], e.lang, { rate: 0.9 });
     row.appendChild(b);
   });
   box.append(h, row);

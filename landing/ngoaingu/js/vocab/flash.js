@@ -1,11 +1,14 @@
 /* Ôn thẻ ghi nhớ: lật thẻ, "chưa nhớ"/"đã nhớ", thanh tiến độ, tổng kết cuối phiên. Lịch SRS (srs.js) lưu vào sổ từ nếu từ đã lưu. */
-import * as Speech from "../learn/speech.js";
+import { bindSpeak } from "../ui/speak-btn.js";
 import * as NB from "./notebook.js";
 import { reading } from "./card.js";
 import { icon } from "../icons.js";
 import { slidePager } from "../ui/slide-pager.js";
 import { ensureCss } from "./deck-base.js";
+import { ensureFlashLight } from "./flash-css.js";
 import * as Progress from "../learn/progress.js";
+import { wrapFlashFs } from "./flash-fs.js";
+import { loadTopics } from "./dict.js";
 const el = (tag, cls, txt) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -16,14 +19,24 @@ export function flash(root, words, ctx, onClose, opts) {
   const relearn = !!(opts && opts.relearn);   // lượt ôn lại các từ vừa quên: đúng thì hẹn ngày mai, không tăng bậc SRS
   const { t, ui } = ctx,
     deck = words.slice().sort(() => Math.random() - 0.5);
+  onClose = wrapFlashFs(root, t("v.study"), onClose);   // từ Tổng quan trên điện thoại: mở màn toàn màn hình
+  ensureFlashLight();
   let i = 0,
     flipped = false,
     ok = 0;
   const miss = [];
   /* hình minh hoạ: icon chủ đề của từ (chỗ này sẽ nhận hình riêng từng từ e.img khi có); lỗi tải ảnh thì ẩn, không để khung vỡ */
+  /* từ trong sổ chưa lưu chủ đề: tra theo chữ ở danh sách chủ đề (nạp nền, xong thì vẽ lại thẻ) */
+  let topicOf = null;
+  loadTopics().then((tp) => {
+    topicOf = new Map();
+    (tp || []).forEach((tt) => tt.concepts.forEach((c) => ["en", "ja", "ko"].forEach((l) => c[l] && c[l].w && !topicOf.has(l + "|" + c[l].w.toLowerCase()) && topicOf.set(l + "|" + c[l].w.toLowerCase(), tt.id))));
+    if (i < deck.length && root.isConnected) render();
+  }).catch(() => {});
   function pic(e) {
     const p = el("div", "fl-pic");
-    const im = e.img ? Object.assign(new Image(), { src: e.img, alt: "", width: 84, height: 84 }) : icon(e.topic || "phrases", 84);
+    const tp = e.topic || (topicOf && topicOf.get((e.lang || "en") + "|" + String(e.w || "").toLowerCase())) || "notebook";
+    const im = e.img ? Object.assign(new Image(), { src: e.img, alt: "", width: 84, height: 84 }) : icon(tp, 84);
     im.onerror = () => p.remove();
     p.appendChild(im);
     return p;
@@ -35,7 +48,8 @@ export function flash(root, words, ctx, onClose, opts) {
     b.type = "button";
     b.setAttribute("aria-label", t("v.hear"));
     b.append(icon("speaker", 22), Object.assign(el("span", "", e.ex), { lang: e.exl || "en" }));
-    b.onclick = (ev) => (ev.stopPropagation(), Speech.speak(e.ex, e.exl || "en"));
+    b.addEventListener("click", (ev) => ev.stopPropagation());
+    bindSpeak(b, e.ex, e.exl || "en");
     return b;
   }
   function front(e) {
@@ -124,7 +138,7 @@ export function flash(root, words, ctx, onClose, opts) {
     snd.appendChild(icon("speaker", 26));
     snd.type = "button";
     snd.setAttribute("aria-label", t("v.hear"));
-    snd.onclick = () => Speech.speak(e.w, e.lang);
+    bindSpeak(snd, e.w, e.lang);
     const no = el("button", "ng-btn", "✗ " + t("v.flNo")),
       yes = el("button", "ng-btn go");
     yes.append(icon("check", 24), el("span", "", t("v.flYes")));

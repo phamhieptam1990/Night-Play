@@ -9,10 +9,24 @@
 :root:root:root:root:root:root .m-pop-b .vc-more-l.m-pop-ex { display: block; }
 :root:root:root:root:root:root .m-pop-b .m-pop-ex li { display: block; padding: 9px 2px; border-top: 1px solid var(--line, #eee); }
 :root:root:root:root:root:root .m-pop-b .m-pop-ex li:first-child { border-top: 0; }
-:root:root:root:root:root:root .m-pop-b .m-pop-ex .vc-more-s { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 36px; font-size: 17px; font-weight: 800; line-height: 1.35; text-align: left; color: var(--ink); }
+:root:root:root:root:root:root .m-pop-b .m-pop-ex .vc-more-s { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; font-size: 17px; font-weight: 800; line-height: 1.35; text-align: left; color: var(--ink); }
 :root:root:root:root:root:root .m-pop-b .m-pop-ex .vc-more-s .ic { flex: none; box-sizing: border-box; width: 32px; height: 32px; margin: 0; padding: 7px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 14%, transparent); }
 :root:root:root:root:root:root .m-pop-b .m-pop-ex .vc-more-s:hover .ic { background: color-mix(in srgb, var(--accent) 24%, transparent); }
 :root:root:root:root:root:root .m-pop-b .m-pop-ex .vc-more-v { margin-top: -2px; padding: 0 0 0 44px; font-size: 15px; line-height: 1.4; color: var(--muted, #777); }
 @media (min-width: 601px) {
   .m-pop-b .m-pop-ex .vc-more-s { font-size: 18px; }
 }
+/* Câu đang đọc (.speaking do bindSpeak gắn lên nút): nền sáng (accent trộn trắng) bao cả câu + dòng nghĩa, chữ tối ≥4.5:1 ở mọi linh vật/theme, bỏ vòng sáng cũ.
+   Loa: chữ tối trên nền tròn tối nhạt (≥3:1). */
+:root:root:root:root:root:root:root .m-pop-b .m-pop-ex li:has(> .vc-more-s.speaking) {
+  --spk-bg: color-mix(in srgb, var(--accent, #1ab) 38%, #fff); --spk-ink: #0b1020;
+  margin: 3px -8px; padding: 10px 10px; border-top-color: transparent; border-radius: 14px; background: var(--spk-bg); color: var(--spk-ink); }
+:root:root:root:root:root:root:root .m-pop-b .m-pop-ex li:has(> .vc-more-s.speaking) + li { border-top-color: transparent; }
+:root:root:root:root:root:root:root .m-pop-b .m-pop-ex .vc-more-s.speaking { box-shadow: none; outline: 0; color: var(--spk-ink); }
+:root:root:root:root:root:root:root .m-pop-b .m-pop-ex .vc-more-s.speaking :is(.vc-more-t, mark.vc-hl) { color: var(--spk-ink); }
+:root:root:root:root:root:root:root .m-pop-b .m-pop-ex .vc-more-s.speaking mark.vc-hl { background: color-mix(in srgb, var(--spk-ink) 14%, transparent); box-shadow: inset 0 -2px 0 var(--spk-ink); }
+:root:root:root:root:root:root:root .m-pop-b .m-pop-ex li:has(> .vc-more-s.speaking) .vc-more-v { color: var(--spk-ink); padding-left: 44px; }
+:root:root:root:root:root:root:root .m-pop-b .m-pop-ex li:has(> .vc-more-s.speaking) .vc-more-v mark.vc-hl { color: var(--spk-ink); background: color-mix(in srgb, var(--spk-ink) 14%, transparent); box-shadow: inset 0 -2px 0 var(--spk-ink); }
+:root:root:root:root:root:root:root .m-pop-b .m-pop-ex .vc-more-s.speaking .ic,
+html[data-theme="dark"]:root:root:root:root:root:root:root .m-pop-b .m-pop-ex .vc-more-s.speaking .ic { filter: none; color: #fff; background: var(--spk-ink); }
+html[data-ng-cb="1"] .m-pop-b .m-pop-ex li:has(> .vc-more-s.speaking) { outline: 2px dashed var(--spk-ink); outline-offset: -3px; }

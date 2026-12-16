@@ -36,3 +36,8 @@ html:root:root:root .m-seg button[aria-checked="true"] { background: linear-grad
   4px 14px -4px var(--glow); }
 html:root:root:root:not([data-theme="dark"]) .m-seg button[aria-checked="true"] { background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 78%, var(--nk))); }
 html:root:root:root .m-fs-step button { color: var(--accent); }
+
+/* Vùng chạm công tắc .pn-sw ≥44px: viền trong suốt 7px bao quanh rãnh 50×30 (bấm được cả vùng viền), vòng viền kính vẽ bằng bóng trong; bù lề âm để vị trí nhìn thấy không đổi */
+html:root:root:root:root .pn-sw { box-sizing: border-box; width: 64px; height: 44px; margin: -7px; border: 7px solid transparent; background-clip: padding-box !important; box-shadow: inset 0 0 0 1px var(--glass-hi); }
+html:root:root:root:root :is(.pn-sw[aria-checked="true"], .pn-sw.on) { box-shadow: 0 0 16px -2px var(--glow); }
+html:root:root:root:root .pn-sw::after { top: 2px; left: 2px; }

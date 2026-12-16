@@ -3,7 +3,7 @@
    Dữ liệu: data/vocab/<dir>/index.json (+ shard); xem docs/PLAN-NGOAINGU-JLPT-TOPIK-CHOT.md. */
 import { el } from "./vocab-dom.js";
 import { icon } from "../icons.js";
-import * as Speech from "../learn/speech.js";
+import { bindSpeak } from "../ui/speak-btn.js";
 import { drawPager } from "../pager.js";
 import { hlWord, hlViet } from "./hl.js";
 import { allBtn, loadAll } from "./all-levels.js";
@@ -31,7 +31,7 @@ export function listen(w, lang, label) {
   b.type = "button";
   b.appendChild(icon("speaker", 22));
   b.setAttribute("aria-label", label + " " + w);
-  b.onclick = () => Speech.speak(w, lang);
+  bindSpeak(b, w, lang);
   return b;
 }
 /* dòng từ chuẩn: từ + phiên âm + loại từ + nút nghe, nghĩa, ví dụ, dịch ví dụ */

@@ -26,6 +26,8 @@
   :root:root .m-fs .m-dict-pg[hidden] { display: none; }
   /* màn thẻ từ (chủ đề): thanh đáy ăn 60px chiều cao → siết khoảng dọc để thẻ vẫn đủ chỗ (viewport 375×553) */
   :root:root:root:root .m-fs .vs-view:has(.vt-bar) { padding-bottom: 0; }
+  /* nút 🌐 ở hàng .vt-bar luôn được js/m-bar-bottom.js dời xuống thanh đáy → ẩn ngay từ đầu để không nháy ở hàng trên */
+  :root:root:root:root:root:root .m-fs-body .vt-bar .m-lang-btn { display: none; }
   :root:root:root:root:root .m-fs .vs-view:has(.vt-bar) .vs-head { margin: 8px 14px 0; }
   :root:root:root:root:root .m-fs .vs-view:has(.vt-bar) .vs-head .ng-btn { min-height: 44px; }
   :root:root:root:root:root .m-fs:has(.vs-view .vs-slide) > .m-fs-body { padding-top: calc(var(--m-top, 0px) + 4px); }
@@ -45,4 +47,6 @@
   :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-ex { margin-top: 4px; font-size: 15px; }
   :root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-trs { margin-top: 8px; }
   :root:root:root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc :is(.vc-write, .vc-mic, .vc-round.vc-more, .vc-real-a) { height: 50px; margin-top: 6px; }
+  /* cỡ chữ lớn: tiêu đề màn (vd "Đồ ăn thức uống") xuống dòng thay vì bị cắt "…" */
+  :root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs-bar .m-fs-title { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.15; font-size: 15px; }
 }

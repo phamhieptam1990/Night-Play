@@ -18,7 +18,7 @@
 
   /* ---- F-3 Học: hàng chip + nút "Giao diện" xuống dòng được, chừa chỗ nút EN góc phải ---- */
   #courseApp .cs-stats { flex-wrap: wrap; row-gap: 6px; }
-  #courseApp .cs-agebtn { height: auto; min-height: 40px; padding: 6px 12px; white-space: normal; text-align: left; line-height: 1.25; }
+  #courseApp .cs-agebtn { height: auto; min-height: 44px; padding: 6px 12px; white-space: normal; text-align: left; line-height: 1.25; }
   #courseApp .cs-head { box-sizing: border-box; min-width: 0; }
 
   /* chọn tuổi (lần đầu vào /hoc/): thẻ cao thêm theo chữ thay vì bị ép bằng nhau và đè lên nhau; trang cuộn dọc được */

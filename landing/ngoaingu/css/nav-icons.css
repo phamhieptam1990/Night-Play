@@ -30,6 +30,12 @@
 .ng-links.open a[href*="#hoidap"] { --i: url(/ngoaingu/assets/icons/bulb.svg); }
 .ng-links.open a[href*="nguon-du-lieu"],
 .ng-links.open a[href*="/sources/"] { --i: url(/ngoaingu/assets/icons/notebook.svg); }
+.ng-links.open a[href*="luyen-nghe"],
+.ng-links.open a[href*="/listening/"] { --i: url(/ngoaingu/assets/icons/speaker.svg); }
+.ng-links.open a[href*="luyen-doc"],
+.ng-links.open a[href*="/reading/"] { --i: url(/ngoaingu/assets/icons/pencil.svg); }
+.ng-links.open a[href*="kiem-tra-trinh-do"],
+.ng-links.open a[href*="/placement-test/"] { --i: url(/ngoaingu/assets/icons/check.svg); }
 .ng-links.open a[href*="sap-ra-mat"],
 .ng-links.open a[href*="coming-soon"] { --i: url(/ngoaingu/assets/icons/star.svg); }
 

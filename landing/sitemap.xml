@@ -150,6 +150,54 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://nightplay.vn/ngoaingu/luyen-nghe/</loc>
+    <lastmod>__BUILD_DATE__</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/ngoaingu/luyen-nghe/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/ngoaingu/listening/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/ngoaingu/luyen-nghe/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nightplay.vn/en/ngoaingu/listening/</loc>
+    <lastmod>__BUILD_DATE__</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/ngoaingu/luyen-nghe/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/ngoaingu/listening/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/ngoaingu/luyen-nghe/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nightplay.vn/ngoaingu/kiem-tra-trinh-do/</loc>
+    <lastmod>__BUILD_DATE__</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/ngoaingu/kiem-tra-trinh-do/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/ngoaingu/placement-test/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/ngoaingu/kiem-tra-trinh-do/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nightplay.vn/en/ngoaingu/placement-test/</loc>
+    <lastmod>__BUILD_DATE__</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/ngoaingu/kiem-tra-trinh-do/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/ngoaingu/placement-test/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/ngoaingu/kiem-tra-trinh-do/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nightplay.vn/ngoaingu/luyen-doc/</loc>
+    <lastmod>__BUILD_DATE__</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/ngoaingu/luyen-doc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/ngoaingu/reading/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/ngoaingu/luyen-doc/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nightplay.vn/en/ngoaingu/reading/</loc>
+    <lastmod>__BUILD_DATE__</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/ngoaingu/luyen-doc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/ngoaingu/reading/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/ngoaingu/luyen-doc/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://nightplay.vn/ngoaingu/nguon-du-lieu/</loc>
     <lastmod>__BUILD_DATE__</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/ngoaingu/nguon-du-lieu/"/>

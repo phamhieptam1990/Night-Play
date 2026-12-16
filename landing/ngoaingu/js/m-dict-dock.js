@@ -81,6 +81,12 @@ export function makeDock(o) {
   hear.addEventListener("click", press(".vc-round.hear")); save.addEventListener("click", press(".vc-round.save")); more.addEventListener("click", press(".vc-round.vc-menu"));
   x.addEventListener("click", () => o.close());
   let want = null;
+  hear.classList.add("spk-on");   /* phản chiếu trạng thái đang đọc của nút loa trên thẻ (kiểu chung css/speak-btn.css) */
+  const mirror = () => {
+    const h = cur() && cur().querySelector(".vc-round.hear"), sp = !!h && h.classList.contains("speaking");
+    if (hear.classList.contains("speaking") !== sp) { hear.classList.toggle("speaking", sp); hear.setAttribute("aria-pressed", String(sp)); hear.toggleAttribute("aria-busy", sp); }
+  };
+  new MutationObserver(mirror).observe(view, { subtree: true, attributes: true, attributeFilter: ["class"] });
   function sync() {
     const has = cards().length > 0 && !!S.q;
     acts.hidden = !has; dock.classList.toggle("m-dk-res", has);

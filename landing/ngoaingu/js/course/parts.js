@@ -2,6 +2,7 @@
 import { el, avatar } from "../learn/ui-parts.js";
 import * as Speech from "../learn/speech.js";
 import { icon } from "../icons.js";
+import { bindSpeak } from "../ui/speak-btn.js";
 export { el };
 export const sayLine = (text, lang, rate, onend) => {
   const ok = Speech.speak(text, lang, { rate: rate || 0.9, onend });
@@ -14,10 +15,8 @@ export function speakBtn(text, lang, t, cls, rate, label) {
   b.append(icon("speaker", 22));
   b.setAttribute("aria-label", label ? t("c.hear") + ": " + label : t("c.hear"));
   if (label) b.append(el("span", "", label));
-  b.onclick = (e) => {
-    e.stopPropagation();
-    if (!sayLine(text, lang, rate)) b.parentElement && flash(b.parentElement, t("c.noVoice"));
-  };
+  b.addEventListener("click", (e) => e.stopPropagation());
+  bindSpeak(b, text, lang, { rate: rate || 0.9, onNoVoice: () => b.parentElement && flash(b.parentElement, t("c.noVoice")) });
   return b;
 }
 export function flash(host, msg) {
