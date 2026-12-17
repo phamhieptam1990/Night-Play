@@ -1,4 +1,4 @@
-/* Điều hướng mobile V3 (mục 11): nút linh vật nổi #m-dict-btn bấm → menu nổi neo trên nút (thay tab bar dưới): ô "Tra từ điển", 4 điểm đến (Luyện · Tình huống · Lộ trình · Từ vựng), hàng cuối "Tôi" + "✦ Học cùng AI".
+/* Điều hướng mobile V3 (mục 11): nút linh vật nổi #m-dict-btn bấm → menu nổi neo trên nút (thay tab bar dưới): ô "Tra từ điển", 4 điểm đến (Luyện · Tình huống · Lộ trình · Từ vựng), hàng cuối "Tôi" (có nhãn) + nút AI chỉ biểu tượng (aria-label/title "Học cùng AI").
    Scrim, chạm ngoài / Esc / Back đóng. API: mNav.toggle() / open() / close(). Trang Học thử (màn gọi) không có nút; có ← nhỏ về trang chủ. CSS: css/m-nav.css */
 (function () {
   var d = document, de = d.documentElement, en = d.body.getAttribute("data-lang") === "en" || /^\/en\//.test(location.pathname), root = en ? "/en/ngoaingu/" : "/ngoaingu/", box = null, pushed = false;
@@ -33,7 +33,7 @@
     var me = d.createElement("button"); me.type = "button"; me.className = "m-dial-me"; me.setAttribute("role", "menuitem");
     me.innerHTML = MI("me") + "<span>" + L.me + "</span>";
     me.addEventListener("click", function () { close(); if (window.mMe) mMe.open(); });
-    var ai = d.querySelector(".top .tools a.btn"), ab = d.createElement("a"); ab.className = "m-dial-ai"; ab.href = ai ? ai.getAttribute("href") : root + (en ? "learn-with-ai/" : "hoc-cung-ai/"); ab.setAttribute("role", "menuitem"); ab.innerHTML = MI("ai") + "<span>" + L.ai + "</span>";
+    var ai = d.querySelector(".top .tools a.btn"), ab = d.createElement("a"); ab.className = "m-dial-ai"; ab.href = ai ? ai.getAttribute("href") : root + (en ? "learn-with-ai/" : "hoc-cung-ai/"); ab.setAttribute("role", "menuitem"); ab.setAttribute("aria-label", L.ai); ab.title = L.ai; ab.innerHTML = MI("ai");
     g.insertBefore(q, g.firstChild); r.append(me, ab); pn.append(br, g, r); box.append(sc, pn); d.body.appendChild(box);
     sc.addEventListener("click", function () { close(); });
   }

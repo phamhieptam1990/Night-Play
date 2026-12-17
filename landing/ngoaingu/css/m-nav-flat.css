@@ -40,6 +40,14 @@
   html:root:root:root:root:root .m-dial-grid { gap: 5px 6px; }
   html:root:root:root:root:root .m-dial-panel { padding: 10px; gap: 6px; }
   html:root:root:root:root:root .m-dial-lbl { margin: 4px 4px 0; }
-  /* cỡ chữ lớn nhất: hàng đáy xếp 1 cột để "Học cùng AI" không ngắt 3 dòng */
-  html[data-ng-fs="4"]:root:root:root:root:root .m-dial-row { grid-template-columns: 1fr; gap: 6px; }
+  /* hàng đáy: "Tôi" có nhãn chiếm phần lớn bề rộng + nút AI vuông chỉ biểu tượng (aria-label/title "Học cùng AI"), 1 hàng ở mọi cỡ chữ */
+  html:root:root:root:root:root .m-dial-row { grid-template-columns: minmax(0, 1fr) 52px; gap: 8px; }
+  html:root:root:root:root:root .m-dial-ai { width: 52px; padding: 0; justify-content: center; }
+  html:root:root:root:root:root .m-dial-me { justify-content: flex-start; }
+  /* menu dùng trọn vùng nhìn thật (dvh đã trừ thanh địa chỉ Safari) + safe-area: tiêu đề/✕ và hàng đáy luôn thấy, chỉ danh sách cuộn được từ đầu tới cuối */
+  html:root:root:root:root:root .m-dial-panel { max-height: calc(100dvh - 16px - env(safe-area-inset-top, 0px) - 56px * var(--m-fab-k, 1) - 22px - env(safe-area-inset-bottom, 0px)); }
+  /* chữ lớn (130–150%): bỏ chừa chỗ cho nút linh vật (ẩn khi menu mở, đóng bằng ✕), menu phủ gần kín màn */
+  html:root:root:root:root:is([data-ng-fs="3"], [data-ng-fs="4"]).ng-dial-open #m-dict-btn { visibility: hidden; }
+  html:root:root:root:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .m-dial-panel { top: calc(env(safe-area-inset-top, 0px) + 8px); bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); max-height: none; }
+  html:root:root:root:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .m-dial-grid { flex: 1 1 auto; }
 }

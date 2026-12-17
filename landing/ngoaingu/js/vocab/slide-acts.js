@@ -33,8 +33,10 @@ export function slideActs(host, track, cur, t) {
     if (want !== on) { want = on; save.replaceChildren(icon(on ? "heart" : "heart-off", 24)); save.setAttribute("aria-pressed", on); save.classList.toggle("on", on); }
     const sp = !!h && h.classList.contains("speaking");
     const ld = !!h && h.classList.contains("loading");   // đang chờ clip giọng thật: phản chiếu spinner
-    hear.classList.toggle("speaking", sp); hear.classList.toggle("loading", ld); hear.setAttribute("aria-pressed", sp); hear.toggleAttribute("aria-busy", sp || ld);
-    more.hidden = !c.querySelector(".vc-round.vc-menu:not([hidden])");
+    const setA = (el, k, v) => { if (el.getAttribute(k) !== v) el.setAttribute(k, v); };   /* chỉ ghi khi đổi (tránh vòng observer vô hạn) */
+    hear.classList.toggle("speaking", sp); hear.classList.toggle("loading", ld); setA(hear, "aria-pressed", String(sp));
+    if (hear.hasAttribute("aria-busy") !== (sp || ld)) hear.toggleAttribute("aria-busy", sp || ld);
+    const mh = !c.querySelector(".vc-round.vc-menu:not([hidden])"); if (more.hidden !== mh) more.hidden = mh;
   }
   sync();
   new MutationObserver(sync).observe(track, { subtree: true, attributes: true, childList: true, attributeFilter: ["class", "aria-pressed", "hidden"] });

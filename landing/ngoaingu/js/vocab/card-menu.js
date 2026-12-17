@@ -40,7 +40,7 @@ export function attachMenu(c, host, t) {
   btn.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">'
     + '<circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg>';
   host.insertBefore(btn, host.querySelector(".vc-round.save") || host.firstChild);
-  const refresh = () => { btn.hidden = !menuItems(c, t).length; };
+  const refresh = () => { const h = !menuItems(c, t).length; if (btn.hidden !== h) btn.hidden = h; };   /* chỉ ghi khi đổi: ghi lại cùng giá trị vẫn sinh mutation => observer tự gọi lại vô hạn (treo trang) */
   refresh();
   new MutationObserver(refresh).observe(c, { subtree: true, attributes: true, attributeFilter: ["hidden"], childList: true });
   btn.onclick = () => {
