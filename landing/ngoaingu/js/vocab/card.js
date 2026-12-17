@@ -169,14 +169,7 @@ export function card(e, ctx, opts) {
     wbox = el("div", "vc-wbox");
   wbtn.type = "button";
   wbtn.setAttribute("aria-expanded", "false");
-  wbtn.onclick = async () => {
-    if (isMobile()) return (await import("./card-pop.js")).writePop(e, t, wbtn);   /* mobile: popup đáy */
-    const open = wbtn.getAttribute("aria-expanded") === "true";
-    wbtn.setAttribute("aria-expanded", !open);
-    wbtn.textContent = open ? t("v.write") : t("v.writeHide");
-    wbox.replaceChildren();
-    if (!open) wbox.appendChild(await (await import("./write.js")).writePanel(e, t));
-  };
+  wbtn.onclick = async () => (await import("./card-pop.js")).writePop(e, t, wbtn);   /* mọi cỡ màn: popup (nút nằm trong menu ⋯) */
   c.append(wbtn, wbox);
   /* luyện nói: một nút rộng, kết quả hiện thanh % khớp */
   const mic = el("button", "vc-mic");

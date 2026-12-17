@@ -14,7 +14,7 @@
   --spk-ring: color-mix(in srgb, var(--accent, #6d4dff) 58%, #000); --spk-gap: var(--panel, #fff); }
 html[data-theme="dark"] :is(.spk-btn, .vc-round.hear, .m-dk-hear, .sa-hear, .spk-on, .vc-tile) { --spk-on-bg: color-mix(in srgb, var(--accent, #6d4dff) 55%, #fff); --spk-on-ink: #0b0d1a;
   --spk-ring: color-mix(in srgb, var(--accent, #6d4dff) 35%, #fff); --spk-gap: var(--panel, #0b1020); }
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root :is(.spk-btn, .vc-round.hear, .m-dk-hear, .sa-hear, .spk-on:not(.vc-tile):not(.vc-more-s)):is(.speaking, .speaking:hover) { box-shadow: 0 0 0 3px var(--spk-gap), 0 0 0 6px var(--spk-ring); }
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root :is(.spk-btn, .vc-round.hear, .m-dk-hear, .sa-hear):is(.speaking, .speaking:hover) { box-shadow: 0 0 0 3px var(--spk-gap), 0 0 0 6px var(--spk-ring); }
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root :is(.spk-btn, .vc-round.hear, .m-dk-hear, .sa-hear):is(.speaking, .loading, .speaking:hover, .loading:hover) { background: var(--spk-on-bg); background-image: none; border-color: var(--spk-ring); color: var(--spk-on-ink); }
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root :is(.spk-btn, .vc-round.hear, .m-dk-hear, .sa-hear):is(.speaking, .loading) .ic { filter: none; color: var(--spk-on-ink); opacity: 1; }
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root :is(.spk-btn, .vc-round.hear, .m-dk-hear, .sa-hear).loading .ic { opacity: .85; }
@@ -24,6 +24,10 @@ html[data-ng-cb="1"] .spk-btn.speaking { border-style: dashed; border-width: 2px
 html[data-ng-cb="1"] .spk-btn.speaking::after { content: "\25A0"; position: absolute; right: -4px; bottom: -4px; width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center;
   font: 700 9px/1 system-ui, sans-serif; background: var(--accent, #6d4dff); color: var(--on-accent, #fff); }
 @media (prefers-reduced-motion: reduce) { .spk-btn.speaking .ic { animation: none; } }
+/* HÀNG/THẺ gắn bằng bindSpeak (câu ví dụ, dòng thoại, hàng từ…: .spk-on không phải nút loa tròn): đang đọc CHỈ nhấn loa + chữ; nền rất nhẹ (accent 10% trộn panel) + vạch trái 4px; KHÔNG nền đặc/vòng dày. */
+:root:root:root:root:root:root:root:root:root:root :is(.spk-on:not(.spk-btn, .vc-round, .m-dk-hear, .sa-hear, .vc-tile, .vc-more-s)):is(.speaking, .speaking:hover) { background: color-mix(in srgb, var(--accent, #6d4dff) 10%, var(--panel, #fff)); background-image: none;
+  color: var(--spk-on-bg); border-color: color-mix(in srgb, var(--spk-ring) 45%, var(--line, #d9d2ee)); box-shadow: inset 4px 0 0 var(--spk-ring); }
+:root:root:root:root:root:root:root:root:root:root :is(.spk-on:not(.spk-btn, .vc-round, .m-dk-hear, .sa-hear, .vc-tile, .vc-more-s)).speaking :is(span, b, small, .ic) { color: var(--spk-on-bg); }
 /* nút có sẵn gắn bằng bindSpeak (.spk-on): giữ kiểu/cỡ riêng, chỉ thêm vòng sáng + loa nhấp nháy khi đang đọc (thẻ từ có kiểu riêng ở vc-speaking.css) */
 .spk-on.speaking:not(.spk-btn):not(.vc-round):not(.vc-tile) .ic { animation: spk-pulse .7s ease-in-out infinite alternate; }
 /* tối: nút aria-pressed=true được tô nền màu nhấn đặc (dark.css) → loa tối đi để đọc được */

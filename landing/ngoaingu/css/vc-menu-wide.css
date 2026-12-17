@@ -1,0 +1,9 @@
+/* Máy tính / máy tính bảng (>600px): hành động phụ của thẻ từ gom vào MỘT nút ⋯ (js/vocab/card-menu.js → popup). Thẻ chỉ còn 🔊 ♡ ⋯ + Luyện nói gọn.
+   ≤600px đã do vc-menu.css xử lý. Nút gốc chỉ bị ẩn bằng CSS; menu vẫn .click() đúng nút đó. */
+@media (min-width: 601px) {
+  :root:root .vc :is(.vc-round.vc-more, .vc-write, .vc-wbox, .vc-real) { display: none; }
+  :root:root .vc .vc-round.vc-menu:not([hidden]) { display: grid; width: 44px; height: 44px; color: var(--ink); }
+  :root:root .vc .vc-mic { display: inline-flex; width: fit-content; min-width: 180px; min-height: 46px; max-height: 48px; padding: 0 22px; margin-top: 10px; }
+  :root:root .vc .vc-mic:not([hidden]) { justify-self: start; }
+  :root:root .vc .vc-mic .ic { width: 24px; height: 24px; flex: none; background: none; color: currentColor; }
+}

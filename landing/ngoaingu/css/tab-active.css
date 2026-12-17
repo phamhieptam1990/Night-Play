@@ -8,4 +8,9 @@
   transform: none;
 }
 /* giao diện tối: nền nhấn sáng nên chữ tối mới đọc được */
-html[data-theme="dark"]:root:root:root :is(.vt-tab.on, .vt-segb.on, .ng-tab.on, .vs-chip.on, .vs-tab.on) { color: #12141f !important; } /* !important: dark.css ép chữ trắng !important cho mọi [aria-pressed]/.on */
+html[data-theme="dark"]:root:root:root :is(.vt-tab.on, .vt-segb.on, .ng-tab.on, .vs-chip.on, .vs-tab.on) {
+  color: var(--on-accent, #12141f) !important; /* !important: dark.css ép chữ trắng !important cho mọi [aria-pressed]/.on */
+  /* dark.css tô nền --dk-cta (nhấn đã pha đen ⇒ xỉn) với chữ trắng; ở đây chữ tối nên nền phải là nhấn SÁNG đầy */
+  background-color: var(--accent) !important; background-image: none !important; border-color: var(--accent) !important;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 70%, #fff), 0 0 14px -2px color-mix(in srgb, var(--accent) 55%, transparent) !important;
+}

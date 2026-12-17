@@ -88,7 +88,7 @@ html[data-theme="dark"] :is(.ng-tab.on, .vt-tab.on, .ng-btn.go, .btn:not(.ghost)
 }
 /* .btn/.ng-badge thường có nền riêng (teal đậm ở header…): giữ chữ sáng; nơi nền là accent sáng thì persona-theme/tab-active đặt lại */
 html[data-theme="dark"] :is(.btn:not(.ghost), .ng-badge) { color: #fff; }
-html[data-theme="dark"] :is(.ng-tab.on, .vt-tab.on, .ng-btn.go, .pl-chip.cur, .pl-n, .vs-go, [aria-pressed="true"].ng-chip, .st-f.on, .st-chip.on, button[aria-pressed="true"]:not(.vc-tile)) {
+html[data-theme="dark"] :is(.ng-tab.on, .vt-tab.on, .ng-btn.go, .pl-chip.cur, .pl-n, .vs-go, [aria-pressed="true"].ng-chip, .st-f.on, .st-chip.on, button[aria-pressed="true"]:not(.vc-tile):not(.spk-on:not(.m-dk-hear):not(.vc-round):not(.sa-hear))) {
   color: var(--dk-on-cta) !important;
   background: var(--dk-cta);
   border-color: var(--dk-cta);

@@ -111,6 +111,7 @@ html[data-theme="dark"] .vc-mic:not(:disabled) {
   background: var(--fill, #c9460b); /* cam đậm + chữ trắng, cùng token với các nút cam khác */
   color: var(--on-fill, #fff);
 }
+:root:root .vc-mic:not(:disabled) .ic { color: color-mix(in srgb, var(--accent, #6d4dff) 45%, #000); } /* đĩa trắng → loa/mic tối màu nhấn (trước đây currentColor trắng = đĩa trắng trơn) */
 .vc-mic .ic {
   background: #fff;
   border-radius: 50%;
