@@ -81,9 +81,9 @@
     background: var(--accent); color: var(--on-accent, #fff); font-size: 9px; line-height: 1; }
   :root:root:root:root .m-fs .vs-view .vc-real-a::after { content: attr(data-lab); font: 700 11px/1.1 var(--font, inherit); color: var(--accent); }
   /* "Luyện thi" tải muộn: một dòng chữ phẳng */
-  :root:root:root:root .m-fs .vs-view .vc-exm { order: 17; margin: 0; }
+  :root:root:root:root .m-fs .vs-view .vc-exm { order: 17; margin: 0; min-width: 0; max-width: 100%; }
   :root:root:root:root:root .m-fs .vs-view .vc-exm-btn {
-    width: 100%; justify-content: center; min-height: 40px; padding: 0 8px; border: 0; background: none; font-size: 13px; line-height: 1.2; white-space: nowrap; }
+    width: 100%; max-width: 100%; box-sizing: border-box; justify-content: center; text-align: center; min-height: 40px; height: auto; padding: 6px 8px; border: 0; background: none; font-size: 13px; line-height: 1.25; white-space: normal; overflow-wrap: anywhere; }
 }
 /* màn thấp (thanh địa chỉ Safari ăn chiều dọc): siết khoảng cách; hết chỗ thì thẻ cuộn bên trong */
 @media (max-width: 600px) and (max-height: 640px) {

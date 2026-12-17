@@ -9,7 +9,8 @@
   :root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) :is(body > main:has(> .in)) { padding-inline: var(--gx16); }
   :root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .pl-wrap { padding-inline: var(--gx8); }
   /* thẻ lớn: thẻ từ trượt (.vs-slide / .vc.slide), thẻ hôm nay, thẻ trạng thái Gói AI */
-  :root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) :is(.vs-slide, .pk-today) { padding-inline: var(--gx14); }
+  :root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) :is(.pk-today) { padding-inline: var(--gx14); }
+  :root:root:root:root:root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .m-fs .vs-view .vs-slide { padding-inline: calc(14px / var(--ng-fs, 1)); }   /* thẻ từ cùng lề ngoài với thanh trên, hàng loa và dock */
   :root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) :is(.status) { padding-inline: var(--gx14); }
   /* ô chip / hàng trong thẻ, menu, tấm */
   :root:root:root:root:root:root:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) :is(.ng-chip, .m-menu-it, .m-me-g, .pl-card, .st-card) { padding-inline: var(--gx12); }

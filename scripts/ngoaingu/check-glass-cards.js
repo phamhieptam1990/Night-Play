@@ -35,7 +35,7 @@ function scan() {   // chạy trong trang
     m = s.match(/rgba?\(([^)]+)\)/); if (!m) return 0; const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return p.length > 3 ? p[3] : 1; };
   const sel = (e) => { let s = e.tagName.toLowerCase(); if (e.id) return s + "#" + e.id; const c = [...e.classList].slice(0, 3).join("."); if (c) s += "." + c; const p = e.parentElement; if (p && p !== document.body) { let ps = p.tagName.toLowerCase(); if (p.id) ps += "#" + p.id; else if (p.classList[0]) ps += "." + p.classList[0]; s = ps + ">" + s; } return s; };
   for (const e of document.querySelectorAll("body *")) {
-    if (/^(BUTTON|A|SELECT|LABEL|SVG|IMG|SPAN|I|B|SCRIPT|STYLE)$/i.test(e.tagName) || e.closest("svg")) continue;
+    if (/^(BUTTON|A|SELECT|LABEL|SVG|IMG|SPAN|I|B|SCRIPT|STYLE)$/i.test(e.tagName) || e.closest("svg") || e.matches(".m-fs > .m-fs-bar, .sp, .m-dict-pg") || (e.matches(".vs-form") && e.closest(".m-dk"))) continue;   // thanh dock, pager .sp, ô tìm trong dock là ĐIỀU KHIỂN nổi, cố ý nền đặc --ctl-solid (không lộ chữ cuộn bên dưới)
     if (e.matches("[role=button],[role=tab],[role=switch],[role=dialog],.rp-login-in,.chip,[class*=chip],[class*=btn],[class*=pill],[class*=tab]")) continue;
     const cs = getComputedStyle(e); if (cs.display === "none" || cs.visibility === "hidden" || +cs.opacity < 0.1) continue;
     const r = e.getBoundingClientRect(); if (r.width < 80 || r.height < 40 || r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw) continue;

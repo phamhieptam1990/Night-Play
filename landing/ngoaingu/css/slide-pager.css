@@ -1,6 +1,6 @@
 /* Thanh chuyển slide dùng chung (js/ui/slide-pager.js): viên thuốc nhạt màu nhấn · ‹ trong suốt · số đậm · › tròn đặc. Nút ≥44px. Chỉ dùng biến theme. */
 .sp { display: inline-flex; align-items: center; justify-content: space-between; gap: 4px; box-sizing: border-box; height: 52px; padding: 4px; border-radius: 99px;
-  background: color-mix(in srgb, var(--accent) 12%, var(--panel, transparent)); border: 1px solid color-mix(in srgb, var(--accent) 16%, transparent); }
+  background: linear-gradient(color-mix(in srgb, var(--accent) 12%, transparent), color-mix(in srgb, var(--accent) 12%, transparent)), var(--ctl-solid, var(--panel, transparent)); border: 1px solid color-mix(in srgb, var(--accent) 16%, transparent); }
 .sp[hidden] { display: none; }
 .sp .sp-n { min-width: 56px; padding: 0 6px; text-align: center; font: 800 18px/1 var(--font, inherit); color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .sp-ro { height: 36px; padding: 0 14px; }

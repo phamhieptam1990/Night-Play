@@ -46,15 +46,18 @@ html[data-theme="dark"]:root:root:root:root :is(.btn:not(.ghost):not(.sm), .ng-b
 html:root:root:root:root :is(.btn.ghost, .btn.alt, .ng-btn:not(.go)) {
   background: var(--glass); border: 1px solid var(--glass-hi); color: var(--ink); box-shadow: none;
 }
-html:root:root:root:root :is(.m-fs-back, .m-lang-btn, .m-fs-act, .vfs-more) { background: var(--glass); box-shadow: inset 0 0 0 1px var(--glass-hi); color: var(--ink); }
-html:root:root:root:root:not([data-theme="dark"]) :is(.m-fs-back, .m-lang-btn, .m-fs-act, .vfs-more) { background: color-mix(in srgb, var(--nx) 14%, transparent); color: var(--accent); }
+/* nền ĐẶC cho nút điều khiển nổi (dock, hàng loa/♡/⋯, pager, ô tìm): không lộ nội dung cuộn phía sau */
+:root { --ctl-solid: color-mix(in srgb, var(--accent, #6d4dff) 12%, #0e1424); }
+html:not([data-theme="dark"]) { --ctl-solid: color-mix(in srgb, var(--accent, #6d4dff) 10%, #fff); }
+html:root:root:root:root :is(.m-fs-back, .m-lang-btn, .m-fs-act, .vfs-more, .vs-mic, .vs-para) { background: linear-gradient(var(--glass), var(--glass)), var(--ctl-solid); box-shadow: inset 0 0 0 1px var(--glass-hi); color: var(--ink); }
+html:root:root:root:root:not([data-theme="dark"]) :is(.m-fs-back, .m-lang-btn, .m-fs-act, .vfs-more) { background: linear-gradient(color-mix(in srgb, var(--nx) 14%, transparent), color-mix(in srgb, var(--nx) 14%, transparent)), var(--ctl-solid); color: var(--accent); }
 
 /* ---- phần tử nổi: thanh trên, mFs, sheet "Tôi", popup, ngăn chọn bạn: blur thật ---- */
 html:root:root:root :is(.top, .m-fs-bar, .m-pop-h) {
   background: color-mix(in srgb, var(--chrome) 72%, transparent); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
   border-bottom: 1px solid var(--glass-hi); box-shadow: inset 0 -1px 0 color-mix(in srgb, #fff 6%, transparent);
 }
-html:root:root:root:not([data-theme="dark"]) :is(.top, .m-fs-bar, .m-pop-h) { background: color-mix(in srgb, var(--nx) 10%, color-mix(in srgb, #fff 62%, transparent)); }
+html:root:root:root:not([data-theme="dark"]) :is(.top, .m-pop-h) { background: color-mix(in srgb, var(--nx) 10%, color-mix(in srgb, #fff 62%, transparent)); }
 html:root:root:root :is(.m-me-sheet, .m-pop-sheet, .pt-pop) {
   background: linear-gradient(170deg, color-mix(in srgb, var(--nx) 9%, var(--chrome)), var(--chrome) 55%);
   border: 1px solid var(--glass-hi); box-shadow: inset 0 1px 0 var(--card-hi), 0 -18px 50px -20px var(--glow);
@@ -84,7 +87,7 @@ html:root:root:root:root:not([data-theme="dark"]) :is(.btn.ghost, .btn.alt, .ng-
 html:root:root:root:root:root .vc .vc-w, html:root:root:root:root:root .vc-w { color: var(--ink); }
 html:root:root:root:root:root .vc .vc-hl { color: var(--accent); }
 /* THANH ĐÁY (css/m-bar-bottom.css): kính theo persona — nền --chrome ~80% + blur thật + viền sáng --glass-hi; bóng dưới không còn (thanh nổi) */
-html:root:root:root:root:root .m-fs > .m-fs-bar { background: color-mix(in srgb, var(--chrome) 80%, transparent); box-shadow: 0 10px 28px -10px rgb(0 0 0 / .5), inset 0 0 0 1px var(--glass-hi); border-color: transparent; }
+html:root:root:root:root:root .m-fs > .m-fs-bar { background: var(--ctl-solid); box-shadow: 0 10px 28px -10px rgb(0 0 0 / .5), inset 0 0 0 1px var(--glass-hi); border-color: transparent; }
 /* SÁNG: mọi nút "điểm sáng" (🔊 thẻ từ, nút Tra, nút chính) = --accent đặc, icon/chữ trắng; gradient --nx→--cy chỉ ở tối. Chip/nhãn viền nhẹ ánh --nx (không viền nâu --nk) */
 html:root:root:root:root:root:root:not([data-theme="dark"]) :is(.vc-round.hear, .vs-go, .vc-head .hear) {
   background: var(--accent); background-image: none; color: var(--on-accent); box-shadow: 0 3px 8px -5px var(--glow);
