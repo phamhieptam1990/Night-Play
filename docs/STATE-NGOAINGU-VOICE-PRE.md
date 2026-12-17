@@ -1,7 +1,16 @@
 # Giọng thật sinh sẵn cho nút loa Ngoại Ngữ
 
-Trạng thái 2026-12-16: hạ tầng XONG. Giọng chốt: en af_sarah (mặc định, nữ) + am_michael (nam); vi Trúc Ly (mặc định) + Minh Quân; ja jf_alpha; ko KR. ĐANG SINH NỀN en P0 (af_sarah → am_michael) rồi ja P0 → ko P0, tuần tự, 2 luồng: hàng đợi `queue.sh` trong scratchpad của phiên (xem nhật ký queue.log); tốc độ thực ~13 clip/phút lúc máy tải cao (load 40), cần nhiều giờ. vi CHƯA sinh. Chưa đẩy R2.
-Chạy lại hàng đợi nếu bị dừng: lặp lệnh gen cho từng csv `landing/ngoaingu/audio/voice/danh-sach-<lang>-<voice>.csv` (bỏ qua tệp có sẵn) rồi voice-pre-index.js.
+Trạng thái 2026-12-17: giọng mặc định (en af_sarah, ja jf_alpha, ko KR) ĐÃ SINH XONG; ~26.800/27.023 mp3 ĐÃ ĐẨY R2, đang đẩy nốt ~200 tệp rồi mới đẩy 3 index (index lên thì clip bật ngay, không cần deploy lại). am_michael en: 4.617/6.617 từ vựng, sinh nền ĐANG TẠM DỪNG (chạy lại: `nohup scripts/ngoaingu/voice-pre-supervisor.sh > /dev/null 2>&1 & disown`). Bản deploy v2026.12.17-2 (sw v1005) đã lên. P1 chưa sinh. vi không sinh.
+
+## ĐỪNG viết lại: đẩy R2 và trạng thái (cập nhật 2026-12-17)
+- Lệnh đẩy R2 (trong repo): `scripts/ngoaingu/voice-pre-r2-push.sh [<ngôn-ngữ>/<thư-mục-giọng> ...]`. Mặc định (không tham số): `en/af-sarah ja/jf-alpha ko/kr`. Giọng khác: `en/am-michael` (đẩy cả mp3 lẫn `index.en.am-michael.json`). Luồng song song: biến `PARALLEL` (mặc định 14). Con đẩy 1 tệp: `scripts/ngoaingu/voice-pre-r2-put.sh <đường dẫn tương đối trong landing/ngoaingu/audio/voice/>`.
+- **Sau khi đẩy index mới: tăng `INDEX_VER` trong `landing/ngoaingu/js/learn/voice-pre-key.js` rồi deploy** (Cloudflare phục vụ index max-age 1 năm; trình duyệt gọi `index.<lang>.<giọng>.json?v=<INDEX_VER>`, sw.js khoá index gồm ?v; tên tệp trên R2 không đổi).
+- Chạy nền: `nohup scripts/ngoaingu/voice-pre-r2-push.sh > landing/ngoaingu/audio/voice/r2-upload.log 2>&1 & disown`.
+- Tệp trạng thái (đều trong .gitignore): `r2-done.txt` (đã đẩy, chạy lại bỏ qua), `r2-errors.log` (lỗi 4 lần thử), `r2-upload.log` (nhật ký). Index chỉ đẩy khi mọi mp3 của cặp đó đã có trong r2-done.txt.
+- Xem tiến độ: `grep -c . landing/ngoaingu/audio/voice/r2-done.txt`; `tail -n 5 landing/ngoaingu/audio/voice/r2-upload.log`; `pgrep -f voice-pre-r2-push`.
+- Chạy lại sau khi dừng/lỗi: chạy lại đúng lệnh trên; tệp đã đẩy tự bỏ qua. Dòng LỖI cũ trong r2-errors.log không chặn việc chạy lại.
+- Lưu ý: `r2-done.txt` trong repo bắt đầu trống. Danh sách đã đẩy của đợt 2026-12-17 nằm ở scratchpad (`done.txt`, chỉ đọc); muốn bỏ qua những tệp đó thì chép vào `r2-done.txt` trước khi chạy. `scripts/ngoaingu/voice-r2-upload.sh` là bản cũ (ghi sổ `.r2-done.txt`), dùng `voice-pre-r2-push.sh` thay cho nó.
+- Lệnh sinh giọng và supervisor: xem các mục Lệnh và Supervisor bên dưới.
 
 ## Thiết kế
 - Khoá: `<lang>/<voice-slug>/<hash16>.mp3`; hash16 = djb2 + fnv1a của `"<lang>|<norm(text)>"` (KHÔNG chứa giọng) → đổi/thêm giọng chỉ thêm thư mục, hash giữ nguyên. Một nguồn duy nhất: `landing/ngoaingu/js/learn/voice-pre-key.js` (UMD, dùng cho node + trình duyệt; cấu hình `DEFAULT_VOICE` cũng ở đây).
@@ -35,10 +44,10 @@ node scripts/ngoaingu/voice-pre-index.js
 node scripts/ngoaingu/test-voice-pre.js
 ```
 Thêm P1/P2: chạy lại `--csv --max-prio 1` (hoặc 2) rồi gen (không `--only` hoặc `--only P1`) + index. Thêm giọng mới: `--voice <tên>` ở cả hai bước → thư mục voice-slug mới; sau đó đổi `DEFAULT_VOICE`.
-Đẩy R2: bucket `nightplay-voice`, tiền tố `ngoaingu/`: `wrangler r2 object put nightplay-voice/ngoaingu/<đường dẫn> --file landing/ngoaingu/audio/voice/<đường dẫn> --content-type audio/mpeg --remote` (mẫu: scripts/learn/voice-r2-put.sh; index.json dùng application/json). Tôi chưa chạy (chưa có clip).
+Đẩy R2: bucket `nightplay-voice`, tiền tố `ngoaingu/`: `wrangler r2 object put nightplay-voice/ngoaingu/<đường dẫn> --file landing/ngoaingu/audio/voice/<đường dẫn> --content-type audio/mpeg --remote` (mẫu: scripts/learn/voice-r2-put.sh; index.json dùng application/json). [LỖI THỜI 2026-12-17: đã đẩy R2 bằng scripts/ngoaingu/voice-pre-r2-push.sh, xem mục ĐỪNG viết lại.]
 
 ## Việc còn lại
-- Chủ site chốt giọng (en/vi), rồi sinh en P0 → index → đẩy R2 → thử trên Chrome/Safari iPhone thật.
+- [CẬP NHẬT 2026-12-17: en/ja/ko P0 đã sinh và đẩy R2; còn lại: chờ 3 index lên, thử trên Chrome/Safari iPhone thật, am_michael và P1.]
 - Kiểm CORS/Cache-Control của voice.nightplay.vn cho đường `ngoaingu/` (index.json cần cache ngắn).
 - vi/ja/ko: chưa rõ nút loa có đọc phần Việt không; ja/ko chỉ khi cần. Câu có số/ký hiệu: kiểm phát âm một mẫu trước khi sinh P1.
 - Chưa có `voice-fix.json` (sửa phát âm) như Học Vui.

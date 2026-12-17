@@ -19,7 +19,7 @@ ok(K.file("en", "af_sarah", "cat") === "en/af-sarah/" + K.hash("en", "cat") + ".
 const files = ["cat", "Good morning!", "I like apples."], tok = files.map(t => K.token("en", t)).join("");
 const listeners = []; let played = [];
 class FakeAudio { constructor() { this.paused = true; } play() { played.push(this.src); this.paused = false; setTimeout(() => this.onplaying && this.onplaying(), 1); setTimeout(() => this.onended && this.onended(), 5); return Promise.resolve(); } pause() { this.paused = true; } }
-const g = { fetch: async u => /index\.en\.af-sarah\.json$/.test(u) ? { ok: true, json: async () => ({ v: 1, n: 3, h: tok }) } : { ok: false }, Audio: FakeAudio };
+const g = { fetch: async u => /index\.en\.af-sarah\.json\?v=/.test(u) ? { ok: true, json: async () => ({ v: 1, n: 3, h: tok }) } : { ok: false }, Audio: FakeAudio };
 let src = fs.readFileSync(J + "voice-pre.js", "utf8").replace(/^import .*$/m, "").replace(/^export (const|function) /gm, "$1 ").replace("const K = globalThis.VoicePreKey;", "const K = VoicePreKey;");
 const names = [...src.matchAll(/^(?:const|function) (setBase|setVoiceResolver|load|has|stop|play)\b/gm)].map(m => m[1]);
 const M = new Function("VoicePreKey", "fetch", "Audio", "window", src + "\nreturn {" + names.join(",") + "};")(K, g.fetch, g.Audio, undefined);

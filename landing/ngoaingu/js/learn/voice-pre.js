@@ -17,7 +17,7 @@ export function load(lang, voice) {
   const v = voiceOf(lang, voice), k = idKey(lang, v), c = idx.get(k);
   if (c instanceof Promise) return c;
   if (c instanceof Set) return Promise.resolve(c);
-  const p = fetch(base + K.indexName(lang, v)).then((r) => (r.ok ? r.json() : null)).then((j) => {
+  const p = fetch(base + K.indexUrl(lang, v)).then((r) => (r.ok ? r.json() : null)).then((j) => {
     const s = new Set();
     if (j && j.h) for (let i = 0; i + 8 <= j.h.length; i += 8) s.add(j.h.slice(i, i + 8));
     idx.set(k, s); return s;

@@ -41,3 +41,8 @@ landing/ngoaingu/audio/voice/supervisor.log
 landing/ngoaingu/audio/voice/danh-sach-*.csv
 landing/ngoaingu/audio/voice/index._test.*
 landing/ngoaingu/audio/voice/index.*.am-michael.json
+
+landing/ngoaingu/audio/voice/.r2-*.txt
+landing/ngoaingu/audio/voice/r2-done.txt
+landing/ngoaingu/audio/voice/r2-errors.log
+landing/ngoaingu/audio/voice/r2-upload.log
