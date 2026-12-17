@@ -1,5 +1,6 @@
 /* Ôn thẻ ghi nhớ: lật thẻ, "chưa nhớ"/"đã nhớ", thanh tiến độ, tổng kết cuối phiên. Lịch SRS (srs.js) lưu vào sổ từ nếu từ đã lưu. */
 import { bindSpeak } from "../ui/speak-btn.js";
+import { prefetchNext } from "../learn/speak-best.js";
 import * as NB from "./notebook.js";
 import { reading } from "./card.js";
 import { icon } from "../icons.js";
@@ -139,6 +140,7 @@ export function flash(root, words, ctx, onClose, opts) {
     snd.type = "button";
     snd.setAttribute("aria-label", t("v.hear"));
     bindSpeak(snd, e.w, e.lang);
+    for (const n of [deck[i + 1], deck[i + 2]]) if (n) prefetchNext(n.w, n.lang);   // tải trước clip giọng thật của 1–2 thẻ kế
     const no = el("button", "ng-btn", "✗ " + t("v.flNo")),
       yes = el("button", "ng-btn go");
     yes.append(icon("check", 24), el("span", "", t("v.flYes")));

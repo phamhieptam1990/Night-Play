@@ -1,4 +1,5 @@
 /* Bài từ vựng: thẻ từng từ (nghe, chạm lật nghĩa) rồi bài đố nhanh (từ -> nghĩa, nghe -> chọn từ). */
+import { prefetchNext } from "../learn/speak-best.js";
 import { el, speakBtn, shuffle, sayLine } from "./parts.js";
 import { info, itemSteps } from "./steps.js";
 import { loc } from "./data.js";
@@ -39,6 +40,7 @@ export function vocabSteps(L, ctx) {
     }
     face.append(front, backs);
     face.lang = lang;
+    for (const n of [ws[i + 1], ws[i + 2]]) if (n) prefetchNext(n.t, lang);   // tải trước clip giọng thật của 1–2 từ kế
     backs.lang = ui;
     let flipped = false;
     face.onclick = () => ((flipped = !flipped), face.classList.toggle("flipped", flipped));

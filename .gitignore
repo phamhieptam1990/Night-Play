@@ -31,3 +31,13 @@ shared/audio/voice/en/
 # video mạng xã hội dựng ra (lớn, sinh lại được)
 scripts/video/social/out/
 scripts/ngoaingu/.img-cache.json
+# mp3 giọng sinh sẵn Ngoại Ngữ (đẩy lên R2, không vào git); index.*.json + danh-sach-*.csv vẫn theo dõi
+landing/ngoaingu/audio/voice/en/
+landing/ngoaingu/audio/voice/vi/
+landing/ngoaingu/audio/voice/ja/
+landing/ngoaingu/audio/voice/ko/
+landing/ngoaingu/audio/voice/voice-pre-errors.log
+landing/ngoaingu/audio/voice/supervisor.log
+landing/ngoaingu/audio/voice/danh-sach-*.csv
+landing/ngoaingu/audio/voice/index._test.*
+landing/ngoaingu/audio/voice/index.*.am-michael.json

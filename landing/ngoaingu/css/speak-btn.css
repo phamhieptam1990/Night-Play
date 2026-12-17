@@ -29,3 +29,18 @@ html[data-ng-cb="1"] .spk-on.speaking:not(.spk-btn):not(.vc-round):not(.vc-tile)
   border-radius: 14px; background: var(--ink, #1b1740); color: var(--panel, #fff); font: 600 14px/1.4 var(--font, system-ui, sans-serif); text-align: center;
   opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
 .spk-toast.on { opacity: 1; transform: translate(-50%, 0); }
+/* LOADING (bấm xong, chờ clip giọng thật; chưa có tiếng): vòng cung quay quanh nút + loa mờ, đứng yên; aria-busy=true. Có tiếng (onstart) → .speaking.
+   Mù màu: loading = vòng cung HỞ quay (spinner), khác .speaking (viền nét đứt + ■) về hình. Giảm chuyển động: vòng thành nét chấm đứng yên nhấp nháy nhẹ. */
+.spk-btn.loading::after, .sa-hear.loading::after, .spk-on.loading:not(.spk-btn):not(.vc-tile)::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; box-sizing: border-box; pointer-events: none;
+  border: 3px solid color-mix(in srgb, var(--accent, #6d4dff) 22%, transparent); border-top-color: var(--accent, #6d4dff); border-right-color: var(--accent, #6d4dff);
+  animation: spk-spin .8s linear infinite; }
+.spk-btn.loading .ic, .spk-on.loading .ic, .sa-hear.loading .ic { opacity: .45; animation: none; }
+:root:root:root .spk-btn.loading { border-color: var(--accent, #6d4dff); }
+:root:root:root:root:root:root:root:root:root:root:root .vc-tile.spk-on.loading { outline: 2px dotted var(--accent, #6d4dff); outline-offset: -5px; animation: spk-blink 1s ease-in-out infinite alternate; }
+:root:root:root:root:root:root:root:root:root:root:root .vc-tile.spk-on.loading > .ic { opacity: .45; animation: none; }
+@keyframes spk-spin { to { transform: rotate(360deg); } }
+@keyframes spk-blink { from { opacity: 1; } to { opacity: .72; } }
+@media (prefers-reduced-motion: reduce) {
+  .spk-btn.loading::after, .sa-hear.loading::after, .spk-on.loading:not(.spk-btn):not(.vc-tile)::after { animation: spk-blink 1.2s ease-in-out infinite alternate; border: 3px dotted var(--accent, #6d4dff); }
+  .vc-tile.spk-on.loading { animation: none; }
+}

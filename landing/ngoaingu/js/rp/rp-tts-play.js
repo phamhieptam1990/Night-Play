@@ -29,7 +29,7 @@ export const voiceFor = (lang, persona) => {
 const one = () => mode() === "one";   // popup "Kiểu giọng" (rp-voice-mode.js): split | one | device
 const srvLang = (lang) => (lang === "en" && one() ? "vi" : lang);   // "một giọng" chỉ áp cho tiếng Anh (VieNeu đọc được Anh); Nhật/Hàn không có
 const srvVoice = (lang) => voiceFor(srvLang(lang));
-const SR = 24000, WAIT = 4500, MAX = 48, MINBUF = 1.0;   // MINBUF: giây âm thanh phải có sẵn mới bắt đầu phát (máy chủ chỉ nhanh ~1,5× thời gian thực → phát ngay mẩu đầu thì mẩu sau tới trễ, giọng giật)
+const SR = 24000, WAIT = 4500, MAX = 48, MINBUF = 1.0, MINBUF_SHORT = 0.4;   // MINBUF: giây âm thanh phải có sẵn mới bắt đầu phát (máy chủ chỉ nhanh ~1,5× thời gian thực → phát ngay mẩu đầu thì mẩu sau tới trễ, giọng giật)
 const MAXP = 2, FL_WAIT = 1200, RESUME_WAIT = 800, SLOT_MAX = 20000;   // SLOT_MAX: stream treo quá lâu thì trả suất tải cho câu khác
 let avail = null, off = 0, fails = 0, gen = 0, cur = null, ctx = null, fcur = null, fgen = 0, fl = 0, flW = [];   // fcur/fgen/fl/flW: kênh câu đệm
 let active = 0, waitQ = [];   // hàng đợi tải
@@ -206,7 +206,7 @@ function play(text, lang, o) {
     if (!started && !force && !c.done) {   // đệm trước: chưa đủ MINBUF giây thì đợi thêm mẩu (hết WAIT thì force phát luôn)
       let n = 0;
       for (let i = idx; i < c.bufs.length; i++) n += c.bufs[i].length;
-      if (n / SR / rate < MINBUF) return;
+      if (n / SR / rate < (text.length <= 40 ? MINBUF_SHORT : MINBUF)) return;   // clip ngắn: đệm ít để phát sớm
     }
     while (idx < c.bufs.length) {
       const f = c.bufs[idx++], b = a.createBuffer(1, f.length, SR);

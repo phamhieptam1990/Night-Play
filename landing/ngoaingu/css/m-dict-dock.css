@@ -80,7 +80,7 @@
   .m-dk-acts :where(button) { all: unset; box-sizing: border-box; cursor: pointer; display: grid; place-items: center; }
   .m-dk-acts :where(button):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .m-dk-acts { gap: 10px; min-height: 52px; max-height: 56px; }
-  .m-dk-hear { order: 1; flex: none; width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, var(--nx, var(--accent)), var(--cy, var(--accent)));
+  .m-dk-hear { position: relative; order: 1; flex: none; width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, var(--nx, var(--accent)), var(--cy, var(--accent)));
     box-shadow: 0 0 14px -2px var(--glow, var(--accent)); }
   .m-dk-hear .ic { width: 26px; height: 26px; filter: none; color: var(--on-hear, #0b0d1a); opacity: 1; }
   .m-dk-save { order: 2; flex: none; width: 44px; height: 44px; border-radius: 50%; color: var(--ink); background: var(--glass, var(--panel)); border: 1px solid var(--glass-hi, var(--line)); }

@@ -1,5 +1,5 @@
 /* Nút loa DÙNG CHUNG: speakBtn(text, lang, opts) tạo nút; bindSpeak(btn, getText, lang, opts) gắn vào nút có sẵn (giữ nguyên giao diện nút). Kiểu: css/speak-btn.css (tự nạp).
-   Bấm → đọc bằng speakBest (giọng thật nếu có, không thì giọng máy); trong lúc đọc nút có .speaking + aria-pressed/aria-busy = true; bấm lại = dừng;
+   Bấm → .speaking ngay; nếu phải chờ clip máy chủ >250 ms thì .loading (spinner) tới khi có tiếng → .speaking; đọc bằng speakBest (giọng thật nếu có, không thì giọng máy); trong lúc đọc nút có .speaking + aria-pressed/aria-busy = true; bấm lại = dừng;
    bấm nút khác thì nút trước tắt ngay. opts: size "sm"(32)|"md"(44)|"lg"(56), rate, label, cls, onNoVoice(btn) (mặc định báo "chưa có giọng" bằng thông báo nổi chung),
    onstart, onend. Trả về nút (speakBtn) / bỏ gắn (bindSpeak). */
 import { icon } from "../icons.js";
@@ -15,7 +15,7 @@ const T = () => (en() ? { play: "Listen", stop: "Stop listening", none: "This de
 const SIZE = { sm: 32, md: 44, lg: 56 }, ICON = { sm: 18, md: 24, lg: 30 };
 let cur = null, toast = null, toastT = 0;
 function off(b) {
-  b.classList.remove("speaking"); b.setAttribute("aria-pressed", "false"); b.removeAttribute("aria-busy");
+  clearTimeout(b._spkT); if (b._spkPos) { b.style.position = ""; b._spkPos = 0; } b.classList.remove("speaking", "loading"); b.setAttribute("aria-pressed", "false"); b.removeAttribute("aria-busy");
   if (b._spkLabel) b.setAttribute("aria-label", b._spkLabel);
   if (cur === b) cur = null;
 }
@@ -28,10 +28,22 @@ export function noVoiceNote(msg) {
 function press(btn, text, lang, o) {
   if (cur === btn) { stopSpeak(); off(btn); return true; }   // bấm lại = dừng
   if (cur) off(cur);
-  btn.classList.add("speaking"); btn.setAttribute("aria-pressed", "true"); btn.setAttribute("aria-busy", "true"); cur = btn;
+  /* bấm → .speaking NGAY (cùng frame, mọi đường); chỉ khi speakBest báo CHỜ clip (onloading) mà sau 250 ms vẫn chưa có tiếng → đổi sang .loading (spinner), onstart → .speaking; 6 s không onstart vẫn .speaking */
+  let started = false, wT = 0;
+  const live = () => cur === btn, go = () => { if (!live()) return; started = true; clearTimeout(btn._spkT); clearTimeout(wT); btn.classList.remove("loading"); btn.removeAttribute("aria-busy"); btn.classList.add("speaking"); btn.setAttribute("aria-pressed", "true"); };
+  btn.classList.remove("loading"); cur = btn; started = false; go(); started = false;
+  const wait = () => {
+    clearTimeout(wT);
+    wT = setTimeout(() => {
+      if (!live() || started) return;
+      if (getComputedStyle(btn).position === "static") { btn.style.position = "relative"; btn._spkPos = 1; }   // vòng quay ::after cần nút làm gốc toạ độ
+      btn.classList.remove("speaking"); btn.classList.add("loading"); btn.setAttribute("aria-pressed", "false"); btn.setAttribute("aria-busy", "true");
+    }, 250);
+  };
+  btn._spkT = setTimeout(go, 6000);
   if (btn._spkLabel) btn.setAttribute("aria-label", T().stop);
-  const miss = () => { off(btn); o.onNoVoice ? o.onNoVoice(btn) : noVoiceNote(); };
-  const ok = speakBest(text, lang, { rate: o.rate, onstart: o.onstart, onNoVoice: miss, onend: () => { if (cur === btn) off(btn); o.onend && o.onend(); } });
+  const miss = () => { clearTimeout(wT); off(btn); o.onNoVoice ? o.onNoVoice(btn) : noVoiceNote(); };
+  const ok = speakBest(text, lang, { rate: o.rate, onstart: () => { go(); o.onstart && o.onstart(); }, onloading: wait, onNoVoice: miss, onend: () => { clearTimeout(wT); if (cur === btn) off(btn); o.onend && o.onend(); } });
   if (!ok) miss();
   return ok;
 }
@@ -43,7 +55,7 @@ export function bindSpeak(btn, getText, lang, opts) {
   if (!btn.hasAttribute("aria-pressed")) btn.setAttribute("aria-pressed", "false");
   btn.classList.add("spk-on");   // nút có sẵn gắn bằng bindSpeak: css/speak-btn.css tô trạng thái .speaking chung (vòng sáng + loa nhấp nháy)
   btn.addEventListener("click", h);
-  warmup();
+  warmup(typeof lang === "string" ? lang : undefined);
   return () => { btn.removeEventListener("click", h); if (cur === btn) { stopSpeak(); off(btn); } };
 }
 export function speakBtn(text, lang, opts) {

@@ -32,7 +32,8 @@ export function slideActs(host, track, cur, t) {
     const on = !!s && s.getAttribute("aria-pressed") === "true";
     if (want !== on) { want = on; save.replaceChildren(icon(on ? "heart" : "heart-off", 24)); save.setAttribute("aria-pressed", on); save.classList.toggle("on", on); }
     const sp = !!h && h.classList.contains("speaking");
-    hear.classList.toggle("speaking", sp); hear.setAttribute("aria-pressed", sp); hear.toggleAttribute("aria-busy", sp);
+    const ld = !!h && h.classList.contains("loading");   // đang chờ clip giọng thật: phản chiếu spinner
+    hear.classList.toggle("speaking", sp); hear.classList.toggle("loading", ld); hear.setAttribute("aria-pressed", sp); hear.toggleAttribute("aria-busy", sp || ld);
     more.hidden = !c.querySelector(".vc-round.vc-menu:not([hidden])");
   }
   sync();

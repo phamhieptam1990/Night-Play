@@ -9,7 +9,7 @@
   :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view .vs-sbar .sa-b { all: unset; box-sizing: border-box; cursor: pointer; flex: none; display: grid; place-items: center; border-radius: 50%; color: var(--ink); }
   :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view .vs-sbar .sa-b[hidden] { display: none; }
   :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view .vs-sbar .sa-b:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view .vs-sbar .sa-hear { order: 1; width: 52px; height: 52px; background: linear-gradient(135deg, var(--nx, var(--accent)), var(--cy, var(--accent))); box-shadow: 0 0 14px -2px var(--glow, var(--accent)); }
+  :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view .vs-sbar .sa-hear { position: relative; order: 1; width: 52px; height: 52px; background: linear-gradient(135deg, var(--nx, var(--accent)), var(--cy, var(--accent))); box-shadow: 0 0 14px -2px var(--glow, var(--accent)); }
   :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view .vs-sbar .sa-hear .ic { width: 26px; height: 26px; filter: none; color: var(--on-hear, #0b0d1a); opacity: 1; }
   :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view .vs-sbar :is(.sa-save, .sa-more) { order: 2; width: 44px; height: 44px; background: var(--glass, var(--panel)); border: 1px solid var(--glass-hi, var(--line)); }
   :root:root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view .vs-sbar .sa-save .ic { width: 24px; height: 24px; }

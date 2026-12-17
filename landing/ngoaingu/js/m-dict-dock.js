@@ -89,7 +89,8 @@ export function makeDock(o) {
   hear.classList.add("spk-on");   /* phản chiếu trạng thái đang đọc của nút loa trên thẻ (kiểu chung css/speak-btn.css) */
   const mirror = () => {
     const h = cur() && cur().querySelector(".vc-round.hear"), sp = !!h && h.classList.contains("speaking");
-    if (hear.classList.contains("speaking") !== sp) { hear.classList.toggle("speaking", sp); hear.setAttribute("aria-pressed", String(sp)); hear.toggleAttribute("aria-busy", sp); }
+    const ld = !!h && h.classList.contains("loading");   // đang chờ clip giọng thật: phản chiếu spinner
+    if (hear.classList.contains("speaking") !== sp || hear.classList.contains("loading") !== ld) { hear.classList.toggle("speaking", sp); hear.classList.toggle("loading", ld); hear.setAttribute("aria-pressed", String(sp)); hear.toggleAttribute("aria-busy", sp || ld); }
   };
   new MutationObserver(mirror).observe(view, { subtree: true, attributes: true, attributeFilter: ["class"] });
   function sync() {
