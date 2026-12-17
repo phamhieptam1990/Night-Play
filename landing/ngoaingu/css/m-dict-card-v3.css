@@ -67,6 +67,8 @@
   :root:root:root:root:root:root .m-fs .vs-view .vs-grid > .vc .vc-head .vc-w { font-size: clamp(26px, 8.6vw, 32px); }
   :root:root:root:root:root:root .m-fs .vs-view .vs-grid > .vc .vc-head .vc-round.hear { width: 44px; height: 44px; }
   :root:root:root:root:root:root .m-fs .vs-view .vs-grid > .vc .vc-head .vc-round.hear .ic { width: 22px; height: 22px; }
+  /* danh sách (không phải từ điển): ♡ và ⋯ cùng cỡ 44px với 🔊 để cả hàng nút đều nhau */
+  :root:root:root:root:root:root:root:root:root:root:root:root .m-fs .vs-view:not(.m-dict-view) .vs-grid > .vc .vc-head :is(.vc-round.save, .vc-round.vc-menu) { width: 44px; height: 44px; min-height: 44px; }
   :root:root:root:root:root:root .m-fs .vs-view .vs-grid > .vc :is(.vc-def, .vc-gl, .vc-defmore) { display: none; }
   :root:root:root:root:root:root .m-fs .vs-view .vs-slide .vc .vc-head .vc-round.hear { background: linear-gradient(135deg, var(--nx, var(--accent)), var(--cy, var(--accent)));
     box-shadow: 0 0 20px -2px var(--glow, var(--accent)); border: 0; }

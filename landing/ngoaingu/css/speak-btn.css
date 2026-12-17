@@ -18,6 +18,11 @@ html[data-theme="dark"] :is(.spk-btn, .vc-round.hear, .m-dk-hear, .sa-hear, .spk
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root :is(.spk-btn, .vc-round.hear, .m-dk-hear, .sa-hear):is(.speaking, .loading, .speaking:hover, .loading:hover) { background: var(--spk-on-bg); background-image: none; border-color: var(--spk-ring); color: var(--spk-on-ink); }
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root :is(.spk-btn, .vc-round.hear, .m-dk-hear, .sa-hear):is(.speaking, .loading) .ic { filter: none; color: var(--spk-on-ink); opacity: 1; }
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root :is(.spk-btn, .vc-round.hear, .m-dk-hear, .sa-hear).loading .ic { opacity: .85; }
+/* LOA LÚC NGHỈ (mobile: slide .sa-hear, dock .m-dk-hear, thẻ list/từ điển .m-fs .vc-round.hear): CÙNG kiểu nút tim/⋯ cùng hàng (nền đặc --ctl-solid + kính, viền --glass-hi, 44px); chỉ icon tô accent (--spk-idle-ic) làm dấu nhận diện. Đang đọc/tải: luật .speaking/.loading ở trên. */
+:is(.sa-hear, .m-dk-hear, .m-fs .vc-round.hear) { --spk-idle-ic: color-mix(in srgb, var(--accent, #6d4dff) 62%, #000); }
+html[data-theme="dark"] :is(.sa-hear, .m-dk-hear, .m-fs .vc-round.hear) { --spk-idle-ic: color-mix(in srgb, var(--accent, #6d4dff) 55%, #fff); }
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root :is(.sa-hear, .m-dk-hear, .m-fs .vc-round.hear):not(.speaking, .loading) { background: linear-gradient(var(--glass, transparent), var(--glass, transparent)), var(--ctl-solid); background-image: linear-gradient(var(--glass, transparent), var(--glass, transparent)); background-color: var(--ctl-solid); border: 1px solid var(--glass-hi, var(--line)); box-shadow: none; color: var(--spk-idle-ic); }
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root :is(.sa-hear, .m-dk-hear, .m-fs .vc-round.hear):not(.speaking, .loading) .ic { filter: none; color: var(--spk-idle-ic); opacity: 1; }
 .spk-btn.speaking .ic { animation: spk-pulse .7s ease-in-out infinite alternate; }
 @keyframes spk-pulse { from { transform: scale(1); } to { transform: scale(1.18); } }
 html[data-ng-cb="1"] .spk-btn.speaking { border-style: dashed; border-width: 2px; }
