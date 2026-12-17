@@ -17,3 +17,19 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root :is(.
 }
 /* Tra ngữ pháp: ô tìm + chip cấp (chưa chọn) */
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root :is(.gl-find, .vcf-find, #certCode, .gl-lvls .vt-tab:not(.on)) { background: var(--glass); background-color: var(--glass); border-color: var(--glass-hi); box-shadow: inset 0 1px 0 var(--card-hi); }
+/* TƯƠNG PHẢN thành phần nhẹ (Chủ/Tình huống, iPad + desktop): nút "Học cùng AI" nền đặc (không gradient teal→nâu), sao chưa đạt + thanh tiến độ có viền ≥3:1, tab ngôn ngữ chưa chọn dùng --ink. */
+html:root:root:root:root:root:root:root:root:not([data-theme="dark"]) :is(.top .tools .btn.sm, .ng-lang .btn.sm, .btn.big) {
+  background-image: none; background-color: color-mix(in srgb, var(--accent) 86%, #000); color: var(--on-accent, #fff); border-color: transparent;
+}
+html:root:root:root:root:root:root:root:root:not([data-theme="dark"]) :is(.top .tools .btn.sm, .ng-lang .btn.sm, .btn.big):hover { background-position: 0 0; }
+html:root:root:root:root:root:root:root:root:not([data-theme="dark"]) .ng-stars img[src*="star-off"] { opacity: 1; filter: brightness(.5) contrast(1.2); }
+html:root:root:root:root:root:root:root:root[data-theme="dark"] .ng-stars img[src*="star-off"] { opacity: .8; }
+/* thanh tiến độ 3D mềm: rãnh lõm (bóng tối trên + sáng dưới + viền ≥3:1), phần đầy nổi gradient --accent + bóng bề mặt */
+html:root:root:root:root:root:root:root:root .ng-cbar { height: 8px; border-radius: 99px; background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+  box-shadow: inset 0 0 0 1px var(--bar-rim, rgba(70,105,125,.55)), inset 0 2px 3px rgba(0,0,0,.18), inset 0 -1px 0 rgba(255,255,255,.35); }
+html:root:root:root:root:root:root:root:root[data-theme="dark"] .ng-cbar { --bar-rim: rgba(255,255,255,.42); }
+html:root:root:root:root:root:root:root:root .ng-cbar i { border-radius: 99px; background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 72%, #fff) 0%, var(--accent) 45%, color-mix(in srgb, var(--accent) 72%, #000) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 1px 3px color-mix(in srgb, var(--accent) 55%, rgba(0,0,0,.5)); }
+html:root:root:root:root:root:root:root:root:not([data-theme="dark"]) .ng-cbar i { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 80%, #fff) 0%, var(--accent) 40%, color-mix(in srgb, var(--accent) 70%, #000) 100%); }
+html:root:root:root:root:root:root:root:root .ng-chip.ok .ng-cbar i { background: linear-gradient(180deg, color-mix(in srgb, var(--ok) 75%, #fff), var(--ok) 45%, color-mix(in srgb, var(--ok) 72%, #000)); }
+html:root:root:root:root:root:root:root:root .ng-tab:not(.on) { color: var(--ink); opacity: 1; }

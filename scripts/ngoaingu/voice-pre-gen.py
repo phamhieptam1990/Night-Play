@@ -30,6 +30,7 @@ def mp3(a, sr):
     return bytes(e.encode((a * 32767).astype(np.int16).tobytes()) + e.flush())
 
 class Perm(Exception): pass
+class Skip(Exception): pass
 HEALTH = URL.rsplit("/", 1)[0] + "/health"
 def wait_health(maxs=600):
     t = time.time()
@@ -41,7 +42,12 @@ def wait_health(maxs=600):
         time.sleep(5)
     return False
 BACKOFF = [5, 15, 45, 120, 120, 120, 120, 120, 120, 120]
+def healthy():
+    try:
+        with urllib.request.urlopen(HEALTH, timeout=5) as r: return r.status == 200
+    except Exception: return False
 def synth(text, lang, voice):
+    bad = 0
     for i in range(len(BACKOFF) + 1):
         try: return synth1(text, lang, voice)
         except Perm: raise
@@ -50,6 +56,11 @@ def synth(text, lang, voice):
             err = e
         except Exception as e: err = e   # refused, timeout, reset, 5xx
         if i == len(BACKOFF): raise err
+        m = str(err).lower()
+        if ("closed connection" in m or "reset" in m) and "refused" not in m and healthy():
+            bad += 1   # lỗi riêng của clip (server vẫn sống): thử lại tối đa 2 lần rồi bỏ qua vĩnh viễn
+            if bad > 2: raise Skip(str(err))
+            time.sleep(2); continue
         time.sleep(BACKOFF[i]); wait_health()
 def synth1(text, lang, voice):
     body = json.dumps({"text": text, "lang": lang, "voice": voice}).encode()
@@ -60,8 +71,11 @@ def synth1(text, lang, voice):
     if len(a) < 100: raise Perm("âm thanh rỗng")
     return (a if a.ndim == 1 else a.mean(axis=1)), sr
 
+SKIPF = os.path.join(OUT, "voice-pre-skip.txt")
+SKIPSET = set(l.strip() for l in open(SKIPF, encoding="utf8")) if os.path.exists(SKIPF) else set()
 rows = []
 for p in paths: rows += list(csv.DictReader(open(p, encoding="utf8")))
+rows = [r for r in rows if r["tep"] not in SKIPSET]
 if ONLY: rows = [r for r in rows if int(r["prio"]) <= PRIO[ONLY]]
 if "--missing" in A:
     print(len([r for r in rows if not os.path.exists(os.path.join(OUT, r["tep"]))])); sys.exit(0)
@@ -74,6 +88,7 @@ def one(r):
         a, sr = synth(r["cau"], r["ngon_ngu"], r["giong"]); b = mp3(tidy(a, sr), sr)
         out = os.path.join(OUT, r["tep"]); os.makedirs(os.path.dirname(out), exist_ok=True); open(out + ".part", "wb").write(b); os.replace(out + ".part", out); return len(b)
     except Exception as e:
+        if isinstance(e, Skip): open(SKIPF, "a", encoding="utf8").write(r["tep"] + "\n")
         errs.write("%s\t%s\t%r\t%s\n" % (r["ngon_ngu"], r["tep"], r["cau"][:60], e)); errs.flush(); return -1
 if todo: wait_health()
 t0 = time.time()

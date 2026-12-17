@@ -17,6 +17,7 @@ log() { echo "$(date '+%F %T') $*" >> "$LOG"; }
 health_wait() { # đợi /health 200 tối đa 10 phút
   for _ in $(seq 120); do [ "$(curl -s -m5 -o /dev/null -w '%{http_code}' "$HEALTH")" = 200 ] && return 0; sleep 5; done; return 1; }
 missing() { total=0; for c in $STEPS; do n=$($PY scripts/ngoaingu/voice-pre-gen.py $V/danh-sach-$c.csv --missing 2>/dev/null); total=$((total + ${n:-0})); done; echo $total; }
+SKIPN() { [ -f $V/voice-pre-skip.txt ] && sort -u $V/voice-pre-skip.txt | wc -l | tr -d " " || echo 0; }
 log "== supervisor bắt đầu pid $$"
 find $V -name '*.part' -delete; find $V -name '*.mp3' -size 0 -delete
 for r in $(seq $MAX_ROUNDS); do
@@ -29,7 +30,7 @@ for r in $(seq $MAX_ROUNDS); do
     $NODE scripts/ngoaingu/voice-pre-index.js > /dev/null 2>&1
   done
   m=$(missing); log "vòng $r xong · còn thiếu thật $m"
-  if [ "$m" = 0 ]; then log "DONE"; exit 0; fi
+  if [ "$m" = 0 ]; then log "DONE (bỏ qua $(SKIPN) clip lỗi riêng)"; exit 0; fi
   sleep $WAIT
 done
 m=$(missing); log "DONE_PARTIAL $m"

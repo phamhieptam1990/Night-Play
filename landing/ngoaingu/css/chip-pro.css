@@ -34,3 +34,6 @@
   :root:root .ng-chip { padding: 12px; gap: 10px; min-height: 84px; }
   :root:root .ng-chip .ng-ci { padding: 6px; width: 34px; height: 34px; }
 }
+/* canh GIỮA dọc: icon + khối chữ cùng một hàng lưới, không có hàng phụ/khoảng gap dồn nội dung lên trên */
+:root:root:root:root .ng-chip { grid-template-rows: minmax(0, auto); grid-auto-rows: 0; row-gap: 0; align-content: center; align-items: center; }
+:root:root:root:root .ng-chip > .ng-ci, :root:root:root:root .ng-chip > .ng-ct { grid-row: 1; align-self: center; margin-block: 0; }
