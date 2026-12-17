@@ -47,3 +47,5 @@
   :root:root .cl-row:not(.open) .cl-chev { display: none; }
   :root:root .cl-txt .cl-w { white-space: normal; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 }
+/* cỡ chữ 100%: m-vocab.css đặt .m-fs-body:has(.vt-bar) overflow hidden (chỉ font-size-layers.css mở lại cho 115–150%) → Chỉ từ không cuộn được. Luôn cho thân màn cuộn khi có danh sách. */
+@media (max-width: 600px) { :root:root:root:root:root:root:root:root:root .m-fs-body:has(.vs-grid.cl-list) { overflow-x: clip; overflow-y: auto; } }
