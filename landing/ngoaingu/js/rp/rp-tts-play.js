@@ -12,7 +12,8 @@ import { getPersona } from "./rp-persona.js";
 import { chosen, chosenDevice } from "./rp-voice-pick.js";
 import { mode } from "./rp-voice-mode.js";
 import { voiceSegs } from "./rp-tags.js";
-import { segments } from "./rp-lang-seg.js";   // bé tự chọn giọng (ưu tiên hơn giọng gán theo linh vật)
+import { segments } from "./rp-lang-seg.js";
+import { restAfter, expectSec } from "../learn/speak-split.js";   // bé tự chọn giọng (ưu tiên hơn giọng gán theo linh vật)
 
 /* giọng theo tính cách (bảng giọng đã duyệt: docs/PLAN-NGOAINGU-TTS-GIONG-THAT.md mục 2); tiếng Việt: nữ Trúc Ly, nam theo VI_MALE */
 const EN = { buddy: "af_heart", "cafe-order": "af_bella", "new-friend": "am_fenrir", "lost-toy": "af_sarah", "shop-clothes": "bf_alice", "ask-way": "am_adam", "pet-shop": "am_liam", "school-lunch": "af_sarah", "rainy-day": "am_liam" };
@@ -30,6 +31,7 @@ const one = () => mode() === "one";   // popup "Kiểu giọng" (rp-voice-mode.j
 const srvLang = (lang) => (lang === "en" && one() ? "vi" : lang);   // "một giọng" chỉ áp cho tiếng Anh (VieNeu đọc được Anh); Nhật/Hàn không có
 const srvVoice = (lang) => voiceFor(srvLang(lang));
 const SR = 24000, WAIT = 4500, MAX = 48, MINBUF = 1.0, MINBUF_SHORT = 0.4;   // MINBUF: giây âm thanh phải có sẵn mới bắt đầu phát (máy chủ chỉ nhanh ~1,5× thời gian thực → phát ngay mẩu đầu thì mẩu sau tới trễ, giọng giật)
+const STALL = 5000, TRUNC = 0.45;   // STALL: đã phát hết mẩu có mà máy chủ im quá STALL ms → đọc nốt phần còn lại bằng giọng máy; TRUNC: stream đóng sớm với <45% thời lượng dự kiến = bị cắt
 const MAXP = 2, FL_WAIT = 1200, RESUME_WAIT = 800, SLOT_MAX = 20000;   // SLOT_MAX: stream treo quá lâu thì trả suất tải cho câu khác
 let avail = null, off = 0, fails = 0, gen = 0, cur = null, ctx = null, fcur = null, fgen = 0, fl = 0, flW = [];   // fcur/fgen/fl/flW: kênh câu đệm
 let active = 0, waitQ = [];   // hàng đợi tải
@@ -104,6 +106,7 @@ function clip(text, lang, keep, warmed) {
     c.warm = !!warmed;
     c.keep = !!keep;   // keep: câu đệm/đáp án dự kiến → KHÔNG bị huỷ khi dừng lượt
     cache.set(key, c);
+    c.key = key;
     const mine = c;
     c.go = () => status().then((ok) => (mine.done ? 0 : ok ? streamBinary("tts", { text, lang: srvLang(lang), voice: srvVoice(lang) }, { signal: mine.ctl.signal, onChunk: (u) => mine.push(u) }).then(() => (fails = 0, mine.finish(false))) : mine.finish(true)))
       .catch(() => { if (!mine.ctl.signal.aborted) bad(); mine.finish(true); });
@@ -196,12 +199,32 @@ function play(text, lang, o) {
   if (o.filler) { if (fcur) { fcur(); fcur = null; } } else if (cur) { cur(); cur = null; }   // như cancel() của giọng máy: câu mới cắt câu/đệm đang phát (không chồng tiếng)
   const my = o.filler ? fgen : ++gen, live = () => my === (o.filler ? fgen : gen), c = clip(text, lang), rate = Math.max(0.5, Math.min(1.5, o.rate || 1));
   let mode = "wait", done = false, idx = 0, at = 0, started = false, force = false, srcs = [];
-  const fin = () => { if (!done) { done = true; c.subs.delete(sched); o.onend && o.onend(); } };
+  let stallT = 0;
+  const fin = () => { if (!done) { done = true; clearTimeout(stallT); c.subs.delete(sched); o.onend && o.onend(); } };
+  /* giọng thật dừng GIỮA CHỪNG (máy chủ treo / stream đóng sớm): bỏ clip hỏng khỏi cache (lần bấm sau tải lại) và chỉ đọc PHẦN CHƯA ĐỌC bằng giọng máy, không đọc lại từ đầu, không im */
+  const rest = () => {
+    if (mode === "fb" || done) return;
+    mode = "fb"; clearTimeout(stallT); c.subs.delete(sched); c.abort(); if (cache.get(c.key) === c) cache.delete(c.key);
+    const sec = c.bufs.reduce((n, f) => n + f.length, 0) / SR, r = restAfter(text, sec);
+    srcs.forEach((x) => { x.onended = null; });   // âm đã xếp lịch cứ phát nốt; giọng máy nối sau khi chúng hết
+    const go = () => { if (!live()) return; if (!r || !Speech.speak(r, lang, { ...o, onstart: undefined })) fin(); };
+    const left = Math.max(0, (at - audio().currentTime) * 1000);
+    setTimeout(go, left + 80);
+  };
   const fall = () => { if (mode === "fb") return; mode = "fb"; c.subs.delete(sched); stopSrc(); if (!Speech.speak(text, lang, o)) fin(); };
   const stopSrc = () => { srcs.forEach((s) => { try { s.onended = null; s.stop(); } catch (e) {} }); srcs = []; };
-  const check = () => { if (c.done && idx >= c.bufs.length && !srcs.length) (c.err && !started ? fall() : fin()); };
+  const check = () => {
+    if (mode === "fb") return;
+    if (c.done && idx >= c.bufs.length && !srcs.length) {
+      if (c.err && !started) return fall();
+      const got = c.bufs.reduce((n, f) => n + f.length, 0) / SR;
+      return started && text.length >= 50 && got < TRUNC * expectSec(text) ? rest() : fin();   // stream đóng "bình thường" nhưng thiếu quá nhiều → bị cắt
+    }
+    if (started && !c.done && !srcs.length && !stallT) stallT = setTimeout(rest, STALL);
+  };
   function sched() {
     if (!live() || mode === "fb") return;
+    clearTimeout(stallT); stallT = 0;
     const a = audio();
     if (!started && !force && !c.done) {   // đệm trước: chưa đủ MINBUF giây thì đợi thêm mẩu (hết WAIT thì force phát luôn)
       let n = 0;
@@ -226,7 +249,7 @@ function play(text, lang, o) {
   }
   const wait = setTimeout(() => { if (mode !== "wait" || started) return; if (c.bufs.length) { force = true; sched(); } else { bad(); c.abort(); fall(); } }, WAIT);
   let guard = 0;
-  const mine = () => { clearTimeout(wait); clearTimeout(guard); c.subs.delete(sched); stopSrc(); mode = "fb"; };
+  const mine = () => { clearTimeout(wait); clearTimeout(guard); clearTimeout(stallT); c.subs.delete(sched); stopSrc(); mode = "fb"; };
   if (o.filler) fcur = mine; else cur = mine;
   try {
     const a = audio(), bad_ = () => live() && !started && mode !== "fb" && a.state !== "running" && (clearTimeout(guard), fall());

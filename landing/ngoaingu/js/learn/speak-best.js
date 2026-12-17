@@ -9,7 +9,8 @@
    Không prefetch hàng loạt: chỉ clip của câu đang bấm (+ prefetchNext cho 1–2 mục kế tiếp nếu nơi gọi muốn).
    stopSpeak() dừng cả giọng thật lẫn giọng máy. */
 import * as Speech from "./speech.js";
-const KEY = "ng-real-voice", MAXLEN = 280, WAIT = 1200, WAIT_SHORT = 2000, SHORT = 40, TTL = 60000, POLL = 40;
+import { group } from "./speak-split.js";
+const KEY = "ng-real-voice", MAXLEN = 280, MACH = 150, WAIT = 1200, WAIT_SHORT = 2000, SHORT = 40, TTL = 60000, POLL = 40;
 export const realOn = () => { try { return localStorage.getItem(KEY) !== "0"; } catch (e) { return true; } };
 const dv = (lang) => { try { return localStorage.getItem("ng-rp-dv-" + lang) || ""; } catch (e) { return ""; } };   // giọng máy người học chọn riêng (rp-voice-pick.js)
 let T = null, tp = null, gen = 0, P = null, pp = null;
@@ -37,12 +38,34 @@ export function prefetchNext(text, lang) {
 }
 export const genNow = () => gen;   // số lần đã ra lệnh đọc: nơi gọi dùng để biết chuỗi onend của mình đã bị lệnh khác cắt (bấm nút loa khác)
 /* opts.machine = true: ép giọng máy (đổi tốc độ ≠ chuẩn hoặc đổi cao độ theo người nói: giọng thật chỉ đổi tốc độ bằng playbackRate nên méo tiếng) */
+/* Một lệnh bấm = tối đa MỘT nguồn phát: onstart/onend chỉ bắn một lần cho mỗi lệnh; đoạn dài (> MAXLEN) tách theo câu, đọc nối tiếp từng nhóm câu (mỗi nhóm một clip giọng thật hoặc giọng máy);
+   onend của nhóm này mới đọc nhóm kế, và dừng ngay nếu đã có lệnh khác / stopSpeak (gen đổi). */
 export function speakBest(text, lang, opts) {
   const o = opts || {}, my = ++gen;
+  let st0 = false, en0 = false;
+  const once = { ...o, onstart: () => { if (!st0) { st0 = true; o.onstart && o.onstart(); } }, onend: () => { if (!en0) { en0 = true; o.onend && o.onend(); } } };
+  const parts = text && text.length > MAXLEN ? group(text, MAXLEN) : [text];
+  if (parts.length < 2) return run(text, lang, once, my);
+  const next = (i) => {
+    const last = i === parts.length - 1;
+    return run(parts[i], lang, { ...once, onend: () => (last || my !== gen ? once.onend() : next(i + 1) || once.onend()), onstart: i ? undefined : once.onstart }, my);
+  };
+  return next(0);
+}
+function run(text, lang, o, my) {
   if (P) { try { P.stop(); } catch (e) {} }
   if (T) { try { T.stop(); } catch (e) {} }
   try { speechSynthesis.cancel(); } catch (e) {}
-  const dev = () => Speech.speak(text, lang, { ...o, voiceName: o.voiceName || dv(lang) || undefined });
+  /* giọng máy: Chrome tự dừng sau ~15 s với câu dài → tách nhóm câu ≤ MACH ký tự, đọc nối tiếp */
+  const dev = () => {
+    const vo = { ...o, voiceName: o.voiceName || dv(lang) || undefined }, ps = text.length > MACH ? group(text, MACH) : [text];
+    if (ps.length < 2) return Speech.speak(text, lang, vo);
+    const go = (i) => {
+      const last = i === ps.length - 1;
+      return Speech.speak(ps[i], lang, { ...vo, onstart: i ? undefined : vo.onstart, onend: () => (last || my !== gen ? vo.onend && vo.onend() : go(i + 1) || (vo.onend && vo.onend())) });
+    };
+    return go(0);
+  };
   if (text && !o.machine && realOn() && P) {
     try { if (P.has(text, lang) && P.play(text, lang, { rate: o.rate, onstart: o.onstart, onend: o.onend })) return true; } catch (e) {}
   } else if (realOn()) loadPre().then((m) => { try { m && m.load && m.load(lang); } catch (e) {} });   // index chưa nạp: nạp để lần sau có
