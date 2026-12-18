@@ -11,6 +11,9 @@ Nhánh git: `tin-hoc` (chưa merge vào `main`). Chưa push, chưa deploy. Quy t
 - [x] Hình hero 34 bài: landing/tinhoc/lop-10/img/hero/ (bộ sinh scripts/ngoaingu/gen-th10-hero.js).
 - [x] Commit: d39b128f, 305c5aef (nhánh tin-hoc).
 
+## Cập nhật 2026-12-19 (Opus điều phối)
+Đã xong và commit trên nhánh tin-hoc (chưa push/deploy): 34/34 bài lớp 10 (READY), 29 widget (thêm sortmatch, quiz-pick, keyboard, mouse, maze, pyrun, trace, reveal, calc, stepguide, timeline, truth, cells, color, vecedit), 11 hero làm lại, bộ kiểm check-tinhoc-lessons, script chụp shot-th-widget.js, luật widget ở đầu docs/TINHOC-WIDGETS.md, ảnh chuẩn docs/tinhoc-ref/. check-inclusive cả 34 bài P1:0 P2:0. Còn: mục 9 (iPhone thật), đáp án trắc nghiệm suy luận (B11/B12/B33/B34), lỗi "dải-trống" của khung th-play (đáy panel cách đáy màn 100px, có từ trước, mọi bài), SEO/sitemap/trang Mới/merge/deploy khi chủ site yêu cầu. Chi tiết: docs/STATE-TINHOC-DOT-2026-12-18.md.
+
 ## Đang chạy
 - [ ] Refactor khung dùng chung mọi lớp (R1–R12), có cổng chọn lớp 10 ô. Theo dõi trong CHECKLIST-TINHOC-MOI-LOP.md. Chưa commit.
 
