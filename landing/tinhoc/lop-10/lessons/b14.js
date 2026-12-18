@@ -61,7 +61,7 @@ TH.defineLesson("b14", {
       tab: 0,
       text: "Dời một điểm neo bằng nút mũi tên",
       hint: "Chạm một trong bốn nút mũi tên cạnh hình.",
-      when: function (e) { return e.act === "move"; },
+      when: { type: "node", act: "move" },
       say: "Đường cong đổi theo điểm neo!",
       card: { title: "Điểm neo", text: "Điểm neo là chỗ nối các đoạn của đường. Dời điểm neo thì đường đổi hình." },
     },
@@ -69,7 +69,7 @@ TH.defineLesson("b14", {
       tab: 0,
       text: "Chuyển điểm neo đang chọn sang Góc",
       hint: "Bấm nút Trơn để thành Góc.",
-      when: function (e) { return e.act === "type" && e.type === "corner"; },
+      when: { type: "node", act: "type", ntype: "corner" },
       say: "Đường gập ngay tại điểm góc!",
       card: { title: "Trơn và góc", text: "Điểm trơn có hai tay cầm thẳng hàng. Điểm góc có hai tay cầm độc lập nên đường gấp được." },
     },
@@ -77,7 +77,7 @@ TH.defineLesson("b14", {
       tab: 0,
       text: "Thêm một điểm neo mới",
       hint: "Bấm + Thêm.",
-      when: function (e) { return e.act === "add"; },
+      when: { type: "node", act: "add" },
       say: "Hình giữ nguyên, có thêm điểm để chỉnh!",
     },
     {
@@ -110,5 +110,7 @@ TH.defineLesson("b14", {
       say: "Em làm chủ đường và chữ rồi!",
     },
   ],
-  cards: [],
+  cards: [
+    { when: { type: "node", act: "select" }, title: "Tay cầm", text: "Kéo tay cầm của điểm neo để đổi độ cong của đoạn ở cạnh nó." },
+  ],
 });
