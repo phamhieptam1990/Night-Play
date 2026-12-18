@@ -64,5 +64,5 @@
 @keyframes rp-mood-pop { 0% { transform: scale(1); } 40% { transform: scale(1.1); } 100% { transform: scale(1); } }
 @keyframes rp-mood-nod { 30% { transform: translateY(5px) rotate(2deg); } 60% { transform: translateY(-1px); } }
 @keyframes rp-mood-twinkle { 50% { opacity: 0.35; } }
-/* Cyber Fox (Tin học 10): lông mày tĩnh (.rpm-fbrow) nhường chỗ cho lông mày theo cảm xúc */
+/* Bit (Tin học; id nội bộ cyber-fox): lông mày tĩnh (.rpm-fbrow) nhường chỗ cho lông mày theo cảm xúc */
 .rpm-wrap[data-mood]:not([data-mood=""]):not([data-mood="neutral"]) .rpm-fbrow { opacity: 0; }

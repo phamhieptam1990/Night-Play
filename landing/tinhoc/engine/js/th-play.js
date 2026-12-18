@@ -1,4 +1,4 @@
-/* Sân chơi của một bài: widget chính to, chạm được ngay. Thanh nhiệm vụ gọn trên đầu (hoàn thành tự sang nhiệm vụ kế), câu nói ngắn của Cyber Fox, thẻ kiến thức bật lên khi chạm đúng thứ,
+/* Sân chơi của một bài: widget chính to, chạm được ngay. Thanh nhiệm vụ gọn trên đầu (hoàn thành tự sang nhiệm vụ kế), câu nói ngắn của Bit, thẻ kiến thức bật lên khi chạm đúng thứ,
    nút gợi ý. Widget phát sự kiện bằng ctx.emit(type, data); nhiệm vụ/thẻ khớp sự kiện qua `when`. TH.play.build(id, def, { onBack, onDone(stars) }) → { el, destroy }. Định dạng: docs/TINHOC-FORMAT.md */
 (function () {
   var T = window.TH,

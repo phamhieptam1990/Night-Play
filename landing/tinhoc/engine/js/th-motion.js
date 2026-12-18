@@ -203,7 +203,7 @@
         T.motion.fox("cheer");
       }
     },
-    /* Cyber Fox (nút nổi) phản ứng: ok = nhảy, think = nghiêng đầu, cheer = vẫy */
+    /* Bit (nút nổi) phản ứng: ok = nhảy, think = nghiêng đầu, cheer = vẫy */
     fox: function (kind) {
       var b = document.getElementById("m-dict-btn");
       if (!b || !T.motion.full() || !b.animate) return;
