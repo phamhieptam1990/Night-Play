@@ -1,5 +1,6 @@
 /* Tình huống thực tế nhập vai: đối tác (A) nói trước, đến lượt bạn (B) thì nói hoặc gõ câu trả lời; chấm ước lượng so với câu mẫu. */
 import * as Speech from "../learn/speech.js";
+import { speakBest } from "../learn/speak-best.js";
 import { score } from "../learn/scoring.js";
 import { icon } from "../icons.js";
 import { bindSpeak } from "../ui/speak-btn.js";
@@ -58,7 +59,7 @@ export function roleplay(lines, t, ui, lang, onDone, opts) {
     const [who, en, vi, rd] = lines[i];
     if (who === "A") {
       bubble("a", en, ui === "vi" && !opts.hard ? vi : "");
-      Speech.speak(en, lang);
+      speakBest(en, lang);
       i++;
       setTimeout(next, 250);
     } else turn(en, vi, rd);

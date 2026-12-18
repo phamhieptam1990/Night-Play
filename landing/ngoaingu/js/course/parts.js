@@ -1,11 +1,11 @@
 /* Thành phần nhỏ dùng chung trong Trung tâm: nút nghe (giọng đọc dùng chung site), bong bóng linh vật dẫn, chuẩn hoá đáp án. */
 import { el, avatar } from "../learn/ui-parts.js";
-import * as Speech from "../learn/speech.js";
+import { speakBest } from "../learn/speak-best.js";
 import { icon } from "../icons.js";
 import { bindSpeak } from "../ui/speak-btn.js";
 export { el };
 export const sayLine = (text, lang, rate, onend) => {
-  const ok = Speech.speak(text, lang, { rate: rate || 0.9, onend });
+  const ok = speakBest(text, lang, { rate: rate || 0.9, onend });   // giọng thật (clip sinh sẵn / máy chủ) trước, giọng máy chỉ khi không có
   if (!ok && onend) onend();
   return ok;
 };

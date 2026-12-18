@@ -1,5 +1,5 @@
 /* Bài tập của một ngày: xây câu (ghép từ theo thứ tự) và điền từ còn thiếu. Mỗi hàm trả về phần tử DOM và gọi onDone(điểm 0-100) khi xong. */
-import * as Speech from "../learn/speech.js";
+import { speakBest } from "../learn/speak-best.js";
 import { icon } from "../icons.js";
 import { bindSpeak } from "../ui/speak-btn.js";
 const el = (tag, cls, txt) => {
@@ -96,7 +96,7 @@ export function builder(sentences, t, ui, lang, onDone) {
         row.classList.add("ok");
         msg.textContent = t("p.build.ok");
         msg.className = "pb-msg ok";
-        Speech.speak(en, lang);
+        speakBest(en, lang);
         if (!failed) firstTry++;
         bank.querySelectorAll("button").forEach((b) => (b.disabled = true));
         const nx = el("button", "ng-btn go", i + 1 < sentences.length ? t("p.next") + " →" : t("p.finishStep"));
@@ -165,7 +165,7 @@ export function filler(items, pool, t, ui, lang, onDone) {
           slot.className = "pb-slot ok";
           msg.textContent = t("p.fill.ok");
           msg.className = "pb-msg ok";
-          Speech.speak(s.replace("___", ans), lang);
+          speakBest(s.replace("___", ans), lang);
           if (!failed) firstTry++;
           wrap.querySelectorAll("button").forEach((x) => (x.disabled = true));
           const nx = el("button", "ng-btn go", i + 1 < items.length ? t("p.next") + " →" : t("p.finishStep"));

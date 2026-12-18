@@ -54,6 +54,7 @@ function lessons(emit) {
       if (x.examples) x.examples.forEach(w => e("ngữ-pháp", w.t));
       if (x.dialog) x.dialog.forEach(w => e("thoại", w.t));
       if (x.quiz) x.quiz.forEach(q => { if (q.kind === "listen") e("nghe-đề", q.t); if (q.audio) e("nghe-đề", q.audio); });
+      if (x.kind && x.kind !== "listen" && typeof x.t === "string") e("bài-tập", x.kind === "fill" ? x.t.replace(/_{2,}|＿+/, typeof x.a === "string" ? x.a : "") : x.t);   // câu đích của bài tập (xếp câu/điền/trắc nghiệm): nút loa + đọc khi đúng
       if (x.opener) e("ai-mở", x.opener.t);
       if (x.mustUse) x.mustUse.forEach(m => e("ai-mẫu", m));
       if (x.model) e("bài-mẫu", x.model.t);
