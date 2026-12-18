@@ -7,7 +7,7 @@ TH.defineLesson("b08", {
   tabs: [
     {
       name: "sortmatch",
-      label: "LAN/Internet",
+      label: "Loại mạng",
       info: [
         { t: "Hai loại mạng", x: "LAN nhỏ, có chủ; Internet toàn cầu, không ai sở hữu.", sel: ".sm-bins" },
         { t: "Thẻ đặc điểm", x: "Chạm một thẻ rồi chạm loại mạng phù hợp.", sel: ".sm-pool" },
@@ -66,6 +66,7 @@ TH.defineLesson("b08", {
           { label: "Lần gửi mỗi giờ", expr: "3600/s", unit: "lần", dec: 0 },
           { label: "Tổng lần gửi", expr: "3600*g/s", unit: "lần", dec: 0 },
         ],
+        stepsOpen: false,
         steps: ["Một giờ có {3600:0} giây", "{3600:0} ÷ {s} = {3600/s:0} lần mỗi giờ", "{3600/s:0} × {g} giờ = {3600*g/s:0} lần"],
       },
     },

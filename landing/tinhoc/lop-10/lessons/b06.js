@@ -11,13 +11,12 @@ TH.defineLesson("b06", {
       info: [
         { t: "Ba kênh màu", x: "Đỏ, lục, lam mỗi kênh từ 0 đến 255, trộn ra mọi màu.", sel: ".co-ch" },
         { t: "Ô màu", x: "Ô lớn hiện màu em vừa trộn cùng mã hex.", sel: ".co-sw" },
-        { t: "Công cụ", x: "Chạm Độ sâu để xem số bit cho mỗi điểm ảnh.", sel: ".thw-seg" },
       ],
       params: { tools: ["rgb", "depth"], start: [200, 60, 90], depth: { start: 8, depths: [1, 2, 4, 8, 24], w: 100, h: 100 } },
     },
     {
       name: "calc",
-      label: "Dung lượng",
+      label: "Tính MB",
       info: [
         { t: "Hai ô số", x: "Kéo thanh để đổi tốc độ bit và độ dài bài hát.", sel: ".cc-in" },
         { t: "Kết quả", x: "Dung lượng tính bằng MB, 1 MB là một triệu byte.", sel: ".cc-o" },
@@ -28,9 +27,10 @@ TH.defineLesson("b06", {
           { id: "t", label: "Độ dài", unit: "phút", min: 1, max: 10, step: 1, value: 3 },
         ],
         outputs: [
-          { label: "Bit mỗi giây", expr: "k*1000", unit: "bit", dec: 0 },
+          { label: "Bit mỗi giây", expr: "k*1000", dec: 0 },
           { label: "Dung lượng", expr: "k*1000*t*60/8/1000000", unit: "MB", dec: 2 },
         ],
+        stepsOpen: false,
         steps: ["{k} Kb/s = {k*1000:0} bit mỗi giây", "{k*1000:0} bit × {t*60:0} giây ÷ 8 = {k*1000*t*60/8:0} byte"],
       },
     },
