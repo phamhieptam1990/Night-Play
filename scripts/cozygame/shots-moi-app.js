@@ -11,10 +11,10 @@ const MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const ogHtml = (title, tag, img) => `<!doctype html><meta charset=utf-8>${FONTSTYLE}<body style="margin:0;width:1200px;height:630px;overflow:hidden;position:relative;font-family:Inter,sans-serif;color:#fff;background:radial-gradient(900px 500px at 85% 0,rgba(95,243,255,.24),transparent),linear-gradient(180deg,#101a3c,#05060c)">
 <div style="position:absolute;left:64px;top:56px;font-size:40px;font-weight:800">Play Hub</div>
-<div style="position:absolute;left:64px;top:170px;width:660px"><div style="display:inline-block;padding:8px 18px;border-radius:99px;background:#FFC857;color:#1B1E2F;font:800 26px/1 Inter,sans-serif">Mới</div>
-<div style="font:800 ${title.length > 34 ? 56 : 70}px/1.08 Inter,sans-serif;margin-top:22px">${esc(title)}</div><div style="font-size:30px;line-height:1.35;margin-top:20px;opacity:.9">${esc(tag)}</div></div>
+<div style="position:absolute;left:64px;top:170px;width:590px"><div style="display:inline-block;padding:8px 18px;border-radius:99px;background:#FFC857;color:#1B1E2F;font:800 26px/1 Inter,sans-serif">Mới</div>
+<div style="font:800 ${title.length > 34 ? 46 : title.length > 22 ? 56 : 68}px/1.08 Inter,sans-serif;margin-top:22px">${esc(title)}</div><div style="font-size:27px;line-height:1.35;margin-top:18px;opacity:.9">${esc(tag)}</div></div>
 <div style="position:absolute;left:64px;bottom:44px;font-size:30px;font-weight:700;opacity:.95">nightplay.vn/moi/</div>
-<div style="position:absolute;right:90px;top:40px;width:330px;height:550px;border-radius:34px;padding:10px;background:linear-gradient(145deg,#d9dbe6,#7b7f94 18%,#2b2e40 45%,#9aa0b8 70%,#3a3d52);transform:rotate(3deg)"><img src="${img}" style="width:100%;height:100%;object-fit:cover;object-position:top;border-radius:26px;display:block"></div>`;
+<div style="position:absolute;right:56px;top:36px;width:436px;height:558px;border-radius:34px;padding:10px;background:linear-gradient(145deg,#d9dbe6,#7b7f94 18%,#2b2e40 45%,#9aa0b8 70%,#3a3d52);transform:rotate(3deg)"><img src="${img}" style="width:100%;height:100%;object-fit:cover;object-position:top left;border-radius:26px;display:block"></div>`;
 (async () => {
   const srv = http.createServer((q, r) => {
     let u = decodeURIComponent(q.url.split("?")[0]); if (u.endsWith("/")) u += "index.html";

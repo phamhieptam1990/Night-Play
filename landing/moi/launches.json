@@ -341,7 +341,7 @@
     "nightPass": true,
     "shot": {
       "skin": "candy",
-      "js": "document.querySelectorAll('.sk')[0].click()"
+      "js": "0"
     }
   },
   {
@@ -374,7 +374,7 @@
     "nightPass": true,
     "shot": {
       "skin": "night",
-      "js": "document.querySelectorAll('.sk')[0].click()"
+      "js": "0"
     }
   },
   {
