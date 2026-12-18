@@ -25,14 +25,14 @@
       run = 0,
       busy = false,
       timers = [];
-    var board = h("div", { class: "mz-board", role: "img", style: { "--c": cols, "--r": rows } }),
+    var board = h("div", { class: "thw-box mz-board", role: "img", style: { "--c": cols, "--r": rows } }),
       bot = h("div", { class: "mz-bot", "aria-hidden": "true" }, T.icon("cube", 22)),
-      strip = h("div", { class: "mz-prog", role: "list", "aria-label": "Dãy lệnh" }),
+      strip = h("div", { class: "thw-box dash mz-prog", role: "list", "aria-label": "Dãy lệnh" }),
       stat = h("div", { class: "thw-read mz-stat", role: "status", "aria-live": "polite" }),
       pad = h("div", { class: "mz-pad", role: "group", "aria-label": "Nút mũi tên" }),
       runB = h("button", { class: "th-btn pri", type: "button", on: { click: go } }, T.icon("play", 18), "Chạy"),
-      undoB = h("button", { class: "th-btn sec", type: "button", "aria-label": "Xóa lệnh cuối", on: { click: undo } }, T.icon("back", 18), "Xóa"),
-      rstB = h("button", { class: "th-btn sec", type: "button", on: { click: reset } }, T.icon("reset", 18), "Làm lại"),
+      undoB = h("button", { class: "th-btn sec", type: "button", "aria-label": "Xóa lệnh cuối", on: { click: undo } }, T.icon("back", 18), h("span", { class: "mz-t", text: "Xóa" })),
+      rstB = h("button", { class: "th-btn sec", type: "button", "aria-label": "Làm lại", on: { click: reset } }, T.icon("reset", 18), h("span", { class: "mz-t", text: "Làm lại" })),
       root = h("div", { class: "thw mz", tabindex: "-1", on: { keydown: onKey } });
     g.forEach(function (ln, y) {
       ln.split("").forEach(function (c, x) {
@@ -49,7 +49,7 @@
     st = st || { x: 0, y: 0 };
     board.append(bot);
     ["U", "L", "D", "R"].forEach(function (k) {
-      pad.append(h("button", { class: "mz-ab", type: "button", "data-k": k, "aria-label": D[k][2], on: { click: function () { add(k); } } }, arrow(k, 22)));
+      pad.append(h("button", { class: "thw-key mz-ab", type: "button", "data-k": k, "aria-label": D[k][2], on: { click: function () { add(k); } } }, arrow(k, 22)));
     });
     var ctl = h("div", { class: "thw-btns mz-ctl" }, direct ? null : runB, direct ? null : undoB, rstB);
     root.append(h("div", { class: "mz-top" }, board, h("div", { class: "mz-side" }, pad, direct ? null : strip, ctl)), stat);
@@ -68,7 +68,7 @@
       if (direct) prog = [];
       place(false);
       board.setAttribute("aria-label", "Mê cung " + cols + " cột " + rows + " hàng, rô-bốt ở hàng " + (cur.y + 1) + " cột " + (cur.x + 1));
-      stat.textContent = direct ? "Bấm mũi tên để điều khiển rô-bốt tới ô đích." : "Xếp các lệnh mũi tên rồi bấm Chạy. Rô-bốt cần tới ô đích.";
+      stat.textContent = direct ? "Bấm mũi tên để điều khiển rô-bốt tới ô đích." : "Xếp lệnh mũi tên rồi bấm Chạy.";
       root.setAttribute("data-big", fs() >= 1.3 ? "1" : "0");
       drawProg();
     }

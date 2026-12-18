@@ -18,7 +18,7 @@
       typed = 0,
       keys = {},
       timers = [];
-    var target = h("div", { class: "kb-target", role: "status", "aria-live": "off" }),
+    var target = h("div", { class: "thw-box kb-target", role: "status", "aria-live": "off" }),
       finger = h("div", { class: "thw-read kb-fing", role: "status", "aria-live": "polite" }),
       stat = h("div", { class: "kb-stat thw-lab" }),
       kbd = h("div", { class: "kb-board", role: "group", "aria-label": "Bàn phím ảo" }),
@@ -27,18 +27,25 @@
     /* điện thoại: chỉ hiện các phím có trong bài để phím đủ to (>= 44px) */
     var small = window.matchMedia && matchMedia("(max-width: 600px), (pointer: coarse)").matches,
       used = lines.join("");
-    rows.forEach(function (r, ri) {
-      var row = h("div", { class: "kb-row", "data-r": ri });
-      r.split("").forEach(function (c) { if (!small || used.indexOf(c) >= 0) row.append(key(c)); });
-      if (row.children.length) kbd.append(row);
-    });
-    kbd.append(h("div", { class: "kb-row" }, key(" ")));
+    if (small) {
+      var one = h("div", { class: "kb-row" });
+      rows.join("").split("").forEach(function (c) { if (used.indexOf(c) >= 0 && !keys[c]) one.append(key(c)); });
+      if (used.indexOf(" ") >= 0) one.append(key(" "));
+      kbd.append(one);
+    } else {
+      rows.forEach(function (r, ri) {
+        var row = h("div", { class: "kb-row", "data-r": ri });
+        r.split("").forEach(function (c) { row.append(key(c)); });
+        kbd.append(row);
+      });
+      kbd.append(h("div", { class: "kb-row" }, key(" ")));
+    }
     host.append(root);
     setLine();
     function key(c) {
       var f = MAP[c],
-        lab = c === " " ? "cách" : c.toUpperCase(),
-        cls = "kb-key" + (c === " " ? " sp" : ""),
+        lab = c === " " ? (small ? "␣" : "cách") : c.toUpperCase(),
+        cls = "thw-key kb-key" + (c === " " ? " sp" : ""),
         go = function () { press(c); root.focus({ preventScroll: true }); },
         /* điện thoại: nút thật bấm được; máy tính: phím chỉ để nhìn (gõ bằng bàn phím thật), click chuột vẫn nhận */
         b = small
@@ -70,7 +77,7 @@
       ln.split("").forEach(function (ch, i) {
         target.append(h("span", { class: "kb-ch" + (i < pos ? " done" : i === pos ? " cur" : ""), text: ch === " " ? "␣" : ch }));
       });
-      Object.keys(keys).forEach(function (k) { keys[k].classList.toggle("next", k === c);  });
+      Object.keys(keys).forEach(function (k) { keys[k].classList.toggle("next", k === c); if (k === c) keys[k].setAttribute("aria-current", "true"); else keys[k].removeAttribute("aria-current");  });
       var f = c == null ? null : MAP[c];
       [].forEach.call(root.querySelectorAll(".kb-fg"), function (n) {
         var i = +n.getAttribute("data-f");

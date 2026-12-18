@@ -25,7 +25,7 @@
       timers = [],
       seed = 3;
     var instr = h("div", { class: "thw-read mo-ins", role: "status", "aria-live": "polite" }),
-      stage = h("div", { class: "mo-stage" }),
+      stage = h("div", { class: "thw-box mo-stage" }),
       dots = h("div", { class: "mo-dots", "aria-hidden": "true" }),
       root = h("div", { class: "thw mo" }, dots, instr, stage);
     host.append(root);
@@ -41,10 +41,11 @@
       stage.textContent = "";
       var x = 12 + rnd() * 56,
         y = 14 + rnd() * 50,
-        tg = h("button", { class: "mo-tg " + t.type, type: "button", style: { left: x + "%", top: y + "%" }, "aria-label": t.text, text: ICON[t.type] });
+        tg = h("button", { class: "thw-key mo-tg " + t.type, type: "button", style: { left: x + "%", top: y + "%" }, "aria-label": t.text, text: ICON[t.type] });
+      if (t.type === "click" || t.type === "point") tg.setAttribute("aria-current", "true");
       stage.append(tg);
       if (t.type === "drag") {
-        var dock = h("button", { class: "mo-dock", type: "button", "aria-label": "Thùng chứa, thả tệp vào đây", style: { left: (x > 40 ? 6 : 64) + "%", top: (y > 40 ? 8 : 58) + "%" }, text: "🗑" });
+        var dock = h("button", { class: "thw-key dash mo-dock", type: "button", "aria-label": "Thùng chứa, thả tệp vào đây", style: { left: (x > 40 ? 6 : 64) + "%", top: (y > 40 ? 8 : 58) + "%" }, text: "🗑" });
         stage.append(dock);
         dock.addEventListener("click", function () { if (picked) done(); });
         bindDrag(tg, dock);
@@ -71,7 +72,7 @@
       tg.addEventListener("click", function () {
         if (d && d.moved) return;
         picked = !picked;
-        tg.classList.toggle("lift", picked);
+        tg.classList.toggle("lift", picked); if (picked) tg.setAttribute("aria-current", "true"); else tg.removeAttribute("aria-current");
         instr.textContent = picked ? "Đã nhặt tệp. Chạm hoặc Enter ở thùng chứa để thả." : tasks[ti].text + ".";
       });
       tg.addEventListener("pointerdown", function (e) {
@@ -88,7 +89,7 @@
         tg.classList.add("lift");
         tg.style.left = Math.max(0, Math.min(r.width - tg.offsetWidth, e.clientX - r.left - d.ox)) + "px";
         tg.style.top = Math.max(0, Math.min(r.height - tg.offsetHeight, e.clientY - r.top - d.oy)) + "px";
-        dock.classList.toggle("over", hit(tg, dock));
+        if (hit(tg, dock)) dock.setAttribute("aria-current", "true"); else dock.removeAttribute("aria-current");
       });
       function end() {
         if (!d) return;

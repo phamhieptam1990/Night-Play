@@ -28,7 +28,7 @@
       b.el = h(
         "div",
         {
-          class: "sm-bin",
+          class: "thw-box dash sm-bin",
           role: "button",
           tabindex: "0",
           "data-bin": b.id,
@@ -47,9 +47,10 @@
       it.el = h(
         "button",
         {
-          class: "sm-it",
+          class: "thw-key tick sm-it",
           type: "button",
-          "aria-pressed": "false",
+          role: "checkbox",
+          "aria-checked": "false",
           "data-it": it.id,
           on: {
             click: function () {
@@ -71,7 +72,7 @@
     function pick(it) {
       if (it.done) return;
       sel = sel === it ? null : it;
-      items.forEach(function (x) { if (!x.done) x.el.setAttribute("aria-pressed", String(x === sel)); });
+      items.forEach(function (x) { if (!x.done) x.el.setAttribute("aria-checked", String(x === sel)); });
       if (sel) stat.textContent = "Đã chọn “" + sel.label + "”. Chạm nhóm để thả vào.";
       else draw();
     }
@@ -87,7 +88,7 @@
         right++;
         b.full = b.cap === 1;
         it.el.remove();
-        it.el = h("span", { class: "sm-it ok", text: it.label });
+        it.el = h("span", { class: "thw-key tick sm-it ok", "aria-checked": "true", text: it.label });
         b.body.append(it.el);
         if (api.ok) api.ok();
         emit("value", { v: right, total: items.length });
@@ -103,14 +104,14 @@
         it.el.classList.add("bad");
         b.el.classList.add("bad");
         timers.push(setTimeout(function () { it.el.classList.remove("bad"); b.el.classList.remove("bad"); }, 600));
-        items.forEach(function (x) { if (!x.done) x.el.setAttribute("aria-pressed", "false"); });
+        items.forEach(function (x) { if (!x.done) x.el.setAttribute("aria-checked", "false"); });
         stat.textContent = "Chưa đúng, thử nhóm khác nhé.";
         return;
       }
-      items.forEach(function (x) { if (!x.done) x.el.setAttribute("aria-pressed", "false"); });
+      items.forEach(function (x) { if (!x.done) x.el.setAttribute("aria-checked", "false"); });
       draw();
     }
-    function draw() { stat.textContent = "Đã xếp " + right + "/" + items.length + ". Chọn thẻ rồi chạm nhóm, hoặc kéo thẻ vào nhóm."; }
+    function draw() { stat.textContent = "Đã xếp " + right + "/" + items.length + ". Chạm thẻ rồi chạm nhóm, hoặc kéo."; }
     /* kéo-thả bằng pointer: chỉ bắt đầu kéo khi di > 8px, nếu không thì vẫn là chạm */
     function down(e, it) {
       if (it.done || (e.pointerType === "mouse" && e.button !== 0)) return;

@@ -41,7 +41,7 @@
       q.options.forEach(function (o, i) {
         var b = h(
           "button",
-          { class: "qp-opt", type: "button", "aria-pressed": "false", on: { click: function () { choose(q, o, b, i); } } },
+          { class: "thw-key qp-opt", type: "button", role: q.multi ? "checkbox" : "radio", "aria-checked": "false", on: { click: function () { choose(q, o, b, i); } } },
           o.img ? h("img", { class: "qp-img", src: o.img, alt: o.alt || "", draggable: "false" }) : o.emoji ? h("span", { class: "qp-em", "aria-hidden": "true", text: o.emoji }) : null,
           h("span", { class: "qp-lab", text: o.label }),
           h("i", { class: "qp-mark", "aria-hidden": "true" }),
@@ -53,14 +53,15 @@
     }
     function mark(o, s) {
       o.el.classList.remove("ok", "bad");
-      if (s) o.el.classList.add(s);
+      if (s === "ok" || s === "bad") o.el.classList.add(s);
+      if (s === "ok") o.el.setAttribute("aria-checked", "true");
       o.el.querySelector(".qp-mark").textContent = s === "ok" ? "✓" : s === "bad" ? "✗" : "";
     }
     function choose(q, o, b) {
       if (grid.classList.contains("done")) return;
       if (q.multi) {
-        var on = b.getAttribute("aria-pressed") !== "true";
-        b.setAttribute("aria-pressed", String(on));
+        var on = b.getAttribute("aria-checked") !== "true";
+        b.setAttribute("aria-checked", String(on));
         mark(o, on ? "sel" : null);
         b.classList.toggle("sel", on);
         return;
@@ -82,14 +83,14 @@
       tries++;
       if (good) return finish(q, true);
       if (api.no) api.no();
-      q.options.forEach(function (o) { if (o.el.classList.contains("sel") && !o.ok) { o.el.classList.remove("sel"); o.el.setAttribute("aria-pressed", "false"); mark(o, "bad"); } });
+      q.options.forEach(function (o) { if (o.el.classList.contains("sel") && !o.ok) { o.el.classList.remove("sel"); o.el.setAttribute("aria-checked", "false"); mark(o, "bad"); } });
       note.hidden = false;
       note.textContent = "Chưa đủ hoặc có thẻ sai, em thử lại nhé.";
       emit("answer", { q: qi, ok: false });
     }
     function finish(q, ok) {
       grid.classList.add("done");
-      q.options.forEach(function (o) { if (o.ok) mark(o, "ok"); o.el.disabled = true; });
+      q.options.forEach(function (o) { if (o.ok) mark(o, "ok"); });
       if (tries === 1) score++;
       if (api.ok) api.ok();
       note.hidden = false;
