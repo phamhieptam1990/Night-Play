@@ -9,7 +9,7 @@ const only = (process.argv[2] || "").split(",").filter(Boolean), MAX = 16 * 1024
 const L = JSON.parse(fs.readFileSync(path.join(root, "landing", "moi", "launches.json"), "utf8")).filter(x => x.type === "app" && x.shot && x.shot.url && (!only.length || only.includes(x.id)));
 const MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".webp": "image/webp", ".png": "image/png", ".woff2": "font/woff2" };
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
-const ogHtml = (title, tag, img) => `<!doctype html><meta charset=utf-8>${FONTSTYLE}<body style="margin:0;width:1200px;height:630px;overflow:hidden;position:relative;font-family:Inter,sans-serif;color:#fff;background:radial-gradient(900px 500px at 85% 0,rgba(124,92,255,.55),transparent),linear-gradient(180deg,#12141F,#1A1640)">
+const ogHtml = (title, tag, img) => `<!doctype html><meta charset=utf-8>${FONTSTYLE}<body style="margin:0;width:1200px;height:630px;overflow:hidden;position:relative;font-family:Inter,sans-serif;color:#fff;background:radial-gradient(900px 500px at 85% 0,rgba(95,243,255,.24),transparent),linear-gradient(180deg,#101a3c,#05060c)">
 <div style="position:absolute;left:64px;top:56px;font-size:40px;font-weight:800">Play Hub</div>
 <div style="position:absolute;left:64px;top:170px;width:660px"><div style="display:inline-block;padding:8px 18px;border-radius:99px;background:#FFC857;color:#1B1E2F;font:800 26px/1 Inter,sans-serif">Mới</div>
 <div style="font:800 ${title.length > 34 ? 56 : 70}px/1.08 Inter,sans-serif;margin-top:22px">${esc(title)}</div><div style="font-size:30px;line-height:1.35;margin-top:20px;opacity:.9">${esc(tag)}</div></div>

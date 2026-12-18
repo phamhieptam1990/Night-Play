@@ -1,6 +1,7 @@
 // Sinh landing 3 môn Học Vui: landing/hoc/<môn>/index.html (VI) và landing/en/hoc/<môn>/index.html (EN).
 // Chạy: node scripts/learn/gen-landing.js   (sửa nội dung ở đây, KHÔNG sửa tay file sinh ra)
 // Quy tắc nội dung: không bịa số liệu/giá/lời khen; không "an toàn tuyệt đối"; chỉ hứa điều có trong plan-learn.md.
+const { ogSection } = require("../og-section.js");
 const fs = require("fs"), path = require("path");
 const root = path.join(__dirname, "..", "..");
 const CUR = (() => { const w = {}; new Function("window", fs.readFileSync(path.join(root, "learn/content/curriculum.js"), "utf8"))(w); return w.LEARN_CURRICULUM; })();
@@ -103,7 +104,7 @@ function page(l, sl) {
 <meta property="og:title" content="${esc(s.title)}">
 <meta property="og:description" content="${esc(s.desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${BASE}/lp/img/og.png">
+<meta property="og:image" content="${BASE}${ogSection(url.slice(BASE.length))}">
 <meta property="og:locale" content="${l === "vi" ? "vi_VN" : "en_US"}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F6F4F1" media="(prefers-color-scheme: light)">

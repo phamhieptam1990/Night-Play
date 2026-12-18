@@ -3,6 +3,7 @@
    Ảnh: /moi/img/og-<id>.png nếu có (ảnh game), không thì /lp/img/og.png. Tiêu đề/mô tả lấy từ chính trang (có sẵn <title>, meta description), thiếu mô tả thì dùng mô tả mặc định theo khu. */
 "use strict";
 const fs = require("fs"), path = require("path");
+const { ogSection } = require("./og-section.js");
 const SITE = "https://nightplay.vn";
 const SKIP = /^(admin|shared|help|join|passcheck|voice|restricted|nightpass|gioi-thieu|moi|hoc|en|ngoaingu|index)(\.html|\/|$)/;   // đã có SEO riêng hoặc không công khai
 const SEC = {
@@ -27,7 +28,7 @@ function seo(dist, rel) {
   const title = pick(h, /<title>([^<]*)<\/title>/), name = title.split(/\s[·|]\s/)[0].trim() || title;
   const desc = pick(h, /<meta name="description" content="([^"]*)"/) || (sec ? sec.d : "Play Hub: game ngắn, không quảng cáo cho bé và người lớn.");
   const gm = /^\/(popplay|cozyplay)\/games\/([a-z0-9-]+)\/$/.exec(url), gid = gm && gm[2];
-  const img = SITE + (gid && fs.existsSync(path.join(dist, "moi", "img", "og-" + gid + ".png")) ? "/moi/img/og-" + gid + ".png" : "/lp/img/og.png");
+  const img = SITE + (ogSection(url) || (gid && fs.existsSync(path.join(dist, "moi", "img", "og-" + gid + ".png")) ? "/moi/img/og-" + gid + ".png" : "/lp/img/og.png"));   // trang con của Game / Học Vui dùng ảnh của mục (scripts/og-section.js)
   const lang = pick(h, /<html[^>]*\blang="([a-z]{2})"/) || "vi";
   const canon = SITE + url;
   const crumbs = [{ n: "Play Hub", u: SITE + "/" }];

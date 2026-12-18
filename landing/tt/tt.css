@@ -1,0 +1,20 @@
+/* Trang đích cho link bio TikTok (/tt/): 1 màn hình kiểu app, nút ở vùng ngón cái. Màu chỉ dùng biến theme. */
+.tt{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}
+.tt-page{box-sizing:border-box;max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:16px max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.tt-head{display:grid;justify-items:center;text-align:center;gap:6px}
+.tt-av{width:72px;height:72px;border-radius:50%;box-shadow:var(--shadow);object-fit:cover}
+.tt-head h1{margin:0;font-size:26px;line-height:1.15;font-weight:800}
+.tt-sub{margin:0;max-width:30ch;font-size:15px;line-height:1.35;color:var(--ink2,var(--muted))}
+.tt-list{display:grid;gap:10px}
+.tt-row{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 14px 10px 10px;border-radius:24px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink);text-decoration:none;transition:transform .15s}
+.tt-row:active{transform:scale(.98)}
+.tt-ic{flex:0 0 44px;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:23px;background:var(--ic,var(--accent))}
+.tt-row.game{--ic:#F59E0B}.tt-row.learn{--ic:#22C55E}.tt-row.ln{--ic:#06B6D4}
+.tt-tx{flex:1 1 auto;min-width:0;display:grid;gap:2px}
+.tt-tx b{font-size:17px;line-height:1.2}
+.tt-tx small{font-size:13px;line-height:1.25;color:var(--muted)}
+.tt-go{flex:0 0 auto;font-size:26px;line-height:1;color:var(--muted)}
+.tt-cta{border-color:transparent;background-clip:border-box;width:100%;box-sizing:border-box;font-size:20px}
+.tt-foot{margin:0;text-align:center;font-size:12px;color:var(--muted)}
+.tt-foot a{color:inherit;display:inline-block;min-height:24px;line-height:24px;padding:0 4px}
+@media (max-height:600px){.tt-page{gap:10px;padding-top:10px}.tt-av{width:56px;height:56px}.tt-head h1{font-size:22px}.tt-row{min-height:58px}}

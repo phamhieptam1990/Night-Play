@@ -2,6 +2,7 @@ const SPK = require("./gen-landing-speak.js");
 const BCT = require("../bct-badge.js");
 // Trang hub /hoc/ và trang phụ huynh của landing Học Vui (một phần của scripts/learn/gen-landing.js)
 "use strict";
+const { ogSection } = require("../og-section.js");
 const VID = require("./gen-landing-video.js");
 module.exports = function (X) {
   const { L, BASE, SUBJ, MAS, S, CLS, mi, asset, esc, KEY, MK, mbtn, menuHtml, HUBT, PAR } = X;
@@ -40,7 +41,7 @@ function hubPage(l) {
 <link rel="alternate" hreflang="x-default" href="${BASE}/hoc/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Play Hub"><meta property="og:title" content="${esc(
     h.title)}"><meta property="og:description" content="${esc(
-    h.desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${BASE}/lp/img/og.png"><meta property="og:locale" content="${l === "vi" ?
+    h.desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${BASE}${ogSection(url.slice(BASE.length))}"><meta property="og:locale" content="${l === "vi" ?
         "vi_VN" :
     "en_US"}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F6F4F1" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12141F" media="(prefers-color-scheme: dark)">
@@ -126,7 +127,7 @@ function parentPage(l) {
 <link rel="alternate" hreflang="x-default" href="${BASE}/hoc/${PAR.vi.slug}/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Play Hub"><meta property="og:title" content="${esc(
     h.title)}"><meta property="og:description" content="${esc(
-    h.desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${BASE}/lp/img/og.png"><meta property="og:locale" content="${l === "vi" ?
+    h.desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${BASE}${ogSection(url.slice(BASE.length))}"><meta property="og:locale" content="${l === "vi" ?
         "vi_VN" :
     "en_US"}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F6F4F1" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12141F" media="(prefers-color-scheme: dark)">
