@@ -1,7 +1,6 @@
 /* Trang Lộ trình: chọn 7 hoặc 30 ngày, dải chọn ngày, và mỗi ngày gồm 5 bước:
    1 câu ngắn cần nhớ (nghe) · 2 xây câu · 3 điền từ · 4 tình huống thực tế (nhập vai) · 5 nhiệm vụ nói (thu âm + tiêu chí tự chấm). */
 import { record } from "./recorder.js";
-import { speakBest } from "../learn/speak-best.js";
 import { bindSpeak } from "../ui/speak-btn.js";
 import * as Store from "./store.js";
 import { builder, filler } from "./builder.js";
@@ -10,6 +9,7 @@ import { SIT_TOPIC, SIT_FIRST } from "./sit-map.js";
 import * as Keep from "./keep.js";
 import { taskCard } from "./plan-task.js";
 import { fsMore } from "../m-fs-more.js";
+import { playAll } from "./play-all.js";
 import { tenseCard } from "./grammar-card.js";
 import { vocabLink } from "./topic-links.js";
 import { icon } from "../icons.js";
@@ -204,7 +204,7 @@ export async function mount(root, T, ui, load) {
   function shorts(d, st) {
     const c = card(1, t("p.s1"), "s", st);
     c.dataset.step = "s";
-    const ul = el("div", "pl-list");
+    const ul = el("div", "pl-list"), rows = [], btns = [];
     d.s.forEach(([en, vi, rd]) => {
       const r = el("div", "pl-row"),
         b = el("button", "ng-ico pl-sp");
@@ -222,27 +222,22 @@ export async function mount(root, T, ui, load) {
       }
       if (showVi && ui === "vi") tx.appendChild(el("small", "", vi));
       r.append(b, tx);
+      rows.push(r); btns.push(b);
       ul.appendChild(r);
     });
     const acts = el("div", "pl-acts"),
       all = el("button", "ng-btn go"),
       sl = el("button", "ng-btn" + (slow ? " on" : "")),
-      vi = el("button", "ng-btn" + (showVi ? " on" : ""), t("p.showVi")),
+      vi = el("button", "ng-btn", t(showVi ? "p.hideVi" : "p.showVi")),   /* nhãn là hành động kế tiếp: đang hiện → "Ẩn nghĩa" */
       note = el("p", "ng-note");
     all.type = sl.type = vi.type = "button";
     sl.append(icon("g-speed", 20), el("span", "", t("p.slow")));
     all.append(icon("speaker", 22), el("span", "", t("p.listenAll")));
-    all.onclick = () => {
-      const seq = (i) => {
-        if (i >= d.s.length) return mark(d, "s");
-        if (!speakBest(d.s[i][0], lang, { rate: slow ? 0.6 : 0.9, onend: () => setTimeout(() => seq(i + 1), 450) }))
-          note.textContent = t("noVoice");
-      };
-      seq(0);
-    };
+    playAll({ rows, btns, all, texts: d.s.map((x) => x[0]), lang, rate: () => (slow ? 0.6 : 0.9), onNoVoice: () => (note.textContent = t("noVoice")), onDone: () => mark(d, "s") });
     sl.onclick = () => {
       slow = !slow;
       sl.classList.toggle("on", slow);
+      sl.setAttribute("aria-pressed", String(slow));
     };
     vi.onclick = () => {
       showVi = !showVi;

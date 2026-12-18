@@ -18,7 +18,7 @@
   function file(lang, voice, text) { return lang + "/" + slug(voice || voiceFor(lang)) + "/" + hash(lang, text) + ".mp3"; }
   function token(lang, text) { return hash(lang, text).slice(8); }
   function indexName(lang, voice) { return "index." + lang + "." + slug(voice || voiceFor(lang)) + ".json"; }
-  var INDEX_VER = "1";   /* TĂNG mỗi lần đẩy index mới lên R2 (Cloudflare giữ index 1 năm); chỉ nằm ở URL trình duyệt, KHÔNG ở tên tệp */
+  var INDEX_VER = "2";   /* TĂNG mỗi lần đẩy index mới lên R2 (Cloudflare giữ index 1 năm); chỉ nằm ở URL trình duyệt, KHÔNG ở tên tệp */
   function indexUrl(lang, voice) { return indexName(lang, voice) + "?v=" + INDEX_VER; }
   return { INDEX_VER: INDEX_VER, indexUrl: indexUrl, VOICES: VOICES, DEFAULT_VOICE: DEFAULT_VOICE, norm: norm, hash: hash, slug: slug, voiceFor: voiceFor, file: file, token: token, indexName: indexName, MAXLEN: 280 };
 });

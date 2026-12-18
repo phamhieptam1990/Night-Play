@@ -3,11 +3,13 @@
    bấm nút khác thì nút trước tắt ngay. opts: size "sm"(32)|"md"(44)|"lg"(56), rate, label, cls, onNoVoice(btn) (mặc định báo "chưa có giọng" bằng thông báo nổi chung),
    onstart, onend. Trả về nút (speakBtn) / bỏ gắn (bindSpeak). */
 import { icon } from "../icons.js";
-import { speakBest, stopSpeak, warmup } from "../learn/speak-best.js";
+import { speakBest, stopSpeak, warmup, voiceKind } from "../learn/speak-best.js";
 if (!document.querySelector("link[data-spk-btn]")) {
-  const l = document.createElement("link");
-  l.rel = "stylesheet"; l.href = new URL("../../css/speak-btn.css", import.meta.url).href; l.dataset.spkBtn = "";
-  document.head.append(l);
+  for (const f of ["speak-btn", "speak-real"]) {   // speak-real.css: hiệu ứng riêng cho giọng thật (giọng máy giữ kiểu chung của speak-btn.css)
+    const l = document.createElement("link");
+    l.rel = "stylesheet"; l.href = new URL("../../css/" + f + ".css", import.meta.url).href; if (f === "speak-btn") l.dataset.spkBtn = "";
+    document.head.append(l);
+  }
 }
 const en = () => /^en/i.test(document.documentElement.lang || "vi");
 const T = () => (en() ? { play: "Listen", stop: "Stop listening", none: "This device has no voice for this language yet. You can still practice by typing." }
@@ -15,7 +17,7 @@ const T = () => (en() ? { play: "Listen", stop: "Stop listening", none: "This de
 const SIZE = { sm: 32, md: 44, lg: 56 }, ICON = { sm: 18, md: 24, lg: 30 };
 let cur = null, toast = null, toastT = 0;
 function off(b) {
-  clearTimeout(b._spkT); if (b._spkPos) { b.style.position = ""; b._spkPos = 0; } b.classList.remove("speaking", "loading"); b.setAttribute("aria-pressed", "false"); b.removeAttribute("aria-busy");
+  clearTimeout(b._spkT); if (b._spkPos) { b.style.position = ""; b._spkPos = 0; } b.classList.remove("speaking", "loading"); delete b.dataset.voice; b.setAttribute("aria-pressed", "false"); b.removeAttribute("aria-busy");
   if (b._spkLabel) b.setAttribute("aria-label", b._spkLabel);
   if (cur === b) cur = null;
 }
@@ -43,7 +45,7 @@ function press(btn, text, lang, o) {
   btn._spkT = setTimeout(go, 6000);
   if (btn._spkLabel) btn.setAttribute("aria-label", T().stop);
   const miss = () => { clearTimeout(wT); off(btn); o.onNoVoice ? o.onNoVoice(btn) : noVoiceNote(); };
-  const ok = speakBest(text, lang, { rate: o.rate, onstart: () => { go(); o.onstart && o.onstart(); }, onloading: wait, onNoVoice: miss, onend: () => { clearTimeout(wT); if (cur === btn) off(btn); o.onend && o.onend(); } });
+  const ok = speakBest(text, lang, { rate: o.rate, onstart: () => { btn.dataset.voice = voiceKind(); go(); o.onstart && o.onstart(); }, onloading: wait, onNoVoice: miss, onend: () => { clearTimeout(wT); if (cur === btn) off(btn); o.onend && o.onend(); } });
   if (!ok) miss();
   return ok;
 }

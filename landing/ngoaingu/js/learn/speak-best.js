@@ -37,6 +37,9 @@ export function stopSpeak() {
 export function prefetchNext(text, lang) {
   if (T && realOn() && st.ok && text && text.length <= MAXLEN && T.serverOn(lang)) T.prefetch(text, lang, true);
 }
+/* nguồn của lệnh đọc gần nhất: "real" (clip sinh sẵn / giọng thật máy chủ) hoặc "machine" (giọng máy của thiết bị); nút loa dùng để đổi hiệu ứng (css/speak-real.css) */
+let kind = "machine";
+export const voiceKind = () => kind;
 export const genNow = () => gen;   // số lần đã ra lệnh đọc: nơi gọi dùng để biết chuỗi onend của mình đã bị lệnh khác cắt (bấm nút loa khác)
 /* opts.machine = true: ép giọng máy (đổi tốc độ ≠ chuẩn hoặc đổi cao độ theo người nói: giọng thật chỉ đổi tốc độ bằng playbackRate nên méo tiếng) */
 /* Một lệnh bấm = tối đa MỘT nguồn phát: onstart/onend chỉ bắn một lần cho mỗi lệnh; đoạn dài (> MAXLEN) tách theo câu, đọc nối tiếp từng nhóm câu (mỗi nhóm một clip giọng thật hoặc giọng máy);
@@ -59,6 +62,7 @@ function run(text, lang, o, my) {
   try { speechSynthesis.cancel(); } catch (e) {}
   /* giọng máy: Chrome tự dừng sau ~15 s với câu dài → tách nhóm câu ≤ MACH ký tự, đọc nối tiếp */
   const dev = () => {
+    kind = "machine";
     const vo = { ...o, voiceName: o.voiceName || dv(lang) || undefined }, ps = text.length > MACH ? group(text, MACH) : [text];
     if (ps.length < 2) return Speech.speak(text, lang, vo);
     const go = (i) => {
@@ -68,7 +72,7 @@ function run(text, lang, o, my) {
     return go(0);
   };
   if (text && !o.machine && realOn() && P) {
-    try { if (P.has(text, lang) && P.play(text, lang, { rate: o.rate, onstart: o.onstart, onend: o.onend })) return true; } catch (e) {}
+    try { if (P.has(text, lang) && P.play(text, lang, { rate: o.rate, onstart: o.onstart, onend: o.onend })) return (kind = "real"), true; } catch (e) {}
   } else if (realOn()) loadPre().then((m) => { try { m && m.load && m.load(lang); } catch (e) {} });   // index chưa nạp: nạp để lần sau có
   const fresh = Date.now() - st.at < TTL;
   if (!text || o.machine || !realOn() || text.length > MAXLEN || (fresh && st.ok === false)) { if (!fresh && st.ok === false) status(); return dev(); }
@@ -91,7 +95,7 @@ function run(text, lang, o, my) {
     const poll = () => {
       if (settled || my !== gen || Date.now() > deadline) return;
       if (m.failed(text, lang)) { clearTimeout(timer); return fall(); }
-      if (m.isReady(text, lang)) { settled = true; clearTimeout(timer); m.unlock(); m.speak(text, lang, { ...o, rate: o.rate || 0.9 }); return; }
+      if (m.isReady(text, lang)) { settled = true; clearTimeout(timer); m.unlock(); kind = "real"; m.speak(text, lang, { ...o, rate: o.rate || 0.9 }); return; }
       setTimeout(poll, POLL);
     };
     poll();

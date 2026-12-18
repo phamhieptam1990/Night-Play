@@ -67,7 +67,7 @@ function lessons(emit) {
 function plans(emit) {
   for (const lang of ["en", "ja", "ko"]) {
     const e = (src, t) => emit(lang, 10, "bài-" + src, t);
-    safe("plans/" + lang + ".json", j => ["seven", "thirty"].forEach(k => (j[k] || []).forEach(x => { (x.s || []).forEach(a => e("kế-hoạch-câu", a[0])); (x.d || []).forEach(a => e("kế-hoạch-thoại", a[1])); })));
+    safe("plans/" + lang + ".json", j => ["seven", "thirty"].forEach(k => (j[k] || []).forEach(x => { (x.s || []).forEach(a => e("kế-hoạch-câu", a[0])); (x.d || []).forEach(a => e("kế-hoạch-thoại", a[1])); (x.f || []).forEach(a => e("kế-hoạch-điền", String(a[0]).replace("___", a[2]))); })));
     safe("lessons." + lang + ".json", j => j.situations.forEach(s => s.items.forEach(a => { e("nói-gợi", a[0]); String(a[3] || "").split("|").forEach(x => e("nói-đáp", x)); (a[7] || "").split("|").forEach(x => e("nói-đáp", x)); })));
   }
 }

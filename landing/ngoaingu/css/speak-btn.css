@@ -65,3 +65,13 @@ html[data-ng-cb="1"] .spk-on.speaking:not(.spk-btn):not(.vc-round):not(.vc-tile)
   :is(.vc-tile.spk-on.loading, .spk-on:not(.spk-btn, .vc-round, .m-dk-hear, .sa-hear, .vc-tile).loading) { animation: none; }
   :is(.vc-tile.spk-on.loading, .spk-on:not(.spk-btn, .vc-round, .m-dk-hear, .sa-hear, .vc-tile).loading)::after { animation: none !important; background: none !important; -webkit-mask: none !important; mask: none !important; border: 3px dotted var(--accent, #6d4dff); }
 }
+/* "Nghe tất cả" (js/plan/play-all.js): hàng đang đọc nền accent nhạt + vạch trái, nút loa của hàng và nút "Nghe tất cả" ở trạng thái active (nền đậm + vòng, chữ/biểu tượng trắng) */
+.pl-row.playing { background: color-mix(in srgb, var(--accent, #6d4dff) 14%, transparent); border-radius: 16px; box-shadow: inset 0 0 0 2px var(--accent, #6d4dff); padding-inline: 8px; }
+:root:root:root:root:root:root .pl-row .pl-sp.speaking { background: var(--spk-on-bg) !important; color: var(--spk-on-ink) !important; box-shadow: 0 0 0 3px var(--spk-gap), 0 0 0 6px var(--spk-ring); }
+:root:root:root:root:root:root .pl-row .pl-sp.speaking :is(.ic, svg, svg *) { color: var(--spk-on-ink) !important; stroke: currentColor; filter: none; animation: spk-pulse .7s ease-in-out infinite alternate; }
+:root:root:root .pl-acts .ng-btn.go.speaking { background: var(--spk-on-bg); color: var(--spk-on-ink); box-shadow: 0 0 0 3px var(--spk-gap), 0 0 0 6px var(--spk-ring); }
+:root:root:root .pl-acts .ng-btn.go.speaking .ic { filter: none; }
+/* Nút bật/tắt cạnh "Nghe tất cả" (Đọc chậm, Hiện nghĩa, Cách đọc) khi đang bật: nền accent đậm + chữ trắng (theme tối: nền accent sáng + chữ tối) + viền, khác hẳn lúc tắt */
+:root:root:root:root:root:root .pl-acts .ng-btn.on:not(.go) { background: color-mix(in srgb, var(--accent, #6d4dff) 52%, #000) !important; color: #fff !important; border-color: var(--accent, #6d4dff) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #6d4dff) 35%, transparent); }
+html[data-theme="dark"]:root:root:root:root:root:root .pl-acts .ng-btn.on:not(.go) { background: color-mix(in srgb, var(--accent, #6d4dff) 55%, #fff) !important; color: #0b0d1a !important; }
+:root:root:root:root:root:root .pl-acts .ng-btn.on:not(.go) :is(.ic, svg, svg *) { color: inherit !important; filter: none; }

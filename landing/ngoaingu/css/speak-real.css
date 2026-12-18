@@ -1,0 +1,17 @@
+/* Nút loa đang đọc bằng GIỌNG THẬT (data-voice="real"): viên 3D mềm — nền gradient tròn có điểm sáng góc trên-trái, viền sáng bên trong + bóng tối đáy, bóng đổ màu nhấn mềm bên dưới,
+   quầng sáng mờ lan ra theo nhịp như âm thanh (box-shadow, không dùng ::before/::after vì đã có việc khác), loa nổi khối + phình nhẹ. Giọng máy giữ kiểu cũ của speak-btn.css (vòng liền + loa phình). */
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root :is(.spk-btn, .vc-round.hear, .m-dk-hear, .sa-hear, .pl-sp):is(.speaking, .speaking:hover)[data-voice="real"] {
+  background: radial-gradient(circle at 30% 24%, color-mix(in srgb, var(--spk-on-bg) 45%, #fff) 0%, color-mix(in srgb, var(--spk-on-bg) 82%, #fff) 38%, var(--spk-on-bg) 100%);
+  border-color: transparent; outline: 0;
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, .8), inset 0 -5px 9px rgba(0, 0, 0, .22), 0 8px 16px -5px color-mix(in srgb, var(--spk-ring) 75%, transparent), 0 0 10px 0 color-mix(in srgb, var(--spk-ring) 42%, transparent);
+  animation: spk-glow 1.5s ease-out infinite; }
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root :is(.spk-btn, .vc-round.hear, .m-dk-hear, .sa-hear, .pl-sp).speaking[data-voice="real"] .ic {
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .28)); animation: spk-pulse .75s ease-in-out infinite alternate; }
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pl-acts .ng-btn.go.speaking[data-voice="real"] {
+  background: radial-gradient(ellipse at 30% 20%, color-mix(in srgb, var(--spk-on-bg) 45%, #fff) 0%, var(--spk-on-bg) 70%);
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, .8), inset 0 -5px 9px rgba(0, 0, 0, .22), 0 8px 16px -5px color-mix(in srgb, var(--spk-ring) 75%, transparent), 0 0 10px 0 color-mix(in srgb, var(--spk-ring) 42%, transparent);
+  animation: spk-glow 1.5s ease-out infinite; }
+@keyframes spk-glow {
+  to { box-shadow: inset 0 2px 3px rgba(255, 255, 255, .8), inset 0 -5px 9px rgba(0, 0, 0, .22), 0 8px 16px -5px color-mix(in srgb, var(--spk-ring) 75%, transparent), 0 0 20px 12px transparent; }
+}
+@media (prefers-reduced-motion: reduce) { .speaking[data-voice="real"], .speaking[data-voice="real"] .ic { animation: none !important; } }
