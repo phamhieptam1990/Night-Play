@@ -287,3 +287,24 @@ html[data-theme="dark"] .th-app .tr-cell.on {
 .tt-bit.ro { box-sizing: border-box; border: 2px dashed var(--b-line, var(--line)); border-radius: 8px; color: var(--ink); }
 .tt-bit.ro.on { border-style: solid; border-color: var(--accent); }
 .tt-bit.ro.on { color: var(--on-accent); background: var(--accent); }
+/* khung hẹp (zoom 200% ở 320px, khung widget <=270px): ĐỔI bố cục, xếp dọc; nhãn xuống dòng, không cắt */
+.tt { container-type: inline-size; }
+.tt-guess { flex-wrap: wrap; }
+.tt-sw { flex-wrap: wrap; text-align: center; }
+@container (max-width: 270px) {
+  .tt-two,
+  .tt-rg { grid-template-columns: minmax(0, 1fr); }
+  .tt-pq { flex-direction: row; flex-wrap: wrap; }
+  .tt-pq.tt-row { flex-direction: column; }
+  .tt-sw { flex: 1 1 40%; }
+  .tt-bar { flex-direction: column; }
+  .thw-seg { flex-wrap: wrap; }
+  .thw-seg > .thw-key { flex: 1 0 40%; }
+  .tt-guess .th-btn { flex: 1 1 40%; }
+}
+@container (max-width: 200px) {
+  .tt-pq { flex-direction: column; }
+  .tt-br4 { grid-template-columns: 16px repeat(2, minmax(0, 1fr)); }
+  .tt-br { grid-template-columns: 16px repeat(2, minmax(0, 1fr)); }
+  .tt-tb { font-size: 15px; }
+}

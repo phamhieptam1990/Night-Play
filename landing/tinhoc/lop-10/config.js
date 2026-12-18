@@ -11,8 +11,8 @@ TH.registerClass({
     description:
       "Học Tin học 10 qua hình động và thao tác chạm: thông tin và dữ liệu, hệ nhị phân, đồ họa, Python. Bám sát chương trình, có câu hỏi luyện tập.",
   },
-  widgets: ["pipe", "units", "bits", "divide2", "binadd", "shapes", "star"],
-  READY: [1, 4, 13],
+  widgets: ["pipe", "units", "bits", "divide2", "binadd", "shapes", "star", "sortmatch", "quiz-pick", "timeline", "truth", "reveal", "stepguide"],
+  READY: [1, 2, 3, 4, 5, 7, 13],
   tracks: null,
   topics: [
     {
