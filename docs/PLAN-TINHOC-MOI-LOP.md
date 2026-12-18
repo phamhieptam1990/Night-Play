@@ -143,6 +143,8 @@ Quy ước widget MỚI: (a) một hàm `mount(el, params, api)` trả `{destroy
 | stepguide | thực hành từng bước, mỗi bước có hình SVG khai báo + "Em làm xong" | có (params: steps[{t,x,art?,tip?}]) |
 | timeline | dòng thời gian chạm xem; chế độ guess: đoán năm trước | có (params: events[{y,t,x}], guess?, need?) |
 | truth | bảng chân trị, cổng lôgic, mạch công tắc nối tiếp/song song, AND/OR/XOR 8 bit, vùng tô p/q | có (params: modes, ops, predict?, bitsA/bitsB) |
+| cells | ô có chỉ số (dương/âm) cho list/xâu: đọc chỉ số, IndexError, sửa (gán/append/insert/del/remove), duyệt for có chỉ báo, cắt lát, tìm/in, split/join | có (params: mode, items/text, tools, ops, loop, slice, find, split) |
+| color | RGB 3 thanh trượt + mã nhị phân + hex, độ sâu màu (số màu, dung lượng), chuyển màu (gradient) | có (params: tools, start, depth, gradient) |
 | blocks | lập trình khối lệnh kiểu Scratch (kéo thả, chạy mô phỏng) | mới |
 | flow | sơ đồ khối/thuật toán (kéo-nối, chạy thử) | mới |
 | sheet | bảng tính mô phỏng (ô, công thức SUM/AVERAGE/IF, biểu đồ) | mới |

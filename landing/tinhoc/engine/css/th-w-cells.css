@@ -1,0 +1,140 @@
+/* Widget "cells": ô có chỉ số cho danh sách/xâu. Dùng lại .thw .thw-key .thw-seg .thw-box .thw-field .th-btn; chỉ phần đặc thù ở đây (tiền tố ce-).
+   Ô = .thw-key (bật = aria-checked / aria-current, neon bản tối có sẵn ở th-w-common-2). */
+.ce-cells {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(48px, 1fr));
+  gap: 8px;
+}
+.ce-cells[hidden] {
+  display: none;
+}
+.ce-cell {
+  flex-direction: column;
+  gap: 0;
+  min-height: 76px;
+  padding: 4px 2px;
+  justify-content: space-between;
+}
+.ce-ix,
+.ce-nx {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.ce-v {
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.ce-ix::before {
+  content: "[";
+}
+.ce-ix::after {
+  content: "]";
+}
+.ce-nx::before {
+  content: "[";
+}
+.ce-nx::after {
+  content: "]";
+}
+.ce-cell.seen:not([aria-current="true"]) {
+  border-style: dashed;
+}
+.ce-cell[aria-current="true"] .ce-v::after {
+  content: " ▾";
+}
+.ce-cells.bad .ce-cell {
+  border-style: dotted;
+}
+.ce-empty {
+  grid-column: 1 / -1;
+}
+.ce-ctl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.ce-ctl .th-btn {
+  min-height: var(--th-tap, 44px);
+  font-size: 15px;
+  padding: 0 14px;
+}
+.ce-loop .th-btn,
+.ce-ops .th-btn {
+  flex: 1 1 auto;
+}
+.ce-ops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1 1 100%;
+}
+.ce-step {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.ce-index .ce-step {
+  flex: 1 1 100%;
+  justify-content: center;
+}
+.ce-sl {
+  font-size: 15px;
+}
+.ce-sv {
+  min-width: 3.2em;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--ink);
+}
+.ce-sb {
+  min-width: var(--th-tap, 44px);
+  padding: 0 !important;
+  font-size: 20px !important;
+  font-weight: 900;
+}
+.ce-stp {
+  flex: 1 1 100%;
+}
+.ce-f {
+  flex: 1 1 auto;
+}
+.ce-split .ce-f:last-child {
+  flex: 1 1 100%;
+}
+.ce-read {
+  white-space: pre-line;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 700;
+  min-height: 3em;
+}
+.ce-read.bad {
+  border: 2px dotted var(--ink);
+}
+:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .ce-cells {
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+}
+:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .ce-step {
+  flex: 1 1 100%;
+}
+:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .ce-ctl .th-btn {
+  flex: 1 1 100%;
+}
+html[data-theme="dark"] .th-app .ce-cell[aria-current="true"],
+html[data-theme="dark"] .th-app .ce-cell[aria-checked="true"] {
+  text-shadow: 0 0 8px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+html[data-theme="dark"] .th-app .ce-read {
+  border-top: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, var(--panel)), var(--panel) 70%);
+}

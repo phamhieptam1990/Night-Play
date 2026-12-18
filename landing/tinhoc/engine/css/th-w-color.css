@@ -1,0 +1,164 @@
+/* Widget "color": mẫu màu + 3 thanh trượt + dải độ sâu + dải chuyển màu. Dùng lại .thw .thw-seg .thw-key .thw-range .thw-box .thw-field; chỉ phần đặc thù (tiền tố co-).
+   Chữ trên mẫu màu nằm trong nhãn có nền panel (không phụ thuộc màu mẫu) nên luôn đủ tương phản. */
+.co-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: stretch;
+}
+.co-top .co-sw {
+  flex: 1 1 6em;
+}
+.co-sw {
+  position: relative;
+  min-height: 52px;
+  border-radius: 16px;
+  border: 2px solid var(--b-line, var(--line));
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 6px;
+  box-sizing: border-box;
+}
+.co-swl {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  border: 1.5px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.co-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.co-ch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: center;
+}
+.co-ch .thw-range {
+  flex: 1 1 6em;
+  width: auto;
+  min-width: 0;
+}
+.co-cl {
+  flex: 0 0 2.6em;
+}
+.co-val {
+  flex: 0 0 auto;
+}
+.co-cl {
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--ink);
+}
+.co-val {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.15;
+}
+.co-num {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.co-bin {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.co-read[hidden],
+.co-top[hidden] {
+  display: none;
+}
+.co-hex {
+  flex: 1 1 100%;
+}
+:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .co-hex {
+  flex: 1 1 100%;
+}
+.thw-field.co-hex input[type="text"] {
+  flex: 1 1 6em;
+  width: auto;
+  min-width: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  text-transform: uppercase;
+}
+.co-ramp,
+.co-bar {
+  position: relative;
+  display: flex;
+  height: 44px;
+  border-radius: 14px;
+  border: 2px solid var(--b-line, var(--line));
+  overflow: hidden;
+}
+.co-ramp i {
+  flex: 1 1 0;
+}
+.co-bar {
+  overflow: visible;
+  margin: 4px 0 0;
+}
+.co-pin {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 4px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--panel);
+}
+.co-two {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.co-pk {
+  flex: 1 1 0;
+}
+.co-pk input[type="color"] {
+  box-sizing: border-box;
+  width: 56px;
+  height: var(--th-tap, 44px);
+  padding: 2px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  background: var(--panel);
+}
+.co-read {
+  min-height: 3em;
+  font-size: 14px;
+}
+:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .co-ch .thw-range {
+  flex: 1 0 100%;
+  order: 3;
+}
+:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .co-cl {
+  flex: 1 1 auto;
+}
+:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .co-pk {
+  flex: 1 1 100%;
+}
+html[data-theme="dark"] .th-app .co-sw,
+html[data-theme="dark"] .th-app .co-ramp,
+html[data-theme="dark"] .th-app .co-bar {
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 45%, transparent), inset 0 1px 0 color-mix(in srgb, var(--ink) 30%, transparent);
+}
+html[data-theme="dark"] .th-app .co-swl {
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 50%, transparent);
+  border-color: var(--accent);
+}
+html[data-theme="dark"] .th-app .co-read {
+  border-top: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent);
+}

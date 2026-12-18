@@ -55,3 +55,11 @@ Muốn chạy các script cổng (fs-squeeze, contrast, mobile-layout, inclusive
 - `timeline` `{ events:[{y,t,x}], guess?, need? }` → `view`, `all` (hàng ngang khi vừa, danh sách dọc khi chật/fs lớn).
 - `truth` `{ modes?:["table","gate","circuit","bits","region"], start?, ops?, predict?, bitsA?, bitsB? }` (nhiều chế độ thì có ô chọn dạng gốc; một chế độ thì không) → `value {mode,p,q,op,out}`, `predict {ok}`. Cần `js/th-truth-draw.js` (WJS trong build).
 - Vùng widget thật chỉ ~253px cao ở 375×553: bố cục dựng gọn (calc: nhãn + thanh trượt + ô số cùng hàng; stepguide: hình trái chữ phải; truth: công tắc p/q cạnh bảng).
+
+## cells, color (CSS: th-w-cells / th-w-color + chung th-w-common-2; thêm 2026-12-19)
+- Dùng lại lớp chung: `.thw .thw-box .thw-key .thw-seg .thw-field .thw-range .thw-lab .thw-read` + `.th-btn`. Thêm chung: không (chỉ sửa `.thw-seg > .thw-key` min-height 40 -> `--th-tap` 44px). Lớp riêng: `ce-*` (cells), `co-*` (color).
+- Thanh chọn công cụ = `.thw-seg` (không viên thuốc); chỉ một công cụ trong `tools` thì ẩn thanh chọn. Chọn/ô sáng = `aria-checked` / `aria-current` (bản tối neon tự có).
+- `cells` `{ mode?:"list"|"str", name?:"A", items?:[5,8,2,9,4] (tối đa 12), text?:"Banana", tools?:["index","edit","loop","slice","find","split"], ops?:["set","append","insert","del","remove"], start?, loop?:{acc?:"sum|count|max|min|none", pred?:{op:"even|odd|gt|eq",v?}}, slice?:{a,b,s}, find?:{q}, split?:{sep,join} }`. Mỗi ô: chỉ số dương (trên), giá trị, chỉ số âm (dưới). Mặc định tools: list = index, edit, loop, slice; str = index, loop, slice, find, split.
+  - Sự kiện: `index {i,v,err}` (err = IndexError), `edit {op,list,err}`, `loop {i,acc,done}`, `slice {a,b,s,out}`, `find {q,idx}`, `split {parts,joined}`, `value {tool,...}`.
+- `color` `{ tools?:["rgb","depth","gradient"], start?:[r,g,b], depth?:{start?:8,depths?:[1,2,4,8,24],w?,h?}, gradient?:{from?,to?,t?} }`. Sự kiện: `rgb {r,g,b,hex}`, `depth {bits,colors,bytes}`, `gradient {t,r,g,b,hex}`, `value {tool,...}`. Chữ trên mẫu màu luôn nằm trong nhãn nền panel (không phụ thuộc màu mẫu).
+- Chạm bật bit từng kênh: dùng widget `bits` (đã có); `color` dùng thanh trượt + mã nhị phân 8 bit. Cao ở mobile fs1: cells 235-280px, color 216-278px (khi có thanh chọn công cụ).
