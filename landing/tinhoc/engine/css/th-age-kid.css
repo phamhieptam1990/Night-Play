@@ -1,0 +1,9 @@
+/* Hồ sơ kid (lớp 3-5): chữ +15%, vùng chạm 56px, vật Lab to 35%, linh vật to, bo góc lớn, màu tươi hơn. */
+html[data-th-profile="kid"] {
+  --th-fs-boost: 1.15;
+  --th-tap: 56px;
+  --th-radius: 30px;
+  --th-mascot-size: 44px;
+  --th-obj-scale: 1.35;
+  --th-accent-sat: 115%;
+}

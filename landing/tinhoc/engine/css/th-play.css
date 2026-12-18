@@ -1,0 +1,264 @@
+/* Sân chơi một bài: [← · thanh nhiệm vụ · gợi ý] / câu nói của cáo / (hỏi nhanh) / (tab widget) / widget lớn / thẻ kiến thức nổi / màn mở khóa. */
+.th-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+}
+.th-phead {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.th-mbar {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.th-pips {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.th-pips i {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 900;
+  box-sizing: border-box;
+  border: 2px dashed var(--muted);
+  color: var(--muted);
+}
+.th-pips i.p-cur {
+  border: 2px solid var(--accent);
+  color: var(--ink);
+  animation: th-halo 1.6s ease-in-out infinite;
+}
+.th-pips i.p-done {
+  border: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 13px;
+}
+.th-mtext {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.3;
+  font-weight: 800;
+  color: var(--ink);
+}
+.th-hintb {
+  all: unset;
+  box-sizing: border-box;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+  background: color-mix(in srgb, var(--accent) 14%, var(--panel));
+  border: 2px solid var(--accent);
+  color: var(--ink);
+}
+.th-hintb:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.th-foxline {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.th-foxline .th-bubble {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: calc(13.5px * var(--th-fs-boost, 1));
+  line-height: 1.35;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+}
+.th-foxline .th-spk {
+  flex: none;
+}
+.th-ask {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.th-ask[hidden],
+.th-kcard[hidden],
+.th-win[hidden] {
+  display: none;
+}
+.th-ask .th-in {
+  flex: 1 1 120px;
+  min-height: var(--th-tap, 44px);
+  width: auto;
+}
+.th-ask .th-btn {
+  min-height: var(--th-tap, 44px);
+}
+.th-tabs {
+  flex: none;
+  gap: 6px;
+}
+.th-tabs .thw-tab {
+  flex: 1 1 0;
+  justify-content: center;
+  min-width: 0;
+  padding: 0 8px;
+}
+.th-tabs .thw-tab[aria-selected="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.th-tabs .thw-tab[aria-selected="true"]::before {
+  content: "✓";
+  font-weight: 900;
+}
+.th-sbox {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px;
+  border-radius: 24px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.05),
+    0 12px 32px -14px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.th-wbox {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.th-wbox[hidden] {
+  display: none;
+}
+.th-kcard {
+  position: absolute;
+  left: 0;
+  right: 64px;
+  top: calc(100% + 6px);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 6px 40px 6px 12px;
+  border-radius: 16px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--ink);
+  max-height: 62px;
+  overflow: hidden;
+  background: var(--panel);
+  border: 2px solid var(--accent);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.18);
+} /* nằm ở dải đáy (chừa chỗ nút linh vật bên phải) */
+.th-kcard b {
+  font-size: 14px;
+}
+.th-kx {
+  all: unset;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  margin-top: -22px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border-radius: 50%;
+  color: var(--ink);
+}
+.th-kx:focus-visible {
+  outline: 3px solid var(--accent);
+}
+.th-win {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  border-radius: 24px;
+  backdrop-filter: blur(4px);
+}
+.th-wcard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  padding: 18px 16px;
+  border-radius: 24px;
+  background: var(--panel);
+  border: 2px solid var(--accent);
+  color: var(--ink);
+  max-width: 320px;
+}
+.th-wcard b {
+  font-size: 20px;
+}
+.th-wst {
+  font-size: 30px;
+  letter-spacing: 4px;
+  color: var(--accent);
+}
+.th-wst span:not(.on) {
+  color: var(--muted);
+}
+.th-endact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.th-endact .th-btn {
+  flex: 1 1 auto;
+}
+@media (max-height: 560px) {
+  .th-foxline .th-bubble {
+    font-size: 13px;
+    padding: 4px 10px;
+  }
+  .th-sbox {
+    padding: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .th-pips i.p-cur {
+    animation: none;
+  }
+}
+/* cỡ chữ lớn (3–4): đầu sân chơi chiếm nhiều chỗ → cả sân chơi cuộn, vùng widget giữ ≥70% màn */
+:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .th-play {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .th-sbox {
+  flex: 0 0 auto;
+  min-height: 72%;
+  overflow: visible;
+}

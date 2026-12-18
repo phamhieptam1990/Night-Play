@@ -100,11 +100,14 @@ fs.writeFileSync(path.join(dist, "_headers"), [
   "/lp/*.js", "  Cache-Control: no-cache", ""
 ].join("\n"));
 /* Địa chỉ cũ của landing (/gioi-thieu/, /gioi-thieu/en/) chuyển vĩnh viễn về / và /en/; trang Học thử cũ (/ngoaingu/hoc-thu/, /en/ngoaingu/try/) về Trung tâm: _redirects (Cloudflare assets/Netlify) + trang tĩnh dự phòng (meta refresh + canonical) cho host không đọc _redirects */
+/* Tin học (landing/tinhoc, /tinhoc/ = cổng chọn lớp, /tinhoc/lop-N/): /tinhocN (3..12) -> /tinhoc/lop-N/; đường cũ /ngoaingu/tin-hoc/* và /ngoaingu/tin-hoc-10/ (giữ vĩnh viễn) -> 301 sang /tinhoc/... */
+const TINHOC_REDIRECTS = ["/ngoaingu/tin-hoc-10  /tinhoc/lop-10/  301", "/ngoaingu/tin-hoc-10/  /tinhoc/lop-10/  301", "/ngoaingu/tin-hoc  /tinhoc/  301", "/ngoaingu/tin-hoc/  /tinhoc/  301", "/ngoaingu/tin-hoc/*  /tinhoc/:splat  301"]
+  .concat([3, 4, 5, 6, 7, 8, 9, 10, 11, 12].flatMap(n => ["/tinhoc" + n + "  /tinhoc/lop-" + n + "/  301", "/tinhoc" + n + "/  /tinhoc/lop-" + n + "/  301"]));
 if (TARGET !== "admin") {
-  fs.writeFileSync(path.join(dist, "_redirects"), ["/tinhoc10  /ngoaingu/tin-hoc-10/  301", "/tinhoc10/  /ngoaingu/tin-hoc-10/  301", "/gioi-thieu/en/  /en/  301", "/gioi-thieu/en  /en/  301", "/gioi-thieu/  /  301", "/gioi-thieu  /  301", "/ngoaingu/hoc-thu  /ngoaingu/hoc/  301", "/ngoaingu/hoc-thu/  /ngoaingu/hoc/  301", "/ngoaingu/hoc-thu/*  /ngoaingu/hoc/  301",
+  fs.writeFileSync(path.join(dist, "_redirects"), [...TINHOC_REDIRECTS, "/gioi-thieu/en/  /en/  301", "/gioi-thieu/en  /en/  301", "/gioi-thieu/  /  301", "/gioi-thieu  /  301", "/ngoaingu/hoc-thu  /ngoaingu/hoc/  301", "/ngoaingu/hoc-thu/  /ngoaingu/hoc/  301", "/ngoaingu/hoc-thu/*  /ngoaingu/hoc/  301",
     "/en/ngoaingu/try  /en/ngoaingu/learn/  301", "/en/ngoaingu/try/  /en/ngoaingu/learn/  301", "/en/ngoaingu/try/*  /en/ngoaingu/learn/  301", "/google3c394dfd6adb6f09.html  /google-verify.txt  200", ""].join("\n"));
   fs.writeFileSync(path.join(dist, "google-verify.txt"), "google-site-verification: google3c394dfd6adb6f09.html");   // Search Console: tệp .html bị Cloudflare chuyển 307 sang đường dẫn bỏ đuôi, nên phục vụ bằng rewrite 200
-  for (const [dir, to] of [["gioi-thieu", "/"], ["gioi-thieu/en", "/en/"]]) {
+  for (const [dir, to] of [["gioi-thieu", "/"], ["gioi-thieu/en", "/en/"], ["ngoaingu/tin-hoc-10", "/tinhoc/lop-10/"], ["ngoaingu/tin-hoc", "/tinhoc/"], ["tinhoc10", "/tinhoc/lop-10/"]]) {
     fs.mkdirSync(path.join(dist, dir), { recursive: true });
     fs.writeFileSync(path.join(dist, dir, "index.html"), '<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Play Hub</title><meta name="robots" content="noindex"><link rel="canonical" href="https://nightplay.vn' + to + '"><meta http-equiv="refresh" content="0;url=' + to + '"></head><body><a href="' + to + '">Play Hub</a></body></html>\n');
   }

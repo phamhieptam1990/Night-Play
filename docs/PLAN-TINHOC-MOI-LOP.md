@@ -13,7 +13,7 @@ Nguồn chương trình: Chương trình GDPT 2018 môn Tin học / Tin học v�
 
 ### 1.1 Thư mục đích
 ```
-landing/ngoaingu/tin-hoc/
+landing/tinhoc/
   index.html                  cổng chọn lớp (sinh)
   engine/                     DÙNG CHUNG (chuyển từ tin-hoc-10/{css,js,widgets,img})
     css/  th-base, th-lab, th-play, th-pro, th-open, th-fx, th-iso, th-motion, th-ui, th-dark, th-big, th-w-*.css
@@ -31,10 +31,10 @@ landing/ngoaingu/tin-hoc/
 Gợi ý chia lớp-dữ-liệu dùng chung nếu SGK trùng: không; mỗi lớp một thư mục riêng cho đơn giản.
 
 ### 1.2 URL
-- Cổng chọn lớp: `/ngoaingu/tin-hoc/`
-- Lớp: `/ngoaingu/tin-hoc/lop-10/` (dùng `lop-<N>`, không để số trần).
-- Đường tắt (thêm vào `_redirects` trong scripts/build.js, hiện có `/tinhoc10`): giữ `/tinhoc10` và `/tinhoc10/` -> `/ngoaingu/tin-hoc/lop-10/` (301); thêm `/tinhoc` -> `/ngoaingu/tin-hoc/`, và `/tinhoc<N>` -> `/ngoaingu/tin-hoc/lop-<N>/`.
-- Đường cũ `/ngoaingu/tin-hoc-10/` -> 301 sang `/ngoaingu/tin-hoc/lop-10/` (giữ vĩnh viễn, link đã chia sẻ).
+- Cổng chọn lớp: `/tinhoc/`
+- Lớp: `/tinhoc/lop-10/` (dùng `lop-<N>`, không để số trần).
+- Đường tắt (thêm vào `_redirects` trong scripts/build.js, hiện có `/tinhoc10`): giữ `/tinhoc10` và `/tinhoc10/` -> `/tinhoc/lop-10/` (301); thêm `/tinhoc` -> `/tinhoc/`, và `/tinhoc<N>` -> `/tinhoc/lop-<N>/`.
+- Đường cũ `/tinhoc/lop-10/` -> 301 sang `/tinhoc/lop-10/` (giữ vĩnh viễn, link đã chia sẻ).
 - canonical/sitemap/og dùng URL mới; `landing/ngoaingu/shell.json` (danh sách trang vỏ) đổi đường dẫn tương ứng.
 
 ### 1.3 Trang cổng chọn lớp
@@ -46,13 +46,13 @@ Gợi ý chia lớp-dữ-liệu dùng chung nếu SGK trùng: không; mỗi lớ
 
 ### 1.4 Di chuyển từ tin-hoc-10 hiện tại (an toàn)
 Làm theo thứ tự, mỗi bước chạy được và kiểm bằng ảnh:
-1. `git mv landing/ngoaingu/tin-hoc-10/{css,js,widgets,img} landing/ngoaingu/tin-hoc/engine/`.
-2. `git mv landing/ngoaingu/tin-hoc-10/lessons landing/ngoaingu/tin-hoc/lop-10/lessons` (b01, b04, b13 + các bài mới).
+1. `git mv landing/tinhoc-10/{css,js,widgets,img} landing/tinhoc/engine/`.
+2. `git mv landing/tinhoc-10/lessons landing/tinhoc/lop-10/lessons` (b01, b04, b13 + các bài mới).
 3. Tách khỏi `js/th-data.js` (TOPICS, READY, lid) sang `lop-10/config.js`; `th-data.js` chỉ còn hàm nạp (`TH.loadClass`).
 4. Đổi tên global `window.TH10` -> `window.TH` (giữ alias `window.TH10 = window.TH` trong 1 giai đoạn để lessons cũ chạy). Tệp: toàn bộ js/, widgets/, lessons/.
 5. Các tệp có chuỗi `tin-hoc-10` cần đổi: js/th-icons.js, js/th-objects.js, js/th-core.js, lessons/b01,b04,b13.js, index.html, scripts/ngoaingu/build-tinhoc10.js (đổi tên -> build-tinhoc.js, tham số lớp), scripts/ngoaingu/gen-tinhoc10-icons.js, scripts/build.js (`_redirects`), landing/ngoaingu/shell.json. Dùng `grep -rn "tin-hoc-10\|tinhoc10\|TH10"` để rà.
 6. Tệp liên quan ngoài thư mục: `landing/ngoaingu/js/th10-personas.js` -> `th-personas.js`; docs đổi tên (giữ tên cũ làm trang chỉ đường): TINHOC10-FORMAT.md -> TINHOC-FORMAT.md, TINHOC10-STYLE-PRO.md -> TINHOC-STYLE-PRO.md, `docs/tinhoc10-notes/` -> `docs/tinhoc-notes/lop10/`.
-7. Thêm redirect `/ngoaingu/tin-hoc-10/` và đường tắt; kiểm tra bằng curl trên bản build `dist/`.
+7. Thêm redirect `/tinhoc/lop-10/` và đường tắt; kiểm tra bằng curl trên bản build `dist/`.
 8. sw.js: bump version + cập nhật danh sách precache nếu có đường cũ.
 
 ### 1.5 Khóa localStorage th10-* -> th-*
@@ -181,7 +181,7 @@ Lớp 11-12 có hai định hướng (Khoa học máy tính / Tin học ứng d�
 Bản quyền: diễn đạt lại, hình tự vẽ, ghi nguồn tham khảo ở chân trang như lớp 10 ("Tham khảo: SGK Tin học <N> Kết nối tri thức"); không đưa ảnh/đoạn văn SGK, không đưa file OCR vào repo.
 
 ## 6. Schema cấu hình lớp (mẫu để điền)
-Tệp `landing/ngoaingu/tin-hoc/lop-<N>/config.js` (script thường; đăng ký vào `window.TH`). Mẫu cho lớp 7 (CHỈ MINH HỌA, đối chiếu SGK):
+Tệp `landing/tinhoc/lop-<N>/config.js` (script thường; đăng ký vào `window.TH`). Mẫu cho lớp 7 (CHỈ MINH HỌA, đối chiếu SGK):
 ```js
 /* Cấu hình Tin học lớp 7. Điền từ docs/tinhoc-notes/lop7/. Tên bài theo mục lục SGK Kết nối tri thức. */
 TH.registerClass({
@@ -222,11 +222,11 @@ Mẫu rỗng cho agent sau: tệp `docs/tinhoc-notes/_template-config.js` do vi�
 
 ## 7. Danh sách refactor theo thứ tự
 Tiên quyết: agent khung hiện tại hoàn tất và lớp 10 chạy ổn (chụp ảnh nền chuẩn trước khi bắt đầu). Giao Sonnet (tối đa 2-3 song song, tệp riêng). Mỗi việc xong = tiêu chí trong CHECKLIST. R1 trước, R2-R3 có thể song song sau khi R1 xong.
-- R1 Chuyển thư mục (mục 1.4 bước 1-2, 5-6): tệp `landing/ngoaingu/tin-hoc/engine/**`, `lop-10/**`; đường tắt. Xong khi: trang chạy ở URL mới, giống ảnh trước, không 404 trong console.
+- R1 Chuyển thư mục (mục 1.4 bước 1-2, 5-6): tệp `landing/tinhoc/engine/**`, `lop-10/**`; đường tắt. Xong khi: trang chạy ở URL mới, giống ảnh trước, không 404 trong console.
 - R2 Đổi namespace TH10 -> TH (alias tạm) + store khóa th-* có đọc khóa cũ (mục 1.5): th-core.js, th-progress.js, th-persona.js, th-fx.js, th-sfx.js, th-open.js, th-lab.js. Xong khi: người dùng cũ giữ tiến độ/linh vật (test bằng localStorage mẫu), không còn ghi khóa th10-*.
 - R3 Cấu hình lớp: tách TOPICS/READY ra `lop-10/config.js`, `TH.registerClass`, `TH.loadClass`; script check config. Xong khi: lớp 10 dựng từ config, check-tinhoc-config OK.
 - R4 Build đa lớp: `scripts/ngoaingu/build-tinhoc.js [lớp|all]` sinh index.html từng lớp + cổng; widget/CSS tải theo `config.widgets`; sitemap, `_redirects`, shell.json, sw. Xong khi: build all không lỗi, redirect đúng (curl dist).
-- R5 Cổng chọn lớp `/ngoaingu/tin-hoc/`: giao diện theo mục 1.3, 1 màn hình mobile, cỡ chữ lớn đổi layout. Xong khi: check fs1-4 sáng/tối đạt, check-inclusive P1:0 P2:0.
+- R5 Cổng chọn lớp `/tinhoc/`: giao diện theo mục 1.3, 1 màn hình mobile, cỡ chữ lớn đổi layout. Xong khi: check fs1-4 sáng/tối đạt, check-inclusive P1:0 P2:0.
 - R6 Hồ sơ độ tuổi: th-age.js + th-age-{kid,mid,teen}.css + token hóa kích thước linh vật/vùng chạm/cỡ chữ ở component chung; công tắc "Giao diện" ở menu Tôi. Xong khi: lớp 10 không đổi (teen), thử lớp mẫu kid/mid thấy khác rõ; không điều kiện theo lớp rải rác.
 - R7 Lab co giãn: `th-lab-pos.js` (POS_BY_N, N=3..8), vật to theo hồ sơ, chủ đề chùm. Xong khi: ảnh Lab N=3,4,5,6,8 đẹp ở fs1 và fs4, ngưỡng đổi lưới đúng, không vật đè nhau.
 - R8 Persona tách khỏi topic: bỏ phụ thuộc `topic:1..6`, `topics[i].mascot`, đổi tên th10-personas.js -> th-personas.js. Xong khi: mọi lớp chọn bạn bất kỳ, màn chủ đề đúng bạn dẫn.

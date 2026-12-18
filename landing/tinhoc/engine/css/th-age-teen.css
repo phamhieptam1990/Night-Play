@@ -1,0 +1,10 @@
+/* Hồ sơ teen (lớp 10-12, mặc định): giữ nguyên giao diện hiện tại. Token: --th-fs-boost (nhân cỡ chữ riêng của Tin học), --th-tap (vùng chạm tối thiểu), --th-radius (bo góc thẻ),
+   --th-mascot-size (nút linh vật ở thanh trên), --th-obj-scale (cỡ vật 3D ở Lab), --th-accent-sat (độ bão hòa nhấn). Xem docs/PLAN-TINHOC-MOI-LOP.md mục 2. */
+:root, html[data-th-profile="teen"] {
+  --th-fs-boost: 1;
+  --th-tap: 44px;
+  --th-radius: 24px;
+  --th-mascot-size: 32px;
+  --th-obj-scale: 1;
+  --th-accent-sat: 100%;
+}

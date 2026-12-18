@@ -1,0 +1,9 @@
+/* Hồ sơ mid (lớp 6-9): chữ +5%, vùng chạm 48px, vật Lab to 15%, linh vật vừa. */
+html[data-th-profile="mid"] {
+  --th-fs-boost: 1.05;
+  --th-tap: 48px;
+  --th-radius: 26px;
+  --th-mascot-size: 38px;
+  --th-obj-scale: 1.15;
+  --th-accent-sat: 108%;
+}

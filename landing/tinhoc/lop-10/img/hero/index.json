@@ -1,0 +1,172 @@
+{
+ "b01": {
+  "svg": "b01.svg",
+  "webp": "b01.webp",
+  "t": "đèn thông tin trên chồng dữ liệu"
+ },
+ "b02": {
+  "svg": "b02.svg",
+  "webp": "b02.webp",
+  "t": "điện thoại, đồng hồ, laptop kết nối"
+ },
+ "b03": {
+  "svg": "b03.svg",
+  "webp": "b03.webp",
+  "t": "khối dữ liệu: số, chữ, hình"
+ },
+ "b04": {
+  "svg": "b04.svg",
+  "webp": "b04.webp",
+  "t": "công tắc 0 và 1"
+ },
+ "b05": {
+  "svg": "b05.svg",
+  "webp": "b05.webp",
+  "t": "cổng lôgic đúng / sai"
+ },
+ "b06": {
+  "svg": "b06.svg",
+  "webp": "b06.webp",
+  "t": "loa, sóng âm và khung ảnh"
+ },
+ "b07": {
+  "svg": "b07.svg",
+  "webp": "b07.webp",
+  "t": "laptop, điện thoại, USB"
+ },
+ "b08": {
+  "svg": "b08.svg",
+  "webp": "b08.webp",
+  "t": "mạng: máy tính nối về bộ chia"
+ },
+ "b09": {
+  "svg": "b09.svg",
+  "webp": "b09.webp",
+  "t": "khiên và ổ khoá an toàn"
+ },
+ "b10": {
+  "svg": "b10.svg",
+  "webp": "b10.webp",
+  "t": "quả địa cầu Internet và kính lúp"
+ },
+ "b11": {
+  "svg": "b11.svg",
+  "webp": "b11.webp",
+  "t": "bản quyền: huy hiệu c và cán cân"
+ },
+ "b12": {
+  "svg": "b12.svg",
+  "webp": "b12.webp",
+  "t": "cửa sổ phần mềm thiết kế"
+ },
+ "b13": {
+  "svg": "b13.svg",
+  "webp": "b13.webp",
+  "t": "ghép hình cơ bản"
+ },
+ "b14": {
+  "svg": "b14.svg",
+  "webp": "b14.webp",
+  "t": "đường cong Bezier và chữ T"
+ },
+ "b15": {
+  "svg": "b15.svg",
+  "webp": "b15.webp",
+  "t": "khung ảnh hoàn thiện, tia sáng"
+ },
+ "b16": {
+  "svg": "b16.svg",
+  "webp": "b16.webp",
+  "t": "cửa sổ Python với con trăn"
+ },
+ "b17": {
+  "svg": "b17.svg",
+  "webp": "b17.webp",
+  "t": "biến: hộp nhãn chứa giá trị"
+ },
+ "b18": {
+  "svg": "b18.svg",
+  "webp": "b18.webp",
+  "t": "bàn phím vào, màn hình ra"
+ },
+ "b19": {
+  "svg": "b19.svg",
+  "webp": "b19.webp",
+  "t": "rẽ nhánh if"
+ },
+ "b20": {
+  "svg": "b20.svg",
+  "webp": "b20.webp",
+  "t": "vòng lặp for"
+ },
+ "b21": {
+  "svg": "b21.svg",
+  "webp": "b21.webp",
+  "t": "vòng lặp while: đồng hồ điều kiện"
+ },
+ "b22": {
+  "svg": "b22.svg",
+  "webp": "b22.webp",
+  "t": "danh sách: dãy ô đánh số"
+ },
+ "b23": {
+  "svg": "b23.svg",
+  "webp": "b23.webp",
+  "t": "thao tác danh sách: thêm, xoá, sắp xếp"
+ },
+ "b24": {
+  "svg": "b24.svg",
+  "webp": "b24.webp",
+  "t": "xâu kí tự: chuỗi ô chữ"
+ },
+ "b25": {
+  "svg": "b25.svg",
+  "webp": "b25.webp",
+  "t": "cắt và ghép xâu kí tự"
+ },
+ "b26": {
+  "svg": "b26.svg",
+  "webp": "b26.webp",
+  "t": "hàm: cỗ máy nhận vào, trả ra"
+ },
+ "b27": {
+  "svg": "b27.svg",
+  "webp": "b27.webp",
+  "t": "tham số: các cổng nhận giá trị"
+ },
+ "b28": {
+  "svg": "b28.svg",
+  "webp": "b28.webp",
+  "t": "phạm vi biến: hộp trong hộp"
+ },
+ "b29": {
+  "svg": "b29.svg",
+  "webp": "b29.webp",
+  "t": "lỗi: tam giác cảnh báo và bọ"
+ },
+ "b30": {
+  "svg": "b30.svg",
+  "webp": "b30.webp",
+  "t": "gỡ lỗi: kính lúp soi mã"
+ },
+ "b31": {
+  "svg": "b31.svg",
+  "webp": "b31.webp",
+  "t": "chương trình đơn giản: mã + nút chạy"
+ },
+ "b32": {
+  "svg": "b32.svg",
+  "webp": "b32.webp",
+  "t": "ôn tập: chồng sách Python và sao"
+ },
+ "b33": {
+  "svg": "b33.svg",
+  "webp": "b33.webp",
+  "t": "nghề đồ họa: bảng vẽ và bút"
+ },
+ "b34": {
+  "svg": "b34.svg",
+  "webp": "b34.webp",
+  "t": "nghề phần mềm: cửa sổ mã và bánh răng"
+ }
+}

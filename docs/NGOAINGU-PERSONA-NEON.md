@@ -195,7 +195,7 @@ Không đạt thì tăng tỉ lệ pha `--nx` ở nền/kính (tối đa nền �
 | `docs/CHECKLIST-NGOAINGU-PERSONA-NEON.md` | Danh sách việc khi bắt tay làm (theo thói quen task lớn có checklist) |
 
 ## 12. Tin học 10 — 6 bạn linh vật-theme (bộ chọn RIÊNG, không vào lưới 9 bạn Ngoại Ngữ)
-Trang Tin học 10 đặt cứng `html[data-persona="<id>"]`; `js/persona-theme.js` (IDS/NAMES) KHÔNG đổi. Dữ liệu một chỗ: `js/th10-personas.js` (`window.TH10_PERSONAS`). Hue đo theo HLS; 6 bạn cách nhau ≥ 46°.
+Trang Tin học 10 đặt cứng `html[data-persona="<id>"]`; `js/persona-theme.js` (IDS/NAMES) KHÔNG đổi. Dữ liệu một chỗ: `js/th-personas.js` (`window.TH_PERSONAS`). Hue đo theo HLS; 6 bạn cách nhau ≥ 46°.
 Không thể cách ≥ 25° với cả 9 bạn Ngoại Ngữ (chúng đã phủ gần hết vòng màu; thử ngẫu nhiên 300 nghìn bộ 6 hue cách nhau ≥ 45° chỉ được cách xa nhất ~11°), nên chọn bộ hue xa nhất rồi đo bằng check-persona-diff (ngưỡng §7 giữ nguyên): Cyber Fox đạt cả sáng + tối.
 | id | Tên | Chủ đề sách | `--nx` | `--nk` | hue | Vật thể hero | Trạng thái |
 |---|---|---|---|---|---|---|---|

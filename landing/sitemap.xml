@@ -262,6 +262,16 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://nightplay.vn/tinhoc/</loc>
+    <lastmod>__BUILD_DATE__</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nightplay.vn/tinhoc/lop-10/</loc>
+    <lastmod>__BUILD_DATE__</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://nightplay.vn/ngoaingu/cong-cu/</loc>
     <lastmod>__BUILD_DATE__</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/ngoaingu/cong-cu/"/>
