@@ -6,7 +6,7 @@
   var root = document.documentElement, BASE = "/ngoaingu/assets/iso/", cache = {}, uid = 0, timer = 0, last = "";
   var TARGETS = [   /* [selector chứa, nơi chèn, lớp thêm] — chèn đầu phần tử chứa (trừ khi ghi khác) */
     [".ng-pick > .ng-sum", "", "pn-home"],
-    [".cs-agecard", "", "pn-age"],
+    /* thẻ chọn tuổi (.cs-agecard) giữ hình ABC / tai nghe ở mọi thiết bị, không chèn vật thể hero */
     [".m-me-body", "", "pn-sheet"],
     [".m-dict-hint", "", "pn-dict"],   /* trạng thái rỗng của Từ điển (chưa tra) */
     [".ng-hero-txt, .vp-hero", "", "pn-desk"]
