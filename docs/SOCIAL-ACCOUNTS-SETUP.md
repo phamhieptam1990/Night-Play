@@ -164,4 +164,5 @@ Thương hiệu: `#PlayHub` `#NightPlay` `#nightplayvn`. Học Vui: `#HocVui` `#
 Thư mục: `scripts/video/social/out/brand/` (đã git-ignore, sinh lại được).
 - `avatar-1080.png` (avatar chung, Mochi nền cam), `avatar-check-40.png` (xem thử 40/80/160 px tròn)
 - `fb-cover-1702x630.png` (bìa Facebook, tỉ lệ 2,7:1, vùng an toàn giữa 1120 px)
+- `tiktok-bg-1080x1920.png` (nền dọc TikTok: dùng làm nền video/story; TikTok không có ảnh bìa hồ sơ; chữ và linh vật nằm vùng an toàn, chừa đáy 320 px và mép phải 140 px)
 - `ig-highlight-game-1080x1920.png`, `ig-highlight-hocvui-1080x1920.png`, `ig-highlight-ngoaingu-1080x1920.png`

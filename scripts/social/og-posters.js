@@ -22,10 +22,16 @@ const ngoaingu = (l) => { const en = l === "en"; return poster({ bg: SKY_TEAL, i
   css: ".ring{position:absolute;left:700px;top:70px;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.30),rgba(255,255,255,.06) 65%,transparent 70%);border:5px solid rgba(255,255,255,.55)}",
   body: `<div class="ring"></div><img class="m" style="left:712px;top:84px;width:420px" src="${svg("landing/ngoaingu/assets/rp/ask-way.svg")}">` +
     tile(650, 440, "linear-gradient(145deg,#7EE0FF,#1E9AE0)", 56, -10, "A") + tile(1078, 215, "linear-gradient(145deg,#FF9AB8,#E8466F)", 56, 9, "あ") + tile(1020, 440, "linear-gradient(145deg,#FFD36A,#FF9A2A)", 56, -7, "한") }); };
-const tt = () => poster({ bg: SKY_BLUE, ink: "#14339A", pillBg: "linear-gradient(180deg,#34D399,#0F9F7A)", size: 112, pill: "GAME · HỌC VUI · NGOẠI NGỮ", a: "Play Hub", b: "chơi là học",
-  desc: "Game ngắn, Học Vui lớp 1–5, luyện ngoại ngữ. <em>Không quảng cáo</em>.", url: "nightplay.vn",
-  body: `<img class="m" style="left:1040px;top:16px;width:104px;border-radius:50%" src="${"data:image/png;base64," + require("fs").readFileSync(path.join(root, "landing/tt/avatar.png")).toString("base64")}">` +
-    ["🎮|#FFD9B0|Game ngắn|Không quảng cáo|158", "📚|#CFF5DC|Học Vui lớp 1–5|Toán · Tiếng Việt · Anh|298", "🗣️|#C9F1FA|Ngoại ngữ|Anh · Nhật · Hàn|438"].map((s) => { const [e, c, t, d, y] = s.split("|"); return `<div class="card" style="left:670px;top:${y}px;width:470px"><i style="background:${c}">${e}</i><span><b>${t}</b><small>${d}</small></span></div>`; }).join("") });
+const MAS = { g: "shared/art/mascot-n3-ban-bi-khe-hep.svg", b: "shared/art/learn/math/math_head.svg", l: "landing/ngoaingu/assets/mascot.svg" };   // linh vật SVG của site làm icon thẻ
+const ico = (k) => `<img src="${svg(MAS[k])}" width="70" height="70" style="object-fit:contain">`;
+const hub = (l, avatar) => { const en = l === "en";
+  const rows = en ? [["g", "#FFE2B8", "Quick games", "No ads"], ["b", "#D6F3DF", "Fun Learning 1–5", "Maths · Vietnamese · English"], ["l", "#D2F1F8", "Languages", "English · Japanese · Korean"]]
+    : [["g", "#FFE2B8", "Game ngắn", "Không quảng cáo"], ["b", "#D6F3DF", "Học Vui lớp 1–5", "Toán · Tiếng Việt · Anh"], ["l", "#D2F1F8", "Ngoại ngữ", "Anh · Nhật · Hàn"]];
+  return poster({ bg: SKY_BLUE, ink: "#14339A", pillBg: "linear-gradient(180deg,#34D399,#0F9F7A)", size: 100,
+    pill: en ? "GAMES · LEARNING · LANGUAGES" : "GAME · HỌC VUI · NGOẠI NGỮ", a: "Play Hub", b: avatar ? (en ? "play is learning" : "chơi là học") : (en ? "play & learn" : "chơi và học"),
+    desc: en ? "Quick games, learning for grades&nbsp;1&#8288;–&#8288;5 and language practice. <em>No ads</em>." : "Game ngắn, Học Vui lớp&nbsp;1&#8288;–&#8288;5, luyện ngoại ngữ. <em>Không quảng cáo</em>.", url: "nightplay.vn" + (en ? "/en" : ""),
+    body: (avatar ? `<img class="m" style="left:1040px;top:16px;width:104px;border-radius:50%" src="data:image/png;base64,${require("fs").readFileSync(path.join(root, "landing/tt/avatar.png")).toString("base64")}">` : "") +
+      rows.map((r, i) => `<div class="card" style="left:670px;top:${158 + i * 140}px;width:470px"><i style="background:${r[1]}">${ico(r[0])}</i><span><b>${r[2]}</b><small>${r[3]}</small></span></div>`).join("") }); };
 const hocvui = (l) => { const en = l === "en"; const a = (f) => svg("shared/art/learn/" + f);
   return poster({ bg: SKY_BLUE, ink: "#14339A", pillBg: "linear-gradient(180deg,#34D399,#0F9F7A)", size: 112,
     pill: en ? "FUN LEARNING · GRADES 1–5 ⭐" : "HỌC VUI · LỚP 1–5 ⭐", a: en ? "Learn by" : "Học qua", b: en ? "playing" : "trò chơi",
@@ -39,6 +45,7 @@ const jobs = [
   { html: hocvui("vi"), out: path.join(IMG, "og-hocvui.png") }, { html: hocvui("en"), out: path.join(IMG, "og-hocvui-en.png") },
   { html: game("vi"), out: path.join(IMG, "og-game.png") }, { html: game("en"), out: path.join(IMG, "og-game-en.png") },
   { html: ngoaingu("vi"), out: path.join(NG, "og-vi.png") }, { html: ngoaingu("en"), out: path.join(NG, "og-en.png") },
-  { html: tt(), out: path.join(root, "landing", "tt", "og.png") },
+  { html: hub("vi", true), out: path.join(root, "landing", "tt", "og.png") },
+  { html: hub("vi", false), out: path.join(IMG, "og.png") }, { html: hub("en", false), out: path.join(IMG, "og-en.png") },
 ];
 shoot(jobs);

@@ -9,7 +9,8 @@
 .tt-row{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 14px 10px 10px;border-radius:24px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink);text-decoration:none;transition:transform .15s}
 .tt-row:active{transform:scale(.98)}
 .tt-ic{flex:0 0 44px;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:23px;background:var(--ic,var(--accent))}
-.tt-row.game{--ic:#F59E0B}.tt-row.learn{--ic:#22C55E}.tt-row.ln{--ic:#06B6D4}
+.tt-row.game{--ic:#FFE2B8}.tt-row.learn{--ic:#D6F3DF}.tt-row.ln{--ic:#D2F1F8}
+.tt-ic img{width:40px;height:40px;object-fit:contain;display:block}
 .tt-tx{flex:1 1 auto;min-width:0;display:grid;gap:2px}
 .tt-tx b{font-size:17px;line-height:1.2}
 .tt-tx small{font-size:13px;line-height:1.25;color:var(--muted)}
