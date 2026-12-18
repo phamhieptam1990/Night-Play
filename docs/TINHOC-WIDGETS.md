@@ -1,5 +1,15 @@
 # Hợp đồng widget Tin học
 
+## LUẬT BẮT BUỘC khi làm/sửa widget Tin học (chủ site chốt 2026-12-18; Opus không duyệt nếu thiếu)
+1. **Chỉ chụp/duyệt trong TRANG BÀI THẬT** (`/tinhoc/lop-10/#b04`, mobile 375×553), không dùng khung giả/trang trần. Trang thật có: thanh tiêu đề (‹, tên bài, bóng đèn), thẻ nhiệm vụ, hàng tab viên thuốc, widget nằm PHẲNG full-bề-ngang trong panel (KHÔNG thẻ/viền/nền bo tròn riêng bao ngoài), linh vật "?" góc dưới. Dùng `scripts/ngoaingu/shot-th-widget.js` (mount vào `.th-wbox`).
+2. **Máy chủ thử phải phục vụ đủ như deploy** (`/shared/` ở gốc repo: phông Inter, v.v.). Ảnh có chữ serif/console 404 = đo sai, không tính.
+3. **Ảnh chuẩn để so** (bits ở bài B4): `docs/tinhoc-ref/chuan-b04-{light,dark}-fs{1,4}.png`. Mọi widget phải giống: cùng padding, nút, phông, bo góc, token màu.
+4. **Bản TỐI phải có ánh sáng LED/neon** như `engine/css/th-dark.css`: khối nổi (0 4px 0 depth + viền trên sáng), phần tử bật/đúng/đang chạy = nền tối + viền & chữ accent + glow `0 0 14px color-mix(in srgb, var(--accent) 60%, transparent)`, LED nhỏ `0 0 8px var(--accent)`, nút chính glow accent 45%. Chỉ dùng biến theme.
+5. **Logic thao tác trên điện thoại**: chạm/bấm nút to (≥44px) ở vùng ngón cái, một tay; không giả định bàn phím rời, hover, phím tắt, kéo-thả tinh; phần chỉ hợp desktop (vd hai bàn tay gõ 10 ngón) bỏ trên mobile. Bị chật thì ĐỔI bố cục, không ép nén (fs lớn xếp dọc).
+6. **Không điều khiển kiểu viên thuốc trong widget** dễ lẫn với hàng tab của bài: dùng công tắc gạt/segmented nhỏ trong nội dung.
+7. **Cổng bắt buộc** (0 lỗi mới, liệt kê từng script ✓/lỗi trong báo cáo): check-tinhoc-config, check-tinhoc-lessons, check-fs-squeeze, check-inclusive (P1:0 P2:0), check-contrast, check-mobile-layout, check-console (đủ /shared), check-active-contrast, check-icon-contrast, check-glass-cards; fs1+fs4, sáng+tối. Chưa đạt = làm lại, không commit.
+8. Agent tự tạo khung/layout/kiểu riêng khác trang thật = làm lại.
+
 Một widget = một tệp `landing/tinhoc/engine/widgets/<tên>.js` đăng ký bằng `TH.widget("tên", mount)`. Lớp nào dùng thì khai tên trong `config.widgets` (build chỉ tải widget đó + CSS tương ứng).
 
 ```js
@@ -14,4 +24,10 @@ TH.widget("tên", function mount(el, params, api) {
 - Trả về `{ destroy }` (bắt buộc; gỡ bộ hẹn giờ/nghe sự kiện toàn cục nếu có). Nếu quên, `TH.mountWidget` bù một `destroy` rỗng. `check`/`hint` tùy chọn.
 - CSS riêng `engine/css/th-w-<nhóm>.css`, chỉ dùng token (`--accent --panel --ink --line --muted`, vùng chạm `--th-tap`, bo góc `--th-radius`), không điều kiện theo lớp.
 - Bàn phím được (Tab/Enter/mũi tên), `aria-label` cho nút chỉ có icon, không cuộn trong widget, qua cổng fs1-4 sáng/tối.
-- 7 widget hiện có: pipe, units, bits, divide2, binadd, shapes, star. Danh mục đích và gợi ý theo lớp: docs/PLAN-TINHOC-MOI-LOP.md mục 4.
+- Widget hiện có: pipe, units, bits, divide2, binadd, shapes, star, sortmatch, quiz-pick, keyboard, mouse, maze (CSS: th-w-sort / th-w-input / th-w-maze; tham số ở đầu mỗi tệp widgets/*.js). Danh mục đích và gợi ý theo lớp: docs/PLAN-TINHOC-MOI-LOP.md mục 4.
+
+## pyrun + trace (Python mô phỏng)
+- Bộ thông dịch dùng chung: `engine/js/th-py-lex|fstr|parse|lib|built|eval|ui.js` (build nạp trước widget qua `WJS` trong build-tinhoc.js). `TH.py.run(src, {inputs, trace, maxSteps})` → `{out, error:{kind,msg,line}, events}`. Hỗ trợ: print/input/int/float/str/bool, + - * / // % **, so sánh (chuỗi), and/or/not, if/elif/else, for/while/break/continue, range, list/xâu (chỉ số, cắt lát, phương thức), def/return/global, f-string/format, round/abs/min/max/sum/sorted/len..., import math, list comprehension. Chưa có: dict, set, class, try, lambda. Test: `node scripts/ngoaingu/test-th-py.js -v` (59 ca, so với python3).
+- `pyrun` params: `{ code, input?, rows?, examples?:[{label,code,input?}], readonly? }`; sự kiện `run {ok,out,error,line,steps,code}`, `edit`, `value`.
+- `trace` params: `{ code, input?, editable?, speed? }`; sự kiện `step {i,total,line}`, `done {steps,out,error}`, `play`, `value`.
+- Mobile: pyrun tách 2 màn (Soạn: mã + nút chèn nhanh + Chạy; Kết quả + Sửa mã) khi khung <520px; cỡ chữ lớn (fs>=1.3) xếp dọc.
