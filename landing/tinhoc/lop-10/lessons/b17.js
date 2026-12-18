@@ -9,7 +9,7 @@ TH.defineLesson("b17", {
       name: "pyrun",
       label: "Gán biến",
       info: [
-        { t: "Ví dụ", x: "Chạm một ví dụ rồi bấm Chạy.", sel: ".pr-ex" },
+        { t: "Ví dụ", x: "Chọn một ví dụ ở ô chọn rồi bấm Chạy.", sel: ".pr-sel" },
         { t: "Mã", x: "Sửa số trong mã để thử giá trị khác.", sel: ".pr-ed" },
       ],
       params: {
@@ -65,7 +65,7 @@ TH.defineLesson("b17", {
     {
       tab: 0,
       text: "Chạy ví dụ Đổi chỗ",
-      hint: "Chạm Đổi chỗ rồi bấm Chạy.",
+      hint: "Ô chọn ví dụ: Đổi chỗ, rồi bấm Chạy.",
       when: { type: "run", ok: true, out: "7 10\n" },
       say: "x và y đã đổi chỗ cho nhau!",
       card: { title: "Gán đồng thời", text: "x, y = y, x đổi giá trị hai biến ngay trong một dòng, không cần biến trung gian." },
@@ -73,7 +73,7 @@ TH.defineLesson("b17", {
     {
       tab: 0,
       text: "Chạy ví dụ Đổi giây",
-      hint: "Phép // lấy thương, % lấy số dư.",
+      hint: "Bấm Sửa mã, chọn Đổi giây rồi Chạy.",
       when: { type: "run", ok: true, out: "684500 giây = 7 ngày 22 giờ 8 phút 20 giây\n" },
       say: "684 500 giây là 7 ngày 22 giờ!",
       card: { title: "// và %", text: "// cho thương nguyên, % cho số dư. Cặp này tách một số thành từng đơn vị lớn nhỏ." },
@@ -81,7 +81,7 @@ TH.defineLesson("b17", {
     {
       tab: 0,
       text: "Chạy ví dụ Thiếu *, đọc lỗi",
-      hint: "Hai ngoặc đứng liền nhau thiếu phép toán.",
+      hint: "Bấm Sửa mã, chọn Thiếu * rồi Chạy.",
       when: { type: "run", ok: false, error: "TypeError" },
       say: "Thiếu dấu * nên Python tưởng là gọi hàm!",
       card: { title: "Thiếu toán tử", text: "(a)(b) không có dấu giữa hai ngoặc bị hiểu là gọi hàm, nên báo TypeError. Cần viết (a)*(b)." },

@@ -43,7 +43,7 @@ TH.defineLesson("b19", {
       name: "pyrun",
       label: "Chạy thử",
       info: [
-        { t: "Ví dụ", x: "Chạm ví dụ, sửa dữ liệu nhập rồi bấm Chạy.", sel: ".pr-ex" },
+        { t: "Ví dụ", x: "Chọn ví dụ ở ô chọn, sửa dữ liệu nhập rồi Chạy.", sel: ".pr-sel" },
         { t: "Thụt lề", x: "Khối lệnh của if lùi vào cùng mức.", sel: ".pr-ed" },
       ],
       params: {
@@ -105,7 +105,7 @@ TH.defineLesson("b19", {
     {
       tab: 2,
       text: "Chạy ví dụ Chẵn lẻ với số 7",
-      hint: "Chạm Chẵn lẻ rồi bấm Chạy.",
+      hint: "Ô chọn ví dụ: Chẵn lẻ, rồi bấm Chạy.",
       when: { type: "run", ok: true, out: "Nhập n: 7\nSố lẻ.\n" },
       say: "7 chia 2 dư 1 nên là số lẻ!",
       card: { title: "Thụt lề", text: "Khối lệnh của if và else lùi vào cùng mức. Python dùng thụt lề, không dùng ngoặc nhọn." },
@@ -113,7 +113,7 @@ TH.defineLesson("b19", {
     {
       tab: 2,
       text: "Chạy ví dụ Điện với 120 kWh",
-      hint: "Dữ liệu nhập đã điền sẵn 120.",
+      hint: "Bấm Sửa mã, chọn Điện rồi Chạy.",
       when: { type: "run", ok: true, out: "Số kWh: 120\nTiền điện: 211 nghìn đồng\n" },
       say: "120 kWh là 211 nghìn đồng!",
       card: { title: "Giá điện theo bậc", text: "Mỗi bậc một giá. Bảng giá ở đây theo sách, không phải giá điện hiện hành." },
@@ -121,7 +121,7 @@ TH.defineLesson("b19", {
     {
       tab: 2,
       text: "Chạy ví dụ Nhuận với 1900",
-      hint: "Chạm Nhuận rồi bấm Chạy.",
+      hint: "Bấm Sửa mã, chọn Nhuận ở ô chọn rồi Chạy.",
       when: { type: "run", ok: true, out: "Nhập năm: 1900\n1900 không phải năm nhuận\n" },
       say: "1900 chia hết 100 nhưng không chia hết 400!",
     },

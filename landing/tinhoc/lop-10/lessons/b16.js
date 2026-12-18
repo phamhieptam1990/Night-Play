@@ -32,7 +32,7 @@ TH.defineLesson("b16", {
       name: "pyrun",
       label: "Chạy thử",
       info: [
-        { t: "Mã", x: "Chạm ví dụ rồi bấm Chạy để xem kết quả.", sel: ".pr-ed" },
+        { t: "Mã", x: "Chọn ví dụ ở ô chọn rồi bấm Chạy.", sel: ".pr-ed" },
         { t: "Nút chèn", x: "Chạm để chèn ngoặc, nháy, dấu hai chấm.", sel: ".pr-keys" },
       ],
       params: {
@@ -91,7 +91,7 @@ TH.defineLesson("b16", {
     {
       tab: 1,
       text: "Chạy ví dụ Chia, đọc 2 dòng",
-      hint: "Chạm Chia rồi bấm Chạy.",
+      hint: "Bấm Sửa mã, chọn Chia ở ô chọn rồi Chạy.",
       when: { type: "run", ok: true, out: "2.5\n13.5\n" },
       say: "Phép / luôn cho số thực!",
       card: { title: "Số nguyên và số thực", text: "5 là số nguyên, 2.6 là số thực. Phép / cho kết quả số thực, kể cả khi chia hết." },
@@ -106,7 +106,7 @@ TH.defineLesson("b16", {
     {
       tab: 2,
       text: "Chạy ví dụ 3 +* 5, đọc lỗi",
-      hint: "Chạm 3 +* 5 rồi bấm Chạy.",
+      hint: "Ô chọn ví dụ: 3 +* 5, rồi bấm Chạy.",
       when: { type: "run", ok: false, error: "SyntaxError" },
       say: "Hai phép toán liền nhau là sai cú pháp!",
       card: { title: "Lỗi cú pháp", text: "Viết sai quy tắc của Python thì máy báo SyntaxError và cho biết dòng bị lỗi." },
@@ -114,7 +114,7 @@ TH.defineLesson("b16", {
     {
       tab: 2,
       text: "Chạy ví dụ Đã sửa",
-      hint: "Nháy đơn bao ngoài, nháy kép nằm trong.",
+      hint: "Bấm Sửa mã, chọn Đã sửa rồi Chạy.",
       when: { type: "run", ok: true, out: 'Tôi tên là "Hoa"\n' },
       say: "Đổi loại nháy là hết lỗi!",
     },

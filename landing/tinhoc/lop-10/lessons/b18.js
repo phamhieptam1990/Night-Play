@@ -10,7 +10,7 @@ TH.defineLesson("b18", {
       label: "Nhập xuất",
       info: [
         { t: "Dữ liệu nhập", x: "Mỗi dòng là một lần gọi input().", sel: ".pr-in" },
-        { t: "Mã", x: "Chạm ví dụ rồi bấm Chạy.", sel: ".pr-ed" },
+        { t: "Mã", x: "Chọn ví dụ ở ô chọn rồi bấm Chạy.", sel: ".pr-ed" },
       ],
       params: {
         rows: 5,
@@ -40,7 +40,7 @@ TH.defineLesson("b18", {
       name: "pyrun",
       label: "Đổi kiểu",
       info: [
-        { t: "Ví dụ", x: "Mỗi ví dụ cho thấy một kiểu hoặc một lỗi.", sel: ".pr-ex" },
+        { t: "Ví dụ", x: "Chọn ví dụ ở ô chọn, mỗi ví dụ một kiểu hoặc lỗi.", sel: ".pr-sel" },
         { t: "Lỗi", x: "Đổi kiểu sai thì báo ValueError.", sel: ".pr-ed" },
       ],
       params: {
@@ -91,7 +91,7 @@ TH.defineLesson("b18", {
     {
       tab: 0,
       text: "Chạy ví dụ Tam giác",
-      hint: "Ba cạnh 3, 4, 5 đã điền sẵn.",
+      hint: "Bấm Sửa mã, chọn Tam giác rồi Chạy.",
       when: { type: "run", ok: true, out: "a: 3\nb: 4\nc: 5\nChu vi: 12.0 Diện tích: 6.0\n" },
       say: "Chu vi 12, diện tích 6!",
     },
@@ -105,7 +105,7 @@ TH.defineLesson("b18", {
     {
       tab: 1,
       text: "Chạy ví dụ type()",
-      hint: "Chạm type() rồi bấm Chạy.",
+      hint: "Ô chọn ví dụ: type(), rồi bấm Chạy.",
       when: { type: "run", ok: true, out: "<class 'int'> <class 'float'>\n<class 'str'> <class 'bool'>\n" },
       say: "Bốn kiểu cơ bản đã gặp đủ!",
       card: { title: "Bốn kiểu cơ bản", text: "int là số nguyên, float là số thực, str là xâu kí tự, bool chỉ có True hoặc False." },
@@ -113,7 +113,7 @@ TH.defineLesson("b18", {
     {
       tab: 1,
       text: "Chạy ví dụ Lỗi int, đọc lỗi",
-      hint: "Xâu có dấu chấm không đổi được sang int.",
+      hint: "Bấm Sửa mã, chọn Lỗi int rồi Chạy.",
       when: { type: "run", ok: false, error: "ValueError" },
       say: "Với số thực phải dùng float()!",
       card: { title: "ValueError", text: "int(\"10.35\") báo ValueError vì xâu chứa số thực. Xâu như \"12+45\" cũng không đổi được." },
@@ -121,7 +121,7 @@ TH.defineLesson("b18", {
     {
       tab: 1,
       text: "Chạy ví dụ Nhập xâu",
-      hint: "Cộng xâu \"12\" với số 1 sẽ báo lỗi.",
+      hint: "Bấm Sửa mã, chọn Nhập xâu rồi Chạy.",
       when: { type: "run", ok: false, error: "TypeError" },
       say: "Muốn tính phải bọc int() hoặc float()!",
       card: { title: "Đổi kiểu sau khi nhập", text: "Muốn tính toán với số nhập vào, viết n = int(input(...)) hoặc x = float(input(...))." },
