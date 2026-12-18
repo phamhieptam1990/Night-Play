@@ -1,0 +1,52 @@
+/* Widget keyboard (tập gõ) + mouse (tập chuột). Chỉ token màu; trạng thái luôn có chữ/ký hiệu đi kèm. */
+.kb { outline: none; }
+.kb:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 16px; }
+.kb-target { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; padding: 8px; border-radius: 16px; border: 1px solid var(--line); background: color-mix(in srgb, var(--accent) 6%, var(--panel)); font-size: 24px; font-weight: 900; font-variant-ligatures: none; min-height: 52px; }
+.kb-ch { min-width: 1ch; padding: 0 3px; border-radius: 8px; color: var(--muted); text-align: center; }
+.kb-ch.done { color: var(--ink); background: color-mix(in srgb, var(--ok, var(--accent)) 28%, var(--panel)); }
+.kb-ch.cur { background: var(--accent); color: var(--on-accent); }
+.kb-fing, .kb-stat { text-align: center; }
+.kb-fing { font-weight: 800; font-size: 14px; }
+.kb-board { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.kb-row { display: flex; justify-content: center; gap: 4px; width: 100%; }
+.kb-row[data-r="1"] { padding-left: 4%; }
+.kb-row[data-r="2"] { padding-left: 9%; }
+.kb-key { all: unset; box-sizing: border-box; flex: 0 1 34px; min-width: 0; height: var(--th-tap, 44px); display: flex; align-items: center; justify-content: center; border-radius: 10px;
+  border: 2px solid var(--line); background: var(--panel); color: var(--ink); font-size: 14px; font-weight: 800; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.kb-key.sp { flex: 0 1 62%; font-size: 13px; }
+.kb-key[data-f="0"], .kb-key[data-f="9"] { background: color-mix(in srgb, var(--accent) 8%, var(--panel)); }
+.kb-key[data-f="1"], .kb-key[data-f="8"] { background: color-mix(in srgb, var(--accent) 14%, var(--panel)); }
+.kb-key[data-f="2"], .kb-key[data-f="7"] { background: color-mix(in srgb, var(--accent) 20%, var(--panel)); }
+.kb-key[data-f="3"], .kb-key[data-f="6"] { background: color-mix(in srgb, var(--accent) 26%, var(--panel)); }
+.kb-key.next { border-color: var(--accent); background: var(--accent); color: var(--on-accent); transform: translateY(-2px); }
+.kb-key.hit { border-color: var(--ok, var(--accent)); }
+.kb-key.miss { border-style: dashed; border-color: var(--ink); }
+.kb-hands { display: block; width: 100%; max-width: 380px; height: auto; margin: 0 auto; }
+.kb-fg, .kb-palm { fill: color-mix(in srgb, var(--accent) 10%, var(--panel)); stroke: var(--line); stroke-width: 1.5; }
+.kb-fg.on { fill: var(--accent); stroke: var(--ink); stroke-width: 3; }
+@media (max-width: 600px), (pointer: coarse) { .kb-hands { display: none; } } /* điện thoại: không vẽ bàn tay, chạm thẳng phím ảo */
+.kb[data-big="1"] .kb-target { font-size: 28px; }
+.kb[data-big="1"] .kb-hands { display: none; }
+.kb[data-big="1"] .kb-fing { font-size: 16px; }
+/* mouse */
+.mo-dots { display: flex; gap: 6px; justify-content: center; }
+.mo-dots i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--line); background: var(--panel); }
+.mo-dots i.c { border-color: var(--accent); }
+.mo-dots i.d { background: var(--accent); border-color: var(--accent); }
+.mo-ins { font-weight: 800; text-align: center; }
+.mo-stage { position: relative; height: 190px; border-radius: 16px; border: 1px solid var(--line); background: color-mix(in srgb, var(--accent) 6%, var(--panel)); overflow: hidden; touch-action: manipulation; }
+.mo-stage.good { border-color: var(--ok, var(--accent)); border-width: 3px; }
+.mo-stage.good::after { content: "✓ Đúng rồi!"; position: absolute; inset: auto 0 8px 0; text-align: center; font-weight: 900; color: var(--ink); }
+.mo-tg, .mo-dock { all: unset; box-sizing: border-box; position: absolute; width: max(56px, var(--th-tap, 44px)); height: max(56px, var(--th-tap, 44px)); display: flex; align-items: center; justify-content: center; border-radius: 16px;
+  font-size: 28px; border: 2px solid var(--accent); background: var(--panel); color: var(--ink); cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.mo-tg.click { border-radius: 50%; background: var(--accent); color: var(--on-accent); }
+.mo-tg.drag, .mo-tg.rclick { touch-action: none; }
+.mo-tg.lift { transform: scale(1.12); border-style: dashed; }
+.mo-dock { border-style: dashed; }
+.mo-dock.over { background: color-mix(in srgb, var(--accent) 20%, var(--panel)); border-style: solid; }
+.mo-tg:focus-visible, .mo-dock:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.mo-win { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 72px; color: var(--accent); }
+.mo[data-big="1"] .mo-stage { height: 230px; }
+.mo[data-big="1"] .mo-ins { font-size: 17px; }
+/* điện thoại: phím >= 44px, hàng tự xuống dòng thay vì ép nhỏ */
+@media (max-width: 600px), (pointer: coarse) { .kb .kb-row[data-r] { padding-left: 0; flex-wrap: wrap; } .kb .kb-key { flex: 0 0 44px; } .kb .kb-key.sp { flex: 0 1 62%; } }
