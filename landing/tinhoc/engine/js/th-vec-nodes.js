@@ -64,8 +64,8 @@
     }
     function act(a) {
       draw();
-      var n = cur(), d = { act: a, i: sel, n: N.length, type: n.s ? "smooth" : "corner", x: Math.round(n.x), y: Math.round(n.y) };
-      emit("node", d); emit("value", { tool: "nodes", n: N.length, type: d.type, act: a });
+      var n = cur(), d = { act: a, i: sel, n: N.length, ntype: n.s ? "smooth" : "corner", x: Math.round(n.x), y: Math.round(n.y) };
+      emit("node", d); emit("value", { tool: "nodes", n: N.length, ntype: d.ntype, act: a });
     }
     function draw() {
       var n = cur();

@@ -3,7 +3,7 @@
      zoom?: { max?: 8, px?: 16, focus?: [62,30] }, layers?: { items?: [{id,name,c,cx,cy,r}] },
      nodes?: { pts?: [[x,y,0=góc]...] (toạ độ 0-100) }, textpath?: { text?, path?: "wave|arc|circle|line", offset? },
      export?: { w?: 600, ratio?: [3,2], sizes?: [100,300,800,1600], svgKB?: 2 } }
-   Sự kiện: zoom {z, px}, layer {act, order, top, hidden}, node {act,i,n,type,x,y}, textpath {act,path,text,offset}, export {w,h,px,bytes}, value {tool,...}.
+   Sự kiện: zoom {z, px}, layer {act, order, top, hidden}, node {act,i,n,ntype,x,y}, textpath {act,path,text,offset}, export {w,h,px,bytes}, value {tool,...}.
    Bộ máy: js/th-vec-ui.js (trợ giúp) + js/th-vec-nodes.js (nodes, textpath). CSS: th-w-vec.css (tiền tố ve-) + chung th-w-common/-2. */
 (function () {
   var T = window.TH,
