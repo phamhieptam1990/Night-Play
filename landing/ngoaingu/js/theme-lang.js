@@ -126,6 +126,7 @@
       ["ptBtn", "pt", vi ? "Chọn bạn đồng hành" : "Pick your buddy", "/ngoaingu/assets/icons/star.svg"],
       ["fsBtn", "fs", vi ? "Cỡ chữ" : "Text size", "/ngoaingu/assets/icons/pencil.svg"],
       ["agBtn", "ag", vi ? "Độ tuổi" : "Age mode", "/ngoaingu/assets/icons/school.svg"],
+      ["setBtn", "set", vi ? "Cài đặt khác" : "More settings", "/ngoaingu/assets/icons/settings.svg"],
     ];
     /* menu ngang (đủ chỗ): ☰ vẫn hiện và mở bảng nhỏ chỉ có 3 công cụ này; menu gom: nằm trong bảng chính */
     var xpop = d.createElement("div");

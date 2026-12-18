@@ -7,7 +7,7 @@
   var T = en ? [["learn/", "Learn"], ["", "Practice"], ["situations/", "Scenes"], ["plans/", "Plan"], ["vocab/", "Words"], ["tools/", "Tools"], ["listening/", "Listening"], ["reading/", "Reading"], ["placement-test/", "Level test"]] : [["hoc/", "Học"], ["", "Luyện"], ["tinh-huong/", "Tình huống"], ["lo-trinh/", "Lộ trình"], ["tu-vung/", "Từ vựng"], ["cong-cu/", "Công cụ"], ["luyen-nghe/", "Luyện nghe"], ["luyen-doc/", "Luyện đọc"], ["kiem-tra-trinh-do/", "Kiểm tra"]];
   var MN = ["learn", "practice", "situations", "plan", "vocab", "tools", "listen", "read", "placement"];
   var MI = function (n) { return '<img class="m-dial-ic" src="/ngoaingu/assets/icons/menu-' + n + '.svg" alt="" width="36" height="36" decoding="async" aria-hidden="true">'; };
-  var L = en ? { dict: "Dictionary", me: "Me", ai: "Learn with AI", menu: "Menu", close: "Close", g: ["Learn", "Practice & test"] } : { dict: "Tra từ điển", me: "Tôi", ai: "Học cùng AI", menu: "Menu", close: "Đóng", g: ["Học", "Luyện tập & kiểm tra"] };
+  var L = en ? { dict: "Dictionary", me: "Me", net: "Offline · Go online", ai: "Learn with AI", menu: "Menu", close: "Close", g: ["Learn", "Practice & test"] } : { dict: "Tra từ điển", me: "Tôi", net: "Đang offline · Bật online", ai: "Học cùng AI", menu: "Menu", close: "Đóng", g: ["Học", "Luyện tập & kiểm tra"] };
   function brandName() { var b = d.querySelector(".top .brand"); return (b && b.getAttribute("aria-label")) || "Học Vui Ngoại Ngữ"; }
   function btn() { return d.getElementById("m-dict-btn"); }
   function isOpen() { return !!box && !box.hidden; }
@@ -20,6 +20,10 @@
         var q = d.createElement("button"); q.type = "button"; q.className = "m-dial-search"; q.setAttribute("role", "menuitem");
     q.innerHTML = MI("search") + "<span>" + L.dict + "</span>";
     q.addEventListener("click", function () { close(); if (window.mDict) mDict.open(); });
+    /* chỉ hiện khi đang chế độ offline (js/net-flaky.js → ngNet) */
+    var nt = d.createElement("button"); nt.type = "button"; nt.className = "m-dial-search m-dial-net"; nt.setAttribute("role", "menuitem"); nt.hidden = true;
+    nt.innerHTML = S('<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/>') + "<span>" + L.net + "</span>";
+    nt.addEventListener("click", function () { if (window.ngNet) ngNet.goOnline(); close(); });
     var g = d.createElement("div"); g.className = "m-dial-grid";
     var grp = -1;
     T.forEach(function (t, i) {
@@ -34,16 +38,17 @@
     me.innerHTML = MI("me") + "<span>" + L.me + "</span>";
     me.addEventListener("click", function () { close(); if (window.mMe) mMe.open(); });
     var ai = d.querySelector(".top .tools a.btn"), ab = d.createElement("a"); ab.className = "m-dial-ai"; ab.href = ai ? ai.getAttribute("href") : root + (en ? "learn-with-ai/" : "hoc-cung-ai/"); ab.setAttribute("role", "menuitem"); ab.setAttribute("aria-label", L.ai); ab.title = L.ai; ab.innerHTML = MI("ai");
-    g.insertBefore(q, g.firstChild); r.append(me, ab); pn.append(br, g, r); box.append(sc, pn); d.body.appendChild(box);
+    g.insertBefore(q, g.firstChild); g.insertBefore(nt, g.firstChild); r.append(me, ab); pn.append(br, g, r); box.append(sc, pn); d.body.appendChild(box);
     sc.addEventListener("click", function () { close(); });
   }
   function open() {
     if (isOpen()) return;
     if (!box) build();
+    var nb = box.querySelector(".m-dial-net"); if (nb) nb.hidden = !(window.ngNet && ngNet.off());
     box.hidden = false; de.classList.add("ng-dial-open");
     if (btn()) btn().setAttribute("aria-expanded", "true");
     try { history.pushState({ mNav: 1 }, ""); pushed = true; } catch (e) {}
-    var f = box.querySelector(".m-dial-search"); if (f) f.focus({ preventScroll: true });
+    var f = box.querySelector(".m-dial-search:not(.m-dial-net)"); if (f) f.focus({ preventScroll: true });
   }
   function close(fromPop) {
     if (!isOpen()) return;

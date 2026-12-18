@@ -226,6 +226,7 @@ function play(text, lang, o) {
     if (!live() || mode === "fb") return;
     clearTimeout(stallT); stallT = 0;
     const a = audio();
+    if (a.state !== "running") return;   // ctx chưa chạy (chưa mở khoá/đang resume): KHÔNG xếp lịch + báo onstart (nút sáng mà im); resume xong sẽ gọi lại sched()
     if (!started && !force && !c.done) {   // đệm trước: chưa đủ MINBUF giây thì đợi thêm mẩu (hết WAIT thì force phát luôn)
       let n = 0;
       for (let i = idx; i < c.bufs.length; i++) n += c.bufs[i].length;
@@ -254,7 +255,7 @@ function play(text, lang, o) {
   try {
     const a = audio(), bad_ = () => live() && !started && mode !== "fb" && a.state !== "running" && (clearTimeout(guard), fall());
     guard = setTimeout(bad_, RESUME_WAIT);   // resume() có thể treo (iPhone chưa được chạm): không phát được sau ~0,8 s thì dùng giọng máy
-    a.resume().then(() => { clearTimeout(guard); bad_(); }, () => { clearTimeout(guard); bad_(); });
+    a.resume().then(() => { clearTimeout(guard); bad_(); sched(); }, () => { clearTimeout(guard); bad_(); });
   } catch (e) { clearTimeout(wait); return Speech.speak(text, lang, o); }
   c.subs.add(sched);
   promote(c);   // câu sắp phát: tải ưu tiên, không xếp hàng

@@ -88,6 +88,23 @@
     r.classList.add("m-me-cb"); window.addEventListener("ng-real-voice", function () { paint(r.querySelector(".m-seg"), cur()); });
     return r;
   }
+  /* Giọng đọc nam/nữ của nút loa (chỉ hiện khi Giọng thật BẬT) */
+  function rgRow(L, IC) {
+    var G = ngRealVoice.gtext; IC.rg = IC.rg || ["#10b981", '<circle cx="12" cy="8" r="4"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/>'];
+    var r = row(L, IC, "rg", G.t, seg(G.t, [["f", G.f], ["m", G.m]], ngRealVoice.gender(), function (v, s) { ngRealVoice.gender(v); paint(s, v); }));
+    r.classList.add("m-me-cb");
+    var sync = function () { r.hidden = !ngRealVoice(); paint(r.querySelector(".m-seg"), ngRealVoice.gender()); };
+    window.addEventListener("ng-real-voice", sync); sync();
+    return r;
+  }
+  /* Kết nối Online | Offline (js/net-flaky.js → ngNet) */
+  function netRow(L, IC) {
+    var T = ngNet.text; IC.nt = IC.nt || ["#0ea5e9", '<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/>'];
+    var cur = function () { return ngNet.off() ? "1" : "0"; };
+    var r = row(L, IC, "nt", T.t, seg(T.t, [["0", T.on], ["1", T.off]], cur(), function (v, s) { ngNet.set(v === "1"); paint(s, v); }));
+    r.classList.add("m-me-cb"); window.addEventListener("ng-offline", function () { paint(r.querySelector(".m-seg"), cur()); });
+    return r;
+  }
   window.mMeSet = function (L, IC, en) {
     var g = d.createElement("div"); g.className = "m-me-g";
     var th = d.querySelector("#themeBtn,[data-theme-toggle]");
@@ -102,7 +119,8 @@
     if (d.querySelector(".fs-pop .fs-b")) g.appendChild(row(L, IC, "fs", L.fs, sizer(L)));
     if (window.ngRead) g.appendChild(easy(L, IC, en));
     if (window.ngCb) g.appendChild(cbRow(L, IC));
-    if (window.ngRealVoice) g.appendChild(rvRow(L, IC));
+    if (window.ngRealVoice) { g.appendChild(rvRow(L, IC)); g.appendChild(rgRow(L, IC)); }
+    if (window.ngNet) g.appendChild(netRow(L, IC));
     if (window.ngPhoneUi && ngPhoneUi.ok) g.appendChild(phoneUi(L, IC));
     var ag = d.querySelector(".ag-pop .ag-opt"), age = de.dataset.age;
     if (ag) g.appendChild(row(L, IC, "ag", L.ag, seg(L.ag, [["kid", L.kid], ["teen", L.teen]], age, function (v, s) {

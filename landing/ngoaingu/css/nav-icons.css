@@ -77,7 +77,7 @@ html:not(.ng-navfit) .ng-links.open .ng-mi {
   margin-right: 12px;
   background: var(--i) center / contain no-repeat;
 }
-html .top .tools :is(a.lang, #themeBtn, #ptBtn, #fsBtn, #agBtn) {
+html .top .tools :is(a.lang, #themeBtn, #ptBtn, #fsBtn, #agBtn, #setBtn) {
   display: none !important;
 }
 

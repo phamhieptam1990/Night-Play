@@ -26,6 +26,7 @@ function status() {
 }
 /* gọi sớm (khi trang có nút loa): nạp module giọng thật + hỏi máy chủ, để lần bấm đầu không phải chờ */
 export function warmup(lang) { if (realOn() && typeof window !== "undefined") { load(); status(); loadPre().then((m) => { try { m && m.load && m.load(lang || "en"); } catch (e) {} }); } }
+if (typeof window !== "undefined") window.addEventListener("ng-real-voice", () => { if (realOn() && pp) loadPre().then((m) => { try { m && m.load && m.load(document.documentElement.dataset.lang || "en"); m && m.load && m.load("vi"); } catch (e) {} }); });   // đổi nam/nữ → nạp sẵn index giọng mới
 export function stopSpeak() {
   gen++;
   if (P) { try { P.stop(); } catch (e) {} }

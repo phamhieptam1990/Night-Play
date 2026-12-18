@@ -42,3 +42,4 @@
 /* Mỗi mục menu là MỘT vùng bấm phủ trọn thẻ: con (icon, chữ) không nhận chạm → mọi điểm trên thẻ trả về chính <a>/<button> */
 .m-dial :is(.m-dial-i, .m-dial-search, .m-dial-me, .m-dial-ai) { position: relative; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .m-dial :is(.m-dial-i, .m-dial-search, .m-dial-me, .m-dial-ai) > * { pointer-events: none; }
+.m-dial-net[hidden] { display: none !important; }   /* hàng "Bật online" chỉ hiện khi đang offline (m-nav.js) */

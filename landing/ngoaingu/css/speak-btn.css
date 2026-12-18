@@ -45,15 +45,23 @@ html[data-ng-cb="1"] .spk-on.speaking:not(.spk-btn):not(.vc-round):not(.vc-tile)
 .spk-toast.on { opacity: 1; transform: translate(-50%, 0); }
 /* LOADING (bấm xong, chờ clip giọng thật; chưa có tiếng): vòng cung quay quanh nút + loa mờ, đứng yên; aria-busy=true. Có tiếng (onstart) → .speaking.
    Mù màu: loading = vòng cung HỞ quay (spinner), khác .speaking (viền nét đứt + ■) về hình. Giảm chuyển động: vòng thành nét chấm đứng yên nhấp nháy nhẹ. */
-.spk-btn.loading::after, .sa-hear.loading::after, .spk-on.loading:not(.spk-btn):not(.vc-tile)::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; box-sizing: border-box; pointer-events: none;
-  border: 3px solid color-mix(in srgb, var(--spk-ring, var(--accent, #6d4dff)) 30%, transparent); border-top-color: var(--spk-ring, var(--accent, #6d4dff)); border-right-color: var(--spk-ring, var(--accent, #6d4dff));
-  animation: spk-spin .8s linear infinite; }
+.spk-btn.loading::after, .sa-hear.loading::after, .spk-on.loading:is(.vc-round, .m-dk-hear)::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; padding: 3px; box-sizing: border-box; pointer-events: none;
+  background: conic-gradient(from var(--spk-a), transparent 0 40%, color-mix(in srgb, var(--spk-ring, var(--accent, #6d4dff)) 35%, transparent) 62%, var(--spk-ring, var(--accent, #6d4dff)) 100%);   /* cùng kiểu viền chạy với thẻ/câu ví dụ bên dưới */
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: spk-around 1.1s linear infinite; }
 .spk-btn.loading .ic, .spk-on.loading .ic, .sa-hear.loading .ic { opacity: .85; animation: none; }
-:root:root:root:root:root:root:root:root:root:root:root .vc-tile.spk-on.loading { outline: 2px dotted var(--accent, #6d4dff); outline-offset: -5px; animation: spk-blink 1s ease-in-out infinite alternate; }
+/* THẺ LOA + chữ (.vc-tile) đang CHỜ clip: "loading card" — vệt sáng chạy xoay quanh TOÀN BỘ viền thẻ (conic-gradient xoay bằng @property --spk-a, chỉ lộ phần viền nhờ mask), thẻ hơi nhấp nháy, chữ giữ nguyên. Giảm chuyển động: viền chấm đứng yên. */
+@property --spk-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+:root:root:root:root:root:root:root:root:root:root:root :is(.vc-tile.spk-on.loading, .spk-on:not(.spk-btn, .vc-round, .m-dk-hear, .sa-hear, .vc-tile).loading) { position: relative; animation: spk-blink 1s ease-in-out infinite alternate; }
+:root:root:root:root:root:root:root:root:root:root:root :is(.vc-tile.spk-on.loading, .spk-on:not(.spk-btn, .vc-round, .m-dk-hear, .sa-hear, .vc-tile).loading)::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 3px; box-sizing: border-box; pointer-events: none;
+  background: conic-gradient(from var(--spk-a), transparent 0 40%, color-mix(in srgb, var(--spk-ring, var(--accent, #6d4dff)) 35%, transparent) 62%, var(--spk-ring, var(--accent, #6d4dff)) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: spk-around 1.1s linear infinite; }
 :root:root:root:root:root:root:root:root:root:root:root .vc-tile.spk-on.loading > .ic { opacity: .45; animation: none; }
+@keyframes spk-around { to { --spk-a: 360deg; } }
 @keyframes spk-spin { to { transform: rotate(360deg); } }
 @keyframes spk-blink { from { opacity: 1; } to { opacity: .72; } }
 @media (prefers-reduced-motion: reduce) {
-  .spk-btn.loading::after, .sa-hear.loading::after, .spk-on.loading:not(.spk-btn):not(.vc-tile)::after { animation: spk-blink 1.2s ease-in-out infinite alternate; border: 3px dotted var(--accent, #6d4dff); }
-  .vc-tile.spk-on.loading { animation: none; }
+  .spk-btn.loading::after, .sa-hear.loading::after, .spk-on.loading:is(.vc-round, .m-dk-hear)::after { animation: spk-blink 1.2s ease-in-out infinite alternate; background: none; -webkit-mask: none; mask: none; border: 3px dotted var(--accent, #6d4dff); }
+  :is(.vc-tile.spk-on.loading, .spk-on:not(.spk-btn, .vc-round, .m-dk-hear, .sa-hear, .vc-tile).loading) { animation: none; }
+  :is(.vc-tile.spk-on.loading, .spk-on:not(.spk-btn, .vc-round, .m-dk-hear, .sa-hear, .vc-tile).loading)::after { animation: none !important; background: none !important; -webkit-mask: none !important; mask: none !important; border: 3px dotted var(--accent, #6d4dff); }
 }

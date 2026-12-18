@@ -6,7 +6,9 @@
 import "./voice-pre-key.js";
 const K = globalThis.VoicePreKey;
 let base = (typeof window !== "undefined" && window.NG_VOICE_PRE_BASE) || "https://voice.nightplay.vn/ngoaingu/";
-const pick = (lang) => { try { return localStorage.getItem("ng-rp-voice-" + lang) || ""; } catch (e) { return ""; } };   // cùng khoá với rp-voice-pick.js chosen(); "" = mặc định
+const pick = (lang) => {   // nam/nữ (menu 'Giọng đọc' dưới 'Giọng thật', real-voice-set.js) ưu tiên; không có cặp nam/nữ (ja/ko) thì theo giọng bé chọn
+  try { const vs = K.VOICES[lang] || []; if (vs.length > 1 && localStorage.getItem("ng-real-gender") === "m") return vs[1]; return localStorage.getItem("ng-rp-voice-" + lang) || ""; } catch (e) { return ""; }
+};   // cùng khoá với rp-voice-pick.js chosen(); "" = mặc định
 let resolver = null, el = null, cur = null;
 const idx = new Map();   // "<lang>/<slug>" → Set(token) | Promise | false
 export const setBase = (b) => { base = b.endsWith("/") ? b : b + "/"; idx.clear(); };
