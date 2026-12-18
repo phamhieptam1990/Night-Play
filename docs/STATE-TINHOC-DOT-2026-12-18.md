@@ -8,7 +8,7 @@ OCR/SGK lớp 10: ~/Downloads/sgk-tin-hoc-10-ocr/, thuvienhoclieu...2026.pdf/.md
 - [x] B (đã commit widget+test; build-tinhoc.js WJS/WCSS chờ commit chung): pyrun+trace đạt, ảnh tối LED ok. Đề xuất cho CSS chung: .thw-code (khung mã có số dòng), .thw-field hỗ trợ textarea, LED trạng thái
 Nếu A/B dừng giữa chừng do hạn mức: xem git status, SendMessage agent cũ (hoặc giao agent mới brief ngắn) hoàn thiện, duyệt ảnh + check phạm vi rồi commit.
 - [x] D (commit): bảng nhu cầu widget docs/TINHOC-WIDGET-NEED-LOP10.md, mẫu bài docs/TINHOC-LESSON-TEMPLATE.md, check-tinhoc-lessons.js. Widget mới cần: reveal, calc, stepguide, cells, timeline, color, truth, vecedit (cuối).
-- [ ] E: reveal, calc, stepguide, timeline, truth
+- [x] E (đã commit cùng build-tinhoc + sinh lại trang): reveal, calc, stepguide, timeline, truth. Việc tiếp: cells, color, vecedit (cuối); rồi mẫu bài + soạn bài
 ## Đợt 2: widget lớp 10 cần (dựa ghi chú: net, search, safety, flow, doc/slides/sheet nếu bài dùng, html nếu có) — đếm lại nhu cầu từ docs/tinhoc-notes/lop10 trước, chỉ làm cái dùng thật; mẫu bài + bộ kiểm tự động (mục 4); sửa hero (6); cải thiện nhỏ (11)
 ## Đợt 3–7: soạn 31 bài lớp 10 (3 agent Sonnet/đợt; Đợt 2=B2,3,5,6,7; Đợt 3=B12,14,15; ... Đợt 6=B33–34+ôn tập)
 ## Cuối: chạy check-persona-diff, check-inclusive (#b01,#b13), check-mobile; báo user. Không push/deploy.
