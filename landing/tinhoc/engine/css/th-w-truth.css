@@ -1,0 +1,289 @@
+/* Widget truth: ô chọn dạng gốc, thanh phép toán liền, công tắc p/q, bảng chân trị, cổng, mạch, 8 bit, vùng tô.
+   Bật = nền accent + số 1 + LED; tắt = viền + số 0 (không chỉ dựa màu). Bản tối: kiểu neon (cuối tệp). Tiền tố tt-/tr-
+   (tr-res đã dùng ở tools-result.css nên không dùng). */
+.tt-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tt-body > * {
+  flex: none;
+}
+.tt-sel {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--th-tap, 44px);
+  padding: 0 12px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+}
+.tt-sel:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.tt-two {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+.tt-pq {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tt-pq.tt-row {
+  flex-direction: row;
+}
+.tt-sw {
+  flex: 1 1 0;
+  min-height: 48px;
+  gap: 6px;
+  padding: 0 8px;
+}
+.tt-sn {
+  font-size: 14px;
+  font-weight: 800;
+}
+.tt-sv {
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1;
+}
+.tt-sx {
+  font-size: 14px;
+  font-weight: 800;
+}
+.tt-tb {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.tt-tb th {
+  font-size: 14px;
+  color: var(--muted);
+  padding: 2px 4px;
+  border-bottom: 2px solid var(--line);
+}
+.tt-tb td {
+  padding: 3px 4px;
+  height: 25px;
+  border-bottom: 1px solid var(--line);
+}
+.tt-tb .tt-mk {
+  width: 20px;
+  padding: 0;
+}
+.tt-tb tr.on td {
+  background: color-mix(in srgb, var(--accent) 20%, var(--panel));
+  font-weight: 900;
+}
+.tt-tb .tt-r {
+  border-left: 2px solid var(--line);
+}
+.tt-guess {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tt-guess .thw-lab {
+  flex: 1;
+}
+.tt-guess .th-btn {
+  flex: 0 0 64px;
+  min-height: var(--th-tap, 44px);
+}
+.tt-fig {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+}
+.tr-svg {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  max-height: 150px;
+}
+.tt-reg {
+  max-width: 150px;
+}
+.tt-rg {
+  grid-template-columns: 150px minmax(0, 1fr);
+}
+.tr-w {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2.4;
+  stroke-dasharray: 5 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tr-w.on {
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-dasharray: none;
+}
+.tr-gate {
+  fill: var(--panel);
+  stroke: var(--ink);
+  stroke-width: 2.4;
+}
+.tr-gate-l {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+}
+.tr-tx {
+  font-family: inherit;
+  font-weight: 800;
+  fill: var(--ink);
+}
+.tr-t-s {
+  font-size: 14px;
+}
+.tr-bulb {
+  fill: var(--panel);
+  stroke: var(--ink);
+  stroke-width: 2.4;
+}
+.tr-lamp.on .tr-bulb {
+  fill: var(--accent);
+}
+.tr-x {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.tr-ray {
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.tr-pt {
+  fill: var(--ink);
+}
+.tr-blade,
+.tr-bat {
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.tt-blk {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.tt-br {
+  display: grid;
+  grid-template-columns: 16px repeat(8, minmax(0, 1fr));
+  gap: 3px;
+  align-items: center;
+}
+.tt-bl {
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--ink);
+}
+.tt-bit {
+  min-height: var(--th-tap, 44px);
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  padding: 0;
+  font-size: 18px;
+  font-weight: 900;
+}
+.tt-bit.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.tt-bit.ro {
+  cursor: default;
+  border-style: dashed;
+  box-shadow: none;
+}
+.tt-bit.ro.on {
+  border-style: solid;
+}
+.tr-cell {
+  fill: var(--panel);
+  stroke: var(--line);
+  stroke-width: 0.4;
+}
+.tr-cell.on {
+  fill: var(--accent);
+}
+.tr-axis {
+  stroke: var(--ink);
+  stroke-width: 1;
+  fill: none;
+}
+.tr-dash {
+  stroke: var(--muted);
+  stroke-width: 0.8;
+  stroke-dasharray: 3 2;
+  fill: none;
+}
+/* cỡ chữ lớn: xếp một cột */
+:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .tt-two,
+:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .tt-rg {
+  grid-template-columns: minmax(0, 1fr);
+}
+:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .tt-pq {
+  flex-direction: row;
+}
+/* bản tối (phím/công tắc/thanh chọn dùng .thw-key trong th-w-common-2.css; ở đây chỉ phần đặc thù) */
+html[data-theme="dark"] .th-app .tt-sel {
+  background: var(--b-bg, var(--panel));
+  border-color: var(--b-line, var(--line));
+  box-shadow:
+    0 4px 0 var(--b-depth, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--ink) 30%, transparent);
+}
+html[data-theme="dark"] .th-app .tt-bit.on {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 26%, var(--panel)), color-mix(in srgb, var(--accent) 12%, var(--panel)));
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+html[data-theme="dark"] .th-app .tt-tb tr.on td {
+  background: color-mix(in srgb, var(--accent) 16%, var(--panel));
+  color: var(--accent);
+  text-shadow: 0 0 8px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+html[data-theme="dark"] .th-app .tr-w.on {
+  filter: drop-shadow(0 0 4px var(--accent));
+}
+html[data-theme="dark"] .th-app .tr-lamp.on .tr-bulb {
+  fill: var(--accent);
+  filter: drop-shadow(0 0 9px var(--accent));
+}
+html[data-theme="dark"] .th-app .tr-lamp.on .tr-ray {
+  filter: drop-shadow(0 0 3px var(--accent));
+}
+html[data-theme="dark"] .th-app .tr-cell.on {
+  fill: var(--accent);
+  filter: drop-shadow(0 0 2px var(--accent));
+}
+.tt .thw-lab { font-size: 14px; }
+.tt .thw-seg > .thw-key, .tt .thw-key { min-height: var(--th-tap, 44px); }
+.tt-bar { display: flex; gap: 8px; }
+.tt-bar > .thw-seg:first-child { flex: 3 1 0; }
+.tt-bar > .thw-seg:last-child { flex: 2 1 0; }
+.tt-br4 { grid-template-columns: 16px repeat(4, minmax(0, 1fr)); }
+.tt-bin { font-variant-numeric: tabular-nums; }
+:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .tt-bar { flex-direction: column; }
+.tt-bit.ro { box-sizing: border-box; border: 2px dashed var(--b-line, var(--line)); border-radius: 8px; color: var(--ink); }
+.tt-bit.ro.on { border-style: solid; border-color: var(--accent); }
+.tt-bit.ro.on { color: var(--on-accent); background: var(--accent); }

@@ -45,12 +45,12 @@ Không cần cho lớp 10: sheet, doc, slides, html, web, sql, search, safety, b
 ## Widget MỚI xếp theo số bài dùng
 | # | Widget | Bài | Số bài | Việc | Độ phức tạp |
 |---|---|---|---|---|---|
-| 1 | reveal (danh sách thẻ chạm để xem chi tiết, có sự kiện "xem đủ") | 2,7,8,9,10,11,12,29,33,34 | 10 | chạm item -> hiện mô tả/ví dụ; nhiệm vụ "xem đủ n thẻ" | thấp |
-| 2 | calc (máy tính tham số: ô số/thanh trượt + công thức + bậc) | 1,2,6,8,10,15,19,32 | 8 | khai công thức trong params; hiện từng bước | thấp-vừa |
-| 3 | stepguide (thực hành từng bước, ảnh mô phỏng, tick) | 7,12,13,14,15 | 5 | danh sách bước + hình SVG mỗi bước + "làm xong" | thấp |
+| 1 | reveal [CÓ 2026-12-18] (danh sách thẻ chạm để xem chi tiết, có sự kiện "xem đủ") | 2,7,8,9,10,11,12,29,33,34 | 10 | chạm item -> hiện mô tả/ví dụ; nhiệm vụ "xem đủ n thẻ" | thấp |
+| 2 | calc [CÓ 2026-12-18] (máy tính tham số: ô số/thanh trượt + công thức + bậc) | 1,2,6,8,10,15,19,32 | 8 | khai công thức trong params; hiện từng bước | thấp-vừa |
+| 3 | stepguide [CÓ 2026-12-18] (thực hành từng bước, ảnh mô phỏng, tick) | 7,12,13,14,15 | 5 | danh sách bước + hình SVG mỗi bước + "làm xong" | thấp |
 | 4 | cells (ô có chỉ số cho danh sách/xâu/lưới + thao tác) | 20,21,22,23,24,25 | 6 | append/del/insert/remove/in/split/join, IndexError, tô sáng | vừa-cao |
-| 5 | timeline (trục mốc, đoán trước/xem sau) | 2,9,11 | 3 | trục chạm + đoán năm | thấp |
-| 6 | truth (bảng chân trị, mạch công tắc, AND/OR bit, vùng tô) | 5,19 | 2 | 3 tab con (bảng, mạch, vùng p/q) | vừa |
+| 5 | timeline [CÓ 2026-12-18] (trục mốc, đoán trước/xem sau) | 2,9,11 | 3 | trục chạm + đoán năm | thấp |
+| 6 | truth [CÓ 2026-12-18] (bảng chân trị, mạch công tắc, AND/OR bit, vùng tô) | 5,19 | 2 | 3 tab con (bảng, mạch, vùng p/q) | vừa |
 | 7 | color (RGB 3 thanh + mã nhị phân, độ sâu, gradient) | 6,13,15 | 3 | thanh trượt + swatch + mã 8 bit | vừa |
 | 8 | vecedit (bitmap vs vectơ phóng to, điểm neo/nút, chữ theo đường, lớp) | 12,14,15 | 3 | mô phỏng canvas SVG | cao |
 | 9 | charcode (tra ASCII/UTF-8, 7/8 bit/Unicode) | 3 | 1 | ô gõ -> mã thập/nhị phân, số byte | thấp |

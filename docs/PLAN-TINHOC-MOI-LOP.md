@@ -133,18 +133,23 @@ Quy ước widget MỚI: (a) một hàm `mount(el, params, api)` trả `{destroy
 | binadd | cộng nhị phân | có |
 | shapes | vẽ/ghép hình đồ họa | có |
 | star | điểm sao/phần thưởng | có |
-| sortmatch | kéo-thả ghép cặp/phân loại (dùng nhiều nhất cho lớp nhỏ) | mới |
-| quiz-pick | chọn đáp án dạng thẻ/hình | mới |
-| keyboard | bàn phím ảo + bàn tay, tập gõ 10 ngón | mới |
-| mouse | tập chuột: trỏ, nhấp, nhấp đúp, kéo | mới |
-| maze | mê cung/rô-bốt điều khiển bằng mũi tên | mới |
+| sortmatch | kéo-thả ghép cặp/phân loại (dùng nhiều nhất cho lớp nhỏ) | có (params: bins+items hoặc pairs; chạm/Enter hoặc kéo-thả) |
+| quiz-pick | chọn đáp án dạng thẻ/hình | có (params: questions[{q,options[{label,emoji|img,ok}],multi,explain}]) |
+| keyboard | bàn phím ảo + bàn tay, tập gõ 10 ngón | có (params: lines, rows; điện thoại: chỉ phím trong bài, bấm trực tiếp, không vẽ tay; máy tính: 2 bàn tay + bàn phím thật) |
+| mouse | tập chuột: trỏ, nhấp, nhấp đúp, kéo | có (params: tasks point/click/dblclick/rclick/drag) |
+| maze | mê cung/rô-bốt điều khiển bằng mũi tên | có (params: grid S/G/#/*, limit, direct) |
+| reveal | danh sách thẻ chạm để xem chi tiết; sự kiện view/all (xem đủ n thẻ) | có (params: items[{t,x,ex?,tag?}], need?) |
+| calc | máy tính theo tham số: thanh trượt + ô số, công thức, từng bước, bảng bậc thang | có (params: inputs, outputs[{expr}], steps, tiers) |
+| stepguide | thực hành từng bước, mỗi bước có hình SVG khai báo + "Em làm xong" | có (params: steps[{t,x,art?,tip?}]) |
+| timeline | dòng thời gian chạm xem; chế độ guess: đoán năm trước | có (params: events[{y,t,x}], guess?, need?) |
+| truth | bảng chân trị, cổng lôgic, mạch công tắc nối tiếp/song song, AND/OR/XOR 8 bit, vùng tô p/q | có (params: modes, ops, predict?, bitsA/bitsB) |
 | blocks | lập trình khối lệnh kiểu Scratch (kéo thả, chạy mô phỏng) | mới |
 | flow | sơ đồ khối/thuật toán (kéo-nối, chạy thử) | mới |
 | sheet | bảng tính mô phỏng (ô, công thức SUM/AVERAGE/IF, biểu đồ) | mới |
 | doc | soạn thảo mô phỏng (chọn đoạn, in đậm, căn lề, chèn ảnh) | mới |
 | slides | trình chiếu mô phỏng (bố cục, hiệu ứng) | mới |
-| pyrun | Python mô phỏng an toàn (trình thông dịch tối giản hoặc Pyodide tải theo nhu cầu), in kết quả, lỗi tiếng Việt | mới |
-| trace | theo dõi biến từng dòng lệnh (bảng biến) | mới |
+| pyrun | Python mô phỏng: bộ thông dịch tối giản tự viết (engine/js/th-py-*.js, không eval/mạng, giới hạn bước), nút chèn nhanh ( ) [ ] " " : = thụt lề, ô input giả, lỗi tiếng Việt kèm dòng; mobile 2 màn Soạn/Kết quả | có |
+| trace | chạy từng dòng: tô dòng, bảng biến (mới/đổi), Bước/Lùi/Chạy/Đặt lại, sửa mã; dùng chung bộ thông dịch pyrun | có |
 | net | mạng/sơ đồ gửi gói tin, địa chỉ IP | mới |
 | search | thực hành tìm kiếm: từ khóa tốt/xấu, đánh giá nguồn | mới |
 | safety | tình huống an toàn mạng: chọn ứng xử | mới |
