@@ -41,7 +41,7 @@ function hubPage(l) {
 <link rel="alternate" hreflang="x-default" href="${BASE}/hoc/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Play Hub"><meta property="og:title" content="${esc(
     h.title)}"><meta property="og:description" content="${esc(
-    h.desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${BASE}${ogSection(url.slice(BASE.length))}"><meta property="og:locale" content="${l === "vi" ?
+    h.desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${BASE}${ogSection(url.slice(BASE.length))}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="${BASE}${ogSection(url.slice(BASE.length))}"><meta property="og:locale" content="${l === "vi" ?
         "vi_VN" :
     "en_US"}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F6F4F1" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12141F" media="(prefers-color-scheme: dark)">
@@ -127,7 +127,7 @@ function parentPage(l) {
 <link rel="alternate" hreflang="x-default" href="${BASE}/hoc/${PAR.vi.slug}/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Play Hub"><meta property="og:title" content="${esc(
     h.title)}"><meta property="og:description" content="${esc(
-    h.desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${BASE}${ogSection(url.slice(BASE.length))}"><meta property="og:locale" content="${l === "vi" ?
+    h.desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${BASE}${ogSection(url.slice(BASE.length))}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="${BASE}${ogSection(url.slice(BASE.length))}"><meta property="og:locale" content="${l === "vi" ?
         "vi_VN" :
     "en_US"}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F6F4F1" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12141F" media="(prefers-color-scheme: dark)">

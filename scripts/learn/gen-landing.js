@@ -104,7 +104,7 @@ function page(l, sl) {
 <meta property="og:title" content="${esc(s.title)}">
 <meta property="og:description" content="${esc(s.desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${BASE}${ogSection(url.slice(BASE.length))}">
+<meta property="og:image" content="${BASE}${ogSection(url.slice(BASE.length))}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="${BASE}${ogSection(url.slice(BASE.length))}">
 <meta property="og:locale" content="${l === "vi" ? "vi_VN" : "en_US"}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F6F4F1" media="(prefers-color-scheme: light)">
