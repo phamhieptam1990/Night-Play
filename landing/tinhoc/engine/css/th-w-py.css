@@ -4,6 +4,13 @@
 .pr-left, .pr-right { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1 1 280px; }
 .pr-right { flex-basis: 200px; }
 .pr-back { display: none; }
+.pr-top { flex-wrap: nowrap; gap: 6px; }
+.pr-top .th-btn { flex: 1 1 0; min-width: 0; }
+.pr-top .pr-run { flex: 2 1 0; }
+.pr-top .pr-rst { flex: 0 0 var(--th-tap, 44px); padding: 0; }
+.pr-top .pr-lbl { display: none; }
+.pr-sel { flex: 3 1 0; min-width: 0; min-height: var(--th-tap, 44px); box-sizing: border-box; padding: 0 10px; border-radius: 12px; border: 2px solid var(--line); background: var(--panel); color: var(--ink); font: 800 15px/1.2 inherit; font-family: inherit; }
+.pr-sel:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 /* ô soạn mã (cột số dòng + textarea) */
 .pr-ed { display: flex; border: 2px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--panel); min-width: 0; font-size: 14px; }
 .pr-ed:focus-within { border-color: var(--accent); }
@@ -40,12 +47,12 @@
 .tr-info { flex: 1 1 160px; min-height: 1.5em; }
 .tr-edit { flex: 0 0 auto; min-width: var(--th-tap, 44px); padding: 0 10px; gap: 4px; }
 .tr-edt { display: none; }
-.tr-two { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 8px; align-items: start; }
+.tr-two { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 8px; align-items: start; }
 .tr-tab { padding: 4px 8px; }
 .tr-vars { width: 100%; border-collapse: collapse; font-size: 14px; color: var(--ink); }
 .tr-vars caption { text-align: left; padding-bottom: 2px; }
 .tr-vars th, .tr-vars td { text-align: left; padding: 1px 4px; border-top: 1px solid var(--line); font-weight: 700; overflow-wrap: anywhere; font-family: ui-monospace, Menlo, Consolas, monospace; }
-.tr-vars thead th { font: 800 14px var(--font, inherit); color: var(--muted); border-top: 0; }
+.tr-vars thead th { font: 800 14px var(--font, inherit); color: var(--muted); border-top: 0; overflow-wrap: normal; word-break: keep-all; white-space: nowrap; }
 .tr-vars td.tr-ty, .tr-vars td.tr-none { font-family: inherit; color: var(--muted); font-weight: 600; }
 .tr-vars tr.chg :is(td, th) { background: color-mix(in srgb, var(--accent) 16%, var(--panel)); }
 .tr-tag { font-style: normal; font-size: 14px; font-weight: 900; margin-left: 6px; padding: 1px 6px; border-radius: 999px; border: 1.5px solid var(--ink); font-family: inherit; }
@@ -62,7 +69,11 @@
 /* cỡ chữ lớn: ĐỔI bố cục (xếp dọc), không nén */
 .pr[data-big="1"] .pr-left, .pr[data-big="1"] .pr-right, .tr[data-big="1"] .pr-left, .tr[data-big="1"] .pr-right { flex-basis: 100%; }
 .pr[data-big="1"] .pr-in, .tr[data-big="1"] .pr-in { flex-direction: column; align-items: stretch; }
-.pr[data-big="1"] .thw-btns, .tr[data-big="1"] .thw-btns { flex-direction: column; }
+.pr[data-big="1"] .pr-top { flex-wrap: wrap; }
+.pr[data-big="1"] .pr-top > * { flex: 1 1 100%; }
+.pr[data-big="1"] .pr-top .pr-rst { padding: 0 12px; }
+.pr[data-big="1"] .pr-top .pr-lbl { display: inline; }
+.tr[data-big="1"] .thw-btns { flex-direction: column; }
 .tr[data-big="1"] .tr-btns { flex-direction: row; }
 .tr[data-big="1"] .tr-btns .th-btn { flex: 1 1 40%; }
 .tr[data-big="1"] .tr-edt, .tr-main:has(.pr-ed) .tr-edt { display: inline; }
@@ -84,3 +95,6 @@ html[data-theme="dark"] .th-app .tr-vars tr.chg :is(td, th) { background: color-
 html[data-theme="dark"] .th-app .tr-tag { color: var(--accent); border-color: var(--accent); box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 60%, transparent); }
 html[data-theme="dark"] .th-app .pr-stat::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
 html[data-theme="dark"] .th-app .pr-out { text-shadow: 0 0 6px color-mix(in srgb, var(--accent) 35%, transparent); }
+/* nút tắt (hết bước / chưa có gì để lùi): không dùng opacity (làm chữ mất tương phản), đổi sang nền panel + viền đứt + chữ muted */
+.th-app .tr .th-btn:disabled, .th-app .pr .th-btn:disabled, html[data-theme="dark"] .th-app .tr .th-btn:disabled, html[data-theme="dark"] .th-app .pr .th-btn:disabled {
+  opacity: 1; background: var(--panel); color: var(--muted); border: 2px dashed var(--line); box-shadow: none; text-shadow: none; }

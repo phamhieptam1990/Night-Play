@@ -19,28 +19,39 @@
       errHost = h("div", { class: "pr-errhost" }),
       stat = h("div", { class: "thw-lab pr-stat", role: "status", "aria-live": "polite" }),
       runB = h("button", { class: "th-btn pri pr-run", type: "button", on: { click: run } }, T.icon("play", 18), "Chạy"),
-      rstB = h("button", { class: "th-btn sec", type: "button", on: { click: reset } }, T.icon("reset", 18), "Đặt lại"),
+      rstB = h("button", { class: "th-btn sec pr-rst", type: "button", on: { click: reset } }, T.icon("reset", 18), h("span", { class: "pr-lbl", text: "Đặt lại" })),
       editB = h("button", { class: "th-btn sec pr-back", type: "button", on: { click: function () { view("edit"); ed.ta.focus(); } } }, T.icon("back", 18), "Sửa mã"),
       root = h("div", { class: "thw pr" });
     inp.value = p.input || "";
     inp.rows = Math.max(1, Math.min(3, inp.value.split("\n").length));
     if (p.readonly) ed.ta.readOnly = true;
-    var chips = h("div", { class: "thw-row pr-ex", role: "radiogroup", "aria-label": "Chọn ví dụ" });
+    var sel = h("select", { class: "pr-sel", "aria-label": "Chọn ví dụ" });
     ex.forEach(function (e, i) {
-      chips.append(
-        h("button", { class: "thw-tab", type: "button", role: "radio", "aria-checked": String(i === 0), text: e.label || "Ví dụ " + (i + 1), on: { click: function () { pick(i); } } }),
-      );
+      sel.append(h("option", { value: String(i), text: e.label || "Ví dụ " + (i + 1) }));
     });
+    sel.addEventListener("change", function () {
+      pick(+sel.value);
+    });
+    rstB.setAttribute("aria-label", "Đặt lại mã");
     root.append(
-      ex.length > 1 ? chips : "",
-      h("div", { class: "pr-main" }, h("div", { class: "pr-left" }, ed.el, p.readonly ? "" : P.ui.keys(ed), inBox, h("div", { class: "thw-btns" }, runB, rstB)), h("div", { class: "thw-box pr-right" }, h("div", { class: "thw-row pr-head" }, h("span", { class: "thw-lab", text: "Kết quả" }), stat), out, errHost, editB)),
+      h(
+        "div",
+        { class: "pr-main" },
+        h(
+          "div",
+          { class: "pr-left" },
+          h("div", { class: "thw-btns pr-top" }, ex.length > 1 ? sel : "", runB, rstB),
+          inBox,
+          ed.el,
+          p.readonly ? "" : P.ui.keys(ed),
+        ),
+        h("div", { class: "thw-box pr-right" }, h("div", { class: "thw-row pr-head" }, h("span", { class: "thw-lab", text: "Kết quả" }), stat), out, errHost, editB),
+      ),
     );
     host.append(root);
     function pick(i) {
       cur = i;
-      Array.prototype.forEach.call(chips.children, function (b, k) {
-        b.setAttribute("aria-checked", String(k === i));
-      });
+      sel.value = String(i);
       ed.set(ex[i].code);
       inp.value = ex[i].input || "";
       clear();
