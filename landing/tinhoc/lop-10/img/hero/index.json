@@ -22,7 +22,7 @@
  "b05": {
   "svg": "b05.svg",
   "webp": "b05.webp",
-  "t": "cổng lôgic đúng / sai"
+  "t": "cổng lôgic AND: hai công tắc vào, bóng đèn ra"
  },
  "b06": {
   "svg": "b06.svg",
@@ -62,7 +62,7 @@
  "b13": {
   "svg": "b13.svg",
   "webp": "b13.webp",
-  "t": "ghép hình cơ bản"
+  "t": "ghép hình cơ bản: khối, trụ, cầu, lăng trụ, sao"
  },
  "b14": {
   "svg": "b14.svg",
@@ -97,7 +97,7 @@
  "b20": {
   "svg": "b20.svg",
   "webp": "b20.webp",
-  "t": "vòng lặp for"
+  "t": "vòng lặp for: đường chạy lặp quanh bậc thang"
  },
  "b21": {
   "svg": "b21.svg",
@@ -107,7 +107,7 @@
  "b22": {
   "svg": "b22.svg",
   "webp": "b22.webp",
-  "t": "danh sách: dãy ô đánh số"
+  "t": "danh sách: dãy ô đánh số, chọn một phần tử"
  },
  "b23": {
   "svg": "b23.svg",
@@ -117,7 +117,7 @@
  "b24": {
   "svg": "b24.svg",
   "webp": "b24.webp",
-  "t": "xâu kí tự: chuỗi ô chữ"
+  "t": "xâu kí tự: chuỗi quân chữ"
  },
  "b25": {
   "svg": "b25.svg",
@@ -162,7 +162,7 @@
  "b33": {
   "svg": "b33.svg",
   "webp": "b33.webp",
-  "t": "nghề đồ họa: bảng vẽ và bút"
+  "t": "nghề đồ họa: bảng vẽ, bút và màu"
  },
  "b34": {
   "svg": "b34.svg",

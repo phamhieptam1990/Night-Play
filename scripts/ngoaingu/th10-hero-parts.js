@@ -64,6 +64,16 @@ const P = {
       g.line3([[ex - tx * 7 + Math.cos(e) * 5, ey - ty * 7 + Math.sin(e) * 5, z], [ex + tx * 4, ey + ty * 4, z], [ex - tx * 7 - Math.cos(e) * 5, ey - ty * 7 - Math.sin(e) * 5, z]], c, w, .95); }
   },
   wifi(g, x, y, z, r0 = 10) { [0, 1, 2].forEach((i) => { const r = r0 + i * 9, p = []; for (let a = 40; a <= 140; a += 10) p.push([x + r * Math.cos(a * T), y, z + r * Math.sin(a * T)]); g.line3(p, i % 2 ? 'nx' : 'cy', 3, .95); }); },
+  // Ô chữ đứng (kiểu quân chữ): tâm x, mặt trước y, rộng 14 cao 18, glyph 0-4 là nét trang trí
+  tile(g, x, y, role = 'wh', glyph = 0, z = 0) {
+    g.slab([g.rrect(x - 7, z, x + 7, z + 18, 3)], y, 8, role);
+    const k = ['k', .75];
+    [[[x - 3, z + 4, x + 3, z + 14]], [[x - 3, z + 4, x - 1, z + 14], [x + 1, z + 4, x + 3, z + 9]], [[x - 3, z + 12, x + 3, z + 14], [x - 3, z + 4, x + 3, z + 6]],
+      [[x - 3, z + 4, x + 3, z + 6], [x - 1, z + 4, x + 1, z + 14]], [[x - 3, z + 4, x - 1, z + 14], [x + 1, z + 4, x + 3, z + 14]]][glyph % 5]
+      .forEach(([a, b, c, d]) => g.fdec(g.rrect(a, b, c, d, 1), y + .3, k[0], k[1]));
+  },
+  // Dãy ô có khay đỡ
+  tray(g, x0, x1, y, h = 3) { g.box(x0, y - 18, -3, x1, y + 18, 0, 'nk'); g.box(x0 + 2, y - 16, 0, x1 - 2, y + 16, h, 'nk', { hl: false, edge: false }); },
   keys(g, x0, y0, x1, y1, z, nx, ny) {
     const dx = (x1 - x0) / nx, dy = (y1 - y0) / ny;
     for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) g.box(x0 + i * dx + 1, y0 + j * dy + 1, z, x0 + (i + 1) * dx - 1, y0 + (j + 1) * dy - 1, z + 3, (i + j) % 5 === 0 ? 'nx' : 'wh', { hl: false, edge: false });

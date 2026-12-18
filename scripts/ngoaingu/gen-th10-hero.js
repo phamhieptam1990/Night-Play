@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path');
 const { kit, P: GP, OX, OY } = require('./iso-geom');
 const parts = require('./th10-hero-parts');
-const SCENES = require('./th10-hero-scenes-a').concat(require('./th10-hero-scenes-b'));
+const SCENES = require('./th10-hero-scenes-a').concat(require('./th10-hero-scenes-b')).concat(require('./th10-hero-scenes-c')).filter((s, i, a) => a.map((x) => x.id).lastIndexOf(s.id) === i).sort((p, q) => p.id.localeCompare(q.id));
 const args = process.argv.slice(2), OUT = path.resolve(args.find((a) => !a.startsWith('--')) || path.join(__dirname, '../../landing/tinhoc/lop-10/img/hero'));
 const NX = '#4cb2fa', NK = '#122d3f', S = 42, K = 1.24;
 
@@ -19,7 +19,7 @@ function build(sc) {
     `<filter id="${id}-b8" x="-60%" y="-200%" width="220%" height="500%"><feGaussianBlur stdDeviation="8"/></filter>`;
   const glow = `<circle cx="120" cy="112" r="120" fill="url(#${id}-hg)"/><ellipse cx="120" cy="${OY + 40}" rx="96" ry="12" filter="url(#${id}-b8)" style="fill:${nx};fill-opacity:.55"/>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" class="th-hero" viewBox="-24 20 288 192" width="300" height="200" role="img" aria-label="${sc.t}">` +
-    `<defs>${defs}</defs>${glow}<g transform="translate(0 -14) translate(${OX} ${OY}) scale(${K}) translate(-${OX} -${OY})"><g opacity=".55">${base.out.join('')}</g>${g.out.join('')}</g></svg>\n`;
+    `<defs>${defs}</defs>${glow}<g transform="translate(0 -14) translate(${OX} ${OY}) scale(${sc.k || K}) translate(-${OX} -${OY})"><g opacity=".55">${base.out.join('')}</g>${g.out.join('')}</g></svg>\n`;
 }
 
 fs.mkdirSync(OUT, { recursive: true });
