@@ -52,7 +52,7 @@ Không cần cho lớp 10: sheet, doc, slides, html, web, sql, search, safety, b
 | 5 | timeline [CÓ 2026-12-18] (trục mốc, đoán trước/xem sau) | 2,9,11 | 3 | trục chạm + đoán năm | thấp |
 | 6 | truth [CÓ 2026-12-18] (bảng chân trị, mạch công tắc, AND/OR bit, vùng tô) | 5,19 | 2 | 3 tab con (bảng, mạch, vùng p/q) | vừa |
 | 7 | color [CÓ 2026-12-19] (RGB 3 thanh + mã nhị phân, độ sâu, gradient) | 6,13,15 | 3 | thanh trượt + swatch + mã 8 bit | vừa |
-| 8 | vecedit (bitmap vs vectơ phóng to, điểm neo/nút, chữ theo đường, lớp) | 12,14,15 | 3 | mô phỏng canvas SVG | cao |
+| 8 | vecedit [CÓ 2026-12-19] (phóng to bitmap/vectơ, lớp, điểm neo/nút, chữ theo đường, xuất PNG px) | 12,14,15 | 3 | SVG thuần, chạm + nút to, 5 chế độ `tools` | cao |
 | 9 | charcode (tra ASCII/UTF-8, 7/8 bit/Unicode) | 3 | 1 | ô gõ -> mã thập/nhị phân, số byte | thấp |
 | 10 | netmap (sơ đồ mạng, gói tin LAN/Internet, IoT) | 8 | 1 | SVG tương tác + hoạt cảnh | vừa |
 | 11 | scope (bản đồ phạm vi biến) | 28 | 1 | hoặc mở rộng trace | vừa |

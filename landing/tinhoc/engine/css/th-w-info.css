@@ -4,7 +4,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
-:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .rv-list {
+:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .rv-list {
   grid-template-columns: minmax(0, 1fr);
 }
 .rv-it { justify-content: flex-start; text-align: left; gap: 8px; padding: 6px 10px; }
@@ -25,7 +25,8 @@
 .rv-t {
   flex: 1;
   min-width: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  hyphens: none;
 }
 .rv-ck {
   flex: none;
@@ -57,6 +58,10 @@
   line-height: 1.5;
   color: var(--ink);
   overflow-wrap: anywhere;
+}
+.rv-long {
+  font-size: 0.86em;
+  letter-spacing: -0.01em;
 }
 .rv-hint {
   color: var(--muted);

@@ -1,0 +1,390 @@
+/* Widget vecedit (B12, B14, B15): chỉ phần đặc thù (tiền tố ve-). Dùng lại .thw .thw-seg .thw-key .thw-box .thw-field .thw-range .thw-lab .thw-read .thw-big.
+   Hình SVG tô bằng token theme (var(--ink) --accent --panel --line --muted); tranh minh hoạ (dưa hấu, logo) có màu cố định như một bức ảnh. */
+.ve {
+  container-type: inline-size;
+}
+.ve-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.ve-svg {
+  display: block;
+  width: 100%;
+  background: color-mix(in srgb, var(--accent) 5%, var(--panel));
+  border: 1.5px solid var(--b-line, var(--line));
+  border-radius: 16px;
+  touch-action: none;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+.ve-svg:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.ve-read {
+  min-height: 0;
+  padding: 6px 10px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.ve-chip {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.4;
+}
+/* ---- phóng to ---- */
+.ve-zwrap {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.ve-zbox {
+  position: relative;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  min-width: 0;
+}
+.ve-zsvg {
+  width: auto;
+  height: 108px;
+  aspect-ratio: 1;
+  max-width: 100%;
+  cursor: crosshair;
+}
+.ve-zbox .ve-chip {
+  left: auto;
+  right: 0;
+  bottom: 0;
+  border-radius: 12px 0 14px 0;
+  border-width: 1.5px 0 0 1.5px;
+}
+.ve-zrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ve-zrow .thw-range {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+}
+.ve-zl {
+  flex: none;
+  min-width: 2.6em;
+  text-align: right;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+/* ---- lớp ---- */
+.ve-lbox,
+.ve-nbox {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 8px;
+  align-items: start;
+}
+.ve-lsvg,
+.ve-nsvg {
+  aspect-ratio: 1;
+  height: auto;
+}
+.ve-lside,
+.ve-ctl {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.ve-llist {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ve-lyr {
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 4px 8px;
+  text-align: left;
+}
+.ve-ln {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.ve-sw {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  box-sizing: border-box;
+}
+.ve-hid {
+  flex: none;
+  font-size: 14px;
+  font-weight: 900;
+  border: 1.5px dashed currentColor;
+  border-radius: 8px;
+  padding: 0 6px;
+}
+.ve-lops,
+.ve-ops {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 6px;
+}
+.ve-lops .thw-key,
+.ve-ops .thw-key {
+  padding: 4px 2px;
+}
+.ve-selring {
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-dasharray: 4 3;
+}
+/* ---- điểm neo ---- */
+.ve-dpad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+.ve-dpad .thw-key {
+  padding: 0;
+  font-size: 18px;
+}
+.ve-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ve-nav .thw-key {
+  flex: none;
+  width: var(--th-tap, 44px);
+  padding: 0;
+  font-size: 20px;
+}
+.ve-nlab {
+  flex: 1;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.ve-ctl .thw-seg > .thw-key {
+  padding: 4px 2px;
+}
+.ve-ctl .thw-seg > .thw-key[hidden] {
+  display: none;
+}
+.ve-grid path {
+  stroke: var(--line);
+  stroke-width: 0.4;
+  opacity: 0.7;
+}
+.ve-path {
+  stroke: var(--ink);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.ve-nd {
+  fill: var(--panel);
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+.ve-nd.on {
+  fill: var(--accent);
+  stroke: var(--ink);
+  stroke-width: 1.8;
+}
+.ve-hl {
+  stroke: var(--muted);
+  stroke-width: 1;
+  stroke-dasharray: 2 1.6;
+}
+.ve-hd {
+  fill: var(--panel);
+  stroke: var(--accent);
+  stroke-width: 1.8;
+}
+.ve-hd.on {
+  fill: var(--accent);
+}
+/* ---- chữ theo đường ---- */
+.ve-tsvg {
+  height: auto;
+  max-height: 92px;
+}
+.ve-text {
+  fill: var(--ink);
+  font-size: 21px;
+  font-weight: 800;
+  font-family: inherit;
+}
+.ve-guide {
+  stroke: var(--muted);
+  stroke-width: 0.9;
+  stroke-dasharray: 3 3;
+}
+.ve-tin input[type="text"] {
+  flex: 1 1 6em;
+  width: auto;
+  min-width: 0;
+}
+.ve-off {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ve-off .thw-range {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+}
+.ve-tread {
+  flex: none;
+  font-size: 14px;
+  font-weight: 800;
+  min-height: 0;
+}
+/* ---- xuất PNG ---- */
+.ve-xrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.ve-xrow .thw-field {
+  flex: 0 0 auto;
+}
+.ve-xrow .thw-field input {
+  width: 6.5em;
+}
+.ve-xrow .thw-seg {
+  flex: 1 1 14em;
+}
+.ve-xbox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ve-prev {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+.ve-prev i {
+  display: block;
+  background: var(--accent);
+  border-radius: 3px;
+}
+.ve-xtx {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ve-dim {
+  font-size: 24px;
+}
+.ve-px,
+.ve-sz {
+  font-size: 14px;
+  line-height: 1.35;
+}
+/* khung hẹp (fs lớn hoặc chữ phóng làm khung <300px): xếp dọc, không ép nén */
+@container (max-width: 300px) {
+  :is(.ve-lbox, .ve-nbox) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :is(.ve-lsvg, .ve-nsvg) {
+    max-width: 220px;
+    margin: 0 auto;
+  }
+  .ve-zwrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ve-zsvg {
+    height: 150px;
+  }
+  .ve-lops,
+  .ve-ops {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ve-off {
+    flex-wrap: wrap;
+  }
+  .ve-tread {
+    flex: 1 1 100%;
+  }
+  .ve-dpad {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ve-nav {
+    flex-wrap: wrap;
+  }
+  .ve-nlab {
+    order: -1;
+    flex: 1 0 100%;
+  }
+  .ve-nav .thw-key {
+    flex: 1 1 0;
+    width: auto;
+  }
+  .ve-xbox {
+    flex-wrap: wrap;
+  }
+}
+/* bản tối: ánh sáng LED/neon */
+html[data-theme="dark"] .th-app .ve-svg,
+html[data-theme="dark"] .th-app .ve-prev {
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 45%, transparent), inset 0 1px 0 color-mix(in srgb, var(--ink) 30%, transparent);
+}
+html[data-theme="dark"] .th-app .ve-chip {
+  border-color: var(--accent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 50%, transparent);
+}
+html[data-theme="dark"] .th-app .ve-path {
+  stroke: var(--accent);
+  filter: drop-shadow(0 0 2px var(--accent));
+}
+html[data-theme="dark"] .th-app .ve-nd.on,
+html[data-theme="dark"] .th-app .ve-hd.on,
+html[data-theme="dark"] .th-app .ve-selring {
+  filter: drop-shadow(0 0 3px var(--accent));
+}
+html[data-theme="dark"] .th-app .ve-prev i {
+  box-shadow: 0 0 10px var(--accent);
+}
+html[data-theme="dark"] .th-app .ve-read,
+html[data-theme="dark"] .th-app .ve-xbox {
+  border-top: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent);
+}
+html[data-theme="dark"] .th-app .ve-lyr[aria-checked="true"] .ve-sw {
+  box-shadow: 0 0 8px var(--accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ve-svg {
+    transition: none;
+  }
+}

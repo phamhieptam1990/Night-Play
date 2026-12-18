@@ -63,13 +63,17 @@
         api.emit("all", { seen: cnt });
       }
     }
+    /* từ rất dài (vd ZeroDivisionError) bọc span.rv-long: thu chữ nhẹ thay vì ngắt giữa từ */
+    function longs(txt) {
+      return String(txt).split(/(\S{12,})/).map(function (t, i) { return i % 2 ? h("span", { class: "rv-long", text: t }) : t; });
+    }
     function draw() {
       det.textContent = "";
       var it = items[cur];
       if (it) {
-        det.append(h("b", { class: "rv-dt", text: it.t }));
+        det.append(h("b", { class: "rv-dt" }, longs(it.t)));
         if (it.tag) det.append(h("span", { class: "rv-tag", text: it.tag }));
-        det.append(h("p", { class: "rv-dx", text: it.x || "" }));
+        det.append(h("p", { class: "rv-dx" }, longs(it.x || "")));
         if (it.ex) det.append(h("p", { class: "rv-ex" }, h("b", { text: "Ví dụ: " }), it.ex));
       } else det.append(h("p", { class: "rv-dx rv-hint", text: "Chạm một thẻ ở trên để xem chi tiết." }));
       det.append(meter);
