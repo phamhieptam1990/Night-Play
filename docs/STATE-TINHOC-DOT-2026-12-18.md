@@ -7,6 +7,12 @@ OCR/SGK lớp 10: ~/Downloads/sgk-tin-hoc-10-ocr/, thuvienhoclieu...2026.pdf/.md
 - [ ] A: widget sortmatch, quiz-pick, keyboard, mouse, maze (tệp chưa commit: engine/css/th-w-input|maze|sort.css, widgets/*, _wtest/ là thư mục thử tạm -> xoá trước commit)
 - [ ] B: pyrun + trace (tệp chưa commit: engine/js/th-py-*.js, widgets/pyrun|trace.js, test scripts/ngoaingu/test-th-py.js)
 Nếu A/B dừng giữa chừng do hạn mức: xem git status, SendMessage agent cũ (hoặc giao agent mới brief ngắn) hoàn thiện, duyệt ảnh + check phạm vi rồi commit.
+- [x] D (commit): bảng nhu cầu widget docs/TINHOC-WIDGET-NEED-LOP10.md, mẫu bài docs/TINHOC-LESSON-TEMPLATE.md, check-tinhoc-lessons.js. Widget mới cần: reveal, calc, stepguide, cells, timeline, color, truth, vecedit (cuối).
+- [ ] E: reveal, calc, stepguide, timeline, truth
 ## Đợt 2: widget lớp 10 cần (dựa ghi chú: net, search, safety, flow, doc/slides/sheet nếu bài dùng, html nếu có) — đếm lại nhu cầu từ docs/tinhoc-notes/lop10 trước, chỉ làm cái dùng thật; mẫu bài + bộ kiểm tự động (mục 4); sửa hero (6); cải thiện nhỏ (11)
 ## Đợt 3–7: soạn 31 bài lớp 10 (3 agent Sonnet/đợt; Đợt 2=B2,3,5,6,7; Đợt 3=B12,14,15; ... Đợt 6=B33–34+ôn tập)
 ## Cuối: chạy check-persona-diff, check-inclusive (#b01,#b13), check-mobile; báo user. Không push/deploy.
+
+## CỔNG DUYỆT (Opus quyết: chưa đạt thì BẮT LÀM LẠI, không commit)
+Chạy cho phạm vi đã sửa, trên TRANG BÀI THẬT (không trang trần), ra ✓/0 lỗi mới được báo xong:
+scripts/ngoaingu/: check-tinhoc-config, check-tinhoc-lessons, check-fs-squeeze, check-inclusive (P1:0 P2:0), check-active-contrast, check-icon-contrast, check-mobile, check-console, check-glass-cards, check-card-layout, check-persona-diff; scripts/: check-contrast, check-mobile-layout. Cộng: ảnh y hệt phong cách widget cũ (bits/pipe), mobile 375×553 fs1+fs4 sáng/tối, logic thao tác chạm trên phone.
