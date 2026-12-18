@@ -19,6 +19,6 @@ scripts/ngoaingu/: check-tinhoc-config, check-tinhoc-lessons, check-fs-squeeze, 
 
 ## Cập nhật 2026-12-19
 - Đã commit: 29 widget (… + cells, color), B1,2,3,4,5,7,13 xong (READY). truth đã sửa khung hẹp (inclusive P1:0 P2:0).
-- Đang chạy: agent soạn B6,B8–B11 và B16–B19 (tệp b06/b08/b16… có thể đã vào git ở dạng dở, chưa READY).
+- B6,B8–B11 đã soạn+duyệt+commit lessons (config.js/index.html chờ commit chung khi nhóm B16–19, B20–25 xong). Đang: B16–B19 (agent aa5bb09...), B20–B25 (a98c384...).
 - Còn: B20–B25 (cells), B26–B34, B12/B14/B15 (cần vecedit: widget mô phỏng Inkscape, làm cuối). Sau đó: sửa hero (mục 6), chạy full cổng, báo user.
 - Việc user tự làm: nghe âm thanh/kiểm khung trên iPhone thật.
