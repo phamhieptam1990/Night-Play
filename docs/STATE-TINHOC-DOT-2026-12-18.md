@@ -23,3 +23,5 @@ scripts/ngoaingu/: check-tinhoc-config, check-tinhoc-lessons, check-fs-squeeze, 
 - Còn: B20–B25 (cells), B26–B34, B12/B14/B15 (cần vecedit: widget mô phỏng Inkscape, làm cuối). Sau đó: sửa hero (mục 6), chạy full cổng, báo user.
 - Việc user tự làm: nghe âm thanh/kiểm khung trên iPhone thật.
 - 2026-12-19 (sáng): commit xong B1–B11, B13, B16–B25 (lessons) + pyrun select ví dụ. Đang: B26–B31 (agent a40b0553...), sửa selector .pr-ex trong b17–19 (aa5bb09...). Còn: B32–B34, B12/14/15 (cần vecedit), sửa hero (mục 6), chạy full cổng + báo user. config.js READY đã có 26–31 (tệp bài đang soạn, chưa commit).
+- 2026-12-19 (trưa): đã commit 31/34 bài lớp 10 (thiếu B12, B14, B15), 11 hero làm lại, pyrun chọn ví dụ bằng select. Đang: widget vecedit + sửa reveal ngắt từ (agent a2825b09...). Sau đó: soạn B12/B14/B15; chạy full cổng (check-persona-diff, check-mobile-layout, check-glass-cards, check-active-contrast, check-console cần chạy được); báo user.
+- Chưa xác nhận nội dung: đáp án trắc nghiệm B11/B12/B33/B34 (sách không in), B34 tố chất c/e đã bỏ. Việc user: nghe âm thanh/kiểm khung trên iPhone thật.
