@@ -7,7 +7,7 @@ const src = fs.readFileSync(path.join(root, "landing/ngoaingu/cong-cu/index.html
 const D = "/ngoaingu/tin-hoc-10/";
 const TITLE = "Tin học 10 tương tác: bài học có hình động, câu hỏi luyện tập | Học Vui Ngoại Ngữ";
 const DESC = "Học Tin học 10 qua hình động và thao tác chạm: thông tin và dữ liệu, hệ nhị phân, đồ họa, Python. Bám sát chương trình, có câu hỏi luyện tập.";
-const CSS = ["th-base", "th-lab", "th-play", "th-pro", "th-open", "th-fx", "th-w-common", "th-w-pipe", "th-w-bits", "th-w-shapes", "th-iso", "th-motion", "th-ui"];
+const CSS = ["th-base", "th-lab", "th-play", "th-pro", "th-open", "th-fx", "th-w-common", "th-w-pipe", "th-w-bits", "th-w-shapes", "th-iso", "th-motion", "th-ui", "th-dark", "th-big", "th-list"];
 const JS = ["th-icons", "th-core", "th-data", "th-progress", "th-fx", "th-sfx", "th-motion", "th-infos", "th-intro", "th-objects", "th-lab", "th-open", "th-play", "th-app"];
 const W = ["pipe", "units", "bits", "divide2", "binadd", "shapes", "star"];
 /* Bạn đồng hành riêng của Tin học 10 (6 bạn theo chủ đề; mặc định cyber-fox): th-persona.js thay persona-theme.js, khoá "th10-persona", KHÔNG đọc/ghi ng-rp-persona;

@@ -32,3 +32,6 @@ fs1-4 x sáng/tối x 375x553/390x664: `check-fs-squeeze` (Lab, #t1, #t4, #b01, 
 - `js/th-sfx.js`: `T.sfx(kind)` tap/ok/no/flip/whoosh/tick/unlock (WebAudio, gain <= 0.2, throttle 40ms, im khi tab ẩn / `ng-rp-mute` / `th10-sfx`=0). Nghe chung mọi nút/ô/tab/thanh kéo trong #thApp qua uỷ quyền sự kiện; nút ♪ cạnh nút 3D ở Lab.
 - Lab: cảnh isometric (`css/th-iso.css`): bàn kính hình thoi + 6 vật vị trí lệch (`POS` trong th-lab.js). Cỡ chữ lớn (--ng-fs >= 1.15) hoặc khung hẹp < 300px thì trở lại lưới 2 cột.
 - Thẻ huy hiệu: `js/th-infos.js`, dữ liệu `tabs[i].info = [{t, x, sel}]` (<= 3 thẻ, tiêu đề <= 8 chữ); ẩn khi --ng-fs >= 1.3.
+
+## 6. Quy tắc: bố cục bị nén thì ĐỔI bố cục (chủ site, 2026-12-18)
+Khi thiết kế cũ bị nén/chật/cắt (cỡ chữ lớn, màn nhỏ, nhãn dài) thì đổi kiểu bố cục (xếp dọc, 2 cột thành 1 cột, pill thành danh sách, thu gọn thành icon, tách tầng), KHÔNG ép nén làm chữ ngắt xấu, nút bé hay ẩn nội dung. Đã áp dụng: thẻ huy hiệu thành danh sách dọc trong vùng cuộn của sân chơi (`th-big.css`, JS đặt `th-scroll`/`th-big` theo `--ng-fs >= 1.3` hoặc khung < 300px); dải tiến độ Lab thành một dòng gọn; hàng nút của widget bit tự xuống dòng; Lab trở lại lưới 2 cột. Bản tối: `css/th-dark.css` (khối nổi, kính chéo, phím bit neon, glow tiêu đề); bộ nút chung: `css/th-ui.css`.

@@ -1,0 +1,33 @@
+/* Bản TỐI "pro" cho Tin học 10 (sau th-ui.css): khối nổi hơn nền, kính chéo + viền trên sáng, phím bật phát neon, tiêu đề glow, nền có vệt sáng accent. Chỉ biến theme nên cả 6 linh vật đổi theo accent. */
+html[data-theme="dark"] .th-app {
+  --b-line: color-mix(in srgb, var(--accent) 55%, var(--ink) 18%); --b-depth: color-mix(in srgb, var(--accent) 38%, var(--bg));
+  --b-bg: linear-gradient(180deg, color-mix(in srgb, var(--ink) 15%, var(--panel)), color-mix(in srgb, var(--ink) 6%, var(--panel)));
+  background-image: radial-gradient(70% 38% at 100% 100%, color-mix(in srgb, var(--accent) 24%, transparent), transparent);
+}
+html[data-theme="dark"] .th-app :is(.th-back, .th-hintb, .th-foxbtn, .th-fxbtn, .thw-tab, .th-btn.sec, .bt-sw, .th-icard, .th-mbar .th-spk) {
+  background: var(--b-bg); border-width: 2px; border-color: var(--b-line); box-shadow: 0 4px 0 var(--b-depth), inset 0 1px 0 color-mix(in srgb, var(--ink) 30%, transparent); }
+html[data-theme="dark"] .th-app :is(.th-back, .th-hintb, .th-foxbtn, .th-fxbtn, .thw-tab, .th-btn, .th-icard, .th-mbar .th-spk):active { transform: translateY(3px); box-shadow: 0 1px 0 var(--b-depth); }
+html[data-theme="dark"] .th-app :is(.th-foxbtn, .th-fxbtn)[aria-pressed="true"] { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 38%, var(--panel)), color-mix(in srgb, var(--accent) 18%, var(--panel))); border-color: var(--accent); }
+html[data-theme="dark"] .th-app :is(.th-foxbtn, .th-fxbtn).off { background: var(--panel); border-style: dashed; border-color: var(--muted); box-shadow: none; }
+html[data-theme="dark"] .th-app :is(.thw-tab:is([aria-selected="true"], [aria-pressed="true"], [aria-checked="true"]), .th-btn.pri) {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 80%, var(--ink)), var(--accent)); box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 50%, #000), 0 0 16px color-mix(in srgb, var(--accent) 45%, transparent); }
+/* kính chéo + viền trên sáng */
+html[data-theme="dark"] .th-app :is(.th-glass, .th-sbox, .th-bbox, .th-ocard, .th-lstrip, .th-kcard) {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 16%, var(--panel)), color-mix(in srgb, var(--panel) 90%, transparent) 60%);
+  border: 1px solid var(--line); border-top: 1.5px solid color-mix(in srgb, var(--ink) 38%, transparent); }
+/* phím bit bật: neon (nền tối, số + LED màu accent, glow tĩnh) */
+html[data-theme="dark"] .th-app .bt-sw[aria-checked="true"] { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 26%, var(--panel)), color-mix(in srgb, var(--accent) 12%, var(--panel)));
+  border-color: var(--accent); color: var(--accent); box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 45%, #000), 0 0 14px color-mix(in srgb, var(--accent) 60%, transparent); }
+html[data-theme="dark"] .th-app .bt-sw[aria-checked="true"] .bt-w { color: var(--accent); }
+html[data-theme="dark"] .th-app .bt-sw[aria-checked="true"] .bt-led { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+html[data-theme="dark"] .th-app .bt-sw[aria-checked="true"] .bt-led::after { background: linear-gradient(color-mix(in srgb, var(--accent) 55%, transparent), transparent); }
+/* tiêu đề glow, thanh nhấn gradient */
+html[data-theme="dark"] .th-app .th-t2 em { color: color-mix(in srgb, var(--accent) 12%, var(--ink)); text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 55%, transparent); }
+html[data-theme="dark"] .th-app .th-lbar i { background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--ink))); }
+html[data-theme="dark"] .th-app .th-ibadge { background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 70%, var(--ink)), var(--accent)); box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 50%, transparent); }
+/* gợi ý cuộn cho vùng widget (cả sáng/tối): bóng mờ ở mép khi còn nội dung */
+.th-app .th-sbox { background: linear-gradient(var(--panel) 30%, transparent) center top / 100% 26px no-repeat local, linear-gradient(transparent, var(--panel) 70%) center bottom / 100% 26px no-repeat local,
+  radial-gradient(farthest-side at 50% 0, color-mix(in srgb, var(--ink) 25%, transparent), transparent) center top / 100% 9px no-repeat scroll,
+  radial-gradient(farthest-side at 50% 100%, color-mix(in srgb, var(--ink) 25%, transparent), transparent) center bottom / 100% 9px no-repeat scroll, var(--panel); }
+html[data-theme="dark"] .th-app .th-sbox { background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 16%, var(--panel)), color-mix(in srgb, var(--panel) 90%, transparent) 60%); }
+html[data-theme="dark"] .th-app .th-kcard { background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 16%, var(--panel)), var(--panel) 60%), var(--panel); }

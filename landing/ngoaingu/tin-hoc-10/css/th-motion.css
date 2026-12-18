@@ -73,7 +73,5 @@
 .th-icard b { font-weight: 900; }
 .th-spot { outline: 3px solid var(--accent); outline-offset: 3px; animation: th-spotp 0.6s ease-in-out 2; }
 @keyframes th-spotp { 50% { transform: scale(1.05); } }
-:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .th-infos { display: none; }
 .th-t2 { display: flex; flex-wrap: wrap; column-gap: 0.25em; }
 :root:is([data-ng-fs="3"], [data-ng-fs="4"]) .th-lhead .th-sub { display: none; }
-.th-infos.th-big { display: none; }

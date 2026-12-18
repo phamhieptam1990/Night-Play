@@ -18,7 +18,9 @@
         });
       }
       function big() {
-        el.classList.toggle("th-big", (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ng-fs")) || 1) >= 1.3);
+        var on = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ng-fs")) || 1) >= 1.3 || (el.parentNode && el.parentNode.clientWidth < 300);
+        if (el.parentNode) el.parentNode.classList.toggle("th-scroll", on);
+        el.classList.toggle("th-big", on);
       }
       window.addEventListener("resize", big);
       return {

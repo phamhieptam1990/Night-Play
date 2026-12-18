@@ -1,0 +1,18 @@
+/* Lab ở cỡ chữ lớn / khung hẹp: đổi hẳn sang DANH SÁCH dọc cuộn được (icon vật nhỏ + tên + tiến độ mỗi dòng); thanh trên: tiêu đề hai tông rồi hàng 3 nút icon. */
+.th-lab:has(.th-floor.th-list) .th-lhead { flex-wrap: wrap; gap: 4px 8px; }
+.th-lab:has(.th-floor.th-list) .th-lhead > div { flex: 1 0 100%; }
+.th-floor.th-list { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; padding: 2px 2px 12px; }
+.th-floor.th-list .th-slab { display: none; }
+.th-floor.th-list .th-obj { display: grid; grid-template-columns: 52px minmax(0, 1fr); grid-template-areas: "ob name" "ob lights"; align-items: center; justify-items: start; gap: 0 10px;
+  min-height: 60px; flex: none; padding: 6px 12px 6px 8px; border-radius: 18px; text-align: left; }
+.th-floor.th-list .th-obj .ob { grid-area: ob; width: 52px; height: 52px; max-height: none; padding: 0; flex: none; }
+.th-floor.th-list .th-oname { grid-area: name; font-size: 15px; font-weight: 800; line-height: 1.2; overflow-wrap: break-word; min-width: 0; }
+.th-floor.th-list .th-lights, .th-floor.th-list .th-lprog { grid-area: lights; justify-content: flex-start; max-width: 100%; }
+.th-floor.th-list .th-obj.has-open::after, .th-floor.th-list .th-obj.sg::after { inset: -2px; border: 2px solid var(--accent); width: auto; height: auto; margin: 0; top: -2px; left: -2px; background: none; border-radius: 20px; }
+:root:not([data-theme="dark"]) .th-app .th-t2 em { color: color-mix(in srgb, var(--accent) 28%, var(--ink)); }
+.th-floor.th-list .th-obj { align-content: center; row-gap: 3px; }
+.th-lstrip.th-big .th-lrow, :root:is([data-ng-fs="3"], [data-ng-fs="4"]) .th-lstrip .th-lrow { flex-wrap: wrap; gap: 4px 10px; }
+.th-lstrip .th-lrow b { white-space: nowrap; }
+.th-lstrip.th-big .th-lbar { flex: 1 1 60px; min-width: 60px; }
+.th-lstrip.th-big, :root:is([data-ng-fs="3"], [data-ng-fs="4"]) .th-lstrip { position: static; order: 1; flex: none; }
+.th-lab:has(.th-floor.th-list) .th-floor { order: 2; }

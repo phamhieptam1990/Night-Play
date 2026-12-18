@@ -149,7 +149,10 @@
     });
     floor.append(h("i", { class: "th-slab", "aria-hidden": "true" }));
     function iso() {
-      floor.classList.toggle("th-iso", (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ng-fs")) || 1) < 1.15 && (!floor.clientWidth || floor.clientWidth >= 300));
+      var v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ng-fs")) || 1,
+        narrow = floor.clientWidth && floor.clientWidth < 300;
+      floor.classList.toggle("th-iso", v < 1.15 && !narrow);
+      floor.classList.toggle("th-list", v >= 1.3 || !!narrow);
     }
     iso();
     window.addEventListener("resize", iso);
