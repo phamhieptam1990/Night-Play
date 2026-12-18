@@ -1,0 +1,22 @@
+/* Màn mở đầu chủ đề: chia đôi mặt sáng / mặt tối, thẻ kính giữa chứa câu dẫn dắt hai tông, kéo thanh chia (hoặc chạm một nửa) để xem hai mặt. */
+.th-open { position: absolute; inset: 0; --split: 50%; --dk: #0b1220; --dk-ink: #f1f5ff; overflow: hidden; border-radius: 24px; border: 1px solid var(--line); color: var(--ink); }
+.th-open[hidden] { display: none; }
+.th-side { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 0 12px 70px; }
+.th-lit { background: radial-gradient(120% 80% at 20% 15%, color-mix(in srgb, var(--accent) 30%, var(--panel)), var(--panel)); }
+.th-dim { --zz: polygon(calc(var(--split) + 5%) 0, var(--split) 14%, calc(var(--split) + 6%) 28%, var(--split) 42%, calc(var(--split) + 6%) 57%, var(--split) 72%, calc(var(--split) + 5%) 86%, var(--split) 100%, 100% 100%, 100% 0);
+  clip-path: var(--zz); background: radial-gradient(110% 80% at 85% 20%, #26324d, var(--dk)); justify-content: flex-end; text-align: right; color: var(--dk-ink); }
+.th-edge { position: absolute; inset: 0; transform: translateX(-3px); clip-path: var(--zz, none); background: var(--accent); filter: drop-shadow(0 0 6px var(--accent)); }
+.th-edge { --zz: polygon(calc(var(--split) + 5%) 0, var(--split) 14%, calc(var(--split) + 6%) 28%, var(--split) 42%, calc(var(--split) + 6%) 57%, var(--split) 72%, calc(var(--split) + 5%) 86%, var(--split) 100%, 100% 100%, 100% 0); }
+.th-open .th-oimg { position: absolute; top: auto; bottom: 150px; height: auto; width: 22%; max-width: 70px; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 8px 10px rgb(0 0 0 / .3)); }
+.th-lit .th-oimg { left: 14%; } .th-dim .th-oimg { right: 14%; filter: grayscale(1) brightness(.55) contrast(1.1) drop-shadow(0 8px 10px rgb(0 0 0 / .5)); }
+.th-ocap { position: relative; min-height: 44px; justify-content: flex-end; max-width: 44%; display: flex; flex-direction: column; gap: 2px; text-align: inherit; background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; }
+.th-ocap b { font-size: 14px; font-weight: 900; } .th-ocap span { font-size: 12.5px; line-height: 1.35; }
+.th-ocap:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.th-ocard { position: absolute; left: 50%; top: 32%; transform: translate(-50%, -50%); width: min(86%, 310px); max-height: 74%; overflow: auto; padding: 14px 14px 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.th-ocard .th-t2 { font-size: 22px; } .th-ocard .th-t2 span { display: block; } .th-ocard .th-sub { display: none; }
+.th-ocard .th-btn { align-self: stretch; }
+.th-oback { position: absolute; left: 8px; top: 8px; z-index: 3; }
+.th-split { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 3; width: auto; height: 44px; margin: 0; accent-color: var(--accent); cursor: ew-resize; }
+:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .th-ocap span, :root:is([data-ng-fs="3"], [data-ng-fs="4"]) .th-ocard .th-sub { display: none; }
+:root:is([data-ng-fs="3"], [data-ng-fs="4"]) :is(.th-ocap, .th-oimg), .th-big :is(.th-ocap, .th-oimg, .th-sub) { display: none; }
+.th-big .th-ocard { top: 56px; transform: translateX(-50%); max-height: calc(100% - 130px); }

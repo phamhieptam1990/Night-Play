@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="rpm rpm-static" role="img" aria-label="La Bàn, cáo cầm la bàn của Tin học 10" style="--line:#6D320E;--c1:#F2701E;--c2:#2F8F3A;--c3:#7BE05A">
+<title>La Bàn, cáo cầm la bàn của Tin học 10</title>
+<style>.rpm-waves,.rpm-bubble,.rpm-open,.rpm-hmm,.rpm-mx>*{opacity:0}.rpm-fbrow{opacity:1}.rpm-smile{opacity:0}.rpm-hmm,.rpm-bubble{opacity:1}.rpm-look{transform:translate(4px,-3px)}</style>
+<defs><radialGradient id="rpg-huong-nghiep-b" cx=".36" cy=".26" r=".85"><stop offset="0" stop-color="#F7AC7D"/><stop offset=".55" stop-color="#F2701E"/><stop offset="1" stop-color="#C25A18"/></radialGradient>
+<linearGradient id="rpg-huong-nghiep-t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2701E"/><stop offset="1" stop-color="#C25A18"/></linearGradient>
+<linearGradient id="rpg-huong-nghiep-e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6DB175"/><stop offset="1" stop-color="#297E33"/></linearGradient>
+<linearGradient id="rpg-huong-nghiep-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9EB94"/><stop offset="1" stop-color="#7BE05A"/></linearGradient>
+</defs>
+<ellipse class="rpm-shadow" cx="128" cy="228" rx="70" ry="8" fill="#2A1640" opacity=".2"/>
+<g class="rpm-waves" fill="none" stroke="var(--wave,#6D320E)" stroke-width="4.5" stroke-linecap="round"><path class="w1" d="M22 106q-8 14 0 28"/>
+<path class="w2" d="M12 96q-15 24 0 48"/><path class="w1" d="M234 106q8 14 0 28"/><path class="w2" d="M244 96q15 24 0 48"/></g>
+<g class="rpm-all"><g class="rpm-body" stroke="#6D320E" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M186 188C224 208 252 176 238 126C228 150 214 158 196 162z" fill="#F2701E"/><path d="M238 126C236 144 228 154 218 160C226 150 232 140 238 126z" fill="#fff" stroke="none"/><g transform="translate(256 0) scale(-1 1)"><path d="M52 100L46 14Q50 8 58 12L112 46z" fill="#F2701E"/><path d="M60 88L56 30L96 52z" fill="#FFD9B8" stroke="none"/></g><path d="M52 100L46 14Q50 8 58 12L112 46z" fill="#F2701E"/><path d="M60 88L56 30L96 52z" fill="#FFD9B8" stroke="none"/><ellipse cx="96" cy="218" rx="22" ry="9" fill="#C25A18"/><ellipse cx="160" cy="218" rx="22" ry="9" fill="#C25A18"/>
+
+
+<path d="M128 34C76 34 46 80 46 132c0 52 32 86 82 86s82-34 82-86c0-52-30-98-82-98z" fill="url(#rpg-huong-nghiep-b)"/><path d="M128 98c-16 14-44 22-80 28 6 42 34 66 80 66s74-24 80-66c-36-6-64-14-80-28z" fill="#FFF3E4" stroke="none"/><path d="M118 127h20c0 7-4 11-10 11s-10-4-10-11z" fill="#3A1D12" stroke-width="3"/><ellipse cx="124" cy="130" rx="3.4" ry="1.5" fill="#fff" opacity=".6" stroke="none"/>
+<ellipse cx="96" cy="64" rx="22" ry="10" transform="rotate(-24 96 64)" fill="#fff" opacity=".55" stroke="none"/><circle cx="124" cy="50" r="4" fill="#fff" opacity=".5" stroke="none"/>
+<g stroke="none"><ellipse cx="80" cy="140" rx="11" ry="7" fill="#FF8FB3" opacity=".8"/><ellipse cx="176" cy="140" rx="11" ry="7" fill="#FF8FB3" opacity=".8"/></g>
+<g class="rpm-look" stroke="none"><g class="rpm-eye"><ellipse cx="102" cy="116" rx="14.5" ry="17" fill="#25173F"/><ellipse cx="102" cy="125" rx="8" ry="4.5" fill="#F7AC7D" opacity=".35"/><circle cx="107" cy="109" r="5.2" fill="#fff"/><circle cx="97" cy="123" r="2.5" fill="#fff"/></g><g class="rpm-eye"><ellipse cx="154" cy="116" rx="14.5" ry="17" fill="#25173F"/><ellipse cx="154" cy="125" rx="8" ry="4.5" fill="#F7AC7D" opacity=".35"/><circle cx="159" cy="109" r="5.2" fill="#fff"/><circle cx="149" cy="123" r="2.5" fill="#fff"/></g></g>
+<path class="rpm-smile" d="M116 143q12 12 24 0" fill="none" stroke-width="4.5"/>
+
+<g class="rpm-mx" fill="none" stroke="#6D320E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+<path class="m-big" d="M110 141q18 19 36 0"/>
+<path class="m-side" d="M117 147q9 7 23-4"/>
+<path class="m-soft" d="M118 152q10-8 20 0"/>
+<ellipse class="m-o" cx="128" cy="151" rx="6" ry="8" fill="#4A1838" stroke-width="3"/>
+<path class="m-tongue" d="M122 150q6 12 12 0z" fill="#FF7A9A" stroke="none"/>
+<path class="m-arc-l" d="M88 122q14-20 28 0"/><path class="m-arc-r" d="M140 122q14-20 28 0"/>
+<path class="m-bcl" d="M88 91q14-10 28-3"/><path class="m-bcr" d="M140 99q14 0 28 2"/>
+<path class="m-bsl" d="M88 99q14-1 28-12"/><path class="m-bsr" d="M140 87q14 11 28 12"/>
+<path class="m-bul" d="M88 89q14-10 28-2"/><path class="m-bur" d="M140 87q14-8 28 2"/>
+<path class="m-drop" d="M188 98q-8 12 0 16q8-4 0-16z" fill="#9AD9FF" stroke-width="2.5"/>
+<g class="m-spark" fill="#FFF3A0" stroke="none"><path d="M46 70l3.2 7.6 7.6 3.2-7.6 3.2-3.2 7.6-3.2-7.6-7.6-3.2 7.6-3.2z"/><path d="M212 64l2.6 6.4 6.4 2.6-6.4 2.6-2.6 6.4-2.6-6.4-6.4-2.6 6.4-2.6z"/></g>
+</g>
+<path class="rpm-hmm" d="M120 147q4-3 8 0t8 0" fill="none" stroke-width="4"/>
+<g class="rpm-open"><path d="M113 141q15 3 30 0c0 12-6 20-15 20s-15-8-15-20z" fill="#4A1838" stroke-width="3"/>
+<path d="M120 155q8-6 16 0-3 5-8 5t-8-5z" fill="#FF7A9A" stroke="none"/></g>
+<path d="M48 114C44 58 82 26 128 26s84 32 80 88" fill="none" stroke="#6D320E" stroke-width="12"/>
+<path d="M48 114C44 58 82 26 128 26s84 32 80 88" fill="none" stroke="url(#rpg-huong-nghiep-a)" stroke-width="6.5"/>
+<rect class="rpm-ear" x="33" y="98" width="27" height="44" rx="13" fill="url(#rpg-huong-nghiep-e)"/><rect class="rpm-ear" x="196" y="98" width="27" height="44" rx="13" fill="url(#rpg-huong-nghiep-e)"/>
+<g fill="#fff" opacity=".45" stroke="none"><rect x="38" y="104" width="6" height="16" rx="3"/><rect x="201" y="104" width="6" height="16" rx="3"/></g>
+<g class="rpm-acc"><g transform="translate(0 2)"><circle cx="182" cy="196" r="29" fill="#FFD24A"/><circle cx="182" cy="196" r="22" fill="#FFF8E6"/><path d="M182 178l6 18-6 18-6-18z" fill="#E33B3B" stroke-width="2.5"/><path d="M182 214l-6-18h12z" fill="#2F3C7A" stroke="none"/><g fill="#6D320E" stroke="none"><circle cx="182" cy="176" r="2"/><circle cx="182" cy="216" r="2"/><circle cx="162" cy="196" r="2"/><circle cx="202" cy="196" r="2"/></g><circle cx="182" cy="196" r="3.4" fill="#fff"/><circle cx="158" cy="214" r="12" fill="#F2701E"/><circle cx="206" cy="214" r="12" fill="#F2701E"/></g></g>
+</g></g>
+<g class="rpm-bubble" stroke="#6D320E" stroke-width="3"><rect x="184" y="4" width="60" height="32" rx="16" fill="#fff"/>
+<circle class="d1" cx="200" cy="20" r="4.2" fill="#6D320E" stroke="none"/><circle class="d2" cx="214" cy="20" r="4.2" fill="#6D320E" stroke="none"/>
+<circle class="d3" cx="228" cy="20" r="4.2" fill="#6D320E" stroke="none"/><circle cx="178" cy="42" r="5" fill="#fff"/><circle cx="170" cy="52" r="3" fill="#fff"/></g>
+</svg>

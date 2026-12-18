@@ -90,6 +90,14 @@ function cssHint(sel, files) { const cls = (sel.root.match(/\.[\w-]+/g) || []).c
   async function run(j) {
     const p = await br.newPage();
     try {
+      if (["cyber-fox", "mang", "ho-phap", "hoa-si", "lap-trinh", "huong-nghiep"].includes(j.id)) {   // bạn chỉ của Tin học 10: thêm id vào IDS của persona-theme.js khi đo
+        await p.setRequestInterception(true);
+        p.on("request", async (rq) => {
+          if (!/persona-theme\.js/.test(rq.url())) return rq.continue();
+          const t = await (await fetch(rq.url())).text();
+          rq.respond({ status: 200, contentType: "application/javascript", body: t.replace('"rainy-day"]', '"rainy-day", "' + j.id + '"]').replace('"Misty"]', '"Misty", "' + j.id + '"]') });
+        });
+      }
       await p.evaluateOnNewDocument((th, id) => { localStorage.setItem("theme", th); if (id !== "default") localStorage.setItem("ng-rp-persona", id); }, j.th, j.id);
       await p.setViewport({ width: 375, height: 553, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
       const r = await p.goto(BASE + j.pg.url, { waitUntil: "domcontentloaded", timeout: 15000 }); if (!r || r.status() >= 400) return; loaded++;

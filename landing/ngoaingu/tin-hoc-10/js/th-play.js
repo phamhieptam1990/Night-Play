@@ -1,0 +1,308 @@
+/* Sân chơi của một bài: widget chính to, chạm được ngay. Thanh nhiệm vụ gọn trên đầu (hoàn thành tự sang nhiệm vụ kế), câu nói ngắn của Cyber Fox, thẻ kiến thức bật lên khi chạm đúng thứ,
+   nút gợi ý. Widget phát sự kiện bằng ctx.emit(type, data); nhiệm vụ/thẻ khớp sự kiện qua `when`. TH10.play.build(id, def, { onBack, onDone(stars) }) → { el, destroy }. Định dạng: docs/TINHOC10-FORMAT.md */
+(function () {
+  var T = window.TH10,
+    h = T.h;
+  function match(w, e) {
+    if (!w) return false;
+    if (typeof w === "function") return !!w(e);
+    for (var k in w) {
+      var c = w[k],
+        v = e[k];
+      if (c && typeof c === "object") {
+        if ((c.gte != null && !(v >= c.gte)) || (c.lte != null && !(v <= c.lte))) return false;
+      } else if (v !== c) return false;
+    }
+    return true;
+  }
+  function build(id, def, o) {
+    var tabs = def.tabs || [],
+      M = def.missions || [],
+      cur = 0,
+      stars = 0,
+      hinted = false,
+      finished = false,
+      shown = {},
+      active = 0,
+      gone = false,
+      ready = false,
+      cardT = 0,
+      hostEls = [],
+      live = [];
+    var bar = h("div", { class: "th-mbar th-glass" }),
+      pips = h("div", { class: "th-pips", "aria-hidden": "true" }),
+      mtext = h("p", { class: "th-mtext", role: "status", "aria-live": "polite" });
+    var back = h("button", { class: "th-back", type: "button", "aria-label": "Về bàn chủ đề", on: { click: o.onBack } }, T.icon("back", 22));
+    var hintB = h("button", { class: "th-hintb", type: "button", "aria-label": "Gợi ý", on: { click: hint } }, T.icon("bulb", 24));
+    var mb = h("div", { class: "th-mbody" }, mtext);
+    bar.append(pips, mb);
+    var hd = def.head || [def.title, ""],
+      title = h("h2", { class: "th-t2" }, h("span", { text: hd[0] }), hd[1] ? h("em", { text: " " + hd[1] }) : null);
+    var say = h("p", { class: "th-bubble", role: "status", "aria-live": "polite" }),
+      foxRow = h("div", { class: "th-foxline" });
+    var ask = h("div", { class: "th-ask", hidden: true }),
+      card = h("div", { class: "th-kcard", hidden: true, role: "status", "aria-live": "polite" }),
+      sbox = h("div", { class: "th-sbox" });
+    var tabRow = tabs.length > 1 ? h("div", { class: "th-tabs thw-row", role: "tablist" }) : null;
+    var win = h("div", { class: "th-win", hidden: true });
+    var el = h("div", { class: "th-play" }, h("div", { class: "th-phead" }, back, title, hintB), bar, ask, tabRow, sbox, card, win);
+    var infos = T.infos.make(def, hostEls, speak);
+    el.append(infos.el);
+    foxRow.append(say);
+    mb.append(foxRow);
+    if (T.makeSpeak)
+      foxRow.append(
+        T.makeSpeak(function () {
+          return say.textContent;
+        }),
+      );
+    tabs.forEach(function (t, i) {
+      var host = h("div", { class: "th-wbox", hidden: i !== 0 });
+      hostEls.push(host);
+      sbox.append(host);
+      var f = T.widgets[t.name];
+      live[i] = f
+        ? f(host, t.params || {}, {
+            fx: T.fx,
+            emit: function (type, d) {
+              onEvent(Object.assign({ type: type, tab: i }, d || {}));
+            },
+          })
+        : (host.append(h("p", { class: "th-note", text: "Chưa có widget “" + t.name + "”." })), null);
+      if (tabRow)
+        tabRow.append(
+          h(
+            "button",
+            {
+              class: "thw-tab",
+              type: "button",
+              role: "tab",
+              "aria-selected": String(i === 0),
+              on: {
+                click: function () {
+                  setTab(i);
+                },
+              },
+            },
+            t.label || t.name,
+          ),
+        );
+    });
+    function setTab(i) {
+      active = i;
+      infos.show(i);
+      hostEls.forEach(function (x, k) {
+        x.hidden = k !== i;
+      });
+      if (tabRow)
+        [].forEach.call(tabRow.children, function (b, k) {
+          b.setAttribute("aria-selected", String(k === i));
+          b.classList.toggle("on", k === i);
+        });
+    }
+    function speak(t) {
+      say.textContent = t;
+    }
+    function drawPips() {
+      pips.textContent = "";
+      M.forEach(function (m, i) {
+        pips.append(h("i", { class: i < cur ? "p-done" : i === cur && !finished ? "p-cur" : "" }, i < cur ? "★" : i + 1));
+      });
+    }
+    function showMission() {
+      var m = M[cur];
+      if (!m) return;
+      hinted = false;
+      drawPips();
+      card.hidden = true;
+      mtext.textContent = "Nhiệm vụ " + (cur + 1) + "/" + M.length + ": " + m.text;
+      if (m.tab != null && m.tab !== active) setTab(m.tab);
+      ask.hidden = !m.ask;
+      ask.textContent = "";
+      if (m.ask) buildAsk(m.ask);
+    }
+    function buildAsk(a) {
+      function res(ok) {
+        ok ? complete() : (speak("Chưa đúng, thử lại nhé."), T.fx.shake(ask), T.motion.react("bad"));
+      }
+      if (a.type === "num") {
+        var inp = h("input", {
+          class: "th-in",
+          type: "text",
+          inputmode: "text",
+          autocomplete: "off",
+          "aria-label": a.label || "Câu trả lời",
+          placeholder: a.label || "Đáp án",
+        });
+        var go = h(
+          "button",
+          {
+            class: "th-btn pri",
+            type: "button",
+            on: {
+              click: function () {
+                if (inp.value.trim()) res(String(inp.value).replace(/\s+/g, "").replace(",", ".") === String(a.answer).replace(",", "."));
+              },
+            },
+          },
+          "Kiểm tra",
+        );
+        inp.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") go.click();
+        });
+        ask.append(inp, go);
+      } else
+        (a.type === "tf" ? ["Đúng", "Sai"] : a.options).forEach(function (t, k) {
+          ask.append(
+            h(
+              "button",
+              {
+                class: "thw-tab",
+                type: "button",
+                on: {
+                  click: function () {
+                    res(a.type === "tf" ? (k === 0) === a.answer : k === a.answer);
+                  },
+                },
+              },
+              t,
+            ),
+          );
+        });
+    }
+    function showCard(c) {
+      card.textContent = "";
+      card.append(
+        h("span", { class: "th-rib", "aria-hidden": "true" }, T.icon("book", 20)),
+        h("div", { class: "th-kt" }, h("b", { text: c.title || "Kiến thức" }), h("span", { text: c.text })),
+        h(
+          "button",
+          {
+            class: "th-kx",
+            type: "button",
+            "aria-label": "Đóng thẻ",
+            on: {
+              click: function () {
+                card.hidden = true;
+              },
+            },
+          },
+          T.icon("cross", 16),
+        ),
+      );
+      card.hidden = false;
+      T.motion.react("card", card);
+      clearTimeout(cardT);
+      cardT = setTimeout(function () {
+        card.hidden = true;
+      }, 7000);
+    }
+    function onEvent(e) {
+      if (finished || gone || !ready) return;
+      (def.cards || []).forEach(function (c, i) {
+        if (!shown[i] && match(c.when, e)) {
+          shown[i] = 1;
+          showCard(c);
+        }
+      });
+      if (M[cur] && !M[cur].ask && match(M[cur].when, e)) complete();
+    }
+    async function complete() {
+      var m = M[cur];
+      if (!m || finished) return;
+      if (!hinted) stars++;
+      pips.children[cur] && ((pips.children[cur].className = "p-done"), (pips.children[cur].textContent = "★"), T.fx.pop(pips.children[cur]), T.motion.react("ok", pips.children[cur], el));
+      speak(m.say || "Giỏi lắm!");
+      if (m.card) showCard(m.card);
+      ask.hidden = true;
+      cur++;
+      var my = cur;
+      await T.fx.sleep(1400);
+      if (gone || my !== cur) return;
+      if (cur >= M.length) return win_();
+      showMission();
+      speak(M[cur].fox || "Nhiệm vụ mới nè!");
+    }
+    function win_() {
+      finished = true;
+      drawPips();
+      T.progress.set(id, { done: 1, stars: Math.max(stars, T.progress.get(id).stars || 0), total: M.length });
+      win.textContent = "";
+      win.hidden = false;
+      win.append(
+        h(
+          "div",
+          { class: "th-wcard" },
+          def.hero ? h("img", { class: "th-hero-img", src: def.hero, alt: "", width: 320, height: 180 }) : null,
+          h(
+            "div",
+            { class: "th-wst", "aria-label": stars + " trên " + M.length + " sao" },
+            M.map(function (_, i) {
+              return h("span", { class: i < stars ? "on" : "", text: i < stars ? "★" : "☆" });
+            }),
+          ),
+          h("b", { text: "Sân chơi đã mở!" }),
+          h("span", { text: "Bộ phận của bài này trên vật thể đã sáng lên." }),
+          h(
+            "div",
+            { class: "th-endact" },
+            h(
+              "button",
+              {
+                class: "th-btn sec",
+                type: "button",
+                on: {
+                  click: function () {
+                    win.hidden = true;
+                    speak("Em cứ chơi tự do nhé!");
+                  },
+                },
+              },
+              "Chơi tự do",
+            ),
+            h(
+              "button",
+              {
+                class: "th-btn pri",
+                type: "button",
+                on: {
+                  click: function () {
+                    o.onDone ? o.onDone() : o.onBack();
+                  },
+                },
+              },
+              "Về bàn chủ đề",
+            ),
+          ),
+        ),
+      );
+      T.fx.pop(win.firstChild);
+      T.motion.react("win", null, el);
+      mtext.textContent = "Hoàn thành " + M.length + " nhiệm vụ!";
+      if (o.onProgress) o.onProgress();
+    }
+    function hint() {
+      var m = M[cur];
+      hinted = true;
+      speak(finished ? "Em đã hoàn thành rồi, cứ chơi thoải mái!" : (m && m.hint) || "Thử chạm vào widget xem sao nhé!");
+      T.fx.pop(hintB);
+    }
+    infos.show(0);
+    speak(def.fox || "Chào em! Chạm vào đây và làm theo nhiệm vụ nhé.");
+    showMission();
+    ready = true;
+    return {
+      el: el,
+      destroy: function () {
+        gone = true;
+        live.forEach(function (l) {
+          if (l && l.destroy)
+            try {
+              l.destroy();
+            } catch (e) {}
+        });
+      },
+    };
+  }
+  T.play = { build: build };
+})();

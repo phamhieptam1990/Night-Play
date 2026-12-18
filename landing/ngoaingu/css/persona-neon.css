@@ -11,6 +11,13 @@ html[data-persona="ask-way"]:root { --nx: #86b0ff; --nk: #1c1858; }
 html[data-persona="pet-shop"]:root { --nx: #ff7a9c; --nk: #5a1626; }
 html[data-persona="school-lunch"]:root { --nx: #7fe57a; --nk: #1a1656; }
 html[data-persona="rainy-day"]:root { --nx: #ffd76e; --nk: #5b1f52; }
+/* Tin học 10 (bộ chọn riêng, không vào lưới 9 bạn Ngoại Ngữ): trang đặt cứng data-persona; xem mục "Tin học 10" trong docs/NGOAINGU-PERSONA-NEON.md */
+html[data-persona="cyber-fox"]:root { --nx: #4cb2fa; --nk: #122d3f; }
+html[data-persona="mang"]:root { --nx: #cd42f0; --nk: #380a45; }
+html[data-persona="ho-phap"]:root { --nx: #f5493d; --nk: #450e0b; }
+html[data-persona="hoa-si"]:root { --nx: #f1e022; --nk: #3d3a05; }
+html[data-persona="lap-trinh"]:root { --nx: #0ff09d; --nk: #043d2a; }
+html[data-persona="huong-nghiep"]:root { --nx: #4bf906; --nk: #143d06; }
 
 /* ---- TỐI (§2b) ---- */
 /* :root×2: thắng `:root[data-app=hub][data-theme=dark]` của shared/theme.css (0,3,0) vốn gán --accent/--panel/--bg navy-tím cho cả Trung tâm */

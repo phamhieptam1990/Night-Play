@@ -1,0 +1,79 @@
+/* Chuyển động 3D nhẹ: cảnh nhiều lớp + parallax, vật lơ lửng, hạt dữ liệu, phím 3D, thẻ lật, pháo hạt. Chỉ transform/opacity; bật bằng html.th-fx-full (công tắc "3D"). */
+.th-lab > .th-lhead, .th-lab > .th-floor { position: relative; z-index: 1; }
+.th-parts { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; translate: calc(var(--tx, 0) * -10px) calc(var(--ty, 0) * -10px); }
+.th-floor { touch-action: pan-y; }
+.th-floor.th-rel { transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.th-fxbtn b { font-size: 14px; font-weight: 900; letter-spacing: 0.02em; }
+.th-fxbtn.off { background: var(--panel); border-style: dashed; color: var(--muted); }
+.th-fxbtn.off b { text-decoration: line-through; }
+/* vật lơ lửng + thở lệch pha, bóng dưới bệ co giãn theo */
+.th-fx-full .th-obj .ob img { animation: th-float 5s ease-in-out infinite; translate: calc(var(--tx, 0) * 6px) calc(var(--ty, 0) * 5px); }
+.th-fx-full .th-obj .ob-base { animation: th-shade 5s ease-in-out infinite; translate: calc(var(--tx, 0) * 2px) 0; }
+.th-fx-full .th-obj:nth-child(2) .ob img, .th-fx-full .th-obj:nth-child(2) .ob-base { animation-delay: -0.9s; animation-duration: 5.6s; }
+.th-fx-full .th-obj:nth-child(3) .ob img, .th-fx-full .th-obj:nth-child(3) .ob-base { animation-delay: -1.8s; animation-duration: 4.6s; }
+.th-fx-full .th-obj:nth-child(4) .ob img, .th-fx-full .th-obj:nth-child(4) .ob-base { animation-delay: -2.7s; animation-duration: 5.2s; }
+.th-fx-full .th-obj:nth-child(5) .ob img, .th-fx-full .th-obj:nth-child(5) .ob-base { animation-delay: -3.4s; animation-duration: 5.8s; }
+.th-fx-full .th-obj:nth-child(6) .ob img, .th-fx-full .th-obj:nth-child(6) .ob-base { animation-delay: -4.2s; animation-duration: 4.8s; }
+@keyframes th-float { 50% { transform: perspective(500px) translateY(-5px) rotateY(9deg); } }
+@keyframes th-shade { 50% { transform: scale(0.86); opacity: 0.7; } }
+/* các phần tử vào lần lượt (stagger) */
+.th-fx-full .th-obj { animation: th-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.th-fx-full .th-obj:nth-child(2) { animation-delay: 0.06s; } .th-fx-full .th-obj:nth-child(3) { animation-delay: 0.12s; }
+.th-fx-full .th-obj:nth-child(4) { animation-delay: 0.18s; } .th-fx-full .th-obj:nth-child(5) { animation-delay: 0.24s; }
+.th-fx-full .th-obj:nth-child(6) { animation-delay: 0.3s; }
+.th-fx-full .th-part { animation: th-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes th-in { from { opacity: 0; transform: translateY(14px) scale(0.92); } }
+/* chạm vật: các vật khác mờ đi, vật được chọn xoay 360° */
+.th-dolly .th-obj { transition: opacity 0.4s; }
+.th-dolly .th-obj:not(.th-picked) { opacity: 0.25; }
+.th-dolly .th-picked .ob img { animation: none; }
+/* bộ phận mở khoá / đang chờ: vòng sóng lan + tia sáng quét qua kính (thay cho animate box-shadow) */
+.th-part.pt-open { animation: none; position: absolute; }
+.th-part.pt-open::before, .th-pips i.p-cur::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--accent); pointer-events: none; animation: th-wave 1.8s ease-out infinite; }
+.th-pips i.p-cur { animation: none; }
+@keyframes th-wave { from { transform: scale(1); opacity: 0.8; } to { transform: scale(1.7); opacity: 0; } }
+.th-fx-off .th-part.pt-open::before, .th-fx-off .th-pips i.p-cur::after { animation: none; opacity: 0.5; }
+.th-bbox { overflow: hidden; }
+.th-fx-full .th-bbox::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; pointer-events: none; z-index: 2;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.28), transparent); animation: th-sweep 5.5s ease-in-out infinite; }
+@keyframes th-sweep { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(320%); } }
+.th-fx-full .th-bigob { animation: th-bigfloat 6s ease-in-out infinite; }
+@keyframes th-bigfloat { 50% { transform: translate(-50%, -54%) perspective(600px) rotateY(8deg); } }
+/* sân chơi: phím công tắc 3D, đèn LED, số bay lên cộng vào tổng */
+.bt-row { perspective: 700px; padding-bottom: 5px; row-gap: 8px; }
+.bt-sw { position: relative; box-shadow: 0 4px 0 color-mix(in srgb, var(--line) 80%, #000); transition: transform 0.12s; transform-origin: 50% 100%; }
+.bt-sw:active { transform: translateY(3px) scaleY(0.95) rotateX(8deg); box-shadow: 0 1px 0 color-mix(in srgb, var(--line) 80%, #000); }
+.bt-sw[aria-checked="true"] { box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 55%, #000); }
+.bt-sw[aria-checked="true"]:active { box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 55%, #000); }
+.bt-led { position: absolute; top: 4px; left: 50%; width: 14px; height: 3px; margin-left: -7px; border-radius: 2px; background: var(--line); pointer-events: none; }
+.bt-sw[aria-checked="true"] .bt-led { background: var(--on-accent); }
+.bt-sw[aria-checked="true"] .bt-led::after { content: ""; position: absolute; left: -4px; right: -4px; top: -2px; height: 14px; transform-origin: 50% 0; pointer-events: none;
+  background: linear-gradient(color-mix(in srgb, var(--on-accent) 35%, transparent), transparent); animation: th-ray 0.5s ease-out both; }
+@keyframes th-ray { from { transform: scaleY(0); opacity: 1; } to { transform: scaleY(1); opacity: 0; } }
+.bt-fly { z-index: 7; pointer-events: none; font-size: 20px; font-weight: 900; color: var(--accent); text-shadow: 0 1px 0 var(--panel); }
+.th-trail { pointer-events: none; }
+/* thẻ kiến thức lật 3D từ ngoài vào, có bóng đổ */
+.th-kcard { box-shadow: 0 10px 22px -8px rgb(0 0 0 / 0.3); }
+.th-flip { animation: th-kflip 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: 100% 50%; }
+@keyframes th-kflip { from { transform: perspective(700px) rotateY(-75deg) translateZ(-30px); opacity: 0; } }
+/* pháo hạt */
+.th-burst { position: absolute; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; }
+.th-bp { position: absolute; width: 7px; height: 7px; margin: -3px; border-radius: 2px; background: var(--accent); }
+.th-bp.st { background: var(--ok); border-radius: 50%; }
+.th-fx-pause *, .th-fx-pause *::before, .th-fx-pause *::after { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { .th-app *, .th-app *::before, .th-app *::after { animation: none !important; } }
+.bt-sw { padding-top: 7px; }
+/* thẻ thông tin huy hiệu: hàng dưới khung sân chơi; chạm thì bộ phận widget nhấp sáng */
+.th-infos { position: absolute; left: 0; right: 64px; top: calc(100% + 6px); z-index: 2; display: flex; gap: 6px; }
+.th-icard { all: unset; box-sizing: border-box; flex: 1 1 0; min-width: 0; min-height: 56px; display: flex; align-items: center; gap: 5px; padding: 4px 6px 4px 4px; border-radius: 16px;
+  font-size: 13px; line-height: 1.15; color: var(--ink); cursor: pointer; border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--panel)); box-shadow: 0 4px 10px -4px rgb(0 0 0 / 0.35); }
+.th-icard[hidden] { display: none; }
+.th-icard:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.th-icard .th-rib { flex: none; width: 30px; height: 30px; }
+.th-icard b { font-weight: 900; }
+.th-spot { outline: 3px solid var(--accent); outline-offset: 3px; animation: th-spotp 0.6s ease-in-out 2; }
+@keyframes th-spotp { 50% { transform: scale(1.05); } }
+:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .th-infos { display: none; }
+.th-t2 { display: flex; flex-wrap: wrap; column-gap: 0.25em; }
+:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .th-lhead .th-sub { display: none; }
+.th-infos.th-big { display: none; }

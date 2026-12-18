@@ -123,6 +123,7 @@ function findGeometry() {
 /* ---------- đo ---------- */
 const args = process.argv.slice(2), opt = {};
 args.filter((a) => a.startsWith("--")).forEach((a) => { const m = a.match(/^--([^=]+)=?(.*)$/); opt[m[1]] = m[2] || true; });
+const HARD = ["cyber-fox", "mang", "ho-phap", "hoa-si", "lap-trinh", "huong-nghiep"];   // bạn chỉ của Tin học 10
 const IDS_DEFAULT = "default,buddy,cafe-order,new-friend,lost-toy,shop-clothes,ask-way,pet-shop,school-lunch,rainy-day";
 const NEAR = [["cafe-order", "pet-shop"], ["shop-clothes", "default"]];
 const isNear = (a, b) => NEAR.some((p) => (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a));
@@ -134,6 +135,14 @@ const TH = { light: { pair: { a: 8, b: 4, c: 2, d: 4 }, def: { a: 5, d: 4 }, nea
 
 async function sample(browser, url, theme, id, geo, shotDir) {
   const page = await browser.newPage();
+  if (HARD.includes(id)) {   // bạn chỉ của Tin học 10 không có trong IDS của js/persona-theme.js: chỉ khi đo, thêm id vào bản tải về để thử qua cùng đường localStorage
+    await page.setRequestInterception(true);
+    page.on("request", async (rq) => {
+      if (!/persona-theme\.js/.test(rq.url())) return rq.continue();
+      const t = await (await fetch(rq.url())).text();
+      rq.respond({ status: 200, contentType: "application/javascript", body: t.replace('"rainy-day"]', '"rainy-day", "' + id + '"]').replace('"Misty"]', '"Misty", "' + id + '"]') });
+    });
+  }
   await page.setViewport({ width: 375, height: 553, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   await page.evaluateOnNewDocument((t, i) => {
     try { localStorage.setItem("theme", t); if (i === "default") localStorage.removeItem("ng-rp-persona"); else localStorage.setItem("ng-rp-persona", i); } catch (e) {}

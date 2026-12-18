@@ -1,0 +1,150 @@
+/* Widget bit (B4): 8 công tắc, chia liên tiếp cho 2, cộng nhị phân theo cột. Bật = nền accent + số 1; tắt = viền + số 0 (không chỉ dựa màu). */
+.bt-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.bt-sw {
+  all: unset;
+  box-sizing: border-box;
+  min-height: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 12px;
+  cursor: pointer;
+  border: 2px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+.bt-sw .bt-d {
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1;
+}
+.bt-sw .bt-w {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted);
+}
+.bt-sw[aria-checked="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.bt-sw[aria-checked="true"] .bt-w {
+  color: var(--on-accent);
+}
+.bt-sw:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.bt-box {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0 14px;
+}
+.bt-box .thw-lab {
+  grid-column: 1 / -1;
+}
+.bt-sum {
+  font-variant-numeric: tabular-nums;
+  min-height: 0;
+}
+.bt-ctl {
+  flex-wrap: nowrap;
+  justify-content: space-between;
+}
+.bt-ctl .th-btn {
+  min-height: 44px;
+  flex: 0 0 auto;
+  padding: 0 14px;
+  font-size: 15px;
+}
+/* chia liên tiếp cho 2 */
+.dv-tab {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  color: var(--ink);
+}
+.dv-tab th {
+  text-align: left;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 2px 6px;
+}
+.dv-tab td {
+  padding: 6px;
+  border-top: 1px solid var(--line);
+  font-weight: 800;
+}
+.dv-tab tr.new {
+  animation: th-in 0.35s ease both;
+}
+.dv-res {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.dv-res .thw-tok {
+  font-size: 18px;
+}
+/* cộng nhị phân theo cột */
+.ba-grid {
+  display: grid;
+  grid-template-columns: 28px repeat(var(--cols), minmax(0, 1fr));
+  gap: 4px;
+  align-items: center;
+  justify-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.ba-grid .lab {
+  justify-self: start;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted);
+}
+.ba-c {
+  width: 100%;
+  max-width: 40px;
+  min-height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--ink);
+  border: 2px solid transparent;
+}
+.ba-c.cur {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.ba-c.carry {
+  font-size: 16px;
+  color: var(--accent);
+}
+.ba-c.carry.has {
+  border: 2px dashed var(--accent);
+}
+.ba-c.res {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.ba-line {
+  grid-column: 1 / -1;
+  height: 3px;
+  width: 100%;
+  background: var(--ink);
+  border-radius: 2px;
+}

@@ -3,7 +3,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const { kit, P, f, pts, OX, OY } = require('./iso-geom');
-const OBJS = require('./iso-objects');
+const OBJS = require('./iso-objects').concat(require('./rp-iso-th10'));
 const OUT = path.join(__dirname, '../../landing/ngoaingu/assets/iso');
 const S = 46, T = 9;                                                       // nửa cạnh bệ, độ dày bệ
 

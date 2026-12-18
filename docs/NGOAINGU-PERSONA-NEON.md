@@ -193,3 +193,20 @@ Không đạt thì tăng tỉ lệ pha `--nx` ở nền/kính (tối đa nền �
 | `landing/ngoaingu/assets/iso/*.svg` | TỆP SINH |
 | `scripts/ngoaingu/check-persona-diff.js` | Đo khác biệt màu giữa các linh vật §7 (puppeteer, sáng + tối) |
 | `docs/CHECKLIST-NGOAINGU-PERSONA-NEON.md` | Danh sách việc khi bắt tay làm (theo thói quen task lớn có checklist) |
+
+## 12. Tin học 10 — 6 bạn linh vật-theme (bộ chọn RIÊNG, không vào lưới 9 bạn Ngoại Ngữ)
+Trang Tin học 10 đặt cứng `html[data-persona="<id>"]`; `js/persona-theme.js` (IDS/NAMES) KHÔNG đổi. Dữ liệu một chỗ: `js/th10-personas.js` (`window.TH10_PERSONAS`). Hue đo theo HLS; 6 bạn cách nhau ≥ 46°.
+Không thể cách ≥ 25° với cả 9 bạn Ngoại Ngữ (chúng đã phủ gần hết vòng màu; thử ngẫu nhiên 300 nghìn bộ 6 hue cách nhau ≥ 45° chỉ được cách xa nhất ~11°), nên chọn bộ hue xa nhất rồi đo bằng check-persona-diff (ngưỡng §7 giữ nguyên): Cyber Fox đạt cả sáng + tối.
+| id | Tên | Chủ đề sách | `--nx` | `--nk` | hue | Vật thể hero | Trạng thái |
+|---|---|---|---|---|---|---|---|
+| cyber-fox | Bit, chim cánh cụt (mặc định; id giữ `cyber-fox`) | 1 Máy tính và xã hội tri thức | `#4cb2fa` | `#122d3f` | 205 | Chip / bo mạch có mạch phát sáng | ĐÃ LÀM, đo ✓ |
+| mang | Lưới, nhện đeo kính (thân teal #2AB5A5, gọng vàng) | 2 Mạng máy tính, Internet | `#cd42f0` | `#380a45` | 290 | Router phát sóng | ĐÃ LÀM, đo ✓ |
+| ho-phap | Hộ Pháp, rùa ôm khiên (thân lục #5DAA3F, mai nâu, khiên đỏ-san hô) | 3 Đạo đức, pháp luật số | `#f5493d` | `#450e0b` | 4 | Khiên + ổ khoá | ĐÃ LÀM, đo ✓ |
+| hoa-si | Hoạ Sĩ, mèo hồng đội mũ nồi navy, đeo kính (gọng cyan) | 4 Đồ hoạ, xử lí ảnh | `#f1e022` | `#3d3a05` | 56 | Bảng màu + bút | ĐÃ LÀM, đo ✓ |
+| lap-trinh | Pi, rắn Python vàng #F4B820 đeo kính (gọng xanh đậm, π trên bụng) | 5 Python | `#0ff09d` | `#043d2a` | 158 | Màn hình dòng lệnh | ĐÃ LÀM, đo ✓ |
+| huong-nghiep | La Bàn, cáo cam #F2701E cầm la bàn (không kính) | 6 Hướng nghiệp | `#4bf906` | `#143d06` | 107 | La bàn | ĐÃ LÀM, đo ✓ |
+Cyber Fox: màu cam là thân (cùng hue cafe-order/pet-shop nên KHÔNG dùng làm neon); neon lấy theo bảng gốc của ảnh mẫu (xanh cyan-lam), sáng tương đối 0,40, chữ `#0b0d1a` trên nó 8,3:1.
+Linh vật: Bit, chim cánh cụt chibi (thân navy #1B4A6B, mặt + bụng trắng, mỏ/chân cam, tai nghe cyan, `</>` trên bụng), dựng bằng `gen-rp-mascot.js` + `rp-mascot-penguin.js` (cùng khuôn mặt/lớp biểu cảm 9 bạn Ngoại Ngữ, viewBox 256 vuông); bản tĩnh `cyber-fox-{idle,happy,think,talk,head}.svg` do `rp-mascot-poses.js`. Id/tên tệp giữ `cyber-fox` để khung không hỏng.
+Đo Cyber Fox: `check-persona-diff.js` có hằng `HARD` (bạn chỉ của Tin học, được thêm vào IDS khi đo).
+Đợt 5 bạn còn lại (2026-12-18): 3 KHÔNG kính (Bit chim cánh cụt navy, Hộ Pháp rùa lục, La Bàn cáo cam) + 3 CÓ kính tròn gọng mảnh (Lưới nhện teal, Hoạ Sĩ mèo hồng, Pi rắn vàng). Màu thân đối lập với neon theme của chính nó (đỏ↔lục, tím↔teal, vàng↔hồng, mint↔vàng, lục chanh↔cam, cyan↔navy). Neon theme chỉnh bão hoà/đổi hue so với bảng đầu để qua check-persona-diff (sáng ΔE≥8 đỉnh): Hộ Pháp san hô → đỏ cà chua, Pi teal → mint-lục, Hoạ Sĩ/Lưới/La Bàn tăng bão hoà.
+Bộ sinh: `rp-mascot-th10.js` (PAL + phụ kiện), `rp-mascot-th10a.js` (rùa, cáo), `rp-mascot-th10b.js` (nhện, mèo, rắn), `rp-mascot-glasses.js` (kính), `rp-bg-th10.js` (nền), `rp-iso-th10.js` (vật thể hero). `check-persona-diff.js` + `check-active-contrast.js` có hằng id Tin học để đo.

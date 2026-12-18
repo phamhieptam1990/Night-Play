@@ -192,7 +192,17 @@ const SCENES = {
     front: R(0, 170, 640, 50, "#8B5CFF", 0) + R(0, 164, 640, 12, "#D7FF3F", 4, "#FF4FA3") +
       C(80, 160, 14, "#FF4FA3", "#1B1442") + C(560, 156, 12, "#FFE14A", "#FF4FA3") + R(380, 140, 40, 28, "#3E9BFF", 6, "#FF4FA3") + R(396, 140, 8, 28, "#fff", 2),
   },
+  "cyber-fox": {   // Tin học 10: màn hình + mạch điện, tông tím-cyan (chỉ bản nền; Cyber Fox không nằm trong lưới bạn Ngoại Ngữ)
+    defs: grad("w", "#D9CCFF", "#F1EBFF"),
+    back: R(0, 0, 640, 190, "url(#w)", 0) + cloud(60, 50, 0.8) + spark(130, 120, 9, "#5FF3FF") + spark(520, 60, 8, "#FF4FA3", "d2") + spark(580, 130, 9, "#5FF3FF", "d3") +
+      L("M20 150H80V110H140", 4, "#9B5CFF") + L("M620 150H560V100H500", 4, "#9B5CFF") + N(C(140, 110, 6, "#5FF3FF") + C(500, 100, 6, "#5FF3FF")),
+    mid: `<g class="a-float">${P("M60 40h110a12 12 0 0 1 12 12v60a12 12 0 0 1-12 12H60a12 12 0 0 1-12-12V52a12 12 0 0 1 12-12z", "#1D0F3A", "#8B5CFF")}${L("M66 62h40M66 80h70M66 98h28", 4, "#5FF3FF")}</g>` +
+      `<g class="a-float d2">${P("M470 40h100a12 12 0 0 1 12 12v50a12 12 0 0 1-12 12H470a12 12 0 0 1-12-12V52a12 12 0 0 1 12-12z", "#fff", "#FF4FA3")}${L("M476 56l16 14-16 14M504 86h40", 4, "#8B5CFF")}</g>`,
+    front: R(0, 170, 640, 50, "#6B3FD6", 0) + R(0, 164, 640, 12, "#5FF3FF", 4, "#FF4FA3") + R(60, 140, 90, 26, "#1D0F3A", 6, "#8B5CFF") + N(R(68, 148, 74, 4, "#5FF3FF", 2) + R(68, 156, 40, 4, "#fff", 2)) +
+      C(560, 156, 12, "#FFE14A", "#FF4FA3") + R(400, 142, 44, 24, "#5FF3FF", 6, "#8B5CFF"),
+  },
 };
+Object.assign(SCENES, require("./rp-bg-th10")({ R, C, P, L, N, cloud, spark, grad }));   // 5 bạn Tin học 10 còn lại
 
 function svg(id) {
   const s = SCENES[id];

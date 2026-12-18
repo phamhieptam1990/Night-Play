@@ -9,6 +9,12 @@ html[data-persona="ask-way"] { --pt: #d4e6ff; --pm: #74a2ff; --pb: #5a4fd8; --pk
 html[data-persona="pet-shop"] { --pt: #ffe2d6; --pm: #ff9a84; --pb: #e0506a; --pk: #5a1626; }
 html[data-persona="school-lunch"] { --pt: #e2dcff; --pm: #8f7ff2; --pb: #4c46c6; --pk: #1a1656; }
 html[data-persona="rainy-day"] { --pt: #fff6d4; --pm: #ffd166; --pb: #f59a3c; --pk: #5b1f52; }
+html[data-persona="cyber-fox"] { --pt: #ffe0c2; --pm: #ee8434; --pb: #b8481e; --pk: #122d3f; }
+html[data-persona="mang"] { --pt: #f4d5fc; --pm: #cd42f0; --pb: #672178; --pk: #380a45; }
+html[data-persona="ho-phap"] { --pt: #fdd7d4; --pm: #f5493d; --pb: #7b251f; --pk: #450e0b; }
+html[data-persona="hoa-si"] { --pt: #fcf8ce; --pm: #f1e022; --pb: #5c550d; --pk: #3d3a05; }
+html[data-persona="lap-trinh"] { --pt: #cafce9; --pm: #0ff09d; --pb: #08784f; --pk: #043d2a; }
+html[data-persona="huong-nghiep"] { --pt: #d7fec8; --pm: #4bf906; --pb: #267d03; --pk: #143d06; }
 html[data-persona="buddy"] { --pt: #e4dcff; --pm: #a78bff; --pb: #6a48f0; --pk: #25173f; }
 
 /* màu hover (hover.css, hover-fx.css) theo bạn đã chọn */

@@ -1,0 +1,35 @@
+/* Tin học 10: hiệu ứng CSS dùng chung (xuất hiện, nhịp). Tắt hết khi người dùng chọn giảm chuyển động. */
+@keyframes th-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes th-pulse {
+  50% {
+    transform: scale(1.06);
+  }
+}
+.th-appear {
+  animation: th-in 0.35s ease both;
+}
+.th-pulse {
+  animation: th-pulse 0.5s ease;
+}
+.th-stage > * {
+  animation: th-in 0.3s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .th-appear,
+  .th-pulse,
+  .th-stage > *,
+  .th-track i,
+  .th-thead svg {
+    animation: none !important;
+    transition: none !important;
+  }
+}

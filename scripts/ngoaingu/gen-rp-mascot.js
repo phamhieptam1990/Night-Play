@@ -9,6 +9,9 @@ const path = require("path");
 const OUT = path.join(__dirname, "../../landing/ngoaingu/assets/rp");
 const ACC = require("./rp-mascot-acc.js");
 const SHADES = require("./rp-mascot-shades.js");
+const GLASSES = require("./rp-mascot-glasses.js");
+const TH10 = require("./rp-mascot-th10.js");
+const POSES = require("./rp-mascot-poses.js");
 
 const hex = (n) => n.toString(16).padStart(2, "0");
 const rgb = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
@@ -37,6 +40,7 @@ const PAL = {
   "pet-shop": ["#22C7C7", "#FF4FA3", "#FFE14A", "Bạn ở tiệm thú cưng"],
   "school-lunch": ["#FFC83D", "#FF4FA3", "#8B5CFF", "Cô bán cơm trưa"],
   "rainy-day": ["#5B7BFF", "#FF4FA3", "#D7FF3F", "Bạn ngày mưa"],
+  ...TH10.PAL, // Tin học 10 (6 bạn riêng, không vào lưới Ngoại Ngữ): bảng màu + phụ kiện ở rp-mascot-th10*.js
 };
 
 /* LỚP BIỂU CẢM (chờ chủ site duyệt hình; docs/PLAN-NGOAINGU-AI-TRI-NHO-CAM-XUC.md mục 3.4). Giữ nguyên chữ ký khuôn mặt (mắt to tròn 2 chấm sáng, má hồng):
@@ -56,9 +60,12 @@ const MOOD_LAYER = (line) => `<g class="rpm-mx" fill="none" stroke="${line}" str
 <g class="m-spark" fill="#FFF3A0" stroke="none"><path d="M46 70l3.2 7.6 7.6 3.2-7.6 3.2-3.2 7.6-3.2-7.6-7.6-3.2 7.6-3.2z"/><path d="M212 64l2.6 6.4 6.4 2.6-6.4 2.6-2.6 6.4-2.6-6.4-6.4-2.6 6.4-2.6z"/></g>
 </g>
 `;
+const TENT_PART = (k, g, light) => `<g fill="url(#${g}t)">${TENTS.map((d) => `<path d="${d}"/>`).join("")}</g>
+<g fill="${light}" stroke="none" opacity=".75"><circle cx="52" cy="190" r="3.2"/><circle cx="66" cy="180" r="3.6"/><circle cx="96" cy="206" r="3.2"/>
+<circle cx="104" cy="192" r="3.6"/><circle cx="160" cy="206" r="3.2"/><circle cx="152" cy="192" r="3.6"/><circle cx="204" cy="190" r="3.2"/><circle cx="190" cy="180" r="3.6"/></g>`;
 function svg(id) {
   const [c1, c2, c3, vi] = PAL[id];
-  const a = ACC[id] || {};
+  const a = TH10.ACC[id] || ACC[id] || {};
   const line = mix(c1, "#000000", 0.55), light = mix(c1, "#FFFFFF", 0.42), deep = mix(c1, "#000000", 0.2);
   const k = { line, c1, c2, c3, light, deep };
   const g = "rpg-" + id + "-";
@@ -81,16 +88,14 @@ ${a.shades ? SH_GRAD(g) : ""}</defs>
 <path class="w2" d="M12 96q-15 24 0 48"/><path class="w1" d="M234 106q8 14 0 28"/><path class="w2" d="M244 96q15 24 0 48"/></g>
 <g class="rpm-all"><g class="rpm-body" ${S}>
 ${a.back ? a.back(k) : ""}
-<g fill="url(#${g}t)">${TENTS.map((d) => `<path d="${d}"/>`).join("")}</g>
-<g fill="${light}" stroke="none" opacity=".75"><circle cx="52" cy="190" r="3.2"/><circle cx="66" cy="180" r="3.6"/><circle cx="96" cy="206" r="3.2"/>
-<circle cx="104" cy="192" r="3.6"/><circle cx="160" cy="206" r="3.2"/><circle cx="152" cy="192" r="3.6"/><circle cx="204" cy="190" r="3.2"/><circle cx="190" cy="180" r="3.6"/></g>
+${a.body ? "" : TENT_PART(k, g, light)}
 ${ant}
-<path d="${HEAD}" fill="url(#${g}b)"/>
+<path d="${a.body || HEAD}" fill="url(#${g}b)"/>${a.mid ? a.mid(k, g) : ""}
 <ellipse cx="96" cy="64" rx="22" ry="10" transform="rotate(-24 96 64)" fill="#fff" opacity=".55" stroke="none"/><circle cx="124" cy="50" r="4" fill="#fff" opacity=".5" stroke="none"/>
 <g stroke="none"><ellipse cx="80" cy="140" rx="11" ry="7" fill="#FF8FB3" opacity=".8"/><ellipse cx="176" cy="140" rx="11" ry="7" fill="#FF8FB3" opacity=".8"/></g>
 <g class="rpm-look" stroke="none">${eye(102)}${eye(154)}</g>
 <path class="rpm-smile" d="M116 143q12 12 24 0" fill="none" stroke-width="4.5"/>
-${a.shades ? SHADES(a.shades, k, g) : ""}
+${a.shades ? SHADES(a.shades, k, g) : ""}${a.glasses ? GLASSES(a.glasses, k) : ""}
 ${MOOD_LAYER(line)}<path class="rpm-hmm" d="M120 147q4-3 8 0t8 0" fill="none" stroke-width="4"/>
 <g class="rpm-open"><path d="M113 141q15 3 30 0c0 12-6 20-15 20s-15-8-15-20z" fill="#4A1838" stroke-width="3"/>
 <path d="M120 155q8-6 16 0-3 5-8 5t-8-5z" fill="#FF7A9A" stroke="none"/></g>
@@ -112,4 +117,5 @@ const scen = JSON.parse(fs.readFileSync(path.join(__dirname, "../../landing/ngoa
 const miss = scen.filter((i) => !PAL[i]);
 if (miss.length) { console.error("Thiếu bối cảnh:", miss.join(",")); process.exit(1); }
 ids.forEach((id) => fs.writeFileSync(path.join(OUT, id + ".svg"), svg(id)));
+Object.keys(TH10.PAL).forEach((id) => POSES(svg(id), OUT, id, id === "cyber-fox" ? TH10.PAL[id][0] : mix(TH10.PAL[id][0], "#000000", 0.55)));
 console.log("✓ rp-mascot:", ids.length, "tệp SVG →", OUT);
