@@ -4,7 +4,7 @@ OCR/SGK lớp 10: ~/Downloads/sgk-tin-hoc-10-ocr/, thuvienhoclieu...2026.pdf/.md
 
 ## Đợt 1
 - [x] C (commit 3d4dd1a8, 099bbe8f): quét Cyber Fox + đối chiếu OCR (còn không chắc: đáp án trắc nghiệm B11/B12/B33/B34, B34 ghép c/e, B24 NV2, B22 duyệt "1 5 6")
-- [x] A (đã commit widget; build-tinhoc.js WCSS + docs 4.3 chờ commit cùng B,E): 5 widget đạt, ảnh mobile ổn. Lưu ý: chạy lại check-fs-squeeze + check-inclusive trên bài thật đầu tiên dùng chúng
+- [x] A (đã commit lần 2 sau làm lại theo bài thật + common-2 + LED + fs; build-tinhoc.js WCSS + docs chờ commit chung với E). Script chụp: scripts/ngoaingu/shot-th-widget.js
 - [x] B (đã commit widget+test; build-tinhoc.js WJS/WCSS chờ commit chung): pyrun+trace đạt, ảnh tối LED ok. Đề xuất cho CSS chung: .thw-code (khung mã có số dòng), .thw-field hỗ trợ textarea, LED trạng thái
 Nếu A/B dừng giữa chừng do hạn mức: xem git status, SendMessage agent cũ (hoặc giao agent mới brief ngắn) hoàn thiện, duyệt ảnh + check phạm vi rồi commit.
 - [x] D (commit): bảng nhu cầu widget docs/TINHOC-WIDGET-NEED-LOP10.md, mẫu bài docs/TINHOC-LESSON-TEMPLATE.md, check-tinhoc-lessons.js. Widget mới cần: reveal, calc, stepguide, cells, timeline, color, truth, vecedit (cuối).
