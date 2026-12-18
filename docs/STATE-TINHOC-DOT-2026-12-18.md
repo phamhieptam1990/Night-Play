@@ -22,3 +22,4 @@ scripts/ngoaingu/: check-tinhoc-config, check-tinhoc-lessons, check-fs-squeeze, 
 - B6,B8–B11 đã soạn+duyệt+commit lessons (config.js/index.html chờ commit chung khi nhóm B16–19, B20–25 xong). Đang: B16–B19 (agent aa5bb09...), B20–B25 (a98c384...).
 - Còn: B20–B25 (cells), B26–B34, B12/B14/B15 (cần vecedit: widget mô phỏng Inkscape, làm cuối). Sau đó: sửa hero (mục 6), chạy full cổng, báo user.
 - Việc user tự làm: nghe âm thanh/kiểm khung trên iPhone thật.
+- 2026-12-19 (sáng): commit xong B1–B11, B13, B16–B25 (lessons) + pyrun select ví dụ. Đang: B26–B31 (agent a40b0553...), sửa selector .pr-ex trong b17–19 (aa5bb09...). Còn: B32–B34, B12/14/15 (cần vecedit), sửa hero (mục 6), chạy full cổng + báo user. config.js READY đã có 26–31 (tệp bài đang soạn, chưa commit).
