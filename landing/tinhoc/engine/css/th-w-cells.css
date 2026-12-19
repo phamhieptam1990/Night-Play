@@ -75,10 +75,10 @@
 }
 .ce-step {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
   align-items: center;
-  gap: 6px;
+  gap: 3px;
   flex: 1 1 0;
   min-width: 0;
 }
@@ -90,14 +90,14 @@
   font-size: 15px;
 }
 .ce-sv {
-  min-width: 3.2em;
+  min-width: 2em;
   text-align: center;
   font-size: 18px;
   font-weight: 900;
   color: var(--ink);
 }
 .ce-sb {
-  min-width: var(--th-tap, 44px);
+  min-width: 44px;
   padding: 0 !important;
   font-size: 20px !important;
   font-weight: 900;
@@ -126,6 +126,7 @@
 }
 :root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .ce-step {
   flex: 1 1 100%;
+  flex-wrap: wrap;
 }
 :root:is([data-ng-fs="3"], [data-ng-fs="4"]) .ce-ctl .th-btn {
   flex: 1 1 100%;
@@ -137,4 +138,327 @@ html[data-theme="dark"] .th-app .ce-cell[aria-checked="true"] {
 html[data-theme="dark"] .th-app .ce-read {
   border-top: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent);
   background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, var(--panel)), var(--panel) 70%);
+}
+/* ================= SKIN: toa tàu (train) và chuỗi hạt (beads); dùng sắc vai trò --z-* ================= */
+.ce-sk .ce-cells {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  padding: 14px 4px 10px;
+}
+.ce-sk .ce-cell {
+  position: relative;
+  color: var(--ink);
+  --hue: var(--zh, var(--z-blue));
+}
+.ce-sk .ce-cell:nth-of-type(even) {
+  --hue: var(--zh, var(--z-violet));
+}
+.ce-sk .ce-mk {
+  display: none;
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  margin-left: -7px;
+  border: 7px solid transparent;
+  border-top: 9px solid var(--z-rose);
+  border-bottom: 0;
+  animation: ce-bob 0.9s ease-in-out infinite;
+}
+.ce-sk .ce-cell:is([aria-checked="true"], [aria-current="true"]) .ce-mk {
+  display: block;
+}
+.ce-sk .ce-cell[aria-current="true"] .ce-v::after {
+  content: "";
+}
+.ce-sk .ce-cell.pop {
+  animation: ce-pop 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.ce-sk .ce-cell.sl-r {
+  animation: ce-slr 0.4s ease-out;
+}
+.ce-sk .ce-cell.sl-l {
+  animation: ce-sll 0.4s ease-out;
+}
+.ce-sk .ce-cells.bad {
+  animation: ce-shake 0.35s;
+}
+@keyframes ce-bob {
+  50% {
+    transform: translateY(3px);
+  }
+}
+@keyframes ce-pop {
+  from {
+    transform: translateY(-30px) scale(0.6);
+    opacity: 0;
+  }
+}
+@keyframes ce-slr {
+  from {
+    transform: translateX(-26px);
+  }
+}
+@keyframes ce-sll {
+  from {
+    transform: translateX(26px);
+  }
+}
+@keyframes ce-shake {
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+/* --- toa tàu --- */
+.ce-sk-train .ce-cells {
+  gap: 22px 12px;
+}
+.ce-sk-train .ce-loco {
+  position: relative;
+  flex: none;
+  width: 54px;
+  height: 46px;
+  margin-bottom: 8px;
+  background: url(/tinhoc/engine/img/scene/train/loco.svg) center bottom / contain no-repeat;
+}
+.ce-sk-train .ce-loco b {
+  position: absolute;
+  left: 6px;
+  top: -4px;
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 8px;
+  font: 900 15px/20px ui-monospace, Menlo, monospace;
+  text-align: center;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1.5px solid color-mix(in srgb, var(--z-amber) var(--z-ln), var(--line));
+}
+.ce-sk-train .ce-loco::after,
+.ce-sk-train .ce-cp {
+  content: "";
+  position: absolute;
+  right: -12px;
+  top: 62%;
+  width: 12px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--ink);
+  opacity: 0.55;
+}
+.ce-sk-train .ce-cell {
+  flex: 1 1 44px;
+  max-width: 62px;
+  min-height: 72px;
+  margin-bottom: 8px;
+  padding: 5px 2px 4px;
+  border-radius: 12px 12px 8px 8px;
+  border: 2px solid color-mix(in srgb, var(--hue) var(--z-ln), var(--line));
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--hue) 34%, var(--panel)), color-mix(in srgb, var(--hue) 16%, var(--panel)));
+  box-shadow: inset 0 3px 0 color-mix(in srgb, #fff 45%, transparent), 0 3px 0 color-mix(in srgb, var(--hue) 55%, var(--panel));
+}
+.ce-sk-train .ce-cell::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -13px;
+  height: 14px;
+  background:
+    radial-gradient(circle 7px at 24% 50%, #b4c4ec 0 3px, #2f5a78 3.5px 6px, #fff 6.2px 7px, transparent 7.4px),
+    radial-gradient(circle 7px at 76% 50%, #b4c4ec 0 3px, #2f5a78 3.5px 6px, #fff 6.2px 7px, transparent 7.4px);
+}
+.ce-sk-train .ce-cell::after {
+  content: "";
+  position: absolute;
+  bottom: -14px;
+  left: -8px;
+  right: -8px;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 8px, transparent 8px 12px);
+  opacity: 0.22;
+  z-index: -1;
+}
+.ce-sk-train .ce-cell .ce-cp {
+  top: 56%;
+  right: -13px;
+}
+.ce-sk-train .ce-cell:is([aria-checked="true"], [aria-current="true"]) {
+  background: linear-gradient(180deg, var(--accent), color-mix(in srgb, var(--accent) 70%, #000));
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.ce-sk-train .ce-stn {
+  flex: none;
+  width: 34px;
+  height: 50px;
+  margin-bottom: 8px;
+  background: url(/tinhoc/engine/img/scene/train/station.svg) center bottom / contain no-repeat;
+}
+.ce-sk-train .ce-cell.seen:not([aria-current="true"]) {
+  border-style: solid;
+  opacity: 0.62;
+}
+/* --- chuỗi hạt --- */
+.ce-sk-beads .ce-cells {
+  gap: 20px 2px;
+  align-items: flex-start;
+}
+.ce-sk-beads .ce-cells::before,
+.ce-sk-beads .ce-cells::after {
+  content: "";
+  flex: none;
+  width: 30px;
+  height: 40px;
+  margin-top: 14px;
+  background: url(/tinhoc/engine/img/scene/beads/clasp.svg) center / contain no-repeat;
+}
+html:root .th-app .ce-sk-beads .ce-cell {
+  flex: 0 0 44px;
+  min-height: 44px;
+  padding: 0;
+  gap: 4px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  color: var(--ink);
+}
+.ce-sk-beads .ce-ix,
+.ce-sk-beads .ce-nx {
+  font-size: 13px;
+  opacity: 0.85;
+}
+.ce-sk-beads .ce-st {
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--ink);
+  opacity: 0.4;
+}
+.ce-sk-beads .ce-v {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 20px;
+  border: 2.5px solid var(--hue);
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.85) 0 9%, transparent 32%),
+    color-mix(in srgb, var(--hue) 36%, var(--panel));
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--hue) 55%, var(--panel));
+}
+html:root .th-app .ce-sk-beads .ce-cell:is([aria-checked="true"], [aria-current="true"]) .ce-v {
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.85) 0 9%, transparent 32%),
+    var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  transform: scale(1.12);
+  text-shadow: none;
+}
+.ce-sk-beads .ce-cell.seen:not([aria-current="true"]) .ce-v {
+  opacity: 0.6;
+}
+.ce-sk-beads .ce-cell.lens .ce-v {
+  box-shadow: 0 0 0 5px var(--z-amber), 0 0 12px var(--z-amber);
+}
+.ce-sk-beads .ce-cell.lens .ce-v::after {
+  content: "";
+  position: absolute;
+  right: -14px;
+  bottom: -9px;
+  width: 17px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--ink);
+  transform: rotate(48deg);
+}
+.ce-sk-beads .ce-cell.cut {
+  flex-basis: 30px;
+  margin: 0 6px;
+}
+.ce-sk-beads .ce-cell.cut .ce-v {
+  width: 28px;
+  height: 28px;
+  margin: 9px auto 0;
+  font-size: 15px;
+  border-style: dashed;
+  border-color: var(--z-rose);
+  background: none;
+  box-shadow: none;
+  opacity: 0.8;
+}
+.ce-sk-beads .ce-cell.cut .ce-st,
+.ce-sk-beads .ce-cell.cut .ce-ix,
+.ce-sk-beads .ce-cell.cut .ce-nx {
+  visibility: hidden;
+}
+.ce-sk-train .ce-cell .ce-v {
+  font-size: 20px;
+}
+.ce-sk-train .ce-cell .ce-ix,
+.ce-sk-train .ce-cell .ce-nx {
+  font-size: 12px;
+}
+:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .ce-sk-train .ce-cell {
+  flex-basis: 56px;
+}
+:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .ce-sk-beads .ce-cell {
+  flex-basis: 50px;
+}
+html[data-theme="dark"] .th-app .ce-sk-train .ce-cell:is([aria-checked="true"], [aria-current="true"]) {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 34%, var(--panel)), color-mix(in srgb, var(--accent) 16%, var(--panel)));
+  color: var(--accent);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--accent) 45%, #000), 0 0 14px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+html[data-theme="dark"] .th-app .ce-sk-beads .ce-cell:is([aria-checked="true"], [aria-current="true"]) .ce-v {
+  background: color-mix(in srgb, var(--accent) 30%, var(--panel));
+  color: var(--accent);
+  box-shadow: 0 0 14px var(--accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ce-sk .ce-cell,
+  .ce-sk .ce-mk,
+  .ce-sk .ce-cells {
+    animation: none !important;
+  }
+}
+.ce-sk:has(.ce-slice, .ce-find) .ce-mk {
+  display: none !important;
+}
+@media (max-width: 600px) {
+  .ce-sk-beads .ce-cells::before,
+  .ce-sk-beads .ce-cells::after {
+    display: none;
+  }
+}
+.ce-sk-beads:has(.ce-split) .ce-ix,
+.ce-sk-beads:has(.ce-split) .ce-nx {
+  display: none;
+}
+.ce-sk-beads:has(.ce-split) .ce-cell {
+  flex-basis: 44px;
+}
+.ce-sk-beads:has(.ce-split) .ce-st {
+  top: 20px;
+}
+.ce-sk-beads:has(.ce-split) .ce-cell.cut {
+  flex-basis: 44px;
+  margin: 0;
+}
+.ce-sk-beads:has(.ce-split) .ce-cell.cut .ce-v {
+  margin-top: 5px;
+}
+.ce-sk-beads:has(.ce-split) .ce-cell:not(.cut) {
+  flex-basis: 44px;
 }

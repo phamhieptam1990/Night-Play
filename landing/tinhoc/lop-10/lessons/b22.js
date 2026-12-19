@@ -15,18 +15,36 @@ TH.defineLesson("b22", {
   hero: "/tinhoc/lop-10/img/hero/b22.webp",
   title: "Kiểu dữ liệu danh sách",
   fox: "Chạm từng ô của danh sách để xem chỉ số nào!",
+  learn: [
+    { img: "/tinhoc/lop-10/img/learn/b22-1.svg", alt: "Đoàn tàu bốn toa, mỗi toa chứa một số", t: "**Danh sách** là gì?", x: "Một **danh sách** xếp nhiều giá trị thành hàng, như các toa tàu nối đuôi nhau.", ex: "A = [3, 2, 1, 5]" },
+    { img: "/tinhoc/lop-10/img/learn/b22-2.svg", alt: "Mỗi toa có chỉ số ghi phía trên", t: "**Chỉ số** từ 0", x: "Mỗi ô có **chỉ số** đếm từ **0**; ô cuối là len(A) - 1.", ex: "A[0] là toa đầu." },
+    { img: "/tinhoc/lop-10/img/learn/b22-3.svg", alt: "Chỉ số dương từ đầu, chỉ số âm từ cuối", t: "Chỉ số **âm**", x: "**A[-1]** là toa cuối, A[-2] là toa kế cuối.", ex: "A[-1] cùng toa với A[len(A) - 1]." },
+    { img: "/tinhoc/lop-10/img/learn/b22-4.svg", alt: "Mũi tên đi qua từng toa và cộng dồn", t: "**Duyệt** danh sách", x: "Dùng **for** với range(len(A)) để đi qua từng ô theo chỉ số.", ex: "S = S + A[i] cộng dồn tổng." },
+  ],
   tabs: [
     {
       name: "cells",
-      label: "Các ô",
+      icon: "grid",
+      label: "Toa tàu",
       info: [
         { t: "Chỉ số", x: "Số nhỏ trên ô là chỉ số, bắt đầu từ 0.", sel: ".ce-cells" },
         { t: "Công cụ", x: "Chuyển giữa xem chỉ số và sửa danh sách.", sel: ".thw-seg" },
       ],
-      params: { mode: "list", name: "A", items: [4, 7, 1, 9, 6], tools: ["index", "edit"], ops: ["append", "del"], start: 0 },
+      params: { mode: "list", skin: "train", name: "A", items: [4, 7, 1, 9, 6], tools: ["index", "edit"], ops: ["append", "del"], start: 0 },
+    },
+    {
+      name: "cells",
+      icon: "repeat",
+      label: "Tàu chạy",
+      info: [
+        { t: "Toa sáng", x: "Toa đang duyệt được đánh dấu mũi tên.", sel: ".ce-cells" },
+        { t: "Bước", x: "Bấm Bước để tàu đi qua từng toa, tổng cộng dồn.", sel: ".ce-ctl" },
+      ],
+      params: { mode: "list", skin: "train", name: "A", items: [3, 2, 1, 5, 6], tools: ["loop"], loop: { acc: "sum" } },
     },
     {
       name: "trace",
+      icon: "step",
       label: "Dò vòng",
       info: [
         { t: "Dòng sáng", x: "Dòng sắp chạy được tô sáng.", sel: ".tr-code" },
@@ -36,6 +54,7 @@ TH.defineLesson("b22", {
     },
     {
       name: "pyrun",
+      icon: "code",
       label: "Chạy thử",
       info: [
         { t: "Chạy", x: "Chọn một ví dụ trong danh sách rồi bấm Chạy.", sel: ".pr-run" },
@@ -79,7 +98,7 @@ TH.defineLesson("b22", {
       card: { title: "append và del", text: "A.append(x) thêm x vào cuối danh sách. del A[i] xóa phần tử có chỉ số i." },
     },
     {
-      tab: 1,
+      tab: 2,
       text: "Bấm Bước đến khi chạy hết",
       hint: "Chỉ phần tử dương mới được cộng vào S.",
       when: { type: "done" },
@@ -87,28 +106,36 @@ TH.defineLesson("b22", {
       card: { title: "Duyệt theo chỉ số", text: "for i in range(len(A)) cho i chạy từ 0 đến len(A) - 1, và A[i] là phần tử thứ i." },
     },
     {
-      tab: 1,
+      tab: 2,
       text: "Tổng các phần tử dương S bằng bao nhiêu?",
       hint: "Số âm và số 0 không làm S thay đổi.",
       ask: { type: "num", label: "Giá trị S", answer: "7" },
       say: "Đúng, 3 + 4 = 7!",
     },
     {
-      tab: 2,
+      tab: 1,
+      text: "Bấm Bước đến khi tàu qua hết các toa",
+      hint: "Mỗi lần bấm, tổng cộng thêm một toa.",
+      when: { type: "loop", done: true },
+      say: "Duyệt xong, tổng là 17!",
+      card: { title: "Duyệt và cộng dồn", text: "Duyệt từng phần tử rồi cộng vào S: 3 + 2 + 1 + 5 + 6 = 17." },
+    },
+    {
+      tab: 3,
       text: "Chạy ví dụ Lớn nhỏ",
       hint: "Chọn Lớn nhỏ rồi bấm Chạy.",
       when: { type: "run", ok: true, out: "Lớn nhất: 18 tại chỉ số 8\nNhỏ nhất: 1 tại chỉ số 2\n" },
       say: "Số lớn nhất nằm ở ô cuối!",
     },
     {
-      tab: 2,
+      tab: 3,
       text: "Chạy ví dụ Đoạn",
       hint: "Bấm Sửa mã, chọn Đoạn rồi bấm Chạy.",
       when: { type: "run", ok: true, out: "1 5 6 \n" },
       say: "Ba phần tử ở chỉ số 2, 3, 4!",
     },
     {
-      tab: 2,
+      tab: 3,
       text: "A = [1, 2, 3]. A[len(A)] gây lỗi nào?",
       hint: "Chỉ số 3 vượt quá ô cuối.",
       ask: { type: "choice", options: ["IndexError", "TypeError", "ValueError"], answer: 0 },

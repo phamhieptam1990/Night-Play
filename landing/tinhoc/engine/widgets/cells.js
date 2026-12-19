@@ -4,6 +4,8 @@
      slice?: { a?:1, b?:3, s?:1 }, find?: { q?: "an" }, split?: { sep?: " ", join?: "-" } }
    Mặc định tools: list → index, edit, loop, slice; str → index, loop, slice, find, split. Chỉ một công cụ thì không hiện thanh chọn.
    Sự kiện: value {tool,...}, index {i,v,err}, edit {op,list,err}, loop {i,acc,done}, slice {a,b,s,out}, find {q,idx}, split {parts,joined}.
+   skin?: "train" (toa tàu nối đuôi, đầu tàu + ga, cho danh sách) | "beads" (chuỗi hạt trên dây, cho xâu; công cụ split vẽ các từ tách rời); bỏ trống = ô thường.
+   Có skin thì thêm: mũi tên đánh dấu ô đang chọn, hiệu ứng chèn (toa rơi xuống, toa sau trượt), xoá (toa sau trượt lại), kính lúp ở ô tìm thấy.
    Chọn/ô sáng = aria-checked / aria-current (không chỉ màu); CSS: th-w-cells.css + lớp chung .thw-key .thw-seg .thw-box .thw-field. */
 (function () {
   var T = window.TH,
@@ -21,6 +23,7 @@
   }
   T.widget("cells", function (host, p, api) {
     api = api || {};
+    var skin = p.skin === "train" || p.skin === "beads" ? p.skin : "";
     var emit = api.emit || function () {}, str = p.mode === "str", nm = p.name || (str ? "s" : "A");
     var init = str ? String(p.text == null ? "Banana" : p.text).split("") : (p.items || [5, 8, 2, 9, 4]).slice(0, MAXN);
     var items = init.slice(), sel = Math.min(p.start == null ? 0 : p.start, items.length - 1), tool, timer = 0;
@@ -34,7 +37,7 @@
       ctl = h("div", { class: "ce-ctl" }),
       read = h("div", { class: "thw-box ce-read thw-read", role: "status", "aria-live": "polite" }),
       segEl = tools.length > 1 ? h("div", { class: "thw-seg", role: "radiogroup", "aria-label": "Công cụ" }) : null;
-    host.append(h("div", { class: "thw ce" }, segEl, cellsEl, ctl, read));
+    host.append(h("div", { class: "thw ce" + (skin ? " ce-sk ce-sk-" + skin : "") }, segEl, cellsEl, ctl, read));
     if (segEl) tools.forEach(function (t) {
       var b = h("button", { class: "thw-key", type: "button", role: "radio", "aria-checked": "false", "data-t": t, on: { click: function () { setTool(t); } } }, LB[t]);
       segEl.append(b);
@@ -48,21 +51,45 @@
     function n() { return items.length; }
     function ok() { return S.ix >= 0 ? S.ix < n() : -S.ix <= n(); }
     function pos(i) { return i < 0 ? i + n() : i; }
+    function cutMap() {   /* split: mỗi kí tự thuộc từ số mấy; kí tự phân tách = -1 */
+      var t = S.text.slice(0, 16), w = -1, gap = true, g = [], i = 0, sp = S.sep, ln, k;
+      while (i < t.length) {
+        ln = sp === "" ? (/\s/.test(t[i]) ? 1 : 0) : (t.substr(i, sp.length) === sp ? sp.length : 0);
+        if (ln) { for (k = 0; k < ln; k++) g.push(-1); i += ln; gap = true; } else { if (gap) w++; gap = false; g.push(w); i++; }
+      }
+      return g;
+    }
+    function cellEl(v, i, ni, on, cur, an, cut) {
+      var cl = "thw-key ce-cell" + (tool === "loop" && i < S.seen ? " seen" : "");
+      if (skin && an) {
+        if (an.k === "ins") cl += i === an.i ? " pop" : i > an.i ? " sl-r" : "";
+        if (an.k === "del" && i >= an.i) cl += " sl-l";
+        if (an.k === "set" && i === an.i) cl += " pop";
+      }
+      if (skin && tool === "find" && on && S.hl[0] === i) cl += " lens";
+      if (cut && cut.w < 0) cl += " cut";
+      var b = h("button", { class: cl, type: "button", role: "radio", "aria-checked": String(on), "aria-label": nm + "[" + i + "] hay " + nm + "[" + (i - ni) + "] bằng " + v,
+        on: { click: function () { tapCell(i); } } }, h("span", { class: "ce-ix", text: i }), h("b", { class: "ce-v", text: v === " " ? "␣" : v }), h("span", { class: "ce-nx", text: i - ni }));
+      if (skin) b.append(h("i", { class: skin === "train" ? "ce-cp" : "ce-st", "aria-hidden": "true" }), h("i", { class: "ce-mk", "aria-hidden": "true" }));
+      if (cut && cut.w >= 0) b.style.setProperty("--zh", "var(--z-" + ["blue", "green", "amber", "violet", "rose"][cut.w % 5] + ")");
+      if (cur) b.setAttribute("aria-current", "true");
+      return b;
+    }
     function drawCells() {
       cellsEl.textContent = "";
       cellsEl.classList.toggle("bad", !!S.err);
-      if (!n()) cellsEl.append(h("div", { class: "ce-empty thw-read", text: nm + " = " + (str ? "''" : "[]") + " (rỗng)" }));
-      items.forEach(function (v, i) {
-        var on = tool === "index" || tool === "edit" ? i === sel && !S.err : S.hl.indexOf(i) >= 0, cur = tool === "loop" && i === S.cur;
-        var b = h("button", { class: "thw-key ce-cell" + (tool === "loop" && i < S.seen ? " seen" : ""), type: "button", role: "radio", "aria-checked": String(on),
-          "aria-label": nm + "[" + i + "] hay " + nm + "[" + (i - n()) + "] bằng " + v, on: { click: function () { tapCell(i); } } },
-          h("span", { class: "ce-ix", text: i }), h("b", { class: "ce-v", text: v === " " ? "␣" : v }), h("span", { class: "ce-nx", text: i - n() }));
-        if (cur) b.setAttribute("aria-current", "true");
-        cellsEl.append(b);
+      var spl = tool === "split", src = spl ? S.text.slice(0, 16).split("") : items, ni = src.length, an = S.an, cm = spl ? cutMap() : null;
+      S.an = null;
+      if (skin === "train") cellsEl.append(h("span", { class: "ce-loco", "aria-hidden": "true" }, h("b", { text: nm })));
+      if (!ni) cellsEl.append(h("div", { class: "ce-empty thw-read", text: nm + " = " + (str ? "''" : "[]") + " (rỗng)" }));
+      src.forEach(function (v, i) {
+        var on = !spl && (tool === "index" || tool === "edit" ? i === sel && !S.err : S.hl.indexOf(i) >= 0);
+        cellsEl.append(cellEl(v, i, ni, on, tool === "loop" && i === S.cur, an, cm ? { w: cm[i] } : null));
       });
+      if (skin === "train") cellsEl.append(h("span", { class: "ce-stn", "aria-hidden": "true" }));
     }
     function tapCell(i) {
-      if (tool === "loop") return;
+      if (tool === "loop" || tool === "split") return;
       sel = i; S.ix = i; S.err = "";
       if (tool === "slice") { if (S.tap) { S.b = i; S.tap = 0; } else { S.a = i; S.tap = 1; } buildCtl(); }
       if (tool === "index" || tool === "edit") { S.last = ""; if (tool === "index") buildCtl(); }
@@ -118,13 +145,14 @@
     }
     /* ---- Sửa danh sách ---- */
     function doOp(o) {
-      var v = parse(S.v == null ? "7" : S.v), i = sel == null ? -1 : sel, code = "", err = "";
+      var v = parse(S.v == null ? "7" : S.v), i = sel == null ? -1 : sel, code = "", err = "", kk = 0;
       if (o === "set") { code = nm + "[" + i + "] = " + rep(v); if (i < 0 || i >= n()) err = "IndexError: list assignment index out of range"; else items[i] = v; }
       if (o === "append") { code = nm + ".append(" + rep(v) + ")"; if (n() >= MAXN) err = "Hộp chỉ chứa " + MAXN + " ô, hãy xoá bớt."; else { items.push(v); sel = n() - 1; } }
       if (o === "insert") { code = nm + ".insert(" + Math.max(i, 0) + ", " + rep(v) + ")"; if (n() >= MAXN) err = "Hộp chỉ chứa " + MAXN + " ô, hãy xoá bớt."; else { items.splice(Math.max(i, 0), 0, v); sel = Math.max(i, 0); } }
       if (o === "del") { code = "del " + nm + "[" + i + "]"; if (i < 0 || i >= n()) err = "IndexError: list assignment index out of range"; else { items.splice(i, 1); sel = Math.min(i, n() - 1); } }
-      if (o === "remove") { code = nm + ".remove(" + rep(v) + ")"; var k = items.indexOf(v); if (k < 0) err = "ValueError: list.remove(x): x not in list"; else { items.splice(k, 1); sel = Math.min(k, n() - 1); } }
+      if (o === "remove") { code = nm + ".remove(" + rep(v) + ")"; var k = kk = items.indexOf(v); if (k < 0) err = "ValueError: list.remove(x): x not in list"; else { items.splice(k, 1); sel = Math.min(k, n() - 1); } }
       S.last = code; S.err = err; S.ix = sel;
+      if (!err) S.an = { k: o === "append" || o === "insert" ? "ins" : o === "set" ? "set" : "del", i: o === "append" ? n() - 1 : o === "remove" ? kk : o === "del" ? i : sel };
       if (err) { api.no && api.no(); } else { api.sfx && api.sfx("tick"); }
       draw(); emit("edit", { op: o, list: items.slice(), err: !!err }); emit("value", { tool: "edit", op: o, list: items.slice(), err: !!err });
     }
@@ -174,8 +202,8 @@
         emit("slice", { a: S.a, b: S.b, s: S.s, out: str ? out.join("") : out }); emit("value", { tool: "slice", out: out.length });
       } else if (tool === "find") {
         var q = parse(S.q), idx = -1; S.hl = [];
-        if (str) { var t = items.join(""), k = S.q === "" ? -1 : t.indexOf(S.q); idx = k; if (k >= 0) for (i = 0; i < S.q.length; i++) S.hl.push(k + i); m = "'" + S.q + "' in " + nm + " → " + (k >= 0) + "\n" + nm + ".find('" + S.q + "') = " + k; }
-        else { items.forEach(function (v, j) { if (v === q) S.hl.push(j); }); idx = items.indexOf(q); m = rep(q) + " in " + nm + " → " + (idx >= 0) + (idx >= 0 ? "\n" + nm + ".index(" + rep(q) + ") = " + idx : ""); }
+        if (str) { var t = items.join(""), k = S.q === "" ? -1 : t.indexOf(S.q); idx = k; if (k >= 0) for (i = 0; i < S.q.length; i++) S.hl.push(k + i); m = "'" + S.q + "' in " + nm + " → " + (k >= 0 ? "True" : "False") + "\n" + nm + ".find('" + S.q + "') = " + k; }
+        else { items.forEach(function (v, j) { if (v === q) S.hl.push(j); }); idx = items.indexOf(q); m = rep(q) + " in " + nm + " → " + (idx >= 0 ? "True" : "False") + (idx >= 0 ? "\n" + nm + ".index(" + rep(q) + ") = " + idx : ""); }
         emit("find", { q: S.q, idx: idx }); emit("value", { tool: "find", idx: idx });
       } else if (tool === "split") {
         var parts = S.sep === "" ? (S.text.split(/\s+/).filter(Boolean)) : S.text.split(S.sep), joined = parts.join(S.join);
@@ -183,7 +211,7 @@
         emit("split", { parts: parts, joined: joined }); emit("value", { tool: "split", n: parts.length });
       }
       say(m, err);
-      cellsEl.hidden = tool === "split"; if (tool !== "split") drawCells();
+      cellsEl.hidden = tool === "split" && skin !== "beads"; if (!cellsEl.hidden) drawCells();
     }
     setTool(tools[0]);
     return { destroy: function () { stop(); host.textContent = ""; } };

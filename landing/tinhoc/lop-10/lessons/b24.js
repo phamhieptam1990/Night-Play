@@ -11,18 +11,36 @@ TH.defineLesson("b24", {
   hero: "/tinhoc/lop-10/img/hero/b24.webp",
   title: "Xâu kí tự",
   fox: "Chạm từng kí tự của xâu để xem chỉ số nào!",
+  learn: [
+    { img: "/tinhoc/lop-10/img/learn/b24-1.svg", alt: "Chuỗi hạt chữ Python trên một sợi dây", t: "**Xâu** là chuỗi hạt", x: "**Xâu** là dãy kí tự liền nhau; mỗi kí tự là một hạt.", ex: "s = 'Python' có 6 hạt." },
+    { img: "/tinhoc/lop-10/img/learn/b24-2.svg", alt: "Mỗi hạt có chỉ số dương và âm", t: "**Chỉ số** kí tự", x: "Hạt có chỉ số từ 0; **s[-1]** là hạt cuối, giống danh sách.", ex: "s[0] là P, s[-1] là n." },
+    { img: "/tinhoc/lop-10/img/learn/b24-3.svg", alt: "Hạt bị khoá nên không đổi được", t: "Xâu **không sửa**", x: "Không gán được từng kí tự: **s[0] = 'A'** báo lỗi **TypeError**.", ex: "Muốn đổi phải tạo xâu mới." },
+    { img: "/tinhoc/lop-10/img/learn/b24-4.svg", alt: "Ngoặc ôm các hạt để cắt xâu con", t: "**Cắt** xâu con", x: "**s[a:b]** lấy các hạt từ chỉ số a đến b - 1.", ex: "s[1:4] = 'yth'" },
+  ],
   tabs: [
     {
       name: "cells",
-      label: "Ô kí tự",
+      icon: "textsize",
+      label: "Hạt chữ",
       info: [
         { t: "Kí tự", x: "Mỗi ô là một kí tự của xâu.", sel: ".ce-cells" },
         { t: "Công cụ", x: "Chuyển giữa xem chỉ số và duyệt từng kí tự.", sel: ".thw-seg" },
       ],
-      params: { mode: "str", name: "s", text: "Python", tools: ["index", "loop"], loop: { acc: "none" } },
+      params: { mode: "str", skin: "beads", name: "s", text: "Python", tools: ["index", "loop"], loop: { acc: "none" } },
+    },
+    {
+      name: "cells",
+      icon: "split",
+      label: "Cắt xâu",
+      info: [
+        { t: "Hạt sáng", x: "Các hạt được cắt sáng lên.", sel: ".ce-cells" },
+        { t: "a và b", x: "Bấm − và + để dời hai đầu cắt.", sel: ".ce-ctl" },
+      ],
+      params: { mode: "str", skin: "beads", name: "s", text: "Python", tools: ["slice"], slice: { a: 0, b: 2, s: 1 } },
     },
     {
       name: "trace",
+      icon: "step",
       label: "Dò xâu",
       info: [
         { t: "Dòng sáng", x: "Dòng sắp chạy được tô sáng.", sel: ".tr-code" },
@@ -32,6 +50,7 @@ TH.defineLesson("b24", {
     },
     {
       name: "pyrun",
+      icon: "code",
       label: "Chạy thử",
       info: [
         { t: "Chạy", x: "Chọn một ví dụ trong danh sách rồi bấm Chạy.", sel: ".pr-run" },
@@ -74,7 +93,7 @@ TH.defineLesson("b24", {
       card: { title: "Duyệt xâu", text: "Có hai cách: for i in range(len(s)) lấy s[i], hoặc for ch in s lấy thẳng từng kí tự." },
     },
     {
-      tab: 1,
+      tab: 2,
       text: "Bấm Bước đến khi chạy hết",
       hint: "Tìm cặp kí tự liền nhau là 1 rồi 0.",
       when: { type: "done" },
@@ -82,14 +101,22 @@ TH.defineLesson("b24", {
       card: { title: "Kiểm tra xâu con", text: "Duyệt i, so S[i:i + 2] với \"10\". Dùng toán tử in thì \"10\" in S cho kết quả ngay." },
     },
     {
-      tab: 1,
+      tab: 2,
       text: "Nếu S = \"111\" thì kq cuối cùng là True. Đúng hay sai?",
       hint: "Trong 111 không có chữ 1 đứng trước chữ 0.",
       ask: { type: "tf", answer: false },
       say: "Sai, kq vẫn là False!",
     },
     {
-      tab: 2,
+      tab: 1,
+      text: "Cắt lấy \"tho\" từ Python",
+      hint: "Đặt a = 2 và b = 5.",
+      when: function (e) { return !!(e.type === "slice" && e.out === "tho"); },
+      say: "s[2:5] = \"tho\"!",
+      card: { title: "Cắt xâu s[a:b]", text: "s[a:b] lấy từ chỉ số a đến b - 1, không lấy hạt ở chỉ số b." },
+    },
+    {
+      tab: 3,
       text: "Chạy ví dụ Sửa, đọc lỗi",
       hint: "Xâu không cho gán từng kí tự.",
       when: { type: "run", ok: false, error: "TypeError" },
@@ -97,21 +124,14 @@ TH.defineLesson("b24", {
       card: { title: "Xâu bất biến", text: "Danh sách sửa được từng phần tử, còn xâu thì không. Muốn đổi phải tạo xâu mới." },
     },
     {
-      tab: 2,
-      text: "Chạy ví dụ Số lẻ",
-      hint: "Bấm Sửa mã, chọn Số lẻ rồi bấm Chạy.",
-      when: { type: "run", ok: true, out: "173\n" },
-      say: "Ba chữ số lẻ là 1, 7, 3!",
-    },
-    {
-      tab: 2,
+      tab: 3,
       text: "Chạy ví dụ Chèn",
       hint: "Bấm Sửa mã, chọn Chèn rồi bấm Chạy.",
       when: { type: "run", ok: true, out: "abXYcd\n" },
       say: "XY nằm giữa abcd!",
     },
     {
-      tab: 2,
+      tab: 3,
       text: "\"ab\" in \"ba\" cho kết quả nào?",
       hint: "Các kí tự phải liền nhau và đúng thứ tự.",
       ask: { type: "choice", options: ["True", "False"], answer: 1 },
