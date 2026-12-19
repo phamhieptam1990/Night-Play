@@ -1,18 +1,17 @@
-/* Nhạc tập trung (không giọng đọc, không tệp âm thanh): WebAudio tự sinh nền nhẹ (hợp âm pentatonic chậm + chuông thưa), âm lượng nhỏ.
+/* Nhạc tập trung (không giọng đọc, không tệp âm thanh): WebAudio tự sinh, mỗi chủ đề một "cảnh" riêng (th-music-scenes.js, bộ phát th-music-synth.js).
+   TH.music.scene("t3"|3|"lab") đặt cảnh (đang phát thì crossfade 1,5s); tắt nhạc thì chỉ nhớ cảnh.
    TH.makeMusic() → nút bật/tắt (icon nốt nhạc). Nhớ bật/tắt ở th-music; rời bài (stop) hoặc tab ẩn thì dừng. */
 (function () {
   var T = window.TH,
     KEY = "th-music",
     AC = null,
-    master = null,
+    chain = null,
+    run = null,
     timer = null,
-    nextAt = 0,
-    step = 0,
+    key = "lab",
+    seed = 1,
     playing = false,
     subs = [];
-  /* Hợp âm (Hz) vòng C – Am – F – G, nốt chuông lấy từ thang C pentatonic */
-  var CH = [[130.8, 164.8, 196.0, 246.9], [110.0, 164.8, 196.0, 261.6], [87.3, 130.8, 174.6, 220.0], [98.0, 146.8, 196.0, 246.9]],
-    BELL = [523.3, 587.3, 659.3, 784.0, 880.0, 1046.5];
   function ctx() {
     try {
       AC = AC || new (window.AudioContext || window.webkitAudioContext)();
@@ -20,41 +19,34 @@
     } catch (e) {}
     return AC;
   }
-  function tone(f, t, len, type, vol, filt) {
-    var o = AC.createOscillator(),
-      g = AC.createGain(),
-      lp = AC.createBiquadFilter();
-    o.type = type;
-    o.frequency.value = f;
-    lp.type = "lowpass";
-    lp.frequency.value = filt;
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(vol, t + Math.min(1.6, len * 0.35));
-    g.gain.exponentialRampToValueAtTime(0.0001, t + len);
-    o.connect(lp);
-    lp.connect(g);
-    g.connect(master);
-    o.start(t);
-    o.stop(t + len + 0.05);
+  function norm(k) {
+    k = String(k == null ? "lab" : k);
+    if (/^\d$/.test(k)) k = "t" + k;
+    return T.musicScenes && T.musicScenes[k] ? k : "lab";
+  }
+  function mk(fade) {
+    return T.musicRun(AC, chain.input, T.musicScenes[key], { t0: AC.currentTime + 0.05, seed: seed++ * 7919 + (Date.now() % 1000), fadeIn: fade });
   }
   function schedule() {
-    if (!playing || !AC) return;
-    while (nextAt < AC.currentTime + 1.5) {
-      var c = CH[Math.floor(step / 4) % CH.length];
-      if (step % 4 === 0) c.forEach(function (f, i) { tone(f, nextAt + i * 0.12, 8.5, i < 2 ? "triangle" : "sine", 0.05, 900); });
-      if (Math.random() < 0.7) tone(BELL[Math.floor(Math.random() * BELL.length)], nextAt + 0.3 + Math.random() * 0.8, 2.6, "sine", 0.028, 3000);
-      nextAt += 2;
-      step++;
-    }
+    if (playing && AC && run) run.schedule(AC.currentTime + 1.5);
+  }
+  /* Đổi cảnh: cảnh cũ mờ dần 1,5s rồi giải phóng hết node; cảnh mới hiện dần cùng lúc (không click) */
+  function scene(k) {
+    k = norm(k);
+    if (k === key) return;
+    key = k;
+    if (!playing || !AC || !chain) return;
+    var old = run, t = AC.currentTime;
+    old.fadeOut(t, 1.5);
+    setTimeout(function () { old.kill(); }, 1800);
+    run = mk(1.5);
+    schedule();
   }
   function start() {
-    if (playing || !ctx()) return;
-    master = AC.createGain();
-    master.gain.value = 0.9;
-    master.connect(AC.destination);
+    if (playing || !ctx() || !T.musicRun) return;
+    chain = T.musicChain(AC, AC.destination);
+    run = mk(1.2);
     playing = true;
-    nextAt = AC.currentTime + 0.1;
-    step = 0;
     schedule();
     timer = setInterval(schedule, 400);
     sync();
@@ -63,15 +55,15 @@
     if (!playing) return;
     playing = false;
     clearInterval(timer);
-    var m = master;
+    var ch = chain, r = run;
+    chain = run = null;
     try {
-      m.gain.setValueAtTime(m.gain.value, AC.currentTime);
-      m.gain.linearRampToValueAtTime(0, AC.currentTime + 0.4);
+      ch.master.gain.setValueAtTime(ch.master.gain.value, AC.currentTime);
+      ch.master.gain.linearRampToValueAtTime(0, AC.currentTime + 0.4);
     } catch (e) {}
     setTimeout(function () {
-      try {
-        m.disconnect();
-      } catch (e) {}
+      try { r.kill(); } catch (e) {}
+      try { ch.out.disconnect(); } catch (e) {}
     }, 600);
     sync();
   }
@@ -81,7 +73,7 @@
   document.addEventListener("visibilitychange", function () {
     if (document.hidden && playing) stop();
   });
-  T.music = { start: start, stop: stop, isOn: function () { return playing; } };
+  T.music = { start: start, stop: stop, scene: scene, sceneKey: function () { return key; }, isOn: function () { return playing; } };
   T.makeMusic = function () {
     var b = T.h("button", { class: "th-spk th-music th-ib", type: "button", "aria-pressed": "false", "aria-label": "Bật nhạc tập trung", title: "Nhạc tập trung" }, T.icon("music", 22));
     function paint() {

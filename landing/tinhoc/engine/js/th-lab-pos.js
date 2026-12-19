@@ -47,12 +47,12 @@
   /* Bàn chủ đề: hành tinh to bên trái (hoặc dải ngang trên cùng ở phone), thẻ bài ở cột phải cuộn riêng.
      TH.sysGeom(W, H, fs) → { wide, ps (cỡ hộp SVG hành tinh), cx, cy (tâm hành tinh), pr (bán kính thân), band (cao dải trên, phone) }. */
   T.sysGeom = function (W, H, fs) {
-    var wide = W >= 600 && fs < 1.3, ps, cx, cy, band = 0;
-    if (wide) { ps = Math.min(H * 1.1, W * 0.5); cx = W * 0.26; cy = H / 2; }
+    var colW = Math.max(W * 0.55, 440), wide = W >= 680 && W - colW >= 200 && fs < 1.3, ps, cx, cy, band = 0, colL = 8; /* cột thẻ luôn >= 440px, không đủ chỗ thì hành tinh lên trên */
+    if (wide) { colL = W - colW - 8; ps = Math.min(H * 1.1, colL * 0.85); cx = colL / 2; cy = H / 2; }
     else {
       band = fs >= 1.3 ? 84 : Math.max(112, Math.min(150, H * 0.28));
-      ps = band * 1.5; cx = ps * 0.3; cy = band / 2;
+      ps = (band - 28) / 0.7; cx = W / 2; cy = band / 2; /* phone: hành tinh trọn vẹn, giữa ngang, trên thẻ tiêu đề */
     }
-    return { wide: wide, ps: ps, cx: cx, cy: cy, pr: ps * 0.35, band: band };
+    return { colL: colL, wide: wide, ps: ps, cx: cx, cy: cy, pr: ps * 0.35, band: band };
   };
 })();

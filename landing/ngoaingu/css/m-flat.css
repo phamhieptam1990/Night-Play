@@ -22,7 +22,7 @@
   :root:root:root .sec h2::after { background: var(--accent); }
   /* tối: MỌI phần tử đặc nền --accent (sáng) dùng chữ --on-accent (tối) — một kiểu duy nhất, ghi đè chữ trắng ép của dark.css */
   html[data-theme="dark"]:root:root:root :is(.ng-tab.on, .vt-tab.on, .vt-segb.on, .vs-chip.on, .vs-tab.on, .st-chip.on, .st-f.on, .pl-chip.cur, .pl-n, .ng-btn.go, .vs-go,
-    .btn:not(.ghost):not(.sm), .ng-chip.on, [aria-pressed="true"].ng-chip, button[aria-pressed="true"]:not(.m-ti):not(.m-set-b):not(.vc-tile):not(.spk-on:not(.m-dk-hear):not(.vc-round):not(.sa-hear))) {
+    .btn:not(.ghost):not(.sm), .ng-chip.on, [aria-pressed="true"].ng-chip, button[aria-pressed="true"]:not(.m-ti):not(.m-set-b):not(.th-hb):not(.th-ib):not(.vc-tile):not(.spk-on:not(.m-dk-hear):not(.vc-round):not(.sa-hear))) {
     background-color: var(--accent) !important; background-image: none !important; border-color: var(--accent) !important; color: var(--on-accent) !important; }
   html[data-theme="dark"]:root:root:root :is(.ng-tab.on, .vt-tab.on, .st-chip.on, .ng-btn.go, .btn:not(.ghost):not(.sm)) :is(span, b, i, em, svg) { color: inherit; }
 }

@@ -186,6 +186,12 @@
     if (n) el.append(h("span", { class: "sat-n", text: n }));
     return el;
   }
+  function planetIc(ti, n) { /* icon thẻ bài = hình riêng của bài (learn/bNN-1.svg) trong khung tròn kính; lỗi tải thì lùi về mini hành tinh */
+    var el = h("span", { class: "sat-moon sat-pl", "aria-hidden": "true" }), im = h("img", { class: "sat-img", alt: "", loading: "lazy", src: "/tinhoc/" + document.documentElement.getAttribute("data-th-class") + "/img/learn/" + T.lid(n) + "-1.svg" });
+    im.onerror = function () { im.replaceWith(T.planet(ti)); };
+    el.append(im, h("span", { class: "sat-n", text: n }));
+    return el;
+  }
   function buildBench(tp, o) {
     var ti = T.TOPICS.indexOf(tp), P = T.PLANETS[ti % 8], N = tp.lessons.length, sats = [], dn = 0;
     var sys = h("div", { class: "th-sysv" }), rings = h("span", { class: "th-mroute", "aria-hidden": "true" }), center = h("span", { class: "th-syscore", "aria-hidden": "true" });
@@ -197,8 +203,9 @@
         class: "th-sat pt-" + st, type: "button",
         "aria-label": name + ", " + STT[st] + (st === "done" ? ", " + (T.progress.get(T.lid(l.n)).stars || 0) + " sao" : ""),
         on: { click: function () { if (st === "lock") T.fx.shake(b); else o.onLesson(l.n, b); } },
-      }, moonArt(st, i, l.n), h("span", { class: "sat-tx" }, h("span", { class: "sat-t", text: l.t }), h("span", { class: "sat-s", text: "Bài " + l.n + " · " + STT[st] })), h("span", { class: "sat-cta", text: st === "done" ? "Xem lại" : st === "open" ? "Bắt đầu" : "Sắp có" }));
+      }, planetIc(ti, l.n), h("span", { class: "sat-tx" }, h("span", { class: "sat-t", text: l.t }), h("span", { class: "sat-s", text: "Bài " + l.n + " · " + STT[st] })), h("span", { class: "sat-cta", text: st === "done" ? "Xem lại" : st === "open" ? "Bắt đầu" : "Sắp có" }));
       if (st === "done") { var sr = h("i", { class: "sat-star", "aria-hidden": "true" }); sr.innerHTML = NS; b.append(sr); }
+      b.style.setProperty("--cc", "var(--tc" + ((ti + i) % 6) + ")"); /* mỗi thẻ bài một màu, thẻ liền kề khác nhau */
       sats.push(b);
     });
     var head = h("div", { class: "th-schead" }, h("h2", { class: "th-btitle", text: tp.t }), h("div", { class: "th-lrow" }, h("b", { text: dn + "/" + N + " bài" }), h("span", { class: "th-lbar" }, h("i", { style: { width: Math.round((100 * dn) / N) + "%" } })), h("span", { class: "sys-pn", text: P.name + " · " + N + " bài · khoảng " + N * 10 + " phút" })));
@@ -208,6 +215,7 @@
     sys.append(rings, center, col);
     var wrap = h("div", { class: "th-mwrap th-bsys" }, T.sky(40), sys, back, mus);
     wrap.style.setProperty("--ph", P.hue);
+    wrap.style.setProperty("--tc", "var(--tc" + (ti % 6) + ")"); /* mỗi chủ đề một màu riêng (th-glass.css) */
     function layout() {
       var W = sys.clientWidth, H = sys.clientHeight;
       if (!W || !H) return;
@@ -215,7 +223,7 @@
       wrap.className = "th-mwrap th-bsys " + (g.wide ? "th-sw" : "th-sp") + (N <= 3 ? " th-n-few" : N <= 8 ? " th-n-mid" : " th-n-many");
       center.style.cssText = "left:" + g.cx + "px;top:" + g.cy + "px;--s:" + g.ps.toFixed(0) + "px";
       rings.innerHTML = "";
-      col.style.cssText = g.wide ? "left:" + Math.round(W * 0.47) + "px;top:8px;bottom:8px;right:8px" : "left:8px;right:8px;top:" + (g.band + 4) + "px;bottom:8px";
+      col.style.cssText = g.wide ? "left:" + Math.round(g.colL) + "px;top:8px;bottom:8px;right:8px" : "left:8px;right:8px;top:" + (g.band + 4) + "px;bottom:8px";
     }
     if (window.ResizeObserver) new ResizeObserver(layout).observe(sys);
     else window.addEventListener("resize", layout);

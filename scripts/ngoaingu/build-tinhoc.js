@@ -8,7 +8,7 @@ const root = path.join(__dirname, "..", "..");
 const TH = path.join(root, "landing/tinhoc");
 const src = fs.readFileSync(path.join(root, "landing/ngoaingu/cong-cu/index.html"), "utf8");
 const E = "/tinhoc/engine/", BASE = "/tinhoc/", GRADES = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
-const CSS = ["th-base", "th-lab", "th-play", "th-learn", "th-pro", "th-open", "th-fx", "th-w-common", "th-w-common-2", "@wcss", "th-iso", "th-motion", "th-ui", "th-dark", "th-color", "th-big", "th-list", "th-gate", "th-gate-feat", "th-age-teen", "th-age-mid", "th-age-kid", "th-chrome", "th-sheet", "th-dial", "th-settings"];
+const CSS = ["th-base", "th-lab", "th-play", "th-learn", "th-learn-fx", "th-pro", "th-open", "th-fx", "th-w-common", "th-w-common-2", "@wcss", "th-iso", "th-motion", "th-ui", "th-dark", "th-color", "th-glass", "th-planets", "th-desk-fx", "th-big", "th-list", "th-gate", "th-gate-feat", "th-age-teen", "th-age-mid", "th-age-kid", "th-chrome", "th-sheet", "th-dial", "th-settings"];
 const WCSS = { vecedit: "th-w-vec", cells: "th-w-cells", color: "th-w-color", reveal: "th-w-info", timeline: "th-w-info", calc: "th-w-calc", stepguide: "th-w-calc", truth: "th-w-truth", pipe: "th-w-pipe", units: "th-w-pipe", bits: "th-w-bits", divide2: "th-w-bits", binadd: "th-w-bits", shapes: "th-w-shapes", star: "th-w-shapes", sortmatch: "th-w-sort", "quiz-pick": "th-w-sort", keyboard: "th-w-input", mouse: "th-w-input", maze: "th-w-maze", pyrun: "th-w-py", trace: "th-w-py", wire: "th-w-wire", catch: "th-w-catch", assemble: "th-w-asm", netsim: "th-w-net", slidefx: "th-w-fx", flow: "th-w-flow", varroom: "th-w-var", story: "th-w-story" };
 /* JS phụ nạp TRƯỚC widget (bộ thông dịch Python dùng chung cho pyrun + trace) */
 const WJS = { vecedit: ["th-vec-ui", "th-vec-nodes"], truth: ["th-truth-draw"], pyrun: ["th-py-lex", "th-py-fstr", "th-py-parse", "th-py-lib", "th-py-built", "th-py-eval", "th-py-ui"], trace: ["th-py-lex", "th-py-fstr", "th-py-parse", "th-py-lib", "th-py-built", "th-py-eval", "th-py-ui"] };
@@ -57,8 +57,8 @@ function page(o) {
   head += `\n${own}\n${robots}<meta property="og:title" content="${esc(o.ogTitle)}"><meta property="og:description" content="${esc(o.desc)}">\n`;
   const co = { cls: o.cls, grade: o.cls ? +o.cls.replace(/\D/g, "") : null, copyright: o.copyright, classes: GRADES.map((g) => ({ g, id: "lop-" + g, ready: !!(cfgs[g].READY || []).length })) };
   const hdr = chrome.header(co), ftr = chrome.footer(co);
-  const js = ["th-icons", "th-core", ...(o.cfgs || []).map((p) => "@" + p), "th-data", "th-progress", "th-fx", "th-sfx", "th-music", "th-motion", "th-infos", "th-objects", "th-lab-pos", "th-map-zoom", "th-age",
-    ...(o.cls ? ["th-lab", "th-open", "th-play", "th-learn", "th-app"] : ["th-gate"]), "th-chrome", "th-sheet", "th-dial", "th-settings"];
+  const js = ["th-icons", "th-core", ...(o.cfgs || []).map((p) => "@" + p), "th-data", "th-progress", "th-fx", "th-sfx", "th-music-scenes", "th-music-synth", "th-music", "th-motion", "th-infos", "th-objects", "th-planets-a", "th-planets-b", "th-planets", "th-lab-pos", "th-map-zoom", "th-age",
+    ...(o.cls ? ["th-lab", "th-open", "th-play", "th-learn", "th-app", "th-desk-fx"] : ["th-gate"]), "th-chrome", "th-sheet", "th-dial", "th-settings"];
   const tags = js.map((f) => (f[0] === "@" ? `<script src="${BASE}${f.slice(1)}"></script>` : `<script src="${E}js/${f}.js"></script>`));
   const wjs = [...new Set((o.widgets || []).flatMap((w) => WJS[w] || []))].map((f) => `<script src="${E}js/${f}.js"></script>`);
   const wt = wjs.concat((o.widgets || []).map((w) => `<script src="${E}widgets/${w}.js"></script>`));

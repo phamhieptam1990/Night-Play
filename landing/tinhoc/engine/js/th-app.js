@@ -142,7 +142,9 @@
     var inPlay = /^#b\d\d$/.test(location.hash);
     document.documentElement.toggleAttribute("data-th-play", inPlay); /* CSS: trong bài học → khung full màn hình (web/iPad) */
     var m = /^#t(\d)$/.exec(location.hash),
-      b = /^#b(\d\d)$/.exec(location.hash);
+      b = /^#b(\d\d)$/.exec(location.hash),
+      tpm = b ? topicOf(+b[1]) : m && T.TOPICS[+m[1] - 1];
+    if (T.music) T.music.scene(tpm ? T.TOPICS.indexOf(tpm) + 1 : "lab"); /* cảnh nhạc theo chủ đề */
     if (b && T.READY.indexOf(+b[1]) >= 0) {
       if (cur.v !== "play" || cur.n !== +b[1]) play(+b[1]);
     } else if (m && T.TOPICS[+m[1] - 1]) {

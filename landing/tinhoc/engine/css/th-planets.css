@@ -1,0 +1,17 @@
+/* Hành tinh giàu chi tiết (th-planets*.js): quầng màu chủ đề --tc, vệ tinh chủ đề (chỉ ở bàn chủ đề), ánh đèn đêm. Nhẹ: chỉ transform/opacity, tắt khi giảm chuyển động. */
+.pl-tcr { fill: none; stroke: var(--tc, var(--accent)); stroke-opacity: 0; stroke-width: 1.600; }
+.th-syscore .pl-tcr { stroke-opacity: 0.3; }
+.pl-sats { display: none; }
+.th-syscore .pl-sats { display: inline; }
+.pl-orbit { fill: none; stroke: var(--tc, var(--accent)); stroke-opacity: 0.5; stroke-width: 0.9; stroke-dasharray: 1.500 4.500; stroke-linecap: round; animation: pl-dash 22s linear infinite; }
+.pl-sg { fill: var(--tc, var(--accent)); fill-opacity: 0.3; }
+.pl-sc { fill: color-mix(in srgb, var(--panel, #fff) 84%, transparent); stroke: var(--tc, var(--accent)); stroke-width: 1.400; }
+.pl-gl { stroke: var(--ink, #fff); stroke-width: 1.200; stroke-linecap: round; stroke-linejoin: round; }
+.pl-gt { fill: var(--ink, #fff); font: 800 6.500px ui-monospace, "SF Mono", Menlo, monospace; }
+.pl-satb { animation: pl-bob 4.600s ease-in-out infinite; }
+.pl-night { opacity: 0.9; } .pl-glow { animation: pl-tw 3.200s ease-in-out infinite; }
+@keyframes pl-bob { 50% { transform: translateY(-2px); } }
+@keyframes pl-dash { to { stroke-dashoffset: -24; } }
+@keyframes pl-tw { 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { .pl-orbit, .pl-satb, .pl-glow { animation: none !important; } }
+.th-sp .pl-sats g.pl-sat:first-of-type { display: none; } /* phone: dải hành tinh sát mép trên, vệ tinh trên-trái bị cắt nên ẩn */

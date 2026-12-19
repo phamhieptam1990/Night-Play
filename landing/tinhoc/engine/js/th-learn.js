@@ -98,6 +98,49 @@
     function step() {
       return L.length > 1 ? track.children[1].offsetLeft - track.children[0].offsetLeft : track.clientWidth || 1;
     }
+    var shown = -1,
+      callT = 0;
+    /* hiệu ứng vào thẻ: đặt lớp th-on (CSS stagger), hướng trượt theo tiến/lùi, nút Tiếp "gọi chú ý" sau khi chữ hiện xong, thẻ cuối rắc sao */
+    function reveal() {
+      if (shown === idx) return;
+      var dir = idx >= shown ? 1 : -1;
+      shown = idx;
+      clearTimeout(callT);
+      next.classList.remove("th-lr-call");
+      [].forEach.call(track.children, function (c, i) {
+        c.classList.remove("th-on");
+        if (i === idx) {
+          c.style.setProperty("--lr-dir", dir);
+          void c.offsetWidth;
+          c.classList.add("th-on");
+        }
+      });
+      if (reduced()) return;
+      callT = setTimeout(function () {
+        next.classList.add("th-lr-call");
+      }, 1500);
+      if (idx === L.length - 1) setTimeout(stars, 500);
+    }
+    function stars() {
+      var pic = track.children[idx] && track.children[idx].querySelector(".th-lr-pic");
+      if (!pic || !isOpen) return;
+      for (var i = 0; i < 12; i++) {
+        var s = h("i", { class: "th-lr-star", "aria-hidden": "true" }),
+          a = (i / 12) * Math.PI * 2,
+          r = 50 + (i % 3) * 22;
+        s.style.left = "50%";
+        s.style.top = "50%";
+        s.style.setProperty("--c", i % 2 ? "var(--accent)" : "var(--kw, var(--accent))");
+        pic.append(s);
+        T.fx.run(s, [{ transform: "translate(-50%,-50%) scale(0.2)", opacity: 1 }, { transform: "translate(calc(-50% + " + Math.cos(a) * r + "px), calc(-50% + " + Math.sin(a) * r + "px)) scale(1) rotate(180deg)", opacity: 0 }], { duration: 900 + (i % 4) * 120, easing: "ease-out", fill: "none" }).then(
+          (function (n) {
+            return function () {
+              n.remove();
+            };
+          })(s),
+        );
+      }
+    }
     function paint() {
       var last = idx === L.length - 1;
       count.textContent = idx + 1 + "/" + L.length;
@@ -110,6 +153,7 @@
       [].forEach.call(dots.children, function (d, i) {
                 d.classList.toggle("on", i === idx);
       });
+      reveal();
     }
     function go(i) {
       i = Math.max(0, Math.min(L.length - 1, i));
@@ -127,6 +171,7 @@
       el.hidden = false;
       play.classList.add("th-learning");
       idx = 0;
+      shown = -1;
       track.scrollLeft = 0;
       paint();
       if (T.fx && T.fx.pop) T.fx.pop(el);
@@ -139,6 +184,7 @@
     function close() {
       if (!isOpen) return;
       isOpen = false;
+      clearTimeout(callT);
       el.hidden = true;
       play.classList.remove("th-learning");
       if (prevFocus && prevFocus.focus) prevFocus.focus({ preventScroll: true });
@@ -149,7 +195,7 @@
       open: open,
       close: close,
       auto: function () {
-        if (!seen(id)) open();
+        open();
       },
     };
   }

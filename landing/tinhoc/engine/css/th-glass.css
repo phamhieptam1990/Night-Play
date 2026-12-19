@@ -1,0 +1,64 @@
+/* Bàn chủ đề: thẻ KÍNH MỜ (tiêu đề chủ đề + từng thẻ bài). Nạp sau th-color. Chuẩn: docs/NGOAINGU-PERSONA-NEON.md mục 5. Chữ vẫn --ink/--muted trên nền đủ đặc để đạt AA cả sáng lẫn tối. */
+.th-app { --tc0: var(--z-blue); --tc1: var(--z-green); --tc2: var(--z-amber); --tc3: var(--z-violet); --tc4: var(--z-rose); --tc5: #0a7184; }
+html[data-theme="dark"] .th-app { --tc5: #5fe3e8; }
+.th-bsys { --gl-bg1: color-mix(in srgb, var(--panel) 66%, transparent); --gl-bg2: color-mix(in srgb, var(--panel) 46%, transparent);
+  --gl-ln: color-mix(in srgb, var(--ink) 18%, transparent); --gl-hi: rgb(255 255 255 / 0.3); --gl-sh: 0 12px 30px -14px rgb(0 0 0 / 0.6); }
+html[data-theme="dark"] .th-bsys { --gl-bg1: color-mix(in srgb, var(--panel) 58%, transparent); --gl-bg2: color-mix(in srgb, var(--panel) 38%, transparent); --gl-hi: rgb(255 255 255 / 0.16); }
+.th-bsys :is(.th-schead, .th-sat) { background: linear-gradient(160deg, var(--gl-bg1), var(--gl-bg2)); -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5);
+  border: 1px solid var(--gl-ln); box-shadow: inset 0 1px 0 var(--gl-hi), inset 0 -1px 0 rgb(0 0 0 / 0.08), var(--gl-sh); }
+.th-bsys .th-schead { border-radius: 20px; }
+.th-bsys .th-sat { border-radius: 18px; transition: box-shadow 0.2s, border-color 0.2s, transform 0.15s; }
+.th-bsys .th-sat.pt-done { border-color: color-mix(in srgb, var(--z-green) 34%, var(--gl-ln)); background: linear-gradient(160deg, color-mix(in srgb, var(--z-green) 14%, var(--gl-bg1)), var(--gl-bg2)); }
+.th-bsys .th-sat.pt-open { border: 1px solid color-mix(in srgb, var(--tc, var(--accent)) 62%, transparent); animation: none;
+  box-shadow: inset 0 1px 0 var(--gl-hi), 0 0 0 1px color-mix(in srgb, var(--tc, var(--accent)) 28%, transparent), 0 0 24px -4px color-mix(in srgb, var(--tc, var(--accent)) 55%, transparent), var(--gl-sh); }
+.th-bsys .th-sat.pt-lock { border: 1px dashed color-mix(in srgb, var(--ink) 26%, transparent); background: linear-gradient(160deg, var(--gl-bg2), transparent); box-shadow: inset 0 1px 0 var(--gl-hi); }
+@media (hover: hover) { .th-bsys .th-sat:not(.pt-lock):hover { border-color: color-mix(in srgb, var(--tc, var(--accent)) 70%, transparent); transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 var(--gl-hi), 0 0 22px -4px color-mix(in srgb, var(--tc, var(--accent)) 60%, transparent), var(--gl-sh); } }
+.th-bsys .th-sat:focus-visible { outline: 2px solid var(--tc, var(--accent)); outline-offset: 2px; box-shadow: 0 0 22px -2px color-mix(in srgb, var(--tc, var(--accent)) 70%, transparent); }
+/* màu chủ đề --tc: viền tiêu đề, thanh tiến độ, huy hiệu, thẻ xong */
+.th-bsys .th-schead { border-color: color-mix(in srgb, var(--tc, var(--accent)) 55%, transparent); background: linear-gradient(160deg, color-mix(in srgb, var(--tc, var(--accent)) 16%, var(--gl-bg1)), var(--gl-bg2)); }
+.th-bsys .th-lbar i { background: var(--tc, var(--accent)); box-shadow: 0 0 8px color-mix(in srgb, var(--tc, var(--accent)) 60%, transparent); }
+.th-bsys .th-sat:not(.pt-lock) .sat-n { background: var(--tc, var(--accent)); color: var(--z-on); }
+.th-bsys .th-sat.pt-done { border-color: color-mix(in srgb, var(--tc, var(--accent)) 40%, var(--gl-ln)); background: linear-gradient(160deg, color-mix(in srgb, var(--tc, var(--accent)) 13%, var(--gl-bg1)), var(--gl-bg2)); }
+/* huy hiệu số bài: chip tròn gọn, viền kính */
+.th-bsys .sat-n { min-width: 18px; height: 18px; padding: 0 3px; border-radius: 9px; font-size: 11px; left: 68%; bottom: -2px; border: 1.5px solid color-mix(in srgb, var(--panel) 85%, transparent); box-shadow: 0 2px 6px rgb(0 0 0 / 0.35); }
+.th-bsys .pt-lock .sat-n { background: color-mix(in srgb, var(--panel) 80%, transparent); border: 1px dashed var(--muted); box-shadow: none; }
+.th-bsys.th-n-few .sat-n { min-width: 22px; height: 22px; font-size: 13px; border-radius: 11px; }
+.th-bsys .sat-star { box-shadow: 0 0 10px rgb(255 210 74 / 0.55); }
+.th-bsys.th-n-few .th-sat { border-radius: 22px; }
+@media (prefers-reduced-motion: reduce) { .th-bsys .th-sat { transition: none; } }
+/* quầng màu chủ đề sau cột thẻ: để blur kính lộ rõ, mỗi chủ đề một sắc */
+.th-bsys .th-sysv::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(60% 55% at 74% 30%, color-mix(in srgb, var(--tc, var(--accent)) 38%, transparent), transparent 70%), radial-gradient(45% 45% at 82% 85%, color-mix(in srgb, var(--tc, var(--accent)) 26%, transparent), transparent 70%); }
+.th-bsys.th-sp .th-sysv::before { background: radial-gradient(90% 50% at 60% 40%, color-mix(in srgb, var(--tc, var(--accent)) 36%, transparent), transparent 70%), radial-gradient(70% 40% at 30% 95%, color-mix(in srgb, var(--tc, var(--accent)) 26%, transparent), transparent 70%); }
+html:not([data-theme="dark"]) .th-bsys .th-sysv::before { opacity: 0.55; }
+/* không nén chữ: chip trạng thái một dòng, khối chữ có bề ngang tối thiểu (hết chỗ thì nút Bắt đầu xuống hàng) */
+.th-bsys .sat-s { white-space: nowrap; }
+.th-bsys.th-n-few .th-sat { flex-wrap: wrap; } .th-bsys.th-n-few .sat-tx { flex: 1 1 300px; } .th-bsys.th-n-few .sat-cta { flex: 1 0 auto; }
+/* icon hành tinh trên thẻ bài + nhấn màu rõ: vạch trái, nút Bắt đầu, tiêu đề */
+.th-bsys .sat-pl { width: 42px; height: 42px; } .th-bsys.th-n-few .sat-pl { width: 56px; height: 56px; }
+.th-bsys .sat-pl .pl-art { display: block; width: 100%; height: 100%; } .th-bsys .sat-pl svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.th-bsys .sat-pl .pl-halo, .th-bsys .sat-pl .pl-ring { display: none; }
+.th-bsys .pt-lock .sat-pl .pl-art { opacity: 0.55; filter: saturate(0.5); }
+.th-bsys .th-sat:not(.pt-lock)::before { content: ""; position: absolute; left: 0; top: 14%; bottom: 14%; width: 4px; border-radius: 0 4px 4px 0; background: var(--tc, var(--accent)); box-shadow: 0 0 10px var(--tc, var(--accent)); }
+.th-bsys.th-n-few .sat-cta { background: var(--tc, var(--accent)); color: var(--z-on); }
+.th-bsys.th-n-few .pt-done .sat-cta { background: color-mix(in srgb, var(--tc, var(--accent)) 22%, var(--panel)); color: var(--ink); border: 1.5px solid var(--tc, var(--accent)); }
+.th-bsys .th-schead .th-btitle { text-shadow: 0 0 18px color-mix(in srgb, var(--tc, var(--accent)) 45%, transparent); }
+.th-bsys .th-schead .th-lrow b { color: var(--ink); }
+/* khung tròn kính cho hình riêng của bài */
+.th-bsys .sat-pl { border-radius: 50%; background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--tc, var(--accent)) 35%, #fff 25%), color-mix(in srgb, var(--tc, var(--accent)) 22%, var(--panel))); border: 2px solid var(--tc, var(--accent)); box-shadow: 0 0 14px -2px color-mix(in srgb, var(--tc, var(--accent)) 60%, transparent), inset 0 1px 0 rgb(255 255 255 / 0.5); }
+.th-bsys .sat-img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.th-bsys .pt-lock .sat-pl { filter: saturate(0.45); opacity: 0.75; }
+.th-bsys .sat-pl .pl-art { border-radius: 50%; overflow: hidden; }
+/* phone: chừa lối cuộn dưới cột + nút Bắt đầu không chui dưới nút linh vật góc phải */
+.th-bsys.th-sp .th-scol { padding-bottom: 60px; }
+.th-bsys.th-sp.th-n-few .sat-cta { flex: 0 0 calc(100% - 64px); }
+/* hành tinh là tâm điểm, sạch: bỏ vòng nét đứt + vòng đồng tâm, chỉ giữ 1 vệ tinh nhỏ */
+.th-bsys .th-syscore :is(.pl-orbit, .pl-tcr) { display: none; }
+.th-bsys .th-syscore .pl-sats g.pl-sat { display: none; }
+.th-bsys .th-syscore .pl-sats g.pl-sat:nth-of-type(2) { display: inline; opacity: 0.9; }
+/* mỗi thẻ bài một màu riêng (--cc, xoay vòng 6 màu): vạch trái, viền, icon, huy hiệu, nút, nền kính nhuốm nhẹ */
+.th-bsys .th-sat { --tc: var(--cc, var(--tc)); }
+.th-bsys .th-sat:not(.pt-lock) { background: linear-gradient(160deg, color-mix(in srgb, var(--tc) 17%, var(--gl-bg1)), color-mix(in srgb, var(--tc) 6%, var(--gl-bg2))); border-color: color-mix(in srgb, var(--tc) 48%, transparent); }
+.th-bsys .th-sat.pt-done { background: linear-gradient(160deg, color-mix(in srgb, var(--tc) 22%, var(--gl-bg1)), color-mix(in srgb, var(--tc) 9%, var(--gl-bg2))); }
+.th-bsys .th-sat.pt-lock { --tc: var(--muted); }
