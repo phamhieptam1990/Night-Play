@@ -69,3 +69,6 @@ Việc còn lại sau đó (thứ tự):
 4) Cổng cuối (check-tinhoc-config/lessons, contrast, fs-squeeze, mobile-layout, ảnh toàn lớp), bump sw.js, commit + push + deploy (user đã duyệt, không hỏi lại).
 5) Sau lớp 10: báo user; các lớp khác để user quyết.
 Giới hạn: ≤3 agent song song, output gọn, chỉ kiểm phạm vi sửa.
+
+## Cập nhật: BẢN ĐỒ hệ Mặt Trời XONG + commit (agent a837e20aa1d0d9a66)
+Việc dở của bản đồ: màn ngang 812×375 bản đồ nằm dưới nếp gập (.th-app min-height 460 trong th-base.css); chip chật khi bấm xoay trên phone; backdrop-filter chưa thử iPhone thật; chỉ lớp 10 có chủ đề (lớp khác topics rỗng); dọn mã chết .th-floor/.th-obj/.th-bbox trong th-list/th-motion/th-pro/th-dark. Yêu cầu user "nền cảnh vệ tinh màu pro hơn" đã gửi agent: kiểm ảnh dmap/ xem đã đạt chưa (nền navy/indigo êm, thẻ kính mờ); chưa đạt thì giao lại.
