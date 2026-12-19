@@ -18,8 +18,9 @@
         });
       }
       function big() {
-        var on = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ng-fs")) || 1) >= 1.3 || (el.parentNode && el.parentNode.clientWidth < 300);
-        if (el.parentNode) el.parentNode.classList.toggle("th-scroll", on);
+        var pl = el.closest(".th-play") || el.parentNode; /* khung bài (thẻ có thể nằm trong popover .th-pop trên điện thoại) */
+        var on = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ng-fs")) || 1) >= 1.3 || (pl && pl.clientWidth < 300);
+        if (pl) pl.classList.toggle("th-scroll", on);
         el.classList.toggle("th-big", on);
       }
       window.addEventListener("resize", big);

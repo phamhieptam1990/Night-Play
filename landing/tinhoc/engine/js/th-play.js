@@ -97,6 +97,7 @@
     mb.append(foxRow);
     if (T.makeMusic) foxRow.append(T.makeMusic()); /* nút loa trên thanh nhiệm vụ = nhạc tập trung (không đọc tiếng Việt) */
     if (lrn) foxRow.append(lrn.btn);   /* nút sách cạnh nút loa: mở lại bài học */
+    if (T.stage) T.stage.attach(el, say, infos);   /* toàn màn hình trên phone (th-stage.js/css) */
     tabs.forEach(function (t, i) {
       var host = h("div", { class: "th-wbox", hidden: i !== 0 });
       hostEls.push(host);

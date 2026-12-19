@@ -40,3 +40,26 @@ html[data-theme="dark"] .th-app .sk .sm-art { filter: saturate(calc(0.4 + var(--
 @media (prefers-reduced-motion: reduce) { .sm-bin.got, .sm-it.drop { animation: none; } .sk .sm-art, .sm-bar > i { transition: none; } }
 .sm-stat.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .sk .sm-bl, .sk .sm-lb { overflow-wrap: break-word; }
+/* ô nhóm gọn: hình nhỏ bên trái, tên + phụ đề + đếm bên phải, thanh tiến độ cuối, thẻ đã xếp dưới cùng (không còn khối cao với hình giữa trên) */
+.sk .sm-bin { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 10px; row-gap: 2px; align-content: start; padding: 8px 10px 8px; }
+.sk .sm-art { grid-column: 1; grid-row: 1 / 3; width: 40px; height: 40px; align-self: center; }
+.sk .sm-hd { grid-column: 2; grid-row: 1; }
+.sk .sm-hd .sm-ic { display: none; }
+.sk .sm-bsub { grid-column: 2; grid-row: 2; margin: 0; }
+.sk .sm-bar { grid-column: 1 / -1; grid-row: 3; margin-top: 4px; }
+.sk .sm-in { grid-column: 1 / -1; grid-row: 4; }
+.sk .sm-in:empty { display: none; }
+.sk[data-narrow="1"] .sm-bsub, .sk[data-big="1"] .sm-bsub { display: block; }
+/* khung rộng (>=520px): luôn 2 nhóm cạnh nhau, thẻ việc chia nhiều cột; không kéo từng hàng dài */
+.sk[data-w="wide"] .sm-bins { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sk[data-w="wide"] .sm-pool { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.sk[data-w="wide"] .sm-hd { flex-wrap: nowrap; }
+.sk[data-w="wide"] .sm-hd .sm-bl { flex: 1 1 auto; }
+/* khung hẹp (điện thoại): bỏ hình nhóm, tên không bao giờ bị bẻ giữa từ; đếm n/N cạnh tên, phụ đề dưới */
+.sk:not([data-w="wide"]) .sm-bin { grid-template-columns: minmax(0, 1fr); }
+.sk:not([data-w="wide"]) .sm-art { display: none; }
+.sk:not([data-w="wide"]) .sm-hd, .sk:not([data-w="wide"]) .sm-bsub, .sk:not([data-w="wide"]) .sm-bar, .sk:not([data-w="wide"]) .sm-in { grid-column: 1; }
+.sk:not([data-w="wide"]) .sm-hd { grid-row: 1; flex-wrap: nowrap; }
+.sk:not([data-w="wide"]) .sm-bsub { grid-row: 2; }
+.sk:not([data-w="wide"]) .sm-bar { grid-row: 3; }
+.sk:not([data-w="wide"]) .sm-hd .sm-bl { flex: 1 1 auto; overflow-wrap: normal; word-break: normal; }

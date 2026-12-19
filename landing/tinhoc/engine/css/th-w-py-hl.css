@@ -1,0 +1,14 @@
+/* Màu cú pháp mã Python: pha màu vai trò (th-color.css) với màu chữ để đủ tương phản cả sáng/tối. Dòng đang chạy (nền accent) thì giữ màu chữ của dòng. */
+.hl-k { font-weight: 900; color: color-mix(in srgb, var(--z-violet, var(--accent)) 62%, var(--ink)); }
+.hl-s { color: color-mix(in srgb, var(--z-green, var(--accent)) 62%, var(--ink)); }
+.hl-n { color: color-mix(in srgb, var(--z-amber, var(--accent)) 60%, var(--ink)); }
+.hl-f { color: color-mix(in srgb, var(--z-blue, var(--accent)) 66%, var(--ink)); }
+.hl-c { color: var(--muted); font-style: italic; font-weight: 600; }
+.tr-ln.cur :is(.hl-k, .hl-s, .hl-n, .hl-f, .hl-c) { color: inherit; }
+/* trình soạn mã: lớp tô màu nằm dưới textarea (chữ textarea trong suốt, con trỏ vẫn thấy) */
+.pr-wrap { position: relative; flex: 1 1 auto; min-width: 0; display: flex; }
+.pr-hl { position: absolute; inset: 0; margin: 0; padding: 8px 10px; box-sizing: border-box; overflow: hidden; pointer-events: none; white-space: pre; tab-size: 4; font: 600 1em/1.5 ui-monospace, Menlo, Consolas, monospace; color: var(--ink); }
+.pr-hl > div { will-change: transform; }
+.pr-wrap > .pr-ta { position: relative; z-index: 1; width: 100%; background: transparent; color: transparent; -webkit-text-fill-color: transparent; caret-color: var(--ink); }
+.pr-wrap > .pr-ta::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); -webkit-text-fill-color: transparent; }
+.pr-wrap > .pr-ta[readonly] { caret-color: transparent; }

@@ -1,3 +1,4 @@
+@import url("th-w-select.css");
 /* Thành phần chung thêm cho widget Tin học (cùng họ phím bit .bt-sw / th-ui.css; dùng token --b-line --b-bg --b-depth --b-r).
    .thw-key: phím/thẻ chạm (>=44px). Bật = aria-checked="true" → nền accent; bản tối: nền tối + viền & chữ accent + glow neon.
    .thw-seg: thanh chọn liền (không viên thuốc, khác hàng tab của bài), nút con là .thw-key role="radio".

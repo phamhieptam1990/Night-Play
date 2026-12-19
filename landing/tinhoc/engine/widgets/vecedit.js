@@ -20,6 +20,24 @@
     for (var i = ART.length - 1; i >= 0; i--) if (Math.hypot(x - ART[i][1], y - ART[i][2]) < ART[i][3]) return ART[i][4];
     return "#f4f1e8";
   }
+  function rgb(c) { return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)]; }
+  function artAvg(x0, y0, cs) { /* màu trung bình 4×4 điểm mẫu trong một điểm ảnh (như máy ảnh thật: viền mềm, không răng cưa cứng) */
+    var t = [0, 0, 0], n = 4;
+    for (var j = 0; j < n; j++) for (var i = 0; i < n; i++) { var c = rgb(artAt(x0 + (i + 0.5) * cs / n, y0 + (j + 0.5) * cs / n)); t[0] += c[0]; t[1] += c[1]; t[2] += c[2]; }
+    return "rgb(" + t.map(function (v) { return Math.round(v / (n * n)); }).join(",") + ")";
+  }
+  function drawBm(svg, N) { var cs = 100 / N; for (var j = 0; j < N; j++) for (var i = 0; i < N; i++) svg.append(S("rect", { x: i * cs, y: j * cs, width: cs + 0.02, height: cs + 0.02, fill: artAvg(i * cs, j * cs, cs) })); }
+  function drawVc(svg) {
+    svg.append(S("rect", { width: 100, height: 100, fill: "#f4f1e8" }));
+    ART.forEach(function (a) { svg.append(S("circle", { cx: a[1], cy: a[2], r: a[3], fill: a[4] })); });
+    svg.append(S("line", { x1: BAR[0], y1: BAR[1], x2: BAR[2], y2: BAR[3], stroke: "#3b82f6", "stroke-width": 7.2, "stroke-linecap": "round" }));
+  }
+  /* ô thu nhỏ cả bức ảnh (ở mọi mức phóng giống hệt nhau) + khung chỉ vùng đang xem: cho thấy đây là CÙNG một hình */
+  function mini(draw, N) {
+    var svg = S("svg", { class: "ve-mini", viewBox: "0 0 100 100", "aria-hidden": "true" }), fr = S("rect", { class: "ve-mini-fr", fill: "none", "stroke-width": 7, x: 0, y: 0, width: 100, height: 100 });
+    if (draw === drawBm) svg.setAttribute("shape-rendering", "crispEdges");
+    draw(svg, N); svg.append(fr); return { svg: svg, fr: fr };
+  }
   /* ---- phóng to: bitmap vỡ hạt, vectơ vẫn nét ---- */
   function zoom(body, cfg, ctx) {
     var N = cfg.px || 16, max = cfg.max || 8, z = 1, f = (cfg.focus || [62, 30]).slice();
@@ -30,20 +48,20 @@
       return h("div", { class: "ve-zbox" }, svg, h("span", { class: "ve-chip", text: label }));
     }
     var bm = frame("ve-bm", "Bitmap", "Ảnh bitmap " + N + " nhân " + N + " điểm ảnh"), vc = frame("ve-vc", "Vectơ", "Ảnh vectơ");
-    var bs = bm.firstChild, vs = vc.firstChild, cs = 100 / N;
+    var bs = bm.firstChild, vs = vc.firstChild;
     bs.setAttribute("shape-rendering", "crispEdges");
-    for (var j = 0; j < N; j++) for (var i = 0; i < N; i++) bs.append(S("rect", { x: i * cs, y: j * cs, width: cs + 0.02, height: cs + 0.02, fill: artAt((i + 0.5) * cs, (j + 0.5) * cs) }));
-    vs.append(S("rect", { width: 100, height: 100, fill: "#f4f1e8" }));
-    ART.forEach(function (a) { vs.append(S("circle", { cx: a[1], cy: a[2], r: a[3], fill: a[4] })); });
-    vs.append(S("line", { x1: BAR[0], y1: BAR[1], x2: BAR[2], y2: BAR[3], stroke: "#3b82f6", "stroke-width": 7.2, "stroke-linecap": "round" }));
+    drawBm(bs, N); drawVc(vs);
+    var mb = mini(drawBm, N), mv = mini(function (sv) { drawVc(sv); }, N);
+    bm.append(h("span", { class: "ve-mwrap" }, mb.svg)); vc.append(h("span", { class: "ve-mwrap" }, mv.svg));
     var zl = h("b", { class: "ve-zl" }), read = h("div", { class: "thw-box thw-read ve-read", role: "status", "aria-live": "polite" });
     var rng = V.range("Mức phóng to, từ 1 đến " + max + " lần", 1, max, 0.5, 1, function (v) { z = v; draw(true); });
     body.append(h("div", { class: "ve-zwrap" }, bm, vc), h("div", { class: "ve-zrow" }, h("span", { class: "thw-lab", text: "Phóng" }), rng, zl), read);
     function draw(ev) {
-      var v = view(); bs.setAttribute("viewBox", v); vs.setAttribute("viewBox", v);
+      var v = view(), q = v.split(" "); bs.setAttribute("viewBox", v); vs.setAttribute("viewBox", v);
+      [mb.fr, mv.fr].forEach(function (r) { r.setAttribute("x", q[0]); r.setAttribute("y", q[1]); r.setAttribute("width", q[2]); r.setAttribute("height", q[3]); r.style.opacity = z > 1 ? 1 : 0; });
       var blk = Math.round(z * 10) / 10; zl.textContent = "×" + String(blk).replace(".", ",");
       read.textContent = "Bitmap " + N + "×" + N + " = " + big(N * N) + " điểm ảnh. " +
-        (z > 2 ? "Phóng ×" + String(blk).replace(".", ",") + ": bitmap vỡ thành khối vuông, vectơ vẫn nét." : "Kéo thanh phóng to để so hai ảnh.");
+        (z > 2 ? "Phóng ×" + String(blk).replace(".", ",") + ": bitmap vỡ thành khối vuông, vectơ vẫn nét." : "Hai ảnh là CÙNG một hình, chỉ khác cách lưu. Kéo thanh phóng to để so.");
       if (ev) { ctx.emit("zoom", { z: z, px: N }); ctx.emit("value", { tool: "zoom", z: z }); }
     }
     draw();

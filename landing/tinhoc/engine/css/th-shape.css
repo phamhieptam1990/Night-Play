@@ -1,0 +1,14 @@
+/* Hình dạng nút THỐNG NHẤT cho Tin học (nạp sau cùng): bo vừa phải (--b-r = 14px), KHÔNG còn viên thuốc/hình tròn, viền đủ đậm để thấy cả 4 cạnh ở giao diện sáng.
+   Chỉ đổi hình/viền; màu và trạng thái vẫn do th-ui/th-color/th-dark lo. Icon nhỏ trong nút (huy hiệu .th-ibadge, chấm LED) giữ tròn. */
+html:root .th-app :is(.th-back, .th-hintb, .th-foxbtn, .th-fxbtn, .th-lhead .th-fxbtn, .th-mbar .th-spk, .th-learn .th-spk, .th-fsb, .th-infob, .th-fx-exit, .th-btn, .thw-tab, .th-icard, .th-lr-skip) { border-radius: var(--b-r, 14px); }
+html:root .th-app .th-play:not(.th-scroll) .th-tabs.thw-row .thw-tab { border-radius: var(--b-r, 14px); }
+html:root .th-app .th-play .th-tabs .thw-tab.th-tab-ic { border-radius: var(--b-r, 14px); }
+/* viền nút phụ / nút tắt đủ thấy ở nền sáng (trước đây quá nhạt nên cạnh trên và dưới như bị cắt) */
+html[data-theme="light"]:root .th-app :is(.th-btn.sec, .th-fx-exit, .th-hintb, .th-back, .th-foxbtn, .th-fxbtn) { border-color: color-mix(in srgb, var(--ink) 38%, var(--line)); }
+html:root .th-app :is(.tr, .pr) .th-btn:disabled { border: 2px dashed color-mix(in srgb, var(--ink) 34%, var(--line)); }
+/* GỐC LỖI "nút bị cắt cạnh trên/dưới": m-flat.css (toàn trang, điện thoại) có `:root:root:root :is(.sec, ...) { background: none; border-block: 0; box-shadow: none }` nhắm vào khối "section" của Ngoại Ngữ
+   nhưng trùng tên class `.sec` (secondary) của nút Tin học → mọi `.th-btn.sec` mất viền trên/dưới + nền + bóng. Khôi phục ở đây (độ ưu tiên cao hơn), một nơi cho mọi nút phụ. */
+html:root:root:root .th-app .th-btn.sec { background: var(--b-bg); border-block-width: 1.5px; border-block-style: solid; border-block-color: var(--b-line); box-shadow: 0 2px 0 var(--b-depth); }
+html[data-theme="light"]:root:root:root .th-app .th-btn.sec { border-block-color: color-mix(in srgb, var(--ink) 38%, var(--line)); }
+html[data-theme="dark"]:root:root:root .th-app .th-btn.sec { box-shadow: 0 3px 0 var(--b-depth), inset 0 1px 0 color-mix(in srgb, var(--ink) 18%, transparent); }
+html:root:root:root .th-app :is(.tr, .pr) .th-btn.sec:disabled { background: var(--panel); border-block: 2px dashed color-mix(in srgb, var(--ink) 34%, var(--line)); box-shadow: none; }

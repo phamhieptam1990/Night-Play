@@ -1,0 +1,17 @@
+/* Màu XEN KẼ cho dãy thẻ/nút trong nội dung bài (thẻ việc, đáp án, mảnh lắp, linh kiện…): mỗi nút một VẠCH MÀU bên trái + icon cùng sắc (xanh dương, lá, cam, tím, hồng) để dễ phân biệt mà khung vẫn gọn (nền/viền trung tính).
+   Màu theo VỊ TRÍ, không mang ý nghĩa đúng/sai: trạng thái chọn/đúng/sai vẫn do accent/--ok/--warn lo.
+   Thẻ ghép nhóm khi thả vào nhóm thì đổi sang màu CỦA NHÓM (sắc bằng với viền nhóm) để thấy "thẻ này thuộc nhóm nào". Tối đa 5 sắc xoay vòng. */
+.th-app :is(.qp-grid .qp-opt, .fl-dock .fl-part, .as-dock .as-part):nth-child(5n+1) { --zh: var(--z-blue); }
+.th-app :is(.qp-grid .qp-opt, .fl-dock .fl-part, .as-dock .as-part):nth-child(5n+2) { --zh: var(--z-green); }
+.th-app :is(.qp-grid .qp-opt, .fl-dock .fl-part, .as-dock .as-part):nth-child(5n+3) { --zh: var(--z-amber); }
+.th-app :is(.qp-grid .qp-opt, .fl-dock .fl-part, .as-dock .as-part):nth-child(5n+4) { --zh: var(--z-violet); }
+.th-app :is(.qp-grid .qp-opt, .fl-dock .fl-part, .as-dock .as-part):nth-child(5n) { --zh: var(--z-rose); }
+.th-app :is(.sm-pool .sm-it, .qp-grid .qp-opt, .fl-dock .fl-part, .as-dock .as-part):not([aria-checked="true"], [aria-current="true"], :disabled, .lift, .bad, [class*="ok"], [class*="hot"], [class*="bad"]) {
+  border-inline-start: 5px solid var(--zh, var(--accent)); /* chỉ MỘT vạch màu bên trái, nền + viền giữ trung tính cho khung gọn */
+}
+.th-app :is(.sm-pool .sm-it, .fl-dock .fl-part, .as-dock .as-part) .sm-ic { color: color-mix(in srgb, var(--zh, var(--accent)) 85%, var(--ink)); }
+/* thẻ ghép nhóm: chỉ 2 sắc xen kẽ (tím / hồng), CỐ Ý khác sắc của các nhóm (xanh dương / lá / cam) để không bị hiểu nhầm "thẻ xanh thuộc nhóm xanh" */
+.th-app .sm-pool .sm-it:nth-child(odd) { --zh: var(--z-violet); }
+.th-app .sm-pool .sm-it:nth-child(even) { --zh: var(--z-rose); }
+/* thẻ đã thả vào nhóm: vạch màu của NHÓM */
+.th-app .sk .sm-in .sm-it.ok { border-inline-start: 5px solid var(--sk, var(--accent)); }

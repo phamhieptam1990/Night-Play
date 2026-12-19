@@ -50,20 +50,7 @@
       B = (p.bitsB != null ? p.bitsB : 108) & 255,
       bop = "AND",
       nib = 0;
-    var sel = h("select", {
-      class: "tt-sel",
-      "aria-label": "Chọn dạng xem",
-      on: {
-        change: function () {
-          view = sel.value;
-          guess = null;
-          draw();
-        },
-      },
-    });
-    views.forEach(function (v) {
-      sel.append(h("option", { value: v, text: LABEL[v] }));
-    });
+    var sel = T.select({ label: "Chọn dạng xem", cls: "tt-sel", items: views.map(function (v) { return { value: v, text: LABEL[v] }; }), value: view, onChange: function (v) { view = v; guess = null; draw(); } });
     var body = h("div", { class: "tt-body" });
     host.append(h("div", { class: "thw tt" }, views.length > 1 ? sel : null, body));
     function out() {
@@ -386,7 +373,7 @@
       ];
     }
     function draw() {
-      sel.value = view;
+      sel.set(view);
       if ((view === "table" || view === "bits") && op === "ANDNOT") op = ops[0];
       if (view === "region" && ops.indexOf(op) < 0 && op !== "ANDNOT") op = ops[0];
       var kids = view === "table" ? table() : view === "gate" ? gate() : view === "bits" ? bits() : view === "region" ? region() : circuit();
@@ -399,6 +386,7 @@
     draw();
     return {
       destroy: function () {
+        sel.destroy();
         host.textContent = "";
       },
     };

@@ -24,9 +24,9 @@
       inp = h("textarea", { class: "pr-ta pr-in-ta", rows: 1, wrap: "off", spellcheck: "false", autocapitalize: "off", autocorrect: "off", "aria-label": "Dữ liệu nhập, mỗi dòng cho một lần gọi input" }),
       inBox = h("label", { class: "thw-field pr-in" }, h("span", { text: "Dữ liệu nhập:" }), inp),
       info = h("div", { class: "thw-read tr-info", role: "status", "aria-live": "polite" }),
-      caption = h("caption", { class: "thw-lab", text: "Bảng biến" }),
-      tbody = h("tbody"),
-      table = h("table", { class: "tr-vars" }, caption, h("thead", null, h("tr", null, h("th", { scope: "col", text: "Tên" }), h("th", { scope: "col", text: "Giá trị" }), h("th", { scope: "col", text: "Kiểu" }))), tbody),
+      caption = h("div", { class: "thw-lab tr-vcap", text: "Bảng biến" }),
+      tbody = h("div", { class: "tr-vlist", role: "list" }),
+      table = h("div", { class: "tr-vars", role: "group", "aria-label": "Bảng biến" }, caption, tbody),
       out = h("pre", { class: "pr-out tr-out", role: "log", "aria-label": "Kết quả in ra đến bước này" }),
       errHost = h("div", { class: "pr-errhost" }),
       rstB = btn("reset", "Đặt lại", "sec tr-rst", reset),
@@ -47,7 +47,7 @@
         "div",
         { class: "pr-main tr-main" },
         h("div", { class: "pr-left" }, codeWrap, inBox, h("div", { class: "tr-top" }, info, editable ? editB : ""), h("div", { class: "thw-btns tr-btns" }, rstB, backB, stepB, playB)),
-        h("div", { class: "pr-right tr-state" }, h("div", { class: "tr-two" }, h("div", { class: "thw-box tr-tab" }, table), h("div", { class: "thw-box" }, h("div", { class: "thw-lab", text: "Kết quả" }), out, errHost))),
+        h("div", { class: "pr-right tr-state" }, h("div", { class: "tr-two" }, h("div", { class: "tr-tab" }, table), h("div", { class: "tr-term" }, h("div", { class: "tr-thead" }, h("i", { "aria-hidden": "true" }), h("i", { "aria-hidden": "true" }), h("i", { "aria-hidden": "true" }), h("span", { text: "Kết quả" })), out, errHost))),
       ),
     );
     host.append(root);
@@ -66,7 +66,7 @@
     function drawCode() {
       codeBox.textContent = "";
       src.split("\n").forEach(function (l, i) {
-        codeBox.append(h("div", { class: "tr-ln", role: "listitem", "data-n": i + 1 }, h("i", { class: "tr-no", text: String(i + 1) }), h("code", { text: l || " " })));
+        codeBox.append(h("div", { class: "tr-ln", role: "listitem", "data-n": i + 1 }, h("i", { class: "tr-no", text: String(i + 1) }), h("code", null, T.py.hl ? T.py.hl(l || " ") : (l || " "))));
       });
     }
     function last() {
@@ -99,10 +99,13 @@
       });
       table.setAttribute("data-main", e.scope === "main" ? "1" : "0");
       caption.textContent = e.scope === "main" ? "Bảng biến" : "Bảng biến · hàm " + e.scope;
-      if (!e.vars.length) tbody.append(h("tr", null, h("td", { colspan: 3, class: "tr-none", text: "Chưa có biến nào." })));
+      if (!e.vars.length) tbody.append(h("div", { class: "tr-none", text: "Chưa có biến nào." }));
       e.vars.forEach(function (v) {
         var tag = !(v[0] in pm) ? "mới" : pm[v[0]] !== v[1] ? "đổi" : "";
-        tbody.append(h("tr", { class: tag ? "chg" : "" }, h("th", { scope: "row", text: v[0] }), h("td", { text: v[1] }, tag ? h("em", { class: "tr-tag", text: tag }) : ""), h("td", { class: "tr-ty", text: v[2] })));
+        tbody.append(
+          h("div", { class: "tr-var" + (tag ? " chg" : ""), role: "listitem" }, h("span", { class: "tr-vn", text: v[0] }), h("span", { class: "tr-eq", "aria-hidden": "true", text: "=" }),
+            h("b", { class: "tr-vv", text: v[1] }), h("span", { class: "tr-vt", text: v[2] }), tag ? h("em", { class: "tr-tag", text: tag }) : ""),
+        );
       });
       out.textContent = res.out.slice(0, e.out);
       if (e.err) {

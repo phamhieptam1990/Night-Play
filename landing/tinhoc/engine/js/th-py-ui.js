@@ -35,7 +35,9 @@
         "aria-label": o.label || "Mã Python",
       }),
       gut = h("div", { class: "pr-gut", "aria-hidden": "true" }),
-      el = h("div", { class: "pr-ed" }, gut, ta),
+      hlIn = h("div"),
+      hl = h("pre", { class: "pr-hl", "aria-hidden": "true" }, hlIn),
+      el = h("div", { class: "pr-ed" }, gut, h("div", { class: "pr-wrap" }, hl, ta)),
       badLine = 0;
     ta.value = o.value || "";
     function count() {
@@ -47,7 +49,13 @@
       while (gut.children.length > n) gut.lastChild.remove();
       for (var i = 0; i < gut.children.length; i++) gut.children[i].className = i + 1 === badLine ? "bad" : "";
       gut.scrollTop = ta.scrollTop;
+      if (P.hl) {
+        hlIn.textContent = "";
+        ta.value.split("\n").forEach(function (l, i) { hlIn.append(P.hl(l)); hlIn.append(document.createTextNode("\n")); });
+        scrollSync();
+      }
     }
+    function scrollSync() { hlIn.style.transform = "translate(" + -ta.scrollLeft + "px," + -ta.scrollTop + "px)"; }
     ta.addEventListener("input", function () {
       badLine = 0;
       paint();
@@ -55,6 +63,7 @@
     });
     ta.addEventListener("scroll", function () {
       gut.scrollTop = ta.scrollTop;
+      scrollSync();
     });
     ta.addEventListener("keydown", function (e) {
       if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {

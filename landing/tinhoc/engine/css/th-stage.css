@@ -1,0 +1,70 @@
+/* Sân chơi TOÀN MÀN HÌNH trên điện thoại (<=600px, cỡ chữ 1–2): widget chiếm ~75% chiều cao.
+   Trên: [‹][nhiệm vụ 1–3 dòng][sách][gợi ý]. Giữa: widget tràn khung. Dưới (vùng ngón cái): [tab icon][♪][chú thích][chừa nút linh vật].
+   Câu của Bit là toast tự tắt nổi trên widget; thẻ chú thích là popover mở từ nút kính lúp. Cỡ chữ 3–4 giữ bố cục cuộn cũ (th-big.css). */
+html:root .th-app .th-infob, html:root .th-app .th-pop { display: none; }
+.th-app .th-fsb { margin-left: auto; }
+/* CHẾ ĐỘ TẬP TRUNG (mọi cỡ màn): dải trên 44px = nhiệm vụ + Thu nhỏ; widget phủ phần còn lại; ẩn nút linh vật */
+.th-fstrip { display: none; }
+html:root .th-app .th-play.th-focus .th-fstrip { display: flex; position: fixed; inset: 0 0 auto; height: 56px; z-index: 90; align-items: center; gap: 10px; padding: 0 10px 0 12px; box-sizing: border-box;
+  background: color-mix(in srgb, var(--panel) 92%, var(--accent)); border-bottom: 1px solid var(--line); box-shadow: 0 6px 18px -10px color-mix(in srgb, var(--accent) 55%, transparent); }
+html:root .th-app .th-play.th-focus .th-fstrip[hidden] { display: none; }
+.th-fbadge { flex: none; min-width: 38px; height: 28px; padding: 0 8px; box-sizing: border-box; display: grid; place-items: center; border-radius: 14px; background: var(--accent); color: var(--on-accent); font-size: 12.5px; font-weight: 900; letter-spacing: .02em; }
+.th-fbadge[hidden] { display: none; }
+.th-ftext { flex: 1 1 auto; min-width: 0; font-size: 14px; font-weight: 800; line-height: 1.25; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.th-fx-exit { all: unset; box-sizing: border-box; flex: none; width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; border-radius: 50%; color: var(--ink); background: color-mix(in srgb, var(--accent) 14%, var(--panel)); border: 2px solid var(--accent); }
+.th-fx-exit .th-lbl { display: none; }
+.th-fx-exit:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (min-width: 601px) { .th-fx-exit { width: auto; padding: 0 16px; gap: 8px; border-radius: 22px; grid-auto-flow: column; } .th-fx-exit .th-lbl { display: inline; font-size: 14px; font-weight: 800; } }
+html:root .th-app .th-play.th-focus .th-sbox, html:root .th-app .th-play.th-focus:not(.th-scroll) .th-sbox { position: fixed; inset: 56px 0 0 0; z-index: 91; margin: 0; grid-area: auto; width: auto; height: auto; max-width: none; border-radius: 0; border-width: 1px 0 0; padding: 8px; }
+html:root .th-app .th-play.th-focus .th-bubble { position: fixed; left: 8px; right: 8px; bottom: 10px; z-index: 95; }
+html[data-th-focus] #m-dict-btn, html[data-th-focus] .top.th-top { display: none; }
+@media (max-width: 600px) {
+  html:root:not([data-ng-fs="3"]):not([data-ng-fs="4"]) .th-app .th-play:not(.th-scroll) {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px 44px 52px;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    gap: 6px;
+    align-content: stretch;
+  }
+  html:root:not([data-ng-fs="3"]):not([data-ng-fs="4"]) .th-app .th-play:not(.th-scroll) :is(.th-phead, .th-mbar, .th-mbody, .th-foxline) { display: contents; }
+  html:root .th-app .th-play:not(.th-scroll) .th-phead .th-t2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  html:root .th-app .th-play:not(.th-scroll) .th-pips { display: none; }
+  html:root .th-app .th-play:not(.th-scroll) .th-back { grid-area: 1 / 1; width: 44px; height: 44px; }
+  html:root .th-app .th-play:not(.th-scroll) .th-mtext { grid-area: 1 / 2 / 2 / 4; align-self: center; min-width: 0; font-size: 13.5px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  html:root .th-app .th-play:not(.th-scroll) .th-learnb { grid-area: 1 / 4; width: 44px; height: 44px; }
+  html:root .th-app .th-play:not(.th-scroll) .th-phead > .th-hintb:not(.th-fsb) { grid-area: 1 / 5; width: 44px; height: 44px; justify-self: center; }
+  html:root .th-app .th-play:not(.th-scroll) .th-ask { grid-area: 2 / 1 / 3 / -1; }
+  html:root .th-app .th-play:not(.th-scroll) .th-sbox { grid-area: 3 / 1 / 4 / -1; margin-inline: -6px; padding: 6px; border-radius: 18px; }
+  html:root .th-app .th-play:not(.th-scroll) .th-tabs { grid-area: 4 / 1 / 5 / 3; min-width: 0; }
+  html:root .th-app .th-play:not(.th-scroll) .th-tabs .th-tab-ic .th-lbl { display: none; }
+  html:root .th-app .th-play:not(.th-scroll) .th-tabs .th-tab-ic { padding-inline: 4px; }
+  html:root .th-app .th-play:not(.th-scroll) .th-fsb { grid-area: 4 / 3; width: 44px; height: 44px; justify-self: center; margin: 0; }
+  html:root .th-app .th-play:not(.th-scroll) .th-infob { display: grid; grid-area: 4 / 4; width: 44px; height: 44px; }
+  html:root .th-app .th-play.th-focus .th-fsb, html:root .th-app .th-play.th-focus .th-infob { display: none; }
+  html:root .th-app .th-play:not(.th-scroll) .th-poptools .th-music { width: 44px; height: 44px; align-self: flex-start; }
+  /* nội dung widget căn giữa dọc trong vùng thao tác (màn dài không còn dồn lên đầu); widget cao hơn vùng thì vẫn cuộn từ đầu */
+  html:root .th-app .th-play:not(.th-scroll) .th-sbox { display: flex; flex-direction: column; }
+  html:root .th-app .th-play:not(.th-scroll) .th-sbox > .th-wbox:not([hidden]) { flex: 0 0 auto; width: 100%; margin-block: auto; }
+  /* hàng dưới ĐỀU NHAU: mọi nút (tab + ⛶ + ⋯) cùng tròn 44px, cùng khoảng cách 6px, cùng bóng; tab chọn = tô đặc + vòng sáng, KHÔNG to hơn/không bóng dày */
+  html:root .th-app .th-play:not(.th-scroll) .th-tabs.thw-row { display: flex; flex-wrap: nowrap; gap: 6px; justify-content: flex-start; overflow: visible; counter-reset: thtab; -webkit-mask-image: none; mask-image: none; padding: 0; }
+  html:root .th-app .th-play:not(.th-scroll) .th-tabs.thw-row .thw-tab { flex: none; width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 0 var(--b-depth, var(--line)); text-decoration: none; }
+  html:root .th-app .th-play:not(.th-scroll) .th-tabs.thw-row .thw-tab[aria-selected="true"] { box-shadow: 0 3px 0 var(--b-depth, var(--line)), 0 0 0 3px color-mix(in srgb, var(--zh, var(--accent)) 45%, transparent); }
+  html:root .th-app .th-play:not(.th-scroll) .th-tabs.thw-row .thw-tab::before { content: none; }
+  /* tab chỉ có chữ (không icon) → hiện số thứ tự; nhãn đầy đủ vẫn ở aria-label/title/nội dung */
+  html:root .th-app .th-play:not(.th-scroll) .th-tabs.thw-row .thw-tab:not(.th-tab-ic) { counter-increment: thtab; font-size: 0; line-height: 0; gap: 0; }
+  html:root .th-app .th-play:not(.th-scroll) .th-tabs.thw-row .thw-tab:not(.th-tab-ic)::after { content: counter(thtab); display: block; margin: 0; font-size: 16px; font-weight: 900; line-height: 1; }
+  html:root .th-app .th-play:not(.th-scroll) .th-tabs.thw-row.th-tabs-scroll { overflow-x: auto; padding: 4px 4px 6px; margin: -4px; }
+  html:root .th-app .th-play:not(.th-scroll) :is(.th-fsb, .th-infob) { box-shadow: 0 3px 0 var(--line); }
+  /* toast của Bit: nổi phía trên hàng dưới, tự tắt, không chặn thao tác */
+  html:root .th-app .th-play:not(.th-scroll) .th-bubble { position: absolute; left: 6px; right: 6px; bottom: 60px; z-index: 6; margin: 0; padding: 8px 12px; border-radius: 16px; font-size: 13.5px; line-height: 1.35; color: var(--ink);
+    background: color-mix(in srgb, var(--accent) 18%, var(--panel)); border: 1px solid var(--accent); pointer-events: none; opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .2s; }
+  html:root .th-app .th-play.th-say-on:not(.th-scroll) .th-bubble:not(:empty) { opacity: 1; transform: none; }
+  /* popover (nhạc + thẻ chú thích) trên hàng dưới */
+  html:root .th-app .th-play:not(.th-scroll) .th-pop { display: none; position: absolute; left: 6px; right: 6px; bottom: 60px; z-index: 7; padding: 8px; flex-direction: column; gap: 8px; background: var(--panel); border: 1px solid var(--accent); border-radius: 18px; }
+  html:root .th-app .th-play.th-info-open:not(.th-scroll) .th-pop { display: flex; }
+  html:root .th-app .th-play:not(.th-scroll) .th-pop > .th-infos { position: static; display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; min-height: 0; overflow: visible; }
+  html:root .th-app .th-play:not(.th-scroll) .th-pop .th-icard { flex: none; width: 100%; min-height: 44px; justify-content: flex-start; }
+  html:root .th-app .th-play:not(.th-scroll) .th-pop .th-icard .th-ibadge { display: inline-grid; }
+  html:root .th-app .th-play:not(.th-scroll) .th-pop .th-icard b { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) { .th-bubble { transition: none; } }

@@ -25,13 +25,7 @@
     inp.value = p.input || "";
     inp.rows = Math.max(1, Math.min(3, inp.value.split("\n").length));
     if (p.readonly) ed.ta.readOnly = true;
-    var sel = h("select", { class: "pr-sel", "aria-label": "Chọn ví dụ" });
-    ex.forEach(function (e, i) {
-      sel.append(h("option", { value: String(i), text: e.label || "Ví dụ " + (i + 1) }));
-    });
-    sel.addEventListener("change", function () {
-      pick(+sel.value);
-    });
+    var sel = T.select({ label: "Chọn ví dụ", cls: "pr-sel", items: ex.map(function (e, i) { return { value: String(i), text: e.label || "Ví dụ " + (i + 1) }; }), value: "0", onChange: function (v) { pick(+v); } });
     rstB.setAttribute("aria-label", "Đặt lại mã");
     root.append(
       h(
@@ -40,7 +34,7 @@
         h(
           "div",
           { class: "pr-left" },
-          h("div", { class: "thw-btns pr-top" }, ex.length > 1 ? sel : "", runB, rstB),
+          h("div", { class: "thw-btns pr-top" }, ex.length > 1 ? sel.el : "", runB, rstB),
           inBox,
           ed.el,
           p.readonly ? "" : P.ui.keys(ed),
@@ -51,7 +45,7 @@
     host.append(root);
     function pick(i) {
       cur = i;
-      sel.value = String(i);
+      sel.set(String(i));
       ed.set(ex[i].code);
       inp.value = ex[i].input || "";
       clear();
@@ -108,6 +102,7 @@
     window.addEventListener("resize", sync);
     return {
       destroy: function () {
+        sel.destroy();
         window.removeEventListener("resize", sync);
         host.textContent = "";
       },

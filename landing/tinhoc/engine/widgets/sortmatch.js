@@ -82,11 +82,14 @@
     });
     host.append(root);
     layout();
+    var ro = window.ResizeObserver ? new ResizeObserver(layout) : null;
+    if (ro) ro.observe(host);
     draw();
     function hash(s) { var n = 0; for (var i = 0; i < s.length; i++) n = (n * 31 + s.charCodeAt(i)) >>> 0; return n; }
     function layout() {
       root.setAttribute("data-big", fs() >= (skin ? 1.15 : 1.3) ? "1" : "0");
       root.setAttribute("data-narrow", host.clientWidth && host.clientWidth < 300 ? "1" : "0");
+      root.setAttribute("data-w", host.clientWidth >= 520 ? "wide" : "");   /* khung rộng: nhóm cạnh nhau + thẻ nhiều cột dù cỡ chữ lớn */
     }
     function pick(it) {
       if (it.done) return;
@@ -192,6 +195,7 @@
     return {
       destroy: function () {
         timers.forEach(clearTimeout);
+        if (ro) ro.disconnect();
         document.removeEventListener("pointermove", move);
         document.removeEventListener("pointerup", up);
         document.removeEventListener("pointercancel", up);

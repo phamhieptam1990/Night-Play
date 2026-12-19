@@ -388,3 +388,8 @@ html[data-theme="dark"] .th-app .ve-lyr[aria-checked="true"] .ve-sw {
     transition: none;
   }
 }
+/* ô thu nhỏ cả bức ảnh ở góc thẻ phóng (zoom): cùng một hình, khung sáng = vùng đang xem */
+.ve-zbox { position: relative; }
+.ve-mwrap { position: absolute; left: 6px; top: 6px; width: 40px; height: 40px; border-radius: 8px; overflow: hidden; border: 2px solid var(--ink); background: var(--panel); box-shadow: 0 2px 6px rgb(0 0 0 / .35); pointer-events: none; }
+.ve-mini { display: block; width: 100%; height: 100%; }
+.ve-mini-fr { stroke: var(--accent); transition: opacity .2s; }

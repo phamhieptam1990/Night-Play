@@ -33,12 +33,13 @@
 /* điện thoại: nội dung chữ là chính; hình là ô nhỏ cạnh tiêu đề */
 @media (max-width: 600px) {
   .th-learn { padding-bottom: 6px; gap: 6px; } .th-lr-nav { margin-right: 82px; }
-  .th-lr-card { display: grid; grid-template-columns: 150px minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: 10px; row-gap: 10px; align-content: start; overflow-y: auto; scrollbar-width: thin; }
-  .th-lr-pic { grid-column: 1; grid-row: 1; height: 108px; min-height: 0; }
+  /* điện thoại: MỘT cột — hình lớn trên cùng, tiêu đề ngay dưới hình, rồi ý chính + ví dụ (không xếp hình và tiêu đề cạnh nhau) */
+  .th-lr-card { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto auto; row-gap: 12px; align-content: start; align-content: safe center; overflow-y: auto; scrollbar-width: thin; }
+  .th-lr-pic { grid-column: 1; grid-row: 1; height: clamp(150px, 31vh, 300px); min-height: 0; }
   .th-lr-body { display: contents; }
-  .th-lr-t { grid-column: 2; grid-row: 1; align-self: center; font-size: 23px; }
-  .th-lr-x, .th-lr-ex { grid-column: 1 / -1; }
-  .th-lr-x { grid-row: 2; font-size: 20px; line-height: 1.45; } .th-lr-ex { grid-row: 3; font-size: 18px; }
+  .th-lr-t { grid-column: 1; grid-row: 2; font-size: 26px; text-align: center; }
+  .th-lr-x, .th-lr-ex { grid-column: 1; }
+  .th-lr-x { grid-row: 3; font-size: 19px; line-height: 1.45; } .th-lr-ex { grid-row: 4; font-size: 17px; }
 }
 /* iPad dọc / web hẹp: hình ≤ 40% chiều cao, chữ lớn, căn giữa dọc */
 @media (min-width: 601px) { .th-learn { padding: 12px 0 14px; gap: 10px; } .th-lr-top, .th-lr-nav { margin-inline: 16px; } .th-lr-card { padding-inline: 16px; gap: 14px; }

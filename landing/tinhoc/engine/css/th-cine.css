@@ -1,0 +1,40 @@
+/* Không khí "điện ảnh" cho sân chơi bài học (nền + khung kính). Chỉ token theme + màu vai trò (th-color.css); chỉ animate transform/opacity;
+   tắt chuyển động khi reduced-motion hoặc chế độ 3D = Giảm (html[data-th-fx="low"] nếu có). Không đụng bố cục (pseudo tuyệt đối, z-index âm). */
+/* 1) ánh sáng loang theo màu tab đang chọn (--tab-hue do th-color.css đặt), thở chậm (chỉ đổi opacity; vừa khít khung, KHÔNG tràn ra ngoài để khỏi gây cuộn ngang) */
+html:root .th-app .th-play::before {
+  content: ""; position: absolute; inset: 0; z-index: -2; border-radius: inherit; pointer-events: none;
+  background:
+    radial-gradient(38% 32% at 18% 14%, color-mix(in srgb, var(--tab-hue, var(--accent)) 34%, transparent), transparent 72%),
+    radial-gradient(34% 30% at 88% 28%, color-mix(in srgb, var(--z-violet, var(--accent)) 32%, transparent), transparent 72%),
+    radial-gradient(46% 34% at 58% 96%, color-mix(in srgb, var(--z-blue, var(--accent)) 30%, transparent), transparent 72%);
+  animation: th-cine-breathe 14s ease-in-out infinite alternate; will-change: opacity;
+}
+/* 2) tối viền (vignette) + hạt phim rất mờ để nền có chất liệu, không phẳng */
+html:root .th-app .th-play::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  background:
+    radial-gradient(125% 95% at 50% 38%, transparent 52%, color-mix(in srgb, var(--ink) 22%, transparent) 130%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-blend-mode: normal; opacity: 1;
+}
+html[data-theme="dark"]:root .th-app .th-play::after { background-size: auto, 140px 140px; opacity: .4; }
+html[data-theme="light"]:root .th-app .th-play::after { opacity: .22; }
+@keyframes th-cine-breathe { from { opacity: .72; } to { opacity: 1; } }
+/* 3) vùng thao tác = tấm kính mờ nổi trên nền (thấy ánh sáng phía sau), viền sáng phía trên như mép kính */
+html:root[data-theme] .th-app .th-play .th-sbox {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--panel) 66%, transparent), color-mix(in srgb, var(--panel) 84%, transparent));
+  -webkit-backdrop-filter: blur(14px) saturate(1.25); backdrop-filter: blur(14px) saturate(1.25);
+  border-color: color-mix(in srgb, var(--tab-hue, var(--accent)) 38%, var(--line));
+  box-shadow: 0 34px 60px -34px color-mix(in srgb, var(--tab-hue, var(--accent)) 70%, #000), inset 0 1px 0 color-mix(in srgb, #fff 22%, transparent);
+}
+/* 4) chữ nhiệm vụ như tiêu đề phim: bóng sáng nhẹ; nút có vệt bóng kính phía trên */
+html:root .th-app .th-play .th-mtext { text-shadow: 0 2px 14px color-mix(in srgb, var(--tab-hue, var(--accent)) 45%, transparent); }
+html[data-theme="dark"]:root .th-app .th-play :is(.th-back, .th-hintb, .th-fsb, .th-infob, .thw-tab) { background-image: linear-gradient(180deg, color-mix(in srgb, #fff 12%, transparent), transparent 58%); }
+/* 5) đổi tab: tấm kính quét một vệt sáng (class do th-play.js đặt tạm nếu có; mặc định không làm gì) */
+.th-sbox.th-sweep::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, #fff 20%, transparent) 50%, transparent 65%); transform: translateX(-100%); animation: th-cine-sweep .7s ease-out forwards; }
+@keyframes th-cine-sweep { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { html:root .th-app .th-play::before, .th-sbox.th-sweep::after { animation: none; } }
+html[data-th-fx="low"] .th-app .th-play::before { animation: none; }
+/* chế độ tập trung: nền đặc để không lộ khung bài phía sau */
+html:root .th-app .th-play.th-focus::before, html:root .th-app .th-play.th-focus::after { display: none; }
+html:root[data-theme] .th-app .th-play.th-focus .th-sbox { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
