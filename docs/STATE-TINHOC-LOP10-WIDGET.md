@@ -54,3 +54,18 @@ BẢN ĐỒ = HÀNH TRÌNH TRONG VŨ TRỤ: mỗi chủ đề = 1 hành tinh/thi
 ## Cập nhật tiếp
 - Đã commit: Đợt 2 (48df195f), icon tab + phóng widget màn rộng (588bc5a5), màu vai trò (ab1e3850), varroom b17,b18 (đợt 3B). Đang chạy: flow (b05,b16,b19,b20,b21), BẢN ĐỒ hệ mặt trời (dmap/).
 - Còn: Đợt 4 (story, cells skin, b04, b22–b34), Đợt L (learn cho b03,b04,b11–b14,b16,b19–b34 còn thiếu), widget phóng to cho wire/vecedit cần thử tay trên iPad, tô sắc --z-* cho widget mới (netsim/assemble...), cổng cuối + bump sw + push + deploy.
+
+## TRẠNG THÁI KHI HẾT QUOTA (đọc đầu tiên khi chạy lại; user: "bạn tự quyết, mình mệt rồi")
+Đã commit tới: cd626cae+ (đợt 2, icon tab, màu vai trò, varroom, nút loa=nhạc, header tự ẩn, tab cuộn ngang, từ khoá chỉ đổi màu, bỏ "Cài đặt khác").
+Agent có thể đang dở / đã xong nhưng chưa duyệt (kiểm `git status`, `git diff --stat`):
+- flow (b05,b16,b19,b20,b21): widgets/flow.js, th-w-flow.css, bài, learn b05/b16/b19/b20/b21; ảnh d3a/
+- BẢN ĐỒ hệ mặt trời (Lab + bàn chủ đề): th-lab*.js, th-map-*.js, th-map.css...; ảnh dmap/. Yêu cầu user đã gửi agent (a837e20aa1d0d9a66): hành tinh thật chân thật (texture, vành Sao Thổ, Mặt Trời corona), ZOOM/kéo/nút ±, XOAY góc nhìn quanh Mặt Trời + nghiêng + màn ngang, bàn chủ đề = hành tinh TO bên TRÁI + thẻ bài bên PHẢI (nhãn đủ chữ không cắt), bố trí lại cho cân đối, line/quỹ đạo rất mờ hoặc bỏ (không rối), nút loa → nhạc, 3 nút góc cùng họ giao diện, tên chủ đề to + tên hành tinh nhỏ, nền sáng dịu. Cần thêm tên tệp mới (js/th-map-*.js, css/th-map.css) vào scripts/ngoaingu/build-tinhoc.js nếu agent báo.
+- story (b04,b29,b30): widgets/story.js, th-w-story.css, learn b04/b29/b30; ảnh d4a/
+Khi chạy lại: nếu agent chết giữa chừng → giao lại Sonnet (SendMessage vào agentId cũ hoặc Agent mới, brief ngắn, đọc file đang dở). Duyệt ảnh, chạy check phạm vi sửa, commit từng phần.
+Việc còn lại sau đó (thứ tự): 
+1) Đợt 4 phần còn: skin `cells` (toa tàu/chuỗi hạt) + b22–b25; b26,b27,b28,b31,b32,b33,b34 (dữ liệu, dùng widget đã xây: varroom, flow, story...).
+2) Đợt L: bước Học (learn 4 thẻ + 4 hình) cho bài còn thiếu: b03,b11,b12,b13,b14,b16,b19–b28,b31–b34 (b01,b02,b06–b10,b15,b17,b18,b09 đã có; flow/story agent tự làm phần của họ).
+3) Tô sắc --z-* cho widget mới (netsim/assemble/...) nếu thấy đơn điệu; kiểm iPad thật cho wire/vecedit phóng to.
+4) Cổng cuối (check-tinhoc-config/lessons, contrast, fs-squeeze, mobile-layout, ảnh toàn lớp), bump sw.js, commit + push + deploy (user đã duyệt, không hỏi lại).
+5) Sau lớp 10: báo user; các lớp khác để user quyết.
+Giới hạn: ≤3 agent song song, output gọn, chỉ kiểm phạm vi sửa.
