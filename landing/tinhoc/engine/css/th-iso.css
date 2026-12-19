@@ -1,35 +1,46 @@
-/* Phòng Lab dạng cảnh isometric: bàn kính hình thoi (nền lưới lục giác) + 6 vật đặt lệch nhau, có bóng, vật có bài chờ phát sáng ở chân.
-   Chỉ khi cỡ chữ nhỏ/vừa (.th-iso, JS đặt theo --ng-fs < 1.15); cỡ chữ lớn thì trở lại lưới 2 cột (th-lab.css). */
-.th-slab { display: none; }
-.th-floor.th-iso { display: block; position: relative; overflow: hidden; }
-.th-iso .th-slab { display: block; position: absolute; left: 1%; right: 1%; top: 3%; bottom: 8%; pointer-events: none; z-index: 0;
-  filter: drop-shadow(0 7px 0 color-mix(in srgb, var(--accent) 55%, var(--line))) drop-shadow(0 12px 0 color-mix(in srgb, var(--accent) 32%, var(--line))) drop-shadow(0 16px 12px rgb(0 0 0 / 0.2)); }
-.th-iso .th-slab::before, .th-iso .th-slab::after { content: ""; position: absolute; inset: 0; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
-.th-iso .th-slab::before { background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 38%, var(--panel)), color-mix(in srgb, var(--accent) 16%, var(--panel))); }
-.th-iso .th-slab::after { background: var(--accent); opacity: 0.22; -webkit-mask: url(../img/hex.svg) center / 40px; mask: url(../img/hex.svg) center / 40px; }
-.th-iso .th-obj { position: absolute; width: 124px; min-height: 0; margin-left: -62px; left: calc(var(--x) * 1%); top: calc((100% - 90px) * var(--r)); padding: 0; gap: 1px;
-  background: none; border: 0; box-shadow: none; border-radius: 16px; -webkit-backdrop-filter: none; backdrop-filter: none; }
-.th-iso .th-lights i { width: 6px; height: 6px; }
-.th-iso .th-lights { gap: 2px; max-width: 100%; }
-.th-iso .th-obj .ob { flex: none; width: calc(62px * var(--th-obj-scale, 1)); height: calc(62px * var(--th-obj-scale, 1)); max-height: none; padding: 0; }
-.th-iso .th-obj .ob .ob-base { left: 6%; right: 6%; bottom: -4px; height: 14%; background: radial-gradient(closest-side, rgb(0 0 0 / 0.38), transparent); }
-.th-iso .th-oname { font-size: 12px; font-weight: 800; line-height: 1.15; text-align: center; padding: 1px 6px; border-radius: 8px; background: color-mix(in srgb, var(--panel) 82%, transparent); }
-.th-iso .th-obj:hover .ob img { filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.3)) brightness(1.06); }
-.th-iso .th-obj.has-open::after, .th-iso .th-obj.sg::after { inset: auto; left: 50%; top: 46px; width: 72px; height: 22px; margin-left: -36px; border: 0; border-radius: 50%;
-  background: radial-gradient(closest-side, var(--accent), transparent); }
-.th-iso .th-obj .ob img { transform: perspective(420px) rotateX(10deg) rotateY(-14deg); filter: drop-shadow(10px 8px 6px rgb(0 0 0 / 0.3)); transform-origin: 50% 100%; }
-.th-iso .th-obj .ob .ob-base { left: -2%; right: -18%; bottom: -6px; height: 16%; transform: skewX(-30deg); }
-.th-fx-full .th-iso .th-obj .ob img { animation-name: th-isofloat; }
-@keyframes th-isofloat { 50% { transform: perspective(420px) translateY(-5px) rotateX(10deg) rotateY(-4deg); } }
-.th-iso .th-obj.has-open::after, .th-iso .th-obj.sg::after { top: 60px; }
-/* chủ đề > 8 bài: chữ "3/16" + thanh nhỏ thay hàng chấm; dải "đã học" ở vùng dưới màn */
-.th-lprog { display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 800; color: var(--ink); }
+/* Nền vũ trụ + đường bay + Mặt Trời của bản đồ (Lab và bàn chủ đề). Tối: bầu trời sao + tinh vân neon. Sáng: bình minh pastel (không đen), sao nhạt. Chuyển động chỉ khi html.th-fx-full. */
+.th-mwrap { --orb: rgb(190 205 255 / 0.12); --fly: #8fdcff; --fly2: #ffd978; --st: 214 224 255; --neb: rgb(96 104 230 / 0.2); background:
+  radial-gradient(52% 58% at var(--nx, 50%) var(--ny, 50%), var(--neb), transparent 72%), linear-gradient(180deg, #0a1024 0%, #0f1733 55%, #151b3a 100%); }
+:root:not([data-theme="dark"]) .th-mwrap { --orb: color-mix(in srgb, var(--z-violet) 14%, transparent); --fly: var(--z-violet); --fly2: #b45a00; --st: 80 92 140; --neb: rgb(255 255 255 / 0.55); background:
+  radial-gradient(52% 58% at var(--nx, 50%) var(--ny, 50%), var(--neb), transparent 72%), linear-gradient(180deg, #d8e5f8 0%, #e7e6f6 58%, #f4ece4 100%); }
+.th-bsys.th-sw { --nx: 27%; --ny: 50%; } .th-bsys.th-sp { --nx: 25%; --ny: 12%; }
+.th-sky .st1 { r: 1.3px; } .th-sky .st2 { r: 0.9px; } .th-sky .st3 { r: 0.6px; }
+.th-sky { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.th-sky svg { display: block; }
+.th-sky circle { fill: rgb(var(--st)); }
+.th-sky .st1 { fill-opacity: 0.75; } .th-sky .st2 { fill-opacity: 0.5; } .th-sky .st3 { fill-opacity: 0.32; }
+:root:not([data-theme="dark"]) .th-sky .st1 { fill-opacity: 0.32; } :root:not([data-theme="dark"]) .th-sky .st2 { fill-opacity: 0.22; } :root:not([data-theme="dark"]) .th-sky .st3 { fill-opacity: 0.14; }
+.th-milky { position: absolute; left: -20%; right: -20%; top: 18%; height: 38%; transform: rotate(-24deg); background: linear-gradient(180deg, transparent, rgb(150 160 255 / 0.07) 35%, rgb(130 190 255 / 0.07) 60%, transparent); }
+:root:not([data-theme="dark"]) .th-milky { background: linear-gradient(180deg, transparent, rgb(255 255 255 / 0.3) 45%, transparent); }
+.th-shoot { position: absolute; width: 74px; height: 2px; left: 70%; top: 14%; border-radius: 2px; background: linear-gradient(90deg, transparent, #fff); opacity: 0; transform: rotate(32deg); }
+.th-shoot.s2 { left: 34%; top: 46%; } .th-shoot.s3 { left: 82%; top: 70%; }
+:root:not([data-theme="dark"]) .th-shoot { background: linear-gradient(90deg, transparent, var(--z-violet)); }
+.mr-orb { fill: none; stroke: var(--orb); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.mr-belt { display: none; }
+.mr-seg { fill: none; stroke: var(--fly); stroke-opacity: 0.42; stroke-width: 1.5; stroke-dasharray: 1 8; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.mr-seg.lit { stroke: var(--fly2); stroke-opacity: 0.75; stroke-dasharray: none; stroke-width: 2; }
+.th-sunart { position: absolute; left: 0; top: 0; display: block; transform: translate(-50%, -50%); }
+.th-sunart svg { display: block; width: 100%; height: 100%; }
+.sun-rays { transform-origin: 100px 100px; }
+.pl-halo { opacity: 0.16; } .th-pl.is-cur .pl-halo, .th-pl.sg .pl-halo, .th-pl.is-done .pl-halo { opacity: 0.5; }
+.pl-lit { transform-origin: 60px 60px; transform: rotate(var(--la, 0deg)); }
+.pl-moon { display: none; transform-origin: 60px 60px; } .is-done .pl-moon { display: block; }
+.sys-nm, .pl-chip { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.th-open .pl-halo { opacity: 0.3; }
+@keyframes th-tw { 50% { opacity: 0.25; } }
+@keyframes th-orbit { to { transform: rotate(360deg); } }
+@keyframes th-shot { 0% { opacity: 0; translate: 0 0; } 4% { opacity: 1; } 14% { opacity: 0; translate: -150px 94px; } 100% { opacity: 0; translate: -150px 94px; } }
+@keyframes th-dashf { to { stroke-dashoffset: -22; } }
+@keyframes th-bob { 50% { translate: 0 -3px; } }
+.th-fx-full .th-sky .tw { animation: th-tw 3.6s ease-in-out infinite; }
+.th-fx-full .th-shoot { animation: th-shot 9s linear infinite; } .th-fx-full .th-shoot.s2 { animation-delay: -3s; } .th-fx-full .th-shoot.s3 { animation-delay: -6s; }
+.th-fx-full .sun-rays { animation: th-orbit 80s linear infinite; }
+.th-fx-full .is-done .pl-moon { animation: th-orbit 7s linear infinite; }
+.th-fx-full .th-bit { animation: th-bob 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .th-sky .tw, .th-shoot, .mr-seg, .sun-rays, .pl-moon, .th-bit { animation: none !important; } }
 .th-lbar { display: block; width: 44px; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--accent) 22%, var(--panel)); border: 1px solid var(--line); box-sizing: content-box; overflow: hidden; }
 .th-lbar i { display: block; height: 100%; background: var(--accent); }
 .th-lstrip { position: absolute; left: 0; right: 64px; top: calc(100% + 6px); z-index: 2; min-height: 58px; padding: 6px 12px; border-radius: 16px; display: flex; flex-direction: column; justify-content: center; gap: 3px; }
 .th-lstrip .th-sub { margin: 0; font-size: 12.5px; line-height: 1.25; }
 @media (max-width: 600px) { .th-app .th-lab .th-lstrip, .th-app .th-lab .th-lstrip.th-big { position: static; flex: none; margin-right: 64px; min-height: 52px; } }   /* khung kéo sát đáy: dải tiến độ nằm TRONG lab, chừa 64px bên phải cho nút linh vật */
 .th-lrow { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 800; } .th-lrow .th-lbar { flex: 1 1 auto; height: 8px; }
-/* từ 6 chủ đề trở lên: không phóng vật theo hồ sơ tuổi (tránh đè nhau) */
-.th-floor.th-many { --th-obj-scale: 1; }
-.th-iso.th-wide .th-obj { width: 104px; margin-left: -52px; }

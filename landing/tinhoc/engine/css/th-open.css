@@ -16,7 +16,7 @@
 .th-ocard .th-t2 { font-size: 22px; } .th-ocard .th-t2 span { display: block; } .th-ocard .th-sub { display: none; }
 .th-ocard .th-btn { align-self: stretch; }
 .th-oback { position: absolute; left: 8px; top: 8px; z-index: 3; }
-.th-split { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 3; width: auto; height: 44px; margin: 0; accent-color: var(--accent); cursor: ew-resize; }
+.th-split { position: absolute; left: 12px; right: 72px; bottom: 12px; z-index: 3; width: auto; height: 44px; margin: 0; accent-color: var(--accent); cursor: ew-resize; }
 :root:is([data-ng-fs="3"], [data-ng-fs="4"]) .th-ocap span, :root:is([data-ng-fs="3"], [data-ng-fs="4"]) .th-ocard .th-sub { display: none; }
 :root:is([data-ng-fs="3"], [data-ng-fs="4"]) :is(.th-ocap, .th-oimg), .th-big :is(.th-ocap, .th-oimg, .th-sub) { display: none; }
 .th-big .th-ocard { top: 56px; transform: translateX(-50%); max-height: calc(100% - 130px); }

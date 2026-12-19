@@ -30,7 +30,7 @@ fs1-4 x sáng/tối x 375x553/390x664: `check-fs-squeeze` (Lab, #t1, #t4, #b01, 
 
 ## 5. Âm thanh + cảnh Lab + thẻ huy hiệu (vòng 3)
 - `js/th-sfx.js`: `T.sfx(kind)` tap/ok/no/flip/whoosh/tick/unlock (WebAudio, gain <= 0.2, throttle 40ms, im khi tab ẩn / `ng-rp-mute` / `th-sfx`=0). Nghe chung mọi nút/ô/tab/thanh kéo trong #thApp qua uỷ quyền sự kiện; nút ♪ cạnh nút 3D ở Lab.
-- Lab: cảnh isometric (`css/th-iso.css`): bàn kính hình thoi + 6 vật vị trí lệch (`POS_BY_N` trong engine/js/th-lab-pos.js, theo số chủ đề của lớp). Cỡ chữ lớn (--ng-fs >= 1.15) hoặc khung hẹp < 300px thì trở lại lưới 2 cột.
+- Lab = BẢN ĐỒ HỆ MẶT TRỜI (`css/th-lab.css` + `th-iso.css`; hình `js/th-objects.js`, hình học `th-lab-pos.js`, zoom/xoay `th-map-zoom.js`): mỗi chủ đề là một hành tinh thật theo thứ tự từ Mặt Trời (Thủy…Hải Vương, SVG tự vẽ, sáng theo hướng Mặt Trời), đường bay mảnh mờ, Bit đứng ở hành tinh đang học, xong thì có sao + vệ tinh sáng. Phone: đường chữ S dọc; web/iPad (khung ≥560px) hoặc khi bấm nút xoay: quỹ đạo elip quanh Mặt Trời (kéo nền để xoay/nghiêng, chụm/cuộn để phóng 1–4×). Cỡ chữ lớn: danh sách dọc. Bàn chủ đề: hành tinh to bên trái, thẻ bài (mặt trăng + số + tên đủ chữ + trạng thái) cột phải cuộn riêng; phone: hành tinh thành dải trên cùng.
 - Thẻ huy hiệu: `js/th-infos.js`, dữ liệu `tabs[i].info = [{t, x, sel}]` (<= 3 thẻ, tiêu đề <= 8 chữ); ẩn khi --ng-fs >= 1.3.
 
 ## 6. Quy tắc: bố cục bị nén thì ĐỔI bố cục (chủ site, 2026-12-18)

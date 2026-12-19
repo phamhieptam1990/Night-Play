@@ -5,7 +5,7 @@ Không sửa tay `index.html`: sinh bằng `node scripts/ngoaingu/build-tinhoc.j
 
 ## Cấu trúc
 `landing/tinhoc/engine/` DÙNG CHUNG: `css/` (th-base, th-lab, th-play, th-fx, th-gate, th-age-*, th-w-*), `js/` (core, data, progress, fx, objects, lab-pos, lab, play, app, age, gate, persona, voice, icons sinh tự động), `widgets/<tên>.js`, `img/` (NOTICE.md, fluent/, tabler/). Dữ liệu từng lớp `lop-N/`: `config.js` (mục lục, READY, widgets, mascot từng chủ đề; mẫu docs/tinhoc-notes/_template-config.js), `intro.js` (màn mở đầu chủ đề), `lessons/bNN.js`, `img/hero/`.
-Ba lớp trong một khung: **Lab** (6 vật thể = 6 chủ đề) → **bàn chủ đề** (`#tN`: các bài là bộ phận quanh vật, chạm là vào) → **sân chơi** (`#bNN`). Chuyển cảnh bằng zoom từ vật vừa chạm (tôn trọng reduced-motion).
+Ba lớp trong một khung: **Lab = bản đồ hệ Mặt Trời** (mỗi chủ đề = một hành tinh thật, số chủ đề N bất kỳ 1..8) → **bàn chủ đề** (`#tN`: hành tinh to + thẻ bài, chạm thẻ là vào) → **sân chơi** (`#bNN`). Chuyển cảnh bằng zoom từ vật vừa chạm (tôn trọng reduced-motion).
 Trạng thái = ánh sáng + hình: sắp có (nét đứt) / đang chờ (nhấp sáng) / xong (đặc + ✓), không chỉ màu. Bộ chọn 6 bạn: khóa `th-persona`, danh sách ở `landing/ngoaingu/js/th-personas.js` (chỉ bạn có `svg` hiện trong menu "Tôi").
 
 ## Thêm một bài mới (3 việc)
