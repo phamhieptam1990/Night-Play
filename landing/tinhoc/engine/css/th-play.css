@@ -344,3 +344,16 @@
   text-decoration: underline 2px;
   text-underline-offset: 4px;
 }
+
+/* cỡ chữ lớn (idx 3–4 ≈ 1.3–1.5×, khung hiệu dụng chỉ ~250px): bỏ tiêu đề lặp lại (đã có trong nhiệm vụ) để nhường chỗ cho widget; tiêu đề vẫn đọc được bằng màn hình đọc (aria) */
+:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .th-phead .th-t2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .th-phead {
+  justify-content: space-between;
+}
