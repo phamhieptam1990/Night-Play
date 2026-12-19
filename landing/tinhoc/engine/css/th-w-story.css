@@ -1,1 +1,51 @@
-/* CSS widget story (th-w-story): trống ở đợt 0, đợt sau điền. Dùng token theme (--accent --ink --panel --line), không màu cứng. */
+/* CSS widget story (th-w-story): cảnh lớn (lớp SVG chồng) + bong bóng thoại + lựa chọn thẻ to. Tiền tố sy-. Chỉ token theme và --z-* (sắc vai trò), không hex.
+   Chiều cao cảnh --sy-h co theo cỡ chữ (--ng-fs) để chữ không bị nén; chọn đúng/sai luôn có icon + viền khác nhau, không chỉ màu. */
+.sy { --sy-h: max(84px, calc(106px - (var(--ng-fs, 1) - 1) * 40px)); --sy-hue: var(--zh, var(--z-violet)); gap: 6px; max-width: 600px; margin: 0 auto; width: 100%; padding: 0 3px; box-sizing: border-box; }
+.sy-bar { position: absolute; z-index: 2; inset: 5px 5px auto 5px; display: flex; align-items: center; justify-content: space-between; gap: 6px; pointer-events: none; }
+.sy-meter, .sy-count { display: inline-flex; align-items: center; gap: 5px; min-width: 0; padding: 1px 7px; border-radius: 999px; background: color-mix(in srgb, var(--panel) 88%, transparent); border: 1.5px solid var(--line); }
+.sy-mlab { font-size: 12.5px; font-weight: 800; color: var(--muted); }
+.sy-pips { display: inline-flex; gap: 2px; }
+.sy-pip { color: var(--z-rose); transition: transform 0.25s; }
+.sy-pip.off { color: var(--muted); opacity: 0.7; }
+.sy-pip.lose { animation: sy-shake 0.4s; }
+.sy-count { margin-left: auto; font-size: 12px; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+/* ---------- cảnh ---------- */
+.sy-stage { position: relative; width: min(100%, calc(var(--sy-h) * 2.1333)); aspect-ratio: 320 / 150; margin: 0 auto; border-radius: var(--b-r, 14px); overflow: hidden;
+  border: 2px solid color-mix(in srgb, var(--sy-hue) 55%, var(--line)); box-shadow: 0 3px 0 color-mix(in srgb, var(--sy-hue) 35%, var(--line)); background: var(--panel); flex: none; }
+.sy-ly { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.3s; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.sy-ly.bg, .sy-ly.on { opacity: 1; }
+.sy-ly.hop { animation: sy-hop 0.45s ease-out; }
+.sy.won .sy-stage { box-shadow: 0 0 0 3px color-mix(in srgb, var(--z-green) 70%, transparent), 0 3px 0 color-mix(in srgb, var(--z-green) 50%, var(--line)); }
+.sy.lost .sy-stage { filter: saturate(0.55); }
+/* ---------- bong bóng thoại ---------- */
+.sy-bubble { position: relative; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 5px 6px 5px 12px; border-radius: 16px; background: var(--panel);
+  border: 2px solid color-mix(in srgb, var(--sy-hue) 55%, var(--line)); margin-top: 10px; }
+.sy-bubble::before { content: ""; position: absolute; top: -9px; left: 72%; width: 14px; height: 14px; background: var(--panel); transform: rotate(45deg);
+  border-left: 2px solid color-mix(in srgb, var(--sy-hue) 55%, var(--line)); border-top: 2px solid color-mix(in srgb, var(--sy-hue) 55%, var(--line)); border-radius: 3px 0 0 0; }
+.sy-bubble.ok { border-color: var(--z-green); background: color-mix(in srgb, var(--z-green) 10%, var(--panel)); }
+.sy-bubble.bad { border-style: dashed; border-color: var(--z-rose); background: color-mix(in srgb, var(--z-rose) 9%, var(--panel)); }
+.sy-bubble.ok::before, .sy-bubble.bad::before { background: inherit; border-color: inherit; border-style: inherit; }
+.sy-bq { flex: 1 1 0; min-width: 0; }
+.sy-who { position: absolute; top: -10px; left: 12px; z-index: 1; padding: 0 8px; border-radius: 999px; background: var(--panel); border: 1.5px solid color-mix(in srgb, var(--sy-hue) 55%, var(--line)); font-size: 11.5px; font-weight: 900; line-height: 18px; letter-spacing: 0.03em; color: var(--sy-hue); text-transform: uppercase; }
+.sy-who[hidden] { display: none; }
+.sy-text { font-size: 14.5px; font-weight: 700; line-height: 1.3; color: var(--ink); overflow-wrap: anywhere; }
+.sy-bubble.ok .sy-text, .sy-bubble.bad .sy-text { font-weight: 600; }
+.sy-act { flex: none; display: inline-flex; }
+.sy-act:empty { display: none; }
+.sy-btn { min-height: var(--th-tap, 44px); min-width: var(--th-tap, 44px); }
+/* ---------- lựa chọn ---------- */
+.sy-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 6px; }
+.sy-choices[hidden] { display: none; }
+.sy-ch { position: relative; flex-direction: column; min-height: 46px; padding: 5px 9px; font-size: 14px; line-height: 1.25; }
+.sy-ct { min-width: 0; overflow-wrap: anywhere; }
+.sy-ct .th-kw { white-space: normal; }
+.sy-cm { position: absolute; top: 3px; right: 3px; display: inline-flex; }
+.sy-cm:empty { display: none; }
+.sy-ch.ok { border: 2.5px solid var(--z-green); background: color-mix(in srgb, var(--z-green) 18%, var(--panel)); color: var(--ink); }
+.sy-ch.ok .sy-cm { color: var(--z-green); }
+.sy-ch.bad { border: 2.5px dashed var(--z-rose); background: color-mix(in srgb, var(--z-rose) 12%, var(--panel)); color: var(--ink); opacity: 1; text-decoration: line-through; text-decoration-thickness: 1.5px; animation: sy-shake 0.35s; }
+.sy-ch.bad .sy-cm { color: var(--z-rose); }
+@keyframes sy-hop { 0% { transform: translateY(0); } 35% { transform: translateY(-7px); } 70% { transform: translateY(1px); } 100% { transform: translateY(0); } }
+@keyframes sy-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@media (min-width: 700px) { .sy { --sy-h: 250px; max-width: 700px; gap: 10px; } .sy-text { font-size: 18px; } .sy-who { font-size: 13px; } .sy-ch { font-size: 16px; min-height: 60px; } .sy-choices { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .sy-ly { transition: none; } .sy-ly.hop, .sy-pip.lose, .sy-ch.bad { animation: none; } }

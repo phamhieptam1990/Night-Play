@@ -9,33 +9,66 @@ TH.defineLesson("b29", {
   hero: "/tinhoc/lop-10/img/hero/b29.webp",
   title: "Nhận biết lỗi chương trình",
   fox: "Phân loại lỗi rồi thử gây lỗi cho chương trình nào!",
+  learn: [
+    { img: "/tinhoc/lop-10/img/learn/b29-1.svg", alt: "Ba hộp: cú pháp, ngoại lệ, logic", t: "**Ba loại** lỗi", x: "Lỗi **cú pháp**, lỗi **ngoại lệ** và lỗi **logic**. Mỗi loại lộ ra ở một thời điểm khác nhau.", ex: "Máy báo lỗi khác với kết quả sai." },
+    { img: "/tinhoc/lop-10/img/learn/b29-2.svg", alt: "Dòng print thiếu ngoặc đóng", t: "Lỗi **cú pháp**", x: "Viết sai quy tắc của ngôn ngữ nên máy **không hiểu** và dừng trước khi chạy.", ex: "print(\"abc\" thiếu dấu )." },
+    { img: "/tinhoc/lop-10/img/learn/b29-3.svg", alt: "Đường chạy bị cắt giữa chừng vì chia cho 0", t: "Lỗi **ngoại lệ**", x: "Chương trình đã chạy nhưng gặp việc không làm được, nên **dừng giữa chừng** và báo mã lỗi.", ex: "10 / 0 báo ZeroDivisionError." },
+    { img: "/tinhoc/lop-10/img/learn/b29-4.svg", alt: "Chạy hết nhưng kết quả ra 3 thay vì 6", t: "Lỗi **logic**", x: "Chạy hết, không báo lỗi nhưng **kết quả sai** vì ý tưởng hay công thức sai.", ex: "range(3) cho tổng 3, không phải 6." },
+  ],
   tabs: [
     {
-      name: "sortmatch",
-      label: "Loại lỗi",
+      name: "story",
+      label: "Thám tử",
+      icon: "search",
       info: [
-        { t: "Ba nhóm", x: "Cú pháp: dừng trước khi chạy. Ngoại lệ: dừng khi chạy. Logic: chạy xong nhưng sai.", sel: ".sm-bins" },
-        { t: "Thẻ", x: "Chạm thẻ rồi chạm nhóm em đoán.", sel: ".sm-pool" },
+        { t: "Cảnh", x: "Tờ giấy trên bàn là **chương trình** gặp sự cố.", sel: ".sy-stage" },
+        { t: "Chọn", x: "Chạm một thẻ để kết luận **loại lỗi**.", sel: ".sy-choices" },
+        { t: "Uy tín", x: "Mỗi lần kết luận sai mất một tim.", sel: ".sy-meter" },
       ],
       params: {
-        bins: [
-          { id: "s", label: "Cú pháp" },
-          { id: "e", label: "Ngoại lệ" },
-          { id: "l", label: "Logic" },
-        ],
-        items: [
-          { id: "e1", label: "print(\"abc\"", bin: "s" },
-          { id: "e2", label: "10 / 0", bin: "e" },
-          { id: "e3", label: "1+2+3 ra 3", bin: "l" },
-          { id: "e4", label: "x = = 3", bin: "s" },
-          { id: "e5", label: "[1, 2][2]", bin: "e" },
-          { id: "e6", label: "Chu vi sai", bin: "l" },
+        scene: "detective",
+        meter: { label: "Uy tín", max: 3, loseTo: "lose" },
+        beats: [
+          { who: "Bit thám tử", mood: "think", show: ["glow"], say: "Mỗi **vụ án** là một chương trình gặp sự cố. Em kết luận đúng **loại lỗi** nhé!" },
+          {
+            who: "Vụ 1", mood: "think", show: ["p-syn"],
+            say: "Bấm Chạy là máy **từ chối ngay**, chưa chạy nổi dòng nào. Lỗi gì đây?",
+            choices: [
+              { t: "Lỗi **cú pháp**", ok: true, show: ["stamp-ok"], why: "Đúng! Thiếu dấu ) nên máy không hiểu, dừng **trước khi chạy**." },
+              { t: "Lỗi **ngoại lệ**", show: ["stamp-bad"], hide: ["stamp-ok"], why: "Ngoại lệ chỉ xảy ra khi đã chạy. Ở đây chưa chạy được dòng nào." },
+              { t: "Lỗi **logic**", show: ["stamp-bad"], why: "Lỗi logic thì chương trình vẫn chạy được. Em thử lại nhé." },
+            ],
+          },
+          {
+            who: "Vụ 2", mood: "think", hide: ["p-syn", "stamp-ok", "stamp-bad"], show: ["p-run"],
+            say: "Chương trình **chạy một lúc rồi dừng**, báo ZeroDivisionError. Lỗi gì đây?",
+            choices: [
+              { t: "Lỗi **cú pháp**", show: ["stamp-bad"], why: "Viết đúng quy tắc, máy vẫn chạy được. Em thử lại nhé." },
+              { t: "Lỗi **ngoại lệ**", ok: true, show: ["stamp-ok"], hide: ["stamp-bad"], why: "Đúng! Chạy tới phép chia cho 0 thì **dừng giữa chừng**." },
+              { t: "Lỗi **logic**", show: ["stamp-bad"], why: "Lỗi logic thì không báo lỗi và không dừng. Em thử lại nhé." },
+            ],
+          },
+          {
+            who: "Vụ 3", mood: "think", hide: ["p-run", "stamp-ok", "stamp-bad"], show: ["p-log"],
+            say: "Chạy hết, **không báo gì**, nhưng 1+2+3 ra 3. Lỗi gì?",
+            choices: [
+              { t: "Lỗi **ngoại lệ**", show: ["stamp-bad"], why: "Không có thông báo lỗi nào cả, nên không phải ngoại lệ." },
+              { t: "Lỗi **cú pháp**", show: ["stamp-bad"], why: "Máy đã chạy xong, nên viết đúng quy tắc. Em thử lại nhé." },
+              { t: "Lỗi **logic**", ok: true, show: ["stamp-ok"], hide: ["stamp-bad"], why: "Đúng! Chạy hết mà **kết quả sai**, nên mới khó phát hiện." },
+            ],
+          },
+          {
+            id: "win", end: "win", mood: "happy", hide: ["p-log", "stamp-ok", "stamp-bad"], who: "Bit thám tử",
+            say: "Phá xong 3 vụ! **Cú pháp** dừng trước chạy, **ngoại lệ** dừng giữa chừng, **logic** sai kết quả.",
+          },
+          { id: "lose", end: "lose", mood: "sad", hide: ["p-syn", "p-run", "p-log", "stamp-ok"], who: "Bit thám tử", say: "Hết **uy tín** rồi. Đọc lại ba loại lỗi rồi phá án lại nhé!" },
         ],
       },
     },
     {
       name: "reveal",
       label: "Mã lỗi",
+      icon: "bug",
       info: [
         { t: "Các thẻ", x: "Mỗi thẻ là một mã lỗi ngoại lệ hay gặp.", sel: ".rv-list" },
         { t: "Chi tiết", x: "Chạm thẻ để xem nghĩa và ví dụ.", sel: ".rv-det" },
@@ -55,6 +88,7 @@ TH.defineLesson("b29", {
     {
       name: "pyrun",
       label: "Thử lỗi",
+      icon: "code",
       info: [
         { t: "Ví dụ", x: "Chọn ví dụ ở ô chọn rồi bấm Chạy.", sel: ".pr-sel" },
         { t: "Nhập", x: "Cùng một chương trình, dữ liệu nhập khác sẽ báo lỗi khác.", sel: ".pr-in" },
@@ -77,18 +111,18 @@ TH.defineLesson("b29", {
   missions: [
     {
       tab: 0,
-      text: "Xếp 3 thẻ vào đúng nhóm",
-      hint: "Cú pháp: viết sai quy tắc. Logic: chạy được nhưng kết quả sai.",
-      when: { type: "value", v: 3 },
-      say: "Em phân loại đúng rồi!",
-      card: { title: "Ba loại lỗi", text: "Lỗi cú pháp dừng ngay trước khi chạy. Lỗi ngoại lệ làm chương trình dừng giữa chừng. Lỗi logic chạy hết nhưng kết quả sai." },
+      text: "Phá **vụ án** đầu: chọn đúng loại lỗi",
+      hint: "Máy từ chối chạy ngay: lỗi thuộc nhóm nào?",
+      when: { type: "choice", ok: true },
+      say: "Thiếu dấu ) là lỗi cú pháp!",
+      card: { title: "Ba loại lỗi", text: "**Cú pháp**: dừng trước khi chạy. **Ngoại lệ**: dừng giữa chừng. **Logic**: chạy hết nhưng sai." },
     },
     {
       tab: 0,
-      text: "Xếp nốt các thẻ còn lại",
-      hint: "Chia cho 0 và chỉ số vượt phạm vi là lỗi khi chạy.",
-      when: { type: "done" },
-      say: "Sáu lỗi đã vào đúng nhóm!",
+      text: "Phá hết **3 vụ án** khi còn uy tín",
+      hint: "Chia cho 0 là ngoại lệ, kết quả sai mà không báo gì là logic.",
+      when: { type: "done", ending: "win" },
+      say: "Em là thám tử lỗi giỏi quá!",
     },
     {
       tab: 1,
