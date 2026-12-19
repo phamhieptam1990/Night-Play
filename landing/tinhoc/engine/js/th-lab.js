@@ -178,11 +178,12 @@
     return el;
   }
   var MOON = { done: ["#fff3b8", "#d9961c"], open: ["#f1f4fb", "#6d7896"], lock: ["#9aa1b5", "#3f455a"] };
-  function moonArt(st, i) {
+  function moonArt(st, i, n) {
     var c = MOON[st], el = h("span", { class: "sat-moon", "aria-hidden": "true" }), id = "m" + i + st;
     el.innerHTML = '<svg viewBox="0 0 40 40" focusable="false"><defs><radialGradient id="' + id + '" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="' + c[0] + '"/><stop offset="1" stop-color="' + c[1] + '"/></radialGradient>' +
       '<radialGradient id="' + id + 's" cx=".3" cy=".25" r=".9"><stop offset=".5" stop-color="#050816" stop-opacity="0"/><stop offset="1" stop-color="#050816" stop-opacity=".55"/></radialGradient></defs>' +
       '<circle cx="20" cy="20" r="17" fill="url(#' + id + ')"/><g fill="#000" fill-opacity=".16"><circle cx="14" cy="24" r="4"/><circle cx="26" cy="15" r="3"/><circle cx="25" cy="27" r="2.200"/></g><circle cx="20" cy="20" r="17" fill="url(#' + id + 's)"/></svg>';
+    if (n) el.append(h("span", { class: "sat-n", text: n }));
     return el;
   }
   function buildBench(tp, o) {
@@ -196,11 +197,11 @@
         class: "th-sat pt-" + st, type: "button",
         "aria-label": name + ", " + STT[st] + (st === "done" ? ", " + (T.progress.get(T.lid(l.n)).stars || 0) + " sao" : ""),
         on: { click: function () { if (st === "lock") T.fx.shake(b); else o.onLesson(l.n, b); } },
-      }, moonArt(st, i), h("span", { class: "sat-n", text: l.n }), h("span", { class: "sat-tx" }, h("span", { class: "sat-t", text: l.t }), h("span", { class: "sat-s", text: STT[st] })));
+      }, moonArt(st, i, l.n), h("span", { class: "sat-tx" }, h("span", { class: "sat-t", text: l.t }), h("span", { class: "sat-s", text: "Bài " + l.n + " · " + STT[st] })), h("span", { class: "sat-cta", text: st === "done" ? "Xem lại" : st === "open" ? "Bắt đầu" : "Sắp có" }));
       if (st === "done") { var sr = h("i", { class: "sat-star", "aria-hidden": "true" }); sr.innerHTML = NS; b.append(sr); }
       sats.push(b);
     });
-    var head = h("div", { class: "th-schead" }, h("h2", { class: "th-btitle", text: tp.t }), h("div", { class: "th-lrow" }, h("b", { text: dn + "/" + N + " bài" }), h("span", { class: "th-lbar" }, h("i", { style: { width: Math.round((100 * dn) / N) + "%" } })), h("span", { class: "sys-pn", text: P.name })));
+    var head = h("div", { class: "th-schead" }, h("h2", { class: "th-btitle", text: tp.t }), h("div", { class: "th-lrow" }, h("b", { text: dn + "/" + N + " bài" }), h("span", { class: "th-lbar" }, h("i", { style: { width: Math.round((100 * dn) / N) + "%" } })), h("span", { class: "sys-pn", text: P.name + " · " + N + " bài · khoảng " + N * 10 + " phút" })));
     var col = h("div", { class: "th-scol" }, head, sats);
     var back = h("button", { class: "th-back th-bback", type: "button", "aria-label": "Về bản đồ vũ trụ", on: { click: o.onBack } }, T.icon("back", 22)), mus = musicBtn();
     mus.classList.add("th-bmus");
@@ -210,14 +211,10 @@
     function layout() {
       var W = sys.clientWidth, H = sys.clientHeight;
       if (!W || !H) return;
-      var g = T.sysGeom(W, H, fsv()), svg = "", k;
-      wrap.className = "th-mwrap th-bsys " + (g.wide ? "th-sw" : "th-sp");
+      var g = T.sysGeom(W, H, fsv());
+      wrap.className = "th-mwrap th-bsys " + (g.wide ? "th-sw" : "th-sp") + (N <= 3 ? " th-n-few" : N <= 8 ? " th-n-mid" : " th-n-many");
       center.style.cssText = "left:" + g.cx + "px;top:" + g.cy + "px;--s:" + g.ps.toFixed(0) + "px";
-      for (k = 0; k < 2; k++) {
-        var rx = g.pr * (1.4 + 0.5 * k);
-        svg += '<ellipse class="mr-orb" cx="' + g.cx + '" cy="' + g.cy + '" rx="' + rx.toFixed(1) + '" ry="' + (rx * (g.wide ? 0.5 : 0.62)).toFixed(1) + '" transform="rotate(' + (g.wide ? -14 : -8) + " " + g.cx + " " + g.cy + ')"/>';
-      }
-      rings.innerHTML = '<svg width="' + W + '" height="' + H + '" focusable="false">' + svg + "</svg>";
+      rings.innerHTML = "";
       col.style.cssText = g.wide ? "left:" + Math.round(W * 0.47) + "px;top:8px;bottom:8px;right:8px" : "left:8px;right:8px;top:" + (g.band + 4) + "px;bottom:8px";
     }
     if (window.ResizeObserver) new ResizeObserver(layout).observe(sys);

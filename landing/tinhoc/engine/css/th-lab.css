@@ -165,7 +165,7 @@
 .th-sat:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .th-sat:active { transform: scale(0.985); }
 .sat-moon { position: relative; flex: none; width: 38px; height: 38px; display: block; } .sat-moon svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.sat-n { position: absolute; left: 30px; bottom: 5px; z-index: 2; min-width: 20px; height: 20px; padding: 0 4px; box-sizing: border-box; border-radius: 10px; display: grid; place-items: center; font-size: 12px; font-weight: 900; background: var(--ph); color: var(--z-on, #fff); border: 2px solid var(--panel); }
+.sat-n { position: absolute; left: 66%; bottom: -3px; z-index: 2; min-width: 20px; height: 20px; padding: 0 4px; box-sizing: border-box; border-radius: 10px; display: grid; place-items: center; font-size: 12px; font-weight: 900; background: var(--ph); color: var(--z-on, #fff); border: 2px solid var(--panel); }
 .sat-tx { display: block; min-width: 0; flex: 1 1 auto; margin-left: 4px; } .sat-t { display: block; font-size: 14px; font-weight: 800; line-height: 1.25; color: var(--ink); overflow-wrap: break-word; } .sat-s { display: block; margin-top: 1px; font-size: 12px; line-height: 1.2; color: var(--muted); }
 .sat-star { position: absolute; right: 10px; top: 8px; z-index: 2; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: #ffd24a; color: #6b3d00; } .sat-star svg { width: 12px; height: 12px; }
 .pt-done { border-color: var(--z-green); background: color-mix(in srgb, var(--z-green) var(--z-mix, 11%), color-mix(in srgb, var(--panel) 80%, transparent)); } .pt-done .sat-moon { filter: drop-shadow(0 0 6px #ffd24a); } .pt-done .sat-tx { padding-right: 22px; }
@@ -181,3 +181,20 @@ html:root .th-app :is(.th-lhead, .th-bsys) .th-hb.th-hb:is([aria-pressed="true"]
 html:root .th-app :is(.th-lhead, .th-bsys) .th-hb.th-hb:is(.off, [aria-pressed="false"]) { border-style: dashed; color: var(--muted) !important; }
 html:root .th-app :is(.th-lhead, .th-bsys) .th-hb.th-hb:active { transform: translateY(2px); box-shadow: none; }
 html:root .th-app :is(.th-lhead, .th-bsys) .th-hb.th-hb:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+/* hành tinh: bỏ quỹ đạo vắt qua thẻ; cột thẻ tự căn giữa dọc khi ít thẻ; thẻ to dần khi ít bài (≤3 bài: thẻ lớn + nút) */
+.th-scol > :first-child { margin-top: auto; } .th-scol > :last-child { margin-bottom: auto; }
+.th-mwrap { border-color: color-mix(in srgb, var(--ink) 14%, transparent); }
+.sat-cta { display: none; }
+.th-n-few .th-schead { padding: 12px 16px 13px; gap: 6px; } .th-n-few .th-schead .th-btitle { font-size: 21px; line-height: 1.2; }
+.th-n-few .th-lrow { font-size: 14px; } .th-n-few .sys-pn { flex-basis: 100%; font-size: 13px; }
+.th-n-few .th-sat { min-height: 112px; padding: 14px 18px 14px 14px; gap: 14px; border-radius: 22px; }
+.th-n-few .sat-moon { width: 52px; height: 52px; } .th-n-few .sat-n { min-width: 24px; height: 24px; font-size: 14px; }
+.th-n-few .sat-t { font-size: 18px; line-height: 1.25; } .th-n-few .sat-s { font-size: 13px; margin-top: 3px; }
+.th-n-few .sat-tx { display: flex; flex-direction: column; justify-content: center; }
+.th-n-few .sat-cta { display: grid; place-items: center; flex: none; min-height: 44px; padding: 0 16px; border-radius: 14px; font-size: 14px; font-weight: 900; background: var(--accent); color: var(--on-accent); }
+.th-n-few .pt-done .sat-cta { background: color-mix(in srgb, var(--z-green) 22%, var(--panel)); color: var(--ink); border: 1.5px solid var(--z-green); }
+.th-n-few .pt-lock .sat-cta { background: none; color: var(--muted); border: 1.5px dashed var(--muted); }
+.th-n-few .pt-done .sat-tx { padding-right: 0; } .th-n-few .sat-star { top: 10px; right: 12px; }
+.th-sp.th-n-few .th-sat { flex-wrap: wrap; } .th-sp.th-n-few .sat-cta { flex: 1 0 100%; }
+.th-n-mid .th-sat { min-height: 66px; } .th-n-mid .sat-t { font-size: 15px; }
+.th-n-many .th-sat { min-height: 54px; padding-top: 5px; padding-bottom: 5px; }
