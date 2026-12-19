@@ -21,11 +21,7 @@
   }
   /* **từ khoá** → <strong class="th-kw"> (mỗi thẻ chỉ nên nhấn 1–2 từ) */
   function rich(text) {
-    return String(text)
-      .split(/\*\*(.+?)\*\*/)
-      .map(function (p, i) {
-        return i % 2 ? h("strong", { class: "th-kw", text: p }) : p;
-      });
+    return T.kw(text);
   }
   function plain(text) {
     return String(text).replace(/\*\*/g, "");

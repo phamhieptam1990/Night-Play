@@ -149,3 +149,99 @@ html[data-theme="dark"] .th-app .thw-seg > .thw-key:is([aria-checked="true"], [a
     animation: none;
   }
 }
+
+/* Đợt 0 widget mới lớp 10: khay linh kiện, ô đích, tim mạng. Chỉ token theme; trạng thái đi kèm viền/biểu tượng, không dựa riêng màu. */
+.thw-dock {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px;
+  border-radius: var(--b-r, 14px);
+  border: 1.5px solid var(--line);
+  background: color-mix(in srgb, var(--accent) 8%, var(--panel));
+  max-height: 140px;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.thw-dock.scroll-x {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+}
+.thw-dock.scroll-x > * {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+.thw-slot {
+  box-sizing: border-box;
+  min-height: var(--th-tap, 44px);
+  min-width: var(--th-tap, 44px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--b-r, 14px);
+  border: 2px dashed var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 800;
+  -webkit-tap-highlight-color: transparent;
+}
+.thw-slot:is(.over, :focus-visible) {
+  border-style: solid;
+  border-color: var(--accent);
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.thw-slot.ok {
+  border-style: solid;
+  border-color: var(--ok, var(--accent));
+  background: color-mix(in srgb, var(--ok, var(--accent)) 22%, var(--panel));
+}
+.thw-slot.ok::after {
+  content: "✓";
+  font-weight: 900;
+}
+.thw-slot.bad {
+  border-style: dotted;
+  border-color: var(--warn, var(--ink));
+  background: color-mix(in srgb, var(--warn, var(--ink)) 18%, var(--panel));
+  animation: thw-shake 0.3s;
+}
+.thw-slot.bad::after {
+  content: "✗";
+  font-weight: 900;
+}
+.thw-heart {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--heart, var(--warn, var(--accent)));
+}
+.thw-heart > svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  stroke: currentColor;
+}
+.thw-heart > .off {
+  fill: none;
+  color: var(--ink);
+  opacity: 0.55;
+}
+.thw-heart > .lose {
+  animation: thw-shake 0.3s;
+}
+.thw-kw {
+  font-weight: 900;
+  color: var(--ink);
+  border-bottom: 3px solid var(--accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .thw-slot.bad,
+  .thw-heart > .lose {
+    animation: none;
+  }
+}

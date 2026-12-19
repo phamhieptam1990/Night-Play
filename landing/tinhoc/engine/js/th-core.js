@@ -77,6 +77,14 @@
     el.innerHTML = (window.TH_ICONS || {})[n] || "";
     return el;
   };
+  /* **từ khoá** → <strong class="th-kw"> (mỗi thẻ nên nhấn 1–2 từ); trả mảng nút con, dùng chung mọi nơi */
+  TH.kw = function (text) {
+    return String(text)
+      .split(/\*\*(.+?)\*\*/)
+      .map(function (p, i) {
+        return i % 2 ? TH.h("strong", { class: "th-kw", text: p }) : p;
+      });
+  };
   /* Hợp đồng widget (docs/TINHOC-WIDGETS.md): TH.widget("tên", mount) với mount(el, params, api) → { destroy, check?, hint? }.
      api = { emit(type, data), fx, ok(), no(), say(text), sfx(kind), profile, fs() }. Nhận cả { mount: fn } thay cho hàm. */
   TH.widget = function (name, mount) {
