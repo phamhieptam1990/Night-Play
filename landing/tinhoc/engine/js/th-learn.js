@@ -42,12 +42,7 @@
     var skip = h("button", { class: "th-btn sec th-ib th-lr-skip", type: "button", "aria-label": "Bỏ qua bài học", title: "Bỏ qua", on: { click: finish } }, T.icon("cross", 18), h("span", { class: "th-lbl", text: "Bỏ qua" }));
     var prev = h("button", { class: "th-btn sec th-lr-prev", type: "button", "aria-label": "Thẻ trước", title: "Trước", on: { click: function () { go(idx - 1); } } }, T.icon("back", 22));
     var next = h("button", { class: "th-btn pri th-ib th-lr-next", type: "button", on: { click: onNext } });
-    var spk = T.makeSpeak
-      ? T.makeSpeak(function () {
-          var c = L[idx];
-          return plain([c.t, c.x, c.ex ? "Ví dụ: " + c.ex : ""].filter(Boolean).join(". "));
-        })
-      : null;
+    var spk = T.makeMusic ? T.makeMusic() : null; /* loa = nhạc tập trung (giọng máy tiếng Việt khó nghe nên không đọc) */
     L.forEach(function (c, i) {
       track.append(
         h(

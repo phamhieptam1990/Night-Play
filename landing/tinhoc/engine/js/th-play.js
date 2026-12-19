@@ -80,12 +80,7 @@
     if (lrn) el.append(lrn.el);
     foxRow.append(say);
     mb.append(foxRow);
-    if (T.makeSpeak)
-      foxRow.append(
-        T.makeSpeak(function () {
-          return say.textContent;
-        }),
-      );
+    if (T.makeMusic) foxRow.append(T.makeMusic()); /* nút loa trên thanh nhiệm vụ = nhạc tập trung (không đọc tiếng Việt) */
     if (lrn) foxRow.append(lrn.btn);   /* nút sách cạnh nút loa: mở lại bài học */
     tabs.forEach(function (t, i) {
       var host = h("div", { class: "th-wbox", hidden: i !== 0 });
@@ -344,6 +339,7 @@
       el: el,
       destroy: function () {
         gone = true;
+        if (T.music) T.music.stop();
         live.forEach(function (l) {
           if (l && l.destroy)
             try {

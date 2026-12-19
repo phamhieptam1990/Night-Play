@@ -57,7 +57,7 @@ function page(o) {
   head += `\n${own}\n${robots}<meta property="og:title" content="${esc(o.ogTitle)}"><meta property="og:description" content="${esc(o.desc)}">\n`;
   const co = { cls: o.cls, grade: o.cls ? +o.cls.replace(/\D/g, "") : null, copyright: o.copyright, classes: GRADES.map((g) => ({ g, id: "lop-" + g, ready: !!(cfgs[g].READY || []).length })) };
   const hdr = chrome.header(co), ftr = chrome.footer(co);
-  const js = ["th-icons", "th-core", ...(o.cfgs || []).map((p) => "@" + p), "th-data", "th-progress", "th-fx", "th-sfx", "th-motion", "th-infos", "th-objects", "th-lab-pos", "th-age",
+  const js = ["th-icons", "th-core", ...(o.cfgs || []).map((p) => "@" + p), "th-data", "th-progress", "th-fx", "th-sfx", "th-music", "th-motion", "th-infos", "th-objects", "th-lab-pos", "th-age",
     ...(o.cls ? ["th-lab", "th-open", "th-play", "th-learn", "th-app"] : ["th-gate"]), "th-chrome", "th-sheet", "th-dial", "th-settings"];
   const tags = js.map((f) => (f[0] === "@" ? `<script src="${BASE}${f.slice(1)}"></script>` : `<script src="${E}js/${f}.js"></script>`));
   const wjs = [...new Set((o.widgets || []).flatMap((w) => WJS[w] || []))].map((f) => `<script src="${E}js/${f}.js"></script>`);
