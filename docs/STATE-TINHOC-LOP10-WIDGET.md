@@ -40,3 +40,17 @@ Khi xong: duyệt ảnh, ghép đoạn slidefx vào b15, commit; rồi hỗ tr�
 - Đã commit: tab 1 hàng cuộn ngang, header tự ẩn trong bài (web/iPad), từ khoá chỉ đổi màu (không gạch chân/nền), nút loa = nhạc tập trung (th-music.js; giọng máy tiếng Việt khó nghe).
 - Đợt 2: assemble (b07,b15) và netsim (b08,b10) XONG, đã duyệt ảnh, CHƯA commit; slidefx (b06) còn chạy → khi xong ghép đoạn slidefx vào b15, commit.
 - Việc cần làm sau: iPad/web widget còn nhỏ trong khung lớn (vd assemble b15 ở 820: nhiều khoảng trống dưới) → ở >=700px cho widget phóng to/căn giữa; hỗ trợ `icon` cho tab; giọng đọc còn ở lời linh vật (hỏi user có muốn bỏ).
+
+## Việc mới xếp hàng: BẢN ĐỒ Tin học (user 2026-12-19: "làm dạng map, màn Lab hiện tại nhìn chán")
+Màn Lab hiện tại = vật thể (laptop) ở giữa + 6–7 vòng tròn số quanh. Đổi thành BẢN ĐỒ hành trình:
+- Phone (≤600px, 1 màn 375×553 không cuộn trang): đường mòn zigzag chữ S nối các chủ đề (nút luân phiên trái/phải), mỗi nút = vật thể 3D isometric nhỏ phát sáng của chủ đề (th-objects.js) + nhãn chip, đoạn đường đã đi tô sáng, nút hiện tại có linh vật đứng + nhấp nháy, nút xong có sao, chạm nút → zoom vào bàn chủ đề (#tN) như cũ.
+- Web/iPad: bản đồ rộng hơn (đảo/vùng, đường uốn ngang), minh hoạ lớn hơn; nền địa hình sáng/tối (sáng: đồi/đảo; tối: thành phố lưới neon), mỗi chủ đề một vùng tô sắc nhẹ (dùng token vai trò th-color khi agent màu xong).
+- Bàn chủ đề (#tN, các bài là bộ phận quanh vật): bước 2 làm dạng đoạn đường các điểm dừng bài.
+- File: engine/js/th-lab.js, th-lab-pos.js, th-objects.js, css/th-lab.css, th-iso.css (tệp lab, không ai khác sửa); tệp mới js/th-map-*.js, css/th-map.css (nhớ đăng ký build-tinhoc.js). Mobile docs bắt buộc, chữ không một màu, nút hết chỗ chỉ icon, check-fs-squeeze fs1–4. Giao sau khi các agent đang chạy (flow, varroom, engine, màu) xong, tối đa 3 agent song song.
+
+### Chốt chủ đề bản đồ (user 2026-12-19: "lấy hệ mặt trời vũ trụ làm thấy hợp lý")
+BẢN ĐỒ = HÀNH TRÌNH TRONG VŨ TRỤ: mỗi chủ đề = 1 hành tinh/thiên thể (hình SVG tự vẽ, gradient + quầng sáng, vòng/vệ tinh khác nhau để mỗi chủ đề nhận ra ngay), đường bay đứt nét phát sáng nối theo thứ tự từ Trái Đất (chủ đề 1) ra xa; linh vật Bit đội tai nghe ngồi trong tàu/phi hành gia đứng trên hành tinh hiện tại; hành tinh đã xong có sao + vệ tinh sáng, sao băng/ trạm vũ trụ trang trí. Tối: bầu trời sao + tinh vân neon. Sáng: bình minh vũ trụ pastel (không đen), sao lấp lánh nhạt. Phone: đường bay chữ S dọc, hành tinh luân phiên trái/phải, to dần; web/iPad: quỹ đạo elip quanh Mặt trời trung tâm (Tin học) hoặc đường bay uốn ngang. Tên hành tinh gắn nội dung chủ đề (vd "Dữ liệu", "Mạng") không dùng tên thiên văn thật trên nhãn chính; nhãn chip + số chủ đề. Chạm hành tinh → zoom vào bàn chủ đề (#tN) như cũ; bàn chủ đề = vệ tinh/trạm quanh hành tinh, mỗi bài một vệ tinh. Tôn trọng reduced-motion (không quay/bay), fs lớn đổi bố cục dọc.
+
+## Cập nhật tiếp
+- Đã commit: Đợt 2 (48df195f), icon tab + phóng widget màn rộng (588bc5a5), màu vai trò (ab1e3850), varroom b17,b18 (đợt 3B). Đang chạy: flow (b05,b16,b19,b20,b21), BẢN ĐỒ hệ mặt trời (dmap/).
+- Còn: Đợt 4 (story, cells skin, b04, b22–b34), Đợt L (learn cho b03,b04,b11–b14,b16,b19–b34 còn thiếu), widget phóng to cho wire/vecedit cần thử tay trên iPad, tô sắc --z-* cho widget mới (netsim/assemble...), cổng cuối + bump sw + push + deploy.
