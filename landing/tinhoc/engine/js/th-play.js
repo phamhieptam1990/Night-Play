@@ -45,22 +45,35 @@
       sbox = h("div", { class: "th-sbox" });
     var tabRow = tabs.length > 1 ? h("div", { class: "th-tabs thw-row", role: "tablist" }) : null;
     var win = h("div", { class: "th-win", hidden: true });
-    /* tab cỡ chữ lớn: nhãn không vừa 2 dòng hoặc bị ngắt giữa từ thì xếp danh sách dọc */
+    /* hàng tab: nhãn nào phải ngắt dòng (kể cả fs1) thì ĐỔI BỐ CỤC: 1 hàng → lưới 2 cột → danh sách dọc; không bao giờ nén chữ */
     function fitTabs() {
       if (!tabRow || !tabRow.isConnected) return;
-      tabRow.classList.remove("th-tabs-col");
-      var fs = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ng-fs")) || 1;
-      if (fs < 1.3) return;
-      var bad = [].some.call(tabRow.children, function (b) {
-        var c = getComputedStyle(b),
-          lh = parseFloat(c.fontSize) * 1.15;
-        return b.scrollWidth > b.clientWidth + 1 || b.clientHeight > lh * 2 + 12;
-      });
-      tabRow.classList.toggle("th-tabs-col", bad);
+      var kids = [].slice.call(tabRow.children);
+      function fits(cls) {
+        tabRow.classList.remove("th-tabs-grid", "th-tabs-col");
+        if (cls) tabRow.classList.add(cls);
+        tabRow.classList.add("th-tabs-nw");
+        var ok = !kids.some(function (b) {
+          return b.scrollWidth > b.clientWidth + 1;
+        });
+        tabRow.classList.remove("th-tabs-nw");
+        return ok;
+      }
+      if (fits("")) return;
+      if (kids.length > 2 && fits("th-tabs-grid")) return;
+      fits("th-tabs-col");
     }
     if (tabRow) {
       window.addEventListener("resize", fitTabs);
       new MutationObserver(fitTabs).observe(document.documentElement, { attributes: true, attributeFilter: ["style", "data-ng-fs"] });
+      if (window.ResizeObserver) {
+        var lastW = -1;
+        new ResizeObserver(function () {
+          if (tabRow.clientWidth === lastW) return;
+          lastW = tabRow.clientWidth;
+          fitTabs();
+        }).observe(tabRow); /* lúc Học đang mở hoặc font tải xong: chiều rộng đổi → đo lại */
+      }
       setTimeout(fitTabs, 60);
       setTimeout(fitTabs, 600);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTabs);

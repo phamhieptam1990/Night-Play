@@ -21,3 +21,17 @@ Quyết định user: Claude tự duyệt, làm liên tục tới khi xong, khô
 3. Đợt 2 (assemble, netsim, slidefx), Đợt 3 (flow, varroom), Đợt 4 (story, cells skin, bài còn lại) theo plan mục 4; ≤3 agent song song, mỗi agent tệp riêng.
 4. Cuối: mục tài liệu TINHOC-WIDGETS.md, chạy cổng (check-tinhoc-config/lessons, contrast, fs-squeeze, check-inclusive), bump sw.js, commit + push + deploy.
 Lưu ý: check-inclusive quét server :3000 của nó, kết quả chỉ tham khảo; tệp ảnh .png lẻ không commit.
+
+## Cập nhật sau Đợt 1 (đã commit)
+- Đợt 1 XONG + đã commit (A, B, C đều đạt). B: widget wire + b03, b11, b13.
+- Việc dở gom lại làm ở "Đợt L" (sau các đợt widget hoặc song song nếu rảnh agent): 
+  1. Bước Học (learn 4 thẻ + 4 hình SVG) còn thiếu ở b03, b11, b12, b13, b14 và cả các bài b04–b08, b10, b15–b34 (đã có: b01, b02, b09). Mỗi bài: script sinh hình kiểu scripts/ngoaingu/gen-tinhoc-learn-img*.js.
+  2. Hàng tab có icon: th-play.js chỉ hiển thị t.label; thêm hỗ trợ `icon` cho tab (nút hết chỗ thì chỉ icon).
+  3. Skin quiz-pick chat/feed/code và các skin nhóm sortmatch chưa thử trên bài (dùng ở đợt sau).
+- Sau Đợt 4: ghi TINHOC-WIDGETS.md, cổng cuối, bump sw.js, commit+push+deploy.
+
+## Đợt 2 đang chạy (giao sau commit f4c031ce)
+- assemble + b07, b15 (+learn) → ảnh d2a/
+- netsim + b08, b10 (+learn) → ảnh d2b/
+- slidefx + b06 (+learn), đoạn dán b15 trong báo cáo → ảnh d2c/
+Khi xong: duyệt ảnh, ghép đoạn slidefx vào b15, commit; rồi hỗ trợ `icon` cho tab (th-play.js), Đợt 3 (flow, varroom), Đợt 4, Đợt L (learn các bài còn thiếu), cổng cuối, deploy.

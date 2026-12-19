@@ -163,9 +163,33 @@
   html[data-th-play] .thpg .th-body {
     padding: 10px 0 0;
   }
+  html[data-th-play] .top.th-top {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 80;
+    transform: translateY(calc(-100% + 8px));
+    transition: transform 0.22s ease;
+  } /* header tự ẩn trong bài: chừa dải 8px ở mép trên; rê chuột / chạm / focus vào dải thì xổ xuống */
+  html[data-th-play] .top.th-top:hover,
+  html[data-th-play] .top.th-top:focus-within,
+  html[data-th-play] .top.th-top.th-peek {
+    transform: none;
+  }
+  html[data-th-play] .top.th-top::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 1px;
+    width: 56px;
+    height: 4px;
+    margin-left: -28px;
+    border-radius: 4px;
+    background: var(--accent);
+    opacity: 0.7;
+  }
   html[data-th-play] .th-app {
     max-width: min(980px, 100%);
-    height: calc((100dvh - var(--th-headh, 64px) - 20px) / var(--ng-fs, 1));
+    height: calc((100dvh - 20px) / var(--ng-fs, 1));
     min-height: 0;
   }
   html[data-th-play] .th-play > .th-infos {
