@@ -44,6 +44,11 @@ Gợi ý chia lớp-dữ-liệu dùng chung nếu SGK trùng: không; mỗi lớ
 - Tự chọn lớp theo tuổi: nếu có hồ sơ độ tuổi (mục 2) và chưa chọn lớp thì gợi ý nhóm tương ứng, không áp đặt.
 - Sinh bởi `scripts/ngoaingu/build-tinhoc.js` từ danh sách `engine/classes.js` (id, tên, nhóm, READY count).
 
+### 1.3b Header / footer riêng của Tin học (2026-12-19)
+- Sinh bởi `scripts/ngoaingu/th-chrome.js` (`header(o)` / `footer(o)`, build-tinhoc.js gọi; không còn cắt từ trang Ngoại Ngữ). CSS `engine/css/th-chrome.css`, JS `engine/js/th-chrome.js` (bộ chọn lớp `<details class="th-cls">`: Esc/ngoài đóng, mũi tên chuyển).
+- Header: thương hiệu "Tin học · Học Vui" + Bit; liên kết Học Vui (/hoc/), Ngoại Ngữ, Chọn lớp; nút "Lớp N ▾" (danh sách lớp 3-12, "Sắp có"); giữ hợp đồng DOM `.top .brand/.ng-links/.tools/#themeBtn` để menu ☰, cỡ chữ, độ tuổi, bạn đồng hành, sheet "Tôi" (JS chung) vẫn chạy; bỏ "Học cùng AI" và nhãn Ngoại Ngữ. Footer: nhóm Tin học / Học Vui / Thông tin, nguồn SGK, huy hiệu BCT, liên kết hiện sẵn (không gom ⋯).
+- Mobile (<=600px): header/footer trang web ẩn theo MOBILE-LAYOUT-RULES; liên kết + cài đặt nằm trong sheet "Tôi".
+
 ### 1.4 Di chuyển từ tin-hoc-10 hiện tại (an toàn)
 Làm theo thứ tự, mỗi bước chạy được và kiểm bằng ảnh:
 1. `git mv landing/tinhoc-10/{css,js,widgets,img} landing/tinhoc/engine/`.

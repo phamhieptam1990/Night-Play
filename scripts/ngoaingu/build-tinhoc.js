@@ -1,13 +1,14 @@
-/* Sinh các trang Tin học từ vỏ của trang Công cụ (landing/ngoaingu/cong-cu/index.html): cùng toàn bộ CSS/JS Ngoại Ngữ (cỡ chữ, sáng/tối, linh vật, menu, thanh đáy, mù màu...).
+/* Sinh các trang Tin học: head/CSS/JS dùng vỏ Ngoại Ngữ (cắt từ landing/ngoaingu/cong-cu/index.html), header/footer RIÊNG do th-chrome.js sinh. Cùng toàn bộ CSS/JS Ngoại Ngữ (cỡ chữ, sáng/tối, linh vật, menu, thanh đáy, mù màu...).
    Chạy sau khi build.js sinh lại cong-cu:  node scripts/ngoaingu/build-tinhoc.js [all | lop-N ...]   (không đối số = all)
    Sinh: landing/tinhoc/index.html (cổng chọn lớp) + landing/tinhoc/lop-N/index.html (lớp 3..12). Lớp chưa có lop-N/config.js thì tạo cấu hình rỗng "Sắp có".
    KHÔNG sửa tay HTML sinh ra. Phần riêng: tin-hoc/engine/{css,js,widgets,img} dùng chung, tin-hoc/lop-N/{config.js,intro.js,lessons/,img/} theo lớp. Widget/CSS widget tải theo config.widgets. */
 const fs = require("fs"), path = require("path"), vm = require("vm");
+const chrome = require("./th-chrome.js");
 const root = path.join(__dirname, "..", "..");
 const TH = path.join(root, "landing/tinhoc");
 const src = fs.readFileSync(path.join(root, "landing/ngoaingu/cong-cu/index.html"), "utf8");
 const E = "/tinhoc/engine/", BASE = "/tinhoc/", GRADES = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
-const CSS = ["th-base", "th-lab", "th-play", "th-pro", "th-open", "th-fx", "th-w-common", "th-w-common-2", "@wcss", "th-iso", "th-motion", "th-ui", "th-dark", "th-big", "th-list", "th-gate", "th-age-teen", "th-age-mid", "th-age-kid"];
+const CSS = ["th-base", "th-lab", "th-play", "th-pro", "th-open", "th-fx", "th-w-common", "th-w-common-2", "@wcss", "th-iso", "th-motion", "th-ui", "th-dark", "th-big", "th-list", "th-gate", "th-age-teen", "th-age-mid", "th-age-kid", "th-chrome"];
 const WCSS = { vecedit: "th-w-vec", cells: "th-w-cells", color: "th-w-color", reveal: "th-w-info", timeline: "th-w-info", calc: "th-w-calc", stepguide: "th-w-calc", truth: "th-w-truth", pipe: "th-w-pipe", units: "th-w-pipe", bits: "th-w-bits", divide2: "th-w-bits", binadd: "th-w-bits", shapes: "th-w-shapes", star: "th-w-shapes", sortmatch: "th-w-sort", "quiz-pick": "th-w-sort", keyboard: "th-w-input", mouse: "th-w-input", maze: "th-w-maze", pyrun: "th-w-py", trace: "th-w-py" };
 /* JS phụ nạp TRƯỚC widget (bộ thông dịch Python dùng chung cho pyrun + trace) */
 const WJS = { vecedit: ["th-vec-ui", "th-vec-nodes"], truth: ["th-truth-draw"], pyrun: ["th-py-lex", "th-py-fstr", "th-py-parse", "th-py-lib", "th-py-built", "th-py-eval", "th-py-ui"], trace: ["th-py-lex", "th-py-fstr", "th-py-parse", "th-py-lib", "th-py-built", "th-py-eval", "th-py-ui"] };
@@ -54,11 +55,10 @@ function page(o) {
   const own = CSS.flatMap((f) => (f === "@wcss" ? wcss : [f])).map((f) => `<link rel="stylesheet" href="${E}css/${f}.css">`).join("\n");
   const robots = o.noindex ? '<meta name="robots" content="noindex,follow">\n' : "";
   head += `\n${own}\n${robots}<meta property="og:title" content="${esc(o.ogTitle)}"><meta property="og:description" content="${esc(o.desc)}">\n`;
-  const hdr = src.slice(src.indexOf('<header class="top">'), src.indexOf("</header>") + 9).replace(/Công cụ/g, o.short);
-  const ftr = src.slice(src.indexOf('<footer class="foot">'), src.indexOf("</footer>") + 9)
-    .replace(/<p class="vp-srcnote">[\s\S]*?<\/p>/, `<p class="vp-srcnote"><b>Nguồn.</b> ${o.copyright}</p>`).replace(/\/en\/ngoaingu\/tools\//g, o.url);
+  const co = { cls: o.cls, grade: o.cls ? +o.cls.replace(/\D/g, "") : null, copyright: o.copyright, classes: GRADES.map((g) => ({ g, id: "lop-" + g, ready: !!(cfgs[g].READY || []).length })) };
+  const hdr = chrome.header(co), ftr = chrome.footer(co);
   const js = ["th-icons", "th-core", ...(o.cfgs || []).map((p) => "@" + p), "th-data", "th-progress", "th-fx", "th-sfx", "th-motion", "th-infos", "th-objects", "th-lab-pos", "th-age",
-    ...(o.cls ? ["th-lab", "th-open", "th-play", "th-app"] : ["th-gate"])];
+    ...(o.cls ? ["th-lab", "th-open", "th-play", "th-app"] : ["th-gate"]), "th-chrome"];
   const tags = js.map((f) => (f[0] === "@" ? `<script src="${BASE}${f.slice(1)}"></script>` : `<script src="${E}js/${f}.js"></script>`));
   const wjs = [...new Set((o.widgets || []).flatMap((w) => WJS[w] || []))].map((f) => `<script src="${E}js/${f}.js"></script>`);
   const wt = wjs.concat((o.widgets || []).map((w) => `<script src="${E}widgets/${w}.js"></script>`));
@@ -90,14 +90,14 @@ for (const g of want) {
   const c = cfgs[g], soon = !(c.READY || []).length, d = path.join(TH, "lop-" + g);
   const html = page({ cls: c.id, profile: c.profile, widgets: c.widgets, short: c.name, url: `${BASE}${c.id}/`, title: c.seo.title, desc: c.seo.description, ogTitle: c.name + " tương tác", noindex: soon,
     cfgs: [`${c.id}/config.js`, ...(fs.existsSync(path.join(d, "intro.js")) ? [`${c.id}/intro.js`] : [])],
-    crumb: `<a href="/ngoaingu/">Học Vui Ngoại Ngữ</a> / <a href="${BASE}">Tin học</a> / ${c.name}`, h1: `${c.name} tương tác`,
+    crumb: `<a href="/hoc/">Học Vui</a> / <a href="${BASE}">Tin học</a> / ${c.name}`, h1: `${c.name} tương tác`,
     lead: "Chạm, kéo, bấm từng bước để hiểu bài; làm câu hỏi để kiểm tra.", copyright: c.copyright });
   fs.writeFileSync(path.join(d, "index.html"), html);
 }
 /* cổng chọn lớp: nạp cấu hình của cả 10 lớp (nhỏ) để đếm bài */
 const gate = page({ profile: "teen", widgets: [], short: "Tin học", url: BASE, title: "Tin học 3 đến 12 tương tác: chọn lớp | Học Vui Ngoại Ngữ",
   desc: "Học Tin học từ lớp 3 đến lớp 12 qua hình động và thao tác chạm, bám sát chương trình. Chọn lớp để bắt đầu.", ogTitle: "Tin học tương tác lớp 3 đến 12",
-  cfgs: GRADES.map((g) => `lop-${g}/config.js`), crumb: '<a href="/ngoaingu/">Học Vui Ngoại Ngữ</a> / Tin học', h1: "Tin học tương tác, chọn lớp",
+  cfgs: GRADES.map((g) => `lop-${g}/config.js`), crumb: '<a href="/hoc/">Học Vui</a> / Tin học', h1: "Tin học tương tác, chọn lớp",
   lead: "Chọn lớp của em để vào Phòng Lab và các bài học.", copyright: "Nội dung diễn đạt lại theo chương trình Tin học; hình minh họa tự vẽ. Tham khảo: SGK Tin học – Kết nối tri thức với cuộc sống." });
 fs.writeFileSync(path.join(TH, "index.html"), gate);
 console.log("ok: cổng + " + want.map((g) => "lop-" + g).join(" "));

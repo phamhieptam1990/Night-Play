@@ -1,0 +1,71 @@
+/* Header + footer RIÊNG của Tin học (sinh bởi scripts/ngoaingu/th-chrome.js, JS: js/th-chrome.js). Chỉ dùng token theme (--accent --ink --panel --line --muted --bg).
+   Mobile (<=600px): header/footer trang web ẩn theo MOBILE-LAYOUT-RULES (1 màn kiểu app); chức năng sang sheet "Tôi" (m-me.js đọc .brand[aria-label], .ng-links a, .flinks a, .copy). */
+.top.th-top .bar { gap: 14px; }
+.top .th-brand { gap: 10px; text-decoration: none; color: var(--ink); }
+.top .th-brand img, .foot .th-brand img { display: block; border-radius: 12px; background: color-mix(in srgb, var(--accent) 14%, var(--panel)); padding: 2px; box-sizing: content-box; }
+.th-brand .th-bn { position: static; width: auto; height: auto; overflow: visible; clip: auto; display: flex; flex-direction: column; line-height: 1.05; font-size: 1rem; }
+.th-brand .th-bn b { font-size: 1.2em; font-weight: 800; letter-spacing: -0.2px; color: var(--ink); }
+.th-brand .th-bn small { font-size: 0.72em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.th-brand:focus-visible, .th-cls summary:focus-visible, .th-cls-pop a:focus-visible, .foot.th-foot a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 10px; }
+.top .tools { align-items: center; }
+/* bộ chọn lớp */
+.th-cls { position: relative; }
+.th-cls summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: min(var(--th-tap, 44px), 48px); padding: 0 14px 0 16px; border-radius: 999px; cursor: pointer; font-weight: 800; font-size: 1rem; color: var(--on-accent, #fff); background: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 70%, #000); box-shadow: 0 3px 0 color-mix(in srgb, var(--accent) 55%, #000); user-select: none; }
+.th-cls summary::-webkit-details-marker { display: none; }
+.th-cls summary:active { transform: translateY(2px); box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 55%, #000); }
+.th-cls .th-chev { width: 16px; height: 16px; transition: transform 0.18s; }
+.th-cls[open] .th-chev { transform: rotate(180deg); }
+.th-cls-pop { position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; width: 280px; max-height: calc(100vh - 90px); overflow-y: auto; padding: 8px; border-radius: var(--th-radius, 18px); background: var(--panel); border: 1px solid var(--line); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22); }
+.th-cls-pop ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.th-cls-pop a { display: flex; align-items: center; justify-content: space-between; gap: 6px; white-space: nowrap; min-height: var(--th-tap, 44px); padding: 0 12px; border-radius: 12px; text-decoration: none; font-weight: 700; color: var(--ink); background: color-mix(in srgb, var(--ink) 5%, transparent); }
+.th-cls-pop a em { font-style: normal; font-size: 0.72em; font-weight: 700; color: var(--muted); }
+.th-cls-pop a:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.th-cls-pop a[aria-current="page"] { background: color-mix(in srgb, var(--accent) 18%, var(--panel)); box-shadow: inset 0 0 0 2px var(--accent); }
+.th-cls-pop .th-cls-all { justify-content: center; }
+.top .ng-links a[aria-current="page"] { color: var(--accent); }
+/* chân trang: liên kết hiện sẵn (không gom vào nút ⋯ của Ngoại Ngữ) */
+.foot.th-foot .foot-menu { display: none; }
+.foot.th-foot .fr { position: static; width: auto; }
+.foot.th-foot .fl { display: block; padding-right: 0; }
+.foot.th-foot .fr .flinks, .foot.th-foot .fr .flinks.open { position: static; display: grid; width: auto; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.foot.th-foot .fr .flinks.open a { width: auto; padding: 0; min-height: var(--th-tap, 44px); }
+.foot.th-foot .fcols { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 2.4fr); gap: 28px 40px; align-items: start; }
+.foot.th-foot .th-brand { display: inline-flex; align-items: center; }
+.foot.th-foot .th-fnote { margin: 10px 0 0; max-width: 34ch; font-size: 0.95rem; line-height: 1.5; color: var(--muted); }
+.foot.th-foot .copy { margin: 10px 0 0; font-size: 0.9rem; color: var(--muted); }
+.foot.th-foot .flinks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 24px; }
+.foot.th-foot .th-fg { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
+.foot.th-foot .th-fg h2 { margin: 0 0 4px; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+.foot.th-foot .flinks a { display: inline-flex; align-items: center; min-height: var(--th-tap, 44px); max-width: 100%; overflow-wrap: anywhere; color: var(--ink); font-weight: 600; text-decoration: none; }
+.foot.th-foot .flinks a:hover { color: var(--accent); text-decoration: underline; }
+.foot.th-foot .vp-srcnote { margin-top: 14px; padding: 10px 14px; border-radius: var(--th-radius, 14px); border-left: 4px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); font-size: 0.9rem; line-height: 1.5; color: var(--ink); }
+@media (max-width: 860px) { .foot.th-foot .fcols { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .foot.th-foot .flinks { grid-template-columns: 1fr; } }
+/* hồ sơ độ tuổi */
+html[data-th-profile="kid"] .th-brand .th-bn b { font-size: 1.32em; }
+html[data-th-profile="kid"] .th-cls summary { font-size: 1.12rem; padding-inline: 20px 16px; box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 55%, #000); }
+html[data-th-profile="kid"] .th-cls-pop a, html[data-th-profile="kid"] .th-cls summary { border-radius: 999px; }
+html[data-th-profile="kid"] .foot.th-foot .flinks a { font-weight: 700; }
+html[data-th-profile="teen"] .th-cls summary { border-radius: 12px; }
+/* cỡ chữ lớn: popup một cột, chân trang một cột */
+html:is([data-ng-fs="3"], [data-ng-fs="4"]) .th-cls-pop ul { grid-template-columns: 1fr; }
+html:is([data-ng-fs="3"], [data-ng-fs="4"]) .th-cls-pop { width: min(300px, calc(100vw - 24px)); }
+html:is([data-ng-fs="3"], [data-ng-fs="4"]) .foot.th-foot .flinks { grid-template-columns: 1fr; }
+/* bản tối: neon nhẹ */
+html[data-theme="dark"] .top.th-top { border-bottom-color: color-mix(in srgb, var(--accent) 35%, var(--line)); box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 22%, transparent), 0 6px 22px -10px color-mix(in srgb, var(--accent) 45%, transparent); }
+html[data-theme="dark"] .th-brand .th-bn b { text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 55%, transparent); }
+html[data-theme="dark"] .th-brand img { box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 55%, transparent); }
+html[data-theme="dark"] .th-cls summary { background: color-mix(in srgb, var(--accent) 14%, var(--panel)); color: var(--accent); border-color: var(--accent); box-shadow: 0 3px 0 color-mix(in srgb, var(--accent) 45%, #000), 0 0 14px color-mix(in srgb, var(--accent) 60%, transparent); }
+html[data-theme="dark"] .th-cls-pop { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), 0 0 18px color-mix(in srgb, var(--accent) 30%, transparent); }
+html[data-theme="dark"] .th-cls-pop a[aria-current="page"] { color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent), 0 0 10px color-mix(in srgb, var(--accent) 45%, transparent); }
+html[data-theme="dark"] .foot.th-foot { border-top-color: color-mix(in srgb, var(--accent) 35%, var(--line)); box-shadow: 0 -1px 0 color-mix(in srgb, var(--accent) 22%, transparent); }
+html[data-theme="dark"] .foot.th-foot .th-fg h2 { text-shadow: 0 0 10px color-mix(in srgb, var(--accent) 55%, transparent); }
+html[data-theme="dark"] .foot.th-foot .vp-srcnote { box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 22%, transparent); }
+@media (max-width: 600px) { .top.th-top, .foot.th-foot { display: none; } }
+/* đường dẫn (breadcrumb) trong tiêu đề trang: vùng chạm 44px */
+.thpg .vp-crumb a { display: inline-flex; align-items: center; min-height: var(--th-tap, 44px); }
+.foot.th-foot { margin-top: 40px; }
+/* Tab bàn phím tới chân trang không cuộn mượt (đo/hiển thị focus ngay) */
+html { scroll-behavior: auto; }
+.foot.th-foot .bct-foot a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+.foot.th-foot .flinks a { padding: 0; margin: 0; }
