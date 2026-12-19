@@ -4,10 +4,41 @@ TH.defineLesson("b34", {
   hero: "/tinhoc/lop-10/img/hero/b34.webp",
   title: "Nghề phát triển phần mềm",
   fox: "Chạm từng công đoạn và xếp tố chất nào!",
+  learn: [
+    {
+      img: "/tinhoc/lop-10/img/learn/b34-1.svg",
+      alt: "Bảy công đoạn nối thành một đường đi",
+      t: "Bảy **công đoạn**",
+      x: "Khảo sát, phân tích, thiết kế, lập trình, kiểm thử, chuyển giao, bảo trì: mỗi công đoạn nhận kết quả của bước trước.",
+      ex: "Khảo sát đến bảo trì",
+    },
+    {
+      img: "/tinhoc/lop-10/img/learn/b34-2.svg",
+      alt: "Ba nhân vật với ba vai trò trong nhóm",
+      t: "Mỗi người một **vai**",
+      x: "Lập trình viên viết mã, kĩ sư phần mềm phân tích và thiết kế, quản trị dự án lập kế hoạch và điều phối.",
+      ex: "Nhóm làm phần mềm",
+    },
+    {
+      img: "/tinhoc/lop-10/img/learn/b34-3.svg",
+      alt: "Kính lúp tìm ra con bọ lỗi",
+      t: "**Kiểm thử** tìm lỗi",
+      x: "Trước khi giao cho khách, nhóm chạy thử để phát hiện và loại bỏ lỗi, đối chiếu với bản thiết kế.",
+      ex: "Lỗi chia cho 0",
+    },
+    {
+      img: "/tinhoc/lop-10/img/learn/b34-4.svg",
+      alt: "Vòng tròn phát triển, giao, bảo trì",
+      t: "**Bảo trì** mở vòng mới",
+      x: "Phần mềm dùng rồi vẫn cần sửa sai và nâng cấp, nên bảo trì có thể mở ra một vòng phát triển mới.",
+      ex: "Cập nhật ứng dụng",
+    },
+  ],
   tabs: [
     {
       name: "timeline",
-      label: "Quy trình",
+      label: "Công đoạn",
+      icon: "flag",
       info: [
         { t: "Công đoạn", x: "Chạm một công đoạn để xem việc cần làm.", sel: ".tl-track" },
         { t: "Thứ tự", x: "Từ khảo sát đến bảo trì, bảo trì có thể mở vòng mới.", sel: ".tl-det" },
@@ -26,16 +57,47 @@ TH.defineLesson("b34", {
       },
     },
     {
+      name: "flow",
+      label: "Xếp quy trình",
+      icon: "repeat",
+      info: [
+        { t: "Đường đi", x: "Bảy công đoạn nối nhau bằng mũi tên.", sel: ".fl-stage" },
+        { t: "Khay", x: "Chạm công đoạn rồi chạm ô trống để lắp.", sel: ".fl-dock" },
+      ],
+      params: {
+        kind: "pipeline",
+        vh: 124,
+        prompt: "Lắp **3 công đoạn** còn thiếu theo thứ tự.",
+        nodes: [
+          { id: "n1", type: "start", label: "Khảo sát", x: 13, y: 26, w: 62, h: 34, note: "Gặp khách hàng, tìm hiểu **nhu cầu**." },
+          { id: "n2", type: "proc", label: "Phân tích", x: 38, y: 26, w: 62, h: 34, note: "Viết **tài liệu yêu cầu** đầy đủ." },
+          { id: "n3", type: "proc", slot: true, ph: "3", x: 63, y: 26, w: 62, h: 34 },
+          { id: "n4", type: "proc", label: "Lập trình", x: 88, y: 26, w: 62, h: 34, note: "Viết **mã lệnh** theo thiết kế." },
+          { id: "n5", type: "proc", slot: true, ph: "5", x: 88, y: 76, w: 62, h: 34 },
+          { id: "n6", type: "proc", slot: true, ph: "6", x: 63, y: 76, w: 62, h: 34 },
+          { id: "n7", type: "end", label: "Bảo trì", x: 38, y: 76, w: 62, h: 34, note: "Sửa sai, nâng cấp, có thể mở **vòng mới**." },
+        ],
+        edges: [["n1", "n2"], ["n2", "n3"], ["n3", "n4"], ["n4", "n5"], ["n5", "n6"], ["n6", "n7"]],
+        tray: [
+          { id: "a3", label: "Thiết kế", slot: "n3", why: "Có yêu cầu rồi mới **thiết kế** dữ liệu, chức năng, giao diện.", hint: "Phải thiết kế xong mới có gì để lập trình." },
+          { id: "a5", label: "Kiểm thử", slot: "n5", why: "Mã viết xong thì **kiểm thử** để tìm lỗi.", hint: "Bước này diễn ra ngay sau khi viết mã." },
+          { id: "a6", label: "Chuyển giao", slot: "n6", why: "Hết lỗi thì **chuyển giao**, cài đặt cho khách.", hint: "Bước này đưa sản phẩm tới tay khách." },
+        ],
+      },
+    },
+    {
       name: "sortmatch",
       label: "Vai trò",
+      icon: "users",
       info: [
         { t: "Ba vai trò", x: "Người viết mã và người quản trị dự án.", sel: ".sm-bins" },
         { t: "Tố chất", x: "Chạm một tố chất rồi chạm vai trò phù hợp.", sel: ".sm-pool" },
       ],
       params: {
+        skin: "roles",
         bins: [
-          { id: "lt", label: "Lập trình viên" },
-          { id: "qt", label: "Quản trị dự án" },
+          { id: "lt", label: "Lập trình viên", art: 1 },
+          { id: "qt", label: "Quản trị dự án", art: 2 },
         ],
         items: [
           { id: "a", label: "Cẩn thận, tỉ mỉ", bin: "lt" },
@@ -50,6 +112,7 @@ TH.defineLesson("b34", {
     {
       name: "quiz-pick",
       label: "Ôn nhanh",
+      icon: "bulb",
       info: [
         { t: "Câu hỏi", x: "Đọc kĩ rồi chọn đáp án đúng.", sel: ".qp-q" },
         { t: "Lời giải", x: "Sai thì thử lại, đúng thì có lời giải ngắn.", sel: ".qp-grid" },
@@ -102,21 +165,28 @@ TH.defineLesson("b34", {
       card: { title: "Quy trình phần mềm", text: "Khảo sát, phân tích, thiết kế, lập trình, kiểm thử, chuyển giao, bảo trì. Quản trị dự án bao trùm cả quá trình." },
     },
     {
-      tab: 0,
-      text: "Công đoạn cuối của quy trình là gì?",
-      hint: "Công đoạn thứ 7 trong hàng.",
-      ask: { type: "choice", options: ["Bảo trì", "Kiểm thử", "Chuyển giao"], answer: 0 },
-      say: "Đúng, bảo trì có thể mở vòng mới!",
+      tab: 1,
+      text: "Lắp 3 công đoạn còn thiếu vào quy trình",
+      hint: "Thiết kế trước khi lập trình; kiểm thử rồi chuyển giao.",
+      when: { type: "done" },
+      say: "Quy trình đủ bảy công đoạn!",
     },
     {
       tab: 1,
+      text: "Bấm **Chạy** để xem sản phẩm đi hết quy trình",
+      hint: "Nút Chạy nằm góc phải dưới sơ đồ.",
+      when: { type: "run", ok: true },
+      say: "Từ khảo sát tới bảo trì!",
+    },
+    {
+      tab: 2,
       text: "Xếp 3 tố chất vào đúng vai trò",
       hint: "Chạm một thẻ, rồi chạm Lập trình viên hoặc Quản trị dự án.",
       when: { type: "value", v: 3 },
       say: "Mỗi vai trò cần tố chất riêng!",
     },
     {
-      tab: 1,
+      tab: 2,
       text: "Xếp nốt các tố chất còn lại",
       hint: "Tầm nhìn, kế hoạch, điều phối thuộc người quản trị.",
       when: { type: "done" },
@@ -124,14 +194,7 @@ TH.defineLesson("b34", {
       card: { title: "Các vai trò", text: "Lập trình viên viết mã. Kĩ sư phần mềm phân tích, thiết kế. Người quản trị dự án lập kế hoạch và điều phối nguồn lực." },
     },
     {
-      tab: 2,
-      text: "Trả lời đúng câu đầu tiên",
-      hint: "Chọn mục nói phát triển phần mềm gồm nhiều việc.",
-      when: { type: "answer", q: 0, ok: true },
-      say: "Lập trình chỉ là một phần!",
-    },
-    {
-      tab: 2,
+      tab: 3,
       text: "Trả lời hết 5 câu ôn nhanh",
       hint: "Bấm Câu tiếp sau mỗi câu đúng.",
       when: { type: "done" },

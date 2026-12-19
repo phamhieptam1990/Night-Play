@@ -17,10 +17,65 @@ TH.defineLesson("b32", {
   hero: "/tinhoc/lop-10/img/hero/b32.webp",
   title: "Ôn tập lập trình Python",
   fox: "Chạy thử bốn chương trình ôn tập và dò từng vòng lặp nào!",
+  learn: [
+    {
+      img: "/tinhoc/lop-10/img/learn/b32-1.svg",
+      alt: "Hàm split tách họ tên thành các từ",
+      t: "**split** tách xâu",
+      x: "split() cắt xâu theo dấu cách thành danh sách. Họ là phần tử đầu, tên là phần tử cuối (chỉ số -1).",
+      ex: "ten.split()[-1]",
+    },
+    {
+      img: "/tinhoc/lop-10/img/learn/b32-2.svg",
+      alt: "Hai danh sách song song cùng chỉ số",
+      t: "Hai **danh sách** song song",
+      x: "Hai danh sách cùng độ dài, phần tử cùng chỉ số i đi thành một cặp: tên và số đo của nó.",
+      ex: "ten[i], g[i]",
+    },
+    {
+      img: "/tinhoc/lop-10/img/learn/b32-3.svg",
+      alt: "Tờ lịch tháng hai có ngày 29",
+      t: "**Năm nhuận**",
+      x: "Chia hết cho 400, hoặc chia hết cho 4 mà không chia hết cho 100. Khi đó tháng hai có 29 ngày.",
+      ex: "nam % 4 == 0",
+    },
+    {
+      img: "/tinhoc/lop-10/img/learn/b32-4.svg",
+      alt: "Vòng lặp dừng sớm bằng break",
+      t: "Dừng sớm bằng **break**",
+      x: "Thử ước k chỉ tới căn bậc hai của n; tìm thấy ước là thoát vòng ngay, khỏi thử tiếp.",
+      ex: "while k * k <= n:",
+    },
+  ],
   tabs: [
+    {
+      name: "sortmatch",
+      label: "Kết quả?",
+      icon: "cube",
+      info: [
+        { t: "Hai ngăn", x: "Kết quả là danh sách hay xâu.", sel: ".sm-bins" },
+        { t: "Lệnh", x: "Chạm một lệnh rồi chạm ngăn em đoán.", sel: ".sm-pool" },
+      ],
+      params: {
+        skin: "drawer",
+        bins: [
+          { id: "l", label: "Danh sách", art: 1 },
+          { id: "s", label: "Xâu", art: 2 },
+        ],
+        items: [
+          { id: "a", label: "ten.split()", bin: "l" },
+          { id: "b", label: "\"-\".join(s)", bin: "s" },
+          { id: "c", label: "A + [1]", bin: "l" },
+          { id: "d", label: "ten[0]", bin: "s" },
+          { id: "e", label: "A[1:3]", bin: "l" },
+          { id: "f", label: "ten.upper()", bin: "s" },
+        ],
+      },
+    },
     {
       name: "pyrun",
       label: "Chạy thử",
+      icon: "code",
       info: [
         { t: "Chạy", x: "Chọn một ví dụ trong danh sách rồi bấm Chạy.", sel: ".pr-run" },
         { t: "Dữ liệu", x: "Sửa dữ liệu nhập để thử trường hợp khác.", sel: ".pr-ed" },
@@ -40,6 +95,7 @@ TH.defineLesson("b32", {
     {
       name: "trace",
       label: "Dò vòng",
+      icon: "step",
       info: [
         { t: "Dòng sáng", x: "Dòng sắp chạy được tô sáng.", sel: ".tr-code" },
         { t: "Bảng biến", x: "Xem k và la_nt đổi sau mỗi vòng.", sel: ".tr-vars" },
@@ -49,11 +105,13 @@ TH.defineLesson("b32", {
     {
       name: "quiz-pick",
       label: "Ôn nhanh",
+      icon: "bulb",
       info: [
         { t: "Câu hỏi", x: "Đọc kĩ rồi chọn đáp án đúng.", sel: ".qp-q" },
         { t: "Lời giải", x: "Sai thì thử lại, đúng thì có lời giải ngắn.", sel: ".qp-grid" },
       ],
       params: {
+        skin: "code",
         questions: [
           {
             q: "\"Nguyễn Văn An\".split() cho mấy phần tử?",
@@ -87,6 +145,21 @@ TH.defineLesson("b32", {
   missions: [
     {
       tab: 0,
+      text: "Xếp 3 lệnh vào đúng ngăn",
+      hint: "split và cắt lát A[1:3] cho danh sách.",
+      when: { type: "value", v: 3 },
+      say: "Em đoán đúng kiểu kết quả!",
+      card: { title: "Kiểu kết quả", text: "split và cắt lát danh sách cho danh sách; join, upper và chỉ số một kí tự cho xâu. Biết kiểu kết quả giúp viết lệnh kế tiếp." },
+    },
+    {
+      tab: 0,
+      text: "Xếp nốt các lệnh còn lại",
+      hint: "upper() và join cho xâu.",
+      when: { type: "done" },
+      say: "Sáu lệnh đã vào đúng ngăn!",
+    },
+    {
+      tab: 1,
       text: "Chạy ví dụ Họ tên",
       hint: "Bấm Chạy. Phần Đệm chỉ hiện khi tên có hơn 2 từ.",
       when: run("Đệm: Thị Mai"),
@@ -94,7 +167,7 @@ TH.defineLesson("b32", {
       card: { title: "Tách họ tên", text: "split() tách xâu thành danh sách từ. Họ là phần tử đầu, tên là phần tử cuối, đệm nối các phần tử giữa bằng join()." },
     },
     {
-      tab: 0,
+      tab: 1,
       text: "Chạy ví dụ Hành tinh",
       hint: "Bấm Sửa mã, chọn Hành tinh rồi bấm Chạy.",
       when: run("Mộc tinh 1239.5"),
@@ -102,7 +175,7 @@ TH.defineLesson("b32", {
       card: { title: "Hai danh sách", text: "Tên hành tinh và gia tốc g nằm ở hai danh sách cùng vị trí. P = P0 x g / 9,8 tính cho từng chỉ số i." },
     },
     {
-      tab: 0,
+      tab: 1,
       text: "Chạy ví dụ Ngày với 29-02-2000",
       hint: "Bấm Sửa mã, chọn Ngày rồi bấm Chạy.",
       when: run("Hợp lệ"),
@@ -110,14 +183,14 @@ TH.defineLesson("b32", {
       card: { title: "Năm nhuận", text: "Năm nhuận chia hết cho 400, hoặc chia hết cho 4 mà không chia hết cho 100. Khi đó tháng 2 có 29 ngày." },
     },
     {
-      tab: 0,
+      tab: 1,
       text: "29-02-1900 có hợp lệ không?",
       hint: "1900 chia hết cho 100 nhưng không chia hết cho 400.",
       ask: { type: "choice", options: ["Hợp lệ", "Không hợp lệ"], answer: 1 },
       say: "Đúng, 1900 không phải năm nhuận!",
     },
     {
-      tab: 1,
+      tab: 2,
       text: "Bấm Bước đến khi chạy hết",
       hint: "Quan sát k tăng và la_nt đổi.",
       when: { type: "done" },
@@ -125,21 +198,14 @@ TH.defineLesson("b32", {
       card: { title: "Chỉ thử đến căn bậc hai", text: "Nếu n có ước thì có một ước không vượt quá căn bậc hai của n, nên vòng lặp chỉ cần chạy khi k x k <= n." },
     },
     {
-      tab: 1,
+      tab: 2,
       text: "Với n = 49, vòng lặp dừng khi k bằng mấy?",
       hint: "Nhìn bảng biến lúc chạy lệnh break.",
       ask: { type: "num", label: "Giá trị k", answer: "7" },
       say: "Đúng, 7 là ước của 49!",
     },
     {
-      tab: 2,
-      text: "Trả lời đúng câu đầu tiên",
-      hint: "Chọn số phần tử sau split().",
-      when: { type: "answer", q: 0, ok: true },
-      say: "Ba từ, ba phần tử!",
-    },
-    {
-      tab: 2,
+      tab: 3,
       text: "Trả lời hết 5 câu ôn tập",
       hint: "Bấm Câu tiếp sau mỗi câu đúng.",
       when: { type: "done" },
