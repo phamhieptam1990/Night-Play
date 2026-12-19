@@ -1,0 +1,63 @@
+/* Tin học: hệ màu theo VAI TRÒ (vùng chức năng mỗi vùng một sắc), sáng + tối. Xem docs/TINHOC-WIDGETS.md mục "Màu vai trò".
+   Nạp sau th-dark, trước th-big. Chia hai bước: (1) GÁN sắc cho vùng (--zh / --zb / --zo), (2) TÔ bằng biến đó. --accent (persona) vẫn là màu nhấn chính. */
+.th-app {
+  /* sáng: sắc đậm đủ AA với chữ trắng VÀ với chữ ink trên nền nhạt; -bg = nền nhạt pha vào panel */
+  --z-blue: #1a5fc0; --z-green: #0b7a43; --z-amber: #955000; --z-violet: #6538c0; --z-rose: #be2350;
+  --z-on: #fff; --z-mix: 11%; --z-ln: 52%; --kw: var(--z-amber);
+}
+html[data-theme="dark"] .th-app {
+  /* tối: sắc sáng mềm (neon dịu), chữ trên sắc đặc là tối */
+  --z-blue: #7ab4ff; --z-green: #55e0a0; --z-amber: #ffc45c; --z-violet: #b9a0ff; --z-rose: #ff8fab;
+  --z-on: #0b0d1a; --z-mix: 17%; --z-ln: 62%;
+}
+/* ---- (1) GÁN sắc ---- */
+.th-app .th-play { --tab-hue: var(--z-blue); }
+.th-app .th-tabs .thw-tab:nth-child(5n+1), .th-app .th-infos .th-icard:nth-child(5n+1), .th-app .pipe-track > :nth-child(1) { --zh: var(--z-blue); }
+.th-app .th-tabs .thw-tab:nth-child(5n+2), .th-app .th-infos .th-icard:nth-child(5n+3), .th-app .pipe-track > :nth-child(5) { --zh: var(--z-green); }
+.th-app .th-tabs .thw-tab:nth-child(5n+3), .th-app .th-infos .th-icard:nth-child(5n+4) { --zh: var(--z-amber); }
+.th-app .th-tabs .thw-tab:nth-child(5n+4), .th-app .th-infos .th-icard:nth-child(5n+2), .th-app .pipe-track > :nth-child(3) { --zh: var(--z-violet); }
+.th-app .th-tabs .thw-tab:nth-child(5n), .th-app .th-infos .th-icard:nth-child(5n) { --zh: var(--z-rose); }
+.th-app .th-play:has(.th-tabs > :nth-child(5n+1)[aria-selected="true"]) { --tab-hue: var(--z-blue); }
+.th-app .th-play:has(.th-tabs > :nth-child(5n+2)[aria-selected="true"]) { --tab-hue: var(--z-green); }
+.th-app .th-play:has(.th-tabs > :nth-child(5n+3)[aria-selected="true"]) { --tab-hue: var(--z-amber); }
+.th-app .th-play:has(.th-tabs > :nth-child(5n+4)[aria-selected="true"]) { --tab-hue: var(--z-violet); }
+.th-app .th-play:has(.th-tabs > :nth-child(5n)[aria-selected="true"]) { --tab-hue: var(--z-rose); }
+/* ---- (2a) thanh nhiệm vụ: gradient pha accent + sắc xanh nhẹ; chấm bước: đang = hổ phách, xong = xanh lá ---- */
+html:root .th-app .th-mbar.th-glass { background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 20%, var(--panel)), color-mix(in srgb, var(--z-blue) 9%, var(--panel)) 75%);
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--line)) ; }
+.th-app .th-pips i.p-cur { background: var(--z-amber); border-color: var(--z-amber); color: var(--z-on); }
+.th-app .th-pips i.p-done { background: var(--z-green); color: var(--z-on); }
+.th-app .th-ask .th-in { border-color: color-mix(in srgb, var(--z-blue) var(--z-ln), var(--line)); background: color-mix(in srgb, var(--z-blue) var(--z-mix), var(--panel)); }
+/* ---- (2b) hàng tab: mỗi tab một sắc (viền + nền nhạt + gờ dưới); chọn = tô đặc bằng sắc của chính nó, giữ ✓ / gạch đáy ---- */
+html:root .th-app .th-tabs .thw-tab { --b-line: color-mix(in srgb, var(--zh, var(--accent)) var(--z-ln), var(--line)); --b-depth: color-mix(in srgb, var(--zh, var(--accent)) 60%, var(--panel));
+  background: color-mix(in srgb, var(--zh, var(--accent)) var(--z-mix), var(--panel)); border-color: var(--b-line); color: var(--ink); box-shadow: 0 2px 0 var(--b-depth); }
+html:root .th-app .th-tabs .thw-tab[aria-selected="true"] { --b-depth: color-mix(in srgb, var(--zh, var(--accent)) 55%, #000); background: var(--zh, var(--accent)); border-color: var(--zh, var(--accent)); color: var(--z-on);
+  box-shadow: 0 2px 0 var(--b-depth); }
+html[data-theme="dark"]:root .th-app .th-tabs .thw-tab[aria-selected="true"] { box-shadow: 0 3px 0 var(--b-depth), 0 0 14px color-mix(in srgb, var(--zh, var(--accent)) 50%, transparent); }
+html:root .th-app .th-tabs .thw-tab.th-tab-ic[aria-selected="true"] { box-shadow: inset 0 -4px 0 var(--z-on), 0 2px 0 var(--b-depth); }
+/* ---- (2c) khung widget: nền gradient nhẹ theo sắc tab đang chọn; giữ bóng gợi ý cuộn ở mép ---- */
+html:root .th-app .th-sbox { --sbg: color-mix(in srgb, var(--tab-hue) 9%, var(--panel));
+  background: linear-gradient(var(--sbg) 30%, transparent) center top / 100% 26px no-repeat local, linear-gradient(transparent, var(--sbg) 70%) center bottom / 100% 26px no-repeat local,
+    radial-gradient(farthest-side at 50% 0, color-mix(in srgb, var(--ink) 25%, transparent), transparent) center top / 100% 9px no-repeat scroll,
+    radial-gradient(farthest-side at 50% 100%, color-mix(in srgb, var(--ink) 25%, transparent), transparent) center bottom / 100% 9px no-repeat scroll,
+    linear-gradient(160deg, color-mix(in srgb, var(--tab-hue) calc(var(--z-mix) + 3%), var(--panel)), color-mix(in srgb, var(--tab-hue) 4%, var(--panel)) 70%);
+  border: 1.5px solid color-mix(in srgb, var(--tab-hue) 42%, var(--line)); }
+html[data-theme="dark"]:root .th-app .th-sbox { border-top-color: color-mix(in srgb, var(--tab-hue) 55%, var(--ink)); }
+/* ---- (2d) 3 thẻ gợi ý đáy: mỗi thẻ một sắc + badge màu ---- */
+html:root .th-app .th-infos .th-icard { --b-line: color-mix(in srgb, var(--zh, var(--accent)) 70%, var(--line)); --b-depth: color-mix(in srgb, var(--zh, var(--accent)) 55%, var(--panel));
+  background: color-mix(in srgb, var(--zh, var(--accent)) var(--z-mix), var(--panel)); border-color: var(--b-line); color: var(--ink); box-shadow: 0 2px 0 var(--b-depth); }
+html:root .th-app .th-infos .th-icard.seen { background: color-mix(in srgb, var(--zh, var(--accent)) 26%, var(--panel)); }
+html[data-theme="dark"]:root .th-app .th-infos .th-icard { box-shadow: 0 4px 0 var(--b-depth), inset 0 1px 0 color-mix(in srgb, var(--ink) 25%, transparent); }
+html:root .th-app .th-infos .th-icard .th-ibadge { background: var(--zh, var(--accent)); color: var(--z-on); box-shadow: none; }
+html:root .th-app .th-infos .th-icard .th-seen { background: var(--z-green); color: var(--z-on); }
+/* ---- (2e) vào / xử lí / ra của pipe: vào = xanh dương, xử lí = tím, ra = xanh lá; nhãn nhỏ tô sắc vùng ---- */
+.th-app .pipe-track > .pipe-box { border-color: color-mix(in srgb, var(--zh) var(--z-ln), var(--line)); background: color-mix(in srgb, var(--zh) var(--z-mix), var(--panel)); }
+.th-app .pipe-track > .pipe-box > b { color: var(--zh); }
+.th-app .pipe-track > .pipe-on { border-color: var(--zh); box-shadow: 0 0 0 2px color-mix(in srgb, var(--zh) 35%, transparent); }
+/* ---- (2f) thẻ kiến thức = hổ phách nổi; hỏi nhanh = xanh dương; ô đọc kết quả = xanh dương nhạt + vạch; ví dụ bước Học = xanh lá ---- */
+html:root .th-app .th-kcard { background: linear-gradient(135deg, color-mix(in srgb, var(--z-amber) 22%, var(--panel)), color-mix(in srgb, var(--z-amber) 8%, var(--panel))); border: 2px solid var(--z-amber); }
+.th-app .th-kcard b { color: var(--z-amber); }
+.th-app .thw-box.thw-read { background: color-mix(in srgb, var(--z-blue) var(--z-mix), var(--panel)); border-color: color-mix(in srgb, var(--z-blue) var(--z-ln), var(--line)); box-shadow: inset 4px 0 0 var(--z-blue); }
+.th-app .th-lr-ex { border-color: var(--z-green); background: color-mix(in srgb, var(--z-green) var(--z-mix), var(--panel)); }
+/* ---- (2g) chữ: từ khoá màu nổi riêng (hổ phách), không gạch chân / nền ---- */
+.th-app :is(.th-kw, .thw-kw) { color: var(--z-amber); text-decoration: none; background: none; }

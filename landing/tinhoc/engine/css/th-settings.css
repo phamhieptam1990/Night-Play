@@ -53,3 +53,6 @@
 .thpg .ag-pop .ag-opt[aria-checked="true"] { background: color-mix(in srgb, var(--accent) 14%, transparent); }
 /* "Cài đặt khác" của Tin học: bỏ Hỗ trợ mù màu + Kết nối Online/Offline (Tin học không dùng); giữ Giọng thật / Giọng đọc cho nút loa */
 .thpg .set-pop .cb-row:not(.rv-row), .thpg .set-pop .nt-row { display: none !important; }
+
+/* Tin học không còn "Cài đặt khác" (giọng thật / giọng đọc): nút loa là nhạc tập trung */
+.thpg .set-btn, .thpg .set-pop { display: none !important; }

@@ -66,22 +66,22 @@
       if (k.classList.contains("m-me-buddy")) buddy = k; else if (k.classList.contains("m-me-pt")) grid = k; else if (k.classList.contains("m-me-f")) ft = k;
       else if (k.classList.contains("m-me-g")) { if (!g1) g1 = k; else g2 = k; }
     });
-    var look = el("div", "m-me-g ths-g"), more = el("div", "m-me-g ths-g"), study = el("div", "m-me-g ths-g");
+    var look = el("div", "m-me-g ths-g"), study = el("div", "m-me-g ths-g");
     var last = T.progress.last(), lc = pg.c || null;
     study.append(link("grid", "Chọn lớp", "Lớp 3 đến 12", "/tinhoc/"));
     if (lc && (lc.READY || []).length) study.append(link("play", last && last.cls === lc.id && last.n ? "Tiếp tục bài " + last.n : "Học " + lc.name, pg.s, "/tinhoc/" + lc.id + "/" + (last && last.cls === lc.id && last.n ? "#" + T.lid(last.n) : "")));
     if (g2) [].slice.call(g2.children).forEach(function (r) {
       var l = ((r.querySelector(".m-me-l") || {}).textContent || "").trim();
       if (/^(Độ tuổi|Age)/i.test(l) || /mù màu|Colou?r ?blind|Kết nối|Connection/i.test(l)) { r.remove(); return; }
-      (/^(Giao diện|Cỡ chữ|Chữ dễ đọc|Appearance|Text size|Easy)/i.test(l) ? look : more).append(r);
+      if (/^(Giao diện|Cỡ chữ|Chữ dễ đọc|Appearance|Text size|Easy)/i.test(l)) look.append(r); else r.remove(); /* bỏ "Cài đặt khác" (giọng thật/giọng đọc): nút loa giờ là nhạc */
     });
     look.append(focusRow());
     var fb = g1 && [].slice.call(g1.querySelectorAll(".m-me-row")).filter(function (r) { return /Góp ý|Feedback/i.test(r.textContent); })[0];
-    if (fb) more.append(fb);
+    if (fb) study.append(fb);
     body.textContent = "";
     body.append(head("book", "Học tập"), study, head("palette", "Giao diện"));
     if (buddy) body.append(buddy); if (grid) body.append(grid);
-    body.append(look, head("settings", "Cài đặt khác"), more);
+    body.append(look);
     if (ft) { body.append(head("home", "Học Vui")); body.append(ft); iconLinks(ft); }
     iconRows(body);
   }
