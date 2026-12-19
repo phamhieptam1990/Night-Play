@@ -6,29 +6,38 @@ TH.defineLesson("b07", {
   hero: "/tinhoc/lop-10/img/hero/b07.webp",
   title: "Thực hành sử dụng thiết bị số thông dụng",
   fox: "Khám phá điện thoại rồi làm theo từng bước nào!",
+  learn: [
+    { img: "/tinhoc/lop-10/img/learn/b07-1.svg", alt: "Điện thoại khối nổi toả sóng, bên cạnh bóng đèn", t: "Điện thoại **thông minh**", x: "Máy có **hệ điều hành** và chạy được nhiều ứng dụng, khác điện thoại chỉ nghe gọi. Phần lớn chạy iOS hoặc Android.", ex: "Nút khóa bật máy hoặc tắt màn hình." },
+    { img: "/tinhoc/lop-10/img/learn/b07-2.svg", alt: "Điện thoại mổ xẻ lộ ra pin, camera, loa và SIM", t: "**Linh kiện** bên trong", x: "**Pin** cấp điện, **camera** chụp ảnh, **loa** phát âm thanh, **SIM** nối mạng di động. Thiếu một món là máy mất một việc.", ex: "Thanh trạng thái cho biết sóng, giờ và pin." },
+    { img: "/tinhoc/lop-10/img/learn/b07-3.svg", alt: "Ba khối ứng dụng cạnh một đám mây", t: "Ba nhóm **ứng dụng**", x: "Ứng dụng **có sẵn** như Máy ảnh, **học trực tuyến** như Zoom, Meet và **đám mây** như OneDrive, Google Drive.", ex: "Android có nút Quay lại và Tổng quan." },
+    { img: "/tinhoc/lop-10/img/learn/b07-4.svg", alt: "Cây thư mục nhiều tầng nối lên đám mây", t: "**Tệp** và thư mục", x: "Tệp xếp thành **cây thư mục**, bắt đầu từ thư mục gốc. **Sao lưu** lên đám mây để ảnh không mất khi hỏng máy.", ex: "Ảnh chụp nằm trong DCIM, rồi Camera." },
+  ],
   tabs: [
     {
-      name: "reveal",
-      label: "Điện thoại",
+      name: "assemble",
+      label: "Lắp máy",
+      icon: "mobile",
       info: [
-        { t: "Các vùng", x: "Mỗi thẻ là một nút hoặc vùng trên điện thoại.", sel: ".rv-list" },
-        { t: "Chi tiết", x: "Chạm thẻ để đọc tác dụng.", sel: ".rv-det" },
+        { t: "Bản vẽ máy", x: "Bốn ô nét đứt là chỗ của **pin**, **camera**, **loa** và **SIM**.", sel: ".as-stage" },
+        { t: "Khay linh kiện", x: "Chạm một linh kiện rồi chạm ô muốn lắp. Có một món **không** thuộc điện thoại.", sel: ".as-dock" },
       ],
       params: {
-        need: 4,
-        items: [
-          { t: "Nút khóa", x: "Bật máy hoặc tắt màn hình.", tag: "Thân máy" },
-          { t: "Âm lượng", x: "Nút tăng, giảm âm lượng; vài máy có nút bật/tắt âm.", tag: "Thân máy" },
-          { t: "Trạng thái", x: "Thanh đầu màn hình: kết nối, giờ, phần trăm pin.", tag: "Màn hình" },
-          { t: "Ứng dụng", x: "Biểu tượng để chạm mở; thanh truy cập nhanh nằm ở cuối.", tag: "Màn hình" },
-          { t: "Quay lại", x: "Nút điều hướng Android, quay về màn hình trước.", tag: "Điều hướng" },
-          { t: "Tổng quan", x: "Nút điều hướng hiện các ứng dụng đang chạy.", tag: "Điều hướng" },
+        scene: "phone",
+        prompt: "Lắp **4 linh kiện** vào máy.",
+        done: "Điện thoại đã bật!",
+        parts: [
+          { id: "bat", label: "Pin", slot: "bat", why: "**Pin** cấp điện cho cả máy hoạt động.", hint: "Pin là khối to nhất, cần chỗ rộng." },
+          { id: "cam", label: "Camera", slot: "cam", why: "**Camera** chụp ảnh và quay phim.", hint: "Camera cần nằm ở góc để nhìn ra ngoài." },
+          { id: "spk", label: "Loa", slot: "spk", why: "**Loa** phát ra âm thanh và tiếng gọi.", hint: "Loa phát tiếng, thường gần mép máy." },
+          { id: "sim", label: "SIM", slot: "sim", why: "Thẻ **SIM** nối máy vào mạng di động.", hint: "Thẻ SIM là thẻ nhỏ nối mạng di động." },
         ],
+        decoys: [{ id: "hdd", label: "Ổ cứng", icon: "database", hint: "**Ổ cứng** thuộc máy tính để bàn; điện thoại dùng bộ nhớ trong." }],
       },
     },
     {
       name: "sortmatch",
       label: "Ứng dụng",
+      icon: "cloud",
       info: [
         { t: "Ba nhóm", x: "Có sẵn, học trực tuyến và lưu trữ đám mây.", sel: ".sm-bins" },
         { t: "Thẻ ứng dụng", x: "Chạm một thẻ rồi chạm nhóm phù hợp.", sel: ".sm-pool" },
@@ -52,6 +61,7 @@ TH.defineLesson("b07", {
     {
       name: "stepguide",
       label: "Làm thử",
+      icon: "step",
       info: [
         { t: "Các bước", x: "Bốn việc theo thứ tự.", sel: ".sg-pips" },
         { t: "Hình minh họa", x: "Vòng nhấp nháy chỉ chỗ cần chạm.", sel: ".sg-art" },
@@ -90,18 +100,18 @@ TH.defineLesson("b07", {
   missions: [
     {
       tab: 0,
-      text: "Xem 2 thẻ trên điện thoại",
-      hint: "Chạm vào các thẻ trong danh sách.",
-      when: { type: "view", seen: 2 },
-      say: "Mỗi nút một việc riêng!",
-      card: { title: "Nút bên thân máy", text: "Nút khóa bật máy hoặc tắt màn hình; nút âm lượng chỉnh to nhỏ." },
+      text: "Lắp 2 linh kiện vào điện thoại",
+      hint: "Chạm linh kiện, rồi chạm ô nét đứt.",
+      when: { type: "value", v: 2 },
+      say: "Mỗi linh kiện một việc riêng!",
+      card: { title: "Bên trong điện thoại", text: "Pin cấp điện, camera chụp ảnh, loa phát âm thanh, thẻ SIM nối mạng di động." },
     },
     {
       tab: 0,
-      text: "Xem đủ 4 thẻ",
-      hint: "Thử các thẻ Màn hình và Điều hướng.",
-      when: { type: "all" },
-      say: "Em biết đường quanh điện thoại rồi!",
+      text: "Lắp đủ 4 linh kiện để bật máy",
+      hint: "Không lắp ổ cứng: đó là của máy tính.",
+      when: { type: "done" },
+      say: "Máy sáng rồi, em lắp đúng hết!",
       card: { title: "Hai hệ điều hành", text: "Phần lớn điện thoại và máy tính bảng chạy iOS của Apple hoặc Android của Google." },
     },
     {

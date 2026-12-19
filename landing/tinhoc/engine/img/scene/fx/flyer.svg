@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360" width="960" height="1440">
+<rect width="240" height="360" fill="#fff8e7"/><rect x="0" y="0" width="240" height="14" fill="#e8553d"/>
+<text x="12" y="52" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="30" fill="#1b2a4a">HỘI CHỢ</text>
+<text x="12" y="86" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="30" fill="#e8553d">SÁCH XUÂN</text>
+<rect x="12" y="102" width="216" height="3" fill="#1b2a4a"/>
+<circle cx="170" cy="160" r="40" fill="#ffc93c"/><path d="M130 200 L170 150 L214 200Z" fill="#2f9e6b"/>
+<text x="12" y="250" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#1b2a4a">Sân trường, 8:00 – 17:00</text>
+<text x="12" y="270" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#1b2a4a">Miễn phí vào cửa cho học sinh</text>
+<rect x="12" y="294" width="96" height="32" rx="6" fill="#1b2a4a"/>
+<text x="26" y="316" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="14" fill="#fff">ĐĂNG KÍ</text>
+</svg>

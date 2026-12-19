@@ -1,43 +1,43 @@
 /* Bài 15. Hoàn thiện hình ảnh đồ họa (Tin học 10, Chủ đề 4, Inkscape). Diễn đạt lại theo SGK; hình tự vẽ. Định dạng: docs/TINHOC-FORMAT.md */
 (function () {
-var PG = [{ k: "rect", x: 52, y: 4, w: 56, h: 82, r: 3, f: "p", s: "i" }];
 TH.defineLesson("b15", {
   head: ["Tờ rơi:", "ghép hình và xuất PNG"],
   hero: "/tinhoc/lop-10/img/hero/b15.webp",
   title: "Hoàn thiện hình ảnh đồ họa",
   fox: "Dựng tờ rơi từng bước rồi xuất ảnh nào!",
+  learn: [
+    { img: "/tinhoc/lop-10/img/learn/b15-1.svg", alt: "Trang giấy chia ô cho tiêu đề, hình và chữ", t: "**Dàn trang** tờ rơi", x: "Sắp **tiêu đề**, hình và chữ vào đúng chỗ để dễ đọc. Khối quan trọng nhất to nhất và nằm ở **đầu trang**.", ex: "Tên hội chợ đặt trên cùng." },
+    { img: "/tinhoc/lop-10/img/learn/b15-2.svg", alt: "Hai hình tròn chồng nhau thành một hình mới", t: "**Union** và **Difference**", x: "**Union** gộp nhiều hình thành một. **Difference** lấy hình dưới rồi cắt đi phần hình trên chồng vào.", ex: "Tạo răng cưa của dây cờ và bong bóng." },
+    { img: "/tinhoc/lop-10/img/learn/b15-3.svg", alt: "Ba lớp hình xếp chồng được gom thành một nhóm", t: "**Group** và lớp", x: "**Group** gom nhiều đối tượng để di chuyển, co giãn cùng lúc. Hình vẽ sau nằm ở **lớp trên**.", ex: "Nền vẽ trước, chi tiết vẽ sau." },
+    { img: "/tinhoc/lop-10/img/learn/b15-4.svg", alt: "Lưới điểm ảnh của tệp PNG kèm mũi tên xuất ra", t: "Xuất **PNG**", x: "Rộng × cao là số **điểm ảnh**: càng nhiều thì ảnh càng nét nhưng tệp **nặng** hơn. PNG phóng to sẽ vỡ hạt.", ex: "300 × 200 = 60 000 điểm ảnh." },
+  ],
   tabs: [
     {
-      name: "stepguide",
+      name: "assemble",
       label: "Tờ rơi",
+      icon: "puzzle",
       info: [
-        { t: "Sáu bước", x: "Dựng tờ rơi từ nền đến xuất ảnh.", sel: ".sg-pips" },
-        { t: "Hình mẫu", x: "Vòng nhấp nháy chỉ phần đang làm.", sel: ".sg-art" },
+        { t: "Khung trang", x: "Bốn ô nét đứt là chỗ của **tiêu đề**, **hình**, **chữ** và **logo**.", sel: ".as-stage" },
+        { t: "Khối nội dung", x: "Chạm một khối rồi chạm ô. Có một khối **không** nên đặt vào.", sel: ".as-dock" },
       ],
       params: {
-        doneLabel: "Em làm xong",
-        steps: [
-          { t: "Nền và dây cờ", x: "Union tam giác thành dây, Difference cắt răng.", tip: "Thêm dải vàng dưới.",
-            art: PG.concat([{ k: "rect", x: 54, y: 6, w: 52, h: 52, f: "a" }, { k: "rect", x: 54, y: 66, w: 52, h: 18, f: "o" },
-              { k: "path", d: "M56 8 L68 8 L62 20 Z M72 8 L84 8 L78 20 Z M88 8 L100 8 L94 20 Z", f: "p" }, { k: "hot", x: 80, y: 32, r: 14 }]) },
-          { t: "Sách và giá sách", x: "Gáy sách là chữ nhật có dải chuyển sắc.", tip: "Sao chép, đổi cỡ và màu.",
-            art: PG.concat([{ k: "rect", x: 62, y: 34, w: 10, h: 28, f: "m" }, { k: "rect", x: 74, y: 40, w: 10, h: 22, f: "a" }, { k: "rect", x: 58, y: 62, w: 44, h: 4, f: "i" },
-              { k: "hot", x: 80, y: 48, r: 12 }]) },
-          { t: "Văn bản", x: "Mỗi đoạn chữ là một đối tượng riêng.", tip: "Tên hội chợ to nhất.",
-            art: PG.concat([{ k: "text", x: 80, y: 30, t: "HỘI SÁCH", size: 7, f: "i" }, { k: "text", x: 80, y: 42, t: "8H – 21H", size: 6, f: "m" }, { k: "hot", x: 80, y: 28, r: 14 }]) },
-          { t: "Bong bóng", x: "Elip và tam giác chồng nhau, rồi Union.", tip: "Đặt chữ vào, chỉnh lớp.",
-            art: PG.concat([{ k: "circle", x: 80, y: 40, r: 14, f: "o" }, { k: "path", d: "M74 50 L72 62 L84 52 Z", f: "o" }, { k: "hot", x: 80, y: 42, r: 16 }]) },
-          { t: "Nét đứt", x: "Đường Pen, Width = 1, chọn kiểu Dashes.", tip: "Ngăn thời gian và địa điểm.",
-            art: PG.concat([{ k: "line", x1: 58, y1: 46, x2: 66, y2: 46, s: "i" }, { k: "line", x1: 72, y1: 46, x2: 80, y2: 46, s: "i" }, { k: "line", x1: 86, y1: 46, x2: 94, y2: 46, s: "i" },
-              { k: "hot", x: 80, y: 46, r: 16 }]) },
-          { t: "Xuất PNG", x: "File, Export PNG Image, chọn vùng xuất.", tip: "Phím tắt Shift + Ctrl + E.",
-            art: PG.concat([{ k: "text", x: 80, y: 50, t: "PNG", size: 14, f: "a" }, { k: "hot", x: 80, y: 46, r: 16 }]) },
+        scene: "page",
+        mode: "layout",
+        prompt: "Dàn **4 khối** vào tờ rơi.",
+        done: "Tờ rơi đã dàn xong!",
+        parts: [
+          { id: "head", label: "Tiêu đề", slot: "head", why: "Tên hội chợ to nhất, nằm **đầu trang**.", hint: "Khối to nhất đặt ở đầu trang." },
+          { id: "pic", label: "Hình", slot: "pic", why: "**Hình lớn** thu hút mắt, đặt bên trái.", hint: "Hình cần một ô cao và rộng." },
+          { id: "txt", label: "Chữ", slot: "txt", why: "Mỗi đoạn chữ là một **đối tượng riêng**.", hint: "Đoạn chữ ngắn nằm cạnh hình." },
+          { id: "logo", label: "Logo", slot: "logo", why: "**Logo** nhỏ, đặt cuối để nhận diện.", hint: "Logo nhỏ, đặt ở góc cuối." },
         ],
+        decoys: [{ id: "deco", label: "Nền mờ", icon: "photo", hint: "Hình trang trí lớn sẽ **che chữ**, để sau." }],
       },
     },
     {
       name: "vecedit",
       label: "Xuất PNG",
+      icon: "photo",
       info: [
         { t: "Kích thước", x: "Chọn hoặc gõ chiều rộng, chiều cao tự theo tỉ lệ 3 : 2.", sel: ".ve-xrow" },
         { t: "Điểm ảnh", x: "Rộng × cao là số điểm ảnh; càng nhiều tệp càng nặng.", sel: ".ve-xbox" },
@@ -47,6 +47,7 @@ TH.defineLesson("b15", {
     {
       name: "quiz-pick",
       label: "Hỏi nhanh",
+      icon: "bulb",
       info: [
         { t: "Câu hỏi", x: "Chọn đáp án đúng, sai thì thử lại.", sel: ".qp-q" },
         { t: "Lời giải", x: "Đúng thì có lời giải ngắn.", sel: ".qp-grid" },
@@ -81,21 +82,34 @@ TH.defineLesson("b15", {
         ],
       },
     },
+    {
+      name: "slidefx",
+      label: "In ảnh",
+      info: [
+        { t: "Phóng 1 inch", x: "Hình nhỏ là chỗ **phóng to 1 inch** của tờ rơi: ít dpi thì ô vuông to, chữ răng cưa.", sel: ".fx-fig" },
+        { t: "Hai chế độ", x: "Chạm biểu tượng bên trái để đổi **kích thước in** (dpi) hay **độ phân giải** (px).", sel: ".fx-ctl" },
+      ],
+      params: {
+        modes: ["dpi", "pixel"],
+        dpi: { steps: [72, 150, 300, 600], start: 600, reach: [72, 300], inches: [4, 6] },
+        pixel: { steps: [8, 16, 32, 64, 128], start: 128, reach: [8, 128] },
+      },
+    },
   ],
   missions: [
     {
       tab: 0,
-      text: "Làm xong 3 bước đầu của tờ rơi",
-      hint: "Chạm Em làm xong ở mỗi bước.",
-      when: { type: "step", done: 3 },
-      say: "Nền, sách và chữ đã xong!",
+      text: "Dàn 2 khối vào tờ rơi",
+      hint: "Chạm khối, rồi chạm ô nét đứt.",
+      when: { type: "value", v: 2 },
+      say: "Đã có đầu trang và hình!",
       card: { title: "Chia nhóm đối tượng", text: "Tờ rơi chia thành các nhóm nhỏ: nền, dây cờ, sách, chữ, bong bóng, nét đứt. Làm từng nhóm cho dễ." },
     },
     {
       tab: 0,
-      text: "Hoàn thành cả 6 bước",
-      hint: "Chạm Em làm xong ở các bước còn lại.",
-      when: { type: "all" },
+      text: "Dàn đủ 4 khối",
+      hint: "Không đặt hình mờ: nó che chữ.",
+      when: { type: "done" },
       say: "Tờ rơi hoàn thành!",
       card: { title: "Union và Difference", text: "Union gộp hình; Difference cắt hình dưới theo hình trên. Dùng để tạo răng cưa và bong bóng." },
     },
@@ -128,9 +142,24 @@ TH.defineLesson("b15", {
       when: { type: "done" },
       say: "Em hoàn thiện được hình đồ họa rồi!",
     },
+    {
+      tab: 3,
+      text: "Đặt **300 dpi** để in sắc nét",
+      hint: "Chạm − hoặc kéo thanh tới 300 dpi.",
+      when: { type: "reach", mode: "dpi", v: 300 },
+      say: "300 dpi là chuẩn in tờ rơi!",
+      card: { title: "dpi và px", text: "dpi là số điểm ảnh trên mỗi inch khi in. Tờ 4×6 inch ở 300 dpi có 1200 × 1800 px." },
+    },
+    {
+      tab: 3,
+      text: "Tờ rộng 4 inch, in 300 dpi cần ảnh rộng bao nhiêu px?",
+      hint: "4 × 300.",
+      ask: { type: "num", label: "Số px", answer: "1200" },
+      say: "Đúng, 1200 px!",
+    },
   ],
   cards: [
-    { when: { type: "step", done: 1 }, title: "Bắt đầu từ nền", text: "Nền vẽ trước nằm lớp dưới; các chi tiết vẽ sau sẽ nằm lên trên." },
+    { when: { type: "place", ok: true }, title: "Bắt đầu từ nền", text: "Nền vẽ trước nằm lớp dưới; các chi tiết vẽ sau sẽ nằm lên trên." },
   ],
 });
 })();

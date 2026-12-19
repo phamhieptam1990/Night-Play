@@ -35,3 +35,8 @@ Lưu ý: check-inclusive quét server :3000 của nó, kết quả chỉ tham kh
 - netsim + b08, b10 (+learn) → ảnh d2b/
 - slidefx + b06 (+learn), đoạn dán b15 trong báo cáo → ảnh d2c/
 Khi xong: duyệt ảnh, ghép đoạn slidefx vào b15, commit; rồi hỗ trợ `icon` cho tab (th-play.js), Đợt 3 (flow, varroom), Đợt 4, Đợt L (learn các bài còn thiếu), cổng cuối, deploy.
+
+## Cập nhật (cùng ngày)
+- Đã commit: tab 1 hàng cuộn ngang, header tự ẩn trong bài (web/iPad), từ khoá chỉ đổi màu (không gạch chân/nền), nút loa = nhạc tập trung (th-music.js; giọng máy tiếng Việt khó nghe).
+- Đợt 2: assemble (b07,b15) và netsim (b08,b10) XONG, đã duyệt ảnh, CHƯA commit; slidefx (b06) còn chạy → khi xong ghép đoạn slidefx vào b15, commit.
+- Việc cần làm sau: iPad/web widget còn nhỏ trong khung lớn (vd assemble b15 ở 820: nhiều khoảng trống dưới) → ở >=700px cho widget phóng to/căn giữa; hỗ trợ `icon` cho tab; giọng đọc còn ở lời linh vật (hỏi user có muốn bỏ).

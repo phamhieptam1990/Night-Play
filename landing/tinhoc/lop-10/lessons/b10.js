@@ -1,46 +1,39 @@
 /* Bài 10. Thực hành khai thác tài nguyên trên Internet (Tin học 10, Chủ đề 2). Diễn đạt lại theo SGK; hình tự vẽ. Định dạng: docs/TINHOC-FORMAT.md */
 (function () {
-var BOX = [{ k: "rect", x: 10, y: 14, w: 64, h: 60, r: 5, f: "p", s: "i" }, { k: "rect", x: 86, y: 14, w: 64, h: 60, r: 5, f: "p", s: "i" }];
 TH.defineLesson("b10", {
   head: ["Khai thác mạng:", "dịch thuật và học liệu mở"],
   hero: "/tinhoc/lop-10/img/hero/b10.webp",
   title: "Thực hành khai thác tài nguyên trên Internet",
   fox: "Dịch một câu rồi tìm học liệu mở nào!",
+  learn: [
+    { img: "/tinhoc/lop-10/img/learn/b10-1.svg", alt: "Hai khung chữ có mũi tên đổi chiều", t: "**Dịch** trực tuyến", x: "Chọn ngôn ngữ **nguồn** và **đích**, nhập chữ, tệp hoặc giọng nói. Máy dịch chưa trau chuốt hết.", ex: "Nên đọc lại và sửa chỗ chưa tự nhiên." },
+    { img: "/tinhoc/lop-10/img/learn/b10-2.svg", alt: "Thanh địa chỉ trình duyệt có đường dẫn", t: "**URL** và tên miền", x: "Mỗi trang web có địa chỉ **URL**. Tên miền dễ nhớ hơn dãy số **IP** của máy chủ.", ex: "igiaoduc.vn là tên miền kho học liệu của Bộ." },
+    { img: "/tinhoc/lop-10/img/learn/b10-3.svg", alt: "Quả cầu DNS nối trình duyệt và máy chủ", t: "**DNS** làm gì?", x: "Máy chủ **DNS** đổi tên miền thành địa chỉ IP. Có IP rồi, trình duyệt xin **trang web** từ máy chủ.", ex: "Giống tra danh bạ trước khi gọi điện." },
+    { img: "/tinhoc/lop-10/img/learn/b10-4.svg", alt: "Cuốn sách mở dưới đám mây", t: "**Học liệu mở**", x: "Tài liệu học tập đưa lên Internet cho dùng **miễn phí**. Tìm ở igiaoduc.vn theo cây thư mục.", ex: "Năm 2002, MIT mở nội dung giảng dạy." },
+  ],
   tabs: [
     {
-      name: "stepguide",
-      label: "Dịch",
+      name: "netsim",
+      label: "URL",
       info: [
-        { t: "Các bước", x: "Bốn việc theo thứ tự, từ mở trang đến sao chép kết quả.", sel: ".sg-pips" },
-        { t: "Hình minh họa", x: "Vòng nhấp nháy chỉ chỗ cần chạm.", sel: ".sg-art" },
+        { t: "Đường đi", x: "Trình duyệt hỏi **DNS** địa chỉ, rồi xin trang từ máy chủ.", sel: ".ns-stage" },
+        { t: "Chặng tiếp", x: "Bấm nút phát để gói tin đi một chặng.", sel: ".ns-foot" },
       ],
       params: {
-        doneLabel: "Em làm xong",
-        steps: [
-          {
-            t: "Mở Google Dịch",
-            x: "Vào translate.google.com, thấy hai khung.",
-            tip: "Trái là ngôn ngữ nguồn, phải là ngôn ngữ đích.",
-            art: BOX.concat([{ k: "text", x: 42, y: 48, t: "Nguồn", size: 9 }, { k: "text", x: 118, y: 48, t: "Đích", size: 9 }, { k: "hot", x: 42, y: 30, r: 10 }]),
-          },
-          {
-            t: "Chọn hai ngôn ngữ",
-            x: "Chọn ngôn ngữ nguồn và đích; có nút đảo chiều.",
-            tip: "Có ô tìm kiếm để tìm ngôn ngữ.",
-            art: BOX.concat([{ k: "icon", n: "plus", x: 72, y: 36, size: 16 }, { k: "hot", x: 80, y: 44, r: 11 }]),
-          },
-          {
-            t: "Nhập nội dung",
-            x: "Gõ chữ, nói vào micro hoặc nhập từ tệp.",
-            tip: "Tệp được nhận: Word, Excel, PowerPoint, PDF.",
-            art: BOX.concat([{ k: "line", x1: 18, y1: 40, x2: 64, y2: 40, s: "m" }, { k: "line", x1: 18, y1: 52, x2: 56, y2: 52, s: "m" }, { k: "hot", x: 42, y: 42, r: 14 }]),
-          },
-          {
-            t: "Nghe và sao chép",
-            x: "Bấm loa để nghe, rồi chọn kết quả và sao chép.",
-            tip: "Bấm loa hai lần thì đọc chậm hơn. Cần đọc lại bản dịch.",
-            art: BOX.concat([{ k: "line", x1: 94, y1: 40, x2: 142, y2: 40, s: "m" }, { k: "hot", x: 118, y: 62, r: 10 }]),
-          },
+        mode: "url",
+        finish: "Xong! Trang web đã về **trình duyệt** sau bốn chặng.",
+        nodes: [
+          { id: "pc", type: "pc", label: "Trình duyệt", x: 12, y: 50 },
+          { id: "rt", type: "router", label: "Router", x: 40, y: 50 },
+          { id: "dns", type: "dns", label: "DNS", x: 80, y: 22 },
+          { id: "sv", type: "server", label: "Máy chủ web", x: 80, y: 78 },
+        ],
+        links: [["pc", "rt"], ["rt", "dns"], ["rt", "sv"]],
+        tasks: [
+          { from: "pc", to: "dns", t: "**1.** Hỏi DNS địa chỉ của tên miền", x: "Máy chưa biết IP của igiaoduc.vn." },
+          { from: "dns", to: "pc", t: "**2.** DNS trả về địa chỉ **IP**", x: "DNS như danh bạ: tên đổi thành số." },
+          { from: "pc", to: "sv", t: "**3.** Xin **trang web** từ máy chủ", x: "Gửi yêu cầu tới địa chỉ IP đó." },
+          { from: "sv", to: "pc", t: "**4.** Máy chủ gửi trang về", x: "Trang hiện lên màn hình." },
         ],
       },
     },
@@ -81,26 +74,26 @@ TH.defineLesson("b10", {
   missions: [
     {
       tab: 0,
-      text: "Làm xong 2 bước đầu",
-      hint: "Chạm Em làm xong ở mỗi bước.",
-      when: { type: "step", done: 2 },
-      say: "Tốt lắm, còn hai bước nữa!",
-      card: { title: "Ngôn ngữ nguồn và đích", text: "Nguồn là ngôn ngữ em cần dịch (khung trái), đích là ngôn ngữ nhận kết quả (khung phải)." },
+      text: "Gửi 2 chặng đầu: hỏi **DNS** rồi nhận IP",
+      hint: "Bấm nút phát hai lần.",
+      when: { type: "value", v: 2 },
+      say: "Có địa chỉ IP rồi, đi tìm trang thôi!",
+      card: { title: "DNS", text: "**DNS** đổi tên miền dễ nhớ thành địa chỉ **IP** mà máy tính hiểu, như danh bạ điện thoại." },
     },
     {
       tab: 0,
-      text: "Hoàn thành cả 4 bước",
-      hint: "Chạm Em làm xong ở hai bước cuối.",
-      when: { type: "all" },
-      say: "Em đã biết dịch một đoạn văn!",
-      card: { title: "Đọc lại bản dịch", text: "Máy dịch chưa trau chuốt hết; em nên đọc lại và sửa chỗ chưa tự nhiên." },
+      text: "Hoàn thành cả **4 chặng** tới trang web",
+      hint: "Bấm nút phát cho tới khi xong.",
+      when: { type: "done" },
+      say: "Trang web đã về trình duyệt!",
+      card: { title: "Từ URL tới trang", text: "Trình duyệt hỏi **DNS** lấy địa chỉ IP, rồi xin trang từ **máy chủ web** và hiện lên màn hình." },
     },
     {
       tab: 0,
-      text: "Muốn nghe bản dịch thì bấm biểu tượng nào?",
-      hint: "Nhớ bước Nghe và sao chép.",
-      ask: { type: "choice", options: ["Loa", "Micro", "Mũi tên đổi chiều", "Dấu cộng"], answer: 0 },
-      say: "Đúng, nút loa!",
+      text: "Tắt **DNS** rồi thử gửi lại chặng đầu",
+      hint: "Chạm nút phích cắm, chạm DNS, rồi quay về nút phát.",
+      when: { type: "send", from: "pc", to: "dns", ok: false },
+      say: "Tắt DNS thì không tìm được địa chỉ!",
     },
     {
       tab: 1,
