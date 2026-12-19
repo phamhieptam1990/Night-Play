@@ -4,6 +4,12 @@ TH.defineLesson("b11", {
   hero: "/tinhoc/lop-10/img/hero/b11.webp",
   title: "Ứng xử trên môi trường số. Nghĩa vụ tôn trọng bản quyền",
   fox: "Chọn cách ứng xử đúng và phân loại bản quyền nào!",
+  learn: [
+    { img: "/tinhoc/lop-10/img/learn/b11-1.svg", alt: "Cán cân giữa trái tim và cuốn luật", t: "**Đạo đức** và **pháp luật**", x: "Ứng xử trên mạng cần vừa đúng luật vừa đúng đạo đức. Luật là mức tối thiểu, đạo đức đòi hỏi nhiều hơn.", ex: "Tin thật nhưng làm bạn bị tổn thương vẫn không nên đăng." },
+    { img: "/tinhoc/lop-10/img/learn/b11-2.svg", alt: "Hai bài đăng, một bài có dấu tích, một bài bị gạch", t: "Đăng tin **có trách nhiệm**", x: "Trước khi đăng hay chia sẻ, hãy kiểm tra nguồn và nghĩ đến người bị nhắc tới trong tin.", ex: "Thấy tin lạ, em hỏi người lớn rồi mới chuyển tiếp." },
+    { img: "/tinhoc/lop-10/img/learn/b11-3.svg", alt: "Ổ khoá bảo vệ bức tranh và nốt nhạc", t: "**Bản quyền** tác phẩm", x: "Tác giả có quyền nhân thân gắn với tên mình và quyền tài sản gắn với lợi ích kinh tế từ tác phẩm.", ex: "Muốn dùng bài hát của người khác cần được phép." },
+    { img: "/tinhoc/lop-10/img/learn/b11-4.svg", alt: "Đĩa gốc bị sao thành bản lậu và đĩa bản mua có dấu tích", t: "Dùng **bản lậu** là sai", x: "Sao chép, bẻ khoá hay cài một bản cho nhiều máy là **vi phạm** bản quyền dù em không biết.", ex: "Mua một bản và chỉ cài đúng số máy cho phép." },
+  ],
   tabs: [
     {
       name: "quiz-pick",

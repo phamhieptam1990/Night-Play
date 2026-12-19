@@ -4,6 +4,12 @@ TH.defineLesson("b14", {
   hero: "/tinhoc/lop-10/img/hero/b14.webp",
   title: "Làm việc với đối tượng đường và văn bản",
   fox: "Uốn đường cong rồi cho chữ chạy theo nào!",
+  learn: [
+    { img: "/tinhoc/lop-10/img/learn/b14-1.svg", alt: "Đường uốn qua một điểm tròn và một điểm hình thoi", t: "**Điểm neo** trên đường", x: "Đường được dựng từ các điểm neo. Điểm tròn làm đường trơn, điểm hình thoi tạo chỗ gấp góc.", ex: "Nét chữ S cần điểm trơn, góc bàn cần điểm góc." },
+    { img: "/tinhoc/lop-10/img/learn/b14-2.svg", alt: "Đường cong và hai tay cầm kéo từ điểm neo", t: "Đường cong **Bézier**", x: "Kéo tay cầm ở điểm neo để uốn đường cong. Tay cầm càng dài, đường càng phồng.", ex: "Kéo hai tay cầm lên để vẽ nét cầu vồng." },
+    { img: "/tinhoc/lop-10/img/learn/b14-3.svg", alt: "Hình chữ nhật chuyển thành đường có bốn điểm neo", t: "Hình khối thành **đường**", x: "Lệnh **Object to Path** đổi hình khối thành đường để em chỉnh từng điểm neo.", ex: "Biến hình chữ nhật thành hình thang bằng cách kéo một góc." },
+    { img: "/tinhoc/lop-10/img/learn/b14-4.svg", alt: "Chữ cái xếp thành vòng cung", t: "Chữ chạy theo **đường**", x: "**Put on Path** đặt chữ lên đường em chọn, chữ uốn theo đường đó.", ex: "Dòng chúc mừng uốn cong trên tấm thiệp." },
+  ],
   tabs: [
     {
       name: "vecedit",

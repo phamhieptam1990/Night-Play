@@ -4,6 +4,12 @@ TH.defineLesson("b13", {
   hero: "/tinhoc/lop-10/img/hero/b13.webp",   // (tùy chọn) ảnh hero WebP ≤60KB, vd "/tinhoc/lop-10/img/hero/b13.webp"
   title: "Bổ sung các đối tượng đồ họa",
   fox: "Vẽ sao rồi ghép hình nào!",
+  learn: [
+    { img: "/tinhoc/lop-10/img/learn/b13-1.svg", alt: "Ngôi sao năm cánh và các thanh trượt", t: "Vẽ **ngôi sao**", x: "Kéo thanh để đổi số đỉnh và độ nhọn của sao. Hình vectơ là công thức nên sửa lúc nào cũng được.", ex: "Sao 5 cánh làm huy hiệu, sao nhiều cánh làm bông hoa." },
+    { img: "/tinhoc/lop-10/img/learn/b13-2.svg", alt: "Hình vuông và hình tròn hợp thành một mảng liền", t: "Phép **hợp**", x: "Union gộp nhiều hình chồng nhau thành một hình liền, mất các nét ở chỗ giao.", ex: "Hợp hình vuông với hình tròn thành hình ngôi nhà tròn." },
+    { img: "/tinhoc/lop-10/img/learn/b13-3.svg", alt: "Một cặp chỉ còn phần chung, một cặp bị khoét", t: "**Giao** và **trừ**", x: "Intersection chỉ giữ phần chung của hai hình. Difference lấy hình dưới trừ đi phần hình trên che.", ex: "Khoét hình tròn khỏi hình vuông để làm lỗ nút áo." },
+    { img: "/tinhoc/lop-10/img/learn/b13-4.svg", alt: "Hai hình bị cắt đứt ở chỗ giao, kèm cây kéo", t: "**Cắt đường** viền", x: "Cut Path chỉ còn nét viền, bị cắt đứt ở các chỗ hai hình giao nhau, không còn phần tô.", ex: "Dùng để làm nét cắt cho máy cắt giấy." },
+  ],
   tabs: [
     { name: "star", info: [{ t: "Số cánh", x: "Kéo thanh để đổi số đỉnh của sao.", sel: ".thw-range" }, { t: "Vector", x: "Vector là công thức hình, phóng to không vỡ.", sel: ".st-svg" }],  label: "Ngôi sao", params: { corners: 5, rounded: 0, ratio: 0.5 } },
     { name: "shapes", info: [{ t: "Hình", x: "Ghép các hình cơ bản thành hình mới.", sel: ".sh-svg" }, { t: "Chế độ", x: "Chọn cách ghép: hợp, cắt, trừ.", sel: ".sh-modes" }],  label: "Ghép hình", params: { mode: "none" } },

@@ -4,6 +4,12 @@ TH.defineLesson("b12", {
   hero: "/tinhoc/lop-10/img/hero/b12.webp",
   title: "Phần mềm thiết kế đồ họa",
   fox: "Phân biệt bitmap với vectơ rồi xếp lớp nào!",
+  learn: [
+    { img: "/tinhoc/lop-10/img/learn/b12-1.svg", alt: "Lưới ô vuông màu ghép thành hình trái tim", t: "Ảnh **bitmap**", x: "Ảnh bitmap là lưới các **điểm ảnh**, mỗi điểm một màu. Ảnh chụp bằng điện thoại thuộc loại này.", ex: "Phóng ảnh chụp thật to sẽ thấy các ô vuông." },
+    { img: "/tinhoc/lop-10/img/learn/b12-2.svg", alt: "Hình trái tim có viền cong mượt và hai điểm neo", t: "Đồ hoạ **vectơ**", x: "Ảnh vectơ lưu bằng công thức của đường và hình, nên phóng to hay thu nhỏ vẫn nét.", ex: "Logo in được từ thẻ nhỏ đến biển lớn." },
+    { img: "/tinhoc/lop-10/img/learn/b12-3.svg", alt: "Hai khung: ảnh vỡ ô vuông và hình tròn vẫn mịn", t: "Chọn **Inkscape** hay **GIMP**", x: "Inkscape vẽ vectơ, còn GIMP chỉnh ảnh bitmap. Chọn đúng phần mềm theo loại việc.", ex: "Vẽ logo dùng Inkscape, chỉnh ảnh chụp dùng GIMP." },
+    { img: "/tinhoc/lop-10/img/learn/b12-4.svg", alt: "Ba tấm kính xếp chồng, mỗi tấm một hình", t: "Xếp **lớp** đồ hoạ", x: "Mỗi lớp giữ một phần của tranh. Em sửa hay đổi thứ tự một lớp mà không làm hỏng lớp khác.", ex: "Hình ngôi sao nằm trên nền xanh, dời sao mà nền vẫn yên." },
+  ],
   tabs: [
     {
       name: "sortmatch",

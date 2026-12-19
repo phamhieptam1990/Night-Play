@@ -4,6 +4,12 @@ TH.defineLesson("b03", {
   hero: "/tinhoc/lop-10/img/hero/b03.webp",
   title: "Một số kiểu dữ liệu và dữ liệu văn bản",
   fox: "Phân loại dữ liệu rồi tra mã kí tự nào!",
+  learn: [
+    { img: "/tinhoc/lop-10/img/learn/b03-1.svg", alt: "Hai hộp dữ liệu số và chữ cạnh công tắc lôgic và ảnh", t: "**Bốn nhóm** dữ liệu", x: "Máy phân dữ liệu thành số, văn bản, lôgic (đúng/sai) và đa phương tiện như ảnh, âm thanh.", ex: "Điểm 8,5 là số, còn tên bạn là văn bản." },
+    { img: "/tinhoc/lop-10/img/learn/b03-2.svg", alt: "Thẻ số nguyên và số thực có dấu phẩy", t: "Số **nguyên** và số **thực**", x: "Số nguyên không có phần lẻ, số thực có phần thập phân. Máy lưu hai loại này theo cách khác nhau.", ex: "Số học sinh là 36, nhưng chiều cao là 1,52 m." },
+    { img: "/tinhoc/lop-10/img/learn/b03-3.svg", alt: "Dãy ô chữ A B C a kèm số mã nhỏ bên dưới", t: "Văn bản là dãy **kí tự**", x: "Mỗi chữ, số, dấu cách đều là một kí tự và được máy lưu bằng một **mã số** riêng.", ex: "Chữ A hoa mang mã 65, a thường mang mã 97." },
+    { img: "/tinhoc/lop-10/img/learn/b03-4.svg", alt: "Hai máy nối nhau, chữ đi qua một bảng mã chung", t: "**Bảng mã** chung", x: "Mọi máy dùng chung một bảng mã như **Unicode** để cùng hiểu một chữ, kể cả tiếng Việt có dấu.", ex: "Gửi tin nhắn có dấu mà máy bạn đọc vẫn đúng." },
+  ],
   tabs: [
     {
       name: "sortmatch",
