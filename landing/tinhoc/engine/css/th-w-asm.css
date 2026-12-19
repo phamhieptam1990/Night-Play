@@ -12,7 +12,10 @@
   position: absolute; flex-direction: column; gap: 0; padding: 2px; min-width: 0; cursor: pointer; overflow: hidden;
   background: color-mix(in srgb, var(--panel) 62%, transparent); border-width: 2px; line-height: 1.1;
 }
+.as-slot { min-height: 44px; min-width: 0; } /* ô theo % khung, không bị ép 44px làm chồng nhau */
 .as-slot > svg { color: var(--ink); opacity: 0.8; flex: none; }
+.as-slot.as-tiny:not(.ok) > svg { display: none; }
+.as-layout .as-stage { width: min(100%, 270px); }
 .as-lab { font-size: 13px; font-weight: 800; line-height: 1.1; color: var(--ink); text-align: center; overflow-wrap: anywhere; max-width: 100%; }
 .as-slot:not(.ok) .as-lab { background: color-mix(in srgb, var(--accent) 22%, var(--panel)); padding: 0 5px; border-radius: 6px; }
 .as-slot.ok { background: color-mix(in srgb, var(--ok, var(--accent)) 16%, var(--panel)); animation: as-fit 0.4s ease-out; }
@@ -46,7 +49,7 @@
 :root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .as-slot:not(.ok) .as-lab { display: none; }
 @media (min-width: 700px) {
   .as { max-width: 640px; gap: 10px; }
-  .as-stage { width: min(100%, 480px); }
+  .as-stage, .as-layout .as-stage { width: min(100%, 480px); }
   .as-lab, .as-pl { font-size: 15px; }
   .as-dock { max-height: none; padding: 8px; justify-content: center; }
   .as-pi { width: 40px; height: 40px; }

@@ -4,7 +4,7 @@
 .fl-say { flex: 1; min-width: 0; font-size: 14px; line-height: 1.3; color: var(--muted); min-height: 20px; font-weight: 600; overflow-wrap: anywhere; }
 .fl-say.q { font-size: 15px; font-weight: 900; color: var(--ink); }
 .fl-say .th-kw { color: var(--kw, color-mix(in srgb, var(--accent) 72%, var(--ink))); }
-.fl-stage { position: relative; width: 100%; border-radius: 16px; border: 1.5px solid var(--line); box-sizing: border-box; overflow: hidden;
+.fl-stage { position: relative; width: 100%; border-radius: 16px; border: 1.5px solid var(--line); box-sizing: border-box; overflow: visible;
   background: color-mix(in srgb, var(--accent) 5%, var(--panel)); }
 .fl-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* khối + dây: màu theo vai (--z-*), nét đều 2px, chữ cùng cỡ */

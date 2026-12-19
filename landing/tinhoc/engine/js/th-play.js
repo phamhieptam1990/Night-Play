@@ -60,12 +60,15 @@
         tabRow.classList.remove("th-tabs-nw");
         return o;
       }
-      tabRow.classList.remove("th-tabs-scroll", "th-tabs-ic");
+      tabRow.classList.remove("th-tabs-scroll", "th-tabs-ic", "th-tabs-wrap");
       var over = fs4 && allIc ? false : measure();
       if ((over || fs4) && allIc) {
         tabRow.classList.add("th-tabs-ic"); /* hết chỗ / cỡ chữ lớn: chỉ icon (aria-label + title giữ nhãn) */
         over = measure();
       }
+      var wrap = over && !allIc && fs4; /* cỡ chữ 3-4 + tab không có icon: xếp 2 cột, không cuộn ngang làm tab tràn khung */
+      tabRow.classList.toggle("th-tabs-wrap", wrap);
+      over = over && !wrap;
       tabRow.classList.toggle("th-tabs-scroll", over);
       var on = tabRow.querySelector('[aria-selected="true"]');
       if (over && on) tabRow.scrollLeft = Math.max(0, on.offsetLeft - (tabRow.clientWidth - on.offsetWidth) / 2);
@@ -300,7 +303,7 @@
           showCard(c);
         }
       });
-      if (M[cur] && !M[cur].ask && match(M[cur].when, e)) complete();
+      if (M[cur] && !M[cur].ask && (M[cur].tab == null || M[cur].tab === e.tab) && match(M[cur].when, e)) complete(); /* sự kiện từ tab khác không hoàn thành nhiệm vụ thuộc tab này */
     }
     async function complete() {
       var m = M[cur];

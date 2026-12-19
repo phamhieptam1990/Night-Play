@@ -42,8 +42,17 @@
     function layout() {
       var w = host.clientWidth || 300,
         big = (api.fs ? api.fs() : 1) >= 1.3;
-      track.classList.toggle("tl-v", big || ev.length * 56 > w);
+      var tight = ev.length * 56 > w;
+      track.classList.toggle("tl-v", big || tight);
+      track.classList.toggle("tl-h", !big && tight); /* chật mà cỡ chữ thường: một hàng chip cuộn ngang (vừa 1 màn), có mờ dần ở mép còn chip */
+      edge();
     }
+    function edge() {
+      var h2 = track.classList.contains("tl-h");
+      track.classList.toggle("fade-l", h2 && track.scrollLeft > 2);
+      track.classList.toggle("fade-r", h2 && track.scrollLeft + track.clientWidth < track.scrollWidth - 2);
+    }
+    track.addEventListener("scroll", edge, { passive: true });
     var ro = window.ResizeObserver ? new ResizeObserver(layout) : null;
     if (ro) ro.observe(host);
     layout();

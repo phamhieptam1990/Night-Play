@@ -34,6 +34,11 @@
 .pr-err-c { display: block; font: 700 14px/1.4 ui-monospace, Menlo, Consolas, monospace; background: color-mix(in srgb, var(--accent) 8%, var(--panel)); padding: 4px 8px; border-radius: 8px; overflow-wrap: anywhere; }
 /* trace: dòng lệnh, bảng biến */
 .tr-main { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+.tr:not([data-big="1"]) .tr-vars[data-main="1"] caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); padding: 0; } /* phone: bỏ dòng tiêu đề bảng ở chương trình chính (tên tab đã có), giữ cho đọc màn hình */
+.tr:not([data-big="1"]) :is(.tr-main, .pr-left, .pr-right) { gap: 4px; }
+.tr:not([data-big="1"]) .tr-top { margin-top: -2px; }
+.tr:not([data-big="1"]) .tr-code { padding: 0; max-height: 9.5em; } /* phone: tối đa ~6 dòng, tự cuộn theo dòng đang chạy */
+.tr-main > .pr-left, .tr-main > .pr-right { flex: 0 0 auto; } /* cột dọc: flex-basis 280px/200px thành CHIỀU CAO → khoảng trống chết ~100px */
 .tr-code { border: 2px solid var(--line); border-radius: 14px; background: var(--panel); padding: 2px 0; max-height: 12.5em; overflow: auto; font: 600 14px/1.4 ui-monospace, Menlo, Consolas, monospace; }
 .tr-ln { box-sizing: border-box; width: max-content; min-width: 100%; display: flex; gap: 8px; padding: 0 10px 0 4px; color: var(--ink); border-left: 6px solid transparent; }
 .tr-ln code { font: inherit; white-space: pre; }

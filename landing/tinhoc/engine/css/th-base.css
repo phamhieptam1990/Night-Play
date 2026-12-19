@@ -114,8 +114,9 @@
     padding-bottom: 0;
   }
   .th-play:not(.th-scroll) .th-sbox {
-    padding-bottom: 10px;
-  } /* hàng 3 thẻ kiến thức nằm TRONG khung ở đáy (bên trái nút linh vật), không tràn ra ngoài màn */
+    padding-top: 6px;
+    padding-bottom: 6px;
+  } /* phone: khung widget ít đệm dọc hơn để thêm chỗ cho nội dung (khỏi cuộn trong khung) */ /* hàng 3 thẻ kiến thức nằm TRONG khung ở đáy (bên trái nút linh vật), không tràn ra ngoài màn */
   .th-play > .th-infos {
     position: static;
     flex: none;

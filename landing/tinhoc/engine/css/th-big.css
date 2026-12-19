@@ -7,3 +7,6 @@
 .th-lstrip.th-big, :root:is([data-ng-fs="3"], [data-ng-fs="4"]) .th-lstrip { min-height: 0; padding: 6px 12px; }
 .th-lstrip.th-big .th-sub, :root:is([data-ng-fs="3"], [data-ng-fs="4"]) .th-lstrip .th-sub { display: none; }
 .th-play.th-scroll .bt-ctl, :root:is([data-ng-fs="3"], [data-ng-fs="4"]) .bt-ctl { flex-wrap: wrap; gap: 8px; }
+/* thẻ kiến thức ở cỡ chữ lớn: bỏ biểu tượng sách, cao hơn, chữ cuộn trong thẻ (không làm trang cuộn) */
+:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .th-kcard { max-height: 46%; padding-left: 12px; }
+:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .th-kcard .th-rib { display: none; }

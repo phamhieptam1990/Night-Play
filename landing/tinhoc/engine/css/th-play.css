@@ -148,6 +148,14 @@
   content: "✓";
   font-weight: 900;
 } /* đo chừa chỗ dấu ✓ để chọn tab không làm nhãn tràn */
+.th-tabs.thw-row.th-tabs-wrap {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-columns: unset;
+}
+.th-tabs.thw-row.th-tabs-wrap .thw-tab {
+  white-space: normal;
+}
 .th-tabs.thw-row.th-tabs-col {
   grid-auto-flow: row;
   grid-auto-columns: minmax(0, 1fr);
@@ -231,8 +239,8 @@
 .th-kcard {
   position: absolute;
   left: 0;
-  right: 64px;
-  top: calc(100% + 6px);
+  right: 76px;
+  bottom: 0;
   z-index: 3;
   display: flex;
   flex-direction: column;
@@ -242,12 +250,13 @@
   font-size: 13px;
   line-height: 1.35;
   color: var(--ink);
-  max-height: 62px;
-  overflow: hidden;
+  max-height: min(96px, 34%);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--panel);
   border: 2px solid var(--accent);
   box-shadow: 0 6px 18px rgb(0 0 0 / 0.18);
-} /* nằm ở dải đáy (chừa chỗ nút linh vật bên phải) */
+} /* nằm TRONG khung, đè lên dải 3 thẻ ở đáy (chừa chỗ nút linh vật bên phải); chữ dài thì cuộn trong thẻ, không làm trang cuộn */
 .th-kcard b {
   font-size: 14px;
 }

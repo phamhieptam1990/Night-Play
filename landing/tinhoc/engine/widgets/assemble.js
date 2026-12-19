@@ -86,6 +86,7 @@
       b.textContent = "";
       b.classList.toggle("ok", !!pt);
       b.classList.toggle("as-s", s.w < 30);
+      b.classList.toggle("as-tiny", s.h < 32); /* ô thấp: chỉ nhãn (không icon) để khỏi chồng */
       b.classList.toggle("over", !!sel && sel.kind === "slot" && sel.id === s.id);
       if (pt) {
         b.append(pic(pt, "as-fit"), h("span", { class: "thw-led as-sled" }), h("span", { class: "as-lab" }, plain(pt.label)));

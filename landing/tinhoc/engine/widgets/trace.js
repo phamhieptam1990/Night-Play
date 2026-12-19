@@ -97,7 +97,8 @@
       prev.forEach(function (v) {
         pm[v[0]] = v[1];
       });
-      caption.textContent = e.scope === "main" ? "Bảng biến (chương trình chính)" : "Bảng biến (trong hàm " + e.scope + ")";
+      table.setAttribute("data-main", e.scope === "main" ? "1" : "0");
+      caption.textContent = e.scope === "main" ? "Bảng biến" : "Bảng biến · hàm " + e.scope;
       if (!e.vars.length) tbody.append(h("tr", null, h("td", { colspan: 3, class: "tr-none", text: "Chưa có biến nào." })));
       e.vars.forEach(function (v) {
         var tag = !(v[0] in pm) ? "mới" : pm[v[0]] !== v[1] ? "đổi" : "";

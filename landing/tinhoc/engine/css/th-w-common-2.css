@@ -162,6 +162,21 @@ html[data-theme="dark"] .th-app .thw-seg > .thw-key:is([aria-checked="true"], [a
   max-height: 140px;
   overflow: auto;
   -webkit-overflow-scrolling: touch;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  --dkb: color-mix(in srgb, var(--accent) 8%, var(--panel));
+}
+/* khay cuộn ngang: bóng mờ ở mép còn chip ẩn (chỉ thấy khi còn nội dung phía đó); mép che bằng nền cục bộ, bóng gắn khung */
+.thw-dock.scroll-x, .vr-dock, .as-dock, .fl-dock {
+  background-color: var(--dkb);
+  background-image: linear-gradient(to right, var(--dkb), var(--dkb)), linear-gradient(to left, var(--dkb), var(--dkb)),
+    radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--ink) 38%, transparent), transparent),
+    radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--ink) 38%, transparent), transparent);
+  background-position: left center, right center, left center, right center;
+  background-size: 22px 100%, 22px 100%, 14px 100%, 14px 100%;
+  background-repeat: no-repeat;
+  background-attachment: local, local, scroll, scroll;
 }
 .thw-dock.scroll-x {
   flex-wrap: nowrap;

@@ -52,7 +52,7 @@ html:root .th-app .th-infos .th-icard .th-ibadge { background: var(--zh, var(--a
 html:root .th-app .th-infos .th-icard .th-seen { background: var(--z-green); color: var(--z-on); }
 /* ---- (2e) vào / xử lí / ra của pipe: vào = xanh dương, xử lí = tím, ra = xanh lá; nhãn nhỏ tô sắc vùng ---- */
 .th-app .pipe-track > .pipe-box { border-color: color-mix(in srgb, var(--zh) var(--z-ln), var(--line)); background: color-mix(in srgb, var(--zh) var(--z-mix), var(--panel)); }
-.th-app .pipe-track > .pipe-box > b { color: var(--zh); }
+.th-app .pipe-track > .pipe-box > b { color: color-mix(in srgb, var(--zh) 78%, var(--ink)); } /* pha ink để đủ 4.5:1 trên nền nhạt cùng sắc */
 .th-app .pipe-track > .pipe-on { border-color: var(--zh); box-shadow: 0 0 0 2px color-mix(in srgb, var(--zh) 35%, transparent); }
 /* ---- (2f) thẻ kiến thức = hổ phách nổi; hỏi nhanh = xanh dương; ô đọc kết quả = xanh dương nhạt + vạch; ví dụ bước Học = xanh lá ---- */
 html:root .th-app .th-kcard { background: linear-gradient(135deg, color-mix(in srgb, var(--z-amber) 22%, var(--panel)), color-mix(in srgb, var(--z-amber) 8%, var(--panel))); border: 2px solid var(--z-amber); }
