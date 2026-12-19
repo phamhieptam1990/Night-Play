@@ -25,7 +25,7 @@
 .th-lr-ex { margin: 0; font-size: 16px; line-height: 1.4; padding: 6px 10px; border-radius: 12px; border: 1.5px dashed var(--accent); color: var(--ink); background: color-mix(in srgb, var(--accent) 8%, var(--panel)); }
 .th-lr-ex b { color: var(--ink); font-weight: 900; }
 /* từ khoá: nền nhấn mềm + gạch chân accent, chữ vẫn --ink (tương phản cao ở sáng/tối) */
-.th-kw { font-weight: 900; color: var(--ink); background: color-mix(in srgb, var(--accent) 24%, var(--panel)); border-bottom: 3px solid var(--accent); border-radius: 6px 6px 2px 2px; padding: 0 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.th-kw { font-weight: 900; color: var(--kw, color-mix(in srgb, var(--accent) 72%, var(--ink))); } /* từ khoá: chỉ đổi màu nổi + đậm (không gạch chân/nền); màu pha accent với ink nên sáng ở nền tối, đậm ở nền sáng */
 .th-lr-nav { flex: none; display: flex; align-items: center; gap: 8px; }
 .th-lr-nav .th-lr-next { flex: 1 1 auto; }
 .th-lr-prev { padding: 0; width: 48px; flex: none; }

@@ -236,8 +236,7 @@ html[data-theme="dark"] .th-app .thw-seg > .thw-key:is([aria-checked="true"], [a
 }
 .thw-kw {
   font-weight: 900;
-  color: var(--ink);
-  border-bottom: 3px solid var(--accent);
+  color: var(--kw, color-mix(in srgb, var(--accent) 72%, var(--ink)));
 }
 @media (prefers-reduced-motion: reduce) {
   .thw-slot.bad,
