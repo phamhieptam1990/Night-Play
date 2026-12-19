@@ -9,7 +9,7 @@
       cur = 0,
       gen = 0,
       busy = false;
-    var tabs = h("div", { class: "thw-row", role: "radiogroup", "aria-label": "Chọn ví dụ" });
+    var tabs = h("div", { class: "thw-row pipe-presets", role: "radiogroup", "aria-label": "Chọn ví dụ" });
     var inB = h("div", { class: "pipe-tk" }),
       outB = h("div", { class: "pipe-tk" }),
       procB = h("div", { class: "pipe-box pipe-proc" });
@@ -53,12 +53,14 @@
             },
           },
         },
-        s.label,
+        s.icon ? h("img", { class: "pipe-ic", src: s.icon, alt: "", width: 32, height: 32, draggable: "false" }) : null,
+        h("span", { text: s.label }),
       );
       tabs.append(b);
     });
     function tok(t, alt) {
-      return h("span", { class: "thw-tok" + (alt ? " alt" : ""), text: t });
+      /* dữ liệu = thẻ rời; thông tin (đầu ra) = thẻ có bóng đèn sáng */
+      return h("span", { class: "thw-tok" + (alt ? " alt" : "") }, alt ? T.icon("bulb", 14) : null, t);
     }
     function setup(i) {
       gen++;
@@ -78,7 +80,8 @@
       s.inputs.forEach(function (t) {
         inB.append(tok(t));
       });
-      procB.append(s.proc);
+      if (p.machine) procB.append(h("img", { class: "pipe-mach", src: p.machine, alt: "", width: 56, height: 56, draggable: "false" }));
+      procB.append(h("span", { text: s.proc }));
       procB.classList.remove("pipe-on");
       info.textContent = "Bấm “Chạy” để xem dữ liệu đi qua ống xử lí.";
       run.disabled = false;

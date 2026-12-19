@@ -23,6 +23,9 @@
         el.classList.toggle("th-big", on);
       }
       window.addEventListener("resize", big);
+      new MutationObserver(big).observe(document.documentElement, { attributes: true, attributeFilter: ["style", "data-ng-fs"] }); /* cỡ chữ áp sau lần dựng đầu → tính lại, không kẹt ở bố cục chữ lớn */
+      setTimeout(big, 300);
+      setTimeout(big, 1200);
       return {
         el: el,
         show: function (i) {

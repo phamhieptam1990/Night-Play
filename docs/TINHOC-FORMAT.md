@@ -54,3 +54,8 @@ Icon UI = **Tabler Icons** (MIT) sinh vào `js/th-icons.js` bằng `scripts/ngoa
 - Bài học có thêm `head: [đậm, nhấn]` (tiêu đề hai tông) và `hero: ""` (WebP <= 60KB, hiện ở thẻ chiến thắng).
 - Màn mở đầu chủ đề lấy dữ liệu ở `lop-N/intro.js` (`TH.classes["lop-N"].intro[n] = {t:[đậm,nhấn], sub, l:[nhãn,chữ], r:[nhãn,chữ]}`), dựng bởi `th-open.js`.
 - Hiệu ứng: `js/th-motion.js` + `css/th-motion.css`; widget mới chỉ cần dùng `T.fx.*` / `T.motion.*`, không tự chạy vòng lặp. Xem docs/TINHOC-STYLE-PRO.md.
+
+## Bước "Học" (learn) — engine/js/th-learn.js + css/th-learn.css
+Trường tuỳ chọn trong bài: `learn: [{ img, alt, t, x, ex }]` (3–5 thẻ). `img` = SVG tự vẽ (vd `/tinhoc/lop-10/img/learn/b01-1.svg`, sinh bằng scripts/ngoaingu/gen-tinhoc-learn-img.js), `alt` mô tả hình, `t` tiêu đề ngắn, `x` 1–2 câu ý chính, `ex` 1 ví dụ đời thường (hiện trong khung nét đứt).
+Nhấn từ khoá bằng `**từ khoá**` (trong t/x/ex): nền accent mềm + gạch chân, chữ vẫn --ink. Mỗi thẻ chỉ 1–2 từ khoá; phần giải thích dùng màu nhạt hơn tiêu đề.
+Hành vi: tự mở lần đầu mỗi bài (localStorage `th-learn-<id>`), nút sách cạnh nút loa mở lại; vuốt/Trước/Tiếp/chấm trang; nút loa đọc thẻ; "Thử ngay" (thẻ cuối) và "Bỏ qua" vào nhiệm vụ. Widget pipe: `params.machine` (ảnh máy) và `presets[i].icon` (icon ví dụ).

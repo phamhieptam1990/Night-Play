@@ -13,6 +13,12 @@
       });
     })[0];
   };
+  /* ← : có lịch sử trong app thì lùi; vào thẳng bằng link (#bNN) thì đi lên cấp cha, không văng ra trang chọn lớp */
+  function up(target) {
+    if (history.state && history.state.th) return history.back();
+    history.replaceState(null, "", target || location.pathname + location.search);
+    route();
+  }
   function mount(el, src) {
     /* lớp cũ giữ lại tới khi zoom xong để còn lấy toạ độ vật vừa chạm */
     var old = layer;
@@ -82,7 +88,7 @@
           route();
         },
         onBack: function () {
-          history.back();
+          up("");
         },
       });
       o.setAttribute("data-mascot", T.mascotOf(tp));
@@ -96,7 +102,7 @@
         go("#" + T.lid(ln));
       },
       onBack: function () {
-        history.back();
+        up("");
       },
     });
     bn.setAttribute("data-mascot", T.mascotOf(tp));
@@ -104,17 +110,19 @@
     from = null;
   }
   function play(n) {
-    var id = T.lid(n);
+    var id = T.lid(n),
+      tp0 = topicOf(n),
+      parent = tp0 ? "#t" + (T.TOPICS.indexOf(tp0) + 1) : "";
     cur = { v: "play", n: n };
     T.progress.setLast(n);
     T.loadLesson(id).then(
       function (def) {
         var p = T.play.build(id, def, {
           onBack: function () {
-            history.back();
+            up(parent);
           },
           onDone: function () {
-            history.back();
+            up(parent);
           },
         });
         mount(p.el, from).destroy = p.destroy;
@@ -127,10 +135,12 @@
     );
   }
   function go(hash) {
-    history.pushState(null, "", hash);
+    history.pushState({ th: 1 }, "", hash);
     route();
   }
   function route() {
+    var inPlay = /^#b\d\d$/.test(location.hash);
+    document.documentElement.toggleAttribute("data-th-play", inPlay); /* CSS: trong bài học → khung full màn hình (web/iPad) */
     var m = /^#t(\d)$/.exec(location.hash),
       b = /^#b(\d\d)$/.exec(location.hash);
     if (b && T.READY.indexOf(+b[1]) >= 0) {

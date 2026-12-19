@@ -68,6 +68,8 @@
     var el = h("div", { class: "th-play" }, h("div", { class: "th-phead" }, back, title, hintB), bar, ask, tabRow, sbox, card, win);
     var infos = T.infos.make(def, hostEls, speak);
     el.append(infos.el);
+    var lrn = T.learn && def.learn ? T.learn.make(id, def, { play: el }) : null;   /* bước Học (th-learn.js) */
+    if (lrn) el.append(lrn.el);
     foxRow.append(say);
     mb.append(foxRow);
     if (T.makeSpeak)
@@ -76,6 +78,7 @@
           return say.textContent;
         }),
       );
+    if (lrn) foxRow.append(lrn.btn);   /* nút sách cạnh nút loa: mở lại bài học */
     tabs.forEach(function (t, i) {
       var host = h("div", { class: "th-wbox", hidden: i !== 0 });
       hostEls.push(host);
@@ -150,7 +153,8 @@
       hinted = false;
       drawPips();
       card.hidden = true;
-      mtext.textContent = "Nhiệm vụ " + (cur + 1) + "/" + M.length + ": " + m.text;
+      mtext.textContent = "";
+      mtext.append.apply(mtext, ["Nhiệm vụ " + (cur + 1) + "/" + M.length + ": "].concat(T.rich ? T.rich(m.text) : [m.text]));   /* **từ khoá** nhấn */
       if (m.tab != null && m.tab !== active) setTab(m.tab);
       ask.hidden = !m.ask;
       ask.textContent = "";
@@ -209,7 +213,7 @@
       card.textContent = "";
       card.append(
         h("span", { class: "th-rib", "aria-hidden": "true" }, T.icon("book", 20)),
-        h("div", { class: "th-kt" }, h("b", { text: c.title || "Kiến thức" }), h("span", { text: c.text })),
+        h("div", { class: "th-kt" }, h("b", {}, T.rich ? T.rich(c.title || "Kiến thức") : c.title), h("span", {}, T.rich ? T.rich(c.text) : c.text)),
         h(
           "button",
           {
@@ -325,6 +329,7 @@
     infos.show(0);
     speak(def.fox || "Chào em! Chạm vào đây và làm theo nhiệm vụ nhé.");
     showMission();
+    if (lrn) lrn.auto();
     ready = true;
     return {
       el: el,

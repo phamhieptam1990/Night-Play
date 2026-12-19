@@ -111,12 +111,71 @@
     padding-bottom: 0;
   } /* như listen/place: đệm nút linh vật nằm trong vùng cuộn, không ở main */
   .th-play.th-scroll {
-    padding-bottom: var(--m-fab-safe, 72px);
+    padding-bottom: 0;
   }
   .th-play:not(.th-scroll) .th-sbox {
-    padding-bottom: calc(10px + var(--m-fab-safe, 72px));
+    padding-bottom: 10px;
+  } /* hàng 3 thẻ kiến thức nằm TRONG khung ở đáy (bên trái nút linh vật), không tràn ra ngoài màn */
+  .th-play > .th-infos {
+    position: static;
+    flex: none;
+    order: 99;
+    margin-right: 72px;
+    min-height: 52px;
+    padding: 2px 2px 4px;
+    overflow: hidden;
+  } /* 3 thẻ vừa khít bên trái nút linh vật: chia đều, nhãn rút gọn, không tràn xuống dưới nút */
+  .th-play:not(.th-scroll) > .th-infos .th-icard {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-right: 6px;
+    gap: 4px;
+  }
+  .th-play:not(.th-scroll) > .th-infos .th-icard {
+    justify-content: center;
+    padding: 3px 8px;
+  }
+  .th-play:not(.th-scroll) > .th-infos .th-icard .th-ibadge {
+    display: none;
+  } /* hết chỗ thì bỏ icon, giữ nhãn đủ chữ (trạng thái đã xem vẫn báo bằng nền thẻ) */
+  .th-play:not(.th-scroll) > .th-infos .th-icard b {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .thpg .th-body > .wrap {
     padding-inline: 12px;
+  }
+}
+
+/* Web + iPad (>600px): vào bài học thì khung full màn hình dưới header, không cuộn cả trang, không hero/footer; chỉ vùng widget cuộn khi thật sự dài */
+@media (min-width: 601px) {
+  html[data-th-play] .thpg .th-hero {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    padding: 0;
+  }
+  html[data-th-play] .foot.th-foot {
+    display: none;
+  }
+  html[data-th-play] .thpg .th-body {
+    padding: 10px 0 0;
+  }
+  html[data-th-play] .th-app {
+    max-width: min(980px, 100%);
+    height: calc((100dvh - var(--th-headh, 64px) - 20px) / var(--ng-fs, 1));
+    min-height: 0;
+  }
+  html[data-th-play] .th-play > .th-infos {
+    position: static;
+    flex: none;
+    order: 99;
+    margin-right: 0;
+    padding: 2px 2px 4px;
+  } /* 3 thẻ kiến thức nằm trong khung ở đáy, không tràn ra ngoài */
+  html[data-th-play] body.thpg > main {
+    padding-bottom: 0;
   }
 }

@@ -4,9 +4,9 @@ html[data-theme="dark"] .th-app {
   --b-bg: linear-gradient(180deg, color-mix(in srgb, var(--ink) 15%, var(--panel)), color-mix(in srgb, var(--ink) 6%, var(--panel)));
   background-image: radial-gradient(70% 38% at 100% 100%, color-mix(in srgb, var(--accent) 24%, transparent), transparent);
 }
-html[data-theme="dark"] .th-app :is(.th-back, .th-hintb, .th-foxbtn, .th-fxbtn, .thw-tab, .th-btn.sec, .bt-sw, .th-icard, .th-mbar .th-spk) {
+html[data-theme="dark"] .th-app :is(.th-back, .th-hintb, .th-foxbtn, .th-fxbtn, .thw-tab, .th-btn.sec, .bt-sw, .th-icard, .th-mbar .th-spk, .th-learn .th-spk) {
   background: var(--b-bg); border-width: 2px; border-color: var(--b-line); box-shadow: 0 4px 0 var(--b-depth), inset 0 1px 0 color-mix(in srgb, var(--ink) 30%, transparent); }
-html[data-theme="dark"] .th-app :is(.th-back, .th-hintb, .th-foxbtn, .th-fxbtn, .thw-tab, .th-btn, .th-icard, .th-mbar .th-spk):active { transform: translateY(3px); box-shadow: 0 1px 0 var(--b-depth); }
+html[data-theme="dark"] .th-app :is(.th-back, .th-hintb, .th-foxbtn, .th-fxbtn, .thw-tab, .th-btn, .th-icard, .th-mbar .th-spk, .th-learn .th-spk):active { transform: translateY(3px); box-shadow: 0 1px 0 var(--b-depth); }
 html[data-theme="dark"] .th-app :is(.th-foxbtn, .th-fxbtn)[aria-pressed="true"] { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 38%, var(--panel)), color-mix(in srgb, var(--accent) 18%, var(--panel))); border-color: var(--accent); }
 html[data-theme="dark"] .th-app :is(.th-foxbtn, .th-fxbtn).off { background: var(--panel); border-style: dashed; border-color: var(--muted); box-shadow: none; }
 html[data-theme="dark"] .th-app :is(.thw-tab:is([aria-selected="true"], [aria-pressed="true"], [aria-checked="true"]), .th-btn.pri) {

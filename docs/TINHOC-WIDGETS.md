@@ -72,3 +72,6 @@ Muốn chạy các script cổng (fs-squeeze, contrast, mobile-layout, inclusive
 - Cao ở mobile fs1: zoom 220px, layers 248, nodes 250, textpath 250, export 217. Fs3/4: layers/nodes/zoom xếp dọc, hình giữ vuông.
 
 - Khung bài mobile (2026-12): .th-app cao 100dvh-24px (kéo sát đáy); chỗ nút linh vật là đệm cuối vùng cuộn (--m-fab-safe 72px), nên widget thấy thêm ~72px so với trước (panel 457 -> 529px ở 375x553). Hàng tab: lưới N cột đều; fs3-4 bỏ dấu ✓ (gạch chân), nhãn không vừa 2 dòng thì thành danh sách dọc.
+
+## Nút icon + nhãn: hết chỗ thì bỏ nhãn (user 2026-12-19)
+Nút có icon kèm chữ dùng class `th-ib`, chữ bọc `<span class="th-lbl">`, bắt buộc có `aria-label` + `title` đầy đủ. CSS chung trong `th-ui.css`: khi cỡ chữ lớn (`.th-play.th-scroll` hoặc fs3/4) hoặc khung ≤340px thì `.th-lbl` ẩn, nút chỉ còn icon (≥44px, hình tròn 48px). Widget/thẻ mới dùng lại class này, không tự viết luật ẩn nhãn riêng. Mẫu: bước Học (`th-learn.js`: Bỏ qua, Tiếp/Thử ngay).

@@ -126,3 +126,15 @@
 .un-list .cur .v {
   font-weight: 900;
 }
+/* ví dụ có hình (icon 3D mềm) + máy xử lí có hình; dữ liệu ra là thẻ có bóng đèn */
+.pipe-presets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.pipe-presets .thw-tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 2px; min-height: 68px; border-radius: 20px; text-align: center; font-size: 13px; line-height: 1.15; }
+.pipe-presets .thw-tab::before { display: none; }
+.pipe-ic { flex: none; width: 42px; height: 42px; object-fit: contain; pointer-events: none; }
+.pipe-mach { width: 56px; height: 56px; object-fit: contain; flex: none; pointer-events: none; transform-origin: 50% 80%; }
+.pipe-proc { flex-direction: column; gap: 4px; }
+.thw-tok.alt svg { margin-right: 4px; flex: none; }
+@media (min-width: 601px) { .pipe-mach { width: 84px; height: 84px; } .pipe-ic { width: 40px; height: 40px; } }
+@media (prefers-reduced-motion: no-preference) { .pipe-on .pipe-mach { animation: pipe-work 0.5s ease-in-out infinite alternate; } }
+@keyframes pipe-work { from { transform: rotate(-4deg) scale(1); } to { transform: rotate(4deg) scale(1.06); } }
+.th-play.th-scroll .pipe-presets, :root:is([data-ng-fs="3"], [data-ng-fs="4"]) .pipe-presets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
