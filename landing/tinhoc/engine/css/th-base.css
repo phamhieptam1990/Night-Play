@@ -121,8 +121,8 @@
     flex: none;
     order: 99;
     margin-right: 72px;
-    min-height: 52px;
-    padding: 2px 2px 4px;
+    min-height: 56px;
+    padding: 2px 2px 8px;
     overflow: hidden;
   } /* 3 thẻ vừa khít bên trái nút linh vật: chia đều, nhãn rút gọn, không tràn xuống dưới nút */
   .th-play:not(.th-scroll) > .th-infos .th-icard {
