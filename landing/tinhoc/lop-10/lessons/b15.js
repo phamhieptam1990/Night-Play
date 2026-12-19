@@ -85,6 +85,7 @@ TH.defineLesson("b15", {
     {
       name: "slidefx",
       label: "In ảnh",
+      icon: "search",
       info: [
         { t: "Phóng 1 inch", x: "Hình nhỏ là chỗ **phóng to 1 inch** của tờ rơi: ít dpi thì ô vuông to, chữ răng cưa.", sel: ".fx-fig" },
         { t: "Hai chế độ", x: "Chạm biểu tượng bên trái để đổi **kích thước in** (dpi) hay **độ phân giải** (px).", sel: ".fx-ctl" },

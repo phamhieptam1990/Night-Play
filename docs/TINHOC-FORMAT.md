@@ -18,7 +18,7 @@ TH.defineLesson("b04", {
   tabs: [                                   // widget chính của bài; >1 phần tử thì hiện thanh tab, tự chuyển theo nhiệm vụ
     { name: "bits",    label: "Công tắc",   params: { bits: 8 } },
     { name: "divide2", label: "Chia cho 2", params: { n: 19 } }
-  ],
+  ],                                        // mỗi tab có thể thêm icon: "tên-icon" (TH.icon, vd { name:"slidefx", label:"Hiệu ứng", icon:"wave", ... }): hiện icon + nhãn; hết chỗ/cỡ chữ 3–4 chỉ icon (aria-label + title giữ nhãn). Chỉ chuyển sang icon khi MỌI tab đều có icon, nếu không thì hàng tab cuộn ngang như cũ
   missions: [                               // làm lần lượt; xong nhiệm vụ → sao + hiệu ứng, tự sang nhiệm vụ kế (không có nút Tiếp)
     { tab: 0, text: "Bật công tắc để tạo số 19", hint: "19 = 16 + 2 + 1.",
       when: { type: "value", v: 19 },       // khớp sự kiện widget phát: bằng giá trị, hoặc { gte, lte }, hoặc hàm (e) => bool

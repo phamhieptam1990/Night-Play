@@ -48,12 +48,24 @@
     /* hàng tab: nhãn nào phải ngắt dòng thì CHUYỂN thành 1 hàng cuộn ngang (không nén chữ, không chiếm thêm hàng) */
     function fitTabs() {
       if (!tabRow || !tabRow.isConnected) return;
-      tabRow.classList.remove("th-tabs-scroll");
-      tabRow.classList.add("th-tabs-nw");
-      var over = [].some.call(tabRow.children, function (b) {
-        return b.scrollWidth > b.clientWidth + 1;
+      var fs4 = /^[34]$/.test(document.documentElement.getAttribute("data-ng-fs") || "");
+      var allIc = tabs.every(function (t) {
+        return t.icon;
       });
-      tabRow.classList.remove("th-tabs-nw");
+      function measure() {
+        tabRow.classList.add("th-tabs-nw");
+        var o = [].some.call(tabRow.children, function (b) {
+          return b.scrollWidth > b.clientWidth + 1;
+        });
+        tabRow.classList.remove("th-tabs-nw");
+        return o;
+      }
+      tabRow.classList.remove("th-tabs-scroll", "th-tabs-ic");
+      var over = fs4 && allIc ? false : measure();
+      if ((over || fs4) && allIc) {
+        tabRow.classList.add("th-tabs-ic"); /* hết chỗ / cỡ chữ lớn: chỉ icon (aria-label + title giữ nhãn) */
+        over = measure();
+      }
       tabRow.classList.toggle("th-tabs-scroll", over);
       var on = tabRow.querySelector('[aria-selected="true"]');
       if (over && on) tabRow.scrollLeft = Math.max(0, on.offsetLeft - (tabRow.clientWidth - on.offsetWidth) / 2);
@@ -125,12 +137,52 @@
                 },
               },
             },
-            t.label || t.name,
+            t.icon
+              ? [T.icon(t.icon, 20), h("span", { class: "th-lbl", text: t.label || t.name })]
+              : t.label || t.name,
           ),
         );
+      if (tabRow && t.icon) {
+        var tb = tabRow.lastChild;
+        tb.classList.add("th-tab-ic");
+        tb.setAttribute("aria-label", t.label || t.name);
+        tb.title = t.label || t.name;
+      }
     });
+    /* >=700px: phóng widget tới 1.3 (CSS zoom) theo chỗ trống của khung; canvas / fs3-4 / không đủ chỗ thì giữ 1 */
+    function fitWide() {
+      var w = hostEls[active];
+      if (!w || w.hidden || !w.isConnected) return;
+      var wide = window.matchMedia("(min-width: 700px)").matches && !/^[34]$/.test(document.documentElement.getAttribute("data-ng-fs") || "");
+      w.style.zoom = "1";
+      var z = 1;
+      if (wide && !w.querySelector("canvas")) {
+        var cs = getComputedStyle(sbox);
+        var room = sbox.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+        z = Math.min(1.3, room / Math.max(1, w.scrollHeight));
+        z = z < 1.06 ? 1 : Math.floor(z * 20) / 20;
+      }
+      w.style.zoom = z === 1 ? "" : String(z);
+      w.style.maxWidth = z === 1 ? "" : Math.round(960 / z) + "px";
+      w._nat = w.scrollHeight + "/" + sbox.clientHeight;
+    }
+    window.addEventListener("resize", fitWide);
+    new MutationObserver(fitWide).observe(document.documentElement, { attributes: true, attributeFilter: ["data-ng-fs"] });
+    setTimeout(fitWide, 120);
+    setTimeout(fitWide, 700);
+    if (window.ResizeObserver) {
+      var wro = new ResizeObserver(function () {
+        var w = hostEls[active];
+        if (w && w._nat !== w.scrollHeight + "/" + sbox.clientHeight) fitWide();
+      });
+      hostEls.forEach(function (x) {
+        wro.observe(x);
+      });
+      wro.observe(sbox);
+    }
     function setTab(i) {
       active = i;
+      setTimeout(fitWide, 0);
       infos.show(i);
       hostEls.forEach(function (x, k) {
         x.hidden = k !== i;

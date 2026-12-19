@@ -75,3 +75,26 @@ Muốn chạy các script cổng (fs-squeeze, contrast, mobile-layout, inclusive
 
 ## Nút icon + nhãn: hết chỗ thì bỏ nhãn (user 2026-12-19)
 Nút có icon kèm chữ dùng class `th-ib`, chữ bọc `<span class="th-lbl">`, bắt buộc có `aria-label` + `title` đầy đủ. CSS chung trong `th-ui.css`: khi cỡ chữ lớn (`.th-play.th-scroll` hoặc fs3/4) hoặc khung ≤340px thì `.th-lbl` ẩn, nút chỉ còn icon (≥44px, hình tròn 48px). Widget/thẻ mới dùng lại class này, không tự viết luật ẩn nhãn riêng. Mẫu: bước Học (`th-learn.js`: Bỏ qua, Tiếp/Thử ngay).
+
+## Tab có icon (2026-12-19)
+Dữ liệu bài ghi `tabs[i].icon: "tên-icon"`; th-play.js dựng `.thw-tab.th-tab-ic` = icon + `<span class="th-lbl">`, luôn có aria-label + title. Hàng tab hết chỗ hoặc fs3/4 và MỌI tab đều có icon thì thêm `.th-tabs-ic` (ẩn nhãn, vùng chạm >=44px, chọn báo bằng nền + viền + gạch chân đáy, không ✓); vẫn hết chỗ thì cuộn ngang. Tab không icon giữ như cũ. Không tự viết luật riêng.
+
+## Màn rộng >=700px (web/iPad): khung widget (2026-12-19)
+`.th-wbox` ở >=700px được căn giữa dọc-ngang trong `.th-sbox` (margin:auto, nội dung không bị kéo giãn) và có khoảng thở; KHÔNG dùng zoom/transform (làm sai toạ độ chạm canvas/kéo thả). Widget tự co giãn theo chiều rộng thì giữ nguyên.
+
+## Màu vai trò (th-color.css, 2026-12-19)
+Trang bài không được "một tông từ nền tới chữ": mỗi vùng chức năng một sắc, --accent (persona) vẫn là nhấn chính (nút chính, nút Chạy, pip/thanh). Tệp `engine/css/th-color.css` (nạp sau th-dark): token `--z-blue/green/amber/violet/rose` (+ `--z-on` chữ trên sắc đặc, `--z-mix` độ đậm nền nhạt, `--z-ln` độ đậm viền), có bản sáng (đậm, AA với chữ trắng) và tối (neon dịu, chữ tối). Gán sắc bằng `--zh` (từng tab / thẻ / ô pipe) và `--tab-hue` (do `.th-play:has(tab đang chọn)`, không cần JS), rồi tô bằng biến đó. Widget mới: dùng `var(--z-*)` + `color-mix(... var(--z-mix), var(--panel))`, không viết hex.
+
+| Vùng | Sắc / token |
+|---|---|
+| Thanh nhiệm vụ `.th-mbar` | gradient accent 20% → blue 9%; pip đang = amber, xong = green |
+| Tab `.th-tabs .thw-tab` thứ 1..5 | blue, green, amber, violet, rose (lặp); chưa chọn = viền + nền nhạt + gờ dưới cùng sắc; đang chọn = tô đặc sắc đó + ✓ / gạch đáy |
+| Khung widget `.th-sbox` | gradient nhẹ theo `--tab-hue` (sắc tab đang chọn), viền cùng sắc |
+| Thẻ gợi ý `.th-icard` 1..5 | blue, violet, green, amber, rose; badge đặc cùng sắc |
+| Pipe `.pipe-track` | vào = blue, xử lí = violet, ra = green (nhãn `b` tô cùng sắc) |
+| Thẻ kiến thức `.th-kcard` | amber nổi |
+| Ô đọc kết quả `.thw-read`, ô hỏi nhanh `.th-ask .th-in` | blue nhạt (+ vạch trái) |
+| Ví dụ bước Học `.th-lr-ex` | green nhạt |
+| Từ khoá `.th-kw/.thw-kw` | `--kw` = amber (đậm, KHÔNG gạch chân/nền) |
+| Đúng / sai | token sẵn có `--ok` / `--warn`, không dùng --z-green/rose cho trạng thái |
+Mỗi màn tối đa 3–4 sắc cùng lúc; đừng thêm sắc thứ 6. Kiểm: check-contrast.js --theme=both (cả persona khác), ảnh sáng+tối.
