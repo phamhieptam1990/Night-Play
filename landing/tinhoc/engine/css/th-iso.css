@@ -28,6 +28,7 @@
 .th-lbar i { display: block; height: 100%; background: var(--accent); }
 .th-lstrip { position: absolute; left: 0; right: 64px; top: calc(100% + 6px); z-index: 2; min-height: 58px; padding: 6px 12px; border-radius: 16px; display: flex; flex-direction: column; justify-content: center; gap: 3px; }
 .th-lstrip .th-sub { margin: 0; font-size: 12.5px; line-height: 1.25; }
+@media (max-width: 600px) { .th-app .th-lab .th-lstrip, .th-app .th-lab .th-lstrip.th-big { position: static; flex: none; margin-right: 64px; min-height: 52px; } }   /* khung kéo sát đáy: dải tiến độ nằm TRONG lab, chừa 64px bên phải cho nút linh vật */
 .th-lrow { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 800; } .th-lrow .th-lbar { flex: 1 1 auto; height: 8px; }
 /* từ 6 chủ đề trở lên: không phóng vật theo hồ sơ tuổi (tránh đè nhau) */
 .th-floor.th-many { --th-obj-scale: 1; }

@@ -103,10 +103,19 @@
     padding: 8px 0 0;
   }
   .th-app {
-    height: calc((100dvh - 24px - var(--m-fab-safe, 72px)) / var(--ng-fs, 1));
+    height: calc((100dvh - 24px) / var(--ng-fs, 1));
     min-height: 0;
     max-width: none;
-  } /* chừa đáy cho nút linh vật (menu cài đặt) */
+  } /* khung kéo tới sát đáy; chỗ cho nút linh vật (menu cài đặt) là đệm CUỐI vùng cuộn, không cắt khung */
+  :root:root body.thpg > main {
+    padding-bottom: 0;
+  } /* như listen/place: đệm nút linh vật nằm trong vùng cuộn, không ở main */
+  .th-play.th-scroll {
+    padding-bottom: var(--m-fab-safe, 72px);
+  }
+  .th-play:not(.th-scroll) .th-sbox {
+    padding-bottom: calc(10px + var(--m-fab-safe, 72px));
+  }
   .thpg .th-body > .wrap {
     padding-inline: 12px;
   }

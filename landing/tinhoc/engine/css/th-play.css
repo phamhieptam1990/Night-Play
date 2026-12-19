@@ -113,15 +113,27 @@
 .th-ask .th-btn {
   min-height: var(--th-tap, 44px);
 }
-.th-tabs {
+.th-tabs.thw-row {
   flex: none;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: stretch;
   gap: 6px;
 }
+.th-tabs.thw-row.th-tabs-col {
+  grid-auto-flow: row;
+  grid-auto-columns: minmax(0, 1fr);
+}
 .th-tabs .thw-tab {
-  flex: 1 1 0;
   justify-content: center;
+  text-align: center;
+  line-height: 1.15;
   min-width: 0;
-  padding: 0 8px;
+  padding: 4px 8px;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
 }
 .th-tabs .thw-tab[aria-selected="true"] {
   border-color: var(--accent);
@@ -261,4 +273,12 @@
   flex: 0 0 auto;
   min-height: 72%;
   overflow: visible;
+}
+/* hàng tab ở cỡ chữ lớn: ô đều nhau, dấu ✓ không chiếm chỗ chữ (báo chọn bằng nền + viền + gạch chân); nhãn không vừa 2 dòng thì th-play.js đổi sang danh sách dọc (.th-tabs-col, có ✓) */
+:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .th-tabs:not(.th-tabs-col) .thw-tab[aria-selected="true"]::before {
+  content: none;
+}
+:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .th-tabs:not(.th-tabs-col) .thw-tab[aria-selected="true"] {
+  text-decoration: underline 2px;
+  text-underline-offset: 4px;
 }

@@ -45,6 +45,26 @@
       sbox = h("div", { class: "th-sbox" });
     var tabRow = tabs.length > 1 ? h("div", { class: "th-tabs thw-row", role: "tablist" }) : null;
     var win = h("div", { class: "th-win", hidden: true });
+    /* tab cỡ chữ lớn: nhãn không vừa 2 dòng hoặc bị ngắt giữa từ thì xếp danh sách dọc */
+    function fitTabs() {
+      if (!tabRow || !tabRow.isConnected) return;
+      tabRow.classList.remove("th-tabs-col");
+      var fs = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ng-fs")) || 1;
+      if (fs < 1.3) return;
+      var bad = [].some.call(tabRow.children, function (b) {
+        var c = getComputedStyle(b),
+          lh = parseFloat(c.fontSize) * 1.15;
+        return b.scrollWidth > b.clientWidth + 1 || b.clientHeight > lh * 2 + 12;
+      });
+      tabRow.classList.toggle("th-tabs-col", bad);
+    }
+    if (tabRow) {
+      window.addEventListener("resize", fitTabs);
+      new MutationObserver(fitTabs).observe(document.documentElement, { attributes: true, attributeFilter: ["style", "data-ng-fs"] });
+      setTimeout(fitTabs, 60);
+      setTimeout(fitTabs, 600);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTabs);
+    }
     var el = h("div", { class: "th-play" }, h("div", { class: "th-phead" }, back, title, hintB), bar, ask, tabRow, sbox, card, win);
     var infos = T.infos.make(def, hostEls, speak);
     el.append(infos.el);
