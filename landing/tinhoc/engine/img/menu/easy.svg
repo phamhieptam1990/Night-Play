@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img"><defs>
+<linearGradient id="beasy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BEF264"/><stop offset="1" stop-color="#65A30D"/></linearGradient>
+<linearGradient id="weasy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EDE9FE"/></linearGradient>
+<radialGradient id="geasy" cx=".3" cy=".15" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<rect x="4" y="9" width="56" height="52" rx="18" fill="#65A30D" opacity=".6"/>
+<rect x="4" y="4" width="56" height="52" rx="18" fill="url(#beasy)"/>
+<rect x="4" y="4" width="56" height="52" rx="18" fill="url(#geasy)"/>
+<ellipse cx="26" cy="13" rx="17" ry="6.5" fill="#fff" opacity=".35"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="rgba(0,0,0,.22)" stroke-width="3.2" transform="translate(15.5 16.3) scale(1.38)"><path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /> <path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6" /></g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="url(#weasy)" stroke-width="3" transform="translate(15.5 13.5) scale(1.38)"><path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /> <path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6" /></g>
+</svg>

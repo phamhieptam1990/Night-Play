@@ -1,0 +1,55 @@
+/* Cài đặt của Tin học trên máy tính (menu ☰, popup Aa / Độ tuổi / Cài đặt khác / bạn đồng hành, công tắc Chế độ tập trung): chỉ body.thpg. */
+/* panel kính neon: ☰, Aa, độ tuổi, cài đặt khác, bạn đồng hành */
+.thpg :is(.top .ng-links.open, .fs-pop, .set-pop, .ag-pop, .pt-pop) { background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 12%, var(--panel)), var(--panel) 55%); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border: 1.5px solid color-mix(in srgb, var(--accent) 45%, var(--line)); border-radius: 22px; padding: 12px; box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.45), 0 0 22px -6px color-mix(in srgb, var(--accent) 45%, transparent); }
+.thpg :is(.set-pop, .fs-pop, .ag-pop, .pt-pop) > b { display: flex; align-items: center; gap: 8px; margin: 0 2px 8px; font-size: 14px; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink); }
+.thpg :is(.set-pop, .fs-pop, .ag-pop, .pt-pop) > b::before { content: ""; width: 4px; height: 16px; border-radius: 3px; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+/* mỗi nhóm cài đặt là một thẻ kính nhỏ: tiêu đề + nút phân đoạn */
+.thpg .set-pop :is(.cb-row, .rv-row, .rg-row, .net-row, [role="radiogroup"]) { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; padding: 10px; border-radius: 16px; border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--ink) 5%, transparent); }
+.thpg .set-pop :is(.cb-row, .rv-row, .rg-row, .net-row, [role="radiogroup"]) > b { flex: 1 0 100%; font-size: 13px; font-weight: 800; color: var(--ink); padding: 0; margin: 0 0 2px; }
+.thpg .set-pop :is(.cb-row, .rv-row, .rg-row, .net-row, [role="radiogroup"]) > button { flex: 1 1 0; min-width: max-content; min-height: 44px; padding: 0 12px; border-radius: 999px; font-weight: 800; }
+.thpg .set-pop :is(button[aria-checked="true"], button.on) { background: color-mix(in srgb, var(--accent) 18%, var(--panel)); color: var(--ink); font-weight: 900; border-color: var(--accent); outline: 1px solid var(--accent); box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 50%, transparent); }
+/* menu ☰: dòng cao 52px, nhãn đậm */
+.thpg .top .ng-links.open :is(a, button.ng-mi) { min-height: 52px; border-radius: 14px; font-weight: 700; }
+.thpg .top .ng-links.open :is(a, button.ng-mi):hover { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+/* công tắc "Chế độ tập trung": gạt neon + mô tả một dòng (JS th-settings.js đổi chữ) */
+.thpg :is(.ng-links.open, .ng-xpop.open) .ng-mi-focus { display: flex; align-items: center; gap: 12px; }
+.thpg .ng-mi-focus .ng-fm-l small { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.thpg .ng-mi-focus .ng-fm-st { position: relative; flex: none; width: 52px; height: 32px; margin-left: auto; padding: 0; border-radius: 99px; font-size: 0; line-height: 0; color: transparent;
+  background: color-mix(in srgb, var(--ink) 12%, var(--panel)); border: 1.5px solid color-mix(in srgb, var(--ink) 40%, var(--line)); transition: background-color 0.2s, border-color 0.2s; }
+.thpg .ng-mi-focus .ng-fm-st::after { content: ""; position: absolute; top: 2px; left: 2px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgb(0 0 0 / 0.4); transition: transform 0.2s; }
+.thpg .ng-mi-focus[aria-checked="true"] .ng-fm-st { background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 55%, #fff)); border-color: transparent; box-shadow: 0 0 14px -2px var(--accent); }
+.thpg .ng-mi-focus[aria-checked="true"] .ng-fm-st::after { transform: translateX(20px); }
+/* hiệu ứng khi BẬT (máy tính): bỏ chữ mô tả + nền động, thu gọn tiêu đề; liên kết chân trang vẫn còn */
+@media (min-width: 601px) {
+  html.ng-focus .thpg .th-hero :is(.lead, .vp-crumb) { display: none; }
+  html.ng-focus .thpg .th-hero { padding-block: 8px 0; min-height: 0; }
+  html.ng-focus .thpg .th-hero h1 { font-size: 1.5rem; margin: 0; }
+  html.ng-focus .thpg .th-gfx, html.ng-focus .thpg .th-lab::before { display: none; }
+  html.ng-focus .thpg .th-fnote, html.ng-focus .thpg .vp-srcnote { display: none; }
+  html.ng-focus .foot.th-foot .fcols .fr { transform: none !important; }
+  html.ng-focus .foot.th-foot .fl { flex-wrap: nowrap !important; padding-right: 0 !important; }
+  html.ng-focus .foot.th-foot .ng-fm-src { display: none !important; }
+  html.ng-focus .foot.th-foot .fcols { display: flex !important; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; }
+  html.ng-focus .foot.th-foot .flinks { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 18px; }
+  html.ng-focus .foot.th-foot .th-fg { flex-direction: row; flex-wrap: wrap; gap: 0 18px; }
+  html.ng-focus .foot.th-foot .th-fg h2 { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .thpg .ng-mi-focus .ng-fm-st, .thpg .ng-mi-focus .ng-fm-st::after { transition: none; } }
+/* icon ô màu riêng của Tin học cho menu ☰ (sinh bởi scripts/ngoaingu/gen-tinhoc-menu-icons.js → img/menu/*.svg). !important thắng style="--i" gắn sẵn trong JS dùng chung */
+.thpg .ng-mi-theme { --i: url(/tinhoc/engine/img/menu/theme.svg) !important; }
+.thpg .ng-mi-focus { --i: url(/tinhoc/engine/img/menu/focus.svg) !important; }
+.thpg .ng-mi-pt { --i: url(/tinhoc/engine/img/menu/buddy.svg) !important; }
+.thpg .ng-mi-fs { --i: url(/tinhoc/engine/img/menu/fontsize.svg) !important; }
+.thpg .ng-mi-ag { --i: url(/tinhoc/engine/img/menu/age.svg) !important; }
+.thpg .ng-mi-set { --i: url(/tinhoc/engine/img/menu/settings.svg) !important; }
+.thpg .ng-links.open a[href="/tinhoc/"] { --i: url(/tinhoc/engine/img/menu/classes.svg) !important; }
+.thpg .ng-links.open a[href="/hoc/"] { --i: url(/tinhoc/engine/img/menu/hocvui.svg) !important; }
+.thpg .ng-links.open a[href="/ngoaingu/"] { --i: url(/tinhoc/engine/img/menu/lang.svg) !important; }
+/* popup "Hồ sơ giao diện" (độ tuổi Tin học): 4 lựa chọn, dòng chọn có viền accent */
+.thpg .ag-pop .ag-opt { align-items: center; min-height: 56px; }
+.thpg .ag-pop .ag-opt svg { width: 22px; height: 22px; margin: 0; color: var(--accent); }
+.thpg .ag-pop .ag-opt[aria-checked="true"] { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+/* "Cài đặt khác" của Tin học: bỏ Hỗ trợ mù màu + Kết nối Online/Offline (Tin học không dùng); giữ Giọng thật / Giọng đọc cho nút loa */
+.thpg .set-pop .cb-row:not(.rv-row), .thpg .set-pop .nt-row { display: none !important; }

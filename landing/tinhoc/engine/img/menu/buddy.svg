@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img"><defs>
+<linearGradient id="bbuddy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B79BFF"/><stop offset="1" stop-color="#6D4DFF"/></linearGradient>
+<linearGradient id="wbuddy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EDE9FE"/></linearGradient>
+<radialGradient id="gbuddy" cx=".3" cy=".15" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<rect x="4" y="9" width="56" height="52" rx="18" fill="#6D4DFF" opacity=".6"/>
+<rect x="4" y="4" width="56" height="52" rx="18" fill="url(#bbuddy)"/>
+<rect x="4" y="4" width="56" height="52" rx="18" fill="url(#gbuddy)"/>
+<ellipse cx="26" cy="13" rx="17" ry="6.5" fill="#fff" opacity=".35"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="rgba(0,0,0,.22)" stroke-width="3.2" transform="translate(15.5 16.3) scale(1.38)"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /> <path d="M9 10l.01 0" /> <path d="M15 10l.01 0" /> <path d="M9.5 15a3.5 3.5 0 0 0 5 0" /></g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="url(#wbuddy)" stroke-width="3" transform="translate(15.5 13.5) scale(1.38)"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /> <path d="M9 10l.01 0" /> <path d="M15 10l.01 0" /> <path d="M9.5 15a3.5 3.5 0 0 0 5 0" /></g>
+</svg>

@@ -1,0 +1,21 @@
+/* Menu nổi mobile của Tin học (js/th-dial.js): kính neon, ô to có icon Tabler accent, nhãn nhóm, nút "Tôi · Cài đặt" ở hàng đáy (vùng ngón cái). Chỉ trong body.thpg; token theme. */
+html:root:root:root:root:root body.thpg .m-dial-panel { background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 16%, var(--panel)), var(--panel) 60%); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border: 1.5px solid color-mix(in srgb, var(--accent) 50%, var(--line)); border-radius: 24px; box-shadow: 0 16px 40px -10px rgb(0 0 0 / 0.5), 0 0 24px -6px color-mix(in srgb, var(--accent) 55%, transparent); gap: 8px; }
+html:root:root:root:root:root body.thpg .m-dial-brand { font-size: 15px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; }
+html:root:root:root:root:root body.thpg .m-dial-brand::before { content: ""; width: 4px; height: 16px; margin-right: 8px; border-radius: 3px; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+html:root:root:root:root:root body.thpg .m-dial-brand { justify-content: flex-start; } html:root:root:root:root:root body.thpg .m-dial-brand .m-dial-x { margin-left: auto; }
+html:root:root:root:root:root body.thpg .m-dial-i.thd-i { min-height: 60px; gap: 10px; padding: 0 10px; border-radius: 16px; background: color-mix(in srgb, var(--panel) 80%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line)); }
+html:root:root:root:root:root body.thpg .m-dial-i.thd-i[aria-current="page"] { background: color-mix(in srgb, var(--accent) 18%, var(--panel)); border-color: var(--accent); color: var(--ink); box-shadow: 0 0 12px -2px color-mix(in srgb, var(--accent) 55%, transparent); }
+.thd-ic { flex: none; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 18%, var(--panel)); border: 1.5px solid var(--accent); color: var(--ink); }
+.thd-ic svg { width: 22px; height: 22px; }
+.thd-tx { min-width: 0; display: flex; flex-direction: column; gap: 1px; white-space: normal !important; }
+.thd-tx b { font-size: 15px; font-weight: 800; line-height: 1.15; }
+.thd-tx small { font-size: 12px; font-weight: 600; line-height: 1.2; color: var(--muted); }
+html:root:root:root:root:root body.thpg .m-dial-row { grid-template-columns: 1fr; }
+html:root:root:root:root:root body.thpg .m-dial-me { justify-content: center; gap: 10px; min-height: 52px; border-radius: 999px; font-size: 16px; font-weight: 900; background: color-mix(in srgb, var(--accent) 20%, var(--panel)); color: var(--ink); border: 2px solid var(--accent);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--accent) 60%, #000), 0 0 16px -2px color-mix(in srgb, var(--accent) 45%, transparent); }
+.thpg .m-dial-me .thd-ic { width: 28px; height: 28px; border-radius: 9px; }
+.thpg .m-dial-me .thd-ic svg { width: 18px; height: 18px; }
+.thpg .thd-ic:has(img) { background: none; border: 0; width: 42px; height: 42px; }
+.thpg .thd-ic img { width: 42px; height: 42px; display: block; }
+.thpg .m-dial-me .thd-ic:has(img), .thpg .m-dial-me .thd-ic img { width: 30px; height: 30px; }

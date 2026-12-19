@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img"><defs>
+<linearGradient id="bchat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#99F6E4"/><stop offset="1" stop-color="#0D9488"/></linearGradient>
+<linearGradient id="wchat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EDE9FE"/></linearGradient>
+<radialGradient id="gchat" cx=".3" cy=".15" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<rect x="4" y="9" width="56" height="52" rx="18" fill="#0D9488" opacity=".6"/>
+<rect x="4" y="4" width="56" height="52" rx="18" fill="url(#bchat)"/>
+<rect x="4" y="4" width="56" height="52" rx="18" fill="url(#gchat)"/>
+<ellipse cx="26" cy="13" rx="17" ry="6.5" fill="#fff" opacity=".35"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="rgba(0,0,0,.22)" stroke-width="3.2" transform="translate(15.5 16.3) scale(1.38)"><path d="M3 20l1.3 -3.9c-2.324 -3.437 -1.426 -7.872 2.1 -10.374c3.526 -2.501 8.59 -2.296 11.845 .48c3.255 2.777 3.695 7.266 1.029 10.501c-2.666 3.235 -7.615 4.215 -11.574 2.293l-4.7 1" /></g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="url(#wchat)" stroke-width="3" transform="translate(15.5 13.5) scale(1.38)"><path d="M3 20l1.3 -3.9c-2.324 -3.437 -1.426 -7.872 2.1 -10.374c3.526 -2.501 8.59 -2.296 11.845 .48c3.255 2.777 3.695 7.266 1.029 10.501c-2.666 3.235 -7.615 4.215 -11.574 2.293l-4.7 1" /></g>
+</svg>

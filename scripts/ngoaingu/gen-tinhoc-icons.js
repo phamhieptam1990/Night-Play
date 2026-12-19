@@ -5,7 +5,9 @@ const fs = require("fs"), path = require("path");
 const dir = process.env.TABLER_DIR; if (!dir) { console.error("Thiếu TABLER_DIR"); process.exit(2); }
 const out = path.join(__dirname, "..", "..", "landing", "tinhoc", "engine");
 const MAP = { back: "chevron-left", next: "chevron-right", chev: "chevron-down", check: "check", cross: "x", reset: "rotate", play: "player-play", step: "player-track-next",
-  bulb: "bulb", lock: "lock", book: "book", plus: "plus", cube: "cube", cubeoff: "cube-off", vol: "volume", voloff: "volume-off" };
+  bulb: "bulb", lock: "lock", book: "book", plus: "plus", cube: "cube", cubeoff: "cube-off", vol: "volume", voloff: "volume-off",
+  palette: "palette", settings: "settings", school: "school", home: "home", focus: "focus-2", grid: "layout-grid", trophy: "trophy", rocket: "rocket",
+  shield: "shield-lock", file: "file-text", mail: "mail", gamepad: "device-gamepad-2", lang: "language", menu: "menu-2", dots: "dots" };
 const ver = JSON.parse(fs.readFileSync(path.join(dir, "package.json"), "utf8")).version, res = {};
 for (const [k, f] of Object.entries(MAP)) {
   const svg = fs.readFileSync(path.join(dir, "icons", "outline", f + ".svg"), "utf8");

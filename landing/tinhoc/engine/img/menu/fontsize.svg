@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img"><defs>
+<linearGradient id="bfontsize" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DD3FC"/><stop offset="1" stop-color="#2563EB"/></linearGradient>
+<linearGradient id="wfontsize" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EDE9FE"/></linearGradient>
+<radialGradient id="gfontsize" cx=".3" cy=".15" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<rect x="4" y="9" width="56" height="52" rx="18" fill="#2563EB" opacity=".6"/>
+<rect x="4" y="4" width="56" height="52" rx="18" fill="url(#bfontsize)"/>
+<rect x="4" y="4" width="56" height="52" rx="18" fill="url(#gfontsize)"/>
+<ellipse cx="26" cy="13" rx="17" ry="6.5" fill="#fff" opacity=".35"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="rgba(0,0,0,.22)" stroke-width="3.2" transform="translate(15.5 16.3) scale(1.38)"><path d="M3 7v-2h13v2" /> <path d="M10 5v14" /> <path d="M12 19h-4" /> <path d="M15 13v-1h6v1" /> <path d="M18 12v7" /> <path d="M17 19h2" /></g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="url(#wfontsize)" stroke-width="3" transform="translate(15.5 13.5) scale(1.38)"><path d="M3 7v-2h13v2" /> <path d="M10 5v14" /> <path d="M12 19h-4" /> <path d="M15 13v-1h6v1" /> <path d="M18 12v7" /> <path d="M17 19h2" /></g>
+</svg>

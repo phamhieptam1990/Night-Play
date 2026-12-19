@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img"><defs>
+<linearGradient id="bbook" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C4B5FD"/><stop offset="1" stop-color="#7C3AED"/></linearGradient>
+<linearGradient id="wbook" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EDE9FE"/></linearGradient>
+<radialGradient id="gbook" cx=".3" cy=".15" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<rect x="4" y="9" width="56" height="52" rx="18" fill="#7C3AED" opacity=".6"/>
+<rect x="4" y="4" width="56" height="52" rx="18" fill="url(#bbook)"/>
+<rect x="4" y="4" width="56" height="52" rx="18" fill="url(#gbook)"/>
+<ellipse cx="26" cy="13" rx="17" ry="6.5" fill="#fff" opacity=".35"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="rgba(0,0,0,.22)" stroke-width="3.2" transform="translate(15.5 16.3) scale(1.38)"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0" /> <path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0" /> <path d="M3 6l0 13" /> <path d="M12 6l0 13" /> <path d="M21 6l0 13" /></g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="url(#wbook)" stroke-width="3" transform="translate(15.5 13.5) scale(1.38)"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0" /> <path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0" /> <path d="M3 6l0 13" /> <path d="M12 6l0 13" /> <path d="M21 6l0 13" /></g>
+</svg>

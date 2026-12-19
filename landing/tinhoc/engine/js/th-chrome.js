@@ -1,7 +1,8 @@
 /* Header Tin học: bộ chọn lớp (<details class="th-cls">) đóng khi bấm ra ngoài / Esc / chọn xong; mũi tên lên-xuống chuyển giữa các lớp. Không phụ thuộc JS để dùng (details gốc). */
 (function () {
-  var d = document, box = d.querySelector(".th-cls");
-  if (!box) return;
+  var d = document;
+  [].forEach.call(d.querySelectorAll(".th-cls, .th-fmenu"), wire);
+  function wire(box) {
   var sum = box.querySelector("summary");
   function items() { return [].slice.call(box.querySelectorAll("a")); }
   function close(focus) { box.removeAttribute("open"); if (focus) sum.focus(); }
@@ -17,4 +18,5 @@
   });
   box.addEventListener("toggle", function () { sum.setAttribute("aria-expanded", String(box.open)); });
   sum.setAttribute("aria-expanded", "false");
+  }
 })();

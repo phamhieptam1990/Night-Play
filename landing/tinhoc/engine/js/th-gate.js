@@ -1,14 +1,19 @@
-/* Cổng chọn lớp /tinhoc/: lưới 10 ô (lớp 3-12) chia 3 nhóm; lớp chưa có bài READY hiện "Sắp có" nhưng vẫn bấm được. Dữ liệu từ TH.classes (lop-N/config.js).
-   Cỡ chữ lớn / khung hẹp: đổi sang DANH SÁCH dọc (.th-glist). Lớp học gần nhất (th-last) nổi lên đầu thành thẻ "Tiếp tục". TH.gate.start(). */
+/* Cổng chọn lớp Tin học /tinhoc/: thẻ lớn cho lớp đang mở/học gần nhất (th-gate-feat.css), 9 ô còn lại nhóm Tiểu học / THCS / THPT, mỗi lớp một màu --ca + vật 3D + gợi mở chủ đề;
+   lớp chưa có bài READY = huy hiệu "Sắp có" nhưng vẫn bấm được. Cỡ chữ lớn / khung hẹp: danh sách dọc (.th-glist). Dữ liệu từ TH.classes. TH.gate.start(). */
 (function () {
   var T = window.TH,
     h = T.h,
     GROUPS = [
-      { t: "Tiểu học", g: [3, 4, 5] },
-      { t: "THCS", g: [6, 7, 8, 9] },
-      { t: "THPT", g: [10, 11, 12] },
+      { t: "Tiểu học", g: [3, 4, 5], c: "#FBBF24" },
+      { t: "THCS", g: [6, 7, 8, 9], c: "#34D399" },
+      { t: "THPT", g: [10, 11, 12], c: "#A78BFA" },
     ],
-    OBJ = { 3: "chip", 4: "palette", 5: "terminal", 6: "router", 7: "shield", 8: "palette", 9: "router", 10: "chip", 11: "terminal", 12: "compass" };
+    /* màu nhấn + vật 3D + gợi mở chủ đề của từng lớp (gợi mở, không phải mục lục chính thức) */
+    INFO = {
+      3: ["#FBBF24", "chip", "Làm quen máy tính"], 4: ["#FB7185", "palette", "Soạn thảo và vẽ"], 5: ["#A3E635", "terminal", "Lập trình kéo-thả"],
+      6: ["#34D399", "router", "Mạng và Internet"], 7: ["#2DD4BF", "shield", "An toàn mạng"], 8: ["#60A5FA", "palette", "Đồ họa"], 9: ["#A78BFA", "terminal", "Python cơ bản"],
+      10: ["#22D3EE", "chip", "Máy tính, Python, Đồ họa"], 11: ["#F472B6", "router", "Dữ liệu và mạng"], 12: ["#FB923C", "compass", "Hướng nghiệp"],
+    };
   function stats(c) {
     var total = 0,
       done = 0,
@@ -21,53 +26,92 @@
     });
     return { total: total, ready: (c.READY || []).length, done: done };
   }
+  function art(g) {
+    return h("span", { class: "th-gart", "aria-hidden": "true" }, h("img", { class: "th-gimg", src: T.objSrc(INFO[g][1]), alt: "", width: 64, height: 64, draggable: "false" }));
+  }
+  function cls(g) {
+    return T.classes["lop-" + g] || { id: "lop-" + g, name: "Tin học " + g, topics: [], READY: [] };
+  }
   function cell(g) {
-    var c = T.classes["lop-" + g] || { id: "lop-" + g, name: "Tin học " + g, topics: [], READY: [] },
+    var c = cls(g),
       s = stats(c),
       soon = !s.ready,
-      p = s.ready ? Math.round((100 * s.done) / s.ready) : 0,
-      sub = soon ? "Sắp có" : s.ready + (s.total ? "/" + s.total : "") + " bài";
+      tag = soon ? "Sắp có" : s.ready + (s.total ? "/" + s.total : "") + " bài";
     return h(
       "a",
       {
         class: "th-gcell" + (soon ? " soon" : ""),
         href: "/tinhoc/lop-" + g + "/",
-        "aria-label": c.name + ", " + (soon ? "sắp có, xem trước" : s.ready + " bài có sẵn, đã xong " + s.done),
+        style: { "--ca": INFO[g][0] },
+        "aria-label": c.name + ", " + INFO[g][2] + ", " + (soon ? "sắp có, xem trước" : s.ready + " bài có sẵn, đã xong " + s.done),
       },
-      h("span", { class: "th-gring", style: { "--p": p }, "aria-hidden": "true" }, h("b", { text: g })),
-      h("img", { class: "th-gimg", src: T.objSrc(OBJ[g]), alt: "", width: 64, height: 64, draggable: "false" }),
-      h("span", { class: "th-gname", text: c.name }),
-      h("span", { class: "th-gsub", text: sub }),
+      h("span", { class: "th-gnum", "aria-hidden": "true", text: g }),
+      art(g),
+      h("span", { class: "th-gtx" }, h("span", { class: "th-gname", text: "Lớp " + g }), h("span", { class: "th-ghint", text: INFO[g][2] })),
+      h("span", { class: "th-gtag", text: tag }),
     );
   }
-  function resume() {
+  /* lớp nổi bật: lớp học gần nhất (nếu đã có bài) hoặc lớp đầu tiên có bài */
+  function pick() {
     var l = T.progress.last(),
       c = l && T.classes[l.cls];
-    if (!c || !(c.READY || []).length) return null;
+    if (c && (c.READY || []).length) return { c: c, n: l.n };
+    for (var g = 3; g <= 12; g++) if ((cls(g).READY || []).length) return { c: cls(g), n: 0 };
+    return null;
+  }
+  function feat(p) {
+    var c = p.c,
+      g = +c.id.replace(/\D/g, ""),
+      s = stats(c),
+      pc = Math.round((100 * s.done) / s.ready),
+      go = p.n ? "Tiếp tục bài " + p.n : "Vào học";
     return h(
       "a",
-      { class: "th-gnext th-glass", href: "/tinhoc/" + c.id + "/#" + T.lid(l.n), "aria-label": "Tiếp tục " + c.name + ", bài " + l.n },
-      h("span", { class: "th-gnt" }, h("b", { text: "Tiếp tục" }), h("span", { text: c.name + " · Bài " + l.n })),
-      T.icon("next", 20),
+      { class: "th-gfeat", href: "/tinhoc/" + c.id + "/" + (p.n ? "#" + T.lid(p.n) : ""), style: { "--ca": INFO[g][0] }, "aria-label": c.name + ", " + s.done + "/" + s.ready + " bài đã xong. " + go },
+      art(g),
+      h(
+        "span",
+        { class: "th-gftx" },
+        h("span", { class: "th-gtag", text: "Đang mở · " + (g >= 10 ? "THPT" : g >= 6 ? "THCS" : "Tiểu học") }),
+        h("span", { class: "th-gfn", text: c.name }),
+        h("span", { class: "th-gfs", text: INFO[g][2] }),
+        h("span", { class: "th-gbar", "aria-hidden": "true" }, h("i", { style: { width: Math.max(pc, 4) + "%" } })),
+        h("span", { class: "th-gfp", text: s.done + "/" + s.ready + " bài đã học" }),
+      ),
+      h("span", { class: "th-gbtn" }, h("span", { text: go }), T.icon("next", 20)),
     );
   }
+  function fx() {
+    var el = h("div", { class: "th-gfx", "aria-hidden": "true" }),
+      ch = ["0", "1", "{ }", "</>", "01", "1", "0", "#"];
+    ch.forEach(function (t, i) {
+      el.append(h("i", { text: t, style: { "--x": 6 + i * 12 + "%", "--s": 12 + (i % 3) * 4 + "px", "--d": 13 + (i % 4) * 3 + "s", "--w": -i * 2.3 + "s" } }));
+    });
+    return el;
+  }
   function build() {
-    var body = h("div", { class: "th-gbody" });
-    GROUPS.forEach(function (gr) {
+    var p = pick(),
+      fg = p ? +p.c.id.replace(/\D/g, "") : 0,
+      body = h("div", { class: "th-gbody" });
+    GROUPS.forEach(function (gr, gi) {
+      var gs = gr.g.filter(function (g) { return g !== fg; });
+      if (!gs.length) return;
+      var last = gi === GROUPS.length - 1;
       body.append(
         h(
           "section",
-          { class: "th-ggrp", "aria-label": gr.t },
-          h("h3", { class: "th-glbl", text: gr.t + " (lớp " + gr.g[0] + "–" + gr.g[gr.g.length - 1] + ")" }),
-          h("div", { class: "th-grow", style: { "--n": gr.g.length } }, gr.g.map(cell)),
+          { class: "th-ggrp", "aria-label": gr.t, style: { "--ga": gr.c } },
+          h("h3", { class: "th-glbl" }, h("span", { text: gr.t }), h("small", { text: "lớp " + gr.g[0] + "–" + gr.g[gr.g.length - 1] })),
+          h("div", { class: "th-grow", style: { "--n": last ? Math.max(gs.length, 3) : gs.length } }, gs.map(cell)),
         ),
       );
     });
     var el = h(
       "div",
       { class: "th-gate" },
+      fx(),
       h("div", { class: "th-ghead" }, h("h2", { class: "th-t2" }, h("span", { text: "Tin học:" }), h("em", { text: " chọn lớp của em" }))),
-      resume(),
+      p ? feat(p) : null,
       body,
     );
     function fit() {
