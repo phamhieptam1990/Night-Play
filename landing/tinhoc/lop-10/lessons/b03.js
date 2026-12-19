@@ -7,7 +7,7 @@ TH.defineLesson("b03", {
   tabs: [
     {
       name: "sortmatch",
-      label: "Phân loại",
+      label: "Nhóm",
       info: [
         { t: "Bốn nhóm", x: "Số, văn bản, lôgic và đa phương tiện.", sel: ".sm-bins" },
         { t: "Thẻ dữ liệu", x: "Chạm một thẻ rồi chạm nhóm phù hợp.", sel: ".sm-pool" },
@@ -30,31 +30,58 @@ TH.defineLesson("b03", {
       },
     },
     {
-      name: "sortmatch",
-      label: "Giấy phép",
+      name: "wire",
+      label: "Giấy tờ",
       info: [
-        { t: "Thông tin", x: "Mỗi dòng trên giấy phép có một kiểu dữ liệu.", sel: ".sm-pool" },
-        { t: "Kiểu dữ liệu", x: "Nhóm Âm thanh có thể để trống.", sel: ".sm-bins" },
+        { t: "Thông tin", x: "Mỗi dòng trên giấy phép là một kiểu dữ liệu.", sel: ".wi-board" },
+        { t: "Nối dây", x: "Chạm một ô trái, rồi chạm kiểu dữ liệu bên phải.", sel: ".wi-board" },
       ],
       params: {
-        bins: [
-          { id: "so", label: "Số" },
-          { id: "vb", label: "Văn bản" },
-          { id: "anh", label: "Hình ảnh" },
-          { id: "am", label: "Âm thanh" },
+        prompt: "Nối thông tin **giấy phép** với **kiểu dữ liệu**.",
+        hint: "Ảnh là hình ảnh, còn hiệu lực hay không là đúng/sai.",
+        left: [
+          { id: "gp-anh", label: "Ảnh", icon: "camera" },
+          { id: "gp-so", label: "Số hiệu", glyph: "№" },
+          { id: "gp-ten", label: "Họ tên", icon: "user" },
+          { id: "gp-hl", label: "Còn hạn?", icon: "flag" },
         ],
-        items: [
-          { id: "gp-anh", label: "Ảnh", bin: "anh" },
-          { id: "gp-so", label: "Số giấy phép", bin: "so" },
-          { id: "gp-ten", label: "Họ tên", bin: "vb" },
-          { id: "gp-qt", label: "Quốc tịch", bin: "vb" },
-          { id: "gp-nct", label: "Nơi cư trú", bin: "vb" },
+        right: [
+          { id: "r-vb", label: "Văn bản", icon: "file" },
+          { id: "r-lg", label: "Lôgic", glyph: "0/1" },
+          { id: "r-anh", label: "Hình ảnh", icon: "photo" },
+          { id: "r-so", label: "Số", glyph: "12" },
         ],
+        pairs: [["gp-anh", "r-anh"], ["gp-so", "r-so"], ["gp-ten", "r-vb"], ["gp-hl", "r-lg"]],
+      },
+    },
+    {
+      name: "wire",
+      label: "Bảng mã",
+      info: [
+        { t: "Kí tự", x: "Mỗi kí tự có một mã số riêng trong bảng mã ASCII.", sel: ".wi-board" },
+        { t: "Thứ tự", x: "Chữ hoa đứng trước chữ thường trong bảng mã.", sel: ".wi-board" },
+      ],
+      params: {
+        prompt: "Nối kí tự với **mã ASCII** (thập phân).",
+        hint: "A là 65; chữ thường a cách A đúng 32 đơn vị.",
+        left: [
+          { id: "c-a", label: "A hoa", glyph: "A" },
+          { id: "c-la", label: "a thường", glyph: "a" },
+          { id: "c-0", label: "Số 0", glyph: "0" },
+          { id: "c-sp", label: "Dấu cách", icon: "textsize" },
+        ],
+        right: [
+          { id: "m-97", label: "97" },
+          { id: "m-32", label: "32" },
+          { id: "m-65", label: "65" },
+          { id: "m-48", label: "48" },
+        ],
+        pairs: [["c-a", "m-65"], ["c-la", "m-97"], ["c-0", "m-48"], ["c-sp", "m-32"]],
       },
     },
     {
       name: "quiz-pick",
-      label: "Mã kí tự",
+      label: "Hỏi đáp",
       info: [
         { t: "Câu hỏi", x: "Chạm một đáp án cho mỗi câu.", sel: ".qp-q" },
         { t: "Đáp án", x: "Sai thì thử lại, đúng thì có lời giải.", sel: ".qp-grid" },
@@ -93,7 +120,7 @@ TH.defineLesson("b03", {
   missions: [
     {
       tab: 0,
-      text: "Xếp 3 thẻ vào đúng kiểu",
+      text: "Xếp 3 thẻ vào đúng **kiểu dữ liệu**",
       hint: "Chạm thẻ, rồi chạm nhóm em chọn.",
       when: { type: "value", v: 3 },
       say: "Biết kiểu dữ liệu thì chọn được cách xử lí.",
@@ -108,34 +135,42 @@ TH.defineLesson("b03", {
     },
     {
       tab: 1,
-      text: "Ghép hết thông tin giấy phép",
-      hint: "Ảnh là hình ảnh; họ tên, quốc tịch, nơi cư trú là văn bản.",
+      text: "Nối hết thông tin **giấy phép**",
+      hint: "Ảnh là hình ảnh; họ tên là văn bản; còn hiệu lực là đúng/sai.",
       when: { type: "done" },
       say: "Một tấm thẻ chứa nhiều kiểu dữ liệu!",
     },
     {
       tab: 2,
+      text: "Nối đủ 4 kí tự với **mã ASCII**",
+      hint: "Chữ thường a có mã lớn hơn chữ A đúng 32.",
+      when: { type: "done" },
+      say: "Em đọc được bảng mã rồi!",
+      card: { title: "Bảng mã ASCII", text: "Mỗi kí tự ứng với một **mã số**; máy lưu mã đó dưới dạng dãy bit. Chữ hoa và chữ thường có mã khác nhau." },
+    },
+    {
+      tab: 3,
       text: "Đúng câu 1 về ASCII",
       hint: "Hãy nghĩ 2 mũ số bit.",
       when: { type: "answer", q: 0, ok: true },
       say: "ASCII gốc có 128 kí tự.",
     },
     {
-      tab: 2,
+      tab: 3,
       text: "Trả lời hết 4 câu",
       hint: "Bấm Câu tiếp sau mỗi câu đúng.",
       when: { type: "done" },
       say: "Em đã nắm Unicode và UTF-8!",
     },
     {
-      tab: 2,
+      tab: 3,
       text: "A = 65. Mã thập phân của G?",
       hint: "Đếm tiếp B, C, D, E, F, G từ 65.",
       ask: { type: "num", label: "Mã của G", answer: "71" },
       say: "Đúng, G = 71!",
     },
     {
-      tab: 2,
+      tab: 3,
       text: "A = 65. Mã thập phân của K?",
       hint: "K cách A mười chữ cái.",
       ask: { type: "num", label: "Mã của K", answer: "75" },
@@ -149,7 +184,7 @@ TH.defineLesson("b03", {
       text: "Ảnh và âm thanh là dữ liệu đa phương tiện, cũng được mã hóa thành dãy bit.",
     },
     {
-      when: { type: "place", item: "gp-so", ok: true },
+      when: { type: "pair", l: "gp-so", ok: true },
       title: "Số trên giấy phép",
       text: "Ở bài này em xếp nó vào kiểu Số. Dãy số chỉ để tách, ghép, so khớp thì cũng có thể xem như văn bản.",
     },

@@ -1,3 +1,5 @@
+@import url("th-w-sort-skin.css");
+@import url("th-w-sort-qp.css");
 /* sortmatch + quiz-pick: chỉ phần bố cục đặc thù. Phím/thẻ = .thw-key (th-w-common-2), khung = .thw-box, màu/LED neon bản tối do th-w-common-2 + th-dark lo. */
 .sm.thw { gap: 6px; }
 .sm-prompt { font-size: 14px; font-weight: 800; }
@@ -10,6 +12,12 @@
 .sm-it.ok { min-height: 36px; font-size: 14px; cursor: default; }
 .sm-it.lift { opacity: 0.35; }
 .sm-ghost { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; padding: 10px 16px; border-radius: 14px; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: 15px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25); }
+.sm-ic { flex: none; display: inline-flex; color: var(--accent); }
+.sm-tx { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0; text-align: left; }
+.sm-lb { font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+.sm-sub { font-size: 12px; font-weight: 600; line-height: 1.25; color: var(--muted); overflow-wrap: anywhere; }
+.thw-key[aria-checked="true"] .sm-sub, .thw-key[aria-checked="true"] .sm-ic { color: inherit; }
+.sm-it:has(.sm-sub) { padding: 6px 12px; }
 .sm-stat { text-align: center; font-size: 14px; color: var(--muted); }
 .sm[data-big="1"] .sm-bins { grid-template-columns: 1fr; }
 .sm[data-big="1"] .sm-it { font-size: 17px; }

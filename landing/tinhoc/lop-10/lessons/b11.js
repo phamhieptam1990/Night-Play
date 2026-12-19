@@ -1,6 +1,6 @@
 /* Bài 11. Ứng xử trên môi trường số. Nghĩa vụ tôn trọng bản quyền (Tin học 10, Chủ đề 3). Diễn đạt lại theo SGK; hình tự vẽ. Định dạng: docs/TINHOC-FORMAT.md */
 TH.defineLesson("b11", {
-  head: ["Ứng xử số:", "đăng tin và tôn trọng bản quyền"],
+  head: ["Ứng xử số:", "đăng tin, bản quyền"],
   hero: "/tinhoc/lop-10/img/hero/b11.webp",
   title: "Ứng xử trên môi trường số. Nghĩa vụ tôn trọng bản quyền",
   fox: "Chọn cách ứng xử đúng và phân loại bản quyền nào!",
@@ -44,7 +44,7 @@ TH.defineLesson("b11", {
     },
     {
       name: "sortmatch",
-      label: "Bản quyền",
+      label: "Vi phạm",
       info: [
         { t: "Hai nhóm", x: "Hành vi vi phạm bản quyền và hành vi không vi phạm.", sel: ".sm-bins" },
         { t: "Thẻ hành vi", x: "Chạm một thẻ rồi chạm nhóm em chọn.", sel: ".sm-pool" },
@@ -66,7 +66,7 @@ TH.defineLesson("b11", {
     },
     {
       name: "sortmatch",
-      label: "Các quyền",
+      label: "Quyền",
       info: [
         { t: "Hai nhóm quyền", x: "Quyền nhân thân gắn với tác giả, quyền tài sản liên quan lợi ích kinh tế.", sel: ".sm-bins" },
         { t: "Thẻ quyền", x: "Chạm một thẻ rồi chạm nhóm quyền phù hợp.", sel: ".sm-pool" },
@@ -86,11 +86,36 @@ TH.defineLesson("b11", {
         ],
       },
     },
+    {
+      name: "wire",
+      label: "Nối cặp",
+      info: [
+        { t: "Hai bên", x: "Bên trái là khái niệm, bên phải là ý nghĩa của nó.", sel: ".wi-board" },
+        { t: "Nối dây", x: "Chạm một ô rồi chạm ô còn lại, dây sáng là đúng.", sel: ".wi-board" },
+      ],
+      params: {
+        prompt: "Nối **khái niệm** bản quyền với **ý nghĩa**.",
+        hint: "Nhân thân gắn với tác giả; tài sản gắn với lợi ích kinh tế.",
+                left: [
+          { id: "nt", label: "Nhân thân", icon: "user" },
+          { id: "ts", label: "Tài sản", icon: "key" },
+          { id: "sd", label: "Quyền dùng", icon: "plug" },
+          { id: "lau", label: "Bản lậu", icon: "bug" },
+        ],
+        right: [
+          { id: "r-lau", label: "Dùng lậu" },
+          { id: "r-nt", label: "Gắn với tác giả" },
+          { id: "r-sd", label: "Chỉ được dùng" },
+          { id: "r-ts", label: "Sinh lợi kinh tế" },
+        ],
+        pairs: [["nt", "r-nt"], ["ts", "r-ts"], ["sd", "r-sd"], ["lau", "r-lau"]],
+      },
+    },
   ],
   missions: [
     {
       tab: 0,
-      text: "Chọn cách xử lí tin giật gân",
+      text: "Xử lí **tin giật gân**",
       hint: "Chọn việc làm trước khi chia sẻ.",
       when: { type: "answer", q: 0, ok: true },
       say: "Kiểm tra trước, chia sẻ sau!",
@@ -113,7 +138,7 @@ TH.defineLesson("b11", {
     },
     {
       tab: 1,
-      text: "Xếp 3 hành vi vào đúng nhóm",
+      text: "Xếp 3 hành vi vào đúng **nhóm**",
       hint: "Chạm một thẻ, rồi chạm Vi phạm hoặc Không vi phạm.",
       when: { type: "value", v: 3 },
       say: "Sản phẩm số dễ sao chép nên càng cần tôn trọng!",
@@ -135,14 +160,7 @@ TH.defineLesson("b11", {
     },
     {
       tab: 2,
-      text: "Xếp 3 quyền vào đúng nhóm",
-      hint: "Chạm một thẻ, rồi chạm Nhân thân hoặc Tài sản.",
-      when: { type: "value", v: 3 },
-      say: "Mỗi quyền bảo vệ một lợi ích khác nhau!",
-    },
-    {
-      tab: 2,
-      text: "Xếp nốt các quyền còn lại",
+      text: "Xếp đủ các **quyền** vào hai nhóm",
       hint: "Sao chép và cho thuê liên quan lợi ích kinh tế.",
       when: { type: "done" },
       say: "Đủ hai nhóm quyền!",
@@ -154,6 +172,14 @@ TH.defineLesson("b11", {
       hint: "Đếm hai ô trong bài.",
       ask: { type: "choice", options: ["1", "2", "3", "4"], answer: 1 },
       say: "Đúng, hai nhóm!",
+    },
+    {
+      tab: 3,
+      text: "Nối đủ 4 cặp về **bản quyền**",
+      hint: "Quyền sử dụng chỉ cho phép dùng, không cho sở hữu.",
+      when: { type: "done" },
+      say: "Em hiểu từng khái niệm rồi!",
+      card: { title: "Quyền sử dụng", text: "Mua quyền dùng nghĩa là em chỉ được **sử dụng**; bản quyền vẫn thuộc chủ sở hữu." },
     },
   ],
   cards: [],

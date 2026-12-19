@@ -4,6 +4,12 @@ TH.defineLesson("b02", {
   hero: "/tinhoc/lop-10/img/hero/b02.webp",
   title: "Vai trò của thiết bị thông minh và tin học đối với xã hội",
   fox: "Xếp ví dụ vào đúng lĩnh vực và đoán mốc năm nào!",
+  learn: [
+    { img: "/tinhoc/lop-10/img/learn/b02-1.svg", alt: "Điện thoại khối nổi toả sóng Wi-Fi bên cạnh bóng đèn sáng", t: "**Thiết bị thông minh** là gì?", x: "Là thiết bị có thể **kết nối** mạng để trao đổi dữ liệu và tự làm một số việc mà em không phải điều khiển từng bước.", ex: "Điện thoại thông minh, camera nối mạng, loa Wi-Fi." },
+    { img: "/tinhoc/lop-10/img/learn/b02-2.svg", alt: "Hai khối nối với nhau bằng dây sáng, giữa có bánh răng", t: "Hai dấu hiệu: **kết nối** và **tự chủ**", x: "Thiết bị thông minh nối được với thiết bị khác và tự xử lí ở mức nhất định. Cân điện tử hay lịch vạn niên chỉ làm một việc riêng lẻ.", ex: "Camera nối mạng gửi hình về điện thoại của em." },
+    { img: "/tinhoc/lop-10/img/learn/b02-3.svg", alt: "Một trung tâm sáng nối với bốn thiết bị xung quanh", t: "**IoT**: Internet vạn vật", x: "IoT nối nhiều thiết bị với Internet để **thu thập dữ liệu** và điều khiển từ xa. Thiết bị thông minh là thành phần chủ chốt.", ex: "Nhà thông minh bật đèn, quạt khi em về tới cửa." },
+    { img: "/tinhoc/lop-10/img/learn/b02-4.svg", alt: "Cầu thang bốn bậc dẫn tới bóng đèn sáng", t: "Tin học thay đổi **xã hội**", x: "Qua bốn cuộc cách mạng công nghiệp, **tri thức** và phần mềm ngày càng chiếm nhiều giá trị hơn nhân công và vật liệu.", ex: "Điện thoại thông minh: thiết kế và phần mềm đắt hơn vỏ máy." },
+  ],
   tabs: [
     {
       name: "sortmatch",
@@ -46,44 +52,26 @@ TH.defineLesson("b02", {
       },
     },
     {
-      name: "quiz-pick",
+      name: "catch",
       label: "Thiết bị",
       info: [
-        { t: "Câu hỏi", x: "Đọc kĩ câu rồi chạm một đáp án.", sel: ".qp-q" },
-        { t: "Đáp án", x: "Chọn sai thì thử lại, đúng thì có lời giải.", sel: ".qp-grid" },
+        { t: "Vật rơi", x: "Mỗi thiết bị rơi xuống chậm. Em chạm hộp đúng, hoặc bấm **Tạm dừng**.", sel: ".ct-stage" },
+        { t: "Hai hộp", x: "**Thông minh**: nối mạng, trao đổi dữ liệu. **Thường**: dùng riêng lẻ.", sel: ".ct-lanes" },
       ],
       params: {
-        questions: [
-          {
-            q: "Đâu là thiết bị thông minh?",
-            options: [
-              { label: "Lịch vạn niên" },
-              { label: "Máy ảnh số" },
-              { label: "Camera nối mạng", ok: true },
-              { label: "Cân điện tử" },
-            ],
-            explain: "Thiết bị thông minh tự chủ ở mức nhất định và kết nối được để trao đổi dữ liệu.",
-          },
-          {
-            q: "CMCN 4.0: điều gì ngày càng chiếm nhiều giá trị?",
-            options: [{ label: "Nhân công" }, { label: "Vật liệu" }, { label: "Tri thức", ok: true }, { label: "Nhà xưởng" }],
-            explain: "Với điện thoại thông minh, nguyên vật liệu và nhân công chưa tới một nửa giá thành.",
-          },
-          {
-            q: "IoT (Internet vạn vật) là gì?",
-            options: [
-              { label: "Nối thiết bị để thu thập dữ liệu", ok: true },
-              { label: "Ngôn ngữ lập trình" },
-              { label: "Thẻ nhớ" },
-              { label: "Phần mềm soạn thảo" },
-            ],
-            explain: "Thiết bị thông minh là thành phần chủ chốt của IoT.",
-          },
-          {
-            q: "Động cơ hơi nước thuộc CMCN lần mấy?",
-            options: [{ label: "Lần 1", ok: true }, { label: "Lần 2" }, { label: "Lần 3" }, { label: "Lần 4" }],
-            explain: "Lần 1 chuyển từ lao động thủ công sang cơ giới; lần 2 là điện năng, lần 3 là máy tính.",
-          },
+        prompt: "Thiết bị này **thông minh** hay **thường**?",
+        mode: "rain",
+        lanes: [
+          { id: "s", label: "Thông minh", icon: "wifi" },
+          { id: "n", label: "Thường", icon: "tool" },
+        ],
+        items: [
+          { id: "a", label: "Camera **nối mạng**", icon: "camera", lane: "s", why: "Nối mạng và gửi **dữ liệu** đi: thiết bị thông minh." },
+          { id: "b", label: "Lịch **vạn niên**", icon: "book", lane: "n", why: "Chỉ để xem, không kết nối: thiết bị **thường**." },
+          { id: "c", label: "Điện thoại **thông minh**", icon: "mobile", lane: "s", why: "Tự xử lí và **kết nối** mạng." },
+          { id: "d", label: "Cân **điện tử**", icon: "plug", lane: "n", why: "Chỉ đo và hiển thị, không trao đổi dữ liệu." },
+          { id: "e", label: "Loa **kết nối** Wi-Fi", icon: "vol", lane: "s", why: "Nhận lệnh qua **mạng**: thông minh." },
+          { id: "f", label: "Máy ảnh **số**", icon: "camera", lane: "n", why: "Chụp ảnh nhưng không tự kết nối mạng." },
         ],
       },
     },
@@ -128,25 +116,22 @@ TH.defineLesson("b02", {
     },
     {
       tab: 2,
-      text: "Chọn thiết bị thông minh",
-      hint: "Thiết bị đó phải kết nối được và truyền dữ liệu.",
-      when: { type: "answer", q: 0, ok: true },
+      text: "Phân loại đúng **3 thiết bị**",
+      hint: "Thiết bị thông minh phải nối mạng và trao đổi dữ liệu.",
+      when: { type: "value", gte: 3 },
       say: "Kết nối và tự chủ là hai dấu hiệu chính.",
+      card: { title: "Thiết bị **thông minh**", text: "Có thể **kết nối** để trao đổi dữ liệu và tự chủ ở mức nhất định. Đây là thành phần chủ chốt của **IoT**." },
     },
     {
       tab: 2,
-      text: "Trả lời hết 4 câu",
-      hint: "Bấm Câu tiếp sau mỗi câu đúng.",
+      text: "Phân loại hết **6 thiết bị**",
+      hint: "Sai thì mất tim, hết tim thì chạy lại vòng.",
       when: { type: "done" },
       say: "Em hiểu thiết bị thông minh rồi!",
+      card: { title: "Tri thức tăng giá trị", text: "Với điện thoại thông minh, **thiết kế và phần mềm** làm nên phần lớn giá trị, nguyên vật liệu và nhân công chưa tới một nửa." },
     },
   ],
   cards: [
-    {
-      when: { type: "answer", q: 1, ok: true },
-      title: "Tri thức tăng giá trị",
-      text: "Thiết kế, phần mềm và bản quyền làm nên phần lớn giá trị của điện thoại thông minh.",
-    },
     {
       when: { type: "view", i: 2 },
       title: "TCP/IP, 1983",

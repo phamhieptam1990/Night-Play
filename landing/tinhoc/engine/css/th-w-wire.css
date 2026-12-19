@@ -1,1 +1,53 @@
 /* CSS widget wire (th-w-wire): trống ở đợt 0, đợt sau điền. Dùng token theme (--accent --ink --panel --line), không màu cứng. */
+
+/* ===== wire (nối dây ghép cặp): lớp wi-*. Dựng từ .thw-key/.thw-slot/.thw-dock (th-w-common-2). ===== */
+.wi { gap: 6px; max-width: 560px; margin: 0 auto; width: 100%; }
+.wi-prompt { font-size: 15px; font-weight: 800; line-height: 1.3; color: var(--ink); }
+.wi-board { position: relative; }
+.wi[data-mode="lines"] .wi-board { display: grid; grid-template-columns: var(--wi-cols, minmax(0, 1fr) minmax(0, 1fr)); column-gap: clamp(24px, 9%, 48px); align-items: start; }
+.wi-svg { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; z-index: 1; }
+.wi-col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.wi-it { justify-content: flex-start; text-align: left; padding: 4px 10px; gap: 8px; font-weight: 800; position: relative; }
+.wi-tx { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+.wi-lb { font-size: 15px; font-weight: 900; line-height: 1.2; color: var(--ink); overflow-wrap: anywhere; }
+.wi-sub { font-size: 14px; font-weight: 600; line-height: 1.2; color: var(--muted); overflow-wrap: anywhere; }
+.wi-ic { flex: none; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--panel)); }
+.wi-gl { flex: none; min-width: 30px; height: 30px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; display: grid; place-items: center;
+  font-size: 16px; font-weight: 900; color: var(--ink);
+  background: color-mix(in srgb, var(--accent) 16%, var(--panel)); font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.wi-img { flex: none; width: 44px; height: 32px; object-fit: contain; pointer-events: none; margin: 0 auto; }
+.wi-it:has(.wi-img:only-child) { justify-content: center; }
+/* chọn (aria-current) giữ nền accent của .thw-key; đã nối = viền accent + ✓ + LED */
+.wi-it.wi-ok { cursor: default; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--panel)); color: var(--ink); box-shadow: 0 2px 0 var(--accent); }
+.wi-it.wi-ok::after { content: "✓"; flex: none; margin-left: auto; font-weight: 900; color: var(--accent); }
+.wi-it.wi-ok .wi-ic, .wi-it.wi-ok .wi-gl { background: var(--accent); color: var(--on-accent); }
+.wi-it[aria-current="true"] :is(.wi-lb, .wi-sub) { color: inherit; }
+.wi-it[aria-current="true"] :is(.wi-ic, .wi-gl) { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; color: inherit; }
+/* dây */
+.wi-wire { fill: none; stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; }
+.wi-w .wi-wire { stroke-dasharray: 1; stroke-dashoffset: 0; animation: wi-draw 0.45s ease-out; }
+.wi-plug { fill: var(--accent); stroke: var(--panel); stroke-width: 2; }
+.wi-x .wi-wire { stroke: var(--ink); stroke-dasharray: 5 5; opacity: 0.8; animation: thw-shake 0.3s; }
+.wi-bad { fill: var(--panel); stroke: var(--ink); stroke-width: 2; }
+.wi-cross { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; }
+@keyframes wi-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+/* chân trang: LED tiến độ + trạng thái + nút nối lại */
+.wi-foot { display: flex; align-items: center; gap: 8px; min-height: 20px; }
+.wi-leds { display: flex; gap: 5px; flex: none; }
+.wi-led { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--muted); box-sizing: border-box; }
+.wi-led.on { background: var(--accent); border-color: var(--accent); }
+.wi-stat { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; line-height: 1.25; color: var(--muted); }
+.wi-rst[hidden] { display: none; }
+/* bố cục dọc (hẹp / cỡ chữ lớn): thẻ + ô ghép, khay đáp án */
+.wi[data-mode="stack"] .wi-board { display: flex; flex-direction: column; gap: 8px; }
+.wi-row { display: flex; flex-direction: column; gap: 4px; }
+.wi-slot { justify-content: flex-start; font-size: 15px; text-align: left; margin-left: 16px; cursor: pointer; color: var(--muted); }
+.wi-slot.ok { color: var(--ink); }
+.wi-dock { max-height: none; }
+.wi-dock .wi-it { flex: 1 1 100%; }
+.wi-it[hidden] { display: none; }
+html[data-theme="dark"] .th-app .wi-w .wi-wire { filter: drop-shadow(0 0 4px var(--accent)); }
+html[data-theme="dark"] .th-app .wi-plug { filter: drop-shadow(0 0 6px var(--accent)); }
+html[data-theme="dark"] .th-app .wi-led.on { box-shadow: 0 0 8px var(--accent); }
+html[data-theme="dark"] .th-app .wi-it.wi-ok { box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 45%, #000), 0 0 14px color-mix(in srgb, var(--accent) 45%, transparent); color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .wi-w .wi-wire, .wi-x .wi-wire { animation: none; } }

@@ -7,11 +7,33 @@ TH.defineLesson("b13", {
   tabs: [
     { name: "star", info: [{ t: "Số cánh", x: "Kéo thanh để đổi số đỉnh của sao.", sel: ".thw-range" }, { t: "Vector", x: "Vector là công thức hình, phóng to không vỡ.", sel: ".st-svg" }],  label: "Ngôi sao", params: { corners: 5, rounded: 0, ratio: 0.5 } },
     { name: "shapes", info: [{ t: "Hình", x: "Ghép các hình cơ bản thành hình mới.", sel: ".sh-svg" }, { t: "Chế độ", x: "Chọn cách ghép: hợp, cắt, trừ.", sel: ".sh-modes" }],  label: "Ghép hình", params: { mode: "none" } },
+    {
+      name: "wire", label: "Nối phép",
+      info: [{ t: "Tên phép", x: "Mỗi lệnh trong Path cho một kiểu hình kết quả.", sel: ".wi-board" }, { t: "Hình kết quả", x: "Nhìn phần nào còn lại, phần nào bị bỏ đi.", sel: ".wi-board" }],
+      params: {
+        prompt: "Nối **tên phép** với **hình kết quả**.",
+        hint: "Difference: hình dưới trừ hình trên. Cut Path chỉ còn nét viền.",
+        cols: "minmax(0, 1.5fr) minmax(0, 1fr)",
+        left: [
+          { id: "intersection", label: "Intersection", glyph: "∩" },
+          { id: "union", label: "Union", glyph: "∪" },
+          { id: "cut", label: "Cut Path", icon: "tool" },
+          { id: "difference", label: "Difference", glyph: "−" },
+        ],
+        right: [
+          { id: "r-difference", img: "/tinhoc/lop-10/img/wire/b13-difference.svg", alt: "Hình vuông bị khoét mất phần hình tròn" },
+          { id: "r-union", img: "/tinhoc/lop-10/img/wire/b13-union.svg", alt: "Hai hình hợp thành một hình liền" },
+          { id: "r-cut", img: "/tinhoc/lop-10/img/wire/b13-cut.svg", alt: "Chỉ còn nét viền, bị cắt đứt ở hai chỗ giao" },
+          { id: "r-intersection", img: "/tinhoc/lop-10/img/wire/b13-intersection.svg", alt: "Chỉ còn phần chung của hai hình" },
+        ],
+        pairs: [["intersection", "r-intersection"], ["union", "r-union"], ["cut", "r-cut"], ["difference", "r-difference"]],
+      },
+    },
   ],
   missions: [
     {
       tab: 0,
-      text: "Làm tròn các đỉnh sao: kéo Rounded lên từ 50%",
+      text: "Làm tròn đỉnh sao: kéo **Rounded** lên từ 50%",
       hint: "Kéo thanh Rounded sang phải.",
       when: { type: "change", key: "r", r: { gte: 0.5 } },
       say: "Đỉnh sao cong rồi!",
@@ -19,7 +41,7 @@ TH.defineLesson("b13", {
     },
     {
       tab: 0,
-      text: "Tạo ngôi sao 8 đỉnh",
+      text: "Tạo ngôi sao **8 đỉnh**",
       hint: "Kéo thanh Corners tới 8.",
       when: { type: "change", key: "n", n: 8 },
       say: "Corners là số đỉnh của sao.",
@@ -33,7 +55,7 @@ TH.defineLesson("b13", {
     },
     {
       tab: 1,
-      text: "Bấm Intersection",
+      text: "Bấm **Intersection**",
       hint: "Nút Intersection ở hàng nút phía dưới hình.",
       when: { type: "mode", mode: "inter" },
       say: "Giao: chỉ giữ phần chung!",
@@ -59,6 +81,21 @@ TH.defineLesson("b13", {
       hint: "Thử lần lượt các nút để xem.",
       ask: { type: "choice", options: ["Union", "Intersection", "Exclusion", "Division"], answer: 2 },
       say: "Exclusion = hợp trừ giao.",
+    },
+    {
+      tab: 2,
+      text: "Nối 2 **phép** với hình kết quả",
+      hint: "Chạm tên phép rồi chạm hình bên phải.",
+      when: { type: "value", v: 2 },
+      say: "Dây sáng là đúng!",
+    },
+    {
+      tab: 2,
+      text: "Nối đủ 4 **phép ghép** hình",
+      hint: "Union giữ cả hai, Intersection chỉ giữ phần chung.",
+      when: { type: "done" },
+      say: "Em đọc được kết quả của từng phép!",
+      card: { title: "Lệnh Path", text: "Union **hợp** hai hình, Intersection giữ phần **chung**, Difference trừ, Cut Path chỉ cắt nét viền." },
     },
   ],
   cards: [

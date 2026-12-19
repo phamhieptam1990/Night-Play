@@ -52,6 +52,30 @@ TH.defineLesson("b01", {
         ],
       },
     },
+    {
+      name: "catch",
+      label: "Phân loại",
+      info: [
+        { t: "Băng chuyền", x: "Vật trượt chậm. Em chạm hộp đúng, hoặc bấm **Tạm dừng** cho đỡ vội.", sel: ".ct-stage" },
+        { t: "Hai hộp", x: "**Dữ liệu rời** chưa có nghĩa, **thông tin** đã cho em biết điều gì đó.", sel: ".ct-lanes" },
+      ],
+      params: {
+        prompt: "Vật này là **dữ liệu** hay **thông tin**?",
+        mode: "belt",
+        lanes: [
+          { id: "d", label: "Dữ liệu rời", icon: "cube" },
+          { id: "t", label: "Thông tin", icon: "bulb" },
+        ],
+        items: [
+          { id: "a", label: "**39**", icon: "file", lane: "d", why: "Con số đứng một mình thì **chưa nói** được điều gì." },
+          { id: "b", label: "Trời **rất nóng**", icon: "bulb", lane: "t", why: "Đã có **ý nghĩa**: em biết nên mặc đồ mỏng." },
+          { id: "c", label: "7, 9, 6, 8", icon: "file", lane: "d", why: "Bốn con số **rời rạc**, chưa cho biết em học thế nào." },
+          { id: "d", label: "Em học **khá**", icon: "bulb", lane: "t", why: "Rút ra từ điểm số: đây là **thông tin**." },
+          { id: "e", label: "xanh, đỏ, vàng", icon: "file", lane: "d", why: "Ba từ **rời rạc**, chưa biết nói về điều gì." },
+          { id: "f", label: "**Mang áo mưa**", icon: "bulb", lane: "t", why: "Lời khuyên có **ý nghĩa**, giúp em quyết định." },
+        ],
+      },
+    },
     { name: "units", info: [{ t: "Các bậc", x: "Mỗi bậc lớn hơn bậc trước 1024 lần.", sel: ".un-stairs" }, { t: "Ô số", x: "Em thử nhập số để đổi đơn vị.", sel: ".thw-field" }],  label: "Đơn vị", params: { start: 1, unit: "KB" } },
   ],
   missions: [
@@ -77,6 +101,15 @@ TH.defineLesson("b01", {
     },
     {
       tab: 1,
+      text: "Phân loại đúng **3 vật**",
+      hint: "Chạm hộp Dữ liệu rời hoặc Thông tin; vật chạy chậm, có nút Tạm dừng.",
+      when: { type: "value", gte: 3 },
+      say: "Dữ liệu và thông tin khác nhau ở chỗ có ý nghĩa hay chưa!",
+      card: { title: "Dữ liệu và **thông tin**", text: "Dữ liệu là con số, chữ **rời rạc**. Thông tin là điều **có nghĩa** rút ra sau khi xử lí dữ liệu." },
+    },
+    { tab: 1, text: "Phân loại hết **6 vật**", hint: "Sai thì mất tim, đủ 3 lần sai thì chạy lại vòng.", when: { type: "done" }, say: "Em phân biệt được dữ liệu và thông tin rồi!" },
+    {
+      tab: 2,
       text: "Chạm bậc **GB** trên thang đơn vị",
       hint: "Bậc GB nằm ở bậc thứ tư từ trái.",
       when: { type: "unit", unit: "GB" },
@@ -84,14 +117,14 @@ TH.defineLesson("b01", {
       card: { title: "1 GB = 1024 MB", text: "Các đơn vị hơn kém nhau 1024 = 2¹⁰ lần. 1 byte = 8 bit." },
     },
     {
-      tab: 1,
+      tab: 2,
       text: "1 KB bằng bao nhiêu byte?",
       hint: "Nhìn lại thang: KB gấp 1024 lần B.",
       ask: { type: "num", label: "Số byte", answer: "1024" },
       say: "Đúng, 1024 byte!",
     },
     {
-      tab: 1,
+      tab: 2,
       text: "2 MB bằng bao nhiêu KB?",
       hint: "Chọn bậc MB, nhập 2 và xem dòng KB.",
       ask: { type: "num", label: "Số KB", answer: "2048" },
