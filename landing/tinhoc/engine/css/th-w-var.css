@@ -1,1 +1,131 @@
-/* CSS widget varroom (th-w-var): trống ở đợt 0, đợt sau điền. Dùng token theme (--accent --ink --panel --line), không màu cứng. */
+/* Widget "varroom": hộp biến (boxes), máy hàm (machine), phòng phạm vi (rooms). Hình dựng bằng CSS (khối mềm 3D + LED), chỉ token theme. Tiền tố vr-.
+   Dùng chung .thw .thw-key .thw-dock .thw-slot .thw-led; trạng thái luôn có viền/chữ đi kèm, không chỉ màu. */
+.vr { gap: 6px; max-width: 560px; margin: 0 auto; width: 100%; padding: 0 3px; box-sizing: border-box; --vr-bad: #c8412e; }
+.vr-top { display: flex; align-items: center; gap: 8px; }
+.vr-say { flex: 1 1 0; min-width: 0; font-size: 14px; line-height: 1.25; color: var(--muted); min-height: 34px; align-self: center; overflow-wrap: anywhere; }
+.vr-say.q { font-size: 15px; font-weight: 900; line-height: 1.3; color: var(--ink); }
+.vr-say b { color: var(--ink); font-weight: 900; }
+.vr-reset { min-height: var(--th-tap, 44px); min-width: var(--th-tap, 44px); }
+.vr-reset[hidden] { display: none; }
+.vr-stage { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.vr-cmdrow { display: flex; align-items: center; gap: 6px; color: var(--muted); min-width: 0; }
+.vr-cmd, .vr-def { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 15px; font-weight: 800; color: var(--ink); overflow-wrap: anywhere; }
+.vr-cmd { flex: 1; min-width: 0; padding: 3px 10px; border-radius: 10px; border: 1.5px solid var(--line); background: color-mix(in srgb, var(--accent) 7%, var(--panel)); min-height: 28px; }
+.vr-dock { gap: 6px; padding: 4px 6px; max-height: 58px; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; }
+.vr-chip { flex: 0 0 auto; scroll-snap-align: start; min-width: 52px; padding: 2px 12px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 15px; }
+.vr-chip[hidden] { display: none; }
+.vr-chip[aria-checked="true"] { outline: 3px solid var(--accent); outline-offset: 2px; }
+.vr-cl { white-space: nowrap; }
+/* ---------- hộp biến: kệ + hộp 3D mềm ---------- */
+.vr-shelf { display: flex; gap: 14px; justify-content: center; align-items: flex-end; padding: 18px 10px 8px; border-bottom: 7px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  border-radius: 0 0 6px 6px; flex-wrap: wrap; }
+.vr-box { all: unset; box-sizing: border-box; position: relative; flex: 1 1 0; max-width: 118px; min-width: 76px; height: 74px; cursor: pointer; display: flex; flex-direction: column;
+  align-items: center; justify-content: flex-end; padding-bottom: 6px; border-radius: 6px 6px 12px 12px; -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 22%, var(--panel)), color-mix(in srgb, var(--accent) 38%, var(--panel)));
+  border: 2px solid color-mix(in srgb, var(--accent) 55%, var(--line)); box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 30%, var(--line)); }
+.vr-box::before { content: ""; position: absolute; left: -2px; right: -2px; top: -16px; height: 16px; border-radius: 8px 8px 0 0; transform: perspective(40px) rotateX(35deg); transform-origin: bottom;
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel)); border: 2px solid color-mix(in srgb, var(--accent) 55%, var(--line)); border-bottom: 0; box-sizing: border-box; }
+.vr-box:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.vr-box[aria-checked="true"] { outline: 3px solid var(--accent); outline-offset: 4px; transform: translateY(-3px); }
+.vr-tag { position: absolute; top: 3px; left: 5px; right: 5px; display: flex; align-items: center; gap: 3px; justify-content: center; color: var(--ink); font-size: 14px; font-weight: 900;
+  font-family: ui-monospace, Menlo, Consolas, monospace; }
+.vr-val { font-size: 22px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.1; overflow-wrap: anywhere; text-align: center; padding: 0 4px; }
+.vr-box.empty .vr-val { color: var(--muted); font-weight: 700; }
+.vr-led { position: absolute; top: 5px; right: 5px; color: var(--accent); background: currentColor; }
+.vr-box.empty .vr-led { background: transparent; }
+.vr-box .vr-tag svg { flex: none; }
+.vr-box.pop, .vr-room.pop, .vr-pipe.pop, .vr-funnel.pop { animation: vr-pop 0.4s ease-out; }
+.vr-box.bad, .vr-body.bad, .vr-room.bad { animation: vr-shake 0.3s; }
+/* ---------- máy hàm: phễu + thân máy + ống ra ---------- */
+.vr-funnels { display: flex; gap: 8px; justify-content: center; align-items: flex-end; }
+.vr-funnel { all: unset; box-sizing: border-box; position: relative; flex: 0 1 92px; min-width: 64px; height: 56px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  -webkit-tap-highlight-color: transparent; padding-bottom: 14px; font-weight: 900; color: var(--ink); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 16px; }
+.vr-funnel::before { content: ""; position: absolute; inset: 0; z-index: 0; clip-path: polygon(0 0, 100% 0, 78% 100%, 22% 100%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 14%, var(--panel)), color-mix(in srgb, var(--accent) 34%, var(--panel))); }
+.vr-funnel::after { content: ""; position: absolute; inset: 0; z-index: 0; clip-path: polygon(0 0, 100% 0, 78% 100%, 22% 100%, 22.5% 97%, 77.5% 97%, 99% 3%, 1% 3%);
+  background: color-mix(in srgb, var(--accent) 70%, var(--ink)); opacity: 0.8; }
+.vr-funnel.on::before { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 35%, var(--panel)), color-mix(in srgb, var(--accent) 60%, var(--panel))); }
+.vr-funnel > * { position: relative; z-index: 1; }
+.vr-fv { font-size: 18px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vr-fn { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); font-size: 12.5px; font-weight: 800; color: var(--ink); padding: 0 6px; border-radius: 6px;
+  background: var(--panel); border: 1.5px solid var(--line); line-height: 1.3; z-index: 2; }
+.vr-funnel.extra { min-width: 56px; }
+.vr-funnel.extra::after { background: var(--vr-bad); }
+.vr-funnel.extra .vr-fn { border-style: dotted; border-color: var(--vr-bad); }
+.vr-funnel[hidden] { display: none; }
+.vr-funnel:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.vr-mrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.vr-body { flex: 1 1 130px; min-width: 0; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 4px 12px; border-radius: 14px; position: relative; color: var(--ink);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 18%, var(--panel)), color-mix(in srgb, var(--accent) 34%, var(--panel)));
+  border: 2px solid color-mix(in srgb, var(--accent) 55%, var(--line)); box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 30%, var(--line)); }
+.vr-body .vr-led { position: static; margin-left: auto; color: var(--muted); }
+.vr-body.on .vr-led { background: var(--accent); color: var(--accent); }
+.vr-body.err { border-style: dotted; border-color: var(--vr-bad); }
+.vr-body.err .vr-led { background: var(--vr-bad); color: var(--vr-bad); }
+.vr-go { min-height: var(--th-tap, 44px); min-width: var(--th-tap, 44px); }
+.vr-pipe { flex: 1 1 70px; min-width: 64px; min-height: 40px; display: flex; align-items: center; gap: 6px; padding: 0 12px 0 10px; border-radius: 999px 14px 14px 999px; color: var(--muted);
+  border: 2px dashed var(--line); background: var(--panel); }
+.vr-pipe.on { border-style: solid; border-color: var(--accent); color: var(--ink); background: color-mix(in srgb, var(--accent) 14%, var(--panel)); }
+.vr-out { font-size: 20px; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--ink); overflow-wrap: anywhere; }
+/* ---------- phòng phạm vi ---------- */
+.vr-rooms { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0; align-items: stretch; }
+.vr-room { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 4px; min-height: 112px; padding: 6px; cursor: pointer; text-align: left; font: inherit; border-width: 2.5px;
+  border-radius: 14px; background: color-mix(in srgb, var(--accent) 5%, var(--panel)); }
+.vr-room[data-room="in"] { background: color-mix(in srgb, var(--accent) 16%, var(--panel)); border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); }
+.vr-rt { display: flex; align-items: center; gap: 5px; font-size: 13.5px; color: var(--ink); }
+.vr-rb { display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; flex: 1; }
+.vr-mini { position: relative; display: inline-flex; flex-direction: column; align-items: center; min-width: 54px; min-height: 44px; padding: 2px 8px;
+  border-radius: 6px 6px 10px 10px; cursor: pointer;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 22%, var(--panel)), color-mix(in srgb, var(--accent) 40%, var(--panel)));
+  border: 2px solid color-mix(in srgb, var(--accent) 55%, var(--line));
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--accent) 30%, var(--line));
+  font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--ink); }
+.vr-mini b { font-size: 13px; line-height: 1.2; }
+.vr-mini i { font-style: normal; font-size: 16px; font-weight: 900; line-height: 1.2; }
+.vr-mini.ghost { background: transparent; border-style: dashed; box-shadow: none; opacity: 0.85; }
+.vr-mini.glass:not(.ghost)::after { content: ""; position: absolute; right: -2px; top: -2px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.vr-mini:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.vr-wall {
+  width: 16px;
+  display: grid;
+  place-items: center;
+  margin: 0 -2px;
+  z-index: 1;
+  color: var(--muted);
+  border-radius: 4px;
+  background: repeating-linear-gradient(0deg, var(--line) 0 6px, transparent 6px 9px);
+}
+.vr-wall svg { background: var(--panel); border-radius: 50%; padding: 2px; box-sizing: content-box; }
+.vr-wall.open {
+  color: var(--accent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 30%, transparent), color-mix(in srgb, var(--accent) 12%, transparent));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.vr-done .vr-box, .vr-done .vr-body, .vr-done .vr-room { border-color: var(--accent); }
+/* ---------- chữ to / màn hẹp: đổi bố cục, không nén ---------- */
+:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .vr-dock { flex-wrap: wrap; max-height: none; overflow: visible; }
+:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .vr-rooms { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .vr-wall { width: auto; height: 14px; margin: 0; }
+:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .vr-box { flex: 1 1 40%; max-width: none; }
+:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .vr-mrow > * { flex: 1 1 100%; }
+:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .vr-go { flex: 1 1 100%; }
+@media (min-width: 700px) {
+  .vr { max-width: 640px; gap: 10px; }
+  .vr-box { height: 96px; max-width: 150px; }
+  .vr-val { font-size: 28px; }
+  .vr-funnel { height: 74px; flex-basis: 120px; }
+  .vr-room { min-height: 170px; }
+  .vr-dock { max-height: none; padding: 8px; justify-content: center; }
+  .vr-say.q { font-size: 17px; }
+  .vr-chip { min-height: 52px; font-size: 17px; }
+}
+@keyframes vr-pop { 0% { transform: scale(0.9); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
+@keyframes vr-shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .vr-box.pop, .vr-room.pop, .vr-pipe.pop, .vr-funnel.pop, .vr-box.bad, .vr-body.bad, .vr-room.bad { animation: none; } }
+/* bản tối: viền neon mềm + LED phát sáng */
+html[data-theme="dark"] .vr { --vr-bad: #ff7b6b; }
+html[data-theme="dark"] :is(.vr-box, .vr-body, .vr-mini) { box-shadow: 0 3px 0 color-mix(in srgb, var(--accent) 35%, #000), 0 0 10px color-mix(in srgb, var(--accent) 28%, transparent); }
+html[data-theme="dark"] .vr-box:not(.empty) .vr-led, html[data-theme="dark"] .vr-body.on .vr-led { box-shadow: 0 0 8px var(--accent); }
+html[data-theme="dark"] .vr-room[data-room="in"] { box-shadow: inset 0 0 14px color-mix(in srgb, var(--accent) 30%, transparent); }
+html[data-theme="dark"] .vr-pipe.on { box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 45%, transparent); }
+html[data-theme="dark"] .vr-funnel.on::before { filter: drop-shadow(0 0 6px var(--accent)); }
