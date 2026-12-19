@@ -72,3 +72,5 @@ Giới hạn: ≤3 agent song song, output gọn, chỉ kiểm phạm vi sửa.
 
 ## Cập nhật: BẢN ĐỒ hệ Mặt Trời XONG + commit (agent a837e20aa1d0d9a66)
 Việc dở của bản đồ: màn ngang 812×375 bản đồ nằm dưới nếp gập (.th-app min-height 460 trong th-base.css); chip chật khi bấm xoay trên phone; backdrop-filter chưa thử iPhone thật; chỉ lớp 10 có chủ đề (lớp khác topics rỗng); dọn mã chết .th-floor/.th-obj/.th-bbox trong th-list/th-motion/th-pro/th-dark. Yêu cầu user "nền cảnh vệ tinh màu pro hơn" đã gửi agent: kiểm ảnh dmap/ xem đã đạt chưa (nền navy/indigo êm, thẻ kính mờ); chưa đạt thì giao lại.
+
+## 18:10 19/12: flow + bản đồ + story đã commit (e2ae2934, 8ec4bfd4, story commit mới nhất). Đang chạy lại sau reset: cells+b22–b25 (agent a8dc0d23730ea8fe0), b26–b28,b31–b34 (agent a4a8fddf7cfdee63d). Việc dở: b29 check-mobile-layout: thẻ kiến thức popup .th-kcard sau khi trả lời đúng làm trang cuộn ~52px (kiểm ở cổng cuối, có thể là component chung); learn cho b03,b11,b12,b13,b14; chạy lại cổng cho b20,b21; cổng cuối + sw + push + deploy.
