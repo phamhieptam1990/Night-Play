@@ -4,9 +4,16 @@ TH.defineLesson("b05", {
   hero: "/tinhoc/lop-10/img/hero/b05.webp",
   title: "Dữ liệu lôgic",
   fox: "Bật công tắc p, q và đoán kết quả nào!",
+  learn: [
+    { img: "/tinhoc/lop-10/img/learn/b05-1.svg", alt: "Hai bóng đèn, một sáng một tắt", t: "Dữ liệu **lôgic**", x: "Chỉ có hai giá trị: **Đúng (True)** và **Sai (False)**. Máy tính ghi là 1 và 0.", ex: "Đèn bật là 1, đèn tắt là 0." },
+    { img: "/tinhoc/lop-10/img/learn/b05-2.svg", alt: "Hai công tắc nối tiếp rồi tới bóng đèn", t: "Phép **AND**", x: "Chỉ đúng khi **cả hai** vế đều đúng. Một vế sai là kết quả sai.", ex: "Cả hai công tắc đóng thì đèn mới sáng." },
+    { img: "/tinhoc/lop-10/img/learn/b05-3.svg", alt: "Hai công tắc song song rồi tới bóng đèn", t: "Phép **OR**", x: "Đúng khi **ít nhất một** vế đúng. Chỉ sai khi cả hai đều sai.", ex: "Một công tắc đóng là đèn sáng." },
+    { img: "/tinhoc/lop-10/img/learn/b05-4.svg", alt: "Mũi tên đảo ngược một khối sáng thành khối tối", t: "Phép **NOT**", x: "**Đảo** giá trị: đúng thành sai, sai thành đúng.", ex: "NOT 1 bằng 0, NOT 0 bằng 1." },
+  ],
   tabs: [
     {
       name: "truth",
+      icon: "grid",
       label: "Chân trị",
       info: [
         { t: "Công tắc", x: "Chạm p, q để đổi giữa 1 (đúng) và 0 (sai).", sel: ".tt-pq" },
@@ -16,6 +23,7 @@ TH.defineLesson("b05", {
     },
     {
       name: "truth",
+      icon: "bulb",
       label: "Mạch đèn",
       info: [
         { t: "Hai công tắc", x: "K1, K2 đóng là 1, mở là 0.", sel: ".tt-pq" },
@@ -25,12 +33,46 @@ TH.defineLesson("b05", {
     },
     {
       name: "truth",
+      icon: "cube",
       label: "Vùng, bit",
       info: [
         { t: "Chọn dạng", x: "Đổi giữa vùng tô trên mặt phẳng và phép toán trên 8 bit.", sel: ".tt-sel" },
         { t: "Phép toán", x: "Chọn AND, OR, XOR để xem phần được tô.", sel: ".thw-seg" },
       ],
       params: { modes: ["region", "bits"], start: "region", ops: ["AND", "OR", "XOR", "NOT"] },
+    },
+    {
+      name: "flow",
+      icon: "puzzle",
+      label: "Nối cổng",
+      info: [
+        { t: "Mạch", x: "Công tắc nối vào cổng, cổng nối ra bóng đèn.", sel: ".fl-stage" },
+        { t: "Khay", x: "Chạm cổng rồi chạm ô trống để lắp.", sel: ".fl-dock" },
+      ],
+      params: {
+        kind: "gates",
+        vh: 100,
+        prompt: "Đèn sáng khi **K1 và K2** cùng đóng, hoặc **K3** đóng. Lắp cổng.",
+        inputs: [
+          { id: "k1", label: "K1", bool: true, on: "đóng", off: "mở" },
+          { id: "k2", label: "K2", bool: true, on: "đóng", off: "mở" },
+          { id: "k3", label: "K3", bool: true, on: "đóng", off: "mở" },
+        ],
+        nodes: [
+          { id: "k1", type: "in", label: "K1", x: 10, y: 18, w: 44, h: 24 },
+          { id: "k2", type: "in", label: "K2", x: 10, y: 50, w: 44, h: 24 },
+          { id: "k3", type: "in", label: "K3", x: 10, y: 82, w: 44, h: 24 },
+          { id: "g1", type: "gate", op: "AND", slot: true, ph: "?", x: 42, y: 32, w: 54, h: 38 },
+          { id: "g2", type: "gate", op: "OR", slot: true, ph: "?", x: 68, y: 62, w: 54, h: 38 },
+          { id: "lamp", type: "lamp", x: 91, y: 62 },
+        ],
+        edges: [["k1", "g1"], ["k2", "g1"], ["g1", "g2"], ["k3", "g2"], ["g2", "lamp"]],
+        tray: [
+          { id: "and", label: "AND", slot: "g1", why: "**AND**: cả K1 và K2 phải đóng.", hint: "AND cần **cả hai** đầu vào đúng. Thử ô còn lại." },
+          { id: "or", label: "OR", slot: "g2", why: "**OR**: có K3 hoặc kết quả AND là đủ.", hint: "OR chỉ cần **một** đầu vào đúng. Thử ô còn lại." },
+          { id: "xor", label: "XOR", hint: "XOR chỉ đúng khi hai đầu vào **khác nhau**, không hợp mạch này." },
+        ],
+      },
     },
   ],
   missions: [
@@ -41,13 +83,6 @@ TH.defineLesson("b05", {
       when: { type: "predict", ok: true },
       say: "AND chỉ đúng khi cả hai đều đúng!",
       card: { title: "AND (và)", text: "Chỉ đúng khi cả hai giá trị đều đúng; chỉ cần một vế sai là kết quả sai." },
-    },
-    {
-      tab: 0,
-      text: "Chọn phép XOR",
-      hint: "Thanh phép toán ở đầu bảng.",
-      when: { type: "value", mode: "table", op: "XOR" },
-      say: "XOR là cộng loại trừ.",
     },
     {
       tab: 0,
@@ -75,13 +110,6 @@ TH.defineLesson("b05", {
     },
     {
       tab: 2,
-      text: "Xem vùng tô của phép XOR",
-      hint: "Thanh phép toán nằm dưới ô chọn dạng.",
-      when: { type: "value", mode: "region", op: "XOR" },
-      say: "XOR tô phần không chung của hai dải.",
-    },
-    {
-      tab: 2,
       text: "Dạng 8 bit, chọn phép OR",
       hint: "Ô chọn dạng: AND/OR/XOR trên 8 bit; chạm OR.",
       when: { type: "value", mode: "bits", op: "OR" },
@@ -96,11 +124,26 @@ TH.defineLesson("b05", {
       say: "Đúng, luôn sai!",
     },
     {
-      tab: 2,
-      text: "Python coi số 0 là Sai?",
-      hint: "Chỉ số 0 là Sai; mọi số khác 0 là Đúng.",
+      tab: 3,
+      text: "Lắp hai **cổng** vào mạch",
+      hint: "Chạm khối ở khay rồi chạm ô trống.",
+      when: { type: "done" },
+      say: "Mạch đã lắp đủ cổng!",
+      card: { title: "Cổng lôgic", text: "Cổng là linh kiện thực hiện phép **AND, OR, NOT** trên tín hiệu 1 và 0. Ghép nhiều cổng tạo mạch phức tạp." },
+    },
+    {
+      tab: 3,
+      text: "Đóng **K1, K2**, mở K3 rồi bấm Chạy",
+      hint: "Chạm K1, K2 để đóng, bấm nút Chạy.",
+      when: function (e) { return !!(e.type === "run" && e.lamp === 1 && e.input && e.input.k1 && e.input.k2 && !e.input.k3); },
+      say: "Cổng AND thông, đèn sáng!",
+    },
+    {
+      tab: 3,
+      text: "Chỉ đóng K3, đèn có sáng không?",
+      hint: "OR chỉ cần một đầu vào đúng.",
       ask: { type: "tf", answer: true },
-      say: "Đúng rồi!",
+      say: "Đúng, K3 đóng thì cổng OR cho đèn sáng!",
     },
   ],
   cards: [

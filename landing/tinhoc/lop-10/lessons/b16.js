@@ -4,9 +4,42 @@ TH.defineLesson("b16", {
   hero: "/tinhoc/lop-10/img/hero/b16.webp",
   title: "Ngôn ngữ lập trình bậc cao và Python",
   fox: "Xếp ngôn ngữ rồi chạy lệnh Python đầu tiên nào!",
+  learn: [
+    { img: "/tinhoc/lop-10/img/learn/b16-1.svg", alt: "Ba bậc thang: ngôn ngữ máy, hợp ngữ, ngôn ngữ bậc cao", t: "Ba **mức** ngôn ngữ", x: "Máy chỉ hiểu **ngôn ngữ máy** (0 và 1). Hợp ngữ dùng từ viết tắt, ngôn ngữ **bậc cao** gần lời nói nhất.", ex: "Python, Java, C++ là ngôn ngữ bậc cao." },
+    { img: "/tinhoc/lop-10/img/learn/b16-2.svg", alt: "Ống dịch biến khối mã thành khối 0 và 1", t: "**Dịch** sang ngôn ngữ máy", x: "Chương trình bậc cao phải được **thông dịch** hoặc biên dịch thành lệnh máy mới chạy được.", ex: "Như phiên dịch viên đứng giữa hai người." },
+    { img: "/tinhoc/lop-10/img/learn/b16-3.svg", alt: "Màn hình lệnh hiện chữ Xin chào", t: "Ngôn ngữ **Python**", x: "Ra đời năm 1991, cú pháp ngắn gọn, dễ đọc nên rất hợp với người mới học.", ex: "Một dòng print() là in được lời chào." },
+    { img: "/tinhoc/lop-10/img/learn/b16-4.svg", alt: "Khối mã có dấu cảnh báo tam giác", t: "Lỗi **cú pháp**", x: "Viết sai quy tắc thì máy báo **SyntaxError** và chỉ ra dòng bị lỗi.", ex: "3 +* 5 là sai cú pháp." },
+  ],
   tabs: [
     {
+      name: "flow",
+      icon: "code",
+      label: "Mã đến máy",
+      info: [
+        { t: "Dòng chảy", x: "Mã Python đi qua các bước rồi ra kết quả.", sel: ".fl-stage" },
+        { t: "Khay", x: "Chạm bước rồi chạm ô trống để lắp.", sel: ".fl-dock" },
+      ],
+      params: {
+        kind: "pipeline",
+        vh: 100,
+        prompt: "Lắp hai **bước** để mã Python chạy được trên máy.",
+        nodes: [
+          { id: "a", type: "io", label: "Mã Python", x: 19, y: 25, w: 76, h: 30, note: "Em viết **print(\"Xin chào!\")** bằng Python." },
+          { id: "b", type: "proc", slot: true, ph: "Bước 1", label: "Thông dịch", x: 73, y: 25, w: 80, h: 38, note: "**Thông dịch** đọc từng dòng và dịch sang lệnh máy." },
+          { id: "c", type: "proc", slot: true, ph: "Bước 2", label: "Máy chạy", x: 73, y: 75, w: 72, h: 38, note: "Bộ xử lí **chạy lệnh máy** vừa nhận được." },
+          { id: "d", type: "end", label: "Kết quả", x: 19, y: 75, w: 66, h: 30, note: "Màn hình hiện **Xin chào!**" },
+        ],
+        edges: [["a", "b"], ["b", "c"], ["c", "d"]],
+        tray: [
+          { id: "t1", label: "Thông dịch", slot: "b", why: "Máy không đọc được Python nên cần **thông dịch** trước.", hint: "Trước khi máy chạy phải có người **dịch** mã." },
+          { id: "t2", label: "Máy chạy", slot: "c", why: "Có lệnh máy rồi, bộ xử lí mới **chạy** được.", hint: "Bước này cần có lệnh máy trước đã." },
+          { id: "t3", label: "Tô màu mã", hint: "Tô màu giúp dễ đọc nhưng không giúp máy hiểu mã." },
+        ],
+      },
+    },
+    {
       name: "sortmatch",
+      icon: "cube",
       label: "Ba mức",
       info: [
         { t: "Ba nhóm", x: "Ngôn ngữ máy, hợp ngữ và ngôn ngữ bậc cao.", sel: ".sm-bins" },
@@ -30,6 +63,7 @@ TH.defineLesson("b16", {
     },
     {
       name: "pyrun",
+      icon: "play",
       label: "Chạy thử",
       info: [
         { t: "Mã", x: "Chọn ví dụ ở ô chọn rồi bấm Chạy.", sel: ".pr-ed" },
@@ -48,6 +82,7 @@ TH.defineLesson("b16", {
     },
     {
       name: "pyrun",
+      icon: "bug",
       label: "Tìm lỗi",
       info: [
         { t: "Mã lỗi", x: "Lệnh sai thì Python báo lỗi và chỉ dòng.", sel: ".pr-ed" },
@@ -67,6 +102,21 @@ TH.defineLesson("b16", {
   missions: [
     {
       tab: 0,
+      text: "Lắp hai **bước** để mã chạy được",
+      hint: "Máy phải có người dịch mã trước khi chạy.",
+      when: { type: "done" },
+      say: "Dây chuyền từ mã đến máy đã đủ!",
+      card: { title: "Thông dịch", text: "Chương trình **thông dịch** đọc từng dòng mã nguồn, dịch sang lệnh máy rồi cho chạy ngay. Python dùng cách này." },
+    },
+    {
+      tab: 0,
+      text: "Bấm **Chạy**, xem mã đi tới kết quả",
+      hint: "Nút Chạy nằm góc phải dưới sơ đồ.",
+      when: { type: "run", ok: true },
+      say: "Mã Python thành chữ trên màn hình!",
+    },
+    {
+      tab: 1,
       text: "Xếp 3 thẻ vào đúng nhóm",
       hint: "Chạm thẻ, rồi chạm nhóm em chọn.",
       when: { type: "value", v: 3 },
@@ -74,14 +124,14 @@ TH.defineLesson("b16", {
       card: { title: "Ba mức ngôn ngữ", text: "Máy chỉ hiểu mã nhị phân. Ngôn ngữ bậc cao gần lời nói hơn nên dễ viết, nhưng cần chương trình dịch." },
     },
     {
-      tab: 0,
+      tab: 1,
       text: "Xếp nốt các thẻ còn lại",
       hint: "Python, Java, C/C++ đều là bậc cao.",
       when: { type: "done" },
       say: "Sáu thẻ vào đúng chỗ!",
     },
     {
-      tab: 1,
+      tab: 2,
       text: "Chạy ví dụ 5+2*7",
       hint: "Nút Chạy nằm dưới mã Python.",
       when: { type: "run", ok: true, out: "19\n" },
@@ -89,7 +139,7 @@ TH.defineLesson("b16", {
       card: { title: "Lệnh print()", text: "print() đưa kết quả ra màn hình. Nhiều giá trị cách nhau dấu phẩy sẽ in trên một dòng." },
     },
     {
-      tab: 1,
+      tab: 2,
       text: "Chạy ví dụ Chia, đọc 2 dòng",
       hint: "Bấm Sửa mã, chọn Chia ở ô chọn rồi Chạy.",
       when: { type: "run", ok: true, out: "2.5\n13.5\n" },
@@ -97,14 +147,7 @@ TH.defineLesson("b16", {
       card: { title: "Số nguyên và số thực", text: "5 là số nguyên, 2.6 là số thực. Phép / cho kết quả số thực, kể cả khi chia hết." },
     },
     {
-      tab: 1,
-      text: "print(7/2) in ra số nào?",
-      hint: "Chia 7 cho 2, kết quả là số thực.",
-      ask: { type: "num", label: "Kết quả", answer: "3.5" },
-      say: "Đúng, 3.5!",
-    },
-    {
-      tab: 2,
+      tab: 3,
       text: "Chạy ví dụ 3 +* 5, đọc lỗi",
       hint: "Ô chọn ví dụ: 3 +* 5, rồi bấm Chạy.",
       when: { type: "run", ok: false, error: "SyntaxError" },
@@ -112,25 +155,11 @@ TH.defineLesson("b16", {
       card: { title: "Lỗi cú pháp", text: "Viết sai quy tắc của Python thì máy báo SyntaxError và cho biết dòng bị lỗi." },
     },
     {
-      tab: 2,
-      text: "Chạy ví dụ Đã sửa",
-      hint: "Bấm Sửa mã, chọn Đã sửa rồi Chạy.",
-      when: { type: "run", ok: true, out: 'Tôi tên là "Hoa"\n' },
-      say: "Đổi loại nháy là hết lỗi!",
-    },
-    {
-      tab: 2,
+      tab: 3,
       text: "Dòng nào là chú thích?",
       hint: "Python bỏ qua dòng này khi chạy.",
       ask: { type: "choice", options: ["# Xin chào", "print(1)", "x = 2", "3 + 4"], answer: 0 },
       say: "Đúng, dấu # mở đầu chú thích!",
-    },
-    {
-      tab: 2,
-      text: "Python ra mắt năm nào?",
-      hint: "Một năm đầu thập niên 90.",
-      ask: { type: "choice", options: ["1981", "1991", "2001", "2011"], answer: 1 },
-      say: "Đúng, năm 1991!",
     },
   ],
   cards: [],

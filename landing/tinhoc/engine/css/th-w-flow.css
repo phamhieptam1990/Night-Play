@@ -1,1 +1,79 @@
-/* CSS widget flow (th-w-flow): trống ở đợt 0, đợt sau điền. Dùng token theme (--accent --ink --panel --line), không màu cứng. */
+/* Widget "flow" (sơ đồ khối / lưu đồ): lớp fl-*. Ô trống = .thw-slot, khay = .thw-dock, nút/công tắc = .thw-key (th-w-common-2). Chỉ token theme. */
+.fl { gap: 6px; max-width: 560px; margin: 0 auto; width: 100%; }
+.fl-top { display: flex; align-items: center; gap: 8px; padding: 0 2px; }
+.fl-say { flex: 1; min-width: 0; font-size: 14px; line-height: 1.3; color: var(--muted); min-height: 20px; font-weight: 600; overflow-wrap: anywhere; }
+.fl-say.q { font-size: 15px; font-weight: 900; color: var(--ink); }
+.fl-say .th-kw { color: var(--kw, color-mix(in srgb, var(--accent) 72%, var(--ink))); }
+.fl-stage { position: relative; width: 100%; border-radius: 16px; border: 1.5px solid var(--line); box-sizing: border-box; overflow: hidden;
+  background: color-mix(in srgb, var(--accent) 5%, var(--panel)); }
+.fl-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* khối + dây: màu theo vai (--z-*), nét đều 2px, chữ cùng cỡ */
+.fl-n { --rc: var(--z-blue); }
+.fl-n.r-green { --rc: var(--z-green); } .fl-n.r-violet { --rc: var(--z-violet); } .fl-n.r-amber { --rc: var(--z-amber); }
+.fl-n > :first-child { fill: color-mix(in srgb, var(--rc) var(--z-mix, 12%), var(--panel)); stroke: var(--rc); stroke-width: 2; transition: fill 0.25s, opacity 0.25s; }
+.fl-n.on > :first-child { fill: color-mix(in srgb, var(--rc) 34%, var(--panel)); }
+.fl-n.here > :first-child { stroke-width: 3.2; fill: color-mix(in srgb, var(--rc) 42%, var(--panel)); }
+.fl-n.dim { opacity: 0.45; }
+.fl-n.ghost > :first-child { fill: none; stroke-dasharray: 4 3; }
+.fl-n.ghost.over > :first-child { stroke: var(--accent); stroke-width: 2.6; fill: color-mix(in srgb, var(--accent) 12%, transparent); }
+.fl-n.ghost .fl-t { fill: var(--muted); font-weight: 600; }
+.fl-t { fill: var(--ink); font-size: 11px; font-weight: 700; font-family: inherit; pointer-events: none; }
+.fl-lg { fill: none; stroke: var(--rc); stroke-width: 1.8; }
+.fl-n.on .fl-lg { fill: var(--rc); }
+.fl-ray { fill: none; stroke: var(--rc); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.fl-n.on .fl-ray { fill: color-mix(in srgb, var(--rc) 55%, var(--panel)); }
+.fl-ok { fill: var(--z-green); stroke: var(--panel); stroke-width: 1.5; }
+.fl-okp { fill: none; stroke: var(--z-on, #fff); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.fl-e path { fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linejoin: round; }
+.fl-e .fl-ah { fill: var(--muted); }
+.fl-e.lit path { stroke: var(--accent); stroke-width: 2.4; }
+.fl-e.lit .fl-ah { fill: var(--accent); }
+.fl-pill rect { fill: var(--panel); stroke: var(--line); stroke-width: 1; }
+.fl-pill text { fill: var(--ink); font-size: 9.5px; font-weight: 800; font-family: inherit; }
+.fl-pill.lit rect { stroke: var(--accent); }
+.fl-ball { fill: var(--accent); stroke: var(--panel); stroke-width: 2; }
+/* ô trống: nút trong suốt phủ lên hình nét đứt */
+.thw-slot.thw-slot.fl-slot { position: absolute; transform: translate(-50%, -50%); min-height: var(--th-tap, 44px); padding: 0; box-sizing: border-box;
+  cursor: pointer; border: 0; background: transparent; }
+.fl-slot.bad, .fl-part.bad { animation: thw-shake 0.3s; }
+/* khay + điều khiển */
+.fl-dock { gap: 6px; padding: 2px 4px; max-height: 52px; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; }
+.fl-dock[hidden], .fl-b[hidden] { display: none; }
+.fl-part { flex: 0 0 auto; min-width: 52px; min-height: 44px; padding: 0 10px; scroll-snap-align: start; gap: 4px; }
+.fl-pl { font-size: 14px; font-weight: 800; white-space: nowrap; }
+.fl-part[aria-checked="true"] { outline: 3px solid var(--accent); outline-offset: 2px; }
+.fl-ctl[hidden] { display: none; }
+.fl-ctl { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.fl-in { display: flex; align-items: center; gap: 6px; }
+.fl-il { font-size: 14px; font-weight: 800; color: var(--ink); }
+.fl-iv { min-width: 64px; text-align: center; font-size: 17px; font-weight: 900; color: var(--ink); padding: 8px 6px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--panel); }
+.fl-pm { min-width: 48px; min-height: 48px; padding: 0; font-size: 22px; }
+.fl-sw { gap: 6px; padding: 0 10px; }
+.fl-b { min-width: var(--th-tap, 44px); padding: 0 10px; }
+.fl-b:disabled { opacity: 0.5; }
+.fl:not(.fl-wide) .th-lbl { display: none; }
+/* danh sách khối (hẹp / chữ lớn) */
+.fl-stage.fl-listv { aspect-ratio: auto; overflow: visible; border: 0; background: none; }
+.fl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.fl-row { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--panel); }
+.fl-row.t-decide { border-style: dashed; }
+.fl-row.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, var(--panel)); }
+.fl-row.here { outline: 3px solid var(--accent); outline-offset: 1px; }
+.fl-no { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 900; background: var(--ink); color: var(--panel); }
+.fl-rb { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.fl-rl { font-size: 15px; font-weight: 900; color: var(--ink); overflow-wrap: anywhere; }
+.fl-rs2 { font-size: 14px; font-weight: 600; color: var(--muted); overflow-wrap: anywhere; }
+.fl-listv .thw-slot.fl-slot { position: static; transform: none; width: 100%; padding: 6px 10px; }
+:root:is([data-ng-fs="2"], [data-ng-fs="3"], [data-ng-fs="4"]) .fl-dock { flex-wrap: wrap; max-height: none; overflow: visible; }
+@media (min-width: 700px) {
+  .fl { max-width: 560px; gap: 10px; }
+  .fl-say { font-size: 16px; }
+  .fl-say.q { font-size: 17px; }
+  .fl-t { font-size: 12.5px; }
+  .fl-dock { max-height: none; padding: 8px; justify-content: center; }
+}
+html[data-theme="dark"] .th-app .fl-n.on > :first-child, html[data-theme="dark"] .th-app .fl-n.here > :first-child { filter: drop-shadow(0 0 4px var(--rc)); }
+html[data-theme="dark"] .th-app .fl-e.lit path { filter: drop-shadow(0 0 3px var(--accent)); }
+html[data-theme="dark"] .th-app .fl-ball { filter: drop-shadow(0 0 6px var(--accent)); }
+html[data-theme="dark"] .th-app .fl-stage { box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--accent) 30%, transparent); }
+@media (prefers-reduced-motion: reduce) { .fl-slot.bad, .fl-part.bad { animation: none; } .fl-n > :first-child { transition: none; } }
