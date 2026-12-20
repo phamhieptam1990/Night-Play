@@ -4,6 +4,8 @@
   --vt-page: 16px; --vt-touch: 56px;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; touch-action: manipulation; } /* manipulation: chạm 2 lần vào thanh tab/nút không phóng to trang trên iOS */
+button, [role="button"], .vt-dock, .vt-card, .vt-sheet, .vt-scrim { touch-action: manipulation; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: var(--vt-bg); color: var(--vt-ink);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overscroll-behavior: none; }
 #vt-stage { position: fixed; inset: 0; height: 100dvh; background: var(--vt-bg); }
