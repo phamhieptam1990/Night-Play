@@ -1,0 +1,12 @@
+{
+ "title": "KHÁM PHÁ VŨ TRỤ",
+ "tagline": "Từ Trái Đất tới rìa Hệ Mặt Trời",
+ "skip": "Chạm để bỏ qua",
+ "sound": "Chạm để bật âm thanh",
+ "replay": "Xem lại mở màn",
+ "kicker": { "star": "NGÔI SAO", "rocky": "HÀNH TINH ĐÁ", "giant": "HÀNH TINH KHỔNG LỒ", "moon": "VỆ TINH", "small": "TIỂU HÀNH TINH" },
+ "data": { "dia": "đường kính", "day": "một ngày", "temp": "nhiệt độ", "km": "km", "h": "giờ", "c": "°C" },
+ "hud": { "alt": "ĐỘ CAO", "spd": "TỐC ĐỘ", "temp": "NHIỆT ĐỘ", "g": "QUÁ TẢI", "grav": "TRỌNG LỰC BỀ MẶT", "ms2": "m/s²", "km": "km", "kms": "km/s", "ms": "m/s", "c": "°C" },
+ "msg": { "entry": "Vào khí quyển", "chute": "Bung dù", "burn": "Động cơ hãm", "land": "Đã chạm đất", "cloud": "Lơ lửng trong tầng mây", "sun": "Khoảng cách an toàn", "sim": "Cảnh mô phỏng", "look": "Vuốt để nhìn quanh" },
+ "radio": "Tín hiệu tốt. Bắt đầu hạ cánh."
+}

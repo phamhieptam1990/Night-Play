@@ -1,0 +1,1044 @@
+{
+ "x-intro": [
+  "Chúng ta bắt đầu từ nhà: một thế giới xanh nhỏ bé quay quanh một ngôi sao.",
+  "Hệ Mặt Trời hình thành cách đây khoảng bốn tỷ sáu trăm triệu năm.",
+  "Hãy cùng khám phá nó, từng thế giới một."
+ ],
+ "x-walk-halong": [
+  "Bạn đang đứng ở vịnh Hạ Long, tỉnh Quảng Ninh.",
+  "Hàng nghìn hòn đảo đá vôi nhô lên từ mặt biển, và vịnh được UNESCO công nhận là Di sản thế giới từ năm một nghìn chín trăm chín mươi bốn."
+ ],
+ "x-walk-mat-trang": [
+  "Bạn đang đứng trên Mặt Trăng, gần nơi Apollo 11 hạ cánh năm một nghìn chín trăm sáu mươi chín.",
+  "Ở đây không có không khí để truyền âm thanh, và trọng lực chỉ bằng khoảng một phần sáu Trái Đất."
+ ],
+ "x-walk-sao-hoa": [
+  "Bạn đang đứng trong miệng hố Jezero trên Sao Hỏa, nơi tàu Perseverance hạ cánh năm hai nghìn không trăm hai mươi mốt.",
+  "Trọng lực ở đây chỉ bằng khoảng ba mươi tám phần trăm Trái Đất, và bầu trời có màu hổ phách."
+ ],
+ "b-mat-troi": [
+  "Mặt Trời.",
+  "Một ngôi sao khổng lồ chứa 99,86% khối lượng cả Hệ Mặt Trời.",
+  "Trong lõi, hydro hợp nhất thành heli ở khoảng 15 triệu độ C, tạo ra ánh sáng nuôi sống mọi sự sống trên Trái Đất.",
+  "Ánh sáng từ Mặt Trời mất khoảng 8 phút 20 giây để đến Trái Đất.",
+  "Có thể xếp vừa khoảng 1,3 triệu Trái Đất bên trong thể tích của nó."
+ ],
+ "b-sao-thuy": [
+  "Sao Thủy.",
+  "Hành tinh nhỏ nhất và gần Mặt Trời nhất, chi chít hố va chạm như Mặt Trăng.",
+  "Ban ngày nóng tới 427 độ C, ban đêm lạnh xuống âm 173 độ C vì không có khí quyển giữ nhiệt.",
+  "Một ngày nắng trên Sao Thủy (từ lúc mặt trời mọc đến lần mọc kế tiếp) dài khoảng 176 ngày Trái Đất, gấp đôi một năm của nó.",
+  "Dù nóng bỏng, băng nước vẫn tồn tại trong các miệng hố ở cực không bao giờ có nắng."
+ ],
+ "b-sao-kim": [
+  "Sao Kim.",
+  "Chị em song sinh của Trái Đất về kích thước nhưng là một lò nung: 464 độ C, nóng hơn cả Sao Thủy.",
+  "Bề mặt bị che kín bởi lớp mây axit và áp suất đủ nghiền nát nhiều tàu đổ bộ.",
+  "Một ngày (quay quanh trục khoảng 243 ngày) dài hơn một năm (khoảng 225 ngày).",
+  "Nó quay ngược chiều với hầu hết hành tinh, nên Mặt Trời mọc ở hướng tây."
+ ],
+ "b-trai-dat": [
+  "Trái Đất.",
+  "Ngôi nhà của chúng ta và nơi duy nhất được biết là có sự sống.",
+  "Khoảng 71% bề mặt là nước lỏng, khí quyển vừa đủ giữ ấm và Mặt Trăng giữ cho trục quay ổn định.",
+  "Trái Đất lao quanh Mặt Trời với tốc độ khoảng 107.000 km/giờ.",
+  "Nhiệt độ ghi nhận thấp nhất là khoảng -89 độ C (Nam Cực), cao nhất khoảng 57 độ C (Thung lũng Chết)."
+ ],
+ "b-mat-trang": [
+  "Mặt Trăng.",
+  "Vệ tinh tự nhiên duy nhất của Trái Đất, và là thiên thể duy nhất ngoài Trái Đất mà con người từng đặt chân: 12 người đi bộ trên đó từ 1969 đến 1972.",
+  "Trọng lực chỉ bằng 1/6 Trái Đất.",
+  "Mặt Trăng luôn quay một mặt về phía Trái Đất, và đang dần rời xa khoảng 3,8 cm mỗi năm.",
+  "Dấu chân phi hành gia sẽ còn rất lâu vì không có gió hay mưa xóa đi."
+ ],
+ "b-sao-hoa": [
+  "Sao Hỏa.",
+  "Hành tinh đỏ với sa mạc băng giá, núi lửa lớn nhất Hệ Mặt Trời và dấu vết của sông hồ cổ.",
+  "Đây là hành tinh duy nhất mà tới nay chỉ có robot đi lại trên bề mặt.",
+  "Olympus Mons cao khoảng 22 km, gần gấp 2,5 lần đỉnh Everest.",
+  "Hẻm núi Valles Marineris dài khoảng 4.000 km, tương đương bề ngang nước Mỹ."
+ ],
+ "b-ceres": [
+  "Ceres.",
+  "Vật thể lớn nhất trong vành đai tiểu hành tinh, chiếm khoảng một phần ba khối lượng cả vành đai.",
+  "Dưới lớp vỏ có thể còn nước muối; các đốm sáng trong hố Occator là muối khoáng.",
+  "Được phát hiện năm 1801, lúc đầu được coi là hành tinh thứ tám, rồi là tiểu hành tinh, từ 2006 là hành tinh lùn.",
+  "Tàu Dawn là tàu đầu tiên quỹ đạo quanh một hành tinh lùn (2015)."
+ ],
+ "b-vesta": [
+  "Vesta.",
+  "Tiểu hành tinh có thể nhìn thấy bằng mắt thường khi trời tối và trong.",
+  "Nó mang một vết sẹo khổng lồ ở cực nam, nơi có ngọn núi cao khoảng 20 km do một vụ va chạm tạo ra.",
+  "Nó có lõi, lớp phủ và vỏ riêng, giống một hành tinh đá thu nhỏ.",
+  "Nhiều thiên thể rơi xuống Trái Đất dưới dạng thiên thạch là mảnh văng ra từ Vesta."
+ ],
+ "b-bennu": [
+  "Bennu.",
+  "Đống đá vụn giàu carbon rộng khoảng nửa km, hình con quay.",
+  "Tàu OSIRIS-REx đã lấy mẫu năm 2020 và mang khoảng 121 gam về Trái Đất năm 2023, chứa cả nước và các phân tử hữu cơ.",
+  "Trọng lực nhỏ đến mức vận tốc thoát chỉ khoảng 20 cm/giây.",
+  "Mẫu đá mang về chứa các axit amin và nhiều khoáng vật mang nước."
+ ],
+ "b-sao-moc": [
+  "Sao Mộc.",
+  "Hành tinh lớn nhất, nặng gấp hơn 2,5 lần tổng mọi hành tinh còn lại.",
+  "Cơn bão Vết Đỏ Lớn đã được quan sát hơn 150 năm và đủ rộng để chứa cả Trái Đất.",
+  "Một ngày chỉ khoảng 9,9 giờ: ngày ngắn nhất trong các hành tinh.",
+  "Nó có hệ vệ tinh đồ sộ, gồm bốn mặt trăng lớn Galileo: Io, Europa, Ganymede, Callisto."
+ ],
+ "b-europa": [
+  "Europa.",
+  "Vệ tinh phủ băng với đại dương nước mặn ngầm bên dưới, có thể chứa lượng nước gấp khoảng hai lần các đại dương Trái Đất.",
+  "Đây là một trong những nơi hứa hẹn nhất để tìm sự sống ngoài Trái Đất.",
+  "Bề mặt băng đầy vết nứt dài màu nâu đỏ.",
+  "Lực hút của Sao Mộc nhào nặn vệ tinh và làm nóng đại dương bên dưới."
+ ],
+ "b-io": [
+  "Io.",
+  "Thiên thể có núi lửa hoạt động mạnh nhất Hệ Mặt Trời, với hơn 400 núi lửa đang hoạt động.",
+  "Các cột dung nham và lưu huỳnh phun cao hàng trăm km, nhuộm bề mặt vàng, cam, đỏ.",
+  "Nguồn nhiệt đến từ lực triều của Sao Mộc và các vệ tinh khác kéo xé lòng Io.",
+  "Dung nham có thể nóng trên 1.600 độ C dù bề mặt nói chung rất lạnh."
+ ],
+ "b-sao-tho": [
+  "Sao Thổ.",
+  "Chúa tể của những vành đai: hệ vành băng rộng hàng trăm nghìn km nhưng dày chỉ cỡ vài chục mét.",
+  "Sao Thổ nhẹ đến mức, nếu có bể nước đủ lớn, nó sẽ nổi.",
+  "Khối lượng riêng trung bình thấp hơn nước (khoảng 0,69 g/cm³).",
+  "Cực bắc có một cơn bão hình lục giác khổng lồ."
+ ],
+ "b-titan": [
+  "Titan.",
+  "Vệ tinh duy nhất có khí quyển dày và là nơi duy nhất ngoài Trái Đất có sông, hồ và biển ổn định trên bề mặt, nhưng chứa metan và êtan lỏng thay vì nước.",
+  "Mưa, mây và cồn cát đều có thật.",
+  "Tàu Huygens đáp xuống Titan ngày 14/1/2005, lần hạ cánh xa Trái Đất nhất cho tới nay.",
+  "Do khí quyển dày và trọng lực thấp, về lý thuyết con người có thể bay bằng cánh gắn vào tay."
+ ],
+ "b-sao-thien-vuong": [
+  "Sao Thiên Vương.",
+  "Hành tinh nằm nghiêng: trục quay lệch tới 98 độ nên nó lăn quanh Mặt Trời như một quả bóng.",
+  "Mỗi cực có khoảng 42 năm liên tục có nắng rồi 42 năm tối.",
+  "William Herschel phát hiện năm 1781, hành tinh đầu tiên tìm ra bằng kính thiên văn.",
+  "Từng ghi nhận nhiệt độ khí quyển thấp tới -224 độ C, lạnh nhất trong các hành tinh."
+ ],
+ "b-sao-hai-vuong": [
+  "Sao Hải Vương.",
+  "Hành tinh xa nhất, lạnh và đầy gió: gió có thể vượt 2.000 km/giờ.",
+  "Nó được tìm ra năm 1846 nhờ tính toán toán học trước khi ai nhìn thấy nó.",
+  "Một năm trên Sao Hải Vương dài khoảng 165 năm Trái Đất; nó mới hoàn thành vòng quỹ đạo đầu tiên kể từ khi phát hiện vào năm 2011.",
+  "Vệ tinh lớn Triton quay ngược chiều và có thể là một vật thể bị bắt giữ từ vành đai Kuiper."
+ ],
+ "b-sao-diem-vuong": [
+  "Sao Diêm Vương.",
+  "Thế giới băng giá ở rìa Hệ Mặt Trời, với cánh đồng băng nitơ hình trái tim lớn và núi băng nước cao hàng km.",
+  "Từng là hành tinh thứ chín, từ 2006 là hành tinh lùn.",
+  "Clyde Tombaugh phát hiện năm 1930 khi mới 24 tuổi.",
+  "Vệ tinh lớn Charon to bằng khoảng một nửa Sao Diêm Vương, hai thiên thể luôn quay một mặt về nhau."
+ ],
+ "c-AFG": [
+  "Afghanistan, quốc hiệu là Tiểu vương quốc Hồi giáo Afghanistan, là một quốc gia nội lục ở ngã tư Trung và Nam Á.",
+  "Afghanistan giáp với Pakistan ở phía đông và nam, Iran ở phía tây, Turkmenistan, Uzbekistan, và Tajikistan ở phía bắc, và Trung Quốc ở phía đông bắc.",
+  "Có diện tích 652.000 kilômét vuông, đây là một quốc gia miền núi với đồng bằng ở phía bắc và tây nam."
+ ],
+ "c-ALB": [
+  "Albania hay Albanie, quốc hiệu là Cộng hoà Albania là một quốc gia tại Đông Nam Âu.",
+  "Albania giáp với Montenegro ở phía bắc, Serbia ở phía đông bắc, Bắc Macedonia ở phía đông, và Hy Lạp ở phía nam.",
+  "Nước này có bờ Biển Adriatic ở phía tây và bờ Biển Ionia ở phía tây nam."
+ ],
+ "c-DZA": [
+  "Algérie, quốc hiệu là Cộng hoà Dân chủ Nhân dân Algérie, là một quốc gia tại Bắc Phi, và là quốc gia lớn nhất châu Phi.",
+  "Algérie giáp với Tunisia ở phía đông bắc, Libya ở phía đông, Niger ở phía đông nam, Mali và Mauritanie ở phía tây nam, và Maroc cũng như một vài kilômét lãnh thổ phụ thuộc, Tây Sahara, ở phía tây.",
+  "Algérie là một quốc gia Hồi giáo, Ả Rập và Amazigh."
+ ],
+ "c-AND": [
+  "Andorra, gọi chính thức là Thân vương quốc Andorra, cũng dịch thành Công quốc Andorra, là một quốc gia nội lục có diện tích nhỏ tại Tây Nam Âu.",
+  "Andorra nằm tại phần phía đông của dãy núi Pyrénées, có biên giới với Tây Ban Nha và Pháp.",
+  "Quốc gia này được thành lập theo một hiến chương vào năm 988, chính thể thân vương quốc hiện nay được thành lập vào năm 1278."
+ ],
+ "c-AGO": [
+  "Angola, tên chính thức là Cộng hòa Angola là một quốc gia ở miền nam châu Phi, nằm bên bờ Đại Tây Dương.",
+  "Nước này có chung biên giới với Namibia, Cộng hòa Dân chủ Congo, và Zambia.",
+  "Tỉnh Cabinda tách bên ngoài quốc gia của Angola có chung biên giới với Cộng hòa Congo."
+ ],
+ "c-ATG": [
+  "Antigua và Barbuda là một quốc đảo ở phía đông biển Caribe, gồm 2 đảo chính là Antigua và Barbuda.",
+  "Quốc đảo nằm giữa quần đảo Leeward, gần với Trinidad và Tobago, Montserrat và Anguilla."
+ ],
+ "c-ARG": [
+  "Argentina, quốc hiệu là Cộng hòa Argentina, là quốc gia lớn thứ hai ở lục địa Nam Mỹ theo diện tích chỉ sau Brasil.",
+  "Quốc gia này theo thể chế liên bang, hình thành với 23 tỉnh và một thành phố tự trị là thủ đô Buenos Aires."
+ ],
+ "c-ARM": [
+  "Armenia, quốc hiệu là Cộng hoà Armenia, là một quốc gia nội lục ở phía nam Kavkaz thuộc khu vực Tây Nam Á, giáp Thổ Nhĩ Kỳ ở phía tây, Gruzia ở phía bắc, Azerbaijan ở phía đông và Iran cùng Cộng hòa tự trị Nakhchivan của Azerbaijan ở phía nam.",
+  "Yerevan là thủ đô và thành phố lớn nhất."
+ ],
+ "c-ABW": [
+  "Aruba, tên chính thức là Quốc gia Aruba, là một quốc gia cấu thành thuộc Vương quốc Hà Lan.",
+  "Đảo nằm ở phía nam biển Caribbean, cách bán đảo Paraguaná ở phía bắc Venezuela 29 km và cách tây bắc đảo Curaçao 80 km.",
+  "Năm 1986, Aruba trở thành lãnh thổ tự trị trong Vương quốc Hà Lan và có tên chính thức là Quốc gia Aruba."
+ ],
+ "c-AUS": [
+  "Úc hay Australia, tên gọi chính thức là Thịnh vượng chung Úc, là một quốc gia nằm ở giữa Ấn Độ Dương và Thái Bình Dương; lãnh thổ bao gồm lục địa Úc, đảo Tasmania và các đảo nhỏ lân cận.",
+  "Đây là quốc gia lớn thứ 6 trên thế giới về diện tích."
+ ],
+ "c-AUT": [
+  "Áo, quốc hiệu là Cộng hòa Áo, là một quốc gia nội lục ở Trung Âu.",
+  "Áo giáp với Séc và Đức về phía bắc, Hungary và Slovakia về phía đông, Slovenia và Ý về phía nam, và Thụy Sĩ và Liechtenstein về phía tây.",
+  "Lãnh thổ của Áo có diện tích 83.879 km2."
+ ],
+ "c-AZE": [
+  "Azerbaijan, quốc hiệu là Cộng hòa Azerbaijan, là một quốc gia nằm tại khu vực Tây Á và thuộc vùng Kavkaz của lục địa Á-Âu, Azerbaijan giáp với biển Caspi ở phía đông, Nga ở phía bắc, Gruzia ở phía tây bắc, Armenia ở phía tây và Iran ở phía Nam.",
+  "Ngoài ra, Azerbaijan có Cộng hoà Tự trị Nakhchivan, là một vùng lãnh thổ tách rời."
+ ],
+ "c-BHR": [
+  "Bahrain, quốc hiệu là Vương quốc Bahrain, là một đảo quốc tại Tây Á.",
+  "Nằm giữa Vịnh Ba Tư, Bahrain là một quần đảo nhỏ gồm 33 đảo tự nhiên và 55 đảo nhân tạo với đảo trung tâm là Đảo Bahrain, chiếm 80% diện tích đất của Bahrain.",
+  "Bahrain nằm giữa Qatar và duyên hải đông bắc của Ả Rập Xê Út, Bahrain liên kết với Ả Rập Xê Út qua đường đắp cao Quốc vương Fahd dài 25 km."
+ ],
+ "c-BGD": [
+  "Bangladesh, quốc hiệu là Cộng hoà Nhân dân Bangladesh, là một quốc gia có chủ quyền ở Nam Á.",
+  "Bangladesh giáp Ấn Độ ở phía tây, bắc, và đông nên gần như bị bao vây trừ một đoạn biên giới giáp với Myanmar ở phía cực đông nam và Vịnh Bengal ở phía nam.",
+  "Cùng với tiểu bang Tây Bengal của Ấn Độ, quốc gia này là một thành phần của khu vực chung của dân tộc-ngôn ngữ Bengal."
+ ],
+ "c-BRB": [
+  "Barbados, tên chính thức là Cộng hoà Barbados, là một đảo quốc độc lập ở phía tây của Đại Tây Dương, phía đông của biển Caribe."
+ ],
+ "c-BLR": [
+  "Belarus tên chính thức là Cộng hòa Belarus, là quốc gia không giáp biển nằm ở phía Đông Âu, giáp Nga ở phía Đông Bắc, Ukraina ở phía Nam, Ba Lan ở phía Tây, với Latvia và Litva ở phía Tây Bắc.",
+  "40% diện tích 207.595 km² là rừng, và các ngành kinh tế nổi trội của đất nước là nông nghiệp và công nghiệp chế tạo."
+ ],
+ "c-BEL": [
+  "Bỉ, quốc hiệu là Vương quốc Bỉ, là một quốc gia có chủ quyền tại Tây Âu.",
+  "Bỉ có biên giới với Pháp, Hà Lan, Đức, Luxembourg, và có bờ biển ven biển Bắc.",
+  "Đây là một quốc gia có diện tích nhỏ, mật độ dân số cao, dân số khoảng 11 triệu người."
+ ],
+ "c-BLZ": [
+  "Belize là một quốc gia ở Trung Mỹ.",
+  "Belize phía bắc giáp México, tây và nam giáp Guatemala, đông là Vịnh Honduras, một nhánh của biển Caribe.",
+  "Belize là nước duy nhất ở Trung Mỹ dùng tiếng Anh làm ngôn ngữ chính thức."
+ ],
+ "c-BEN": [
+  "Bénin, quốc hiệu là Cộng hoà Bénin, là một quốc gia Tây Phi, tên cũ là Dahomey hay Dahomania.",
+  "Nó có chung biên giới với Togo ở phía tây, Nigeria ở phía đông và Burkina Faso cùng Niger ở phía bắc; bờ biển ngắn ở phía nam nước này dẫn tới Eo Benin."
+ ],
+ "c-BMU": [
+  "Bermuda là một Lãnh thổ hải ngoại thuộc Anh ở Bắc Đại Tây Dương.",
+  "Vùng đất gần nhất với quần đảo là bang Bắc Carolina của Mỹ, cách khoảng 1.035 km về phía Tây-Tây Bắc."
+ ],
+ "c-BTN": [
+  "Bhutan, quốc hiệu là Vương quốc Bhutan, hay Bất Đam là một quốc gia nội lục tại miền đông Dãy Himalaya thuộc Nam Á.",
+  "Bhutan giáp Trung Quốc về phía bắc và Ấn Độ về phía nam, đông và tây.",
+  "Thimphu là thủ đô và thành phố lớn nhất của Bhutan."
+ ],
+ "c-BOL": [
+  "Bolivia, quốc hiệu là Nhà nước Đa dân tộc Bolivia, là một quốc gia nội lục ở trung tâm Nam Mỹ, giáp Brasil ở phía bắc và phía đông, Paraguay và Argentina ở phía nam, Chile và Peru ở phía tây."
+ ],
+ "c-BIH": [
+  "Bosna và Hercegovina là một quốc gia tại Đông Nam Âu, trên bán đảo Balkan.",
+  "Nước này giáp biên giới với Croatia ở phía bắc, tây và nam, Serbia ở phía đông, và Montenegro ở phía nam, Bosna và Hercegovina là một quốc gia hầu như nằm kín trong lục địa, ngoại trừ 26 km bờ biển Adriatic, tại trên thị trấn Neum."
+ ],
+ "c-BWA": [
+  "Botswana, quốc hiệu là Cộng hoà Botswana, là một quốc gia nội lục tại Nam Phi.",
+  "Từng là xứ bảo hộ Bechuanaland của Vương quốc Anh, Botswana trở thành một nước độc lập thuộc Khối Thịnh vượng chung vào ngày 30 tháng 9 năm 1966.",
+  "Botswana giáp với Nam Phi về phía nam và đông nam, Namibia ở phía tây, Zambia ở phía bắc, và Zimbabwe phía đông bắc."
+ ],
+ "c-BRA": [
+  "Brasil, thường được ghi là Brazil, quốc hiệu là Cộng hòa Liên bang Brasil, là quốc gia lớn nhất khu vực Nam Mỹ.",
+  "Brasil là quốc gia lớn thứ năm trên thế giới về diện tích và lớn thứ bảy về dân số với hơn 212 triệu người.",
+  "Brasil là quốc gia nói tiếng Bồ Đào Nha duy nhất ở châu Mỹ cũng như lớn nhất trên thế giới."
+ ],
+ "c-BRN": [
+  "Brunei, quốc hiệu là Brunei Darussalam, là một quốc gia có chủ quyền nằm ở bờ biển phía bắc của Borneo tại Đông Nam Á.",
+  "Ngoại trừ dải bờ biển giáp biển Đông, quốc gia này hoàn toàn bị bang Sarawak của Malaysia bao quanh.",
+  "Huyện Limbang của bang Sarawak phân chia Brunei thành hai phần."
+ ],
+ "c-BGR": [
+  "Bulgaria, quốc hiệu là Cộng hòa Bulgaria, là một quốc gia nằm tại khu vực đông nam châu Âu.",
+  "Bulgaria giáp với România về phía bắc, giáp với Serbia và Bắc Macedonia về phía tây, giáp với Hy Lạp và Thổ Nhĩ Kỳ về phía nam và cuối cùng giáp với Biển Đen về phía đông.",
+  "Dãy núi Balkan chạy từ đông sang tây phía bắc Bulgaria."
+ ],
+ "c-BFA": [
+  "Burkina Faso, là một quốc gia ở Tây Phi, giáp với Mali về phía tây bắc, Niger về phía đông bắc, Bénin về phía đông nam, Togo và Ghana về phía nam và Bờ Biển Ngà về phía tây nam, có diện tích 274,223 km2.",
+  "Năm 2024, dân số Burkina Faso ước tính là 23.286.000 người.",
+  "Burkina Faso từng được gọi là Thượng Volta trước khi cựu tổng thống Thomas Sankara đổi thành tên gọi hiện tại."
+ ],
+ "c-BDI": [
+  "Burundi, quốc hiệu là Cộng hòa Burundi, là một quốc gia nội lục ở Đông Phi.",
+  "Burundi nằm tại Thung lũng tách giãn Lớn ở giao điểm của vùng Hồ Lớn châu Phi và đông nam châu Phi, với dân số hơn 14 triệu người.",
+  "Burundi giáp với Rwanda về phía bắc, Tanzania về phía đông và đông nam, và Cộng hòa Dân chủ Congo về phía tây; Hồ Tanganyika nằm dọc theo biên giới tây nam của Burundi."
+ ],
+ "c-KHM": [
+  "Campuchia, quốc hiệu là Vương quốc Campuchia là một quốc gia ở bán đảo Đông Dương tại khu vực Đông Nam Á, giáp với vịnh Thái Lan ở phía tây nam, Thái Lan ở phía tây bắc, Lào ở phía đông bắc và Việt Nam ở phía đông.",
+  "Năm 2024, Campuchia có dân số hơn 17 triệu người."
+ ],
+ "c-CMR": [
+  "Cameroon hay Cameroun, quốc hiệu là Cộng hòa Cameroon, là một quốc gia ở phía tây của khu vực Trung Phi.",
+  "Cameroon có biên giới quốc tế với Nigeria ở phía tây; với Tchad ở phía đông bắc; với nước Cộng hòa Trung Phi ở phía đông; và với Guinea Xích Đạo, Gabon, và nước Cộng hòa Congo ở phía nam.",
+  "Bờ biển của Cameroon nằm ven vùng lõm Bonny thuộc vịnh Guinea và Đại Tây Dương."
+ ],
+ "c-CAN": [
+  "Canada là quốc gia có diện tích lớn thứ hai trên thế giới và nằm ở cực bắc của Bắc Mỹ.",
+  "Lãnh thổ Canada gồm 10 tỉnh bang và 3 lãnh thổ liên bang, trải dài từ Đại Tây Dương ở phía đông sang Thái Bình Dương ở phía tây, và giáp Bắc Băng Dương ở phía bắc."
+ ],
+ "c-CPV": [
+  "Cabo Verde, tên chính thức là Cộng hòa Cabo Verde là một quốc đảo gồm một quần đảo san hô 10 đảo nằm ở trung tâm Đại Tây Dương, cách bờ biển Tây Phi khoảng 570 km, gồm 10 đảo núi lửa với tổng diện tích đất khoảng 4.033 kilômét vuông.",
+  "Các đảo này có khoảng cách giữa 600 đến 850 kilômét về phía tây của lục địa Châu Phi."
+ ],
+ "c-CYM": [
+  "Quần đảo Cayman là một Lãnh thổ hải ngoại thuộc Anh ở phía tây vùng biển Caribe.",
+  "Đây là lãnh thổ lớn nhất về dân số trong tất cả các Lãnh thổ hải ngoại của Anh.",
+  "Lãnh thổ rộng 264 kilômét vuông bao gồm ba hòn đảo Grand Cayman, Cayman Brac và Little Cayman, nằm phía nam Cuba và đông bắc Honduras, giữa Jamaica và bán đảo Yucatán của Mexico."
+ ],
+ "c-CAF": [
+  "Cộng hòa Trung Phi là một quốc gia tại miền trung châu Phi.",
+  "Cộng hòa Trung Phi giáp Tchad về phía Bắc, phía Đông giáp Sudan và Nam Sudan, phía Nam giáp Cộng hòa Dân chủ Congo và Cộng hòa Congo, phía Tây giáp Cameroon.",
+  "Đây là một quốc gia không giáp biển và có diện tích là 622.436 kilômét vuông."
+ ],
+ "c-TCD": [
+  "Tchad, quốc hiệu là Cộng hòa Tchad, là một quốc gia nội lục tại Trung Phi.",
+  "Tchad giáp với Libya ở phía bắc, với Sudan ở phía đông, với Cộng hòa Trung Phi ở phía nam, với Cameroon và Nigeria ở phía tây nam và với Niger ở phía tây."
+ ],
+ "c-CHL": [
+  "Chile, quốc hiệu là Cộng hòa Chile, là một quốc gia tại Nam Mỹ, có dải bờ biển dài và hẹp xen vào giữa dãy núi Andes và biển Thái Bình Dương.",
+  "Chile giáp Peru ở phía bắc, Bolivia ở phía đông bắc và Argentina ở phía đông và Eo biển Drake ở phía nam.",
+  "Chiều dài bờ biển là 6.435 km."
+ ],
+ "c-COL": [
+  "Colombia, quốc hiệu là Cộng hòa Colombia, là một quốc gia tại Nam Mỹ.",
+  "Colombia giáp với Venezuela và Brasil về phía đông; giáp Ecuador và Peru về phía nam; giáp Đại Tây Dương phía bắc, qua Biển Caribe; và phía tây giáp Panama và Thái Bình Dương."
+ ],
+ "c-COM": [
+  "Comoros, quốc hiệu là Liên bang Comoros, là một quốc đảo ở châu Phi, nằm giữa eo biển Mozambique trên Ấn Độ Dương.",
+  "Đây là quốc gia có diện tích nhỏ thứ tư châu Phi.",
+  "Comoros là một thành viên của Liên Hợp Quốc, Liên minh châu Phi, Tổ chức Hợp tác Hồi giáo, Cộng đồng Pháp ngữ, và là thành viên duy nhất của Liên đoàn Ả Rập nằm ở Nam Bán cầu."
+ ],
+ "c-CRI": [
+  "Costa Rica, quốc hiệu là Cộng hòa Costa Rica, là một quốc gia tại Trung Mỹ, giáp với Nicaragua ở mặt Bắc, Panamá ở phía Nam và Đông Nam, Thái Bình Dương ở phía Tây và Nam, biển Caribe ở phía Đông.",
+  "Costa Rica là nước đầu tiên trên thế giới tự giải thể quân đội theo hiến pháp."
+ ],
+ "c-HRV": [
+  "Croatia, quốc hiệu là Cộng hòa Croatia, là một quốc gia ở Trung Âu và Đông Nam Âu, giáp Biển Adriatic.",
+  "Thủ đô và thành phố lớn nhất của Croatia là Zagreb.",
+  "Croatia có diện tích 56.594 kilômét vuông và dân số năm 2019 là 4,076,246 người, hầu hết dân số là người theo Công giáo."
+ ],
+ "c-CUB": [
+  "Cuba, quốc hiệu là Cộng hòa Cuba, là một quốc đảo có chủ quyền nằm ở vùng Caribe.",
+  "Cuba bao gồm đảo Cuba, cùng với đảo Isla de la Juventud và các đảo nhỏ xung quanh."
+ ],
+ "c-CYP": [
+  "Síp, quốc hiệu là Cộng hòa Síp, là một đảo quốc nằm tại phần phía đông của biển Địa Trung Hải, là đảo có diện tích và dân số lớn thứ 3 trong biển này.",
+  "Síp nằm về phía nam của Thổ Nhĩ Kỳ, phía tây của Syria và Liban."
+ ],
+ "c-CZE": [
+  "Séc, quốc hiệu là Cộng hòa Séc, là một quốc gia nội lục ở Trung Âu.",
+  "Séc giáp với Áo về phía nam, Đức về phía tây, Ba Lan về phía đông bắc, và Slovakia về phía đông nam.",
+  "Séc có địa hình đồi núi trải dài với diện tích 78.871 kilômét vuông và khí hậu lục địa và đại dương."
+ ],
+ "c-COD": [
+  "Cộng hòa Dân chủ Congo là một quốc gia ở Trung Phi.",
+  "Cộng hòa Dân chủ Congo còn được gọi là Congo-Leopoldville, hay Congo-Kinshasa vì thủ đô là Kinshasa, hay Zaire.",
+  "CHDC Congo là quốc gia lớn thứ hai ở châu Phi và lớn thứ 11 trên thế giới."
+ ],
+ "c-DJI": [
+  "Djibouti, quốc hiệu là Cộng hòa Djibouti, là một quốc gia ở Sừng châu Phi, giáp Eritrea về phía bắc, Ethiopia về phía tây và nam, và Somalia về phía đông nam.",
+  "Phần còn lại của biên giới là Biển Đỏ và vịnh Aden."
+ ],
+ "c-DMA": [
+  "Dominica,tên đầy đủ là Thịnh vượng chung Dominica,là một quốc đảo trong vùng Biển Caribê.",
+  "Quốc gia này là một phần của chuỗi đảo Windward trong quần đảo Lesser Antilles ở Biển Caribe.",
+  "Thủ đô Roseau nằm ở phía tây của hòn đảo."
+ ],
+ "c-DOM": [
+  "Cộng hòa Dominica là một quốc gia trên đảo Hispaniola thuộc quần đảo Đại Antilles của vùng Caribe.",
+  "Quốc gia này chiếm giữ năm phần tám phía đông của hòn đảo, phần còn lại thuộc về Haiti, khiến Hispaniola trở thành một trong hai hòn đảo duy nhất ở Caribê, cùng với Saint Martin, được hai quốc gia có chủ quyền chia sẻ."
+ ],
+ "c-ECU": [
+  "Ecuador, quốc hiệu là Cộng hoà Ecuador, là một quốc gia ở Nam Mỹ, giáp với Colombia ở phía bắc, Perú ở phía đông và nam, và với Thái Bình Dương ở phía tây.",
+  "Nước này gồm Quần đảo Galápagos tại Thái Bình Dương, khoảng 965 kilômét phía tây lãnh thổ chính.",
+  "Ecuador là từ tiếng Tây Ban Nha chỉ xích đạo."
+ ],
+ "c-EGY": [
+  "Ai Cập, quốc hiệu là Cộng hòa Ả Rập Ai Cập, là một quốc gia liên lục địa có phần lớn lãnh thổ tại Bắc Phi, cùng với bán đảo Sinai thuộc Tây Á.",
+  "Ai Cập giáp Địa Trung Hải, có biên giới với Dải Gaza và Israel về phía đông bắc, giáp vịnh Aqaba về phía đông, biển Đỏ về phía đông và nam, Sudan về phía nam, và Libya về phía tây."
+ ],
+ "c-SLV": [
+  "El Salvador, quốc hiệu là Cộng hòa El Salvador, là một quốc gia tại Trung Mỹ, giáp với Guatemala về phía tây bắc, Honduras về phía đông bắc và Thái Bình Dương ở phía nam.",
+  "El Salvador là quốc gia nhỏ nhất và có mật độ dân cư cao nhất trong khu vực Trung Mỹ."
+ ],
+ "c-GNQ": [
+  "Guinea Xích đạo, tên gọi chính thức là Cộng hòa Guinea Xích đạo, là một quốc gia nằm ở bờ biển phía tây của Trung Phi, với diện tích 28.000 kilômét vuông.",
+  "Trước đây nước này là thuộc địa Guinea thuộc Tây Ban Nha, tên hậu độc lập của nó gợi lên vị trí của nó gần cả Xích đạo và Vịnh Guinea."
+ ],
+ "c-ERI": [
+  "Eritrea, quốc hiệu là Nhà nước Eritrea, là một quốc gia châu Phi, giáp Sudan về phía tây, Ethiopia về phía nam và Djibouti về phía đông nam.",
+  "Phần phía đông và đông bắc Eritrea còn có các đảo ven bờ trong biển Đỏ.",
+  "Quần đảo Dahlak và rất nhiều đảo thuộc quần đảo Hanish thuộc lãnh thổ Eritrea."
+ ],
+ "c-EST": [
+  "Estonia, quốc hiệu là Cộng hòa Estonia, là một quốc gia nằm ở khu vực Bắc Âu.",
+  "Estonia tiếp giáp với Nga về phía đông, giáp với Latvia về phía nam, giáp với vịnh Phần Lan về phía bắc và giáp với biển Baltic về phía tây.",
+  "Estonia có địa hình tương đối thấp."
+ ],
+ "c-SWZ": [
+  "Eswatini, quốc hiệu là Vương quốc Eswatini, cũng được biết với tên cũ Swaziland, là một quốc gia nội lục ở châu Phi, giáp với Nam Phi về ba phía bắc, tây, nam và giáp với Mozambique về phía đông.",
+  "Tên gọi của đất nước này được đặt theo cái tên \"Swazi\", một ngôn ngữ thuộc nhóm ngôn ngữ Bantu ở miền nam châu Phi."
+ ],
+ "c-ETH": [
+  "Ethiopia, quốc hiệu là Cộng hòa Dân chủ Liên bang Ethiopia, là một quốc gia nội lục ở vùng sừng châu Phi giáp với Eritrea về phía bắc, Djibouti về phía đông bắc, Somalia về phía đông, Kenya về phía nam, Nam Sudan về phía tây và Sudan về phía tây bắc."
+ ],
+ "c-FRO": [
+  "Quần đảo Faroe hay Quần đảo Faeroe là một nhóm đảo nằm trong vùng biển Na Uy, phía Bắc Đại Tây Dương, ở giữa Iceland, Na Uy và Scotland."
+ ],
+ "c-FSM": [
+  "Liên bang Micronesia là một đảo quốc nằm ở Thái Bình Dương, phía đông bắc của Papua New Guinea.",
+  "Quốc gia này là một quốc gia có chủ quyền liên kết tự do với Hoa Kỳ.",
+  "Liên bang Micronesia trước đây là một phần của Lãnh thổ Ủy thác Quần đảo Thái Bình Dương, một Lãnh thổ ủy thác Liên Hợp Quốc do Mỹ điều hành."
+ ],
+ "c-FJI": [
+  "Fiji, quốc hiệu là Cộng hòa Fiji, là một đảo quốc tại châu Đại Dương, thuộc phía nam Thái Bình Dương, phía đông Vanuatu, phía tây Tonga và phía nam Tuvalu.",
+  "Đảo quốc này bao gồm 322 đảo.",
+  "Có 2 đảo chính là Viti Levu và Vanua Levu, chiếm khoảng 87% dân số."
+ ],
+ "c-FIN": [
+  "Phần Lan, quốc hiệu là Cộng hòa Phần Lan, là một quốc gia thuộc khu vực Bắc Âu.",
+  "Phần Lan giáp với Thụy Điển về phía tây, Nga về phía đông, Na Uy về phía bắc và Estonia về phía nam qua Vịnh Phần Lan.",
+  "Thủ đô và thành phố lớn nhất của Phần Lan là Helsinki."
+ ],
+ "c-FRA": [
+  "Pháp, quốc hiệu là Cộng hòa Pháp, là một quốc gia có lãnh thổ chính nằm tại Tây Âu cùng một số vùng và lãnh thổ hải ngoại.",
+  "Phần lãnh thổ Pháp tại châu Âu trải dài từ Địa Trung Hải đến eo biển Manche và biển Bắc, và từ sông Rhin đến Đại Tây Dương.",
+  "Pháp còn có Guyane thuộc Pháp trên đại lục Nam Mỹ cùng một số đảo tại Đại Tây Dương, Thái Bình Dương và Ấn Độ Dương."
+ ],
+ "c-PYF": [
+  "Polynésie thuộc Pháp là một xứ hải ngoại của Pháp.",
+  "Lãnh thổ này được tạo thành từ một vài nhóm đảo của quần đảo lớn Polynésie, hòn đảo nổi tiếng nhất là Tahiti thuộc nhóm quần đảo Société, đây cũng là đảo đông dân nhất và có thủ phủ của lãnh thổ-Papeete.",
+  "Mặc dù không phải là một phần đầy đủ của lãnh thổ, đảo Clipperton được quản lý từ Polynésie thuộc Pháp cho đến năm 2007."
+ ],
+ "c-GAB": [
+  "Gabon, quốc hiệu là Cộng hòa Gabon, là một quốc gia ở Trung Phi.",
+  "Quốc gia này giáp vịnh Guinea về phía tây, Guinea Xích Đạo về phía tây bắc và Cameroon về phía bắc, còn Cộng hòa Congo bao quanh phía đông và nam.",
+  "Thủ đô và thành phố lớn nhất là Libreville."
+ ],
+ "c-GEO": [
+  "Gruzia, hay còn gọi là Georgia là một quốc gia ở khu vực Kavkaz.",
+  "Gruzia nằm tại giao giới của Tây Á và Đông Âu, phía tây giáp biển Đen, phía bắc giáp Nga, phía nam giáp Thổ Nhĩ Kỳ và Armenia, và phía đông nam giáp Azerbaijan.",
+  "Thủ đô và thành phố lớn nhất là Tbilisi."
+ ],
+ "c-DEU": [
+  "Đức, quốc hiệu là Cộng hòa Liên bang Đức, là một quốc gia ở Trung Âu.",
+  "Đức có tổng diện tích là 357.022 km² và khí hậu theo mùa, phần lớn là ôn hòa.",
+  "Dân số Đức vào khoảng hơn 83 triệu, là quốc gia đông dân thứ hai ở châu Âu sau Nga."
+ ],
+ "c-GHA": [
+  "Ghana, quốc hiệu là Cộng hòa Ghana là một quốc gia tại Tây Phi, giáp Bờ Biển Ngà về phía tây, Burkina Faso về phía bắc, Togo về phía đông, còn về phía nam là vịnh Guinea.",
+  "Ghana là một thành viên Khu vực hòa bình và hợp tác Nam Đại Tây Dương, Khối Thịnh vượng chung, Cộng đồng Kinh tế Tây Phi, Liên minh châu Phi và là thành viên liên kết của Cộng đồng Pháp ngữ."
+ ],
+ "c-GRC": [
+  "Hy Lạp, quốc hiệu là Cộng hòa Hy Lạp, là một quốc gia nằm ở phía nam bán đảo Balkan, giáp với Albania, Bắc Macedonia và Bulgaria về phía bắc, Thổ Nhĩ Kỳ và biển Aegea bao bọc phía đông nam còn biển Ionia nằm ở phía tây.",
+  "Phần lớn địa hình của Hy Lạp là núi non hiểm trở.",
+  "Lãnh thổ Hy Lạp có rất nhiều những hòn đảo lớn nhỏ trên biển Địa Trung Hải."
+ ],
+ "c-GRL": [
+  "Greenland hiện tại là một lãnh thổ tự trị thuộc Vương quốc Đan Mạch và là lãnh thổ cấu thành lớn nhất của Vương quốc Đan Mạch.",
+  "Công dân Greenland là công dân Đan Mạch và có quốc tịch Liên minh châu Âu, tuy Greenland không phải là một phần của Liên minh châu Âu."
+ ],
+ "c-GRD": [
+  "Grenada là một quốc đảo thuộc vùng biển Caribê gồm một đảo chính và sáu đảo nhỏ hơn nằm gần Grenadines.",
+  "Vị trí địa lý Grenada nằm ở phía Tây Bắc Trinidad & Tobago, phía Đông Bắc của Venezuela và phía Tây Nam Saint Vincent và Grenadines.",
+  "Diện tích tự nhiên của Grenada hơn 344 km², dân số gần 110.000 người."
+ ],
+ "c-GUM": [
+  "Guam, tên chính thức là Lãnh thổ Guam, là một hải đảo nằm ở miền tây Thái Bình Dương và là một lãnh thổ có tổ chức nhưng chưa hợp nhất của Hoa Kỳ.",
+  "Người Chamorros, cư dân bản thổ của Guam là nhóm người đầu tiên sinh sống tại hòn đảo khoảng 6.000 năm về trước.",
+  "Guam là hòn đảo lớn nhất ở vị trí cực nam của Quần đảo Mariana."
+ ],
+ "c-GTM": [
+  "Guatemala, quốc hiệu là Cộng hoà Guatemala, là một quốc gia tại Trung Mỹ, ở phần phía nam Bắc Mỹ, giáp biên giới với México ở phía tây bắc, Thái Bình Dương ở phía tây nam, Belize và Biển Caribe ở phía đông bắc, và Honduras cùng El Salvador ở phía đông nam."
+ ],
+ "c-GIN": [
+  "Guinée, quốc hiệu là Cộng hòa Guinée, là một quốc gia có chủ quyền ở Tây Phi.",
+  "Guinée có dân số 12.4 triệu người và diện tích 245.857 kilômét vuông.",
+  "Guinea là một nước cộng hòa tổng thống chế."
+ ],
+ "c-GNB": [
+  "Guiné-Bissau, tên đầy đủ là Cộng hòa Guiné-Bissau là một quốc gia ở Tây Châu Phi và là một trong những nước nhỏ nhất trên lục địa này.",
+  "Guiné-Bissau giáp Sénégal về phía bắc, Guinée về phía nam và đông. phía tây là Đại Tây Dương."
+ ],
+ "c-GUY": [
+  "Guyana, quốc hiệu là Cộng hoà Hợp tác Guyana, là quốc gia duy nhất thuộc Khối Thịnh vượng chung tại Nam Mỹ.",
+  "Nước này ở phía bắc xích đạo trong vùng nhiệt đới và nằm trên Đại Tây Dương.",
+  "Guyana giáp phía đông với Suriname, phía nam và tây nam với Brasil và phía tây với Venezuela."
+ ],
+ "c-HTI": [
+  "Haiti, quốc hiệu là Cộng hòa Haiti, là một quốc gia ở vùng Caribe trên đảo Hispaniola ở Biển Caribe, về phía đông của Cuba và Jamaica và phía nam của Bahamas.",
+  "Cùng với Cộng hòa Dominicana, quốc gia này nằm trong quần đảo Đại Antilles.",
+  "Ayiti đã là tên Taíno hay Amerindian bản địa của phía tây núi non của hòn đảo."
+ ],
+ "c-HND": [
+  "Honduras, tên chính thức Cộng hoà Honduras, trước kia thường được gọi là Honduras Tây Ban Nha, là một quốc gia tại Trung Mỹ, giáp biên giới với Guatemala ở phía tây, El Salvador ở phía tây nam, Nicaragua ở phía đông nam, phía nam giáp với Thái Bình Dương và phía bắc là vịnh Honduras và biển Caribe, Belize nằm cách 75 kilômét, phía bên kia vịnh Honduras."
+ ],
+ "c-HKG": [
+  "Hồng Kông là một đặc khu hành chính của Trung Quốc.",
+  "Nằm trên bờ biển phía nam của Trung Quốc đại lục và ngay phía nam của Thâm Quyến, Hồng Kông gồm đảo Hồng Kông, Cửu Long và Tân Giới.",
+  "Với 7,5 triệu cư dân trên diện tích 1.114 km², Hồng Kông là khu vực có mật độ dân cư cao thứ tư trên thế giới."
+ ],
+ "c-HUN": [
+  "Hungary là một quốc gia nội lục ở Trung Âu.",
+  "Có diện tích 93.030 kilômét vuông thuộc lưu vực Carpathian, Hungary giáp với Slovakia về phía bắc, Ukraine về phía đông bắc, Romania về phía đông và đông nam, Serbia về phía nam, Croatia và Slovenia về phía tây nam, và Áo ở phía tây."
+ ],
+ "c-ISL": [
+  "Iceland là một quốc đảo thuộc khu vực châu Âu theo thể chế cộng hòa đại nghị.",
+  "Iceland nằm giáp vòng Cực Bắc nên có khí hậu rất lạnh giá.",
+  "Tuy nhiên đất nước này lại nằm trên vành đai núi lửa Đại Tây Dương, nên có rất nhiều núi lửa, suối nước nóng và nguồn địa nhiệt khổng lồ."
+ ],
+ "c-IND": [
+  "Ấn Độ, tên gọi chính thức là Cộng hòa Ấn Độ là một quốc gia ở khu vực Nam Á.",
+  "Đây là quốc gia lớn thứ 7 về diện tích và là quốc gia đông dân nhất trên thế giới."
+ ],
+ "c-IDN": [
+  "Indonesia, tên gọi chính thức là Cộng hòa Indonesia, thường được gọi ngắn là Indo, là một đảo quốc liên lục địa, nằm giữa Đông Nam Á và Châu Đại Dương.",
+  "Indonesia được mệnh danh là \"Xứ sở vạn đảo\" vì lãnh thổ của nước này bao gồm 13.487 hòn đảo với dân số ước tính đạt hơn 284 triệu người, xếp thứ 4 thế giới và đứng thứ 3 châu Á."
+ ],
+ "c-IRN": [
+  "Iran, quốc hiệu là Cộng hòa Hồi giáo Iran, còn được gọi là Ba Tư, là một quốc gia tại Tây Á.",
+  "Iran có biên giới về phía tây bắc với Armenia, Azerbaijan; phía bắc giáp biển Caspi; phía đông bắc giáp Turkmenistan; phía đông giáp Afghanistan và Pakistan; phía nam giáp vịnh Ba Tư và vịnh Oman; còn phía tây giáp Thổ Nhĩ Kỳ và Iraq."
+ ],
+ "c-IRQ": [
+  "Iraq, quốc hiệu là Cộng hoà Iraq, là một quốc gia ở Tây Á, giáp với Ả Rập Xê Út, Kuwait về phía nam, Thổ Nhĩ Kỳ về phía bắc, Syria về phía tây bắc, Jordan về phía tây, và Iran về phía đông.",
+  "Bagdad là thủ đô và thành phố đông dân nhất."
+ ],
+ "c-ISR": [
+  "Israel, quốc hiệu là Nhà nước Israel, là một quốc gia ở vùng Nam Levant tại Tây Á, nằm trên bờ đông nam của Địa Trung Hải và bờ bắc của Biển Đỏ.",
+  "Israel giáp với Liban ở phía bắc, Syria ở phía đông bắc, Jordan ở phía đông, Biển Đỏ ở phía nam, Ai Cập ở phía tây nam và Địa Trung Hải ở phía tây."
+ ],
+ "c-ITA": [
+  "Ý hay Italia, tên chính thức là Cộng hòa Ý hay Cộng hòa Italia là một quốc gia tại châu Âu, thường được xếp vào khối Nam Âu hoặc Tây Âu.",
+  "Lãnh thổ Ý gồm bán đảo Ý vươn ra phần trung tâm của Địa Trung Hải, hai đảo lớn nhất là Sicilia và Sardegna."
+ ],
+ "c-CIV": [
+  "Bờ Biển Ngà, hay Côte d'Ivoire, quốc hiệu là Cộng hòa Côte d'Ivoire, là một quốc gia ở Tây Phi, giáp với Liberia về phía tây, Guinea và Mali về phía tây bắc, Burkina Faso về phía đông bắc, Ghana về phía đông và nằm bên cạnh Vịnh Guinea về phía nam.",
+  "Thủ đô Bờ Biển Ngà là Yamoussoukro, thành phố lớn nhất là Abidjan."
+ ],
+ "c-JAM": [
+  "Jamaica là một quốc đảo, có chiều dài 234 kilômét và chiều rộng 80 kilômét với diện tích 11.100 km².",
+  "Quốc gia này nằm ở Biển Caribbean, cự ly khoảng 145 kilômét về phía nam Cuba, và 190 kilômét về phía tây Hispaniola, đảo có các quốc gia Haiti và Cộng hòa Dominica.",
+  "Jamaica là hòn đảo lớn thứ ba tại vùng Đại Antilles và Caribe, nhỏ hơn Cuba và đảo Hispaniola."
+ ],
+ "c-JPN": [
+  "Nhật Bản, tên đầy đủ là Nhật Bản Quốc, là một quốc gia và đảo quốc ở khu vực Đông Á, nằm bên rìa phía đông của biển Nhật Bản và biển Hoa Đông, phía tây giáp với bán đảo Triều Tiên qua biển Nhật Bản, phía bắc giáp với vùng Viễn Đông của Nga qua biển Okhotsk và phía nam giáp với đảo Đài Loan qua biển Hoa Đông."
+ ],
+ "c-JOR": [
+  "Jordan, quốc hiệu là Vương quốc Hashemite Jordan, là một quốc gia Ả Rập tại Tây Á trải dài từ phần phía nam của sa mạc Syria tới vịnh Aqaba, giáp Syria ở phía bắc, Iraq ở phía đông bắc, Israel và Bờ Tây ở phía tây và nam.",
+  "Jordan cùng với Israel phân chia biển Chết, và bờ biển Vịnh Aqaba với Ả Rập Xê Út, và Ai Cập."
+ ],
+ "c-KAZ": [
+  "Kazakhstan, quốc hiệu là Cộng hòa Kazakhstan, là một quốc gia nội lục ở Trung Á.",
+  "Diện tích của Kazakhstan là 2.724.902 km², rộng lớn hơn cả Tây Âu.",
+  "Kazakhstan là quốc gia có diện tích đứng thứ 9 thế giới."
+ ],
+ "c-KEN": [
+  "Kenya, quốc hiệu là Cộng hòa Kenya, là một quốc gia ở Đông Phi.",
+  "Với dân số ước tính là 52,4 triệu người tính đến giữa năm 2024, Kenya là quốc gia đông dân thứ 27 trên thế giới và quốc gia đông dân thứ 7 ở châu Phi.",
+  "Thủ đô và thành phố lớn nhất của Kenya là Nairobi."
+ ],
+ "c-NLD": [
+  "Vương quốc Hà Lan là một quốc gia có chủ quyền bao gồm nhiều lãnh thổ cấu thành hiệp nhất dưới vương quyền của vị quân chủ Hà Lan.",
+  "Vương quốc Hà Lan không phải là một nước liên bang; ngược lại, nước này theo chế độ quân chủ đơn nhất với lãnh thổ cấu thành lớn nhất là Hà Lan, tọa lạc tại vùng Tây Âu, bên cạnh nhiều lãnh thổ hải đảo tại vùng Caribe."
+ ],
+ "c-KIR": [
+  "Kiribati, quốc hiệu là Cộng hòa Kiribati, là một quốc đảo có khí hậu nhiệt đới nằm ở vùng trung tâm Thái Bình Dương.",
+  "Nước này có tổng cộng 32 đảo san hô vòng và một đảo san hô cao, trải trên một diện tích khoảng 3,5 triệu kilomet vuông, rải rác quanh đường xích đạo, và giáp với Đường đổi ngày Quốc tế về phía đông."
+ ],
+ "c-XKX": [
+  "Kosovo, quốc hiệu là Cộng hòa Kosovo, là một quốc gia nội lục được quốc tế công nhận hạn chế tại Đông Nam Âu.",
+  "Kosovo giáp Bắc Macedonia và Albania về phía nam, Montenegro về phía tây và Serbia về phía bắc và đông.",
+  "Kosovo tuyên bố độc lập khỏi Serbia vào năm 2008."
+ ],
+ "c-KWT": [
+  "Kuwait, quốc hiệu là Nhà nước Kuwait, là một quốc gia tại Tây Á.",
+  "Kuwait nằm tại rìa phía bắc của miền đông bán đảo Ả Rập, và tại đầu vịnh Ba Tư, có biên giới với Iraq và Ả Rập Xê Út.",
+  "Tính đến năm 2016, dân số Kuwait đạt 4,2 triệu; trong đó 1,3 triệu người là công dân Kuwait còn 2,9 triệu người là ngoại kiều."
+ ],
+ "c-KGZ": [
+  "Kyrgyzstan, quốc hiệu là Cộng hòa Kyrgyz, từng được gọi là Kirghizia, là một quốc gia nội lục tại Trung Á, nằm trong dãy núi Thiên Sơn và Pamir.",
+  "Kyrgyzstan giáp với Kazakhstan về phía bắc, Uzbekistan về phía tây, Tajikistan về phía nam, và Trung Quốc về phía đông và đông nam.",
+  "Thủ đô và thành phố lớn nhất của Kyrgyzstan là Bishkek, nằm ở biên giới phía bắc giáp Kazakhstan."
+ ],
+ "c-LAO": [
+  "Lào, quốc hiệu là Cộng hòa Dân chủ Nhân dân Lào, là một quốc gia nội lục tại bán đảo Đông Dương thuộc khu vực Đông Nam Á, giáp với Myanmar và Trung Quốc ở phía Tây Bắc, Việt Nam ở phía Đông, Campuchia ở phía Đông Nam và Thái Lan ở phía Tây và Tây Nam.",
+  "Lào có nguồn gốc lịch sử và văn hóa từ Vương quốc Lan Xang."
+ ],
+ "c-LVA": [
+  "Latvia, quốc hiệu là Cộng hòa Latvia, là một quốc gia tại khu vực Baltic ở Bắc Âu.",
+  "Latvia giáp với Estonia về phía bắc, giáp với Litva về phía nam, giáp với Nga và Belarus về phía đông và giáp biển Baltic về phía tây.",
+  "Theo số liệu tháng 7 năm 2007, dân số của Latvia là 1.842.226 người năm 2022, mật độ dân số khoảng 29.6 người/km²."
+ ],
+ "c-LBN": [
+  "Liban, quốc hiệu là Cộng hòa Liban, là một quốc gia ở Tây Á.",
+  "Liban nằm cạnh bờ biển đông của Địa Trung Hải, giáp với Syria về phía bắc và đông, Israel về phía nam, có bờ biển hẹp dọc theo ranh giới phía tây."
+ ],
+ "c-LSO": [
+  "Vương quốc Lesotho là một quốc gia tại cực Nam châu Phi.",
+  "Nó nằm hoàn toàn bên trong nước Cộng hòa Nam Phi và là một thành viên của khối Thịnh vượng chung Anh."
+ ],
+ "c-LBR": [
+  "Liberia, quốc hiệu là Cộng hòa Liberia, là một quốc gia nằm ở Tây Phi, giáp giới với các nước Sierra Leone, Guinée, và Côte d'Ivoire.",
+  "Liberia có diện tích là 43.000 dặm vuông anh"
+ ],
+ "c-LBY": [
+  "Libya, quốc hiệu là Nhà nước Libya là một quốc gia tại Bắc Phi và giáp với Địa Trung Hải ở phía bắc, Ai Cập ở phía đông, Sudan ở phía đông nam, Tchad và Niger ở phía nam, Algérie và Tunisia ở phía tây.",
+  "Libya là nước lớn thứ tư ở châu Phi và thứ 17 trên thế giới.",
+  "Thủ đô của Libya là Tripoli, với 1,7 triệu trong tổng số 5,8 triệu dân cả nước."
+ ],
+ "c-LIE": [
+  "Liechtenstein, tên chính thức Hương công quốc Liechtenstein, là một quốc gia vùng Alps nhỏ bao quanh bởi các nước không giáp biển ở Trung Âu, giáp với các bang St.",
+  "Gallen và Graubünden của Thụy Sĩ ở phía tây và bang Voralberg của Áo ở phía đông, có thủ đô là Vaduz, thành phố lớn nhất là Schaan."
+ ],
+ "c-LTU": [
+  "Litva, còn được gọi là Lithuania, tên chính thức là Cộng hòa Litva là một quốc gia thuộc khu vực châu Âu theo thể chế cộng hòa.",
+  "Theo sự phân chia của Liên Hợp Quốc, Litva được xếp vào nhóm Bắc Âu.",
+  "Litva giáp với Latvia về phía bắc, giáp với Belarus về phía đông nam, giáp với Ba Lan và tỉnh Kaliningrad thuộc Liên bang Nga về phía tây nam và giáp với biển Baltic về phía tây."
+ ],
+ "c-LUX": [
+  "Luxembourg, tên đầy đủ là Đại công quốc Luxembourg là một quốc gia nhỏ nằm trong lục địa ở Tây Âu, giáp với Bỉ, Pháp, và Đức."
+ ],
+ "c-MAC": [
+  "Macau hay Ma Cao là một đặc khu hành chính của Cộng hòa Nhân dân Trung Hoa.",
+  "Với dân số khoảng 710.000 người và diện tích đất liền là 32,9 km2, đây là khu vực có mật độ dân cư cao nhất thế giới."
+ ],
+ "c-MDG": [
+  "Madagascar, quốc hiệu là Cộng hòa Madagascar là một đảo quốc ở Ấn Độ Dương, ngoài khơi bờ biển đông nam bộ của châu Phi.",
+  "Quốc gia bao gồm đảo Madagascar cùng nhiều đảo ngoại vi nhỏ hơn.",
+  "Sau khi vỡ ra từ siêu lục địa Gondwana, Madagascar tách khỏi Ấn Độ khoảng 88 triệu năm trước, khiến các loài thực vật và động vật bản địa tiến hóa tương đối cô lập."
+ ],
+ "c-MWI": [
+  "Malawi, quốc hiệu là Cộng hòa Malawi, là một quốc gia nội lục tại Đông Nam Phi, từng được gọi là Nyasaland.",
+  "Malawi giáp với Zambia về phía tây bắc, Tanzania về phía đông bắc, và Mozambique về phía đông, đông nam và tây nam.",
+  "Hồ Malawi nằm giữa nước này và Tanzania, Mozambique."
+ ],
+ "c-MYS": [
+  "Malaysia là một quốc gia ở Châu Á thuộc khu vực Đông Nam Á.",
+  "Quốc gia này theo thể chế quân chủ lập hiến liên bang, được chia thành 13 bang và ba lãnh thổ liên bang với tổng diện tích là 330,803 km² và dân số năm 2024 được ước tính là 34.564.810 người."
+ ],
+ "c-MDV": [
+  "Maldives, quốc hiệu là Cộng hòa Maldives, là một đảo quốc ở Nam Á gồm nhóm các đảo san hô tại Ấn Độ Dương.",
+  "Maldives nằm ở phía nam quần đảo Lakshadweep thuộc Ấn Độ, và cách khoảng 700 kilomet phía tây nam Sri Lanka.",
+  "Hai mươi sáu đảo san hô của Maldives bao vòng quanh một lãnh thổ gồm 1.192 đảo nhỏ, khoảng hai trăm đảo trong số này có các cộng đồng địa phương sinh sống."
+ ],
+ "c-MLI": [
+  "Mali, quốc hiệu là Cộng hòa Mali, là một quốc gia nội lục của Tây Phi.",
+  "Mali là đất nước có diện tích lớn thứ tám châu Phi, và có chung đường biên giới Algérie về phía bắc, Niger về phía đông, Burkina Faso và Côte d'Ivoire về phía nam, Guinée về phía tây nam, Sénégal và Mauritanie về phía tây.",
+  "Diện tích của Mali vào khoảng 1.240.000 km² và dân số khoảng hơn 14 triệu người."
+ ],
+ "c-MLT": [
+  "Malta, quốc hiệu là Cộng hòa Malta, là một đảo quốc ở Nam Âu, gồm một quần đảo ở Địa Trung Hải.",
+  "Malta cách Ý 80 km về phía nam, cách Tunisia 284 km về phía đông và cách Libya 333 km về phía bắc.",
+  "Malta có diện tích 316 km2, là một trong những quốc gia nhỏ nhất trên thế giới, với mật độ dân số cao nhất."
+ ],
+ "c-MHL": [
+  "Quần đảo Marshall, quốc hiệu là Cộng hòa Quần đảo Marshall, là một đảo quốc nằm gần xích đạo trên Thái Bình Dương, hơn chệch về phía tây Đường đổi ngày quốc tế.",
+  "Vế mặt địa lý, quốc gia này là một phần của nhóm đảo Micronesia.",
+  "Dân số Quần đảo Marshall là 53.158 người, cư ngụ trên 29 rạn san hô vòng, gồm 1.156 đảo và đảo nhỏ."
+ ],
+ "c-MRT": [
+  "Mauritanie, có tên chính thức là Cộng hòa Hồi giáo Mauritanie, là một đất nước nằm ở Tây Phi.",
+  "Đất nước này giáp với Đại Tây Dương về hướng Tây, giáp với Sénégal về phía tây nam, với Mali ở hướng đông và đông nam, với Algérie ở hướng đông bắc, và với Maroc cùng khu vực Tây Sahara ở hướng tây bắc."
+ ],
+ "c-MUS": [
+  "Mauritius, quốc hiệu là Cộng hòa Mauritius, là một đảo quốc nằm ở hướng tây nam Ấn Độ Dương, cách đảo Madagascar khoảng 900 km về hướng đông.",
+  "Thủ đô là Port Louis.",
+  "Quốc gia này bao gồm các quần đảo Cargados Carajos, Rodrigues và quần đảo Agalega."
+ ],
+ "c-MEX": [
+  "México, cũng thường viết không dấu là Mexico, tên chính thức là Hợp chúng quốc México, là một quốc gia cộng hòa liên bang thuộc khu vực Bắc Mỹ.",
+  "México là một quốc gia rộng lớn với diện tích hơn 1,9 triệu km², đứng thứ 14 trên thế giới và dân số khoảng 126 triệu người, đứng thứ 10."
+ ],
+ "c-MDA": [
+  "Moldova, quốc hiệu là Cộng hòa Moldova, là một quốc gia nội lục ở Đông Âu, giáp với România về phía tây và Ukraina về phía bắc, đông và nam."
+ ],
+ "c-MCO": [
+  "Monaco, tên chính thức là Công quốc Monaco là một thành bang có chủ quyền tại châu Âu.",
+  "Monaco có ba mặt tiếp giáp với nước Pháp và mặt còn lại giáp với Địa Trung Hải, cách trung tâm của thân vương quốc cách nước Ý khoảng 16 km.",
+  "Diện tích của Monaco là 1,98 km² và dân số năm 2011 là 35.986 người."
+ ],
+ "c-MNG": [
+  "Mông Cổ tên đầy đủ là Mông Cổ Quốc là một quốc gia nội lục nằm tại nút giao giữa ba khu vực Trung, Bắc và Đông của châu Á.",
+  "Lãnh thổ Mông Cổ gần tương ứng với vùng Ngoại Mông trong lịch sử và thuật ngữ này đôi khi vẫn được sử dụng để chỉ quốc gia hiện tại.",
+  "Mông Cổ có đường biên giới với Trung Quốc về phía nam và với Nga về phía bắc."
+ ],
+ "c-MNE": [
+  "Montenegro là một quốc gia tại bán đảo Balkan ở Đông Nam Âu.",
+  "Nước này giáp với biển Adriatic về phía tây nam, và có chung đường biên giới với Croatia về phía tây, Bosna và Hercegovina về phía tây bắc, Serbia về phía đông bắc, Kosovo về phía đông và Albania về phía đông nam.",
+  "Thủ đô của Montenegro là Podgorica."
+ ],
+ "c-MAR": [
+  "Maroc, quốc hiệu là Vương quốc Maroc, là một quốc gia có chủ quyền tại Bắc Phi, giáp Algérie về phía đông, Địa Trung Hải và Đại Tây Dương về phía bắc và tây, Tây Sahara về phía nam và Mauritanie về phía tây nam, đối diện với Tây Ban Nha qua Eo biển Gibraltar, khoảng cách 13 km và biên giới đất liền với hai thành phố tự trị của Tây Ban Nha là Ceuta và Melilla."
+ ],
+ "c-MOZ": [
+  "Mozambique, quốc hiệu là Cộng hòa Mozambique, là một quốc gia ở đông nam châu Phi, giáp với Ấn Độ Dương về phía đông, Tanzania về phía bắc, Malawi và Zambia về phía tây bắc, Zimbabwe về phía tây, Eswatini và Nam Phi về phía tây nam.",
+  "Vasco da Gama đã đến đây năm 1498 và quốc gia này đã bị Bồ Đào Nha chiếm làm thuộc địa năm 1505."
+ ],
+ "c-MMR": [
+  "Myanmar, quốc hiệu là Cộng hòa Liên bang Myanmar, còn gọi là Miến Điện, là một quốc gia tại Đông Nam Á.",
+  "Myanmar có biên giới với Bangladesh, Ấn Độ, Trung Quốc, Lào và Thái Lan.",
+  "Một phần ba tổng chu vi của Myanmar là đường bờ biển giáp với vịnh Bengal và biển Andaman."
+ ],
+ "c-NAM": [
+  "Namibia, quốc hiệu là Cộng hòa Namibia, là một quốc gia ở khu vực Nam Phi với bờ biển phía tây giáp Đại Tây Dương.",
+  "Namibia giáp Zambia và Angola về phía bắc, Botswana về phía đông và Cộng hòa Nam Phi về phía đông và nam.",
+  "Dù không giáp Zimbabwe, chỉ có một khúc với chiều rộng chưa tới 200 mét của sông Zambezi chia tách hai quốc gia."
+ ],
+ "c-NRU": [
+  "Nauru, tên chính thức là nước Cộng hòa Naoero, là một đảo quốc tại Micronesia thuộc Nam Thái Bình Dương."
+ ],
+ "c-NPL": [
+  "Nepal, quốc hiệu là Cộng hòa Dân chủ Liên bang Nepal, là một quốc gia nội lục tại Nam Á.",
+  "Dân số của Nepal là 31,12 triệu người vào năm 2024 và Nepal là quốc gia lớn thứ 93 thế giới.",
+  "Nepal giáp với Trung Quốc về phía bắc, Ấn Độ về phía nam, đông và tây."
+ ],
+ "c-NCL": [
+  "Nouvelle-Calédonie là một lãnh thổ hải ngoại của Pháp nằm tại tây nam Thái Bình Dương, cách Úc 1.210 km và cách Mẫu quốc Pháp 16.136 km.",
+  "Quần đảo là bộ phận của tiểu vùng Melanesia, và bao gồm đảo chính Grande Terre, quần đảo Loyauté và một số đảo nhỏ khác.",
+  "Cư dân bản địa gọi Grande Terre là Le Caillou."
+ ],
+ "c-NZL": [
+  "New Zealand là một đảo quốc ở khu vực phía tây nam của Thái Bình Dương.",
+  "New Zealand bao gồm hai vùng lãnh thổ chính là đảo Bắc và đảo Nam, cùng khoảng hơn 600 đảo nhỏ."
+ ],
+ "c-NIC": [
+  "Nicaragua, quốc hiệu là Cộng hòa Nicaragua, là một quốc gia có chủ quyền tại Trung Mỹ.",
+  "Nicaragua là nước lớn nhất ở Trung Mỹ, nhưng cũng có mật độ dân cư thấp nhất với số nhân khẩu chỉ tương đương các nước láng giềng nhỏ hơn.",
+  "Nicaragua giáp với Honduras ở phía bắc, Costa Rica ở phía nam."
+ ],
+ "c-NER": [
+  "Niger, quốc hiệu là Cộng hoà Niger, là một quốc gia nằm ở Tây Phi.",
+  "Tên quốc gia đặt theo tên sông Niger.",
+  "Niger có chung đường biên giới với Nigeria và Bénin về phía nam, Burkina Faso và Mali về phía tây, Algérie và Libya về phía bắc và Tchad về phía đông."
+ ],
+ "c-NGA": [
+  "Nigeria, quốc hiệu là Cộng hòa Liên bang Nigeria là một quốc gia thuộc khu vực Tây Phi và cũng là nước đông dân nhất tại châu Phi với dân số đông thứ 6 trên thế giới.",
+  "Theo số liệu tháng 7 năm 2013, dân số của Nigeria là 174.507.539 người.",
+  "Nigeria giáp Bénin về phía tây, Niger về phía bắc, với Tchad về phía đông-bắc và với Cameroon về phía đông."
+ ],
+ "c-PRK": [
+  "Cộng hòa Dân chủ Nhân dân Triều Tiên gọi ngắn là Triều Tiên hay Bắc Triều Tiên là một quốc gia ở Đông Á, tạo thành nửa phía bắc của bán đảo Triều Tiên và giáp Trung Quốc với Nga ở phía bắc tại sông Áp Lục và Đồ Môn cùng Hàn Quốc ở phía nam tại Khu phi quân sự Triều Tiên."
+ ],
+ "c-MKD": [
+  "Bắc Macedonia, quốc hiệu là Cộng hòa Bắc Macedonia, là một quốc gia nội lục ở Đông Nam Âu, giáp với Serbia và Kosovo về phía bắc, Albania về phía tây, Hy Lạp về phía nam và Bulgaria về phía đông.",
+  "Dân số của Bắc Macedonia là 1,83 triệu người.",
+  "Bắc Macedonia là một thành viên Liên Hợp Quốc, Tổ chức Thương mại Thế giới và NATO và là một ứng cử viên gia nhập Liên minh châu Âu."
+ ],
+ "c-NOR": [
+  "Na Uy, quốc hiệu là Vương quốc Na Uy, là một quốc gia ở Bắc Âu nằm ở Tây Bắc Âu có lãnh thổ bao gồm phần phía tây và cực bắc của Bán đảo Scandinavia; bao gồm đảo Jan Mayen và quần đảo Svalbard là 2 lãnh thổ nằm rất xa về phía Bắc Cực; bao gồm lãnh thổ phụ thuộc: đảo Bouvet nằm ở khu vực Subantartic."
+ ],
+ "c-OMN": [
+  "Oman, tên chính thức là Vương quốc Hồi giáo Oman, là một quốc gia nằm trên vùng bờ biển phía đông nam của bán đảo Ả Rập ở Tây Á."
+ ],
+ "c-PAK": [
+  "Pakistan, quốc hiệu là Cộng hòa Hồi giáo Pakistan, là một quốc gia ở Nam Á.",
+  "Pakistan có bờ biển dài 1,046 km dọc theo Biển Ả Rập và Vịnh Oman ở phía nam; phía tây giáp Afghanistan và Iran; phía đông giáp Ấn Độ; cực đông bắc giáp Trung Quốc.",
+  "Tajikistan cũng nằm rất gần với Pakistan nhưng bị ngăn cách bởi Hành lang Wakhan hẹp."
+ ],
+ "c-PLW": [
+  "Palau, quốc hiệu là Cộng hòa Palau, là một đảo quốc ở Tây Thái Bình Dương.",
+  "Palau bao gồm gần 250 hòn đảo tạo thành dãy đảo phía tây của quần đảo Caroline thuộc vùng Micronesia, và có diện tích 466 kilômét vuông.",
+  "Đảo đông dân nhất là Koror."
+ ],
+ "c-PAN": [
+  "Panamá, quốc hiệu là Cộng hòa Panamá, là một quốc gia tại Trung Mỹ.",
+  "Panamá giáp với Costa Rica về phía tây, Colombia về phía đông nam, Biển Caribe về phía bắc và Thái Bình Dương về phía nam.",
+  "Thủ đô và thành phố lớn nhất là Thành phố Panamá, vùng đại đô thị của thủ đô là nơi cư trú của hơn một nửa dân số trong nước."
+ ],
+ "c-PNG": [
+  "Papua New Guinea, quốc hiệu là Nhà nước Độc lập Papua New Guinea là một quốc gia quần đảo ở châu Đại Dương bên bờ Thái Bình Dương, gồm phía Đông của đảo New Guinea và nhiều đảo xa bờ biển.",
+  "Papua New Guinea nằm vào phía Tây Nam Thái Bình Dương, ở một vùng được gọi là Melanesia từ đầu thế kỷ 19.",
+  "Thủ đô và thành phố lớn nhất của Papua New Guinea là Port Moresby."
+ ],
+ "c-PRY": [
+  "Paraguay, quốc hiệu là Cộng hòa Paraguay, là một quốc gia nội lục tại Nam Mỹ.",
+  "Paraguay nằm trên cả hai bờ sông Paraguay, con sông chảy qua trung tâm của đất nước từ bắc xuống nam.",
+  "Đất nước này giáp với Argentina ở phía nam và tây nam, Brasil ở phía đông và đông bắc và Bolivia ở phía tây bắc."
+ ],
+ "c-CHN": [
+  "Trung Quốc, quốc hiệu là Cộng hòa Nhân dân Trung Hoa, là một quốc gia nằm ở khu vực Đông Á và là một trong hai quốc gia tỷ dân.",
+  "Trung Quốc là quốc gia đơn đảng do Đảng Cộng sản nắm quyền, chính phủ trung ương đặt tại thủ đô Bắc Kinh.",
+  "Chính phủ Trung Quốc thi hành quyền tài phán tại 22 tỉnh, 5 khu tự trị, 4 đô thị trực thuộc và 2 đặc khu hành chính là Hồng Kông và Ma Cao."
+ ],
+ "c-PER": [
+  "Perú, quốc hiệu là Cộng hòa Perú, là một quốc gia nằm ở phía Tây Nam Mỹ.",
+  "Về phía bắc, Perú có biên giới với Ecuador và Colombia, về phía đông là Brasil, về phía đông nam là Bolivia, ở phía nam là Chile, phía tây Perú là Thái Bình Dương."
+ ],
+ "c-PHL": [
+  "Philippines, quốc hiệu chính thức là Cộng hòa Philippines là một đảo quốc có chủ quyền tại khu vực Đông Nam Á.",
+  "Philippines nằm cách đảo Đài Loan qua eo biển Luzon ở phía Bắc, cách Việt Nam qua biển Đông ở phía Tây, cách đảo Borneo của Indonesia qua biển Sulu ở phía Tây Nam và các đảo khác của nước này qua biển Celebes ở phía Nam, phía đông là biển Philippines và đảo quốc Palau."
+ ],
+ "c-POL": [
+  "Ba Lan, quốc hiệu là Cộng hòa Ba Lan, là một quốc gia có chủ quyền ở Trung Âu, tiếp giáp với Đức, Slovakia, Cộng hòa Séc, Ukraina, Belarus, Litva, Nga và biển Baltic; diện tích 312.696 km², dân số 38,5 triệu gần như thuần chủng người Ba Lan, đa phần theo đạo Công giáo Rôma được truyền bá vào đây khi nhà nước Ba Lan đầu tiên hình thành vào thế kỷ 10."
+ ],
+ "c-PRT": [
+  "Bồ Đào Nha, quốc hiệu là Cộng hòa Bồ Đào Nha, là một quốc gia trên bán đảo Iberia và cực Tây của châu Âu lục địa.",
+  "Bồ Đào Nha giáp với Đại Tây Dương ở phía Tây và phía Nam, giáp Tây Ban Nha ở phía Đông và phía Bắc.",
+  "Các quần đảo Açores và Madeira ở ngoài khơi Đại Tây Dương cũng thuộc quyền quản lý của Bồ Đào Nha."
+ ],
+ "c-PRI": [
+  "Puerto Rico, tên gọi chính thức là Thịnh vượng chung Puerto Rico, là một lãnh thổ của Hoa Kỳ.",
+  "Puerto Rico nằm ở phía đông bắc vùng biển Caribe, phía tây giáp Cộng hòa Dominica và phía đông là Quần đảo Virgin.",
+  "Lãnh thổ Puerto Rico bao gồm một quần đảo trong đó bao gồm đảo chính Puerto Rico và nhiều đảo nhỏ hơn xung quanh, lớn nhất là các đảo Vieques, Culebra và Mona."
+ ],
+ "c-QAT": [
+  "Qatar, quốc hiệu chính thức là Nhà nước Qatar, là một quốc gia tại Tây Á, nằm về phía đông của bán đảo Ả Rập và bên trong Vịnh Ba Tư.",
+  "Qatar giáp với Ả Rập Xê Út về phía nam, vịnh Ba Tư bao quanh phần còn lại của quốc gia này."
+ ],
+ "c-IRL": [
+  "Ireland, hay còn được gọi chi tiết là Cộng hòa Ireland, là một quốc gia ở tây bắc châu Âu, chiếm khoảng 5/6 diện tích đảo Ireland về phía nam.",
+  "Thủ đô và thành phố lớn nhất Cộng hòa Ireland là Dublin, thành phố nằm trên phần phía đông của đảo, có dân số vùng đô thị chiếm khoảng một phần ba trong số 4,75 triệu dân toàn quốc."
+ ],
+ "c-COG": [
+  "Cộng hòa Congo, cũng được gọi là Congo-Brazzaville hay đơn giản là Congo, là một quốc gia có chủ quyền nằm ở Trung Phi.",
+  "Congo giáp với năm quốc gia: Gabon và Đại Tây Dương về phía tây; Cameroon về phía tây bắc; Cộng hòa Trung Phi về phía đông bắc; Cộng hòa Dân chủ Congo về phía đông và nam; và tỉnh Cabinda thuộc Angola ở phía tây nam."
+ ],
+ "c-ROU": [
+  "România là một quốc gia ở Đông Nam Âu và Trung Âu, với diện tích 238.391 km².",
+  "România giáp với Ukraina và Moldova về phía bắc và đông bắc; Hungary về phía tây bắc; Serbia về phía tây nam; Bulgaria về phía nam và Biển Đen về phía đông.",
+  "România nằm trên phần lớn diện tích của đồng bằng sông Danube."
+ ],
+ "c-RUS": [
+  "Nga hay Liên bang Nga, là một quốc gia nằm ở phía Bắc của lục địa Á-Âu, là quốc gia có diện tích lớn nhất thế giới."
+ ],
+ "c-RWA": [
+  "Rwanda, quốc hiệu là Cộng hòa Rwanda, là một quốc gia nội lục tại Vùng hồ lớn trung đông Phi.",
+  "Rwanda giáp Uganda, Burundi, Cộng hòa Dân chủ Congo và Tanzania.",
+  "Rwanda có địa hình đồi và đất đai màu mỡ và có danh hiệu \"Vùng đất của một nghìn quả đồi\"."
+ ],
+ "c-KNA": [
+  "Liên bang Saint Kitts và Nevis là một đảo quốc nằm trong Quần đảo Leeward, Tây Ấn, nằm trong vùng Biển Caribe.",
+  "Đây là một đảo quốc nhỏ nhất nằm trong cả hai danh sách của Hoa Kỳ: Danh sách các quốc gia theo diện tích và Danh sách các quốc gia theo dân số."
+ ],
+ "c-LCA": [
+  "Saint Lucia là một đảo quốc nằm trong lòng Đại Tây Dương, phía đông vùng biển Caribe.",
+  "Với một phần nằm trên Lesser Antilles, vùng lãnh thổ này toạ lạc phía bắc của quần đảo Saint Vincent và Grenadines, tây bắc Barbados và phía nam Martinique."
+ ],
+ "c-VCT": [
+  "Saint Vincent và Grenadines là một đảo quốc thuộc chuỗi đảo Tiểu Antilles trong lòng biển Caribe.",
+  "Vùng lãnh thổ rộng 389 km² này bao gồm phần đảo chính Saint Vincent và phần lớn phía bắc Grenadines.",
+  "Trước kia, trong suốt một thời gian dài từ thế kỷ XVIII đến nửa cuối thế kỷ XX, nơi đây từng là thuộc địa cũ của thực dân Anh."
+ ],
+ "c-WSM": [
+  "Samoa, quốc hiệu là Nhà nước Độc lập Samoa, là một đảo quốc tại Polynesia, một phần của châu Đại Dương, tại Nam Thái Bình Dương.",
+  "Samoa gồm hai đảo chính, hai đảo nhỏ có người ở, và một vài đảo nhỏ không người ở như Quần đảo Aleipata."
+ ],
+ "c-SMR": [
+  "San Marino, quốc hiệu là Cộng hòa San Marino là một quốc gia nội lục ở châu Âu, và là một trong hai quốc gia hoàn toàn nằm trong lãnh thổ Ý cùng với Thành Vatican.",
+  "San Marino là quốc gia nhỏ thứ năm trên thế giới, với diện tích đất chỉ 61 km2 và dân số 34.042 người vào năm 2025."
+ ],
+ "c-STP": [
+  "São Tomé và Príncipe, quốc hiệu là Cộng hòa Dân chủ São Tomé và Príncipe là một đảo quốc gần Gabon tại châu Phi.",
+  "São Tomé là tên gọi Thánh Tôma trong tiếng Bồ Đào Nha."
+ ],
+ "c-SAU": [
+  "Vương quốc Ả Rập Xê Út, thường được gọi là Ả Rập Xê Út, Ả Rập Saudi, Arab Saudi, Saudi Arabia, hay đơn giản là Saudi là một quốc gia tại khu vực Tây Á, chiếm phần lớn bán đảo Ả Rập.",
+  "Quốc gia này có diện tích đất liền vào khoảng 2,15 triệu km², là quốc gia rộng lớn thứ 5 tại châu Á và rộng lớn thứ nhì trong thế giới Ả Rập."
+ ],
+ "c-SEN": [
+  "Sénégal, quốc hiệu là Cộng hòa Sénégal, là một quốc gia tại Tây Phi.",
+  "Sénégal giáp Mauritanie về phía bắc, Mali về phía đông, Guinée về phía đông nam, và Guiné-Bissau về phía tây nam.",
+  "Sénégal vây quanh ba phía Gambia, một quốc gia có lãnh thổ là những dải đất hai bờ sông Gambia, chia tách Casamance khỏi phần còn lại của Sénégal."
+ ],
+ "c-SRB": [
+  "Serbia, quốc hiệu là Cộng hòa Serbia, là một quốc gia nội lục ở Đông Nam Âu.",
+  "Serbia nằm trên phần phía nam của đồng bằng Pannonia và phần trung tâm của bán đảo Balkan.",
+  "Địa hình phía bắc nước này chủ yếu là đồng bằng còn phía nam lại nhiều đồi núi."
+ ],
+ "c-SYC": [
+  "Seychelles, quốc hiệu là Cộng hòa Seychelles, là một đảo quốc nằm trong Ấn Độ Dương.",
+  "Nước này cách Đông Phi 1.500 kilômét về phía đông, với thủ đô là Victoria.",
+  "Những quốc gia và lãnh thổ lân cận gồm Comoros, Mayotte, Madagascar, Réunion và Mauritius."
+ ],
+ "c-SLE": [
+  "Cộng hòa Sierra Leone là một quốc gia nằm ở Tây Phi.",
+  "Sierra Leone giáp Guinée về phía đông bắc, Liberia về phía đông nam và Đại Tây Dương về phía tây nam.",
+  "Sierra Leone có diện tích 71.740 kilômét vuông và có khí hậu nhiệt đới, với môi trường đa dạng từ xavan cho đến rừng mưa nhiệt đới."
+ ],
+ "c-SGP": [
+  "Singapore, quốc hiệu là Cộng hòa Singapore, là một đảo quốc và thành quốc có chủ quyền ở Đông Nam Á, nằm ngoài khơi về mũi phía nam của bán đảo Mã Lai và cách đường xích đạo 137 km về phía bắc.",
+  "Lãnh thổ Singapore bao gồm có một đảo chính hình thoi và khoảng 60 đảo nhỏ hơn."
+ ],
+ "c-SVK": [
+  "Slovakia, quốc hiệu chính thức là Cộng hòa Slovakia, là một quốc gia nội lục tại Trung Âu với dân số trên 5 triệu người và diện tích khoảng 49,000 km2.",
+  "Slovakia giáp biên giới với Séc và Áo ở phía tây, Ba Lan ở phía bắc, Ukraina ở phía đông và Hungary ở phía nam.",
+  "Lãnh thổ chủ yếu là miền núi của Slovakia trải dài khoảng 49.000 kilômét vuông, với dân số hơn 5,4 triệu người."
+ ],
+ "c-SVN": [
+  "Slovenia, quốc hiệu là Cộng hòa Slovenia, là một quốc gia ở Trung Âu.",
+  "Slovenia giáp với Ý về phía tây, giáp với Áo về phía bắc, giáp với Hungary về phía đông bắc, giáp với Croatia về phía đông và phía nam.",
+  "Ngoài ra Slovenia còn tiếp giáp với biển Adriatic về phía tây nam."
+ ],
+ "c-SLB": [
+  "Quần đảo Solomon là một quốc đảo của người Melanesia, nằm ở phía Đông Papua New Guinea, bao gồm gần một ngàn đảo nhỏ trải dài trên một diện tích khoảng 28.400 km².",
+  "Thủ đô của nơi đây là Honiara, tọa lạc trên đảo Guadalcanal."
+ ],
+ "c-SOM": [
+  "Somalia, quốc hiệu là Cộng hòa Liên bang Somalia, là một quốc gia nằm ở Sừng châu Phi.",
+  "Somalia giáp với Djibouti ở phía tây bắc, Kenya ở phía tây nam, Vịnh Aden và Yemen ở phía bắc, Ấn Độ Dương ở phía đông, và Ethiopia ở phía tây."
+ ],
+ "c-ZAF": [
+  "Nam Phi, quốc hiệu là Cộng hòa Nam Phi, là một quốc gia nằm ở mũi phía nam châu Phi, giáp Namibia, Botswana, Zimbabwe, Mozambique, Eswatini, và bao quanh toàn bộ Lesotho.",
+  "Nam Phi là thành viên Khối Thịnh vượng chung."
+ ],
+ "c-KOR": [
+  "Đại Hàn Dân Quốc gọi tắt là Hàn Quốc là một quốc gia ở Đông Á; cấu thành nửa phía nam bán đảo Triều Tiên và ngăn cách với Cộng hòa Dân chủ Nhân dân Triều Tiên qua Khu phi quân sự vĩ tuyến 38.",
+  "Phía tây là biển Hoàng Hải, phía nam là biển Hoa Đông còn phía đông là biển Nhật Bản."
+ ],
+ "c-SSD": [
+  "Nam Sudan, quốc hiệu là Cộng hòa Nam Sudan, là quốc gia nội lục ở Đông Phi, nằm trên phần phía nam của Sudan trước đây.",
+  "Thủ đô là thành phố Juba.",
+  "Đất nước này có biên giới với Ethiopia ở phía đông, Kenya, Uganda và Cộng hòa Dân chủ Congo ở phía nam; Cộng hòa Trung Phi ở phía tây và phía bắc giáp với Sudan."
+ ],
+ "c-ESP": [
+  "Tây Ban Nha, quốc hiệu là Vương quốc Tây Ban Nha, là một quốc gia với lãnh thổ chủ yếu nằm trên bán đảo Iberia tại phía Tây Nam châu Âu.",
+  "Phần đại lục của Tây Ban Nha giáp với Địa Trung Hải về phía Đông và phía Nam, giáp với vịnh Biscay cùng Pháp và Andorra về phía Bắc và Đông Bắc; còn phía Tây và Tây Bắc giáp với Bồ Đào Nha và Đại Tây Dương."
+ ],
+ "c-LKA": [
+  "Sri Lanka, quốc hiệu là Cộng hòa Xã hội chủ nghĩa Dân chủ Sri Lanka và từng được gọi là Tích Lan, là một đảo quốc với đa số dân theo Phật giáo ở Nam Á, nằm cách khoảng 53 km ngoài khơi bờ biển bang Tamil Nadu phía nam Ấn Độ.",
+  "Quốc gia này thường được gọi là \"Hòn ngọc Ấn Độ Dương\".",
+  "Dân số Sri Lanka khoảng 20 triệu người."
+ ],
+ "c-SDN": [
+  "Sudan, quốc hiệu là Cộng hòa Sudan, là một quốc gia ở châu Phi, nằm ở điểm giao giữa Sừng châu Phi và Trung Đông, giáp với Ai Cập ở phía bắc, Biển Đỏ ở phía đông bắc, Eritrea và Ethiopia ở phía đông, Cộng hòa Trung Phi ở phía tây nam, Tchad ở phía tây, Libya ở phía tây bắc và Nam Sudan ở phía nam.",
+  "Sudan có diện tích lớn thứ 16 trên thế giới."
+ ],
+ "c-SUR": [
+  "Suriname, quốc hiệu là Cộng hòa Suriname là một quốc gia tại Nam Mỹ.",
+  "Suriname toạ lạc giữa Guyane thuộc Pháp về phía đông và Guyana về phía tây.",
+  "Biên giới phía nam chung với Brasil còn ranh giới phía bắc là bờ biển Đại Tây Dương."
+ ],
+ "c-SWE": [
+  "Thụy Điển, quốc hiệu là Vương quốc Thụy Điển, là một quốc gia ở Bắc Âu, giáp Na Uy ở phía Tây và Phần Lan ở phía Đông Bắc, nối với Đan Mạch bằng cầu Öresund ở phía Nam, phần biên giới còn lại giáp Biển Baltic và Biển Kattegat."
+ ],
+ "c-CHE": [
+  "Thụy Sĩ, tên đầy đủ là Liên bang Thụy Sĩ, là một nước cộng hòa liên bang tại châu Âu.",
+  "Quốc gia này gồm có 26 bang, và thành phố Bern là nơi đặt trụ sở nhà đương cục liên bang.",
+  "Quốc gia này nằm tại Tây – Trung Âu, có biên giới với Ý về phía nam, với Pháp về phía tây, với Đức về phía bắc, và với Áo cùng Liechtenstein về phía đông."
+ ],
+ "c-SYR": [
+  "Syria, quốc hiệu là Cộng hoà Ả Rập Syria, là một quốc gia ở Tây Á, giáp với Liban và Địa Trung Hải ở phía tây, Thổ Nhĩ Kỳ ở phía bắc, lraq ở phía đông, Jordan ở phía Nam, và Israel ở phía tây nam."
+ ],
+ "c-TWN": [
+  "Đài Loan, quốc hiệu là Trung Hoa Dân quốc, là một đảo quốc ở Đông Á."
+ ],
+ "c-TJK": [
+  "Tajikistan, quốc hiệu là Cộng hòa Tajikistan là một quốc gia ở vùng Trung Á.",
+  "Tajikistan giáp với Afghanistan về phía nam, Uzbekistan về phía tây, Kyrgyzstan về phía bắc và Trung Quốc về phía đông.",
+  "Thủ đô của Tajikistan là Dushanbe và là thành phố lớn nhất."
+ ],
+ "c-TZA": [
+  "Tanzania, quốc hiệu là Cộng hòa Thống nhất Tanzania, là một đất nước ở bờ biển phía đông châu Phi.",
+  "Phía bắc giáp Kenya, hồ Victoria và Uganda, phía tây giáp Rwanda, Burundi và đối diện Cộng hòa Dân chủ Congo qua hồ Tanganyika, phía nam giáp Zambia, Malawi, hồ Nyasa và Mozambique.",
+  "Bờ biển phía đông là Ấn Độ dương."
+ ],
+ "c-THA": [
+  "Thái Lan còn gọi tắt là Thái và có quốc hiệu là Vương quốc Thái Lan là một quốc gia có chủ quyền ở khu vực Đông Nam Á, phía bắc giáp Lào và Myanmar, phía đông giáp Lào và Campuchia, phía nam giáp vịnh Thái Lan và Malaysia, phía tây giáp Myanmar và biển Andaman."
+ ],
+ "c-BHS": [
+  "Bahamas hay tên chính thức Thịnh vượng chung Bahamas, hay Quần đảo Bahamas là một quốc gia nói tiếng Anh tại Vùng Caribe.",
+  "Là một quần đảo với 700 hòn đảo, cồn và đảo nhỏ, Bahamas nằm trong Đại Tây Dương, ở phía đông Hoa Kỳ, phía bắc Cuba và vùng Caribe, phía tây lãnh thổ phụ thuộc Anh Quần đảo Turks và Caicos."
+ ],
+ "c-GMB": [
+  "Gambia, quốc hiệu là Cộng hòa Gambia là một quốc gia tại Tây Phi, được vây quanh bởi Sénégal với một đường bờ biển ngắn giáp với Đại Tây Dương ở cực tây.",
+  "Đây là nước nhỏ nhất trên châu Phi.",
+  "Lãnh thổ Gambia trãi rộng ra trên phần đất hai bên sông Gambia, một con sông chảy từ cực đông Gambia và đổ vào Đại Tây Dương."
+ ],
+ "c-TLS": [
+  "Đông Timor hay Timor-Leste, tên chính thức là Cộng hòa Dân chủ Timor-Leste, là nơi ở của hơn 1,45 triệu người dân tộc bản địa hòa trộn giữa nguồn gốc Nam đảo và Melanesia, và là một quốc gia ở khu vực Đông Nam Á, bao gồm nửa phía Đông của đảo Timor, những đảo lân cận gồm Atauro và Jaco và Oecussi-Ambeno, một phần nằm ở phía Tây Bắc của đảo, trong Tây Timor của Indonesia."
+ ],
+ "c-TGO": [
+  "Togo, quốc hiệu là Cộng hòa Togo, là một quốc gia nằm ở Tây Phi, giáp với Ghana ở phía Tây, Bénin ở phía Đông và Burkina Faso ở phía Bắc.",
+  "Ở phia Nam Togo có bờ biển ngắn của vịnh Guinea, nơi mà đặt thủ đô Lomé."
+ ],
+ "c-TON": [
+  "Tonga, tên chính thức là Vương quốc Tonga, là một quần đảo độc lập ở phía nam Thái Bình Dương.",
+  "Nó nằm vào khoảng một phần ba từ New Zealand đến Hawaii, phía nam của Samoa và phía đông của Fiji."
+ ],
+ "c-TTO": [
+  "Trinidad và Tobago, tên chính thức là Cộng hoà Trinidad và Tobago là một quốc gia nằm ở phía nam Biển Caribe, 11 km ngoài khơi bờ biển Venezuela.",
+  "Nước này là một đảo quốc gồm hai đảo chính là Trinidad và Tobago cùng 21 đảo nhỏ với tổng diện tích 5.128 km² hay 1.864 mi².",
+  "Ước tính dân số vào tháng 7 năm 2006 là 1.065.842 người."
+ ],
+ "c-TUN": [
+  "Tunisia hay còn gọi là Tunisie; quốc hiệu là Cộng hòa Tunisia, đây là một quốc gia nằm ở Bắc Phi, giáp Algérie ở phía tây, Libya ở phía đông nam, và Địa Trung Hải ở phía bắc và phía đông.",
+  "Tunisia là quốc gia nhỏ nhất trong số các quốc gia nằm dọc theo dãy núi Atlas."
+ ],
+ "c-TUR": [
+  "Thổ Nhĩ Kỳ, quốc hiệu là Cộng hòa Thổ Nhĩ Kỳ, thường được gọi ngắn là Thổ, là một quốc gia xuyên lục địa, phần lớn nằm tại Tây Á và một phần nằm tại Đông Nam Âu."
+ ],
+ "c-TKM": [
+  "Turkmenistan, là một quốc gia tại Trung Á.",
+  "Nước này giáp với Afghanistan về phía đông nam, Iran về phía tây nam, Uzbekistan về phía đông bắc, Kazakhstan về phía tây bắc, và biển Caspi về phía tây.",
+  "87% dân số Turkmenistan là tín đồ Hồi giáo trong đó phần lớn là người Turkmen."
+ ],
+ "c-TUV": [
+  "Tuvalu, còn được biết với tên Quần đảo Ellice, là một đảo quốc thuộc vùng phía Nam Thái Bình Dương, nằm giữa Hawaii và Úc.",
+  "Diện tích Tuvalu bao gồm các đảo đá ngầm và san hô, và vùng rừng rậm chỉ rộng khoảng 26 km²."
+ ],
+ "c-UGA": [
+  "Uganda, quốc hiệu là Cộng hòa Uganda, là một quốc gia nội lục ở châu Phi.",
+  "Uganda giáp Kenya về phía đông, Cộng hòa Dân chủ Congo về phía tây, Rwanda về phía tây nam, Nam Sudan về phía bắc và Tanzania về phía nam.",
+  "Phía nam của Uganda là vùng hồ Victoria, có chủ quyền gần 1/2 diện tích mặt hồ, chia sẻ quyền khai thác cùng Kenya và Tanzania."
+ ],
+ "c-UKR": [
+  "Ukraina, báo chí tiếng Việt chịu ảnh hưởng của tiếng Anh cũng viết là Ukraine, là một quốc gia thuộc khu vực Đông Âu, giáp với Nga về phía Đông, Belarus về phía Bắc, Ba Lan, Slovakia và Hungary về phía Tây, România và Moldova về phía Tây Nam và biển Đen cùng biển Azov về phía Nam.",
+  "Thủ đô kiêm thành phố lớn nhất là Kyiv."
+ ],
+ "c-ARE": [
+  "Các Tiểu vương quốc Ả Rập Thống nhất, hay còn gọi tắt là UAE là một quốc gia ở Tây Á nằm về phía Đông Nam của bán đảo Ả Rập trên Vịnh Ba Tư, UAE giáp với Ả Rập Xê Út và Oman đồng thời có biên giới trên biển với Qatar và Iran.",
+  "UAE duy trì chế độ quân chủ tuyển cử liên bang bao gồm các tiểu vương quốc: Abu Dhabi, Ajman, Dubai, Fujairah, Ras Al Khaimah, Sharjah và Umm Al Quwain."
+ ],
+ "c-GBR": [
+  "Vương quốc Liên hiệp Anh và Bắc Ireland, hoặc Liên hiệp Vương quốc Anh và Bắc Ireland, hay thường được gọi đơn giản là Anh Quốc hoặc Anh, là một đảo quốc có phần lãnh thổ chính nằm tại châu Âu cùng các khu vực lãnh thổ hải ngoại và lãnh thổ không được công nhận ở Nam Cực."
+ ],
+ "c-USA": [
+  "Hợp chúng quốc Hoa Kỳ, gọi tắt là Hoa Kỳ hay Mỹ, là một quốc gia ở châu Mỹ, nằm tại Tây Bán cầu.",
+  "Lãnh thổ của Hoa Kỳ bao gồm 50 tiểu bang và một đặc khu liên bang.",
+  "Hoa Kỳ lục địa nằm ở giữa Bắc Mỹ giáp với Thái Bình Dương ở phía tây, Đại Tây Dương ở phía đông, Canada ở phía bắc và Mexico ở phía nam."
+ ],
+ "c-URY": [
+  "Uruguay, quốc hiệu là Cộng hòa Đông Uruguay, là một quốc gia ở Nam Mỹ, phía bắc giáp với Brasil, phía tây giáp với Argentina, phía tây nam là sông la Plata và phía đông nam hướng ra Đại Tây Dương.",
+  "Đây là quốc gia có diện tích nhỏ thứ hai ở Nam Mỹ, chỉ lớn hơn Suriname."
+ ],
+ "c-UZB": [
+  "Uzbekistan, quốc hiệu là Cộng hòa Uzbekistan, là một quốc gia nội lục tại Trung Á, từng là một phần của Liên Xô.",
+  "Uzbekistan giáp giới với Kazakhstan ở phía tây và phía bắc, Kyrgyzstan và Tajikistan ở phía đông, và Afghanistan cùng Turkmenistan ở phía nam.",
+  "Dân số hiện tại của quốc gia này là hơn 37,5 triệu người."
+ ],
+ "c-VUT": [
+  "Vanuatu, tên chính thức Cộng hòa Vanuatu, là đảo quốc gồm quần đảo vùng Melanesia, tây nam Thái Bình Dương.",
+  "Quần đảo này nằm phía đông Úc cách 1.750 km, phía đông bắc Nouvelle-Calédonie cách 500 km, phía tây Fiji, và phía nam quần đảo Solomon."
+ ],
+ "c-VAT": [
+  "Thành Vatican, tên chính thức là Thành quốc Vatican là một thành bang có chủ quyền nội lục nằm trong lòng Roma, Ý.",
+  "Với diện tích khoảng 44 hécta, và dân số 810 người.",
+  "Thành Vatican được quốc tế công nhận là thành bang độc lập nhỏ nhất thế giới về diện tích và dân số."
+ ],
+ "c-VEN": [
+  "Venezuela, quốc hiệu là Cộng hòa Bolivar Venezuela, là một quốc gia ở Nam Mỹ.",
+  "Venezuela giáp với Guyana về phía đông, với Brazil về phía nam, Colombia về phía tây và Biển Caribe về phía bắc.",
+  "Nhiều hòn đảo nhỏ ngoài khơi Biển Caribe cũng thuộc chủ quyền của Venezuela."
+ ],
+ "c-VNM": [
+  "Việt Nam, quốc hiệu là Cộng hòa xã hội chủ nghĩa Việt Nam, là một quốc gia nằm ở cực Đông của bán đảo Đông Dương thuộc khu vực Đông Nam Á, giáp với Lào, Campuchia, Trung Quốc, biển Đông và vịnh Thái Lan.",
+  "Quốc gia này có diện tích là 331.344 km² với dân số năm 2025 khoảng 102.300.000 người, Việt Nam là quốc gia đông dân thứ 16 thế giới."
+ ],
+ "c-YEM": [
+  "Yemen, quốc hiệu là Cộng hòa Yemen là một quốc gia nằm ở Tây Á, tọa lạc ở phía nam bán đảo Ả Rập.",
+  "Yemen là quốc gia lớn thứ hai trên bán đảo, trải rộng trên lãnh thổ 527,968 km².",
+  "Đường bờ biển dài khoảng 2.000 km."
+ ],
+ "c-ZMB": [
+  "Zambia, quốc hiệu là Cộng hòa Zambia, là một quốc gia nội lục nằm ở miền Nam châu Phi.",
+  "Zambia giáp Cộng hòa Dân chủ Congo ở phía bắc, Tanzania ở đông bắc, Malawi ở phía đông, Mozambique, Zimbabwe, Botswana, Namibia ở phía nam và Angola ở phía tây."
+ ],
+ "c-ZWE": [
+  "Zimbabwe, quốc hiệu là Cộng hòa Zimbabwe, là một quốc gia nội lục nằm ở phía nam lục địa Phi, bị kẹp giữa hai con sông Zambezi và Limpopo.",
+  "Zimbabwe giáp với Cộng hòa Nam Phi ở phía nam, Botswana ở phía tây nam, Mozambique ở phía đông và Zambia ở phía tây bắc."
+ ]
+}

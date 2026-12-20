@@ -64,7 +64,7 @@ function measure() {
   // 2. Dải trống đáy
   const scrollers = vis.filter((e) => e !== document.body && isScr(cs(e), "y") && inView(e.getBoundingClientRect()))
     .map((e) => { const r = e.getBoundingClientRect(); return { e, r, a: (Math.min(r.right, vw) - Math.max(r.left, 0)) * (Math.min(r.bottom, vh) - Math.max(r.top, 0)) }; })
-    .filter((x) => x.a >= 0.2 * vw * vh).sort((p, q) => q.a - p.a);
+    .filter((x) => x.a >= 0.2 * vw * vh && !x.e.closest("[data-float-panel]")).sort((p, q) => q.a - p.a);
   const main = scrollers[0] ? scrollers[0].e : null;
   if (main) {
     const gap = vh - main.getBoundingClientRect().bottom;
@@ -122,8 +122,13 @@ function measure() {
 
   // 6. Chồng lấn chữ
   const clipBox = (e, r) => {   // chữ bị cắt bằng ellipsis/overflow hidden của chính phần tử: chỉ tính phần còn thấy
-    if (!r || cs(e).overflowX === "visible") return r; const b = e.getBoundingClientRect();
-    return { left: Math.max(r.left, b.left), right: Math.min(r.right, b.right), top: Math.max(r.top, b.top), bottom: Math.min(r.bottom, b.bottom) }; };
+    if (!r) return r; let o = r;
+    for (let x = cs(e).overflowX === "visible" ? e.parentElement : e; x && x !== de; x = x.parentElement) {   // cả tổ tiên cuộn/cắt: chữ đã cuộn ra ngoài khung không còn thấy
+      const c = cs(x); if (x !== e && c.overflowX === "visible" && c.overflowY === "visible") continue;
+      if (x === e && c.overflowX === "visible") continue;
+      const b = x.getBoundingClientRect(); o = { left: Math.max(o.left, b.left), right: Math.min(o.right, b.right), top: Math.max(o.top, b.top), bottom: Math.min(o.bottom, b.bottom) };
+    }
+    return o; };
   const tx = cands.filter((e) => own(e)).slice(0, 500).map((e) => ({ e, r: clipBox(e, textRect(e)) })).filter((x) => x.r && x.r.right - x.r.left > 3 && x.r.bottom - x.r.top > 3 && inView(x.r));
   const exposed = tx.filter((x) => {
     const cx = Math.min(vw - 1, Math.max(0, (x.r.left + x.r.right) / 2)), cy = Math.min(vh - 1, Math.max(0, (x.r.top + x.r.bottom) / 2));

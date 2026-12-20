@@ -1,0 +1,303 @@
+{
+  "_name": "Tiếng Việt",
+  "app": {
+    "title": "Khám Phá Vũ Trụ"
+  },
+  "nav": {
+    "system": "Hệ Mặt Trời",
+    "earth": "Trái Đất",
+    "search": "Tìm",
+    "settings": "Cài đặt",
+    "back": "Quay lại",
+    "close": "Đóng",
+    "done": "Xong",
+    "cancel": "Hủy",
+    "gyro": "Con quay"
+  },
+  "scene": {
+    "system": "Hệ Mặt Trời",
+    "earth": "Trái Đất",
+    "pano": "360°",
+    "country": "Quốc gia"
+  },
+  "group": {
+    "star": "Mặt Trời",
+    "rocky": "Hành tinh đá",
+    "giant": "Hành tinh khổng lồ",
+    "moon": "Vệ tinh",
+    "small": "Tiểu hành tinh và hành tinh lùn"
+  },
+  "search": {
+    "title": "Chọn thiên thể",
+    "hint": "Chạm để bay tới",
+    "placeholder": "Tìm thiên thể hoặc quốc gia",
+    "empty": "Không có kết quả",
+    "clear": "Xóa chữ"
+  },
+  "card": {
+    "land": "Đặt chân",
+    "landGiant": "Lơ lửng trong mây",
+    "landSun": "Dừng ở khoảng cách an toàn",
+    "more": "Chi tiết",
+    "less": "Thu gọn",
+    "drag": "Kéo để mở rộng thẻ",
+    "diameter": "Đường kính",
+    "gravity": "Trọng lực",
+    "day": "Một ngày",
+    "temp": "Nhiệt độ",
+    "distSun": "Cách Mặt Trời",
+    "distParent": "Cách {name}",
+    "mass": "Khối lượng",
+    "year": "Một năm",
+    "orbit": "Chu kỳ quỹ đạo",
+    "moons": "Vệ tinh",
+    "moonsNote": "tính đến {year}",
+    "atmo": "Khí quyển",
+    "noSurface": "Vì sao không có mặt đất?",
+    "surfaceYes": "Có mặt đất để đặt chân",
+    "facts": "Điều thú vị",
+    "missions": "Sứ mệnh tiêu biểu",
+    "sky": "Bầu trời khi bạn đứng ở đây",
+    "source": "Nguồn số liệu",
+    "tempRange": "Thấp nhất {min} · cao nhất {max}",
+    "tempMin": "Thấp nhất",
+    "tempMax": "Cao nhất",
+    "summary": "Tóm tắt",
+    "stats": "Số liệu",
+    "none": "không có",
+    "times": "gấp {n} lần Trái Đất",
+    "ofEarth": "{n} Trái Đất"
+  },
+  "weight": {
+    "title": "Cân nặng của bạn ở đây",
+    "label": "Cân nặng của bạn (kg)",
+    "result": "Bạn sẽ nặng khoảng {kg} kg",
+    "hintEarth": "Nhập số kg bạn đang nặng trên Trái Đất",
+    "invalid": "Nhập số từ 1 đến 300",
+    "giant": "tính ở độ cao có áp suất 1 bar",
+    "star": "tính ở lớp bề mặt nhìn thấy"
+  },
+  "unit": {
+    "km": "km",
+    "mkm": "triệu km",
+    "bkm": "tỉ km",
+    "h": "giờ",
+    "d": "ngày Trái Đất",
+    "y": "năm Trái Đất",
+    "ms2": "m/s²",
+    "c": "°C",
+    "kg": "kg",
+    "x": "×",
+    "dS": "ngày",
+    "yS": "năm"
+  },
+  "settings": {
+    "title": "Cài đặt",
+    "language": "Ngôn ngữ",
+    "theme": "Giao diện",
+    "themeLight": "Sáng",
+    "themeDark": "Tối",
+    "themeNote": "Cảnh vũ trụ luôn tối",
+    "fontSize": "Cỡ chữ",
+    "fs1": "Nhỏ",
+    "fs2": "Vừa",
+    "fs3": "Lớn",
+    "fs4": "Rất lớn",
+    "motion": "Giảm chuyển động",
+    "quality": "Chất lượng hình ảnh",
+    "qAuto": "Tự động",
+    "qLow": "Thấp",
+    "qMid": "Vừa",
+    "qHigh": "Cao",
+    "qUltra": "Cực",
+    "sound": "Âm thanh",
+    "on": "Bật",
+    "off": "Tắt",
+    "themeAuto": "Tự động",
+    "display": "Hiển thị",
+    "replay": "Xem lại mở màn",
+    "replayGo": "Phát"
+  },
+  "a11y": {
+    "cardOpen": "Thẻ thông tin {name}",
+    "dock": "Thanh điều hướng",
+    "scene": "Cảnh vũ trụ 3D",
+    "sheetDrag": "Kéo để đổi kích thước thẻ"
+  },
+  "ctry": {
+    "explore": "Khám phá quốc gia",
+    "hint": "Chạm vào một nước để xem thông tin",
+    "land": "Đặt chân",
+    "soon": "Sắp có ảnh 360°",
+    "more": "Chi tiết",
+    "less": "Thu gọn",
+    "capital": "Thủ đô",
+    "pop": "Dân số",
+    "popYear": "({year})",
+    "area": "Diện tích",
+    "continent": "Châu lục",
+    "stats": "Thông tin",
+    "langs": "Ngôn ngữ",
+    "currency": "Tiền tệ",
+    "tz": "Múi giờ",
+    "localTime": "Giờ địa phương",
+    "call": "Mã gọi quốc tế",
+    "tld": "Tên miền",
+    "gdp": "GDP bình quân đầu người",
+    "gdpEst": "{v} (ước tính, {year})",
+    "gdpAt": "{v} ({year})",
+    "density": "Mật độ dân số",
+    "densityV": "{n} người/km²",
+    "greeting": "Câu chào",
+    "facts": "Điều thú vị",
+    "map": "Bản đồ",
+    "mapNote": "Thủ đô và các thành phố lớn. Đường biên chỉ minh hoạ.",
+    "src": "Nguồn: Wikipedia, CC BY-SA",
+    "srcData": "Số liệu: Wikidata (CC0). Đường biên: Natural Earth (phạm vi công cộng). Ranh giới chỉ nhằm minh hoạ giáo dục, không mang ý nghĩa chính trị.",
+    "native": "Tên bản ngữ",
+    "territory": "Vùng lãnh thổ",
+    "tzMore": "+{n} múi giờ khác",
+    "noSummary": "Chưa có bản tóm tắt cho nước này.",
+    "cities": "Thành phố lớn",
+    "panoCredit": "Ảnh 360°: {author} · {license}",
+    "close": "Đóng thông tin nước",
+    "sheet": "Thông tin {name}",
+    "flag": "Cờ {name}",
+    "search": {
+      "group": "Quốc gia",
+      "featured": "Nổi bật",
+      "featuredNote": "Gõ tên hoặc chọn châu lục để xem tất cả {n} quốc gia và vùng lãnh thổ",
+      "all": "Tất cả",
+      "empty": "Không có quốc gia phù hợp",
+      "filter": "Lọc theo châu lục",
+      "landing": "Có thể đặt chân"
+    },
+    "cont": {
+      "AS": "Châu Á",
+      "EU": "Châu Âu",
+      "AF": "Châu Phi",
+      "NA": "Bắc Mỹ",
+      "SA": "Nam Mỹ",
+      "OC": "Châu Đại Dương"
+    },
+    "unit": {
+      "km2": "km²"
+    },
+    "seaEast": "Biển Đông"
+  },
+  "mly": {
+    "here": "Đặt chân tại đây",
+    "loading": "Đang tìm ảnh 360°…",
+    "land": "Đang hạ cánh…",
+    "none": "Chưa có ảnh 360° ở đây",
+    "noneBody": "Nơi này chưa có ai chụp ảnh 360° trên Mapillary. Thử một thành phố lớn hoặc một con phố đông người.",
+    "nearest": "Tới điểm gần nhất có ảnh",
+    "dist": "cách khoảng {d}",
+    "close": "Đóng",
+    "errNet": "Không tải được ảnh 360°. Kiểm tra mạng rồi thử lại.",
+    "errToken": "Dịch vụ ảnh 360° tạm thời chưa dùng được.",
+    "errNb": "Không tìm được ảnh kề, thử lại sau.",
+    "earth": "Về địa cầu",
+    "walk": "Dạo phố 360° (Mapillary)",
+    "walkNote": "Đứng giữa phố thật, đi bằng mũi tên",
+    "credit": "© {creator}, Mapillary, CC BY-SA",
+    "creditUnknown": "Người đóng góp",
+    "captured": "Chụp {date}",
+    "map": "Bản đồ nhỏ",
+    "mapLocal": "Phố",
+    "mapCountry": "Đất nước",
+    "mapToggle": "Đổi tỷ lệ bản đồ",
+    "hint": "Chạm mũi tên trên mặt đất để đi tiếp",
+    "arrow": "Đi tiếp"
+  },
+  "pp": {
+    "title": "Hộ chiếu vũ trụ",
+    "cover": "HỘ CHIẾU VŨ TRỤ",
+    "coverSub": "Khám Phá Vũ Trụ",
+    "nameLabel": "Tên phi hành gia",
+    "namePh": "Nhập tên của bạn",
+    "unnamed": "Phi hành gia",
+    "bodies": "thiên thể",
+    "countries": "nước",
+    "conts": "châu lục",
+    "swipe": "Vuốt để lật trang",
+    "pageSys": "Hệ Mặt Trời",
+    "pagePlaces": "Điểm đến",
+    "pageBadges": "Huy hiệu",
+    "unvisited": "Chưa đến",
+    "go": "Đi ngay",
+    "times": "×{n}",
+    "total": "{n} con dấu",
+    "prev": "Trang trước",
+    "next": "Trang sau",
+    "book": "Sổ hộ chiếu",
+    "settingsRow": "Hộ chiếu vũ trụ",
+    "progress": "{a}/{b} thiên thể · {c}/{d} nước · {e}/{f} châu lục",
+    "emptyPlaces": "Dạo phố 360° hoặc đi bộ ở Vịnh Hạ Long để nhận dấu ở đây.",
+    "mlyLabel": "Dạo phố",
+    "halong": "Vịnh Hạ Long",
+    "newStamp": "Dấu mới",
+    "newBadge": "Huy hiệu mới",
+    "view": "Xem hộ chiếu",
+    "viewShort": "Xem",
+    "earned": "Nhận {date}",
+    "page": "Trang {a}/{b}",
+    "streets": "Dạo phố 360°",
+    "events": "Hiện tượng",
+    "extra": "Nơi khác",
+    "badge": {
+      "first": [
+        "Phi hành gia đầu tiên",
+        "Nhận con dấu đầu tiên."
+      ],
+      "sun": [
+        "Gần Mặt Trời",
+        "Đến gần Mặt Trời."
+      ],
+      "moon": [
+        "Chạm Mặt Trăng",
+        "Đặt chân lên Mặt Trăng."
+      ],
+      "mars": [
+        "Công dân Sao Hỏa",
+        "Đặt chân lên Sao Hỏa."
+      ],
+      "planets": [
+        "Đi đủ 8 hành tinh",
+        "Đặt chân tới cả 8 hành tinh."
+      ],
+      "giants": [
+        "Thợ lặn mây",
+        "Ghé 4 hành tinh khổng lồ."
+      ],
+      "cosmos": [
+        "Bậc thầy vũ trụ",
+        "Đủ dấu của cả 17 thiên thể."
+      ],
+      "home": [
+        "Về nhà",
+        "Đặt chân ở Việt Nam."
+      ],
+      "citizen": [
+        "Công dân thế giới",
+        "Đặt chân ở 10 nước."
+      ],
+      "continents": [
+        "Năm châu",
+        "Có dấu ở đủ 6 châu lục."
+      ],
+      "walker": [
+        "Người dạo phố",
+        "Dạo qua 10 điểm Mapillary."
+      ],
+      "halong": [
+        "Thuyền trưởng Hạ Long",
+        "Đi bộ ở Vịnh Hạ Long."
+      ],
+      "hunter": [
+        "Thợ săn hiện tượng",
+        "Xem 3 hiện tượng đặc biệt."
+      ]
+    }
+  }
+}

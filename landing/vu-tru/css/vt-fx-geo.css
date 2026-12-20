@@ -1,0 +1,15 @@
+/* Thời tiết, mùa, núi lửa, động đất: chip + danh sách nổi (chip -> popup) dùng token iOS của vt-ui-tokens. */
+.vt-fxg { position: absolute; z-index: 7; top: 74px; left: 76px; right: 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; max-width: 560px; pointer-events: none; font-family: var(--font); }
+.vt-fxg > * { pointer-events: auto; }
+.vt-fxg[hidden] { display: none; }
+.vt-fxg-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; max-width: 100%; padding: 6px 12px 6px 14px; border-radius: 22px; border: .5px solid var(--separator); background: var(--material);
+  color: var(--label); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); font: inherit; font-size: .88rem; font-weight: 600; line-height: 1.25; text-align: left; cursor: pointer; }
+.vt-fxg-chip:active { transform: scale(.97); opacity: .85; }
+.vt-fxg-chip > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.vt-fxg-chip .vt-ic svg { width: 16px; height: 16px; }
+.vt-fxg-note { margin: 0; padding: 8px 12px; border-radius: 14px; border: .5px solid var(--separator); background: var(--sheet-bg); box-shadow: 0 4px 16px rgba(0, 0, 0, .3); color: var(--label); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+  font-size: .82rem; line-height: 1.35; max-width: 100%; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.vt-fxg-note[hidden] { display: none; }
+/* thanh thời tiết ở cảnh đi bộ: góc dưới phải (đầu màn hình đã có tiêu đề + lời kể), cửa sổ danh sách mở lên trên */
+.vt-fxg-bot { top: auto; bottom: calc(var(--tab-h) + 14px); left: 170px; right: 12px; flex-direction: column-reverse; align-items: flex-end; }
+html.vt-fxg-sh .vt-fxh, html.vt-fxg-sh .vt-fxh-title, html.vt-fxg-sh .vt-fxg { visibility: hidden; }

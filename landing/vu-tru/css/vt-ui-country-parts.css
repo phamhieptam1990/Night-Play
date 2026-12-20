@@ -1,0 +1,15 @@
+/* Bản đồ nước (SVG): màu qua token nên đổi sáng/tối tự động. */
+.vt-map-box { min-height: 150px; }
+.vt-map-box[aria-busy="true"] { background: var(--fill); }
+.vt-map { display: block; width: 100%; height: auto; }
+.vt-map-sea { fill: var(--fill); }
+.vt-map-nb { fill: var(--cell); stroke: var(--label-3); stroke-width: .6; opacity: .9; }
+.vt-map-me { fill: var(--tint-bg); stroke: var(--tint-ink); stroke-width: 1.3; stroke-linejoin: round; }
+.vt-map-cap { fill: var(--tint-fill); stroke: var(--cell); stroke-width: 1.5; }
+.vt-map-city { fill: var(--label); stroke: var(--cell); stroke-width: 1; }
+.vt-map-t { font: 500 11px var(--font); fill: var(--label); stroke: var(--cell); stroke-width: 3.2px; paint-order: stroke; stroke-linejoin: round; }
+.vt-map-tc { font-weight: 700; font-size: 12px; }
+.vt-map-isl { stroke-width: 2.2; paint-order: stroke; }
+.vt-map-isl-box { fill: none; stroke: var(--tint-ink); stroke-width: 1; stroke-dasharray: 3 3; opacity: .7; }
+.vt-map-isl-t { font-size: 10.5px; font-weight: 600; }
+.vt-map-sea-t { font: italic 600 12px var(--font); fill: var(--label-2); letter-spacing: .06em; }

@@ -1,0 +1,12 @@
+{
+ "title": "EXPLORE THE UNIVERSE",
+ "tagline": "From Earth to the edge of the Solar System",
+ "skip": "Tap to skip",
+ "sound": "Tap to turn sound on",
+ "replay": "Replay intro",
+ "kicker": { "star": "STAR", "rocky": "ROCKY PLANET", "giant": "GIANT PLANET", "moon": "MOON", "small": "SMALL BODY" },
+ "data": { "dia": "diameter", "day": "one day", "temp": "temperature", "km": "km", "h": "hours", "c": "°C" },
+ "hud": { "alt": "ALTITUDE", "spd": "SPEED", "temp": "TEMP", "g": "G-LOAD", "grav": "SURFACE GRAVITY", "ms2": "m/s²", "km": "km", "kms": "km/s", "ms": "m/s", "c": "°C" },
+ "msg": { "entry": "Atmospheric entry", "chute": "Parachute deployed", "burn": "Braking burn", "land": "Touchdown", "cloud": "Floating in the clouds", "sun": "Safe distance", "sim": "Simulated scene", "look": "Swipe to look around" },
+ "radio": "Signal good. Beginning descent."
+}

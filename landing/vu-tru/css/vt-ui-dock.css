@@ -1,0 +1,31 @@
+/* Tab Bar iOS (đáy), nút ← tròn material, nhãn tên cảnh (navigation title), nút con quay. */
+.vt-dock {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0 4px var(--safe-b);
+  background: var(--material); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border-top: .5px solid var(--separator);
+}
+.vt-dk {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 49px; padding: 5px 2px 3px; border: 0; background: transparent;
+  color: var(--label-2); font-size: .7rem; font-weight: 500; line-height: 1.15; text-align: center; cursor: pointer;
+}
+.vt-dk .vt-ic svg { width: 25px; height: 25px; stroke-width: 1.7; }
+.vt-dk-l { text-wrap: balance; overflow-wrap: anywhere; }
+.vt-dk[aria-current="page"] { color: var(--tint-ink); font-weight: 600; }
+.vt-dk[aria-current="page"] .vt-ic svg { stroke-width: 2.3; }
+/* ← tâm (44,44) trên điện thoại dọc */
+html.vt-ui-on .vt-back, html.vt-ui-on #vt-back { position: fixed; left: 22px; top: 22px; z-index: 6; width: 44px; height: 44px; min-height: 44px; padding: 0; font-size: 0; border-radius: 50%; }
+.vt-gyro { position: fixed; right: 22px; top: 22px; z-index: 6; }
+.vt-navt {
+  position: fixed; top: 22px; left: 78px; right: 78px; z-index: 5; min-height: 44px; display: flex; align-items: center; justify-content: center; pointer-events: none;
+}
+.vt-navt[hidden] { display: none; }
+.vt-navt span {
+  padding: 9px 16px; border-radius: 22px; border: .5px solid var(--separator); background: var(--material); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+  font-size: 1rem; font-weight: 600; line-height: 1.2; text-align: center; color: var(--label); text-wrap: balance;
+}
+.vt-navt.vt-in span { animation: vt-nav-in .5s var(--spring) both; }
+@keyframes vt-nav-in { from { opacity: 0; transform: translateY(-8px) scale(.96); } to { opacity: 1; transform: none; } }
+html[data-vt-motion="reduce"] .vt-navt.vt-in span { animation: none; }
+/* nút của cảnh (cũ) nằm trên tab bar */
+html.vt-ui-on .vt-bar { bottom: calc(var(--tab-h) + 10px); }
+html.vt-ui-on .vt-hint { bottom: calc(var(--tab-h) + 14px); }
+html.vt-ui-on #vt-land, html.vt-ui-on .vt-title { display: none; }

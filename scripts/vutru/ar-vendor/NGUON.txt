@@ -1,0 +1,1 @@
+Vendor three.js r170 (MIT, mrdoob): GLTFExporter, USDZExporter; fflate (MIT, 101arrowz). Chỉ dùng khi dựng AR bằng ar-build.js, không nạp vào trang.

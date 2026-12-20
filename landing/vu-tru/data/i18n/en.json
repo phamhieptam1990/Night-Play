@@ -1,0 +1,303 @@
+{
+  "_name": "English",
+  "app": {
+    "title": "Space Explorer"
+  },
+  "nav": {
+    "system": "Solar System",
+    "earth": "Earth",
+    "search": "Find",
+    "settings": "Settings",
+    "back": "Back",
+    "close": "Close",
+    "done": "Done",
+    "cancel": "Cancel",
+    "gyro": "Gyroscope"
+  },
+  "scene": {
+    "system": "Solar System",
+    "earth": "Earth",
+    "pano": "360°",
+    "country": "Country"
+  },
+  "group": {
+    "star": "The Sun",
+    "rocky": "Rocky planets",
+    "giant": "Giant planets",
+    "moon": "Moons",
+    "small": "Asteroids and dwarf planets"
+  },
+  "search": {
+    "title": "Choose a world",
+    "hint": "Tap to fly there",
+    "placeholder": "Search bodies or countries",
+    "empty": "No results",
+    "clear": "Clear text"
+  },
+  "card": {
+    "land": "Set foot here",
+    "landGiant": "Float in the clouds",
+    "landSun": "Hold at a safe distance",
+    "more": "Details",
+    "less": "Collapse",
+    "drag": "Drag to expand the card",
+    "diameter": "Diameter",
+    "gravity": "Gravity",
+    "day": "One day",
+    "temp": "Temperature",
+    "distSun": "Distance from the Sun",
+    "distParent": "Distance from {name}",
+    "mass": "Mass",
+    "year": "One year",
+    "orbit": "Orbital period",
+    "moons": "Moons",
+    "moonsNote": "as of {year}",
+    "atmo": "Atmosphere",
+    "noSurface": "Why is there no ground?",
+    "surfaceYes": "Has solid ground to stand on",
+    "facts": "Did you know",
+    "missions": "Key missions",
+    "sky": "The sky from here",
+    "source": "Data sources",
+    "tempRange": "Low {min} · high {max}",
+    "tempMin": "Lowest",
+    "tempMax": "Highest",
+    "summary": "Summary",
+    "stats": "Numbers",
+    "none": "none",
+    "times": "{n} times Earth",
+    "ofEarth": "{n} Earths"
+  },
+  "weight": {
+    "title": "Your weight here",
+    "label": "Your weight (kg)",
+    "result": "You would weigh about {kg} kg",
+    "hintEarth": "Enter your weight in kg on Earth",
+    "invalid": "Enter a number from 1 to 300",
+    "giant": "measured at the 1-bar pressure level",
+    "star": "measured at the visible surface"
+  },
+  "unit": {
+    "km": "km",
+    "mkm": "million km",
+    "bkm": "billion km",
+    "h": "hours",
+    "d": "Earth days",
+    "y": "Earth years",
+    "ms2": "m/s²",
+    "c": "°C",
+    "kg": "kg",
+    "x": "×",
+    "dS": "days",
+    "yS": "yr"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "theme": "Appearance",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeNote": "The space scene is always dark",
+    "fontSize": "Text size",
+    "fs1": "Small",
+    "fs2": "Medium",
+    "fs3": "Large",
+    "fs4": "Extra large",
+    "motion": "Reduce motion",
+    "quality": "Graphics quality",
+    "qAuto": "Auto",
+    "qLow": "Low",
+    "qMid": "Medium",
+    "qHigh": "High",
+    "qUltra": "Ultra",
+    "sound": "Sound",
+    "on": "On",
+    "off": "Off",
+    "themeAuto": "Auto",
+    "display": "Display",
+    "replay": "Replay opening",
+    "replayGo": "Play"
+  },
+  "a11y": {
+    "cardOpen": "Information card for {name}",
+    "dock": "Navigation bar",
+    "scene": "3D space scene",
+    "sheetDrag": "Drag to resize the card"
+  },
+  "ctry": {
+    "explore": "Explore countries",
+    "hint": "Tap a country to see its details",
+    "land": "Set foot here",
+    "soon": "360° photo coming soon",
+    "more": "Details",
+    "less": "Collapse",
+    "capital": "Capital",
+    "pop": "Population",
+    "popYear": "({year})",
+    "area": "Area",
+    "continent": "Continent",
+    "stats": "Facts",
+    "langs": "Languages",
+    "currency": "Currency",
+    "tz": "Time zone",
+    "localTime": "Local time",
+    "call": "Calling code",
+    "tld": "Domain",
+    "gdp": "GDP per capita",
+    "gdpEst": "{v} (est., {year})",
+    "gdpAt": "{v} ({year})",
+    "density": "Population density",
+    "densityV": "{n} people/km²",
+    "greeting": "Greeting",
+    "facts": "Fun facts",
+    "map": "Map",
+    "mapNote": "Capital and largest cities. Borders are illustrative only.",
+    "src": "Source: Wikipedia, CC BY-SA",
+    "srcData": "Data: Wikidata (CC0). Borders: Natural Earth (public domain). Boundaries are for educational illustration only and carry no political meaning.",
+    "native": "Native name",
+    "territory": "Territory",
+    "tzMore": "+{n} more time zones",
+    "noSummary": "No summary available for this country yet.",
+    "cities": "Major cities",
+    "panoCredit": "360° photo: {author} · {license}",
+    "close": "Close country info",
+    "sheet": "{name} information",
+    "flag": "Flag of {name}",
+    "search": {
+      "group": "Countries",
+      "featured": "Featured",
+      "featuredNote": "Type a name or pick a continent to see all {n} countries and territories",
+      "all": "All",
+      "empty": "No matching country",
+      "filter": "Filter by continent",
+      "landing": "Set foot here"
+    },
+    "cont": {
+      "AS": "Asia",
+      "EU": "Europe",
+      "AF": "Africa",
+      "NA": "North America",
+      "SA": "South America",
+      "OC": "Oceania"
+    },
+    "unit": {
+      "km2": "km²"
+    },
+    "seaEast": "East Sea"
+  },
+  "mly": {
+    "here": "Stand here",
+    "loading": "Looking for 360° photos…",
+    "land": "Landing…",
+    "none": "No 360° photo here yet",
+    "noneBody": "Nobody has captured a 360° photo here on Mapillary. Try a big city or a busy street.",
+    "nearest": "Go to the nearest photo",
+    "dist": "about {d} away",
+    "close": "Close",
+    "errNet": "Couldn't load the 360° photo. Check your connection and try again.",
+    "errToken": "The 360° photo service is unavailable right now.",
+    "errNb": "Couldn't find nearby photos, try again later.",
+    "earth": "Back to globe",
+    "walk": "Street walk 360° (Mapillary)",
+    "walkNote": "Stand on a real street, move with arrows",
+    "credit": "© {creator}, Mapillary, CC BY-SA",
+    "creditUnknown": "Contributor",
+    "captured": "Captured {date}",
+    "map": "Mini map",
+    "mapLocal": "Street",
+    "mapCountry": "Country",
+    "mapToggle": "Change map scale",
+    "hint": "Tap an arrow on the ground to move on",
+    "arrow": "Move on"
+  },
+  "pp": {
+    "title": "Space passport",
+    "cover": "SPACE PASSPORT",
+    "coverSub": "Explore the Universe",
+    "nameLabel": "Astronaut name",
+    "namePh": "Enter your name",
+    "unnamed": "Astronaut",
+    "bodies": "bodies",
+    "countries": "countries",
+    "conts": "continents",
+    "swipe": "Swipe to turn the page",
+    "pageSys": "Solar System",
+    "pagePlaces": "Destinations",
+    "pageBadges": "Badges",
+    "unvisited": "Not visited",
+    "go": "Go now",
+    "times": "×{n}",
+    "total": "{n} stamps",
+    "prev": "Previous page",
+    "next": "Next page",
+    "book": "Passport book",
+    "settingsRow": "Space passport",
+    "progress": "{a}/{b} bodies · {c}/{d} countries · {e}/{f} continents",
+    "emptyPlaces": "Walk a real street in 360° or stroll Ha Long Bay to collect stamps here.",
+    "mlyLabel": "Street walk",
+    "halong": "Ha Long Bay",
+    "newStamp": "New stamp",
+    "newBadge": "New badge",
+    "view": "View passport",
+    "viewShort": "View",
+    "earned": "Earned {date}",
+    "page": "Page {a}/{b}",
+    "streets": "360° street walks",
+    "events": "Phenomena",
+    "extra": "Elsewhere",
+    "badge": {
+      "first": [
+        "First astronaut",
+        "Collect your first stamp."
+      ],
+      "sun": [
+        "Close to the Sun",
+        "Get near the Sun."
+      ],
+      "moon": [
+        "Touch the Moon",
+        "Set foot on the Moon."
+      ],
+      "mars": [
+        "Martian citizen",
+        "Set foot on Mars."
+      ],
+      "planets": [
+        "All 8 planets",
+        "Visit all 8 planets."
+      ],
+      "giants": [
+        "Cloud diver",
+        "Visit the 4 giant planets."
+      ],
+      "cosmos": [
+        "Cosmos master",
+        "Stamps for all 17 bodies."
+      ],
+      "home": [
+        "Home",
+        "Set foot in Viet Nam."
+      ],
+      "citizen": [
+        "World citizen",
+        "Set foot in 10 countries."
+      ],
+      "continents": [
+        "Five continents",
+        "Stamps on all 6 continents."
+      ],
+      "walker": [
+        "Street walker",
+        "Walk through 10 Mapillary spots."
+      ],
+      "halong": [
+        "Ha Long captain",
+        "Walk in Ha Long Bay."
+      ],
+      "hunter": [
+        "Phenomenon hunter",
+        "See 3 special phenomena."
+      ]
+    }
+  }
+}

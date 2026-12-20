@@ -1,0 +1,44 @@
+/* Đổi bố cục theo màn: cỡ chữ lớn (lưới 2 cột → 1 cột, không nén), ngang điện thoại, máy tính. Card bên phải không có nấc kéo. */
+html[data-vt-fs="3"] .vt-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html[data-vt-fs="4"] .vt-tiles { grid-template-columns: 1fr; }
+html[data-vt-fs="3"] .vt-tv, html[data-vt-fs="4"] .vt-tv { font-size: 1.294rem; }
+html[data-vt-fs="3"] .vt-row, html[data-vt-fs="4"] .vt-row { flex-direction: column; align-items: flex-start; gap: 2px; }
+html[data-vt-fs="3"] .vt-row dt, html[data-vt-fs="4"] .vt-row dt { max-width: 100%; }
+html[data-vt-fs="3"] .vt-row dd, html[data-vt-fs="4"] .vt-row dd { text-align: left; }
+html[data-vt-fs="3"] .vt-card-act .vt-b, html[data-vt-fs="4"] .vt-card-act .vt-b { flex-basis: 100%; }
+html[data-vt-fs="3"] .vt-w-row, html[data-vt-fs="4"] .vt-w-row { flex-direction: column; align-items: stretch; }
+html[data-vt-fs="3"] .vt-w-in, html[data-vt-fs="4"] .vt-w-in { width: 100%; text-align: left; }
+html[data-vt-fs="3"] .vt-seg, html[data-vt-fs="4"] .vt-seg { grid-auto-flow: row; grid-auto-columns: auto; }
+@media (max-width: 340px) { .vt-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* cột bên phải (ngang điện thoại + máy tính) */
+@media (orientation: landscape) and (max-height: 500px), (min-width: 900px) and (min-height: 501px) {
+  .vt-card { --sh-r: 26px; --sh-in: 0px; left: auto; right: 12px; top: 12px; bottom: 12px; height: auto; width: min(46vw, 400px); border-radius: 26px; border-bottom: .5px solid var(--separator); }
+  .vt-card-body { padding-top: 18px; }
+  .vt-grip, .vt-more-btn { display: none; }
+  .vt-card:not([data-detent="2"]) .vt-sum { display: block; overflow: visible; }
+  .vt-card { --vt-nav-h: 44px; }
+  .vt-card-nav { height: 44px; padding-top: 11px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .vt-dock { left: 12px; right: auto; bottom: 8px; width: min(440px, calc(100% - 24px)); border: .5px solid var(--separator); border-radius: 24px; padding: 0 4px; }
+  html[data-vt-card="1"] .vt-dock { width: calc(100% - min(46vw, 400px) - 36px); }
+  html.vt-ui-on .vt-bar { bottom: 70px; }
+  .vt-navt { left: 78px; right: 78px; }
+  html[data-vt-card="1"] .vt-navt { right: calc(min(46vw, 400px) + 24px); }
+  .vt-scrim { align-items: center; }
+  .vt-sheet { height: min(92dvh, 100%); border-radius: 14px; }
+  .vt-sgrab { display: none; }
+}
+@media (min-width: 900px) and (min-height: 501px) {
+  .vt-dock { left: 50%; right: auto; width: 440px; margin-left: -220px; bottom: 16px; border: .5px solid var(--separator); border-radius: 26px; padding: 0 6px; transition: margin-left .5s var(--spring), left .5s var(--spring); }
+  html[data-vt-card="1"] .vt-dock { left: 16px; margin-left: 0; }
+  html[data-vt-card="1"] .vt-navt { right: 456px; }
+  html.vt-ui-on .vt-bar { bottom: 90px; }
+  .vt-scrim { align-items: center; }
+  .vt-sheet { height: min(calc(100dvh - 40px), 760px); border-radius: 14px; }
+  .vt-sgrab { display: none; }
+}
+/* fs lớn: hàng liên kết xếp nhãn trên, giá trị dưới */
+html[data-vt-fs="3"] .vt-cell:has(.vt-cell-v), html[data-vt-fs="4"] .vt-cell:has(.vt-cell-v) { display: grid; grid-template-columns: 1fr auto; row-gap: 2px; }
+html[data-vt-fs="3"] .vt-cell-v, html[data-vt-fs="4"] .vt-cell-v { grid-column: 1; grid-row: 2; margin: 0; text-align: left; }
+html[data-vt-fs="3"] .vt-cell > .vt-ic, html[data-vt-fs="4"] .vt-cell > .vt-ic { grid-column: 2; grid-row: 1 / span 2; }

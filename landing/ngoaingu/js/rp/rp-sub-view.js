@@ -1,6 +1,6 @@
 /* Phần DOM của phụ đề karaoke (rp-sub.js). Chỉ đổi lớp CSS (opacity/transform ở rp-sub.css), đọc kích thước một lần mỗi trang, không đọc-ghi xen kẽ.
    createView(el): trang câu AI đang đọc. createLive(el, tok): chữ người học đang nói (mờ nghiêng + con trỏ, chốt từ khi có kết quả cuối). */
-import { enabled, needs, get } from "./rp-vi-sub.js";
+import { enabled, needs, get, target } from "./rp-vi-sub.js";
 const mk = (tag, cls, txt) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -92,7 +92,8 @@ export function createView(el) {
       vt = text;
       if (!pg || !enabled() || !needs(text)) return;
       pg.appendChild((vs = mk("span", "rps-vi")));
-      vs.setAttribute("lang", "vi");
+      const dst = target();
+      vs.setAttribute("lang", dst);
       fill();
     },
     /* i = chỉ số từ trong cả câu: < i đã đọc, = i đang đọc, > i chưa đọc. Chỉ đổi lớp những từ đổi trạng thái. */

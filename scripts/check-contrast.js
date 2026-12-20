@@ -53,6 +53,14 @@ function measure() {
     { const dt = el.closest("details:not([open])"); if (dt && !el.closest("summary")) continue; }   /* nội dung <details> đóng: có khung nhưng không vẽ */
     if (el.closest("svg")) continue;
     if (r.bottom < 0 || r.top > innerHeight || r.right <= 0 || r.left >= innerWidth) continue;   // ngoài khung nhìn: cuộn/--click để đo phần khác
+    { // chữ đã cuộn ra ngoài khung cuộn/cắt của tổ tiên (overflow ≠ visible): không hiện thật, không đo
+      const mx = r.left + r.width / 2, my = r.top + r.height / 2; let hid = false;
+      for (let a = el.parentElement; a && a !== document.body && !hid; a = a.parentElement) {
+        const o = getComputedStyle(a); if (o.overflowX === "visible" && o.overflowY === "visible") continue;
+        const q = a.getBoundingClientRect(); if (mx < q.left || mx > q.right || my < q.top || my > q.bottom) hid = true;
+      }
+      if (hid) continue;
+    }
     { // bị lớp phủ (sheet/modal/scrim) che: không đo chữ nằm phía sau
       const cx = Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), cy = Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2));
       const top = document.elementFromPoint(cx, cy);

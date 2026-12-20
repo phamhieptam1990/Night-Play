@@ -4,6 +4,7 @@ Disallow: /admin/
 Disallow: /api/
 
 Sitemap: https://nightplay.vn/sitemap.xml
+Sitemap: https://nightplay.vn/vu-tru/sitemap.xml
 
 # Bot tìm kiếm / trợ lý AI trả lời có dẫn nguồn: CHO PHÉP để người dùng tìm thấy site khi hỏi ChatGPT, Perplexity, Claude...
 User-agent: OAI-SearchBot

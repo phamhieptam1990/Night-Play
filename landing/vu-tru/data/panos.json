@@ -1,0 +1,1022 @@
+{
+ "note": "Metadata xác minh từ Wikimedia Commons API. Ảnh `local:true` đã tải về img/pano/ (file 4096x2048, fileM 2048x1024; sau sẽ chuyển R2). `orig` = URL gốc. `sim` = nước/địa danh dựng mô phỏng.",
+ "landing": [
+  "VNM",
+  "JPN",
+  "KOR",
+  "CHN",
+  "IND",
+  "FRA",
+  "ITA",
+  "GBR",
+  "DEU",
+  "ESP",
+  "ZAF",
+  "USA",
+  "CAN",
+  "BRA",
+  "ISL",
+  "NOR",
+  "MEX",
+  "THA",
+  "EGY",
+  "KEN",
+  "AUS",
+  "NZL",
+  "PER"
+ ],
+ "noPano": [],
+ "byCountry": {
+  "VNM": [
+   {
+    "title": "Mapillary (692877559372443, Yh9tzqFokRmQsaAUdPGJT0) (bemaps hn kien) 2023-09-19 11H03M48S014.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mapillary_(692877559372443,_Yh9tzqFokRmQsaAUdPGJT0)_(bemaps_hn_kien)_2023-09-19_11H03M48S014.jpg",
+    "file": "img/pano/VNM-1.webp",
+    "fileM": "img/pano/VNM-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Mapillary_%28692877559372443%2C_Yh9tzqFokRmQsaAUdPGJT0%29_%28bemaps_hn_kien%29_2023-09-19_11H03M48S014.jpg",
+    "w": 4096,
+    "h": 2048,
+    "author": "bemaps_hn_kien",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "bemaps_hn_kien / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Phố quanh Hồ Hoàn Kiếm, Hà Nội",
+     "en": "Streets by Hoan Kiem Lake, Hanoi"
+    },
+    "desc": "Photo from Mapillary",
+    "lat": 21.028864,
+    "lon": 105.853844,
+    "date": "Taken on 19 September 2023, 11:03:48",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Mapillary (299941015694938, o8RhGkIP3LW9aMqBTYdnV0) (bemaps 1pd) 2023-06-01 08H08M06S232.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mapillary_(299941015694938,_o8RhGkIP3LW9aMqBTYdnV0)_(bemaps_1pd)_2023-06-01_08H08M06S232.jpg",
+    "file": "img/pano/VNM-2.webp",
+    "fileM": "img/pano/VNM-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/4/47/Mapillary_%28299941015694938%2C_o8RhGkIP3LW9aMqBTYdnV0%29_%28bemaps_1pd%29_2023-06-01_08H08M06S232.jpg",
+    "w": 4096,
+    "h": 2048,
+    "author": "bemaps_1pd",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "bemaps_1pd / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Đường phố Quận 1, TP. Hồ Chí Minh",
+     "en": "Streets of District 1, Ho Chi Minh City"
+    },
+    "desc": "Photo from Mapillary",
+    "lat": 10.780475,
+    "lon": 106.707089,
+    "date": "Taken on 1 June 2023, 08:08:06",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Mekong Delta 2024 360.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mekong_Delta_2024_360.jpg",
+    "file": "img/pano/VNM-3.webp",
+    "fileM": "img/pano/VNM-3-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/3/37/Mekong_Delta_2024_360.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Omar David Sandoval Sida",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Omar David Sandoval Sida / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Đồng bằng sông Cửu Long",
+     "en": "Mekong Delta"
+    },
+    "desc": "360 photo from Mekong Delta 2024",
+    "lat": 10.32505,
+    "lon": 106.368886,
+    "date": "2024-04-22 13:46:00",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "THA": [
+   {
+    "title": "Mapillary (JIgtm4r7flTEpoxc28sjDG) (mapconcierge) 2024-12-18 02H04M35S025.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mapillary_(JIgtm4r7flTEpoxc28sjDG)_(mapconcierge)_2024-12-18_02H04M35S025.jpg",
+    "file": "img/pano/THA-1.webp",
+    "fileM": "img/pano/THA-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Mapillary_%28JIgtm4r7flTEpoxc28sjDG%29_%28mapconcierge%29_2024-12-18_02H04M35S025.jpg",
+    "w": 7680,
+    "h": 3840,
+    "author": "mapconcierge",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "mapconcierge / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Đường phố Bangkok",
+     "en": "A Bangkok street"
+    },
+    "desc": "Photo from Mapillary",
+    "lat": 13.751999,
+    "lon": 100.507917,
+    "date": "Taken on 18 December 2024, 02:04:35",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "EGY": [
+   {
+    "title": "Photo from Mapillary 2025-11-20 (1628587201849939).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Photo_from_Mapillary_2025-11-20_(1628587201849939).jpg",
+    "file": "img/pano/EGY-1.webp",
+    "fileM": "img/pano/EGY-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Photo_from_Mapillary_2025-11-20_%281628587201849939%29.jpg",
+    "w": 7680,
+    "h": 3840,
+    "author": "asturksever",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "asturksever / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Đỉnh núi Sinai (Gebel Musa)",
+     "en": "Summit of Mount Sinai (Jabal Musa)"
+    },
+    "desc": "Photo from Mapillary",
+    "lat": 28.540739,
+    "lon": 33.981077,
+    "date": "2025-11-20",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "KEN": [
+   {
+    "title": "Novotel Nairobi Westlands lobby photosphere.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Novotel_Nairobi_Westlands_lobby_photosphere.jpg",
+    "file": "img/pano/KEN-1.webp",
+    "fileM": "img/pano/KEN-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Novotel_Nairobi_Westlands_lobby_photosphere.jpg",
+    "w": 8704,
+    "h": 4352,
+    "author": "Sdkb",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Sdkb / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Nairobi (sảnh khách sạn Westlands)",
+     "en": "Nairobi (Westlands hotel lobby)"
+    },
+    "desc": "Novotel Nairobi Westlands lobby photosphere",
+    "lat": -1.257456,
+    "lon": 36.800711,
+    "date": "2025-08-10 07:43:14",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "AUS": [
+   {
+    "title": "Kosciuszko National Park (52035335988).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kosciuszko_National_Park_(52035335988).jpg",
+    "file": "img/pano/AUS-1.webp",
+    "fileM": "img/pano/AUS-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Kosciuszko_National_Park_%2852035335988%29.jpg",
+    "w": 8704,
+    "h": 4352,
+    "author": "Steve Bittinger from Canberra, Australia",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "Steve Bittinger from Canberra, Australia / Wikimedia Commons / CC BY 2.0",
+    "name": {
+     "vi": "Đỉnh núi Morgan, Vườn quốc gia Kosciuszko",
+     "en": "Mount Morgan, Kosciuszko National Park"
+    },
+    "desc": "360-degree view from the top of Mount Morgan These photos are from a four-day bushwalk, the first two days to visit Murderers Cave (near Blue Waterholes) and the third-fourth days to visit Oldfields Hut and Mount Morgan. All of these areas ",
+    "lat": -35.736628,
+    "lon": 148.782002,
+    "date": "Taken on 22 April 2022, 14:10",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "360° aerial panorama from Rocky Hill.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:360%C2%B0_aerial_panorama_from_Rocky_Hill.jpg",
+    "file": "img/pano/AUS-2.webp",
+    "fileM": "img/pano/AUS-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/c/cc/360%C2%B0_aerial_panorama_from_Rocky_Hill.jpg",
+    "w": 12000,
+    "h": 6000,
+    "author": "Bidgee",
+    "license": "CC BY-SA 3.0 au",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/au/deed.en",
+    "credit": "Bidgee / Wikimedia Commons / CC BY-SA 3.0 au",
+    "name": {
+     "vi": "Wagga Wagga nhìn từ trên cao",
+     "en": "Wagga Wagga from above"
+    },
+    "desc": "360° aerial panorama from Rocky Hill.",
+    "lat": -35.130592,
+    "lon": 147.382222,
+    "date": "2021-07-22 14:09:06",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "NZL": [
+   {
+    "title": "Mapillary (ZJMx16tnGzKpVaSTewDmdL) (ralley) 2021-12-18 06H48M17S000.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mapillary_(ZJMx16tnGzKpVaSTewDmdL)_(ralley)_2021-12-18_06H48M17S000.jpg",
+    "file": "img/pano/NZL-1.webp",
+    "fileM": "img/pano/NZL-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Mapillary_%28ZJMx16tnGzKpVaSTewDmdL%29_%28ralley%29_2021-12-18_06H48M17S000.jpg",
+    "w": 5760,
+    "h": 2880,
+    "author": "ralley",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "ralley / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Đường phố trung tâm Auckland",
+     "en": "Central Auckland"
+    },
+    "desc": "Photo from Mapillary",
+    "lat": -36.859147,
+    "lon": 174.749149,
+    "date": "Taken on 18 December 2021, 06:48:17",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "PER": [
+   {
+    "title": "Plaza de armas del Cusco, vista 360.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Plaza_de_armas_del_Cusco,_vista_360.jpg",
+    "file": "img/pano/PER-1.webp",
+    "fileM": "img/pano/PER-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/3/30/Plaza_de_armas_del_Cusco%2C_vista_360.jpg",
+    "w": 5660,
+    "h": 2830,
+    "author": "Johnattan Rupire",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Johnattan Rupire / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Quảng trường Armas, Cusco",
+     "en": "Plaza de Armas, Cusco"
+    },
+    "desc": "Foto 360 en la plaza de armas del Cusco",
+    "lat": -13.51604,
+    "lon": -71.978438,
+    "date": "2017-08-28 17:21:37",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Explanada Mateo Salado desde el ingreso Piramide A o Templo Mayor.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Explanada_Mateo_Salado_desde_el_ingreso_Piramide_A_o_Templo_Mayor.jpg",
+    "file": "img/pano/PER-2.webp",
+    "fileM": "img/pano/PER-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Explanada_Mateo_Salado_desde_el_ingreso_Piramide_A_o_Templo_Mayor.jpg",
+    "w": 13000,
+    "h": 6500,
+    "author": "Yachaqruna",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Yachaqruna / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Di tích Mateo Salado, Lima",
+     "en": "Mateo Salado archaeological complex, Lima"
+    },
+    "desc": "This is a photo of a monument in Peru, identified by ID",
+    "lat": -12.066955,
+    "lon": -77.06399,
+    "date": "2017-09-27",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "JPN": [
+   {
+    "title": "Panorámica 360 - Buda del Templo de Kamakura.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_360_-_Buda_del_Templo_de_Kamakura.jpg",
+    "file": "img/pano/JPN-1.webp",
+    "fileM": "img/pano/JPN-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Panor%C3%A1mica_360_-_Buda_del_Templo_de_Kamakura.jpg",
+    "w": 15520,
+    "h": 7760,
+    "author": "ProtoplasmaKid",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "credit": "ProtoplasmaKid / Wikimedia Commons / CC BY 4.0",
+    "name": {
+     "vi": "Đại Phật Kamakura",
+     "en": "Great Buddha of Kamakura"
+    },
+    "desc": "A 360° spherical, floor-level panorama of the Buddha Plaza at Kamakura Temple.",
+    "lat": 35.316211,
+    "lon": 139.535228,
+    "date": "2026-09-03 22:03:16",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Fukuoka-shi Nakoku, House A 360-degree.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Fukuoka-shi_Nakoku,_House_A_360-degree.jpg",
+    "file": "img/pano/JPN-2.webp",
+    "fileM": "img/pano/JPN-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Fukuoka-shi_Nakoku%2C_House_A_360-degree.jpg",
+    "w": 11968,
+    "h": 5984,
+    "author": "AsPJT",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "credit": "AsPJT / Wikimedia Commons / CC0",
+    "name": {
+     "vi": "Công viên lịch sử Nakoku, Fukuoka",
+     "en": "Nakoku Hill Historical Park, Fukuoka"
+    },
+    "desc": "奴国の丘歴史公園 覆屋A",
+    "lat": 33.538107,
+    "lon": 130.450621,
+    "date": "2025-03-01 15:39:57",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "KOR": [
+   {
+    "title": "Saemangeum evacuation panorama (2023).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Saemangeum_evacuation_panorama_(2023).jpg",
+    "file": "img/pano/KOR-1.webp",
+    "fileM": "img/pano/KOR-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Saemangeum_evacuation_panorama_%282023%29.jpg",
+    "w": 8704,
+    "h": 4352,
+    "author": "Wvdp",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "credit": "Wvdp / Wikimedia Commons / CC0",
+    "name": {
+     "vi": "Bãi đất Saemangeum (Jamboree Scout Thế giới)",
+     "en": "Saemangeum (World Scout Jamboree site)"
+    },
+    "desc": "360° panorama of the evacuation field at the 25th World Scout Jamboree campsite in Saemangeum, South Korea, 8 August 2023. Participants are being evacuated because of an approaching typhoon; green plastic pallets are scattered across the dr",
+    "lat": 35.733922,
+    "lon": 126.603894,
+    "date": "2023-08-08",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "CHN": [
+   {
+    "title": "山东大学趵突泉校区全景图.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%E5%B1%B1%E4%B8%9C%E5%A4%A7%E5%AD%A6%E8%B6%B5%E7%AA%81%E6%B3%89%E6%A0%A1%E5%8C%BA%E5%85%A8%E6%99%AF%E5%9B%BE.jpg",
+    "file": "img/pano/CHN-1.webp",
+    "fileM": "img/pano/CHN-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/2/24/%E5%B1%B1%E4%B8%9C%E5%A4%A7%E5%AD%A6%E8%B6%B5%E7%AA%81%E6%B3%89%E6%A0%A1%E5%8C%BA%E5%85%A8%E6%99%AF%E5%9B%BE.jpg",
+    "w": 4096,
+    "h": 2048,
+    "author": "SunRuikang",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "SunRuikang / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Khuôn viên Đại học Sơn Đông, Tế Nam",
+     "en": "Shandong University campus, Jinan"
+    },
+    "desc": "​山东大学趵突泉校区全景照片，使用DJI Spark无人机拍摄于2022年3月。",
+    "lat": 36.651,
+    "lon": 117.013,
+    "date": "2022-03-27",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "IND": [
+   {
+    "title": "Aerial view of Hyderabad around Malkam cheruvu (360 panorama).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Hyderabad_around_Malkam_cheruvu_(360_panorama).jpg",
+    "file": "img/pano/IND-1.webp",
+    "fileM": "img/pano/IND-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/5/55/Aerial_view_of_Hyderabad_around_Malkam_cheruvu_%28360_panorama%29.jpg",
+    "w": 12000,
+    "h": 6000,
+    "author": "iMahesh",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "iMahesh / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Hyderabad nhìn từ trên cao",
+     "en": "Hyderabad from above"
+    },
+    "desc": "Aerial view of Hyderabad around Malkam cheruvu with 360 Photo sphere. It can be viewed here",
+    "lat": 17.416563,
+    "lon": 78.386302,
+    "date": "2026-09-06 10:34:48",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "International School Taiyabpur Sujatganj.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:International_School_Taiyabpur_Sujatganj.jpg",
+    "file": "img/pano/IND-2.webp",
+    "fileM": "img/pano/IND-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/d/db/International_School_Taiyabpur_Sujatganj.jpg",
+    "w": 8704,
+    "h": 4352,
+    "author": "IShivkumarverma",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "IShivkumarverma / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Trường Quốc tế Taiyabpur, Uttar Pradesh",
+     "en": "International School Taiyabpur, Uttar Pradesh"
+    },
+    "desc": "International School Taiyabpur Sujatganj 360 view",
+    "lat": 27.823214,
+    "lon": 78.595364,
+    "date": "4 June 2021 (according to Exif data)",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "FRA": [
+   {
+    "title": "Louvre panosphere 20200303.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Louvre_panosphere_20200303.jpg",
+    "file": "img/pano/FRA-1.webp",
+    "fileM": "img/pano/FRA-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Louvre_panosphere_20200303.jpg",
+    "w": 12864,
+    "h": 6432,
+    "author": "Daniel Kraft",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "Daniel Kraft / Wikimedia Commons / CC BY-SA 3.0",
+    "name": {
+     "vi": "Bảo tàng Louvre",
+     "en": "Louvre Museum"
+    },
+    "desc": "Spherical panorama in equirectangular projection of the Louvre's Cour Napoléon (with the pyramid) and the small triumphal arc leading to Tuileries gardens on the other side.",
+    "lat": 48.861689,
+    "lon": 2.333418,
+    "date": "2020-03-03 07:58:42",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Square du Vert-Galant panosphere.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Square_du_Vert-Galant_panosphere.jpg",
+    "file": "img/pano/FRA-2.webp",
+    "fileM": "img/pano/FRA-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/4/49/Square_du_Vert-Galant_panosphere.jpg",
+    "w": 12842,
+    "h": 6421,
+    "author": "Daniel Kraft",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "Daniel Kraft / Wikimedia Commons / CC BY-SA 3.0",
+    "name": {
+     "vi": "Công viên Vert-Galant, Paris",
+     "en": "Square du Vert-Galant, Paris"
+    },
+    "desc": "Spherical panorama in equirectangular projection from Square du Vert-Galant in Paris. The image was taken in the morning, shortly after sunrise and before the sun became visible at the location.",
+    "lat": 48.857503,
+    "lon": 2.339925,
+    "date": "2020-03-03 08:17:26",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "ITA": [
+   {
+    "title": "Cagliari, Italy.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cagliari,_Italy.jpg",
+    "file": "img/pano/ITA-1.webp",
+    "fileM": "img/pano/ITA-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/7/75/Cagliari%2C_Italy.jpg",
+    "w": 12000,
+    "h": 6000,
+    "author": "Bella MIao",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Bella MIao / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Bãi biển Poetto, Cagliari",
+     "en": "Poetto Beach, Cagliari"
+    },
+    "desc": "Poetto, Cagliari, Italy",
+    "lat": 39.228173,
+    "lon": 9.217189,
+    "date": "Taken on 3 February 2024, 08:58:30",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Cittadella Monferrato (360).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cittadella_Monferrato_(360).jpg",
+    "file": "img/pano/ITA-2.webp",
+    "fileM": "img/pano/ITA-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Cittadella_Monferrato_%28360%29.jpg",
+    "w": 7680,
+    "h": 3840,
+    "author": "Ivan Ruggiero",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Ivan Ruggiero / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Thành Casale Monferrato",
+     "en": "Casale Monferrato Citadel"
+    },
+    "desc": "Foto 360 nella Cittadella di Casale Monferrato",
+    "lat": 45.127719,
+    "lon": 8.457175,
+    "date": "Taken on 25 September 2026, 16:09:16",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "GBR": [
+   {
+    "title": "Bexhill 100 2023, Polegrove, Bexhill (360 aerial panorama).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bexhill_100_2023,_Polegrove,_Bexhill_(360_aerial_panorama).jpg",
+    "file": "img/pano/GBR-1.webp",
+    "fileM": "img/pano/GBR-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Bexhill_100_2023%2C_Polegrove%2C_Bexhill_%28360_aerial_panorama%29.jpg",
+    "w": 10240,
+    "h": 5120,
+    "author": "Alexis Markwick",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Alexis Markwick / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Bexhill-on-Sea, Đông Sussex",
+     "en": "Bexhill-on-Sea, East Sussex"
+    },
+    "desc": "Panoramic aerial overview of the annual Bexhill 100 Classic and Custom Car Show on August Bank Holiday Monday 2023.",
+    "lat": 50.837885,
+    "lon": 0.461072,
+    "date": "2023-08-28 10:42:33",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Broad Oak Park, Bexhill (360 aerial panorama).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Broad_Oak_Park,_Bexhill_(360_aerial_panorama).jpg",
+    "file": "img/pano/GBR-2.webp",
+    "fileM": "img/pano/GBR-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Broad_Oak_Park%2C_Bexhill_%28360_aerial_panorama%29.jpg",
+    "w": 10240,
+    "h": 5120,
+    "author": "Alexis Markwick",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "credit": "Alexis Markwick / Wikimedia Commons / CC BY 4.0",
+    "name": {
+     "vi": "Công viên Broad Oak, Bexhill",
+     "en": "Broad Oak Park, Bexhill"
+    },
+    "desc": "Panoramic views of the park's meadows and woodland.",
+    "lat": 50.849229,
+    "lon": 0.443017,
+    "date": "2025-05-01 15:13:16",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "DEU": [
+   {
+    "title": "360° Burgruine Reußenstein.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:360%C2%B0_Burgruine_Reu%C3%9Fenstein.jpg",
+    "file": "img/pano/DEU-1.webp",
+    "fileM": "img/pano/DEU-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/6/62/360%C2%B0_Burgruine_Reu%C3%9Fenstein.jpg",
+    "w": 14142,
+    "h": 7071,
+    "author": "Pascal Dihé",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Pascal Dihé / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Tàn tích lâu đài Reußenstein",
+     "en": "Reußenstein Castle ruins"
+    },
+    "desc": "360° Aufnahme der Burgruine Reußenstein",
+    "lat": 48.561181,
+    "lon": 9.565437,
+    "date": "2019-09-10 14:46:57",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Landau Stadt Panorama.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Landau_Stadt_Panorama.jpg",
+    "file": "img/pano/DEU-2.webp",
+    "fileM": "img/pano/DEU-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/5/54/Landau_Stadt_Panorama.jpg",
+    "w": 13480,
+    "h": 6740,
+    "author": "SimonWaldherr",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "SimonWaldherr / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Thị trấn Landau, Bayern",
+     "en": "Landau an der Isar, Bavaria"
+    },
+    "desc": "a 360° panorama photo of Landau, a town in Bavaria",
+    "lat": 48.666762,
+    "lon": 12.698479,
+    "date": "2017-08-13 20:18:24",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "ESP": [
+   {
+    "title": "Petroglifo Ombreiro y vistas de Lugo.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Petroglifo_Ombreiro_y_vistas_de_Lugo.jpg",
+    "file": "img/pano/ESP-1.webp",
+    "fileM": "img/pano/ESP-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Petroglifo_Ombreiro_y_vistas_de_Lugo.jpg",
+    "w": 8704,
+    "h": 4352,
+    "author": "Rodrigo Rega",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Rodrigo Rega / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Đá khắc Ombreiro, Lugo",
+     "en": "Ombreiro petroglyph, Lugo"
+    },
+    "desc": "Foto esfera realizada desde lo alto de una roca en la parroquia de Ombreiro (Lugo). Se puede ver un petroglifo de un círculo atravesado por una línea con dos cabezas de flecha en los extremos apuntando aproximadamente al norte y al sur.",
+    "lat": 43.024675,
+    "lon": -7.639575,
+    "date": "2022-04-29 18:41:38",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Altar de Adai 360.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Altar_de_Adai_360.jpg",
+    "file": "img/pano/ESP-2.webp",
+    "fileM": "img/pano/ESP-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/7/74/Altar_de_Adai_360.jpg",
+    "w": 8704,
+    "h": 4352,
+    "author": "Rodrigo Rega",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Rodrigo Rega / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Tế đàn Adai, Pena Fita",
+     "en": "Altar de Adai, Pena Fita"
+    },
+    "desc": "Altar de Adai en el complejo arqueológico de Pena Fita",
+    "lat": 43.021914,
+    "lon": -7.617658,
+    "date": "2022-03-29 19:42:50",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "ZAF": [
+   {
+    "title": "Wikimania 2018 scouting trip - 360 degrees cable car.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Wikimania_2018_scouting_trip_-_360_degrees_cable_car.jpg",
+    "file": "img/pano/ZAF-1.webp",
+    "fileM": "img/pano/ZAF-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Wikimania_2018_scouting_trip_-_360_degrees_cable_car.jpg",
+    "w": 5376,
+    "h": 2688,
+    "author": "Discott",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Discott / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Cáp treo Núi Bàn, Cape Town",
+     "en": "Table Mountain cable car, Cape Town"
+    },
+    "desc": "A view from the Table Mountain cable car. Scouting trip in 2017 to various locations in Cape Town with Ellie Young in preparation for Wikimania 2018.",
+    "lat": null,
+    "lon": null,
+    "date": "2017-05-20 12:00:26",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Fynbos 18 months after fire - 360 degree photo.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Fynbos_18_months_after_fire_-_360_degree_photo.jpg",
+    "file": "img/pano/ZAF-2.webp",
+    "fileM": "img/pano/ZAF-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Fynbos_18_months_after_fire_-_360_degree_photo.jpg",
+    "w": 5376,
+    "h": 2688,
+    "author": "Discott",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Discott / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Rừng cây bụi fynbos, Groot Winterhoek",
+     "en": "Fynbos, Groot Winterhoek"
+    },
+    "desc": "A 360 degree photograph of fynbos in the Groot Winterhoek region of the Western Cape about 18 months after a fire. New plants can be seen in various stages of growth following the fire. The infertile white soil that fynbos tends to grow in ",
+    "lat": -32.931594,
+    "lon": 19.102067,
+    "date": "2017-04-16 12:35:20",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "USA": [
+   {
+    "title": "360 Siebenthaler Fen Boardwalk.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:360_Siebenthaler_Fen_Boardwalk.jpg",
+    "file": "img/pano/USA-1.webp",
+    "fileM": "img/pano/USA-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/a/a7/360_Siebenthaler_Fen_Boardwalk.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "loganrickert",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "loganrickert / Wikimedia Commons / CC BY 2.0",
+    "name": {
+     "vi": "Đường gỗ đầm lầy Siebenthaler, Ohio",
+     "en": "Siebenthaler Fen Boardwalk, Ohio"
+    },
+    "desc": "360 Degree photo of Siebenthaler Fen Boardwalk in Beavercreek, Ohio.",
+    "lat": 39.738691,
+    "lon": -84.012322,
+    "date": "2021-06-08 17:21:30",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Towson Square 2017-11-27 spherical shot.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Towson_Square_2017-11-27_spherical_shot.jpg",
+    "file": "img/pano/USA-2.webp",
+    "fileM": "img/pano/USA-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/5/55/Towson_Square_2017-11-27_spherical_shot.jpg",
+    "w": 8704,
+    "h": 4352,
+    "author": "theinstantmatrix",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "credit": "theinstantmatrix / Wikimedia Commons / CC0",
+    "name": {
+     "vi": "Quảng trường Towson, Maryland",
+     "en": "Towson Square, Maryland"
+    },
+    "desc": "Spherical photo of the Towson Square as of late November 2017. This photo depicts finished buildings such as Cinemark, Nando's Peri Peri, Menchie's Frozen Yogurt, On The Border, and so on.",
+    "lat": 39.401414,
+    "lon": -76.599866,
+    "date": "2017-11-27 14:51:13",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "CAN": [
+   {
+    "title": "360 photo between Horseshoe and American Falls Niagara Falls Canada 2025-09-06 19-12-46 1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:360_photo_between_Horseshoe_and_American_Falls_Niagara_Falls_Canada_2025-09-06_19-12-46_1.jpg",
+    "file": "img/pano/CAN-1.webp",
+    "fileM": "img/pano/CAN-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/e/e9/360_photo_between_Horseshoe_and_American_Falls_Niagara_Falls_Canada_2025-09-06_19-12-46_1.jpg",
+    "w": 5760,
+    "h": 2880,
+    "author": "G. Edward Johnson",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "credit": "G. Edward Johnson / Wikimedia Commons / CC BY 4.0",
+    "name": {
+     "vi": "Thác Niagara (Horseshoe Falls)",
+     "en": "Niagara Falls (Horseshoe Falls)"
+    },
+    "desc": "A 360 degree photo of the top of Horseshoe Falls. From Table Rock, Niagara Falls, Canada.",
+    "lat": 43.079599,
+    "lon": -79.078247,
+    "date": "Taken on 6 September 2025, 19:12:46",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "BRA": [
+   {
+    "title": "Cataratas do Iguaçu - Panorama 360.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cataratas_do_Igua%C3%A7u_-_Panorama_360.jpg",
+    "file": "img/pano/BRA-1.webp",
+    "fileM": "img/pano/BRA-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Cataratas_do_Igua%C3%A7u_-_Panorama_360.jpg",
+    "w": 7168,
+    "h": 3584,
+    "author": "Ricardo de Sampaio Dagnino",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Ricardo de Sampaio Dagnino / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Thác Iguaçu",
+     "en": "Iguazu Falls"
+    },
+    "desc": "Panorama 360° das Cataratas do Iguaçu, Paraná.",
+    "lat": -25.690976,
+    "lon": -54.437038,
+    "date": "2016-10-19 12:19:00",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Memorial da América Latina Panorama 360.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Memorial_da_Am%C3%A9rica_Latina_Panorama_360.jpg",
+    "file": "img/pano/BRA-2.webp",
+    "fileM": "img/pano/BRA-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/5/57/Memorial_da_Am%C3%A9rica_Latina_Panorama_360.jpg",
+    "w": 7168,
+    "h": 3584,
+    "author": "Ricardo Dagnino",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Ricardo Dagnino / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Đài tưởng niệm Mỹ Latinh, São Paulo",
+     "en": "Latin America Memorial, São Paulo"
+    },
+    "desc": "Panorama 360 da praça central do Memorial da América Latina",
+    "lat": -23.525517,
+    "lon": -46.671143,
+    "date": "2016-04-12 16:00:58",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "ISL": [
+   {
+    "title": "Hallgrímskirkja Reykjavik Iceland 360 degree panorama 2026-02-08 08-00-31 1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Hallgr%C3%ADmskirkja_Reykjavik_Iceland_360_degree_panorama_2026-02-08_08-00-31_1.jpg",
+    "file": "img/pano/ISL-1.webp",
+    "fileM": "img/pano/ISL-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Hallgr%C3%ADmskirkja_Reykjavik_Iceland_360_degree_panorama_2026-02-08_08-00-31_1.jpg",
+    "w": 5760,
+    "h": 2880,
+    "author": "G. Edward Johnson",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "credit": "G. Edward Johnson / Wikimedia Commons / CC BY 4.0",
+    "name": {
+     "vi": "Nhà thờ Hallgrímskirkja, Reykjavík",
+     "en": "Hallgrímskirkja, Reykjavík"
+    },
+    "desc": "A 360 degree panorama of the front of Hallgrímskirkja Protestant Lutheran (Church of Iceland) church on a hill in Reykjavik, Iceland",
+    "lat": 64.142513,
+    "lon": -21.927429,
+    "date": "Taken on 8 February 2026, 13:00:31",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Strokkur Geysir Iceland 360 degree panorama 2026-02-06 07-59-00 1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Strokkur_Geysir_Iceland_360_degree_panorama_2026-02-06_07-59-00_1.jpg",
+    "file": "img/pano/ISL-2.webp",
+    "fileM": "img/pano/ISL-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Strokkur_Geysir_Iceland_360_degree_panorama_2026-02-06_07-59-00_1.jpg",
+    "w": 5760,
+    "h": 2880,
+    "author": "G. Edward Johnson",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "credit": "G. Edward Johnson / Wikimedia Commons / CC BY 4.0",
+    "name": {
+     "vi": "Mạch nước phun Strokkur",
+     "en": "Strokkur geyser"
+    },
+    "desc": "A 360 degree panorama of Strokkur geyser with a crowd of people standing around waiting for it to erupt.",
+    "lat": 64.312761,
+    "lon": -20.300346,
+    "date": "Taken on 6 February 2026, 07:59:00",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "NOR": [
+   {
+    "title": "Lademoen park A Buen 360.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lademoen_park_A_Buen_360.jpg",
+    "file": "img/pano/NOR-1.webp",
+    "fileM": "img/pano/NOR-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/7/72/Lademoen_park_A_Buen_360.jpg",
+    "w": 6080,
+    "h": 3040,
+    "author": "Asbjørn",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Asbjørn / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Công viên Lademoen, Trondheim",
+     "en": "Lademoen Park, Trondheim"
+    },
+    "desc": "360-panorama som viser minnesmerket for stortingspresident og redaktør A. Buen, 1864-1933. Reist av arbeiderorganisasjonene i Trøndelag. I motsatt retning skimtes Lademoen kirke.",
+    "lat": 63.43667,
+    "lon": 10.42629,
+    "date": "2023-04-26",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Bergen stasjon 360.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bergen_stasjon_360.jpg",
+    "file": "img/pano/NOR-2.webp",
+    "fileM": "img/pano/NOR-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/9/96/Bergen_stasjon_360.jpg",
+    "w": 6080,
+    "h": 3040,
+    "author": "Asbjørn",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Asbjørn / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Ga Bergen",
+     "en": "Bergen railway station"
+    },
+    "desc": "Spherical panoramic of the hall in Bergen railway station. Sleeper train to Oslo is made ready in track 4, to the left. Train to Voss waiting in track 2. Evening sun lighting up the western window, with the \"Bergens Tidende\" newspaper light",
+    "lat": 60.39034,
+    "lon": 5.33324,
+    "date": "2023-06-06 20:58:42",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "MEX": [
+   {
+    "title": "Panorama esférico de la Plaza de la Constitución de la Ciudad de México.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Panorama_esf%C3%A9rico_de_la_Plaza_de_la_Constituci%C3%B3n_de_la_Ciudad_de_M%C3%A9xico.jpg",
+    "file": "img/pano/MEX-1.webp",
+    "fileM": "img/pano/MEX-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Panorama_esf%C3%A9rico_de_la_Plaza_de_la_Constituci%C3%B3n_de_la_Ciudad_de_M%C3%A9xico.jpg",
+    "w": 12000,
+    "h": 6000,
+    "author": "ProtoplasmaKid",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "ProtoplasmaKid / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Quảng trường Zócalo, Thành phố Mexico",
+     "en": "Zócalo, Mexico City"
+    },
+    "desc": "360° spherical image of the Plaza de la Constitución in Mexico City, Mexico.",
+    "lat": 19.432745,
+    "lon": -99.133315,
+    "date": "2024-06-07 11:39:21",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Panorámica 360 - 2026 - Balderas - 03.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_360_-_2026_-_Balderas_-_03.jpg",
+    "file": "img/pano/MEX-2.webp",
+    "fileM": "img/pano/MEX-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Panor%C3%A1mica_360_-_2026_-_Balderas_-_03.jpg",
+    "w": 15520,
+    "h": 7760,
+    "author": "ProtoplasmaKid",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "credit": "ProtoplasmaKid / Wikimedia Commons / CC BY 4.0",
+    "name": {
+     "vi": "Balderas, Thành phố Mexico",
+     "en": "Balderas, Mexico City"
+    },
+    "desc": "360° spherical panorama at ground level Mexico City, Mexico.",
+    "lat": 19.427237,
+    "lon": -99.148831,
+    "date": "2026-08-24 15:27:27",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "PRT": [
+   {
+    "title": "Mapillary (6FDT7i1xndOjK2JChYz9y5) (skfd) 2022-02-20 15H51M46S000.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mapillary_(6FDT7i1xndOjK2JChYz9y5)_(skfd)_2022-02-20_15H51M46S000.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Mapillary_%286FDT7i1xndOjK2JChYz9y5%29_%28skfd%29_2022-02-20_15H51M46S000.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 5760,
+    "h": 2880,
+    "author": "skfd",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "skfd / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "en": "Porto",
+     "vi": "Porto"
+    },
+    "desc": "Photo from Mapillary",
+    "lat": 41.146,
+    "lon": -8.601997,
+    "date": "Taken on 20 February 2022, 15:51:46",
+    "verified": true
+   }
+  ]
+ },
+ "sim": {
+  "VNM": "halong"
+ }
+}

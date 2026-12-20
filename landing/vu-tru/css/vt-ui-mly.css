@@ -1,0 +1,64 @@
+/* Ảnh 360° Mapillary: chip ghi công, bản đồ nhỏ tròn, nút Về địa cầu / Đặt chân tại đây, thông báo, màn mây hạ cánh, hàng "Dạo phố 360°". Màu qua token iOS. */
+.vt-mly-chip, .vt-mly-map, .vt-mly-earth, .vt-mly-here { position: absolute; z-index: 5; }
+.vt-mly-chip, .vt-mly-toast {
+  padding: 8px 14px; border-radius: 16px; border: .5px solid var(--separator); background: var(--material); color: var(--label);
+  backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); font-size: .882rem; line-height: 1.3;
+}
+/* chip ghi công: chữ nhỏ (Footnote/Caption), tối đa 2 dòng chữ, link chạm >=44px bằng vùng đệm (padding + margin âm), không phóng chữ */
+.vt-mly-chip { left: 12px; bottom: calc(var(--tab-h) + 10px); max-width: calc(100% - 24px - var(--mm) - 10px); display: flex; flex-direction: column; gap: 0; min-height: 44px; justify-content: center; padding: 6px 12px; font-size: .765rem; line-height: 1.25; }
+.vt-mly-chip a { display: block; padding: 15px 0; margin: -15px 0 -13px; color: var(--tint-ink); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } /* fs lớn: tác giả 1 dòng (cắt …), ngày dòng 2 */
+.vt-mly-chip a .vt-ln2 { display: flex; overflow: visible; text-overflow: clip; }
+.vt-mly-chip a .vt-ln2 b { flex: none; font-weight: inherit; white-space: nowrap; }
+.vt-mly-chip a .vt-ln2 small { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vt-mly-chip a span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vt-mly-chip small { font-size: .706rem; line-height: 1.25; color: var(--label-2); }
+:root { --mm: clamp(88px, 6rem, 124px); }
+.vt-mly-map { right: 12px; bottom: calc(var(--tab-h) + 10px); width: var(--mm); height: var(--mm); padding: 0; border-radius: 50%; border: 1px solid var(--separator); background: var(--material); overflow: hidden; cursor: pointer; box-shadow: var(--shadow); }
+.vt-mly-map canvas { width: 100%; height: 100%; display: block; }
+.vt-mly-map span { position: absolute; left: 50%; translate: -50% 0; width: max-content; bottom: 3px; text-align: center; font: 600 .65rem/1 var(--font); color: var(--label); text-shadow: 0 0 3px var(--material), 0 0 3px var(--material); pointer-events: none; }
+.vt-mly-earth, .vt-mly-here { min-height: 44px; padding: 0 16px; border-radius: 22px; font-size: .94rem; }
+.vt-mly-earth { top: 22px; right: 22px; border: .5px solid var(--separator); background: var(--material); color: var(--label); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
+.vt-gyro:not([hidden]) ~ .vt-mly-earth { right: 74px; }
+.vt-mly-here { left: 50%; translate: -50% 0; bottom: calc(var(--tab-h) + 14px); box-shadow: var(--shadow); white-space: nowrap; max-width: calc(100% - 24px); }
+html[data-vt-country] .vt-mly-here { left: auto; translate: none; right: 22px; bottom: auto; top: 22px; }
+.vt-mly-chip[hidden], .vt-mly-map[hidden], .vt-mly-earth[hidden], .vt-mly-here[hidden], .vt-mly-toast[hidden] { display: none; }
+html[data-vt-mly] .vt-navt { display: none; }
+/* thông báo nhẹ (gắn vào body để vẫn thấy khi giao diện mờ lúc hạ cánh) */
+.vt-mly-toast { position: fixed; z-index: 60; top: 76px; left: 50%; translate: -50% 0; max-width: calc(100% - 32px); text-align: center; text-wrap: balance; font-family: var(--font); pointer-events: none; display: flex; align-items: center; gap: 10px; }
+.vt-mly-toast.vt-in { animation: vt-mly-in .4s var(--spring) both; }
+.vt-mly-toast i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--label-3); border-top-color: var(--tint-ink); animation: vt-mly-spin .8s linear infinite; flex: none; }
+.vt-mly-toast i[hidden] { display: none; }
+@keyframes vt-mly-in { from { opacity: 0; transform: translateY(-8px); } }
+@keyframes vt-mly-spin { to { transform: rotate(360deg); } }
+/* sheet "chưa có ảnh" */
+.vt-mly-none .vt-mly-body { display: flex; flex-direction: column; gap: 12px; padding: 4px 16px 16px; }
+.vt-mly-none .vt-mly-body p { margin: 0; color: var(--label-2); font-size: 1rem; line-height: 1.4; }
+.vt-mly-none .vt-b { width: 100%; }
+/* hàng "Dạo phố 360°" trong sheet quốc gia */
+.vt-mly-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 10px 16px; border: 0; border-radius: 12px; background: var(--cell); color: var(--label); text-align: left; cursor: pointer; }
+.vt-mly-row b { display: block; font-weight: 600; font-size: 1rem; }
+.vt-mly-row small { display: block; font-size: .824rem; color: var(--label-2); line-height: 1.3; }
+.vt-mly-row .vt-mly-t { flex: 1 1 auto; min-width: 0; }
+.vt-mly-row .vt-ic { color: var(--tint-ink); }
+.vt-mly-row .vt-ic:last-child { color: var(--label-3); }
+.vt-mly-row .vt-ic:last-child svg { width: 1.1rem; height: 1.1rem; }
+/* màn mây hạ cánh: chồng lớp mờ trắng xanh phủ dần rồi tan */
+.vt-mly-veil { position: fixed; inset: 0; z-index: 30; pointer-events: none; opacity: 0; transition: opacity .7s var(--spring); background: radial-gradient(ellipse at 50% 55%, #fff 0%, #dbe9f7 55%, #9fc0e4 100%); }
+.vt-mly-veil.vt-on { opacity: 1; }
+.vt-mly-veil i { position: absolute; width: 90vmax; height: 60vmax; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0)); opacity: 0; transform: scale(.4); transition: opacity .7s, transform 1.6s var(--spring); }
+.vt-mly-veil i:nth-child(1) { left: -30vmax; top: -10vmax; } .vt-mly-veil i:nth-child(2) { right: -35vmax; top: 10vmax; } .vt-mly-veil i:nth-child(3) { left: 0; bottom: -25vmax; }
+.vt-mly-veil i:nth-child(4) { left: 20vmax; top: -30vmax; } .vt-mly-veil i:nth-child(5) { right: -10vmax; bottom: -15vmax; }
+.vt-mly-veil.vt-on i { opacity: 1; transform: scale(1.1); }
+html[data-vt-motion="reduce"] .vt-mly-veil, html[data-vt-motion="reduce"] .vt-mly-veil i, html[data-vt-motion="reduce"] .vt-mly-toast.vt-in { transition-duration: .01s; animation: none; }
+html[data-vt-motion="reduce"] .vt-mly-veil i { display: none; }
+@media (orientation: landscape) and (max-height: 500px) { .vt-mly-toast { top: 22px; } }
+.vt-sheet.vt-mly-none { height: auto; max-height: 94dvh; padding-bottom: var(--vt-safe-b); }
+.vt-mly-none .vt-sheet-body { flex: 0 1 auto; }
+/* nhóm "Đặt chân" (sheet quốc gia): hàng inset grouped có icon vuông bo tint + chevron */
+.vt-place .vt-place-row { width: 100%; min-height: 56px; }
+.vt-place .vt-place-ic { width: 34px; height: 34px; border-radius: 9px; background: var(--tint-bg); color: var(--tint-ink); display: grid; place-items: center; }
+.vt-place .vt-place-ic svg { width: 20px; height: 20px; stroke-width: 1.9; color: inherit; }
+.vt-place .vt-cell-l b { font-weight: 600; font-size: 1rem; }
+.vt-place .vt-cell > .vt-ic:last-child svg { width: 18px; height: 18px; color: var(--label-3); }
+.vt-place .vt-place-row .vt-cell-l { flex: 1 1 auto; }
+.vt-place .vt-cells > .vt-cell + .vt-cell::before { left: 62px; }

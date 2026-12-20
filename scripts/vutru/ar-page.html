@@ -1,0 +1,47 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/vu-tru/lib/three.module.min.js","three/addons/exporters/GLTFExporter.js":"/ar-vendor/GLTFExporter.js","usdz":"/ar-vendor/USDZExporter.js"}}</script></head><body>
+<script type="module">
+// Trang dựng AR (do ar-build.js phục vụ, không nằm trong landing). Đường kính ~30 cm; Sao Thổ 20 cm + vành ra ~45 cm.
+import * as THREE from 'three';
+import { GLTFExporter } from '/ar-vendor/GLTFExporter.js';
+import { USDZExporter } from '/ar-vendor/USDZExporter.js';
+const D = 0.30;
+const BODIES = { // tex: tệp trong img/; d: đường kính (m)
+  'mat-troi': { sun: true, d: D }, 'sao-thuy': { tex: 'mercury', d: D }, 'sao-kim': { tex: 'venus', d: D }, 'trai-dat': { tex: 'earth', d: D, tilt: 23.4 },
+  'mat-trang': { tex: 'moon', d: D }, 'sao-hoa': { tex: 'mars', d: D }, 'sao-moc': { tex: 'jupiter', d: D },
+  'sao-tho': { tex: 'saturn', d: 0.2, ring: true }, 'sao-thien-vuong': { tex: 'uranus', d: D }, 'sao-hai-vuong': { tex: 'neptune', d: D }
+};
+window.IDS = Object.keys(BODIES);
+const img = (u) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
+async function texOf(name, w = 1024, h = 512) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(await img('/vu-tru/img/' + name + '.webp'), 0, 0, w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.userData.mimeType = 'image/jpeg'; return t;
+}
+function sunTex() { // Mặt Trời: không có ảnh thật, sinh nhiễu hạt lửa 1024x512
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const x = c.getContext('2d'); x.fillStyle = '#ffae2e'; x.fillRect(0, 0, 1024, 512); let s = 7; const R = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 2600; i++) { const r = 4 + R() * 26, px = R() * 1024, py = R() * 512, g = x.createRadialGradient(px, py, 0, px, py, r), hot = R() > 0.5;
+    g.addColorStop(0, hot ? 'rgba(255,238,150,.55)' : 'rgba(214,92,10,.42)'); g.addColorStop(1, 'rgba(255,170,40,0)'); x.fillStyle = g; x.fillRect(px - r, py - r, 2 * r, 2 * r); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.userData.mimeType = 'image/jpeg'; return t;
+}
+function rings(r) { // vành: 3 dải đặc (C mờ, B sáng, A) + khe Cassini bỏ trống; nằm ngang, hai mặt
+  const g = new THREE.Group();
+  [[1.24, 1.52, 0x8a7b64, 0.55], [1.53, 1.95, 0xd2c09a, 0.92], [2.03, 2.27, 0xb9a98c, 0.82]].forEach(([a, b, col, op]) => {
+    const m = new THREE.Mesh(new THREE.RingGeometry(r * a, r * b, 96, 1), new THREE.MeshStandardMaterial({ color: col, roughness: 1, metalness: 0, side: THREE.DoubleSide, transparent: true, opacity: op }));
+    m.rotation.x = -Math.PI / 2; g.add(m); const m2 = m.clone(); m2.rotation.x = Math.PI / 2; g.add(m2); }); // mặt dưới = bản lật (USDZ không có hai mặt)
+  return g;
+}
+async function make(id) {
+  const B = BODIES[id], root = new THREE.Group(), r = B.d / 2; root.name = id;
+  const mat = B.sun ? new THREE.MeshStandardMaterial({ map: sunTex(), emissiveMap: null, emissive: 0xffffff, roughness: 1, metalness: 0 }) : new THREE.MeshStandardMaterial({ map: await texOf(B.tex), roughness: 1, metalness: 0 });
+  if (B.sun) { mat.emissiveMap = mat.map; mat.emissiveIntensity = 1; }
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r, 72, 36), mat); m.name = id + '-sphere'; if (B.tilt) m.rotation.z = THREE.MathUtils.degToRad(B.tilt); root.add(m);
+  if (B.ring) root.add(rings(r)); const sc = new THREE.Scene(); sc.add(root); return sc;
+}
+const b64 = (buf) => { const u = new Uint8Array(buf instanceof ArrayBuffer ? buf : buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength)); let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s); };
+window.build = async (id, fmt) => {
+  const sc = await make(id);
+  if (fmt === 'glb') return b64(await new GLTFExporter().parseAsync(sc, { binary: true }));
+  return b64(await new USDZExporter().parseAsync(sc));
+};
+window.__ready = true;
+</script></body></html>

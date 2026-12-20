@@ -1,0 +1,28 @@
+/* Linh vật Sao Bé: nhỏ, không che cảnh; ẩn khi cine / chế độ chụp ảnh; Giảm chuyển động = đứng yên. */
+.vt-mc { display: block; width: 56px; height: auto; flex: none; pointer-events: none; user-select: none; -webkit-user-drag: none; transform-origin: 50% 100%; animation: vt-mc-bob 3.4s ease-in-out infinite; }
+.vt-mc-ret { animation: vt-mc-shiver .42s linear infinite; }
+@keyframes vt-mc-bob { 50% { transform: translateY(-3px); } }
+@keyframes vt-mc-shiver { 0%, 100% { transform: translateX(-1px); } 50% { transform: translateX(1px); } }
+html[data-vt-motion="reduce"] .vt-mc, html[data-vt-motion="reduce"] .vt-mc-say { animation: none !important; transition: none !important; }
+html[data-vt-shot] .vt-mc, html[data-vt-shot] .vt-mc-say, body.vt-cine-on .vt-mc, body.vt-cine-on .vt-mc-say { display: none !important; }
+/* đầu sheet thiên thể: tên bên trái, linh vật bên phải */
+.vt-sh-head { display: flex; align-items: flex-start; gap: 12px; }
+.vt-sh-txt { flex: 1 1 auto; min-width: 0; }
+.vt-sh-head .vt-mc { margin: -2px 0 -6px; width: 48px; }
+html[data-vt-fs="4"] .vt-sh-head .vt-mc { width: 40px; }
+/* bìa hộ chiếu: góc trên phải */
+.vt-pp-cover { position: relative; }
+.vt-mc-cover { position: absolute; top: 12px; right: 14px; width: 54px; }
+/* toast dấu mới: ló lên trên mép toast */
+.vt-mc-peek { position: absolute; right: 62px; top: -34px; width: 38px; z-index: -1; }
+/* lời chào / hạ cánh: viên thuốc material ở đáy, trên thanh Tab */
+.vt-mc-say { position: fixed; left: 12px; right: 12px; bottom: calc(var(--vt-dock-h, 49px) + 12px); z-index: 25; max-width: 340px; margin: 0 auto; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 22px;
+  border: .5px solid var(--separator); background: var(--material); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); color: var(--label); font: 500 .882rem/1.35 var(--font, system-ui); box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+  animation: vt-mc-in .45s var(--spring, ease-out) both; transition: opacity .3s, transform .3s; }
+.vt-mc-say.out { opacity: 0; transform: translateY(8px); }
+.vt-mc-say p { margin: 0; flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
+.vt-mc-say .vt-mc { width: 44px; }
+.vt-mc-print { flex: none; width: 14px; height: auto; opacity: .6; transform: rotate(8deg); }
+@keyframes vt-mc-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+body:has(.vt-mc-say) .vt-mc-peek { display: none; } /* một linh vật tại một thời điểm */
+html[data-vt-theme="dark"] .vt-mc-print { opacity: .9; filter: brightness(2.6) saturate(.5); }

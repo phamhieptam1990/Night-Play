@@ -1,0 +1,770 @@
+{
+ "source": "Smithsonian Institution, Global Volcanism Program, Volcanoes of the World (volcano.si.edu), lớp Holocene, WFS công khai",
+ "accessed": "2026-12-20",
+ "note": {
+  "vi": "\"last\" là năm phun gần nhất theo GVP (thường là năm có hoạt động xác nhận). Cảnh 3D chỉ là mô phỏng.",
+  "en": "\"last\" is the most recent eruption year per GVP. The 3D scene is a simulation."
+ },
+ "volcanoes": [
+  {
+   "id": "etna",
+   "name": {
+    "vi": "Etna",
+    "en": "Mount Etna"
+   },
+   "ll": [
+    37.748,
+    14.999
+   ],
+   "elev": 3357,
+   "last": 2026,
+   "country": {
+    "vi": "Ý (Sicilia)",
+    "en": "Italy (Sicily)"
+   },
+   "type": {
+    "vi": "núi lửa tầng",
+    "en": "stratovolcano"
+   },
+   "style": "fountain",
+   "gvp": 211060,
+   "desc": {
+    "vi": "Núi lửa hoạt động cao nhất châu Âu, phun gần như quanh năm. Những đợt \"tia dung nham\" bắn cao hàng trăm mét nhuộm đỏ bầu trời đêm Sicilia.",
+    "en": "Europe's tallest active volcano, erupting almost year-round. Lava fountains hundreds of metres high set the Sicilian night sky aglow."
+   }
+  },
+  {
+   "id": "fuji",
+   "name": {
+    "vi": "Núi Phú Sĩ",
+    "en": "Mount Fuji"
+   },
+   "ll": [
+    35.361,
+    138.728
+   ],
+   "elev": 3776,
+   "last": 1708,
+   "country": {
+    "vi": "Nhật Bản",
+    "en": "Japan"
+   },
+   "type": {
+    "vi": "núi lửa tầng",
+    "en": "stratovolcano"
+   },
+   "style": "vulcanian",
+   "gvp": 283030,
+   "desc": {
+    "vi": "Ngọn núi cao nhất Nhật Bản. Lần phun cuối (kỳ Hōei, cuối 1707 đầu 1708) rải tro tới tận Edo (Tokyo ngày nay). Hiện đang im; cảnh này chỉ là giả định để xem một đợt phun có thể trông ra sao.",
+    "en": "Japan's highest mountain. Its last eruption (Hōei, late 1707 to early 1708) dropped ash as far as Edo (modern Tokyo). It is quiet now; this scene is a hypothetical."
+   }
+  },
+  {
+   "id": "kilauea",
+   "name": {
+    "vi": "Kīlauea",
+    "en": "Kīlauea"
+   },
+   "ll": [
+    19.421,
+    -155.287
+   ],
+   "elev": 1222,
+   "last": 2026,
+   "country": {
+    "vi": "Mỹ (Hawaii)",
+    "en": "USA (Hawaii)"
+   },
+   "type": {
+    "vi": "núi lửa khiên",
+    "en": "shield volcano"
+   },
+   "style": "effusive",
+   "gvp": 332010,
+   "desc": {
+    "vi": "Núi lửa khiên ở Hawaii, nổi tiếng với hồ dung nham và dòng dung nham chảy. Năm 2018 dung nham tràn ra vùng Lower East Rift, nuốt hàng trăm ngôi nhà.",
+    "en": "A Hawaiian shield volcano known for lava lakes and flowing lava. In 2018 lava poured from the Lower East Rift Zone and destroyed hundreds of homes."
+   }
+  },
+  {
+   "id": "krakatau",
+   "name": {
+    "vi": "Krakatau",
+    "en": "Krakatau"
+   },
+   "ll": [
+    -6.1009,
+    105.4233
+   ],
+   "elev": 285,
+   "last": 2026,
+   "country": {
+    "vi": "Indonesia",
+    "en": "Indonesia"
+   },
+   "type": {
+    "vi": "miệng caldera",
+    "en": "caldera"
+   },
+   "style": "plinian",
+   "gvp": 262000,
+   "desc": {
+    "vi": "Vụ nổ năm 1883 nghe thấy cách hàng nghìn km và gây sóng thần giết hàng chục nghìn người. \"Anak Krakatau\" (Con của Krakatau) mọc lên từ 1927 và sập sườn năm 2018, gây sóng thần eo biển Sunda.",
+    "en": "The 1883 blast was heard thousands of kilometres away and its tsunamis killed tens of thousands. \"Anak Krakatau\" (child of Krakatau) grew from 1927 and partly collapsed in 2018, triggering a Sunda Strait tsunami."
+   }
+  },
+  {
+   "id": "eyjafjallajokull",
+   "name": {
+    "vi": "Eyjafjallajökull",
+    "en": "Eyjafjallajökull"
+   },
+   "ll": [
+    63.633,
+    -19.633
+   ],
+   "elev": 1651,
+   "last": 2010,
+   "country": {
+    "vi": "Iceland",
+    "en": "Iceland"
+   },
+   "type": {
+    "vi": "núi lửa tầng",
+    "en": "stratovolcano"
+   },
+   "style": "ash",
+   "gvp": 372020,
+   "desc": {
+    "vi": "Tháng 4/2010, cột tro phun dưới sông băng khiến không phận châu Âu đóng cửa nhiều ngày, hàng chục nghìn chuyến bay bị huỷ.",
+    "en": "In April 2010 an ash column from under the glacier shut down European airspace for days and cancelled tens of thousands of flights."
+   }
+  },
+  {
+   "id": "vesuvius",
+   "name": {
+    "vi": "Vesuvius",
+    "en": "Mount Vesuvius"
+   },
+   "ll": [
+    40.821,
+    14.426
+   ],
+   "elev": 1281,
+   "last": 1944,
+   "country": {
+    "vi": "Ý",
+    "en": "Italy"
+   },
+   "type": {
+    "vi": "núi lửa tầng",
+    "en": "stratovolcano"
+   },
+   "style": "plinian",
+   "gvp": 211020,
+   "desc": {
+    "vi": "Năm 79 sau Công nguyên, vụ phun chôn vùi Pompeii và Herculaneum. Lần phun cuối vào năm 1944; ngày nay hàng triệu người sống quanh chân núi.",
+    "en": "In 79 CE it buried Pompeii and Herculaneum. Its last eruption was in 1944; millions of people now live around its base."
+   }
+  },
+  {
+   "id": "stromboli",
+   "name": {
+    "vi": "Stromboli",
+    "en": "Stromboli"
+   },
+   "ll": [
+    38.789,
+    15.213
+   ],
+   "elev": 924,
+   "last": 2026,
+   "country": {
+    "vi": "Ý",
+    "en": "Italy"
+   },
+   "type": {
+    "vi": "núi lửa tầng",
+    "en": "stratovolcano"
+   },
+   "style": "fountain",
+   "gvp": 211040
+  },
+  {
+   "id": "merapi",
+   "name": {
+    "vi": "Merapi",
+    "en": "Merapi"
+   },
+   "ll": [
+    -7.54,
+    110.446
+   ],
+   "elev": 2910,
+   "last": 2026,
+   "country": {
+    "vi": "Indonesia",
+    "en": "Indonesia"
+   },
+   "type": {
+    "vi": "núi lửa tầng",
+    "en": "stratovolcano"
+   },
+   "style": "vulcanian",
+   "gvp": 263250
+  },
+  {
+   "id": "pinatubo",
+   "name": {
+    "vi": "Pinatubo",
+    "en": "Mount Pinatubo"
+   },
+   "ll": [
+    15.13,
+    120.35
+   ],
+   "elev": 1486,
+   "last": 2021,
+   "country": {
+    "vi": "Philippines",
+    "en": "Philippines"
+   },
+   "type": {
+    "vi": "núi lửa tầng",
+    "en": "stratovolcano"
+   },
+   "style": "plinian",
+   "gvp": 273083
+  },
+  {
+   "id": "mauna-loa",
+   "name": {
+    "vi": "Mauna Loa",
+    "en": "Mauna Loa"
+   },
+   "ll": [
+    19.475,
+    -155.608
+   ],
+   "elev": 4170,
+   "last": 2022,
+   "country": {
+    "vi": "Mỹ (Hawaii)",
+    "en": "USA (Hawaii)"
+   },
+   "type": {
+    "vi": "núi lửa khiên",
+    "en": "shield volcano"
+   },
+   "style": "effusive",
+   "gvp": 332020
+  },
+  {
+   "id": "popocatepetl",
+   "name": {
+    "vi": "Popocatépetl",
+    "en": "Popocatépetl"
+   },
+   "ll": [
+    19.023,
+    -98.622
+   ],
+   "elev": 5393,
+   "last": 2026,
+   "country": {
+    "vi": "Mexico",
+    "en": "Mexico"
+   },
+   "type": {
+    "vi": "núi lửa tầng",
+    "en": "stratovolcano"
+   },
+   "style": "vulcanian",
+   "gvp": 341090
+  },
+  {
+   "id": "sakurajima",
+   "name": {
+    "vi": "Sakurajima (Aira)",
+    "en": "Sakurajima (Aira)"
+   },
+   "ll": [
+    31.5772,
+    130.6589
+   ],
+   "elev": 1117,
+   "last": 2026,
+   "country": {
+    "vi": "Nhật Bản",
+    "en": "Japan"
+   },
+   "type": {
+    "vi": "miệng caldera",
+    "en": "caldera"
+   },
+   "style": "vulcanian",
+   "gvp": 282080
+  },
+  {
+   "id": "taal",
+   "name": {
+    "vi": "Taal",
+    "en": "Taal"
+   },
+   "ll": [
+    14.0106,
+    120.9975
+   ],
+   "elev": 311,
+   "last": 2026,
+   "country": {
+    "vi": "Philippines",
+    "en": "Philippines"
+   },
+   "type": {
+    "vi": "miệng caldera",
+    "en": "caldera"
+   },
+   "style": "ash",
+   "gvp": 273070
+  },
+  {
+   "id": "mayon",
+   "name": {
+    "vi": "Mayon",
+    "en": "Mayon"
+   },
+   "ll": [
+    13.257,
+    123.685
+   ],
+   "elev": 2462,
+   "last": 2026,
+   "country": {
+    "vi": "Philippines",
+    "en": "Philippines"
+   },
+   "type": {
+    "vi": "núi lửa tầng",
+    "en": "stratovolcano"
+   },
+   "style": "effusive",
+   "gvp": 273030
+  },
+  {
+   "id": "santorini",
+   "name": {
+    "vi": "Santorini",
+    "en": "Santorini"
+   },
+   "ll": [
+    36.404,
+    25.396
+   ],
+   "elev": 367,
+   "last": 1950,
+   "country": {
+    "vi": "Hy Lạp",
+    "en": "Greece"
+   },
+   "type": {
+    "vi": "núi lửa khiên",
+    "en": "shield volcano"
+   },
+   "style": "plinian",
+   "gvp": 212040
+  },
+  {
+   "id": "hekla",
+   "name": {
+    "vi": "Hekla",
+    "en": "Hekla"
+   },
+   "ll": [
+    63.983,
+    -19.666
+   ],
+   "elev": 1490,
+   "last": 2000,
+   "country": {
+    "vi": "Iceland",
+    "en": "Iceland"
+   },
+   "type": {
+    "vi": "núi lửa tầng",
+    "en": "stratovolcano"
+   },
+   "style": "fountain",
+   "gvp": 372070
+  },
+  {
+   "id": "nyiragongo",
+   "name": {
+    "vi": "Nyiragongo",
+    "en": "Nyiragongo"
+   },
+   "ll": [
+    -1.52,
+    29.25
+   ],
+   "elev": 3470,
+   "last": 2026,
+   "country": {
+    "vi": "CHDC Congo",
+    "en": "DR Congo"
+   },
+   "type": {
+    "vi": "núi lửa tầng",
+    "en": "stratovolcano"
+   },
+   "style": "effusive",
+   "gvp": 223030
+  },
+  {
+   "id": "erebus",
+   "name": {
+    "vi": "Erebus",
+    "en": "Mount Erebus"
+   },
+   "ll": [
+    -77.53,
+    167.17
+   ],
+   "elev": 3794,
+   "last": 2026,
+   "country": {
+    "vi": "Nam Cực",
+    "en": "Antarctica"
+   },
+   "type": {
+    "vi": "núi lửa tầng",
+    "en": "stratovolcano"
+   },
+   "style": "fountain",
+   "gvp": 390020
+  },
+  {
+   "id": "cotopaxi",
+   "name": {
+    "vi": "Cotopaxi",
+    "en": "Cotopaxi"
+   },
+   "ll": [
+    -0.677,
+    -78.436
+   ],
+   "elev": 5911,
+   "last": 2023,
+   "country": {
+    "vi": "Ecuador",
+    "en": "Ecuador"
+   },
+   "type": {
+    "vi": "núi lửa tầng",
+    "en": "stratovolcano"
+   },
+   "style": "ash",
+   "gvp": 352050
+  },
+  {
+   "id": "st-helens",
+   "name": {
+    "vi": "St. Helens",
+    "en": "Mount St. Helens"
+   },
+   "ll": [
+    46.2,
+    -122.18
+   ],
+   "elev": 2549,
+   "last": 2008,
+   "country": {
+    "vi": "Mỹ (Washington)",
+    "en": "USA (Washington)"
+   },
+   "type": {
+    "vi": "núi lửa tầng",
+    "en": "stratovolcano"
+   },
+   "style": "plinian",
+   "gvp": 321050
+  },
+  {
+   "id": "fuego",
+   "name": {
+    "vi": "Fuego",
+    "en": "Volcán de Fuego"
+   },
+   "ll": [
+    14.4748,
+    -90.8806
+   ],
+   "elev": 3799,
+   "last": 2026,
+   "country": {
+    "vi": "Guatemala",
+    "en": "Guatemala"
+   },
+   "type": {
+    "vi": "núi lửa tầng",
+    "en": "stratovolcano"
+   },
+   "style": "vulcanian",
+   "gvp": 342090
+  },
+  {
+   "id": "tambora",
+   "name": {
+    "vi": "Tambora",
+    "en": "Tambora"
+   },
+   "ll": [
+    -8.25,
+    118
+   ],
+   "elev": 2850,
+   "last": 1967,
+   "country": {
+    "vi": "Indonesia",
+    "en": "Indonesia"
+   },
+   "type": {
+    "vi": "núi lửa tầng",
+    "en": "stratovolcano"
+   },
+   "style": "plinian",
+   "gvp": 264040
+  },
+  {
+   "id": "agung",
+   "name": {
+    "vi": "Agung",
+    "en": "Mount Agung"
+   },
+   "ll": [
+    -8.343,
+    115.508
+   ],
+   "elev": 2997,
+   "last": 2022,
+   "country": {
+    "vi": "Indonesia (Bali)",
+    "en": "Indonesia (Bali)"
+   },
+   "type": {
+    "vi": "núi lửa tầng",
+    "en": "stratovolcano"
+   },
+   "style": "ash",
+   "gvp": 264020
+  },
+  {
+   "id": "semeru",
+   "name": {
+    "vi": "Semeru",
+    "en": "Semeru"
+   },
+   "ll": [
+    -8.108,
+    112.922
+   ],
+   "elev": 3657,
+   "last": 2026,
+   "country": {
+    "vi": "Indonesia",
+    "en": "Indonesia"
+   },
+   "type": {
+    "vi": "núi lửa tầng",
+    "en": "stratovolcano"
+   },
+   "style": "vulcanian",
+   "gvp": 263300
+  },
+  {
+   "id": "ol-doinyo-lengai",
+   "name": {
+    "vi": "Ol Doinyo Lengai",
+    "en": "Ol Doinyo Lengai"
+   },
+   "ll": [
+    -2.764,
+    35.914
+   ],
+   "elev": 2962,
+   "last": 2026,
+   "country": {
+    "vi": "Tanzania",
+    "en": "Tanzania"
+   },
+   "type": {
+    "vi": "núi lửa tầng",
+    "en": "stratovolcano"
+   },
+   "style": "effusive",
+   "gvp": 222120
+  },
+  {
+   "id": "piton-fournaise",
+   "name": {
+    "vi": "Piton de la Fournaise",
+    "en": "Piton de la Fournaise"
+   },
+   "ll": [
+    -21.244,
+    55.708
+   ],
+   "elev": 2632,
+   "last": 2026,
+   "country": {
+    "vi": "Pháp (Réunion)",
+    "en": "France (Réunion)"
+   },
+   "type": {
+    "vi": "núi lửa khiên",
+    "en": "shield volcano"
+   },
+   "style": "effusive",
+   "gvp": 233020
+  },
+  {
+   "id": "klyuchevskoy",
+   "name": {
+    "vi": "Klyuchevskoy",
+    "en": "Klyuchevskoy"
+   },
+   "ll": [
+    56.056,
+    160.642
+   ],
+   "elev": 4754,
+   "last": 2026,
+   "country": {
+    "vi": "Nga (Kamchatka)",
+    "en": "Russia (Kamchatka)"
+   },
+   "type": {
+    "vi": "núi lửa tầng",
+    "en": "stratovolcano"
+   },
+   "style": "fountain",
+   "gvp": 300260
+  },
+  {
+   "id": "pelee",
+   "name": {
+    "vi": "Núi Pelée",
+    "en": "Mount Pelée"
+   },
+   "ll": [
+    14.809,
+    -61.166
+   ],
+   "elev": 1372,
+   "last": 1932,
+   "country": {
+    "vi": "Pháp (Martinique)",
+    "en": "France (Martinique)"
+   },
+   "type": {
+    "vi": "núi lửa tầng",
+    "en": "stratovolcano"
+   },
+   "style": "plinian",
+   "gvp": 360120
+  },
+  {
+   "id": "hunga-tonga",
+   "name": {
+    "vi": "Hunga Tonga–Hunga Haʻapai",
+    "en": "Hunga Tonga–Hunga Haʻapai"
+   },
+   "ll": [
+    -20.5532,
+    -175.3841
+   ],
+   "elev": 114,
+   "last": 2022,
+   "country": {
+    "vi": "Tonga",
+    "en": "Tonga"
+   },
+   "type": {
+    "vi": "miệng caldera",
+    "en": "caldera"
+   },
+   "style": "plinian",
+   "gvp": 243040
+  },
+  {
+   "id": "villarrica",
+   "name": {
+    "vi": "Villarrica",
+    "en": "Villarrica"
+   },
+   "ll": [
+    -39.42,
+    -71.93
+   ],
+   "elev": 2847,
+   "last": 2026,
+   "country": {
+    "vi": "Chile",
+    "en": "Chile"
+   },
+   "type": {
+    "vi": "núi lửa tầng",
+    "en": "stratovolcano"
+   },
+   "style": "fountain",
+   "gvp": 357120
+  },
+  {
+   "id": "yasur",
+   "name": {
+    "vi": "Yasur",
+    "en": "Yasur"
+   },
+   "ll": [
+    -19.532,
+    169.447
+   ],
+   "elev": 361,
+   "last": 2026,
+   "country": {
+    "vi": "Vanuatu",
+    "en": "Vanuatu"
+   },
+   "type": {
+    "vi": "núi lửa tầng",
+    "en": "stratovolcano"
+   },
+   "style": "fountain",
+   "gvp": 257100
+  },
+  {
+   "id": "aso",
+   "name": {
+    "vi": "Núi Aso",
+    "en": "Mount Aso"
+   },
+   "ll": [
+    32.8849,
+    131.085
+   ],
+   "elev": 1592,
+   "last": 2021,
+   "country": {
+    "vi": "Nhật Bản",
+    "en": "Japan"
+   },
+   "type": {
+    "vi": "miệng caldera",
+    "en": "caldera"
+   },
+   "style": "ash",
+   "gvp": 282110
+  }
+ ]
+}

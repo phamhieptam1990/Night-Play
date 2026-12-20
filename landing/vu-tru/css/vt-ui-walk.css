@@ -1,0 +1,32 @@
+/* Lớp UI cảnh đi bộ: cần ảo (vùng ngón cái trái), nút nhảy (phải), nhãn nơi đến, chip số đo, gợi ý. Chỉ dùng token iOS (vt-ui-tokens.css); ẩn thanh đáy khi đang đi bộ. */
+html[data-vt-scene="walk"] .vt-dock, html[data-vt-scene="walk"] .vt-bar, html[data-vt-scene="walk"] .vt-hint, html[data-vt-scene="walk"] .vt-navt { display: none; }
+.vt-wk[hidden] { display: none; }
+.vt-wk { position: fixed; inset: 0; pointer-events: none; z-index: 8; --wk-pad: clamp(120px, 34vw, 152px); --wk-b: max(24px, calc(var(--safe-b) + 14px)); }
+.vt-wk > * { pointer-events: auto; }
+.vt-wk-pad { position: absolute; left: 12px; bottom: var(--wk-b); width: calc(var(--wk-pad) + 24px); height: calc(var(--wk-pad) + 24px); display: grid; place-items: center; touch-action: none; -webkit-user-select: none; user-select: none; }
+.vt-wk-ring { position: relative; width: var(--wk-pad); height: var(--wk-pad); border-radius: 50%; display: grid; place-items: center; border: .5px solid var(--separator);
+  background: var(--material); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); box-shadow: var(--shadow); transition: transform .25s var(--spring); }
+.vt-wk-pad.vt-on .vt-wk-ring { transform: scale(1.04); }
+.vt-wk-knob { width: 44%; height: 44%; border-radius: 50%; background: var(--tint-fill); border: .5px solid var(--separator); box-shadow: 0 2px 10px rgba(0, 0, 0, .35); transition: transform .08s linear; }
+.vt-wk-pad:not(.vt-on) .vt-wk-knob { transition: transform .25s var(--spring); }
+.vt-wk-jump { position: absolute; right: 18px; bottom: calc(var(--wk-b) + 14px); width: 72px; height: 72px; min-width: 72px; flex-direction: column; gap: 0; font-size: .765rem; font-weight: 600; line-height: 1; padding-top: 4px; box-shadow: var(--shadow); touch-action: none; }
+.vt-wk-jump .vt-ic svg { width: 26px; height: 26px; }
+.vt-wk-jump[hidden] { display: none; }
+.vt-wk-lab { position: absolute; top: 22px; left: 78px; right: 78px; min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; pointer-events: none; text-align: center; }
+.vt-wk-lab b { max-width: 100%; padding: 8px 16px; border-radius: 22px; border: .5px solid var(--separator); background: var(--material); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); font-size: 1rem; line-height: 1.2; font-weight: 600; color: var(--label); text-wrap: balance; }
+.vt-wk-badge { padding: 3px 10px; border-radius: 12px; font-size: .765rem; font-weight: 600; line-height: 1.2; background: var(--material); border: .5px solid var(--separator); color: var(--label-2); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
+.vt-wk-badge[data-k="sim"] { color: var(--tint-ink); }
+.vt-wk-stat { max-width: 100%; padding: 4px 12px; border-radius: 14px; font-size: .765rem; line-height: 1.3; color: var(--label); background: var(--material); border: .5px solid var(--separator); text-align: center; backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
+.vt-wk-stat:empty { display: none; }
+.vt-wk-hint { position: absolute; left: 50%; translate: -50% 0; bottom: calc(var(--wk-b) + var(--wk-pad) + 34px); max-width: calc(100% - 32px); opacity: 0; pointer-events: none; transition: opacity .5s; }
+.vt-wk-hint.vt-in { opacity: 1; }
+.vt-wk-hint span { display: block; padding: 8px 14px; border-radius: 16px; font-size: .882rem; line-height: 1.3; text-align: center; text-wrap: balance; color: var(--label); background: var(--material); border: .5px solid var(--separator); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
+html[data-vt-fs="3"] .vt-wk-lab, html[data-vt-fs="4"] .vt-wk-lab { left: 74px; right: 12px; align-items: flex-end; }
+@media (orientation: landscape) and (max-height: 500px) { .vt-wk { --wk-pad: 108px; --wk-b: 12px; } .vt-wk-hint { bottom: auto; top: 76px; } }
+@media (hover: hover) and (pointer: fine) { .vt-wk-pad, .vt-wk-jump { display: none; } .vt-wk-hint { bottom: 24px; } }
+html[data-vt-motion="reduce"] .vt-wk-ring, html[data-vt-motion="reduce"] .vt-wk-knob, html[data-vt-motion="reduce"] .vt-wk-hint { transition: none; }
+/* nút lối vào Hạ Long trong sheet quốc gia */
+.vt-wk-entry { margin-top: 10px; }
+.vt-wk-go { width: 100%; flex-direction: column; gap: 2px; padding: 10px 16px; text-align: center; }
+.vt-wk-go b { font-size: 1.06rem; font-weight: 700; }
+.vt-wk-go small { font-size: .765rem; font-weight: 500; }

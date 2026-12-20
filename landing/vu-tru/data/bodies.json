@@ -1,0 +1,1145 @@
+{
+ "asOf": "2025",
+ "sources": [
+  "NASA Planetary Fact Sheet (nssdc.gsfc.nasa.gov/planetary/factsheet)",
+  "NASA Science — Solar System Exploration (science.nasa.gov/solar-system)",
+  "NASA/JPL Solar System Dynamics (ssd.jpl.nasa.gov)"
+ ],
+ "groups": [
+  "star",
+  "rocky",
+  "giant",
+  "moon",
+  "small"
+ ],
+ "bodies": [
+  {
+   "id": "mat-troi",
+   "group": "star",
+   "parent": null,
+   "name": {
+    "vi": "Mặt Trời",
+    "en": "The Sun"
+   },
+   "kind": {
+    "vi": "Ngôi sao (sao lùn vàng loại G)",
+    "en": "Star (G-type yellow dwarf)"
+   },
+   "surface": false,
+   "noSurface": {
+    "vi": "Mặt Trời là quả cầu plasma nóng, không có mặt đất để đứng. Tàu chỉ có thể dừng ở khoảng cách an toàn.",
+    "en": "The Sun is a ball of hot plasma with no ground to stand on. A ship can only hold at a safe distance."
+   },
+   "num": {
+    "dist": null,
+    "distRef": null,
+    "diaKm": 1392684,
+    "diaEarth": 109.2,
+    "massEarth": 333000,
+    "g": 274,
+    "dayH": 609.12,
+    "yearD": null,
+    "tMean": 5505,
+    "tMin": null,
+    "tMax": null,
+    "moons": null
+   },
+   "atmo": {
+    "vi": "Khí quyển ngoài của ngôi sao: chủ yếu hydro (khoảng 73% khối lượng) và heli (khoảng 25%).",
+    "en": "The star's outer layers: mostly hydrogen (about 73% by mass) and helium (about 25%)."
+   },
+   "summary": {
+    "vi": "Một ngôi sao khổng lồ chứa 99,86% khối lượng cả Hệ Mặt Trời. Trong lõi, hydro hợp nhất thành heli ở khoảng 15 triệu độ C, tạo ra ánh sáng nuôi sống mọi sự sống trên Trái Đất.",
+    "en": "A giant star holding 99.86% of the Solar System's mass. In its core, hydrogen fuses into helium at about 15 million degrees C, making the light that powers all life on Earth."
+   },
+   "facts": {
+    "vi": [
+     "Ánh sáng từ Mặt Trời mất khoảng 8 phút 20 giây để đến Trái Đất.",
+     "Có thể xếp vừa khoảng 1,3 triệu Trái Đất bên trong thể tích của nó.",
+     "Nó tự quay không đều: xích đạo quay một vòng khoảng 25 ngày, vùng cực khoảng 35 ngày."
+    ],
+    "en": [
+     "Sunlight takes about 8 minutes 20 seconds to reach Earth.",
+     "About 1.3 million Earths would fit inside its volume.",
+     "It spins unevenly: the equator turns once in about 25 days, the poles in about 35."
+    ]
+   },
+   "missions": [
+    {
+     "n": "SOHO",
+     "y": 1995
+    },
+    {
+     "n": "Solar Orbiter",
+     "y": 2020
+    },
+    {
+     "n": "Parker Solar Probe",
+     "y": 2018
+    }
+   ],
+   "sky": {
+    "vi": "Không có chỗ đứng. Ở khoảng cách an toàn, Mặt Trời chiếm gần trọn tầm nhìn và chói đến mức mọi thiết bị đều cần kính lọc đặc biệt.",
+    "en": "There is nowhere to stand. From a safe distance the Sun fills most of your view and is so bright every instrument needs a special filter."
+   }
+  },
+  {
+   "id": "sao-thuy",
+   "group": "rocky",
+   "parent": "mat-troi",
+   "name": {
+    "vi": "Sao Thủy",
+    "en": "Mercury"
+   },
+   "kind": {
+    "vi": "Hành tinh đá",
+    "en": "Rocky planet"
+   },
+   "surface": true,
+   "num": {
+    "dist": 57900000,
+    "distRef": "mat-troi",
+    "diaKm": 4879,
+    "diaEarth": 0.383,
+    "massEarth": 0.0553,
+    "g": 3.7,
+    "dayH": 4222.6,
+    "yearD": 88,
+    "tMean": 167,
+    "tMin": -173,
+    "tMax": 427,
+    "moons": 0
+   },
+   "atmo": {
+    "vi": "Gần như không có, chỉ là lớp khí cực mỏng (ngoại quyển) nên nhiệt không được giữ lại.",
+    "en": "Almost none, only a whisper of gas (an exosphere), so heat is not retained."
+   },
+   "summary": {
+    "vi": "Hành tinh nhỏ nhất và gần Mặt Trời nhất, chi chít hố va chạm như Mặt Trăng. Ban ngày nóng tới 427 độ C, ban đêm lạnh xuống âm 173 độ C vì không có khí quyển giữ nhiệt.",
+    "en": "The smallest planet and the closest to the Sun, covered in craters like the Moon. Days reach 427 C and nights drop to minus 173 C because no atmosphere holds the heat."
+   },
+   "facts": {
+    "vi": [
+     "Một ngày nắng trên Sao Thủy (từ lúc mặt trời mọc đến lần mọc kế tiếp) dài khoảng 176 ngày Trái Đất, gấp đôi một năm của nó.",
+     "Dù nóng bỏng, băng nước vẫn tồn tại trong các miệng hố ở cực không bao giờ có nắng.",
+     "Nó co lại hàng chục km theo thời gian khi lõi sắt nguội đi, tạo ra các vách đá dài."
+    ],
+    "en": [
+     "One sunrise to the next on Mercury lasts about 176 Earth days, twice as long as its year.",
+     "Despite the heat, water ice survives inside polar craters that never see sunlight.",
+     "It has shrunk by several kilometres as its iron core cooled, creating long cliffs."
+    ]
+   },
+   "missions": [
+    {
+     "n": "Mariner 10",
+     "y": 1974
+    },
+    {
+     "n": "MESSENGER",
+     "y": 2011
+    },
+    {
+     "n": "BepiColombo",
+     "y": 2026
+    }
+   ],
+   "sky": {
+    "vi": "Bầu trời đen kịt, sao hiện cả ban ngày. Mặt Trời trông to gấp khoảng 2,5 lần so với nhìn từ Trái Đất và chói gắt.",
+    "en": "A black sky with stars visible even by day. The Sun looks roughly 2.5 times wider than from Earth, and harsh."
+   }
+  },
+  {
+   "id": "sao-kim",
+   "group": "rocky",
+   "parent": "mat-troi",
+   "name": {
+    "vi": "Sao Kim",
+    "en": "Venus"
+   },
+   "kind": {
+    "vi": "Hành tinh đá",
+    "en": "Rocky planet"
+   },
+   "surface": true,
+   "num": {
+    "dist": 108200000,
+    "distRef": "mat-troi",
+    "diaKm": 12104,
+    "diaEarth": 0.949,
+    "massEarth": 0.815,
+    "g": 8.87,
+    "dayH": 2802,
+    "yearD": 224.7,
+    "tMean": 464,
+    "tMin": null,
+    "tMax": null,
+    "moons": 0
+   },
+   "atmo": {
+    "vi": "Rất dày, khoảng 96,5% là CO2, áp suất bề mặt khoảng 92 lần Trái Đất; mây axit sulfuric.",
+    "en": "Very thick, about 96.5% CO2, surface pressure about 92 times Earth's; clouds of sulfuric acid."
+   },
+   "summary": {
+    "vi": "Chị em song sinh của Trái Đất về kích thước nhưng là một lò nung: 464 độ C, nóng hơn cả Sao Thủy. Bề mặt bị che kín bởi lớp mây axit và áp suất đủ nghiền nát nhiều tàu đổ bộ.",
+    "en": "Earth's twin in size, but an oven: 464 C, hotter even than Mercury. Its surface hides beneath acid clouds under crushing pressure that destroyed many landers."
+   },
+   "facts": {
+    "vi": [
+     "Một ngày (quay quanh trục khoảng 243 ngày) dài hơn một năm (khoảng 225 ngày).",
+     "Nó quay ngược chiều với hầu hết hành tinh, nên Mặt Trời mọc ở hướng tây.",
+     "Tàu Venera 13 của Liên Xô (1982) chụp ảnh màu từ bề mặt và sống sót khoảng 2 giờ."
+    ],
+    "en": [
+     "A day (about 243 Earth days to spin once) is longer than its year (about 225 days).",
+     "It spins backwards compared with most planets, so the Sun rises in the west.",
+     "The Soviet Venera 13 (1982) sent colour photos from the surface and lasted about 2 hours."
+    ]
+   },
+   "missions": [
+    {
+     "n": "Venera 7",
+     "y": 1970
+    },
+    {
+     "n": "Venera 13",
+     "y": 1982
+    },
+    {
+     "n": "Magellan",
+     "y": 1990
+    },
+    {
+     "n": "Akatsuki",
+     "y": 2015
+    }
+   ],
+   "sky": {
+    "vi": "Mây dày che kín trời, ánh sáng mờ màu cam. Nếu nhìn xuyên được, Mặt Trời sẽ mọc ở phía tây.",
+    "en": "Thick clouds block the sky under a dim orange light. If you could see through, the Sun would rise in the west."
+   }
+  },
+  {
+   "id": "trai-dat",
+   "group": "rocky",
+   "parent": "mat-troi",
+   "name": {
+    "vi": "Trái Đất",
+    "en": "Earth"
+   },
+   "kind": {
+    "vi": "Hành tinh đá",
+    "en": "Rocky planet"
+   },
+   "surface": true,
+   "num": {
+    "dist": 149600000,
+    "distRef": "mat-troi",
+    "diaKm": 12756,
+    "diaEarth": 1,
+    "massEarth": 1,
+    "g": 9.8,
+    "dayH": 24,
+    "yearD": 365.25,
+    "tMean": 15,
+    "tMin": -89,
+    "tMax": 57,
+    "moons": 1
+   },
+   "atmo": {
+    "vi": "Khoảng 78% nitơ, 21% oxy; có mây, mưa và lớp ozon che tia cực tím.",
+    "en": "About 78% nitrogen and 21% oxygen, with clouds, rain and an ozone layer that screens ultraviolet light."
+   },
+   "summary": {
+    "vi": "Ngôi nhà của chúng ta và nơi duy nhất được biết là có sự sống. Khoảng 71% bề mặt là nước lỏng, khí quyển vừa đủ giữ ấm và Mặt Trăng giữ cho trục quay ổn định.",
+    "en": "Our home and the only place known to harbour life. About 71% of its surface is liquid water, its air keeps it warm, and the Moon steadies its tilt."
+   },
+   "facts": {
+    "vi": [
+     "Trái Đất lao quanh Mặt Trời với tốc độ khoảng 107.000 km/giờ.",
+     "Nhiệt độ ghi nhận thấp nhất là khoảng -89 độ C (Nam Cực), cao nhất khoảng 57 độ C (Thung lũng Chết).",
+     "Lõi ngoài bằng sắt nóng chảy tạo ra từ trường bảo vệ chúng ta khỏi gió Mặt Trời."
+    ],
+    "en": [
+     "Earth races around the Sun at about 107,000 km/h.",
+     "Recorded extremes: about -89 C (Antarctica) and about 57 C (Death Valley).",
+     "A liquid iron outer core generates a magnetic field that shields us from the solar wind."
+    ]
+   },
+   "missions": [
+    {
+     "n": "Sputnik 1",
+     "y": 1957
+    },
+    {
+     "n": "Apollo 8 (Earthrise)",
+     "y": 1968
+    },
+    {
+     "n": {
+      "vi": "Trạm vũ trụ quốc tế (ISS)",
+      "en": "International Space Station"
+     },
+     "y": 1998
+    }
+   ],
+   "sky": {
+    "vi": "Bầu trời xanh vì khí quyển tán xạ ánh sáng xanh; ban đêm thấy Mặt Trăng và hàng nghìn ngôi sao bằng mắt thường.",
+    "en": "The sky is blue because air scatters blue light; at night you can see the Moon and thousands of stars unaided."
+   }
+  },
+  {
+   "id": "mat-trang",
+   "group": "moon",
+   "parent": "trai-dat",
+   "name": {
+    "vi": "Mặt Trăng",
+    "en": "The Moon"
+   },
+   "kind": {
+    "vi": "Vệ tinh của Trái Đất",
+    "en": "Moon of Earth"
+   },
+   "surface": true,
+   "num": {
+    "dist": 384400,
+    "distRef": "trai-dat",
+    "diaKm": 3475,
+    "diaEarth": 0.273,
+    "massEarth": 0.0123,
+    "g": 1.62,
+    "dayH": 708.7,
+    "yearD": 27.3,
+    "tMean": -20,
+    "tMin": -173,
+    "tMax": 127,
+    "moons": 0
+   },
+   "atmo": {
+    "vi": "Gần như không có (ngoại quyển cực mỏng), nên bầu trời đen kể cả ban ngày.",
+    "en": "Practically none (a very thin exosphere), so the sky is black even by day."
+   },
+   "summary": {
+    "vi": "Vệ tinh tự nhiên duy nhất của Trái Đất, và là thiên thể duy nhất ngoài Trái Đất mà con người từng đặt chân: 12 người đi bộ trên đó từ 1969 đến 1972. Trọng lực chỉ bằng 1/6 Trái Đất.",
+    "en": "Earth's only natural satellite and the only other world humans have walked on: 12 people between 1969 and 1972. Gravity is just one sixth of Earth's."
+   },
+   "facts": {
+    "vi": [
+     "Mặt Trăng luôn quay một mặt về phía Trái Đất, và đang dần rời xa khoảng 3,8 cm mỗi năm.",
+     "Dấu chân phi hành gia sẽ còn rất lâu vì không có gió hay mưa xóa đi.",
+     "Một ngày Mặt Trăng (từ rạng đông đến rạng đông) dài khoảng 29,5 ngày Trái Đất."
+    ],
+    "en": [
+     "The Moon always shows the same face to Earth and is drifting away about 3.8 cm each year.",
+     "Astronaut footprints will last a very long time since no wind or rain erases them.",
+     "One lunar day (sunrise to sunrise) lasts about 29.5 Earth days."
+    ]
+   },
+   "missions": [
+    {
+     "n": "Luna 2",
+     "y": 1959
+    },
+    {
+     "n": "Apollo 11",
+     "y": 1969
+    },
+    {
+     "n": "Chang'e 4",
+     "y": 2019
+    },
+    {
+     "n": "Chandrayaan-3",
+     "y": 2023
+    }
+   ],
+   "sky": {
+    "vi": "Bầu trời đen kịt, sao không nhấp nháy. Trái Đất treo lơ lửng, trông to gấp khoảng 3,7 lần Mặt Trăng nhìn từ nhà.",
+    "en": "A black sky of steady, unblinking stars. Earth hangs in it, looking about 3.7 times wider than the Moon does from home."
+   }
+  },
+  {
+   "id": "sao-hoa",
+   "group": "rocky",
+   "parent": "mat-troi",
+   "name": {
+    "vi": "Sao Hỏa",
+    "en": "Mars"
+   },
+   "kind": {
+    "vi": "Hành tinh đá",
+    "en": "Rocky planet"
+   },
+   "surface": true,
+   "num": {
+    "dist": 227900000,
+    "distRef": "mat-troi",
+    "diaKm": 6792,
+    "diaEarth": 0.532,
+    "massEarth": 0.107,
+    "g": 3.73,
+    "dayH": 24.7,
+    "yearD": 687,
+    "tMean": -65,
+    "tMin": -140,
+    "tMax": 20,
+    "moons": 2
+   },
+   "atmo": {
+    "vi": "Rất loãng, khoảng 95% CO2; áp suất chỉ khoảng 0,6% Trái Đất.",
+    "en": "Very thin, about 95% CO2; pressure only about 0.6% of Earth's."
+   },
+   "summary": {
+    "vi": "Hành tinh đỏ với sa mạc băng giá, núi lửa lớn nhất Hệ Mặt Trời và dấu vết của sông hồ cổ. Đây là hành tinh duy nhất mà tới nay chỉ có robot đi lại trên bề mặt.",
+    "en": "The red planet: frozen deserts, the Solar System's tallest volcano and traces of ancient rivers and lakes. Only robots have roamed its surface so far."
+   },
+   "facts": {
+    "vi": [
+     "Olympus Mons cao khoảng 22 km, gần gấp 2,5 lần đỉnh Everest.",
+     "Hẻm núi Valles Marineris dài khoảng 4.000 km, tương đương bề ngang nước Mỹ.",
+     "Một ngày trên Sao Hỏa dài 24 giờ 37 phút, gần giống Trái Đất."
+    ],
+    "en": [
+     "Olympus Mons stands about 22 km high, nearly 2.5 times Mount Everest.",
+     "The Valles Marineris canyon runs about 4,000 km, roughly the width of the United States.",
+     "A Martian day lasts 24 hours 37 minutes, very close to Earth's."
+    ]
+   },
+   "missions": [
+    {
+     "n": "Viking 1",
+     "y": 1976
+    },
+    {
+     "n": "Sojourner",
+     "y": 1997
+    },
+    {
+     "n": "Curiosity",
+     "y": 2012
+    },
+    {
+     "n": "Perseverance",
+     "y": 2021
+    }
+   ],
+   "sky": {
+    "vi": "Bầu trời màu bơ sữa vì bụi mịn; hoàng hôn lại có màu xanh lam. Mặt Trời nhỏ hơn khoảng 1,5 lần so với từ Trái Đất, và có hai mặt trăng nhỏ: Phobos và Deimos.",
+    "en": "A butterscotch sky from fine dust, yet sunsets glow blue. The Sun looks about 1.5 times smaller than from Earth, and two small moons, Phobos and Deimos, cross the sky."
+   }
+  },
+  {
+   "id": "ceres",
+   "group": "small",
+   "parent": "mat-troi",
+   "name": {
+    "vi": "Ceres",
+    "en": "Ceres"
+   },
+   "kind": {
+    "vi": "Hành tinh lùn (vành đai tiểu hành tinh)",
+    "en": "Dwarf planet (asteroid belt)"
+   },
+   "surface": true,
+   "num": {
+    "dist": 413700000,
+    "distRef": "mat-troi",
+    "diaKm": 939,
+    "diaEarth": 0.074,
+    "massEarth": 0.000157,
+    "g": 0.27,
+    "dayH": 9.07,
+    "yearD": 1681,
+    "tMean": -105,
+    "tMin": null,
+    "tMax": null,
+    "moons": 0
+   },
+   "atmo": {
+    "vi": "Không có khí quyển đáng kể.",
+    "en": "No significant atmosphere."
+   },
+   "summary": {
+    "vi": "Vật thể lớn nhất trong vành đai tiểu hành tinh, chiếm khoảng một phần ba khối lượng cả vành đai. Dưới lớp vỏ có thể còn nước muối; các đốm sáng trong hố Occator là muối khoáng.",
+    "en": "The largest object in the asteroid belt, holding about a third of the belt's mass. Salty water may lie beneath its crust; the bright spots in Occator crater are mineral salts."
+   },
+   "facts": {
+    "vi": [
+     "Được phát hiện năm 1801, lúc đầu được coi là hành tinh thứ tám, rồi là tiểu hành tinh, từ 2006 là hành tinh lùn.",
+     "Tàu Dawn là tàu đầu tiên quỹ đạo quanh một hành tinh lùn (2015).",
+     "Các đốm sáng trong hố Occator chủ yếu là natri cacbonat."
+    ],
+    "en": [
+     "Found in 1801, it was first called a planet, then an asteroid, and since 2006 a dwarf planet.",
+     "NASA's Dawn became the first craft to orbit a dwarf planet (2015).",
+     "The bright spots in Occator crater are mostly sodium carbonate."
+    ]
+   },
+   "missions": [
+    {
+     "n": "Dawn",
+     "y": 2015
+    }
+   ],
+   "sky": {
+    "vi": "Mặt Trời nhỏ hơn khoảng 2,8 lần so với từ Trái Đất; một ngày chỉ khoảng 9 giờ. Bạn nhẹ đến mức nhảy nhẹ cũng bay lên rất cao.",
+    "en": "The Sun looks about 2.8 times smaller than from Earth and a day lasts only about 9 hours. You are so light a small hop launches you high."
+   }
+  },
+  {
+   "id": "vesta",
+   "group": "small",
+   "parent": "mat-troi",
+   "name": {
+    "vi": "Vesta",
+    "en": "Vesta"
+   },
+   "kind": {
+    "vi": "Tiểu hành tinh lớn",
+    "en": "Large asteroid"
+   },
+   "surface": true,
+   "num": {
+    "dist": 353000000,
+    "distRef": "mat-troi",
+    "diaKm": 525,
+    "diaEarth": 0.041,
+    "massEarth": 4.34e-05,
+    "g": 0.25,
+    "dayH": 5.34,
+    "yearD": 1325,
+    "tMean": null,
+    "tMin": null,
+    "tMax": null,
+    "moons": 0
+   },
+   "atmo": {
+    "vi": "Không có khí quyển.",
+    "en": "No atmosphere."
+   },
+   "summary": {
+    "vi": "Tiểu hành tinh có thể nhìn thấy bằng mắt thường khi trời tối và trong. Nó mang một vết sẹo khổng lồ ở cực nam, nơi có ngọn núi cao khoảng 20 km do một vụ va chạm tạo ra.",
+    "en": "An asteroid that can sometimes be seen with the naked eye under dark skies. A giant impact scar at its south pole holds a mountain about 20 km tall."
+   },
+   "facts": {
+    "vi": [
+     "Nó có lõi, lớp phủ và vỏ riêng, giống một hành tinh đá thu nhỏ.",
+     "Nhiều thiên thể rơi xuống Trái Đất dưới dạng thiên thạch là mảnh văng ra từ Vesta.",
+     "Núi trung tâm của hố Rheasilvia cao gần gấp 2,5 lần Everest."
+    ],
+    "en": [
+     "It has its own core, mantle and crust, like a miniature rocky planet.",
+     "Many meteorites that reach Earth are fragments blasted off Vesta.",
+     "The central peak of the Rheasilvia basin is nearly 2.5 times the height of Everest."
+    ]
+   },
+   "missions": [
+    {
+     "n": "Dawn",
+     "y": 2011
+    }
+   ],
+   "sky": {
+    "vi": "Một ngày chỉ khoảng 5 giờ. Đường chân trời rất gần, thấy rõ độ cong của một thế giới nhỏ.",
+    "en": "A day lasts only about 5 hours. The horizon is close, and the curve of a small world is easy to see."
+   }
+  },
+  {
+   "id": "bennu",
+   "group": "small",
+   "parent": "mat-troi",
+   "name": {
+    "vi": "Bennu",
+    "en": "Bennu"
+   },
+   "kind": {
+    "vi": "Tiểu hành tinh gần Trái Đất",
+    "en": "Near-Earth asteroid"
+   },
+   "surface": true,
+   "num": {
+    "dist": 168400000,
+    "distRef": "mat-troi",
+    "diaKm": 0.49,
+    "diaEarth": 4e-05,
+    "massEarth": 1.23e-11,
+    "g": 8e-05,
+    "dayH": 4.3,
+    "yearD": 436.6,
+    "tMean": null,
+    "tMin": null,
+    "tMax": null,
+    "moons": 0
+   },
+   "atmo": {
+    "vi": "Không có khí quyển.",
+    "en": "No atmosphere."
+   },
+   "summary": {
+    "vi": "Đống đá vụn giàu carbon rộng khoảng nửa km, hình con quay. Tàu OSIRIS-REx đã lấy mẫu năm 2020 và mang khoảng 121 gam về Trái Đất năm 2023, chứa cả nước và các phân tử hữu cơ.",
+    "en": "A carbon-rich rubble pile about half a kilometre wide, shaped like a spinning top. OSIRIS-REx sampled it in 2020 and brought about 121 grams home in 2023, with water-bearing minerals and organic molecules."
+   },
+   "facts": {
+    "vi": [
+     "Trọng lực nhỏ đến mức vận tốc thoát chỉ khoảng 20 cm/giây.",
+     "Mẫu đá mang về chứa các axit amin và nhiều khoáng vật mang nước.",
+     "Quỹ đạo của Bennu cắt gần quỹ đạo Trái Đất; xác suất va chạm trong 160 năm tới rất nhỏ (khoảng 1/2.700 vào năm 2182)."
+    ],
+    "en": [
+     "Gravity is so weak that escape speed is only about 20 cm per second.",
+     "The returned sample contains amino acids and many water-bearing minerals.",
+     "Bennu's orbit passes near Earth's; the chance of impact in the next 160 years is very small (about 1 in 2,700 in 2182)."
+    ]
+   },
+   "missions": [
+    {
+     "n": "OSIRIS-REx",
+     "y": 2018
+    },
+    {
+     "n": {
+      "vi": "Mẫu về tới Trái Đất",
+      "en": "Sample returned to Earth"
+     },
+     "y": 2023
+    }
+   ],
+   "sky": {
+    "vi": "Chỉ cách mặt đất vài mét là đã là khoảng không: một cú nhảy mạnh có thể đưa bạn ra khỏi tiểu hành tinh. Một ngày chỉ 4,3 giờ.",
+    "en": "A few metres up is already open space: a strong jump could carry you off the asteroid. A day lasts only 4.3 hours."
+   }
+  },
+  {
+   "id": "sao-moc",
+   "group": "giant",
+   "parent": "mat-troi",
+   "name": {
+    "vi": "Sao Mộc",
+    "en": "Jupiter"
+   },
+   "kind": {
+    "vi": "Hành tinh khí khổng lồ",
+    "en": "Gas giant"
+   },
+   "surface": false,
+   "noSurface": {
+    "vi": "Sao Mộc không có mặt đất rắn: chỉ là khí và chất lỏng, đặc dần theo độ sâu. Bạn chỉ có thể lơ lửng trong tầng mây.",
+    "en": "Jupiter has no solid surface: just gas and liquid growing denser with depth. You can only float among the clouds."
+   },
+   "num": {
+    "dist": 778500000,
+    "distRef": "mat-troi",
+    "diaKm": 142984,
+    "diaEarth": 11.2,
+    "massEarth": 317.8,
+    "g": 24.79,
+    "dayH": 9.9,
+    "yearD": 4333,
+    "tMean": -110,
+    "tMin": null,
+    "tMax": null,
+    "moons": 115,
+    "moonsYear": 2026
+   },
+   "atmo": {
+    "vi": "Khoảng 90% hydro, 10% heli; các dải mây amoniac và bão khổng lồ.",
+    "en": "About 90% hydrogen and 10% helium; bands of ammonia clouds and giant storms."
+   },
+   "summary": {
+    "vi": "Hành tinh lớn nhất, nặng gấp hơn 2,5 lần tổng mọi hành tinh còn lại. Cơn bão Vết Đỏ Lớn đã được quan sát hơn 150 năm và đủ rộng để chứa cả Trái Đất.",
+    "en": "The largest planet, more than 2.5 times as massive as all the others combined. The Great Red Spot storm has been watched for over 150 years and is wide enough to hold Earth."
+   },
+   "facts": {
+    "vi": [
+     "Một ngày chỉ khoảng 9,9 giờ: ngày ngắn nhất trong các hành tinh.",
+     "Nó có hệ vệ tinh đồ sộ, gồm bốn mặt trăng lớn Galileo: Io, Europa, Ganymede, Callisto.",
+     "Nhiệt độ ghi ở mức áp suất 1 bar khoảng -110 độ C; càng sâu càng nóng."
+    ],
+    "en": [
+     "A day lasts only about 9.9 hours, the shortest of any planet.",
+     "It has a huge family of moons, including the four large Galilean moons: Io, Europa, Ganymede and Callisto.",
+     "At the 1-bar pressure level it is about -110 C; deeper down it gets hotter."
+    ]
+   },
+   "missions": [
+    {
+     "n": "Pioneer 10",
+     "y": 1973
+    },
+    {
+     "n": "Voyager 1 & 2",
+     "y": 1979
+    },
+    {
+     "n": "Galileo",
+     "y": 1995
+    },
+    {
+     "n": "Juno",
+     "y": 2016
+    }
+   ],
+   "sky": {
+    "vi": "Lơ lửng trong mây, bạn thấy bầu trời nhiều lớp amoniac; Mặt Trời nhỏ hơn khoảng 5 lần so với từ Trái Đất và bão sét nổ khắp nơi. Bạn nặng hơn khoảng 2,5 lần.",
+    "en": "Floating in the clouds you would see layered ammonia skies; the Sun is about 5 times smaller than from Earth and lightning flashes below. You would weigh about 2.5 times more."
+   }
+  },
+  {
+   "id": "europa",
+   "group": "moon",
+   "parent": "sao-moc",
+   "name": {
+    "vi": "Europa",
+    "en": "Europa"
+   },
+   "kind": {
+    "vi": "Vệ tinh của Sao Mộc",
+    "en": "Moon of Jupiter"
+   },
+   "surface": true,
+   "num": {
+    "dist": 671000,
+    "distRef": "sao-moc",
+    "diaKm": 3122,
+    "diaEarth": 0.245,
+    "massEarth": 0.008,
+    "g": 1.31,
+    "dayH": 85.2,
+    "yearD": 3.55,
+    "tMean": -160,
+    "tMin": null,
+    "tMax": null,
+    "moons": 0
+   },
+   "atmo": {
+    "vi": "Cực mỏng, chủ yếu là oxy.",
+    "en": "Extremely thin, mostly oxygen."
+   },
+   "summary": {
+    "vi": "Vệ tinh phủ băng với đại dương nước mặn ngầm bên dưới, có thể chứa lượng nước gấp khoảng hai lần các đại dương Trái Đất. Đây là một trong những nơi hứa hẹn nhất để tìm sự sống ngoài Trái Đất.",
+    "en": "An ice-covered moon with a salty ocean beneath, possibly holding about twice as much water as Earth's oceans. One of the most promising places to look for life beyond Earth."
+   },
+   "facts": {
+    "vi": [
+     "Bề mặt băng đầy vết nứt dài màu nâu đỏ.",
+     "Lực hút của Sao Mộc nhào nặn vệ tinh và làm nóng đại dương bên dưới.",
+     "Tàu Europa Clipper phóng năm 2024, dự kiến đến nơi năm 2030."
+    ],
+    "en": [
+     "Its icy surface is crossed by long reddish-brown cracks.",
+     "Jupiter's tides flex the moon and keep the ocean below warm.",
+     "Europa Clipper launched in 2024 and is due to arrive in 2030."
+    ]
+   },
+   "missions": [
+    {
+     "n": "Voyager 2",
+     "y": 1979
+    },
+    {
+     "n": "Galileo",
+     "y": 1995
+    },
+    {
+     "n": "Europa Clipper",
+     "y": 2024
+    }
+   ],
+   "sky": {
+    "vi": "Sao Mộc khổng lồ chiếm một phần bầu trời, luôn ở cùng một chỗ vì Europa quay một mặt về phía nó. Mặt đất là băng nứt nẻ, lạnh khoảng -160 độ C.",
+    "en": "Giant Jupiter fills part of the sky, always in the same spot as Europa keeps one face toward it. The ground is cracked ice at about -160 C."
+   }
+  },
+  {
+   "id": "io",
+   "group": "moon",
+   "parent": "sao-moc",
+   "name": {
+    "vi": "Io",
+    "en": "Io"
+   },
+   "kind": {
+    "vi": "Vệ tinh của Sao Mộc",
+    "en": "Moon of Jupiter"
+   },
+   "surface": true,
+   "num": {
+    "dist": 421800,
+    "distRef": "sao-moc",
+    "diaKm": 3643,
+    "diaEarth": 0.286,
+    "massEarth": 0.015,
+    "g": 1.8,
+    "dayH": 42.5,
+    "yearD": 1.77,
+    "tMean": -143,
+    "tMin": null,
+    "tMax": null,
+    "moons": 0
+   },
+   "atmo": {
+    "vi": "Rất mỏng, chủ yếu là lưu huỳnh đioxit từ núi lửa.",
+    "en": "Very thin, mostly sulfur dioxide from volcanoes."
+   },
+   "summary": {
+    "vi": "Thiên thể có núi lửa hoạt động mạnh nhất Hệ Mặt Trời, với hơn 400 núi lửa đang hoạt động. Các cột dung nham và lưu huỳnh phun cao hàng trăm km, nhuộm bề mặt vàng, cam, đỏ.",
+    "en": "The most volcanically active body in the Solar System, with over 400 active volcanoes. Plumes of lava and sulfur shoot hundreds of kilometres up, painting the surface yellow, orange and red."
+   },
+   "facts": {
+    "vi": [
+     "Nguồn nhiệt đến từ lực triều của Sao Mộc và các vệ tinh khác kéo xé lòng Io.",
+     "Dung nham có thể nóng trên 1.600 độ C dù bề mặt nói chung rất lạnh.",
+     "Voyager 1 phát hiện núi lửa trên Io năm 1979, lần đầu thấy núi lửa đang phun ngoài Trái Đất."
+    ],
+    "en": [
+     "Its heat comes from tidal pulling by Jupiter and the other moons, which flexes Io's interior.",
+     "Lava can exceed 1,600 C even though the general surface is very cold.",
+     "Voyager 1 spotted Io's volcanoes in 1979, the first active volcanoes seen beyond Earth."
+    ]
+   },
+   "missions": [
+    {
+     "n": "Voyager 1",
+     "y": 1979
+    },
+    {
+     "n": "Galileo",
+     "y": 1995
+    },
+    {
+     "n": "Juno",
+     "y": 2023
+    }
+   ],
+   "sky": {
+    "vi": "Sao Mộc to khủng khiếp trên đầu, và những cột núi lửa sáng rực phun lên ngoài vũ trụ. Chạy tới đâu cũng có tia lửa lưu huỳnh.",
+    "en": "Jupiter looms enormous overhead and glowing volcanic plumes spray into space. Sulfur and lava are everywhere."
+   }
+  },
+  {
+   "id": "sao-tho",
+   "group": "giant",
+   "parent": "mat-troi",
+   "name": {
+    "vi": "Sao Thổ",
+    "en": "Saturn"
+   },
+   "kind": {
+    "vi": "Hành tinh khí khổng lồ",
+    "en": "Gas giant"
+   },
+   "surface": false,
+   "noSurface": {
+    "vi": "Sao Thổ không có mặt đất rắn: chỉ là khí và chất lỏng. Bạn chỉ có thể lơ lửng trong tầng mây.",
+    "en": "Saturn has no solid surface: just gas and liquid. You can only float among the clouds."
+   },
+   "num": {
+    "dist": 1432000000,
+    "distRef": "mat-troi",
+    "diaKm": 120536,
+    "diaEarth": 9.45,
+    "massEarth": 95.2,
+    "g": 10.44,
+    "dayH": 10.7,
+    "yearD": 10756,
+    "tMean": -140,
+    "tMin": null,
+    "tMax": null,
+    "moons": 274,
+    "moonsYear": 2025
+   },
+   "atmo": {
+    "vi": "Chủ yếu hydro và heli, có những cơn gió vượt 1.000 km/giờ.",
+    "en": "Mostly hydrogen and helium, with winds exceeding 1,000 km/h."
+   },
+   "summary": {
+    "vi": "Chúa tể của những vành đai: hệ vành băng rộng hàng trăm nghìn km nhưng dày chỉ cỡ vài chục mét. Sao Thổ nhẹ đến mức, nếu có bể nước đủ lớn, nó sẽ nổi.",
+    "en": "Lord of the rings: icy rings spanning hundreds of thousands of kilometres yet mostly only tens of metres thick. Saturn is so light it would float in a big enough pool of water."
+   },
+   "facts": {
+    "vi": [
+     "Khối lượng riêng trung bình thấp hơn nước (khoảng 0,69 g/cm³).",
+     "Cực bắc có một cơn bão hình lục giác khổng lồ.",
+     "Tàu Cassini nghiên cứu Sao Thổ suốt 13 năm (2004–2017) rồi lao vào khí quyển để kết thúc sứ mệnh."
+    ],
+    "en": [
+     "Its average density is lower than water (about 0.69 g/cm3).",
+     "A giant hexagon-shaped storm sits at its north pole.",
+     "Cassini studied Saturn for 13 years (2004-2017) before diving into its atmosphere to end the mission."
+    ]
+   },
+   "missions": [
+    {
+     "n": "Pioneer 11",
+     "y": 1979
+    },
+    {
+     "n": "Voyager 1 & 2",
+     "y": 1980
+    },
+    {
+     "n": "Cassini-Huygens",
+     "y": 2004
+    }
+   ],
+   "sky": {
+    "vi": "Lơ lửng trong mây, bạn thấy một vòm trời vàng nhạt; vành đai là một vòng cung sáng bắc ngang bầu trời. Mặt Trời nhỏ hơn khoảng 9 lần so với từ Trái Đất.",
+    "en": "Floating in the clouds you would see a pale golden sky with the rings arching across it. The Sun looks about 9 times smaller than from Earth."
+   }
+  },
+  {
+   "id": "titan",
+   "group": "moon",
+   "parent": "sao-tho",
+   "name": {
+    "vi": "Titan",
+    "en": "Titan"
+   },
+   "kind": {
+    "vi": "Vệ tinh của Sao Thổ",
+    "en": "Moon of Saturn"
+   },
+   "surface": true,
+   "num": {
+    "dist": 1221870,
+    "distRef": "sao-tho",
+    "diaKm": 5150,
+    "diaEarth": 0.404,
+    "massEarth": 0.0225,
+    "g": 1.35,
+    "dayH": 382.7,
+    "yearD": 15.95,
+    "tMean": -179,
+    "tMin": null,
+    "tMax": null,
+    "moons": 0
+   },
+   "atmo": {
+    "vi": "Dày hơn Trái Đất (áp suất khoảng 1,5 bar), khoảng 95% nitơ và vài phần trăm metan.",
+    "en": "Thicker than Earth's (about 1.5 bar), roughly 95% nitrogen with a few percent methane."
+   },
+   "summary": {
+    "vi": "Vệ tinh duy nhất có khí quyển dày và là nơi duy nhất ngoài Trái Đất có sông, hồ và biển ổn định trên bề mặt, nhưng chứa metan và êtan lỏng thay vì nước. Mưa, mây và cồn cát đều có thật.",
+    "en": "The only moon with a thick atmosphere and the only other place with stable rivers, lakes and seas on its surface, filled with liquid methane and ethane instead of water. Rain, clouds and dunes are all real."
+   },
+   "facts": {
+    "vi": [
+     "Tàu Huygens đáp xuống Titan ngày 14/1/2005, lần hạ cánh xa Trái Đất nhất cho tới nay.",
+     "Do khí quyển dày và trọng lực thấp, về lý thuyết con người có thể bay bằng cánh gắn vào tay.",
+     "Tàu Dragonfly của NASA, một trực thăng cỡ ô tô, dự kiến phóng 2028 và đến Titan khoảng 2034."
+    ],
+    "en": [
+     "The Huygens probe landed on Titan on 14 January 2005, the most distant landing from Earth so far.",
+     "With thick air and low gravity, a person could in theory fly using wings strapped to the arms.",
+     "NASA's Dragonfly, a car-sized rotorcraft, is planned to launch in 2028 and reach Titan around 2034."
+    ]
+   },
+   "missions": [
+    {
+     "n": "Voyager 1",
+     "y": 1980
+    },
+    {
+     "n": "Huygens",
+     "y": 2005
+    },
+    {
+     "n": "Dragonfly",
+     "y": 2028
+    }
+   ],
+   "sky": {
+    "vi": "Bầu trời mù màu cam dày đặc, mặt trời chỉ là một quầng mờ và Sao Thổ gần như bị che khuất hoàn toàn từ mặt đất.",
+    "en": "A thick orange haze fills the sky; the Sun is a faint glow and Saturn is almost entirely hidden from the ground."
+   }
+  },
+  {
+   "id": "sao-thien-vuong",
+   "group": "giant",
+   "parent": "mat-troi",
+   "name": {
+    "vi": "Sao Thiên Vương",
+    "en": "Uranus"
+   },
+   "kind": {
+    "vi": "Hành tinh băng khổng lồ",
+    "en": "Ice giant"
+   },
+   "surface": false,
+   "noSurface": {
+    "vi": "Sao Thiên Vương không có mặt đất rắn: lớp ngoài là khí, bên dưới là chất lỏng băng. Bạn chỉ có thể lơ lửng trong tầng mây.",
+    "en": "Uranus has no solid surface: gas on the outside and icy fluids below. You can only float among the clouds."
+   },
+   "num": {
+    "dist": 2867000000,
+    "distRef": "mat-troi",
+    "diaKm": 51118,
+    "diaEarth": 4.01,
+    "massEarth": 14.5,
+    "g": 8.87,
+    "dayH": 17.2,
+    "yearD": 30687,
+    "tMean": -195,
+    "tMin": -224,
+    "tMax": null,
+    "moons": 29,
+    "moonsYear": 2025,
+    "moonsNote": {
+     "vi": "gồm vệ tinh JWST phát hiện năm 2025",
+     "en": "including a moon found by JWST in 2025"
+    }
+   },
+   "atmo": {
+    "vi": "Hydro, heli và metan; metan hấp thụ ánh sáng đỏ nên hành tinh có màu lục lam.",
+    "en": "Hydrogen, helium and methane; methane absorbs red light, giving the planet its cyan colour."
+   },
+   "summary": {
+    "vi": "Hành tinh nằm nghiêng: trục quay lệch tới 98 độ nên nó lăn quanh Mặt Trời như một quả bóng. Mỗi cực có khoảng 42 năm liên tục có nắng rồi 42 năm tối.",
+    "en": "The sideways planet: its axis is tilted 98 degrees so it rolls around the Sun like a ball. Each pole gets about 42 years of sunlight, then 42 years of darkness."
+   },
+   "facts": {
+    "vi": [
+     "William Herschel phát hiện năm 1781, hành tinh đầu tiên tìm ra bằng kính thiên văn.",
+     "Từng ghi nhận nhiệt độ khí quyển thấp tới -224 độ C, lạnh nhất trong các hành tinh.",
+     "Chỉ có Voyager 2 từng ghé thăm (tháng 1/1986)."
+    ],
+    "en": [
+     "William Herschel discovered it in 1781, the first planet found with a telescope.",
+     "Its atmosphere has been measured as cold as -224 C, the coldest of any planet.",
+     "Only Voyager 2 has visited it (January 1986)."
+    ]
+   },
+   "missions": [
+    {
+     "n": "Voyager 2",
+     "y": 1986
+    }
+   ],
+   "sky": {
+    "vi": "Bầu trời xanh lục lam mờ. Mặt Trời chỉ là một điểm sáng nhỏ hơn khoảng 19 lần so với từ Trái Đất; có 13 vành đai mảnh và nhiều vệ tinh.",
+    "en": "A soft cyan sky. The Sun is a bright point about 19 times smaller than from Earth, with 13 thin rings and many moons."
+   }
+  },
+  {
+   "id": "sao-hai-vuong",
+   "group": "giant",
+   "parent": "mat-troi",
+   "name": {
+    "vi": "Sao Hải Vương",
+    "en": "Neptune"
+   },
+   "kind": {
+    "vi": "Hành tinh băng khổng lồ",
+    "en": "Ice giant"
+   },
+   "surface": false,
+   "noSurface": {
+    "vi": "Sao Hải Vương không có mặt đất rắn: lớp ngoài là khí, bên dưới là chất lỏng băng. Bạn chỉ có thể lơ lửng trong tầng mây.",
+    "en": "Neptune has no solid surface: gas on the outside and icy fluids below. You can only float among the clouds."
+   },
+   "num": {
+    "dist": 4515000000,
+    "distRef": "mat-troi",
+    "diaKm": 49528,
+    "diaEarth": 3.88,
+    "massEarth": 17.1,
+    "g": 11.15,
+    "dayH": 16.1,
+    "yearD": 60190,
+    "tMean": -200,
+    "tMin": null,
+    "tMax": null,
+    "moons": 16,
+    "moonsYear": 2025
+   },
+   "atmo": {
+    "vi": "Hydro, heli và metan, màu xanh lam đậm; có những cơn gió nhanh nhất Hệ Mặt Trời.",
+    "en": "Hydrogen, helium and methane with a deep blue colour; home to the fastest winds in the Solar System."
+   },
+   "summary": {
+    "vi": "Hành tinh xa nhất, lạnh và đầy gió: gió có thể vượt 2.000 km/giờ. Nó được tìm ra năm 1846 nhờ tính toán toán học trước khi ai nhìn thấy nó.",
+    "en": "The most distant planet, cold and violently windy: gusts can exceed 2,000 km/h. It was found in 1846 by mathematical prediction before anyone saw it."
+   },
+   "facts": {
+    "vi": [
+     "Một năm trên Sao Hải Vương dài khoảng 165 năm Trái Đất; nó mới hoàn thành vòng quỹ đạo đầu tiên kể từ khi phát hiện vào năm 2011.",
+     "Vệ tinh lớn Triton quay ngược chiều và có thể là một vật thể bị bắt giữ từ vành đai Kuiper.",
+     "Chỉ có Voyager 2 từng ghé thăm (tháng 8/1989)."
+    ],
+    "en": [
+     "A Neptunian year lasts about 165 Earth years; it completed its first orbit since discovery in 2011.",
+     "Its large moon Triton orbits backwards and may be a captured Kuiper belt object.",
+     "Only Voyager 2 has visited it (August 1989)."
+    ]
+   },
+   "missions": [
+    {
+     "n": "Voyager 2",
+     "y": 1989
+    }
+   ],
+   "sky": {
+    "vi": "Bầu trời xanh thẫm. Mặt Trời chỉ là một chấm sáng nhỏ hơn khoảng 30 lần so với từ Trái Đất, nhưng vẫn sáng hơn Trăng tròn của chúng ta hàng trăm lần.",
+    "en": "A deep blue sky. The Sun is a bright point about 30 times smaller than from Earth, yet still hundreds of times brighter than our full Moon."
+   }
+  },
+  {
+   "id": "sao-diem-vuong",
+   "group": "small",
+   "parent": "mat-troi",
+   "name": {
+    "vi": "Sao Diêm Vương",
+    "en": "Pluto"
+   },
+   "kind": {
+    "vi": "Hành tinh lùn (vành đai Kuiper)",
+    "en": "Dwarf planet (Kuiper belt)"
+   },
+   "surface": true,
+   "num": {
+    "dist": 5906000000,
+    "distRef": "mat-troi",
+    "diaKm": 2376,
+    "diaEarth": 0.186,
+    "massEarth": 0.00218,
+    "g": 0.62,
+    "dayH": 153.3,
+    "yearD": 90560,
+    "tMean": -229,
+    "tMin": null,
+    "tMax": null,
+    "moons": 5
+   },
+   "atmo": {
+    "vi": "Rất mỏng, chủ yếu nitơ; xẹp xuống và đóng băng khi hành tinh ra xa Mặt Trời.",
+    "en": "Very thin, mostly nitrogen; it collapses and freezes as the planet moves away from the Sun."
+   },
+   "summary": {
+    "vi": "Thế giới băng giá ở rìa Hệ Mặt Trời, với cánh đồng băng nitơ hình trái tim lớn (Tombaugh Regio) và núi băng nước cao hàng km. Từng là hành tinh thứ chín, từ 2006 là hành tinh lùn.",
+    "en": "An icy world at the Solar System's edge, with a vast heart-shaped nitrogen-ice plain (Tombaugh Regio) and water-ice mountains kilometres high. Once the ninth planet, a dwarf planet since 2006."
+   },
+   "facts": {
+    "vi": [
+     "Clyde Tombaugh phát hiện năm 1930 khi mới 24 tuổi.",
+     "Vệ tinh lớn Charon to bằng khoảng một nửa Sao Diêm Vương, hai thiên thể luôn quay một mặt về nhau.",
+     "Tàu New Horizons bay qua ngày 14/7/2015 sau chặng đường gần 9,5 năm."
+    ],
+    "en": [
+     "Clyde Tombaugh discovered it in 1930 at the age of 24.",
+     "Its large moon Charon is about half Pluto's size, and the two always show the same face to each other.",
+     "New Horizons flew past on 14 July 2015 after a journey of nearly 9.5 years."
+    ]
+   },
+   "missions": [
+    {
+     "n": "New Horizons",
+     "y": 2015
+    }
+   ],
+   "sky": {
+    "vi": "Mặt Trời chỉ còn là một chấm sáng rất nhỏ, nhưng vẫn sáng hơn Trăng tròn ở Trái Đất khoảng 250 lần. Charon treo cố định trên trời.",
+    "en": "The Sun is a tiny bright dot, yet still about 250 times brighter than Earth's full Moon. Charon hangs fixed in the sky."
+   }
+  }
+ ]
+}

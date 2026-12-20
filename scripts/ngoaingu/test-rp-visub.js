@@ -16,10 +16,13 @@ const t = (n, fn) => Promise.resolve(fn()).then(() => (ok++, console.log("  ✓ 
     assert(!V.needs("Bạn thử nói nhé.", "en")); assert(V.needs("How are you?", "en")); assert(!V.needs("元気ですか？", "en"));
     assert(V.needs("元気ですか？", "ja")); assert(V.needs("커피 주세요.", "ko")); assert(!V.needs("How are you?", "ja"));
   });
-  await t("mặc định: vi + A1/A2 bật; vi B1 tắt; en tắt; setOn ghi đè", () => {
-    V.begin({ ui: "vi", level: "A1", lang: "en" }); assert(V.enabled());
-    V.begin({ ui: "vi", level: "B1" }); assert(!V.enabled());
+  await t("mặc định: giao diện vi bật mọi trình độ; en học en tắt; học tiếng Việt bật cả giao diện en; dịch sang Anh", () => {
+    V.begin({ ui: "vi", level: "A1", lang: "en" }); assert(V.enabled()); assert.strictEqual(V.target(), "vi");
+    V.begin({ ui: "vi", level: "B2" }); assert(V.enabled());
     V.begin({ ui: "en", level: "A1" }); assert(!V.enabled());
+    V.begin({ ui: "en", level: "B1", lang: "vi" }); assert(V.enabled()); assert.strictEqual(V.target(), "en");
+    assert(V.needs("Bạn khỏe không?", "vi")); assert(!V.needs("...", "vi"));
+    V.begin({ ui: "vi", lang: "en" });
   });
   await t("put + get: zip theo câu, ghép khi câu server tách khác", () => {
     V.put("Hello! How are you today?", "Xin chào! Hôm nay bạn khỏe không?");
@@ -54,6 +57,14 @@ const t = (n, fn) => Promise.resolve(fn()).then(() => (ok++, console.log("  ✓ 
     const n = seen.length, r2 = await call({ lang: "en", sentences: ["Hello there!"] });
     assert.strictEqual(r2.body.t[0], "Dịch: Hello there!"); assert.strictEqual(seen.length, n);   // cache: không gọi LLM
   });
+  await t("server: lang vi dịch sang Anh (prompt riêng)", async () => {
+    seen.length = 0; routes.length = 0;
+    mk(async (a) => (seen.push(a), { obj: { t: JSON.parse(a.messages[0].content).map(() => "Hello there, friend!") }, usage: {} }));
+    const r = await call({ lang: "vi", sentences: ["Xin chào bạn!"] }, "ip4");
+    assert.strictEqual(r.status, 200); assert.strictEqual(r.body.t[0], "Hello there, friend!");
+    assert(/into natural, short, child-friendly English/.test(seen[0].system[0].text));
+  });
+  routes.length = 0; mk(async (a) => (seen.push(a), { obj: { t: JSON.parse(a.messages[0].content).map((s) => "Dịch: " + s) }, usage: {} }));
   await t("server: lang ja, giới hạn 6 câu, lang sai → 400, LLM lỗi → 502", async () => {
     const r = await call({ lang: "ja", sentences: Array(9).fill("元気ですか？") }, "ip2");
     assert.strictEqual(r.body.t.length, 6); assert(r.body.t[0].startsWith("Dịch"));
