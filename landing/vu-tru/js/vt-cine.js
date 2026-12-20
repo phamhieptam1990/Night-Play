@@ -1,6 +1,7 @@
 // Đạo diễn: gom âm thanh, hiệu ứng 2D, chữ điện ảnh, mũ bảo hộ; chuyến bay (bước nhảy không gian + thẻ tiêu đề), mở màn, hạ cánh.
 // vt-main chỉ gọi: cine.update(dt), cine.fly(goal, opts), cine.land(id), cine.intro.play(). Giảm chuyển động: mờ chuyển cảnh thay cho bay.
 import { createAudio } from './vt-cine-audio.js';
+import { createPlanetMusic } from './vt-planet-music.js';
 import { createFx } from './vt-cine-fx.js';
 import { createTitle } from './vt-cine-title.js';
 import { createHelmet } from './vt-cine-helmet.js';
@@ -12,7 +13,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export { introSeen };
 
 export function createCine(ctx) {
-  const host = document.body, audio = createAudio(), fx = createFx(host), title = createTitle(host), helmet = createHelmet(host, title);
+  const host = document.body, audio = createAudio(), pmusic = createPlanetMusic(), fx = createFx(host), title = createTitle(host), helmet = createHelmet(host, title);
   ctx.post.setBloom(0.3); // bloom tinh tế: không để quầng Mặt Trời nhoè lên mép hành tinh
   const cine = { audio, fx, title, helmet, ctx }; const anims = new Set();
   // tween đơn giản theo dt (đồng bộ với đồng hồ khung hình): anim(dur, fn(k 0..1), ease) -> Promise
@@ -24,7 +25,8 @@ export function createCine(ctx) {
     for (const a of anims) { a.t += dt; const k = Math.min(1, a.t / a.dur); a.fn(a.ease(k)); if (k >= 1) { anims.delete(a); a.res(); } }
     fx.update(dt); cine.intro.update(dt); cine.land.update(dt);
   };
-  // âm thanh nền theo cảnh
+  // âm thanh nền theo cảnh (drone điện ảnh + nhạc theo hành tinh; lời kể đọc thì cả hai hạ xuống)
+  { const d = audio.duck; audio.duck = (f) => { d(f); pmusic.duck(f); }; }
   const BED = { system: 'system', body: 'body', pano: 'atmo', earth: 'system', country: 'system', intro: 'space' };
   addEventListener('vt:scene', (e) => { const s = e.detail && e.detail.scene; if (cine.intro.running && s !== 'intro') return; audio.bed(BED[s] || 'system'); if (s !== 'pano') { audio.wind(0); } });
 

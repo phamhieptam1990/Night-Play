@@ -42,7 +42,10 @@ function subAt(sec) {
   const { marks, lines } = st; if (!marks) return null;
   for (let i = 0; i < marks.length; i++) {
     const [a, b] = marks[i];
-    if (sec < b + (i < marks.length - 1 ? 0.15 : 0.5)) { if (sec < a - 0.05) return null; return chunk(lines[i], Math.min(1, Math.max(0, (sec - a) / Math.max(0.1, b - a)))); }
+    if (sec < b + (i < marks.length - 1 ? 0.15 : 0.5)) {
+      if (sec < a - 0.05) return null; const f = Math.min(1, Math.max(0, (sec - a) / Math.max(0.1, b - a)));
+      return { text: chunk(lines[i], f), trans: st.tlines && st.tlines[i] || '' }; // dòng trên: ngôn ngữ chính; dòng dưới: bản dịch trọn câu (không cắt đoạn vì hai ngôn ngữ ngắt dấu phẩy khác nhau)
+    }
   }
   return null;
 }
@@ -50,20 +53,21 @@ function tick(tok) {
   if (tok !== st.token) return;
   const sec = st.silent ? (performance.now() - st.t0) / 1000 : st.audio.currentTime;
   if (sec > st.dur + 0.6 || (!st.silent && st.audio.ended)) { finish(tok); return; }
-  const s = prefs.subs ? subAt(sec) : null; if (s !== st.sub) { st.sub = s; emit('vt:voice-sub', { text: s }); }
+  const s = prefs.subs ? subAt(sec) : null, k = s ? s.text + '|' + s.trans : null; if (k !== st.sub) { st.sub = k; emit('vt:voice-sub', { text: s && s.text, trans: s && s.trans }); }
   st.timer = requestAnimationFrame(() => tick(tok));
 }
 function finish(tok) { if (tok === st.token) stop(); }
 export function stop() {
   st.token++; cancelAnimationFrame(st.timer); clearTimeout(autoT);
   if (st.audio) { try { st.audio.pause(); } catch (e) { /* đã dừng */ } st.audio.removeAttribute('src'); st.audio.load(); }
-  const was = st.id; Object.assign(st, { id: null, audio: null, marks: null, lines: null, sub: null, playing: false }); duck(false);
+  const was = st.id; Object.assign(st, { id: null, audio: null, marks: null, lines: null, tlines: null, sub: null, playing: false }); duck(false);
   if (was) { emit('vt:voice-sub', { text: null }); emit('vt:voice-state', { id: null, was, playing: false }); }
 }
 // explicit=true: người dùng bấm nút (hiện phụ đề kể cả khi không phát được tiếng); false: tự đọc (không phát được tiếng thì thôi hẳn)
 export async function play(id, explicit = true) {
   stop(); const tok = ++st.token, lang = S.lang, c = await load(lang); if (tok !== st.token) return false;
   const lines = c.text[id]; if (!lines || !lines.length) return false;
+  const oc = await load(lang === 'vi' ? 'en' : 'vi'); if (tok !== st.token) return false; const tl = oc.text[id]; st.tlines = tl && tl.length === lines.length ? tl : null; // bản dịch chỉ dùng khi khớp từng câu
   const info = c.man[id]; const marks = info ? info.m : estimateMarks(lines);
   Object.assign(st, { id, lines, marks, dur: info ? info.d : marks[marks.length - 1][1], silent: true, t0: performance.now(), sub: null, playing: true });
   if (info && S.sound !== false) {

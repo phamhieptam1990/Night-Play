@@ -6,9 +6,10 @@ export function createWalkSound() {
     ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = want ? 1 : 0; master.connect(ac.destination);
     nbuf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate); const d = nbuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && ac && ac.state !== 'running') ac.resume().catch(() => {}); });
   const noise = (loop) => { const s = ac.createBufferSource(); s.buffer = nbuf; s.loop = !!loop; return s; };
   const api = {
-    unlock() { try { if (!ac) build(); if (ac.state === 'suspended') ac.resume(); } catch (e) { /* không có âm thanh */ } },
+    unlock() { try { if (!ac) build(); if (ac.state !== 'running') ac.resume().catch(() => {}); } catch (e) { /* không có âm thanh */ } },
     step(kind, vol = 1) { if (!ac || !want) return; const t = ac.currentTime, n = noise(), f = ac.createBiquadFilter(), g = ac.createGain();
       f.type = kind === 'moon' ? 'lowpass' : 'bandpass'; f.frequency.value = kind === 'moon' ? 260 : kind === 'mars' ? 1500 : 500; f.Q.value = 0.8;
       g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.5 * vol * (kind === 'moon' ? 0.7 : 1), t + 0.012); g.gain.exponentialRampToValueAtTime(0.001, t + (kind === 'moon' ? 0.22 : 0.13));

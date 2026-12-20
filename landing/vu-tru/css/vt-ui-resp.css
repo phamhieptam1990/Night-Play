@@ -31,7 +31,7 @@ html[data-vt-fs="3"] .vt-seg, html[data-vt-fs="4"] .vt-seg { grid-auto-flow: row
 }
 @media (min-width: 900px) and (min-height: 501px) {
   .vt-dock { left: 50%; right: auto; width: 440px; margin-left: -220px; bottom: 16px; border: .5px solid var(--separator); border-radius: 26px; padding: 0 6px; transition: margin-left .5s var(--spring), left .5s var(--spring); }
-  html[data-vt-card="1"] .vt-dock { left: 16px; margin-left: 0; }
+  html[data-vt-card="1"] .vt-dock { left: 32vw; margin-left: -220px; } /* thẻ mở: hành tinh lệch trái (fx -0.36 → 32% bề ngang), thanh tab nằm ngay dưới tâm hành tinh */
   html[data-vt-card="1"] .vt-navt { right: 456px; }
   html.vt-ui-on .vt-bar { bottom: 90px; }
   .vt-scrim { align-items: center; }

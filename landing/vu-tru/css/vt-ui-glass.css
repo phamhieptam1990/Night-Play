@@ -1,0 +1,16 @@
+/* Theme thứ ba "Kính mờ" (html[data-vt-theme="glass"]): nền tối như theme Tối nhưng bề mặt trong suốt, blur sâu, viền sáng mảnh phía trên, bóng mềm.
+   Chỉ áp khi chọn theme này; theme Sáng và Tối giữ nguyên. Nạp cuối cùng trong vt-ui.css. */
+html[data-vt-theme="glass"] {
+  --material: rgba(30, 32, 42, .62); --sheet-bg: rgba(26, 28, 38, .7); --grouped: rgba(20, 22, 32, .5); --cell: rgba(255, 255, 255, .09);
+  --separator: rgba(255, 255, 255, .16); --blur: blur(40px) saturate(200%) brightness(1.05);
+  --glass-edge-lo: rgba(255, 255, 255, .1); --glass-glow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 -1px 0 rgba(255, 255, 255, .05);
+  --shadow: 0 12px 40px rgba(0, 0, 0, .5), var(--glass-glow);
+}
+html[data-vt-theme="glass"] :is(.vt-circ, .vt-dock, .vt-navt span, .vt-ehint, .vt-pcredit, .vt-mly-chip, .vt-mly-toast, .vt-mly-map, .vt-mly-earth, .vt-mly-here,
+  .vt-shot-seg, .vt-vsub span, .vt-wk-lab b, .vt-wk-stat, .vt-wk-hint span, .vt-mc-say, .vt-fxh, .vt-fxh-title) { box-shadow: var(--glass-glow), 0 4px 18px rgba(0, 0, 0, .22); }
+html[data-vt-theme="glass"] :is(.vt-card, .vt-circ, .vt-dock, .vt-mly-chip, .vt-mly-earth, .vt-mly-here) { border-color: var(--glass-edge-lo); }
+html[data-vt-theme="glass"] :is(.vt-card, .vt-dock)::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 38%); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-vt-theme="glass"] { --material: rgba(28, 28, 30, .94); --sheet-bg: rgba(28, 28, 30, .96); --cell: #2c2c2e; }
+}

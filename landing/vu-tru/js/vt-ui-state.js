@@ -3,10 +3,10 @@ const KEY = 'vt-set';
 const dicts = {};
 const subs = [];
 export const LANGS = [{ id: 'vi', name: 'Tiếng Việt' }, { id: 'en', name: 'English' }];
-export const S = { lang: 'vi', theme: 'dark', fs: 1, reduceMotion: false, quality: 'auto', sound: true };
+export const S = { lang: 'vi', theme: 'dark', fs: 1, reduceMotion: false, quality: 'auto', sound: true, titles: true };
 
 function guessLang() { return (navigator.language || 'vi').toLowerCase().startsWith('vi') ? 'vi' : 'en'; }
-function readTheme() { try { const t = localStorage.getItem('theme'); return t === 'light' || t === 'dark' ? t : 'dark'; } catch (e) { return 'dark'; } }
+function readTheme() { try { const t = localStorage.getItem('theme'); return t === 'light' || t === 'dark' || t === 'glass' ? t : 'dark'; } catch (e) { return 'dark'; } }
 const darkMq = matchMedia('(prefers-color-scheme: dark)');
 export const resolvedTheme = () => (S.theme === 'auto' ? (darkMq.matches ? 'dark' : 'light') : S.theme);
 
@@ -16,7 +16,7 @@ export function loadSaved() {
   Object.assign(S, { lang: guessLang(), theme: readTheme(), reduceMotion: matchMedia('(prefers-reduced-motion: reduce)').matches }, saved);
   const ql = new URLSearchParams(location.search).get('lang');
   if (ql === 'vi' || ql === 'en') { S.lang = ql; try { localStorage.setItem(KEY, JSON.stringify({ ...saved, lang: ql })); } catch (e) { /* riêng tư */ } }
-  if (!['light', 'dark', 'auto'].includes(S.theme)) S.theme = 'dark';
+  if (!['light', 'dark', 'glass', 'auto'].includes(S.theme)) S.theme = 'dark';
   if (!LANGS.some((l) => l.id === S.lang)) S.lang = 'vi';
   S.fs = Math.min(4, Math.max(1, +S.fs || 1));
 }

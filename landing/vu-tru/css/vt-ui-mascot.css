@@ -25,4 +25,4 @@ html[data-vt-fs="4"] .vt-sh-head .vt-mc { width: 40px; }
 .vt-mc-print { flex: none; width: 14px; height: auto; opacity: .6; transform: rotate(8deg); }
 @keyframes vt-mc-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 body:has(.vt-mc-say) .vt-mc-peek { display: none; } /* một linh vật tại một thời điểm */
-html[data-vt-theme="dark"] .vt-mc-print { opacity: .9; filter: brightness(2.6) saturate(.5); }
+html[data-vt-theme="dark"] .vt-mc-print, html[data-vt-theme="glass"] .vt-mc-print { opacity: .9; filter: brightness(2.6) saturate(.5); }

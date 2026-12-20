@@ -45,6 +45,7 @@
   function start() {
     if (playing || !ctx() || !T.musicRun) return;
     chain = T.musicChain(AC, AC.destination);
+    if (duckF !== 1) chain.master.gain.value = 0.126 * duckF;
     run = mk(1.2);
     playing = true;
     schedule();
@@ -67,13 +68,19 @@
     }, 600);
     sync();
   }
+  var duckF = 1;
+  /* Hạ/nâng âm lượng tổng (0..1), dùng khi có lời đọc; chain mới tạo lại thì áp lại. */
+  function duck(f) {
+    duckF = f;
+    if (chain && AC) chain.master.gain.setTargetAtTime(0.126 * f, AC.currentTime, 0.3);
+  }
   function sync() {
     subs.forEach(function (f) { f(); });
   }
   document.addEventListener("visibilitychange", function () {
     if (document.hidden && playing) stop();
   });
-  T.music = { start: start, stop: stop, scene: scene, sceneKey: function () { return key; }, isOn: function () { return playing; } };
+  T.music = { duck: duck, start: start, stop: stop, scene: scene, sceneKey: function () { return key; }, isOn: function () { return playing; } };
   T.makeMusic = function () {
     var b = T.h("button", { class: "th-spk th-music th-ib", type: "button", "aria-pressed": "false", "aria-label": "Bật nhạc tập trung", title: "Nhạc tập trung" }, T.icon("music", 22));
     function paint() {

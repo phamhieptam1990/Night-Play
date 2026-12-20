@@ -31,16 +31,19 @@ export function voiceSettings(rerender) {
 }
 // Phụ đề: nằm ngay trên sheet đang mở; không có sheet (đi bộ, mở màn) thì dưới hàng nút trên cùng
 function initSubs(root) {
-  const el = h('div', { class: 'vt-vsub', role: 'status', 'aria-live': 'off', hidden: true }, h('span')); root.append(el); let raf = 0;
+  const el = h('div', { class: 'vt-vsub', role: 'status', 'aria-live': 'off', hidden: true }, h('span', {}, h('b'), h('i'))); root.append(el); let raf = 0;
   const place = () => {
     const sh = document.querySelector('.vt-card:not([hidden])'), r = sh && sh.getBoundingClientRect();
-    if (r && r.height > 0 && r.top > 150) { el.style.top = 'auto'; el.style.bottom = Math.round(innerHeight - r.top + 10) + 'px'; }
+    const dk = document.querySelector('.vt-dock'), dr = dk && dk.getBoundingClientRect(), side = r && r.height > 0 && r.top <= 150 && r.left > innerWidth / 3 && dr && dr.width > 0;
+    el.style.left = side ? Math.round(dr.left + dr.width / 2) + 'px' : ''; el.style.right = side ? 'auto' : ''; el.style.translate = side ? '-50% 0' : ''; el.style.maxWidth = side ? 'min(34rem, 56vw)' : '';
+    if (side) { el.style.top = 'auto'; el.style.bottom = Math.round(innerHeight - dr.top + 10) + 'px'; } // thẻ nằm bên phải (máy tính): phụ đề dưới hành tinh, ngay trên thanh tab
+    else if (r && r.height > 0 && r.top > 150) { el.style.top = 'auto'; el.style.bottom = Math.round(innerHeight - r.top + 10) + 'px'; }
     else { el.style.bottom = 'auto'; el.style.top = 'calc(76px + env(safe-area-inset-top, 0px))'; }
     raf = el.hidden ? 0 : requestAnimationFrame(place);
   };
   window.addEventListener('vt:voice-sub', (e) => {
     const t = e.detail && e.detail.text; el.hidden = !t || !prefs.subs;
-    if (t) { el.firstChild.textContent = t; el.lang = S.lang; if (!raf) place(); }
+    if (t) { const sp = el.firstChild, tr = (e.detail && e.detail.trans) || ''; sp.firstChild.textContent = t; sp.lastChild.textContent = tr; sp.lastChild.hidden = !tr; sp.firstChild.lang = S.lang; sp.lastChild.lang = S.lang === 'vi' ? 'en' : 'vi'; if (!raf) place(); }
   });
 }
 export function initVoiceUi(root) { initVoice(); initSubs(root); }

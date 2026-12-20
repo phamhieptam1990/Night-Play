@@ -50,7 +50,7 @@ export function createAudio() {
   }
   const api = {
     get on() { return on; }, get running() { return !!ctx && ctx.state === 'running'; },
-    unlock() { try { if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); build(); } if (ctx.state === 'suspended') ctx.resume().then(apply); } catch (e) { /* không có âm thanh */ } },
+    unlock() { try { if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); build(); ctx.onstatechange = () => { if (ctx.state === 'running') apply(); }; } if (ctx.state !== 'running') ctx.resume().then(apply, () => {}); } catch (e) { /* không có âm thanh */ } },
     duck(f) { duckF = f; apply(); }, // hạ âm nhạc nền khi lời kể đọc (1 = bình thường)
     set, bed: (b) => set({ bed: b }), breath: (v) => set({ breath: v }), wind: (v) => set({ wind: v }), radio: (v) => set({ radio: v }), pad: (v) => set({ pad: v }),
     riser(dur = 2.5, vol = 0.35) { burst(dur, vol, 180, 5200, 0.9); tone(55, 220, dur, vol * 0.5, 'sawtooth', 400); },
@@ -59,8 +59,12 @@ export function createAudio() {
     beep() { tone(1040, 1040, 0.09, 0.16, 'square', 2600); },
     stop() { set({ bed: 'off', breath: 0, wind: 0, radio: false, pad: 0 }); },
   };
-  const unlockOnce = () => { api.unlock(); if (api.running) { removeEventListener('pointerdown', unlockOnce, true); removeEventListener('keydown', unlockOnce, true); removeEventListener('touchend', unlockOnce, true); } };
-  addEventListener('pointerdown', unlockOnce, true); addEventListener('keydown', unlockOnce, true); addEventListener('touchend', unlockOnce, true);
+  // Giữ âm luôn sống: trình duyệt/iOS có thể tự tạm dừng ("suspended"/"interrupted") khi đổi tab, khoá máy, có cuộc gọi → thử bật lại ở mọi cú chạm, khi quay lại tab, và khi trạng thái đổi.
+  const revive = () => { try { if (!ctx) { api.unlock(); return; } if (ctx.state !== 'running' && !document.hidden) ctx.resume().then(apply, () => {}); } catch (e) { /* bỏ qua */ } };
+  ['pointerdown', 'keydown', 'touchend', 'click'].forEach((ev) => addEventListener(ev, revive, true));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) revive(); });
+  addEventListener('focus', revive); addEventListener('pageshow', revive);
+  setInterval(() => { if (!document.hidden && ctx && ctx.state !== 'running') revive(); }, 2000);
   api.unlock(); // nếu trình duyệt cho phép sẵn (đã có tương tác trước đó) thì chạy ngay
   return api;
 }
