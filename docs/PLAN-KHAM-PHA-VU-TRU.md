@@ -248,3 +248,17 @@ Lối vào: mục **"Hiện tượng"** (danh sách iOS) + **Lịch hiện tư�
 - Sao chổi bay qua (đuôi bụi + đuôi ion hướng ngược Mặt Trời), mưa thiên thạch rơi vào khí quyển.
 
 **Kỹ thuật**: hạt GPU theo bậc chất lượng (tuyết/mưa/tro ≤ vài nghìn hạt ở bậc Thấp), shader dung nham/cực quang rẻ; mỗi hiện tượng một module `js/vt-fx-<tên>.js` đăng ký qua bộ đăng ký cảnh; tắt/giảm khi Giảm chuyển động (sét không nháy mạnh — an toàn động kinh).
+
+## §13. Làm sau (ghi 2026-12-20, user bảo "làm sau" — chưa làm, chờ user bảo)
+Hiện: 17 thiên thể (Mặt Trời, 8 hành tinh, Mặt Trăng, Diêm Vương, Ceres/Vesta/Bennu, Europa/Io/Titan); 207 nước/lãnh thổ có thẻ + giọng kể, nhưng ảnh 360° thật chỉ 24 nước (~12%), Việt Nam có Hạ Long 3D.
+
+**A. Thêm thiên thể** (quota thấp/thiên thể; đợt 8–10 cái ≈ 1 đợt agent vừa; việc khó nhất là tìm ảnh bề mặt NASA giấy phép rõ → ghi img/NGUON.md)
+- Ưu tiên trước: Ganymede, Enceladus, Triton, Charon (4–5 cái nổi nhất).
+- Sau: Callisto, Phobos/Deimos, Eris, Haumea, Makemake, sao chổi.
+- Mỗi cái: mục bodies.json (vi/en) + ảnh .webp + dùng khung 3D sẵn + narration vi/en + sinh mp3 (máy user, không tốn quota Claude) + trang SEO bằng script + sitemap.
+
+**B. Đặt chân cho 183 nước còn lại** (quota CAO nếu làm hết; làm theo đợt 20–30 nước)
+- Bước 0 (rẻ, làm trước): kiểm độ phủ Mapillary "chạm đâu đứng đó" — nước nào đã đứng được thì không cần ảnh riêng.
+- Rồi theo đợt: thủ đô/di sản nổi tiếng, ảnh Wikimedia Commons (kiểm giấy phép từng ảnh) → tải, tạo bản nhỏ, đẩy R2, cập nhật panos.json byCountry. Mỗi đợt 1 agent Sonnet + script.
+
+Thứ tự gợi ý: Bước 0 Mapillary → A (4–5 thiên thể) → B từng đợt.

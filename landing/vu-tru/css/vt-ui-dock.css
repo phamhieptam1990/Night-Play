@@ -1,7 +1,7 @@
 /* Tab Bar iOS (đáy), nút ← tròn material, nhãn tên cảnh (navigation title), nút con quay. */
 .vt-dock {
-  position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0 4px var(--safe-b);
-  background: var(--material); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border-top: .5px solid var(--separator);
+  position: absolute; left: 12px; right: 12px; bottom: calc(8px + var(--safe-b)); max-width: 440px; margin-inline: auto; z-index: 5; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0 4px;
+  background: var(--material); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border: .5px solid var(--separator); border-radius: 26px; /* viên thuốc nổi, bo 2 bên (điện thoại dọc + iPad đứng) */
 }
 .vt-dk {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 49px; padding: 5px 2px 3px; border: 0; background: transparent;
@@ -26,6 +26,6 @@ html.vt-ui-on .vt-back, html.vt-ui-on #vt-back { position: fixed; left: 22px; to
 @keyframes vt-nav-in { from { opacity: 0; transform: translateY(-8px) scale(.96); } to { opacity: 1; transform: none; } }
 html[data-vt-motion="reduce"] .vt-navt.vt-in span { animation: none; }
 /* nút của cảnh (cũ) nằm trên tab bar */
-html.vt-ui-on .vt-bar { bottom: calc(var(--tab-h) + 10px); }
+html.vt-ui-on .vt-bar { bottom: calc(var(--tab-h) + 20px); }
 html.vt-ui-on .vt-hint { bottom: calc(var(--tab-h) + 14px); }
 html.vt-ui-on #vt-land, html.vt-ui-on .vt-title { display: none; }

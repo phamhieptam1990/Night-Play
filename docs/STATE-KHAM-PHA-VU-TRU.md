@@ -4,6 +4,8 @@ Cập nhật: 2026-12-19 tối. User giao chạy QUA ĐÊM (ngoại lệ luật 
 Mục tiêu sáng 2026-12-20: trang wow, hiệu ứng xuất hiện đỉnh, thông tin (hành tinh, vệ tinh, Trái Đất, quốc gia) tóm tắt tốt, tương phản đạt.
 KHÔNG commit, KHÔNG push, KHÔNG deploy (chưa được bảo). Plan: PLAN-KHAM-PHA-VU-TRU.md (§10 điện ảnh). Checklist: CHECKLIST-KHAM-PHA-VU-TRU.md.
 
+**Việc làm sau:** thêm thiên thể + ảnh 360° các nước còn lại — xem PLAN §13.
+
 ## Hợp đồng module (mọi agent tuân theo)
 - Cảnh 3D sở hữu `js/vt-main.js` + các module 3D. UI sở hữu `js/vt-ui-*.js`, `css/vt-ui-*.css`. Giao tiếp CHỈ bằng sự kiện trên `window`:
   - 3D → UI: `vt:scene` {scene:'intro'|'system'|'body'|'pano'|'earth'|'country', id?}, `vt:select` {id}, `vt:quality` {tier}

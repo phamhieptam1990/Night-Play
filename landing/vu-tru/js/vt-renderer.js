@@ -17,6 +17,11 @@ export function createRenderer(canvas) {
     listeners.forEach(fn => fn(w, h));
   }
   addEventListener('resize', () => resize());
+  // Xoay máy: iOS bắn resize khi bố cục chưa xong (clientWidth cũ -> hành tinh méo). Theo dõi chính canvas + đo lại sau khi xoay.
+  const later = () => { resize(); [120, 350, 800].forEach((ms) => setTimeout(() => resize(), ms)); };
+  addEventListener('orientationchange', later);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', () => resize());
+  if (window.ResizeObserver) new ResizeObserver(() => resize()).observe(canvas);
   onQuality(() => resize(true));
   resize(true);
   return { renderer, size, resize, onResize: fn => { listeners.push(fn); fn(size.w, size.h); } };

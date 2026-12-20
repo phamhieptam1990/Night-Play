@@ -18,9 +18,10 @@ const $ = id => document.getElementById(id), canvas = $('vt-canvas'), params = n
 const R = createRenderer(canvas); initQuality(R.renderer.getContext());
 const post = createPost(R.renderer); R.onResize((w, h) => post.setSize(w, h));
 const texLoader = new THREE.TextureLoader(), pending = [];
-const loadUrl = (url, kind) => new Promise((ok, no) => texLoader.load(url, t => {
-  t.colorSpace = kind === 'data' ? THREE.NoColorSpace : THREE.SRGBColorSpace; t.anisotropy = 4; if (kind === 'repeat') t.wrapS = THREE.RepeatWrapping; ok(t);
-}, undefined, no));
+const ld = window.__vtLoad = { n: 0, d: 0 };
+const loadUrl = (url, kind) => { ld.n++; return new Promise((ok, no) => texLoader.load(url, t => {
+  t.colorSpace = kind === 'data' ? THREE.NoColorSpace : THREE.SRGBColorSpace; t.anisotropy = 4; if (kind === 'repeat') t.wrapS = THREE.RepeatWrapping; ld.d++; ok(t);
+}, undefined, e => { ld.d++; no(e); })); };
 const loadTex = name => { const p = loadUrl('img/' + name + '.webp'); pending.push(p.catch(() => 0)); return p; };
 
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(50, 1, 0.02, 1400);
