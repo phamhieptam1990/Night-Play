@@ -5,8 +5,8 @@ import { prefs, setPref, play, stop, has, state, initVoice } from './vt-voice.js
 import { group, cells, switchRow } from './vt-ui-cells.js';
 
 const TX = {
-  vi: { listen: 'Nghe lời kể', stop: 'Dừng lời kể', auto: 'Tự đọc lời kể', subs: 'Phụ đề lời kể', note: 'Lời kể tự đọc khi bạn tới nơi. Cần bật Âm thanh.' },
-  en: { listen: 'Listen to the story', stop: 'Stop narration', auto: 'Auto-play narration', subs: 'Narration subtitles', note: 'Narration plays when you arrive. Sound must be on.' }
+  vi: { listen: 'Nghe lời kể', stop: 'Dừng lời kể', auto: 'Tự đọc lời kể', subs: 'Phụ đề lời kể', sub2: 'Dòng phụ đề thứ 2 (bản dịch)', note: 'Lời kể tự đọc khi bạn tới nơi. Cần bật Âm thanh.' },
+  en: { listen: 'Listen to the story', stop: 'Stop narration', auto: 'Auto-play narration', subs: 'Narration subtitles', sub2: 'Second subtitle line (translation)', note: 'Narration plays when you arrive. Sound must be on.' }
 };
 const tx = (k) => (TX[S.lang] || TX.vi)[k];
 const SVG = (inner) => '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>';
@@ -27,7 +27,8 @@ export function voiceBtn(id) {
 export function voiceSettings(rerender) {
   return group(null, cells(
     switchRow(tx('auto'), prefs.auto, () => { setPref({ auto: !prefs.auto }); rerender(); }),
-    switchRow(tx('subs'), prefs.subs, () => { setPref({ subs: !prefs.subs }); rerender(); })), tx('note'));
+    switchRow(tx('subs'), prefs.subs, () => { setPref({ subs: !prefs.subs }); rerender(); }),
+    ...(prefs.subs ? [switchRow(tx('sub2'), prefs.sub2, () => { setPref({ sub2: !prefs.sub2 }); rerender(); })] : [])), tx('note'));
 }
 // Phụ đề: nằm ngay trên sheet đang mở; không có sheet (đi bộ, mở màn) thì dưới hàng nút trên cùng
 function initSubs(root) {
@@ -41,9 +42,10 @@ function initSubs(root) {
     else { el.style.bottom = 'auto'; el.style.top = 'calc(76px + env(safe-area-inset-top, 0px))'; }
     raf = el.hidden ? 0 : requestAnimationFrame(place);
   };
+  window.addEventListener('vt:voice-prefs', () => { const i = el.querySelector('i'); if (i && !prefs.sub2) { i.textContent = ''; i.hidden = true; } });
   window.addEventListener('vt:voice-sub', (e) => {
     const t = e.detail && e.detail.text; el.hidden = !t || !prefs.subs;
-    if (t) { const sp = el.firstChild, tr = (e.detail && e.detail.trans) || ''; sp.firstChild.textContent = t; sp.lastChild.textContent = tr; sp.lastChild.hidden = !tr; sp.firstChild.lang = S.lang; sp.lastChild.lang = S.lang === 'vi' ? 'en' : 'vi'; if (!raf) place(); }
+    if (t) { const sp = el.firstChild, tr = prefs.sub2 ? ((e.detail && e.detail.trans) || '') : ''; sp.firstChild.textContent = t; sp.lastChild.textContent = tr; sp.lastChild.hidden = !tr; sp.firstChild.lang = S.lang; sp.lastChild.lang = S.lang === 'vi' ? 'en' : 'vi'; if (!raf) place(); }
   });
 }
 export function initVoiceUi(root) { initVoice(); initSubs(root); }

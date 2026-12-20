@@ -8,7 +8,7 @@ const KEY = 'vt-voice', CPS = 14; // CPS: ước lượng ký tự/giây khi thi
 const base = () => (window.__vtVoiceBase || 'audio/'); // lúc deploy có thể trỏ sang R2
 const emit = (n, d) => window.dispatchEvent(new CustomEvent(n, { detail: d }));
 const cache = {}; // lang -> { text, man }
-export const prefs = { auto: true, subs: true };
+export const prefs = { auto: true, subs: true, sub2: true }; // sub2: dòng phụ đề thứ 2 (bản dịch)
 try { Object.assign(prefs, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* riêng tư */ }
 export function setPref(patch) {
   Object.assign(prefs, patch); try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch (e) { /* riêng tư */ }
