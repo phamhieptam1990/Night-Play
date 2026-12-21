@@ -105,6 +105,7 @@
     "fs3": "Large",
     "fs4": "Extra large",
     "motion": "Reduce motion",
+    "battery": "Battery saver (lower frame rate)",
     "quality": "Graphics quality",
     "qAuto": "Auto",
     "qLow": "Low",

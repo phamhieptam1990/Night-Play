@@ -1,10 +1,11 @@
 // Renderer dùng chung: DPR theo bậc chất lượng (điện thoại <=1.5), dừng vẽ khi tab ẩn, đồng hồ fps (?fps=1). MSAA do pass hậu kỳ lo, không dùng antialias của canvas.
 import * as THREE from 'three';
 import { cfg, onQuality, isPhone } from './vt-quality.js';
+import { frameMs } from './vt-power.js';
 
 export const isSmall = () => Math.min(innerWidth, innerHeight) <= 600 || innerWidth <= 600;
 export const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const ratio = () => window.__vtShotDpr || Math.min(devicePixelRatio || 1, cfg().dpr, isPhone() ? 1.5 : 2);
+const ratio = () => window.__vtShotDpr || Math.min(devicePixelRatio || 1, cfg().dpr, isPhone() ? 1.25 : 2);
 
 export function createRenderer(canvas) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', alpha: false, stencil: false });
@@ -28,12 +29,13 @@ export function createRenderer(canvas) {
 }
 
 // Vòng vẽ: tick(dt, t). Dừng hẳn khi document.hidden.
-export function startLoop(tick, showFps) {
+export function startLoop(tick, showFps, isActive) { // isActive() -> true khi đang thao tác/bay: được vẽ nhanh; không thì hạ trần FPS (vt-power.js)
   let last = performance.now(), raf = 0, acc = 0, frames = 0, el = null;
   if (showFps) { el = document.createElement('div'); el.className = 'vt-fps'; el.textContent = 'fps …'; document.body.appendChild(el); }
   window.__vtFps = { fps: 0, samples: [] };
   function frame(now) {
     raf = requestAnimationFrame(frame);
+    if (isActive && now - last < frameMs(isActive()) - 3) return; // bỏ khung thừa; dt tính từ lần vẽ trước
     const dt = Math.min((now - last) / 1000, 0.1); last = now;
     tick(dt, now / 1000); if (window.__vtAfterFrame) window.__vtAfterFrame(); // chụp ảnh (vt-share-capture) lấy canvas ngay sau khi vẽ
     acc += dt; frames++;

@@ -1,6 +1,7 @@
 // Điều phối cảnh: intro -> system -> body -> pano. Giao tiếp UI chỉ qua sự kiện window (xem docs/STATE-KHAM-PHA-VU-TRU.md).
 // 3D->UI: vt:scene {scene,id}, vt:select {id}, vt:quality {tier,level}.  UI->3D: vt:go {scene,id}, vt:back, vt:settings.
 import * as THREE from 'three';
+import { power, recentInput } from './vt-power.js';
 import { createRenderer, startLoop, reducedMotion, isSmall } from './vt-renderer.js';
 import { initQuality, tickQuality } from './vt-quality.js';
 import { createPost } from './vt-post.js';
@@ -140,13 +141,16 @@ const ctxObj = { THREE, scene, camera, rig, sys, post, sky, R, pano, emit, scene
 Object.defineProperties(sceneCtx, Object.getOwnPropertyDescriptors(ctxObj)); const cine = createCine(ctxObj);
 // ---- vòng vẽ
 let orbScale = 1;
+const bootT = performance.now(); // 4 giây đầu: vẽ hết tốc độ (biên dịch shader, tải ảnh)
+const isActive = () => busy || !!rig.tween || !!scenes.active || state === 'intro' || state === 'pano' || state === 'fx' || rig.pointerCount() > 0 || recentInput() || document.body.classList.contains('vt-cine-on') || performance.now() - bootT < 4000;
 startLoop((dt, t) => {
-  tickQuality(dt); cine.update(dt); scenes.update(dt, t); if (scenes.render()) return;
+  if (!power.battery && isActive()) tickQuality(dt); // đo fps tự hạ bậc chỉ khi đang vẽ hết tốc độ (đứng yên bị hạ trần nên fps thấp là chủ ý)
+  cine.update(dt); scenes.update(dt, t); if (scenes.render()) return;
   if (state === 'pano') { pano.update(dt, userMotion); R.renderer.setRenderTarget(null); R.renderer.render(pano.scene, pano.camera); return; }
   rig.step(dt, t); rig.apply(aspect(), t); sys.sun.setDisc(discOverride != null ? discOverride : state === 'system' || focus === 'mat-troi' ? 1 : 0.42);
   orbScale += ((state === 'system' ? 1 : 0.06) - orbScale) * Math.min(1, dt * 1.5); sys.update(dt, t, userMotion, camera, orbScale); sky.update(camera, t); sys.sun.updateFlare(camera, sys.occl(), aspect(), dt);
   post.render(scene, camera, sys.sun.overlay, t, dt);
-}, params.get('fps') === '1');
+}, params.get('fps') === '1', isActive);
 
 Promise.race([Promise.all([...pending, ephemReady, sys.ready]), new Promise(r => setTimeout(r, 9000))]).then(() => {
   sys.applyAngles(new Date()); $('vt-load').classList.add('vt-done');

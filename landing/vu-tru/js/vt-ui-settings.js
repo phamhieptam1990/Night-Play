@@ -25,6 +25,7 @@ const pages = {
       linkRow(t('settings.fontSize'), t('settings.fs' + S.fs), go('fs'))), t('settings.themeNote')),
     group(null, cells(linkRow(t('settings.quality'), lq(S.quality), go('quality')))),
     group(null, cells(switchRow(t('settings.motion'), S.reduceMotion, () => set({ reduceMotion: !S.reduceMotion })),
+      switchRow(t('settings.battery'), S.battery, () => set({ battery: !S.battery })),
       switchRow(t('settings.sound'), S.sound, () => set({ sound: !S.sound })),
       switchRow(t('settings.titles'), S.titles !== false, () => set({ titles: S.titles === false })))),
     voiceSettings(rerenderSheet),
