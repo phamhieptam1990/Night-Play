@@ -121,8 +121,17 @@ rig.bind(canvas, (x, y) => { if (state === 'intro' || busy || scenes.active) ret
   const id = sys.pickAt(x - r.left, y - r.top, camera, r.width, r.height); if (id && id !== focus) focusBody(id); }, () => state !== 'pano' && state !== 'intro' && !busy && !scenes.active);
 
 // khi thẻ UI đổi chiều cao (mở/thu) hoặc xoay màn: dựng lại khung (chỉ r + fy), trừ khi người dùng tự zoom
-setInterval(() => { if (state !== 'body' || busy || rig.tween || !portrait()) return; const bd = band(); if (Math.abs(bd.bot - lastBot) < 8) return; lastBot = bd.bot;
-  const b = sys.byId[focus], fr = frameFor(); rig.to({ fy: fr.fy, r: userZoom ? rig.s.r : fitR(b, b.ring ? 0.95 : b.kind === 'asteroid' ? 0.55 : 0.78, 42) }, 0.7, 'io'); }, 450);
+let lastPort = portrait();
+setInterval(() => {
+  if (busy || rig.tween) return; const pt = portrait(), turned = pt !== lastPort; // xoay dọc/ngang: dựng lại khung đầy đủ (fx, fy, r), không chỉ chiều cao thẻ
+  if (turned && (state === 'body' || state === 'system')) {
+    lastPort = pt; lastBot = band().bot;
+    if (state === 'system') { rig.to({ r: sysR(), fx: 0, fy: 0 }, 0.6, 'io'); return; }
+    const b = sys.byId[focus], fr = frameFor(); rig.to({ fx: fr.fx, fy: fr.fy, r: fitR(b, b.ring ? 0.95 : b.kind === 'asteroid' ? 0.55 : 0.78, 42) }, 0.6, 'io'); return;
+  }
+  lastPort = pt; if (state !== 'body' || !pt) return; const bd = band(); if (Math.abs(bd.bot - lastBot) < 8) return; lastBot = bd.bot;
+  const b = sys.byId[focus], fr = frameFor(); rig.to({ fy: fr.fy, r: userZoom ? rig.s.r : fitR(b, b.ring ? 0.95 : b.kind === 'asteroid' ? 0.55 : 0.78, 42) }, 0.7, 'io');
+}, 450);
 canvas.addEventListener('wheel', () => { userZoom = true; }); canvas.addEventListener('pointerdown', () => { if (rig.pointerCount() > 0) userZoom = true; });
 // ---- ngữ cảnh cho điện ảnh + cảnh đăng ký (E2 cắm cảnh địa cầu qua __vt.scenes.register)
 const ctxObj = { THREE, scene, camera, rig, sys, post, sky, R, pano, emit, scenes, canvas, portrait, sysR, get state() { return state; }, get focus() { return focus; },
