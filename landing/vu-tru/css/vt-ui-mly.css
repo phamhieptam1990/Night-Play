@@ -31,7 +31,7 @@ html[data-vt-mly] .vt-navt { display: none; }
 @keyframes vt-mly-in { from { opacity: 0; transform: translateY(-8px); } }
 @keyframes vt-mly-spin { to { transform: rotate(360deg); } }
 /* sheet "chưa có ảnh" */
-.vt-mly-none .vt-mly-body { display: flex; flex-direction: column; gap: 12px; padding: 4px 16px 16px; }
+.vt-mly-none .vt-mly-body { display: flex; flex-direction: column; gap: 12px; padding: 4px 16px 4px; }
 .vt-mly-none .vt-mly-body p { margin: 0; color: var(--label-2); font-size: 1rem; line-height: 1.4; }
 .vt-mly-none .vt-b { width: 100%; }
 /* hàng "Dạo phố 360°" trong sheet quốc gia */
@@ -62,3 +62,7 @@ html[data-vt-motion="reduce"] .vt-mly-veil i { display: none; }
 .vt-place .vt-cell > .vt-ic:last-child svg { width: 18px; height: 18px; color: var(--label-3); }
 .vt-place .vt-place-row .vt-cell-l { flex: 1 1 auto; }
 .vt-place .vt-cells > .vt-cell + .vt-cell::before { left: 62px; }
+.vt-places { margin-top: 12px; }
+.vt-places[hidden] { display: none; }
+.vt-places-none a { color: var(--tint-ink); font-weight: 600; text-decoration: underline; display: inline-block; padding: 10px 0; }
+.vt-places-more b { color: var(--tint-ink); font-weight: 600; }

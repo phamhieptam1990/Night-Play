@@ -59,3 +59,16 @@ Tất cả sinh bằng `scripts/vutru/terrain-prep.py` (python: numpy + pillow) 
 - Băng tuyết theo mùa trên địa cầu: mặt nạ tính theo vĩ độ + tháng + vài vùng núi cao (ước lượng khí hậu, không phải ảnh vệ tinh theo ngày). Mặt nạ đất/biển dùng img/earth.webp (xem mục đầu).
 - Âm thanh ầm ì: tổng hợp bằng Web Audio, không dùng tệp.
 
+
+## Đợt T13A (2026-12-22) — 11 thiên thể mới (Ganymede, Callisto, Enceladus, Triton, Charon, Phobos, Deimos, Eris, Haumea, Makemake, sao chổi 67P)
+- KHÔNG thêm tệp ảnh. Bề mặt 8 thiên thể tròn (Ganymede, Callisto, Enceladus, Triton, Charon, Eris, Haumea, Makemake) **sinh bằng thuật toán** trong `js/vt-minor.js` (`minorTexture2`, canvas lúc chạy): MÔ PHỎNG nghệ thuật theo màu/đặc điểm thật (vùng tối–sáng Ganymede, hố tia sáng + vòng Valhalla Callisto, "vằn hổ" xanh ở cực nam Enceladus, mũ đỏ cực bắc Charon, v.v.), KHÔNG phải ảnh NASA. Phobos, Deimos, sao chổi 67P: khối đá sinh bằng thuật toán (`rockGeometry`; 67P có dáng hai thùy "vịt cao su"), cũng là mô phỏng.
+- Không có tài nguyên ngoài, không cần giấy phép. Dữ liệu số (`data/bodies.json`): NASA Planetary Fact Sheet, NASA Science (science.nasa.gov/solar-system), NASA/JPL SSD, ESA (Rosetta, JUICE) — số liệu tham chiếu, viết lại bằng lời của trang.
+- Việc sau (nếu muốn ảnh thật): bản đồ Ganymede/Callisto (USGS Astrogeology, công cộng), Enceladus/Charon/Triton (NASA/JPL/USGS), 67P (ESA/Rosetta CC BY-SA IGO 3.0).
+
+## Đợt B (2026-12-22) — điểm đặt chân mọi nước
+- Không thêm tệp ảnh. Ảnh 360° các điểm mới là ảnh cộng đồng **Mapillary (CC BY-SA 4.0)**, tải từ Graph API lúc xem; tác giả + giấy phép + ngày hiện ở chip ghi công trong cảnh 360° và lưu trong `data/places/<ISO3>.json` (khoá `by`, `at`). Chi tiết nguồn điểm/giới hạn: `data/NGUON-DATA.md`.
+- Tên di sản/địa danh: Wikidata (CC0). Nước chưa có ảnh 360° gần thành phố lớn: không dùng ảnh có bản quyền, không bịa; giao diện báo thật + mời đóng góp trên Mapillary.
+
+## Đợt P5 (2026-12-22) — ảnh 360° mọi nước
+- `img/pano/<ISO3>-<n>(-m).webp`: ảnh 360° Wikimedia Commons (CC0/CC BY/CC BY-SA, duyệt tay, ghi công trong panos.json + bảng ở data/NGUON-DATA.md). `img/pano/nature-<kiểu>(-m).webp`: 6 cảnh thiên nhiên minh hoạ **Poly Haven (CC0)** dùng chung cho nước không có ảnh thật — UI ghi rõ "không phải địa điểm thật".
+

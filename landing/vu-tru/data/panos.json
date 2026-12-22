@@ -1,5 +1,5 @@
 {
- "note": "Metadata xác minh từ Wikimedia Commons API. Ảnh `local:true` đã tải về img/pano/ (file 4096x2048, fileM 2048x1024; sau sẽ chuyển R2). `orig` = URL gốc. `sim` = nước/địa danh dựng mô phỏng.",
+ "note": "Metadata Wikimedia Commons API (P4/P5) + Poly Haven (cảnh minh hoạ type:\"nature\"). Ảnh local:true ở img/pano/ (sau lên R2). `type` vắng = 360° thật; \"flat\" = ảnh thường; \"nature\" = cảnh thiên nhiên minh hoạ, KHÔNG phải địa điểm thật. `orig` = URL gốc. `sim` = mô phỏng dựng.",
  "landing": [
   "VNM",
   "JPN",
@@ -219,6 +219,29 @@
     "date": "2021-07-22 14:09:06",
     "verified": true,
     "local": true
+   },
+   {
+    "title": "Heron Bommie SVII.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Heron_Bommie_SVII.jpg",
+    "file": "img/pano/AUS-3.webp",
+    "fileM": "img/pano/AUS-3-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Heron_Bommie_SVII.jpg",
+    "w": 9500,
+    "h": 4750,
+    "author": "© Underwater Earth / XL Catlin Seaview Survey / Christophe Bailhache",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "© Underwater Earth / XL Catlin Seaview Survey / Christophe Bailhache / Wikimedia Commons / CC BY-SA 3.0",
+    "name": {
+     "vi": "Rạn san hô gần đảo Heron (dưới nước)",
+     "en": "Coral reef near Heron Island (underwater)"
+    },
+    "desc": "An image of the coral reef near Heron Island, taken using the Seaview SVII camera",
+    "lat": null,
+    "lon": null,
+    "date": "2012-08-20 06:56:09",
+    "verified": true,
+    "local": true
    }
   ],
   "NZL": [
@@ -340,6 +363,52 @@
     "date": "2025-03-01 15:39:57",
     "verified": true,
     "local": true
+   },
+   {
+    "title": "Ryusendo Cave Underground Lake R0012466 20201115101141.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Ryusendo_Cave_Underground_Lake_R0012466_20201115101141.JPG",
+    "file": "img/pano/JPN-3.webp",
+    "fileM": "img/pano/JPN-3-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Ryusendo_Cave_Underground_Lake_R0012466_20201115101141.JPG",
+    "w": 6720,
+    "h": 3360,
+    "author": "--[[利用者:あおもりくま|あおもりくま]]（会話） 2020年11月21日 (土) 01:02 (UTC)",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "credit": "--[[利用者:あおもりくま|あおもりくま]]（会話） 2020年11月21日 (土) 01:02 (UTC) / Wikimedia Commons / Public domain",
+    "name": {
+     "vi": "Hồ ngầm trong hang Ryusendo, Iwate",
+     "en": "Underground lake, Ryusendo Cave, Iwate"
+    },
+    "desc": "日本国岩手県岩泉町に在る龍泉洞の地底湖 全天球画像",
+    "lat": 39.860102,
+    "lon": 141.796447,
+    "date": "2020-11-15",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Kumagaya Monjyu-ji, 360-degree.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kumagaya_Monjyu-ji,_360-degree.jpg",
+    "file": "img/pano/JPN-4.webp",
+    "fileM": "img/pano/JPN-4-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Kumagaya_Monjyu-ji%2C_360-degree.jpg",
+    "w": 6080,
+    "h": 3040,
+    "author": "AsPJT",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "credit": "AsPJT / Wikimedia Commons / CC0",
+    "name": {
+     "vi": "Chùa Monju-ji, Kumagaya",
+     "en": "Monju-ji temple, Kumagaya"
+    },
+    "desc": "Monju-ji temple in Kumagaya, Saitama prefecture, Japan",
+    "lat": 36.104306,
+    "lon": 139.362833,
+    "date": "26 June 2022, 15:24:17",
+    "verified": true,
+    "local": true
    }
   ],
   "KOR": [
@@ -388,6 +457,52 @@
     "lat": 36.651,
     "lon": 117.013,
     "date": "2022-03-27",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Shudu lake - Panorama (Alex Radosnov via Poly Haven).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Shudu_lake_-_Panorama_(Alex_Radosnov_via_Poly_Haven).jpg",
+    "file": "img/pano/CHN-2.webp",
+    "fileM": "img/pano/CHN-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/2/24/Shudu_lake_-_Panorama_%28Alex_Radosnov_via_Poly_Haven%29.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Alex Radosnov (https://polyhaven.com/all?a=Alex%20Radosnov / https://web.archive.org/web/20231021151331/https://polyhaven.com/all?a=Alex%20Radosnov) via Poly Haven",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "credit": "Alex Radosnov (https://polyhaven.com/all?a=Alex%20Radosnov / https://web.archive.org/web/20231021151331/https://polyhaven.com/all?a=Alex%20Radosnov) via Poly Haven / Wikimedia Commons / CC0",
+    "name": {
+     "vi": "Hồ Shudu, Vân Nam",
+     "en": "Shudu Lake, Yunnan"
+    },
+    "desc": "Panorama shot at Shudu Lake in China. It is cloudy and 12 Exposure Values and a white balance of 5150K were used.",
+    "lat": 27.904654,
+    "lon": 99.938984,
+    "date": "2021-10-15 13:51:00",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Zhengyang gate – Panorama (Greg Zaal via Poly Haven).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Zhengyang_gate_%E2%80%93_Panorama_(Greg_Zaal_via_Poly_Haven).jpg",
+    "file": "img/pano/CHN-3.webp",
+    "fileM": "img/pano/CHN-3-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Zhengyang_gate_%E2%80%93_Panorama_%28Greg_Zaal_via_Poly_Haven%29.jpg",
+    "w": 16384,
+    "h": 8192,
+    "author": "Greg Zaal",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "credit": "Greg Zaal / Wikimedia Commons / CC0",
+    "name": {
+     "vi": "Chính Dương Môn, Bắc Kinh",
+     "en": "Zhengyangmen gate, Beijing"
+    },
+    "desc": "Panorama of the Zhengyangmen in Beijing, PR China. EVs: 20, WB: 5400K.",
+    "lat": 39.900977,
+    "lon": 116.397888,
+    "date": "2019",
     "verified": true,
     "local": true
    }
@@ -534,6 +649,29 @@
     "date": "Taken on 25 September 2026, 16:09:16",
     "verified": true,
     "local": true
+   },
+   {
+    "title": "Church of Santa Maria del Lavello - photosphere from transept of left altar.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Church_of_Santa_Maria_del_Lavello_-_photosphere_from_transept_of_left_altar.jpg",
+    "file": "img/pano/ITA-3.webp",
+    "fileM": "img/pano/ITA-3-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/1/18/Church_of_Santa_Maria_del_Lavello_-_photosphere_from_transept_of_left_altar.jpg",
+    "w": 5376,
+    "h": 2688,
+    "author": "Kaitu",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "credit": "Kaitu / Wikimedia Commons / CC0",
+    "name": {
+     "vi": "Thánh đường Santa Maria del Lavello",
+     "en": "Santa Maria del Lavello sanctuary"
+    },
+    "desc": "Santuario di Santa Maria del Lavello - fotosfera dal transetto dell'altare di sinitra",
+    "lat": 45.791053,
+    "lon": 9.431186,
+    "date": "2025-07-06 13:01:04",
+    "verified": true,
+    "local": true
    }
   ],
   "GBR": [
@@ -580,6 +718,52 @@
     "lat": 50.849229,
     "lon": 0.443017,
     "date": "2025-05-01 15:13:16",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Brompton Oratory 360x180, London, UK - Diliff.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Brompton_Oratory_360x180,_London,_UK_-_Diliff.jpg",
+    "file": "img/pano/GBR-3.webp",
+    "fileM": "img/pano/GBR-3-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Brompton_Oratory_360x180%2C_London%2C_UK_-_Diliff.jpg",
+    "w": 13704,
+    "h": 6852,
+    "author": "Diliff",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "Diliff / Wikimedia Commons / CC BY-SA 3.0",
+    "name": {
+     "vi": "Nhà nguyện Brompton Oratory, London",
+     "en": "Brompton Oratory, London"
+    },
+    "desc": "An equirectangular 360x180 degree view of the nave of Brompton Oratory in London, England.",
+    "lat": 51.497123,
+    "lon": -0.169618,
+    "date": "2015-06-04",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Kings Cross Railway Station Concourse 360x180, London, UK - Diliff.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kings_Cross_Railway_Station_Concourse_360x180,_London,_UK_-_Diliff.jpg",
+    "file": "img/pano/GBR-4.webp",
+    "fileM": "img/pano/GBR-4-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Kings_Cross_Railway_Station_Concourse_360x180%2C_London%2C_UK_-_Diliff.jpg",
+    "w": 13700,
+    "h": 6850,
+    "author": "Diliff",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "Diliff / Wikimedia Commons / CC BY-SA 3.0",
+    "name": {
+     "vi": "Sảnh ga King's Cross, London",
+     "en": "King's Cross station concourse, London"
+    },
+    "desc": "An equirectangular 360x180 degree view of Kings Cross Railway Station Concourse in London, England.",
+    "lat": 51.53158,
+    "lon": -0.124304,
+    "date": "2015-05-07",
     "verified": true,
     "local": true
    }
@@ -630,6 +814,52 @@
     "date": "2017-08-13 20:18:24",
     "verified": true,
     "local": true
+   },
+   {
+    "title": "Palais am Festungsgraben, Zeughaus, Deutsches Historisches Museum, Berlin-Mitte, 360 Grad Panorama, 160101, ako.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Palais_am_Festungsgraben,_Zeughaus,_Deutsches_Historisches_Museum,_Berlin-Mitte,_360_Grad_Panorama,_160101,_ako.jpg",
+    "file": "img/pano/DEU-3.webp",
+    "fileM": "img/pano/DEU-3-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Palais_am_Festungsgraben%2C_Zeughaus%2C_Deutsches_Historisches_Museum%2C_Berlin-Mitte%2C_360_Grad_Panorama%2C_160101%2C_ako.jpg",
+    "w": 15000,
+    "h": 7500,
+    "author": "Ansgar Koreng",
+    "license": "CC BY-SA 3.0 de",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "credit": "Ansgar Koreng / Wikimedia Commons / CC BY-SA 3.0 de",
+    "name": {
+     "vi": "Bảo tàng Lịch sử Đức, Berlin",
+     "en": "German Historical Museum, Berlin"
+    },
+    "desc": "Spherical panoramic of Palais am Festungsgraben, Zeughaus and Deutsches Historisches Museum in Berlin-Mitte. To be viewed in the 360° panoramic viewer!",
+    "lat": 52.518371,
+    "lon": 13.396008,
+    "date": "2016-01-01 11:57",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Landschaftspark-Duisburg-Nord Hochofen Panorama.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Landschaftspark-Duisburg-Nord_Hochofen_Panorama.jpg",
+    "file": "img/pano/DEU-4.webp",
+    "fileM": "img/pano/DEU-4-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Landschaftspark-Duisburg-Nord_Hochofen_Panorama.jpg",
+    "w": 13876,
+    "h": 6938,
+    "author": "DerMische",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "DerMische / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Công viên Cảnh quan Duisburg-Nord (lò cao)",
+     "en": "Duisburg-Nord Landscape Park (blast furnace)"
+    },
+    "desc": "360° Panorama of the blast furnace in the Landschaftspark Duisburg-Nord in Duisburg, North Rhine-Westphalia, Germany. Photographed with a Canon 80D with Sigma 8mm Fisheye Objectiv. Five exposures in six directions, blended in SNShdr, stiche",
+    "lat": 51.48177,
+    "lon": 6.781101,
+    "date": "2018-08-16 16:37:38",
+    "verified": true,
+    "local": true
    }
   ],
   "ESP": [
@@ -676,6 +906,29 @@
     "lat": 43.021914,
     "lon": -7.617658,
     "date": "2022-03-29 19:42:50",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Panorámica esférica de San Andrés, Calatayud, España, 2014-12-29, DD 01-176 HDR PAN.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_esf%C3%A9rica_de_San_Andr%C3%A9s,_Calatayud,_Espa%C3%B1a,_2014-12-29,_DD_01-176_HDR_PAN.JPG",
+    "file": "img/pano/ESP-3.webp",
+    "fileM": "img/pano/ESP-3-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/6/64/Panor%C3%A1mica_esf%C3%A9rica_de_San_Andr%C3%A9s%2C_Calatayud%2C_Espa%C3%B1a%2C_2014-12-29%2C_DD_01-176_HDR_PAN.JPG",
+    "w": 18012,
+    "h": 9006,
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Diego Delso / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Nhà thờ San Andrés, Calatayud",
+     "en": "San Andrés church, Calatayud"
+    },
+    "desc": "Spherical panorama of San Andrés church, Calatayud, Spain. The Gothic-Mudéjar church was built in the 14th and 15th centuries and underwent some modifications in the 16th-century. This image is the result of 175 frames.",
+    "lat": 41.354794,
+    "lon": -1.644113,
+    "date": "2015-05-15 22:09:59",
     "verified": true,
     "local": true
    }
@@ -726,6 +979,29 @@
     "date": "2017-04-16 12:35:20",
     "verified": true,
     "local": true
+   },
+   {
+    "title": "Clarens midday - Panorama (Dimitrios Savva and Jarod Guest via Poly Haven).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Clarens_midday_-_Panorama_(Dimitrios_Savva_and_Jarod_Guest_via_Poly_Haven).jpg",
+    "file": "img/pano/ZAF-3.webp",
+    "fileM": "img/pano/ZAF-3-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/2/24/Clarens_midday_-_Panorama_%28Dimitrios_Savva_and_Jarod_Guest_via_Poly_Haven%29.jpg",
+    "w": 24576,
+    "h": 12288,
+    "author": "Dimitrios Savva (Photography), https://polyhaven.com/all?a=Dimitrios%20Savva, https://web.archive.org/web/20230623201912/https://polyhaven.com/all?a=Dimitrios%20Savva Jarod Guest (Processing), https://polyhaven.com/all?a=Jarod%20Guest, https://web.archive.org/web/20230623201919/https://polyhaven.com/all?a=Jarod%20Guest",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "credit": "Dimitrios Savva (Photography), https://polyhaven.com/all?a=Dimitrios%20Savva, https://web.archive.org/web/20230623201912/https://polyhaven.com/all?a=Dimitrios%20Savva Jarod Guest (Processing), https://polyhaven.com/all?a=Jarod%20Guest, https://web.archive.org/web/20230623201919/https://polyhaven.com/all?a=Jarod%20Guest / Wikimedia Commons / CC0",
+    "name": {
+     "vi": "Vùng Clarens, Free State",
+     "en": "Clarens area, Free State"
+    },
+    "desc": "View of the Clarens area in South Africa, north of Lesotho. 23 Exposure Values and a white balance of 5329K were used.",
+    "lat": -28.524658,
+    "lon": 28.409542,
+    "date": "2022-06-20 11:40:39",
+    "verified": true,
+    "local": true
    }
   ],
   "USA": [
@@ -774,6 +1050,29 @@
     "date": "2017-11-27 14:51:13",
     "verified": true,
     "local": true
+   },
+   {
+    "title": "360 panorama Crossing bridge 1 Olmsted Island Trail Great Falls MD 2026-10-27 10-32-38 1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:360_panorama_Crossing_bridge_1_Olmsted_Island_Trail_Great_Falls_MD_2026-10-27_10-32-38_1.jpg",
+    "file": "img/pano/USA-3.webp",
+    "fileM": "img/pano/USA-3-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/1/1e/360_panorama_Crossing_bridge_1_Olmsted_Island_Trail_Great_Falls_MD_2026-10-27_10-32-38_1.jpg",
+    "w": 7680,
+    "h": 3840,
+    "author": "G. Edward Johnson",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "credit": "G. Edward Johnson / Wikimedia Commons / CC BY 4.0",
+    "name": {
+     "vi": "Đảo Olmsted, thác Great Falls (Maryland)",
+     "en": "Olmsted Island, Great Falls (Maryland)"
+    },
+    "desc": "A 360 degree panorama taken from Crossing Bridge 1. A sliver of the Potomac River crashes over a waterfall and thunders under the bridge. Great Falls, Maryland.",
+    "lat": 38.996656,
+    "lon": -77.249232,
+    "date": "Taken on 27 October 2026, 10:32:38",
+    "verified": true,
+    "local": true
    }
   ],
   "CAN": [
@@ -797,6 +1096,29 @@
     "lat": 43.079599,
     "lon": -79.078247,
     "date": "Taken on 6 September 2025, 19:12:46",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Parc-nature du Bois-de-Liesse, panorama 360, Montréal, Québec, Canada.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Parc-nature_du_Bois-de-Liesse,_panorama_360,_Montr%C3%A9al,_Qu%C3%A9bec,_Canada.jpg",
+    "file": "img/pano/CAN-2.webp",
+    "fileM": "img/pano/CAN-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/1/14/Parc-nature_du_Bois-de-Liesse%2C_panorama_360%2C_Montr%C3%A9al%2C_Qu%C3%A9bec%2C_Canada.jpg",
+    "w": 12000,
+    "h": 6000,
+    "author": "Maxime Laterreur",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "credit": "Maxime Laterreur / Wikimedia Commons / CC BY 4.0",
+    "name": {
+     "vi": "Công viên thiên nhiên Bois-de-Liesse, Montréal",
+     "en": "Bois-de-Liesse Nature Park, Montreal"
+    },
+    "desc": "Bois-de-Liesse Nature Park, 360 panorama, Montreal, Quebec, Canada. Below the image, in the Summary section, click the View in 360° panoramic viewer link to explore the 360° panorama.",
+    "lat": 45.500485,
+    "lon": -73.767482,
+    "date": "2026-11-15 11:22:19",
     "verified": true,
     "local": true
    }
@@ -847,6 +1169,52 @@
     "date": "2016-04-12 16:00:58",
     "verified": true,
     "local": true
+   },
+   {
+    "title": "Pátio interno do Museu Catavento - Panorama 360.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:P%C3%A1tio_interno_do_Museu_Catavento_-_Panorama_360.jpg",
+    "file": "img/pano/BRA-3.webp",
+    "fileM": "img/pano/BRA-3-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/a/af/P%C3%A1tio_interno_do_Museu_Catavento_-_Panorama_360.jpg",
+    "w": 7168,
+    "h": 3584,
+    "author": "Ricardo de Sampaio Dagnino",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Ricardo de Sampaio Dagnino / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Sân trong Bảo tàng Catavento, São Paulo",
+     "en": "Courtyard of the Catavento Museum, São Paulo"
+    },
+    "desc": "Panorama 360° do pátio interno do Museu Catavento, em São Paulo.",
+    "lat": -23.543907,
+    "lon": -46.627706,
+    "date": "2017-07-14 16:32:23",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Jardim Botanico Plantarum 360 graus.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Jardim_Botanico_Plantarum_360_graus.jpg",
+    "file": "img/pano/BRA-4.webp",
+    "fileM": "img/pano/BRA-4-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Jardim_Botanico_Plantarum_360_graus.jpg",
+    "w": 6656,
+    "h": 3328,
+    "author": "Ricardo de Sampaio Dagnino",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Ricardo de Sampaio Dagnino / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Vườn thực vật Plantarum, Nova Odessa",
+     "en": "Plantarum Botanical Garden, Nova Odessa"
+    },
+    "desc": "Fotografia 360 graus do Jardim Botânico Plantarum, em Nova Odessa, São Paulo.",
+    "lat": -22.780313,
+    "lon": -47.313694,
+    "date": "2015-05-10 14:26:24",
+    "verified": true,
+    "local": true
    }
   ],
   "ISL": [
@@ -893,6 +1261,29 @@
     "lat": 64.312761,
     "lon": -20.300346,
     "date": "Taken on 6 February 2026, 07:59:00",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Gullfoss Waterfall Iceland 360 degree panorama 2026-02-06 09-25-21 1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Gullfoss_Waterfall_Iceland_360_degree_panorama_2026-02-06_09-25-21_1.jpg",
+    "file": "img/pano/ISL-3.webp",
+    "fileM": "img/pano/ISL-3-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Gullfoss_Waterfall_Iceland_360_degree_panorama_2026-02-06_09-25-21_1.jpg",
+    "w": 5760,
+    "h": 2880,
+    "author": "G. Edward Johnson",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "credit": "G. Edward Johnson / Wikimedia Commons / CC BY 4.0",
+    "name": {
+     "vi": "Thác Gullfoss",
+     "en": "Gullfoss waterfall"
+    },
+    "desc": "Gullfoss is a waterfall located in the canyon of the Hvítá river. There are two stages to this waterfall, with the second into a deep crevice. 360 degree panorama.",
+    "lat": 64.326179,
+    "lon": -20.124309,
+    "date": "Taken on 6 February 2026, 14:25:21",
     "verified": true,
     "local": true
    }
@@ -991,6 +1382,52 @@
     "date": "2026-08-24 15:27:27",
     "verified": true,
     "local": true
+   },
+   {
+    "title": "Panorámica 360 - 2026 - Plaza La Conchita.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_360_-_2026_-_Plaza_La_Conchita.jpg",
+    "file": "img/pano/MEX-3.webp",
+    "fileM": "img/pano/MEX-3-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Panor%C3%A1mica_360_-_2026_-_Plaza_La_Conchita.jpg",
+    "w": 15520,
+    "h": 7760,
+    "author": "ProtoplasmaKid",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "credit": "ProtoplasmaKid / Wikimedia Commons / CC BY 4.0",
+    "name": {
+     "vi": "Quảng trường La Conchita, Mexico City",
+     "en": "Plaza La Conchita, Mexico City"
+    },
+    "desc": "A 360° spherical panorama at ground level of Plaza de la Conchita, Coyoacán, Mexico City, Mexico.",
+    "lat": 19.347089,
+    "lon": -99.158964,
+    "date": "2026-08-24 17:54:42",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Sobrevuelo nocturno con dron del Centro Histórico de Guadalajara 07.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sobrevuelo_nocturno_con_dron_del_Centro_Hist%C3%B3rico_de_Guadalajara_07.jpg",
+    "file": "img/pano/MEX-4.webp",
+    "fileM": "img/pano/MEX-4-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/3/37/Sobrevuelo_nocturno_con_dron_del_Centro_Hist%C3%B3rico_de_Guadalajara_07.jpg",
+    "w": 12000,
+    "h": 6000,
+    "author": "ProtoplasmaKid",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "ProtoplasmaKid / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Trung tâm lịch sử Guadalajara (nhìn từ drone)",
+     "en": "Historic center of Guadalajara (from a drone)"
+    },
+    "desc": "360° spherical panorama taken from the Metropolitan Cathedral of Guadalajara, Jalisco, Mexico.",
+    "lat": 20.677081,
+    "lon": -103.34712,
+    "date": "2024-06-29 22:51:01",
+    "verified": true,
+    "local": true
    }
   ],
   "PRT": [
@@ -1013,10 +1450,3110 @@
     "lon": -8.601997,
     "date": "Taken on 20 February 2022, 15:51:46",
     "verified": true
+   },
+   {
+    "title": "Chapel of Belem Tower - photosphere.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Chapel_of_Belem_Tower_-_photosphere.jpg",
+    "file": "img/pano/PRT-2.webp",
+    "fileM": "img/pano/PRT-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/0/05/Chapel_of_Belem_Tower_-_photosphere.jpg",
+    "w": 8704,
+    "h": 4352,
+    "author": "Richard Nevell",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Richard Nevell / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Nhà nguyện tháp Belém, Lisbon",
+     "en": "Chapel of Belém Tower, Lisbon"
+    },
+    "desc": "Chapel of Belem Tower - photosphere",
+    "lat": 38.69157,
+    "lon": -9.21593,
+    "date": "2026-11-04 15:57:17",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Biblioteca Pública de Évora - Sala Nova (360 panorama).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Biblioteca_P%C3%BAblica_de_%C3%89vora_-_Sala_Nova_(360_panorama).jpg",
+    "file": "img/pano/PRT-3.webp",
+    "fileM": "img/pano/PRT-3-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Biblioteca_P%C3%BAblica_de_%C3%89vora_-_Sala_Nova_%28360_panorama%29.jpg",
+    "w": 5760,
+    "h": 2880,
+    "author": "Waldyrious",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Waldyrious / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Thư viện công Évora (Sala Nova)",
+     "en": "Évora Public Library (Sala Nova)"
+    },
+    "desc": "Room \"Sala Nova\" (Portuguese for \"New Room\") at — 360° panorama, in equirectangular projection.",
+    "lat": 38.572472,
+    "lon": -7.906887,
+    "date": "2024-04-06 09:47:29",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "ALB": [
+   {
+    "title": "Tirana New Center 2017 - 360 Photosphere 1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tirana_New_Center_2017_-_360_Photosphere_1.jpg",
+    "file": "img/pano/ALB-1.webp",
+    "fileM": "img/pano/ALB-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/1/10/Tirana_New_Center_2017_-_360_Photosphere_1.jpg",
+    "w": 5660,
+    "h": 2830,
+    "author": "NestedLoops",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "NestedLoops / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Trung tâm mới Tirana",
+     "en": "Tirana New Center"
+    },
+    "desc": "",
+    "lat": null,
+    "lon": null,
+    "date": "14 June 2017 (according to Exif data)",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "ARG": [
+   {
+    "title": "Parque de la memoria - 4 - 360.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Parque_de_la_memoria_-_4_-_360.jpg",
+    "file": "img/pano/ARG-1.webp",
+    "fileM": "img/pano/ARG-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Parque_de_la_memoria_-_4_-_360.jpg",
+    "w": 5376,
+    "h": 2688,
+    "author": "TitiNicola",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "TitiNicola / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Công viên Tưởng niệm, Buenos Aires",
+     "en": "Parque de la Memoria, Buenos Aires"
+    },
+    "desc": "Monumento a las Víctimas del Terrorismo de Estado",
+    "lat": null,
+    "lon": null,
+    "date": "2017-09-23 14:24:47",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Paraninfo - Universidad Nacional del Litoral - 360°.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Paraninfo_-_Universidad_Nacional_del_Litoral_-_360%C2%B0.jpg",
+    "file": "img/pano/ARG-2.webp",
+    "fileM": "img/pano/ARG-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Paraninfo_-_Universidad_Nacional_del_Litoral_-_360%C2%B0.jpg",
+    "w": 5376,
+    "h": 2688,
+    "author": "TitiNicola",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "TitiNicola / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Hội trường Đại học Quốc gia Litoral, Santa Fe",
+     "en": "Paraninfo, National University of the Littoral, Santa Fe"
+    },
+    "desc": "Paraninfo - Universidad Nacional del Litoral - 360°",
+    "lat": -31.634578,
+    "lon": -60.705283,
+    "date": "2019-05-24 07:52:38",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "ARM": [
+   {
+    "title": "360 Panorama - New Year decorations in front of National Gallery Building of Armenia, Yeravan 2022.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:360_Panorama_-_New_Year_decorations_in_front_of_National_Gallery_Building_of_Armenia,_Yeravan_2022.jpg",
+    "file": "img/pano/ARM-1.webp",
+    "fileM": "img/pano/ARM-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/1/1c/360_Panorama_-_New_Year_decorations_in_front_of_National_Gallery_Building_of_Armenia%2C_Yeravan_2022.jpg",
+    "w": 6528,
+    "h": 3264,
+    "author": "Aleksey Chalabyan a.k.a Xelgen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Aleksey Chalabyan a.k.a Xelgen / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Trước Phòng tranh Quốc gia, Yerevan",
+     "en": "In front of the National Gallery, Yerevan"
+    },
+    "desc": "This is a photo of a monument in Armenia identified by the ID",
+    "lat": 40.178417,
+    "lon": 44.513639,
+    "date": "2023-11-01",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "360 panorama - Monument to Hovhannes Tumanuan in his house museum in Dsegh.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:360_panorama_-_Monument_to_Hovhannes_Tumanuan_in_his_house_museum_in_Dsegh.jpg",
+    "file": "img/pano/ARM-2.webp",
+    "fileM": "img/pano/ARM-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/9/97/360_panorama_-_Monument_to_Hovhannes_Tumanuan_in_his_house_museum_in_Dsegh.jpg",
+    "w": 6528,
+    "h": 3264,
+    "author": "Aleksey Chalabyan a.k.a Xelgen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Aleksey Chalabyan a.k.a Xelgen / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Tượng đài Hovhannes Tumanyan, Yerevan",
+     "en": "Hovhannes Tumanyan monument, Yerevan"
+    },
+    "desc": "This is a photo of a monument in Armenia identified by the ID",
+    "lat": null,
+    "lon": null,
+    "date": "2023-10-31 20:25:21",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "AUT": [
+   {
+    "title": "Eisenerz Bergmannsplatz panosphere 20210723.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Eisenerz_Bergmannsplatz_panosphere_20210723.jpg",
+    "file": "img/pano/AUT-1.webp",
+    "fileM": "img/pano/AUT-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Eisenerz_Bergmannsplatz_panosphere_20210723.jpg",
+    "w": 12750,
+    "h": 6375,
+    "author": "Daniel Kraft",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "Daniel Kraft / Wikimedia Commons / CC BY-SA 3.0",
+    "name": {
+     "vi": "Quảng trường Bergmannsplatz, Eisenerz",
+     "en": "Bergmannsplatz, Eisenerz"
+    },
+    "desc": "Spherical panoramic at the Bergmannsplatz in the centre of Eisenerz, Austria. This view shows many of the most important monuments, both around the Bergmannsplatz and also otherwise (like Oswaldikirche or Schichtturm). The panorama is fused",
+    "lat": 47.541486,
+    "lon": 14.888244,
+    "date": "2021-07-23 09:49:54",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Haindlkar canyon panosphere 20200622.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Haindlkar_canyon_panosphere_20200622.jpg",
+    "file": "img/pano/AUT-2.webp",
+    "fileM": "img/pano/AUT-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Haindlkar_canyon_panosphere_20200622.jpg",
+    "w": 12722,
+    "h": 6361,
+    "author": "Daniel Kraft",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "Daniel Kraft / Wikimedia Commons / CC BY-SA 3.0",
+    "name": {
+     "vi": "Hẻm núi khô Haindlkar",
+     "en": "Haindlkar dry canyon"
+    },
+    "desc": "This is a spherical panoramic taken in a dry canyon near the Haindlkar (and joining the Haindlkarbach downstream). This is the bed of a stream which is dry most of the time, but will carry water on occasion of heavy rains. The erosion and f",
+    "lat": 47.580838,
+    "lon": 14.613803,
+    "date": "2020-06-22 08:53:01",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Pfarrkirche Ellmau, 360x180, 160618, ako.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Pfarrkirche_Ellmau,_360x180,_160618,_ako.jpg",
+    "file": "img/pano/AUT-3.webp",
+    "fileM": "img/pano/AUT-3-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Pfarrkirche_Ellmau%2C_360x180%2C_160618%2C_ako.jpg",
+    "w": 10000,
+    "h": 5000,
+    "author": "Ansgar Koreng",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Ansgar Koreng / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Nhà thờ giáo xứ Ellmau (Thánh Michael)",
+     "en": "Ellmau parish church (St. Michael)"
+    },
+    "desc": "Spherical panorama of the church of St. Michael in Ellmau (Tyrol, Austria). To be viewed in the 360° panoramic viewer!",
+    "lat": 47.512868,
+    "lon": 12.301521,
+    "date": "18 June 2016, 10:36:29 (according to Exif data)",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "BGD": [
+   {
+    "title": "Amnura Railway Junction in 360 degree view.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Amnura_Railway_Junction_in_360_degree_view.jpg",
+    "file": "img/pano/BGD-1.webp",
+    "fileM": "img/pano/BGD-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Amnura_Railway_Junction_in_360_degree_view.jpg",
+    "w": 8704,
+    "h": 4352,
+    "author": "NahidHossain",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "NahidHossain / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Ga Amnura Junction",
+     "en": "Amnura Railway Junction"
+    },
+    "desc": "Amnura Railway Junction or station is a Railway Junction or hub for chapai nawabgonj rout.",
+    "lat": 24.627739,
+    "lon": 88.398756,
+    "date": "8 July 2019 (according to Exif data)",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Shalban Vihara WLMBD-4.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Shalban_Vihara_WLMBD-4.jpg",
+    "file": "img/pano/BGD-2.webp",
+    "fileM": "img/pano/BGD-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Shalban_Vihara_WLMBD-4.jpg",
+    "w": 8704,
+    "h": 4352,
+    "author": "Rifat.jm223",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Rifat.jm223 / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Tu viện Phật giáo Shalban Vihara",
+     "en": "Shalban Vihara Buddhist monastery"
+    },
+    "desc": "This is a photo of a monument in Bangladesh identified by the ID",
+    "lat": 23.426228,
+    "lon": 91.137861,
+    "date": "2022-01-16 12:35:40",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "BEL": [
+   {
+    "title": "Europa Parlamentet 360.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Europa_Parlamentet_360.jpg",
+    "file": "img/pano/BEL-1.webp",
+    "fileM": "img/pano/BEL-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Europa_Parlamentet_360.jpg",
+    "w": 5760,
+    "h": 2880,
+    "author": "Peterleth",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Peterleth / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Hội trường Nghị viện châu Âu, Brussels",
+     "en": "European Parliament hemicycle, Brussels"
+    },
+    "desc": "Panoramabillede fra Europaparlamentssalen i Bruxelles",
+    "lat": null,
+    "lon": null,
+    "date": "2023-04-03",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "BLZ": [
+   {
+    "title": "Panorama esférico de la frontera México Belice.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Panorama_esf%C3%A9rico_de_la_frontera_M%C3%A9xico_Belice.jpg",
+    "file": "img/pano/BLZ-1.webp",
+    "fileM": "img/pano/BLZ-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Panorama_esf%C3%A9rico_de_la_frontera_M%C3%A9xico_Belice.jpg",
+    "w": 12000,
+    "h": 6000,
+    "author": "ProtoplasmaKid",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "credit": "ProtoplasmaKid / Wikimedia Commons / CC BY 4.0",
+    "name": {
+     "vi": "Biên giới Mexico–Belize",
+     "en": "Mexico–Belize border"
+    },
+    "desc": "360° spherical image from the Subteniente López International Bridge. Border between Mexico and Belize.",
+    "lat": 18.490872,
+    "lon": -88.395213,
+    "date": "2024-06-30 18:19:04",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "BGR": [
+   {
+    "title": "360 градусова панорама от Национален политехнически музей 3.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:360_%D0%B3%D1%80%D0%B0%D0%B4%D1%83%D1%81%D0%BE%D0%B2%D0%B0_%D0%BF%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0_%D0%BE%D1%82_%D0%9D%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D0%B5%D0%BD_%D0%BF%D0%BE%D0%BB%D0%B8%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8_%D0%BC%D1%83%D0%B7%D0%B5%D0%B9_3.jpg",
+    "file": "img/pano/BGR-1.webp",
+    "fileM": "img/pano/BGR-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/5/52/360_%D0%B3%D1%80%D0%B0%D0%B4%D1%83%D1%81%D0%BE%D0%B2%D0%B0_%D0%BF%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0_%D0%BE%D1%82_%D0%9D%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D0%B5%D0%BD_%D0%BF%D0%BE%D0%BB%D0%B8%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8_%D0%BC%D1%83%D0%B7%D0%B5%D0%B9_3.jpg",
+    "w": 12000,
+    "h": 6000,
+    "author": "Georgy Palpurin ShareBulgaria team",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Georgy Palpurin ShareBulgaria team / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Bảo tàng Bách khoa Quốc gia, Sofia",
+     "en": "National Polytechnic Museum, Sofia"
+    },
+    "desc": "Политехнически музей София - VR tour 2017",
+    "lat": null,
+    "lon": null,
+    "date": "2017-03-11 23:20:11",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "KHM": [
+   {
+    "title": "360° Phnom Penh (Central Market 2022).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:360%C2%B0_Phnom_Penh_(Central_Market_2022).jpg",
+    "file": "img/pano/KHM-1.webp",
+    "fileM": "img/pano/KHM-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/2/2b/360%C2%B0_Phnom_Penh_%28Central_Market_2022%29.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Kiensvay",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "credit": "Kiensvay / Wikimedia Commons / CC0",
+    "name": {
+     "vi": "Chợ Trung tâm Phnom Penh",
+     "en": "Central Market, Phnom Penh"
+    },
+    "desc": "360° Phnom Penh (Central Market 2022)",
+    "lat": 11.569967,
+    "lon": 104.923323,
+    "date": "2022-08-15 09:45:33",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "360° Koh Pich (2022).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:360%C2%B0_Koh_Pich_(2022).jpg",
+    "file": "img/pano/KHM-2.webp",
+    "fileM": "img/pano/KHM-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/a/a9/360%C2%B0_Koh_Pich_%282022%29.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Kiensvay",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "credit": "Kiensvay / Wikimedia Commons / CC0",
+    "name": {
+     "vi": "Đảo Koh Pich, Phnom Penh",
+     "en": "Koh Pich island, Phnom Penh"
+    },
+    "desc": "360° Koh Pich",
+    "lat": 11.544886,
+    "lon": 104.934834,
+    "date": "2022-04-26 15:44:50",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "CPV": [
+   {
+    "title": "Boa Vista Hotel Riu Touareg.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Boa_Vista_Hotel_Riu_Touareg.jpg",
+    "file": "img/pano/CPV-1.webp",
+    "fileM": "img/pano/CPV-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Boa_Vista_Hotel_Riu_Touareg.jpg",
+    "w": 24000,
+    "h": 12000,
+    "author": "SimonWaldherr",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "SimonWaldherr / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Đảo Boa Vista (khu nghỉ Riu Touareg)",
+     "en": "Boa Vista island (Riu Touareg resort)"
+    },
+    "desc": "Hotel Riu Touareg at Boa Vista (Cape Verde)",
+    "lat": 15.9822,
+    "lon": -22.818658,
+    "date": "2022-10-24 11:07:07",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "CHL": [
+   {
+    "title": "Rubin, the Moon, and the Milky Way (360-Panorama) (iotw2546b).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Rubin,_the_Moon,_and_the_Milky_Way_(360-Panorama)_(iotw2546b).jpg",
+    "file": "img/pano/CHL-1.webp",
+    "fileM": "img/pano/CHL-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Rubin%2C_the_Moon%2C_and_the_Milky_Way_%28360-Panorama%29_%28iotw2546b%29.jpg",
+    "w": 29024,
+    "h": 14512,
+    "author": "RubinObs/NOIRLab/SLAC/NSF/DOE/AURA//P. Horálek (Institute of Physics in Opava)",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "credit": "RubinObs/NOIRLab/SLAC/NSF/DOE/AURA//P. Horálek (Institute of Physics in Opava) / Wikimedia Commons / CC BY 4.0",
+    "name": {
+     "vi": "Đài Vera C. Rubin và Ngân Hà, Cerro Pachón",
+     "en": "Vera C. Rubin Observatory and the Milky Way, Cerro Pachón"
+    },
+    "desc": "Night arrives at NSF–DOE Vera C. Rubin Observatory, jointly funded by the U.S. National Science Foundation (NSF) and the U.S. Department of Energy Office of Science (DOE/SC), and brings with it stunning views of some of our celestial neighb",
+    "lat": null,
+    "lon": null,
+    "date": "12 November 2025, 12:10:00 (upload date)",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Paranal 360 (ESO Paranal 360 Marcio Cabral Chile 13-CC).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Paranal_360_(ESO_Paranal_360_Marcio_Cabral_Chile_13-CC).jpg",
+    "file": "img/pano/CHL-2.webp",
+    "fileM": "img/pano/CHL-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/2/22/Paranal_360_%28ESO_Paranal_360_Marcio_Cabral_Chile_13-CC%29.jpg",
+    "w": 25912,
+    "h": 12956,
+    "author": "M. Cabral/ESO",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "credit": "M. Cabral/ESO / Wikimedia Commons / CC BY 4.0",
+    "name": {
+     "vi": "Đài thiên văn Paranal (ESO), sa mạc Atacama",
+     "en": "Paranal Observatory (ESO), Atacama Desert"
+    },
+    "desc": "This 360-degree image of ESO's Paranal Observatory exhibits the impressive Very Large Telescope (VLT) in action and the breathtaking sky it is observing. The laser is being sent up by Unit Telescope 4 (Yepun) to act as an artificial guide s",
+    "lat": null,
+    "lon": null,
+    "date": "30 July 2019, 13:35:00 (upload date)",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "CUB": [
+   {
+    "title": "Cinco de Septiembre Cienfuegos.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cinco_de_Septiembre_Cienfuegos.jpg",
+    "file": "img/pano/CUB-1.webp",
+    "fileM": "img/pano/CUB-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Cinco_de_Septiembre_Cienfuegos.jpg",
+    "w": 8704,
+    "h": 4352,
+    "author": "Jlimmer",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Jlimmer / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Sân vận động Cinco de Septiembre, Cienfuegos",
+     "en": "Cinco de Septiembre stadium, Cienfuegos"
+    },
+    "desc": "360 degree photo of Stadium in Cienfuegos",
+    "lat": 22.130547,
+    "lon": -80.444244,
+    "date": "2023-11-18",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "CZE": [
+   {
+    "title": "Háje metro panorama.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:H%C3%A1je_metro_panorama.jpg",
+    "file": "img/pano/CZE-1.webp",
+    "fileM": "img/pano/CZE-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/d/dd/H%C3%A1je_metro_panorama.jpg",
+    "w": 24000,
+    "h": 12000,
+    "author": "AVDLCZ",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "credit": "AVDLCZ / Wikimedia Commons / CC0",
+    "name": {
+     "vi": "Ga tàu điện ngầm Háje, Praha",
+     "en": "Háje metro station, Prague"
+    },
+    "desc": "Sperical panorama of the Háje Prague Metro station. Taken on 27 June 2025 at around 22:30, stitched from 91 shots.",
+    "lat": 50.030556,
+    "lon": 14.526667,
+    "date": "2025-06-27 22:32:18",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Svantovitova skala Panorama.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Svantovitova_skala_Panorama.jpg",
+    "file": "img/pano/CZE-2.webp",
+    "fileM": "img/pano/CZE-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Svantovitova_skala_Panorama.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Pastorius",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Pastorius / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Vách đá Svatovítské skály",
+     "en": "Svatovítské skály rocks"
+    },
+    "desc": "360°- panorama Svantovítské skály",
+    "lat": 49.4075,
+    "lon": 18.043333,
+    "date": "2018-07-09 15:56:17",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "EST": [
+   {
+    "title": "Stenbocki maja 360 -- sinine tuba.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Stenbocki_maja_360_--_sinine_tuba.jpg",
+    "file": "img/pano/EST-1.webp",
+    "fileM": "img/pano/EST-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/b/be/Stenbocki_maja_360_--_sinine_tuba.jpg",
+    "w": 17704,
+    "h": 8852,
+    "author": "Lauri Veerde",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Lauri Veerde / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Nhà Stenbock (phòng Xanh), Tallinn",
+     "en": "Stenbock House (Blue Hall), Tallinn"
+    },
+    "desc": "360° view of the Stenbock House Blue Hall in Tallinn, Estonia",
+    "lat": 59.438371,
+    "lon": 24.740301,
+    "date": "2017-04-11 12:10:51",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "FIN": [
+   {
+    "title": "Oulu Kirkkokatu 3.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Oulu_Kirkkokatu_3.jpg",
+    "file": "img/pano/FIN-1.webp",
+    "fileM": "img/pano/FIN-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Oulu_Kirkkokatu_3.jpg",
+    "w": 6080,
+    "h": 3040,
+    "author": "Arto häkkilä",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Arto häkkilä / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Nhà thờ chính tòa Oulu",
+     "en": "Oulu Cathedral"
+    },
+    "desc": "Oulu Cathedral, Kirkkokatu 3a, Oulu, Finland.",
+    "lat": 65.014934,
+    "lon": 25.47475,
+    "date": "2021-02-01 21:11:50",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Tori Oulu Kopio-2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tori_Oulu_Kopio-2.jpg",
+    "file": "img/pano/FIN-2.webp",
+    "fileM": "img/pano/FIN-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/6/66/Tori_Oulu_Kopio-2.jpg",
+    "w": 6080,
+    "h": 3040,
+    "author": "Arto häkkilä",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Arto häkkilä / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Quảng trường chợ Oulu",
+     "en": "Oulu Market Square"
+    },
+    "desc": "Oulu Kauppatori",
+    "lat": null,
+    "lon": null,
+    "date": "2020-10-13 19:04:24",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "GEO": [
+   {
+    "title": "2023-06-05. Orkhevi Central Park, Orkhevi, Tbilisi (8).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2023-06-05._Orkhevi_Central_Park,_Orkhevi,_Tbilisi_(8).jpg",
+    "file": "img/pano/GEO-1.webp",
+    "fileM": "img/pano/GEO-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/b/bf/2023-06-05._Orkhevi_Central_Park%2C_Orkhevi%2C_Tbilisi_%288%29.jpg",
+    "w": 9216,
+    "h": 4608,
+    "author": "David Osipov",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "credit": "David Osipov / Wikimedia Commons / CC BY 4.0",
+    "name": {
+     "vi": "Công viên trung tâm Orkhevi, Tbilisi",
+     "en": "Orkhevi Central Park, Tbilisi"
+    },
+    "desc": "2023-06-05. Orkhevi Central Park, Orkhevi, Tbilisi.",
+    "lat": 41.695969,
+    "lon": 44.925383,
+    "date": "Taken on 5 June 2023, 16:43:25",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Kashveti Church inside 360.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kashveti_Church_inside_360.jpg",
+    "file": "img/pano/GEO-2.webp",
+    "fileM": "img/pano/GEO-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Kashveti_Church_inside_360.jpg",
+    "w": 6720,
+    "h": 3360,
+    "author": "Unrecognizablepineapple",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "credit": "Unrecognizablepineapple / Wikimedia Commons / CC0",
+    "name": {
+     "vi": "Nhà thờ Kashveti, Tbilisi (bên trong)",
+     "en": "Kashveti Church, Tbilisi (interior)"
+    },
+    "desc": "Panoramic photo from Kashveti Church, Tbilisi",
+    "lat": 41.69799,
+    "lon": 44.79928,
+    "date": "Taken on 19 November 2023, 17:31:11",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "GRC": [
+   {
+    "title": "360view Saint Marina Church, Pelion (2).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:360view_Saint_Marina_Church,_Pelion_(2).jpg",
+    "file": "img/pano/GRC-1.webp",
+    "fileM": "img/pano/GRC-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/c/ce/360view_Saint_Marina_Church%2C_Pelion_%282%29.jpg",
+    "w": 5760,
+    "h": 2880,
+    "author": "Geraki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Geraki / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Nhà thờ Thánh Marina, Kissos, Pelion",
+     "en": "Saint Marina church, Kissos, Pelion"
+    },
+    "desc": "Interior of Saint Marinas church, Kissos, Pelion, Greece",
+    "lat": 39.386937,
+    "lon": 23.174344,
+    "date": "2026-08-20 14:23:53",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "GIN": [
+   {
+    "title": "Cascade de Tabouna vue 360° 2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cascade_de_Tabouna_vue_360%C2%B0_2.jpg",
+    "file": "img/pano/GIN-1.webp",
+    "fileM": "img/pano/GIN-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/8/82/Cascade_de_Tabouna_vue_360%C2%B0_2.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Aboubacarkhoraa",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Aboubacarkhoraa / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Thác Tabouna",
+     "en": "Tabouna Falls"
+    },
+    "desc": "Tabouna",
+    "lat": 10.063654,
+    "lon": -12.815206,
+    "date": "2022-08-19 11:51:01",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "IRN": [
+   {
+    "title": "Saadi Tomb Panorama Fulldome 360.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Saadi_Tomb_Panorama_Fulldome_360.jpg",
+    "file": "img/pano/IRN-1.webp",
+    "fileM": "img/pano/IRN-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Saadi_Tomb_Panorama_Fulldome_360.jpg",
+    "w": 10976,
+    "h": 5422,
+    "author": "Mshayati",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Mshayati / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Lăng Saadi, Shiraz",
+     "en": "Tomb of Saadi, Shiraz"
+    },
+    "desc": "This is a photo of a monument in Iran identified by the ID",
+    "lat": null,
+    "lon": null,
+    "date": "2019-09-04 20:53:56",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Abbas Abad, Tehran, Tehran Province, Iran - panoramio.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Abbas_Abad,_Tehran,_Tehran_Province,_Iran_-_panoramio.jpg",
+    "file": "img/pano/IRN-2.webp",
+    "fileM": "img/pano/IRN-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Abbas_Abad%2C_Tehran%2C_Tehran_Province%2C_Iran_-_panoramio.jpg",
+    "w": 8000,
+    "h": 4000,
+    "author": "hassan jafari",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "credit": "hassan jafari / Wikimedia Commons / CC BY 3.0",
+    "name": {
+     "vi": "Abbas Abad, Tehran",
+     "en": "Abbas Abad, Tehran"
+    },
+    "desc": "Abbas Abad, Tehran, Tehran Province, Iran",
+    "lat": 35.750526,
+    "lon": 51.429926,
+    "date": "Taken on 2 December 2014",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "JOR": [
+   {
+    "title": "Night Panorama in Wadi Rum.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Night_Panorama_in_Wadi_Rum.jpg",
+    "file": "img/pano/JOR-1.webp",
+    "fileM": "img/pano/JOR-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Night_Panorama_in_Wadi_Rum.jpg",
+    "w": 8000,
+    "h": 4000,
+    "author": "Faraheed",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Faraheed / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Wadi Rum dưới dải Ngân Hà",
+     "en": "Wadi Rum under the Milky Way"
+    },
+    "desc": "Wadi Rum under the Milky Way",
+    "lat": null,
+    "lon": null,
+    "date": "2020-06-13 01:04:04",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "KAZ": [
+   {
+    "title": "Алматы, улица Кулымбетова, сферопанорама ночью.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B,_%D1%83%D0%BB%D0%B8%D1%86%D0%B0_%D0%9A%D1%83%D0%BB%D1%8B%D0%BC%D0%B1%D0%B5%D1%82%D0%BE%D0%B2%D0%B0,_%D1%81%D1%84%D0%B5%D1%80%D0%BE%D0%BF%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0_%D0%BD%D0%BE%D1%87%D1%8C%D1%8E.jpg",
+    "file": "img/pano/KAZ-1.webp",
+    "fileM": "img/pano/KAZ-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/0/0c/%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B%2C_%D1%83%D0%BB%D0%B8%D1%86%D0%B0_%D0%9A%D1%83%D0%BB%D1%8B%D0%BC%D0%B1%D0%B5%D1%82%D0%BE%D0%B2%D0%B0%2C_%D1%81%D1%84%D0%B5%D1%80%D0%BE%D0%BF%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0_%D0%BD%D0%BE%D1%87%D1%8C%D1%8E.jpg",
+    "w": 14400,
+    "h": 7200,
+    "author": "Nikolai Bulykin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Nikolai Bulykin / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Phố Kulymbetov về đêm, Almaty",
+     "en": "Kulymbetov street at night, Almaty"
+    },
+    "desc": "Spherical panorama of Almaty above Kulymbetov street. Kazakhstan.",
+    "lat": 43.245304,
+    "lon": 76.885338,
+    "date": "2022-10-20 19:35:27",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Астана, Малый Талдыколь, сферопанорама.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%90%D1%81%D1%82%D0%B0%D0%BD%D0%B0,_%D0%9C%D0%B0%D0%BB%D1%8B%D0%B9_%D0%A2%D0%B0%D0%BB%D0%B4%D1%8B%D0%BA%D0%BE%D0%BB%D1%8C,_%D1%81%D1%84%D0%B5%D1%80%D0%BE%D0%BF%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0.jpg",
+    "file": "img/pano/KAZ-2.webp",
+    "fileM": "img/pano/KAZ-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/5/57/%D0%90%D1%81%D1%82%D0%B0%D0%BD%D0%B0%2C_%D0%9C%D0%B0%D0%BB%D1%8B%D0%B9_%D0%A2%D0%B0%D0%BB%D0%B4%D1%8B%D0%BA%D0%BE%D0%BB%D1%8C%2C_%D1%81%D1%84%D0%B5%D1%80%D0%BE%D0%BF%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0.jpg",
+    "w": 14400,
+    "h": 7200,
+    "author": "Nikolai Bulykin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Nikolai Bulykin / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Hồ Maly Taldykol, Astana",
+     "en": "Maly Taldykol lake, Astana"
+    },
+    "desc": "Spherical panorama of Malyi Taldykol lake. Astana, Kazakhstan.",
+    "lat": 51.130413,
+    "lon": 71.394455,
+    "date": "2022-11-04 15:29:29",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "NLD": [
+   {
+    "title": "Scheveningen Pier panorama - 2013-11-18.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Scheveningen_Pier_panorama_-_2013-11-18.jpg",
+    "file": "img/pano/NLD-1.webp",
+    "fileM": "img/pano/NLD-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/7/76/Scheveningen_Pier_panorama_-_2013-11-18.jpg",
+    "w": 4000,
+    "h": 2000,
+    "author": "Wvdp",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "credit": "Wvdp / Wikimedia Commons / CC0",
+    "name": {
+     "vi": "Bến tàu Scheveningen",
+     "en": "Scheveningen Pier"
+    },
+    "desc": "Panoramic view of the beach and Scheveningen Pier at low tide, The Hague, Netherlands",
+    "lat": 52.116944,
+    "lon": 4.281389,
+    "date": "2013-11-18",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "KGZ": [
+   {
+    "title": "Бишкек, парк Фучика, сферопанорама.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B8%D1%88%D0%BA%D0%B5%D0%BA,_%D0%BF%D0%B0%D1%80%D0%BA_%D0%A4%D1%83%D1%87%D0%B8%D0%BA%D0%B0,_%D1%81%D1%84%D0%B5%D1%80%D0%BE%D0%BF%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0.jpg",
+    "file": "img/pano/KGZ-1.webp",
+    "fileM": "img/pano/KGZ-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/2/2d/%D0%91%D0%B8%D1%88%D0%BA%D0%B5%D0%BA%2C_%D0%BF%D0%B0%D1%80%D0%BA_%D0%A4%D1%83%D1%87%D0%B8%D0%BA%D0%B0%2C_%D1%81%D1%84%D0%B5%D1%80%D0%BE%D0%BF%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0.jpg",
+    "w": 14400,
+    "h": 7200,
+    "author": "Nikolai Bulykin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Nikolai Bulykin / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Công viên Fuchik, Bishkek",
+     "en": "Fuchik Park, Bishkek"
+    },
+    "desc": "Spherical panorama of Fuchik park. Bishkek, Kyrgyzstan.",
+    "lat": 42.870761,
+    "lon": 74.561607,
+    "date": "2022-11-21 13:07:52",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Бишкек, Токомбаева-Пудовкина сферопанорама ночью (1).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B8%D1%88%D0%BA%D0%B5%D0%BA,_%D0%A2%D0%BE%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%B5%D0%B2%D0%B0-%D0%9F%D1%83%D0%B4%D0%BE%D0%B2%D0%BA%D0%B8%D0%BD%D0%B0_%D1%81%D1%84%D0%B5%D1%80%D0%BE%D0%BF%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0_%D0%BD%D0%BE%D1%87%D1%8C%D1%8E_(1).jpg",
+    "file": "img/pano/KGZ-2.webp",
+    "fileM": "img/pano/KGZ-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/e/e4/%D0%91%D0%B8%D1%88%D0%BA%D0%B5%D0%BA%2C_%D0%A2%D0%BE%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%B5%D0%B2%D0%B0-%D0%9F%D1%83%D0%B4%D0%BE%D0%B2%D0%BA%D0%B8%D0%BD%D0%B0_%D1%81%D1%84%D0%B5%D1%80%D0%BE%D0%BF%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0_%D0%BD%D0%BE%D1%87%D1%8C%D1%8E_%281%29.jpg",
+    "w": 14400,
+    "h": 7200,
+    "author": "Nikolai Bulykin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Nikolai Bulykin / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Ngã tư Tokombayev–Pudovkin về đêm, Bishkek",
+     "en": "Tokombayev–Pudovkin crossroads at night, Bishkek"
+    },
+    "desc": "Spherical panorama of Tokombayev and Pudovkin crossing photographed at night. Bishkek, Kyrgyzstan.",
+    "lat": 42.826189,
+    "lon": 74.612395,
+    "date": "2022-11-20 20:33:34",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "LVA": [
+   {
+    "title": "St. Gertrude Old Church (Riga).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:St._Gertrude_Old_Church_(Riga).jpg",
+    "file": "img/pano/LVA-1.webp",
+    "fileM": "img/pano/LVA-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/a/a3/St._Gertrude_Old_Church_%28Riga%29.jpg",
+    "w": 8000,
+    "h": 4000,
+    "author": "U. Bardins",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "U. Bardins / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Nhà thờ cổ Thánh Gertrude, Riga",
+     "en": "St. Gertrude Old Church, Riga"
+    },
+    "desc": "View in 360° panoramic viewer",
+    "lat": 56.957778,
+    "lon": 24.121667,
+    "date": "2009-11-11 22:07:54",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Jelgava Palace.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Jelgava_Palace.jpg",
+    "file": "img/pano/LVA-2.webp",
+    "fileM": "img/pano/LVA-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/7/72/Jelgava_Palace.jpg",
+    "w": 8000,
+    "h": 4000,
+    "author": "U. Bardins",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "U. Bardins / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Cung điện Jelgava",
+     "en": "Jelgava Palace"
+    },
+    "desc": "View in 360° panoramic viewer",
+    "lat": 56.655556,
+    "lon": 23.732778,
+    "date": "2011-08-06 12:36:29",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "MMR": [
+   {
+    "title": "ဘုံကထိန်ပွဲ.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%E1%80%98%E1%80%AF%E1%80%B6%E1%80%80%E1%80%91%E1%80%AD%E1%80%94%E1%80%BA%E1%80%95%E1%80%BD%E1%80%B2.jpg",
+    "file": "img/pano/MMR-1.webp",
+    "fileM": "img/pano/MMR-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/3/3d/%E1%80%98%E1%80%AF%E1%80%B6%E1%80%80%E1%80%91%E1%80%AD%E1%80%94%E1%80%BA%E1%80%95%E1%80%BD%E1%80%B2.jpg",
+    "w": 5472,
+    "h": 2736,
+    "author": "သူထွန်း",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "သူထွန်း / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Lễ dâng y Kathina (Myanmar)",
+     "en": "Kathina robe-offering festival (Myanmar)"
+    },
+    "desc": "တန်ဆောင်မုန်းလ အချိန်အခါသမယတွင် ကထိန်အလှူကို ပြုလုပ်ကြရာတွင် မှတ်တမ်းတင်ထားခြင်းဖြစ်ပါသည်။",
+    "lat": null,
+    "lon": null,
+    "date": "2019-11-07 07:58:14",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "NAM": [
+   {
+    "title": "RK 1910 R0010737 Pano Quiver Tree Forest.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:RK_1910_R0010737_Pano_Quiver_Tree_Forest.jpg",
+    "file": "img/pano/NAM-1.webp",
+    "fileM": "img/pano/NAM-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/8/88/RK_1910_R0010737_Pano_Quiver_Tree_Forest.jpg",
+    "w": 5376,
+    "h": 2688,
+    "author": "Reinhard Kraasch",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Reinhard Kraasch / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Rừng cây rung (Quiver Tree), Keetmanshoop",
+     "en": "Quiver Tree Forest, Keetmanshoop"
+    },
+    "desc": "Quiver Tree Forest, Keetmanshoop, Namibia",
+    "lat": -26.480797,
+    "lon": 18.243581,
+    "date": "2019-10-12 19:29:48",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "RK 1910 R0010725 Pano Giants Playground.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:RK_1910_R0010725_Pano_Giants_Playground.jpg",
+    "file": "img/pano/NAM-2.webp",
+    "fileM": "img/pano/NAM-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/b/ba/RK_1910_R0010725_Pano_Giants_Playground.jpg",
+    "w": 5376,
+    "h": 2688,
+    "author": "Reinhard Kraasch",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Reinhard Kraasch / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Sân chơi của người khổng lồ (Giants Playground)",
+     "en": "Giants Playground"
+    },
+    "desc": "Giants Playground, Namibia",
+    "lat": -26.467035,
+    "lon": 18.272553,
+    "date": "2019-10-12 18:22:08",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "NPL": [
+   {
+    "title": "Ram Mandir 360 View Nepal.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ram_Mandir_360_View_Nepal.jpg",
+    "file": "img/pano/NPL-1.webp",
+    "fileM": "img/pano/NPL-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Ram_Mandir_360_View_Nepal.jpg",
+    "w": 8704,
+    "h": 4352,
+    "author": "Gaurav_Dhwaj_Khadka",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Gaurav_Dhwaj_Khadka / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Đền Ram Mandir",
+     "en": "Ram Mandir temple"
+    },
+    "desc": "Ram Mandir 360 View",
+    "lat": 27.709042,
+    "lon": 85.348972,
+    "date": "7 May 2019 (according to Exif data)",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Gosaikunda 360.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Gosaikunda_360.jpg",
+    "file": "img/pano/NPL-2.webp",
+    "fileM": "img/pano/NPL-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Gosaikunda_360.jpg",
+    "w": 8704,
+    "h": 4352,
+    "author": "Acharya Bipin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Acharya Bipin / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Hồ Gosaikunda, Rasuwa",
+     "en": "Gosaikunda lake, Rasuwa"
+    },
+    "desc": "Gosaikunda Lake of Rasuwa,Nepal",
+    "lat": 28.082536,
+    "lon": 85.411325,
+    "date": "2019-08-15 17:26:13",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Kankali Temple 360.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kankali_Temple_360.jpg",
+    "file": "img/pano/NPL-3.webp",
+    "fileM": "img/pano/NPL-3-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Kankali_Temple_360.jpg",
+    "w": 8704,
+    "h": 4352,
+    "author": "Gaurav Dhwaj Khadka",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Gaurav Dhwaj Khadka / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Đền Kankali",
+     "en": "Kankali temple"
+    },
+    "desc": "This is a photo of a monument in Nepal identified by the ID",
+    "lat": 26.887294,
+    "lon": 85.131942,
+    "date": "2019-03-14 07:27:37",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "MKD": [
+   {
+    "title": "360 Panorama in Creshevo, St.Spas Church.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:360_Panorama_in_Creshevo,_St.Spas_Church.jpg",
+    "file": "img/pano/MKD-1.webp",
+    "fileM": "img/pano/MKD-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/9/9b/360_Panorama_in_Creshevo%2C_St.Spas_Church.jpg",
+    "w": 5376,
+    "h": 2688,
+    "author": "Mftanet",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Mftanet / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Nhà thờ Thánh Spas, Creshevo",
+     "en": "St. Spas church, Creshevo"
+    },
+    "desc": "Creshevo , St.Spas Orthodox church,",
+    "lat": 42.055089,
+    "lon": 21.510289,
+    "date": "2018-03-20 15:06:06",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "PAK": [
+   {
+    "title": "Seesh Mahal 360 Panorama.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Seesh_Mahal_360_Panorama.jpg",
+    "file": "img/pano/PAK-1.webp",
+    "fileM": "img/pano/PAK-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Seesh_Mahal_360_Panorama.jpg",
+    "w": 7168,
+    "h": 3584,
+    "author": "Faizanahmad",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Faizanahmad / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Sheesh Mahal, pháo đài Lahore",
+     "en": "Sheesh Mahal, Lahore Fort"
+    },
+    "desc": "This is a photo of a monument in Pakistan identified as the",
+    "lat": null,
+    "lon": null,
+    "date": "2015-11-22 09:04:08",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "PHL": [
+   {
+    "title": "Magpupungko between beach-slum area spherical 360-degree 08-23-2017.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Magpupungko_between_beach-slum_area_spherical_360-degree_08-23-2017.jpg",
+    "file": "img/pano/PHL-1.webp",
+    "fileM": "img/pano/PHL-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Magpupungko_between_beach-slum_area_spherical_360-degree_08-23-2017.jpg",
+    "w": 8704,
+    "h": 4352,
+    "author": "theinstantmatrix",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "credit": "theinstantmatrix / Wikimedia Commons / CC0",
+    "name": {
+     "vi": "Bãi biển Magpupungko, Siargao",
+     "en": "Magpupungko beach, Siargao"
+    },
+    "desc": "Spherical photo taken between the slums and the beach area of Magpupungko, a Philippine tourist attraction located on the Siargao Islands.",
+    "lat": 9.875883,
+    "lon": 126.118556,
+    "date": "2017-08-23 11:55:35",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Holy Name University 4.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Holy_Name_University_4.jpg",
+    "file": "img/pano/PHL-2.webp",
+    "fileM": "img/pano/PHL-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Holy_Name_University_4.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "CyrusSVD1969",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "CyrusSVD1969 / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Đại học Holy Name, Tagbilaran (nhìn từ trên cao)",
+     "en": "Holy Name University, Tagbilaran (aerial)"
+    },
+    "desc": "aerial view of Holy Name University, Janssen Heights, Tagbilaran City, Bohol, Philippines",
+    "lat": null,
+    "lon": null,
+    "date": "2020-05-24 10:25:07",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "POL": [
+   {
+    "title": "Breslau-St-Stanislaus-Kostka-Kirche-Aussen-vWesten-IMG 5350-5x5B-360x180G-PanoS-04-08-2024.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Breslau-St-Stanislaus-Kostka-Kirche-Aussen-vWesten-IMG_5350-5x5B-360x180G-PanoS-04-08-2024.jpg",
+    "file": "img/pano/POL-1.webp",
+    "fileM": "img/pano/POL-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Breslau-St-Stanislaus-Kostka-Kirche-Aussen-vWesten-IMG_5350-5x5B-360x180G-PanoS-04-08-2024.jpg",
+    "w": 12000,
+    "h": 6000,
+    "author": "Joachim Köhler",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Joachim Köhler / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Nhà thờ Thánh Stanislaus Kostka, Wrocław",
+     "en": "St. Stanislaus Kostka church, Wrocław"
+    },
+    "desc": "Wrocław / Lower Silesian Voivodeship / Poland, St. Stanislaus-Kostka-Church 2024: 360°×180° spherical panorama of the exterior as seen from the west (Please be sure to view in the 360° panorama viewer.);",
+    "lat": 51.08932,
+    "lon": 17.04307,
+    "date": "2024-08-04 20:02:53",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Schweidnitz-Friedenskirche-Innen-IMG 5480-4x5B-360x180G-PanoS-05-08-2024.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Schweidnitz-Friedenskirche-Innen-IMG_5480-4x5B-360x180G-PanoS-05-08-2024.jpg",
+    "file": "img/pano/POL-2.webp",
+    "fileM": "img/pano/POL-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/6/63/Schweidnitz-Friedenskirche-Innen-IMG_5480-4x5B-360x180G-PanoS-05-08-2024.jpg",
+    "w": 12000,
+    "h": 6000,
+    "author": "Joachim Köhler",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Joachim Köhler / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Nhà thờ Hoà Bình, Świdnica (Di sản UNESCO)",
+     "en": "Church of Peace, Świdnica (UNESCO)"
+    },
+    "desc": "Świdnica / Lower Silesian Voivodeship / Poland, Holy Trinity Church of Peace 2024: 360°×180° spherical panorama of the interior view (Please be sure to view in the 360° panorama viewer.);",
+    "lat": 50.84649,
+    "lon": 16.49166,
+    "date": "2024-08-05 10:41:16",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Pławniowice - Zespół Pałacowo Parkowy w Pławniowicach.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:P%C5%82awniowice_-_Zesp%C3%B3%C5%82_Pa%C5%82acowo_Parkowy_w_P%C5%82awniowicach.jpg",
+    "file": "img/pano/POL-3.webp",
+    "fileM": "img/pano/POL-3-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/3/3d/P%C5%82awniowice_-_Zesp%C3%B3%C5%82_Pa%C5%82acowo_Parkowy_w_P%C5%82awniowicach.jpg",
+    "w": 11200,
+    "h": 5600,
+    "author": "Qbotcenko",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Qbotcenko / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Cung điện và công viên Pławniowice",
+     "en": "Pławniowice palace and park"
+    },
+    "desc": "Pławniowice, Zespół pałacowy, Gliwicka 46 w Pławniowicach panorama 360 w podczerwieni",
+    "lat": 50.384535,
+    "lon": 18.478394,
+    "date": "2024-05-12 10:29:13",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "IRL": [
+   {
+    "title": "Chapel Royal 360x180, Dublin Castle, Dublin, Ireland - Diliff.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Chapel_Royal_360x180,_Dublin_Castle,_Dublin,_Ireland_-_Diliff.jpg",
+    "file": "img/pano/IRL-1.webp",
+    "fileM": "img/pano/IRL-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/0/05/Chapel_Royal_360x180%2C_Dublin_Castle%2C_Dublin%2C_Ireland_-_Diliff.jpg",
+    "w": 18000,
+    "h": 9000,
+    "author": "Diliff",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "Diliff / Wikimedia Commons / CC BY-SA 3.0",
+    "name": {
+     "vi": "Nhà nguyện Hoàng gia, Lâu đài Dublin",
+     "en": "Chapel Royal, Dublin Castle"
+    },
+    "desc": "The interior of the Chapel Royal in Dublin Castle, Dublin, Ireland.",
+    "lat": 53.343086,
+    "lon": -6.266327,
+    "date": "2015-07-22",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "RUS": [
+   {
+    "title": "Санкт-Петербург, сферопанорама Невы у Литейного моста зимой (1).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3,_%D1%81%D1%84%D0%B5%D1%80%D0%BE%D0%BF%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0_%D0%9D%D0%B5%D0%B2%D1%8B_%D1%83_%D0%9B%D0%B8%D1%82%D0%B5%D0%B9%D0%BD%D0%BE%D0%B3%D0%BE_%D0%BC%D0%BE%D1%81%D1%82%D0%B0_%D0%B7%D0%B8%D0%BC%D0%BE%D0%B9_(1).jpg",
+    "file": "img/pano/RUS-1.webp",
+    "fileM": "img/pano/RUS-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/a/a2/%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C_%D1%81%D1%84%D0%B5%D1%80%D0%BE%D0%BF%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0_%D0%9D%D0%B5%D0%B2%D1%8B_%D1%83_%D0%9B%D0%B8%D1%82%D0%B5%D0%B9%D0%BD%D0%BE%D0%B3%D0%BE_%D0%BC%D0%BE%D1%81%D1%82%D0%B0_%D0%B7%D0%B8%D0%BC%D0%BE%D0%B9_%281%29.jpg",
+    "w": 14400,
+    "h": 7200,
+    "author": "Nikolai Bulykin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Nikolai Bulykin / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Sông Neva bên cầu Liteyny, Sankt-Peterburg (mùa đông)",
+     "en": "Neva river by Liteyny Bridge, Saint Petersburg (winter)"
+    },
+    "desc": "360 panorama of Neva river waters upper from Liteyny Bridge. Saint Petersburg, Russia.",
+    "lat": 59.951821,
+    "lon": 30.355282,
+    "date": "2022-02-15 16:27:57",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Луга, сферопанорама на Яна Фабрициуса.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%9B%D1%83%D0%B3%D0%B0,_%D1%81%D1%84%D0%B5%D1%80%D0%BE%D0%BF%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0_%D0%BD%D0%B0_%D0%AF%D0%BD%D0%B0_%D0%A4%D0%B0%D0%B1%D1%80%D0%B8%D1%86%D0%B8%D1%83%D1%81%D0%B0.jpg",
+    "file": "img/pano/RUS-2.webp",
+    "fileM": "img/pano/RUS-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/1/13/%D0%9B%D1%83%D0%B3%D0%B0%2C_%D1%81%D1%84%D0%B5%D1%80%D0%BE%D0%BF%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0_%D0%BD%D0%B0_%D0%AF%D0%BD%D0%B0_%D0%A4%D0%B0%D0%B1%D1%80%D0%B8%D1%86%D0%B8%D1%83%D1%81%D0%B0.jpg",
+    "w": 14400,
+    "h": 7200,
+    "author": "Nikolai Bulykin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Nikolai Bulykin / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Thành phố Luga (phố Yana Fabritsiusa)",
+     "en": "Luga town (Yan Fabritsius street)"
+    },
+    "desc": "Spherical panorama of Luga above Fabritsiusa street. Luzhsky District, Leningrad Oblast, Russia.",
+    "lat": 58.730757,
+    "lon": 29.85875,
+    "date": "2022-07-13 18:36:10",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "SEN": [
+   {
+    "title": "Plage de Ouakam, Dakar Sénégal.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Plage_de_Ouakam,_Dakar_S%C3%A9n%C3%A9gal.jpg",
+    "file": "img/pano/SEN-1.webp",
+    "fileM": "img/pano/SEN-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/4/47/Plage_de_Ouakam%2C_Dakar_S%C3%A9n%C3%A9gal.jpg",
+    "w": 8000,
+    "h": 4000,
+    "author": "Tbo47",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "credit": "Tbo47 / Wikimedia Commons / CC BY 4.0",
+    "name": {
+     "vi": "Bãi biển Ouakam, Dakar",
+     "en": "Ouakam beach, Dakar"
+    },
+    "desc": "Plage de Ouakam, Dakar Sénégal",
+    "lat": 14.713109,
+    "lon": -17.489155,
+    "date": "1970-01-01",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "SRB": [
+   {
+    "title": "Стари железнички мост над Савом у Београду (Old Railway bridge in Belgrade).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%A1%D1%82%D0%B0%D1%80%D0%B8_%D0%B6%D0%B5%D0%BB%D0%B5%D0%B7%D0%BD%D0%B8%D1%87%D0%BA%D0%B8_%D0%BC%D0%BE%D1%81%D1%82_%D0%BD%D0%B0%D0%B4_%D0%A1%D0%B0%D0%B2%D0%BE%D0%BC_%D1%83_%D0%91%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D0%B4%D1%83_(Old_Railway_bridge_in_Belgrade).jpg",
+    "file": "img/pano/SRB-1.webp",
+    "fileM": "img/pano/SRB-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/1/1f/%D0%A1%D1%82%D0%B0%D1%80%D0%B8_%D0%B6%D0%B5%D0%BB%D0%B5%D0%B7%D0%BD%D0%B8%D1%87%D0%BA%D0%B8_%D0%BC%D0%BE%D1%81%D1%82_%D0%BD%D0%B0%D0%B4_%D0%A1%D0%B0%D0%B2%D0%BE%D0%BC_%D1%83_%D0%91%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D0%B4%D1%83_%28Old_Railway_bridge_in_Belgrade%29.jpg",
+    "w": 14400,
+    "h": 7200,
+    "author": "Petar Milošević",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "credit": "Petar Milošević / Wikimedia Commons / CC BY 4.0",
+    "name": {
+     "vi": "Cầu đường sắt cũ bắc qua sông Sava, Belgrade",
+     "en": "Old railway bridge over the Sava, Belgrade"
+    },
+    "desc": "Old Railway bridge in Belgrade - for correct view use 360° Panoramic viewer, linked bellow",
+    "lat": 44.801675,
+    "lon": 20.43795,
+    "date": "2023-10-18 15:48:15",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Bežanijski soliteri (360° view).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Be%C5%BEanijski_soliteri_(360%C2%B0_view).jpg",
+    "file": "img/pano/SRB-2.webp",
+    "fileM": "img/pano/SRB-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Be%C5%BEanijski_soliteri_%28360%C2%B0_view%29.jpg",
+    "w": 14400,
+    "h": 7200,
+    "author": "Petar Milošević",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "credit": "Petar Milošević / Wikimedia Commons / CC BY 4.0",
+    "name": {
+     "vi": "Các toà tháp Bežanija, Belgrade",
+     "en": "Bežanija skyscrapers, Belgrade"
+    },
+    "desc": "Bežanija skycrapers (360° view from Jurija Gagarina avenue) - for correct view use 360° Panoramic viewer, linked bellow",
+    "lat": 44.798889,
+    "lon": 20.372567,
+    "date": "2023-10-18 15:02:31",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "SGP": [
+   {
+    "title": "Singapore Marina Bay Aerial.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Singapore_Marina_Bay_Aerial.jpg",
+    "file": "img/pano/SGP-1.webp",
+    "fileM": "img/pano/SGP-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/6/65/Singapore_Marina_Bay_Aerial.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Omar David Sandoval Sida",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Omar David Sandoval Sida / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Vịnh Marina nhìn từ trên cao",
+     "en": "Marina Bay from above"
+    },
+    "desc": "Foto aerea de Marina Bay en Singapur",
+    "lat": 1.285104,
+    "lon": 103.857764,
+    "date": "2023-08-10 16:03:02",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "SVK": [
+   {
+    "title": "Rozhľadňa Lipky, Unín.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Rozh%C4%BEad%C5%88a_Lipky,_Un%C3%ADn.jpg",
+    "file": "img/pano/SVK-1.webp",
+    "fileM": "img/pano/SVK-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Rozh%C4%BEad%C5%88a_Lipky%2C_Un%C3%ADn.jpg",
+    "w": 6080,
+    "h": 3040,
+    "author": "Doronenko",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Doronenko / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Tháp ngắm cảnh Lipky, Unín",
+     "en": "Lipky lookout tower, Unín"
+    },
+    "desc": "Rozhľadňa Lipky, Unín",
+    "lat": 48.72697,
+    "lon": 17.245074,
+    "date": "2020-05-22 07:00:26",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Plavecký hrad 360 panorama 01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Plaveck%C3%BD_hrad_360_panorama_01.jpg",
+    "file": "img/pano/SVK-2.webp",
+    "fileM": "img/pano/SVK-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/d/db/Plaveck%C3%BD_hrad_360_panorama_01.jpg",
+    "w": 6080,
+    "h": 3040,
+    "author": "Doronenko",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Doronenko / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Lâu đài Plavecký",
+     "en": "Plavecký castle"
+    },
+    "desc": "360° panorama of Plavecký hrad",
+    "lat": 48.493731,
+    "lon": 17.268528,
+    "date": "2020-05-24 08:31:11",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "SVN": [
+   {
+    "title": "Železniška postaja Ljubljana med potekom gradnje nove postaje (julij 2025).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%C5%BDelezni%C5%A1ka_postaja_Ljubljana_med_potekom_gradnje_nove_postaje_(julij_2025).jpg",
+    "file": "img/pano/SVN-1.webp",
+    "fileM": "img/pano/SVN-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/3/35/%C5%BDelezni%C5%A1ka_postaja_Ljubljana_med_potekom_gradnje_nove_postaje_%28julij_2025%29.jpg",
+    "w": 14400,
+    "h": 7200,
+    "author": "Petar Milošević",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Petar Milošević / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Ga Ljubljana (đang xây ga mới)",
+     "en": "Ljubljana railway station (under reconstruction)"
+    },
+    "desc": "Ljubljana Railway station, during re-building new station. Spherical photo (360°)",
+    "lat": 46.058261,
+    "lon": 14.510232,
+    "date": "2025-07-21 09:13:08",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Vranja Jama Photosphere.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Vranja_Jama_Photosphere.jpg",
+    "file": "img/pano/SVN-2.webp",
+    "fileM": "img/pano/SVN-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/2/22/Vranja_Jama_Photosphere.jpg",
+    "w": 8704,
+    "h": 4352,
+    "author": "Cave2596",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Cave2596 / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Cửa hang Vranja jama",
+     "en": "Vranja jama cave entrance"
+    },
+    "desc": "Photo Sphere of the entrance of the Vranja jama",
+    "lat": 45.873721,
+    "lon": 14.24637,
+    "date": "2025-09-07 12:28:43",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "SWE": [
+   {
+    "title": "Nederluleå kyrkby 2016 i 360 04.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Nederlule%C3%A5_kyrkby_2016_i_360_04.jpg",
+    "file": "img/pano/SWE-1.webp",
+    "fileM": "img/pano/SWE-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/4/48/Nederlule%C3%A5_kyrkby_2016_i_360_04.jpg",
+    "w": 5376,
+    "h": 2688,
+    "author": "Jan Ainali",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Jan Ainali / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Làng nhà thờ Nederluleå",
+     "en": "Nederluleå church village"
+    },
+    "desc": "This is a picture of an archaeological site or a monument in Sweden, number cec6e760-907b-4b6d-bd11-9735c7dbf09a in the RAÄ Fornsök database.",
+    "lat": 65.645228,
+    "lon": 22.026228,
+    "date": "2016-07-31 16:11:32",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Nyköping - Panorama - Morning - 0.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Nyk%C3%B6ping_-_Panorama_-_Morning_-_0.jpg",
+    "file": "img/pano/SWE-2.webp",
+    "fileM": "img/pano/SWE-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Nyk%C3%B6ping_-_Panorama_-_Morning_-_0.jpg",
+    "w": 12000,
+    "h": 6000,
+    "author": "Esby (talk) 21:27, 28 April 2010 (UTC)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "Esby (talk) 21:27, 28 April 2010 (UTC) / Wikimedia Commons / CC BY-SA 3.0",
+    "name": {
+     "vi": "Nyköping buổi sáng",
+     "en": "Nyköping in the morning"
+    },
+    "desc": "Photographs taken in early morning on the 3rd of april 2010 in Nyköping in Sweden",
+    "lat": null,
+    "lon": null,
+    "date": "2010-04-03",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "CHE": [
+   {
+    "title": "Fallätsche cleared out panosphere 20210330.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Fall%C3%A4tsche_cleared_out_panosphere_20210330.jpg",
+    "file": "img/pano/CHE-1.webp",
+    "fileM": "img/pano/CHE-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Fall%C3%A4tsche_cleared_out_panosphere_20210330.jpg",
+    "w": 13600,
+    "h": 6800,
+    "author": "Daniel Kraft",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "Daniel Kraft / Wikimedia Commons / CC BY-SA 3.0",
+    "name": {
+     "vi": "Vụ sạt lở Fallätsche, Zürich",
+     "en": "Fallätsche landslide, Zürich"
+    },
+    "desc": "Spherical panoramic of Fallätsche shortly after the clearing of trees and vegetation from January to March 2021. The picture was taken near the \"Direttissima Mitte Nord\" path, shortly below the upper edge. This panorama was blended from thr",
+    "lat": 47.335212,
+    "lon": 8.501859,
+    "date": "2021-03-30 08:13:16",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Adliswil Hauptplatz panosphere 20200205.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Adliswil_Hauptplatz_panosphere_20200205.jpg",
+    "file": "img/pano/CHE-2.webp",
+    "fileM": "img/pano/CHE-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Adliswil_Hauptplatz_panosphere_20200205.jpg",
+    "w": 12960,
+    "h": 6480,
+    "author": "Daniel Kraft",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "Daniel Kraft / Wikimedia Commons / CC BY-SA 3.0",
+    "name": {
+     "vi": "Quảng trường chính Adliswil",
+     "en": "Adliswil main square"
+    },
+    "desc": "This shows the main square in Adliswil in a spherical panorama (in equirectangular projection).",
+    "lat": 47.312584,
+    "lon": 8.525112,
+    "date": "Taken on 5 February 2020, 07:54:36",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "Temple de Colombier - panoramique.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Temple_de_Colombier_-_panoramique.jpg",
+    "file": "img/pano/CHE-3.webp",
+    "fileM": "img/pano/CHE-3-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/1/19/Temple_de_Colombier_-_panoramique.jpg",
+    "w": 5376,
+    "h": 2688,
+    "author": "Nfriedli",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Nfriedli / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Đền thờ Tin Lành Colombier",
+     "en": "Colombier Protestant temple"
+    },
+    "desc": "View in 360° panoramic viewer",
+    "lat": 46.966531,
+    "lon": 6.862317,
+    "date": "2016-07-29 08:59:47",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "TWN": [
+   {
+    "title": "Panorama360BoaiParkZhunanMiaoliTaiwan20200829.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Panorama360BoaiParkZhunanMiaoliTaiwan20200829.jpg",
+    "file": "img/pano/TWN-1.webp",
+    "fileM": "img/pano/TWN-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/9/90/Panorama360BoaiParkZhunanMiaoliTaiwan20200829.jpg",
+    "w": 6912,
+    "h": 3456,
+    "author": "OnionBulb",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "OnionBulb / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Công viên Bo'ai, Zhunan, Miaoli",
+     "en": "Bo'ai Park, Zhunan, Miaoli"
+    },
+    "desc": "This is a 360 panorama, Bo'ai Park, Zhunan, Miaoli, Taiwan.",
+    "lat": 24.684586,
+    "lon": 120.871273,
+    "date": "2020-08-29",
+    "verified": true,
+    "local": true
+   },
+   {
+    "title": "R0011960 Xiulang Bridge Station.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:R0011960_Xiulang_Bridge_Station.jpg",
+    "file": "img/pano/TWN-2.webp",
+    "fileM": "img/pano/TWN-2-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/f/f9/R0011960_Xiulang_Bridge_Station.jpg",
+    "w": 5376,
+    "h": 2688,
+    "author": "Irvin Chen",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "credit": "Irvin Chen / Wikimedia Commons / CC BY-SA 2.0",
+    "name": {
+     "vi": "Ga cầu Xiulang",
+     "en": "Xiulang Bridge Station"
+    },
+    "desc": "{\"MAPSettingsUsername\": \"irvinfly\", \"MAPSettingsUserKey\": \"user_key\", \"MAPLatitude\": 24.989922222222223, \"MAPLongitude\": 121.52555833333334, \"MAPCaptureTime\": \"2022_04_24_08_10_59_000\", \"MAPAltitude\": 0, \"MAPCompassHeading\": {\"TrueHeading\":",
+    "lat": 24.989922,
+    "lon": 121.525558,
+    "date": "2022-04-24 08:10:59",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "TUR": [
+   {
+    "title": "Cunda 0010486.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Cunda_0010486.JPG",
+    "file": "img/pano/TUR-1.webp",
+    "fileM": "img/pano/TUR-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Cunda_0010486.JPG",
+    "w": 5376,
+    "h": 2688,
+    "author": "Nevit Dilmen (talk)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "Nevit Dilmen (talk) / Wikimedia Commons / CC BY-SA 3.0",
+    "name": {
+     "vi": "Đảo Cunda, Ayvalık",
+     "en": "Cunda island, Ayvalık"
+    },
+    "desc": "Cunda Island",
+    "lat": 39.331669,
+    "lon": 26.657667,
+    "date": "2016",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "UKR": [
+   {
+    "title": "The museum of the pagan stones.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:The_museum_of_the_pagan_stones.jpg",
+    "file": "img/pano/UKR-1.webp",
+    "fileM": "img/pano/UKR-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/4/4e/The_museum_of_the_pagan_stones.jpg",
+    "w": 10000,
+    "h": 5000,
+    "author": "Мокрицький Павло",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Мокрицький Павло / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Bảo tàng đá ngoại giáo",
+     "en": "Museum of pagan stones"
+    },
+    "desc": "View in 360° panoramic viewer",
+    "lat": 51.539068,
+    "lon": 28.102781,
+    "date": "2012-11-17 09:36:49",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "UZB": [
+   {
+    "title": "360 panorama near State Museum of History of Uzbekistan.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:360_panorama_near_State_Museum_of_History_of_Uzbekistan.jpg",
+    "file": "img/pano/UZB-1.webp",
+    "fileM": "img/pano/UZB-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/8/83/360_panorama_near_State_Museum_of_History_of_Uzbekistan.jpg",
+    "w": 6528,
+    "h": 3264,
+    "author": "Aleksey Chalabyan a.k.a Xelgen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Aleksey Chalabyan a.k.a Xelgen / Wikimedia Commons / CC BY-SA 4.0",
+    "name": {
+     "vi": "Gần Bảo tàng Lịch sử Quốc gia Uzbekistan, Tashkent",
+     "en": "Near the State Museum of History of Uzbekistan, Tashkent"
+    },
+    "desc": "360 panorama near State Museum of History of Uzbekistan",
+    "lat": 41.312167,
+    "lon": 69.269611,
+    "date": "2023-06-01 13:00:43",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "VAT": [
+   {
+    "title": "St peters square night - Panorama (Andreas Mischok via Poly Haven).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:St_peters_square_night_-_Panorama_(Andreas_Mischok_via_Poly_Haven).jpg",
+    "file": "img/pano/VAT-1.webp",
+    "fileM": "img/pano/VAT-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/5/53/St_peters_square_night_-_Panorama_%28Andreas_Mischok_via_Poly_Haven%29.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Andreas Mischok (https://polyhaven.com/all?a=Andreas%20Mischok / https://web.archive.org/web/20230911202739/https://polyhaven.com/all?a=Andreas%20Mischok)",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "credit": "Andreas Mischok (https://polyhaven.com/all?a=Andreas%20Mischok / https://web.archive.org/web/20230911202739/https://polyhaven.com/all?a=Andreas%20Mischok) / Wikimedia Commons / CC0",
+    "name": {
+     "vi": "Quảng trường Thánh Phêrô về đêm",
+     "en": "St. Peter's Square at night"
+    },
+    "desc": "Panoramic shot of St. Peter's Square in Vatican City at night. 12 exposure values were used.",
+    "lat": 41.90199,
+    "lon": 12.457,
+    "date": "2022-03-04 14:23:16",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "YEM": [
+   {
+    "title": "Ibb Governorate - Yemen - 360° panoramas (2023).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ibb_Governorate_-_Yemen_-_360%C2%B0_panoramas_(2023).jpg",
+    "file": "img/pano/YEM-1.webp",
+    "fileM": "img/pano/YEM-1-m.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Ibb_Governorate_-_Yemen_-_360%C2%B0_panoramas_%282023%29.jpg",
+    "w": 7070,
+    "h": 3535,
+    "author": "Fuad Al-Qrize",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "credit": "Fuad Al-Qrize / Wikimedia Commons / CC BY 4.0",
+    "name": {
+     "vi": "Tỉnh Ibb",
+     "en": "Ibb Governorate"
+    },
+    "desc": "Ibb Governorate - Yemen - 360° panoramas (2023)",
+    "lat": 13.9744,
+    "lon": 44.1811,
+    "date": "2023-04-28",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "DZA": [
+   {
+    "type": "nature",
+    "title": "Goegap",
+    "page": "https://polyhaven.com/a/goegap",
+    "file": "img/pano/nature-desert.webp",
+    "fileM": "img/pano/nature-desert-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/goegap.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Sa mạc / vùng khô",
+     "en": "Illustration: Desert / arid land"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "AGO": [
+   {
+    "type": "nature",
+    "title": "Kloofendal 48d Partly Cloudy",
+    "page": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy",
+    "file": "img/pano/nature-grass.webp",
+    "fileM": "img/pano/nature-grass-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/kloofendal_48d_partly_cloudy.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Đồng cỏ",
+     "en": "Illustration: Grassland"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "BHR": [
+   {
+    "type": "nature",
+    "title": "Goegap",
+    "page": "https://polyhaven.com/a/goegap",
+    "file": "img/pano/nature-desert.webp",
+    "fileM": "img/pano/nature-desert-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/goegap.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Sa mạc / vùng khô",
+     "en": "Illustration: Desert / arid land"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "BMU": [
+   {
+    "type": "nature",
+    "title": "Secluded Beach",
+    "page": "https://polyhaven.com/a/secluded_beach",
+    "file": "img/pano/nature-beach.webp",
+    "fileM": "img/pano/nature-beach-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/secluded_beach.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal, Rico Cilliers (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal, Rico Cilliers / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Bãi biển",
+     "en": "Illustration: Beach"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "BWA": [
+   {
+    "type": "nature",
+    "title": "Goegap",
+    "page": "https://polyhaven.com/a/goegap",
+    "file": "img/pano/nature-desert.webp",
+    "fileM": "img/pano/nature-desert-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/goegap.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Sa mạc / vùng khô",
+     "en": "Illustration: Desert / arid land"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "BFA": [
+   {
+    "type": "nature",
+    "title": "Kloofendal 48d Partly Cloudy",
+    "page": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy",
+    "file": "img/pano/nature-grass.webp",
+    "fileM": "img/pano/nature-grass-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/kloofendal_48d_partly_cloudy.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Đồng cỏ",
+     "en": "Illustration: Grassland"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "CAF": [
+   {
+    "type": "nature",
+    "title": "Kloofendal 48d Partly Cloudy",
+    "page": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy",
+    "file": "img/pano/nature-grass.webp",
+    "fileM": "img/pano/nature-grass-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/kloofendal_48d_partly_cloudy.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Đồng cỏ",
+     "en": "Illustration: Grassland"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "TCD": [
+   {
+    "type": "nature",
+    "title": "Goegap",
+    "page": "https://polyhaven.com/a/goegap",
+    "file": "img/pano/nature-desert.webp",
+    "fileM": "img/pano/nature-desert-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/goegap.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Sa mạc / vùng khô",
+     "en": "Illustration: Desert / arid land"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "COD": [
+   {
+    "type": "nature",
+    "title": "Kloofendal 48d Partly Cloudy",
+    "page": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy",
+    "file": "img/pano/nature-grass.webp",
+    "fileM": "img/pano/nature-grass-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/kloofendal_48d_partly_cloudy.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Đồng cỏ",
+     "en": "Illustration: Grassland"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "DJI": [
+   {
+    "type": "nature",
+    "title": "Goegap",
+    "page": "https://polyhaven.com/a/goegap",
+    "file": "img/pano/nature-desert.webp",
+    "fileM": "img/pano/nature-desert-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/goegap.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Sa mạc / vùng khô",
+     "en": "Illustration: Desert / arid land"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "GNQ": [
+   {
+    "type": "nature",
+    "title": "Kloofendal 48d Partly Cloudy",
+    "page": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy",
+    "file": "img/pano/nature-grass.webp",
+    "fileM": "img/pano/nature-grass-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/kloofendal_48d_partly_cloudy.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Đồng cỏ",
+     "en": "Illustration: Grassland"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "ERI": [
+   {
+    "type": "nature",
+    "title": "Goegap",
+    "page": "https://polyhaven.com/a/goegap",
+    "file": "img/pano/nature-desert.webp",
+    "fileM": "img/pano/nature-desert-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/goegap.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Sa mạc / vùng khô",
+     "en": "Illustration: Desert / arid land"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "SWZ": [
+   {
+    "type": "nature",
+    "title": "Kloofendal 48d Partly Cloudy",
+    "page": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy",
+    "file": "img/pano/nature-grass.webp",
+    "fileM": "img/pano/nature-grass-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/kloofendal_48d_partly_cloudy.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Đồng cỏ",
+     "en": "Illustration: Grassland"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "ETH": [
+   {
+    "type": "nature",
+    "title": "Kloofendal 48d Partly Cloudy",
+    "page": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy",
+    "file": "img/pano/nature-grass.webp",
+    "fileM": "img/pano/nature-grass-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/kloofendal_48d_partly_cloudy.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Đồng cỏ",
+     "en": "Illustration: Grassland"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "GAB": [
+   {
+    "type": "nature",
+    "title": "Kloofendal 48d Partly Cloudy",
+    "page": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy",
+    "file": "img/pano/nature-grass.webp",
+    "fileM": "img/pano/nature-grass-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/kloofendal_48d_partly_cloudy.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Đồng cỏ",
+     "en": "Illustration: Grassland"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "GRD": [
+   {
+    "type": "nature",
+    "title": "Secluded Beach",
+    "page": "https://polyhaven.com/a/secluded_beach",
+    "file": "img/pano/nature-beach.webp",
+    "fileM": "img/pano/nature-beach-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/secluded_beach.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal, Rico Cilliers (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal, Rico Cilliers / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Bãi biển",
+     "en": "Illustration: Beach"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "GNB": [
+   {
+    "type": "nature",
+    "title": "Kloofendal 48d Partly Cloudy",
+    "page": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy",
+    "file": "img/pano/nature-grass.webp",
+    "fileM": "img/pano/nature-grass-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/kloofendal_48d_partly_cloudy.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Đồng cỏ",
+     "en": "Illustration: Grassland"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "GUY": [
+   {
+    "type": "nature",
+    "title": "Rainforest Trail",
+    "page": "https://polyhaven.com/a/rainforest_trail",
+    "file": "img/pano/nature-rainforest.webp",
+    "fileM": "img/pano/nature-rainforest-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/rainforest_trail.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Dimitrios Savva, Jarod Guest (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Dimitrios Savva, Jarod Guest / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Rừng nhiệt đới",
+     "en": "Illustration: Rainforest"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "HND": [
+   {
+    "type": "nature",
+    "title": "Lakeside",
+    "page": "https://polyhaven.com/a/lakeside",
+    "file": "img/pano/nature-lake.webp",
+    "fileM": "img/pano/nature-lake-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/lakeside.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Bờ hồ",
+     "en": "Illustration: Lakeside"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "HKG": [
+   {
+    "type": "nature",
+    "title": "Lakeside",
+    "page": "https://polyhaven.com/a/lakeside",
+    "file": "img/pano/nature-lake.webp",
+    "fileM": "img/pano/nature-lake-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/lakeside.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Bờ hồ",
+     "en": "Illustration: Lakeside"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "IRQ": [
+   {
+    "type": "nature",
+    "title": "Goegap",
+    "page": "https://polyhaven.com/a/goegap",
+    "file": "img/pano/nature-desert.webp",
+    "fileM": "img/pano/nature-desert-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/goegap.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Sa mạc / vùng khô",
+     "en": "Illustration: Desert / arid land"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "LSO": [
+   {
+    "type": "nature",
+    "title": "Drakensberg Solitary Mountain",
+    "page": "https://polyhaven.com/a/drakensberg_solitary_mountain",
+    "file": "img/pano/nature-mountain.webp",
+    "fileM": "img/pano/nature-mountain-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/drakensberg_solitary_mountain.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Dimitrios Savva, Jarod Guest (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Dimitrios Savva, Jarod Guest / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Núi",
+     "en": "Illustration: Mountains"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "LBR": [
+   {
+    "type": "nature",
+    "title": "Kloofendal 48d Partly Cloudy",
+    "page": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy",
+    "file": "img/pano/nature-grass.webp",
+    "fileM": "img/pano/nature-grass-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/kloofendal_48d_partly_cloudy.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Đồng cỏ",
+     "en": "Illustration: Grassland"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "MWI": [
+   {
+    "type": "nature",
+    "title": "Kloofendal 48d Partly Cloudy",
+    "page": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy",
+    "file": "img/pano/nature-grass.webp",
+    "fileM": "img/pano/nature-grass-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/kloofendal_48d_partly_cloudy.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Đồng cỏ",
+     "en": "Illustration: Grassland"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "MDV": [
+   {
+    "type": "nature",
+    "title": "Secluded Beach",
+    "page": "https://polyhaven.com/a/secluded_beach",
+    "file": "img/pano/nature-beach.webp",
+    "fileM": "img/pano/nature-beach-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/secluded_beach.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal, Rico Cilliers (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal, Rico Cilliers / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Bãi biển",
+     "en": "Illustration: Beach"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "MLI": [
+   {
+    "type": "nature",
+    "title": "Goegap",
+    "page": "https://polyhaven.com/a/goegap",
+    "file": "img/pano/nature-desert.webp",
+    "fileM": "img/pano/nature-desert-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/goegap.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Sa mạc / vùng khô",
+     "en": "Illustration: Desert / arid land"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "NRU": [
+   {
+    "type": "nature",
+    "title": "Secluded Beach",
+    "page": "https://polyhaven.com/a/secluded_beach",
+    "file": "img/pano/nature-beach.webp",
+    "fileM": "img/pano/nature-beach-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/secluded_beach.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal, Rico Cilliers (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal, Rico Cilliers / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Bãi biển",
+     "en": "Illustration: Beach"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "NGA": [
+   {
+    "type": "nature",
+    "title": "Kloofendal 48d Partly Cloudy",
+    "page": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy",
+    "file": "img/pano/nature-grass.webp",
+    "fileM": "img/pano/nature-grass-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/kloofendal_48d_partly_cloudy.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Đồng cỏ",
+     "en": "Illustration: Grassland"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "PRK": [
+   {
+    "type": "nature",
+    "title": "Lakeside",
+    "page": "https://polyhaven.com/a/lakeside",
+    "file": "img/pano/nature-lake.webp",
+    "fileM": "img/pano/nature-lake-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/lakeside.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Bờ hồ",
+     "en": "Illustration: Lakeside"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "PSE": [
+   {
+    "type": "nature",
+    "title": "Goegap",
+    "page": "https://polyhaven.com/a/goegap",
+    "file": "img/pano/nature-desert.webp",
+    "fileM": "img/pano/nature-desert-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/goegap.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Sa mạc / vùng khô",
+     "en": "Illustration: Desert / arid land"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "PLW": [
+   {
+    "type": "nature",
+    "title": "Secluded Beach",
+    "page": "https://polyhaven.com/a/secluded_beach",
+    "file": "img/pano/nature-beach.webp",
+    "fileM": "img/pano/nature-beach-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/secluded_beach.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal, Rico Cilliers (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal, Rico Cilliers / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Bãi biển",
+     "en": "Illustration: Beach"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "QAT": [
+   {
+    "type": "nature",
+    "title": "Goegap",
+    "page": "https://polyhaven.com/a/goegap",
+    "file": "img/pano/nature-desert.webp",
+    "fileM": "img/pano/nature-desert-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/goegap.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Sa mạc / vùng khô",
+     "en": "Illustration: Desert / arid land"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "COG": [
+   {
+    "type": "nature",
+    "title": "Kloofendal 48d Partly Cloudy",
+    "page": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy",
+    "file": "img/pano/nature-grass.webp",
+    "fileM": "img/pano/nature-grass-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/kloofendal_48d_partly_cloudy.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Đồng cỏ",
+     "en": "Illustration: Grassland"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "VCT": [
+   {
+    "type": "nature",
+    "title": "Secluded Beach",
+    "page": "https://polyhaven.com/a/secluded_beach",
+    "file": "img/pano/nature-beach.webp",
+    "fileM": "img/pano/nature-beach-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/secluded_beach.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal, Rico Cilliers (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal, Rico Cilliers / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Bãi biển",
+     "en": "Illustration: Beach"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "WSM": [
+   {
+    "type": "nature",
+    "title": "Secluded Beach",
+    "page": "https://polyhaven.com/a/secluded_beach",
+    "file": "img/pano/nature-beach.webp",
+    "fileM": "img/pano/nature-beach-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/secluded_beach.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal, Rico Cilliers (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal, Rico Cilliers / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Bãi biển",
+     "en": "Illustration: Beach"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "SMR": [
+   {
+    "type": "nature",
+    "title": "Drakensberg Solitary Mountain",
+    "page": "https://polyhaven.com/a/drakensberg_solitary_mountain",
+    "file": "img/pano/nature-mountain.webp",
+    "fileM": "img/pano/nature-mountain-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/drakensberg_solitary_mountain.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Dimitrios Savva, Jarod Guest (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Dimitrios Savva, Jarod Guest / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Núi",
+     "en": "Illustration: Mountains"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "SYC": [
+   {
+    "type": "nature",
+    "title": "Secluded Beach",
+    "page": "https://polyhaven.com/a/secluded_beach",
+    "file": "img/pano/nature-beach.webp",
+    "fileM": "img/pano/nature-beach-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/secluded_beach.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal, Rico Cilliers (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal, Rico Cilliers / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Bãi biển",
+     "en": "Illustration: Beach"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "SLB": [
+   {
+    "type": "nature",
+    "title": "Secluded Beach",
+    "page": "https://polyhaven.com/a/secluded_beach",
+    "file": "img/pano/nature-beach.webp",
+    "fileM": "img/pano/nature-beach-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/secluded_beach.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal, Rico Cilliers (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal, Rico Cilliers / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Bãi biển",
+     "en": "Illustration: Beach"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "SSD": [
+   {
+    "type": "nature",
+    "title": "Kloofendal 48d Partly Cloudy",
+    "page": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy",
+    "file": "img/pano/nature-grass.webp",
+    "fileM": "img/pano/nature-grass-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/kloofendal_48d_partly_cloudy.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Đồng cỏ",
+     "en": "Illustration: Grassland"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "TON": [
+   {
+    "type": "nature",
+    "title": "Secluded Beach",
+    "page": "https://polyhaven.com/a/secluded_beach",
+    "file": "img/pano/nature-beach.webp",
+    "fileM": "img/pano/nature-beach-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/secluded_beach.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal, Rico Cilliers (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal, Rico Cilliers / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Bãi biển",
+     "en": "Illustration: Beach"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "TTO": [
+   {
+    "type": "nature",
+    "title": "Secluded Beach",
+    "page": "https://polyhaven.com/a/secluded_beach",
+    "file": "img/pano/nature-beach.webp",
+    "fileM": "img/pano/nature-beach-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/secluded_beach.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal, Rico Cilliers (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal, Rico Cilliers / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Bãi biển",
+     "en": "Illustration: Beach"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "TUN": [
+   {
+    "type": "nature",
+    "title": "Goegap",
+    "page": "https://polyhaven.com/a/goegap",
+    "file": "img/pano/nature-desert.webp",
+    "fileM": "img/pano/nature-desert-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/goegap.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Sa mạc / vùng khô",
+     "en": "Illustration: Desert / arid land"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "TKM": [
+   {
+    "type": "nature",
+    "title": "Goegap",
+    "page": "https://polyhaven.com/a/goegap",
+    "file": "img/pano/nature-desert.webp",
+    "fileM": "img/pano/nature-desert-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/goegap.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Sa mạc / vùng khô",
+     "en": "Illustration: Desert / arid land"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "TUV": [
+   {
+    "type": "nature",
+    "title": "Secluded Beach",
+    "page": "https://polyhaven.com/a/secluded_beach",
+    "file": "img/pano/nature-beach.webp",
+    "fileM": "img/pano/nature-beach-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/secluded_beach.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal, Rico Cilliers (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal, Rico Cilliers / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Bãi biển",
+     "en": "Illustration: Beach"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "ARE": [
+   {
+    "type": "nature",
+    "title": "Goegap",
+    "page": "https://polyhaven.com/a/goegap",
+    "file": "img/pano/nature-desert.webp",
+    "fileM": "img/pano/nature-desert-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/goegap.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Sa mạc / vùng khô",
+     "en": "Illustration: Desert / arid land"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "VEN": [
+   {
+    "type": "nature",
+    "title": "Rainforest Trail",
+    "page": "https://polyhaven.com/a/rainforest_trail",
+    "file": "img/pano/nature-rainforest.webp",
+    "fileM": "img/pano/nature-rainforest-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/rainforest_trail.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Dimitrios Savva, Jarod Guest (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Dimitrios Savva, Jarod Guest / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Rừng nhiệt đới",
+     "en": "Illustration: Rainforest"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "ZMB": [
+   {
+    "type": "nature",
+    "title": "Kloofendal 48d Partly Cloudy",
+    "page": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy",
+    "file": "img/pano/nature-grass.webp",
+    "fileM": "img/pano/nature-grass-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/kloofendal_48d_partly_cloudy.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Đồng cỏ",
+     "en": "Illustration: Grassland"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
+   }
+  ],
+  "ZWE": [
+   {
+    "type": "nature",
+    "title": "Kloofendal 48d Partly Cloudy",
+    "page": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy",
+    "file": "img/pano/nature-grass.webp",
+    "fileM": "img/pano/nature-grass-m.webp",
+    "orig": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/kloofendal_48d_partly_cloudy.jpg",
+    "w": 8192,
+    "h": 4096,
+    "author": "Greg Zaal (Poly Haven)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Greg Zaal / Poly Haven / CC0",
+    "name": {
+     "vi": "Cảnh minh hoạ: Đồng cỏ",
+     "en": "Illustration: Grassland"
+    },
+    "desc": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật của nước này",
+    "verified": true,
+    "local": true
    }
   ]
  },
  "sim": {
   "VNM": "halong"
+ },
+ "mapillary": {
+  "ABW": 1,
+  "AFG": 1,
+  "ALB": 5,
+  "AND": 1,
+  "ARG": 10,
+  "ARM": 2,
+  "ATG": 1,
+  "AUS": 14,
+  "AUT": 13,
+  "AZE": 2,
+  "BDI": 1,
+  "BEL": 14,
+  "BEN": 1,
+  "BGR": 13,
+  "BHS": 2,
+  "BIH": 2,
+  "BLR": 5,
+  "BOL": 5,
+  "BRA": 10,
+  "BRB": 1,
+  "BRN": 1,
+  "BTN": 2,
+  "CAN": 7,
+  "CHE": 14,
+  "CHL": 14,
+  "CHN": 14,
+  "CIV": 4,
+  "CMR": 2,
+  "COL": 5,
+  "COM": 1,
+  "CPV": 1,
+  "CRI": 5,
+  "CUB": 9,
+  "CYM": 1,
+  "CYP": 10,
+  "CZE": 14,
+  "DEU": 14,
+  "DMA": 1,
+  "DOM": 3,
+  "ECU": 8,
+  "EGY": 5,
+  "ESP": 14,
+  "EST": 1,
+  "FIN": 10,
+  "FJI": 4,
+  "FRA": 14,
+  "FRO": 1,
+  "FSM": 1,
+  "GBR": 14,
+  "GEO": 9,
+  "GHA": 1,
+  "GIN": 1,
+  "GMB": 2,
+  "GRC": 14,
+  "GRL": 2,
+  "GTM": 1,
+  "GUM": 1,
+  "HRV": 9,
+  "HTI": 1,
+  "HUN": 13,
+  "IDN": 14,
+  "IND": 10,
+  "IRL": 5,
+  "IRN": 3,
+  "ISL": 4,
+  "ISR": 13,
+  "ITA": 14,
+  "JAM": 2,
+  "JOR": 1,
+  "JPN": 14,
+  "KAZ": 1,
+  "KEN": 3,
+  "KHM": 10,
+  "KIR": 1,
+  "KNA": 1,
+  "KOR": 6,
+  "KWT": 1,
+  "LAO": 8,
+  "LBN": 4,
+  "LBY": 1,
+  "LCA": 1,
+  "LIE": 1,
+  "LKA": 3,
+  "LTU": 12,
+  "LUX": 3,
+  "LVA": 8,
+  "MAC": 1,
+  "MAR": 11,
+  "MCO": 1,
+  "MDA": 1,
+  "MDG": 2,
+  "MEX": 8,
+  "MHL": 1,
+  "MKD": 1,
+  "MLT": 8,
+  "MMR": 4,
+  "MNE": 4,
+  "MNG": 2,
+  "MOZ": 3,
+  "MRT": 1,
+  "MUS": 1,
+  "MYS": 2,
+  "NAM": 1,
+  "NCL": 1,
+  "NER": 1,
+  "NIC": 1,
+  "NLD": 5,
+  "NOR": 12,
+  "NPL": 9,
+  "NZL": 4,
+  "OMN": 1,
+  "PAN": 7,
+  "PER": 14,
+  "PHL": 4,
+  "PNG": 4,
+  "POL": 14,
+  "PRI": 1,
+  "PRT": 14,
+  "PRY": 7,
+  "PYF": 1,
+  "ROU": 13,
+  "RUS": 14,
+  "RWA": 2,
+  "SAU": 8,
+  "SDN": 1,
+  "SEN": 1,
+  "SGP": 2,
+  "SLE": 1,
+  "SLV": 1,
+  "SOM": 1,
+  "SRB": 7,
+  "STP": 3,
+  "SUR": 1,
+  "SVK": 7,
+  "SVN": 5,
+  "SWE": 14,
+  "SYR": 2,
+  "TGO": 1,
+  "THA": 5,
+  "TJK": 2,
+  "TLS": 1,
+  "TUR": 14,
+  "TWN": 4,
+  "TZA": 4,
+  "UGA": 3,
+  "UKR": 14,
+  "URY": 2,
+  "USA": 14,
+  "UZB": 5,
+  "VAT": 2,
+  "VNM": 8,
+  "VUT": 1,
+  "XKX": 3,
+  "ZAF": 3
  }
 }

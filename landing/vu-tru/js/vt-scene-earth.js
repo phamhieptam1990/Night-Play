@@ -1,6 +1,7 @@
 // Cảnh 'earth': địa cầu lớn có biên giới quốc gia, chạm chọn nước (tra polygon), máy quay bay tới nước, ghim thủ đô/thành phố, "Đặt chân" bằng ảnh 360° có sẵn.
 // Phát vt:scene {scene:'earth'|'country'|'pano', id}. Nghe vt:go {scene:'earth'|'country'|'pano', id:ISO3} + vt:back (capture) + vt:settings.
 import * as THREE from 'three';
+import { flatTexture, kindOf } from './vt-pano-spots.js';
 import { loadCountries, loadWorld, loadDetail, buildIndex, geomPolys, topoGeoms, panoFor } from './vt-countries-data.js';
 import { createGlobeLayers, ll2v, v2ll } from './vt-globe-lines.js';
 import { createPins, dotTexture } from './vt-globe-pins.js';
@@ -90,10 +91,10 @@ export function initEarthScene(vt) {
     if (navigator.vibrate) navigator.vibrate(12); emit('vt:mly-go', { lat: ll.lat, lon: ll.lon, from: idx.at(ll.lon, ll.lat) || undefined }); }
 
   // ---- 360° của nước (ảnh có sẵn)
-  async function enterPano(id) {
-    const c = data.byId[id], p = c && panoFor(data, id); if (!p || !ctx || mode !== 'earth') return;
+  async function enterPano(id, i = 0) {
+    const c = data.byId[id], p = c && panoFor(data, id, i | 0); if (!p || !ctx || mode !== 'earth') return;
     setBz(true); ctx.fade(true); await sleep(motion() ? 380 : 0);
-    try { await ctx.pano.enter(p.src, 'c:' + id, 0.1); ctx.setState('pano'); mode = 'pano'; emit('vt:scene', { scene: 'pano', id }); emit('vt:pano-credit', { id, author: p.author, license: p.license, url: p.page || p.licenseUrl });
+    try { const flat = p.type === 'flat', tex = flat ? await flatTexture(THREE, p.src, p.fov) : p.src; await ctx.pano.enter(tex, 'c:' + id + ':' + (i | 0), 0.1); ctx.setState('pano'); mode = 'pano'; emit('vt:scene', { scene: 'pano', id }); emit('vt:pano-credit', { id, author: p.author, license: p.license, url: p.page || p.licenseUrl, kind: kindOf(p), name: p.name });
     } catch (e) { console.error('pano', e); } finally { ctx.fade(false); setBz(false); }
   }
   async function leavePano() {
@@ -138,8 +139,9 @@ export function initEarthScene(vt) {
     const isC = d.id && data && data.byId[d.id];
     if (d.scene === 'country' && isC) { e.stopImmediatePropagation(); if (scenes.active === 'earth' && mode === 'earth' && ctx.state === 'earth') select(d.id); else if (!isBusy()) scenes.go('earth', d); }
     else if (d.scene === 'earth' && scenes.active === 'earth') { e.stopImmediatePropagation(); if (mode === 'earth' && sel && ctx.state === 'earth') overview(); }
-    else if (d.scene === 'pano' && isC) { e.stopImmediatePropagation(); enterPano(d.id); } };
-  G.back = (e) => { if (scenes.active !== 'earth' || !ctx || isBusy()) return;
+    else if (d.scene === 'pano' && isC) { e.stopImmediatePropagation(); enterPano(d.id, d.i); } };
+  G.back = (e) => { if (scenes.active !== 'earth' || !ctx) return; if (isBusy()) { if (mode === 'pano' || ctx.state === 'pano') e.stopImmediatePropagation(); return; } // đang chuyển cảnh: nuốt ←, tránh vt-main chạy fromPano() rời mất cảnh Trái Đất
+   
     if (mode === 'pano') { e.stopImmediatePropagation(); leavePano(); } else if (sel) { e.stopImmediatePropagation(); overview(); } };
   addEventListener('vt:settings', (e) => { const l = e.detail && e.detail.lang; if (l && l !== lang) { lang = l; if (sel && pins) pins.set(data.byId[sel], lang); } });
   setInterval(() => { // sheet đổi nấc/xoay màn -> dựng lại khung

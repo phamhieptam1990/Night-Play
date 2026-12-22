@@ -2,7 +2,8 @@
 // Đổi cảnh/thiên thể thì nhạc chuyển (crossfade 1,5s). Chỉ phát sau cú chạm đầu; tôn trọng cài đặt âm thanh; tự phát lại khi quay lại tab.
 const BASE = new URL('../../tinhoc/engine/js/', import.meta.url).href, HERE = new URL('./', import.meta.url).href;
 const KEY = { 'sao-thuy': 't1', 'sao-kim': 't2', 'trai-dat': 't3', 'sao-hoa': 't4', 'sao-moc': 't5', 'sao-tho': 't6', 'mat-troi': 'sun', 'mat-trang': 'moon',
-  'sao-thien-vuong': 'uranus', 'sao-hai-vuong': 'neptune', 'sao-diem-vuong': 'pluto', ceres: 'rock', vesta: 'rock', bennu: 'rock', titan: 'titan', europa: 'europa' };
+  'sao-thien-vuong': 'uranus', 'sao-hai-vuong': 'neptune', 'sao-diem-vuong': 'pluto', ceres: 'rock', vesta: 'rock', bennu: 'rock', titan: 'titan', europa: 'europa',
+  ganymede: 'europa', callisto: 'europa', enceladus: 'europa', triton: 'neptune', charon: 'pluto', phobos: 'rock', deimos: 'rock', eris: 'pluto', haumea: 'pluto', makemake: 'pluto', 'sao-choi-67p': 'rock' };
 const QUIET = { walk: 0.45, pano: 0.45, cloud: 0.45, fx: 0.7 }; // cảnh có tiếng riêng (đi bộ, phố 360°…) thì nhạc nhỏ lại
 export function createPlanetMusic() {
   let T = null, on = true, scene = 'system', id = null, want = false, duckF = 1, loading = null;

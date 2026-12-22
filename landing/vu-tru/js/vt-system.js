@@ -1,12 +1,12 @@
-// Hệ Mặt Trời 3D: 17 thiên thể (hành tinh + vệ tinh + tiểu hành tinh + Mặt Trời), quỹ đạo vệt sáng, vành đai đá, chạm chọn (vùng chạm >=24px bán kính).
+// Hệ Mặt Trời 3D: 28 thiên thể (hành tinh + vệ tinh + tiểu hành tinh + Mặt Trời), quỹ đạo vệt sáng, vành đai đá, chạm chọn (vùng chạm >=24px bán kính).
 import * as THREE from 'three';
 import { BODIES, BELT, SUN_SIZE } from './vt-bodies3d.js';
 import * as PL from './vt-planet.js';
-import { minorTexture, rockGeometry } from './vt-minor.js';
+import { minorTexture, minorTexture2, rockGeometry } from './vt-minor.js';
 import { createSun } from './vt-sun.js';
 import { anglesAt } from './vt-ephem.js';
 
-const TAU = Math.PI * 2;
+const TAU = Math.PI * 2, BUMPY = new Set(['europa', 'pluto', 'ganymede', 'callisto', 'enceladus', 'charon', 'eris', 'makemake']);
 const ORBIT_VS = `attribute float aAng; varying float vA; uniform float uAng; void main(){ float d = mod(uAng - aAng, 6.2831853) / 6.2831853; vA = 0.025 + 0.32 * pow(1.0 - d, 3.0);
   gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
 const ORBIT_FS = `varying float vA; uniform float uVis; uniform vec3 uCol; void main(){ gl_FragColor = vec4(uCol * vA * uVis, 1.0); }`;
@@ -44,12 +44,12 @@ export function buildSystem(loaders) {
     if (def.kind === 'sun') { b.holder = sun.group; b.hitR = def.size; return; }
     const tilt = new THREE.Group(); tilt.rotation.z = def.tilt * Math.PI / 180; b.holder.add(tilt); b.tilt = tilt;
     let mesh;
-    if (def.rock) { mesh = new THREE.Mesh(rockGeometry(def.rock.seed, def.rock.k, def.rock.squash, def.rock.top), new THREE.MeshStandardMaterial({ color: def.rock.color, roughness: 1 })); mesh.scale.setScalar(def.size); }
+    if (def.rock) { mesh = new THREE.Mesh(rockGeometry(def.rock.seed, def.rock.k, def.rock.squash, def.rock.top, def.rock.duck), new THREE.MeshStandardMaterial({ color: def.rock.color, roughness: 1 })); mesh.scale.setScalar(def.size); if (def.rock.stretch) mesh.scale.x *= def.rock.stretch[0]; }
     else {
       mesh = new THREE.Mesh(new THREE.SphereGeometry(def.size, 64, 48), new THREE.MeshStandardMaterial({ color: 0xffffff }));
       const mt = new THREE.MeshStandardMaterial({ color: def.tint || 0xffffff, roughness: 0.92 });
-      if (def.minor) { const t = minorTexture(def.minor); mt.map = t; if (def.minor === 'europa' || def.minor === 'pluto') { mt.bumpMap = t; mt.bumpScale = 0.6; } }
-      mesh.material = mt;
+      if (def.minor) { const t = minorTexture(def.minor) || minorTexture2(def.minor); mt.map = t; if (BUMPY.has(def.minor)) { mt.bumpMap = t; mt.bumpScale = 0.6; } }
+      mesh.material = mt; if (def.stretch) mesh.scale.set(...def.stretch);
       if (def.tex && !def.earth) ready.push(loadTex(def.tex).then(t => {
         let m = mt; if (def.flow) m = PL.jupiterFlow(mt); mesh.material = m; m.map = t; if (def.bump) { m.bumpMap = t; m.bumpScale = def.bump; } if (def.tint) m.color.setHex(def.tint); if (def.ring && b.ringMesh) m = PL.ringShadowOnPlanet(m, b.ringMesh, def.tilt); mesh.material = m; m.needsUpdate = true; }));
     }
@@ -63,7 +63,7 @@ export function buildSystem(loaders) {
     const ak = def.atm === null ? null : def.earth ? 'trai-dat' : (def.atmKey || def.id);
     if (ak && PL.ATM[ak]) { b.atm = PL.atmosphere(def.size, PL.ATM[ak]); tilt.add(b.atm); }
     if (def.ring) { b.ringMesh = PL.makeRing(def.size * def.ring[0], def.size * def.ring[1], def.size, b.holder); tilt.add(b.ringMesh); }
-    b.hitR = def.size * (def.ring ? def.ring[1] : 1);
+    b.hitR = def.size * (def.ring ? def.ring[1] : Math.max(1, ...(def.stretch || def.rock?.stretch || [1])));
     if (def.parent) { b.pivot.add(b.holder); b.holder.position.x = def.orbitR; byId[def.parent].holder.add(b.pivot); b.angle = (bodies.length * 1.9) % TAU; }
     else { b.holder.position.x = def.dist; b.pivot.add(b.holder); group.add(b.pivot); b.angle = (bodies.length * 1.7) % TAU;
       if (def.kind === 'planet') { const o = makeOrbit(def.dist); group.add(o); orbitLines.push(o); b.orbit = o; } }

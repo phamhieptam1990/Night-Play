@@ -4,7 +4,7 @@ const pp = require('puppeteer-core');
 const A = process.argv.slice(2), opt = (k, d) => { const a = A.find((x) => x.startsWith('--' + k + '=')); return a ? a.split('=').slice(1).join('=') : d; };
 const BASE = opt('base', 'http://localhost:8827'), ONLY = opt('only', '').split(',').filter(Boolean), WAIT = +opt('wait', 7000);
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const BODIES = ['mat-troi', 'sao-thuy', 'sao-kim', 'trai-dat', 'mat-trang', 'sao-hoa', 'ceres', 'vesta', 'bennu', 'sao-moc', 'europa', 'io', 'sao-tho', 'titan', 'sao-thien-vuong', 'sao-hai-vuong', 'sao-diem-vuong'];
+const BODIES = ['mat-troi', 'sao-thuy', 'sao-kim', 'trai-dat', 'mat-trang', 'sao-hoa', 'ceres', 'vesta', 'bennu', 'sao-moc', 'europa', 'io', 'sao-tho', 'titan', 'sao-thien-vuong', 'sao-hai-vuong', 'sao-diem-vuong', 'ganymede', 'callisto', 'enceladus', 'triton', 'charon', 'phobos', 'deimos', 'eris', 'haumea', 'makemake', 'sao-choi-67p'];
 const FX = ['nhat-thuc', 'nguyet-thuc', 'cuc-quang', 'sao-bang', 'iss', 'tuan-trang', 'bon-mua', 'thoi-tiet', 'nui-lua', 'dong-dat', 'mat-troi-tai-lua', 'mat-troi-bao', 'mat-troi-vet-den', 'sao-hoa-bao-bui',
   'sao-moc-vet-do', 'sao-moc-cuc-quang', 'io-nui-lua', 'sao-tho-enceladus', 'sao-tho-luc-giac', 'sao-choi', 'thien-thach-roi'];
 const click = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s); if (e) e.click(); return !!e; }, sel);

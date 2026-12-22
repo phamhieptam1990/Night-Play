@@ -29,7 +29,7 @@ export function initMlyUi(root) {
     const cred = t('mly.credit', { creator: '\u0001' }).split('\u0001'), tail = cred[1].replace(/^,\s*/, ''); // dòng 1: © tác giả (cắt …), dòng 2: Mapillary, CC BY-SA · ngày
     chip.replaceChildren(h('a', { href: 'https://www.mapillary.com/app/?pKey=' + p.id, target: '_blank', rel: 'noopener noreferrer' }, h('span', null, cred[0].replace('© ', '©\u00a0') + name), h('span', { class: 'vt-ln2' }, h('b', null, tail), d ? h('small', null, '\u00a0\u00b7\u00a0' + t('mly.captured', { date: d })) : null)));
   }
-  const showHere = () => { here.hidden = !!cur || !(near && (scene === 'earth' || scene === 'country')); };
+  const showHere = () => { here.hidden = !!cur || !(near && scene === 'earth'); }; // thẻ quốc gia đã có nút Đặt chân riêng: không hiện nút nổi (nó đè lên tiêu đề thẻ)
   function setActive(on) { for (const e of [chip, mapBtn, earth]) e.hidden = !on; document.documentElement.toggleAttribute('data-vt-mly', on); showHere(); }
   window.addEventListener('vt:scene', (e) => { scene = (e.detail || {}).scene || 'system'; if (scene !== 'pano' && cur) { cur = null; setActive(false); } showHere(); });
   window.addEventListener('vt:mly-near', (e) => { near = !!(e.detail && e.detail.on); showHere(); });
@@ -45,7 +45,7 @@ export function initMlyUi(root) {
     const d = e.detail || {}, nr = d.near; say('');
     openSheet({ title: () => t('mly.none'), cls: 'vt-mly-none', doneKey: 'nav.close', build: () => h('div', { class: 'vt-mly-body' }, h('p', null, t('mly.noneBody')),
       nr ? h('button', { class: 'vt-b vt-b-fill', type: 'button', onclick: () => { closeSheet(); send('vt:mly-go', { lat: nr.lat, lon: nr.lon }); } }, t('mly.nearest') + ' · ' + t('mly.dist', { d: fmtDist(nr.dist) })) : null,
-      h('button', { class: 'vt-b vt-b-tint', type: 'button', onclick: closeSheet }, t('mly.close'))) });
+      null) });
   });
   onLang(() => { earth.textContent = t('mly.earth'); here.textContent = t('mly.here'); mapBtn.setAttribute('aria-label', t('mly.mapToggle')); lbl(); drawChip(); });
   window.addEventListener('vt:settings', () => requestAnimationFrame(() => cur && map.draw()));

@@ -16,7 +16,7 @@ export function initDock(root, actions) {
     }));
   };
   build(); onLang(build); root.append(nav);
-  const rs = new ResizeObserver(() => { const hh = nav.offsetHeight + 'px'; document.documentElement.style.setProperty('--tab-h', hh); document.documentElement.style.setProperty('--vt-dock-h', hh); });
+  const rs = new ResizeObserver(() => { const hh = `${nav.offsetHeight}px`; document.documentElement.style.setProperty('--tab-h', hh); document.documentElement.style.setProperty('--vt-dock-h', hh); });
   rs.observe(nav);
   return {
     // scene: 'system' | 'body' | 'earth' | 'country' | 'pano' | 'intro'

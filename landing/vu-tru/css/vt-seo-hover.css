@@ -1,0 +1,29 @@
+/* Hover trang SEO Vũ Trụ, cùng ngôn ngữ trang chủ (lp/home-hover.css). Chỉ khi có chuột; cảm ứng chỉ nhấn nhẹ. LIÊN KẾT/MENU chữ chỉ đổi màu chữ: không nền, không gạch chân. */
+:root { --hv-e: cubic-bezier(.2, .7, .2, 1); --hv-sh: 0 26px 60px rgba(0, 0, 0, .55); --hv-spot: rgba(255, 255, 255, .15); }
+html[data-theme="light"] { --hv-sh: 0 20px 46px rgba(40, 30, 110, .26); --hv-spot: rgba(90, 61, 240, .12); }
+.stat, .fact, .tn, .rcard, .cty, .tcard { position: relative; transition: translate .24s var(--hv-e), box-shadow .24s var(--hv-e), border-color .24s; }
+.stat::before, .fact::before, .tn::before, .rcard::before, .cty::before, .tcard::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  opacity: 0; transition: opacity .24s;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), var(--hv-spot), transparent 64%); }
+.rimg img { transition: transform .7s var(--hv-e); }
+.rt b { transition: color .2s; }
+.btn { position: relative; isolation: isolate; overflow: hidden; transition: translate .2s var(--hv-e), background-color .2s, border-color .2s, scale .15s var(--hv-e); }
+.btn.pri::after { content: "\2192" / ""; display: inline-block; transition: translate .22s var(--hv-e); }
+.btn.pri::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: -70%; width: 50%; transform: skewX(-20deg); opacity: 0; background: rgba(90, 61, 240, .16);
+  pointer-events: none; }
+@keyframes hv-sheen { from { left: -70%; opacity: 1; } to { left: 130%; opacity: 1; } }
+@media (hover: hover) and (pointer: fine) {
+  .stat:hover, .fact:hover, .tn:hover, .rcard:hover, .cty:hover, .tcard:hover { translate: 0 -4px; box-shadow: var(--hv-sh); border-color: color-mix(in srgb, var(--h-hl) 55%, transparent); }
+  .stat:hover::before, .fact:hover::before, .tn:hover::before, .rcard:hover::before, .cty:hover::before, .tcard:hover::before { opacity: 1; }
+  .rcard:hover .rimg img { transform: scale(1.12); } .rcard:hover .rt b { color: var(--h-hl); }
+  .btn:hover { translate: 0 -2px; } .btn.pri:hover::after { translate: 3px 0; } .btn.pri:hover::before { animation: hv-sheen .7s var(--hv-e) 1; }
+  .btn.ghost:hover { border-color: color-mix(in srgb, var(--h-ink) 55%, transparent); }
+  .hero .btn.ghost:hover { border-color: #fff; }
+  .lnk:hover, .crumbs .lnk:hover, .sw:hover, .chipl .lnk:hover { color: var(--h-hl-dk); }
+  html[data-theme="light"] .srcbox .lnk:hover, html[data-theme="light"] .chipl .lnk:hover, html[data-theme="light"] .lnk:hover { color: var(--h-hl); }
+  .chipl .lnk:hover { border-color: var(--h-hl); }
+  .hero .lnk:hover { color: var(--h-hl-dk); }
+}
+.rcard:focus-visible { translate: 0 -4px; box-shadow: var(--hv-sh); } .rcard:focus-visible .rt b { color: var(--h-hl); }
+.btn.pri:focus-visible::before { animation: hv-sheen .7s var(--hv-e) 1; }
+@media (hover: none), (pointer: coarse) { .rcard:active, .stat:active { scale: .98; } .btn:active { scale: .97; } }

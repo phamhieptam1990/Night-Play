@@ -14,6 +14,7 @@ import './vt-passport.js';
 import { initPassportUi } from './vt-ui-passport.js';
 import { initFxUi } from './vt-ui-fxhud.js';
 import { initMascot } from './vt-mascot.js';
+import { initHome } from './vt-ui-home.js';
 
 // đăng ký sớm: 3D có thể phát vt:scene trước khi dữ liệu tải xong -> nhớ cảnh cuối để phát lại
 window.__vtUi = true;
@@ -43,6 +44,7 @@ async function boot() {
   const touchy = matchMedia('(pointer: coarse)').matches || /[?&]gyro=1/.test(location.search);
   onLang(() => { backBtn.setAttribute('aria-label', t('nav.back')); gyroBtn.setAttribute('aria-label', t('nav.gyro')); navTitle(); });
 
+  initHome(root);
   initCard(root, data);
   const dock = initDock(root, {
     system: () => send('vt:go', { scene: 'system' }),

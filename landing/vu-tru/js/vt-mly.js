@@ -27,9 +27,12 @@ export function initMly(vt) {
   addEventListener('vt:mly-here', () => { const E = window.__vtEarth; if (!E || !E.center || scenes.active !== 'earth') return; const c = E.center(); if (c) run(c.lat, c.lon); });
   // thoát cảnh: ← về nước/địa cầu; "Về địa cầu"; hoặc thanh đáy (vt-main sẽ không rời được khi state='pano' nên rời trước)
   const out = (to) => { veilOn(); setTimeout(veilOff, 600); return scenes.go('earth', to); };
-  addEventListener('vt:back', (e) => { if (scenes.active !== 'mly') return; e.stopImmediatePropagation(); out(sc.from ? { id: sc.from } : {}); }, true);
+  // Đăng ký qua vt-earth-guard (bộ nghe đăng ký TRƯỚC vt-main) chứ không addEventListener(…, true): trên window, bộ nghe capture không chạy trước bộ nghe thường,
+  // nên vt-main sẽ thấy state='pano' và chạy fromPano() song song -> rời luôn cảnh Trái Đất vừa dựng lại -> khung 3D đen.
+  const G = window.__vtEarthGuard || { go: null, back: null }, prevBack = G.back, prevGo = G.go;
+  G.back = (e) => { if (scenes.active === 'mly') { e.stopImmediatePropagation(); out(sc.from ? { id: sc.from } : {}); return; } if (prevBack) prevBack(e); };
   addEventListener('vt:mly-earth', () => { if (scenes.active === 'mly') out({}); });
-  addEventListener('vt:go', (e) => { if (scenes.active !== 'mly') return; const d = e.detail || {}; if (d.scene === 'mly') return; veilOn(); setTimeout(veilOff, 700); scenes.leave(); }, true);
+  G.go = (e) => { if (scenes.active === 'mly') { const d = e.detail || {}; if (d.scene !== 'mly') { veilOn(); setTimeout(veilOff, 700); scenes.leave(); } } if (prevGo) prevGo(e); };
   setInterval(() => { // nút "Đặt chân tại đây" chỉ hiện khi đã zoom gần
     const on = scenes.active === 'earth' && !document.body.classList.contains('vt-cine-on') && rig.s.r < vt.sys.byId['trai-dat'].size * 1.9;
     if (on !== near) { near = on; emit('vt:mly-near', { on }); } }, 400);

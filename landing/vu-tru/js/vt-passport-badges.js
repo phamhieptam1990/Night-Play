@@ -1,7 +1,7 @@
 // Huy hiệu hộ chiếu: định nghĩa + cách tính tiến độ. test(P) trả {cur, max}. P = trình đọc dấu (P.has(kind,id), P.count(kind), P.conts()).
 const PLANETS = ['sao-thuy', 'sao-kim', 'trai-dat', 'sao-hoa', 'sao-moc', 'sao-tho', 'sao-thien-vuong', 'sao-hai-vuong'];
 const GIANTS = ['sao-moc', 'sao-tho', 'sao-thien-vuong', 'sao-hai-vuong'];
-export const BODY_IDS = ['mat-troi', 'sao-thuy', 'sao-kim', 'trai-dat', 'mat-trang', 'sao-hoa', 'ceres', 'vesta', 'bennu', 'sao-moc', 'europa', 'io', 'sao-tho', 'titan', 'sao-thien-vuong', 'sao-hai-vuong', 'sao-diem-vuong'];
+export const BODY_IDS = ['mat-troi', 'sao-thuy', 'sao-kim', 'trai-dat', 'mat-trang', 'sao-hoa', 'ceres', 'vesta', 'bennu', 'sao-moc', 'europa', 'io', 'sao-tho', 'titan', 'sao-thien-vuong', 'sao-hai-vuong', 'sao-diem-vuong', 'ganymede', 'callisto', 'enceladus', 'triton', 'charon', 'phobos', 'deimos', 'eris', 'haumea', 'makemake', 'sao-choi-67p'];
 export const CONTINENTS = ['AS', 'EU', 'AF', 'NA', 'SA', 'OC'];
 const all = (P, ids) => ({ cur: ids.filter((i) => P.has('body', i)).length, max: ids.length });
 const one = (ok) => ({ cur: ok ? 1 : 0, max: 1 });

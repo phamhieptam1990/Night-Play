@@ -11,6 +11,17 @@ const PAL = {
   europa: { sky: ['#000', '#000'], g: ['#e6ebf2', '#8a98ac'], ridge: ['#d2dae6', '#6c7a8e'], sun: [80, 0.1, 14], big: { az: 160, el: 34, r: 34, c: '#d9b48a', kind: 'jupiter' }, rocks: '#cfd6e0', cracks: '#8a5a3a' },
   titan: { sky: ['#6e3a10', '#d9903a'], g: ['#85592f', '#2c1c0c'], ridge: ['#6a4624', '#24180c'], sun: [0, 0, 0], haze: [214, 140, 58, 0.88], rocks: '#5a4020', lakes: '#120c06' },
   'sao-diem-vuong': { sky: ['#000', '#000'], g: ['#ecd9cb', '#7e5e50'], ridge: ['#d6c2b2', '#5c463a'], sun: [40, 0.03, 10], big: { az: 210, el: 28, r: 10.5, c: '#b8a89a', kind: 'moon' }, rocks: '#d6c4b6', spots: '#7a3a2a' },
+  ganymede: { sky: ['#000', '#000'], g: ['#b4aca0', '#4c443c'], ridge: ['#9c9488', '#3a342e'], sun: [70, 0.1, 14], big: { az: 170, el: 30, r: 43, c: '#d9b48a', kind: 'jupiter' }, rocks: '#a49c90' },
+  callisto: { sky: ['#000', '#000'], g: ['#85796a', '#2e2823'], ridge: ['#6e6458', '#25201c'], sun: [90, 0.1, 12], big: { az: 200, el: 26, r: 24, c: '#d9b48a', kind: 'jupiter' }, rocks: '#7a6e60' },
+  enceladus: { sky: ['#000', '#000'], g: ['#f0f4fa', '#a4b4c8'], ridge: ['#dde6f2', '#8294ac'], sun: [100, 0.06, 12], big: { az: 180, el: 40, r: 155, c: '#e6d2a0', kind: 'jupiter' }, rocks: '#e2eaf4' },
+  triton: { sky: ['#000', '#000'], g: ['#e8d4cc', '#7a6a68'], ridge: ['#d4c0b8', '#5e5050'], sun: [60, 0.03, 10], big: { az: 210, el: 30, r: 45, c: '#4a74d8', kind: 'moon' }, rocks: '#d8c4bc' },
+  charon: { sky: ['#000', '#000'], g: ['#a8a4a0', '#4a4644'], ridge: ['#928e8a', '#363230'], sun: [50, 0.03, 10], big: { az: 180, el: 45, r: 39, c: '#cdb8a4', kind: 'moon' }, rocks: '#9a9692' },
+  phobos: { sky: ['#000', '#000'], g: ['#85796d', '#2e2924'], ridge: ['#716559', '#241f1b'], sun: [130, 0.4, 12], big: { az: 220, el: 40, r: 114, c: '#c46a42', kind: 'moon' }, rocks: '#7d6e63' },
+  deimos: { sky: ['#000', '#000'], g: ['#a09078', '#38302a'], ridge: ['#8a7a64', '#2c2620'], sun: [130, 0.4, 12], big: { az: 220, el: 40, r: 46, c: '#c46a42', kind: 'moon' }, rocks: '#9a8672' },
+  eris: { sky: ['#000', '#000'], g: ['#eeece8', '#9a9896'], ridge: ['#dcdad6', '#7c7a78'], sun: [40, 0.01, 10], rocks: '#e2e0dc' },
+  haumea: { sky: ['#000', '#000'], g: ['#eaf0f8', '#8e98a6'], ridge: ['#d8e0ec', '#707a88'], sun: [40, 0.012, 10], rocks: '#e0e8f2', spots: '#8a3a30' },
+  makemake: { sky: ['#000', '#000'], g: ['#c28a64', '#4e3426'], ridge: ['#a87450', '#3c281c'], sun: [40, 0.012, 10], rocks: '#b27c58' },
+  'sao-choi-67p': { sky: ['#000', '#000'], g: ['#5a544e', '#1c1a18'], ridge: ['#4c4742', '#151412'], sun: [120, 0.1, 10], rocks: '#4a4540' },
   default: { sky: ['#000', '#000'], g: ['#8a8782', '#2f2d2b'], ridge: ['#7c7a76', '#222120'], sun: [140, 0.6, 12], rocks: '#7e7b76' },
 };
 export const simName = (id) => (PAL[id] ? id : 'default');

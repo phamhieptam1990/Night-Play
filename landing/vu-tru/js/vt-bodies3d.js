@@ -1,4 +1,4 @@
-// Bảng 17 thiên thể 3D (id theo hợp đồng). size/dist/orbitR là đơn vị cảnh (nén, không đúng tỉ lệ thật); period = giây/vòng quỹ đạo; spin = rad/giây.
+// Bảng 28 thiên thể 3D (id theo hợp đồng). size/dist/orbitR là đơn vị cảnh (nén, không đúng tỉ lệ thật); period = giây/vòng quỹ đạo; spin = rad/giây.
 import { AU, distLog } from './vt-ephem.js';
 
 const P = (id, name, tex, size, period, tilt, spin, extra = {}) => ({ id, name, kind: 'planet', tex, size, dist: distLog(AU[id]), period, tilt, spin, ...extra });
@@ -18,8 +18,19 @@ export const BODIES = [
   { id: 'io', name: 'Io', kind: 'moon', parent: 'sao-moc', minor: 'io', size: 0.3, orbitR: 4.1, period: 15, tilt: 0, spin: 0.42, lock: true },
   { id: 'europa', name: 'Europa', kind: 'moon', parent: 'sao-moc', minor: 'europa', size: 0.26, orbitR: 5.3, period: 27, tilt: 0, spin: 0.23, lock: true },
   { id: 'titan', name: 'Titan', kind: 'moon', parent: 'sao-tho', minor: 'titan', size: 0.42, orbitR: 7.6, period: 48, tilt: 0, spin: 0.13, lock: true, atmKey: 'titan' },
+  { id: 'ganymede', name: 'Ganymede', kind: 'moon', parent: 'sao-moc', minor: 'ganymede', size: 0.36, orbitR: 6.7, period: 54, tilt: 0, spin: 0.2, lock: true },
+  { id: 'callisto', name: 'Callisto', kind: 'moon', parent: 'sao-moc', minor: 'callisto', size: 0.33, orbitR: 8.4, period: 125, tilt: 0, spin: 0.15, lock: true },
+  { id: 'enceladus', name: 'Enceladus', kind: 'moon', parent: 'sao-tho', minor: 'enceladus', size: 0.14, orbitR: 5.8, period: 22, tilt: 0, spin: 0.3, lock: true },
+  { id: 'triton', name: 'Triton', kind: 'moon', parent: 'sao-hai-vuong', minor: 'triton', size: 0.24, orbitR: 3.5, period: -42, tilt: 0, spin: 0.2, lock: true },
+  { id: 'charon', name: 'Charon', kind: 'moon', parent: 'sao-diem-vuong', minor: 'charon', size: 0.2, orbitR: 1.0, period: 24, tilt: 0, spin: 0.2, lock: true },
+  { id: 'phobos', name: 'Phobos', kind: 'moon', parent: 'sao-hoa', rock: { seed: 21, k: 0.05, squash: 0.82, color: 0x7d6e63, stretch: [1.25, 1, 1] }, size: 0.1, orbitR: 1.4, period: 60, tilt: 0, spin: 0.3, lock: true },
+  { id: 'deimos', name: 'Deimos', kind: 'moon', parent: 'sao-hoa', rock: { seed: 5, k: 0.04, squash: 0.88, color: 0x9a8672, stretch: [1.2, 1, 1] }, size: 0.08, orbitR: 2.1, period: 220, tilt: 0, spin: 0.2, lock: true },
   { id: 'ceres', name: 'Ceres', kind: 'asteroid', rock: { seed: 3, k: 0.05, squash: 0.97, color: 0x8d8780 }, size: 0.3, dist: 24.3, period: 165, tilt: 4, spin: 0.35 },
   { id: 'vesta', name: 'Vesta', kind: 'asteroid', rock: { seed: 8, k: 0.16, squash: 0.85, color: 0x9c968c }, size: 0.26, dist: 23.5, period: 150, tilt: 29, spin: 0.5 },
   { id: 'bennu', name: 'Bennu', kind: 'asteroid', rock: { seed: 12, k: 0.1, squash: 1, color: 0x4a4540, top: true }, size: 0.1, dist: 25.4, period: 175, tilt: 178, spin: 0.9 },
+  P('eris', 'Eris', null, 0.42, 560, 44, 0.05, { minor: 'eris', atm: null, dist: 57.5 }),
+  P('haumea', 'Haumea', null, 0.25, 480, 28, 0.5, { minor: 'haumea', atm: null, dist: 52, stretch: [1.6, 0.8, 1] }),
+  P('makemake', 'Makemake', null, 0.33, 520, 29, 0.06, { minor: 'makemake', atm: null, dist: 54.8 }),
+  { id: 'sao-choi-67p', name: 'Sao chổi 67P', kind: 'asteroid', rock: { seed: 4, k: 0.06, squash: 0.95, color: 0x8a8076, duck: true }, size: 0.16, dist: 28.4, period: 190, tilt: 52, spin: 0.7 },
 ];
 export const BELT = { rIn: distLog(2.2), rOut: distLog(3.2), count: 1400 };

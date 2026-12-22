@@ -25,7 +25,7 @@ if (TARGET !== "admin") {
   require("./build-moi.js").build(dist);   // trang tin ra mắt /moi/, /en/moi/ (+ trang riêng) sinh từ landing/moi/launches.json, điền <!--MOI--> trong sitemap
   const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date());
   const sm = path.join(dist, "sitemap.xml");
-  if (fs.existsSync(sm)) fs.writeFileSync(sm, fs.readFileSync(sm, "utf8").replace(/__BUILD_DATE__/g, day));
+  if (fs.existsSync(sm)) fs.writeFileSync(sm, require("./sitemap-lastmod.js")(fs.readFileSync(sm, "utf8"), root, day).replace(/__BUILD_DATE__/g, day));   /* lastmod = ngày commit cuối của tệp nguồn (scripts/sitemap-lastmod.js) */
 }
 /* Ghi ngày build (giờ Việt Nam) để hiển thị "Cập nhật lần cuối" ở cuối mỗi trang */
 const upd = path.join(dist, "shared", "updated.js");
@@ -92,6 +92,10 @@ fs.writeFileSync(path.join(dist, "_headers"), [
   "/vu-tru/img/ar/*.usdz", "  Content-Type: model/vnd.usdz+zip", "  Cache-Control: public, max-age=604800", "",
   "/vu-tru/img/ar/*.glb", "  Content-Type: model/gltf-binary", "  Cache-Control: public, max-age=604800", "",
   "/version.json", "  Cache-Control: no-store", "",
+  /* Sitemap: Content-Type XML rõ ràng, cache ngắn để Google luôn thấy bản mới */
+  "/sitemap.xml", "  Content-Type: application/xml; charset=utf-8", "  Cache-Control: public, max-age=3600", "",
+  "/vu-tru/sitemap.xml", "  Content-Type: application/xml; charset=utf-8", "  Cache-Control: public, max-age=3600", "",
+  "/robots.txt", "  Content-Type: text/plain; charset=utf-8", "  Cache-Control: public, max-age=3600", "",
   "/shared/fonts/*", "  Cache-Control: public, max-age=31536000, immutable", "",
   /* Cache (các mẫu KHÔNG chồng nhau: Cloudflare nối giá trị khi nhiều mẫu cùng khớp). Cập nhật phía người dùng vẫn qua sw.js (mạng-trước) + CACHE version.
      Ảnh ít đổi: 7 ngày. CSS/JS không có hash: no-cache (luôn hỏi lại, 304 rất nhẹ) — trước đây max-age=300 + stale-while-revalidate=86400 khiến bản cũ "dính" tới 1 ngày kể cả sau khi reload. HTML giữ mặc định (luôn kiểm tra lại). */

@@ -7,13 +7,14 @@ import { voiceSettings } from './vt-ui-voice.js';
 import { cells, group, linkRow, checkRow, switchRow, segRow } from './vt-ui-cells.js';
 import { openFxMenu } from './vt-ui-fxmenu.js';
 import { tx } from './vt-fx-i18n.js';
+import { hubOnPhone, hubPage } from './vt-ui-hub.js';
 
 const set = async (patch) => { await setSetting(patch); rerenderSheet(); };
 const QUALITY = [['auto', 'qAuto'], ['low', 'qLow'], ['mid', 'qMid'], ['high', 'qHigh'], ['ultra', 'qUltra']];
 const lq = (v) => t('settings.' + QUALITY.find((q) => q[0] === v)[1]);
 let page = 'root';
 const go = (p) => () => { page = p; rerenderSheet(); };
-const TITLES = { lang: 'settings.language', fs: 'settings.fontSize', quality: 'settings.quality' };
+const TITLES = { lang: 'settings.language', fs: 'settings.fontSize', quality: 'settings.quality', hub: 'settings.hub' };
 
 const pages = {
   root: () => h('div', null,
@@ -29,7 +30,9 @@ const pages = {
       switchRow(t('settings.sound'), S.sound, () => set({ sound: !S.sound })),
       switchRow(t('settings.titles'), S.titles !== false, () => set({ titles: S.titles === false })))),
     voiceSettings(rerenderSheet),
-    group(null, cells(linkRow(t('settings.replay'), t('settings.replayGo'), () => { closeSheet(); window.dispatchEvent(new CustomEvent('vt:go', { detail: { scene: 'intro' } })); })))),
+    group(null, cells(linkRow(t('settings.replay'), t('settings.replayGo'), () => { closeSheet(); window.dispatchEvent(new CustomEvent('vt:go', { detail: { scene: 'intro' } })); }))),
+    hubOnPhone() ? group(null, cells(linkRow(t('settings.hub'), '', go('hub')))) : null),
+  hub: hubPage,
   lang: () => group(null, cells(LANGS.map((l) => checkRow(l.name, S.lang === l.id, () => set({ lang: l.id }), l.id)))),
   fs: () => group(null, cells([1, 2, 3, 4].map((n) => checkRow(t('settings.fs' + n), S.fs === n, () => set({ fs: n }))))),
   quality: () => group(null, cells(QUALITY.map(([v, k]) => checkRow(t('settings.' + k), S.quality === v, () => set({ quality: v })))))

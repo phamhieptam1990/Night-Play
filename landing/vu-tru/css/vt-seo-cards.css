@@ -1,0 +1,50 @@
+/* Thẻ nội dung trang SEO Vũ Trụ: ô số liệu có icon, thẻ chữ, sự thật đánh số, dòng thời gian sứ mệnh, lưới thẻ có ảnh/cờ, thành phố, bản đồ. Ghi chú: luôn 1 cột trên điện thoại. */
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.stat { position: relative; display: grid; gap: 4px; align-content: start; padding: 18px 16px; min-width: 0; }
+.stat .ic, .tcard .ic, .tn .ic, .cty .ic { color: var(--h-hl); }
+.sv { font-size: clamp(1.15rem, 3.4vw, 1.55rem); font-weight: 800; line-height: 1.2; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.sl { font-size: .875rem; color: var(--h-mut); }
+.stat.wide { grid-column: 1 / -1; }
+.tcard { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; padding: 22px; }
+.tcard p { font-size: 1.0625rem; }
+.facts { display: grid; gap: 12px; counter-reset: f; }
+.fact { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; padding: 18px 20px; }
+.fn { font-size: 1.5rem; font-weight: 800; line-height: 1; color: var(--h-hl); font-variant-numeric: tabular-nums; }
+.tl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tn { display: grid; gap: 4px; padding: 16px; align-content: start; }
+.ty { font-size: 1.5rem; font-weight: 800; color: var(--h-hl); font-variant-numeric: tabular-nums; }
+.tm { font-size: 1rem; overflow-wrap: anywhere; }
+.cgrid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.cgrid.mini, .cgrid.flags { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rcard { position: relative; display: flex; align-items: center; gap: 14px; padding: 12px; min-height: 84px; overflow: hidden; height: 100%; }
+.rimg { flex: 0 0 auto; width: 64px; height: 64px; display: block; overflow: hidden; border-radius: 50%; background: #05060f; }
+.rimg img { width: 100%; height: 100%; object-fit: cover; }
+.rflag { flex: 0 0 auto; width: 56px; text-align: center; font-size: 2.2rem; line-height: 1; }
+.rt { display: grid; min-width: 0; } .rt b { font-size: 1.0625rem; overflow-wrap: anywhere; } .rt small { font-size: .875rem; color: var(--h-mut); overflow-wrap: anywhere; }
+.mini .rcard { padding: 8px 10px; min-height: 60px; gap: 10px; } .mini .rimg { width: 44px; height: 44px; } .mini .rt b { font-size: .9375rem; }
+.chipl { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.chipl .lnk { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; color: var(--h-ink); border: 1px solid var(--h-line); border-radius: 22px; }
+.cities { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.cty { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 14px 18px; }
+.cty span { color: var(--h-mut); font-size: .9375rem; font-variant-numeric: tabular-nums; }
+.mapbox { padding: 12px; }
+.seo-map { overflow: hidden; width: 100%; height: auto; border-radius: 14px; }
+.seo-map .sea-bg { fill: var(--sea); } .seo-map .land-o { fill: var(--land); } .seo-map .land-me, .seo-map .land-vn { fill: var(--me); stroke: var(--me); stroke-width: 1; }
+.seo-map .land-o, .seo-map .land-me { stroke-linejoin: round; } .seo-map .land-o { stroke: rgba(255, 255, 255, .12); stroke-width: .6; }
+.seo-map text { fill: var(--h-ink); font-size: 18px; font-weight: 700; } .seo-map .sea { fill: var(--h-mut); font-style: italic; font-weight: 400; }
+.mapcard .seo-map { border-radius: 12px; } .mapcard .sea-bg { fill: #0b1a33; } .mapcard .land-o { fill: #2a3350; }
+@media (min-width: 600px) {
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cgrid.mini, .cgrid.flags { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cities { grid-template-columns: repeat(2, 1fr); }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+  .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } .tl { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cgrid.mini, .cgrid.flags { grid-template-columns: repeat(4, minmax(0, 1fr)); } .cities { grid-template-columns: repeat(3, 1fr); }
+  .cols2 .facts { grid-template-columns: 1fr; }
+}
+/* chữ to (cỡ 3-4): một cột, không ép nén */
+@media (max-width: 599px) { html[data-ng-fs="3"] .stats, html[data-ng-fs="4"] .stats, html[data-ng-fs="3"] .tl, html[data-ng-fs="4"] .tl,
+  html[data-ng-fs="3"] .cgrid.mini, html[data-ng-fs="4"] .cgrid.mini, html[data-ng-fs="3"] .cgrid.flags, html[data-ng-fs="4"] .cgrid.flags { grid-template-columns: 1fr; } }
+@media (max-width: 599px) { .cgrid.flags { grid-template-columns: 1fr; } .facts { grid-template-columns: 1fr; } .cgrid.mini .rt b { font-size: .875rem; } }
+.seo-map .land-ring { fill: none; stroke: var(--me); stroke-width: 3; opacity: .6; }

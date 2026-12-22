@@ -11,7 +11,7 @@ import { mascotImg } from './vt-mascot.js';
 const send = (n, d) => window.dispatchEvent(new CustomEvent(n, { detail: d }));
 const fmtDate = (ts) => new Date(ts).toLocaleDateString(S.lang === 'vi' ? 'vi-VN' : 'en-GB', { day: 'numeric', month: 'numeric', year: 'numeric' });
 const svgNode = (s) => { const d = document.createElement('div'); d.innerHTML = s; return d.firstChild; };
-const GROUPS = [['star', ['mat-troi']], ['rocky', ['sao-thuy', 'sao-kim', 'trai-dat', 'sao-hoa']], ['moon', ['mat-trang', 'europa', 'io', 'titan']], ['giant', ['sao-moc', 'sao-tho', 'sao-thien-vuong', 'sao-hai-vuong']], ['small', ['ceres', 'vesta', 'bennu', 'sao-diem-vuong']]];
+const GROUPS = [['star', ['mat-troi']], ['rocky', ['sao-thuy', 'sao-kim', 'trai-dat', 'sao-hoa']], ['moon', ['mat-trang', 'europa', 'io', 'titan', 'ganymede', 'callisto', 'enceladus', 'triton', 'charon', 'phobos', 'deimos']], ['giant', ['sao-moc', 'sao-tho', 'sao-thien-vuong', 'sao-hai-vuong']], ['small', ['ceres', 'vesta', 'bennu', 'sao-diem-vuong', 'eris', 'haumea', 'makemake', 'sao-choi-67p']]];
 
 function cell({ svg, name, rec, go, sub }) {
   const on = !!rec;

@@ -12,7 +12,8 @@
     "close": "Đóng",
     "done": "Xong",
     "cancel": "Hủy",
-    "gyro": "Con quay"
+    "gyro": "Con quay",
+    "home": "Về trang chủ Night Play"
   },
   "scene": {
     "system": "Hệ Mặt Trời",
@@ -119,7 +120,8 @@
     "themeAuto": "Tự động",
     "display": "Hiển thị",
     "replay": "Xem lại mở màn",
-    "replayGo": "Phát"
+    "replayGo": "Phát",
+    "hub": "Các mục khác của Play Hub"
   },
   "a11y": {
     "cardOpen": "Thẻ thông tin {name}",
@@ -163,6 +165,14 @@
     "noSummary": "Chưa có bản tóm tắt cho nước này.",
     "cities": "Thành phố lớn",
     "panoCredit": "Ảnh 360°: {author} · {license}",
+    "landNature": "Xem cảnh thiên nhiên minh hoạ",
+    "panos": "Ảnh đặt chân ({n})",
+    "panoCreditFlat": "Ảnh thường (không phải 360°): {author} · {license}",
+    "panoCreditNature": "Cảnh thiên nhiên minh hoạ, KHÔNG phải địa điểm thật của nước này · {author} · {license}",
+    "pk": {
+      "flat": "Ảnh thường (không phải 360°)",
+      "nature": "Cảnh thiên nhiên minh hoạ, không phải địa điểm thật"
+    },
     "close": "Đóng thông tin nước",
     "sheet": "Thông tin {name}",
     "flag": "Cờ {name}",
@@ -275,7 +285,7 @@
       ],
       "cosmos": [
         "Bậc thầy vũ trụ",
-        "Đủ dấu của cả 17 thiên thể."
+        "Đủ dấu của cả 28 thiên thể."
       ],
       "home": [
         "Về nhà",
@@ -302,5 +312,19 @@
         "Xem 3 hiện tượng đặc biệt."
       ]
     }
+  },
+  "places": {
+    "title": "Điểm ảnh 360° ({n})",
+    "more": "Xem thêm {n} điểm",
+    "less": "Thu gọn",
+    "credit": "Ảnh 360° cộng đồng Mapillary (CC BY-SA 4.0); tên di sản theo Wikidata (CC0).",
+    "k": {
+      "cap": "Thủ đô",
+      "city": "Thành phố",
+      "whs": "Di sản thế giới UNESCO"
+    },
+    "count": "{n} điểm 360°",
+    "none": "Chưa có ảnh 360° cộng đồng gần các thành phố lớn của nước này.",
+    "help": "Xem bản đồ Mapillary / đóng góp ảnh"
   }
 }

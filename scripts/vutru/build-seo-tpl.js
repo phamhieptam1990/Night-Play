@@ -1,10 +1,21 @@
-/* Khung trang tĩnh SEO của Khám Phá Vũ Trụ: <head> (title, canonical, hreflang, OG, JSON-LD), breadcrumb, CTA, chân trang. Dùng bởi build-seo.js. */
+/* Khung trang tĩnh SEO của Khám Phá Vũ Trụ: <head> (title, canonical, hreflang, OG, JSON-LD), menu chung (shared-nav), hero, nội dung, chân trang chung np-footer. Dùng bởi build-seo.js. */
 "use strict";
+const fs = require("fs"), path = require("path");
 const { SITE, esc, L } = require("./build-seo-lib.js");
+const { U, sprite } = require("./build-seo-ui.js");
 const OG_FALLBACK = SITE + "/lp/img/og.png";
+const ROOT = path.join(__dirname, "..", "..", "landing");
+/* chân trang chung: lấy lại đúng khối do scripts/build-footer.js sinh trong trang chủ vi/en (một nguồn, không nhân bản logic) */
+const FOOT = {};
+for (const lg of ["vi", "en"]) {
+  const h = fs.readFileSync(path.join(ROOT, lg === "vi" ? "index.html" : "en/index.html"), "utf8"), m = h.match(/<!--np-footer:start-->[\s\S]*?<!--np-footer:end-->/);
+  FOOT[lg] = m ? m[0] : "";
+}
+const INIT = `<script>try{var t=localStorage.getItem("theme")}catch(e){}var R=document.documentElement;R.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");try{var f=parseInt(localStorage.getItem("ng-rp-fs"),10),S=[.92,1,1.15,1.3,1.5];if(f>=0&&f<S.length){R.style.setProperty("--ng-fs",S[f]);R.dataset.ngFs=f}if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches)R.classList.add("js-reveal")}catch(e){}</script>`;
+const CSS = ["/shared/fonts.css", "/shared-nav/np-nav.css", "/vu-tru/css/vt-seo.css", "/vu-tru/css/vt-seo-hero.css", "/vu-tru/css/vt-seo-cards.css", "/vu-tru/css/vt-seo-hover.css", "/shared-nav/np-footer.css"];
 
 function shell(o) {
-  const l = L[o.lang], o2 = o.lang === "vi" ? "en" : "vi";
+  const o2 = o.lang === "vi" ? "en" : "vi";
   const url = SITE + o.path;
   const ld = [
     { "@type": "WebPage", "@id": url + "#page", url, name: o.title, description: o.desc, inLanguage: o.lang, isPartOf: { "@type": "WebSite", url: SITE + "/", name: "Play Hub" },
@@ -13,15 +24,14 @@ function shell(o) {
   ];
   const ldS = JSON.stringify({ "@context": "https://schema.org", "@graph": ld }).replace(/</g, "\\u003c");
   const alts = o.alt ? `<link rel="alternate" hreflang="${o.lang}" href="${url}">\n<link rel="alternate" hreflang="${o2}" href="${SITE + o.alt}">\n<link rel="alternate" hreflang="x-default" href="${SITE + (o.lang === "vi" ? o.path : o.alt)}">\n` : "";
-  const crumbs = o.crumbs.map((c, i) => (i === o.crumbs.length - 1 ? `<span aria-current="page">${esc(c[0])}</span>` : `<a href="${c[1]}">${esc(c[0])}</a>`)).join('<span class="sep" aria-hidden="true">/</span>');
-  const sw = o.alt ? `<a class="sw" href="${o.alt}" hreflang="${o2}" lang="${o2}">${esc(l.en)}</a>` : "";
   return `<!DOCTYPE html>
 <html lang="${o.lang}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#05060f">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <title>${esc(o.title)}</title>
 <meta name="description" content="${esc(o.desc)}">
 <link rel="canonical" href="${url}">
@@ -37,20 +47,27 @@ ${alts}<meta property="og:type" content="website">
 <meta name="twitter:description" content="${esc(o.desc)}">
 <meta name="twitter:image" content="${o.img}">
 <link rel="icon" href="/shared/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/vu-tru/css/vt-seo.css">
+${INIT}
+<link rel="preload" href="/shared/fonts/inter-var-latin-vi.woff2" as="font" type="font/woff2" crossorigin>
+${o.preload ? `<link rel="preload" href="${o.preload}" as="image" type="image/webp" fetchpriority="high">\n` : ""}${CSS.map((h) => `<link rel="stylesheet" href="${h}">`).join("\n")}
 <script type="application/ld+json">${ldS}</script>
 </head>
-<body>
-<header class="top"><a class="brand" href="${o.lang === "vi" ? "/vu-tru/" : "/en/vu-tru/"}">${esc(l.brand)}</a>${sw}</header>
-<nav class="crumbs" aria-label="Breadcrumb">${crumbs}</nav>
-<main>
+<body class="seo" data-lang="${o.lang}">
+<a class="skip" href="#main">${esc(U[o.lang].skip)}</a>
+${sprite()}
+<main id="main">
+${o.hero}
 ${o.main}
 </main>
-<footer class="foot">${o.foot}<p class="upd">${esc(l.updated)}: ${o.day} · <a href="/">Play Hub</a></p></footer>
+${FOOT[o.lang]}
+<script>window.LANDING_OP={"operator":"Chủ website","address":"Địa chỉ","taxId":"Mã số thuế / ĐKKD","license":"Xác nhận Bộ Công Thương"}</script>
+<script src="/shared/site.js" defer></script>
+<script src="/vu-tru/seo/vt-seo.js" defer></script>
+<script src="/shared-nav/np-footer.js" defer></script>
+<link rel="preload" href="/shared-nav/nav-data.json" as="fetch" crossorigin>
+<script type="module" src="/shared-nav/np-nav.js" data-active="vutru"></script>
 </body>
 </html>
 `;
 }
-const cta = (lang, href, label) => `<p class="cta-w"><a class="cta" href="${lang === 'en' ? href.replace(/(#|$)/, '?lang=en$1') : href}">${esc(label || L[lang].cta)}</a><span class="cta-s">${esc(L[lang].ctaSub)}</span></p>`;
-const rows = (r) => `<dl class="kv">${r.filter(Boolean).map((x) => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl>`;
-module.exports = { shell, cta, rows, OG_FALLBACK };
+module.exports = { shell, OG_FALLBACK };

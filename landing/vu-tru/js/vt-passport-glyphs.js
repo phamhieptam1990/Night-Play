@@ -21,7 +21,18 @@ const BODY = {
   europa: () => c(0, 0, 20) + ln('M-17 -8L-3 2L9 -10M-5 14L4 4L16 8M-1 -17L2 -4', 1.8),
   io: () => c(0, 0, 20) + c(-7, -6, 3.2, PAPER) + c(8, -2, 2.2, PAPER) + c(-2, 9, 3.6, PAPER) + c(11, 9, 1.8, PAPER),
   titan: () => c(0, 0, 15) + `<circle r="21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="3 3"/>`,
-  'sao-diem-vuong': () => c(0, 0, 17) + `<path d="M-9 -4q4 -8 10 -3q6 -4 9 4q1 8 -9 9t-10 -10z" fill="${PAPER}"/>`
+  'sao-diem-vuong': () => c(0, 0, 17) + `<path d="M-9 -4q4 -8 10 -3q6 -4 9 4q1 8 -9 9t-10 -10z" fill="${PAPER}"/>`,
+  ganymede: () => c(0, 0, 21) + c(-8, -5, 4.5, PAPER) + ln('M-14 8L-2 4L12 10M-10 -12L4 -9', 1.8) + c(9, -4, 2.4, PAPER),
+  callisto: () => c(0, 0, 20) + c(-6, -6, 2.4, PAPER) + c(8, -2, 2, PAPER) + c(-2, 9, 2.6, PAPER) + c(10, 10, 1.6, PAPER) + c(-11, 4, 1.8, PAPER),
+  enceladus: () => c(0, 0, 16) + ln('M-6 8L-7 14M0 9L0 17M6 8L7 14', 2.4) + `<circle r="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="1 4"/>`,
+  triton: () => c(0, 0, 19) + ln('M-14 -6q6 -6 12 -1M2 6q6 5 12 -1M-6 12h10', 2),
+  charon: () => c(0, 0, 18) + `<path d="M-14 -8q14 -12 28 0q-14 -3 -28 0z" fill="${PAPER}"/>` + c(5, 7, 2.6, PAPER),
+  phobos: () => rock([[-18, -2], [-8, -12], [10, -11], [19, 0], [8, 11], [-10, 10]]) + c(-4, -2, 4, PAPER) + c(8, 4, 2, PAPER),
+  deimos: () => rock([[-13, -2], [-6, -11], [8, -9], [14, 1], [5, 10], [-8, 9]]) + c(-2, 0, 2.6, PAPER),
+  eris: () => c(0, 0, 18) + c(-6, -4, 3, PAPER) + c(5, 6, 2, PAPER) + `<circle r="23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 5"/>`,
+  haumea: () => `<ellipse rx="22" ry="14" transform="rotate(-20)" fill="currentColor"/><ellipse cx="3" cy="0" rx="4" ry="2.6" fill="${PAPER}"/>` + ring(26, 5, -20, 1.6),
+  makemake: () => c(0, 0, 18) + ln('M-12 -6q12 -6 24 0M-14 3q14 6 28 0', 2) + c(6, -9, 2.4, PAPER),
+  'sao-choi-67p': () => `<path d="M-6 3L-26 -8M-6 6L-26 4M-5 8L-24 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".7"/>` + rock([[-6, -5], [2, -9], [12, -6], [14, 4], [6, 10], [-5, 9]]) + c(7, 1, 2.6, PAPER)
 };
 export const bodyGlyph = (id) => (BODY[id] || (() => c(0, 0, 18)))();
 // biểu tượng nơi chốn / hiện tượng / huy hiệu

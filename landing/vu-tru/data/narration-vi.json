@@ -93,6 +93,20 @@
   "Bề mặt băng đầy vết nứt dài màu nâu đỏ.",
   "Lực hút của Sao Mộc nhào nặn vệ tinh và làm nóng đại dương bên dưới."
  ],
+ "b-ganymede": [
+  "Ganymede.",
+  "Vệ tinh lớn nhất Hệ Mặt Trời, to hơn cả Sao Thủy nhưng nặng chưa đến một nửa.",
+  "Đây là vệ tinh duy nhất được biết có từ trường riêng, và dưới lớp băng có thể ẩn một đại dương mặn.",
+  "Đường kính 5.268 km, lớn hơn Sao Thủy (4.879 km).",
+  "Bề mặt có vùng tối cổ xưa đầy hố va chạm xen với vùng sáng trẻ hơn, chằng chịt rãnh băng."
+ ],
+ "b-callisto": [
+  "Callisto.",
+  "Vệ tinh có bề mặt cổ xưa và nhiều hố va chạm nhất Hệ Mặt Trời, gần như không đổi suốt khoảng bốn tỷ năm.",
+  "Nó nằm ngoài vùng bức xạ dữ dội của Sao Mộc nên được xem là chỗ tương đối an toàn cho các trạm thám hiểm tương lai.",
+  "Vệ tinh lớn thứ ba Hệ Mặt Trời, sau Ganymede và Titan.",
+  "Vùng hố nhiều vòng Valhalla rộng tới khoảng 3.800 km."
+ ],
  "b-io": [
   "Io.",
   "Thiên thể có núi lửa hoạt động mạnh nhất Hệ Mặt Trời, với hơn 400 núi lửa đang hoạt động.",
@@ -134,6 +148,69 @@
   "Từng là hành tinh thứ chín, từ 2006 là hành tinh lùn.",
   "Clyde Tombaugh phát hiện năm 1930 khi mới 24 tuổi.",
   "Vệ tinh lớn Charon to bằng khoảng một nửa Sao Diêm Vương, hai thiên thể luôn quay một mặt về nhau."
+ ],
+ "b-enceladus": [
+  "Enceladus.",
+  "Vệ tinh nhỏ bé nhưng phủ băng tươi phản chiếu gần như toàn bộ ánh nắng, thuộc loại trắng sáng nhất Hệ Mặt Trời.",
+  "Ở cực nam, các vết nứt \"vằn hổ\" phun hơi nước và hạt băng ra không gian, nuôi vành E của Sao Thổ.",
+  "Đường kính chỉ khoảng 500 km.",
+  "Tàu Cassini phát hiện các vòi phun năm 2005 và lấy mẫu: có nước, muối, phân tử hữu cơ và hydro."
+ ],
+ "b-triton": [
+  "Triton.",
+  "Vệ tinh lớn nhất của Sao Hải Vương, quay ngược chiều với vòng quay của hành tinh.",
+  "Điều đó cho thấy nó có lẽ là vật thể vành đai Kuiper bị Sao Hải Vương bắt giữ.",
+  "Voyager 2 bay qua năm 1989 và chụp được các vệt tối do vòi phun khí nitơ.",
+  "Quỹ đạo ngược chiều đang thu hẹp rất chậm; sau hàng tỷ năm lực thủy triều có thể xé nó thành vành đai."
+ ],
+ "b-charon": [
+  "Charon.",
+  "Vệ tinh lớn nhất của Sao Diêm Vương, đường kính hơn một nửa hành tinh mẹ nên hai thiên thể thường được coi như một cặp.",
+  "Chúng luôn quay một mặt về phía nhau, và tâm khối chung nằm ngoài Sao Diêm Vương.",
+  "James Christy phát hiện Charon năm 1978.",
+  "Cực bắc có vùng nâu đỏ Mordor Macula, màu do hóa chất tạo ra từ khí thoát ra từ Sao Diêm Vương."
+ ],
+ "b-phobos": [
+  "Phobos.",
+  "Vệ tinh lớn hơn trong hai vệ tinh nhỏ hình khoai tây của Sao Hỏa.",
+  "Nó bay quanh hành tinh nhanh hơn cả vòng quay của Sao Hỏa, nên nhìn từ Sao Hỏa nó mọc ở phía tây và lặn ở phía đông.",
+  "Kích thước khoảng 27 × 22 × 18 km; hố lớn nhất là Stickney, rộng khoảng 9 km.",
+  "Mỗi thế kỷ nó tiến gần Sao Hỏa thêm khoảng 1,8 m; trong 30 đến 50 triệu năm nữa nó sẽ vỡ ra hoặc đâm vào hành tinh."
+ ],
+ "b-deimos": [
+  "Deimos.",
+  "Vệ tinh nhỏ hơn và xa hơn của Sao Hỏa, rộng khoảng 12 km.",
+  "Nó quay quanh hành tinh hơn 30 giờ một vòng, nên từ Sao Hỏa nhìn lên, nó trôi trên trời rất chậm.",
+  "Kích thước khoảng 15 × 12 × 10 km.",
+  "Bề mặt mịn hơn Phobos vì lớp bụi đã lấp bớt nhiều hố."
+ ],
+ "b-eris": [
+  "Eris.",
+  "Hành tinh lùn nặng nhất đã biết, nặng hơn Sao Diêm Vương khoảng 27%, xa Mặt Trời trung bình gấp khoảng 68 lần khoảng cách Trái Đất.",
+  "Việc phát hiện ra nó năm 2005 là một lý do khiến IAU định nghĩa lại từ \"hành tinh\" năm 2006.",
+  "Quỹ đạo kéo dài khoảng 559 năm và nghiêng khoảng 44 độ so với mặt phẳng các hành tinh.",
+  "Bề mặt băng sáng, phản chiếu khoảng 96% ánh sáng chiếu tới."
+ ],
+ "b-haumea": [
+  "Haumea.",
+  "Hành tinh lùn hình quả trứng, quay nhanh nhất trong các vật thể lớn đã biết: một ngày chỉ khoảng 3,9 giờ.",
+  "Vòng quay chóng mặt kéo nó dãn dài, rộng khoảng 2.300 km ở chiều dài nhất.",
+  "Có hai vệ tinh nhỏ là Hi'iaka và Namaka.",
+  "Năm 2017, các nhà thiên văn phát hiện một vành đai mảnh quanh nó khi nó che khuất một ngôi sao."
+ ],
+ "b-makemake": [
+  "Makemake.",
+  "Một trong những vật thể sáng nhất vành đai Kuiper sau Sao Diêm Vương.",
+  "Bề mặt đỏ nâu, phủ băng methane và ethane.",
+  "Phát hiện tháng 3 năm 2005, ngay sau Lễ Phục Sinh, nên có biệt danh \"Thỏ Phục Sinh\".",
+  "Tên chính thức lấy từ vị thần sáng tạo của người Rapa Nui trên đảo Phục Sinh."
+ ],
+ "b-sao-choi-67p": [
+  "Sao chổi 67P.",
+  "Sao chổi hình \"vịt cao su\" gồm hai thùy dính nhau, rộng khoảng 4 km.",
+  "Tàu Rosetta của ESA đến năm 2014 và thả tàu Philae xuống bề mặt, lần đầu tiên loài người hạ cánh lên một sao chổi.",
+  "Quỹ đạo 6,4 năm: gần Mặt Trời nhất khoảng 1,24 AU, xa nhất khoảng 5,68 AU, gần quỹ đạo Sao Mộc.",
+  "Klim Churyumov và Svetlana Gerasimenko phát hiện năm 1969."
  ],
  "c-AFG": [
   "Afghanistan, quốc hiệu là Tiểu vương quốc Hồi giáo Afghanistan, là một quốc gia nội lục ở ngã tư Trung và Nam Á.",

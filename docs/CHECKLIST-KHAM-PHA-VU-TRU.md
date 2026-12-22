@@ -70,3 +70,20 @@ Plan: [PLAN-KHAM-PHA-VU-TRU.md](PLAN-KHAM-PHA-VU-TRU.md). Xong mục nào tích 
 - [x] Trời cảnh khớp thời tiết thật (Hạ Long, 360°): u ám/mưa/sương → mây xám, tắt nắng
 - [x] smoke toàn trang `scripts/vutru/smoke.js`; cổng `r3b-gate.js`, `fx-gate.js` (+ 11 hiện tượng hành tinh, nhật/nguyệt thực, cực quang, sao băng, ISS, tuần trăng)
 - [x] Dung lượng tải đầu 3,2 MB (< 6 MB), không cần hoãn module
+
+## PLAN §13A — thêm thiên thể (2026-12-22)
+- [x] 11 thiên thể mới: Ganymede, Callisto, Enceladus, Triton, Charon, Phobos, Deimos, Eris, Haumea, Makemake, sao chổi 67P (tổng 28): bodies.json vi/en, 3D (vt-bodies3d/vt-system/vt-minor), quỹ đạo quanh mẹ, thẻ/tìm/hộ chiếu (glyph, nhóm, huy hiệu), nhạc, ground/simpano, narration, SEO tĩnh + sitemap (build-seo.js), NGUON.md
+- [ ] Sinh mp3 lời kể b-<id> (vi + en) cho 11 id mới trên máy user, rồi up R2
+- [ ] Thay bề mặt mô phỏng bằng ảnh thật (USGS/NASA) khi có; thêm Sao chổi Halley nếu muốn
+- [ ] Bump sw.js khi deploy; ghi lại kiểm tương phản sáng (màn tải "100%" còn hiện lúc đo)
+
+## T13 — thiên thể thêm + đặt chân mọi nước (2026-12-22)
+- [x] A: 11 thiên thể mới (Ganymede, Callisto, Enceladus, Triton, Charon, Phobos, Deimos, Eris, Haumea, Makemake, sao chổi 67P) — đợt T13A, ghi img/NGUON.md
+- [ ] A: ảnh bề mặt thật (USGS/NASA công cộng) thay bề mặt sinh thuật toán; sao chổi Halley; Mimas/Dione/Rhea…
+- [x] B: `scripts/vutru/b-places.js` -> `data/places/<ISO3>.json` 207 nước (154 có 360°: 817 điểm; 53 dự phòng)
+- [x] B: nước thiếu ảnh nói thật + mời đóng góp Mapillary (không ảnh bản quyền, không bịa)
+- [ ] B: 53 nước chưa có 360° — thử lại `--only=` khi Mapillary phủ thêm; hoặc thêm ảnh phẳng Commons / cảnh địa hình 3D dựng
+- [x] P5 (§13B): 207/207 nước có lối đặt chân — 70 nước ảnh 360° Commons thật (+80 ảnh mới), 89 chỉ Mapillary, 48 cảnh minh hoạ Poly Haven (nhãn "không phải địa điểm thật"); p5-*.js, p4-check.js (207 nước), UI danh sách điểm + chip ghi công; NGUON-DATA.md/NGUON.md
+- [ ] P5: nâng ảnh Commons lên 3840 (P5_UPGRADE) + đẩy R2 + thêm điểm/nước khi quota Commons cho phép
+- [x] C: chọn nước trên điện thoại: tìm kiếm liệt kê mọi nước + số điểm 360°, sheet nước có danh sách điểm (1 màn, ngón cái)
+- [x] D: ảnh thật mobile sáng+tối fs1/fs4 (b-shots.js), r3b-gate --quick

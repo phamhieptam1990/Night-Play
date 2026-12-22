@@ -42,7 +42,7 @@ export function searchCountries(data, q, cont) {
   return data.list.filter((c) => (!cont || c.continent === cont) && (!f || fold(c.name.vi + ' ' + c.name.en + ' ' + (c.official && c.official.n || '') + ' ' + c.id + ' ' + c.iso2).includes(f)))
     .sort((a, b) => fold(a.name.vi).localeCompare(fold(b.name.vi)));
 }
-export const panoFor = (data, id) => { const a = data.panos[id]; const p = Array.isArray(a) ? a[0] : a; return p && (p.file || p.local || p.url || p.src) ? { ...p, src: panoUrl(p.file || p.local || p.url || p.src) } : null; };
+export const panoFor = (data, id, i = 0) => { const a = data.panos[id]; const p = Array.isArray(a) ? a[i] : (i ? null : a); return p && (p.file || p.local || p.url || p.src) ? { ...p, src: panoUrl(p.file || p.local || p.url || p.src) } : null; };
 
 // múi giờ: chọn múi gần kinh độ thủ đô nhất; trả {label, minutes}
 export function tzOf(c) {

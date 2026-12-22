@@ -12,7 +12,8 @@
     "close": "Close",
     "done": "Done",
     "cancel": "Cancel",
-    "gyro": "Gyroscope"
+    "gyro": "Gyroscope",
+    "home": "Night Play home"
   },
   "scene": {
     "system": "Solar System",
@@ -119,7 +120,8 @@
     "themeAuto": "Auto",
     "display": "Display",
     "replay": "Replay opening",
-    "replayGo": "Play"
+    "replayGo": "Play",
+    "hub": "More from Play Hub"
   },
   "a11y": {
     "cardOpen": "Information card for {name}",
@@ -163,6 +165,14 @@
     "noSummary": "No summary available for this country yet.",
     "cities": "Major cities",
     "panoCredit": "360° photo: {author} · {license}",
+    "landNature": "View an illustrative nature scene",
+    "panos": "Places to stand ({n})",
+    "panoCreditFlat": "Regular photo (not 360°): {author} · {license}",
+    "panoCreditNature": "Illustrative nature scene, NOT a real place in this country · {author} · {license}",
+    "pk": {
+      "flat": "Regular photo (not 360°)",
+      "nature": "Illustrative nature scene, not a real place"
+    },
     "close": "Close country info",
     "sheet": "{name} information",
     "flag": "Flag of {name}",
@@ -275,7 +285,7 @@
       ],
       "cosmos": [
         "Cosmos master",
-        "Stamps for all 17 bodies."
+        "Stamps for all 28 bodies."
       ],
       "home": [
         "Home",
@@ -302,5 +312,19 @@
         "See 3 special phenomena."
       ]
     }
+  },
+  "places": {
+    "title": "360° spots ({n})",
+    "more": "Show {n} more",
+    "less": "Show less",
+    "credit": "Community 360° photos from Mapillary (CC BY-SA 4.0); heritage names from Wikidata (CC0).",
+    "k": {
+      "cap": "Capital",
+      "city": "City",
+      "whs": "UNESCO World Heritage"
+    },
+    "count": "{n} 360° spots",
+    "none": "No community 360° photos near this country's major cities yet.",
+    "help": "Open Mapillary map / contribute photos"
   }
 }
