@@ -12,7 +12,7 @@
 .thpg .set-pop :is(button[aria-checked="true"], button.on) { background: color-mix(in srgb, var(--accent) 18%, var(--panel)); color: var(--ink); font-weight: 900; border-color: var(--accent); outline: 1px solid var(--accent); box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 50%, transparent); }
 /* menu ☰: dòng cao 52px, nhãn đậm */
 .thpg .top .ng-links.open :is(a, button.ng-mi) { min-height: 52px; border-radius: 14px; font-weight: 700; }
-.thpg .top .ng-links.open :is(a, button.ng-mi):hover { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.thpg .top .ng-links.open :is(a, button.ng-mi):hover { color: var(--accent); }
 /* công tắc "Chế độ tập trung": gạt neon + mô tả một dòng (JS th-settings.js đổi chữ) */
 .thpg :is(.ng-links.open, .ng-xpop.open) .ng-mi-focus { display: flex; align-items: center; gap: 12px; }
 .thpg .ng-mi-focus .ng-fm-l small { font-size: 12.5px; font-weight: 600; color: var(--muted); }

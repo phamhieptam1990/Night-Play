@@ -1,0 +1,57 @@
+/* Chân trang chung Night Play (HTML sinh bởi scripts/build-footer.js từ nav-data.json). Màu theo html[data-theme]; không gạch chân. */
+.np-ft { --ft-bg: #0a0c18; --ft-ink: #f2f3fb; --ft-mut: #b4bad4; --ft-line: rgba(255, 255, 255, .14); --ft-hover: rgba(255, 255, 255, .09); --ft-ring: #62dcff; --ft-acc: #ffc65c;
+  background: var(--ft-bg); color: var(--ft-ink); border-top: .5px solid var(--ft-line); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif; font-size: .9375rem; line-height: 1.5; }
+html[data-theme="light"] .np-ft { --ft-bg: #eceaf5; --ft-ink: #15172b; --ft-mut: #474c60; --ft-line: rgba(21, 23, 43, .16); --ft-hover: rgba(21, 23, 43, .07); --ft-ring: #0a6c9a; --ft-acc: #7a4200; }
+.np-ft, .np-ft * { box-sizing: border-box; }
+.np-ft a { color: var(--ft-mut); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.np-ft :focus-visible { outline: 3px solid var(--ft-ring); outline-offset: 2px; border-radius: 10px; }
+.np-ft-in, .np-ft-in2 { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 18px; }
+.np-ft-in { padding-top: 56px; padding-bottom: 36px; display: grid; gap: 36px 48px; grid-template-columns: minmax(0, 1fr); }
+.np-ft a.np-ft-logo, .np-ft a.np-ft-lang, .np-ft .np-ft-th { color: var(--ft-ink); }
+.np-ft-logo { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 1.2rem; font-weight: 800; letter-spacing: -.01em; }
+.np-ft-logo img { border-radius: 9px; }
+.np-ft-tag { margin: 8px 0 0; max-width: 32ch; color: var(--ft-mut); }
+.np-ft-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+.np-ft-lang, .np-ft-th { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid var(--ft-line); background: transparent; font: 600 .9rem/1.2 inherit; cursor: pointer; transition: background-color .2s, border-color .2s, translate .2s cubic-bezier(.2, .7, .2, 1); }
+.np-ft-thk { position: relative; width: 34px; height: 20px; border-radius: 10px; background: var(--ft-line); transition: background-color .2s; }
+.np-ft-thk::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--ft-ink); transition: translate .2s cubic-bezier(.32, .72, 0, 1); }
+.np-ft-th[aria-checked="true"] .np-ft-thk { background: var(--ft-acc); } .np-ft-th[aria-checked="true"] .np-ft-thk::after { translate: 14px 0; background: var(--ft-bg); }
+.np-ft-cols { display: grid; gap: 28px 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.np-ft-h { margin: 0 0 8px; font-size: .74rem; font-weight: 700; letter-spacing: .14em; }
+.np-ft-tg { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 32px; padding: 0; border: 0; background: transparent; color: var(--ft-mut); font: inherit; letter-spacing: inherit; text-align: left; cursor: default; }
+.np-ft-tg svg { display: none; width: 18px; height: 18px; transition: transform .22s cubic-bezier(.2, .7, .2, 1); }
+.np-ft-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.np-ft-col li a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 10px; margin-left: -10px; border-radius: 10px; overflow-wrap: anywhere; transition: color .2s, background-color .2s, translate .2s cubic-bezier(.2, .7, .2, 1); }
+.np-ft-base { border-top: .5px solid var(--ft-line); }
+.np-ft-in2 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; padding-top: 14px; padding-bottom: 18px; font-size: .84rem; color: var(--ft-mut); }
+.np-ft-copy { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; }
+.np-ft-pv { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
+.np-ft-copy a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; border-radius: 10px; color: var(--ft-ink); font-weight: 600; }
+.np-ft .op { margin: 0; font-size: .8rem; flex-basis: 100%; }
+.np-ft-bct { display: inline-block; min-height: 44px; }
+@media (hover: hover) and (pointer: fine) {
+  .np-ft-col li a:hover, .np-ft-copy a:hover { color: var(--ft-acc); translate: 3px 0; }
+  .np-ft a.np-ft-lang:hover, .np-ft .np-ft-th:hover { color: var(--ft-acc); border-color: var(--ft-acc); translate: 0 -2px; }
+}
+.np-ft-col li a:focus-visible { color: var(--ft-acc); }
+@media (hover: none), (pointer: coarse) { .np-ft-col li a:active, .np-ft-lang:active, .np-ft-th:active { color: var(--ft-acc); } .np-ft-col li a { min-height: 44px; } }
+@media (min-width: 601px) { .np-ft-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .np-ft-in { grid-template-columns: minmax(220px, 1fr) minmax(0, 3.4fr); } .np-ft-cols { grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(max-content, 1.3fr); gap: 28px 24px; } }
+/* điện thoại: cột thành danh sách gập/mở; chừa chỗ cho thanh đáy của menu chung */
+@media (max-width: 600px) {
+  .np-ft-in { padding-top: 36px; padding-bottom: 8px; gap: 24px; }
+  .np-ft-cols { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .np-ft-col { border-top: .5px solid var(--ft-line); }
+  .np-ft-h { margin: 0; }
+  .np-ft-js .np-ft-tg { min-height: 52px; cursor: pointer; color: var(--ft-ink); } .np-ft-js .np-ft-tg svg { display: block; }
+  .np-ft-js .np-ft-tg[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .np-ft-js .np-ft-col.np-shut ul { display: none; }
+  .np-ft-col ul { padding-bottom: 8px; }
+  .np-ft-in2 { padding-bottom: calc(18px + var(--np-stack, 0px) + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 899px) { .np-ft-in2 { padding-bottom: calc(18px + var(--np-stack, 0px) + env(safe-area-inset-bottom, 0px)); } }
+@media (prefers-reduced-motion: reduce) { .np-ft a, .np-ft button, .np-ft-tg svg, .np-ft-thk, .np-ft-thk::after { transition: none; } .np-ft-col li a:hover, .np-ft-lang:hover, .np-ft-th:hover { translate: none; } }
+/* email: nhãn trên, địa chỉ dưới một dòng; không ngắt giữa chữ (chỉ ngắt khi cả email không vừa cột) */
+.np-ft-col li a.np-ft-mailink { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; padding-top: 6px; padding-bottom: 6px; min-height: 44px; }
+.np-ft-lbl { font-size: .78rem; line-height: 1.3; opacity: .9; }
+.np-ft-mail { font-size: .95rem; line-height: 1.35; overflow-wrap: normal; word-break: normal; white-space: nowrap; }

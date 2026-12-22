@@ -48,36 +48,52 @@ const P = {
   },
 };
 const li = (a) => a.map((x) => `<li>${x}</li>`).join("");
-const STY = [["pop", "🎈", "door pop"], ["night", "🌙", "door night"], ["sch", "📚", "door sch"], ["scn", "🌏", "door scn"]];
+const slug = (u) => u.replace(/\W+/g, "");
+const ST = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "../../landing/lp/home-stats.json"), "utf8"));
+/* ảnh chụp thật mỗi sản phẩm: [src, rộng, cao, alt vi, alt en, ảnh dọc?] */
+const IMG = [["/lp/img/articles/popplay.webp", 1200, 750, "Màn hình chọn game của Pop Play", "Pop Play game picker screen"],
+  ["/lp/img/worlds/game.webp", 800, 1040, "Màn hình chọn game Night Play", "Night Play game picker screen", 1],
+  ["/lp/img/worlds/hocvui.webp", 1000, 750, "Màn hình Học Vui", "Học Vui screen"],
+  ["/lp/img/worlds/ngoaingu.webp", 1000, 750, "Màn hình Học Vui Ngoại Ngữ", "Language Learning screen"]];
+const MORE = {
+  vi: ["Hai thế giới khác của Play Hub", [["/vu-tru/", "/lp/img/worlds/vutru.webp", 1000, 750, "Trái Đất trong Khám Phá Vũ Trụ", "Miễn phí · 3D", "Khám Phá Vũ Trụ", `Bay giữa Hệ Mặt Trời, xoay địa cầu tới ${ST.countries} quốc gia và vùng lãnh thổ.`],
+    ["/tinhoc/", "/lp/img/worlds/tinhoc.webp", 840, 1120, "Màn hình Tin học", "Miễn phí · Lớp 3–12", "Tin học", "Bài học tương tác, mở dần theo từng lớp."]]],
+  en: ["Two more worlds on Play Hub", [["/vu-tru/", "/lp/img/worlds/vutru.webp", 1000, 750, "Earth in Explore the Universe", "Free · 3D", "Explore the Universe", `Fly through the Solar System, spin a globe of ${ST.countries} countries and territories.`],
+    ["/tinhoc/", "/lp/img/worlds/tinhoc.webp", 840, 1120, "Computer Science screen", "Free · Grades 3–12", "Computer Science", "Interactive lessons, unlocked grade by grade (in Vietnamese)."]]] };
 function build(c) {
-  const alt = [["vi", "/san-pham/"], ["en", "/en/products/"], ["x-default", "/san-pham/"]];
-  const body = `<section class="sc-hero"><div class="wrap">
-<p class="sc-crumb"><a href="${c.lang === "vi" ? "/" : "/en/"}">${c.home}</a> › ${c.h1}</p>
-<span class="sc-tag">${c.lang === "vi" ? "SẢN PHẨM" : "PRODUCTS"}</span>
-<h1>${c.h1}</h1>
+  const vi = c.lang === "vi", alt = [["vi", "/san-pham/"], ["en", "/en/products/"], ["x-default", "/san-pham/"]];
+  const em = vi ? "sản phẩm nào" : "products";
+  const h1 = c.h1.replace(em, `<em>${em}</em>`), more = MORE[c.lang];
+  const body = `<header class="ph"><div class="wrap">
+<p class="crumb"><a href="${vi ? "/" : "/en/"}">${c.home}</a><span aria-hidden="true">›</span>${c.h1}</p>
+<p class="kick">${vi ? "Sản phẩm" : "Products"}</p>
+<h1>${h1}</h1>
 <p class="lead">${c.lead}</p>
-<div class="cta"><a class="btn big" href="${c.ctaH}">${c.cta}</a></div>
-</div></section>
-<div class="sc-body"><div class="wrap">
-<div class="sc-tiles">${c.prods.map((p, i) => `<a class="${STY[i][2]}" href="#${p[1].replace(/\W+/g, "")}"><span class="di" aria-hidden="true">${STY[i][1]}</span><span class="dt"><b>${p[0]}</b><small>${p[2]}</small></span></a>`).join("")}</div>
-${c.prods.map((p, i) => `<section class="sc-prod ${STY[i][0]}" id="${p[1].replace(/\W+/g, "")}">
-<div class="ph"><span class="di" aria-hidden="true">${STY[i][1]}</span><h2>${p[0]}: ${p[2]}</h2></div>
+<div class="cta"><a class="btn pri" href="${c.ctaH}">${c.cta}</a></div>
+</div></header>
+<div class="wrap pgbody">
+<nav class="tags2" aria-label="${vi ? "Sản phẩm" : "Products"}">${c.prods.map((p) => `<a href="#${slug(p[1])}">${p[0]}</a>`).join("")}</nav>
+${c.prods.map((p, i) => { const m = IMG[i]; return `<section class="prow${i % 2 ? " flip" : ""} rv" id="${slug(p[1])}">
+<div class="copy"><h2>${p[0]}: ${p[2]}</h2>
 <p class="who"><b>${c.labels.who}:</b> ${p[3]}.</p>
-<h3>${c.labels.has}</h3><ul>${li(p[4])}</ul>
-<span class="sc-price"><b>${c.labels.price}:</b> ${p[5]}</span><br>
-<a class="btn" href="${p[1]}">${p[0]} →</a></section>`).join("\n")}
-<h2>${c.plansH}</h2>
-<div class="sc-plans">${c.plans.map((r) => `<div class="sc-plan"><b>${r[0]}</b><span class="pp">${r[1]}</span><span>${r[2]}</span></div>`).join("")}</div>
-<p class="sc-note">${c.plansNote}</p>
-<h2>${c.faqH}</h2>
+<h3>${c.labels.has}</h3><ul class="pts">${li(p[4])}</ul>
+<span class="price"><b>${c.labels.price}:</b> ${p[5]}</span><br>
+<a class="btn pri" href="${p[1]}">${p[0]}</a></div>
+<div class="pic${m[5] ? " tall" : ""}"><img src="${m[0]}" width="${m[1]}" height="${m[2]}" alt="${vi ? m[3] : m[4]}" loading="lazy" decoding="async"></div></section>`; }).join("\n")}
+<h2 class="sp-h2 rv">${more[0]}</h2>
+<div class="cards">${more[1].map((w, n) => `<a class="world rv" style="--i:${n}" href="${w[0]}"><img src="${w[1]}" width="${w[2]}" height="${w[3]}" alt="${w[4]}" loading="lazy" decoding="async"><span class="tag">${w[5]}</span><h3>${w[6]}</h3><p>${w[7]}</p></a>`).join("")}</div>
+<h2 class="sp-h2 rv">${c.plansH}</h2>
+<div class="plans2">${c.plans.map((r, n) => `<div class="plan rv" style="--i:${n}"><b>${r[0]}</b><span class="pp">${r[1]}</span><span>${r[2]}</span></div>`).join("")}</div>
+<p class="pnote">${c.plansNote}</p>
+<h2 class="sp-h2 rv">${c.faqH}</h2>
 <div class="faq">${c.faq.map((q) => `<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("\n")}</div>
-${c.more ? `<div class="sc-cta"><p>${c.moreT}</p><a class="btn big" href="${c.moreH}">${c.more}</a></div>` : ""}
-</div></div>`;
+${c.more ? `<div class="endcta rv"><p class="eh">${c.moreT}</p><div class="cta-row"><a class="btn pri" href="${c.moreH}">${c.more}</a></div></div>` : ""}
+</div>`;
   const url = SITE + c.path;
   const graph = [org, site,
     { "@type": "WebPage", "@id": url + "#page", url, name: c.t, description: c.d, inLanguage: c.lang, isPartOf: { "@id": SITE + "/#site" }, about: { "@id": SITE + "/#org" } },
     { "@type": "ItemList", name: c.h1, itemListElement: c.prods.map((p, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "WebApplication", name: p[0], description: p[2], url: SITE + p[1], applicationCategory: i < 2 ? "GameApplication" : "EducationalApplication", operatingSystem: "Web", inLanguage: c.lang, offers: { "@type": "Offer", price: "0", priceCurrency: "VND" } } })) },
     crumbs([[c.home, c.lang === "vi" ? "/" : "/en/"], [c.h1, c.path]]), faq(c.faq)];
-  return page({ langHref: c.lang === "vi" ? "/en/products/" : "/san-pham/", lang: c.lang, path: c.path, title: c.t, desc: c.d, alt, body, graph });
+  return page({ langHref: c.lang === "vi" ? "/en/products/" : "/san-pham/", lang: c.lang, path: c.path, title: c.t, desc: c.d, alt, body, graph, css: ["/lp/page-article.css", "/lp/page-cards.css"], cls: "prod-pg" });
 }
 module.exports = { vi: build(P.vi), en: build(P.en), paths: { vi: P.vi.path, en: P.en.path } };

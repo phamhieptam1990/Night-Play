@@ -1,25 +1,22 @@
-/* Khung HTML chung cho trang nội dung SEO (giới thiệu sản phẩm, bài viết): đầu trang, chân trang, thẻ meta, JSON-LD. */
+/* Khung HTML chung cho trang nội dung SEO (giới thiệu sản phẩm, bài viết, góp ý): menu chung np-nav, chân trang np-footer (lấy từ trang chủ), thẻ meta, JSON-LD.
+   Ngôn ngữ thiết kế = trang chủ (home-base.css, home-hover.css); CSS riêng: lp/page-*.css. */
 "use strict";
+const fs = require("fs"), path = require("path");
 const SITE = "https://nightplay.vn";
+const LANDING = path.join(__dirname, "../../landing");
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-const NAV = {
-  vi: [["/play/", "Game"], ["/hoc/", "Học Vui"], ["/ngoaingu/", "Ngoại Ngữ"], ["/san-pham/", "Sản phẩm"], ["/bai-viet/", "Bài viết"]],
-  en: [["/play/", "Games"], ["/en/hoc/", "Học Vui"], ["/en/ngoaingu/", "Languages"], ["/en/products/", "Products"]],
-};
-const FOOT = {
-  vi: [["/popplay/", "Pop Play"], ["/cozyplay/", "Night Play"], ["/hoc/", "Học Vui"], ["/ngoaingu/", "Ngoại Ngữ"], ["/san-pham/", "Giới thiệu sản phẩm"], ["/bai-viet/", "Bài viết"], ["/subscribe.html", "Night Pass"], ["/privacy.html", "Chính sách bảo mật"], ["/terms.html", "Điều khoản sử dụng"], ["mailto:support@nightplay.vn", "Liên hệ: support@nightplay.vn"]],
-  en: [["/popplay/", "Pop Play"], ["/cozyplay/", "Night Play"], ["/en/hoc/", "Học Vui"], ["/en/ngoaingu/", "Languages"], ["/en/products/", "Products"], ["/subscribe.html", "Night Pass"], ["/privacy.html", "Privacy"], ["/terms.html", "Terms"], ["mailto:support@nightplay.vn", "support@nightplay.vn"]],
-};
+/* chân trang: cùng khối do scripts/build-footer.js sinh trong trang chủ (vi: index.html, en: en/index.html) */
+const footerOf = (lang) => { const s = fs.readFileSync(path.join(LANDING, lang === "en" ? "en/index.html" : "index.html"), "utf8"); const m = s.match(/<!--np-footer:start-->[\s\S]*?<!--np-footer:end-->/); return m ? m[0] : ""; };
+const CSS = ["/shared/fonts.css", "/shared-nav/np-nav.css", "/lp/home-base.css", "/lp/home-worlds.css", "/lp/home-sections.css", "/lp/home-hover.css", "/shared-nav/np-footer.css"];
 function page(o) {
   const lang = o.lang || "vi", url = SITE + o.path, img = SITE + (o.img || "/lp/img/og.png");
   const alt = o.alt ? o.alt.map((a) => `<link rel="alternate" hreflang="${a[0]}" href="${SITE + a[1]}">`).join("\n") : "";
-  const links = NAV[lang].map((l) => `<a href="${l[0]}">${l[1]}</a>`).join("");
-  const foot = FOOT[lang].map((l) => `<a href="${l[0]}">${l[1]}</a>`).join("");
+  const css = CSS.concat(o.css || []).map((h) => `<link rel="stylesheet" href="${h}">`).join("\n");
   return `<!doctype html>
 <html lang="${lang}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(o.title)}</title>
 <meta name="description" content="${esc(o.desc)}">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -44,41 +41,28 @@ ${alt}
 <link rel="icon" type="image/png" href="/lp/img/favicon-192.png" sizes="192x192">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/shared/favicon.svg">
 <script>
+/* giao diện sáng/tối + cỡ chữ (khoá ng-rp-fs) + lớp js-reveal (hiện dần) chỉ khi được phép */
 try{var t=localStorage.getItem("theme")}catch(e){}
-document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+var R=document.documentElement;R.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+try{var f=parseInt(localStorage.getItem("ng-rp-fs"),10),S=[.92,1,1.15,1.3,1.5];if(f>=0&&f<S.length){R.style.setProperty("--ng-fs",S[f]);R.dataset.ngFs=f}
+if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches)R.classList.add("js-reveal")}catch(e){}
 </script>
-<link rel="stylesheet" href="/shared/fonts.css">
-<link rel="stylesheet" href="/shared/theme.css">
-<link rel="stylesheet" href="/lp/landing.css">
-<link rel="stylesheet" href="/lp/doors.css">
-<link rel="stylesheet" href="/lp/seo-content.css">
+<link rel="preload" href="/shared/fonts/inter-var-latin-vi.woff2" as="font" type="font/woff2" crossorigin>
+${css}
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": o.graph })}</script>
 </head>
-<body data-lang="${lang}">
+<body class="pg ${o.cls || ""}" data-lang="${lang}">
 <a class="skip" href="#main">${lang === "vi" ? "Bỏ qua tới nội dung" : "Skip to content"}</a>
-<header class="top">
- <div class="wrap bar">
-  <a class="brand" href="${lang === "vi" ? "/" : "/en/"}" aria-label="Play Hub"><img src="/lp/img/logo.svg" width="34" height="34" alt=""><span>Play Hub</span></a>
-  <nav class="links" aria-label="${lang === "vi" ? "Chính" : "Main"}">${links}</nav>
-  <div class="tools">
-   <a class="lang" href="${o.langHref || (lang === "vi" ? "/en/" : "/")}" hreflang="${lang === "vi" ? "en" : "vi"}" lang="${lang === "vi" ? "en" : "vi"}" aria-label="${lang === "vi" ? "English" : "Tiếng Việt"}">${lang === "vi" ? "EN" : "VI"}</a>
-   <button class="ico" id="themeBtn" type="button" aria-label="${lang === "vi" ? "Đổi giao diện sáng/tối" : "Switch light/dark theme"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
-   <a class="btn sm" href="/play/">${lang === "vi" ? "Chơi ngay" : "Play now"}</a>
-  </div>
- </div>
- <nav class="sc-strip" aria-label="${lang === "vi" ? "Mục chính" : "Sections"}">${links}</nav>
-</header>
 <main id="main">
 ${o.body}
 </main>
-<footer class="foot">
- <div class="wrap">
-  <nav class="flinks" aria-label="${lang === "vi" ? "Chân trang" : "Footer"}">${foot}</nav>
-  <p class="copy">&copy; 2026 Play Hub · nightplay.vn</p>
- </div>
-</footer>
+${footerOf(lang)}
+<script src="/shared/site.js" defer></script>
 <script src="/lp/seo-content.js" defer></script>
+<script src="/lp/home-hover.js" defer></script>
 <script src="/shared/track.js" defer></script>
+<script src="/shared-nav/np-footer.js" defer></script>
+<script type="module" src="/shared-nav/np-nav.js" data-active=""></script>
 </body>
 </html>
 `;

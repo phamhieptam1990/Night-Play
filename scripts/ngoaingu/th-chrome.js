@@ -30,7 +30,7 @@ function classPicker(o) {
 function header(o) {
   return `<header class="top th-top">
  <div class="wrap bar">
-  <a class="brand th-brand" href="${HOME}" aria-label="Tin học · Học Vui"><img src="/ngoaingu/assets/rp/cyber-fox-head.svg" width="38" height="38" alt=""><span class="th-bn"><b>Tin học</b><small>Học Vui</small></span></a>
+  <a class="brand th-brand" href="/" aria-label="Về trang chủ Night Play (Tin học · Học Vui)"><img src="/ngoaingu/assets/rp/cyber-fox-head.svg" width="38" height="38" alt=""><span class="th-bn"><b>Tin học</b><small>Học Vui</small></span></a>
   <nav class="links ng-links" aria-label="Điều hướng Tin học"><a href="/hoc/">Học Vui</a><a href="/ngoaingu/">Ngoại Ngữ</a><a href="${HOME}"${o.cls ? "" : ' aria-current="page" class="cur"'}>Chọn lớp</a></nav>
   <div class="tools">
    ${classPicker(o)}
@@ -47,7 +47,7 @@ function footer(o) {
      .flinks/.copy/.bct-foot giữ nguyên tên cho m-me.js (sheet mobile). */
   return `<footer class="foot th-foot">
  <div class="wrap th-frow">
-  <div class="th-fl"><a class="brand th-brand" href="${HOME}" aria-label="Tin học · Học Vui"><img src="/ngoaingu/assets/rp/cyber-fox-head.svg" width="34" height="34" alt=""><span class="th-bn"><b>Tin học</b><small>Học Vui</small></span></a>
+  <div class="th-fl"><a class="brand th-brand" href="/" aria-label="Về trang chủ Night Play (Tin học · Học Vui)"><img src="/ngoaingu/assets/rp/cyber-fox-head.svg" width="34" height="34" alt=""><span class="th-bn"><b>Tin học</b><small>Học Vui</small></span></a>
    <p class="copy">&copy; <span id="yr">2026</span> Học Vui · Tin học lớp 3 đến 12</p></div>
   <p class="bct-foot"><a href="https://online.gov.vn/nen-tang/b8cbe783-cdb4-45c1-ab08-80acf4fb7079" target="_blank" rel="noopener" title="Đã thông báo Bộ Công Thương"><img src="https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaThongBao.png" alt="Đã thông báo Bộ Công Thương" width="97" height="36" loading="lazy"></a></p>
   <details class="th-fmenu"><summary aria-label="Liên kết và thông tin">${ic("dots")}</summary>

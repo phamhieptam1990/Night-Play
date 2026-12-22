@@ -1,0 +1,7 @@
+/* Trang Góp ý: hộp góp ý nhúng nằm trong thẻ kính, màu theo token trang chủ (shared/feedback.css giữ chức năng). */
+.fm { max-width: 680px; padding-top: 32px; padding-bottom: 40px; }
+.fm-card { padding: 18px; border-radius: 26px; }
+.fm-foot { margin-top: 16px; text-align: center; font-size: .9375rem; color: var(--h-mut); }
+@media (min-width: 700px) { .fm-card { padding: 26px; } }
+.fm .np-fb-chips button { min-height: 44px; }
+.fm .np-fb-pill textarea { min-height: 72px; }

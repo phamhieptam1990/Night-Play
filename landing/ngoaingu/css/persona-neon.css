@@ -47,8 +47,11 @@ html[data-theme="dark"]:root:root {
   --chrome: color-mix(in srgb, color-mix(in srgb, var(--nk) 88%, var(--nx)) 38%, #090a14);   /* thanh trên / sheet (có blur thật) */
   --dk-gold: var(--nx);
   --dk-warm: var(--nx);
-  --dk-cta: color-mix(in srgb, var(--nx) 55%, #000);
+  --dk-cta: var(--accent);   /* nền chọn/active = neon SÁNG đầy (không pha đen ⇒ hết teal xỉn); chữ tối --on-accent (≥10:1) */
+  --dk-on-cta: var(--on-accent);
 }
+/* thắng persona-theme.css:23 (:not(#np) đặt --dk-cta pha đen) */
+html[data-theme="dark"]:root:root:not(#np):not(#np) { --dk-cta: var(--accent); --dk-on-cta: var(--on-accent); }
 /* ---- SÁNG (§7): cả màn ánh màu linh vật tới tận đáy; thẻ kính phủ màu + bóng màu ---- */
 html:root:not([data-theme="dark"]) {
   --glass: color-mix(in srgb, #fff 58%, transparent);

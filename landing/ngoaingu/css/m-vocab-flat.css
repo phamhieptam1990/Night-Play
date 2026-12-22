@@ -33,7 +33,7 @@
 /* Tối: --accent sáng (tím nhạt) nên nút/tab đặc dùng --dk-cta chữ trắng như dark.css */
 @media (max-width: 600px) {
   html[data-theme="dark"]:root:root:root .m-fs .vs-view :is(.vt-tab.on, .vt-segb.on), html[data-theme="dark"]:root:root:root body.vp .vs-chip.on {
-    background: var(--dk-cta); color: #fff;
+    background: var(--dk-cta); color: var(--dk-on-cta, #fff);
   }
 }
 /* Ngữ pháp: câu ví dụ bấm nghe đủ vùng chạm 40px */

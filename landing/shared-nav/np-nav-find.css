@@ -1,0 +1,51 @@
+/* Khung tìm kiếm (command-palette) của menu chung. Token --np-* và nhóm màu --g* (np-nav.css). */
+.np-ov-search { align-items: flex-start; }
+.np-find { --np-vh: 100dvh; display: flex; flex-direction: column; overflow: hidden; width: min(660px, calc(100% - 24px)); margin: max(10vh, 16px) auto 0; max-height: calc(var(--np-vh) - max(10vh, 16px) - 16px); border-radius: 20px; background: var(--np-bg);
+  -webkit-backdrop-filter: blur(28px) saturate(180%); backdrop-filter: blur(28px) saturate(180%); border: .5px solid var(--np-glass-b); box-shadow: var(--np-shadow), 0 30px 80px rgba(0, 0, 0, .35);
+  opacity: 0; transform: scale(.98) translateY(-6px); transition: opacity .18s ease, transform .18s cubic-bezier(.2, .7, .2, 1); }
+.np-ov.np-show .np-find { opacity: 1; transform: none; }
+.np-find .np-grab { display: none; }
+.np-fh { display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 18px; border-bottom: .5px solid var(--np-line); }
+.np-fi { display: inline-grid; place-items: center; color: var(--np-ink); flex: none; } .np-fi svg { width: 22px; height: 22px; stroke-width: 2; }
+.np-find .np-in { flex: 1; min-width: 0; min-height: 48px; border: 0; outline: 0; background: transparent; color: var(--np-ink); font: inherit; font-size: 1.2rem; font-weight: 520; -webkit-appearance: none; appearance: none; }
+.np-find .np-in::-webkit-search-cancel-button { display: none; }
+.np-fc { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: var(--np-mut); background: var(--np-hover); flex: none; } .np-fc[hidden] { display: none; }
+.np-fc svg { width: 16px; height: 16px; stroke-width: 2.2; } .np-fc:hover { color: var(--np-ink); }
+.np-esc { display: inline-flex; align-items: center; height: 28px; padding: 0 9px; border-radius: 8px; border: .5px solid var(--np-glass-b); background: var(--np-hover); color: var(--np-mut); font: 650 .72rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; flex: none; }
+.np-esc:hover { color: var(--np-ink); }
+.np-fx { display: none; }
+.np-find .np-res { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 4px 10px 12px; }
+.np-find .np-gh { display: flex; align-items: center; justify-content: space-between; padding: 14px 10px 6px; font-size: .72rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; color: var(--np-mut); }
+.np-gc { min-height: 28px; padding: 0 10px; border-radius: 14px; font: inherit; font-size: .74rem; font-weight: 650; letter-spacing: .04em; color: var(--np-acc); } .np-gc:hover { color: var(--np-ink); }
+.np-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 6px; }
+.np-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 6px; border-radius: 20px; font: inherit; font-size: .94rem; font-weight: 600; color: var(--np-ink); background: var(--np-glass); border: .5px solid var(--np-glass-b); transition: background-color .2s, translate .2s cubic-bezier(.2, .7, .2, 1); }
+.np-ci { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--g-t, var(--np-hover)); color: var(--g, var(--np-mut)); font-weight: 750; font-size: .85rem; line-height: 1; }
+.np-ci svg { width: 16px; height: 16px; stroke-width: 2.1; }
+.np-chip:hover, .np-chip:focus-visible { color: var(--g, var(--np-acc)); translate: 0 -1px; }
+.np-fr { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto 22px; align-items: center; gap: 12px; min-height: 52px; padding: 6px 12px 6px 8px; border-radius: 14px; color: var(--np-ink); }
+.np-fic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--g-t, var(--np-hover)); color: var(--g, var(--np-mut)); border: .5px solid color-mix(in srgb, var(--g, var(--np-mut)) 24%, transparent); font-weight: 750; }
+.np-fic svg { width: 20px; height: 20px; stroke-width: 2; }
+.np-fr .np-rt { font-size: 1.02rem; font-weight: 650; }
+.np-hl { background: none; color: var(--g, var(--np-acc)); font-weight: 850; text-decoration: none; }
+.np-ftag { padding: 2px 9px; border-radius: 10px; font-size: .72rem; font-weight: 700; color: var(--g, var(--np-mut)); background: var(--g-t, var(--np-hover)); }
+.np-ent { display: inline-grid; place-items: center; color: var(--g, var(--np-acc)); opacity: 0; } .np-ent svg { width: 18px; height: 18px; stroke-width: 2.1; }
+.np-fr.np-sel { background: var(--np-hover); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--g, var(--np-mut)) 32%, transparent); } .np-fr.np-sel .np-ent { opacity: 1; }
+.np-none2 { display: grid; justify-items: center; gap: 6px; padding: 26px 16px 8px; text-align: center; color: var(--np-mut); }
+.np-none2 b { color: var(--np-ink); font-size: 1.05rem; overflow-wrap: anywhere; }
+.np-nic { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 16px; background: var(--np-hover); } .np-nic svg { width: 24px; height: 24px; }
+.np-ff { display: none; }
+@media (hover: hover) and (pointer: fine) and (min-width: 600px) {
+  .np-ff { display: flex; gap: 18px; padding: 10px 18px; border-top: .5px solid var(--np-line); font-size: .78rem; color: var(--np-mut); }
+  .np-ff span { display: inline-flex; align-items: center; gap: 5px; }
+  .np-ff kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 6px; border: .5px solid var(--np-glass-b); background: var(--np-hover); font: 650 .7rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .np-fr:hover { color: var(--np-acc); }
+}
+@media (max-width: 600px), (pointer: coarse) { .np-esc { display: none; } .np-fx { display: inline-grid; } .np-fc { width: 36px; height: 36px; } .np-ent { display: none; } .np-fr { grid-template-columns: 40px minmax(0, 1fr) auto; min-height: 56px; } .np-chip { min-height: 44px; } .np-gc { min-height: 44px; } }
+@media (max-width: 600px) {
+  .np-ov-search { align-items: flex-start; }
+  .np-find { width: calc(100% - 16px); margin-top: 8px; max-height: calc(var(--np-vh) - 16px); border-radius: 22px; }
+  .np-find .np-grab { display: block; flex: none; }
+  .np-fh { padding: 4px 4px 4px 14px; }
+  .np-find .np-in { font-size: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .np-find, .np-chip { transition: none; transform: none; } }

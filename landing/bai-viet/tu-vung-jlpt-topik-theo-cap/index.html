@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Từ vựng JLPT N5–N1 và TOPIK 1–6 theo cấp: cách học bằng bộ từ của Học Vui | Play Hub</title>
 <meta name="description" content="Bộ từ vựng JLPT N5–N1 (4.500 từ) và TOPIK 1–6 (5.601 từ) trên Học Vui Ngoại Ngữ: chia theo cấp, có furigana, romaji, ví dụ và nghĩa tiếng Việt. Cách dùng để học hiệu quả.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -27,65 +27,80 @@
 <link rel="icon" type="image/png" href="/lp/img/favicon-192.png" sizes="192x192">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/shared/favicon.svg">
 <script>
+/* giao diện sáng/tối + cỡ chữ (khoá ng-rp-fs) + lớp js-reveal (hiện dần) chỉ khi được phép */
 try{var t=localStorage.getItem("theme")}catch(e){}
-document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+var R=document.documentElement;R.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+try{var f=parseInt(localStorage.getItem("ng-rp-fs"),10),S=[.92,1,1.15,1.3,1.5];if(f>=0&&f<S.length){R.style.setProperty("--ng-fs",S[f]);R.dataset.ngFs=f}
+if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches)R.classList.add("js-reveal")}catch(e){}
 </script>
+<link rel="preload" href="/shared/fonts/inter-var-latin-vi.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/shared/fonts.css">
-<link rel="stylesheet" href="/shared/theme.css">
-<link rel="stylesheet" href="/lp/landing.css">
-<link rel="stylesheet" href="/lp/doors.css">
-<link rel="stylesheet" href="/lp/seo-content.css">
+<link rel="stylesheet" href="/shared-nav/np-nav.css">
+<link rel="stylesheet" href="/lp/home-base.css">
+<link rel="stylesheet" href="/lp/home-worlds.css">
+<link rel="stylesheet" href="/lp/home-sections.css">
+<link rel="stylesheet" href="/lp/home-hover.css">
+<link rel="stylesheet" href="/shared-nav/np-footer.css">
+<link rel="stylesheet" href="/lp/page-article.css">
+<link rel="stylesheet" href="/lp/page-cards.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","EducationalOrganization"],"@id":"https://nightplay.vn/#org","name":"Play Hub","alternateName":"Nightplay","description":"Play Hub (nightplay.vn) là nền tảng học và chơi trực tuyến chạy ngay trên trình duyệt: game ngắn không quảng cáo, Học Vui cho học sinh lớp 1–5, và Học Vui Ngoại Ngữ giúp luyện tiếng Anh, Nhật, Hàn bằng tra từ vựng, luyện nghe, nghe người thật phát âm và nói với giáo viên AI. Dùng thử miễn phí, không cần tài khoản.","url":"https://nightplay.vn/","logo":"https://nightplay.vn/lp/img/logo.svg","email":"support@nightplay.vn"},{"@type":"WebSite","@id":"https://nightplay.vn/#site","url":"https://nightplay.vn/","name":"Play Hub","alternateName":["Nightplay","nightplay.vn"],"publisher":{"@id":"https://nightplay.vn/#org"}},{"@type":"Article","@id":"https://nightplay.vn/bai-viet/tu-vung-jlpt-topik-theo-cap/#article","headline":"Từ vựng JLPT N5–N1 và TOPIK 1–6 theo cấp: cách học bằng bộ từ của Học Vui","description":"Bộ từ vựng JLPT N5–N1 (4.500 từ) và TOPIK 1–6 (5.601 từ) trên Học Vui Ngoại Ngữ: chia theo cấp, có furigana, romaji, ví dụ và nghĩa tiếng Việt. Cách dùng để học hiệu quả.","datePublished":"2026-12-09","dateModified":"2026-12-09","inLanguage":"vi","mainEntityOfPage":"https://nightplay.vn/bai-viet/tu-vung-jlpt-topik-theo-cap/","image":"https://nightplay.vn/lp/img/og.png","author":{"@id":"https://nightplay.vn/#org"},"publisher":{"@id":"https://nightplay.vn/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://nightplay.vn/"},{"@type":"ListItem","position":2,"name":"Bài viết","item":"https://nightplay.vn/bai-viet/"},{"@type":"ListItem","position":3,"name":"Từ vựng JLPT N5–N1 và TOPIK 1–6 theo cấp: cách học bằng bộ từ của Học Vui","item":"https://nightplay.vn/bai-viet/tu-vung-jlpt-topik-theo-cap/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Bộ từ JLPT có đủ để thi N1 không?","acceptedAnswer":{"@type":"Answer","text":"Đây là bộ từ vựng ôn tập 4.500 từ chia theo cấp, hữu ích để làm nền; để thi chính thức bạn nên kết hợp thêm đề thi thử và ngữ pháp."}},{"@type":"Question","name":"Dùng có mất phí không?","acceptedAnswer":{"@type":"Answer","text":"Trang từ vựng theo cấp mở dùng thử, không cần tài khoản."}},{"@type":"Question","name":"Dùng trên điện thoại được không?","acceptedAnswer":{"@type":"Answer","text":"Được. Trang chạy trên trình duyệt điện thoại và máy tính; nghe phát âm cần máy có giọng đọc tiếng Nhật hoặc Hàn."}}]}]}</script>
 </head>
-<body data-lang="vi">
+<body class="pg art-pg" data-lang="vi">
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
-<header class="top">
- <div class="wrap bar">
-  <a class="brand" href="/" aria-label="Play Hub"><img src="/lp/img/logo.svg" width="34" height="34" alt=""><span>Play Hub</span></a>
-  <nav class="links" aria-label="Chính"><a href="/play/">Game</a><a href="/hoc/">Học Vui</a><a href="/ngoaingu/">Ngoại Ngữ</a><a href="/san-pham/">Sản phẩm</a><a href="/bai-viet/">Bài viết</a></nav>
-  <div class="tools">
-   <a class="lang" href="/en/" hreflang="en" lang="en" aria-label="English">EN</a>
-   <button class="ico" id="themeBtn" type="button" aria-label="Đổi giao diện sáng/tối"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
-   <a class="btn sm" href="/play/">Chơi ngay</a>
-  </div>
- </div>
- <nav class="sc-strip" aria-label="Mục chính"><a href="/play/">Game</a><a href="/hoc/">Học Vui</a><a href="/ngoaingu/">Ngoại Ngữ</a><a href="/san-pham/">Sản phẩm</a><a href="/bai-viet/">Bài viết</a></nav>
-</header>
 <main id="main">
-<section class="sc-hero"><div class="wrap">
-<p class="sc-crumb"><a href="/">Trang chủ</a> › <a href="/bai-viet/">Bài viết</a></p>
-<span class="sc-tag">BÀI VIẾT</span>
-<h1>Từ vựng JLPT N5–N1 và TOPIK 1–6 theo cấp: cách học bằng bộ từ của Học Vui</h1>
-<p class="sc-meta">Đăng ngày <time datetime="2026-12-09">09/12/2026</time> · Play Hub</p>
+<header class="ah"><div class="wrap ah-in"><div>
+<p class="crumb"><a href="/">Trang chủ</a><span aria-hidden="true">›</span><a href="/bai-viet/">Bài viết</a></p>
+<p class="kick">Ngoại Ngữ</p>
+<h1><em>Từ vựng JLPT N5–N1 và TOPIK 1–6 theo cấp</em>: cách học bằng bộ từ của Học Vui</h1>
 <p class="lead">Muốn thi JLPT hay TOPIK, việc đầu tiên là biết mình cần học những từ nào ở cấp nào. Học Vui Ngoại Ngữ có hai bộ từ vựng chia sẵn theo cấp, mở ngay trên trình duyệt, không cần tài khoản.</p>
-</div></section>
-<article class="sc-body"><div class="wrap">
-<h2>Bộ từ gồm những gì?</h2>
+<p class="ameta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><time datetime="2026-12-09">09/12/2026</time></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2 phút đọc</span><span>Play Hub</span></p>
+</div><figure class="ah-pic"><img src="/lp/img/articles/vocab.webp" width="1200" height="750" alt="Trang tra từ vựng Học Vui Ngoại Ngữ: tra từ, chủ đề và số từ tiếng Anh, Nhật, Hàn" fetchpriority="high" decoding="async"></figure></div></header>
+<div class="wrap ab"><nav class="toc" aria-label="Mục lục"><p class="toc-h">Mục lục</p><ol><li><a href="#m1">Bộ từ gồm những gì?</a></li><li><a href="#m2">Furigana, romaji và phân trang</a></li><li><a href="#m3">Cách học đề xuất</a></li><li><a href="#m4">Từ vựng đến từ đâu?</a></li><li><a href="#m5">Học xong từ, luyện tiếp thế nào?</a></li><li><a href="#faq">Câu hỏi thường gặp</a></li></ol></nav>
+<article class="art">
+<h2 class="num" id="m1">Bộ từ gồm những gì?</h2>
 <ul><li><b>JLPT:</b> 4.500 từ chia cho năm cấp N5, N4, N3, N2, N1.</li><li><b>TOPIK:</b> 5.601 từ chia cho sáu cấp TOPIK 1 đến 6.</li><li>Mỗi từ có nghĩa tiếng Việt, một câu ví dụ kèm bản dịch và nút nghe phát âm bằng giọng đọc của máy bạn.</li></ul>
-<h2>Furigana, romaji và phân trang</h2>
+<h2 class="num" id="m2">Furigana, romaji và phân trang</h2>
 <p>Với tiếng Nhật, bạn bật hoặc tắt <b>furigana</b> (cách đọc kana trên chữ Hán) và <b>romaji</b>. Với tiếng Hàn có phiên âm Latinh để đọc được ngay cả khi chưa thuộc bảng chữ. Danh sách chia trang, mỗi trang 50 từ, có thanh số trang ở trên cùng để nhảy nhanh tới trang cần ôn.</p>
-<h2>Cách học đề xuất</h2>
+<div class="cta-img rv"><img src="/lp/img/articles/vocab.webp" width="1200" height="750" alt="" loading="lazy" decoding="async"><p>Đọc đến đây rồi? Mở thử ngay trong trình duyệt, không cần cài ứng dụng.</p><a class="btn pri" href="/ngoaingu/tu-vung/">Mở trang từ vựng theo cấp</a></div>
+<h2 class="num" id="m3">Cách học đề xuất</h2>
 <ol><li>Chọn đúng cấp mục tiêu, không nhảy cấp: học hết cấp thấp rồi mới sang cấp cao.</li><li>Mỗi ngày học một trang (50 từ) bằng cách đọc từ, nghe phát âm, đọc câu ví dụ thành tiếng.</li><li>Ẩn furigana hoặc romaji khi đã quen mặt chữ để tự kiểm tra cách đọc.</li><li>Ôn lại các từ chưa nhớ vào hôm sau thay vì học thêm trang mới.</li></ol>
-<h2>Từ vựng đến từ đâu?</h2>
+<h2 class="num" id="m4">Từ vựng đến từ đâu?</h2>
 <p>Danh sách cấp độ JLPT lấy từ dữ liệu cộng đồng công khai; nghĩa và ví dụ được biên soạn lại bằng tiếng Việt. Nguồn và giấy phép được ghi công trên trang <a href="/ngoaingu/nguon-du-lieu/">Nguồn dữ liệu</a>. Đây là tài liệu ôn tập, không phải đề thi chính thức.</p>
-<h2>Học xong từ, luyện tiếp thế nào?</h2>
+<h2 class="num" id="m5">Học xong từ, luyện tiếp thế nào?</h2>
 <p>Sau khi quen từ, vào <a href="/ngoaingu/hoc/">Trung tâm học</a> để học theo chương: mỗi chương có ngữ pháp, bài nghe và bài kiểm tra. Khi muốn nói thật, thử <a href="/ngoaingu/">luyện nói với giáo viên AI</a>.</p>
-<h2>Câu hỏi thường gặp</h2>
+<h2 id="faq">Câu hỏi thường gặp</h2>
 <div class="faq"><details><summary>Bộ từ JLPT có đủ để thi N1 không?</summary><p>Đây là bộ từ vựng ôn tập 4.500 từ chia theo cấp, hữu ích để làm nền; để thi chính thức bạn nên kết hợp thêm đề thi thử và ngữ pháp.</p></details>
 <details><summary>Dùng có mất phí không?</summary><p>Trang từ vựng theo cấp mở dùng thử, không cần tài khoản.</p></details>
 <details><summary>Dùng trên điện thoại được không?</summary><p>Được. Trang chạy trên trình duyệt điện thoại và máy tính; nghe phát âm cần máy có giọng đọc tiếng Nhật hoặc Hàn.</p></details></div>
-<div class="sc-cta"><p>Từ vựng JLPT N5–N1 và TOPIK 1–6 theo cấp: thử ngay, miễn phí để bắt đầu.</p><a class="btn big" href="/ngoaingu/tu-vung/">Mở trang từ vựng theo cấp</a></div>
-<div class="sc-related"><h2>Đọc tiếp</h2><ul class="sc-cards"><li><a class="sc-card" href="/bai-viet/luyen-noi-ngoai-ngu-voi-giao-vien-ai/"><h3>Luyện nói tiếng Anh, Nhật, Hàn với giáo viên AI: cách hoạt động và chi phí</h3><span class="more">Đọc bài →</span></a></li><li><a class="sc-card" href="/bai-viet/game-ngan-khong-quang-cao-cho-be/"><h3>Game ngắn không quảng cáo cho bé: Pop Play giúp bố mẹ yên tâm thế nào</h3><span class="more">Đọc bài →</span></a></li><li><a class="sc-card" href="/bai-viet/website-hoc-tieng-anh-mien-phi/"><h3>Website học tiếng Anh miễn phí: cách chọn và cách dùng Học Vui Ngoại Ngữ</h3><span class="more">Đọc bài →</span></a></li><li><a class="sc-card" href="/bai-viet/luyen-nghe-tieng-anh-online/"><h3>Luyện nghe tiếng Anh online: bài nghe theo cấp, nghe giọng đọc và tra từ khi nghe</h3><span class="more">Đọc bài →</span></a></li><li><a class="sc-card" href="/bai-viet/luyen-phat-am-tieng-anh/"><h3>Luyện phát âm tiếng Anh: nghe người thật, nói với giáo viên AI và sửa từng câu</h3><span class="more">Đọc bài →</span></a></li><li><a class="sc-card" href="/bai-viet/hoc-tieng-nhat-mien-phi-cho-nguoi-moi/"><h3>Học tiếng Nhật miễn phí cho người mới: furigana, tra từ và lộ trình 7 ngày</h3><span class="more">Đọc bài →</span></a></li><li><a class="sc-card" href="/bai-viet/hoc-tieng-han-online-mien-phi/"><h3>Học tiếng Hàn online miễn phí: phiên âm Latinh, từ vựng TOPIK và luyện nói theo tình huống</h3><span class="more">Đọc bài →</span></a></li></ul>
-<p class="sc-note"><a href="/san-pham/">Giới thiệu sản phẩm</a> · <a href="/bai-viet/">Tất cả bài viết</a></p></div>
-</div></article>
+<div class="cta-img rv"><img src="/lp/img/articles/vocab.webp" width="1200" height="750" alt="" loading="lazy" decoding="async"><p>Từ vựng JLPT N5–N1 và TOPIK 1–6 theo cấp: thử ngay, miễn phí để bắt đầu.</p><a class="btn pri" href="/ngoaingu/tu-vung/">Mở trang từ vựng theo cấp</a></div>
+</article></div>
+<section class="wrap rel"><h2 class="rv">Đọc tiếp</h2><div class="cards c3"><a class="world rv" style="--i:0" href="/bai-viet/luyen-noi-ngoai-ngu-voi-giao-vien-ai/"><img src="/lp/img/articles/tinhhuong.webp" width="1200" height="750" alt="Kho tình huống Học Vui Ngoại Ngữ: các tình huống đời thực để nhập vai và luyện nói" loading="lazy" decoding="async"><span class="tag">Ngoại Ngữ</span><h3>Luyện nói tiếng Anh, Nhật, Hàn với giáo viên AI: cách hoạt động và chi phí</h3><p>Giáo viên AI của Học Vui Ngoại Ngữ cho bạn luyện nói tiếng Anh, Nhật, Hàn theo tình huống bằng micro hoặc gõ chữ. Cách dùng, giới hạn và giá gói 79.000–199.000đ mỗi tháng.</p></a><a class="world rv" style="--i:1" href="/bai-viet/game-ngan-khong-quang-cao-cho-be/"><img src="/lp/img/articles/popplay.webp" width="1200" height="750" alt="Màn hình chọn game của Pop Play: các game ngắn cho bé, không quảng cáo" loading="lazy" decoding="async"><span class="tag">Game cho bé</span><h3>Game ngắn không quảng cáo cho bé: Pop Play giúp bố mẹ yên tâm thế nào</h3><p>Pop Play là game ngắn cho bé, không quảng cáo, không tài khoản, không ô gõ tên; bố mẹ đặt giờ chơi và khoá màn hình. Những tiêu chí chọn game an toàn cho trẻ nhỏ.</p></a><a class="world rv" style="--i:2" href="/bai-viet/website-hoc-tieng-anh-mien-phi/"><img src="/lp/img/articles/ngoaingu.webp" width="1200" height="750" alt="Trang chủ Học Vui Ngoại Ngữ trên giao diện tối" loading="lazy" decoding="async"><span class="tag">Ngoại Ngữ</span><h3>Website học tiếng Anh miễn phí: cách chọn và cách dùng Học Vui Ngoại Ngữ</h3><p>Cách chọn website học tiếng Anh miễn phí theo 5 tiêu chí, và Học Vui Ngoại Ngữ có gì: tra từ, luyện nghe, nghe người thật, nói với giáo viên AI. Dùng thử không cần tài khoản.</p></a></div>
+<div class="rel-more glass rv"><ul><li><a href="/bai-viet/luyen-nghe-tieng-anh-online/">Luyện nghe tiếng Anh online: bài nghe theo cấp, nghe giọng đọc và tra từ khi nghe</a></li><li><a href="/bai-viet/luyen-phat-am-tieng-anh/">Luyện phát âm tiếng Anh: nghe người thật, nói với giáo viên AI và sửa từng câu</a></li><li><a href="/bai-viet/hoc-tieng-nhat-mien-phi-cho-nguoi-moi/">Học tiếng Nhật miễn phí cho người mới: furigana, tra từ và lộ trình 7 ngày</a></li><li><a href="/bai-viet/hoc-tieng-han-online-mien-phi/">Học tiếng Hàn online miễn phí: phiên âm Latinh, từ vựng TOPIK và luyện nói theo tình huống</a></li></ul></div>
+<p class="rel-note"><a href="/san-pham/">Giới thiệu sản phẩm</a><a href="/bai-viet/">Tất cả bài viết</a></p></section>
 </main>
-<footer class="foot">
- <div class="wrap">
-  <nav class="flinks" aria-label="Chân trang"><a href="/popplay/">Pop Play</a><a href="/cozyplay/">Night Play</a><a href="/hoc/">Học Vui</a><a href="/ngoaingu/">Ngoại Ngữ</a><a href="/san-pham/">Giới thiệu sản phẩm</a><a href="/bai-viet/">Bài viết</a><a href="/subscribe.html">Night Pass</a><a href="/privacy.html">Chính sách bảo mật</a><a href="/terms.html">Điều khoản sử dụng</a><a href="mailto:support@nightplay.vn">Liên hệ: support@nightplay.vn</a></nav>
-  <p class="copy">&copy; 2026 Play Hub · nightplay.vn</p>
+<!--np-footer:start-->
+<footer class="np-ft" id="npFooter">
+ <div class="np-ft-in">
+  <div class="np-ft-brand">
+   <a class="np-ft-logo" href="/" aria-label="Night Play, trang chủ"><img src="/lp/img/logo.svg" width="34" height="34" alt="">Night Play</a>
+   <p class="np-ft-tag">Night Play — chơi, học và khám phá. Miễn phí, không quảng cáo.</p>
+   <div class="np-ft-ctl"><a class="np-ft-lang" href="/en/" hreflang="en" lang="en" data-set-lang="en">English</a>
+    <button type="button" class="np-ft-th" role="switch" aria-checked="false" aria-label="Giao diện tối"><span class="np-ft-thk"></span><span class="np-ft-thl">Giao diện tối</span></button></div>
+  </div>
+  <nav class="np-ft-cols" aria-label="Chân trang"><section class="np-ft-col"><h3 class="np-ft-h"><button type="button" class="np-ft-tg" aria-expanded="true" aria-controls="npft0"><span>KHÁM PHÁ</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></h3><ul id="npft0"><li><a href="/vu-tru/">Hệ Mặt Trời 3D</a></li><li><a href="/vu-tru/#earth">Trái Đất và 207 nước</a></li><li><a href="/vu-tru/quoc-gia/">Đặt chân 360°</a></li><li><a href="/moi/">Mới ra mắt</a></li></ul></section><section class="np-ft-col"><h3 class="np-ft-h"><button type="button" class="np-ft-tg" aria-expanded="true" aria-controls="npft1"><span>HỌC</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></h3><ul id="npft1"><li><a href="/hoc/">Học Vui lớp 1–5</a></li><li><a href="/tinhoc/">Tin học lớp 3–12</a></li><li><a href="/hoc/phu-huynh/">Bố mẹ và riêng tư</a></li></ul></section><section class="np-ft-col"><h3 class="np-ft-h"><button type="button" class="np-ft-tg" aria-expanded="true" aria-controls="npft2"><span>NGOẠI NGỮ</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></h3><ul id="npft2"><li><a href="/ngoaingu/tu-vung/?lang=en">Tiếng Anh</a></li><li><a href="/ngoaingu/tu-vung/?lang=ja">Tiếng Nhật</a></li><li><a href="/ngoaingu/tu-vung/?lang=ko">Tiếng Hàn</a></li><li><a href="/ngoaingu/hoc/">Trung tâm học</a></li><li><a href="/ngoaingu/lo-trinh/">Lộ trình 7 và 30 ngày</a></li><li><a href="/ngoaingu/tinh-huong/">Kho tình huống</a></li><li><a href="/ngoaingu/cong-cu/">Kiểm lỗi ngữ pháp</a></li></ul></section><section class="np-ft-col"><h3 class="np-ft-h"><button type="button" class="np-ft-tg" aria-expanded="true" aria-controls="npft3"><span>GAME</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></h3><ul id="npft3"><li><a href="/popplay/">Pop Play</a></li><li><a href="/cozyplay/">Cozy và Night Play</a></li><li><a href="/play/">Tất cả game</a></li><li><a href="/moi/">Mới ra mắt</a></li><li><a href="/join.html?lang=vi">Nhập mã bạn bè</a></li></ul></section><section class="np-ft-col"><h3 class="np-ft-h"><button type="button" class="np-ft-tg" aria-expanded="true" aria-controls="npft4"><span>HỖ TRỢ VÀ PHÁP LÝ</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></h3><ul id="npft4"><li><a href="mailto:support@nightplay.vn" class="np-ft-mailink"><span class="np-ft-lbl">Liên hệ:</span><span class="np-ft-mail">support@nightplay.vn</span></a></li><li><a href="/gop-y/">Góp ý</a></li><li><a href="/privacy.html">Chính sách bảo mật</a></li><li><a href="/terms.html">Điều khoản sử dụng</a></li><li><a href="/documents.html?lang=vi">Tài liệu</a></li><li><a href="/voice.html?lang=vi">Giọng đọc</a></li><li><a href="/ngoaingu/nguon-du-lieu/">Nguồn dữ liệu và ảnh</a></li><li><a href="/san-pham/">Giới thiệu sản phẩm</a></li><li><a href="/bai-viet/">Bài viết</a></li></ul></section></nav>
  </div>
+ <div class="np-ft-base"><div class="np-ft-in2">
+  <p class="np-ft-copy"><span>&copy; <span id="yr">2026</span> Night Play</span><span class="np-ft-sep" aria-hidden="true">·</span><span>Không quảng cáo · Không bán dữ liệu</span><span class="np-ft-pv"><span class="np-ft-sep" aria-hidden="true">·</span><a href="/privacy.html">Chính sách bảo mật</a></span></p>
+  <div id="operator" class="op" hidden></div>
+  <a class="np-ft-bct" href="https://online.gov.vn/nen-tang/b8cbe783-cdb4-45c1-ab08-80acf4fb7079" target="_blank" rel="noopener" title="Đã xác nhận với Bộ Công Thương"><img src="https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaThongBao.png" alt="Đã thông báo Bộ Công Thương" width="118" height="44" style="height:44px;width:118px" loading="lazy"></a>
+ </div></div>
 </footer>
+<!--np-footer:end-->
+<script src="/shared/site.js" defer></script>
 <script src="/lp/seo-content.js" defer></script>
+<script src="/lp/home-hover.js" defer></script>
 <script src="/shared/track.js" defer></script>
+<script src="/shared-nav/np-footer.js" defer></script>
+<script type="module" src="/shared-nav/np-nav.js" data-active=""></script>
 </body>
 </html>

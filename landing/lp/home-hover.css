@@ -1,0 +1,58 @@
+/* Hiệu ứng hover "pro" cho thẻ, ảnh, nút trang chủ. Chỉ khi có chuột (hover:hover + pointer:fine); trên cảm ứng chỉ :active nhẹ.
+   Thẻ: nâng 4px + bóng mềm + viền sáng + đèn rọi theo con trỏ (--mx/--my đặt bởi home-hover.js) + ảnh zoom chậm; nút chính: vệt sáng quét 1 lần; tiêu đề thẻ đổi sang màu nhấn đặc (không gạch chân). */
+:root { --hv-e: cubic-bezier(.2, .7, .2, 1); --hv-sh: 0 26px 60px rgba(0, 0, 0, .55); --hv-spot: rgba(255, 255, 255, .15); }
+html[data-theme="light"] { --hv-sh: 0 20px 46px rgba(40, 30, 110, .26); }
+/* thẻ có lớp .rv (hiện dần): giữ trễ so le của hiện-dần, riêng translate/bóng/viền có thời lượng hover riêng */
+html .world.rv, html .vt-shot.rv, html .gcard.rv, html .stat.rv, html .pic.rv {
+  transition: opacity .7s ease calc(var(--i, 0) * 90ms), transform .7s var(--hv-e) calc(var(--i, 0) * 90ms), translate .24s var(--hv-e), scale .2s var(--hv-e), box-shadow .24s var(--hv-e), border-color .24s, background-color .24s;
+}
+.world, .vt-shot, .gcard, .stat, .pic { position: relative; }
+.world > :is(.tag, h3, p), .gcard > *, .stat > * { position: relative; }
+.world::before, .vt-shot::before, .gcard::before, .stat::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .24s;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), var(--hv-spot), transparent 64%);
+}
+.vt-shot::before { z-index: 1; }
+.gcard::before { --hv-spot: color-mix(in srgb, var(--h-ink) 9%, transparent); }
+.world img, .vt-shot img, .pic img { transition: transform .7s var(--hv-e); }
+.world h3 { width: fit-content; max-width: 100%; transition: color .2s; }
+.world h3::after, .btn.pri::after { content: "\2192" / ""; display: inline-block; margin-left: .45em; transition: translate .22s var(--hv-e); }
+.btn.pri { position: relative; isolation: isolate; overflow: hidden; }
+.btn.pri::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: -70%; width: 50%; transform: skewX(-20deg); opacity: 0; background: rgba(255, 255, 255, .45); pointer-events: none; }
+html[data-theme="light"] .btn.pri::before { background: rgba(10, 6, 60, .2); }
+.hero .btn.pri::before, .vt-sec .btn.pri::before { background: rgba(90, 61, 240, .16); }
+@keyframes hv-sheen { from { left: -70%; opacity: 1; } to { left: 130%; opacity: 1; } }
+
+@media (hover: hover) and (pointer: fine) {
+  .world:hover, .vt-shot:hover, .gcard:hover, .stat:hover, .pic:hover { translate: 0 -4px; box-shadow: var(--hv-sh); }
+  .world:hover, .vt-shot:hover, .stat:hover { border-color: rgba(255, 255, 255, .4); }
+  .gcard:hover, .plan:hover { border-color: var(--h-acc); }
+  .world:hover::before, .vt-shot:hover::before, .gcard:hover::before, .stat:hover::before { opacity: 1; }
+  .world:hover img, .vt-shot:hover img, .pic:hover img { transform: scale(1.06); }
+  .world:hover h3 { color: var(--h-hl-dk); }
+  .world:hover h3::after, .btn.pri:hover::after { translate: 3px 0; }
+  .btn.pri:hover::before { animation: hv-sheen .7s var(--hv-e) 1; }
+  .btn.ghost:hover { border-color: color-mix(in srgb, var(--h-ink) 55%, transparent); background: var(--h-card); }
+  .hero .btn.ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .16); }
+  .mini a:hover, .vt-links a:hover { translate: 0 -2px; }
+  .vt-links a:hover { border-color: rgba(255, 255, 255, .5); }
+  .btn { transition: transform .2s var(--hv-e), background-color .2s, border-color .2s, translate .2s var(--hv-e); }
+  .mini a, .vt-links a { transition: translate .2s var(--hv-e), background-color .2s, border-color .2s; }
+}
+/* bàn phím: cùng nhận diện với hover (vòng focus xanh lơ toàn trang giữ nguyên) */
+.world:focus-visible, .vt-shot:focus-visible, .gcard:focus-visible { translate: 0 -4px; box-shadow: var(--hv-sh); }
+.world:focus-visible h3 { color: var(--h-hl-dk); }
+.btn.pri:focus-visible::before { animation: hv-sheen .7s var(--hv-e) 1; }
+/* cảm ứng: chỉ nhấn nhẹ */
+@media (hover: none), (pointer: coarse) {
+  .world:active, .vt-shot:active, .gcard:active, .stat:active { scale: .98; }
+  .btn:active, .mini a:active, .vt-links a:active { scale: .97; }
+  .btn, .mini a, .vt-links a { transition: scale .15s var(--hv-e), background-color .2s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html .world.rv, html .vt-shot.rv, html .gcard.rv, html .stat.rv, html .pic.rv, .world img, .vt-shot img, .pic img, .btn, .mini a, .vt-links a, .world h3, .world h3::after, .btn.pri::after, .world::before, .vt-shot::before, .gcard::before, .stat::before { transition: none; }
+  .world:hover, .vt-shot:hover, .gcard:hover, .stat:hover, .pic:hover, .mini a:hover, .vt-links a:hover, .world:focus-visible, .vt-shot:focus-visible, .gcard:focus-visible { translate: none; }
+  .world:hover img, .vt-shot:hover img, .pic:hover img, .world:hover h3::after, .btn.pri:hover::after { transform: none; translate: none; }
+  .btn.pri:hover::before, .btn.pri:focus-visible::before { animation: none; }
+  .world:active, .vt-shot:active, .gcard:active, .stat:active, .btn:active { scale: none; }
+}

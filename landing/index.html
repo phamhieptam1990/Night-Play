@@ -3,25 +3,19 @@
 <head>
 <script src="../shared/guard.js"></script>
 <meta charset="utf-8">
-<script>/* chẩn đoán: mở /?dbg=1 -> bảng lỗi JS + cấu hình máy ở góc trên (chỉ khi có ?dbg) */
-if(/[?&]dbg=1/.test(location.search)){(function(){var L=[];addEventListener("error",function(e){L.push("ERR "+e.message+" @"+String(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)},true);addEventListener("unhandledrejection",function(e){L.push("REJ "+(e.reason&&e.reason.message||e.reason))});
-addEventListener("load",function(){setTimeout(function(){var o=window.__npOrbit,mm=function(q){try{return matchMedia(q).matches}catch(x){return"?"}};
-var f=["ERR:"+(L.length?"":"không có"),L.join("\n"),"UA "+navigator.userAgent,"AC "+!!(window.AudioContext||window.webkitAudioContext)+" IO "+("IntersectionObserver" in window)+" RO "+("ResizeObserver" in window)+" PE "+("PointerEvent" in window),"reduce "+mm("(prefers-reduced-motion: reduce)")+" dpr "+devicePixelRatio+" "+innerWidth+"x"+innerHeight,"hint "+!!document.querySelector(".orbhint")+" snd "+!!document.querySelector(".orbsnd")+" cel "+!!document.querySelector(".orbcel")+" bdg "+!!document.querySelector(".sat .bdg"),"orbsys.lite "+(document.getElementById("orbsys")||{className:"?"}).className].join("\n");
-var p=document.createElement("pre");p.textContent=f;p.style.cssText="position:fixed;left:4px;right:4px;top:4px;z-index:2147483647;margin:0;padding:8px;background:rgba(0,0,0,.88);color:#7CFF9B;font:11px/1.35 monospace;white-space:pre-wrap;word-break:break-all;max-height:60vh;overflow:auto;border-radius:8px";p.onclick=function(){p.remove()};document.body.appendChild(p)},3500)})})();}
-</script>
-
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Play Hub: game ngắn, không quảng cáo cho bé và người lớn</title>
+<script>if(/[?&]dbg=1/.test(location.search))document.write('<script src="/lp/dbg.js"><\/script>')</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Night Play: chơi, học và khám phá vũ trụ, miễn phí</title>
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-<meta name="description" content="Play Hub: game ngắn một màn hình, không quảng cáo. Pop Play cho bé, Night Play cho người lớn. Chơi ngay trên trình duyệt, không cần cài đặt.">
+<meta name="description" content="Night Play (nightplay.vn): khám phá Hệ Mặt Trời 3D, học vui lớp 1–5, luyện ngoại ngữ với AI, Tin học lớp 3–12 và game ngắn. Miễn phí, không quảng cáo.">
 <link rel="canonical" href="https://nightplay.vn/">
 <link rel="alternate" hreflang="vi" href="https://nightplay.vn/">
 <link rel="alternate" hreflang="en" href="https://nightplay.vn/en/">
 <link rel="alternate" hreflang="x-default" href="https://nightplay.vn/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Play Hub">
-<meta property="og:title" content="Play Hub: game ngắn, không quảng cáo cho bé và người lớn">
-<meta property="og:description" content="Play Hub: game ngắn một màn hình, không quảng cáo. Pop Play cho bé, Night Play cho người lớn. Chơi ngay trên trình duyệt, không cần cài đặt.">
+<meta property="og:site_name" content="Night Play">
+<meta property="og:title" content="Night Play: chơi, học và khám phá vũ trụ, miễn phí">
+<meta property="og:description" content="Night Play (nightplay.vn): khám phá Hệ Mặt Trời 3D, học vui lớp 1–5, luyện ngoại ngữ với AI, Tin học lớp 3–12 và game ngắn. Miễn phí, không quảng cáo.">
 <meta property="og:url" content="https://nightplay.vn/">
 <meta property="og:image" content="https://nightplay.vn/lp/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -29,198 +23,237 @@ var p=document.createElement("pre");p.textContent=f;p.style.cssText="position:fi
 <meta property="og:locale" content="vi_VN">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Play Hub: game ngắn, không quảng cáo cho bé và người lớn">
-<meta name="twitter:description" content="Play Hub: game ngắn một màn hình, không quảng cáo. Pop Play cho bé, Night Play cho người lớn. Chơi ngay trên trình duyệt, không cần cài đặt.">
+<meta name="twitter:title" content="Night Play: chơi, học và khám phá vũ trụ, miễn phí">
+<meta name="twitter:description" content="Night Play (nightplay.vn): khám phá Hệ Mặt Trời 3D, học vui lớp 1–5, luyện ngoại ngữ với AI, Tin học lớp 3–12 và game ngắn. Miễn phí, không quảng cáo.">
 <meta name="twitter:image" content="https://nightplay.vn/lp/img/og.png">
-<meta name="theme-color" content="#F6F4F1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#12141F" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#05060f">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="/lp/img/favicon-192.png" sizes="192x192">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/shared/favicon.svg">
 <script>
+/* giao diện sáng/tối + cỡ chữ (khoá ng-rp-fs dùng chung với Ngoại Ngữ) + lớp js-reveal (hiện dần) chỉ khi được phép */
 try{var t=localStorage.getItem("theme")}catch(e){}
-document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+var R=document.documentElement;R.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+try{var f=parseInt(localStorage.getItem("ng-rp-fs"),10),S=[.92,1,1.15,1.3,1.5];if(f>=0&&f<S.length){R.style.setProperty("--ng-fs",S[f]);R.dataset.ngFs=f}
+if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches)R.classList.add("js-reveal")}catch(e){}
 </script>
 <script>/* PWA đã cài (start_url cũ "/" trên iOS/Android bản cũ): vào thẳng hub, trừ khi có ?landing=1 (liên kết "Giới thiệu" từ app) */
 try{if(!/[?&]landing=1(&|$)/.test(location.search)&&(matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches||navigator.standalone))location.replace("/play/")}catch(e){}
 </script>
 <link rel="preload" href="/shared/fonts/inter-var-latin-vi.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/lp/media/hero-poster-portrait.webp" as="image" type="image/webp" media="(max-width:600px)" fetchpriority="high">
+<link rel="preload" href="/lp/media/hero-poster.webp" as="image" type="image/webp" media="(min-width:601px)" fetchpriority="high">
 <link rel="stylesheet" href="/shared/fonts.css">
-<link rel="stylesheet" href="/shared/theme.css">
-<link rel="stylesheet" href="/shared/orbit.css">
-<link rel="stylesheet" href="/lp/landing.css">
-<link rel="stylesheet" href="/lp/doors.css">
-<link rel="stylesheet" href="/lp/ngoaingu-block.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","EducationalOrganization"],"@id":"https://nightplay.vn/#org","name":"Play Hub","alternateName":"Nightplay","description":"Play Hub (nightplay.vn) là nền tảng học và chơi trực tuyến chạy ngay trên trình duyệt: game ngắn không quảng cáo, Học Vui cho học sinh lớp 1–5, và Học Vui Ngoại Ngữ giúp luyện tiếng Anh, Nhật, Hàn bằng tra từ vựng, luyện nghe, nghe người thật phát âm và nói với giáo viên AI. Dùng thử miễn phí, không cần tài khoản.","url":"https://nightplay.vn/","logo":"https://nightplay.vn/lp/img/logo.svg","email":"support@nightplay.vn"},{"@type":"WebSite","@id":"https://nightplay.vn/#site","url":"https://nightplay.vn/","name":"Play Hub","alternateName":["Nightplay","nightplay.vn"],"inLanguage":"vi","publisher":{"@id":"https://nightplay.vn/#org"}},{"@type":"VideoGame","name":"Pop Play","description":"12 game ngắn học chữ, số, màu, nhịp cho bé.","url":"https://nightplay.vn/popplay/","genre":["Puzzle","Casual"],"applicationCategory":"Game","operatingSystem":"Any (web browser)","playMode":"SinglePlayer","inLanguage":"vi","offers":{"@type":"Offer","price":"0","priceCurrency":"VND"}},{"@type":"VideoGame","name":"Night Play","description":"20 game ngắn giải toả đậm chất Việt cho người lớn.","url":"https://nightplay.vn/cozyplay/","genre":["Puzzle","Casual"],"applicationCategory":"Game","operatingSystem":"Any (web browser)","playMode":"SinglePlayer","inLanguage":"vi","offers":{"@type":"Offer","price":"0","priceCurrency":"VND"}},{"@type":"FAQPage","inLanguage":"vi","mainEntity":[{"@type":"Question","name":"Chơi có mất tiền không?","acceptedAnswer":{"@type":"Answer","text":"Chơi miễn phí tất cả game, không cần tài khoản. Night Pass là gói tuỳ chọn mở thêm chế độ, độ khó và giao diện đặc biệt cho từng game."}},{"@type":"Question","name":"Cần cài ứng dụng không?","acceptedAnswer":{"@type":"Answer","text":"Không. Mở trình duyệt, vào nightplay.vn. Có thể thêm vào màn hình chính."}},{"@type":"Question","name":"Mất mạng có chơi được không?","acceptedAnswer":{"@type":"Answer","text":"Được, sau khi bạn đã mở trang một lần có mạng. Các tính năng cần máy chủ (kiểm tra Night Pass, bảng xếp hạng, chơi hộ) thì cần mạng."}},{"@type":"Question","name":"Có an toàn cho bé không?","acceptedAnswer":{"@type":"Answer","text":"Pop Play không có tài khoản, quảng cáo hay ô gõ tên; bố mẹ đặt giờ chơi và khoá màn hình. Hãy luôn ngồi cùng bé khi bé còn nhỏ."}},{"@type":"Question","name":"Các bạn thu thập dữ liệu gì?","acceptedAnswer":{"@type":"Answer","text":"Chỉ số liệu ẩn danh khi chơi; email chỉ khi mua Night Pass. Chi tiết ở Chính sách bảo mật."}},{"@type":"Question","name":"Night Pass có tự gia hạn không?","acceptedAnswer":{"@type":"Answer","text":"Không. Hết hạn bạn quay về bản Free; không tự động trừ tiền."}},{"@type":"Question","name":"Dùng Night Pass trên mấy thiết bị?","acceptedAnswer":{"@type":"Answer","text":"Tối đa 3 thiết bị mỗi gói; đổi máy thì khôi phục bằng email (mã OTP)."}},{"@type":"Question","name":"Chơi hộ và thách đấu là gì?","acceptedAnswer":{"@type":"Answer","text":"Chơi hộ: bạn của bạn chơi tiếp ván dở qua link. Thách đấu: gửi link để bạn đấu cùng ván."}},{"@type":"Question","name":"Hoàn tiền thế nào?","acceptedAnswer":{"@type":"Answer","text":"Xem mục hoàn tiền trong Điều khoản hoặc gửi email support@nightplay.vn."}},{"@type":"Question","name":"Tôi giới hạn thời gian chơi của bé thế nào?","acceptedAnswer":{"@type":"Answer","text":"Mở Pop Play, giữ nút ổ khoá phụ huynh 3 giây rồi trả lời câu hỏi dành cho người lớn. Trong mục Phụ huynh, chọn giới hạn từ 15 đến 120 phút mỗi ngày và bật hoặc tắt từng game. Hết giờ, game dừng và bé được nhắc đi nghỉ."}}]}]}</script>
+<link rel="stylesheet" href="/shared-nav/np-nav.css">
+<link rel="stylesheet" href="/lp/home-base.css">
+<link rel="stylesheet" href="/lp/home-worlds.css">
+<link rel="stylesheet" href="/lp/home-sections.css">
+<link rel="stylesheet" href="/lp/home-hover.css">
+<link rel="stylesheet" href="/shared-nav/np-footer.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type": ["Organization", "EducationalOrganization"], "@id": "https://nightplay.vn/#org", "name": "Night Play", "alternateName": ["Play Hub", "Nightplay", "nightplay.vn"], "description": "Night Play (nightplay.vn) là nền tảng chơi, học và khám phá chạy ngay trên trình duyệt: Khám Phá Vũ Trụ 3D (28 thiên thể, 207 quốc gia và vùng lãnh thổ), Học Vui cho học sinh lớp 1–5, Ngoại Ngữ luyện tiếng Anh, Nhật, Hàn với giáo viên AI, Tin học lớp 3–12 và game ngắn không quảng cáo. Chơi và học miễn phí, không cần tài khoản.", "url": "https://nightplay.vn/", "logo": "https://nightplay.vn/lp/img/logo.svg", "email": "support@nightplay.vn"},
+{"@type": "WebSite", "@id": "https://nightplay.vn/#site", "url": "https://nightplay.vn/", "name": "Night Play", "alternateName": ["Play Hub", "Nightplay", "nightplay.vn"], "inLanguage": "vi", "publisher": {"@id": "https://nightplay.vn/#org"}},
+{"@type": "VideoGame", "name": "Pop Play", "description": "20 game ngắn học chữ, số, màu, nhịp cho bé.", "url": "https://nightplay.vn/popplay/", "genre": ["Puzzle", "Casual"], "applicationCategory": "Game", "operatingSystem": "Any (web browser)", "playMode": "SinglePlayer", "inLanguage": "vi", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}},
+{"@type": "ItemList", "@id": "https://nightplay.vn/#worlds", "name": "Năm thế giới của Night Play", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "WebApplication", "name": "Khám Phá Vũ Trụ", "url": "https://nightplay.vn/vu-tru/", "description": "Hệ Mặt Trời 3D với 28 thiên thể, địa cầu 207 quốc gia và vùng lãnh thổ, ảnh phố 360° và lời kể tiếng Việt, tiếng Anh.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "inLanguage": "vi", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "WebApplication", "name": "Học Vui", "url": "https://nightplay.vn/hoc/", "description": "Toán, Tiếng Việt, Tiếng Anh cho học sinh lớp 1–5 theo chương trình GDPT 2018, mỗi chủ đề là một trò chơi.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "inLanguage": "vi", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "WebApplication", "name": "Ngoại Ngữ", "url": "https://nightplay.vn/ngoaingu/", "description": "Luyện tiếng Anh, Nhật, Hàn: tra từ, luyện nghe, nói với giáo viên AI.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "inLanguage": "vi", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "WebApplication", "name": "Tin học", "url": "https://nightplay.vn/tinhoc/", "description": "Bài học Tin học tương tác cho lớp 3–12, mở dần theo từng lớp.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "inLanguage": "vi", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}}}, {"@type": "ListItem", "position": 5, "item": {"@type": "WebApplication", "name": "Game", "url": "https://nightplay.vn/play/", "description": "Pop Play 20 game cho bé và Night Play 41 game cho người lớn, không quảng cáo.", "applicationCategory": "Game", "operatingSystem": "Any (web browser)", "inLanguage": "vi", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}}}]},
+{"@type": "VideoGame", "name": "Night Play", "description": "41 game ngắn giải toả đậm chất Việt cho người lớn.", "url": "https://nightplay.vn/cozyplay/", "genre": ["Puzzle", "Casual"], "applicationCategory": "Game", "operatingSystem": "Any (web browser)", "playMode": "SinglePlayer", "inLanguage": "vi", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}},
+{"@type": "FAQPage", "inLanguage": "vi","mainEntity":[
+  {"@type": "Question", "name": "Chơi có mất tiền không?", "acceptedAnswer": {"@type": "Answer", "text": "Chơi miễn phí tất cả game, không cần tài khoản."}},
+  {"@type": "Question", "name": "Khám Phá Vũ Trụ có miễn phí không?", "acceptedAnswer": {"@type": "Answer", "text": "Có. Khám Phá Vũ Trụ mở miễn phí ngay trên trình duyệt, không cần tài khoản."}},
+  {"@type": "Question", "name": "Cần cài ứng dụng không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. Mở trình duyệt, vào nightplay.vn. Có thể thêm vào màn hình chính."}},
+  {"@type": "Question", "name": "Mất mạng có chơi được không?", "acceptedAnswer": {"@type": "Answer", "text": "Được, sau khi bạn đã mở trang một lần có mạng. Các tính năng cần máy chủ (bảng xếp hạng, chơi hộ) thì cần mạng."}},
+  {"@type": "Question", "name": "Có an toàn cho bé không?", "acceptedAnswer": {"@type": "Answer", "text": "Pop Play không có tài khoản, quảng cáo hay ô gõ tên; bố mẹ đặt giờ chơi và khoá màn hình. Hãy luôn ngồi cùng bé khi bé còn nhỏ."}},
+  {"@type": "Question", "name": "Các bạn thu thập dữ liệu gì?", "acceptedAnswer": {"@type": "Answer", "text": "Chỉ số liệu ẩn danh khi chơi. Chi tiết ở Chính sách bảo mật."}},
+  {"@type": "Question", "name": "Chơi hộ và thách đấu là gì?", "acceptedAnswer": {"@type": "Answer", "text": "Chơi hộ: bạn của bạn chơi tiếp ván dở qua link. Thách đấu: gửi link để bạn đấu cùng ván."}},
+  {"@type": "Question", "name": "Hoàn tiền thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Xem mục hoàn tiền trong Điều khoản hoặc gửi email support@nightplay.vn."}},
+  {"@type": "Question", "name": "Tôi giới hạn thời gian chơi của bé thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Mở Pop Play, giữ nút ổ khoá phụ huynh 3 giây rồi trả lời câu hỏi dành cho người lớn. Trong mục Phụ huynh, chọn giới hạn từ 15 đến 120 phút mỗi ngày và bật hoặc tắt từng game. Hết giờ, game dừng và bé được nhắc đi nghỉ."}},
+  {"@type": "Question", "name": "Khám Phá Vũ Trụ cần cài gì không?", "acceptedAnswer": {"@type": "Answer", "text": "Không cần cài ứng dụng. Chỉ cần trình duyệt hiện đại có hỗ trợ đồ hoạ 3D (WebGL) trên điện thoại, máy tính bảng hoặc máy tính."}},
+  {"@type": "Question", "name": "Số liệu trong Khám Phá Vũ Trụ lấy từ đâu?", "acceptedAnswer": {"@type": "Answer", "text": "Số liệu thiên thể lấy từ NASA (Planetary Fact Sheet, Solar System Exploration, JPL). Dữ liệu quốc gia từ Natural Earth, Wikidata, Ngân hàng Thế giới và Wikipedia (CC BY-SA); ảnh 360° từ Wikimedia Commons, có ghi tác giả và giấy phép trên từng ảnh."}}]}
+]}</script>
 </head>
-<body data-lang="vi">
+<body class="home" data-lang="vi">
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
-<header class="top">
- <div class="wrap bar">
-  <a class="brand" href="/" aria-label="Play Hub"><img src="/lp/img/logo.svg" width="34" height="34" alt=""><span>Play Hub</span></a>
-  <nav class="links" id="hlinks" aria-label="Chính"><a class="mx sx" href="#thegioi">Hai thế giới</a><a href="/play/">Game</a><a href="/moi/">Mới</a><a href="/hoc/">Học Vui</a><a href="/ngoaingu/">Ngoại Ngữ</a><a class="sx" href="#tinhnang">Tính năng</a><a class="sx" href="#phuhuynh">Phụ huynh</a><a class="sx" href="#nightpass">Night Pass</a><a class="mx sx" href="#cachchoi">Cách chơi</a><a class="sx" href="#hoi">Câu hỏi</a><a class="xtra" href="/en/" hreflang="en" lang="en" data-set-lang="en">English</a><button class="xtra" type="button" data-theme-toggle>Giao diện sáng/tối</button><a class="xtra" href="/privacy.html">Quyền riêng tư</a><a class="xtra" href="/documents.html?lang=vi">Tài liệu</a></nav>
-  <div class="tools">
-   <a class="lang" href="/en/" hreflang="en" lang="en" data-set-lang="en" aria-label="English">EN</a>
-   <button class="ico" id="themeBtn" type="button" aria-label="Đổi giao diện sáng/tối"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
-   <a class="btn sm" href="/play/">Chơi ngay</a>
-  </div>
- </div>
-</header>
 <main id="main">
-<section class="hero" id="top">
+<section class="hero" id="top" aria-labelledby="hHero">
+ <div class="hero-bg">
+  <picture><source media="(max-width:600px)" srcset="/lp/media/hero-poster-portrait.webp"><img src="/lp/media/hero-poster.webp" width="1280" height="720" alt="Trái Đất về đêm nhìn từ vũ trụ, ngược sáng Mặt Trời" fetchpriority="high" decoding="async"></picture>
+  <video id="heroVid" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture>
+   <source src="/lp/media/hero-portrait.webm" type="video/webm" media="(max-width:600px)"><source src="/lp/media/hero-portrait.mp4" type="video/mp4" media="(max-width:600px)">
+   <source src="/lp/media/hero.webm" type="video/webm"><source src="/lp/media/hero.mp4" type="video/mp4">
+  </video>
+ </div>
  <div class="wrap hero-in">
-  <h1>Game ngắn, một màn hình, không quảng cáo.</h1>
-  <p class="lead">Mở lên là chơi. Không tài khoản, không cài đặt, chạy cả khi mất mạng. Miễn phí để chơi.</p>
-  <p class="lead" id="about" style="font-size:.95em;opacity:.85">Play Hub (nightplay.vn) là nền tảng học và chơi trực tuyến chạy ngay trên trình duyệt: game ngắn không quảng cáo, Học Vui cho học sinh lớp 1–5, và Học Vui Ngoại Ngữ giúp luyện tiếng Anh, Nhật, Hàn bằng tra từ vựng, luyện nghe, nghe người thật phát âm và nói với giáo viên AI. Dùng thử miễn phí, không cần tài khoản.</p>
-  <div class="cta">
-   <a class="btn big" href="/play/" id="heroCta">Chơi ngay</a> <a class="btn ghost" href="/join.html">🎟️ Nhập mã bạn bè</a>
-   <div class="doors"><a class="door pop" href="/popplay/"><span class="di" aria-hidden="true">🎈</span><span class="dt"><b>Pop Play</b><small>Cho bé</small></span></a><a class="door night" href="/cozyplay/"><span class="di" aria-hidden="true">🌙</span><span class="dt"><b>Night Play</b><small>Cho người lớn</small></span></a><a class="door learn" href="/hoc/"><span class="di" aria-hidden="true"><img src="/shared/art/learn/math/math_head.svg" width="44" height="44" alt=""></span><span class="dt"><b>Học Vui</b><small>Bé lớp 1–5</small></span></a></div>
+  <h1 id="hHero">Night Play — chơi, học và <em>khám phá</em>. <span class="h1b">Miễn phí, không quảng cáo.</span></h1>
+  <p class="lead">Cho bé lớp 1–5, người học ngoại ngữ và ai cũng thích vũ trụ và game. Chạy ngay trên trình duyệt, không cần cài đặt.</p>
+  <div class="cta"><a class="btn pri" href="/vu-tru/">Khám phá vũ trụ</a><a class="btn ghost" href="/play/" data-play>Chơi game ngay</a></div>
+  <ul class="badges"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Không quảng cáo</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Không cần tài khoản</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Chạy trên trình duyệt</li></ul>
+ </div>
+ <span class="scrollhint" aria-hidden="true"></span>
+</section>
+
+<section class="sec" id="thegioi" aria-labelledby="hWorlds">
+ <div class="wrap">
+  <p class="kick rv">Năm thế giới, một nơi</p>
+  <h2 id="hWorlds" class="rv">Chọn thế giới của bạn</h2>
+  <p class="sub rv">Mở thẻ nào là vào thẳng thế giới đó.</p>
+  <div class="worlds">
+   <a class="world vt rv" style="--i:0" href="/vu-tru/"><img src="/lp/img/worlds/vutru.webp" width="1000" height="750" alt="Trái Đất trong Khám Phá Vũ Trụ" loading="lazy" decoding="async"><span class="tag">Miễn phí · 3D</span><h3>Khám Phá Vũ Trụ</h3><p>Bay giữa Hệ Mặt Trời, đặt chân xuống Sao Hỏa, xoay địa cầu tới <!--n:countries-->207<!--/n--> quốc gia và vùng lãnh thổ.</p></a>
+   <a class="world rv" style="--i:1" href="/hoc/"><img src="/lp/img/worlds/hocvui.webp" width="1000" height="750" alt="Màn hình Học Vui" loading="lazy" decoding="async"><span class="tag">Lớp 1–5</span><h3>Học Vui</h3><p>Toán, Tiếng Việt, Tiếng Anh. Mỗi chủ đề là một trò chơi.</p></a>
+   <a class="world rv" style="--i:2" href="/ngoaingu/"><img src="/lp/img/worlds/ngoaingu.webp" width="1000" height="750" alt="Màn hình Ngoại Ngữ" loading="lazy" decoding="async"><span class="tag">Nói chuyện với AI</span><h3>Ngoại Ngữ</h3><p>Luyện nói tiếng Anh, Nhật, Hàn với giáo viên AI.</p></a>
+   <a class="world rv" style="--i:3" href="/tinhoc/"><img src="/lp/img/worlds/tinhoc.webp" width="840" height="1120" alt="Màn hình Tin học" loading="lazy" decoding="async"><span class="tag">Miễn phí · Lớp 3–12</span><h3>Tin học</h3><p>Bài học tương tác, mở dần theo từng lớp.</p></a>
+   <a class="world rv" style="--i:4" href="/play/"><img src="/lp/img/worlds/game.webp" width="800" height="1040" alt="Màn hình chọn game" loading="lazy" decoding="async"><span class="tag">Miễn phí · Không QC</span><h3>Game</h3><p>Pop Play cho bé, Night Play cho người lớn.</p></a>
   </div>
-  <ul class="badges"><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Không quảng cáo</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Không theo dõi cá nhân</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Chạy offline</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Miễn phí để chơi</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Khoá trẻ em &amp; hẹn giờ</li></ul>
-  <div class="marq" role="group" aria-label="Chơi thử ngay: chạm một game"><div class="mtrack"><a class="mi pop" href="/popplay/#ten-lua-cua-be" aria-label="Chơi Tên Lửa Của Bé"><span class="mimg" aria-hidden="true">🚀<img src="/shared/orbit-icons/ten-lua-cua-be.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Tên Lửa Của Bé</span></a><a class="mi night" href="/cozyplay/#dap-deadline" aria-label="Chơi Đập Deadline"><span class="mimg" aria-hidden="true">⏰<img src="/shared/orbit-icons/dap-deadline.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Đập Deadline</span></a><a class="mi pop" href="/popplay/#con-vat-an-so" aria-label="Chơi Con Vật Ăn Số"><span class="mimg" aria-hidden="true">🐊<img src="/shared/orbit-icons/con-vat-an-so.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Con Vật Ăn Số</span></a><a class="mi night" href="/cozyplay/#gia-cho-viet" aria-label="Chơi Đoán Giá Chợ Việt"><span class="mimg" aria-hidden="true">🛒<img src="/shared/orbit-icons/gia-cho-viet.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Đoán Giá Chợ Việt</span></a><a class="mi pop" href="/popplay/#ve-chu-quai-vat" aria-label="Chơi Vẽ Chữ Thành Quái Vật"><span class="mimg" aria-hidden="true">🍎<img src="/shared/orbit-icons/ve-chu-quai-vat.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Vẽ Chữ Thành Quái Vật</span></a><a class="mi night" href="/cozyplay/#cozy-wings" aria-label="Chơi Cánh Nhỏ Phiêu Lưu"><span class="mimg" aria-hidden="true">🐝<img src="/shared/orbit-icons/cozy-wings.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Cánh Nhỏ Phiêu Lưu</span></a><a class="mi pop" href="/popplay/#nhay-theo-so" aria-label="Chơi Nhảy Theo Số"><span class="mimg" aria-hidden="true">💃<img src="/shared/orbit-icons/nhay-theo-so.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Nhảy Theo Số</span></a><a class="mi night" href="/cozyplay/#xin-nghi" aria-label="Chơi Sếp Ơi Em Xin Nghỉ"><span class="mimg" aria-hidden="true">📝<img src="/shared/orbit-icons/xin-nghi.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Sếp Ơi Em Xin Nghỉ</span></a><a class="mi pop" href="/popplay/#thap-vong-mau" aria-label="Chơi Tháp Vòng Màu"><span class="mimg" aria-hidden="true">🌈<img src="/shared/orbit-icons/thap-vong-mau.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Tháp Vòng Màu</span></a><a class="mi night" href="/cozyplay/#song-sot-cuoi-thang" aria-label="Chơi Sống Sót Đến Cuối Tháng"><span class="mimg" aria-hidden="true">💸<img src="/shared/orbit-icons/song-sot-cuoi-thang.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Sống Sót Đến Cuối Tháng</span></a><a class="mi pop" href="/popplay/#lang-cua-be" aria-label="Chơi Làng Của Bé"><span class="mimg" aria-hidden="true">🏘️<img src="/shared/orbit-icons/lang-cua-be.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Làng Của Bé</span></a><a class="mi night" href="/cozyplay/#cho-hang-kieu-viet" aria-label="Chơi Chở Hàng Kiểu Việt"><span class="mimg" aria-hidden="true">🛵<img src="/shared/orbit-icons/cho-hang-kieu-viet.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Chở Hàng Kiểu Việt</span></a><a class="mi pop" href="/popplay/#pop-fly" aria-label="Chơi Chim Bay Học Vui"><span class="mimg" aria-hidden="true">🐦<img src="/shared/orbit-icons/pop-fly.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Chim Bay Học Vui</span></a><a class="mi night" href="/cozyplay/#xe-ca-phe" aria-label="Chơi Xe Cà Phê Của Tôi"><span class="mimg" aria-hidden="true">☕<img src="/shared/orbit-icons/xe-ca-phe.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Xe Cà Phê Của Tôi</span></a><a class="mi pop" href="/popplay/#qua-song" aria-label="Chơi Qua Sông Cùng Bé"><span class="mimg" aria-hidden="true">⛵<img src="/shared/orbit-icons/qua-song.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Qua Sông Cùng Bé</span></a><a class="mi night" href="/cozyplay/#ne-o-ga" aria-label="Chơi Né Ổ Gà Mùa Mưa"><span class="mimg" aria-hidden="true">🌧️<img src="/shared/orbit-icons/ne-o-ga.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Né Ổ Gà Mùa Mưa</span></a><a class="mi pop" href="/popplay/#ten-lua-cua-be" aria-hidden="true" tabindex="-1"><span class="mimg" aria-hidden="true">🚀<img src="/shared/orbit-icons/ten-lua-cua-be.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Tên Lửa Của Bé</span></a><a class="mi night" href="/cozyplay/#dap-deadline" aria-hidden="true" tabindex="-1"><span class="mimg" aria-hidden="true">⏰<img src="/shared/orbit-icons/dap-deadline.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Đập Deadline</span></a><a class="mi pop" href="/popplay/#con-vat-an-so" aria-hidden="true" tabindex="-1"><span class="mimg" aria-hidden="true">🐊<img src="/shared/orbit-icons/con-vat-an-so.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Con Vật Ăn Số</span></a><a class="mi night" href="/cozyplay/#gia-cho-viet" aria-hidden="true" tabindex="-1"><span class="mimg" aria-hidden="true">🛒<img src="/shared/orbit-icons/gia-cho-viet.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Đoán Giá Chợ Việt</span></a><a class="mi pop" href="/popplay/#ve-chu-quai-vat" aria-hidden="true" tabindex="-1"><span class="mimg" aria-hidden="true">🍎<img src="/shared/orbit-icons/ve-chu-quai-vat.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Vẽ Chữ Thành Quái Vật</span></a><a class="mi night" href="/cozyplay/#cozy-wings" aria-hidden="true" tabindex="-1"><span class="mimg" aria-hidden="true">🐝<img src="/shared/orbit-icons/cozy-wings.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Cánh Nhỏ Phiêu Lưu</span></a><a class="mi pop" href="/popplay/#nhay-theo-so" aria-hidden="true" tabindex="-1"><span class="mimg" aria-hidden="true">💃<img src="/shared/orbit-icons/nhay-theo-so.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Nhảy Theo Số</span></a><a class="mi night" href="/cozyplay/#xin-nghi" aria-hidden="true" tabindex="-1"><span class="mimg" aria-hidden="true">📝<img src="/shared/orbit-icons/xin-nghi.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Sếp Ơi Em Xin Nghỉ</span></a><a class="mi pop" href="/popplay/#thap-vong-mau" aria-hidden="true" tabindex="-1"><span class="mimg" aria-hidden="true">🌈<img src="/shared/orbit-icons/thap-vong-mau.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Tháp Vòng Màu</span></a><a class="mi night" href="/cozyplay/#song-sot-cuoi-thang" aria-hidden="true" tabindex="-1"><span class="mimg" aria-hidden="true">💸<img src="/shared/orbit-icons/song-sot-cuoi-thang.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Sống Sót Đến Cuối Tháng</span></a><a class="mi pop" href="/popplay/#lang-cua-be" aria-hidden="true" tabindex="-1"><span class="mimg" aria-hidden="true">🏘️<img src="/shared/orbit-icons/lang-cua-be.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Làng Của Bé</span></a><a class="mi night" href="/cozyplay/#cho-hang-kieu-viet" aria-hidden="true" tabindex="-1"><span class="mimg" aria-hidden="true">🛵<img src="/shared/orbit-icons/cho-hang-kieu-viet.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Chở Hàng Kiểu Việt</span></a><a class="mi pop" href="/popplay/#pop-fly" aria-hidden="true" tabindex="-1"><span class="mimg" aria-hidden="true">🐦<img src="/shared/orbit-icons/pop-fly.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Chim Bay Học Vui</span></a><a class="mi night" href="/cozyplay/#xe-ca-phe" aria-hidden="true" tabindex="-1"><span class="mimg" aria-hidden="true">☕<img src="/shared/orbit-icons/xe-ca-phe.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Xe Cà Phê Của Tôi</span></a><a class="mi pop" href="/popplay/#qua-song" aria-hidden="true" tabindex="-1"><span class="mimg" aria-hidden="true">⛵<img src="/shared/orbit-icons/qua-song.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Qua Sông Cùng Bé</span></a><a class="mi night" href="/cozyplay/#ne-o-ga" aria-hidden="true" tabindex="-1"><span class="mimg" aria-hidden="true">🌧️<img src="/shared/orbit-icons/ne-o-ga.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Né Ổ Gà Mùa Mưa</span></a></div></div>
-  <div class="phones"><div class="pfx"><div class="dev l"><div class="scr"><span class="isl"></span><div class="sb"><b>9:41</b><i class="sg"></i><i class="bt"></i></div><img src="/lp/img/shots/hero-nghi.webp" width="585" height="1266" alt="Sếp Ơi Em Xin Nghỉ với skin Night Pass startup" loading="lazy" decoding="async"></div></div><div class="dev c"><div class="scr"><span class="isl"></span><div class="sb"><b>9:41</b><i class="sg"></i><i class="bt"></i></div><img src="/lp/img/shots/hero-cafe.webp" width="585" height="1266" alt="Gà Mẹ Bắn Trứng với skin Night Pass neon tím" fetchpriority="high" decoding="async"></div></div><div class="dev r"><div class="scr"><span class="isl"></span><div class="sb"><b>9:41</b><i class="sg"></i><i class="bt"></i></div><img src="/lp/img/shots/hero-wings.webp" width="585" height="1266" alt="Mất Tình Không với skin Night Pass bầu trời đêm" loading="lazy" decoding="async"></div></div></div><span class="fchip c1">👑 Night Pass</span><span class="fchip c2">Không quảng cáo</span><span class="fchip c3">Chạy offline</span></div>
  </div>
 </section>
 
-<section class="sec alt orbit" id="thegioi" aria-labelledby="hWorlds">
+<section class="sec vt-sec" id="vutru" aria-labelledby="hVt">
  <div class="wrap">
-  <h2 id="hWorlds">Chọn thế giới của bạn</h2>
-  <div class="orbsys" id="orbsys" data-lang="vi">
-   <article class="world pop"><p class="kick">Cho bé và cả nhà</p><h3>Pop Play</h3><p>12 game ngắn học chữ, số, màu, nhịp; bố mẹ đặt giờ chơi và khoá màn hình.</p><a class="btn white" href="/popplay/">Vào Pop Play</a></article>
-   <article class="world night"><p class="kick">Cho người lớn</p><h3>Night Play</h3><p>20 game giải toả đậm chất Việt: deadline, lương cuối tháng, shipper, ổ gà.</p><a class="btn white" href="/cozyplay/">Vào Night Play</a></article>
-   <div class="orbstage" role="group" aria-label="Hai quỹ đạo game: kéo để xoay, rê vào để dừng">
-    <svg class="orbsvg" viewBox="0 0 600 500" aria-hidden="true" focusable="false"><ellipse class="ring night" cx="300" cy="250" rx="262" ry="140" transform="rotate(18 300 250)"/><ellipse class="ring pop" cx="300" cy="250" rx="165" ry="92" transform="rotate(-18 300 250)"/><ellipse class="hit" data-orbit="night" cx="300" cy="250" rx="262" ry="140" transform="rotate(18 300 250)"/><ellipse class="hit" data-orbit="pop" cx="300" cy="250" rx="165" ry="92" transform="rotate(-18 300 250)"/></svg>
-    <svg class="planet" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><clipPath id="plc"><circle cx="32" cy="32" r="30"/></clipPath><radialGradient id="pleo" cx=".38" cy=".32" r=".9"><stop offset="0" stop-color="#5BB8FF"/><stop offset=".55" stop-color="#1F6FE0"/><stop offset="1" stop-color="#0A2F86"/></radialGradient></defs><g clip-path="url(#plc)"><rect width="64" height="64" fill="url(#pleo)"/><path d="M12 15c4-4 10-4 13 0 2 3-1 5-3 7 3 2 5 6 3 10-1 3-4 5-5 9-4-3-6-9-4-14-4-3-6-8-4-12z" fill="#3DBE6A"/><path d="M36 11c5-3 11-1 14 4 2 3-1 6-4 6 3 4 2 9-2 12-3 2-3 7-6 10-4-4-4-10-2-15-3-3-5-7-3-11-1-3 0-5 3-6z" fill="#34A85E"/><path d="M47 40c3-1 6 1 6 4s-3 5-6 4c-2-1-3-5 0-8z" fill="#3DBE6A"/><path d="M20 47c3-1 6 0 6 2s-3 3-6 2c-1-1-1-3 0-4z" fill="#34A85E"/><g fill="#fff" opacity=".78"><ellipse cx="22" cy="20" rx="8" ry="2.2"/><ellipse cx="44" cy="30" rx="9" ry="2.4"/><ellipse cx="30" cy="42" rx="9" ry="2.2"/><ellipse cx="14" cy="34" rx="5" ry="1.7"/></g></g></svg>
-    <a class="sat night" data-orbit="night" data-a="50" style="--x:127;--y:154" href="/cozyplay/#dap-deadline" aria-label="Chơi Đập Deadline" title="Đập Deadline"><span aria-hidden="true">⏰</span></a><a class="sat night" data-orbit="night" data-a="110" style="--x:-125.9;--y:97.4" href="/cozyplay/#gia-cho-viet" aria-label="Chơi Đoán Giá Chợ Việt" title="Đoán Giá Chợ Việt"><span aria-hidden="true">🛒</span></a><a class="sat night" data-orbit="night" data-a="170" style="--x:-252.9;--y:-56.6" href="/cozyplay/#cozy-wings" aria-label="Chơi Cánh Nhỏ Phiêu Lưu" title="Cánh Nhỏ Phiêu Lưu"><span aria-hidden="true">🐝</span></a><a class="sat night" data-orbit="night" data-a="230" style="--x:-127;--y:-154" href="/cozyplay/#xin-nghi" aria-label="Chơi Sếp Ơi Em Xin Nghỉ" title="Sếp Ơi Em Xin Nghỉ"><span aria-hidden="true">📝</span></a><a class="sat night" data-orbit="night" data-a="290" style="--x:125.9;--y:-97.4" href="/cozyplay/#song-sot-cuoi-thang" aria-label="Chơi Sống Sót Đến Cuối Tháng" title="Sống Sót Đến Cuối Tháng"><span aria-hidden="true">💸</span></a><a class="sat night" data-orbit="night" data-a="350" style="--x:252.9;--y:56.6" href="/cozyplay/#cho-hang-kieu-viet" aria-label="Chơi Chở Hàng Kiểu Việt" title="Chở Hàng Kiểu Việt"><span aria-hidden="true">🛵</span></a><a class="sat pop" data-orbit="pop" data-a="20" style="--x:157.2;--y:-18" href="/popplay/#ten-lua-cua-be" aria-label="Chơi Tên Lửa Của Bé" title="Tên Lửa Của Bé"><span aria-hidden="true">🚀</span></a><a class="sat pop" data-orbit="pop" data-a="80" style="--x:55.2;--y:77.3" href="/popplay/#con-vat-an-so" aria-label="Chơi Con Vật Ăn Số" title="Con Vật Ăn Số"><span aria-hidden="true">🐊</span></a><a class="sat pop" data-orbit="pop" data-a="140" style="--x:-101.9;--y:95.3" href="/popplay/#ve-chu-quai-vat" aria-label="Chơi Vẽ Chữ Thành Quái Vật" title="Vẽ Chữ Thành Quái Vật"><span aria-hidden="true">🍎</span></a><a class="sat pop" data-orbit="pop" data-a="200" style="--x:-157.2;--y:18" href="/popplay/#nhay-theo-so" aria-label="Chơi Nhảy Theo Số" title="Nhảy Theo Số"><span aria-hidden="true">💃</span></a><a class="sat pop" data-orbit="pop" data-a="260" style="--x:-55.2;--y:-77.3" href="/popplay/#thap-vong-mau" aria-label="Chơi Tháp Vòng Màu" title="Tháp Vòng Màu"><span aria-hidden="true">🌈</span></a><a class="sat pop" data-orbit="pop" data-a="320" style="--x:101.9;--y:-95.3" href="/popplay/#lang-cua-be" aria-label="Chơi Làng Của Bé" title="Làng Của Bé"><span aria-hidden="true">🏘️</span></a>
-    <button class="orbsnd" type="button" hidden aria-pressed="false" aria-label="Bật âm thanh quỹ đạo"><span aria-hidden="true">🔇</span></button>
-   </div>
+  <p class="kick rv">Khám Phá Vũ Trụ</p>
+  <h2 id="hVt" class="rv">Bay từ Mặt Trời tới ngôi nhà của bạn</h2>
+  <p class="sub rv">Hệ Mặt Trời 3D, đặt chân xuống Sao Hỏa và Mặt Trăng, xoay địa cầu tới từng quốc gia với ảnh phố 360° và lời kể bằng giọng đọc tiếng Việt, tiếng Anh. Miễn phí, chạy ngay trên trình duyệt.</p>
+  <div class="vt-strip">
+   <a class="vt-shot rv" style="--i:0" href="/vu-tru/trai-dat/"><img src="/lp/img/vutru/trai-dat.webp" width="1000" height="750" alt="Trái Đất trong Khám Phá Vũ Trụ" loading="lazy" decoding="async"><span>Trái Đất<small>Từ quỹ đạo xuống từng quốc gia</small></span></a>
+   <a class="vt-shot rv" style="--i:1" href="/vu-tru/#sao-hoa"><img src="/lp/img/vutru/dat-chan-sao-hoa.webp" width="1000" height="750" alt="Đặt chân xuống bề mặt Sao Hỏa" loading="lazy" decoding="async"><span>Đặt chân Sao Hỏa<small>Bay tới và đứng trên bề mặt</small></span></a>
+   <a class="vt-shot rv" style="--i:2" href="/vu-tru/#walk-halong"><img src="/lp/img/vutru/ha-long-3d.webp" width="1000" height="750" alt="Vịnh Hạ Long dựng 3D" loading="lazy" decoding="async"><span>Vịnh Hạ Long 3D<small>Địa hình 3D, đi bộ khám phá</small></span></a>
+   <a class="vt-shot rv" style="--i:3" href="/vu-tru/"><img src="/lp/img/vutru/hien-tuong.webp" width="1000" height="750" alt="Hiện tượng thiên nhiên mô phỏng trên Trái Đất" loading="lazy" decoding="async"><span>Hiện tượng<small>Nhật thực, cực quang, bão và hơn nữa</small></span></a>
   </div>
+  <div class="vt-stats">
+   <div class="stat rv" style="--i:0"><b data-stat="bodies" data-count="28">28</b><span>thiên thể: Mặt Trời, hành tinh, mặt trăng và vật thể nhỏ</span></div>
+   <div class="stat rv" style="--i:1"><b data-stat="countries" data-count="207">207</b><span>quốc gia và vùng lãnh thổ trên địa cầu</span></div>
+   <div class="stat rv" style="--i:2"><b data-stat="panos" data-count="69">69</b><span>nước có ảnh phố 360° để đặt chân xuống</span></div>
+   <div class="stat rv" style="--i:3"><b data-stat="fx" data-count="21">21</b><span>hiện tượng thật và mô phỏng</span></div>
+   <div class="stat rv" style="--i:4"><b class="sm">Việt · Anh</b><span>giọng đọc lời kể và phụ đề song ngữ</span></div>
+  </div>
+  <div class="vt-links rv"><a href="/vu-tru/#sao-hoa">Sao Hỏa</a><a href="/vu-tru/#country-VNM">Việt Nam</a><a href="/vu-tru/#walk-halong">Vịnh Hạ Long 3D</a><a href="/vu-tru/quoc-gia/">Danh sách quốc gia</a><a href="/vu-tru/mat-trang/">Mặt Trăng</a></div>
+  <a class="btn pri rv" href="/vu-tru/">Vào Khám Phá Vũ Trụ</a>
+  <p class="vt-src">Số liệu thiên thể: NASA. Dữ liệu quốc gia: Natural Earth, Wikidata, Ngân hàng Thế giới, Wikipedia (CC BY-SA). Ảnh 360°: Wikimedia Commons, ghi tác giả và giấy phép trên từng ảnh.</p>
  </div>
 </section>
 
 <section class="sec" id="hocvui" aria-labelledby="hLearn">
- <div class="wrap">
-  <h2 id="hLearn">Học Vui: học cùng AI cho bé lớp 1–5</h2>
-  <p class="hvsub">Toán, Tiếng Việt, Tiếng Anh theo chương trình GDPT 2018. Mỗi chủ đề là một trò chơi, gia sư AI chỉ gợi ý từng bước, bố mẹ nhận báo cáo mỗi tối.</p>
-  <p class="hvslogan">Học có niềm vui, chơi có mục tiêu. 🌱</p>
-  <p class="hvall"><a href="/hoc/">Xem tất cả môn Học Vui →</a></p>
-  <div class="hv"><a class="hvc s1" href="/hoc/toan/"><span class="hvi" data-m="mochi" aria-hidden="true"><img src="/shared/art/learn/math/math_head.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="hvt"><b>Mochi Toán</b><span>Cộng trừ, cửu chương, phân số, luyện thi lớp 6</span></span><span class="hvg">Xem môn này →</span></a><a class="hvc s2" href="/hoc/tieng-viet/"><span class="hvi" data-m="mam" aria-hidden="true"><img src="/shared/art/learn/vietnamese/vietnamese_head.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="hvt"><b>Mầm Tiếng Việt</b><span>Ghép vần, chính tả, đọc hiểu, viết đoạn văn</span></span><span class="hvg">Xem môn này →</span></a><a class="hvc s3" href="/hoc/tieng-anh/"><span class="hvi" data-m="bibi" aria-hidden="true"><img src="/shared/art/learn/english/english_head.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="hvt"><b>Bibi English</b><span>Từ vựng bằng tranh, nghe và chọn, ghép câu</span></span><span class="hvg">Xem môn này →</span></a></div>
+ <div class="wrap feat">
+  <div class="copy">
+   <p class="kick rv">Học Vui</p>
+   <h2 id="hLearn" class="rv">Học mà chơi cho bé lớp 1–5</h2>
+   <p class="sub rv">Toán, Tiếng Việt, Tiếng Anh theo chương trình GDPT 2018. Mỗi chủ đề là một trò chơi nhỏ, học đến đâu chơi đến đó.</p>
+   <ul class="pts rv"><li><b>Học bằng chơi:</b> bé chọn một người bạn đồng hành riêng cho từng môn.</li><li><b>Bố mẹ yên tâm:</b> báo cáo mỗi tối, hẹn giờ và khoá màn hình.</li></ul>
+   <a class="btn pri rv" href="/hoc/">Vào Học Vui</a>
+  </div>
+  <div class="pic rv"><img src="/lp/img/worlds/hocvui.webp" width="1000" height="750" alt="Học Vui: chọn người bạn đồng hành" loading="lazy" decoding="async"></div>
  </div>
 </section>
 
-<section class="sec" id="ngoaingu" aria-labelledby="hLang">
- <div class="wrap">
-  <div class="nn">
-   <img class="nn-mascot" src="/ngoaingu/assets/mascot.svg" width="150" height="150" alt="" loading="lazy" decoding="async">
-   <h2 id="hLang">Ngoại Ngữ: luyện nói tiếng Anh, Nhật, Hàn với AI</h2>
-   <p class="hvsub">Nói chuyện với linh vật Bubi và luyện câu ngắn theo tình huống ngay trên web: không cài app. Bé dưới 13 tuổi có lọc nội dung an toàn. Có gói AI trả phí nếu muốn luyện nhiều hơn.</p>
-   <div class="nn-cta"><a class="btn white" href="/ngoaingu/">Xem thêm về Ngoại Ngữ →</a><a class="btn wo" href="/ngoaingu/hoc/">Vào Trung tâm học →</a></div>
+<section class="sec alt" id="ngoaingu" aria-labelledby="hLang">
+ <div class="wrap feat flip">
+  <div class="copy">
+   <p class="kick rv">Ngoại Ngữ</p>
+   <h2 id="hLang" class="rv">Luyện nói tiếng Anh, Nhật, Hàn với AI</h2>
+   <p class="sub rv">Nói chuyện với linh vật Bubi và luyện câu ngắn theo tình huống ngay trên web, không cài app. Bé dưới 13 tuổi có lọc nội dung an toàn. Có gói AI trả phí nếu muốn luyện nhiều hơn.</p>
+   <div class="mini rv"><a href="/ngoaingu/hoc/">Vào Trung tâm học</a><a href="/ngoaingu/">Tìm hiểu thêm</a></div>
   </div>
+  <div class="pic rv"><img src="/lp/img/worlds/ngoaingu.webp" width="1000" height="750" alt="Ngoại Ngữ: chọn độ tuổi để bắt đầu" loading="lazy" decoding="async"></div>
+ </div>
+</section>
+
+<section class="sec" id="tinhoc" aria-labelledby="hCs">
+ <div class="wrap feat">
+  <div class="copy">
+   <p class="kick rv">Tin học</p>
+   <h2 id="hCs" class="rv">Tin học lớp 3–12, học bằng thao tác thật</h2>
+   <p class="sub rv">Từ làm quen máy tính, soạn thảo, lập trình kéo-thả đến Python cơ bản: bài học tương tác chạy ngay trên trình duyệt, mở dần theo từng lớp.</p>
+   <a class="btn pri rv" href="/tinhoc/">Chọn lớp của em</a>
+  </div>
+  <div class="pic tall rv"><img src="/lp/img/worlds/tinhoc.webp" width="840" height="1120" alt="Tin học: chọn lớp 3 đến 12" loading="lazy" decoding="async"></div>
+ </div>
+</section>
+
+<section class="sec alt" id="game" aria-labelledby="hGames">
+ <div class="wrap">
+  <p class="kick rv">Game</p>
+  <h2 id="hGames" class="rv">Chọn một game, chơi liền</h2>
+  <p class="sub rv">Pop Play: 20 game cho bé. Night Play: 41 game giải toả đậm chất Việt. Không quảng cáo, mở lên là chơi.</p>
+  <div class="games">
+   <a class="gcard rv" style="--i:0" href="/popplay/#pop-fly"><span class="gi" aria-hidden="true">🐦</span><b>Chim Bay Học Vui</b><small>Bay và nhặt chữ liên tục.</small></a>
+   <a class="gcard rv" style="--i:1" href="/popplay/#con-vat-an-so"><span class="gi" aria-hidden="true">🐊</span><b>Con Vật Ăn Số</b><small>Cho con vật ăn những con số trôi trên màn hình.</small></a>
+   <a class="gcard rv" style="--i:2" href="/cozyplay/#dap-deadline"><span class="gi" aria-hidden="true">⏰</span><b>Đập Deadline</b><small>Đếm ngược thời gian, combo, đập liên tục.</small></a>
+   <a class="gcard rv" style="--i:3" href="/cozyplay/#shipper-sieu-toc"><span class="gi" aria-hidden="true">📦</span><b>Shipper Siêu Tốc</b><small>Chạy giao hàng thời gian thực.</small></a>
+  </div>
+  <div class="gnote rv"><span>Không cần tài khoản.</span><span><a class="btn ghost" href="/play/" data-play>Xem tất cả game</a></span></div>
  </div>
 </section>
 
 <section class="sec" id="phuhuynh" aria-labelledby="hParents">
  <div class="wrap">
-  <h2 id="hParents">Bố mẹ nắm quyền: khoá và hẹn giờ cho bé</h2>
+  <p class="kick rv">Bố mẹ và riêng tư</p>
+  <h2 id="hParents" class="rv">Bố mẹ nắm quyền, dữ liệu ở lại với bạn</h2>
+  <p class="sub rv">Pop Play có khu vực riêng cho phụ huynh, miễn phí, không cần tài khoản.</p>
   <div class="pgrid">
-   <div class="pleft">
-    <p class="psub"><span class="chip-free">Miễn phí</span> Pop Play có khu vực riêng cho phụ huynh. Miễn phí, không cần tài khoản.</p>
-    <div class="pcards"><article class="pcard"><span class="pi" aria-hidden="true">⏱</span><div><h3>Hẹn giờ chơi mỗi ngày</h3><p>Chọn 15, 30, 45, 60, 90 hoặc 120 phút mỗi ngày. Hết giờ, game dừng và bé thấy lời nhắn đi nghỉ.</p></div></article><article class="pcard"><span class="pi" aria-hidden="true">🔒</span><div><h3>Khoá màn hình chơi</h3><p>Khi bé chơi, nút thoát được ẩn; muốn thoát phải qua cổng phụ huynh.</p></div></article><article class="pcard"><span class="pi" aria-hidden="true">✅</span><div><h3>Chọn game cho bé</h3><p>Bật hoặc tắt từng game trong 12 game; game đã tắt sẽ ẩn khỏi lưới.</p></div></article><article class="pcard"><span class="pi" aria-hidden="true">🧮</span><div><h3>Cổng câu hỏi người lớn</h3><p>Vào khu vực phụ huynh phải giữ nút ổ khoá 3 giây rồi trả lời câu hỏi dành cho người lớn.</p></div></article></div>
-    <p class="fine">Khoá toàn màn hình phụ thuộc trình duyệt; trên iPhone hãy thêm Pop Play vào Màn hình chính. Pop Play không quảng cáo, không theo dõi cá nhân, không có ô nhập tên.</p>
-    <p class="pcta"><a class="btn big" href="/popplay/">Thử Pop Play</a> <a class="btn ghost" href="/privacy.html">Xem chính sách trẻ em</a></p>
-   </div>
-   <div class="pshots"><div class="dev p1"><div class="scr"><span class="isl"></span><div class="sb"><b>9:41</b><i class="sg"></i><i class="bt"></i></div><img src="/lp/img/shots/parent-settings.webp" width="585" height="1266" alt="Cài đặt phụ huynh của Pop Play: giới hạn thời gian chơi và chọn game cho bé" loading="lazy" decoding="async"></div></div><div class="dev p2"><div class="scr"><span class="isl"></span><div class="sb"><b>9:41</b><i class="sg"></i><i class="bt"></i></div><img src="/lp/img/shots/parent-timeup.webp" width="585" height="1266" alt="Màn hình nhắc bé đến giờ nghỉ khi hết thời gian chơi" loading="lazy" decoding="async"></div></div></div>
+   <article class="pcard glass rv" style="--i:0"><span class="pi" aria-hidden="true">⏱</span><div><h3>Hẹn giờ chơi mỗi ngày</h3><p>Chọn 15, 30, 45, 60, 90 hoặc 120 phút mỗi ngày. Hết giờ, game dừng và bé thấy lời nhắn đi nghỉ.</p></div></article>
+   <article class="pcard glass rv" style="--i:1"><span class="pi" aria-hidden="true">🔒</span><div><h3>Khoá màn hình chơi</h3><p>Khi bé chơi, nút thoát được ẩn; muốn thoát phải qua cổng phụ huynh (giữ ổ khoá 3 giây, trả lời câu hỏi người lớn).</p></div></article>
+   <article class="pcard glass rv" style="--i:2"><span class="pi" aria-hidden="true">✅</span><div><h3>Chọn game cho bé</h3><p>Bật hoặc tắt từng game trong 20 game; game đã tắt sẽ ẩn khỏi lưới.</p></div></article>
+   <article class="pcard glass rv" style="--i:3"><span class="pi" aria-hidden="true">🛡</span><div><h3>Nói thẳng về dữ liệu</h3><p>Không quảng cáo, không cookie theo dõi, không bán dữ liệu. Chỉ đếm ẩn danh lượt mở và game được chơi; Pop Play không tài khoản, không ô gõ tên.</p></div></article>
+  </div>
+  <p class="fine rv">Khoá toàn màn hình phụ thuộc trình duyệt; trên iPhone hãy thêm Pop Play vào Màn hình chính. Ảnh/video chia sẻ tạo ngay trên máy, không tải lên.</p>
+  <div class="cta-row rv"><a class="btn pri" href="/popplay/">Thử Pop Play</a><a class="btn ghost" href="/privacy.html">Đọc Chính sách bảo mật</a></div>
+ </div>
+</section>
+
+<section class="sec" id="hoi" aria-labelledby="hFaq">
+ <div class="wrap">
+  <h2 id="hFaq" class="rv">Câu hỏi thường gặp</h2>
+  <div class="faq rv">
+   <details><summary>Chơi có mất tiền không?</summary><p>Chơi miễn phí tất cả game, không cần tài khoản.</p></details>
+   <details><summary>Khám Phá Vũ Trụ có miễn phí không?</summary><p>Có. Khám Phá Vũ Trụ mở miễn phí ngay trên trình duyệt, không cần tài khoản.</p></details>
+   <details><summary>Cần cài ứng dụng không?</summary><p>Không. Mở trình duyệt, vào nightplay.vn. Có thể thêm vào màn hình chính.</p></details>
+   <details><summary>Mất mạng có chơi được không?</summary><p>Được, sau khi bạn đã mở trang một lần có mạng. Các tính năng cần máy chủ (bảng xếp hạng, chơi hộ) thì cần mạng.</p></details>
+   <details><summary>Có an toàn cho bé không?</summary><p>Pop Play không có tài khoản, quảng cáo hay ô gõ tên; bố mẹ đặt giờ chơi và khoá màn hình. Hãy luôn ngồi cùng bé khi bé còn nhỏ.</p></details>
+   <details><summary>Các bạn thu thập dữ liệu gì?</summary><p>Chỉ số liệu ẩn danh khi chơi. Chi tiết ở Chính sách bảo mật.</p></details>
+   <details><summary>Chơi hộ và thách đấu là gì?</summary><p>Chơi hộ: bạn của bạn chơi tiếp ván dở qua link. Thách đấu: gửi link để bạn đấu cùng ván.</p></details>
+   <details><summary>Hoàn tiền thế nào?</summary><p>Xem mục hoàn tiền trong Điều khoản hoặc gửi email support@nightplay.vn.</p></details>
+   <details><summary>Tôi giới hạn thời gian chơi của bé thế nào?</summary><p>Mở Pop Play, giữ nút ổ khoá phụ huynh 3 giây rồi trả lời câu hỏi dành cho người lớn. Trong mục Phụ huynh, chọn giới hạn từ 15 đến 120 phút mỗi ngày và bật hoặc tắt từng game. Hết giờ, game dừng và bé được nhắc đi nghỉ.</p></details>
+   <details><summary>Khám Phá Vũ Trụ cần cài gì không?</summary><p>Không cần cài ứng dụng. Chỉ cần trình duyệt hiện đại có hỗ trợ đồ hoạ 3D (WebGL) trên điện thoại, máy tính bảng hoặc máy tính.</p></details>
+   <details><summary>Số liệu trong Khám Phá Vũ Trụ lấy từ đâu?</summary><p>Số liệu thiên thể lấy từ NASA (Planetary Fact Sheet, Solar System Exploration, JPL). Dữ liệu quốc gia từ Natural Earth, Wikidata, Ngân hàng Thế giới và Wikipedia (CC BY-SA); ảnh 360° từ Wikimedia Commons, có ghi tác giả và giấy phép trên từng ảnh.</p></details>
+
   </div>
  </div>
 </section>
-
-<section class="sec" id="game" aria-labelledby="hGames">
- <div class="wrap">
-  <h2 id="hGames">Chọn một game, chơi liền</h2>
-  <div class="games"><a class="gcard pop" href="/popplay/#pop-fly"><span class="gi" aria-hidden="true">🐦</span><span class="gt"><b>Chim Bay Học Vui</b><small>Bay và nhặt chữ liên tục.</small></span></a><a class="gcard pop" href="/popplay/#con-vat-an-so"><span class="gi" aria-hidden="true">🐊</span><span class="gt"><b>Con Vật Ăn Số</b><small>Cho con vật ăn những con số trôi trên màn hình.</small></span></a><a class="gcard pop" href="/popplay/#ve-chu-quai-vat"><span class="gi" aria-hidden="true">🍎</span><span class="gt"><b>Vẽ Chữ Thành Quái Vật</b><small>Tô chữ theo nét, tự nhịp, không đồng hồ.</small></span></a><a class="gcard pop" href="/popplay/#nhay-theo-so"><span class="gi" aria-hidden="true">💃</span><span class="gt"><b>Nhảy Theo Số</b><small>Nhảy theo nhịp, thời gian thực.</small></span></a><a class="gcard pop" href="/popplay/#lang-cua-be"><span class="gi" aria-hidden="true">🏘️</span><span class="gt"><b>Làng Của Bé</b><small>Đố chữ và số theo nhịp của bé, không bao giờ thua.</small></span></a><a class="gcard pop" href="/popplay/#qua-song"><span class="gi" aria-hidden="true">⛵</span><span class="gt"><b>Qua Sông Cùng Bé</b><small>Đố qua sông theo lượt, không đồng hồ, không bao giờ thua.</small></span></a><a class="gcard night" href="/cozyplay/#dap-deadline"><span class="gi" aria-hidden="true">⏰</span><span class="gt"><b>Đập Deadline</b><small>Đếm ngược thời gian, combo, đập liên tục.</small></span></a><a class="gcard night" href="/cozyplay/#song-sot-cuoi-thang"><span class="gi" aria-hidden="true">💸</span><span class="gt"><b>Sống Sót Đến Cuối Tháng</b><small>Mỗi tình huống có đồng hồ đếm ngược.</small></span></a><a class="gcard night" href="/cozyplay/#gia-cho-viet"><span class="gi" aria-hidden="true">🛒</span><span class="gt"><b>Đoán Giá Chợ Việt</b><small>Đố giá theo lượt, không đồng hồ.</small></span></a><a class="gcard night" href="/cozyplay/#xin-nghi"><span class="gi" aria-hidden="true">📝</span><span class="gt"><b>Sếp Ơi Em Xin Nghỉ</b><small>Chọn lời xin nghỉ theo lượt, không đồng hồ.</small></span></a><a class="gcard night" href="/cozyplay/#shipper-sieu-toc"><span class="gi" aria-hidden="true">📦</span><span class="gt"><b>Shipper Siêu Tốc</b><small>Chạy giao hàng thời gian thực.</small></span></a><a class="gcard night" href="/cozyplay/#cozy-wings"><span class="gi" aria-hidden="true">🐝</span><span class="gt"><b>Cánh Nhỏ Phiêu Lưu</b><small>Bay né chướng ngại liên tục.</small></span></a></div>
-  <p class="center"><a class="btn ghost" href="/play/">Xem tất cả game</a></p>
- </div>
-</section>
-
-<section class="sec alt" id="tinhnang" aria-labelledby="hFeat">
- <div class="wrap">
-  <h2 id="hFeat">Tính năng nổi bật</h2>
-  <div class="feats"><article class="feat"><span class="fi" aria-hidden="true">⚡</span><h3>Vào là chơi</h3><p>Không tài khoản, không tải về; thêm vào màn hình chính như ứng dụng.</p></article><article class="feat"><span class="fi" aria-hidden="true">📴</span><h3>Chạy cả khi mất mạng</h3><p>Mở một lần, lần sau chơi không cần Internet.</p></article><article class="feat"><span class="fi" aria-hidden="true">👥</span><h3>Chơi cùng lúc</h3><p>2 game trên điện thoại, tới 4–6 game trên máy tính bảng và máy tính, cùng một màn hình, dùng cho cả nhà hoặc bạn bè.</p></article><article class="feat"><span class="fi" aria-hidden="true">🤝</span><h3>Chơi hộ và thách đấu</h3><p>Gửi link để bạn chơi tiếp ván dở của bạn, hoặc đấu cùng một ván với điểm của bạn.</p></article><article class="feat"><span class="fi" aria-hidden="true">▶️</span><h3>Tiếp tục ván dở</h3><p>Thoát giữa chừng, quay lại vẫn còn ván (giữ 7 ngày).</p></article><article class="feat"><span class="fi" aria-hidden="true">🏆</span><h3>Bảng xếp hạng tự nguyện</h3><p>Chỉ lên bảng khi bạn bấm "Khoe điểm".</p></article><article class="feat"><span class="fi" aria-hidden="true">🔒</span><h3>Khoá trẻ em &amp; hẹn giờ</h3><p>Phụ huynh đặt giờ chơi mỗi ngày, chọn game và khoá màn hình cho bé.</p></article></div>
- </div>
-</section>
-
-<section class="sec" id="cachchoi" aria-labelledby="hHow">
- <div class="wrap">
-  <h2 id="hHow">Cách chơi 3 bước</h2>
-  <ol class="steps"><li><b>Mở</b> nightplay.vn, chạm biểu tượng game.</li><li><b>Chọn</b> chế độ hoặc độ khó, bấm nút Chơi lớn.</li><li><b>Chơi, rồi</b> khoe điểm, thách bạn hoặc thoát bằng nút ← (ván dở được giữ).</li></ol>
- </div>
-</section>
-
-<section class="sec alt" id="nightpass" aria-labelledby="hPass">
- <div class="wrap">
-  <h2 id="hPass">Night Pass: mở thêm chế độ và giao diện, trả một lần, không tự gia hạn</h2>
-  <ul class="plans" aria-label="Gói Night Pass"><li class="plan"><h3>1 ngày</h3><p class="pp">9.000đ</p><p class="pd">1 ngày</p><p class="pn">Dùng thử, không cam kết</p></li><li class="plan"><h3>1 tuần</h3><p class="pp">18.000đ</p><p class="pd">7 ngày</p><p class="pn">≈ 72.000đ/tháng</p></li><li class="plan best"><span class="badge">Phổ biến nhất</span><h3>1 tháng</h3><p class="pp">36.000đ</p><p class="pd">30 ngày</p><p class="pn">Rẻ hơn ly cà phê</p></li><li class="plan"><h3>1 năm</h3><p class="pp">199.000đ</p><p class="pd">365 ngày</p><p class="pn">≈ 16.600đ/tháng, tiết kiệm nhất</p></li></ul>
-  <ul class="perks"><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Thêm chế độ và độ khó riêng của từng game</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Giao diện đặc biệt cho từng game, mỗi game có bản cơ bản miễn phí</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ở Đập Deadline: Vô tận, Thử thách ngày, Boss, 4 độ khó, bàn lớn và thống kê</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Vẫn không quảng cáo, không theo dõi cá nhân</li></ul>
-  <p class="muted">Chưa mua vẫn chơi được tất cả game, không giới hạn thời gian (bố mẹ tự đặt hẹn giờ nếu muốn), ở chế độ cơ bản và giao diện cơ bản. Night Pass mở thêm các chế độ, độ khó và giao diện đặc biệt; bạn được dùng thử mỗi game một lượt mỗi ngày.</p>
-  <p class="fine">Hiệu lực theo số ngày của gói, không tự gia hạn, hết hạn quay về Free. Thanh toán chuyển khoản VietQR. Xem Điều khoản.</p>
-  <p class="center"><a class="btn big" href="/subscribe.html">Xem gói Night Pass</a></p>
- </div>
-</section>
-
-<section class="sec" id="riengtu" aria-labelledby="hPriv">
- <div class="wrap narrow">
-  <h2 id="hPriv">Nói thẳng về dữ liệu của bạn và của con</h2>
-  <ul class="perks one"><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Không quảng cáo, không cookie theo dõi, không bán dữ liệu.</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Chỉ đếm ẩn danh lượt mở và game được chơi; không lưu IP vào số liệu.</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Pop Play: không tài khoản, không ô gõ tên, tên bảng xếp hạng do máy tự ghép (ví dụ "Mèo Vui 42").</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cổng phụ huynh (câu hỏi dành cho người lớn), giới hạn thời gian mỗi ngày do bố mẹ đặt, khoá màn hình khi bé chơi.</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ảnh/video chia sẻ tạo ngay trên máy, không tải lên. Kết quả chơi hộ mã hoá đầu-cuối, xoá sau tối đa 24 giờ.</li></ul>
-  <p class="center"><a class="btn ghost" href="/privacy.html">Đọc Chính sách bảo mật</a></p>
- </div>
-</section>
-
-<section class="sec alt" id="hoi" aria-labelledby="hFaq">
- <div class="wrap narrow">
-  <h2 id="hFaq">Câu hỏi thường gặp</h2>
-  <div class="faq"><details><summary>Chơi có mất tiền không?</summary><p>Chơi miễn phí tất cả game, không cần tài khoản. Night Pass là gói tuỳ chọn mở thêm chế độ, độ khó và giao diện đặc biệt cho từng game.</p></details><details><summary>Cần cài ứng dụng không?</summary><p>Không. Mở trình duyệt, vào nightplay.vn. Có thể thêm vào màn hình chính.</p></details><details><summary>Mất mạng có chơi được không?</summary><p>Được, sau khi bạn đã mở trang một lần có mạng. Các tính năng cần máy chủ (kiểm tra Night Pass, bảng xếp hạng, chơi hộ) thì cần mạng.</p></details><details><summary>Có an toàn cho bé không?</summary><p>Pop Play không có tài khoản, quảng cáo hay ô gõ tên; bố mẹ đặt giờ chơi và khoá màn hình. Hãy luôn ngồi cùng bé khi bé còn nhỏ.</p></details><details><summary>Các bạn thu thập dữ liệu gì?</summary><p>Chỉ số liệu ẩn danh khi chơi; email chỉ khi mua Night Pass. Chi tiết ở Chính sách bảo mật.</p></details><details><summary>Night Pass có tự gia hạn không?</summary><p>Không. Hết hạn bạn quay về bản Free; không tự động trừ tiền.</p></details><details><summary>Dùng Night Pass trên mấy thiết bị?</summary><p>Tối đa 3 thiết bị mỗi gói; đổi máy thì khôi phục bằng email (mã OTP).</p></details><details><summary>Chơi hộ và thách đấu là gì?</summary><p>Chơi hộ: bạn của bạn chơi tiếp ván dở qua link. Thách đấu: gửi link để bạn đấu cùng ván.</p></details><details><summary>Hoàn tiền thế nào?</summary><p>Xem mục hoàn tiền trong Điều khoản hoặc gửi email support@nightplay.vn.</p></details><details><summary>Tôi giới hạn thời gian chơi của bé thế nào?</summary><p>Mở Pop Play, giữ nút ổ khoá phụ huynh 3 giây rồi trả lời câu hỏi dành cho người lớn. Trong mục Phụ huynh, chọn giới hạn từ 15 đến 120 phút mỗi ngày và bật hoặc tắt từng game. Hết giờ, game dừng và bé được nhắc đi nghỉ.</p></details></div>
+  </div>
  </div>
 </section>
 
 <section class="sec endcta">
- <div class="wrap center">
-  <h2>Sẵn sàng chơi một ván?</h2>
-  <p><a class="btn big" href="/play/">Chơi ngay</a></p>
+ <div class="wrap">
+  <h2 class="rv">Sẵn sàng bay, học hay chơi?</h2>
+  <div class="cta-row rv"><a class="btn pri" href="/vu-tru/">Khám phá vũ trụ</a><a class="btn ghost" href="/play/" data-play>Chơi game ngay</a></div>
  </div>
 </section>
 </main>
 
-<footer class="foot">
- <div class="wrap">
-  <div class="fcols">
-   <div class="fl">
-     <a class="brand" href="/" aria-label="Play Hub"><img src="/lp/img/logo.svg" width="34" height="34" alt=""><span>Play Hub</span></a>
-    <p class="copy">&copy; <span id="yr">2026</span> Play Hub · <a class="lang" href="/en/" hreflang="en" lang="en" data-set-lang="en">English</a></p>
-   </div>
-   <div class="fr">
-   <nav class="flinks" id="flinks" aria-label="Footer">
-    <a href="/popplay/">Pop Play</a><a href="/cozyplay/">Night Play</a><a href="/moi/">Mới</a><a href="/hoc/">Học Vui</a><a href="/ngoaingu/">Ngoại Ngữ</a><a href="/vu-tru/">Khám Phá Vũ Trụ</a><a href="/san-pham/">Giới thiệu sản phẩm</a><a href="/bai-viet/">Bài viết</a><a href="/subscribe.html">Night Pass</a>
-    <a href="/join.html">Nhập mã bạn bè</a><a href="/voice.html">Giọng đọc</a><a href="/privacy.html">Chính sách bảo mật</a><a href="/terms.html">Điều khoản sử dụng</a><a href="/documents.html?lang=vi">Tài liệu</a><a href="/gop-y/">Góp ý</a>
-    <a href="mailto:support@nightplay.vn">Liên hệ: support@nightplay.vn</a>
-   </nav>
-   </div>
+<!--np-footer:start-->
+<footer class="np-ft" id="npFooter">
+ <div class="np-ft-in">
+  <div class="np-ft-brand">
+   <a class="np-ft-logo" href="/" aria-label="Night Play, trang chủ"><img src="/lp/img/logo.svg" width="34" height="34" alt="">Night Play</a>
+   <p class="np-ft-tag">Night Play — chơi, học và khám phá. Miễn phí, không quảng cáo.</p>
+   <div class="np-ft-ctl"><a class="np-ft-lang" href="/en/" hreflang="en" lang="en" data-set-lang="en">English</a>
+    <button type="button" class="np-ft-th" role="switch" aria-checked="false" aria-label="Giao diện tối"><span class="np-ft-thk"></span><span class="np-ft-thl">Giao diện tối</span></button></div>
   </div>
-  <div id="operator" class="op" hidden></div>
-  <p class="op bct-row"><a class="bct" href="https://online.gov.vn/nen-tang/b8cbe783-cdb4-45c1-ab08-80acf4fb7079" target="_blank" rel="noopener" title="Đã xác nhận với Bộ Công Thương"><img src="https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaThongBao.png" alt="Đã thông báo Bộ Công Thương" width="118" height="44" style="height:44px;width:118px" loading="lazy"></a></p>
+  <nav class="np-ft-cols" aria-label="Chân trang"><section class="np-ft-col"><h3 class="np-ft-h"><button type="button" class="np-ft-tg" aria-expanded="true" aria-controls="npft0"><span>KHÁM PHÁ</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></h3><ul id="npft0"><li><a href="/vu-tru/">Hệ Mặt Trời 3D</a></li><li><a href="/vu-tru/#earth">Trái Đất và 207 nước</a></li><li><a href="/vu-tru/quoc-gia/">Đặt chân 360°</a></li><li><a href="/moi/">Mới ra mắt</a></li></ul></section><section class="np-ft-col"><h3 class="np-ft-h"><button type="button" class="np-ft-tg" aria-expanded="true" aria-controls="npft1"><span>HỌC</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></h3><ul id="npft1"><li><a href="/hoc/">Học Vui lớp 1–5</a></li><li><a href="/tinhoc/">Tin học lớp 3–12</a></li><li><a href="/hoc/phu-huynh/">Bố mẹ và riêng tư</a></li></ul></section><section class="np-ft-col"><h3 class="np-ft-h"><button type="button" class="np-ft-tg" aria-expanded="true" aria-controls="npft2"><span>NGOẠI NGỮ</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></h3><ul id="npft2"><li><a href="/ngoaingu/tu-vung/?lang=en">Tiếng Anh</a></li><li><a href="/ngoaingu/tu-vung/?lang=ja">Tiếng Nhật</a></li><li><a href="/ngoaingu/tu-vung/?lang=ko">Tiếng Hàn</a></li><li><a href="/ngoaingu/hoc/">Trung tâm học</a></li><li><a href="/ngoaingu/lo-trinh/">Lộ trình 7 và 30 ngày</a></li><li><a href="/ngoaingu/tinh-huong/">Kho tình huống</a></li><li><a href="/ngoaingu/cong-cu/">Kiểm lỗi ngữ pháp</a></li></ul></section><section class="np-ft-col"><h3 class="np-ft-h"><button type="button" class="np-ft-tg" aria-expanded="true" aria-controls="npft3"><span>GAME</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></h3><ul id="npft3"><li><a href="/popplay/">Pop Play</a></li><li><a href="/cozyplay/">Cozy và Night Play</a></li><li><a href="/play/">Tất cả game</a></li><li><a href="/moi/">Mới ra mắt</a></li><li><a href="/join.html?lang=vi">Nhập mã bạn bè</a></li></ul></section><section class="np-ft-col"><h3 class="np-ft-h"><button type="button" class="np-ft-tg" aria-expanded="true" aria-controls="npft4"><span>HỖ TRỢ VÀ PHÁP LÝ</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></h3><ul id="npft4"><li><a href="mailto:support@nightplay.vn" class="np-ft-mailink"><span class="np-ft-lbl">Liên hệ:</span><span class="np-ft-mail">support@nightplay.vn</span></a></li><li><a href="/gop-y/">Góp ý</a></li><li><a href="/privacy.html">Chính sách bảo mật</a></li><li><a href="/terms.html">Điều khoản sử dụng</a></li><li><a href="/documents.html?lang=vi">Tài liệu</a></li><li><a href="/voice.html?lang=vi">Giọng đọc</a></li><li><a href="/ngoaingu/nguon-du-lieu/">Nguồn dữ liệu và ảnh</a></li><li><a href="/san-pham/">Giới thiệu sản phẩm</a></li><li><a href="/bai-viet/">Bài viết</a></li></ul></section></nav>
  </div>
+ <div class="np-ft-base"><div class="np-ft-in2">
+  <p class="np-ft-copy"><span>&copy; <span id="yr">2026</span> Night Play</span><span class="np-ft-sep" aria-hidden="true">·</span><span>Không quảng cáo · Không bán dữ liệu</span><span class="np-ft-pv"><span class="np-ft-sep" aria-hidden="true">·</span><a href="/privacy.html">Chính sách bảo mật</a></span></p>
+  <div id="operator" class="op" hidden></div>
+  <a class="np-ft-bct" href="https://online.gov.vn/nen-tang/b8cbe783-cdb4-45c1-ab08-80acf4fb7079" target="_blank" rel="noopener" title="Đã xác nhận với Bộ Công Thương"><img src="https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaThongBao.png" alt="Đã thông báo Bộ Công Thương" width="118" height="44" style="height:44px;width:118px" loading="lazy"></a>
+ </div></div>
 </footer>
-<script>/* Người đã từng chơi: chỉ ĐỌC khoá localStorage có sẵn (np-resume:*, np-hi-*, np-rails-played, xx-save), không ghi, không gửi đi; không đọc được thì giữ bản người mới. HTML tĩnh vẫn là "Chơi ngay" cho Google. */
-try{var ks=[],played=0,resume=0;for(var i=0;i<localStorage.length;i++)ks.push(localStorage.key(i)||"");
-for(i=0;i<ks.length;i++){var k=ks[i];if(/^np-resume:/.test(k)){played=1;try{var r=JSON.parse(localStorage.getItem(k));if(r&&r.state&&typeof r.state==="object"&&Date.now()-r.ts<6048e5&&Date.now()-r.ts>=0)resume=1}catch(e){}}else if(/^np-hi-/.test(k)||k==="np-rails-played"||/^[a-z]{2}-save$/.test(k))played=1}
-if(played){document.documentElement.setAttribute("data-played","1");var as=document.querySelectorAll('a.btn[href="/play/"]');for(i=0;i<as.length;i++)as[i].textContent="Chơi tiếp";
-if(resume){}}}catch(e){}
-</script>
+<!--np-footer:end-->
 <script>window.LANDING_OP={"operator":"Chủ website","address":"Địa chỉ","taxId":"Mã số thuế / ĐKKD","license":"Xác nhận Bộ Công Thương"}</script>
 <script src="/shared/site.js" defer></script>
 <script src="/shared/track.js" defer></script>
-<script src="/lp/landing.js" defer></script>
-<script src="/lp/marq-wave.js" defer></script>
-<script src="/shared/orbit.js" defer></script>
+<script src="/lp/home.js" defer></script>
+<script src="/lp/home-hover.js" defer></script>
+<script src="/shared-nav/np-footer.js" defer></script>
+<link rel="preload" href="/shared-nav/nav-data.json" as="fetch" crossorigin>
+<script type="module" src="/shared-nav/np-nav.js" data-active=""></script>
 <script src="/shared/offline.js" defer></script>
 </body>
 </html>

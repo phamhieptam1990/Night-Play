@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Play Hub products (nightplay.vn): short games, Học Vui, Language Learning</title>
 <meta name="description" content="Play Hub includes Pop Play for kids, Night Play for adults, Học Vui for primary school and Language Learning (English, Japanese, Korean). Features, audience and prices.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -15,96 +15,114 @@
 <meta property="og:title" content="Play Hub products (nightplay.vn): short games, Học Vui, Language Learning">
 <meta property="og:description" content="Play Hub includes Pop Play for kids, Night Play for adults, Học Vui for primary school and Language Learning (English, Japanese, Korean). Features, audience and prices.">
 <meta property="og:url" content="https://nightplay.vn/en/products/">
-<meta property="og:image" content="https://nightplay.vn/lp/img/og-en.png">
+<meta property="og:image" content="https://nightplay.vn/lp/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Play Hub products (nightplay.vn): short games, Học Vui, Language Learning">
 <meta name="twitter:description" content="Play Hub includes Pop Play for kids, Night Play for adults, Học Vui for primary school and Language Learning (English, Japanese, Korean). Features, audience and prices.">
-<meta name="twitter:image" content="https://nightplay.vn/lp/img/og-en.png">
+<meta name="twitter:image" content="https://nightplay.vn/lp/img/og.png">
 <meta name="theme-color" content="#F6F4F1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12141F" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="/lp/img/favicon-192.png" sizes="192x192">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/shared/favicon.svg">
 <script>
+/* giao diện sáng/tối + cỡ chữ (khoá ng-rp-fs) + lớp js-reveal (hiện dần) chỉ khi được phép */
 try{var t=localStorage.getItem("theme")}catch(e){}
-document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+var R=document.documentElement;R.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+try{var f=parseInt(localStorage.getItem("ng-rp-fs"),10),S=[.92,1,1.15,1.3,1.5];if(f>=0&&f<S.length){R.style.setProperty("--ng-fs",S[f]);R.dataset.ngFs=f}
+if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches)R.classList.add("js-reveal")}catch(e){}
 </script>
+<link rel="preload" href="/shared/fonts/inter-var-latin-vi.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/shared/fonts.css">
-<link rel="stylesheet" href="/shared/theme.css">
-<link rel="stylesheet" href="/lp/landing.css">
-<link rel="stylesheet" href="/lp/doors.css">
-<link rel="stylesheet" href="/lp/seo-content.css">
+<link rel="stylesheet" href="/shared-nav/np-nav.css">
+<link rel="stylesheet" href="/lp/home-base.css">
+<link rel="stylesheet" href="/lp/home-worlds.css">
+<link rel="stylesheet" href="/lp/home-sections.css">
+<link rel="stylesheet" href="/lp/home-hover.css">
+<link rel="stylesheet" href="/shared-nav/np-footer.css">
+<link rel="stylesheet" href="/lp/page-article.css">
+<link rel="stylesheet" href="/lp/page-cards.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","EducationalOrganization"],"@id":"https://nightplay.vn/#org","name":"Play Hub","alternateName":"Nightplay","description":"Play Hub (nightplay.vn) là nền tảng học và chơi trực tuyến chạy ngay trên trình duyệt: game ngắn không quảng cáo, Học Vui cho học sinh lớp 1–5, và Học Vui Ngoại Ngữ giúp luyện tiếng Anh, Nhật, Hàn bằng tra từ vựng, luyện nghe, nghe người thật phát âm và nói với giáo viên AI. Dùng thử miễn phí, không cần tài khoản.","url":"https://nightplay.vn/","logo":"https://nightplay.vn/lp/img/logo.svg","email":"support@nightplay.vn"},{"@type":"WebSite","@id":"https://nightplay.vn/#site","url":"https://nightplay.vn/","name":"Play Hub","alternateName":["Nightplay","nightplay.vn"],"publisher":{"@id":"https://nightplay.vn/#org"}},{"@type":"WebPage","@id":"https://nightplay.vn/en/products/#page","url":"https://nightplay.vn/en/products/","name":"Play Hub products (nightplay.vn): short games, Học Vui, Language Learning","description":"Play Hub includes Pop Play for kids, Night Play for adults, Học Vui for primary school and Language Learning (English, Japanese, Korean). Features, audience and prices.","inLanguage":"en","isPartOf":{"@id":"https://nightplay.vn/#site"},"about":{"@id":"https://nightplay.vn/#org"}},{"@type":"ItemList","name":"What products does Play Hub include?","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"WebApplication","name":"Pop Play","description":"Short games for kids","url":"https://nightplay.vn/popplay/","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"VND"}}},{"@type":"ListItem","position":2,"item":{"@type":"WebApplication","name":"Night Play","description":"Stress-relief games for adults","url":"https://nightplay.vn/cozyplay/","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"VND"}}},{"@type":"ListItem","position":3,"item":{"@type":"WebApplication","name":"Học Vui","description":"Maths, Vietnamese and English for grades 1–5","url":"https://nightplay.vn/en/hoc/","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"VND"}}},{"@type":"ListItem","position":4,"item":{"@type":"WebApplication","name":"Language Learning (Học Vui Ngoại Ngữ)","description":"English, Japanese and Korean with an AI teacher","url":"https://nightplay.vn/en/ngoaingu/","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"VND"}}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nightplay.vn/en/"},{"@type":"ListItem","position":2,"name":"What products does Play Hub include?","item":"https://nightplay.vn/en/products/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Play Hub free?","acceptedAnswer":{"@type":"Answer","text":"Every game is free to play with no account. Night Pass and the AI teacher plans are optional."}},{"@type":"Question","name":"Do I need to install an app?","acceptedAnswer":{"@type":"Answer","text":"No. Open nightplay.vn in a browser; you can add it to your home screen. Games also work offline."}},{"@type":"Question","name":"Is my child's data safe?","acceptedAnswer":{"@type":"Answer","text":"Pop Play has no account, ads or name box. Only anonymous play statistics are collected; email only when you buy a plan. See the Privacy Policy."}},{"@type":"Question","name":"Which languages can I learn?","acceptedAnswer":{"@type":"Answer","text":"English, Japanese and Korean, from A1 to C2, with JLPT and TOPIK vocabulary sets."}}]}]}</script>
 </head>
-<body data-lang="en">
+<body class="pg prod-pg" data-lang="en">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
- <div class="wrap bar">
-  <a class="brand" href="/en/" aria-label="Play Hub"><img src="/lp/img/logo.svg" width="34" height="34" alt=""><span>Play Hub</span></a>
-  <nav class="links" aria-label="Main"><a href="/play/">Games</a><a href="/en/hoc/">Học Vui</a><a href="/en/ngoaingu/">Languages</a><a href="/en/products/">Products</a></nav>
-  <div class="tools">
-   <a class="lang" href="/san-pham/" hreflang="vi" lang="vi" aria-label="Tiếng Việt">VI</a>
-   <button class="ico" id="themeBtn" type="button" aria-label="Switch light/dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
-   <a class="btn sm" href="/play/">Play now</a>
-  </div>
- </div>
- <nav class="sc-strip" aria-label="Sections"><a href="/play/">Games</a><a href="/en/hoc/">Học Vui</a><a href="/en/ngoaingu/">Languages</a><a href="/en/products/">Products</a></nav>
-</header>
 <main id="main">
-<section class="sc-hero"><div class="wrap">
-<p class="sc-crumb"><a href="/en/">Home</a> › What products does Play Hub include?</p>
-<span class="sc-tag">PRODUCTS</span>
-<h1>What products does Play Hub include?</h1>
+<header class="ph"><div class="wrap">
+<p class="crumb"><a href="/en/">Home</a><span aria-hidden="true">›</span>What products does Play Hub include?</p>
+<p class="kick">Products</p>
+<h1>What <em>products</em> does Play Hub include?</h1>
 <p class="lead">Play Hub (nightplay.vn) is an online learning and play platform that runs in the browser: short ad-free games, Học Vui for primary school students, and Language Learning for English, Japanese and Korean with vocabulary lookup, listening practice, real-speaker pronunciation clips and an AI speaking teacher. Free to try, no account needed.</p>
-<div class="cta"><a class="btn big" href="/play/">Play now</a></div>
-</div></section>
-<div class="sc-body"><div class="wrap">
-<div class="sc-tiles"><a class="door pop" href="#popplay"><span class="di" aria-hidden="true">🎈</span><span class="dt"><b>Pop Play</b><small>Short games for kids</small></span></a><a class="door night" href="#cozyplay"><span class="di" aria-hidden="true">🌙</span><span class="dt"><b>Night Play</b><small>Stress-relief games for adults</small></span></a><a class="door sch" href="#enhoc"><span class="di" aria-hidden="true">📚</span><span class="dt"><b>Học Vui</b><small>Maths, Vietnamese and English for grades 1–5</small></span></a><a class="door scn" href="#enngoaingu"><span class="di" aria-hidden="true">🌏</span><span class="dt"><b>Language Learning (Học Vui Ngoại Ngữ)</b><small>English, Japanese and Korean with an AI teacher</small></span></a></div>
-<section class="sc-prod pop" id="popplay">
-<div class="ph"><span class="di" aria-hidden="true">🎈</span><h2>Pop Play: Short games for kids</h2></div>
+<div class="cta"><a class="btn pri" href="/play/">Play now</a></div>
+</div></header>
+<div class="wrap pgbody">
+<nav class="tags2" aria-label="Products"><a href="#popplay">Pop Play</a><a href="#cozyplay">Night Play</a><a href="#enhoc">Học Vui</a><a href="#enngoaingu">Language Learning (Học Vui Ngoại Ngữ)</a></nav>
+<section class="prow rv" id="popplay">
+<div class="copy"><h2>Pop Play: Short games for kids</h2>
 <p class="who"><b>Who it is for:</b> Young children and their parents (parents should sit with small children).</p>
-<h3>What you get</h3><ul><li>One-screen games that teach letters, numbers, colours and rhythm in minutes</li><li>No ads, no account, no name box</li><li>Parents set a 15–120 minute daily limit and switch each game on or off in the Parents section</li><li>Works offline (after one visit with a connection)</li></ul>
-<span class="sc-price"><b>Price:</b> Free to play</span><br>
-<a class="btn" href="/popplay/">Pop Play →</a></section>
-<section class="sc-prod night" id="cozyplay">
-<div class="ph"><span class="di" aria-hidden="true">🌙</span><h2>Night Play: Stress-relief games for adults</h2></div>
+<h3>What you get</h3><ul class="pts"><li>One-screen games that teach letters, numbers, colours and rhythm in minutes</li><li>No ads, no account, no name box</li><li>Parents set a 15–120 minute daily limit and switch each game on or off in the Parents section</li><li>Works offline (after one visit with a connection)</li></ul>
+<span class="price"><b>Price:</b> Free to play</span><br>
+<a class="btn pri" href="/popplay/">Pop Play</a></div>
+<div class="pic"><img src="/lp/img/articles/popplay.webp" width="1200" height="750" alt="Pop Play game picker screen" loading="lazy" decoding="async"></div></section>
+<section class="prow flip rv" id="cozyplay">
+<div class="copy"><h2>Night Play: Stress-relief games for adults</h2>
 <p class="who"><b>Who it is for:</b> Working adults, students.</p>
-<h3>What you get</h3><ul><li>Short one-screen games for breaks</li><li>Every game has a free basic version</li><li>Play-for-me: a friend continues your game by link; challenge: send a link to compete on the same run</li><li>No ads, no personal tracking</li></ul>
-<span class="sc-price"><b>Price:</b> Free; optional Night Pass unlocks extra modes, difficulty and themes</span><br>
-<a class="btn" href="/cozyplay/">Night Play →</a></section>
-<section class="sc-prod sch" id="enhoc">
-<div class="ph"><span class="di" aria-hidden="true">📚</span><h2>Học Vui: Maths, Vietnamese and English for grades 1–5</h2></div>
+<h3>What you get</h3><ul class="pts"><li>Short one-screen games for breaks</li><li>Every game has a free basic version</li><li>Play-for-me: a friend continues your game by link; challenge: send a link to compete on the same run</li><li>No ads, no personal tracking</li></ul>
+<span class="price"><b>Price:</b> Free; optional Night Pass unlocks extra modes, difficulty and themes</span><br>
+<a class="btn pri" href="/cozyplay/">Night Play</a></div>
+<div class="pic tall"><img src="/lp/img/worlds/game.webp" width="800" height="1040" alt="Night Play game picker screen" loading="lazy" decoding="async"></div></section>
+<section class="prow rv" id="enhoc">
+<div class="copy"><h2>Học Vui: Maths, Vietnamese and English for grades 1–5</h2>
 <p class="who"><b>Who it is for:</b> Primary school students and parents.</p>
-<h3>What you get</h3><ul><li>Mochi Maths, Mầm Vietnamese and Bibi English: lessons are small games</li><li>A mascot gives step-by-step hints</li><li>A progress page for parents</li><li>Follows the Vietnamese 2018 national curriculum</li></ul>
-<span class="sc-price"><b>Price:</b> Free trial</span><br>
-<a class="btn" href="/en/hoc/">Học Vui →</a></section>
-<section class="sc-prod scn" id="enngoaingu">
-<div class="ph"><span class="di" aria-hidden="true">🌏</span><h2>Language Learning (Học Vui Ngoại Ngữ): English, Japanese and Korean with an AI teacher</h2></div>
+<h3>What you get</h3><ul class="pts"><li>Mochi Maths, Mầm Vietnamese and Bibi English: lessons are small games</li><li>A mascot gives step-by-step hints</li><li>A progress page for parents</li><li>Follows the Vietnamese 2018 national curriculum</li></ul>
+<span class="price"><b>Price:</b> Free trial</span><br>
+<a class="btn pri" href="/en/hoc/">Học Vui</a></div>
+<div class="pic"><img src="/lp/img/worlds/hocvui.webp" width="1000" height="750" alt="Học Vui screen" loading="lazy" decoding="async"></div></section>
+<section class="prow flip rv" id="enngoaingu">
+<div class="copy"><h2>Language Learning (Học Vui Ngoại Ngữ): English, Japanese and Korean with an AI teacher</h2>
 <p class="who"><b>Who it is for:</b> Beginners to advanced learners.</p>
-<h3>What you get</h3><ul><li>Level-based courses: English, Japanese and Korean from A1 to C2; each unit has vocabulary, grammar, listening, an AI teacher class and a test</li><li>Level vocabulary for JLPT N5–N1 (4,500 words) and TOPIK 1–6 (5,601 words) with furigana and romaji</li><li>Situation-based speaking practice by microphone or typing</li><li>Completion certificates you can verify by code</li></ul>
-<span class="sc-price"><b>Price:</b> The practice area is a free trial with no account; AI teacher plans from 79,000 / 129,000 / 199,000 VND per month (30 / 60 / 120 minutes a day)</span><br>
-<a class="btn" href="/en/ngoaingu/">Language Learning (Học Vui Ngoại Ngữ) →</a></section>
-<h2>Night Pass prices</h2>
-<div class="sc-plans"><div class="sc-plan"><b>Night Pass 1 day</b><span class="pp">9,000 VND</span><span>1 day</span></div><div class="sc-plan"><b>Night Pass 1 week</b><span class="pp">18,000 VND</span><span>7 days</span></div><div class="sc-plan"><b>Night Pass 1 month</b><span class="pp">36,000 VND</span><span>30 days</span></div><div class="sc-plan"><b>Night Pass 1 year</b><span class="pp">199,000 VND</span><span>365 days</span></div></div>
-<p class="sc-note">Night Pass is a one-time payment with no auto-renewal; after it ends you go back to the free version. Payment by VietQR bank transfer. You can play every game without buying.</p>
-<h2>Frequently asked questions</h2>
+<h3>What you get</h3><ul class="pts"><li>Level-based courses: English, Japanese and Korean from A1 to C2; each unit has vocabulary, grammar, listening, an AI teacher class and a test</li><li>Level vocabulary for JLPT N5–N1 (4,500 words) and TOPIK 1–6 (5,601 words) with furigana and romaji</li><li>Situation-based speaking practice by microphone or typing</li><li>Completion certificates you can verify by code</li></ul>
+<span class="price"><b>Price:</b> The practice area is a free trial with no account; AI teacher plans from 79,000 / 129,000 / 199,000 VND per month (30 / 60 / 120 minutes a day)</span><br>
+<a class="btn pri" href="/en/ngoaingu/">Language Learning (Học Vui Ngoại Ngữ)</a></div>
+<div class="pic"><img src="/lp/img/worlds/ngoaingu.webp" width="1000" height="750" alt="Language Learning screen" loading="lazy" decoding="async"></div></section>
+<h2 class="sp-h2 rv">Two more worlds on Play Hub</h2>
+<div class="cards"><a class="world rv" style="--i:0" href="/vu-tru/"><img src="/lp/img/worlds/vutru.webp" width="1000" height="750" alt="Earth in Explore the Universe" loading="lazy" decoding="async"><span class="tag">Free · 3D</span><h3>Explore the Universe</h3><p>Fly through the Solar System, spin a globe of 207 countries and territories.</p></a><a class="world rv" style="--i:1" href="/tinhoc/"><img src="/lp/img/worlds/tinhoc.webp" width="840" height="1120" alt="Computer Science screen" loading="lazy" decoding="async"><span class="tag">Free · Grades 3–12</span><h3>Computer Science</h3><p>Interactive lessons, unlocked grade by grade (in Vietnamese).</p></a></div>
+<h2 class="sp-h2 rv">Night Pass prices</h2>
+<div class="plans2"><div class="plan rv" style="--i:0"><b>Night Pass 1 day</b><span class="pp">9,000 VND</span><span>1 day</span></div><div class="plan rv" style="--i:1"><b>Night Pass 1 week</b><span class="pp">18,000 VND</span><span>7 days</span></div><div class="plan rv" style="--i:2"><b>Night Pass 1 month</b><span class="pp">36,000 VND</span><span>30 days</span></div><div class="plan rv" style="--i:3"><b>Night Pass 1 year</b><span class="pp">199,000 VND</span><span>365 days</span></div></div>
+<p class="pnote">Night Pass is a one-time payment with no auto-renewal; after it ends you go back to the free version. Payment by VietQR bank transfer. You can play every game without buying.</p>
+<h2 class="sp-h2 rv">Frequently asked questions</h2>
 <div class="faq"><details><summary>Is Play Hub free?</summary><p>Every game is free to play with no account. Night Pass and the AI teacher plans are optional.</p></details>
 <details><summary>Do I need to install an app?</summary><p>No. Open nightplay.vn in a browser; you can add it to your home screen. Games also work offline.</p></details>
 <details><summary>Is my child's data safe?</summary><p>Pop Play has no account, ads or name box. Only anonymous play statistics are collected; email only when you buy a plan. See the Privacy Policy.</p></details>
 <details><summary>Which languages can I learn?</summary><p>English, Japanese and Korean, from A1 to C2, with JLPT and TOPIK vocabulary sets.</p></details></div>
 
-</div></div>
+</div>
 </main>
-<footer class="foot">
- <div class="wrap">
-  <nav class="flinks" aria-label="Footer"><a href="/popplay/">Pop Play</a><a href="/cozyplay/">Night Play</a><a href="/en/hoc/">Học Vui</a><a href="/en/ngoaingu/">Languages</a><a href="/en/products/">Products</a><a href="/subscribe.html">Night Pass</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="mailto:support@nightplay.vn">support@nightplay.vn</a></nav>
-  <p class="copy">&copy; 2026 Play Hub · nightplay.vn</p>
+<!--np-footer:start-->
+<footer class="np-ft" id="npFooter">
+ <div class="np-ft-in">
+  <div class="np-ft-brand">
+   <a class="np-ft-logo" href="/en/" aria-label="Night Play, home"><img src="/lp/img/logo.svg" width="34" height="34" alt="">Night Play</a>
+   <p class="np-ft-tag">Night Play — play, learn and explore. Free, no ads.</p>
+   <div class="np-ft-ctl"><a class="np-ft-lang" href="/" hreflang="vi" lang="vi" data-set-lang="vi">Tiếng Việt</a>
+    <button type="button" class="np-ft-th" role="switch" aria-checked="false" aria-label="Dark mode"><span class="np-ft-thk"></span><span class="np-ft-thl">Dark mode</span></button></div>
+  </div>
+  <nav class="np-ft-cols" aria-label="Footer"><section class="np-ft-col"><h3 class="np-ft-h"><button type="button" class="np-ft-tg" aria-expanded="true" aria-controls="npft0"><span>EXPLORE</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></h3><ul id="npft0"><li><a href="/en/vu-tru/">3D Solar System</a></li><li><a href="/en/vu-tru/#earth">Earth and 207 countries</a></li><li><a href="/en/vu-tru/quoc-gia/">Step into 360°</a></li><li><a href="/en/moi/">What is new</a></li></ul></section><section class="np-ft-col"><h3 class="np-ft-h"><button type="button" class="np-ft-tg" aria-expanded="true" aria-controls="npft1"><span>LEARN</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></h3><ul id="npft1"><li><a href="/en/hoc/">Fun Learning, grades 1–5</a></li><li><a href="/tinhoc/">Computing, grades 3–12</a></li><li><a href="/en/hoc/parents/">Parents and privacy</a></li></ul></section><section class="np-ft-col"><h3 class="np-ft-h"><button type="button" class="np-ft-tg" aria-expanded="true" aria-controls="npft2"><span>LANGUAGES</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></h3><ul id="npft2"><li><a href="/en/ngoaingu/vocab/?lang=en">English</a></li><li><a href="/en/ngoaingu/vocab/?lang=ja">Japanese</a></li><li><a href="/en/ngoaingu/vocab/?lang=ko">Korean</a></li><li><a href="/en/ngoaingu/learn/">Learning centre</a></li><li><a href="/en/ngoaingu/plans/">7 and 30-day plans</a></li><li><a href="/en/ngoaingu/situations/">Situations</a></li><li><a href="/en/ngoaingu/tools/">Grammar check</a></li></ul></section><section class="np-ft-col"><h3 class="np-ft-h"><button type="button" class="np-ft-tg" aria-expanded="true" aria-controls="npft3"><span>GAMES</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></h3><ul id="npft3"><li><a href="/popplay/">Pop Play</a></li><li><a href="/cozyplay/">Cozy and Night Play</a></li><li><a href="/play/">All games</a></li><li><a href="/en/moi/">What is new</a></li><li><a href="/join.html?lang=en">Friend code</a></li></ul></section><section class="np-ft-col"><h3 class="np-ft-h"><button type="button" class="np-ft-tg" aria-expanded="true" aria-controls="npft4"><span>SUPPORT AND LEGAL</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></h3><ul id="npft4"><li><a href="mailto:support@nightplay.vn" class="np-ft-mailink"><span class="np-ft-lbl">Contact:</span><span class="np-ft-mail">support@nightplay.vn</span></a></li><li><a href="/en/feedback/">Feedback</a></li><li><a href="/privacy.html">Privacy Policy</a></li><li><a href="/terms.html">Terms of Use</a></li><li><a href="/documents.html?lang=en">Documents</a></li><li><a href="/voice.html?lang=en">Voice</a></li><li><a href="/en/ngoaingu/sources/">Data and image sources</a></li><li><a href="/en/products/">Products</a></li><li><a href="/bai-viet/">Articles</a></li></ul></section></nav>
  </div>
+ <div class="np-ft-base"><div class="np-ft-in2">
+  <p class="np-ft-copy"><span>&copy; <span id="yr">2026</span> Night Play</span><span class="np-ft-sep" aria-hidden="true">·</span><span>No ads · We never sell data</span><span class="np-ft-pv"><span class="np-ft-sep" aria-hidden="true">·</span><a href="/privacy.html">Privacy Policy</a></span></p>
+  <div id="operator" class="op" hidden></div>
+  <a class="np-ft-bct" href="https://online.gov.vn/nen-tang/b8cbe783-cdb4-45c1-ab08-80acf4fb7079" target="_blank" rel="noopener" title="Notified to the Ministry of Industry and Trade of Vietnam"><img src="https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaThongBao.png" alt="Notified to the Ministry of Industry and Trade" width="118" height="44" style="height:44px;width:118px" loading="lazy"></a>
+ </div></div>
 </footer>
+<!--np-footer:end-->
+<script src="/shared/site.js" defer></script>
 <script src="/lp/seo-content.js" defer></script>
+<script src="/lp/home-hover.js" defer></script>
 <script src="/shared/track.js" defer></script>
+<script src="/shared-nav/np-footer.js" defer></script>
+<script type="module" src="/shared-nav/np-nav.js" data-active=""></script>
 </body>
 </html>

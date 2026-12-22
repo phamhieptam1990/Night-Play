@@ -3,25 +3,19 @@
 <head>
 <script src="../../shared/guard.js"></script>
 <meta charset="utf-8">
-<script>/* chẩn đoán: mở /?dbg=1 -> bảng lỗi JS + cấu hình máy ở góc trên (chỉ khi có ?dbg) */
-if(/[?&]dbg=1/.test(location.search)){(function(){var L=[];addEventListener("error",function(e){L.push("ERR "+e.message+" @"+String(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)},true);addEventListener("unhandledrejection",function(e){L.push("REJ "+(e.reason&&e.reason.message||e.reason))});
-addEventListener("load",function(){setTimeout(function(){var o=window.__npOrbit,mm=function(q){try{return matchMedia(q).matches}catch(x){return"?"}};
-var f=["ERR:"+(L.length?"":"không có"),L.join("\n"),"UA "+navigator.userAgent,"AC "+!!(window.AudioContext||window.webkitAudioContext)+" IO "+("IntersectionObserver" in window)+" RO "+("ResizeObserver" in window)+" PE "+("PointerEvent" in window),"reduce "+mm("(prefers-reduced-motion: reduce)")+" dpr "+devicePixelRatio+" "+innerWidth+"x"+innerHeight,"hint "+!!document.querySelector(".orbhint")+" snd "+!!document.querySelector(".orbsnd")+" cel "+!!document.querySelector(".orbcel")+" bdg "+!!document.querySelector(".sat .bdg"),"orbsys.lite "+(document.getElementById("orbsys")||{className:"?"}).className].join("\n");
-var p=document.createElement("pre");p.textContent=f;p.style.cssText="position:fixed;left:4px;right:4px;top:4px;z-index:2147483647;margin:0;padding:8px;background:rgba(0,0,0,.88);color:#7CFF9B;font:11px/1.35 monospace;white-space:pre-wrap;word-break:break-all;max-height:60vh;overflow:auto;border-radius:8px";p.onclick=function(){p.remove()};document.body.appendChild(p)},3500)})})();}
-</script>
-
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Play Hub: short, ad-free games for kids and grown-ups</title>
+<script>if(/[?&]dbg=1/.test(location.search))document.write('<script src="/lp/dbg.js"><\/script>')</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Night Play: play, learn and explore the universe, free</title>
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-<meta name="description" content="Play Hub: short one-screen games with no ads. Pop Play for kids, Night Play for grown-ups. Play right in your browser, with nothing to install.">
+<meta name="description" content="Night Play (nightplay.vn): explore a 3D Solar System, Fun Learning for grades 1–5, AI language practice, Computer Science and short games. Free, no ads.">
 <link rel="canonical" href="https://nightplay.vn/en/">
 <link rel="alternate" hreflang="vi" href="https://nightplay.vn/">
 <link rel="alternate" hreflang="en" href="https://nightplay.vn/en/">
 <link rel="alternate" hreflang="x-default" href="https://nightplay.vn/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Play Hub">
-<meta property="og:title" content="Play Hub: short, ad-free games for kids and grown-ups">
-<meta property="og:description" content="Play Hub: short one-screen games with no ads. Pop Play for kids, Night Play for grown-ups. Play right in your browser, with nothing to install.">
+<meta property="og:site_name" content="Night Play">
+<meta property="og:title" content="Night Play: play, learn and explore the universe, free">
+<meta property="og:description" content="Night Play (nightplay.vn): explore a 3D Solar System, Fun Learning for grades 1–5, AI language practice, Computer Science and short games. Free, no ads.">
 <meta property="og:url" content="https://nightplay.vn/en/">
 <meta property="og:image" content="https://nightplay.vn/lp/img/og-en.png">
 <meta property="og:image:width" content="1200">
@@ -29,198 +23,214 @@ var p=document.createElement("pre");p.textContent=f;p.style.cssText="position:fi
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="vi_VN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Play Hub: short, ad-free games for kids and grown-ups">
-<meta name="twitter:description" content="Play Hub: short one-screen games with no ads. Pop Play for kids, Night Play for grown-ups. Play right in your browser, with nothing to install.">
+<meta name="twitter:title" content="Night Play: play, learn and explore the universe, free">
+<meta name="twitter:description" content="Night Play (nightplay.vn): explore a 3D Solar System, Fun Learning for grades 1–5, AI language practice, Computer Science and short games. Free, no ads.">
 <meta name="twitter:image" content="https://nightplay.vn/lp/img/og-en.png">
-<meta name="theme-color" content="#F6F4F1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#12141F" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#05060f">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="/lp/img/favicon-192.png" sizes="192x192">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/shared/favicon.svg">
 <script>
+/* giao diện sáng/tối + cỡ chữ (khoá ng-rp-fs dùng chung với Ngoại Ngữ) + lớp js-reveal (hiện dần) chỉ khi được phép */
 try{var t=localStorage.getItem("theme")}catch(e){}
-document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+var R=document.documentElement;R.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+try{var f=parseInt(localStorage.getItem("ng-rp-fs"),10),S=[.92,1,1.15,1.3,1.5];if(f>=0&&f<S.length){R.style.setProperty("--ng-fs",S[f]);R.dataset.ngFs=f}
+if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches)R.classList.add("js-reveal")}catch(e){}
 </script>
 <script>/* PWA đã cài (start_url cũ "/" trên iOS/Android bản cũ): vào thẳng hub, trừ khi có ?landing=1 (liên kết "Giới thiệu" từ app) */
 try{if(!/[?&]landing=1(&|$)/.test(location.search)&&(matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches||navigator.standalone))location.replace("/play/")}catch(e){}
 </script>
 <link rel="preload" href="/shared/fonts/inter-var-latin-vi.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/lp/media/hero-poster-portrait.webp" as="image" type="image/webp" media="(max-width:600px)" fetchpriority="high">
+<link rel="preload" href="/lp/media/hero-poster.webp" as="image" type="image/webp" media="(min-width:601px)" fetchpriority="high">
 <link rel="stylesheet" href="/shared/fonts.css">
-<link rel="stylesheet" href="/shared/theme.css">
-<link rel="stylesheet" href="/shared/orbit.css">
-<link rel="stylesheet" href="/lp/landing.css">
-<link rel="stylesheet" href="/lp/doors.css">
-<link rel="stylesheet" href="/lp/ngoaingu-block.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","EducationalOrganization"],"@id":"https://nightplay.vn/#org","name":"Play Hub","alternateName":"Nightplay","description":"Play Hub (nightplay.vn) is an online learning and play platform that runs in the browser: short ad-free games, Học Vui for primary school students, and Language Learning for English, Japanese and Korean with vocabulary lookup, listening practice, real-speaker pronunciation clips and an AI speaking teacher. Free to try, no account needed.","url":"https://nightplay.vn/","logo":"https://nightplay.vn/lp/img/logo.svg","email":"support@nightplay.vn"},{"@type":"WebSite","@id":"https://nightplay.vn/#site","url":"https://nightplay.vn/","name":"Play Hub","alternateName":["Nightplay","nightplay.vn"],"inLanguage":"en","publisher":{"@id":"https://nightplay.vn/#org"}},{"@type":"VideoGame","name":"Pop Play","description":"12 short games for letters, numbers, colours and rhythm for kids.","url":"https://nightplay.vn/popplay/","genre":["Puzzle","Casual"],"applicationCategory":"Game","operatingSystem":"Any (web browser)","playMode":"SinglePlayer","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"VND"}},{"@type":"VideoGame","name":"Night Play","description":"20 short, relaxing games with a Vietnamese twist for grown-ups.","url":"https://nightplay.vn/cozyplay/","genre":["Puzzle","Casual"],"applicationCategory":"Game","operatingSystem":"Any (web browser)","playMode":"SinglePlayer","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"VND"}},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Free to play every game, no account. Night Pass is an optional plan unlocking extra modes, difficulties and special looks in each game."}},{"@type":"Question","name":"Do I need to install anything?","acceptedAnswer":{"@type":"Answer","text":"No. Open nightplay.vn in your browser; you can add it to the home screen."}},{"@type":"Question","name":"Does it work offline?","acceptedAnswer":{"@type":"Answer","text":"Yes, after one online visit. Server features (Night Pass check, leaderboard, play-for-me) need a connection."}},{"@type":"Question","name":"Is it safe for my child?","acceptedAnswer":{"@type":"Answer","text":"Pop Play has no accounts, ads or name fields; parents set time limits and lock the screen. Please stay with young children."}},{"@type":"Question","name":"What data do you collect?","acceptedAnswer":{"@type":"Answer","text":"Anonymous counts while playing; an email only if you buy Night Pass. See the Privacy Policy."}},{"@type":"Question","name":"Does Night Pass auto-renew?","acceptedAnswer":{"@type":"Answer","text":"No. When it ends you return to Free; nothing is charged automatically."}},{"@type":"Question","name":"How many devices?","acceptedAnswer":{"@type":"Answer","text":"Up to 3 per plan; to move, restore with your email (OTP)."}},{"@type":"Question","name":"What are play-for-me and challenges?","acceptedAnswer":{"@type":"Answer","text":"Play-for-me: a friend continues your round via a link. Challenge: a link lets a friend play the same round."}},{"@type":"Question","name":"How do refunds work?","acceptedAnswer":{"@type":"Answer","text":"See the refund section of the Terms or email support@nightplay.vn."}},{"@type":"Question","name":"How do I limit my child's play time?","acceptedAnswer":{"@type":"Answer","text":"Open Pop Play, hold the parent lock button for 3 seconds and answer the adults-only question. In the Parents panel, pick a limit from 15 to 120 minutes a day and switch games on or off. When time is up, the game stops and your child is reminded to rest."}}]}]}</script>
+<link rel="stylesheet" href="/shared-nav/np-nav.css">
+<link rel="stylesheet" href="/lp/home-base.css">
+<link rel="stylesheet" href="/lp/home-worlds.css">
+<link rel="stylesheet" href="/lp/home-sections.css">
+<link rel="stylesheet" href="/lp/home-hover.css">
+<link rel="stylesheet" href="/shared-nav/np-footer.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","EducationalOrganization"],"@id":"https://nightplay.vn/#org","name":"Night Play","alternateName":["Play Hub","Nightplay","nightplay.vn"],"description":"Night Play (nightplay.vn) is a play, learn and explore platform that runs in the browser: a 3D Explore the Universe (28 celestial bodies, 207 countries and territories), Fun Learning (Học Vui) for grades 1–5, Language Learning for English, Japanese and Korean with an AI teacher, Computer Science for grades 3–12 and short ad-free games. Free to play and learn, no account needed.","url":"https://nightplay.vn/en/","logo":"https://nightplay.vn/lp/img/logo.svg","email":"support@nightplay.vn"},{"@type":"WebSite","@id":"https://nightplay.vn/#site","url":"https://nightplay.vn/en/","name":"Night Play","alternateName":["Play Hub","Nightplay","nightplay.vn"],"inLanguage":"en","publisher":{"@id":"https://nightplay.vn/#org"}},{"@type":"ItemList","@id":"https://nightplay.vn/en/#worlds","name":"Five worlds of Night Play","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"WebApplication","name":"Explore the Universe","url":"https://nightplay.vn/en/vu-tru/","description":"A 3D Solar System with 28 celestial bodies, a globe of 207 countries and territories, 360° street photos and narration in Vietnamese and English.","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"VND"}}},{"@type":"ListItem","position":2,"item":{"@type":"WebApplication","name":"Fun Learning","url":"https://nightplay.vn/en/hoc/","description":"Math, Vietnamese and English for grades 1–5 following Vietnam's 2018 curriculum, every topic a game.","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"VND"}}},{"@type":"ListItem","position":3,"item":{"@type":"WebApplication","name":"Languages","url":"https://nightplay.vn/en/ngoaingu/","description":"Practice English, Japanese and Korean: vocabulary, listening and speaking with an AI teacher.","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"VND"}}},{"@type":"ListItem","position":4,"item":{"@type":"WebApplication","name":"Computer Science","url":"https://nightplay.vn/tinhoc/","description":"Interactive Computer Science lessons for grades 3–12 (in Vietnamese), unlocked grade by grade.","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"VND"}}},{"@type":"ListItem","position":5,"item":{"@type":"WebApplication","name":"Games","url":"https://nightplay.vn/play/","description":"Pop Play: 20 games for kids. Night Play: 41 games for grown-ups. No ads.","applicationCategory":"Game","operatingSystem":"Any (web browser)","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"VND"}}}]},{"@type":"VideoGame","name":"Pop Play","description":"12 short games for letters, numbers, colours and rhythm for kids.","url":"https://nightplay.vn/popplay/","genre":["Puzzle","Casual"],"applicationCategory":"Game","operatingSystem":"Any (web browser)","playMode":"SinglePlayer","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"VND"}},{"@type":"VideoGame","name":"Night Play","description":"20 short, relaxing games with a Vietnamese twist for grown-ups.","url":"https://nightplay.vn/cozyplay/","genre":["Puzzle","Casual"],"applicationCategory":"Game","operatingSystem":"Any (web browser)","playMode":"SinglePlayer","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"VND"}},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Free to play every game, no account."}},{"@type":"Question","name":"Is Explore the Universe free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Explore the Universe is free in your browser, with no account."}},{"@type":"Question","name":"Do I need to install anything?","acceptedAnswer":{"@type":"Answer","text":"No. Open nightplay.vn in your browser; you can add it to the home screen. Explore the Universe needs a modern browser with 3D graphics (WebGL) on a phone, tablet or computer."}},{"@type":"Question","name":"Where do the Explore the Universe facts come from?","acceptedAnswer":{"@type":"Answer","text":"Body data comes from NASA (Planetary Fact Sheet, Solar System Exploration, JPL). Country data comes from Natural Earth, Wikidata, the World Bank and Wikipedia (CC BY-SA); 360° photos come from Wikimedia Commons, with author and license shown on each photo."}},{"@type":"Question","name":"Does it work offline?","acceptedAnswer":{"@type":"Answer","text":"Yes, after one online visit. Server features (leaderboard, play-for-me) need a connection."}},{"@type":"Question","name":"Is it safe for my child?","acceptedAnswer":{"@type":"Answer","text":"Pop Play has no accounts, ads or name fields; parents set time limits and lock the screen. Please stay with young children."}},{"@type":"Question","name":"What data do you collect?","acceptedAnswer":{"@type":"Answer","text":"Anonymous counts while playing. See the Privacy Policy."}},{"@type":"Question","name":"How many devices?","acceptedAnswer":{"@type":"Answer","text":"Up to 3 per plan; to move, restore with your email (OTP)."}},{"@type":"Question","name":"What are play-for-me and challenges?","acceptedAnswer":{"@type":"Answer","text":"Play-for-me: a friend continues your round via a link. Challenge: a link lets a friend play the same round."}},{"@type":"Question","name":"How do refunds work?","acceptedAnswer":{"@type":"Answer","text":"See the refund section of the Terms or email support@nightplay.vn."}},{"@type":"Question","name":"How do I limit my child's play time?","acceptedAnswer":{"@type":"Answer","text":"Open Pop Play, hold the parent lock button for 3 seconds and answer the adults-only question. In the Parents panel, pick a limit from 15 to 120 minutes a day and switch games on or off. When time is up, the game stops and your child is reminded to rest."}}]}]}</script>
 </head>
-<body data-lang="en">
+<body class="home" data-lang="en">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
- <div class="wrap bar">
-  <a class="brand" href="/en/" aria-label="Play Hub"><img src="/lp/img/logo.svg" width="34" height="34" alt=""><span>Play Hub</span></a>
-  <nav class="links" id="hlinks" aria-label="Main"><a class="mx sx" href="#thegioi">Two worlds</a><a href="/play/">Games</a><a href="/en/moi/">New</a><a href="/en/hoc/">Fun Learning</a><a href="/en/ngoaingu/">Languages</a><a class="sx" href="#tinhnang">Features</a><a class="sx" href="#phuhuynh">Parents</a><a class="sx" href="#nightpass">Night Pass</a><a class="mx sx" href="#cachchoi">How to play</a><a class="sx" href="#hoi">FAQ</a><a class="xtra" href="/" hreflang="vi" lang="vi" data-set-lang="vi">Tiếng Việt</a><button class="xtra" type="button" data-theme-toggle>Light / Dark</button><a class="xtra" href="/privacy.html">Privacy</a><a class="xtra" href="/documents.html?lang=en">Documents</a></nav>
-  <div class="tools">
-   <a class="lang" href="/" hreflang="vi" lang="vi" data-set-lang="vi" aria-label="Tiếng Việt">VI</a>
-   <button class="ico" id="themeBtn" type="button" aria-label="Toggle light/dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
-   <a class="btn sm" href="/play/">Play now</a>
-  </div>
- </div>
-</header>
 <main id="main">
-<section class="hero" id="top">
+<section class="hero" id="top" aria-labelledby="hHero">
+ <div class="hero-bg">
+  <picture><source media="(max-width:600px)" srcset="/lp/media/hero-poster-portrait.webp"><img src="/lp/media/hero-poster.webp" width="1280" height="720" alt="Earth at night seen from space, backlit by the Sun" fetchpriority="high" decoding="async"></picture>
+  <video id="heroVid" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture>
+   <source src="/lp/media/hero-portrait.webm" type="video/webm" media="(max-width:600px)"><source src="/lp/media/hero-portrait.mp4" type="video/mp4" media="(max-width:600px)">
+   <source src="/lp/media/hero.webm" type="video/webm"><source src="/lp/media/hero.mp4" type="video/mp4">
+  </video>
+ </div>
  <div class="wrap hero-in">
-  <h1>Short games, one screen, no ads.</h1>
-  <p class="lead">Open and play. No account, nothing to install, works offline. Free to play.</p>
-  <p class="lead" id="about" style="font-size:.95em;opacity:.85">Play Hub (nightplay.vn) is an online learning and play platform that runs in the browser: short ad-free games, Học Vui for primary school students, and Language Learning for English, Japanese and Korean with vocabulary lookup, listening practice, real-speaker pronunciation clips and an AI speaking teacher. Free to try, no account needed.</p>
-  <div class="cta">
-   <a class="btn big" href="/play/" id="heroCta">Play now</a> <a class="btn ghost" href="/join.html?lang=en">🎟️ Enter friend code</a>
-   <div class="doors"><a class="door pop" href="/popplay/"><span class="di" aria-hidden="true">🎈</span><span class="dt"><b>Pop Play</b><small>For kids</small></span></a><a class="door night" href="/cozyplay/"><span class="di" aria-hidden="true">🌙</span><span class="dt"><b>Night Play</b><small>For grown-ups</small></span></a><a class="door learn" href="/en/hoc/"><span class="di" aria-hidden="true"><img src="/shared/art/learn/math/math_head.svg" width="44" height="44" alt=""></span><span class="dt"><b>Fun Learning</b><small>Grades 1–5</small></span></a></div>
+  <h1 id="hHero">Night Play — play, learn and <em>explore</em>. <span class="h1b">Free, no ads.</span></h1>
+  <p class="lead">For kids in grades 1–5, language learners, and anyone who loves space and games. Runs right in your browser, nothing to install.</p>
+  <div class="cta"><a class="btn pri" href="/vu-tru/">Explore the universe</a><a class="btn ghost" href="/play/" data-play>Play games now</a></div>
+  <ul class="badges"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No ads</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No account needed</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Runs in your browser</li></ul>
+ </div>
+ <span class="scrollhint" aria-hidden="true"></span>
+</section>
+
+<section class="sec" id="thegioi" aria-labelledby="hWorlds">
+ <div class="wrap">
+  <p class="kick rv">Five worlds, one place</p>
+  <h2 id="hWorlds" class="rv">Choose your world</h2>
+  <p class="sub rv">Open a card and you are right inside that world.</p>
+  <div class="worlds">
+   <a class="world vt rv" style="--i:0" href="/vu-tru/"><img src="/lp/img/worlds/vutru.webp" width="1000" height="750" alt="Earth in Explore the Universe" loading="lazy" decoding="async"><span class="tag">Free · 3D</span><h3>Explore the Universe</h3><p>Fly through the Solar System, step onto Mars, spin a globe of <!--n:countries-->207<!--/n--> countries and territories.</p></a>
+   <a class="world rv" style="--i:1" href="/hoc/"><img src="/lp/img/worlds/hocvui.webp" width="1000" height="750" alt="Fun Learning screen" loading="lazy" decoding="async"><span class="tag">Grades 1–5</span><h3>Fun Learning</h3><p>Math, Vietnamese, English. Every topic is a game.</p></a>
+   <a class="world rv" style="--i:2" href="/ngoaingu/"><img src="/lp/img/worlds/ngoaingu.webp" width="1000" height="750" alt="Languages screen" loading="lazy" decoding="async"><span class="tag">Talk to an AI</span><h3>Languages</h3><p>Practice speaking English, Japanese and Korean with an AI teacher.</p></a>
+   <a class="world rv" style="--i:3" href="/tinhoc/"><img src="/lp/img/worlds/tinhoc.webp" width="840" height="1120" alt="Computer Science screen" loading="lazy" decoding="async"><span class="tag">Free · Grades 3–12</span><h3>Computer Science</h3><p>Interactive lessons, unlocked grade by grade (in Vietnamese).</p></a>
+   <a class="world rv" style="--i:4" href="/play/"><img src="/lp/img/worlds/game.webp" width="800" height="1040" alt="Game picker screen" loading="lazy" decoding="async"><span class="tag">Free · No ads</span><h3>Games</h3><p>Pop Play for kids, Night Play for grown-ups.</p></a>
   </div>
-  <ul class="badges"><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No ads</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No personal tracking</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Works offline</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Free to play</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Child lock &amp; time limit</li></ul>
-  <div class="marq" role="group" aria-label="Try now: tap a game"><div class="mtrack"><a class="mi pop" href="/popplay/#ten-lua-cua-be" aria-label="Play Baby Rocket"><span class="mimg" aria-hidden="true">🚀<img src="/shared/orbit-icons/ten-lua-cua-be.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Baby Rocket</span></a><a class="mi night" href="/cozyplay/#dap-deadline" aria-label="Play Smash Deadline"><span class="mimg" aria-hidden="true">⏰<img src="/shared/orbit-icons/dap-deadline.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Smash Deadline</span></a><a class="mi pop" href="/popplay/#con-vat-an-so" aria-label="Play Number Munchers"><span class="mimg" aria-hidden="true">🐊<img src="/shared/orbit-icons/con-vat-an-so.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Number Munchers</span></a><a class="mi night" href="/cozyplay/#gia-cho-viet" aria-label="Play Guess the Market Price"><span class="mimg" aria-hidden="true">🛒<img src="/shared/orbit-icons/gia-cho-viet.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Guess the Market Price</span></a><a class="mi pop" href="/popplay/#ve-chu-quai-vat" aria-label="Play Letter Monsters"><span class="mimg" aria-hidden="true">🍎<img src="/shared/orbit-icons/ve-chu-quai-vat.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Letter Monsters</span></a><a class="mi night" href="/cozyplay/#cozy-wings" aria-label="Play Little Wings"><span class="mimg" aria-hidden="true">🐝<img src="/shared/orbit-icons/cozy-wings.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Little Wings</span></a><a class="mi pop" href="/popplay/#nhay-theo-so" aria-label="Play Dance by Numbers"><span class="mimg" aria-hidden="true">💃<img src="/shared/orbit-icons/nhay-theo-so.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Dance by Numbers</span></a><a class="mi night" href="/cozyplay/#xin-nghi" aria-label="Play Boss, I Need a Day Off"><span class="mimg" aria-hidden="true">📝<img src="/shared/orbit-icons/xin-nghi.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Boss, I Need a Day Off</span></a><a class="mi pop" href="/popplay/#thap-vong-mau" aria-label="Play Rainbow Rings"><span class="mimg" aria-hidden="true">🌈<img src="/shared/orbit-icons/thap-vong-mau.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Rainbow Rings</span></a><a class="mi night" href="/cozyplay/#song-sot-cuoi-thang" aria-label="Play Survive to Payday"><span class="mimg" aria-hidden="true">💸<img src="/shared/orbit-icons/song-sot-cuoi-thang.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Survive to Payday</span></a><a class="mi pop" href="/popplay/#lang-cua-be" aria-label="Play Baby&#x27;s Village"><span class="mimg" aria-hidden="true">🏘️<img src="/shared/orbit-icons/lang-cua-be.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Baby&#x27;s Village</span></a><a class="mi night" href="/cozyplay/#cho-hang-kieu-viet" aria-label="Play Overloaded Rider"><span class="mimg" aria-hidden="true">🛵<img src="/shared/orbit-icons/cho-hang-kieu-viet.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Overloaded Rider</span></a><a class="mi pop" href="/popplay/#pop-fly" aria-label="Play Fly &amp; Learn"><span class="mimg" aria-hidden="true">🐦<img src="/shared/orbit-icons/pop-fly.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Fly &amp; Learn</span></a><a class="mi night" href="/cozyplay/#xe-ca-phe" aria-label="Play My Coffee Cart"><span class="mimg" aria-hidden="true">☕<img src="/shared/orbit-icons/xe-ca-phe.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">My Coffee Cart</span></a><a class="mi pop" href="/popplay/#qua-song" aria-label="Play River Crossing"><span class="mimg" aria-hidden="true">⛵<img src="/shared/orbit-icons/qua-song.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">River Crossing</span></a><a class="mi night" href="/cozyplay/#ne-o-ga" aria-label="Play Dodge the Potholes"><span class="mimg" aria-hidden="true">🌧️<img src="/shared/orbit-icons/ne-o-ga.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Dodge the Potholes</span></a><a class="mi pop" href="/popplay/#ten-lua-cua-be" aria-hidden="true" tabindex="-1"><span class="mimg" aria-hidden="true">🚀<img src="/shared/orbit-icons/ten-lua-cua-be.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Baby Rocket</span></a><a class="mi night" href="/cozyplay/#dap-deadline" aria-hidden="true" tabindex="-1"><span class="mimg" aria-hidden="true">⏰<img src="/shared/orbit-icons/dap-deadline.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Smash Deadline</span></a><a class="mi pop" href="/popplay/#con-vat-an-so" aria-hidden="true" tabindex="-1"><span class="mimg" aria-hidden="true">🐊<img src="/shared/orbit-icons/con-vat-an-so.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Number Munchers</span></a><a class="mi night" href="/cozyplay/#gia-cho-viet" aria-hidden="true" tabindex="-1"><span class="mimg" aria-hidden="true">🛒<img src="/shared/orbit-icons/gia-cho-viet.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Guess the Market Price</span></a><a class="mi pop" href="/popplay/#ve-chu-quai-vat" aria-hidden="true" tabindex="-1"><span class="mimg" aria-hidden="true">🍎<img src="/shared/orbit-icons/ve-chu-quai-vat.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Letter Monsters</span></a><a class="mi night" href="/cozyplay/#cozy-wings" aria-hidden="true" tabindex="-1"><span class="mimg" aria-hidden="true">🐝<img src="/shared/orbit-icons/cozy-wings.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Little Wings</span></a><a class="mi pop" href="/popplay/#nhay-theo-so" aria-hidden="true" tabindex="-1"><span class="mimg" aria-hidden="true">💃<img src="/shared/orbit-icons/nhay-theo-so.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Dance by Numbers</span></a><a class="mi night" href="/cozyplay/#xin-nghi" aria-hidden="true" tabindex="-1"><span class="mimg" aria-hidden="true">📝<img src="/shared/orbit-icons/xin-nghi.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Boss, I Need a Day Off</span></a><a class="mi pop" href="/popplay/#thap-vong-mau" aria-hidden="true" tabindex="-1"><span class="mimg" aria-hidden="true">🌈<img src="/shared/orbit-icons/thap-vong-mau.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Rainbow Rings</span></a><a class="mi night" href="/cozyplay/#song-sot-cuoi-thang" aria-hidden="true" tabindex="-1"><span class="mimg" aria-hidden="true">💸<img src="/shared/orbit-icons/song-sot-cuoi-thang.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Survive to Payday</span></a><a class="mi pop" href="/popplay/#lang-cua-be" aria-hidden="true" tabindex="-1"><span class="mimg" aria-hidden="true">🏘️<img src="/shared/orbit-icons/lang-cua-be.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Baby&#x27;s Village</span></a><a class="mi night" href="/cozyplay/#cho-hang-kieu-viet" aria-hidden="true" tabindex="-1"><span class="mimg" aria-hidden="true">🛵<img src="/shared/orbit-icons/cho-hang-kieu-viet.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Overloaded Rider</span></a><a class="mi pop" href="/popplay/#pop-fly" aria-hidden="true" tabindex="-1"><span class="mimg" aria-hidden="true">🐦<img src="/shared/orbit-icons/pop-fly.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Fly &amp; Learn</span></a><a class="mi night" href="/cozyplay/#xe-ca-phe" aria-hidden="true" tabindex="-1"><span class="mimg" aria-hidden="true">☕<img src="/shared/orbit-icons/xe-ca-phe.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">My Coffee Cart</span></a><a class="mi pop" href="/popplay/#qua-song" aria-hidden="true" tabindex="-1"><span class="mimg" aria-hidden="true">⛵<img src="/shared/orbit-icons/qua-song.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">River Crossing</span></a><a class="mi night" href="/cozyplay/#ne-o-ga" aria-hidden="true" tabindex="-1"><span class="mimg" aria-hidden="true">🌧️<img src="/shared/orbit-icons/ne-o-ga.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="mn">Dodge the Potholes</span></a></div></div>
-  <div class="phones"><div class="pfx"><div class="dev l"><div class="scr"><span class="isl"></span><div class="sb"><b>9:41</b><i class="sg"></i><i class="bt"></i></div><img src="/lp/img/shots/hero-nghi.webp" width="585" height="1266" alt="Boss, I Need a Day Off with the startup Night Pass skin" loading="lazy" decoding="async"></div></div><div class="dev c"><div class="scr"><span class="isl"></span><div class="sb"><b>9:41</b><i class="sg"></i><i class="bt"></i></div><img src="/lp/img/shots/hero-cafe.webp" width="585" height="1266" alt="Mama Hen's Egg Pop with the purple neon Night Pass skin" fetchpriority="high" decoding="async"></div></div><div class="dev r"><div class="scr"><span class="isl"></span><div class="sb"><b>9:41</b><i class="sg"></i><i class="bt"></i></div><img src="/lp/img/shots/hero-wings.webp" width="585" height="1266" alt="Love Lost with the night-sky Night Pass skin" loading="lazy" decoding="async"></div></div></div><span class="fchip c1">👑 Night Pass</span><span class="fchip c2">No ads</span><span class="fchip c3">Works offline</span></div>
  </div>
 </section>
 
-<section class="sec alt orbit" id="thegioi" aria-labelledby="hWorlds">
+<section class="sec vt-sec" id="vutru" aria-labelledby="hVt">
  <div class="wrap">
-  <h2 id="hWorlds">Choose your world</h2>
-  <div class="orbsys" id="orbsys" data-lang="en">
-   <article class="world pop"><p class="kick">For kids and the whole family</p><h3>Pop Play</h3><p>12 short games for letters, numbers, colours and rhythm; parents set play time and lock the screen.</p><a class="btn white" href="/popplay/">Enter Pop Play</a></article>
-   <article class="world night"><p class="kick">For grown-ups</p><h3>Night Play</h3><p>20 relaxing games with a Vietnamese twist: deadlines, payday, delivery rides, potholes.</p><a class="btn white" href="/cozyplay/">Enter Night Play</a></article>
-   <div class="orbstage" role="group" aria-label="Two game orbits: drag to spin, hover to pause">
-    <svg class="orbsvg" viewBox="0 0 600 500" aria-hidden="true" focusable="false"><ellipse class="ring night" cx="300" cy="250" rx="262" ry="140" transform="rotate(18 300 250)"/><ellipse class="ring pop" cx="300" cy="250" rx="165" ry="92" transform="rotate(-18 300 250)"/><ellipse class="hit" data-orbit="night" cx="300" cy="250" rx="262" ry="140" transform="rotate(18 300 250)"/><ellipse class="hit" data-orbit="pop" cx="300" cy="250" rx="165" ry="92" transform="rotate(-18 300 250)"/></svg>
-    <svg class="planet" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><clipPath id="plc"><circle cx="32" cy="32" r="30"/></clipPath><radialGradient id="pleo" cx=".38" cy=".32" r=".9"><stop offset="0" stop-color="#5BB8FF"/><stop offset=".55" stop-color="#1F6FE0"/><stop offset="1" stop-color="#0A2F86"/></radialGradient></defs><g clip-path="url(#plc)"><rect width="64" height="64" fill="url(#pleo)"/><path d="M12 15c4-4 10-4 13 0 2 3-1 5-3 7 3 2 5 6 3 10-1 3-4 5-5 9-4-3-6-9-4-14-4-3-6-8-4-12z" fill="#3DBE6A"/><path d="M36 11c5-3 11-1 14 4 2 3-1 6-4 6 3 4 2 9-2 12-3 2-3 7-6 10-4-4-4-10-2-15-3-3-5-7-3-11-1-3 0-5 3-6z" fill="#34A85E"/><path d="M47 40c3-1 6 1 6 4s-3 5-6 4c-2-1-3-5 0-8z" fill="#3DBE6A"/><path d="M20 47c3-1 6 0 6 2s-3 3-6 2c-1-1-1-3 0-4z" fill="#34A85E"/><g fill="#fff" opacity=".78"><ellipse cx="22" cy="20" rx="8" ry="2.2"/><ellipse cx="44" cy="30" rx="9" ry="2.4"/><ellipse cx="30" cy="42" rx="9" ry="2.2"/><ellipse cx="14" cy="34" rx="5" ry="1.7"/></g></g></svg>
-    <a class="sat night" data-orbit="night" data-a="50" style="--x:127;--y:154" href="/cozyplay/#dap-deadline" aria-label="Play Smash Deadline" title="Smash Deadline"><span aria-hidden="true">⏰</span></a><a class="sat night" data-orbit="night" data-a="110" style="--x:-125.9;--y:97.4" href="/cozyplay/#gia-cho-viet" aria-label="Play Guess the Market Price" title="Guess the Market Price"><span aria-hidden="true">🛒</span></a><a class="sat night" data-orbit="night" data-a="170" style="--x:-252.9;--y:-56.6" href="/cozyplay/#cozy-wings" aria-label="Play Little Wings" title="Little Wings"><span aria-hidden="true">🐝</span></a><a class="sat night" data-orbit="night" data-a="230" style="--x:-127;--y:-154" href="/cozyplay/#xin-nghi" aria-label="Play Boss, I Need a Day Off" title="Boss, I Need a Day Off"><span aria-hidden="true">📝</span></a><a class="sat night" data-orbit="night" data-a="290" style="--x:125.9;--y:-97.4" href="/cozyplay/#song-sot-cuoi-thang" aria-label="Play Survive to Payday" title="Survive to Payday"><span aria-hidden="true">💸</span></a><a class="sat night" data-orbit="night" data-a="350" style="--x:252.9;--y:56.6" href="/cozyplay/#cho-hang-kieu-viet" aria-label="Play Overloaded Rider" title="Overloaded Rider"><span aria-hidden="true">🛵</span></a><a class="sat pop" data-orbit="pop" data-a="20" style="--x:157.2;--y:-18" href="/popplay/#ten-lua-cua-be" aria-label="Play Baby Rocket" title="Baby Rocket"><span aria-hidden="true">🚀</span></a><a class="sat pop" data-orbit="pop" data-a="80" style="--x:55.2;--y:77.3" href="/popplay/#con-vat-an-so" aria-label="Play Number Munchers" title="Number Munchers"><span aria-hidden="true">🐊</span></a><a class="sat pop" data-orbit="pop" data-a="140" style="--x:-101.9;--y:95.3" href="/popplay/#ve-chu-quai-vat" aria-label="Play Letter Monsters" title="Letter Monsters"><span aria-hidden="true">🍎</span></a><a class="sat pop" data-orbit="pop" data-a="200" style="--x:-157.2;--y:18" href="/popplay/#nhay-theo-so" aria-label="Play Dance by Numbers" title="Dance by Numbers"><span aria-hidden="true">💃</span></a><a class="sat pop" data-orbit="pop" data-a="260" style="--x:-55.2;--y:-77.3" href="/popplay/#thap-vong-mau" aria-label="Play Rainbow Rings" title="Rainbow Rings"><span aria-hidden="true">🌈</span></a><a class="sat pop" data-orbit="pop" data-a="320" style="--x:101.9;--y:-95.3" href="/popplay/#lang-cua-be" aria-label="Play Baby's Village" title="Baby's Village"><span aria-hidden="true">🏘️</span></a>
-    <button class="orbsnd" type="button" hidden aria-pressed="false" aria-label="Turn orbit sound on"><span aria-hidden="true">🔇</span></button>
-   </div>
+  <p class="kick rv">Explore the Universe</p>
+  <h2 id="hVt" class="rv">Fly from the Sun to your own home</h2>
+  <p class="sub rv">A 3D Solar System, standing on Mars and the Moon, a globe you can spin to any country with 360° street photos and narration in Vietnamese and English. Free, right in your browser.</p>
+  <div class="vt-strip">
+   <a class="vt-shot rv" style="--i:0" href="/en/vu-tru/trai-dat/"><img src="/lp/img/vutru/trai-dat.webp" width="1000" height="750" alt="Earth in Explore the Universe" loading="lazy" decoding="async"><span>Earth<small>From orbit down to every country</small></span></a>
+   <a class="vt-shot rv" style="--i:1" href="/vu-tru/#sao-hoa"><img src="/lp/img/vutru/dat-chan-sao-hoa.webp" width="1000" height="750" alt="Standing on the surface of Mars" loading="lazy" decoding="async"><span>Stand on Mars<small>Fly in and walk the surface</small></span></a>
+   <a class="vt-shot rv" style="--i:2" href="/vu-tru/#walk-halong"><img src="/lp/img/vutru/ha-long-3d.webp" width="1000" height="750" alt="Ha Long Bay in 3D" loading="lazy" decoding="async"><span>Ha Long Bay 3D<small>3D terrain you can walk through</small></span></a>
+   <a class="vt-shot rv" style="--i:3" href="/vu-tru/"><img src="/lp/img/vutru/hien-tuong.webp" width="1000" height="750" alt="Simulated natural phenomena on Earth" loading="lazy" decoding="async"><span>Phenomena<small>Eclipses, auroras, storms and more</small></span></a>
   </div>
+  <div class="vt-stats">
+   <div class="stat rv" style="--i:0"><b data-stat="bodies" data-count="28">28</b><span>celestial bodies: the Sun, planets, moons and small bodies</span></div>
+   <div class="stat rv" style="--i:1"><b data-stat="countries" data-count="207">207</b><span>countries and territories on the globe</span></div>
+   <div class="stat rv" style="--i:2"><b data-stat="panos" data-count="69">69</b><span>countries with 360° street photos to step into</span></div>
+   <div class="stat rv" style="--i:3"><b data-stat="fx" data-count="21">21</b><span>real and simulated phenomena</span></div>
+   <div class="stat rv" style="--i:4"><b class="sm">VI · EN</b><span>narration voices and bilingual captions</span></div>
+  </div>
+  <div class="vt-links rv"><a href="/en/vu-tru/#sao-hoa">Mars</a><a href="/en/vu-tru/#country-VNM">Vietnam</a><a href="/en/vu-tru/#walk-halong">Ha Long Bay 3D</a><a href="/en/vu-tru/quoc-gia/">All countries</a><a href="/en/vu-tru/mat-trang/">The Moon</a></div>
+  <a class="btn pri rv" href="/vu-tru/">Enter Explore the Universe</a>
+  <p class="vt-src">Body data: NASA. Country data: Natural Earth, Wikidata, the World Bank, Wikipedia (CC BY-SA). 360° photos: Wikimedia Commons, with author and license on each photo.</p>
  </div>
 </section>
 
 <section class="sec" id="hocvui" aria-labelledby="hLearn">
- <div class="wrap">
-  <h2 id="hLearn">Fun Learning: learn with AI for Grades 1–5</h2>
-  <p class="hvsub">Math, Vietnamese and English following Vietnam’s 2018 curriculum. Every topic is a game, the AI tutor only hints step by step, and parents get an evening report.</p>
-  <p class="hvslogan">Learning with joy, play with purpose. 🌱</p>
-  <p class="hvall"><a href="/en/hoc/">See all Fun Learning subjects →</a></p>
-  <div class="hv"><a class="hvc s1" href="/en/hoc/toan/"><span class="hvi" data-m="mochi" aria-hidden="true"><img src="/shared/art/learn/math/math_head.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="hvt"><b>Mochi Math</b><span>Addition, times tables, fractions, Grade 6 prep</span></span><span class="hvg">View subject →</span></a><a class="hvc s2" href="/en/hoc/tieng-viet/"><span class="hvi" data-m="mam" aria-hidden="true"><img src="/shared/art/learn/vietnamese/vietnamese_head.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="hvt"><b>Mầm Vietnamese</b><span>Letter blends, spelling, comprehension, paragraph writing</span></span><span class="hvg">View subject →</span></a><a class="hvc s3" href="/en/hoc/tieng-anh/"><span class="hvi" data-m="bibi" aria-hidden="true"><img src="/shared/art/learn/english/english_head.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="hvt"><b>Bibi English</b><span>Picture vocabulary, listen-and-choose, sentence building</span></span><span class="hvg">View subject →</span></a></div>
+ <div class="wrap feat">
+  <div class="copy">
+   <p class="kick rv">Fun Learning</p>
+   <h2 id="hLearn" class="rv">Learn through play, for grades 1–5</h2>
+   <p class="sub rv">Math, Vietnamese and English following Vietnam's 2018 curriculum. Every topic is a small game, so kids learn as they play.</p>
+   <ul class="pts rv"><li><b>Learn by playing:</b> kids pick their own companion for each subject.</li><li><b>Peace of mind for parents:</b> a nightly report, timers and screen lock.</li></ul>
+   <a class="btn pri rv" href="/hoc/">Open Fun Learning</a>
+  </div>
+  <div class="pic rv"><img src="/lp/img/worlds/hocvui.webp" width="1000" height="750" alt="Fun Learning: pick a companion" loading="lazy" decoding="async"></div>
  </div>
 </section>
 
-<section class="sec" id="ngoaingu" aria-labelledby="hLang">
- <div class="wrap">
-  <div class="nn">
-   <img class="nn-mascot" src="/ngoaingu/assets/mascot.svg" width="150" height="150" alt="" loading="lazy" decoding="async">
-   <h2 id="hLang">Languages: practise speaking English, Japanese and Korean with AI</h2>
-   <p class="hvsub">Chat with Bubi the mascot and practise short lines for everyday situations right in your browser: no app. Children under 13 get a safe-content filter. A paid AI plan is there if you want more practice.</p>
-   <div class="nn-cta"><a class="btn white" href="/en/ngoaingu/">Learn more about Languages →</a><a class="btn wo" href="/en/ngoaingu/learn/">Open the learning hub →</a></div>
+<section class="sec alt" id="ngoaingu" aria-labelledby="hLang">
+ <div class="wrap feat flip">
+  <div class="copy">
+   <p class="kick rv">Languages</p>
+   <h2 id="hLang" class="rv">Practice English, Japanese and Korean with AI</h2>
+   <p class="sub rv">Chat with the mascot Bubi and practice short sentences in real situations, right on the web, no app to install. Children under 13 get safe-content filtering. A paid AI plan is available if you want to practice more.</p>
+   <div class="mini rv"><a href="/ngoaingu/hoc/">Open the learning center</a><a href="/ngoaingu/">Learn more</a></div>
   </div>
+  <div class="pic rv"><img src="/lp/img/worlds/ngoaingu.webp" width="1000" height="750" alt="Languages: pick an age to start" loading="lazy" decoding="async"></div>
+ </div>
+</section>
+
+<section class="sec" id="tinhoc" aria-labelledby="hCs">
+ <div class="wrap feat">
+  <div class="copy">
+   <p class="kick rv">Computer Science</p>
+   <h2 id="hCs" class="rv">Computer Science for grades 3–12, learned by doing</h2>
+   <p class="sub rv">From getting to know the computer and word processing to drag-and-drop coding and basic Python: interactive lessons that run in your browser, unlocked grade by grade. Lessons are in Vietnamese.</p>
+   <a class="btn pri rv" href="/tinhoc/">Choose your grade</a>
+  </div>
+  <div class="pic tall rv"><img src="/lp/img/worlds/tinhoc.webp" width="840" height="1120" alt="Computer Science: choose grade 3 to 12" loading="lazy" decoding="async"></div>
+ </div>
+</section>
+
+<section class="sec alt" id="game" aria-labelledby="hGames">
+ <div class="wrap">
+  <p class="kick rv">Games</p>
+  <h2 id="hGames" class="rv">Pick a game and play</h2>
+  <p class="sub rv">Pop Play: 20 games for kids. Night Play: 20 stress-relief games with a Vietnamese flavor. No ads, open and play.</p>
+  <div class="games">
+   <a class="gcard rv" style="--i:0" href="/popplay/#pop-fly"><span class="gi" aria-hidden="true">🐦</span><b>Fun Flappy Bird</b><small>Fly and grab letters non-stop.</small></a>
+   <a class="gcard rv" style="--i:1" href="/popplay/#con-vat-an-so"><span class="gi" aria-hidden="true">🐊</span><b>Number-Eating Animals</b><small>Feed the animal the numbers drifting across the screen.</small></a>
+   <a class="gcard rv" style="--i:2" href="/cozyplay/#dap-deadline"><span class="gi" aria-hidden="true">⏰</span><b>Smash the Deadline</b><small>Countdown, combos, smash non-stop.</small></a>
+   <a class="gcard rv" style="--i:3" href="/cozyplay/#shipper-sieu-toc"><span class="gi" aria-hidden="true">📦</span><b>Super Fast Courier</b><small>Real-time delivery runs.</small></a>
+  </div>
+  <div class="gnote rv"><span>No account needed.</span><span><a class="btn ghost" href="/play/" data-play>See all games</a></span></div>
  </div>
 </section>
 
 <section class="sec" id="phuhuynh" aria-labelledby="hParents">
  <div class="wrap">
-  <h2 id="hParents">Parents in control: lock and time limit</h2>
+  <p class="kick rv">Parents and privacy</p>
+  <h2 id="hParents" class="rv">Parents in control, your data stays yours</h2>
+  <p class="sub rv">Pop Play has a dedicated area for parents. Free, no account needed.</p>
   <div class="pgrid">
-   <div class="pleft">
-    <p class="psub"><span class="chip-free">Free</span> Pop Play has a dedicated area for parents. Free, no account needed.</p>
-    <div class="pcards"><article class="pcard"><span class="pi" aria-hidden="true">⏱</span><div><h3>Daily play-time limit</h3><p>Pick 15, 30, 45, 60, 90 or 120 minutes a day. When time is up, the game stops and your child sees a rest reminder.</p></div></article><article class="pcard"><span class="pi" aria-hidden="true">🔒</span><div><h3>Lock the play screen</h3><p>While your child plays, the exit button is hidden; leaving needs the parent gate.</p></div></article><article class="pcard"><span class="pi" aria-hidden="true">✅</span><div><h3>Choose the games</h3><p>Turn each of the 12 games on or off; games switched off disappear from the grid.</p></div></article><article class="pcard"><span class="pi" aria-hidden="true">🧮</span><div><h3>Adult question gate</h3><p>To open the parents area, hold the lock button for 3 seconds and answer an adults-only question.</p></div></article></div>
-    <p class="fine">Full-screen lock depends on the browser; on iPhone, add Pop Play to your Home Screen. Pop Play has no ads, no personal tracking and no name field.</p>
-    <p class="pcta"><a class="btn big" href="/popplay/">Try Pop Play</a> <a class="btn ghost" href="/privacy.html">Read our children policy</a></p>
-   </div>
-   <div class="pshots"><div class="dev p1"><div class="scr"><span class="isl"></span><div class="sb"><b>9:41</b><i class="sg"></i><i class="bt"></i></div><img src="/lp/img/shots/parent-settings.webp" width="585" height="1266" alt="Pop Play parent settings: play-time limit and game choice for your child" loading="lazy" decoding="async"></div></div><div class="dev p2"><div class="scr"><span class="isl"></span><div class="sb"><b>9:41</b><i class="sg"></i><i class="bt"></i></div><img src="/lp/img/shots/parent-timeup.webp" width="585" height="1266" alt="Rest reminder screen shown when the daily play time is used up" loading="lazy" decoding="async"></div></div></div>
+   <article class="pcard glass rv" style="--i:0"><span class="pi" aria-hidden="true">⏱</span><div><h3>Daily play timer</h3><p>Pick 15, 30, 45, 60, 90 or 120 minutes a day. When time is up, the game stops and your child sees a rest reminder.</p></div></article>
+   <article class="pcard glass rv" style="--i:1"><span class="pi" aria-hidden="true">🔒</span><div><h3>Locked play screen</h3><p>While your child plays, the exit button is hidden; leaving needs the parent gate (hold the lock for 3 seconds, answer an adults-only question).</p></div></article>
+   <article class="pcard glass rv" style="--i:2"><span class="pi" aria-hidden="true">✅</span><div><h3>Choose your child's games</h3><p>Turn each of the 20 games on or off; games turned off are hidden from the grid.</p></div></article>
+   <article class="pcard glass rv" style="--i:3"><span class="pi" aria-hidden="true">🛡</span><div><h3>Straight talk on data</h3><p>No ads, no tracking cookies, no selling data. We only count anonymous opens and games played; Pop Play has no accounts and no name field.</p></div></article>
   </div>
+  <p class="fine rv">Full-screen lock depends on the browser; on iPhone, add Pop Play to the Home Screen. Shared photos and videos are made on your device and never uploaded.</p>
+  <div class="cta-row rv"><a class="btn pri" href="/popplay/">Try Pop Play</a><a class="btn ghost" href="/privacy.html">Read the Privacy Policy</a></div>
  </div>
 </section>
 
-<section class="sec" id="game" aria-labelledby="hGames">
+<section class="sec" id="hoi" aria-labelledby="hFaq">
  <div class="wrap">
-  <h2 id="hGames">Pick a game, play instantly</h2>
-  <div class="games"><a class="gcard pop" href="/popplay/#pop-fly"><span class="gi" aria-hidden="true">🐦</span><span class="gt"><b>Fly &amp; Learn</b><small>Fly and collect letters.</small></span></a><a class="gcard pop" href="/popplay/#con-vat-an-so"><span class="gi" aria-hidden="true">🐊</span><span class="gt"><b>Number Munchers</b><small>Feed the animals the numbers drifting across the screen.</small></span></a><a class="gcard pop" href="/popplay/#ve-chu-quai-vat"><span class="gi" aria-hidden="true">🍎</span><span class="gt"><b>Letter Monsters</b><small>Trace letters stroke by stroke, at your own pace, no clock.</small></span></a><a class="gcard pop" href="/popplay/#nhay-theo-so"><span class="gi" aria-hidden="true">💃</span><span class="gt"><b>Dance by Numbers</b><small>Dance in rhythm, in real time.</small></span></a><a class="gcard pop" href="/popplay/#lang-cua-be"><span class="gi" aria-hidden="true">🏘️</span><span class="gt"><b>Baby's Village</b><small>Letter and number puzzles at your own pace, you never lose.</small></span></a><a class="gcard pop" href="/popplay/#qua-song"><span class="gi" aria-hidden="true">⛵</span><span class="gt"><b>River Crossing</b><small>Turn-based river puzzles, no clock, you never lose.</small></span></a><a class="gcard night" href="/cozyplay/#dap-deadline"><span class="gi" aria-hidden="true">⏰</span><span class="gt"><b>Smash Deadline</b><small>Countdown, combos, non-stop smashing.</small></span></a><a class="gcard night" href="/cozyplay/#song-sot-cuoi-thang"><span class="gi" aria-hidden="true">💸</span><span class="gt"><b>Survive to Payday</b><small>Every situation comes with a countdown.</small></span></a><a class="gcard night" href="/cozyplay/#gia-cho-viet"><span class="gi" aria-hidden="true">🛒</span><span class="gt"><b>Guess the Market Price</b><small>Turn-based price guessing, no clock.</small></span></a><a class="gcard night" href="/cozyplay/#xin-nghi"><span class="gi" aria-hidden="true">📝</span><span class="gt"><b>Boss, I Need a Day Off</b><small>Pick your excuse turn by turn, no clock.</small></span></a><a class="gcard night" href="/cozyplay/#shipper-sieu-toc"><span class="gi" aria-hidden="true">📦</span><span class="gt"><b>Speedy Shipper</b><small>Real-time delivery run.</small></span></a><a class="gcard night" href="/cozyplay/#cozy-wings"><span class="gi" aria-hidden="true">🐝</span><span class="gt"><b>Little Wings</b><small>Keep flying, keep dodging obstacles.</small></span></a></div>
-  <p class="center"><a class="btn ghost" href="/play/">See all games</a></p>
- </div>
-</section>
-
-<section class="sec alt" id="tinhnang" aria-labelledby="hFeat">
- <div class="wrap">
-  <h2 id="hFeat">Highlights</h2>
-  <div class="feats"><article class="feat"><span class="fi" aria-hidden="true">⚡</span><h3>Instant play</h3><p>No account, no download; add to your home screen like an app.</p></article><article class="feat"><span class="fi" aria-hidden="true">📴</span><h3>Works offline</h3><p>Open once, play without Internet next time.</p></article><article class="feat"><span class="fi" aria-hidden="true">👥</span><h3>Play together</h3><p>2 games on a phone, up to 4–6 on a tablet or computer, on one screen for family or friends.</p></article><article class="feat"><span class="fi" aria-hidden="true">🤝</span><h3>Play-for-me and challenges</h3><p>Send a link so a friend continues your round, or beats your score on the same round.</p></article><article class="feat"><span class="fi" aria-hidden="true">▶️</span><h3>Resume</h3><p>Leave mid-round and pick up later (kept 7 days).</p></article><article class="feat"><span class="fi" aria-hidden="true">🏆</span><h3>Voluntary leaderboard</h3><p>You appear only when you tap "Share score".</p></article><article class="feat"><span class="fi" aria-hidden="true">🔒</span><h3>Child lock &amp; time limit</h3><p>Parents set a daily play time, choose the games and lock the screen.</p></article></div>
- </div>
-</section>
-
-<section class="sec" id="cachchoi" aria-labelledby="hHow">
- <div class="wrap">
-  <h2 id="hHow">How to play in 3 steps</h2>
-  <ol class="steps"><li><b>Open</b> nightplay.vn and tap a game icon.</li><li><b>Pick</b> a mode or difficulty and press the big Play button.</li><li><b>Play, then</b> share your score, challenge a friend, or leave with ← (your round is kept).</li></ol>
- </div>
-</section>
-
-<section class="sec alt" id="nightpass" aria-labelledby="hPass">
- <div class="wrap">
-  <h2 id="hPass">Night Pass: unlock extra modes and looks, pay once, no auto-renewal</h2>
-  <ul class="plans" aria-label="Night Pass plans"><li class="plan"><h3>1 day</h3><p class="pp">9,000 VND</p><p class="pd">1 day</p><p class="pn">A trial, no commitment</p></li><li class="plan"><h3>1 week</h3><p class="pp">18,000 VND</p><p class="pd">7 days</p><p class="pn">≈ 72,000 VND/month</p></li><li class="plan best"><span class="badge">Most popular</span><h3>1 month</h3><p class="pp">36,000 VND</p><p class="pd">30 days</p><p class="pn">Cheaper than a coffee</p></li><li class="plan"><h3>1 year</h3><p class="pp">199,000 VND</p><p class="pd">365 days</p><p class="pn">≈ 16,600 VND/month, best value</p></li></ul>
-  <ul class="perks"><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Extra modes and difficulties in each game</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Special looks for each game, with a free basic look in every game</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>In Smash the Deadline: Endless, Daily challenge, Boss, 4 difficulties, bigger boards and stats</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Still no ads, no personal tracking</li></ul>
-  <p class="muted">You can play every game without buying anything, with no time limit (parents can set a timer if they want), in the basic mode and basic look. Night Pass unlocks extra modes, difficulties and special looks; you can try each game once a day.</p>
-  <p class="fine">Valid for the number of days in the plan, no auto-renewal; when it ends you return to Free. Payment by VietQR bank transfer. See the Terms.</p>
-  <p class="center"><a class="btn big" href="/subscribe.html">See Night Pass plans</a></p>
- </div>
-</section>
-
-<section class="sec" id="riengtu" aria-labelledby="hPriv">
- <div class="wrap narrow">
-  <h2 id="hPriv">Plain words about your data and your child's</h2>
-  <ul class="perks one"><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No ads, no tracking cookies, no data sales.</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Only anonymous counts of opens and games played; no IP in the statistics.</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Pop Play: no accounts, no name fields; leaderboard names are auto-generated (e.g. "Happy Cat 42").</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Parental gate (an adult question), daily time limit set by parents, screen lock while the child plays.</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Share images/videos are made on-device, never uploaded. Play-for-me results are end-to-end encrypted and deleted within 24 hours.</li></ul>
-  <p class="center"><a class="btn ghost" href="/privacy.html">Read the Privacy Policy</a></p>
- </div>
-</section>
-
-<section class="sec alt" id="hoi" aria-labelledby="hFaq">
- <div class="wrap narrow">
-  <h2 id="hFaq">Frequently asked questions</h2>
-  <div class="faq"><details><summary>Is it free?</summary><p>Free to play every game, no account. Night Pass is an optional plan unlocking extra modes, difficulties and special looks in each game.</p></details><details><summary>Do I need to install anything?</summary><p>No. Open nightplay.vn in your browser; you can add it to the home screen.</p></details><details><summary>Does it work offline?</summary><p>Yes, after one online visit. Server features (Night Pass check, leaderboard, play-for-me) need a connection.</p></details><details><summary>Is it safe for my child?</summary><p>Pop Play has no accounts, ads or name fields; parents set time limits and lock the screen. Please stay with young children.</p></details><details><summary>What data do you collect?</summary><p>Anonymous counts while playing; an email only if you buy Night Pass. See the Privacy Policy.</p></details><details><summary>Does Night Pass auto-renew?</summary><p>No. When it ends you return to Free; nothing is charged automatically.</p></details><details><summary>How many devices?</summary><p>Up to 3 per plan; to move, restore with your email (OTP).</p></details><details><summary>What are play-for-me and challenges?</summary><p>Play-for-me: a friend continues your round via a link. Challenge: a link lets a friend play the same round.</p></details><details><summary>How do refunds work?</summary><p>See the refund section of the Terms or email support@nightplay.vn.</p></details><details><summary>How do I limit my child's play time?</summary><p>Open Pop Play, hold the parent lock button for 3 seconds and answer the adults-only question. In the Parents panel, pick a limit from 15 to 120 minutes a day and switch games on or off. When time is up, the game stops and your child is reminded to rest.</p></details></div>
+  <h2 id="hFaq" class="rv">Frequently asked questions</h2>
+  <div class="faq rv">
+   <details><summary>Is it free?</summary><p>Free to play every game, no account.</p></details>
+   <details><summary>Is Explore the Universe free?</summary><p>Yes. Explore the Universe is free in your browser, with no account.</p></details>
+   <details><summary>Do I need to install anything?</summary><p>No. Open nightplay.vn in your browser; you can add it to the home screen. Explore the Universe needs a modern browser with 3D graphics (WebGL) on a phone, tablet or computer.</p></details>
+   <details><summary>Where do the Explore the Universe facts come from?</summary><p>Body data comes from NASA (Planetary Fact Sheet, Solar System Exploration, JPL). Country data comes from Natural Earth, Wikidata, the World Bank and Wikipedia (CC BY-SA); 360° photos come from Wikimedia Commons, with author and license shown on each photo.</p></details>
+   <details><summary>Does it work offline?</summary><p>Yes, after one online visit. Server features (leaderboard, play-for-me) need a connection.</p></details>
+   <details><summary>Is it safe for my child?</summary><p>Pop Play has no accounts, ads or name fields; parents set time limits and lock the screen. Please stay with young children.</p></details>
+   <details><summary>What data do you collect?</summary><p>Anonymous counts while playing. See the Privacy Policy.</p></details>
+   <details><summary>How many devices?</summary><p>Up to 3 per plan; to move, restore with your email (OTP).</p></details>
+   <details><summary>What are play-for-me and challenges?</summary><p>Play-for-me: a friend continues your round via a link. Challenge: a link lets a friend play the same round.</p></details>
+   <details><summary>How do refunds work?</summary><p>See the refund section of the Terms or email support@nightplay.vn.</p></details>
+   <details><summary>How do I limit my child's play time?</summary><p>Open Pop Play, hold the parent lock button for 3 seconds and answer the adults-only question. In the Parents panel, pick a limit from 15 to 120 minutes a day and switch games on or off. When time is up, the game stops and your child is reminded to rest.</p></details>
+  </div>
  </div>
 </section>
 
 <section class="sec endcta">
- <div class="wrap center">
-  <h2>Ready for a quick round?</h2>
-  <p><a class="btn big" href="/play/">Play now</a></p>
+ <div class="wrap">
+  <h2 class="rv">Ready to fly, learn or play?</h2>
+  <div class="cta-row rv"><a class="btn pri" href="/en/vu-tru/">Explore the universe</a><a class="btn ghost" href="/play/" data-play>Play games now</a></div>
  </div>
 </section>
 </main>
-
-<footer class="foot">
- <div class="wrap">
-  <div class="fcols">
-   <div class="fl">
-     <a class="brand" href="/en/" aria-label="Play Hub"><img src="/lp/img/logo.svg" width="34" height="34" alt=""><span>Play Hub</span></a>
-    <p class="copy">&copy; <span id="yr">2026</span> Play Hub · <a class="lang" href="/" hreflang="vi" lang="vi" data-set-lang="vi">Tiếng Việt</a></p>
-   </div>
-   <div class="fr">
-   <nav class="flinks" id="flinks" aria-label="Footer">
-    <a href="/popplay/">Pop Play</a><a href="/cozyplay/">Night Play</a><a href="/en/moi/">New</a><a href="/en/hoc/">Fun Learning</a><a href="/en/ngoaingu/">Languages</a><a href="/en/vu-tru/">Explore the Universe</a><a href="/en/products/">Products</a><a href="/subscribe.html">Night Pass</a>
-    <a href="/join.html?lang=en">Friend code</a><a href="/voice.html?lang=en">Voice</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a><a href="/documents.html?lang=en">Documents</a><a href="/en/feedback/">Feedback</a>
-    <a href="mailto:support@nightplay.vn">Contact: support@nightplay.vn</a>
-   </nav>
-   </div>
+<!--np-footer:start-->
+<footer class="np-ft" id="npFooter">
+ <div class="np-ft-in">
+  <div class="np-ft-brand">
+   <a class="np-ft-logo" href="/en/" aria-label="Night Play, home"><img src="/lp/img/logo.svg" width="34" height="34" alt="">Night Play</a>
+   <p class="np-ft-tag">Night Play — play, learn and explore. Free, no ads.</p>
+   <div class="np-ft-ctl"><a class="np-ft-lang" href="/" hreflang="vi" lang="vi" data-set-lang="vi">Tiếng Việt</a>
+    <button type="button" class="np-ft-th" role="switch" aria-checked="false" aria-label="Dark mode"><span class="np-ft-thk"></span><span class="np-ft-thl">Dark mode</span></button></div>
   </div>
-  <div id="operator" class="op" hidden></div>
-  <p class="op bct-row"><a class="bct" href="https://online.gov.vn/nen-tang/b8cbe783-cdb4-45c1-ab08-80acf4fb7079" target="_blank" rel="noopener" title="Notified to the Ministry of Industry and Trade of Vietnam"><img src="https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaThongBao.png" alt="Notified to the Ministry of Industry and Trade" width="118" height="44" style="height:44px;width:118px" loading="lazy"></a></p>
+  <nav class="np-ft-cols" aria-label="Footer"><section class="np-ft-col"><h3 class="np-ft-h"><button type="button" class="np-ft-tg" aria-expanded="true" aria-controls="npft0"><span>EXPLORE</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></h3><ul id="npft0"><li><a href="/en/vu-tru/">3D Solar System</a></li><li><a href="/en/vu-tru/#earth">Earth and 207 countries</a></li><li><a href="/en/vu-tru/quoc-gia/">Step into 360°</a></li><li><a href="/en/moi/">What is new</a></li></ul></section><section class="np-ft-col"><h3 class="np-ft-h"><button type="button" class="np-ft-tg" aria-expanded="true" aria-controls="npft1"><span>LEARN</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></h3><ul id="npft1"><li><a href="/en/hoc/">Fun Learning, grades 1–5</a></li><li><a href="/tinhoc/">Computing, grades 3–12</a></li><li><a href="/en/hoc/parents/">Parents and privacy</a></li></ul></section><section class="np-ft-col"><h3 class="np-ft-h"><button type="button" class="np-ft-tg" aria-expanded="true" aria-controls="npft2"><span>LANGUAGES</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></h3><ul id="npft2"><li><a href="/en/ngoaingu/vocab/?lang=en">English</a></li><li><a href="/en/ngoaingu/vocab/?lang=ja">Japanese</a></li><li><a href="/en/ngoaingu/vocab/?lang=ko">Korean</a></li><li><a href="/en/ngoaingu/learn/">Learning centre</a></li><li><a href="/en/ngoaingu/plans/">7 and 30-day plans</a></li><li><a href="/en/ngoaingu/situations/">Situations</a></li><li><a href="/en/ngoaingu/tools/">Grammar check</a></li></ul></section><section class="np-ft-col"><h3 class="np-ft-h"><button type="button" class="np-ft-tg" aria-expanded="true" aria-controls="npft3"><span>GAMES</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></h3><ul id="npft3"><li><a href="/popplay/">Pop Play</a></li><li><a href="/cozyplay/">Cozy and Night Play</a></li><li><a href="/play/">All games</a></li><li><a href="/en/moi/">What is new</a></li><li><a href="/join.html?lang=en">Friend code</a></li></ul></section><section class="np-ft-col"><h3 class="np-ft-h"><button type="button" class="np-ft-tg" aria-expanded="true" aria-controls="npft4"><span>SUPPORT AND LEGAL</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></h3><ul id="npft4"><li><a href="mailto:support@nightplay.vn" class="np-ft-mailink"><span class="np-ft-lbl">Contact:</span><span class="np-ft-mail">support@nightplay.vn</span></a></li><li><a href="/en/feedback/">Feedback</a></li><li><a href="/privacy.html">Privacy Policy</a></li><li><a href="/terms.html">Terms of Use</a></li><li><a href="/documents.html?lang=en">Documents</a></li><li><a href="/voice.html?lang=en">Voice</a></li><li><a href="/en/ngoaingu/sources/">Data and image sources</a></li><li><a href="/en/products/">Products</a></li><li><a href="/bai-viet/">Articles</a></li></ul></section></nav>
  </div>
+ <div class="np-ft-base"><div class="np-ft-in2">
+  <p class="np-ft-copy"><span>&copy; <span id="yr">2026</span> Night Play</span><span class="np-ft-sep" aria-hidden="true">·</span><span>No ads · We never sell data</span><span class="np-ft-pv"><span class="np-ft-sep" aria-hidden="true">·</span><a href="/privacy.html">Privacy Policy</a></span></p>
+  <div id="operator" class="op" hidden></div>
+  <a class="np-ft-bct" href="https://online.gov.vn/nen-tang/b8cbe783-cdb4-45c1-ab08-80acf4fb7079" target="_blank" rel="noopener" title="Notified to the Ministry of Industry and Trade of Vietnam"><img src="https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaThongBao.png" alt="Notified to the Ministry of Industry and Trade" width="118" height="44" style="height:44px;width:118px" loading="lazy"></a>
+ </div></div>
 </footer>
-<script>/* Người đã từng chơi: chỉ ĐỌC khoá localStorage có sẵn (np-resume:*, np-hi-*, np-rails-played, xx-save), không ghi, không gửi đi; không đọc được thì giữ bản người mới. HTML tĩnh vẫn là "Play now" cho Google. */
-try{var ks=[],played=0,resume=0;for(var i=0;i<localStorage.length;i++)ks.push(localStorage.key(i)||"");
-for(i=0;i<ks.length;i++){var k=ks[i];if(/^np-resume:/.test(k)){played=1;try{var r=JSON.parse(localStorage.getItem(k));if(r&&r.state&&typeof r.state==="object"&&Date.now()-r.ts<6048e5&&Date.now()-r.ts>=0)resume=1}catch(e){}}else if(/^np-hi-/.test(k)||k==="np-rails-played"||/^[a-z]{2}-save$/.test(k))played=1}
-if(played){document.documentElement.setAttribute("data-played","1");var as=document.querySelectorAll('a.btn[href="/play/"]');for(i=0;i<as.length;i++)as[i].textContent="Continue playing";var hb=document.querySelector(".top .btn.sm");if(hb)hb.textContent="Continue";
-if(resume){}}}catch(e){}
-</script>
+<!--np-footer:end-->
 <script>window.LANDING_OP={"operator":"Website owner","address":"Address","taxId":"Tax / business ID","license":"Ministry of Industry and Trade notice"}</script>
 <script src="/shared/site.js" defer></script>
 <script src="/shared/track.js" defer></script>
-<script src="/lp/landing.js" defer></script>
-<script src="/lp/marq-wave.js" defer></script>
-<script src="/shared/orbit.js" defer></script>
+<script src="/lp/home.js" defer></script>
+<script src="/lp/home-hover.js" defer></script>
+<script src="/shared-nav/np-footer.js" defer></script>
+<link rel="preload" href="/shared-nav/nav-data.json" as="fetch" crossorigin>
+<script type="module" src="/shared-nav/np-nav.js" data-active=""></script>
 <script src="/shared/offline.js" defer></script>
 </body>
 </html>

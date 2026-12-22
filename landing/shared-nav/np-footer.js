@@ -1,0 +1,21 @@
+/* Chân trang chung: gập/mở cột trên điện thoại (<=600px), công tắc sáng/tối. HTML do scripts/build-footer.js sinh (liên kết có sẵn cho SEO, không cần JS). */
+(function () {
+  "use strict";
+  var ft = document.getElementById("npFooter"); if (!ft) return;
+  var R = document.documentElement, mq = matchMedia("(max-width: 600px)"), tgs = [].slice.call(ft.querySelectorAll(".np-ft-tg"));
+  function layout() {
+    ft.classList.add("np-ft-js");
+    tgs.forEach(function (b) { b.closest(".np-ft-col").classList.toggle("np-shut", mq.matches); b.setAttribute("aria-expanded", mq.matches ? "false" : "true"); b.tabIndex = mq.matches ? 0 : -1; if (mq.matches) b.removeAttribute("aria-disabled"); else b.setAttribute("aria-disabled", "true"); });
+  }
+  tgs.forEach(function (b) { b.addEventListener("click", function () { if (!mq.matches) return; var open = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", String(open)); b.closest(".np-ft-col").classList.toggle("np-shut", !open); }); });
+  layout(); mq.addEventListener ? mq.addEventListener("change", layout) : mq.addListener(layout);
+  var th = ft.querySelector(".np-ft-th");
+  function dark() { var d = R.dataset.theme; return d ? d === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
+  function paint() { th.setAttribute("aria-checked", String(dark())); }
+  th.addEventListener("click", function () {
+    var to = dark() ? "light" : "dark";
+    if (window.npNav && window.npNav.setTheme) window.npNav.setTheme(to); else { try { localStorage.setItem("theme", to); } catch (e) {} R.dataset.theme = to; }
+    paint();
+  });
+  new MutationObserver(paint).observe(R, { attributes: true, attributeFilter: ["data-theme"] }); paint();
+})();

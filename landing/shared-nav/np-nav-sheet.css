@@ -1,0 +1,16 @@
+/* Sheet menu (điện thoại + iPad dọc): dùng lại khung .np-ov/.np-sheet của np-nav-overlay.css; nội dung từ cùng nav-data.json; màu nhóm qua --g* (np-nav.css). */
+.np-ov-menu { align-items: flex-end; }
+.np-msheet { width: min(600px, 100%); max-height: 86dvh; padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); touch-action: pan-y; background: linear-gradient(160deg, var(--g-w, transparent), transparent 55%), var(--np-solid); }
+.np-top { position: sticky; top: 0; z-index: 2; background: var(--np-solid); touch-action: none; }
+.np-msheet .np-h2 { color: var(--g, var(--np-ink)); }
+.np-sb { display: grid; gap: 14px; padding: 4px 0 8px; }
+.np-msheet .np-feat { min-height: 120px; padding: 14px; order: -1; }
+.np-msheet .np-feat b { font-size: 1.15rem; }
+.np-msheet .np-cols { display: grid; gap: 14px; }
+.np-msheet .np-mi { min-height: 56px; padding: 7px 10px 7px 7px; }
+.np-msheet .np-mic { width: 42px; height: 42px; }
+.np-msheet .np-mh b { font-size: 1.02rem; }
+.np-msheet .np-mh::after { display: none; }
+.np-msheet .np-mt small { font-size: .86rem; }
+.np-msheet .np-strip { margin: 4px 0 0; padding: 12px 0 0; background: none; }
+@media (prefers-reduced-motion: reduce) { .np-msheet { transition: none; } }

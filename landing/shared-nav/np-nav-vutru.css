@@ -1,0 +1,22 @@
+/* Chỉ nạp trên /vu-tru/ (np-nav.js tự thêm khi có #vt-stage): chừa chỗ cho menu chung, không che HUD của Vũ Trụ. */
+html[data-vt-scene="intro"] #np-nav { display: none; }
+@media (min-width: 900px) {
+  html.np-host-vutru .vt-back, html.np-host-vutru #vt-back, html.np-host-vutru .vt-gyro { top: calc(22px + var(--np-top)); }
+  html.np-host-vutru .vt-shotbtn { top: calc(76px + var(--np-top)); }
+  html.np-host-vutru:is([data-vt-scene="system"], [data-vt-scene="intro"]) .vt-shotbtn { top: calc(22px + var(--np-top)); }
+  html.np-host-vutru .vt-card { top: calc(12px + var(--np-top)); }
+  html.np-host-vutru .vt-navt { top: calc(22px + var(--np-top)); }
+  html.np-host-vutru .vt-fxh-title { top: calc(22px + var(--np-top)); }
+  html.np-host-vutru .vt-fxg { top: calc(74px + var(--np-top)); }
+  html.np-host-vutru .vt-credit { top: calc(var(--np-top) + 16px); }
+}
+/* Điện thoại + iPad dọc (<900px): chỉ MỘT thanh đáy. Vũ Trụ giữ tab bar riêng, tắt viên thuốc menu chung;
+   các mục khác của Play Hub nằm trong Cài đặt > "Các mục khác của Play Hub" (js/vt-ui-hub.js). */
+@media (max-width: 899px) {
+  html.np-host-vutru #np-nav { display: none; }
+  html.np-host-vutru { --np-stack: 0px; }
+}
+/* Cỡ chữ Vũ Trụ (html font-size 15.5-24px, fs1-4) không được làm phình thanh trên: chữ menu cố định theo px. */
+html.np-host-vutru .np-nav .np-it { font-size: 14.5px; }
+html.np-host-vutru .np-nav .np-brand { font-size: 15.5px; }
+html.np-host-vutru .np-nav .np-tb { font-size: 13px; }
