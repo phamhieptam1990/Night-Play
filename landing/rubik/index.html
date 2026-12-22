@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi" data-rb-theme="dark" data-rb-fs="2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b0c12">
+<title>Rubik 3D – xoay, học và giải khối Rubik | Play Hub</title>
+<meta name="description" content="Khối Rubik 3D chạm là xoay: học 8 bài từ số 0, nhập màu khối thật để nhận lời giải từng bước và bấm giờ Ao5, Ao12 ngay trên điện thoại. Miễn phí, chạy trên trình duyệt.">
+<link rel="canonical" href="https://nightplay.vn/rubik/">
+<link rel="alternate" hreflang="vi" href="https://nightplay.vn/rubik/">
+<link rel="alternate" hreflang="en" href="https://nightplay.vn/en/rubik/">
+<link rel="alternate" hreflang="x-default" href="https://nightplay.vn/rubik/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Play Hub"><meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Rubik 3D – xoay, học và giải khối Rubik | Play Hub">
+<meta property="og:description" content="Xoay khối Rubik 3D bằng tay, học 8 bài từ số 0, nhận lời giải từng bước và bấm giờ. Miễn phí, chạy trên trình duyệt.">
+<meta property="og:url" content="https://nightplay.vn/rubik/"><meta property="og:image" content="https://nightplay.vn/moi/img/og-rubik-3d.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Rubik 3D | Play Hub">
+<meta name="twitter:description" content="Xoay khối Rubik 3D bằng tay, học 8 bài, nhận lời giải từng bước và bấm giờ."><meta name="twitter:image"
+  content="https://nightplay.vn/moi/img/og-rubik-3d.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["WebApplication","EducationalApplication"],"name":"Rubik 3D","alternateName":"Rubik 3D: turn, learn and solve the cube","url":"https://nightplay.vn/rubik/","description":"Khối Rubik 3D chạm là xoay: học 8 bài từ số 0, nhập màu khối thật để nhận lời giải từng bước và bấm giờ Ao5, Ao12 ngay trên điện thoại. Miễn phí, chạy trên trình duyệt.","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","inLanguage":["vi","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"VND"},"image":"https://nightplay.vn/moi/img/og-rubik-3d.png","publisher":{"@type":"Organization","name":"Play Hub","url":"https://nightplay.vn/"}}</script>
+<link rel="stylesheet" href="css/rb-tokens.css">
+<link rel="stylesheet" href="css/rb-shell.css">
+<link rel="stylesheet" href="css/rb-tabbar.css">
+<link rel="stylesheet" href="css/rb-tape.css">
+<link rel="stylesheet" href="css/rb-tape-theme.css">
+<link rel="stylesheet" href="css/rb-controls.css">
+<link rel="stylesheet" href="css/rb-sheet.css">
+<link rel="stylesheet" href="css/rb-lesson.css">
+<link rel="stylesheet" href="css/rb-course.css">
+<link rel="stylesheet" href="css/rb-help.css">
+<link rel="stylesheet" href="css/rb-solve.css">
+<link rel="stylesheet" href="css/rb-scan.css">
+<link rel="stylesheet" href="css/rb-timer.css">
+<link rel="stylesheet" href="css/rb-timer-sheet.css">
+<link rel="stylesheet" href="css/rb-settings.css">
+<link rel="stylesheet" href="css/rb-settings-ios.css">
+<link rel="stylesheet" href="css/rb-xray.css">
+<link rel="stylesheet" href="css/rb-keypad.css">
+<link rel="stylesheet" href="css/rb-algs.css">
+<link rel="stylesheet" href="css/rb-alg-detail.css">
+<link rel="stylesheet" href="css/rb-bld.css">
+<link rel="stylesheet" href="css/rb-bld-pad.css">
+<link rel="stylesheet" href="css/rb-bld-card.css">
+<link rel="stylesheet" href="css/rb-analyze.css">
+<link rel="stylesheet" href="css/rb-badges.css">
+<link rel="stylesheet" href="css/rb-common.css">
+<link rel="stylesheet" href="css/rb-resume.css">
+<link rel="stylesheet" href="css/rb-hoc-hub.css">
+<link rel="stylesheet" href="css/rb-coach.css">
+<link rel="stylesheet" href="css/rb-glass.css">
+<link rel="stylesheet" href="css/rb-wide.css">
+<link rel="stylesheet" href="css/rb-notice.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<script>
+(function () {
+  var t = null, d = document.documentElement;
+  try { t = localStorage.getItem('theme'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark' && t !== 'glass') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  d.setAttribute('data-rb-theme', t);
+  var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t === 'light' ? '#e9eaf2' : t === 'glass' ? '#0b0f1a' : '#0b0c12';
+})();
+</script>
+</head>
+<body data-tab="choi">
+<h1 class="sr-only">Rubik 3D</h1>
+<div id="rb-stage"><canvas id="rb-canvas" tabindex="0"
+  aria-label="Khối Rubik 3D: kéo vào khối để xoay một lớp, kéo ra ngoài để xoay cả khối, chụm hai ngón để thu phóng, chạm hai lần để về góc nhìn mặc định"></canvas></div>
+<div id="rb-usable" aria-hidden="true"></div>
+<div id="rb-band" aria-hidden="true"></div>
+<a class="rb-back" id="rb-back" href="/" aria-label="Về trang chủ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+
+<button class="rb-peel" id="rb-peel" type="button" aria-pressed="false" aria-label="Bóc khối ra từng mảnh"><svg viewBox="0 0 24 24" aria-hidden="true"><path
+  d="M12 3l7 3.5v5L12 15l-7-3.5v-5L12 3z"/><path d="M12 15v6M5 14.5l-2 1.6M19 14.5l2 1.6"/></svg></button>
+
+<section class="rb-screen" id="rb-screen-hoc" data-tab="hoc" aria-label="Học">
+  <div class="rb-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M7 9.5V14c0 1.4 2.2 3 5 3s5-1.6 5-3V9.5"/><path d="M21 7v6"/></svg></div>
+  <h2>Học</h2><p>Sắp có: khoá 8 bài từ số 0 đến tự giải được khối Rubik.</p>
+</section>
+<section class="rb-screen" id="rb-screen-giai" data-tab="giai" aria-label="Giải"></section>
+<section class="rb-screen" id="rb-screen-gio" data-tab="gio" aria-label="Hẹn giờ"></section>
+<section class="rb-screen" id="rb-screen-cai" data-tab="cai" aria-label="Cài đặt"></section>
+
+<div id="rb-controls" role="toolbar" aria-label="Điều khiển khối">
+  <div class="rb-bar" id="rb-bar-play">
+    <button class="rb-cb rb-round" id="rb-b-undo" type="button" aria-label="Hoàn tác nước vừa đi" disabled title="Hoàn tác nước vừa đi" data-label="Hoàn tác nước vừa đi"><svg
+      viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 010 11H11"/></svg></button>
+    <button class="rb-cb rb-round" id="rb-b-scramble" type="button" aria-label="Xáo trộn khối" title="Xáo trộn khối" data-label="Xáo trộn khối"><svg viewBox="0 0 24 24"
+      aria-hidden="true"><path d="M3 7h3.5c3.5 0 4.5 10 8.5 10H20M3 17h3.5c1.5 0 2.6-1.2 3.5-2.8M14 7h6M17.5 3.5L21 7l-3.5 3.5M17.5 13.5L21 17l-3.5 3.5"/></svg></button>
+    <button class="rb-cb rb-main primary soon" id="rb-b-solve" type="button" aria-label="Giải giúp" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path
+      d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4L12 3z"/><path
+      d="M18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z"/></svg><span>Giải giúp</span><small>Sắp có</small></button>
+    <button class="rb-cb rb-round" id="rb-b-redo" type="button" aria-label="Làm lại nước vừa hoàn tác" disabled title="Làm lại nước vừa hoàn tác" data-label="Làm lại nước vừa hoàn tác"><svg
+      viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5M20 9H9.5a5.5 5.5 0 000 11H13"/></svg></button>
+  </div>
+  <div class="rb-bar" id="rb-bar-player" hidden>
+    <button class="rb-cb rb-round" id="rb-b-close" type="button" aria-label="Đóng trình phát"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="rb-cb rb-round" id="rb-b-prev" type="button" aria-label="Lùi một nước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5.5v13"/><path
+      d="M18 6.2v11.6a.5.5 0 01-.8.4L9.4 12.4a.5.5 0 010-.8l7.8-5.8a.5.5 0 01.8.4z" fill="currentColor"/></svg></button>
+    <button class="rb-cb rb-round rb-big" id="rb-b-play" type="button" aria-label="Phát"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></button>
+    <button class="rb-cb rb-round" id="rb-b-next" type="button" aria-label="Tiến một nước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5.5v13"/><path
+      d="M6 6.2v11.6a.5.5 0 00.8.4l7.8-5.8a.5.5 0 000-.8L6.8 5.8a.5.5 0 00-.8.4z" fill="currentColor"/></svg></button>
+    <button class="rb-cb rb-round" id="rb-b-speed" type="button" aria-label="Tốc độ 1 lần, bấm để đổi">1×</button>
+  </div>
+</div>
+<nav id="rb-tabbar" role="tablist" aria-label="Rubik 3D"></nav>
+<noscript><main style="position:fixed;inset:0;z-index:30;overflow:auto;padding:16px;background:#0b0c12;color:#eef1fb;font:16px/1.6 sans-serif"><h1>Rubik 3D</h1><p>Rubik 3D là khối Rubik 3x3 dựng 3D: chạm vào khối để xoay một lớp, kéo ra ngoài để xoay cả khối. Có khoá học 8 bài từ làm quen ký hiệu tới giải xong khối bằng phương pháp từng lớp, nhập màu khối thật để nhận lời giải từng bước, và hẹn giờ với Ao5, Ao12. Miễn phí; cần bật JavaScript và WebGL để xoay khối.</p><nav aria-label="Chủ đề"><ul><li><a href="/rubik/cach-giai-tung-lop/" style="color:#8ab4ff">Cách giải từng lớp</a></li><li><a href="/rubik/ky-hieu-rubik/" style="color:#8ab4ff">Đọc ký hiệu Rubik</a></li><li><a href="/en/rubik/" style="color:#8ab4ff">English</a></li></ul></nav><p><a href="/" style="color:#8ab4ff">Về trang chủ Play Hub</a></p></main></noscript>
+<script src="/shared/offline.js" defer></script>
+<script src="js/rb-i18n-en.js"></script>
+<script src="js/rb-i18n.js"></script>
+<script src="js/rb-notation.js"></script>
+<script src="js/rb-state.js"></script>
+<script src="js/rb-lesson-goal.js"></script>
+<script src="js/rb-lbl.js"></script>
+<script src="js/rb-bld-letters.js"></script>
+<script src="js/rb-bld-setups.js"></script>
+<script src="js/rb-bld-mem.js"></script>
+<script src="js/rb-bld.js"></script>
+<script src="js/rb-stats.js"></script>
+<script src="js/rb-solver.js"></script>
+<script src="js/rb-validate.js"></script>
+<script src="js/rb-scan-color.js"></script>
+<script type="module" src="js/rb-main.js"></script>
+<script type="module" src="js/rb-lessons.js"></script>
+<script type="module" src="js/rb-solve-input.js"></script>
+<script type="module" src="js/rb-scan.js"></script>
+<script src="js/rb-timer-ui.js" defer></script>
+<script src="js/rb-scramble-net.js" defer></script>
+<script src="js/rb-timer-menu.js" defer></script>
+<script src="js/rb-timer-sheet.js" defer></script>
+<script src="js/rb-timer.js" defer></script>
+<script src="js/rb-analyze.js" defer></script>
+<script src="js/rb-cross-core.js" defer></script>
+<script src="js/rb-panel.js" defer></script>
+<script src="js/rb-daily.js" defer></script>
+<script src="js/rb-share.js" defer></script>
+<script src="js/rb-solve-rec.js" defer></script>
+<script src="js/rb-analyze-ui.js" defer></script>
+<script src="js/rb-cross-trainer.js" defer></script>
+<script src="js/rb-badges-icons.js" defer></script>
+<script src="js/rb-badges.js" defer></script>
+<script src="js/rb-badges-ui.js" defer></script>
+<script src="js/rb-hub.js" defer></script>
+<script src="js/rb-resume.js" defer></script>
+<script src="js/rb-coach.js" defer></script>
+</body>
+</html>

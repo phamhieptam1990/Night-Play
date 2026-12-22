@@ -15,8 +15,8 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #05070f; col
 .tt-ic svg { width: 1.3rem; height: 1.3rem; }
 .tt-glass { background: var(--material); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border: .5px solid var(--separator); }
 /* nhãn cảnh (navigation title) ở đỉnh, chỉ đọc */
-.tt-navt { position: absolute; top: max(14px, env(safe-area-inset-top)); left: 0; right: 0; display: flex; justify-content: center; pointer-events: none; }
-.tt-navt span { padding: 8px 16px; border-radius: 22px; font-size: .88rem; font-weight: 600; line-height: 1.2; text-align: center; text-wrap: balance; max-width: calc(100% - 32px); }
+.tt-navt { position: absolute; top: max(14px, env(safe-area-inset-top)); left: 116px; right: 64px; display: flex; justify-content: center; pointer-events: none; }
+.tt-navt span { padding: 8px 16px; border-radius: 22px; font-size: .88rem; font-weight: 600; line-height: 1.2; text-align: center; text-wrap: balance; max-width: 100%; }
 .tt-nogl { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: #eef1fb; font-size: 1rem; line-height: 1.5; }
 /* thanh tiến độ nạp mô hình: mảnh mỏng sát mép trên, không che view */
 .tt-load { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: transparent; pointer-events: none; transition: opacity .5s; }

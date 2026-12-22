@@ -1,0 +1,78 @@
+/* Tab Học > Công thức: điều khiển phân đoạn, ô tìm, nhóm gập inset grouped, dòng có hình ca 2D. Token iOS ở rb-tokens.css. */
+:root, html[data-rb-theme="dark"] { --alg-star: #ffd60a; --alg-bad: #ff453a; --alg-bad-bg: rgba(255, 69, 58, .26); --alg-chart: rgba(255, 255, 255, .06); }
+html[data-rb-theme="light"] { --alg-star: #a64800; --alg-bad: #c4001a; --alg-bad-bg: rgba(215, 0, 21, .14); --alg-chart: rgba(0, 0, 0, .04); }
+.rb-seg { flex: none; display: flex; gap: 2px; margin: 4px var(--gutter) 6px; padding: 2px; border-radius: 11px; background: var(--fill); max-width: 520px; align-self: center;
+  width: calc(100% - 2 * var(--gutter)); }
+.rb-seg button { flex: 1 1 0; min-height: 40px; border: 0; border-radius: 9px; background: none; color: var(--label-2); font: 600 max(.9rem, 14px)/1.1 var(--font); cursor: pointer;
+  transition: background-color .25s var(--spring), color .25s; }
+.rb-seg button[aria-selected="true"] { background: var(--cell); color: var(--label); box-shadow: 0 0 0 .5px var(--separator), 0 2px 6px rgba(0, 0, 0, .18); }
+.rb-seg button:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: 1px; }
+.rb-algs-pane { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.rb-algs-pane[hidden], .rb-ls-scroll[hidden] { display: none; }
+.rb-al-search { flex: none; position: relative; margin: 0 var(--gutter) 6px; max-width: 520px; width: calc(100% - 2 * var(--gutter)); align-self: center; }
+.rb-al-search > svg { position: absolute; left: 12px; top: 50%; width: 20px; height: 20px; margin-top: -10px; fill: none; stroke: var(--label-2); stroke-width: 2; stroke-linecap: round;
+  pointer-events: none; }
+.rb-al-search input {
+  width: 100%; min-height: 44px; padding: 0 44px 0 40px; border: 0; border-radius: 12px; background: var(--fill); color: var(--label); font: 400 max(1rem, 16px)/1.2 var(--font);
+  user-select: text; -webkit-user-select: text; touch-action: manipulation; -webkit-appearance: none; appearance: none;
+}
+.rb-al-search input::placeholder { color: var(--label-2); }
+.rb-al-search input:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: 1px; }
+.rb-al-clr { position: absolute; right: 0; top: 0; width: 44px; height: 44px; border: 0; background: none; padding: 0; display: grid; place-items: center; cursor: pointer;
+  color: var(--label-2); }
+.rb-al-clr[hidden] { display: none; }
+.rb-al-clr svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.rb-al-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 2px var(--gutter) calc(var(--tab-h) + 14px);
+  -webkit-overflow-scrolling: touch; }
+.rb-al-sec { max-width: 520px; margin: 0 auto 10px; }
+.rb-al-sec h3 { margin: 0; }
+.rb-al-hd {
+  display: flex; flex-direction: column; gap: 8px; width: 100%; padding: 10px 14px 12px; border: 0; border-radius: 16px; background: var(--cell); color: var(--label);
+    font: 600 max(.94rem, 14px)/1.2 var(--font);
+  text-align: left; cursor: pointer; box-shadow: 0 0 0 .5px var(--separator);
+}
+.rb-al-t1, .rb-al-t2 { display: flex; align-items: center; gap: 10px; width: 100%; }
+.rb-al-t1 > span { flex: 1 1 auto; min-width: 0; }
+.rb-al-t1 em { flex: none; font-style: normal; font-weight: 500; color: var(--label-2); }
+.rb-al-hd .rb-chev { transition: transform .25s var(--spring); }
+.rb-al-hd[aria-expanded="true"] .rb-chev { transform: rotate(90deg); }
+.rb-al-hd:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: -2px; }
+.rb-al-minis { flex: none; display: flex; gap: 4px; }
+.rb-al-mini { width: 34px; height: 34px; border-radius: 7px; background: var(--alg-chart); display: grid; place-items: center; }
+.rb-al-mini svg { width: 31px; height: 31px; }
+.rb-al-prog { flex: 1 1 auto; min-width: 24px; height: 6px; border-radius: 3px; background: var(--fill); overflow: hidden; }
+.rb-al-prog i { display: block; height: 100%; border-radius: 3px; background: var(--tint-ink); }
+.rb-al-t2 small { flex: none; font-size: max(.78rem, 12px); font-weight: 500; color: var(--label-2); font-variant-numeric: tabular-nums; }
+.rb-al-due, .rb-ls-card { display: flex; align-items: center; gap: 12px; max-width: 520px; margin: 0 auto 12px; padding: 12px 12px 12px 14px; border-radius: 16px; background: var(--tint-bg);
+  box-shadow: 0 0 0 .5px var(--separator); }
+.rb-al-dn { flex: none; min-width: 44px; height: 44px; padding: 0 8px; border-radius: 22px; display: grid; place-items: center; background: var(--tint-fill); color: var(--on-tint);
+  font-size: 1.2rem; font-weight: 700; }
+.rb-al-dt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.rb-al-dt b { font-size: max(.94rem, 14px); font-weight: 600; }
+.rb-al-dt small { font-size: max(.82rem, 12px); color: var(--label-2); }
+.rb-al-go { flex: none; min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: var(--tint-fill); color: var(--on-tint); font: 600 max(.9rem, 14px)/1.1 var(--font);
+  cursor: pointer; }
+.rb-al-go:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: 2px; }
+.rb-ls-card .rb-al-prog { height: 8px; margin-top: 6px; }
+.rb-al-group { margin-top: 6px; border-radius: 16px; overflow: hidden; background: var(--cell); box-shadow: 0 0 0 .5px var(--separator); }
+.rb-al-group[hidden] { display: none; }
+.rb-al-row { position: relative; display: flex; align-items: center; }
+.rb-al-row + .rb-al-row::before { content: ""; position: absolute; left: 76px; right: 0; top: 0; height: .5px; background: var(--separator); }
+.rb-al-main { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 8px 4px 8px 12px; border: 0; background: none; color: var(--label);
+  font: inherit; text-align: left; cursor: pointer; }
+.rb-al-main:active { background: var(--fill); }
+.rb-al-main:focus-visible, .rb-al-fav:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: -2px; }
+.rb-al-ch { flex: none; width: 52px; height: 52px; border-radius: 10px; background: var(--alg-chart); display: grid; place-items: center; }
+.rb-al-ch svg { width: 48px; height: 48px; }
+.rb-al-tx { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.rb-al-tx b { font-size: max(.94rem, 14px); font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
+.rb-al-tx small { font-size: max(.82rem, 12px); line-height: 1.25; color: var(--label-2); }
+.rb-al-fav { flex: none; width: 44px; height: 44px; border: 0; background: none; padding: 0; display: grid; place-items: center; cursor: pointer; color: var(--label-2); }
+.rb-al-fav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.rb-al-fav[aria-pressed="true"] svg { fill: var(--alg-star); stroke: var(--alg-star); }
+.rb-al-row .rb-chev { margin-right: 2px; }
+.rb-al-none { margin: 24px auto; text-align: center; color: var(--label-2); font-size: .94rem; }
+html[data-rb-fs="4"] .rb-al-ch { width: 48px; height: 48px; }
+html[data-rb-fs="4"] .rb-al-ch svg { width: 44px; height: 44px; }
+.rb-ls-card .rb-al-prog, .rb-al-due .rb-al-prog { background: var(--label-3); }
+.rb-al-search input::-webkit-search-cancel-button, .rb-al-search input::-webkit-search-decoration { -webkit-appearance: none; display: none; }

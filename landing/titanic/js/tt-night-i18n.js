@@ -5,7 +5,7 @@ const D = {
     title: 'Đêm định mệnh', more: 'Xem thêm', lead: 'Đêm 14 rạng 15/4/1912, theo giờ tàu. Chạm một mốc để xem cảnh dựng; kéo thanh để tua.',
     notice: 'Đây là câu chuyện có thật về một thảm kịch. Cảnh được dựng tôn trọng, không có hình ảnh người bị nạn. Bạn có thể bật Chế độ nhẹ nhàng để bỏ âm thanh cầu cứu.', ack: 'Đã hiểu',
     gentle: 'Chế độ nhẹ nhàng', gentleNote: 'Bỏ âm thanh cầu cứu, vẫn hiện phụ đề.', ship: 'Giờ tàu', day14: '14/4/1912', day15: '15/4/1912',
-    play: 'Phát', pause: 'Dừng', prev: 'Mốc trước', next: 'Mốc sau', speed: 'Tốc độ tua', realtime: 'Thời gian thật', scrub: 'Thanh thời gian: mốc', markers: 'Các mốc trong đêm', end: 'Kết thúc, về tham quan',
+    play: 'Phát', pause: 'Tạm dừng', prev: 'Mốc trước', next: 'Mốc sau', speed: 'Tốc độ tua', realtime: 'Thời gian thật', scrub: 'Thanh thời gian: mốc', markers: 'Các mốc trong đêm', end: 'Kết thúc, về tham quan',
     other: 'Xem từ vị trí khác', inside: 'Vào bên trong', src: 'Nguồn', c_certain: 'Chắc chắn', c_estimate: 'Ước tính', c_disputed: 'Còn tranh luận', illus: 'Minh hoạ',
     v_main: 'Góc đạo diễn', v_stbd: 'Mạn phải', v_bow: 'Từ mũi', v_boat: 'Từ xuồng cứu sinh', v_high: 'Từ trên cao', v_stern: 'Từ đuôi', v_close: 'Cận cảnh',
     flood: 'Vào khoang ngập', floodNote: 'Mực nước theo giờ đang chọn. Một số khu dùng mực nước của khoang phía mũi để minh hoạ.', floodOpen: 'Mở khu', why: 'Tại sao tàu chìm?', whyS: 'Năm yếu tố, có hình minh hoạ',

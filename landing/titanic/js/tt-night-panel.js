@@ -78,11 +78,15 @@ function render() {
   root.replaceChildren(...(view === 'why' ? [buildWhy({ onBack: () => go('main'), reduce })] : view === 'mem' ? memView() : main())); upd('all');
 }
 let last = 0;
+function syncPlay() {                                                                   // nút giữa luôn theo trạng thái phát thật: ⏸ khi đang chạy, ▶ khi dừng
+  if (!cur?.play) return; const on = !!C.clock.playing; if (cur.play.dataset.on === String(on) && cur.play.firstChild) return;
+  cur.play.dataset.on = String(on); cur.play.replaceChildren(nicon(on ? 'pause' : 'play')); cur.play.setAttribute('aria-label', on ? nt('pause') : nt('play')); cur.play.setAttribute('aria-pressed', String(on));
+}
 function upd(kind) {
   if (!cur || (kind !== 'all' && !cur.root.isConnected)) return; const now = performance.now(); if (kind === 'tick' && now - last < 90) return; last = now;
   if (view !== 'main') return; const T = C.clock.T;
   cur.time.textContent = C.hhmm(T, C.clock.speed === 1); cur.date.textContent = dateTxt(T); if (!cur.drag) cur.bar.value = String(Math.round(C.barPos(T) * 100));
-  const on = C.clock.playing; cur.play.replaceChildren(nicon(on ? 'pause' : 'play')); cur.play.setAttribute('aria-label', on ? nt('pause') : nt('play'));
+  syncPlay();
   cur.spd.querySelectorAll('.tt-segb').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.v === C.clock.speed)));
   if (kind === 'marker' || kind === 'all') {
     cur.items?.forEach((b, i) => b.setAttribute('aria-current', String(i === C.clock.idx))); altName = '';
@@ -92,6 +96,7 @@ function upd(kind) {
     const c = cur.root.querySelector('.tt-ncard'); if (c) c.replaceWith(card());
   }
 }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) upd('all'); });
 C.onTick(() => upd('tick')); C.onState(() => upd('state')); C.onMarker(() => upd('marker'));
 export function nightBody() {
   A.startNight(); C.loadFlood().then((F) => { flood = F; }); loadSrc();

@@ -1,0 +1,28 @@
+/* Băng ký hiệu (#rb-band): pill material, ký hiệu hiện tại = pill tint, nhóm ngoặc mờ, mép mờ dần khi cuộn. */
+#rb-band { pointer-events: auto; border-radius: 22px; background: var(--material); box-shadow: 0 0 0 .5px var(--separator), var(--shadow); -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur); }
+.rb-tape {
+  height: 44px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; touch-action: pan-x; overscroll-behavior: contain; border-radius: 22px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+}
+.rb-tape::-webkit-scrollbar { display: none; }
+.rb-tape-list { display: flex; align-items: center; gap: 2px; min-width: 100%; height: 44px; padding: 0 16px; width: max-content; }
+#rb-band.empty .rb-tape-list { justify-content: center; }
+.rb-sym {
+  flex: none; min-width: 44px; height: 44px; padding: 0 8px; border: 0; border-radius: 22px; background: none; color: var(--label); font: 600 max(1rem, 15px)/1 var(--font);
+    letter-spacing: -.01em; cursor: pointer;
+  transition: background-color .25s var(--spring), color .25s var(--spring), transform .25s var(--spring);
+}
+.rb-sym.done { color: var(--label-2); }
+.rb-sym.on { background: var(--tint-bg); color: var(--tint-ink); box-shadow: inset 0 0 0 1px var(--tint-ink); transform: scale(1.06); }
+.rb-sym:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: -2px; }
+.rb-par { flex: none; color: var(--label-2); font: 400 max(1rem, 15px)/1 var(--font); }
+.rb-par.op { margin: 0 -7px 0 2px; } .rb-par.cl { margin: 0 2px 0 -7px; }   /* ngoặc dính sát ký hiệu đầu/cuối */
+.rb-grp { flex: none; display: inline-flex; align-items: center; white-space: nowrap; max-width: 100%; }
+.rb-tape-list { column-gap: 14px; }   /* giữa các nhóm rộng hơn giữa nước trong nhóm */
+.rb-tape-ph { flex: none; color: var(--label-2); font-size: max(.75rem, 11px); line-height: 1.15; text-align: center; white-space: normal; max-width: 100%; }
+html[data-rb-fs="3"] .rb-tape-ph, html[data-rb-fs="4"] .rb-tape-ph { font-size: 12px; }
+html[data-rb-fs="3"] .rb-sym, html[data-rb-fs="4"] .rb-sym { font-size: 17px; }
+body:not([data-tab="choi"]) #rb-band { display: none; }
+@media (prefers-reduced-motion: reduce) { .rb-sym { transition: none; } .rb-sym.on { transform: none; } }

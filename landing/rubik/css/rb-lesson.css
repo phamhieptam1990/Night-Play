@@ -1,0 +1,94 @@
+/* Tab Học: danh sách inset grouped + vòng tiến độ, chế độ bài học (dải điều khiển riêng, nút đóng, sao thắng) và linh vật Rubi. */
+.rb-screen.rb-lessons { justify-content: flex-start; align-items: stretch; gap: 0; padding: 0; text-align: left; }
+.rb-ls-head { flex: none; display: flex; align-items: center; gap: 12px; padding: calc(var(--safe-t) + 12px) var(--gutter) 6px 76px; min-height: calc(var(--safe-t) + 70px); }
+.rb-ls-t { flex: 1 1 auto; min-width: 0; }
+.rb-screen.rb-lessons h2 { margin: 0; font-size: 1.294rem; font-weight: 600; letter-spacing: -.01em; }
+.rb-screen.rb-lessons .rb-ls-t p { margin: 2px 0 0; font-size: max(.82rem, 12px); line-height: 1.25; color: var(--label-2); max-width: none; }
+.rb-ls-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 6px var(--gutter) calc(var(--tab-h) + 14px);
+  -webkit-overflow-scrolling: touch; }
+.rb-ls-group { max-width: 520px; margin: 0 auto; border-radius: 16px; overflow: hidden; background: var(--cell); box-shadow: 0 0 0 .5px var(--separator); }
+.rb-ls-row {
+  position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 9px 12px 9px 14px; border: 0; background: none; color: var(--label);
+  font: inherit; text-align: left; cursor: pointer; transition: background-color .2s var(--spring), transform .2s var(--spring);
+}
+.rb-ls-row + .rb-ls-row::before { content: ""; position: absolute; left: 70px; right: 0; top: 0; height: .5px; background: var(--separator); }
+.rb-ls-row:active { background: var(--fill); }
+.rb-ls-row.cur { background: var(--tint-bg); }
+.rb-ls-row:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: -2px; }
+.rb-ls-tx { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.rb-ls-tx b { font-size: 1rem; font-weight: 600; line-height: 1.2; }
+.rb-ls-tx small { font-size: max(.82rem, 12px); line-height: 1.25; color: var(--label-2); }
+.rb-ls-row.locked .rb-ls-tx b { color: var(--label-2); }
+.rb-chev { flex: none; width: 16px; height: 16px; fill: none; stroke: var(--label-3); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.rb-ring { flex: none; width: 44px; height: 44px; }
+.rb-ring .rg-t { fill: none; stroke: var(--label-3); stroke-width: 3.5; }
+.rb-ring .rg-f { fill: none; stroke: var(--tint-ink); stroke-width: 3.5; stroke-linecap: round; transition: stroke-dasharray .5s var(--spring); }
+.rb-ring .rg-i { fill: none; stroke: var(--tint-ink); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transform-box: fill-box; }
+.rb-ring.lock .rg-t { stroke-dasharray: 3 4; }
+.rb-ring.lock .rg-i { stroke: var(--label-2); }
+html[data-rb-fs="3"] .rb-ring, html[data-rb-fs="4"] .rb-ring { width: 40px; height: 40px; }
+/* Chế độ bài học: khối full, band hiện, dải điều khiển riêng */
+body.rb-lesson #rb-screen-hoc { display: none; }
+html body.rb-lesson #rb-band { display: block; }
+body.rb-lesson #rb-usable, body.rb-lesson #rb-win { bottom: calc(var(--tab-h) + var(--ctl-h) + var(--sheet-h, 64px)); }
+html body.rb-lesson[data-lmode="xem"] #rb-controls { display: flex; }
+#rb-lesson-ctl { position: fixed; left: 0; right: 0; bottom: var(--tab-h); height: var(--ctl-h); z-index: 6; display: flex; align-items: center; justify-content: center;
+  padding: 0 var(--gutter); }
+#rb-lesson-ctl[hidden], #rb-ls-x[hidden], #rb-win[hidden] { display: none; }
+#rb-lesson-ctl .rb-cb:disabled { color: var(--label-3); }
+#rb-lesson-ctl #rb-l-hint:not(:disabled) { color: var(--tint-ink); }
+#rb-ls-x {
+  position: fixed; right: 22px; top: calc(var(--safe-t) + 22px); width: 44px; height: 44px; z-index: 8; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center;
+  color: var(--label); background: var(--material); box-shadow: 0 0 0 .5px var(--separator), var(--shadow); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+    cursor: pointer;
+}
+#rb-ls-x svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+#rb-ls-x:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: 2px; }
+.rb-pk-m { flex: none; line-height: 0; }
+.rb-pk-t { flex: 1 1 9em; min-width: 0; }
+.rb-eyebrow { font-size: max(.72rem, 11px); font-weight: 600; color: var(--label-2); line-height: 1.2; }
+.rb-say { font-size: .9rem; line-height: 1.28; color: var(--label); overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.rb-say.pop { animation: rb-pop .4s var(--spring); }
+.rb-pk-act {
+  flex: none; min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; font: 600 max(.9rem, 14px)/1.1 var(--font); cursor: pointer; margin-left: auto;
+  background: var(--tint-fill); color: var(--on-tint); transition: transform .2s var(--spring);
+}
+.rb-pk-act.alt { background: var(--fill); color: var(--tint-ink); }
+.rb-pk-act:active { transform: scale(.96); }
+.rb-pk-act:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: 2px; }
+.rb-pk-act.pulse { animation: rb-pulse 1.4s var(--spring) infinite; }
+/* Thắng: sao nảy + 6 sao nhỏ bắn ra */
+#rb-win { position: fixed; left: 0; right: 0; top: var(--band-h); z-index: 6; display: grid; place-items: center; pointer-events: none; }
+#rb-win svg { grid-area: 1 / 1; fill: #ffd60a; stroke: #12102b; stroke-width: 1.2; stroke-linejoin: round; opacity: 0; }
+.rb-win-star { width: 96px; height: 96px; } .rb-win-s { width: 26px; height: 26px; }
+#rb-win.on .rb-win-star { animation: rb-star 2.4s var(--spring) both; }
+#rb-win.on .rb-win-s { animation: rb-burst 1.8s var(--spring) both; }
+.rb-win-s.s0 { --dx: -92px; --dy: -50px; } .rb-win-s.s1 { --dx: 92px; --dy: -58px; } .rb-win-s.s2 { --dx: -104px; --dy: 24px; }
+.rb-win-s.s3 { --dx: 100px; --dy: 30px; } .rb-win-s.s4 { --dx: -44px; --dy: -96px; } .rb-win-s.s5 { --dx: 46px; --dy: -92px; }
+@keyframes rb-star { 0% { opacity: 0; transform: scale(.2) rotate(-30deg); } 25% { opacity: 1; transform: scale(1.25) rotate(8deg); } 40% { transform: scale(1); } 85% { opacity: 1; } 100% {
+  opacity: 0; transform: scale(1.05); } }
+@keyframes rb-burst { 0% { opacity: 0; transform: translate(0, 0) scale(.3); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1) rotate(160deg); } }
+@keyframes rb-pop { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes rb-pulse { 50% { transform: scale(1.05); } }
+/* Linh vật Rubi (màu qua biến, hoạt ảnh CSS thuần) */
+.rb-mascot { --m-body: #3a418a; --m-ink: #12102b; --m-a: #e5384a; --m-b: #17b055; --m-c: #2a6ae8; --m-d: #ff8a1f; --m-star: #ffd60a; width: var(--ms, 44px); height: var(--ms, 44px);
+  flex: none; }
+.rb-mascot svg { display: block; width: 100%; height: 100%; animation: npa-bob 3.2s ease-in-out infinite; }
+.rb-mascot .m-sh { fill: var(--m-ink); opacity: .18; } .rb-mascot .m-line { stroke: var(--m-ink); stroke-width: 7; stroke-linecap: round; fill: none; }
+.rb-mascot .m-star { fill: var(--m-star); stroke: var(--m-ink); stroke-width: 5; } .rb-mascot .m-b { fill: var(--m-body); stroke: var(--m-ink); stroke-width: 6; }
+.rb-mascot .m-lid { fill: rgba(255, 255, 255, .22); } .rb-mascot .m-sa { fill: var(--m-a); } .rb-mascot .m-sb { fill: var(--m-b); } .rb-mascot .m-sc { fill: var(--m-c); } .rb-mascot .m-sd {
+  fill: var(--m-d); }
+.rb-mascot .m-w { fill: #fff; } .rb-mascot .m-p { fill: var(--m-ink); } .rb-mascot .m-fr { fill: #ffb199; }
+.rb-mascot .m-arc, .rb-mascot .m-brow, .rb-mascot .m-mouth { fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.rb-mascot .m-brow { stroke-width: 6; } .rb-mascot .m-open { fill: var(--m-ink); stroke: #fff; stroke-width: 5; stroke-linejoin: round; }
+.rb-mascot .m-e-idle { transform-box: fill-box; transform-origin: center; animation: npa-blink 4.5s infinite; }
+.rb-mascot[data-mood="idle"] :is(.m-e-happy, .m-m-happy, .m-m-think), .rb-mascot[data-mood="think"] :is(.m-e-happy, .m-m-happy, .m-m-idle),
+.rb-mascot[data-mood="happy"] :is(.m-e-idle, .m-m-idle, .m-m-think) { display: none; }
+.rb-mascot.jump svg { animation: npa-jump .55s var(--spring) 3; }
+@keyframes npa-bob { 50% { transform: translateY(-3%); } }
+@keyframes npa-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+@keyframes npa-jump { 40% { transform: translateY(-14%) rotate(-4deg); } }
+@media (prefers-reduced-motion: reduce) { .rb-mascot svg, .rb-mascot .m-e-idle, .rb-pk-act.pulse, .rb-say.pop, #rb-win.on svg { animation: none !important; } #rb-win.on .rb-win-star {
+  opacity: 1; } .rb-ls-row, .rb-ring .rg-f { transition: none; } }
+/* Băng ký hiệu trong bài học: vùng chạm >= 44px (rb-tape.css để 34px) */
+body.rb-lesson .rb-sym { min-width: 44px; height: 44px; border-radius: 22px; }

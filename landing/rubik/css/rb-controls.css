@@ -1,0 +1,55 @@
+/* Dải điều khiển 1 tay dưới khối (trên thanh tab): pill material, nút ≥44px, tint khi bấm. Hai chế độ: chơi / player. */
+:root { --ctl-h: 70px; }
+#rb-usable { bottom: calc(var(--tab-h) + var(--ctl-h)); }
+#rb-controls { position: fixed; left: 0; right: 0; bottom: var(--tab-h); height: var(--ctl-h); z-index: 6; display: flex; align-items: center; justify-content: center;
+  padding: 0 var(--gutter); }
+.rb-bar { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; max-width: 340px; background: none; }
+.rb-bar[hidden] { display: none; }
+.rb-cb {
+  position: relative; flex: none; min-width: 48px; height: 48px; border: 0; border-radius: 24px; background: var(--material); color: var(--label); font: inherit; cursor: pointer; padding: 0;
+  display: flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 0 0 .5px var(--separator), var(--shadow);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); transition: transform .2s var(--spring), background-color .2s, opacity .25s;
+}
+.rb-round { width: 48px; }
+.rb-cb svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.rb-cb span { font: 600 15px/1.1 var(--font); white-space: nowrap; }
+.rb-cb small { display: none; }
+.rb-cb:active:not(:disabled) { transform: scale(.94); background: var(--tint-bg); }
+.rb-cb:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: 2px; }
+.rb-cb:disabled { color: var(--label-3); cursor: default; }
+.rb-cb.rb-main { padding: 0 18px; background: var(--tint-fill); color: var(--on-tint); box-shadow: var(--shadow); min-width: 112px; }
+.rb-cb.rb-main:active:not(:disabled) { background: var(--tint-fill); }
+.rb-cb.soon[aria-disabled="true"] { cursor: default; }
+/* nhấn giữ nút tròn: nhãn nhỏ hiện phía trên */
+.rb-round[data-label]::after {
+  content: attr(data-label); position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); padding: 5px 10px; border-radius: 10px; white-space: nowrap;
+  background: var(--material); color: var(--label); font: 500 12px/1.2 var(--font); box-shadow: 0 0 0 .5px var(--separator); opacity: 0; pointer-events: none; transition: opacity .15s .4s;
+}
+.rb-round[data-label]:active::after { opacity: 1; }
+#rb-bar-player .rb-round { width: 44px; min-width: 44px; height: 44px; border-radius: 22px; }
+#rb-bar-player #rb-b-play { width: 60px; height: 60px; border-radius: 30px; background: var(--tint-fill); color: var(--on-tint); }
+#rb-b-play:active:not(:disabled) { background: var(--tint-fill); transform: scale(.94); }
+#rb-b-play svg { width: 28px; height: 28px; }
+#rb-b-speed { font: 600 15px/1 var(--font); color: var(--tint-ink); }
+/* chế độ tập trung: đang xoay thì tab bar ẩn, hàng nút mờ còn ↶ ↷ (giảm chuyển động: chỉ đổi opacity) */
+body.rb-focus #rb-tabbar { opacity: 0; pointer-events: none; transform: translateY(12px); transition: opacity .25s, transform .25s var(--spring); }
+body.rb-focus #rb-bar-play .rb-cb:not(#rb-b-undo) { opacity: .2; pointer-events: none; }
+body:not([data-tab="choi"]) #rb-controls { display: none; }
+@media (orientation: landscape) and (max-height: 500px) { :root { --ctl-h: 64px; } }
+@media (prefers-reduced-motion: reduce) { body.rb-focus #rb-tabbar { transform: none; transition: opacity .25s; } }
+/* hàng nút của bài học dùng cùng ngôn ngữ: nút tròn chỉ icon (nhãn nằm trong aria-label) */
+#rb-lesson-ctl .rb-cb { width: 48px; }
+#rb-lesson-ctl .rb-cb span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+/* menu ⋯ (rb-more.js): làm lại + bóc khối nằm trong menu nổi phía trên hàng nút, góc phải */
+.rb-more { position: fixed; right: var(--gutter); bottom: calc(var(--tab-h) + var(--ctl-h) + 2px); z-index: 10; min-width: 196px; padding: 6px; border-radius: 18px;
+  background: var(--material);
+  box-shadow: 0 0 0 .5px var(--separator), var(--shadow); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); animation: rb-in .25s var(--spring); }
+.rb-more[hidden], body:not([data-tab="choi"]) .rb-more, body.rb-kp-on .rb-more, body.rb-player-on .rb-more { display: none; }
+.rb-more > button { position: static; width: 100%; height: 48px; min-width: 0; padding: 0 14px; border: 0; border-radius: 12px; background: none; box-shadow: none; display: flex;
+  align-items: center;
+  justify-content: flex-start; gap: 12px; color: var(--label); font: 500 16px var(--font); cursor: pointer; transform: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.rb-more > button:disabled { color: var(--label-3); }
+.rb-more > button:active:not(:disabled) { background: var(--tint-bg); transform: none; }
+.rb-more > button svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.rb-more .rb-ml { font: 500 16px/1.2 var(--font); white-space: nowrap; }
+.rb-more .rb-ml { position: static; width: auto; height: auto; clip: auto; overflow: visible; }

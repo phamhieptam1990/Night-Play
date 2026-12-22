@@ -78,11 +78,11 @@ ${CSS.map((h) => `<link rel="stylesheet" href="${h}">`).join("\n")}\n<script typ
 <a class="skip" href="#main">${esc(ui.U[l].skip)}</a>\n${ui.sprite()}\n<main id="main">\n${o.hero}\n${o.main}\n</main>\n${FOOT[l]}
 <script>window.LANDING_OP={"operator":"Chủ website","address":"Địa chỉ","taxId":"Mã số thuế / ĐKKD","license":"Xác nhận Bộ Công Thương"}</script>\n<script src="/shared/site.js" defer></script>\n<script src="/vu-tru/seo/vt-seo.js" defer></script>\n<script src="/shared-nav/np-footer.js" defer></script>\n</body>\n</html>\n`;
 }
-const heroOf = (o) => ui.hero({ lang: o.lang, crumbs: o.crumbs, alt: o.alt, kind: o.kind, h1: esc(o.h1), lead: o.lead, cta: ui.cta(o.lang, "/titanic/", o.sec ? { sec: o.sec } : null) })
+const heroOf = (o) => ui.hero({ lang: o.lang, crumbs: o.crumbs, alt: o.alt, kind: o.kind, h1: esc(o.h1), lead: o.lead, cta: ui.cta(o.lang, o.go ? "/titanic/?go=" + o.go : "/titanic/", o.sec ? { sec: o.sec } : null) })
   .replace('class="hero"', 'class="hero has-photo"').replace('<div class="hero-bg" aria-hidden="true"></div>', `<img class="hero-photo" src="${o.img}" width="1000" height="750" alt="${esc(o.imgAlt)}" fetchpriority="high" decoding="async">`);
 const write = (rel, html) => { const f = path.join(ROOT, rel, "index.html"); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); return html.length; };
-const ctaHref = (l) => (l === "en" ? "/titanic/" : "/titanic/");
-const band = (l, img, text) => ui.band({ lang: l, href: ctaHref(l), title: S[l].bandT, text, bg: img });
+const ctaHref = (l, go) => "/titanic/" + (go ? "?go=" + go : "");
+const band = (l, img, text, go) => ui.band({ lang: l, href: ctaHref(l, go), title: S[l].bandT, text, bg: img });
 
 let n = 0, big = 0; const urls = [];
 for (const l of ["vi", "en"]) {
@@ -90,9 +90,9 @@ for (const l of ["vi", "en"]) {
   for (const slug of TXT.slugs) {
     const P = TXT.pages[slug], X = P[l], img = `/lp/img/titanic/${HERO[slug]}.webp`, cites = codesOf(slug).map((c) => srcBy[c]);
     const crumbs = [["Play Hub", l === "vi" ? "/" : "/en/"], [s.home, l === "vi" ? "/titanic/" : "/en/titanic/"], [X.name, pUrl(l, slug)]];
-    const hero = heroOf({ lang: l, crumbs, alt: pUrl(o2, slug), kind: X.kind, h1: X.name, lead: X.lead, img, imgAlt: X.name + " – RMS Titanic" });
+    const hero = heroOf({ lang: l, crumbs, alt: pUrl(o2, slug), kind: X.kind, h1: X.name, lead: X.lead, go: slug, img, imgAlt: X.name + " – RMS Titanic" });
     const rest = TXT.slugs.filter((x) => x !== slug).map((x) => ({ href: pUrl(l, x), name: TXT.pages[x][l].name, sub: TXT.pages[x][l].kind }));
-    const main = `<div class="wrap seo-body">${sections(slug, l).join("")}</div>` + band(l, img, s.ctaSub)
+    const main = `<div class="wrap seo-body">${sections(slug, l).join("")}</div>` + band(l, img, s.ctaSub, slug)
       + `<div class="wrap seo-body">${ui.sect(s.more, ui.cards(rest))}${ui.sources(l, srcLi(l, codesOf(slug)))}<p class="upd">${esc(s.upd)}: ${day}</p></div>`;
     const sz = write(pUrl(l, slug), shell({ lang: l, path: pUrl(l, slug), alt: pUrl(o2, slug), title: X.title, desc: X.desc, img, hero, main, crumbs, cites }));
     n++; big += sz; urls.push([pUrl("vi", slug), pUrl("en", slug), l === "vi" ? "0.7" : "0.6", l]);

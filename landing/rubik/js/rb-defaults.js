@@ -1,0 +1,14 @@
+/* Nguồn duy nhất cho mặc định của mọi khoá RB.set (cài đặt giao diện). rb-set.js get(k, d) trả RB.DEFAULTS[k] khi chưa có giá trị (rồi mới tới d).
+ * Lý do chọn: khối Stickerless bộ Tươi = thân liền màu, màu rực rõ nhất trên cả nền sáng lẫn tối, giống mẫu người dùng thích; bo vừa + khe khít cho khối gọn, ít
+ * viền đen (đỡ rối mắt khi nhìn lướt); băng công thức "iOS" vì nhẹ và hợp khung kính mờ của app (mẫu TikTok vàng chiếm nhiều chỗ, nên là lựa chọn riêng);
+* mặt khuất: giữ nút con mắt thì lật camera ra phía sau (khối thật, không vẽ giả); âm/rung/pháo/quay điện ảnh bật; giảm chuyển động, cỡ chữ, chế độ sáng-tối và ngôn ngữ theo hệ thống/trình
+ * duyệt
+ * (khoá không có ở đây = "theo hệ thống"). KEYS = các khoá bị xoá khi "Đặt lại mặc định"; tiến độ (rb-times, rb-lessons*, rb-course*, rb-srs, rb-badges, rb-bld*, rb-daily…) nằm
+ * ở khoá localStorage khác nên KHÔNG bị đụng. Module khác (vd. chế độ điều khiển V4) thêm khoá của mình: RB.DEFAULTS.KEYS.push('khoá'); RB.DEFAULTS.values.khoá = giá trị. */
+export const values = {
+  color: 'tuoi', cubeKind: 'stickerless', cubeRound: 'mid', cubeGap: 'tight', tape: { preset: 'ios' }, xrayStyle: 'flip', xrayAlways: false,
+  sound: true, haptic: true, fx: true, cine: true, sens: 1, 'kp-lefty': false, 'kp-size': 'M'
+};
+export const KEYS = ['color', 'colorPrev', 'cubeKind', 'cubeRound', 'cubeGap', 'tape', 'xrayStyle', 'xrayAlways', 'sound', 'haptic', 'fx', 'cine', 'reduce', 'sens', 'kp-lefty', 'kp-size',
+  'themeMode', 'fs', 'gyro', 'lang'];
+window.RB = window.RB || {}; window.RB.DEFAULTS = { values, KEYS };

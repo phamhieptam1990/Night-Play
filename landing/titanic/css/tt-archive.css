@@ -29,7 +29,7 @@ html[data-tt-motion="reduce"] .tt-ar-grain, html[data-tt-motion="reduce"] .tt-ar
 @keyframes tt-ar-flick { 0% { opacity: 1; } 18% { opacity: .93; } 24% { opacity: 1; } 61% { opacity: .96; } 70% { opacity: 1; } }
 html[data-tt-motion="reduce"] .tt-ar-vin { animation: none; }
 /* nút vào thư viện (cạnh nút phim) */
-.tt-ar-btn { position: absolute; left: 64px; top: max(14px, env(safe-area-inset-top)); z-index: 7; width: 44px; height: 44px; padding: 0;
+.tt-ar-btn { position: absolute; right: 12px; top: calc(max(14px, env(safe-area-inset-top)) + 52px); z-index: 7; width: 44px; height: 44px; padding: 0;
   border-radius: 50%; display: grid; place-items: center; color: var(--label); cursor: pointer; }
 .tt-ar-btn .tt-ic svg, .tt-ar-x .tt-ic svg, .tt-ar-b .tt-ic svg { width: 24px; height: 24px; }
 .tt-walking .tt-ar-btn, [data-sheet="1"] .tt-ar-btn, .tt-film .tt-ar-btn, .tt-wreckmode .tt-ar-btn, .tt-ar-open .tt-ar-btn { display: none; }

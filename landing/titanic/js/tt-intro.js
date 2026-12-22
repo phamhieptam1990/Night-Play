@@ -1,7 +1,7 @@
 // Màn mở màn điện ảnh (lần đầu mỗi phiên + "Xem lại màn mở đầu" trong menu): đen → sương/biển đêm → "RMS Titanic" hiện chậm → máy quay bay thấp rồi kéo lên lộ cả con tàu.
 // Màn đầu là cổng "Chạm để bắt đầu" (cử chỉ đầu tiên mở âm thanh); mô hình 3D tải song song, giữ tối tới khi sẵn sàng. Chạm/Esc/Bỏ qua = vào xem tự do. Giảm chuyển động: 2 khung tĩnh cross-fade qua đen.
 // Cách dùng (tt-main.js): const intro = createIntro({ root }); intro.progress(v); intro.modelReady(); intro.attach(scene); intro.play() để xem lại.
-// Bỏ qua: ?nointro, trình tự động hoá (navigator.webdriver, trừ khi ?intro), ?scene= ?walkdbg= ?wreck= ?cam= ?dbg. Đồng bộ với đoạn script trong index.html (class tt-intro-pend).
+// Bỏ qua: ?nointro, trình tự động hoá (navigator.webdriver, trừ khi ?intro), ?scene= ?go= ?walkdbg= ?wreck= ?cam= ?dbg. Đồng bộ với đoạn script trong index.html (class tt-intro-pend).
 import { h } from './tt-dom.js';
 import { S, onChange } from './tt-state.js';
 import { it } from './tt-intro-i18n.js';

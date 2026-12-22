@@ -1,0 +1,1521 @@
+{
+ "v": 1,
+ "hands": [
+  {
+   "move": "R",
+   "hand": [
+    "Phải",
+    "Right"
+   ],
+   "how": [
+    "Cổ tay phải đẩy mặt R lên",
+    "Right wrist pushes the R face up"
+   ]
+  },
+  {
+   "move": "R'",
+   "hand": [
+    "Phải",
+    "Right"
+   ],
+   "how": [
+    "Ngón trỏ phải kéo mặt R xuống",
+    "Right index pulls the R face down"
+   ]
+  },
+  {
+   "move": "U",
+   "hand": [
+    "Phải",
+    "Right"
+   ],
+   "how": [
+    "Ngón trỏ phải búng U sang trái",
+    "Right index flicks U to the left"
+   ]
+  },
+  {
+   "move": "U'",
+   "hand": [
+    "Trái",
+    "Left"
+   ],
+   "how": [
+    "Ngón trỏ trái búng U sang phải",
+    "Left index flicks U to the right"
+   ]
+  },
+  {
+   "move": "L",
+   "hand": [
+    "Trái",
+    "Left"
+   ],
+   "how": [
+    "Ngón áp út trái đẩy mặt L xuống",
+    "Left ring finger pushes the L face down"
+   ]
+  },
+  {
+   "move": "L'",
+   "hand": [
+    "Trái",
+    "Left"
+   ],
+   "how": [
+    "Cổ tay trái đẩy mặt L lên",
+    "Left wrist pushes the L face up"
+   ]
+  },
+  {
+   "move": "F",
+   "hand": [
+    "Phải",
+    "Right"
+   ],
+   "how": [
+    "Ngón trỏ phải kéo mặt F về phía bạn",
+    "Right index pulls the F face towards you"
+   ]
+  },
+  {
+   "move": "F'",
+   "hand": [
+    "Phải",
+    "Right"
+   ],
+   "how": [
+    "Ngón cái phải đẩy mặt F ra",
+    "Right thumb pushes the F face away"
+   ]
+  },
+  {
+   "move": "D",
+   "hand": [
+    "Phải",
+    "Right"
+   ],
+   "how": [
+    "Ngón áp út phải kéo mặt D",
+    "Right ring finger pulls the D face"
+   ]
+  },
+  {
+   "move": "D'",
+   "hand": [
+    "Phải",
+    "Right"
+   ],
+   "how": [
+    "Ngón áp út phải đẩy mặt D",
+    "Right ring finger pushes the D face"
+   ]
+  }
+ ],
+ "levels": [
+  {
+   "id": "mid",
+   "icon": "layer",
+   "name": [
+    "Trung cấp",
+    "Intermediate"
+   ],
+   "short": [
+    "Chữ thập đáy, F2L trực giác, OLL/PLL 2 bước, ngón tay",
+    "Bottom cross, intuitive F2L, 2-look OLL/PLL, finger tricks"
+   ],
+   "need": 70,
+   "units": [
+    {
+     "id": "m-cross",
+     "icon": "cross",
+     "kind": "play",
+     "name": [
+      "Chữ thập ở đáy",
+      "Cross on the bottom"
+     ],
+     "short": [
+      "Lật trắng xuống đáy rồi ghép 4 cạnh",
+      "Flip white down, then build 4 edges"
+     ],
+     "body": [
+      [
+       "Người giải nhanh để mặt trắng ở ĐÁY: nhìn thấy mặt trên và lớp giữa khi ráp, không phải lật khối. Khối bài này đã lật sẵn (trắng ở dưới); kéo ra NGOÀI khối để nghiêng góc nhìn và thấy mặt đáy.",
+       "Mục tiêu: 4 cạnh trắng ở lớp dưới, mỗi cạnh khớp màu tâm bên cạnh. Đưa cạnh lên lớp trên, xoay lớp trên cho khớp màu bên, rồi xoay mặt đó xuống."
+      ],
+      [
+       "People who solve fast keep white on the BOTTOM: you can see the top and the middle layer as you build. This cube is already flipped (white on the bottom); drag OUTSIDE the cube to tilt the view and see the bottom.",
+       "Goal: 4 white edges on the bottom layer, each matching the side centre. Bring an edge up, turn the top layer to match its side colour, then turn that face down."
+      ]
+     ],
+     "play": {
+      "setup": "x2 U' R' D2 F R F'",
+      "solution": "F R' F' D2 R U",
+      "goal": "c:DF c:DR c:DL c:DB",
+      "focus": "D DF DR DL DB",
+      "demo": "F R' F' D2 R U",
+      "hint": [
+       "Đưa cạnh trắng lên lớp trên, khớp màu bên, rồi xoay mặt đó xuống.",
+       "Bring a white edge up, match its side colour, then turn that face down."
+      ],
+      "say": [
+       [
+        "Xem cách ghép chữ thập ở đáy.",
+        "Watch how the bottom cross is built."
+       ],
+       [
+        "Tới bạn: ghép đủ 4 cạnh ở đáy.",
+        "Your turn: build all 4 edges on the bottom."
+       ]
+      ]
+     }
+    },
+    {
+     "id": "m-tip",
+     "icon": "bolt",
+     "kind": "play",
+     "name": [
+      "Mẹo: chữ thập ≤ 8 nước",
+      "Tip: cross in 8 moves or fewer"
+     ],
+     "short": [
+      "Ngắm 15 giây, tìm cặp cạnh đi chung",
+      "Inspect for 15 s, find edges that go together"
+     ],
+     "body": [
+      [
+       "Chữ thập nào cũng giải được trong tối đa 8 nước. Mẹo: ngắm trước khi chạm (khoảng 15 giây), tìm hai cạnh có thể vào chỗ chỉ bằng một nước, và giữ cạnh đã xong khi làm cạnhsau.",
+       "Làm xong cạnh nào thì nhớ chỗ nó đang ở: nhiều khi một nước vừa đưa cạnh mới vào vừa không phá cạnh cũ. Thử giải bài này trong đúng 6 nước."
+      ],
+      [
+       "Any cross can be solved in 8 moves or fewer. Tip: look before you touch (about 15 s), find two edges that can go in with a single move, and keep finished edges safe whileyou place the next.",
+       "Remember where finished edges sit: often one move both places a new edge and keeps the old ones. Try to solve this one in 6 moves."
+      ]
+     ],
+     "play": {
+      "setup": "x2 U F2 R' D F' L",
+      "solution": "L' F D' R F2 U'",
+      "goal": "c:DF c:DR c:DL c:DB",
+      "focus": "D DF DR DL DB",
+      "demo": "",
+      "hint": [
+       "Tìm hai cạnh vào được bằng chung một nước.",
+       "Find two edges that can enter with the same move."
+      ],
+      "say": [
+       [
+        "Ngắm 15 giây rồi mới bấm nhé.",
+        "Look for 15 s before you touch it."
+       ],
+       [
+        "Thử giải trong ≤ 8 nước, càng ít càng giỏi.",
+        "Try 8 moves or fewer, fewer is better."
+       ]
+      ]
+     }
+    },
+    {
+     "id": "m-f2l-basic",
+     "icon": "corner",
+     "kind": "cases",
+     "name": [
+      "F2L trực giác: 4 ca chèn cơ bản",
+      "Intuitive F2L: 4 basic inserts"
+     ],
+     "short": [
+      "Cặp góc + cạnh chèn vào khe bằng 3-4 nước",
+      "Insert a corner + edge pair in 3-4 moves"
+     ],
+     "body": [
+      [
+       "F2L = hai lớp đầu. Ý tưởng: ghép góc trắng và cạnh tầng giữa thành MỘT CẶP rồi chèn cả cặp vào khe. 4 ca chèn cơ bản ở dưới là nền cho mọi ca F2L.",
+       "Mỗi ca có ba màn: Nhận dạng (ca nào?), Tự bấm theo (làm từng nước), Áp vào khối xáo (ca đặt lên khối thật, bạn tự giải)."
+      ],
+      [
+       "F2L = the first two layers. Idea: join a white corner and a middle edge into ONE PAIR and insert the pair into its slot. The 4 basic inserts below are the base for every F2Lcase.",
+       "Each case has three screens: Recognise (which case?), Type it (do each move), Apply to a scrambled cube (the case is placed on a real cube, you solve it)."
+      ]
+     ],
+     "fig": "f2l-pair",
+     "cases": [
+      "f2l-1",
+      "f2l-2",
+      "f2l-3",
+      "f2l-4"
+     ]
+    },
+    {
+     "id": "m-f2l-pair",
+     "icon": "swap",
+     "kind": "play",
+     "name": [
+      "F2L: ghép cặp rồi chèn",
+      "F2L: pair up, then insert"
+     ],
+     "short": [
+      "Tự nghĩ: tách cặp, ghép lại, chèn vào khe",
+      "Think it through: split, rejoin, insert"
+     ],
+     "body": [
+      [
+       "Khi cặp chưa ghép, đừng chèn vội. Đưa góc lên lớp trên, đưa cạnh lên cạnh góc, xoay lớp trên cho hai mảnh áp sát tạo thành cặp, rồi chèn xuống khe bằng cụm sexy move (R U R'U').",
+       "Bài này là một ca F2L chưa quen: bạn tự tìm cách, không có công thức đưa sẵn."
+      ],
+      [
+       "When the pair is not joined, do not insert yet. Bring the corner up, bring the edge next to it, turn the top layer so they pair up, then drop the pair in with the sexymove (R U R' U').",
+       "This is an unfamiliar F2L case: find your own way, no algorithm is given."
+      ]
+     ],
+     "play": {
+      "setup": "R' U R y U' R U2 R' U",
+      "solution": "U' R U2 R' U y' R' U' R",
+      "goal": "solved",
+      "focus": "FR DFR",
+      "demo": "",
+      "hint": [
+       "Đưa góc và cạnh lên lớp trên, ghép thành cặp rồi chèn xuống.",
+       "Bring the corner and edge up, pair them, then insert."
+      ],
+      "say": [
+       [
+        "Xem một cặp được ghép và chèn.",
+        "Watch a pair being joined and inserted."
+       ],
+       [
+        "Tới bạn: ghép cặp rồi chèn vào khe phải-trước.",
+        "Your turn: pair them and insert into the front-right slot."
+       ]
+      ]
+     }
+    },
+    {
+     "id": "m-oll2-edges",
+     "icon": "plus",
+     "kind": "cases",
+     "name": [
+      "OLL 2 bước: chữ thập vàng",
+      "Two-look OLL: yellow cross"
+     ],
+     "short": [
+      "Chấm, chữ L, đường thẳng lên chữ thập",
+      "Dot, L and line up to the cross"
+     ],
+     "body": [
+      [
+       "OLL 2 bước chỉ cần 10 công thức. Bước 1: làm chữ thập vàng trên mặt U. Nhìn các cạnh vàng ở mặt trên: 0 cạnh = Chấm, 2 cạnh kề nhau = chữ L, 2 cạnh đối nhau = Đường thẳng.",
+       "Xoay lớp U cho đúng thế rồi chạy công thức; có thể phải làm hai lần."
+      ],
+      [
+       "Two-look OLL needs only 10 algorithms. Step 1: make the yellow cross on U. Count yellow edges on top: 0 = Dot, 2 adjacent = L shape, 2 opposite = Line.",
+       "Turn the U layer into the right position, then run the algorithm; you may need it twice."
+      ]
+     ],
+     "fig": "oll-edges",
+     "cases": [
+      "oll2-dot",
+      "oll2-L",
+      "oll2-line"
+     ]
+    },
+    {
+     "id": "m-oll2-corners",
+     "icon": "face",
+     "kind": "cases",
+     "name": [
+      "OLL 2 bước: góc vàng",
+      "Two-look OLL: yellow corners"
+     ],
+     "short": [
+      "7 ca: Sune, Antisune, H, Pi, U, T, L",
+      "7 cases: Sune, Antisune, H, Pi, U, T, L"
+     ],
+     "body": [
+      [
+       "Bước 2: sau khi có chữ thập vàng, đếm góc vàng ở mặt U: 1 góc = Sune hoặc Antisune; 0 góc = H hoặc Pi; 2 góc = U, T hoặc L. Xoay U đến khi ca khớp hình rồi chạy công thức."
+      ],
+      [
+       "Step 2: once you have the yellow cross, count yellow corners on U: 1 corner = Sune or Antisune; 0 corners = H or Pi; 2 corners = U, T or L. Turn U until the case matches, then runit."
+      ]
+     ],
+     "fig": "oll-corners",
+     "cases": [
+      "oll2-sune",
+      "oll2-antisune",
+      "oll2-h",
+      "oll2-pi",
+      "oll2-u",
+      "oll2-t",
+      "oll2-l"
+     ]
+    },
+    {
+     "id": "m-pll2-corners",
+     "icon": "swap",
+     "kind": "cases",
+     "name": [
+      "PLL 2 bước: hoán góc",
+      "Two-look PLL: swap corners"
+     ],
+     "short": [
+      "Có đèn pha hoặc không",
+      "With or without headlights"
+     ],
+     "body": [
+      [
+       "PLL 2 bước dùng 6 công thức. Bước 1: đưa 4 góc về đúng chỗ. Tìm \"đèn pha\" (hai góc kề nhau cùng màu ở một mặt bên): có thì dùng A-perm với đèn pha ở sau, không có thì dùngY-perm."
+      ],
+      [
+       "Two-look PLL uses 6 algorithms. Step 1: put the 4 corners in place. Look for \"headlights\" (two adjacent corners with the same colour on a side): if yes use A-perm withthe headlights at the back, if none use Y-perm."
+      ]
+     ],
+     "fig": "headlights",
+     "cases": [
+      "pll2-a",
+      "pll2-y"
+     ]
+    },
+    {
+     "id": "m-pll2-edges",
+     "icon": "swap",
+     "kind": "cases",
+     "name": [
+      "PLL 2 bước: hoán cạnh",
+      "Two-look PLL: swap edges"
+     ],
+     "short": [
+      "U-perm, H-perm, Z-perm",
+      "U-perm, H-perm, Z-perm"
+     ],
+     "body": [
+      [
+       "Bước 2: góc đã đúng, chỉ còn cạnh. Một cạnh đã đúng = Ua hoặc Ub (xoay vòng 3 cạnh, phân biệt bằng chiều xoay). Không cạnh nào đúng: hai cặp đối nhau = H, hai cặp kề nhau =Z."
+      ],
+      [
+       "Step 2: corners are done, only edges remain. One edge correct = Ua or Ub (cycle 3 edges, told apart by direction). No edge correct: opposite pairs = H, adjacent pairs = Z."
+      ]
+     ],
+     "cases": [
+      "pll2-ua",
+      "pll2-ub",
+      "pll2-h",
+      "pll2-z"
+     ]
+    },
+    {
+     "id": "m-fingers",
+     "icon": "hand",
+     "kind": "cases",
+     "name": [
+      "Động tác ngón tay",
+      "Finger tricks"
+     ],
+     "short": [
+      "Tay nào làm nước nào để quay nhanh",
+      "Which hand does which move for speed"
+     ],
+     "body": [
+      [
+       "Đừng xoay bằng cả bàn tay: dùng ngón búng. Tay phải lo R, R', U, F; tay trái lo L, L', U', D. Cầm khối nhẹ, ngón cái tựa phía dưới làm điểm tựa.",
+       "Ở màn Tự bấm theo, ô nước kế tiếp có ghi gợi ý tay nào làm. Đây là cách làm phổ biến, bạn có thể điều chỉnh cho hợp bàn tay."
+      ],
+      [
+       "Do not turn with the whole hand: flick with your fingers. The right hand does R, R', U, F; the left does L, L', U', D. Hold the cube lightly, thumbs underneath as a rest.",
+       "In the Type-it screen the next-move box shows which hand does it. These are common grips, adjust them to fit your hands."
+      ]
+     ],
+     "fig": "hands",
+     "hands": true,
+     "cases": [
+      "trg-sexy",
+      "trg-sexy-rev",
+      "trg-sledge",
+      "trg-sune"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adv",
+   "icon": "bolt",
+   "name": [
+    "Nâng cao",
+    "Advanced"
+   ],
+   "short": [
+    "CFOP đủ, look-ahead, X-cross, nhập môn Roux và ZZ",
+    "Full CFOP, look-ahead, X-cross, intro to Roux and ZZ"
+   ],
+   "need": 70,
+   "units": [
+    {
+     "id": "a-f2l-f2l-5",
+     "icon": "layer",
+     "kind": "cases",
+     "name": [
+      "F2L nhóm 1",
+      "F2L group 1"
+     ],
+     "short": [
+      "Cặp chưa ghép, cạnh và góc đều ở lớp trên · 3 ca",
+      "Unjoined pair, edge and corner both on top · 3 cases"
+     ],
+     "body": [
+      [
+       "Bạn đã biết 4 chèn cơ bản. Các ca này vẫn là \"ghép cặp rồi chèn\", chỉ khác vị trí xuất phát của góc và cạnh. Học công thức như một gợi ý, rồi thử tự nghĩ lại cách ghép."
+      ],
+      [
+       "You know the 4 basic inserts. These cases are still \"pair, then insert\", only the starting places of the corner and edge differ. Learn the algorithm as a hint, then try to rediscoverhow to pair."
+      ]
+     ],
+     "fig": "f2l-pair",
+     "cases": [
+      "f2l-5",
+      "f2l-6",
+      "f2l-7"
+     ]
+    },
+    {
+     "id": "a-f2l-f2l-8",
+     "icon": "layer",
+     "kind": "cases",
+     "name": [
+      "F2L nhóm 2",
+      "F2L group 2"
+     ],
+     "short": [
+      "Cặp chưa ghép, cạnh và góc đều ở lớp trên · 2 ca",
+      "Unjoined pair, edge and corner both on top · 2 cases"
+     ],
+     "body": [
+      [
+       "Bạn đã biết 4 chèn cơ bản. Các ca này vẫn là \"ghép cặp rồi chèn\", chỉ khác vị trí xuất phát của góc và cạnh. Học công thức như một gợi ý, rồi thử tự nghĩ lại cách ghép."
+      ],
+      [
+       "You know the 4 basic inserts. These cases are still \"pair, then insert\", only the starting places of the corner and edge differ. Learn the algorithm as a hint, then try to rediscoverhow to pair."
+      ]
+     ],
+     "fig": "f2l-pair",
+     "cases": [
+      "f2l-8",
+      "f2l-9"
+     ]
+    },
+    {
+     "id": "a-f2l-f2l-10",
+     "icon": "layer",
+     "kind": "cases",
+     "name": [
+      "F2L nhóm 3",
+      "F2L group 3"
+     ],
+     "short": [
+      "Cặp chưa ghép, cạnh và góc đều ở lớp trên · 3 ca",
+      "Unjoined pair, edge and corner both on top · 3 cases"
+     ],
+     "body": [
+      [
+       "Bạn đã biết 4 chèn cơ bản. Các ca này vẫn là \"ghép cặp rồi chèn\", chỉ khác vị trí xuất phát của góc và cạnh. Học công thức như một gợi ý, rồi thử tự nghĩ lại cách ghép."
+      ],
+      [
+       "You know the 4 basic inserts. These cases are still \"pair, then insert\", only the starting places of the corner and edge differ. Learn the algorithm as a hint, then try to rediscoverhow to pair."
+      ]
+     ],
+     "fig": "f2l-pair",
+     "cases": [
+      "f2l-10",
+      "f2l-11",
+      "f2l-12"
+     ]
+    },
+    {
+     "id": "a-f2l-f2l-13",
+     "icon": "swap",
+     "kind": "cases",
+     "name": [
+      "F2L: hai mảnh nối sai",
+      "F2L: wrongly joined pieces"
+     ],
+     "short": [
+      "Góc và cạnh dính nhau nhưng sai hướng · 5 ca",
+      "Corner and edge joined but wrongly · 5 cases"
+     ],
+     "body": [
+      [
+       "Bạn đã biết 4 chèn cơ bản. Các ca này vẫn là \"ghép cặp rồi chèn\", chỉ khác vị trí xuất phát của góc và cạnh. Học công thức như một gợi ý, rồi thử tự nghĩ lại cách ghép."
+      ],
+      [
+       "You know the 4 basic inserts. These cases are still \"pair, then insert\", only the starting places of the corner and edge differ. Learn the algorithm as a hint, then try to rediscoverhow to pair."
+      ]
+     ],
+     "fig": "f2l-pair",
+     "cases": [
+      "f2l-13",
+      "f2l-14",
+      "f2l-15",
+      "f2l-16",
+      "f2l-17"
+     ]
+    },
+    {
+     "id": "a-f2l-f2l-18",
+     "icon": "corner",
+     "kind": "cases",
+     "name": [
+      "F2L: góc đã vào khe, cạnh ở trên",
+      "F2L: corner in slot, edge on top"
+     ],
+     "short": [
+      "Chỉ cần đưa cạnh xuống · 3 ca",
+      "Only the edge needs to come down · 3 cases"
+     ],
+     "body": [
+      [
+       "Bạn đã biết 4 chèn cơ bản. Các ca này vẫn là \"ghép cặp rồi chèn\", chỉ khác vị trí xuất phát của góc và cạnh. Học công thức như một gợi ý, rồi thử tự nghĩ lại cách ghép."
+      ],
+      [
+       "You know the 4 basic inserts. These cases are still \"pair, then insert\", only the starting places of the corner and edge differ. Learn the algorithm as a hint, then try to rediscoverhow to pair."
+      ]
+     ],
+     "fig": "f2l-pair",
+     "cases": [
+      "f2l-18",
+      "f2l-19",
+      "f2l-20"
+     ]
+    },
+    {
+     "id": "a-f2l-f2l-21",
+     "icon": "corner",
+     "kind": "cases",
+     "name": [
+      "F2L: cạnh đã vào khe, góc ở trên",
+      "F2L: edge in slot, corner on top"
+     ],
+     "short": [
+      "Chỉ cần đưa góc xuống · 2 ca",
+      "Only the corner needs to come down · 2 cases"
+     ],
+     "body": [
+      [
+       "Bạn đã biết 4 chèn cơ bản. Các ca này vẫn là \"ghép cặp rồi chèn\", chỉ khác vị trí xuất phát của góc và cạnh. Học công thức như một gợi ý, rồi thử tự nghĩ lại cách ghép."
+      ],
+      [
+       "You know the 4 basic inserts. These cases are still \"pair, then insert\", only the starting places of the corner and edge differ. Learn the algorithm as a hint, then try to rediscoverhow to pair."
+      ]
+     ],
+     "fig": "f2l-pair",
+     "cases": [
+      "f2l-21",
+      "f2l-22"
+     ]
+    },
+    {
+     "id": "a-f2l-f2l-23",
+     "icon": "face",
+     "kind": "cases",
+     "name": [
+      "F2L: cả hai đã ở trong khe",
+      "F2L: both already in the slot"
+     ],
+     "short": [
+      "Lấy ra, ghép lại, chèn đúng · 5 ca",
+      "Take out, rejoin, insert correctly · 5 cases"
+     ],
+     "body": [
+      [
+       "Bạn đã biết 4 chèn cơ bản. Các ca này vẫn là \"ghép cặp rồi chèn\", chỉ khác vị trí xuất phát của góc và cạnh. Học công thức như một gợi ý, rồi thử tự nghĩ lại cách ghép."
+      ],
+      [
+       "You know the 4 basic inserts. These cases are still \"pair, then insert\", only the starting places of the corner and edge differ. Learn the algorithm as a hint, then try to rediscoverhow to pair."
+      ]
+     ],
+     "fig": "f2l-pair",
+     "cases": [
+      "f2l-23",
+      "f2l-24",
+      "f2l-25",
+      "f2l-26",
+      "f2l-27"
+     ]
+    },
+    {
+     "id": "a-f2l-x0",
+     "icon": "trophy",
+     "kind": "cases",
+     "name": [
+      "F2L ca mở rộng (1/2)",
+      "F2L extended cases (1/2)"
+     ],
+     "short": [
+      "Các ca còn lại để đủ 41 · 7 ca",
+      "Remaining cases to reach 41 · 7 cases"
+     ],
+     "body": [
+      [
+       "Bạn đã biết 4 chèn cơ bản. Các ca này vẫn là \"ghép cặp rồi chèn\", chỉ khác vị trí xuất phát của góc và cạnh. Học công thức như một gợi ý, rồi thử tự nghĩ lại cách ghép."
+      ],
+      [
+       "You know the 4 basic inserts. These cases are still \"pair, then insert\", only the starting places of the corner and edge differ. Learn the algorithm as a hint, then try to rediscoverhow to pair."
+      ]
+     ],
+     "fig": "f2l-pair",
+     "cases": [
+      "f2l-28",
+      "f2l-29",
+      "f2l-30",
+      "f2l-31",
+      "f2l-32",
+      "f2l-33",
+      "f2l-34"
+     ]
+    },
+    {
+     "id": "a-f2l-x1",
+     "icon": "trophy",
+     "kind": "cases",
+     "name": [
+      "F2L ca mở rộng (2/2)",
+      "F2L extended cases (2/2)"
+     ],
+     "short": [
+      "Các ca còn lại để đủ 41 · 7 ca",
+      "Remaining cases to reach 41 · 7 cases"
+     ],
+     "body": [
+      [
+       "Bạn đã biết 4 chèn cơ bản. Các ca này vẫn là \"ghép cặp rồi chèn\", chỉ khác vị trí xuất phát của góc và cạnh. Học công thức như một gợi ý, rồi thử tự nghĩ lại cách ghép."
+      ],
+      [
+       "You know the 4 basic inserts. These cases are still \"pair, then insert\", only the starting places of the corner and edge differ. Learn the algorithm as a hint, then try to rediscoverhow to pair."
+      ]
+     ],
+     "fig": "f2l-pair",
+     "cases": [
+      "f2l-35",
+      "f2l-36",
+      "f2l-37",
+      "f2l-38",
+      "f2l-39",
+      "f2l-40",
+      "f2l-41"
+     ]
+    },
+    {
+     "id": "a-oll-dot0",
+     "icon": "plus",
+     "kind": "cases",
+     "name": [
+      "OLL: chữ thập vàng, bắt đầu từ chấm",
+      "OLL: from a dot"
+     ],
+     "short": [
+      "8 ca · nhận dạng theo hình Chấm",
+      "8 cases · recognised by the Dot shape"
+     ],
+     "body": [
+      [
+       "OLL làm cả mặt U thành một màu bằng MỘT công thức (57 ca). Nhìn hình các ô vàng ở mặt trên và các mảng vàng ở viền bên để chọn ca, không cần đếm từng ô."
+      ],
+      [
+       "OLL makes the whole U face one colour with ONE algorithm (57 cases). Look at the yellow squares on top and the yellow patches on the sides to pick the case, do not count squares."
+      ]
+     ],
+     "fig": "oll-dot",
+     "cases": [
+      "oll-1",
+      "oll-2",
+      "oll-3",
+      "oll-4",
+      "oll-17",
+      "oll-18",
+      "oll-19",
+      "oll-20"
+     ]
+    },
+    {
+     "id": "a-oll-cross0",
+     "icon": "cross",
+     "kind": "cases",
+     "name": [
+      "OLL: đã có chữ thập, xoay góc",
+      "OLL: cross done, orient corners"
+     ],
+     "short": [
+      "7 ca · nhận dạng theo hình chữ thập",
+      "7 cases · recognised by the Cross shape"
+     ],
+     "body": [
+      [
+       "OLL làm cả mặt U thành một màu bằng MỘT công thức (57 ca). Nhìn hình các ô vàng ở mặt trên và các mảng vàng ở viền bên để chọn ca, không cần đếm từng ô."
+      ],
+      [
+       "OLL makes the whole U face one colour with ONE algorithm (57 cases). Look at the yellow squares on top and the yellow patches on the sides to pick the case, do not count squares."
+      ]
+     ],
+     "fig": "oll-cross",
+     "cases": [
+      "oll-21",
+      "oll-22",
+      "oll-23",
+      "oll-24",
+      "oll-25",
+      "oll-26",
+      "oll-27"
+     ]
+    },
+    {
+     "id": "a-oll-line0",
+     "icon": "layer",
+     "kind": "cases",
+     "name": [
+      "OLL: đường thẳng (1/2)",
+      "OLL: line shapes (1/2)"
+     ],
+     "short": [
+      "8 ca · nhận dạng theo hình Đường thẳng",
+      "8 cases · recognised by the Line shape"
+     ],
+     "body": [
+      [
+       "OLL làm cả mặt U thành một màu bằng MỘT công thức (57 ca). Nhìn hình các ô vàng ở mặt trên và các mảng vàng ở viền bên để chọn ca, không cần đếm từng ô."
+      ],
+      [
+       "OLL makes the whole U face one colour with ONE algorithm (57 cases). Look at the yellow squares on top and the yellow patches on the sides to pick the case, do not count squares."
+      ]
+     ],
+     "fig": "oll-line",
+     "cases": [
+      "oll-13",
+      "oll-14",
+      "oll-15",
+      "oll-16",
+      "oll-33",
+      "oll-34",
+      "oll-39",
+      "oll-40"
+     ]
+    },
+    {
+     "id": "a-oll-line1",
+     "icon": "layer",
+     "kind": "cases",
+     "name": [
+      "OLL: đường thẳng (2/2)",
+      "OLL: line shapes (2/2)"
+     ],
+     "short": [
+      "7 ca · nhận dạng theo hình Đường thẳng",
+      "7 cases · recognised by the Line shape"
+     ],
+     "body": [
+      [
+       "OLL làm cả mặt U thành một màu bằng MỘT công thức (57 ca). Nhìn hình các ô vàng ở mặt trên và các mảng vàng ở viền bên để chọn ca, không cần đếm từng ô."
+      ],
+      [
+       "OLL makes the whole U face one colour with ONE algorithm (57 cases). Look at the yellow squares on top and the yellow patches on the sides to pick the case, do not count squares."
+      ]
+     ],
+     "fig": "oll-line",
+     "cases": [
+      "oll-45",
+      "oll-46",
+      "oll-51",
+      "oll-52",
+      "oll-55",
+      "oll-56",
+      "oll-57"
+     ]
+    },
+    {
+     "id": "a-oll-el0",
+     "icon": "face",
+     "kind": "cases",
+     "name": [
+      "OLL: chữ L và các hình có góc (1/4)",
+      "OLL: L and corner shapes (1/4)"
+     ],
+     "short": [
+      "7 ca · nhận dạng theo hình Chữ L",
+      "7 cases · recognised by the L shape shape"
+     ],
+     "body": [
+      [
+       "OLL làm cả mặt U thành một màu bằng MỘT công thức (57 ca). Nhìn hình các ô vàng ở mặt trên và các mảng vàng ở viền bên để chọn ca, không cần đếm từng ô."
+      ],
+      [
+       "OLL makes the whole U face one colour with ONE algorithm (57 cases). Look at the yellow squares on top and the yellow patches on the sides to pick the case, do not count squares."
+      ]
+     ],
+     "fig": "oll-el",
+     "cases": [
+      "oll-5",
+      "oll-6",
+      "oll-7",
+      "oll-8",
+      "oll-9",
+      "oll-10",
+      "oll-11"
+     ]
+    },
+    {
+     "id": "a-oll-el1",
+     "icon": "face",
+     "kind": "cases",
+     "name": [
+      "OLL: chữ L và các hình có góc (2/4)",
+      "OLL: L and corner shapes (2/4)"
+     ],
+     "short": [
+      "7 ca · nhận dạng theo hình Chữ L",
+      "7 cases · recognised by the L shape shape"
+     ],
+     "body": [
+      [
+       "OLL làm cả mặt U thành một màu bằng MỘT công thức (57 ca). Nhìn hình các ô vàng ở mặt trên và các mảng vàng ở viền bên để chọn ca, không cần đếm từng ô."
+      ],
+      [
+       "OLL makes the whole U face one colour with ONE algorithm (57 cases). Look at the yellow squares on top and the yellow patches on the sides to pick the case, do not count squares."
+      ]
+     ],
+     "fig": "oll-el",
+     "cases": [
+      "oll-12",
+      "oll-28",
+      "oll-29",
+      "oll-30",
+      "oll-31",
+      "oll-32",
+      "oll-35"
+     ]
+    },
+    {
+     "id": "a-oll-el2",
+     "icon": "face",
+     "kind": "cases",
+     "name": [
+      "OLL: chữ L và các hình có góc (3/4)",
+      "OLL: L and corner shapes (3/4)"
+     ],
+     "short": [
+      "7 ca · nhận dạng theo hình Chữ L",
+      "7 cases · recognised by the L shape shape"
+     ],
+     "body": [
+      [
+       "OLL làm cả mặt U thành một màu bằng MỘT công thức (57 ca). Nhìn hình các ô vàng ở mặt trên và các mảng vàng ở viền bên để chọn ca, không cần đếm từng ô."
+      ],
+      [
+       "OLL makes the whole U face one colour with ONE algorithm (57 cases). Look at the yellow squares on top and the yellow patches on the sides to pick the case, do not count squares."
+      ]
+     ],
+     "fig": "oll-el",
+     "cases": [
+      "oll-36",
+      "oll-37",
+      "oll-38",
+      "oll-41",
+      "oll-42",
+      "oll-43",
+      "oll-44"
+     ]
+    },
+    {
+     "id": "a-oll-el3",
+     "icon": "face",
+     "kind": "cases",
+     "name": [
+      "OLL: chữ L và các hình có góc (4/4)",
+      "OLL: L and corner shapes (4/4)"
+     ],
+     "short": [
+      "6 ca · nhận dạng theo hình Chữ L",
+      "6 cases · recognised by the L shape shape"
+     ],
+     "body": [
+      [
+       "OLL làm cả mặt U thành một màu bằng MỘT công thức (57 ca). Nhìn hình các ô vàng ở mặt trên và các mảng vàng ở viền bên để chọn ca, không cần đếm từng ô."
+      ],
+      [
+       "OLL makes the whole U face one colour with ONE algorithm (57 cases). Look at the yellow squares on top and the yellow patches on the sides to pick the case, do not count squares."
+      ]
+     ],
+     "fig": "oll-el",
+     "cases": [
+      "oll-47",
+      "oll-48",
+      "oll-49",
+      "oll-50",
+      "oll-53",
+      "oll-54"
+     ]
+    },
+    {
+     "id": "a-pll-corners",
+     "icon": "swap",
+     "kind": "cases",
+     "name": [
+      "PLL: Chỉ hoán góc",
+      "PLL: Corners only"
+     ],
+     "short": [
+      "Cạnh đã đúng, chỉ góc sai chỗ · 3 ca",
+      "Edges solved, only corners need moving · 3 cases"
+     ],
+     "body": [
+      [
+       "PLL xếp lại các mảnh lớp cuối khi mặt U đã cùng màu (21 ca). Nhận dạng bằng \"đèn pha\" (hai ô cùng màu cạnh nhau) và mảng khối cùng màu ở các mặt bên."
+      ],
+      [
+       "PLL permutes the last layer once U is one colour (21 cases). Recognise by headlights (two adjacent same-coloured stickers) and blocks of one colour on the sides."
+      ]
+     ],
+     "fig": "headlights",
+     "cases": [
+      "pll-aa",
+      "pll-ab",
+      "pll-e"
+     ]
+    },
+    {
+     "id": "a-pll-edges",
+     "icon": "swap",
+     "kind": "cases",
+     "name": [
+      "PLL: Chỉ hoán cạnh",
+      "PLL: Edges only"
+     ],
+     "short": [
+      "Góc đã đúng, chỉ cạnh sai chỗ · 4 ca",
+      "Corners solved, only edges need moving · 4 cases"
+     ],
+     "body": [
+      [
+       "PLL xếp lại các mảnh lớp cuối khi mặt U đã cùng màu (21 ca). Nhận dạng bằng \"đèn pha\" (hai ô cùng màu cạnh nhau) và mảng khối cùng màu ở các mặt bên."
+      ],
+      [
+       "PLL permutes the last layer once U is one colour (21 cases). Recognise by headlights (two adjacent same-coloured stickers) and blocks of one colour on the sides."
+      ]
+     ],
+     "fig": "headlights",
+     "cases": [
+      "pll-ua",
+      "pll-ub",
+      "pll-h",
+      "pll-z"
+     ]
+    },
+    {
+     "id": "a-pll-adj",
+     "icon": "swap",
+     "kind": "cases",
+     "name": [
+      "PLL: Hoán hai mảnh kề",
+      "PLL: Adjacent swaps"
+     ],
+     "short": [
+      "Hoán một cặp góc kề và một cặp cạnh · 6 ca",
+      "One pair of adjacent corners and a pair of edges · 6 cases"
+     ],
+     "body": [
+      [
+       "PLL xếp lại các mảnh lớp cuối khi mặt U đã cùng màu (21 ca). Nhận dạng bằng \"đèn pha\" (hai ô cùng màu cạnh nhau) và mảng khối cùng màu ở các mặt bên."
+      ],
+      [
+       "PLL permutes the last layer once U is one colour (21 cases). Recognise by headlights (two adjacent same-coloured stickers) and blocks of one colour on the sides."
+      ]
+     ],
+     "fig": "headlights",
+     "cases": [
+      "pll-t",
+      "pll-ja",
+      "pll-jb",
+      "pll-f",
+      "pll-ra",
+      "pll-rb"
+     ]
+    },
+    {
+     "id": "a-pll-diag",
+     "icon": "swap",
+     "kind": "cases",
+     "name": [
+      "PLL: Hoán chéo",
+      "PLL: Diagonal swaps"
+     ],
+     "short": [
+      "Hoán hai góc chéo nhau và hai cạnh · 4 ca",
+      "Two diagonal corners and two edges · 4 cases"
+     ],
+     "body": [
+      [
+       "PLL xếp lại các mảnh lớp cuối khi mặt U đã cùng màu (21 ca). Nhận dạng bằng \"đèn pha\" (hai ô cùng màu cạnh nhau) và mảng khối cùng màu ở các mặt bên."
+      ],
+      [
+       "PLL permutes the last layer once U is one colour (21 cases). Recognise by headlights (two adjacent same-coloured stickers) and blocks of one colour on the sides."
+      ]
+     ],
+     "fig": "headlights",
+     "cases": [
+      "pll-y",
+      "pll-v",
+      "pll-na",
+      "pll-nb"
+     ]
+    },
+    {
+     "id": "a-pll-g",
+     "icon": "swap",
+     "kind": "cases",
+     "name": [
+      "PLL: Nhóm G",
+      "PLL: G perms"
+     ],
+     "short": [
+      "Xoay vòng 3 góc và 3 cạnh · 4 ca",
+      "Cycle 3 corners and 3 edges · 4 cases"
+     ],
+     "body": [
+      [
+       "PLL xếp lại các mảnh lớp cuối khi mặt U đã cùng màu (21 ca). Nhận dạng bằng \"đèn pha\" (hai ô cùng màu cạnh nhau) và mảng khối cùng màu ở các mặt bên."
+      ],
+      [
+       "PLL permutes the last layer once U is one colour (21 cases). Recognise by headlights (two adjacent same-coloured stickers) and blocks of one colour on the sides."
+      ]
+     ],
+     "fig": "headlights",
+     "cases": [
+      "pll-ga",
+      "pll-gb",
+      "pll-gc",
+      "pll-gd"
+     ]
+    },
+    {
+     "id": "a-look",
+     "icon": "eye",
+     "kind": "info",
+     "name": [
+      "Look-ahead: nhìn trước",
+      "Look-ahead"
+     ],
+     "short": [
+      "Mắt đi trước tay một cặp",
+      "Eyes one pair ahead of the hands"
+     ],
+     "body": [
+      [
+       "Look-ahead là vừa làm cặp F2L này vừa tìm cặp kế tiếp, để tay không bao giờ phải dừng chờ mắt. Đây là khác biệt lớn nhất giữa người giải 40 giây và 15 giây.",
+       "Cách tập: (1) giải chậm nhưng liền mạch, không dừng; (2) trước khi chèn cặp, liếc tìm góc và cạnh của cặp sau; (3) dùng cụm U-nhẹ để xoay mảnh vào tầm mắt mà không phá cặp đanglàm."
+      ],
+      [
+       "Look-ahead is finding the next F2L pair while you finish the current one, so your hands never wait for your eyes. It is the biggest difference between a 40 s and a 15 s solver.",
+       "How to practise: (1) solve slowly but without pauses; (2) before inserting a pair, glance for the corner and edge of the next one; (3) use light U turns to bring piecesinto view without breaking the current pair."
+      ]
+     ],
+     "fig": "lookahead"
+    },
+    {
+     "id": "a-xcross",
+     "icon": "cross",
+     "kind": "play",
+     "name": [
+      "X-cross: chữ thập + cặp đầu",
+      "X-cross: cross plus first pair"
+     ],
+     "short": [
+      "Ghép chữ thập và một cặp F2L cùng lúc",
+      "Build the cross and one F2L pair together"
+     ],
+     "body": [
+      [
+       "X-cross là chữ thập đáy có sẵn MỘT cặp góc + cạnh trong khe. Cặp đầu tiên vừa làm vừa ráp chữ thập, tiết kiệm cả một bước F2L.",
+       "Khi ngắm chữ thập, hãy nhìn thêm: góc và cạnh của khe phải-trước có đi cùng nhau được không? Thử bài này."
+      ],
+      [
+       "X-cross is the bottom cross with ONE corner + edge pair already in its slot. You build the first pair while building the cross, saving a whole F2L step.",
+       "While inspecting the cross, also check: can the corner and edge of the front-right slot travel together? Try this one."
+      ]
+     ],
+     "play": {
+      "setup": "x2 R' D2 F D' R U' R'",
+      "solution": "R U R' D F' D2 R",
+      "goal": "c:DF c:DR c:DL c:DB c:DFR c:FR",
+      "focus": "D DF DR DL DB DFR FR",
+      "demo": "",
+      "hint": [
+       "Làm chữ thập trước, rồi tìm nước chèn cặp vào khe phải-trước.",
+       "Build the cross first, then find the move that inserts the pair into the front-right slot."
+      ],
+      "say": [
+       [
+        "Chữ thập cộng một cặp.",
+        "Cross plus a pair."
+       ],
+       [
+        "Tới bạn: chữ thập và cặp phải-trước.",
+        "Your turn: cross and front-right pair."
+       ]
+      ]
+     }
+    },
+    {
+     "id": "a-roux1",
+     "icon": "layer",
+     "kind": "play",
+     "name": [
+      "Roux: khối 1×2×3 bên trái",
+      "Roux: the 1×2×3 block on the left"
+     ],
+     "short": [
+      "Giải một khối 1×2×3 ở tầng trái bằng L U R",
+      "Build a 1×2×3 block on the left with L U R"
+     ],
+     "body": [
+      [
+       "Roux là phương pháp khác CFOP: làm khối 1×2×3 ở bên trái (dài 3 mảnh, rộng 2 lớp), rồi khối thứ hai bên phải, sau đó chỉ xoay lớp giữa M và U.",
+       "Khối đầu gồm 3 cạnh (DL, FL, BL) và 2 góc (DFL, DBL), cùng tâm L. Hãy làm khối này trên khối đã xáo."
+      ],
+      [
+       "Roux is different from CFOP: build a 1×2×3 block on the left (3 long, 2 layers), then a second one on the right, then use only the middle slice M and U.",
+       "The first block is 3 edges (DL, FL, BL) and 2 corners (DFL, DBL), plus the L centre. Build it on the scrambled cube."
+      ]
+     ],
+     "play": {
+      "setup": "L2 F' U' F U L U' L'",
+      "solution": "L U L' U' F' U F L2",
+      "goal": "DL FL BL DFL DBL",
+      "focus": "L DL FL BL DFL DBL",
+      "demo": "",
+      "hint": [
+       "Ghép từng mảnh của khối: cạnh trước, rồi cạnh sau, rồi hai góc.",
+       "Join the pieces one by one: front edge, back edge, then the two corners."
+      ],
+      "say": [
+       [
+        "Khối 1×2×3 của Roux.",
+        "The Roux 1×2×3 block."
+       ],
+       [
+        "Tới bạn: làm khối bên trái.",
+        "Your turn: build the left block."
+       ]
+      ]
+     }
+    },
+    {
+     "id": "a-cmll",
+     "icon": "corner",
+     "kind": "cases",
+     "name": [
+      "Roux: CMLL",
+      "Roux: CMLL"
+     ],
+     "short": [
+      "Xoay hoán 4 góc lớp trên cùng lúc",
+      "Orient and permute the 4 top corners at once"
+     ],
+     "body": [
+      [
+       "CMLL (Corners of the Last Layer) xếp cả 4 góc lớp trên, bỏ qua cạnh, vì ở Roux cạnh để dành cho giai đoạn cuối chỉ dùng M và U. Có 42 ca; đây là hai ca mở đầu."
+      ],
+      [
+       "CMLL (Corners of the Last Layer) solves all 4 top corners and ignores the edges, because in Roux edges are left for the final M-and-U stage. There are 42 cases; here are two tostart."
+      ]
+     ],
+     "cases": [
+      "coll-u-1",
+      "coll-t"
+     ]
+    },
+    {
+     "id": "a-lse",
+     "icon": "swap",
+     "kind": "play",
+     "name": [
+      "Roux: LSE chỉ với M và U",
+      "Roux: LSE with only M and U"
+     ],
+     "short": [
+      "6 cạnh cuối: xoay lát giữa M và lớp trên U",
+      "Last six edges: the M slice and the U layer"
+     ],
+     "body": [
+      [
+       "Sau CMLL, 6 cạnh cuối (LSE) chỉ cần xoay lát giữa M và lớp trên U; các mặt khác giữ nguyên. Cầm khối cố định, tay phải lo U, ngón vòng tay trái đẩy M lên xuống.",
+       "Bài này xáo khối chỉ bằng M và U. Giải bằng M và U thôi."
+      ],
+      [
+       "After CMLL the last six edges (LSE) need only the M slice and the U layer; every other face stays put. Hold the cube still: the right hand does U, the left ring finger pushes M upand down.",
+       "This one is scrambled with only M and U. Solve it with only M and U."
+      ]
+     ],
+     "play": {
+      "setup": "U M U' M' U2 M U M'",
+      "solution": "M U' M' U2 M U M' U'",
+      "goal": "solved",
+      "focus": "",
+      "demo": "",
+      "hint": [
+       "Chỉ dùng M, M' và U, U'. Ghép cạnh vào lớp trên rồi M để đẩy xuống.",
+       "Use only M, M' and U, U'. Set up edges on top, then M to bring them down."
+      ],
+      "say": [
+       [
+        "Chỉ M và U thôi nhé.",
+        "Only M and U."
+       ],
+       [
+        "Tới bạn: giải bằng M và U.",
+        "Your turn: solve with M and U."
+       ]
+      ]
+     }
+    },
+    {
+     "id": "a-zz",
+     "icon": "bolt",
+     "kind": "play",
+     "name": [
+      "ZZ: EOLine",
+      "ZZ: EOLine"
+     ],
+     "short": [
+      "Định hướng cả 12 cạnh + hai cạnh đáy DF DB",
+      "Orient all 12 edges plus DF and DB"
+     ],
+     "body": [
+      [
+       "ZZ làm EOLine trước: mọi cạnh được \"định hướng\" (không còn cạnh bị lật) cộng hai cạnh DF và DB đặt vào chỗ. Sau bước này, cả khối giải tiếp chỉ bằng R, L, U, D, không cần xoayF hoặc B lẻ.",
+       "Cạnh \"đúng hướng\" là cạnh có thể về chỗ mà không cần xoay F hoặc B một phần tư. Bài này có sẵn vài cạnh lật."
+      ],
+      [
+       "ZZ starts with EOLine: every edge is oriented (none flipped) and DF and DB are placed. After that the rest can be solved with only R, L, U, D, no quarter turns of For B.",
+       "An edge is \"oriented\" if it can reach its place without quarter turns of F or B. This cube has a few flipped edges."
+      ]
+     ],
+     "play": {
+      "setup": "F' R B' U2 L' F",
+      "solution": "F' L U2 B R' F",
+      "goal": "eo DF DB",
+      "focus": "DF DB",
+      "demo": "",
+      "hint": [
+       "Nước F và B một phần tư lật 4 cạnh; hãy dùng chúng để sửa cạnh lật, rồi đưa DF và DB về chỗ.",
+       "Quarter turns of F and B flip 4 edges; use them to fix flipped edges, then bring DF and DB home."
+      ],
+      "say": [
+       [
+        "EOLine của ZZ.",
+        "The ZZ EOLine."
+       ],
+       [
+        "Tới bạn: định hướng cạnh và đặt DF, DB.",
+        "Your turn: orient edges and place DF and DB."
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pro",
+   "icon": "trophy",
+   "name": [
+    "Cực khó",
+    "Expert"
+   ],
+   "short": [
+    "COLL, Winter Variation, kiểm soát cạnh, FMC",
+    "COLL, Winter Variation, edge control, FMC"
+   ],
+   "need": 70,
+   "units": [
+    {
+     "id": "p-coll-1",
+     "icon": "corner",
+     "kind": "cases",
+     "name": [
+      "COLL (1/2)",
+      "COLL (1/2)"
+     ],
+     "short": [
+      "Xếp trọn 4 góc, cạnh đã vàng · 5 ca",
+      "Solve all 4 corners, edges oriented · 5 cases"
+     ],
+     "body": [
+      [
+       "COLL (Corners of Last Layer) xoay VÀ hoán cả 4 góc lớp cuối khi cạnh đã có chữ thập vàng, để lại tối đa 1 hoặc 2 bước hoán cạnh (EPLL) thay vì cả OLL + PLL.",
+       "Nhận dạng bằng hình mặt U (Sune, Antisune, Pi, U, T, L, H) cộng vị trí đèn pha ở mặt bên."
+      ],
+      [
+       "COLL (Corners of the Last Layer) orients AND permutes all 4 last-layer corners when the cross is done, leaving only an EPLL instead of a full OLL + PLL.",
+       "Recognise it from the U-face shape (Sune, Antisune, Pi, U, T, L, H) plus where the headlights are on the sides."
+      ]
+     ],
+     "fig": "oll-corners",
+     "cases": [
+      "coll-anti-1",
+      "coll-anti-2",
+      "coll-anti-3",
+      "coll-pi-1",
+      "coll-pi-2"
+     ]
+    },
+    {
+     "id": "p-coll-2",
+     "icon": "corner",
+     "kind": "cases",
+     "name": [
+      "COLL (2/2)",
+      "COLL (2/2)"
+     ],
+     "short": [
+      "5 ca còn lại",
+      "The other 5 cases"
+     ],
+     "body": [
+      [
+       "Học COLL theo từng họ: cùng một hình trên mặt U nhưng khác cách hoán góc. Lặp từng ca đến khi nhận ra trong dưới một giây."
+      ],
+      [
+       "Learn COLL by family: the same U-face shape with different corner permutations. Repeat each case until you recognise it in under a second."
+      ]
+     ],
+     "fig": "oll-corners",
+     "cases": [
+      "coll-u-1",
+      "coll-u-2",
+      "coll-t",
+      "coll-l",
+      "coll-h"
+     ]
+    },
+    {
+     "id": "p-winter",
+     "icon": "eye",
+     "kind": "info",
+     "name": [
+      "Winter Variation",
+      "Winter Variation"
+     ],
+     "short": [
+      "Chèn cặp F2L cuối sao cho góc lớp trên đã định hướng",
+      "Insert the last pair while orienting the last-layer corners"
+     ],
+     "body": [
+      [
+       "Winter Variation (WV) dùng khi lớp cuối đã có chữ thập vàng (cạnh đã định hướng) nhưng còn một cặp F2L: công thức chèn cặp đó VÀ định hướng luôn 4 góc, nên bạn bỏ qua bướcOLL và đi thẳng tới PLL.",
+       "Đây là khái niệm nâng cao: bộ WV đầy đủ có khoảng 30 công thức. Trước hết, tập nhận ra tình huống: cặp cuối chưa vào, và cạnh lớp trên đã vàng hết."
+      ],
+      [
+       "Winter Variation (WV) is used when the last layer edges are already oriented (yellow cross) but one F2L pair is left: the algorithm inserts that pairAND orients the 4 corners, so you skip OLL and go straight to PLL.",
+       "This is an advanced idea: the full WV set has around 30 algorithms. First practise spotting the situation: one pair left, and all the top edges already yellow."
+      ]
+     ],
+     "fig": "winter"
+    },
+    {
+     "id": "p-edge",
+     "icon": "plus",
+     "kind": "info",
+     "name": [
+      "Kiểm soát cạnh",
+      "Edge control"
+     ],
+     "short": [
+      "Giữ hoặc tạo cạnh vàng ngay trong F2L",
+      "Keep or build yellow edges during F2L"
+     ],
+     "body": [
+      [
+       "Kiểm soát cạnh (edge control) là chọn cách chèn cặp F2L sao cho các cạnh vàng ở lớp trên KHÔNG bị phá, hoặc còn tạo thêm được cạnh vàng. Mục tiêu: sau F2L, mặt U đã có chữthập hoặc ít nhất đã có chữ L.",
+       "Quy tắc nhỏ: khi hai cách chèn đều ổn, chọn cách làm các cạnh vàng ở trên nhiều hơn. Chỉ cần thêm thói quen quan sát mà không cần học thêm công thức."
+      ],
+      [
+       "Edge control means choosing an F2L insertion that does NOT break the yellow edges on top, or even adds one. The goal: after F2L the U face already has a cross or at least an L.",
+       "Rule of thumb: when two inserts are equally good, choose the one that leaves more yellow edges on top. It only needs a habit of looking, no new algorithms."
+      ]
+     ],
+     "fig": "edge-control"
+    },
+    {
+     "id": "p-fmc-1",
+     "icon": "target",
+     "kind": "fmc",
+     "name": [
+      "FMC: khởi động",
+      "FMC: warm-up"
+     ],
+     "short": [
+      "Scramble 8 nước, giải ít nước nhất có thể",
+      "8-move scramble, solve in as few moves as you can"
+     ],
+     "body": [
+      [
+       "FMC (Fewest Moves Challenge) chấm bằng SỐ NƯỚC, không phải thời gian. Bạn được nghĩ bao lâu cũng được, thử, hoàn tác và tìm lời giải ngắn nhất.",
+       "Mỗi nước một phần tư vòng tính 1, nửa vòng tính 1. Khi xong, bạn sẽ thấy số nước của mình so với lời giải tối ưu của bộ giải."
+      ],
+      [
+       "FMC (Fewest Moves Challenge) is scored in MOVES, not time. Take as long as you like: try, undo, and look for the shortest solution.",
+       "Each quarter or half turn counts 1. When you finish you see your move count against the solver's optimal solution."
+      ]
+     ],
+     "fmc": {
+      "setup": "F2 B2 D' L' D U2 F' B'",
+      "solution": "B F U2 D' L D B2 F2"
+     }
+    },
+    {
+     "id": "p-fmc-2",
+     "icon": "target",
+     "kind": "fmc",
+     "name": [
+      "FMC: vừa",
+      "FMC: medium"
+     ],
+     "short": [
+      "Scramble 12 nước",
+      "12-move scramble"
+     ],
+     "body": [
+      [
+       "Bí quyết FMC: tìm một khối nhỏ (2×2×2 hoặc 2×2×3) bằng ít nước, rồi mở rộng. Ghi lại các nước mình thử và hoàn tác nếu bí."
+      ],
+      [
+       "FMC trick: find a small block (2×2×2 or 2×2×3) in few moves, then extend it. Note the moves you try and undo if you get stuck."
+      ]
+     ],
+     "fmc": {
+      "setup": "F' L2 U2 R2 U2 B2 L2 D' F2 U F' D'",
+      "solution": "D F U' F2 D L2 B2 U2 R2 U2 L2 F"
+     }
+    },
+    {
+     "id": "p-fmc-3",
+     "icon": "target",
+     "kind": "fmc",
+     "name": [
+      "FMC: khó",
+      "FMC: hard"
+     ],
+     "short": [
+      "Scramble 16 nước",
+      "16-move scramble"
+     ],
+     "body": [
+      [
+       "Lời giải 20 nước là tối đa của mọi khối. Đạt trong 22 nước là rất giỏi khi chưa có máy hỗ trợ."
+      ],
+      [
+       "Any cube can be solved in 20 moves at most. Finishing in 22 with no computer help is very good."
+      ]
+     ],
+     "fmc": {
+      "setup": "L B D2 B L2 B2 U' F' R2 B' D2 U L' B L R",
+      "solution": "R' L' B' L U' D2 B R2 F U B2 L2 B' D2 B' L'"
+     }
+    }
+   ]
+  }
+ ]
+}

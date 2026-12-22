@@ -33,9 +33,10 @@
 <link rel="stylesheet" href="css/tt-hub.css">
 <link rel="stylesheet" href="css/tt-panel.css">
 <link rel="stylesheet" href="css/tt-hud.css">
+<link rel="stylesheet" href="css/tt-home.css">
 <script type="importmap">{"imports":{"three":"../vu-tru/lib/three.module.min.js"}}</script>
 <script>try{var s=JSON.parse(localStorage.getItem('tt-set')||'{}'),d=document.documentElement,th=s.theme==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):s.theme;if(th)d.dataset.ttTheme=th;if(s.fs)d.dataset.ttFs=s.fs;if(s.reduceMotion)d.dataset.ttMotion='reduce';if(s.lang)d.lang=s.lang}catch(e){}</script>
-<script>try{var q=location.search;if(!sessionStorage.getItem('tt-intro-seen')&&(!navigator.webdriver||/[?&]intro/.test(q))&&!/[?&](nointro|scene=|walkdbg|wreck=|cam=|dbg)/.test(q))document.documentElement.classList.add('tt-intro-pend')}catch(e){}</script>
+<script>try{var q=location.search;if(!sessionStorage.getItem('tt-intro-seen')&&(!navigator.webdriver||/[?&]intro/.test(q))&&!/[?&](nointro|go=|scene=|walkdbg|wreck=|cam=|dbg)/.test(q))document.documentElement.classList.add('tt-intro-pend')}catch(e){}</script>
 </head>
 <body>
 <div id="tt-stage"><canvas id="tt-canvas" tabindex="0" aria-label="Cảnh 3D con tàu RMS Titanic"></canvas></div>

@@ -1,0 +1,9 @@
+/* Thẻ "Tiếp tục" (V17, js/rb-resume.js): dùng lại hàng .rba-row/.rba-list của rb-analyze.css; chỉ thêm khung ở tab Học và viên thuốc nổi ở tab Chơi. Chỉ token. */
+.rb-rs-hoc { flex: none; width: calc(100% - 2 * var(--gutter)); max-width: 520px; margin: 6px auto 0; text-align: start; }
+.rb-rs-ph { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-height: 40px; padding: 0 10px 0 8px; border: 0; border-radius: 16px; background: var(--tint-bg);
+  color: var(--tint-ink); font: 600 max(.8rem, 12px)/1.1 var(--font); cursor: pointer; white-space: nowrap; }
+.rb-rs-ph:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: 1px; }
+.rb-rs-pi, .rb-rs-pc { flex: none; display: inline-flex; width: 16px; height: 16px; }
+.rb-rs-pi svg, .rb-rs-pc svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rb-rs-pt { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rb-tape-ph:has(.rb-rs-ph) { max-width: calc(100vw - 2 * var(--gutter)); }

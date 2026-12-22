@@ -1,15 +1,15 @@
 /* Khe HUD (tt-hud.js): vị trí DUY NHẤT của mọi phần tử nổi. TL thoát · TC tiêu đề (tự mờ) · TR nút phụ ⋯ · R2 dải mảnh thứ hai · BL cần ảo · BR một nút hành động · BC phụ đề · BB dải đáy phim.
    Vùng cảnh = màn trừ bảng bên phải (--pw). Màu chỉ dùng biến token. Biến --hs-* do JS đặt trên #tt-ui (chỗ phụ đề, dải thứ hai). */
-.tt-ui { --hs-l: 12px; --hs-r: calc(12px + var(--pw, 0px)); --hs-t: max(14px, env(safe-area-inset-top)); --hs-b: calc(var(--safe-b) + 24px); --hs-r2: calc(var(--hs-t) + 50px); }
+.tt-ui { --hs-l: 12px; --hs-tl: calc(var(--hs-l) + 52px); --hs-r: calc(12px + var(--pw, 0px)); --hs-t: max(14px, env(safe-area-inset-top)); --hs-b: calc(var(--safe-b) + 24px); --hs-r2: calc(var(--hs-t) + 50px); }
 [data-hud-slot] { position: absolute; z-index: 7; }
 [data-hud-yield] { visibility: hidden !important; pointer-events: none !important; }
 .tt-hs-top { display: contents; }
 /* TL: một nút tròn 44px, không chữ */
-[data-hud-slot="TL"] { top: var(--hs-t); left: var(--hs-l); }
+[data-hud-slot="TL"] { top: var(--hs-t); left: var(--hs-tl); }
 .tt-wexit[data-hud-slot="TL"] { width: 44px; min-height: 44px; height: 44px; padding: 0; border-radius: 50%; display: grid; place-items: center; }
 .tt-wexit[data-hud-slot="TL"] .tt-ic svg { width: 24px; height: 24px; }
 /* TC: tiêu đề một dòng giữa hai nút, tự mờ sau vài giây (opacity tức thời khi Giảm chuyển động) */
-.tt-wname[data-hud-slot="TC"] { top: var(--hs-t); left: calc(var(--hs-l) + 54px); right: calc(var(--hs-r) + 54px); width: fit-content; max-width: calc(100% - var(--hs-l) - var(--hs-r) - 108px); margin-inline: auto;
+.tt-wname[data-hud-slot="TC"] { top: var(--hs-t); left: calc(var(--hs-tl) + 54px); right: calc(var(--hs-r) + 54px); width: fit-content; max-width: calc(100% - var(--hs-tl) - var(--hs-r) - 108px); margin-inline: auto;
   min-height: 44px; padding: 6px 16px; border-radius: 22px; display: flex; align-items: center; justify-content: center; text-align: center; pointer-events: none; transition: opacity .4s; }
 .tt-wname[data-hud-slot="TC"] b { display: block; font-size: .88rem; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; text-wrap: balance; }
 .tt-wname.tt-hs-dim { opacity: 0; }

@@ -1,0 +1,13 @@
+/* rb-common.css - trạng thái "bật / nút chính" dùng chung (nền tint-fill + chữ on-tint). Gom từ nhiều tệp để đổi một chỗ là đổi mọi màn; theme sáng/tối/kính đổi qua token. */
+.rb-ad-b.primary,
+.rba-btn.pri,
+#rb-b-more.on,
+.rb-more > button[aria-pressed="true"],
+.rbh-seg button[aria-selected="true"],
+.rbh-btn.fill,
+.rb-peel[aria-pressed="true"],
+.rb-ko.on,
+.rb-kh-k.hit,
+.rb-kh-bar button.on,
+.rb-kt.on,
+.rbt-chip[aria-pressed="true"] { background: var(--tint-fill); color: var(--on-tint); }

@@ -13,6 +13,7 @@ import { initNav } from './tt-nav.js';
 import { bindNight } from './tt-night-app.js';
 import { leaveModes, setVoyage } from './tt-modes.js';
 import { createIntro } from './tt-intro.js';
+import { initHome } from './tt-home.js';
 import { hubTitle, hubBody, hubReset, setHubActions, initHubFab } from './tt-hub.js';
 import './tt-audio.js';
 import './tt-audio-night.js';
@@ -44,6 +45,7 @@ function go(k) {
 addEventListener('tt-night-card', () => go('night'));
 initTod(root, (k) => setSetting({ tod: k }));
 initHubFab(root, () => go('hub'));
+initHome(root);
 setHubActions({
   voyage: () => { closeSheet(); leaveModes('voyage'); voyage?.start(); }, night: () => { setNightView('main'); go('night'); }, why: () => { setNightView('why'); go('night'); }, mem: () => { setNightView('mem'); go('night'); },
   wreck: () => go('wreck'), map: () => go('map'), zone: (z) => { closeSheet(); leaveModes('walk'); scene?.nav?.travel.goZone(z); },
@@ -65,6 +67,11 @@ const loadBar = h('div', { class: 'tt-load', role: 'progressbar', 'aria-label': 
 root.append(loadBar);
 const setProgress = (v) => { loadBar.firstChild.style.transform = 'scaleX(' + v.toFixed(3) + ')'; intro.progress(v); };
 const loadDone = () => { loadBar.classList.add('tt-load-done'); setTimeout(() => loadBar.remove(), 600); };
+// ?go=<mục>: mở thẳng đúng cảnh từ menu chung / nút "Khám phá 3D" của trang SEO (bỏ qua intro: xem script đầu index.html)
+const GO = { 'dem-dinh-menh': () => { setNightView('main'); go('night'); }, 'boi-canh-lich-su': () => { setNightView('why'); go('night'); }, 'xac-tau': () => go('wreck'),
+  'chuyen-di-dau-tien': () => { const w = setInterval(() => { if (voyage) { clearInterval(w); closeSheet(); leaveModes('voyage'); voyage.start(); } }, 150); setTimeout(() => clearInterval(w), 8000); },
+  'cau-thang-lon': () => scene?.nav?.travel.goZone({ id: 'grand-staircase' }) };
+async function deepLink(k, navP) { if (!GO[k]) return; if (k === 'cau-thang-lon') { await navP; const { loadZones } = await import('./tt-zones.js'); const z = (await loadZones()).find((q) => q.id === 'grand-staircase'); if (z) { closeSheet(); leaveModes('walk'); scene.nav.travel.goZone(z); } return; } GO[k](); }
 async function start() {
   try {
     const { createScene } = await import('./tt-scene.js');
@@ -72,12 +79,13 @@ async function start() {
     scene = createScene(canvas, $('tt-stage'), { scene: qs.get('scene'), cam: qs.get('cam'), tod: () => S.tod, battery: () => S.battery, reduce: () => document.documentElement.dataset.ttMotion === 'reduce', inset: () => inset(), qs, model: qs.get('model'), progress: setProgress, loaded: (ok) => { loadDone(ok); intro.modelReady(); } });
     intro.attach(scene);
     bindNight({ root, scene, closeSheet });
-    initNav({ root, canvas, scene, closeSheet, navt }).then((n) => { scene.nav = n; }).catch((e) => console.warn('nav', e));
+    const navP = initNav({ root, canvas, scene, closeSheet, navt }).then((n) => { scene.nav = n; }).catch((e) => console.warn('nav', e));
     if (!qs.get('scene')) import('./tt-voyage.js').then((m) => {
       voyage = m.initVoyage({ root, scene, closeSheet }); setVoyage(voyage); if (qs.has('dbg')) window.__vy = voyage; if (tab === 'night') voyage.nightMode(true);
     }).catch((e) => console.warn('voyage', e));
     if (qs.has('dbg')) window.__tt = scene;
     bindWreck({ root, canvas, closeSheet, navt, scene: () => scene });
+    deepLink(qs.get('go'), navP);
   } catch (err) {
     console.warn('3D không khởi tạo được', err); intro.fail(); canvas.remove(); $('tt-stage').append(h('div', { class: 'tt-nogl' }, t('nogl')));
   }

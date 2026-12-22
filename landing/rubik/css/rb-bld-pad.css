@@ -1,0 +1,13 @@
+/* Bàn chữ A-X (rb-bld-pad.js): hai dòng Cạnh/Góc + 24 phím + xoá. Phím >= 44px. */
+.rb-pad-rows { display: flex; flex-direction: column; gap: 4px; margin: 4px 0 6px; }
+.rb-pad-row { display: flex; align-items: baseline; gap: 10px; min-height: 48px; padding: 4px 12px; border: 0; border-radius: 12px; background: var(--fill); color: var(--label);
+  text-align: left; cursor: pointer; font: inherit; }
+.rb-pad-row[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--tint-ink); }
+.rb-pad-row small { flex: none; width: 3.2em; font-size: max(.78rem, 12px); color: var(--label-2); }
+.rb-pad-row span { flex: 1 1 auto; min-width: 0; font: 600 max(1rem, 15px)/1.35 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .08em; overflow-wrap: anywhere; }
+.rb-pad-keys { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 6px; }
+.rb-pad-k { min-height: 44px; border: 0; border-radius: 10px; background: var(--cell); color: var(--label); font: 600 1.05rem/1 var(--font); cursor: pointer;
+  box-shadow: 0 0 0 .5px var(--separator); touch-action: manipulation; }
+.rb-pad-k:active { background: var(--tint-bg); }
+.rb-pad-k.back { grid-column: span 4; display: grid; place-items: center; }
+.rb-pad-k.back svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }

@@ -22,7 +22,7 @@ html[data-tt-fs="3"] .tt-ui, html[data-tt-fs="4"] .tt-ui { --pwid: min(48vw, cla
   .tt-phandle .tt-ic svg { width: 20px; height: 20px; transform: scaleX(-1); }
   .tt-ui[data-panel="1"] .tt-dock { right: calc(10px + var(--pw)); }
   .tt-ui[data-panel="1"] :is(.tt-navt, .tt-wtop) { right: calc(var(--pw) + 12px); }
-  .tt-ui[data-panel="1"] .tt-tod { right: calc(var(--pw) + 12px); }
+  .tt-ui[data-panel="1"] :is(.tt-tod, .tt-ar-btn) { right: calc(var(--pw) + 12px); }
   .tt-ui[data-sheet="1"] .tt-tod { visibility: visible; }
   .tt-ui[data-panel="1"] :is(.tt-ct-card, .tt-toast) { left: calc((100% - var(--pw)) / 2); }
   .tt-ui[data-sheet="1"] .tt-ct-card { top: calc(max(14px, env(safe-area-inset-top)) + 64px); }

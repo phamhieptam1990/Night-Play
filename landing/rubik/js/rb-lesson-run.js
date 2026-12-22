@@ -1,0 +1,140 @@
+/* rb-lesson-run.js - chạy MỘT bài học trên khối: màn "Xem" (RB.player tự chạy thuật toán) -> "Tới bạn" (làm trên khối) -> thắng (sao + huy hiệu).
+* API: createRun(deps) -> { start(lesson, opts{onProgress,onNext,onExit}), exit(), isActive(), lesson() }. Bài khoá học cấp 2-4 dùng lại: L.last = true (nút cuối 'Về danh sách'), L.eyebrow =
+ * [vi,en].
+ * deps = { anim, player, tape, scene, input, hl, sheet }. Khối là nguồn sự thật = RB.state qua anim.getState(); xong thoát thì trả khối về như trước khi vào bài. */
+import { createMascot, say, cheer, setMood } from './rb-mascot.js';
+import { describe } from './rb-tape.js';
+
+const I = {
+  undo: '<path d="M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 010 11H11"/>', reset: '<path d="M20 12a8 8 0 11-2.5-5.8M20 4v5h-5"/>',
+  hint: '<path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0012 3z"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>'
+};
+const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8L12 2.5z';
+const lang = () => (window.RB.i18n && window.RB.i18n.lang) || document.documentElement.lang || 'vi';
+export const tr = (vi, en) => (lang() === 'en' ? en : vi);
+export const pick = (pair) => (Array.isArray(pair) ? pair[lang() === 'en' ? 1 : 0] : pair);
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+export function createRun({ anim, player, tape, scene, input, hl, sheet }) {
+  const S = window.RB.state, N = window.RB.notation, G = window.RB.lessonGoal;
+  const reduce = () => !!scene.reduce;
+  const mascot = createMascot(44);
+  sheet.peek.innerHTML = '<div class="rb-pk-m"></div><div class="rb-pk-t"><div class="rb-eyebrow"></div><div class="rb-say" aria-live="polite"></div></div>' +
+    '<button class="rb-pk-act" type="button"></button>';
+  sheet.peek.querySelector('.rb-pk-m').appendChild(mascot);
+  const eyebrow = sheet.peek.querySelector('.rb-eyebrow'), bubble = sheet.peek.querySelector('.rb-say'), act = sheet.peek.querySelector('.rb-pk-act');
+  const ctl = document.createElement('div'); ctl.id = 'rb-lesson-ctl'; ctl.hidden = true;
+  const btn = (id, ic, label) => '<button class="rb-cb" id="' + id + '" type="button" aria-label="' + label + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + ic + '</svg><span>' + label
+    + '</span></button>';
+  ctl.innerHTML = '<div class="rb-bar">' + btn('rb-l-undo', I.undo, tr('Hoàn tác', 'Undo')) + btn('rb-l-reset', I.reset, tr('Làm lại bài', 'Restart')) +
+    btn('rb-l-hint', I.hint, tr('Gợi ý', 'Hint')) + '</div>';
+  const xbtn = document.createElement('button'); xbtn.id = 'rb-ls-x'; xbtn.type = 'button'; xbtn.hidden = true; xbtn.setAttribute('aria-label', tr('Đóng bài học', 'Close lesson'));
+  xbtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + I.x + '</svg>';
+  const win = document.createElement('div'); win.id = 'rb-win'; win.hidden = true; win.setAttribute('aria-hidden', 'true');
+  win.innerHTML = '<svg viewBox="0 0 24 24" class="rb-win-star"><path d="' + STAR + '"/></svg>' + [0, 1, 2, 3, 4, 5].map((i) => '<svg viewBox="0 0 24 24" class="rb-win-s s' + i
+    + '"><path d="' + STAR + '"/></svg>').join('');
+  document.body.append(ctl, xbtn, win);
+  const bUndo = ctl.querySelector('#rb-l-undo'), bReset = ctl.querySelector('#rb-l-reset'), bHint = ctl.querySelector('#rb-l-hint');
+
+  let L = null, opts = {}, mode = null, startSt = S.SOLVED, goal = null, hist = [], won = false, saved = null, hintStage = 0, token = 0;
+  const speakTo = (txt) => say(bubble, txt);
+  async function idle() { for (let i = 0; i < 80 && anim.isBusy(); i++) await wait(30); }
+  async function resetTo(st) { if (input.setEnabled) input.setEnabled(false); anim.clear(); await idle(); anim.setState(st); hl.refresh(); if (input.setEnabled) input.setEnabled(true); }
+  const setMode = (m) => { mode = m; document.body.dataset.lmode = m || ''; };
+
+  function fillBody() {
+    const c = sheet.body, alg = L.alg ? N.parse(L.alg) : [];
+    c.innerHTML = '<h2>' + pick(L.name) + '</h2>' + L.body[lang() === 'en' ? 1 : 0].map((p) => '<p>' + p.replace(/</g, '&lt;') + '</p>').join('') +
+      (alg.length ? '<h3>' + tr('Thuật toán', 'Algorithm') + '</h3><div class="rb-alg" role="text" aria-label="' + alg.map(describe).join(', ') + '">' +
+        alg.map((m) => '<span>' + m + '</span>').join('') + '</div>' : '');
+  }
+  /* băng ký hiệu ở "Tới bạn" = thuật toán của bài (tham khảo); controls.js đặt lại băng mỗi nước tay nên phủ lại sau mỗi commit */
+  function applyTape() {
+    const seq = L.alg || (L.id === 0 ? "R U'" : '');
+    if (seq) { tape.setSequence(seq); tape.setCurrent(-1); } else tape.setPlaceholder(pick(L.short));
+    tape.onJump(() => {});
+  }
+  function labelAct(text, cls) { act.textContent = text; act.className = 'rb-pk-act' + (cls ? ' ' + cls : ''); }
+
+  async function startXem() {
+    if (!L.demo) { startTay(); return; }   // bài tự khám phá (khoá học): không có mẫu, vào thẳng "Tới bạn"
+    const my = ++token; setMode('load'); won = false; win.hidden = true; ctl.hidden = true;
+    if (player.isActive()) player.close();
+    await resetTo(startSt); if (my !== token) return;
+    setMode('xem'); setMood(mascot, 'idle'); speakTo(pick(L.say[0])); labelAct(tr('Tới bạn', 'Your turn') + ' ›', 'go');
+    player.load(L.demo, { autoplay: L.id !== 0, onDone: () => {
+      if (mode === 'xem') { speakTo(tr('Xong rồi! Giờ tới bạn nhé.', 'Done! Now it is your turn.')); act.classList.add('pulse'); }
+    } });
+  }
+  async function startTay() {
+    const my = ++token; setMode('tay'); won = false; hist = []; hintStage = 0; win.hidden = true;
+    if (player.isActive()) player.close();
+    await resetTo(startSt); if (my !== token) return;
+    ctl.hidden = false; bUndo.disabled = true; bHint.disabled = false;
+    applyTape();
+    setMood(mascot, 'idle'); speakTo(pick(L.say[1])); labelAct(L.demo ? tr('Xem lại', 'Watch again') : tr('Làm lại', 'Restart'), 'alt');
+  }
+  function win_() {
+    won = true; hist = []; bUndo.disabled = true; bHint.disabled = true; setMood(mascot, 'happy'); cheer(mascot, 4000);
+    const last = L.last || L.id === 7;
+    speakTo(L.id === 7 ? tr('Bạn đã giải được cả khối Rubik! Tuyệt vời!', 'You solved the whole cube! Amazing!')
+      : tr('Giỏi quá! Bạn hoàn thành bài này rồi.', 'Great job! Lesson complete.'));
+    labelAct(last ? tr('Về danh sách', 'Back to list') : tr('Bài tiếp', 'Next') + ' ›', 'go pulse');
+    win.hidden = false; win.classList.remove('on'); void win.offsetWidth; win.classList.add('on');
+    setTimeout(() => { win.hidden = true; }, reduce() ? 1800 : 2600);
+    if (opts.onProgress) opts.onProgress(L.id, 'done');
+  }
+  anim.on('commit', (c) => {
+    if (!L || mode !== 'tay' || won) return;
+    if (c.source === 'user') { hist.push(c.move); bUndo.disabled = false; }
+    applyTape();
+    if (goal(c.state)) win_();
+  });
+  addEventListener('rb:solver-ready', () => { if (L && mode === 'tay') applyTape(); });
+  player.onChange((st) => { if (L && mode === 'xem' && !st.active) startTay(); });
+  bUndo.addEventListener('click', () => { if (!hist.length || won || anim.isBusy()) return; const m = hist.pop(); bUndo.disabled = !hist.length;
+    anim.move(N.invert([m])[0], { speed: 1.6, noHistory: true, source: 'lesson' }); });
+  bReset.addEventListener('click', () => startTay());
+  bHint.addEventListener('click', async () => {
+    if (won) return; const st = anim.getState();
+    if (hintStage === 0 || !window.RB.solver || !window.RB.solver.hint) {
+      hintStage = 1; const first = L.alg ? N.parse(L.alg)[0] : null;
+      speakTo(pick(L.hint) + (first && st === startSt ? ' ' + tr('Bắt đầu: ', 'Start: ') + first + '.' : '')); setMood(mascot, 'think'); return;
+    }
+    hintStage = 0; setMood(mascot, 'think');
+    const lb = window.RB.lbl && window.RB.lbl.next(st);   // gợi ý kiểu người học (đúng phương pháp khoá Cơ bản), không dùng Kociemba
+    if (lb && !lb.done && lb.moves.length) { tape.setSequence(lb.moves); tape.setCurrent(-1); speakTo(pick([lb.explain.vi, lb.explain.en])); return; }
+    speakTo(tr('Mình đang nghĩ…', 'Thinking…'));
+    try {
+      const m = await window.RB.solver.hint(st);
+      if (m && mode === 'tay' && !won) { tape.setSequence([m]); tape.setCurrent(-1); speakTo(tr('Gợi ý thật: ', 'Real hint: ') + describe(m) + ' (' + m + ').'); } else speakTo(pick(L.hint));
+    } catch (e) { speakTo(pick(L.hint)); }
+  });
+  act.addEventListener('click', () => {
+    if (!L) return;   // nút dùng chung với rb-course-run.js: bài khoá học tự xử lý khi bài học cơ bản không chạy
+    if (mode === 'xem') startTay(); else if (won) { if (L.last || L.id === 7) api.exit(); else if (opts.onNext) opts.onNext(L.id + 1); } else if (mode === 'tay') startXem();
+  });
+  xbtn.addEventListener('click', () => api.exit());
+
+  const api = {
+    sheet, isActive: () => !!L, lesson: () => L,
+    start(lesson, o = {}) {
+      if (L) return; L = lesson; opts = o; saved = anim.getState(); startSt = S.applySeq(S.SOLVED, L.setup || '');
+      goal = G.make(L.goal, startSt);
+      document.body.classList.add('rb-lesson'); scene.setActive(true); scene.setSpin(false); if (input.resetView) input.resetView();
+      eyebrow.textContent = L.eyebrow ? pick(L.eyebrow) : tr('Bài ', 'Lesson ') + L.id + ' · ' + pick(L.name); xbtn.hidden = false;
+      fillBody(); sheet.show(); hl.set(L.focus); startXem();
+      if (o.onProgress) o.onProgress(L.id, 'seen');
+    },
+    async exit() {
+      if (!L) return; token++; const cb = opts.onExit; setMode(null); L = null;
+      if (player.isActive()) player.close();
+      anim.clear(); await idle(); anim.setState(saved); hl.clear();
+      sheet.hide(); ctl.hidden = true; xbtn.hidden = true; win.hidden = true; document.body.classList.remove('rb-lesson');
+      scene.setSpin(!reduce()); scene.setActive(document.body.dataset.tab === 'choi');
+      const c = window.RB.controls; if (c) { if (c.reset) c.reset(); else if (c.refresh) c.refresh(); }
+      if (cb) cb();
+    }
+  };
+  return api;
+}

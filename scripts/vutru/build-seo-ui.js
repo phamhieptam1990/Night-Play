@@ -37,7 +37,7 @@ const U = {
   en: { sim: "Artistic simulation based on real colours and features", tex: "Built from Solar System Scope textures (CC BY 4.0), NASA data", photo: "360° photo", near: "Same continent",
     bodiesAll: "See all bodies", ctaMidB: "Fly here in 3D space", ctaMidC: "Spin the 3D globe to ", ctaEnd: "Ready to explore?", skip: "Skip to content", sw: "Tiếng Việt", pano: "Has 360° street photos" },
 };
-const btn = (lang, href, label, cls) => `<a class="btn ${cls || "pri"}" href="${lang === "en" ? href.replace(/(#|$)/, "?lang=en$1") : href}">${esc(label)}</a>`;
+const btn = (lang, href, label, cls) => `<a class="btn ${cls || "pri"}" href="${lang === "en" ? href.replace(/(#|$)/, (href.includes("?") ? "&" : "?") + "lang=en$1") : href}">${esc(label)}</a>`;
 const cta = (lang, href, o) => `<div class="cta">${btn(lang, href, L[lang].cta)}${o && o.sec ? `<a class="btn ghost" href="${o.sec[0]}">${esc(o.sec[1])}</a>` : ""}</div><p class="cta-s">${esc(L[lang].ctaSub)}</p>`;
 const stats = (rows) => `<ul class="stats">${rows.filter(Boolean).map((r, i) => `<li class="stat glass rv${r[3] ? " wide" : ""}" style="--i:${i % 4}">${ico(r[0])}<span class="sv">${esc(r[2])}</span><span class="sl">${esc(r[1])}</span></li>`).join("")}</ul>`;
 const sect = (title, inner, cls) => `<section class="blk ${cls || ""}"><h2 class="kick rv">${esc(title)}</h2>${inner}</section>`;

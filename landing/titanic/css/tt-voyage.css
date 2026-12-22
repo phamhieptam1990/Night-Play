@@ -6,7 +6,7 @@
 .tt-vy-btn .tt-ic svg, .tt-vy-x .tt-ic svg { width: 24px; height: 24px; }
 .tt-walking :is(.tt-vy-btn, .tt-vy-hint), [data-sheet="1"] :is(.tt-vy-btn, .tt-vy-hint), .tt-film .tt-vy-btn { display: none; }
 .tt-vy-hint {
-  position: absolute; left: 12px; top: calc(max(14px, env(safe-area-inset-top)) + 52px); z-index: 7; max-width: min(300px, calc(100% - 24px));
+  position: absolute; left: 12px; top: calc(max(14px, env(safe-area-inset-top)) + 52px); z-index: 7; max-width: min(300px, calc(100% - 76px));
   padding: 10px 14px; border-radius: 16px; font-size: .88rem; font-weight: 500; line-height: 1.3;
 }
 .tt-vy-hint[hidden], .tt-vy[hidden], .tt-vy-map[hidden], .tt-vy-pp[hidden] { display: none; }

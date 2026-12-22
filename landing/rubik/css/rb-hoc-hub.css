@@ -1,0 +1,35 @@
+/* V18: hub tab Học (js/rb-hoc-hub.js): 2 cột x 2 hàng thẻ lớn (1 cột ở cỡ chữ 3-4), ô tìm chung, kết quả dạng danh sách. Chỉ token. */
+.rb-hh { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; display: flex; flex-direction: column; padding: 4px 0 calc(var(--tab-h) + 14px); }
+.rb-hh[hidden] { display: none; }
+.rb-hh-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: calc(100% - 2 * var(--gutter)); max-width: 520px; margin: 4px auto 0; }
+.rb-hh-cards[hidden], .rb-hh-res[hidden] { display: none; }
+.rb-hh-card { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-height: 104px; padding: 12px; border: 0; border-radius: 18px; background: var(--cell);
+  color: var(--label); box-shadow: 0 0 0 .5px var(--separator); font: inherit; text-align: start; cursor: pointer; transition: transform .2s var(--spring), background-color .2s var(--spring); }
+.rb-hh-card:active { transform: scale(.97); background: var(--fill); }
+.rb-hh-card:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: 2px; }
+.rb-hh-ci { flex: none; display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: auto; border-radius: 11px; background: var(--tint-bg); color: var(--tint-ink); }
+.rb-hh-ci svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.rb-hh-card b { font-size: max(.95rem, 15px); font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
+.rb-hh-card small { font-size: max(.82rem, 12px); line-height: 1.25; color: var(--label-2); overflow-wrap: anywhere; }
+.rb-hh-res { width: calc(100% - 2 * var(--gutter)); max-width: 520px; margin: 4px auto 0; border-radius: 16px; overflow: hidden; background: var(--cell); box-shadow: 0 0 0 .5px var(--separator); }
+.rb-hh-row { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 12px; border: 0; background: none; color: var(--label); font: inherit; text-align: start; cursor: pointer; }
+.rb-hh-row + .rb-hh-row::before { content: ""; position: absolute; left: 52px; right: 0; top: 0; height: .5px; background: var(--separator); }
+.rb-hh-row:active { background: var(--fill); }
+.rb-hh-row:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: -2px; }
+.rb-hh-ri { flex: none; width: 24px; height: 24px; color: var(--tint-ink); }
+.rb-hh-ri svg, .rb-hh-rc svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.rb-hh-rc { flex: none; width: 16px; height: 16px; color: var(--label-3); }
+.rb-hh-tx { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.rb-hh-tx b { font-size: 1rem; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
+.rb-hh-tx small { font-size: max(.82rem, 12px); line-height: 1.25; color: var(--label-2); overflow-wrap: anywhere; }
+.rb-hh-none { margin: 0; padding: 18px 14px; color: var(--label-2); font-size: max(.9rem, 14px); line-height: 1.35; text-align: center; }
+html[data-rb-fs="3"] .rb-hh-cards, html[data-rb-fs="4"] .rb-hh-cards { grid-template-columns: 1fr; }
+html[data-rb-fs="3"] .rb-hh-card, html[data-rb-fs="4"] .rb-hh-card { min-height: 0; }
+html[data-rb-fs="3"] .rb-hh-ci, html[data-rb-fs="4"] .rb-hh-ci { margin-bottom: 6px; }
+.rb-lessons .rba-hoc { display: none; }   /* lối "Huy hiệu & luyện tập" đã là thẻ thứ 4 của hub */
+.rb-lessons:not([data-view="hub"]) .rb-rs-hoc { display: none; }
+.rb-lessons[data-view="hub"] > .rb-seg { display: none; }
+.rb-hh-back { flex: none; align-self: flex-start; min-height: 44px; margin: 0 0 0 var(--gutter); padding: 0 8px; border: 0; border-radius: 10px; background: none; color: var(--tint-ink);
+  font: 600 max(.95rem, 14px)/1 var(--font); cursor: pointer; }
+.rb-hh-back:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: 2px; }
+.rb-hh-back[hidden] { display: none; }

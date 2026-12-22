@@ -5,7 +5,8 @@
    "id": "explore",
    "match": [
     "vutru",
-    "titanic"
+    "titanic",
+    "rubik"
    ],
    "icon": "explore",
    "label": {
@@ -142,8 +143,8 @@
         "en": "The night of 14-15 April 1912 in ship's time."
        },
        "href": {
-        "vi": "/titanic/dem-dinh-menh/",
-        "en": "/en/titanic/dem-dinh-menh/"
+        "vi": "/titanic/?go=dem-dinh-menh",
+        "en": "/titanic/?go=dem-dinh-menh&lang=en"
        },
        "foot": true,
        "ic": "moon"
@@ -159,8 +160,8 @@
         "en": "Two halves, rusticles and iron-eating bacteria."
        },
        "href": {
-        "vi": "/titanic/xac-tau/",
-        "en": "/en/titanic/xac-tau/"
+        "vi": "/titanic/?go=xac-tau",
+        "en": "/titanic/?go=xac-tau&lang=en"
        },
        "ic": "pin"
       },
@@ -175,8 +176,69 @@
         "en": "Oak beneath a glass dome and what remains."
        },
        "href": {
-        "vi": "/titanic/cau-thang-lon/",
-        "en": "/en/titanic/cau-thang-lon/"
+        "vi": "/titanic/?go=cau-thang-lon",
+        "en": "/titanic/?go=cau-thang-lon&lang=en"
+       },
+       "ic": "award"
+      }
+     ]
+    },
+    {
+     "title": {
+      "vi": "RUBIK",
+      "en": "RUBIK"
+     },
+     "items": [
+      {
+       "id": "rb",
+       "label": {
+        "vi": "Rubik 3D",
+        "en": "Rubik 3D"
+       },
+       "desc": {
+        "vi": "Xoay khối Rubik, học 8 bài và bấm Giải giúp.",
+        "en": "Turn the cube, learn in 8 lessons and tap Solve for me."
+       },
+       "href": {
+        "vi": "/rubik/",
+        "en": "/en/rubik/"
+       },
+       "badge": {
+        "vi": "Mới",
+        "en": "New"
+       },
+       "foot": true,
+       "ic": "game"
+      },
+      {
+       "id": "rb-solve",
+       "label": {
+        "vi": "Cách giải từng lớp",
+        "en": "Layer-by-layer method"
+       },
+       "desc": {
+        "vi": "Giải khối 3x3 theo từng bước, có hình minh hoạ.",
+        "en": "Solve the 3x3 step by step."
+       },
+       "href": {
+        "vi": "/rubik/cach-giai-tung-lop/",
+        "en": "/en/rubik/cach-giai-tung-lop/"
+       },
+       "ic": "hoc"
+      },
+      {
+       "id": "rb-notation",
+       "label": {
+        "vi": "Đọc ký hiệu Rubik",
+        "en": "Reading cube notation"
+       },
+       "desc": {
+        "vi": "R, U, F và dấu nháy, số 2 nghĩa là gì.",
+        "en": "What R, U, F, the apostrophe and 2 mean."
+       },
+       "href": {
+        "vi": "/rubik/ky-hieu-rubik/",
+        "en": "/en/rubik/ky-hieu-rubik/"
        },
        "ic": "award"
       }

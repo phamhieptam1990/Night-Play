@@ -1,0 +1,7 @@
+/* Nút HOME (tt-home.js): tròn 44px, material mờ, góc trên-trái, như nút ← của họ Vũ Trụ. Nút khác ở góc trái xếp lệch sang phải/xuống (xem --hs-tl trong tt-hud.css). */
+.tt-home { position: absolute; left: var(--hs-l, 12px); top: var(--hs-t, max(14px, env(safe-area-inset-top))); z-index: 9; width: 44px; height: 44px; padding: 0; border-radius: 50%;
+  display: grid; place-items: center; color: var(--label); text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tt-home .tt-ic svg { width: 24px; height: 24px; stroke-width: 1.7; }
+.tt-home:active { opacity: .7; }
+.tt-home:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: 2px; }
+html[data-tt-theme="glass"] .tt-home { border-color: var(--glass-edge); box-shadow: var(--glass-glow), 0 4px 18px rgba(0, 0, 0, .25); }

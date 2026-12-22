@@ -2,7 +2,7 @@
 import { S } from './tt-state.js';
 const D = {
   vi: {
-    'app.name': 'Khám Phá Titanic', 'load': 'Đang tải mô hình', 'app.scene': 'RMS Titanic · 1912', 'a11y.canvas': 'Cảnh 3D con tàu RMS Titanic', 'a11y.dock': 'Chuyển chế độ',
+    'app.name': 'Khám Phá Titanic', 'load': 'Đang tải mô hình', 'app.scene': 'RMS Titanic · 1912', 'a11y.canvas': 'Cảnh 3D con tàu RMS Titanic', 'a11y.dock': 'Chuyển chế độ', 'a11y.home': 'Về trang chủ',
     'nav.tour': 'Tham quan', 'nav.night': 'Đêm định mệnh', 'nav.wreck': 'Xác tàu', 'nav.map': 'Bản đồ', 'nav.settings': 'Cài đặt', 'nav.done': 'Xong', 'panel.hide': 'Thu gọn bảng', 'panel.show': 'Mở bảng',
     'nogl': 'Trình duyệt không bật được WebGL nên chưa xem được cảnh 3D. Bạn vẫn dùng được Bản đồ và các màn khác.',
     'tod.label': 'Thời điểm trong ngày', 'tod.day': 'Ngày', 'tod.dusk': 'Hoàng hôn', 'tod.night': 'Đêm',
@@ -27,7 +27,7 @@ const D = {
     'set.motion': 'Giảm chuyển động', 'set.battery': 'Tiết kiệm pin', 'set.batteryNote': 'Giảm khung hình xuống 30 và độ phân giải để máy mát, pin lâu.', 'set.perf': 'Hiệu năng'
   },
   en: {
-    'app.name': 'Explore Titanic', 'load': 'Loading model', 'app.scene': 'RMS Titanic · 1912', 'a11y.canvas': '3D scene of the RMS Titanic', 'a11y.dock': 'Switch mode',
+    'app.name': 'Explore Titanic', 'load': 'Loading model', 'app.scene': 'RMS Titanic · 1912', 'a11y.canvas': '3D scene of the RMS Titanic', 'a11y.dock': 'Switch mode', 'a11y.home': 'Back to home',
     'nav.tour': 'Explore', 'nav.night': 'Fateful Night', 'nav.wreck': 'Wreck', 'nav.map': 'Map', 'nav.settings': 'Settings', 'nav.done': 'Done', 'panel.hide': 'Collapse panel', 'panel.show': 'Open panel',
     'nogl': 'WebGL is not available in this browser, so the 3D scene cannot be shown. The Map and other screens still work.',
     'tod.label': 'Time of day', 'tod.day': 'Day', 'tod.dusk': 'Dusk', 'tod.night': 'Night',

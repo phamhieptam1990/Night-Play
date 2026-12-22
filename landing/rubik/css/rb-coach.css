@@ -1,0 +1,14 @@
+/* V16: hướng dẫn lần đầu (js/rb-coach.js): lớp tối có lỗ sáng quanh phần tử + thẻ giải thích kiểu popover iOS. Chỉ token; giảm chuyển động thì không chạy hiệu ứng. */
+.rb-co { position: fixed; inset: 0; z-index: 60; }
+.rb-co-ring { position: fixed; box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .6), 0 0 0 2px var(--tint-ink); pointer-events: none; transition: left .3s var(--spring), top .3s var(--spring), width .3s var(--spring), height .3s var(--spring); }
+.rb-co-card { position: fixed; left: var(--gutter); right: var(--gutter); max-width: 360px; margin-inline: auto; padding: 14px 16px 10px; border-radius: 20px; background: var(--material); color: var(--label);
+  box-shadow: 0 0 0 .5px var(--separator), var(--shadow); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); animation: rb-in .3s var(--spring); }
+.rb-co-card p { margin: 0; font-size: max(.9rem, 14px); line-height: 1.35; color: var(--label-2); }
+.rb-co-card p.rb-co-n { font-size: max(.75rem, 11px); font-weight: 600; letter-spacing: .04em; color: var(--label-2); }
+.rb-co-card h3 { margin: 2px 0 4px; font-size: 1.1rem; font-weight: 600; line-height: 1.2; color: var(--label); }
+.rb-co-b { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; }
+.rb-co-b button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: none; color: var(--tint-ink); font: 600 max(.95rem, 14px)/1 var(--font); cursor: pointer; }
+.rb-co-b .rb-co-skip { color: var(--label-2); }
+.rb-co-b button:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: 1px; }
+.rb-co.still .rb-co-ring, .rb-co.still .rb-co-card { transition: none; animation: none; }
+@media (prefers-reduced-motion: reduce) { .rb-co-ring, .rb-co-card { transition: none; animation: none; } }

@@ -25,8 +25,9 @@ const ogHtml = (title, tag, img) => `<!doctype html><meta charset=utf-8>${FONTST
   const br = await puppeteer.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: "new", args: ["--mute-audio"] });
   for (const s of L) {
     const pg = await br.newPage(); await pg.setViewport({ width: 400, height: 520, deviceScaleFactor: 1.2, isMobile: true, hasTouch: true });
-    await pg.evaluateOnNewDocument(() => { try { localStorage.setItem("theme", "dark"); localStorage.setItem("lang", "vi"); localStorage.setItem("ng-rp-age", "teen"); } catch (e) {} });
+    await pg.evaluateOnNewDocument(() => { try { localStorage.setItem("theme", "dark"); localStorage.setItem("lang", "vi"); localStorage.setItem("ng-rp-age", "teen"); localStorage.setItem("rb-coach", "1"); } catch (e) {} });
     await pg.goto("http://127.0.0.1:" + PORT + s.shot.url, { waitUntil: "networkidle0" }); await wait(1500);
+    if (s.shot.js) { await pg.evaluate(s.shot.js); await wait(2500); }   // lệnh chạy thêm tuỳ chọn (vd xáo khối Rubik)
     let q = 72, buf; do { buf = await pg.screenshot({ type: "webp", quality: q }); q -= 6; } while (buf.length > MAX && q > 20);
     fs.writeFileSync(path.join(out, s.id + ".webp"), buf); console.log(s.id + ".webp", buf.length + " bytes"); await pg.close();
     const og = await br.newPage(); await og.setViewport({ width: 1200, height: 630 });

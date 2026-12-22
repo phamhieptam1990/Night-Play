@@ -1,0 +1,5 @@
+/* Trang tĩnh SEO của Rubik 3D (scripts/rubik/build-seo.js): chỉ phần khác trang SEO Vũ Trụ (ảnh hero là cảnh 3D, nhấn xanh dương). Nền chung ở /vu-tru/css/vt-seo*.css */
+.hero .hero-photo { object-position: 50% 52%; }
+.hero.has-photo::after { background: linear-gradient(180deg, rgba(11, 12, 18, .55) 0%, rgba(11, 12, 18, .5) 42%, rgba(11, 12, 18, .9) 88%, #0b0c12 100%); }
+.hero .kind { color: #9fc7ff; }
+.seo-body .tcard p { max-width: 70ch; }

@@ -1,0 +1,35 @@
+/* Thẻ bài Bịt mắt: hàng HÀNH ĐỘNG (capsule + chọn chữ) trên, hàng ĐIỀU HƯỚNG (Trước · chấm · Tiếp) dưới; chip ký hiệu không ngắt. fs3-4: xếp dọc. */
+.rb-bd-row { display: flex; align-items: center; gap: 8px; margin: 2px 0 6px; }
+.rb-bd-row .rb-bd-seg { flex: 1.5 1 0; min-width: 0; margin: 0; width: auto; }
+.rb-bd-row .rb-bd-seg button { min-height: 40px; padding: 0 2px; font-size: max(.8rem, 12px); white-space: nowrap; }
+.rb-bd-cap {
+  flex: 1 1 0; min-width: 0; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 14px; border: 0; border-radius: 22px;
+  background: var(--tint-fill); color: var(--on-tint); font: 600 max(.9rem, 14px)/1.1 var(--font); cursor: pointer; white-space: nowrap;
+}
+.rb-bd-cap svg, .rb-bd-back svg, .rb-bd-next svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+  }
+.rb-bd-cap span { overflow: hidden; text-overflow: ellipsis; }
+.rb-bd-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rb-bd-back, .rb-bd-next {
+  min-height: 44px; display: flex; align-items: center; gap: 4px; padding: 0 14px; border: 0; border-radius: 22px; font: 600 max(.9rem, 14px)/1.1 var(--font); cursor: pointer;
+    white-space: nowrap;
+}
+.rb-bd-back { background: var(--fill); color: var(--tint-ink); padding-left: 8px; }
+.rb-bd-back:disabled { color: var(--label-3); }
+.rb-bd-next { background: var(--tint-fill); color: var(--on-tint); padding-right: 10px; }
+.rb-bd-dots { display: flex; gap: 6px; align-items: center; }
+.rb-bd-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--label-3); }
+.rb-bd-dots i.on { background: var(--tint-ink); }
+.rb-bd-chip {
+  display: inline-block; white-space: nowrap; margin: 0 1px; padding: 1px 8px; border: 0; border-radius: 8px; background: var(--tint-bg); color: var(--tint-ink);
+  font: 600 .95em/1.35 ui-monospace, "SF Mono", Menlo, monospace; font-variant-numeric: tabular-nums; cursor: pointer; min-height: 28px;
+}
+.rb-bd-chip:focus-visible, .rb-bd-cap:focus-visible, .rb-bd-back:focus-visible, .rb-bd-next:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: 2px; }
+html[data-rb-fs="3"] .rb-bd-row, html[data-rb-fs="4"] .rb-bd-row { flex-direction: column; align-items: stretch; }
+html[data-rb-fs="3"] .rb-bd-cap, html[data-rb-fs="4"] .rb-bd-cap { flex: none; }
+html[data-rb-fs="3"] .rb-bd-row .rb-bd-seg, html[data-rb-fs="4"] .rb-bd-row .rb-bd-seg { flex: none; flex-wrap: wrap; }
+html[data-rb-fs="3"] .rb-bd-row .rb-bd-seg button, html[data-rb-fs="4"] .rb-bd-row .rb-bd-seg button { flex: 1 1 40%; }
+/* các thẻ luyện dùng chung: hàng nút xếp dọc, full-width ở fs3-4 */
+html[data-rb-fs="3"] .rb-bd-acts, html[data-rb-fs="4"] .rb-bd-acts { flex-direction: column; }
+html[data-rb-fs="3"] .rb-bd-acts .rb-bd-b, html[data-rb-fs="4"] .rb-bd-acts .rb-bd-b { flex-direction: row; justify-content: center; gap: 8px; min-height: 44px; font-size: max(.9rem, 14px);
+  }

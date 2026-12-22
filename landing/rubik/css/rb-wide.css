@@ -1,0 +1,22 @@
+/* V19: iPad/ngang/máy tính. (1) >=768px ngang: 2 cột, khối 3D trái, bảng tab Học/Giải/Hẹn giờ/Cài đặt phải; tab Chơi: khối giữa, nút/bàn phím dưới giữa.
+ * (2) Điện thoại xoay ngang (cao <=500px): khối trái, nút/bàn phím cột phải, không cuộn. Tab bar giữ viên nổi, nằm trong cột trái. */
+@media (min-width: 768px) and (min-height: 501px) and (orientation: landscape) {
+  :root { --panel-w: min(480px, 40vw); }
+  body:not([data-tab="choi"]) .rb-screen.on { left: auto; width: var(--panel-w); border-left: .5px solid var(--separator); padding-inline: 0; }
+  body:not([data-tab="choi"]) #rb-usable { right: var(--panel-w); bottom: var(--tab-h); }
+  body:not([data-tab="choi"]) #rb-tabbar { right: calc(var(--panel-w) + 12px); }
+  body:not([data-tab="choi"]) #rb-band { display: none; }
+  body:not([data-tab="choi"]) .rb-peel, body:not([data-tab="choi"]) #rb-help { display: none; }
+  .rb-kp { max-width: 560px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  :root { --side-w: min(300px, 40vw); }
+  body[data-tab="choi"] #rb-usable { right: var(--side-w); bottom: var(--tab-h); }
+  body[data-tab="choi"] #rb-tabbar { right: calc(var(--side-w) + 8px); }
+  body[data-tab="choi"] #rb-controls { left: auto; right: 0; top: 0; bottom: 0; width: var(--side-w); height: auto; padding: 0 12px; }
+  body[data-tab="choi"] .rb-bar { flex-wrap: wrap; max-width: 250px; gap: 12px; }
+  body[data-tab="choi"] #rb-b-solve { order: -1; flex: 1 0 100%; }
+  body.rb-kp-on #rb-usable { right: calc(var(--side-w) + 20px); bottom: 0; }
+  body.rb-kp-on .rb-kp { left: auto; right: 8px; width: calc(var(--side-w) + 12px); max-width: none; --kh: 44px; }
+  body.rb-kp-on .rb-kp-grid { gap: 3px; }
+}

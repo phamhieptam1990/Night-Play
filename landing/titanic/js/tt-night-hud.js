@@ -21,7 +21,7 @@ export function createHud(root, { onClose }) {
   const box = h('div', { class: 'tt-nhud', hidden: true }, chip); root.append(box); TTHud.slot('R2', box, 2);
   const water = h('div', { class: 'tt-nwater', 'aria-hidden': 'true' }); root.append(water);
   function texts() {
-    const on = C.clock.playing; play.replaceChildren(nicon(on ? 'pause' : 'play')); play.setAttribute('aria-label', on ? nt('pause') : nt('play'));
+    const on = C.clock.playing; play.replaceChildren(nicon(on ? 'pause' : 'play')); play.setAttribute('aria-label', on ? nt('pause') : nt('play')); play.setAttribute('aria-pressed', String(on));
     spd.setAttribute('aria-label', nt('speed') + ' ' + C.clock.speed + '×'); spd.textContent = C.clock.speed + '×';
     close.setAttribute('aria-label', nt('close')); close.title = nt('close'); chip.setAttribute('aria-label', nt('walkClock'));
   }
