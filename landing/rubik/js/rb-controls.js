@@ -62,13 +62,15 @@ export function createControls({ anim, tape, player, scene, input }) {
       redo = []; tape.setSequence(hist.concat([m])); tape.setCurrent(hist.length);
       anim.move(m, { speed: 1.1, source: 'user' });
     },
-    onSolve(moves, phases) {   // phases (2×2/4×4/5×5): chia nhóm trên băng ký hiệu theo pha + thanh pha rb-phase.js
-      hist = []; redo = [];
-      const grouped = phases && phases.length > 1 ? phases.map((p) => '(' + moves.slice(p.from, p.to).join(' ') + ')').join(' ') : moves;
-      phase.set(phases);
-      player.load(grouped, { autoplay: true, onDone: () => { if (S.isSolved(anim.getState())) { help.toast('Giải xong rồi!'); if (window.RB.fx) window.RB.fx.confetti(); } } });
-    }
+    onSolve: (moves, phases) => playSolution(moves, phases)
   });
+  function playSolution(moves, phases) {   // phases (2×2/4×4/5×5): chia nhóm trên băng ký hiệu theo pha + thanh pha rb-phase.js; tab Giải cũng gọi (RB.playSolution)
+    hist = []; redo = [];
+    const grouped = phases && phases.length > 1 ? phases.map((p) => '(' + moves.slice(p.from, p.to).join(' ') + ')').join(' ') : moves;
+    phase.set(phases);
+    player.load(grouped, { autoplay: true, onDone: () => { if (S.isSolved(anim.getState())) { help.toast('Giải xong rồi!'); if (window.RB.fx) window.RB.fx.confetti(); } } });
+  }
+  window.RB.playSolution = playSolution;
   function solve() { if (player.isActive() || anim.isBusy()) return; help.isOpen() ? help.close() : help.open(); }
   const icon = (b, p) => { b.querySelector('svg').innerHTML = p; };
   function syncPlayer(st) {

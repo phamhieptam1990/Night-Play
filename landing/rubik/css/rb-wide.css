@@ -8,6 +8,11 @@
   body:not([data-tab="choi"]) #rb-band { display: none; }
   body:not([data-tab="choi"]) .rb-peel, body:not([data-tab="choi"]) #rb-help { display: none; }
   .rb-kp { max-width: 560px; }
+  /* đang trong bài/khoá/bịt mắt/chi tiết công thức: bảng phải đã ẩn (màn Học display:none) -> 1 cột căn giữa, khối + thẻ bài + player + tab bar chung một trục */
+  body.rb-lesson #rb-usable, body.rb-crs #rb-usable, body.rb-bld #rb-usable, body.rb-algd #rb-usable { right: 0; }
+  body.rb-lesson #rb-usable { bottom: calc(var(--tab-h) + var(--ctl-h) + var(--sheet-h, 64px)); }   /* khối dừng trên thẻ bài + player */
+  body.rb-crs:not(.rb-crs-play) #rb-usable { bottom: calc(var(--tab-h) + var(--cr-h, 0px) + var(--sheet-h, 0px) + 10px); }
+  body.rb-lesson #rb-tabbar, body.rb-crs #rb-tabbar, body.rb-bld #rb-tabbar, body.rb-algd #rb-tabbar { right: 12px; }
 }
 @media (orientation: landscape) and (max-height: 500px) {
   :root { --side-w: min(300px, 40vw); }

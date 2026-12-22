@@ -1,6 +1,6 @@
 # CHECKLIST — Rubik 3D v2 (plan: PLAN-RUBIK-V2.md)
 
-Trạng thái: user duyệt 2026-12-22, làm hết không hỏi lại. Chưa commit/deploy. Xong mục nào tích mục đó.
+Trạng thái: V1–V21 xong, đã deploy v1058 (f668a299) + v1059 (3633ea2a) ngày 2026-12-23. Cron tiếp tục đã xoá.
 
 - [x] V1 Logic M E S + nước rộng + x y z; kéo hàng giữa = lát; 2 ngón = xoay khối; bộ giải chuẩn hoá hướng
 - [x] V2 Bàn phím hai ngón cái + bàn phím máy tính + hàng đợi không chặn + chế độ Tốc độ + TPS
@@ -37,6 +37,7 @@ Trạng thái: user duyệt 2026-12-22, làm hết không hỏi lại. Chưa com
    - [x] V21c Giải giúp: 2×2 dùng bộ giải tối ưu (BFS/IDA*, ≤11 nước, chạy worker). 4×4/5×5 dùng phương pháp rút gọn (ghép tâm → ghép cạnh → giải như 3×3 + parity), có từng bước. (xong: rb-solve2.js, rb-nxn-solve/lib/greedy/sim.js, rb-nxn.worker.js, rb-nxn-solver.js, rb-phase.js; gộp mảnh rb-merge.js 5×5 250→78 draw call khi xoay, 9 khi đứng yên; check-nxn-solve.js; giải ảo ở Hẹn giờ mọi cỡ)
    - [x] V21d Học (2026-12-23): nhóm 'Cỡ khác' trong Học > Khoá học, 9 bài (2×2: làm quen/tầng đầu/Sune/hoán góc; 4×4: tâm/ghép cạnh/parity OLL/parity PLL; 5×5: rút gọn, không parity). Nguồn scripts/rubik/build-sizes.js -> js/data/sizes.json; chạy bằng rb-lesson-run.js (L.size tự đổi cỡ, trả cỡ cũ khi thoát), UI rb-sizes-course.js, mục tiêu rb-size-goal.js, tìm chung ra bài; kiểm check-sizes.js (parity OLL = số cạnh lật lẻ, PLL = đúng 1 hoán vị 2 cạnh). Thống kê Hẹn giờ theo cỡ đã có ở V21b.
    - [x] V21e Cổng (2026-12-23, trừ bump sw.js + deploy): tất cả scripts/rubik/check-*.js đạt; contrast + mobile-layout --real, fs1/fs4, 5 tab, sáng/tối/kính, 5×5, menu ⋯, Cỡ khác: đạt; shell.json 165 tệp đủ; SEO cach-giai-tung-lop có câu nhắc 2×2/4×4/5×5. Còn lại: bump sw.js + deploy. Cổng gốc: check-nxn.js (xáo/giải 200 lần mỗi N), check-rubik, check-mobile-layout/contrast; 60fps 5×5 trên iPhone giả lập; gen-shell; bump sw.js + deploy như bước 5.
+   - [x] V22 Cỡ khối ở Học/Giải/Hẹn giờ (2026-12-23, chưa commit): bộ chọn cỡ chung js/rb-size-seg.js (RB.sizeSeg, đồng bộ qua rb:dim; dùng ở menu ⋯, đầu Học/Giải/Hẹn giờ). Học: hub lọc theo cỡ (3×3 như cũ; cỡ khác = danh sách bài ngay trong hub, bỏ màn lồng 'Cỡ khác', thẻ 3×3-only thay bằng 1 thẻ báo). Giải: nhập tay N×N (rb-solve-input.js theo RB.dim, giải qua RB.nxnSolver + RB.playSolution), quét camera chỉ 3×3 (nút ẩn, ghi chú trong menu ⋯). Hẹn giờ: có bộ chọn cỡ, dòng thống kê ghi cỡ. Kiểm: scripts/rubik/check-solve-input-nxn.js. Còn dở: quét camera 2×2/4×4/5×5.
 
 ## Chế độ tiết kiệm (user 2026-12-22: "chạy lại tốn ít quota nhất")
 - Tối đa 1 agent mới mỗi lúc (2 agent đang chạy thì chờ), brief ngắn chỉ dẫn tệp docs, agent mới thay vì resume agent có lịch sử dài.

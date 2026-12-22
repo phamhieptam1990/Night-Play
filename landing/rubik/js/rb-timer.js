@@ -17,6 +17,7 @@
     '<button type="button" class="rbt-chip" data-act="share"></button></div></div>' +
     '<button type="button" class="rbt-stats" id="rbt-stats" aria-haspopup="dialog"></button></div>' +
     '<button type="button" class="rbt-more" id="rbt-more" aria-haspopup="menu" aria-expanded="false">' + RB.tIcon('more') + '</button>';
+  RB.sizeSeg.mount(host, { before: host.firstChild });   // bộ chọn cỡ chung đầu tab (cạnh nút ←, trái nút ⋯): giờ/thống kê/xáo theo cỡ này
   function labels() {
     var set = function (sel, k, v) { $(sel).setAttribute(k, v); };
     set('#rbt-pad', 'aria-label', t('Vùng bấm giờ: giữ rồi thả để bắt đầu, chạm để dừng', 'Timer area: hold then release to start, tap to stop'));
@@ -33,7 +34,7 @@
   function buzz(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* bỏ qua */ } }
   function newScramble() { scr = RB.dim.is3() ? T.scramble(20) : RB.dim.eng().scramble(); drawScr(); }
   function drawScr() {
-    var g = RB.dim.is3() ? '' : '<span class="rbt-sz">' + RB.dim.label() + '</span>', i;
+    var g = '', i;
     for (i = 0; i < scr.length; i += 5) g += '<span class="rbt-g">' + scr.slice(i, i + 5).map(function (m) { return '<b>' + m + '</b>'; }).join('') + '</span>';
     elScr.innerHTML = g; elScr.setAttribute('aria-label', t('Công thức xáo: ', 'Scramble: ') + scr.join(' ')); elNet.innerHTML = RB.scrambleNet(scr);
   }
@@ -47,10 +48,11 @@
   function setTime(s) { elTime.textContent = s; elTime.classList.toggle('long', s.length > 5); }
   function renderStats() {
     var s = T.summary(list), f = T.fmt, tip = t('Thống kê', 'Statistics');
-    elStats.innerHTML = list.length ? '<span>Ao5 <b>' + f(s.ao5) + '</b></span><i>·</i><span>Ao12 <b>' + f(s.ao12) + '</b></span><i>·</i><span>' + t('Tốt nhất', 'Best') + ' <b>' + f(s.pb) +
+    var sz = '<span class="rbt-szl">' + RB.dim.label() + '</span><i>·</i>';
+    elStats.innerHTML = list.length ? sz + '<span>Ao5 <b>' + f(s.ao5) + '</b></span><i>·</i><span>Ao12 <b>' + f(s.ao12) + '</b></span><i>·</i><span>' + t('Tốt nhất', 'Best') + ' <b>' + f(s.pb) +
       '</b></span>'
-      : '<span>' + t('Chưa có lần giải', 'No solves yet') + '</span>';
-    elStats.setAttribute('aria-label', tip + ': ' + (list.length ? 'Ao5 ' + f(s.ao5) + ', Ao12 ' + f(s.ao12) + ', ' + t('tốt nhất ', 'best ') + f(s.pb) + '. ' : '') +
+      : sz + '<span>' + t('Chưa có lần giải', 'No solves yet') + '</span>';
+    elStats.setAttribute('aria-label', tip + ' ' + RB.dim.label() + ': ' + (list.length ? 'Ao5 ' + f(s.ao5) + ', Ao12 ' + f(s.ao12) + ', ' + t('tốt nhất ', 'best ') + f(s.pb) + '. ' : '') +
        t('Mở lịch sử', 'Open history'));
   }
   function renderRes() {

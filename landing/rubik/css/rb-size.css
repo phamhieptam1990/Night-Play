@@ -1,10 +1,20 @@
-/* Hàng chọn cỡ khối trong menu ⋯ (rb-size.js): 4 nút phân đoạn, mỗi nút >= 44px cao */
+/* Bộ chọn cỡ khối chung (rb-size-seg.js): 4 nút phân đoạn >= 44px cao; dùng ở menu ⋯ (rb-size.js) và đầu tab Học / Giải / Hẹn giờ */
+.rb-sz-bs { display: flex; gap: 2px; padding: 2px; border-radius: 12px; background: var(--fill); }
+.rb-sz-b { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 2px; border: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: none;
+  color: var(--label); font: 600 max(.9rem, 14px) var(--font); white-space: nowrap; cursor: pointer; }
+.rb-sz-b:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: -2px; }
+.rb-szseg { flex: none; width: calc(100% - 2 * var(--gutter)); max-width: 520px; margin: 4px auto 6px; }
+.rb-szseg .rb-sz-bs { min-width: 0; }
+.rb-szseg[hidden] { display: none; }
+/* menu ⋯ của tab Chơi */
 .rb-more .rb-sz { padding: 6px 8px 8px; border-bottom: .5px solid var(--separator); margin-bottom: 4px; }
 .rb-sz-l { display: block; font: 600 12px/1.2 var(--font); color: var(--label-2); padding: 2px 6px 6px; }
-.rb-sz-bs { display: flex; gap: 2px; padding: 2px; border-radius: 12px; background: var(--fill); }
 .rb-more .rb-sz-b { position: static; flex: 1 1 0; width: auto; height: 44px; min-width: 0; padding: 0 4px; justify-content: center; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; display: flex; align-items: center; border-radius: 10px; font: 600 15px var(--font); color: var(--label);
   background: none; }
 .rb-more .rb-sz-b:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: -2px; }
 /* nút "Lớp" của bàn phím 4×4/5×5 */
 .rb-k small { display: block; font: 600 10px/1 var(--font); opacity: .85; }
 .rbt-sz { font: 600 12px/1 var(--font); color: var(--label-2); margin-right: 6px; align-self: center; }
+/* Hẹn giờ: bộ chọn nằm hàng đầu giữa nút ← và nút ⋯ */
+#rb-screen-gio > .rb-szseg { position: absolute; left: 76px; right: 76px; top: calc(var(--safe-t) + 22px); width: auto; margin: 0; z-index: 3; transition: opacity .35s; }
+body.rbt-focus #rb-screen-gio > .rb-szseg { opacity: 0; pointer-events: none; }

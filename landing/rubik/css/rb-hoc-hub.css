@@ -33,3 +33,9 @@ html[data-rb-fs="3"] .rb-hh-ci, html[data-rb-fs="4"] .rb-hh-ci { margin-bottom: 
   font: 600 max(.95rem, 14px)/1 var(--font); cursor: pointer; }
 .rb-hh-back:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: 2px; }
 .rb-hh-back[hidden] { display: none; }
+.rb-hh-sz { width: calc(100% - 2 * var(--gutter)); max-width: 520px; margin: 6px auto 0; }
+.rb-hh-sz:empty { display: none; }
+.rb-hh-sz[hidden] { display: none; }
+.rb-hh-cards.one { grid-template-columns: 1fr; }
+.rb-hh-cards.one .rb-hh-card { min-height: 0; }
+.rb-hh-sz + .rb-hh-cards { margin-top: 10px; }

@@ -27,7 +27,7 @@ export function tapePage(kit, body) {
 export function cubePage(kit, body, ctx) {
   const C = () => window.RB.cubeStyle;
   body.appendChild(previewCard(kit));
-  kit.group(body, 'Khối', 'Cỡ khối: 2×2 đến 5×5 (bài học và tab Giải nhập/quét màu hiện chỉ cho 3×3). Stickerless: thân liền màu, không viền đen. Đổi ngay trên khối.',
+  kit.group(body, 'Khối', 'Cỡ khối: 2×2 đến 5×5 (quét camera ở tab Giải hiện chỉ cho 3×3). Stickerless: thân liền màu, không viền đen. Đổi ngay trên khối.',
     kit.seg('Cỡ khối', [2, 3, 4, 5].map((n) => ({ v: String(n), label: n + '×' + n })), () => window.RB.dim.get(), (v) => window.RB.dim.set(+v), ['size', '#34c759']),
     kit.nav(['palette', '#af52de'], 'Bộ màu', () => { const t = window.RB.themes; return t ? (t.list.find((x) => x.id === t.get()) || {}).label || '' : ''; }, ctx.openColors),
     kit.seg('Kiểu khối', [{ v: 'border', label: 'Viền đen' }, { v: 'stickerless', label: 'Stickerless' }, { v: 'white', label: 'Viền trắng' }],

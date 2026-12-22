@@ -1,7 +1,8 @@
 /* rb-solve-input.js - tab "Giải": màn vào = thẻ hero "Quét bằng camera" (lối chính) + "Nhập tay"; nhập tay = tiêu đề mặt, 6 chip mặt (chấm màu tâm + vòng tiến độ),
- * lưới 3x3 nhãn dán bóng trên thân nhựa đen (chạm/kéo để tô, tâm khoá), 6 chấm màu (vòng tiến độ n/9) và MỘT nút "Giải"; Hoa văn / Xoá hết / Xem 3D nằm trong menu ⋯.
- * Giải: RB.validate -> lỗi tiếng Việt, hợp lệ -> RB.solver.solve -> nạp RB.player rồi sang tab Chơi. Thứ tự ô = Kociemba của RB.state (U R F D L B x 9 ô hàng-trước). Lưu 'rb-cb' (hoa văn).
- * API: RB.solveInput = { get()->chuỗi54 ('-' = chưa tô), set(chuỗi54), reset(), say(text,kind), focus(mặt) }. Sự kiện 'rb:state-set' bắn khi khối 3D bị thay thế. */
+ * lưới N×N nhãn dán bóng trên thân nhựa đen (chạm/kéo để tô, tâm khoá khi N lẻ), 6 chấm màu (vòng tiến độ n/N²) và MỘT nút "Giải"; Hoa văn / Xoá hết / Xem 3D nằm trong menu ⋯.
+ * Cỡ N theo RB.dim (bộ chọn chung đầu tab, rb-size-seg.js): 3×3 = RB.validate + RB.solver (Kociemba), có quét camera; 2×2/4×4/5×5 = đủ N² ô mỗi màu rồi RB.nxnSolver (worker), phát bằng RB.playSolution.
+ * Thứ tự ô = Kociemba / RB.nxn (U R F D L B x N² ô hàng-trước). Lưu 'rb-solve-cells' (3×3) / 'rb-solve-cells-N', 'rb-cb' (hoa văn).
+ * API: RB.solveInput = { get()->chuỗi 6N² ('-' = chưa tô), set(chuỗi 6N²), reset(), say(text,kind), focus(mặt) }. Sự kiện 'rb:state-set' bắn khi khối 3D bị thay thế. */
 import { COLORS as BASE } from './rb-materials.js';
 import { tick } from './rb-haptic.js';
 const COLORS = new Proxy({}, { get: (_, f) => ((window.RB.themes && window.RB.themes.colors()) || BASE)[f] });   // bộ màu đang chọn (RB.themes)
@@ -11,12 +12,17 @@ if (host && window.RB) {
   const RB = window.RB, FACES = 'URFDLB', NAME = { U: 'trắng', D: 'vàng', F: 'xanh lá', B: 'xanh dương', R: 'đỏ', L: 'cam' };
   const FACE_VI = { U: 'trên', R: 'phải', F: 'trước', D: 'dưới', L: 'trái', B: 'sau' };
   const GLYPH = { U: '●', D: '▲', F: '■', B: '◆', R: '✚', L: '★' };
-  const key = 'rb-solve-cells', cbKey = 'rb-cb', hintKey = 'rb-solve-hint';
+  const N = () => RB.dim.get(), NN = () => N() * N(), isC = (k) => N() % 2 === 1 && k === (NN() - 1) / 2;   // ô tâm khoá (chỉ N lẻ)
+  const key = () => (N() === 3 ? 'rb-solve-cells' : 'rb-solve-cells-' + N()), cbKey = 'rb-cb', hintKey = 'rb-solve-hint';
   const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* bỏ qua */ } } };
-  const blank = () => FACES.split('').map((f) => '----' + f + '----').join('');
-  let cells = blank().split(''), cur = 'U', paint = null, busy = false, cb = store.get(cbKey) === '1', face = 'U', advance = false;
-  const saved = store.get(key); if (saved && saved.length === 54 && /^[URFDLB-]+$/.test(saved)) { cells = saved.split(''); FACES.split('').forEach((f, i) => { cells[i * 9 + 4] = f; }); }
-  const painted = () => cells.some((c, i) => c !== '-' && i % 9 !== 4);
+  const blank = () => FACES.split('').map((f) => { const a = new Array(NN()).fill('-'); if (N() % 2) a[(NN() - 1) / 2] = f; return a.join(''); }).join('');
+  let cells = [], cur = 'U', paint = null, busy = false, cb = store.get(cbKey) === '1', face = 'U', advance = false;
+  function load() {   // nạp ô đã nhập của cỡ hiện tại (mỗi cỡ một khoá)
+    cells = blank().split(''); const saved = store.get(key());
+    if (saved && saved.length === 6 * NN() && /^[URFDLB-]+$/.test(saved)) { cells = saved.split(''); if (N() % 2) FACES.split('').forEach((f, i) => { cells[i * NN() + (NN() - 1) / 2] = f; }); }
+  }
+  load();
+  const painted = () => cells.some((c, i) => c !== '-' && !isC(i % NN()));
 
   const svg = (p) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
   const poly = (o, a, b, i, j, c) => {   // nhãn dán (i,j) của một mặt khối đẳng cự: gốc o, hai hướng a,b
@@ -31,12 +37,11 @@ if (host && window.RB) {
     }
     return '<svg class="rbs-art" viewBox="0 0 200 212" aria-hidden="true"><g class="rbs-cube">' + s + '</g><path class="rbs-vf" d="M8 34V8h26M166 8h26v26M192 178v26h-26M34 204H8v-26"/></svg>';
   }
-  let chips = '', sw = '', cellsHtml = '';
+  let chips = '', sw = '';
   FACES.split('').forEach((f) => {
-    chips += '<button type="button" class="rbs-mini" data-f="' + f + '" aria-pressed="false"><span class="rbs-mf" aria-hidden="true">' + '<u></u>'.repeat(9) + '</span><em>' +
+    chips += '<button type="button" class="rbs-mini" data-f="' + f + '" aria-pressed="false"><span class="rbs-mf" aria-hidden="true"></span><em>' +
       FACE_VI[f].replace(/^./, (c) => c.toUpperCase()) + '</em><b aria-hidden="true">✓</b></button>';
   });
-  for (let k = 0; k < 9; k++) cellsHtml += '<button type="button" class="rbs-cell" data-k="' + k + '" data-c="-"></button>';
   FACES.split('').forEach((f) => { sw += '<button type="button" class="rbs-sw" data-c="' + f + '" role="radio" aria-checked="false"><i aria-hidden="true">' + GLYPH[f] + '</i></button>'; });
   const camSvg = svg('<path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3"/>');
   host.innerHTML =
@@ -54,46 +59,53 @@ if (host && window.RB) {
     '<button type="button" role="menuitem" id="rbs-view" aria-label="Xem khối đã nhập trên khối 3D">' + svg('<path d="M12 3l8 4.2v9.6L12 21l-8-4.2V7.2L12 3z"/><path d="M4 7.2l8 4.3 ' +
       '8-4.3M12 11.5V21"/>') + '<span>Xem 3D</span></button>' +
     '<button type="button" role="menuitem" id="rbs-clear" class="warn" aria-label="Xoá hết màu đã tô">' + svg('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>')
-      + '<span>Xoá hết</span></button></div></div>' +
+      + '<span>Xoá hết</span></button><p class="rbs-mn" id="rbs-mn" hidden>Quét camera: hiện chỉ 3×3</p></div></div>' +
     '<div class="rbs-map" id="rbs-map" role="group" aria-label="Chọn mặt để nhập">' + chips + '</div>' +
-    '<div class="rbs-gwrap"><div class="rbs-grid" id="rbs-grid" role="group">' + cellsHtml + '</div></div>' +
+    '<div class="rbs-gwrap"><div class="rbs-grid" id="rbs-grid" role="group"></div></div>' +
     '<p class="rbs-msg" id="rbs-msg" role="status" aria-live="polite"></p>' +
     '<div class="rbs-pal" id="rbs-pal" role="radiogroup" aria-label="Bảng màu để tô">' + sw + '</div>' +
     '<button type="button" class="rbs-go" id="rbs-go" aria-label="Giải khối này">' + svg('<path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4L12 3z"/>')
       + '<span>Giải</span></button></div></div>';
   const root = host.querySelector('#rbs'), msg = host.querySelector('#rbs-msg'), grid = host.querySelector('#rbs-grid'), fn = host.querySelector('#rbs-fn'),
     menu = host.querySelector('#rbs-menu'), more = host.querySelector('#rbs-more');
-  const btns = grid.querySelectorAll('.rbs-cell'), sws = host.querySelectorAll('.rbs-sw'), minis = host.querySelectorAll('.rbs-mini'), goBtn = host.querySelector('#rbs-go');
+  const sws = host.querySelectorAll('.rbs-sw'), minis = host.querySelectorAll('.rbs-mini'), goBtn = host.querySelector('#rbs-go'), camBtns = host.querySelectorAll('#rbs-scan, #rbs-cam');
+  let btns = [];
+  function layout() {   // dựng lại lưới nhập và hình thu nhỏ từng mặt theo cỡ N
+    root.style.setProperty('--n', N()); root.dataset.n = N(); let h = '', u = '';
+    for (let k = 0; k < NN(); k++) { h += '<button type="button" class="rbs-cell" data-k="' + k + '" data-c="-"></button>'; u += '<u></u>'; }
+    grid.innerHTML = h; btns = grid.querySelectorAll('.rbs-cell'); minis.forEach((m) => { m.firstChild.innerHTML = u; });
+    camBtns.forEach((b) => { b.hidden = N() !== 3; }); host.querySelector('#rbs-mn').hidden = N() === 3;   // quét camera: chỉ 3×3 (ghi chú trong menu ⋯)
+  }
 
   function say(text, kind) { msg.textContent = text; msg.className = 'rbs-msg' + (kind ? ' ' + kind : ''); if (text) view('edit'); }
-  const hello = () => { if (store.get(hintKey)) say(''); else say('Chạm hoặc kéo để tô màu. Ô giữa đã khoá.'); };
+  const hello = () => { if (N() !== 3) say(''); else if (store.get(hintKey)) say(''); else say('Chạm hoặc kéo để tô màu. Ô giữa đã khoá.'); };
   function view(v) { root.dataset.v = v; if (v === 'edit') render(); }
   const counts = () => { const n = {}; FACES.split('').forEach((f) => { n[f] = 0; }); cells.forEach((c) => { if (n[c] !== undefined) n[c]++; }); return n; };
-  const have = (f) => { let h = 0; const o = FACES.indexOf(f) * 9; for (let k = 0; k < 9; k++) if (cells[o + k] !== '-') h++; return h; };
-  const faceDone = (f) => have(f) === 9;
+  const have = (f) => { let h = 0; const o = FACES.indexOf(f) * NN(); for (let k = 0; k < NN(); k++) if (cells[o + k] !== '-') h++; return h; };
+  const faceDone = (f) => have(f) === NN();
   function render() {
-    const n = counts(), o = FACES.indexOf(face) * 9, nd = FACES.split('').filter(faceDone).length;
+    const n = counts(), o = FACES.indexOf(face) * NN(), nd = FACES.split('').filter(faceDone).length;
     btns.forEach((b, k) => {
       const c = cells[o + k];
       b.dataset.c = c; b.dataset.i = o + k; b.style.setProperty('--c', c === '-' ? 'transparent' : COLORS[c]);
-      b.disabled = k === 4; b.setAttribute('aria-label', 'Hàng ' + (Math.floor(k / 3) + 1) + ', cột ' + (k % 3 + 1) + ': ' + (c === '-' ? 'chưa tô' : NAME[c]) + (k === 4 ? ' (tâm, đã khoá)' : ''));
+      b.disabled = isC(k); b.setAttribute('aria-label', 'Hàng ' + (Math.floor(k / N()) + 1) + ', cột ' + (k % N() + 1) + ': ' + (c === '-' ? 'chưa tô' : NAME[c]) + (isC(k) ? ' (tâm, đã khoá)' : ''));
     });
-    grid.setAttribute('aria-label', 'Mặt ' + FACE_VI[face] + ', tâm ' + NAME[face]);
+    grid.setAttribute('aria-label', 'Mặt ' + FACE_VI[face] + (N() % 2 ? ', tâm ' + NAME[face] : ''));
     fn.textContent = 'Mặt ' + FACE_VI[face] + ' · ' + (FACES.indexOf(face) + 1) + '/6';
     minis.forEach((m) => {
-      const f = m.dataset.f, done = faceDone(f), us = m.firstChild.children, mo = FACES.indexOf(f) * 9;
-      for (let k = 0; k < 9; k++) { const c = cells[mo + k]; us[k].style.background = c === '-' ? 'transparent' : COLORS[c]; us[k].dataset.e = c === '-' ? '1' : ''; }
+      const f = m.dataset.f, done = faceDone(f), us = m.firstChild.children, mo = FACES.indexOf(f) * NN();
+      for (let k = 0; k < NN(); k++) { const c = cells[mo + k]; us[k].style.background = c === '-' ? 'transparent' : COLORS[c]; us[k].dataset.e = c === '-' ? '1' : ''; }
       m.classList.toggle('done', done); m.setAttribute('aria-pressed', String(f === face));
-      m.setAttribute('aria-label', 'Mặt ' + FACE_VI[f] + (done ? ', đã đủ 9 ô' : '') + (f === face ? ', đang chọn' : ''));
+      m.setAttribute('aria-label', 'Mặt ' + FACE_VI[f] + (done ? ', đã đủ ' + NN() + ' ô' : '') + (f === face ? ', đang chọn' : ''));
     });
     sws.forEach((s) => {
-      const c = s.dataset.c; s.style.setProperty('--c', COLORS[c]); s.style.setProperty('--p', Math.min(n[c], 9) / 9 * 100); s.setAttribute('aria-checked', String(c === cur));
-        s.classList.toggle('over', n[c] > 9); s.classList.toggle('full', n[c] === 9);
-      s.setAttribute('aria-label', 'Màu ' + NAME[c] + ', đã tô ' + n[c] + ' trên 9 ô');
+      const c = s.dataset.c; s.style.setProperty('--c', COLORS[c]); s.style.setProperty('--p', Math.min(n[c], NN()) / NN() * 100); s.setAttribute('aria-checked', String(c === cur));
+        s.classList.toggle('over', n[c] > NN()); s.classList.toggle('full', n[c] === NN());
+      s.setAttribute('aria-label', 'Màu ' + NAME[c] + ', đã tô ' + n[c] + ' trên ' + NN() + ' ô');
     });
     goBtn.dataset.ready = nd === 6 ? '1' : '';
     root.classList.toggle('cb', cb); host.querySelector('#rbs-cb').setAttribute('aria-checked', String(cb));
-    store.set(key, cells.join(''));
+    store.set(key(), cells.join(''));
   }
   addEventListener('rb:set', (e) => { if (e.detail && e.detail.key === 'color') { render(); host.querySelector('.rbs-art').outerHTML = art(); } });   // đổi bộ màu: tô lại
   function nextFace() {
@@ -102,7 +114,7 @@ if (host && window.RB) {
     return null;
   }
   function setCell(i, c) {
-    if (i % 9 === 4 || cells[i] === c) return;
+    if (isC(i % NN()) || cells[i] === c) return;
     const was = faceDone(face); cells[i] = c; tick(6); if (!was && faceDone(face)) advance = true; render(); if (msg.classList.contains('err')) say('');
   }
   const cellAt = (x, y) => { const e = document.elementFromPoint(x, y); return e && e.classList && e.classList.contains('rbs-cell') ? e : null; };
@@ -116,9 +128,11 @@ if (host && window.RB) {
   const end = () => { paint = null; if (advance) { advance = false; const f = nextFace(); if (f) { face = f; render(); } } };
   grid.addEventListener('pointerup', end); grid.addEventListener('pointercancel', end);
   host.querySelector('#rbs-pal').addEventListener('click', (ev) => { const s = ev.target.closest('.rbs-sw'); if (s) { cur = s.dataset.c; render(); } });
-  const scan = () => { if (RB.scan) RB.scan.open(); else say('Quét camera chưa sẵn sàng, hãy nhập tay.', 'err'); };
+  const scan = () => { if (N() !== 3) say('Quét camera: hiện chỉ 3×3.', 'err'); else if (RB.scan) RB.scan.open(); else say('Quét camera chưa sẵn sàng, hãy nhập tay.', 'err'); };
   host.querySelector('#rbs-scan').addEventListener('click', scan); host.querySelector('#rbs-cam').addEventListener('click', scan);
   host.querySelector('#rbs-manual').addEventListener('click', () => { view('edit'); hello(); });
+  function onDim() { load(); face = 'U'; layout(); if (N() !== 3) { view('edit'); hello(); } else { say(''); view(painted() ? 'edit' : 'hero'); } render(); }
+  addEventListener('rb:dim', onDim);
   const closeMenu = () => { menu.hidden = true; more.setAttribute('aria-expanded', 'false'); };
   more.addEventListener('click', (ev) => { ev.stopPropagation(); menu.hidden = !menu.hidden; more.setAttribute('aria-expanded',
     String(!menu.hidden)); if (!menu.hidden) menu.querySelector('button').focus(); });
@@ -127,10 +141,11 @@ if (host && window.RB) {
   host.querySelector('#rbs-cb').addEventListener('click', () => { cb = !cb; store.set(cbKey, cb ? '1' : '0'); render(); closeMenu(); });
   host.querySelector('#rbs-clear').addEventListener('click', () => { closeMenu(); reset(); say(''); });
   function reset() { cells = blank().split(''); face = 'U'; render(); }
+  RB.sizeSeg.mount(host, { before: host.firstChild }).classList.add('top');   // bộ chọn cỡ chung (hàng đầu, cạnh nút ←)
 
   function check() {
     const blanks = cells.filter((c) => c === '-').length;
-    if (blanks) { say('Còn ' + blanks + ' ô chưa tô màu. Tô hết 54 ô rồi bấm lại.', 'err'); return null; }
+    if (blanks) { say('Còn ' + blanks + ' ô chưa tô màu. Tô hết ' + 6 * NN() + ' ô rồi bấm lại.', 'err'); return null; }
     return cells.join('');
   }
   function put(state) {
@@ -142,8 +157,20 @@ if (host && window.RB) {
     closeMenu(); const s = check(); if (!s || !RB.anim) return;
     put(s); say('Đã đặt khối vào tab Chơi.', 'ok');
   });
+  async function solveN(s) {   // 2×2 / 4×4 / 5×5: đủ N² ô mỗi màu, rồi bộ giải trong worker (2×2 tối ưu, 4×4/5×5 rút gọn); khối sai -> bộ giải báo lỗi
+    const n = N(), cnt = counts(), bad = FACES.split('').filter((f) => cnt[f] !== NN());
+    if (bad.length) { say('Mỗi màu phải có đúng ' + NN() + ' ô: ' + bad.map((f) => NAME[f] + ' có ' + cnt[f]).join(', ') + '.', 'err'); return; }
+    if (RB.nxn.make(n).isSolved(s)) { say('Khối này đã được giải xong rồi.', 'ok'); return; }
+    busy = true; goBtn.setAttribute('aria-busy', 'true'); goBtn.disabled = true; say(RB.nxnSolver.isReady(n) ? 'Đang tính lời giải…' : 'Đang chuẩn bị bộ giải, vài giây thôi…', 'busy');
+    try {
+      const r = await RB.nxnSolver.solve(n, s, RB.nxnSolver.isReady(n) ? null : (p) => say('Đang chuẩn bị bộ giải ' + Math.round(p * 100) + '%…', 'busy'));
+      put(s); hello(); if (r.moves.length && RB.playSolution) RB.playSolution(r.moves, r.phases);
+    } catch (e) { say(e && e.message ? e.message : 'Không giải được khối này, kiểm tra lại màu đã nhập.', 'err'); }
+    finally { busy = false; goBtn.removeAttribute('aria-busy'); goBtn.disabled = false; }
+  }
   goBtn.addEventListener('click', async () => {
     if (busy) return; const s = check(); if (!s) return;
+    if (N() !== 3) { solveN(s); return; }
     const v = RB.validate ? RB.validate(s) : { ok: true };
     if (!v.ok) { say(v.message + (v.errors && v.errors.length > 1 ? ' (và ' + (v.errors.length - 1) + ' lỗi khác)' : ''), 'err'); return; }
     if (RB.state.isSolved(s)) { say('Khối này đã được giải xong rồi.', 'ok'); return; }
@@ -157,7 +184,7 @@ if (host && window.RB) {
     finally { busy = false; goBtn.removeAttribute('aria-busy'); goBtn.disabled = false; }
   });
 
-  RB.solveInput = { say, focus(f) { if (FACES.includes(f)) { face = f; render(); } }, get: () => cells.join(''), set(s) { if (s && s.length === 54) { cells = s.split(''); view('edit'); } },
+  RB.solveInput = { say, focus(f) { if (FACES.includes(f)) { face = f; render(); } }, get: () => cells.join(''), set(s) { if (s && s.length === 6 * NN()) { cells = s.split(''); view('edit'); } },
     reset };
-  view(painted() ? 'edit' : 'hero'); render(); if (painted()) hello();
+  layout(); view(N() !== 3 || painted() ? 'edit' : 'hero'); render(); if (N() !== 3 || painted()) hello();
 }

@@ -3,6 +3,7 @@
 .rba-btn.pri,
 #rb-b-more.on,
 .rb-more > button[aria-pressed="true"],
+.rb-sz-b[aria-checked="true"],
 .rb-more .rb-sz-b[aria-checked="true"],
 .rbh-seg button[aria-selected="true"],
 .rbh-btn.fill,

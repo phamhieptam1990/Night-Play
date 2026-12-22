@@ -12,20 +12,24 @@ export function createHocHub(pane, d) {
   pane.classList.add('rb-hh');
   pane.innerHTML = '<div class="rb-hh-q rb-al-search">' + SEARCH + '<input type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false">' +
     '<button type="button" class="rb-al-clr" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>' +
-    '<div class="rb-hh-cards"></div><div class="rb-hh-res" hidden role="list"></div>';
-  const input = pane.querySelector('input'), clr = pane.querySelector('.rb-al-clr'), cards = pane.querySelector('.rb-hh-cards'), res = pane.querySelector('.rb-hh-res');
+    '<div class="rb-hh-sz"></div><div class="rb-hh-cards"></div><div class="rb-hh-res" hidden role="list"></div>';
+  const input = pane.querySelector('input'), clr = pane.querySelector('.rb-al-clr'), cards = pane.querySelector('.rb-hh-cards'), res = pane.querySelector('.rb-hh-res'), szBox = pane.querySelector('.rb-hh-sz');
   let q = '';
   function drawCards() {
-    const A = RB.algs, nAlg = A ? A.count() : 174, bc = RB.badges ? RB.badges.count() + '/' + RB.badges.total() : '';
-    const list = [['course', 'list', d.tr('Khoá học cơ bản', 'Basic course'), d.done() + '/' + d.lessons.length + d.tr(' bài đã xong', ' lessons done')],
+    const A = RB.algs, nAlg = A ? A.count() : 174, bc = RB.badges ? RB.badges.count() + '/' + RB.badges.total() : '', n = RB.dim.get(), is3 = n === 3;
+    const list = is3 ? [['course', 'list', d.tr('Khoá học cơ bản', 'Basic course'), d.done() + '/' + d.lessons.length + d.tr(' bài đã xong', ' lessons done')],
       ['algs', 'play', d.tr('Thư viện công thức', 'Algorithm library'), nAlg + d.tr(' công thức', ' algorithms')],
       ['bld', 'cube', d.tr('Bịt mắt', 'Blindfold'), d.tr('Nhớ khối, giải khi không nhìn', 'Memorise, solve unseen')],
-      ['hub', 'trophy', d.tr('Luyện tập & huy hiệu', 'Practice & badges'), bc]];
+      ['hub', 'trophy', d.tr('Luyện tập & huy hiệu', 'Practice & badges'), bc]]
+      : [['hub', 'trophy', d.tr('Luyện tập & huy hiệu', 'Practice & badges'), bc],
+        ['dim3', 'list', d.tr('Khoá cơ bản, Công thức, Bịt mắt', 'Basic course, Algorithms, Blindfold'), d.tr('Chỉ có cho 3×3, chạm để chuyển sang 3×3', '3×3 only, tap to switch to 3×3')]];
+    cards.classList.toggle('one', !is3);
+    if (is3) szBox.innerHTML = ''; else d.sizes.list(szBox, n, { refresh: render });
     cards.innerHTML = list.map((c) => '<button type="button" class="rb-hh-card" data-go="' + c[0] + '"><span class="rb-hh-ci">' + ic(c[1]) + '</span><b>' + esc(c[2]) + '</b><small>' +
   esc(c[3]) + '</small></button>').join('');
   }
   async function drawRes() {
-    const k = norm(q); clr.hidden = !q; cards.hidden = !!k; res.hidden = !k; if (!k) return;
+    const k = norm(q); clr.hidden = !q; cards.hidden = szBox.hidden = !!k; res.hidden = !k; if (!k) return;
     const hits = [];
     d.lessons.forEach((l, i) => { if (norm(l.id + ' ' + d.pick(l.name) + ' ' + d.pick(l.short)).indexOf(k) >= 0) hits.push(['lesson', i, d.tr('Bài ', 'Lesson ') + l.id + ' · ' + d.pick(l.name),
   d.pick(l.short), 'list']); });
@@ -40,7 +44,8 @@ export function createHocHub(pane, d) {
   }
   input.addEventListener('input', () => { q = input.value; drawRes(); });
   clr.addEventListener('click', () => { input.value = ''; q = ''; drawRes(); input.focus(); });
-  cards.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) d.goView(b.dataset.go); });
+  cards.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (!b) return; if (b.dataset.go === 'dim3') RB.dim.set(3); else d.goView(b.dataset.go); });
+  addEventListener('rb:dim', () => { if (!pane.hidden) render(); });
   res.addEventListener('click', (e) => {
     const b = e.target.closest('.rb-hh-row'); if (!b) return; const id = b.dataset.id;
     if (b.dataset.k === 'lesson') d.openLesson(+id); else if (b.dataset.k === 'unit') d.openUnit(id); else if (b.dataset.k === 'size') d.openSize(id); else d.goView('algs', id);

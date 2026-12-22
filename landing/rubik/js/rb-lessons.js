@@ -43,9 +43,10 @@ async function boot() {
   const hpane = document.createElement('div');   // hub 4 thẻ + tìm chung (rb-hoc-hub.js)
   const back = document.createElement('button'); back.type = 'button'; back.className = 'rb-hh-back'; back.hidden = true;
   root.append(head, back, seg, hpane, wrap, pane, bpane);
+  const szw = RB.sizeSeg.mount(root, { before: back });   // bộ chọn cỡ chung đầu tab Học (chỉ ở hub): 3×3 = 4 thẻ như cũ, cỡ khác = bài của cỡ đó
   let view = 'hub', algsLoaded = false, bldLoaded = false;
   function setView(v, algId) {
-    view = v; root.dataset.view = v; hpane.hidden = v !== 'hub'; back.hidden = v === 'hub'; wrap.hidden = v !== 'course'; pane.hidden = v !== 'algs'; bpane.hidden = v !== 'bld';
+    view = v; root.dataset.view = v; hpane.hidden = szw.hidden = v !== 'hub'; back.hidden = v === 'hub'; wrap.hidden = v !== 'course'; pane.hidden = v !== 'algs'; bpane.hidden = v !== 'bld';
     if (v === 'course') lvl = null;
     if (v === 'bld' && !bldLoaded) { bldLoaded = true; import('./rb-bld-ui.js').then((m) => m.mount(bpane)); }
     if (v === 'algs' && !algsLoaded) { algsLoaded = true; import('./rb-algs.js').then((m) => m.mount(pane)).then(() => { render(); if (algId && RB.algs) RB.algs.open(algId); }); }
@@ -68,7 +69,7 @@ async function boot() {
   const hubUI = createHocHub(hpane, { lessons: data, course, sizes, tr, pick, done: doneN, isOpen: unlocked,
     goView: (v, id) => { if (v === 'hub') { if (RB.hub) RB.hub.open(); } else setView(v, id); },
     openLesson: (i) => { lvl = 'basic'; setView('course'); open(i); }, openUnit: (id) => { setView('course'); course.openUnit(id, { refresh: render }); },
-    openSize: (id) => { setView('course'); lvl = 'sizes'; render(); sizes.openUnit(id, { refresh: render }); } });
+    openSize: (id) => { sizes.openUnit(id, { refresh: render }); } });
   back.addEventListener('click', () => setView('hub'));
   function render() {
     back.textContent = '‹ ' + tr('Học', 'Learn');
@@ -81,8 +82,7 @@ async function boot() {
     h2.textContent = tr('Khoá học Rubik', 'Rubik course');
     const ctx = { basic: { done: doneN(), total: data.length }, onLevel: (id) => { lvl = id; wrap.scrollTop = 0; render(); }, onBack: () => { lvl = null; render(); }, refresh: render,
       sub: (t) => { sub.textContent = t; } };
-    if (!lvl) { sub.textContent = tr('4 cấp: từ số 0 đến cao thủ', '4 levels: from zero to expert'); setMood(mascot, 'idle'); course.hub(card, group, ctx); sizes.hubRow(group, ctx); return; }
-    if (lvl === 'sizes') { h2.textContent = pick(sizes.name()); setMood(mascot, 'idle'); sizes.level(card, group, ctx); return; }
+    if (!lvl) { sub.textContent = tr('4 cấp: từ số 0 đến cao thủ', '4 levels: from zero to expert'); setMood(mascot, 'idle'); course.hub(card, group, ctx); return; }
     if (lvl !== 'basic') { const lv = course.levels().find((l) => l.id === lvl); h2.textContent = lv ? pick(lv.name) : h2.textContent; setMood(mascot, 'idle'); course.level(card, group,
       lvl, ctx); return; }
     h2.textContent = tr('Cơ bản', 'Basics'); group.className = 'rb-ls-group'; group.setAttribute('role', 'list');

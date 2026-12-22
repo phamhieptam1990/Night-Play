@@ -87,3 +87,4 @@ html[data-rb-fs="3"] .rbt-stats, html[data-rb-fs="4"] .rbt-stats { gap: 0 14px; 
   .rbt-time { font-size: clamp(2.2rem, calc((100cqh - 56px) / 1.1), 4.2rem); } .rbt-card { padding: 6px 4px 6px 12px; } .rbt-netw { width: 66px; }
 }
 .rbt.res .rbt-hint { opacity: 0; }
+.rbt-szl { font-weight: 700; color: var(--label); }
