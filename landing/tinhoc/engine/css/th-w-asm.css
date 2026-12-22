@@ -30,7 +30,7 @@
   background: radial-gradient(circle at 50% 65%, color-mix(in srgb, var(--accent) 80%, transparent), transparent 62%); }
 .as-stage.on .as-pwr { display: grid; animation: as-fit 0.5s ease-out; }
 .as-stage.on .as-slot { border-color: var(--accent); }
-.as-dock { gap: 6px; padding: 4px 6px; max-height: 58px; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; }
+.as-dock { gap: 6px; padding: 4px 6px; max-height: none; flex-wrap: wrap; justify-content: center; overflow: visible; }
 .as-part { flex: 0 0 auto; flex-direction: column; gap: 0; min-width: 52px; min-height: 44px; padding: 1px 6px; scroll-snap-align: start; }
 .as-part[hidden] { display: none; }
 .as-pi { width: 26px; height: 26px; pointer-events: none; }

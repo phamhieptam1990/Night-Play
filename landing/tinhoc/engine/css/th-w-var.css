@@ -11,7 +11,7 @@
 .vr-cmdrow { display: flex; align-items: center; gap: 6px; color: var(--muted); min-width: 0; }
 .vr-cmd, .vr-def { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 15px; font-weight: 800; color: var(--ink); overflow-wrap: anywhere; }
 .vr-cmd { flex: 1; min-width: 0; padding: 3px 10px; border-radius: 10px; border: 1.5px solid var(--line); background: color-mix(in srgb, var(--accent) 7%, var(--panel)); min-height: 28px; }
-.vr-dock { gap: 6px; padding: 4px 6px; max-height: 58px; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; }
+.vr-dock { gap: 6px; padding: 4px 6px; max-height: none; flex-wrap: wrap; justify-content: center; overflow: visible; }
 .vr-chip { flex: 0 0 auto; scroll-snap-align: start; min-width: 52px; padding: 2px 12px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 15px; }
 .vr-chip[hidden] { display: none; }
 .vr-chip[aria-checked="true"] { outline: 3px solid var(--accent); outline-offset: 2px; }

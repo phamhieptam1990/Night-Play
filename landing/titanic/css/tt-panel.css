@@ -4,6 +4,8 @@ html[data-tt-fs="3"] .tt-ui, html[data-tt-fs="4"] .tt-ui { --pwid: min(48vw, cla
 .tt-phandle { display: none; }
 .tt-pcol { visibility: hidden; pointer-events: none; }
 .tt-npin, .tt-nlist { display: block; }
+.tt-nmore > summary { display: none; list-style: none; }
+.tt-nmore > summary::-webkit-details-marker { display: none; }
 .tt-ncur { margin: 4px 0 0; font-size: .88rem; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
 @media (min-width: 900px) and (min-height: 521px) and (orientation: landscape) {
   .tt-scrim { justify-content: flex-end; }
@@ -31,8 +33,21 @@ html[data-tt-fs="3"] .tt-ui, html[data-tt-fs="4"] .tt-ui { --pwid: min(48vw, cla
   .tt-nsheet .tt-npin { flex: none; margin-bottom: 8px; border-bottom: .5px solid var(--separator); }
   html[data-tt-fs="3"] .tt-nsheet .tt-npin, html[data-tt-fs="4"] .tt-nsheet .tt-npin { max-height: 64%; overflow-y: auto; }
   .tt-nsheet .tt-nspd { grid-auto-flow: column !important; }
-  .tt-nsheet .tt-nclock { margin-bottom: 10px; }
-  .tt-nsheet .tt-ncard { margin-bottom: 10px; }
+  .tt-nsheet .tt-nclock { margin-bottom: 8px; padding: 8px 14px 2px; }
+  .tt-nsheet .tt-nbig { font-size: 1.6rem; }
+  .tt-nsheet .tt-nspd { margin-top: 4px; }
+  .tt-nsheet .tt-nspd .tt-segb { min-height: 40px; }
+  .tt-nsheet .tt-nbar { height: 32px; margin: 0; }
+  .tt-nsheet .tt-ncard { margin-bottom: 8px; padding: 10px 14px; }
+  .tt-nsheet .tt-ntitle { margin: 4px 0 2px; font-size: 1.05rem; }
+  .tt-nsheet .tt-ndesc { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .tt-nsheet .tt-nbtns { flex-wrap: nowrap; gap: 6px; margin-top: 2px; }
+  .tt-nsheet .tt-nbtns .tt-go { margin-top: 2px; padding: 0 12px; font-size: .88rem; white-space: nowrap; }
+  .tt-nsheet .tt-nt small { display: none; }
+  .tt-nsheet .tt-ntop { flex-wrap: nowrap; }
+  .tt-nsheet .tt-nctl { gap: 2px; }
+  .tt-nsheet .tt-nmore > summary { min-height: 32px; }
+  .tt-nmore > summary { min-height: 36px; display: flex; align-items: center; color: var(--tint-ink); font-size: .88rem; font-weight: 600; cursor: pointer; }
   .tt-nsheet .tt-nlist { flex: 1 1 0; min-height: 90px; overflow-y: auto; overscroll-behavior: contain; }
   .tt-nsheet .tt-ncur { display: none; }
   .tt-ui[data-panel="1"] .tt-nhud { display: none; }

@@ -2,7 +2,7 @@
 import { S } from './tt-state.js';
 const D = {
   vi: {
-    title: 'Đêm định mệnh', lead: 'Đêm 14 rạng 15/4/1912, theo giờ tàu. Chạm một mốc để xem cảnh dựng; kéo thanh để tua.',
+    title: 'Đêm định mệnh', more: 'Xem thêm', lead: 'Đêm 14 rạng 15/4/1912, theo giờ tàu. Chạm một mốc để xem cảnh dựng; kéo thanh để tua.',
     notice: 'Đây là câu chuyện có thật về một thảm kịch. Cảnh được dựng tôn trọng, không có hình ảnh người bị nạn. Bạn có thể bật Chế độ nhẹ nhàng để bỏ âm thanh cầu cứu.', ack: 'Đã hiểu',
     gentle: 'Chế độ nhẹ nhàng', gentleNote: 'Bỏ âm thanh cầu cứu, vẫn hiện phụ đề.', ship: 'Giờ tàu', day14: '14/4/1912', day15: '15/4/1912',
     play: 'Phát', pause: 'Dừng', prev: 'Mốc trước', next: 'Mốc sau', speed: 'Tốc độ tua', realtime: 'Thời gian thật', scrub: 'Thanh thời gian: mốc', markers: 'Các mốc trong đêm', end: 'Kết thúc, về tham quan',
@@ -23,7 +23,7 @@ const D = {
     n_lights: 'Nhân chứng kể đèn điện nháy rồi tắt hẳn ít phút trước khi tàu gãy; giờ chính xác là ước tính.', n_sea: 'Sau khi tàu chìm, mặt biển trở nên yên lặng. Những người trên xuồng cứu sinh chờ trời sáng.', n_carp: 'Carpathia cách khoảng 93 km, không thể thấy bằng mắt thường; tàu quay mũi chạy hết tốc lực tới.'
   },
   en: {
-    title: 'The Fateful Night', lead: 'The night of 14-15 April 1912, ship time. Tap a moment to see its staged scene; drag the bar to scrub.',
+    title: 'The Fateful Night', more: 'More', lead: 'The night of 14-15 April 1912, ship time. Tap a moment to see its staged scene; drag the bar to scrub.',
     notice: 'This is the true story of a tragedy. The scenes are staged with respect, with no images of people in distress. You can turn on Gentle mode to remove the distress-call sounds.', ack: 'Got it',
     gentle: 'Gentle mode', gentleNote: 'Removes distress-call sounds; captions stay.', ship: 'Ship time', day14: '14 Apr 1912', day15: '15 Apr 1912',
     play: 'Play', pause: 'Pause', prev: 'Previous moment', next: 'Next moment', speed: 'Playback speed', realtime: 'Real time', scrub: 'Timeline: moment', markers: 'Moments of the night', end: 'Finish, back to tour',

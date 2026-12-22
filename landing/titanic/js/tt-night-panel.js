@@ -4,6 +4,7 @@ import { h, icon } from './tt-dom.js';
 import { S, setSetting } from './tt-state.js';
 import { cells, group, switchRow } from './tt-cells.js';
 import { pick } from './tt-places.js';
+import { wideMode } from './tt-panel.js';
 import { loadZones } from './tt-zones.js';
 import { nt, certLabel } from './tt-night-i18n.js';
 import { nicon } from './tt-night-hud.js';
@@ -25,8 +26,7 @@ function card() {
   const zone = ZONE[e.scene], extra = EXTRA[e.id] ? nt(EXTRA[e.id]) : e.id === 't-15-0218' && flood ? pick(flood.breakup.note, S.lang) : '';
   const lang = S.lang, names = (e.sources || []).map((c) => (src?.[c] ? pick(src[c].name, lang) : c)).join(' · ');
   box.append(...[h('div', { class: 'tt-nrow' }, h('span', { class: 'tt-ntime' }, C.hhmm(e.t)), h('span', { class: 'tt-nbadge', 'data-c': e.certainty }, certLabel(e.certainty))),
-    h('h3', { class: 'tt-ntitle' }, pick(e.title, lang)), h('p', { class: 'tt-ndesc' }, pick(e.desc, lang)), extra ? h('p', { class: 'tt-nnote' }, extra) : null,
-    names ? h('p', { class: 'tt-nsrc' }, nt('src') + ': ' + names) : null,
+    h('h3', { class: 'tt-ntitle' }, pick(e.title, lang)), h('p', { class: 'tt-ndesc' }, pick(e.desc, lang)), (extra || names) ? h('details', { class: 'tt-nmore', open: !wideMode() }, h('summary', null, nt('more')), extra ? h('p', { class: 'tt-nnote' }, extra) : null, names ? h('p', { class: 'tt-nsrc' }, nt('src') + ': ' + names) : null) : null,
     h('div', { class: 'tt-nbtns' }, h('button', { class: 'tt-go', type: 'button', onclick: () => { altName = A.altView(); if (altName) cur?.alt.replaceChildren(nt(altName)); } }, nt('other')),
       zone ? h('button', { class: 'tt-go tt-go2', type: 'button', onclick: () => A.enterZone(zone) }, nt('inside')) : null), h('p', { class: 'tt-nalt', 'aria-live': 'polite' }, altName ? nt(altName) : '')].filter((x) => x != null && x !== false));
   cur.alt = box.querySelector('.tt-nalt'); return box;

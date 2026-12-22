@@ -37,7 +37,7 @@
   cursor: pointer; border: 0; background: transparent; }
 .fl-slot.bad, .fl-part.bad { animation: thw-shake 0.3s; }
 /* khay + điều khiển */
-.fl-dock { gap: 6px; padding: 2px 4px; max-height: 52px; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; }
+.fl-dock { gap: 6px; padding: 2px 4px; max-height: none; flex-wrap: wrap; justify-content: center; overflow: visible; }
 .fl-dock[hidden], .fl-b[hidden] { display: none; }
 .fl-part { flex: 0 0 auto; min-width: 52px; min-height: 44px; padding: 0 10px; scroll-snap-align: start; gap: 4px; }
 .fl-pl { font-size: 14px; font-weight: 800; white-space: nowrap; }
