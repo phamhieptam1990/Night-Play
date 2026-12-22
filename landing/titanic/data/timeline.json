@@ -1,0 +1,343 @@
+{
+ "_note": "Giờ tàu. t = số phút từ 00:00 ngày 14/4/1912. Giờ chỉ là ước tính trừ khi ghi certain.",
+ "events": [
+  {
+   "id": "t-14-2140",
+   "time": "21:40",
+   "day": 14,
+   "t": 1300,
+   "title": {
+    "vi": "Cảnh báo băng từ tàu Mesaba",
+    "en": "Ice warning from Mesaba"
+   },
+   "desc": {
+    "vi": "Tàu Mesaba báo có băng và tảng băng ở phía trước; việc bức điện có tới đài chỉ huy hay không còn được tranh luận.",
+    "en": "Mesaba reported ice ahead; whether the message reached the bridge has been debated."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "UK-INQ",
+    "US-INQ"
+   ],
+   "scene": "marconi-room",
+   "view": "phong-marconi"
+  },
+  {
+   "id": "t-14-2339",
+   "time": "23:39",
+   "day": 14,
+   "t": 1419,
+   "title": {
+    "vi": "Phát hiện băng",
+    "en": "Iceberg sighted"
+   },
+   "desc": {
+    "vi": "Quan sát viên Fleet và Lee thấy tảng băng phía trước, rung chuông ba tiếng và báo đài chỉ huy.",
+    "en": "Lookouts Fleet and Lee saw the iceberg ahead, rang the bell three times and warned the bridge."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "US-INQ",
+    "UK-INQ"
+   ],
+   "scene": "crows-nest-calm-sea",
+   "view": "to-chim"
+  },
+  {
+   "id": "t-14-2340",
+   "time": "23:40",
+   "day": 14,
+   "t": 1420,
+   "title": {
+    "vi": "Va chạm bên mạn phải",
+    "en": "Collision on the starboard side"
+   },
+   "desc": {
+    "vi": "Tàu va vào tảng băng; nước tràn vào các khoang phía mũi qua những vết thủng hẹp dọc thân.",
+    "en": "The ship struck the iceberg; water entered forward compartments through narrow breaches along the hull."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "UK-INQ",
+    "US-INQ"
+   ],
+   "scene": "iceberg-pass",
+   "view": "dai-chi-huy"
+  },
+  {
+   "id": "t-15-0000",
+   "time": "00:00",
+   "day": 15,
+   "t": 1440,
+   "title": {
+    "vi": "Kiểm tra thiệt hại",
+    "en": "Damage inspection"
+   },
+   "desc": {
+    "vi": "Thuyền trưởng Smith và Andrews kiểm tra; Andrews ước tàu chỉ còn khoảng một đến hai giờ.",
+    "en": "Captain Smith and Thomas Andrews inspected; Andrews estimated about one to two hours remained."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "UK-INQ",
+    "US-INQ"
+   ],
+   "scene": "bridge-inspection",
+   "view": "dai-chi-huy"
+  },
+  {
+   "id": "t-15-0005",
+   "time": "00:05",
+   "day": 15,
+   "t": 1445,
+   "title": {
+    "vi": "Lệnh chuẩn bị xuồng",
+    "en": "Order to uncover the boats"
+   },
+   "desc": {
+    "vi": "Thuyền trưởng ra lệnh mở bạt xuồng và tập hợp hành khách.",
+    "en": "The captain ordered the boats uncovered and passengers mustered."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "UK-INQ",
+    "US-INQ"
+   ],
+   "scene": "boat-deck-prep",
+   "view": "boong-thuyen"
+  },
+  {
+   "id": "t-15-0015",
+   "time": "00:15",
+   "day": 15,
+   "t": 1455,
+   "title": {
+    "vi": "Phát tín hiệu cầu cứu",
+    "en": "Distress call sent"
+   },
+   "desc": {
+    "vi": "Phillips và Bride gửi CQD và sau đó thêm SOS, kèm vị trí tàu do sĩ quan tính.",
+    "en": "Phillips and Bride sent CQD, later also SOS, with the position calculated by the officers."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "UK-INQ",
+    "US-INQ"
+   ],
+   "scene": "marconi-morse",
+   "view": "phong-marconi"
+  },
+  {
+   "id": "t-15-0030",
+   "time": "00:30",
+   "day": 15,
+   "t": 1470,
+   "title": {
+    "vi": "Ban nhạc chơi nhạc",
+    "en": "The band plays"
+   },
+   "desc": {
+    "vi": "Ban nhạc chơi nhạc để trấn an; bài cụ thể và thời điểm kết thúc đều không được xác nhận chắc chắn, nên không khẳng định.",
+    "en": "The band played to calm passengers; the exact tunes and when they stopped are not firmly established."
+   },
+   "certainty": "disputed",
+   "sources": [
+    "US-INQ",
+    "ET"
+   ],
+   "scene": "boat-deck-music",
+   "view": "boong-thuyen"
+  },
+  {
+   "id": "t-15-0035",
+   "time": "00:35",
+   "day": 15,
+   "t": 1475,
+   "title": {
+    "vi": "Carpathia đổi hướng",
+    "en": "Carpathia turns toward Titanic"
+   },
+   "desc": {
+    "vi": "Carpathia nhận tín hiệu và quay mũi tới cứu, chạy hết tốc lực qua băng.",
+    "en": "Carpathia received the call and raced toward the position through ice."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "UK-INQ",
+    "US-INQ"
+   ],
+   "scene": "carpathia-steam",
+   "view": "carpathia"
+  },
+  {
+   "id": "t-15-0045",
+   "time": "00:45",
+   "day": 15,
+   "t": 1485,
+   "title": {
+    "vi": "Xuồng đầu tiên hạ và pháo hiệu",
+    "en": "First boat lowered and rockets"
+   },
+   "desc": {
+    "vi": "Xuồng số 7 hạ xuống (một số nguồn ghi 00:40); pháo hiệu bắn lên trời từ khoảng thời gian này.",
+    "en": "Lifeboat 7 was lowered (some sources say 00:40); distress rockets were fired from about this time."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "UK-INQ",
+    "US-INQ"
+   ],
+   "scene": "boat-lowered-rockets",
+   "view": "boong-thuyen"
+  },
+  {
+   "id": "t-15-0130",
+   "time": "01:30",
+   "day": 15,
+   "t": 1530,
+   "title": {
+    "vi": "Mũi nghiêng dần",
+    "en": "Bow settles"
+   },
+   "desc": {
+    "vi": "Mũi chìm sâu hơn, nước lên các boong thấp và hành lang; nhiều xuồng đã rời tàu.",
+    "en": "The bow sank lower and water rose through lower decks and corridors; many boats had left."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "UK-INQ",
+    "US-INQ"
+   ],
+   "scene": "corridor-flooding",
+   "view": "hanh-lang"
+  },
+  {
+   "id": "t-15-0205",
+   "time": "02:05",
+   "day": 15,
+   "t": 1565,
+   "title": {
+    "vi": "Xuồng cuối cùng; mũi chìm",
+    "en": "Last boats; bow submerges"
+   },
+   "desc": {
+    "vi": "Xuồng gấp D là xuồng cuối được hạ; mũi dưới nước, đuôi bắt đầu nhô cao.",
+    "en": "Collapsible D was the last boat lowered; the bow went under and the stern began to rise."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "UK-INQ",
+    "US-INQ"
+   ],
+   "scene": "lifeboat-view",
+   "view": "xuong-cuu-sinh"
+  },
+  {
+   "id": "t-15-0217",
+   "time": "02:17",
+   "day": 15,
+   "t": 1577,
+   "title": {
+    "vi": "Đèn điện tắt",
+    "en": "Lights fail"
+   },
+   "desc": {
+    "vi": "Điện tắt dần trong vài giây rồi hết hẳn; thời điểm khoảng 02:17-02:18.",
+    "en": "The lights dimmed then failed; the time is about 02:17-02:18."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "UK-INQ",
+    "US-INQ"
+   ],
+   "scene": "lights-out",
+   "view": "xuong-cuu-sinh"
+  },
+  {
+   "id": "t-15-0218",
+   "time": "02:18",
+   "day": 15,
+   "t": 1578,
+   "title": {
+    "vi": "Thân tàu gãy",
+    "en": "Hull breaks"
+   },
+   "desc": {
+    "vi": "Nhiều nhân chứng thấy tàu gãy; chính xác thời điểm và cách gãy vẫn là chủ đề tranh cãi. Phát hiện xác tàu năm 1985 xác nhận tàu gãy làm đôi.",
+    "en": "Many witnesses saw the ship break; exact timing and manner remain debated. The 1985 wreck discovery confirmed it split in two."
+   },
+   "certainty": "disputed",
+   "sources": [
+    "US-INQ",
+    "UK-INQ",
+    "NOAA"
+   ],
+   "scene": "hull-break-distant",
+   "view": "xuong-cuu-sinh"
+  },
+  {
+   "id": "t-15-0220",
+   "time": "02:20",
+   "day": 15,
+   "t": 1580,
+   "title": {
+    "vi": "Titanic chìm",
+    "en": "Titanic sinks"
+   },
+   "desc": {
+    "vi": "Titanic chìm hoàn toàn khoảng 02:20; trên mặt nước sau đó rất yên lặng. Chế độ này xử lý bằng âm thanh xa, không hiện người.",
+    "en": "Titanic sank completely at about 02:20; the sea fell silent. The scene uses distant sound only, no people shown."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "UK-INQ",
+    "US-INQ"
+   ],
+   "scene": "sea-silence",
+   "view": "xuong-cuu-sinh",
+   "soft": true
+  },
+  {
+   "id": "t-15-0400",
+   "time": "04:00",
+   "day": 15,
+   "t": 1680,
+   "title": {
+    "vi": "Carpathia tới nơi",
+    "en": "Carpathia arrives"
+   },
+   "desc": {
+    "vi": "Carpathia tới khoảng 04:00 khi trời bắt đầu sáng và đón những xuồng đầu tiên.",
+    "en": "Carpathia arrived about 04:00 near dawn and began taking in the first boats."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "UK-INQ",
+    "US-INQ"
+   ],
+   "scene": "dawn-rescue",
+   "view": "carpathia"
+  },
+  {
+   "id": "t-15-0830",
+   "time": "08:30",
+   "day": 15,
+   "t": 1950,
+   "title": {
+    "vi": "Hoàn tất cứu hộ",
+    "en": "Rescue complete"
+   },
+   "desc": {
+    "vi": "Những người cuối cùng được đưa lên Carpathia; có 705 người sống sót.",
+    "en": "The last people were taken aboard Carpathia; 705 people survived."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "UK-INQ",
+    "US-INQ"
+   ],
+   "scene": "carpathia-deck",
+   "view": "carpathia"
+  }
+ ]
+}

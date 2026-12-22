@@ -10,6 +10,11 @@
 .world.vt { grid-column: 1 / -1; min-height: 300px; }
 .world.vt img { object-position: 30% 50%; }
 .world.vt h3 { font-size: 1.6rem; }
+/* Khám Phá Titanic: thẻ rộng đứng ngay sau Khám Phá Vũ Trụ trên điện thoại; trên máy tính để hàng riêng ở dưới */
+.world.tt { grid-column: 1 / -1; min-height: 260px; }
+.world.tt img { object-position: 50% 46%; }
+.world.tt::after { background: linear-gradient(180deg, rgba(6, 8, 18, 0) 34%, rgba(6, 8, 18, .88) 100%); }
+.world.tt h3 { font-size: 1.5rem; }
 /* chữ lớn (fs3-4): xếp 1 cột thay vì ép chữ vào thẻ hẹp */
 html[data-ng-fs="3"] .worlds, html[data-ng-fs="4"] .worlds { grid-template-columns: minmax(0, 1fr); }
 html[data-ng-fs="3"] .world, html[data-ng-fs="4"] .world { min-height: 330px; }
@@ -18,6 +23,10 @@ html[data-ng-fs="3"] .world.vt, html[data-ng-fs="4"] .world.vt { min-height: 380
   .worlds { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(2, 270px); gap: 16px; }
   .world { grid-column: span 3; min-height: 0; padding: 18px; }
   .world.vt { grid-column: span 6; grid-row: span 2; padding: 26px; }
+  .worlds { grid-auto-rows: 300px; }
+  .world.tt { grid-column: 1 / -1; order: 9; padding: 26px; }
+  .world.tt h3 { font-size: 2rem; }
+  .world.tt p { max-width: 52ch; font-size: 1.0625rem; }
   .world.vt h3 { font-size: 2.1rem; }
   .world.vt p { font-size: 1.0625rem; max-width: 36ch; }
 }

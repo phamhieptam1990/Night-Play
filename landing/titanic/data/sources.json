@@ -1,0 +1,160 @@
+{
+ "sources": [
+  {
+   "code": "US-INQ",
+   "name": {
+    "vi": "Biên bản điều tra Thượng viện Mỹ 1912",
+    "en": "US Senate inquiry 1912"
+   },
+   "url": "https://www.titanicinquiry.org/USInq/USReport/AmInqRep01.php",
+   "license": {
+    "vi": "Phạm vi công cộng",
+    "en": "Public domain"
+   },
+   "verified": "xác minh qua tìm kiếm (máy chủ chặn truy cập tự động)"
+  },
+  {
+   "code": "UK-INQ",
+   "name": {
+    "vi": "Biên bản điều tra Anh (Wreck Commissioner) 1912",
+    "en": "British Wreck Commissioner inquiry 1912"
+   },
+   "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepRec.php",
+   "license": {
+    "vi": "Phạm vi công cộng",
+    "en": "Public domain"
+   },
+   "verified": "xác minh qua tìm kiếm (máy chủ chặn truy cập tự động)"
+  },
+  {
+   "code": "COMMONS",
+   "name": {
+    "vi": "Wikimedia Commons: RMS Titanic",
+    "en": "Wikimedia Commons: RMS Titanic"
+   },
+   "url": "https://commons.wikimedia.org/wiki/Category:RMS_Titanic",
+   "license": {
+    "vi": "Từng tệp có giấy phép riêng (nhiều ảnh/bản vẽ 1911-1912 là phạm vi công cộng)",
+    "en": "Per file (many 1911-1912 images/plans are public domain)"
+   },
+   "verified": "đã xác minh (HTTP 200)"
+  },
+  {
+   "code": "LOC",
+   "name": {
+    "vi": "Library of Congress",
+    "en": "Library of Congress"
+   },
+   "url": "https://www.loc.gov/",
+   "license": {
+    "vi": "Tuỳ bộ sưu tập; nhiều ảnh lịch sử không có hạn chế bản quyền đã biết",
+    "en": "Per collection"
+   },
+   "verified": "trang chủ đã xác minh; chưa chọn từng tệp"
+  },
+  {
+   "code": "NOAA",
+   "name": {
+    "vi": "NOAA Ocean Exploration",
+    "en": "NOAA Ocean Exploration"
+   },
+   "url": "https://oceanexplorer.noaa.gov/",
+   "license": {
+    "vi": "Phạm vi công cộng (chính phủ Mỹ) trừ khi trang ghi khác",
+    "en": "US government public domain unless stated"
+   },
+   "verified": "đã xác minh (HTTP 200); chưa chọn từng ảnh xác tàu"
+  },
+  {
+   "code": "SMITH",
+   "name": {
+    "vi": "Smithsonian Open Access",
+    "en": "Smithsonian Open Access"
+   },
+   "url": "https://www.si.edu/openaccess",
+   "license": {
+    "vi": "CC0",
+    "en": "CC0"
+   },
+   "verified": "chưa xác minh (máy chủ chặn truy cập tự động)"
+  },
+  {
+   "code": "POLYHAVEN",
+   "name": {
+    "vi": "Poly Haven",
+    "en": "Poly Haven"
+   },
+   "url": "https://polyhaven.com/",
+   "license": {
+    "vi": "CC0",
+    "en": "CC0"
+   },
+   "verified": "đã xác minh (HTTP 200)"
+  },
+  {
+   "code": "AMBIENTCG",
+   "name": {
+    "vi": "ambientCG",
+    "en": "ambientCG"
+   },
+   "url": "https://ambientcg.com/",
+   "license": {
+    "vi": "CC0",
+    "en": "CC0"
+   },
+   "verified": "đã xác minh (HTTP 200)"
+  },
+  {
+   "code": "ET",
+   "name": {
+    "vi": "Encyclopedia Titanica (chỉ đối chiếu)",
+    "en": "Encyclopedia Titanica (cross-check only)"
+   },
+   "url": "https://www.encyclopedia-titanica.org/",
+   "license": {
+    "vi": "Có bản quyền, không chép nội dung",
+    "en": "Copyrighted; no text copied"
+   },
+   "verified": "chưa xác minh (máy chủ chặn truy cập tự động)"
+  },
+  {
+   "code": "WIKI",
+   "name": {
+    "vi": "Wikipedia (chỉ đối chiếu)",
+    "en": "Wikipedia (cross-check only)"
+   },
+   "url": "https://en.wikipedia.org/wiki/Titanic",
+   "license": {
+    "vi": "CC BY-SA, không chép nguyên văn",
+    "en": "CC BY-SA, no verbatim copying"
+   },
+   "verified": "đã xác minh qua kết quả tìm kiếm"
+  },
+  {
+   "code": "UNESCO",
+   "name": {
+    "vi": "UNESCO: Công ước 2001 về bảo vệ di sản văn hoá dưới nước",
+    "en": "UNESCO 2001 Convention on the Protection of the Underwater Cultural Heritage"
+   },
+   "url": "https://www.unesco.org/en/underwater-heritage",
+   "license": {
+    "vi": "Văn bản công khai, chỉ đối chiếu",
+    "en": "Public text, cross-check only"
+   },
+   "verified": "chưa xác minh (chỉ đối chiếu nội dung)"
+  },
+  {
+   "code": "IJSEM2010",
+   "name": {
+    "vi": "Sánchez-Porro, Kaur, Mann, Ventosa (2010): Halomonas titanicae sp. nov., Int. J. Syst. Evol. Microbiol. 60",
+    "en": "Sanchez-Porro, Kaur, Mann, Ventosa (2010): Halomonas titanicae sp. nov., Int. J. Syst. Evol. Microbiol. 60"
+   },
+   "url": "https://www.microbiologyresearch.org/content/journal/ijsem",
+   "license": {
+    "vi": "Bài báo khoa học, chỉ trích dẫn dữ kiện",
+    "en": "Journal paper, facts cited only"
+   },
+   "verified": "chưa xác minh trực tiếp (chặn truy cập); đối chiếu qua tìm kiếm"
+  }
+ ]
+}

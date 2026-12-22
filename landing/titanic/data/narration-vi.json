@@ -1,0 +1,465 @@
+{
+ "_note": "Tường thuật tiếng Việt. Số viết thành chữ để giọng đọc đọc đúng. Sinh bởi scripts/titanic/build-narration.js từ narration-src.js; đừng sửa tay.",
+ "lang": "vi",
+ "items": [
+  {
+   "id": "zone-grand-staircase",
+   "text": "Cầu thang lớn: gỗ sồi dưới mái vòm kính, với chiếc đồng hồ trên tường. Ngày nay ở xác tàu chỉ còn khoảng trống nơi nó từng đứng.",
+   "file": "audio/vi/zone-grand-staircase.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "zone-reception",
+   "text": "Sảnh tiếp khách hạng nhất, ngay trước phòng ăn. Theo ước tính, đây là nơi hành khách nghe nhạc trước bữa tối.",
+   "file": "audio/vi/zone-reception.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "zone-dining-saloon",
+   "text": "Phòng ăn hạng nhất, phòng rộng nhất trên tàu. Theo ước tính, khoảng năm trăm năm mươi người có thể ngồi ăn cùng lúc.",
+   "file": "audio/vi/zone-dining-saloon.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "zone-smoking-room",
+   "text": "Phòng hút thuốc hạng nhất trên boong A, nội thất gỗ tối màu, dành cho nam khách.",
+   "file": "audio/vi/zone-smoking-room.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "zone-cabin-b52",
+   "text": "Suite B52, có phòng khách riêng. Theo ghi chép, đây là suite của ông J. Bruce Ismay.",
+   "file": "audio/vi/zone-cabin-b52.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "zone-boat-deck-bridge",
+   "text": "Đài chỉ huy và boong thuyền. Từ đây thuyền trưởng Smith và sĩ quan trực điều khiển con tàu, với bánh lái và điện báo máy.",
+   "file": "audio/vi/zone-boat-deck-bridge.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "zone-a-la-carte",
+   "text": "Nhà hàng à la carte trên boong B do ông Gatti điều hành. Thực khách phải trả thêm tiền.",
+   "file": "audio/vi/zone-a-la-carte.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "zone-cafe-parisien",
+   "text": "Café Parisien trên boong B, một quán cà phê kiểu Pháp nhìn ra lối dạo.",
+   "file": "audio/vi/zone-cafe-parisien.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "zone-verandah",
+   "text": "Quán hiên có giàn cây leo, nơi khách hạng nhất nghỉ ngơi. Vị trí chính xác trên boong còn cần đối chiếu thêm.",
+   "file": "audio/vi/zone-verandah.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "zone-reading-writing-room",
+   "text": "Phòng đọc và viết trên boong A, yên tĩnh, có bàn viết dành cho phụ nữ hạng nhất.",
+   "file": "audio/vi/zone-reading-writing-room.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "zone-gym",
+   "text": "Phòng tập trên boong thuyền, với máy đạp xe, máy chèo và cả ngựa cơ khí.",
+   "file": "audio/vi/zone-gym.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "zone-swimming-bath",
+   "text": "Bể bơi nước mặn nóng trên boong F, một tiện nghi hiếm có vào thời đó.",
+   "file": "audio/vi/zone-swimming-bath.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "zone-turkish-bath",
+   "text": "Phòng tắm hơi Thổ Nhĩ Kỳ trên boong F, trang trí kiểu Ả Rập, có cả phòng làm mát.",
+   "file": "audio/vi/zone-turkish-bath.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "zone-cabin-first",
+   "text": "Cabin hạng nhất trên các boong A đến E. Nhiều phòng có phòng tắm riêng.",
+   "file": "audio/vi/zone-cabin-first.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "zone-promenade-a",
+   "text": "Lối dạo ngoài trời của hành khách hạng nhất trên boong A. Bạn nghe được gió và tiếng sóng.",
+   "file": "audio/vi/zone-promenade-a.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "zone-dining-2",
+   "text": "Phòng ăn hạng nhì trên boong D, với những chiếc bàn dài và ghế xoay.",
+   "file": "audio/vi/zone-dining-2.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "zone-library-2",
+   "text": "Thư viện hạng nhì trên boong C, sáng sủa, có tủ sách và bàn đọc.",
+   "file": "audio/vi/zone-library-2.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "zone-smoking-2",
+   "text": "Phòng hút thuốc hạng nhì trên boong B, dành cho nam khách. Vị trí này là theo ước tính.",
+   "file": "audio/vi/zone-smoking-2.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "zone-stair-2",
+   "text": "Cầu thang hạng nhì nối các boong hạng nhì, và có thêm một thang máy.",
+   "file": "audio/vi/zone-stair-2.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "zone-cabin-2",
+   "text": "Cabin hạng nhì, hai đến bốn giường, trên các boong D, E và F.",
+   "file": "audio/vi/zone-cabin-2.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "zone-general-3",
+   "text": "Phòng chung hạng ba, nơi mọi người chơi đàn và trò chuyện. Vị trí trên boong là theo ước tính.",
+   "file": "audio/vi/zone-general-3.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "zone-dining-3",
+   "text": "Phòng ăn hạng ba trên boong F, với những chiếc bàn dài.",
+   "file": "audio/vi/zone-dining-3.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "zone-cabin-3",
+   "text": "Cabin hạng ba, hai đến mười giường, trên các boong E, F và G, phần lớn ở mũi và đuôi tàu.",
+   "file": "audio/vi/zone-cabin-3.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "zone-gates-3",
+   "text": "Giữa khu hạng ba và các khu khác có cửa và rào ngăn. Việc chúng có bị khoá lúc tàu chìm hay không vẫn còn tranh luận.",
+   "file": "audio/vi/zone-gates-3.mp3",
+   "cert": "disputed"
+  },
+  {
+   "id": "zone-marconi",
+   "text": "Phòng vô tuyến Marconi của Jack Phillips và Harold Bride. Từ khoảng không giờ mười lăm phút, họ gửi tín hiệu CQD, rồi thêm SOS.",
+   "file": "audio/vi/zone-marconi.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "zone-captain",
+   "text": "Buồng của thuyền trưởng Edward Smith, kề đài chỉ huy trên boong thuyền.",
+   "file": "audio/vi/zone-captain.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "zone-crows-nest",
+   "text": "Tổ chim trên cột buồm trước. Khoảng hai mươi ba giờ ba mươi chín phút, hai quan sát viên Fleet và Lee thấy tảng băng, rung chuông ba tiếng và báo đài chỉ huy.",
+   "file": "audio/vi/zone-crows-nest.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "zone-forecastle",
+   "text": "Boong mũi, với tời neo và cần cẩu. Đây là chỗ gần tảng băng nhất lúc va chạm.",
+   "file": "audio/vi/zone-forecastle.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "zone-boiler",
+   "text": "Buồng nồi hơi: hai mươi chín nồi hơi trong sáu buồng, một trăm năm mươi chín lò đốt. Thợ đốt than làm việc theo ca. Có báo cáo cháy hầm than trước chuyến đi, nhưng chi tiết còn tranh luận.",
+   "file": "audio/vi/zone-boiler.mp3",
+   "cert": "disputed"
+  },
+  {
+   "id": "zone-engine",
+   "text": "Khoang máy: hai động cơ pittông ba lần giãn nở cho chân vịt ngoài, và một tuabin áp thấp cho chân vịt giữa.",
+   "file": "audio/vi/zone-engine.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "zone-galley",
+   "text": "Nhà bếp chính trên boong D, phục vụ nhiều phòng ăn, với nhiều đầu bếp và phụ bếp.",
+   "file": "audio/vi/zone-galley.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "zone-cargo",
+   "text": "Hầm hàng ở mũi và đuôi tàu, chứa hành lý và hàng hoá.",
+   "file": "audio/vi/zone-cargo.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "zone-mail",
+   "text": "Phòng phân loại thư trên boong G. Khi nước dâng, thư và bưu kiện được chuyển lên cao.",
+   "file": "audio/vi/zone-mail.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "zone-watertight",
+   "text": "Khoang kín nước: con tàu có mười sáu khoang, và cửa kín được đóng từ đài chỉ huy ngay sau va chạm.",
+   "file": "audio/vi/zone-watertight.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "zone-boat-deck",
+   "text": "Boong thuyền, boong cao nhất. Tàu mang hai mươi xuồng cứu sinh, mười sáu xuồng gỗ và bốn xuồng gấp, đủ chỗ cho khoảng một nghìn một trăm bảy mươi tám người, ít hơn số người có mặt trên tàu. Xuồng số lẻ ở mạn phải, số chẵn ở mạn trái.",
+   "file": "audio/vi/zone-boat-deck.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "zone-funnels",
+   "text": "Bốn ống khói cao. Ống thứ tư chủ yếu để thông gió cho nhà bếp và phòng hút thuốc, không nối với nồi hơi.",
+   "file": "audio/vi/zone-funnels.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "zone-poop-deck",
+   "text": "Boong đuôi, boong cao nhất ở phía đuôi. Theo ước tính, nhiều người đã tụ tập ở đây khi đuôi tàu nhô cao lúc tàu chìm.",
+   "file": "audio/vi/zone-poop-deck.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "zone-propellers",
+   "text": "Ba chân vịt: hai chân vịt ngoài ba cánh và một chân vịt giữa bốn cánh, cùng bánh lái lớn ở đuôi. Dưới nước không đi bộ được, nên cảnh này dựng như trong ụ tàu ở Belfast để bạn nhìn được chúng.",
+   "file": "audio/vi/zone-propellers.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "zone-well-deck",
+   "text": "Boong giếng ngoài trời của hạng ba ở phía đuôi, với cần cẩu nâng hàng xuống các hầm. Vị trí chính xác là theo ước tính.",
+   "file": "audio/vi/zone-well-deck.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "zone-promenade-b",
+   "text": "Lối dạo trên boong B, phía sau là các phòng hạng nhất. Phần đuôi thuộc hạng nhì. Chi tiết trang trí và vị trí là theo ước tính.",
+   "file": "audio/vi/zone-promenade-b.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "zone-gangway",
+   "text": "Cầu lên tàu ở cảng Southampton, nơi con tàu rời bến ngày mười tháng Tư năm một nghìn chín trăm mười hai. Vị trí chính xác của các cửa mạn là theo ước tính.",
+   "file": "audio/vi/zone-gangway.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "zone-first-lounge",
+   "text": "Phòng khách hạng nhất kiểu Pháp thế kỷ mười bảy, nơi hành khách trò chuyện và nghe nhạc.",
+   "file": "audio/vi/zone-first-lounge.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "zone-squash",
+   "text": "Sân squash trên boong G, có người hướng dẫn. Sân cao hai tầng và có ban công cho người xem; kích thước trong cảnh là theo ước tính.",
+   "file": "audio/vi/zone-squash.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "zone-dynamo-room",
+   "text": "Phòng phát điện với bốn máy phát chạy hơi nước, cấp điện cho đèn và thiết bị. Điện được duy trì đến khoảng hai giờ mười tám phút sáng.",
+   "file": "audio/vi/zone-dynamo-room.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "night-t-14-2140",
+   "text": "Hai mươi mốt giờ bốn mươi. Tàu Mesaba báo có băng phía trước. Việc bức điện này có tới đài chỉ huy hay không vẫn còn được tranh luận.",
+   "file": "audio/vi/night-t-14-2140.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "night-t-14-2339",
+   "text": "Khoảng hai mươi ba giờ ba mươi chín. Quan sát viên Fleet và Lee thấy tảng băng phía trước, rung chuông ba tiếng và báo đài chỉ huy. Giờ này là ước tính theo lời khai.",
+   "file": "audio/vi/night-t-14-2339.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "night-t-14-2340",
+   "text": "Khoảng hai mươi ba giờ bốn mươi. Tàu va vào tảng băng ở mạn phải. Nước bắt đầu tràn vào các khoang phía mũi qua những vết thủng hẹp.",
+   "file": "audio/vi/night-t-14-2340.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "night-t-15-0000",
+   "text": "Gần nửa đêm. Thuyền trưởng Smith và ông Andrews kiểm tra thiệt hại. Ông Andrews ước tính con tàu chỉ còn khoảng một đến hai giờ.",
+   "file": "audio/vi/night-t-15-0000.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "night-t-15-0005",
+   "text": "Không giờ năm phút. Thuyền trưởng ra lệnh mở bạt xuồng cứu sinh và tập hợp hành khách.",
+   "file": "audio/vi/night-t-15-0005.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "night-t-15-0015",
+   "text": "Khoảng không giờ mười lăm. Phillips và Bride gửi tín hiệu CQD, sau đó thêm SOS, kèm vị trí tàu do sĩ quan tính.",
+   "file": "audio/vi/night-t-15-0015.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "night-t-15-0030",
+   "text": "Khoảng không giờ ba mươi. Ban nhạc chơi nhạc để trấn an mọi người. Bài cụ thể và lúc họ dừng không được xác nhận chắc chắn, nên chúng ta không khẳng định.",
+   "file": "audio/vi/night-t-15-0030.mp3",
+   "cert": "disputed"
+  },
+  {
+   "id": "night-t-15-0035",
+   "text": "Khoảng không giờ ba mươi lăm. Tàu Carpathia nhận được tín hiệu, quay mũi tới cứu và chạy hết tốc lực qua vùng băng.",
+   "file": "audio/vi/night-t-15-0035.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "night-t-15-0045",
+   "text": "Khoảng không giờ bốn mươi lăm. Xuồng số bảy được hạ xuống, và pháo hiệu bắt đầu được bắn lên trời. Một số nguồn ghi giờ hạ xuồng sớm hơn năm phút.",
+   "file": "audio/vi/night-t-15-0045.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "night-t-15-0130",
+   "text": "Khoảng một giờ ba mươi. Mũi tàu chìm sâu hơn, nước lên các boong thấp và hành lang. Nhiều xuồng đã rời tàu.",
+   "file": "audio/vi/night-t-15-0130.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "night-t-15-0205",
+   "text": "Khoảng hai giờ năm phút. Xuồng gấp D là xuồng cuối cùng được hạ. Mũi đã chìm dưới nước, đuôi bắt đầu nhô cao.",
+   "file": "audio/vi/night-t-15-0205.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "night-t-15-0217",
+   "text": "Khoảng hai giờ mười bảy. Đèn điện tắt dần trong vài giây rồi tắt hẳn. Thời điểm là khoảng từ hai giờ mười bảy đến mười tám.",
+   "file": "audio/vi/night-t-15-0217.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "night-t-15-0218",
+   "text": "Khoảng hai giờ mười tám. Nhiều nhân chứng thấy tàu gãy. Thời điểm và cách gãy vẫn còn tranh cãi; việc phát hiện xác tàu năm một nghìn chín trăm tám mươi lăm cho thấy thân tàu đã gãy làm đôi.",
+   "file": "audio/vi/night-t-15-0218.mp3",
+   "cert": "disputed"
+  },
+  {
+   "id": "night-t-15-0220",
+   "text": "Khoảng hai giờ hai mươi sáng, Titanic chìm hẳn. Sau đó, mặt nước rất yên lặng. Xin dành một khoảnh khắc để tưởng nhớ hơn một nghìn năm trăm người đã mất trong đêm ấy.",
+   "file": "audio/vi/night-t-15-0220.mp3",
+   "soft": true,
+   "cert": "estimate"
+  },
+  {
+   "id": "night-t-15-0400",
+   "text": "Khoảng bốn giờ sáng, trời bắt đầu sáng. Tàu Carpathia tới nơi và đón những xuồng đầu tiên.",
+   "file": "audio/vi/night-t-15-0400.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "night-t-15-0830",
+   "text": "Tám giờ ba mươi. Những người cuối cùng được đưa lên tàu Carpathia. Có bảy trăm lẻ năm người sống sót.",
+   "file": "audio/vi/night-t-15-0830.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "voyage-belfast",
+   "text": "Tàu hạ thuỷ tại xưởng Harland & Wolff, rồi được hoàn thiện đến đầu năm một nghìn chín trăm mười hai.",
+   "file": "audio/vi/voyage-belfast.mp3",
+   "nocap": true
+  },
+  {
+   "id": "voyage-southampton",
+   "text": "Khoảng giữa trưa, Titanic rời bến cho chuyến đi đầu tiên.",
+   "file": "audio/vi/voyage-southampton.mp3",
+   "nocap": true
+  },
+  {
+   "id": "voyage-cherbourg",
+   "text": "Tàu neo ngoài khơi; hành khách lên tàu bằng tàu nhỏ.",
+   "file": "audio/vi/voyage-cherbourg.mp3",
+   "nocap": true
+  },
+  {
+   "id": "voyage-queenstown",
+   "text": "Điểm dừng cuối cùng, trước khi tàu vượt Đại Tây Dương.",
+   "file": "audio/vi/voyage-queenstown.mp3",
+   "nocap": true
+  },
+  {
+   "id": "voyage-route",
+   "text": "Southampton, Cherbourg, Queenstown, rồi hướng tới New York. Điểm va chạm là vị trí ước tính.",
+   "file": "audio/vi/voyage-route.mp3",
+   "nocap": true
+  },
+  {
+   "id": "voyage-atlantic",
+   "text": "Nhiều tàu khác báo có băng phía trước, như tàu Mesaba. Tốc độ lúc va chạm ước tính khoảng hai mươi hai hải lý một giờ.",
+   "file": "audio/vi/voyage-atlantic.mp3",
+   "nocap": true
+  },
+  {
+   "id": "voyage-iceberg",
+   "text": "Đêm không trăng, biển phẳng. Quan sát viên thấy tảng băng. Chiều cao ước tính mười lăm đến ba mươi mét, theo lời khai.",
+   "file": "audio/vi/voyage-iceberg.mp3",
+   "nocap": true
+  },
+  {
+   "id": "wreck-site",
+   "text": "Xác tàu được đoàn của Robert Ballard phát hiện ngày một tháng chín năm một nghìn chín trăm tám mươi lăm. Hai nửa con tàu nằm cách nhau khoảng sáu trăm mét.",
+   "file": "audio/vi/wreck-site.mp3"
+  },
+  {
+   "id": "wreck-dive-start",
+   "text": "Chúng ta bắt đầu lặn xuống. Càng xuống sâu, ánh sáng mặt trời càng tắt dần.",
+   "file": "audio/vi/wreck-dive-start.mp3"
+  },
+  {
+   "id": "wreck-dive-1000",
+   "text": "Ở khoảng một nghìn mét, ánh sáng mặt trời đã tắt hẳn. Phía dưới chỉ còn bóng tối và đèn của robot.",
+   "file": "audio/vi/wreck-dive-1000.mp3"
+  },
+  {
+   "id": "wreck-dive-3800",
+   "text": "Đáy biển ở độ sâu khoảng ba nghìn tám trăm mét, áp suất khoảng ba trăm tám mươi bar. Phía trước là xác tàu, một nơi tưởng niệm; xin xem với sự tôn trọng.",
+   "file": "audio/vi/wreck-dive-3800.mp3"
+  },
+  {
+   "id": "wreck-card-depth",
+   "text": "Ở độ sâu khoảng ba nghìn tám trăm mét, áp suất gấp hơn ba trăm bảy mươi lần trên mặt biển, nên chỉ robot hoặc tàu lặn chuyên dụng mới xuống được.",
+   "file": "audio/vi/wreck-card-depth.mp3"
+  },
+  {
+   "id": "wreck-card-life",
+   "text": "Thân tàu đã thành một rạn nhân tạo giữa vùng đáy bùn: các chuyến khảo sát ghi nhận san hô, hải quỳ, hải sâm, sao biển và cá sống đáy.",
+   "file": "audio/vi/wreck-card-life.mp3"
+  },
+  {
+   "id": "wreck-card-rusticles",
+   "text": "Những khối nhũ màu nâu cam treo từ thân tàu là rusticle, lớp gỉ sắt xốp do vi sinh vật tạo ra. Chúng rất dễ vỡ khi chạm vào.",
+   "file": "audio/vi/wreck-card-rusticles.mp3"
+  },
+  {
+   "id": "wreck-card-halomonas",
+   "text": "Năm hai nghìn không trăm mười, các nhà khoa học mô tả loài vi khuẩn Halomonas titanicae, phân lập từ mẫu rusticle thu năm một nghìn chín trăm chín mươi mốt. Loài này góp phần làm sắt bị ăn mòn nhanh hơn.",
+   "file": "audio/vi/wreck-card-halomonas.mp3"
+  },
+  {
+   "id": "wreck-card-lifespan",
+   "text": "Sắt đang bị ăn mòn liên tục, và nhiều cấu trúc đã sập dần qua các chuyến khảo sát. Các ước tính về thời gian còn lại khác nhau giữa các nghiên cứu.",
+   "file": "audio/vi/wreck-card-lifespan.mp3"
+  },
+  {
+   "id": "wreck-card-protection",
+   "text": "Xác tàu được coi là di tích tưởng niệm, được bảo vệ bởi luật của Mỹ, một hiệp định quốc tế giữa Anh, Pháp, Canada và Mỹ, và Công ước UNESCO hai nghìn không trăm linh một.",
+   "file": "audio/vi/wreck-card-protection.mp3"
+  },
+  {
+   "id": "wreck-card-honor",
+   "text": "Hơn một nghìn năm trăm người đã mất trong đêm mười bốn rạng mười lăm tháng tư năm một nghìn chín trăm mười hai. Cảnh này không dựng hình ảnh người hay hài cốt. Xin xem với sự tôn trọng.",
+   "file": "audio/vi/wreck-card-honor.mp3",
+   "soft": true
+  }
+ ]
+}

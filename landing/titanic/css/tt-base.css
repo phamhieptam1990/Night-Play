@@ -1,0 +1,24 @@
+/* Nền trang, canvas, lớp UI nổi, nút chung. Mobile: 1 màn hình không cuộn. */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; touch-action: manipulation; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #05070f; color: var(--label); overscroll-behavior: none; font-family: var(--font); }
+#tt-stage { position: fixed; inset: 0; height: 100vh; height: 100dvh; background: #05070f; }
+#tt-canvas { display: block; width: 100%; height: 100%; touch-action: none; outline: none; cursor: grab; }
+#tt-canvas:active { cursor: grabbing; }
+.tt-ui { position: fixed; inset: 0; z-index: 20; pointer-events: none; font-family: var(--font); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; color: var(--label); }
+.tt-ui > * { pointer-events: auto; }
+:where(.tt-ui, .tt-scrim) button { font: inherit; color: inherit; touch-action: manipulation; }
+.tt-ui button:focus-visible, .tt-scrim button:focus-visible, .tt-scrim svg [tabindex]:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: 2px; }
+.tt-ui button:active, .tt-scrim button:active { opacity: .7; }
+.tt-vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tt-ic { display: inline-flex; flex: none; }
+.tt-ic svg { width: 1.3rem; height: 1.3rem; }
+.tt-glass { background: var(--material); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border: .5px solid var(--separator); }
+/* nhãn cảnh (navigation title) ở đỉnh, chỉ đọc */
+.tt-navt { position: absolute; top: max(14px, env(safe-area-inset-top)); left: 0; right: 0; display: flex; justify-content: center; pointer-events: none; }
+.tt-navt span { padding: 8px 16px; border-radius: 22px; font-size: .88rem; font-weight: 600; line-height: 1.2; text-align: center; text-wrap: balance; max-width: calc(100% - 32px); }
+.tt-nogl { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: #eef1fb; font-size: 1rem; line-height: 1.5; }
+/* thanh tiến độ nạp mô hình: mảnh mỏng sát mép trên, không che view */
+.tt-load { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: transparent; pointer-events: none; transition: opacity .5s; }
+.tt-load i { display: block; height: 100%; background: var(--tint-ink); transform: scaleX(0); transform-origin: 0 50%; transition: transform .25s; }
+.tt-load-done { opacity: 0; }

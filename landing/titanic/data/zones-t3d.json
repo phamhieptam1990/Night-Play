@@ -1,0 +1,155 @@
+{
+ "zones": [
+  {
+   "id": "boat-deck",
+   "name": {
+    "vi": "Boong thuyền và xuồng cứu sinh",
+    "en": "Boat Deck and Lifeboats"
+   },
+   "entry": {
+    "x": 20,
+    "y": 19.5,
+    "z": 12
+   },
+   "places": [
+    "boong-thuyen"
+   ]
+  },
+  {
+   "id": "funnels",
+   "name": {
+    "vi": "Chân bốn ống khói",
+    "en": "Beneath the Four Funnels"
+   },
+   "entry": {
+    "x": 26.8,
+    "y": 30,
+    "z": 8
+   },
+   "places": [
+    "ong-khoi"
+   ]
+  },
+  {
+   "id": "poop-deck",
+   "name": {
+    "vi": "Boong đuôi (poop deck)",
+    "en": "Poop Deck"
+   },
+   "entry": {
+    "x": -122,
+    "y": 13.8,
+    "z": 6
+   },
+   "places": [
+    "boong-duoi"
+   ]
+  },
+  {
+   "id": "propellers",
+   "name": {
+    "vi": "Chân vịt và bánh lái (ụ tàu Belfast)",
+    "en": "Propellers and Rudder (Belfast dry dock)"
+   },
+   "entry": {
+    "x": -125,
+    "y": 2,
+    "z": 0
+   },
+   "places": [
+    "chan-vit"
+   ]
+  },
+  {
+   "id": "well-deck",
+   "name": {
+    "vi": "Boong giếng hạng ba và cần cẩu hàng",
+    "en": "Third-class Well Deck and Cargo Cranes"
+   },
+   "entry": {
+    "x": -92,
+    "y": 10.4,
+    "z": 8
+   },
+   "places": [
+    "boong-hang-ba",
+    "cau-nhac-hang"
+   ]
+  },
+  {
+   "id": "promenade-b",
+   "name": {
+    "vi": "Boong dạo (boong B)",
+    "en": "B Deck Promenade"
+   },
+   "entry": {
+    "x": 4,
+    "y": 13.4,
+    "z": 12
+   },
+   "places": [
+    "boong-dao-b"
+   ]
+  },
+  {
+   "id": "gangway",
+   "name": {
+    "vi": "Cầu lên tàu ở Southampton",
+    "en": "Southampton Gangway"
+   },
+   "entry": {
+    "x": 36,
+    "y": 9,
+    "z": -14
+   },
+   "places": [
+    "cau-tau"
+   ]
+  },
+  {
+   "id": "first-lounge",
+   "name": {
+    "vi": "Phòng khách hạng nhất",
+    "en": "First-class Lounge"
+   },
+   "entry": {
+    "x": 4,
+    "y": 16.4,
+    "z": 11
+   },
+   "places": [
+    "phong-khach-hang-nhat"
+   ]
+  },
+  {
+   "id": "squash",
+   "name": {
+    "vi": "Sân squash",
+    "en": "Squash Court"
+   },
+   "entry": {
+    "x": 15,
+    "y": 3.6,
+    "z": 9
+   },
+   "places": [
+    "san-squash"
+   ]
+  },
+  {
+   "id": "dynamo-room",
+   "name": {
+    "vi": "Phòng phát điện",
+    "en": "Electric Generating Room"
+   },
+   "entry": {
+    "x": 14,
+    "y": 2,
+    "z": 10
+   },
+   "places": [
+    "phong-may-phat-dien"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+Thư viện bên thứ ba (MIT, three.js r170) — chép nguyên từ three@0.170.0/examples/jsm: loaders/GLTFLoader.js, utils/BufferGeometryUtils.js, libs/meshopt_decoder.module.js (MeshoptDecoder, MIT, Arseny Kapoulkine).

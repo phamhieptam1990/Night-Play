@@ -1,0 +1,26 @@
+/* Bản đồ tàu cắt dọc 2D (SVG) + thẻ tên địa điểm. Màu chỉ dùng biến; điểm = vòng tint, chạm >=44px (vùng trong suốt lớn). */
+.tt-map { margin: 0 0 8px; padding: 8px 4px 4px; border-radius: 14px; background: var(--map-sea); overflow: hidden; cursor: pointer; }
+.tt-map svg { display: block; width: 100%; height: auto; }
+.tt-cell[aria-current="true"] { background: var(--tint-bg); }
+.tt-cell[aria-current="true"] .tt-cell-l { color: var(--tint-ink); font-weight: 600; }
+.tt-m-hull { fill: var(--map-hull); stroke: var(--map-line); stroke-width: 1.5; }
+.tt-m-deck { stroke: var(--map-line); stroke-width: .8; opacity: .55; }
+.tt-m-fun { fill: var(--cell); stroke: var(--map-line); stroke-width: 1.5; }
+.tt-m-wl { stroke: var(--tint-ink); stroke-width: 1; stroke-dasharray: 5 4; opacity: .85; }
+.tt-m-lbl { fill: var(--label-2); font: 600 34px var(--font); }
+.tt-pcard { margin: 0 0 12px; padding: 12px 16px; border-radius: 12px; background: var(--cell); min-height: 48px; }
+.tt-pcard b { display: block; font-size: 1.05rem; font-weight: 600; line-height: 1.25; }
+.tt-pcard span { display: block; margin-top: 2px; font-size: .88rem; line-height: 1.4; color: var(--label-2); }
+.tt-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 12px; font-size: .765rem; color: var(--label-2); line-height: 1.4; }
+/* chấm: nhóm đang lọc = tint, nhóm khác = trang trí mờ, chấm chọn = to có vòng. Chạm thật xử lý theo chấm gần nhất (>=44px). */
+.tt-m-dot { fill: var(--tint-fill); stroke: var(--on-tint); stroke-width: 2; }
+.tt-m-bg { fill: var(--map-line); opacity: .45; }
+.tt-m-sel { fill: var(--on-tint); stroke: var(--tint-fill); stroke-width: 6; }
+.tt-chips { margin: 0 0 12px; }
+.tt-gsel { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; padding: 6px 14px; border: 0; border-radius: 12px; background: var(--tint-bg); color: var(--tint-ink); font-size: .94rem; line-height: 1.25; text-align: left; cursor: pointer; }
+.tt-gsel b { font-weight: 600; }
+.tt-gsel .tt-ic svg { width: 18px; height: 18px; stroke-width: 2.4; transform: rotate(90deg); }
+.tt-gsel[aria-expanded="true"] .tt-ic svg { transform: rotate(-90deg); }
+.tt-chips .tt-cells { margin-top: 8px; }
+.tt-chips .tt-cell[aria-checked="true"] { color: var(--tint-ink); font-weight: 600; }
+.tt-chips .tt-cell .tt-ic svg { width: 20px; height: 20px; stroke-width: 2.6; color: var(--tint-ink); }

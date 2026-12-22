@@ -1,0 +1,292 @@
+{
+ "_note": "Khu T3b (hạng nhì/ba, thuỷ thủ, hạ tầng). Cùng schema data/zones.json; Opus gộp vào zones.json. Mỗi khu có js/tt-int-<id>.js. entry ước lượng, điểm trên boong ngoài.",
+ "zones": [
+  {
+   "id": "dining-2",
+   "name": {
+    "vi": "Phòng ăn hạng nhì",
+    "en": "Second-class Dining Saloon"
+   },
+   "entry": {
+    "x": -52,
+    "y": 12.4,
+    "z": 11
+   },
+   "places": [
+    "phong-an-hang-nhi"
+   ]
+  },
+  {
+   "id": "library-2",
+   "name": {
+    "vi": "Thư viện hạng nhì",
+    "en": "Second-class Library"
+   },
+   "entry": {
+    "x": -34,
+    "y": 12.4,
+    "z": 11
+   },
+   "places": [
+    "thu-vien-hang-nhi"
+   ]
+  },
+  {
+   "id": "smoking-2",
+   "name": {
+    "vi": "Phòng hút thuốc hạng nhì",
+    "en": "Second-class Smoking Room"
+   },
+   "entry": {
+    "x": -30,
+    "y": 12.4,
+    "z": 11
+   },
+   "places": [
+    "phong-hut-thuoc-2"
+   ]
+  },
+  {
+   "id": "stair-2",
+   "name": {
+    "vi": "Cầu thang hạng nhì",
+    "en": "Second-class Staircase"
+   },
+   "entry": {
+    "x": -42,
+    "y": 12.4,
+    "z": 11
+   },
+   "places": [
+    "cau-thang-hang-nhi"
+   ]
+  },
+  {
+   "id": "cabin-2",
+   "name": {
+    "vi": "Cabin hạng nhì",
+    "en": "Second-class Cabin"
+   },
+   "entry": {
+    "x": -38,
+    "y": 12.4,
+    "z": 11
+   },
+   "places": [
+    "cabin-hang-nhi"
+   ]
+  },
+  {
+   "id": "general-3",
+   "name": {
+    "vi": "Phòng chung hạng ba",
+    "en": "Third-class General Room"
+   },
+   "entry": {
+    "x": -92,
+    "y": 10.4,
+    "z": 8
+   },
+   "places": [
+    "phong-chung-hang-ba"
+   ]
+  },
+  {
+   "id": "dining-3",
+   "name": {
+    "vi": "Phòng ăn hạng ba",
+    "en": "Third-class Dining Room"
+   },
+   "entry": {
+    "x": -78,
+    "y": 10.4,
+    "z": 8
+   },
+   "places": [
+    "phong-an-hang-ba"
+   ]
+  },
+  {
+   "id": "cabin-3",
+   "name": {
+    "vi": "Cabin hạng ba",
+    "en": "Third-class Cabin"
+   },
+   "entry": {
+    "x": 110,
+    "y": 10.4,
+    "z": 8
+   },
+   "places": [
+    "cabin-hang-ba"
+   ]
+  },
+  {
+   "id": "gates-3",
+   "name": {
+    "vi": "Hành lang và cửa sắt ngăn hạng",
+    "en": "Corridor and Class Gates"
+   },
+   "entry": {
+    "x": -20,
+    "y": 12.4,
+    "z": 11
+   },
+   "places": [
+    "cua-chan-hang-ba"
+   ]
+  },
+  {
+   "id": "marconi",
+   "name": {
+    "vi": "Phòng vô tuyến Marconi",
+    "en": "Marconi Wireless Room"
+   },
+   "entry": {
+    "x": 50,
+    "y": 18.4,
+    "z": 6
+   },
+   "places": [
+    "phong-marconi"
+   ]
+  },
+  {
+   "id": "captain",
+   "name": {
+    "vi": "Buồng thuyền trưởng",
+    "en": "Captain's Quarters"
+   },
+   "entry": {
+    "x": 62,
+    "y": 18.4,
+    "z": 8
+   },
+   "places": [
+    "phong-thuyen-truong"
+   ]
+  },
+  {
+   "id": "crows-nest",
+   "name": {
+    "vi": "Tổ chim và cột buồm trước",
+    "en": "Crow's Nest and Foremast"
+   },
+   "entry": {
+    "x": 94,
+    "y": 10.4,
+    "z": 6
+   },
+   "places": [
+    "to-chim",
+    "cot-buom"
+   ]
+  },
+  {
+   "id": "forecastle",
+   "name": {
+    "vi": "Mũi tàu (boong mũi)",
+    "en": "Forecastle"
+   },
+   "entry": {
+    "x": 108,
+    "y": 11.2,
+    "z": 0
+   },
+   "places": [
+    "mui-tau"
+   ]
+  },
+  {
+   "id": "boiler",
+   "name": {
+    "vi": "Buồng nồi hơi và hầm than",
+    "en": "Boiler Room and Coal Bunker"
+   },
+   "entry": {
+    "x": 30,
+    "y": 18.4,
+    "z": 10
+   },
+   "places": [
+    "noi-hoi",
+    "buong-dot-than"
+   ]
+  },
+  {
+   "id": "engine",
+   "name": {
+    "vi": "Khoang máy",
+    "en": "Engine Room"
+   },
+   "entry": {
+    "x": -4,
+    "y": 18.4,
+    "z": 10
+   },
+   "places": [
+    "khoang-may"
+   ]
+  },
+  {
+   "id": "galley",
+   "name": {
+    "vi": "Nhà bếp chính",
+    "en": "Main Galley"
+   },
+   "entry": {
+    "x": 8,
+    "y": 12.4,
+    "z": 11
+   },
+   "places": [
+    "nha-bep"
+   ]
+  },
+  {
+   "id": "cargo",
+   "name": {
+    "vi": "Hầm hàng",
+    "en": "Cargo Hold"
+   },
+   "entry": {
+    "x": 96,
+    "y": 10.4,
+    "z": 6
+   },
+   "places": [
+    "ham-hang"
+   ]
+  },
+  {
+   "id": "mail",
+   "name": {
+    "vi": "Phòng phân loại thư",
+    "en": "Mail Sorting Room"
+   },
+   "entry": {
+    "x": 70,
+    "y": 10.4,
+    "z": 6
+   },
+   "places": [
+    "phong-thu"
+   ]
+  },
+  {
+   "id": "watertight",
+   "name": {
+    "vi": "Khoang kín nước và cửa kín",
+    "en": "Watertight Compartment and Door"
+   },
+   "entry": {
+    "x": 22,
+    "y": 18.4,
+    "z": 10
+   },
+   "places": [
+    "khoang-kin"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+/* Tab Bar iOS nổi (5 tab) + bộ chọn Ngày/Hoàng hôn/Đêm. Nhãn tab cố định cỡ (như iOS: tab bar không phình theo Dynamic Type quá 13px). */
+.tt-dock {
+  position: absolute; left: 10px; right: 10px; bottom: calc(var(--dock-gap) + var(--safe-b)); max-width: 520px; margin-inline: auto; z-index: 50;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0 4px; border-radius: 26px;
+  background: var(--material); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border: .5px solid var(--separator);
+}
+.tt-dk { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 56px; padding: 6px 1px 4px; border: 0; background: transparent;
+  color: var(--label-2); font-size: min(.765rem, 12.5px); font-weight: 500; line-height: 1.12; text-align: center; cursor: pointer; }
+.tt-dk .tt-ic svg { width: 25px; height: 25px; stroke-width: 1.7; }
+.tt-dk-l { white-space: nowrap; }
+.tt-icons .tt-dk-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.tt-icons .tt-dk { min-height: 56px; position: relative; }
+.tt-icons .tt-dk .tt-ic svg { width: 32px; height: 32px; }
+.tt-dk[aria-current="page"] { color: var(--tint-ink); font-weight: 600; }
+.tt-dk[aria-current="page"] .tt-ic svg { stroke-width: 2.3; }
+/* Ngày / Hoàng hôn / Đêm: 1 nút tròn nhỏ ở góc phải trên tab bar, chạm mới bung menu dọc (cảnh 3D thoáng) */
+.tt-tod { position: absolute; right: 12px; bottom: calc(var(--stack) + 2px); display: flex; flex-direction: column; align-items: flex-end; gap: 8px; z-index: 6; }
+.tt-todfab { width: 48px; height: 48px; padding: 0; border-radius: 50%; display: grid; place-items: center; color: var(--label); cursor: pointer; }
+.tt-todfab .tt-ic svg { width: 24px; height: 24px; stroke-width: 1.9; }
+.tt-tod-menu { display: flex; flex-direction: column; gap: 2px; padding: 4px; border-radius: 22px; }
+.tt-tod-menu[hidden] { display: none; }
+.tt-todb { min-height: 44px; padding: 4px 16px 4px 12px; border: 0; border-radius: 18px; background: transparent; display: flex; align-items: center; justify-content: flex-start; gap: 8px;
+  font-size: .94rem; font-weight: 500; line-height: 1.15; color: var(--label-2); cursor: pointer; white-space: nowrap; transition: background .25s var(--spring); }
+.tt-todb .tt-ic svg { width: 20px; height: 20px; stroke-width: 2; }
+.tt-todb[aria-pressed="true"] { background: var(--tint-fill); color: var(--on-tint); font-weight: 600; }
+html[data-tt-motion="reduce"] .tt-todb { transition: none; }
+@media (max-height: 520px) and (orientation: landscape) { .tt-dock { max-width: 460px; } .tt-dk { min-height: 46px; } }

@@ -1,0 +1,71 @@
+/* Xác tàu: nút vào cảnh + thẻ thông tin trong sheet; HUD độ sâu, cột nút ROV, chế độ ảnh. Chỉ dùng biến token (tt-tokens.css). */
+.tt-wbigs { display: grid; gap: 10px; margin: 0 0 20px; }
+.tt-wbig { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 60px; padding: 12px 16px; border: 0; border-radius: 14px; text-align: left; cursor: pointer;
+  font: inherit; }
+.tt-wbig b { font-size: 1rem; font-weight: 600; line-height: 1.25; }
+.tt-wbig small { font-size: .82rem; line-height: 1.35; }
+.tt-wb1 { background: var(--tint-fill); color: var(--on-tint); }
+.tt-wb2 { background: var(--cell); color: var(--label); }
+.tt-wb2 small { color: var(--label-2); }
+.tt-wcs { display: grid; gap: 8px; }
+.tt-wc { padding: 12px 16px; border-radius: 12px; background: var(--cell); }
+.tt-wc b { display: block; font-size: .94rem; font-weight: 600; line-height: 1.3; }
+.tt-wc p { margin: 4px 0 8px; font-size: .86rem; line-height: 1.45; color: var(--label-2); }
+.tt-wmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: .765rem; line-height: 1.3; color: var(--label-2); }
+.tt-wbadge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 10px; background: var(--fill); color: var(--label); font-weight: 600; }
+.tt-wbadge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--label-3); }
+.tt-wbadge[data-c="certain"]::before { background: var(--green); }
+.tt-wbadge[data-c="estimate"]::before { background: var(--tint); }
+.tt-link { color: var(--tint-ink); }
+/* chế độ lặn/ROV: ẩn tab bar, nút Ngày/Đêm, nhãn cảnh, nút ngữ cảnh của tham quan */
+.tt-wreckmode .tt-dock, .tt-wreckmode .tt-tod, .tt-wreckmode .tt-navt, .tt-wreckmode .tt-ctx, .tt-wreckmode .tt-vy-btn, .tt-wreckmode .tt-vy-hint { display: none; }
+.tt-diving .tt-wpad { display: none; }
+.tt-rhud { position: absolute; top: calc(max(14px, env(safe-area-inset-top)) + 54px); left: 12px; z-index: 7; display: flex; gap: 16px; padding: 6px 14px; border-radius: 16px;
+  font-variant-numeric: tabular-nums; color: var(--label); user-select: none; -webkit-user-select: none; }
+.tt-rhud[hidden], .tt-rcol[hidden], .tt-rgo[hidden], .tt-rphoto[hidden] { display: none; }
+.tt-rhud span { display: flex; flex-direction: column; line-height: 1.15; }
+.tt-rhud small { font-size: .765rem; color: var(--label-2); }
+.tt-rhud b { font-size: .94rem; font-weight: 600; }
+.tt-rcol { position: absolute; right: 12px; bottom: calc(var(--safe-b) + 24px); z-index: 7; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+.tt-rbtn { width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; color: var(--label); cursor: pointer; touch-action: none;
+  -webkit-user-select: none; user-select: none; }
+.tt-rbtn .tt-ic svg { width: 24px; height: 24px; }
+.tt-rbtn[aria-pressed="true"] { background: var(--tint-fill); color: var(--on-tint); }
+.tt-rbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tt-rgo { position: absolute; left: 50%; top: 50%; z-index: 9; transform: translate(-50%, -50%); width: min(300px, calc(100% - 32px)); padding: 6px; border-radius: 20px; display: flex;
+  flex-direction: column; background: var(--material); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); box-shadow: var(--shadow); }
+.tt-rgi { min-height: 48px; padding: 8px 14px; border: 0; border-radius: 14px; background: transparent; color: var(--label); font: inherit; font-size: .94rem; line-height: 1.25; text-align: left;
+  cursor: pointer; }
+.tt-rgi:hover, .tt-rgi:focus-visible { background: var(--fill); }
+.tt-rphoto { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+.tt-rphoto > * { pointer-events: auto; }
+.tt-pgrid { position: absolute; inset: 0; pointer-events: none !important;
+  background: linear-gradient(90deg, transparent 33.2%, rgba(255, 255, 255, .28) 33.3%, transparent 33.5%, transparent 66.5%, rgba(255, 255, 255, .28) 66.6%, transparent 66.8%),
+  linear-gradient(0deg, transparent 33.2%, rgba(255, 255, 255, .28) 33.3%, transparent 33.5%, transparent 66.5%, rgba(255, 255, 255, .28) 66.6%, transparent 66.8%);
+    box-shadow: inset 0 0 90px rgba(0, 0, 0, .55); }
+.tt-pdone { position: absolute; top: max(14px, env(safe-area-inset-top)); left: 12px; }
+.tt-phint { position: absolute; top: calc(max(14px, env(safe-area-inset-top)) + 54px); left: 12px; right: 12px; margin: 0; padding: 6px 14px; border-radius: 16px; font-size: .82rem; line-height: 1.35;
+  text-align: center; color: var(--label); pointer-events: none !important; }
+.tt-shutter { position: absolute; left: 50%; bottom: calc(var(--safe-b) + 28px); width: 72px; height: 72px; margin-left: -36px; padding: 0; border-radius: 50%; border: 3px solid #fff;
+  background: transparent; cursor: pointer; }
+.tt-shutter i { position: absolute; inset: 5px; border-radius: 50%; background: #fff; transition: transform .12s; }
+.tt-shutter:active i { transform: scale(.88); }
+.tt-photo .tt-wtop, .tt-photo .tt-wpad { display: none; }
+html[data-tt-motion="reduce"] .tt-shutter i { transition: none; }
+/* so sánh 1912/2026 */
+.tt-cmplayer { position: absolute; inset: 0; z-index: 5; touch-action: none; cursor: ew-resize; }
+.tt-cmpdiv { position: absolute; top: 0; bottom: 0; z-index: 6; width: 44px; margin-left: -22px; pointer-events: none; outline: none; }
+.tt-cmpdiv i { position: absolute; left: 21px; top: 0; bottom: 0; width: 2px; background: #fff; box-shadow: 0 0 8px rgba(0, 0, 0, .6); }
+.tt-cmpknob { position: absolute; left: 0; top: 46%; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 1rem; line-height: 1; color: var(--label); }
+.tt-cmpdiv:focus-visible .tt-cmpknob { box-shadow: 0 0 0 3px var(--tint); }
+.tt-cmpy { position: absolute; top: calc(max(14px, env(safe-area-inset-top)) + 54px); z-index: 7; padding: 4px 12px; border-radius: 14px; font-size: .88rem; font-weight: 600; line-height: 1.25;
+  color: var(--label); pointer-events: none; }
+.tt-cmpy-l { left: 12px; } .tt-cmpy-r { right: 12px; }
+.tt-cmpbar { position: absolute; left: 12px; right: 12px; bottom: calc(var(--safe-b) + 14px); z-index: 7; max-width: 520px; margin-inline: auto; max-height: 46%; overflow: auto; padding: 10px 14px;
+  border-radius: 18px; color: var(--label); display: flex; flex-direction: column; gap: 6px; }
+.tt-cmppick { align-self: flex-start; min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: var(--tint-fill); color: var(--on-tint); font: inherit; font-size: .94rem;
+  font-weight: 600; line-height: 1.2; cursor: pointer; }
+.tt-cmpcap p { margin: 0 0 4px; font-size: .82rem; line-height: 1.4; color: var(--label); }
+.tt-cmpfade { position: absolute; inset: 0; z-index: 9; background: #05070f; opacity: 0; pointer-events: none; transition: opacity .16s; }
+.tt-cmpmode .tt-wpad, .tt-cmpmode .tt-rcol { display: none; }
+html[data-tt-motion="reduce"] .tt-cmpfade { transition: none; }

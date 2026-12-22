@@ -1,0 +1,6 @@
+/* Trang tĩnh SEO của Khám Phá Titanic (scripts/titanic/build-seo.js): chỉ phần khác trang SEO Vũ Trụ (ảnh hero cảnh 3D, màu nhấn vàng đồng). Nền chung ở /vu-tru/css/vt-seo*.css */
+.hero .hero-photo { object-position: 50% 62%; }
+.hero.has-photo::after { background: linear-gradient(180deg, rgba(5, 7, 15, .55) 0%, rgba(5, 7, 15, .5) 42%, rgba(5, 7, 15, .9) 88%, #05070f 100%); }
+.hero .kind { color: #ffd59a; }
+.seo-body .tcard p { max-width: 70ch; }
+.seo-body .tcard + .tcard { margin-top: 12px; }

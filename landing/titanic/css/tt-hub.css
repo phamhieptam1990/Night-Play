@@ -1,0 +1,21 @@
+/* Hub "Khám phá Titanic": nút tròn góc trên phải, ô tìm kiếm, hàng mục có ô biểu tượng. Màu chỉ dùng token (3 theme). */
+.tt-hubfab { position: absolute; right: 12px; top: max(14px, env(safe-area-inset-top)); z-index: 7; width: 44px; height: 44px; padding: 0; border-radius: 50%; display: grid; place-items: center; color: var(--label); cursor: pointer; }
+.tt-hubfab .tt-ic svg { width: 24px; height: 24px; }
+:is(.tt-walking, .tt-film, .tt-wreckmode, .tt-night-on, .tt-diving, [data-sheet="1"]) .tt-hubfab { display: none; }
+.tt-hs { position: relative; display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 4px 0 12px; padding: 0 6px 0 12px; border-radius: 12px; background: var(--fill); color: var(--label-2); }
+.tt-hs .tt-ic svg { width: 20px; height: 20px; }
+.tt-hq { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 0; border: 0; outline: 0; background: transparent; color: var(--label); font: inherit; font-size: max(16px, 1rem); -webkit-appearance: none; appearance: none; }
+.tt-hq::placeholder { color: var(--label-2); opacity: 1; }
+.tt-hq::-webkit-search-cancel-button { display: none; }
+.tt-hs:focus-within { box-shadow: 0 0 0 2px var(--tint-ink); }
+.tt-hqx { flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; display: grid; place-items: center; color: var(--label-2); cursor: pointer; }
+.tt-hqx[hidden] { display: none; }
+.tt-hrow { gap: 12px; justify-content: flex-start; }
+.tt-hrow > .tt-cell-l { flex: 1 1 auto; }
+.tt-hrow > .tt-ic:last-child { margin-left: auto; color: var(--label-3); }
+.tt-hico { flex: none; width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; background: var(--tint-bg); color: var(--tint-ink); }
+.tt-hico .tt-ic svg { width: 20px; height: 20px; }
+.tt-hback { justify-content: flex-start; gap: 6px; min-height: 44px; margin: 0 0 8px; padding: 0 4px; border-radius: 10px; color: var(--tint-ink); font-weight: 600; width: auto; }
+.tt-hback .tt-ic svg { width: 20px; height: 20px; }
+.tt-hnone { padding: 12px 4px; }
+.tt-hrow .tt-cell-l small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }

@@ -1,0 +1,675 @@
+{
+ "_note": "Khu nội thất vào được bằng đi bộ. entry = điểm trên boong ngoài (hệ toạ độ tàu: +x mũi, y mét trên mực nước, z mạn phải +) để bay tới khi đến khu hoặc ra boong; ước lượng từ bản đồ cắt dọc. Tệp tt-int-<id>.js chưa có thì khu hiện 'Sắp có'. Điểm KHÔNG có khu đi bộ vì thuộc chế độ khác: nhóm hải trình (xưởng Harland, các cảng, vùng va chạm, tảng băng, Californian, Carpathia) -> phim hành trình (tab Chuyến đi); nhóm xác tàu (xac-mui, xac-duoi, xac-banh-lai, xac-thanh-mui, bai-vat-dung, xac-noi-hoi) -> chế độ lặn/xác tàu. lo-dong-co-1 (vết thủng mạn phải, hình dạng còn tranh cãi) chỉ là điểm tham chiếu thuộc khu khoang kín nước, không dựng hình dạng vết thủng.",
+ "zones": [
+  {
+   "id": "grand-staircase",
+   "name": {
+    "vi": "Cầu thang lớn",
+    "en": "Grand Staircase"
+   },
+   "entry": {
+    "x": 36.5,
+    "y": 18.4,
+    "z": 8
+   },
+   "places": [
+    "cau-thang-lon",
+    "mai-vom-kinh",
+    "dong-ho-cau-thang",
+    "thang-may",
+    "xac-cau-thang"
+   ]
+  },
+  {
+   "id": "reception",
+   "name": {
+    "vi": "Sảnh và phòng tiếp khách hạng nhất",
+    "en": "First-class Reception"
+   },
+   "entry": {
+    "x": 17,
+    "y": 15.4,
+    "z": 12
+   },
+   "places": [
+    "sanh-hang-nhat",
+    "phong-tiep-khach"
+   ]
+  },
+  {
+   "id": "dining-saloon",
+   "name": {
+    "vi": "Phòng ăn hạng nhất",
+    "en": "First-class Dining Saloon"
+   },
+   "entry": {
+    "x": -9,
+    "y": 12.4,
+    "z": 11
+   },
+   "places": [
+    "phong-an-hang-nhat"
+   ]
+  },
+  {
+   "id": "smoking-room",
+   "name": {
+    "vi": "Phòng hút thuốc hạng nhất",
+    "en": "First-class Smoking Room"
+   },
+   "entry": {
+    "x": -12,
+    "y": 15.4,
+    "z": 12
+   },
+   "places": [
+    "phong-hut-thuoc-1"
+   ]
+  },
+  {
+   "id": "cabin-b52",
+   "name": {
+    "vi": "Suite B52",
+    "en": "Suite B52"
+   },
+   "entry": {
+    "x": 20.1,
+    "y": 12.4,
+    "z": 11
+   },
+   "places": [
+    "suite-b52"
+   ]
+  },
+  {
+   "id": "boat-deck-bridge",
+   "name": {
+    "vi": "Đài chỉ huy và boong thuyền",
+    "en": "Bridge and Boat Deck"
+   },
+   "entry": {
+    "x": 58,
+    "y": 18.4,
+    "z": 8
+   },
+   "places": [
+    "dai-chi-huy",
+    "phong-si-quan"
+   ]
+  },
+  {
+   "id": "a-la-carte",
+   "name": {
+    "vi": "Nhà hàng à la carte",
+    "en": "À la carte restaurant"
+   },
+   "entry": {
+    "x": -9,
+    "y": 12.4,
+    "z": 13
+   },
+   "places": [
+    "nha-hang-a-la-carte"
+   ]
+  },
+  {
+   "id": "cafe-parisien",
+   "name": {
+    "vi": "Café Parisien",
+    "en": "Café Parisien"
+   },
+   "entry": {
+    "x": -27,
+    "y": 12.4,
+    "z": 13
+   },
+   "places": [
+    "cafe-parisien"
+   ]
+  },
+  {
+   "id": "verandah",
+   "name": {
+    "vi": "Verandah (quán hiên cây)",
+    "en": "Verandah and Palm Court"
+   },
+   "entry": {
+    "x": -41,
+    "y": 15.4,
+    "z": 12
+   },
+   "places": [
+    "verandah"
+   ]
+  },
+  {
+   "id": "reading-writing-room",
+   "name": {
+    "vi": "Phòng đọc và viết",
+    "en": "Reading and writing room"
+   },
+   "entry": {
+    "x": 15,
+    "y": 15.4,
+    "z": 12
+   },
+   "places": [
+    "phong-doc-viet"
+   ]
+  },
+  {
+   "id": "gym",
+   "name": {
+    "vi": "Phòng tập thể dục",
+    "en": "Gymnasium"
+   },
+   "entry": {
+    "x": 20,
+    "y": 17.3,
+    "z": 6
+   },
+   "places": [
+    "phong-gym"
+   ]
+  },
+  {
+   "id": "swimming-bath",
+   "name": {
+    "vi": "Bể bơi nước mặn",
+    "en": "Swimming pool"
+   },
+   "entry": {
+    "x": 24,
+    "y": 3,
+    "z": 13
+   },
+   "places": [
+    "be-boi"
+   ]
+  },
+  {
+   "id": "turkish-bath",
+   "name": {
+    "vi": "Phòng tắm Thổ Nhĩ Kỳ",
+    "en": "Turkish bath"
+   },
+   "entry": {
+    "x": 6,
+    "y": 3,
+    "z": 13
+   },
+   "places": [
+    "phong-tam-tho"
+   ]
+  },
+  {
+   "id": "cabin-first",
+   "name": {
+    "vi": "Cabin hạng nhất",
+    "en": "First-class cabin"
+   },
+   "entry": {
+    "x": -2,
+    "y": 9.4,
+    "z": 13
+   },
+   "places": [
+    "cabin-hang-nhat"
+   ]
+  },
+  {
+   "id": "promenade-a",
+   "name": {
+    "vi": "Boong dạo hạng nhất (boong A)",
+    "en": "A Deck first-class promenade"
+   },
+   "entry": {
+    "x": 4,
+    "y": 15.4,
+    "z": 12
+   },
+   "places": [
+    "boong-dao-a"
+   ]
+  },
+  {
+   "id": "dining-2",
+   "name": {
+    "vi": "Phòng ăn hạng nhì",
+    "en": "Second-class Dining Saloon"
+   },
+   "entry": {
+    "x": -52,
+    "y": 12.4,
+    "z": 11
+   },
+   "places": [
+    "phong-an-hang-nhi"
+   ]
+  },
+  {
+   "id": "library-2",
+   "name": {
+    "vi": "Thư viện hạng nhì",
+    "en": "Second-class Library"
+   },
+   "entry": {
+    "x": -34,
+    "y": 12.4,
+    "z": 11
+   },
+   "places": [
+    "thu-vien-hang-nhi"
+   ]
+  },
+  {
+   "id": "smoking-2",
+   "name": {
+    "vi": "Phòng hút thuốc hạng nhì",
+    "en": "Second-class Smoking Room"
+   },
+   "entry": {
+    "x": -30,
+    "y": 12.4,
+    "z": 11
+   },
+   "places": [
+    "phong-hut-thuoc-2"
+   ]
+  },
+  {
+   "id": "stair-2",
+   "name": {
+    "vi": "Cầu thang hạng nhì",
+    "en": "Second-class Staircase"
+   },
+   "entry": {
+    "x": -42,
+    "y": 12.4,
+    "z": 11
+   },
+   "places": [
+    "cau-thang-hang-nhi"
+   ]
+  },
+  {
+   "id": "cabin-2",
+   "name": {
+    "vi": "Cabin hạng nhì",
+    "en": "Second-class Cabin"
+   },
+   "entry": {
+    "x": -38,
+    "y": 12.4,
+    "z": 11
+   },
+   "places": [
+    "cabin-hang-nhi"
+   ]
+  },
+  {
+   "id": "general-3",
+   "name": {
+    "vi": "Phòng chung hạng ba",
+    "en": "Third-class General Room"
+   },
+   "entry": {
+    "x": -92,
+    "y": 10.4,
+    "z": 8
+   },
+   "places": [
+    "phong-chung-hang-ba"
+   ]
+  },
+  {
+   "id": "dining-3",
+   "name": {
+    "vi": "Phòng ăn hạng ba",
+    "en": "Third-class Dining Room"
+   },
+   "entry": {
+    "x": -78,
+    "y": 10.4,
+    "z": 8
+   },
+   "places": [
+    "phong-an-hang-ba"
+   ]
+  },
+  {
+   "id": "cabin-3",
+   "name": {
+    "vi": "Cabin hạng ba",
+    "en": "Third-class Cabin"
+   },
+   "entry": {
+    "x": 110,
+    "y": 10.4,
+    "z": 8
+   },
+   "places": [
+    "cabin-hang-ba"
+   ]
+  },
+  {
+   "id": "gates-3",
+   "name": {
+    "vi": "Hành lang và cửa sắt ngăn hạng",
+    "en": "Corridor and Class Gates"
+   },
+   "entry": {
+    "x": -20,
+    "y": 12.4,
+    "z": 11
+   },
+   "places": [
+    "cua-chan-hang-ba"
+   ]
+  },
+  {
+   "id": "marconi",
+   "name": {
+    "vi": "Phòng vô tuyến Marconi",
+    "en": "Marconi Wireless Room"
+   },
+   "entry": {
+    "x": 50,
+    "y": 18.4,
+    "z": 6
+   },
+   "places": [
+    "phong-marconi"
+   ]
+  },
+  {
+   "id": "captain",
+   "name": {
+    "vi": "Buồng thuyền trưởng",
+    "en": "Captain's Quarters"
+   },
+   "entry": {
+    "x": 62,
+    "y": 18.4,
+    "z": 8
+   },
+   "places": [
+    "phong-thuyen-truong"
+   ]
+  },
+  {
+   "id": "crows-nest",
+   "name": {
+    "vi": "Tổ chim và cột buồm trước",
+    "en": "Crow's Nest and Foremast"
+   },
+   "entry": {
+    "x": 94,
+    "y": 10.4,
+    "z": 6
+   },
+   "places": [
+    "to-chim",
+    "cot-buom"
+   ]
+  },
+  {
+   "id": "forecastle",
+   "name": {
+    "vi": "Mũi tàu (boong mũi)",
+    "en": "Forecastle"
+   },
+   "entry": {
+    "x": 108,
+    "y": 11.2,
+    "z": 0
+   },
+   "places": [
+    "mui-tau"
+   ]
+  },
+  {
+   "id": "boiler",
+   "name": {
+    "vi": "Buồng nồi hơi và hầm than",
+    "en": "Boiler Room and Coal Bunker"
+   },
+   "entry": {
+    "x": 30,
+    "y": 18.4,
+    "z": 10
+   },
+   "places": [
+    "noi-hoi",
+    "buong-dot-than"
+   ]
+  },
+  {
+   "id": "engine",
+   "name": {
+    "vi": "Khoang máy",
+    "en": "Engine Room"
+   },
+   "entry": {
+    "x": -4,
+    "y": 18.4,
+    "z": 10
+   },
+   "places": [
+    "khoang-may"
+   ]
+  },
+  {
+   "id": "galley",
+   "name": {
+    "vi": "Nhà bếp chính",
+    "en": "Main Galley"
+   },
+   "entry": {
+    "x": 8,
+    "y": 12.4,
+    "z": 11
+   },
+   "places": [
+    "nha-bep"
+   ]
+  },
+  {
+   "id": "cargo",
+   "name": {
+    "vi": "Hầm hàng",
+    "en": "Cargo Hold"
+   },
+   "entry": {
+    "x": 96,
+    "y": 10.4,
+    "z": 6
+   },
+   "places": [
+    "ham-hang"
+   ]
+  },
+  {
+   "id": "mail",
+   "name": {
+    "vi": "Phòng phân loại thư",
+    "en": "Mail Sorting Room"
+   },
+   "entry": {
+    "x": 70,
+    "y": 10.4,
+    "z": 6
+   },
+   "places": [
+    "phong-thu"
+   ]
+  },
+  {
+   "id": "watertight",
+   "name": {
+    "vi": "Khoang kín nước và cửa kín",
+    "en": "Watertight Compartment and Door"
+   },
+   "entry": {
+    "x": 22,
+    "y": 18.4,
+    "z": 10
+   },
+   "places": [
+    "khoang-kin",
+    "lo-dong-co-1"
+   ]
+  },
+  {
+   "id": "boat-deck",
+   "name": {
+    "vi": "Boong thuyền và xuồng cứu sinh",
+    "en": "Boat Deck and Lifeboats"
+   },
+   "entry": {
+    "x": 20,
+    "y": 19.5,
+    "z": 12
+   },
+   "places": [
+    "boong-thuyen"
+   ]
+  },
+  {
+   "id": "funnels",
+   "name": {
+    "vi": "Chân bốn ống khói",
+    "en": "Beneath the Four Funnels"
+   },
+   "entry": {
+    "x": 26.8,
+    "y": 30,
+    "z": 8
+   },
+   "places": [
+    "ong-khoi"
+   ]
+  },
+  {
+   "id": "poop-deck",
+   "name": {
+    "vi": "Boong đuôi (poop deck)",
+    "en": "Poop Deck"
+   },
+   "entry": {
+    "x": -122,
+    "y": 13.8,
+    "z": 6
+   },
+   "places": [
+    "boong-duoi"
+   ]
+  },
+  {
+   "id": "propellers",
+   "name": {
+    "vi": "Chân vịt và bánh lái (ụ tàu Belfast)",
+    "en": "Propellers and Rudder (Belfast dry dock)"
+   },
+   "entry": {
+    "x": -125,
+    "y": 2,
+    "z": 0
+   },
+   "places": [
+    "chan-vit"
+   ]
+  },
+  {
+   "id": "well-deck",
+   "name": {
+    "vi": "Boong giếng hạng ba và cần cẩu hàng",
+    "en": "Third-class Well Deck and Cargo Cranes"
+   },
+   "entry": {
+    "x": -92,
+    "y": 10.4,
+    "z": 8
+   },
+   "places": [
+    "boong-hang-ba",
+    "cau-nhac-hang"
+   ]
+  },
+  {
+   "id": "promenade-b",
+   "name": {
+    "vi": "Boong dạo (boong B)",
+    "en": "B Deck Promenade"
+   },
+   "entry": {
+    "x": 4,
+    "y": 13.4,
+    "z": 12
+   },
+   "places": [
+    "boong-dao-b"
+   ]
+  },
+  {
+   "id": "gangway",
+   "name": {
+    "vi": "Cầu lên tàu ở Southampton",
+    "en": "Southampton Gangway"
+   },
+   "entry": {
+    "x": 36,
+    "y": 9,
+    "z": -14
+   },
+   "places": [
+    "cau-tau"
+   ]
+  },
+  {
+   "id": "first-lounge",
+   "name": {
+    "vi": "Phòng khách hạng nhất",
+    "en": "First-class Lounge"
+   },
+   "entry": {
+    "x": 4,
+    "y": 16.4,
+    "z": 11
+   },
+   "places": [
+    "phong-khach-hang-nhat"
+   ]
+  },
+  {
+   "id": "squash",
+   "name": {
+    "vi": "Sân squash",
+    "en": "Squash Court"
+   },
+   "entry": {
+    "x": 15,
+    "y": 3.6,
+    "z": 9
+   },
+   "places": [
+    "san-squash"
+   ]
+  },
+  {
+   "id": "dynamo-room",
+   "name": {
+    "vi": "Phòng phát điện",
+    "en": "Electric Generating Room"
+   },
+   "entry": {
+    "x": 14,
+    "y": 2,
+    "z": 10
+   },
+   "places": [
+    "phong-may-phat-dien"
+   ]
+  }
+ ]
+}

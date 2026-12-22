@@ -1,0 +1,14 @@
+{
+ "_note": "Khu nội thất thủ tục đợt T3a (hạng nhất), Opus gộp vào zones.json. entry = điểm trên boong ngoài (hệ toạ độ tàu), ước lượng. Khu chưa có place riêng: thư viện hạng nhất, phòng khách hạng nhất (phong-khach-hang-nhat), sân squash (san-squash) chưa dựng.",
+ "zones": [
+  { "id": "a-la-carte", "name": { "vi": "Nhà hàng à la carte", "en": "À la carte restaurant" }, "entry": { "x": -9, "y": 12.4, "z": 13 }, "places": ["nha-hang-a-la-carte"] },
+  { "id": "cafe-parisien", "name": { "vi": "Café Parisien", "en": "Café Parisien" }, "entry": { "x": -27, "y": 12.4, "z": 13 }, "places": ["cafe-parisien"] },
+  { "id": "verandah", "name": { "vi": "Verandah (quán hiên cây)", "en": "Verandah and Palm Court" }, "entry": { "x": -41, "y": 15.4, "z": 12 }, "places": ["verandah"] },
+  { "id": "reading-writing-room", "name": { "vi": "Phòng đọc và viết", "en": "Reading and writing room" }, "entry": { "x": 15, "y": 15.4, "z": 12 }, "places": ["phong-doc-viet"] },
+  { "id": "gym", "name": { "vi": "Phòng tập thể dục", "en": "Gymnasium" }, "entry": { "x": 20, "y": 17.3, "z": 6 }, "places": ["phong-gym"] },
+  { "id": "swimming-bath", "name": { "vi": "Bể bơi nước mặn", "en": "Swimming pool" }, "entry": { "x": 24, "y": 3, "z": 13 }, "places": ["be-boi"] },
+  { "id": "turkish-bath", "name": { "vi": "Phòng tắm Thổ Nhĩ Kỳ", "en": "Turkish bath" }, "entry": { "x": 6, "y": 3, "z": 13 }, "places": ["phong-tam-tho"] },
+  { "id": "cabin-first", "name": { "vi": "Cabin hạng nhất", "en": "First-class cabin" }, "entry": { "x": -2, "y": 9.4, "z": 13 }, "places": ["cabin-hang-nhat"] },
+  { "id": "promenade-a", "name": { "vi": "Boong dạo hạng nhất (boong A)", "en": "A Deck first-class promenade" }, "entry": { "x": 4, "y": 15.4, "z": 12 }, "places": ["boong-dao-a"] }
+ ]
+}

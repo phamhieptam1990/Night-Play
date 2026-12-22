@@ -1,0 +1,67 @@
+// Phòng khách hạng nhất (boong A, kiểu Louis XV): ốp gỗ sồi chạm khắc, thảm xanh, cửa sổ vòm cao có rèm nhung nhìn ra boong dạo, hai lò sưởi đá cẩm thạch có gương lớn, tủ sách kính, đồng hồ,
+// bàn tròn + ghế bành kiểu Pháp, cọ chậu đồng, ba đèn chùm. Theo places.json: phòng khách kiểu Pháp thế kỷ 17 để hành khách trò chuyện và nghe nhạc. Dựng thủ tục.
+import { make3 } from './tt-int-kit3.js';
+import { extra } from './tt-int-kit2.js';
+
+const OX = 0,
+  FY = 15.4,
+  HX = 9.6,
+  HZ = 6.6,
+  H = 3.05;
+export function build(THREE, ctx) {
+  const T = THREE,
+    K = make3(T, ctx, OX, FY),
+    M = K.mats,
+    low = K.low,
+    E = extra(T, K);
+  E.room(HX, HZ, H, M.carpetBlue, M.oakPanel, 1.9, M.oakPanel, { tile: 3 });
+  // cửa sổ vòm cao dọc tường mạn phải (+z) + rèm nhung; ô cửa nhìn ra boong dạo
+  for (let x = -7.5; x <= 7.6; x += 2.5) {
+    E.win(x, 0.6, HZ, 1.3, 2.2, 0, -1, true);
+    K.box(0.34, 2.5, 0.12, M.velvet, x - 0.85, 0.2, HZ - 0.34);
+    K.box(0.34, 2.5, 0.12, M.velvet, x + 0.85, 0.2, HZ - 0.34);
+  }
+  K.door('grand-staircase', 'grand-staircase', HX - 0.05, 0, -2.6, -1, 0);
+  K.door('promenade-a', 'promenade-a', -2.4, 0, HZ - 0.05, 0, -1);
+  K.door('smoking-room', 'smoking-room', -HX + 0.05, 0, 2.6, 1, 0);
+  // dầm trần thạch cao chạm nổi + cột pilaster
+  for (let x = -HX + 2.4; x < HX; x += 2.4) K.box(0.22, 0.22, HZ * 2, M.cream, x, H - 0.22, 0);
+  for (let z = -3.3; z <= 3.4; z += 3.3) K.box(HX * 2, 0.2, 0.22, M.cream, 0, H - 0.2, z);
+  for (let x = -HX + 2.4; x < HX; x += 4.8) [-HZ + 0.2, HZ - 0.2].forEach((z) => K.box(0.3, H - 1.9, 0.14, M.cream, x, 1.9, z));
+  // hai lò sưởi đá cẩm thạch + gương lớn + đồng hồ trên mặt lò
+  [-4.8, 4.2].forEach((x) => {
+    K.box(2.2, 1.25, 0.4, M.marble, x, 0, -HZ + 0.32);
+    K.box(2.5, 0.1, 0.55, M.walnut, x, 1.25, -HZ + 0.32);
+    K.box(1.0, 0.7, 0.1, M.iron, x, 0.12, -HZ + 0.5);
+    E.mirror(x, 1.35, -HZ + 0.18, 1.7, 1.3, 0);
+    K.cyl(0.14, 0.18, 0.26, 10, M.brass, x, 1.35, -HZ + 0.38);
+    K.lamp(x, 1.5, -HZ + 1.0, 8, 6);
+  });
+  // tủ sách kính hai bên cửa cầu thang
+  K.bookcase(HX - 0.3, 0, 3.4, 2.6, 2.3, -Math.PI / 2, 5);
+  K.bookcase(HX - 0.3, 0, -5.4, 1.6, 2.3, -Math.PI / 2, 5);
+  K.bookcase(-HX + 0.3, 0, -3.4, 2.6, 2.3, Math.PI / 2, 5);
+  // bàn tròn + ghế bành kiểu Louis XV theo cụm, cọ chậu đồng, sofa dài
+  const tb = [[-5.8, 1.4], [-1.2, -1.6], [3.0, 1.8], [6.4, -1.4]],
+    ch = [];
+  tb.forEach(([x, z]) => {
+    K.cyl(0.62, 0.62, 0.05, 16, M.walnut, x, 0.72, z);
+    K.cyl(0.07, 0.16, 0.72, 8, M.walnut, x, 0, z);
+    K.box(0.5, 0.02, 0.4, M.linen, x, 0.77, z, 0.3);
+    [0, 2.1, 4.2].forEach((a) => ch.push([x + Math.cos(a) * 1.0, 0, z + Math.sin(a) * 1.0, -a + Math.PI / 2]));
+  });
+  E.louisChair(ch, M.velvet, M.cream);
+  [[-7.6, 4.6, 0], [7.6, 4.8, 0]].forEach(([x, z]) => {
+    K.box(2.4, 0.45, 0.9, M.velvet, x, 0, z);
+    K.box(2.4, 0.55, 0.2, M.velvet, x, 0.45, z + 0.4);
+  });
+  E.palms([[HX - 1.0, HZ - 1.0, 1.1, 0.4], [-HX + 1.0, HZ - 1.0, 1.0, 1.1], [-HX + 1.0, -HZ + 1.0, 1.0, 2.0], [HX - 1.0, -HZ + 1.0, 1.1, 3.0]]);
+  [-5.4, 0, 5.4].forEach((x) => {
+    K.chandelier(x, H - 0.55, 0.4, 0.9, 10, 2);
+    K.lamp(x, 2.7, 0.4, 30, 13, 3.4);
+  });
+  K.people([[-3.2, 0, 3.0, 2.4, 'f'], [-2.4, 0, 3.3, 3.4, 'm'], [5.2, 0, -3.6, 0.6, 'f'], [6.8, 0, 3.4, 4.1, 'm']].slice(0, low ? 2 : 4));
+  K.walkAuto(-HX + 0.8, -HZ + 1.2, HX - 0.8, HZ - 0.7);
+  K.spawn(6.8, 0, -3.2, Math.PI);
+  return K.finish3({ hemiK: 1 });
+}

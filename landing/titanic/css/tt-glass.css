@@ -1,0 +1,19 @@
+/* Theme thứ ba "Kính mờ" (html[data-tt-theme="glass"]): bảng màu như Tối nhưng bề mặt trong suốt, blur sâu, viền sáng mảnh phía trên, bóng mềm. Nạp cuối cùng. */
+html[data-tt-theme="glass"] {
+  --material: rgba(24, 26, 36, .7); --grouped: rgba(20, 22, 32, .52); --cell: rgba(255, 255, 255, .1); --separator: rgba(255, 255, 255, .18);
+  --blur: blur(40px) saturate(200%) brightness(1.05); --tint-fill: #0a6fe0; --seg-on: rgba(255, 255, 255, .24);
+  --glass-edge: rgba(255, 255, 255, .2); --glass-glow: inset 0 1px 0 rgba(255, 255, 255, .24), inset 0 -1px 0 rgba(255, 255, 255, .05);
+  --shadow: 0 12px 40px rgba(0, 0, 0, .5), var(--glass-glow);
+}
+html[data-tt-theme="glass"] :is(.tt-dock, .tt-glass, .tt-sheet, .tt-wring, .tt-pcard, .tt-tod-menu, .tt-todfab, .tt-ctx) { backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
+html[data-tt-theme="glass"] :is(.tt-dock, .tt-glass, .tt-todfab, .tt-tod-menu, .tt-wexit, .tt-wname, .tt-skip, .tt-toast, .tt-wring) { border-color: var(--glass-edge); box-shadow: var(--glass-glow), 0 4px 18px rgba(0, 0, 0, .25); }
+html[data-tt-theme="glass"] .tt-sheet { background: rgba(22, 24, 34, .62); border: .5px solid var(--glass-edge); }
+html[data-tt-theme="glass"] .tt-sheet .tt-cells, html[data-tt-theme="glass"] .tt-pcard { background: rgba(255, 255, 255, .1); }
+html[data-tt-theme="glass"] :is(.tt-dock, .tt-sheet)::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 36%); }
+html[data-tt-theme="glass"] .tt-map { background: rgba(10, 22, 38, .6); }
+html[data-tt-theme="glass"] .tt-ctx { background: rgba(10, 111, 224, .88); box-shadow: var(--glass-glow), 0 6px 20px rgba(0, 0, 0, .35); }
+html[data-tt-theme="glass"] .tt-wknob { background: rgba(255, 255, 255, .78); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-tt-theme="glass"] { --material: rgba(28, 28, 30, .94); --grouped: #1c1c1e; --cell: #2c2c2e; }
+  html[data-tt-theme="glass"] .tt-sheet { background: #1c1c1e; }
+}

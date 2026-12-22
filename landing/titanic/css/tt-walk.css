@@ -1,0 +1,24 @@
+/* Giao diện đi bộ: cần ảo trái, thanh trên, nút ngữ cảnh, nút Bỏ qua, thông báo, lớp mờ chuyển cảnh. Màu chỉ dùng biến token. */
+.tt-fx { position: absolute; inset: 0; z-index: 40; pointer-events: none; visibility: hidden; }
+.tt-wpad { position: absolute; left: 16px; bottom: calc(var(--safe-b) + 24px); z-index: 7; width: 148px; height: 148px; display: grid; place-items: center; touch-action: none; opacity: .5; transition: opacity .25s; }
+.tt-wpad[hidden], .tt-wtop[hidden], .tt-ctx[hidden], .tt-skip[hidden], .tt-toast[hidden] { display: none; }
+.tt-wpad.tt-on { opacity: .95; }
+.tt-wring { width: 124px; height: 124px; border-radius: 50%; display: grid; place-items: center; background: rgba(20, 22, 30, .38); border: 1.5px solid rgba(255, 255, 255, .55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.tt-wknob { width: 54px; height: 54px; border-radius: 50%; background: rgba(255, 255, 255, .82); box-shadow: 0 2px 8px rgba(0, 0, 0, .4); }
+.tt-wtop { position: absolute; top: max(14px, env(safe-area-inset-top)); left: 12px; right: 12px; z-index: 7; display: flex; align-items: flex-start; gap: 8px; pointer-events: none; }
+.tt-wtop > * { pointer-events: auto; }
+.tt-wexit { flex: none; min-height: 44px; padding: 0 16px; border-radius: 22px; font-size: .94rem; font-weight: 600; line-height: 1.2; color: var(--label); cursor: pointer; }
+.tt-wname { flex: 0 1 auto; min-width: 0; min-height: 44px; padding: 6px 14px; border-radius: 22px; display: flex; flex-direction: column; justify-content: center; }
+.tt-wname b { font-size: .88rem; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.tt-wname small { font-size: .765rem; line-height: 1.3; color: var(--label-2); overflow-wrap: anywhere; }
+.tt-wname small[hidden] { display: none; }
+.tt-ctx { position: absolute; right: 12px; bottom: calc(var(--stack) + 64px); z-index: 7; max-width: min(260px, calc(100% - 24px)); min-height: 44px; padding: 8px 18px; border-radius: 22px;
+  font-size: .94rem; font-weight: 600; line-height: 1.25; text-align: center; color: var(--on-tint); background: var(--tint-fill); border: 0; box-shadow: var(--shadow); cursor: pointer; }
+[data-sheet="1"] .tt-ctx { display: none; }
+.tt-skip { position: absolute; left: 50%; bottom: calc(var(--stack) + 8px); z-index: 45; transform: translateX(-50%); min-height: 44px; padding: 0 22px; border-radius: 22px; font-size: .94rem; font-weight: 600; color: var(--label); cursor: pointer; }
+.tt-toast { position: absolute; left: 50%; top: 40%; z-index: 46; transform: translateX(-50%); width: max-content; max-width: calc(100% - 40px); padding: 12px 18px; border-radius: 16px; font-size: .94rem; line-height: 1.4; text-align: center; }
+.tt-go { margin-top: 10px; min-height: 44px; padding: 0 22px; border: 0; border-radius: 22px; background: var(--tint-fill); color: var(--on-tint); font-size: .94rem; font-weight: 600; line-height: 1.2; cursor: pointer; }
+/* đi bộ: bỏ tab bar để view rộng (vị trí các nút: tt-hud.css) */
+.tt-walking .tt-dock { visibility: hidden; pointer-events: none; }
+html[data-tt-motion="reduce"] .tt-wpad { transition: none; }
+@media (hover: hover) and (pointer: fine) { .tt-wpad { display: none; } }                  /* máy tính: WASD + chuột, không cần cần ảo */

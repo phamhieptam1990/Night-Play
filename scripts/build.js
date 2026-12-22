@@ -20,7 +20,7 @@ if (TARGET !== "admin") {
   const land = path.join(root, "landing");
   if (fs.existsSync(land)) for (const e of fs.readdirSync(land)) {
     if (e.startsWith(".")) continue;
-    fs.cpSync(path.join(land, e), path.join(dist, e), { recursive: true, filter: s => !path.basename(s).startsWith(".") && !/ngoaingu\/audio\/voice\/(en|vi|ja|ko)$/.test(s.split(path.sep).join("/")) && (process.env.KEEP_VOICE || !/vu-tru\/(audio|img\/pano)$/.test(s.split(path.sep).join("/"))) });   /* mp3 Ngoại Ngữ sinh sẵn nằm ở R2 (docs/STATE-NGOAINGU-VOICE-PRE.md), không đóng vào dist */
+    fs.cpSync(path.join(land, e), path.join(dist, e), { recursive: true, filter: s => !path.basename(s).startsWith(".") && !/ngoaingu\/audio\/voice\/(en|vi|ja|ko)$/.test(s.split(path.sep).join("/")) && (process.env.KEEP_VOICE || !/vu-tru\/(audio|img\/pano)$/.test(s.split(path.sep).join("/"))) && !/titanic\/models\/_candidates$/.test(s.split(path.sep).join("/")) });   /* mp3 Ngoại Ngữ sinh sẵn nằm ở R2 (docs/STATE-NGOAINGU-VOICE-PRE.md), không đóng vào dist */
   }
   require("./build-moi.js").build(dist);   // trang tin ra mắt /moi/, /en/moi/ (+ trang riêng) sinh từ landing/moi/launches.json, điền <!--MOI--> trong sitemap
   const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date());
@@ -91,10 +91,15 @@ fs.writeFileSync(path.join(dist, "_headers"), [
   /* AR Vũ Trụ: iOS Quick Look cần model/vnd.usdz+zip, Android Scene Viewer cần model/gltf-binary */
   "/vu-tru/img/ar/*.usdz", "  Content-Type: model/vnd.usdz+zip", "  Cache-Control: public, max-age=604800", "",
   "/vu-tru/img/ar/*.glb", "  Content-Type: model/gltf-binary", "  Cache-Control: public, max-age=604800", "",
+  /* Titanic: mô hình glb + âm thanh ít đổi (7 ngày; cập nhật phía người dùng vẫn qua sw.js + version), glb đúng MIME */
+  "/titanic/models/*.glb", "  Content-Type: model/gltf-binary", "  Cache-Control: public, max-age=604800", "",
+  "/titanic/audio/*", "  Cache-Control: public, max-age=604800", "",
+  "/titanic/img/*", "  Cache-Control: public, max-age=604800", "",
   "/version.json", "  Cache-Control: no-store", "",
   /* Sitemap: Content-Type XML rõ ràng, cache ngắn để Google luôn thấy bản mới */
   "/sitemap.xml", "  Content-Type: application/xml; charset=utf-8", "  Cache-Control: public, max-age=3600", "",
   "/vu-tru/sitemap.xml", "  Content-Type: application/xml; charset=utf-8", "  Cache-Control: public, max-age=3600", "",
+  "/titanic/sitemap.xml", "  Content-Type: application/xml; charset=utf-8", "  Cache-Control: public, max-age=3600", "",
   "/robots.txt", "  Content-Type: text/plain; charset=utf-8", "  Cache-Control: public, max-age=3600", "",
   "/shared/fonts/*", "  Cache-Control: public, max-age=31536000, immutable", "",
   /* Cache (các mẫu KHÔNG chồng nhau: Cloudflare nối giá trị khi nhiều mẫu cùng khớp). Cập nhật phía người dùng vẫn qua sw.js (mạng-trước) + CACHE version.

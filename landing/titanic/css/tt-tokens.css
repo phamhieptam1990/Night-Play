@@ -1,0 +1,30 @@
+/* Token semantic kiểu iOS + thang chữ Dynamic Type (cùng ngôn ngữ với vu-tru, tiền tố tt-). Cảnh 3D luôn tối/sáng theo Ngày-Đêm; chỉ lớp UI đổi sáng/tối. */
+:root, html[data-tt-theme="dark"], html[data-tt-theme="glass"] {
+  color-scheme: dark;
+  --label: #fff; --label-2: rgba(235, 235, 245, .72); --label-3: rgba(235, 235, 245, .3);
+  --fill: rgba(118, 118, 128, .24); --separator: rgba(84, 84, 88, .65);
+  --tint: #0a84ff; --tint-ink: #64b0ff; --tint-fill: #0a6fe0; --tint-bg: rgba(10, 132, 255, .22); --on-tint: #fff;
+  --material: rgba(28, 28, 30, .92); --grouped: #1c1c1e; --cell: #2c2c2e;
+  --seg-on: #636366; --seg-shadow: none; --switch-off: rgba(120, 120, 128, .4); --scrim: rgba(0, 0, 0, .5);
+  --shadow: 0 6px 30px rgba(0, 0, 0, .45); --map-sea: #0a1626; --map-hull: #2c2c2e; --map-line: rgba(235, 235, 245, .55);
+}
+html[data-tt-theme="light"] {
+  color-scheme: light;
+  --label: #000; --label-2: rgba(60, 60, 67, .85); --label-3: rgba(60, 60, 67, .3);
+  --fill: rgba(118, 118, 128, .12); --separator: rgba(60, 60, 67, .29);
+  --tint: #0066cc; --tint-ink: #0057b8; --tint-fill: #0066cc; --tint-bg: rgba(0, 102, 204, .12); --on-tint: #fff;
+  --material: rgba(250, 250, 252, .94); --grouped: #f2f2f7; --cell: #fff;
+  --seg-on: #fff; --seg-shadow: 0 1px 3px rgba(0, 0, 0, .22); --switch-off: rgba(120, 120, 128, .32); --scrim: rgba(0, 0, 0, .32);
+  --shadow: 0 6px 30px rgba(0, 0, 0, .22); --map-sea: #dbe7f3; --map-hull: #fff; --map-line: rgba(60, 60, 67, .7);
+}
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", system-ui, sans-serif;
+  --spring: cubic-bezier(.32, .72, 0, 1); --green: #34c759; --gutter: 16px; --blur: blur(30px) saturate(180%);
+  --safe-b: env(safe-area-inset-bottom, 0px); --tab-h: 57px; --safe-t: env(safe-area-inset-top, 0px); --dock-gap: 8px;
+  --stack: calc(var(--tab-h) + var(--dock-gap) + var(--safe-b) + 10px);
+}
+/* Dynamic Type: 1rem = Body. Large Title 2rem · Headline 1 · Subhead .88 · Footnote .765 · Caption .706 */
+html { font-size: 15.5px; }
+html[data-tt-fs="2"] { font-size: 17px; }
+html[data-tt-fs="3"] { font-size: 20px; }
+html[data-tt-fs="4"] { font-size: 24px; }

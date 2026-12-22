@@ -1,0 +1,29 @@
+/* Thẻ tiêu đề điện ảnh: chữ có chân, giãn chữ rộng, letterbox mảnh mờ trên/dưới. Chữ luôn sáng trên nền tối mờ (không phụ thuộc theme) để đọc được trên mọi cảnh. */
+.tt-ct { position: absolute; inset: 0; z-index: 12; pointer-events: none; }
+.tt-ct-bar { position: absolute; left: 0; right: 0; height: min(7vh, 44px); background: linear-gradient(var(--d, 180deg), rgba(0, 0, 0, .72), rgba(0, 0, 0, 0)); opacity: 0; transition: opacity .6s; }
+.tt-ct-t { top: 0; } .tt-ct-b { bottom: 0; --d: 0deg; }
+.tt-ct-lb.tt-ct-on .tt-ct-bar { opacity: 1; }
+.tt-ct-card { position: absolute; left: 50%; top: 34%; transform: translateX(-50%); width: min(560px, calc(100% - 32px)); padding: 16px 18px 14px; text-align: center; color: #fff; isolation: isolate;
+  font-family: Georgia, "Times New Roman", ui-serif, serif; pointer-events: auto; cursor: pointer; opacity: 0; transition: opacity var(--ct-fade, .65s); }
+.tt-ct-card::before { content: ""; position: absolute; inset: -26px -34px; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(5, 7, 15, .74) 0, rgba(5, 7, 15, .55) 48%, rgba(5, 7, 15, 0) 76%); }
+.tt-ct-card[hidden] { display: none; }
+.tt-ct-card.tt-ct-in { opacity: 1; }
+.tt-ct-k { font-size: .765rem; letter-spacing: .3em; text-transform: uppercase; line-height: 1.5; color: #e8ecf8; overflow-wrap: anywhere; }
+.tt-ct-n { margin: 8px 0 6px; font-size: clamp(1.6rem, 7.4vw, 2.6rem); font-weight: 400; letter-spacing: .06em; line-height: 1.15; text-wrap: balance; overflow-wrap: anywhere;
+  transition: letter-spacing 2.2s cubic-bezier(.16, 1, .3, 1); }
+.tt-ct-in .tt-ct-n { letter-spacing: .12em; }
+.tt-ct-l { width: 56px; height: 1px; margin: 8px auto 10px; background: rgba(255, 255, 255, .6); }
+.tt-ct-s { margin: 0; font-size: .94rem; line-height: 1.5; color: #eef1fb; text-wrap: pretty; }
+.tt-ct-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; }
+.tt-ct-chip { padding: 2px 10px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .5); font-size: .765rem; line-height: 1.4; color: #fff; letter-spacing: .04em; }
+.tt-ct-tense .tt-ct-n { letter-spacing: .02em; font-weight: 600; } .tt-ct-tense.tt-ct-in .tt-ct-n { letter-spacing: .05em; }
+.tt-ct-soft .tt-ct-n { font-weight: 300; letter-spacing: .08em; }
+.tt-ct-r .tt-ct-n, .tt-ct-r.tt-ct-in .tt-ct-n { transition: none; letter-spacing: .08em; }
+html[data-tt-motion="reduce"] .tt-ct-bar { transition: opacity .3s; }
+@media (max-height: 560px) { .tt-ct-card { top: 30%; } }
+html.tt-ct-showing .tt-rcol { visibility: hidden; }
+/* sheet đang mở: thẻ nằm dưới sheet và chip HUD, dời lên vùng cảnh còn thấy, chỉ giữ tiêu đề gọn (không che tiêu đề sheet / chip) */
+.tt-ui[data-sheet="1"] .tt-ct { z-index: 7; }
+.tt-ui[data-sheet="1"] .tt-ct-card { top: calc(max(14px, env(safe-area-inset-top)) + 122px); max-height: 30%; overflow: hidden; }
+.tt-ui[data-sheet="1"] .tt-ct-s, .tt-ui[data-sheet="1"] .tt-ct-l, .tt-ui[data-sheet="1"] .tt-ct-meta { display: none; }

@@ -1,0 +1,1669 @@
+{
+ "_note": "Toạ độ map là vị trí ước lượng trên bản cắt dọc (x mũi 0 - đuôi 1000, y đỉnh ống khói 0 - keel 200). map=null: nằm ngoài tàu.",
+ "places": [
+  {
+   "id": "mui-tau",
+   "group": "ngoai-that",
+   "name": {
+    "vi": "Mũi tàu (boong mũi)",
+    "en": "Forecastle"
+   },
+   "desc": {
+    "vi": "Boong mũi có tời neo và cần cẩu; đây là nơi gần tảng băng nhất lúc va chạm.",
+    "en": "The forecastle held the anchor gear and cranes; it was closest to the iceberg at the moment of impact."
+   },
+   "deck": "Boat",
+   "map": {
+    "x": 20,
+    "y": 118
+   },
+   "era": [
+    "1912",
+    "2026"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "UK-INQ",
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "boong-thuyen",
+   "group": "ngoai-that",
+   "name": {
+    "vi": "Boong thuyền và các xuồng cứu sinh",
+    "en": "Boat Deck and lifeboats"
+   },
+   "desc": {
+    "vi": "Boong cao nhất có 20 xuồng (16 xuồng gỗ, 4 xuồng gấp), tổng sức chứa 1.178 người.",
+    "en": "The top deck carried 20 lifeboats (16 wooden, 4 collapsible), with a total capacity of 1,178 people."
+   },
+   "deck": "Boat",
+   "map": {
+    "x": 560,
+    "y": 92
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "UK-INQ",
+    "US-INQ"
+   ]
+  },
+  {
+   "id": "ong-khoi",
+   "group": "ngoai-that",
+   "name": {
+    "vi": "Bốn ống khói",
+    "en": "The four funnels"
+   },
+   "desc": {
+    "vi": "Bốn ống khói cao, ống thứ tư chủ yếu để thông gió cho nhà bếp và phòng hút thuốc, không nối với nồi hơi.",
+    "en": "Four tall funnels; the fourth was mainly for ventilation (kitchens, smoking rooms) and not connected to boilers."
+   },
+   "deck": "Boat",
+   "map": {
+    "x": 520,
+    "y": 40
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "COMMONS",
+    "ET"
+   ]
+  },
+  {
+   "id": "cot-buom",
+   "group": "ngoai-that",
+   "name": {
+    "vi": "Cột buồm trước",
+    "en": "Foremast"
+   },
+   "desc": {
+    "vi": "Cột buồm trước mang tổ chim và đèn hiệu; trên đó đặt đèn đỉnh cột.",
+    "en": "The foremast carried the crow's nest and the masthead light."
+   },
+   "deck": "Boat",
+   "map": {
+    "x": 110,
+    "y": 48
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "UK-INQ",
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "to-chim",
+   "group": "ngoai-that",
+   "name": {
+    "vi": "Tổ chim (crow's nest)",
+    "en": "Crow's nest"
+   },
+   "desc": {
+    "vi": "Nơi hai quan sát viên Fleet và Lee phát hiện tảng băng khoảng 23:39 và rung chuông ba tiếng.",
+    "en": "Lookouts Fleet and Lee sighted the iceberg here at about 23:39 and rang the bell three times."
+   },
+   "deck": "Boat",
+   "map": {
+    "x": 108,
+    "y": 60
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "US-INQ",
+    "UK-INQ"
+   ]
+  },
+  {
+   "id": "boong-dao-a",
+   "group": "ngoai-that",
+   "name": {
+    "vi": "Boong dạo hạng nhất (boong A)",
+    "en": "A Deck first-class promenade"
+   },
+   "desc": {
+    "vi": "Lối dạo ngoài trời cho hành khách hạng nhất, một phần boong A.",
+    "en": "The open-air promenade for first-class passengers on A Deck."
+   },
+   "deck": "A",
+   "map": {
+    "x": 480,
+    "y": 104
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "COMMONS",
+    "ET"
+   ]
+  },
+  {
+   "id": "boong-dao-b",
+   "group": "ngoai-that",
+   "name": {
+    "vi": "Boong dạo (boong B)",
+    "en": "B Deck promenade"
+   },
+   "desc": {
+    "vi": "Phần boong B có lối dạo, phía sau là các phòng hạng nhất; phần đuôi thuộc hạng nhì.",
+    "en": "The promenade area on B Deck beside first-class rooms; the aft well deck served other classes."
+   },
+   "deck": "B",
+   "map": {
+    "x": 440,
+    "y": 114
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "estimate",
+   "sources": [
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "boong-duoi",
+   "group": "ngoai-that",
+   "name": {
+    "vi": "Boong đuôi (poop deck)",
+    "en": "Poop deck"
+   },
+   "desc": {
+    "vi": "Boong cao nhất ở đuôi tàu, nơi nhiều người tụ tập khi đuôi nhô cao lúc tàu chìm.",
+    "en": "The raised aft deck; many people gathered here as the stern rose during the sinking."
+   },
+   "deck": "Boat",
+   "map": {
+    "x": 940,
+    "y": 112
+   },
+   "era": [
+    "1912",
+    "2026"
+   ],
+   "certainty": "estimate",
+   "sources": [
+    "UK-INQ",
+    "US-INQ"
+   ]
+  },
+  {
+   "id": "chan-vit",
+   "group": "ngoai-that",
+   "name": {
+    "vi": "Chân vịt và bánh lái",
+    "en": "Propellers and rudder"
+   },
+   "desc": {
+    "vi": "Ba chân vịt (hai cánh ngoài 3 cánh, một giữa 4 cánh) và bánh lái lớn ở đuôi.",
+    "en": "Three propellers (two outer three-bladed, one central four-bladed) and a large rudder at the stern."
+   },
+   "deck": "Tank Top",
+   "map": {
+    "x": 985,
+    "y": 176
+   },
+   "era": [
+    "1912",
+    "2026"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "COMMONS",
+    "NOAA"
+   ]
+  },
+  {
+   "id": "cau-nhac-hang",
+   "group": "ngoai-that",
+   "name": {
+    "vi": "Cần cẩu hàng",
+    "en": "Cargo cranes"
+   },
+   "desc": {
+    "vi": "Cần cẩu nâng hàng ở boong mũi và boong sau để đưa hàng xuống các hầm.",
+    "en": "Cranes on the forward and aft decks for loading cargo into the holds."
+   },
+   "deck": "Boat",
+   "map": {
+    "x": 60,
+    "y": 122
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "estimate",
+   "sources": [
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "cau-tau",
+   "group": "ngoai-that",
+   "name": {
+    "vi": "Cầu lên tàu và lối vào",
+    "en": "Gangways"
+   },
+   "desc": {
+    "vi": "Các cửa mạn và cầu lên tàu cho hành khách các hạng ở cảng Southampton.",
+    "en": "Side doors and gangways for passengers of every class at Southampton."
+   },
+   "deck": "D",
+   "map": {
+    "x": 380,
+    "y": 134
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "estimate",
+   "sources": [
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "dai-chi-huy",
+   "group": "dieu-khien",
+   "name": {
+    "vi": "Đài chỉ huy",
+    "en": "Bridge"
+   },
+   "desc": {
+    "vi": "Nơi đặt bánh lái, điện báo máy; thuyền trưởng Smith và sĩ quan trực điều khiển tàu từ đây.",
+    "en": "Housed the helm and engine-room telegraphs; Captain Smith and the watch officers steered from here."
+   },
+   "deck": "Boat",
+   "map": {
+    "x": 230,
+    "y": 92
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "UK-INQ",
+    "US-INQ"
+   ]
+  },
+  {
+   "id": "phong-thuyen-truong",
+   "group": "dieu-khien",
+   "name": {
+    "vi": "Buồng thuyền trưởng",
+    "en": "Captain's quarters"
+   },
+   "desc": {
+    "vi": "Buồng của thuyền trưởng Edward Smith, kề đài chỉ huy trên boong thuyền.",
+    "en": "The quarters of Captain Edward Smith, next to the bridge on the Boat Deck."
+   },
+   "deck": "Boat",
+   "map": {
+    "x": 270,
+    "y": 92
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "estimate",
+   "sources": [
+    "COMMONS",
+    "ET"
+   ]
+  },
+  {
+   "id": "phong-marconi",
+   "group": "dieu-khien",
+   "name": {
+    "vi": "Phòng vô tuyến Marconi",
+    "en": "Marconi wireless room"
+   },
+   "desc": {
+    "vi": "Phòng của Jack Phillips và Harold Bride, nơi gửi tín hiệu CQD/SOS từ khoảng 00:15.",
+    "en": "The room of Jack Phillips and Harold Bride, from which CQD/SOS was sent from about 00:15."
+   },
+   "deck": "Boat",
+   "map": {
+    "x": 350,
+    "y": 90
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "UK-INQ",
+    "US-INQ"
+   ]
+  },
+  {
+   "id": "phong-si-quan",
+   "group": "dieu-khien",
+   "name": {
+    "vi": "Khu ở của sĩ quan",
+    "en": "Officers' quarters"
+   },
+   "desc": {
+    "vi": "Buồng sĩ quan trên boong thuyền, phía sau đài chỉ huy.",
+    "en": "The officers' cabins on the Boat Deck, aft of the bridge."
+   },
+   "deck": "Boat",
+   "map": {
+    "x": 300,
+    "y": 92
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "estimate",
+   "sources": [
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "cau-thang-lon",
+   "group": "hang-nhat",
+   "name": {
+    "vi": "Cầu thang lớn phía trước",
+    "en": "Forward Grand Staircase"
+   },
+   "desc": {
+    "vi": "Cầu thang gỗ sồi có mái vòm kính và đồng hồ; nay không còn nguyên, chỉ còn khoảng trống ở xác tàu.",
+    "en": "An oak staircase beneath a glass dome with a clock; at the wreck only the open shaft remains."
+   },
+   "deck": "A",
+   "map": {
+    "x": 380,
+    "y": 106
+   },
+   "era": [
+    "1912",
+    "2026"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "COMMONS",
+    "NOAA"
+   ]
+  },
+  {
+   "id": "mai-vom-kinh",
+   "group": "hang-nhat",
+   "name": {
+    "vi": "Mái vòm kính",
+    "en": "Glass dome"
+   },
+   "desc": {
+    "vi": "Mái vòm kính trên Cầu thang lớn lấy sáng tự nhiên cho cầu thang.",
+    "en": "The glass dome over the Grand Staircase let in natural light."
+   },
+   "deck": "Boat",
+   "map": {
+    "x": 380,
+    "y": 94
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "dong-ho-cau-thang",
+   "group": "hang-nhat",
+   "name": {
+    "vi": "Đồng hồ và phù điêu cầu thang",
+    "en": "Staircase clock panel"
+   },
+   "desc": {
+    "vi": "Tấm phù điêu quanh đồng hồ ở đầu cầu thang; chi tiết trang trí theo ảnh lịch sử.",
+    "en": "The carved panel around the clock at the head of the staircase, reconstructed from historical photos."
+   },
+   "deck": "A",
+   "map": {
+    "x": 380,
+    "y": 104
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "estimate",
+   "sources": [
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "sanh-hang-nhat",
+   "group": "hang-nhat",
+   "name": {
+    "vi": "Sảnh chờ hạng nhất",
+    "en": "First-class entrance hall"
+   },
+   "desc": {
+    "vi": "Sảnh dưới chân cầu thang mỗi boong, nối với thang máy hạng nhất.",
+    "en": "The landing at the foot of each staircase level, connected to the first-class elevators."
+   },
+   "deck": "A",
+   "map": {
+    "x": 390,
+    "y": 106
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "estimate",
+   "sources": [
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "thang-may",
+   "group": "hang-nhat",
+   "name": {
+    "vi": "Thang máy hạng nhất",
+    "en": "First-class elevators"
+   },
+   "desc": {
+    "vi": "Ba thang máy chạy giữa các boong hạng nhất (nhiều nguồn ghi ba chiếc).",
+    "en": "Three elevators served the first-class decks."
+   },
+   "deck": "A",
+   "map": {
+    "x": 372,
+    "y": 116
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "COMMONS",
+    "ET"
+   ]
+  },
+  {
+   "id": "phong-tiep-khach",
+   "group": "hang-nhat",
+   "name": {
+    "vi": "Phòng tiếp khách hạng nhất",
+    "en": "First-class reception room"
+   },
+   "desc": {
+    "vi": "Phòng đợi trước phòng ăn hạng nhất trên boong D, nơi nghe nhạc trước bữa tối.",
+    "en": "The waiting room in front of the first-class dining saloon on D Deck, with music before dinner."
+   },
+   "deck": "D",
+   "map": {
+    "x": 440,
+    "y": 134
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "estimate",
+   "sources": [
+    "COMMONS",
+    "ET"
+   ]
+  },
+  {
+   "id": "phong-an-hang-nhat",
+   "group": "hang-nhat",
+   "name": {
+    "vi": "Phòng ăn hạng nhất",
+    "en": "First-class dining saloon"
+   },
+   "desc": {
+    "vi": "Phòng ăn rộng nhất trên tàu, chứa khoảng 550 người một lượt (ước tính).",
+    "en": "The largest room on the ship, seating roughly 550 diners (estimated)."
+   },
+   "deck": "D",
+   "map": {
+    "x": 470,
+    "y": 134
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "estimate",
+   "sources": [
+    "COMMONS",
+    "ET"
+   ]
+  },
+  {
+   "id": "nha-hang-a-la-carte",
+   "group": "hang-nhat",
+   "name": {
+    "vi": "Nhà hàng à la carte",
+    "en": "À la carte restaurant"
+   },
+   "desc": {
+    "vi": "Nhà hàng riêng trên boong B do Gatti điều hành, thực khách trả thêm tiền.",
+    "en": "A private restaurant on B Deck run by the Gatti company, with extra charge."
+   },
+   "deck": "B",
+   "map": {
+    "x": 410,
+    "y": 114
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "ET",
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "cafe-parisien",
+   "group": "hang-nhat",
+   "name": {
+    "vi": "Café Parisien",
+    "en": "Café Parisien"
+   },
+   "desc": {
+    "vi": "Quán cà phê kiểu Pháp trên boong B, nhìn ra lối dạo.",
+    "en": "A French-style café on B Deck with a view onto the promenade."
+   },
+   "deck": "B",
+   "map": {
+    "x": 430,
+    "y": 114
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "ET",
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "verandah",
+   "group": "hang-nhat",
+   "name": {
+    "vi": "Verandah (quán hiên cây)",
+    "en": "Verandah and Palm Court"
+   },
+   "desc": {
+    "vi": "Quán có giàn cây leo ở cuối boong A, cho khách hạng nhất nghỉ ngơi (vị trí boong còn cần đối chiếu).",
+    "en": "A trellis-decorated café at the aft end of the first-class area (deck location needs cross-checking)."
+   },
+   "deck": "A",
+   "map": {
+    "x": 500,
+    "y": 106
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "estimate",
+   "sources": [
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "phong-hut-thuoc-1",
+   "group": "hang-nhat",
+   "name": {
+    "vi": "Phòng hút thuốc hạng nhất",
+    "en": "First-class smoking room"
+   },
+   "desc": {
+    "vi": "Phòng nội thất gỗ tối cho nam khách trên boong A, ở phía đuôi các khu hạng nhất.",
+    "en": "A dark-wood room for men on A Deck, at the aft end of the first-class areas."
+   },
+   "deck": "A",
+   "map": {
+    "x": 540,
+    "y": 106
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "ET",
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "phong-khach-hang-nhat",
+   "group": "hang-nhat",
+   "name": {
+    "vi": "Phòng khách hạng nhất",
+    "en": "First-class lounge"
+   },
+   "desc": {
+    "vi": "Phòng khách kiểu Pháp thế kỷ 17, nơi hành khách trò chuyện và nghe nhạc.",
+    "en": "A lounge in 17th-century French style for conversation and music."
+   },
+   "deck": "A",
+   "map": {
+    "x": 440,
+    "y": 106
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "ET",
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "phong-doc-viet",
+   "group": "hang-nhat",
+   "name": {
+    "vi": "Phòng đọc và viết",
+    "en": "Reading and writing room"
+   },
+   "desc": {
+    "vi": "Phòng yên tĩnh trên boong A với bàn viết dành cho phụ nữ hạng nhất.",
+    "en": "A quiet room on A Deck with writing desks, mainly used by first-class women."
+   },
+   "deck": "A",
+   "map": {
+    "x": 420,
+    "y": 106
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "ET",
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "phong-gym",
+   "group": "hang-nhat",
+   "name": {
+    "vi": "Phòng tập thể dục",
+    "en": "Gymnasium"
+   },
+   "desc": {
+    "vi": "Phòng tập có máy đạp xe, máy chèo và ngựa cơ khí, trên boong thuyền.",
+    "en": "Equipped with stationary bikes, a rowing machine and mechanical horses, on the Boat Deck."
+   },
+   "deck": "Boat",
+   "map": {
+    "x": 420,
+    "y": 92
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "ET",
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "be-boi",
+   "group": "hang-nhat",
+   "name": {
+    "vi": "Bể bơi nước mặn",
+    "en": "Swimming pool"
+   },
+   "desc": {
+    "vi": "Bể bơi nước mặn nóng trên boong F, một trong những tiện nghi hiếm trên tàu thời đó.",
+    "en": "A heated saltwater pool on F Deck, an unusual feature of the time."
+   },
+   "deck": "F",
+   "map": {
+    "x": 420,
+    "y": 154
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "ET",
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "phong-tam-tho",
+   "group": "hang-nhat",
+   "name": {
+    "vi": "Phòng tắm Thổ Nhĩ Kỳ",
+    "en": "Turkish bath"
+   },
+   "desc": {
+    "vi": "Phòng tắm hơi trang trí kiểu Ả Rập trên boong F, có phòng làm mát.",
+    "en": "An Arabic-style steam bath on F Deck with a cooling room."
+   },
+   "deck": "F",
+   "map": {
+    "x": 405,
+    "y": 154
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "ET",
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "san-squash",
+   "group": "hang-nhat",
+   "name": {
+    "vi": "Sân squash",
+    "en": "Squash court"
+   },
+   "desc": {
+    "vi": "Sân squash trên boong G, có người hướng dẫn.",
+    "en": "A squash court on G Deck with a professional attendant."
+   },
+   "deck": "G",
+   "map": {
+    "x": 430,
+    "y": 164
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "ET",
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "suite-b52",
+   "group": "hang-nhat",
+   "name": {
+    "vi": "Suite hạng nhất B-52/54/56",
+    "en": "B-52/54/56 parlour suites"
+   },
+   "desc": {
+    "vi": "Các suite có phòng khách riêng; B-52 do J. Bruce Ismay ở.",
+    "en": "Parlour suites with private sitting rooms; J. Bruce Ismay occupied B-52."
+   },
+   "deck": "B",
+   "map": {
+    "x": 420,
+    "y": 114
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "ET",
+    "US-INQ"
+   ]
+  },
+  {
+   "id": "cabin-hang-nhat",
+   "group": "hang-nhat",
+   "name": {
+    "vi": "Cabin hạng nhất",
+    "en": "First-class cabins"
+   },
+   "desc": {
+    "vi": "Cabin hạng nhất trên các boong A–E, nhiều phòng có phòng tắm riêng.",
+    "en": "First-class cabins on Decks A–E; some had private bathrooms."
+   },
+   "deck": "C",
+   "map": {
+    "x": 360,
+    "y": 124
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "ET",
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "phong-an-hang-nhi",
+   "group": "hang-nhi",
+   "name": {
+    "vi": "Phòng ăn hạng nhì",
+    "en": "Second-class dining saloon"
+   },
+   "desc": {
+    "vi": "Phòng ăn trên boong D với bàn dài và ghế xoay.",
+    "en": "The dining saloon on D Deck with long tables and swivel chairs."
+   },
+   "deck": "D",
+   "map": {
+    "x": 640,
+    "y": 134
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "ET",
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "thu-vien-hang-nhi",
+   "group": "hang-nhi",
+   "name": {
+    "vi": "Thư viện hạng nhì",
+    "en": "Second-class library"
+   },
+   "desc": {
+    "vi": "Phòng thư viện sáng, trên boong C, có tủ sách và bàn đọc.",
+    "en": "A light library on C Deck with bookcases and reading tables."
+   },
+   "deck": "C",
+   "map": {
+    "x": 650,
+    "y": 124
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "ET",
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "phong-hut-thuoc-2",
+   "group": "hang-nhi",
+   "name": {
+    "vi": "Phòng hút thuốc hạng nhì",
+    "en": "Second-class smoking room"
+   },
+   "desc": {
+    "vi": "Phòng hút thuốc cho nam khách hạng nhì trên boong B.",
+    "en": "A smoking room for second-class men on B Deck."
+   },
+   "deck": "B",
+   "map": {
+    "x": 660,
+    "y": 114
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "estimate",
+   "sources": [
+    "ET",
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "cau-thang-hang-nhi",
+   "group": "hang-nhi",
+   "name": {
+    "vi": "Cầu thang hạng nhì",
+    "en": "Second-class staircase"
+   },
+   "desc": {
+    "vi": "Cầu thang nối các boong hạng nhì, có thêm một thang máy.",
+    "en": "A staircase connecting second-class decks, with one elevator beside it."
+   },
+   "deck": "C",
+   "map": {
+    "x": 650,
+    "y": 124
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "ET",
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "cabin-hang-nhi",
+   "group": "hang-nhi",
+   "name": {
+    "vi": "Cabin hạng nhì",
+    "en": "Second-class cabins"
+   },
+   "desc": {
+    "vi": "Cabin 2–4 giường trên các boong D, E, F.",
+    "en": "Cabins with two to four berths on Decks D, E and F."
+   },
+   "deck": "E",
+   "map": {
+    "x": 650,
+    "y": 144
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "ET",
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "phong-chung-hang-ba",
+   "group": "hang-ba",
+   "name": {
+    "vi": "Phòng sinh hoạt chung hạng ba",
+    "en": "Third-class general room"
+   },
+   "desc": {
+    "vi": "Phòng chung hạng ba trên boong C/D, nơi chơi đàn, trò chuyện.",
+    "en": "The third-class common room on C/D deck for music and conversation."
+   },
+   "deck": "D",
+   "map": {
+    "x": 820,
+    "y": 134
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "estimate",
+   "sources": [
+    "ET",
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "phong-an-hang-ba",
+   "group": "hang-ba",
+   "name": {
+    "vi": "Phòng ăn hạng ba",
+    "en": "Third-class dining saloon"
+   },
+   "desc": {
+    "vi": "Phòng ăn trên boong F, bàn dài, dùng cho hạng ba.",
+    "en": "The dining saloon on F Deck with long tables, used by third class."
+   },
+   "deck": "F",
+   "map": {
+    "x": 760,
+    "y": 154
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "ET",
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "cabin-hang-ba",
+   "group": "hang-ba",
+   "name": {
+    "vi": "Cabin hạng ba",
+    "en": "Third-class cabins"
+   },
+   "desc": {
+    "vi": "Cabin 2–10 giường trên các boong E, F, G; đa số ở mũi và đuôi tàu.",
+    "en": "Cabins with two to ten berths on Decks E, F and G, mostly forward and aft."
+   },
+   "deck": "F",
+   "map": {
+    "x": 150,
+    "y": 154
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "ET",
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "cua-chan-hang-ba",
+   "group": "hang-ba",
+   "name": {
+    "vi": "Cửa và rào ngăn các hạng",
+    "en": "Class barriers (gates)"
+   },
+   "desc": {
+    "vi": "Có các cửa và rào giữa khu hạng ba và các khu khác; việc có bị khoá lúc chìm vẫn còn tranh luận.",
+    "en": "Barriers existed between third class and other areas; whether they were locked during the sinking remains debated."
+   },
+   "deck": "E",
+   "map": {
+    "x": 560,
+    "y": 144
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "disputed",
+   "sources": [
+    "UK-INQ",
+    "US-INQ"
+   ]
+  },
+  {
+   "id": "boong-hang-ba",
+   "group": "hang-ba",
+   "name": {
+    "vi": "Boong dạo hạng ba",
+    "en": "Third-class open deck"
+   },
+   "desc": {
+    "vi": "Khu boong ngoài trời hạng ba ở mũi (boong giếng) và đuôi tàu.",
+    "en": "The open decks for third class forward (well deck) and aft."
+   },
+   "deck": "C",
+   "map": {
+    "x": 140,
+    "y": 124
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "estimate",
+   "sources": [
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "noi-hoi",
+   "group": "ha-tang",
+   "name": {
+    "vi": "Buồng nồi hơi",
+    "en": "Boiler rooms"
+   },
+   "desc": {
+    "vi": "29 nồi hơi trong 6 buồng nồi hơi, 159 lò đốt; thợ đốt than làm việc theo ca.",
+    "en": "29 boilers in six boiler rooms with 159 furnaces; stokers worked in shifts."
+   },
+   "deck": "Tank Top",
+   "map": {
+    "x": 300,
+    "y": 172
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "UK-INQ",
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "buong-dot-than",
+   "group": "ha-tang",
+   "name": {
+    "vi": "Hầm than và lối đưa than",
+    "en": "Coal bunkers"
+   },
+   "desc": {
+    "vi": "Hầm than dọc hai bên buồng nồi hơi; một đám cháy hầm than đã được báo cáo trước chuyến đi.",
+    "en": "Coal bunkers along the boiler rooms; a bunker fire was reported before the voyage."
+   },
+   "deck": "Orlop",
+   "map": {
+    "x": 290,
+    "y": 166
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "disputed",
+   "sources": [
+    "UK-INQ",
+    "ET"
+   ]
+  },
+  {
+   "id": "khoang-may",
+   "group": "ha-tang",
+   "name": {
+    "vi": "Khoang máy",
+    "en": "Engine room"
+   },
+   "desc": {
+    "vi": "Hai động cơ pittông ba lần giãn nở cho chân vịt ngoài, một tuabin áp thấp cho chân vịt giữa.",
+    "en": "Two triple-expansion reciprocating engines drove the outer propellers; a low-pressure turbine drove the centre one."
+   },
+   "deck": "Tank Top",
+   "map": {
+    "x": 700,
+    "y": 172
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "COMMONS",
+    "ET"
+   ]
+  },
+  {
+   "id": "phong-may-phat-dien",
+   "group": "ha-tang",
+   "name": {
+    "vi": "Phòng phát điện",
+    "en": "Electric engine room"
+   },
+   "desc": {
+    "vi": "Bốn máy phát điện phục vụ đèn và thiết bị; điện duy trì đến khoảng 02:18.",
+    "en": "Four generators supplied lighting and equipment; power lasted until about 02:18."
+   },
+   "deck": "Tank Top",
+   "map": {
+    "x": 620,
+    "y": 172
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "UK-INQ",
+    "ET"
+   ]
+  },
+  {
+   "id": "ham-hang",
+   "group": "ha-tang",
+   "name": {
+    "vi": "Hầm hàng",
+    "en": "Cargo holds"
+   },
+   "desc": {
+    "vi": "Các hầm hàng ở mũi và đuôi chứa hành lý, hàng hoá.",
+    "en": "Cargo holds forward and aft carried baggage and freight."
+   },
+   "deck": "Orlop",
+   "map": {
+    "x": 120,
+    "y": 176
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "COMMONS",
+    "ET"
+   ]
+  },
+  {
+   "id": "nha-bep",
+   "group": "ha-tang",
+   "name": {
+    "vi": "Nhà bếp chính",
+    "en": "Galley"
+   },
+   "desc": {
+    "vi": "Nhà bếp trên boong D phục vụ nhiều phòng ăn; có nhiều đầu bếp và phụ bếp.",
+    "en": "The main galley on D Deck served several dining rooms with many cooks and assistants."
+   },
+   "deck": "D",
+   "map": {
+    "x": 560,
+    "y": 134
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "ET",
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "phong-thu",
+   "group": "ha-tang",
+   "name": {
+    "vi": "Phòng phân loại thư",
+    "en": "Mail sorting room"
+   },
+   "desc": {
+    "vi": "Phòng thư trên boong G; thư và bưu kiện được chuyển lên cao khi nước dâng.",
+    "en": "The mail sorting room on G Deck; mail was moved up as the water rose."
+   },
+   "deck": "G",
+   "map": {
+    "x": 260,
+    "y": 164
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "US-INQ",
+    "UK-INQ"
+   ]
+  },
+  {
+   "id": "khoang-kin",
+   "group": "ha-tang",
+   "name": {
+    "vi": "Khoang kín nước và cửa kín",
+    "en": "Watertight compartments and doors"
+   },
+   "desc": {
+    "vi": "16 khoang kín nước; cửa kín được đóng từ đài chỉ huy ngay sau va chạm.",
+    "en": "16 watertight compartments; the doors were closed from the bridge right after the collision."
+   },
+   "deck": "Tank Top",
+   "map": {
+    "x": 230,
+    "y": 178
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "UK-INQ",
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "lo-dong-co-1",
+   "group": "ha-tang",
+   "name": {
+    "vi": "Vị trí vết thủng mạn phải",
+    "en": "Collision damage area"
+   },
+   "desc": {
+    "vi": "Vùng mạn phải phía mũi, tổn hại kéo dài qua khoảng 5–6 khoang đầu (hình dạng vết thủng được tranh luận).",
+    "en": "Starboard bow area; damage reached about five to six forward compartments (exact shape is debated)."
+   },
+   "deck": "Orlop",
+   "map": {
+    "x": 200,
+    "y": 170
+   },
+   "era": [
+    "1912"
+   ],
+   "certainty": "disputed",
+   "sources": [
+    "UK-INQ",
+    "US-INQ"
+   ]
+  },
+  {
+   "id": "xuong-harland",
+   "group": "hai-trinh",
+   "name": {
+    "vi": "Xưởng đóng tàu Harland & Wolff, Belfast",
+    "en": "Harland & Wolff shipyard, Belfast"
+   },
+   "desc": {
+    "vi": "Nơi tàu được đóng, hạ thuỷ ngày 31/5/1911 và hoàn thiện đầu 1912.",
+    "en": "Where the ship was built, launched on 31 May 1911 and fitted out into early 1912."
+   },
+   "deck": null,
+   "map": null,
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "COMMONS",
+    "ET"
+   ]
+  },
+  {
+   "id": "cang-southampton",
+   "group": "hai-trinh",
+   "name": {
+    "vi": "Cảng Southampton",
+    "en": "Southampton"
+   },
+   "desc": {
+    "vi": "Cảng khởi hành ngày 10/4/1912 (khoảng giữa trưa).",
+    "en": "The port of departure on 10 April 1912 (around midday)."
+   },
+   "deck": null,
+   "map": null,
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "UK-INQ",
+    "ET"
+   ]
+  },
+  {
+   "id": "cang-cherbourg",
+   "group": "hai-trinh",
+   "name": {
+    "vi": "Cherbourg, Pháp",
+    "en": "Cherbourg, France"
+   },
+   "desc": {
+    "vi": "Điểm dừng tối 10/4; hành khách lên tàu bằng tàu nhỏ vì tàu neo ngoài khơi.",
+    "en": "Stop on the evening of 10 April; passengers boarded by tender as the ship anchored offshore."
+   },
+   "deck": null,
+   "map": null,
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "UK-INQ",
+    "ET"
+   ]
+  },
+  {
+   "id": "cang-queenstown",
+   "group": "hai-trinh",
+   "name": {
+    "vi": "Queenstown (Cobh), Ireland",
+    "en": "Queenstown (Cobh), Ireland"
+   },
+   "desc": {
+    "vi": "Điểm dừng cuối ngày 11/4; chuyến đi tiếp sang Đại Tây Dương.",
+    "en": "Final port call on 11 April before the Atlantic crossing."
+   },
+   "deck": null,
+   "map": null,
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "UK-INQ",
+    "ET"
+   ]
+  },
+  {
+   "id": "vi-tri-va-cham",
+   "group": "hai-trinh",
+   "name": {
+    "vi": "Vùng biển va chạm",
+    "en": "Collision area"
+   },
+   "desc": {
+    "vi": "Vị trí Boxhall tính ~41°46'N 50°14'W; vị trí xác tàu cách đó khoảng 13 hải lý (xem facts).",
+    "en": "Boxhall's computed position was ~41°46'N 50°14'W; the wreck lies roughly 13 nmi away (see facts)."
+   },
+   "deck": null,
+   "map": null,
+   "era": [
+    "1912"
+   ],
+   "certainty": "estimate",
+   "sources": [
+    "UK-INQ",
+    "US-INQ"
+   ]
+  },
+  {
+   "id": "tang-bang",
+   "group": "hai-trinh",
+   "name": {
+    "vi": "Tảng băng",
+    "en": "The iceberg"
+   },
+   "desc": {
+    "vi": "Tảng băng trôi từ Greenland; kích thước và hình dạng chỉ biết qua lời khai và ảnh tảng băng khác.",
+    "en": "A Greenland iceberg; its size and shape are known only through testimony and photos of other bergs."
+   },
+   "deck": null,
+   "map": null,
+   "era": [
+    "1912"
+   ],
+   "certainty": "disputed",
+   "sources": [
+    "UK-INQ",
+    "US-INQ"
+   ]
+  },
+  {
+   "id": "californian",
+   "group": "hai-trinh",
+   "name": {
+    "vi": "Tàu Californian",
+    "en": "SS Californian"
+   },
+   "desc": {
+    "vi": "Tàu dừng giữa băng gần đó; thấy đèn một tàu và pháo hiệu nhưng không tới ứng cứu (vị trí còn tranh cãi).",
+    "en": "Stopped in ice nearby; saw lights and rockets but did not respond (its distance is disputed)."
+   },
+   "deck": null,
+   "map": null,
+   "era": [
+    "1912"
+   ],
+   "certainty": "disputed",
+   "sources": [
+    "UK-INQ",
+    "US-INQ"
+   ]
+  },
+  {
+   "id": "carpathia",
+   "group": "hai-trinh",
+   "name": {
+    "vi": "Tàu Carpathia",
+    "en": "RMS Carpathia"
+   },
+   "desc": {
+    "vi": "Tàu cứu hộ tới khoảng 04:00 và đón 705 người sống sót (số có thể lệch nhẹ giữa các nguồn).",
+    "en": "The rescue ship arrived about 04:00 and took on 705 survivors (figures vary slightly)."
+   },
+   "deck": null,
+   "map": null,
+   "era": [
+    "1912"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "UK-INQ",
+    "US-INQ"
+   ]
+  },
+  {
+   "id": "xac-mui",
+   "group": "xac-tau",
+   "name": {
+    "vi": "Nửa mũi xác tàu",
+    "en": "Wreck: bow section"
+   },
+   "desc": {
+    "vi": "Nửa mũi ở độ sâu khoảng 3.800 m, khá nguyên vẹn nhưng phủ rusticles (khối gỉ).",
+    "en": "The bow lies at about 3,800 m, relatively intact but covered in rusticles."
+   },
+   "deck": null,
+   "map": {
+    "x": 150,
+    "y": 150
+   },
+   "era": [
+    "2026"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "NOAA"
+   ]
+  },
+  {
+   "id": "xac-duoi",
+   "group": "xac-tau",
+   "name": {
+    "vi": "Nửa đuôi xác tàu",
+    "en": "Wreck: stern section"
+   },
+   "desc": {
+    "vi": "Nửa đuôi hư hại nặng, cách nửa mũi khoảng 600 m.",
+    "en": "The stern is heavily damaged, about 600 m from the bow section."
+   },
+   "deck": null,
+   "map": {
+    "x": 850,
+    "y": 150
+   },
+   "era": [
+    "2026"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "NOAA"
+   ]
+  },
+  {
+   "id": "xac-cau-thang",
+   "group": "xac-tau",
+   "name": {
+    "vi": "Khoảng trống Cầu thang lớn",
+    "en": "Wreck: Grand Staircase void"
+   },
+   "desc": {
+    "vi": "Cầu thang gỗ đã mục; còn khung kim loại và khoảng trống nhìn thấy qua ảnh ROV.",
+    "en": "The wooden staircase has gone; ROV images show the metal frame and the open shaft."
+   },
+   "deck": "A",
+   "map": {
+    "x": 380,
+    "y": 106
+   },
+   "era": [
+    "2026"
+   ],
+   "certainty": "estimate",
+   "sources": [
+    "NOAA"
+   ]
+  },
+  {
+   "id": "xac-banh-lai",
+   "group": "xac-tau",
+   "name": {
+    "vi": "Bánh lái và chân vịt (xác tàu)",
+    "en": "Wreck: rudder and propellers"
+   },
+   "desc": {
+    "vi": "Bánh lái và chân vịt phần đuôi vẫn nhìn thấy; ảnh ROV ghi nhận nhiều lần.",
+    "en": "The stern's rudder and propellers are still visible and have been imaged repeatedly by ROVs."
+   },
+   "deck": "Tank Top",
+   "map": {
+    "x": 985,
+    "y": 176
+   },
+   "era": [
+    "2026"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "NOAA"
+   ]
+  },
+  {
+   "id": "xac-thanh-mui",
+   "group": "xac-tau",
+   "name": {
+    "vi": "Lan can mũi tàu (xác tàu)",
+    "en": "Wreck: bow railing"
+   },
+   "desc": {
+    "vi": "Lan can và tời neo ở mũi vẫn nhận ra được dù phủ gỉ.",
+    "en": "The bow railing and anchor gear remain recognisable under rust."
+   },
+   "deck": "Boat",
+   "map": {
+    "x": 20,
+    "y": 118
+   },
+   "era": [
+    "2026"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "NOAA"
+   ]
+  },
+  {
+   "id": "bai-vat-dung",
+   "group": "xac-tau",
+   "name": {
+    "vi": "Bãi vật dụng",
+    "en": "Debris field"
+   },
+   "desc": {
+    "vi": "Giữa hai nửa là bãi đồ vật rải rác: giày, tách, chai... cần giữ tôn trọng khu mộ.",
+    "en": "Between the halves lies a field of objects (shoes, cups, bottles); the site is treated as a grave."
+   },
+   "deck": null,
+   "map": {
+    "x": 500,
+    "y": 175
+   },
+   "era": [
+    "2026"
+   ],
+   "certainty": "certain",
+   "sources": [
+    "NOAA"
+   ]
+  },
+  {
+   "id": "xac-noi-hoi",
+   "group": "xac-tau",
+   "name": {
+    "vi": "Nồi hơi lộ ra (xác tàu)",
+    "en": "Wreck: exposed boilers"
+   },
+   "desc": {
+    "vi": "Một số nồi hơi nằm lộ trên đáy biển gần chỗ thân tàu gãy.",
+    "en": "Some boilers lie exposed on the seabed near where the hull separated."
+   },
+   "deck": "Tank Top",
+   "map": {
+    "x": 500,
+    "y": 172
+   },
+   "era": [
+    "2026"
+   ],
+   "certainty": "estimate",
+   "sources": [
+    "NOAA"
+   ]
+  }
+ ]
+}

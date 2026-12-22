@@ -1,0 +1,377 @@
+{
+ "facts": [
+  {
+   "id": "length",
+   "label": {
+    "vi": "Chiều dài",
+    "en": "Length"
+   },
+   "value": 269.1,
+   "unit": "m",
+   "note": {
+    "vi": "Khoảng 882 ft 9 in.",
+    "en": "About 882 ft 9 in."
+   },
+   "certainty": "certain",
+   "sources": [
+    "COMMONS",
+    "ET"
+   ]
+  },
+  {
+   "id": "beam",
+   "label": {
+    "vi": "Chiều rộng",
+    "en": "Beam"
+   },
+   "value": 28.2,
+   "unit": "m",
+   "note": {
+    "vi": "Khoảng 92 ft 6 in.",
+    "en": "About 92 ft 6 in."
+   },
+   "certainty": "certain",
+   "sources": [
+    "COMMONS",
+    "ET"
+   ]
+  },
+  {
+   "id": "height-keel-funnel",
+   "label": {
+    "vi": "Cao từ keel tới đỉnh ống khói",
+    "en": "Height keel to funnel top"
+   },
+   "value": 53,
+   "unit": "m",
+   "note": {
+    "vi": "Ước chừng; kế hoạch ghi từ mặt nước, cần đối chiếu bản vẽ.",
+    "en": "Approximate; to be checked against the plans."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "gross-tonnage",
+   "label": {
+    "vi": "Tổng dung tích",
+    "en": "Gross tonnage"
+   },
+   "value": 46328,
+   "unit": "GRT",
+   "note": {
+    "vi": "Con số chính thức khi hoàn thiện.",
+    "en": "Official figure at completion."
+   },
+   "certainty": "certain",
+   "sources": [
+    "ET",
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "funnels",
+   "label": {
+    "vi": "Số ống khói",
+    "en": "Funnels"
+   },
+   "value": 4,
+   "unit": "",
+   "note": {
+    "vi": "Ống thứ tư để thông gió, không nối nồi hơi.",
+    "en": "The fourth was for ventilation only."
+   },
+   "certainty": "certain",
+   "sources": [
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "propellers",
+   "label": {
+    "vi": "Số chân vịt",
+    "en": "Propellers"
+   },
+   "value": 3,
+   "unit": "",
+   "note": {
+    "vi": "Hai chân vịt ngoài và một chân vịt giữa.",
+    "en": "Two outer and one central propeller."
+   },
+   "certainty": "certain",
+   "sources": [
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "boilers",
+   "label": {
+    "vi": "Nồi hơi",
+    "en": "Boilers"
+   },
+   "value": 29,
+   "unit": "",
+   "note": {
+    "vi": "24 nồi hai đầu và 5 nồi một đầu, 159 lò đốt.",
+    "en": "24 double-ended and 5 single-ended, 159 furnaces."
+   },
+   "certainty": "certain",
+   "sources": [
+    "UK-INQ",
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "compartments",
+   "label": {
+    "vi": "Khoang kín nước",
+    "en": "Watertight compartments"
+   },
+   "value": 16,
+   "unit": "",
+   "note": {
+    "vi": "Chia bởi 15 vách ngăn.",
+    "en": "Created by 15 bulkheads."
+   },
+   "certainty": "certain",
+   "sources": [
+    "UK-INQ",
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "lifeboats",
+   "label": {
+    "vi": "Số xuồng",
+    "en": "Lifeboats"
+   },
+   "value": 20,
+   "unit": "",
+   "note": {
+    "vi": "16 xuồng gỗ và 4 xuồng gấp.",
+    "en": "16 wooden and 4 collapsible."
+   },
+   "certainty": "certain",
+   "sources": [
+    "UK-INQ",
+    "US-INQ"
+   ]
+  },
+  {
+   "id": "lifeboat-capacity",
+   "label": {
+    "vi": "Sức chứa các xuồng",
+    "en": "Lifeboat capacity"
+   },
+   "value": 1178,
+   "unit": "người",
+   "note": {
+    "vi": "Tổng sức chứa danh nghĩa của 20 xuồng.",
+    "en": "Nominal capacity of all 20 boats."
+   },
+   "certainty": "certain",
+   "sources": [
+    "UK-INQ",
+    "US-INQ"
+   ]
+  },
+  {
+   "id": "people-aboard",
+   "label": {
+    "vi": "Người trên tàu",
+    "en": "People aboard"
+   },
+   "value": 2224,
+   "unit": "người",
+   "note": {
+    "vi": "Ước tính; các nguồn ghi khoảng 2.208-2.229.",
+    "en": "Estimate; sources vary roughly 2,208-2,229."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "US-INQ",
+    "UK-INQ",
+    "ET"
+   ]
+  },
+  {
+   "id": "lost-range",
+   "label": {
+    "vi": "Số người mất",
+    "en": "People lost"
+   },
+   "value": "1490-1517",
+   "unit": "người",
+   "note": {
+    "vi": "Dải số liệu: tuỳ nguồn và cách đếm; không có con số duy nhất.",
+    "en": "A range depending on source and counting method."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "US-INQ",
+    "UK-INQ",
+    "ET"
+   ]
+  },
+  {
+   "id": "survivors-carpathia",
+   "label": {
+    "vi": "Người được Carpathia cứu",
+    "en": "Rescued by Carpathia"
+   },
+   "value": 705,
+   "unit": "người",
+   "note": {
+    "vi": "Một số nguồn lệch một vài người.",
+    "en": "Some sources differ by a few."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "UK-INQ",
+    "US-INQ"
+   ]
+  },
+  {
+   "id": "speed-collision",
+   "label": {
+    "vi": "Tốc độ lúc va chạm",
+    "en": "Speed at collision"
+   },
+   "value": 22,
+   "unit": "hải lý/giờ",
+   "note": {
+    "vi": "Khoảng 22 hải lý/giờ (~41 km/h), ước tính theo vòng quay chân vịt.",
+    "en": "About 22 knots (~41 km/h), estimated from propeller revolutions."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "UK-INQ",
+    "US-INQ"
+   ]
+  },
+  {
+   "id": "launch-date",
+   "label": {
+    "vi": "Ngày hạ thuỷ",
+    "en": "Launch date"
+   },
+   "value": "31/5/1911",
+   "unit": "",
+   "note": {
+    "vi": "Tại Belfast.",
+    "en": "At Belfast."
+   },
+   "certainty": "certain",
+   "sources": [
+    "ET",
+    "COMMONS"
+   ]
+  },
+  {
+   "id": "departure-date",
+   "label": {
+    "vi": "Ngày khởi hành",
+    "en": "Departure"
+   },
+   "value": "10/4/1912",
+   "unit": "",
+   "note": {
+    "vi": "Từ Southampton; tới Cherbourg tối cùng ngày, Queenstown ngày 11/4.",
+    "en": "From Southampton; Cherbourg that evening, Queenstown on 11 April."
+   },
+   "certainty": "certain",
+   "sources": [
+    "UK-INQ",
+    "ET"
+   ]
+  },
+  {
+   "id": "collision-position",
+   "label": {
+    "vi": "Vị trí báo trong lúc cầu cứu",
+    "en": "Position sent in distress"
+   },
+   "value": "41°46'N 50°14'W",
+   "unit": "",
+   "note": {
+    "vi": "Do Boxhall tính; vị trí xác tàu thực cách khoảng 13 hải lý về phía đông-nam.",
+    "en": "Calculated by Boxhall; the actual wreck is about 13 nmi away to the south-east."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "UK-INQ",
+    "US-INQ"
+   ]
+  },
+  {
+   "id": "wreck-position",
+   "label": {
+    "vi": "Vị trí xác tàu",
+    "en": "Wreck position"
+   },
+   "value": "41°43'N 49°56'W",
+   "unit": "",
+   "note": {
+    "vi": "Phát hiện bởi đoàn Ballard ngày 1/9/1985.",
+    "en": "Found by Ballard's team on 1 September 1985."
+   },
+   "certainty": "certain",
+   "sources": [
+    "NOAA"
+   ]
+  },
+  {
+   "id": "wreck-depth",
+   "label": {
+    "vi": "Độ sâu xác tàu",
+    "en": "Wreck depth"
+   },
+   "value": 3800,
+   "unit": "m",
+   "note": {
+    "vi": "Khoảng 3.800 m (3.784-3.810 m tuỳ chỗ đo).",
+    "en": "About 3,800 m depending on where measured."
+   },
+   "certainty": "certain",
+   "sources": [
+    "NOAA"
+   ]
+  },
+  {
+   "id": "wreck-distance",
+   "label": {
+    "vi": "Cách Newfoundland",
+    "en": "Distance from Newfoundland"
+   },
+   "value": 600,
+   "unit": "km",
+   "note": {
+    "vi": "Khoảng 370 dặm, hướng đông-nam đảo.",
+    "en": "About 370 miles south-south-east of the island."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "NOAA"
+   ]
+  },
+  {
+   "id": "wreck-sections-gap",
+   "label": {
+    "vi": "Khoảng cách hai nửa",
+    "en": "Gap between sections"
+   },
+   "value": 600,
+   "unit": "m",
+   "note": {
+    "vi": "Hai nửa nằm cách nhau khoảng 600 m.",
+    "en": "The two main sections lie about 600 m apart."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "NOAA"
+   ]
+  }
+ ]
+}

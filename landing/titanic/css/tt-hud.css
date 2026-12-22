@@ -1,0 +1,47 @@
+/* Khe HUD (tt-hud.js): vị trí DUY NHẤT của mọi phần tử nổi. TL thoát · TC tiêu đề (tự mờ) · TR nút phụ ⋯ · R2 dải mảnh thứ hai · BL cần ảo · BR một nút hành động · BC phụ đề · BB dải đáy phim.
+   Vùng cảnh = màn trừ bảng bên phải (--pw). Màu chỉ dùng biến token. Biến --hs-* do JS đặt trên #tt-ui (chỗ phụ đề, dải thứ hai). */
+.tt-ui { --hs-l: 12px; --hs-r: calc(12px + var(--pw, 0px)); --hs-t: max(14px, env(safe-area-inset-top)); --hs-b: calc(var(--safe-b) + 24px); --hs-r2: calc(var(--hs-t) + 50px); }
+[data-hud-slot] { position: absolute; z-index: 7; }
+[data-hud-yield] { visibility: hidden !important; pointer-events: none !important; }
+.tt-hs-top { display: contents; }
+/* TL: một nút tròn 44px, không chữ */
+[data-hud-slot="TL"] { top: var(--hs-t); left: var(--hs-l); }
+.tt-wexit[data-hud-slot="TL"] { width: 44px; min-height: 44px; height: 44px; padding: 0; border-radius: 50%; display: grid; place-items: center; }
+.tt-wexit[data-hud-slot="TL"] .tt-ic svg { width: 24px; height: 24px; }
+/* TC: tiêu đề một dòng giữa hai nút, tự mờ sau vài giây (opacity tức thời khi Giảm chuyển động) */
+.tt-wname[data-hud-slot="TC"] { top: var(--hs-t); left: calc(var(--hs-l) + 54px); right: calc(var(--hs-r) + 54px); width: fit-content; max-width: calc(100% - var(--hs-l) - var(--hs-r) - 108px); margin-inline: auto;
+  min-height: 44px; padding: 6px 16px; border-radius: 22px; display: flex; align-items: center; justify-content: center; text-align: center; pointer-events: none; transition: opacity .4s; }
+.tt-wname[data-hud-slot="TC"] b { display: block; font-size: .88rem; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; text-wrap: balance; }
+.tt-wname.tt-hs-dim { opacity: 0; }
+html[data-tt-motion="reduce"] .tt-wname[data-hud-slot="TC"] { transition: none; }
+/* TR: nút phụ. Khi đi bộ, Ngày/Đêm gộp vào nút ⋯ (menu thả xuống) thay vì nút tròn nổi riêng */
+.tt-walking .tt-tod[data-hud-slot="TR"] { top: var(--hs-t); right: var(--hs-r); bottom: auto; flex-direction: column-reverse; }
+.tt-walking .tt-todfab { width: 44px; height: 44px; }
+.tt-walking .tt-todfab .tt-ic { display: none; }
+.tt-walking .tt-todfab::after { content: ""; width: 22px; height: 5px; background: radial-gradient(circle, currentColor 2.2px, transparent 2.7px) 0 0 / 7.34px 5px repeat-x; }
+/* R2: dải mảnh 32px ngay dưới tiêu đề (đồng hồ Đêm / độ sâu ROV). Khi đi bộ đồng hồ chỉ còn ⏸ giờ ● (tên mốc, tốc độ, ✕ ẩn; chạm ● mở thẻ mốc) */
+.tt-walking .tt-nhud { top: var(--hs-r2); bottom: auto; left: var(--hs-l); right: var(--hs-r); width: auto; align-items: center; }
+.tt-walking .tt-nchip { width: auto; max-width: 100%; height: 32px; }
+.tt-walking .tt-nchip :is(.tt-nsp, .tt-nx, .tt-nttl) { display: none; }
+.tt-walking .tt-nopen { flex: none; width: 44px; margin: -6px 0; padding: 0; justify-content: center; }
+.tt-nhud .tt-nchip { height: 32px; }
+.tt-nhud .tt-nchip :is(.tt-nb, .tt-nsp, .tt-nopen) { margin-top: -6px; margin-bottom: -6px; }
+.tt-rhud[data-hud-slot="R2"] { top: var(--hs-r2); left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - var(--hs-l) - var(--hs-r)); }
+/* BL: cần ảo (không có gì khác đè lên) */
+.tt-wpad[data-hud-slot="BL"] { left: 16px; bottom: var(--hs-b); }
+/* BR: MỘT nút hành động ngữ cảnh (Ra boong / Vào trong / Đi tới / Bỏ qua khi dịch chuyển), cùng cỡ, ngang tâm cần ảo; Bỏ qua thay chỗ nút ngữ cảnh */
+.tt-ctx[data-hud-slot="BR"], .tt-skip[data-hud-slot="BR"] { right: var(--hs-r); left: auto; transform: none; bottom: calc(var(--stack) + 64px); min-width: 124px; max-width: min(260px, calc(100% - 24px)); min-height: 44px; padding: 6px 16px; font-size: .88rem; }
+.tt-walking .tt-ctx[data-hud-slot="BR"], .tt-walking .tt-skip[data-hud-slot="BR"] { bottom: calc(var(--hs-b) + 52px); max-width: min(230px, calc(100% - 190px - var(--pw, 0px))); }
+.tt-skip[data-hud-slot="BR"] { bottom: calc(var(--hs-b) + 52px); z-index: 45; }
+.tt-skipping .tt-ctx { display: none; }
+.tt-rcol[data-hud-slot="BR"] { right: var(--hs-r); bottom: var(--hs-b); }
+/* BC: phụ đề (một câu, nút ✕ nằm trong chip) và gợi ý điều khiển (chỉ lần đầu); nằm TRÊN cần ảo/nút hành động, không chui dưới */
+.tt-sub[data-hud-slot="BC"], .tt-hud-hint[data-hud-slot="BC"] { left: var(--hs-bcl, 12px); right: var(--hs-bcr, calc(var(--hs-r) + 60px)); bottom: var(--hs-bc, calc(var(--stack) + 6px)); margin-inline: auto; width: fit-content; max-width: min(520px, calc(100% - var(--hs-bcl, 12px) - var(--hs-bcr, 72px))); }
+.tt-walking .tt-sub-t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tt-hud-hint { padding: 8px 14px; border-radius: 16px; font-size: .8rem; line-height: 1.3; text-align: center; color: var(--label); pointer-events: none; }
+.tt-hud-hint[hidden] { display: none; }
+/* BB: dải đáy của phim (thẻ chú thích + thanh điều khiển) */
+.tt-vy-card[data-hud-slot="BB2"], .tt-vy-bar[data-hud-slot="BB"] { z-index: 44; }
+/* màn ngang thấp: cột nút ROV chia 2 cột để không tràn chiều cao */
+@media (max-height: 520px) { .tt-rcol { display: grid; grid-template-rows: repeat(3, 48px); grid-auto-flow: column; gap: 8px; } }
+html.tt-night-on .tt-vy-btn, html.tt-night-on .tt-vy-hint { display: none; }

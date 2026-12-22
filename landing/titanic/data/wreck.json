@@ -1,0 +1,101 @@
+{
+ "_note": "Thông tin mục Xác tàu 2026. Mỗi mục có mức chắc chắn (certain | estimate | disputed) và mã nguồn trong sources.json. Cảnh 3D là dựng minh hoạ, không phải bản quét.",
+ "cards": [
+  {
+   "id": "depth",
+   "title": {"vi": "Độ sâu và áp suất", "en": "Depth and pressure"},
+   "body": {
+    "vi": "Xác tàu nằm ở độ sâu khoảng 3.800 m. Ở đó áp suất nước khoảng 380 bar, gấp hơn 370 lần áp suất trên mặt biển, nên chỉ robot hoặc tàu lặn chuyên dụng mới xuống được. Con số áp suất trong cảnh tính từ độ sâu (nước biển khoảng 1.025 kg/m3).",
+    "en": "The wreck lies at about 3,800 m. Water pressure there is roughly 380 bar, over 370 times the pressure at the surface, so only robots or special submersibles can reach it. Pressure in the scene is computed from depth (seawater about 1,025 kg/m3)."
+   },
+   "certainty": "estimate", "sources": ["NOAA"]
+  },
+  {
+   "id": "life",
+   "title": {"vi": "Sinh vật bám trên xác tàu", "en": "Life on the wreck"},
+   "body": {
+    "vi": "Thân tàu thành một rạn nhân tạo giữa vùng đáy bùn: các chuyến khảo sát bằng robot ghi nhận san hô, hải quỳ, hải sâm, sao biển, giáp xác nhỏ và cá sống đáy. Danh sách loài cụ thể thay đổi theo từng chuyến khảo sát.",
+    "en": "The hull acts as an artificial reef amid the muddy seabed: robot surveys have recorded corals, anemones, sea cucumbers, sea stars, small crustaceans and bottom-dwelling fish. The exact species list varies between expeditions."
+   },
+   "certainty": "certain", "sources": ["NOAA"]
+  },
+  {
+   "id": "rusticles",
+   "title": {"vi": "Rusticle: nhũ gỉ", "en": "Rusticles"},
+   "body": {
+    "vi": "Những khối nhũ màu nâu cam treo từ thân tàu là rusticle: lớp gỉ sắt xốp do cộng đồng vi sinh vật tạo ra. Chúng mềm, dễ vỡ khi chạm vào và là nét nhận dạng của xác tàu. Trong cảnh, nhũ gỉ được rải thủ tục chứ không đặt đúng từng vị trí thật.",
+    "en": "The orange-brown formations hanging from the hull are rusticles: porous iron-oxide structures built by communities of microbes. They are soft, break at a touch and are a signature of the wreck. In the scene they are scattered procedurally, not placed at their true positions."
+   },
+   "certainty": "certain", "sources": ["NOAA"]
+  },
+  {
+   "id": "halomonas",
+   "title": {"vi": "Halomonas titanicae: vi khuẩn ăn sắt", "en": "Halomonas titanicae: the iron-eating bacterium"},
+   "body": {
+    "vi": "Năm 2010, một nhóm nghiên cứu (Bhavleen Kaur, Henrietta Mann và các đồng nghiệp ở Canada, Tây Ban Nha) mô tả loài vi khuẩn ưa muối Halomonas titanicae, phân lập từ mẫu rusticle thu năm 1991. Loài này tham gia làm sắt bị ăn mòn nhanh hơn.",
+    "en": "In 2010 a research team (Bhavleen Kaur, Henrietta Mann and colleagues in Canada and Spain) described the salt-loving bacterium Halomonas titanicae, isolated from rusticle samples collected in 1991. It takes part in speeding up the corrosion of iron."
+   },
+   "certainty": "certain", "sources": ["IJSEM2010"]
+  },
+  {
+   "id": "lifespan",
+   "title": {"vi": "Xác tàu còn tồn tại bao lâu?", "en": "How long will the wreck last?"},
+   "body": {
+    "vi": "Sắt đang bị ăn mòn liên tục, các cấu trúc như boong, vách và phần đài chỉ huy đã sập dần qua các chuyến khảo sát. Các nhà khoa học ước tính vài thập kỷ nữa phần lớn kết cấu sẽ sụp; con số cụ thể khác nhau giữa các nghiên cứu nên chỉ nên xem là ước tính.",
+    "en": "The iron is corroding continuously, and structures such as decks, bulkheads and the bridge area have collapsed progressively between surveys. Scientists estimate most of the structure will fall within a few decades; figures differ between studies and should be read as estimates."
+   },
+   "certainty": "estimate", "sources": ["NOAA", "IJSEM2010"]
+  },
+  {
+   "id": "protection",
+   "title": {"vi": "Bảo vệ xác tàu", "en": "Protecting the wreck"},
+   "body": {
+    "vi": "Xác tàu được coi là di tích tưởng niệm. Mỹ có Đạo luật Tưởng niệm Hàng hải RMS Titanic (1986); một hiệp định quốc tế giữa Anh, Pháp, Canada và Mỹ nhằm bảo vệ và hạn chế lấy hiện vật; Công ước UNESCO 2001 bảo vệ di sản dưới nước cũng áp dụng cho các xác tàu trên 100 tuổi. Chi tiết pháp lý nên đối chiếu nguồn chính thức.",
+    "en": "The wreck is treated as a memorial site. The United States has the RMS Titanic Maritime Memorial Act (1986); an international agreement among the UK, France, Canada and the US aims to protect it and limit artefact recovery; the 2001 UNESCO Convention on underwater cultural heritage also covers wrecks over 100 years old. Check official sources for legal detail."
+   },
+   "certainty": "estimate", "sources": ["NOAA", "UNESCO", "WIKI"]
+  },
+  {
+   "id": "honor",
+   "title": {"vi": "Tưởng niệm", "en": "In memoriam"},
+   "body": {
+    "vi": "Hơn 1.500 người đã mất trong đêm 14 rạng 15/4/1912. Cảnh này không dựng hình ảnh người, không dựng hài cốt; xin xem với sự tôn trọng.",
+    "en": "More than 1,500 people died on the night of 14-15 April 1912. This scene contains no human figures or remains; please view it with respect."
+   },
+   "certainty": "certain", "sources": ["US-INQ", "UK-INQ"]
+  }
+ ],
+ "objects": [
+  {"id": "bow", "name": {"vi": "Nửa mũi", "en": "Bow section"}, "note": {"vi": "Nằm thẳng, mũi chúc lên, cắm sâu vào bùn; phần đuôi của nửa mũi là chỗ thân tàu xé gãy. Số đo cắm bùn trong cảnh là ước tính.", "en": "Upright with the bow raised, sunk deep in mud; its aft end is where the hull tore apart. The burial depth in the scene is an estimate."}, "certainty": "estimate", "sources": ["NOAA"]},
+  {"id": "stern", "name": {"vi": "Nửa đuôi", "en": "Stern section"}, "note": {"vi": "Hư hại nặng, các boong ép sập vào nhau; cách nửa mũi khoảng 600 m. Hình dạng xoắn trong cảnh là minh hoạ, không phải bản đo.", "en": "Heavily damaged with decks collapsed onto each other; about 600 m from the bow. The twisted shape in the scene is illustrative, not a survey."}, "certainty": "estimate", "sources": ["NOAA"]},
+  {"id": "debris", "name": {"vi": "Bãi vật dụng", "en": "Debris field"}, "note": {"vi": "Giữa hai nửa tàu và quanh đó có đồ dùng rải trên đáy: giày, tách, đĩa, chai, than, mảnh thép, nồi hơi và một bồn tắm. Vị trí và số lượng trong cảnh là minh hoạ.", "en": "Between and around the two halves lie scattered belongings: shoes, cups, plates, bottles, coal, steel plates, boilers and a bathtub. Positions and counts in the scene are illustrative."}, "certainty": "estimate", "sources": ["NOAA"]},
+  {"id": "anchor", "name": {"vi": "Neo mũi", "en": "Bow anchor"}, "note": {"vi": "Neo và tời neo ở mũi vẫn nhận ra được dưới lớp gỉ.", "en": "The anchor and anchor gear at the bow are still recognisable under rust."}, "certainty": "certain", "sources": ["NOAA"]},
+  {"id": "props", "name": {"vi": "Bánh lái và chân vịt", "en": "Rudder and propellers"}, "note": {"vi": "Bánh lái và chân vịt phần đuôi vẫn nhìn thấy trong ảnh robot. Kích thước trong cảnh theo số đo công bố, là ước tính.", "en": "The stern rudder and propellers remain visible in robot imagery. Sizes in the scene follow published figures and are estimates."}, "certainty": "estimate", "sources": ["NOAA"]}
+ ],
+ "compare": [
+  {
+   "id": "stair",
+   "y1912": {"vi": "Cầu thang gỗ sồi dưới mái vòm kính, đèn chùm sáng.", "en": "An oak staircase under a glass dome and bright chandelier."},
+   "y2026": {"vi": "Gỗ đã mục; còn khung kim loại và khoảng trống quanh hố cầu thang.", "en": "The wood is gone; a metal frame and an open void remain around the stairwell."},
+   "certainty": "certain", "sources": ["NOAA", "COMMONS"]
+  },
+  {
+   "id": "bow",
+   "y1912": {"vi": "Mũi tàu sơn đen trắng, lan can sạch, boong ván gỗ.", "en": "A black-and-white painted bow with clean railings and a planked deck."},
+   "y2026": {"vi": "Phủ rusticle, lan can và tời neo còn nhận ra dưới lớp gỉ.", "en": "Covered in rusticles; the railing and anchor gear are still recognisable under rust."},
+   "certainty": "certain", "sources": ["NOAA"]
+  },
+  {
+   "id": "props",
+   "y1912": {"vi": "Ba chân vịt đồng bóng và bánh lái khổng lồ ở đuôi.", "en": "Three polished bronze propellers and a huge rudder at the stern."},
+   "y2026": {"vi": "Chân vịt và bánh lái vẫn còn, phủ gỉ, một phần lún trong bùn.", "en": "Propellers and rudder remain, rusted and partly sunk in mud."},
+   "certainty": "estimate", "sources": ["NOAA"]
+  },
+  {
+   "id": "bridge",
+   "y1912": {"vi": "Buồng lái có bánh lái, điện báo máy bằng đồng, la bàn.", "en": "A wheelhouse with a brass helm, engine telegraphs and a compass."},
+   "y2026": {"vi": "Cấu trúc gỗ của đài chỉ huy đã sập; chỉ còn đế bánh lái bằng đồng thau xỉn rêu.", "en": "The wooden bridge structure has collapsed; only the brass helm stand remains, dulled and mossy."},
+   "certainty": "estimate", "sources": ["NOAA", "COMMONS"]
+  }
+ ]
+}

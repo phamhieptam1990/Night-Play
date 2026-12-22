@@ -1,5 +1,51 @@
 [
   {
+    "id": "kham-pha-titanic",
+    "date": "2026-12-22",
+    "type": "app",
+    "group": "app",
+    "name": {
+      "vi": "Khám Phá Titanic",
+      "en": "Explore Titanic"
+    },
+    "tagline": {
+      "vi": "Bước lên boong RMS Titanic 3D, xem đêm định mệnh 14 rạng 15/4/1912 và lặn xuống xác tàu ở độ sâu 3.800 m.",
+      "en": "Walk the decks of RMS Titanic in 3D, relive the night of 14-15 April 1912 and dive to the wreck 3,800 m down."
+    },
+    "body": {
+      "vi": "Xem con tàu 1912 dựng 3D ngày và đêm, vào hơn 30 khu từ Cầu thang lớn tới buồng nồi hơi, xem bản đồ cắt dọc các boong và phim chuyến đi đầu tiên. Chế độ Đêm định mệnh đi theo 16 mốc giờ của đêm 14 rạng 15/4/1912, rồi bạn lặn xuống xác tàu và so sánh 1912 với hiện nay. Có lời kể tiếng Việt và tiếng Anh. Mỗi chi tiết ghi độ chắc chắn và nguồn (biên bản điều tra 1912, NOAA, Wikimedia Commons); cảnh 3D là dựng minh hoạ, không dựng hình ảnh người.",
+      "en": "See the 1912 liner in 3D by day and night, step into more than 30 zones from the Grand Staircase to the boiler room, and browse a cutaway deck map and a film of the maiden voyage. Night mode follows 16 timed moments of the night of 14-15 April 1912, then you dive to the wreck and compare 1912 with today. Narration in Vietnamese and English. Every detail carries a certainty label and sources (1912 inquiries, NOAA, Wikimedia Commons); the 3D scene is an illustrative reconstruction and shows no people."
+    },
+    "facts": {
+      "vi": [
+        "Con tàu 269 m dựng 3D, ngày và đêm",
+        "Hơn 30 khu nội thất, bản đồ cắt dọc các boong",
+        "16 mốc giờ trong đêm định mệnh, mỗi mốc có độ chắc chắn",
+        "Xác tàu ở độ sâu 3.800 m; lời kể vi/en; miễn phí"
+      ],
+      "en": [
+        "A 269 m ship in 3D, by day and night",
+        "More than 30 interior zones and a cutaway deck map",
+        "16 timed moments on the fatal night, each with a certainty label",
+        "The wreck at 3,800 m; narration in Vietnamese and English; free"
+      ]
+    },
+    "image": "/moi/img/kham-pha-titanic.webp",
+    "og": "/moi/img/og-kham-pha-titanic.png",
+    "cta": {
+      "href": "/titanic/",
+      "label": {
+        "vi": "Khám phá ngay",
+        "en": "Start exploring"
+      }
+    },
+    "nightPass": false,
+    "page": true,
+    "shot": {
+      "url": "/titanic/"
+    }
+  },
+  {
     "id": "kham-pha-vu-tru",
     "date": "2026-12-20",
     "type": "app",

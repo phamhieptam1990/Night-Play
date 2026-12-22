@@ -1,0 +1,55 @@
+// Chuỗi giao diện Vi/En. Thêm khoá ở đây; t(key) theo S.lang.
+import { S } from './tt-state.js';
+const D = {
+  vi: {
+    'app.name': 'Khám Phá Titanic', 'load': 'Đang tải mô hình', 'app.scene': 'RMS Titanic · 1912', 'a11y.canvas': 'Cảnh 3D con tàu RMS Titanic', 'a11y.dock': 'Chuyển chế độ',
+    'nav.tour': 'Tham quan', 'nav.night': 'Đêm định mệnh', 'nav.wreck': 'Xác tàu', 'nav.map': 'Bản đồ', 'nav.settings': 'Cài đặt', 'nav.done': 'Xong', 'panel.hide': 'Thu gọn bảng', 'panel.show': 'Mở bảng',
+    'nogl': 'Trình duyệt không bật được WebGL nên chưa xem được cảnh 3D. Bạn vẫn dùng được Bản đồ và các màn khác.',
+    'tod.label': 'Thời điểm trong ngày', 'tod.day': 'Ngày', 'tod.dusk': 'Hoàng hôn', 'tod.night': 'Đêm',
+    'night.title': 'Đêm định mệnh', 'night.lead': 'Đêm 14 rạng 15/4/1912, từ lúc quan sát viên báo "tảng băng!" đến khi con tàu chìm: khoảng 2 giờ 40 phút.',
+    'night.g': 'Các mốc chính (giờ tàu)', 'night.f': 'Đồng hồ tua nhanh, nước tràn từng khoang và các cảnh dựng sẽ có ở bản sau. Giờ giấc là ước tính theo biên bản điều tra 1912; chỗ tranh cãi sẽ được ghi rõ.',
+    'ev.1': 'Quan sát viên phát hiện tảng băng', 'ev.1s': 'Biển phẳng lặng, trời quang, không trăng. Chuông báo ba tiếng.',
+    'ev.2': 'Va chạm mạn phải', 'ev.2s': 'Các khoang phía mũi bị thủng. Nước bắt đầu tràn vào.',
+    'ev.3': 'Lệnh chuẩn bị xuồng cứu sinh', 'ev.3s': 'Thuyền trưởng ra lệnh mở bạt, tập hợp hành khách.',
+    'ev.4': 'Phát tín hiệu cầu cứu CQD/SOS', 'ev.4s': 'Phòng vô tuyến Marconi liên tục gửi vị trí tàu.',
+    'ev.5': 'Con tàu chìm hoàn toàn', 'ev.5s': 'Khoảng 2 giờ 20 phút sáng 15/4. Tàu Carpathia tới lúc ~4 giờ, cứu 705 người.',
+    'wreck.title': 'Xác tàu', 'wreck.lead': 'Con tàu nằm yên dưới đáy Đại Tây Dương hơn một thế kỷ. Đây cũng là khu mộ của hơn 1.500 người, nên được xem với sự tôn trọng.',
+    'wreck.g': 'Sự thật nhanh', 'wreck.f': 'Cảnh lặn xuống, đèn pha robot và so sánh 1912 với hiện nay sẽ có ở bản sau.',
+    'w.1': 'Độ sâu', 'w.1s': 'khoảng 3.800 m', 'w.2': 'Phát hiện', 'w.2s': '1/9/1985, đoàn của Robert Ballard', 'w.3': 'Vị trí', 'w.3s': 'cách Newfoundland khoảng 600 km', 'w.4': 'Hai nửa tàu', 'w.4s': 'nằm cách nhau khoảng 600 m',
+    'g.ngoai-that': 'Ngoại thất', 'g.dieu-khien': 'Điều khiển', 'g.hang-nhat': 'Hạng nhất', 'g.hang-nhi': 'Hạng nhì', 'g.hang-ba': 'Hạng ba', 'g.ha-tang': 'Hạ tầng', 'g.hai-trinh': 'Hải trình', 'g.xac-tau': 'Xác tàu',
+    'map.group': 'Nhóm', 'map.title': 'Bản đồ tàu', 'map.lead': 'Mặt cắt dọc RMS Titanic: các boong A–G, bốn ống khói. Chạm một chấm để xem tên địa điểm.', 'map.a11y': 'Bản đồ tàu cắt dọc (chọn địa điểm trong danh sách bên dưới)',
+    'map.empty': 'Danh sách địa điểm chưa sẵn sàng. Bản đồ tàu vẫn dùng được.', 'map.pick': 'Chọn nhóm bên dưới, rồi chạm gần một chấm sáng hoặc chọn trong danh sách.', 'map.count': 'địa điểm', 'map.bow': 'Mũi', 'map.stern': 'Đuôi',
+    'map.fun': 'Ống khói', 'map.wl': 'Mực nước',
+    'wk.exit': 'Thoát', 'wk.skip': 'Bỏ qua', 'wk.go': 'Đến đây', 'wk.enter': 'Vào trong', 'wk.out': 'Ra boong', 'wk.to': 'Đi tới', 'wk.soon': 'Khu này sắp có, mời bạn quay lại sau.', 'wk.joy': 'Cần đi bộ', 'wk.loading': 'Đang tải…',
+    'wk.hintT': 'Kéo cần bên trái để đi · vuốt bên phải để nhìn', 'wk.hintD': 'WASD để đi · kéo chuột để nhìn · Esc để thoát',
+    'set.title': 'Cài đặt', 'set.about': 'Giới thiệu', 'about.model': 'Mô hình 3D con tàu', 'about.src': 'Nguồn tài sản và giấy phép', 'set.lang': 'Ngôn ngữ', 'set.display': 'Hiển thị', 'set.theme': 'Giao diện', 'set.light': 'Sáng', 'set.dark': 'Tối', 'set.glass': 'Kính mờ', 'set.auto': 'Tự động',
+    'set.fs': 'Cỡ chữ', 'set.tod': 'Thời điểm trong ngày', 'set.todNote': 'Đổi trời, biển và ánh sáng của con tàu. Có thể đổi nhanh ở màn Tham quan.',
+    'set.motion': 'Giảm chuyển động', 'set.battery': 'Tiết kiệm pin', 'set.batteryNote': 'Giảm khung hình xuống 30 và độ phân giải để máy mát, pin lâu.', 'set.perf': 'Hiệu năng'
+  },
+  en: {
+    'app.name': 'Explore Titanic', 'load': 'Loading model', 'app.scene': 'RMS Titanic · 1912', 'a11y.canvas': '3D scene of the RMS Titanic', 'a11y.dock': 'Switch mode',
+    'nav.tour': 'Explore', 'nav.night': 'Fateful Night', 'nav.wreck': 'Wreck', 'nav.map': 'Map', 'nav.settings': 'Settings', 'nav.done': 'Done', 'panel.hide': 'Collapse panel', 'panel.show': 'Open panel',
+    'nogl': 'WebGL is not available in this browser, so the 3D scene cannot be shown. The Map and other screens still work.',
+    'tod.label': 'Time of day', 'tod.day': 'Day', 'tod.dusk': 'Dusk', 'tod.night': 'Night',
+    'night.title': 'The Fateful Night', 'night.lead': 'The night of 14-15 April 1912, from the lookout\'s cry of "iceberg!" to the sinking: about 2 hours 40 minutes.',
+    'night.g': 'Key moments (ship time)', 'night.f': 'The fast-forward clock, flooding compartment by compartment and the staged scenes come in a later version. Times are estimates from the 1912 inquiries; disputed points will be marked.',
+    'ev.1': 'Lookout spots the iceberg', 'ev.1s': 'Calm sea, clear sky, no moon. Three bells ring.',
+    'ev.2': 'Collision on the starboard side', 'ev.2s': 'Forward compartments are breached. Water starts to enter.',
+    'ev.3': 'Order to prepare the lifeboats', 'ev.3s': 'The captain orders covers off and passengers mustered.',
+    'ev.4': 'CQD/SOS distress call sent', 'ev.4s': 'The Marconi room keeps transmitting the ship\'s position.',
+    'ev.5': 'The ship sinks completely', 'ev.5s': 'About 2:20 am on 15 April. Carpathia arrives near 4 am and rescues 705 people.',
+    'wreck.title': 'The Wreck', 'wreck.lead': 'The ship has lain on the Atlantic seabed for over a century. It is also the grave of more than 1,500 people and is seen with respect.',
+    'wreck.g': 'Quick facts', 'wreck.f': 'The dive, robot floodlights and the 1912 vs today comparison come in a later version.',
+    'w.1': 'Depth', 'w.1s': 'about 3,800 m', 'w.2': 'Discovered', 'w.2s': '1 Sept 1985, Robert Ballard\'s team', 'w.3': 'Location', 'w.3s': 'about 600 km from Newfoundland', 'w.4': 'Two halves', 'w.4s': 'lie about 600 m apart',
+    'g.ngoai-that': 'Exterior', 'g.dieu-khien': 'Command', 'g.hang-nhat': 'First class', 'g.hang-nhi': 'Second class', 'g.hang-ba': 'Third class', 'g.ha-tang': 'Engineering', 'g.hai-trinh': 'Voyage', 'g.xac-tau': 'Wreck',
+    'map.group': 'Group', 'map.title': 'Ship map', 'map.lead': 'A side cutaway of RMS Titanic: decks A-G and four funnels. Tap a dot to see the place name.', 'map.a11y': 'Side cutaway map of the ship (choose places from the list below)',
+    'map.empty': 'The place list is not ready yet. The ship map still works.', 'map.pick': 'Pick a group below, then tap near a bright dot or choose from the list.', 'map.count': 'places', 'map.bow': 'Bow', 'map.stern': 'Stern',
+    'map.fun': 'Funnels', 'map.wl': 'Waterline',
+    'wk.exit': 'Exit', 'wk.skip': 'Skip', 'wk.go': 'Go here', 'wk.enter': 'Go inside', 'wk.out': 'Back to deck', 'wk.to': 'Go to', 'wk.soon': 'This area is coming soon.', 'wk.joy': 'Walk stick', 'wk.loading': 'Loading…',
+    'wk.hintT': 'Drag the left stick to walk · swipe on the right to look', 'wk.hintD': 'WASD to walk · drag to look · Esc to exit',
+    'set.title': 'Settings', 'set.about': 'About', 'about.model': '3D ship model', 'about.src': 'Asset sources and licences', 'set.lang': 'Language', 'set.display': 'Display', 'set.theme': 'Appearance', 'set.light': 'Light', 'set.dark': 'Dark', 'set.glass': 'Glass', 'set.auto': 'Auto',
+    'set.fs': 'Text size', 'set.tod': 'Time of day', 'set.todNote': 'Changes the sky, sea and ship lighting. Quick switch is on the Explore screen.',
+    'set.motion': 'Reduce motion', 'set.battery': 'Battery saver', 'set.batteryNote': 'Lowers the frame rate to 30 and the resolution to keep the device cool.', 'set.perf': 'Performance'
+  }
+};
+export const t = (k) => D[S.lang]?.[k] ?? D.vi[k] ?? k;

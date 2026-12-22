@@ -4,7 +4,8 @@
    "type": "menu",
    "id": "explore",
    "match": [
-    "vutru"
+    "vutru",
+    "titanic"
    ],
    "icon": "explore",
    "label": {
@@ -105,10 +106,81 @@
     },
     {
      "title": {
-      "vi": "SẮP CÓ",
-      "en": "COMING SOON"
+      "vi": "TITANIC",
+      "en": "TITANIC"
      },
-     "items": []
+     "items": [
+      {
+       "id": "tt",
+       "label": {
+        "vi": "Khám Phá Titanic 3D",
+        "en": "Explore Titanic 3D"
+       },
+       "desc": {
+        "vi": "Tham quan con tàu RMS Titanic ngày và đêm, bản đồ các boong.",
+        "en": "Tour RMS Titanic by day and night, with a deck map."
+       },
+       "href": {
+        "vi": "/titanic/",
+        "en": "/en/titanic/"
+       },
+       "badge": {
+        "vi": "Mới",
+        "en": "New"
+       },
+       "foot": true,
+       "ic": "explore"
+      },
+      {
+       "id": "tt-night",
+       "label": {
+        "vi": "Đêm định mệnh",
+        "en": "The fatal night"
+       },
+       "desc": {
+        "vi": "Diễn biến đêm 14 rạng 15/4/1912 theo giờ tàu.",
+        "en": "The night of 14-15 April 1912 in ship's time."
+       },
+       "href": {
+        "vi": "/titanic/dem-dinh-menh/",
+        "en": "/en/titanic/dem-dinh-menh/"
+       },
+       "foot": true,
+       "ic": "moon"
+      },
+      {
+       "id": "tt-wreck",
+       "label": {
+        "vi": "Xác tàu ở độ sâu 3.800 m",
+        "en": "The wreck at 3,800 m"
+       },
+       "desc": {
+        "vi": "Hai nửa con tàu, rusticle và vi khuẩn ăn sắt.",
+        "en": "Two halves, rusticles and iron-eating bacteria."
+       },
+       "href": {
+        "vi": "/titanic/xac-tau/",
+        "en": "/en/titanic/xac-tau/"
+       },
+       "ic": "pin"
+      },
+      {
+       "id": "tt-stair",
+       "label": {
+        "vi": "Cầu thang lớn",
+        "en": "Grand Staircase"
+       },
+       "desc": {
+        "vi": "Gỗ sồi dưới mái vòm kính và những gì còn lại.",
+        "en": "Oak beneath a glass dome and what remains."
+       },
+       "href": {
+        "vi": "/titanic/cau-thang-lon/",
+        "en": "/en/titanic/cau-thang-lon/"
+       },
+       "ic": "award"
+      }
+     ]
     }
    ],
    "feature": {
