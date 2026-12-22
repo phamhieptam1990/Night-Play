@@ -48,25 +48,34 @@ function faceRotation(face) {   // quay mặt +z của nhãn về hướng mặt
 // sát mặt nhựa; polygonOffset ở vật liệu chống nhấp nháy
 const placeSticker = (m, f, size) => { m.rotation.copy(faceRotation(f)); m.position.set(0, 0, 0); m.translateZ(size / 2 + 0.0008); };
 
-export function buildCube(mats) {
+export function buildCube(mats, n0 = 3) {
   const group = new THREE.Group(), cubies = [];
-  let P = DEF, bodyGeo = bodyGeometry(P), stickGeo = stickerGeometry(P);
-  for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) {
-    if (!x && !y && !z) continue;   // không có mảnh ruột
-    const cub = new THREE.Group(); cub.position.set(x, y, z);
-    cub.add(new THREE.Mesh(bodyGeo, mats.body));
-    const stickers = [];
-    [x, y, z].forEach((v, ax) => {
-      if (!v) return;
-      const f = FACE_OF[ax][v > 0 ? 0 : 1], m = new THREE.Mesh(stickGeo, mats.stickers[f]);
-      placeSticker(m, f, P.size); cub.add(m); stickers.push({ face: f, mesh: m });
-    });
-    group.add(cub); cubies.push({ pos: [x, y, z], group: cub, stickers });
+  let P = DEF, bodyGeo = bodyGeometry(P), stickGeo = stickerGeometry(P), core = null, N = n0;
+  function build(n) {   // N×N×N: chỉ dựng mảnh nằm ở vỏ (có ít nhất một toạ độ ở rìa);
+    // mỗi mảnh cỡ 3/N để cả khối luôn vừa [-1.5, 1.5]. 4×4 trở lên thêm lõi.
+    cubies.forEach((c) => group.remove(c.group)); cubies.length = 0;
+    if (core) { group.remove(core); core.geometry.dispose(); core = null; }
+    N = n; const k = (N - 1) / 2, sc = 3 / N;
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) for (let l = 0; l < N; l++) {
+      const x = i - k, y = j - k, z = l - k;
+      if (Math.abs(x) < k && Math.abs(y) < k && Math.abs(z) < k) continue;   // không có mảnh ruột (3×3: không có tâm khối)
+      const cub = new THREE.Group(); cub.position.set(x * sc, y * sc, z * sc); cub.scale.setScalar(sc);
+      cub.add(new THREE.Mesh(bodyGeo, mats.body));
+      const stickers = [];
+      [x, y, z].forEach((v, ax) => {
+        if (Math.abs(v) < k) return;
+        const f = FACE_OF[ax][v > 0 ? 0 : 1], m = new THREE.Mesh(stickGeo, mats.stickers[f]);
+        placeSticker(m, f, P.size); cub.add(m); stickers.push({ face: f, mesh: m });
+      });
+      group.add(cub); cubies.push({ pos: [x, y, z], group: cub, stickers });
+    }
+    if (N >= 4) { const e = (N - 2) * sc; core = new THREE.Mesh(new THREE.BoxGeometry(e, e, e), mats.body); group.add(core); }
   }
+  build(n0);
   function restyle(next) {   // đổi bo góc / khe hở / cỡ nhãn tại chỗ; hình học cũ được giải phóng
     const og = [bodyGeo, stickGeo]; P = next; bodyGeo = bodyGeometry(P); stickGeo = stickerGeometry(P);
     cubies.forEach((c) => { c.group.children[0].geometry = bodyGeo; c.stickers.forEach((s) => { s.mesh.geometry = stickGeo; placeSticker(s.mesh, s.face, P.size); }); });
     og.forEach((g) => g.dispose());
   }
-  return { group, cubies, restyle, dispose() { bodyGeo.dispose(); stickGeo.dispose(); } };
+  return { group, cubies, restyle, rebuild: build, get N() { return N; }, get core() { return core; }, dispose() { bodyGeo.dispose(); stickGeo.dispose(); } };
 }

@@ -8,6 +8,7 @@ import { createRun, tr, pick } from './rb-lesson-run.js';
 import { ringSvg, chevSvg } from './rb-course-ui.js';
 import { createCourse } from './rb-course.js';
 import { createCourseRun } from './rb-course-run.js';
+import { createSizes } from './rb-sizes-course.js';
 import { createHocHub } from './rb-hoc-hub.js';
 
 const KEY = 'rb-lessons-v1';
@@ -26,7 +27,7 @@ async function boot() {
   }
   const cRun = canRun ? createCourseRun({ run, sheet: run.sheet, anim: RB.anim, player: RB.player, tape: RB.tape, scene: RB.scene, input: RB.input }) : null;
   const course = createCourse({ run: cRun || { open() { sub.textContent = tr('Cần trình duyệt hỗ trợ WebGL để học trên khối 3D.', 'WebGL is needed to learn on the 3D cube.'); } } });
-  await course.ready; let lvl = null;
+  const sizes = createSizes({ run, canRun }); await Promise.all([course.ready, sizes.ready]); let lvl = null;
   root.classList.add('rb-lessons'); root.innerHTML = '';
   const head = document.createElement('div'); head.className = 'rb-ls-head';
   const mascot = createMascot(52);
@@ -64,9 +65,10 @@ async function boot() {
     sub.textContent = tr(n + ' công thức', n + ' algorithms') + (d ? tr(' · ' + d + ' cần ôn', ' · ' + d + ' to review') : '');
     setMood(mascot, d ? 'think' : 'idle');
   }
-  const hubUI = createHocHub(hpane, { lessons: data, course, tr, pick, done: doneN, isOpen: unlocked,
+  const hubUI = createHocHub(hpane, { lessons: data, course, sizes, tr, pick, done: doneN, isOpen: unlocked,
     goView: (v, id) => { if (v === 'hub') { if (RB.hub) RB.hub.open(); } else setView(v, id); },
-    openLesson: (i) => { lvl = 'basic'; setView('course'); open(i); }, openUnit: (id) => { setView('course'); course.openUnit(id, { refresh: render }); } });
+    openLesson: (i) => { lvl = 'basic'; setView('course'); open(i); }, openUnit: (id) => { setView('course'); course.openUnit(id, { refresh: render }); },
+    openSize: (id) => { setView('course'); lvl = 'sizes'; render(); sizes.openUnit(id, { refresh: render }); } });
   back.addEventListener('click', () => setView('hub'));
   function render() {
     back.textContent = '‹ ' + tr('Học', 'Learn');
@@ -79,7 +81,8 @@ async function boot() {
     h2.textContent = tr('Khoá học Rubik', 'Rubik course');
     const ctx = { basic: { done: doneN(), total: data.length }, onLevel: (id) => { lvl = id; wrap.scrollTop = 0; render(); }, onBack: () => { lvl = null; render(); }, refresh: render,
       sub: (t) => { sub.textContent = t; } };
-    if (!lvl) { sub.textContent = tr('4 cấp: từ số 0 đến cao thủ', '4 levels: from zero to expert'); setMood(mascot, 'idle'); course.hub(card, group, ctx); return; }
+    if (!lvl) { sub.textContent = tr('4 cấp: từ số 0 đến cao thủ', '4 levels: from zero to expert'); setMood(mascot, 'idle'); course.hub(card, group, ctx); sizes.hubRow(group, ctx); return; }
+    if (lvl === 'sizes') { h2.textContent = pick(sizes.name()); setMood(mascot, 'idle'); sizes.level(card, group, ctx); return; }
     if (lvl !== 'basic') { const lv = course.levels().find((l) => l.id === lvl); h2.textContent = lv ? pick(lv.name) : h2.textContent; setMood(mascot, 'idle'); course.level(card, group,
       lvl, ctx); return; }
     h2.textContent = tr('Cơ bản', 'Basics'); group.className = 'rb-ls-group'; group.setAttribute('role', 'list');

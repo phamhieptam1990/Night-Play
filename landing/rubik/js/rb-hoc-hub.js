@@ -31,6 +31,7 @@ export function createHocHub(pane, d) {
   d.pick(l.short), 'list']); });
     d.course.levels().forEach((lv) => lv.units.forEach((u) => { if (norm(d.pick(u.name) + ' ' + d.pick(u.short)).indexOf(k) >= 0) hits.push(['unit', u.id, d.pick(u.name), d.pick(lv.name),
   'list']); }));
+    if (d.sizes) d.sizes.units().forEach((u) => { if (norm(d.pick(u.name) + ' ' + d.pick(u.short) + ' ' + u.kw).indexOf(k) >= 0) hits.push(['size', u.id, d.pick(u.name), d.pick(d.sizes.name()), 'list']); });
     const algs = await loadAlgs(); if (norm(q) !== k) return;
     algs.filter((x) => x.k.indexOf(k) >= 0).slice(0, 30).forEach((x) => hits.push(['alg', x.a.id, d.pick([x.a.vi || x.a.name, x.a.en || x.a.name]), x.a.alg, 'play']));
     res.innerHTML = hits.length ? hits.map((h) => '<button type="button" role="listitem" class="rb-hh-row" data-k="' + h[0] + '" data-id="' + esc(h[1]) + '"><span class="rb-hh-ri">' + ic(h[4]) +
@@ -42,7 +43,7 @@ export function createHocHub(pane, d) {
   cards.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) d.goView(b.dataset.go); });
   res.addEventListener('click', (e) => {
     const b = e.target.closest('.rb-hh-row'); if (!b) return; const id = b.dataset.id;
-    if (b.dataset.k === 'lesson') d.openLesson(+id); else if (b.dataset.k === 'unit') d.openUnit(id); else d.goView('algs', id);
+    if (b.dataset.k === 'lesson') d.openLesson(+id); else if (b.dataset.k === 'unit') d.openUnit(id); else if (b.dataset.k === 'size') d.openSize(id); else d.goView('algs', id);
   });
   function render() { input.placeholder = d.tr('Tìm bài, công thức, ký hiệu', 'Search lessons, algorithms'); input.setAttribute('aria-label', input.placeholder); drawCards();
   drawRes(); }

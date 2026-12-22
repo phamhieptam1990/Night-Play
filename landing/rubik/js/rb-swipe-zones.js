@@ -1,5 +1,6 @@
-/* Vuốt vùng (V4): vùng 3x3 của MẶT CHÍNH (mặt hướng về camera nhất) phủ rộng ra ngoài khối ~20px; vuốt bắt đầu ở hàng/cột nào thì xoay lớp đó,
- * hướng vuốt quyết định chiều, lệch tới ±35° so với một trục của mặt vẫn nhận, không cần trúng ô. Điểm bắt đầu chiếu lên mặt phẳng của mặt chính
+/* Vuốt vùng (V4): vùng N×N (3x3 mặc định) của MẶT CHÍNH (mặt hướng về camera nhất) phủ rộng ra ngoài khối ~20px;
+ * vuốt bắt đầu ở hàng/cột nào thì xoay lớp đó, hướng vuốt quyết định chiều, lệch tới ±35° so với một trục của mặt vẫn nhận,
+ * không cần trúng ô. Điểm bắt đầu chiếu lên mặt phẳng của mặt chính
  * (kể cả ngoài khối) rồi kẹp vào ô 3x3. API: createSwipeZones(canvas, scene, anim) -> { inside(x,y), plan(x0,y0,dx,dy) -> {move} | 'wait' | null }
  * (toạ độ clientX/Y). Người gọi (rb-input.js) tự bắn nước qua userMove để đi theo hàng đợi/bộ lọc/chế độ Tốc độ. */
 import * as THREE from 'three';
@@ -26,7 +27,8 @@ export function createSwipeZones(canvas, scene, anim) {
     const o = group.worldToLocal(ray.ray.origin.clone()), d = group.worldToLocal(ray.ray.origin.clone().add(ray.ray.direction)).sub(o).normalize();
     const den = d.dot(n); if (Math.abs(den) < 1e-4) return null;
     const hit = o.add(d.multiplyScalar((1.5 - o.dot(n)) / den));   // chạm mặt phẳng của mặt chính
-    const pos = [0, 1, 2].map((i) => (Math.abs(n.getComponent(i)) > 0.5 ? n.getComponent(i) : Math.max(-1, Math.min(1, Math.round(hit.getComponent(i))))));
+    const dm = window.RB.dim, N = dm.get(), k = (N - 1) / 2, lc = (v) => Math.max(0, Math.min(N - 1, Math.floor(v * N / 3 + N / 2))) - k;   // ô (N×N) theo đơn vị mảnh, kẹp vào mặt
+    const pos = [0, 1, 2].map((i) => (Math.abs(n.getComponent(i)) > 0.5 ? n.getComponent(i) * k : lc(hit.getComponent(i))));
     const c0 = toScreen(new THREE.Vector3(0, 0, 0), r); let best = null;
     [0, 1, 2].filter((i) => Math.abs(n.getComponent(i)) < 0.5).forEach((i) => [1, -1].forEach((sgn) => {
       const t = new THREE.Vector3(); t.setComponent(i, sgn);
@@ -35,7 +37,7 @@ export function createSwipeZones(canvas, scene, anim) {
       if (!best || along > best.along) best = { t, along, perp };
     }));
     if (!best || best.along <= 0 || best.perp / best.along > TOL) return len > 40 ? null : 'wait';   // chéo quá: chờ rõ hơn rồi bỏ
-    const a = new THREE.Vector3().crossVectors(n, best.t), c = Math.round(pos[0] * a.x + pos[1] * a.y + pos[2] * a.z);
+    const a = new THREE.Vector3().crossVectors(n, best.t), c = Math.round((pos[0] * a.x + pos[1] * a.y + pos[2] * a.z) * 2) / 2;
     return { move: anim.moveFor(a, c, 1) };
   }
   return { inside, plan };

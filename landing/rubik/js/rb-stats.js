@@ -51,12 +51,13 @@
     ok.forEach(function (x) { s += x; });
     return { count: list.length, ao5: avg(list, 5), ao12: avg(list, 12), pb: best(list), bestAo5: bestAvg(list, 5), bestAo12: bestAvg(list, 12), mean: ok.length ? s / ok.length : null };
   }
+  function key() { var n = 3; try { n = window.RB.dim.get(); } catch (e) { /* Node */ } return n === 3 ? KEY : KEY + '-' + n; }   // giờ giải ghi riêng theo cỡ khối (3×3 giữ khoá cũ)
   function load() {
     try {
-      var a = JSON.parse(localStorage.getItem(KEY) || '[]');
+      var a = JSON.parse(localStorage.getItem(key()) || '[]');
       return Array.isArray(a) ? a.filter(function (e) { return e && typeof e.t === 'number'; }) : [];
     } catch (e) { return []; }
   }
-  function save(list) { try { localStorage.setItem(KEY, JSON.stringify(list.slice(-1000))); } catch (e) { /* bỏ qua */ } }
+  function save(list) { try { localStorage.setItem(key(), JSON.stringify(list.slice(-1000))); } catch (e) { /* bỏ qua */ } }
   return { scramble: scramble, eff: eff, fmt: fmt, fmtEntry: fmtEntry, avg: avg, best: best, bestAvg: bestAvg, summary: summary, load: load, save: save, KEY: KEY };
 });

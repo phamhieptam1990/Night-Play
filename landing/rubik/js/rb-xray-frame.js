@@ -45,8 +45,8 @@ const box = (h, cls) => { const out = [];
   for (let k = 0; k < 3; k++) for (const a of [-1, 1]) for (const b of [-1, 1]) { const i = (k + 1) % 3, j = (k + 2) % 3, A = [0, 0, 0], B = [0, 0, 0]; A[k] = -h[k]; B[k] = h[k];
     A[i] = B[i] = a * h[i]; A[j] = B[j] = b * h[j]; out.push([A, B, cls]); }
   return out; };
-const gridFace = (k, f) => { const out = [];   // một mặt ngoài (trục k, toạ độ f=±1.5): 2 đường dọc + 2 ngang chia lưới 3x3 (ở ±0.5)
-  for (const c of [-.5, .5]) for (let w = 0; w < 2; w++) {
+const gridFace = (k, f, N = 3) => { const out = [];   // một mặt ngoài (trục k, toạ độ f=±1.5): (N-1) đường dọc + (N-1) ngang chia lưới NxN
+  for (let q = 1; q < N; q++) for (let w = 0; w < 2; w++) { const c = -1.5 + q * 3 / N;
     const i = (k + 1) % 3, j = (k + 2) % 3, A = [0, 0, 0], B = [0, 0, 0]; A[k] = B[k] = f; const [u, v] = w ? [i, j] : [j, i]; A[u] = B[u] = c; A[v] = -1.5; B[v] = 1.5; out.push([A, B, 0]);
   }
   return out; };
@@ -64,14 +64,14 @@ export function createFrame(scene) {
   const grp = new THREE.Group(); grp.name = 'xray-frame'; grp.visible = false; pivot.add(grp);
   let backs = null, E = null, glass = null, unTick = null, on = false, lastSway = 0, base = 0, applied = 0;
   function build() {
-    const g = cubies()[0].stickers[0].mesh.geometry; backs = [];
+    const g = cubies()[0].stickers[0].mesh.geometry, NN = scene.cube.N; backs = [];
     cubies().forEach((cb) => cb.stickers.forEach((s) => {
       const h = new THREE.Mesh(g, hm[s.face]), o = new THREE.Mesh(g, ink), d = new THREE.Mesh(g, basic({ color: 0x000000, opacity: 0 })); h.renderOrder = 11; o.renderOrder = 10;
         d.renderOrder = 12;
       [h, o, d].forEach((m) => { m.raycast = () => {}; m.visible = false; grp.add(m); }); backs.push({ h, o, d, s });
     }));
     const mk = (geo, ro) => { const l = new THREE.Mesh(geo, lineMat); l.frustumCulled = false; l.raycast = () => {}; l.renderOrder = ro; grp.add(l); return l; };
-    const grids = []; for (let k = 0; k < 3; k++) for (const f of [1.5, -1.5]) { const n = [0, 0, 0]; n[k] = Math.sign(f); grids.push({ m: mk(segGeo(gridFace(k, f)), 20), n: new V3(...n) });
+    const grids = []; for (let k = 0; k < 3; k++) for (const f of [1.5, -1.5]) { const n = [0, 0, 0]; n[k] = Math.sign(f); grids.push({ m: mk(segGeo(gridFace(k, f, NN)), 20), n: new V3(...n) });
       }
     E = { grids, outer: mk(segGeo(box([1.5, 1.5, 1.5], 1)), 21), layer: mk(segGeo(box([1, 1, 1], 1)), 21), near: mk(segGeo(corner3(2)), 22), far: mk(segGeo(corner3(3)), 21) };
       E.layer.visible = false;
@@ -82,11 +82,11 @@ export function createFrame(scene) {
   function layerFrame() {   // lớp đang xoay (cubie lệch khỏi tư thế gốc): khung bao riêng 3x3x1 quay theo lớp
     const moving = cubies().filter((cb) => { cb.group.updateWorldMatrix(true, false); _m.multiplyMatrices(_inv, cb.group.matrixWorld).decompose(_p, _qi, _s); return 2 * Math.acos(Math.min(1,
       Math.abs(_qi.w))) > .02; });
-    const L = E.layer; if (!moving.length || moving.length > 20) { L.visible = false; return; }
+    const L = E.layer; if (!moving.length || moving.length > 3 * scene.cube.N * scene.cube.N) { L.visible = false; return; }
     const cb = moving[0]; cb.group.updateWorldMatrix(true, false); _m.multiplyMatrices(_inv, cb.group.matrixWorld).decompose(_p, _qi, _s);
     const sn = Math.sqrt(Math.max(1e-9, 1 - _qi.w * _qi.w)); _a.set(_qi.x / sn, _qi.y / sn, _qi.z / sn);
-    const ax = Math.abs(_a.x) > Math.abs(_a.y) && Math.abs(_a.x) > Math.abs(_a.z) ? 0 : Math.abs(_a.y) > Math.abs(_a.z) ? 1 : 2, c = Math.round(cb.group.position.getComponent(ax));
-    L.scale.set(1.5, 1.5, 1.5); L.scale.setComponent(ax, .5); L.visible = true; L.quaternion.copy(_qi); _o.set(0, 0, 0); _o.setComponent(ax, c); L.position.copy(_o.applyQuaternion(_qi));
+    const ax = Math.abs(_a.x) > Math.abs(_a.y) && Math.abs(_a.x) > Math.abs(_a.z) ? 0 : Math.abs(_a.y) > Math.abs(_a.z) ? 1 : 2, c = cb.group.position.getComponent(ax), th = 1.5 / scene.cube.N;
+    L.scale.set(1.5, 1.5, 1.5); L.scale.setComponent(ax, th); L.visible = true; L.quaternion.copy(_qi); _o.set(0, 0, 0); _o.setComponent(ax, c); L.position.copy(_o.applyQuaternion(_qi));
   }
   function camera() {   // FOV rộng hơn + sway: tín hiệu chiều sâu (phối cảnh mạnh, thị sai chuyển động)
     if (sig.fov) {
@@ -120,6 +120,7 @@ export function createFrame(scene) {
   function set(v) {
     if (on === v) return; on = v; if (!backs) build();
     grp.visible = v; E.layer.visible = false;
+    if (scene.cube.core) scene.cube.core.visible = !v;
     cubies().forEach((cb) => { cb.group.children[0].visible = !v; if (!v) cb.stickers.forEach((s) => { s.mesh.visible = true; }); });
     if (v) { base = cam.position.length(); applied = 0; unTick = scene.addTicker(update); update(0, performance.now()); } else {
       backs.forEach((x) => { x.h.visible = x.o.visible = x.d.visible = false; }); if (unTick) { unTick(); unTick = null; }
@@ -128,5 +129,11 @@ export function createFrame(scene) {
     }
     scene.hold(300); scene.frame();
   }
-  return { set, isOn: () => on, sig };
+  function rebuild() {   // đổi cỡ khối: bỏ phần đã dựng, dựng lại theo khối mới (khi đang bật thì ẩn thân/nhãn mảnh mới)
+    if (!backs) return;
+    while (grp.children.length) { const o = grp.children[0]; grp.remove(o); if (o.geometry && !o.geometry.isShapeGeometry && o.material === lineMat) o.geometry.dispose(); }
+    backs = null; build(); if (scene.cube.core) scene.cube.core.visible = !on;
+    cubies().forEach((cb) => { cb.group.children[0].visible = !on; });
+  }
+  return { set, isOn: () => on, sig, rebuild };
 }

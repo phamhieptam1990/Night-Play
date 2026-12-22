@@ -39,16 +39,27 @@ export function createKeypad({ scene, input, speed }) {
   panel.id = 'rb-keypad'; panel.hidden = true; panel.setAttribute('role', 'group'); panel.setAttribute('aria-label', 'Bàn phím xoay nhanh'); panel.appendChild(grid);
   let open = false, shift = false, latched = false, held = false, downAt = 0, last = null, hlMv = null, view = '';
   const keys = KEYS.map((k) => { const el = $('button', 'rb-k'); el.type = 'button'; return Object.assign({ el }, k); });
-  const mvOf = (k) => (shift ? k.a : k.b), isMove = (m) => N.isMove(m);
+  let depth = 1;   // 4×4/5×5: nút "Lớp" ở vị trí M chọn lớp sâu cho phím mặt: R -> 2R, r (rộng) -> 3Rw
+  const big = () => RB.dim.get() >= 4, maxDepth = () => Math.ceil(RB.dim.get() / 2);
+  function deep(m, key) {
+    if (!big()) return m;
+    if (key.b === 'M') return '#d';
+    if (key.b === "M'") m = shift ? "B'" : 'B';   // lát giữa M' thừa ở cỡ lớn: phím này thành B / B'
+    if (depth < 2) return m;
+    if (/^[URFDLB]$/.test(m)) return depth + m;
+    return /^[urfdlb]$/.test(m) ? Math.min(depth + 1, RB.dim.get() - 1) + m.toUpperCase() + 'w' : m;
+  }
+  const mvOf = (k) => deep(shift ? k.a : k.b, k), isMove = (m) => N.isMove(m);
   const lefty = () => !!get('kp-lefty', false), size = () => get('kp-size', 'M');
   const col = (c, w) => (lefty() ? 7 - c - w + 1 : c);
 
   function paintKey(k) {
     const m = mvOf(k), el = k.el, face = isMove(m) && FACE.includes(m[0].toUpperCase()) ? m[0].toUpperCase() : null;
-    el.dataset.mv = m; el.className = 'rb-k' + (m === '2' ? ' fn' : '') + (isMove(m) && 'urfdlb'.includes(m[0]) ? ' wide' : '');
+    el.dataset.mv = m; el.className = 'rb-k' + (m === '2' || m === '#d' ? ' fn' : '') + (isMove(m) && 'urfdlb'.includes(m[0]) ? ' wide' : '');
     el.style.gridColumn = col(k.c, k.w) + ' / span ' + k.w; el.style.gridRow = k.r;
     const cols = RB.themes && RB.themes.colors();
     if (face && cols) { const fk = fitKey(cols[face]); el.style.background = fk.bg; el.style.color = fk.fg; el.classList.add('face'); } else { el.style.background = el.style.color = ''; }
+    if (m === '#d') { el.innerHTML = '<b>' + depth + '</b><small>Lớp</small>'; el.setAttribute('aria-label', 'Lớp sâu ' + depth + ': bấm để đổi'); return; }
     if (m === '2') { el.innerHTML = '<b>2</b>'; el.setAttribute('aria-label', 'Lặp nước vừa rồi: R R thành R2'); return; }
     el.innerHTML = '<b>' + m + '</b>' + ARROW + CIRC; el.setAttribute('aria-label', RB.tape ? RB.tape.describe(m) : m);
   }
@@ -93,6 +104,7 @@ export function createKeypad({ scene, input, speed }) {
   }
   function press(k) {
     const m = mvOf(k);
+    if (m === '#d') { depth = depth % maxDepth() + 1; tick(10); render(); return; }
     if (m === '2') { const p = last && N.split(last); if (!p || p.turns === 2) { flash('2', 'bad'); tick(30); return; } if (send(last)) flash('2', 'ok'); return; }
     send(m);
   }
@@ -101,6 +113,7 @@ export function createKeypad({ scene, input, speed }) {
     k.el.addEventListener('click', (e) => { if (e.detail === 0) press(k); });   // bàn phím/đọc màn hình: Enter, Space
     grid.appendChild(k.el);
   });
+  addEventListener('rb:dim', () => { depth = 1; if (open) render(); });
   addEventListener('rb:user-move', (e) => { last = e.detail.move; });
 
   // Shift (nhỏ, ô giữa-trái hàng 3), ↶ và Tốc độ (cột nút nhỏ dưới ô giờ/TPS); Tay trái + Cỡ phím nằm trong Cài đặt

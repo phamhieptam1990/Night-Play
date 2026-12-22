@@ -8,24 +8,30 @@
  *   getState() / setState(s) (tức thì) / recolor() · isBusy() · pending() · on('commit'|'idle', fn)
  *   commit = { move, state, source, noHistory }. Giảm chuyển động (scene.reduce) = xoay tức thì. */
 import * as THREE from 'three';
+import { createMerge } from './rb-merge.js';
 
 const K = 380, C = 2 * Math.sqrt(K) * 0.78, HALF = Math.PI / 2;
-const S = () => window.RB.state, N = () => window.RB.notation;
+const S = () => window.RB.dim.eng(), N = () => window.RB.notation;   // S() = bộ trạng thái đúng cỡ khối (3×3: RB.state; khác: RB.nxn)
 
 export function createAnim(scene, cube, mats) {
   const layer = new THREE.Group(); cube.group.add(layer);
+  let cur = null;   // lớp đang xoay { axis, cubies, x, v, target, speed, t, onDone, drag }
+  const merge = createMerge(scene, cube, () => (cur ? cur.cubies : []));   // gộp mảnh đứng yên (N >= 4) để giảm draw call
   const key = (p, n) => p.join(',') + '|' + n.join(',');
-  const idxOf = {}; S().FACELETS.forEach((f) => { idxOf[key(f.pos, f.normal)] = f.index; });
   const stk = [];   // mỗi nhãn dán: { mesh, idx }
-  cube.cubies.forEach((cb) => cb.stickers.forEach((st) => { stk.push({ mesh: st.mesh, idx: idxOf[key(cb.pos, S().NORMAL[st.face])] }); }));
-  const ev = { commit: [], idle: [] }, queue = []; let guard = null;
-  let state = S().SOLVED, cur = null;   // cur: lớp đang xoay { axis, cubies, x, v, target, speed, t, onDone, drag }
+  function index() {   // gắn từng nhãn dán của khối 3D với ô trạng thái (chạy lại khi đổi cỡ khối)
+    const idxOf = {}; S().FACELETS.forEach((f) => { idxOf[key(f.pos.map((v) => v + 0), f.normal)] = f.index; }); stk.length = 0;
+    cube.cubies.forEach((cb) => cb.stickers.forEach((st) => { stk.push({ mesh: st.mesh, idx: idxOf[key(cb.pos, S().NORMAL[st.face])] }); }));
+  }
+  index();
+  const ev = { commit: [], idle: [], rebuild: [] }, queue = []; let guard = null;
+  let state = S().SOLVED;
 
   const emit = (n, a) => ev[n].forEach((f) => f(a));
   function recolor() { stk.forEach((s) => { s.mesh.material = mats.stickers[state.charAt(s.idx)]; }); scene.frame(); }
-  function layerCubies(axis, cs) { return cube.cubies.filter((cb) => cs.indexOf(Math.round(cb.pos[0] * axis.x + cb.pos[1] * axis.y + cb.pos[2] * axis.z)) >= 0); }
+  function layerCubies(axis, cs) { return cube.cubies.filter((cb) => { const d = cb.pos[0] * axis.x + cb.pos[1] * axis.y + cb.pos[2] * axis.z; return cs.some((c) => Math.abs(c - d) < 1e-3); }); }
   function open(axis, cs) {
-    const cubies = layerCubies(axis, cs); cubies.forEach((cb) => layer.add(cb.group));
+    const cubies = layerCubies(axis, cs); merge.sync(cubies); cubies.forEach((cb) => layer.add(cb.group));
     return { axis, cubies, x: 0, v: 0, target: 0, speed: 1, t: 0 };
   }
   function close(l) { l.cubies.forEach((cb) => cube.group.add(cb.group)); layer.quaternion.identity(); }
@@ -38,14 +44,14 @@ export function createAnim(scene, cube, mats) {
     cur = null; if (l.onDone) l.onDone(); pump();
   }
   function startMove(job) {
-    const p = N().split(job.move), def = S().DEFS[p.face], n = new THREE.Vector3(...S().NORMAL[def.n]);
+    const p = N().split(job.move), def = S().def(p.face), n = new THREE.Vector3(...S().NORMAL[def.n]);
     const l = open(n, def.layers); l.speed = job.speed; l.dur = job.dur ? job.dur / 1000 : 0; l.target = p.turns === 1 ? -HALF : p.turns === 2 ? -Math.PI : HALF;
     l.onDone = job.resolve; l.job = job; cur = l;
     if (scene.reduce) { setAng(l, l.target); finish(l, job.move, job); }
   }
   function pump() {
     if (cur) return;
-    if (!queue.length) { emit('idle'); return; }
+    if (!queue.length) { merge.settle(); emit('idle'); return; }
     startMove(queue.shift());
   }
   function tick(dt) {
@@ -68,18 +74,19 @@ export function createAnim(scene, cube, mats) {
   scene.addTicker(tick);
 
   function moveFn(m, meta = {}) {
-    if (!N().isMove(m)) return Promise.reject(new Error('Nước đi sai: ' + m));
+    if (!S().valid(m)) return Promise.reject(new Error('Nước đi sai: ' + m));
     return new Promise((resolve) => { queue.push({ move: m, speed: meta.speed || 1, dur: meta.dur, source: meta.source, noHistory: meta.noHistory, resolve }); scene.hold(500); pump(); });
   }
-  function moveFor(a, cc, kk) {   // tên nước khi xoay lớp (trục có dấu a, toạ độ cc = ±1 hoặc 0 = lát giữa) kk phần tư theo chiều dương quanh a
-    let letter, sg = cc;
-    if (cc) { const m = a.clone().multiplyScalar(cc); letter = S().FACES.split('').find((q) => { const nv = S().NORMAL[q]; return nv[0] === m.x && nv[1] === m.y && nv[2] === m.z; }); }
-    else {   // lát giữa: M theo L (-x), E theo D (-y), S theo F (+z)
+  function moveFor(a, cc, kk) {   // tên nước khi xoay lớp (trục có dấu a, lc = cc: toạ độ lớp theo đơn vị mảnh) kk phần tư theo chiều dương quanh a
+    const E = S(), k = (E.N - 1) / 2, faceOf = (v) => E.FACES.split('').find((q) => { const nv = E.NORMAL[q]; return nv[0] === v.x && nv[1] === v.y && nv[2] === v.z; });
+    let letter, sg = Math.sign(cc), depth = 1;
+    if (Math.abs(cc) > 1e-6) { letter = faceOf(a.clone().multiplyScalar(sg)); depth = Math.round(k - Math.abs(cc)) + 1; }
+    else if (E.N === 3) {   // lát giữa: M theo L (-x), E theo D (-y), S theo F (+z)
       const ref = Math.abs(a.x) > 0.5 ? [-1, 0, 0] : Math.abs(a.y) > 0.5 ? [0, -1, 0] : [0, 0, 1];
       letter = ref[0] ? 'M' : ref[1] ? 'E' : 'S'; sg = Math.sign(a.x * ref[0] + a.y * ref[1] + a.z * ref[2]);
-    }
+    } else { sg = 1; letter = faceOf(a); depth = Math.round(k) + 1; }   // khối lẻ N>=5: lớp giữa = lớp thứ (N+1)/2 tính từ mặt a
     const turns = (((-kk * sg) % 4) + 4) % 4;
-    return turns ? N().join(letter, turns) : null;
+    return turns ? N().join((depth > 1 ? depth : '') + letter, turns) : null;
   }
   // kéo tay: axis = vector đơn vị có dấu (cục bộ), c = ±1 lớp (toạ độ dọc trục)
   function beginDrag(axis, c) {
@@ -98,9 +105,20 @@ export function createAnim(scene, cube, mats) {
       }
     };
   }
+  function rebuild(n) {   // đổi cỡ khối: bỏ hàng đợi/lớp đang xoay, dựng lại khối 3D + trạng thái đã giải
+    const q = queue.splice(0); q.forEach((j) => j.resolve()); if (cur && cur.onDone) cur.onDone(); cur = null;
+    layer.clear(); layer.quaternion.identity(); merge.reset(); cube.rebuild(n); index(); state = S().SOLVED; recolor(); emit('rebuild', n);
+  }
   return {
-    move: moveFn, beginDrag, moveFor, recolor,
-    getState: () => state, setState(s) { state = s; recolor(); },
+    move: moveFn, beginDrag, rebuild, moveFor, recolor, merge,
+    getState: () => state,
+    setState(s) {   // chuỗi 54 ô (3×3) khi đang ở cỡ khác: đổi về 3×3 trước (bài học, công thức, quét...); chuỗi sai cỡ khác: bỏ
+      if (s.length !== S().SOLVED.length) {
+        if (s.length !== 54) return;
+        window.RB.dim.set(3); dispatchEvent(new CustomEvent('rb:dim-forced'));
+      }
+      state = s; recolor(); merge.dirty();
+    },
     setGuard(f) { guard = f; },
     isBusy: () => !!cur || queue.length > 0, pending: () => queue.length + (cur ? 1 : 0),
     clear() { queue.length = 0; },

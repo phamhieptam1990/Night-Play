@@ -19,23 +19,28 @@
     turns = ((turns % 4) + 4) % 4;
     return turns === 0 ? '' : face + (turns === 1 ? '' : turns === 2 ? '2' : "'");
   }
-  var MOVE_RE = /^([URFDLB]w?|[urfdlbMESxyz])(2|')?$/;
+  var MOVE_RE = /^(\d*[URFDLB]w?|[urfdlbMESxyz])(2|')?$/;   // nR = lớp đơn thứ n (2R) · nRw = n lớp (3Rw)
   function isMove(m) { return typeof m === 'string' && MOVE_RE.test(m); }
   function norm(s) { return String(s).replace(/[’‘´`]/g, "'").replace(/[\[\]]/g, function (c) { return c === '[' ? '(' : ')'; }); }
 
   // Tách thành token: nước đi, '(' , ')' kèm hậu tố nhóm. Ném lỗi nếu ký tự lạ.
   function tokens(str) {
-    var s = norm(str), out = [], i = 0, c;
+    var s = norm(str), out = [], i = 0, c, glued = false, pm;
     while (i < s.length) {
       c = s.charAt(i);
-      if (/\s|,/.test(c)) { i++; continue; }
+      if (/\s|,/.test(c)) { i++; glued = false; continue; }
+      if (/[0-9]/.test(c) && !glued && (pm = /^\d+[URFDLB]w?/.exec(s.slice(i)))) {   // tiền tố lớp: 2R, 3Rw
+        i += pm[0].length; var t2 = pm[0];
+        if (s.charAt(i) === '2') { t2 += '2'; i++; if (s.charAt(i) === "'") i++; } else if (s.charAt(i) === "'") { t2 += "'"; i++; }
+        out.push(t2); continue;
+      }
       if (/[URFDLBurfdlbMESxyz]/.test(c)) {
         var t = c; i++;
         if (/[URFDLB]/.test(c) && s.charAt(i) === 'w') { t += 'w'; i++; }
         if (s.charAt(i) === '2') { t += '2'; i++; if (s.charAt(i) === "'") i++; }
         else if (s.charAt(i) === "'") { t += "'"; i++; }
-        out.push(t);
-      } else if (c === '(' || c === ')') { out.push(c); i++; }
+        out.push(t); glued = false;
+      } else if (c === '(' || c === ')') { out.push(c); i++; glued = c === ')'; }
       else if (c === "'" || /[0-9]/.test(c)) { out.push(c); i++; } // hậu tố nhóm, xử lý ở parse
       else throw new Error('Ký tự không hợp lệ trong ký hiệu: "' + c + '"');
     }

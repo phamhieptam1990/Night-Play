@@ -30,7 +30,7 @@ export function createInput(canvas, scene, anim, opts = {}) {
   }
   anim.setGuard((m) => allow(m, 'drag'));
   function userMove(m, source, opts) {
-    if (locked || !enabled || !allow(m, source || 'keypad')) return false;
+    if (locked || !enabled || !window.RB.dim.eng().valid(m) || !allow(m, source || 'keypad')) return false;
     anim.move(m, Object.assign({ source: 'user' }, opts)); return true;
   }
 
@@ -44,7 +44,8 @@ export function createInput(canvas, scene, anim, opts = {}) {
     const hit = ray.intersectObject(group, true)[0]; if (!hit) return null;
     const p = group.worldToLocal(hit.point.clone()), ab = [Math.abs(p.x), Math.abs(p.y), Math.abs(p.z)], ax = ab.indexOf(Math.max(...ab));
     const n = [0, 0, 0]; n[ax] = Math.sign(p.getComponent(ax)) || 1;
-    const pos = [0, 1, 2].map((i) => (i === ax ? n[ax] : Math.max(-1, Math.min(1, Math.round(p.getComponent(i))))));
+    const dm = window.RB.dim, k = (dm.get() - 1) / 2, lc = (v) => Math.max(0, Math.min(dm.get() - 1, Math.floor(v * dm.get() / 3 + dm.get() / 2))) - k;   // ô theo đơn vị mảnh
+    const pos = [0, 1, 2].map((i) => (i === ax ? n[ax] * k : lc(p.getComponent(i))));
     return { p, n: v3(n), ax, pos };
   }
   function beginLayer(h, s) {   // s = vector kéo (px). Trả g nếu bắt đầu xoay lớp
@@ -55,7 +56,7 @@ export function createInput(canvas, scene, anim, opts = {}) {
       if (!best || Math.abs(sc) > Math.abs(best.sc)) best = { t, ts, len, sc };
     });
     const t = best.t.clone().multiplyScalar(Math.sign(best.sc) || 1), a = new THREE.Vector3().crossVectors(h.n, t);
-    const c = Math.round(h.pos[0] * a.x + h.pos[1] * a.y + h.pos[2] * a.z);
+    const c = Math.round((h.pos[0] * a.x + h.pos[1] * a.y + h.pos[2] * a.z) * 2) / 2;
     if (locked || anim.isBusy()) return null;   // c = 0: lát giữa
     const drag = anim.beginDrag(a, c); if (!drag) return null;
     const tsHat = toScreen(h.p.clone().add(t)).sub(toScreen(h.p)); const unit = tsHat.length(); tsHat.normalize();

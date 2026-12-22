@@ -36,7 +36,7 @@ export function createRun({ anim, player, tape, scene, input, hl, sheet }) {
   document.body.append(ctl, xbtn, win);
   const bUndo = ctl.querySelector('#rb-l-undo'), bReset = ctl.querySelector('#rb-l-reset'), bHint = ctl.querySelector('#rb-l-hint');
 
-  let L = null, opts = {}, mode = null, startSt = S.SOLVED, goal = null, hist = [], won = false, saved = null, hintStage = 0, token = 0;
+  let L = null, opts = {}, savedDim = 3, mode = null, startSt = S.SOLVED, goal = null, hist = [], won = false, saved = null, hintStage = 0, token = 0;
   const speakTo = (txt) => say(bubble, txt);
   async function idle() { for (let i = 0; i < 80 && anim.isBusy(); i++) await wait(30); }
   async function resetTo(st) { if (input.setEnabled) input.setEnabled(false); anim.clear(); await idle(); anim.setState(st); hl.refresh(); if (input.setEnabled) input.setEnabled(true); }
@@ -97,7 +97,7 @@ export function createRun({ anim, player, tape, scene, input, hl, sheet }) {
   bReset.addEventListener('click', () => startTay());
   bHint.addEventListener('click', async () => {
     if (won) return; const st = anim.getState();
-    if (hintStage === 0 || !window.RB.solver || !window.RB.solver.hint) {
+    if (hintStage === 0 || L.size || !window.RB.solver || !window.RB.solver.hint) {
       hintStage = 1; const first = L.alg ? N.parse(L.alg)[0] : null;
       speakTo(pick(L.hint) + (first && st === startSt ? ' ' + tr('Bắt đầu: ', 'Start: ') + first + '.' : '')); setMood(mascot, 'think'); return;
     }
@@ -119,17 +119,19 @@ export function createRun({ anim, player, tape, scene, input, hl, sheet }) {
   const api = {
     sheet, isActive: () => !!L, lesson: () => L,
     start(lesson, o = {}) {
-      if (L) return; L = lesson; opts = o; saved = anim.getState(); startSt = S.applySeq(S.SOLVED, L.setup || '');
-      goal = G.make(L.goal, startSt);
+      if (L) return; L = lesson; opts = o; saved = anim.getState(); savedDim = window.RB.dim ? window.RB.dim.get() : 3;
+      if (L.size && window.RB.dim) {   // bài cỡ 2×2/4×4/5×5: tự đổi cỡ khối khi mở, trả về cỡ cũ khi thoát
+        window.RB.dim.set(L.size); const e = window.RB.dim.eng(); startSt = e.applySeq(e.SOLVED, L.setup || ''); goal = window.RB.sizeGoal.make(L.goal, e, startSt);
+      } else { startSt = S.applySeq(S.SOLVED, L.setup || ''); goal = G.make(L.goal, startSt); }
       document.body.classList.add('rb-lesson'); scene.setActive(true); scene.setSpin(false); if (input.resetView) input.resetView();
       eyebrow.textContent = L.eyebrow ? pick(L.eyebrow) : tr('Bài ', 'Lesson ') + L.id + ' · ' + pick(L.name); xbtn.hidden = false;
       fillBody(); sheet.show(); hl.set(L.focus); startXem();
       if (o.onProgress) o.onProgress(L.id, 'seen');
     },
     async exit() {
-      if (!L) return; token++; const cb = opts.onExit; setMode(null); L = null;
+      if (!L) return; token++; const cb = opts.onExit, sized = !!L.size; setMode(null); L = null;
       if (player.isActive()) player.close();
-      anim.clear(); await idle(); anim.setState(saved); hl.clear();
+      anim.clear(); await idle(); if (sized && window.RB.dim) window.RB.dim.set(savedDim); anim.setState(saved); hl.clear();
       sheet.hide(); ctl.hidden = true; xbtn.hidden = true; win.hidden = true; document.body.classList.remove('rb-lesson');
       scene.setSpin(!reduce()); scene.setActive(document.body.dataset.tab === 'choi');
       const c = window.RB.controls; if (c) { if (c.reset) c.reset(); else if (c.refresh) c.refresh(); }

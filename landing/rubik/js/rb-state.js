@@ -69,7 +69,7 @@
     return out.join('');
   }
   function applyMove(state, move) {
-    if (!N.isMove(move)) throw new Error('Nước đi sai: ' + move);
+    if (!N.isMove(move) || !PERM[N.split(move).face]) throw new Error('Nước đi sai: ' + move);
     var m = N.split(move), s = state;
     for (var t = 0; t < m.turns; t++) s = quarter(s, m.face);
     return s;
@@ -147,6 +147,7 @@
   CUBIES.forEach(function (c) { c.type = ['center', 'edge', 'corner'][c.facelets.length - 1]; });
 
   return { SOLVED: SOLVED, applyMove: applyMove, applySeq: applySeq, solved: solved, isSolved: isSolved,
-    scramble: scramble, DEFS: DEFS, normalize: normalize, mapMoves: mapMoves, FACELETS: FACELETS, CUBIES: CUBIES, FACES: FACES, NORMAL: NORMAL,
+    scramble: scramble, DEFS: DEFS, normalize: normalize, mapMoves: mapMoves, FACELETS: FACELETS, CUBIES: CUBIES, FACES: FACES, NORMAL: NORMAL, N: 3,
+    def: function (f) { return DEFS[f] || null; }, valid: function (m) { return N.isMove(m) && !!PERM[N.split(m).face]; },
     facelet: function (i) { return FACELETS[i]; } };
 });

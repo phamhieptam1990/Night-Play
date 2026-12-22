@@ -7,6 +7,7 @@
 (function () {
   var RB = window.RB = window.RB || {}, KEY = 'rb-recs', S, N, A, sess = null, pas = { scr: null, moves: [], ts: [], t0: 0, done: false }, lastUM = null, own = false, hud = null, hudT = 0;
   var t = function (a, b) { return RB.tt(a, b); }, anim = null;
+  function E() { return RB.dim.eng(); }   // bộ trạng thái đúng cỡ khối đang chơi (2..5)
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
   function save(l) { try { localStorage.setItem(KEY, JSON.stringify(l.slice(-30))); } catch (e) { /* đầy bộ nhớ: bỏ qua */ } }
   function put(r) { var l = load().filter(function (x) { return x.id !== r.id; }); l.push(r); save(l); return r; }
@@ -17,12 +18,12 @@
     var now = performance.now(), tm = lastUM && lastUM.m === c.move && now - lastUM.t < 1500 ? lastUM.t : now - 110;
     if (!s.moves.length) { s.t0 = tm; if (s.onStart) s.onStart(); }
     s.moves.push(c.move); s.ts.push(Math.max(0, Math.round(tm - s.t0)));
-    return (s.target === 'cross' ? crossDone(c.state) : S.isSolved(c.state)) && s.moves.length > 0;
+    return (s.target === 'cross' ? crossDone(c.state) : E().isSolved(c.state)) && s.moves.length > 0;
   }
   function make(s, kind) {
     var total = Math.round(performance.now() - s.t0);
     return { id: Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36), kind: kind, scr: s.scr.join(' '), m: s.moves.join(' '), w: mono(s.ts.slice()), total: total,
-      d: Date.now() };
+      d: Date.now(), n: RB.dim.get() };
   }
   function finish(s, kind) {
     var r = make(s, kind);
@@ -48,7 +49,7 @@
     pas.target = 'solved';
     if (feed(pas, c)) {
       pas.done = true;
-      if (pas.scr.length >= 8 && pas.moves.length >= 3) { var r = finish(pas, 'free'); if (RB.analyzeUI && RB.analyzeUI.result) RB.analyzeUI.result(r); }
+      if (pas.scr.length >= 8 && pas.moves.length >= 3) { var r = finish(pas, 'free'); if (RB.dim.is3() && RB.analyzeUI && RB.analyzeUI.result) RB.analyzeUI.result(r); }
     }
   }
   function ready() {
@@ -83,7 +84,7 @@
   function setCube(scrStr) {
     if (RB.player && RB.player.isActive()) RB.player.close();
     if (anim.clear) anim.clear();
-    return idle().then(function () { own = true; anim.setState(S.applySeq(S.SOLVED, scrStr)); dispatchEvent(new CustomEvent('rb:state-set', { detail: {} })); own = false; });
+    return idle().then(function () { own = true; anim.setState(E().applySeq(E().SOLVED, scrStr)); dispatchEvent(new CustomEvent('rb:state-set', { detail: {} })); own = false; });
   }
   function run(o) {
     if (!anim) return; cancel(); pas = { scr: null, moves: [], ts: [], t0: 0, done: false };
@@ -94,13 +95,16 @@
   }
   function replay(r) {
     if (!anim) return; cancel(); RB.panel.close(); if (RB.ui) RB.ui.select('choi');
-    var mv = N.parse(r.m), ph = A.phases(r.scr, mv, r.w || [], r.total), str = ph.rows.filter(function (x) { return x.to > x.from; })
-      .map(function (x) { return '(' + N.format(mv.slice(x.from, x.to)) + ')'; }).join(' ');
+    var mv = N.parse(r.m), str = '', ph;
+    if ((r.n || 3) === 3) {
+      ph = A.phases(r.scr, mv, r.w || [], r.total);
+      str = ph.rows.filter(function (x) { return x.to > x.from; }).map(function (x) { return '(' + N.format(mv.slice(x.from, x.to)) + ')'; }).join(' ');
+    }
     setCube(r.scr).then(function () { return new Promise(function (res) { setTimeout(res, 350); }); }).then(function () { RB.player.load(str || r.m, { autoplay: true, label: t('Lời giải',
       'Solution') }); });
   }
   RB.rec = { run: run, cancel: cancel, active: function () { return !!sess; }, list: load, put: put, replay: replay, setCube: setCube,
-    recent: function () { return load().filter(function (r) { return r.kind !== 'cross'; }).reverse(); },
+    recent: function () { return load().filter(function (r) { return r.kind !== 'cross' && (r.n || 3) === RB.dim.get(); }).reverse(); },
     get: function (id) { return load().filter(function (r) { return r.id === id; })[0] || null; },
     remove: function (id) { save(load().filter(function (r) { return r.id !== id; })); } };
   addEventListener('rb:lang', function () { if (sess && hud && !hud.hidden) { hud.querySelector('.rba-hx').setAttribute('aria-label', t('Huỷ lượt này', 'Cancel this attempt')); tick(); } });

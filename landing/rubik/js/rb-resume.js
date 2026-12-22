@@ -1,5 +1,6 @@
 /* rb-resume.js - V17 nhớ trạng thái: khối đang xoay, tab đang mở, lịch sử hoàn tác, bài học dở (localStorage 'rb-resume'); mở lại thì khôi phục.
- * Thẻ "Tiếp tục" (bài dở, khối đang xáo, thử thách hôm nay, công thức cần ôn) hiện ở tab Học (đầu danh sách) và tab Chơi (nút 1 dòng thay chữ gợi ý của băng nước đi (tự mất khi có nước đi)).
+ * Thẻ "Tiếp tục" (bài dở, khối đang xáo, thử thách hôm nay, công thức cần ôn) hiện ở tab Học (đầu danh sách) và tab Chơi (nút 1 dòng thay chữ gợi ý của băng nước đi
+ * (tự mất khi có nước đi)).
  * API: RB.resume = { get(), set(patch), clear(key), items() }. Không khôi phục khi mở link chia sẻ (#s=). */
 (function () {
   var RB = window.RB = window.RB || {}, KEY = 'rb-resume', P = function () { return RB.panel; }, t = function (a, b) { return RB.tt ? RB.tt(a, b) : a; };
@@ -8,11 +9,13 @@
   var data = read(), timer = 0;
   function save() { clearTimeout(timer); timer = setTimeout(function () { write(data); }, 150); }
   function set(patch) { Object.keys(patch).forEach(function (k) { if (patch[k] == null) delete data[k]; else data[k] = patch[k]; }); save(); }
-  var validCube = function (s) { return typeof s === 'string' && /^[URFDLB]{54}$/.test(s) && 'URFDLB'.split('').every(function (c) { return s.split(c).length === 10; }); };
+  var validCube = function (s, n) {
+    var q = n * n; return typeof s === 'string' && s.length === 6 * q && /^[URFDLB]+$/.test(s) && 'URFDLB'.split('').every(function (c) { return s.split(c).length === q + 1; });
+  };
   var shared = /^#s=/.test(location.hash);
 
   function items() {
-    var out = [], S = RB.state, L = RB.lessons, i, l, prog;
+    var out = [], S = RB.dim ? RB.dim.eng() : RB.state, L = RB.lessons, i, l, prog;
     if (L && L.list && data.lesson) {
       l = L.list().filter(function (x) { return x.id === data.lesson; })[0]; prog = L.progress();
       if (l && prog[l.id] !== 2) out.push({ go: 'lesson', ic: 'list', title: t('Tiếp tục bài ', 'Continue lesson ') + l.id, detail: RB.tt(l.name[0], l.name[1]) });
@@ -53,7 +56,8 @@
     ['rb:lang', 'rb:course', 'rb:daily-done', 'rb:badge'].forEach(function (n) { addEventListener(n, draw); });
     new MutationObserver(draw).observe(document.body, { attributes: true, attributeFilter: ['data-tab'] }); draw();
   }
-  /* tab Chơi: thay chữ gợi ý "Kéo vào khối để xoay lớp" của băng nước đi bằng 1 nút 1 dòng; có nước đi / chạm khối / đổi tab thì băng vẽ lại, nút tự mất */
+  /* tab Chơi: thay chữ gợi ý "Kéo vào khối để xoay lớp" của băng nước đi bằng 1 nút 1 dòng;
+     có nước đi / chạm khối / đổi tab thì băng vẽ lại, nút tự mất */
   function showPlay() {
     var list = items().filter(function (x) { return x.go !== 'cube'; }).slice(0, 1), ph = document.querySelector('.rb-tape-ph'), b, x = list[0];
     if (!x || !ph || document.body.dataset.tab !== 'choi') return;
@@ -66,11 +70,14 @@
   function boot() {
     if (!RB.anim || !RB.ui) { mountHoc(); return; }   // không có WebGL: chỉ thẻ ở tab Học
     if (!shared) {
-      if (validCube(data.cube)) { RB.anim.setState(data.cube); if (RB.controls && RB.controls.setHistory && Array.isArray(data.hist)) RB.controls.setHistory(data.hist); }
+      if ((data.dim || 3) === RB.dim.get() && validCube(data.cube, RB.dim.get())) {
+        RB.anim.setState(data.cube);
+        if (RB.controls && RB.controls.setHistory && Array.isArray(data.hist)) RB.controls.setHistory(data.hist);
+      }
       if (data.tab && data.tab !== 'choi' && document.getElementById('rb-tab-' + data.tab)) RB.ui.select(data.tab);
     }
-    RB.anim.on('commit', function (c) { set({ cube: c.state, hist: RB.controls ? RB.controls.history().slice(-200) : [] }); });
-    RB.anim.on('idle', function () { set({ cube: RB.anim.getState(), hist: RB.controls ? RB.controls.history().slice(-200) : [] }); });
+    RB.anim.on('commit', function (c) { set({ dim: RB.dim.get(), cube: c.state, hist: RB.controls ? RB.controls.history().slice(-200) : [] }); });
+    RB.anim.on('idle', function () { set({ dim: RB.dim.get(), cube: RB.anim.getState(), hist: RB.controls ? RB.controls.history().slice(-200) : [] }); });
     document.querySelectorAll('.rb-tab').forEach(function (b) { b.addEventListener('click', function () { set({ tab: b.dataset.tab }); }); });
     addEventListener('pagehide', function () { write(data); });
     mountHoc(); setTimeout(showPlay, 700); addEventListener('rb:lang', function () { setTimeout(showPlay, 0); });

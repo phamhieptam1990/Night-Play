@@ -31,9 +31,9 @@
   var sheet, menu, sheetOn = function () { return sheet && sheet.isOpen(); };
 
   function buzz(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* bỏ qua */ } }
-  function newScramble() { scr = T.scramble(20); drawScr(); }
+  function newScramble() { scr = RB.dim.is3() ? T.scramble(20) : RB.dim.eng().scramble(); drawScr(); }
   function drawScr() {
-    var g = '', i;
+    var g = RB.dim.is3() ? '' : '<span class="rbt-sz">' + RB.dim.label() + '</span>', i;
     for (i = 0; i < scr.length; i += 5) g += '<span class="rbt-g">' + scr.slice(i, i + 5).map(function (m) { return '<b>' + m + '</b>'; }).join('') + '</span>';
     elScr.innerHTML = g; elScr.setAttribute('aria-label', t('Công thức xáo: ', 'Scramble: ') + scr.join(' ')); elNet.innerHTML = RB.scrambleNet(scr);
   }
@@ -158,6 +158,7 @@
   }).observe(document.body, { attributes: true, attributeFilter: ['data-tab'] });
   addEventListener('rb:lang', function () { labels(); drawScr(); setPhase(phase, hold); renderStats(); sheet.refresh(); menu.close(); });
   addEventListener('rb:set', function (e) { if (e.detail && e.detail.key === 'color') elNet.innerHTML = RB.scrambleNet(scr); });
+  addEventListener('rb:dim', function () { if (phase !== 'idle') return; list = T.load(); fresh = false; newScramble(); showLast(); renderRes(); renderStats(); if (sheet) sheet.refresh(); });
   labels();
   newScramble(); setPhase('idle'); renderStats(); showLast();
   RB.timer = { list: function () { return list.slice(); }, scramble: function () { return scr.slice(); }, virtualSolve: virtualSolve };

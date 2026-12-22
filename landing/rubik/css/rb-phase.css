@@ -1,0 +1,16 @@
+/* Thanh pha khi phát lời giải 2×2/4×4/5×5 (js/rb-phase.js): thẻ kính mờ nhỏ trên dải điều khiển, 4 đoạn tiến độ + tên pha + số nước. */
+#rb-phase { position: fixed; left: 50%; bottom: calc(var(--tab-h) + var(--ctl-h) + 8px); z-index: 9; width: min(320px, calc(100% - 2 * var(--gutter))); transform: translateX(-50%);
+  padding: 8px 14px 9px; border-radius: 18px; background: var(--material); box-shadow: 0 0 0 .5px var(--separator), var(--shadow);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); pointer-events: none; }
+#rb-phase[hidden] { display: none; }
+.rbp-seg { display: flex; gap: 4px; margin-bottom: 6px; }
+.rbp-seg i { flex: 1 1 0; height: 5px; border-radius: 3px; background: var(--fill); }
+.rbp-seg i.done { background: var(--tint-ink); opacity: .55; }
+.rbp-seg i.now { background: var(--tint-fill); }
+.rbp-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.rbp-name { font: 600 .882rem/1.2 var(--font); color: var(--label); overflow-wrap: anywhere; }
+.rbp-n { font: 600 .824rem/1.2 ui-monospace, "SF Mono", Menlo, monospace; color: var(--tint-ink); flex: none; }
+body.rb-phase-on #rb-usable { bottom: calc(var(--tab-h) + var(--ctl-h) + var(--phase-h, 0px) + 12px); }
+.rbh-ttl { display: none; flex: 1 1 auto; min-width: 0; font: 600 .941rem/1.2 var(--font); color: var(--label); padding-left: 4px; }
+#rb-help.rbh-n .rbh-ttl { display: block; }
+#rb-help.rbh-n .rbh-seg { display: none; }

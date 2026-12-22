@@ -16,6 +16,7 @@ export function createCubeStyle(scene) {
     cube.restyle(geoParams(s.kind, s.round, s.gap));
     const k = s.kind === 'stickerless' ? 1 : theme.scale;
     cube.cubies.forEach((cb) => cb.stickers.forEach((st) => st.mesh.scale.set(k, k, 1)));
+    if (window.RB.anim && window.RB.anim.merge) window.RB.anim.merge.dirty();
     const b = BODY[s.kind] || theme.body; mats.bodyColors = b ? { light: b.light, dark: b.dark } : null; mats.setTheme(mats.mode);
     document.documentElement.dataset.rbCube = s.kind; scene.frame();
   }

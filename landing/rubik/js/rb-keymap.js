@@ -28,6 +28,7 @@ export function createKeymap({ input, speed }) {
   function showHint(v) { hint.hidden = !v; chip.setAttribute('aria-expanded', String(!!v)); }
   const toggleHint = () => showHint(hint.hidden);
 
+  let pre = 0;
   function onKey(e) {
     if (e.ctrlKey || e.altKey || e.metaKey || e.isComposing || document.body.dataset.tab !== 'choi') return;
     const t = e.target; if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
@@ -35,7 +36,13 @@ export function createKeymap({ input, speed }) {
     if (k === '?' || (k === '/' && e.shiftKey)) { e.preventDefault(); toggleHint(); return; }
     if (k === 'Escape' && !hint.hidden) { showHint(false); return; }
     if (k === 'Backspace') { e.preventDefault(); if (RB.controls) (e.shiftKey ? RB.controls.redo : RB.controls.undo)(2.8); return; }
-    const mv = MAP[k.toLowerCase()]; if (!mv || e.repeat) return;
+    if (RB.dim.get() >= 4 && /^[2-4]$/.test(k)) { pre = +k; return; }   // 4×4/5×5: số 2-4 rồi phím mặt = lớp thứ n (2R); giữ Shift = rộng (3Rw)
+    let mv = MAP[k.toLowerCase()]; if (!mv || e.repeat) return;
+    if (RB.dim.get() >= 4 && /^[URFDLBurfdlb]'?$/.test(mv)) {
+      const p = RB.notation.split(mv), up = p.face.toUpperCase(), wide = e.shiftKey || p.face !== up;
+      mv = RB.notation.join((pre > 1 ? pre : '') + up + (wide ? 'w' : ''), p.turns); if (wide && pre < 2) mv = RB.notation.join(up + 'w', p.turns);
+    }
+    pre = 0;
     e.preventDefault(); input.userMove(mv, 'keyboard', speed.opts());
     const key = [...body.querySelectorAll('.rb-kh-k')].find((n) => n.firstChild.textContent === k.toUpperCase());
     if (key) { key.classList.add('hit'); setTimeout(() => key.classList.remove('hit'), 140); }

@@ -1,7 +1,8 @@
 /* Tờ "Giải giúp": nổi trên dải điều khiển, 2 kiểu (phân đoạn trên cùng, nhớ lựa chọn): "Kiểu người học" (rb-help-lbl.js, bộ giải từng lớp RB.lbl:
  * thanh 7 bước + lời giải thích + chạy từng bước) và "Tối ưu": lần đầu có thanh tiến trình khởi tạo bộ giải (~1.3 s); sau đó 2 lựa chọn:
  * "Gợi ý 1 nước" và "Giải cả khối" (Kociemba). Lỗi từ bộ giải (err.message tiếng Việt) hiện ngay trong tờ. Toast ngắn: toast(text).
- * API: createHelp({ isSolved, onHint(move), onSolve(moves) }) -> { open, close, toast, isOpen } */
+ * Cỡ khối khác 3×3 (V21c): bỏ phân đoạn, chỉ còn ngăn "Tối ưu" nhưng giải bằng RB.nxnSolver (2×2 tối ưu; 4×4/5×5 rút gọn Tâm → Cạnh → Parity → 3×3); onSolve nhận thêm phases.
+ * API: createHelp({ isSolved, onHint(move), onSolve(moves, phases) }) -> { open, close, toast, isOpen } */
 import { createLearner } from './rb-help-lbl.js';
 const lang = () => (window.RB.i18n && window.RB.i18n.lang) || document.documentElement.lang || 'vi';
 const tr = (vi, en) => (lang() === 'en' ? en : vi);
@@ -9,7 +10,7 @@ const X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L
 
 export function createHelp({ isSolved, onHint, onSolve }) {
   const sh = document.createElement('div'); sh.id = 'rb-help'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-label', 'Giải giúp');
-  sh.innerHTML = '<div class="rbh-card"><div class="rbh-head"><div class="rbh-seg" role="tablist" aria-label="Kiểu gợi ý">' +
+  sh.innerHTML = '<div class="rbh-card"><div class="rbh-head"><b class="rbh-ttl"></b><div class="rbh-seg" role="tablist" aria-label="Kiểu gợi ý">' +
     '<button type="button" role="tab" data-m="lbl"></button><button type="button" role="tab" data-m="opt"></button></div>' +
     '<button class="rbh-x" type="button" aria-label="Đóng">' + X + '</button></div>' +
     '<div class="rbh-pane" data-p="lbl" role="tabpanel"></div><div class="rbh-pane" data-p="opt" role="tabpanel">' +
@@ -25,10 +26,11 @@ export function createHelp({ isSolved, onHint, onSolve }) {
   let open = false, busy = false, tt = 0, mode = 'lbl';
   try { if (localStorage.getItem('rb:help-mode') === 'opt') mode = 'opt'; } catch (e) { /* bỏ qua */ }
   function setMode(m, focus) {
-    mode = m; try { localStorage.setItem('rb:help-mode', m); } catch (e) { /* bỏ qua */ }
-    tabs.forEach((t) => { const on = t.dataset.m === m; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus({ preventScroll: true }); });
-    panes.forEach((p) => { p.hidden = p.dataset.p !== m; });
-    if (m === 'lbl') { if (open) learner.show(); } else { learner.hide(); if (open) prepare(); }
+    if (!big()) { mode = m; try { localStorage.setItem('rb:help-mode', m); } catch (e) { /* bỏ qua */ } }
+    const eff = big() ? 'opt' : mode; sh.classList.toggle('rbh-n', big());
+    tabs.forEach((t) => { const on = t.dataset.m === eff; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus({ preventScroll: true }); });
+    panes.forEach((p) => { p.hidden = p.dataset.p !== eff; });
+    if (eff === 'lbl') { if (open) learner.show(); } else { learner.hide(); if (open) prepare(); }
   }
   const labels = () => { tabs[0].textContent = tr('Kiểu người học', 'Learner style'); tabs[1].textContent = tr('Tối ưu', 'Optimal'); };
   const say = (t, err) => { msg.textContent = t; msg.classList.toggle('err', !!err); };
@@ -42,19 +44,25 @@ export function createHelp({ isSolved, onHint, onSolve }) {
   if (window.ResizeObserver) new ResizeObserver(fit).observe(card);
   const flag = (v) => { document.body.classList.toggle('rb-help-on', v); fit(); };
   function close() { open = false; sh.classList.remove('on'); flag(false); learner.hide(); }
+  const dim = () => window.RB.dim.get(), big = () => dim() !== 3;
+  const svReady = () => (big() ? window.RB.nxnSolver.isReady(dim()) : window.RB.solver.isReady());
   async function ready() {
-    const sv = window.RB.solver; if (sv.isReady()) return;
+    if (svReady()) return;
     prog.hidden = false; setProg(0); say('Đang chuẩn bị bộ giải, chỉ lần đầu thôi…');
-    await sv.init((p) => setProg(p)); setProg(1);
+    if (big()) await window.RB.nxnSolver.init(dim(), (p) => setProg(p)); else await window.RB.solver.init((p) => setProg(p));
+    setProg(1);
   }
   async function run(kind) {
-    if (busy) return; const sv = window.RB.solver;
+    if (busy) return; const sv = window.RB.solver, n = dim();
     if (isSolved()) { close(); toast('Khối đã xong rồi'); return; }
     lock(true);
     try {
       await ready(); prog.hidden = true; say('Đang tính lời giải…');
       const st = window.RB.anim.getState();
-      if (kind === 'hint') { const m = await sv.hint(st); close(); if (m) onHint(m); else toast('Khối đã xong rồi'); }
+      if (n !== 3) {
+        const r = await window.RB.nxnSolver.solve(n, st); close();
+        if (!r.moves.length) toast('Khối đã xong rồi'); else if (kind === 'hint') onHint(r.moves[0]); else onSolve(r.moves, r.phases);
+      } else if (kind === 'hint') { const m = await sv.hint(st); close(); if (m) onHint(m); else toast('Khối đã xong rồi'); }
       else { const mv = await sv.solve(st); close(); if (mv.length) onSolve(mv); else toast('Khối đã xong rồi'); }
     } catch (e) { prog.hidden = true; say(e && e.message ? e.message : 'Không giải được khối này', true); } finally { lock(false); }
   }
@@ -64,13 +72,14 @@ export function createHelp({ isSolved, onHint, onSolve }) {
   document.addEventListener('pointerdown', (e) => { if (open && !busy && !sh.contains(e.target) && !e.target.closest('#rb-b-solve')) close(); }, true);
   function prepare() {
     prog.hidden = true; say('Chọn cách bạn muốn được giúp.');
-    if (window.RB.solver.isReady()) return;
+    if (svReady()) return;
     lock(true);
     ready().then(() => { prog.hidden = true; say('Chọn cách bạn muốn được giúp.'); })
       .catch((e) => { prog.hidden = true; say(e && e.message ? e.message : 'Không tải được bộ giải', true); })
       .finally(() => lock(false));
   }
   tabs.forEach((t) => t.addEventListener('click', () => setMode(t.dataset.m)));
+  addEventListener('rb:dim', () => { if (open) close(); });
   sh.querySelector('.rbh-seg').addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); setMode(mode === 'lbl' ? 'opt' : 'lbl', true); }
   });
@@ -78,8 +87,8 @@ export function createHelp({ isSolved, onHint, onSolve }) {
   return {
     open() {
       if (isSolved()) { toast('Khối đã xong rồi'); return; }
-      open = true; sh.classList.add('on'); flag(true); setMode(mode);
-      (mode === 'lbl' ? sh.querySelector('[data-a="run"]') : btns[0]).focus({ preventScroll: true });
+      open = true; sh.classList.add('on'); sh.querySelector('.rbh-ttl').textContent = tr('Giải giúp ', 'Solve for me ') + window.RB.dim.label(); flag(true); setMode(mode);
+      (mode === 'lbl' && !big() ? sh.querySelector('[data-a="run"]') : btns[0]).focus({ preventScroll: true });
     },
     close, toast, isOpen: () => open
   };

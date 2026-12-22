@@ -3,12 +3,13 @@
  * hiện lịch sử và chạm ký hiệu = hoàn tác/làm lại tới đó. reset() / sự kiện 'rb:state-set' xoá lịch sử.
  * Giải giúp: mở tờ rb-help.js (gợi ý 1 nước / giải cả khối) dùng RB.solver. */
 import { createHelp } from './rb-help.js';
+import { createPhase } from './rb-phase.js';
 const $ = (id) => document.getElementById(id);
 const PLAY = '<path d="M8 5.2v13.6a.6.6 0 00.9.5l10.8-6.8a.6.6 0 000-1L8.9 4.7a.6.6 0 00-.9.5z" fill="currentColor" stroke="none"/>';
 const PAUSE = '<rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/>';
 
 export function createControls({ anim, tape, player, scene, input }) {
-  const N = window.RB.notation, S = window.RB.state;
+  const N = window.RB.notation, S = { isSolved: (st) => window.RB.dim.eng().isSolved(st), scramble: () => window.RB.dim.eng().scramble() };   // theo cỡ khối đang chơi
   let hist = [], redo = [];
   const el = { scr: $('rb-b-scramble'), undo: $('rb-b-undo'), redo: $('rb-b-redo'), solve: $('rb-b-solve'), play: $('rb-b-play'),
     prev: $('rb-b-prev'), next: $('rb-b-next'),
@@ -49,10 +50,11 @@ export function createControls({ anim, tape, player, scene, input }) {
   function scramble() {
     if (anim.pending() > 4) return; if (player.isActive()) player.close();
     hist = []; redo = []; refresh();
-    S.scramble(25).forEach((m) => anim.move(m, { speed: 3.4, noHistory: true, source: 'scramble' }));
+    S.scramble().forEach((m) => anim.move(m, { speed: 3.4, noHistory: true, source: 'scramble' }));
   }
   tape.onJump((i) => { const want = i + 1; while (hist.length > want) undo(2.6); while (hist.length < want && redo.length) redoMove(2.6); });
 
+  const phase = createPhase(player);
   const help = createHelp({
     isSolved: () => S.isSolved(anim.getState()),
     onHint(m) {   // làm sáng nước đó trên băng rồi chạy 1 nước (vào lịch sử như nước tay, hoàn tác được)
@@ -60,9 +62,11 @@ export function createControls({ anim, tape, player, scene, input }) {
       redo = []; tape.setSequence(hist.concat([m])); tape.setCurrent(hist.length);
       anim.move(m, { speed: 1.1, source: 'user' });
     },
-    onSolve(moves) {
+    onSolve(moves, phases) {   // phases (2×2/4×4/5×5): chia nhóm trên băng ký hiệu theo pha + thanh pha rb-phase.js
       hist = []; redo = [];
-      player.load(moves, { autoplay: true, onDone: () => { if (S.isSolved(anim.getState())) { help.toast('Giải xong rồi!'); if (window.RB.fx) window.RB.fx.confetti(); } } });
+      const grouped = phases && phases.length > 1 ? phases.map((p) => '(' + moves.slice(p.from, p.to).join(' ') + ')').join(' ') : moves;
+      phase.set(phases);
+      player.load(grouped, { autoplay: true, onDone: () => { if (S.isSolved(anim.getState())) { help.toast('Giải xong rồi!'); if (window.RB.fx) window.RB.fx.confetti(); } } });
     }
   });
   function solve() { if (player.isActive() || anim.isBusy()) return; help.isOpen() ? help.close() : help.open(); }

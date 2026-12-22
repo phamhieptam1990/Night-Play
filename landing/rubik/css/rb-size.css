@@ -1,0 +1,10 @@
+/* Hàng chọn cỡ khối trong menu ⋯ (rb-size.js): 4 nút phân đoạn, mỗi nút >= 44px cao */
+.rb-more .rb-sz { padding: 6px 8px 8px; border-bottom: .5px solid var(--separator); margin-bottom: 4px; }
+.rb-sz-l { display: block; font: 600 12px/1.2 var(--font); color: var(--label-2); padding: 2px 6px 6px; }
+.rb-sz-bs { display: flex; gap: 2px; padding: 2px; border-radius: 12px; background: var(--fill); }
+.rb-more .rb-sz-b { position: static; flex: 1 1 0; width: auto; height: 44px; min-width: 0; padding: 0 4px; justify-content: center; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; display: flex; align-items: center; border-radius: 10px; font: 600 15px var(--font); color: var(--label);
+  background: none; }
+.rb-more .rb-sz-b:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: -2px; }
+/* nút "Lớp" của bàn phím 4×4/5×5 */
+.rb-k small { display: block; font: 600 10px/1 var(--font); opacity: .85; }
+.rbt-sz { font: 600 12px/1 var(--font); color: var(--label-2); margin-right: 6px; align-self: center; }
