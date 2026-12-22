@@ -1,6 +1,6 @@
 // Chuỗi giao diện menu chung (Việt/Anh) + liên kết nhanh cho ô tìm kiếm. Mục menu: xem nav-data.json.
 // Dữ liệu menu + chân trang: MỘT tệp nav-data.json (vi + en). Thêm mục/cột/mục con chỉ cần sửa tệp đó, không sửa code.
-const DATA = await fetch(new URL('nav-data.json', import.meta.url)).then((r) => r.json()).catch(() => ({ nav: [], footer: {} }));
+import DATA from './nav-data.js'; // SINH từ nav-data.json bởi scripts/build-nav-shell.js (không fetch riêng nữa: bỏ một bước nối tiếp)
 export const NAV = DATA.nav;
 export const FOOTER = DATA.footer;
 // Danh sách phẳng các trang (tìm kiếm, đổi ngôn ngữ): id = khoá icon của nhóm

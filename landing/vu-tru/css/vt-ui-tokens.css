@@ -56,3 +56,6 @@ html[data-vt-fs="4"] { font-size: 24px; }
 .vt-circ .vt-ic svg { width: 24px; height: 24px; }
 html[data-vt-motion="reduce"] .vt-b, html[data-vt-motion="reduce"] .vt-circ { transition: none; }
 html[data-vt-motion="reduce"] .vt-ui2 button:active { transform: none; }
+/* Container tĩnh (sheet/dialog/thẻ) được focus bằng code: không vẽ viền; nút, link, ô nhập, hàng bấm vẫn giữ vòng focus-visible ở trên. */
+.vt-sheet:focus, .vt-sheet:focus-visible, .vt-shot-pv:focus, .vt-shot-pv:focus-visible, .vt-scrim:focus, .vt-scrim:focus-visible,
+.vt-card:focus, .vt-card:focus-visible, .vt-ui2 [tabindex="-1"]:focus, .vt-ui2 [tabindex="-1"]:focus-visible, .vt-scrim [tabindex="-1"]:focus-visible { outline: none; }

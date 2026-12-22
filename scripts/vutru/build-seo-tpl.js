@@ -1,6 +1,7 @@
 /* Khung trang tĩnh SEO của Khám Phá Vũ Trụ: <head> (title, canonical, hreflang, OG, JSON-LD), menu chung (shared-nav), hero, nội dung, chân trang chung np-footer. Dùng bởi build-seo.js. */
 "use strict";
 const fs = require("fs"), path = require("path");
+const NAVSHELL = require("../build-nav-shell"); // menu chung tiền dựng
 const { SITE, esc, L } = require("./build-seo-lib.js");
 const { U, sprite } = require("./build-seo-ui.js");
 const OG_FALLBACK = SITE + "/lp/img/og.png";
@@ -51,8 +52,10 @@ ${INIT}
 <link rel="preload" href="/shared/fonts/inter-var-latin-vi.woff2" as="font" type="font/woff2" crossorigin>
 ${o.preload ? `<link rel="preload" href="${o.preload}" as="image" type="image/webp" fetchpriority="high">\n` : ""}${CSS.map((h) => `<link rel="stylesheet" href="${h}">`).join("\n")}
 <script type="application/ld+json">${ldS}</script>
+${NAVSHELL.shellHead("vutru")}
 </head>
 <body class="seo" data-lang="${o.lang}">
+${NAVSHELL.shellBody(o.lang, "vutru")}
 <a class="skip" href="#main">${esc(U[o.lang].skip)}</a>
 ${sprite()}
 <main id="main">
@@ -64,8 +67,6 @@ ${FOOT[o.lang]}
 <script src="/shared/site.js" defer></script>
 <script src="/vu-tru/seo/vt-seo.js" defer></script>
 <script src="/shared-nav/np-footer.js" defer></script>
-<link rel="preload" href="/shared-nav/nav-data.json" as="fetch" crossorigin>
-<script type="module" src="/shared-nav/np-nav.js" data-active="vutru"></script>
 </body>
 </html>
 `;

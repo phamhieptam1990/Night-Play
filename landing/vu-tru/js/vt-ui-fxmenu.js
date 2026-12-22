@@ -70,10 +70,12 @@ function itemsPage() {
       pa = arr.filter((i) => i.past);
     const vn = def.summary && def.summary(up);
     box.replaceChildren(
+      ...[
       group(L(def.title), h('p', { class: 'vt-grp-f vt-fxbl' }, L(def.blurb), ' ', badge(def.real))),
       vn ? group(tx('vnNext'), h('p', { class: 'vt-fxvn' }, L(vn))) : null,
       up.length ? group(tx('upcoming'), cells(up.map((i) => itemRow(def, i)))) : null,
       pa.length ? group(tx('famous'), cells(pa.map((i) => itemRow(def, i)))) : null
+      ].filter(Boolean)
     );
   };
   if (items[subId]) draw(items[subId]);

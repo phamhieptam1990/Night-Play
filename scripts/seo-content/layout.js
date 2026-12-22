@@ -2,6 +2,7 @@
    Ngôn ngữ thiết kế = trang chủ (home-base.css, home-hover.css); CSS riêng: lp/page-*.css. */
 "use strict";
 const fs = require("fs"), path = require("path");
+const NAVSHELL = require("../build-nav-shell"); // menu chung tiền dựng (hết trễ + hết CLS)
 const SITE = "https://nightplay.vn";
 const LANDING = path.join(__dirname, "../../landing");
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -50,8 +51,10 @@ if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduc
 <link rel="preload" href="/shared/fonts/inter-var-latin-vi.woff2" as="font" type="font/woff2" crossorigin>
 ${css}
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": o.graph })}</script>
+${NAVSHELL.shellHead("")}
 </head>
 <body class="pg ${o.cls || ""}" data-lang="${lang}">
+${NAVSHELL.shellBody(lang, "")}
 <a class="skip" href="#main">${lang === "vi" ? "Bỏ qua tới nội dung" : "Skip to content"}</a>
 <main id="main">
 ${o.body}
@@ -62,7 +65,6 @@ ${footerOf(lang)}
 <script src="/lp/home-hover.js" defer></script>
 <script src="/shared/track.js" defer></script>
 <script src="/shared-nav/np-footer.js" defer></script>
-<script type="module" src="/shared-nav/np-nav.js" data-active=""></script>
 </body>
 </html>
 `;

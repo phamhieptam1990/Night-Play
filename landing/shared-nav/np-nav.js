@@ -1,11 +1,9 @@
 // Menu chung Night Play (module). Nhúng: <link rel="stylesheet" href="/shared-nav/np-nav.css"> + <script type="module" src="/shared-nav/np-nav.js" data-active="vutru">
 // Sự kiện (huỷ được bằng preventDefault để trang chủ xử lý): np:search, np:theme {theme}, np:lang {lang}. Hàm: window.npNav.sync()
-import { NAV, ITEMS, HOME, tx, pick } from './np-nav-i18n.js';
-import { triggerLi, megaHtml, isOn } from './np-nav-mega.js';
+import { ITEMS, HOME, tx, pick } from './np-nav-i18n.js';
+import { megaHtml } from './np-nav-mega.js';
+import { navHtml } from './np-nav-shell.js';
 import { bindExplore } from './np-nav-explore.js';
-import { openMenuSheet } from './np-nav-sheet.js';
-import { icon } from './np-nav-icons.js';
-import { openSearch, openMore } from './np-nav-overlay.js';
 
 const R = document.documentElement;
 const me = document.querySelector('script[src*="shared-nav/np-nav.js"]');
@@ -38,25 +36,18 @@ export function setLang(lang) {
   else to = p.startsWith('/en/') ? p.slice(3) || '/' : p;
   if (to !== p) location.href = to + location.search + location.hash; else { R.lang = lang; sync(); }
 }
-export const doSearch = () => { if (fire('np:search', {})) openSearch(); };
-export const doMore = (opener) => openMore(opener, { getLang, getTheme, setTheme, setLang, doSearch });
+export const doSearch = () => { if (fire('np:search', {})) import('./np-nav-overlay.js').then((m) => m.openSearch()); }; // tìm kiếm/sheet nạp lười khi mở lần đầu
+export const doMore = (opener) => import('./np-nav-overlay.js').then((m) => m.openMore(opener, { getLang, getTheme, setTheme, setLang, doSearch }));
 
 let nav = null, mega = null;
-const li = (i, lang) => '<li><a class="np-it" data-id="' + i.id + '" href="' + pick(i.href, lang) + '"' + (isOn(i, active) ? ' aria-current="page"' : '') + '><span class="np-ic">' + icon(i.icon)
-  + '</span><span class="np-lb"><span class="np-lf">' + pick(i.label, lang) + '</span><span class="np-ls">' + pick(i.short, lang) + '</span></span></a></li>';
-function render() {
+function render(withNav = true) {
   const lang = getLang(), th = getTheme();
   mega.dataset.th = th; mega.innerHTML = megaHtml(lang);
-  nav.setAttribute('aria-label', tx(lang, 'nav')); nav.dataset.th = th;
-  nav.innerHTML = '<a class="np-brand" href="' + HOME[lang] + '" aria-label="' + tx(lang, 'home') + '"><img src="/lp/img/logo.svg" width="28" height="28" alt=""><span>' + tx(lang, 'brand') + '</span></a>'
-    + '<ul class="np-items">' + NAV.map((i) => (i.type === 'menu' ? triggerLi(i, lang, active) : li(i, lang))).join('')
-    + '<li class="np-more-li"><button type="button" class="np-it np-more" aria-haspopup="dialog"><span class="np-ic">' + icon('more') + '</span><span class="np-lb"><span class="np-lf">' + tx(lang, 'more') + '</span><span class="np-ls">' + tx(lang, 'more') + '</span></span></button></li></ul>'
-    + '<div class="np-tools">'
-    + '<button type="button" class="np-tb np-tb-search" data-a="search" aria-label="' + tx(lang, 'search') + '">' + icon('search') + '<span class="np-sl">' + tx(lang, 'search') + '</span><kbd class="np-kb" aria-hidden="true">/</kbd></button>'
-    + '<button type="button" class="np-tb np-tb-lang" data-a="lang" aria-label="' + tx(lang, 'langOther') + '" title="' + tx(lang, 'langOther') + '">' + (lang === 'vi' ? 'EN' : 'VI') + '</button>'
-    + '<button type="button" class="np-tb" data-a="theme" aria-label="' + tx(lang, th === 'dark' ? 'themeLight' : 'themeDark') + '" title="' + tx(lang, th === 'dark' ? 'themeLight' : 'themeDark') + '">' + icon(th === 'dark' ? 'sun' : 'moon') + '</button></div>';
+  if (!withNav) return;
+  nav.setAttribute('aria-label', tx(lang, 'nav')); nav.dataset.th = th; nav.innerHTML = navHtml(lang, th, active);
 }
 export function sync() { if (nav) { const k = getLang() + getTheme(); if (nav.dataset.k !== k) { nav.dataset.k = k; render(); } measure(); } }
+// tiền dựng: thanh đã có sẵn trong HTML (scripts/build-nav-shell.js) cùng ngôn ngữ+giao diện thì chỉ đổ mega-menu, không dựng lại thanh (không nhấp nháy)
 function measure() {
   nav.classList.remove('np-tight');
   const ul = nav.querySelector('.np-items'); // 6 nhãn không vừa một hàng thì chuyển sang chỉ icon + nhãn mục đang chọn
@@ -68,13 +59,14 @@ function measure() {
 }
 
 function init() {
-  if (document.getElementById('np-nav')) return;
+  if (document.getElementById('np-nav') && document.getElementById('np-nav').dataset.hy) return;
   link('np-nav-overlay.css'); link('np-nav-explore.css'); link('np-nav-sheet.css'); link('np-nav-find.css');
-  nav = document.createElement('nav'); nav.id = 'np-nav'; nav.className = 'np-nav';
-  document.body.prepend(nav); R.classList.add('np-on');
+  nav = document.getElementById('np-nav'); const pre = !!nav;
+  if (!pre) { nav = document.createElement('nav'); nav.id = 'np-nav'; nav.className = 'np-nav'; document.body.prepend(nav); }
+  nav.dataset.hy = '1'; R.classList.add('np-on');
   mega = document.createElement('div'); mega.id = 'np-mega'; mega.className = 'np-mega'; nav.after(mega);
   if (document.querySelector('#vt-stage')) { R.classList.add('np-host-vutru'); link('np-nav-vutru.css'); } else R.classList.add('np-pad');
-  sync(); bindExplore(nav, mega, (id, opener) => openMenuSheet(id, getLang(), opener));
+  if (pre && nav.dataset.k === getLang() + getTheme()) { render(false); measure(); } else sync(); bindExplore(nav, mega, (id, opener) => import('./np-nav-sheet.js').then((m) => m.openMenuSheet(id, getLang(), opener)));
   nav.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b || b.classList.contains('np-gb')) return;
     if (b.classList.contains('np-more')) return doMore(b);
