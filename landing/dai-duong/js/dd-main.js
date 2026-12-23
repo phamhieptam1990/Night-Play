@@ -11,7 +11,7 @@ import { initDebug } from './dd-debug.js';
 const E = '../kham-pha/engine/i18n/', D = 'data/i18n/';
 (async () => {
   S.ambient = true;      // mặc định bật âm nền vùng sáng (chỉ phát sau cử chỉ đầu tiên)
-  await initState({ key: 'kp-dai-duong', dicts: { vi: [E + 'vi.json', D + 'vi.json'], en: [E + 'en.json', D + 'en.json'] } });
+  await initState({ key: 'kp-dai-duong', defaultLang: 'vi', dicts: { vi: [E + 'vi.json', D + 'vi.json'], en: [E + 'en.json', D + 'en.json'] } });
   const sp = await loadSpecies(['data/species.json', 'data/species.sample.json']);
   const scene = await createScene(document.getElementById('kp-canvas'), sp.list);
   const narr = createNarration(); await narr.ready;

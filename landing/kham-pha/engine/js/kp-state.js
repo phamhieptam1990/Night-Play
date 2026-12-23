@@ -7,6 +7,7 @@ const subs = [];
 export const LANGS = [{ id: 'vi', name: 'Tiếng Việt' }, { id: 'en', name: 'English' }];
 export const S = { lang: 'vi', theme: 'dark', fs: 1, reduceMotion: false, quality: 'auto', sound: true, kid: false, battery: false };
 
+let DEFAULT_LANG = '';
 const guessLang = () => ((navigator.language || 'vi').toLowerCase().startsWith('vi') ? 'vi' : 'en');
 const readTheme = () => { try { const t = localStorage.getItem('theme'); return t === 'light' || t === 'dark' ? t : 'dark'; } catch (e) { return 'dark'; } };
 const darkMq = matchMedia('(prefers-color-scheme: dark)');
@@ -19,7 +20,7 @@ function merge(a, b) {
 export function loadSaved() {
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
-  Object.assign(S, { lang: guessLang(), theme: readTheme(), reduceMotion: matchMedia('(prefers-reduced-motion: reduce)').matches }, saved);
+  Object.assign(S, { lang: DEFAULT_LANG || guessLang(), theme: readTheme(), reduceMotion: matchMedia('(prefers-reduced-motion: reduce)').matches }, saved);
   const ql = new URLSearchParams(location.search).get('lang');
   if (ql === 'vi' || ql === 'en') S.lang = ql;
   if (!['light', 'dark', 'auto'].includes(S.theme)) S.theme = 'dark';
@@ -58,6 +59,7 @@ export const tr = (o) => (o == null ? '' : typeof o === 'string' ? o : o[S.lang]
 // opts: { key: khoá localStorage, dicts: { vi: [url…], en: [url…] } }
 export async function initState(opts = {}) {
   if (opts.key) KEY = opts.key;
+  if (opts.defaultLang) DEFAULT_LANG = opts.defaultLang; // trang vi mặc định vi, chỉ đổi khi người dùng chọn
   SOURCES = opts.dicts || SOURCES;
   loadSaved(); await ensureLang(S.lang); applyAttrs();
   document.title = t('app.title'); emit();

@@ -2,7 +2,7 @@
    Gọi từ scripts/build.js; tắt bằng NO_FEEDBACK=1. */
 "use strict";
 const fs = require("fs"), path = require("path");
-const SKIP = /(^|\/)(games|gop-y|feedback|hoc-cung-ai|learn-with-ai|admin|shared|help|join|passcheck|voice|vu-tru|titanic|rubik|restricted|nightpass[^/]*|shared\.html|leaderboard\.html|data|vocab-data)(\/|\.html$|$)/;
+const SKIP = /(^|\/)(games|gop-y|feedback|hoc-cung-ai|learn-with-ai|admin|shared|help|join|passcheck|voice|vu-tru|titanic|dai-duong|rubik|restricted|nightpass[^/]*|shared\.html|leaderboard\.html|data|vocab-data)(\/|\.html$|$)/;
 const TAG = '<link rel="stylesheet" href="/shared/feedback.css"><script src="/shared/feedback.js" defer></script>';
 /* rel = đường dẫn tệp .html so với gốc site (vd "popplay/index.html"); true nếu trang này nên có nút Góp ý */
 function eligible(rel, html) {
