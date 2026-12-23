@@ -7,6 +7,7 @@
     "vutru",
     "titanic",
     "daiduong",
+    "rungxanh",
     "rubik"
    ],
    "icon": "explore",
@@ -258,6 +259,83 @@
         "en": "/en/dai-duong/muc-khong-lo/"
        },
        "ic": "moon"
+      }
+     ]
+    },
+    {
+     "title": {
+      "vi": "RỪNG XANH",
+      "en": "RAINFOREST"
+     },
+     "items": [
+      {
+       "id": "rx",
+       "label": {
+        "vi": "Khám Phá Rừng Xanh 3D",
+        "en": "Explore the Rainforest 3D"
+       },
+       "desc": {
+        "vi": "Leo từ thảm lá mục lên tầng vượt tán, gặp 45 loài theo từng tầng, ngày và đêm.",
+        "en": "Climb from the leaf litter to the emergent layer and meet 45 animals, by day and night."
+       },
+       "href": {
+        "vi": "/rung-xanh/",
+        "en": "/en/rung-xanh/"
+       },
+       "badge": {
+        "vi": "Mới",
+        "en": "New"
+       },
+       "foot": true,
+       "ic": "sun"
+      },
+      {
+       "id": "rx-tan",
+       "label": {
+        "vi": "Tầng vượt tán",
+        "en": "Emergent layer"
+       },
+       "desc": {
+        "vi": "Nắng trực tiếp ở độ cao 35–60 m.",
+        "en": "Direct sun at 35–60 m above the ground."
+       },
+       "href": {
+        "vi": "/rung-xanh/tang-vuot/",
+        "en": "/en/rung-xanh/tang-vuot/"
+       },
+       "ic": "sun"
+      },
+      {
+       "id": "rx-cp",
+       "label": {
+        "vi": "Vườn quốc gia Cúc Phương",
+        "en": "Cuc Phuong National Park"
+       },
+       "desc": {
+        "vi": "Tê tê Java, gà lôi trắng, đại bàng đen và khướu mào trắng trong dữ liệu.",
+        "en": "Sunda pangolin, silver pheasant, black eagle and white-crested laughingthrush in the data."
+       },
+       "href": {
+        "vi": "/rung-xanh/cuc-phuong/",
+        "en": "/en/rung-xanh/cuc-phuong/"
+       },
+       "ic": "pin"
+      },
+      {
+       "id": "rx-saola",
+       "label": {
+        "vi": "Sao la",
+        "en": "Saola"
+       },
+       "desc": {
+        "vi": "Loài thú cực kỳ nguy cấp ở rừng Vũ Quang, Việt Nam.",
+        "en": "A critically endangered mammal of Vu Quang forest, Vietnam."
+       },
+       "href": {
+        "vi": "/rung-xanh/sao-la/",
+        "en": "/en/rung-xanh/sao-la/"
+       },
+       "ic": "pin"
       }
      ]
     },

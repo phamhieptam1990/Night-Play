@@ -16,10 +16,13 @@
 .world.tt::after { background: linear-gradient(180deg, rgba(6, 8, 18, 0) 34%, rgba(6, 8, 18, .88) 100%); }
 .world.tt h3 { font-size: 1.5rem; }
 /* Rubik 3D: thẻ rộng ngay sau Titanic (điện thoại); máy tính: Titanic và Rubik chia đôi hàng riêng ở dưới */
-.world.rb, .world.dd { grid-column: 1 / -1; min-height: 240px; }
+.world.rb, .world.dd, .world.rx { grid-column: 1 / -1; min-height: 240px; }
 .world.dd img { object-position: 50% 40%; }
 .world.dd::after { background: linear-gradient(180deg, rgba(2, 16, 24, 0) 34%, rgba(2, 16, 24, .88) 100%); }
 .world.dd h3 { font-size: 1.5rem; }
+.world.rx img { object-position: 50% 45%; }
+.world.rx::after { background: linear-gradient(180deg, rgba(6, 22, 12, 0) 34%, rgba(6, 22, 12, .88) 100%); }
+.world.rx h3 { font-size: 1.5rem; }
 .world.rb img { object-position: 50% 50%; }
 .world.rb::after { background: linear-gradient(180deg, rgba(6, 8, 18, 0) 34%, rgba(6, 8, 18, .88) 100%); }
 .world.rb h3 { font-size: 1.5rem; }
@@ -34,9 +37,10 @@ html[data-ng-fs="3"] .world.vt, html[data-ng-fs="4"] .world.vt { min-height: 380
   .worlds { grid-auto-rows: 300px; }
   .world.tt { grid-column: span 6; order: 9; padding: 26px; }
   .world.rb { grid-column: span 6; order: 10; padding: 26px; }
-  .world.dd { grid-column: span 12; order: 11; padding: 26px; }
-  .world.dd h3 { font-size: 2rem; }
-  .world.dd p { max-width: 60ch; font-size: 1.0625rem; }
+  .world.dd { grid-column: span 6; order: 11; padding: 26px; }
+  .world.rx { grid-column: span 6; order: 12; padding: 26px; }
+  .world.dd h3, .world.rx h3 { font-size: 2rem; }
+  .world.dd p, .world.rx p { max-width: 52ch; font-size: 1.0625rem; }
   .world.rb h3 { font-size: 2rem; }
   .world.rb p { max-width: 44ch; font-size: 1.0625rem; }
   .world.tt h3 { font-size: 2rem; }

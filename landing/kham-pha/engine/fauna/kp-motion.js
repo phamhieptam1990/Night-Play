@@ -4,6 +4,9 @@ import * as THREE from '../lib/three.module.min.js';
 import { modelGeometry } from './kp-models.js';
 
 const TIME = { value: 0 };
+// kiểu phụ: leo trèo dùng bộ đổ bóng đi bốn chân, lượn dùng bộ đổ bóng bay
+const ALIAS = { climb: 'walk4', glide: 'fly' };
+export const motionKind = (k) => ALIAS[k] || k;
 export const setMotionTime = (t) => { TIME.value = t; };
 const TAU = 6.2831853;
 const BEND = {
@@ -17,7 +20,8 @@ BEND.school = BEND.swim;
 const DEFAULTS = { swim: [1.1, 0.32], school: [2.4, 0.3], fly: [2.2, 0.55], walk4: [1.2, 0.7], crawl: [2.4, 0.35], hop: [1.0, 0.9] };
 
 // opts: { color, freq, amp, phase }
-export function makeMotionMaterial(kind, opts = {}) {
+export function makeMotionMaterial(kind0, opts = {}) {
+  const kind = motionKind(kind0);
   const [f0, a0] = DEFAULTS[kind];
   const mat = new THREE.MeshLambertMaterial({ color: opts.color ?? 0xffffff, flatShading: true, side: kind === 'fly' ? THREE.DoubleSide : THREE.FrontSide,
     emissive: opts.emissive ?? 0x000000, map: opts.map || null });
@@ -37,11 +41,13 @@ ${BEND[kind]}`);
   mat.customProgramCacheKey = () => 'kp-' + kind;
   return mat;
 }
-export function makeMesh(kind, opts = {}) {
+export function makeMesh(kind0, opts = {}) {
+  const kind = motionKind(kind0);
   const m = new THREE.Mesh(modelGeometry(kind), makeMotionMaterial(kind, opts));
   m.frustumCulled = false; m.userData.kind = kind; return m;
 }
-export function makeInstanced(kind, count, opts = {}) {
+export function makeInstanced(kind0, count, opts = {}) {
+  const kind = motionKind(kind0);
   const m = new THREE.InstancedMesh(opts.geometry || modelGeometry(kind), makeMotionMaterial(kind, opts), count);
   m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled = false; m.userData.kind = kind; return m;
 }

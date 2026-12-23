@@ -7,6 +7,7 @@ Sitemap: https://nightplay.vn/sitemap.xml
 Sitemap: https://nightplay.vn/vu-tru/sitemap.xml
 Sitemap: https://nightplay.vn/titanic/sitemap.xml
 Sitemap: https://nightplay.vn/dai-duong/sitemap.xml
+Sitemap: https://nightplay.vn/rung-xanh/sitemap.xml
 Sitemap: https://nightplay.vn/rubik/sitemap.xml
 
 # Bot tìm kiếm / trợ lý AI trả lời có dẫn nguồn: CHO PHÉP để người dùng tìm thấy site khi hỏi ChatGPT, Perplexity, Claude...

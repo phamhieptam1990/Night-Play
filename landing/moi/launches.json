@@ -1,5 +1,52 @@
 [
   {
+    "id": "kham-pha-rung-xanh",
+    "date": "2026-12-24",
+    "type": "app",
+    "group": "app",
+    "name": {
+      "vi": "Khám Phá Rừng Xanh",
+      "en": "Explore the Rainforest"
+    },
+    "tagline": {
+      "vi": "Leo 3D từ thảm lá mục lên tầng vượt tán, gặp 45 loài thật, 29 loài ở Việt Nam.",
+      "en": "Climb in 3D from the leaf litter to the emergent layer and meet 45 real animals, 29 of them in Vietnam."
+    },
+    "body": {
+      "vi": "Kéo thanh độ cao để leo qua năm tầng rừng, từ thảm lá mục tối ẩm lên tầng vượt tán đầy nắng, và đổi giữa ngày với đêm có đom đóm. Chạm vào con vật để xem kích thước, độ cao, hạng IUCN và nguồn; nhiều loài có mô hình 3D thật ghi công tác giả (nêu rõ khi là mô hình minh hoạ) và tiếng thật từ Wikimedia Commons. Có 9 khu rừng từ Cúc Phương, Vũ Quang tới Amazon và taiga, lời kể tiếng Việt, tiếng Anh. Miễn phí, không quảng cáo.",
+      "en": "Drag the height bar to climb through five forest layers, from the dark damp leaf litter to the sunlit emergent layer, and switch between day and a night with fireflies. Tap an animal for its size, height, IUCN status and sources; many have real credited 3D models (marked as illustrative when a close relative stands in) and real recordings from Wikimedia Commons. There are nine forests from Cuc Phuong and Vu Quang to the Amazon and the taiga, with narration in Vietnamese and English. Free, no ads."
+    },
+    "facts": {
+      "vi": [
+        "45 loài, 29 loài ở Việt Nam, 5 tầng rừng",
+        "34 mô hình 3D thật có ghi công; tiếng thật từ Wikimedia Commons",
+        "Ngày và đêm, 9 khu rừng",
+        "Lời kể tiếng Việt và tiếng Anh; miễn phí"
+      ],
+      "en": [
+        "45 animals, 29 in Vietnam, 5 forest layers",
+        "34 real 3D models with credits; real recordings from Wikimedia Commons",
+        "Day and night, 9 forests",
+        "Narration in Vietnamese and English; free"
+      ]
+    },
+    "image": "/moi/img/kham-pha-rung-xanh.webp",
+    "og": "/moi/img/og-kham-pha-rung-xanh.png",
+    "cta": {
+      "href": "/rung-xanh/",
+      "label": {
+        "vi": "Vào rừng",
+        "en": "Enter the forest"
+      }
+    },
+    "nightPass": false,
+    "page": true,
+    "shot": {
+      "url": "/rung-xanh/",
+      "js": "(()=>{try{window.__rx.bar.set(25)}catch(e){}})()"
+    }
+  },
+  {
     "id": "kham-pha-dai-duong",
     "date": "2026-12-23",
     "type": "app",

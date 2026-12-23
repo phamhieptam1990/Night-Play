@@ -1,5 +1,5 @@
 // Nạp dữ liệu loài của một thế giới (data/species.json) và các hàm tiện ích dùng chung (độ sâu, màu IUCN, nguồn).
-// Schema mỗi loài: id, name{vi,en}, sci, group, depth{min,max} (m) hoặc zone, size, diet, iucn, vnRedList, move, facts{vi,en}[], sources[].
+// Schema mỗi loài: id, name{vi,en}, sci, group, depth{min,max} (m) hoặc height{min,max} (m, trên cạn) hoặc zone, size, diet, iucn, vnRedList, move, facts{vi,en}[], sources[].
 // Tệp có thể là mảng, hoặc {species:[…]}. Thử lần lượt các URL (vd [species.json, species.sample.json]).
 export async function loadSpecies(urls) {
   for (const u of [].concat(urls)) {
@@ -12,7 +12,7 @@ export async function loadSpecies(urls) {
   return { list: [], byId: {}, url: null, meta: {} };
 }
 export function depthRange(sp) {
-  const d = sp.depth || sp.depthM || sp.zone;
+  const d = sp.depth || sp.depthM || sp.height || sp.zone;   // height = độ cao (m) cho thế giới trên cạn (Rừng Xanh)
   if (d && typeof d === 'object' && d.min != null) return { min: +d.min, max: +(d.max ?? d.min) };
   if (Array.isArray(d)) return { min: +d[0], max: +d[1] };
   return { min: 0, max: 0 };

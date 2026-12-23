@@ -51,5 +51,8 @@
   "ambient": "Âm nền rạn san hô",
   "ambientNote": "Tiếng tôm gõ và cá rạn ở vùng sáng.",
   "debug": "Tam giác"
+ },
+ "settings": {
+  "themeNote": "Cảnh 3D đổi theo vùng nước; giao diện sáng/tối chỉ áp cho thẻ và thanh."
  }
 }

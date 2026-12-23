@@ -51,5 +51,8 @@
   "ambient": "Coral reef ambience",
   "ambientNote": "Snapping shrimp and reef fish in the sunlit zone.",
   "debug": "Triangles"
+ },
+ "settings": {
+  "themeNote": "The 3D scene follows the water zone; light/dark only affects cards and bars."
  }
 }

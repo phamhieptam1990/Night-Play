@@ -1,0 +1,256 @@
+{
+ "_note": "Lời kể tiếng Việt. Số viết thành chữ để giọng đọc đúng. Sinh bởi scripts/rungxanh/build-narration.js; đừng sửa tay.",
+ "lang": "vi",
+ "items": [
+  {
+   "id": "intro",
+   "text": "Chào mừng bạn vào rừng mưa nhiệt đới. Hôm nay mình sẽ đi từ thảm lá mục lên tận tầng vượt tán. Càng lên cao càng sáng và nhiều gió. Sẵn sàng chưa nào?",
+   "file": "audio/vi/intro.mp3"
+  },
+  {
+   "id": "zone-tham-la",
+   "text": "Đây là thảm lá mục. Rất tối, chỉ khoảng nửa phần trăm đến năm phần trăm ánh sáng tới được nền rừng. Chỗ này ẩm và ổn định, lá mục phân hủy nhanh. Bạn sẽ gặp sao la, tê tê Java và bò tót.",
+   "file": "audio/vi/zone-tham-la.mp3"
+  },
+  {
+   "id": "zone-tang-bui",
+   "text": "Đây là tầng bụi, cao khoảng một đến năm mét. Chỗ này tối, ánh sáng chỉ lọt qua vài khoảng thưa, và độ ẩm cao. Ban đêm, cu li nhỏ và đom đóm hay ở đây. Ban ngày có khỉ đuôi dài.",
+   "file": "audio/vi/zone-tang-bui.mp3"
+  },
+  {
+   "id": "zone-duoi-tan",
+   "text": "Đây là tầng dưới tán, cao khoảng năm đến mười lăm mét. Ánh sáng mờ và tán xạ. Không khí ẩm hơn và ổn định hơn tán trên. Voọc mông trắng ăn lá ở đây, còn báo gấm trèo trên cành vào ban đêm.",
+   "file": "audio/vi/zone-duoi-tan.mp3"
+  },
+  {
+   "id": "zone-tan",
+   "text": "Đây là tán rừng, cao khoảng mười lăm đến ba mươi lăm mét. Lá dày, sáng nhất, và phần lớn quang hợp diễn ra ở đây. Nắng, gió và mưa mạnh hơn. Voọc, vượn, hồng hoàng và voọc chà vá chân nâu sống trên này.",
+   "file": "audio/vi/zone-tan.mp3"
+  },
+  {
+   "id": "zone-tang-vuot",
+   "text": "Đây là tầng vượt tán, từ ba mươi lăm đến sáu mươi mét. Nắng chiếu thẳng, khô hơn và nhiều gió hơn các tầng dưới. Đại bàng đen lượn chậm ngay trên ngọn cây cao nhất.",
+   "file": "audio/vi/zone-tang-vuot.mp3"
+  },
+  {
+   "id": "night",
+   "text": "Khi trời tối, rừng thức dậy. Đom đóm nhấp nháy, mỗi loài một kiểu riêng để gọi bạn, và chúng cần bóng tối. Cu li nhỏ leo chậm rãi, báo gấm đi kiếm ăn, còn cú lợn bay rất êm trong đêm.",
+   "file": "audio/vi/night.mp3"
+  },
+  {
+   "id": "area-cuc-phuong",
+   "text": "Vườn quốc gia Cúc Phương. Ở đây bạn có thể gặp tê tê Java, gà lôi trắng, đại bàng đen và khướu mào trắng.",
+   "file": "audio/vi/area-cuc-phuong.mp3"
+  },
+  {
+   "id": "area-cat-tien",
+   "text": "Vườn quốc gia Cát Tiên. Nơi có công xanh, hồng hoàng, cá sấu Xiêm, bò tót và khướu mào trắng.",
+   "file": "audio/vi/area-cat-tien.mp3"
+  },
+  {
+   "id": "area-phong-nha",
+   "text": "Vườn quốc gia Phong Nha, Kẻ Bàng. Bạn có thể gặp voọc chà vá chân nâu, hồng hoàng và đại bàng đen.",
+   "file": "audio/vi/area-phong-nha.mp3"
+  },
+  {
+   "id": "area-bach-ma",
+   "text": "Vườn quốc gia Bạch Mã. Ở đây có voọc chà vá chân nâu, gà lôi trắng và đại bàng đen.",
+   "file": "audio/vi/area-bach-ma.mp3"
+  },
+  {
+   "id": "area-can-gio",
+   "text": "Rừng ngập mặn Cần Giờ. Khỉ đuôi dài nổi tiếng ở đây, biết bơi và lặn kiếm ăn. Còn có chào mào và rắn lục xanh.",
+   "file": "audio/vi/area-can-gio.mp3"
+  },
+  {
+   "id": "area-vu-quang",
+   "text": "Vườn quốc gia Vũ Quang ở Hà Tĩnh. Sao la được phát hiện ở rừng này năm một nghìn chín trăm chín mươi hai, và rất hiếm.",
+   "file": "audio/vi/area-vu-quang.mp3"
+  },
+  {
+   "id": "area-amazon",
+   "text": "Rừng Amazon ở Nam Mỹ. Nơi có báo đốm, đại bàng harpy, tu-căng toco, vẹt đuôi dài đỏ, lười ba ngón và ếch phi tiêu độc.",
+   "file": "audio/vi/area-amazon.mp3"
+  },
+  {
+   "id": "area-chau-phi",
+   "text": "Rừng mưa châu Phi. Nơi có khỉ đột tây, tinh tinh, voi rừng châu Phi, okapi và đại bàng vương miện.",
+   "file": "audio/vi/area-chau-phi.mp3"
+  },
+  {
+   "id": "area-taiga",
+   "text": "Rừng taiga phương Bắc. Nơi có gấu nâu, tuần lộc, hổ Siberia và đại bàng đầu trắng.",
+   "file": "audio/vi/area-taiga.mp3"
+  },
+  {
+   "id": "sp-sao-la",
+   "text": "Sao la có hai sừng dài, gần thẳng, và thuộc họ bò. Khoa học phát hiện ra nó năm một nghìn chín trăm chín mươi hai ở rừng Vũ Quang. Nó rất hiếm, gần như không ai thấy ngoài tự nhiên.",
+   "file": "audio/vi/sp-sao-la.mp3"
+  },
+  {
+   "id": "sp-voc-mong-trang",
+   "text": "Voọc mông trắng chỉ có ở miền Bắc Việt Nam, thường sống trên núi đá vôi. Mông và đùi có mảng lông trắng, còn lại màu đen. Bạn này ăn lá cây và rất ít còn ngoài tự nhiên.",
+   "file": "audio/vi/sp-voc-mong-trang.mp3"
+  },
+  {
+   "id": "sp-voc-cha-va-chan-nau",
+   "text": "Voọc chà vá chân nâu có bộ lông nhiều màu: chân nâu đỏ, mặt vàng cam, đuôi trắng. Chúng sống thành đàn trên tán rừng và thường ăn lá. Bán đảo Sơn Trà ở Đà Nẵng nổi tiếng với loài này.",
+   "file": "audio/vi/sp-voc-cha-va-chan-nau.mp3"
+  },
+  {
+   "id": "sp-voc-cha-va-chan-xam",
+   "text": "Voọc chà vá chân xám là loài đặc hữu của Việt Nam, không sống ở nước nào khác. Chúng sống thành đàn trên tán rừng. Mất rừng khiến số lượng giảm mạnh, nên cần được bảo vệ.",
+   "file": "audio/vi/sp-voc-cha-va-chan-xam.mp3"
+  },
+  {
+   "id": "sp-vuon-den-ma-trang",
+   "text": "Vượn đen má trắng đực có lông đen và má trắng, còn con cái lông vàng nâu. Chúng đu từ cành này sang cành khác bằng đôi tay dài. Mỗi sáng, cặp vượn hót đối đáp nhau.",
+   "file": "audio/vi/sp-vuon-den-ma-trang.mp3"
+  },
+  {
+   "id": "sp-cu-li-nho",
+   "text": "Cu li nhỏ hoạt động ban đêm, mắt to giúp nhìn trong tối. Nó leo trèo chậm rãi và êm, hầu như không nhảy. Nó là một trong số ít loài thú có nọc độc nhẹ ở khuỷu tay.",
+   "file": "audio/vi/sp-cu-li-nho.mp3"
+  },
+  {
+   "id": "sp-te-te-java",
+   "text": "Tê tê Java được phủ vảy sừng, và cuộn tròn như quả bóng khi gặp nguy. Nó dùng chiếc lưỡi dài dính để bắt kiến và mối. Vì bị buôn bán trái phép nhiều, nó đang rất nguy cấp.",
+   "file": "audio/vi/sp-te-te-java.mp3"
+  },
+  {
+   "id": "sp-cong-xanh",
+   "text": "Công xanh trống có chiếc đuôi dài xòe ra như quạt lấp lánh. Lông xanh lục ánh kim, khác với công xanh dương của Ấn Độ. Ban đêm, chúng ngủ trên cây cao để tránh thú săn mồi.",
+   "file": "audio/vi/sp-cong-xanh.mp3"
+  },
+  {
+   "id": "sp-hong-hoang",
+   "text": "Hồng hoàng có chiếc mỏ vàng lớn, với mũ rỗng ở phía trên. Khi ấp trứng, con cái ở trong hốc cây còn con đực mang thức ăn về. Chúng ăn nhiều quả nên giúp phát tán hạt cho rừng.",
+   "file": "audio/vi/sp-hong-hoang.mp3"
+  },
+  {
+   "id": "sp-ca-sau-xiem",
+   "text": "Cá sấu Xiêm sống ở nước ngọt, ưa đầm và bàu trong rừng. Con cái làm tổ bằng cỏ lá để đẻ trứng. Bàu Sấu ở Cát Tiên là nơi thả cá sấu Xiêm về tự nhiên.",
+   "file": "audio/vi/sp-ca-sau-xiem.mp3"
+  },
+  {
+   "id": "sp-bo-tot",
+   "text": "Bò tót là loài bò hoang lớn nhất thế giới. Chúng sống thành đàn nhỏ, thường ăn cỏ vào sáng sớm và chiều. Cát Tiên là nơi còn quần thể bò tót ở miền Nam.",
+   "file": "audio/vi/sp-bo-tot.mp3"
+  },
+  {
+   "id": "sp-khi-duoi-dai",
+   "text": "Khỉ đuôi dài sống thành đàn lớn, nổi tiếng ở rừng ngập mặn Cần Giờ. Chúng biết bơi và lặn để kiếm ăn ven nước. Chúng còn có thể bắt cua và ốc ở bãi bùn.",
+   "file": "audio/vi/sp-khi-duoi-dai.mp3"
+  },
+  {
+   "id": "sp-dom-dom",
+   "text": "Đom đóm phát sáng nhờ phản ứng hóa học trong cơ thể, gọi là phát quang sinh học. Mỗi loài nhấp nháy theo kiểu riêng để gọi bạn. Chúng cần bóng tối, nên đèn đêm làm chúng khó tìm nhau.",
+   "file": "audio/vi/sp-dom-dom.mp3"
+  },
+  {
+   "id": "sp-bao-gam",
+   "text": "Báo gấm có vằn lông hình đám mây, giúp nó ẩn mình trong bóng rừng. Nó leo cây rất giỏi và có thể treo mình dưới cành. Nó rất kín đáo nên ít khi được nhìn thấy.",
+   "file": "audio/vi/sp-bao-gam.mp3"
+  },
+  {
+   "id": "sp-gau-ngua",
+   "text": "Gấu ngựa có mảng lông trắng hình chữ V trước ngực. Nó leo cây giỏi để hái quả và mật ong. Nó ăn cả thực vật lẫn thức ăn khác, nhưng đặc biệt thích quả và hạt.",
+   "file": "audio/vi/sp-gau-ngua.mp3"
+  },
+  {
+   "id": "sp-voi-chau-a",
+   "text": "Voi châu Á dùng vòi để thở, uống, cầm nắm và ra hiệu. Chúng sống theo đàn do voi cái lớn tuổi dẫn dắt. Voi còn phát tán hạt giống khắp rừng qua phân.",
+   "file": "audio/vi/sp-voi-chau-a.mp3"
+  },
+  {
+   "id": "sp-soc-bay-lon",
+   "text": "Sóc bay lớn có màng da giữa chân trước và chân sau để lượn. Nó lượn từ cây này sang cây khác, xa hàng chục mét. Ban ngày nó ngủ trong hốc cây, ban đêm mới ra ăn.",
+   "file": "audio/vi/sp-soc-bay-lon.mp3"
+  },
+  {
+   "id": "sp-kien-vang",
+   "text": "Kiến vàng dùng tơ của ấu trùng để kết lá thành tổ. Nhiều con kiến cùng kéo lá bằng cách nối thành chuỗi. Người làm vườn dùng chúng để bắt sâu hại.",
+   "file": "audio/vi/sp-kien-vang.mp3"
+  },
+  {
+   "id": "sp-bao-dom",
+   "text": "Báo đốm bơi giỏi và thường sống gần sông nước. Hoa văn đốm có chấm nhỏ bên trong, mỗi con một khác. Đây là loài mèo lớn nhất châu Mỹ.",
+   "file": "audio/vi/sp-bao-dom.mp3"
+  },
+  {
+   "id": "sp-tu-can-toco",
+   "text": "Chim tu-căng toco có chiếc mỏ to màu cam nhưng rỗng nên khá nhẹ. Nó dùng mỏ hái quả ở cành mảnh xa tầm với. Mỏ còn giúp tỏa bớt nhiệt cơ thể.",
+   "file": "audio/vi/sp-tu-can-toco.mp3"
+  },
+  {
+   "id": "sp-vet-do-ara",
+   "text": "Vẹt đuôi dài đỏ có bộ lông đỏ, vàng, xanh rực rỡ. Chúng thường bay thành đôi gắn bó lâu dài. Chúng hay tụ tập ở vách đất sét để ăn đất.",
+   "file": "audio/vi/sp-vet-do-ara.mp3"
+  },
+  {
+   "id": "sp-ech-phi-tieu-nhuom",
+   "text": "Ếch phi tiêu độc có màu da sặc sỡ để báo cho kẻ săn mồi biết nó có độc. Chất độc đến từ thức ăn là kiến và côn trùng nhỏ. Con đực còn cõng nòng nọc ra nơi có nước.",
+   "file": "audio/vi/sp-ech-phi-tieu-nhuom.mp3"
+  },
+  {
+   "id": "sp-khi-dot-tay",
+   "text": "Khỉ đột tây sống theo nhóm do con đực lưng bạc dẫn đầu. Mỗi tối, chúng làm một chiếc tổ ngủ mới bằng cành lá. Chúng chủ yếu ăn thực vật, và đang rất nguy cấp.",
+   "file": "audio/vi/sp-khi-dot-tay.mp3"
+  },
+  {
+   "id": "sp-tinh-tinh",
+   "text": "Tinh tinh biết dùng que cành để lấy mối và kiến. Chúng giao tiếp bằng tiếng hú, cử chỉ và nét mặt. Ban đêm, chúng ngủ trong tổ làm trên cây.",
+   "file": "audio/vi/sp-tinh-tinh.mp3"
+  },
+  {
+   "id": "sp-voi-rung-chau-phi",
+   "text": "Voi rừng châu Phi nhỏ hơn voi savan, ngà thẳng và hướng xuống. Chúng ăn nhiều quả nên là người phát tán hạt cho rừng. Chúng còn tạo đường mòn xuyên rừng mà nhiều loài khác dùng.",
+   "file": "audio/vi/sp-voi-rung-chau-phi.mp3"
+  },
+  {
+   "id": "sp-gau-nau",
+   "text": "Gấu nâu mùa đông vào hang nằm ngủ đông nhiều tháng. Nó ăn tạp, thích quả mọng và cá hồi. Nó có bướu cơ ở vai để đào bới.",
+   "file": "audio/vi/sp-gau-nau.mp3"
+  },
+  {
+   "id": "sp-ho-siberia",
+   "text": "Hổ Siberia là một trong những phân loài hổ lớn nhất. Lông dày chống rét, và mỗi con có vằn khác nhau. Chúng sống đơn độc và cần lãnh thổ rất rộng.",
+   "file": "audio/vi/sp-ho-siberia.mp3"
+  },
+  {
+   "id": "kid-intro",
+   "text": "Cùng vào rừng xanh nào!",
+   "file": "audio/vi/kid-intro.mp3"
+  },
+  {
+   "id": "kid-zone-tham-la",
+   "text": "Dưới đất tối và ẩm, có bạn sao la.",
+   "file": "audio/vi/kid-zone-tham-la.mp3"
+  },
+  {
+   "id": "kid-zone-tang-bui",
+   "text": "Tầng bụi ẩm ướt, có đom đóm.",
+   "file": "audio/vi/kid-zone-tang-bui.mp3"
+  },
+  {
+   "id": "kid-zone-duoi-tan",
+   "text": "Dưới tán lá, ánh sáng dịu dàng.",
+   "file": "audio/vi/kid-zone-duoi-tan.mp3"
+  },
+  {
+   "id": "kid-zone-tan",
+   "text": "Trên tán rừng, nắng sáng và nhiều lá.",
+   "file": "audio/vi/kid-zone-tan.mp3"
+  },
+  {
+   "id": "kid-zone-tang-vuot",
+   "text": "Trên cao nhất, nắng chiếu thẳng xuống.",
+   "file": "audio/vi/kid-zone-tang-vuot.mp3"
+  },
+  {
+   "id": "kid-night",
+   "text": "Đêm xuống, đom đóm bật đèn nhấp nháy.",
+   "file": "audio/vi/kid-night.mp3"
+  }
+ ]
+}

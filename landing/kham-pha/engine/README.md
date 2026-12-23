@@ -28,3 +28,10 @@ Chưa tách: vt-share-* (máy ảnh/chia sẻ), tt-walk/joystick (cần cho X3 k
 - Kích thước hiển thị phải là hàm đơn điệu tăng theo chiều dài thật (không nén căn bậc hai theo từng loài); loài nhỏ không to hơn loài lớn.
 - Âm lượng: mọi `<audio>` đi qua `GainNode` (`dai-duong/js/dd-audio.js`, giống Vũ Trụ/Titanic), không dùng `element.volume` (iOS bỏ qua).
 - Loài chưa có .glb: dùng thể tích mềm có đổ bóng (`dd-fallback.js`, kp-motion 'swim' + viền sáng + quầng), không dùng khối low-poly phẳng; có .glb (models.json, kể cả `tho-lan`) thì tự dùng.
+
+## Cho thế giới trên cạn (Rừng Xanh, gộp 2026-12-24)
+- Icon `tree`, `sun`, `moon`, `pin` trong `kp-dom.js`; `.kp-srcs a` cao ≥ 44px trong `kp-card.css`.
+- Từ điển theo thế giới: `initState({ dicts })` gộp engine + thế giới, chuỗi của thế giới thắng (ví dụ `settings.themeNote`, `card.depth` = "Độ cao"); engine có sẵn `move.climb`, `move.glide`.
+- `depthRange()` đọc thêm `height` (độ cao, m) nên thẻ/danh sách loài không cần gán lại `depth`.
+- `kp-motion`: `climb` dùng bộ đổ bóng `walk4`, `glide` dùng `fly` (`motionKind()`).
+- `kp-camera`: `setHeight(y)` đổi độ cao máy quay leo/lặn; `makeEase(rate)` làm mượt độ cao (dt ≤ 50 ms, `snap()` bỏ qua chuyển mượt để kiểm bằng máy).

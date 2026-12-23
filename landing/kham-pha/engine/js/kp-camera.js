@@ -10,6 +10,7 @@ export function makeCamera(camera, { home = [0, 0, 14], target = [0, 0, 0], drif
   });
   addEventListener('pointerup', () => { st.down = null; st.ty *= 0.6; st.tp *= 0.6; });
   return {
+    setHeight(y) { home[1] = y; target[1] = y; },   // máy quay leo/lặn: đổi độ cao cả điểm đặt lẫn điểm nhìn
     update(dt, reduce) {
       st.t += dt; const k = 1 - Math.exp(-dt * 3);
       st.yaw += (st.ty - st.yaw) * k; st.pitch += (st.tp - st.pitch) * k;
@@ -21,4 +22,12 @@ export function makeCamera(camera, { home = [0, 0, 14], target = [0, 0, 0], drif
     },
     get yaw() { return st.yaw; }
   };
+}
+// Làm mượt một giá trị (vd độ cao đã hiện) theo hàm mũ; dt bị chặn ≤ 50 ms để máy chậm không nhảy vọt; snap() bỏ qua chuyển mượt (kiểm bằng máy, giảm chuyển động).
+export function makeEase(rate = 3, start = 0) {
+  const e = { value: start, goal: start };
+  e.to = (v) => { e.goal = v; };
+  e.snap = () => { e.value = e.goal; };
+  e.update = (dt) => { const d = e.goal - e.value; if (Math.abs(d) > 0.02) e.value += d * (1 - Math.exp(-Math.min(dt, 0.05) * rate)); else e.value = e.goal; return e.value; };
+  return e;
 }

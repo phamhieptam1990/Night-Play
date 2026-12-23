@@ -5,7 +5,7 @@ export const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replac
 const LBL = { vi: { page: 'Trang', body: 'Vũ Trụ', ctry: 'Quốc gia' }, en: { page: 'Page', body: 'Space', ctry: 'Country' } };
 let space = null, pending = null;
 // nhóm màu + icon theo đường dẫn (khớp data-m của menu)
-const grp = (h) => (/^\/(en\/)?(vu-tru|titanic|dai-duong|rubik|moi$)/.test(h) ? 'explore' : /^\/(en\/)?(hoc|tinhoc|learn)/.test(h) ? 'learn' : /^\/(en\/)?ngoaingu/.test(h) ? 'ngoaingu' : /(popplay|cozyplay|moi)/.test(h) ? 'game' : '');
+const grp = (h) => (/^\/(en\/)?(vu-tru|titanic|dai-duong|rung-xanh|rubik|moi$)/.test(h) ? 'explore' : /^\/(en\/)?(hoc|tinhoc|learn)/.test(h) ? 'learn' : /^\/(en\/)?ngoaingu/.test(h) ? 'ngoaingu' : /(popplay|cozyplay|moi)/.test(h) ? 'game' : '');
 const GIC = { explore: 'explore', learn: 'hoc', ngoaingu: 'ngoaingu', game: 'game', '': 'go' };
 
 function pages(lang) {
