@@ -7,6 +7,8 @@ import { grab, cropRect, RATIO, shutterSound } from './vt-share-capture.js';
 import { shareLink } from './vt-share-link.js';
 import { openPreview } from './vt-ui-share-preview.js';
 import { initArUi } from './vt-ar-ui.js';
+import { initSoundRealUi } from './vt-ui-sound-real.js';
+import { initAnthemUi } from './vt-ui-anthem.js';
 
 const svg = (d, cls) => { const s = h('span', { class: 'vt-ic ' + (cls || ''), 'aria-hidden': 'true' }); s.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`; return s; };
 const CAM = '<path d="M4 8.5A1.5 1.5 0 0 1 5.500 7h2.200l1.100-1.800A1.500 1.500 0 0 1 10.100 4.500h3.800a1.500 1.500 0 0 1 1.300.7L16.300 7h2.200A1.500 1.500 0 0 1 20 8.500v8.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 17z"/><circle cx="12" cy="12.600" r="3.400"/>';
@@ -14,7 +16,7 @@ const LINK = '<path d="M12 15V4M8.500 7.500 12 4l3.500 3.500"/><path d="M7 11H6.
 const X = '<path d="M6 6l12 12M18 6 6 18"/>';
 
 export function initShareUi(root, data) {
-  initShareCtx(data); initArUi(data);
+  initShareCtx(data); initArUi(data); initSoundRealUi(data); initAnthemUi();
   const reduce = () => document.documentElement.dataset.vtMotion === 'reduce';
   let kind = 'film', on = false, tT = 0;
   const camBtn = h('button', { class: 'vt-circ vt-shotbtn', type: 'button', 'aria-label': st('cam'), onclick: () => enter() }, svg(CAM));

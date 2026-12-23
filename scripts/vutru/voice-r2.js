@@ -6,11 +6,11 @@ const ROOT = path.join(__dirname, '..', '..'), VT = path.join(ROOT, 'landing', '
 const go = process.argv.includes('--go'), jobs = +(process.argv.find((a) => a.startsWith('--jobs=')) || '--jobs=6').slice(7);
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 const items = [];
-for (const f of walk(path.join(VT, 'audio'))) if (/\.(mp3|json)$/.test(f)) items.push([f, 'vu-tru/audio/' + path.relative(path.join(VT, 'audio'), f)]);
+for (const f of walk(path.join(VT, 'audio'))) if (/\.(mp3|m4a|json)$/.test(f)) items.push([f, 'vu-tru/audio/' + path.relative(path.join(VT, 'audio'), f)]);
 for (const f of walk(path.join(VT, 'img', 'pano'))) if (/\.webp$/.test(f)) items.push([f, 'vu-tru/pano/' + path.relative(path.join(VT, 'img', 'pano'), f)]);
 const mb = items.reduce((s, [f]) => s + fs.statSync(f).size, 0) / 1e6;
 console.log(`${items.length} tệp, ${mb.toFixed(1)} MB${go ? '' : ' (chưa đẩy: thêm --go)'}`); if (!go) process.exit(0);
-const meta = (k) => k.endsWith('.json') ? ['application/json', 'public, max-age=300'] : [k.endsWith('.webp') ? 'image/webp' : 'audio/mpeg', 'public, max-age=31536000, immutable'];
+const meta = (k) => k.endsWith('.json') ? ['application/json', 'public, max-age=300'] : [k.endsWith('.webp') ? 'image/webp' : k.endsWith('.m4a') ? 'audio/mp4' : 'audio/mpeg', 'public, max-age=31536000, immutable'];
 const put = (f, k) => new Promise((res) => { const [ct, cc] = meta(k);
   const p = spawn(path.join(ROOT, 'node_modules/.bin/wrangler'), ['r2', 'object', 'put', 'nightplay-voice/' + k, '--file', f, '--content-type', ct, '--cache-control', cc, '--remote'], { stdio: 'ignore' }); p.on('close', res); });
 async function one([f, k]) {

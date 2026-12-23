@@ -163,4 +163,4 @@ Promise.race([Promise.all([...pending, ephemReady, sys.ready]), new Promise(r =>
   setTimeout(() => { if (!window.__vtUi) mountFallbackUi({ back: () => emit('vt:back'), land: () => emit('vt:go', { scene: 'pano', id: focus }), get: () => ({ state, focus, b: focus && sys.byId[focus] }) }); }, 2500);
 });
 window.__vt = { focus: id => focusBody(id), back: () => emit('vt:back'), land: toPano, intro: () => cine.intro.play({ replay: true }), system: toSystem, get state() { return state; },
-  rig, camera, sys, post, sky, pano, emit, scenes, cine, renderer: R.renderer };
+  rig, camera, sys, post, sky, pano, emit, scenes, cine, sound: cine.sound, renderer: R.renderer };

@@ -6,6 +6,7 @@ import { dictView } from "./l-dict.js";
 import * as A from "./l-audio.js";
 import * as Store from "./l-store.js";
 export function lessonEl(L, o) {
+  A.prepare();
   const root = el("div", "lp-les"), body = el("div", "lp-body"), act = el("div", "lp-act");
   root.append(body, act);
   const c = { L, t: o.t, ui: o.ui, speed: 1, hasNext: !!o.next, nextLesson: o.next, toList: o.toList,

@@ -1,0 +1,305 @@
+{
+ "sao-hoa": [
+  {
+   "file": "sao-hoa-1.m4a",
+   "title": {
+    "vi": "Gió trên Sao Hỏa",
+    "en": "Wind on Mars"
+   },
+   "desc": {
+    "vi": "Micro SuperCam của Perseverance thu gió thổi ở miệng hố Jezero (đã lọc tiếng ồn của xe tự hành).",
+    "en": "Perseverance's SuperCam microphone recorded wind at Jezero crater (rover noise removed)."
+   },
+   "kind": "mic",
+   "craft": "Perseverance",
+   "year": 2021,
+   "src": {
+    "name": "NASA — Sounds from Beyond",
+    "url": "https://www.nasa.gov/sounds-from-beyond/"
+   },
+   "license": "NASA media guidelines (phạm vi công cộng, ghi nguồn)"
+  },
+  {
+   "file": "sao-hoa-2.m4a",
+   "title": {
+    "vi": "Lốc bụi Sao Hỏa",
+    "en": "A Martian dust devil"
+   },
+   "desc": {
+    "vi": "Lần đầu thu được tiếng lốc bụi đi ngang qua xe Perseverance, ngày 27/9/2021.",
+    "en": "First recording of a dust devil passing directly over Perseverance, Sept. 27, 2021."
+   },
+   "kind": "mic",
+   "craft": "Perseverance",
+   "year": 2021,
+   "src": {
+    "name": "NASA — Sounds from Beyond (PIA25657)",
+    "url": "https://www.nasa.gov/sounds-from-beyond/"
+   },
+   "license": "NASA media guidelines (phạm vi công cộng, ghi nguồn)"
+  },
+  {
+   "file": "sao-hoa-3.m4a",
+   "title": {
+    "vi": "Trực thăng Ingenuity bay",
+    "en": "Ingenuity helicopter in flight"
+   },
+   "desc": {
+    "vi": "Lần đầu một tàu vũ trụ thu tiếng của tàu khác trên hành tinh khác. Tiếng vo vo mờ của cánh quạt nằm trên nền gió (đã tăng âm ở 84 Hz).",
+    "en": "The first time a spacecraft recorded another one on another planet. The faint blade hum rides on wind gusts (84 Hz boosted)."
+   },
+   "kind": "mic",
+   "craft": "Perseverance",
+   "year": 2021,
+   "src": {
+    "name": "NASA — Sounds from Beyond",
+    "url": "https://www.nasa.gov/sounds-from-beyond/"
+   },
+   "license": "NASA media guidelines (phạm vi công cộng, ghi nguồn)"
+  },
+  {
+   "file": "sao-hoa-4.m4a",
+   "title": {
+    "vi": "Gió làm rung tàu InSight",
+    "en": "Wind shaking InSight"
+   },
+   "desc": {
+    "vi": "Địa chấn kế của InSight ghi rung động do gió thổi qua tấm pin; dữ liệu được nâng tần số lên 2 quãng tám để nghe được.",
+    "en": "InSight's seismometer felt vibrations from wind over the solar panels; the data was raised two octaves so we can hear it."
+   },
+   "kind": "sonified",
+   "craft": "InSight",
+   "year": 2018,
+   "src": {
+    "name": "NASA — Sounds from Beyond",
+    "url": "https://www.nasa.gov/sounds-from-beyond/"
+   },
+   "license": "NASA media guidelines (phạm vi công cộng, ghi nguồn)"
+  },
+  {
+   "file": "sao-hoa-5.m4a",
+   "title": {
+    "vi": "Động đất Sao Hỏa 3,7",
+    "en": "Marsquake, magnitude 3.7"
+   },
+   "desc": {
+    "vi": "Trận động đất ngày 22/5/2019 do địa chấn kế InSight ghi, quá trầm nên được tua nhanh và xử lý nhẹ để nghe qua tai nghe.",
+    "en": "A May 22, 2019 marsquake recorded by InSight's seismometer, sped up and lightly processed to be audible."
+   },
+   "kind": "sonified",
+   "craft": "InSight",
+   "year": 2019,
+   "src": {
+    "name": "NASA — Sounds from Beyond",
+    "url": "https://www.nasa.gov/sounds-from-beyond/"
+   },
+   "license": "NASA media guidelines (phạm vi công cộng, ghi nguồn)"
+  }
+ ],
+ "mat-troi": [
+  {
+   "file": "mat-troi-1.m4a",
+   "title": {
+    "vi": "Nhịp rung của Mặt Trời",
+    "en": "The Sun's vibrations"
+   },
+   "desc": {
+    "vi": "Dữ liệu SOHO về sóng dao động bên trong Mặt Trời, do Đại học Stanford chuyển thành âm thanh.",
+    "en": "SOHO data on waves inside the Sun, sonified by Stanford's Experimental Physics Lab."
+   },
+   "kind": "sonified",
+   "craft": "SOHO",
+   "year": 2018,
+   "src": {
+    "name": "NASA — Sounds of the Sun",
+    "url": "https://www.nasa.gov/solar-system/sounds-of-the-sun/"
+   },
+   "license": "NASA media guidelines (phạm vi công cộng, ghi nguồn)"
+  }
+ ],
+ "trai-dat": [
+  {
+   "file": "trai-dat-1.m4a",
+   "title": {
+    "vi": "Hợp xướng sóng plasma",
+    "en": "Chorus plasma waves"
+   },
+   "desc": {
+    "vi": "Sóng vô tuyến cực thấp quanh Trái Đất, thu bởi thiết bị EMFISIS trên tàu Van Allen Probes, dịch vào dải nghe được: tiếng hót như bầy chim.",
+    "en": "Very-low-frequency radio waves around Earth, recorded by EMFISIS on Van Allen Probes and shifted into hearing range: a bird-flock chorus."
+   },
+   "kind": "sonified",
+   "craft": "Van Allen Probes",
+   "year": 2012,
+   "src": {
+    "name": "NASA — NASA Listens in as Electrons Whistle While They Work",
+    "url": "https://www.nasa.gov/missions/mms/nasa-listens-in-as-electrons-whistle-while-they-work/"
+   },
+   "license": "NASA media guidelines (phạm vi công cộng, ghi nguồn)"
+  },
+  {
+   "file": "trai-dat-2.m4a",
+   "title": {
+    "vi": "Sóng huýt sáo do sét",
+    "en": "Lightning whistlers"
+   },
+   "desc": {
+    "vi": "Sét tạo ra sóng vô tuyến chạy dọc từ trường Trái Đất, nghe như tiếng huýt có cao độ giảm dần (EMFISIS, Van Allen Probes).",
+    "en": "Lightning launches radio waves along Earth's magnetic field that whistle with falling pitch (EMFISIS, Van Allen Probes)."
+   },
+   "kind": "sonified",
+   "craft": "Van Allen Probes",
+   "year": 2012,
+   "src": {
+    "name": "NASA — NASA Listens in as Electrons Whistle While They Work",
+    "url": "https://www.nasa.gov/missions/mms/nasa-listens-in-as-electrons-whistle-while-they-work/"
+   },
+   "license": "NASA media guidelines (phạm vi công cộng, ghi nguồn)"
+  }
+ ],
+ "mat-trang": [
+  {
+   "file": "mat-trang-1.mp3",
+   "title": {
+    "vi": "Apollo 11: Đại bàng đã hạ cánh",
+    "en": "Apollo 11: The Eagle has landed"
+   },
+   "desc": {
+    "vi": "Liên lạc vô tuyến thật giữa phi hành đoàn và Trung tâm điều khiển khi tàu đổ bộ chạm Mặt Trăng, 20/7/1969.",
+    "en": "The real radio exchange between crew and Mission Control as the lander touched down on the Moon, July 20, 1969."
+   },
+   "kind": "mic",
+   "craft": "Apollo 11",
+   "year": 1969,
+   "src": {
+    "name": "NASA — Historical Sounds",
+    "url": "https://www.nasa.gov/historical-sounds/"
+   },
+   "license": "NASA media guidelines (phạm vi công cộng, ghi nguồn)"
+  }
+ ],
+ "sao-moc": [
+  {
+   "file": "sao-moc-1.m4a",
+   "title": {
+    "vi": "Cực quang Sao Mộc",
+    "en": "Jupiter's auroras"
+   },
+   "desc": {
+    "vi": "Sóng vô tuyến cực quang (7 đến 100 kHz) do Juno thu, dịch xuống dải nghe được; 13 giờ nén còn 25 giây.",
+    "en": "Auroral radio waves (7 to 100 kHz) from Juno, shifted into hearing range; 13 hours squeezed into 25 seconds."
+   },
+   "kind": "sonified",
+   "craft": "Juno",
+   "year": 2016,
+   "src": {
+    "name": "Univ. of Iowa — Juno Waves (NASA/JPL-Caltech/SwRI/Univ. of Iowa)",
+    "url": "https://jupiter.physics.uiowa.edu/juno/audio/201608/jno-bKOM-16-240.html"
+   },
+   "license": "CC BY 3.0 (Univ. of Iowa)"
+  },
+  {
+   "file": "sao-moc-2.m4a",
+   "title": {
+    "vi": "Sét trên Sao Mộc",
+    "en": "Lightning on Jupiter"
+   },
+   "desc": {
+    "vi": "Sóng vô tuyến 'huýt sáo' do sét trên Sao Mộc, do tàu Voyager thu.",
+    "en": "Radio 'whistlers' from Jovian lightning, detected by Voyager."
+   },
+   "kind": "sonified",
+   "craft": "Voyager",
+   "year": 1979,
+   "src": {
+    "name": "NASA — Historical Sounds",
+    "url": "https://www.nasa.gov/historical-sounds/"
+   },
+   "license": "NASA media guidelines (phạm vi công cộng, ghi nguồn)"
+  }
+ ],
+ "europa": [
+  {
+   "file": "europa-1.m4a",
+   "title": {
+    "vi": "Juno bay sát Europa",
+    "en": "Juno flies past Europa"
+   },
+   "desc": {
+    "vi": "Sóng plasma Juno đo khi bay cách Europa 350 km (29/9/2022), chuyển thành âm: cao độ đổi theo mật độ plasma.",
+    "en": "Plasma waves measured as Juno passed 350 km from Europa (Sept. 29, 2022), converted to sound: pitch follows plasma density."
+   },
+   "kind": "sonified",
+   "craft": "Juno",
+   "year": 2022,
+   "src": {
+    "name": "Univ. of Iowa — Juno Waves (NASA/JPL-Caltech/SwRI/Univ. of Iowa)",
+    "url": "https://jupiter.physics.uiowa.edu/juno/audio/202209/jno-E45-LFRH-Europa-fuh-22-272-0836-1006-blk.html"
+   },
+   "license": "CC BY 3.0 (Univ. of Iowa)"
+  }
+ ],
+ "ganymede": [
+  {
+   "file": "ganymede-1.m4a",
+   "title": {
+    "vi": "Juno bay sát Ganymede",
+    "en": "Juno flies past Ganymede"
+   },
+   "desc": {
+    "vi": "Sóng vô tuyến 10 đến 50 kHz Juno thu khi bay qua Ganymede (7/6/2021), dịch xuống dải nghe được.",
+    "en": "Radio waves (10 to 50 kHz) Juno collected as it flew by Ganymede (June 7, 2021), shifted into hearing range."
+   },
+   "kind": "sonified",
+   "craft": "Juno",
+   "year": 2021,
+   "src": {
+    "name": "NASA/JPL — Audio of Juno's Ganymede Flyby (PIA25030)",
+    "url": "https://www.jpl.nasa.gov/images/pia25030-audio-of-junos-ganymede-flyby/"
+   },
+   "license": "NASA media guidelines (phạm vi công cộng, ghi nguồn)"
+  }
+ ],
+ "sao-tho": [
+  {
+   "file": "sao-tho-1.m4a",
+   "title": {
+    "vi": "Sóng vô tuyến của Sao Thổ",
+    "en": "Saturn's radio emissions"
+   },
+   "desc": {
+    "vi": "Sóng vô tuyến đi kèm cực quang Sao Thổ do Cassini thu, dịch xuống dải nghe được; nén 27 phút còn 73 giây (ở đây cắt 60 giây).",
+    "en": "Radio emissions accompanying Saturn's auroras from Cassini, shifted into hearing range; 27 minutes compressed to 73 s (trimmed to 60 s here)."
+   },
+   "kind": "sonified",
+   "craft": "Cassini",
+   "year": 2004,
+   "src": {
+    "name": "NASA — Eerie Sounds of Saturn's Radio Emissions (PIA07966)",
+    "url": "https://science.nasa.gov/resource/eerie-sounds-of-saturns-radio-emissions/"
+   },
+   "license": "NASA media guidelines (phạm vi công cộng, ghi nguồn)"
+  }
+ ],
+ "enceladus": [
+  {
+   "file": "enceladus-1.m4a",
+   "title": {
+    "vi": "Sóng giữa Sao Thổ và Enceladus",
+    "en": "Waves between Saturn and Enceladus"
+   },
+   "desc": {
+    "vi": "Sóng plasma Cassini thu ngày 2/9/2017 dọc đường sức từ nối Sao Thổ với Enceladus, nén 16 phút còn 28 giây.",
+    "en": "Plasma waves Cassini recorded Sept. 2, 2017 along the field lines linking Saturn and Enceladus, 16 minutes compressed to 28 s."
+   },
+   "kind": "sonified",
+   "craft": "Cassini",
+   "year": 2017,
+   "src": {
+    "name": "NASA — Sound of Saturn: Radio Emissions of the Planet and Enceladus",
+    "url": "https://science.nasa.gov/resource/sound-of-saturn-radio-emissions-of-the-planet-and-enceladus/"
+   },
+   "license": "NASA media guidelines (phạm vi công cộng, ghi nguồn)"
+  }
+ ]
+}

@@ -74,7 +74,7 @@ export async function play(id, explicit = true) {
     const a = new Audio(); a.preload = 'auto'; a.src = base() + lang + '/' + id + '.mp3'; st.audio = a; a.addEventListener('error', () => { if (tok === st.token && !st.silent) { st.silent = true; st.t0 = performance.now() - a.currentTime * 1000; } });
     try { await a.play(); if (tok !== st.token) return false; st.silent = false; } catch (e) { if (tok !== st.token) return false; st.audio = null; if (!explicit) { stop(); return false; } }
   } else if (!explicit) { stop(); return false; }
-  if (!st.silent) duck(true);
+  if (!st.silent) { duck(true); emit('vt:media-play', { src: 'voice' }); }
   st.t0 = performance.now(); emit('vt:voice-state', { id, playing: true, silent: st.silent }); tick(tok); return true;
 }
 export const state = () => ({ id: st.id, playing: st.playing, silent: st.silent });
@@ -95,6 +95,7 @@ export function initVoice() {
     autoT = setTimeout(async () => { if (!(await has(id))) return; played.add(id); play(id, false); }, d.scene === 'intro' ? 6000 : d.scene === 'walk' ? 1800 : 800);
   });
   window.addEventListener('vt:go', () => stop()); window.addEventListener('vt:back', () => stop());
+  window.addEventListener('vt:media-play', (e) => { if (((e.detail || {}).src) !== 'voice') stop(); }); // quốc ca/tiếng thật phát thì lời kể dừng
   let lastLang = S.lang;
   window.addEventListener('vt:settings', (e) => { const d = e.detail || {}; if (st.id && (d.sound === false || d.lang !== lastLang)) stop(); lastLang = d.lang || lastLang; });
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });

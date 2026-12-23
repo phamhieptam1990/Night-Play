@@ -1,0 +1,2104 @@
+{
+ "version": 1,
+ "generated": "2026-12-23",
+ "items": {
+  "AFG": {
+   "yt": "https://www.youtube.com/results?search_query=This%20Is%20the%20Home%20of%20the%20Brave%20national%20anthem",
+   "title": {
+    "en": "This Is the Home of the Brave"
+   }
+  },
+  "ALB": {
+   "file": "anthem/ALB.m4a",
+   "title": {
+    "en": "Himni i Flamurit"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Hymni_i_Flamurit_instrumental.ogg",
+   "commons": "Hymni i Flamurit instrumental.ogg"
+  },
+  "DZA": {
+   "file": "anthem/DZA.m4a",
+   "title": {
+    "en": "Kassaman"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Kassaman_instrumental.ogg",
+   "commons": "Kassaman instrumental.ogg"
+  },
+  "AND": {
+   "file": "anthem/AND.m4a",
+   "title": {
+    "en": "El gran Carlemany"
+   },
+   "performer": "Juan Benlloch i Vivó / Enric Marfany Bons",
+   "license": "CC0",
+   "author": "Juan Benlloch i Vivó / Enric Marfany Bons",
+   "src": "https://commons.wikimedia.org/wiki/File:El_Gran_Carlemany.ogg",
+   "commons": "El Gran Carlemany.ogg"
+  },
+  "AGO": {
+   "file": "anthem/AGO.m4a",
+   "title": {
+    "en": "Angola Avante"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "US navy band",
+   "src": "https://commons.wikimedia.org/wiki/File:Angolan-National-Anthem-_US-Navy-Band.ogg",
+   "commons": "Angolan-National-Anthem- US-Navy-Band.ogg"
+  },
+  "ATG": {
+   "file": "anthem/ATG.m4a",
+   "title": {
+    "en": "Fair Antigua, We Salute Thee"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Antigua_and_Barbuda_National_Anthem.ogg",
+   "commons": "Antigua and Barbuda National Anthem.ogg"
+  },
+  "ARG": {
+   "file": "anthem/ARG.m4a",
+   "title": {
+    "en": "Argentine National Anthem"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Himno_Nacional_Argentino_instrumental.ogg",
+   "commons": "Himno Nacional Argentino instrumental.ogg"
+  },
+  "ARM": {
+   "file": "anthem/ARM.m4a",
+   "title": {
+    "en": "Mer Hayrenik"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Mer_Hayrenik_instrumental.ogg",
+   "commons": "Mer Hayrenik instrumental.ogg"
+  },
+  "ABW": {
+   "file": "anthem/ABW.m4a",
+   "title": {
+    "en": "Aruba Dushi Tera"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "United States Navy Band, uploaded to Wikimedia by Keith Lehwald",
+   "src": "https://commons.wikimedia.org/wiki/File:Aruba_Dushi_Tera_instrumental.ogg",
+   "commons": "Aruba Dushi Tera instrumental.ogg"
+  },
+  "AUS": {
+   "file": "anthem/AUS.m4a",
+   "title": {
+    "en": "Advance Australia Fair"
+   },
+   "performer": "Peter Dawson",
+   "license": "Public domain",
+   "author": "Peter Dawson",
+   "src": "https://commons.wikimedia.org/wiki/File:Advance_Australia_Fair_(1927).ogg",
+   "commons": "Advance Australia Fair (1927).ogg"
+  },
+  "AUT": {
+   "file": "anthem/AUT.m4a",
+   "title": {
+    "en": "Land der Berge, Land am Strome"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Land_der_Berge_Land_am_Strome_instrumental.ogg",
+   "commons": "Land der Berge Land am Strome instrumental.ogg"
+  },
+  "AZE": {
+   "file": "anthem/AZE.m4a",
+   "title": {
+    "en": "Azərbaycan marşı"
+   },
+   "performer": "Government of Azerbaijan",
+   "license": "Public domain",
+   "author": "Government of Azerbaijan",
+   "src": "https://commons.wikimedia.org/wiki/File:Azerbaijan_national_anthem_(vocal_version).ogg",
+   "commons": "Azerbaijan national anthem (vocal version).ogg"
+  },
+  "BHR": {
+   "file": "anthem/BHR.m4a",
+   "title": {
+    "en": "Bahrainona"
+   },
+   "performer": "Choir of the Royal Bahraini Army and the Bahrain Orchestra on behalf of the Gove",
+   "license": "Public domain",
+   "author": "Choir of the Royal Bahraini Army and the Bahrain Orchestra on behalf of the Government of Bahrain",
+   "src": "https://commons.wikimedia.org/wiki/File:Bahrainona_(vocal).ogg",
+   "commons": "Bahrainona (vocal).ogg"
+  },
+  "BGD": {
+   "file": "anthem/BGD.m4a",
+   "title": {
+    "en": "Amar Sonar Bangla"
+   },
+   "performer": "Press Information Department",
+   "license": "Public domain",
+   "author": "Press Information Department",
+   "src": "https://commons.wikimedia.org/wiki/File:Amar_Sonar_Bangla_-_official_vocal_music_of_the_National_anthem_of_Bangladesh.ogg",
+   "commons": "Amar Sonar Bangla - official vocal music of the National anthem of Bangladesh.ogg"
+  },
+  "BRB": {
+   "file": "anthem/BRB.m4a",
+   "title": {
+    "en": "National Anthem of Barbados"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:United_States_Navy_Band_-_In_Plenty_and_In_Time_of_Need.ogg",
+   "commons": "United States Navy Band - In Plenty and In Time of Need.ogg"
+  },
+  "BLR": {
+   "file": "anthem/BLR.m4a",
+   "title": {
+    "en": "My Belarusy"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:My_Belarusy.ogg",
+   "commons": "My Belarusy.ogg"
+  },
+  "BEL": {
+   "file": "anthem/BEL.m4a",
+   "title": {
+    "en": "The Brabançonne"
+   },
+   "performer": "François van Campenhout and Alexandre Dechet (Jenneval)",
+   "license": "Public domain",
+   "author": "François van Campenhout and Alexandre Dechet (Jenneval)",
+   "src": "https://commons.wikimedia.org/wiki/File:La_Braban%C3%A7onne.ogg",
+   "commons": "La Brabançonne.ogg"
+  },
+  "BLZ": {
+   "file": "anthem/BLZ.m4a",
+   "title": {
+    "en": "Land of the Free"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "United States Navy Band",
+   "src": "https://commons.wikimedia.org/wiki/File:Land_of_the_Free_instrumental.ogg",
+   "commons": "Land of the Free instrumental.ogg"
+  },
+  "BEN": {
+   "file": "anthem/BEN.m4a",
+   "title": {
+    "en": "L'Aube Nouvelle"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:L%27Aube_Nouvelle.ogg",
+   "commons": "L'Aube Nouvelle.ogg"
+  },
+  "BMU": {
+   "yt": "https://www.youtube.com/results?search_query=God%20Save%20the%20King%20national%20anthem",
+   "title": {
+    "en": "God Save the King"
+   }
+  },
+  "BTN": {
+   "yt": "https://www.youtube.com/results?search_query=Druk%20Tsenden%20national%20anthem",
+   "title": {
+    "en": "Druk Tsenden"
+   }
+  },
+  "BOL": {
+   "file": "anthem/BOL.m4a",
+   "title": {
+    "en": "National Anthem of Bolivia"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Himno_Nacional_de_Bolivia_instrumental.ogg",
+   "commons": "Himno Nacional de Bolivia instrumental.ogg"
+  },
+  "BIH": {
+   "file": "anthem/BIH.m4a",
+   "title": {
+    "en": "Jedna si jedina"
+   },
+   "performer": "nationalanthem.info",
+   "license": "CC BY 4.0",
+   "author": "nationalanthem.info",
+   "src": "https://commons.wikimedia.org/wiki/File:Jedna_si_Jedina.oga",
+   "commons": "Jedna si Jedina.oga"
+  },
+  "BWA": {
+   "file": "anthem/BWA.m4a",
+   "title": {
+    "en": "Fatshe leno la rona"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "United States Navy Band",
+   "src": "https://commons.wikimedia.org/wiki/File:United_States_Navy_Band_-_Fatshe_leno_la_rona.ogg",
+   "commons": "United States Navy Band - Fatshe leno la rona.ogg"
+  },
+  "BRA": {
+   "file": "anthem/BRA.m4a",
+   "title": {
+    "en": "Brazilian National Anthem"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Hino-Nacional-Brasil-instrumental-mec.ogg",
+   "commons": "Hino-Nacional-Brasil-instrumental-mec.ogg"
+  },
+  "BRN": {
+   "file": "anthem/BRN.m4a",
+   "title": {
+    "en": "Allah Peliharakan Sultan"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "Performed by the United States Navy Band (part of the US Federal Government).",
+   "src": "https://commons.wikimedia.org/wiki/File:United_States_Navy_Band_-_Allah_Peliharakan_Sultan.oga",
+   "commons": "United States Navy Band - Allah Peliharakan Sultan.oga"
+  },
+  "BGR": {
+   "file": "anthem/BGR.m4a",
+   "title": {
+    "en": "Mila Rodino"
+   },
+   "performer": "Tsvetan Radoslavov",
+   "license": "Public domain",
+   "author": "Tsvetan Radoslavov",
+   "src": "https://commons.wikimedia.org/wiki/File:Mila_Rodino.ogg",
+   "commons": "Mila Rodino.ogg"
+  },
+  "BFA": {
+   "yt": "https://www.youtube.com/results?search_query=Une%20Seule%20Nuit%20national%20anthem",
+   "title": {
+    "en": "Une Seule Nuit"
+   }
+  },
+  "BDI": {
+   "file": "anthem/BDI.m4a",
+   "title": {
+    "en": "Burundi Bwacu"
+   },
+   "performer": "Marc Barengayabo",
+   "license": "CC BY-SA 4.0",
+   "author": "Marc Barengayabo",
+   "src": "https://commons.wikimedia.org/wiki/File:Burundi_Bwacu_instrumental.ogg",
+   "commons": "Burundi Bwacu instrumental.ogg"
+  },
+  "KHM": {
+   "file": "anthem/KHM.m4a",
+   "title": {
+    "en": "Nokor Reach"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:United_States_Navy_Band_-_Nokoreach.ogg",
+   "commons": "United States Navy Band - Nokoreach.ogg"
+  },
+  "CMR": {
+   "yt": "https://www.youtube.com/results?search_query=O%20Cameroon%2C%20Cradle%20of%20Our%20Forefathers%20national%20anthem",
+   "title": {
+    "en": "O Cameroon, Cradle of Our Forefathers"
+   }
+  },
+  "CAN": {
+   "file": "anthem/CAN.m4a",
+   "title": {
+    "en": "O Canada"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:United_States_Navy_Band_-_O_Canada.ogg",
+   "commons": "United States Navy Band - O Canada.ogg"
+  },
+  "CPV": {
+   "file": "anthem/CPV.m4a",
+   "title": {
+    "en": "Cântico da Liberdade"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:C%C3%A2ntico_da_Liberdade_(instrumental).ogg",
+   "commons": "Cântico da Liberdade (instrumental).ogg"
+  },
+  "CYM": {
+   "yt": "https://www.youtube.com/results?search_query=God%20Save%20the%20King%20national%20anthem",
+   "title": {
+    "en": "God Save the King"
+   }
+  },
+  "CAF": {
+   "file": "anthem/CAF.m4a",
+   "title": {
+    "en": "La Renaissance"
+   },
+   "performer": "Herbert Pepper",
+   "license": "Public domain",
+   "author": "Herbert Pepper",
+   "src": "https://commons.wikimedia.org/wiki/File:La_Renaissance_(1960s_recording).ogg",
+   "commons": "La Renaissance (1960s recording).ogg"
+  },
+  "TCD": {
+   "file": "anthem/TCD.m4a",
+   "title": {
+    "en": "La Tchadienne"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:La_Tchadienne_(instrumental).ogg",
+   "commons": "La Tchadienne (instrumental).ogg"
+  },
+  "CHL": {
+   "file": "anthem/CHL.m4a",
+   "title": {
+    "en": "National Anthem of Chile"
+   },
+   "performer": "Gobierno de Chile",
+   "license": "CC BY 3.0 cl",
+   "author": "Gobierno de Chile",
+   "src": "https://commons.wikimedia.org/wiki/File:Gob_2022-2026_Material_audiovisual_Himno_Nacional_Cantado.mp3",
+   "commons": "Gob 2022-2026 Material audiovisual Himno Nacional Cantado.mp3"
+  },
+  "COL": {
+   "file": "anthem/COL.m4a",
+   "title": {
+    "en": "National Anthem of Colombia"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:United_States_Navy_Band_-_%C2%A1Oh,_gloria_inmarcesible!.ogg",
+   "commons": "United States Navy Band - ¡Oh, gloria inmarcesible!.ogg"
+  },
+  "COM": {
+   "file": "anthem/COM.m4a",
+   "title": {
+    "en": "Udzima wa ya Masiwa"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:National_anthem_of_the_Comoros,_performed_by_the_U.S._Navy_Band.oga",
+   "commons": "National anthem of the Comoros, performed by the U.S. Navy Band.oga"
+  },
+  "CRI": {
+   "file": "anthem/CRI.m4a",
+   "title": {
+    "en": "Noble patria, tu hermosa bandera"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "José María Zeledón Brenes / Manuel María Gutiérrez / United States Navy Band",
+   "src": "https://commons.wikimedia.org/wiki/File:Costa_Rica_National_Anthem.ogg",
+   "commons": "Costa Rica National Anthem.ogg"
+  },
+  "HRV": {
+   "file": "anthem/HRV.m4a",
+   "title": {
+    "en": "Lijepa naša domovino"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Lijepa_nasa_domovino_instrumental.ogg",
+   "commons": "Lijepa nasa domovino instrumental.ogg"
+  },
+  "CUB": {
+   "file": "anthem/CUB.m4a",
+   "title": {
+    "en": "El Himno de Bayamo"
+   },
+   "performer": "Perucho Figueredo and Antonio Rodríguez Ferrer; performed by the choir of Radio ",
+   "license": "Public domain",
+   "author": "Perucho Figueredo and Antonio Rodríguez Ferrer; performed by the choir of Radio Progreso",
+   "src": "https://commons.wikimedia.org/wiki/File:La_Bayamesa_(1945).ogg",
+   "commons": "La Bayamesa (1945).ogg"
+  },
+  "CYP": {
+   "file": "anthem/CYP.m4a",
+   "title": {
+    "en": "Hymn to Liberty"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Hymn_to_liberty_instrumental.oga",
+   "commons": "Hymn to liberty instrumental.oga"
+  },
+  "CZE": {
+   "file": "anthem/CZE.m4a",
+   "title": {
+    "en": "Kde domov můj"
+   },
+   "performer": "Alton C. Morris, Works Progress Administration",
+   "license": "Public domain",
+   "author": "Alton C. Morris, Works Progress Administration",
+   "src": "https://commons.wikimedia.org/wiki/File:Kde_domov_muj.ogg",
+   "commons": "Kde domov muj.ogg"
+  },
+  "COD": {
+   "yt": "https://www.youtube.com/results?search_query=Debout%20Congolais%20national%20anthem",
+   "title": {
+    "en": "Debout Congolais"
+   }
+  },
+  "DJI": {
+   "file": "anthem/DJI.m4a",
+   "title": {
+    "en": "Djibouti"
+   },
+   "performer": "Skilla1st",
+   "license": "CC BY-SA 4.0",
+   "author": "Skilla1st",
+   "src": "https://commons.wikimedia.org/wiki/File:Djibouti_anthem_Somali_lyrics.ogg",
+   "commons": "Djibouti anthem Somali lyrics.ogg"
+  },
+  "DMA": {
+   "file": "anthem/DMA.m4a",
+   "title": {
+    "en": "Isle of Beauty, Isle of Splendour"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "United States Navy Band",
+   "src": "https://commons.wikimedia.org/wiki/File:National_Anthem_of_Dominica_by_US_Navy_Band.ogg",
+   "commons": "National Anthem of Dominica by US Navy Band.ogg"
+  },
+  "DOM": {
+   "file": "anthem/DOM.m4a",
+   "title": {
+    "en": "National Anthem of the Dominican Republic"
+   },
+   "performer": "José Rufino Reyes Siancas (lyrics by Emilio Prud'Homme)",
+   "license": "Public domain",
+   "author": "José Rufino Reyes Siancas (lyrics by Emilio Prud'Homme)",
+   "src": "https://commons.wikimedia.org/wiki/File:Dominican_Republic_National_Anthem.ogg",
+   "commons": "Dominican Republic National Anthem.ogg"
+  },
+  "ECU": {
+   "file": "anthem/ECU.m4a",
+   "title": {
+    "en": "Salve, Oh Patria"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Anthem_of_Ecuador.ogg",
+   "commons": "Anthem of Ecuador.ogg"
+  },
+  "EGY": {
+   "file": "anthem/EGY.m4a",
+   "title": {
+    "en": "Bilady, Bilady, Bilady"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Bilady,_Bilady,_Bilady.ogg",
+   "commons": "Bilady, Bilady, Bilady.ogg"
+  },
+  "SLV": {
+   "file": "anthem/SLV.m4a",
+   "title": {
+    "en": "National anthem of El Salvador"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:El_Salvador_National_Anthem.ogg",
+   "commons": "El Salvador National Anthem.ogg"
+  },
+  "GNQ": {
+   "file": "anthem/GNQ.m4a",
+   "title": {
+    "en": "Caminemos pisando las sendas de nuestra inmensa felicidad"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Equatorial_Guinea%27s_national_anthem,_performed_by_the_United_States_Navy_Band.oga",
+   "commons": "Equatorial Guinea's national anthem, performed by the United States Navy Band.oga"
+  },
+  "ERI": {
+   "file": "anthem/ERI.m4a",
+   "title": {
+    "en": "Ertra, Ertra, Ertra"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:National_Anthem_of_Eritrea_by_US_Navy_Band.ogg",
+   "commons": "National Anthem of Eritrea by US Navy Band.ogg"
+  },
+  "EST": {
+   "file": "anthem/EST.m4a",
+   "title": {
+    "en": "Mu isamaa, mu õnn ja rõõm"
+   },
+   "performer": "Zonophone Record",
+   "license": "Public domain",
+   "author": "Zonophone Record",
+   "src": "https://commons.wikimedia.org/wiki/File:Mu_isamaa,_mu_%C3%B5nn_ja_r%C3%B5%C3%B5m_(first_vocal_recording).ogg",
+   "commons": "Mu isamaa, mu õnn ja rõõm (first vocal recording).ogg"
+  },
+  "SWZ": {
+   "file": "anthem/SWZ.m4a",
+   "title": {
+    "en": "Nkulunkulu Mnikati wetibusiso temaSwati"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:National_anthem_of_the_Kingdom_of_Eswatini.ogg",
+   "commons": "National anthem of the Kingdom of Eswatini.ogg"
+  },
+  "ETH": {
+   "file": "anthem/ETH.m4a",
+   "title": {
+    "en": "March Forward, Dear Mother Ethiopia"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "United States Navy Band, uploaded to Wikimedia by Arbegne",
+   "src": "https://commons.wikimedia.org/wiki/File:Wedefit_Gesgeshi_Widd_Innat_Ittyoppya.ogg",
+   "commons": "Wedefit Gesgeshi Widd Innat Ittyoppya.ogg"
+  },
+  "FRO": {
+   "file": "anthem/FRO.m4a",
+   "title": {
+    "en": "Tú alfagra land mítt"
+   },
+   "performer": "Wikijahnn",
+   "license": "CC BY-SA 4.0",
+   "author": "Wikijahnn",
+   "src": "https://commons.wikimedia.org/wiki/File:T%C3%BA_alfagra_land_m%C3%ADtt.ogg",
+   "commons": "Tú alfagra land mítt.ogg"
+  },
+  "FSM": {
+   "file": "anthem/FSM.m4a",
+   "title": {
+    "en": "Patriots of Micronesia"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Micronesia_National_Anthem.ogg",
+   "commons": "Micronesia National Anthem.ogg"
+  },
+  "FJI": {
+   "file": "anthem/FJI.m4a",
+   "title": {
+    "en": "God Bless Fiji"
+   },
+   "performer": "Charles Austin Miles",
+   "license": "Public domain",
+   "author": "Charles Austin Miles",
+   "src": "https://commons.wikimedia.org/wiki/File:Fiji_National_Anthem.ogg",
+   "commons": "Fiji National Anthem.ogg"
+  },
+  "FIN": {
+   "file": "anthem/FIN.m4a",
+   "title": {
+    "en": "Maamme"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:United_States_Navy_Band_-_Maamme.ogg",
+   "commons": "United States Navy Band - Maamme.ogg"
+  },
+  "FRA": {
+   "file": "anthem/FRA.m4a",
+   "title": {
+    "en": "La Marseillaise"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:La_Marseillaise.ogg",
+   "commons": "La Marseillaise.ogg"
+  },
+  "PYF": {
+   "yt": "https://www.youtube.com/results?search_query=%E2%80%99Ia%20ora%20%E2%80%99o%20Tahiti%20Nui%20national%20anthem",
+   "title": {
+    "en": "’Ia ora ’o Tahiti Nui"
+   }
+  },
+  "GAB": {
+   "file": "anthem/GAB.m4a",
+   "title": {
+    "en": "La Concorde"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:La_Concorde.ogg",
+   "commons": "La Concorde.ogg"
+  },
+  "GEO": {
+   "file": "anthem/GEO.m4a",
+   "title": {
+    "en": "Tavisupleba"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Tavisupleba_instrumental.ogg",
+   "commons": "Tavisupleba instrumental.ogg"
+  },
+  "DEU": {
+   "file": "anthem/DEU.m4a",
+   "title": {
+    "en": "Deutschlandlied"
+   },
+   "performer": "Composition: Josef Haydn Performance: U.S. Army 1st Armored Division Band",
+   "license": "Public domain",
+   "author": "Composition: Josef Haydn Performance: U.S. Army 1st Armored Division Band",
+   "src": "https://commons.wikimedia.org/wiki/File:National_anthem_of_Germany_-_U.S._Army_1st_Armored_Division_Band.ogg",
+   "commons": "National anthem of Germany - U.S. Army 1st Armored Division Band.ogg"
+  },
+  "GHA": {
+   "file": "anthem/GHA.m4a",
+   "title": {
+    "en": "God Bless Our Homeland Ghana"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:National_Anthem_of_Ghana.ogg",
+   "commons": "National Anthem of Ghana.ogg"
+  },
+  "GRC": {
+   "file": "anthem/GRC.m4a",
+   "title": {
+    "en": "Hymn to Liberty"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Hymn_to_liberty_instrumental.oga",
+   "commons": "Hymn to liberty instrumental.oga"
+  },
+  "GRL": {
+   "yt": "https://www.youtube.com/results?search_query=Nunarput%20utoqqarsuanngoravit%20national%20anthem",
+   "title": {
+    "en": "Nunarput utoqqarsuanngoravit"
+   }
+  },
+  "GRD": {
+   "file": "anthem/GRD.m4a",
+   "title": {
+    "en": "Hail Grenada"
+   },
+   "performer": "Zuanzuanfuwa",
+   "license": "Public domain",
+   "author": "Zuanzuanfuwa",
+   "src": "https://commons.wikimedia.org/wiki/File:HailGrenada.ogg",
+   "commons": "HailGrenada.ogg"
+  },
+  "GUM": {
+   "yt": "https://www.youtube.com/results?search_query=Stand%20Ye%20Guamanians%20national%20anthem",
+   "title": {
+    "en": "Stand Ye Guamanians"
+   }
+  },
+  "GTM": {
+   "file": "anthem/GTM.m4a",
+   "title": {
+    "en": "National Anthem of Guatemala"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:National_anthem_of_Guatemala,_by_the_U.S._Navy_Band.oga",
+   "commons": "National anthem of Guatemala, by the U.S. Navy Band.oga"
+  },
+  "GIN": {
+   "file": "anthem/GIN.m4a",
+   "title": {
+    "en": "Liberté"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Libert%C3%A9.oga",
+   "commons": "Liberté.oga"
+  },
+  "GNB": {
+   "yt": "https://www.youtube.com/results?search_query=Esta%20%C3%A9%20a%20Nossa%20P%C3%A1tria%20bem%20Amada%20national%20anthem",
+   "title": {
+    "en": "Esta é a Nossa Pátria bem Amada"
+   }
+  },
+  "GUY": {
+   "file": "anthem/GUY.m4a",
+   "title": {
+    "en": "National anthem of Guyana"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "Robert Cyril Gladstone Potter",
+   "src": "https://commons.wikimedia.org/wiki/File:National_Anthem_of_Guyana.ogg",
+   "commons": "National Anthem of Guyana.ogg"
+  },
+  "HTI": {
+   "file": "anthem/HTI.m4a",
+   "title": {
+    "en": "La Dessalinienne"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Haiti_National_Anthem.ogg",
+   "commons": "Haiti National Anthem.ogg"
+  },
+  "HND": {
+   "file": "anthem/HND.m4a",
+   "title": {
+    "en": "National Anthem of Honduras"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "Augusto Coello / Carlos Hartling / United States Navy Band",
+   "src": "https://commons.wikimedia.org/wiki/File:Honduras_National_Anthem.ogg",
+   "commons": "Honduras National Anthem.ogg"
+  },
+  "HKG": {
+   "yt": "https://www.youtube.com/results?search_query=March%20of%20the%20Volunteers%20national%20anthem",
+   "title": {
+    "en": "March of the Volunteers"
+   }
+  },
+  "HUN": {
+   "file": "anthem/HUN.m4a",
+   "title": {
+    "en": "Himnusz"
+   },
+   "performer": "Military Band of Hungary",
+   "license": "Public domain",
+   "author": "Military Band of Hungary",
+   "src": "https://commons.wikimedia.org/wiki/File:Himnusz_1920s.ogg",
+   "commons": "Himnusz 1920s.ogg"
+  },
+  "ISL": {
+   "file": "anthem/ISL.m4a",
+   "title": {
+    "en": "Lofsöngur"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Lofs%C3%B6ngur_(first_recording).ogg",
+   "commons": "Lofsöngur (first recording).ogg"
+  },
+  "IND": {
+   "file": "anthem/IND.m4a",
+   "title": {
+    "en": "Jana Gana Mana"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Jana_Gana_Mana_instrumental.ogg",
+   "commons": "Jana Gana Mana instrumental.ogg"
+  },
+  "IDN": {
+   "file": "anthem/IDN.m4a",
+   "title": {
+    "en": "Indonesia Raya"
+   },
+   "performer": "Song: Wage Rudolf SupratmanArrangement: Jos CleberPerformance: Gita Bahana Nusan",
+   "license": "Public domain",
+   "author": "Song: Wage Rudolf SupratmanArrangement: Jos CleberPerformance: Gita Bahana Nusantara Choir and Orchestra",
+   "src": "https://commons.wikimedia.org/wiki/File:Indonesia_Raya_Simfoni_dan_Vokal_3_Bait.ogg",
+   "commons": "Indonesia Raya Simfoni dan Vokal 3 Bait.ogg"
+  },
+  "IRN": {
+   "file": "anthem/IRN.m4a",
+   "title": {
+    "en": "National Anthem of the Islamic Republic of Iran"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Sorud-e_Mell%C3%AD-e_Yomhur%C3%AD-e_Eslam%C3%AD-e_Ir%C3%A1n_(instrumental).oga",
+   "commons": "Sorud-e Mellí-e Yomhurí-e Eslamí-e Irán (instrumental).oga"
+  },
+  "IRQ": {
+   "yt": "https://www.youtube.com/results?search_query=Mawtini%20national%20anthem",
+   "title": {
+    "en": "Mawtini"
+   }
+  },
+  "ISR": {
+   "file": "anthem/ISR.m4a",
+   "title": {
+    "en": "Hatikvah"
+   },
+   "performer": "Hulda Lashanska",
+   "license": "Public domain",
+   "author": "Hulda Lashanska",
+   "src": "https://commons.wikimedia.org/wiki/File:Hatikvah_(first_recording).ogg",
+   "commons": "Hatikvah (first recording).ogg"
+  },
+  "ITA": {
+   "file": "anthem/ITA.m4a",
+   "title": {
+    "en": "Il Canto degli Italiani"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Inno_di_Mameli_instrumental.ogg",
+   "commons": "Inno di Mameli instrumental.ogg"
+  },
+  "CIV": {
+   "yt": "https://www.youtube.com/results?search_query=L'Abidjanaise%20national%20anthem",
+   "title": {
+    "en": "L'Abidjanaise"
+   }
+  },
+  "JAM": {
+   "file": "anthem/JAM.m4a",
+   "title": {
+    "en": "Jamaica, Land We Love"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:%22Jamaica,_Land_We_Love%22,_performed_by_the_United_States_Navy_Band.oga",
+   "commons": "\"Jamaica, Land We Love\", performed by the United States Navy Band.oga"
+  },
+  "JPN": {
+   "file": "anthem/JPN.m4a",
+   "title": {
+    "en": "Kimigayo"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Kimi_ga_Yo_instrumental.ogg",
+   "commons": "Kimi ga Yo instrumental.ogg"
+  },
+  "JOR": {
+   "file": "anthem/JOR.m4a",
+   "title": {
+    "en": "The Royal Anthem of Jordan"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "United States Navy Band, uploaded to Wikimedia by Bart133",
+   "src": "https://commons.wikimedia.org/wiki/File:National_anthem_of_Jordan_instrumental.ogg",
+   "commons": "National anthem of Jordan instrumental.ogg"
+  },
+  "KAZ": {
+   "file": "anthem/KAZ.m4a",
+   "title": {
+    "en": "Menıñ Qazaqstanym"
+   },
+   "performer": "Government of Kazakhstan",
+   "license": "Public domain",
+   "author": "Government of Kazakhstan",
+   "src": "https://commons.wikimedia.org/wiki/File:Kazakhstan_National_Anthem_2012.ogg",
+   "commons": "Kazakhstan National Anthem 2012.ogg"
+  },
+  "KEN": {
+   "file": "anthem/KEN.m4a",
+   "title": {
+    "en": "Ee Mungu Nguvu Yetu"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:National_anthem_of_Kenya,_performed_by_the_United_States_Navy_Band.wav",
+   "commons": "National anthem of Kenya, performed by the United States Navy Band.wav"
+  },
+  "NLD": {
+   "file": "anthem/NLD.m4a",
+   "title": {
+    "en": "Wilhelmus"
+   },
+   "performer": "No machine-readable author provided. Wilhelmus~commonswiki assumed (based on cop",
+   "license": "Public domain",
+   "author": "No machine-readable author provided. Wilhelmus~commonswiki assumed (based on copyright claims).",
+   "src": "https://commons.wikimedia.org/wiki/File:Wilhelmus_koor.oga",
+   "commons": "Wilhelmus koor.oga"
+  },
+  "KIR": {
+   "yt": "https://www.youtube.com/results?search_query=Kunan%20Kiribati%20national%20anthem",
+   "title": {
+    "en": "Kunan Kiribati"
+   }
+  },
+  "XKX": {
+   "file": "anthem/XKX.m4a",
+   "title": {
+    "en": "Europe"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:National_Anthem_of_the_Republic_of_Kosovo.ogg",
+   "commons": "National Anthem of the Republic of Kosovo.ogg"
+  },
+  "KWT": {
+   "file": "anthem/KWT.m4a",
+   "title": {
+    "en": "National Anthem of Kuwait"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:National_anthem_of_Kuwait_(instrumental).ogg",
+   "commons": "National anthem of Kuwait (instrumental).ogg"
+  },
+  "KGZ": {
+   "file": "anthem/KGZ.m4a",
+   "title": {
+    "en": "State Anthem of the Kyrgyz Republic"
+   },
+   "performer": "Government of Kyrgyzstan",
+   "license": "Public domain",
+   "author": "Government of Kyrgyzstan",
+   "src": "https://commons.wikimedia.org/wiki/File:Kyrgyzstan_National_Anthem.ogg",
+   "commons": "Kyrgyzstan National Anthem.ogg"
+  },
+  "LAO": {
+   "file": "anthem/LAO.m4a",
+   "title": {
+    "en": "Pheng Xat Lao"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:National_Anthem_of_Laos.ogg",
+   "commons": "National Anthem of Laos.ogg"
+  },
+  "LVA": {
+   "file": "anthem/LVA.m4a",
+   "title": {
+    "en": "Dievs, svētī Latviju!"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Latvian_National_Anthem.ogg",
+   "commons": "Latvian National Anthem.ogg"
+  },
+  "LBN": {
+   "file": "anthem/LBN.m4a",
+   "title": {
+    "en": "Lebanese national anthem"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "Rashid Nakhle / Wadia Sabra / United States Navy Band",
+   "src": "https://commons.wikimedia.org/wiki/File:Lebanese_national_anthem.ogg",
+   "commons": "Lebanese national anthem.ogg"
+  },
+  "LSO": {
+   "file": "anthem/LSO.m4a",
+   "title": {
+    "en": "Lesotho Fatse La Bontata Rona"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:National_anthem_of_Lesotho,_performed_by_the_U.S._Navy_Band.wav",
+   "commons": "National anthem of Lesotho, performed by the U.S. Navy Band.wav"
+  },
+  "LBR": {
+   "file": "anthem/LBR.m4a",
+   "title": {
+    "en": "All Hail, Liberia, Hail!"
+   },
+   "performer": "Olmstead Luca (lyrics by Daniel Bashiel Warner not included)",
+   "license": "Public domain",
+   "author": "Olmstead Luca (lyrics by Daniel Bashiel Warner not included)",
+   "src": "https://commons.wikimedia.org/wiki/File:Liberia_National_Anthem.ogg",
+   "commons": "Liberia National Anthem.ogg"
+  },
+  "LBY": {
+   "file": "anthem/LBY.m4a",
+   "title": {
+    "en": "Libya, Libya, Libya"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Libya,_Libya,_Libya_instrumental.ogg",
+   "commons": "Libya, Libya, Libya instrumental.ogg"
+  },
+  "LIE": {
+   "file": "anthem/LIE.m4a",
+   "title": {
+    "en": "Oben am jungen Rhein"
+   },
+   "performer": "This image includes elements that have been taken or adapted from this file:",
+   "license": "Public domain",
+   "author": "This image includes elements that have been taken or adapted from this file:",
+   "src": "https://commons.wikimedia.org/wiki/File:God_Save_the_King_(1927).ogg",
+   "commons": "God Save the King (1927).ogg"
+  },
+  "LTU": {
+   "file": "anthem/LTU.m4a",
+   "title": {
+    "en": "Tautiška giesmė"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Tauti%C5%A1ka_giesme_instrumental.oga",
+   "commons": "Tautiška giesme instrumental.oga"
+  },
+  "LUX": {
+   "file": "anthem/LUX.m4a",
+   "title": {
+    "en": "Ons Heemecht"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Luxembourg_National_Anthem.ogg",
+   "commons": "Luxembourg National Anthem.ogg"
+  },
+  "MAC": {
+   "yt": "https://www.youtube.com/results?search_query=March%20of%20the%20Volunteers%20national%20anthem",
+   "title": {
+    "en": "March of the Volunteers"
+   }
+  },
+  "MDG": {
+   "file": "anthem/MDG.m4a",
+   "title": {
+    "en": "Ry Tanindrazanay malala ô!"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Ry_Tanindrazanay_malala_%C3%B4!_(instrumental).ogg",
+   "commons": "Ry Tanindrazanay malala ô! (instrumental).ogg"
+  },
+  "MWI": {
+   "file": "anthem/MWI.m4a",
+   "title": {
+    "en": "Mulungu dalitsa Malaŵi"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Malawian_national_anthem.oga",
+   "commons": "Malawian national anthem.oga"
+  },
+  "MYS": {
+   "file": "anthem/MYS.m4a",
+   "title": {
+    "en": "Negaraku"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Negaraku_instrumental.ogg",
+   "commons": "Negaraku instrumental.ogg"
+  },
+  "MDV": {
+   "file": "anthem/MDV.m4a",
+   "title": {
+    "en": "Gaumiii salaaam"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Gaumii_salaam.ogg",
+   "commons": "Gaumii salaam.ogg"
+  },
+  "MLI": {
+   "file": "anthem/MLI.m4a",
+   "title": {
+    "en": "Pour l'Afrique et pour toi"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Malian_national_anthem,_performed_by_the_United_States_Navy_Band.oga",
+   "commons": "Malian national anthem, performed by the United States Navy Band.oga"
+  },
+  "MLT": {
+   "file": "anthem/MLT.m4a",
+   "title": {
+    "en": "L-Innu Malti"
+   },
+   "performer": "Manoel Theatre on behalf of the Government of Malta",
+   "license": "Public domain",
+   "author": "Manoel Theatre on behalf of the Government of Malta",
+   "src": "https://commons.wikimedia.org/wiki/File:Malta_anthem_(instrumental).ogg",
+   "commons": "Malta anthem (instrumental).ogg"
+  },
+  "MHL": {
+   "file": "anthem/MHL.m4a",
+   "title": {
+    "en": "Forever Marshall Islands"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:National_Anthem_of_Marshall_Islands_by_US_Navy_Band.ogg",
+   "commons": "National Anthem of Marshall Islands by US Navy Band.ogg"
+  },
+  "MRT": {
+   "file": "anthem/MRT.m4a",
+   "title": {
+    "en": "National anthem of Mauritania"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "Lyrics Unknown Music Rageh Daoud",
+   "src": "https://commons.wikimedia.org/wiki/File:United_States_Navy_Band_-_Bil%C4%81da_l-%CA%BEub%C4%81ti_l-hud%C4%81ti_l-kir%C4%81m.ogg",
+   "commons": "United States Navy Band - Bilāda l-ʾubāti l-hudāti l-kirām.ogg"
+  },
+  "MUS": {
+   "file": "anthem/MUS.m4a",
+   "title": {
+    "en": "Motherland"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "United States Navy Band",
+   "src": "https://commons.wikimedia.org/wiki/File:Motherland_(instrumental).ogg",
+   "commons": "Motherland (instrumental).ogg"
+  },
+  "MEX": {
+   "file": "anthem/MEX.m4a",
+   "title": {
+    "en": "National Anthem of Mexico"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Himno_Nacional_Mexicano_instrumental.ogg",
+   "commons": "Himno Nacional Mexicano instrumental.ogg"
+  },
+  "MDA": {
+   "yt": "https://www.youtube.com/results?search_query=Limba%20noastr%C4%83%20national%20anthem",
+   "title": {
+    "en": "Limba noastră"
+   }
+  },
+  "MCO": {
+   "file": "anthem/MCO.m4a",
+   "title": {
+    "en": "Hymne monégasque"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Monaco_National_Anthem.ogg",
+   "commons": "Monaco National Anthem.ogg"
+  },
+  "MNG": {
+   "yt": "https://www.youtube.com/results?search_query=National%20anthem%20of%20Mongolia%20national%20anthem",
+   "title": {
+    "en": "National anthem of Mongolia"
+   }
+  },
+  "MNE": {
+   "file": "anthem/MNE.m4a",
+   "title": {
+    "en": "Oj, svijetla majska zoro"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:National_Anthem_of_Montenegro.ogg",
+   "commons": "National Anthem of Montenegro.ogg"
+  },
+  "MAR": {
+   "file": "anthem/MAR.m4a",
+   "title": {
+    "en": "Cherifian Anthem"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:National_Anthem_of_Morocco.ogg",
+   "commons": "National Anthem of Morocco.ogg"
+  },
+  "MOZ": {
+   "file": "anthem/MOZ.m4a",
+   "title": {
+    "en": "Pátria Amada"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Mozambican_national_anthem,_performed_by_the_United_States_Navy_Band.wav",
+   "commons": "Mozambican national anthem, performed by the United States Navy Band.wav"
+  },
+  "MMR": {
+   "file": "anthem/MMR.m4a",
+   "title": {
+    "en": "Kaba Ma Kyei"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:U.S._Navy_Band_-_Kaba_Ma_Kyei.oga",
+   "commons": "U.S. Navy Band - Kaba Ma Kyei.oga"
+  },
+  "NAM": {
+   "file": "anthem/NAM.m4a",
+   "title": {
+    "en": "Namibia, Land of the Brave"
+   },
+   "performer": "For the anthem who made this: Axali Doëseb (1954 – 27 October 2023)",
+   "license": "Public domain",
+   "author": "For the anthem who made this: Axali Doëseb (1954 – 27 October 2023)",
+   "src": "https://commons.wikimedia.org/wiki/File:Namibia,_Land_of_the_Brave_(OGG).ogg",
+   "commons": "Namibia, Land of the Brave (OGG).ogg"
+  },
+  "NRU": {
+   "file": "anthem/NRU.m4a",
+   "title": {
+    "en": "Nauru Bwiema"
+   },
+   "performer": "Keith Terrett",
+   "license": "CC BY-SA 3.0",
+   "author": "Keith Terrett",
+   "src": "https://commons.wikimedia.org/wiki/File:Nauru_Bwiema.ogg",
+   "commons": "Nauru Bwiema.ogg"
+  },
+  "NPL": {
+   "file": "anthem/NPL.m4a",
+   "title": {
+    "en": "Sayaun Thunga Phulka"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Sayaun_Thunga_Phool_Ka_(instrumental).ogg",
+   "commons": "Sayaun Thunga Phool Ka (instrumental).ogg"
+  },
+  "NCL": {
+   "yt": "https://www.youtube.com/results?search_query=Soyons%20unis%2C%20devenons%20fr%C3%A8res%20national%20anthem",
+   "title": {
+    "en": "Soyons unis, devenons frères"
+   }
+  },
+  "NZL": {
+   "file": "anthem/NZL.m4a",
+   "title": {
+    "en": "God Defend New Zealand"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:God_Defend_New_Zealand_instrumental.ogg",
+   "commons": "God Defend New Zealand instrumental.ogg"
+  },
+  "NIC": {
+   "file": "anthem/NIC.m4a",
+   "title": {
+    "en": "Salve a ti"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:National_Anthem_of_Nicaragua_by_US_Navy_Band.ogg",
+   "commons": "National Anthem of Nicaragua by US Navy Band.ogg"
+  },
+  "NER": {
+   "file": "anthem/NER.m4a",
+   "title": {
+    "en": "L'Honneur de la Patrie"
+   },
+   "performer": "Camelista27",
+   "license": "CC0",
+   "author": "Camelista27",
+   "src": "https://commons.wikimedia.org/wiki/File:THE_HONOR_OF_THE_FATHERLAND.ogg",
+   "commons": "THE HONOR OF THE FATHERLAND.ogg"
+  },
+  "NGA": {
+   "file": "anthem/NGA.m4a",
+   "title": {
+    "en": "Nigeria, We Hail Thee"
+   },
+   "performer": "Nigerian Army Band Corps",
+   "license": "Public domain",
+   "author": "Nigerian Army Band Corps",
+   "src": "https://commons.wikimedia.org/wiki/File:Nigeria_We_Hail_Thee.ogg",
+   "commons": "Nigeria We Hail Thee.ogg"
+  },
+  "PRK": {
+   "yt": "https://www.youtube.com/results?search_query=Aegukka%20national%20anthem",
+   "title": {
+    "en": "Aegukka"
+   }
+  },
+  "MKD": {
+   "yt": "https://www.youtube.com/results?search_query=Denes%20nad%20Makedonija%20national%20anthem",
+   "title": {
+    "en": "Denes nad Makedonija"
+   }
+  },
+  "NOR": {
+   "file": "anthem/NOR.m4a",
+   "title": {
+    "en": "Ja, vi elsker dette landet"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Norway_(National_Anthem).ogg",
+   "commons": "Norway (National Anthem).ogg"
+  },
+  "PSE": {
+   "yt": "https://www.youtube.com/results?search_query=National%20anthem%20of%20Occupied%20Palestinian%20territory%20national%20anthem",
+   "title": {
+    "en": "National anthem of Occupied Palestinian territory"
+   }
+  },
+  "OMN": {
+   "file": "anthem/OMN.m4a",
+   "title": {
+    "en": "Nashid as-Salaam as-Sultani"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Peace_to_the_Sultan_(%D9%86%D8%B4%D9%8A%D8%AF_%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85_%D8%A7%D9%84%D8%B3%D9%84%D8%B7%D8%A7%D9%86%D9%8A).ogg",
+   "commons": "Peace to the Sultan (نشيد السلام السلطاني).ogg"
+  },
+  "PAK": {
+   "file": "anthem/PAK.m4a",
+   "title": {
+    "en": "Qaumi Taranah"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Pakistani_national_anthem_-_United_States_Navy_Band.ogg",
+   "commons": "Pakistani national anthem - United States Navy Band.ogg"
+  },
+  "PLW": {
+   "yt": "https://www.youtube.com/results?search_query=Belau%20rekid%20national%20anthem",
+   "title": {
+    "en": "Belau rekid"
+   }
+  },
+  "PAN": {
+   "file": "anthem/PAN.m4a",
+   "title": {
+    "en": "National anthem of Panama"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Panama_National_Anthem.ogg",
+   "commons": "Panama National Anthem.ogg"
+  },
+  "PNG": {
+   "yt": "https://www.youtube.com/results?search_query=O%20Arise%2C%20All%20You%20Sons%20national%20anthem",
+   "title": {
+    "en": "O Arise, All You Sons"
+   }
+  },
+  "PRY": {
+   "file": "anthem/PRY.m4a",
+   "title": {
+    "en": "national anthem of Paraguay"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Paraguayan_National_Anthem.oga",
+   "commons": "Paraguayan National Anthem.oga"
+  },
+  "CHN": {
+   "yt": "https://www.youtube.com/results?search_query=March%20of%20the%20Volunteers%20national%20anthem",
+   "title": {
+    "en": "March of the Volunteers"
+   }
+  },
+  "PER": {
+   "file": "anthem/PER.m4a",
+   "title": {
+    "en": "National Anthem of Peru"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "United States Navy Band (performer) José de la Torre Ugarte (lyrics) José Bernardo Alcedo (music) Encoded in OGG by Linf",
+   "src": "https://commons.wikimedia.org/wiki/File:United_States_Navy_Band_-_Marcha_Nacional_del_Per%C3%BA.ogg",
+   "commons": "United States Navy Band - Marcha Nacional del Perú.ogg"
+  },
+  "PHL": {
+   "file": "anthem/PHL.m4a",
+   "title": {
+    "en": "Lupang Hinirang"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Lupang_Hinirang_instrumental.ogg",
+   "commons": "Lupang Hinirang instrumental.ogg"
+  },
+  "POL": {
+   "file": "anthem/POL.m4a",
+   "title": {
+    "en": "Poland Is Not Yet Lost"
+   },
+   "performer": "Unknown authorUnknown author",
+   "license": "Public domain",
+   "author": "Unknown authorUnknown author",
+   "src": "https://commons.wikimedia.org/wiki/File:Mazurek_D%C4%85browskiego_(official_instrumental).oga",
+   "commons": "Mazurek Dąbrowskiego (official instrumental).oga"
+  },
+  "PRT": {
+   "yt": "https://www.youtube.com/results?search_query=National%20anthem%20of%20Portugal%20national%20anthem",
+   "title": {
+    "en": "National anthem of Portugal"
+   }
+  },
+  "PRI": {
+   "file": "anthem/PRI.m4a",
+   "title": {
+    "en": "La Borinqueña"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:United_States_Navy_Band_-_La_Borinque%C3%B1a.ogg",
+   "commons": "United States Navy Band - La Borinqueña.ogg"
+  },
+  "QAT": {
+   "file": "anthem/QAT.m4a",
+   "title": {
+    "en": "As Salam al Amiri"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "United States Navy Band",
+   "src": "https://commons.wikimedia.org/wiki/File:National_anthem_of_Qatar.ogg",
+   "commons": "National anthem of Qatar.ogg"
+  },
+  "IRL": {
+   "file": "anthem/IRL.m4a",
+   "title": {
+    "en": "Amhrán na bhFiann"
+   },
+   "performer": "RTÉ",
+   "license": "Public domain",
+   "author": "RTÉ",
+   "src": "https://commons.wikimedia.org/wiki/File:Ireland_National_Anthem_(Amhr%C3%A1n_na_bhFiann)_1960s.ogg",
+   "commons": "Ireland National Anthem (Amhrán na bhFiann) 1960s.ogg"
+  },
+  "COG": {
+   "file": "anthem/COG.m4a",
+   "title": {
+    "en": "La Congolaise"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:National_anthem_of_the_Republic_of_the_Congo.oga",
+   "commons": "National anthem of the Republic of the Congo.oga"
+  },
+  "ROU": {
+   "file": "anthem/ROU.m4a",
+   "title": {
+    "en": "Deșteaptă-te, române!"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Desteapta-te,_romane!.ogg",
+   "commons": "Desteapta-te, romane!.ogg"
+  },
+  "RUS": {
+   "file": "anthem/RUS.m4a",
+   "title": {
+    "en": "State Anthem of the Russian Federation"
+   },
+   "performer": "А. Александров",
+   "license": "CC BY 4.0",
+   "author": "А. Александров",
+   "src": "https://commons.wikimedia.org/wiki/File:Russian_Anthem_chorus.ogg",
+   "commons": "Russian Anthem chorus.ogg"
+  },
+  "RWA": {
+   "file": "anthem/RWA.m4a",
+   "title": {
+    "en": "Rwanda Nziza"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "United States Navy Band",
+   "src": "https://commons.wikimedia.org/wiki/File:Hymne_National_du_Rwanda.ogg",
+   "commons": "Hymne National du Rwanda.ogg"
+  },
+  "KNA": {
+   "file": "anthem/KNA.m4a",
+   "title": {
+    "en": "O Land of Beauty!"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:United_States_Navy_Band_-_O_Land_of_Beauty.ogg",
+   "commons": "United States Navy Band - O Land of Beauty.ogg"
+  },
+  "LCA": {
+   "file": "anthem/LCA.m4a",
+   "title": {
+    "en": "Sons and Daughters of Saint Lucia"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:National_Anthem_of_Saint_Lucia.ogg",
+   "commons": "National Anthem of Saint Lucia.ogg"
+  },
+  "VCT": {
+   "file": "anthem/VCT.m4a",
+   "title": {
+    "en": "Saint Vincent, Land so Beautiful"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:National_anthem_of_Saint_Vincent_and_the_Grenadines,_performed_by_the_United_States_Navy_Band.oga",
+   "commons": "National anthem of Saint Vincent and the Grenadines, performed by the United States Navy Band.oga"
+  },
+  "WSM": {
+   "yt": "https://www.youtube.com/results?search_query=The%20Banner%20of%20Freedom%20national%20anthem",
+   "title": {
+    "en": "The Banner of Freedom"
+   }
+  },
+  "SMR": {
+   "file": "anthem/SMR.m4a",
+   "title": {
+    "en": "National anthem of San Marino"
+   },
+   "performer": "Government of San Marino",
+   "license": "Public domain",
+   "author": "Government of San Marino",
+   "src": "https://commons.wikimedia.org/wiki/File:Inno_Nazionale_della_Repubblica.ogg",
+   "commons": "Inno Nazionale della Repubblica.ogg"
+  },
+  "STP": {
+   "file": "anthem/STP.m4a",
+   "title": {
+    "en": "Independência total"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "United States Navy Band",
+   "src": "https://commons.wikimedia.org/wiki/File:Independ%C3%AAncia_total_(instrumental).ogg",
+   "commons": "Independência total (instrumental).ogg"
+  },
+  "SAU": {
+   "file": "anthem/SAU.m4a",
+   "title": {
+    "en": "Chant of the Saudi Nation"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Saudi_Arabian_national_anthem,_performed_by_the_United_States_Navy_Band.oga",
+   "commons": "Saudi Arabian national anthem, performed by the United States Navy Band.oga"
+  },
+  "SEN": {
+   "yt": "https://www.youtube.com/results?search_query=Le%20Lion%20rouge%20national%20anthem",
+   "title": {
+    "en": "Le Lion rouge"
+   }
+  },
+  "SRB": {
+   "file": "anthem/SRB.m4a",
+   "title": {
+    "en": "Bože pravde"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Serbian_national_anthem,_instrumental.oga",
+   "commons": "Serbian national anthem, instrumental.oga"
+  },
+  "SYC": {
+   "file": "anthem/SYC.m4a",
+   "title": {
+    "en": "Koste Seselwa"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "United States Navy Band",
+   "src": "https://commons.wikimedia.org/wiki/File:Koste_Seselwa_(instrumental).ogg",
+   "commons": "Koste Seselwa (instrumental).ogg"
+  },
+  "SLE": {
+   "file": "anthem/SLE.m4a",
+   "title": {
+    "en": "High We Exalt Thee, Realm of the Free"
+   },
+   "performer": "",
+   "license": "CC BY-SA 4.0",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Sierra_Leone%27s_national_anthem.ogg",
+   "commons": "Sierra Leone's national anthem.ogg"
+  },
+  "SGP": {
+   "file": "anthem/SGP.m4a",
+   "title": {
+    "en": "Onward Singapore"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Majulah_Singapura.ogg",
+   "commons": "Majulah Singapura.ogg"
+  },
+  "SVK": {
+   "file": "anthem/SVK.m4a",
+   "title": {
+    "en": "Nad Tatrou sa blýska"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Nad_Tatrou_sa_bl%C3%BDska.ogg",
+   "commons": "Nad Tatrou sa blýska.ogg"
+  },
+  "SVN": {
+   "file": "anthem/SVN.m4a",
+   "title": {
+    "en": "Zdravljica"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Slovenia%27s_national_anthem,_performed_by_the_United_States_Navy_Band.oga",
+   "commons": "Slovenia's national anthem, performed by the United States Navy Band.oga"
+  },
+  "SLB": {
+   "yt": "https://www.youtube.com/results?search_query=God%20Save%20Our%20Solomon%20Islands%20national%20anthem",
+   "title": {
+    "en": "God Save Our Solomon Islands"
+   }
+  },
+  "SOM": {
+   "file": "anthem/SOM.m4a",
+   "title": {
+    "en": "Qolobaa Calankeed"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Somali_national_anthem,_performed_by_the_United_States_Navy_Band.oga",
+   "commons": "Somali national anthem, performed by the United States Navy Band.oga"
+  },
+  "ZAF": {
+   "file": "anthem/ZAF.m4a",
+   "title": {
+    "en": "national anthem of Mzansi"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:South_African_national_anthem.oga",
+   "commons": "South African national anthem.oga"
+  },
+  "KOR": {
+   "file": "anthem/KOR.m4a",
+   "title": {
+    "en": "Aegukga"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:National_anthem_of_South_Korea,_performed_by_the_United_States_Navy_Band.wav",
+   "commons": "National anthem of South Korea, performed by the United States Navy Band.wav"
+  },
+  "SSD": {
+   "file": "anthem/SSD.m4a",
+   "title": {
+    "en": "South Sudan Oyee!"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:South_Sudan_Oyee!_(instrumental).ogg",
+   "commons": "South Sudan Oyee! (instrumental).ogg"
+  },
+  "ESP": {
+   "yt": "https://www.youtube.com/results?search_query=National%20anthem%20of%20Spain%20national%20anthem",
+   "title": {
+    "en": "National anthem of Spain"
+   }
+  },
+  "LKA": {
+   "file": "anthem/LKA.m4a",
+   "title": {
+    "en": "Sri Lanka Matha"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Sri_Lankan_national_anthem,_performed_by_the_United_States_Navy_Band.oga",
+   "commons": "Sri Lankan national anthem, performed by the United States Navy Band.oga"
+  },
+  "SDN": {
+   "file": "anthem/SDN.m4a",
+   "title": {
+    "en": "Nahnu Jund Allah Jund Al-watan"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Sudanese_national_anthem,_performed_by_the_U.S._Navy_Band.oga",
+   "commons": "Sudanese national anthem, performed by the U.S. Navy Band.oga"
+  },
+  "SUR": {
+   "file": "anthem/SUR.m4a",
+   "title": {
+    "en": "God zij met ons Suriname"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Surinamese_national_anthem,_performed_by_the_U.S._Navy_Band.ogg",
+   "commons": "Surinamese national anthem, performed by the U.S. Navy Band.ogg"
+  },
+  "SWE": {
+   "file": "anthem/SWE.m4a",
+   "title": {
+    "en": "Du gamla, du fria"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:United_States_Navy_Band_-_Sweden.ogg",
+   "commons": "United States Navy Band - Sweden.ogg"
+  },
+  "CHE": {
+   "file": "anthem/CHE.m4a",
+   "title": {
+    "en": "Swiss Psalm"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Swiss_Psalm.ogg",
+   "commons": "Swiss Psalm.ogg"
+  },
+  "SYR": {
+   "file": "anthem/SYR.m4a",
+   "title": {
+    "en": "Humat ad-Diyar"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:National_Anthem_of_Syria.ogg",
+   "commons": "National Anthem of Syria.ogg"
+  },
+  "TWN": {
+   "file": "anthem/TWN.m4a",
+   "title": {
+    "en": "National Anthem of the Republic of China"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:National_anthem_of_the_Republic_of_China_(Taiwan)_%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B%E5%9C%8B%E6%AD%8C(%E6%BC%94%E5%A5%8F%E7%89%88).ogg",
+   "commons": "National anthem of the Republic of China (Taiwan) 中華民國國歌(演奏版).ogg"
+  },
+  "TJK": {
+   "file": "anthem/TJK.m4a",
+   "title": {
+    "en": "National anthem of Tajikistan"
+   },
+   "performer": "Unknown authorUnknown author",
+   "license": "Public domain",
+   "author": "Unknown authorUnknown author",
+   "src": "https://commons.wikimedia.org/wiki/File:Tajikistan_anthem.ogg",
+   "commons": "Tajikistan anthem.ogg"
+  },
+  "TZA": {
+   "file": "anthem/TZA.m4a",
+   "title": {
+    "en": "Mungu ibariki Afrika"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Tanzanian_national_anthem,_performed_by_the_United_States_Navy_Band.oga",
+   "commons": "Tanzanian national anthem, performed by the United States Navy Band.oga"
+  },
+  "THA": {
+   "file": "anthem/THA.m4a",
+   "title": {
+    "en": "Thai National Anthem"
+   },
+   "performer": "The Orchestra of the Fine Arts Department of Thailand, Government Public Relatio",
+   "license": "Public domain",
+   "author": "The Orchestra of the Fine Arts Department of Thailand, Government Public Relations Department (PRD)",
+   "src": "https://commons.wikimedia.org/wiki/File:Phleng_Chat_Thai_(Fine_Art_Department_Orchestra)_-_Rabbit_Gramophone_record_N.123.ogg",
+   "commons": "Phleng Chat Thai (Fine Art Department Orchestra) - Rabbit Gramophone record N.123.ogg"
+  },
+  "BHS": {
+   "file": "anthem/BHS.m4a",
+   "title": {
+    "en": "March On, Bahamaland"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:National_anthem_of_the_Bahamas.oga",
+   "commons": "National anthem of the Bahamas.oga"
+  },
+  "GMB": {
+   "yt": "https://www.youtube.com/results?search_query=For%20The%20Gambia%20Our%20Homeland%20national%20anthem",
+   "title": {
+    "en": "For The Gambia Our Homeland"
+   }
+  },
+  "TLS": {
+   "file": "anthem/TLS.m4a",
+   "title": {
+    "en": "Pátria"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:East_Timorese_national_anthem.wav",
+   "commons": "East Timorese national anthem.wav"
+  },
+  "TGO": {
+   "yt": "https://www.youtube.com/results?search_query=Terre%20de%20nos%20a%C3%AFeux%20national%20anthem",
+   "title": {
+    "en": "Terre de nos aïeux"
+   }
+  },
+  "TON": {
+   "file": "anthem/TON.m4a",
+   "title": {
+    "en": "Ko e fasi 'o e tu'i 'o e 'Otu Tonga"
+   },
+   "performer": "Lyricist: Prince Uelingatoni Ngū Tupoumalohi Composer: Karl Gustavus Schmitt",
+   "license": "Public domain",
+   "author": "Lyricist: Prince Uelingatoni Ngū Tupoumalohi Composer: Karl Gustavus Schmitt",
+   "src": "https://commons.wikimedia.org/wiki/File:Ko_e_fasi_%CA%BBo_e_tu%CA%BBi_%CA%BBo_e_%CA%BBOtu_Tonga.ogg",
+   "commons": "Ko e fasi ʻo e tuʻi ʻo e ʻOtu Tonga.ogg"
+  },
+  "TTO": {
+   "yt": "https://www.youtube.com/results?search_query=Forged%20from%20the%20Love%20of%20Liberty%20national%20anthem",
+   "title": {
+    "en": "Forged from the Love of Liberty"
+   }
+  },
+  "TUN": {
+   "file": "anthem/TUN.m4a",
+   "title": {
+    "en": "Humat Al Hima"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Humat_al-Hima.ogg",
+   "commons": "Humat al-Hima.ogg"
+  },
+  "TUR": {
+   "file": "anthem/TUR.m4a",
+   "title": {
+    "en": "İstiklâl Marşı"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Istikl%C3%A2l_Marsi_instrumetal.ogg",
+   "commons": "Istiklâl Marsi instrumetal.ogg"
+  },
+  "TKM": {
+   "file": "anthem/TKM.m4a",
+   "title": {
+    "en": "National anthem of Turkmenistan"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:National_anthem_of_Turkmenistan,_performed_by_the_United_States_Navy_Band.oga",
+   "commons": "National anthem of Turkmenistan, performed by the United States Navy Band.oga"
+  },
+  "TUV": {
+   "yt": "https://www.youtube.com/results?search_query=Tuvalu%20mo%20te%20Atua%20national%20anthem",
+   "title": {
+    "en": "Tuvalu mo te Atua"
+   }
+  },
+  "UGA": {
+   "file": "anthem/UGA.m4a",
+   "title": {
+    "en": "Oh Uganda, Land of Beauty"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Ugandan_national_anthem,_performed_by_the_U.S._Navy_Band.ogg",
+   "commons": "Ugandan national anthem, performed by the U.S. Navy Band.ogg"
+  },
+  "UKR": {
+   "yt": "https://www.youtube.com/results?search_query=Shche%20ne%20vmerla%20Ukrainy%20i%20slava%2C%20i%20volia%20national%20anthem",
+   "title": {
+    "en": "Shche ne vmerla Ukrainy i slava, i volia"
+   }
+  },
+  "ARE": {
+   "file": "anthem/ARE.m4a",
+   "title": {
+    "en": "Ishy Bilady"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "United States Navy Band",
+   "src": "https://commons.wikimedia.org/wiki/File:UAE_national_anthem.ogg",
+   "commons": "UAE national anthem.ogg"
+  },
+  "GBR": {
+   "yt": "https://www.youtube.com/results?search_query=God%20Save%20the%20King%20national%20anthem",
+   "title": {
+    "en": "God Save the King"
+   }
+  },
+  "USA": {
+   "file": "anthem/USA.m4a",
+   "title": {
+    "en": "The Star-Spangled Banner"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Star_Spangled_Banner_instrumental.ogg",
+   "commons": "Star Spangled Banner instrumental.ogg"
+  },
+  "URY": {
+   "file": "anthem/URY.m4a",
+   "title": {
+    "en": "National Anthem of Uruguay"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:HimnoNacionalUruguay.ogg",
+   "commons": "HimnoNacionalUruguay.ogg"
+  },
+  "UZB": {
+   "file": "anthem/UZB.m4a",
+   "title": {
+    "en": "National Anthem of Uzbekistan"
+   },
+   "performer": "Mutal Burhonov / Abdulla Oripov",
+   "license": "Public domain",
+   "author": "Mutal Burhonov / Abdulla Oripov",
+   "src": "https://commons.wikimedia.org/wiki/File:Uzbekistan_anthem.ogg",
+   "commons": "Uzbekistan anthem.ogg"
+  },
+  "VUT": {
+   "file": "anthem/VUT.m4a",
+   "title": {
+    "en": "Yumi, Yumi"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "Performed by the United States Navy Band",
+   "src": "https://commons.wikimedia.org/wiki/File:United_States_Navy_Band_-_Yumi,_Yumi,_Yumi.ogg",
+   "commons": "United States Navy Band - Yumi, Yumi, Yumi.ogg"
+  },
+  "VAT": {
+   "file": "anthem/VAT.m4a",
+   "title": {
+    "en": "Inno e Marcia Pontificale"
+   },
+   "performer": "United States Navy Band",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:United_States_Navy_Band_-_Inno_e_Marcia_Pontificale.ogg",
+   "commons": "United States Navy Band - Inno e Marcia Pontificale.ogg"
+  },
+  "VEN": {
+   "file": "anthem/VEN.m4a",
+   "title": {
+    "en": "gloria al bravo pueblo"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:Gloria_al_Bravo_Pueblo_instrumental.ogg",
+   "commons": "Gloria al Bravo Pueblo instrumental.ogg"
+  },
+  "VNM": {
+   "file": "anthem/VNM.m4a",
+   "title": {
+    "en": "Tiến Quân Ca",
+    "vi": "Tiến Quân Ca"
+   },
+   "performer": "Nguyễn Văn Cao",
+   "license": "CC BY-SA 4.0",
+   "author": "Nguyễn Văn Cao",
+   "src": "https://commons.wikimedia.org/wiki/File:Vietnamese_Ti%E1%BA%BFn_Qu%C3%A2n_Ca.ogg",
+   "commons": "Vietnamese Tiến Quân Ca.ogg"
+  },
+  "YEM": {
+   "file": "anthem/YEM.m4a",
+   "title": {
+    "en": "National anthem of Yemen"
+   },
+   "performer": "Ayoob Tarish / Abdullah Abdulwahab Noman",
+   "license": "Public domain",
+   "author": "Ayoob Tarish / Abdullah Abdulwahab Noman",
+   "src": "https://commons.wikimedia.org/wiki/File:National_Anthem_of_the_Republic_of_Yemen.oga",
+   "commons": "National Anthem of the Republic of Yemen.oga"
+  },
+  "ZMB": {
+   "file": "anthem/ZMB.m4a",
+   "title": {
+    "en": "Stand and Sing of Zambia, Proud and Free"
+   },
+   "performer": "",
+   "license": "Public domain",
+   "author": "",
+   "src": "https://commons.wikimedia.org/wiki/File:National_anthem_of_Zambia.oga",
+   "commons": "National anthem of Zambia.oga"
+  },
+  "ZWE": {
+   "file": "anthem/ZWE.m4a",
+   "title": {
+    "en": "National Anthem of Zimbabwe"
+   },
+   "performer": "Fred Lecture Changundega",
+   "license": "CC BY-SA 4.0",
+   "author": "Fred Lecture Changundega",
+   "src": "https://commons.wikimedia.org/wiki/File:National_Anthem_of_Zimbabwe.ogg",
+   "commons": "National Anthem of Zimbabwe.ogg"
+  }
+ }
+}

@@ -13,6 +13,13 @@ export function rankSug(list, q) {
     };
   return list.map((s, i) => [s, i]).sort((a, b) => rk(a[0]) - rk(b[0]) || a[0].w.length - b[0].w.length || a[1] - b[1]).map((a) => a[0]);
 }
+/* câu/đoạn gõ tay (đồng bộ, để đổi nút "Tra từ" → "Dịch" ngay khi gõ): ≥4 từ, hoặc ≥2 từ kết thúc bằng dấu câu, hoặc nhiều dòng/dài/nhiều chữ Nhật-Hàn */
+export function isSentence(s) {
+  const x = String(s || "").trim();
+  if (!x) return false;
+  const w = x.split(/\s+/).length, cjk = (x.match(/[぀-ヿ一-鿿가-힣]/g) || []).length;
+  return /\n/.test(x) || x.length >= 40 || w >= 4 || (w >= 2 && /[.!?。！？]$/.test(x)) || cjk >= 12 || (cjk >= 5 && /[。！？]$/.test(x));
+}
 export function createSearch(C) {
   const { S, t } = C;
   let timer = 0,
@@ -38,6 +45,24 @@ export function createSearch(C) {
   clr.setAttribute("aria-label", t("v.clear"));
   const go = el("button", "vs-go", t("v.search"));
   go.type = "submit";
+  /* placeholder: bản đầy đủ, màn hẹp bị cắt thì dùng bản ngắn (đo bằng canvas theo font thật của ô) */
+  const fitPh = () => {
+    const full = t("v.ph"), cs = getComputedStyle(inp), w = inp.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    if (!(w > 0)) return;
+    const cx = fitPh.c || (fitPh.c = document.createElement("canvas").getContext("2d"));
+    cx.font = (cs.fontStyle || "") + " " + (cs.fontWeight || 400) + " " + cs.fontSize + " " + cs.fontFamily;
+    const fits = (x) => cx.measureText(x).width <= w - 4, p = fits(full) ? full : fits(t("v.phs")) ? t("v.phs") : t("v.search");
+    if (inp.placeholder !== p && !stopMicBusy()) inp.placeholder = p;
+  };
+  const stopMicBusy = () => inp.dataset.phLock === "1";
+  const sync = () => {   /* nút chính: câu/đoạn → "Dịch", từ đơn → "Tra từ" */
+    const sen = isSentence(inp.value);
+    go.textContent = t(sen ? "v.translate" : "v.search");
+    go.classList.toggle("vs-trans", sen);
+    pb.classList.toggle("vs-hot", sen);
+  };
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(fitPh).observe(inp);
+  setTimeout(fitPh, 0);
   /* tra bằng giọng nói: bấm micro, nói một từ, tự tra (tiếng theo bộ lọc; "Tất cả" dùng tiếng Anh) */
   const mic = el("button", "vs-mic");
   mic.type = "button";
@@ -52,6 +77,7 @@ export function createSearch(C) {
       return;
     }
     const keep = inp.placeholder;
+    inp.dataset.phLock = "1";
     mic.classList.add("rec");
     stopMic = Speech.listen(S.filter === "all" ? "en" : S.filter, {
       onText: (x) => {
@@ -65,7 +91,7 @@ export function createSearch(C) {
       },
       onError: (c) => {
         inp.placeholder = c === "denied" ? t("micDenied") : t("nospeech");
-        setTimeout(() => (inp.placeholder = keep), 3500);
+        setTimeout(() => { inp.placeholder = keep; delete inp.dataset.phLock; fitPh(); }, 3500);
       },
     });
   };
@@ -82,7 +108,7 @@ export function createSearch(C) {
   const toPara = async (text) => {
     para = para || import("./para-trans.js").then((m) => m.paraMode(C));
     (await para).open(text || "");
-    inp.value = ""; clr.hidden = true;
+    inp.value = ""; clr.hidden = true; sync();
   };
   const long = (s) => import("./para-api.js").then((m) => m.isParagraph(s));
   pb.addEventListener("mousedown", (e) => e.preventDefault());
@@ -140,10 +166,12 @@ export function createSearch(C) {
   });
   inp.addEventListener("compositionend", () => {
     comp = false;
+    sync();
     clearTimeout(timer);
     timer = setTimeout(typed, 150);
   });
   inp.addEventListener("input", () => {
+    sync();
     if (comp) return;
     clearTimeout(timer);
     timer = setTimeout(typed, 150);
@@ -171,6 +199,7 @@ export function createSearch(C) {
   inp.addEventListener("blur", () => setTimeout(hideSug, 120));
   clr.onclick = () => {
     inp.value = "";
+    sync();
     clr.hidden = true;
     S.q = "";
     hideSug();
@@ -183,9 +212,11 @@ export function createSearch(C) {
     clearTimeout(timer);
     seq++;   /* bỏ gợi ý đang chờ: bấm tra rồi thì không bật lại danh sách đè lên kết quả */
     hideSug();
-    if (await long(inp.value)) return toPara(inp.value);
+    if (isSentence(inp.value) || (await long(inp.value))) return toPara(inp.value);
     C.run(inp.value);
     shut();
   };
-  return { box, inp, clr, hideSug };
+  /* hỏi từ nơi khác (?q= trên URL, chip mẫu): câu/đoạn → dịch đoạn, từ → tra */
+  const ask = async (q) => ((isSentence(q) || (await long(q))) ? toPara(q) : (inp.value = q, clr.hidden = false, sync(), C.run(q)));
+  return { box, inp, clr, hideSug, ask, sync };
 }

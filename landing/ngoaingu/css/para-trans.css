@@ -95,3 +95,5 @@ html[data-ng-read] .tp-note, html[data-ng-read] .tp-out-h { font-size: 13px; }
   .tp:has(.tp-out:not(.empty)) .tw-mir { max-height: 18dvh; }   /* đã có bản dịch: nhường chỗ cho thẻ bản dịch */
 }
 .tm-mean{margin-top:8px}
+/* gõ cả câu/đoạn: nút dịch nổi bật (màn hẹp không có nút "Dịch" chữ vì .vs-go ẩn) */
+html:root:root:root:root:root .vs-para.vs-hot { background: var(--accent); color: var(--on-accent); box-shadow: none; }

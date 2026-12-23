@@ -41,7 +41,7 @@ export async function mountVocab(root, T, ui, opts) {
   };
   root.replaceChildren();
   const C = { S, t, ui, P, topics, ctx, run, refresh, upTabs };
-  const { box, inp, clr, hideSug } = createSearch(C);
+  const { box, inp, clr, hideSug, ask, sync } = createSearch(C);
   Object.assign(C, { inp, clr, hideSug });
   const chips = el("div", "vs-filters");
   chips.setAttribute("role", "group");
@@ -79,7 +79,7 @@ export async function mountVocab(root, T, ui, opts) {
   }
   function pick(fn) {
     S.q = "";
-    inp.value = "";
+    inp.value = ""; sync();
     clr.hidden = true;
     hideSug();
     fn();
@@ -152,7 +152,7 @@ export async function mountVocab(root, T, ui, opts) {
         S.tab = k;
         S.topic = null;
         S.q = "";
-        inp.value = "";
+        inp.value = ""; sync();
         clr.hidden = true;
         hideSug();
         refresh();
@@ -184,7 +184,7 @@ export async function mountVocab(root, T, ui, opts) {
   }
   upChips();
   refresh();
-  if (P) document.addEventListener("ng-lookup", (ev) => { inp.value = ev.detail; clr.hidden = false; run(ev.detail); });   /* chip đồng/trái nghĩa trên thẻ */
+  if (P) document.addEventListener("ng-lookup", (ev) => { inp.value = ev.detail; clr.hidden = false; sync(); run(ev.detail); });   /* chip đồng/trái nghĩa trên thẻ */
   if (P) {
     const u = new URLSearchParams(location.search),
       q0 = u.get("q"),
@@ -206,12 +206,12 @@ export async function mountVocab(root, T, ui, opts) {
     if (q0) {
       inp.value = q0;
       clr.hidden = false;
-      run(q0);
+      ask(q0);
     }
   }
   return {
     search: (q) => {
-      inp.value = q;
+      inp.value = q; sync();
       run(q);
     },
   };

@@ -10,7 +10,8 @@
    stopSpeak() dừng cả giọng thật lẫn giọng máy. */
 import * as Speech from "./speech.js";
 import { group } from "./speak-split.js";
-const KEY = "ng-real-voice", MAXLEN = 280, MACH = 150, WAIT = 1200, WAIT_SHORT = 2000, SHORT = 40, TTL = 60000, POLL = 40;
+import { unlock } from "./audio-el.js";
+const KEY = "ng-real-voice", MAXLEN = 280, MACH = 150, WAIT = 1200, WAIT_PRE = 2500, WAIT_SHORT = 2000, SHORT = 40, TTL = 60000, POLL = 40;
 export const realOn = () => { try { return localStorage.getItem(KEY) !== "0"; } catch (e) { return true; } };
 const dv = (lang) => { try { return localStorage.getItem("ng-rp-dv-" + lang) || ""; } catch (e) { return ""; } };   // giọng máy người học chọn riêng (rp-voice-pick.js)
 let T = null, tp = null, gen = 0, P = null, pp = null;
@@ -41,11 +42,12 @@ export function prefetchNext(text, lang) {
 let kind = "machine";
 export const voiceKind = () => kind;
 export const genNow = () => gen;   // số lần đã ra lệnh đọc: nơi gọi dùng để biết chuỗi onend của mình đã bị lệnh khác cắt (bấm nút loa khác)
-/* opts.machine = true: ép giọng máy (đổi tốc độ ≠ chuẩn hoặc đổi cao độ theo người nói: giọng thật chỉ đổi tốc độ bằng playbackRate nên méo tiếng) */
+/* opts.machine = true: ép giọng máy. opts.voice: giọng clip sinh sẵn riêng (nếu có clip) */
 /* Một lệnh bấm = tối đa MỘT nguồn phát: onstart/onend chỉ bắn một lần cho mỗi lệnh; đoạn dài (> MAXLEN) tách theo câu, đọc nối tiếp từng nhóm câu (mỗi nhóm một clip giọng thật hoặc giọng máy);
    onend của nhóm này mới đọc nhóm kế, và dừng ngay nếu đã có lệnh khác / stopSpeak (gen đổi). */
 export function speakBest(text, lang, opts) {
   const o = opts || {}, my = ++gen;
+  if (text && !o.machine && realOn()) unlock();   // ĐỒNG BỘ trong cú bấm (trước mọi await): mở khoá thẻ audio dùng chung cho clip phát sau khi chờ index (iOS)
   let st0 = false, en0 = false;
   const once = { ...o, onstart: () => { if (!st0) { st0 = true; o.onstart && o.onstart(); } }, onend: () => { if (!en0) { en0 = true; o.onend && o.onend(); } } };
   const parts = text && text.length > MAXLEN ? group(text, MAXLEN) : [text];
@@ -71,8 +73,21 @@ function run(text, lang, o, my) {
     };
     return go(0);
   };
+  if (text && !o.machine && realOn() && !o.__pre && text.length <= MAXLEN) {   // lần bấm đầu: P/index chưa nạp → chờ ngắn (≤ 2,5 s, WAIT_PRE) thay vì rơi ngay giọng máy
+    const ready = P && P.ready && P.ready(lang) && (!o.voice || P.ready(lang, o.voice));
+    if (!ready) {
+      let go = false;
+      const again = () => { if (go) return; go = true; if (my === gen) run(text, lang, { ...o, __pre: true }, my); };
+      loadPre().then((m) => (m && m.load ? Promise.all([m.load(lang), o.voice ? m.load(lang, o.voice) : 0]) : 0)).then(again, again);
+      setTimeout(again, WAIT_PRE);
+      return true;
+    }
+  }
   if (text && !o.machine && realOn() && P) {
-    try { if (P.has(text, lang) && P.play(text, lang, { rate: o.rate, onstart: o.onstart, onend: o.onend })) return (kind = "real"), true; } catch (e) {}
+    try {
+      const v = o.voice && P.has(text, lang, o.voice) ? o.voice : undefined;   // o.voice (người nói B): giọng kia của cặp; thiếu clip thì dùng giọng chính
+      if ((v || P.has(text, lang)) && P.play(text, lang, { rate: o.rate, voice: v, onstart: o.onstart, onend: o.onend })) return (kind = "real"), true;
+    } catch (e) {}
   } else if (realOn()) loadPre().then((m) => { try { m && m.load && m.load(lang); } catch (e) {} });   // index chưa nạp: nạp để lần sau có
   const fresh = Date.now() - st.at < TTL;
   if (!text || o.machine || !realOn() || text.length > MAXLEN || (fresh && st.ok === false)) { if (!fresh && st.ok === false) status(); return dev(); }

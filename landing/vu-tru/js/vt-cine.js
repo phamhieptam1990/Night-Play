@@ -1,6 +1,7 @@
 // Đạo diễn: gom âm thanh, hiệu ứng 2D, chữ điện ảnh, mũ bảo hộ; chuyến bay (bước nhảy không gian + thẻ tiêu đề), mở màn, hạ cánh.
 // vt-main chỉ gọi: cine.update(dt), cine.fly(goal, opts), cine.land(id), cine.intro.play(). Giảm chuyển động: mờ chuyển cảnh thay cho bay.
 import { createAudio } from './vt-cine-audio.js';
+import { createBodySound } from './vt-sound-body.js';
 import { createPlanetMusic } from './vt-planet-music.js';
 import { createFx } from './vt-cine-fx.js';
 import { createTitle } from './vt-cine-title.js';
@@ -27,8 +28,10 @@ export function createCine(ctx) {
   };
   // âm thanh nền theo cảnh (drone điện ảnh + nhạc theo hành tinh; lời kể đọc thì cả hai hạ xuống)
   { const d = audio.duck; audio.duck = (f) => { d(f); pmusic.duck(f); }; }
+  const bsound = createBodySound(audio); cine.sound = { body: bsound };
+  { const b = audio.bed; audio.bed = (x) => { bsound.level(x === 'atmo' ? 0.35 : 1); b(x); }; } // hạ cánh vào khí quyển: nền hồ sơ nhỏ lại, không chồng
   const BED = { system: 'system', body: 'body', pano: 'atmo', earth: 'system', country: 'system', intro: 'space' };
-  addEventListener('vt:scene', (e) => { const s = e.detail && e.detail.scene; if (cine.intro.running && s !== 'intro') return; audio.bed(BED[s] || 'system'); if (s !== 'pano') { audio.wind(0); } });
+  addEventListener('vt:scene', (e) => { const s = e.detail && e.detail.scene; if (cine.intro.running && s !== 'intro') return; audio.bed(BED[s] || 'system'); if (s === 'body' && e.detail.id) bsound.play(e.detail.id); else bsound.stop(); if (s !== 'pano') { audio.wind(0); } });
 
   // chuyến bay: far = chặng xa (bước nhảy không gian). goal: đích của rig.to. Trả Promise khi đã tới + xong thẻ tiêu đề.
   cine.fly = async function fly(goal, o = {}) {

@@ -1,7 +1,7 @@
 // Âm thanh điện ảnh tổng hợp bằng Web Audio (không tệp bản quyền, không speechSynthesis). Chỉ bắt đầu sau cú chạm đầu tiên (luật autoplay),
 // trạng thái "muốn" được nhớ để vào giữa chừng vẫn nghe đúng cảnh. Tôn trọng vt:settings.sound.
 export function createAudio() {
-  let ctx = null, master, comp, noise, on = true, duckF = 1, want = { bed: 'system', breath: 0, wind: 0, radio: false, pad: 0 };
+  let ctx = null, master, comp, noise, on = true, duckF = 1, own = false, hooks = [], want = { bed: 'system', breath: 0, wind: 0, radio: false, pad: 0 };
   const N = {}; // nút điều khiển
   try { on = JSON.parse(localStorage.getItem('vt-set') || '{}').sound !== false; } catch (e) { on = true; }
   addEventListener('vt:settings', (e) => { if (e.detail && 'sound' in e.detail) { on = !!e.detail.sound; apply(); } });
@@ -33,10 +33,10 @@ export function createAudio() {
   }
   function apply() {
     if (!ctx) return; to(master.gain, on ? 0.8 * duckF : 0, 0.25);
-    const bed = { space: 0.05, system: 0.2, body: 0.16, atmo: 0.12, off: 0 }[want.bed] ?? 0.1;
+    const bed = { space: 0.05, system: 0.2, body: own ? 0 : 0.16, atmo: 0.12, off: 0 }[want.bed] ?? 0.1;
     to(N.drone.gain, bed, 1.2); to(N.pad.gain, want.pad * 0.16, 0.8); to(N.padLp.frequency, 380 + want.pad * 2600, 0.8);
     to(N.wind.gain, want.wind * 0.5, 0.5); to(N.windBp.frequency, 260 + want.wind * 1100, 0.5);
-    to(N.breath.gain, want.breath * 0.6, 0.3);
+    to(N.breath.gain, want.breath * 0.6, 0.3); hooks.forEach((f) => f());
   }
   const set = (o) => { Object.assign(want, o); apply(); };
   function tone(f0, f1, dur, vol, type = 'sine', lpf) { // hồi đơn: tần số trượt, tắt theo hàm mũ
@@ -51,6 +51,7 @@ export function createAudio() {
   const api = {
     get on() { return on; }, get running() { return !!ctx && ctx.state === 'running'; },
     unlock() { try { if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); build(); ctx.onstatechange = () => { if (ctx.state === 'running') apply(); }; } if (ctx.state !== 'running') ctx.resume().then(apply, () => {}); } catch (e) { /* không có âm thanh */ } },
+    ext() { return ctx ? { ctx, master, noise } : null; }, hook(f) { hooks.push(f); }, bodyOwn(v) { own = v; apply(); }, // cho vt-sound-body: dùng chung ctx/master, tắt drone 'body' khi có hồ sơ riêng
     duck(f) { duckF = f; apply(); }, // hạ âm nhạc nền khi lời kể đọc (1 = bình thường)
     set, bed: (b) => set({ bed: b }), breath: (v) => set({ breath: v }), wind: (v) => set({ wind: v }), radio: (v) => set({ radio: v }), pad: (v) => set({ pad: v }),
     riser(dur = 2.5, vol = 0.35) { burst(dur, vol, 180, 5200, 0.9); tone(55, 220, dur, vol * 0.5, 'sawtooth', 400); },
