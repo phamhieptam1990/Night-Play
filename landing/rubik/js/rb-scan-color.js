@@ -75,5 +75,6 @@
     }
     return { letters: letters.join(''), margin: margin };
   }
-  return { toLab: toLab, median: median, classify: classify, cellIndexMap: cellIndexMap, TOPS: TOPS, ORDER: ORDER, hungarian: hungarian };
+  function feat(p) { var t = p[0] + p[1] + p[2] + 30; return toLab(p).concat([150 * p[0] / t, 150 * p[1] / t]); }
+  return { feat: feat, dist: dist, toLab: toLab, median: median, classify: classify, cellIndexMap: cellIndexMap, TOPS: TOPS, ORDER: ORDER, hungarian: hungarian };
 });

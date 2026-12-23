@@ -15,7 +15,7 @@ export function createXray(scene) {
   const cam = scene.camera, rdr = scene.renderer, c0 = new V3(), vp = new THREE.Vector4();
   const style = () => { const v = get('xrayStyle', 'flip'); return STYLES.indexOf(v) >= 0 ? v : v === 'pipAlways' ? 'pip' : 'flip'; };
   const always = () => !!get('xrayAlways', false) || get('xrayStyle', '') === 'pipAlways';
-  let holding = false, t = 0, target = 0, lock = false, pipOn = false, btn = null;
+  let holding = false, t = 0, target = 0, lock = false, pipOn = false, btn = null; const extra = [];   // extra = nút giữ-xem phụ (bindHold)
   // --- lật camera sang điểm đối xứng: ngang +180°, độ cao đảo dấu (vị trí = -c) ---
   function placeFlip(k) {
     const r = c0.length(), az = Math.atan2(c0.x, c0.z) + Math.PI * k, el = Math.asin(c0.y / r) * (1 - 2 * k);
@@ -68,7 +68,7 @@ export function createXray(scene) {
     const st = style(), al = always(), on = holding || al, flipWanted = holding && (st === 'flip' || al);
     setPip(st === 'pip' && on); frame.set(st === 'frame' && on); flip(flipWanted);
     const mode = flipWanted ? 'flip' : pipOn ? 'pip' : frame.isOn() ? 'frame' : 'off';
-    if (btn) { btn.setAttribute('aria-pressed', String(holding)); btn.classList.toggle('on', holding); }
+    [btn].concat(extra).forEach((b) => { if (b) { b.setAttribute('aria-pressed', String(holding)); b.classList.toggle('on', holding); } });
     if (api.mode !== mode) { api.mode = mode; dispatchEvent(new CustomEvent('rb:xray', { detail: mode })); }
   }
   const buzz = () => { if (navigator.vibrate && get('haptic', true) !== false) navigator.vibrate(8); };
@@ -83,11 +83,15 @@ export function createXray(scene) {
   const label = () => btn.setAttribute('aria-label', 'Giữ để xem phía sau');
   label(); api.button = btn; document.body.appendChild(btn);
   const end = () => api.hold(false), press = () => api.hold(true);
-  btn.addEventListener('pointerdown', (e) => { e.preventDefault(); try { btn.setPointerCapture(e.pointerId); } catch (x) { /* bỏ qua */ } press(); });
-  ['pointerup', 'pointercancel', 'pointerleave', 'lostpointercapture'].forEach((t) => btn.addEventListener(t, end));
-  btn.addEventListener('contextmenu', (e) => e.preventDefault());
-  btn.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); press(); } });
-  btn.addEventListener('keyup', (e) => { if (e.key === 'Enter' || e.key === ' ') end(); });
+  function bindHold(b) {   // gắn cùng hành vi nhấn giữ cho một nút bất kỳ (nút nổi tab Chơi, hàng công cụ bài học)
+    b.addEventListener('pointerdown', (e) => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (x) { /* bỏ qua */ } press(); });
+    ['pointerup', 'pointercancel', 'pointerleave', 'lostpointercapture'].forEach((t) => b.addEventListener(t, end));
+    b.addEventListener('contextmenu', (e) => e.preventDefault());
+    b.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); press(); } });
+    b.addEventListener('keyup', (e) => { if (e.key === 'Enter' || e.key === ' ') end(); });
+    if (b !== btn) { extra.push(b); b.setAttribute('aria-pressed', 'false'); }
+  }
+  bindHold(btn); api.bindHold = bindHold;
   const skip = (e) => /^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName) || e.ctrlKey || e.metaKey || e.altKey;
   addEventListener('keydown', (e) => { if ((e.key === 'v' || e.key === 'V') && !e.repeat && !skip(e) && document.body.dataset.tab === 'choi') press(); });
   addEventListener('keyup', (e) => { if (e.key === 'v' || e.key === 'V') end(); });

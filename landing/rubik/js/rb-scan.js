@@ -15,20 +15,21 @@ const col = (f) => ((RB.themes && RB.themes.colors && RB.themes.colors()) || BAS
 const ORDER = 'FRBLUD', POS = { U: [0, 1], L: [1, 0], F: [1, 1], R: [1, 2], B: [1, 3], D: [2, 1] };
 const svg = (p) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
 let el = null, video, cv, st = null, timer = 0, idx = 0, faces = {}, armed = true, lastCap = null, last = null, stable = new Stable(), opener = null, cams = [], camI = 0, mirror = false,
-  busy = false;
+  busy = false, n = 3, preview = {};
 
 const supported = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
 const $ = (s) => el.querySelector(s);
+const SC = () => window.RB.scanColor, SX = () => window.RB.scanNxn;
 
 function build() {
   let net = '';
   for (const f of 'URFDLB') net += '<i data-f="' + f + '" style="grid-row:' + (POS[f][0] + 1) + ';grid-column:' + (POS[f][1] + 1) + ';--c:' + col(f) + '"></i>';
-  el = document.createElement('div'); el.id = 'rbsc'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+  el = document.createElement('div'); el.id = 'rbsc'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.dataset.n = n; el.style.setProperty('--n', n);
     el.setAttribute('aria-label', tr('Quét khối bằng camera', 'Scan the cube with the camera'));
   el.innerHTML =
     '<div class="rbsc-box">' +
     '<div class="rbsc-cam" id="rbsc-cam"><video id="rbsc-video" playsinline muted autoplay></video>' +
-    '<div class="rbsc-frame" id="rbsc-frame" aria-hidden="true">' + '<b></b>'.repeat(9) + '</div>' +
+    '<div class="rbsc-frame" id="rbsc-frame" aria-hidden="true">' + '<b></b>'.repeat(n * n) + '</div>' +
     '<p class="rbsc-status" id="rbsc-status" role="status" aria-live="polite"></p></div>' +
     '<div class="rbsc-guide"><div class="rbsc-net" id="rbsc-net" aria-hidden="true">' + net + '</div>' +
     '<div class="rbsc-txt"><p class="rbsc-step" id="rbsc-step"></p><p class="rbsc-how" id="rbsc-how"></p></div></div>' +
@@ -44,7 +45,7 @@ function build() {
   document.body.appendChild(el);
   video = $('#rbsc-video'); cv = document.createElement('canvas');
   $('#rbsc-x').addEventListener('click', () => close());
-  $('#rbsc-back').addEventListener('click', () => { if (idx > 0) { idx--; armed = true; stable.reset(); ui(); } });
+  $('#rbsc-back').addEventListener('click', () => { if (idx > 0) { idx--; delete faces[ORDER[idx]]; armed = true; stable.reset(); ui(); } });
   $('#rbsc-shot').addEventListener('click', () => { if (last) capture(last.cells); });
   $('#rbsc-sw').addEventListener('click', () => { camI = (camI + 1) % cams.length; start(cams[camI].deviceId); });
   el.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
@@ -52,15 +53,22 @@ function build() {
 const status = (t, k) => { const s = $('#rbsc-status'); s.textContent = t; s.dataset.k = k || ''; };
 
 function ui() {
-  const f = ORDER[idx] || 'D', top = window.RB.scanColor.TOPS[f];
+  const f = ORDER[idx] || 'D', top = SC().TOPS[f];
   $('#rbsc-step').textContent = tr('Mặt ', 'Face ') + Math.min(idx + 1, 6) + '/6 · ' + nm(f);
-  $('#rbsc-how').innerHTML = tr('Ô tâm <b>' + nm(f) + '</b> hướng vào camera, ô tâm <b>' + nm(top) + '</b> ở phía trên.',
-    'Centre <b>' + nm(f) + '</b> facing the camera, centre <b>' + nm(top) + '</b> on top.') + '<em>' + hint(f) + '</em>';
-  el.querySelectorAll('#rbsc-net i').forEach((i) => { i.className = i.dataset.f === f ? 'now' : i.dataset.f === top ? 'top' : faces[i.dataset.f] ? 'done' : ''; });
+  $('#rbsc-how').innerHTML = (n % 2 ? tr('Ô tâm <b>' + nm(f) + '</b> hướng vào camera, ô tâm <b>' + nm(top) + '</b> ở phía trên.',
+    'Centre <b>' + nm(f) + '</b> facing the camera, centre <b>' + nm(top) + '</b> on top.')
+    : tr('Mặt <b>' + nm(f) + '</b> hướng vào camera, mặt <b>' + nm(top) + '</b> ở phía trên.', 'Face <b>' + nm(f) + '</b> towards the camera, face <b>' + nm(top) + '</b> on top.'))
+    + '<em>' + hint(f) + '</em>';
+  el.querySelectorAll('#rbsc-net i').forEach((i) => {
+    const d = faces[i.dataset.f]; i.className = i.dataset.f === f ? 'now' : i.dataset.f === top ? 'top' : d ? 'done' : '';
+    if (n !== 3 && d) { i.classList.add('mini'); if (!i.firstChild) i.innerHTML = d.map((p) => '<u style="background:rgb(' + p.join(',') + ')"></u>').join(''); } else if (i.firstChild) i.innerHTML = '';
+  });
   $('#rbsc-back').disabled = idx === 0;
   status(tr('Đưa khối vào khung, giữ yên', 'Fit the cube in the frame and hold still'));
 }
 function hint(f) {
+  if (f === 'F' && n % 2 === 0) return tr('Đặt mảnh góc trắng-xanh lá-đỏ ở góc trên bên phải, hướng về phía bạn (mặt trắng lên trên).',
+    'Put the white-green-red corner piece at the top right, facing you (white face up).');
   if (f === 'F') return tr('Cầm khối sao cho mặt trắng ở trên.', 'Hold the cube with the white face on top.');
   if (f === 'U') return tr('Nghiêng mặt trắng về phía bạn (từ mặt cam).', 'Tilt the white face towards you (from the orange face).');
   if (f === 'D') return tr('Lật nửa vòng quanh trục ngang (từ mặt trắng).', 'Flip the cube half a turn sideways (from the white face).');
@@ -75,7 +83,7 @@ function rectOf() {   // khung ngắm (màn hình) -> vuông trong toạ độ �
 }
 function loop() {
   if (!video.videoWidth || busy || document.hidden) return;
-  const s = sampleFrame(video, rectOf(), cv); last = s;
+  const s = sampleFrame(video, rectOf(), cv, n); last = s;
   const bs = el.querySelectorAll('.rbsc-frame b'); s.cells.forEach((p, k) => { bs[k].style.setProperty('--p', 'rgb(' + p.join(',') + ')'); });
   if (!armed && lastCap && diff(lastCap, s.cells) > 45) armed = true;
   const r = stable.push(s, performance.now()), fr = $('#rbsc-frame');
@@ -93,7 +101,20 @@ function capture(cells) {
   idx++; if (idx >= 6) { finish(); return; }
   ui(); status(tr('Đã chụp. Xoay sang mặt kế tiếp', 'Captured. Turn to the next face'), 'ok');
 }
+function finishN() {   // khối N×N: gom mẫu 6 mặt, phân 6 cụm cân bằng, đổ vào lưới tab Giải; hợp lệ thì tự bấm Giải, sai thì ở lại nhập tay để sửa
+  const NN = n * n, rgb = new Array(6 * NN);
+  for (const f of ORDER) { const m = SX().cellMap(n, f); faces[f].forEach((p, i) => { rgb[m[i]] = p; }); }
+  const r = SX().classify(rgb, n), si = RB.solveInput; close();
+  if (!si) return;
+  si.set(r.letters);
+  let w = 0, wi = 0; r.margin.forEach((m, i) => { if (i % NN !== (NN - 1) / 2 || n % 2 === 0) if (w === 0 || m < w) { w = m; wi = i; } });
+  si.focus('URFDLB'[Math.floor(wi / NN)]);
+  const cnt = {}; for (const c of r.letters) cnt[c] = (cnt[c] || 0) + 1;
+  if ([...'URFDLB'].every((f) => cnt[f] === NN)) { si.say(tr('Quét xong, đang giải…', 'Scan done, solving…'), 'busy'); const go = document.getElementById('rbs-go'); if (go) go.click(); }
+  else si.say(tr('Quét xong nhưng số ô mỗi màu chưa đủ. Chạm ô sai để sửa rồi bấm Giải.', 'Scan done but colour counts are off. Tap wrong cells to fix, then press Solve.'), 'err');
+}
 function finish() {
+  if (n !== 3) { finishN(); return; }
   const SC = RB.scanColor, rgb = new Array(54);
   for (const f of ORDER) { const m = SC.cellIndexMap(f); faces[f].forEach((p, i) => { rgb[m[i]] = p; }); }
   const r = SC.classify(rgb), si = RB.solveInput; close();
@@ -129,7 +150,7 @@ async function start(deviceId) {
 }
 export function open() {
   if (el) return;
-  opener = document.activeElement; idx = 0; faces = {}; armed = true; lastCap = null; last = null; stable.reset();
+  opener = document.activeElement; n = RB.dim ? RB.dim.get() : 3; idx = 0; faces = {}; armed = true; lastCap = null; last = null; stable.reset();
   build(); ui(); try { unlock(); } catch (e) { /* bỏ qua */ }
   document.body.classList.add('rb-scanning'); $('#rbsc-x').focus();
   if (!supported()) { fail({ code: 'unsupported' }); return; }

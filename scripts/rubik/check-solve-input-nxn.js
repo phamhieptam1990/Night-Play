@@ -14,7 +14,7 @@ const sizes = (process.argv[2] || '2,4').split(',').map(Number), sleep = (ms) =>
     await pg.goto(BASE + '/rubik/', { waitUntil: 'networkidle0' }); await sleep(500);
     await pg.click('#rb-tab-giai'); await sleep(400);
     const cells = await pg.evaluate(() => document.querySelectorAll('#rbs-grid .rbs-cell').length); ok(cells === n * n, n + ': lưới ' + cells + ' ô');
-    ok(await pg.evaluate(() => document.querySelector('#rbs-cam').hidden), n + ': nút camera phải ẩn');
+    ok(await pg.evaluate(() => !document.querySelector('#rbs-cam').hidden), n + ': nút camera phải hiện');
     await pg.evaluate((s) => window.RB.solveInput.set(s), st); await sleep(200);
     ok((await pg.evaluate(() => window.RB.solveInput.get())) === st, n + ': set/get');
     await pg.click('#rbs-pal .rbs-sw[data-c="D"]'); await pg.click('#rbs-grid .rbs-cell'); await sleep(100);   // chạm thử: ô đầu mặt U -> vàng

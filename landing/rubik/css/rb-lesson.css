@@ -92,3 +92,14 @@ html body.rb-lesson[data-lmode="xem"] #rb-controls { display: flex; }
   opacity: 1; } .rb-ls-row, .rb-ring .rg-f { transition: none; } }
 /* Băng ký hiệu trong bài học: vùng chạm >= 44px (rb-tape.css để 34px) */
 body.rb-lesson .rb-sym { min-width: 44px; height: 44px; border-radius: 22px; }
+/* Công cụ trong bài (js/rb-lesson-tools.js): con mắt chỉ hiện trong bài; bàn phím mở thì thẻ bài + khối dồn lên trên bàn phím, hàng nút bài ẩn như hàng nút tab Chơi, con mắt nổi hiện lại */
+#rb-b-eye { display: none; }
+body.rb-lesson #rb-b-eye { display: flex; }
+#rb-lesson-ctl .rb-cb.on, #rb-b-eye.on { background: var(--tint-fill); color: var(--on-tint); }
+body.rb-lesson.rb-kp-on #rb-lesson-ctl { display: none; }
+body.rb-lesson.rb-kp-on .rb-xray-btn { display: grid; }
+body.rb-lesson.rb-kp-on #rb-sheet { bottom: var(--kp-h); }
+body.rb-lesson.rb-kp-on #rb-usable, body.rb-lesson.rb-kp-on #rb-win { bottom: calc(var(--kp-h) + var(--sheet-h, 64px)); }
+body.rb-lesson.rb-kp-on #rb-tabbar { display: none; }
+body.rb-lesson.rb-kp-on #rb-top-tools { display: flex; top: calc(var(--safe-t) + 130px); }   /* ↶ của bàn phím dưới ✕ và con mắt (cột phải) */
+body.rb-lesson .rb-kt.speed { display: none; }

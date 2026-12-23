@@ -1,0 +1,10 @@
+/* Quét camera khối N×N (2×2, 4×4, 5×5): khung lưới nhỏ hơn, mặt đã quét hiện thành lưới mẫu màu trong hình khai triển. */
+#rbsc:not([data-n="3"]) .rbsc-frame { gap: 1.5%; }
+#rbsc[data-n="4"] .rbsc-frame b, #rbsc[data-n="5"] .rbsc-frame b { border-width: 2px; border-radius: 6px; }
+#rbsc[data-n="2"] .rbsc-frame b { border-radius: 12px; }
+#rbsc[data-n="4"] .rbsc-frame b::after, #rbsc[data-n="5"] .rbsc-frame b::after { width: 42%; box-shadow: 0 0 0 1.5px #fff, 0 0 0 2.5px rgba(0, 0, 0, .5); }
+#rbsc:not([data-n="3"]) .rbsc-net { grid-template: repeat(3, 24px) / repeat(4, 24px); }
+.rbsc-net i.mini { display: grid; grid-template: repeat(var(--n, 3), 1fr) / repeat(var(--n, 3), 1fr); gap: 1px; padding: 2px; opacity: 1; background: #111; }
+.rbsc-net i.mini::after { content: none; }
+.rbsc-net i.mini u { border-radius: 1px; }
+@media (min-width: 720px) and (min-height: 520px) { #rbsc:not([data-n="3"]) .rbsc-net { grid-template: repeat(3, 34px) / repeat(4, 34px); } }

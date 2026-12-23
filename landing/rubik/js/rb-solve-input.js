@@ -1,6 +1,6 @@
 /* rb-solve-input.js - tab "Giải": màn vào = thẻ hero "Quét bằng camera" (lối chính) + "Nhập tay"; nhập tay = tiêu đề mặt, 6 chip mặt (chấm màu tâm + vòng tiến độ),
  * lưới N×N nhãn dán bóng trên thân nhựa đen (chạm/kéo để tô, tâm khoá khi N lẻ), 6 chấm màu (vòng tiến độ n/N²) và MỘT nút "Giải"; Hoa văn / Xoá hết / Xem 3D nằm trong menu ⋯.
- * Cỡ N theo RB.dim (bộ chọn chung đầu tab, rb-size-seg.js): 3×3 = RB.validate + RB.solver (Kociemba), có quét camera; 2×2/4×4/5×5 = đủ N² ô mỗi màu rồi RB.nxnSolver (worker), phát bằng RB.playSolution.
+ * Cỡ N theo RB.dim (bộ chọn chung đầu tab, rb-size-seg.js): 3×3 = RB.validate + RB.solver (Kociemba); quét camera mọi cỡ (3×3 theo ô tâm, N khác: rb-scan-nxn.js); 2×2/4×4/5×5 = đủ N² ô mỗi màu rồi RB.nxnSolver (worker), phát bằng RB.playSolution.
  * Thứ tự ô = Kociemba / RB.nxn (U R F D L B x N² ô hàng-trước). Lưu 'rb-solve-cells' (3×3) / 'rb-solve-cells-N', 'rb-cb' (hoa văn).
  * API: RB.solveInput = { get()->chuỗi 6N² ('-' = chưa tô), set(chuỗi 6N²), reset(), say(text,kind), focus(mặt) }. Sự kiện 'rb:state-set' bắn khi khối 3D bị thay thế. */
 import { COLORS as BASE } from './rb-materials.js';
@@ -59,7 +59,7 @@ if (host && window.RB) {
     '<button type="button" role="menuitem" id="rbs-view" aria-label="Xem khối đã nhập trên khối 3D">' + svg('<path d="M12 3l8 4.2v9.6L12 21l-8-4.2V7.2L12 3z"/><path d="M4 7.2l8 4.3 ' +
       '8-4.3M12 11.5V21"/>') + '<span>Xem 3D</span></button>' +
     '<button type="button" role="menuitem" id="rbs-clear" class="warn" aria-label="Xoá hết màu đã tô">' + svg('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>')
-      + '<span>Xoá hết</span></button><p class="rbs-mn" id="rbs-mn" hidden>Quét camera: hiện chỉ 3×3</p></div></div>' +
+      + '<span>Xoá hết</span></button></div></div>' +
     '<div class="rbs-map" id="rbs-map" role="group" aria-label="Chọn mặt để nhập">' + chips + '</div>' +
     '<div class="rbs-gwrap"><div class="rbs-grid" id="rbs-grid" role="group"></div></div>' +
     '<p class="rbs-msg" id="rbs-msg" role="status" aria-live="polite"></p>' +
@@ -68,13 +68,12 @@ if (host && window.RB) {
       + '<span>Giải</span></button></div></div>';
   const root = host.querySelector('#rbs'), msg = host.querySelector('#rbs-msg'), grid = host.querySelector('#rbs-grid'), fn = host.querySelector('#rbs-fn'),
     menu = host.querySelector('#rbs-menu'), more = host.querySelector('#rbs-more');
-  const sws = host.querySelectorAll('.rbs-sw'), minis = host.querySelectorAll('.rbs-mini'), goBtn = host.querySelector('#rbs-go'), camBtns = host.querySelectorAll('#rbs-scan, #rbs-cam');
+  const sws = host.querySelectorAll('.rbs-sw'), minis = host.querySelectorAll('.rbs-mini'), goBtn = host.querySelector('#rbs-go');
   let btns = [];
   function layout() {   // dựng lại lưới nhập và hình thu nhỏ từng mặt theo cỡ N
     root.style.setProperty('--n', N()); root.dataset.n = N(); let h = '', u = '';
     for (let k = 0; k < NN(); k++) { h += '<button type="button" class="rbs-cell" data-k="' + k + '" data-c="-"></button>'; u += '<u></u>'; }
     grid.innerHTML = h; btns = grid.querySelectorAll('.rbs-cell'); minis.forEach((m) => { m.firstChild.innerHTML = u; });
-    camBtns.forEach((b) => { b.hidden = N() !== 3; }); host.querySelector('#rbs-mn').hidden = N() === 3;   // quét camera: chỉ 3×3 (ghi chú trong menu ⋯)
   }
 
   function say(text, kind) { msg.textContent = text; msg.className = 'rbs-msg' + (kind ? ' ' + kind : ''); if (text) view('edit'); }
@@ -128,7 +127,7 @@ if (host && window.RB) {
   const end = () => { paint = null; if (advance) { advance = false; const f = nextFace(); if (f) { face = f; render(); } } };
   grid.addEventListener('pointerup', end); grid.addEventListener('pointercancel', end);
   host.querySelector('#rbs-pal').addEventListener('click', (ev) => { const s = ev.target.closest('.rbs-sw'); if (s) { cur = s.dataset.c; render(); } });
-  const scan = () => { if (N() !== 3) say('Quét camera: hiện chỉ 3×3.', 'err'); else if (RB.scan) RB.scan.open(); else say('Quét camera chưa sẵn sàng, hãy nhập tay.', 'err'); };
+  const scan = () => { if (RB.scan) RB.scan.open(); else say('Quét camera chưa sẵn sàng, hãy nhập tay.', 'err'); };
   host.querySelector('#rbs-scan').addEventListener('click', scan); host.querySelector('#rbs-cam').addEventListener('click', scan);
   host.querySelector('#rbs-manual').addEventListener('click', () => { view('edit'); hello(); });
   function onDim() { load(); face = 'U'; layout(); if (N() !== 3) { view('edit'); hello(); } else { say(''); view(painted() ? 'edit' : 'hero'); } render(); }

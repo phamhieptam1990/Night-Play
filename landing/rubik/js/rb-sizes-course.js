@@ -11,10 +11,14 @@ export function createSizes({ run, canRun }) {
   let D = null;
   const ready = fetch(new URL('data/sizes.json', import.meta.url)).then((r) => r.json()).then((d) => { D = d; }).catch((e) => { console.warn('Không tải được bài cỡ khác', e); });
   const units = () => (D ? D.units : []), done = () => units().filter((u) => store.unit(u.id) === 2).length;
+  function eyebrow(u) {   // "2×2 · Bài 2: tầng đầu tiên" (bỏ tiền tố "2×2: " của tên bài)
+    const list = ofSize(u.size), i = list.indexOf(u) + 1, t = u.size + '×' + u.size, cut = (s) => s.replace(/^\d+×\d+:\s*/, '');
+    return [t + ' · Bài ' + i + ': ' + cut(u.name[0]), t + ' · Lesson ' + i + ': ' + cut(u.name[1])];
+  }
   function open(u, ctx) {
     if (!canRun || !run || run.isActive()) return;
     const p = u.play;
-    run.start({ id: 200 + units().indexOf(u), last: true, eyebrow: D.name, name: u.name, short: u.short, body: u.body, alg: p.alg, demo: p.demo,
+    run.start({ id: 200 + units().indexOf(u), last: true, eyebrow: eyebrow(u), name: u.name, short: u.short, body: u.body, alg: p.alg, demo: p.demo,
       setup: p.setup, solution: p.solution, goal: p.goal, focus: p.focus, say: p.say, hint: p.hint, size: u.size },
     { onProgress: (id, k) => { store.setUnit(u.id, k === 'done' ? 2 : 1); }, onExit: ctx.refresh });
   }
