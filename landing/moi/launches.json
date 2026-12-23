@@ -1,5 +1,52 @@
 [
   {
+    "id": "kham-pha-long-dat",
+    "date": "2026-12-24",
+    "type": "app",
+    "group": "app",
+    "name": {
+      "vi": "Khám Phá Lòng Đất",
+      "en": "Explore the Underground"
+    },
+    "tagline": {
+      "vi": "Chui xuống hang sâu rồi lùi về quá khứ, gặp 40 loài, 14 loài ở Việt Nam, 10 loài hoá thạch.",
+      "en": "Dig into deep caves and travel back in time, meet 40 animals, 14 of them in Vietnam and 10 fossils."
+    },
+    "body": {
+      "vi": "Kéo thanh độ sâu qua bốn tầng lòng đất, từ hang nông tới hang sâu, nước ngầm và cột địa tầng hoá thạch. Hang tối thì rọi đèn pin để thấy loài ẩn mình, chọn tổ kiến để xem cắt ngang từng buồng, rồi lùi về quá khứ từ bọ ba thuỳ tới voi ma mút. Chạm vào con vật để xem kích thước, độ sâu (ước tính thì ghi rõ), hạng IUCN, niên đại hoá thạch và nguồn. 17 loài có mô hình 3D thật ghi công tác giả (nêu rõ khi là mô hình minh hoạ), 9 tiếng thật từ Wikimedia Commons và lời kể tiếng Việt, tiếng Anh.",
+      "en": "Drag the depth bar through four underground layers, from shallow burrows to deep caves, groundwater and the fossil strata column. In dark caves, shine a headlamp to reveal hidden animals, open the ant nest to see each chamber in cross-section, then travel back in time from trilobites to mammoths. Tap an animal for its size, depth (marked when estimated), IUCN status, fossil age and sources. 17 animals have real credited 3D models (marked as illustrative when a close relative stands in), plus 9 real recordings from Wikimedia Commons and narration in Vietnamese and English."
+    },
+    "facts": {
+      "vi": [
+        "40 loài, 14 loài ở Việt Nam, 10 loài hoá thạch đã tuyệt chủng, 4 tầng",
+        "17 mô hình 3D thật có ghi công; 9 tiếng thật từ Wikimedia Commons",
+        "Đèn pin trong hang, tổ kiến cắt ngang, cột địa tầng kèm triệu năm",
+        "Lời kể tiếng Việt và tiếng Anh; miễn phí"
+      ],
+      "en": [
+        "40 animals, 14 in Vietnam, 10 extinct fossil species, 4 layers",
+        "17 real credited 3D models; 9 real recordings from Wikimedia Commons",
+        "Headlamp in caves, ant nest in cross-section, fossil column with millions of years",
+        "Narration in Vietnamese and English; free"
+      ]
+    },
+    "image": "/moi/img/kham-pha-long-dat.webp",
+    "og": "/moi/img/og-kham-pha-long-dat.png",
+    "cta": {
+      "href": "/long-dat/",
+      "label": {
+        "vi": "Xuống khám phá",
+        "en": "Dive in"
+      }
+    },
+    "nightPass": false,
+    "page": true,
+    "shot": {
+      "url": "/long-dat/",
+      "js": "(()=>{try{window.__ld.goTo(window.__ld.species.find(function(s){return s.id==='doi-qua-hang'}))}catch(e){}})()"
+    }
+  },
+  {
     "id": "kham-pha-bau-troi",
     "date": "2026-12-24",
     "type": "app",

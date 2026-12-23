@@ -41,7 +41,7 @@ export function initCard(root, { onClose, extras } = {}) {
         h('p', { class: 'kp-kind' }, alt ? alt + ' · ' : '', h('i', null, sp.sci || ''))),
       h('div', { class: 'kp-iucn-row' }, iucnBadge(sp), sp.vnRedList ? h('span', { class: 'kp-vn' }, t('card.vn') + ': ' + text(sp.vnRedList, tr)) : null),
       facts[0] ? h('p', { class: 'kp-sum' }, facts[0]) : null,
-      h('div', { class: 'kp-tiles' }, tile(t('card.size'), sizeText(sp, tr, S.lang) || '–'), tile(t('card.depth'), depthText(sp)),
+      h('div', { class: 'kp-tiles' }, tile(t('card.size'), sizeText(sp, tr, S.lang) || '–'), tile(...(typeof sp.depthTile === 'function' ? Object.values(sp.depthTile()) : [t('card.depth'), depthText(sp)])),
         tile(t('card.diet'), text(sp.diet, tr) || '–'), tile(t('card.move'), t('move.' + sp.move))),
       ...(extras?.afterTiles?.(sp) || []),
       h('div', { class: 'kp-card-act' }, more, h('button', { class: 'kp-b kp-b-fill', type: 'button', onclick: close }, t('card.close'))),

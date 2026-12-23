@@ -103,6 +103,7 @@ fs.writeFileSync(path.join(dist, "_headers"), [
   "/dai-duong/sitemap.xml", "  Content-Type: application/xml; charset=utf-8", "  Cache-Control: public, max-age=3600", "",
   "/rung-xanh/sitemap.xml", "  Content-Type: application/xml; charset=utf-8", "  Cache-Control: public, max-age=3600", "",
   "/bau-troi/sitemap.xml", "  Content-Type: application/xml; charset=utf-8", "  Cache-Control: public, max-age=3600", "",
+  "/long-dat/sitemap.xml", "  Content-Type: application/xml; charset=utf-8", "  Cache-Control: public, max-age=3600", "",
   "/rubik/sitemap.xml", "  Content-Type: application/xml; charset=utf-8", "  Cache-Control: public, max-age=3600", "",
   "/robots.txt", "  Content-Type: text/plain; charset=utf-8", "  Cache-Control: public, max-age=3600", "",
   "/shared/fonts/*", "  Cache-Control: public, max-age=31536000, immutable", "",

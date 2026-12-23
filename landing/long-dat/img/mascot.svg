@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Chuột Chũi Con, chuột chũi con đội mũ đèn thợ mỏ"><desc>Chuột Chũi Con: chuột chũi con phong cách mềm (cùng nhóm Nhạn Con, Cu Li Con, Rùa Sóng, Sao Bé). Chữ ký khuôn mặt: mắt to tròn hai chấm sáng, mũi hồng to hai lỗ, má hồng, miệng cười nhỏ, mũ vàng thợ mỏ có đèn sáng ở giữa trán, hai bàn tay hồng rộng như xẻng có ba móng, trồi lên từ đống đất. Khác Khỉ Thợ Xây, Lười Phin Đá (Night Play) và Chú Búa Thần Tốc (mũ đèn, cuốc).</desc>
+<defs>
+<radialGradient id="ldB" cx=".35" cy=".28" r=".95"><stop offset="0" stop-color="#A28FC2"/><stop offset="1" stop-color="#5F4A8C"/></radialGradient>
+<radialGradient id="ldH" cx=".35" cy=".25" r=".95"><stop offset="0" stop-color="#B09DCF"/><stop offset="1" stop-color="#6A55A0"/></radialGradient>
+<radialGradient id="ldK" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#F3EAF7"/><stop offset="1" stop-color="#D9C6E6"/></radialGradient>
+<radialGradient id="ldP" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#FFB8C8"/><stop offset="1" stop-color="#F0728F"/></radialGradient>
+<radialGradient id="ldM" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#F2A81C"/></radialGradient>
+<radialGradient id="ldD" cx=".5" cy=".2" r=".9"><stop offset="0" stop-color="#B07A52"/><stop offset="1" stop-color="#6E4630"/></radialGradient>
+<radialGradient id="ldL" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF6C2" stop-opacity=".95"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="100" cy="191" rx="68" ry="5" fill="#000" opacity=".2"/>
+<ellipse cx="100" cy="146" rx="46" ry="36" fill="url(#ldB)" stroke="#3E2C66" stroke-width="3.5"/>
+<ellipse cx="100" cy="154" rx="28" ry="22" fill="url(#ldK)"/>
+<path d="M70 128c8-8 20-12 30-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+<ellipse cx="42" cy="142" rx="17" ry="13" transform="rotate(-24 42 142)" fill="url(#ldP)" stroke="#B3445F" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="158" cy="142" rx="17" ry="13" transform="rotate(24 158 142)" fill="url(#ldP)" stroke="#B3445F" stroke-width="3" stroke-linejoin="round"/>
+<path d="M30 130l-7-5M34 126l-5-8M41 124l-2-9M159 124l2-9M166 126l5-8M170 130l7-5" fill="none" stroke="#FFF1D6" stroke-width="4" stroke-linecap="round"/>
+<path d="M18 176c6-14 24-22 44-18c10-8 26-8 38-2c12-6 28-6 38 2c20-4 38 4 44 18c4 10 0 20-6 20H24c-6 0-10-10-6-20z" fill="url(#ldD)" stroke="#4B2E1E" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="52" cy="182" r="3" fill="#4B2E1E" opacity=".35"/><circle cx="148" cy="184" r="3.4" fill="#4B2E1E" opacity=".35"/><circle cx="100" cy="188" r="2.6" fill="#4B2E1E" opacity=".35"/>
+<circle cx="100" cy="92" r="52" fill="url(#ldH)" stroke="#3E2C66" stroke-width="3.5"/>
+<path d="M64 62c8-8 20-12 33-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+<path d="M50 80C50 44 150 44 150 80z" fill="url(#ldM)" stroke="#A8680A" stroke-width="3.2" stroke-linejoin="round"/>
+<rect x="42" y="74" width="116" height="12" rx="6" fill="url(#ldM)" stroke="#A8680A" stroke-width="3.2"/>
+<path d="M62 60c8-6 18-9 28-9" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+<circle cx="100" cy="62" r="22" fill="url(#ldL)"/>
+<circle cx="100" cy="62" r="10" fill="#FFF8D6" stroke="#A8680A" stroke-width="3"/>
+<path d="M100 32v-8M78 38l-5-6M122 38l5-6" fill="none" stroke="#FFE27A" stroke-width="3.5" stroke-linecap="round"/>
+<ellipse cx="78" cy="102" rx="13" ry="15" fill="#25173F"/><circle cx="81.5" cy="97" r="3.4" fill="#fff"/><circle cx="75" cy="106" r="1.6" fill="#fff"/>
+<ellipse cx="122" cy="102" rx="13" ry="15" fill="#25173F"/><circle cx="125.5" cy="97" r="3.4" fill="#fff"/><circle cx="119" cy="106" r="1.6" fill="#fff"/>
+<ellipse cx="100" cy="122" rx="15" ry="10.5" fill="url(#ldP)" stroke="#B3445F" stroke-width="2.6"/>
+<ellipse cx="94" cy="121" rx="2.6" ry="3.4" fill="#8E2A45"/><ellipse cx="106" cy="121" rx="2.6" ry="3.4" fill="#8E2A45"/>
+<ellipse cx="95" cy="118" rx="4" ry="2" fill="#fff" opacity=".6"/>
+<path d="M92 135q8 6 16 0" fill="none" stroke="#3E2C66" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="60" cy="118" rx="8" ry="5" fill="#FF8FA8" opacity=".75"/><ellipse cx="140" cy="118" rx="8" ry="5" fill="#FF8FA8" opacity=".75"/>
+</svg>

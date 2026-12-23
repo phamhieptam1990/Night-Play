@@ -9,6 +9,7 @@
     "daiduong",
     "rungxanh",
     "bautroi",
+    "longdat",
     "rubik"
    ],
    "icon": "explore",
@@ -412,6 +413,83 @@
        "href": {
         "vi": "/bau-troi/xuan-thuy/",
         "en": "/en/bau-troi/xuan-thuy/"
+       },
+       "ic": "pin"
+      }
+     ]
+    },
+    {
+     "title": {
+      "vi": "LÒNG ĐẤT",
+      "en": "UNDERGROUND"
+     },
+     "items": [
+      {
+       "id": "ld",
+       "label": {
+        "vi": "Khám Phá Lòng Đất 3D",
+        "en": "Explore the Underground 3D"
+       },
+       "desc": {
+        "vi": "Chui xuống hang sâu và lùi về quá khứ, gặp 40 loài sống dưới đất và hoá thạch.",
+        "en": "Dig down into deep caves and travel back in time, meet 40 animals from soil to fossils."
+       },
+       "href": {
+        "vi": "/long-dat/",
+        "en": "/en/long-dat/"
+       },
+       "ic": "spark",
+       "badge": {
+        "vi": "Mới",
+        "en": "New"
+       },
+       "foot": true
+      },
+      {
+       "id": "ld-sd",
+       "label": {
+        "vi": "Hang Sơn Đoòng",
+        "en": "Sơn Đoòng Cave"
+       },
+       "desc": {
+        "vi": "Hang đơn lớn nhất thế giới theo Guinness (Quảng Bình).",
+        "en": "The largest single cave passage in the world per Guinness (Quảng Bình)."
+       },
+       "href": {
+        "vi": "/long-dat/son-doong/",
+        "en": "/en/long-dat/son-doong/"
+       },
+       "ic": "pin"
+      },
+      {
+       "id": "ld-ct",
+       "label": {
+        "vi": "Cột địa tầng",
+        "en": "Fossil strata column"
+       },
+       "desc": {
+        "vi": "10 loài hoá thạch, từ bọ ba thuỳ tới voi ma mút, kèm triệu năm.",
+        "en": "10 fossil species from trilobites to mammoths, with millions of years."
+       },
+       "href": {
+        "vi": "/long-dat/cot-dia-tang/",
+        "en": "/en/long-dat/cot-dia-tang/"
+       },
+       "ic": "sun"
+      },
+      {
+       "id": "ld-tk",
+       "label": {
+        "vi": "Tổ kiến cắt lá",
+        "en": "Leafcutter ant nest"
+       },
+       "desc": {
+        "vi": "Nhìn cắt ngang tổ: cửa tổ, buồng nấm, buồng rác.",
+        "en": "A cross-section: entrance, fungus and refuse chambers."
+       },
+       "href": {
+        "vi": "/long-dat/to-kien/",
+        "en": "/en/long-dat/to-kien/"
        },
        "ic": "pin"
       }
