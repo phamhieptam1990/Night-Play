@@ -1,5 +1,52 @@
 [
   {
+    "id": "kham-pha-bau-troi",
+    "date": "2026-12-24",
+    "type": "app",
+    "group": "app",
+    "name": {
+      "vi": "Khám Phá Bầu Trời",
+      "en": "Explore the Sky"
+    },
+    "tagline": {
+      "vi": "Bay 3D từ ngọn cỏ lên 11.300 m, gặp 39 loài bay, 23 loài ở Việt Nam, rồi bay như chim.",
+      "en": "Fly in 3D from the grass tips up to 11,300 m, meet 39 flying animals, 23 of them in Vietnam, then fly like a bird."
+    },
+    "body": {
+      "vi": "Kéo thanh độ cao qua năm tầng trời, từ sát mặt đất tới tầng kỷ lục 8.000–12.000 m, và đổi giữa ngày với đêm. Chạm vào con vật để xem kích thước, sải cánh, độ cao, hạng IUCN và nguồn, cùng chín kỷ lục có nguồn (con số nào chưa thống nhất đều ghi rõ, như tốc độ bổ nhào của cắt lớn). Chọn một loài rồi bấm Bay như chim để tự lái. Nhiều loài có mô hình 3D thật ghi công tác giả (nêu rõ khi là mô hình minh hoạ) và tiếng thật từ Wikimedia Commons, Dịch vụ Công viên Quốc gia Mỹ.",
+      "en": "Drag the altitude bar through five layers of sky, from the ground to the record layer at 8,000–12,000 m, and switch between day and night. Tap an animal for its size, wingspan, altitude, IUCN status and sources, plus nine sourced records (any disputed figure is marked, such as the peregrine's diving speed). Pick a species and tap Fly like a bird to steer it yourself. Many animals have real credited 3D models (marked as illustrative when a close relative stands in) and real recordings from Wikimedia Commons and the US National Park Service."
+    },
+    "facts": {
+      "vi": [
+        "39 loài, 23 loài ở Việt Nam, 5 tầng trời",
+        "12 mô hình 3D thật có ghi công (cho 15 loài); tiếng thật từ Wikimedia Commons và NPS",
+        "Chế độ bay như chim; 9 kỷ lục có nguồn và năm",
+        "Lời kể tiếng Việt và tiếng Anh; miễn phí"
+      ],
+      "en": [
+        "39 animals, 23 in Vietnam, 5 layers of sky",
+        "12 real credited 3D models (for 15 species); real recordings from Wikimedia Commons and the NPS",
+        "Fly-like-a-bird mode; 9 sourced records with years",
+        "Narration in Vietnamese and English; free"
+      ]
+    },
+    "image": "/moi/img/kham-pha-bau-troi.webp",
+    "og": "/moi/img/og-kham-pha-bau-troi.png",
+    "cta": {
+      "href": "/bau-troi/",
+      "label": {
+        "vi": "Bay lên",
+        "en": "Fly up"
+      }
+    },
+    "nightPass": false,
+    "page": true,
+    "shot": {
+      "url": "/bau-troi/",
+      "js": "(()=>{try{window.__bt.setNight(false);window.__bt.bar.set(500)}catch(e){}})()"
+    }
+  },
+  {
     "id": "kham-pha-rung-xanh",
     "date": "2026-12-24",
     "type": "app",

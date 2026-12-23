@@ -1,0 +1,346 @@
+{
+ "version": 1,
+ "note": "5 tầng độ cao; nhiệt độ, áp suất, oxy ước tính theo khí quyển chuẩn ISA (NASA Glenn), thời tiết thực tế khác.",
+ "zones": [
+  {
+   "id": "sat-dat",
+   "name": {
+    "vi": "Sát mặt đất",
+    "en": "Near the ground"
+   },
+   "height": {
+    "min": 0,
+    "max": 10
+   },
+   "temperature": {
+    "minC": 15,
+    "maxC": 15
+   },
+   "pressure": {
+    "minKpa": 101.3,
+    "maxKpa": 101.4
+   },
+   "oxygen": {
+    "vi": "Khoảng 21 kPa oxy riêng phần, bằng mức biển",
+    "en": "About 21 kPa oxygen partial pressure, sea-level level"
+   },
+   "desc": {
+    "vi": "Bướm, ong, chuồn chuồn, bói cá bay sát cỏ và mặt nước",
+    "en": "Butterflies, bees, dragonflies and kingfishers skim grass and water"
+   },
+   "estimate": true,
+   "sources": [
+    {
+     "title": "NASA Glenn: Earth Atmosphere Model (khí quyển chuẩn)",
+     "url": "https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html"
+    }
+   ]
+  },
+  {
+   "id": "thap",
+   "name": {
+    "vi": "Tầng thấp",
+    "en": "Low air"
+   },
+   "height": {
+    "min": 10,
+    "max": 200
+   },
+   "temperature": {
+    "minC": 13.7,
+    "maxC": 15
+   },
+   "pressure": {
+    "minKpa": 99,
+    "maxKpa": 101.3
+   },
+   "oxygen": {
+    "vi": "Khoảng 21 kPa oxy riêng phần, gần như bằng mức biển",
+    "en": "About 20.7-21 kPa oxygen partial pressure, close to sea level"
+   },
+   "desc": {
+    "vi": "Én, chim sẻ, yến và dơi lúc chạng vạng bay quanh cây và nhà cao tầng",
+    "en": "Swallows, sparrows, swifts and bats at dusk fly around trees and tall buildings"
+   },
+   "estimate": true,
+   "sources": [
+    {
+     "title": "NASA Glenn: Earth Atmosphere Model (khí quyển chuẩn)",
+     "url": "https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html"
+    }
+   ]
+  },
+  {
+   "id": "trung",
+   "name": {
+    "vi": "Tầng giữa",
+    "en": "Mid air (soaring)"
+   },
+   "height": {
+    "min": 200,
+    "max": 2000
+   },
+   "temperature": {
+    "minC": 2.1,
+    "maxC": 13.7
+   },
+   "pressure": {
+    "minKpa": 79.6,
+    "maxKpa": 99
+   },
+   "oxygen": {
+    "vi": "Giảm còn khoảng 16,7 kPa ở 2.000 m",
+    "en": "Falls to about 16.7 kPa at 2,000 m"
+   },
+   "desc": {
+    "vi": "Đại bàng, diều hâu, kền kền lượn theo luồng khí nóng; đàn sếu và chim di cư bay hàng loạt",
+    "en": "Eagles, kites and vultures soar on thermals; cranes and migrants fly in flocks"
+   },
+   "estimate": true,
+   "sources": [
+    {
+     "title": "NASA Glenn: Earth Atmosphere Model (khí quyển chuẩn)",
+     "url": "https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html"
+    }
+   ]
+  },
+  {
+   "id": "cao",
+   "name": {
+    "vi": "Tầng cao",
+    "en": "High air"
+   },
+   "height": {
+    "min": 2000,
+    "max": 8000
+   },
+   "temperature": {
+    "minC": -36.9,
+    "maxC": 2.1
+   },
+   "pressure": {
+    "minKpa": 35.7,
+    "maxKpa": 79.6
+   },
+   "oxygen": {
+    "vi": "Từ khoảng 16,7 đến 7,5 kPa: chỉ khoảng một phần ba so với mặt biển ở 8.000 m",
+    "en": "From about 16.7 to 7.5 kPa: roughly a third of the sea-level value at 8,000 m"
+   },
+   "desc": {
+    "vi": "Ngỗng đầu sọc và sếu băng qua Himalaya, lạnh dưới 0 độ C",
+    "en": "Bar-headed geese and cranes cross the Himalaya, below freezing"
+   },
+   "estimate": true,
+   "sources": [
+    {
+     "title": "NASA Glenn: Earth Atmosphere Model (khí quyển chuẩn)",
+     "url": "https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html"
+    }
+   ]
+  },
+  {
+   "id": "ky-luc",
+   "name": {
+    "vi": "Tầng kỷ lục",
+    "en": "Record height"
+   },
+   "height": {
+    "min": 8000,
+    "max": 12000
+   },
+   "temperature": {
+    "minC": -56.5,
+    "maxC": -36.9
+   },
+   "pressure": {
+    "minKpa": 19.4,
+    "maxKpa": 35.7
+   },
+   "oxygen": {
+    "vi": "Khoảng 7,5 đến 4,1 kPa: người cần bình oxy",
+    "en": "About 7.5 to 4.1 kPa: humans need bottled oxygen"
+   },
+   "desc": {
+    "vi": "Nơi kền kền Rüppell, thiên nga hú và quạ núi từng được ghi nhận ở đỉnh Everest hoặc cao hơn",
+    "en": "Where Rüppell's vulture, whooper swans and alpine choughs have been recorded, near or above Everest's summit"
+   },
+   "estimate": true,
+   "sources": [
+    {
+     "title": "NASA Glenn: Earth Atmosphere Model (khí quyển chuẩn)",
+     "url": "https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html"
+    }
+   ]
+  }
+ ],
+ "encounters": [
+  {
+   "id": "tram-chim",
+   "name": {
+    "vi": "Vườn quốc gia Tràm Chim",
+    "en": "Tràm Chim National Park"
+   },
+   "type": "vn",
+   "desc": {
+    "vi": "Đầm lầy Đồng Tháp, nơi từng đón đàn sếu đầu đỏ mùa khô.",
+    "en": "A Đồng Tháp wetland that once hosted flocks of sarus cranes in the dry season."
+   },
+   "species": [
+    "sau-dau-do",
+    "co-trang"
+   ],
+   "sources": [
+    {
+     "title": "Ramsar Sites Information Service: Tram Chim National Park",
+     "url": "https://rsis.ramsar.org/ris/2000"
+    },
+    {
+     "title": "VietnamPlus: Only 11 sarus cranes spotted at Tram Chim National Park",
+     "url": "https://en.vietnamplus.vn/only-11-sarus-cranes-spotted-at-tram-chim-national-park-post135120.vnp"
+    }
+   ]
+  },
+  {
+   "id": "xuan-thuy",
+   "name": {
+    "vi": "Vườn quốc gia Xuân Thủy",
+    "en": "Xuân Thủy National Park"
+   },
+   "type": "vn",
+   "desc": {
+    "vi": "Bãi triều cửa sông Hồng, trạm dừng của chim di cư Đông Á, nơi có cò thìa mặt đen, rẽ mỏ thìa.",
+    "en": "Tidal flats at the Red River mouth, a stopover for East Asian migrants, with black-faced spoonbills and spoon-billed sandpipers."
+   },
+   "species": [
+    "co-thia-mat-den",
+    "re-mo-thia",
+    "choat-lon-mo-vang",
+    "choat-moi-thang-duoi-van"
+   ],
+   "sources": [
+    {
+     "title": "BirdLife DataZone: Xuan Thuy IBA, Vietnam",
+     "url": "https://datazone.birdlife.org/site/factsheet/xuan-thuy-iba-vietnam/details"
+    },
+    {
+     "title": "VnExpress: Endangered royal spoonbills arrive in northern province on annual migration",
+     "url": "https://e.vnexpress.net/photo/places/endangered-royal-spoonbills-arrive-in-northern-province-on-annual-migration-4107511.html"
+    }
+   ]
+  },
+  {
+   "id": "himalaya",
+   "name": {
+    "vi": "Dãy Himalaya",
+    "en": "The Himalaya"
+   },
+   "type": "world",
+   "desc": {
+    "vi": "Đàn ngỗng đầu sọc và sếu cô dâu băng qua các đèo núi cao khi di cư.",
+    "en": "Bar-headed geese and demoiselle cranes cross high passes on migration."
+   },
+   "species": [
+    "ngong-dau-soc",
+    "seu-co-dau",
+    "ken-ken-himalaya",
+    "ken-ken-rau",
+    "choc-nui-alpine"
+   ],
+   "sources": [
+    {
+     "title": "Hawkes và cs. 2011, PNAS",
+     "url": "https://doi.org/10.1073/pnas.1017295108"
+    },
+    {
+     "title": "Matsuda: Cranes that cross the Himalaya (Himalayan Journal 55)",
+     "url": "https://www.himalayanclub.org/hj/55/1/cranes-that-cross-the-himalaya/"
+    }
+   ]
+  },
+  {
+   "id": "duong-bay-a-uc",
+   "name": {
+    "vi": "Đường bay Đông Á - Úc châu",
+    "en": "East Asian-Australasian Flyway"
+   },
+   "type": "world",
+   "desc": {
+    "vi": "Chuỗi bãi triều từ Bắc Cực qua Đông Á tới Úc châu; chim choắt bay chặng dài, một chặng không nghỉ kỷ lục khoảng 13.560 km.",
+    "en": "A chain of tidal flats from the Arctic through East Asia to Australasia; godwits make huge flights, a non-stop record of about 13,560 km."
+   },
+   "species": [
+    "choat-moi-thang-duoi-van",
+    "re-mo-thia",
+    "nhan-bien-bac-cuc"
+   ],
+   "sources": [
+    {
+     "title": "Guinness World Records: Longest non-stop migration by a bird",
+     "url": "https://www.guinnessworldrecords.com/world-records/86385-longest-non-stop%20-migration%20-by-a-bird"
+    },
+    {
+     "title": "BirdLife DataZone: Xuan Thuy IBA, Vietnam",
+     "url": "https://datazone.birdlife.org/site/factsheet/xuan-thuy-iba-vietnam/details"
+    }
+   ]
+  },
+  {
+   "id": "hang-doi",
+   "name": {
+    "vi": "Hang dơi lúc hoàng hôn",
+    "en": "A bat cave at dusk"
+   },
+   "type": "sunset",
+   "desc": {
+    "vi": "Đàn dơi và yến rời hang khi trời tối, bay thành dòng dài.",
+    "en": "Bats and swiftlets leave the cave at dusk in long streams."
+   },
+   "species": [
+    "doi-duoi-tu-do",
+    "doi-la-mui-lon",
+    "doi-qua-leschenault",
+    "doi-ngua-lyle",
+    "yen-hang"
+   ],
+   "sources": [
+    {
+     "title": "McCracken và cs. 2016, Royal Society Open Science",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5180116"
+    },
+    {
+     "title": "GBIF: Hipposideros armiger",
+     "url": "https://www.gbif.org/species/5218572"
+    }
+   ]
+  },
+  {
+   "id": "dong-co-buom",
+   "name": {
+    "vi": "Đồng cỏ có bướm",
+    "en": "A butterfly meadow"
+   },
+   "type": "ground",
+   "desc": {
+    "vi": "Bướm, ong, chuồn chuồn bay sát cỏ hoa giữa ngày nắng.",
+    "en": "Butterflies, bees and dragonflies skim flowery grass on a sunny day."
+   },
+   "species": [
+    "buom-vua",
+    "buom-phuong-polytes",
+    "buom-phuong-agamemnon",
+    "ong-mat-chau-a",
+    "chuon-chuon-ngo"
+   ],
+   "sources": [
+    {
+     "title": "Monarch Watch",
+     "url": "https://monarchwatch.org/"
+    },
+    {
+     "title": "GBIF: Papilio polytes",
+     "url": "https://www.gbif.org/species/1938088"
+    }
+   ]
+  }
+ ]
+}

@@ -35,3 +35,7 @@ Chưa tách: vt-share-* (máy ảnh/chia sẻ), tt-walk/joystick (cần cho X3 k
 - `depthRange()` đọc thêm `height` (độ cao, m) nên thẻ/danh sách loài không cần gán lại `depth`.
 - `kp-motion`: `climb` dùng bộ đổ bóng `walk4`, `glide` dùng `fly` (`motionKind()`).
 - `kp-camera`: `setHeight(y)` đổi độ cao máy quay leo/lặn; `makeEase(rate)` làm mượt độ cao (dt ≤ 50 ms, `snap()` bỏ qua chuyển mượt để kiểm bằng máy).
+
+## Cho thế giới trên không (Bầu Trời, 2026-12-24)
+- Icon `bird` trong `kp-dom.js`. Còn lại không đổi engine: dùng `kp-motion` (`makeMotionMaterial`, `makeInstanced`), `kp-gltf` (`staticGeometry` cho đàn), `kp-behavior.basis`, `kp-camera.makeEase`; quỹ đạo bay, mây, mặt đất, chế độ bay nằm ở `landing/bau-troi/js/`.
+- Thang độ cao phi tuyến: 5 tầng chiếm 20% thanh mỗi tầng; độ lệch độ cao → toạ độ y của cảnh bằng `comp(d) = 7·ln(1 + |d|/12)` (bt-zones.js).

@@ -8,6 +8,7 @@
     "titanic",
     "daiduong",
     "rungxanh",
+    "bautroi",
     "rubik"
    ],
    "icon": "explore",
@@ -334,6 +335,83 @@
        "href": {
         "vi": "/rung-xanh/sao-la/",
         "en": "/en/rung-xanh/sao-la/"
+       },
+       "ic": "pin"
+      }
+     ]
+    },
+    {
+     "title": {
+      "vi": "BẦU TRỜI",
+      "en": "SKY"
+     },
+     "items": [
+      {
+       "id": "bt",
+       "label": {
+        "vi": "Khám Phá Bầu Trời 3D",
+        "en": "Explore the Sky 3D"
+       },
+       "desc": {
+        "vi": "Bay từ ngọn cỏ lên 11.300 m, gặp 39 loài bay theo từng tầng trời và bay như chim.",
+        "en": "Fly from the grass tips to 11,300 m, meet 39 flying animals layer by layer and fly like a bird."
+       },
+       "href": {
+        "vi": "/bau-troi/",
+        "en": "/en/bau-troi/"
+       },
+       "ic": "spark",
+       "badge": {
+        "vi": "Mới",
+        "en": "New"
+       },
+       "foot": true
+      },
+      {
+       "id": "bt-ky",
+       "label": {
+        "vi": "Tầng kỷ lục",
+        "en": "Record layer"
+       },
+       "desc": {
+        "vi": "Kền kền Rüppell từng va máy bay ở 11.300 m (1973).",
+        "en": "A Rüppell's vulture struck an aircraft at 11,300 m in 1973."
+       },
+       "href": {
+        "vi": "/bau-troi/ky-luc/",
+        "en": "/en/bau-troi/ky-luc/"
+       },
+       "ic": "sun"
+      },
+      {
+       "id": "bt-cat",
+       "label": {
+        "vi": "Cắt lớn",
+        "en": "Peregrine falcon"
+       },
+       "desc": {
+        "vi": "Bổ nhào nhanh nhất thế giới, kỷ lục kèm ghi chú chưa thống nhất.",
+        "en": "The fastest diver on Earth, with a disputed record noted."
+       },
+       "href": {
+        "vi": "/bau-troi/cat-lon/",
+        "en": "/en/bau-troi/cat-lon/"
+       },
+       "ic": "pin"
+      },
+      {
+       "id": "bt-xt",
+       "label": {
+        "vi": "Vườn quốc gia Xuân Thủy",
+        "en": "Xuan Thuy National Park"
+       },
+       "desc": {
+        "vi": "Bãi triều cửa sông Hồng, trạm dừng của chim di cư Đông Á.",
+        "en": "Red River mouth tidal flats, a stopover for East Asian migrants."
+       },
+       "href": {
+        "vi": "/bau-troi/xuan-thuy/",
+        "en": "/en/bau-troi/xuan-thuy/"
        },
        "ic": "pin"
       }

@@ -1,0 +1,24 @@
+/* Phần riêng Bầu Trời trong thẻ loài: so sánh với người, giờ hoạt động, nút tiếng thật, mô hình minh hoạ, ghi công; thẻ tầng; debug. */
+.bt-cmp-row { display: grid; grid-template-columns: minmax(4.5rem, 30%) 1fr auto; align-items: center; gap: 8px; margin: 6px 0; font-size: .882rem; line-height: 1.3; }
+.bt-cmp-l { overflow-wrap: anywhere; color: var(--label); }
+.bt-cmp-bar { display: block; height: 12px; border-radius: 6px; background: var(--fill); overflow: hidden; }
+.bt-cmp-bar i { display: block; height: 100%; border-radius: 6px; }
+.bt-person { background: var(--label-2); } .bt-sp { background: var(--tint-fill); }
+.bt-cmp-v { color: var(--label-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bt-snd-wrap { margin: 14px 0 0; }
+.bt-snd { width: 100%; gap: 8px; } .bt-snd .kp-ic { display: inline-flex; width: 18px; height: 18px; flex: none; } .bt-snd .kp-ic svg { width: 100%; height: 100%; }
+.bt-snd-note, .bt-model-note { margin: 6px 0 0; font-size: .765rem; line-height: 1.4; color: var(--label-2); }
+.bt-model-line { margin: 10px 0 0; padding: 8px 12px; border-radius: 12px; background: var(--fill); font-size: .882rem; line-height: 1.4; color: var(--label); }
+.bt-act { margin: 8px 0 0; font-size: .882rem; line-height: 1.4; color: var(--label-2); }
+.bt-layer-text { margin: 0 0 10px; font-size: 1rem; line-height: 1.5; color: var(--label); }
+.bt-debug { position: fixed; left: 8px; top: 8px; z-index: 90; padding: 4px 8px; border-radius: 8px; background: rgba(0, 0, 0, .75); color: #7dffb0; font: 12px/1.4 ui-monospace, monospace;
+  pointer-events: none; white-space: pre; }
+/* Lời kể: nút Nghe lời kể ở thẻ tầng, thẻ khu, thẻ loài */
+.bt-narr { width: 100%; gap: 8px; margin: 0 0 14px; } .bt-narr .kp-ic { display: inline-flex; width: 18px; height: 18px; flex: none; } .bt-narr .kp-ic svg { width: 100%; height: 100%; }
+/* Thẻ loài Bầu Trời: kỷ lục, di cư, tốc độ */
+.bt-rec { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--fill); font-size: .882rem; line-height: 1.45; color: var(--label); }
+.bt-rec b { display: block; font-size: .9rem; } .bt-rec small { display: block; margin-top: 4px; color: var(--label-2); font-size: .765rem; }
+.bt-rec .bt-dis { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 10px; background: var(--material); border: .5px solid var(--separator); font-size: .765rem; }
+/* Lời kể: nút Nghe lời kể ở thẻ tầng, thẻ khu, thẻ loài */
+.bt-narr { width: 100%; gap: 8px; margin: 0 0 14px; } .bt-narr[hidden] { display: none; }
+.bt-narr .kp-ic { display: inline-flex; width: 18px; height: 18px; flex: none; } .bt-narr .kp-ic svg { width: 100%; height: 100%; }
