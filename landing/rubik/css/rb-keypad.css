@@ -11,6 +11,7 @@ body.rb-kp-on #rb-tabbar, body.rb-kp-on #rb-controls, body.rb-kp-on .rb-peel { d
 .rb-kp[hidden] { display: none; }
 .rb-kp[data-size="S"] { --kh: 48px; }
 .rb-kp[data-size="L"] { --kh: 68px; }
+@media (max-height: 600px) { .rb-kp { --kh: 50px; } .rb-kp[data-size="S"] { --kh: 46px; } .rb-kp[data-size="L"] { --kh: 54px; } }   /* màn thấp (375x553): thu hàng phím để khối còn to */
 .rb-kp-grid { display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(3, var(--kh)); gap: 4px; }
 .rb-k, .rb-ko {
   position: relative; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 14px; background: var(--fill); color: var(--label); font: inherit; cursor: pointer;

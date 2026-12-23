@@ -25,6 +25,7 @@ html[data-tt-fs="3"] .tt-ui, html[data-tt-fs="4"] .tt-ui { --pwid: min(48vw, cla
   .tt-ui[data-panel="1"] :is(.tt-tod, .tt-ar-btn) { right: calc(var(--pw) + 12px); }
   .tt-ui[data-sheet="1"] .tt-tod { visibility: visible; }
   .tt-ui[data-panel="1"] :is(.tt-ct-card, .tt-toast) { left: calc((100% - var(--pw)) / 2); }
+  .tt-ui[data-panel="1"] .tt-ob { right: calc(12px + var(--pw)); }
   .tt-ui[data-sheet="1"] .tt-ct-card { top: calc(max(14px, env(safe-area-inset-top)) + 64px); }
   /* Đêm định mệnh: đồng hồ + mốc hiện tại ghim trên đầu bảng; chip nổi ẩn khi bảng mở; thu gọn bảng = dải mảnh góc trên-phải */
   .tt-nsheet .tt-sheet-body { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 12px; }

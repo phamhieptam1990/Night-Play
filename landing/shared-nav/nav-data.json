@@ -185,8 +185,8 @@
     },
     {
      "title": {
-      "vi": "RUBIK",
-      "en": "RUBIK"
+      "vi": "RUBIK · TÌM HIỂU",
+      "en": "RUBIK · LEARN"
      },
      "items": [
       {
@@ -241,6 +241,27 @@
         "en": "/en/rubik/ky-hieu-rubik/"
        },
        "ic": "award"
+      },
+      {
+       "id": "learnhub",
+       "label": {
+        "vi": "Tìm hiểu · Bài viết và hướng dẫn",
+        "en": "Learn · Guides and articles"
+       },
+       "desc": {
+        "vi": "Bài viết, trang thiên thể, Titanic, Rubik và hướng dẫn cho phụ huynh.",
+        "en": "Articles, space bodies, Titanic, Rubik and parent guides."
+       },
+       "href": {
+        "vi": "/bai-viet/",
+        "en": "/en/learn/"
+       },
+       "badge": {
+        "vi": "Mới",
+        "en": "New"
+       },
+       "foot": true,
+       "ic": "book"
       }
      ]
     }
@@ -266,16 +287,16 @@
    },
    "strip": {
     "text": {
-     "vi": "Chạy ngay trên trình duyệt, không cần cài đặt hay tài khoản.",
-     "en": "Runs in your browser, no install or account needed."
+     "vi": "Muốn đọc kỹ hơn? Bài viết và hướng dẫn cho mọi sản phẩm nằm ở mục Tìm hiểu.",
+     "en": "Want to read more? Articles and guides for every product are in Learn."
     },
     "cta": {
-     "vi": "Vào Khám Phá Vũ Trụ",
-     "en": "Open Explore Space"
+     "vi": "Vào Tìm hiểu",
+     "en": "Open Learn"
     },
     "href": {
-     "vi": "/vu-tru/",
-     "en": "/en/vu-tru/"
+     "vi": "/bai-viet/",
+     "en": "/en/learn/"
     }
    }
   },
@@ -404,7 +425,7 @@
     }
    ],
    "feature": {
-    "img": "/lp/img/worlds/hocvui.webp",
+    "img": "/lp/img/tiles/hocvui.webp",
     "eyebrow": {
      "vi": "HỌC VUI",
      "en": "FUN LEARNING"
@@ -455,7 +476,7 @@
    "columns": [
     {
      "title": {
-      "vi": "TIẾNG",
+      "vi": "NGÔN NGỮ",
       "en": "LANGUAGES"
      },
      "items": [
@@ -694,7 +715,7 @@
     }
    ],
    "feature": {
-    "img": "/lp/img/worlds/ngoaingu.webp",
+    "img": "/lp/img/tiles/ngoaingu.webp",
     "eyebrow": {
      "vi": "AI · ANH · NHẬT · HÀN",
      "en": "AI · EN · JA · KO"
@@ -855,7 +876,7 @@
     }
    ],
    "feature": {
-    "img": "/lp/img/worlds/game.webp",
+    "img": "/lp/img/tiles/game.webp",
     "eyebrow": {
      "vi": "MIỄN PHÍ · KHÔNG QUẢNG CÁO",
      "en": "FREE · NO ADS"

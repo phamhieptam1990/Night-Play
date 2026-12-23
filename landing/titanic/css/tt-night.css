@@ -11,7 +11,7 @@ html.tt-night-on .tt-ui:not(.tt-walking) .tt-ctx { display: none; }
 .tt-nb .tt-ic svg { width: 22px; height: 22px; }
 .tt-nchip .tt-nb .tt-ic svg { width: 18px; height: 18px; }
 .tt-ntm { flex: none; padding: 0 4px; font-size: .88rem; font-weight: 700; line-height: 1; letter-spacing: .01em; }
-.tt-nsp { flex: none; min-width: 44px; height: 44px; margin: -4px 0; padding: 0 4px; border: 0; background: transparent; color: var(--tint-ink); font-size: .82rem; font-weight: 700; cursor: pointer; }
+.tt-nsp { flex: none; min-width: 44px; height: 44px; margin: -4px 0; padding: 0 4px; border: 0; background: transparent; color: var(--label); font-size: .82rem; font-weight: 700; cursor: pointer; }
 .tt-nopen { flex: 1 1 0; min-width: 0; height: 44px; margin: -4px 0 -4px 2px; padding: 0 10px 0 6px; border: 0; background: transparent; color: var(--label); display: flex; align-items: center; gap: 6px; text-align: left; cursor: pointer; }
 .tt-nttl { min-width: 0; flex: 1; font-size: .8rem; font-weight: 500; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tt-ndot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--tint-fill); }
@@ -76,3 +76,18 @@ html.tt-night-on .tt-ui:not(.tt-walking) .tt-ctx { display: none; }
 html[data-tt-motion="reduce"] .tt-nwater { transition: none; }
 .tt-ncarp-l { margin: 6px 0 0; padding-left: 18px; }
 .tt-ncarp-l li { margin: 0 0 4px; }
+/* bản đồ xuồng cứu sinh (W6) */
+.tt-bm-b { fill: transparent; stroke: var(--label-2); stroke-width: 1.5; }
+.tt-bm-b[data-s="low"] { fill: var(--tint-bg); stroke: var(--tint-ink); stroke-width: 2.4; }
+.tt-bm-b[data-s="away"] { fill: var(--tint-fill); stroke: var(--tint-ink); }
+.tt-bm-b[data-s="rescued"] { fill: var(--label-2); stroke: var(--label); }
+.tt-bm-t { fill: var(--label); font: 700 14px var(--font); pointer-events: none; }
+.tt-bm-b[data-s="away"] + .tt-bm-t { fill: var(--on-tint); }
+.tt-bm-n { fill: var(--label); font: 600 13px var(--font); }
+.tt-bm-l { margin: 8px 0 0; padding-left: 18px; }
+.tt-bm-l li { margin: 0 0 3px; }
+/* thẻ thông tin RMS Carpathia khi chạm vào tàu (W6) */
+.tt-ccard { position: absolute; z-index: 9; left: 12px; right: 12px; top: calc(max(14px, env(safe-area-inset-top)) + 54px); max-height: 46%; overflow: auto; padding: 12px 16px; border-radius: 16px; color: var(--label); }
+.tt-ccard-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 1.05rem; }
+.tt-ccard .tt-nb { font-size: 1.4rem; background: var(--fill); }
+@media (min-width: 700px) { .tt-ccard { left: auto; right: 16px; width: 380px; } }

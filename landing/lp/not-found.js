@@ -2,7 +2,7 @@
 (function () {
   var n = 8, el = document.getElementById("nfN"), t = setInterval(function () {
     n--; if (el) el.textContent = n;
-    if (n <= 0) { clearInterval(t); location.replace("/"); }
+    if (n <= 0) { clearInterval(t); location.replace(/^\/en(\/|$)/.test(location.pathname) ? "/en/" : "/"); }
   }, 1000);
   addEventListener("pointerdown", function () { clearInterval(t); });
 })();

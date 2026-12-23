@@ -1,12 +1,12 @@
 /* rb-course.js - khoá học 4 cấp trong tab Học: màn tổng (4 thẻ cấp có vòng tiến độ, khoá/mở) và danh sách bài của từng cấp 2-4.
- * Cơ bản = 8 bài trong rb-lessons.js (tiến độ 'rb-lessons-v1'); cấp 2-4 đọc js/data/course.json (build-course.js), tiến độ ở rb-course-store.js.
+ * Cơ bản = 11 bài (+1 tuỳ chọn) trong rb-lessons.js (tiến độ 'rb-lessons-v1'); cấp 2-4 đọc js/data/course.json (build-course.js), tiến độ ở rb-course-store.js.
  * Cấp sau mở khi xong >= 70% cấp trước hoặc bấm "Tôi đã biết - mở khoá". API: createCourse(deps) -> { ready, hub(card, group, ctx), level(card, group, id, ctx), unit(id), levels() }.
  * ctx.basic = { done, total } của cấp 1; ctx.onLevel(id) vào cấp; ctx.onBack() về màn tổng; ctx.sub(text) đặt dòng phụ ở đầu trang. Chạy bài = rb-course-run.js. */
 import { store } from './rb-course-store.js';
 import { ringSvg, chevSvg } from './rb-course-ui.js';
 import { tr, pick } from './rb-lesson-run.js';
 
-const LV1 = { id: 'basic', icon: 'cube', name: ['Cơ bản', 'Basics'], short: ['8 bài từ số 0 đến tự giải được khối', '8 lessons from zero to solving the cube'] };
+const LV1 = { id: 'basic', icon: 'cube', name: ['Cơ bản', 'Basics'], short: ['11 bài từ số 0 đến tự giải được khối', '11 lessons from zero to solving the cube'] };
 const esc = (s) => String(s).replace(/</g, '&lt;');
 
 export function createCourse({ run }) {

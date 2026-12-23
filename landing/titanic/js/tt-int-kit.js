@@ -249,17 +249,19 @@ export function make(THREE, ctx, ox, fy, oz = 0) {
         [new THREE.SphereGeometry(0.105, 8, 6), 0, 1.72, 0],
         [new THREE.CylinderGeometry(0.27, 0.27, 0.03, 12), 0, 1.84, 0]
       ]);
+      const pg = new THREE.Group();                                                   // nhóm riêng: bóng người không chặn lối đi
+      g.add(pg);
       K.inst(
         man,
         mats.person,
-        list.filter((p) => p[4] !== 'f'),
-        g
+        list.filter((p) => p[4] !== 'f').map(([x, y, z, ry]) => [x, y, z, ry, 1]),
+        pg
       );
       K.inst(
         wom,
         mats.person,
-        list.filter((p) => p[4] === 'f'),
-        g
+        list.filter((p) => p[4] === 'f').map(([x, y, z, ry]) => [x, y, z, ry, 1]),
+        pg
       );
     },
     // áp trạng thái theo Ngày/Hoàng hôn/Đêm (engine có thể gọi group.userData.setTod)

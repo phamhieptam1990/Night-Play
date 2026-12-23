@@ -26,10 +26,11 @@
 }
 .tall .rbt-panel { height: calc(100% - var(--safe-t) - 24px); }
 .rbt-panel.drag { transition: none; animation: none; }
-.rbt-grab { position: absolute; top: 0; left: 50%; width: 88px; height: 44px; margin-left: -44px; padding: 8px 0 0; border: 0; background: none; display: grid; place-items: start center;
+.rbt-grab { position: absolute; top: 0; left: 50%; width: 88px; height: 26px; margin-left: -44px; padding: 8px 0 0; border: 0; background: none; display: grid; place-items: start center;
   cursor: grab; z-index: 1; }
 .rbt-grab i { width: 38px; height: 5px; border-radius: 3px; background: var(--label-3); }
-.rbt-grab:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: -2px; border-radius: 12px; }
+.rbt-grab:focus { outline: none; }
+.rbt-grab:focus-visible i { outline: 2px solid var(--tint-ink); outline-offset: 4px; }
 .rbt-sh-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 26px var(--gutter) 4px; }
 .rbt-sh-head h3 { margin: 0; font-size: 1.3rem; font-weight: 700; letter-spacing: -.01em; }
 .rbt-sh-head small { font-size: .85rem; font-weight: 500; color: var(--label-2); margin-left: 4px; }

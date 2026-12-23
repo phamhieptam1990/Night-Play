@@ -2,9 +2,9 @@
 "use strict";
 const { SITE, page, org, site, crumbs } = require("./layout");
 const T = {
-  vi: { path: "/gop-y/", title: "Góp ý · Play Hub", desc: "Ý tưởng, lỗi gặp phải hay lời khen — tụi mình đọc từng tin nhắn.", home: ["/", "Trang chủ"], kick: "Góp ý", h1: "<em>Góp ý</em> cho Play Hub",
+  vi: { path: "/gop-y/", title: "Góp ý · Night Play", desc: "Ý tưởng, lỗi gặp phải hay lời khen — tụi mình đọc từng tin nhắn.", home: ["/", "Trang chủ"], kick: "Góp ý", h1: "<em>Góp ý</em> cho Night Play",
     sub: "Ý tưởng, lỗi gặp phải hay lời khen — tụi mình đọc từng tin nhắn.", foot: "Không quảng cáo, không theo dõi cá nhân. Bạn có thể góp ý ẩn danh.", alt: [["vi", "/gop-y/"], ["en", "/en/feedback/"], ["x-default", "/gop-y/"]] },
-  en: { path: "/en/feedback/", title: "Feedback · Play Hub", desc: "Ideas, bugs or kind words — we read every message.", home: ["/en/", "Home"], kick: "Feedback", h1: "<em>Feedback</em> for Play Hub",
+  en: { path: "/en/feedback/", title: "Feedback · Night Play", desc: "Ideas, bugs or kind words — we read every message.", home: ["/en/", "Home"], kick: "Feedback", h1: "<em>Feedback</em> for Night Play",
     sub: "Ideas, bugs or kind words — we read every message.", foot: "No ads, no personal tracking. You can send feedback anonymously.", alt: [["vi", "/gop-y/"], ["en", "/en/feedback/"], ["x-default", "/gop-y/"]] },
 };
 function build(lang) {

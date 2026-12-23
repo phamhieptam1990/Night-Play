@@ -74,3 +74,28 @@ html[data-ng-fs="3"] .cards, html[data-ng-fs="4"] .cards { grid-template-columns
 .cards .world.big { grid-column: auto; }
 @media (min-width: 1000px) { .cards.c3 .world.big { grid-column: span 2; min-height: 300px; } .cards .world.big p { -webkit-line-clamp: 3; } }
 @media (min-width: 640px) and (max-width: 999px) { .cards .world.big { grid-column: 1 / -1; } }
+.prow .hook { margin-top: 10px; font-size: 1.125rem; font-weight: 600; color: var(--h-ink); }
+/* chip chủ đề + nhóm bài ở /bai-viet/ */
+.topics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.topics a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 22px; font-weight: 700; border: 1px solid var(--h-line); }
+.topics a span { font-size: .75rem; color: var(--h-mut); }
+.ph .topics a { color: #f2f3fb; border-color: rgba(255, 255, 255, .3); } .ph .topics a span { color: rgba(240, 242, 255, .75); }
+.grp { padding-top: 28px; scroll-margin-top: calc(var(--np-top, 0px) + 12px); } .grp h2 { font-size: clamp(1.4rem, 3.4vw, 1.9rem); }
+.grp .cards { margin-top: 16px; }
+.hub-q { display: block; max-width: 520px; margin-top: 18px; }
+.hub-q input { width: 100%; min-height: 48px; padding: 0 18px; border-radius: 24px; border: 1px solid var(--h-line); background: var(--h-card); color: var(--h-ink); font: 600 1rem/1.2 var(--font); }
+.hub-q input::placeholder { color: var(--h-mut); }
+.ph .hub-q input { background: rgba(255, 255, 255, .12); color: #fff; border-color: rgba(255, 255, 255, .3); } .ph .hub-q input::placeholder { color: rgba(240, 242, 255, .75); }
+.grp-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.grp-more { font-weight: 700; color: var(--h-hl); white-space: nowrap; }
+.hub-none { margin-top: 24px; color: var(--h-mut); }
+.grp[hidden], .world[hidden] { display: none !important; }
+/* Hub Tìm hiểu: ảnh nằm trên (8:5), chữ ở dưới trên nền đặc; ảnh luôn thấy rõ, không bị lớp phủ tối che */
+@media (min-width: 640px) {
+  .idx-pg .cards .world { justify-content: flex-start; gap: 0; padding: 0; min-height: 0; }
+  .idx-pg .cards .world::after { display: none; }
+  .idx-pg .cards .world img { position: static; z-index: auto; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; object-position: 50% 40%; background: #11142a; }
+  .idx-pg .cards .world .tag { position: absolute; top: 12px; left: 12px; margin: 0; }
+  .idx-pg .cards .world h3 { margin: 14px 16px 0; }
+  .idx-pg .cards .world p { margin: 6px 16px 16px; }
+}

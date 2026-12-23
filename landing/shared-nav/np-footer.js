@@ -20,3 +20,5 @@
   });
   new MutationObserver(paint).observe(R, { attributes: true, attributeFilter: ["data-theme"] }); paint();
 })();
+
+;(function () { if (/^\/(en\/)?(vu-tru|titanic|rubik)\//.test(location.pathname) && !window.__trArea) { window.__trArea = 1; var s = document.createElement("script"); s.src = "/shared/track-area.js"; document.head.appendChild(s); } })();   // đếm lượt trang hướng dẫn SEO (ẩn danh)

@@ -5,6 +5,8 @@
 import { createMascot, say, cheer, setMood } from './rb-mascot.js';
 import { describe } from './rb-tape.js';
 import { createLessonTools } from './rb-lesson-tools.js';
+import { createFaceLabels } from './rb-face-labels.js';
+import { figure } from './rb-lesson-fig.js';
 
 const I = {
   undo: '<path d="M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 010 11H11"/>', reset: '<path d="M20 12a8 8 0 11-2.5-5.8M20 4v5h-5"/>',
@@ -35,9 +37,11 @@ export function createRun({ anim, player, tape, scene, input, hl, sheet }) {
   win.innerHTML = '<svg viewBox="0 0 24 24" class="rb-win-star"><path d="' + STAR + '"/></svg>' + [0, 1, 2, 3, 4, 5].map((i) => '<svg viewBox="0 0 24 24" class="rb-win-s s' + i
     + '"><path d="' + STAR + '"/></svg>').join('');
   document.body.append(ctl, xbtn, win);
+  const flabels = createFaceLabels(scene);   // nhãn U D L R F B nổi trên khối (bài có labels:true)
   const tools = createLessonTools({ ctl, sheet });   // Bàn phím + con mắt (rb-lesson-tools.js); chung nút tròn với tab Chơi
   const bUndo = ctl.querySelector('#rb-l-undo'), bReset = ctl.querySelector('#rb-l-reset'), bHint = ctl.querySelector('#rb-l-hint');
 
+  let stepMv = [], stepSt = [], stepIdx = 0;   // bài có steps: nước phải bấm lần lượt + trạng thái sau mỗi nước (báo từng bước)
   let L = null, opts = {}, savedDim = 3, mode = null, startSt = S.SOLVED, goal = null, hist = [], won = false, saved = null, hintStage = 0, token = 0;
   const speakTo = (txt) => say(bubble, txt);
   async function idle() { for (let i = 0; i < 80 && anim.isBusy(); i++) await wait(30); }
@@ -46,14 +50,30 @@ export function createRun({ anim, player, tape, scene, input, hl, sheet }) {
 
   function fillBody() {
     const c = sheet.body, alg = L.alg ? N.parse(L.alg) : [];
-    c.innerHTML = '<h2>' + pick(L.name) + '</h2>' + L.body[lang() === 'en' ? 1 : 0].map((p) => '<p>' + p.replace(/</g, '&lt;') + '</p>').join('') +
+    c.innerHTML = '<h2>' + pick(L.name) + '</h2>' + (L.fig === 'grip' ? figure(L.fig) : '') + L.body[lang() === 'en' ? 1 : 0].map((p) => '<p>' + p.replace(/</g, '&lt;') + '</p>').join('') +
       (alg.length ? '<h3>' + tr('Thuật toán', 'Algorithm') + '</h3><div class="rb-alg" role="text" aria-label="' + alg.map(describe).join(', ') + '">' +
-        alg.map((m) => '<span>' + m + '</span>').join('') + '</div>' : '');
+        alg.map((m) => '<span>' + m + '</span>').join('') + '</div>' : '') + (L.fig && L.fig !== 'grip' ? figure(L.fig) : '');
+  }
+  const kp = (m) => { const k = window.RB.keypad; if (k && k.highlight) { try { k.highlight(m); } catch (e) { /* bỏ qua */ } } };
+  function stepsInit() {
+    stepMv = L.steps ? N.parse(L.steps) : []; stepSt = [startSt]; stepIdx = 0;
+    stepMv.forEach((m) => stepSt.push(S.applySeq(stepSt[stepSt.length - 1], [m]))); kp(stepMv[0] || null);
+  }
+  function stepCheck(st) {   // báo đúng/chưa đúng sau mỗi nước tay (nước 'X2' = hai lần X: có báo nửa chừng)
+    const j = stepSt.indexOf(st);
+    if (j >= 0) {
+      const adv = j > stepIdx; stepIdx = j; tape.setCurrent(j - 1);
+      if (j < stepMv.length) { kp(stepMv[j]); if (adv) { speakTo(tr('Đúng rồi! Tiếp theo: ', 'Correct! Next: ') + describe(stepMv[j]) + ' (' + stepMv[j] + ').'); setMood(mascot, 'happy'); } }
+      return;
+    }
+    const m = stepMv[stepIdx] || '';
+    if (/2$/.test(m)) { const b = m.charAt(0), h = [S.applyMove(stepSt[stepIdx], b), S.applyMove(stepSt[stepIdx], b + "'")]; if (h.indexOf(st) >= 0) { speakTo(tr('Mới nửa vòng, làm thêm một lần nữa: ', 'Only a quarter so far, once more: ') + m + '.'); return; } }
+    speakTo(tr('Chưa đúng, bấm hoàn tác rồi thử lại. Nước cần làm: ', 'Not quite, tap undo and retry. The move to do: ') + describe(m) + ' (' + m + ').'); setMood(mascot, 'think');
   }
   /* băng ký hiệu ở "Tới bạn" = thuật toán của bài (tham khảo); controls.js đặt lại băng mỗi nước tay nên phủ lại sau mỗi commit */
   function applyTape() {
-    const seq = L.alg || (L.id === 0 ? "R U'" : '');
-    if (seq) { tape.setSequence(seq); tape.setCurrent(-1); } else tape.setPlaceholder(pick(L.short));
+    const seq = L.alg || L.tape || L.steps || '';
+    if (seq) { tape.setSequence(seq); tape.setCurrent(L.steps ? stepIdx - 1 : -1); } else tape.setPlaceholder(pick(L.short));
     tape.onJump(() => {});
   }
   function labelAct(text, cls) { act.textContent = text; act.className = 'rb-pk-act' + (cls ? ' ' + cls : ''); }
@@ -64,7 +84,7 @@ export function createRun({ anim, player, tape, scene, input, hl, sheet }) {
     if (player.isActive()) player.close();
     await resetTo(startSt); if (my !== token) return;
     setMode('xem'); setMood(mascot, 'idle'); speakTo(pick(L.say[0])); labelAct(tr('Tới bạn', 'Your turn') + ' ›', 'go');
-    player.load(L.demo, { autoplay: L.id !== 0, onDone: () => {
+    player.load(L.demo, { autoplay: !L.noauto, onDone: () => {
       if (mode === 'xem') { speakTo(tr('Xong rồi! Giờ tới bạn nhé.', 'Done! Now it is your turn.')); act.classList.add('pulse'); }
     } });
   }
@@ -74,11 +94,11 @@ export function createRun({ anim, player, tape, scene, input, hl, sheet }) {
     await resetTo(startSt); if (my !== token) return;
     if (window.RB.controls && window.RB.controls.reset) window.RB.controls.reset();
     ctl.hidden = false; bUndo.disabled = true; bHint.disabled = false; tools.setHint(!!L.hint);
-    applyTape();
+    stepsInit(); applyTape();
     setMood(mascot, 'idle'); speakTo(pick(L.say[1])); labelAct(L.demo ? tr('Xem lại', 'Watch again') : tr('Làm lại', 'Restart'), 'alt');
   }
   function win_() {
-    won = true; hist = []; tools.closeKeys(); bUndo.disabled = true; bHint.disabled = true; setMood(mascot, 'happy'); cheer(mascot, 4000);
+    won = true; hist = []; kp(null); tools.closeKeys(); bUndo.disabled = true; bHint.disabled = true; setMood(mascot, 'happy'); cheer(mascot, 4000);
     const last = L.last || L.id === 7;
     speakTo(L.id === 7 ? tr('Bạn đã giải được cả khối Rubik! Tuyệt vời!', 'You solved the whole cube! Amazing!')
       : tr('Giỏi quá! Bạn hoàn thành bài này rồi.', 'Great job! Lesson complete.'));
@@ -91,6 +111,7 @@ export function createRun({ anim, player, tape, scene, input, hl, sheet }) {
     if (!L || mode !== 'tay' || won || c.source === 'player') return;   // nước còn sót của player (bấm Tới bạn khi demo đang chạy) không tính
     if (c.source === 'user') hist.push(c.move); else if (c.source === 'undo') hist.pop();   // 'undo' = ↶ (nút bài hoặc ↶ của bàn phím) qua RB.controls.undo
     if (c.source === 'user' || c.source === 'undo') bUndo.disabled = !undoable();
+    if (L.steps && (c.source === 'user' || c.source === 'undo') && !goal(c.state)) stepCheck(c.state);
     applyTape();
     if (goal(c.state)) win_();
   });
@@ -131,15 +152,15 @@ export function createRun({ anim, player, tape, scene, input, hl, sheet }) {
         window.RB.dim.set(L.size); const e = window.RB.dim.eng(); startSt = e.applySeq(e.SOLVED, L.setup || ''); goal = window.RB.sizeGoal.make(L.goal, e, startSt);
       } else { startSt = S.applySeq(S.SOLVED, L.setup || ''); goal = G.make(L.goal, startSt); }
       document.body.classList.add('rb-lesson'); scene.setActive(true); scene.setSpin(false); if (input.resetView) input.resetView();
-      eyebrow.textContent = L.eyebrow ? pick(L.eyebrow) : tr('Bài ', 'Lesson ') + L.id + ' · ' + pick(L.name); xbtn.hidden = false;
-      fillBody(); sheet.show(); hl.set(L.focus); startXem();
+      eyebrow.textContent = L.eyebrow ? pick(L.eyebrow) : tr('Bài ', 'Lesson ') + (L.n != null ? L.n : L.id) + ' · ' + pick(L.name); xbtn.hidden = false;
+      window.RB.lessonNow = L; fillBody(); sheet.show(); hl.set(L.focus); flabels.show(!!L.labels); startXem();
       if (o.onProgress) o.onProgress(L.id, 'seen');
     },
     async exit() {
-      if (!L) return; token++; const cb = opts.onExit, sized = !!L.size; setMode(null); L = null;
+      if (!L) return; token++; const cb = opts.onExit, sized = !!L.size; setMode(null); L = null; window.RB.lessonNow = null;
       if (player.isActive()) player.close();
       anim.clear(); await idle(); if (sized && window.RB.dim) window.RB.dim.set(savedDim); anim.setState(saved); hl.clear();
-      tools.closeKeys(); sheet.hide(); ctl.hidden = true; xbtn.hidden = true; win.hidden = true; document.body.classList.remove('rb-lesson');
+      kp(null); flabels.show(false); tools.closeKeys(); sheet.hide(); ctl.hidden = true; xbtn.hidden = true; win.hidden = true; document.body.classList.remove('rb-lesson');
       scene.setSpin(!reduce()); scene.setActive(document.body.dataset.tab === 'choi');
       const c = window.RB.controls; if (c) { if (c.reset) c.reset(); else if (c.refresh) c.refresh(); }
       if (cb) cb();

@@ -4,13 +4,15 @@
 import * as THREE from 'three';
 import { mergeGeometries } from '../lib/utils/BufferGeometryUtils.js';
 import { glowTexture } from './tt-tex.js';
+import { addDetail, hullSeams } from './tt-carpathia-detail.js';
+import { createRescue } from './tt-carpathia-rescue.js';
 
 export const CARP = { L: 165, W: 19.7 }, WL = 2.2;
 const L = CARP.L, B = CARP.W / 2, N = 56;
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-const prof = (u) => (u < 0.1 ? Math.sqrt(Math.max(0, 1 - ((0.1 - u) / 0.1) ** 2)) : u < 0.72 ? 1 : 1 - 0.97 * ((u - 0.72) / 0.28) ** 1.8);
-const deckY = (u) => 13 + 3.4 * sm(0.8, 1, u) ** 1.4 + 1.8 * (1 - sm(0, 0.18, u)) ** 2;          // mạn khô cao, cong lên ở mũi và đuôi
-const xOf = (i) => -L / 2 + L * (0.5 - 0.5 * Math.cos((Math.PI * i) / N));
+export const prof = (u) => (u < 0.1 ? Math.sqrt(Math.max(0, 1 - ((0.1 - u) / 0.1) ** 2)) : u < 0.72 ? 1 : 1 - 0.97 * ((u - 0.72) / 0.28) ** 1.8);
+export const deckY = (u) => 13 + 3.4 * sm(0.8, 1, u) ** 1.4 + 1.8 * (1 - sm(0, 0.18, u)) ** 2;          // mạn khô cao, cong lên ở mũi và đuôi
+export const xOf = (i) => -L / 2 + L * (0.5 - 0.5 * Math.cos((Math.PI * i) / N));
 const MASTS = [[63, 48], [46, 54], [-2, 60], [-34, 52]];
 const RED = '#7a2019', BOOT = '#3a3330', BLACK = '#1d2027', WHITE = '#e4e0d3', DECK = '#5a4d38', HATCH = '#26231f', FUN = '#7a3622';
 const WOOD = '#6d5a3c', DARK = '#232833', RAIL = '#efece2';
@@ -143,13 +145,13 @@ function foam() {
 }
 export function createCarpathia({ mobile = false, tier = 'high' } = {}) {
   const low = tier === 'low' || tier === 'off', glow = glowTexture(), g = new THREE.Group(), K = kit(), dm = deckY(0.5);
-  superstructure(K, dm, low); const topY = funnel(K, dm); masts(K, dm, low); if (!low) boatsMesh(K, dm);
+  superstructure(K, dm, low); addDetail(K, { dm, deckY, L, low }); const topY = funnel(K, dm); masts(K, dm, low); if (!low) boatsMesh(K, dm);
   const solid = mergeGeometries([hullGeo(), ...K.parts].map((x) => (x.index ? x.toNonIndexed() : x)));
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7, metalness: 0.15, emissive: '#8a96b4', emissiveIntensity: 0.3, side: THREE.DoubleSide });
   const EM = '#include <emissivemap_fragment>';
   mat.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace(EM, EM + '\n totalEmissiveRadiance *= vColor.rgb;'); };
   const body = new THREE.Mesh(solid, mat); g.add(body); g.add(rigging(dm, low));
-  const fo = foam(); g.add(fo);
+  const fo = foam(); g.add(fo); g.add(hullSeams({ deckY, prof, xOf, N, L, B, low }));
   const L1 = lights(low, mobile, glow, dm); g.add(L1.pts);
   const lamp = (x, y, z, c, s) => {
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: c, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
@@ -163,10 +165,11 @@ export function createCarpathia({ mobile = false, tier = 'high' } = {}) {
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: i % 2 ? '#ff5a3c' : '#4dff88', transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
     sp.visible = false; g.add(sp); flares.push(sp);
   }
+  const rescue = createRescue({ dm, B, prof, mobile, low }); g.add(rescue.group);
   g.userData = {
-    pm: L1.mat, dm, topY, hull: body, mat,
+    rescue, pm: L1.mat, dm, topY, hull: body, mat,
     tick(ts, T, dist) {
-      mat.emissiveIntensity = 0.45 + 0.9 * sm(1670, 1780, T); fo.material.opacity = 0.3 + 0.08 * Math.sin(ts * 1.7);
+      rescue.update(T, ts); mat.emissiveIntensity = 0.45 + 0.9 * sm(1670, 1780, T); fo.material.opacity = 0.3 + 0.08 * Math.sin(ts * 1.7);
       puffs.forEach((p, i) => {
         const k = (ts * 0.05 + i / nP) % 1, a = k < 0.1 ? k * 10 : 1 - (k - 0.1) / 0.9;
         p.position.set(24 - k * 70, topY + k * 14, 0.8 * Math.sin(i * 3 + ts * 0.2)); p.scale.setScalar(5 + k * 24); p.material.opacity = 0.42 * a * Math.min(1, 160 / Math.max(160, dist * 0.2));

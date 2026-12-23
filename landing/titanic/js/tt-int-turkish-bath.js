@@ -1,6 +1,8 @@
 // Phòng tắm Thổ Nhĩ Kỳ (boong F): phòng làm mát trang trí kiểu Moorish/Ả Rập, tường ốp gạch hoa, vòm móng ngựa, trần lưới gỗ đục, đèn lồng đồng treo, divan đệm. Dựng thủ tục theo mô tả lịch sử.
 import { make } from './tt-int-kit.js';
 import { extra } from './tt-int-kit2.js';
+import { proMats } from './tt-int-promat.js';
+import { chaises, boothScreens } from './tt-int-w0c.js';
 
 const OX = 6,
   FY = 0.6,
@@ -13,8 +15,11 @@ export function build(THREE, ctx) {
     low = K.low,
     E = extra(THREE, K),
     X = E.M,
-    dark = M.walnut.clone();
-  E.room(HX, HZ, H, X.tileMoorWarm, M.plaster, 2.0, X.tileMoor, { tile: 1.4, noCeil: true });
+    dark = M.walnut.clone(),
+    P = proMats(THREE);
+  const moor = X.tileMoor.clone();
+  moor.color.set('#d9cdb0');
+  E.room(HX, HZ, H, X.tileMoorWarm, M.plaster, 2.0, moor, { tile: 1.4, noCeil: true });
   K.door('be-boi', 'swimming-bath', -HX + 0.05, 0, 3.0, 1, 0);
   // trần: tấm tối + lưới gỗ đục (dải dày) + ô trần
   K.ceiling(-HX, -HZ, HX, HZ, H, M.walnut);
@@ -47,8 +52,13 @@ export function build(THREE, ctx) {
     K.cyl(0.06, 0.12, 0.58, 8, X.gold, x, 0, 0);
     K.cyl(0.1, 0.1, 0.18, 8, M.brass, x, 0.62, 0.1);
   });
+  // W0c: ghế nằm đệm kem viền tối (như ảnh), buồng thay đồ gỗ tối khảm trắng, bàn trang điểm + gương
+  chaises(K, P, [[-1.2, 0, 1.5, 2.1], [0.4, 0, 2.2, 1.0], [2.6, 0, 1.0, 2.0], [-3.2, 0, -1.2, 0.4]].slice(0, low ? 2 : 4).map(([x, y, z, ry]) => [x, 0, z, ry, 1]));
+  boothScreens(K, [[4.8, -4.2, 0], [5.9, -3.4, Math.PI / 2], [4.8, -2.6, 0]]);
+  K.box(1.2, 0.8, 0.5, M.walnut, 3.2, 0, -4.8);
+  K.box(0.7, 0.9, 0.05, new THREE.MeshStandardMaterial({ color: '#a8b8c4', metalness: 0.6, roughness: 0.15 }), 3.2, 1.0, -4.95);
   // đài phun nhỏ giữa phòng: bồn đá cẩm thạch
-  K.cyl(0.9, 0.95, 0.35, 16, M.marble, 0, 0, 0);
+  K.cyl(0.9, 0.95, 0.35, 16, P.plasterWhite, 0, 0, 0);
   K.mesh(new THREE.CylinderGeometry(0.8, 0.8, 0.02, low ? 12 : 20), X.water, 0, 0.32, 0);
   // đèn lồng đồng treo (phát sáng) + 3 đèn thật
   const ln = [];

@@ -7,9 +7,11 @@ const JUMP_DT = { 1419: 0.4 };                                                  
 const subs = { tick: new Set(), marker: new Set(), state: new Set(), soft: new Set() };
 export const clock = { T: T_START, playing: false, speed: 8, on: false, idx: 0, events: [] };
 let loading = null;
-export const loadEvents = () => (loading ||= fetch('data/timeline.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => { clock.events = d.events || []; clock.idx = indexAt(clock.T); return clock.events; }).catch(() => []));
+export const loadEvents = () => (loading ||= fetch('data/timeline.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => { clock.events = d.events
+  || []; clock.idx = indexAt(clock.T); return clock.events; }).catch(() => []));
 let fcache = null;
-export const loadFlood = () => (fcache ||= fetch('data/flood.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => null));   // đường cong nghiêng/chìm + mực nước (tạo bởi scripts/titanic/gen-flood.js)
+export const loadFlood = () => (fcache ||= fetch('data/flood.json',
+  { cache: 'no-cache' }).then((r) => r.json()).catch(() => null));   // đường cong nghiêng/chìm + mực nước (tạo bởi scripts/titanic/gen-flood.js)
 export const indexAt = (T) => { let k = 0; clock.events.forEach((e, i) => { if (T >= e.t) k = i; }); return k; };
 const emit = (k, ...a) => subs[k].forEach((f) => { try { f(...a); } catch (e) { console.warn('night', k, e); } });
 export const onTick = (f) => (subs.tick.add(f), () => subs.tick.delete(f));
@@ -44,5 +46,6 @@ export function barPos(T) {
   const i = indexAt(T); return i + (T - ev[i].t) / (ev[i + 1].t - ev[i].t);
 }
 export function barTime(p) { const ev = clock.events, i = Math.min(ev.length - 2, Math.max(0, Math.floor(p))); return ev[i].t + (p - i) * (ev[i + 1].t - ev[i].t); }
-export const hhmm = (T, sec) => { const m = ((Math.floor(T) % 1440) + 1440) % 1440, s = Math.floor((T % 1) * 60), p = (n) => String(n).padStart(2, '0'); return `${p(Math.floor(m / 60))}:${p(m % 60)}${sec ? ':' + p(s) : ''}`; };
+export const hhmm = (T, sec) => { const m = ((Math.floor(T) % 1440) + 1440) % 1440, s = Math.floor((T % 1) * 60), p = (n) => String(n).padStart(2, '0');
+  return `${p(Math.floor(m / 60))}:${p(m % 60)}${sec ? ':' + p(s) : ''}`; };
 export const dayOf = (T) => (T >= 1440 ? 15 : 14);

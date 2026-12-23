@@ -1,6 +1,9 @@
 // Phòng vô tuyến Marconi (boong thuyền): phòng điều hành ~4,4 x 3,6 m + buồng ngủ hai giường (Phillips và Bride, places.json), tủ cách âm "silent cabinet" chứa máy phát tia lửa (hai cầu đồng + tia xanh),
 // bàn Morse (khoá đồng, tai nghe, máy thu hộp gỗ nút đồng), đồng hồ, đèn bàn, giấy điện văn, dây ăng ten kéo lên trần. Gỗ sồi sáng + sơn kem, đèn điện 2400K. Dựng thủ tục.
 import { make3 } from './tt-int-kit3.js';
+import { proMats } from './tt-int-promat.js';
+import { wallClock } from './tt-int-props2.js';
+import { neutralLights } from './tt-int-props.js';
 
 const OX = 50,
   FY = 17.3,
@@ -9,10 +12,11 @@ export function build(THREE, ctx) {
   const K = make3(THREE, ctx, OX, FY),
     M = K.mats,
     X = K.X,
-    T = THREE;
+    T = THREE,
+    P = proMats(THREE);
   // phòng điều hành x∈[-2.4,2.4] z∈[-1.9,1.9] + buồng ngủ z∈[1.9,5.1]
-  K.room(-2.4, -1.9, 2.4, 1.9, H, { floor: M.pine, wall: M.plaster, wains: 1.0, wmat: M.oak, tile: 2, skipN: true });
-  K.room(-2.4, 1.9, 2.4, 5.1, H, { floor: M.pine, wall: M.plaster, wains: 1.0, wmat: M.oak, tile: 2, skipS: true });
+  K.room(-2.4, -1.9, 2.4, 1.9, H, { floor: M.pine, wall: P.plasterWhite, wains: 0.8, wmat: M.oak, tile: 2, skipN: true });
+  K.room(-2.4, 1.9, 2.4, 5.1, H, { floor: M.pine, wall: P.plasterWhite, wains: 0.8, wmat: M.oak, tile: 2, skipS: true });
   K.wall(-2.4, 1.9, -0.8, 1.9, H, M.plaster, 1.0, M.oak);
   K.wall(0.8, 1.9, 2.4, 1.9, H, M.plaster, 1.0, M.oak);
   K.box(1.6, 0.35, 0.25, M.oak, 0, H - 0.35, 1.9);
@@ -40,6 +44,14 @@ export function build(THREE, ctx) {
   K.plane(0.44, 0.44, M.linen, -2.31, 2.0, 0, 0, Math.PI / 2);
   K.pipe([-2.0, 1.5, -1.2], [-2.0, H, -1.2], 0.012, M.brass, 4);
   K.pipe([-2.0, H - 0.05, -1.2], [1.6, H - 0.05, -1.2], 0.01, M.brass, 4);
+  // W0c: đồng hồ tròn lớn trên tường sau (khung đồng), kệ máy thu đen + dây điện, loa kèn đồng đứng bên phải, lồng lưới
+  wallClock(K, P, -2.24, 2.0, -0.6, 1, 0, 0.42);
+  K.box(0.3, 0.05, 1.0, M.walnut, -2.2, 1.45, 0.35);
+  K.box(0.3, 0.34, 0.5, X.steelBlack, -2.2, 1.5, 0.2);
+  K.box(0.3, 0.3, 0.4, X.steelBlack, -2.2, 1.5, 0.75);
+  [[-2.05, 1.5, 0.2, -2.05, 1.0, -0.2], [-2.05, 1.6, 0.75, -2.0, 1.15, 0.6], [-2.1, 1.7, 0.4, -2.0, 1.9, -0.9]].forEach(([a, b, c, d, e, f]) => K.pipe([a, b, c], [d, e, f], 0.008, X.steelBlack, 4));
+  [-1.0, -0.8].forEach((z) => K.cyl(0.04, 0.09, 0.9, 8, M.brass, -2.25, 0.9, z + 0.05 * 0));
+  K.cyl(0.02, 0.02, 0.7, 5, X.steelBlack, -2.1, 0.8, -1.5);
   // tủ cách âm (silent cabinet) cạnh cửa sổ: thân gỗ, cửa kính hé, bên trong hai cầu đồng + tia xanh phát sáng
   K.box(1.0, 1.7, 0.9, M.walnut, 1.7, 0, -1.4);
   K.box(0.9, 1.0, 0.04, M.glass, 1.7, 0.5, -0.94);
@@ -66,10 +78,17 @@ export function build(THREE, ctx) {
   K.lamp(-1.9, 1.35, 1.9, 6, 4);
   K.lamp(0, H - 0.3, 0, 12, 8, 1.6);
   K.lamp(0, H - 0.3, 3.5, 14, 7);
-  K.people([[-1.3, 0, -0.2, 1.57, 'm']]);
+  // người điều hành ngồi quay lưng (áo tối, tai nghe) như ảnh Browne 1912
+  const cloth = new T.MeshStandardMaterial({ color: '#1d1c20', roughness: 0.9 });
+  K.box(0.28, 0.62, 0.5, cloth, -1.2, 0.5, -0.2);
+  K.mesh(new T.SphereGeometry(0.12, 10, 8), M.leather, -1.28, 1.28, -0.2);
+  K.mesh(new T.TorusGeometry(0.125, 0.012, 5, 14), X.steelBlack, -1.28, 1.3, -0.2).rotation.y = Math.PI / 2;
+  K.mesh(new T.SphereGeometry(0.045, 6, 5), X.steelBlack, -1.33, 1.28, -0.07);
+  K.mesh(new T.SphereGeometry(0.045, 6, 5), X.steelBlack, -1.33, 1.28, -0.33);
   K.walk(-1.7, -1.5, 2.0, 1.5);
   K.walk(-0.8, 1.5, 0.8, 2.3);
   K.walk(-1.7, 2.3, 2.0, 4.7);
   K.spawn(1.8, 0, 0.7, Math.PI);
+  neutralLights(K);
   return K.finish3({ hemiK: 1.0 });
 }

@@ -1,6 +1,9 @@
 // Phòng chung hạng ba (General Room, boong D phía đuôi): ~15 x 9 m, tường ốp gỗ thông sơn trắng, sàn lót, cột thép, ghế dài + bàn gỗ thông trắng, đàn piano đứng ở góc,
 // cửa sổ vuông hai mạn. Đèn điện yếu hơn hạng nhất. places.json: nơi chơi đàn, trò chuyện. Chỉ mô tả cách bố trí, không phán xét. Dựng thủ tục.
 import { make3 } from './tt-int-kit3.js';
+import { proMats } from './tt-int-promat.js';
+import { neutralLights, panelWall } from './tt-int-props.js';
+import { settees } from './tt-int-w0c.js';
 
 const OX = -92,
   FY = 6.4,
@@ -12,13 +15,26 @@ export function build(THREE, ctx) {
     M = K.mats,
     X = K.X,
     low = K.low,
-    T = THREE;
-  K.room(-HX, -HZ, HX, HZ, H, { floor: X.lino, wall: X.whitePine, ceil: X.paintCream, wains: 0.9, wmat: M.pine, tile: 2.5 });
+    T = THREE,
+    P = proMats(THREE),
+    flo = new T.MeshStandardMaterial({ color: '#9c6a4c', roughness: 0.85 }),
+    olive = new T.MeshStandardMaterial({ color: '#7d7747', roughness: 0.95, side: T.DoubleSide });
+  // W0c theo tranh 1911: tường trắng pa-nô, trần trắng dầm nhẹ, sàn lino nâu gỗ trơn, cột tròn trắng, ghế dài bọc nỉ xanh olive, gương nhỏ khung gỗ
+  K.mesh(new T.PlaneGeometry(HX * 2, HZ * 2), flo, 0, 0, 0).rotation.x = -Math.PI / 2;
+  K.ceiling(-HX, -HZ, HX, HZ, H, P.plasterWhite);
+  [HZ, -HZ].forEach((z) => panelWall(K, P, -HX, z, HX, z, H, P.plasterFrame, 2.2, 2.6));
+  [HX, -HX].forEach((x) => panelWall(K, P, x, -HZ, x, HZ, H, P.plasterFrame, 2.2, 2.6));
+  for (let x = -6.5; x <= 6.6; x += 2.6) K.box(0.14, 0.18, HZ * 2, P.plasterWhite, x, H - 0.18, 0);
   [-1, 1].forEach((s) => {
     K.box(HX * 2, 0.1, 0.12, M.pine, 0, 1.0, s * (HZ - 0.08));
     for (let x = -5.5; x <= 5.6; x += 3.7) K.window(x, 0.95, s * (HZ - 0.1), 1.1, 1.0, 0, -s);
   });
-  for (let x = -5; x <= 5; x += 5) [-1.7, 1.7].forEach((z) => K.box(0.28, H, 0.28, X.paintCream, x, 0, z));
+  for (let x = -5; x <= 5; x += 5) [-1.7, 1.7].forEach((z) => K.cyl(0.14, 0.14, H, 8, P.plasterWhite, x, 0, z));
+  [-3.9, 0, 3.9].forEach((x) => [-1, 1].forEach((sg) => {
+    K.box(0.5, 0.9, 0.05, M.walnut, x, 1.15, sg * (HZ - 0.1));
+    K.box(0.4, 0.8, 0.06, new T.MeshStandardMaterial({ color: '#cfd8dc', roughness: 0.2, metalness: 0.5 }), x, 1.2, sg * (HZ - 0.12));
+  }));
+  settees(K, P, olive, [[-3.2, 0, -HZ + 0.7, 0, 1.2], [3.2, 0, -HZ + 0.7, 0, 1.2], [-1.5, 0, HZ - 0.7, Math.PI, 1.2]]);
   // bàn gỗ thông + ghế dài hai bên (4 bàn), ghế dài sát tường
   [-4.8, -1.6, 1.6, 4.8].forEach((x) => {
     K.box(2.4, 0.05, 0.85, M.pine, x, 0.74, -2.0);
@@ -48,6 +64,7 @@ export function build(THREE, ctx) {
   }));
   K.people([[-5, 0, -0.1, 0.4, 'm'], [-0.8, 0, 0.2, 2, 'f'], [4.5, 0, 0.0, 4, 'm'], [-HX + 1.3, 0, HZ - 1.9, 5, 'f']].slice(0, low ? 2 : 4));
   K.walkAuto(-HX + 0.8, -HZ + 0.8, HX - 1.2, HZ - 0.8);
-  K.spawn(HX - 1.8, 0, -3, Math.PI);
-  return K.finish3({ hemiK: 0.7 });
+  K.spawn(HX - 1.8, 0, 0, Math.PI);
+  neutralLights(K);
+  return K.finish3({ hemiK: 1.0 });
 }

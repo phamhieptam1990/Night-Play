@@ -10,6 +10,7 @@ import { arrowAngle } from './rb-keypad-arrows.js';
 import { get, set } from './rb-set.js';
 import { tick } from './rb-haptic.js';
 import './rb-keypad-i18n.js';
+import { createRecipes } from './rb-recipes.js';
 
 const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
 const UNDO = '<svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path d="M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 010 11H11"/></svg>';
@@ -53,12 +54,21 @@ export function createKeypad({ scene, input, speed }) {
   const lefty = () => !!get('kp-lefty', false), size = () => get('kp-size', 'M');
   const col = (c, w) => (lefty() ? 7 - c - w + 1 : c);
 
+  // Màu phím mặt = màu TÂM hiện tại của mặt đó (đổi theo x/y/z, z2, Về hướng chuẩn). Chỉ cỡ lẻ (3×3, 5×5) có tâm; 2×2/4×4 giữ màu mặc định theo tên mặt.
+  function centerOf(face) {
+    const n = RB.dim.get(), a = RB.anim, st = a && a.getState && a.getState();
+    if (n % 2 === 0 || !st || st.length !== 6 * n * n) return face;
+    return st.charAt(FACE.indexOf(face) * n * n + (n * n - 1) / 2) || face;
+  }
+  const centerSig = () => FACE.split('').map(centerOf).join('');
+  let sig = '';
+  const recolor = () => { if (!open) return; const s2 = centerSig() + RB.dim.get(); if (s2 !== sig) { sig = s2; keys.forEach(paintKey); } };
   function paintKey(k) {
     const m = mvOf(k), el = k.el, face = isMove(m) && FACE.includes(m[0].toUpperCase()) ? m[0].toUpperCase() : null;
     el.dataset.mv = m; el.className = 'rb-k' + (m === '2' || m === '#d' ? ' fn' : '') + (isMove(m) && 'urfdlb'.includes(m[0]) ? ' wide' : '');
     el.style.gridColumn = col(k.c, k.w) + ' / span ' + k.w; el.style.gridRow = k.r;
     const cols = RB.themes && RB.themes.colors();
-    if (face && cols) { const fk = fitKey(cols[face]); el.style.background = fk.bg; el.style.color = fk.fg; el.classList.add('face'); } else { el.style.background = el.style.color = ''; }
+    if (face && cols) { const fk = fitKey(cols[centerOf(face)] || cols[face]); el.style.background = fk.bg; el.style.color = fk.fg; el.classList.add('face'); } else { el.style.background = el.style.color = ''; }
     if (m === '#d') { el.innerHTML = '<b>' + depth + '</b><small>Lớp</small>'; el.setAttribute('aria-label', 'Lớp sâu ' + depth + ': bấm để đổi'); return; }
     if (m === '2') { el.innerHTML = '<b>2</b>'; el.setAttribute('aria-label', 'Lặp nước vừa rồi: R R thành R2'); return; }
     el.innerHTML = '<b>' + m + '</b>' + ARROW + CIRC; el.setAttribute('aria-label', RB.tape ? RB.tape.describe(m) : m);
@@ -71,7 +81,7 @@ export function createKeypad({ scene, input, speed }) {
       sv.style.display = a == null || turn ? 'none' : ''; ci.style.display = turn ? '' : 'none';
       if (turn) ci.style.transform = a === 'ccw' ? 'scaleX(-1)' : ''; else if (a != null) sv.style.transform = 'rotate(' + a + 'rad)'; });
   }
-  function render() { keys.forEach(paintKey); view = ''; arrows(); opt.shift.classList.toggle('on', shift); opt.shift.setAttribute('aria-pressed', String(shift)); mark(); }
+  function render() { sig = centerSig() + RB.dim.get(); keys.forEach(paintKey); view = ''; arrows(); opt.shift.classList.toggle('on', shift); opt.shift.setAttribute('aria-pressed', String(shift)); mark(); }
   function find(move) {   // phím (ở lớp hiện tại) ứng với nước; X2 -> phím X
     const m = isMove(move) && N.split(move).turns === 2 ? N.join(N.split(move).face, 1) : move;
     return keys.filter((k) => mvOf(k) === m);
@@ -114,6 +124,8 @@ export function createKeypad({ scene, input, speed }) {
     grid.appendChild(k.el);
   });
   addEventListener('rb:dim', () => { depth = 1; if (open) render(); });
+  if (RB.anim) { RB.anim.on('commit', recolor); RB.anim.on('idle', recolor); RB.anim.on('rebuild', recolor); }
+  addEventListener('rb:state-set', () => setTimeout(recolor, 0));
   addEventListener('rb:user-move', (e) => { last = e.detail.move; });
 
   // Shift (nhỏ, ô giữa-trái hàng 3), ↶ và Tốc độ (cột nút nhỏ dưới ô giờ/TPS); Tay trái + Cỡ phím nằm trong Cài đặt
@@ -140,12 +152,13 @@ export function createKeypad({ scene, input, speed }) {
   grid.appendChild(opt.shift); (document.getElementById('rb-top-tools') || document.body).appendChild(tools);
   speed.onChange(layoutOpts);
 
+  const recipes = createRecipes({ panel, grid, speed });   // Công thức nhanh: hàng chip trên lưới phím (rb-recipes.js)
   function measure() {
     document.documentElement.style.setProperty('--kp-h', (panel.offsetHeight + 14) + 'px'); scene.resize();
   }
   function show() {
     if (open) return; open = true; panel.hidden = false; tools.hidden = false; document.body.classList.add('rb-kp-on'); scene.setSpin(false);
-    const back = document.getElementById('rb-back'); back.setAttribute('aria-label', 'Thoát bàn phím'); layoutOpts(); render(); measure();
+    const back = document.getElementById('rb-back'); back.setAttribute('aria-label', 'Thoát bàn phím'); layoutOpts(); render(); recipes.refresh(); measure();
   }
   function hide() {
     if (!open) return; open = false; panel.hidden = true; tools.hidden = true; document.body.classList.remove('rb-kp-on'); speed.set(false); hlMv = null; shift = latched = held = false;

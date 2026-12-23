@@ -83,3 +83,9 @@ Mô hình tự dựng bằng mã theo số đo công bố (dài ~165 m, rộng ~
 | docs/titanic-ref/carpathia-malta.jpg | Carpathia ở cảng Valletta, Malta (nhìn chếch từ đuôi, tham khảo tỉ lệ cột/ống khói): ảnh 1912 hoặc trước, Commons — https://commons.wikimedia.org/wiki/File:Carpathia_Malta.jpg (bản ≤1920 px, chỉ tham khảo) | Phạm vi công cộng (Public domain; Commons: Copyrighted=False, kiểm 23/12/2026) | Không bắt buộc (không hiển thị trong ứng dụng) |
 | docs/titanic-ref/carpathia-newyork.jpg | Carpathia ở New York 18/4/1912: 18/4/1912, Commons — https://commons.wikimedia.org/wiki/File:Carpathia_New_York.jpg (bản ≤1920 px, chỉ tham khảo) | Phạm vi công cộng (Public domain; Commons: Copyrighted=False, kiểm 23/12/2026) | Không bắt buộc (không hiển thị trong ứng dụng) |
 | docs/titanic-ref/carpathia-lifeboats.jpg | Carpathia với xuồng cứu sinh Titanic, 18/4/1912: 18/4/1912, Commons — https://commons.wikimedia.org/wiki/File:Carpathia_-_Titanic_lifeboats.jpg (bản ≤1920 px, chỉ tham khảo) | Phạm vi công cộng (Public domain; Commons: Copyrighted=False, kiểm 23/12/2026) | Không bắt buộc (không hiển thị trong ứng dụng) |
+
+## Nhiệm vụ ROV, dòng thời gian xác tàu, thống kê (W5/W7, 2026-12-23)
+- `data/rov-items.json`: 8 hiện vật (giày, chén đĩa, chai, bồn tắm, nồi hơi, neo mũi, chân vịt, đài chỉ huy). Mô tả theo ghi chú công khai của NOAA Ocean Exploration (https://oceanexplorer.noaa.gov/); hình trong cảnh là dựng minh hoạ, CHƯA dùng ảnh NOAA thật (cần tải ảnh phạm vi công cộng và ghi tệp + URL ở đây trước khi thêm).
+- `data/wreck-timeline.json`: mốc 1985–2023 (NOAA, WIKI đối chiếu, IJSEM2010, UNESCO); mốc 1987, 1996, 2012, 2019 ghi `estimate` kèm ghi chú vì cần đối chiếu ngày/số.
+- `data/act.json`: lời khai điều tra 1912 (US-INQ, UK-INQ): khoảng cách tàu 58/49/19/500 hải lý, 29 nồi hơi/159 lò/215 psi, 16 khoang, 20 xuồng/1.178 chỗ, 2.224 người; thống kê theo hạng xấp xỉ (Board of Trade, đối chiếu WIKI). Không có danh sách tên.
+

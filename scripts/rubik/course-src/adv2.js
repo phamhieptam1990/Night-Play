@@ -14,7 +14,7 @@ exports.units = [
       'X-cross is the bottom cross with ONE corner + edge pair already in its slot. You build the first pair while building the cross, saving a whole F2L step.'],
       ['Khi ngắm chữ thập, hãy nhìn thêm: góc và cạnh của khe phải-trước có đi cùng nhau được không? Thử bài này.',
         'While inspecting the cross, also check: can the corner and edge of the front-right slot travel together? Try this one.']],
-    play: C.play({ pre: 'x2', sol: "R U R' D F' D2 R", goal: 'c:DF c:DR c:DL c:DB c:DFR c:FR', focus: 'D DF DR DL DB DFR FR',
+    play: C.play({ pre: 'z2', sol: "R U R' D F' D2 R", goal: 'c:DF c:DR c:DL c:DB c:DFR c:FR', focus: 'D DF DR DL DB DFR FR',
       hint: ['Làm chữ thập trước, rồi tìm nước chèn cặp vào khe phải-trước.', 'Build the cross first, then find the move that inserts the pair into the front-right slot.'],
       say: [['Chữ thập cộng một cặp.', 'Cross plus a pair.'], ['Tới bạn: chữ thập và cặp phải-trước.', 'Your turn: cross and front-right pair.']] }) },
   { id: 'a-roux1', icon: 'layer', kind: 'play', name: ['Roux: khối 1×2×3 bên trái', 'Roux: the 1×2×3 block on the left'], short: ['Giải một khối 1×2×3 ở tầng trái bằng L U R',

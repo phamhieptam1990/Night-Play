@@ -65,8 +65,10 @@ export function openSheet({ root, title, build, onClose, onSize, cls = '', start
   };
   // kéo thanh đầu: đổi nấc có quán tính; chạm không kéo = đổi nấc vừa <-> cao
   let y0 = null, h0 = 0, t0 = 0, moved = 0, cur0 = 0;
-  head.addEventListener('pointerdown', (e) => { if (e.target.closest('button') || sideMode()) return; y0 = e.clientY; h0 = cur0 = sheet.offsetHeight; t0 = performance.now(); moved = 0; head.setPointerCapture?.(e.pointerId); });
-  head.addEventListener('pointermove', (e) => { if (y0 == null) return; moved = Math.max(moved, Math.abs(e.clientY - y0)); cur0 = Math.max(24, Math.min(D[2], h0 - (e.clientY - y0))); size(cur0, false); });
+  head.addEventListener('pointerdown', (e) => { if (e.target.closest('button')
+    || sideMode()) return; y0 = e.clientY; h0 = cur0 = sheet.offsetHeight; t0 = performance.now(); moved = 0; head.setPointerCapture?.(e.pointerId); });
+  head.addEventListener('pointermove', (e) => { if (y0 == null) return; moved = Math.max(moved, Math.abs(e.clientY - y0)); cur0 = Math.max(24, Math.min(D[2],
+    h0 - (e.clientY - y0))); size(cur0, false); });
   const up = (e) => {
     if (y0 == null) return; const v = (y0 - e.clientY) / Math.max(1, performance.now() - t0); y0 = null; sheet.classList.remove('tt-dragging');
     if (moved < 6) { setIdx(idx === 2 ? 1 : 2); return; }

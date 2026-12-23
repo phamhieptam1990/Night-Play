@@ -28,7 +28,7 @@ async function open(br, w, h, fs_, q, theme) {
   const p = await br.newPage(); await p.setViewport({ width: w, height: h, isMobile: w < 700, hasTouch: w < 700, deviceScaleFactor: 1 });
   p.on('pageerror', (e) => console.log('  PAGEERROR', e.message.slice(0, 160)));
   p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|favicon|404/.test(m.text())) console.log('  CONSOLE', m.text().slice(0, 160)); });
-  await p.evaluateOnNewDocument((fs2, th) => { localStorage.setItem('tt-set', JSON.stringify({ theme: th, fs: fs2, lang: 'vi', tod: 'day', sound: false })); localStorage.setItem('tt-voyage-seen', '1'); sessionStorage.setItem('tt-intro-seen', '1'); }, fs_, theme || 'dark');
+  await p.evaluateOnNewDocument((fs2, th) => { localStorage.setItem('tt-set', JSON.stringify({ theme: th, fs: fs2, lang: 'vi', tod: 'day', sound: false, ob: true })); localStorage.setItem('tt-voyage-seen', '1'); sessionStorage.setItem('tt-intro-seen', '1'); }, fs_, theme || 'dark');
   await p.goto(base + '/titanic/' + q, { waitUntil: 'load' }); return p;
 }
 const until = (p, sel, ms = 40000) => p.waitForFunction((q) => document.querySelector(q), { timeout: ms }, sel).catch(() => {});

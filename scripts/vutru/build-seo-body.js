@@ -32,7 +32,7 @@ function bodyPage(b, lang) {
   const title = lang === "vi" ? `${name} – kích thước, nhiệt độ, sự thật thú vị | Khám Phá Vũ Trụ` : `${name} – size, temperature, fun facts | Explore the Universe`;
   const facts = T(b.facts, lang);
   const href = `/vu-tru/#${b.id}`, tex = X.TEX.has(b.id), path_ = bUrl(lang, b.id);
-  const hero = ui.hero({ lang, crumbs: [["Play Hub", "/"], [l.home, lang === "vi" ? "/vu-tru/" : "/en/vu-tru/"], [name, path_]], alt: bUrl(lang === "vi" ? "en" : "vi", b.id),
+  const hero = ui.hero({ lang, crumbs: [["Night Play", "/"], [lang === "vi" ? "Tìm hiểu" : "Learn", lang === "vi" ? "/bai-viet/" : "/en/learn/"], [l.home, lang === "vi" ? "/vu-tru/" : "/en/vu-tru/"], [name, path_]], alt: bUrl(lang === "vi" ? "en" : "vi", b.id),
     kind, h1: esc(name), lead: sum, cta: ui.cta(lang, href, { sec: [lang === "vi" ? "#tat-ca" : "#all", tu.bodiesAll] }),
     orb: { src: bImg(b.id), alt: `${name}, ${kind}${tex ? "" : ", " + (lang === "vi" ? "ảnh mô phỏng" : "simulated image")}`, cap: tex ? tu.tex : tu.sim } });
   const m1 = ui.sect(l.data, ui.stats(r))
@@ -48,7 +48,7 @@ function bodyPage(b, lang) {
   const img = X.IMG[b.id] ? SITE + "/vu-tru/img/" + X.IMG[b.id] + ".webp" : X.OG;
   const desc = X.clip(`${spl} ${n.diaKm != null ? l.dia + ": " + num(n.diaKm, lang) + " km." : ""} ${temp ? l.temp + ": " + temp + "." : ""}`, 200);
   return X.write(path_, shell({ lang, path: path_, alt: bUrl(lang === "vi" ? "en" : "vi", b.id), title, desc, img, day: X.day, hero, main, preload: bImg(b.id),
-    crumbs: [["Play Hub", "/"], [l.home, lang === "vi" ? "/vu-tru/" : "/en/vu-tru/"], [name, path_]],
+    crumbs: [["Night Play", "/"], [lang === "vi" ? "Tìm hiểu" : "Learn", lang === "vi" ? "/bai-viet/" : "/en/learn/"], [l.home, lang === "vi" ? "/vu-tru/" : "/en/vu-tru/"], [name, path_]],
     about: { "@type": "Thing", name, description: X.clip(sum, 300), alternateName: T(b.name, lang === "vi" ? "en" : "vi") } }));
 }
 module.exports = { bodyPage };

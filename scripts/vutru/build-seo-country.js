@@ -9,6 +9,7 @@ const { bodies, cdata, ctext, byId, T, bUrl, cUrl, bImg } = X;
 const cityVi = X.J("i18n/city-vi.json"), vnTopo = X.J("geo/c/VNM.json"), vnIsl = X.J("geo/vn-islands.json");
 const cityName = (c, lang) => (lang === "vi" ? cityVi[c.n] || c.n : c.n);
 const emoji = (c) => (c.flag && c.flag.emoji) || "";
+const LRN = (lang) => (lang === "vi" ? ["Tìm hiểu", "/bai-viet/"] : ["Learn", "/en/learn/"]);
 const hubUrl = (lang) => (lang === "vi" ? "/vu-tru/" : "/en/vu-tru/");
 const base = (lang) => (lang === "vi" ? "/vu-tru/quoc-gia/" : "/en/vu-tru/quoc-gia/");
 const earthCard = (lang) => ({ href: bUrl(lang, "trai-dat"), img: bImg("trai-dat", true), name: T(byId["trai-dat"].name, lang), sub: T(byId["trai-dat"].kind, lang) });
@@ -37,7 +38,7 @@ function countryPage(c, lang) {
   const flagBig = emoji(c) ? `<span class="flagbig" aria-hidden="true">${emoji(c)}</span>` : `<span class="flagbig iso" aria-hidden="true">${esc(c.iso2 || c.id)}</span>`;
   const side = photo ? `<div class="glass flagcard">${flagBig}<b>${esc(name)}</b>${cap ? `<span>${esc(l.cap)}: ${esc(cap)}</span>` : ""}</div>`
     : `<div class="glass mapcard">${mapSvg}<span class="mapflag">${flagBig}</span></div>`;
-  const hero = ui.hero({ lang, crumbs: [["Play Hub", "/"], [l.home, hubUrl(lang)], [l.allC, hub], [name, path_]], alt: cUrl(lang === "vi" ? "en" : "vi", c.id),
+  const hero = ui.hero({ lang, crumbs: [["Night Play", lang === "vi" ? "/" : "/en/"], LRN(lang), [l.home, hubUrl(lang)], [l.allC, hub], [name, path_]], alt: cUrl(lang === "vi" ? "en" : "vi", c.id),
     kind: l.cs[CONT.indexOf(c.continent)] || "", h1: `${emoji(c) ? `<span class="flag" aria-hidden="true">${emoji(c)}</span> ` : ""}${esc(name)}`, lead: tx.summary || "",
     cta: ui.cta(lang, href, { sec: [hub, l.allC] }), photo, side: photo ? side : side });
   const near = X.nearest(c, 8).map((x) => ({ href: cUrl(lang, x.id), flag: emoji(x), name: T(x.name, lang), sub: x.capital ? T(x.capital, lang) : "" }));
@@ -56,7 +57,7 @@ function countryPage(c, lang) {
     + `<div class="wrap seo-body">${m2}</div>` + ui.band({ lang, href, title: tu.ctaEnd, text: l.ctaSub, bg: photo ? photo.src : bImg("trai-dat"), end: true });
   const desc = X.clip(`${name}: ${cap ? l.cap.toLowerCase() + " " + cap + ", " : ""}${c.pop != null ? l.pop.toLowerCase() + " " + num(c.pop, lang, 0) + ", " : ""}${c.area != null ? l.area.toLowerCase() + " " + num(c.area, lang, 0) + " km². " : ""}${tx.summary ? tx.summary.split(/(?<=[.!?])\s/)[0] : ""}`, 200);
   return X.write(path_, shell({ lang, path: path_, alt: cUrl(lang === "vi" ? "en" : "vi", c.id), title, desc, img: X.OG, day: X.day, hero, main, preload: photo ? photo.src : null,
-    crumbs: [["Play Hub", "/"], [l.home, hubUrl(lang)], [l.allC, hub], [name, path_]],
+    crumbs: [["Night Play", lang === "vi" ? "/" : "/en/"], LRN(lang), [l.home, hubUrl(lang)], [l.allC, hub], [name, path_]],
     about: { "@type": c.territory ? "AdministrativeArea" : "Country", name, sameAs: c.qid ? ["https://www.wikidata.org/wiki/" + c.qid].concat(tx.wiki ? [tx.wiki] : []) : undefined } }));
 }
 
@@ -66,19 +67,19 @@ function hubs(lang) {
   const t1 = lang === "vi" ? "207 quốc gia và vùng lãnh thổ: dân số, thủ đô, diện tích | Khám Phá Vũ Trụ" : "207 countries and territories: population, capital, area | Explore the Universe";
   const d1 = lang === "vi" ? "Danh sách 207 quốc gia và vùng lãnh thổ trên Trái Đất theo châu lục, kèm dân số, thủ đô, diện tích và bản đồ. Khám phá địa cầu 3D miễn phí." : "207 countries and territories by continent with population, capital, area and maps. Explore the 3D globe for free.";
   const src = ui.sources(lang, ["Wikipedia (CC BY-SA 4.0)", "Wikidata (CC0)", "Natural Earth (public domain)"], `<p>${esc(l.attrC)}</p>`);
-  const heroC = ui.hero({ lang, crumbs: [["Play Hub", "/"], [l.home, hub], [l.allC, hb]], alt: lang === "vi" ? "/en/vu-tru/quoc-gia/" : "/vu-tru/quoc-gia/", kind: l.home, h1: esc(l.allC), lead: d1,
+  const heroC = ui.hero({ lang, crumbs: [["Night Play", lang === "vi" ? "/" : "/en/"], LRN(lang), [l.home, hub], [l.allC, hb]], alt: lang === "vi" ? "/en/vu-tru/quoc-gia/" : "/vu-tru/quoc-gia/", kind: l.home, h1: esc(l.allC), lead: d1,
     cta: ui.cta(lang, "/vu-tru/#earth"), orb: { src: bImg("trai-dat"), alt: T(byId["trai-dat"].name, lang), cap: tu.tex } });
   X.write(hb, shell({ lang, path: hb, alt: lang === "vi" ? "/en/vu-tru/quoc-gia/" : "/vu-tru/quoc-gia/", title: t1, desc: d1, img: X.OG, day: X.day, hero: heroC, preload: bImg("trai-dat"),
     main: `<div class="wrap seo-body">${sec}${ui.sect(l.all, ui.cards(bodies.bodies.map((x) => ({ href: bUrl(lang, x.id), img: bImg(x.id, true), name: T(x.name, lang) })), "mini"))}${src}</div>`,
-    crumbs: [["Play Hub", "/"], [l.home, hub], [l.allC, hb]], about: { "@type": "ItemList", name: l.allC, numberOfItems: list_.length } }));
+    crumbs: [["Night Play", lang === "vi" ? "/" : "/en/"], LRN(lang), [l.home, hub], [l.allC, hb]], about: { "@type": "ItemList", name: l.allC, numberOfItems: list_.length } }));
   if (lang === "en") { /* trang chủ en (vi là chính app /vu-tru/) */
     const dd = "Fly through the 3D Solar System, land on Mars, walk the Moon and spin the Earth to 207 countries with 360 street photos. Free, in your browser.";
     const bl = bodies.bodies.map((b) => ({ href: bUrl("en", b.id), img: bImg(b.id, true), name: T(b.name, "en"), sub: T(b.kind, "en") }));
-    const heroE = ui.hero({ lang, crumbs: [["Play Hub", "/"], [l.home, hub]], alt: "/vu-tru/", kind: "Free · 3D", h1: esc(l.home), lead: dd, cta: ui.cta("en", "/vu-tru/", { sec: [hb, l.allC] }),
+    const heroE = ui.hero({ lang, crumbs: [["Night Play", lang === "vi" ? "/" : "/en/"], LRN(lang), [l.home, hub]], alt: "/vu-tru/", kind: "Free · 3D", h1: esc(l.home), lead: dd, cta: ui.cta("en", "/vu-tru/", { sec: [hb, l.allC] }),
       orb: { src: bImg("trai-dat"), alt: "Earth", cap: tu.tex } });
-    X.write(hub, shell({ lang, path: hub, alt: "/vu-tru/", title: "Explore the Universe – 3D Solar System, planets and 207 countries | Play Hub", desc: dd, img: X.OG, day: X.day, hero: heroE, preload: bImg("trai-dat"),
+    X.write(hub, shell({ lang, path: hub, alt: "/vu-tru/", title: "Explore the Universe – 3D Solar System, planets and 207 countries | Night Play", desc: dd, img: X.OG, day: X.day, hero: heroE, preload: bImg("trai-dat"),
       main: `<div class="wrap seo-body">${ui.sect(l.all, ui.cards(bl))}${ui.sect(l.allC, ui.cards([{ href: hb, flag: "🌍", name: l.allC }]))}${ui.sources(lang, bodies.sources, `<p>${esc(l.attrB)}</p>`)}</div>`,
-      crumbs: [["Play Hub", "/"], [l.home, hub]], about: { "@type": "SoftwareApplication", name: "Explore the Universe" } }));
+      crumbs: [["Night Play", lang === "vi" ? "/" : "/en/"], LRN(lang), [l.home, hub]], about: { "@type": "SoftwareApplication", name: "Explore the Universe" } }));
   }
 }
 module.exports = { countryPage, hubs };

@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { buildYardSet, buildSotonLife } from './tt-yard-set.js';
 import { GY, mat, boxes, hash } from './tt-yard-kit.js';
+import { addPortDetail } from './tt-ports-detail.js';
 
 const slab = (x0, x1, z0, z1, top, c) => ({ p: [(x0 + x1) / 2, top - 3, (z0 + z1) / 2], s: [x1 - x0, 6, Math.abs(z1 - z0)], c });
 
@@ -78,6 +79,7 @@ export function buildPorts(lite) {
   // Queenstown (Cobh): sườn đồi xanh có nhà nhỏ, hai tàu nhỏ
   const cobh = mk('cobh', hills(-520, 3600, 120, 2.2, '#3f6a3a', '#8aa166'), houses(-520, 54, ['#c9ccd2', '#d9b06e', '#a8bfa0', '#c58f7f', '#9fb2c9'], 120, 2.2));
   cobh.add(tender(86, 54, -0.1, lampMat), tender(-84, 64, 0.25, lampMat));
+  addPortDetail(sets, lite);
   return {
     group: root,
     seaY: (id) => (id === 'yard' ? GY - 3 : 0),

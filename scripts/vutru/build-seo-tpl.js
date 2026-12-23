@@ -13,13 +13,13 @@ for (const lg of ["vi", "en"]) {
   FOOT[lg] = m ? m[0] : "";
 }
 const INIT = `<script>try{var t=localStorage.getItem("theme")}catch(e){}var R=document.documentElement;R.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");try{var f=parseInt(localStorage.getItem("ng-rp-fs"),10),S=[.92,1,1.15,1.3,1.5];if(f>=0&&f<S.length){R.style.setProperty("--ng-fs",S[f]);R.dataset.ngFs=f}if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches)R.classList.add("js-reveal")}catch(e){}</script>`;
-const CSS = ["/shared/fonts.css", "/shared-nav/np-nav.css", "/vu-tru/css/vt-seo.css", "/vu-tru/css/vt-seo-hero.css", "/vu-tru/css/vt-seo-cards.css", "/vu-tru/css/vt-seo-hover.css", "/shared-nav/np-footer.css"];
+const CSS = ["/shared/fonts.css", "/shared-nav/np-nav.css", "/vu-tru/css/vt-seo.css", "/vu-tru/css/vt-seo-hero.css", "/vu-tru/css/vt-seo-cards.css", "/vu-tru/css/vt-seo-hover.css", "/vu-tru/css/vt-seo-app.css", "/shared-nav/np-footer.css"];
 
 function shell(o) {
   const o2 = o.lang === "vi" ? "en" : "vi";
   const url = SITE + o.path;
   const ld = [
-    { "@type": "WebPage", "@id": url + "#page", url, name: o.title, description: o.desc, inLanguage: o.lang, isPartOf: { "@type": "WebSite", url: SITE + "/", name: "Play Hub" },
+    { "@type": "WebPage", "@id": url + "#page", url, name: o.title, description: o.desc, inLanguage: o.lang, isPartOf: { "@type": "WebSite", url: SITE + "/", name: "Night Play" },
       primaryImageOfPage: { "@type": "ImageObject", url: o.img }, dateModified: o.day, about: o.about },
     { "@type": "BreadcrumbList", itemListElement: o.crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c[0], item: SITE + c[1] })) },
   ];
@@ -37,7 +37,7 @@ function shell(o) {
 <meta name="description" content="${esc(o.desc)}">
 <link rel="canonical" href="${url}">
 ${alts}<meta property="og:type" content="website">
-<meta property="og:site_name" content="Play Hub">
+<meta property="og:site_name" content="Night Play">
 <meta property="og:locale" content="${o.lang === "vi" ? "vi_VN" : "en_US"}">
 <meta property="og:title" content="${esc(o.title)}">
 <meta property="og:description" content="${esc(o.desc)}">

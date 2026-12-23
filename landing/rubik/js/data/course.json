@@ -149,7 +149,7 @@
       ]
      ],
      "play": {
-      "setup": "x2 U' R' D2 F R F'",
+      "setup": "z2 U' R' D2 F R F'",
       "solution": "F R' F' D2 R U",
       "goal": "c:DF c:DR c:DL c:DB",
       "focus": "D DF DR DL DB",
@@ -193,7 +193,7 @@
       ]
      ],
      "play": {
-      "setup": "x2 U F2 R' D F' L",
+      "setup": "z2 U F2 R' D F' L",
       "solution": "L' F D' R F2 U'",
       "goal": "c:DF c:DR c:DL c:DB",
       "focus": "D DF DR DL DB",
@@ -1137,7 +1137,7 @@
       ]
      ],
      "play": {
-      "setup": "x2 R' D2 F D' R U' R'",
+      "setup": "z2 R' D2 F D' R U' R'",
       "solution": "R U R' D F' D2 R",
       "goal": "c:DF c:DR c:DL c:DB c:DFR c:FR",
       "focus": "D DF DR DL DB DFR FR",

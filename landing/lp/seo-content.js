@@ -11,6 +11,18 @@
     rv.forEach(function (el) { io.observe(el); });
   } else root.classList.remove("js-reveal");
 
+  /* hub Tìm hiểu: lọc thẻ theo tiêu đề (không dấu), ẩn nhóm rỗng */
+  var q = d.getElementById("hubQ");
+  if (q) {
+    var fold = function (t) { return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d"); };
+    var cards = all("#hubList .world"), grps = all("#hubList .grp"), none = d.querySelector(".hub-none");
+    q.addEventListener("input", function () {
+      var v = fold(q.value.trim()), n = 0;
+      cards.forEach(function (c) { var ok = !v || fold(c.textContent).indexOf(v) >= 0; c.hidden = !ok; if (ok) n++; });
+      grps.forEach(function (g) { g.hidden = !g.querySelector(".world:not([hidden])"); });
+      if (none) none.hidden = n > 0;
+    });
+  }
   var links = all(".toc a[href^='#']");
   if (!links.length || !("IntersectionObserver" in window)) return;
   var map = {}, cur = null;

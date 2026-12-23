@@ -41,13 +41,15 @@ module.exports = {
         lead: "Phát hiện ngày 1/9/1985, con tàu nằm ở độ sâu khoảng 3.800 m và đang tan dần vì gỉ và vi sinh vật.",
         paras: ["Xác tàu Titanic được đoàn của Robert Ballard phát hiện ngày 1/9/1985 ở độ sâu khoảng 3.800 m, cách bờ đảo Newfoundland chừng 600 km. Con tàu nằm thành hai nửa cách nhau khoảng 600 m trên đáy bùn: nửa mũi nằm thẳng, nửa đuôi bị xé nát hơn nhiều. Quanh đó là bãi vật dụng rải rác từ thân tàu.",
           "Tại đó chỉ robot và tàu lặn chuyên dụng mới xuống được. Cảnh xác tàu trong ứng dụng là dựng minh hoạ dựa trên ảnh và báo cáo khảo sát công khai như của NOAA, không phải bản quét, và nó không dựng hình ảnh người hay hài cốt. Phần so sánh 1912 và nay cho thấy gỗ mục, kim loại phủ gỉ ra sao.",
-          "Điều đáng chú ý là chính thân tàu đang trở thành một hệ sinh thái. Các khối rusticle do vi sinh vật tạo ra ăn dần sắt, và vi khuẩn Halomonas titanicae được mô tả khoa học năm 2010. Dưới đây là các thẻ thông tin, mỗi thẻ có mức chắc chắn và nguồn."] },
+          "Điều đáng chú ý là chính thân tàu đang trở thành một hệ sinh thái. Các khối rusticle do vi sinh vật tạo ra ăn dần sắt, và vi khuẩn Halomonas titanicae được mô tả khoa học năm 2010. Dưới đây là các thẻ thông tin, mỗi thẻ có mức chắc chắn và nguồn.",
+          "Phần xác tàu mở rộng còn có dòng thời gian các chuyến khảo sát từ 1985 đến nay và việc bảo vệ xác tàu, nhiệm vụ lái robot ROV tìm 8 hiện vật dưới đáy, và so sánh 1912 với hiện nay ở 6 nơi bằng thanh kéo trượt. Một trang tưởng nhớ ghi lại rằng đây là nơi yên nghỉ của hơn 1.500 người. Mọi thẻ đều ghi độ chắc chắn và nguồn."] },
       en: { name: "The wreck", title: "The Titanic wreck at 3,800 m: two halves, rusticles and iron-eating bacteria", kind: "The Atlantic seabed",
         desc: "The Titanic wreck lies about 3,800 m down, in two halves roughly 600 m apart. Rusticles, the bacterium Halomonas titanicae, how long it will last and how it is protected, with NOAA sources.",
         lead: "Found on 1 September 1985, the ship lies about 3,800 m down and is slowly dissolving through rust and microbes.",
         paras: ["The wreck of Titanic was found by Robert Ballard's team on 1 September 1985 at about 3,800 m, roughly 600 km from Newfoundland. The ship lies in two halves about 600 m apart on the muddy seabed: the bow section is upright, the stern far more broken up. Around them lies a debris field spread from the hull.",
           "Only robots and special submersibles can go that deep. The wreck scene in the app is an illustrative reconstruction based on public survey photos and reports such as NOAA's, not a scan, and it shows no people or remains. The 1912 versus today comparison shows how the wood has rotted and the metal become coated in rust.",
-          "What stands out is that the hull itself has become an ecosystem. Rusticles built by microbes slowly eat the iron, and the bacterium Halomonas titanicae was scientifically described in 2010. Below are the info cards, each with a certainty level and sources."] },
+          "What stands out is that the hull itself has become an ecosystem. Rusticles built by microbes slowly eat the iron, and the bacterium Halomonas titanicae was scientifically described in 2010. Below are the info cards, each with a certainty level and sources.",
+          "The expanded wreck section also adds a timeline of the surveys from 1985 to today and of the protection of the site, a mission where you steer a ROV to find 8 objects on the seabed, and a slider comparing 1912 with today at 6 places. A memorial page records that this is the resting place of more than 1,500 people. Every card carries a certainty label and sources."] },
     },
     "chuyen-di-dau-tien": {
       ic: "rocket", facts: ["launch-date", "departure-date", "length", "gross-tonnage", "boilers", "propellers"], places: ["xuong-harland", "cang-southampton", "cang-cherbourg", "cang-queenstown", "vi-tri-va-cham"], voyage: "all",
@@ -81,3 +83,5 @@ module.exports = {
     },
   },
 };
+const X2 = require("./seo-text-2.js");
+module.exports.slugs = module.exports.slugs.concat(X2.slugs); Object.assign(module.exports.pages, X2.pages);

@@ -23,4 +23,6 @@ export const settingsBody = () => h('div', null,
     segRow([[1, 'A'], [2, 'A+'], [3, 'A++'], [4, 'A+++']], S.fs, (v) => set({ fs: v }), t('set.fs')))),
   group(t('set.about'), cells(infoRow(t('about.model'), CREDIT)), h('a', { href: 'nguon/', class: 'tt-link' }, t('about.src'))));
 // credit nguyên văn theo giấy phép CC-BY-4.0 của mô hình (xem models/_candidates/remastered/license.txt, nguon/index.html)
-const CREDIT = 'This work is based on "RMS Titanic [remastered]" (https://sketchfab.com/3d-models/rms-titanic-remastered-aeca2e6622a54da5a90f14d51a0065e1) by Horizon (https://sketchfab.com/horizon5com) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/). Modified: reduced polygons, merged meshes, replaced textures.';
+const CREDIT = 'This work is based on "RMS Titanic [remastered]" (https://sketchfab.com/3d-models/rms-titanic-remastered-aeca2e6622a54da5a90f14d51a0065e1) by Horizon ' +
+  '(https://sketchfab.com/horizon5com) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/). Modified: reduced polygons, merged meshes, replaced ' +
+  'textures.';

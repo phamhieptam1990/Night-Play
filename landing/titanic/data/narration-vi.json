@@ -460,6 +460,282 @@
    "text": "Hơn một nghìn năm trăm người đã mất trong đêm mười bốn rạng mười lăm tháng tư năm một nghìn chín trăm mười hai. Cảnh này không dựng hình ảnh người hay hài cốt. Xin xem với sự tôn trọng.",
    "file": "audio/vi/wreck-card-honor.mp3",
    "soft": true
+  },
+  {
+   "id": "role-hang-nhat-1",
+   "text": "Sáng mười tháng Tư, bạn lên tàu qua cầu dành cho hạng nhất. Giữa trưa tàu rời bến.",
+   "file": "audio/vi/role-hang-nhat-1.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-nhat-2",
+   "text": "Sảnh trước phòng ăn là nơi mọi người gặp nhau, có nhạc của ban nhạc tàu.",
+   "file": "audio/vi/role-hang-nhat-2.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-nhat-3",
+   "text": "Buồng hạng nhất rộng rãi, có giường thật thay vì giường tầng.",
+   "file": "audio/vi/role-hang-nhat-3.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-nhat-4",
+   "text": "Cầu thang lớn dưới mái vòm kính nối các tầng hạng nhất, với chiếc đồng hồ trên tường.",
+   "file": "audio/vi/role-hang-nhat-4.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-nhat-5",
+   "text": "Tối chủ nhật, nhà hàng à la carte đông khách. Thuyền trưởng cũng dự một bữa tiệc ở đây.",
+   "file": "audio/vi/role-hang-nhat-5.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-nhat-6",
+   "text": "Phòng hút thuốc vẫn còn người trò chuyện. Khi tàu rung nhẹ, nhiều người chỉ nghĩ đó là một cú xóc.",
+   "file": "audio/vi/role-hang-nhat-6.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-nhat-7",
+   "text": "Sau nửa đêm, thuyền viên mở bạt xuồng và mời phụ nữ, trẻ em xuống trước.",
+   "file": "audio/vi/role-hang-nhat-7.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-nhat-8",
+   "text": "Từ boong dạo, bạn thấy những chiếc xuồng đầu tiên hạ xuống, nhiều chiếc chưa đầy chỗ.",
+   "file": "audio/vi/role-hang-nhat-8.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-nhat-end",
+   "text": "Trong số hành khách hạng nhất, khoảng sáu mươi hai phần trăm được cứu.",
+   "file": "audio/vi/role-hang-nhat-end.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "role-hang-nhi-1",
+   "text": "Bạn lên tàu cùng khoảng hai trăm tám mươi hành khách hạng nhì, hành lý chỉ có một vali.",
+   "file": "audio/vi/role-hang-nhi-1.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-nhi-2",
+   "text": "Buồng nhỏ gọn, giường tầng, sạch sẽ. Bạn chia buồng với một người lạ.",
+   "file": "audio/vi/role-hang-nhi-2.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-nhi-3",
+   "text": "Tối chủ nhật, nhiều người tụ lại phòng ăn để hát thánh ca.",
+   "file": "audio/vi/role-hang-nhi-3.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-nhi-4",
+   "text": "Bạn ngồi viết thư trong thư viện yên tĩnh, kể về những ngày đầu của hải trình.",
+   "file": "audio/vi/role-hang-nhi-4.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-nhi-5",
+   "text": "Một cú rung nhẹ chạy qua tàu. Không ai hoảng loạn, nhiều người chỉ đứng dậy nhìn ra ngoài.",
+   "file": "audio/vi/role-hang-nhi-5.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-nhi-6",
+   "text": "Nhân viên phục vụ gõ cửa từng buồng và bảo mọi người mặc áo phao lên boong.",
+   "file": "audio/vi/role-hang-nhi-6.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-nhi-7",
+   "text": "Ở mạn trái, thuyền viên chỉ cho phụ nữ và trẻ em xuống xuồng trước.",
+   "file": "audio/vi/role-hang-nhi-7.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-nhi-8",
+   "text": "Khi mũi chìm dần, đuôi tàu nâng cao và nhiều người dồn về phía sau.",
+   "file": "audio/vi/role-hang-nhi-8.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-nhi-end",
+   "text": "Trong số hành khách hạng nhì, khoảng bốn mươi hai phần trăm được cứu.",
+   "file": "audio/vi/role-hang-nhi-end.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "role-hang-ba-1",
+   "text": "Chiều mười một tháng Tư, thuyền nhỏ đưa bạn ra tàu đang neo ngoài khơi.",
+   "file": "audio/vi/role-hang-ba-1.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-ba-2",
+   "text": "Buồng của bạn nằm thấp trong thân tàu, giường tầng và ngăn nắp.",
+   "file": "audio/vi/role-hang-ba-2.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-ba-3",
+   "text": "Phòng chung có ghế gỗ và một cây đàn. Bạn gặp người từ nhiều nước đang đi cùng hướng.",
+   "file": "audio/vi/role-hang-ba-3.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-ba-4",
+   "text": "Phòng ăn hạng ba phục vụ theo lượt, bàn dài và bữa ăn no đủ.",
+   "file": "audio/vi/role-hang-ba-4.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-ba-5",
+   "text": "Bạn lên boong thoáng ở mũi tàu hít gió biển, nơi hành khách hạng ba được ra.",
+   "file": "audio/vi/role-hang-ba-5.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-ba-6",
+   "text": "Sau tiếng động lạ, bạn nghe tin nước đã vào một số buồng phía mũi.",
+   "file": "audio/vi/role-hang-ba-6.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-ba-7",
+   "text": "Giữa khu hạng ba và boong thuyền có nhiều hành lang và cổng. Tìm đường lên rất rối.",
+   "file": "audio/vi/role-hang-ba-7.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-ba-8",
+   "text": "Khi bạn lên tới boong, nhiều xuồng đã hạ. Bạn tiếp tục đi về phía đuôi.",
+   "file": "audio/vi/role-hang-ba-8.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-ba-9",
+   "text": "Đuôi tàu nâng cao khi mũi chìm. Hơn một nghìn người đứng đây trong những phút cuối.",
+   "file": "audio/vi/role-hang-ba-9.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-ba-end",
+   "text": "Trong số hành khách hạng ba, khoảng một phần tư được cứu.",
+   "file": "audio/vi/role-hang-ba-end.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "role-tho-dot-than-1",
+   "text": "Bạn ký hợp đồng vài ngày trước chuyến đi và lên tàu từ sớm, qua lối dành cho thuỷ thủ đoàn.",
+   "file": "audio/vi/role-tho-dot-than-1.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-tho-dot-than-2",
+   "text": "Trong buồng nồi hơi nóng và ồn. Bạn xúc than vào lò suốt ca làm việc.",
+   "file": "audio/vi/role-tho-dot-than-2.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-tho-dot-than-3",
+   "text": "Phía sau là khoang máy, nơi hơi nước của bạn biến thành chuyển động của chân vịt.",
+   "file": "audio/vi/role-tho-dot-than-3.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-tho-dot-than-4",
+   "text": "Ca của bạn bốn giờ rồi nghỉ tám giờ. Mỗi ngày tàu cần hàng trăm tấn than.",
+   "file": "audio/vi/role-tho-dot-than-4.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-tho-dot-than-5",
+   "text": "Chuông báo vang lên. Cửa kín nước đóng từ đài chỉ huy, và bạn chạy qua trước khi nó khép.",
+   "file": "audio/vi/role-tho-dot-than-5.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-tho-dot-than-6",
+   "text": "Các kỹ sư ở lại phòng phát điện để giữ đèn sáng cho đến những phút cuối.",
+   "file": "audio/vi/role-tho-dot-than-6.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-tho-dot-than-7",
+   "text": "Thợ đốt than được lệnh hạ lửa và xả hơi để nồi hơi không nổ khi nước tràn vào.",
+   "file": "audio/vi/role-tho-dot-than-7.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-tho-dot-than-8",
+   "text": "Bạn lên boong. Một số người trong bộ phận của bạn được phân vào xuồng làm người chèo.",
+   "file": "audio/vi/role-tho-dot-than-8.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-tho-dot-than-end",
+   "text": "Trong bộ phận máy, khoảng hai mươi hai phần trăm được cứu.",
+   "file": "audio/vi/role-tho-dot-than-end.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "role-vo-tuyen-1",
+   "text": "Phòng nhỏ trên boong thuyền có máy phát tia lửa, và chỉ hai người thay phiên trực.",
+   "file": "audio/vi/role-vo-tuyen-1.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-vo-tuyen-2",
+   "text": "Phần lớn thời gian, bạn gửi điện cho hành khách qua trạm Cape Race.",
+   "file": "audio/vi/role-vo-tuyen-2.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-vo-tuyen-3",
+   "text": "Suốt ngày nhiều tàu báo có băng. Có cảnh báo tới đài chỉ huy, có cảnh báo thì chưa chắc.",
+   "file": "audio/vi/role-vo-tuyen-3.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-vo-tuyen-4",
+   "text": "Một tàu gần đó báo đang bị băng vây, nhưng bạn đang bận với trạm Cape Race và bảo họ im.",
+   "file": "audio/vi/role-vo-tuyen-4.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-vo-tuyen-5",
+   "text": "Sau nửa đêm thuyền trưởng cho lệnh: gọi cầu cứu và báo vị trí tàu.",
+   "file": "audio/vi/role-vo-tuyen-5.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-vo-tuyen-6",
+   "text": "Nhiều tàu nghe thấy. Carpathia nhận ra tín hiệu và đổi hướng cứu hộ ngay.",
+   "file": "audio/vi/role-vo-tuyen-6.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-vo-tuyen-7",
+   "text": "Gần hai giờ sáng, thuyền trưởng cho phép hai người rời vị trí. Phillips vẫn gửi thêm một lúc.",
+   "file": "audio/vi/role-vo-tuyen-7.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-vo-tuyen-8",
+   "text": "Cuối cùng, nước tràn lên boong. Bride ở dưới xuồng gấp B bị úp.",
+   "file": "audio/vi/role-vo-tuyen-8.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-vo-tuyen-end",
+   "text": "Trong thuỷ thủ đoàn, khoảng hai mươi bốn phần trăm được cứu.",
+   "file": "audio/vi/role-vo-tuyen-end.mp3",
+   "cert": "certain"
   }
  ]
 }

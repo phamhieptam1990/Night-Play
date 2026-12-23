@@ -1,4 +1,5 @@
 @import url("np-nav-tiles.css");
+@import url("np-nav-modern.css");
 /* Menu chung Night Play. Desktop/iPad ngang (>=900px): "đảo kính" nổi + mega-panel thẻ nổi. Điện thoại/iPad dọc (<900px): viên thuốc kính nổi ở đáy + sheet.
    Mọi màu qua biến --np-*; 4 màu nhóm (--np-ex/le/ng/gm-*) định nghĩa 1 lần ở đây; chữ/icon dùng -ink, nền viên dùng -tint, nút đặc dùng -solid + --np-gon. */
 .np-nav[data-th="dark"], .np-ov[data-th="dark"], .np-mega[data-th="dark"], .np-topbar[data-th="dark"], .np-thpop[data-th="dark"] {
@@ -71,8 +72,6 @@
   .np-nav.np-dim:hover, .np-nav.np-dim:focus-within { opacity: 1; }
   html.np-pad body { padding-top: var(--np-top); }
   .np-lb { white-space: nowrap; overflow-wrap: normal; }
-  .np-tight .np-it:not([aria-current]):not([aria-expanded="true"]) .np-lb { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .np-tight .np-it:not([aria-current]):not([aria-expanded="true"]) { padding: 0 11px; }
 }
 @media (min-width: 600px) and (max-width: 1199px) {
   .np-nav { transition: opacity .25s ease, transform .3s cubic-bezier(.32, .72, 0, 1); }
@@ -86,7 +85,7 @@
 
 /* chật (đo theo bề rộng thanh, không theo màn): thu khoảng cách, bỏ chữ thương hiệu, ô tìm thành nút icon; không bao giờ tràn ra ngoài khung */
 @container (max-width: 1130px) { .np-items { gap: 0; } .np-it { padding: 0 9px 0 8px; gap: 6px; } .np-brand span { display: none; } .np-tb-search { min-width: 40px; } .np-tb-search .np-sl, .np-tb-search .np-kb { display: none; } }
-@container (max-width: 980px) { .np-it:not([aria-current]):not([aria-expanded="true"]) .np-lb { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .np-chev { display: none; } }
+@container (max-width: 980px) { .np-chev { display: none; } }
 /* nút tìm kiếm dạng viên thuốc có chữ gợi ý + phím tắt "/" (chỉ khi đủ rộng và có chuột) */
 @media (min-width: 1240px) {
   .np-tb-search { gap: 8px; padding: 0 8px 0 13px; border-radius: 20px; min-width: 180px; justify-content: start; grid-auto-flow: column; justify-content: start; color: var(--np-mut); font-weight: 560; font-size: .9rem; }

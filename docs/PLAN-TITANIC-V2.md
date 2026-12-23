@@ -63,10 +63,10 @@ Mỗi tương tác ≤30 s, chơi bằng chạm trên điện thoại, có thẻ
   - Đón **705 người** sống sót (một số nguồn 705–712, ghi dải); thuyền trưởng Rostron tổ chức lễ tưởng niệm ngắn; về New York tối 18/4.
 - **Cảnh trong app**: (1) trong Đêm định mệnh có thể chuyển sang góc nhìn Carpathia (đài chỉ huy, phòng vô tuyến) lúc nhận tin và lúc lao tới; (2) cảnh bình minh: Carpathia dừng giữa băng, xuồng Titanic cập mạn, người lên bằng thang dây/ghế đu (bóng người, không cảnh đau thương); (3) bản đồ khoảng cách Carpathia ↔ Titanic ↔ Californian theo giờ; (4) thẻ "Số phận Carpathia": bị tàu ngầm U-55 đánh chìm 17/7/1918, xác tìm thấy năm 2000.
 - **Trạng thái 2026-12-23 (v1062):** đã có mô hình thủ tục `js/tt-carpathia.js` (165 m, ống khói đỏ gạch Cunard, dải trắng, 4 cột có cờ, đèn, pháo hiệu), tới ~03:20, dừng ~04:00, xuồng chèo tới mạn, thẻ vi/en ở mốc 04:00 và 08:30 (`tt-carpathia-i18n.js`). Ảnh tham khảo `docs/titanic-ref/carpathia-*.jpg`. **Còn phải làm (W6):**
-  - [ ] Thượng tầng bớt vuông vức theo ảnh Malta/New York: boong dạo có mái chìa + cột, lan can, ống thông gió cổ ngỗng, nhà buồng lái có cửa sổ; thân có tấm tôn/đinh tán nhẹ; chấm lại ảnh ghép ≥4/5 cả 4 tiêu chí (bỏ vệt bọt trắng ở mép nước nếu còn).
-  - [ ] Chạm vào Carpathia trong cảnh 3D (raycast) mở thẻ thông tin, ở mọi mốc tàu đang hiện; vùng chạm đủ lớn trên điện thoại.
-  - [ ] Cảnh người lên tàu: xuồng cập mạn, thang dây/ghế đu và túi bạt kéo trẻ em (theo lời khai), bóng người stylized, không cảnh đau thương; góc máy gần mạn lúc bình minh.
-  - [ ] Góc nhìn từ buồng lái Carpathia: lúc ~00:20 nhận CQD (phòng vô tuyến, Cottam), lúc lao tới (thuyền trưởng Rostron, canh băng, pháo hiệu), lúc tới nơi thấy pháo sáng xuồng số 2 và băng lúc rạng sáng.
+  - [x] (làm 2026-12-23, ảnh ghép chưa chấm lại) Thượng tầng bớt vuông vức theo ảnh Malta/New York: boong dạo có mái chìa + cột, lan can, ống thông gió cổ ngỗng, nhà buồng lái có cửa sổ; thân có tấm tôn/đinh tán nhẹ; chấm lại ảnh ghép ≥4/5 cả 4 tiêu chí (bỏ vệt bọt trắng ở mép nước nếu còn).
+  - [x] Chạm vào Carpathia trong cảnh 3D (raycast) mở thẻ thông tin, ở mọi mốc tàu đang hiện; vùng chạm đủ lớn trên điện thoại.
+  - [x] Cảnh người lên tàu: xuồng cập mạn, thang dây/ghế đu và túi bạt kéo trẻ em (theo lời khai), bóng người stylized, không cảnh đau thương; góc máy gần mạn lúc bình minh.
+  - [x] Góc nhìn từ buồng lái Carpathia: lúc ~00:20 nhận CQD (phòng vô tuyến, Cottam), lúc lao tới (thuyền trưởng Rostron, canh băng, pháo hiệu), lúc tới nơi thấy pháo sáng xuồng số 2 và băng lúc rạng sáng.
 - Tàu Californian (Leyland Line) giữ dạng ánh đèn xa như v1; có thể thêm mô hình đơn giản ở bản đồ.
 - Xuồng cứu sinh Titanic cũng chỉnh đúng loại: 14 xuồng gỗ tiêu chuẩn, 2 xuồng cấp cứu (cutter), 4 xuồng gấp Engelhardt (A–D).
 

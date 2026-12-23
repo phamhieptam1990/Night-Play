@@ -5,7 +5,7 @@
   const TXT = {
     vi: {
       range: "Khoảng", d7: "7 ngày", d14: "14 ngày", d30: "30 ngày", reload: "Tải lại",
-      traffic: "Lượt mở trang theo site", today: "Hôm nay", total: "Tổng", avg: "TB/ngày", s_learn: "Học Vui", s_ngoaingu: "Học Vui Ngoại Ngữ", s_home: "Trang chủ", s_popplay: "Pop Play", s_cozyplay: "Cozy & Night Play", s_subscribe: "Mua gói",
+      traffic: "Lượt mở trang theo site", today: "Hôm nay", total: "Tổng", avg: "TB/ngày", s_learn: "Học Vui", s_ngoaingu: "Học Vui Ngoại Ngữ", s_home: "Trang chủ", s_popplay: "Pop Play", s_cozyplay: "Cozy & Night Play", s_subscribe: "Mua gói", s_vutru: "Vũ Trụ (app)", s_titanic: "Titanic (app)", s_rubik: "Rubik (app)", seoTitle: "Bài hướng dẫn theo mảng (7 / 30 ngày)", seoNone: "Chưa có lượt",
       trafHint: "Chỉ đếm lượt mở trang, ẩn danh (không IP, không cookie; bỏ qua người bật Do Not Track). Học Vui và Ngoại Ngữ bắt đầu đếm từ khi bản này được deploy.",
       ai: "AI Ngoại Ngữ", usersToday: "Tài khoản dùng hôm nay", turnsToday: "Lượt AI hôm nay", sttToday: "Lượt nghe giọng hôm nay", blockedAcc: "Tài khoản đang bị chặn", turnsPeriod: "Lượt AI trong kỳ", aiDays: "Lượt AI mỗi ngày",
       aiHint: "Chỉ tính người có tài khoản (gói trả phí hoặc email + mã). Người chưa đăng nhập chỉ bị giới hạn theo thiết bị/IP nên không hiện ở đây. Trạng thái chặn có hiệu lực sau tối đa ~20 giây.",
@@ -19,7 +19,7 @@
     },
     en: {
       range: "Range", d7: "7 days", d14: "14 days", d30: "30 days", reload: "Reload",
-      traffic: "Page views by site", today: "Today", total: "Total", avg: "Avg/day", s_learn: "Hoc Vui (kids)", s_ngoaingu: "Hoc Vui Languages", s_home: "Home", s_popplay: "Pop Play", s_cozyplay: "Cozy & Night Play", s_subscribe: "Subscribe",
+      traffic: "Page views by site", today: "Today", total: "Total", avg: "Avg/day", s_learn: "Hoc Vui (kids)", s_ngoaingu: "Hoc Vui Languages", s_home: "Home", s_popplay: "Pop Play", s_cozyplay: "Cozy & Night Play", s_subscribe: "Subscribe", s_vutru: "Universe (app)", s_titanic: "Titanic (app)", s_rubik: "Rubik (app)", seoTitle: "Guide pages by area (7 / 30 days)", seoNone: "No visits yet",
       trafHint: "Page opens only, anonymous (no IP, no cookies; Do Not Track is respected). Kids and Languages start counting once this version is deployed.",
       ai: "Language AI", usersToday: "Accounts using AI today", turnsToday: "AI turns today", sttToday: "Speech turns today", blockedAcc: "Blocked accounts", turnsPeriod: "AI turns in range", aiDays: "AI turns per day",
       aiHint: "Only people with an account (paid plan or email + code). Signed-out users are limited by device/IP only, so they don't appear here. A block takes effect within ~20 seconds.",
@@ -48,7 +48,11 @@
     if (!st.sites) return "";
     const cards = st.sites.sites.map((s) => '<div class="card nga-site' + (s.site === "learn" || s.site === "ngoaingu" ? " main" : "") + '"><b>' + esc(tx("s_" + s.site)) + '</b><span class="v">' + nf(s.today) + "</span><small>" + esc(tx("today")) + " · " + esc(tx("total")) + " " + nf(s.total) + " · " + esc(tx("avg")) + " " + nf(s.avg) + "</small>" +
       bars(s.series.map((r) => ({ day: r.day, v: r.views })), "nga-spark") + "</div>").join("");
-    return '<div class="card evlist"><h3>' + esc(tx("traffic")) + '</h3><p class="evhint">' + esc(tx("trafHint")) + '</p><div class="nga-sites">' + cards + "</div></div>";
+    const seo = st.sites.seo || {};
+    const seoCols = ["vutru", "titanic", "rubik"].map((k) => '<div class="card nga-site"><b>' + esc(tx("s_" + k)) + "</b>" + ((seo[k] || []).length ? (seo[k] || []).map((r) =>
+      '<div class="lv-row"><span class="lv-name" title="' + esc(r.page) + '">' + esc(r.page) + "</span><b>" + nf(r.d7) + " / " + nf(r.d30) + "</b></div>").join("") : "<small>" + esc(tx("seoNone")) + "</small>") + "</div>").join("");
+    return '<div class="card evlist"><h3>' + esc(tx("traffic")) + '</h3><p class="evhint">' + esc(tx("trafHint")) + '</p><div class="nga-sites">' + cards + "</div>" +
+      "<h3>" + esc(tx("seoTitle")) + '</h3><div class="nga-sites">' + seoCols + "</div></div>";
   }
   function summaryHtml() {
     const s = st.ai && st.ai.summary; if (!s) return "";

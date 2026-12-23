@@ -10,7 +10,7 @@
       "bậc đá trắng cong tròn ở phía dưới",
       "cột/vách gỗ ốp panel sáng"
     ],
-    "cam": "31,7.6,-1,-12,6,65"
+    "cam": "31,7.6,-1,-12,14,65"
   },
   {
     "zone": "grand-staircase",
@@ -114,7 +114,7 @@
       "ghế gấm hoa lớn và sofa tựa lưng cong",
       "trần lồi ốp khung vuông"
     ],
-    "cam": ""
+    "cam": "8.6,17,-2.4,174,-3,66"
   },
   {
     "zone": "cafe-parisien",
@@ -153,7 +153,7 @@
       "cửa sổ dài sát mạn tàu",
       "sàn gỗ tối ván dài"
     ],
-    "cam": ""
+    "cam": "-39,17,-4.5,85,-4,66"
   },
   {
     "zone": "verandah",
@@ -192,7 +192,7 @@
       "dây cáp chéo nhiều sợi",
       "băng ghế gỗ sát vách mạn"
     ],
-    "cam": ""
+    "cam": "12,18.95,8.6,180,8,62"
   },
   {
     "zone": "marconi",
@@ -205,7 +205,7 @@
       "ống loa kèn đồng bên phải",
       "bàn gỗ đầy giấy và máy điện báo"
     ],
-    "cam": ""
+    "cam": "51.4,18.95,-0.2,182,-8,72"
   },
   {
     "zone": "cabin-b52",
@@ -218,7 +218,7 @@
       "tường ốp panel gỗ với vải sẫm phía trên",
       "đèn bàn chụp vải trên bàn gỗ"
     ],
-    "cam": ""
+    "cam": "18.2,14.05,10.8,5,-6,66"
   },
   {
     "zone": "cabin-b52",
@@ -244,7 +244,7 @@
       "bản đồ tuyến trong khung gỗ",
       "cột vuông ốp gỗ tròn đỉnh corinth"
     ],
-    "cam": ""
+    "cam": "26.8,18.85,0.6,178,-3,66"
   },
   {
     "zone": "turkish-bath",
@@ -257,7 +257,7 @@
       "trụ gỗ chạm có đèn treo",
       "vách buồng tắm kim loại và kính"
     ],
-    "cam": ""
+    "cam": "7,2.3,3.9,-65,-8,64"
   },
   {
     "zone": "reading-writing-room",
@@ -270,7 +270,7 @@
       "ghế bành bọc nhung kiểu cổ điển",
       "đèn chùm pha lê trên trần"
     ],
-    "cam": ""
+    "cam": "13,17.05,-5.8,80,-3,68"
   },
   {
     "zone": "general-3",
@@ -283,7 +283,7 @@
       "khung tranh chữ nhật trên tường",
       "cột thép trắng đỡ trần"
     ],
-    "cam": ""
+    "cam": "-98,8.05,-3.2,6,-4,68"
   },
   {
     "zone": "dining-3",
@@ -296,7 +296,7 @@
       "cột thép trắng đỡ trần",
       "tranh quảng cáo treo vách"
     ],
-    "cam": ""
+    "cam": "-85.2,2.55,-0.8,4,-8,66"
   },
   {
     "zone": "promenade-a",
@@ -309,7 +309,7 @@
       "ống thép lớn chạy trên trần",
       "cửa sổ vòm kính tròn"
     ],
-    "cam": ""
+    "cam": "23,17.05,12.4,180,-6,62"
   },
   {
     "zone": "funnels",
@@ -322,7 +322,8 @@
       "cần cẩu giàn sắt cao bên phải",
       "thân tàu sơn tối có viền trắng ở mũi"
     ],
-    "cam": ""
+    "cam": "",
+    "orbit": "side"
   },
   {
     "zone": "propellers",
@@ -335,7 +336,7 @@
       "thân tàu sơn đinh tán hàng",
       "công nhân đứng ở đáy ụ"
     ],
-    "cam": ""
+    "cam": "-141.5,-10.6,0,0,16,72"
   },
   {
     "zone": "crows-nest",

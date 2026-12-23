@@ -15,7 +15,7 @@ const srcBy = Object.fromEntries(sources.map((s) => [s.code, s]));
 const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date());
 const OG = SITE + "/moi/img/og-kham-pha-titanic.png", pre = (l) => (l === "vi" ? "" : "/en");
 const pUrl = (l, slug) => `${pre(l)}/titanic/${slug}/`, T = (o, l) => (o && (o[l] || o.vi)) || "";
-const HERO = { "cau-thang-lon": "ngay", "dem-dinh-menh": "dem", "xac-tau": "dem", "chuyen-di-dau-tien": "ngay", "boi-canh-lich-su": "ngay" };
+const HERO = { "cau-thang-lon": "ngay", "dem-dinh-menh": "dem", "xac-tau": "dem", "chuyen-di-dau-tien": "ngay", "boi-canh-lich-su": "ngay", "tour-theo-vai": "ngay", "tai-sao-tau-chim": "dem" };
 const S = {
   vi: { home: "Khám Phá Titanic", cta: "Khám phá Titanic 3D", ctaSub: "Chạy ngay trên trình duyệt, miễn phí, không cần cài đặt.", cert: { certain: "Chắc chắn", estimate: "Ước tính", disputed: "Còn tranh cãi" },
     nums: "Số liệu", tl: "Diễn biến theo giờ tàu", pl: "Địa điểm trên tàu", wk: "Thông tin xác tàu", cmp: "1912 và hiện nay", vy: "Các chặng hải trình", srcs: "Nguồn tư liệu",
@@ -56,22 +56,22 @@ const codesOf = (slug) => { const P = TXT.pages[slug], set = new Set(["US-INQ", 
 
 /* script đầu trang: chọn theme + cỡ chữ + bật hiệu ứng hiện dần (cùng khoá localStorage với trang Vũ Trụ) */
 const INIT = '<script>try{var t=localStorage.getItem("theme")}catch(e){}var R=document.documentElement;R.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");try{var f=parseInt(localStorage.getItem("ng-rp-fs"),10),S=[.92,1,1.15,1.3,1.5];if(f>=0&&f<S.length){R.style.setProperty("--ng-fs",S[f]);R.dataset.ngFs=f}if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches)R.classList.add("js-reveal")}catch(e){}</script>';
-const CSS = ["/shared/fonts.css", "/shared-nav/np-nav.css", "/vu-tru/css/vt-seo.css", "/vu-tru/css/vt-seo-hero.css", "/vu-tru/css/vt-seo-cards.css", "/vu-tru/css/vt-seo-hover.css", "/titanic/css/tt-seo.css", "/shared-nav/np-footer.css"];
+const CSS = ["/shared/fonts.css", "/shared-nav/np-nav.css", "/vu-tru/css/vt-seo.css", "/vu-tru/css/vt-seo-hero.css", "/vu-tru/css/vt-seo-cards.css", "/vu-tru/css/vt-seo-hover.css", "/titanic/css/tt-seo.css", "/vu-tru/css/vt-seo-app.css", "/shared-nav/np-footer.css"];
 const FOOT = {};
 for (const lg of ["vi", "en"]) { const h = fs.readFileSync(path.join(ROOT, lg === "vi" ? "index.html" : "en/index.html"), "utf8"); FOOT[lg] = (h.match(/<!--np-footer:start-->[\s\S]*?<!--np-footer:end-->/) || [""])[0]; }
 
 function shell(o) {
   const l = o.lang, o2 = l === "vi" ? "en" : "vi", url = SITE + o.path, ic = esc(o.desc);
   const ld = [{ "@type": "Article", "@id": url + "#article", headline: o.title, description: o.desc, inLanguage: l, url, image: [SITE + o.img], datePublished: "2026-12-22", dateModified: day,
-      author: { "@type": "Organization", name: "Play Hub" }, publisher: { "@type": "Organization", name: "Play Hub", url: SITE + "/" }, mainEntityOfPage: url, about: { "@type": "Thing", name: "RMS Titanic", sameAs: "https://en.wikipedia.org/wiki/Titanic" },
+      author: { "@type": "Organization", name: "Night Play" }, publisher: { "@type": "Organization", name: "Night Play", url: SITE + "/" }, mainEntityOfPage: url, about: { "@type": "Thing", name: "RMS Titanic", sameAs: "https://en.wikipedia.org/wiki/Titanic" },
       citation: o.cites.map((s) => ({ "@type": "CreativeWork", name: T(s.name, l), url: s.url })) },
     { "@type": "BreadcrumbList", itemListElement: o.crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c[0], item: SITE + c[1] })) }];
   const ldS = JSON.stringify({ "@context": "https://schema.org", "@graph": ld }).replace(/</g, "\\u003c");
   const alts = `<link rel="alternate" hreflang="${l}" href="${url}">\n<link rel="alternate" hreflang="${o2}" href="${SITE + o.alt}">\n<link rel="alternate" hreflang="x-default" href="${SITE + (l === "vi" ? o.path : o.alt)}">\n`;
   const img = SITE + o.img;
   return `<!DOCTYPE html>\n<html lang="${l}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<meta name="color-scheme" content="dark light">\n<meta name="theme-color" content="#05070f">
-<meta name="robots" content="index, follow, max-image-preview:large">\n<title>${esc(o.title.length > 62 ? o.title : o.title + " | Play Hub")}</title>\n<meta name="description" content="${ic}">\n<link rel="canonical" href="${url}">\n${alts}<meta property="og:type" content="article">
-<meta property="og:site_name" content="Play Hub">\n<meta property="og:locale" content="${l === "vi" ? "vi_VN" : "en_US"}">\n<meta property="og:title" content="${esc(o.title)}">\n<meta property="og:description" content="${ic}">\n<meta property="og:url" content="${url}">
+<meta name="robots" content="index, follow, max-image-preview:large">\n<title>${esc(o.title.length > 62 ? o.title : o.title + " | Night Play")}</title>\n<meta name="description" content="${ic}">\n<link rel="canonical" href="${url}">\n${alts}<meta property="og:type" content="article">
+<meta property="og:site_name" content="Night Play">\n<meta property="og:locale" content="${l === "vi" ? "vi_VN" : "en_US"}">\n<meta property="og:title" content="${esc(o.title)}">\n<meta property="og:description" content="${ic}">\n<meta property="og:url" content="${url}">
 <meta property="og:image" content="${OG}">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="${esc(o.title)}">\n<meta name="twitter:description" content="${ic}">\n<meta name="twitter:image" content="${OG}">
 <link rel="icon" href="/shared/favicon.svg" type="image/svg+xml">\n${INIT}\n<link rel="preload" href="/shared/fonts/inter-var-latin-vi.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="${o.img}" as="image" type="image/webp" fetchpriority="high">
 ${CSS.map((h) => `<link rel="stylesheet" href="${h}">`).join("\n")}\n<script type="application/ld+json">${ldS}</script>\n${NAVSHELL.shellHead("titanic")}\n</head>\n<body class="seo" data-lang="${l}">\n${NAVSHELL.shellBody(l, "titanic")}
@@ -89,7 +89,7 @@ for (const l of ["vi", "en"]) {
   const s = S[l], o2 = l === "vi" ? "en" : "vi";
   for (const slug of TXT.slugs) {
     const P = TXT.pages[slug], X = P[l], img = `/lp/img/titanic/${HERO[slug]}.webp`, cites = codesOf(slug).map((c) => srcBy[c]);
-    const crumbs = [["Play Hub", l === "vi" ? "/" : "/en/"], [s.home, l === "vi" ? "/titanic/" : "/en/titanic/"], [X.name, pUrl(l, slug)]];
+    const crumbs = [["Night Play", l === "vi" ? "/" : "/en/"], [l === "vi" ? "Tìm hiểu" : "Learn", l === "vi" ? "/bai-viet/" : "/en/learn/"], [s.home, l === "vi" ? "/titanic/" : "/en/titanic/"], [X.name, pUrl(l, slug)]];
     const hero = heroOf({ lang: l, crumbs, alt: pUrl(o2, slug), kind: X.kind, h1: X.name, lead: X.lead, go: slug, img, imgAlt: X.name + " – RMS Titanic" });
     const rest = TXT.slugs.filter((x) => x !== slug).map((x) => ({ href: pUrl(l, x), name: TXT.pages[x][l].name, sub: TXT.pages[x][l].kind }));
     const main = `<div class="wrap seo-body">${sections(slug, l).join("")}</div>` + band(l, img, s.ctaSub, slug)
@@ -99,7 +99,7 @@ for (const l of ["vi", "en"]) {
   }
 }
 { // trang chỉ mục tiếng Anh: /en/titanic/ (bản vi của ứng dụng là /titanic/ nên không cần chỉ mục vi riêng)
-  const l = "en", s = S.en, img = "/lp/img/titanic/dem.webp", crumbs = [["Play Hub", "/en/"], [s.home, "/en/titanic/"]];
+  const l = "en", s = S.en, img = "/lp/img/titanic/dem.webp", crumbs = [["Night Play", "/en/"], [s.home, "/en/titanic/"]];
   const hero = heroOf({ lang: l, crumbs, alt: "/titanic/", kind: "RMS Titanic · 1912", h1: s.home, lead: "Walk the decks of RMS Titanic in 3D, relive the night of 14-15 April 1912 and descend to the wreck 3,800 m down. Free, sourced, in your browser.", img, imgAlt: "RMS Titanic at night in 3D" });
   const main = `<div class="wrap seo-body">${ui.sect(s.all, ui.cards(TXT.slugs.map((x) => ({ href: pUrl(l, x), name: TXT.pages[x].en.name, sub: TXT.pages[x].en.desc }))))}${ui.sect(s.legend, ui.textCard("chart", s.legendT))}</div>` + band(l, img, s.ctaSub);
   big += write("en/titanic", shell({ lang: l, path: "/en/titanic/", alt: "/titanic/", title: s.hubT, desc: "Explore Titanic: a free 3D tour of RMS Titanic by day and night, the night of the sinking hour by hour, the wreck at 3,800 m and the historical context, with sources.",

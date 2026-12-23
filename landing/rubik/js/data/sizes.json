@@ -66,34 +66,34 @@
     "2×2: the first layer"
    ],
    "short": [
-    "Đưa từng góc vào tầng dưới bằng R' D' R D",
-    "Bring each corner into the bottom layer with R' D' R D"
+    "Đưa từng góc vào tầng dưới bằng R U R' U'",
+    "Bring each corner into the bottom layer with R U R' U'"
    ],
    "body": [
     [
-     "Mục tiêu: một mặt (ví dụ mặt dưới) cùng một màu và các màu bên của tầng đó khớp từng cặp. Cách làm giống bốn góc trắng của 3×3: đặt góc cần đưa vào ngay trên chỗ của nó, rồi lặp R' D' R D cho tới khi nó nằm đúng.",
+     "Mục tiêu: một mặt (ví dụ mặt dưới) cùng một màu và các màu bên của tầng đó khớp từng cặp. Cách làm giống bốn góc trắng của 3×3: đặt góc cần đưa vào ngay trên chỗ của nó, rồi lặp R U R' U' cho tới khi nó nằm đúng.",
      "Đừng dừng giữa chừng: có thể cần 1, 3 hoặc 5 lần lặp. Làm xong một góc rồi tới góc kế."
     ],
     [
-     "Goal: one face (say the bottom) is a single colour and the side colours of that layer match in pairs. Same idea as the 3×3 white corners: put the corner right above its slot, then repeat R' D' R D until it fits.",
+     "Goal: one face (say the bottom) is a single colour and the side colours of that layer match in pairs. Same idea as the 3×3 white corners: put the corner right above its slot, then repeat R U R' U' until it fits.",
      "Do not stop halfway: it can take 1, 3 or 5 repeats. Finish one corner, then the next."
     ]
    ],
    "play": {
-    "setup": "D' R' D R",
-    "solution": "R' D' R D",
+    "setup": "U R U' R'",
+    "solution": "R U R' U'",
     "goal": "layer:D",
     "focus": "",
-    "alg": "R' D' R D",
-    "demo": "R' D' R D",
+    "alg": "R U R' U'",
+    "demo": "R U R' U'",
     "hint": [
-     "Làm R' D' R D rồi nhìn góc; chưa vào thì lặp.",
-     "Do R' D' R D and look; repeat if not in yet."
+     "Làm R U R' U' rồi nhìn góc; chưa vào thì lặp.",
+     "Do R U R' U' and look; repeat if not in yet."
     ],
     "say": [
      [
-      "Lặp R' D' R D cho tới khi góc vào chỗ.",
-      "Repeat R' D' R D until the corner fits."
+      "Lặp R U R' U' cho tới khi góc vào chỗ.",
+      "Repeat R U R' U' until the corner fits."
      ],
      [
       "Tới bạn: hoàn thành tầng dưới.",
@@ -165,24 +165,24 @@
    ],
    "body": [
     [
-     "Bước cuối: đưa 4 góc về đúng chỗ. Công thức hoán vị góc của 3×3 chạy y hệt trên 2×2: R' B R' F2 R B' R' F2 R2. Nó giữ một góc đứng yên và đổi vòng ba góc còn lại.",
-     "Tìm góc đã đúng chỗ (xoay mặt U để thử), đặt nó ở sau-trái rồi làm công thức. Chưa có góc nào đúng thì làm một lần ở vị trí bất kỳ. Xong là cả khối giải xong."
+     "Bước cuối: đưa 4 góc về đúng chỗ. Công thức hoán vị góc của 3×3 chạy y hệt trên 2×2: R' F R' B2 R F' R' B2 R2. Nó giữ một góc đứng yên và đổi vòng ba góc còn lại.",
+     "Tìm góc đã đúng chỗ (xoay mặt U để thử), đặt nó ở trước-trái (trên) rồi làm công thức. Chưa có góc nào đúng thì làm một lần ở vị trí bất kỳ. Xong là cả khối giải xong."
     ],
     [
-     "Last step: put the 4 corners in their places. The 3×3 corner-permutation algorithm works identically on the 2×2: R' B R' F2 R B' R' F2 R2. It keeps one corner still and cycles the other three.",
-     "Find a corner that is already home (turn U to try), put it at the back-left and run the algorithm. If none is right, run it once anywhere. Then the cube is solved."
+     "Last step: put the 4 corners in their places. The 3×3 corner-permutation algorithm works identically on the 2×2: R' F R' B2 R F' R' B2 R2. It keeps one corner still and cycles the other three.",
+     "Find a corner that is already home (turn U to try), put it at the front-left (top) and run the algorithm. If none is right, run it once anywhere. Then the cube is solved."
     ]
    ],
    "play": {
-    "setup": "R2 F2 R B R' F2 R B' R",
-    "solution": "R' B R' F2 R B' R' F2 R2",
+    "setup": "R2 B2 R F R' B2 R F' R",
+    "solution": "R' F R' B2 R F' R' B2 R2",
     "goal": "solved",
     "focus": "",
-    "alg": "R' B R' F2 R B' R' F2 R2",
-    "demo": "R' B R' F2 R B' R' F2 R2",
+    "alg": "R' F R' B2 R F' R' B2 R2",
+    "demo": "R' F R' B2 R F' R' B2 R2",
     "hint": [
-     "Đặt góc đúng ở sau-trái rồi làm công thức.",
-     "Put the right corner back-left and run the algorithm."
+     "Đặt góc đúng ở trước-trái (trên) rồi làm công thức.",
+     "Put the right corner front-left (top) and run the algorithm."
     ],
     "say": [
      [

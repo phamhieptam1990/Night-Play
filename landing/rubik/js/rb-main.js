@@ -22,6 +22,7 @@ import { tick } from './rb-haptic.js';
 import { createQuality } from './rb-quality.js';
 import { createInstall } from './rb-install.js';
 import { createSize } from './rb-size.js';
+import { createOrient } from './rb-orient.js';
 
 const root = document.documentElement;
 const TABS = [
@@ -90,6 +91,7 @@ if (scene) {
   const speed = createSpeed({ scene, input });
   createKeypad({ scene, input, speed }); createKeymap({ input, speed }); createMore();
   if (pref('ctl', null) === 'keys') window.RB.keypad.show();
+  createOrient({ scene, anim, input });
   createSize({ scene, anim, input, controls: ctl, player });   // sau createMore (cần #rb-more), createExplode, xray có thể chưa có: kiểm tra khi dùng
 }
 createSettings({ scene });

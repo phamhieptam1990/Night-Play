@@ -7,7 +7,7 @@ import { buildShip } from './tt-ship.js';
 import { buildSea } from './tt-sea.js';
 import { buildSmoke } from './tt-smoke.js';
 import { buildIceberg } from './tt-iceberg.js';
-import { makeQuality } from './tt-quality.js';
+import { makeQuality, makeAdapt } from './tt-quality.js';
 import { makeCam, fitDist } from './tt-cam.js';
 import { bindOrbit } from './tt-orbit.js';
 import { loadShipModel, wantNear } from './tt-model.js';
@@ -46,6 +46,7 @@ export function createScene(canvas, host, opts) {
     applyInset(true);
   };
   new ResizeObserver(resize).observe(host); resize();
+  const adapt = makeAdapt(q, cine, () => resize());
   const orbit = bindOrbit(canvas, st, camc, () => { idle = 0; });
   if (only) { target.set(0, 22, 0); st.yaw = 0.7; st.pitch = 0.18; st.dist = 330; st.zoomed = true; } else camc.go(opts.cam || 'side', true);
   const frame = (now) => {
@@ -61,12 +62,12 @@ export function createScene(canvas, host, opts) {
     tod.step(dt, reduce, flick); ext.after && ext.after();
     sea.u.uTime.value = timeS; sea.u.uFlow.value = ext.flow != null ? ext.flow : reduce ? 0 : timeS * 11.3; sky.u.time.value = timeS; smoke.u.uTime.value = timeS;
     if (!ext.shipPose) { ship.ship.rotation.z = reduce ? 0 : Math.sin(now / 2400) * 0.0035; ship.ship.position.y = reduce ? 0 : Math.sin(now / 1900) * 0.2; }   // shipPose: tt-night-sink.js tự đặt dáng tàu
-    if (ext.drive) { ext.drive(dt, reduce, timeS); if (ext.render) ext.render(renderer, cam); else cine.draw('int', reduce, timeS); cine.tick(dt, timeS); return; }  // ext.render: chế độ Xác tàu tự vẽ Scene riêng
+    if (ext.drive) { ext.drive(dt, reduce, timeS); if (ext.render) ext.render(renderer, cam); else cine.draw('int', reduce, timeS); cine.tick(dt, timeS); adapt(dt); return; }  // ext.render: chế độ Xác tàu tự vẽ Scene riêng
     if (!only && cine.lens(ext.hold ? 48 : 42) && !st.zoomed) { st.dist = fit(st.yaw, st.pitch, target); smoke.setScale(h * renderer.getPixelRatio(), cam.fov); }
     const cp = Math.cos(st.pitch);
     cam.position.set(target.x + Math.cos(st.yaw) * cp * st.dist, Math.max(3, target.y + Math.sin(st.pitch) * st.dist), target.z + Math.sin(st.yaw) * cp * st.dist);
     cam.lookAt(target); cine.handheld(timeS, reduce || ext.hold || orbit.dragging() || camc.busy() ? 0 : Math.min(1, idle * 0.7));
-    cine.draw('ext', reduce, timeS); cine.tick(dt, timeS);
+    cine.draw('ext', reduce, timeS); cine.tick(dt, timeS); adapt(dt);
   };
   requestAnimationFrame(frame);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) last = 0; });

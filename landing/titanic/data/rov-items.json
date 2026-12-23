@@ -1,0 +1,181 @@
+{
+ "_note": "8 hiện vật nhiệm vụ ROV. pos: toạ độ cảnh xác tàu (host: world | bow | stern, x y z cục bộ). Mô tả theo ảnh/ghi chú công khai của NOAA Ocean Exploration; hình trong cảnh là dựng minh hoạ. NGUON: xem img/NGUON.md (mục ROV).",
+ "items": [
+  {
+   "id": "shoes",
+   "host": "world",
+   "pos": [
+    -262,
+    0.3,
+    52
+   ],
+   "area": "field",
+   "name": {
+    "vi": "Đôi giày",
+    "en": "A pair of shoes"
+   },
+   "body": {
+    "vi": "Giày da nằm thành đôi trên bùn là một trong những hình ảnh nổi tiếng nhất ở bãi vật dụng. Thân người đã không còn do nước biển sâu, nhưng giày da được thuộc kỹ nên còn lại.",
+    "en": "Leather shoes lying in pairs on the mud are among the best-known images of the debris field. The bodies are gone, but the tanned leather survived the deep sea."
+   },
+   "certainty": "certain",
+   "sources": [
+    "NOAA"
+   ]
+  },
+  {
+   "id": "china",
+   "host": "world",
+   "pos": [
+    -245,
+    0.3,
+    60
+   ],
+   "area": "field",
+   "name": {
+    "vi": "Chén đĩa sứ",
+    "en": "Dinner china"
+   },
+   "body": {
+    "vi": "Đĩa và tách sứ của White Star Line rải rác khắp bãi vật dụng, nhiều cái còn nguyên khi tàu vỡ ra rồi chìm xuống.",
+    "en": "White Star Line plates and cups are scattered across the debris field; many survived the breakup and the fall to the seabed."
+   },
+   "certainty": "certain",
+   "sources": [
+    "NOAA"
+   ]
+  },
+  {
+   "id": "bottle",
+   "host": "world",
+   "pos": [
+    -280,
+    0.3,
+    40
+   ],
+   "area": "field",
+   "name": {
+    "vi": "Chai thuỷ tinh",
+    "en": "Glass bottles"
+   },
+   "body": {
+    "vi": "Những chai thuỷ tinh nằm nghiêng trên đáy. Thuỷ tinh chịu áp suất 380 bar tốt hơn gỗ hay vải.",
+    "en": "Glass bottles lie on the seabed. Glass withstands 380 bar better than wood or cloth."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "NOAA"
+   ]
+  },
+  {
+   "id": "bathtub",
+   "host": "world",
+   "pos": [
+    -254,
+    0.6,
+    47
+   ],
+   "area": "field",
+   "name": {
+    "vi": "Bồn tắm",
+    "en": "A bathtub"
+   },
+   "body": {
+    "vi": "Một bồn tắm lớn nằm lẻ loi trong bãi vật dụng. Câu chuyện nó là bồn tắm của thuyền trưởng đã được kể nhiều, nhưng nguồn gốc chắc chắn của nó chưa rõ.",
+    "en": "A large bathtub rests alone in the debris field. It is often said to be the captain's bathtub, but its exact origin is not certain."
+   },
+   "certainty": "disputed",
+   "sources": [
+    "NOAA"
+   ]
+  },
+  {
+   "id": "boiler",
+   "host": "world",
+   "pos": [
+    -110,
+    1.3,
+    0
+   ],
+   "area": "stern",
+   "name": {
+    "vi": "Nồi hơi",
+    "en": "A boiler"
+   },
+   "body": {
+    "vi": "Một nồi hơi rơi ra khỏi thân tàu khi tàu vỡ, nằm lộ thiên giữa hai nửa xác tàu: dấu tích của 29 nồi hơi từng chạy tàu.",
+    "en": "A boiler fell out of the hull when the ship broke up and lies in the open between the two halves, a trace of the 29 boilers that drove the ship."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "NOAA"
+   ]
+  },
+  {
+   "id": "anchor",
+   "host": "bow",
+   "pos": [
+    118,
+    5.5,
+    -7.6
+   ],
+   "area": "bow",
+   "name": {
+    "vi": "Neo mũi",
+    "en": "The bow anchor"
+   },
+   "body": {
+    "vi": "Neo bên mạn và tời neo ở mũi vẫn còn, phủ nhũ gỉ nhưng nhận ra được. Ballard quan sát chúng ngay từ 1986.",
+    "en": "The side anchor and the anchor gear at the bow remain, covered in rusticles but recognisable. Ballard observed them as early as 1986."
+   },
+   "certainty": "certain",
+   "sources": [
+    "NOAA"
+   ]
+  },
+  {
+   "id": "props",
+   "host": "stern",
+   "pos": [
+    -124,
+    -6,
+    0
+   ],
+   "area": "stern",
+   "name": {
+    "vi": "Chân vịt",
+    "en": "The propellers"
+   },
+   "body": {
+    "vi": "Ba chân vịt đồng, hai cánh bên và một ở giữa, vẫn còn ở đuôi, một phần lún trong bùn.",
+    "en": "The three bronze propellers, two wing and one centre, remain at the stern, partly sunk in the mud."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "NOAA"
+   ]
+  },
+  {
+   "id": "bridge",
+   "host": "bow",
+   "pos": [
+    80.5,
+    17.5,
+    0
+   ],
+   "area": "bow",
+   "name": {
+    "vi": "Đài chỉ huy",
+    "en": "The bridge"
+   },
+   "body": {
+    "vi": "Gỗ của đài chỉ huy đã bị sinh vật biển ăn mất; còn lại phần kim loại và đồng, nơi từng đặt bánh lái và điện báo máy.",
+    "en": "The bridge woodwork has been eaten by marine life; metal and brass remain, where the wheel and engine telegraph once stood."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "NOAA"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+/* Công thức nhanh (rb-recipes.js + rb-recipes-lib.js): thanh gợi ý trên bàn phím ký hiệu, bảng giữ chạm, sheet Thư viện bằng hình. Vùng chạm >= 44px. */
+.rb-rc { display: flex; gap: 8px; padding: 2px 2px 8px; overflow-x: auto; overscroll-behavior-x: contain; touch-action: pan-x; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.rb-rc::-webkit-scrollbar { display: none; }
+.rb-rc > button { flex: none; min-height: 48px; border: 0; border-radius: 14px; padding: 4px 12px 4px 6px; font: inherit; color: var(--label); background: var(--fill, rgba(128,128,128,.2)); cursor: pointer; display: flex; align-items: center; gap: 8px; text-align: left; }
+.rb-rc-it .th { flex: none; width: 44px; height: 44px; display: block; }
+.rb-rc-it .th svg { width: 44px; height: 44px; display: block; }
+.rb-rc-it .tx { display: flex; flex-direction: column; min-width: 0; max-width: 150px; }
+.rb-rc-it b { font-size: max(.8rem, 12px); font-weight: 700; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rb-rc-it small { font: 500 max(.68rem, 11px)/1.2 ui-monospace, Menlo, monospace; color: var(--label-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rb-rc-it:not(:has(.th)) { padding-left: 12px; }
+.rb-rc-it.sug { box-shadow: inset 0 0 0 1.5px var(--tint-ink, currentColor); }
+.rb-rc-it.ctx { box-shadow: inset 0 0 0 1px var(--label-3, currentColor); }
+.rb-rc-it:active { transform: scale(.97); }
+.rb-rc.run .rb-rc-it { opacity: .6; }
+.rb-rc.run .rb-rc-it:active { opacity: 1; }
+.rb-rc .rb-rc-all { padding: 0 12px; background: transparent; color: var(--tint-ink, #0a84ff); font-weight: 600; box-shadow: inset 0 0 0 1px var(--separator, rgba(128,128,128,.4)); }
+.rb-rc-done { flex: none; align-self: center; padding: 0 8px; font-weight: 700; color: var(--label); }
+.rb-rc-pop { position: fixed; z-index: 30; width: min(320px, calc(100vw - 16px)); padding: 12px; border-radius: 16px; background: var(--cell, #2c2c2e); color: var(--label); box-shadow: 0 0 0 1px var(--separator, rgba(128,128,128,.4)), 0 10px 30px rgba(0,0,0,.4); }
+.rb-rc-pop[hidden], .rb-rc-sheet[hidden] { display: none; }
+.rb-rc-pop .rb-rc-alg { margin: 0 0 8px; font: 700 1rem/1.4 ui-monospace, Menlo, monospace; word-break: break-word; }
+.rb-rc-pop > div { display: flex; gap: 8px; margin-top: 6px; }
+.rb-rc-pop button { flex: 1; min-height: 44px; border: 0; border-radius: 12px; font: inherit; font-weight: 600; background: var(--fill); color: var(--label); cursor: pointer; }
+.rb-rc-pop button[data-a="run"] { background: var(--tint-fill, #0a84ff); color: var(--on-tint, #fff); }
+.rb-rc-sheet { position: fixed; left: 0; right: 0; bottom: 0; height: 66vh; max-height: 66vh; z-index: 31; display: flex; flex-direction: column; border-radius: 20px 20px 0 0; background: var(--cell, #1c1c1e); color: var(--label);
+  box-shadow: 0 -8px 30px rgba(0,0,0,.4); padding-bottom: env(safe-area-inset-bottom); }
+.rb-rc-h { display: flex; align-items: center; gap: 8px; padding: 10px 14px 6px 18px; }
+.rb-rc-h h3 { flex: 1; margin: 0; font-size: 1.1rem; font-weight: 700; }
+.rb-rc-h button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--fill); color: var(--label); cursor: pointer; font-size: 1.5rem; display: grid; place-items: center; }
+.rb-rc-h .s svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.rb-rc-q { padding: 0 14px 8px; }
+.rb-rc-q[hidden], .rb-rc-seg[hidden] { display: none; }
+.rb-rc-q input { width: 100%; box-sizing: border-box; height: 44px; border: 0; border-radius: 12px; padding: 0 14px; font: inherit; font-size: 16px; background: var(--fill); color: var(--label); }
+.rb-rc-seg { display: flex; gap: 6px; overflow-x: auto; padding: 0 14px 8px; scrollbar-width: none; touch-action: pan-x; flex: none; }
+.rb-rc-seg::-webkit-scrollbar { display: none; }
+.rb-rc-seg button { flex: none; min-height: 44px; padding: 0 14px; border: 0; border-radius: 22px; background: var(--fill); color: var(--label); font: inherit; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+.rb-rc-seg button small { font-size: .72rem; color: var(--label-2); }
+.rb-rc-seg button.on { background: var(--tint-fill, #0a84ff); color: var(--on-tint, #fff); }
+.rb-rc-seg button.on small { color: inherit; }
+.rb-rc-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 0 14px 14px; }
+.rb-rc-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.rb-rc-card { position: relative; }
+.rb-rc-card .main { width: 100%; min-height: 104px; box-sizing: border-box; border: 0; border-radius: 14px; padding: 8px 4px 6px; background: var(--fill); color: var(--label); cursor: pointer; font: inherit; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.rb-rc-card .main b { font-size: max(.74rem, 11px); font-weight: 600; line-height: 1.2; text-align: center; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.rb-rc-card .star { position: absolute; top: 0; right: 0; width: 44px; height: 44px; border: 0; background: none; font-size: 1.15rem; color: var(--label-2); cursor: pointer; }
+.rb-rc-card .star.on { color: var(--tint-ink, currentColor); }
+.rb-rc-none { color: var(--label-2); padding: 12px 4px; }
+@media (min-width: 700px) { .rb-rc-sheet { left: auto; width: 440px; right: 16px; bottom: 16px; height: 72vh; border-radius: 20px; } }

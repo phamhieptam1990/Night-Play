@@ -25,7 +25,7 @@ export function deckKit(T, K) {
     boatCover: S({ color: '#bdb597', roughness: 0.95, side: T.DoubleSide }),
     white: S({ color: '#e6e1d2', roughness: 0.75 }),
     hullBlk: S({ color: '#15171b', roughness: 0.6, metalness: 0.15 }),
-    glow: S({ color: '#2a1c10', emissive: '#ffb060', emissiveIntensity: 0.2, roughness: 0.6 }),
+    glow: S({ color: '#161d22', emissive: '#ffb060', emissiveIntensity: 0.2, roughness: 0.6 }),
     flag: S({ color: '#c8b8a0', roughness: 1, side: T.DoubleSide })
   };
   // lan can: trụ đồng + tay vịn gỗ + 2 thanh ngang; (x0,z0)-(x1,z1) song song một trục
@@ -80,6 +80,7 @@ export function deckKit(T, K) {
     for (let i = 0; i < 8; i++) {
       const a = (i / 8) * 6.283 + 0.4;
       ln.push(Math.cos(a) * 3.4, ys, Math.sin(a) * 2.95, Math.cos(a) * 10, y0 + 0.2, Math.sin(a) * 9);
+      ln.push(Math.cos(a) * 3.35, y0 + (y1 - y0) * 0.9, Math.sin(a) * 2.9, Math.cos(a + 0.18) * 12, y0 + 0.3, Math.sin(a + 0.18) * 10.5);   // tầng dây néo trên
     }
     const lg = new T.BufferGeometry();
     lg.setAttribute('position', new T.Float32BufferAttribute(ln, 3));
@@ -206,10 +207,13 @@ export function deckKit(T, K) {
     });
   };
   // cửa sổ sáng đèn (thượng tầng): list [x,y,z,ry]; kính be ban ngày, sáng ấm ban đêm
-  D.windows = (list, w = 1.05, h = 1.0) => {
+  D.windows = (list, w = 0.8, h = 0.95) => {
     K.R.emissiveMats.push(D.m.glow);
     K.inst(new T.PlaneGeometry(w, h), D.m.glow, list);
-    K.inst(new T.BoxGeometry(w + 0.12, 0.08, 0.06), M.oak, list.map(([x, y, z, ry]) => [x, y + h / 2, z, ry]));
+    // khung cửa sổ sơn trắng (4 thanh) + thanh giữa: cửa sổ vuông tối có khung như ảnh 1912
+    const o = (w + 0.08) / 2, fr = (g, f) => K.inst(g, D.m.white, list.flatMap(([x, y, z, ry]) => f(x, y, z, ry)));
+    fr(new T.BoxGeometry(w + 0.16, 0.08, 0.07), (x, y, z, ry) => [[x, y + h / 2 + 0.02, z, ry], [x, y - h / 2 - 0.02, z, ry]]);
+    fr(new T.BoxGeometry(0.08, h, 0.07), (x, y, z, ry) => [[x + Math.cos(ry) * o, y, z - Math.sin(ry) * o, ry], [x - Math.cos(ry) * o, y, z + Math.sin(ry) * o, ry], [x, y, z, ry]]);
   };
   // xuồng cứu sinh: hull (nửa elip nhọn hai đầu) + vải bạt + cổ cần quay đôi + số trên mạn; list [{n,x,z,s(+1 phải/-1 trái),col}]
   const boatGeo = (L, W, Dp, cover) => {

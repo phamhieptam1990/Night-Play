@@ -1,0 +1,25 @@
+/* Mega-menu hiện đại (>=600px, panel nổi): mục chỉ chữ (tên + 1 dòng mô tả), "Mới" là chữ nhấn, không ô icon/chip số liệu; thanh trên desktop >=1200 chỉ chữ. Không đụng bottom sheet <600. */
+/* thanh trên >=600: 4 mục CHỈ CHỮ, cùng màu; active/hover chỉ đổi sang màu nhấn chung + đậm (không màu riêng từng nhóm) */
+@media (min-width: 600px) {
+  .np-nav .np-it, .np-nav .np-it[data-m] { --g: var(--np-acc); padding: 0 10px; gap: 4px; }
+  .np-nav .np-it > .np-ic { display: none; }
+}
+@media (min-width: 900px) { .np-nav .np-it { padding: 0 14px; gap: 6px; } }
+@media (min-width: 600px) {
+  .np-mega .np-mic, .np-mega .np-bd:not(.np-bn) { display: none; }
+  .np-mega .np-mi { display: block; padding: 9px 12px; margin: 0 -12px; border-radius: 10px; min-height: 0; }
+  .np-mega .np-mi::before { display: none; }
+  .np-mega .np-mh { padding-right: 0; gap: 0 6px; flex-wrap: nowrap; }
+  .np-mega .np-mh b { font-size: .94rem; font-weight: 600; letter-spacing: -.005em; }
+  .np-mega .np-mh b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .np-mega .np-bn { flex: none; }
+  .np-mega .np-mt { gap: 2px; padding-top: 0; }
+  .np-mega .np-mt small { font-size: .8rem; line-height: 1.4; -webkit-line-clamp: 1; }
+  .np-mega .np-bn { font-style: normal; padding: 0; background: none; font-size: .72rem; font-weight: 700; color: var(--g, var(--np-acc)); }
+  .np-mega .np-ct { padding: 0; margin-bottom: 8px; }
+  .np-mega .np-col ul { gap: 4px; }
+  .np-mega .np-cols { gap: 24px 36px; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .np-mega .np-mi:hover { translate: none; background: var(--g-t, var(--np-tint)); }
+}

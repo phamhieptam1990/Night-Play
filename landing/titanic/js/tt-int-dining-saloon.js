@@ -3,6 +3,7 @@
 import { make } from './tt-int-kit.js';
 import { mats4 } from './tt-int-tex4.js';
 import { tone, win, cove, ceilOrn, parts } from './tt-int-w0b.js';
+import { diamondCeiling, rugBig } from './tt-int-r4.js';
 import { ribsGeo } from './tt-int-w0b2.js';
 
 const FY = 6.4,
@@ -16,9 +17,15 @@ export function build(THREE, ctx) {
     N = mats4(THREE),
     low = K.low;
   tone(K, { hemi: 0xffffff, k: 1.9, lamp: 0xfff6ea, pk: 1.1 });
-  K.floor(-HX, -HZ, HX, HZ, N.linoDark, 0, 1.2);
+  const lino = N.linoDark.clone();
+  lino.color.setScalar(0.72);
+  K.floor(-HX, -HZ, HX, HZ, lino, 0, 2.4);
+  K.floor(-HX, -HZ, HX, HZ, rugBig(THREE, 0.8), 0.02, 3.4);                         // thảm tối hoa-lá lớn phủ sàn (phá lặp ô nhỏ)
   ceilOrn(K, -HX, -HZ, HX, HZ, H, N.ceilOrn, 8.5);
   cove(K, HX, HZ, H, N.plasterWhite, 0.45);
+  const dm = N.plasterWhite.clone();
+  dm.color.set('#cfc2a4');
+  diamondCeiling(K, dm, -HX + 0.5, -HZ + 0.4, HX - 0.5, HZ - 0.4, H - 0.05, 8.5);   // mảng nổi hình thoi kiểu Jacobean
   const side = (z, nz) => {
     K.wall(-HX, z, HX, z, H, N.wallWhite, 1.0, M.oak);
     for (let x = -14; x <= 14.1; x += 3.5) win(K, x, 0.55, z + nz * 0.14, 1.35, 2.15, 0, nz, N.archLead, 1.6, 2.4, 0.01);

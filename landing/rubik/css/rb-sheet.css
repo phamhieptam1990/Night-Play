@@ -7,12 +7,13 @@
 }
 #rb-sheet[hidden] { display: none; }
 #rb-sheet.drag { transition: none; }
-/* tay nắm: nút 88x44 ở giữa mép trên (vùng chạm đủ 44px, không chạm nút nằm hai bên); chấm xám chỉ là hình */
-.rb-sh-grab { position: absolute; top: 0; left: 50%; width: 88px; height: 44px; margin-left: -44px; border: 0; background: none; padding: 8px 0 0; display: grid; place-items: start center;
+/* tay nắm: nút 88x26 ở giữa mép trên, nằm trong dải 28px riêng phía trên tiêu đề (cả peek cũng kéo được nên vùng chạm thực tế lớn hơn); chấm xám chỉ là hình */
+.rb-sh-grab { position: absolute; top: 0; left: 50%; width: 88px; height: 26px; margin-left: -44px; border: 0; background: none; padding: 8px 0 0; display: grid; place-items: start center;
   cursor: grab; touch-action: none; z-index: 2; }
 .rb-sh-grab i { width: 38px; height: 5px; border-radius: 3px; background: var(--label-3); }
-.rb-sh-grab:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: -2px; border-radius: 12px; }
-.rb-sh-peek { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; padding: 22px 12px 10px; touch-action: none; }
+.rb-sh-grab:focus { outline: none; }
+.rb-sh-grab:focus-visible i { outline: 2px solid var(--tint-ink); outline-offset: 4px; }   /* vòng focus bao quanh viên thuốc, chỉ khi dùng bàn phím, không đè tiêu đề */
+.rb-sh-peek { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; padding: 28px 12px 10px; touch-action: none; }
 .rb-sh-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 2px 18px 18px; -webkit-overflow-scrolling: touch; }
 #rb-sheet[data-detent="peek"] .rb-sh-body { display: none; }
 .rb-sh-body h2 { margin: 4px 0 8px; font-size: 1.2rem; font-weight: 600; letter-spacing: -.01em; }

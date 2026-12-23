@@ -11,6 +11,7 @@ export const parts2 = {
     return K.merge([
       [new T.BoxGeometry(0.52, 0.11, 0.5), 0, 0.46, 0],
       [bk, 0, 0.86, 0.9 - 0.25],
+      [arc(T, 0.9, 0.17, Math.PI - 0.13, Math.PI + 0.13, lo), 0, 1.22, 0.9 - 0.25],   // đỉnh tựa lượn sóng
       [new T.BoxGeometry(0.06, 0.74, 0.05), -0.25, 0.78, -0.26],
       [new T.BoxGeometry(0.06, 0.74, 0.05), 0.25, 0.78, -0.26],
       [new T.BoxGeometry(0.06, 0.05, 0.44), -0.29, 0.68, -0.02],

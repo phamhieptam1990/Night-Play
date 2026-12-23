@@ -1,0 +1,246 @@
+{
+ "_note": "Nội dung 5 tương tác máy móc + phòng thí nghiệm (W5). Mỗi thẻ có mức chắc chắn (certain|estimate|disputed) và mã nguồn trong sources.json. Khoảng cách/giờ là theo lời khai điều tra 1912, làm tròn.",
+ "cards": {
+  "telegraph": {
+   "title": {
+    "vi": "Điều thật sự xảy ra: điện báo máy",
+    "en": "What really happened: the engine telegraph"
+   },
+   "body": {
+    "vi": "Điện báo máy là cách đài chỉ huy ra lệnh cho phòng máy: gạt kim tới một lệnh, chuông kêu, phòng máy gạt kim đáp lại để xác nhận. Khoảng 23:40 ngày 14/4, sau khi đài quan sát báo băng, các sĩ quan trực ghi nhận lệnh dừng máy và máy chạy lùi; các thợ máy nói đã nhận lệnh dừng. Tàu đang chạy khoảng 22 hải lý/giờ (≈41 km/h).",
+    "en": "Engine room orders came from the bridge by telegraph: the handle is set to an order, a bell rings, and the engine room moves the reply pointer to confirm. Around 23:40 on 14 April, after the lookouts warned of ice, the officers on duty recorded an order to stop and then reverse the engines; engineers said they received the stop order. The ship was making about 22 knots (about 41 km/h)."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "US-INQ",
+    "UK-INQ"
+   ]
+  },
+  "rudder": {
+   "title": {
+    "vi": "Lệnh \"Hard a-starboard\" nghĩa là gì",
+    "en": "What \"Hard a-starboard\" means"
+   },
+   "body": {
+    "vi": "Đó là lệnh lái kiểu thời buồm: \"bẻ hết sang mạn phải\" nghĩa là đẩy cần lái sang phải, nên mũi tàu quay sang TRÁI. Các nhân chứng nói lệnh này được ra ngay khi thấy băng. Sau này có tác giả đưa ra cách giải thích khác về việc người lái làm gì; giới sử học không đồng thuận với những giả thuyết đó nên đây là điểm còn tranh cãi.",
+    "en": "It is a sailing-era helm order: \"hard a-starboard\" meant push the tiller to starboard, so the bow swings to PORT (left). Witnesses said the order was given as soon as the ice was seen. Later authors have offered other accounts of what the helmsman did; historians do not agree with those theories, so this stays a disputed point."
+   },
+   "certainty": "disputed",
+   "sources": [
+    "US-INQ",
+    "UK-INQ"
+   ]
+  },
+  "morse": {
+   "title": {
+    "vi": "Điều thật sự xảy ra: tin cấp cứu",
+    "en": "What really happened: the distress call"
+   },
+   "body": {
+    "vi": "Hai nhân viên Marconi, Jack Phillips và Harold Bride, phát CQD (\"mọi trạm, nguy hiểm\") từ khoảng 00:15 ngày 15/4 (giờ tàu). Theo lời Bride, ông gợi ý gửi cả SOS, tín hiệu mới được thông qua, và có thể là lần cuối dùng được. Tin cấp cứu cho biết toạ độ của tàu, và nhiều tàu nghe được.",
+    "en": "The two Marconi operators, Jack Phillips and Harold Bride, sent CQD (\"all stations, distress\") from about 00:15 on 15 April (ship time). By Bride's account he suggested sending SOS too, the new signal, since it might be their last chance to use it. The message gave the ship's position and several ships heard it."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "US-INQ",
+    "UK-INQ"
+   ]
+  },
+  "nest": {
+   "title": {
+    "vi": "Điều thật sự xảy ra: tổ chim",
+    "en": "What really happened: the crow's nest"
+   },
+   "body": {
+    "vi": "Khoảng 23:40, Frederick Fleet đánh chuông ba tiếng (báo có vật cản phía trước) rồi gọi điện lên đài chỉ huy: \"Iceberg right ahead\" (băng trôi ngay phía trước). Khoảng 37 giây sau tàu va vào khối băng (số ước tính). Fleet khai rằng tổ chim không có ống nhòm.",
+    "en": "At about 23:40 Frederick Fleet struck the bell three times (a warning of something ahead) and phoned the bridge: \"Iceberg right ahead.\" About 37 seconds later the ship struck the ice (an estimate). Fleet testified the nest had no binoculars."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "US-INQ",
+    "UK-INQ"
+   ]
+  },
+  "boiler": {
+   "title": {
+    "vi": "Điều thật sự xảy ra: buồng nồi hơi",
+    "en": "What really happened: the boiler rooms"
+   },
+   "body": {
+    "vi": "Titanic có 29 nồi hơi với 159 lò đốt than, tạo hơi nước với áp suất làm việc khoảng 215 psi (≈15 bar). Mỗi ngày tàu đốt vài trăm tấn than (các nguồn nói 600 đến 850 tấn). Thợ đốt lò xúc than gần như không nghỉ; sau va chạm, các thợ máy và thợ điện ở lại giữ điện, đèn và bơm tới phút cuối.",
+    "en": "Titanic had 29 boilers with 159 coal-fired furnaces, making steam at a working pressure of about 215 psi (about 15 bar). The ship burned several hundred tons of coal a day (sources say 600 to 850). Stokers shovelled almost without rest; after the collision the engineers and electricians stayed to keep power, lights and pumps running to the end."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "UK-INQ",
+    "WIKI"
+   ]
+  },
+  "doors": {
+   "title": {
+    "vi": "Điều thật sự xảy ra: cửa kín nước",
+    "en": "What really happened: the watertight doors"
+   },
+   "body": {
+    "vi": "Thân tàu chia 16 khoang bằng 15 vách. Sau va chạm, sĩ quan trực bấm công tắc ở đài chỉ huy và các cửa kín nước đóng lại (khoảng nửa phút). Nhưng các vách chỉ cao tới boong E, không có nắp trên: khi mũi chúi xuống, nước tràn qua đỉnh vách sang khoang sau. Tàu được thiết kế để nổi khi ngập 4 khoang đầu, còn lần này 5 khoang bị thủng.",
+    "en": "The hull was split into 16 compartments by 15 bulkheads. After the collision the officer on watch threw the switch on the bridge and the watertight doors closed (in about half a minute). But the bulkheads rose only to E deck with no lids: as the bow settled, water spilled over their tops into the next compartment. The ship was designed to float with the first four compartments flooded; this time five were breached."
+   },
+   "certainty": "certain",
+   "sources": [
+    "UK-INQ",
+    "US-INQ"
+   ]
+  },
+  "lab": {
+   "title": {
+    "vi": "Mô phỏng minh hoạ, không phải tính toán kỹ thuật",
+    "en": "An illustration, not an engineering calculation"
+   },
+   "body": {
+    "vi": "Mô hình này rất đơn giản: nước vào qua lỗ thủng, dồn mũi chúi xuống, tràn qua đỉnh vách sang khoang kế. Các thông số được chỉnh để khớp mốc lịch sử (chìm sau khoảng 2 giờ 40 phút khi 5 khoang bị thủng), không dùng bản vẽ gốc. Điều nó cho thấy là xu hướng, không phải số chính xác.",
+    "en": "This model is very simple: water enters through the damage, the bow settles, and water spills over each bulkhead into the next compartment. Its parameters were tuned to match the historical time (about 2 h 40 min with five compartments breached), not taken from the original plans. It shows trends, not exact numbers."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "UK-INQ",
+    "US-INQ"
+   ]
+  }
+ },
+ "morseCodes": {
+  "A": ".-",
+  "B": "-...",
+  "C": "-.-.",
+  "D": "-..",
+  "E": ".",
+  "F": "..-.",
+  "G": "--.",
+  "H": "....",
+  "I": "..",
+  "J": ".---",
+  "K": "-.-",
+  "L": ".-..",
+  "M": "--",
+  "N": "-.",
+  "O": "---",
+  "P": ".--.",
+  "Q": "--.-",
+  "R": ".-.",
+  "S": "...",
+  "T": "-",
+  "U": "..-",
+  "V": "...-",
+  "W": ".--",
+  "X": "-..-",
+  "Y": "-.--",
+  "Z": "--.."
+ },
+ "ships": [
+  {
+   "id": "carpathia",
+   "call": "MPA",
+   "name": "RMS Carpathia",
+   "nm": 58,
+   "role": {
+    "vi": "Nghe được tin và chạy tới ngay; tới nơi khoảng 04:00, cứu 705 người trên xuồng.",
+    "en": "Heard the call and raced to the scene; arrived about 04:00 and took 705 people from the boats."
+   },
+   "cert": "estimate",
+   "sources": [
+    "US-INQ",
+    "UK-INQ"
+   ]
+  },
+  {
+   "id": "mount-temple",
+   "call": "MLQ",
+   "name": "SS Mount Temple",
+   "nm": 49,
+   "role": {
+    "vi": "Nhận tin và quay mũi tới, nhưng bị băng dày chặn đường, không tới kịp.",
+    "en": "Received the call and turned toward her, but thick ice stopped her short; she did not arrive in time."
+   },
+   "cert": "estimate",
+   "sources": [
+    "UK-INQ"
+   ]
+  },
+  {
+   "id": "californian",
+   "call": "MWL",
+   "name": "SS Californian",
+   "nm": 19,
+   "role": {
+    "vi": "Nằm gần nhưng nhân viên vô tuyến đã ngừng trực và đi ngủ nên không nghe tin; vị trí và việc nhìn thấy gì còn tranh cãi (thuyền trưởng nói ~19 hải lý, cuộc điều tra Anh kết luận gần hơn).",
+    "en": "Close by, but her wireless operator had gone off duty and to bed, so he did not hear; her distance and what her crew saw remain disputed (her captain said about 19 nmi; the British inquiry judged closer)."
+   },
+   "cert": "disputed",
+   "sources": [
+    "US-INQ",
+    "UK-INQ"
+   ]
+  },
+  {
+   "id": "olympic",
+   "call": "MKC",
+   "name": "RMS Olympic",
+   "nm": 500,
+   "role": {
+    "vi": "Tàu chị em, nghe và đáp lại từ rất xa; tới sau khi cuộc cứu đã xong.",
+    "en": "Her sister ship answered from very far away; she could reach the area only after the rescue was over."
+   },
+   "cert": "estimate",
+   "sources": [
+    "UK-INQ"
+   ]
+  }
+ ],
+ "morseTargets": [
+  "CQD",
+  "SOS"
+ ],
+ "stats": {
+  "_note": "Thống kê xấp xỉ theo biên bản điều tra Anh (Board of Trade) và đối chiếu; con số khác nhau tuỳ cách đếm.",
+  "aboard": 2224,
+  "died": 1500,
+  "saved": 706,
+  "boats": 20,
+  "boatCap": 1178,
+  "sources": [
+   "US-INQ",
+   "UK-INQ",
+   "WIKI"
+  ],
+  "cert": "estimate",
+  "classes": [
+   {
+    "k": "1",
+    "vi": "Hạng nhất",
+    "en": "First class",
+    "aboard": 325,
+    "saved": 202
+   },
+   {
+    "k": "2",
+    "vi": "Hạng nhì",
+    "en": "Second class",
+    "aboard": 285,
+    "saved": 118
+   },
+   {
+    "k": "3",
+    "vi": "Hạng ba",
+    "en": "Third class",
+    "aboard": 706,
+    "saved": 178
+   },
+   {
+    "k": "crew",
+    "vi": "Thuỷ thủ đoàn",
+    "en": "Crew",
+    "aboard": 885,
+    "saved": 212
+   }
+  ]
+ }
+}

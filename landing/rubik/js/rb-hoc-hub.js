@@ -17,7 +17,7 @@ export function createHocHub(pane, d) {
   let q = '';
   function drawCards() {
     const A = RB.algs, nAlg = A ? A.count() : 174, bc = RB.badges ? RB.badges.count() + '/' + RB.badges.total() : '', n = RB.dim.get(), is3 = n === 3;
-    const list = is3 ? [['course', 'list', d.tr('Khoá học cơ bản', 'Basic course'), d.done() + '/' + d.lessons.length + d.tr(' bài đã xong', ' lessons done')],
+    const list = is3 ? [['course', 'list', d.tr('Khoá học cơ bản', 'Basic course'), d.done() + '/' + d.lessons.filter((l) => !l.opt).length + d.tr(' bài đã xong', ' lessons done')],
       ['algs', 'play', d.tr('Thư viện công thức', 'Algorithm library'), nAlg + d.tr(' công thức', ' algorithms')],
       ['bld', 'cube', d.tr('Bịt mắt', 'Blindfold'), d.tr('Nhớ khối, giải khi không nhìn', 'Memorise, solve unseen')],
       ['hub', 'trophy', d.tr('Luyện tập & huy hiệu', 'Practice & badges'), bc]]
@@ -31,7 +31,7 @@ export function createHocHub(pane, d) {
   async function drawRes() {
     const k = norm(q); clr.hidden = !q; cards.hidden = szBox.hidden = !!k; res.hidden = !k; if (!k) return;
     const hits = [];
-    d.lessons.forEach((l, i) => { if (norm(l.id + ' ' + d.pick(l.name) + ' ' + d.pick(l.short)).indexOf(k) >= 0) hits.push(['lesson', i, d.tr('Bài ', 'Lesson ') + l.id + ' · ' + d.pick(l.name),
+    d.lessons.forEach((l, i) => { if (norm(l.id + ' ' + d.pick(l.name) + ' ' + d.pick(l.short)).indexOf(k) >= 0) hits.push(['lesson', i, d.tr('Bài ', 'Lesson ') + (l.n != null ? l.n : l.id) + ' · ' + d.pick(l.name),
   d.pick(l.short), 'list']); });
     d.course.levels().forEach((lv) => lv.units.forEach((u) => { if (norm(d.pick(u.name) + ' ' + d.pick(u.short)).indexOf(k) >= 0) hits.push(['unit', u.id, d.pick(u.name), d.pick(lv.name),
   'list']); }));

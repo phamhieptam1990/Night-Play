@@ -246,7 +246,6 @@ const { hubPage, parentPage } = require("./gen-landing-pages.js")({ L, BASE, SUB
 
 /* Trang môn (/hoc/<môn>/) và trang tổng (/hoc/) KHÔNG sinh ở đây nữa: dùng scripts/hoc/build-hoc-subject.js + build-hoc-home.js (khuôn trang chủ). page()/hubPage() giữ lại chỉ để tham chiếu. */
 /* Trang môn (/hoc/<môn>/) và trang tổng (/hoc/) KHÔNG sinh ở đây nữa: dùng scripts/hoc/build-hoc-subject.js + build-hoc-home.js (khuôn trang chủ). */
+/* Trang phụ huynh /hoc/phu-huynh/ cũng KHÔNG sinh ở đây: dùng scripts/hoc/build-hoc-parent.js. */
 let n = 0;
-for (const l of ["vi", "en"]) { const dir = path.join(root, "landing", l === "vi" ? "hoc" : "en/hoc");
-  const pd = path.join(dir, PAR[l].slug); fs.mkdirSync(pd, { recursive: true }); fs.writeFileSync(path.join(pd, "index.html"), guard(pd, parentPage(l))); n++; }
 console.log("✓ đã sinh", n, "trang phụ huynh Học Vui");

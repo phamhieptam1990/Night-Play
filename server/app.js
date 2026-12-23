@@ -380,7 +380,7 @@ route("POST", /^\/api\/restore\/verify$/, async ({ body, ip, headers }) => {
 
 const TZ = "Asia/Ho_Chi_Minh";   // ngày thống kê tính theo giờ Việt Nam
 /* ===== THỐNG KÊ TRUY CẬP (ẩn danh; không lưu IP, UA hay mã định danh lâu dài) ===== */
-const SITES = new Set(["home", "popplay", "cozyplay", "subscribe", "learn", "ngoaingu"]);   // learn = Học Vui, ngoaingu = Học Vui Ngoại Ngữ (chỉ đếm lượt mở trang)
+const SITES = new Set(["home", "popplay", "cozyplay", "subscribe", "learn", "ngoaingu", "vutru", "titanic", "rubik"]);   // learn = Học Vui, ngoaingu = Học Vui Ngoại Ngữ (chỉ đếm lượt mở trang)
 const REF_GROUPS = new Set(["chatgpt", "perplexity", "gemini", "claude", "copilot", "google", "bing"]);
 const clean = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, n);
 const TODAY = "(now() at time zone $1)::date";
@@ -397,6 +397,12 @@ route("POST", /^\/api\/t$/, async ({ body }) => {
     if (okSid) await db.query("delete from presence where sid = $1", [sid]);
   } else if (!SITES.has(site)) {
     return out(400, { error: "bad_site" });
+  } else if (e === "view" && okGame && /^seo-[a-z0-9_-]{1,34}$/.test(game)) {   // trang hướng dẫn SEO của vutru/titanic/rubik: cộng views theo game="seo-<slug>" (tối đa 120 trang/site/ngày)
+    if (!["vutru", "titanic", "rubik"].includes(site)) return out(400, { error: "bad_event" });
+    await db.query(`insert into stats_daily(day, site, game, views)
+      select ${TODAY}, $2::text, $3::text, 1 where exists(select 1 from stats_daily where day = ${TODAY} and site = $2 and game = $3)
+        or (select count(*) from stats_daily where day = ${TODAY} and site = $2 and game like 'seo-%') < 120
+      on conflict (day, site, game) do update set views = stats_daily.views + 1`, [TZ, site, game]);
   } else if (e === "view") {
     await db.query(`insert into stats_daily(day, site, game, views) values (${TODAY}, $2::text, '', 1)
       on conflict (day, site, game) do update set views = stats_daily.views + 1`, [TZ, site]);

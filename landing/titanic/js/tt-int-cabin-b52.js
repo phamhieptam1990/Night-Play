@@ -1,6 +1,9 @@
 // Suite hạng nhất B-52 (boong B): phòng ngủ 2 giường dùng mô hình "Titanic Titanicpart 22 1st Class Cabin" (mega1912, CC-BY-4.0; giảm tam giác bằng scripts/titanic/build-cabin.js, bỏ thảm vẽ đỉnh
 // thay bằng thảm texture) + phòng khách dựng thủ tục (lò sưởi điện, ghế dài nhung, bàn viết) + tường mạn ngoài có cửa sổ. Hệ cục bộ: phòng ngủ x∈[0,3.875], z∈[0,4.37]; phòng khách x∈[-6.4,0].
 import { make } from './tt-int-kit.js';
+import { proMats } from './tt-int-promat.js';
+import { ceilingLamps, neutralLights } from './tt-int-props.js';
+import { sconces } from './tt-int-w0c.js';
 import { GLTFLoader } from '../lib/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from '../lib/libs/meshopt_decoder.module.js';
 
@@ -13,8 +16,11 @@ const OX = 20.1,
   SX = -6.4;
 export function build(THREE, ctx) {
   const K = make(THREE, ctx, OX, FY, OZ),
-    M = K.mats;
-  K.floor(0, 0, BX, BZ, M.carpetRed, 0.012, 1.4);
+    M = K.mats,
+    P = proMats(THREE);
+  const dk = M.carpetRed.clone();
+  dk.color.set('#8b7a72');
+  K.floor(0, 0, BX, BZ, dk, 0.014, 1.4);
   K.floor(SX, 0, 0, BZ, M.carpetRed, 0.005, 1.8);
   K.ceiling(SX, 0, BX, BZ, H);
   K.wall(SX, BZ + 0.1, BX, BZ + 0.1, H, M.plaster, 0.9, M.walnut); // tường mạn ngoài (đối diện hai bức tường của mô hình)
@@ -57,6 +63,16 @@ export function build(THREE, ctx) {
   K.lamp(-3.2, 2.35, 2.2, 9, 10, 2.2);
   K.lamp(1.9, 2.35, 2.2, 8, 8, 2.0);
   K.lamp(-0.3, 2.35, 0.4, 4, 7);
+  // W0c theo ảnh B-57: bàn gỗ nhỏ + đèn bàn chụp vải, ghế bành gỗ tay vịn, đèn ốp trần thuỷ tinh, đèn tường 2 nhánh, nệm gối họa tiết
+  K.box(0.9, 0.04, 0.55, M.oak, 0.55, 0.72, BZ - 0.45);
+  [[0.15, 0.15], [0.95, 0.15], [0.15, 0.85], [0.95, 0.85]].forEach(([a, b]) => K.box(0.04, 0.72, 0.04, M.oak, 0.1 + a * 0.9 - 0.05, 0, BZ - 0.7 + b * 0.5));
+  K.cyl(0.015, 0.03, 0.3, 6, P.goldMetal, 0.55, 0.74, BZ - 0.45);
+  K.mesh(new THREE.CylinderGeometry(0.1, 0.17, 0.2, 10, 1, true), new THREE.MeshStandardMaterial({ color: '#d8c6a6', emissive: '#ffb060', emissiveIntensity: 0.7, side: THREE.DoubleSide }), 0.55, 1.14, BZ - 0.45);
+  K.box(0.5, 0.06, 0.5, M.leather, 1.3, 0.45, BZ - 1.05);
+  K.box(0.5, 0.55, 0.06, M.oak, 1.3, 0.45, BZ - 1.3);
+  [[1.08, -0.9], [1.52, -0.9], [1.08, -1.25], [1.52, -1.25]].forEach(([a, b]) => K.box(0.04, 0.45, 0.04, M.oak, a, 0, BZ + b + 0.1));
+  ceilingLamps(K, P, [[1.9, H - 0.02, 2.2, 0, 0.6]]);
+  sconces(K, P, [[1.2, 1.9, 0.12, 0]]);
   K.walk(0.6, 0.7, BX - 0.5, BZ - 0.6);
   K.walk(SX + 0.5, 0.6, 0.6, BZ - 0.5);
   K.spawn(-2.0, 0, 2.6, -2.0);                                                        // nhìn về lò sưởi, không úp mặt vào ghế dài
@@ -82,5 +98,6 @@ export function build(THREE, ctx) {
       () => ok()
     );
   });
+  neutralLights(K);
   return K.finish();
 }

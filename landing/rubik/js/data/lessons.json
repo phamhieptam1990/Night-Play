@@ -1,5 +1,5 @@
 {
- "v": 1,
+ "v": 2,
  "lessons": [
   {
    "id": 0,
@@ -9,40 +9,237 @@
     "Meet the cube"
    ],
    "short": [
-    "Mặt, lớp, tâm và cách đọc ký hiệu",
-    "Faces, layers, centres and notation"
+    "Mặt, tâm và lớp của khối",
+    "Faces, centres and layers"
    ],
    "body": [
     [
-     "Khối Rubik có 6 mặt. Ở giữa mỗi mặt là một TÂM, nó không bao giờ rời chỗ: tâm trắng luôn ở trên, tâm vàng luôn ở dưới.",
-     "Mỗi mặt có tên một chữ cái: U (trên), D (dưới), L (trái), R (phải), F (trước), B (sau). Chữ đứng một mình = xoay mặt đó một phần tư vòng THUẬN chiều kim đồng hồ khi nhìn thẳng vào mặt. Thêm dấu nháy (R') = xoay ngược, thêm số 2 (R2) = xoay nửa vòng.",
-     "Bấm từng ký hiệu trên băng phía trên để xem khối xoay đúng như vậy."
+     "Khối Rubik có 6 mặt, mỗi mặt 9 ô. Ở giữa mỗi mặt là một TÂM: nó không bao giờ rời chỗ. Màu đối nhau cố định: trắng đối vàng, xanh lá đối xanh dương, đỏ đối cam.",
+     "Mỗi lần xoay là xoay cả một LỚP 3×3 quanh tâm của nó. Bài này chỉ cần thử: kéo lớp bên phải lên trên một phần tư vòng, rồi kéo lớp trên sang trái một phần tư vòng.",
+     "Các bài sau sẽ đặt tên cho từng nước (ký hiệu) để bạn đọc được công thức."
     ],
     [
-     "A cube has 6 faces. The middle square of each face is a CENTRE and never moves: white is always on top, yellow always on the bottom.",
-     "Each face has a letter: U (up), D (down), L (left), R (right), F (front), B (back). A lone letter = one quarter turn clockwise as you look at that face. An apostrophe (R') = anticlockwise, a 2 (R2) = half turn.",
-     "Tap a symbol on the tape above to watch the cube turn that way."
+     "A Rubik cube has 6 faces of 9 squares. The middle square of each face is a CENTRE and never moves. Opposite colours are fixed: white-yellow, green-blue, red-orange.",
+     "Every turn rotates a whole 3x3 LAYER around its centre. Just try it here: drag the right layer up a quarter turn, then drag the top layer left a quarter turn.",
+     "The next lessons name each move (notation) so you can read algorithms."
     ]
    ],
    "alg": "",
-   "demo": "R U F L D B R' U' F' L' D' B'",
-   "setup": "",
-   "solution": "R U'",
-   "goal": "moves:R U'",
+   "demo": "R U",
+   "setup": "z2",
+   "solution": "R U",
+   "goal": "moves:R U",
    "focus": "",
+   "tape": "R U",
+   "noauto": true,
    "say": [
     [
-     "Bấm từng ký hiệu trên băng để xem khối xoay nhé!",
-     "Tap each symbol to see it turn!"
+     "Xem: lớp phải lên, rồi lớp trên sang trái.",
+     "Watch: right layer up, then top layer left."
     ],
     [
-     "Thử đi: xoay R, rồi U ngược (U').",
-     "Try it: turn R, then U anticlockwise (U')."
+     "Tới bạn: kéo lớp phải lên, rồi lớp trên sang trái.",
+     "Your turn: drag the right layer up, then the top layer left."
     ]
    ],
    "hint": [
-    "Làm hai nước: R rồi U' (U có dấu nháy = xoay ngược).",
-    "Two moves: R then U' (apostrophe = anticlockwise)."
+    "Kéo lớp bên phải lên trên (một phần tư vòng), rồi kéo lớp trên sang trái.",
+    "Drag the right layer up (quarter turn), then the top layer to the left."
+   ]
+  },
+  {
+   "id": 8,
+   "icon": "hand",
+   "name": [
+    "Cầm khối đúng cách",
+    "How to hold the cube"
+   ],
+   "short": [
+    "Trắng ở đáy, xanh lá ở trước",
+    "White on the bottom, green in front"
+   ],
+   "body": [
+    [
+     "Cầm bằng HAI TAY: lòng bàn tay áp hai bên khối, ngón cái đặt lên mặt trước (F), ngón trỏ chạm mặt trên (U). Mặt trên U hướng lên, mặt trước F hướng về phía bạn.",
+     "Luôn chọn mặt theo MÀU TÂM: trắng ở DƯỚI đáy, xanh lá ở trước (rồi cam bên phải, đỏ bên trái, xanh dương phía sau, vàng ở trên). Khoá học này luôn cầm như vậy (phương pháp từng lớp), nên chữ R, L, U, F... trong công thức luôn đúng chỗ.",
+     "Xoay cả khối để đổi cách cầm: x (như xoay R, lật khối lên), y (như xoay U, quay sang trái), z (như xoay F, nghiêng sang phải). Các nhãn nổi trên khối cho biết đâu là U, D, L, R, F, B.",
+     "Bài tập: khối đang cầm lệch (trắng ở trên, xanh lá chưa ở trước). Dùng y và z trên bàn phím ký hiệu để đưa tâm trắng xuống đáy và tâm xanh lá ra trước."
+    ],
+    [
+     "Hold the cube with TWO HANDS: palms on the two sides, thumbs on the front face (F), index fingers on the top (U). U points up, F points towards you.",
+     "Always pick faces by CENTRE COLOUR: white on the BOTTOM, green in front (then orange on the right, red on the left, blue behind, yellow on top). This course always holds it this way, so R, L, U, F... in algorithms always land in the right place.",
+     "Turn the whole cube to change your grip: x (like R, tips the cube up), y (like U, spins it left), z (like F, tilts it right). The floating labels show which face is U, D, L, R, F, B.",
+     "Exercise: the cube is held the wrong way (white on top, green not in front). Use y and z on the notation keypad to bring the white centre to the bottom and the green centre to the front."
+    ]
+   ],
+   "alg": "",
+   "demo": "y' z2",
+   "setup": "y",
+   "solution": "y' z2",
+   "goal": "k:D=U k:F=F",
+   "focus": "",
+   "fig": "grip",
+   "labels": true,
+   "noorient": true,
+   "say": [
+    [
+     "Xem cách đưa tâm trắng xuống đáy, xanh lá ra trước.",
+     "Watch the white centre go to the bottom and the green centre to the front."
+    ],
+    [
+     "Tới bạn: dùng y, z để đưa trắng xuống đáy, xanh lá ra trước.",
+     "Your turn: use y, z to bring white to the bottom, green to the front."
+    ]
+   ],
+   "hint": [
+    "Mở bàn phím ký hiệu, bấm y' (có dấu nháy) để xanh lá ra trước, rồi z' hai lần (z2) để lật trắng xuống. Tâm trắng ở đáy, xanh lá ở trước là xong.",
+    "Open the keypad, tap y' to bring green to the front, then z' twice (z2) to flip white to the bottom. White centre at the bottom and green in front means done."
+   ]
+  },
+  {
+   "id": 9,
+   "icon": "face",
+   "name": [
+    "Ký hiệu 6 mặt",
+    "The 6 face moves"
+   ],
+   "short": [
+    "R L U D F B: xoay thuận khi nhìn thẳng vào mặt",
+    "R L U D F B: clockwise looking at the face"
+   ],
+   "body": [
+    [
+     "Mỗi mặt có một chữ: R (phải), L (trái), U (trên), D (dưới), F (trước), B (sau). Chữ đứng một mình = xoay mặt đó MỘT PHẦN TƯ VÒNG THUẬN chiều kim đồng hồ khi bạn NHÌN THẲNG vào mặt đó.",
+     "Từ phía bạn thấy: R đẩy cột phải LÊN, U đẩy hàng trên sang TRÁI, F xoay thuận. Ba mặt kia ngược lại với cảm giác: L đẩy cột trái XUỐNG, D đẩy hàng dưới sang PHẢI, B (đứng sau mới thuận) nhìn từ trước lại NGƯỢC kim đồng hồ.",
+     "Bài tập: bấm lần lượt R, L, U, D, F, B trên bàn phím ký hiệu. Mỗi nước đúng bạn sẽ được báo và nước tiếp theo sáng lên."
+    ],
+    [
+     "Each face has a letter: R (right), L (left), U (up), D (down), F (front), B (back). A lone letter = ONE QUARTER TURN CLOCKWISE as you LOOK STRAIGHT at that face.",
+     "From your side: R pushes the right column UP, U pushes the top row LEFT, F turns clockwise. The other three feel reversed: L pushes the left column DOWN, D pushes the bottom row RIGHT, and B (clockwise only from behind) looks ANTICLOCKWISE from the front.",
+     "Exercise: tap R, L, U, D, F, B in order on the notation keypad. Each correct move is confirmed and the next key lights up."
+    ]
+   ],
+   "alg": "",
+   "demo": "R L U D F B",
+   "setup": "z2",
+   "solution": "R L U D F B",
+   "goal": "moves:R L U D F B",
+   "focus": "",
+   "fig": "faces",
+   "labels": true,
+   "steps": "R L U D F B",
+   "say": [
+    [
+     "Xem từng mặt xoay: R, L, U, D, F, B.",
+     "Watch each face turn: R, L, U, D, F, B."
+    ],
+    [
+     "Tới bạn: bấm R, L, U, D, F, B theo thứ tự.",
+     "Your turn: tap R, L, U, D, F, B in order."
+    ]
+   ],
+   "hint": [
+    "Mở bàn phím ký hiệu rồi bấm theo chữ sáng. B nằm ở lớp Shift (giữ Shift hoặc chạm Shift rồi bấm).",
+    "Open the keypad and tap the lit key. B is on the Shift layer (hold Shift, or tap Shift then the key)."
+   ]
+  },
+  {
+   "id": 10,
+   "icon": "swap",
+   "name": [
+    "Dấu nháy và số 2",
+    "Prime and the 2"
+   ],
+   "short": [
+    "R' ngược, R2 nửa vòng, nước ngược hoàn tác nước thuận",
+    "R' reverses, R2 is a half turn, the reverse undoes a move"
+   ],
+   "body": [
+    [
+     "Dấu nháy (') = xoay NGƯỢC chiều kim đồng hồ: R' xoay mặt phải xuống, U' xoay hàng trên sang phải. Đọc là \"R nháy\" (R prime).",
+     "Số 2 = NỬA VÒNG: R2 là hai lần R, chiều nào cũng cho cùng kết quả. Trên bàn phím: bấm R rồi bấm [2], hoặc bấm R hai lần.",
+     "Mẹo: nước ngược hoàn tác nước thuận. Làm R rồi R' khối trở về như cũ. Muốn đảo cả một công thức, làm các nước theo thứ tự NGƯỢC LẠI và đổi từng nước thành nước ngược: đảo của R U F là F' U' R'.",
+     "Bài tập: làm chuỗi R' U2 L' F2, từng nước một."
+    ],
+    [
+     "A prime (') = turn ANTICLOCKWISE: R' turns the right face down, U' pushes the top row right. Say \"R prime\".",
+     "A 2 = HALF TURN: R2 is two R turns, either direction gives the same result. On the keypad: tap R then [2], or tap R twice.",
+     "Tip: the reverse move undoes a move. Do R then R' and the cube is back. To undo a whole algorithm, do the moves in REVERSE order and flip each one: the reverse of R U F is F' U' R'.",
+     "Exercise: do the sequence R' U2 L' F2, one move at a time."
+    ]
+   ],
+   "alg": "",
+   "demo": "R U U' R' R' U2 L' F2",
+   "setup": "z2",
+   "solution": "R' U2 L' F2",
+   "goal": "moves:R' U2 L' F2",
+   "focus": "",
+   "fig": "prime",
+   "labels": true,
+   "steps": "R' U2 L' F2",
+   "say": [
+    [
+     "Xem: R rồi R' trả khối về, rồi chuỗi bài tập.",
+     "Watch: R then R' restores the cube, then the exercise."
+    ],
+    [
+     "Tới bạn: R', U2, L', F2.",
+     "Your turn: R', U2, L', F2."
+    ]
+   ],
+   "hint": [
+    "R' bấm phím R' (có dấu nháy). U2: bấm U rồi [2]. Làm sai thì bấm hoàn tác rồi thử lại.",
+    "R' is the R' key. U2: tap U then [2]. If you slip, tap undo and retry."
+   ]
+  },
+  {
+   "id": 11,
+   "icon": "layer",
+   "name": [
+    "Xoay cả khối và lớp giữa",
+    "Whole-cube turns and middle slices"
+   ],
+   "short": [
+    "x y z, M E S, nước rộng r u (tuỳ chọn)",
+    "x y z, M E S, wide moves r u (optional)"
+   ],
+   "body": [
+    [
+     "Bài tuỳ chọn, người mới có thể bỏ qua và quay lại sau. Công thức nâng cao dùng thêm ký hiệu này.",
+     "x y z xoay CẢ KHỐI quanh trục R, U, F (cùng chiều R, U, F). Ba lớp giữa: M (giữa L và R, chiều như L), E (giữa U và D, chiều như D), S (giữa F và B, chiều như F).",
+     "Nước rộng: chữ thường r, l, u, d, f, b (hoặc Rw, Lw...) = mặt đó cùng lớp giữa kề nó, như r = R + M' . Trên bàn phím: giữ Shift để ra lớp M E S và chữ thường.",
+     "Bài tập: làm M, E', r', x, từng nước một."
+    ],
+    [
+     "Optional lesson: beginners can skip it and come back later. Advanced algorithms use these symbols too.",
+     "x y z turn the WHOLE CUBE around the R, U, F axes (same direction as R, U, F). The three middle slices: M (between L and R, turns like L), E (between U and D, like D), S (between F and B, like F).",
+     "Wide moves: lowercase r, l, u, d, f, b (or Rw, Lw...) = that face plus the middle slice next to it, e.g. r = R + M'. On the keypad: hold Shift for M E S and the lowercase moves.",
+     "Exercise: do M, E', r', x, one move at a time."
+    ]
+   ],
+   "alg": "",
+   "demo": "M E' r' x",
+   "setup": "z2",
+   "solution": "M E' r' x",
+   "goal": "moves:M E' r' x",
+   "focus": "",
+   "fig": "mid",
+   "labels": true,
+   "steps": "M E' r' x",
+   "opt": true,
+   "say": [
+    [
+     "Xem: M, E', r', x.",
+     "Watch: M, E', r', x."
+    ],
+    [
+     "Tới bạn: M, E', r', x.",
+     "Your turn: M, E', r', x."
+    ]
+   ],
+   "hint": [
+    "M ở cột giữa bàn phím; E' và r' ở lớp Shift; x ở cột giữa.",
+    "M is in the middle column; E' and r' are on the Shift layer; x in the middle column."
    ]
   },
   {
@@ -53,39 +250,39 @@
     "White cross"
    ],
    "short": [
-    "Bốn cạnh trắng quanh tâm trắng",
-    "Four white edges around the white centre"
+    "Bốn cạnh trắng quanh tâm trắng ở đáy",
+    "Four white edges around the white centre at the bottom"
    ],
    "body": [
     [
-     "Mục tiêu: xếp 4 mảnh CẠNH có màu trắng quanh tâm trắng ở mặt trên, sao cho màu thứ hai của mỗi cạnh trùng màu tâm bên cạnh (trước-xanh lá, phải-đỏ, sau-xanh dương, trái-cam).",
-     "Bài này không có thuật toán cố định, bạn tự nghĩ: đưa cạnh trắng xuống lớp dưới, xoay lớp dưới cho khớp màu bên, rồi xoay mặt đó nửa vòng lên. Trong bài, khối luôn để trắng ở trên, vàng ở dưới."
+     "Từ bài này khối luôn cầm TRẮNG Ở ĐÁY, xanh lá ở trước. Mục tiêu: xếp 4 mảnh CẠNH có màu trắng quanh tâm trắng ở mặt dưới, sao cho màu thứ hai của mỗi cạnh trùng tâm bên cạnh (trước-xanh lá, phải-cam, sau-xanh dương, trái-đỏ).",
+     "Bài này không có thuật toán cố định, bạn tự nghĩ: đưa cạnh trắng lên tầng trên, xoay tầng trên cho khớp màu bên với tâm, rồi xoay mặt đó nửa vòng xuống. Làm cho cả 4 cạnh."
     ],
     [
-     "Goal: put the 4 white EDGE pieces around the white centre on top so each edge's second colour matches the side centre (front-green, right-red, back-blue, left-orange).",
-     "There is no fixed algorithm, so think it through: bring a white edge down, turn the bottom layer to match its side colour, then turn that face a half turn up. In these lessons white stays on top and yellow on the bottom."
+     "From here on hold the cube WHITE ON THE BOTTOM, green in front. Goal: put the 4 white EDGE pieces around the white centre on the bottom so each edge's second colour matches the side centre (front-green, right-orange, back-blue, left-red).",
+     "There is no fixed algorithm, so think it through: bring a white edge up to the top layer, turn the top layer until its side colour matches the centre, then half-turn that face down. Do all 4 edges."
     ]
    ],
    "alg": "",
-   "demo": "R2 F D' F' R2 U",
-   "setup": "U' R2 F D F' R2",
-   "solution": "R2 F D' F' R2 U",
-   "goal": "UF UR UL UB",
-   "focus": "U UF UR UL UB",
+   "solution": "L2 F U' F' L2 D",
+   "goal": "c:DF c:DR c:DL c:DB",
+   "focus": "D DF DR DL DB",
    "say": [
     [
-     "Xem cách ghép chữ thập trắng.",
-     "Watch how the white cross is built."
+     "Xem cách ghép chữ thập trắng ở đáy.",
+     "Watch the white cross built on the bottom."
     ],
     [
-     "Tới bạn: ghép đủ 4 cạnh trắng nhé.",
-     "Your turn: place all 4 white edges."
+     "Tới bạn: ghép đủ 4 cạnh trắng ở đáy nhé.",
+     "Your turn: place all 4 white edges on the bottom."
     ]
    ],
    "hint": [
-    "Hạ cạnh trắng xuống, khớp màu bên với tâm, rồi xoay mặt đó nửa vòng lên.",
-    "Bring an edge down, match its side colour, then half-turn that face up."
-   ]
+    "Đưa cạnh trắng lên tầng trên, xoay tầng trên cho khớp màu bên với tâm, rồi xoay mặt đó nửa vòng xuống.",
+    "Bring an edge up, turn the top to match its side colour, then half-turn that face down."
+   ],
+   "setup": "z2 D' L2 F U F' L2",
+   "demo": "L2 F U' F' L2 D"
   },
   {
    "id": 2,
@@ -95,41 +292,41 @@
     "White corners"
    ],
    "short": [
-    "Hoàn thành tầng trắng bằng R' D' R D",
-    "Finish the white layer with R' D' R D"
+    "Hoàn thành tầng trắng bằng R U R' U'",
+    "Finish the white layer with R U R' U'"
    ],
    "body": [
     [
-     "Mục tiêu: đưa 4 mảnh GÓC có màu trắng lên đúng chỗ, hoàn thành cả tầng trên.",
-     "Đặt góc trắng ở lớp dưới, ngay dưới ô trống của nó (góc trên-trước-phải). Rồi lặp bộ nước R' D' R D cho tới khi góc vào đúng chỗ, trắng hướng lên. Có thể lặp 1, 3 hoặc 5 lần: đừng dừng giữa chừng, mảnh sẽ tự về.",
-     "Bộ nước này chỉ động đến góc bạn đang làm, chữ thập trắng vẫn nguyên."
+     "Mục tiêu: đưa 4 mảnh GÓC có màu trắng xuống đáy, hoàn thành cả tầng trắng.",
+     "Đặt góc trắng ở tầng trên, ngay trên ô trống của nó (góc trên-trước-phải, quay trắng về phía bạn hoặc sang phải). Rồi lặp cụm R U R' U' cho tới khi góc vào đúng chỗ, trắng hướng xuống. Có thể lặp 1, 3 hoặc 5 lần: đừng dừng giữa chừng, mảnh sẽ tự về.",
+     "Cụm này chỉ động đến góc bạn đang làm, chữ thập trắng vẫn nguyên."
     ],
     [
-     "Goal: bring the 4 white CORNER pieces home to complete the whole top layer.",
-     "Put a white corner in the bottom layer right under its slot (top-front-right). Then repeat R' D' R D until the corner drops in with white facing up. It can take 1, 3 or 5 repeats: don't stop halfway, it comes home by itself.",
-     "These moves only disturb the corner you work on; the white cross stays intact."
+     "Goal: bring the 4 white CORNER pieces down to complete the whole white layer.",
+     "Put a white corner in the top layer right above its slot (top-front-right, white facing you or to the right). Then repeat R U R' U' until the corner drops in with white facing down. It can take 1, 3 or 5 repeats: don't stop halfway, it comes home.",
+     "This trigger only disturbs the corner you work on; the white cross stays intact."
     ]
    ],
-   "alg": "R' D' R D",
-   "demo": "(R' D' R D)5",
-   "setup": "D' R' D R D' R' D R D' R' D R D' R' D R D' R' D R",
-   "solution": "(R' D' R D)5",
-   "goal": "UF UR UL UB UFR UFL UBR UBL",
-   "focus": "U UF UR UL UB UFR UFL UBR UBL DFR DFL DBR DBL",
+   "alg": "R U R' U'",
+   "solution": "(R U R' U')5",
+   "goal": "c:DF c:DR c:DL c:DB c:DFR c:DFL c:DBR c:DBL",
+   "focus": "D D DF DR DL DB U UF UR UL UB UFR UFL UBR UBL",
    "say": [
     [
-     "Lặp R' D' R D cho tới khi góc vào chỗ.",
-     "Repeat R' D' R D until the corner fits."
+     "Lặp R U R' U' cho tới khi góc vào chỗ.",
+     "Repeat R U R' U' until the corner fits."
     ],
     [
-     "Tới bạn: lặp bộ nước cho tới khi góc về đúng chỗ.",
+     "Tới bạn: lặp cụm cho tới khi góc về đúng chỗ.",
      "Your turn: repeat until the corner is home."
     ]
    ],
    "hint": [
-    "Làm R' D' R D rồi nhìn góc; chưa vào chỗ thì lặp tiếp.",
-    "Do R' D' R D and look at the corner; repeat if it isn't in."
-   ]
+    "Làm R U R' U' rồi nhìn góc; chưa vào chỗ thì lặp tiếp.",
+    "Do R U R' U' and look at the corner; repeat if it isn't in."
+   ],
+   "setup": "z2 U R U' R' U R U' R' U R U' R' U R U' R' U R U' R'",
+   "demo": "(R U R' U')5"
   },
   {
    "id": 3,
@@ -139,25 +336,27 @@
     "Middle layer"
    ],
    "short": [
-    "Đưa 4 cạnh giữa vào chỗ bằng hai thuật toán",
-    "Place 4 middle edges with two algorithms"
+    "Đưa 4 cạnh giữa vào chỗ từ tầng trên bằng hai thuật toán",
+    "Place 4 middle edges from the top layer with two algorithms"
    ],
    "body": [
     [
-     "Mục tiêu: xếp 4 mảnh CẠNH không có vàng vào tầng giữa. Cạnh nằm ở lớp dưới (vàng): xoay lớp dưới cho màu bên của nó trùng tâm của mặt trước/sau, rồi chọn thuật toán theo hướng nó cần sang.",
-     "Sang phải: D R D' R' D' B' D B. Sang trái: D' L' D L D B D' B'. Thuật toán chỉ mượn chỗ của tầng giữa rồi trả lại nên tầng trắng không đổi."
+     "Mục tiêu: xếp 4 mảnh CẠNH không có vàng vào tầng giữa. Lúc này mặt vàng ở TRÊN. Lấy một cạnh ở tầng trên, xoay tầng trên cho màu bên của nó trùng tâm mặt trước, rồi chọn thuật toán theo hướng nó cần đi.",
+     "Sang phải: U R U' R' U' F' U F. Sang trái: U' L' U L U F U' F'. Thuật toán chỉ mượn chỗ của tầng giữa rồi trả lại nên tầng trắng không đổi."
     ],
     [
-     "Goal: place the 4 EDGE pieces that have no yellow into the middle layer. Take an edge from the bottom layer, turn the bottom until its side colour matches the front/back centre, then pick the algorithm for the direction it must go.",
-     "To the right: D R D' R' D' B' D B. To the left: D' L' D L D B D' B'. They only borrow the middle slot and give back, so the white layer stays."
+     "Goal: place the 4 EDGE pieces that have no yellow into the middle layer. The yellow face is now on TOP. Take an edge from the top layer, turn the top until its side colour matches the front centre, then pick the algorithm for the direction it must go.",
+     "To the right: U R U' R' U' F' U F. To the left: U' L' U L U F U' F'. They only borrow the middle slot and give back, so the white layer stays."
     ]
    ],
-   "alg": "D R D' R' D' B' D B D' L' D L D B D' B'",
-   "demo": "D R D' R' D' B' D B D' L' D L D B D' B'",
-   "setup": "B D B' D' L' D' L D B' D' B D R D R' D'",
-   "solution": "D R D' R' D' B' D B D' L' D L D B D' B'",
-   "goal": "UF UR UL UB UFR UFL UBR UBL FR FL BR BL",
-   "focus": "FR FL BR BL DF DR DL DB",
+   "alg": "U R U' R' U' F' U F U' L' U L U F U' F'",
+   "recipes": [
+    "U R U' R' U' F' U F",
+    "U' L' U L U F U' F'"
+   ],
+   "solution": "U R U' R' U' F' U F U' L' U L U F U' F'",
+   "goal": "c:DF c:DR c:DL c:DB c:DFR c:DFL c:DBR c:DBL c:FR c:FL c:BR c:BL",
+   "focus": "FR FL BR BL U UF UR UL UB",
    "say": [
     [
      "Hai thuật toán: sang phải và sang trái.",
@@ -169,9 +368,11 @@
     ]
    ],
    "hint": [
-    "Khớp màu bên của cạnh với tâm, rồi dùng thuật toán sang phải hoặc trái.",
-    "Match the edge's side colour, then use the right or left algorithm."
-   ]
+    "Khớp màu bên của cạnh với tâm trước, rồi dùng thuật toán sang phải hoặc trái.",
+    "Match the edge's side colour with the front centre, then use the right or left algorithm."
+   ],
+   "setup": "z2 F U F' U' L' U' L U F' U' F U R U R' U'",
+   "demo": "U R U' R' U' F' U F U' L' U L U F U' F'"
   },
   {
    "id": 4,
@@ -181,39 +382,39 @@
     "Yellow cross"
    ],
    "short": [
-    "Mặt vàng có chữ thập: B R D R' D' B'",
-    "Yellow cross: B R D R' D' B'"
+    "Mặt vàng có chữ thập: F R U R' U' F'",
+    "Yellow cross: F R U R' U' F'"
    ],
    "body": [
     [
-     "Mục tiêu: 4 cạnh của mặt vàng đều có ô vàng hướng xuống, tạo thành chữ thập (chưa cần đúng màu bên).",
-     "Nhìn mặt vàng: chấm (không cạnh nào vàng), chữ L, hoặc đường thẳng. Làm B R D R' D' B' một lần, không đạt thì xoay lớp dưới cho khớp hình rồi làm lại. Tối đa 3 lần là có chữ thập."
+     "Mục tiêu: 4 cạnh của mặt vàng (ở trên) đều có ô vàng hướng lên, tạo thành chữ thập (chưa cần đúng màu bên).",
+     "Nhìn mặt vàng: chấm (không cạnh nào vàng), chữ L, hoặc đường thẳng. Đường thẳng thì để nằm ngang; chữ L thì đặt ở góc sau-trái. Làm F R U R' U' F' một lần, chưa ra chữ thập thì xoay tầng trên cho khớp hình rồi làm lại. Tối đa 3 lần."
     ],
     [
-     "Goal: all 4 edges of the yellow face show yellow facing down, forming a cross (side colours need not match yet).",
-     "Look at the yellow face: a dot (no yellow edge), an L shape or a line. Do B R D R' D' B' once; if it isn't a cross, turn the bottom layer to match the shape and repeat. At most 3 times gives the cross."
+     "Goal: all 4 edges of the yellow face (on top) show yellow facing up, forming a cross (side colours need not match yet).",
+     "Look at the yellow face: a dot (no yellow edge), an L shape or a line. Hold a line horizontal; put an L at the back-left. Do F R U R' U' F' once; if it isn't a cross yet, turn the top to match the shape and repeat. At most 3 times."
     ]
    ],
-   "alg": "B R D R' D' B'",
-   "demo": "B R D R' D' B'",
-   "setup": "B D R D' R' B'",
-   "solution": "B R D R' D' B'",
-   "goal": "UF UR UL UB UFR UFL UBR UBL FR FL BR BL o:DF o:DR o:DL o:DB",
-   "focus": "D DF DR DL DB",
+   "alg": "F R U R' U' F'",
+   "solution": "F R U R' U' F'",
+   "goal": "c:DF c:DR c:DL c:DB c:DFR c:DFL c:DBR c:DBL c:FR c:FL c:BR c:BL y:UF y:UR y:UL y:UB",
+   "focus": "U UF UR UL UB",
    "say": [
     [
      "Mặt vàng ra hình chữ thập.",
      "The yellow face makes a cross."
     ],
     [
-     "Tới bạn: làm cho 4 cạnh vàng cùng hướng xuống.",
-     "Your turn: turn all 4 yellow edges down."
+     "Tới bạn: làm cho 4 cạnh vàng cùng hướng lên.",
+     "Your turn: turn all 4 yellow edges up."
     ]
    ],
    "hint": [
-    "Làm B R D R' D' B'; chưa thành chữ thập thì xoay lớp dưới rồi làm lại.",
-    "Do B R D R' D' B'; if not a cross, turn the bottom and repeat."
-   ]
+    "Làm F R U R' U' F'; chưa thành chữ thập thì xoay tầng trên rồi làm lại.",
+    "Do F R U R' U' F'; if not a cross, turn the top and repeat."
+   ],
+   "setup": "z2 F U R U' R' F'",
+   "demo": "F R U R' U' F'"
   },
   {
    "id": 5,
@@ -223,39 +424,39 @@
     "Whole yellow face"
    ],
    "short": [
-    "Cá vàng (Sune): R D R' D R D2 R'",
-    "The fish (Sune): R D R' D R D2 R'"
+    "Cá vàng (Sune): R U R' U R U2 R'",
+    "The fish (Sune): R U R' U R U2 R'"
    ],
    "body": [
     [
      "Mục tiêu: cả 9 ô của mặt vàng đều vàng. Thuật toán Sune xoay các góc vàng tại chỗ mà không làm hỏng chữ thập.",
-     "Làm R D R' D R D2 R' rồi nhìn lại các góc. Chưa đủ vàng thì xoay lớp dưới một chút và làm tiếp. Có thể cần 1 đến 3 lần."
+     "Làm R U R' U R U2 R' rồi nhìn lại các góc. Chưa đủ vàng thì xoay tầng trên một chút và làm tiếp. Có thể cần 1 đến 3 lần."
     ],
     [
      "Goal: all 9 squares of the yellow face are yellow. The Sune algorithm twists the yellow corners in place without ruining the cross.",
-     "Do R D R' D R D2 R' then look at the corners. Not all yellow? Turn the bottom a little and go again. It may take 1 to 3 runs."
+     "Do R U R' U R U2 R' then look at the corners. Not all yellow? Turn the top a little and go again. It may take 1 to 3 runs."
     ]
    ],
-   "alg": "R D R' D R D2 R'",
-   "demo": "(R D R' D R D2 R')2",
-   "setup": "R D2 R' D' R D' R' R D2 R' D' R D' R'",
-   "solution": "(R D R' D R D2 R')2",
-   "goal": "UF UR UL UB UFR UFL UBR UBL FR FL BR BL o:DF o:DR o:DL o:DB f:D",
-   "focus": "D DFR DFL DBR DBL",
+   "alg": "R U R' U R U2 R'",
+   "solution": "(R U R' U R U2 R')2",
+   "goal": "c:DF c:DR c:DL c:DB c:DFR c:DFL c:DBR c:DBL c:FR c:FL c:BR c:BL a:U",
+   "focus": "U UFR UFL UBR UBL",
    "say": [
     [
-     "Cá vàng xoay các góc vàng.",
-     "The fish twists the yellow corners."
+     "Một góc vàng hướng xuống, Sune xoay các góc.",
+     "Sune twists the yellow corners."
     ],
     [
-     "Tới bạn: lặp Sune cho tới khi đủ vàng.",
-     "Your turn: repeat Sune until all yellow."
+     "Tới bạn: làm cho cả mặt vàng đều vàng.",
+     "Your turn: make the whole yellow face yellow."
     ]
    ],
    "hint": [
-    "Làm Sune rồi nhìn các góc; chưa vàng hết thì xoay lớp dưới và làm tiếp.",
-    "Do Sune and check the corners; not all yellow? Turn the bottom and go again."
-   ]
+    "Làm Sune rồi nhìn các góc; chưa đủ vàng thì xoay tầng trên một chút và làm tiếp.",
+    "Run Sune and look at the corners; if not all yellow, turn the top a little and go again."
+   ],
+   "setup": "z2 R U2 R' U' R U' R' R U2 R' U' R U' R'",
+   "demo": "(R U R' U R U2 R')2"
   },
   {
    "id": 6,
@@ -265,41 +466,39 @@
     "Yellow corners in place"
    ],
    "short": [
-    "Hoán vị 3 góc: góc đúng đặt sau-trái, làm thuật toán tối đa 2 lần",
-    "Cycle 3 corners: good one back-left, run the algorithm up to 2 times"
+    "Xoay vòng 3 góc (Aa-perm)",
+    "Cycle 3 corners (Aa-perm)"
    ],
    "body": [
     [
-     "Mục tiêu: 4 góc vàng đúng chỗ của mình (mỗi góc khớp màu hai tâm bên cạnh), dù cạnh vàng có thể chưa đúng chỗ.",
-     "Có góc đã đúng (khớp màu hai tâm bên cạnh; xoay lớp dưới để tìm): xoay cả khối quanh trục dọc cho góc đó ở phía SAU-TRÁI của lớp vàng, rồi làm R' B R' F2 R B' R' F2 R2. Thuật toán giữ góc đó đứng yên và đổi vòng ba góc còn lại. Làm tối đa 2 lần, rồi xoay lớp dưới cho cả 4 góc khớp tâm.",
-     "Chưa có góc nào đúng (hoặc chỉ có 2 góc đúng nằm CHÉO nhau): làm thuật toán 1 lần ở vị trí bất kỳ, sau đó sẽ có góc đúng, rồi làm như trên (tổng tối đa 3 lần). Nếu có 2 góc đúng KỀ nhau, đặt cặp đó ở bên trái (góc sau-trái đứng yên)."
+     "Mục tiêu: 4 góc vàng về đúng chỗ của chúng (mỗi góc khớp hai tâm bên), dù cạnh vàng chưa về đúng chỗ.",
+     "Xoay tầng trên để tìm góc đã đúng (khớp hai tâm kề). Đặt nó ở góc TRÊN-TRƯỚC-TRÁI rồi làm R' F R' B2 R F' R' B2 R2: một góc đứng yên, ba góc còn lại đổi vòng. Chưa có góc nào đúng thì làm 1 lần ở vị trí bất kỳ rồi làm như trên (tổng tối đa 3 lần)."
     ],
     [
      "Goal: all 4 yellow corners in their own places (each matches the two side centres), even if the yellow edges are not home yet.",
-     "If a corner is already right (it matches the two side centres; turn the bottom layer to look): turn the whole cube around the vertical axis so it sits at the BACK-LEFT of the yellow layer, then do R' B R' F2 R B' R' F2 R2. It keeps that corner still and cycles the other three. Do it at most 2 times, then turn the bottom layer until all 4 corners match their centres.",
-     "If no corner is right yet (or only 2 right corners that are DIAGONAL): do the algorithm once anywhere; a right corner will then appear. Continue as above (at most 3 times in total). If 2 right corners are NEIGHBOURS, put that pair on the left (the back-left corner stays)."
+     "Turn the top layer to find a corner that is right (matches its two neighbour centres). Put it at the TOP-FRONT-LEFT and do R' F R' B2 R F' R' B2 R2: one corner stays, the other three cycle. If no corner is right, do it once anywhere, then as above (3 runs at most)."
     ]
    ],
-   "alg": "R' B R' F2 R B' R' F2 R2",
-   "demo": "R' B R' F2 R B' R' F2 R2",
-   "setup": "R2 F2 R B R' F2 R B' R",
-   "solution": "R' B R' F2 R B' R' F2 R2",
-   "goal": "UF UR UL UB UFR UFL UBR UBL FR FL BR BL o:DF o:DR o:DL o:DB f:D DFR DFL DBR DBL",
-   "focus": "D DFR DFL DBR DBL",
+   "alg": "R' F R' B2 R F' R' B2 R2",
+   "solution": "R' F R' B2 R F' R' B2 R2",
+   "goal": "c:DF c:DR c:DL c:DB c:DFR c:DFL c:DBR c:DBL c:FR c:FL c:BR c:BL a:U c:UFR c:UFL c:UBR c:UBL",
+   "focus": "U UFR UFL UBR UBL",
    "say": [
     [
      "Một góc đứng yên, ba góc còn lại đổi vòng.",
      "One corner stays, the other three cycle."
     ],
     [
-     "Tới bạn: có góc đúng thì đặt sau-trái rồi làm thuật toán.",
-     "Your turn: if a corner is right, put it back-left and run the algorithm."
+     "Tới bạn: có góc đúng thì đặt trên-trước-trái rồi làm thuật toán.",
+     "Your turn: with a right corner at top-front-left, run the algorithm."
     ]
    ],
    "hint": [
-    "Có góc đúng: đặt nó sau-trái, làm thuật toán tối đa 2 lần. Chưa có (hoặc 2 góc đúng chéo nhau): làm 1 lần bất kỳ rồi làm như trên.",
-    "A right corner: put it back-left, run the algorithm up to 2 times. None yet (or two diagonal): run it once anywhere, then as above."
-   ]
+    "Có góc đúng: đặt nó ở trên-trước-trái, làm thuật toán. Chưa có: làm 1 lần bất kỳ rồi làm như trên.",
+    "A right corner: put it top-front-left and run it. None yet: run it once anywhere, then as above."
+   ],
+   "setup": "z2 R2 B2 R F R' B2 R F' R",
+   "demo": "R' F R' B2 R F' R' B2 R2"
   },
   {
    "id": 7,
@@ -315,21 +514,19 @@
    "body": [
     [
      "Mục tiêu: 4 cạnh vàng cuối cùng vào đúng chỗ, khối giải xong.",
-     "Tìm mặt đã có đủ ba mảnh khớp ở lớp dưới, hướng nó ra sau rồi làm R D' R D R D R D' R' D' R2. Còn lệch thì làm lại; tối đa hai lần là xong.",
+     "Tìm mặt đã có đủ ba mảnh khớp ở tầng trên, hướng nó ra sau rồi làm R U' R U R U R U' R' U' R2. Còn lệch thì làm lại; tối đa hai lần là xong.",
      "Chúc mừng! Bạn đã biết cách giải khối Rubik 3×3."
     ],
     [
      "Goal: the last 4 yellow edges go home and the cube is solved.",
-     "Find the face with three matching pieces in the bottom layer, put it at the back and do R D' R D R D R D' R' D' R2. Still off? Repeat; at most two runs.",
+     "Find the face with three matching pieces in the top layer, put it at the back and do R U' R U R U R U' R' U' R2. Still off? Repeat; at most two runs.",
      "Congratulations! You can now solve a 3x3 Rubik's cube."
     ]
    ],
-   "alg": "R D' R D R D R D' R' D' R2",
-   "demo": "R D' R D R D R D' R' D' R2",
-   "setup": "R2 D R D R' D' R' D' R' D R'",
-   "solution": "R D' R D R D R D' R' D' R2",
-   "goal": "UF UR UL UB UFR UFL UBR UBL FR FL BR BL DF DR DL DB DFR DFL DBR DBL",
-   "focus": "D DF DR DL DB",
+   "alg": "R U' R U R U R U' R' U' R2",
+   "solution": "R U' R U R U R U' R' U' R2",
+   "goal": "solved",
+   "focus": "U UF UR UL UB",
    "say": [
     [
      "Bước cuối cùng!",
@@ -343,7 +540,10 @@
    "hint": [
     "Đưa mặt đã khớp ra sau rồi làm thuật toán; lệch thì làm thêm một lần.",
     "Put the matching face at the back and run it; once more if needed."
-   ]
+   ],
+   "last": true,
+   "setup": "z2 R2 U R U R' U' R' U' R' U R'",
+   "demo": "R U' R U R U R U' R' U' R2"
   }
  ]
 }

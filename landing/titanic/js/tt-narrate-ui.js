@@ -8,7 +8,9 @@ export function createCaption(root, onSkip) {
   const el = h('div', { class: 'tt-sub', role: 'status', 'aria-live': 'polite', 'aria-label': ta('caption'), hidden: true }, txt, x); root.append(el); TTHud.slot('BC', el, 4); let hideT = 0;
   x.textContent = '×'; x.setAttribute('aria-label', ta('skip'));
   return {
-    show(text) { clearTimeout(hideT); if (!el.hidden && txt.textContent && txt.textContent !== text) { txt.classList.add('tt-sw'); setTimeout(() => { txt.textContent = text; txt.classList.remove('tt-sw'); }, 150); } else txt.textContent = text; el.hidden = false; requestAnimationFrame(() => el.classList.add('tt-on')); },
+show(text) { clearTimeout(hideT); if (!el.hidden && txt.textContent && txt.textContent !== text) { txt.classList.add('tt-sw');
+      setTimeout(() => { txt.textContent = text; txt.classList.remove('tt-sw'); }, 150); } else txt.textContent = text; el.hidden = false;
+      requestAnimationFrame(() => el.classList.add('tt-on')); },
     hide(delay = 0) { clearTimeout(hideT); hideT = setTimeout(() => { el.classList.remove('tt-on'); hideT = setTimeout(() => { el.hidden = true; }, 350); }, delay); },
     relabel() { el.setAttribute('aria-label', ta('caption')); x.setAttribute('aria-label', ta('skip')); },
     text: () => txt.textContent, el,

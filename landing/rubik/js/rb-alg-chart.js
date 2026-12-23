@@ -34,7 +34,17 @@ function isoChart(st, col) {   // khối 3 mặt; s = 10: x,z trong [0,3], y cao
   return '<svg viewBox="-28 -32 56 64" aria-hidden="true" focusable="false">' + o + '</svg>';
 }
 export function chart(a, o = {}) {
-  const col = Object.assign({}, FALL, o.colors || {}), st = caseState(a);
+  const base = Object.assign({}, FALL, o.colors || {}), st = caseState(a);
+  // quy ước khoá học: VÀNG Ở TRÊN, trắng đáy, xanh lá trước, cam bên phải (= khối z2): đổi bảng màu U<->D, R<->L, hình luôn thấy mặt vàng ở trên
+  const col = Object.assign({}, base, { U: base.D, D: base.U, R: base.L, L: base.R });
   const svg = TOP.has(a.group) ? topChart(a, col, st) : isoChart(st, col);
+  return o.size ? svg.replace('<svg ', '<svg width="' + o.size + '" height="' + o.size + '" ') : svg;
+}
+
+export function stateChart(st, o = {}) {   // hình mặt trên của MỘT trạng thái khối đang có (thanh gợi ý Công thức nhanh); st = khối đã z2 (mặt trên vàng, ô vàng mang chữ 'D')
+  // mặc định (OLL): ô vàng tô vàng, ô khác xám như thẻ Thư viện; o.pll: mặt vàng đủ, tô theo màu thật của dải cạnh bên để thấy cạnh/góc nào cần hoán vị
+  const idx = [0, 1, 2, 3, 4, 5, 6, 7, 8, 45, 46, 47, 9, 10, 11, 18, 19, 20, 36, 37, 38], col = Object.assign({}, FALL, o.colors || {});
+  const ll = o.pll ? null : idx.map((i) => (st.charAt(i) === 'D' ? 'D' : '-')).join('');
+  const svg = topChart(ll ? { ll } : {}, col, st).replace(/stroke-width="\.8"/g, 'stroke-width="1.4"');
   return o.size ? svg.replace('<svg ', '<svg width="' + o.size + '" height="' + o.size + '" ') : svg;
 }

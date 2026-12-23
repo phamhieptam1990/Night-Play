@@ -2,6 +2,10 @@
 // bàn tròn + ghế bành kiểu Pháp, cọ chậu đồng, ba đèn chùm. Theo places.json: phòng khách kiểu Pháp thế kỷ 17 để hành khách trò chuyện và nghe nhạc. Dựng thủ tục.
 import { make3 } from './tt-int-kit3.js';
 import { extra } from './tt-int-kit2.js';
+import { proMats } from './tt-int-promat.js';
+import { columns, ceilingLamps, neutralLights } from './tt-int-props.js';
+import { archDoor } from './tt-int-props2.js';
+import { w0cMats, shell, tubChairs, settees, sconces } from './tt-int-w0c.js';
 
 const OX = 0,
   FY = 15.4,
@@ -13,8 +17,12 @@ export function build(THREE, ctx) {
     K = make3(T, ctx, OX, FY),
     M = K.mats,
     low = K.low,
-    E = extra(T, K);
-  E.room(HX, HZ, H, M.carpetBlue, M.oakPanel, 1.9, M.oakPanel, { tile: 3 });
+    E = extra(T, K),
+    P = proMats(T),
+    W = w0cMats(T);
+  const carpet = W.carpetCream.clone();
+  carpet.map = W.rep(W.carpetCream.map, 9, 6);
+  shell(K, P, HX, HZ, H, carpet, { tile: 1, gold: true, pw: 2.6, cell: 4 });
   // cửa sổ vòm cao dọc tường mạn phải (+z) + rèm nhung; ô cửa nhìn ra boong dạo
   for (let x = -7.5; x <= 7.6; x += 2.5) {
     E.win(x, 0.6, HZ, 1.3, 2.2, 0, -1, true);
@@ -24,10 +32,11 @@ export function build(THREE, ctx) {
   K.door('grand-staircase', 'grand-staircase', HX - 0.05, 0, -2.6, -1, 0);
   K.door('promenade-a', 'promenade-a', -2.4, 0, HZ - 0.05, 0, -1);
   K.door('smoking-room', 'smoking-room', -HX + 0.05, 0, 2.6, 1, 0);
-  // dầm trần thạch cao chạm nổi + cột pilaster
-  for (let x = -HX + 2.4; x < HX; x += 2.4) K.box(0.22, 0.22, HZ * 2, M.cream, x, H - 0.22, 0);
-  for (let z = -3.3; z <= 3.4; z += 3.3) K.box(HX * 2, 0.2, 0.22, M.cream, 0, H - 0.2, z);
-  for (let x = -HX + 2.4; x < HX; x += 4.8) [-HZ + 0.2, HZ - 0.2].forEach((z) => K.box(0.3, H - 1.9, 0.14, M.cream, x, 1.9, z));
+  // cột Corinth hai hàng + vòm cửa kính cuối phòng + đèn tường nến
+  const colL = [-4.8, 4.8].flatMap((x) => [[x, 0, -4.8, 0, 1], [x, 0, 4.6, 0, 1]]);
+  columns(K, P, colL, H - 0.12);
+  archDoor(K, P, -HX + 0.04, -3.9, 1, 0, 1.8, 2.7);
+  sconces(K, P, [-7.6, -1.5, 3.2, 8].map((x) => [x, 1.9, -HZ + 0.22, 0]).concat([-3.8, 4].map((x) => [x, 1.9, HZ - 0.22, Math.PI])));
   // hai lò sưởi đá cẩm thạch + gương lớn + đồng hồ trên mặt lò
   [-4.8, 4.2].forEach((x) => {
     K.box(2.2, 1.25, 0.4, M.marble, x, 0, -HZ + 0.32);
@@ -50,18 +59,17 @@ export function build(THREE, ctx) {
     K.box(0.5, 0.02, 0.4, M.linen, x, 0.77, z, 0.3);
     [0, 2.1, 4.2].forEach((a) => ch.push([x + Math.cos(a) * 1.0, 0, z + Math.sin(a) * 1.0, -a + Math.PI / 2]));
   });
-  E.louisChair(ch, M.velvet, M.cream);
-  [[-7.6, 4.6, 0], [7.6, 4.8, 0]].forEach(([x, z]) => {
-    K.box(2.4, 0.45, 0.9, M.velvet, x, 0, z);
-    K.box(2.4, 0.55, 0.2, M.velvet, x, 0.45, z + 0.4);
-  });
+  tubChairs(K, P, W.fabricGold, ch.map(([x, y, z, ry]) => [x, 0, z, ry, 1]));
+  settees(K, P, W.fabricRose, [[-7.6, 0, 4.9, Math.PI], [7.6, 0, 4.9, Math.PI], [4.8, 0, -4.4, 0]]);
   E.palms([[HX - 1.0, HZ - 1.0, 1.1, 0.4], [-HX + 1.0, HZ - 1.0, 1.0, 1.1], [-HX + 1.0, -HZ + 1.0, 1.0, 2.0], [HX - 1.0, -HZ + 1.0, 1.1, 3.0]]);
   [-5.4, 0, 5.4].forEach((x) => {
     K.chandelier(x, H - 0.55, 0.4, 0.9, 10, 2);
     K.lamp(x, 2.7, 0.4, 30, 13, 3.4);
   });
-  K.people([[-3.2, 0, 3.0, 2.4, 'f'], [-2.4, 0, 3.3, 3.4, 'm'], [5.2, 0, -3.6, 0.6, 'f'], [6.8, 0, 3.4, 4.1, 'm']].slice(0, low ? 2 : 4));
+  K.people([[-3.2, 0, 3.0, 2.4, 'f'], [-2.4, 0, 3.3, 3.4, 'm'], [-6.5, 0, -3.6, 0.6, 'f'], [-8.2, 0, -0.4, 1.1, 'm']].slice(0, low ? 2 : 4));
   K.walkAuto(-HX + 0.8, -HZ + 1.2, HX - 0.8, HZ - 0.7);
   K.spawn(6.8, 0, -3.2, Math.PI);
-  return K.finish3({ hemiK: 1 });
+  ceilingLamps(K, P, [[-3, H - 0.1, 3.4, 0, 1], [3, H - 0.1, -3.4, 0, 1], [8, H - 0.1, 0, 0, 1]]);
+  neutralLights(K);
+  return K.finish3({ hemiK: 1.3 });
 }

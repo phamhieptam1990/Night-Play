@@ -15,9 +15,11 @@ const OG = SITE + "/moi/img/og-rubik-3d.png", IMG = "/lp/img/rubik/hero.webp", p
 const pUrl = (l, slug) => `${pre(l)}/rubik/${slug}/`;
 const S = {
   vi: { home: "Rubik 3D", cta: "Chơi Rubik 3D", ctaSub: "Chạy ngay trên trình duyệt, miễn phí, không cần cài đặt.", more: "Các chủ đề khác", all: "Tất cả chủ đề", upd: "Cập nhật", bandT: "Xoay thử khối Rubik 3D",
+    learnT: "Học tương tác trong Rubik 3D", learnP: "Mở thẳng bài học, thử trên khối 3D:",
     nums: "Vài con số về khối Rubik", steps: "Các bước", sym: "Cách đọc", key: "Các điểm chính", list: "Danh sách thuật toán", hubT: "Rubik 3D: các chủ đề", step: "Bước", alg: "Thuật toán", ph: ["Số mặt của khối", "6 mặt, 9 ô mỗi mặt"],
     stat: [["Số cách sắp xếp khả dĩ của khối 3x3", "khoảng 43 tỉ tỉ (4,3 × 10^19)"], ["Số nước tối đa của lời giải tối ưu", "20 nước (chứng minh năm 2010)"]] },
   en: { home: "Rubik 3D", cta: "Play Rubik 3D", ctaSub: "Runs in your browser, free, nothing to install.", more: "More topics", all: "All topics", upd: "Updated", bandT: "Try the 3D cube",
+    learnT: "Learn it hands-on in Rubik 3D", learnP: "Open the lesson directly and try it on the 3D cube:",
     nums: "A few numbers about the cube", steps: "The steps", sym: "How to read it", key: "Key points", list: "The algorithms", hubT: "Rubik 3D: topics", step: "Step", alg: "Algorithm", ph: ["Faces on the cube", "6 faces, 9 stickers each"],
     stat: [["Possible arrangements of a 3x3 cube", "about 43 quintillion (4.3 × 10^19)"], ["Most moves an optimal solution needs", "20 moves (proved in 2010)"]] },
 };
@@ -27,7 +29,8 @@ function sections(slug, l) {
   const P = TXT.pages[slug], X = P[l], s = S[l], i = l === "vi" ? 0 : 1, out = [];
   out.push(ui.sect(X.name, X.paras.map((p) => ui.textCard("tag", p)).join("")));
   if (P.stats) out.push(ui.sect(s.nums, ui.stats([["tag", s.ph[0], s.ph[1], false]].concat(s.stat.map((r) => ["chart", r[0], r[1], false])))));
-  if (P.steps) out.push(ui.sect(s.steps, ui.factCards(lessons.filter((x) => x.id >= 1).map((x) => `${s.step} ${x.id}, ${x.name[i]}: ${x.body[i][0]}${x.alg ? ` ${s.alg}: ${x.alg}.` : ""}`))));
+  if (P.learn) out.push(ui.sect(s.learnT, `<p>${esc(s.learnP)}</p><div class="cta">${P.learn.map((id, n) => { const le = lessons.find((x) => x.id === id); return `<a class="btn${n ? "" : " pri"}" href="${pre(l)}/rubik/?lesson=${id}">${esc(le.name[i])}</a>`; }).join(" ")}</div>`));
+  if (P.steps) out.push(ui.sect(s.steps, ui.factCards(lessons.filter((x) => x.id >= 1 && x.id <= 7).map((x) => `${s.step} ${x.id}, ${x.name[i]}: ${x.body[i][0]}${x.alg ? ` ${s.alg}: ${x.alg}.` : ""}`))));
   if (P.notation || P.facts) out.push(ui.sect(P.facts ? s.key : s.sym, ui.factCards(X.items)));
   if (P.algs) out.push(ui.sect(s.list, ui.factCards(ALGS.filter((a) => a.group === P.algs).map((a) => `${a[l]}: ${a.alg}`))));
   return out;
@@ -39,13 +42,13 @@ for (const lg of ["vi", "en"]) { const h = fs.readFileSync(path.join(ROOT, lg ==
 function shell(o) {
   const l = o.lang, o2 = l === "vi" ? "en" : "vi", url = SITE + o.path, ic = esc(o.desc);
   const ld = [{ "@type": "Article", "@id": url + "#article", headline: o.title, description: o.desc, inLanguage: l, url, image: [SITE + IMG], datePublished: "2026-12-22", dateModified: day,
-      author: { "@type": "Organization", name: "Play Hub" }, publisher: { "@type": "Organization", name: "Play Hub", url: SITE + "/" }, mainEntityOfPage: url, about: { "@type": "Thing", name: "Rubik's Cube", sameAs: "https://en.wikipedia.org/wiki/Rubik%27s_Cube" } },
+      author: { "@type": "Organization", name: "Night Play" }, publisher: { "@type": "Organization", name: "Night Play", url: SITE + "/" }, mainEntityOfPage: url, about: { "@type": "Thing", name: "Rubik's Cube", sameAs: "https://en.wikipedia.org/wiki/Rubik%27s_Cube" } },
     { "@type": "BreadcrumbList", itemListElement: o.crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c[0], item: SITE + c[1] })) }];
   const ldS = JSON.stringify({ "@context": "https://schema.org", "@graph": ld }).replace(/</g, "\\u003c");
   const alts = `<link rel="alternate" hreflang="${l}" href="${url}">\n<link rel="alternate" hreflang="${o2}" href="${SITE + o.alt}">\n<link rel="alternate" hreflang="x-default" href="${SITE + (l === "vi" ? o.path : o.alt)}">\n`;
   return `<!DOCTYPE html>\n<html lang="${l}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<meta name="color-scheme" content="dark light">\n<meta name="theme-color" content="#0b0c12">
-<meta name="robots" content="index, follow, max-image-preview:large">\n<title>${esc(o.title.length > 62 ? o.title : o.title + " | Play Hub")}</title>\n<meta name="description" content="${ic}">\n<link rel="canonical" href="${url}">\n${alts}<meta property="og:type" content="article">
-<meta property="og:site_name" content="Play Hub">\n<meta property="og:locale" content="${l === "vi" ? "vi_VN" : "en_US"}">\n<meta property="og:title" content="${esc(o.title)}">\n<meta property="og:description" content="${ic}">\n<meta property="og:url" content="${url}">
+<meta name="robots" content="index, follow, max-image-preview:large">\n<title>${esc(o.title.length > 62 ? o.title : o.title + " | Night Play")}</title>\n<meta name="description" content="${ic}">\n<link rel="canonical" href="${url}">\n${alts}<meta property="og:type" content="article">
+<meta property="og:site_name" content="Night Play">\n<meta property="og:locale" content="${l === "vi" ? "vi_VN" : "en_US"}">\n<meta property="og:title" content="${esc(o.title)}">\n<meta property="og:description" content="${ic}">\n<meta property="og:url" content="${url}">
 <meta property="og:image" content="${OG}">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="${esc(o.title)}">\n<meta name="twitter:description" content="${ic}">\n<meta name="twitter:image" content="${OG}">
 <link rel="icon" href="/shared/favicon.svg" type="image/svg+xml">\n${INIT}\n<link rel="preload" href="/shared/fonts/inter-var-latin-vi.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="${IMG}" as="image" type="image/webp" fetchpriority="high">
 ${CSS.map((h) => `<link rel="stylesheet" href="${h}">`).join("\n")}\n<script type="application/ld+json">${ldS}</script>\n${NAVSHELL.shellHead("rubik")}\n</head>\n<body class="seo" data-lang="${l}">\n${NAVSHELL.shellBody(l, "rubik")}
@@ -61,7 +64,7 @@ let n = 0; const urls = [];
 for (const l of ["vi", "en"]) {
   const s = S[l], o2 = l === "vi" ? "en" : "vi";
   for (const slug of TXT.slugs) {
-    const X = TXT.pages[slug][l], crumbs = [["Play Hub", l === "vi" ? "/" : "/en/"], [s.home, l === "vi" ? "/rubik/" : "/en/rubik/"], [X.name, pUrl(l, slug)]];
+    const X = TXT.pages[slug][l], crumbs = [["Night Play", l === "vi" ? "/" : "/en/"], l === "vi" ? ["Tìm hiểu", "/bai-viet/"] : ["Learn", "/en/learn/"], [s.home, l === "vi" ? "/rubik/" : "/en/rubik/"], [X.name, pUrl(l, slug)]];
     const hero = heroOf({ lang: l, crumbs, alt: pUrl(o2, slug), kind: X.kind, h1: X.name, lead: X.lead, imgAlt: "Khối Rubik 3D trong Rubik 3D" });
     const rest = TXT.slugs.filter((x) => x !== slug).map((x) => ({ href: pUrl(l, x), name: TXT.pages[x][l].name, sub: TXT.pages[x][l].kind }));
     const main = `<div class="wrap seo-body">${sections(slug, l).join("")}</div>` + band(l) + `<div class="wrap seo-body">${ui.sect(s.more, ui.cards(rest))}${ui.sources(l, SRC)}<p class="upd">${esc(s.upd)}: ${day}</p></div>`;
@@ -70,8 +73,8 @@ for (const l of ["vi", "en"]) {
   }
 }
 { // chỉ mục tiếng Anh: /en/rubik/ (bản vi của ứng dụng là /rubik/)
-  const l = "en", s = S.en, crumbs = [["Play Hub", "/en/"], [s.home, "/en/rubik/"]];
-  const hero = heroOf({ lang: l, crumbs, alt: "/rubik/", kind: "3D cube · free", h1: "Rubik 3D", lead: "Turn a 3D Rubik's-style cube by touch, learn in 8 lessons from zero, get step-by-step solving help and time your solves. Free, in your browser.", imgAlt: "A scrambled 3D cube in Rubik 3D" });
+  const l = "en", s = S.en, crumbs = [["Night Play", "/en/"], ["Learn", "/en/learn/"], [s.home, "/en/rubik/"]];
+  const hero = heroOf({ lang: l, crumbs, alt: "/rubik/", kind: "3D cube · free", h1: "Rubik 3D", lead: "Turn a 3D Rubik's-style cube by touch, learn in 11 lessons from zero, get step-by-step solving help and time your solves. Free, in your browser.", imgAlt: "A scrambled 3D cube in Rubik 3D" });
   const main = `<div class="wrap seo-body">${ui.sect(s.all, ui.cards(TXT.slugs.map((x) => ({ href: pUrl(l, x), name: TXT.pages[x].en.name, sub: TXT.pages[x].en.desc }))))}</div>` + band(l);
   write("en/rubik", shell({ lang: l, path: "/en/rubik/", alt: "/rubik/", title: s.hubT, desc: "Rubik 3D: a free 3D Rubik's-style cube you turn by touch, with an 8-lesson course, step-by-step solving help and a solve timer, right in your browser.", hero, main, crumbs })); n++;
 }

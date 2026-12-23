@@ -7,9 +7,10 @@ import { tw } from './tt-wreck-i18n.js';
 import { createCmpUi } from './tt-wreck-cmp-ui.js';
 import { buildStair } from './tt-wreck-cmp-stair.js';
 import { buildBow, buildProps2, buildBridge } from './tt-wreck-cmp-scenes.js';
+import { buildBoat, buildFunnel } from './tt-wreck-cmp-deck.js';
 
-const PLACES = ['stair', 'bow', 'props', 'bridge'], BUILD = { stair: async (q) => buildStair(THREE, q), bow: (q) => buildBow(THREE, q), props: (q) => buildProps2(THREE, q),
-  bridge: (q) => buildBridge(THREE, q) };
+const PLACES = ['stair', 'bridge', 'bow', 'boat', 'funnel', 'props'], BUILD = { stair: async (q) => buildStair(THREE, q), bow: (q) => buildBow(THREE, q), props: (q) => buildProps2(THREE, q),
+  bridge: (q) => buildBridge(THREE, q), boat: (q) => buildBoat(THREE, q), funnel: (q) => buildFunnel(THREE, q) };
 let live = null;
 export const cmpActive = () => !!live;
 export const exitCompare = () => live?.exit();

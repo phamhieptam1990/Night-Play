@@ -10,14 +10,14 @@ export function ivy(K, stems, mat, perStem = 56) {
   const r = () => (s = (s * 16807) % 2147483647) / 2147483647,
     o = new T.Object3D(),
     v = new T.Vector3(),
-    L = [[0, 0], [-0.065, 0.055], [0, 0.07], [0.065, 0.055], [0, 0.145]];
+    L = [[0, 0.06], [0, 0], [-0.07, 0.05], [-0.04, 0.115], [0, 0.145], [0.04, 0.115], [0.07, 0.05]];   // lá tim mềm: tâm + 6 đỉnh viền
   stems.forEach(([x, y0, z, y1, axis]) => {
     for (let i = 0; i < perStem; i++) {
       const u = i / perStem,
         y = y0 + (y1 - y0) * u * (0.55 + 0.45 * r()),
         w = Math.sin(u * 9 + x) * 0.16 + (r() - 0.5) * 0.28,
         c = pals[(r() * 4) | 0],
-        k = 0.5 + r() * 0.3;
+        k = 0.34 + r() * 0.22;
       o.position.set(axis === 'x' ? x : x + w, y, axis === 'x' ? z + w : z + (r() - 0.5) * 0.04);
       o.rotation.set((r() - 0.5) * 0.9, axis === 'x' ? Math.PI / 2 + (r() - 0.5) * 0.9 : (r() - 0.5) * 0.9, r() * 6.283, 'YXZ');
       o.scale.setScalar(k);
@@ -29,7 +29,7 @@ export function ivy(K, stems, mat, perStem = 56) {
         const sh = 0.85 + r() * 0.3;
         col.push(c[0] * sh, c[1] * sh, c[2] * sh);
       });
-      idx.push(b, b + 1, b + 2, b, b + 2, b + 3, b + 2, b + 3, b + 4, b + 1, b + 2, b + 4);
+      for (let q = 1; q <= 6; q++) idx.push(b, b + q, b + (q % 6) + 1);
     }
   });
   const g = new T.BufferGeometry();

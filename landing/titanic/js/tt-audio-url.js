@@ -1,0 +1,9 @@
+// Địa chỉ mp3 lời kể: đọc data/cdn.json {audio: "<URL R2>/"} (ghi bởi scripts/titanic/audio-r2.js sau khi đẩy lên R2); rỗng = phát từ audio/ cùng máy chủ.
+// R2 lỗi/404 thì tự rơi về bản trong audio/ (mp3 vẫn được deploy kèm). API: audioFetch('audio/vi/x.mp3', init) -> Promise<Response>.
+let base = null;
+const getBase = () => (base ||= fetch('data/cdn.json').then((r) => (r.ok ? r.json() : {})).then((d) => d.audio || '').catch(() => ''));
+export async function audioFetch(file, init) {
+  const b = await getBase();
+  if (b) { try { const r = await fetch(b + file.replace(/^audio\//, ''), init); if (r.ok) return r; } catch { /* rơi về bản cùng máy chủ */ } }
+  return fetch(file, init);
+}

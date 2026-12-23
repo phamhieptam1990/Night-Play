@@ -12,7 +12,8 @@ export function initDock(root, items, onPick) {
     nav.setAttribute('aria-label', t('a11y.dock'));
     nav.replaceChildren(...items.map(([k, ic, key]) => {
       const cur = btns[k]?.getAttribute('aria-current') || 'false';
-      return (btns[k] = h('button', { class: 'tt-dk', type: 'button', 'data-k': k, 'aria-current': cur, 'aria-label': t(key), title: t(key), onclick: () => onPick(k) }, icon(ic), h('span', { class: 'tt-dk-l' }, t(key))));
+      return (btns[k] = h('button', { class: 'tt-dk', type: 'button', 'data-k': k, 'aria-current': cur, 'aria-label': t(key), title: t(key), onclick: () => onPick(k) }, icon(ic),
+        h('span', { class: 'tt-dk-l' }, t(key))));
     }));
   };
   // Đo thật: nếu có nhãn không vừa 1 dòng thì ẩn mọi nhãn (cả thanh cùng kiểu, cùng độ cao) và phóng to icon; tên vẫn có trong aria-label/title.
@@ -36,7 +37,8 @@ export function initTod(root, pick) {
     const cur = TODS.find((x) => x[0] === S.tod) || TODS[2];
     btn.replaceChildren(icon(cur[1])); btn.setAttribute('aria-label', t('tod.label') + ': ' + t(cur[2]));
     menu.setAttribute('aria-label', t('tod.label'));
-    menu.replaceChildren(...TODS.map(([k, ic, key]) => h('button', { class: 'tt-todb', type: 'button', 'aria-pressed': String(S.tod === k), onclick: () => { pick(k); toggle(false); } }, icon(ic), h('span', null, t(key)))));
+    menu.replaceChildren(...TODS.map(([k, ic, key]) => h('button', { class: 'tt-todb', type: 'button', 'aria-pressed': String(S.tod === k), onclick: () => { pick(k); toggle(false); } },
+      icon(ic), h('span', null, t(key)))));
   };
   box.append(menu, btn); root.append(box); TTHud.slot('TR', box, 3); build(); onChange(build);
   document.addEventListener('pointerdown', (e) => { if (!menu.hidden && !box.contains(e.target)) toggle(false); });

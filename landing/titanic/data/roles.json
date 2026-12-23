@@ -1,0 +1,842 @@
+{
+ "_note": "Tour theo vai: nhân vật TỔNG HỢP, không phải người có thật. Sinh bởi scripts/titanic/build-roles.js từ roles-src.js; đừng sửa tay.",
+ "sources": [
+  {
+   "id": "ET",
+   "name": "Encyclopedia Titanica",
+   "url": "https://www.encyclopedia-titanica.org/"
+  },
+  {
+   "id": "ETS",
+   "name": "Encyclopedia Titanica: thống kê sống sót",
+   "url": "https://www.encyclopedia-titanica.org/titanic-statistics/"
+  },
+  {
+   "id": "BOT",
+   "name": "Điều tra của Ủy viên đắm tàu Anh (1912)",
+   "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/BOTRepIndex.php"
+  },
+  {
+   "id": "BOTA",
+   "name": "Điều tra Anh: bảng thuỷ thủ đoàn theo bộ phận",
+   "url": "https://www.titanicinquiry.org/BOTApp/BOTApp10.php"
+  },
+  {
+   "id": "USI",
+   "name": "Điều tra của Thượng viện Mỹ (1912)",
+   "url": "https://www.titanicinquiry.org/USInq/USReport/AmInqIndex.php"
+  }
+ ],
+ "roles": [
+  {
+   "id": "hang-nhat",
+   "icon": "star",
+   "name": {
+    "vi": "Hành khách hạng nhất",
+    "en": "First-class passenger"
+   },
+   "who": {
+    "vi": "Một doanh nhân đi cùng vợ, mua vé hạng nhất ở Southampton.",
+    "en": "A businessman travelling with his wife, who buys a first-class ticket at Southampton."
+   },
+   "night": 5,
+   "stops": [
+    {
+     "n": 1,
+     "zone": "gangway",
+     "title": {
+      "vi": "Lên tàu ở Southampton",
+      "en": "Boarding at Southampton"
+     },
+     "fact": {
+      "vi": "Titanic rời Southampton lúc 12:00 ngày 10/4/1912, ghé Cherbourg rồi Queenstown trước khi vượt Đại Tây Dương.",
+      "en": "Titanic left Southampton at noon on 10 April 1912, then called at Cherbourg and Queenstown before crossing the Atlantic."
+     },
+     "src": [
+      "ET"
+     ],
+     "voice": "role-hang-nhat-1"
+    },
+    {
+     "n": 2,
+     "zone": "reception",
+     "title": {
+      "vi": "Sảnh tiếp khách",
+      "en": "The reception room"
+     },
+     "fact": {
+      "vi": "Ban nhạc tám người của tàu thường chơi ở sảnh tiếp khách sau bữa tối; cả tám nhạc công đều mất trong đêm 14/4.",
+      "en": "The ship's eight-man band often played in the reception room after dinner; all eight musicians were lost on the night of 14 April."
+     },
+     "src": [
+      "ET"
+     ],
+     "voice": "role-hang-nhat-2"
+    },
+    {
+     "n": 3,
+     "zone": "cabin-first",
+     "title": {
+      "vi": "Buồng của bạn",
+      "en": "Your stateroom"
+     },
+     "fact": {
+      "vi": "Giá vé hạng nhất từ khoảng 30 bảng (một giường) đến 870 bảng cho suite hạng sang.",
+      "en": "First-class fares ranged from about 30 pounds (a berth) to 870 pounds for a parlour suite."
+     },
+     "src": [
+      "ET"
+     ],
+     "voice": "role-hang-nhat-3"
+    },
+    {
+     "n": 4,
+     "zone": "grand-staircase",
+     "title": {
+      "vi": "Cầu thang lớn",
+      "en": "The Grand Staircase"
+     },
+     "fact": {
+      "vi": "Chiếc đồng hồ có hai nhân vật chạm nổi, bên dưới có dòng chữ \"Honour and Glory Crowning Time\".",
+      "en": "The clock is flanked by two carved figures, under the inscription \"Honour and Glory Crowning Time\"."
+     },
+     "src": [
+      "ET"
+     ],
+     "voice": "role-hang-nhat-4"
+    },
+    {
+     "n": 5,
+     "zone": "a-la-carte",
+     "title": {
+      "vi": "Bữa tối ngày 14/4",
+      "en": "Dinner on 14 April"
+     },
+     "fact": {
+      "vi": "Thuyền trưởng Smith dự tiệc tối của gia đình Widener ở nhà hàng à la carte trước khi trở lại đài chỉ huy.",
+      "en": "Captain Smith dined with the Widener family in the à la carte restaurant before returning to the bridge."
+     },
+     "src": [
+      "ET",
+      "USI"
+     ],
+     "voice": "role-hang-nhat-5"
+    },
+    {
+     "n": 6,
+     "zone": "smoking-room",
+     "title": {
+      "vi": "23:40, phòng hút thuốc",
+      "en": "23:40, the smoking room"
+     },
+     "fact": {
+      "vi": "Nhiều hành khách hạng nhất chỉ cảm thấy rung nhẹ lúc va chạm, khoảng 23:40 giờ tàu; một số, như Hugh Woolner, khai trước điều tra Mỹ.",
+      "en": "Many first-class passengers felt only a slight shudder at about 23:40 ship time; some, such as Hugh Woolner, testified at the US inquiry."
+     },
+     "src": [
+      "USI"
+     ],
+     "voice": "role-hang-nhat-6"
+    },
+    {
+     "n": 7,
+     "zone": "boat-deck",
+     "title": {
+      "vi": "Boong thuyền",
+      "en": "The boat deck"
+     },
+     "fact": {
+      "vi": "Tàu có 20 xuồng, sức chứa khoảng 1.178 người, trong khi có khoảng 2.224 người trên tàu.",
+      "en": "The ship carried 20 lifeboats with room for about 1,178 people, while about 2,224 were aboard."
+     },
+     "src": [
+      "BOT"
+     ],
+     "voice": "role-hang-nhat-7"
+    },
+    {
+     "n": 8,
+     "zone": "promenade-a",
+     "title": {
+      "vi": "Boong dạo A",
+      "en": "A Deck promenade"
+     },
+     "fact": {
+      "vi": "Xuồng số 1 hạ xuống với chỉ 12 người trong sức chứa 40.",
+      "en": "Lifeboat 1 was lowered with only 12 people aboard, in a capacity of 40."
+     },
+     "src": [
+      "BOT",
+      "ET"
+     ],
+     "voice": "role-hang-nhat-8"
+    }
+   ],
+   "end": {
+    "saved": 201,
+    "aboard": 324,
+    "range": "62%",
+    "detail": {
+     "vi": "Hạng nhất: 201 trong 324 người được cứu (khoảng 62%). Phụ nữ hạng nhất 97%, đàn ông 33%.",
+     "en": "First class: 201 of 324 were saved (about 62%). First-class women 97%, men 33%."
+    },
+    "src": [
+     "ETS",
+     "BOT"
+    ],
+    "voice": "role-hang-nhat-end"
+   }
+  },
+  {
+   "id": "hang-nhi",
+   "icon": "chair",
+   "name": {
+    "vi": "Hành khách hạng nhì",
+    "en": "Second-class passenger"
+   },
+   "who": {
+    "vi": "Một giáo viên người Anh đi sang Mỹ nghỉ phép dài.",
+    "en": "An English schoolteacher heading to America on a long leave."
+   },
+   "night": 4,
+   "stops": [
+    {
+     "n": 1,
+     "zone": "gangway",
+     "title": {
+      "vi": "Southampton",
+      "en": "Southampton"
+     },
+     "fact": {
+      "vi": "Hạng nhì có khoảng 284 hành khách; vé khoảng 12 đến 13 bảng.",
+      "en": "Second class carried about 284 passengers; a ticket cost around 12 to 13 pounds."
+     },
+     "src": [
+      "ET"
+     ],
+     "voice": "role-hang-nhi-1"
+    },
+    {
+     "n": 2,
+     "zone": "cabin-2",
+     "title": {
+      "vi": "Buồng hạng nhì",
+      "en": "A second-class cabin"
+     },
+     "fact": {
+      "vi": "Hạng nhì chủ yếu ở các boong D đến F, buồng hai đến bốn giường.",
+      "en": "Second class was mainly on D to F decks, in cabins for two to four berths."
+     },
+     "src": [
+      "ET"
+     ],
+     "voice": "role-hang-nhi-2"
+    },
+    {
+     "n": 3,
+     "zone": "dining-2",
+     "title": {
+      "vi": "Thánh ca tối chủ nhật",
+      "en": "Sunday evening hymns"
+     },
+     "fact": {
+      "vi": "Lawrence Beesley, giáo viên hạng nhì sống sót, kể về buổi hát thánh ca tối 14/4 trong cuốn sách xuất bản năm 1912.",
+      "en": "Lawrence Beesley, a second-class teacher who survived, described the hymn singing of 14 April in his 1912 book."
+     },
+     "src": [
+      "ET"
+     ],
+     "voice": "role-hang-nhi-3"
+    },
+    {
+     "n": 4,
+     "zone": "library-2",
+     "title": {
+      "vi": "Thư viện",
+      "en": "The library"
+     },
+     "fact": {
+      "vi": "Hạng nhì có thư viện riêng; những bức thư viết trên giấy tiêu đề của tàu vẫn còn trong nhiều bộ sưu tập.",
+      "en": "Second class had its own library; letters written on the ship's stationery survive in many collections."
+     },
+     "src": [
+      "ET"
+     ],
+     "voice": "role-hang-nhi-4"
+    },
+    {
+     "n": 5,
+     "zone": "smoking-2",
+     "title": {
+      "vi": "23:40, phòng hút thuốc hạng nhì",
+      "en": "23:40, second-class smoking room"
+     },
+     "fact": {
+      "vi": "Beesley kể rằng đêm đó ông chỉ cảm thấy tàu rung khẽ.",
+      "en": "Beesley wrote that he felt only a slight tremor that night."
+     },
+     "src": [
+      "ET"
+     ],
+     "voice": "role-hang-nhi-5"
+    },
+    {
+     "n": 6,
+     "zone": "stair-2",
+     "title": {
+      "vi": "Gọi dậy",
+      "en": "Being woken"
+     },
+     "fact": {
+      "vi": "Sau nửa đêm, nhân viên phục vụ đi từng buồng gọi hành khách dậy, theo lời khai nhiều nhân chứng.",
+      "en": "After midnight stewards went cabin to cabin waking passengers, according to many witnesses."
+     },
+     "src": [
+      "BOT",
+      "USI"
+     ],
+     "voice": "role-hang-nhi-6"
+    },
+    {
+     "n": 7,
+     "zone": "boat-deck",
+     "title": {
+      "vi": "Lên xuồng",
+      "en": "The lifeboats"
+     },
+     "fact": {
+      "vi": "Mạn trái áp dụng nghiêm \"phụ nữ và trẻ em trước\"; mạn phải cho một số nam giới lên khi không còn ai chờ.",
+      "en": "The port side strictly applied \"women and children first\"; the starboard side let some men in when none were waiting."
+     },
+     "src": [
+      "BOT"
+     ],
+     "voice": "role-hang-nhi-7"
+    },
+    {
+     "n": 8,
+     "zone": "poop-deck",
+     "title": {
+      "vi": "Đuôi tàu",
+      "en": "The stern"
+     },
+     "fact": {
+      "vi": "Trong những phút cuối, đuôi tàu nâng cao khỏi mặt nước trước khi con tàu chìm.",
+      "en": "In the last minutes the stern rose out of the water before the ship went down."
+     },
+     "src": [
+      "BOT"
+     ],
+     "voice": "role-hang-nhi-8"
+    }
+   ],
+   "end": {
+    "saved": 118,
+    "aboard": 284,
+    "range": "42%",
+    "detail": {
+     "vi": "Hạng nhì: 118 trong 284 người được cứu (khoảng 42%). Phụ nữ hạng nhì 87%, đàn ông 8%.",
+     "en": "Second class: 118 of 284 were saved (about 42%). Second-class women 87%, men 8%."
+    },
+    "src": [
+     "ETS"
+    ],
+    "voice": "role-hang-nhi-end"
+   }
+  },
+  {
+   "id": "hang-ba",
+   "icon": "people",
+   "name": {
+    "vi": "Hành khách hạng ba",
+    "en": "Third-class passenger"
+   },
+   "who": {
+    "vi": "Một người trẻ từ Ireland đi tìm việc ở Mỹ, lên tàu ở Queenstown.",
+    "en": "A young Irish traveller going to find work in America, boarding at Queenstown."
+   },
+   "night": 5,
+   "stops": [
+    {
+     "n": 1,
+     "zone": "gates-3",
+     "title": {
+      "vi": "Queenstown",
+      "en": "Queenstown"
+     },
+     "fact": {
+      "vi": "Titanic ghé Queenstown (nay là Cobh) ngày 11/4; hơn một trăm hành khách hạng ba lên tàu ở đây.",
+      "en": "Titanic called at Queenstown (now Cobh) on 11 April; over a hundred third-class passengers boarded there."
+     },
+     "src": [
+      "ET"
+     ],
+     "voice": "role-hang-ba-1"
+    },
+    {
+     "n": 2,
+     "zone": "cabin-3",
+     "title": {
+      "vi": "Buồng hạng ba",
+      "en": "A third-class cabin"
+     },
+     "fact": {
+      "vi": "Buồng hạng ba chứa hai đến mười giường ở các boong E đến G; vé khoảng 7 đến 8 bảng.",
+      "en": "Third-class cabins held two to ten berths on E to G decks; a ticket cost about 7 to 8 pounds."
+     },
+     "src": [
+      "ET"
+     ],
+     "voice": "role-hang-ba-2"
+    },
+    {
+     "n": 3,
+     "zone": "general-3",
+     "title": {
+      "vi": "Phòng chung",
+      "en": "The general room"
+     },
+     "fact": {
+      "vi": "Khoảng 700 hành khách hạng ba đến từ Anh, Ireland, Bắc Âu, Lebanon và nhiều nơi khác.",
+      "en": "About 700 third-class passengers came from Britain, Ireland, Scandinavia, Lebanon and many other places."
+     },
+     "src": [
+      "ET"
+     ],
+     "voice": "role-hang-ba-3"
+    },
+    {
+     "n": 4,
+     "zone": "dining-3",
+     "title": {
+      "vi": "Bữa ăn",
+      "en": "Mealtime"
+     },
+     "fact": {
+      "vi": "Phòng ăn hạng ba có chỗ cho gần 500 người, phục vụ theo nhiều lượt.",
+      "en": "The third-class dining room seated nearly 500 people, served in sittings."
+     },
+     "src": [
+      "ET"
+     ],
+     "voice": "role-hang-ba-4"
+    },
+    {
+     "n": 5,
+     "zone": "well-deck",
+     "title": {
+      "vi": "Boong thoáng",
+      "en": "The open deck"
+     },
+     "fact": {
+      "vi": "Hạng ba có khu boong ngoài trời riêng ở mũi và đuôi tàu.",
+      "en": "Third class had its own open-air deck areas at the bow and stern."
+     },
+     "src": [
+      "ET"
+     ],
+     "voice": "role-hang-ba-5"
+    },
+    {
+     "n": 6,
+     "zone": "cabin-3",
+     "title": {
+      "vi": "23:40, tiếng động lạ",
+      "en": "23:40, a strange noise"
+     },
+     "fact": {
+      "vi": "Daniel Buckley, hành khách hạng ba, khai trước điều tra Mỹ rằng nước đã vào buồng ở mũi tàu.",
+      "en": "Daniel Buckley, a third-class passenger, told the US inquiry that water had entered cabins in the bow."
+     },
+     "src": [
+      "USI"
+     ],
+     "voice": "role-hang-ba-6"
+    },
+    {
+     "n": 7,
+     "zone": "gates-3",
+     "title": {
+      "vi": "Tìm đường lên",
+      "en": "Finding the way up"
+     },
+     "fact": {
+      "vi": "Điều tra Anh không kết luận có lệnh cố ý cản hành khách hạng ba, nhưng đường lên boong dài và khó tìm.",
+      "en": "The British inquiry found no deliberate order to hold third class back, but the route to the boat deck was long and hard to find."
+     },
+     "src": [
+      "BOT"
+     ],
+     "voice": "role-hang-ba-7"
+    },
+    {
+     "n": 8,
+     "zone": "boat-deck",
+     "title": {
+      "vi": "Boong thuyền",
+      "en": "The boat deck"
+     },
+     "fact": {
+      "vi": "Theo nhiều lời khai, nhiều xuồng đã hạ khi phần đông hành khách hạng ba mới lên tới boong.",
+      "en": "According to many accounts, many boats had left by the time most third-class passengers reached the deck."
+     },
+     "src": [
+      "BOT",
+      "USI"
+     ],
+     "voice": "role-hang-ba-8"
+    },
+    {
+     "n": 9,
+     "zone": "poop-deck",
+     "title": {
+      "vi": "Đuôi tàu",
+      "en": "The stern"
+     },
+     "fact": {
+      "vi": "Khi mũi chìm, đuôi tàu nâng cao và nhiều người dồn về phía đuôi.",
+      "en": "As the bow sank the stern rose and many people gathered aft."
+     },
+     "src": [
+      "BOT"
+     ],
+     "voice": "role-hang-ba-9"
+    }
+   ],
+   "end": {
+    "saved": 181,
+    "aboard": 709,
+    "range": "25 đến 26%",
+    "detail": {
+     "vi": "Hạng ba: khoảng 178 đến 181 trong 706 đến 709 người được cứu (25 đến 26%, tuỳ nguồn). Phụ nữ hạng ba 51%, đàn ông 13%, trẻ em 36%.",
+     "en": "Third class: about 178 to 181 of 706 to 709 were saved (25 to 26%, depending on source). Third-class women 51%, men 13%, children 36%."
+    },
+    "src": [
+     "ETS",
+     "BOT"
+    ],
+    "voice": "role-hang-ba-end"
+   }
+  },
+  {
+   "id": "tho-dot-than",
+   "icon": "anchor",
+   "name": {
+    "vi": "Thợ đốt than",
+    "en": "Stoker"
+   },
+   "who": {
+    "vi": "Một thợ đốt than ở Southampton, ký hợp đồng làm việc trong buồng nồi hơi.",
+    "en": "A fireman from Southampton, signed on to work in the boiler rooms."
+   },
+   "night": 4,
+   "stops": [
+    {
+     "n": 1,
+     "zone": "gangway",
+     "title": {
+      "vi": "Ký hợp đồng",
+      "en": "Signing on"
+     },
+     "fact": {
+      "vi": "Bộ phận máy của tàu có khoảng 325 người, theo bảng thuỷ thủ đoàn của điều tra Anh.",
+      "en": "The engine department numbered about 325 people, according to the British inquiry's crew table."
+     },
+     "src": [
+      "BOTA"
+     ],
+     "voice": "role-tho-dot-than-1"
+    },
+    {
+     "n": 2,
+     "zone": "boiler",
+     "title": {
+      "vi": "Buồng nồi hơi",
+      "en": "The boiler room"
+     },
+     "fact": {
+      "vi": "Tàu có 29 nồi hơi với 159 lò đốt, chia trong sáu buồng nồi hơi.",
+      "en": "The ship had 29 boilers with 159 furnaces, in six boiler rooms."
+     },
+     "src": [
+      "ET"
+     ],
+     "voice": "role-tho-dot-than-2"
+    },
+    {
+     "n": 3,
+     "zone": "engine",
+     "title": {
+      "vi": "Khoang máy",
+      "en": "The engine room"
+     },
+     "fact": {
+      "vi": "Các máy piston và tuabin cho công suất khoảng 46.000 mã lực.",
+      "en": "The reciprocating engines and turbine gave about 46,000 horsepower."
+     },
+     "src": [
+      "ET"
+     ],
+     "voice": "role-tho-dot-than-3"
+    },
+    {
+     "n": 4,
+     "zone": "boiler",
+     "title": {
+      "vi": "Ca trực",
+      "en": "The watch"
+     },
+     "fact": {
+      "vi": "Mỗi ngày tàu đốt vài trăm tấn than, con số khoảng 600 đến 800 tấn tuỳ nguồn.",
+      "en": "The ship burned several hundred tonnes of coal a day, about 600 to 800 tonnes depending on the source."
+     },
+     "src": [
+      "ET"
+     ],
+     "voice": "role-tho-dot-than-4"
+    },
+    {
+     "n": 5,
+     "zone": "watertight",
+     "title": {
+      "vi": "23:40, cửa kín nước",
+      "en": "23:40, the watertight doors"
+     },
+     "fact": {
+      "vi": "Fireman Frederick Barrett khai trước điều tra Anh rằng ông phải chạy qua cửa kín nước ở buồng nồi hơi số 6 khi nước tràn vào.",
+      "en": "Fireman Frederick Barrett told the British inquiry he had to run through the watertight door in Boiler Room 6 as water came in."
+     },
+     "src": [
+      "BOT"
+     ],
+     "voice": "role-tho-dot-than-5"
+    },
+    {
+     "n": 6,
+     "zone": "dynamo-room",
+     "title": {
+      "vi": "Giữ điện",
+      "en": "Keeping the lights on"
+     },
+     "fact": {
+      "vi": "Điện sáng đến khoảng 02:17; không kỹ sư nào của tàu sống sót.",
+      "en": "The lights lasted until about 02:17; none of the ship's engineers survived."
+     },
+     "src": [
+      "ET",
+      "BOT"
+     ],
+     "voice": "role-tho-dot-than-6"
+    },
+    {
+     "n": 7,
+     "zone": "boiler",
+     "title": {
+      "vi": "Hạ lò",
+      "en": "Drawing the fires"
+     },
+     "fact": {
+      "vi": "Theo lời khai, thợ đốt than kéo lửa và xả hơi trước khi nước dâng đến các nồi hơi.",
+      "en": "According to testimony, firemen drew fires and vented steam before water reached the boilers."
+     },
+     "src": [
+      "BOT"
+     ],
+     "voice": "role-tho-dot-than-7"
+    },
+    {
+     "n": 8,
+     "zone": "boat-deck",
+     "title": {
+      "vi": "Lên boong",
+      "en": "Up on deck"
+     },
+     "fact": {
+      "vi": "Một số thợ đốt than được giao chèo xuồng cứu sinh.",
+      "en": "Some firemen were assigned to row the lifeboats."
+     },
+     "src": [
+      "BOT"
+     ],
+     "voice": "role-tho-dot-than-8"
+    }
+   ],
+   "end": {
+    "saved": 72,
+    "aboard": 325,
+    "range": "22%",
+    "detail": {
+     "vi": "Bộ phận máy: 72 trong 325 người được cứu (khoảng 22%). Toàn thuỷ thủ đoàn: 212 trong 890 (khoảng 24%).",
+     "en": "Engine department: 72 of 325 were saved (about 22%). Whole crew: 212 of 890 (about 24%)."
+    },
+    "src": [
+     "BOTA",
+     "ETS"
+    ],
+    "voice": "role-tho-dot-than-end"
+   }
+  },
+  {
+   "id": "vo-tuyen",
+   "icon": "radio",
+   "name": {
+    "vi": "Nhân viên vô tuyến",
+    "en": "Wireless operator"
+   },
+   "who": {
+    "vi": "Một trợ lý vô tuyến trẻ của hãng Marconi, làm ca luân phiên với đồng nghiệp.",
+    "en": "A young Marconi assistant operator, working rotating shifts with a colleague."
+   },
+   "night": 3,
+   "stops": [
+    {
+     "n": 1,
+     "zone": "marconi",
+     "title": {
+      "vi": "Phòng Marconi",
+      "en": "The Marconi room"
+     },
+     "fact": {
+      "vi": "Jack Phillips và Harold Bride là nhân viên của công ty Marconi, không thuộc hãng White Star.",
+      "en": "Jack Phillips and Harold Bride were employees of the Marconi Company, not of White Star."
+     },
+     "src": [
+      "ET"
+     ],
+     "voice": "role-vo-tuyen-1"
+    },
+    {
+     "n": 2,
+     "zone": "marconi",
+     "title": {
+      "vi": "Điện của hành khách",
+      "en": "Passenger messages"
+     },
+     "fact": {
+      "vi": "Máy hỏng ngày 13/4, nên các điện của hành khách dồn lại và hai nhân viên làm việc rất nhiều.",
+      "en": "The set broke down on 13 April, so passenger messages piled up and the two operators were very busy."
+     },
+     "src": [
+      "ET",
+      "BOT"
+     ],
+     "voice": "role-vo-tuyen-2"
+    },
+    {
+     "n": 3,
+     "zone": "marconi",
+     "title": {
+      "vi": "Cảnh báo băng",
+      "en": "Ice warnings"
+     },
+     "fact": {
+      "vi": "Tàu nhận nhiều cảnh báo băng ngày 14/4; cảnh báo của Mesaba lúc 21:40 có tới đài chỉ huy hay chưa vẫn còn tranh luận.",
+      "en": "The ship received several ice warnings on 14 April; whether the Mesaba warning at 21:40 reached the bridge is disputed."
+     },
+     "src": [
+      "BOT",
+      "USI"
+     ],
+     "voice": "role-vo-tuyen-3"
+    },
+    {
+     "n": 4,
+     "zone": "marconi",
+     "title": {
+      "vi": "23:40, tín hiệu từ Californian",
+      "en": "23:40, Californian's signal"
+     },
+     "fact": {
+      "vi": "Theo lời khai, Phillips ngắt lời tàu Californian vì đang bận với Cape Race, khoảng tối 14/4; giờ chính xác chưa chắc.",
+      "en": "According to testimony, Phillips cut off the Californian because he was busy with Cape Race, around the evening of 14 April; the exact time is uncertain."
+     },
+     "src": [
+      "USI"
+     ],
+     "voice": "role-vo-tuyen-4"
+    },
+    {
+     "n": 5,
+     "zone": "captain",
+     "title": {
+      "vi": "Lệnh từ đài chỉ huy",
+      "en": "Orders from the bridge"
+     },
+     "fact": {
+      "vi": "Phillips gửi CQD khoảng 00:15; sau đó dùng cả tín hiệu SOS, một trong những lần đầu SOS được dùng trên biển.",
+      "en": "Phillips sent CQD at about 00:15, then also SOS, one of the first uses of SOS at sea."
+     },
+     "src": [
+      "ET",
+      "BOT"
+     ],
+     "voice": "role-vo-tuyen-5"
+    },
+    {
+     "n": 6,
+     "zone": "marconi",
+     "title": {
+      "vi": "Gọi cầu cứu",
+      "en": "Calling for help"
+     },
+     "fact": {
+      "vi": "Carpathia, cách hơn năm mươi hải lý, nghe tín hiệu qua nhân viên vô tuyến Harold Cottam và đổi hướng.",
+      "en": "Carpathia, over fifty nautical miles away, heard the call through operator Harold Cottam and changed course."
+     },
+     "src": [
+      "ET",
+      "BOT"
+     ],
+     "voice": "role-vo-tuyen-6"
+    },
+    {
+     "n": 7,
+     "zone": "boat-deck",
+     "title": {
+      "vi": "Tới phút cuối",
+      "en": "To the last minute"
+     },
+     "fact": {
+      "vi": "Khoảng 02:05 thuyền trưởng cho các nhân viên vô tuyến rời vị trí; Phillips vẫn tiếp tục gửi.",
+      "en": "At about 02:05 the captain released the operators; Phillips kept sending."
+     },
+     "src": [
+      "ET",
+      "USI"
+     ],
+     "voice": "role-vo-tuyen-7"
+    },
+    {
+     "n": 8,
+     "zone": "boat-deck-bridge",
+     "title": {
+      "vi": "Xuồng gấp B",
+      "en": "Collapsible B"
+     },
+     "fact": {
+      "vi": "Harold Bride sống sót trên xuồng gấp B bị úp; Jack Phillips mất.",
+      "en": "Harold Bride survived on the overturned Collapsible B; Jack Phillips was lost."
+     },
+     "src": [
+      "ET",
+      "USI"
+     ],
+     "voice": "role-vo-tuyen-8"
+    }
+   ],
+   "end": {
+    "saved": 212,
+    "aboard": 890,
+    "range": "24%",
+    "detail": {
+     "vi": "Toàn thuỷ thủ đoàn: 212 trong 890 người được cứu (khoảng 24%). Trong hai nhân viên vô tuyến, một người sống sót.",
+     "en": "Whole crew: 212 of 890 were saved (about 24%). Of the two wireless operators, one survived."
+    },
+    "src": [
+     "ETS"
+    ],
+    "voice": "role-vo-tuyen-end"
+   }
+  }
+ ]
+}

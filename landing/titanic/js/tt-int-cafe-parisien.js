@@ -5,6 +5,7 @@ import { materials2 } from './tt-int-tex2.js';
 import { extra } from './tt-int-kit2.js';
 import { mats4 } from './tt-int-tex4.js';
 import { tone, win, plane, parts } from './tt-int-w0b.js';
+import { archAlcoves } from './tt-int-r4.js';
 import { ivy, sunlight } from './tt-int-cafe-fx.js';
 
 const OX = -27,
@@ -46,6 +47,7 @@ export function build(THREE, ctx) {
   plane(K, HZ * 2, 1.9, N.lattice, HX - 0.15, 1.5, 0, 0, -Math.PI / 2, 0.5);
   plane(K, HZ * 2, 1.9, N.lattice, -HX + 0.15, 1.5, 0, 0, Math.PI / 2, 0.5);
   plane(K, HX * 2 - 0.4, 0.6, N.lattice, 0, 0.5, -HZ + 0.15, 0, 0, 0.5);
+  archAlcoves(K, N.whitePaint, N.lattice, N.whitePaint, [-10, -5, 0, 5, 10].map((x) => [x + 0.4, 0.78, HZ - 0.15, -1, 0.8]));   // vòm mắt cáo lõm trên tường trong
   for (let x = -HX + 1.3; x <= HX - 1.2; x += 2.6) win(K, x, 0.62, -HZ + 0.17, 2.0, 1.7, 0, 1, N.frameWhite, 2.2, 1.9, 0.0);
   const wx = [];
   for (let x = -HX + 1.3; x <= HX - 1.2; x += 2.6) wx.push(x);
@@ -58,7 +60,7 @@ export function build(THREE, ctx) {
   const stems = [];
   for (let x = -11.2; x <= 11.5; x += 3.7) stems.push([x + ((x * 7) % 1) * 0.6, 0.15, HZ - 0.21, 2.45, 'z'], [x + 1.1, 0.5, HZ - 0.22, 2.3, 'z']);
   stems.push([HX - 0.21, 0.2, -1.6, 2.4, 'x'], [HX - 0.21, 0.2, 1.6, 2.4, 'x'], [-HX + 0.21, 0.2, -1.6, 2.4, 'x'], [-HX + 0.21, 0.2, 1.6, 2.4, 'x']);
-  ivy(K, low ? stems.filter((_, i) => i % 2 === 0) : stems, N.leaf, low ? 22 : 42);
+  ivy(K, low ? stems.filter((_, i) => i % 2 === 0) : stems, N.leaf, low ? 18 : 34);
   // ghế mây trắng + bàn mặt nỉ xanh: dải sát cửa sổ (bàn tròn) và dải trong (bàn vuông)
   const ch = [],
     tr = [],

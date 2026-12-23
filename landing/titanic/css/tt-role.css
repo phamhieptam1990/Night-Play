@@ -1,0 +1,37 @@
+/* Tour theo vai (Lên tàu): chip, thẻ điểm dừng, màn kết thúc, hướng dẫn lần đầu. Chỉ dùng token của tt-tokens.css (3 theme). */
+.tt-role { padding-bottom: 8px; }
+.tt-role-tag { margin: 2px 0 6px; color: var(--label-2); font-size: .765rem; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; }
+.tt-role-tag span { color: var(--tint-ink); }
+.tt-role-h { margin: 0 0 6px; color: var(--label); font-size: 1.12rem; font-weight: 700; line-height: 1.25; text-wrap: balance; }
+.tt-role-z { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; color: var(--label-2); font-size: .88rem; }
+.tt-role-z .tt-ic svg { width: 18px; height: 18px; }
+.tt-role-src { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; margin: 2px 4px 8px; color: var(--label-2); font-size: .765rem; line-height: 1.4; }
+.tt-role-a { display: inline-flex; align-items: center; min-height: 44px; color: var(--tint-ink); text-decoration: underline; text-underline-offset: 2px; }
+.tt-role-go { display: flex; align-items: center; justify-content: center; width: 100%; margin: 6px 0 0; text-align: center; text-wrap: balance; padding: 8px 18px; }
+.tt-role-ghost { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; margin: 6px 0 0; padding: 0 12px; border: 0; background: transparent; color: var(--tint-ink); font: inherit; font-size: .94rem; font-weight: 600; cursor: pointer; }
+.tt-role-lock { opacity: .62; }
+.tt-role-big { display: flex; align-items: baseline; gap: 8px; margin: 6px 4px 8px; color: var(--label); }
+.tt-role-big b { font-size: 2.1rem; font-weight: 700; line-height: 1.1; }
+.tt-role-big span { color: var(--label-2); font-size: .94rem; }
+.tt-role-bar { height: 8px; margin: 0 4px 12px; border-radius: 4px; background: var(--fill); overflow: hidden; }
+.tt-role-bar i { display: block; height: 100%; background: var(--tint-fill); }
+.tt-role-new { margin: 4px 4px 8px; padding: 10px 12px; border-radius: 12px; background: var(--tint-bg); color: var(--tint-ink); font-size: .88rem; font-weight: 600; }
+.tt-role-night { margin-top: 6px; }
+.tt-rolechip { position: absolute; z-index: 7; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; max-width: calc(100% - 24px); padding: 0 10px 0 12px; border: 0; border-radius: 22px; color: var(--label); font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; }
+.tt-rolechip[hidden] { display: none; }
+.tt-rolechip .tt-ic svg { width: 18px; height: 18px; }
+.tt-rolechip .tt-ic:last-child { color: var(--label-2); }
+.tt-rc-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tt-rc-n { flex: none; color: var(--tint-ink); }
+.tt-rolechip[data-hud-slot="R2"] { top: var(--hs-r2, 64px); left: 50%; transform: translateX(-50%); width: max-content; }
+:is(.tt-film, .tt-wreckmode, .tt-diving, .tt-night-on, .tt-intro-pend, [data-sheet="1"]) .tt-rolechip { display: none; }
+.tt-ob { position: absolute; z-index: 40; left: 12px; right: 12px; bottom: calc(var(--stack) + 8px); max-width: 420px; margin: 0 auto; padding: 14px 16px 12px; border-radius: 16px; background: var(--material); color: var(--label); box-shadow: var(--shadow); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
+.tt-ob-n { margin: 0 0 2px; color: var(--label-2); font-size: .765rem; font-weight: 600; }
+.tt-ob-t { margin: 0 0 4px; font-size: 1.06rem; font-weight: 700; line-height: 1.25; }
+.tt-ob-p { margin: 0 0 8px; color: var(--label-2); font-size: .88rem; line-height: 1.4; }
+.tt-ob-b { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tt-ob-skip { min-height: 44px; padding: 0 8px; border: 0; background: transparent; color: var(--tint-ink); font: inherit; font-size: .94rem; font-weight: 600; cursor: pointer; }
+.tt-ob .tt-ob-next { margin: 0; flex: none; }
+.tt-hubfab.tt-ob-hl { box-shadow: 0 0 0 3px var(--tint-ink), 0 0 0 7px var(--tint-bg); }
+[data-sheet="1"] .tt-ob { display: none; }
+@media (max-height: 520px) and (orientation: landscape) { .tt-ob { max-width: 360px; bottom: calc(var(--stack) + 2px); } }

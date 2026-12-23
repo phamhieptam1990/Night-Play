@@ -4,6 +4,7 @@ import { make } from './tt-int-kit.js';
 import { mats4 } from './tt-int-tex4.js';
 import { tone, cove, ceilOrn, parts } from './tt-int-w0b.js';
 import { win } from './tt-int-w0b.js';
+import { reliefPanels } from './tt-int-r4.js';
 
 const OX = -12,
   FY = 15.4,
@@ -77,6 +78,11 @@ export function build(THREE, ctx) {
     }
   });
   K.inst(parts.flutedColumn(K, H - 0.1), N.mahogDark, pil);
+  // pa-nô chạm nổi 3D (khung lồng 3 lớp + núm đồng) dưới cửa kính hai mạn và hai bên lò sưởi / vách đầu mũi
+  const rp = [];
+  for (let x = -7.5; x <= 7.6; x += 3) rp.push([x, 0.1, HZ - 0.1, Math.PI, 1.5, 0.4], [x, 0.1, -HZ + 0.1, 0, 1.5, 0.4]);
+  [-8.7, -4.9, 4.9, 8.7].forEach((z) => rp.push([-HX + 0.08, 0.35, z, Math.PI / 2, 2.6, 2.1]));
+  reliefPanels(K, N.mahogDark, M.brass, rp);
   // quầng sáng sau kính màu: tấm cộng sáng ngay trước ô kính (đèn đặt sau kính)
   const gm = new THREE.MeshBasicMaterial({ map: M.t.glow, color: 0xffe2a0, transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }),
     gp = [];
@@ -148,7 +154,7 @@ export function build(THREE, ctx) {
     [new THREE.BoxGeometry(1.1, 0.04, 0.45), 0, 0.12, 0],
     ...[[-0.55, -0.2], [0.55, -0.2], [-0.55, 0.2], [0.55, 0.2]].map(([a, b]) => [new THREE.CylinderGeometry(0.03, 0.025, 0.82, 6), a, 0.41, b])
   ]);
-  K.inst(cart, N.mahogDark, [[-2.5, 0, -10.95, 0], [3, 0, 10.95, 0], [-2.5, 0, 10.95, 0]]);
+  K.inst(cart, N.mahogDark, [[-2.5, 0, -10.95, 0], [3, 0, 10.95, 0], [-2.5, 0, 10.95, 0], [0.6, 0, -9.2, 0.15, 1.3]]);   // + bàn phụ tiền cảnh phải
   // 6 đèn chùm thuỷ tinh nhiều bóng (8 tay + 4 tay phụ) + khung gờ trần nổi và vòng quanh mỗi đèn
   const cp = [-7.5, 0, 7.5].flatMap((z) => [[-4.5, z], [4.5, z]]).map(([x, z]) => [x, H - 0.12, z]);
   K.inst(parts.chand(K, 8), M.brass, cp);

@@ -117,10 +117,21 @@ export function build(THREE, ctx, opts = {}) {
   D.smoke(FUN.slice(0, 3).map((fx) => [fx, 35.7 - FY, 0]));
   K.people([[52, 0, 8.2, 3.4, 'f'], [51, 0, 8.4, 3.2, 'm'], [2, 0, -9, 0.3, 'm'], [-8, 0, 8.6, 1.2, 'f']].slice(0, low ? 2 : 4));
   K.figures([[73, 0, 1.5, 3.1], [20, 0, 9.2, 2]], 'c', X.crew);
+  // cột ăng-ten vô tuyến Marconi: hai cột sắt đầu/cuối + hai dây ăng-ten song song kéo dọc boong, dây néo xuống lan can
+  [[XB - 1, 4.8], [XA + 3, 4.8]].forEach(([mx, off]) => {
+    K.cyl(0.12, 0.2, 21, 6, X.steelBlack, mx, 3.0, off - 4.8);
+    K.cyl(0.04, 0.04, 8, 4, X.steelBlack, mx, 21, off - 4.8);
+  });
+  const aer = [];
+  [-0.55, 0.55].forEach((dz) => aer.push(XB - 1, 28, dz, XA + 3, 26.5, dz));
+  [-1, 1].forEach((s) => aer.push(XB - 1, 24, 0, XB - 7, 1.2, s * ZR * 0.9, XA + 3, 24, 0, XA + 9, 1.2, s * ZR * 0.9));
+  const ag = new T.BufferGeometry();
+  ag.setAttribute('position', new T.Float32BufferAttribute(aer, 3));
+  K.g.add(new T.LineSegments(ag, new T.LineBasicMaterial({ color: 0x15161a })));
   K.walkAuto(XA + 0.7, -ZR + 0.7, XB - 0.4, ZR - 0.7, 0, 0.15, blk);
   if (opts.funnels) K.spawn(-3, 0, 0, Math.PI), (K.R.spawn.pitch = 1.0);
   else K.spawn(-4, 0, 8.2, 0), (K.R.spawn.pitch = 0.1);
-  const night = { day: 0.2, dusk: 1.0, night: 2.2 },
+  const night = { day: 0.03, dusk: 1.0, night: 2.2 },
     R = K.finish3({
       outdoor: true,
       hemiK: 1,

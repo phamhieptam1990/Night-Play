@@ -44,7 +44,11 @@ export function createControls({ anim, tape, player, scene, input }) {
     document.body.classList.add('rb-focus'); clearTimeout(focusT); focusT = setTimeout(unfocus, 2000); if (S.isSolved(c.state)) unfocus();
   });
   anim.on('commit', (c) => { if (!c.noHistory && c.source === 'user') { pushUser(c.move); redo = []; if (!player.isActive()) refresh(); } });
-  function undo(sp) { if (!hist.length || player.isActive()) return; const m = hist.pop(); redo.push(m); anim.move(N.invert([m])[0], { speed: sp || 1.4, noHistory: true, source: 'undo' });
+  let groups = [];   // công thức áp một lần (rb-recipes.js) = một bước hoàn tác: { end: độ dài hist sau khi áp, n: số mục }
+  function undo(sp) {
+    if (!hist.length || player.isActive()) return; while (groups.length && groups[groups.length - 1].end > hist.length) groups.pop();
+    const g = groups[groups.length - 1], n = g && g.end === hist.length ? g.n : 1; if (n > 1) groups.pop();
+    for (let i = 0; i < n && hist.length; i++) { const m = hist.pop(); redo.push(m); anim.move(N.invert([m])[0], { speed: (sp || 1.4) * (n > 1 ? 1.8 : 1), noHistory: true, source: 'undo' }); }
     refresh(); }
   function redoMove(sp) { if (!redo.length || player.isActive()) return; const m = redo.pop(); hist.push(m); anim.move(m, { speed: sp || 1.4, noHistory: true, source: 'redo' }); refresh(); }
   function scramble() {
@@ -92,5 +96,5 @@ export function createControls({ anim, tape, player, scene, input }) {
   el.close.addEventListener('click', () => player.close());
   addEventListener('rb:solver-ready', refresh);
   syncPlayer(player.state()); refresh();
-  return { undo, redo: redoMove, scramble, refresh, reset, history: () => hist.slice(), setHistory(h) { hist = h.filter((m) => typeof m === 'string').slice(-200); redo = []; refresh(); } };
+  return { group(n) { if (n > 1) groups.push({ end: hist.length, n }); }, undo, redo: redoMove, scramble, refresh, reset, history: () => hist.slice(), setHistory(h) { hist = h.filter((m) => typeof m === 'string').slice(-200); redo = []; refresh(); } };
 }

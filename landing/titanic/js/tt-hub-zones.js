@@ -18,9 +18,11 @@ const zoneClass = (z) => {   // nhóm theo nhóm của phần lớn địa đi�
   return CLASSES.find((k) => k[2].includes(top))?.[0] || '4';
 };
 export const zonesOf = (k) => data.zones.filter((z) => zoneClass(z) === k);
+export const findZone = (id) => data.zones.find((z) => z.id === id);
 export const zoneCount = () => data.zones.length;
 const chev = () => hubIcon('chev');
-const row = (ico, t1, t2, fn) => h('button', { class: 'tt-cell tt-hrow', type: 'button', onclick: fn }, h('span', { class: 'tt-hico', 'aria-hidden': 'true' }, hubIcon(ico)), h('span', { class: 'tt-cell-l' }, t1, t2 ? h('small', null, t2) : null), chev());
+const row = (ico, t1, t2, fn) => h('button', { class: 'tt-cell tt-hrow', type: 'button', onclick: fn }, h('span', { class: 'tt-hico', 'aria-hidden': 'true' }, hubIcon(ico)), h('span',
+  { class: 'tt-cell-l' }, t1, t2 ? h('small', null, t2) : null), chev());
 export { row };
 export const backRow = (fn) => h('button', { class: 'tt-cell tt-hback', type: 'button', onclick: fn }, hubIcon('back'), h('span', null, ht('back')));
 export function classesPage(open) {

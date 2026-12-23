@@ -4,6 +4,7 @@ import { make } from './tt-int-kit.js';
 import { proMats } from './tt-int-promat.js';
 import { stairMats, stairSkin } from './tt-int-promat2.js';
 import { archDoor } from './tt-int-props2.js';
+import { stairBalcony } from './tt-int-r4.js';
 import { cherubLamps, scrollRails, fanSteps, panelWall, neutralLights } from './tt-int-props.js';
 
 const OX = 36.5,
@@ -41,7 +42,11 @@ export function build(THREE, ctx) {
     SM = stairMats(THREE),
     low = K.low,
     R = K.R;
-  K.hemiK = 0.8;
+  SM.tread.color.setScalar(0.6);                                                    // bậc đá sẫm hơn: tương phản với tay vịn/thảm
+  SM.riser.color.setScalar(0.66);
+  const stone = P.stoneStep.clone();
+  stone.color.setScalar(0.62);
+  K.hemiK = 0.55;                                                                   // tương phản cao hơn: ít sáng phẳng
   const soffit = P.mahoganyDark.clone();
   soffit.side = THREE.DoubleSide;
   const slab = (x0, x1, y, mat, tile) => {
@@ -67,7 +72,7 @@ export function build(THREE, ctx) {
     const [x, y, d, z, w] = fl,
       geo = flightGeo(THREE, d, w, z);
     geo.translate(x, y, 0);
-    K.mesh(geo, P.stoneStep);
+    K.mesh(geo, stone);
     const sk = stairSkin(THREE, x, y, d, z, w, N, TREAD, RISE);
     K.mesh(sk.tread, SM.tread);
     K.mesh(sk.riser, SM.riser);
@@ -89,6 +94,11 @@ export function build(THREE, ctx) {
   K.lamp(-2.6, 2.7, -3.3, 60, 11);
   K.lamp(-2.6, 2.7, 3.3, 60, 11);
   fanSteps(K, P, -1.75, LV.D, 0, -1, 6, 3);
+  stairBalcony(K, P, [[3.5, LV.A, -5.6, 1.5, -1], [3.5, LV.A, 5.6, 1.5, -1]]);              // ban công cong tầng trên
+  // cửa gỗ tối + hai cột phía sau (tường z=-HZ), có song gió
+  K.box(1.3, 2.5, 0.1, P.mahoganyDark, 7.2, 0, -HZ + 0.05);
+  K.box(0.7, 0.4, 0.04, M.brass, 7.2, 0.35, -HZ + 0.12);
+  [5.9, 8.3].forEach((cx) => K.cyl(0.2, 0.24, 3.4, 12, P.mahoganyDark, cx, 0, -HZ + 0.6));
   // tường ốp sồi chạm cao WALL_H, cột ốp, cửa các tầng
   panelWall(K, P, -HX, -HZ, HX, -HZ, WALL_H, P.oakCarved, 2.4, 2.9);
   panelWall(K, P, -HX, HZ, HX, HZ, WALL_H, P.oakCarved, 2.4, 2.9);

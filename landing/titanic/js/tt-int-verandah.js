@@ -1,6 +1,12 @@
 // Verandah (quán hiên cây, cuối khu hạng nhất, boong A): tường kem phủ giàn trellis xanh, cọ trong chậu đồng, ghế/bàn mây, sàn đá, cửa sổ lớn hai mạn, đèn treo sợi đốt. Dựng thủ tục (vị trí boong ghi "ước lượng" trong places.json).
 import { make } from './tt-int-kit.js';
 import { extra } from './tt-int-kit2.js';
+import { mats4 } from './tt-int-tex4.js';
+import { plane, tone } from './tt-int-w0b.js';
+import { ivy } from './tt-int-cafe-fx.js';
+import { tubChairs } from './tt-int-w0c.js';
+import { ceilingLamps } from './tt-int-props.js';
+import { proMats } from './tt-int-promat.js';
 
 const OX = -41,
   FY = 15.4,
@@ -13,20 +19,37 @@ export function build(THREE, ctx) {
     low = K.low,
     E = extra(THREE, K),
     X = E.M,
-    floor = M.marble.clone();
-  floor.color.set('#8a8274');
-  E.room(HX, HZ, H, floor, M.plaster, 0.9, M.pine, { tile: 1.8 });
+    floor = M.marble.clone(),
+    N = mats4(THREE),
+    P = proMats(THREE);
+  floor.color.set('#cfc8b8');
+  tone(K, { hemi: 0xfff6e8, k: 1.7, lamp: 0xfff8ee, pk: 0.8 });
+  const ivyWall = N.wallWhite.clone();
+  ivyWall.color.set('#6f7d62');
+  E.room(HX, HZ, H, floor, ivyWall, 0.9, ivyWall, { tile: 1.8 });
+  // giàn mắt cáo phủ trần (hạ thấp) + toàn bộ bốn tường; vòm mắt cáo lõm; dây leo
+  plane(K, HX * 2, HZ * 2, N.lattice, 0, H - 0.08, 0, Math.PI / 2, 0, 0.55);
+  plane(K, HZ * 2 - 0.4, 2.0, N.lattice, HX - 0.15, 1.7, 0, 0, -Math.PI / 2, 0.5);
+  plane(K, HZ * 2 - 0.4, 2.0, N.lattice, -HX + 0.15, 1.7, 0, 0, Math.PI / 2, 0.5);
+  const stems = [];
+  for (let z = -9; z <= 9.2; z += 1.5) stems.push([HX - 0.21, 0.15, z, 2.5, 'x'], [-HX + 0.21, 0.15, z + 1, 2.4, 'x']);
+  for (let x = -6.5; x <= 6.5; x += 1.4) stems.push([x + 0.8, 0.15, HZ - 0.22, 2.4, 'z'], [x + 0.9, 0.15, -HZ + 0.22, 2.4, 'z']);
+  ivy(K, low ? stems.filter((_, i) => i % 2 === 0) : stems, N.leaf, low ? 8 : 12);
+  const wk = X.wicker.clone();
+  wk.bumpMap = X.wicker.map;
+  wk.bumpScale = 2;
+  wk.map = null;
+  wk.color.set('#efe9d8');
+  wk.side = THREE.DoubleSide;
   [HZ, -HZ].forEach((z) => {
     const n = z > 0 ? -1 : 1;
     for (let x = -5.5; x <= 5.6; x += 2.75) E.win(x, 0.7, z, 1.6, 1.9, 0, n);
-    for (let x = -4.1; x <= 4.2; x += 2.75) E.trellis(x - 0.4, z + n * 0.2, x + 0.4, z + n * 0.2, 0.2, 2.6);
   });
-  E.trellis(-HX + 0.2, -HZ + 1, -HX + 0.2, HZ - 1, 0.2, 2.7);
-  K.wall(HX, -HZ, HX, HZ, H, M.plaster, 0.9, M.pine);
   K.door('cau-thang-lon', 'grand-staircase', HX - 0.05, 0, 0, -1, 0);
   // dầm trần dạng lưới + giàn dây leo trên trần
-  for (let x = -6; x <= 6.1; x += 3) K.box(0.18, 0.18, HZ * 2, M.pine, x, H - 0.18, 0);
-  for (let z = -8; z <= 8.1; z += 4) K.box(HX * 2, 0.14, 0.16, M.pine, 0, H - 0.14, z);
+  for (let x = -6; x <= 6.1; x += 3) K.box(0.2, 0.2, HZ * 2, N.whitePaint, x, H - 0.2, 0);
+  for (let z = -8; z <= 8.1; z += 4) K.box(HX * 2, 0.16, 0.18, N.whitePaint, 0, H - 0.16, z);
+  ceilingLamps(K, P, [-4.5, 4.5].flatMap((x) => [-6, 0, 6].map((z) => [x, H - 0.2, z, 0, 0.55])));
   // ghế + bàn mây: cụm 4 ghế quanh bàn
   const ch = [],
     tb = [],
@@ -39,8 +62,8 @@ export function build(THREE, ctx) {
       ch.push([x + Math.cos(a) * 0.82, 0, z + Math.sin(a) * 0.82, Math.atan2(-Math.cos(a), -Math.sin(a))]);
     }
   });
-  K.inst(E.wickerChairG(), X.wicker, ch);
-  K.inst(E.wickerTableG(), X.wicker, tb);
+  tubChairs(K, P, wk, ch.map(([x, y, z, ry]) => [x, 0, z, ry, 1.1]), wk);
+  K.inst(E.wickerTableG(), wk, tb);
   K.inst(new THREE.CylinderGeometry(0.2, 0.2, 0.012, 10), M.linen, tb.map(([x, y, z]) => [x, 0.745, z]));
   K.inst(new THREE.SphereGeometry(0.05, 6, 5), M.bulb, tb.map(([x, y, z]) => [x, 0.81, z]));
   // cọ chậu dọc tường + giữa

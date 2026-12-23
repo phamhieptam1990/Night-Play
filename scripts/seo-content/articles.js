@@ -3,8 +3,8 @@
 const A = [
   { slug: "tu-vung-jlpt-topik-theo-cap", date: "2026-12-09",
     t: "Từ vựng JLPT N5–N1 và TOPIK 1–6 theo cấp: cách học bằng bộ từ của Học Vui",
-    d: "Bộ từ vựng JLPT N5–N1 (4.500 từ) và TOPIK 1–6 (5.601 từ) trên Học Vui Ngoại Ngữ: chia theo cấp, có furigana, romaji, ví dụ và nghĩa tiếng Việt. Cách dùng để học hiệu quả.",
-    lead: "Muốn thi JLPT hay TOPIK, việc đầu tiên là biết mình cần học những từ nào ở cấp nào. Học Vui Ngoại Ngữ có hai bộ từ vựng chia sẵn theo cấp, mở ngay trên trình duyệt, không cần tài khoản.",
+    d: "Bộ từ vựng JLPT N5–N1 (4.500 từ) và TOPIK 1–6 (5.601 từ) trên Ngoại Ngữ: chia theo cấp, có furigana, romaji, ví dụ và nghĩa tiếng Việt. Cách dùng để học hiệu quả.",
+    lead: "Muốn thi JLPT hay TOPIK, việc đầu tiên là biết mình cần học những từ nào ở cấp nào. Ngoại Ngữ có hai bộ từ vựng chia sẵn theo cấp, mở ngay trên trình duyệt, không cần tài khoản.",
     sec: [
       ["Bộ từ gồm những gì?", ["<b>JLPT:</b> 4.500 từ chia cho năm cấp N5, N4, N3, N2, N1.", "<b>TOPIK:</b> 5.601 từ chia cho sáu cấp TOPIK 1 đến 6.", "Mỗi từ có nghĩa tiếng Việt, một câu ví dụ kèm bản dịch và nút nghe phát âm bằng giọng đọc của máy bạn."], "ul"],
       ["Furigana, romaji và phân trang", "Với tiếng Nhật, bạn bật hoặc tắt <b>furigana</b> (cách đọc kana trên chữ Hán) và <b>romaji</b>. Với tiếng Hàn có phiên âm Latinh để đọc được ngay cả khi chưa thuộc bảng chữ. Danh sách chia trang, mỗi trang 50 từ, có thanh số trang ở trên cùng để nhảy nhanh tới trang cần ôn."],
@@ -16,11 +16,11 @@ const A = [
     link: ["/ngoaingu/tu-vung/", "Mở trang từ vựng theo cấp"] },
   { slug: "luyen-noi-ngoai-ngu-voi-giao-vien-ai", date: "2026-12-09",
     t: "Luyện nói tiếng Anh, Nhật, Hàn với giáo viên AI: cách hoạt động và chi phí",
-    d: "Giáo viên AI của Học Vui Ngoại Ngữ cho bạn luyện nói tiếng Anh, Nhật, Hàn theo tình huống bằng micro hoặc gõ chữ. Cách dùng, giới hạn và giá gói 79.000–199.000đ mỗi tháng.",
-    lead: "Rào cản lớn nhất khi học ngoại ngữ là không có người để nói cùng. Giáo viên AI của Học Vui Ngoại Ngữ cho bạn một người đối thoại sẵn sàng mọi lúc, ngay trong trình duyệt.",
+    d: "Giáo viên AI của Ngoại Ngữ cho bạn luyện nói tiếng Anh, Nhật, Hàn theo tình huống bằng micro hoặc gõ chữ. Cách dùng, giới hạn và giá gói 79.000–199.000đ mỗi tháng.",
+    lead: "Rào cản lớn nhất khi học ngoại ngữ là không có người để nói cùng. Giáo viên AI của Ngoại Ngữ cho bạn một người đối thoại sẵn sàng mọi lúc, ngay trong trình duyệt.",
     sec: [
       ["Luyện nói hoạt động thế nào?", ["Chọn tiếng Anh, tiếng Nhật hoặc tiếng Hàn rồi chọn một tình huống (gọi món ở nhà hàng, nhận phòng khách sạn, hỏi đường, khám bệnh, qua cửa nhập cảnh…; có 50 tình huống cho tiếng Anh).", "Bấm nút nói và cho phép micro khi trình duyệt hỏi; nói xong hệ thống tự dừng. Không có micro thì gõ chữ.", "Giáo viên AI đóng vai người đối diện, trả lời lại bạn để cuộc trò chuyện đi tiếp; bạn có thể nghe lại câu mẫu và gợi ý ở từng tình huống."], "ol"],
-      ["Học theo khoá hay luyện tự do?", "Bạn có thể học theo <a href=\"/ngoaingu/hoc/\">khoá</a> từ A1 đến C2: mỗi chương có từ vựng, ngữ pháp, bài nghe, một buổi lớp với giáo viên AI và bài kiểm tra. Hoặc vào <a href=\"/ngoaingu/tinh-huong/\">kho tình huống</a> luyện từng câu ngắn. Hoàn thành khoá thì nhận giấy chứng nhận, người khác kiểm tra được bằng mã trên <a href=\"/ngoaingu/chung-chi/\">trang chứng chỉ</a>."],
+      ["Học theo khoá hay luyện tự do?", "Bạn có thể học theo <a href=\"/ngoaingu/hoc/\">khoá</a> từ A1 đến B2: mỗi chương có từ vựng, ngữ pháp, bài nghe, một buổi lớp với giáo viên AI và bài kiểm tra. Hoặc vào <a href=\"/ngoaingu/tinh-huong/\">kho tình huống</a> luyện từng câu ngắn. Hoàn thành khoá thì nhận giấy chứng nhận, người khác kiểm tra được bằng mã trên <a href=\"/ngoaingu/chung-chi/\">trang chứng chỉ</a>."],
       ["Chi phí", "Khu luyện tập dùng thử không cần tài khoản. Giáo viên AI có ba mức theo thời gian nói mỗi ngày:", "table"],
       ["Mẹo để tiến bộ nhanh", ["Nói thành tiếng, đừng chỉ đọc thầm; sai cũng không sao.", "Luyện đều 10–15 phút mỗi ngày tốt hơn một buổi dài mỗi tuần.", "Học trước 8–10 từ của tình huống rồi mới vào nói.", "Nghe lại câu mẫu bằng nút loa và lặp lại để bắt chước nhịp điệu."], "ul"],
       ["Giới hạn cần biết", "Giáo viên AI là công cụ luyện tập, có thể mắc lỗi; nghe giọng Nhật hoặc Hàn cần máy có giọng đọc tương ứng. Không thay thế giáo viên thật nếu bạn cần chấm điểm chính thức."],

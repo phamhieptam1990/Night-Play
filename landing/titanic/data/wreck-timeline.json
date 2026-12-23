@@ -1,0 +1,208 @@
+{
+ "_note": "Dòng thời gian xác tàu 1985 đến nay. Mỗi mốc có mức chắc chắn và mã nguồn trong sources.json; điều chưa chắc ghi trong note.",
+ "events": [
+  {
+   "id": "1985",
+   "year": "1985",
+   "date": {
+    "vi": "1/9/1985",
+    "en": "1 Sep 1985"
+   },
+   "title": {
+    "vi": "Tìm thấy xác tàu",
+    "en": "The wreck is found"
+   },
+   "body": {
+    "vi": "Nhà hải dương học Robert Ballard (WHOI) cùng nhóm Pháp của Jean-Louis Michel (IFREMER) tìm ra xác tàu ở độ sâu khoảng 3.800 m bằng thiết bị kéo có camera Argo. Hai nửa tàu nằm cách nhau hơn 600 m.",
+    "en": "Oceanographer Robert Ballard (WHOI) and Jean-Louis Michel's French team (IFREMER) located the wreck at about 3,800 m with the towed camera sled Argo. The two halves lie more than 600 m apart."
+   },
+   "certainty": "certain",
+   "sources": [
+    "NOAA",
+    "WIKI"
+   ]
+  },
+  {
+   "id": "1986",
+   "year": "1986",
+   "date": {
+    "vi": "7/1986",
+    "en": "Jul 1986"
+   },
+   "title": {
+    "vi": "Lần lặn có người đầu tiên",
+    "en": "First crewed dives"
+   },
+   "body": {
+    "vi": "Ballard trở lại với tàu lặn Alvin và robot nhỏ Jason Jr., chụp ảnh boong và chui vào bên trong thân tàu. Ông đặt một tấm bảng tưởng niệm và khuyến nghị không lấy hiện vật.",
+    "en": "Ballard returned with the submersible Alvin and the small robot Jason Jr., photographing the deck and entering the hull. He left a memorial plaque and urged that nothing be taken."
+   },
+   "certainty": "certain",
+   "sources": [
+    "NOAA",
+    "WIKI"
+   ]
+  },
+  {
+   "id": "1987",
+   "year": "1987",
+   "date": {
+    "vi": "1987 đến 2004",
+    "en": "1987 to 2004"
+   },
+   "title": {
+    "vi": "Trục vớt hiện vật",
+    "en": "Artifact recovery"
+   },
+   "body": {
+    "vi": "Từ 1987 các chuyến thám hiểm thương mại (nay do RMS Titanic, Inc. quản lý) đã đưa hàng nghìn hiện vật từ bãi vật dụng lên mặt nước. Việc này bị nhiều người phản đối vì xác tàu là nơi yên nghỉ.",
+    "en": "From 1987 commercial expeditions (now managed by RMS Titanic, Inc.) raised thousands of objects from the debris field. Many objected because the wreck is a grave site."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "WIKI"
+   ],
+   "note": {
+    "vi": "Số hiện vật khác nhau theo nguồn.",
+    "en": "Counts of recovered objects differ by source."
+   }
+  },
+  {
+   "id": "1996",
+   "year": "1996",
+   "date": {
+    "vi": "1996",
+    "en": "1996"
+   },
+   "title": {
+    "vi": "Sonar nhìn xuyên lớp bùn",
+    "en": "Sonar looks through the mud"
+   },
+   "body": {
+    "vi": "Khảo sát bằng sonar xuyên bùn tìm thấy các vết rách hẹp ở mạn mũi, tổng diện tích chỉ khoảng 1,1 m². Khám phá này đổi cách hiểu về việc tàu bị thủng thế nào.",
+    "en": "A sub-bottom sonar survey found narrow gashes along the bow, with a total area of only about 1.1 m². It changed how the damage is understood."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "UK-INQ",
+    "WIKI"
+   ],
+   "note": {
+    "vi": "Diện tích là ước tính từ dữ liệu sonar, không đo trực tiếp.",
+    "en": "The area is an estimate from sonar data, not measured directly."
+   }
+  },
+  {
+   "id": "2010",
+   "year": "2010",
+   "date": {
+    "vi": "2010",
+    "en": "2010"
+   },
+   "title": {
+    "vi": "Vi khuẩn ăn sắt Halomonas titanicae",
+    "en": "The iron-eating bacterium Halomonas titanicae"
+   },
+   "body": {
+    "vi": "Nhóm Sánchez-Porro và đồng nghiệp mô tả loài vi khuẩn Halomonas titanicae lấy từ các nhũ gỉ (rusticle) trên xác tàu. Chúng góp phần làm thép gỉ nhanh; tốc độ huỷ hoại và \"bao lâu nữa tàu biến mất\" vẫn là ước đoán.",
+    "en": "Sánchez-Porro and colleagues described the bacterium Halomonas titanicae from rusticles on the wreck. It helps the steel corrode; how fast the ship decays, and \"how long until she is gone\", remain estimates."
+   },
+   "certainty": "certain",
+   "sources": [
+    "IJSEM2010"
+   ],
+   "note": {
+    "vi": "Dự báo thời gian tàu mục hết thay đổi theo nghiên cứu.",
+    "en": "Forecasts of how long the hull will last vary between studies."
+   }
+  },
+  {
+   "id": "2012",
+   "year": "2012",
+   "date": {
+    "vi": "15/4/2012",
+    "en": "15 Apr 2012"
+   },
+   "title": {
+    "vi": "Tròn 100 năm, được UNESCO bảo vệ",
+    "en": "100 years on: UNESCO protection"
+   },
+   "body": {
+    "vi": "Khi tròn 100 tuổi, xác tàu nằm trong phạm vi bảo vệ của Công ước UNESCO 2001 về di sản văn hoá dưới nước (với các quốc gia tham gia).",
+    "en": "At 100 years old the wreck fell under the UNESCO 2001 Convention on the Protection of the Underwater Cultural Heritage (for states that are parties)."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "UNESCO"
+   ],
+   "note": {
+    "vi": "Phạm vi áp dụng phụ thuộc quốc gia ký công ước.",
+    "en": "How far it applies depends on which states are parties."
+   }
+  },
+  {
+   "id": "2019",
+   "year": "2019",
+   "date": {
+    "vi": "2019",
+    "en": "2019"
+   },
+   "title": {
+    "vi": "Thoả thuận Anh–Mỹ bảo vệ xác tàu",
+    "en": "UK–US agreement to protect the wreck"
+   },
+   "body": {
+    "vi": "Thoả thuận quốc tế về xác tàu RMS Titanic, do Anh ký từ 2003 và Mỹ hoàn tất để có hiệu lực vào khoảng 2019, hạn chế xâm nhập thân tàu và việc lấy hiện vật.",
+    "en": "The international agreement on the wreck of RMS Titanic, signed by the UK in 2003 and brought into force with the US around 2019, restricts entering the hull and removing objects."
+   },
+   "certainty": "estimate",
+   "sources": [
+    "WIKI"
+   ],
+   "note": {
+    "vi": "Cần đối chiếu ngày chính xác trước khi trích dẫn.",
+    "en": "The exact dates should be checked before quoting."
+   }
+  },
+  {
+   "id": "2023",
+   "year": "2022 đến 2023",
+   "date": {
+    "vi": "2022 đến 2023",
+    "en": "2022 to 2023"
+   },
+   "title": {
+    "vi": "Quét 3D toàn bộ xác tàu",
+    "en": "A full 3D scan"
+   },
+   "body": {
+    "vi": "Năm 2022 một dự án của Magellan và Atlantic Productions dùng robot quét toàn bộ xác tàu và bãi vật dụng, tạo mô hình 3D chi tiết, công bố năm 2023.",
+    "en": "In 2022 a Magellan and Atlantic Productions project used robots to scan the whole wreck and debris field, building a detailed 3D model made public in 2023."
+   },
+   "certainty": "certain",
+   "sources": [
+    "WIKI"
+   ]
+  },
+  {
+   "id": "2023b",
+   "year": "2023",
+   "date": {
+    "vi": "6/2023",
+    "en": "Jun 2023"
+   },
+   "title": {
+    "vi": "Nhớ những người đã mất khi đến thăm",
+    "en": "Remembering those lost on a visit"
+   },
+   "body": {
+    "vi": "Tháng 6/2023, tàu lặn Titan của OceanGate mất liên lạc khi đang đi thăm xác tàu; cả năm người trên tàu đã thiệt mạng. Sự việc nhắc rằng nơi này rất xa và khắc nghiệt.",
+    "en": "In June 2023 the OceanGate submersible Titan was lost on a visit to the wreck; all five aboard died. It is a reminder of how remote and harsh the site is."
+   },
+   "certainty": "certain",
+   "sources": [
+    "WIKI"
+   ]
+  }
+ ]
+}

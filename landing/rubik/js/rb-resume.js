@@ -18,7 +18,7 @@
     var out = [], S = RB.dim ? RB.dim.eng() : RB.state, L = RB.lessons, i, l, prog;
     if (L && L.list && data.lesson) {
       l = L.list().filter(function (x) { return x.id === data.lesson; })[0]; prog = L.progress();
-      if (l && prog[l.id] !== 2) out.push({ go: 'lesson', ic: 'list', title: t('Tiếp tục bài ', 'Continue lesson ') + l.id, detail: RB.tt(l.name[0], l.name[1]) });
+      if (l && prog[l.id] !== 2) out.push({ go: 'lesson', ic: 'list', title: t('Tiếp tục bài ', 'Continue lesson ') + (l.n != null ? l.n : l.id), detail: RB.tt(l.name[0], l.name[1]) });
     }
     if (S && RB.anim && !S.isSolved(RB.anim.getState())) out.push({ go: 'cube', ic: 'play', title: t('Khối đang xáo', 'Scrambled cube'), detail: t('Giải tiếp', 'Keep solving') });
     if (RB.daily && !RB.daily.get(RB.daily.dayKey())) out.push({ go: 'daily', ic: 'cal', title: t('Thử thách hôm nay', "Today's challenge"), detail: t('Chưa làm', 'To do') });

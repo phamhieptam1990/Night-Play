@@ -45,3 +45,10 @@ html[data-tt-motion="reduce"] .tt-wname[data-hud-slot="TC"] { transition: none; 
 /* màn ngang thấp: cột nút ROV chia 2 cột để không tràn chiều cao */
 @media (max-height: 520px) { .tt-rcol { display: grid; grid-template-rows: repeat(3, 48px); grid-auto-flow: column; gap: 8px; } }
 html.tt-night-on .tt-vy-btn, html.tt-night-on .tt-vy-hint { display: none; }
+/* Nút nổi "Thử máy móc" (tt-machine-fab.js): xếp NGAY TRÊN nút ngữ cảnh, kiểu kính trung tính; chỉ hiện khi đang đi bộ */
+.tt-mfab { display: none; position: absolute; right: var(--hs-r); bottom: calc(var(--hs-b) + 52px + 56px); z-index: 7; min-height: 44px; max-width: min(230px, calc(100% - 190px - var(--pw, 0px))); padding: 4px 12px; border-radius: 22px; font-size: .82rem; font-weight: 600; line-height: 1.25; text-align: center; color: var(--label); cursor: pointer; }
+.tt-walking .tt-mfab:not([hidden]) { display: inline-flex; align-items: center; gap: 6px; }
+.tt-mfab svg { flex: none; }
+@media (max-height: 620px) { .tt-mfab { min-width: 44px; padding: 0; justify-content: center; } .tt-mfab-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }   /* màn thấp: chỉ biểu tượng 44×44 (ngân sách diện tích HUD 15%) */
+/* Đi bộ trong chế độ Đêm trên điện thoại thấp (vùng thấy thật ~553px): thêm đồng hồ Đêm nên phụ đề rút còn 1 dòng để HUD không quá 15% màn */
+@media (max-width: 420px) and (max-height: 600px) { html.tt-night-on .tt-walking .tt-sub-t { -webkit-line-clamp: 1; } }

@@ -14,11 +14,11 @@ Ngày: 2026-12-23 · User: "sau khi xong trang chủ layout lại page Học, c�
 |---|---|---|---|---|
 | 1 | /hoc/ (Học Vui) + /en/ tương ứng | 8.506px, header riêng, không menu chung | menu chung, hero gọn, lưới 3 linh vật/môn, kệ lớp, grouped list bố mẹ/FAQ | [x] 2026-12-23 (390: 8.506 -> ~2.4k px) |
 | 2 | /hoc/toan/, /hoc/tieng-viet/, /hoc/tieng-anh/ | toan 12.913px | dùng chung khuôn trang môn (1 mẫu cho 3 môn) | [x] 2026-12-23 (390: toan 12.913 -> 3.748px; 3 môn x vi+en sinh bởi scripts/hoc/build-hoc-subject.js; thêm bố cục web >=1200 + dải 3 thế giới) |
-| 3 | /hoc/phu-huynh/, /hoc/video/ | chưa đo | theo khuôn | [ ] |
-| 4 | /san-pham/ | 7.321px, có menu chung | kệ sản phẩm + grouped list | [ ] |
-| 5 | /bai-viet/ (+ trang bài, seo-content) | chưa đo | danh sách bài kiểu app, trang bài đọc gọn | [ ] |
-| 6 | /gop-y/, /moi/, 404 | chưa đo | theo khuôn | [ ] |
-| 7 | Trang SEO sinh tự động (vu-tru 470 trang, titanic 11 trang) | | chỉ sửa mẫu ở bộ sinh, chạy lại | [ ] |
+| 3 | /hoc/phu-huynh/, /hoc/video/ | chưa đo | theo khuôn | [x] 2026-12-23 phu-huynh vi+en (390: 5.224 -> 3.389 gồm chân trang; /hoc/video/ không có trang, chỉ mp4 nên bỏ qua). Sinh bởi scripts/hoc/build-hoc-parent.js (dùng scripts/hoc/ui-head.js chung + landing/lp/np-ui-rows.css), CSS riêng hoc/hoc-parent*.css; gen-landing.js không còn ghi trang phụ huynh |
+| 4 | /san-pham/ | 7.321px, có menu chung | kệ sản phẩm + grouped list | [x] 2026-12-23 (390: 6.515 -> 7.7k vì 8 sản phẩm; nội dung viết lại, số liệu đọc từ repo; layout lớp lp/page-app.css) |
+| 5 | /bai-viet/ (+ trang bài, seo-content) | chưa đo | danh sách bài kiểu app, trang bài đọc gọn | [x] 2026-12-23 hub Tìm hiểu /bai-viet/ + /en/learn/ (390: 4.190 -> 5.3k vì gom thêm Vũ Trụ/Titanic/Rubik/Học Vui; bài đọc 5.288 -> 4.597); hreflang bài + hub |
+| 6 | /gop-y/, /moi/, 404 | chưa đo | theo khuôn | [x] 2026-12-23 gop-y vi+en (2.031 -> 1.804), 404 (900 -> 1.515 gồm chân trang); /moi/ CHƯA có trang index (chỉ launches.json + img) nên chưa làm |
+| 7 | Trang SEO sinh tự động (vu-tru 470 trang, titanic 11 trang) | | chỉ sửa mẫu ở bộ sinh, chạy lại | [x] 2026-12-23 css lớp app landing/vu-tru/css/vt-seo-app.css + breadcrumb Tìm hiểu (titanic 390: 8.644 -> 6.955); rubik seo chưa thêm breadcrumb |
 
 Không thuộc phạm vi: app một màn (/ngoaingu/, /tinhoc/, /vu-tru/, /titanic/, /rubik/, game).
 

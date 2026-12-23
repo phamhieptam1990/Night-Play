@@ -17,13 +17,18 @@ export function openMenuSheet(id, lang, opener) {
     const bar = document.createElement('div'); bar.className = 'np-tabs'; bar.setAttribute('role', 'tablist');
     bar.innerHTML = cols.map((c, i) => '<button type="button" class="np-tab-i" role="tab" data-i="' + i + '">' + cap(c.querySelector('.np-ct').textContent) + '</button>').join('');
     const thumb = document.createElement('span'); thumb.className = 'np-tab-t'; thumb.setAttribute('aria-hidden', 'true'); bar.prepend(thumb); top.append(bar);
-    const chips = [...bar.querySelectorAll('.np-tab-i')], set = (k) => chips.forEach((b, i) => { if (i === k) { b.setAttribute('aria-current', 'true'); thumb.style.width = (b.offsetWidth - 22) + 'px'; thumb.style.transform = 'translateX(' + (b.offsetLeft + 11) + 'px)'; } else b.removeAttribute('aria-current'); if (i === k) bar.scrollTo({ left: b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2, behavior: 'auto' }); });
-    let lock = false, lt = 0; const unlock = (ms) => { clearTimeout(lt); lt = setTimeout(() => { lock = false; sync(); }, ms); };
-    const colTop = (c) => c.getBoundingClientRect().top - panel.getBoundingClientRect().top + panel.scrollTop; // theo panel cuộn, không phụ thuộc offsetParent
-    const sync = () => { const t = top.offsetHeight; panel.style.setProperty('--np-sh-top', t + 'px'); panel.style.setProperty('--np-sh-h', panel.clientHeight + 'px'); if (lock) { unlock(140); return; } top.classList.toggle('np-edge', panel.scrollTop > 2);
-      let k = 0; cols.forEach((c, i) => { if (colTop(c) - t - 24 <= panel.scrollTop) k = i; }); if (panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 2) k = cols.length - 1; set(k); };
-    let tick = false; panel.addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; sync(); }); } }, { passive: true }); sync();
-    bar.addEventListener('click', (e) => { const b = e.target.closest('.np-tab-i'); if (!b) return; const i = +b.dataset.i, c = cols[i]; lock = true; unlock(400); set(i); panel.scrollTo({ top: Math.max(0, colTop(c) - top.offsetHeight - 8), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+    const chips = [...bar.querySelectorAll('.np-tab-i')]; let cur = -1;
+    const set = (k, instant) => { k = Math.max(0, Math.min(cols.length - 1, k)); cols.forEach((c, i) => { c.dataset.on = i === k ? '1' : '0'; c.inert = i !== k; });
+      chips.forEach((b, i) => { if (i === k) { b.setAttribute('aria-current', 'true'); thumb.style.width = (b.offsetWidth - 22) + 'px'; thumb.style.transform = 'translateX(' + (b.offsetLeft + 11) + 'px)';
+        bar.scrollTo({ left: b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2, behavior: 'auto' }); } else b.removeAttribute('aria-current'); });
+      panel.dataset.tab = k; if (k !== cur) panel.scrollTop = 0; cur = k; top.classList.remove('np-edge'); };
+    panel.addEventListener('scroll', () => top.classList.toggle('np-edge', panel.scrollTop > 2), { passive: true });
+    panel.classList.add('np-tabbed'); set(0);
+    bar.addEventListener('click', (e) => { const b = e.target.closest('.np-tab-i'); if (b) set(+b.dataset.i); });
+    let sx = 0, sy2 = 0; // vuốt ngang trên danh sách để đổi tab
+    panel.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy2 = e.touches[0].clientY; }, { passive: true });
+    panel.addEventListener('touchend', (e) => { if (e.target.closest('.np-top')) return; const dx = e.changedTouches[0].clientX - sx, dy2 = e.changedTouches[0].clientY - sy2;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy2)) set(cur + (dx < 0 ? 1 : -1)); }, { passive: true });
   }
   top.addEventListener('touchstart', (e) => { if (e.target.closest('.np-tabs')) return; y0 = e.touches[0].clientY; dy = 0; panel.style.transition = 'none'; }, { passive: true });
   top.addEventListener('touchmove', (e) => { if (y0 == null) return; dy = Math.max(0, e.touches[0].clientY - y0); panel.style.transform = 'translateY(' + dy + 'px)'; }, { passive: true });

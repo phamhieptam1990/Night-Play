@@ -51,7 +51,7 @@
       li.classList.toggle('open', v); li.querySelector('.rbt-fg').setAttribute('aria-expanded', String(v)); li.querySelector('.rbt-fg').style.transform = '';
       openRow = v ? li : (openRow === li ? null : openRow);
     }
-    function open() { render(); isOpen = true; el.hidden = false; var g = el.querySelector('.rbt-grab'); if (g) g.focus(); }
+    function open() { render(); isOpen = true; el.hidden = false; }
     function close() { if (!isOpen) return; isOpen = false; el.hidden = true; api.onClose(); }
     el.addEventListener('click', function (ev) {
       var b = ev.target.closest('[data-act]'), li = ev.target.closest('.rbt-row');

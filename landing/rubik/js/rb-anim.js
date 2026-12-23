@@ -30,8 +30,11 @@ export function createAnim(scene, cube, mats) {
   const emit = (n, a) => ev[n].forEach((f) => f(a));
   function recolor() { stk.forEach((s) => { s.mesh.material = mats.stickers[state.charAt(s.idx)]; }); scene.frame(); }
   function layerCubies(axis, cs) { return cube.cubies.filter((cb) => { const d = cb.pos[0] * axis.x + cb.pos[1] * axis.y + cb.pos[2] * axis.z; return cs.some((c) => Math.abs(c - d) < 1e-3); }); }
+  let burstAt = -1e9, lastT = 0;   // burstAt = lúc bắt đầu nước gần nhất (gõ nhanh thì không gộp mảnh mỗi nước, chỉ gộp khi idle)
   function open(axis, cs) {
-    const cubies = layerCubies(axis, cs); merge.sync(cubies); cubies.forEach((cb) => layer.add(cb.group));
+    const cubies = layerCubies(axis, cs), now = performance.now();
+    if (queue.length > 0 || now - burstAt < 300) merge.reset(); else merge.sync(cubies);
+    burstAt = now; lastT = now; cubies.forEach((cb) => layer.add(cb.group));
     return { axis, cubies, x: 0, v: 0, target: 0, speed: 1, t: 0 };
   }
   function close(l) { l.cubies.forEach((cb) => cube.group.add(cb.group)); layer.quaternion.identity(); }
@@ -49,15 +52,20 @@ export function createAnim(scene, cube, mats) {
     l.onDone = job.resolve; l.job = job; cur = l;
     if (scene.reduce) { setAng(l, l.target); finish(l, job.move, job); }
   }
+  function applyNow(job) {   // áp nước ngay không hoạt cảnh (hàng đợi dài): trạng thái đúng y như khi diễn
+    state = S().applyMove(state, job.move); emit('commit', { move: job.move, state, source: job.source || 'user', noHistory: !!job.noHistory }); job.resolve();
+  }
   function pump() {
     if (cur) return;
+    if (queue.length >= 3 && !scene.reduce) { while (queue.length >= 3) applyNow(queue.shift()); recolor(); }   // chỉ diễn 2 nước cuối + nước đang chạy
     if (!queue.length) { merge.settle(); emit('idle'); return; }
     startMove(queue.shift());
   }
   function tick(dt) {
     const l = cur; if (!l) return false;
     if (l.drag && !l.releasing) return true;   // ngón tay đang giữ
-    const boost = 1 + Math.min(5, queue.length * 1.6);   // hàng đợi dài thì nước đang chạy kết thúc nhanh hơn
+    const now = performance.now(), rdt = Math.min(0.25, (now - lastT) / 1000); lastT = now; dt = Math.max(dt, rdt);   // khung hình chậm vẫn chạy đúng giờ thật
+    const boost = queue.length >= 2 ? 10 : queue.length === 1 ? 3.5 : 1;   // hàng đợi ≥1: nước đang chạy kết thúc nhanh hơn
     if (l.dur && !l.releasing) {
       l.t += dt * boost; const p = Math.min(1, l.t / l.dur); l.x = l.target * (1 - (1 - p) * (1 - p)); setAng(l, l.x);
       if (p >= 1) { l.x = l.target; l.done = true; }

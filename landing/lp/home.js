@@ -70,7 +70,7 @@
     if (ob.firstChild) ob.hidden = false;
   }
   /* hàng "Góp ý" (mobile): mở hộp phản hồi chung của shared/feedback.js */
-  var fr = d.querySelector(".m-fbrow");
+  var fr = d.querySelector("button.m-fbrow");
   if (fr) fr.addEventListener("click", function () { var b = $("np-fb-btn"); if (b) b.click(); });
   var y = $("yr"); if (y) y.textContent = new Date().getFullYear();
   if (window.Track) Track.view("home");

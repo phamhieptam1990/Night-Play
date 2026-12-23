@@ -1,0 +1,10 @@
+/* Nút "Về hướng chuẩn" (rb-orient.js): ẩn khi đúng hướng, hiện nhẹ (fade + scale) khi lệch; vùng chạm 48px, góc phải dưới vùng khối (ngón cái). */
+#rb-orient { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: 120px; z-index: 7; width: 48px; height: 48px; padding: 0; border-radius: 50%; display: grid; place-items: center;
+  border: 0; cursor: pointer; background: var(--material, rgba(40,40,46,.72)); color: var(--tint-ink, var(--label)); -webkit-backdrop-filter: blur(16px) saturate(1.6); backdrop-filter: blur(16px) saturate(1.6);
+  box-shadow: 0 0 0 1px var(--separator, rgba(128,128,128,.4)), 0 4px 14px rgba(0,0,0,.28); opacity: 0; transform: scale(.7); pointer-events: none; transition: opacity .22s, transform .22s var(--spring, ease), bottom .2s; }
+#rb-orient.on { opacity: 1; transform: none; pointer-events: auto; }
+#rb-orient[hidden] { display: none; }
+#rb-orient svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#rb-orient:active { transform: scale(.92); }
+#rb-orient:focus-visible { outline: 2px solid var(--tint-ink, currentColor); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { #rb-orient { transition: opacity .01s; transform: none; } }

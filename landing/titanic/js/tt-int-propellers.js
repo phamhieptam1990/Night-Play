@@ -75,7 +75,7 @@ export function build(THREE, ctx) {
   rudder.rotation.z = 0;
   blk.push([-138.5, -1.0, -131.5, 1.0]);
   // chân vịt: hub + lá xoắn (PlaneGeometry biến dạng: dây cung theo z, xoắn quanh bán kính y) quanh trục x
-  const bronze = S({ color: '#c9973c', roughness: 0.3, metalness: 0.45, emissive: '#2a1a06', emissiveIntensity: 0.35, side: T.DoubleSide });
+  const bronze = S({ color: '#6b5a3c', roughness: 0.38, metalness: 0.7, emissive: '#1a1308', emissiveIntensity: 0.3, side: T.DoubleSide });
   const blade = (R, root, ch) => {
     const g = new T.PlaneGeometry(1, 1, 3, 8),
       p = g.attributes.position;

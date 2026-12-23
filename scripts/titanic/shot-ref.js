@@ -43,11 +43,20 @@ const save = (f, url) => { fs.writeFileSync(f, Buffer.from(url.split(',')[1], 'b
   }
   const list = JSON.parse(fs.readFileSync(process.env.ANGLES || path.join(D, 'angles.json'), 'utf8')), only = process.env.ONLY ? process.env.ONLY.split(',') : null;
   for (const a of list) {
-    if (!a.cam || (only && !only.includes(a.zone))) continue;
+    if (!a.cam && !a.orbit) continue; if (only && !only.includes(a.zone)) continue;
     const ref = path.join(D, a.ref || a.zone + '.jpg'); if (!fs.existsSync(ref)) { console.log('thiếu ảnh chuẩn', ref); continue; }
     const rb = fs.readFileSync(ref), rurl = 'data:image/jpeg;base64,' + rb.toString('base64');
     const p0 = await br.newPage(); const dim = await (async () => { await p0.setContent('<body></body>'); return p0.evaluate(async (u) => { const i = new Image(); i.src = u; await i.decode(); return [i.width, i.height]; }, rurl); })(); await p0.close();
-    const H = 720, W = Math.round(H * dim[0] / dim[1]), p = await open(br, a.zone, W, H);
+    const H = 720, W = Math.round(H * dim[0] / dim[1]);
+    if (a.orbit) {                                                                  // cảnh NGOÀI tàu: camera quanh tàu, preset ?cam=side|bow|stern|low (tt-cam.js)
+      const p = await br.newPage(); await p.setViewport({ width: W, height: H });
+      await p.evaluateOnNewDocument(() => { localStorage.setItem('tt-set', JSON.stringify({ theme: 'dark', fs: 1, lang: 'vi', tod: 'day', sound: false })); localStorage.setItem('tt-voyage-seen', '1'); });
+      await p.goto(`${base}/titanic/?cam=${a.orbit}&nointro&q=high`, { waitUntil: 'load' }); await wait(hq ? 14000 : 8000);
+      await p.addStyleTag({ content: '.tt-ui,.tt-load,.tt-narr,.tt-hud,.tt-skip,.tt-toast{visibility:hidden!important}' }); await wait(500);
+      const png = await p.screenshot({ type: 'png' });
+      save(path.join(D, 'cmp', a.zone + '.jpg'), await stitch(p, [rurl, 'data:image/png;base64,' + png.toString('base64')], W, H, ['1912', '3D'])); await p.close(); continue;
+    }
+    const p = await open(br, a.zone, W, H);
     const cam = a.cam.split(',').length >= 6 ? a.cam : a.cam + ',' + (a.fov || 72), png = await aim(p, cam);
     save(path.join(D, 'cmp', a.zone + '.jpg'), await stitch(p, [rurl, 'data:image/png;base64,' + png.toString('base64')], W, H, ['1912', '3D']));
     await p.close();

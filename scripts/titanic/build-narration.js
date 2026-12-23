@@ -1,6 +1,7 @@
 // Sinh landing/titanic/data/narration-vi.json + narration-en.json từ narration-src.js. Mỗi mục: { id, text, file, cert?, soft?, nocap? }.
 const fs = require('fs'), path = require('path'), src = require('./narration-src.js');
-const OUT = path.join(__dirname, '..', '..', 'landing', 'titanic', 'data'), all = [...src.ZONES, ...src.NIGHT, ...src.VOYAGE, ...src.WRECK];
+const OUT = path.join(__dirname, '..', '..', 'landing', 'titanic', 'data'), roles = require('./roles-src.js').ROLES.flatMap((r) => [...r.stops.map((s, i) => ['role-' + r.id + '-' + (i + 1), s.text.vi, s.text.en, { cert: 'estimate' }]), ['role-' + r.id + '-end', r.end.vi, r.end.en, { cert: 'certain' }]]);
+const all = [...src.ZONES, ...src.NIGHT, ...src.VOYAGE, ...src.WRECK, ...roles];
 const ids = new Set(); all.forEach((a) => { if (ids.has(a[0])) throw new Error('trùng id ' + a[0]); ids.add(a[0]); });
 for (const [i, lang] of ['vi', 'en'].entries()) {
   const items = all.map((a) => ({ id: a[0], text: a[1 + i], file: 'audio/' + lang + '/' + a[0] + '.mp3', ...a[3] }));

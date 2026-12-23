@@ -106,19 +106,19 @@
       "en": "Fly around the 3D Solar System, step onto a planet and tour 207 countries and territories on Earth."
     },
     "body": {
-      "vi": "Chạm một thiên thể trong 17 thiên thể để bay tới, đọc số liệu thật và nghe lời kể bằng tiếng Việt hoặc tiếng Anh. Trên Trái Đất có 207 nước và vùng lãnh thổ, 23 nước có ảnh 360° để đặt chân, cùng dạo phố bằng ảnh Mapillary. Bạn còn đi bộ trên địa hình dựng từ dữ liệu NASA, xem 21 hiện tượng thiên nhiên và vũ trụ, đóng dấu vào hộ chiếu vũ trụ và đặt hành tinh lên bàn bằng AR.",
-      "en": "Tap any of 17 bodies to fly there, read real figures and hear the story in Vietnamese or English. Earth has 207 countries and territories, with 360° photos to stand in for 23 countries and street-level walks from Mapillary imagery. You can also walk on terrain built from NASA data, watch 21 natural and cosmic phenomena, collect stamps in a space passport and place a planet on your table in AR."
+      "vi": "Chạm một thiên thể trong 28 thiên thể để bay tới, đọc số liệu thật và nghe lời kể bằng tiếng Việt hoặc tiếng Anh. Trên Trái Đất có 207 nước và vùng lãnh thổ, 154 nước có ảnh 360° để đặt chân, cùng dạo phố bằng ảnh Mapillary. Bạn còn đi bộ trên địa hình dựng từ dữ liệu NASA, xem 21 hiện tượng thiên nhiên và vũ trụ, đóng dấu vào hộ chiếu vũ trụ và đặt hành tinh lên bàn bằng AR.",
+      "en": "Tap any of 28 bodies to fly there, read real figures and hear the story in Vietnamese or English. Earth has 207 countries and territories, with 360° photos to stand in for 154 countries and street-level walks from Mapillary imagery. You can also walk on terrain built from NASA data, watch 21 natural and cosmic phenomena, collect stamps in a space passport and place a planet on your table in AR."
     },
     "facts": {
       "vi": [
-        "17 thiên thể: Mặt Trời, 8 hành tinh, Mặt Trăng và các thiên thể nhỏ",
-        "207 nước và vùng lãnh thổ; 23 nước có ảnh 360° để đặt chân",
+        "28 thiên thể: Mặt Trời, 8 hành tinh, Mặt Trăng và các thiên thể nhỏ",
+        "207 nước và vùng lãnh thổ; 154 nước có ảnh 360° để đặt chân",
         "Đi bộ trên địa hình dựng từ dữ liệu NASA (Sao Hỏa, Mặt Trăng) và trên vịnh Hạ Long 3D (mô phỏng)",
         "21 hiện tượng, lời kể tiếng Việt và tiếng Anh, hộ chiếu vũ trụ, AR; miễn phí"
       ],
       "en": [
-        "17 bodies: the Sun, 8 planets, the Moon and smaller bodies",
-        "207 countries and territories; 23 have 360° photos to stand in",
+        "28 bodies: the Sun, 8 planets, the Moon and smaller bodies",
+        "207 countries and territories; 154 have 360° photos to stand in",
         "Walk on terrain built from NASA data (Mars, the Moon) and in a simulated 3D Ha Long Bay",
         "21 phenomena, narration in Vietnamese and English, a space passport and AR; free to use"
       ]

@@ -79,6 +79,15 @@
 </tbody></table></div>
 <p class="mut">Biển, trời, khói, đèn dựng thủ tục bằng mã. Tàu dùng mô hình ở bảng trên; nếu mô hình không nạp được thì hiện tàu dựng sẵn bằng mã (không dùng tài sản ngoài).</p>
 
+<h2>Con tàu có người, xuồng cứu sinh, bầu trời thật (W4, W6)</h2>
+<div class="tbl"><table><thead><tr><th>Tệp</th><th>Nội dung</th><th>Nguồn / giấy phép</th></tr></thead><tbody>
+<tr><td>js/tt-crowd-*.js</td><td>Bóng người Edwardian không mặt theo giờ trong ngày (phòng ăn đông lúc tối, boong dạo buổi chiều, buồng nồi hơi luôn có thợ); tiếng đám đông tổng hợp bằng Web Audio, im dần khi khuya</td><td>Giờ sinh hoạt theo thực đơn và lời kể hành khách (Encyclopedia Titanica; Beesley 1912), ca trực theo điều tra Anh/Mỹ 1912; số người minh hoạ. Âm thanh tự tổng hợp, không dùng mẫu thu</td></tr>
+<tr><td>js/tt-night-boats-data.js</td><td>20 xuồng: 14 xuồng gỗ (3-16), 2 cutter (1, 2), 4 xuồng gấp Engelhardt (A-D); giờ hạ, số người, thứ tự vớt</td><td>Lời khai điều tra Anh (UK-INQ) và Mỹ (US-INQ), đối chiếu Encyclopedia Titanica (ET). Nguồn lệch 5-15 phút và vài chục người nên ghi dải; thứ tự vớt chỉ chắc ở xuồng 2 (đầu) và xuồng 12 (cuối)</td></tr>
+<tr><td>js/tt-sky-calc.js, tt-sky-real.js</td><td>Sao sáng, hành tinh, Trăng đêm 14-15/4/1912 tại 41°46'B 50°14'T, giờ tàu quy về GMT (+2 giờ 58 phút)</td><td>astronomy-engine (MIT) dùng chung với trang Vũ Trụ; toạ độ sao J2000 gần đúng + tuế sai tuyến tính. Đã đối chiếu với thư viện: sai lệch dưới 0,1 độ</td></tr>
+<tr><td>js/tt-carpathia*.js, tt-night-californian.js</td><td>RMS Carpathia (chi tiết thượng tầng, cảnh đón người bình minh, 4 góc nhìn) và ánh đèn SS Californian</td><td>Ảnh lịch sử docs/titanic-ref/carpathia-*.jpg (Wikimedia Commons, phạm vi công cộng), điều tra Anh/Mỹ (Rostron, Cottam, Stone, Boxhall). Giờ tàu Carpathia lệch vài phút; vị trí Californian còn tranh cãi</td></tr>
+<tr><td>js/tt-ports-detail.js</td><td>Bến cảng Southampton/Cherbourg/Queenstown bớt thô (tàu neo gần bến, đèn khí, tender Nomadic và Traffic)</td><td>Dựng bằng mã theo ảnh lịch sử công cộng (Wikimedia Commons); phông minh hoạ</td></tr>
+</tbody></table></div>
+
 <h2>Dữ liệu</h2>
 <p>Địa điểm, dòng thời gian và số liệu nằm ở <code>data/places.json</code>, <code>data/timeline.json</code>, <code>data/facts.json</code>; mỗi mục có mã nguồn tham chiếu tới bảng trên.</p>
 </main>

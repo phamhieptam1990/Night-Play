@@ -4,7 +4,7 @@
  * goalSpec = chuỗi các mục cách nhau bằng dấu cách: "UF" = mảnh đó đúng chỗ + đúng hướng; "o:DF" = mặt D của mảnh ở vị trí DF
  * có màu D (đúng hướng, chưa cần đúng chỗ); "f:D" = cả mặt D đúng màu D; "moves:R U'" = trạng thái bằng trạng thái bắt đầu + chuỗi nước đó.
  * Thêm cho khoá học (không phụ thuộc hướng khối): "c:DF" = mảnh ở vị trí đó khớp màu các TÂM kề nó (đúng ở mọi hướng khối, kể cả đã x2);
- * "solved" = cả khối xong (isSolved); "eo" = cả 12 cạnh đã định hướng theo trục F/B (kiểu ZZ, học từ bước đi chỉ U D R L F2 B2). */
+ * "y:UF" = ô mặt U của mảnh đúng màu tâm U; "a:U" = cả mặt U cùng màu tâm U (cho hướng trắng dưới, vàng trên); "k:F=L" = tâm mặt F có màu mặt L gốc (hướng cầm khối); "solved" = cả khối xong (isSolved); "eo" = cả 12 cạnh đã định hướng theo trục F/B (kiểu ZZ, học từ bước đi chỉ U D R L F2 B2). */
 (function (root, factory) {
   var api = factory(typeof module === 'object' && module.exports ? require('./rb-state.js') : root.RB.state);
   if (typeof module === 'object' && module.exports) module.exports = api;
@@ -42,6 +42,18 @@
     var checks = tokens(spec).map(function (t) {
       if (t === 'solved') return function (st) { return S.isSolved(st); };
       if (t === 'eo') return function (st) { var g = eoSet(); return edgeKeys(st).every(function (k) { return g[k]; }); };
+      if (t.indexOf('k:') === 0) {   // "k:F=L" = tâm ở mặt F mang màu của mặt L ban đầu (hướng cả khối, dùng cho bài cầm khối)
+        var kf = S.FACELETS.filter(function (f) { return f.face === t.charAt(2) && Math.abs(f.pos[0]) + Math.abs(f.pos[1]) + Math.abs(f.pos[2]) === 1; })[0];
+        return function (st) { return st.charAt(kf.index) === t.charAt(4); };
+      }
+      if (t.indexOf('y:') === 0) {   // "y:UF" = mặt U của mảnh ở vị trí đó có màu tâm U (đúng hướng ở lớp trên, chưa cần đúng chỗ)
+        var yf = S.FACELETS.filter(function (f) { return same(f.pos, pos(t.slice(2))) && f.face === 'U'; })[0];
+        return function (st) { return st.charAt(yf.index) === centreOf('U', st); };
+      }
+      if (t.indexOf('a:') === 0) {   // "a:U" = cả 9 ô mặt U cùng màu tâm U
+        var af = S.FACELETS.filter(function (f) { return f.face === t.charAt(2); });
+        return function (st) { var c = centreOf(t.charAt(2), st); return af.every(function (f) { return st.charAt(f.index) === c; }); };
+      }
       if (t.indexOf('c:') === 0) {
         var fl2 = at(t.slice(2));
         return function (st) { return fl2.every(function (f) { return st.charAt(f.index) === centreOf(f.face, st); }); };

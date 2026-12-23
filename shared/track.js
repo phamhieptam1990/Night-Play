@@ -41,5 +41,5 @@ window.Track = (() => {
   }
   const rg = refGroup(); if (rg) send({ e: "ref", g: rg });
   addEventListener("pagehide", stop);
-  return { view: site => send({ e: "view", s: site }), play, stop };
+  return { view: (site, page) => send(page ? { e: "view", s: site, g: page } : { e: "view", s: site }), play, stop };
 })();

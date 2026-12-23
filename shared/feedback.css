@@ -56,3 +56,4 @@
 .np-fb-box.inline .np-fb-x{display:none}
 .np-fb-box.inline .np-fb-log{min-height:170px}
 @media(max-width:700px){.np-fb-head{padding-top:26px}}
+html.np-ov-open .np-fb-btn{display:none}

@@ -10,7 +10,7 @@ export function createSheet(parent) {
   const listeners = []; let detent = 'peek', drag = null;
   const px = (v) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(v)) || 0;
   const avail = () => { const bottom = el.getBoundingClientRect().bottom; return Math.max(160, bottom - (px('--safe-t') + 76)); };
-  const peekH = () => { el.style.height = ''; return peek.offsetHeight; };   // peek đã chừa 22px trên cùng cho tay nắm (nút nổi tuyệt đối)
+  const peekH = () => { el.style.height = ''; return peek.offsetHeight; };   // peek đã chừa 28px trên cùng cho tay nắm (nút nổi tuyệt đối)
   const heights = () => ({ peek: peekH(), mid: Math.min(avail(), Math.max(peekH() + 120, Math.round(avail() * 0.55))), full: avail() });
   const refit = () => requestAnimationFrame(() => { const sc = window.RB && window.RB.scene; if (sc && sc.resize) sc.resize(); });   // vùng dùng được đổi -> dựng lại khung nhìn
   function publish() { const v = peekH() + 'px', root = document.documentElement.style; if (root.getPropertyValue('--sheet-h') !== v) { root.setProperty('--sheet-h', v); refit(); } }

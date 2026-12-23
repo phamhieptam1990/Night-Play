@@ -11,10 +11,13 @@ import { nicon } from './tt-night-hud.js';
 import { carpBlock } from './tt-carpathia-i18n.js';
 import { buildWhy } from './tt-night-why.js';
 import { ZONE } from './tt-night-shots.js';
+import { roleNightBlock } from './tt-role-ui.js';
+import { boatMapBlock } from './tt-night-boatmap.js';
+import { skyNote } from './tt-sky-i18n.js';
 import * as C from './tt-night-clock.js';
 import * as A from './tt-night-app.js';
 
-const EXTRA = { 't-15-0035': 'n_carp', 't-15-0217': 'n_lights', 't-15-0220': 'n_sea' }, ACK = 'tt-night-ack';
+const BOATMAP = new Set(['t-15-0045', 't-15-0130', 't-15-0205', 't-15-0217', 't-15-0220', 't-15-0400']), EXTRA = { 't-15-0035': 'n_carp', 't-15-0217': 'n_lights', 't-15-0220': 'n_sea' }, ACK = 'tt-night-ack';
 let view = 'main', cur = null, src = null, flood = null, acked = false, altName = '';
 try { acked = localStorage.getItem(ACK) === '1'; } catch { /* riêng tư */ }
 const loadSrc = () => (src ||= fetch('data/sources.json').then((r) => r.json()).then((d) => Object.fromEntries(d.sources.map((s) => [s.code, s]))).catch(() => ({})));
@@ -31,6 +34,9 @@ function card() {
     h('div', { class: 'tt-nbtns' }, h('button', { class: 'tt-go', type: 'button', onclick: () => { altName = A.altView(); if (altName) cur?.alt.replaceChildren(nt(altName)); } }, nt('other')),
       zone ? h('button', { class: 'tt-go tt-go2', type: 'button', onclick: () => A.enterZone(zone) }, nt('inside')) : null), h('p', { class: 'tt-nalt', 'aria-live': 'polite' }, altName ? nt(altName) : '')].filter((x) => x != null && x !== false));
   const cb = carpBlock(e.id, lang); if (cb) box.querySelector('.tt-nbtns')?.before(cb);
+  if (e.id === 't-14-2340' || e.id === 't-15-0220') { const sp = h('p', { class: 'tt-nnote tt-nsky' }); box.querySelector('.tt-nbtns')?.before(sp); skyNote(e.t, lang).then((x) => { if (x) sp.textContent = x; }).catch(() => 0); }   // bầu trời thật theo giờ
+  if (BOATMAP.has(e.id)) box.querySelector('.tt-nbtns')?.before(boatMapBlock());   // 00:45 trở đi: bản đồ + giờ hạ 20 xuồng
+  if (e.id === 't-14-2340') box.append(roleNightBlock());   // 23:40: "Qua mắt một hành khách" theo lộ trình vai (tt-role-ui.js)
   cur.alt = box.querySelector('.tt-nalt'); return box;
 }
 function speeds() {

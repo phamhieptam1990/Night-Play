@@ -1,4 +1,4 @@
-/* rb-lessons.js - tab "Học": danh sách 8 bài kiểu inset grouped có vòng tiến độ, mở dần theo tiến độ lưu máy (localStorage 'rb-lessons-v1').
+/* rb-lessons.js - tab "Học": danh sách 12 bài (0, nhập môn 8-11, 1-7; id cố định để tiến độ cũ không hỏng, số bài hiển thị = vị trí) kiểu inset grouped có vòng tiến độ, mở dần theo tiến độ lưu máy (localStorage 'rb-lessons-v1').
  * Dữ liệu bài: js/data/lessons.json (sinh bằng scripts/rubik/build-lessons.js). Vào bài = khối full + sheet nhỏ (rb-sheet.js); luồng xem/tới bạn ở rb-lesson-run.js.
  * API: RB.lessons = { list(), progress(), open(i), exit(), reset() }. Tiến độ: 0 chưa, 1 đã xem, 2 đã xong (huy hiệu). */
 import { createMascot, setMood } from './rb-mascot.js';
@@ -20,6 +20,10 @@ async function boot() {
   let data;
   try { data = (await (await fetch(new URL('data/lessons.json', import.meta.url))).json()).lessons; } catch (e) { console.warn('Không tải được bài học', e); return; }
   const RB = window.RB; let prog = read(), run = null;
+  data.forEach((l, i) => { l.n = i; });   // số bài hiển thị = vị trí trong danh sách (id chỉ để lưu tiến độ)
+  if (!prog.m) {   // migration 2026-12-23: bài nhập môn mới (id 8-11) chèn trước Chữ thập trắng; ai đã làm tới bài 1 thì coi như đã qua
+    if (prog[1]) [8, 9, 10, 11].forEach((id) => { prog[id] = 2; }); prog.m = 1; write(prog);
+  }
   const canRun = !!(RB.anim && RB.scene && RB.player && RB.tape && RB.lessonGoal);
   if (canRun) {
     const sheet = createSheet(document.body), hl = createHL(RB.scene, RB.anim);
@@ -56,8 +60,9 @@ async function boot() {
   seg.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setView(b.dataset.v); });
   addEventListener('rb:algs-count', () => { if (view === 'algs') render(); });
   addEventListener('rb:course', () => { if (view === 'course' && !(run && run.isActive()) && !(cRun && cRun.isActive())) render(); });
-  const unlocked = (i) => i === 0 || prog[i - 1] === 2;
-  const doneN = () => data.filter((l) => prog[l.id] === 2).length;
+  const gate = (i) => { for (let k = i - 1; k >= 0; k--) if (!data[k].opt) return data[k]; return null; };   // bài tuỳ chọn không chặn bài sau
+  const unlocked = (i) => { const g = gate(i); return !g || prog[g.id] === 2; };
+  const core = data.filter((l) => !l.opt), doneN = () => core.filter((l) => prog[l.id] === 2).length;
 
   const ring = (i, st, ok) => ringSvg(data[i].icon, st === 2 ? 1 : st === 1 ? 0.5 : 0, ok, st === 2);
   function renderAlgsHead() {
@@ -80,30 +85,30 @@ async function boot() {
     if (view === 'bld') { h2.textContent = tr('Bịt mắt', 'Blindfold'); sub.textContent = tr('Nhớ khối, giải khi không nhìn', 'Memorise the cube, solve without looking'); setMood(mascot,
       'idle'); return; }
     h2.textContent = tr('Khoá học Rubik', 'Rubik course');
-    const ctx = { basic: { done: doneN(), total: data.length }, onLevel: (id) => { lvl = id; wrap.scrollTop = 0; render(); }, onBack: () => { lvl = null; render(); }, refresh: render,
+    const ctx = { basic: { done: doneN(), total: core.length }, onLevel: (id) => { lvl = id; wrap.scrollTop = 0; render(); }, onBack: () => { lvl = null; render(); }, refresh: render,
       sub: (t) => { sub.textContent = t; } };
     if (!lvl) { sub.textContent = tr('4 cấp: từ số 0 đến cao thủ', '4 levels: from zero to expert'); setMood(mascot, 'idle'); course.hub(card, group, ctx); return; }
     if (lvl !== 'basic') { const lv = course.levels().find((l) => l.id === lvl); h2.textContent = lv ? pick(lv.name) : h2.textContent; setMood(mascot, 'idle'); course.level(card, group,
       lvl, ctx); return; }
     h2.textContent = tr('Cơ bản', 'Basics'); group.className = 'rb-ls-group'; group.setAttribute('role', 'list');
-    const n = doneN(); sub.textContent = n === data.length ? tr('Bạn đã học xong cả khoá!', 'You finished the whole course!') : tr('Từ số 0 đến tự giải được khối',
+    const n = doneN(); sub.textContent = n === core.length ? tr('Bạn đã học xong cả khoá!', 'You finished the whole course!') : tr('Từ số 0 đến tự giải được khối',
       'From zero to solving the cube');
-    setMood(mascot, n === data.length ? 'happy' : 'idle');
+    setMood(mascot, n === core.length ? 'happy' : 'idle');
     group.innerHTML = '';
-    const ci = data.findIndex((l, i) => unlocked(i) && prog[l.id] !== 2);
+    const ci = data.findIndex((l, i) => unlocked(i) && prog[l.id] !== 2 && !l.opt);
     card.hidden = false;
-    card.innerHTML = '<button type="button" class="rb-lv-back">‹ ' + tr('Khoá học', 'Course') + '</button><div class="rb-al-dt"><b>' + tr(n + '/' + data.length + ' bài đã xong', n + '/'
-      + data.length + ' lessons done') + '</b><span class="rb-al-prog"><i style="width:'
-      + Math.round(100 * n / data.length) + '%"></i></span></div>' + (ci >= 0 ? '<button type="button" class="rb-al-go">' + (n ? tr('Tiếp tục', 'Continue') : tr('Bắt đầu', 'Start'))
+    card.innerHTML = '<button type="button" class="rb-lv-back">‹ ' + tr('Khoá học', 'Course') + '</button><div class="rb-al-dt"><b>' + tr(n + '/' + core.length + ' bài đã xong', n + '/'
+      + core.length + ' lessons done') + '</b><span class="rb-al-prog"><i style="width:'
+      + Math.round(100 * n / core.length) + '%"></i></span></div>' + (ci >= 0 ? '<button type="button" class="rb-al-go">' + (n ? tr('Tiếp tục', 'Continue') : tr('Bắt đầu', 'Start'))
         + '</button>' : '');
     card.querySelector('.rb-lv-back').addEventListener('click', ctx.onBack);
     const go = card.querySelector('.rb-al-go'); if (go) go.addEventListener('click', () => open(ci));
     data.forEach((l, i) => {
       const ok = unlocked(i), st = prog[l.id] || 0, b = document.createElement('button');
-      b.type = 'button'; b.className = 'rb-ls-row' + (ok ? '' : ' locked') + (ok && st < 2 && !data.slice(0, i).some((x) => prog[x.id] !== 2) ? ' cur' : '');
+      b.type = 'button'; b.className = 'rb-ls-row' + (ok ? '' : ' locked') + (ok && st < 2 && !data.slice(0, i).some((x) => !x.opt && prog[x.id] !== 2) ? ' cur' : '');
       b.setAttribute('role', 'listitem'); if (!ok) b.setAttribute('aria-disabled', 'true');
-      b.setAttribute('aria-label', tr('Bài ', 'Lesson ') + l.id + ': ' + pick(l.name) + (st === 2 ? tr(', đã xong', ', done') : !ok ? tr(', chưa mở', ', locked') : ''));
-      b.innerHTML = ring(i, st, ok) + '<span class="rb-ls-tx"><b>' + pick(l.name) + '</b><small>' + pick(l.short)
+      b.setAttribute('aria-label', tr('Bài ', 'Lesson ') + l.n + ': ' + pick(l.name) + (st === 2 ? tr(', đã xong', ', done') : !ok ? tr(', chưa mở', ', locked') : ''));
+      b.innerHTML = ring(i, st, ok) + '<span class="rb-ls-tx"><b>' + pick(l.name) + (l.opt ? '<span class="rb-opt">' + tr('(tuỳ chọn)', '(optional)') + '</span>' : '') + '</b><small>' + pick(l.short)
         + '</small></span>' + chevSvg;
       b.addEventListener('click', () => {
         if (!ok) { sub.textContent = tr('Hoàn thành bài trước để mở bài này.', 'Finish the previous lesson to unlock this one.'); mascot.classList.remove('jump'); void mascot.offsetWidth;
@@ -118,15 +123,17 @@ async function boot() {
     if ((prog[id] || 0) < v) { prog[id] = v; write(prog); }
     render();
   }
-  function open(i) {
-    if (!run || !data[i] || !unlocked(i)) { if (!run) sub.textContent = tr('Cần trình duyệt hỗ trợ WebGL để học trên khối 3D.', 'WebGL is needed to learn on the 3D cube.'); return; }
+  function open(i, force) {
+    if (!run || !data[i] || (!force && !unlocked(i))) { if (!run) sub.textContent = tr('Cần trình duyệt hỗ trợ WebGL để học trên khối 3D.', 'WebGL is needed to learn on the 3D cube.'); return; }
     if (RB.resume) RB.resume.set({ lesson: data[i].id });
-    run.start(data[i], { onProgress, onNext: (n) => { run.exit().then(() => open(n)); }, onExit: render });
+    run.start(data[i], { onProgress, onNext: () => { run.exit().then(() => open(i + 1)); }, onExit: render });
   }
   document.querySelectorAll('.rb-tab').forEach((t) => t.addEventListener('click', () => { if (run && run.isActive()) run.exit(); if (cRun && cRun.isActive()) cRun.exit(); }));
   addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (run && run.isActive()) run.exit(); else if (cRun && cRun.isActive()) cRun.exit(); } });
   root.dataset.view = 'hub'; wrap.hidden = pane.hidden = bpane.hidden = true; render(); addEventListener('rb:lang', render);   // đổi ngôn ngữ: vẽ lại danh sách bài (bài đang mở đổi ở lần mở sau)
+  const deep = new URLSearchParams(location.search).get('lesson');   // ?lesson=<id>: mở thẳng bài (vd ?lesson=9 = Ký hiệu 6 mặt)
   window.RB.lessons = { course, list: () => data, progress: () => Object.assign({}, prog), open, exit: () => run && run.exit(), reset() { prog = {}; write(prog); render(); },
-    view: setView };
+    view: setView, openId(id) { const i = data.findIndex((l) => String(l.id) === String(id)); if (i < 0) return; if (RB.ui) RB.ui.select('hoc'); lvl = 'basic'; setView('course'); open(i, true); } };
+  if (deep !== null) setTimeout(() => window.RB.lessons.openId(deep), 600);
 }
 boot();

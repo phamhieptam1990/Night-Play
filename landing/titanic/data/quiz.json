@@ -1,0 +1,869 @@
+{
+ "_note": "Câu đố 5 câu. Không có điểm thua. roles[id] (nếu có) ưu tiên hơn default khi tour theo vai phát tt:role-done {id}.",
+ "default": [
+  {
+   "q": {
+    "vi": "Thân tàu Titanic chia làm bao nhiêu khoang kín nước?",
+    "en": "How many watertight compartments was the hull divided into?"
+   },
+   "a": [
+    {
+     "vi": "8",
+     "en": "8"
+    },
+    {
+     "vi": "16",
+     "en": "16"
+    },
+    {
+     "vi": "24",
+     "en": "24"
+    }
+   ],
+   "ok": 1,
+   "why": {
+    "vi": "16 khoang, ngăn bằng 15 vách. Tàu thiết kế nổi được khi ngập 4 khoang đầu, nhưng lần này 5 khoang bị thủng.",
+    "en": "Sixteen compartments divided by 15 bulkheads. She was designed to float with the first four flooded, but this time five were breached."
+   },
+   "sources": [
+    "UK-INQ"
+   ]
+  },
+  {
+   "q": {
+    "vi": "Khoảng mấy giờ tàu va vào tảng băng?",
+    "en": "About what time did the ship strike the iceberg?"
+   },
+   "a": [
+    {
+     "vi": "21:30",
+     "en": "21:30"
+    },
+    {
+     "vi": "23:40",
+     "en": "23:40"
+    },
+    {
+     "vi": "01:15",
+     "en": "01:15"
+    }
+   ],
+   "ok": 1,
+   "why": {
+    "vi": "Khoảng 23:40 ngày 14/4/1912 (giờ tàu).",
+    "en": "About 23:40 on 14 April 1912 (ship time)."
+   },
+   "sources": [
+    "US-INQ",
+    "UK-INQ"
+   ]
+  },
+  {
+   "q": {
+    "vi": "Tàu chìm lúc mấy giờ?",
+    "en": "When did she go under?"
+   },
+   "a": [
+    {
+     "vi": "Khoảng 02:20 ngày 15/4",
+     "en": "About 02:20 on 15 April"
+    },
+    {
+     "vi": "Khoảng 00:20",
+     "en": "About 00:20"
+    },
+    {
+     "vi": "Khoảng 05:00",
+     "en": "About 05:00"
+    }
+   ],
+   "ok": 0,
+   "why": {
+    "vi": "Khoảng 02:20, tức khoảng 2 giờ 40 phút sau va chạm.",
+    "en": "About 02:20, roughly 2 hours 40 minutes after the collision."
+   },
+   "sources": [
+    "US-INQ",
+    "UK-INQ"
+   ]
+  },
+  {
+   "q": {
+    "vi": "Titanic có 20 xuồng cứu sinh với sức chứa khoảng…",
+    "en": "Titanic carried 20 lifeboats with room for about…"
+   },
+   "a": [
+    {
+     "vi": "500 người",
+     "en": "500 people"
+    },
+    {
+     "vi": "1.178 người",
+     "en": "1,178 people"
+    },
+    {
+     "vi": "2.500 người",
+     "en": "2,500 people"
+    }
+   ],
+   "ok": 1,
+   "why": {
+    "vi": "Khoảng 1.178 chỗ, chưa tới nửa số người trên tàu (khoảng 2.224).",
+    "en": "About 1,178 places, under half of those aboard (about 2,224)."
+   },
+   "sources": [
+    "UK-INQ"
+   ]
+  },
+  {
+   "q": {
+    "vi": "Tàu nào cứu những người trên xuồng?",
+    "en": "Which ship rescued the people in the lifeboats?"
+   },
+   "a": [
+    {
+     "vi": "RMS Olympic",
+     "en": "RMS Olympic"
+    },
+    {
+     "vi": "SS Californian",
+     "en": "SS Californian"
+    },
+    {
+     "vi": "RMS Carpathia",
+     "en": "RMS Carpathia"
+    }
+   ],
+   "ok": 2,
+   "why": {
+    "vi": "Carpathia, dưới quyền thuyền trưởng Rostron, tới khoảng 04:00 và đón khoảng 705 người.",
+    "en": "Carpathia, under Captain Rostron, arrived about 04:00 and took about 705 people aboard."
+   },
+   "sources": [
+    "US-INQ"
+   ]
+  }
+ ],
+ "roles": {
+  "hang-nhat": [
+   {
+    "q": {
+     "vi": "Titanic rời Southampton lúc mấy giờ ngày 10/4/1912?",
+     "en": "At what time did Titanic leave Southampton on 10 April 1912?"
+    },
+    "a": [
+     {
+      "vi": "09:00",
+      "en": "09:00"
+     },
+     {
+      "vi": "12:00",
+      "en": "12:00"
+     },
+     {
+      "vi": "18:00",
+      "en": "18:00"
+     }
+    ],
+    "ok": 1,
+    "why": {
+     "vi": "Tàu rời Southampton lúc 12:00 rồi ghé Cherbourg và Queenstown.",
+     "en": "She left Southampton at noon, then called at Cherbourg and Queenstown."
+    },
+    "sources": [
+     "ET"
+    ]
+   },
+   {
+    "q": {
+     "vi": "Điều gì xảy ra với tám nhạc công của ban nhạc tàu trong đêm 14/4?",
+     "en": "What happened to the ship's eight musicians on the night of 14 April?"
+    },
+    "a": [
+     {
+      "vi": "Cả tám đều sống sót",
+      "en": "All eight survived"
+     },
+     {
+      "vi": "Bốn người sống sót",
+      "en": "Four survived"
+     },
+     {
+      "vi": "Cả tám đều mất",
+      "en": "All eight were lost"
+     }
+    ],
+    "ok": 2,
+    "why": {
+     "vi": "Ban nhạc tám người thường chơi ở sảnh tiếp khách; cả tám nhạc công đều mất trong đêm 14/4.",
+     "en": "The eight-man band often played in the reception room; all eight musicians were lost that night."
+    },
+    "sources": [
+     "ET"
+    ]
+   },
+   {
+    "q": {
+     "vi": "Titanic có bao nhiêu xuồng cứu sinh?",
+     "en": "How many lifeboats did Titanic carry?"
+    },
+    "a": [
+     {
+      "vi": "16",
+      "en": "16"
+     },
+     {
+      "vi": "20",
+      "en": "20"
+     },
+     {
+      "vi": "32",
+      "en": "32"
+     }
+    ],
+    "ok": 1,
+    "why": {
+     "vi": "Tàu có 20 xuồng, sức chứa khoảng 1.178 người, trong khi có khoảng 2.224 người trên tàu.",
+     "en": "She carried 20 boats with room for about 1,178 people, with about 2,224 aboard."
+    },
+    "sources": [
+     "BOT"
+    ]
+   },
+   {
+    "q": {
+     "vi": "Xuồng số 1 hạ xuống với bao nhiêu người (sức chứa 40)?",
+     "en": "How many people were in Lifeboat 1 when lowered (capacity 40)?"
+    },
+    "a": [
+     {
+      "vi": "12",
+      "en": "12"
+     },
+     {
+      "vi": "28",
+      "en": "28"
+     },
+     {
+      "vi": "40",
+      "en": "40"
+     }
+    ],
+    "ok": 0,
+    "why": {
+     "vi": "Xuồng số 1 hạ xuống chỉ với 12 người trong sức chứa 40.",
+     "en": "Lifeboat 1 was lowered with only 12 people against a capacity of 40."
+    },
+    "sources": [
+     "BOT",
+     "ET"
+    ]
+   },
+   {
+    "q": {
+     "vi": "Phụ nữ hạng nhất sống sót khoảng bao nhiêu phần trăm?",
+     "en": "Roughly what share of first-class women survived?"
+    },
+    "a": [
+     {
+      "vi": "62%",
+      "en": "62%"
+     },
+     {
+      "vi": "97%",
+      "en": "97%"
+     },
+     {
+      "vi": "33%",
+      "en": "33%"
+     }
+    ],
+    "ok": 1,
+    "why": {
+     "vi": "Phụ nữ hạng nhất 97%, đàn ông hạng nhất 33%; cả hạng nhất 201 trong 324 người (khoảng 62%).",
+     "en": "First-class women 97%, men 33%; the whole class 201 of 324 (about 62%)."
+    },
+    "sources": [
+     "ETS",
+     "BOT"
+    ]
+   }
+  ],
+  "hang-nhi": [
+   {
+    "q": {
+     "vi": "Hạng nhì có khoảng bao nhiêu hành khách?",
+     "en": "About how many second-class passengers were there?"
+    },
+    "a": [
+     {
+      "vi": "150",
+      "en": "150"
+     },
+     {
+      "vi": "284",
+      "en": "284"
+     },
+     {
+      "vi": "700",
+      "en": "700"
+     }
+    ],
+    "ok": 1,
+    "why": {
+     "vi": "Hạng nhì có khoảng 284 hành khách; vé khoảng 12 đến 13 bảng.",
+     "en": "Second class had about 284 passengers; fares were about 12 to 13 pounds."
+    },
+    "sources": [
+     "ET"
+    ]
+   },
+   {
+    "q": {
+     "vi": "Buồng hạng nhì chủ yếu nằm ở các boong nào?",
+     "en": "On which decks were second-class cabins mainly located?"
+    },
+    "a": [
+     {
+      "vi": "A đến B",
+      "en": "A to B"
+     },
+     {
+      "vi": "D đến F",
+      "en": "D to F"
+     },
+     {
+      "vi": "G đến H",
+      "en": "G to H"
+     }
+    ],
+    "ok": 1,
+    "why": {
+     "vi": "Hạng nhì chủ yếu ở các boong D đến F, buồng hai đến bốn giường.",
+     "en": "Second class was mainly on decks D to F, in two- to four-berth cabins."
+    },
+    "sources": [
+     "ET"
+    ]
+   },
+   {
+    "q": {
+     "vi": "Lawrence Beesley kể hành khách hạng nhì làm gì tối 14/4?",
+     "en": "What did Lawrence Beesley say second class did on the evening of 14 April?"
+    },
+    "a": [
+     {
+      "vi": "Khiêu vũ",
+      "en": "Dancing"
+     },
+     {
+      "vi": "Hát thánh ca",
+      "en": "A hymn sing"
+     },
+     {
+      "vi": "Chiếu phim",
+      "en": "A film show"
+     }
+    ],
+    "ok": 1,
+    "why": {
+     "vi": "Beesley, giáo viên hạng nhì sống sót, kể về buổi hát thánh ca tối 14/4 trong cuốn sách xuất bản năm 1912.",
+     "en": "Beesley, a surviving second-class teacher, described the hymn sing in his book of 1912."
+    },
+    "sources": [
+     "ET"
+    ]
+   },
+   {
+    "q": {
+     "vi": "Nguyên tắc nào được áp dụng nghiêm ở mạn trái khi hạ xuồng?",
+     "en": "Which rule was strictly applied on the port side when launching boats?"
+    },
+    "a": [
+     {
+      "vi": "Hạng nhất trước",
+      "en": "First class first"
+     },
+     {
+      "vi": "Phụ nữ và trẻ em trước",
+      "en": "Women and children first"
+     },
+     {
+      "vi": "Ai đến trước lên trước",
+      "en": "First come, first served"
+     }
+    ],
+    "ok": 1,
+    "why": {
+     "vi": "Mạn trái áp dụng nghiêm \"phụ nữ và trẻ em trước\"; mạn phải cho một số nam giới lên khi không còn ai chờ.",
+     "en": "The port side applied \"women and children first\" strictly; the starboard side let some men in when no one was waiting."
+    },
+    "sources": [
+     "BOT"
+    ]
+   },
+   {
+    "q": {
+     "vi": "Đàn ông hạng nhì sống sót khoảng bao nhiêu phần trăm?",
+     "en": "Roughly what share of second-class men survived?"
+    },
+    "a": [
+     {
+      "vi": "8%",
+      "en": "8%"
+     },
+     {
+      "vi": "33%",
+      "en": "33%"
+     },
+     {
+      "vi": "42%",
+      "en": "42%"
+     }
+    ],
+    "ok": 0,
+    "why": {
+     "vi": "Đàn ông hạng nhì 8%, phụ nữ hạng nhì 87%; cả hạng nhì 118 trong 284 người (khoảng 42%).",
+     "en": "Second-class men 8%, women 87%; the whole class 118 of 284 (about 42%)."
+    },
+    "sources": [
+     "ETS"
+    ]
+   }
+  ],
+  "hang-ba": [
+   {
+    "q": {
+     "vi": "Titanic ghé Queenstown (nay là Cobh) ngày nào?",
+     "en": "On what date did Titanic call at Queenstown (now Cobh)?"
+    },
+    "a": [
+     {
+      "vi": "10/4",
+      "en": "10/4"
+     },
+     {
+      "vi": "11/4",
+      "en": "11/4"
+     },
+     {
+      "vi": "14/4",
+      "en": "14/4"
+     }
+    ],
+    "ok": 1,
+    "why": {
+     "vi": "Tàu ghé Queenstown ngày 11/4; hơn một trăm hành khách hạng ba lên tàu ở đây.",
+     "en": "She called at Queenstown on 11 April; over a hundred third-class passengers boarded there."
+    },
+    "sources": [
+     "ET"
+    ]
+   },
+   {
+    "q": {
+     "vi": "Vé hạng ba khoảng bao nhiêu bảng?",
+     "en": "About how much was a third-class fare?"
+    },
+    "a": [
+     {
+      "vi": "7 đến 8 bảng",
+      "en": "7 to 8 pounds"
+     },
+     {
+      "vi": "12 đến 13 bảng",
+      "en": "12 to 13 pounds"
+     },
+     {
+      "vi": "30 đến 870 bảng",
+      "en": "30 to 870 pounds"
+     }
+    ],
+    "ok": 0,
+    "why": {
+     "vi": "Vé hạng ba khoảng 7 đến 8 bảng; buồng chứa hai đến mười giường ở boong E đến G.",
+     "en": "Third-class fares were about 7 to 8 pounds; cabins held two to ten berths on decks E to G."
+    },
+    "sources": [
+     "ET"
+    ]
+   },
+   {
+    "q": {
+     "vi": "Phòng ăn hạng ba có chỗ cho khoảng bao nhiêu người?",
+     "en": "About how many people could the third-class dining room seat?"
+    },
+    "a": [
+     {
+      "vi": "100",
+      "en": "100"
+     },
+     {
+      "vi": "Gần 500",
+      "en": "Nearly 500"
+     },
+     {
+      "vi": "1.000",
+      "en": "1.000"
+     }
+    ],
+    "ok": 1,
+    "why": {
+     "vi": "Phòng ăn hạng ba có chỗ cho gần 500 người, phục vụ theo nhiều lượt.",
+     "en": "It seated nearly 500, served in several sittings."
+    },
+    "sources": [
+     "ET"
+    ]
+   },
+   {
+    "q": {
+     "vi": "Daniel Buckley, hành khách hạng ba, khai điều gì trước điều tra Mỹ?",
+     "en": "What did third-class passenger Daniel Buckley tell the US inquiry?"
+    },
+    "a": [
+     {
+      "vi": "Thấy tảng băng từ boong",
+      "en": "He saw the iceberg from the deck"
+     },
+     {
+      "vi": "Nước đã vào buồng ở mũi tàu",
+      "en": "Water had come into the forward cabins"
+     },
+     {
+      "vi": "Cửa lên boong bị khoá",
+      "en": "The doors to the deck were locked"
+     }
+    ],
+    "ok": 1,
+    "why": {
+     "vi": "Buckley khai rằng nước đã vào buồng ở mũi tàu. Điều tra Anh không kết luận có lệnh cố ý cản hạng ba, nhưng đường lên boong dài và khó tìm.",
+     "en": "Buckley said water had entered the cabins at the bow. The British inquiry found no deliberate order to hold third class back, but the way to the deck was long and hard to find."
+    },
+    "sources": [
+     "USI",
+     "BOT"
+    ]
+   },
+   {
+    "q": {
+     "vi": "Hạng ba sống sót khoảng bao nhiêu phần trăm?",
+     "en": "Roughly what share of third class survived?"
+    },
+    "a": [
+     {
+      "vi": "25 đến 26%",
+      "en": "25 to 26%"
+     },
+     {
+      "vi": "42%",
+      "en": "42%"
+     },
+     {
+      "vi": "62%",
+      "en": "62%"
+     }
+    ],
+    "ok": 0,
+    "why": {
+     "vi": "Hạng ba: khoảng 178 đến 181 trong 706 đến 709 người (25 đến 26% tuỳ nguồn).",
+     "en": "Third class: about 178 to 181 of 706 to 709 people (25 to 26% depending on the source)."
+    },
+    "sources": [
+     "ETS",
+     "BOT"
+    ]
+   }
+  ],
+  "tho-dot-than": [
+   {
+    "q": {
+     "vi": "Tàu có bao nhiêu nồi hơi?",
+     "en": "How many boilers did the ship have?"
+    },
+    "a": [
+     {
+      "vi": "9",
+      "en": "9"
+     },
+     {
+      "vi": "29",
+      "en": "29"
+     },
+     {
+      "vi": "59",
+      "en": "59"
+     }
+    ],
+    "ok": 1,
+    "why": {
+     "vi": "Tàu có 29 nồi hơi với 159 lò đốt, chia trong sáu buồng nồi hơi.",
+     "en": "She had 29 boilers with 159 furnaces in six boiler rooms."
+    },
+    "sources": [
+     "ET"
+    ]
+   },
+   {
+    "q": {
+     "vi": "Bộ phận máy của tàu có khoảng bao nhiêu người?",
+     "en": "About how many people worked in the engine department?"
+    },
+    "a": [
+     {
+      "vi": "72",
+      "en": "72"
+     },
+     {
+      "vi": "325",
+      "en": "325"
+     },
+     {
+      "vi": "890",
+      "en": "890"
+     }
+    ],
+    "ok": 1,
+    "why": {
+     "vi": "Bộ phận máy có khoảng 325 người, theo bảng thuỷ thủ đoàn của điều tra Anh.",
+     "en": "The engine department had about 325 people according to the British inquiry crew list."
+    },
+    "sources": [
+     "BOTA"
+    ]
+   },
+   {
+    "q": {
+     "vi": "Các máy piston và tuabin cho công suất khoảng bao nhiêu mã lực?",
+     "en": "Roughly how much power did the reciprocating engines and turbine give?"
+    },
+    "a": [
+     {
+      "vi": "4.600",
+      "en": "4.600"
+     },
+     {
+      "vi": "46.000",
+      "en": "46.000"
+     },
+     {
+      "vi": "460.000",
+      "en": "460.000"
+     }
+    ],
+    "ok": 1,
+    "why": {
+     "vi": "Công suất khoảng 46.000 mã lực.",
+     "en": "About 46,000 horsepower."
+    },
+    "sources": [
+     "ET"
+    ]
+   },
+   {
+    "q": {
+     "vi": "Điện sáng trên tàu tắt vào khoảng mấy giờ?",
+     "en": "About when did the ship's lights fail?"
+    },
+    "a": [
+     {
+      "vi": "00:15",
+      "en": "00:15"
+     },
+     {
+      "vi": "02:05",
+      "en": "02:05"
+     },
+     {
+      "vi": "02:17",
+      "en": "02:17"
+     }
+    ],
+    "ok": 2,
+    "why": {
+     "vi": "Điện sáng đến khoảng 02:17; không kỹ sư nào của tàu sống sót.",
+     "en": "Power lasted until about 02:17; none of the ship's engineers survived."
+    },
+    "sources": [
+     "ET",
+     "BOT"
+    ]
+   },
+   {
+    "q": {
+     "vi": "Bộ phận máy có bao nhiêu người trong 325 người được cứu?",
+     "en": "How many of the 325 engine department people were saved?"
+    },
+    "a": [
+     {
+      "vi": "72",
+      "en": "72"
+     },
+     {
+      "vi": "172",
+      "en": "172"
+     },
+     {
+      "vi": "272",
+      "en": "272"
+     }
+    ],
+    "ok": 0,
+    "why": {
+     "vi": "Bộ phận máy: 72 trong 325 người được cứu (khoảng 22%).",
+     "en": "Engine department: 72 of 325 saved (about 22%)."
+    },
+    "sources": [
+     "BOTA",
+     "ETS"
+    ]
+   }
+  ],
+  "vo-tuyen": [
+   {
+    "q": {
+     "vi": "Jack Phillips và Harold Bride là nhân viên của công ty nào?",
+     "en": "Which company employed Jack Phillips and Harold Bride?"
+    },
+    "a": [
+     {
+      "vi": "White Star",
+      "en": "White Star"
+     },
+     {
+      "vi": "Marconi",
+      "en": "Marconi"
+     },
+     {
+      "vi": "Cunard",
+      "en": "Cunard"
+     }
+    ],
+    "ok": 1,
+    "why": {
+     "vi": "Họ là nhân viên của công ty Marconi, không thuộc hãng White Star.",
+     "en": "They were employees of the Marconi company, not of White Star."
+    },
+    "sources": [
+     "ET"
+    ]
+   },
+   {
+    "q": {
+     "vi": "Phillips gửi tín hiệu CQD khoảng mấy giờ?",
+     "en": "About when did Phillips send the CQD call?"
+    },
+    "a": [
+     {
+      "vi": "23:40",
+      "en": "23:40"
+     },
+     {
+      "vi": "00:15",
+      "en": "00:15"
+     },
+     {
+      "vi": "02:05",
+      "en": "02:05"
+     }
+    ],
+    "ok": 1,
+    "why": {
+     "vi": "Khoảng 00:15; sau đó dùng cả SOS, một trong những lần đầu SOS được dùng trên biển.",
+     "en": "About 00:15; he then used SOS as well, one of the first uses of SOS at sea."
+    },
+    "sources": [
+     "ET",
+     "BOT"
+    ]
+   },
+   {
+    "q": {
+     "vi": "Tàu nào cách hơn năm mươi hải lý, nghe tín hiệu và đổi hướng đến cứu?",
+     "en": "Which ship, over fifty miles away, heard the call and turned to help?"
+    },
+    "a": [
+     {
+      "vi": "Californian",
+      "en": "Californian"
+     },
+     {
+      "vi": "Carpathia",
+      "en": "Carpathia"
+     },
+     {
+      "vi": "Mesaba",
+      "en": "Mesaba"
+     }
+    ],
+    "ok": 1,
+    "why": {
+     "vi": "Carpathia nghe tín hiệu qua nhân viên vô tuyến Harold Cottam và đổi hướng.",
+     "en": "Carpathia heard the call through wireless operator Harold Cottam and changed course."
+    },
+    "sources": [
+     "ET",
+     "BOT"
+    ]
+   },
+   {
+    "q": {
+     "vi": "Khoảng 02:05 thuyền trưởng làm gì với hai nhân viên vô tuyến?",
+     "en": "Around 02:05, what did the captain do about the two wireless operators?"
+    },
+    "a": [
+     {
+      "vi": "Cho rời vị trí (Phillips vẫn tiếp tục gửi)",
+      "en": "Released them from duty (Phillips kept sending)"
+     },
+     {
+      "vi": "Ra lệnh tắt máy ngay",
+      "en": "Ordered the set shut down"
+     },
+     {
+      "vi": "Bảo gửi thêm cảnh báo băng",
+      "en": "Told them to send more ice warnings"
+     }
+    ],
+    "ok": 0,
+    "why": {
+     "vi": "Thuyền trưởng cho họ rời vị trí, nhưng Phillips vẫn tiếp tục gửi.",
+     "en": "The captain released them from duty, but Phillips kept sending."
+    },
+    "sources": [
+     "ET",
+     "USI"
+    ]
+   },
+   {
+    "q": {
+     "vi": "Trong hai nhân viên vô tuyến, ai sống sót?",
+     "en": "Of the two wireless operators, who survived?"
+    },
+    "a": [
+     {
+      "vi": "Jack Phillips",
+      "en": "Jack Phillips"
+     },
+     {
+      "vi": "Harold Bride",
+      "en": "Harold Bride"
+     },
+     {
+      "vi": "Cả hai",
+      "en": "Both"
+     }
+    ],
+    "ok": 1,
+    "why": {
+     "vi": "Harold Bride sống sót trên xuồng gấp B bị úp; Jack Phillips mất.",
+     "en": "Harold Bride survived on overturned Collapsible B; Jack Phillips died."
+    },
+    "sources": [
+     "ET",
+     "USI"
+    ]
+   }
+  ]
+ }
+}

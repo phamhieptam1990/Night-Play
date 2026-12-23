@@ -460,6 +460,282 @@
    "text": "More than fifteen hundred people died on the night of 14 to 15 April 1912. This scene shows no people and no remains. Please view it with respect.",
    "file": "audio/en/wreck-card-honor.mp3",
    "soft": true
+  },
+  {
+   "id": "role-hang-nhat-1",
+   "text": "On the morning of 10 April you board by the first-class gangway. At midday the ship leaves the dock.",
+   "file": "audio/en/role-hang-nhat-1.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-nhat-2",
+   "text": "The room outside the dining saloon is where people meet, with music from the ship's band.",
+   "file": "audio/en/role-hang-nhat-2.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-nhat-3",
+   "text": "The first-class stateroom is roomy, with a real bed rather than bunks.",
+   "file": "audio/en/role-hang-nhat-3.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-nhat-4",
+   "text": "The Grand Staircase under its glass dome links the first-class decks, with a clock on the wall.",
+   "file": "audio/en/role-hang-nhat-4.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-nhat-5",
+   "text": "On Sunday evening the à la carte restaurant is full. The captain attends a dinner party here too.",
+   "file": "audio/en/role-hang-nhat-5.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-nhat-6",
+   "text": "People are still talking in the smoking room. When the ship shudders, many think it is a small jolt.",
+   "file": "audio/en/role-hang-nhat-6.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-nhat-7",
+   "text": "After midnight the crew uncover the lifeboats and ask women and children to go first.",
+   "file": "audio/en/role-hang-nhat-7.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-nhat-8",
+   "text": "From the promenade you watch the first boats go down, many not full.",
+   "file": "audio/en/role-hang-nhat-8.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-nhat-end",
+   "text": "About sixty-two percent of first-class passengers were saved.",
+   "file": "audio/en/role-hang-nhat-end.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "role-hang-nhi-1",
+   "text": "You board with about two hundred and eighty other second-class passengers, with a single suitcase.",
+   "file": "audio/en/role-hang-nhi-1.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-nhi-2",
+   "text": "The cabin is small and clean, with bunks. You share it with a stranger.",
+   "file": "audio/en/role-hang-nhi-2.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-nhi-3",
+   "text": "On Sunday evening many gather in the dining saloon to sing hymns.",
+   "file": "audio/en/role-hang-nhi-3.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-nhi-4",
+   "text": "You sit writing letters in the quiet library, telling of the first days at sea.",
+   "file": "audio/en/role-hang-nhi-4.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-nhi-5",
+   "text": "A slight shudder runs through the ship. Nobody panics; many simply stand and look outside.",
+   "file": "audio/en/role-hang-nhi-5.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-nhi-6",
+   "text": "Stewards knock on each cabin door and tell people to put on lifebelts and go up.",
+   "file": "audio/en/role-hang-nhi-6.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-nhi-7",
+   "text": "On the port side the officers let only women and children into the boats.",
+   "file": "audio/en/role-hang-nhi-7.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-nhi-8",
+   "text": "As the bow sinks, the stern rises and many people move aft.",
+   "file": "audio/en/role-hang-nhi-8.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-nhi-end",
+   "text": "About forty-two percent of second-class passengers were saved.",
+   "file": "audio/en/role-hang-nhi-end.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "role-hang-ba-1",
+   "text": "On the afternoon of 11 April a small tender takes you out to the anchored ship.",
+   "file": "audio/en/role-hang-ba-1.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-ba-2",
+   "text": "Your cabin is low in the hull, with bunks, plain and tidy.",
+   "file": "audio/en/role-hang-ba-2.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-ba-3",
+   "text": "The general room has wooden benches and a piano. You meet people from many countries, going the same way.",
+   "file": "audio/en/role-hang-ba-3.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-ba-4",
+   "text": "The third-class dining room serves in sittings, at long tables with hearty meals.",
+   "file": "audio/en/role-hang-ba-4.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-ba-5",
+   "text": "You go up to the open deck at the bow for sea air, where third-class passengers may go.",
+   "file": "audio/en/role-hang-ba-5.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-ba-6",
+   "text": "After an odd noise you hear that water has come into some cabins near the bow.",
+   "file": "audio/en/role-hang-ba-6.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-ba-7",
+   "text": "Between third class and the boat deck are many corridors and gates. Finding the way up is confusing.",
+   "file": "audio/en/role-hang-ba-7.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-ba-8",
+   "text": "By the time you reach the deck, many boats have gone. You keep moving aft.",
+   "file": "audio/en/role-hang-ba-8.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-ba-9",
+   "text": "The stern rises as the bow sinks. Hundreds stand here in the last minutes.",
+   "file": "audio/en/role-hang-ba-9.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-hang-ba-end",
+   "text": "About a quarter of third-class passengers were saved.",
+   "file": "audio/en/role-hang-ba-end.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "role-tho-dot-than-1",
+   "text": "You signed on a few days before sailing and board early, by the crew entrance.",
+   "file": "audio/en/role-tho-dot-than-1.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-tho-dot-than-2",
+   "text": "The boiler room is hot and loud. You shovel coal into the furnaces for your whole watch.",
+   "file": "audio/en/role-tho-dot-than-2.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-tho-dot-than-3",
+   "text": "Beyond lies the engine room, where your steam becomes the motion of the propellers.",
+   "file": "audio/en/role-tho-dot-than-3.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-tho-dot-than-4",
+   "text": "Your watch is four hours on and eight off. The ship needs hundreds of tonnes of coal each day.",
+   "file": "audio/en/role-tho-dot-than-4.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-tho-dot-than-5",
+   "text": "A bell rings. The watertight doors close from the bridge, and you rush through before it shuts.",
+   "file": "audio/en/role-tho-dot-than-5.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-tho-dot-than-6",
+   "text": "The engineers stay in the dynamo room to keep the lights burning until the last minutes.",
+   "file": "audio/en/role-tho-dot-than-6.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-tho-dot-than-7",
+   "text": "The firemen are told to draw the fires and vent steam so the boilers do not explode as water rises.",
+   "file": "audio/en/role-tho-dot-than-7.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-tho-dot-than-8",
+   "text": "You go up on deck. Some of your department are assigned to the boats as oarsmen.",
+   "file": "audio/en/role-tho-dot-than-8.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-tho-dot-than-end",
+   "text": "In the engine department about twenty-two percent were saved.",
+   "file": "audio/en/role-tho-dot-than-end.mp3",
+   "cert": "certain"
+  },
+  {
+   "id": "role-vo-tuyen-1",
+   "text": "A small room on the boat deck holds the spark transmitter, and only two men take turns on watch.",
+   "file": "audio/en/role-vo-tuyen-1.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-vo-tuyen-2",
+   "text": "Most of the time you send passengers' messages through the Cape Race station.",
+   "file": "audio/en/role-vo-tuyen-2.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-vo-tuyen-3",
+   "text": "All day ships report ice. Some warnings reach the bridge, others perhaps not.",
+   "file": "audio/en/role-vo-tuyen-3.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-vo-tuyen-4",
+   "text": "A nearby ship reports being stopped by ice, but you are busy with Cape Race and tell them to be quiet.",
+   "file": "audio/en/role-vo-tuyen-4.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-vo-tuyen-5",
+   "text": "After midnight the captain orders a call for help with the ship's position.",
+   "file": "audio/en/role-vo-tuyen-5.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-vo-tuyen-6",
+   "text": "Many ships hear you. Carpathia picks up the call and turns to help at once.",
+   "file": "audio/en/role-vo-tuyen-6.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-vo-tuyen-7",
+   "text": "Near two in the morning the captain releases the two operators. Phillips keeps sending a little longer.",
+   "file": "audio/en/role-vo-tuyen-7.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-vo-tuyen-8",
+   "text": "At the end water washes over the deck. Bride ends up under the overturned Collapsible B.",
+   "file": "audio/en/role-vo-tuyen-8.mp3",
+   "cert": "estimate"
+  },
+  {
+   "id": "role-vo-tuyen-end",
+   "text": "About twenty-four percent of the crew were saved.",
+   "file": "audio/en/role-vo-tuyen-end.mp3",
+   "cert": "certain"
   }
  ]
 }

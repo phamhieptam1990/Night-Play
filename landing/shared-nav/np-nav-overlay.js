@@ -8,7 +8,7 @@ let cur = null;
 
 export function closeOv(restore = true) {
   if (!cur) return; const { el, opener, onKey } = cur; cur = null;
-  document.removeEventListener('keydown', onKey, true); el.classList.remove('np-show'); dispatchEvent(new CustomEvent('np:ov', { detail: null }));
+  document.removeEventListener('keydown', onKey, true); el.classList.remove('np-show'); document.documentElement.classList.remove('np-ov-open'); dispatchEvent(new CustomEvent('np:ov', { detail: null }));
   setTimeout(() => el.remove(), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 220);
   if (restore && opener && opener.isConnected) opener.focus();
 }
@@ -25,7 +25,7 @@ export function mount(kind, html, opener, meta) {
   };
   document.addEventListener('keydown', onKey, true);
   el.addEventListener('click', (e) => { if (e.target.closest('[data-x]')) closeOv(); });
-  cur = { el, opener, onKey }; void el.offsetWidth; el.classList.add('np-show'); dispatchEvent(new CustomEvent('np:ov', { detail: { kind, id: meta && meta.id } })); return el;
+  cur = { el, opener, onKey }; void el.offsetWidth; el.classList.add('np-show'); document.documentElement.classList.add('np-ov-open'); dispatchEvent(new CustomEvent('np:ov', { detail: { kind, id: meta && meta.id } })); return el;
 }
 
 export const openSearch = () => import('./np-nav-find.js').then((m) => m.openFind());

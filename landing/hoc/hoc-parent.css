@@ -1,0 +1,9 @@
+/* Trang phụ huynh Học Vui (/hoc/phu-huynh/, /en/hoc/parents/): phần RIÊNG; khối dùng chung ở lp/np-ui-*.css. Sinh bởi scripts/hoc/build-hoc-parent.js. */
+.hoc-parent .ui-tile.ptile i { aspect-ratio: 1; background: #fff; }
+.hoc-parent .ui-tile.ptile i img { object-fit: cover; object-position: top; padding: 0; }
+.hoc-parent .ui-tile b small { display: block; font-size: .6875rem; font-weight: 500; color: var(--h-mut); }
+.hoc-parent .ui-shelf.ui-flow > .ui-wrap { display: block; }
+.hoc-parent .ui-shelf.ui-flow .ui-shelf-s { margin-top: 3px; }
+.hoc-parent .ui-hero b { max-width: 58%; }
+html[data-ng-fs="2"] .hoc-parent .ui-hero, html[data-ng-fs="3"] .hoc-parent .ui-hero, html[data-ng-fs="4"] .hoc-parent .ui-hero { min-height: 190px; }
+html[data-ng-fs="3"] .hoc-parent .ui-hero b, html[data-ng-fs="4"] .hoc-parent .ui-hero b { max-width: 64%; font-size: 1.125rem; }

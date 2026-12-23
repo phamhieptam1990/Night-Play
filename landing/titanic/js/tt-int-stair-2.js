@@ -28,7 +28,7 @@ export function build(THREE, ctx) {
     K.floor(-HX, -HZ, -HX + 2.0, HZ, M.carpetBlue, y + 0.005, 3);
     K.box(0.6, 0.18, HZ * 2, M.oak, -HX + 2.0, y - 0.18, 0);
     if (f < NF) K.door('st2-f' + f, f === 0 ? 'cabin-hang-nhi' : f === 1 ? 'thu-vien-hang-nhi' : 'phong-hut-thuoc-2', -HX + 0.05, y, -1.6, 1, 0);
-    K.walk(-HX + 0.4, -HZ + 0.5, -HX + 2.0, HZ - 0.5, y);
+    K.walk(-HX + 0.4, -HZ + 0.5, -HX + 2.4, HZ - 0.5, y);
     if (f > 0) K.window(2, y + 1.0, HZ - 0.12, 1.4, 1.1, 0, -1);
   }
   // các nhịp: mỗi tầng 2 vế (vế đi lên +x phía z<0, vế quay lại -x phía z>0), chiếu nghỉ ở x=+3.8

@@ -11,7 +11,7 @@ const D = {
       'hintD': 'WASD đi · Q/E lên xuống · kéo chuột để nhìn · Shift nhanh · Esc thoát',
     'diving': 'Đang lặn', 'bar': 'bar', 'm': 'm', 'photoHint': 'Chế độ ảnh: kéo để chọn khung, bấm Chụp',
     'sp.bow': 'Nửa mũi', 'sp.tip': 'Mũi tàu và neo', 'sp.field': 'Bãi vật dụng', 'sp.stern': 'Nửa đuôi', 'sp.props': 'Bánh lái và chân vịt',
-    'c.stair': 'Cầu thang lớn', 'c.bow': 'Mũi tàu', 'c.props': 'Bánh lái và chân vịt', 'c.bridge': 'Đài chỉ huy', 'c.pick': 'Địa điểm', 'c.hint': 'Kéo thanh trượt để so sánh',
+    'c.stair': 'Cầu thang lớn', 'c.bow': 'Mũi tàu', 'c.props': 'Bánh lái và chân vịt', 'c.bridge': 'Đài chỉ huy', 'c.boat': 'Boong thuyền', 'c.funnel': 'Ống khói số 1', 'c.pick': 'Địa điểm', 'c.hint': 'Kéo thanh trượt để so sánh',
       'c.slider': 'Thanh so sánh 1912 và 2026', 'c.y12': '1912', 'c.y26': '2026',
     'c.drag': 'Vuốt ngang để đổi góc nhìn'
   },
@@ -28,7 +28,7 @@ const D = {
       'hintD': 'WASD move · Q/E up/down · drag to look · Shift fast · Esc exit',
     'diving': 'Diving', 'bar': 'bar', 'm': 'm', 'photoHint': 'Photo mode: drag to frame, then press Capture',
     'sp.bow': 'Bow section', 'sp.tip': 'Bow and anchor', 'sp.field': 'Debris field', 'sp.stern': 'Stern section', 'sp.props': 'Rudder and propellers',
-    'c.stair': 'Grand Staircase', 'c.bow': 'Bow', 'c.props': 'Rudder and propellers', 'c.bridge': 'Bridge', 'c.pick': 'Place', 'c.hint': 'Drag the slider to compare',
+    'c.stair': 'Grand Staircase', 'c.bow': 'Bow', 'c.props': 'Rudder and propellers', 'c.bridge': 'Bridge', 'c.boat': 'Boat deck', 'c.funnel': 'Funnel 1', 'c.pick': 'Place', 'c.hint': 'Drag the slider to compare',
       'c.slider': '1912 versus 2026 comparison slider', 'c.y12': '1912', 'c.y26': '2026',
     'c.drag': 'Swipe sideways to change the view'
   }
