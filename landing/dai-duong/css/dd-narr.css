@@ -1,4 +1,0 @@
-/* Lời kể: nhãn vùng bấm được (mở thẻ vùng), nút Nghe lời kể (dùng chung kiểu .dd-snd). */
-.kp-navt .dd-zone-btn { pointer-events: auto; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; }
-.dd-zone-text { margin: 0 0 14px; font-size: 1rem; line-height: 1.5; color: var(--label); }
-.dd-narr { width: 100%; gap: 8px; } .dd-narr .kp-ic { display: inline-flex; width: 18px; height: 18px; flex: none; } .dd-narr .kp-ic svg { width: 100%; height: 100%; }
