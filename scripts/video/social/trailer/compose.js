@@ -19,7 +19,8 @@ function sceneClip(dir, count, use, w, h, out, target) {
 // Cảnh điện thoại: nền + khung máy (PNG) + màn hình (khung quay 1170x2532) + ngón tay theo đường kéo
 function phoneClip({ dir, start, w, h, g, bg, bezel, finger, out, target, path: P }) {
   const tip = [g.fw * 48 / 58, g.fw * 5 / 58], T = P.T;
-  const fx = `${g.sx}+${g.sw}*(90+210*(0.5-0.5*cos(PI*(t+${start})/${T})))/390-${tip[0].toFixed(1)}`, fy = `${g.sy}+${g.sh}*(330+40*sin(3*(t+${start})/${T}))/844-${tip[1].toFixed(1)}`;
+  // đường ngón tay: mặc định kéo ngang; P.fx/P.fy (tuỳ chọn) = biểu thức ffmpeg theo u=(t+start)/T trong khung 390x844 của app
+  const U = `((t+${start})/${T})`, fx = `${g.sx}+${g.sw}*(${P.fx ? P.fx.replace(/\bu\b/g, U) : `90+210*(0.5-0.5*cos(PI*(t+${start})/${T}))`})/390-${tip[0].toFixed(1)}`, fy = `${g.sy}+${g.sh}*(${P.fy ? P.fy.replace(/\bu\b/g, U) : `330+40*sin(3*(t+${start})/${T})`})/844-${tip[1].toFixed(1)}`;
   ff(['-loop', '1', '-framerate', String(FPS), '-t', target.toFixed(3), '-i', bg, '-framerate', String(FPS), '-start_number', String(Math.round(start * FPS)), '-i', path.join(dir, 'f%04d.jpg'),
     '-loop', '1', '-framerate', String(FPS), '-t', target.toFixed(3), '-i', bezel, '-loop', '1', '-framerate', String(FPS), '-t', target.toFixed(3), '-i', finger,
     '-filter_complex', `[1:v]scale=${g.sw}:${g.sh}:flags=lanczos[sc];[0:v][sc]overlay=${g.sx}:${g.sy}[a];[a][2:v]overlay=0:0[b];[b][3:v]overlay=x='${fx}':y='${fy}':eval=frame,${scaleF(w, h)},format=yuv420p[o]`,

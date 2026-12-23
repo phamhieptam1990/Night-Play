@@ -11,8 +11,8 @@ Lịch gợi ý (11:30–12:30 hoặc 20:00–21:30), cách nhau 2 ngày:
 |---|---|---|
 | 1 | Vũ Trụ | đã có (`out/vutru-fb/`) |
 | 3 | Titanic | đã có (`out/titanic-fb/`) |
-| 5 | Học Vui | chưa dựng |
-| 7 | Ngoại Ngữ | đã có, đang sửa vòng 2 |
+| 5 | Học Vui | đã có (`out/hocvui-fb/`) |
+| 7 | Ngoại Ngữ | đã có (`out/ngoaingu-fb/`) |
 
 Số liệu trong bài lấy từ dữ liệu trang (`landing/lp/home-stats.json`, `landing/titanic/data/`) ngày 2026-12-23. Khi đổi dữ liệu thì kiểm lại số trước khi đăng.
 
@@ -80,7 +80,7 @@ Các vai là nhân vật tổng hợp chứ không phải một người có th�
 ```
 
 ## Video 3 · Học Vui (cho phụ huynh)
-Video: `scripts/video/social/out/hocvui-fb/` (chưa dựng; sửa caption cho khớp cảnh sau khi có video)
+Video: `scripts/video/social/out/hocvui-fb/hocvui-reels-1080x1920.mp4` / `hocvui-feed-1080x1350.mp4`
 
 ```
 Con học mà cứ như chơi, ba mẹ có tin không? 😄
@@ -88,7 +88,7 @@ Con học mà cứ như chơi, ba mẹ có tin không? 😄
 Học Vui là thế giới học cho bé lớp 1–5:
 📐 Toán · 📖 Tiếng Việt · 🔤 Tiếng Anh, học qua trò chơi nhỏ
 📚 Lớp học truyện: bé đọc truyện rồi trả lời câu hỏi
-🦁 Vườn Thú và Khu Chợ: đếm, cộng trừ, mua bán như ngoài đời
+🦁 Học xong có thú để nuôi ở Vườn Thú, ra Khu Chợ luyện nghe, nói, đọc, viết tiếng Anh
 ✅ Linh vật gợi ý từng bước, bé không bị "kẹt" rồi bỏ cuộc
 ✅ Bám chương trình GDPT 2018, có trang theo dõi dành cho phụ huynh
 
