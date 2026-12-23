@@ -32,7 +32,7 @@ export function createCrowd({ THREE, scene, camera, quality, store, species, bou
     const v = view(camera, -4), cx = reef ? Math.min(v.x * 0.3, 3) : 0, hw = Math.min(4.2, v.x * 0.7), sb = reef ? { min: [cx - hw, GROUND + 0.4, -6.4], max: [cx + hw, GROUND + 4.4, -3.4] }
       : { min: [-v.x * 0.8, v.y0 * 0.6, -8], max: [v.x * 0.8, v.y1 * 0.5, -4.5] };
     let n = Math.min(quality.fish, reef ? 16 : 40), geo = null, scale = reef ? 0.22 : 0.3, per = 190;
-    if (g && g.tris * 20 <= share) { n = Math.min(n, Math.floor(share / g.tris)); geo = g; per = g.tris; }
+    if (g && g.tris * 8 <= share) { n = Math.min(n, quality.mobile ? 10 : 16, Math.floor(share / g.tris)); geo = g; per = g.tris; scale = 0.15; }   // cá hề glb thật: ít hơn + nhỏ hơn cá phẳng cho vừa ngân sách
     const sc = makeSchool('school', { count: n, bounds: sb, scale, colors: geo ? [0xffffff, 0xffe9d0, 0xfff3e0] : [col.getHex()], speed: 1.3, sep: reef ? 2.2 : 0.35, sepK: reef ? 1.6 : 0.5, coh: reef ? 0.05 : 0.6, geometry: geo?.geometry || softFishGeo(true), map: geo?.map });
     if (!geo) { sc.mesh.material.vertexColors = true; sc.mesh.material.flatShading = false; sc.mesh.material.needsUpdate = true; sc.mesh.material.emissive.copy(col); sc.mesh.material.emissiveIntensity = deep ? 0.5 : 0.18; }
     else { sc.mesh.material.emissive.set(0xffffff); sc.mesh.material.emissiveMap = geo.map; sc.mesh.material.emissiveIntensity = deep ? 0.5 : 0.08; }
@@ -52,7 +52,7 @@ export function createCrowd({ THREE, scene, camera, quality, store, species, bou
     if (deep && glowTex && (sp.bioluminescent || !model)) { halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: col.clone().lerp(new THREE.Color(0x66ffee), 0.45), transparent: true,
       opacity: 0.8, depthWrite: false, blending: THREE.AdditiveBlending })); halo.scale.setScalar((model ? 1 : 2.6) * (model ? 0.9 : 1)); halo.position.set(model ? 0.5 : 0, 0.05, 0); halo.userData.soft = !model; obj.add(halo); }
     const sc = model ? L : L / 2, big = real >= PASS_M && !flat;
-    const a = big ? makePasser(camera, lane, sc, Math.min(1.6, 0.8 + L * 0.12)) : makeAgent(sp.move, slotBounds(camera, slot.k, slot.n, sc, GROUND), { speed: Math.min(1.4, 0.5 + L * 0.12), scale: sc, fleeR: 3, ground: GROUND });
+    const a = big ? makePasser(camera, lane, sc, Math.min(1.6, 0.8 + L * 0.12)) : makeAgent(sp.move, slotBounds(camera, slot.k, slot.n, sc, GROUND, depth < 450 ? 0.5 : 1), { speed: Math.min(1.4, 0.5 + L * 0.12), scale: sc, fleeR: 3, ground: GROUND });
     if (!big) a.scale = sc;
     if (big) { a.scale = sc; obj.visible = false; }
     if (flat) a.pos.y = GROUND;

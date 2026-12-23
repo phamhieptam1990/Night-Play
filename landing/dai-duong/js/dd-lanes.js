@@ -16,8 +16,8 @@ export function laneBounds(camera, i, ground = -3.6) {
   return { z, min: [-v.x, Math.max(ground, c - half), z - 0.5], max: [v.x, Math.min(v.y1, c + half), z + 0.5] };
 }
 // ô riêng cho vật nhỏ (không bơi ngang): n vật chia 2 cột × ceil(n/2) hàng, mỗi vật một ô, chỉ lang thang trong ô (chừa nửa kích thước size) nên không chồng nhau
-export function slotBounds(camera, k, n, size, ground = -3.6) {
-  const z = Math.min(NEAR_Z - 0.4, Z_LANES[k % Z_LANES.length]), v = view(camera, z), rows = Math.max(1, Math.ceil(n / 2)), row = Math.floor(k / 2), col = k % 2;
+export function slotBounds(camera, k, n, size, ground = -3.6, top = 1) {   // top < 1: chỉ dùng phần dưới của vùng nhìn (chừa chỗ cho cá voi xanh ở hậu cảnh phía trên)
+  const z = Math.min(NEAR_Z - 0.4, Z_LANES[k % Z_LANES.length]), v0 = view(camera, z), v = { ...v0, y1: v0.y0 + (v0.y1 - v0.y0) * top }, rows = Math.max(1, Math.ceil(n / 2)), row = Math.floor(k / 2), col = k % 2;
   const H = (v.y1 - v.y0) / rows, c = v.y0 + H * (row + 0.5), hy = Math.max(0.12, (H - size) / 2), hx = Math.max(0.2, (v.x - size) / 2), cx = (col ? 1 : -1) * v.x / 2;
   const y0 = Math.max(ground, c - hy), y1 = Math.max(y0 + 0.05, Math.min(v.y1, c + hy));
   return { z, min: [cx - hx, y0, z - 0.3], max: [cx + hx, y1, z + 0.3] };
