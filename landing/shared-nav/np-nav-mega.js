@@ -11,7 +11,7 @@ export function triggerLi(m, lang, active) {
     + '<span class="np-chev">' + icon('chev') + '</span></button></li>';
 }
 let seq = 0; // thứ tự mục để các mục trượt vào so le (--i)
-const item = (i, lang) => '<li><a class="np-mi" style="--i:' + (seq++) + '" href="' + esc(pick(i.href, lang)) + '"><span class="np-mic">' + iconOrGlyph(i.ic || 'go') + '</span><span class="np-mt"><span class="np-mh"><b>' + esc(pick(i.label, lang)) + '</b>'
+const item = (i, lang) => '<li><a class="np-mi" data-i="' + esc(i.id || '') + '" style="--i:' + (seq++) + '" href="' + esc(pick(i.href, lang)) + '"><span class="np-mic">' + iconOrGlyph(i.ic || 'go') + '</span><span class="np-mt"><span class="np-mh"><b>' + esc(pick(i.label, lang)) + '</b>'
   + (i.badge ? '<i class="np-bd">' + esc(pick(i.badge, lang)) + '</i>' : '') + '</span>' + (i.desc ? '<small>' + esc(pick(i.desc, lang)) + '</small>' : '') + '</span></a></li>';
 export const featHtml = (f, lang) => '<a class="np-feat" style="--i:5" href="' + esc(pick(f.href, lang)) + '"><img src="' + esc(f.img) + '" alt="" width="640" height="480" loading="lazy" decoding="async">'
   + '<span class="np-fe">' + esc(pick(f.eyebrow, lang)) + '</span><b>' + esc(pick(f.title, lang)) + '</b><small>' + esc(pick(f.sub, lang)) + '</small></a>';

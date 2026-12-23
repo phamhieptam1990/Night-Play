@@ -1,0 +1,353 @@
+[
+  {
+    "zone": "grand-staircase",
+    "ref": "grand-staircase.jpg",
+    "view": "Đứng ở chân cầu thang (sảnh D/E deck) nhìn lên và xoay nhẹ về phía bậc; ngang mắt hoặc thấp hơn một chút, nhìn lên các bậc đá cong.",
+    "fov": 65,
+    "key": [
+      "tượng đồng cherub cầm đèn thủy tinh trên bệ trụ gỗ",
+      "lan can sắt uốn hoa văn cuộn",
+      "bậc đá trắng cong tròn ở phía dưới",
+      "cột/vách gỗ ốp panel sáng"
+    ],
+    "cam": "31,7.6,-1,-12,6,65"
+  },
+  {
+    "zone": "grand-staircase",
+    "ref": "grand-staircase-2.jpg",
+    "view": "Đứng trên sàn A deck gần lan can, nhìn chéo xuống hố cầu thang, hướng về phía trong; cao hơn mắt, khoảng 1,6–2 m, nhìn xuống nhẹ.",
+    "fov": 70,
+    "key": [
+      "mái vòm kính sắt uốn hình cung",
+      "đồng hồ hộp gỗ tròn 'Honour and Glory' trên vách",
+      "lan can sắt rèn hoa văn nhiều lớp",
+      "cửa sổ vòm có ghế sofa bọc vải"
+    ],
+    "cam": ""
+  },
+  {
+    "zone": "dining-saloon",
+    "ref": "dining-saloon.jpg",
+    "view": "Đứng ở cửa/cuối phòng, nhìn dọc theo chiều dài phòng về phía mũi hoặc đuôi; mắt ngang bàn ăn (khoảng 1,2–1,5 m), hướng về phía các dãy bàn.",
+    "fov": 70,
+    "key": [
+      "trần sơn trắng có hoa văn cuộn dạng đường viền",
+      "hàng cột tròn ốp gỗ/đá",
+      "ghế gỗ tựa lưng cao bọc da",
+      "cửa sổ tròn/vòm dọc vách mạn"
+    ],
+    "cam": "3,8.1,5.1,182,-13,70"
+  },
+  {
+    "zone": "dining-saloon",
+    "ref": "dining-saloon-2.jpg",
+    "view": "Đứng giữa lối đi giữa các bàn, nhìn chéo về phía trong phòng; mắt ngang bàn (khoảng 1,3 m).",
+    "fov": 70,
+    "key": [
+      "ghế có khăn phủ lưng thêu fleur-de-lys",
+      "cột ốp đá vân trắng",
+      "bàn trải khăn trắng bày bát dĩa",
+      "sàn thảm trang trí hình học"
+    ],
+    "cam": ""
+  },
+  {
+    "zone": "smoking-room",
+    "ref": "smoking-room.jpg",
+    "view": "Đứng ở góc phòng gần cửa vào, nhìn xéo về phía lò sưởi; mắt ngang ghế ngồi (khoảng 1,2 m).",
+    "fov": 65,
+    "key": [
+      "lò sưởi đá trắng có tranh tàu phía trên",
+      "vách gỗ chạm khắc hoa văn",
+      "kính màu cửa sổ hình người phụ nữ",
+      "ghế bành bọc vải họa tiết hoa"
+    ],
+    "cam": "-9.5,16.6,-7.4,172,-2,62"
+  },
+  {
+    "zone": "smoking-room",
+    "ref": "smoking-room-2.jpg",
+    "view": "Đứng giữa phòng nhìn về phía lò sưởi; mắt ngang bàn khoảng 1,2 m, hơi nghiêng.",
+    "fov": 60,
+    "key": [
+      "ghế bành bọc nhung xanh lá",
+      "lò sưởi trắng có gương/tranh trên mặt",
+      "kính màu hình người trong khung vòm",
+      "bàn tròn gỗ mặt đá"
+    ],
+    "cam": ""
+  },
+  {
+    "zone": "reception",
+    "ref": "reception.jpg",
+    "view": "Đứng ở sảnh nhìn về phía lối vào nhà hàng; mắt ngang, cao khoảng 1,5 m.",
+    "fov": 65,
+    "key": [
+      "đèn ốp trần thủy tinh tròn",
+      "cửa vòm ốp gỗ/kính",
+      "ghế bọc nhung và bàn nhỏ tròn",
+      "tường ốp panel gỗ có khung"
+    ],
+    "cam": "10,7.55,-0.5,-35,-4,65"
+  },
+  {
+    "zone": "reception",
+    "ref": "reception-2.jpg",
+    "view": "Đứng ở chân cầu thang nhìn chéo sang phòng; mắt ngang khoảng 1,5 m.",
+    "fov": 65,
+    "key": [
+      "cột corinth đầu cột trang trí",
+      "lan can cầu thang sắt uốn",
+      "ghế bành mây đan và sofa dài",
+      "thảm tròn họa tiết đen"
+    ],
+    "cam": ""
+  },
+  {
+    "zone": "first-lounge",
+    "ref": "first-lounge.jpg",
+    "view": "Đứng giữa phòng ở chỗ thảm, nhìn về phía cửa vòm ở đầu phòng; mắt ngang, 1,5 m.",
+    "fov": 70,
+    "key": [
+      "tủ sách kính nhiều ô",
+      "đèn chùm pha lê cánh hoa",
+      "ghế gấm hoa lớn và sofa tựa lưng cong",
+      "trần lồi ốp khung vuông"
+    ],
+    "cam": ""
+  },
+  {
+    "zone": "cafe-parisien",
+    "ref": "cafe-parisien.jpg",
+    "view": "Đứng cạnh một bàn tròn, nhìn chéo vào giữa phòng; cao khoảng 1,4 m (mắt ngang bàn).",
+    "fov": 65,
+    "key": [
+      "giàn mắt cáo trắng trên tường và trần",
+      "ghế mây trắng đan kiểu bán nguyệt",
+      "cây cọ trong chậu treo tường",
+      "sàn lát họa tiết tối có chấm"
+    ],
+    "cam": "-18,13.9,1.2,180,-3,65"
+  },
+  {
+    "zone": "cafe-parisien",
+    "ref": "cafe-parisien-2.jpg",
+    "view": "Đứng ở lối vào vòm nhìn vào trong; cao ngang mắt khoảng 1,5 m.",
+    "fov": 60,
+    "key": [
+      "giàn mắt cáo trắng bao quanh vòm",
+      "tủ đĩa kệ gỗ ở góc",
+      "bàn tròn có kệ tầng xoay",
+      "chậu cọ treo tường"
+    ],
+    "cam": ""
+  },
+  {
+    "zone": "verandah",
+    "ref": "verandah.jpg",
+    "view": "Đứng ở giữa dãy bàn, nhìn dọc theo hành lang kính về phía đuôi; mắt ngang ghế (khoảng 1,2 m).",
+    "fov": 70,
+    "key": [
+      "trần giàn gỗ kiểu mắt cáo lớn",
+      "ghế mây đan trắng",
+      "cửa sổ dài sát mạn tàu",
+      "sàn gỗ tối ván dài"
+    ],
+    "cam": ""
+  },
+  {
+    "zone": "verandah",
+    "ref": "verandah-2.jpg",
+    "view": "Đứng ở góc đối diện cửa vòm, nhìn về phía tường gương; mắt ngang ghế khoảng 1,2 m.",
+    "fov": 65,
+    "key": [
+      "cửa vòm kính gương nhiều khung",
+      "cây xanh/dây leo phủ tường",
+      "ghế mây bọc vải sọc",
+      "đèn tường treo trên cột"
+    ],
+    "cam": ""
+  },
+  {
+    "zone": "boat-deck-bridge",
+    "ref": "boat-deck-bridge.jpg",
+    "view": "Đứng trên boong thuyền nhìn về phía mũi tàu, hơi thấp hơn lan can; mắt cao khoảng 1,7 m.",
+    "fov": 65,
+    "key": [
+      "phao cứu sinh vòng trắng treo lan can gỗ",
+      "vách gỗ ốp dọc mạn",
+      "đèn lồng trần kim loại",
+      "cabin nhỏ cửa gỗ ở đầu hành lang"
+    ],
+    "cam": ""
+  },
+  {
+    "zone": "boat-deck",
+    "ref": "boat-deck.jpg",
+    "view": "Đứng trên boong cạnh hàng xuồng, nhìn chéo về phía ống khói; cao khoảng 1,7 m.",
+    "fov": 65,
+    "key": [
+      "xuồng cứu sinh phủ bạt trắng trên giá",
+      "ba ống khói hình trụ sẫm màu",
+      "dây cáp chéo nhiều sợi",
+      "băng ghế gỗ sát vách mạn"
+    ],
+    "cam": ""
+  },
+  {
+    "zone": "marconi",
+    "ref": "marconi.jpg",
+    "view": "Đứng sau lưng nhân viên, nhìn về phía tường có đồng hồ; cao ngang đầu người ngồi (khoảng 1,2 m).",
+    "fov": 60,
+    "key": [
+      "đồng hồ tròn lớn trên tường cong",
+      "tai nghe và người ngồi lưng về phía máy",
+      "ống loa kèn đồng bên phải",
+      "bàn gỗ đầy giấy và máy điện báo"
+    ],
+    "cam": ""
+  },
+  {
+    "zone": "cabin-b52",
+    "ref": "cabin-b52.jpg",
+    "view": "Đứng ở góc đối diện giường, nhìn chéo về phía giường và cửa; mắt ngang khoảng 1,5 m.",
+    "fov": 65,
+    "key": [
+      "giường sắt trắng có lan can và đầu gỗ",
+      "trần caisson ốp gỗ có viền chạm",
+      "tường ốp panel gỗ với vải sẫm phía trên",
+      "đèn bàn chụp vải trên bàn gỗ"
+    ],
+    "cam": ""
+  },
+  {
+    "zone": "cabin-b52",
+    "ref": "cabin-b52-2.jpg",
+    "view": "Đứng gần cửa nhìn chéo về giường và ghế bành; cao khoảng 1,5 m.",
+    "fov": 65,
+    "key": [
+      "giường bốn cột có màn gấm treo",
+      "tường dán giấy ô trám",
+      "cửa trắng có panel và khung",
+      "ghế bành gấm và bàn tròn gỗ"
+    ],
+    "cam": ""
+  },
+  {
+    "zone": "gym",
+    "ref": "gym.jpg",
+    "view": "Đứng cửa phòng hoặc giữa phòng nhìn xéo về các máy; mắt ngang khoảng 1,4 m.",
+    "fov": 70,
+    "key": [
+      "xe đạp tập đặt trên đế kim loại",
+      "đồng hồ đo lớn có kim và số",
+      "bản đồ tuyến trong khung gỗ",
+      "cột vuông ốp gỗ tròn đỉnh corinth"
+    ],
+    "cam": ""
+  },
+  {
+    "zone": "turkish-bath",
+    "ref": "turkish-bath.jpg",
+    "view": "Đứng cạnh ghế nằm nhìn về phía buồng tắm; mắt ngang, cao khoảng 1,2 m.",
+    "fov": 70,
+    "key": [
+      "ghế nằm gỗ khảm đệm trắng",
+      "tường khắc hoa văn lưới Hồi giáo",
+      "trụ gỗ chạm có đèn treo",
+      "vách buồng tắm kim loại và kính"
+    ],
+    "cam": ""
+  },
+  {
+    "zone": "reading-writing-room",
+    "ref": "reading-writing-room.jpg",
+    "view": "Đứng ở lối vào, nhìn chéo về phía cửa sổ; mắt ngang khoảng 1,5 m.",
+    "fov": 65,
+    "key": [
+      "rèm cửa đỏ dài nhiều khung",
+      "thảm đỏ trơn",
+      "ghế bành bọc nhung kiểu cổ điển",
+      "đèn chùm pha lê trên trần"
+    ],
+    "cam": ""
+  },
+  {
+    "zone": "general-3",
+    "ref": "general-3.jpg",
+    "view": "Đứng ở lối đi giữa, nhìn dọc phòng về phía cửa sổ; mắt ngang khoảng 1,6 m.",
+    "fov": 65,
+    "key": [
+      "ghế dài lưng gỗ sát tường",
+      "trần trắng ốp thanh ngang",
+      "khung tranh chữ nhật trên tường",
+      "cột thép trắng đỡ trần"
+    ],
+    "cam": ""
+  },
+  {
+    "zone": "dining-3",
+    "ref": "dining-3.jpg",
+    "view": "Đứng ở đầu một dãy bàn nhìn dọc về phía cuối phòng; cao ngang mắt khoảng 1,3 m.",
+    "fov": 65,
+    "key": [
+      "bàn dài trải khăn trắng",
+      "ghế gỗ lưng cong sơn tối",
+      "cột thép trắng đỡ trần",
+      "tranh quảng cáo treo vách"
+    ],
+    "cam": ""
+  },
+  {
+    "zone": "promenade-a",
+    "ref": "promenade-a.jpg",
+    "view": "Đứng giữa lối đi, nhìn dọc về phía đuôi; mắt ngang khoảng 1,6 m.",
+    "fov": 70,
+    "key": [
+      "ván sàn gỗ dài song song",
+      "ghế gỗ xếp sát mạn kính",
+      "ống thép lớn chạy trên trần",
+      "cửa sổ vòm kính tròn"
+    ],
+    "cam": ""
+  },
+  {
+    "zone": "funnels",
+    "ref": "funnels.jpg",
+    "view": "Đứng trên mặt đất bến đóng tàu, cao ngang mắt, nhìn từ phía mũi xéo về mạn trái; góc rộng.",
+    "fov": 60,
+    "key": [
+      "ba ống khói hình trụ màu nâu",
+      "cột buồm chính mảnh",
+      "cần cẩu giàn sắt cao bên phải",
+      "thân tàu sơn tối có viền trắng ở mũi"
+    ],
+    "cam": ""
+  },
+  {
+    "zone": "propellers",
+    "ref": "propellers.jpg",
+    "view": "Đứng ở đáy ụ khô nhìn ngược lên đuôi tàu; góc thấp, cao khoảng 0,5 m.",
+    "fov": 60,
+    "key": [
+      "ba chân vịt bốn cánh đồng",
+      "trục giữa và bánh lái tối",
+      "thân tàu sơn đinh tán hàng",
+      "công nhân đứng ở đáy ụ"
+    ],
+    "cam": ""
+  },
+  {
+    "zone": "crows-nest",
+    "ref": "crows-nest.jpg",
+    "view": "Đứng trên bến ngang mạn mũi, nhìn lên và hơi chếch; cao ngang mắt khoảng 1,6 m.",
+    "fov": 60,
+    "key": [
+      "cột buồm thép mảnh cao",
+      "ống khói hình trụ đen đỉnh tròn",
+      "chữ TITANIC trên thân mũi màu đen",
+      "lan can boong thấp có ghế"
+    ],
+    "cam": ""
+  }
+]

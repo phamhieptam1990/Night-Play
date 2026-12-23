@@ -1,7 +1,7 @@
 /* Sinh số liệu THẬT cho trang chủ (landing/index.html + landing/en/index.html) từ dữ liệu Khám Phá Vũ Trụ, rồi ghi vào trang. Chạy lại mỗi khi dữ liệu đổi:
      node scripts/build-home-stats.js          (ghi landing/lp/home-stats.json và cập nhật 2 trang)
      node scripts/build-home-stats.js --check  (chỉ báo trang nào lệch số, thoát mã 1 nếu lệch)
-   Nguồn: bodies.json (số thiên thể), countries.json (nước/vùng lãnh thổ), panos.json byCountry (nước có ảnh phố 360° đặt chân),
+   Nguồn: bodies.json (số thiên thể), countries.json (nước/vùng lãnh thổ), data/places/*.json (nước có ảnh phố 360° đặt chân),
    js/vt-fx-*.js (số hiện tượng đã đăng ký: fx.register('id') + 2 mk('id') Sao Mộc + MODES của Mặt Trời).
    Chỗ cần thay trong trang: cặp <!--n:khoá-->số<!--/n--> (chữ), data-stat="khoá" data-count="số" (số đếm), và vài cụm số trong JSON-LD (mẫu ở PATTERNS). */
 const fs = require("fs"), path = require("path");
@@ -21,7 +21,8 @@ function countFx() {
 }
 
 const bodies = J("bodies.json").bodies.length, countries = J("countries.json").countries.length;
-const bc = J("panos.json").byCountry, panos = Object.keys(bc).filter(k => Array.isArray(bc[k]) && bc[k].some(x => !/polyhaven|poly haven/i.test(JSON.stringify(x)))).length; // bỏ nước chỉ có cảnh minh hoạ Poly Haven
+/* nước có ảnh phố 360° để đặt chân: số tệp data/places/<ISO3>.json có ít nhất 1 điểm kèm ảnh Mapillary (id) — đợt T13B, 154/207 */
+const pdir = path.join(vt, "data", "places"), panos = fs.readdirSync(pdir).filter(n => /^[A-Z]{3}\.json$/.test(n)).filter(n => (JSON.parse(fs.readFileSync(path.join(pdir, n), "utf8")).places || []).some(p => p.id)).length;
 const stats = { bodies, countries, panos, fx: countFx() };
 
 /* cụm số trong JSON-LD / meta (không chèn được chú thích): khoá -> [mẫu có số ở nhóm 1] */

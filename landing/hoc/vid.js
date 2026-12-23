@@ -20,7 +20,7 @@
     if (!("IntersectionObserver" in window)) return;
     new IntersectionObserver(function (es) {
       var seen = es[0].isIntersecting;
-      if (seen) { if (!calm || want) go(); } else if (loaded && !v.paused) v.pause();
+      if (seen) { if ((!calm && !box.hasAttribute("data-click")) || want) go(); } else if (loaded && !v.paused) v.pause();
     }, { threshold: 0.5 }).observe(box);
   });
 })();

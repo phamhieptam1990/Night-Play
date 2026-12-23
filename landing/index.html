@@ -27,34 +27,34 @@
 <meta name="twitter:description" content="Night Play (nightplay.vn): khám phá Hệ Mặt Trời 3D, học vui lớp 1–5, luyện ngoại ngữ với AI, Tin học lớp 3–12 và game ngắn. Miễn phí, không quảng cáo.">
 <meta name="twitter:image" content="https://nightplay.vn/lp/img/og.png">
 <meta name="theme-color" content="#05060f">
+<meta name="np-glass" content="1">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="/lp/img/favicon-192.png" sizes="192x192">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/shared/favicon.svg">
-<script>
-/* giao diện sáng/tối + cỡ chữ (khoá ng-rp-fs dùng chung với Ngoại Ngữ) + lớp js-reveal (hiện dần) chỉ khi được phép */
-try{var t=localStorage.getItem("theme")}catch(e){}
-var R=document.documentElement;R.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
-try{var f=parseInt(localStorage.getItem("ng-rp-fs"),10),S=[.92,1,1.15,1.3,1.5];if(f>=0&&f<S.length){R.style.setProperty("--ng-fs",S[f]);R.dataset.ngFs=f}
-if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches)R.classList.add("js-reveal")}catch(e){}
-</script>
-<script>/* PWA đã cài (start_url cũ "/" trên iOS/Android bản cũ): vào thẳng hub, trừ khi có ?landing=1 (liên kết "Giới thiệu" từ app) */
-try{if(!/[?&]landing=1(&|$)/.test(location.search)&&(matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches||navigator.standalone))location.replace("/play/")}catch(e){}
-</script>
+<script src="/lp/home-boot.js"></script>
 <link rel="preload" href="/shared/fonts/inter-var-latin-vi.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/lp/media/hero-poster-portrait.webp" as="image" type="image/webp" media="(max-width:600px)" fetchpriority="high">
 <link rel="preload" href="/lp/media/hero-poster.webp" as="image" type="image/webp" media="(min-width:601px)" fetchpriority="high">
 <link rel="stylesheet" href="/shared/fonts.css">
 <link rel="stylesheet" href="/shared-nav/np-nav.css">
+<link rel="stylesheet" href="/shared-nav/np-nav-glass.css">
+<link rel="stylesheet" href="/lp/np-ui-base.css">
 <link rel="stylesheet" href="/lp/home-base.css">
 <link rel="stylesheet" href="/lp/home-worlds.css">
 <link rel="stylesheet" href="/lp/home-sections.css">
 <link rel="stylesheet" href="/lp/home-hover.css">
+<link rel="stylesheet" href="/lp/np-ui-glass.css">
+<link rel="stylesheet" href="/lp/home-mobile.css" media="(max-width:1199px)">
+<link rel="stylesheet" href="/lp/home-mobile-2.css" media="(max-width:1199px)">
+<link rel="stylesheet" href="/lp/home-mobile-hero.css" media="(max-width:1199px)">
+<link rel="stylesheet" href="/lp/home-tablet.css" media="(min-width:601px) and (max-width:1199px)">
+<link rel="stylesheet" href="/lp/home-games.css" media="(max-width:1199px)">
 <link rel="stylesheet" href="/shared-nav/np-footer.css">
+<!--home-ld:start-->
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
 {"@type": ["Organization", "EducationalOrganization"], "@id": "https://nightplay.vn/#org", "name": "Night Play", "alternateName": ["Play Hub", "Nightplay", "nightplay.vn"], "description": "Night Play (nightplay.vn) là nền tảng chơi, học và khám phá chạy ngay trên trình duyệt: Khám Phá Vũ Trụ 3D (28 thiên thể, 207 quốc gia và vùng lãnh thổ), Học Vui cho học sinh lớp 1–5, Ngoại Ngữ luyện tiếng Anh, Nhật, Hàn với giáo viên AI, Tin học lớp 3–12 và game ngắn không quảng cáo. Chơi và học miễn phí, không cần tài khoản.", "url": "https://nightplay.vn/", "logo": "https://nightplay.vn/lp/img/logo.svg", "email": "support@nightplay.vn"},
 {"@type": "WebSite", "@id": "https://nightplay.vn/#site", "url": "https://nightplay.vn/", "name": "Night Play", "alternateName": ["Play Hub", "Nightplay", "nightplay.vn"], "inLanguage": "vi", "publisher": {"@id": "https://nightplay.vn/#org"}},
 {"@type": "VideoGame", "name": "Pop Play", "description": "20 game ngắn học chữ, số, màu, nhịp cho bé.", "url": "https://nightplay.vn/popplay/", "genre": ["Puzzle", "Casual"], "applicationCategory": "Game", "operatingSystem": "Any (web browser)", "playMode": "SinglePlayer", "inLanguage": "vi", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}},
-{"@type": "ItemList", "@id": "https://nightplay.vn/#worlds", "name": "Bảy thế giới của Night Play", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "WebApplication", "name": "Khám Phá Vũ Trụ", "url": "https://nightplay.vn/vu-tru/", "description": "Hệ Mặt Trời 3D với 28 thiên thể, địa cầu 207 quốc gia và vùng lãnh thổ, ảnh phố 360° và lời kể tiếng Việt, tiếng Anh.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "inLanguage": "vi", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "WebApplication", "name": "Khám Phá Titanic", "url": "https://nightplay.vn/titanic/", "description": "Tham quan 3D con tàu RMS Titanic ngày và đêm, đêm định mệnh 14 rạng 15/4/1912 theo giờ tàu và xác tàu ở độ sâu 3.800 m.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "inLanguage": "vi", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "WebApplication", "name": "Rubik 3D", "url": "https://nightplay.vn/rubik/", "description": "Khối Rubik 3D chạm là xoay: học 8 bài, giải giúp từng bước và hẹn giờ ngay trên điện thoại.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "inLanguage": "vi", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "WebApplication", "name": "Học Vui", "url": "https://nightplay.vn/hoc/", "description": "Toán, Tiếng Việt, Tiếng Anh cho học sinh lớp 1–5 theo chương trình GDPT 2018, mỗi chủ đề là một trò chơi.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "inLanguage": "vi", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}}}, {"@type": "ListItem", "position": 5, "item": {"@type": "WebApplication", "name": "Ngoại Ngữ", "url": "https://nightplay.vn/ngoaingu/", "description": "Luyện tiếng Anh, Nhật, Hàn: tra từ, luyện nghe, nói với giáo viên AI.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "inLanguage": "vi", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}}}, {"@type": "ListItem", "position": 6, "item": {"@type": "WebApplication", "name": "Tin học", "url": "https://nightplay.vn/tinhoc/", "description": "Bài học Tin học tương tác cho lớp 3–12, mở dần theo từng lớp.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "inLanguage": "vi", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}}}, {"@type": "ListItem", "position": 7, "item": {"@type": "WebApplication", "name": "Game", "url": "https://nightplay.vn/play/", "description": "Pop Play 20 game cho bé và Night Play 41 game cho người lớn, không quảng cáo.", "applicationCategory": "Game", "operatingSystem": "Any (web browser)", "inLanguage": "vi", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}}}]},
+{"@type": "ItemList", "@id": "https://nightplay.vn/#worlds", "name": "Bảy thế giới của Night Play", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "WebApplication", "name": "Khám Phá Vũ Trụ", "url": "https://nightplay.vn/vu-tru/", "description": "Hệ Mặt Trời 3D với 28 thiên thể, địa cầu 207 quốc gia và vùng lãnh thổ, ảnh phố 360° và lời kể tiếng Việt, tiếng Anh.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "inLanguage": "vi", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "WebApplication", "name": "Khám Phá Titanic", "url": "https://nightplay.vn/titanic/", "description": "Tham quan 3D con tàu RMS Titanic ngày và đêm, 44 khu đi bộ, đêm định mệnh 14 rạng 15/4/1912 theo giờ tàu với tàu cứu hộ Carpathia và xác tàu ở độ sâu 3.800 m.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "inLanguage": "vi", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "WebApplication", "name": "Rubik 3D", "url": "https://nightplay.vn/rubik/", "description": "Khối Rubik 3D cỡ 2×2 đến 5×5: học 8 bài, giải giúp từng bước, quét bằng camera, 174 công thức, bịt mắt và hẹn giờ ngay trên điện thoại.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "inLanguage": "vi", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "WebApplication", "name": "Học Vui", "url": "https://nightplay.vn/hoc/", "description": "Toán, Tiếng Việt, Tiếng Anh cho học sinh lớp 1–5 theo chương trình GDPT 2018, mỗi chủ đề là một trò chơi.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "inLanguage": "vi", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}}}, {"@type": "ListItem", "position": 5, "item": {"@type": "WebApplication", "name": "Ngoại Ngữ", "url": "https://nightplay.vn/ngoaingu/", "description": "Luyện tiếng Anh, Nhật, Hàn: tra từ, luyện nghe, nói với giáo viên AI.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "inLanguage": "vi", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}}}, {"@type": "ListItem", "position": 6, "item": {"@type": "WebApplication", "name": "Tin học", "url": "https://nightplay.vn/tinhoc/", "description": "Bài học Tin học tương tác cho lớp 3–12, mở dần theo từng lớp.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "inLanguage": "vi", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}}}, {"@type": "ListItem", "position": 7, "item": {"@type": "WebApplication", "name": "Game", "url": "https://nightplay.vn/play/", "description": "Pop Play 20 game cho bé và Night Play 41 game cho người lớn, không quảng cáo.", "applicationCategory": "Game", "operatingSystem": "Any (web browser)", "inLanguage": "vi", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}}}]},
 {"@type": "VideoGame", "name": "Night Play", "description": "41 game ngắn giải toả đậm chất Việt cho người lớn.", "url": "https://nightplay.vn/cozyplay/", "genre": ["Puzzle", "Casual"], "applicationCategory": "Game", "operatingSystem": "Any (web browser)", "playMode": "SinglePlayer", "inLanguage": "vi", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}},
 {"@type": "FAQPage", "inLanguage": "vi","mainEntity":[
   {"@type": "Question", "name": "Chơi có mất tiền không?", "acceptedAnswer": {"@type": "Answer", "text": "Chơi miễn phí tất cả game, không cần tài khoản."}},
@@ -69,6 +69,7 @@ try{if(!/[?&]landing=1(&|$)/.test(location.search)&&(matchMedia("(display-mode: 
   {"@type": "Question", "name": "Khám Phá Vũ Trụ cần cài gì không?", "acceptedAnswer": {"@type": "Answer", "text": "Không cần cài ứng dụng. Chỉ cần trình duyệt hiện đại có hỗ trợ đồ hoạ 3D (WebGL) trên điện thoại, máy tính bảng hoặc máy tính."}},
   {"@type": "Question", "name": "Số liệu trong Khám Phá Vũ Trụ lấy từ đâu?", "acceptedAnswer": {"@type": "Answer", "text": "Số liệu thiên thể lấy từ NASA (Planetary Fact Sheet, Solar System Exploration, JPL). Dữ liệu quốc gia từ Natural Earth, Wikidata, Ngân hàng Thế giới và Wikipedia (CC BY-SA); ảnh 360° từ Wikimedia Commons, có ghi tác giả và giấy phép trên từng ảnh."}}]}
 ]}</script>
+<!--home-ld:end-->
 <!--np-nav-head:start-->
 <script type="module" src="/shared-nav/np-nav.js" data-active=""></script>
 <link rel="modulepreload" href="/shared-nav/np-nav-i18n.js">
@@ -81,8 +82,8 @@ try{if(!/[?&]landing=1(&|$)/.test(location.search)&&(matchMedia("(display-mode: 
 </head>
 <body class="home" data-lang="vi">
 <!--np-nav:start-->
-<nav id="np-nav" class="np-nav" aria-label="Điều hướng chính" data-th="dark" data-k="vidark"><a class="np-brand" href="/" aria-label="Night Play, trang chủ"><img src="/lp/img/logo.svg" width="28" height="28" alt=""><span>Night Play</span></a><ul class="np-items"><li class="np-grp"><button type="button" class="np-it np-gb" data-m="explore" aria-haspopup="true" aria-expanded="false" aria-controls="np-mega"><span class="np-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2.1 5.1-5.1 2.1 2.1-5.1z"/></svg></span><span class="np-lb"><span class="np-lf">Khám phá</span><span class="np-ls">Khám phá</span></span><span class="np-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button></li><li class="np-grp"><button type="button" class="np-it np-gb" data-m="learn" aria-haspopup="true" aria-expanded="false" aria-controls="np-mega"><span class="np-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8.5 12 4l9 4.5-9 4.5z"/><path d="M7 11v4.5c0 1.2 2.2 2.5 5 2.5s5-1.3 5-2.5V11"/><path d="M21 8.5V14"/></svg></span><span class="np-lb"><span class="np-lf">Học</span><span class="np-ls">Học</span></span><span class="np-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button></li><li class="np-grp"><button type="button" class="np-it np-gb" data-m="ngoaingu" aria-haspopup="true" aria-expanded="false" aria-controls="np-mega"><span class="np-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v11H11l-4.5 3.5V16H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span><span class="np-lb"><span class="np-lf">Ngoại Ngữ</span><span class="np-ls">Ngoại Ngữ</span></span><span class="np-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button></li><li class="np-grp"><button type="button" class="np-it np-gb" data-m="game" aria-haspopup="true" aria-expanded="false" aria-controls="np-mega"><span class="np-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 8h10a4 4 0 0 1 3.9 4.9l-.8 3.6a2.3 2.3 0 0 1-4 1L14.5 16h-5l-1.6 1.5a2.3 2.3 0 0 1-4-1L3.1 12.9A4 4 0 0 1 7 8z"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="15.5" cy="11" r=".6"/><circle cx="17.5" cy="13" r=".6"/></svg></span><span class="np-lb"><span class="np-lf">Game</span><span class="np-ls">Game</span></span><span class="np-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button></li><li class="np-more-li"><button type="button" class="np-it np-more" aria-haspopup="dialog"><span class="np-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/></svg></span><span class="np-lb"><span class="np-lf">Khác</span><span class="np-ls">Khác</span></span></button></li></ul><div class="np-tools"><button type="button" class="np-tb np-tb-search" data-a="search" aria-label="Tìm kiếm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span class="np-sl">Tìm kiếm</span><kbd class="np-kb" aria-hidden="true">/</kbd></button><button type="button" class="np-tb np-tb-lang" data-a="lang" aria-label="English" title="English">EN</button><button type="button" class="np-tb" data-a="theme" aria-label="Chuyển sang giao diện sáng" title="Chuyển sang giao diện sáng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></button></div></nav>
-<script>!function(){var d=document.documentElement,n=document.getElementById('np-nav'),t=d.dataset.vtTheme;if(t)t=t==='light'?'light':'dark';else{t=d.dataset.theme;if(t!=='light'&&t!=='dark'){try{t=localStorage.getItem('theme')}catch(e){}}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}n.dataset.th=t;d.classList.add('np-on','np-pad')}()</script>
+<nav id="np-nav" class="np-nav" aria-label="Điều hướng chính" data-th="dark" data-k="vidark"><a class="np-brand" href="/" aria-label="Night Play, trang chủ"><img src="/lp/img/logo.svg" width="28" height="28" alt=""><span>Night Play</span></a><ul class="np-items"><li class="np-grp"><button type="button" class="np-it np-gb" data-m="explore" aria-haspopup="true" aria-expanded="false" aria-controls="np-mega"><span class="np-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="np-s2"><g class="o"><circle cx="12" cy="12" r="9"/><path d="m15.800 8.200-2.100 5.500-5.500 2.100 2.100-5.500z"/></g><g class="f" fill="currentColor" stroke="none"><path fill-rule="evenodd" d="M12 2.500a9.500 9.500 0 1 0 0 19 9.500 9.500 0 0 0 0-19zM16 8l-2.200 5.800L8 16l2.200-5.800z"/></g></svg></span><span class="np-lb"><span class="np-lf">Khám phá</span><span class="np-ls">Khám phá</span></span><span class="np-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button></li><li class="np-grp"><button type="button" class="np-it np-gb" data-m="learn" aria-haspopup="true" aria-expanded="false" aria-controls="np-mega"><span class="np-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="np-s2"><g class="o"><path d="M12 4.500 2.800 9.200 12 13.900l9.200-4.700z"/><path d="M6.500 11.800v4.200c0 1.400 2.500 2.700 5.500 2.700s5.500-1.300 5.500-2.700v-4.200M21.200 9.200v5.300"/></g><g class="f" fill="currentColor" stroke="none"><path d="M12 3.800 1.800 9 12 14.200 22.200 9z"/><path opacity=".55" d="M5.800 12v4c0 1.800 2.700 3.300 6.200 3.300s6.200-1.500 6.200-3.300v-4L12 15.500z"/><rect x="20.400" y="9.600" width="1.800" height="5.800" rx=".9"/></g></svg></span><span class="np-lb"><span class="np-lf">Học</span><span class="np-ls">Học</span></span><span class="np-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button></li><li class="np-grp"><button type="button" class="np-it np-gb" data-m="ngoaingu" aria-haspopup="true" aria-expanded="false" aria-controls="np-mega"><span class="np-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="np-s2"><g class="o"><path d="M9 3.500h8.500A2.500 2.500 0 0 1 20 6v6a2.500 2.500 0 0 1-2.500 2.500H17M20 12.500V17l-2.700-2.500"/><path d="M6.500 6.500h7A2.500 2.500 0 0 1 16 9v4a2.500 2.500 0 0 1-2.500 2.500H10L6.500 18.500v-3A2.500 2.500 0 0 1 4 13V9a2.500 2.500 0 0 1 2.500-2.500z"/><path d="m7.600 13 2.200-5.200 2.200 5.200M8.300 11.500h3"/></g><g class="f" fill="currentColor" stroke="none"><path opacity=".55" d="M9 3h8.500A3 3 0 0 1 20.500 6v6a3 3 0 0 1-3 3H17.500v3.200L14 15"/><path fill-rule="evenodd" d="M6.500 6h7A3 3 0 0 1 16.500 9v4a3 3 0 0 1-3 3H10.500L6.800 19.200V16A3 3 0 0 1 3.500 13V9A3 3 0 0 1 6.500 6zM7.200 9.300h6.300a.7.7 0 0 1 0 1.400H7.200a.7.7 0 0 1 0-1.400zM7.200 12h3.500a.7.7 0 0 1 0 1.400H7.200a.7.7 0 0 1 0-1.400z"/></g></svg></span><span class="np-lb"><span class="np-lf">Ngoại Ngữ</span><span class="np-ls">Ngoại Ngữ</span></span><span class="np-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button></li><li class="np-grp"><button type="button" class="np-it np-gb" data-m="game" aria-haspopup="true" aria-expanded="false" aria-controls="np-mega"><span class="np-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="np-s2"><g class="o"><path d="M7 7.500h10a4.500 4.500 0 0 1 4.400 3.600l.7 3.400a2.700 2.700 0 0 1-4.600 2.400L15.800 15.500H8.200l-1.700 1.400a2.700 2.700 0 0 1-4.600-2.400l.7-3.400A4.500 4.500 0 0 1 7 7.500z"/><path d="M8 10.200v3.600M6.200 12h3.600"/><circle cx="15.800" cy="11.200" r=".6"/><circle cx="18" cy="13" r=".6"/></g><g class="f" fill="currentColor" stroke="none"><path fill-rule="evenodd" d="M7 6.800h10a5.200 5.200 0 0 1 5.100 4.200l.7 3.500a3.400 3.400 0 0 1-5.800 3L15.500 15.900h-7L7 17.500a3.400 3.400 0 0 1-5.800-3L1.900 11A5.200 5.200 0 0 1 7 6.800zM7.300 9.700h1.300v1.400H10v1.300H8.600v1.400H7.300v-1.400H5.900v-1.300h1.400zM14.800 11.200a1 1 0 1 0 2 0 1 1 0 1 0-2 0zM17 13.200a1 1 0 1 0 2 0 1 1 0 1 0-2 0z"/></g></svg></span><span class="np-lb"><span class="np-lf">Game</span><span class="np-ls">Game</span></span><span class="np-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button></li></ul><div class="np-tools"><button type="button" class="np-tb np-tb-search" data-a="search" aria-label="Tìm kiếm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.500" cy="10.500" r="6.200"/><path d="m15.200 15.200 4.800 4.800"/></svg><span class="np-sl">Tìm kiếm</span><kbd class="np-kb" aria-hidden="true">/</kbd></button><button type="button" class="np-tb np-tb-lang" data-a="lang" aria-label="English" title="English">EN</button><button type="button" class="np-tb" data-a="theme" aria-label="Chuyển sang giao diện sáng" title="Chuyển sang giao diện sáng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="np-s2"><g class="o"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2.200M12 19.300v2.200M2.500 12h2.200M19.300 12h2.200M5.300 5.300l1.600 1.600M17.100 17.100l1.600 1.600M18.700 5.300l-1.600 1.600M6.900 17.100l-1.600 1.600"/></g><g class="f" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="4.800"/><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 2.500v2.200M12 19.300v2.200M2.500 12h2.200M19.300 12h2.200M5.300 5.300l1.600 1.600M17.100 17.100l1.600 1.600M18.700 5.300l-1.600 1.600M6.900 17.100l-1.600 1.600"/></g></svg></button></div></nav>
+<script>!function(){var d=document.documentElement,n=document.getElementById('np-nav'),t=d.dataset.vtTheme;if(t)t=t==='light'?'light':'dark';else{t=d.dataset.theme;if(t!=='light'&&t!=='dark'&&t!=='glass'){try{t=localStorage.getItem('theme')}catch(e){}}if(t==='glass'&&!document.querySelector('meta[name=np-glass]'))t='dark';if(t!=='light'&&t!=='dark'&&t!=='glass')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}n.dataset.th=t;d.classList.add('np-on','np-pad')}()</script>
 <!--np-nav:end-->
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
 <main id="main">
@@ -110,12 +111,12 @@ try{if(!/[?&]landing=1(&|$)/.test(location.search)&&(matchMedia("(display-mode: 
   <p class="sub rv">Mở thẻ nào là vào thẳng thế giới đó.</p>
   <div class="worlds">
    <a class="world vt rv" style="--i:0" href="/vu-tru/"><img src="/lp/img/worlds/vutru.webp" width="1000" height="750" alt="Trái Đất trong Khám Phá Vũ Trụ" loading="lazy" decoding="async"><span class="tag">Miễn phí · 3D</span><h3>Khám Phá Vũ Trụ</h3><p>Bay giữa Hệ Mặt Trời, đặt chân xuống Sao Hỏa, xoay địa cầu tới <!--n:countries-->207<!--/n--> quốc gia và vùng lãnh thổ.</p></a>
-   <a class="world tt rv" style="--i:1" href="/titanic/"><img src="/lp/img/worlds/titanic.webp" width="1000" height="750" alt="RMS Titanic về đêm trong Khám Phá Titanic" loading="lazy" decoding="async"><span class="tag">Mới · Miễn phí · 3D</span><h3>Khám Phá Titanic</h3><p>Bước lên boong con tàu 1912, xem đêm định mệnh và lặn xuống xác tàu ở độ sâu 3.800 m.</p></a>
-   <a class="world rb rv" style="--i:2" href="/rubik/"><img src="/lp/img/worlds/rubik.webp" width="1000" height="750" alt="Khối Rubik 3D đang xáo trong Rubik 3D" loading="lazy" decoding="async"><span class="tag">Mới · Miễn phí · 3D</span><h3>Rubik 3D</h3><p>Xoay khối Rubik bằng tay, học 8 bài từ số 0 và bấm Giải giúp khi bí.</p></a>
-   <a class="world rv" style="--i:1" href="/hoc/"><img src="/lp/img/worlds/hocvui.webp" width="1000" height="750" alt="Màn hình Học Vui" loading="lazy" decoding="async"><span class="tag">Lớp 1–5</span><h3>Học Vui</h3><p>Toán, Tiếng Việt, Tiếng Anh. Mỗi chủ đề là một trò chơi.</p></a>
-   <a class="world rv" style="--i:2" href="/ngoaingu/"><img src="/lp/img/worlds/ngoaingu.webp" width="1000" height="750" alt="Màn hình Ngoại Ngữ" loading="lazy" decoding="async"><span class="tag">Nói chuyện với AI</span><h3>Ngoại Ngữ</h3><p>Luyện nói tiếng Anh, Nhật, Hàn với giáo viên AI.</p></a>
-   <a class="world rv" style="--i:3" href="/tinhoc/"><img src="/lp/img/worlds/tinhoc.webp" width="840" height="1120" alt="Màn hình Tin học" loading="lazy" decoding="async"><span class="tag">Miễn phí · Lớp 3–12</span><h3>Tin học</h3><p>Bài học tương tác, mở dần theo từng lớp.</p></a>
-   <a class="world rv" style="--i:4" href="/play/"><img src="/lp/img/worlds/game.webp" width="800" height="1040" alt="Màn hình chọn game" loading="lazy" decoding="async"><span class="tag">Miễn phí · Không QC</span><h3>Game</h3><p>Pop Play cho bé, Night Play cho người lớn.</p></a>
+   <a class="world tt rv" style="--i:1" href="/titanic/"><picture><source media="(max-width:1199px)" srcset="/lp/img/tiles/titanic.webp"><img src="/lp/img/worlds/titanic.webp" width="1000" height="750" alt="RMS Titanic về đêm trong Khám Phá Titanic" loading="lazy" decoding="async"></picture><span class="tag">Mới · Miễn phí · 3D</span><h3><span class="wl">Khám Phá </span>Titanic</h3><p>Bước lên boong con tàu 1912, đi bộ 44 khu, xem đêm định mệnh có tàu cứu hộ Carpathia lúc rạng sáng và lặn xuống xác tàu 3.800 m.</p></a>
+   <a class="world rb rv" style="--i:2" href="/rubik/"><picture><source media="(max-width:1199px)" srcset="/lp/img/tiles/rubik.webp"><img src="/lp/img/worlds/rubik.webp" width="1000" height="750" alt="Khối Rubik 3D đang xáo trong Rubik 3D" loading="lazy" decoding="async"></picture><span class="tag">Mới · Miễn phí · 3D</span><h3>Rubik 3D</h3><p>Xoay khối Rubik 2×2 đến 5×5, học từ số 0, quét bằng camera và bấm Giải giúp khi bí.</p></a>
+   <a class="world rv" style="--i:1" href="/hoc/"><picture><source media="(max-width:1199px)" srcset="/lp/img/tiles/hocvui.webp"><img src="/lp/img/worlds/hocvui.webp" width="1000" height="750" alt="Màn hình Học Vui" loading="lazy" decoding="async"></picture><span class="tag">Lớp 1–5</span><h3>Học Vui</h3><p>Toán, Tiếng Việt, Tiếng Anh. Mỗi chủ đề là một trò chơi.</p></a>
+   <a class="world rv" style="--i:2" href="/ngoaingu/"><picture><source media="(max-width:1199px)" srcset="/lp/img/tiles/ngoaingu.webp"><img src="/lp/img/worlds/ngoaingu.webp" width="1000" height="750" alt="Màn hình Ngoại Ngữ" loading="lazy" decoding="async"></picture><span class="tag">Nói chuyện với AI</span><h3>Ngoại Ngữ</h3><p>Luyện nói tiếng Anh, Nhật, Hàn với giáo viên AI.</p></a>
+   <a class="world rv" style="--i:3" href="/tinhoc/"><picture><source media="(max-width:1199px)" srcset="/lp/img/tiles/tinhoc.webp"><img src="/lp/img/worlds/tinhoc.webp" width="840" height="1120" alt="Màn hình Tin học" loading="lazy" decoding="async"></picture><span class="tag">Miễn phí · Lớp 3–12</span><h3>Tin học</h3><p>Bài học tương tác, mở dần theo từng lớp.</p></a>
+   <a class="world rv" style="--i:4" href="/play/"><picture><source media="(max-width:1199px)" srcset="/lp/img/tiles/game.webp"><img src="/lp/img/worlds/game.webp" width="800" height="1040" alt="Màn hình chọn game" loading="lazy" decoding="async"></picture><span class="tag">Miễn phí · Không QC</span><h3>Game</h3><p>Pop Play cho bé, Night Play cho người lớn.</p></a>
   </div>
  </div>
 </section>
@@ -124,23 +125,26 @@ try{if(!/[?&]landing=1(&|$)/.test(location.search)&&(matchMedia("(display-mode: 
  <div class="wrap">
   <p class="kick rv">Khám Phá Vũ Trụ</p>
   <h2 id="hVt" class="rv">Bay từ Mặt Trời tới ngôi nhà của bạn</h2>
-  <p class="sub rv">Hệ Mặt Trời 3D, đặt chân xuống Sao Hỏa và Mặt Trăng, xoay địa cầu tới từng quốc gia với ảnh phố 360° và lời kể bằng giọng đọc tiếng Việt, tiếng Anh. Miễn phí, chạy ngay trên trình duyệt.</p>
+  <p class="sub rv">Hệ Mặt Trời 3D với <!--n:bodies-->28<!--/n--> thiên thể, đặt chân xuống Sao Hỏa và Mặt Trăng, xoay địa cầu tới <!--n:countries-->207<!--/n--> quốc gia: nước nào cũng có điểm đặt chân, <!--n:panos-->154<!--/n--> nước có ảnh phố 360°. Lời kể giọng Việt, Anh với phụ đề hai dòng; giao diện sáng, tối và kính mờ. Miễn phí, chạy ngay trên trình duyệt.</p>
   <div class="vt-strip">
    <a class="vt-shot rv" style="--i:0" href="/vu-tru/trai-dat/"><img src="/lp/img/vutru/trai-dat.webp" width="1000" height="750" alt="Trái Đất trong Khám Phá Vũ Trụ" loading="lazy" decoding="async"><span>Trái Đất<small>Từ quỹ đạo xuống từng quốc gia</small></span></a>
    <a class="vt-shot rv" style="--i:1" href="/vu-tru/#sao-hoa"><img src="/lp/img/vutru/dat-chan-sao-hoa.webp" width="1000" height="750" alt="Đặt chân xuống bề mặt Sao Hỏa" loading="lazy" decoding="async"><span>Đặt chân Sao Hỏa<small>Bay tới và đứng trên bề mặt</small></span></a>
    <a class="vt-shot rv" style="--i:2" href="/vu-tru/#walk-halong"><img src="/lp/img/vutru/ha-long-3d.webp" width="1000" height="750" alt="Vịnh Hạ Long dựng 3D" loading="lazy" decoding="async"><span>Vịnh Hạ Long 3D<small>Địa hình 3D, đi bộ khám phá</small></span></a>
    <a class="vt-shot rv" style="--i:3" href="/vu-tru/"><img src="/lp/img/vutru/hien-tuong.webp" width="1000" height="750" alt="Hiện tượng thiên nhiên mô phỏng trên Trái Đất" loading="lazy" decoding="async"><span>Hiện tượng<small>Nhật thực, cực quang, bão và hơn nữa</small></span></a>
+   <a class="vt-shot rv" style="--i:4" href="/vu-tru/#country-VNM"><img src="/lp/img/vutru/viet-nam.webp" width="800" height="600" alt="Bản đồ Việt Nam trên địa cầu" loading="lazy" decoding="async"><span>Việt Nam<small>Đặt chân xuống Việt Nam</small></span></a>
+   <a class="vt-shot rv" style="--i:5" href="/vu-tru/quoc-gia/"><img src="/lp/img/vutru/pho-360.webp" width="800" height="600" alt="Ảnh phố 360° tại Việt Nam" loading="lazy" decoding="async"><span>Dạo phố 360°<small>207 nước đều có điểm đặt chân</small></span></a>
+   <a class="vt-shot rv" style="--i:6" href="/vu-tru/mat-trang/"><img src="/lp/img/vutru/mat-trang.webp" width="800" height="600" alt="Bề mặt Mặt Trăng trong Khám Phá Vũ Trụ" loading="lazy" decoding="async"><span>Mặt Trăng<small>Đi bộ trên bề mặt</small></span></a>
   </div>
   <div class="vt-stats">
-   <div class="stat rv" style="--i:0"><b data-stat="bodies" data-count="28">28</b><span>thiên thể: Mặt Trời, hành tinh, mặt trăng và vật thể nhỏ</span></div>
-   <div class="stat rv" style="--i:1"><b data-stat="countries" data-count="207">207</b><span>quốc gia và vùng lãnh thổ trên địa cầu</span></div>
-   <div class="stat rv" style="--i:2"><b data-stat="panos" data-count="69">69</b><span>nước có ảnh phố 360° để đặt chân xuống</span></div>
-   <div class="stat rv" style="--i:3"><b data-stat="fx" data-count="21">21</b><span>hiện tượng thật và mô phỏng</span></div>
+   <div class="stat rv" style="--i:0"><b data-s="thiên thể" data-stat="bodies" data-count="28">28</b><span>thiên thể: Mặt Trời, hành tinh, mặt trăng và vật thể nhỏ</span></div>
+   <div class="stat rv" style="--i:1"><b data-s="quốc gia" data-stat="countries" data-count="207">207</b><span>quốc gia và vùng lãnh thổ trên địa cầu</span></div>
+   <div class="stat rv" style="--i:2"><b data-s="nước có ảnh 360°" data-stat="panos" data-count="154">154</b><span>nước có ảnh phố 360° để đặt chân xuống</span></div>
+   <div class="stat rv" style="--i:3"><b data-s="hiện tượng" data-stat="fx" data-count="21">21</b><span>hiện tượng thật và mô phỏng</span></div>
    <div class="stat rv" style="--i:4"><b class="sm">Việt · Anh</b><span>giọng đọc lời kể và phụ đề song ngữ</span></div>
   </div>
   <div class="vt-links rv"><a href="/vu-tru/#sao-hoa">Sao Hỏa</a><a href="/vu-tru/#country-VNM">Việt Nam</a><a href="/vu-tru/#walk-halong">Vịnh Hạ Long 3D</a><a href="/vu-tru/quoc-gia/">Danh sách quốc gia</a><a href="/vu-tru/mat-trang/">Mặt Trăng</a></div>
-  <a class="btn pri rv" href="/vu-tru/">Vào Khám Phá Vũ Trụ</a>
-  <p class="vt-src">Số liệu thiên thể: NASA. Dữ liệu quốc gia: Natural Earth, Wikidata, Ngân hàng Thế giới, Wikipedia (CC BY-SA). Ảnh 360°: Wikimedia Commons, ghi tác giả và giấy phép trên từng ảnh.</p>
+  <a class="btn pri rv" href="/vu-tru/"><span class="bt-l">Vào Khám Phá Vũ Trụ</span><span class="bt-s" aria-hidden="true">Xem</span></a>
+  
  </div>
 </section>
 
@@ -148,21 +152,24 @@ try{if(!/[?&]landing=1(&|$)/.test(location.search)&&(matchMedia("(display-mode: 
  <div class="wrap">
   <p class="kick rv">Khám Phá Titanic</p>
   <h2 id="hTt" class="rv">Bước lên boong RMS Titanic</h2>
-  <p class="sub rv">Con tàu 1912 dựng 3D ngày và đêm, vào các khu hạng nhất như Cầu thang lớn, xem đêm 14 rạng 15/4/1912 theo giờ tàu rồi lặn xuống xác tàu. Mỗi chi tiết ghi độ chắc chắn và nguồn. Miễn phí, chạy ngay trên trình duyệt.</p>
+  <p class="sub rv">Con tàu 1912 dựng 3D ngày và đêm, 44 khu đi bộ như Cầu thang lớn, xem đêm 14 rạng 15/4/1912 theo giờ tàu với tàu cứu hộ RMS Carpathia tới lúc rạng sáng, rồi lặn xuống xác tàu ở độ sâu 3.800 m. Mỗi chi tiết ghi độ chắc chắn và nguồn. Miễn phí, chạy ngay trên trình duyệt.</p>
   <div class="vt-strip">
    <a class="vt-shot rv" style="--i:0" href="/titanic/"><img src="/lp/img/titanic/ngay.webp" width="1000" height="750" alt="RMS Titanic ban ngày trên biển" loading="lazy" decoding="async"><span>Con tàu ban ngày<small>Xoay quanh thân tàu 269 m</small></span></a>
    <a class="vt-shot rv" style="--i:1" href="/titanic/dem-dinh-menh/"><img src="/lp/img/titanic/dem.webp" width="1000" height="750" alt="RMS Titanic về đêm dưới bầu trời sao" loading="lazy" decoding="async"><span>Đêm định mệnh<small>Từng mốc giờ, có nguồn</small></span></a>
    <a class="vt-shot rv" style="--i:2" href="/titanic/cau-thang-lon/"><img src="/lp/img/titanic/cau-thang.webp" width="1000" height="750" alt="Cầu thang lớn của Titanic dựng 3D" loading="lazy" decoding="async"><span>Cầu thang lớn<small>Nội thất hạng nhất dựng 3D</small></span></a>
    <a class="vt-shot rv" style="--i:3" href="/titanic/xac-tau/"><img src="/lp/img/titanic/xac-tau.webp" width="1000" height="750" alt="Nửa mũi xác tàu Titanic dưới đáy biển" loading="lazy" decoding="async"><span>Xác tàu<small>Lặn xuống độ sâu 3.800 m</small></span></a>
+   <a class="vt-shot rv" style="--i:4" href="/titanic/dem-dinh-menh/"><img src="/lp/img/titanic/carpathia.webp" width="800" height="600" alt="Tàu cứu hộ RMS Carpathia trong ảnh 1912" loading="lazy" decoding="async"><span>RMS Carpathia<small>Tới lúc rạng sáng, cứu 705 người</small></span></a>
+   <a class="vt-shot rv" style="--i:5" href="/titanic/chuyen-di-dau-tien/"><img src="/lp/img/titanic/chuyen-di.webp" width="800" height="600" alt="Titanic neo ngoài khơi Cherbourg, 10/4/1912" loading="lazy" decoding="async"><span>Chuyến đi đầu tiên<small>Southampton, Cherbourg, Queenstown</small></span></a>
+   <a class="vt-shot rv" style="--i:6" href="/titanic/boi-canh-lich-su/"><img src="/lp/img/titanic/boi-canh.webp" width="800" height="600" alt="Thân tàu Titanic trước giờ hạ thuỷ ở Belfast, 1911" loading="lazy" decoding="async"><span>Bối cảnh lịch sử<small>Đóng ở Belfast, 1909–1912</small></span></a>
   </div>
   <div class="vt-stats">
-   <div class="stat rv" style="--i:0"><b data-count="269">269</b><span>mét chiều dài, bốn ống khói</span></div>
-   <div class="stat rv" style="--i:1"><b data-count="16">16</b><span>mốc giờ trong đêm định mệnh, mỗi mốc có độ chắc chắn</span></div>
-   <div class="stat rv" style="--i:2"><b>3.800 m</b><span>độ sâu xác tàu, hai nửa cách nhau khoảng 600 m</span></div>
+   <div class="stat rv" style="--i:0"><b data-s="m chiều dài" data-count="269">269</b><span>mét chiều dài, bốn ống khói</span></div>
+   <div class="stat rv" style="--i:1"><b data-s="mốc giờ" data-count="16">16</b><span>mốc giờ trong đêm định mệnh, mỗi mốc có độ chắc chắn</span></div>
+   <div class="stat rv" style="--i:2"><b data-s="độ sâu xác tàu">3.800 m</b><span>độ sâu xác tàu, hai nửa cách nhau khoảng 600 m</span></div>
   </div>
   <div class="vt-links rv"><a href="/titanic/cau-thang-lon/">Cầu thang lớn</a><a href="/titanic/dem-dinh-menh/">Đêm định mệnh</a><a href="/titanic/xac-tau/">Xác tàu</a><a href="/titanic/chuyen-di-dau-tien/">Chuyến đi đầu tiên</a><a href="/titanic/boi-canh-lich-su/">Bối cảnh lịch sử</a></div>
-  <a class="btn pri rv" href="/titanic/">Vào Khám Phá Titanic</a>
-  <p class="vt-src">Nguồn: biên bản điều tra Thượng viện Mỹ và Anh 1912, Wikimedia Commons, NOAA. Cảnh 3D là dựng minh hoạ, không phải bản quét; không dựng hình ảnh người.</p>
+  <a class="btn pri rv" href="/titanic/"><span class="bt-l">Vào Khám Phá Titanic</span><span class="bt-s" aria-hidden="true">Xem</span></a>
+  
  </div>
 </section>
 
@@ -170,18 +177,20 @@ try{if(!/[?&]landing=1(&|$)/.test(location.search)&&(matchMedia("(display-mode: 
  <div class="wrap">
   <p class="kick rv">Rubik 3D</p>
   <h2 id="hRb" class="rv">Xoay, học và giải khối Rubik</h2>
-  <p class="sub rv">Khối Rubik 3D chạm là xoay một lớp, kéo ra ngoài để xoay cả khối. Học từng bước qua khoá 8 bài, gõ màu khối thật để nhận lời giải, rồi bấm giờ ngay trên điện thoại. Miễn phí, chạy ngay trên trình duyệt.</p>
+  <p class="sub rv">Khối Rubik 3D cỡ 2×2 đến 5×5: chạm là xoay một lớp, kéo ra ngoài để xoay cả khối. Học qua khoá 8 bài (có bài riêng theo cỡ), nhập màu hoặc quét khối thật bằng camera để nhận lời giải, tra 174 công thức, tập bịt mắt và bấm giờ ngay trên điện thoại. Miễn phí, chạy ngay trên trình duyệt.</p>
   <div class="vt-strip">
    <a class="vt-shot rv" style="--i:0" href="/rubik/"><img src="/lp/img/rubik/khoi.webp" width="1000" height="750" alt="Khối Rubik 3D đã xáo trong Rubik 3D" loading="lazy" decoding="async"><span>Xoay từng lớp<small>Kéo vào khối để xoay</small></span></a>
    <a class="vt-shot rv" style="--i:1" href="/rubik/cach-giai-tung-lop/"><img src="/lp/img/rubik/hoc.webp" width="1000" height="750" alt="Khoá học Rubik 8 bài" loading="lazy" decoding="async"><span>Khoá học 8 bài<small>Từ số 0 đến tự giải</small></span></a>
-   <a class="vt-shot rv" style="--i:2" href="/rubik/ky-hieu-rubik/"><img src="/lp/img/rubik/giai.webp" width="1000" height="750" alt="Màn nhập màu để giải khối Rubik" loading="lazy" decoding="async"><span>Giải giúp<small>Nhập màu, nhận lời giải</small></span></a>
+   <a class="vt-shot rv" style="--i:2" href="/rubik/ky-hieu-rubik/"><img src="/lp/img/rubik/giai.webp" width="1000" height="750" alt="Màn nhập màu để giải khối Rubik" loading="lazy" decoding="async"><span>Giải giúp<small>Nhập màu hoặc quét camera</small></span></a>
    <a class="vt-shot rv" style="--i:3" href="/rubik/"><img src="/lp/img/rubik/gio.webp" width="1000" height="750" alt="Bấm giờ giải khối Rubik" loading="lazy" decoding="async"><span>Hẹn giờ<small>Ao5, Ao12 và kỷ lục</small></span></a>
+   <a class="vt-shot rv" style="--i:4" href="/rubik/"><img src="/lp/img/rubik/co-5x5.webp" width="800" height="600" alt="Khối Rubik 5×5 trong Rubik 3D" loading="lazy" decoding="async"><span>Cỡ 2×2 đến 5×5<small>Học, giải, hẹn giờ theo từng cỡ</small></span></a>
   </div>
   <div class="vt-links rv"><a href="/rubik/cach-giai-tung-lop/">Cách giải từng lớp</a><a href="/rubik/ky-hieu-rubik/">Đọc ký hiệu Rubik</a></div>
-  <a class="btn pri rv" href="/rubik/">Vào Rubik 3D</a>
+  <a class="btn pri rv" href="/rubik/"><span class="bt-l">Vào Rubik 3D</span><span class="bt-s" aria-hidden="true">Xem</span></a>
  </div>
 </section>
 
+<div class="m-apps">
 <section class="sec" id="hocvui" aria-labelledby="hLearn">
  <div class="wrap feat">
   <div class="copy">
@@ -189,9 +198,9 @@ try{if(!/[?&]landing=1(&|$)/.test(location.search)&&(matchMedia("(display-mode: 
    <h2 id="hLearn" class="rv">Học mà chơi cho bé lớp 1–5</h2>
    <p class="sub rv">Toán, Tiếng Việt, Tiếng Anh theo chương trình GDPT 2018. Mỗi chủ đề là một trò chơi nhỏ, học đến đâu chơi đến đó.</p>
    <ul class="pts rv"><li><b>Học bằng chơi:</b> bé chọn một người bạn đồng hành riêng cho từng môn.</li><li><b>Bố mẹ yên tâm:</b> báo cáo mỗi tối, hẹn giờ và khoá màn hình.</li></ul>
-   <a class="btn pri rv" href="/hoc/">Vào Học Vui</a>
+   <a class="btn pri rv" href="/hoc/"><span class="bt-l">Vào Học Vui</span><span class="bt-s" aria-hidden="true">Xem</span></a>
   </div>
-  <div class="pic rv"><img src="/lp/img/worlds/hocvui.webp" width="1000" height="750" alt="Học Vui: chọn người bạn đồng hành" loading="lazy" decoding="async"></div>
+  <div class="pic rv"><picture><source media="(min-width:601px) and (max-width:1199px)" srcset="/lp/img/tiles/hocvui.webp"><img src="/lp/img/worlds/hocvui.webp" width="1000" height="750" alt="Học Vui: chọn người bạn đồng hành" loading="lazy" decoding="async"></picture></div>
  </div>
 </section>
 
@@ -201,9 +210,9 @@ try{if(!/[?&]landing=1(&|$)/.test(location.search)&&(matchMedia("(display-mode: 
    <p class="kick rv">Ngoại Ngữ</p>
    <h2 id="hLang" class="rv">Luyện nói tiếng Anh, Nhật, Hàn với AI</h2>
    <p class="sub rv">Nói chuyện với linh vật Bubi và luyện câu ngắn theo tình huống ngay trên web, không cài app. Bé dưới 13 tuổi có lọc nội dung an toàn. Có gói AI trả phí nếu muốn luyện nhiều hơn.</p>
-   <div class="mini rv"><a href="/ngoaingu/hoc/">Vào Trung tâm học</a><a href="/ngoaingu/">Tìm hiểu thêm</a></div>
+   <div class="mini rv"><a href="/ngoaingu/hoc/"><span class="bt-l">Vào Trung tâm học</span><span class="bt-s" aria-hidden="true">Xem</span></a><a href="/ngoaingu/">Tìm hiểu thêm</a></div>
   </div>
-  <div class="pic rv"><img src="/lp/img/worlds/ngoaingu.webp" width="1000" height="750" alt="Ngoại Ngữ: chọn độ tuổi để bắt đầu" loading="lazy" decoding="async"></div>
+  <div class="pic rv"><picture><source media="(min-width:601px) and (max-width:1199px)" srcset="/lp/img/tiles/ngoaingu.webp"><img src="/lp/img/worlds/ngoaingu.webp" width="1000" height="750" alt="Ngoại Ngữ: chọn độ tuổi để bắt đầu" loading="lazy" decoding="async"></picture></div>
  </div>
 </section>
 
@@ -213,32 +222,47 @@ try{if(!/[?&]landing=1(&|$)/.test(location.search)&&(matchMedia("(display-mode: 
    <p class="kick rv">Tin học</p>
    <h2 id="hCs" class="rv">Tin học lớp 3–12, học bằng thao tác thật</h2>
    <p class="sub rv">Từ làm quen máy tính, soạn thảo, lập trình kéo-thả đến Python cơ bản: bài học tương tác chạy ngay trên trình duyệt, mở dần theo từng lớp.</p>
-   <a class="btn pri rv" href="/tinhoc/">Chọn lớp của em</a>
+   <a class="btn pri rv" href="/tinhoc/"><span class="bt-l">Chọn lớp của em</span><span class="bt-s" aria-hidden="true">Xem</span></a>
   </div>
-  <div class="pic tall rv"><img src="/lp/img/worlds/tinhoc.webp" width="840" height="1120" alt="Tin học: chọn lớp 3 đến 12" loading="lazy" decoding="async"></div>
+  <div class="pic tall rv"><picture><source media="(min-width:601px) and (max-width:1199px)" srcset="/lp/img/tiles/tinhoc.webp"><img src="/lp/img/worlds/tinhoc.webp" width="840" height="1120" alt="Tin học: chọn lớp 3 đến 12" loading="lazy" decoding="async"></picture></div>
  </div>
 </section>
 
+</div>
 <section class="sec alt" id="game" aria-labelledby="hGames">
  <div class="wrap">
   <p class="kick rv">Game</p>
   <h2 id="hGames" class="rv">Chọn một game, chơi liền</h2>
   <p class="sub rv">Pop Play: 20 game cho bé. Night Play: 41 game giải toả đậm chất Việt. Không quảng cáo, mở lên là chơi.</p>
   <div class="games">
-   <a class="gcard rv" style="--i:0" href="/popplay/#pop-fly"><span class="gi" aria-hidden="true">🐦</span><b>Chim Bay Học Vui</b><small>Bay và nhặt chữ liên tục.</small></a>
-   <a class="gcard rv" style="--i:1" href="/popplay/#con-vat-an-so"><span class="gi" aria-hidden="true">🐊</span><b>Con Vật Ăn Số</b><small>Cho con vật ăn những con số trôi trên màn hình.</small></a>
-   <a class="gcard rv" style="--i:2" href="/cozyplay/#dap-deadline"><span class="gi" aria-hidden="true">⏰</span><b>Đập Deadline</b><small>Đếm ngược thời gian, combo, đập liên tục.</small></a>
-   <a class="gcard rv" style="--i:3" href="/cozyplay/#shipper-sieu-toc"><span class="gi" aria-hidden="true">📦</span><b>Shipper Siêu Tốc</b><small>Chạy giao hàng thời gian thực.</small></a>
+   <div class="gcol">
+    <a class="gcard rv" style="--i:0" href="/popplay/#pop-fly"><span class="gi" aria-hidden="true"><img src="/lp/img/games/pop-fly.webp" width="56" height="56" alt="" loading="lazy" decoding="async"></span><span class="gt"><b>Chim Bay Học Vui</b><small>Bay và nhặt chữ</small></span><span class="gp" aria-hidden="true">Chơi</span></a>
+    <a class="gcard rv" style="--i:1" href="/popplay/#con-vat-an-so"><span class="gi" aria-hidden="true"><img src="/lp/img/games/con-vat-an-so.webp" width="56" height="56" alt="" loading="lazy" decoding="async"></span><span class="gt"><b>Con Vật Ăn Số</b><small>Cho thú ăn số, học toán</small></span><span class="gp" aria-hidden="true">Chơi</span></a>
+    <a class="gcard rv" style="--i:2" href="/cozyplay/#dap-deadline"><span class="gi" aria-hidden="true"><img src="/lp/img/games/dap-deadline.webp" width="56" height="56" alt="" loading="lazy" decoding="async"></span><span class="gt"><b>Đập Deadline</b><small>Đếm ngược, đập combo</small></span><span class="gp" aria-hidden="true">Chơi</span></a>
+   </div>
+   <div class="gcol">
+    <a class="gcard rv" style="--i:3" href="/cozyplay/#shipper-sieu-toc"><span class="gi" aria-hidden="true"><img src="/lp/img/games/shipper-sieu-toc.webp" width="56" height="56" alt="" loading="lazy" decoding="async"></span><span class="gt"><b>Shipper Siêu Tốc</b><small>Chạy giao hàng thật nhanh</small></span><span class="gp" aria-hidden="true">Chơi</span></a>
+    <a class="gcard rv gx" style="--i:4" href="/popplay/#dau-toan-danh-quai"><span class="gi" aria-hidden="true"><img src="/lp/img/games/dau-toan-danh-quai.webp" width="56" height="56" alt="" loading="lazy" decoding="async"></span><span class="gt"><b>Đấu Toán Đánh Quái</b><small>Giải phép tính để đánh quái</small></span><span class="gp" aria-hidden="true">Chơi</span></a>
+    <a class="gcard rv gx" style="--i:5" href="/cozyplay/#ban-bi-khe-hep"><span class="gi" aria-hidden="true"><img src="/lp/img/games/ban-bi-khe-hep.webp" width="56" height="56" alt="" loading="lazy" decoding="async"></span><span class="gt"><b>Bắn Bi Qua Khe Hẹp</b><small>Kéo ná, bắn bi lọt khe</small></span><span class="gp" aria-hidden="true">Chơi</span></a>
+   </div>
+   <div class="gcol">
+    <a class="gcard rv gx" style="--i:6" href="/cozyplay/#noi-doi"><span class="gi" aria-hidden="true"><img src="/lp/img/games/noi-doi.webp" width="56" height="56" alt="" loading="lazy" decoding="async"></span><span class="gt"><b>Nối Đôi</b><small>Nối hai thẻ giống nhau</small></span><span class="gp" aria-hidden="true">Chơi</span></a>
+    <a class="gcard rv gx" style="--i:7" href="/cozyplay/#xay-cau-tre"><span class="gi" aria-hidden="true"><img src="/lp/img/games/xay-cau-tre.webp" width="56" height="56" alt="" loading="lazy" decoding="async"></span><span class="gt"><b>Xây Cầu Tre</b><small>Dựng cầu cho xe qua sông</small></span><span class="gp" aria-hidden="true">Chơi</span></a>
+    <a class="gcard rv gx" style="--i:8" href="/popplay/#thap-vong-mau"><span class="gi" aria-hidden="true"><img src="/lp/img/games/thap-vong-mau.webp" width="56" height="56" alt="" loading="lazy" decoding="async"></span><span class="gt"><b>Tháp Vòng Màu</b><small>Chuyển tháp vòng sang cột cờ</small></span><span class="gp" aria-hidden="true">Chơi</span></a>
+   </div>
   </div>
-  <div class="gnote rv"><span>Không cần tài khoản.</span><span><a class="btn ghost" href="/play/" data-play>Xem tất cả game</a></span></div>
+  <div class="gnote rv"><span>Không cần tài khoản.</span><span><a class="btn ghost" href="/play/" data-play>Xem tất cả</a></span></div>
  </div>
 </section>
 
+<div class="m-info">
+<p class="m-info-h">Thông tin thêm</p>
 <section class="sec" id="phuhuynh" aria-labelledby="hParents">
  <div class="wrap">
   <p class="kick rv">Bố mẹ và riêng tư</p>
   <h2 id="hParents" class="rv">Bố mẹ nắm quyền, dữ liệu ở lại với bạn</h2>
   <p class="sub rv">Pop Play có khu vực riêng cho phụ huynh, miễn phí, không cần tài khoản.</p>
+  <details class="m-more" open><summary>Bố mẹ quản lý được gì</summary>
   <div class="pgrid">
    <article class="pcard glass rv" style="--i:0"><span class="pi" aria-hidden="true">⏱</span><div><h3>Hẹn giờ chơi mỗi ngày</h3><p>Chọn 15, 30, 45, 60, 90 hoặc 120 phút mỗi ngày. Hết giờ, game dừng và bé thấy lời nhắn đi nghỉ.</p></div></article>
    <article class="pcard glass rv" style="--i:1"><span class="pi" aria-hidden="true">🔒</span><div><h3>Khoá màn hình chơi</h3><p>Khi bé chơi, nút thoát được ẩn; muốn thoát phải qua cổng phụ huynh (giữ ổ khoá 3 giây, trả lời câu hỏi người lớn).</p></div></article>
@@ -246,13 +270,15 @@ try{if(!/[?&]landing=1(&|$)/.test(location.search)&&(matchMedia("(display-mode: 
    <article class="pcard glass rv" style="--i:3"><span class="pi" aria-hidden="true">🛡</span><div><h3>Nói thẳng về dữ liệu</h3><p>Không quảng cáo, không cookie theo dõi, không bán dữ liệu. Chỉ đếm ẩn danh lượt mở và game được chơi; Pop Play không tài khoản, không ô gõ tên.</p></div></article>
   </div>
   <p class="fine rv">Khoá toàn màn hình phụ thuộc trình duyệt; trên iPhone hãy thêm Pop Play vào Màn hình chính. Ảnh/video chia sẻ tạo ngay trên máy, không tải lên.</p>
-  <div class="cta-row rv"><a class="btn pri" href="/popplay/">Thử Pop Play</a><a class="btn ghost" href="/privacy.html">Đọc Chính sách bảo mật</a></div>
+  </details>
+  <div class="cta-row rv"><a class="btn pri" href="/popplay/">Thử Pop Play</a><a class="btn ghost" href="/privacy.html">Chính sách bảo mật</a></div>
  </div>
 </section>
 
 <section class="sec" id="hoi" aria-labelledby="hFaq">
  <div class="wrap">
   <h2 id="hFaq" class="rv">Câu hỏi thường gặp</h2>
+  <details class="m-more" open><summary>Câu hỏi thường gặp<span class="m-ct">11</span></summary>
   <div class="faq rv">
    <details><summary>Chơi có mất tiền không?</summary><p>Chơi miễn phí tất cả game, không cần tài khoản.</p></details>
    <details><summary>Khám Phá Vũ Trụ có miễn phí không?</summary><p>Có. Khám Phá Vũ Trụ mở miễn phí ngay trên trình duyệt, không cần tài khoản.</p></details>
@@ -267,11 +293,19 @@ try{if(!/[?&]landing=1(&|$)/.test(location.search)&&(matchMedia("(display-mode: 
    <details><summary>Số liệu trong Khám Phá Vũ Trụ lấy từ đâu?</summary><p>Số liệu thiên thể lấy từ NASA (Planetary Fact Sheet, Solar System Exploration, JPL). Dữ liệu quốc gia từ Natural Earth, Wikidata, Ngân hàng Thế giới và Wikipedia (CC BY-SA); ảnh 360° từ Wikimedia Commons, có ghi tác giả và giấy phép trên từng ảnh.</p></details>
 
   </div>
+  </details>
  </div>
 </section>
-  </div>
+
+<section class="sec m-notes" aria-label="Nguồn &amp; ghi chú">
+ <div class="wrap">
+  <details class="m-more" open><summary>Nguồn &amp; ghi chú</summary>
+   <p class="vt-src"><b>Khám Phá Vũ Trụ.</b> Số liệu thiên thể: NASA. Dữ liệu quốc gia: Natural Earth, Wikidata, Ngân hàng Thế giới, Wikipedia (CC BY-SA). Ảnh 360°: Wikimedia Commons, ghi tác giả và giấy phép trên từng ảnh.</p><p class="vt-src"><b>Khám Phá Titanic.</b> Nguồn: biên bản điều tra Thượng viện Mỹ và Anh 1912, Wikimedia Commons, NOAA. Cảnh 3D là dựng minh hoạ, không phải bản quét; không dựng hình ảnh người.</p>
+  </details>
  </div>
 </section>
+<button type="button" class="m-fbrow">Góp ý</button>
+</div>
 
 <section class="sec endcta">
  <div class="wrap">
@@ -279,6 +313,7 @@ try{if(!/[?&]landing=1(&|$)/.test(location.search)&&(matchMedia("(display-mode: 
   <div class="cta-row rv"><a class="btn pri" href="/vu-tru/">Khám phá vũ trụ</a><a class="btn ghost" href="/play/" data-play>Chơi game ngay</a></div>
  </div>
 </section>
+<script>matchMedia("(max-width:1199px)").matches&&document.querySelectorAll("details.m-more").forEach(function(d){d.open=false})</script>
 </main>
 
 <!--np-footer:start-->
@@ -287,14 +322,15 @@ try{if(!/[?&]landing=1(&|$)/.test(location.search)&&(matchMedia("(display-mode: 
   <div class="np-ft-brand">
    <a class="np-ft-logo" href="/" aria-label="Night Play, trang chủ"><img src="/lp/img/logo.svg" width="34" height="34" alt="">Night Play</a>
    <p class="np-ft-tag">Night Play — chơi, học và khám phá. Miễn phí, không quảng cáo.</p>
-   <div class="np-ft-ctl"><a class="np-ft-lang" href="/en/" hreflang="en" lang="en" data-set-lang="en">English</a>
-    <button type="button" class="np-ft-th" role="switch" aria-checked="false" aria-label="Giao diện tối"><span class="np-ft-thk"></span><span class="np-ft-thl">Giao diện tối</span></button></div>
+   <div class="np-ft-ctl"><a class="np-ft-lang" href="/en/" hreflang="en" lang="en" data-set-lang="en">English</a></div>
   </div>
   <nav class="np-ft-cols" aria-label="Chân trang"><section class="np-ft-col"><h3 class="np-ft-h"><button type="button" class="np-ft-tg" aria-expanded="true" aria-controls="npft0"><span>KHÁM PHÁ</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></h3><ul id="npft0"><li><a href="/vu-tru/">Hệ Mặt Trời 3D</a></li><li><a href="/vu-tru/#earth">Trái Đất và 207 nước</a></li><li><a href="/vu-tru/quoc-gia/">Đặt chân 360°</a></li><li><a href="/titanic/">Khám Phá Titanic 3D</a></li><li><a href="/titanic/?go=dem-dinh-menh">Đêm định mệnh</a></li><li><a href="/rubik/">Rubik 3D</a></li><li><a href="/moi/">Mới ra mắt</a></li></ul></section><section class="np-ft-col"><h3 class="np-ft-h"><button type="button" class="np-ft-tg" aria-expanded="true" aria-controls="npft1"><span>HỌC</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></h3><ul id="npft1"><li><a href="/hoc/">Học Vui lớp 1–5</a></li><li><a href="/tinhoc/">Tin học lớp 3–12</a></li><li><a href="/hoc/phu-huynh/">Bố mẹ và riêng tư</a></li></ul></section><section class="np-ft-col"><h3 class="np-ft-h"><button type="button" class="np-ft-tg" aria-expanded="true" aria-controls="npft2"><span>NGOẠI NGỮ</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></h3><ul id="npft2"><li><a href="/ngoaingu/tu-vung/?lang=en">Tiếng Anh</a></li><li><a href="/ngoaingu/tu-vung/?lang=ja">Tiếng Nhật</a></li><li><a href="/ngoaingu/tu-vung/?lang=ko">Tiếng Hàn</a></li><li><a href="/ngoaingu/hoc/">Trung tâm học</a></li><li><a href="/ngoaingu/lo-trinh/">Lộ trình 7 và 30 ngày</a></li><li><a href="/ngoaingu/tinh-huong/">Kho tình huống</a></li><li><a href="/ngoaingu/cong-cu/">Kiểm lỗi ngữ pháp</a></li></ul></section><section class="np-ft-col"><h3 class="np-ft-h"><button type="button" class="np-ft-tg" aria-expanded="true" aria-controls="npft3"><span>GAME</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></h3><ul id="npft3"><li><a href="/popplay/">Pop Play</a></li><li><a href="/cozyplay/">Cozy và Night Play</a></li><li><a href="/play/">Tất cả game</a></li><li><a href="/moi/">Mới ra mắt</a></li><li><a href="/join.html?lang=vi">Nhập mã bạn bè</a></li></ul></section><section class="np-ft-col"><h3 class="np-ft-h"><button type="button" class="np-ft-tg" aria-expanded="true" aria-controls="npft4"><span>HỖ TRỢ VÀ PHÁP LÝ</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></h3><ul id="npft4"><li><a href="mailto:support@nightplay.vn" class="np-ft-mailink"><span class="np-ft-lbl">Liên hệ:</span><span class="np-ft-mail">support@nightplay.vn</span></a></li><li><a href="/gop-y/">Góp ý</a></li><li><a href="/privacy.html">Chính sách bảo mật</a></li><li><a href="/terms.html">Điều khoản sử dụng</a></li><li><a href="/documents.html?lang=vi">Tài liệu</a></li><li><a href="/voice.html?lang=vi">Giọng đọc</a></li><li><a href="/ngoaingu/nguon-du-lieu/">Nguồn dữ liệu và ảnh</a></li><li><a href="/san-pham/">Giới thiệu sản phẩm</a></li><li><a href="/bai-viet/">Bài viết</a></li></ul></section></nav>
  </div>
  <div class="np-ft-base"><div class="np-ft-in2">
   <p class="np-ft-copy"><span>&copy; <span id="yr">2026</span> Night Play</span><span class="np-ft-sep" aria-hidden="true">·</span><span>Không quảng cáo · Không bán dữ liệu</span><span class="np-ft-pv"><span class="np-ft-sep" aria-hidden="true">·</span><a href="/privacy.html">Chính sách bảo mật</a></span></p>
+  <details class="np-ft-legal" open><summary>Thông tin pháp lý</summary>
   <div id="operator" class="op" hidden></div>
+  </details>
   <a class="np-ft-bct" href="https://online.gov.vn/nen-tang/b8cbe783-cdb4-45c1-ab08-80acf4fb7079" target="_blank" rel="noopener" title="Đã xác nhận với Bộ Công Thương"><img src="https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaThongBao.png" alt="Đã thông báo Bộ Công Thương" width="118" height="44" style="height:44px;width:118px" loading="lazy"></a>
  </div></div>
 </footer>

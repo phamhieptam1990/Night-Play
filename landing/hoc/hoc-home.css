@@ -1,0 +1,30 @@
+/* Trang Học Vui (/hoc/, /en/hoc/) kiểu trang chủ: chỉ phần RIÊNG của trang; khối dùng chung ở lp/np-ui-*.css. Sinh HTML: scripts/hoc/build-hoc-home.js. */
+.ui-page .ui-wrap { position: relative; }
+.ui-hero { min-height: 148px; }
+.ui-hero b, .ui-hero span { position: relative; z-index: 1; max-width: 44%; }
+.ui-hero img { position: absolute; z-index: 0; width: auto; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .35)); }
+.ui-hero .h1 { right: 33%; bottom: -4px; height: 44%; }
+.ui-hero .h2 { right: 1%; bottom: -4px; height: 54%; }
+.ui-hero .h3 { right: 17%; bottom: -4px; height: 68%; z-index: 1; }
+@media (min-width: 601px) { .ui-hero { min-height: 250px; } .ui-hero b, .ui-hero span { max-width: 50%; } }
+.ui-card .vscr { background: #05060f; }
+.ui-card .vscr .vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vplay, .vsnd { position: absolute; display: grid; place-items: center; border: 0; cursor: pointer; color: #fff; border-radius: 50%; background: rgba(10, 12, 28, .66); }
+.vsnd { right: 8px; bottom: 8px; }
+.vplay:focus-visible, .vsnd:focus-visible { outline: 3px solid var(--h-cy); outline-offset: 2px; }
+.ui-group details > ol, .ui-group details > ul { padding-left: 1.2em; list-style: decimal; }
+.ui-group details > ul { list-style: disc; }
+.ui-faq details { margin: 0; border-top: .5px solid var(--h-line); }
+.ui-faq details:first-child { border-top: 0; }
+.ui-faq summary { min-height: 48px; padding: 6px 28px 6px 0; font-weight: 600; }
+.ui-faq summary::before { display: none; }
+.ui-faq summary::after { right: 4px; }
+.ui-faq details > p { margin: 0 0 12px; }
+.i-how { --ic: #b0540a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+.i-feat { --ic: #7440e0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z'/%3E%3C/svg%3E"); }
+.i-safe { --ic: #08805a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z'/%3E%3C/svg%3E"); }
+.i-parent { --ic: #1f6fd1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 018 0v3'/%3E%3C/svg%3E"); }
+.i-faq { --ic: #c81e6c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9.5 9.5a2.5 2.5 0 114 2c-1 .6-1.5 1.1-1.5 2.2M12 17h.01'/%3E%3C/svg%3E"); }
+.i-src { --ic: #b0540a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h10a4 4 0 014 4v12H9a4 4 0 01-4-4z'/%3E%3Cpath d='M9 9h6M9 13h6'/%3E%3C/svg%3E"); }
+.i-fb { --ic: #7440e0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H11l-4.5 3.5V16H4z'/%3E%3C/svg%3E"); }
+.ui-page { overflow-x: hidden; }

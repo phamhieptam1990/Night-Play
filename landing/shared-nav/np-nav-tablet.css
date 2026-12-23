@@ -1,0 +1,20 @@
+/* iPad dọc/ngang + màn cảm ứng 600-1199px: bấm mục trên thanh -> POPOVER thả xuống dưới thanh (không phải bottom sheet).
+   600-899: lưới 2 cột; 900-1199: 3 cột; thẻ nổi bật thành băng ngang gọn trên đầu. Desktop chuột >=1200 giữ bố cục mega-panel (np-nav-explore.css). */
+@media (min-width: 600px) and (max-width: 1199px) {
+  .np-mega { padding-top: calc(var(--np-top) - 4px); }
+  .np-mwrap { width: min(var(--np-pw, 720px), 100%); border-radius: 22px; }
+  .np-mwrap:has(.np-mp:not([hidden]) .np-cols[data-n="3"]) { --np-pw: 980px; }
+  .np-mp { padding: 18px 20px 0; }
+  .np-mp-in { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .np-mp-in .np-feat { order: -1; min-height: 112px; padding: 14px 18px; border-radius: 18px; }
+  .np-feat b { font-size: 1.2rem; }
+  .np-cols { gap: 18px 24px; }
+  .np-strip { margin: 16px -20px 0; padding: 12px 20px; }
+  .np-mt small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .np-mh b { overflow-wrap: normal; text-wrap: pretty; }
+  .np-mi { min-height: 56px; }
+}
+@media (min-width: 600px) and (max-width: 899px) { .np-cols[data-n="3"] { display: block; column-count: 2; column-gap: 24px; } .np-cols[data-n="3"] .np-col { break-inside: avoid; margin-bottom: 18px; } .np-mwrap:has(.np-mp:not([hidden]) .np-cols[data-n="3"]) { --np-pw: 720px; } }
+/* mọi cỡ thanh trên: mô tả mục kẹp 2 dòng, tiêu đề mục không bị bẻ giữa từ */
+@media (min-width: 600px) { .np-mt small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .np-mh b { overflow-wrap: normal; } }
+@media (min-width: 1200px) { .np-mp-in { grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); } }

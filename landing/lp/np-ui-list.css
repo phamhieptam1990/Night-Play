@@ -1,0 +1,29 @@
+/* np-ui-list: .ui-list = "Thông tin thêm" kiểu iOS inset grouped list (hàng 52px, icon squircle --ic, chevron, <details> đóng/mở, 1 khối bo 16px, vạch .5px);
+   .ui-cta = tiêu đề ngắn + MỘT nút chính + link chữ. Hàng link thường: <a class="ui-row">. Chỉ token --h-*. */
+.ui-list { margin: 8px var(--m-page) 0; }
+.ui-list-h { margin: 0 4px 8px; font-size: .8125rem; font-weight: 700; letter-spacing: .02em; color: var(--h-mut); }
+.ui-group { border: .5px solid var(--h-line); border-radius: 16px; background: var(--h-card); overflow: hidden; }
+.ui-group > * + * { border-top: .5px solid var(--h-line); }
+.ui-row, .ui-group summary { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; margin: 0; padding: 8px 40px 8px 14px; color: var(--h-ink); font: 600 .9375rem/1.25 var(--font); list-style: none; cursor: pointer; }
+.ui-group summary::-webkit-details-marker { display: none; }
+.ui-row::before, .ui-group summary::before { content: ""; flex: none; width: 30px; height: 30px; border-radius: 9px; background: var(--ic, #7440e0) center / 18px 18px no-repeat; }
+.ui-row::after, .ui-group summary::after { content: ""; position: absolute; right: 18px; top: 50%; width: 8px; height: 8px; margin-top: -5px; border: solid var(--h-mut); border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform .2s; }
+.ui-group details[open] > summary::after { transform: rotate(45deg); margin-top: -7px; }
+.ui-group details > :not(summary) { margin: 0 14px 12px; font-size: .9375rem; line-height: 1.5; color: var(--h-ink); }
+.ui-group details > :not(summary):is(ul, ol) { padding-left: 1.2em; list-style: disc; }
+.ui-group details a { color: var(--h-acc); text-decoration: underline; text-underline-offset: 2px; }
+.ui-group details p + p, .ui-group details li + li { margin-top: 8px; }
+.ui-cta { padding: 26px 0 20px; text-align: center; }
+.ui-cta h2 { font-size: 1.3125rem; }
+.ui-cta .ui-cta-in { display: grid; gap: 4px; margin-top: 14px; }
+.ui-cta .btn.pri { min-height: 52px; font-size: 1rem; }
+.ui-cta .ui-link { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; color: var(--h-acc); font: 600 .9375rem/1.2 var(--font); }
+@media (min-width: 601px) {
+  .ui-list { width: calc(100% - 2 * var(--m-page)); max-width: 680px; margin: 14px auto 0; }
+  .ui-list-h { font-size: .875rem; }
+  .ui-row, .ui-group summary { min-height: 56px; font-size: 1rem; }
+  .ui-cta { padding: 34px 0 28px; }
+  .ui-cta h2 { font-size: 1.75rem; }
+  .ui-cta .ui-cta-in { max-width: 360px; margin-inline: auto; }
+}
+.ui-group details li > a { display: block; padding: 11px 0; }

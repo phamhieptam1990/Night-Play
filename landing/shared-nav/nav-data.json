@@ -130,7 +130,7 @@
         "en": "New"
        },
        "foot": true,
-       "ic": "explore"
+       "ic": "ship"
       },
       {
        "id": "tt-night",
@@ -208,7 +208,7 @@
         "en": "New"
        },
        "foot": true,
-       "ic": "game"
+       "ic": "cube"
       },
       {
        "id": "rb-solve",
@@ -321,7 +321,7 @@
         "en": "Grades 1–5"
        },
        "foot": true,
-       "ic": "smile"
+       "ic": "hoc"
       },
       {
        "id": "toan",

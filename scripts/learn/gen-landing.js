@@ -244,12 +244,9 @@ ${s.exam ? `<section class="sec" id="luyenthi"><div class="wrap">
 
 const { hubPage, parentPage } = require("./gen-landing-pages.js")({ L, BASE, SUBJ, MAS, S, CLS, mi, asset, esc, KEY, MK, mbtn, menuHtml, HUBT, PAR });
 
+/* Trang môn (/hoc/<môn>/) và trang tổng (/hoc/) KHÔNG sinh ở đây nữa: dùng scripts/hoc/build-hoc-subject.js + build-hoc-home.js (khuôn trang chủ). page()/hubPage() giữ lại chỉ để tham chiếu. */
+/* Trang môn (/hoc/<môn>/) và trang tổng (/hoc/) KHÔNG sinh ở đây nữa: dùng scripts/hoc/build-hoc-subject.js + build-hoc-home.js (khuôn trang chủ). */
 let n = 0;
-for (const l of ["vi", "en"]) for (const sl of SUBJ) {
-  const dir = path.join(root, "landing", l === "vi" ? "hoc" : "en/hoc", sl);
-  fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "index.html"), guard(dir, page(l, sl))); n++;
-}
-for (const l of ["vi", "en"]) { const dir = path.join(root, "landing", l === "vi" ? "hoc" : "en/hoc"); fs.writeFileSync(path.join(dir, "index.html"), guard(dir, hubPage(l))); n++;
+for (const l of ["vi", "en"]) { const dir = path.join(root, "landing", l === "vi" ? "hoc" : "en/hoc");
   const pd = path.join(dir, PAR[l].slug); fs.mkdirSync(pd, { recursive: true }); fs.writeFileSync(path.join(pd, "index.html"), guard(pd, parentPage(l))); n++; }
-console.log("✓ đã sinh", n, "trang landing Học Vui (gồm 2 trang hub /hoc/)");
+console.log("✓ đã sinh", n, "trang phụ huynh Học Vui");

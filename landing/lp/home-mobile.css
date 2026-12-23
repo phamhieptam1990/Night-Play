@@ -1,0 +1,55 @@
+/* Trang chủ MOBILE (<=600px), phần 1: hero gọn, lưới "Thế giới" 3 cột, các "kệ" Vũ Trụ / Titanic / Rubik (dải ảnh cuộn ngang + chip).
+   Chỉ nạp ở <=600px (media trên thẻ link). Màu chỉ dùng token --h-* (tự đúng sáng/tối/kính); các kệ nền không gian luôn tối nên dùng chữ sáng cố định như cũ.
+   Phần 2 (hàng Học Vui/Ngoại Ngữ/Tin học, Game, Bố mẹ, FAQ, CTA): home-mobile-2.css. */
+:root { --m-page: 16px; }
+.wrap { padding-inline: var(--m-page); }
+/* chữ ẩn về mặt thị giác nhưng vẫn nằm trong DOM (SEO/đọc màn hình) */
+.sec .sub, .hero .lead, .world p, .feat .pts, .stat span, .hero .badges, .scrollhint { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.btn.pri .bt-l, .mini a .bt-l { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.btn.pri .bt-s, .mini a .bt-s { display: inline; }
+
+/* ---------- hero: tiêu đề + 1 dòng phụ + 2 nút, vừa 1 màn ---------- */
+.hero { min-height: min(calc(100svh - var(--np-stack, 0px)), 640px); }
+.hero-in { padding-top: calc(var(--np-top, 0px) + env(safe-area-inset-top, 0px) + 16px); padding-bottom: 20px; }
+.hero h1 { font-size: clamp(1.75rem, 8.5vw, 2.4rem); }
+html[data-ng-fs="3"] .hero h1, html[data-ng-fs="4"] .hero h1 { font-size: 1.6rem; }
+html[data-ng-fs="3"] .hero .lead { display: none; }
+.hero .cta { grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); margin-top: 18px; }
+.hero .btn { min-height: 48px; padding: 0 14px; }
+
+/* ---------- Thế giới: 1 ô rộng + lưới 3 cột ô nhỏ ---------- */
+.sec { padding: 22px 0; }
+#thegioi .kick { margin-bottom: 2px; }
+#thegioi h2 { font-size: 1.375rem; }
+.worlds { margin-top: 14px; gap: 16px 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* ô nhỏ kiểu biểu tượng app: hình chủ thể sạch (lp/img/tiles, sinh bởi scripts/home/build-tiles.js) + tên DƯỚI ô, 1 dòng */
+.world picture { display: contents; }
+.world, .world.tt, .world.rb { grid-column: auto; min-height: 0; padding: 0; gap: 8px; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; color: var(--h-ink); justify-content: flex-start; }
+.world img, .world.tt img, .world.rb img { position: relative; inset: auto; z-index: 0; aspect-ratio: 1; width: 100%; height: auto; border-radius: 24%; object-fit: cover; object-position: 50% 50%; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .45), inset 0 0 0 .5px rgba(255, 255, 255, .12); }
+.world::after, .world.tt::after, .world.rb::after, .world .tag { display: none; }
+.world h3, .world.tt h3, .world.rb h3 { text-align: center; width: 100%; font-size: .8125rem; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; white-space: nowrap; }
+.world .wl { display: none; }
+/* Vũ Trụ: ô rộng, tên nằm trên ảnh tối và trống */
+.world.vt { grid-column: 1 / -1; min-height: 132px; padding: 14px; justify-content: flex-end; border-radius: 24px; overflow: hidden; color: #f4f5ff; background: #0c0e1d; box-shadow: 0 8px 22px -10px rgba(0, 0, 0, .5); }
+.world.vt img { position: absolute; inset: 0; z-index: -2; aspect-ratio: auto; height: 100%; border-radius: 0; box-shadow: none; object-position: 30% 50%; }
+.world.vt::after { display: block; background: linear-gradient(180deg, rgba(6, 8, 18, 0) 30%, rgba(6, 8, 18, .88) 100%); }
+.world.vt h3 { font-size: 1.25rem; text-align: left; }
+html[data-ng-fs="2"] .worlds, html[data-ng-fs="3"] .worlds, html[data-ng-fs="4"] .worlds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html[data-ng-fs="2"] .world h3, html[data-ng-fs="3"] .world h3, html[data-ng-fs="4"] .world h3 { white-space: normal; }
+
+/* ---------- kệ kiểu App Store: 2 lớp = đầu kệ (tiêu đề + 1 dòng phụ, chữ "Xem" bên phải) + MỘT dải ảnh cuộn ngang. Cách đều 28px, không khung/đường kẻ.
+   Số liệu, chip liên kết sâu, nguồn: vẫn trong DOM (SEO) nhưng không hiện ở kệ; nguồn gom ở mục "Nguồn & ghi chú" cuối trang. ---------- */
+.vt-sec, #game { padding: 14px 0; border: 0; }
+.vt-sec { background: none; color: var(--h-ink); }
+.vt-sec::before { display: none; }
+.vt-sec .wrap, #game .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: start; }
+html .vt-sec .kick, #game .kick { grid-area: 1 / 1; margin: 0; font-size: 1.1875rem; font-weight: 800; letter-spacing: -.01em; text-transform: none; line-height: 1.2; color: var(--h-ink); }
+html .vt-sec h2, #game h2 { grid-area: 2 / 1; margin-top: 3px; font-size: .8125rem; font-weight: 500; line-height: 1.35; letter-spacing: 0; color: var(--h-mut); }
+/* "Xem": chữ màu nhấn, không viên thuốc; vùng chạm >=44px */
+.vt-sec .wrap > .btn.pri, .feat .btn.pri, .feat .mini a:first-child, .gnote .btn.ghost { grid-area: 1 / 2 / 3 / 3; align-self: center; min-height: 44px; min-width: 44px; margin: 0; padding: 0 4px 0 12px; border: 0; border-radius: 0; background: none; color: var(--h-acc); font: 700 .8125rem/1.2 var(--font); }
+.vt-strip { grid-area: 3 / 1 / 4 / -1; margin: 10px calc(var(--m-page) * -1) 0; padding: 0 var(--m-page) 2px; gap: 10px; scroll-padding-inline: var(--m-page); scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+.vt-strip::after { content: ""; flex: 0 0 1px; }
+.vt-shot { flex: 0 0 152px; max-width: none; aspect-ratio: 1 / 1.15; border-radius: 18px; scroll-snap-align: start; }
+.vt-shot span { padding: 10px 12px; font-size: .875rem; }
+.vt-shot small { display: none; }
+.vt-stats, .vt-links, .vt-sec .wrap > .m-more { display: none; }

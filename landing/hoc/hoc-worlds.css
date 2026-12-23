@@ -1,0 +1,28 @@
+/* Dải "thế giới" (Khu Vườn / Vườn Thú / Khu Chợ) trên /hoc/ và trang môn. HTML: scripts/hoc/worlds-block.js. Chỉ token --h-*. Hiệu ứng nhẹ, tắt khi prefers-reduced-motion. */
+.wrail { gap: 14px; }
+.wcard { position: relative; flex: 0 0 min(78vw, 290px); gap: 6px; }
+.wcard .wimg { aspect-ratio: 4 / 5; border-radius: 22px; box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .5), 0 0 0 .5px var(--h-line); }
+.wcard .wimg img { width: 100%; height: 100%; padding: 0; object-fit: cover; object-position: 50% 30%; }
+.wcard b { font-size: 1.0625rem; } .wsubj { font-weight: 600; color: var(--h-mut); font-size: .875rem; margin-left: 4px; }
+.whook { font-weight: 800; font-size: .9375rem; line-height: 1.3; color: var(--h-hl); }
+.wbody { font-size: .8125rem; line-height: 1.45; color: var(--h-mut); }
+.wic { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 4px; }
+.wic > span { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: .75rem; font-weight: 700; line-height: 1.2; text-align: center; color: var(--h-ink); }
+.wic i { display: grid; place-items: center; width: 100%; max-width: 52px; aspect-ratio: 1; border-radius: 16px; background: linear-gradient(160deg, var(--t1), var(--t2)); box-shadow: 0 4px 10px -4px rgba(0, 0, 0, .4); }
+.wic img { width: 62%; height: 62%; object-fit: contain; }
+.wgo { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 6px; padding: 0 22px; border-radius: 999px; font-weight: 800; color: var(--h-on); background: var(--h-acc); font-size: .9375rem; align-self: flex-start; }
+.wbadge { position: absolute; z-index: 2; right: 10px; top: 10px; padding: 6px 12px; border-radius: 999px; font: 800 .8125rem/1 var(--font); color: #fff; background: linear-gradient(135deg, var(--t1), var(--t2)); box-shadow: 0 4px 10px rgba(0, 0, 0, .35); border: 1.5px solid rgba(255, 255, 255, .7); text-shadow: 0 1px 2px rgba(0, 0, 0, .45); animation: w-pulse 2.8s ease-in-out infinite; }
+.wfx { position: absolute; z-index: 2; left: 12px; bottom: 12px; font-size: 2.25rem; line-height: 1; filter: drop-shadow(0 4px 5px rgba(0, 0, 0, .45)); transform-origin: 50% 90%; }
+.wfx-vuon { animation: w-sway 3.6s ease-in-out infinite; } .wfx-vuon-thu { animation: w-wobble 2.4s ease-in-out infinite; }
+.wfx-khu-cho { font: 800 .8125rem/1 var(--font); letter-spacing: .12em; padding: 6px 10px; border-radius: 8px; color: #fff; background: #d6336c; border: 2px solid #fff; animation: w-blink 1.6s steps(2, jump-none) infinite; }
+@keyframes w-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+@keyframes w-sway { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+@keyframes w-wobble { 0%, 60%, 100% { transform: rotate(0); } 15% { transform: rotate(-14deg); } 30% { transform: rotate(12deg); } 45% { transform: rotate(-7deg); } }
+@keyframes w-blink { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .wbadge, .wfx { animation: none; } }
+/* đầu trang môn: một thẻ ngang (ảnh trái, chữ phải) */
+.wshelf.one .wcard { flex: 1 1 100%; display: grid; grid-template-columns: 34% minmax(0, 1fr); column-gap: 14px; row-gap: 4px; align-items: start; }
+.wshelf.one .wimg { grid-row: 1 / 6; aspect-ratio: 3 / 4; }
+.wshelf.one .wbadge { right: 6px; top: 6px; font-size: .6875rem; padding: 5px 8px; } .wshelf.one .wfx { font-size: 1.75rem; left: 8px; bottom: 8px; }
+.wshelf.one .wfx-khu-cho { font-size: .6875rem; }
+@media (min-width: 601px) { .wcard { flex-basis: clamp(260px, 30vw, 330px); } .wshelf.one .wcard { grid-template-columns: 220px minmax(0, 1fr); column-gap: 24px; } .wbody { font-size: .9375rem; } .whook { font-size: 1.0625rem; } }

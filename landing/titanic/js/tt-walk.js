@@ -1,5 +1,6 @@
 // Đi bộ góc nhìn thứ nhất: mắt cao 1,65 m, va chạm theo các hình chữ nhật `walk` của khu (trượt dọc tường), nhìn bằng vuốt/kéo chuột,
 // đi bằng cần ảo (tt-walk-ui.js) hoặc WASD/mũi tên. Quy ước yaw: hướng nhìn trong mặt phẳng ngang = (cos yaw, sin yaw) theo (x, z) tàu, yaw=0 nhìn về mũi (+x).
+import { applyRefcam } from './tt-refcam.js';
 export const EYE = 1.65, RADIUS = 0.28, SPEED = 2.0;
 const GAP = 0.06;                                                                  // nở mỗi hình chữ nhật 6 cm để khe hở nhỏ giữa các khối kề nhau không chặn người đi
 const norm = (r) => ({ x0: Math.min(r.x0, r.x1) - GAP, x1: Math.max(r.x0, r.x1) + GAP, z0: Math.min(r.z0, r.z1) - GAP, z1: Math.max(r.z0, r.z1) + GAP, y: r.y || 0 });
@@ -42,7 +43,7 @@ export function createWalk({ cam, canvas, scene, reduce, onExit }) {
     const v = Math.hypot(S.vx, S.vz), ph0 = Math.floor(S.phase / Math.PI); S.phase += v * dt * 4.2;
     if (v > 0.4 && Math.floor(S.phase / Math.PI) !== ph0) window.dispatchEvent(new CustomEvent('tt:step', { detail: { v, run: v > SPEED * 1.2 } }));
     const bob = red ? 0 : Math.sin(S.phase) * 0.022 * Math.min(1, v / SPEED);
-    cam.position.set(S.x, S.y + EYE + bob, S.z); cam.rotation.set(S.pitch, -S.yaw - Math.PI / 2, 0);
+    cam.position.set(S.x, S.y + EYE + bob, S.z); cam.rotation.set(S.pitch, -S.yaw - Math.PI / 2, 0); applyRefcam(cam);
   }
   const look = (dx, dy) => { S.yaw += dx * 0.0046; S.pitch = Math.max(-1.2, Math.min(1.2, S.pitch - dy * 0.0046)); };
   const stopEv = (e) => { if (S.on) e.stopImmediatePropagation(); };

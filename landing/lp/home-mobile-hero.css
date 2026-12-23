@@ -1,0 +1,15 @@
+/* Trang chủ ĐIỆN THOẠI (<=600px), MÀN ĐẦU kiểu app: tiêu đề 2 dòng + dòng phụ, thẻ Vũ Trụ (ảnh Trái Đất, cả thẻ là liên kết) và lưới 6 ô ngay dưới.
+   Hero không còn video/nền tối trống, không có 2 nút (ô thế giới là lối vào; nút ở cuối trang). Video bị bỏ trên điện thoại ở home.js. */
+.hero { min-height: 0; display: block; background: none; color: var(--h-ink); overflow: visible; }
+.hero::after, .hero-bg { display: none; }
+.hero-in { padding-top: calc(var(--np-top, 0px) + env(safe-area-inset-top, 0px) + 6px); padding-bottom: 0; }
+.hero h1 { max-width: none; font-size: 1.625rem; line-height: 1.15; text-shadow: none; text-wrap: balance; }
+html[data-ng-fs="3"] .hero h1, html[data-ng-fs="4"] .hero h1 { font-size: 1.5rem; }
+.hero h1 em { color: var(--h-hl); }
+.hero h1 .h1b { margin-top: 6px; font-size: .8125rem; font-weight: 500; letter-spacing: 0; color: var(--h-mut); }
+.hero .cta { display: none; }
+#thegioi { padding-top: 10px; }
+#thegioi .kick, #thegioi h2 { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.worlds { margin-top: 0; row-gap: 8px; }
+.world.vt { min-height: 128px; }
+html[data-ng-fs="3"] .world.vt, html[data-ng-fs="4"] .world.vt { min-height: 150px; }

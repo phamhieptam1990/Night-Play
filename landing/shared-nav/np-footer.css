@@ -28,7 +28,7 @@ html[data-theme="light"] .np-ft { --ft-bg: #eceaf5; --ft-ink: #15172b; --ft-mut:
 .np-ft-pv { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
 .np-ft-copy a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; border-radius: 10px; color: var(--ft-ink); font-weight: 600; }
 .np-ft .op { margin: 0; font-size: .8rem; flex-basis: 100%; }
-.np-ft-bct { display: inline-block; min-height: 44px; }
+.np-ft-bct { display: inline-block; min-height: 44px; margin-top: 8px; }
 @media (hover: hover) and (pointer: fine) {
   .np-ft-col li a:hover, .np-ft-copy a:hover { color: var(--ft-acc); translate: 3px 0; }
   .np-ft a.np-ft-lang:hover, .np-ft .np-ft-th:hover { color: var(--ft-acc); border-color: var(--ft-acc); translate: 0 -2px; }
@@ -55,3 +55,16 @@ html[data-theme="light"] .np-ft { --ft-bg: #eceaf5; --ft-ink: #15172b; --ft-mut:
 .np-ft-col li a.np-ft-mailink { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; padding-top: 6px; padding-bottom: 6px; min-height: 44px; }
 .np-ft-lbl { font-size: .78rem; line-height: 1.3; opacity: .9; }
 .np-ft-mail { font-size: .95rem; line-height: 1.35; overflow-wrap: normal; word-break: normal; white-space: nowrap; }
+/* khối pháp lý: máy tính luôn mở (không có tiêu đề); điện thoại đóng/mở 1 hàng (np-footer.js) */
+.np-ft-legal > summary { display: none; }
+@media (max-width: 1199px) {
+  .np-ft-in2 { flex-direction: column; align-items: stretch; }
+  .np-ft-legal { width: 100%; border-top: .5px solid var(--ft-line); }
+  .np-ft-bct { align-self: flex-start; margin-top: 4px; }
+  .np-ft-legal > summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; font-weight: 600; font-size: .875rem; color: var(--ft-ink); cursor: pointer; list-style: none; }
+  .np-ft-legal > summary::-webkit-details-marker { display: none; }
+  .np-ft-legal > summary::after { content: "+"; font-size: 1.3rem; color: var(--ft-acc); }
+  .np-ft-legal[open] > summary::after { content: "\2212"; }
+}
+@media (min-width: 800px) and (max-width: 899px) { .np-ft-cols { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px 14px; } .np-ft-mail { font-size: .8rem; } }
+@media (min-width: 800px) and (max-width: 899px) { html[data-ng-fs="3"] .np-ft-cols, html[data-ng-fs="4"] .np-ft-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

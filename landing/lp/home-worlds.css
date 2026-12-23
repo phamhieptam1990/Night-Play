@@ -24,7 +24,7 @@
 html[data-ng-fs="3"] .worlds, html[data-ng-fs="4"] .worlds { grid-template-columns: minmax(0, 1fr); }
 html[data-ng-fs="3"] .world, html[data-ng-fs="4"] .world { min-height: 330px; }
 html[data-ng-fs="3"] .world.vt, html[data-ng-fs="4"] .world.vt { min-height: 380px; }
-@media (min-width: 900px) {
+@media (min-width: 1200px) {
   .worlds { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(2, 270px); gap: 16px; }
   .world { grid-column: span 3; min-height: 0; padding: 18px; }
   .world.vt { grid-column: span 6; grid-row: span 2; padding: 26px; }
@@ -65,7 +65,7 @@ html .vt-sec .kick { color: var(--h-hl-dk); }
 .vt-sec .btn.pri { background: #fff; color: #14162b; margin-top: 26px; }
 .vt-src { margin-top: 18px; font-size: .8125rem; color: rgba(228, 231, 250, .7); max-width: 70ch; }
 @media (min-width: 700px) { .vt-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); } .vt-stats .stat:last-child { grid-column: auto; } }
-@media (min-width: 900px) {
+@media (min-width: 1200px) {
   .vt-strip { margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; gap: 16px; }
   .vt-shot { flex: none; max-width: none; }
   .vt-shot:nth-child(even) { transform: translateY(26px); }

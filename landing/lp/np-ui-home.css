@@ -1,0 +1,45 @@
+/* np-ui-home: màn đầu kiểu Home dùng chung (hoc/… và các trang sau): .ui-wrap, .ui-home (h1 2 dòng + dòng phụ), .ui-hero (thẻ lớn là liên kết), .ui-tiles/.ui-tile (ô squircle, tên dưới).
+   Chỉ dùng token --h-* (np-ui-base/np-ui-glass). Màu nền ô đặt bằng --t1/--t2 trên .ui-tile / .ui-hero. */
+:root { --m-page: 16px; --ui-max: 1040px; }
+.ui-wrap { width: 100%; max-width: calc(var(--ui-max) + 2 * var(--m-page)); margin-inline: auto; padding-inline: var(--m-page); }
+.ui-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ui-home { padding-top: 8px; }
+.ui-home h1 { font-size: 1.625rem; line-height: 1.15; text-wrap: balance; }
+.ui-home h1 em { font-style: normal; color: var(--h-hl); }
+.ui-home .ui-sub { margin-top: 6px; font-size: .875rem; line-height: 1.4; color: var(--h-mut); }
+.ui-hero { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 150px; margin-top: 14px; padding: 14px 16px; border-radius: 24px; overflow: hidden; isolation: isolate; color: #fff;
+  background: linear-gradient(135deg, var(--t1, #5a3df0), var(--t2, #2a1a7a)); box-shadow: 0 8px 22px -10px rgba(0, 0, 0, .5); }
+.ui-hero > img { position: absolute; z-index: -1; bottom: 0; height: 92%; width: auto; object-fit: contain; }
+.ui-hero b { font-size: 1.25rem; font-weight: 800; letter-spacing: -.01em; text-shadow: 0 1px 3px rgba(0, 0, 0, .45); }
+.ui-hero span { margin-top: 2px; font-size: .8125rem; font-weight: 600; text-shadow: 0 1px 3px rgba(0, 0, 0, .5); }
+.ui-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 12px; margin-top: 14px; }
+.ui-tile { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; color: var(--h-ink); }
+.ui-tile i { position: relative; display: block; width: 100%; aspect-ratio: 1; border-radius: 24%; overflow: hidden; background: linear-gradient(160deg, var(--t1, #5a3df0), var(--t2, #2a1a7a));
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .45), inset 0 0 0 .5px rgba(255, 255, 255, .14); }
+.ui-tile i img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 70%; padding: 6%; }
+.ui-tile b { width: 100%; text-align: center; font-size: .8125rem; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; }
+html[data-ng-fs="3"] .ui-home h1, html[data-ng-fs="4"] .ui-home h1 { font-size: 1.5rem; }
+html[data-ng-fs="2"] .ui-tiles, html[data-ng-fs="3"] .ui-tiles, html[data-ng-fs="4"] .ui-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 601px) {
+  :root { --m-page: 24px; }
+  .ui-home { padding-top: 22px; }
+  .ui-home h1 { font-size: clamp(2.2rem, 5.2vw, 2.6rem); }
+  .ui-home .ui-sub { margin-top: 8px; font-size: 1.0625rem; }
+  .ui-hero { min-height: 230px; margin-top: 22px; padding: 20px 24px; border-radius: 28px; }
+  .ui-hero b { font-size: 1.625rem; }
+  .ui-hero span { font-size: 1rem; }
+  .ui-tiles { gap: 18px 16px; margin-top: 18px; }
+  .ui-tile b { font-size: .9375rem; }
+}
+@media (min-width: 900px) { :root { --m-page: 32px; } .ui-tile b { font-size: 1rem; } }
+@media (min-width: 601px) and (max-width: 899px) { html[data-ng-fs="2"] .ui-tiles, html[data-ng-fs="3"] .ui-tiles, html[data-ng-fs="4"] .ui-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 601px) { html[data-ng-fs="2"] .ui-tiles, html[data-ng-fs="3"] .ui-tiles, html[data-ng-fs="4"] .ui-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* >=700px: thẻ hero bên trái, 3 ô bên phải (không để ô phình to đẩy kệ xuống) */
+@media (min-width: 700px) {
+  .ui-home-body { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; margin-top: 18px; align-items: stretch; }
+  .ui-home-body .ui-hero, .ui-home-body .ui-tiles { margin-top: 0; }
+  .ui-home-body .ui-hero { min-height: 0; }
+  .ui-home-body .ui-tiles { align-content: center; gap: 12px; }
+  .ui-home-body .ui-tile b { font-size: .8125rem; }
+}
+@media (min-width: 700px) { html[data-ng-fs="2"] .ui-home-body, html[data-ng-fs="3"] .ui-home-body, html[data-ng-fs="4"] .ui-home-body { grid-template-columns: 1fr; } }

@@ -12,7 +12,7 @@
 .mini { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .mini a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 22px; text-decoration: none; font-size: .9375rem; font-weight: 650; background: var(--h-card); border: 1px solid var(--h-line); }
 .mini a:hover { border-color: var(--h-acc); }
-@media (min-width: 900px) {
+@media (min-width: 1200px) {
   .feat { grid-template-columns: 1.15fr .85fr; gap: 64px; }
   .feat.flip { grid-template-columns: .85fr 1.15fr; }
   .feat.flip .pic { order: -1; }
@@ -20,7 +20,10 @@
 .games { margin-top: 28px; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .gcard { display: flex; flex-direction: column; gap: 6px; min-height: 108px; padding: 14px; text-decoration: none; border-radius: 20px; background: var(--h-card); border: 1px solid var(--h-line); transition: transform .2s, border-color .2s; }
 .gcard:hover { transform: translateY(-3px); border-color: var(--h-acc); }
-.gcard .gi { font-size: 1.7rem; line-height: 1; }
+.gcard .gi img { display: block; width: 56px; height: 56px; border-radius: 22%; }
+.gcol { display: contents; }
+.gcard .gt { display: flex; flex-direction: column; gap: 6px; }
+.gcard .gp, .gcard.gx { display: none; }
 .gcard b { font-size: .9375rem; line-height: 1.2; }
 .gcard small { font-size: .8125rem; line-height: 1.3; color: var(--h-mut); }
 .gnote { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; color: var(--h-mut); font-size: .9375rem; }
@@ -58,3 +61,11 @@
 .faq details p { padding: 0 18px 16px; color: var(--h-mut); }
 .endcta { text-align: center; background: radial-gradient(90% 120% at 50% 100%, color-mix(in srgb, var(--h-acc) 26%, transparent), transparent 70%); }
 .endcta .cta-row { justify-content: center; }
+/* khối đóng/mở (nguồn, bố mẹ, hỏi đáp): trên máy tính luôn mở, không có thanh tiêu đề; điện thoại xem home-mobile-2.css */
+.m-more > summary { display: none; }
+.bt-s { display: none; }
+.m-notes { padding: 24px 0 0; }
+.m-notes .vt-src { margin: 0 0 10px; font-size: .8125rem; color: var(--h-mut); max-width: 80ch; }
+.m-notes .vt-src b { color: var(--h-ink); }
+.m-info { display: contents; }
+.m-info-h, .m-fbrow, .m-ct { display: none; }

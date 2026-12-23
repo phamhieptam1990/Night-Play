@@ -1,0 +1,64 @@
+/* Trang chủ MOBILE (<=600px), phần 2: hàng Học Vui / Ngoại Ngữ / Tin học, kệ Game, Bố mẹ, hỏi đáp (đóng/mở), CTA cuối. Phần 1: home-mobile.css. */
+/* ---------- hàng ứng dụng: ảnh nhỏ | tên + mô tả | nút Xem ---------- */
+#hocvui, #ngoaingu, #tinhoc { padding: 8px 0; background: none; }
+#hocvui { padding-top: 14px; }
+.sec .feat { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; width: auto; max-width: none; margin-inline: var(--m-page); padding: 0; border: 0; background: none; }
+.feat .copy { display: contents; }
+.feat .pic, .feat .pic.tall { grid-area: 1 / 1 / 3 / 2; width: 64px; height: 64px; border-radius: 14px; box-shadow: none; }
+.feat .pic picture { display: contents; }
+.feat .pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.feat .kick { grid-area: 1 / 2; align-self: end; margin: 0; font-size: 1.0625rem; letter-spacing: -.01em; text-transform: none; color: var(--h-ink); }
+.feat h2 { grid-area: 2 / 2; align-self: start; margin-top: 2px; font-size: .8125rem; font-weight: 500; line-height: 1.35; letter-spacing: 0; color: var(--h-mut); }
+.feat .btn.pri, .feat .mini a:first-child { grid-area: 1 / 3 / 3 / 4; }
+.feat .mini { display: contents; }
+.feat .mini a:first-child { display: inline-flex; align-items: center; justify-content: center; }
+.feat .mini a:last-child { display: none; }
+
+/* ---------- Game: nút "Xem tất cả" ở đầu kệ; dải cột 3 hàng ở home-games.css ---------- */
+#game { background: none; }
+.gnote { display: contents; }
+.gnote > span:first-child { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+.gnote > span:last-child { grid-area: 1 / 2 / 3 / 3; align-self: center; }
+
+/* ---------- "Thông tin thêm": một khối nhóm kiểu iOS (inset grouped list): hàng 52px, icon squircle, chevron, đóng/mở ngay trong khối ---------- */
+.m-info { display: block; margin: 8px var(--m-page) 0; }
+.m-info-h { display: block; margin: 0 4px 8px; font-size: .8125rem; font-weight: 700; letter-spacing: .02em; color: var(--h-mut); }
+.m-info > .sec { padding: 0; background: none; border-top: .5px solid var(--h-line); }
+.m-info > .sec:first-of-type { border-top: 0; }
+.m-info > .sec > .wrap { padding: 0; display: block; }
+.m-info { background: none; }
+.m-info > .m-info-h + .sec { border-radius: 16px 16px 0 0; }
+.m-info > .sec, .m-info > .m-fbrow { background: var(--h-card); border-inline: .5px solid var(--h-line); }
+.m-info > .sec:first-of-type { border-top: .5px solid var(--h-line); border-radius: 16px 16px 0 0; }
+#phuhuynh .kick, #phuhuynh h2, #hoi h2 { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+#phuhuynh .cta-row .btn.pri { display: none; }
+#phuhuynh .cta-row { display: block; margin: 0; }
+.m-more > summary, #phuhuynh .cta-row .btn.ghost, .m-fbrow { position: relative; display: flex; align-items: center; justify-content: flex-start; gap: 12px; width: 100%; min-height: 52px; margin: 0; padding: 8px 40px 8px 14px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--h-ink); font: 600 .9375rem/1.25 var(--font); text-align: left; list-style: none; cursor: pointer; }
+.m-more > summary::-webkit-details-marker { display: none; }
+.m-more > summary::before, #phuhuynh .cta-row .btn.ghost::before, .m-fbrow::before { content: ""; flex: none; width: 30px; height: 30px; border-radius: 9px; background: var(--ic, #7440e0) center / 18px 18px no-repeat; }
+.m-more > summary::after, #phuhuynh .cta-row .btn.ghost::after, .m-fbrow::after { content: ""; position: absolute; right: 18px; top: 50%; width: 8px; height: 8px; margin-top: -5px; border: solid var(--h-mut); border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform .2s; }
+.m-more[open] > summary::after { transform: rotate(45deg); margin-top: -7px; }
+.m-ct { display: inline; margin-left: auto; color: var(--h-mut); font-weight: 500; }
+#phuhuynh .m-more > summary { --ic: #08805a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z'/%3E%3C/svg%3E"); }
+#phuhuynh .cta-row .btn.ghost { --ic: #1f6fd1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 018 0v3'/%3E%3C/svg%3E"); border-top: .5px solid var(--h-line); }
+#hoi .m-more > summary { --ic: #c81e6c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9.5 9.5a2.5 2.5 0 114 2c-1 .6-1.5 1.1-1.5 2.2M12 17h.01'/%3E%3C/svg%3E"); }
+.m-notes .m-more > summary { --ic: #b0540a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h10a4 4 0 014 4v12H9a4 4 0 01-4-4z'/%3E%3Cpath d='M9 9h6M9 13h6'/%3E%3C/svg%3E"); }
+.m-fbrow { --ic: #7440e0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H11l-4.5 3.5V16H4z'/%3E%3C/svg%3E"); display: flex; border-top: .5px solid var(--h-line); border-radius: 0 0 16px 16px; }
+.m-info > .m-notes { border-top: .5px solid var(--h-line); }
+.m-more > :not(summary) { margin: 0 14px 14px; }
+.pgrid { margin-top: 0; gap: 8px; }
+.pcard { padding: 12px; gap: 12px; background: none; box-shadow: none; border: .5px solid var(--h-line); }
+.m-notes .vt-src { margin: 0 0 8px; font-size: .8125rem; }
+.m-notes { padding: 0; }
+.faq { margin-top: 0; gap: 6px; }
+.faq summary { min-height: 48px; padding: 6px 14px; font-size: .9375rem; }
+.faq details p { padding: 0 14px 14px; font-size: .9375rem; }
+#hoi { padding: 0; }
+
+/* ---------- CTA cuối: tiêu đề ngắn + MỘT nút chính; "Chơi game" là link chữ ---------- */
+.endcta { padding: 26px 0 20px; }
+.endcta h2 { font-size: 1.3125rem; }
+.endcta .cta-row { display: grid; grid-template-columns: 1fr; gap: 4px; justify-items: stretch; }
+.endcta .btn.pri { min-height: 52px; font-size: 1rem; }
+.endcta .btn.ghost { min-height: 48px; border: 0; background: none; color: var(--h-acc); font-size: .9375rem; }
+#np-fb-btn { display: none; }

@@ -1,5 +1,9 @@
-// Phòng ăn hạng nhất (boong D): ~34 x 27 m, trần gờ phào, ghế/bàn InstancedMesh, đèn chùm sợi đốt, hai hàng cửa sổ hai mạn. Dựng thủ tục, không dùng tài sản ngoài.
+// Phòng ăn hạng nhất (boong D): ~34 x 27 m. Theo ảnh 1912: trần thạch cao trắng hoa văn cuộn + đèn ốp trần, cột ốp có đầu cột, ghế bành da tựa cong,
+// bàn mặt tối không khăn, sàn linoleum tối, cửa sổ vòm chì hai mạn, ánh sáng trắng sáng. Dựng thủ tục (InstancedMesh cho bàn/ghế/cột/đèn).
 import { make } from './tt-int-kit.js';
+import { mats4 } from './tt-int-tex4.js';
+import { tone, win, cove, ceilOrn, parts } from './tt-int-w0b.js';
+import { ribsGeo } from './tt-int-w0b2.js';
 
 const FY = 6.4,
   OX = -9,
@@ -9,42 +13,24 @@ const FY = 6.4,
 export function build(THREE, ctx) {
   const K = make(THREE, ctx, OX, FY),
     M = K.mats,
+    N = mats4(THREE),
     low = K.low;
-  K.floor(-HX, -HZ, HX, HZ, M.carpetRed, 0, 3);
-  K.ceiling(-HX, -HZ, HX, HZ, H);
+  tone(K, { hemi: 0xffffff, k: 1.9, lamp: 0xfff6ea, pk: 1.1 });
+  K.floor(-HX, -HZ, HX, HZ, N.linoDark, 0, 1.2);
+  ceilOrn(K, -HX, -HZ, HX, HZ, H, N.ceilOrn, 8.5);
+  cove(K, HX, HZ, H, N.plasterWhite, 0.45);
   const side = (z, nz) => {
-    K.wall(-HX, z, HX, z, H, M.plaster, 1.1, M.oak);
-    for (let x = -14; x <= 14.1; x += 3.5) K.window(x, 0.95, z + nz * 0.1, 1.3, 1.5, 0, nz);
+    K.wall(-HX, z, HX, z, H, N.wallWhite, 1.0, M.oak);
+    for (let x = -14; x <= 14.1; x += 3.5) win(K, x, 0.55, z + nz * 0.14, 1.35, 2.15, 0, nz, N.archLead, 1.6, 2.4, 0.01);
   };
   side(HZ, -1);
   side(-HZ, 1);
-  K.wall(HX, -HZ, HX, HZ, H, M.plaster, 1.1, M.oak);
-  K.wall(-HX, -HZ, -HX, HZ, H, M.plaster, 1.1, M.oak);
+  K.wall(HX, -HZ, HX, HZ, H, N.wallWhite, 1.0, M.oak);
+  K.wall(-HX, -HZ, -HX, HZ, H, N.carvedOak, 0);
   K.door('phong-tiep-khach', 'reception', HX - 0.05, 0, 0, -1, 0);
   K.door('nha-bep', 'nha-bep', -HX + 0.05, 0, -6, 1, 0);
   K.door('nha-bep', 'nha-bep', -HX + 0.05, 0, 6, 1, 0);
-  for (let x = -14; x <= 14.1; x += 4) K.box(0.22, 0.2, HZ * 2, M.cream, x, H - 0.2, 0); // dầm trần: ô gờ phào
-  for (let z = -12; z <= 12.1; z += 4) K.box(HX * 2, 0.2, 0.22, M.cream, 0, H - 0.2, z);
-  [HZ - 0.05, -HZ + 0.05].forEach((z) => K.box(HX * 2, 0.16, 0.3, M.cream, 0, H - 0.16, z));
-  [HX - 0.05, -HX + 0.05].forEach((x) => K.box(0.3, 0.16, HZ * 2, M.cream, x, H - 0.16, 0));
-  // ghế (hợp nhất 1 geometry) + bàn tròn phủ khăn + đĩa + đèn bàn
-  const chairG = K.merge([
-    [new THREE.BoxGeometry(0.46, 0.06, 0.46), 0, 0.46, 0],
-    [new THREE.BoxGeometry(0.46, 0.5, 0.04), 0, 0.76, -0.21],
-    [new THREE.BoxGeometry(0.04, 0.46, 0.04), -0.2, 0.23, -0.2],
-    [new THREE.BoxGeometry(0.04, 0.46, 0.04), 0.2, 0.23, -0.2],
-    [new THREE.BoxGeometry(0.04, 0.46, 0.04), -0.2, 0.23, 0.2],
-    [new THREE.BoxGeometry(0.04, 0.46, 0.04), 0.2, 0.23, 0.2]
-  ]);
-  const tableG = K.merge([
-    [new THREE.CylinderGeometry(0.62, 0.62, 0.04, low ? 12 : 20), 0, 0.74, 0],
-    [new THREE.CylinderGeometry(0.06, 0.08, 0.72, 8), 0, 0.37, 0],
-    [new THREE.CylinderGeometry(0.3, 0.34, 0.04, low ? 10 : 16), 0, 0.02, 0]
-  ]);
-  const clothG = K.merge([
-    [new THREE.CylinderGeometry(0.66, 0.66, 0.02, low ? 12 : 20), 0, 0.77, 0],
-    [new THREE.CylinderGeometry(0.67, 0.78, 0.3, low ? 12 : 20, 1, true), 0, 0.62, 0]
-  ]);
+  // bàn mặt tối + ghế bành da: lưới 7 x 6 nhóm, một nửa bàn vuông 6 chỗ một nửa chữ nhật 4 chỗ
   const cols = [],
     rows = [-10.6, -6.6, -2.4, 2.4, 6.6, 10.6];
   for (let x = -13.5; x <= 13.6; x += 4.5) cols.push(x);
@@ -53,60 +39,57 @@ export function build(THREE, ctx) {
     pl = [],
     lp = [];
   cols.forEach((cx, ci) =>
-    rows.forEach((cz) => {
-      tb.push([cx, 0, cz]);
-      lp.push([cx, 0.79, cz]);
-      for (let k = 0; k < 4; k++) {
-        const a = k * 1.5708 + 0.785 + (ci % 2) * 0.2;
-        ch.push([cx + Math.cos(a) * 0.86, 0, cz + Math.sin(a) * 0.86, Math.atan2(-Math.cos(a), -Math.sin(a))]);
-        pl.push([cx + Math.cos(a) * 0.4, 0.79, cz + Math.sin(a) * 0.4]);
-      }
+    rows.forEach((cz, ri) => {
+      tb.push([cx, 0, cz, (ci + ri) % 2 ? 0 : Math.PI / 2]);
+      lp.push([cx, 0.76, cz]);
+      const ry = (ci + ri) % 2 ? 0 : Math.PI / 2,
+        c = Math.cos(ry),
+        s = Math.sin(ry);
+      [-0.38, 0.38].forEach((u) =>
+        [-1, 1].forEach((v) => {
+          const lx = u,
+            lz = v * 0.78,
+            wx = cx + lx * c + lz * s,
+            wz = cz - lx * s + lz * c;
+          ch.push([wx, 0, wz, ry + (v > 0 ? Math.PI : 0) + ((ci * 7 + ri * 3) % 5) * 0.06]);
+          pl.push([cx + lx * 1.0 * c + v * 0.28 * s, 0.77, cz - lx * s + v * 0.28 * c]);
+        })
+      );
     })
   );
-  K.inst(chairG, M.walnut, ch);
-  K.inst(tableG, M.walnut, tb);
-  K.inst(clothG, M.linen, tb);
-  K.inst(new THREE.CylinderGeometry(0.11, 0.09, 0.015, 10), M.cream, pl);
-  K.inst(new THREE.SphereGeometry(0.06, 6, 5), M.bulb, lp);
-  K.inst(
-    new THREE.CylinderGeometry(0.05, 0.07, 0.07, 6),
-    M.brass,
-    lp.map(([x, y, z]) => [x, y - 0.06, z])
-  );
-  // cột ốp tường giữa các cửa sổ + rèm nhung hai bên cửa sổ
-  const pil = [],
-    cur = [],
-    pilG = K.merge([
-      [new THREE.BoxGeometry(0.5, 2.9, 0.22), 0, 1.45, 0],
-      [new THREE.BoxGeometry(0.62, 0.16, 0.3), 0, 2.8, 0],
-      [new THREE.BoxGeometry(0.62, 0.2, 0.3), 0, 0.1, 0]
-    ]),
-    curG = new THREE.BoxGeometry(0.3, 2.2, 0.1);
-  for (let x = -14; x <= 14.1; x += 3.5)
-    [HZ, -HZ].forEach((z) => {
-      const n = z > 0 ? -1 : 1;
-      cur.push([x - 0.95, 0.5, z + n * 0.18], [x + 0.95, 0.5, z + n * 0.18]);
-      if (x < 14) pil.push([x + 1.75, 0, z + n * 0.1]);
-    });
-  K.inst(pilG, M.cream, pil);
-  K.inst(curG, M.velvet, cur);
-  // tủ phục vụ dọc tường cuối + cột trang trí hai bên cửa
-  [-9, 9].forEach((z) => {
-    K.box(0.6, 1.0, 5, M.mahog, -HX + 0.45, 0, z);
-    K.box(0.7, 0.06, 5.1, M.oak, -HX + 0.45, 1.0, z);
+  K.inst(parts.diningChair(K), N.leatherDark, ch);
+  K.inst(parts.rectTable(K, 1.5, 0.95), N.tableDark, tb);
+  K.inst(new THREE.CylinderGeometry(0.1, 0.08, 0.015, 10), M.cream, pl);
+  if (!low) K.inst(new THREE.SphereGeometry(0.05, 6, 5), M.bulb, lp);
+  // cột ốp có đầu cột + chia ô trần: cột dọc hai bức tường dài và hai hàng giữa phòng
+  const cg = parts.column(K, H),
+    cp = [];
+  for (let x = -14; x <= 14.1; x += 3.5) cp.push([x + 1.75 - 0.0, 0, HZ - 0.3], [x + 1.75, 0, -HZ + 0.3]);
+  const CZ = [-9.7, -3, 3, 9.7];
+  for (let i = 1; i < cols.length; i++) CZ.forEach((z) => cp.push([cols[i] - 2.25, 0, z]));
+  K.inst(cg, N.plasterWhite, cp);
+  // đèn ốp trần lớn (bát + khung + bóng) tại tâm các ô trần
+  const fx = [];
+  for (let x = -12; x <= 12.1; x += 6) [-9, -4.5, 0, 4.5, 9].forEach((z) => fx.push([x, H - 0.05, z]));
+  K.inst(parts.plafond(K, 0.5), M.brass, fx);
+  K.inst(parts.bulbRing(K, 0.36, 5), M.bulb, fx);
+  [-12, -4, 4, 12].forEach((x) => [-6.7, 0, 6.7].forEach((z) => K.lamp(x, 2.5, z, 34, 14, 3.2)));
+  // tủ gỗ chạm khắc cao dọc tường cuối (3 khối giữa các cửa bếp) + mặt bàn phục vụ + gờ trên có đồng
+  [[-9.6, 4.2], [0, 6.4], [9.6, 4.2]].forEach(([z, d]) => {
+    K.box(0.5, 2.45, d, N.carvedOak, -HX + 0.37, 0, z);
+    K.box(0.62, 0.08, d + 0.14, M.mahog, -HX + 0.4, 2.45, z);
+    K.box(0.62, 0.06, d + 0.1, M.oak, -HX + 0.4, 0.95, z);
   });
+  // sườn vòm nông nối đầu cột (cả hai chiều) tạo nhịp vòm trần
+  const rp = [],
+    cx = cols.slice(1).map((x) => x - 2.25);
+  cx.forEach((x) => [[-9.7, -3], [-3, 3], [3, 9.7]].forEach(([a, b]) => rp.push([x, a, x, b])));
+  CZ.forEach((z) => cx.slice(1).forEach((x, i) => rp.push([cx[i], z, x, z])));
+  K.mesh(ribsGeo(K, rp, H - 0.3, 0.2, 0.035), N.plasterWhite);
   [-1.3, 1.3].forEach((z) => {
-    K.cyl(0.18, 0.2, 2.9, 12, M.cream, HX - 0.35, 0, z);
+    K.cyl(0.18, 0.2, 2.9, 12, N.plasterWhite, HX - 0.35, 0, z);
     K.cyl(0.26, 0.26, 0.14, 12, M.brass, HX - 0.35, 2.76, z);
   });
-  // đèn chùm 2 hàng x 4 + vũng sáng sàn
-  [-12, -4, 4, 12].forEach((x) =>
-    [-6.7, 6.7].forEach((z) => {
-      K.chandelier(x, 2.45, z, 0.5, 8, 2);
-      K.cyl(0.015, 0.015, 0.6, 5, M.brass, x, 2.45, z);
-      K.lamp(x, 2.3, z, 38, 13, 4.2);
-    })
-  );
   const pts = [];
   for (let i = 0; i < 14; i++) pts.push([-15 + ((i * 2.31) % 30), 0, [-12, -8.5, -4.5, 0, 4.5, 8.5, 12][i % 7], (i * 0.9) % 6.28, i % 3 === 0 ? 'f' : 'm']);
   K.people(pts.filter((p, i) => i < (low ? 6 : 14)));
@@ -114,7 +97,18 @@ export function build(THREE, ctx) {
   K.walk(-HX + 0.7, -1.25, HX - 0.7, 1.25);
   for (let i = 0; i <= cols.length; i++) {
     const x = i === 0 ? -16.1 : i === cols.length ? 16.1 : cols[i] - 2.25;
-    K.walk(x - (i === 0 || i === cols.length ? 0.7 : 0.95), -HZ + 0.6, x + (i === 0 || i === cols.length ? 0.7 : 0.95), HZ - 0.6);
+    if (i === 0 || i === cols.length) {
+      K.walk(x - 0.7, -HZ + 0.6, x + 0.7, HZ - 0.6);
+      continue;
+    }
+    K.walk(x - 0.95, -HZ + 0.6, x - 0.4, HZ - 0.6);                            // hai dải bên cột
+    K.walk(x + 0.4, -HZ + 0.6, x + 0.95, HZ - 0.6);
+    let z0 = -HZ + 0.6;
+    CZ.forEach((z) => {                                                         // dải giữa, chừa chỗ cột
+      K.walk(x - 0.4, z0, x + 0.4, z - 0.38);
+      z0 = z + 0.38;
+    });
+    K.walk(x - 0.4, z0, x + 0.4, HZ - 0.6);
   }
   [-8.6, -4.5, 4.5, 8.6].forEach((z) => K.walk(-HX + 0.7, z - 0.9, HX - 0.7, z + 0.9));
   K.spawn(14.5, 0, 0, Math.PI);

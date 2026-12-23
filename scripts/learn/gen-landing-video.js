@@ -35,4 +35,4 @@ function hubSection(l, tryHref, tryLabel) {
     <div class="cta"><a class="btn big" href="${tryHref}">${tryLabel} →</a></div></div>
     <div class="reveal vwrap">${phone("hub", l)}</div></div>${ld("hub", l)}</section>`;
 }
-module.exports = { phone, ld, hubSection };
+module.exports = { phone, ld, hubSection, V, FILE, ver };

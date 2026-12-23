@@ -1,0 +1,17 @@
+/* Trang chủ theme "Kính mờ": chỉ định nghĩa lại TOKEN --h-* (home-base.css) + nền gradient tối cố định + thẻ kính. Cùng ngôn ngữ với rubik/css/rb-glass.css. Menu: shared-nav/np-nav-glass.css */
+@property --hgp { syntax: "<angle>"; inherits: true; initial-value: 160deg; }
+html[data-theme="glass"] {
+  color-scheme: dark; --h-bg: #0b0f1a; --h-bg2: rgba(255, 255, 255, .05); --h-ink: #fff; --h-mut: rgba(238, 242, 255, .88); --h-card: rgba(255, 255, 255, .11); --h-line: rgba(255, 255, 255, .26);
+  --h-acc: #8fd6ff; --h-on: #08101f; --h-cy: #8fe3ff; --h-hl: #ffd27a; --h-hl-dk: #ffd27a; --h-shadow: 0 14px 40px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .26);
+  --h-gbg: radial-gradient(70% 50% at 18% 14%, rgba(70, 120, 255, .18), transparent 70%), radial-gradient(70% 55% at 85% 88%, rgba(140, 90, 255, .15), transparent 70%),
+    radial-gradient(50% 40% at 80% 20%, rgba(40, 190, 230, .1), transparent 70%), linear-gradient(var(--hgp), #0b0f1a, #121830 55%, #0d1224);
+  animation: h-gp 120s linear infinite;
+}
+@keyframes h-gp { to { --hgp: 520deg; } }
+html[data-theme="glass"] body { background: var(--h-gbg) fixed; }
+html[data-theme="glass"] body :where(h1, h2, h3, p, li, .kick) { text-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
+html[data-theme="glass"] .alt { -webkit-backdrop-filter: blur(20px) saturate(150%); backdrop-filter: blur(20px) saturate(150%); border-block: .5px solid var(--h-line); }
+html[data-theme="glass"] :is(.glass, .stat) { -webkit-backdrop-filter: blur(24px) saturate(170%); backdrop-filter: blur(24px) saturate(170%); }
+html[data-theme="glass"] .np-ft { --ft-bg: rgba(8, 12, 28, .5); --ft-ring: #8fe3ff; --ft-acc: #ffd27a; --ft-mut: #d9def2; -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%); }
+@media (prefers-reduced-motion: reduce) { html[data-theme="glass"] { animation: none; } }
+@media (prefers-reduced-transparency: reduce) { html[data-theme="glass"] { --h-card: rgba(30, 38, 68, .94); --h-bg2: rgba(20, 26, 48, .9); } html[data-theme="glass"] :is(.alt, .glass, .stat, .np-ft) { -webkit-backdrop-filter: none; backdrop-filter: none; } }

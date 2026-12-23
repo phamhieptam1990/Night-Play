@@ -1,12 +1,28 @@
-/* Sheet menu (điện thoại + iPad dọc): dùng lại khung .np-ov/.np-sheet của np-nav-overlay.css; nội dung từ cùng nav-data.json; màu nhóm qua --g* (np-nav.css). */
+/* Sheet menu (điện thoại <600px): dùng lại khung .np-ov/.np-sheet của np-nav-overlay.css; nội dung từ cùng nav-data.json; màu nhóm qua --g* (np-nav.css).
+   Nền: panel trong suốt (chỉ blur), .np-top và .np-sb cùng nền --np-solid -> không có dải nền lệch sau tiêu đề. */
 .np-ov-menu { align-items: flex-end; }
-.np-msheet { width: min(600px, 100%); max-height: 86dvh; padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); touch-action: pan-y; background: linear-gradient(160deg, var(--g-w, transparent), transparent 55%), var(--np-solid); }
-.np-top { position: sticky; top: 0; z-index: 2; background: var(--np-solid); touch-action: none; }
+.np-msheet { width: min(600px, 100%); max-height: 88dvh; padding: 0; touch-action: pan-y; background: transparent; border-radius: 24px 24px 0 0; -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); }
+.np-ov[data-th="dark"] { --np-base: #1a1c2b; } .np-ov[data-th="glass"] { --np-base: #141a30; } .np-ov[data-th="light"] { --np-base: #ffffff; }
+/* Hàng đầu = khối ĐẶC: lớp nền theme (có thể mờ) đặt trên lớp nền đặc --np-base nên nội dung cuộn phía sau không lộ. */
+.np-top { position: sticky; top: 0; z-index: 2; background: linear-gradient(var(--np-solid), var(--np-solid)), var(--np-base, #1a1c2b); touch-action: none; padding: 6px 12px 0; border-bottom: .5px solid transparent; transition: border-color .15s; }
+.np-top.np-edge { border-bottom-color: var(--np-line); }
 .np-msheet .np-h2 { color: var(--g, var(--np-ink)); }
-.np-sb { display: grid; gap: 14px; padding: 4px 0 8px; }
-.np-msheet .np-feat { min-height: 120px; padding: 14px; order: -1; }
-.np-msheet .np-feat b { font-size: 1.15rem; }
+/* Hàng tab chữ gạch chân (kiểu iOS): không nền/viền/bo; tab chọn = màu chữ chính đậm + gạch 3px màu nhóm trượt; hairline dưới cả hàng. */
+.np-tabs { position: relative; display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; margin: 2px -12px 0; padding: 0 1px 0 11px; border-bottom: .5px solid var(--np-line); touch-action: pan-x; }
+.np-tabs::-webkit-scrollbar { display: none; }
+.np-tab-t { position: absolute; bottom: 0; left: 0; width: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--g, var(--np-acc)); transition: transform .2s ease, width .2s ease; pointer-events: none; }
+.np-tab-i { flex: none; min-height: 44px; padding: 0 11px; border: 0; border-radius: 0; background: transparent; color: var(--np-mut); font: inherit; font-size: .94rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.np-tab-i[aria-current="true"] { color: var(--np-ink); font-weight: 700; }
+.np-tab-i:hover, .np-tab-i:active { background: rgba(127, 127, 150, .08); }
+.np-tab-i:focus-visible { outline: 2px solid var(--np-acc); outline-offset: -3px; }
+@media (prefers-reduced-motion: reduce) { .np-tab-t { transition: none; } }
+.np-sb { display: grid; gap: 12px; padding: 8px 12px calc(14px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(180deg, var(--g-w, transparent), transparent 240px), var(--np-solid); }
+.np-msheet .np-feat { min-height: 96px; padding: 12px 14px; order: -1; }
+.np-msheet .np-feat b { font-size: 1.05rem; }
+.np-msheet .np-feat small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .np-msheet .np-cols { display: grid; gap: 14px; }
+.np-msheet .np-col { scroll-margin-top: var(--np-sh-top, 112px); }
+.np-msheet .np-col:last-child { min-height: calc(var(--np-sh-h, 0px) - var(--np-sh-top, 112px) - 20px); } /* nhóm cuối đủ cao để chip cuộn đúng đầu */
 .np-msheet .np-mi { min-height: 56px; padding: 7px 10px 7px 7px; }
 .np-msheet .np-mic { width: 42px; height: 42px; }
 .np-msheet .np-mh b { font-size: 1.02rem; }

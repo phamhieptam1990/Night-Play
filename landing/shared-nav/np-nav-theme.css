@@ -1,0 +1,14 @@
+/* Chọn giao diện: menu nhỏ (.np-thpop) và control 3 nút to (.np-seg3). Token --np-* (np-nav.css / np-nav-glass.css). Trạng thái chọn: nền --np-acc + chữ/icon --np-on. */
+.np-thpop { position: fixed; z-index: 70; display: grid; gap: 2px; min-width: 176px; padding: 6px; border-radius: 18px; background: var(--np-solid); color: var(--np-ink); border: .5px solid var(--np-glass-b); box-shadow: var(--np-shadow), 0 18px 44px rgba(0, 0, 0, .3);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, Roboto, sans-serif; animation: np-pop .16s cubic-bezier(.2, .7, .2, 1) both; transform-origin: top right; }
+.np-thpop * { box-sizing: border-box; }
+.np-thpop button { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px 0 10px; border: 0; border-radius: 12px; background: transparent; color: var(--np-ink); font: inherit; font-size: .98rem; font-weight: 560; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.np-thpop button svg, .np-seg3 button svg { width: 20px; height: 20px; flex: none; }
+.np-thpop button:hover, .np-thpop button:focus-visible { background: var(--np-hover); }
+.np-thpop button[aria-checked="true"], .np-seg3 button[aria-checked="true"] { background: var(--np-acc); color: var(--np-on); font-weight: 700; }
+.np-thpop :focus-visible, .np-seg3 :focus-visible { outline: 2px solid var(--np-acc); outline-offset: 2px; }
+.np-seg3 { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 8px; padding: 4px 0 2px; }
+.np-seg3 button { display: grid; justify-items: center; align-content: center; gap: 6px; min-height: 68px; padding: 8px 6px; border: .5px solid var(--np-line); border-radius: 16px; background: var(--np-hover); color: var(--np-ink); font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; }
+.np-seg3 button[aria-checked="true"] { border-color: var(--np-acc); }
+@keyframes np-pop { from { opacity: 0; transform: translateY(-6px) scale(.97); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .np-thpop { animation: none; } }

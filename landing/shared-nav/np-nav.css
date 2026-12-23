@@ -1,6 +1,7 @@
+@import url("np-nav-tiles.css");
 /* Menu chung Night Play. Desktop/iPad ngang (>=900px): "đảo kính" nổi + mega-panel thẻ nổi. Điện thoại/iPad dọc (<900px): viên thuốc kính nổi ở đáy + sheet.
    Mọi màu qua biến --np-*; 4 màu nhóm (--np-ex/le/ng/gm-*) định nghĩa 1 lần ở đây; chữ/icon dùng -ink, nền viên dùng -tint, nút đặc dùng -solid + --np-gon. */
-.np-nav[data-th="dark"], .np-ov[data-th="dark"], .np-mega[data-th="dark"] {
+.np-nav[data-th="dark"], .np-ov[data-th="dark"], .np-mega[data-th="dark"], .np-topbar[data-th="dark"], .np-thpop[data-th="dark"] {
   --np-bg: rgba(16, 18, 30, .8); --np-solid: #1a1c2b; --np-line: rgba(255, 255, 255, .16); --np-ink: #f4f6fc; --np-mut: #bcc2d8; --np-acc: #6fd0ff; --np-on: #0b1020;
   --np-tint: rgba(111, 208, 255, .16); --np-hover: rgba(255, 255, 255, .1); --np-off: #7a8098; --np-scrim: rgba(3, 5, 12, .55); --np-gon: #0b1020;
   --np-glass: rgba(255, 255, 255, .08); --np-glass-b: rgba(255, 255, 255, .14); --np-shadow: 0 10px 34px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .09);
@@ -10,7 +11,7 @@
   --np-gm-ink: #d8b4fe; --np-gm-tint: rgba(192, 132, 252, .22); --np-gm-solid: #d8b4fe; --np-gm-wash: rgba(168, 85, 247, .18);
   --np-sun: #fcd34d;
 }
-.np-nav[data-th="light"], .np-ov[data-th="light"], .np-mega[data-th="light"] {
+.np-nav[data-th="light"], .np-ov[data-th="light"], .np-mega[data-th="light"], .np-topbar[data-th="light"], .np-thpop[data-th="light"] {
   --np-bg: rgba(255, 255, 255, .95); --np-solid: #fff; --np-line: rgba(20, 24, 60, .16); --np-ink: #12151f; --np-mut: #434861; --np-acc: #0a4fa6; --np-on: #fff;
   --np-tint: rgba(10, 95, 196, .11); --np-hover: rgba(40, 44, 110, .08); --np-off: #7d8397; --np-scrim: rgba(20, 24, 50, .4); --np-gon: #fff;
   --np-glass: rgba(255, 255, 255, .7); --np-glass-b: rgba(60, 64, 140, .16); --np-shadow: 0 10px 34px rgba(60, 64, 150, .2), 0 1px 3px rgba(40, 44, 100, .14), inset 0 1px 0 #fff;
@@ -39,11 +40,10 @@
 .np-ic svg { width: 22px; height: 22px; }
 .np-items { list-style: none; margin: 0; padding: 0; display: flex; }
 .np-it { position: relative; display: flex; align-items: center; justify-content: center; color: var(--np-mut); font-weight: 560; line-height: 1.15; border-radius: 14px; transition: background-color .2s, color .2s; }
-.np-it .np-ic { color: var(--g, var(--np-mut)); }
+.np-it .np-ic { color: var(--np-mut); }
+.np-it[aria-current] .np-ic, .np-it.np-cur .np-ic, .np-gb[aria-expanded="true"] .np-ic { color: var(--g, var(--np-acc)); }
 .np-it[aria-current], .np-gb[aria-expanded="true"] { color: var(--g, var(--np-acc)); }
-.np-it[aria-current] .np-lb::after {
-  content: ""; position: absolute; left: 50%; bottom: 3px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--g, var(--np-acc)); box-shadow: 0 0 6px 1px var(--g, var(--np-acc));
-}
+.np-it[aria-current] { font-weight: 700; } /* active trên web: chỉ màu chữ + icon, không nền, không chấm */
 .np-lb { display: block; text-align: center; text-wrap: balance; overflow-wrap: anywhere; }
 .np-ls { display: none; }
 .np-brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.02rem; letter-spacing: .1px; white-space: nowrap; }
@@ -55,13 +55,12 @@
 .np-tb[data-a="theme"] { color: var(--np-sun); }
 .np-tb[data-a="theme"] svg { stroke-width: 2.1; }
 
-/* ---------- Desktop / iPad ngang (>=900px): đảo kính nổi + mega-panel ---------- */
-@media (min-width: 900px) {
+/* ---------- Thanh trên (>=600px: iPad dọc/ngang + desktop): đảo kính nổi + popover/mega-panel ---------- */
+@media (min-width: 600px) {
   :root { --np-top: 64px; }
-  .np-nav { top: calc(10px + env(safe-area-inset-top)); left: 0; right: 0; width: min(1280px, calc(100% - 32px)); margin-inline: auto; height: 52px; padding: 0 8px 0 14px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; border-radius: 20px; }
+  .np-nav { container-type: inline-size; top: calc(10px + env(safe-area-inset-top)); left: 0; right: 0; width: min(1280px, calc(100% - 32px)); margin-inline: auto; height: 52px; padding: 0 8px 0 14px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; border-radius: 20px; }
   .np-brand { justify-self: start; color: var(--np-ink); }
-  .np-items { justify-self: center; gap: 4px; }
-  .np-more-li { display: none; }
+  .np-items { justify-self: center; gap: 4px; min-width: 0; max-width: 100%; }
   .np-it { min-height: 40px; padding: 0 12px 0 10px; font-size: .94rem; gap: 8px; }
   .np-it .np-ic { width: 20px; height: 20px; } .np-it .np-ic svg { width: 19px; height: 19px; }
   .np-it:hover { color: var(--g, var(--np-acc)); text-shadow: 0 0 .6px currentColor; }
@@ -71,12 +70,23 @@
   .np-nav.np-dim { opacity: .16; }
   .np-nav.np-dim:hover, .np-nav.np-dim:focus-within { opacity: 1; }
   html.np-pad body { padding-top: var(--np-top); }
+  .np-lb { white-space: nowrap; overflow-wrap: normal; }
+  .np-tight .np-it:not([aria-current]):not([aria-expanded="true"]) .np-lb { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .np-tight .np-it:not([aria-current]):not([aria-expanded="true"]) { padding: 0 11px; }
 }
-@media (min-width: 900px) and (max-width: 1119px) { .np-brand span, .np-chev { display: none; } .np-it { padding: 0 10px 0 8px; font-size: .9rem; } }
-@media (min-width: 900px) and (pointer: coarse) { .np-it, .np-tb { min-height: 44px; } .np-tb { min-width: 44px; height: 44px; } }
-@media (min-width: 900px) and (max-height: 500px) { :root { --np-top: 52px; } .np-nav { height: 44px; top: 6px; } .np-it { min-height: 36px; } }
-@media (prefers-reduced-motion: reduce) { .np-nav, .np-it, .np-tb { transition: none; } .np-nav.np-dim { opacity: 1; } .np-tb:hover { transform: none; } }
+@media (min-width: 600px) and (max-width: 1199px) {
+  .np-nav { transition: opacity .25s ease, transform .3s cubic-bezier(.32, .72, 0, 1); }
+  .np-nav.np-dim { opacity: 1; transform: translateY(calc(-100% - 20px)); }
+  .np-nav.np-dim:hover, .np-nav.np-dim:focus-within, .np-nav[data-open] { transform: none; }
+}
+@media (min-width: 600px) and (max-width: 1119px) { .np-brand span, .np-chev { display: none; } .np-it { padding: 0 10px 0 8px; font-size: .9rem; } }
+@media (min-width: 600px) and (pointer: coarse) { .np-it, .np-tb { min-height: 44px; } .np-tb { min-width: 44px; height: 44px; } }
+@media (min-width: 600px) and (max-height: 500px) { :root { --np-top: 52px; } .np-nav { height: 44px; top: 6px; } .np-it { min-height: 36px; } }
+@media (prefers-reduced-motion: reduce) { .np-nav, .np-it, .np-tb { transition: none; } .np-nav.np-dim { opacity: 1; transform: none; } .np-tb:hover { transform: none; } }
 
+/* chật (đo theo bề rộng thanh, không theo màn): thu khoảng cách, bỏ chữ thương hiệu, ô tìm thành nút icon; không bao giờ tràn ra ngoài khung */
+@container (max-width: 1130px) { .np-items { gap: 0; } .np-it { padding: 0 9px 0 8px; gap: 6px; } .np-brand span { display: none; } .np-tb-search { min-width: 40px; } .np-tb-search .np-sl, .np-tb-search .np-kb { display: none; } }
+@container (max-width: 980px) { .np-it:not([aria-current]):not([aria-expanded="true"]) .np-lb { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .np-chev { display: none; } }
 /* nút tìm kiếm dạng viên thuốc có chữ gợi ý + phím tắt "/" (chỉ khi đủ rộng và có chuột) */
 @media (min-width: 1240px) {
   .np-tb-search { gap: 8px; padding: 0 8px 0 13px; border-radius: 20px; min-width: 180px; justify-content: start; grid-auto-flow: column; justify-content: start; color: var(--np-mut); font-weight: 560; font-size: .9rem; }
@@ -88,25 +98,25 @@
 }
 .np-tb-search:hover { color: var(--np-ink); }
 
-/* ---------- Điện thoại + iPad dọc (<900px): viên thuốc kính đáy, bấm mục có menu thì mở sheet ---------- */
-@media (max-width: 899px) {
+/* ---------- Điện thoại (<600px): viên thuốc kính đáy, bấm mục có menu thì mở sheet ---------- */
+@media (max-width: 599px) {
   :root { --np-stack: calc(var(--np-h, 64px) + 6px); }
   .np-nav { left: 12px; right: 12px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); max-width: 440px; margin-inline: auto; border-radius: 28px; padding: 0 4px; }
   .np-brand, .np-tools, .np-chev { display: none; }
-  .np-items { display: grid; grid-template-columns: repeat(5, minmax(max-content, 1fr)); gap: 2px; padding: 3px 0; }
+  .np-items { display: grid; grid-template-columns: repeat(4, minmax(max-content, 1fr)); gap: 2px; padding: 3px 0; }
   .np-items li { display: flex; } .np-items li > .np-it { flex: 1; min-width: 0; }
-  .np-it { flex-direction: column; justify-content: flex-start; align-items: center; gap: 2px; min-height: 56px; padding: 6px 1px 9px; font-size: .68rem; border-radius: 22px; }
+  .np-it { flex-direction: column; justify-content: flex-start; align-items: center; gap: 2px; min-height: 56px; padding: 6px 1px 9px; font-size: .75rem; border-radius: 22px; }
   .np-it .np-ic svg { stroke-width: 2; }
   .np-it:active { color: var(--g, var(--np-acc)); }
   .np-it[aria-current] { background: var(--g-t, var(--np-tint)); }
   .np-lf { display: none; } .np-ls { display: block; }
   .np-lb { white-space: nowrap; overflow-wrap: normal; word-break: keep-all; }
-  .np-it[aria-current] .np-lb::after { display: none; }
   /* chữ quá to không đủ chỗ cho 6 nhãn (JS đặt np-tight): chỉ icon, riêng mục đang chọn giữ nhãn; nhãn vẫn đọc được bằng trình đọc màn hình */
   .np-tight .np-items { display: flex; }
   .np-tight .np-items li { flex: 1 1 0; min-width: 0; } .np-tight .np-items li:has(> [aria-current]) { flex: 2 0 max-content; }
-  .np-tight .np-it:not([aria-current]) .np-lb { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .np-tight .np-it:not([aria-current]) { justify-content: center; padding-bottom: 6px; }
-  html.np-pad body { padding-bottom: calc(var(--np-h, 64px) + 24px + env(safe-area-inset-bottom, 0px)); }
+  .np-tight .np-it:not([aria-current]):not(.np-cur) .np-lb { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .np-tight .np-it:not([aria-current]):not(.np-cur) { justify-content: center; padding-bottom: 6px; }
+  html.np-pad { --np-top: calc(52px + env(safe-area-inset-top, 0px)); }
+  html.np-pad body { padding-top: var(--np-top); padding-bottom: calc(var(--np-h, 64px) + 24px + env(safe-area-inset-bottom, 0px)); }
   html.np-on #np-fb-btn { bottom: calc(var(--np-stack, 62px) + 12px + env(safe-area-inset-bottom, 0px)); } /* nút Góp ý nổi không đè lên thanh đáy */
 }

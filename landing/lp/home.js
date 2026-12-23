@@ -13,7 +13,7 @@
 
   /* video hero: HTML để preload=none (không tải gì); chỉ khi đủ điều kiện mới nạp sau lúc rảnh, để poster (LCP) về trước */
   var v = $("heroVid");
-  if (v && (reduce || weak)) v.remove();
+  if (v && (reduce || weak || matchMedia("(max-width:1199px)").matches)) v.remove();   // điện thoại + iPad: màn đầu là thẻ Vũ Trụ (ảnh), không video
   else if (v) {
     var start = function () {
       v.preload = "auto"; v.muted = true; v.load();
@@ -69,6 +69,9 @@
     });
     if (ob.firstChild) ob.hidden = false;
   }
+  /* hàng "Góp ý" (mobile): mở hộp phản hồi chung của shared/feedback.js */
+  var fr = d.querySelector(".m-fbrow");
+  if (fr) fr.addEventListener("click", function () { var b = $("np-fb-btn"); if (b) b.click(); });
   var y = $("yr"); if (y) y.textContent = new Date().getFullYear();
   if (window.Track) Track.view("home");
 })();

@@ -9,8 +9,9 @@
   }
   tgs.forEach(function (b) { b.addEventListener("click", function () { if (!mq.matches) return; var open = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", String(open)); b.closest(".np-ft-col").classList.toggle("np-shut", !open); }); });
   layout(); mq.addEventListener ? mq.addEventListener("change", layout) : mq.addListener(layout);
-  var th = ft.querySelector(".np-ft-th");
-  function dark() { var d = R.dataset.theme; return d ? d === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
+  var lg = ft.querySelector(".np-ft-legal"); if (lg) { var lq = matchMedia("(max-width: 1199px)"), lay = function () { lg.open = !lq.matches; }; lay(); lq.addEventListener ? lq.addEventListener("change", lay) : lq.addListener(lay); }
+  var th = ft.querySelector(".np-ft-th"); if (!th) return;   // công tắc 2 trạng thái đã bỏ (giao diện có 3 kiểu: chọn ở thanh đỉnh)
+  function dark() { var d = R.dataset.theme; return d ? d !== "light" : matchMedia("(prefers-color-scheme: dark)").matches; }
   function paint() { th.setAttribute("aria-checked", String(dark())); }
   th.addEventListener("click", function () {
     var to = dark() ? "light" : "dark";

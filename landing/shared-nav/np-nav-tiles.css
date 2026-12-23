@@ -1,0 +1,43 @@
+/* Bộ icon menu: chọn biến thể nét/đặc + ô icon squircle gradient kiểu app iOS.
+   Token --np-tile-<nhóm> là linear-gradient dùng thẳng cho background (trang chủ "Chọn thế giới" cũng dùng). Glyph trắng: mọi đầu gradient >= 3:1 với trắng. */
+:root {
+  --np-tile-vutru: linear-gradient(145deg, #8b5cf6, #2f6fe8);
+  --np-tile-titanic: linear-gradient(145deg, #0b5fa8, #0e8f8c);
+  --np-tile-rubik: linear-gradient(145deg, #f2680a, #e0357a);
+  --np-tile-hocvui: linear-gradient(145deg, #cf7a00, #e2531b);
+  --np-tile-ngoaingu: linear-gradient(145deg, #1f9d55, #0e8a93);
+  --np-tile-tinhoc: linear-gradient(145deg, #2f6fe8, #4f46e5);
+  --np-tile-game: linear-gradient(145deg, #e0408a, #9a4ff0);
+  --np-tile-gloss: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 58%);
+}
+/* nhóm menu -> gradient mặc định; mục cụ thể (data-i) ghi đè */
+:is([data-m="explore"], .np-mega[data-open="explore"]) { --tile: var(--np-tile-vutru); }
+:is([data-m="learn"], .np-mega[data-open="learn"]) { --tile: var(--np-tile-hocvui); }
+:is([data-m="ngoaingu"], .np-mega[data-open="ngoaingu"]) { --tile: var(--np-tile-ngoaingu); }
+:is([data-m="game"], .np-mega[data-open="game"]) { --tile: var(--np-tile-game); }
+.np-mi[data-i^="tt"] { --tile: var(--np-tile-titanic); }
+.np-mi[data-i^="rb"] { --tile: var(--np-tile-rubik); }
+.np-mi[data-i="th"] { --tile: var(--np-tile-tinhoc); }
+
+/* biến thể: mặc định nét; đặc khi đang chọn / trong ô gradient */
+.np-s2 .f { display: none; }
+:is(.np-mic, .np-fic, .np-ci, .np-it[aria-current], .np-it.np-cur, .np-gb[aria-expanded="true"]) .np-s2 .o { display: none; }
+:is(.np-mic, .np-fic, .np-ci, .np-it[aria-current], .np-it.np-cur, .np-gb[aria-expanded="true"]) .np-s2 .f { display: inline; }
+.np-ind-on .np-it[aria-current]:not(.np-cur):not([aria-expanded="true"]) .np-s2 .o { display: inline; }
+.np-ind-on .np-it[aria-current]:not(.np-cur):not([aria-expanded="true"]) .np-s2 .f { display: none; }
+.np-it[aria-current] .np-lb, .np-it.np-cur .np-lb { font-weight: 680; }
+@keyframes np-pop { from { transform: scale(.9); } to { transform: scale(1); } }
+.np-it[aria-current] .np-ic svg, .np-it.np-cur .np-ic svg, .np-gb[aria-expanded="true"] .np-ic svg { animation: np-pop .18s ease-out; }
+
+/* ô icon squircle */
+.np-mic, .np-fic {
+  color: #fff; border: 0; border-radius: 27%; background: var(--np-tile-gloss), var(--tile, var(--np-tile-vutru));
+  box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .38), inset 0 1px 0 rgba(255, 255, 255, .28), 0 2px 6px rgba(20, 24, 60, .22);
+}
+.np-mic svg { stroke-width: 1.75; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .18)); }
+.np-fic svg { stroke-width: 1.75; }
+.np-ci { color: #fff; background: var(--np-tile-gloss), var(--tile, var(--np-tile-vutru)); box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .35); }
+.np-ci:not(:has(svg)) { color: #fff; }
+.np-mic .np-gl, .np-fic .np-gl { text-shadow: 0 1px 1px rgba(0, 0, 0, .2); }
+[data-th="glass"] .np-mic, [data-th="glass"] .np-fic { box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .55), inset 0 1px 0 rgba(255, 255, 255, .45), 0 3px 10px rgba(0, 0, 0, .3); }
+@media (prefers-reduced-motion: reduce) { .np-it .np-ic svg, .np-gb .np-ic svg { animation: none !important; } }

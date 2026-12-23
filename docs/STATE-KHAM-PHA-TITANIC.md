@@ -56,3 +56,9 @@ Lần đầu tới màn chính: ~1,9 MB chưa nén (≈0,7 MB nén gzip/br ướ
 3. `node scripts/build.js` rồi `node scripts/check-sitemap.js` (✓ sitemap sạch).
 4. Tệp đổi ngoài titanic: `landing/index.html`, `landing/en/index.html`, `landing/lp/home-worlds.css`, `landing/lp/img/worlds/titanic.webp`, `landing/lp/img/titanic/*`, `landing/shared-nav/{nav-data.json,nav-data.js,np-nav-search.js,np-nav-find.js}`, `landing/moi/launches.json` + `landing/moi/img/*titanic*`, `landing/robots.txt`, `scripts/build.js`, `sw.js`.
 5. Cloudflare/R2: nếu muốn nhẹ dist, mp3 Titanic (3,3 MB) có thể lên R2 sau; hiện vẫn đóng trong dist.
+
+## Ảnh chuẩn & shot-ref
+- Ảnh chuẩn 1912 + `docs/titanic-ref/angles.json` ([{zone, ref, view, fov, key[], cam}]). `cam` = "x,y,z,yaw,pitch[,fov]" (toạ độ tàu, y = cao mắt, độ; yaw 0 nhìn về mũi, 90 = +z).
+- Trang debug: `/titanic/?walkdbg=<khu>&refcam=x,y,z,yaw,pitch,fov&refshot=1` (tt-refcam.js; refshot ẩn HUD; chỉ có tác dụng khi có walkdbg).
+- Dò góc: `NODE_PATH=<puppeteer-core> node scripts/titanic/shot-ref.js --probe <khu>` -> `docs/titanic-ref/cmp/probe-<khu>.jpg` (6 góc, toạ độ in trên ảnh; `PROBE_AT="x,y,z"` đổi điểm).
+- Ghép so sánh: `ONLY=<khu,...> node scripts/titanic/shot-ref.js [--hq]` -> `docs/titanic-ref/cmp/<khu>.jpg` (trái 1912, phải 3D). Cần server dev (BASE, mặc định localhost:3411).

@@ -16,7 +16,6 @@ html .world.rv, html .vt-shot.rv, html .gcard.rv, html .stat.rv, html .pic.rv {
 .gcard::before { --hv-spot: color-mix(in srgb, var(--h-ink) 9%, transparent); }
 .world img, .vt-shot img, .pic img { transition: transform .7s var(--hv-e); }
 .world h3 { width: fit-content; max-width: 100%; transition: color .2s; }
-.world h3::after, .btn.pri::after { content: "\2192" / ""; display: inline-block; margin-left: .45em; transition: translate .22s var(--hv-e); }
 .btn.pri { position: relative; isolation: isolate; overflow: hidden; }
 .btn.pri::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: -70%; width: 50%; transform: skewX(-20deg); opacity: 0; background: rgba(255, 255, 255, .45); pointer-events: none; }
 html[data-theme="light"] .btn.pri::before { background: rgba(10, 6, 60, .2); }
@@ -30,7 +29,6 @@ html[data-theme="light"] .btn.pri::before { background: rgba(10, 6, 60, .2); }
   .world:hover::before, .vt-shot:hover::before, .gcard:hover::before, .stat:hover::before { opacity: 1; }
   .world:hover img, .vt-shot:hover img, .pic:hover img { transform: scale(1.06); }
   .world:hover h3 { color: var(--h-hl-dk); }
-  .world:hover h3::after, .btn.pri:hover::after { translate: 3px 0; }
   .btn.pri:hover::before { animation: hv-sheen .7s var(--hv-e) 1; }
   .btn.ghost:hover { border-color: color-mix(in srgb, var(--h-ink) 55%, transparent); background: var(--h-card); }
   .hero .btn.ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .16); }
@@ -50,9 +48,9 @@ html[data-theme="light"] .btn.pri::before { background: rgba(10, 6, 60, .2); }
   .btn, .mini a, .vt-links a { transition: scale .15s var(--hv-e), background-color .2s; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html .world.rv, html .vt-shot.rv, html .gcard.rv, html .stat.rv, html .pic.rv, .world img, .vt-shot img, .pic img, .btn, .mini a, .vt-links a, .world h3, .world h3::after, .btn.pri::after, .world::before, .vt-shot::before, .gcard::before, .stat::before { transition: none; }
+  html .world.rv, html .vt-shot.rv, html .gcard.rv, html .stat.rv, html .pic.rv, .world img, .vt-shot img, .pic img, .btn, .mini a, .vt-links a, .world h3, .world::before, .vt-shot::before, .gcard::before, .stat::before { transition: none; }
   .world:hover, .vt-shot:hover, .gcard:hover, .stat:hover, .pic:hover, .mini a:hover, .vt-links a:hover, .world:focus-visible, .vt-shot:focus-visible, .gcard:focus-visible { translate: none; }
-  .world:hover img, .vt-shot:hover img, .pic:hover img, .world:hover h3::after, .btn.pri:hover::after { transform: none; translate: none; }
+  .world:hover img, .vt-shot:hover img, .pic:hover img { transform: none; translate: none; }
   .btn.pri:hover::before, .btn.pri:focus-visible::before { animation: none; }
   .world:active, .vt-shot:active, .gcard:active, .stat:active, .btn:active { scale: none; }
 }

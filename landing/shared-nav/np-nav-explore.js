@@ -1,7 +1,7 @@
-// Hành vi mega-menu (desktop >=900px): hover mở sau 120ms, bấm mở/đóng, Esc/bấm ngoài/rời panel đóng, bàn phím đủ (Tab, mũi tên, Esc). <900px: mở sheet (np-nav-sheet.js).
+// Hành vi mega-menu/popover (thanh trên >=600px): hover mở sau 120ms, bấm mở/đóng, Esc/bấm ngoài/rời panel đóng, bàn phím đủ (Tab, mũi tên, Esc). <600px: mở sheet (np-nav-sheet.js).
 const FOCUS = '.np-mi, .np-feat, .np-sa';
 export function bindExplore(nav, mega, openSheet) {
-  const desk = matchMedia('(min-width: 900px)'), hov = matchMedia('(hover: hover) and (pointer: fine)');
+  const desk = matchMedia('(min-width: 600px)'), hov = matchMedia('(hover: hover) and (pointer: fine)');
   let cur = null, how = '', tIn = 0, tOut = 0;
   const btn = (id) => nav.querySelector('.np-gb[data-m="' + id + '"]');
   const btns = () => [...nav.querySelectorAll('.np-items .np-it')];
@@ -49,6 +49,9 @@ export function bindExplore(nav, mega, openSheet) {
     else if (k === 'Tab' && !e.shiftKey && i === L.length - 1) { const id = cur; setOpen(null); btn(id).focus(); } // hết panel: đóng, Tab tiếp sang mục sau của thanh
   }, true);
   addEventListener('resize', () => { if (cur && !desk.matches) close(false); });
+  let sy = null; // vuốt lên (cảm ứng) ở nền mờ hoặc đầu popover thì đóng
+  mega.addEventListener('touchstart', (e) => { const w = mega.querySelector('.np-mwrap'); sy = e.target.closest('.np-mscrim') || (w && w.scrollTop <= 0) ? e.touches[0].clientY : null; }, { passive: true });
+  mega.addEventListener('touchend', (e) => { if (sy != null && e.changedTouches[0].clientY - sy < -60) close(false); sy = null; }, { passive: true });
   // đèn rọi theo con trỏ trên mục + thẻ nổi bật
   let raf = 0, tgt = null, px = 0, py = 0;
   mega.addEventListener('pointermove', (e) => {

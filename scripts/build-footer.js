@@ -3,12 +3,12 @@
    Trang chưa có cặp dấu mà có <footer class="foot">…</footer> (chân trang cũ) thì được thay lần đầu. CSS/JS: landing/shared-nav/np-footer.css + np-footer.js. */
 const fs = require("fs"), path = require("path");
 const ROOT = path.join(__dirname, "..", "landing"), DATA = JSON.parse(fs.readFileSync(path.join(ROOT, "shared-nav/nav-data.json"), "utf8"));
-const TARGETS = [{ file: "index.html", lang: "vi", bct: true }, { file: "en/index.html", lang: "en", bct: true }];
+const TARGETS = [{ file: "hoc/index.html", lang: "vi", bct: true }, { file: "en/hoc/index.html", lang: "en", bct: true }, { file: "index.html", lang: "vi", bct: true }, { file: "en/index.html", lang: "en", bct: true },{ file: "hoc/toan/index.html", lang: "vi", bct: true },{ file: "en/hoc/toan/index.html", lang: "en", bct: true },{ file: "hoc/tieng-viet/index.html", lang: "vi", bct: true },{ file: "en/hoc/tieng-viet/index.html", lang: "en", bct: true },{ file: "hoc/tieng-anh/index.html", lang: "vi", bct: true },{ file: "en/hoc/tieng-anh/index.html", lang: "en", bct: true }];
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const pick = (o, l) => (typeof o === "string" ? o : o[l] || o.vi);
 const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>';
-const UI = { vi: { nav: "Chân trang", lang: "English", langHref: "/en/", langCode: "en", theme: "Giao diện tối", home: "/", logo: "Night Play, trang chủ", bct: "Đã thông báo Bộ Công Thương", bctT: "Đã xác nhận với Bộ Công Thương" },
-  en: { nav: "Footer", lang: "Tiếng Việt", langHref: "/", langCode: "vi", theme: "Dark mode", home: "/en/", logo: "Night Play, home", bct: "Notified to the Ministry of Industry and Trade", bctT: "Notified to the Ministry of Industry and Trade of Vietnam" } };
+const UI = { vi: { nav: "Chân trang", lang: "English", langHref: "/en/", langCode: "en", legal: "Thông tin pháp lý", home: "/", logo: "Night Play, trang chủ", bct: "Đã thông báo Bộ Công Thương", bctT: "Đã xác nhận với Bộ Công Thương" },
+  en: { nav: "Footer", lang: "Tiếng Việt", langHref: "/", langCode: "vi", legal: "Legal information", home: "/en/", logo: "Night Play, home", bct: "Notified to the Ministry of Industry and Trade", bctT: "Notified to the Ministry of Industry and Trade of Vietnam" } };
 // nhãn có địa chỉ email (vd "Liên hệ: support@…") tách thành nhãn + email, để email không bị ngắt giữa chữ
 const MAIL = /^(.*?)\s*([\w.+-]+@[\w.-]+)$/;
 const labelHtml = (s) => { const m = String(s).match(MAIL); return m ? `<span class="np-ft-lbl">${esc(m[1])}</span><span class="np-ft-mail">${esc(m[2])}</span>` : esc(s); };
@@ -30,14 +30,15 @@ function build(t) {
   <div class="np-ft-brand">
    <a class="np-ft-logo" href="${u.home}" aria-label="${esc(u.logo)}"><img src="/lp/img/logo.svg" width="34" height="34" alt="">Night Play</a>
    <p class="np-ft-tag">${esc(pick(F.tagline, l))}</p>
-   <div class="np-ft-ctl"><a class="np-ft-lang" href="${u.langHref}" hreflang="${u.langCode}" lang="${u.langCode}" data-set-lang="${u.langCode}">${esc(u.lang)}</a>
-    <button type="button" class="np-ft-th" role="switch" aria-checked="false" aria-label="${esc(u.theme)}"><span class="np-ft-thk"></span><span class="np-ft-thl">${esc(u.theme)}</span></button></div>
+   <div class="np-ft-ctl"><a class="np-ft-lang" href="${u.langHref}" hreflang="${u.langCode}" lang="${u.langCode}" data-set-lang="${u.langCode}">${esc(u.lang)}</a></div>
   </div>
   <nav class="np-ft-cols" aria-label="${u.nav}">${cols}</nav>
  </div>
  <div class="np-ft-base"><div class="np-ft-in2">
   <p class="np-ft-copy"><span>&copy; <span id="yr">2026</span> Night Play</span><span class="np-ft-sep" aria-hidden="true">·</span><span>${esc(pick(F.legal.text, l))}</span><span class="np-ft-pv"><span class="np-ft-sep" aria-hidden="true">·</span><a href="${esc(pick(F.legal.link.href, l))}">${esc(pick(F.legal.link.label, l))}</a></span></p>
+  <details class="np-ft-legal" open><summary>${esc(u.legal)}</summary>
   <div id="operator" class="op" hidden></div>
+  </details>
   ${bct}
  </div></div>
 </footer>`;

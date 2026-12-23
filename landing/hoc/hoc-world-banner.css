@@ -1,0 +1,17 @@
+/* Banner "Thế giới của …" trên trang môn (web >=1200px). HTML: scripts/hoc/world-banner.js. Ảnh thế giới trái, chữ + lưới hoạt động phải; token --h-* của trang chủ. */
+.wb { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 56px; align-items: stretch; }
+.wb .world.wb-img { grid-column: auto; min-height: 560px; padding: 26px; border-radius: 28px; }
+.wb .world.wb-img img { object-position: 50% 8%; }
+.wb .world.wb-img h3 { font-size: 2rem; } .wb .world.wb-img p { font-size: 1.0625rem; }
+.wb-copy { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.wb-copy h2 { font-size: 2.5rem; line-height: 1.1; text-wrap: balance; }
+.wb-copy .sub { margin-top: 12px; font-size: 1.25rem; max-width: 36ch; }
+.wb-acts { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.wb-acts li { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: 18px; background: var(--h-card); border: 1px solid var(--h-line); }
+.wb-acts i { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(160deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .75)); border: 1px solid var(--h-line); }
+.wb-acts i img { width: 34px; height: 34px; object-fit: contain; }
+.wb-acts span { display: grid; gap: 2px; min-width: 0; }
+.wb-acts b { font-size: 1.0625rem; line-height: 1.25; text-wrap: balance; color: var(--h-ink); }
+.wb-acts small { font-size: .9375rem; line-height: 1.4; color: var(--h-mut); }
+.wb-cta { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 24px; margin-top: 28px; }
+.wb-more { color: var(--h-acc); font-weight: 650; text-decoration: none; padding: 10px 2px; } .wb-more:hover { text-decoration: underline; }

@@ -16,7 +16,7 @@ async function load() { // chép module trình duyệt sang .mjs tạm để nod
 const PRE = ["np-nav-i18n", "nav-data", "np-nav-mega", "np-nav-icons", "np-nav-shell", "np-nav-explore"];
 const shellHead = (active) => `<!--np-nav-head:start-->\n<script type="module" src="/shared-nav/np-nav.js" data-active="${active || ""}"></script>\n${PRE.map((f) => `<link rel="modulepreload" href="/shared-nav/${f}.js">`).join("\n")}\n<!--np-nav-head:end-->`;
 // chọn giao diện ngay khi dựng (cùng luật getTheme trong np-nav.js) để màu đúng từ khung hình đầu
-const INLINE = `<script>!function(){var d=document.documentElement,n=document.getElementById('np-nav'),t=d.dataset.vtTheme;if(t)t=t==='light'?'light':'dark';else{t=d.dataset.theme;if(t!=='light'&&t!=='dark'){try{t=localStorage.getItem('theme')}catch(e){}}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}n.dataset.th=t;d.classList.add('np-on','np-pad')}()</script>`;
+const INLINE = `<script>!function(){var d=document.documentElement,n=document.getElementById('np-nav'),t=d.dataset.vtTheme;if(t)t=t==='light'?'light':'dark';else{t=d.dataset.theme;if(t!=='light'&&t!=='dark'&&t!=='glass'){try{t=localStorage.getItem('theme')}catch(e){}}if(t==='glass'&&!document.querySelector('meta[name=np-glass]'))t='dark';if(t!=='light'&&t!=='dark'&&t!=='glass')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}n.dataset.th=t;d.classList.add('np-on','np-pad')}()</script>`;
 async function shellBodyAsync(lang, active) {
   const m = await load();
   return `<!--np-nav:start-->\n<nav id="np-nav" class="np-nav" aria-label="${m.tx(lang, "nav")}" data-th="dark" data-k="${lang}dark">${m.navHtml(lang, "dark", active || "")}</nav>\n${INLINE}\n<!--np-nav:end-->`;

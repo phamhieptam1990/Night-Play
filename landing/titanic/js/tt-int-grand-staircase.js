@@ -1,6 +1,10 @@
 // Cầu thang lớn hạng nhất: sảnh 17 x 16 m từ boong D đến mái vòm kính (trên boong A), bốn đợt thang zích-zắc bậc gỗ sồi + thảm, tay vịn sắt uốn/đồng, tường ốp sồi chạm,
 // khung đồng hồ ở tường mũi (đồng hồ khung chung), đèn chùm đồng, mái vòm kính + sườn sắt. Dựng thủ tục theo mô tả lịch sử, không dùng đồ hoạ phim.
 import { make } from './tt-int-kit.js';
+import { proMats } from './tt-int-promat.js';
+import { stairMats, stairSkin } from './tt-int-promat2.js';
+import { archDoor } from './tt-int-props2.js';
+import { cherubLamps, scrollRails, fanSteps, panelWall, neutralLights } from './tt-int-props.js';
 
 const OX = 36.5,
   FY = 6.4,
@@ -33,21 +37,25 @@ function flightGeo(THREE, dir, width, zc) {
 export function build(THREE, ctx) {
   const K = make(THREE, ctx, OX, FY),
     M = K.mats,
+    P = proMats(THREE),
+    SM = stairMats(THREE),
     low = K.low,
     R = K.R;
-  K.hemiK = 1.5;
+  K.hemiK = 0.8;
+  const soffit = P.mahoganyDark.clone();
+  soffit.side = THREE.DoubleSide;
   const slab = (x0, x1, y, mat, tile) => {
     K.box(x1 - x0, 0.3, HZ * 2, M.cream, (x0 + x1) / 2, y - 0.3, 0);
     K.floor(x0, -HZ, x1, HZ, mat, y + 0.002, tile);
     K.walk(x0 === -HX ? x0 + 0.4 : x0, -HZ + 0.4, x1 === HX ? x1 - 0.4 : x1, HZ - 0.4, y);   // chừa lề ở tường; mép phía thang không chừa để nối liền bậc đầu (engine sửa)
   };
-  slab(3.5, HX, LV.A, M.carpetRed, 3);
-  slab(-HX, -1.8, LV.B, M.marble, 2);
-  slab(3.5, HX, LV.C, M.carpetRed, 3);
-  slab(-HX, -1.8, LV.D, M.marble, 2);
+  slab(3.5, HX, LV.A, P.tileMinton, 2.4);
+  slab(-HX, -1.8, LV.B, P.tileMinton, 2.4);
+  slab(3.5, HX, LV.C, P.tileMinton, 2.4);
+  slab(-HX, -1.8, LV.D, P.tileMinton, 2.4);
   // đáy giếng thang (x -1,8 .. mép sau) ở boong D: lát đá cẩm thạch hai bên đợt thang để không hở xuống biển (chỉ để nhìn, không thêm bề mặt đi bộ)
   K.box(HX + 1.8, 0.3, HZ * 2, M.cream, (HX - 1.8) / 2, LV.D - 0.3, 0);
-  K.floor(-1.8, -HZ, HX, HZ, M.marble, LV.D + 0.002, 2);
+  K.floor(-1.8, -HZ, HX, HZ, P.tileMinton, LV.D + 0.002, 2.4);
   // bốn đợt thang: [x đầu trên, y trên, hướng (-1 xuống phía đuôi), z giữa, bề rộng]
   const flights = [
     [3.5, LV.A, -1, 0, 6],
@@ -55,61 +63,37 @@ export function build(THREE, ctx) {
     [-1.8, LV.B, 1, -5.2, 4],
     [3.5, LV.C, -1, 0, 6]
   ];
-  const runner = (fl) => {
-    const [x, y, d, z, w] = fl;
-    const rg = flightGeo(THREE, d, w * 0.55, z);
-    rg.translate(x, y + 0.012, 0);
-    K.mesh(rg, M.carpetRed);
-  };
   flights.forEach((fl) => {
     const [x, y, d, z, w] = fl,
       geo = flightGeo(THREE, d, w, z);
     geo.translate(x, y, 0);
-    K.mesh(geo, M.oak);
-    runner(fl);
+    K.mesh(geo, P.stoneStep);
+    const sk = stairSkin(THREE, x, y, d, z, w, N, TREAD, RISE);
+    K.mesh(sk.tread, SM.tread);
+    K.mesh(sk.riser, SM.riser);
+    // mặt dưới thang ốp gỗ gụ panel (thay mảng xám trống): quad dốc theo mặt dưới bậc
+    const bx = x + d * RUN, L = Math.hypot(RUN, 3), sg = new THREE.BufferGeometry();
+    sg.setAttribute('position', new THREE.Float32BufferAttribute([x, y - 0.32, z - w / 2, bx, y - 3.32, z - w / 2, bx, y - 3.32, z + w / 2, x, y - 0.32, z + w / 2], 3));
+    sg.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, L / 2.4, 0, L / 2.4, w / 2.9, 0, w / 2.9], 2));
+    sg.setAttribute('normal', new THREE.Float32BufferAttribute([0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0], 3));
+    sg.setIndex([0, 1, 2, 0, 2, 3]);
+    K.mesh(sg, soffit);
     for (let k = 1; k < N; k++) K.walk(x + d * (k - 1) * TREAD, z - w / 2 + 0.2, x + d * k * TREAD, z + w / 2 - 0.2, y - k * RISE);   // mỗi bậc một hình chữ nhật có bề rộng TREAD (engine sửa: bản cũ rộng 0)
   });
-  // tay vịn: con tiện sắt (instanced) + thanh đồng nghiêng
-  const bal = [],
-    rail = (x0, y0, x1, y1, z) => {
-      const len = Math.hypot(x1 - x0, y1 - y0),
-        n = Math.max(2, Math.round(len / 0.2));
-      for (let i = 0; i <= n; i++) {
-        const t = i / n;
-        bal.push([x0 + (x1 - x0) * t, y0 + (y1 - y0) * t + 0.04, z, 0, 1]);
-      }
-      const m = K.box(len, 0.07, 0.09, M.brass, (x0 + x1) / 2, (y0 + y1) / 2 + 0.95, z);
-      m.rotation.z = Math.atan2(y1 - y0, x1 - x0);
-      m.position.y += 0.035;
-    };
-  rail(3.5, LV.A, -1.8, LV.B, 3);
-  rail(3.5, LV.A, -1.8, LV.B, -3);
-  rail(3.5, LV.C, -1.8, LV.D, 3);
-  rail(3.5, LV.C, -1.8, LV.D, -3);
-  [
-    [7.2, 3.2],
-    [-3.2, -7.2]
-  ].forEach(([zo, zi]) => {
-    rail(-1.8, LV.B, 3.5, LV.C, zo);
-    rail(-1.8, LV.B, 3.5, LV.C, zi);
-  });
-  [
-    [3.5, LV.A, -8, -3.2],
-    [3.5, LV.A, 3.2, 8]
-  ].forEach(([x, y, z0, z1]) => {
-    for (let z = z0; z <= z1; z += 0.2) bal.push([x, y + 0.04, z, 0, 1]);
-    K.box(0.09, 0.07, z1 - z0, M.brass, x, y + 0.99, (z0 + z1) / 2);
-  });
-  K.inst(
-    new THREE.BoxGeometry(0.025, 0.92, 0.025),
-    M.iron,
-    bal.map((b) => [b[0], b[1] + 0.46, b[2]])
-  );
+  // lan can sắt uốn cuộn + tay vịn gỗ (dốc theo từng đợt thang), trụ đầu có tượng cherub cầm đèn, bậc bầu ở chân thang
+  const rl = [];
+  flights.forEach(([x, y, d, z, w]) => [z - w / 2, z + w / 2].forEach((zz) => rl.push([x, y, zz, x + d * RUN, y - 3 + RISE, zz])));
+  [[-8, -3.2], [3.2, 8]].forEach(([z0, z1]) => rl.push([3.5, LV.A, z0, 3.5, LV.A, z1]));
+  scrollRails(K, P, rl);
+  cherubLamps(K, P, [[-2.3, 0, -3.3, 0.5, 1.25], [-2.3, 0, 3.3, -0.5, 1.25], [3.8, LV.C, -3.2, -0.3, 1.1]]);
+  K.lamp(-2.6, 2.7, -3.3, 60, 11);
+  K.lamp(-2.6, 2.7, 3.3, 60, 11);
+  fanSteps(K, P, -1.75, LV.D, 0, -1, 6, 3);
   // tường ốp sồi chạm cao WALL_H, cột ốp, cửa các tầng
-  K.wall(-HX, -HZ, HX, -HZ, WALL_H, M.oakPanel);
-  K.wall(-HX, HZ, HX, HZ, WALL_H, M.oakPanel);
-  K.wall(HX, -HZ, HX, HZ, WALL_H, M.oakPanel);
-  K.wall(-HX, -HZ, -HX, HZ, WALL_H, M.oakPanel);
+  panelWall(K, P, -HX, -HZ, HX, -HZ, WALL_H, P.oakCarved, 2.4, 2.9);
+  panelWall(K, P, -HX, HZ, HX, HZ, WALL_H, P.oakCarved, 2.4, 2.9);
+  panelWall(K, P, HX, -HZ, HX, HZ, WALL_H, P.oakCarved, 2.4, 2.9);
+  panelWall(K, P, -HX, -HZ, -HX, HZ, WALL_H, P.oakCarved, 2.4, 2.9);
   const pil = [],
     sc = [];
   for (let x = -HX + 0.3; x <= HX; x += 2.8) [HZ - 0.2, -HZ + 0.2].forEach((z) => pil.push([x, 0, z]));
@@ -119,7 +103,7 @@ export function build(THREE, ctx) {
       [new THREE.BoxGeometry(0.7, 0.3, 0.36), 0, 0.15, 0],
       [new THREE.BoxGeometry(0.7, 0.3, 0.36), 0, WALL_H - 0.15, 0]
     ]),
-    M.walnut,
+    P.mahoganyDark,
     pil
   );
   Object.values(LV).forEach((y) => {
@@ -135,6 +119,7 @@ export function build(THREE, ctx) {
     M.brass,
     sc.map(([x, y, z]) => [x, y - 0.18, z])
   );
+  archDoor(K, P, 0.8, -HZ + 0.06, 0, 1, 1.8, 2.7);
   K.door('gs-A-n', 'boong-dao-a', 6, LV.A, HZ - 0.05, 0, -1);
   K.door('gs-A-s', 'boong-dao-a', 6, LV.A, -HZ + 0.05, 0, 1);
   K.door('gs-B-aft', 'nha-hang-a-la-carte', -HX + 0.05, LV.B, 0, 1, 0);
@@ -147,8 +132,8 @@ export function build(THREE, ctx) {
   cl.position.set(HX - 0.2, LV.A + 3.4, 0);
   cl.rotation.y = -Math.PI / 2;
   K.g.add(cl);
-  K.box(3.6, 4.7, 0.3, M.walnut, 0, -3.4, -0.05, 0, cl);
-  K.box(2.9, 4.1, 0.2, M.oakPanel, 0, -3.1, 0.08, 0, cl);
+  K.box(3.6, 4.7, 0.3, P.mahoganyDark, 0, -3.4, -0.05, 0, cl);
+  K.box(2.9, 4.1, 0.2, P.oakCarved, 0, -3.1, 0.08, 0, cl);
   K.box(4.0, 0.3, 0.5, M.walnut, 0, 1.3, 0, 0, cl);
   const fc = document.createElement('canvas');
   fc.width = fc.height = 256;
@@ -220,6 +205,9 @@ export function build(THREE, ctx) {
   K.lamp(6, 5.2, 0, 40, 14, 2.5);
   K.lamp(-5, 2.2, 0, 36, 14, 2.5);
   K.lamp(0, 13, 0, 50, 26);
+  K.lamp(1, 12.6, 0, 70, 30);   // ánh sáng mái vòm kính: trắng lạnh dịu rơi xuống
+  neutralLights(K);
+  K.R.lights.slice(-2).forEach((l) => l.color.setHex(0xf0f4ff));
   const people = [
     [5.5, LV.A, 4.5, 4.2, 'm'],
     [6.2, LV.A, -3, 2, 'f'],

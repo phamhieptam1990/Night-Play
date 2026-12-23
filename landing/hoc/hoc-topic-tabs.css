@@ -1,0 +1,19 @@
+/* "Chủ đề theo lớp" trang môn (web >=1200px): thanh chọn lớp + lưới thẻ chủ đề. HTML: scripts/hoc/topic-tabs.js */
+.tt-bar { display: inline-flex; gap: 6px; margin-top: 30px; padding: 6px; border-radius: 22px; background: var(--h-card); border: 1px solid var(--h-line); }
+.tt-tab { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px 0 8px; border: 0; border-radius: 16px; background: transparent; color: var(--h-ink); font-family: inherit; font-size: 1.0625rem; font-weight: 650; line-height: 1; cursor: pointer; transition: background-color .2s, translate .2s; }
+.tt-tab i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(160deg, var(--t1), var(--t2)); }
+.tt-tab i img { width: 28px; height: 28px; object-fit: contain; }
+.tt-tab:hover { background: var(--h-bg2); }
+.tt-tab[aria-selected="true"] { background: var(--h-ink); color: var(--h-bg); }
+.tt-tab:focus-visible, .tt-card:focus-visible { outline: 3px solid var(--h-acc); outline-offset: 2px; }
+.tt-panel { margin-top: 24px; }
+.tt-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; grid-auto-rows: 1fr; }
+.tt-card { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr) 20px; grid-template-areas: "i b g" "i s g"; align-items: center; column-gap: 14px; row-gap: 2px; min-height: 96px; padding: 14px 16px; border-radius: 22px; background: var(--h-card); border: 1px solid var(--h-line); color: var(--h-ink); text-decoration: none; transition: translate .25s, box-shadow .25s; }
+.tt-card i { grid-area: i; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; font-style: normal; font-size: 1.75rem; background: linear-gradient(160deg, var(--t1), var(--t2)); }
+.tt-card .tt-no { position: absolute; top: 8px; left: 8px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font-size: .6875rem; font-weight: 800; background: var(--h-ink); color: var(--h-bg); }
+.tt-card b { grid-area: b; align-self: end; font-size: 1.0625rem; line-height: 1.25; text-wrap: balance; }
+.tt-card small { grid-area: s; align-self: start; font-size: .875rem; color: var(--h-mut); }
+.tt-go { grid-area: g; font-size: 1.5rem; color: var(--h-acc); transition: translate .2s; }
+@media (hover: hover) { .tt-card:hover { translate: 0 -4px; box-shadow: var(--h-shadow); } .tt-card:hover .tt-go { translate: 3px 0; } }
+@media (prefers-reduced-motion: reduce) { .tt-card, .tt-go, .tt-tab { transition: none; } .tt-card:hover { translate: none; } }
+.tt-grid li { display: flex; } .tt-card { flex: 1; }

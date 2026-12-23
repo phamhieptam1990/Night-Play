@@ -1,0 +1,45 @@
+/* Điện thoại (<600px): chỉ báo trượt dưới thanh tab đáy, thanh đáy thu gọn khi cuộn, thanh đỉnh mảnh (trong suốt ở hero -> kính mờ). Màu từ token --np-* / --g*. */
+@media (max-width: 599px) {
+  .np-ind { position: absolute; left: 0; top: 0; z-index: 0; width: 0; height: 0; border-radius: 22px; pointer-events: none; opacity: 0; background: var(--np-tint);
+    transition: transform .34s cubic-bezier(.32, .72, 0, 1), width .34s cubic-bezier(.32, .72, 0, 1), height .22s ease, opacity .2s; will-change: transform; }
+  .np-ind[data-g="explore"] { background: var(--np-ex-tint); } .np-ind[data-g="learn"] { background: var(--np-le-tint); }
+  .np-ind[data-g="ngoaingu"] { background: var(--np-ng-tint); } .np-ind[data-g="game"] { background: var(--np-gm-tint); }
+  .np-ind.np-on { opacity: 1; }
+  .np-ind-on .np-items { position: relative; z-index: 1; }
+  .np-ind-on .np-it[aria-current]:not(.np-cur) { background: none; color: var(--np-mut); }
+  .np-ind-on .np-it[aria-current]:not(.np-cur) .np-ic { color: var(--np-mut); }
+  .np-it.np-cur { color: var(--g, var(--np-acc)); }
+  .np-ind-on .np-it[aria-current] { background: none; }
+  .np-it, .np-lb { transition: min-height .26s cubic-bezier(.32, .72, 0, 1), padding .26s cubic-bezier(.32, .72, 0, 1), opacity .2s, max-height .26s, color .2s; }
+  .np-lb { max-height: 1.6em; }
+  .np-nav.np-dim { transform: none; }
+  .np-ic, .np-ic svg { transition: width .18s ease, height .18s ease; }
+  .np-nav.np-dim .np-it { min-height: 50px; padding: 0 1px; justify-content: center; }
+  .np-nav.np-dim .np-ic, .np-tight .np-it:not([aria-current]):not(.np-cur) .np-ic { width: 30px; height: 30px; }
+  .np-nav.np-dim .np-ic svg, .np-tight .np-it:not([aria-current]):not(.np-cur) .np-ic svg { width: 28px; height: 28px; }
+  .np-nav.np-dim .np-lb { max-height: 0; opacity: 0; overflow: hidden; }
+  .np-nav.np-dim .np-ind { border-radius: 18px; }
+  .np-nav[data-ov] { transition: none; }
+
+  .np-topbar { position: fixed; z-index: 21; top: 0; left: 0; right: 0; height: calc(52px + env(safe-area-inset-top, 0px)); padding: env(safe-area-inset-top, 0px) 10px 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    color: var(--np-ink); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, Roboto, sans-serif; box-sizing: border-box; background: transparent; border-bottom: .5px solid transparent;
+    transition: transform .3s cubic-bezier(.32, .72, 0, 1), background-color .25s, border-color .25s; touch-action: manipulation; }
+  .np-topbar.np-glass { background: var(--np-bg); border-bottom-color: var(--np-glass-b); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); }
+  .np-topbar.np-dim { transform: translateY(-101%); }
+  .np-topbar.np-onhero { --np-ink: #f4f6fc; --np-mut: #d5d9ea; --np-glass: rgba(255, 255, 255, .14); --np-glass-b: rgba(255, 255, 255, .26); --np-sun: #fcd34d; }
+  .np-topbar * { box-sizing: border-box; }
+  .np-topbar a, .np-topbar button { color: inherit; font-family: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  .np-topbar .np-brand, .np-topbar .np-tools { display: flex; }
+  .np-topbar .np-brand { min-height: 44px; font-size: 1.02rem; text-shadow: 0 1px 8px rgba(0, 0, 0, .35); }
+  .np-topbar .np-tools { gap: 4px; }
+  .np-topbar .np-tb { min-width: 44px; height: 44px; padding: 0; }
+  .np-topbar .np-tb-lang { grid-auto-flow: row; gap: 0; align-content: center; }
+  .np-topbar .np-tb-lang svg { width: 17px; height: 17px; }
+  .np-topbar .np-lc { font-size: .6rem; font-weight: 750; line-height: 1; letter-spacing: .02em; }
+  .np-topbar .np-brand { min-width: 0; flex: 0 1 auto; }
+  @media (max-width: 359px) { .np-topbar .np-brand span { display: none; } }
+  .np-topbar :focus-visible { outline: 2px solid var(--np-acc); outline-offset: 2px; }
+  .np-topbar .np-tb-search .np-sl, .np-topbar .np-kb { display: none; }
+}
+@media (min-width: 600px) { .np-topbar, .np-ind { display: none; } }
+@media (prefers-reduced-motion: reduce) { .np-ic, .np-ic svg, .np-ind, .np-it, .np-lb, .np-topbar { transition: none; } }

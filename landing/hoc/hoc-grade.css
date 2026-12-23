@@ -1,0 +1,43 @@
+/* Thẻ lớp / chủ đề / trò chơi dùng ở /hoc/ và trang môn (/hoc/toan/ ...). Sinh bởi scripts/hoc/grade-card.js + build-hoc-subject.js. Chỉ token --h-*. */
+.gi em { position: absolute; z-index: 3; left: 8px; top: 8px; display: grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 13px; font: 800 .8125rem/1 var(--font); font-style: normal; color: #14172b; background: rgba(255, 255, 255, .92); box-shadow: 0 2px 6px rgba(0, 0, 0, .3); }
+.ui-card .gi img, .ui-tile .gi img, .dk .gcard .gi img { position: absolute; width: auto; height: auto; padding: 0; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .3)); }
+.gi .g1 { z-index: 2; left: 50%; top: 52%; width: 58%; transform: translate(-50%, -50%); }
+.gi .g2 { z-index: 1; left: 8%; bottom: 8%; width: 24%; transform: rotate(-10deg); opacity: .95; }
+.gi .g3 { z-index: 1; right: 8%; top: 12%; width: 22%; transform: rotate(10deg); opacity: .95; }
+.ui-card, .ui-tile { transition: transform .22s ease; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .ui-card:hover, .ui-tile:hover { transform: translateY(-6px); } }
+.gcard small { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ui-tile.gtile i { aspect-ratio: 1; }
+.ui-tile .vposter { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; padding: 0; }
+.ui-tile .vposter + .vtag { position: absolute; z-index: 2; right: 8px; bottom: 8px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: rgba(10, 12, 28, .66); color: #fff; }
+/* thẻ chủ đề / trò chơi: biểu tượng emoji lớn trên nền màu lớp */
+.tcard i, .mcard i { display: grid; place-items: center; container-type: inline-size; }
+.mcard i span { font-size: 38cqw; line-height: 1; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .3)); }
+.tcard i img { width: 52%; height: auto; padding: 0; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .3)); }
+.tcard i em { position: absolute; z-index: 3; left: 8px; top: 8px; display: grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px; font: 800 .75rem/1 var(--font); font-style: normal; color: #14172b; background: rgba(255, 255, 255, .92); }
+.tcard i.opt::after, .tcard i.rd::after { content: attr(data-b); position: absolute; left: 8px; right: 8px; bottom: 7px; font: 700 .6875rem/1.2 var(--font); color: #fff; background: rgba(10, 12, 28, .55); border-radius: 8px; padding: 2px 6px; text-align: center; }
+.tcard b { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.tcard small, .mcard small { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ui-card .vid { position: absolute; inset: 0; }
+/* mô tả trong Thông tin thêm */
+.ui-group h3 { margin: 12px 0 4px; font-size: .9375rem; font-weight: 700; }
+.ui-group .foc { margin: 0 0 6px; color: var(--h-mut); }
+.ui-group .chat { display: grid; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+.ui-group .chat li { margin: 0; padding: 8px 10px; border-radius: 12px; background: var(--h-bg2, rgba(127, 127, 127, .12)); list-style: none; }
+.ui-group .chat li small { display: block; font-weight: 700; color: var(--h-mut); }
+.ui-group .bars { margin: 10px 0 0; padding: 0; list-style: none; }
+.ui-group .bars li { margin: 6px 0 0; list-style: none; }
+.ui-group .bars span { display: block; height: 8px; margin-top: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--h-acc) var(--p), rgba(127, 127, 127, .25) var(--p)); }
+.ui-group .note { font-size: .8125rem; color: var(--h-mut); }
+.ui-group .tlist { padding-left: 0; list-style: none; }
+.ui-group .tlist li { margin: 0 0 8px; }
+.ui-group .tlist li span { display: block; color: var(--h-mut); font-size: .875rem; }
+.ui-group .tlist li a { display: inline; padding: 0; font-size: .875rem; }
+.i-chat { --ic: #7440e0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a6 6 0 00-3.5 10.9V17h7v-3.1A6 6 0 0012 3z'/%3E%3Cpath d='M9.5 20.5h5'/%3E%3C/svg%3E"); }
+.i-map { --ic: #08805a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4L3.5 6v14L9 18l6 2 5.5-2V4L15 6z'/%3E%3Cpath d='M9 4v14M15 6v14'/%3E%3C/svg%3E"); }
+.i-exam { --ic: #c81e6c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h9l4 4v14H6z'/%3E%3Cpath d='M9 12h7M9 16h5'/%3E%3C/svg%3E"); }
+.i-sub { --ic: #1f6fd1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='6.5' height='6.5' rx='1.5'/%3E%3Crect x='13.5' y='4' width='6.5' height='6.5' rx='1.5'/%3E%3Crect x='4' y='13.5' width='6.5' height='6.5' rx='1.5'/%3E%3Crect x='13.5' y='13.5' width='6.5' height='6.5' rx='1.5'/%3E%3C/svg%3E"); }
+/* khối riêng bố cục web (>=1200px, hoc-web.css) ẩn ở điện thoại/iPad */
+.dk { display: none; }
+/* thẻ hero trang môn: linh vật môn nằm bên phải, chữ bên trái */
+.ui-hero > .hm { left: auto; right: 5%; bottom: -2px; height: 90%; z-index: 0; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .35)); }

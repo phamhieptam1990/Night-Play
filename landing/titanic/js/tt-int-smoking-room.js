@@ -1,5 +1,9 @@
-// Phòng hút thuốc hạng nhất (boong A, đuôi khu hạng nhất): ốp gỗ gụ, cửa kính màu chì, lò sưởi với tranh cảng trên bệ, ghế bành da xanh, quầy rượu, thảm xanh lục. Dựng thủ tục.
+// W0b: theo ảnh 1912 — vách gụ khảm xà cừ, cửa vòm kính màu hình người, lò sưởi khung đá + cột + tranh lớn, ghế bành tròn bọc hoa văn, thảm gạch hình học, trần gờ cong + đèn chùm thuỷ tinh, bàn phụ.
+// (Mô tả cũ) Phòng hút thuốc hạng nhất (boong A, đuôi khu hạng nhất): ốp gỗ gụ, cửa kính màu chì, lò sưởi với tranh cảng trên bệ, ghế bành da xanh, quầy rượu, thảm xanh lục. Dựng thủ tục.
 import { make } from './tt-int-kit.js';
+import { mats4 } from './tt-int-tex4.js';
+import { tone, cove, ceilOrn, parts } from './tt-int-w0b.js';
+import { win } from './tt-int-w0b.js';
 
 const OX = -12,
   FY = 15.4,
@@ -48,158 +52,111 @@ function paintingTex(THREE) {
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
 }
-function leadTex(THREE) {
-  // kính màu chì: lưới ô thoi nhiều màu + chì đen
-  const c = document.createElement('canvas');
-  c.width = c.height = 128;
-  const g = c.getContext('2d'),
-    col = ['#c0392b', '#2e86c1', '#d4ac0d', '#1e8449', '#8e44ad', '#e67e22'];
-  for (let i = 0; i < 4; i++)
-    for (let j = 0; j < 4; j++) {
-      g.fillStyle = col[(i * 3 + j * 5) % 6];
-      g.fillRect(i * 32, j * 32, 32, 32);
-      g.fillStyle = col[(i + j * 2 + 1) % 6];
-      g.beginPath();
-      g.moveTo(i * 32 + 16, j * 32 + 3);
-      g.lineTo(i * 32 + 29, j * 32 + 16);
-      g.lineTo(i * 32 + 16, j * 32 + 29);
-      g.lineTo(i * 32 + 3, j * 32 + 16);
-      g.fill();
-    }
-  g.strokeStyle = '#111';
-  g.lineWidth = 3;
-  for (let i = 0; i <= 4; i++) {
-    g.strokeRect(i * 32 - 1, 0, 2, 128);
-    g.strokeRect(0, i * 32 - 1, 128, 2);
-  }
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  t.repeat.set(2, 2);
-  return t;
-}
 export function build(THREE, ctx) {
   const K = make(THREE, ctx, OX, FY),
     M = K.mats,
+    N = mats4(THREE),
     low = K.low;
-  K.floor(-HX, -HZ, HX, HZ, M.carpetGreen, 0, 3);
-  K.ceiling(-HX, -HZ, HX, HZ, H);
-  [HZ, -HZ].forEach((z) => K.wall(-HX, z, HX, z, H, M.mahogPanel, 0));
-  K.wall(HX, -HZ, HX, HZ, H, M.mahogPanel, 0);
-  K.wall(-HX, -HZ, -HX, HZ, H, M.mahogPanel, 0);
-  // cửa sổ kính màu hai mạn (khung + sky + lớp kính màu phát sáng theo giờ)
-  const lead = leadTex(THREE),
-    stainedMat = new THREE.MeshBasicMaterial({ map: lead, transparent: true, opacity: 0.9, side: THREE.DoubleSide, fog: false, color: 0x303030 });
+  tone(K, { hemi: 0xffe8cc, k: 1.5, lamp: 0xffe6c4, pk: 1 });
+  K.floor(-HX, -HZ, HX, HZ, N.geoTile, 0, 1.28);
+  ceilOrn(K, -HX, -HZ, HX, HZ, H, N.ceilOrn, 4.5);
+  cove(K, HX, HZ, H, N.plasterWhite, 0.55);
+  [HZ, -HZ].forEach((z) => K.wall(-HX, z, HX, z, H, N.pearlPanel, 0));
+  K.wall(HX, -HZ, HX, HZ, H, N.pearlPanel, 0);
+  K.wall(-HX, -HZ, -HX, HZ, H, N.pearlPanel, 0);
+  // cửa vòm kính màu hình người hai mạn + cột ốp giữa các ô (đầu cột trắng) + đèn tường nến
+  const sg = N.stainedLead,
+    pil = [],
+    sc = [];
   [HZ, -HZ].forEach((z) => {
     const n = z > 0 ? -1 : 1;
     for (let x = -7.5; x <= 7.6; x += 3) {
-      K.window(x, 0.7, z + n * 0.1, 1.5, 1.7, 0, n);
-      const p = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.7), stainedMat);
-      p.position.set(x, 0.7 + 0.85, z + n * 0.12);
-      p.rotation.y = z > 0 ? Math.PI : 0;
-      K.g.add(p);
+      win(K, x, 0.6, z + n * 0.14, 1.3, 2.0, 0, n, sg, 1.75, 2.7, 0.01);
+      pil.push([x + 1.5, 0, z + n * 0.18]);
+      sc.push([x - 1.05, 1.9, z + n * 0.2, n > 0 ? 0 : Math.PI], [x + 1.05, 1.9, z + n * 0.2, n > 0 ? 0 : Math.PI]);
     }
   });
+  K.inst(parts.flutedColumn(K, H - 0.1), N.mahogDark, pil);
+  // quầng sáng sau kính màu: tấm cộng sáng ngay trước ô kính (đèn đặt sau kính)
+  const gm = new THREE.MeshBasicMaterial({ map: M.t.glow, color: 0xffe2a0, transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }),
+    gp = [];
+  [HZ, -HZ].forEach((z) => {
+    const n = z > 0 ? -1 : 1;
+    for (let x = -7.5; x <= 7.6; x += 3) gp.push([x, 1.6, z + n * 0.2, n > 0 ? 0 : Math.PI]);
+  });
+  K.inst(new THREE.PlaneGeometry(1.9, 2.9), gm, gp).renderOrder = 3;
+  K.inst(new THREE.CylinderGeometry(0.03, 0.05, 0.26, 5), M.brass, sc.map((p) => [p[0], p[1] - 0.1, p[2], 0]));
+  K.inst(new THREE.SphereGeometry(0.05, 6, 5), M.bulb, sc);
   const st = K.setTod;
   K.setTod = (t) => {
     st(t);
-    stainedMat.color.setScalar(t === 'day' ? 1 : t === 'dusk' ? 0.7 : 0.4);
+    sg.color.setScalar(t === 'day' ? 0.85 : t === 'dusk' ? 0.72 : 0.6);
+    gm.opacity = t === 'day' ? 0.16 : 0.1;
     K.g.userData.setTod = K.setTod;
   };
-  // lò sưởi ở tường đuôi: khung đá cẩm thạch, hộp lửa phát sáng, bệ gỗ gụ, tranh cảng
+  // lò sưởi ở tường đuôi: hai trụ + dầm + mặt lò đá cẩm thạch, hộp lửa than, rào đồng, khung gụ chạm + khung vàng + tranh lớn, hai cột rãnh + đèn nến hai bên
   const fx = -HX + 0.3;
-  K.box(0.6, 1.2, 3.0, M.marble, fx, 0, 0);
-  K.box(0.7, 0.1, 3.4, M.mahog, fx, 1.2, 0);
-  K.box(0.4, 0.8, 1.7, M.iron, fx + 0.2, 0.15, 0);
-  const fire = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.6), new THREE.MeshBasicMaterial({ color: 0xff6a20, fog: false }));
-  fire.position.set(fx + 0.41, 0.5, 0);
+  [-1.05, 1.05].forEach((z) => K.box(0.46, 1.3, 0.5, N.fireStone, fx + 0.05, 0, z));
+  K.box(0.5, 0.26, 2.7, N.fireStone, fx + 0.05, 1.3, 0);
+  K.box(0.68, 0.07, 3.1, N.fireStone, fx + 0.1, 1.56, 0);
+  K.box(0.3, 1.0, 1.7, M.iron, fx + 0.12, 0.04, 0);
+  K.box(0.12, 0.14, 1.9, M.brass, fx + 0.52, 0.04, 0);
+  const fire = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.5), new THREE.MeshBasicMaterial({ color: 0xff7a2a, fog: false }));
+  fire.position.set(fx + 0.29, 0.38, 0);
   fire.rotation.y = Math.PI / 2;
   K.g.add(fire);
   K.emissiveMats = [fire.material];
-  K.box(0.2, 1.5, 3.0, M.mahog, fx - 0.05, 1.3, 0);
-  const pt = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 1.35), new THREE.MeshStandardMaterial({ map: paintingTex(THREE), roughness: 0.6 }));
-  pt.position.set(fx + 0.07, 2.0, 0);
+  K.box(0.16, 1.42, 3.3, N.mahogDark, fx - 0.04, 1.58, 0);
+  K.box(0.12, 1.22, 2.8, M.brass, fx + 0.03, 1.68, 0);
+  const pt = new THREE.Mesh(new THREE.PlaneGeometry(2.55, 1.1), new THREE.MeshStandardMaterial({ map: paintingTex(THREE), roughness: 0.6 }));
+  pt.position.set(fx + 0.1, 2.29, 0);
   pt.rotation.y = Math.PI / 2;
   K.g.add(pt);
-  K.box(0.12, 1.55, 2.7, M.brass, fx + 0.01, 1.25, 0);
+  K.inst(parts.flutedColumn(K, H - 0.1), N.mahogDark, [[fx + 0.35, 0, -1.95], [fx + 0.35, 0, 1.95]]);
+  K.inst(new THREE.SphereGeometry(0.05, 6, 5), M.bulb, [[fx + 0.45, 2.0, -2.5], [fx + 0.45, 2.0, 2.5]]);
   K.lamp(fx + 1.2, 0.6, 0, 20, 8, 2.4);
-  K.lamp(-HX + 4, 2.4, 0, 30, 10);
-  K.lamp(HX - 3, 2.4, 0, 30, 10);
   // quầy rượu đầu mũi
   K.box(1.1, 1.05, 7, M.mahog, HX - 1.4, 0, 0);
   K.box(1.3, 0.06, 7.2, M.marble, HX - 1.4, 1.05, 0);
   K.box(0.4, 2.0, 7, M.mahog, HX - 0.35, 0, 0);
   K.box(0.5, 0.05, 7, M.brass, HX - 0.35, 1.2, 0);
   K.box(0.5, 0.05, 7, M.brass, HX - 0.35, 1.7, 0);
-  K.inst(
-    new THREE.CylinderGeometry(0.05, 0.05, 0.32, 6),
-    M.glass,
-    Array.from({ length: 18 }, (_, i) => [HX - 0.3, 1.25 + (i % 2) * 0.5, -3.2 + (i >> 1) * 0.76])
-  );
+  K.inst(new THREE.CylinderGeometry(0.05, 0.05, 0.32, 6), M.glass, Array.from({ length: 18 }, (_, i) => [HX - 0.3, 1.25 + (i % 2) * 0.5, -3.2 + (i >> 1) * 0.76]));
   K.door('sm-fwd', 'boong-dao-a', HX - 0.05, 0, -9.4, -1, 0);
   K.door('sm-fwd2', 'boong-dao-a', HX - 0.05, 0, 9.4, -1, 0);
-  // ghế bành da xanh (hộp ghép) quanh bàn tròn: 6 nhóm + ghế đôi cạnh lò sưởi
-  const club = K.merge([
-    [new THREE.BoxGeometry(0.78, 0.36, 0.75), 0, 0.3, 0],
-    [new THREE.BoxGeometry(0.78, 0.62, 0.2), 0, 0.72, -0.3],
-    [new THREE.BoxGeometry(0.2, 0.34, 0.75), -0.4, 0.52, 0],
-    [new THREE.BoxGeometry(0.2, 0.34, 0.75), 0.4, 0.52, 0],
-    [new THREE.BoxGeometry(0.7, 0.12, 0.7), 0, 0.06, 0]
-  ]);
-  const tb = K.merge([
-    [new THREE.CylinderGeometry(0.45, 0.45, 0.04, 16), 0, 0.62, 0],
-    [new THREE.CylinderGeometry(0.06, 0.08, 0.6, 8), 0, 0.3, 0],
-    [new THREE.CylinderGeometry(0.27, 0.3, 0.03, 12), 0, 0.02, 0]
-  ]);
+  // ghế bành tròn bọc hoa văn chân cong quanh bàn nhỏ: 8 nhóm + 2 ghế cạnh lò sưởi
   const ch = [],
     tt = [],
     lp = [];
-  [
-    [-4.5, -7],
-    [0, -7],
-    [4.5, -7],
-    [-4.5, 7],
-    [0, 7],
-    [4.5, 7],
-    [-5, 0],
-    [1, 0]
-  ].forEach(([cx, cz], i) => {
+  [[-4.5, -7], [0, -7], [4.5, -7], [-4.5, 7], [0, 7], [4.5, 7], [-5, 0], [1, 0]].forEach(([cx, cz], i) => {
     tt.push([cx, 0, cz]);
     lp.push([cx, 0.68, cz]);
     const n = i % 2 ? 3 : 4;
     for (let k = 0; k < n; k++) {
       const a = (k / n) * 6.283 + i;
-      ch.push([cx + Math.cos(a) * 1.2, 0, cz + Math.sin(a) * 1.2, Math.atan2(-Math.cos(a), -Math.sin(a))]);
+      ch.push([cx + Math.cos(a) * 1.15, 0, cz + Math.sin(a) * 1.15, Math.atan2(-Math.cos(a), -Math.sin(a))]);
     }
   });
-  [
-    [-8.5, -2.6, 1.57],
-    [-8.5, 2.6, 1.57]
-  ].forEach(([x, z, r]) => ch.push([x, 0, z, r]));
-  K.inst(club, M.leather, ch);
-  K.inst(tb, M.mahog, tt);
+  [[-8.5, -2.6, 1.57], [-8.5, 2.6, 1.57]].forEach(([x, z, r]) => ch.push([x, 0, z, r]));
+  K.inst(parts.tubChair(K), N.tuft, ch);
+  K.inst(parts.roundTable(K, 0.45), N.mahogDark, tt.map((p) => [p[0], -0.1, p[2]]));
   K.inst(new THREE.SphereGeometry(0.06, 6, 5), M.bulb, lp);
-  // đèn thả có chụp: 4 cái dọc phòng + đèn tường
-  [
-    [-5, 0],
-    [5, 0]
-  ].forEach(([x]) =>
-    [-6, 6].forEach((z) => {
-      K.cyl(0.01, 0.01, 0.7, 4, M.brass, x, 2.3, z);
-      K.cyl(0.14, 0.4, 0.3, 12, M.brass, x, 2.0, z);
-      K.inst(new THREE.SphereGeometry(0.09, 6, 5), M.bulb, [[x, 2.0, z]]);
-      K.lamp(x, 1.9, z, 46, 12, 3.6);
-    })
-  );
-  K.people(
-    [
-      [-1, 0, -3, 0.5, 'm'],
-      [3, 0, 3.4, 2, 'm'],
-      [-5.2, 0, 8.4, 4, 'm'],
-      [6, 0, -4.2, 1, 'm'],
-      [0.2, 0, -8.5, 3, 'm']
-    ].slice(0, low ? 3 : 5)
-  );
+  // bàn phụ/xe đẩy 2 tầng sát vách (chừa lối đi)
+  const cart = K.merge([
+    [new THREE.BoxGeometry(1.2, 0.05, 0.5), 0, 0.82, 0],
+    [new THREE.BoxGeometry(1.1, 0.04, 0.45), 0, 0.42, 0],
+    [new THREE.BoxGeometry(1.1, 0.04, 0.45), 0, 0.12, 0],
+    ...[[-0.55, -0.2], [0.55, -0.2], [-0.55, 0.2], [0.55, 0.2]].map(([a, b]) => [new THREE.CylinderGeometry(0.03, 0.025, 0.82, 6), a, 0.41, b])
+  ]);
+  K.inst(cart, N.mahogDark, [[-2.5, 0, -10.95, 0], [3, 0, 10.95, 0], [-2.5, 0, 10.95, 0]]);
+  // 6 đèn chùm thuỷ tinh nhiều bóng (8 tay + 4 tay phụ) + khung gờ trần nổi và vòng quanh mỗi đèn
+  const cp = [-7.5, 0, 7.5].flatMap((z) => [[-4.5, z], [4.5, z]]).map(([x, z]) => [x, H - 0.12, z]);
+  K.inst(parts.chand(K, 8), M.brass, cp);
+  K.inst(parts.chandBulbs(K, 8), M.bulb, cp);
+  const T = THREE;
+  K.mesh(K.merge(cp.flatMap(([x, , z]) => [[new T.TorusGeometry(1.0, 0.045, 4, 20), x, H - 0.05, z, Math.PI / 2], [new T.TorusGeometry(1.35, 0.03, 4, 20), x, H - 0.04, z, Math.PI / 2]])), N.plasterWhite);
+  [[-4.5, -6], [4.5, 6], [-4.5, 6], [4.5, -6], [0, 0]].forEach(([x, z]) => K.lamp(x, 2.2, z, 44, 12, 3.4));
+  K.people([[-1, 0, -3, 0.5, 'm'], [3, 0, 3.4, 2, 'm'], [-5.2, 0, 8.4, 4, 'm'], [6, 0, -4.2, 1, 'm'], [0.2, 0, -8.5, 3, 'm']].slice(0, low ? 3 : 5));
   K.walk(-HX + 1.2, -HZ + 0.7, HX - 2.6, HZ - 0.7);
   K.walk(HX - 2.6, -HZ + 0.7, HX - 0.7, -4.4);
   K.walk(HX - 2.6, 4.4, HX - 0.7, HZ - 0.7);
