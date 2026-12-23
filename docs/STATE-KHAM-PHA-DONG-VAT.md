@@ -71,3 +71,11 @@
 - 05:30: X2 Lòng Đất XONG (23 ld-*.js, tổ cắt ngang, đèn pin, cột địa tầng, 17 glb, lời kể + tiếng gắn; engine kp-card depthTile 1 dòng; cổng đạt). Opus duyệt: chip Cửa tổ đè HUD, hash tầng giữ điểm gặp cũ → trống, icon tab sóng nước, toast đèn pin che chip, cột địa tầng sặc sỡ → giao sửa. Song song giao X6 Lòng Đất. Sau: meta index.html (og, index) → R2 --go → trailer → deploy.
 - 05:55: Sửa sau duyệt Lòng Đất XONG (chip tổ kẹp vùng trống + ẩn HUD khi xem tổ, fitRegion, icon strata vào engine kp-dom, toast dời, màu kỷ dịu; cổng đạt; Opus xem f4 hang sâu đèn pin ổn). Giao meta index.html + trailer FB Lòng Đất. X6 đang chạy. Sau: R2 --go → cổng → deploy v1071.
 - 06:20: X6 Lòng Đất XONG (69 trang SEO + sitemap, trang chủ 'Mười một thế giới', nav, san-pham, moi). Opus chạy lại shots-seo sau khi sửa trang + R2 lời kể Lòng Đất ĐÃ ĐẨY (123 tệp, cdn.json). Chờ agent meta index.html + trailer → cổng → deploy v1071 → tóm tắt cuối + CronDelete.
+
+## TÓM TẮT CUỐI (24/12): 4 thế giới đã deploy, hàng đợi hết, cron đã xoá
+- Đại Dương /dai-duong/ — 40 loài, 34 glb, lời kể vi/en R2 (v1065–v1067).
+- Rừng Xanh /rung-xanh/ — 45 loài (29 VN), 34 glb (v1068–v1069).
+- Bầu Trời /bau-troi/ — 39 loài (23 VN), 12 glb cho 15 loài, bay như chim, 73 trang SEO (247bfedd, v1070).
+- Lòng Đất /long-dat/ — 40 loài (14 VN, 10 hoá thạch), 17 glb, tổ cắt ngang, đèn pin, cột địa tầng, 69 trang SEO (1da1e617, v1071). Live kiểm: 200, console 0 lỗi, R2 200.
+- Trailer FB 4 thế giới: script trong scripts/video/social/*-fb, video ở out/ (gitignore), chưa đăng.
+- Backlog polish (chưa làm, chờ user): Đại Dương X3 (khu gặp gỡ, chụp ảnh ghi sổ) + X5 đủ (quiz, vai) + AR; Rừng X3 bẫy ảnh; Bầu Trời mặt đất gần còn ô vuông, chim sau HUD ở 3.000 m; Lòng Đất 23 loài chưa có glb (thử MorphoSource/NHM), rà tên VN "Dơi nếp mũi quạ", "Dúi mốc nhỏ", cảnh trailer hang tối; thử cảm ứng đèn pin trên máy thật.
