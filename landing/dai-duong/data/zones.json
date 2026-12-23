@@ -1,0 +1,37 @@
+{
+ "version": 1,
+ "note": "Độ sâu từng vùng theo NOAA. Nhiệt độ và áp suất là ước tính tham khảo (áp suất = 1 atm ở mặt nước + khoảng 1 atm mỗi 10 m).",
+ "zones": [
+  {"id":"sang","name":{"vi":"Vùng ánh sáng","en":"Sunlight zone"},"sciName":"Epipelagic","depth":{"min":0,"max":200},
+   "light":{"vi":"Đủ sáng để sinh vật quang hợp","en":"Enough light for photosynthesis"},
+   "temp":{"minC":-2,"maxC":30,"estimate":true},"pressure":{"minAtm":1,"maxAtm":21,"estimate":true},
+   "sources":[{"title":"NOAA Ocean Service: ocean zones","url":"https://oceanservice.noaa.gov/facts/light_travel.html"}]},
+  {"id":"chang-vang","name":{"vi":"Vùng chạng vạng","en":"Twilight zone"},"sciName":"Mesopelagic","depth":{"min":200,"max":1000},
+   "light":{"vi":"Ánh sáng mờ dần, quá yếu để quang hợp","en":"Fading light, too dim for photosynthesis"},
+   "temp":{"minC":4,"maxC":20,"estimate":true},"pressure":{"minAtm":21,"maxAtm":101,"estimate":true},
+   "sources":[{"title":"NOAA Ocean Service: ocean zones","url":"https://oceanservice.noaa.gov/facts/light_travel.html"}]},
+  {"id":"nua-dem","name":{"vi":"Vùng nửa đêm","en":"Midnight zone"},"sciName":"Bathypelagic","depth":{"min":1000,"max":4000},
+   "light":{"vi":"Tối hoàn toàn, chỉ có ánh sáng do sinh vật tự phát ra","en":"Completely dark except light made by animals"},
+   "temp":{"minC":1,"maxC":4,"estimate":true},"pressure":{"minAtm":101,"maxAtm":401,"estimate":true},
+   "sources":[{"title":"NOAA Ocean Service: ocean zones","url":"https://oceanservice.noaa.gov/facts/light_travel.html"}]},
+  {"id":"vuc-tham","name":{"vi":"Vùng vực thẳm","en":"Abyssal zone"},"sciName":"Abyssopelagic","depth":{"min":4000,"max":6000},
+   "light":{"vi":"Tối hoàn toàn","en":"Completely dark"},
+   "temp":{"minC":1,"maxC":3,"estimate":true},"pressure":{"minAtm":401,"maxAtm":601,"estimate":true},
+   "sources":[{"title":"NOAA Ocean Service: ocean zones","url":"https://oceanservice.noaa.gov/facts/light_travel.html"}]},
+  {"id":"ranh","name":{"vi":"Vùng rãnh đại dương","en":"Hadal zone (trenches)"},"sciName":"Hadopelagic","depth":{"min":6000,"max":11000},
+   "light":{"vi":"Tối hoàn toàn","en":"Completely dark"},
+   "temp":{"minC":1,"maxC":4,"estimate":true},"pressure":{"minAtm":601,"maxAtm":1100,"estimate":true},
+   "sources":[{"title":"NOAA Ocean Service: ocean zones","url":"https://oceanservice.noaa.gov/facts/light_travel.html"},
+    {"title":"NOAA Ocean Exploration: ocean facts (đáy sâu nhất khoảng 11.000 m)","url":"https://oceanexplorer.noaa.gov/?p=22109"}]}
+ ],
+ "encounters": [
+  {"id":"ran-vn","name":{"vi":"Rạn san hô Việt Nam (Côn Đảo, Nha Trang)",
+   "en":"Vietnamese coral reefs (Con Dao, Nha Trang)"},
+   "species":["ca-he-ocellaris","rua-bien-xanh","ca-ngua-kuda","bo-bien","ca-heo-trang"]},
+  {"id":"di-cu-lung-gu","name":{"vi":"Đường di cư của cá voi lưng gù","en":"Humpback whale migration route"},"species":["ca-voi-lung-gu","ca-voi-xanh"]},
+  {"id":"thuy-nhiet","name":{"vi":"Miệng phun thủy nhiệt","en":"Hydrothermal vents"},"species":["giun-ong-khong-lo","tom-mu-thuy-nhiet"]},
+  {"id":"nam-cuc","name":{"vi":"Băng Nam Cực","en":"Antarctic ice"},"species":["chim-canh-cut-hoang-de",
+   "chim-canh-cut-adelie","hai-cau-weddell","hai-cau-bao"]},
+  {"id":"rung-tao-be","name":{"vi":"Rừng tảo bẹ","en":"Kelp forest"},"species":["tao-be-khong-lo","rai-ca-bien"]}
+ ]
+}

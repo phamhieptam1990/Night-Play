@@ -1,5 +1,52 @@
 [
   {
+    "id": "kham-pha-dai-duong",
+    "date": "2026-12-23",
+    "type": "app",
+    "group": "app",
+    "name": {
+      "vi": "Khám Phá Đại Dương",
+      "en": "Explore the Ocean"
+    },
+    "tagline": {
+      "vi": "Lặn 3D từ mặt biển xuống đáy rãnh Mariana, gặp 40 loài sinh vật biển thật.",
+      "en": "Dive in 3D from the surface to the floor of the Mariana Trench and meet 40 real sea animals."
+    },
+    "body": {
+      "vi": "Kéo thanh độ sâu để lặn qua năm vùng biển, từ rạn san hô đầy nắng đến bóng tối nửa đêm và đáy rãnh sâu hơn 10.000 m. Chạm vào sinh vật để xem thẻ có kích thước, độ sâu, hạng IUCN và nguồn; nhiều loài có mô hình 3D thật (ghi công tác giả) và tiếng thật từ kho âm thanh NOAA. Có lời kể tiếng Việt và tiếng Anh, Sổ tay nhà thám hiểm để ghi lại những gì đã gặp. Miễn phí, không cần cài đặt.",
+      "en": "Drag the depth bar to dive through five ocean zones, from the sunlit reef to the midnight dark and a trench floor deeper than 10,000 m. Tap an animal for a card with its size, depth, IUCN status and sources; many have real 3D models (credited to their authors) and real recordings from NOAA archives. Narration in Vietnamese and English, and an Explorer's Journal to log what you have met. Free, nothing to install."
+    },
+    "facts": {
+      "vi": [
+        "40 loài, 5 vùng biển từ mặt nước tới đáy rãnh",
+        "Mô hình 3D thật có ghi công; tiếng thật từ NOAA",
+        "Lời kể tiếng Việt và tiếng Anh",
+        "Sổ tay nhà thám hiểm; miễn phí"
+      ],
+      "en": [
+        "40 animals, 5 ocean zones from surface to trench floor",
+        "Real 3D models with credits; real NOAA recordings",
+        "Narration in Vietnamese and English",
+        "Explorer's Journal; free"
+      ]
+    },
+    "image": "/moi/img/kham-pha-dai-duong.webp",
+    "og": "/moi/img/og-kham-pha-dai-duong.png",
+    "cta": {
+      "href": "/dai-duong/",
+      "label": {
+        "vi": "Lặn ngay",
+        "en": "Dive in"
+      }
+    },
+    "nightPass": false,
+    "page": true,
+    "shot": {
+      "url": "/dai-duong/",
+      "js": "(()=>{try{window.__kp.bar.set(200)}catch(e){}})()"
+    }
+  },
+  {
     "id": "rubik-3d",
     "date": "2026-12-22",
     "type": "app",

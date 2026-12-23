@@ -15,7 +15,7 @@ html[data-ng-fs="3"] .hero h1, html[data-ng-fs="4"] .hero h1 { font-size: 2rem; 
 .sec { padding: 28px 0; }
 #thegioi { padding-top: 14px; }
 .worlds { margin-top: 18px; gap: 18px 16px; }
-.world h3, .world.tt h3, .world.rb h3 { font-size: .9375rem; }
+.world h3, .world.tt h3, .world.rb h3, .world.dd h3 { font-size: .9375rem; }
 .world.vt { min-height: 210px; padding: 20px; border-radius: 28px; }
 .world.vt h3 { font-size: 1.625rem; }
 html[data-ng-fs="2"] .worlds, html[data-ng-fs="3"] .worlds, html[data-ng-fs="4"] .worlds { grid-template-columns: repeat(3, minmax(0, 1fr)); }

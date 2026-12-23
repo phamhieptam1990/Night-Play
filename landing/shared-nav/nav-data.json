@@ -6,6 +6,7 @@
    "match": [
     "vutru",
     "titanic",
+    "daiduong",
     "rubik"
    ],
    "icon": "explore",
@@ -180,6 +181,83 @@
         "en": "/titanic/?go=cau-thang-lon&lang=en"
        },
        "ic": "award"
+      }
+     ]
+    },
+    {
+     "title": {
+      "vi": "ĐẠI DƯƠNG",
+      "en": "OCEAN"
+     },
+     "items": [
+      {
+       "id": "dd",
+       "label": {
+        "vi": "Khám Phá Đại Dương 3D",
+        "en": "Explore the Ocean 3D"
+       },
+       "desc": {
+        "vi": "Lặn từ mặt biển xuống rãnh Mariana, gặp 40 loài sinh vật biển.",
+        "en": "Dive from the surface to the Mariana Trench and meet 40 sea animals."
+       },
+       "href": {
+        "vi": "/dai-duong/",
+        "en": "/en/dai-duong/"
+       },
+       "badge": {
+        "vi": "Mới",
+        "en": "New"
+       },
+       "foot": true,
+       "ic": "drop"
+      },
+      {
+       "id": "dd-sang",
+       "label": {
+        "vi": "Vùng ánh sáng",
+        "en": "Sunlight zone"
+       },
+       "desc": {
+        "vi": "Rạn san hô, rùa, cá hề, cá voi xanh trong 200 m đầu.",
+        "en": "Reefs, turtles, clownfish and blue whales in the top 200 m."
+       },
+       "href": {
+        "vi": "/dai-duong/sang/",
+        "en": "/en/dai-duong/sang/"
+       },
+       "ic": "sun"
+      },
+      {
+       "id": "dd-ranh",
+       "label": {
+        "vi": "Rãnh đại dương",
+        "en": "Ocean trenches"
+       },
+       "desc": {
+        "vi": "Đáy rãnh 6.000–11.000 m: cá ốc, giáp xác tí hon.",
+        "en": "Trench floor at 6,000–11,000 m: snailfish and tiny crustaceans."
+       },
+       "href": {
+        "vi": "/dai-duong/ranh/",
+        "en": "/en/dai-duong/ranh/"
+       },
+       "ic": "pin"
+      },
+      {
+       "id": "dd-muc",
+       "label": {
+        "vi": "Mực khổng lồ",
+        "en": "Giant squid"
+       },
+       "desc": {
+        "vi": "Con mắt lớn nhất giới động vật, mới được quay phim năm 2012.",
+        "en": "The largest eye in the animal kingdom, first filmed in 2012."
+       },
+       "href": {
+        "vi": "/dai-duong/muc-khong-lo/",
+        "en": "/en/dai-duong/muc-khong-lo/"
+       },
+       "ic": "moon"
       }
      ]
     },

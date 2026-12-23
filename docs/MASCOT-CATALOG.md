@@ -109,3 +109,9 @@ Khung Pop (viewBox 256, nhóm id shadow/body/face/sign/acc-*/fx, 5 skin × 8 the
 
 Không vẽ thân mới: mỗi giao diện Night Pass dùng đúng thân 3D mềm Pop (`mascot-pop-<id>.svg`) với skin có sẵn, ép bằng `NPArtSkinForce` trong `shared/worldkit/world-pass.js`: Nhà Của Bi = `night` "Phù thủy chữ" (Phòng Phù Thủy Chữ) và `star` "Hiệp sĩ sách" (Thư Viện Hiệp Sĩ); Quán Cáo Cam = `night` "Nhạc sĩ đường phố" (Quán Đêm Phố Nhạc) và `star` "Siêu anh hùng nước ép" (Quán Siêu Anh Hùng).
 
+
+## Khám Phá Đại Dương (`/dai-duong/`, 23/12/2026)
+Rùa Sóng (`landing/dai-duong/img/mascot.svg`): rùa biển con phong cách mềm (mục 12 MASCOT-ART-RULES, cùng nhóm Sao Bé của Vũ Trụ). Chữ ký: mắt to hai chấm sáng, má hồng, miệng cười nhỏ, kính lặn xanh đẩy lên trán, mai cam sáu ô. Khác Rùa Lề Mề (Night Play).
+
+## Khám Phá Rừng Xanh (`/rung-xanh/`, 23/12/2026)
+Cu Li Con (`landing/rung-xanh/img/mascot.svg`): cu li con phong cách mềm (mục 12 MASCOT-ART-RULES, cùng nhóm Rùa Sóng và Sao Bé). Chữ ký: mắt to hai chấm sáng trong hai mảng nâu sẫm, vệt trắng giữa trán xuống mũi, má hồng, hai tay ôm cành có lá, mũ lá nhỏ trên đầu. Khác Khỉ Thợ Xây và Lười Phin Đá (Night Play).

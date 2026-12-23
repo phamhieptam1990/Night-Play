@@ -1,6 +1,6 @@
 # PLAN: 4 thế giới khám phá ĐỘNG VẬT 3D (Đại Dương, Rừng Xanh, Bầu Trời, Lòng Đất)
 
-Soạn 2026-12-23 (Opus). Trạng thái: **chờ user duyệt**. Duyệt xong thì Opus giao Sonnet theo pha (§8). Tối đa 2–3 agent chạy song song, mỗi agent làm tệp riêng.
+Soạn 2026-12-23 (Opus). Trạng thái: **đã chốt hướng 2026-12-23, CHƯA làm** (user: chỉ ghi vào plan). Duyệt xong thì Opus giao Sonnet theo pha (§8). Tối đa 2–3 agent chạy song song, mỗi agent làm tệp riêng.
 **User chốt 2026-12-23: cả 4 thế giới xoay quanh động vật.** Môi trường (nước, rừng, trời, đất) chỉ là sân khấu. Nhân vật chính là các loài sống ở đó.
 Cùng nhóm "Khám phá" với Vũ Trụ và Titanic. Dùng lại tối đa những gì đã có.
 
@@ -157,8 +157,8 @@ Cùng nhóm "Khám phá" với Vũ Trụ và Titanic. Dùng lại tối đa nh�
 - **iPhone:** đàn cá, cây và đàn chim đều instanced. Bậc chất lượng tự hạ là bắt buộc.
 - **Quota:** mỗi lần 1–2 pha, làm tuần tự từng thế giới.
 
-## 10. Cần user quyết
-1. Thứ tự §7 (đề xuất Đại Dương → Rừng Xanh → Bầu Trời → Lòng Đất)?
-2. Đường dẫn `/dai-duong/`, `/rung-xanh/`, `/bau-troi/`, `/long-dat/`? Hay gom chung dưới `/dong-vat/<thế-giới>/`?
-3. Đối tượng chính: trẻ em (gắn Học Vui) hay mọi lứa tuổi (như Vũ Trụ, có chế độ bé)? Đề xuất: mọi lứa tuổi + chế độ bé.
-4. Bắt đầu: nói "start đại dương" (hoặc tên thế giới) thì Opus giao pha K0.
+## 10. Quyết định (2026-12-23, user giao Opus tự chốt)
+1. Thứ tự: **Đại Dương → Rừng Xanh → Bầu Trời → Lòng Đất**.
+2. Đường dẫn riêng từng thế giới: `/dai-duong/`, `/rung-xanh/`, `/bau-troi/`, `/long-dat/` (giống /vu-tru/, /titanic/; tốt cho SEO). Engine chung ở `/kham-pha/engine/`.
+3. Đối tượng: mọi lứa tuổi + **chế độ bé** (chữ to, lời kể ngắn, săn mồi nhẹ) bật trong Cài đặt.
+4. Chưa bắt đầu. Khi user nói "start đại dương" thì giao K0 + X1 (mỗi lần 1–2 pha); trạng thái ghi ở `docs/STATE-KHAM-PHA-DONG-VAT.md`.
