@@ -31,7 +31,7 @@ export async function createDirector(app, { root, ui, closeSheet }) {
   const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), reduce = () => document.documentElement.dataset.ttMotion === 'reduce';
   const unsub = [], canvas = app.renderer.domElement, touch = () => { userCtl = true; tw = null; };
   const adj = (a) => { const T = C.clock.T; if (a[3] === 'w' || !sink.broken(T) || a[0] <= sink.pivot) return a; const k = Math.min(1, (T - 1578) / 1.2); return [a[0] + (-75 - a[0]) * k, a[1] + (Math.max(a[1], 22) - a[1]) * k, a[2], a[3]]; };   // sau khi gãy: camera bám nửa đuôi
-  const pt = (p, fw) => (p === 'carp' ? (world.carp()?.position.clone().add(v2.set(0, 14, 0)) || v1.set(-80, 14, 300)) : p[3] === 's' ? ((p = adj(p)), sink.toWorld(v1.set(p[0], p[1], p[2]), C.clock.T, new THREE.Vector3())) : new THREE.Vector3(p[0], p[1], p[2] === 'Z' ? fw : p[2]));
+  const pt = (p, fw) => (p === 'carp' ? (world.carp()?.position.clone().add(v2.set(0, panel.px ? 14 : -34, 0)) || v1.set(-80, 14, 300)) : p[3] === 's' ? ((p = adj(p)), sink.toWorld(v1.set(p[0], p[1], p[2]), C.clock.T, new THREE.Vector3())) : new THREE.Vector3(p[0], p[1], p[2] === 'Z' ? fw : p[2]));
   function resolve(sh, a) {
     const T = C.clock.T, asp = sceneAspect(app.cam.aspect, innerWidth), fw = fitDist(asp, sh.z || 1), dm = panel.px ? 1.12 * Math.max(1, app.cam.aspect / asp) : 1, fo = sink.toWorld(v1.set(...adj([...sh.focus, 's'])), T, new THREE.Vector3());
     const look = (cam, at) => { const d = cam.clone().sub(at), dist = d.length(); return { yaw: Math.atan2(d.z, d.x), pitch: Math.asin(d.y / dist), dist, tgt: at }; };

@@ -73,3 +73,13 @@ Không dùng tài sản ngoài mới: xác tàu dựng từ chính `models/hull-
 - Ảnh tàu Olympic/Grand Staircase là tàu chị em, đã ghi rõ trong chú thích; không có ảnh Titanic hoàn thiện nội thất còn lại.
 - Không tìm được ảnh Queenstown thuộc phạm vi công cộng đã xác minh, nên cảnh Queenstown không có ảnh mở đầu.
 - Dữ liệu từng ảnh (tác giả, ngày, chú thích song ngữ): data/archive.json.
+
+## E2: RMS Carpathia (mô hình 3D thủ tục `js/tt-carpathia.js`)
+Mô hình tự dựng bằng mã theo số đo công bố (dài ~165 m, rộng ~19,7 m) và ảnh lịch sử ở `docs/titanic-ref/` (bản tham khảo, không đưa vào ứng dụng). Không dùng mô hình bên thứ ba. Tỉ lệ cột/ống khói/nhà boong là ước tính từ ảnh.
+
+| Tệp | Nguồn gốc | Giấy phép | Ghi nguồn bắt buộc |
+|---|---|---|---|
+| docs/titanic-ref/carpathia-port.jpg | Carpathia cặp bến New York (ảnh ngang mạn mũi tàu, tham khảo dựng mô hình): tháng 4-5/1912, Commons — https://commons.wikimedia.org/wiki/File:Carpathia_port.jpg (bản ≤1920 px, chỉ tham khảo) | Phạm vi công cộng (Public domain; Commons: Copyrighted=False, kiểm 23/12/2026) | Không bắt buộc (không hiển thị trong ứng dụng) |
+| docs/titanic-ref/carpathia-malta.jpg | Carpathia ở cảng Valletta, Malta (nhìn chếch từ đuôi, tham khảo tỉ lệ cột/ống khói): ảnh 1912 hoặc trước, Commons — https://commons.wikimedia.org/wiki/File:Carpathia_Malta.jpg (bản ≤1920 px, chỉ tham khảo) | Phạm vi công cộng (Public domain; Commons: Copyrighted=False, kiểm 23/12/2026) | Không bắt buộc (không hiển thị trong ứng dụng) |
+| docs/titanic-ref/carpathia-newyork.jpg | Carpathia ở New York 18/4/1912: 18/4/1912, Commons — https://commons.wikimedia.org/wiki/File:Carpathia_New_York.jpg (bản ≤1920 px, chỉ tham khảo) | Phạm vi công cộng (Public domain; Commons: Copyrighted=False, kiểm 23/12/2026) | Không bắt buộc (không hiển thị trong ứng dụng) |
+| docs/titanic-ref/carpathia-lifeboats.jpg | Carpathia với xuồng cứu sinh Titanic, 18/4/1912: 18/4/1912, Commons — https://commons.wikimedia.org/wiki/File:Carpathia_-_Titanic_lifeboats.jpg (bản ≤1920 px, chỉ tham khảo) | Phạm vi công cộng (Public domain; Commons: Copyrighted=False, kiểm 23/12/2026) | Không bắt buộc (không hiển thị trong ứng dụng) |

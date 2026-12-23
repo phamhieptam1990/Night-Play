@@ -53,6 +53,18 @@ Mỗi tương tác ≤30 s, chơi bằng chạm trên điện thoại, có thẻ
 - Góc nhìn nhân chứng (từ mục A); tàu Californian thấy đèn ở xa; Carpathia bình minh có xuồng cập mạn.
 - Giữ "chế độ nhẹ nhàng" và lời nhắc nội dung nhạy cảm.
 
+### E2. Tàu cứu hộ RMS Carpathia (user 2026-12-23: "dựng thêm tàu cứu hộ giống với lịch sử")
+- **Mô hình 3D đúng ảnh lịch sử** (ảnh công cộng 1903–1912, Library of Congress/Wikimedia; đối chiếu như §0): tàu Cunard 1903, dài ~165 m (541 ft), rộng ~19,7 m, ~13.600 GRT; **1 ống khói** màu đỏ cam Cunard đầu đen có các vòng đen; thân đen, thượng tầng trắng; 4 cột buồm; xuồng trên boong. Tỉ lệ so với Titanic (269 m) phải đúng khi đứng cạnh nhau. Ghi rõ là tái dựng.
+- **Đêm 14–15/4 theo mốc** (ghi nguồn biên bản điều tra; giờ trên Carpathia khác giờ Titanic vài phút, ghi chú):
+  - ~00:20–00:25: nhân viên vô tuyến Harold Cottam nhận CQD; thuyền trưởng Arthur Rostron đổi hướng ngay.
+  - Chạy ~58 hải lý (ước tính) về phía tín hiệu, vượt tốc độ thường (~14 hải lý) lên ~17 hải lý: tắt sưởi/nước nóng dồn hơi cho máy, thêm người canh, chuẩn bị chăn, đồ uống, phòng y tế, cáp/túi kéo người lên.
+  - Pháo hiệu bắn để xuồng biết tàu đang tới.
+  - ~04:00 tới hiện trường; xuồng số 2 được đón đầu tiên (~04:10), xuồng 12 cuối cùng (~08:30); bình minh lộ ra nhiều tảng băng xung quanh.
+  - Đón **705 người** sống sót (một số nguồn 705–712, ghi dải); thuyền trưởng Rostron tổ chức lễ tưởng niệm ngắn; về New York tối 18/4.
+- **Cảnh trong app**: (1) trong Đêm định mệnh có thể chuyển sang góc nhìn Carpathia (đài chỉ huy, phòng vô tuyến) lúc nhận tin và lúc lao tới; (2) cảnh bình minh: Carpathia dừng giữa băng, xuồng Titanic cập mạn, người lên bằng thang dây/ghế đu (bóng người, không cảnh đau thương); (3) bản đồ khoảng cách Carpathia ↔ Titanic ↔ Californian theo giờ; (4) thẻ "Số phận Carpathia": bị tàu ngầm U-55 đánh chìm 17/7/1918, xác tìm thấy năm 2000.
+- Tàu Californian (Leyland Line) giữ dạng ánh đèn xa như v1; có thể thêm mô hình đơn giản ở bản đồ.
+- Xuồng cứu sinh Titanic cũng chỉnh đúng loại: 14 xuồng gỗ tiêu chuẩn, 2 xuồng cấp cứu (cutter), 4 xuồng gấp Engelhardt (A–D).
+
 ### F. Xác tàu 2.0
 - Thanh trượt **1912 ↔ 2026 ở mọi khu có trong xác tàu** (không chỉ 4 điểm): cầu thang, đài chỉ huy, mũi, boong thuyền, ống khói 1, đuôi.
 - Nhiệm vụ ROV: tìm 8 hiện vật (giày, đồng hồ, bồn tắm thuyền trưởng, mỏ neo dự phòng…) theo ảnh NOAA; chụp ảnh lưu vào sổ.
@@ -85,7 +97,7 @@ Mỗi tương tác ≤30 s, chơi bằng chạm trên điện thoại, có thẻ
 | W3 | Tour theo vai A (5 vai, dữ liệu roles.json + lời kể + giọng) | đi hết 5 lộ trình tự động, nguồn đủ |
 | W4 | Con tàu có người B | fps không tụt quá nấc, ảnh 4 khu |
 | W5 | Máy móc tương tác C + phòng thí nghiệm D | mỗi tương tác chạy bằng chạm 375×553 |
-| W6 | Đêm định mệnh 2.0 E | kiểm từng mốc, thứ tự xuồng khớp nguồn |
+| W6 | Đêm định mệnh 2.0 E + tàu cứu hộ Carpathia E2 (mô hình theo ảnh, cảnh nhận tin, lao tới, đón xuồng lúc bình minh) | kiểm từng mốc, thứ tự xuồng khớp nguồn; ảnh Carpathia ghép cạnh ảnh lịch sử ≥4/5 |
 | W7 | Xác tàu 2.0 F + Sổ hành trình G + Tưởng nhớ H | ảnh so sánh, nhiệm vụ ROV xong được |
 | W8 | Màn rộng/ngang + cổng cuối (mọi check, 3 theme, fs1+fs4, SEO trang mới: vai, phòng thí nghiệm, xác tàu 2.0) | rồi bump sw.js + deploy |
 

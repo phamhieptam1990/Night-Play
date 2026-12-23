@@ -74,3 +74,5 @@ html.tt-night-on .tt-ui:not(.tt-walking) .tt-ctx { display: none; }
 .tt-m-sea { stroke: var(--tint-ink); stroke-width: 2; }
 .tt-m-brk { stroke: var(--label); stroke-width: 3; stroke-dasharray: 6 5; }
 html[data-tt-motion="reduce"] .tt-nwater { transition: none; }
+.tt-ncarp-l { margin: 6px 0 0; padding-left: 18px; }
+.tt-ncarp-l li { margin: 0 0 4px; }

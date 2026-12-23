@@ -1,6 +1,7 @@
 // Đêm định mệnh: xuồng cứu sinh hạ từ boong thuyền rồi chèo ra xa, mỗi xuồng một đèn nhỏ (nguồn sáng còn lại sau khi điện tắt). Giờ hạ là ƯỚC TÍNH theo lời khai 1912; không vẽ người.
 import * as THREE from 'three';
 import { glowTexture } from './tt-tex.js';
+import { FINAL } from './tt-carpathia.js';
 
 // [số hiệu, mạn (+1 phải/-1 trái), ô trên boong 0..9 từ mũi, giờ hạ (phút từ 00:00 14/4), quãng chèo xa tối đa (m), hướng lệch]
 const hash = (n) => { const s = Math.sin(n * 91.7 + 13.3) * 43758.5453; return s - Math.floor(s); };
@@ -25,7 +26,10 @@ export function createBoats(app, sink) {
       const B = BOATS[i]; if (T < B.T) return null;
       sink.toWorld(B.local, B.T, start[i]); const lz = B.side * 12.8;
       if (T < B.T + DUR) { const k = ease((T - B.T) / DUR); return out.set(start[i].x, start[i].y + (0.3 - start[i].y) * k, start[i].z + (lz - start[i].z) * k); }
-      const d = Math.min(B.far, 66 * (T - B.T - DUR)); return out.set(start[i].x + Math.sin(B.ang) * d * 0.8, 0.3, lz + B.side * Math.cos(B.ang) * d);
+      const d = Math.min(B.far, 66 * (T - B.T - DUR)); out.set(start[i].x + Math.sin(B.ang) * d * 0.8, 0.3, lz + B.side * Math.cos(B.ang) * d);
+      const t0 = 1686 + i * 8;                                                       // lúc bình minh các xuồng chèo tới mạn Carpathia (giờ ƯỚC TÍNH), lên tàu rồi rời cảnh
+      if (T < t0) return out; if (T > t0 + 50) return null;
+      const k = ease(Math.min(1, (T - t0) / 24)); return out.set(out.x + (FINAL.x + ((i % 9) - 4) * 12 - out.x) * k, 0.3, out.z + (FINAL.z - 12 - (i % 2) * 6 - out.z) * k);
     },
     update(T, ts) {
       let c = 0;

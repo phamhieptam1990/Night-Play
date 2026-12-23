@@ -8,6 +8,7 @@ import { wideMode } from './tt-panel.js';
 import { loadZones } from './tt-zones.js';
 import { nt, certLabel } from './tt-night-i18n.js';
 import { nicon } from './tt-night-hud.js';
+import { carpBlock } from './tt-carpathia-i18n.js';
 import { buildWhy } from './tt-night-why.js';
 import { ZONE } from './tt-night-shots.js';
 import * as C from './tt-night-clock.js';
@@ -29,6 +30,7 @@ function card() {
     h('h3', { class: 'tt-ntitle' }, pick(e.title, lang)), h('p', { class: 'tt-ndesc' }, pick(e.desc, lang)), (extra || names) ? h('details', { class: 'tt-nmore', open: !wideMode() }, h('summary', null, nt('more')), extra ? h('p', { class: 'tt-nnote' }, extra) : null, names ? h('p', { class: 'tt-nsrc' }, nt('src') + ': ' + names) : null) : null,
     h('div', { class: 'tt-nbtns' }, h('button', { class: 'tt-go', type: 'button', onclick: () => { altName = A.altView(); if (altName) cur?.alt.replaceChildren(nt(altName)); } }, nt('other')),
       zone ? h('button', { class: 'tt-go tt-go2', type: 'button', onclick: () => A.enterZone(zone) }, nt('inside')) : null), h('p', { class: 'tt-nalt', 'aria-live': 'polite' }, altName ? nt(altName) : '')].filter((x) => x != null && x !== false));
+  const cb = carpBlock(e.id, lang); if (cb) box.querySelector('.tt-nbtns')?.before(cb);
   cur.alt = box.querySelector('.tt-nalt'); return box;
 }
 function speeds() {
