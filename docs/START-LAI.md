@@ -28,6 +28,9 @@ Cập nhật: 25/12 06:30. Opus sửa tệp này mỗi khi một việc đổi t
 5. Tin học đợt 1 (đợt 0 đã commit 8fd15f54, agent đọc docs/TINHOC-CORE-KIT.md): docs/PLAN-TINHOC-V3-34-BAI.md (game-tinhoc), 3 người theo bảng mục đợt.
 6. Vũ Trụ: không WebGL thì kẹt màn tải 8% (game-hemattroi, vt-renderer/vt-loading).
 
+## USER ĐÃ CHO DEPLOY (25/12 ~06:35, "xong thì deploy")
+- Khi việc hover/phụ đề ĐẠT: gộp nhánh vu-tru-dien-anh vào main (worktree game-deploy) + cherry-pick giọng chữ cái (a4b81522, và _v chữ b trong 39884353), bump sw v1076, chạy kiểm trước commit, push, deploy, kiểm web thật. CHỈ ba thứ này; không kèm Tin học, 4 khu động vật, trang Mới.
+
 ## Chờ user
 - Deploy Vũ Trụ (Hệ Mặt Trời điện ảnh + sự kiện + phụ đề trong suốt Vũ Trụ/Titanic): nhánh vu-tru-dien-anh (đã gộp phu-de-tran-man), chờ việc hover xong, main là tổ tiên nên gộp thẳng. Bump sw v1076. User nói "deploy vũ trụ". Việc nhỏ còn lại: không WebGL thì trang kẹt ở tải 8% (nghi có từ bản gốc).
 - (nhánh cũ, đã nằm trong nhánh trên) siêu trăng (nếu user cần gấp trước 08:00): ĐÃ duyệt, 231 phép kiểm đạt, commit trên nhánh vu-tru-su-kien (worktree game-sukien, tách từ main e95e3657, main chưa đổi). Thẻ tự tắt 08:00 sáng 25/12. User nói "deploy vũ trụ" thì gộp vào main, bump sw v1076, push, deploy.
