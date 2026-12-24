@@ -85,8 +85,10 @@
     var ids = [], i, j, k;
     for (i = 0; i < sp.length; i++) {
       var ws = sp[i].n != null ? partWords(sp[i], lang) : [sp[i].t];
+      /* đơn vị đứng một mình sau số ("25 °C", "30 m") KHÔNG được dùng chung tệp của chữ cái "c" / "m" (khoá bỏ dấu câu): đọc tên đơn vị */
+      if (lang === "vi" && sp[i].n == null && i && sp[i - 1].n != null) { var un = /^\s*(°C|m)[\s.,;:!?]*$/.exec(sp[i].t); if (un) ws = [un[1] === "m" ? "mét" : "độ xê"]; }
       if (!ws) return false;
-      for (j = 0; j < ws.length; j++) { k = lang + "/" + V.key(lang, ws[j]); if (idx[k]) ids.push(V.BASE + k + "." + idx[k]); else if (sp[i].n == null && V.machine) ids.push({ m: ws[j] }); else return false; }   /* mảnh chữ thiếu mp3: chỉ mảnh đó đọc máy, các mảnh khác vẫn mp3 */
+      for (j = 0; j < ws.length; j++) { k = lang + "/" + V.key(lang, ws[j]); if (idx[k]) ids.push(V.url(k)); else if (sp[i].n == null && V.machine) ids.push({ m: ws[j] }); else return false; }   /* mảnh chữ thiếu mp3: chỉ mảnh đó đọc máy, các mảnh khác vẫn mp3 */
     }
     if (ids.length < 2 || !ids.some(function (u) { return typeof u === "string"; })) return false;   /* một mảnh duy nhất đã được Voice.say xử lý như câu thường; toàn mảnh máy thì để đọc máy nguyên câu */
     var my = ++token, blobs = {};
