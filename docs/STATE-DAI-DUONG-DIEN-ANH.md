@@ -8,7 +8,7 @@ Mốc sạch: commit `b51684e9` trên máy ở `daiduong` (KHÔNG push). 3 agent
 - [ ] A. Vá Tin học T0: worktree `/Users/lap60775/a4b/game-tinhoc`, nhánh `tinhoc-va` tách từ main. Mốc: `/Users/lap60775/a4b/game-tinhoc/docs/STATE-TINHOC-VA.md`.
 - [x] B. Đại Dương §8 mục 1-6: xong, Opus đã xem ảnh, đã commit.
 - [ ] B2. Sửa sót (cánh cụt hoàng đế, 2 mô hình cá ốc thiếu, bụi rạn, desktop + màn ngang): mốc docs/state-dai-duong/P6.md.
-- [ ] D. Nháp lời kể mới Đại Dương: docs/state-dai-duong/LOI-KE-MOI.md (chỉ nháp, chờ user duyệt).
+- [x] (chờ user duyệt; Opus đã sửa 2 dữ kiện sai: đốm ngực cánh cụt, mắt mực) D. Nháp lời kể mới Đại Dương: docs/state-dai-duong/LOI-KE-MOI.md (chỉ nháp, chờ user duyệt).
 - [x] (chờ user nghe, chưa duyệt) C. Giọng kể G0: `scripts/shared/gen-giong-ke.py`, clip thử ở scratchpad phiên 221197755476 `giong/`. Mốc: docs/state-dai-duong/GIONG.md.
 **Start lại:** chỉ đọc mục này + tệp mốc của việc chưa tích; agent cũ mất thì giao 1 agent Sonnet mới cho mỗi việc dở ("đọc tệp mốc, làm tiếp mục chưa tích"), không làm lại mục đã tích.
 Sau đó: Opus duyệt ảnh + diff, commit trên máy; Tin học T1 (3 bài mẫu b03, b05, b20) trong worktree game-tinhoc; user nghe giọng rồi mới sinh hàng loạt. Push/deploy chỉ khi user bảo.
