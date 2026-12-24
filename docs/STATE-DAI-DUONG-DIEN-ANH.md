@@ -6,7 +6,7 @@ Cập nhật 2026-12-24. Nhánh `daiduong`. Đã commit mốc trên máy, chưa 
 ## ĐIỂM TIẾP TỤC (24/12, phiên mới; user: "làm theo plan đừng hỏi lại")
 Mốc sạch: commit `b51684e9` trên máy ở `daiduong` (KHÔNG push). 3 agent Sonnet đang chạy:
 - [ ] H. Trang Mới v2 M1+M2 (user duyệt): worktree /Users/lap60775/a4b/game-moi, mốc docs/STATE-TRANG-MOI.md ở đó; xong M2 cho USER XEM rồi mới M3–M5.
-- [ ] A2. Tin học T1 (3 bài mẫu b03, b05, b20, cờ ?kieu=moi): worktree game-tinhoc, mốc docs/STATE-TINHOC-T1.md ở đó.
+- [ ] A3. Tin học V1: T1 BỊ USER BÁC (khung viền, như bài thi). Hướng mới docs/PLAN-TINHOC-V3-CHOI-DE-HIEU.md, đang dựng b05 "Căn nhà mất điện"; worktree game-tinhoc, mốc docs/STATE-TINHOC-V3.md ở đó.
 - [x] (commit trên nhánh tinhoc-va, CHƯA deploy, chờ user bảo) A. Vá Tin học T0: worktree `/Users/lap60775/a4b/game-tinhoc`, nhánh `tinhoc-va` tách từ main. Mốc: `/Users/lap60775/a4b/game-tinhoc/docs/STATE-TINHOC-VA.md`.
 - [x] B. Đại Dương §8 mục 1-6: xong, Opus đã xem ảnh, đã commit.
 - [x] (xong, Opus xem ảnh, commit) B2. Sửa sót (cánh cụt hoàng đế, 2 mô hình cá ốc thiếu, bụi rạn, desktop + màn ngang): mốc docs/state-dai-duong/P6.md.
