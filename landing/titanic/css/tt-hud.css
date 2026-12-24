@@ -41,8 +41,19 @@ html[data-tt-motion="reduce"] .tt-wname[data-hud-slot="TC"] { transition: none; 
 .tt-hud-hint[hidden] { display: none; }
 /* BB: dải đáy của phim (thẻ chú thích + thanh điều khiển) */
 .tt-vy-card[data-hud-slot="BB2"], .tt-vy-bar[data-hud-slot="BB"] { z-index: 44; }
-/* màn ngang thấp: cột nút ROV chia 2 cột để không tràn chiều cao */
-@media (max-height: 520px) { .tt-rcol { display: grid; grid-template-rows: repeat(3, 48px); grid-auto-flow: column; gap: 8px; } }
+/* TR khi lặn/ROV: nhãn Hiện vật + Dò. Màn cao: một hàng ngay dưới dải độ sâu (--hs-r3, JS đo); màn ngang thấp: cột ở góc trên phải, tiêu đề nhường chỗ (--hs-trw) */
+.tt-mis[data-hud-slot="TR"] { top: var(--hs-r3, calc(var(--hs-r2) + 54px)); right: var(--hs-r); flex-direction: row; }
+.tt-mis-chip { white-space: nowrap; }
+.tt-photo .tt-mis { display: none; }
+@media (max-height: 520px) {
+  .tt-mis[data-hud-slot="TR"] { top: var(--hs-t); flex-direction: column; }
+  .tt-wreckmode .tt-wname[data-hud-slot="TC"] { right: calc(var(--hs-r) + max(54px, var(--hs-trw, 54px))); max-width: calc(100% - var(--hs-tl) - var(--hs-r) - 54px - max(54px, var(--hs-trw, 54px))); }
+}
+/* thông báo khi lặn: dùng chỗ của phụ đề (ưu tiên cao hơn, phụ đề tạm nhường vài giây) nên không đè nút */
+.tt-toast[data-hud-slot="BC"] { top: auto; transform: none; left: var(--hs-bcl, 12px); right: var(--hs-bcr, calc(var(--hs-r) + 60px)); bottom: var(--hs-bc, calc(var(--stack) + 6px));
+  margin-inline: auto; width: fit-content; max-width: min(30em, calc(100% - var(--hs-bcl, 12px) - var(--hs-bcr, 72px))); padding: 8px 14px; pointer-events: none; }
+/* điện thoại (dọc hẹp hoặc ngang thấp): cột nút ROV chia 2 cột, cao ngang cần ảo, chừa phần trên cho nhãn và phụ đề */
+@media (max-height: 520px), (max-width: 599px) { .tt-rcol { display: grid; grid-template-rows: repeat(3, 48px); grid-auto-flow: column; gap: 8px; } }
 html.tt-night-on .tt-vy-btn, html.tt-night-on .tt-vy-hint { display: none; }
 /* Nút nổi "Thử máy móc" (tt-machine-fab.js): xếp NGAY TRÊN nút ngữ cảnh, kiểu kính trung tính; chỉ hiện khi đang đi bộ */
 .tt-mfab { display: none; position: absolute; right: var(--hs-r); bottom: calc(var(--hs-b) + 52px + 56px); z-index: 7; min-height: 44px; max-width: min(230px, calc(100% - 190px - var(--pw, 0px))); padding: 4px 12px; border-radius: 22px; font-size: .82rem; font-weight: 600; line-height: 1.25; text-align: center; color: var(--label); cursor: pointer; }

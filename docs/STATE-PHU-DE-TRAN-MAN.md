@@ -1,4 +1,9 @@
-# CÒN LẠI (24/12 20:27): S5. cảnh rov 568x320: nhãn "Hiện vật 0/8" và nhãn "Dò" che nút chụp ảnh, nút lên (ảnh anh/pd-rov.png). S4 xong, Opus duyệt.
+# S5 XONG (25/12): cảnh lặn ROV hết chồng (scripts/tran-man/rov.js 200/200: 10 cỡ x fs1/fs4 x vi/en x hiện/kể/Dò/ảnh/tiêu đề). Ảnh anh/pd-s5.jpg. Chưa commit/push/deploy.
+- Sửa luật chung: tt-hud.css (nhãn Hiện vật/Dò vào khe TR; cột nút 2 cột trên điện thoại; thông báo dùng chỗ phụ đề), tt-hud.js (--hs-r3, --hs-trw),
+  tt-cine-title.css (lúc giới thiệu ẩn nhãn/cần, máy ngang dời thẻ lên), tt-rov-mission.js, tt-rov-ui.js, tt-walk-ui.js; check-hud.js đo thêm .tt-mis-chip.
+- Đổi hành vi: chế độ ảnh ẩn nhãn Hiện vật/Dò; thông báo "Dò" tạm thế chỗ phụ đề vài giây. Deploy nhớ bump sw.js.
+
+# (đã xong) CÒN LẠI (24/12 20:27): S5. cảnh rov 568x320: nhãn "Hiện vật 0/8" và nhãn "Dò" che nút chụp ảnh, nút lên (ảnh anh/pd-rov.png). S4 xong, Opus duyệt.
 
 # ĐÃ SỬA S4 (24/12 20:30): rov 568x320 fs1 phụ đề không còn chồng "Đến" (tt-tran-man.css: quy tắc đi bộ không áp cho cảnh lặn). check-hud ngang 28/28, beh hỏng 0, ảnh anh/pd-rov.png. Chưa commit/push/deploy.
 

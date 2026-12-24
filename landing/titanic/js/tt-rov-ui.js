@@ -32,7 +32,7 @@ export function createRovUi(root, cb) {
   const shutter = h('button', { class: 'tt-shutter', type: 'button', 'aria-label': tw('shot'), onclick: () => cb.shot() }, h('i'));
   const pdone = h('button', { class: 'tt-wexit tt-glass tt-pdone', type: 'button', onclick: () => cb.photo(false) }, tw('done'));
   const ph = h('div', { class: 'tt-rphoto', hidden: true }, h('div', { class: 'tt-pgrid', 'aria-hidden': 'true' }), pdone, h('p', { class: 'tt-glass tt-phint' }, tw('photoHint')), shutter);
-  root.append(hud, col, list, ph); TTHud.slot('R2', hud, 2); TTHud.slot('BR', col, 4);
+  root.append(hud, col, list, ph); TTHud.slot('R2', hud, 2); TTHud.slot('BR', col, 4); TTHud.slot('BC', ui.toastEl, 5);
   let hudT = '', curTitle = '';
   return {
     ui, setSpots(spots) {

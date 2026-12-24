@@ -23,7 +23,7 @@ async function open(br, o) {
   await p.evaluateOnNewDocument((o2) => {
     const fsz = o2.fs || 1, th = o2.theme || 'dark';
     localStorage.clear(); sessionStorage.clear();
-    localStorage.setItem('tt-set', JSON.stringify({ theme: th, fs: fsz, lang: 'vi', tod: o2.tod || 'day', ob: true, sound: true, reduceMotion: !!o2.reduce }));
+    localStorage.setItem('tt-set', JSON.stringify({ theme: th, fs: fsz, lang: o2.lang || 'vi', tod: o2.tod || 'day', ob: true, sound: true, reduceMotion: !!o2.reduce }));
     localStorage.setItem('tt-voyage-seen', '1'); if (!o2.intro) sessionStorage.setItem('tt-intro-seen', '1');
     localStorage.setItem('vt-set', JSON.stringify({ theme: th, fs: fsz, lang: 'vi', sound: true, reduceMotion: !!o2.reduce })); localStorage.setItem('vt-intro-seen', '1');
   }, o);

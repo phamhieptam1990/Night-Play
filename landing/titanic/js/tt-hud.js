@@ -1,5 +1,5 @@
 // Hệ "khe HUD": mọi phần tử nổi (nút thoát, tiêu đề, đồng hồ Đêm, phụ đề, nút hành động, cần ảo, thanh phim/lặn) đăng ký MỘT khe, vị trí do tt-hud.css quyết định.
-// Khe: TL thoát/quay lại · TC tiêu đề ngữ cảnh (tự mờ ~4 s) · TR nút phụ (⋯) · R2 dải mảnh thứ hai (đồng hồ Đêm / độ sâu) · BL cần ảo · BR MỘT nút hành động · BC phụ đề · BB, BB2 dải đáy của phim.
+// Khe: TL thoát/quay lại · TC tiêu đề ngữ cảnh (tự mờ ~4 s) · TR nút phụ (⋯ / nhãn nhiệm vụ lặn) · R2 dải mảnh thứ hai (đồng hồ Đêm / độ sâu) · BL cần ảo · BR MỘT nút hành động · BC phụ đề · BB, BB2 dải đáy của phim.
 // Mỗi khe tối đa 1 phần tử hiện: trùng thì ưu tiên cao (prio lớn) hơn; phần tử thấp tạm ẩn (data-hud-yield). Ưu tiên: hành động > phụ đề > tiêu đề > đồng hồ.
 // Chỗ trống của phụ đề (BC) được tính lại theo cần ảo/nút hành động/dải đáy thật đang hiện (đặt biến CSS --hs-* trên #tt-ui).
 const reg = new Set(); let raf = 0, dimT = 0, wired = false;
@@ -15,6 +15,9 @@ function layout() {
   const live = (k) => (by[k] || []).filter((e) => !e.hasAttribute('data-hud-yield')), st = root.style, vh = innerHeight, vw = innerWidth;
   const tc = live('TC')[0], top0 = parseFloat(getComputedStyle(live('TL')[0] || document.body).top) || 14;
   st.setProperty('--hs-r2', Math.max(top0 + 44, tc ? tc.getBoundingClientRect().bottom : 0) + 6 + 'px');       // dải thứ hai nằm ngay dưới tiêu đề (kể cả khi tiêu đề xuống 2 dòng)
+  const r2 = live('R2')[0], tr = live('TR')[0];
+  st.setProperty('--hs-r3', (r2 ? r2.getBoundingClientRect().bottom + 8 : parseFloat(st.getPropertyValue('--hs-r2'))) + 'px');   // hàng nhãn TR nằm dưới dải thứ hai
+  if (tr) st.setProperty('--hs-trw', tr.getBoundingClientRect().width + 8 + 'px'); else st.removeProperty('--hs-trw');
   const mode = ['tt-walking', 'tt-film', 'tt-wreckmode'].some((c) => root.classList.contains(c));
   if (!mode) { ['--hs-bc', '--hs-bcl', '--hs-bcr'].forEach((p) => st.removeProperty(p)); return; }
   const rect = (e) => e.getBoundingClientRect(), bl = live('BL').map(rect), br = [...live('BR'), ...live('BR2')].map(rect), bb = [...live('BB'), ...live('BB2')].map(rect), wide = vw >= 540;

@@ -8,7 +8,7 @@ const sizes = arg('sizes', '375x553,320x568,390x664,568x320,1440x900').split(','
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 // phần tử HUD (lá, hiện thật): đăng ký cả theo khe data-hud-slot lẫn class cũ
 const HUD = '[data-hud-slot], .tt-home, .tt-ar-btn, .tt-vy-btn, .tt-hubfab, .tt-wexit, .tt-wname, .tt-nchip, .tt-sub, .tt-ctx, .tt-skip, .tt-wring, .tt-todfab, .tt-tod-menu, .tt-navt > span, .tt-vy-btn, .tt-vy-x, .tt-vy-card, .tt-vy-bar, .tt-vy-hint, '
-  + '.tt-vy-map, .tt-rhud, .tt-rcol > button, .tt-toast, .tt-phint, .tt-shutter, .tt-pdone, .tt-dock, .tt-hud-hint';
+  + '.tt-vy-map, .tt-rhud, .tt-rcol > button, .tt-mis-chip, .tt-toast, .tt-phint, .tt-shutter, .tt-pdone, .tt-dock, .tt-hud-hint';
 const isJoy = (s) => /tt-wring/.test(s);
 function measure() {
   const vw = innerWidth, vh = innerHeight, out = [], seen = new Set();
