@@ -1,6 +1,6 @@
 # START LẠI (đọc MỖI tệp này, rồi chỉ đọc khối "LÀM TIẾP TỪ ĐÂY" của việc đang dở)
 
-Cập nhật: 25/12 05:08. Opus sửa tệp này mỗi khi một việc đổi trạng thái; giữ dưới 60 dòng, xoá dòng cũ.
+Cập nhật: 25/12 06:06. Opus sửa tệp này mỗi khi một việc đổi trạng thái; giữ dưới 60 dòng, xoá dòng cũ.
 
 ## Luật ngắn
 - User: "làm cho done hết việc tồn đọng, sáng mai thấy kết quả"; tự quyết thiết kế. Trả lời tiếng Việt.
@@ -15,7 +15,7 @@ Cập nhật: 25/12 05:08. Opus sửa tệp này mỗi khi một việc đổi t
 ## Đang chạy
 | Việc | Thư mục (dưới /Users/lap60775/a4b) | Mốc | Agent |
 |---|---|---|---|
-| A4 Xem thêm Đại Dương + B2 tìm 3D nhóm loài nổi tiếng | game | docs/STATE-TIM-3D.md | a1dd5ef17e030ca5a |
+| A4 + B2 xong, đang sửa 7 điểm (diều hâu, kền kền, bướm đốm xanh, giun, khỉ đột...) rồi commit 4 khu | game | docs/STATE-TIM-3D.md | a1dd5ef17e030ca5a |
 | Tin học đợt 0 (gom core) | game-tinhoc | docs/STATE-TINHOC-DOT0.md | af30367f75bcdd45d |
 
 ## Đang chờ Opus
