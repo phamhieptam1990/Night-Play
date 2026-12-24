@@ -1,4 +1,4 @@
-// Trình phát tường thuật: đọc mp3 tải sẵn (data/narration-<lang>.json → audio/<lang>/<id>.mp3), KHÔNG dùng speechSynthesis. Thiếu mp3 thì chỉ hiện phụ đề.
+// Trình phát tường thuật: đọc mp3 tải sẵn (data/narration-<lang>.json → audio/<lang>/<id>.mp3 hoặc audio/ke/… theo giọng), KHÔNG dùng speechSynthesis. Thiếu mp3 thì chỉ hiện phụ đề.
 // Một tiếng tại một thời điểm (mới thay cũ), bỏ qua khi đổi cảnh nhanh (chờ 0,8 s), mỗi khu chỉ đọc một lần mỗi phiên, giảm nhạc khi đọc, tải trước 2 khu gần nhất.
 // Nguồn kích: tt:zone, tt:voyage-scene, mốc Đêm (tt-night-clock.js, chỉ đọc), tt:dive-depth, tt:narrate {id}. Cài đặt: S.narr (đọc + phụ đề), S.audio (tắt = chỉ phụ đề).
 import { S, onChange } from './tt-state.js';
@@ -6,43 +6,75 @@ import * as bus from './tt-audio-bus.js';
 import { createCaption } from './tt-narrate-ui.js';
 import { split } from './tt-sentence.js';
 import { audioFetch } from './tt-audio-url.js';
+import { mocCau, phuDe, chayPhuDe, onDoi } from '../../giong-ke/giong-ke.js';
 
+// now: mục đang kể/đang chờ kể (để đọc lại khi đổi giọng); onEnd: báo nút nghe thử khi tiếng dừng.
 const data = {}, heard = new Set((() => { try { return JSON.parse(sessionStorage.getItem('tt-heard') || '[]'); } catch { return []; } })());
-let cap = null, cur = null, token = 0, pend = 0, zones = null;
+let cap = null, cur = null, token = 0, pend = 0, zones = null, now = null, onEnd = null;
 const load = (lang) => (data[lang] ||= fetch('data/narration-' + lang + '.json').then((r) => (r.ok ? r.json() : { items: [] })).then((d) => Object.fromEntries((d.items
   || []).map((i) => [i.id, i]))).catch(() => ({})));
 const chunks = (t) => split(t, 90);
+const ended = () => { const f = onEnd; onEnd = null; f?.(); };
 const est = (s) => Math.max(3200, s.length * 70);
+const SAMPLE = 'zone-grand-staircase';   // mục dùng để nghe thử
 const save = () => { try { sessionStorage.setItem('tt-heard', JSON.stringify([...heard])); } catch { /* riêng tư */ } };
 function stop(hide = true) {
-  token++; clearTimeout(pend); if (cur) { try { cur.src?.stop(); } catch { /* đã dừng */ } clearTimeout(cur.timer); (cur.tm || []).forEach(clearTimeout); cur = null; }
-  bus.duck(false); if (hide) cap?.hide(0);
+  token++; clearTimeout(pend); if (cur) { try { cur.src?.stop(); } catch { /* đã dừng */ } clearTimeout(cur.timer); cur.subs?.(); cur = null; }
+  now = null; bus.duck(false); ended(); if (hide) cap?.hide(0);
+}
+// tải + giải mã mp3 theo giọng đang chọn (thiếu thì giọng kia); không được thì null → chỉ phụ đề
+async function loadClip(file, b, opt) {
+  try {
+    const got = await audioFetch(file, opt); if (!got) return null;
+    const [buf, moc] = await Promise.all([got.res.arrayBuffer().then((a) => b.ctx.decodeAudioData(a)), mocCau(file, got.giong)]); return { buf, moc };
+  } catch { return null; }
+}
+function start(b, buf, id, done) {
+  const src = b.ctx.createBufferSource(); src.buffer = buf; src.connect(b.narr); bus.duck(true); src.onended = done; cur = { src, id }; src.start();
+  return b.ctx.currentTime;
 }
 async function play(item, tk) {
-  const text = item.text, b = S.audio !== false && bus.hasCtx() ? bus.getBus() : null; let buf = null;
-  if (b && item.file) {
-    try { const r = await audioFetch(item.file); if (r.ok && /audio|octet/.test(r.headers.get('content-type') || 'audio')) buf = await b.ctx.decodeAudioData(await r.arrayBuffer()); } catch { buf = null; }
-  }
+  const b = S.audio !== false && bus.hasCtx() ? bus.getBus() : null;
+  const clip = b && item.file ? await loadClip(item.file, b) : null;
   if (tk !== token) return;
-  const dur = buf ? buf.duration * 1000 : est(text), parts = chunks(text), tot = text.length, tm = []; let acc = 0;
-if (!item.nocap) parts.forEach((p, i) => { const at = (acc / tot) * dur; acc += p.length + 1; tm.push(setTimeout(() => { if (tk === token) cap.show(p); },
-  i ? at : 0)); });   // phụ đề theo từng câu, chia thời lượng theo số chữ
-  const done = () => { if (tk !== token) return; tm.forEach(clearTimeout); cur = null; bus.duck(false); cap.hide(900); };
-  if (buf && b.ctx.state === 'running') {
-    const src = b.ctx.createBufferSource(); src.buffer = buf; src.connect(b.narr); bus.duck(true); src.onended = done; cur = { src, id: item.id, tm }; src.start();
-  } else cur = { id: item.id, tm, timer: setTimeout(done, dur) };   // không có mp3 / không có âm: giữ phụ đề đủ lâu để đọc
+  const buf = clip?.buf, dur = buf ? buf.duration * 1000 : est(item.text);
+  const done = () => { if (tk !== token) return; cur?.subs?.(); cur = null; now = null; bus.duck(false); cap.hide(900); };
+  let clock;
+  if (buf && b.ctx.state === 'running') { const t0 = start(b, buf, item.id, done); clock = () => b.ctx.currentTime - t0; }
+  else { const t0 = performance.now(); clock = () => (performance.now() - t0) / 1000; cur = { id: item.id, timer: setTimeout(done, dur) }; }   // không có mp3/âm: giữ phụ đề đủ lâu
+  if (!item.nocap) cur.subs = chayPhuDe(phuDe(item.text, dur, clip?.moc, chunks), clock, (p) => { if (tk === token) cap.show(p); });
+}
+// Nghe thử một giọng trong Cài đặt (đúng giọng đó, không lùi, không phụ đề). Thay lời đang đọc. → 'phat' | 'thieu' | 'huy'
+export async function preview(giong, end) {
+  stop(); const tk = token;
+  if (S.audio === false || !bus.ensure()) return 'huy';
+  bus.resume(); bus.apply();   // gọi ngay trong cử chỉ bấm (iOS)
+  const item = (await load(S.lang))[SAMPLE]; if (tk !== token) return 'huy';
+  const b = bus.getBus(), clip = item && await loadClip(item.file, b, { giong, chiGiong: true });
+  if (tk !== token) return 'huy';
+  if (!clip) return 'thieu';
+  if (b.ctx.state !== 'running') await b.ctx.resume().catch(() => {});
+  if (tk !== token || b.ctx.state !== 'running') return 'huy';
+  onEnd = end; start(b, clip.buf, 'preview-' + giong, () => { if (tk !== token) return; cur = null; bus.duck(false); ended(); });
+  return 'phat';
+}
+export const stopVoice = () => stop();
+// đổi giọng khi đang kể: dừng, đọc lại đúng mục đó; chờ 0,15 s để bấm đổi liên tục chỉ còn một lần đọc
+function revoice() {
+  const item = now; if (!item) return;
+  stop(false); now = item; const tk = token; pend = setTimeout(() => play(item, tk), 150);
 }
 export async function narrate(id, { delay = 0, once = false } = {}) {
   if (S.narr === false) return; if (once && heard.has(id)) return;
   stop(false); const tk = token, items = await load(S.lang); const item = items[id]; if (!item || tk !== token) return;
   if (once) { heard.add(id); save(); }
-  clearTimeout(pend); pend = setTimeout(() => play(item, tk), delay);
+  now = item; clearTimeout(pend); pend = setTimeout(() => play(item, tk), delay);
 }
 const near = async (id) => {   // tải trước mp3 của 2 khu gần nhất (bộ nhớ đệm HTTP)
   try {
     zones ||= await fetch('data/zones.json').then((r) => r.json()).then((d) => d.zones || []); const z = zones.find((q) => q.id === id); if (!z) return; const items = await load(S.lang);
     zones.filter((q) => q.id !== id).sort((a, b) => dist(a, z) - dist(b, z)).slice(0, 2).forEach((q) => { const f = items['zone-' + q.id]?.file; if (f) audioFetch(f,
-      { priority: 'low' }).catch(() => {}); });
+      { init: { priority: 'low' } }).catch(() => {}); });
   } catch { /* bỏ qua */ }
 };
 const dist = (a, b) => Math.hypot(a.entry.x - b.entry.x, a.entry.y - b.entry.y, a.entry.z - b.entry.z);
@@ -58,7 +90,8 @@ export function initNarrate(root) {
   });
   addEventListener('tt:night-mark', (e) => { if (e.detail?.id) narrate('night-' + e.detail.id, { delay: 700 }); });
   onChange((p) => { if ('lang' in p) { stop(); cap.relabel(); } if ('narr' in p && S.narr === false) stop(); if ('audio' in p && S.audio === false) stop(); if ('vNarr' in p) bus.apply(); });
+  onDoi(revoice);
   import('./tt-night-clock.js').then((m) => { m.onMarker((i, ev) => { if (m.clock.on && ev?.id) narrate('night-' + ev.id,
     { delay: m.clock.speed >= 60 && m.clock.playing ? 1500 : 700 }); }); }).catch(() => {});
-  window.TTNarrate = { narrate, stop, caption: () => cap.text(), heard: () => [...heard], load };
+  window.TTNarrate = { narrate, stop, preview, now: () => now?.id || null, caption: () => cap.text(), heard: () => [...heard], load };
 }
