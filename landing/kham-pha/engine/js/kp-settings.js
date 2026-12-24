@@ -1,6 +1,6 @@
 // Cài đặt kiểu Settings iOS (tách từ vt-ui-settings.js): ngôn ngữ, giao diện Sáng|Tối|Tự động, cỡ chữ, chất lượng, giảm chuyển động, âm thanh, chế độ bé.
 import { h } from './kp-dom.js';
-import { S, LANGS, t, setSetting } from './kp-state.js';
+import { S, LANGS, GLASS, t, setSetting } from './kp-state.js';
 import { openSheet, rerenderSheet } from './kp-sheet.js';
 import { cells, group, linkRow, checkRow, switchRow, segRow } from './kp-cells.js';
 
@@ -14,7 +14,8 @@ const pages = {
   root: (extra) => h('div', null,
     group(null, cells(linkRow(t('settings.language'), LANGS.find((l) => l.id === S.lang).name, go('lang')))),
     group(t('settings.display'), cells(
-      segRow([['light', t('settings.themeLight')], ['dark', t('settings.themeDark')], ['auto', t('settings.themeAuto')]], S.theme, (v) => set({ theme: v }), t('settings.theme')),
+      segRow([['light', t('settings.themeLight')], ['dark', t('settings.themeDark')], ...(GLASS ? [['glass', t('settings.themeGlass')]] : []), ['auto', t('settings.themeAuto')]],
+        S.theme, (v) => set({ theme: v }), t('settings.theme')),
       linkRow(t('settings.fontSize'), t('settings.fs' + S.fs), go('fs'))), t('settings.themeNote')),
     group(null, cells(linkRow(t('settings.quality'), lq(S.quality), go('quality')))),
     group(null, cells(switchRow(t('settings.motion'), S.reduceMotion, () => set({ reduceMotion: !S.reduceMotion })),

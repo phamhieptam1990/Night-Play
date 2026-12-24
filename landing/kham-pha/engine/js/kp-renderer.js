@@ -16,15 +16,17 @@ export function createRenderer(canvas, { battery = false, quality = 'auto', fov 
     camera.aspect = w / h; camera.updateProjectionMatrix();
   };
   const adapt = makeAdapt(q, resize);
+  const plain = () => renderer.render(scene, camera);
+  let draw = plain;   // thế giới nào cần hậu kỳ riêng thì gọi setRender(fn); mặc định vẽ thẳng
   const frame = (now) => {
     raf = requestAnimationFrame(frame);
     if (!running) return;
     const dt = Math.min(0.1, (now - last) / 1000); last = now;
     adapt(dt);
     for (const f of ticks) f(dt, now / 1000);
-    renderer.render(scene, camera);
+    draw();
   };
   addEventListener('resize', resize); resize(); raf = requestAnimationFrame(frame);
   document.addEventListener('visibilitychange', () => { running = !document.hidden; last = performance.now(); });
-  return { THREE, renderer, scene, camera, quality: q, onTick: (f) => ticks.push(f), resize, stop: () => cancelAnimationFrame(raf), info: () => renderer.info.render };
+  return { THREE, renderer, scene, camera, quality: q, onTick: (f) => ticks.push(f), resize, setRender: (fn) => { draw = fn || plain; }, stop: () => cancelAnimationFrame(raf), info: () => renderer.info.render };
 }

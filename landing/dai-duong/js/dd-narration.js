@@ -1,5 +1,5 @@
 // Lời kể (mp3 vi/en, giọng mặc định): intro, zone-<id>, sp-<id>, kid-* cho chế độ bé. Phát qua dd-audio (GainNode) + vt:media-play (dừng tiếng khác).
-// Không tự phát: chỉ phát khi bấm nút. Lần đầu bấm nút lời kể thì kể lời mở đầu (intro) trước rồi tới mục được bấm.
+// Trong thẻ chỉ phát khi bấm nút; phim từng loài (js/cine) gọi play() ngay trong cử chỉ mở phim. Lần đầu bấm nút lời kể thì kể lời mở đầu (intro) trước rồi tới mục được bấm.
 import { h, icon } from '../../kham-pha/engine/js/kp-dom.js';
 import { S, t } from '../../kham-pha/engine/js/kp-state.js';
 import { announcePlay, onOtherPlay } from '../../kham-pha/engine/js/kp-bus.js';
@@ -19,18 +19,23 @@ export function createNarration() {
     queue = []; cur = ''; sync(); window.dispatchEvent(new CustomEvent('dd:voice', { detail: { on: false } }));
   }
   onOtherPlay('dd-voice', () => { if (audio) stop(); });
-  // ids = các mục kể liên tiếp; nút hiện "đang kể" theo id cuối (mục được bấm)
+  // mp3 trên R2 (khác gốc) phải xin CORS, nếu không GainNode phát ra im lặng
+  const make = (url) => { const a = new Audio(); if (/^https?:/.test(url) && !url.startsWith(location.origin)) a.crossOrigin = 'anonymous'; a.src = url; return a; };
+  // ids = các mục kể liên tiếp; nút hiện "đang kể" theo id cuối (mục được bấm). Trả về Promise<boolean>: trình duyệt có cho phát không.
   function play(ids, pressed) {
-    stop(); queue = ids.filter(item); if (!queue.length) return; cur = pressed;
+    stop(); queue = ids.filter(item); if (!queue.length) return Promise.resolve(false); cur = pressed;
+    let started = Promise.resolve(false);
     const next = () => {
       const id = queue.shift(); if (!id) { stop(); return; }
-      const file = item(id).file, a = new Audio(audioUrl(file)); audio = a; route(a, 1);
+      const file = item(id).file, a = make(audioUrl(file)); audio = a; route(a, 1);
       let retried = false;
       a.addEventListener('error', () => { if (audio !== a) return; if (!retried && audioUrl(file) !== audioFallback(file)) { retried = true; a.src = audioFallback(file); a.play().catch(stop); } else stop(); });
       a.addEventListener('ended', () => { if (audio === a) next(); });
-      announcePlay('dd-voice'); window.dispatchEvent(new CustomEvent('dd:voice', { detail: { on: true } })); a.play().catch(stop);
+      announcePlay('dd-voice'); window.dispatchEvent(new CustomEvent('dd:voice', { detail: { on: true } }));
+      started = a.play().then(() => true, () => { if (audio === a) stop(); return false; });
     };
     sync(); next();
+    return started;
   }
   const kidId = (id) => (S.kid && item('kid-' + id) ? 'kid-' + id : id);
   function press(id) {
@@ -42,6 +47,10 @@ export function createNarration() {
   return {
     ready: load, stop, has: (id) => !!item(id) && !!item(kidId(id)), text: (id) => item(kidId(id))?.text || '',
     stopIf: (prefix) => { if (cur.startsWith(prefix)) stop(); },
+    // phim từng loài: phát thẳng mục được chọn (không chèn lời mở đầu), đọc tiến độ để khớp phụ đề
+    play: (id) => play([kidId(id)], id),
+    playing: (id) => cur === id && !!audio,
+    progress: () => (audio && audio.duration > 0 ? { t: audio.currentTime, d: audio.duration } : null),
     button(id) { const b = h('button', { class: 'kp-b kp-b-tint dd-narr', type: 'button', 'data-id': id, 'aria-pressed': 'false', onclick: () => press(id) }, icon('play'), t('dd.narr'));
       queueMicrotask(sync); return b; }
   };

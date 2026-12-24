@@ -51,7 +51,6 @@ Gần như đều CC BY: bắt buộc hiển thị `attribution` trong app (tran
 ## Chưa có (dùng low-poly tự dựng)
 rái cá biển, giun ống, cá ốc, cá voi sát thủ (có Orca SKYE 16k không animation: dự phòng), hải cẩu đẹp.
 
-
 ## Đợt 2 (2026-12-23): mô hình giống thật cho loài còn thiếu — ĐANG DÙNG
 Gõ lệnh như cũ (picks.js có thêm `fwd` hướng đầu, `rotX` dựng đứng→nằm, `tint` đổi màu, `noMorph` bỏ morph nặng). build-models.js nay: đổi spec-gloss→metal-rough, giảm tam giác nhiều vòng + `model-fix.js` (simplify Permissive có tính UV, pháp tuyến mịn lại cho bản quét), hạ texture 512/256 nếu >1.5 MB. Giấy phép đã kiểm lại qua API. CC BY: ghi `attribution` trong models.json; CC BY-SA (rai-ca-bien, rua-do-mi): ghi nguồn và chia sẻ tương tự; CC0 (ffish.asia): không bắt buộc.
 Ảnh xem thử + hướng đầu đã xác nhận bằng ảnh: scratchpad/models/contact-sheet-2.png (cạnh + nhìn từ trên, đường đỏ = +x).
@@ -59,7 +58,7 @@ Gõ lệnh như cũ (picks.js có thêm `fwd` hướng đầu, `rotX` dựng đ�
 | species.json id | tệp | Tên gốc | Tác giả | Giấy phép | Tam giác | KB | Anim | forward |
 |---|---|---|---|---|---|---|---|---|
 | amphipod-hirondellea | amphipod-hirondellea.glb | Lab 3DR - Hyperiid amphipod (Cystisoma s | MBARI | CC BY 4.0 | 19934 | 107 | 0 | +x |
-| bach-tuoc-thuong | bach-tuoc-thuong.glb | CC0    Common Octopus, Octopus vulgaris | ffish.asia / floraZia.com | CC0 | 19997 | 911 | 0 | -x |
+| bach-tuoc-thuong | bach-tuoc-thuong.glb | Octopus with Textured Reddish-Brown Skin | Pigcraft | CC BY 4.0 | 19988 | 430 | 0 | +z |
 | bo-bien | bo-bien.glb | Dugong (Sea Cow) | Ian Christopher | CC BY 4.0 | 19994 | 104 | 0 | +z |
 | ca-ba-chan | ca-ba-chan.glb | Tripod fish remake | Rizz-mo-paddlefish | CC BY 4.0 | 20000 | 387 | 0 | +z |
 | ca-bo-lieu | ca-bo-lieu.glb | CC0   Luna Lionfish, Pterois lunulata | ffish.asia / floraZia.com | CC0 | 19998 | 883 | 0 | -x |
@@ -86,3 +85,16 @@ Gõ lệnh như cũ (picks.js có thêm `fwd` hướng đầu, `rotX` dựng đ�
 Ghi chú: ca-oc-mariana.glb dùng cho Mariana, ca-oc-kermadec.glb cho Kermadec (cùng loài cá ốc quét Tanaka, hai mẫu khác nhau; thay thế gần đúng). ca-chuot-vuc = cá Japanese grenadier (thay cho grenadier vực thẳm). amphipod = Cystisoma (hyperiid, trong mờ), gần đúng cho amphipod vực thẳm. ca-thien-than = Blue-striped angelfish (không phải hoàng đế, gần đúng). hai-cau-weddell: bản tĩnh (bỏ morph 4.7 MB). muc-khong-lo.glb cũ (Ethan, giả tưởng) không còn dùng; species muc-khong-lo trỏ muc-khong-lo-that.glb.
 Loại: Vampire Squid Razan Negm (hình nón), Barreleye (orange hoạt hình), tôm ffish (quét 525k tam giác, giảm còn mảng phẳng), Mariana Snailfish fishguy (bộ xương), Sea Otter skull.
 Vẫn thiếu (dùng low-poly tự dựng): tom-mu-thuy-nhiet (tôm thủy nhiệt), ca-mat-thung (cá mắt thùng), tao-be-khong-lo (tảo bẹ), manta-khong-lo (có thể dùng lại ca-duoi-manta.glb), ca-heo-trang (có thể dùng lại ca-heo-mui-chai.glb), cá voi lưng gù/xanh khác (bản hiện tại giữ nguyên, chưa thấy bản đẹp hơn).
+
+## Đổi cho phim từng loài (2026-12-24)
+| speciesId | Tên gốc | Tác giả | Giấy phép | URL |
+|---|---|---|---|---|
+| ca-voi-nha-tang | Animated Sperm Whale | Anees Animates | CC BY 4.0 | https://sketchfab.com/3d-models/3076676b30294c119ec2065c3bf3dc47 |
+| ca-duoi-manta | Giant oceanic manta ray | Fayer Wildlife 3D | CC BY 4.0 | https://sketchfab.com/3d-models/cee021520e274e2f90f0de23728b698b |
+| ca-map-trang | Great White Shark | BlueMesh | CC BY 4.0 | https://sketchfab.com/3d-models/81a4f1debeab45dc84a6a1d0ddff3002 |
+| bach-tuoc-dumbo | Opisthoteuthidae / Dumbo Octopus | APO | CC BY 4.0 | https://sketchfab.com/3d-models/b798bba56507441fb9abf959128f5f26 |
+| rai-ca-bien | Sea Otter (Rigged) | BlackCat1677 | CC BY-SA 4.0 | https://sketchfab.com/3d-models/0329459fe5154ac289c92e37f6a6acfb |
+
+Bảng trên thay các dòng cũ cùng speciesId. Ảnh thật cho loài chưa có mô hình (Wikimedia Commons, đã thu nhỏ + đổi webp; tên tệp, tác giả, giấy phép ở `landing/dai-duong/js/cine/cine-photos.js`): ca-mat-thung (NOAA, PD), tom-mu-thuy-nhiet (Ifremer, CC BY 4.0), amphipod-hirondellea (Daiju Azuma, CC BY-SA 2.5), tao-be-khong-lo (NOAA PD; BravoGonzalo CC BY-SA 4.0). Trong app: Cài đặt > Ghi công.
+
+Ghi thêm: `bach-tuoc-thuong` qua `scripts/daiduong/build-octopus.js` (nướng màu vào đỉnh, đã sửa đổi); `rua-do-mi` qua `tint-turtle.js` (đổi màu mai sang nâu hổ phách, chia sẻ cùng CC BY-SA 4.0).

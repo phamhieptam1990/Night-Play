@@ -1,0 +1,49 @@
+# STATE: Đại Dương điện ảnh (đọc tệp này ĐẦU TIÊN khi làm tiếp)
+
+Cập nhật 2026-12-24. Nhánh `daiduong`. Mọi thứ CHƯA COMMIT, nằm trong cây làm việc.
+**Cấm:** commit/push/deploy khi user chưa duyệt; `git stash/reset/checkout/restore/clean`; đổi nhánh khi còn thay đổi.
+
+## ĐIỂM TIẾP TỤC (vòng cuối XONG 24/12, KHÔNG có agent nào đang chạy, chưa commit; chờ user duyệt. Việc tiếp theo: PLAN-DAI-DUONG-DIEN-ANH.md §8, PLAN-GIONG-KE-TUY-CHON.md, PLAN-TINHOC-TUONG-TAC-MOI.md; tất cả CHƯA LÀM, chờ user bảo)
+Vòng cuối P3a: mục 1–6 agent ghi đã xong, Opus CHƯA xem ảnh. Còn lại:
+1. Chạy lại một lượt: check-cine-flow, check-cine-ui, check-theme, check-life, check-contrast, check-mobile-layout, 13 độ sâu (cách chạy: P3a.md, P3b.md).
+2. Ảnh cuối ở scratchpad phiên cũ `/private/tmp/claude-501/s/084051832246/scratchpad/final/` (films-1..4, films-desk đã có; chụp trước lần sửa cuối của cá ốc, tiêu đề, cine-config). Chụp lại loài vừa đổi + thiếu titles.jpg, themes.jpg.
+3. Opus duyệt bảng ảnh → mời user mở http://localhost:8123/dai-duong/ → chờ user duyệt. KHÔNG commit/push/deploy trước đó.
+
+## Bối cảnh trong 5 dòng
+- User: 4 thế giới bị phiên trước push khi chưa duyệt, nên main đã revert và deploy v1072. Bản gốc ở `daiduong`.
+- User: "cần điện ảnh mà nhìn giống đồ chơi trẻ con" → nâng cấp Đại Dương.
+- User: bấm từng loài phải quay phim loài đó + giới thiệu, ở lại tới khi user muốn "Về đại dương".
+- User: lúc loài xuất hiện phải có góc máy xoay khám phá quanh nó (360°).
+- User: đủ theme Sáng/Tối/Kính mờ (`glass`, chuẩn như rubik/titanic/trang chủ), chỉ đổi giao diện, cảnh 3D giữ nguyên. Đã giao P3a.
+- User: tiêu đề phải là tiêu đề điện ảnh (thẻ tên lớn, chữ hoa mảnh giãn rộng, hiện trong cú xoay rồi tan; cùng hệ cho mở trang và đổi vùng). Đã giao P3a, làm sau theme.
+- Thiết kế đầy đủ: docs/PLAN-DAI-DUONG-DIEN-ANH.md (chỉ đọc mục cần: §3 luật hình, §4 ngân sách, §6 phim loài).
+
+## Tiến độ
+| Pha | Trạng thái | Tệp |
+|---|---|---|
+| P1 Look | xong bản đầu, Opus đã xem ảnh | `js/look/`, `dd-light.js`, `dd-scene.js` |
+| P2 Env | xong bản đầu, Opus đã xem ảnh | `js/env/`, `env/`, `scripts/daiduong/{build-env,env-*}.js` |
+| P3a Phim từng loài + theme + tiêu đề | VÒNG CUỐI: cá ốc hỏng (dựng lại), applyLook, linh vật nhỏ/giao diện tự mờ, chạy lại mọi kiểm. Mốc: docs/state-dai-duong/P3a.md | `js/cine/`, `css/dd-cine.css`, `dd-ui/narration/card-extra.js`, `models/` |
+| P3b Dàn sinh vật cảnh chung | xong bản đầu, Opus đã xem ảnh: vùng nông đạt, dưới 600 m chưa | `js/life/`, `dd-crowd/lanes/whale/fallback.js` |
+| P4 Tinh chỉnh vùng sâu (look/env/life) | xong, Opus đã xem ảnh: đạt | danh sách dưới |
+
+## Việc P4 (gom 1 agent, 1 lượt)
+- [x] Rạn mobile thưa, nhiều cát trống → dày hơn, giữ env ≤75k tam giác.
+- [x] Vùng sâu ngả nâu, mép nón đèn gắt; ống khói như khung dây; 600 m trống; sứa, dumbo, mực ma cà rồng, cánh cụt trơn như nhựa.
+- [x] Đá/củ mangan gần máy quay và ống khói vùng sâu còn thô; san hô gần hơi thô.
+- [x] Tổng mobile: đỉnh 124k tam giác, ≤39 lệnh vẽ; desktop ≤320k (agent đo 24/12).
+- [ ] Linh vật và nhãn vùng không đè cảnh; ghi công `env/credits.json` hiện trên trang (CC BY bắt buộc).
+- [ ] Opus xem ảnh 5 vùng × desk/mobile + bảng ảnh 40 loài (cú xoay 0/25/50/75%).
+- [ ] Cổng docs/MOBILE-AGENT-GATE.md mục D (sáng/tối, fs1+fs4).
+- [ ] Bump sw.js (trên v1073; main đã có thêm bản Quốc ca Vũ Trụ bdf7b1a1, hai tệp vt-ui-anthem trong cây daiduong giống hệt bản đó) chỉ khi user cho deploy; phải thử iPhone thật.
+
+## Làm tiếp ít quota
+1. Đọc tệp này + tệp mốc của pha dở. Xem `git status --short`. KHÔNG đọc lại cả plan, transcript, hay mọi tệp js.
+2. Agent phiên cũ không còn thì giao 1 agent Sonnet MỚI cho mỗi pha dở, brief ngắn: "đọc STATE + tệp mốc, làm tiếp mục chưa tích". Tối đa 1–2 agent cùng lúc.
+3. Không làm lại mục đã tích; chỉ chụp ảnh phần vừa đổi, ghép 1 bảng ảnh thay vì mở từng ảnh.
+4. Server: `(cd landing && python3 -m http.server 8123)`. Chụp: `scripts/daiduong/shot.js` (cách dùng ở đầu tệp); tìm puppeteer-core: `ls -d /private/tmp/claude-501/s/*/scratchpad/node_modules/puppeteer-core`, mất thì `npm i puppeteer-core` trong scratchpad.
+5. Kiểm: `?debug=1`, `window.__kp.bar.set(m)`, `window.__ddStats`, `window.__cine.open(id)/shot(i,k)/close()`.
+
+## GHI CHÚ KIỂM 24/12 (chỉ báo, CHƯA sửa, chờ user)
+- Giọng: Vũ Trụ (user thấy tự nhiên) = vi Mỹ Duyên (đọc truyện), en bm_george 0.93, đọc từng câu + nghỉ 0,32 s giữa đoạn, mp3 48k, 65 từ/clip, 24 từ/câu. Titanic/Đại Dương (giống review) = vi Trúc Ly (tu_nhien), en af_sarah, 32k, 21–37 từ/clip, 13 từ/câu. Cũng Trúc Ly: rungxanh, bautroi, longdat.
+- Tin học 10: (1) widgets/truth.js:55 gắn `sel` thay vì `sel.el` → "[object Object]", không đổi được dạng, b05 kẹt ở nhiệm vụ 4/9; (2) th-play.js onEvent không nhớ việc đã làm ở tab chơi trước → làm xong rồi vẫn không qua (đã thử b03, phải bấm "Nối lại"); sortmatch/quiz-pick không có nút làm lại, 30 nhiệm vụ/16 bài có nguy cơ; (3) bong bóng .say che nút phím ở b31-t2, b30-t2, b13-t0, b01-t2, b04-t2; (4) nút đang chọn chữ tối nền tối b01-t0, b04-t2, b13-t1; (5) sweep-tinhoc.js không bắt được các lỗi này.

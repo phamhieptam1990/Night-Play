@@ -38,6 +38,7 @@
   "noData": "Chưa tải được dữ liệu loài."
  },
  "dd": {
+    "mascotGuide": "Bạn đồng hành kể về vùng này",
   "narr": "Nghe lời kể",
   "narrStop": "Dừng lời kể",
   "compare": "So sánh kích thước",
@@ -50,9 +51,33 @@
   "audio": "Âm thanh",
   "ambient": "Âm nền rạn san hô",
   "ambientNote": "Tiếng tôm gõ và cá rạn ở vùng sáng.",
-  "debug": "Tam giác"
+  "debug": "Tam giác",
+  "cine": {
+   "label": "Phim về {name}",
+   "back": "Về đại dương",
+   "info": "Thông tin",
+   "prev": "Loài trước",
+   "next": "Loài sau",
+   "stop": "Dừng",
+   "again": "Kể lại",
+   "listen": "Lời kể",
+   "real": "Tiếng thật",
+   "mute": "Tắt tiếng lời kể",
+   "iucn": "Tình trạng IUCN",
+   "dive": "Lặn tới {m} m",
+   "photo": "Ảnh: {who}, {lic}, Wikimedia Commons",
+   "photoLabel": "Ảnh chụp"
+  },
+  "creditsRow": "Nguồn và giấy phép",
+  "creditsEnv": "Đáy biển",
+  "source": "Nguồn",
+  "creditsNote": "Mô hình và ảnh đã được thu nhỏ, giảm chi tiết hoặc đổi định dạng để tải nhanh.",
+  "title": {
+   "ocean": "Đại Dương"
+  }
  },
  "settings": {
-  "themeNote": "Cảnh 3D đổi theo vùng nước; giao diện sáng/tối chỉ áp cho thẻ và thanh."
+  "themeNote": "Sáng, Tối, Kính mờ chỉ đổi thẻ, thanh và nút; cảnh 3D đổi theo vùng nước.",
+  "themeGlass": "Kính mờ"
  }
 }

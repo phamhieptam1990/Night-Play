@@ -2020,8 +2020,8 @@
    },
    "model": "ca-oc-mariana.glb",
    "modelNote": {
-    "vi": "Mô hình minh hoạ: cá ốc Tanaka (Liparis tanakae), quét 3D",
-    "en": "Illustrative model: Tanaka snailfish (Liparis tanakae), 3D scan"
+    "vi": "Mô hình minh hoạ dựng theo mô tả",
+    "en": "Illustrative model, built from the species description"
    }
   },
   {
@@ -2079,8 +2079,8 @@
    ],
    "model": "ca-oc-kermadec.glb",
    "modelNote": {
-    "vi": "Mô hình minh hoạ: cá ốc Tanaka (Liparis tanakae), quét 3D",
-    "en": "Illustrative model: Tanaka snailfish (Liparis tanakae), 3D scan"
+    "vi": "Mô hình minh hoạ dựng theo mô tả",
+    "en": "Illustrative model, built from the species description"
    }
   },
   {
