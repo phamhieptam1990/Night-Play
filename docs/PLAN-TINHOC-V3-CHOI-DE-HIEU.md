@@ -27,7 +27,7 @@ Bài học là một chuỗi cảnh dọc toàn màn hình, vuốt lên như lư
 - **b20 vòng lặp: "Robot tưới vườn"**: vài dòng code cạnh khu vườn; kéo số trong range thì robot đi đúng bấy nhiêu ô, dòng đang chạy sáng lên cùng bước chân. Sai một ô thì robot thiếu một cây hoặc bước xuống ao rồi leo lên.
 - **b03 kiểu dữ liệu: "Trạm phân loại"**: thông tin rơi xuống băng chuyền, thả vào máy nào thì máy đó xử lý thật (máy Số cộng được, bỏ chữ vào thì ra kết quả buồn cười), nên em hiểu vì sao phải đúng kiểu.
 
-## Lý thuyết: "SỔ TAY SỐNG" (user hỏi 24/12, Opus chốt)
+## Lý thuyết: "SỔ TAY SỐNG" (USER DUYỆT 24/12, cả ba kiểu bài)
 Không có trang lý thuyết riêng để đọc trước. Lý thuyết đến SAU khi tay đã làm, ở ba chỗ:
 1. **Ngay trong cảnh**: vừa làm được thì tên khái niệm hiện trên chính vật đó, kèm một câu.
 2. **Sổ tay sống** (thay "Ghi lại" toàn chữ): vuốt sang ngang từ bất kỳ cảnh nào, hoặc mở ở cuối. Mỗi ý SGK một trang: nửa trên là cảnh nhỏ VẪN CHẠM ĐƯỢC (dùng lại đúng cảnh vừa chơi, có mạch/code em tự làm), nửa dưới 1–3 câu + thuật ngữ và ký hiệu đúng SGK. Chạm từ khoá thì vật tương ứng sáng lên. "Vì sao?" gập lại, ai muốn sâu mới mở. Mở trang nào khi cảnh đó chưa chơi cũng được.
