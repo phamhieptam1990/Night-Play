@@ -16,6 +16,7 @@ import { initFxUi } from './vt-ui-fxhud.js';
 import { initMascot } from './vt-mascot.js';
 import { initHome } from './vt-ui-home.js';
 import { initFxHash } from './vt-ui-fxhash.js';
+import { initToday } from './vt-ui-today.js';
 
 // đăng ký sớm: 3D có thể phát vt:scene trước khi dữ liệu tải xong -> nhớ cảnh cuối để phát lại
 window.__vtUi = true;
@@ -78,7 +79,7 @@ async function boot() {
   window.dispatchEvent(new CustomEvent('vt:ui-ready'));
   initMlyUi(root);
   initShareUi(root, data);
-  initVoiceUi(root); initPassportUi(root); initFxUi(root); initMascot(); initFxHash();
+  initVoiceUi(root); initPassportUi(root); initFxUi(root); initMascot(); initFxHash(); initToday(root);
   initCountry(root).catch((e) => console.error('vt-country', e));
   const mountEarth = () => (window.__vt ? import('./vt-scene-earth.js').then((m) => m.initEarthScene(window.__vt)) : setTimeout(mountEarth, 200));
   mountEarth();

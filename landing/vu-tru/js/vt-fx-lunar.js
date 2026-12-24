@@ -5,7 +5,8 @@ import { THREE, createView, geoVec, MOON_R, SUN_R } from './vt-fx-view.js';
 import { createMoonMesh } from './vt-fx-moonmesh.js';
 import { createMoonEye } from './vt-fx-lunar-view.js';
 import { lunarList, lunarInfo, LUNAR_KIND, overlap } from './vt-fx-astro.js';
-import { L, fmtDT } from './vt-fx-i18n.js';
+import { L, fmtDT, fmtT } from './vt-fx-i18n.js';
+import { atHour } from './vt-events-time.js';
 
 let S = null;
 const A = () => window.Astronomy;
@@ -23,6 +24,32 @@ const itemOf = (e, past) => {
     opts: { peak: e.date.getTime(), kind: e.kind, pen: e.sdPen, par: e.sdPar, tot: e.sdTot }
   };
 };
+const eventsOf = (now = new Date(), n = 3) =>
+  lunarList(new Date(now.getTime() - 86400000), n + 1)
+    .map((e) => {
+      const it = itemOf(e),
+        half = e.sdPen * 60000,
+        at = e.date,
+        h = at.getHours();
+      return {
+        key: 'nguyet-thuc-' + at.toISOString().slice(0, 10),
+        name: it.title,
+        at,
+        day: atHour(at, 0, 0),
+        start: new Date(at.getTime() - half),
+        end: new Date(at.getTime() + half),
+        night: h >= 17 || h < 6,
+        rank: e.kind === 'penumbral' || !e.vnVisible ? 1 : 4,
+        icon: 'lunar',
+        sub: e.vnVisible
+          ? { vi: 'Thấy từ Việt Nam · cực đại ' + fmtT(at), en: 'Visible from Vietnam · maximum ' + fmtT(at) + ' VN time' }
+          : { vi: 'Không thấy từ Việt Nam · xem mô phỏng', en: 'Not visible from Vietnam · watch the simulation' },
+        detail: it.sub,
+        opts: it.opts
+      };
+    })
+    .filter((e) => e.end >= now)
+    .slice(0, n);
 const optsFrom = (d) => {
   const e = lunarInfo(A().SearchLunarEclipse(d));
   return itemOf(e).opts;
@@ -53,12 +80,13 @@ fx.register('nguyet-thuc', {
     en: "Real lunar eclipses: the Moon slides into Earth's shadow and turns blood red; or stand on the Moon and watch Earth cover the Sun."
   },
   async items() {
-    const up = lunarList(new Date(), 5).map((e) => itemOf(e)),
+    const up = eventsOf(new Date(), 5).map((ev) => ({ date: ev.at, ev, real: true, title: ev.name, sub: ev.detail, opts: ev.opts })),
       past = [new Date('2022-10-25'), new Date('2025-09-01')].map((d) => itemOf(lunarInfo(A().SearchLunarEclipse(d)), true));
     return [...up, ...past];
   },
+  events: eventsOf,
   when() {
-    return lunarList(new Date(), 5).map((e) => e.date);
+    return eventsOf(new Date(), 5).map((e) => e.at);
   },
   views: () => [
     { id: 'earth', label: { vi: 'Từ Trái Đất', en: 'From Earth' } },
@@ -70,7 +98,7 @@ fx.register('nguyet-thuc', {
   async enter(ctx, opts) {
     let o = { ...opts };
     if (o.at) o = optsFrom(new Date(new Date(o.at).getTime() - 3 * 86400000));
-    else if (!o.peak) o = optsFrom(new Date());
+    else if (!o.peak) o = eventsOf(new Date(), 1)[0].opts;
     o.peak = +o.peak;
     o.pen = +o.pen || 180;
     o.par = +o.par;

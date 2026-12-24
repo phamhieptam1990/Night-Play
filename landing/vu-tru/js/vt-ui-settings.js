@@ -9,6 +9,10 @@ import { openFxMenu } from './vt-ui-fxmenu.js';
 import { tx } from './vt-fx-i18n.js';
 import { hubOnPhone, hubPage } from './vt-ui-hub.js';
 
+// chấm báo sự kiện hôm nay (chỉ khi thư viện hiện tượng đã nạp)
+let dot = null;
+import('./vt-ui-today.js').then((m) => { dot = m.markRow; });
+const fxRow = (row) => (dot ? dot(row) : row);
 const set = async (patch) => { await setSetting(patch); rerenderSheet(); };
 const QUALITY = [['auto', 'qAuto'], ['low', 'qLow'], ['mid', 'qMid'], ['high', 'qHigh'], ['ultra', 'qUltra']];
 const lq = (v) => t('settings.' + QUALITY.find((q) => q[0] === v)[1]);
@@ -20,7 +24,7 @@ const pages = {
   root: () => h('div', null,
     group(null, cells(linkRow(t('pp.settingsRow'), passportSummary(), () => openPassport(null)))),
     group(null, cells(linkRow(t('settings.language'), LANGS.find((l) => l.id === S.lang).name, go('lang')))),
-    group(null, cells(linkRow(tx('title'), '', () => openFxMenu(null)))),
+    group(null, cells(fxRow(linkRow(tx('title'), '', () => openFxMenu(null))))),
     group(t('settings.display'), cells(
       segRow([['light', t('settings.themeLight')], ['dark', t('settings.themeDark')], ['glass', t('settings.themeGlass')], ['auto', t('settings.themeAuto')]], S.theme, (v) => set({ theme: v }), t('settings.theme')),
       linkRow(t('settings.fontSize'), t('settings.fs' + S.fs), go('fs'))), t('settings.themeNote')),

@@ -29,6 +29,16 @@ const T = {
   time: { vi: 'Thời gian', en: 'Time' },
   view: { vi: 'Góc nhìn', en: 'View' },
   vnTime: { vi: 'giờ VN', en: 'VN time' },
+  'sk.tonight': { vi: 'Tối nay', en: 'Tonight' },
+  'sk.today': { vi: 'Hôm nay', en: 'Today' },
+  'sk.live': { vi: 'Đang diễn ra', en: 'Happening now' },
+  'sk.tomorrow': { vi: 'Ngày mai', en: 'Tomorrow' },
+  'sk.inDays': { vi: 'Còn {n} ngày', en: 'In {n} days' },
+  'sk.view': { vi: 'Xem', en: 'View' },
+  'sk.close': { vi: 'Đóng thông báo', en: 'Dismiss' },
+  'sk.region': { vi: 'Sự kiện thiên văn', en: 'Sky event' },
+  'sk.dot': { vi: 'Hôm nay có sự kiện', en: 'Event today' },
+  'sk.info': { vi: 'Số liệu', en: 'Facts' },
   noNet: { vi: 'Không có kết nối, đã ẩn.', en: 'Offline, hidden.' },
   netTitle: { vi: 'Hiện tượng đang xem', en: 'Now viewing' }
 };

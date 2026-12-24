@@ -7,6 +7,7 @@ import { createStars } from './vt-fx-stars.js';
 import { createEclipseGround } from './vt-fx-eclipse-ground.js';
 import { solarList, solarAt, shadowAxis, SOLAR_KIND, VN } from './vt-fx-astro.js';
 import { L, fmtDT, fmtT } from './vt-fx-i18n.js';
+import { atHour } from './vt-events-time.js';
 
 const HOUR = 3600000;
 let S = null; // trạng thái cảnh hiện tại
@@ -42,6 +43,34 @@ const itemOf = (g, past) => {
     opts: { peak: g.date.getTime(), kind: g.kind, lat: g.lat, lon: g.lon, hn: g.hn && g.hn.visible, hnPeak: g.hn && +g.hn.peak, hcm: g.hcm && g.hcm.visible, hcmPeak: g.hcm && +g.hcm.peak }
   };
 };
+
+// khoảng xem: thấy từ Việt Nam thì theo giờ bắt đầu/kết thúc tại Hà Nội, TP.HCM; không thì ±3 giờ quanh cực đại toàn cầu
+const eventsOf = (now = new Date(), n = 3) =>
+  solarList(new Date(now.getTime() - 86400000), n + 1)
+    .map((g) => {
+      const it = itemOf(g),
+        seen = [g.hn, g.hcm].filter((x) => x && x.visible),
+        at = g.date,
+        h = at.getHours();
+      return {
+        key: 'nhat-thuc-' + at.toISOString().slice(0, 10),
+        name: it.title,
+        at,
+        day: atHour(at, 0, 0),
+        start: seen.length ? new Date(Math.min(...seen.map((x) => +x.begin))) : new Date(at.getTime() - 3 * 3600000),
+        end: seen.length ? new Date(Math.max(...seen.map((x) => +x.end))) : new Date(at.getTime() + 3 * 3600000),
+        night: h >= 17 || h < 4,
+        rank: seen.length ? 5 : 1,
+        icon: 'solar',
+        sub: seen.length
+          ? { vi: 'Thấy từ Việt Nam · không nhìn thẳng Mặt Trời', en: 'Visible from Vietnam · never look at the Sun directly' }
+          : { vi: 'Không thấy từ Việt Nam · xem mô phỏng', en: 'Not visible from Vietnam · watch the simulation' },
+        detail: it.sub,
+        opts: it.opts
+      };
+    })
+    .filter((e) => e.end >= now)
+    .slice(0, n);
 
 async function buildSpace(ctx, info) {
   const view = createView(ctx, 38, 0.05, 3e5),
@@ -170,12 +199,13 @@ fx.register('nhat-thuc', {
   },
   async items() {
     const now = new Date(),
-      up = solarList(now, 5).map((g) => itemOf(g)),
+      up = eventsOf(now, 5).map((ev) => ({ date: ev.at, ev, real: true, title: ev.name, sub: ev.detail, opts: ev.opts })),
       past = [new Date('2017-08-01'), new Date('2024-04-01')].map((d) => itemOf(solarAt(d), true));
     return [...up, ...past];
   },
+  events: eventsOf,
   when() {
-    return solarList(new Date(), 5).map((g) => g.date);
+    return eventsOf(new Date(), 5).map((e) => e.at);
   },
   summary(up) {
     const it = up.find((i) => i.opts.hn || (i.opts.hcm && i.opts.kind !== 'x'));
@@ -195,8 +225,7 @@ fx.register('nhat-thuc', {
       const g = solarAt(new Date(new Date(o.at).getTime() - 3 * 86400000));
       o = { ...itemOf(g).opts, view: o.view };
     } else if (!o.peak) {
-      const g = solarList(new Date(), 1)[0];
-      o = { ...itemOf(g).opts, view: o.view };
+      o = { ...eventsOf(new Date(), 1)[0].opts, view: o.view };
     }
     S = { opts: o, ground: null, view: 'space', info: { peak: o.peak }, ll: null };
     S.space = await buildSpace(ctx, S.info);

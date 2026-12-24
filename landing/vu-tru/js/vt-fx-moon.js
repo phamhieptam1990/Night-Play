@@ -3,11 +3,11 @@ import { fx } from './vt-fx.js';
 import { createView, geoVec, MOON_R } from './vt-fx-view.js';
 import { createMoonMesh } from './vt-fx-moonmesh.js';
 import { L, fmtDT, fmtDate } from './vt-fx-i18n.js';
+import { supermoonEvents, supermoonLines, MEAN } from './vt-fx-moon-data.js';
+import { createCompare } from './vt-fx-moon-cmp.js';
 
 let S = null;
 const A = () => window.Astronomy,
-  AUKM = 149597870.7,
-  MEAN = 384400,
   DAY = 86400000;
 const PH = [
   [22.5, { vi: 'Trăng non', en: 'New Moon' }],
@@ -21,18 +21,6 @@ const PH = [
   [361, { vi: 'Trăng non', en: 'New Moon' }]
 ];
 const phaseName = (deg) => PH.find((p) => deg < p[0])[1];
-const distKm = (d) => A().GeoVector(A().Body.Moon, d, true).Length() * AUKM;
-function supermoons(n = 3) {
-  const out = [];
-  let m = A().SearchMoonPhase(180, new Date(), 40);
-  for (let i = 0; i < 40 && out.length < n && m; i++) {
-    const d = m.date,
-      km = distKm(d);
-    if (km <= 360000) out.push({ date: d, km });
-    m = A().SearchMoonPhase(180, new Date(d.getTime() + 20 * DAY), 40);
-  }
-  return out;
-}
 fx.register('tuan-trang', {
   group: 'sky',
   real: true,
@@ -53,22 +41,30 @@ fx.register('tuan-trang', {
           opts: { at: now.getTime() }
         }
       ];
-    supermoons(3).forEach((s) =>
-      out.push({
-        date: s.date,
-        real: true,
-        title: { vi: 'Siêu trăng', en: 'Supermoon' },
-        sub: {
-          vi: 'Trăng tròn ở ' + Math.round(s.km / 100) * 100 + ' km, gần hơn trung bình ' + Math.round((1 - s.km / MEAN) * 100) + '%',
-          en: 'Full Moon at ' + Math.round(s.km / 100) * 100 + ' km, ' + Math.round((1 - s.km / MEAN) * 100) + '% closer than average'
-        },
-        opts: { at: s.date.getTime() }
-      })
+    supermoonEvents(now, 3).forEach((ev) =>
+      out.push({ date: ev.at, ev, real: true, title: ev.name, sub: ev.sub, opts: ev.opts })
     );
     return out;
   },
+  events: supermoonEvents,
   when() {
-    return supermoons(3).map((s) => s.date);
+    return supermoonEvents(new Date(), 3).map((e) => e.at);
+  },
+  views: (opts) =>
+    opts.sm
+      ? [
+          { id: 'cmp', label: { vi: 'So sánh', en: 'Compare' } },
+          { id: 'plain', label: { vi: 'Chỉ trăng', en: 'Moon only' } }
+        ]
+      : [],
+  setView(id) {
+    if (!S || !S.cmp) return;
+    const on = id === 'cmp';
+    S.cmp.group.visible = on;
+    if (on) Object.assign(fx.clock, { date: new Date(S.at), playing: false });
+  },
+  details() {
+    return S && S.cmp && S.cmp.group.visible ? S.info : null;
   },
   async enter(ctx, opts) {
     const at = opts.at ? +opts.at || new Date(opts.at).getTime() : Date.now(),
@@ -76,7 +72,11 @@ fx.register('tuan-trang', {
       mm = await createMoonMesh({ shadow: false });
     view.scene.add(mm.mesh);
     view.camera.fov = (2 * Math.atan(MOON_R / (60.3 * 0.42)) * 180) / Math.PI;
-    S = { v: view, mm, st: {}, base: view.camera.fov };
+    S = { v: view, mm, st: {}, base: view.camera.fov, at };
+    if (+opts.sm) {
+      S.info = supermoonLines(new Date(at));
+      S.cmp = createCompare(view.scene, MEAN, S.info.max);
+    }
     Object.assign(fx.clock, { min: at - 15 * DAY, max: at + 15 * DAY, date: new Date(at), rate: DAY / 1.4, playing: opts.play === '1' });
   },
   update(dt, t, ctx, clock) {
@@ -86,6 +86,7 @@ fx.register('tuan-trang', {
       M = geoVec(a.Body.Moon, d),
       Sv = geoVec(a.Body.Sun, d);
     S.mm.set(M, Sv);
+    if (S.cmp) S.cmp.set(M);
     S.v.camera.position.set(0, 0, 0);
     S.v.camera.up.set(0, 1, 0);
     S.v.camera.lookAt(M);
