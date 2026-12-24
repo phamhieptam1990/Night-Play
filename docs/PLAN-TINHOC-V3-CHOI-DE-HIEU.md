@@ -13,6 +13,15 @@ Lỗi của T1: vẫn là bài thi (đọc đề → chọn ô viền → Kiểm
 8. **Luôn có chỗ để nghịch ngoài đề** và một thử thách mở cuối bài có nhiều lời giải (tự tạo, xem kết quả).
 9. Hợp lứa tuổi lớp 10: đẹp, thông minh, hơi hài; không trẻ con hoá.
 
+## Khung khác biệt: "LƯỚT ĐỂ HIỂU" (user 24/12: "cần gì đó khác biệt, trend, khích các bạn học")
+Bài học là một chuỗi cảnh dọc toàn màn hình, vuốt lên như lướt video ngắn, nhưng CẢNH NÀO CŨNG CHẠM ĐƯỢC.
+- 6-8 cảnh, mỗi cảnh 15-40 giây, một chuyện, có cú móc trong 2 giây đầu ("POV: cả khu phố mất điện, mỗi bạn biết lôgic").
+- Vuốt lên lúc nào cũng được, không khoá, không phạt; cảnh chưa nghịch xong thì để lại một chi tiết dở dang khiến muốn quay lại.
+- Có nhịp: cảnh dễ, cảnh "ủa sao vậy?", cảnh đã mắt, cảnh lật ngược, cảnh trùm, cảnh tự tạo.
+- Cảnh cuối là SẢN PHẨM CỦA EM: chỉnh cho riêng mình, xuất ảnh/clip dọc 9:16 (dựng trên máy, không tải lên đâu) để gửi bạn, kèm link thách bạn giải.
+- Hài đúng tuổi 15-16, chữ như lời bạn bè nhắn, không giảng bài, không lạm dụng tiếng lóng mau cũ.
+- KHÔNG dùng chiêu gây nghiện: không cuộn vô tận (có điểm kết rõ), không đếm chuỗi ngày doạ mất, không bảng xếp hạng làm xấu hổ, không thông báo thúc.
+
 ## Ba cảnh mẫu
 - **b05 lôgic: "Căn nhà mất điện"**: nhà ban đêm nhìn chéo 3D. Chạm công tắc, dòng điện là dòng hạt sáng chạy trong dây, tới chỗ hở thì dồn lại. Nối tiếp = AND, hai đường = OR, công tắc hai đầu cầu thang = XOR, cảm biến ngược = NOT. Xong mỗi phòng thì phòng sáng lên. Bảng chân trị TỰ ĐIỀN theo những gì em đã thử. Cuối bài: tự đi dây cho căn phòng của mình.
 - **b20 vòng lặp: "Robot tưới vườn"**: vài dòng code cạnh khu vườn; kéo số trong range thì robot đi đúng bấy nhiêu ô, dòng đang chạy sáng lên cùng bước chân. Sai một ô thì robot thiếu một cây hoặc bước xuống ao rồi leo lên.
