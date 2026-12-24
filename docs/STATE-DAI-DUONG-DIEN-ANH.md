@@ -16,7 +16,7 @@ Mốc sạch: commit `b51684e9` trên máy ở `daiduong` (KHÔNG push). 3 agent
 - [ ] I. Chạm con vật thì phản ứng (user đồng ý 24/12): docs/PLAN-CHAM-CON-VAT.md; ĐANG LÀM C0–C2 (6 loài), mốc docs/state-dai-duong/CHAM.md; xong cho user thử.
 - [x] K. Nút Home hình ngôi nhà cho 4 trang động vật: xong, commit.
 - [ ] M. Gắn landing/giong-ke/ (nhánh giong-ke) + phụ đề khớp mốc vào Rừng Xanh, Bầu Trời, Lòng Đất, Đại Dương: chưa giao.
-- [ ] L. Nháp lời kể cho loài còn thiếu (Đại Dương 25, Rừng Xanh 18, Bầu Trời 3; Lòng Đất đủ): docs/state-dai-duong/LOI-KE-THEM.md. User duyệt lời → build-narration → sinh giọng ke (và nhe).
+- [x] (nháp xong 46 loài, CHỜ USER "chốt lời") L. Nháp lời kể cho loài còn thiếu (Đại Dương 25, Rừng Xanh 18, Bầu Trời 3; Lòng Đất đủ): docs/state-dai-duong/LOI-KE-THEM.md. User duyệt lời → build-narration → sinh giọng ke (và nhe).
 - [ ] G. Âm thanh êm + chế độ bé (user duyệt 24/12): docs/PLAN-DAI-DUONG-AM-THANH-BE.md. N1 đã có 5 bản, CHỜ USER CHỌN (docs/state-dai-duong/NHAC.md); phần còn lại SAU B2.
 - [x] (chờ user duyệt; Opus đã sửa 2 dữ kiện sai: đốm ngực cánh cụt, mắt mực) D. Nháp lời kể mới Đại Dương: docs/state-dai-duong/LOI-KE-MOI.md (chỉ nháp, chờ user duyệt).
 - [x] (user đã chốt giọng; đang sinh hàng loạt + làm UI Titanic) C. Giọng kể G0: `scripts/shared/gen-giong-ke.py`, clip thử ở scratchpad phiên 221197755476 `giong/`. Mốc: docs/state-dai-duong/GIONG.md.
