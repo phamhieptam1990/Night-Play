@@ -3,6 +3,7 @@
 Cập nhật: 25/12 06:50. Opus sửa tệp này mỗi khi một việc đổi trạng thái; giữ dưới 60 dòng, xoá dòng cũ.
 
 ## Luật ngắn
+- USER 25/12 06:48: KHÔNG chạy thêm agent; 8h dừng hết, chưa xong thì ghi mốc. Phiên sau chờ user bảo mới chạy tiếp.
 - User: "làm cho done hết việc tồn đọng, sáng mai thấy kết quả"; tự quyết thiết kế. Trả lời tiếng Việt.
 - Opus chỉ điều phối + duyệt ảnh + chạy lại kiểm + commit trên máy. Code giao Sonnet. 5 agent hiện có chạy nốt; từ đó tối đa 3 agent (đỡ hết quota giữa chừng), mỗi agent một Chrome. Opus xem ≤ 2 ảnh ghép mỗi việc.
 - KHÔNG push/deploy/tải R2 khi user chưa nói. Không git stash/reset/checkout/restore/clean.
