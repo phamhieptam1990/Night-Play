@@ -11,4 +11,11 @@ Kiểm: `NODE_PATH=... node scripts/cozygame/check-moi.js [--quick] [--shots=<di
 - [x] 4. Hero + dải chọn, bento, dòng thời gian + lọc; CSS landing/lp/moi-{base,hero,bento,timeline}.css, moi.js
 - [x] 5. Chữ + SEO
 - [x] Kiểm 24/12: check-moi còn 3 lỗi dữ liệu có sẵn (17 mục > 16; rubik body 6 câu); contrast + tương phản điểm ảnh đạt; mobile-layout chỉ "trang-cuộn" (trang dài, chủ ý)
-- [ ] USER XEM bảng ảnh: scratchpad moi2/bang-desktop.jpg, bang-mobile.jpg; sau đó M3 (trang riêng)
+- [x] USER duyệt M1+M2 (commit 0eaeace8)
+- [x] Sửa sau duyệt: ảnh ghép Trung tâm Ngoại Ngữ (scripts/moi/art-ngoai-ngu.js), lớp tối chỉ dưới chữ, hero fs3/4 đủ chữ, hàng thời gian điện thoại gọn (nút 44px), ẩn nút góp ý < 1280, rubik body 4 câu, trần 16 -> 40 (chỉ là chặn phình dữ liệu của bố cục cũ)
+- [x] M3 trang riêng (scripts/moi/detail.js + moi-detail.css)
+- [x] M4 clip hero (scripts/moi/clips.js, cần FFMPEG; landing/moi/clip/), chuyển cảnh, "mới từ lần ghé trước" (landing/lp/moi-fx.js)
+- [x] M5: check-moi xanh; contrast 375/390 fs1+fs4 đạt; mobile-layout chỉ "trang-cuộn"; tải đầu điện thoại 513 KB; LCP = ảnh hero
+- [x] check-moi/clips tự xoá thư mục tạm của chính nó (cả khi SIGINT)
+- [ ] USER XEM: scratchpad moi2/cuoi-desktop.jpg, cuoi-mobile.jpg, cuoi-rieng.jpg. Chưa commit, chưa deploy
+- Chưa: trang riêng chưa có "3 ý chính kèm ảnh" (mới là thẻ chữ); chưa thử máy thật/Safari; fs4 375x553 nút hero/trang riêng nằm sau thanh đáy ở màn đầu (cuộn là thấy)

@@ -18,7 +18,7 @@ function listPage(L, l, today) {
 function detailPage(L, x, l, today) {
   const t = T[l];
   return doc(l, { title: x.name[l] + " | " + t.tail, desc: SEO.descOf(x, l), canon: pageUrl(x, l), vi: pageUrl(x, "vi"), en: pageUrl(x, "en"), og: x.og, ogType: "article", ld: SEO.detailLd(x, l),
-    other: T[t.other].base + x.id + "/", css: ["/lp/moi-detail.css"], body: DETAIL.body(L, x, l, today) });
+    other: T[t.other].base + x.id + "/", css: ["/lp/moi-bento.css", "/lp/moi-detail.css"], body: DETAIL.body(L, x, l, today) });
 }
 function build(dist) {
   const L = load();

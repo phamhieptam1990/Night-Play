@@ -37,7 +37,9 @@ function load() {
       if (x.cta.href !== "/" + portal + "/#" + x.gameId) throw new Error(w + "cta.href phải là /" + portal + "/#" + x.gameId);
     }
     for (const f of [x.image, x.og]) if (!exists(f)) throw new Error(w + "thiếu file " + f + " (chạy scripts/cozygame/shots-moi.js)");
-    if (x.wide) for (const f of [x.wide, x.wide.replace(/\.webp$/, "-800.webp")]) if (!exists(f)) throw new Error(w + "thiếu file " + f + " (chạy shots-moi.js --wide)");
+    if (x.wide) for (const f of [x.wide, x.wide.replace(/\.webp$/, "-800.webp"), x.wide.replace(/\.webp$/,
+      "-320.webp")]) if (!exists(f)) throw new Error(w + "thiếu file " + f + " (chạy shots-moi.js --wide)");
+    if (x.clip && !exists(x.clip)) throw new Error(w + "thiếu file " + x.clip + " (chạy scripts/moi/clips.js)");
     x.page = x.type === "game" || x.type === "app" || x.page === true;
   }
   for (let i = 1; i < L.length; i++) if (L[i].date > L[i - 1].date) throw new Error("moi: launches.json phải sắp mới nhất trước (" + L[i].id + ")");
@@ -52,7 +54,9 @@ function wideImg(x, l, o) {
   const alt = esc(T[l].alt(x.name[l])), load = o.eager ? ' fetchpriority="high"' : ' loading="lazy"';
   if (!x.wide) return `<img class="${o.cls || ""} old" src="${x.image}" width="480" height="624" alt="${alt}"${load} decoding="async">`;
   const sm = x.wide.replace(/\.webp$/, "-800.webp");
-  const set = o.big ? ` srcset="${sm} 800w, ${x.wide} 1600w" sizes="${o.sizes}"` : "";
+  /* hàng dòng thời gian trên điện thoại chỉ rộng 72px: có bản 320 để không tải ảnh 800 */
+  const th = x.wide.replace(/\.webp$/, "-320.webp");
+  const set = o.big ? ` srcset="${sm} 800w, ${x.wide} 1600w" sizes="${o.sizes}"` : o.thumb ? ` srcset="${th} 320w, ${sm} 800w" sizes="(max-width: 599px) 72px, 148px"` : "";
   return `<img${o.cls ? ` class="${o.cls}"` : ""} src="${sm}"${set} width="800" height="450" alt="${alt}"${load} decoding="async">`;
 }
 module.exports = { root, ORIGIN, T, esc, fmtDate, fmtMonth, daysBetween, isFresh, catOf, load, pageUrl, urlOf, href, wideImg };

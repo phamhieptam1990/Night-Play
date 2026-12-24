@@ -17,15 +17,26 @@ const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" })
 const days = d => Math.round((Date.parse(today + "T00:00:00Z") - Date.parse(d + "T00:00:00Z")) / 864e5);
 const O = "https://nightplay.vn";
 const BCT = "https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaThongBao.png";
+/* dọn đúng những gì lần chạy này tạo ra (bản dist ~0,5 GB, Chrome, server), kể cả khi lỗi hoặc bị ngắt */
+const made = { dist: "", br: null, srv: null };
+process.on("exit", () => {
+  try { if (made.srv) made.srv.kill(); } catch (e) {}
+  try { if (made.br && made.br.connected) made.br.process().kill("SIGKILL"); } catch (e) {}
+  try { if (made.dist) fs.rmSync(made.dist, { recursive: true, force: true }); } catch (e) { console.log("không xoá được " + made.dist + ": " + e.message); }
+});
+for (const [sig, code] of [["SIGINT", 130], ["SIGTERM", 143], ["SIGHUP", 129]]) process.once(sig, async () => {
+  try { if (made.br) await made.br.close(); } finally { process.exit(code); }
+});
 
 (async () => {
-  const dist = fs.mkdtempSync(path.join(os.tmpdir(), "moi-dist-"));
+  const dist = made.dist = fs.mkdtempSync(path.join(os.tmpdir(), "moi-dist-"));
   const bd = spawnSync(process.execPath, [path.join(root, "scripts", "build.js")], { cwd: root, env: Object.assign({}, process.env, { DIST_DIR: dist, SITE_TARGET: "hub" }), encoding: "utf8" });
   note(bd.status === 0, "build", "scripts/build.js lỗi: " + ((bd.stderr || "") + (bd.stdout || "")).slice(0, 300));
   const R = f => path.join(dist, f), rd = f => fs.existsSync(R(f)) ? fs.readFileSync(R(f), "utf8") : "";
   const L = JSON.parse(fs.readFileSync(path.join(root, "landing", "moi", "launches.json"), "utf8"));
   const ids = new Map(); for (const m of fs.readFileSync(path.join(root, "shared", "multi-games.js"), "utf8").matchAll(/^\s*"([a-z0-9-]+)":\s*\{\s*portal:\s*"(cozyplay|popplay)"/gm)) ids.set(m[1], m[2]);
-  note(L.length >= 5 && L.length <= 16, "dữ liệu", "cần 5-16 mục, có " + L.length);
+  /* trần chỉ để chặn dữ liệu phình vô tội vạ: 12 -> 16 là theo bố cục danh sách cũ; dòng thời gian chia theo tháng chứa được nhiều hơn */
+  note(L.length >= 5 && L.length <= 40, "dữ liệu", "cần 5-40 mục, có " + L.length);
   note(!fs.existsSync(R("moi/launches.json")), "dist", "launches.json không được công khai");
 
   /* 1) dữ liệu + ảnh */
@@ -37,7 +48,8 @@ const BCT = "https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaTh
     for (const l of ["vi", "en"]) { const n = x.body[l].split(/(?<=[.!?])\s+/).length; note(n >= 2 && n <= 4, t, "body." + l + " phải 2-4 câu, có " + n); note(!/\[CẦN/.test(JSON.stringify(x)), t, "còn placeholder"); }
     try { const b = fs.readFileSync(R(x.image)); note(b.length <= 45 * 1024 && b.slice(0, 4).toString() === "RIFF" && b.slice(8, 12).toString() === "WEBP", t, "ảnh phải WebP <=45KB (" + b.length + ")"); } catch (e) { note(false, t, "thiếu ảnh " + x.image); }
     try { const b = fs.readFileSync(R(x.og)); note(b.readUInt32BE(16) === 1200 && b.readUInt32BE(20) === 630 && b.length <= 120 * 1024, t, "og phải PNG 1200x630 <=120KB (" + b.length + ")"); } catch (e) { note(false, t, "thiếu og " + x.og); }
-    if (x.wide) for (const [f, w, h] of [[x.wide, 1600, 900], [x.wide.replace(/\.webp$/, "-800.webp"), 800, 450]]) { try { const b = fs.readFileSync(R(f)); const k = b.slice(12, 16).toString(); const dim = k === "VP8 " ? [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff] : k === "VP8X" ? [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1] : [0, 0]; note(dim[0] === w && dim[1] === h && b.length <= (w > 800 ? 170 : 55) * 1024, t, "ảnh ngang " + f + " phải " + w + "x" + h + " (" + dim.join("x") + ", " + b.length + ")"); } catch (e) { note(false, t, "thiếu ảnh ngang " + f); } }
+    if (x.wide) for (const [f, w, h] of [[x.wide, 1600, 900], [x.wide.replace(/\.webp$/, "-800.webp"), 800, 450], [x.wide.replace(/\.webp$/, "-320.webp"), 320, 180]]) { try { const b = fs.readFileSync(R(f)); const k = b.slice(12, 16).toString(); const dim = k === "VP8 " ? [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff] : k === "VP8X" ? [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1] : [0, 0]; note(dim[0] === w && dim[1] === h && b.length <= (w > 800 ? 170 : 55) * 1024, t, "ảnh ngang " + f + " phải " + w + "x" + h + " (" + dim.join("x") + ", " + b.length + ")"); } catch (e) { note(false, t, "thiếu ảnh ngang " + f); } }
+    if (x.clip) note(fs.existsSync(R(x.clip)) && fs.statSync(R(x.clip)).size <= 1.5 * 1024 * 1024, t, "clip phải có thật và <=1,5MB: " + x.clip);
     const page = x.type === "game" || x.type === "app" || x.page === true;
     for (const l of ["vi", "en"]) note(fs.existsSync(R((l === "en" ? "en/" : "") + "moi/" + x.id + "/index.html")) === page, t, "trang riêng " + l + (page ? " thiếu" : " không được có"));
   }
@@ -76,7 +88,9 @@ const BCT = "https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaTh
     note(imgs[0] && !/loading="lazy"/.test(imgs[0]) && imgs.slice(1).every(s => /loading="lazy"/.test(s)), tg, "ảnh đầu không lazy, các ảnh sau phải lazy");
     const play = [...h.matchAll(/class="btn [^"]*" href="(\/(?:popplay|cozyplay)\/#[a-z0-9-]+)"/g)].map(m => m[1]); note(play.length > 0 || (kind === "detail" && x.type === "app"), tg, "không có nút chơi game nào");
     for (const p of play) { const [, portal, gid] = p.match(/^\/(\w+)\/#(.+)$/); note(ids.get(gid) === portal, tg, "link chơi không hợp lệ: " + p); }
-    const items = kind === "list" ? L : [x].concat(L.filter(y => y.id !== x.id).slice(0, 3));
+    const cat = y => y.type === "app" ? y.cat || "explore" : y.type;
+    const rel = kind === "list" ? [] : L.filter(y => y.id !== x.id).sort((a, b) => (cat(b) === cat(x)) - (cat(a) === cat(x))).slice(0, 3);   // như scripts/moi/detail.js
+    const items = kind === "list" ? L : [x].concat(rel);
     for (const y of items) { note(h.includes('href="' + y.cta.href + '"'), tg, "thiếu nút Chơi ngay " + y.cta.href); const blk = (h.match(new RegExp('<article [^>]*\\bid="' + y.id + '" data-item>[\\s\\S]*?</article>')) || [""])[0]; note(h.split(' id="' + y.id + '"').length === 2, tg, y.id + ": phải có đúng một phần tử mang id"); if (blk) { note(/class="chip np"/.test(blk) === (y.type === "skin" && !!y.nightPass), tg, y.id + ": nhãn Night Pass chỉ được ở mục giao diện"); note(/class="chip new"/.test(blk) === (days(y.date) <= 14 && days(y.date) >= 0), tg, y.id + ": huy hiệu Mới sai (" + days(y.date) + " ngày)"); note(blk.includes('datetime="' + y.date + '"'), tg, y.id + ": thiếu ngày"); } else note(false, tg, "thiếu khối " + y.id); }
     if (kind === "detail") { note(h.includes('href="/' + (l === "en" ? "en/" : "") + 'moi/"'), tg, "thiếu liên kết Xem tất cả"); note(/<time datetime="/.test(h), tg, "thiếu ngày"); }
     else { note(/class="mb-grid"/.test(h) && /<section class="mt" data-f="all"/.test(h), tg, "thiếu lưới mục mới hoặc dòng thời gian"); note((h.match(/<li class="mt-row/g) || []).length === L.length, tg, "dòng thời gian phải đủ " + L.length + " mục"); note((h.match(/role="tab"/g) || []).length >= 3, tg, "dải chọn hero cần 3-4 mục"); }
@@ -96,10 +110,11 @@ const BCT = "https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaTh
 
   /* 3) trình duyệt */
   const PORT = await new Promise(r => { const t = require("net").createServer().listen(0, () => { const p = t.address().port; t.close(() => r(p)); }); }), B = "http://127.0.0.1:" + PORT;
-  const srv = spawn("python3", ["-m", "http.server", String(PORT), "--bind", "127.0.0.1"], { cwd: dist, stdio: "ignore" }); await wait(1200);
+  const srv = made.srv = spawn("python3", ["-m", "http.server", String(PORT), "--bind", "127.0.0.1"], { cwd: dist, stdio: "ignore" }); await wait(1200);
   const PIXEL = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhWpylwAAAABJRU5ErkJggg==", "base64");
   const stubBct = async pg => { await pg.setRequestInterception(true); pg.on("request", r => r.url() === BCT ? r.respond({ status: 200, contentType: "image/png", body: PIXEL }) : r.continue()); };
-  const br = await puppeteer.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: "new", args: ["--mute-audio"] });
+  const br = made.br = await puppeteer.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: "new", args: ["--mute-audio"],
+    handleSIGINT: false, handleSIGTERM: false, handleSIGHUP: false });
   const lum = c => { const [r, g, b] = c.map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; };
   const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
   const rgb = s => { const m = /rgba?\(([^)]+)\)/.exec(s || ""); if (!m) return null; const p = m[1].split(",").map(parseFloat); return p.length > 3 && p[3] < .9 ? null : p.slice(0, 3); };

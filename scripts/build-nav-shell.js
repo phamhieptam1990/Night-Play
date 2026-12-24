@@ -11,7 +11,8 @@ async function load() { // chép module trình duyệt sang .mjs tạm để nod
   if (shellMod) return shellMod; dataJs();
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "npnav-"));
   for (const f of ["np-nav-shell", "np-nav-i18n", "np-nav-mega", "np-nav-icons", "nav-data"]) fs.writeFileSync(path.join(tmp, f + ".mjs"), fs.readFileSync(path.join(SN, f + ".js"), "utf8").replace(/from '(\.\/[\w-]+)\.js'/g, "from '$1.mjs'").replace(/import DATA from '\.\/nav-data\.js'/, "import DATA from './nav-data.mjs'"));
-  shellMod = { navHtml: (await import(path.join(tmp, "np-nav-shell.mjs"))).navHtml, tx: (await import(path.join(tmp, "np-nav-i18n.mjs"))).tx }; return shellMod;
+  shellMod = { navHtml: (await import(path.join(tmp, "np-nav-shell.mjs"))).navHtml, tx: (await import(path.join(tmp, "np-nav-i18n.mjs"))).tx };
+  fs.rmSync(tmp, { recursive: true, force: true }); return shellMod;   // module đã nạp xong, bỏ bản chép tạm
 }
 const PRE = ["np-nav-i18n", "nav-data", "np-nav-mega", "np-nav-icons", "np-nav-shell", "np-nav-explore"];
 const shellHead = (active) => `<!--np-nav-head:start-->\n<script type="module" src="/shared-nav/np-nav.js" data-active="${active || ""}"></script>\n${PRE.map((f) => `<link rel="modulepreload" href="/shared-nav/${f}.js">`).join("\n")}\n<!--np-nav-head:end-->`;

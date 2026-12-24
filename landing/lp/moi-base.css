@@ -6,8 +6,24 @@ html.np-pad body.mo-page { padding-bottom: 0; }
 .mo-meta .chip.new { background: #ffc65c; border-color: #ffc65c; color: #241700; }
 .mo-meta time { font-variant-numeric: tabular-nums; }
 .btn.big { min-height: 52px; }
-/* điện thoại: nút Góp ý nổi đè lên nội dung; chân trang đã có liên kết "Góp ý" */
-@media (max-width: 599px) { .mo-page #np-fb-btn { display: none; } }
+/* dưới 1280px lề không đủ chỗ cho nút Góp ý nổi (đè mép thẻ); chân trang đã có liên kết "Góp ý" */
+@media (max-width: 1279px) { .mo-page #np-fb-btn { display: none; } }
 /* ngày nằm trên ảnh: nền tối riêng để luôn đọc được dù ảnh sáng phía sau */
 .mh .mo-meta time, .mc .mo-meta time { padding: 1px 8px; border-radius: 11px; background: rgba(6, 8, 18, .82); }
 .mo-page .np-topbar .np-brand { min-width: 44px; }
+/* chấm "mới từ lần bạn ghé trước" */
+.mo-dot { width: 10px; height: 10px; border-radius: 5px; background: #38e1ff; box-shadow: 0 0 0 3px rgba(56, 225, 255, .3); }
+/* clip hero: nằm trên ảnh tĩnh, chỉ hiện khi đã chạy được; nút dừng 44px ở góc */
+.mo-clip { opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+.mo-clip.go { opacity: 1; }
+.mo-pause { position: absolute; z-index: 4; top: calc(var(--np-stack, 0px) + 88px); right: max(18px, calc(50% - 572px)); width: 44px; height: 44px; border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, .4);
+  background: rgba(6, 8, 18, .7); cursor: pointer; }
+.mo-pause::before { content: ""; position: absolute; left: 16px; top: 15px; width: 3px; height: 12px; border: solid #fff; border-width: 0 3px; padding-right: 2px; }
+.mo-pause.off::before { left: 18px; top: 14px; width: 0; height: 0; padding: 0; border: solid transparent; border-width: 7px 0 7px 11px; border-left-color: #fff; }
+@media (max-width: 599px) { .mo-pause { top: 8px; right: 8px; } .mh-bg.mo-clip { position: absolute; top: 0; z-index: -2; } }
+/* chuyển trang: ảnh được bấm nở thành hero trang riêng */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .md-bg { view-transition-name: mo-hero; }
+}

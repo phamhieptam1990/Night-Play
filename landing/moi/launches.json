@@ -13,8 +13,8 @@
       "en": "Turn a 3D Rubik's-style cube by hand, learn in 8 lessons from zero and tap Solve for me when stuck."
     },
     "body": {
-      "vi": "Chạm vào khối để xoay một lớp, kéo ra ngoài để xoay cả khối, chụm hai ngón để thu phóng. Khoá học 8 bài đi từ làm quen ký hiệu tới giải xong khối bằng phương pháp từng lớp, có tô sáng đúng lớp cần xoay. Khối thật bí? Nhập màu từng mặt để nhận lời giải ngắn từng bước, rồi bấm giờ với Ao5, Ao12 và kỷ lục cá nhân. Có chế độ mù màu, giao diện sáng tối, dùng được khi mất mạng. Miễn phí, không cần cài đặt.",
-      "en": "Touch the cube to turn a layer, drag outside it to turn the whole cube, pinch to zoom. An 8-lesson course goes from reading the notation to solving the cube layer by layer, highlighting the layer to turn. Stuck on a real cube? Enter the colours of each face to get a short step-by-step solution, then time yourself with Ao5, Ao12 and a personal best. Includes colour-blind mode, light and dark themes and offline use. Free, nothing to install."
+      "vi": "Chạm vào khối để xoay một lớp, kéo ra ngoài để xoay cả khối, chụm hai ngón để thu phóng. Khoá học 8 bài đi từ làm quen ký hiệu tới giải xong khối bằng phương pháp từng lớp, có tô sáng đúng lớp cần xoay. Khối thật bí thì nhập màu từng mặt để nhận lời giải ngắn từng bước, rồi bấm giờ với Ao5, Ao12 và kỷ lục cá nhân. Có chế độ mù màu, giao diện sáng tối, dùng được khi mất mạng, miễn phí và không cần cài đặt.",
+      "en": "Touch the cube to turn a layer, drag outside it to turn the whole cube, pinch to zoom. An 8-lesson course goes from reading the notation to solving the cube layer by layer, highlighting the layer to turn. Stuck on a real cube? Enter the colours of each face to get a short step-by-step solution, then time yourself with Ao5, Ao12 and a personal best, with colour-blind mode, light and dark themes and offline use, free with nothing to install."
     },
     "facts": {
       "vi": [
@@ -32,6 +32,7 @@
     },
     "image": "/moi/img/rubik-3d.webp",
     "wide": "/moi/img/wide/rubik-3d.webp",
+    "clip": "/moi/clip/rubik-3d.mp4",
     "og": "/moi/img/og-rubik-3d.png",
     "cta": {
       "href": "/rubik/",
@@ -80,6 +81,7 @@
     },
     "image": "/moi/img/kham-pha-titanic.webp",
     "wide": "/moi/img/wide/kham-pha-titanic.webp",
+    "clip": "/moi/clip/kham-pha-titanic.mp4",
     "og": "/moi/img/og-kham-pha-titanic.png",
     "cta": {
       "href": "/titanic/",
@@ -127,6 +129,7 @@
     },
     "image": "/moi/img/kham-pha-vu-tru.webp",
     "wide": "/moi/img/wide/kham-pha-vu-tru.webp",
+    "clip": "/moi/clip/kham-pha-vu-tru.mp4",
     "og": "/moi/img/og-kham-pha-vu-tru.png",
     "cta": {
       "href": "/vu-tru/",
