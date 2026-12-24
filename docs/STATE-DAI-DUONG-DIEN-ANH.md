@@ -5,6 +5,7 @@ Cập nhật 2026-12-24. Nhánh `daiduong`. Đã commit mốc trên máy, chưa 
 
 ## ĐIỂM TIẾP TỤC (24/12, phiên mới; user: "làm theo plan đừng hỏi lại")
 **User 24/12 (mới nhất):** Opus là NGƯỜI DUYỆT CUỐI, làm hết việc tồn theo plan, không chờ user xem từng bước (trang Mới M3–M5, Tin học V2+, chạm con vật C3+ làm tiếp luôn sau khi Opus duyệt).
+- [ ] DỌN Ổ ĐĨA (user duyệt 24/12): khi 5 agent đang chạy (N+M giọng, Tin học, Bầu Trời, Lòng Đất, trang Mới) xong HẾT thì xoá một lượt trong thư mục tạm của máy (getconf DARWIN_USER_TEMP_DIR): puppeteer_dev_chrome_profile*, moi-dist-*, *-fb-frames; bỏ qua thư mục đang có tiến trình dùng (lsof). KHÔNG xoá thứ khác. Xong nhắc user khởi động lại máy để trả swap ~22 GB, TRƯỚC khi giao đợt agent mới.
 - [x] Titanic + vá Tin học 10 đã deploy v1074 (main 1be4bf69).
 - [x] Nhạc nền đã chốt: Overheat mặc định, Carefree cho bé, 5 bài chọn trong Cài đặt. Việc G giao SAU agent I.
 - [x] Trang Mới M1+M2 đã deploy v1075 (main e95e3657); M3–M5 ĐANG LÀM ở game-moi.
