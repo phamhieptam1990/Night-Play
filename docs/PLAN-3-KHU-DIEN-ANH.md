@@ -1,0 +1,28 @@
+# PLAN: Rừng Xanh, Bầu Trời, Lòng Đất điện ảnh
+User 24/12: "3 khu làm theo style mới lấy ý tưởng từ Đại Dương"; mỗi khu là một bộ phim KHÁC nhau. Opus duyệt cuối (user giao). Nhánh `daiduong`, chưa deploy.
+Chuẩn nền (đọc trước): docs/PLAN-DAI-DUONG-DIEN-ANH.md §3 luật hình, §4 ngân sách, §6 phim từng loài. Không chép giao diện nước sang.
+
+## Dùng chung (landing/kham-pha/engine/film/)
+Trình tự phim loài, máy quay (rig/shots/stage), tiêu đề, phụ đề theo mốc câu, thẻ ⓘ, nút tắt giọng, trước/sau, chụp ảnh, chạm phản ứng, theme Sáng/Tối/Kính mờ, chọn giọng (landing/giong-ke/), 3 thanh âm lượng, chế độ bé.
+Tách từ dai-duong/js/cine: phần riêng của biển (dd-alias, dd-light, dd-title, looks, react/targets) thành tham số truyền vào. Đại Dương chuyển sang dùng bản chung, mọi check cũ phải vẫn đạt. Mỗi khu chỉ viết `film-config` + `look/` + `env/`.
+
+## Chất phim riêng
+| | Rừng Xanh | Bầu Trời | Lòng Đất |
+|---|---|---|---|
+| Ý phim | "Nấp sau tán lá": người quan sát kiên nhẫn | "Bay cùng đàn": máy quay là một con chim | "Ngọn đèn trong bóng tối": thám hiểm rồi du hành thời gian |
+| Máy quay | nấp sau lá mờ ở tiền cảnh, vén lá thì thấy con vật; leo dọc thân cây khi đổi tầng | bay song song, vượt lên, xuyên mây, nghiêng khi lượn | luồn trong đường hang, cận macro; đèn đội đầu lia tới đâu thấy tới đó |
+| Ánh sáng | sương sớm vàng lục, tia nắng xuyên tán, bóng lá lay trên lưng con vật; đêm: trăng, đom đóm | bình minh ngược sáng viền cánh, biển mây; càng cao càng xanh thẫm, cong chân trời | gần như đen, ấm quanh đèn; hang nhũ đá ướt lấp lánh; nước ngầm xanh ngọc |
+| Môi trường | thảm lá mục, rễ bạnh, dây leo, dương xỉ, lớp cây lùi vào sương; tầng vượt nhìn ra biển tán | mây khối có chiều sâu, núi, đồng ruộng, bờ biển nhìn từ trên; không để trống | mặt cắt đất CÓ KHỐI (hang rỗng thật, rễ, đá), bỏ nền vẽ phẳng; hang đá vôi; hồ ngầm |
+| Khoảnh khắc riêng | con vật chỉ lộ mắt trong bóng tối rồi bước ra nắng | tung cánh ngược nắng, cả đàn đổi hướng | tầng hoá thạch: bộ xương trong đá, đèn quét qua thì con vật sống dậy trong thế giới thời đó (ghi rõ "dựng lại") |
+| Tiêu đề | chữ hiện qua bóng lá lay | chữ rộng, mây trôi ngang che rồi mở | chữ như khắc vào đá, sáng khi đèn quét qua |
+| Màu chính | lục ẩm + vàng nắng | xanh trời + cam bình minh | đen nâu + hổ phách; ngọc ở nước ngầm |
+
+Cỡ con vật đúng tỉ lệ; loài nhỏ thì đưa máy lại gần. Dữ kiện chỉ lấy từ species.json. Mô hình xấu (gấu ngựa, voọc hiện như đất nặn) thì tìm mô hình thật CC0/CC BY trước, thiếu mới dựng; không có thì phim ảnh thật (cine-photo).
+
+## Việc
+- [ ] Q0. Tách bộ phim dùng chung + Đại Dương dùng lại (SAU khi agent chạm con vật xong).
+- [ ] R1. Rừng Xanh look + env 5 tầng, ngày/đêm. [ ] R2. phim 45 loài. [ ] R3. chạm phản ứng, âm thanh, bé.
+- [ ] T1. Bầu Trời look + env 5 tầng (giữ "Bay như chim", bay trong cảnh mới). [ ] T2. phim 39 loài. [ ] T3. như R3.
+- [ ] D1. Lòng Đất look + env 4 tầng. [ ] D2. phim 40 loài, cảnh sống dậy. [ ] D3. như R3.
+- Mỗi pha: mốc docs/state-3-khu/<RX|BT|LD>.md, Opus xem ảnh mọi tầng × điện thoại/máy tính + bảng loài, rồi commit trên máy. Cổng MOBILE-AGENT-GATE mục D.
+- Khu nào chỉ đụng thư mục khu đó; sửa engine chung thì báo Opus. Tối đa 3 agent cùng lúc.

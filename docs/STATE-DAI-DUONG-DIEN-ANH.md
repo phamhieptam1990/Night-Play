@@ -4,6 +4,10 @@ Cập nhật 2026-12-24. Nhánh `daiduong`. Đã commit mốc trên máy, chưa 
 **Cấm:** commit/push/deploy khi user chưa duyệt; `git stash/reset/checkout/restore/clean`; đổi nhánh khi còn thay đổi.
 
 ## ĐIỂM TIẾP TỤC (24/12, phiên mới; user: "làm theo plan đừng hỏi lại")
+**User 24/12 (mới nhất):** Opus là NGƯỜI DUYỆT CUỐI, làm hết việc tồn theo plan, không chờ user xem từng bước (trang Mới M3–M5, Tin học V2+, chạm con vật C3+ làm tiếp luôn sau khi Opus duyệt).
+- [x] Titanic + vá Tin học 10 đã deploy v1074 (main 1be4bf69).
+- [x] Nhạc nền đã chốt: Overheat mặc định, Carefree cho bé, 5 bài chọn trong Cài đặt. Việc G giao SAU agent I.
+- [ ] 3 khu điện ảnh: docs/PLAN-3-KHU-DIEN-ANH.md (Q0 sau agent I; R1/T1/D1 look+env giao ngay khi có chỗ trống agent).
 Mốc sạch: commit `b51684e9` trên máy ở `daiduong` (KHÔNG push). 3 agent Sonnet đang chạy:
 - [ ] H. Trang Mới v2 M1+M2 (user duyệt): worktree /Users/lap60775/a4b/game-moi, mốc docs/STATE-TRANG-MOI.md ở đó; xong M2 cho USER XEM rồi mới M3–M5.
 - [ ] A3. Tin học V1: T1 BỊ USER BÁC (khung viền, như bài thi), lưu ở nhánh luu-tinhoc-t1; bản vá T0 sạch ở 335ab477. Hướng mới docs/PLAN-TINHOC-V3-CHOI-DE-HIEU.md, đang dựng b05 "Căn nhà mất điện"; worktree game-tinhoc, mốc docs/STATE-TINHOC-V3.md ở đó.
