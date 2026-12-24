@@ -1,6 +1,6 @@
 # START LẠI (đọc MỖI tệp này, rồi chỉ đọc khối "LÀM TIẾP TỪ ĐÂY" của việc đang dở)
 
-Cập nhật: 25/12 06:06. Opus sửa tệp này mỗi khi một việc đổi trạng thái; giữ dưới 60 dòng, xoá dòng cũ.
+Cập nhật: 25/12 06:16. Opus sửa tệp này mỗi khi một việc đổi trạng thái; giữ dưới 60 dòng, xoá dòng cũ.
 
 ## Luật ngắn
 - User: "làm cho done hết việc tồn đọng, sáng mai thấy kết quả"; tự quyết thiết kế. Trả lời tiếng Việt.
@@ -16,20 +16,19 @@ Cập nhật: 25/12 06:06. Opus sửa tệp này mỗi khi một việc đổi t
 | Việc | Thư mục (dưới /Users/lap60775/a4b) | Mốc | Agent |
 |---|---|---|---|
 | A4 + B2 xong, đang sửa 7 điểm (diều hâu, kền kền, bướm đốm xanh, giun, khỉ đột...) rồi commit 4 khu | game | docs/STATE-TIM-3D.md | a1dd5ef17e030ca5a |
-| Tin học đợt 0 (gom core) | game-tinhoc | docs/STATE-TINHOC-DOT0.md | af30367f75bcdd45d |
 
 ## Đang chờ Opus
 - (trống)
 
 ## Kế tiếp, theo thứ tự
 4. B3 tìm 3D nhóm còn lại: docs/PLAN-LOAI-CHUA-CO-3D.md.
-5. Tin học đợt 1, chỉ sau khi đợt 0 commit: docs/PLAN-TINHOC-V3-34-BAI.md (game-tinhoc), 3 người theo bảng mục đợt.
+5. Tin học đợt 1 (đợt 0 đã commit 8fd15f54, agent đọc docs/TINHOC-CORE-KIT.md): docs/PLAN-TINHOC-V3-34-BAI.md (game-tinhoc), 3 người theo bảng mục đợt.
 6. Vũ Trụ: không WebGL thì kẹt màn tải 8% (game-hemattroi, vt-renderer/vt-loading).
 
 ## Chờ user
 - Deploy Vũ Trụ (Hệ Mặt Trời điện ảnh + sự kiện): ĐÃ duyệt, nhánh vu-tru-dien-anh, main là tổ tiên nên gộp thẳng. Bump sw v1076. User nói "deploy vũ trụ". Việc nhỏ còn lại: không WebGL thì trang kẹt ở tải 8% (nghi có từ bản gốc).
 - (nhánh cũ, đã nằm trong nhánh trên) siêu trăng (nếu user cần gấp trước 08:00): ĐÃ duyệt, 231 phép kiểm đạt, commit trên nhánh vu-tru-su-kien (worktree game-sukien, tách từ main e95e3657, main chưa đổi). Thẻ tự tắt 08:00 sáng 25/12. User nói "deploy vũ trụ" thì gộp vào main, bump sw v1076, push, deploy.
-- Nghe giọng chữ cái: luu-phien-24-12/giong-chu-cai/nghe-thu.html. User dán lựa chọn (vd "o=2; pờ=3") thì:
+- Giọng chữ cái: user cho đẩy R2, ĐÃ TẢI 52 mp3 + index.json 25/12 06:15 (bản cũ lưu ở giong-chu-cai/r2-truoc-25-12). CÒN: deploy learn/voice*.js (a4b81522 + commit sửa _v chữ b) lên main, chờ user. Nghe và chọn lại nếu cần: luu-phien-24-12/giong-chu-cai/nghe-thu.html. User dán lựa chọn (vd "o=2; pờ=3") thì:
   cd luu-phien-24-12/cong-cu/asr && ./venv/bin/python ap_dung.py "<lựa chọn>" && ./venv/bin/python trang.py && ./venv/bin/python ../../giong-chu-cai/tao-tai-len.py
   rồi (khi user cho phép) deploy learn/voice*.js + chạy tai-len.sh. Mã đã commit ở daiduong; đưa sang main bằng cherry-pick riêng commit đó.
 - Deploy: Tin học 4 bài (tinhoc-va), trang Mới (trang-moi), phụ đề Titanic + Vũ Trụ (phu-de-tran-man), 4 khu động vật (daiduong; trước đó đẩy giọng ke/ Rừng Xanh lên R2).
