@@ -7,7 +7,10 @@ import { range, wingM, modelId, FLOCKS } from '../bt-data.js';
 const CLIP = { 'chim-ruoi': /Hover_Idle/, 'doi-qua': /Wing_Flap/, 'buom-vua': /Flight_Loop/, 'ong-mat': /hover/ };
 const FLAP = { 'boi-ca': [6, 0.5], 'cat-lon': [3.2, 0.2], 'chuon-chuon': [11, 0.16], 'ca-chuon': [8, 0.04],
   // mô hình tĩnh chim lớn: lượn, cánh chỉ khẽ nhịp
-  'dai-bang-bien-bung-trang': [3, 0.06], 'sau-dau-do': [3, 0.07], 'soc-bay-lon': [5, 0.02] };
+  'dai-bang-bien-bung-trang': [3, 0.06], 'sau-dau-do': [3, 0.07], 'soc-bay-lon': [5, 0.02],
+  // bản quét bướm ép phẳng và diều, kền kền, sếu: bướm vỗ mạnh, chim lớn lượn
+  'buom-phuong-polytes': [5, 0.5], 'buom-phuong-agamemnon': [6, 0.5], 'ken-ken-griffon': [1.2, 0.03], 'ken-ken-himalaya': [1.2, 0.03], 'ken-ken-ruppell': [1.2, 0.03],
+  'seu-co-dau': [3, 0.09] };
 const SEQ = {
   insect: ['explore', 'top', 'head', 'wide'],
   'vo-canh': ['explore', 'track', 'head', 'pass', 'wide'],
@@ -18,9 +21,10 @@ const SEQ = {
 };
 // độ cao quay (m); không ghi = giữa dải sống. Chim lớn quay đủ cao để máy không chạm đất khi nhìn từ dưới lên.
 const HEIGHT = { 'buom-vua': 4, 'chuon-chuon-ngo': 6, 'ong-mat-chau-a': 3, 'chim-ruoi-hong-do': 4, 'boi-ca-thuong': 3, 'ca-chuon': 40, 'sau-dau-do': 400, 'chim-se': 30, 'nhan-bien-bac-cuc': 60,
-  'doi-ngua-lyle': 70, 'doi-qua-leschenault': 60, 'cat-lon': 500, 'dai-bang-dau-trang': 700, 'ngong-dau-soc': 5200, 'choc-nui-alpine': 4600 };
+  'doi-ngua-lyle': 70, 'doi-qua-leschenault': 60, 'cat-lon': 500, 'dai-bang-dau-trang': 700, 'ngong-dau-soc': 5200, 'choc-nui-alpine': 4600,
+  'buom-phuong-polytes': 4, 'buom-phuong-agamemnon': 5 };
 // con vật bé: kéo mặt đất lên gần để cỏ hoa vào khung
-const GROUND = { 'buom-vua': 1, 'chuon-chuon-ngo': 1.2, 'ong-mat-chau-a': 1.4, 'chim-ruoi-hong-do': 1.1, 'boi-ca-thuong': 1.3 };
+const GROUND = { 'buom-vua': 1, 'chuon-chuon-ngo': 1.2, 'ong-mat-chau-a': 1.4, 'chim-ruoi-hong-do': 1.1, 'boi-ca-thuong': 1.3, 'buom-phuong-polytes': 1, 'buom-phuong-agamemnon': 1.1 };
 const SEA = new Set(['ca-chuon', 'nhan-bien-bac-cuc', 'boi-ca-thuong', 'dai-bang-bien-bung-trang']);   // cả vùng dưới là mặt nước
 // cỡ hiển thị riêng (nhuộm, bớt bóng)
 const TUNE = { 'chim-se': { rough: 0.9 }, 'choc-nui-alpine': { rough: 0.7 } };

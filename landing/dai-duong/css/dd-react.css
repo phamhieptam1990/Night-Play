@@ -27,8 +27,9 @@
 /* nút cho bàn phím: trong suốt, không bắt chạm cho tới khi được focus */
 .kp-ui2 .dd-hi { position: absolute; left: 50%; top: 120px; transform: translateX(-50%); z-index: 6; pointer-events: none; }
 .kp-ui2 .dd-hi button { position: absolute; left: 0; top: 0; transform: translateX(-50%); width: max-content; min-height: 44px; opacity: 0; pointer-events: none; }
-.kp-ui2 .dd-cine .dd-cine-hello { position: absolute; left: 50%; top: 120px; transform: translateX(-50%); width: max-content; min-height: 44px; z-index: 3; opacity: 0; pointer-events: none; }
+.kp-ui2 .dd-cine .dd-cine-hello { position: absolute; left: 50%; top: -200px; transform: translateX(-50%); width: max-content; min-height: 44px; z-index: 3; opacity: 0; pointer-events: none; }
 .kp-ui2 .dd-hi button:focus-visible, .kp-ui2 .dd-cine .dd-cine-hello:focus-visible { opacity: 1; pointer-events: auto; }
+.kp-ui2 .dd-cine .dd-cine-hello:focus-visible { top: 120px; }   /* lúc ẩn nằm ngoài khung để không đè vùng ghi công */
 @media (orientation: landscape) and (max-height: 500px) {
   /* ngang thấp: thẻ đứng góc phải dưới, cạnh thanh đáy, không đè nhãn vùng và con vật ở giữa */
   .kp-ui2 .dd-rc, .kp-ui2 .dd-rc.dd-top { left: auto; right: max(64px, calc(env(safe-area-inset-right) + 56px)); top: auto; bottom: 10px; transform: none;

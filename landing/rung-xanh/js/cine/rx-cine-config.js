@@ -14,8 +14,7 @@ const TUNE = {
   'gau-nau': { tint: [2.1, 1.5, 0.95] },   // ảnh da quá tối, gấu nâu nhìn thành gấu đen
   'tu-can-toco': { hab: 'fly' }, 'vet-do-ara': { hab: 'fly' },   // không có dáng đậu cụp cánh đặt đúng cành: cho bay
   // voọc đứng dọc cành (hơi chếch về máy) để đuôi vắt sang một bên rồi rủ xuống, không xuyên cành
-  'voc-mong-trang': { spot: { yaw: 0.75 } }, 'voc-cha-va-chan-nau': { spot: { yaw: 0.75 } }, 'voc-cha-va-chan-xam': { spot: { yaw: 0.75 } },
-  'soc-bay-lon': { rot: [0, Math.PI, 0] }   // mô hình quay đầu ngược (mắt, cú máy cận đầu nhầm về đuôi)
+  'voc-mong-trang': { spot: { yaw: 0.75 } }, 'voc-cha-va-chan-nau': { spot: { yaw: 0.75 } }, 'voc-cha-va-chan-xam': { spot: { yaw: 0.75 } }
 };
 
 const SEQ = {

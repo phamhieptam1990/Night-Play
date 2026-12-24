@@ -7,7 +7,7 @@ User: "các loài không có 3d thì có mục xem thêm nếu user muốn để
   "Xem thêm N loài (ảnh thật)" / "See N more species (photos)", mở ra lưới ảnh có tên; chạm vào thì mở phim ảnh + lời kể + thẻ.
 - Tìm kiếm, link #loài, sổ tay vẫn mở được; thẻ ghi rõ "Ảnh thật, chưa có mô hình 3D".
 - Tự tính theo dữ liệu: loài nào có mô hình là tự chuyển về luồng chính, không sửa tay.
-- [x] A1 Rừng Xanh (agent R2 dựng component chung)  - [x] A2 Bầu Trời  - [x] A3 Lòng Đất  - [ ] A4 Đại Dương
+- [x] A1 Rừng Xanh (agent R2 dựng component chung)  - [x] A2 Bầu Trời  - [x] A3 Lòng Đất  - [x] A4 Đại Dương
 
 ## B. Tìm lại kỹ hơn
 Mỗi loài tìm bằng tên khoa học, tên Anh, tên cũ, tên chi/họ; ở Sketchfab, Smithsonian 3D, MorphoSource, NIH 3D, Wikimedia Commons,
@@ -15,7 +15,7 @@ Objaverse, Poly Haven, itch.io/OpenGameArt, GitHub. Chỉ CC0, CC BY, CC BY-SA; 
 Ghi bảng: đã tìm ở đâu, ứng viên, giấy phép, vì sao nhận/loại (để không tìm lại).
 Thứ tự: (1) loài Việt Nam: sao la, 3 voọc, vượn đen, 2 cu li, khỉ đuôi dài, chào mào, gà lôi trắng, khướu mào trắng, cò trắng, sếu đầu đỏ,
 cò thìa, đại bàng biển, tê tê Java, dúi mốc, 4 dơi; (2) loài nổi tiếng: khỉ đột, báo gấm, tuần lộc, hải âu lớn, olm, chuột chũi; (3) còn lại.
-- [x] B1 nhóm 1 (STATE-TIM-3D.md)  - [ ] B2 nhóm 2  - [ ] B3 nhóm 3
+- [x] B1 nhóm 1 (STATE-TIM-3D.md)  - [x] B2 nhóm 2  - [ ] B3 nhóm 3
 
 ## C. Không tìm được thì dựng
 - Họ hàng rất gần, cùng dáng: lấy mô hình thật có giấy phép cho sửa, chỉnh tỉ lệ + vẽ lại màu lông theo ảnh thật; thẻ ghi "Dựng từ mô hình <loài>, họ gần".

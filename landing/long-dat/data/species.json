@@ -40,6 +40,10 @@
    "vnRedList": null,
    "has3d": true,
    "model": "giun-dat-lumbricus.glb",
+   "modelNote": {
+     "vi": "Mô hình tự dựng theo ảnh thật.",
+     "en": "Modelled by us after real photographs."
+   },
    "sound": null,
    "facts": {
     "vi": [
@@ -100,8 +104,12 @@
    "relative": null,
    "iucn": "NE",
    "vnRedList": null,
-   "has3d": false,
-   "model": null,
+   "has3d": true,
+   "model": "giun-que.glb",
+   "modelNote": {
+     "vi": "Mô hình tự dựng theo ảnh thật.",
+     "en": "Modelled by us after real photographs."
+   },
    "sound": null,
    "facts": {
     "vi": [
@@ -276,8 +284,12 @@
    "relative": null,
    "iucn": "NE",
    "vnRedList": null,
-   "has3d": false,
-   "model": null,
+   "has3d": true,
+   "model": "kien-lua-nhiet-doi.glb",
+   "modelNote": {
+     "vi": "Mô hình kiến lửa đỏ (Solenopsis invicta), cùng chi.",
+     "en": "A red imported fire ant model (Solenopsis invicta), same genus."
+   },
    "sound": null,
    "facts": {
     "vi": [
@@ -808,8 +820,8 @@
    },
    "iucn": "EN",
    "vnRedList": null,
-   "has3d": false,
-   "model": null,
+   "has3d": true,
+   "model": "tho-chau-au.glb",
    "sound": null,
    "facts": {
     "vi": [
@@ -1138,8 +1150,8 @@
    },
    "iucn": "NE",
    "vnRedList": null,
-   "has3d": false,
-   "model": null,
+   "has3d": true,
+   "model": "de-dui.glb",
    "sound": null,
    "facts": {
     "vi": [

@@ -50,6 +50,7 @@
   "soundStop": "Stop",
   "credits": "Credits",
   "model3d": "3D model",
+  "photoOnly": "A real photograph; there is no 3D model yet.",
   "audio": "Audio",
   "ambient": "Coral reef ambience",
   "ambientNote": "Snapping shrimp and reef fish in the sunlit zone.",

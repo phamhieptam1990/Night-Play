@@ -1,12 +1,11 @@
 // Mô hình Sketchfab chọn cho Khám Phá Lòng Đất (giấy phép đọc lại bằng API khi tải; chỉ CC0/CC BY/CC BY-SA).
 // id = species id, len = chiều dài thật (m, từ species.size.len_m), fwd = hướng mũi, uid = bản dùng, alt = dự phòng, near = loài gần (ghi note), note = ghi chú riêng.
+// giun-dat-lumbricus, tho-chau-au và các loài đợt B2: dựng bằng scripts/rungxanh/derive/picks-b2.js
 module.exports = [
-  { id: 'giun-dat-lumbricus', sci: 'Lumbricus terrestris', len: 0.2, fwd: '+z', uid: '81eddf9161ac42979c19247c75fe6a83', alt: 'c7bc8062678741539908de4a29facaa5' },
   { id: 'kien-cat-la', tris: 16000, sci: 'Atta cephalotes', len: 0.012, fwd: '+z', uid: 'a80a79d093ab4a0aa9a9530848b5b915', near: { vi: 'kiến Atta vollenweideri (chúa)', en: 'Atta vollenweideri queen' } },
   { id: 'cho-dong-co', sci: 'Cynomys ludovicianus', len: 0.35, fwd: '+z', uid: 'c90abcee4a96448b86015a6a6808075e', note: { vi: 'Hộp sọ thật (bản quét), không phải con vật nguyên vẹn.', en: 'Real skull (scan), not the whole animal.' } },
   { id: 'lung-chau-au', tris: 16000, sci: 'Meles meles', len: 0.8, fwd: '+z', uid: 'dbd716aed8e24091a32c171fd7a17cf7', alt: '6fe4deb37a7f433f9f58ca17027fe67b', cutBase: [0.2, 0.27] },
   { id: 'lung-lon', tris: 16000, sci: 'Arctonyx collaris', len: 0.7, fwd: '+z', uid: 'dbd716aed8e24091a32c171fd7a17cf7', cutBase: [0.2, 0.27], near: { vi: 'lửng châu Âu (Meles meles)', en: 'European badger (Meles meles)' } },
-  { id: 'tho-chau-au', sci: 'Oryctolagus cuniculus', len: 0.45, fwd: '+z', uid: 'c5fdc23b56334f21a7f6edea4ebbfe69' },
   { id: 'te-te-java', sci: 'Manis javanica', len: 0.6, fwd: '+z', uid: '93180e3e6e704212b670ae5b691321e7', near: { vi: 'tê tê', en: 'pangolin' } },
   { id: 'chuot-dong', tris: 16000, sci: 'Rattus argentiventer', len: 0.2, fwd: '+z', uid: '3db3acb4140d4de8bd62a171212bad9c', near: { vi: 'chuột đen (Rattus rattus)', en: 'black rat (Rattus rattus)' } },
   { id: 've-sau-17', sci: 'Magicicada septendecim', len: 0.03, fwd: '+z', uid: '262ce3759dcb40d284ae2c6e9d63c77c', alt: '24635f4d839c4c4ea87263b18d939c7f' },

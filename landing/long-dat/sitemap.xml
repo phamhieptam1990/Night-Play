@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://nightplay.vn/en/long-dat/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/long-dat/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/long-dat/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/long-dat/"/>
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://nightplay.vn/long-dat/hang-nong/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/long-dat/hang-nong/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/long-dat/hang-nong/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/long-dat/hang-nong/"/>
@@ -106,23 +106,39 @@
   </url>
   <url>
     <loc>https://nightplay.vn/long-dat/giun-dat-lumbricus/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/long-dat/giun-dat-lumbricus/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/long-dat/giun-dat-lumbricus/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/long-dat/giun-dat-lumbricus/"/>
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://nightplay.vn/long-dat/giun-que/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/long-dat/giun-que/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/long-dat/giun-que/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/long-dat/giun-que/"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://nightplay.vn/long-dat/kien-cat-la/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/long-dat/kien-cat-la/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/long-dat/kien-cat-la/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/long-dat/kien-cat-la/"/>
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://nightplay.vn/long-dat/kien-lua-nhiet-doi/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/long-dat/kien-lua-nhiet-doi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/long-dat/kien-lua-nhiet-doi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/long-dat/kien-lua-nhiet-doi/"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://nightplay.vn/long-dat/lung-chau-au/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/long-dat/lung-chau-au/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/long-dat/lung-chau-au/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/long-dat/lung-chau-au/"/>
@@ -130,15 +146,23 @@
   </url>
   <url>
     <loc>https://nightplay.vn/long-dat/lung-lon/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/long-dat/lung-lon/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/long-dat/lung-lon/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/long-dat/lung-lon/"/>
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://nightplay.vn/long-dat/tho-chau-au/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/long-dat/tho-chau-au/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/long-dat/tho-chau-au/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/long-dat/tho-chau-au/"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://nightplay.vn/long-dat/te-te-java/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/long-dat/te-te-java/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/long-dat/te-te-java/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/long-dat/te-te-java/"/>
@@ -146,7 +170,7 @@
   </url>
   <url>
     <loc>https://nightplay.vn/long-dat/chuot-dong/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/long-dat/chuot-dong/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/long-dat/chuot-dong/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/long-dat/chuot-dong/"/>
@@ -154,10 +178,18 @@
   </url>
   <url>
     <loc>https://nightplay.vn/long-dat/ve-sau-17/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/long-dat/ve-sau-17/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/long-dat/ve-sau-17/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/long-dat/ve-sau-17/"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nightplay.vn/long-dat/de-dui/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/long-dat/de-dui/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/long-dat/de-dui/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/long-dat/de-dui/"/>
     <priority>0.6</priority>
   </url>
   <url>
@@ -290,7 +322,7 @@
   </url>
   <url>
     <loc>https://nightplay.vn/en/long-dat/hang-nong/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/long-dat/hang-nong/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/long-dat/hang-nong/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/long-dat/hang-nong/"/>
@@ -378,23 +410,39 @@
   </url>
   <url>
     <loc>https://nightplay.vn/en/long-dat/giun-dat-lumbricus/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/long-dat/giun-dat-lumbricus/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/long-dat/giun-dat-lumbricus/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/long-dat/giun-dat-lumbricus/"/>
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://nightplay.vn/en/long-dat/giun-que/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/long-dat/giun-que/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/long-dat/giun-que/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/long-dat/giun-que/"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://nightplay.vn/en/long-dat/kien-cat-la/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/long-dat/kien-cat-la/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/long-dat/kien-cat-la/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/long-dat/kien-cat-la/"/>
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://nightplay.vn/en/long-dat/kien-lua-nhiet-doi/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/long-dat/kien-lua-nhiet-doi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/long-dat/kien-lua-nhiet-doi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/long-dat/kien-lua-nhiet-doi/"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://nightplay.vn/en/long-dat/lung-chau-au/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/long-dat/lung-chau-au/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/long-dat/lung-chau-au/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/long-dat/lung-chau-au/"/>
@@ -402,15 +450,23 @@
   </url>
   <url>
     <loc>https://nightplay.vn/en/long-dat/lung-lon/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/long-dat/lung-lon/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/long-dat/lung-lon/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/long-dat/lung-lon/"/>
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://nightplay.vn/en/long-dat/tho-chau-au/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/long-dat/tho-chau-au/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/long-dat/tho-chau-au/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/long-dat/tho-chau-au/"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://nightplay.vn/en/long-dat/te-te-java/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/long-dat/te-te-java/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/long-dat/te-te-java/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/long-dat/te-te-java/"/>
@@ -418,7 +474,7 @@
   </url>
   <url>
     <loc>https://nightplay.vn/en/long-dat/chuot-dong/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/long-dat/chuot-dong/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/long-dat/chuot-dong/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/long-dat/chuot-dong/"/>
@@ -426,10 +482,18 @@
   </url>
   <url>
     <loc>https://nightplay.vn/en/long-dat/ve-sau-17/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/long-dat/ve-sau-17/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/long-dat/ve-sau-17/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/long-dat/ve-sau-17/"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nightplay.vn/en/long-dat/de-dui/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/long-dat/de-dui/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/long-dat/de-dui/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/long-dat/de-dui/"/>
     <priority>0.6</priority>
   </url>
   <url>

@@ -1,11 +1,10 @@
 // Bảng diễn viên: loài nào được vào cảnh, mô hình thay thế, tư thế hoá thạch trong đá.
 // LIVE: dùng mô hình sống khác mô hình thẻ (doi-qua-hang chỉ có bản quét hộp sọ → dơi ăn quả loài gần).
 export const LIVE = { 'doi-qua-hang': 'song-bat1' };
-// có mô hình nhưng không thả vào cảnh chung: ve-sau-17 (mô hình con trưởng thành, loài này ở đất là ấu trùng) → dùng ảnh thật
-// giun-dat-lumbricus: bản quét là que thẳng, nhìn gần giống cành khô → dùng ảnh thật
+// có mô hình nhưng không dùng: ve-sau-17 (mô hình con trưởng thành nhìn lỗi trong phim, loài này ở đất là ấu trùng) → dùng ảnh thật
 // ca-hang-nam: mô hình đang có là cá da trơn (Satan eurystomus), khác bộ với cá hang Typhlichthys → sai loài, dùng ảnh thật
 // vuon-khong-lo: mô hình bóng như nhựa, đứng như người → dùng ảnh thật răng/hàm hoá thạch hoặc hình phục dựng có ghi công
-export const PHOTO_ONLY = new Set(['ve-sau-17', 'giun-dat-lumbricus', 'ca-hang-nam', 'vuon-khong-lo',
+export const PHOTO_ONLY = new Set(['ve-sau-17', 'ca-hang-nam', 'vuon-khong-lo',
   'lung-lon']);   // lửng lợn: mô hình loài gần trông y hệt lửng châu Âu, dùng ảnh thật đúng loài
 // thứ tự ưu tiên chủ thể khi nhiều loài cùng tầm
 export const ORDER = {

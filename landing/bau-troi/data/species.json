@@ -119,8 +119,8 @@
       },
       "iucn": "NE",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "buom-phuong-polytes.glb",
       "sound": null,
       "facts": {
         "vi": [
@@ -177,8 +177,12 @@
       },
       "iucn": "NE",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "buom-phuong-agamemnon.glb",
+      "modelNote": {
+        "vi": "Cánh cắt từ ảnh thật của Atanu Bose (CC BY-SA 4.0), thân và chân từ bản quét bướm cùng chi (Graphium doson).",
+        "en": "Wings cut from a photograph by Atanu Bose (CC BY-SA 4.0); body and legs from a scan of a related butterfly (Graphium doson)."
+      },
       "sound": null,
       "facts": {
         "vi": [
@@ -1773,8 +1777,12 @@
       },
       "iucn": "LC",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "ken-ken-griffon.glb",
+      "modelNote": {
+        "vi": "Dựng từ mô hình thần ưng Andes (khác họ), vẽ lại màu lông và chỉnh dáng lượn.",
+        "en": "Built from an Andean condor model (a different family), repainted and re-posed."
+      },
       "sound": null,
       "facts": {
         "vi": [
@@ -2301,8 +2309,12 @@
       },
       "iucn": "LC",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "seu-co-dau.glb",
+      "modelNote": {
+        "vi": "Dựng từ mô hình sếu trắng Bắc Mỹ, họ gần, vẽ lại màu lông.",
+        "en": "Built from a whooping crane model, a close relative, repainted."
+      },
       "sound": null,
       "facts": {
         "vi": [
@@ -2344,10 +2356,6 @@
             "url": "https://www.himalayanclub.org/hj/55/1/cranes-that-cross-the-himalaya/"
           }
         ]
-      },
-      "modelNote": {
-        "vi": "Mô hình minh hoạ (loài gần): ngỗng Canada, dùng chung cho đàn chữ V; không phải sếu cô dâu.",
-        "en": "Illustrative model (related bird): a Canada goose, shared by V-formation flocks; not the demoiselle crane."
       }
     },
     {
@@ -2384,8 +2392,12 @@
       },
       "iucn": "NT",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "ken-ken-himalaya.glb",
+      "modelNote": {
+        "vi": "Dựng từ mô hình thần ưng Andes (khác họ), vẽ lại màu lông và chỉnh dáng lượn.",
+        "en": "Built from an Andean condor model (a different family), repainted and re-posed."
+      },
       "sound": null,
       "facts": {
         "vi": [
@@ -2500,8 +2512,12 @@
       },
       "iucn": "CR",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "ken-ken-ruppell.glb",
+      "modelNote": {
+        "vi": "Dựng từ mô hình thần ưng Andes (khác họ), vẽ lại màu lông và chỉnh dáng lượn.",
+        "en": "Built from an Andean condor model (a different family), repainted and re-posed."
+      },
       "sound": null,
       "facts": {
         "vi": [
@@ -2585,8 +2601,16 @@
       },
       "iucn": "LC",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "thien-nga-hu.glb",
+      "modelNote": {
+        "vi": "Dựng từ bản quét thiên nga nhỏ (Cygnus columbianus), họ gần, vẽ lại mỏ.",
+        "en": "Built from a scan of a Bewick’s swan, a close relative, with the bill repainted."
+      },
+      "stand": {
+        "yaw": 2.6,
+        "water": 0.22
+      },
       "sound": null,
       "facts": {
         "vi": [
@@ -2624,10 +2648,6 @@
           }
         ],
         "m": 8230
-      },
-      "modelNote": {
-        "vi": "Mô hình minh hoạ (loài gần): ngỗng Canada, dùng chung cho đàn chữ V; không phải thiên nga hú.",
-        "en": "Illustrative model (related bird): a Canada goose, shared by V-formation flocks; not the whooper swan."
       }
     },
     {

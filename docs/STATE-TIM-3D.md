@@ -1,6 +1,33 @@
 # Tìm / dựng mô hình 3D cho loài chưa có (việc B1, nhóm loài Việt Nam)
 
-## LÀM TIẾP TỪ ĐÂY (cập nhật 24/12, chưa commit/deploy)
+## B2, LÀM TIẾP TỪ ĐÂY (cập nhật 25/12, chưa commit/deploy)
+- [x] A4 XONG: "Xem thêm" 4 loài Đại Dương (kp-more + ảnh tràn màn bt-cine-photo-fit + js/cine/cine-photo-ui.js, css/dd-more.css).
+  GIỮ dd-narration.js (không đổi sang kp-cine-narr: cùng giao diện, đổi sẽ ảnh hưởng 36 phim cũ). check-data, check-cine-flow mobile,
+  kiểm Xem thêm 4 cỡ x fs1/fs4 x sáng/tối đều FAIL=0.
+- [x] soc-bay-lon Rừng Xanh: đầu thật là +z (models.json ghi -z nên trong cảnh chung lướt lùi); sửa forward "+z" (models.json, picks.js), bỏ rot π ở rx-cine-config. check-cine 2 cỡ FAIL=0.
+- Tìm B2: scratchpad b2/{q (kết quả API + bảng ảnh .jpg), dl (tệp đã tải), th2.js (ghép bảng bằng sharp)}.
+
+- [x] B2 XONG (25/12): 14 mô hình, dựng bằng `node scripts/rungxanh/build-derived.js` + derive/picks-b2.js (live = ghi thẳng vào khu).
+  Có 3D mới: khỉ đột tây (RX); kền kền Griffon/Himalaya/Rüppell (từ condor Andes), sếu cô dâu (từ sếu trắng), thiên nga hú (từ thiên nga nhỏ,
+  đứng nước nông), bướm phượng Mormon (đúng loài, CC0), bướm đốm xanh (từ G. doson) (BT);
+  dế dũi (đúng loài), kiến lửa (kiến lửa đỏ), giun quế (từ giun đất), giun đất (thay bản quét que thẳng), thỏ châu Âu (LĐ).
+  Ve sầu: GIỮ ảnh (đã thử bật mô hình con trưởng thành trong phim: cánh nhìn như que dài, lại lệch lời kể ấu trùng).
+  Nắn dáng: sếu duỗi chân ra sau (birds2.js, warp).
+- Không có 3D (chỉ tìm trên Sketchfab, tên khoa học/Anh/chi, vài từ Nhật/Trung/Nga; giữ ảnh thật):
+  báo gấm (chỉ thú bông, sọ) · tuần lộc (hoạt hình, đồ trang trí, hươu đỏ xám sai gạc) · hải âu lớn (quét 2 con rách, mô hình máy bay, sọ)
+  kền kền râu (d040487a như đồ gỗ) · én nhà (489904e2 đúng loài nhưng đậu trên cành) · các loài yến (chỉ xác tiêu bản) · rắn bay (không có)
+  olm (chỉ CT xương/nội tạng) · chuột chũi (532242ba khác chi, xấu; còn lại đồ chơi) · chó đồng cỏ (6b18de09 gãy chân; còn lại sọ) · mối (kiểu đồ chơi).
+  Loại do giấy phép/nguồn: kền kền California 7a00ac55 (đăng lại bài người khác), khỉ đột 926e2a5d (quét đồ chơi bán sẵn).
+- Sau build-seo chỉ giữ trang đổi nội dung thật (trang chỉ đổi ngày đã trả về bản cũ: scratchpad b2/undate.py).
+
+### Sửa sau khi duyệt B2 (25/12)
+- [x] Bỏ diều hâu đen (khối nâu méo) → ảnh thật. Còn 13 mô hình mới.
+- [x] Kền kền: trải cánh phẳng hơi chữ V (birds2.js soar); ghi "dựng từ thần ưng Andes (khác họ)".
+- [x] Bướm đốm xanh: cánh cắt từ ảnh Atanu Bose CC BY-SA 4.0 (derive/butterfly.js), thân/chân từ bản quét.
+- [x] Giun đất + giun quế: tự dựng (derive/worm.js, CC0 Night Play). Khỉ đột: tô lưng bạc (derive/saddle.js).
+- [x] aliasOf ca-heo-trang hết ra cá hề; nút chào ẩn của phim Đại Dương nằm ngoài khung.
+
+## Việc B1 (cũ) (cập nhật 24/12, chưa commit/deploy)
 - Tìm xong cả nhóm 1 (bảng dưới). 4 linh trưởng (khi-duoi-dai, voc-mong-trang, voc-cha-va-chan-nau, voc-cha-va-chan-xam)
   đã dựng và nối vào Rừng Xanh.
 - BT + LĐ XONG: luu-phien-24-12/mo-hinh-moi/{bau-troi,long-dat}/ (.glb + models.json): co-trang, sau-dau-do, dai-bang-bien-bung-trang,

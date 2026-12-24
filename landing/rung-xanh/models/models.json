@@ -401,6 +401,32 @@
   "attribution": "\"Bird flying pose 3d model free\" by iRahulRajput (https://sketchfab.com/3d-models/bird-flying-pose-3d-model-free-8db9c6d9a1d646188ccb006b284f0fa6) is licensed under CC BY 4.0"
  },
  {
+  "speciesId": "khi-dot-tay",
+  "file": "khi-dot-tay.glb",
+  "tris": 20000,
+  "sizeKB": 375,
+  "animations": [],
+  "size": [
+   341.791,
+   619.097,
+   395.601
+  ],
+  "scale": 0.00275,
+  "forward": "+z",
+  "scaleMeters": 1.7,
+  "spanMeters": 1.7,
+  "built": true,
+  "note": "Mảng lông bạc ở lưng và hông được tô thêm theo ảnh thật.",
+  "noteEn": "The silver saddle on the back and hips was painted on after real photos.",
+  "author": "Filip",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/free-gorilla-ad28003205884841a028e80edb4089ef",
+  "url": "https://sketchfab.com/3d-models/free-gorilla-ad28003205884841a028e80edb4089ef",
+  "title": "Free Gorilla",
+  "modified": true,
+  "attribution": "\"Free Gorilla\" by Filip (https://sketchfab.com/3d-models/free-gorilla-ad28003205884841a028e80edb4089ef) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
   "speciesId": "khi-duoi-dai",
   "file": "khi-duoi-dai.glb",
   "tris": 19500,
@@ -530,7 +556,7 @@
    1
   ],
   "scale": 0.5,
-  "forward": "-z",
+  "forward": "+z",
   "scaleMeters": 0.5,
   "author": "iRahulRajput",
   "license": "CC BY 4.0",

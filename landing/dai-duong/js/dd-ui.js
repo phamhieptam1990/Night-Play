@@ -8,7 +8,10 @@ import { cells, group, linkRow, switchRow } from '../../kham-pha/engine/js/kp-ce
 import { initCard, depthText } from '../../kham-pha/engine/fauna/kp-card.js';
 import { makeJournal } from '../../kham-pha/engine/fauna/kp-journal.js';
 import { initDepthBar } from './dd-depth.js';
+import { createMore } from '../../kham-pha/engine/fauna/kp-more.js';
 import { createCine } from './cine/cine.js';
+import { has3d } from './cine/cine-config.js';
+import { PHOTOS } from './cine/cine-photos.js';
 import { initReact } from './react/dd-react.js';
 import { openCredits } from './dd-credits.js';
 import { initIdle } from './dd-idle.js';
@@ -55,7 +58,9 @@ export function initUI(world, species, scene, { extras, ambient, narr, sound, as
       narr.has(key) ? h('p', { class: 'dd-zone-text' }, narr.text(key)) : null, narr.has(key) ? narr.button(key) : null) }); };
   zoneSpan.setAttribute('role', 'button'); zoneSpan.tabIndex = 0; zoneSpan.classList.add('dd-zone-btn');
   zoneSpan.addEventListener('click', zoneSheet); mascot.addEventListener('click', zoneSheet); zoneSpan.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zoneSheet(); } });
-  cine = createCine({ root, scene, species, narr, extras, card, ambient });
+  // loài chưa có mô hình 3D: ra khỏi danh sách chính và trước/sau của phim, nằm ở "Xem thêm" (lưới ảnh thật); có mô hình là tự về
+  const more = createMore({ species, has3d, photo: (sp) => PHOTOS[sp.id]?.[0] || null });
+  cine = createCine({ root, scene, species, narr, extras, card, ambient, more });
   const show = (sp) => cine.open(sp);
   // chạm con vật: phản ứng trước, "Xem phim" sau (js/react)
   const react = initReact({ scene, species, narr, extras, cine, journal, root, show, real: sound.real });
@@ -63,8 +68,9 @@ export function initUI(world, species, scene, { extras, ambient, narr, sound, as
   const speciesList = (opener) => openSheet({
     opener, large: () => true, title: () => t('species.title'),
     build: () => h('div', null, h('p', { class: 'kp-sheet-hint' }, t('species.hint')),
-      species.length ? group(null, cells(species.map((sp) => h('button', { class: 'kp-cell', type: 'button', onclick: () => { closeSheet(); show(sp); } },
-        h('span', { class: 'kp-cell-l' }, tr(sp.name), h('small', null, sp.sci + ' · ' + depthText(sp))), icon('chev'))))) : h('p', { class: 'kp-empty' }, t('species.empty')))
+      species.length ? group(null, cells(more.main.map((sp) => h('button', { class: 'kp-cell', type: 'button', onclick: () => { closeSheet(); show(sp); } },
+        h('span', { class: 'kp-cell-l' }, tr(sp.name), h('small', null, sp.sci + ' · ' + depthText(sp))), icon('chev'))))) : h('p', { class: 'kp-empty' }, t('species.empty')),
+      more.row(() => more.open({ opener, back: { label: t('nav.back'), fn: () => speciesList(opener) }, onPick: show })))
   });
   const settings = (b) => openSettings(b, () => extraRows(b));
   const extraRows = (b) => h('div', null,
@@ -95,6 +101,6 @@ export function initUI(world, species, scene, { extras, ambient, narr, sound, as
   let seen = null;
   try { seen = sessionStorage.getItem('dd-title-intro'); sessionStorage.setItem('dd-title-intro', '1'); } catch (e) { /* riêng tư */ }
   if (!seen && !location.hash) asked.then(() => setTimeout(() => { if (!cine.active) title.show({ title: t('dd.title.ocean'), line: `0 – ${meters(MAX_DEPTH)} m`, hold: 4600 }); }, 500));
-  window.__kp = { journal, card, bar, scene, species, cine };
+  window.__kp = { journal, card, bar, scene, species, cine, more };
   return { card, journal, bar, say, cine };
 }

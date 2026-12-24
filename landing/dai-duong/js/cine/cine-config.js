@@ -1,5 +1,6 @@
 // Cấu hình phim từng loài: dáng cơ thể → chuỗi cú máy + kiểu uốn thân; ghi đè riêng từng loài (mô hình, dáng đặt, đàn, thợ lặn, độ sâu quay).
 import { depthRange } from '../../../kham-pha/engine/fauna/kp-species.js';
+import { aliasOf } from '../dd-alias.js';
 
 // seq: cú đầu LUÔN là 'explore' (lượn 360°). wave: fish = quẫy ngang, whale = quẫy dọc, flap = vỗ cánh, soft = phập phồng, none.
 export const BODIES = {
@@ -59,3 +60,5 @@ export function planOf(sp) {
   // biome (species.json): 'polar' | 'temperate' | 'open'; không ghi = rạn/biển ấm
   return { ...c, biome: sp.biome || null, body, depth: Math.max(d.min, Math.min(d.max, depth)), wave: c.wave || BODIES[body].wave, seq, floor: !!c.floor, scaleRef: !!c.diver };
 }
+// có mô hình 3D (riêng cho phim hoặc theo bảng bí danh) không; loài không có nằm ở "Xem thêm" và phim dùng ảnh thật
+export const has3d = (sp) => !!(SPECIES[sp.id]?.model || aliasOf(sp).model);

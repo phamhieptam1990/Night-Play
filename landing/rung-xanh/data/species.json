@@ -2135,7 +2135,8 @@
    "vnRedList": null,
    "move": "walk4",
    "bioluminescent": false,
-   "has3d": false,
+   "has3d": true,
+   "model": "khi-dot-tay.glb",
    "sound": null,
    "facts": {
     "vi": [

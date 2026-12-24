@@ -10,6 +10,7 @@ import { planOf } from './cine-config.js';
 import { PHOTOS } from './cine-photos.js';
 import { undulate } from './cine-wave.js';
 import { createSeaWorld } from './cine-sea.js';
+import { initPhotoStage } from './cine-photo-ui.js';
 import { MUTE_KEY } from './cine-story.js';
 
 // bụi hải quỳ làm tổ cho cá hề: radius/top = vùng máy quay phải tránh; seat/lift = đàn cá nép giữa đầu các xúc tu
@@ -48,4 +49,9 @@ const SEA = {
   }
 };
 
-export const createCine = (ctx) => createFilm(ctx, { ...SEA, world: createSeaWorld(ctx) });
+// more (fauna/kp-more.js): trước/sau đi trong đúng nhóm (3D / chỉ có ảnh)
+export const createCine = ({ more, ...ctx }) => {
+  const cine = createFilm(ctx, { ...SEA, listOf: (sp) => more.groupOf(sp), world: createSeaWorld(ctx) });
+  initPhotoStage(ctx.root);
+  return cine;
+};

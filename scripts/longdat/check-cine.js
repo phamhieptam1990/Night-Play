@@ -7,11 +7,14 @@ const root = path.join(__dirname, '../../landing/long-dat');
 const rd = (f) => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
 const args = process.argv.slice(2), opt = (k, d) => args.find((a) => a.startsWith(`--${k}=`))?.split('=')[1] ?? d;
 const [pi, pn] = opt('part', '1/1').split('/').map(Number), [W, H] = opt('size', '375x553').split('x').map(Number), mobile = W < 700 || H < 500;
-const all = rd('data/species.json').species, photos = rd('data/photos.json'), ids = all.filter((_, i) => i % pn === pi - 1);
+const all = rd('data/species.json').species, photos = rd('data/photos.json'), only = opt('ids', '').split(',').filter(Boolean),
+  ids = all.filter((x, i) => (only.length ? only.includes(x.id) : i % pn === pi - 1));
 // bảng chủ thể mong đợi (chép tay, độc lập với mã trang): loài → mô hình 3D; không có trong bảng = phim ảnh thật
 const MODEL = { 'kien-cat-la': 'kien-cat-la', 'lung-chau-au': 'lung-chau-au', 'te-te-java': 'te-te-java', 'chuot-dong': 'chuot-dong',
   'doi-qua-hang': 'song-bat1', 'khung-long-bao-chua': 'khung-long-bao-chua', 'tam-giac-ba-sung': 'tam-giac-ba-sung', 'khung-long-lung-kiem': 'khung-long-lung-kiem',
-  archaeopteryx: 'archaeopteryx', 'voi-ma-mut': 'voi-ma-mut', 'ho-rang-kiem': 'ho-rang-kiem', 'ca-ham-sat': 'song-dunk', tiktaalik: 'tiktaalik', 'bo-ba-thuy': 'bo-ba-thuy' };
+  archaeopteryx: 'archaeopteryx', 'voi-ma-mut': 'voi-ma-mut', 'ho-rang-kiem': 'ho-rang-kiem', 'ca-ham-sat': 'song-dunk', tiktaalik: 'tiktaalik', 'bo-ba-thuy': 'bo-ba-thuy',
+  'de-dui': 'de-dui', 'kien-lua-nhiet-doi': 'kien-lua-nhiet-doi', 'giun-que': 'giun-que',
+  'giun-dat-lumbricus': 'giun-dat-lumbricus', 'tho-chau-au': 'tho-chau-au' };
 const RECON = { 'voi-ma-mut': 'Kỷ Băng hà', 'ho-rang-kiem': 'Kỷ Băng hà', 'khung-long-bao-chua': 'Rừng kỷ Phấn Trắng', 'tam-giac-ba-sung': 'Rừng kỷ Phấn Trắng',
   'bo-ba-thuy': 'Biển kỷ Devon', 'ca-ham-sat': 'Biển kỷ Devon' };
 const sleep = (t) => new Promise((r) => setTimeout(r, t));

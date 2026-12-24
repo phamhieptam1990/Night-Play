@@ -4,7 +4,7 @@ module.exports = [
   { id: 'ho-siberia', len: 2, fwd: '-x', uid: '67bbedd727a047869ef7c7b608445484', alt: '860f119b7a9f485096136789eedee908' },
   { id: 'ca-sau-xiem', len: 3, fwd: '+z', note: 'Xấp xỉ: cá sấu sông Nile (không phải cá sấu Xiêm).', uid: 'e1c06a4e9d7044a1a72f4e5933b1a5a2', alt: '10704d6d49c449d8b4ab69e924f1b9d3' },
   { id: 'bo-tot', len: 2.9, fwd: '+z', note: 'Tĩnh, không animation.', uid: '640e13903fff49bda7f3d178c8212c68' },
-  { id: 'soc-bay-lon', len: 0.5, fwd: '-z', note: 'Xấp xỉ: sóc bay nhỏ Bắc Mỹ (sóc bay lớn to hơn, sẫm hơn).', uid: 'ccdda36965f14eb7ad8ffbf4cb01d353' },
+  { id: 'soc-bay-lon', len: 0.5, fwd: '+z', note: 'Xấp xỉ: sóc bay nhỏ Bắc Mỹ (sóc bay lớn to hơn, sẫm hơn).', uid: 'ccdda36965f14eb7ad8ffbf4cb01d353' },
   { id: 'kien-vang', len: 0.008, fwd: '+z', note: 'Xấp xỉ: kiến đỏ (kiến vàng Oecophylla màu cam, thon hơn).', uid: 'dab7080251674ef98fc83b7604be2ffc' },
   { id: 'ech-phi-tieu-nhuom', len: 0.05, fwd: '+z', note: 'Tĩnh.', uid: '0413d92d70f24a68b3afe8643301c515' },
   { id: 'bao-dom', len: 1.5, fwd: '+z', uid: '194775ef066e41cf8f4e6f69608f3310', alt: '91c61c329d2a4668816f81f08dfcd492' },

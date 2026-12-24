@@ -38,6 +38,10 @@ const TUNE = {
   'bo-ba-thuy': { set: 'rock', tiny: true, seq: ['ldSqueeze', 'ldCrawl', 'head'], recon: true },
   'ca-ham-sat': { set: 'water', fly: true, recon: true, reconAt: BONE_PHOTO, bonePhoto: true, yaw: -0.4 },
   tiktaalik: { set: 'water', bonePhoto: true, badge: N('Hình dựng lại bằng 3D từ hoá thạch', '3D reconstruction from fossils') },
+  'de-dui': { set: 'burrow', tiny: true },
+  'kien-lua-nhiet-doi': { set: 'burrow', tiny: true, seq: ['ldSqueeze', 'ldCrawl', 'head', 'top'], note: N('Mô hình kiến lửa đỏ, cùng chi', 'A red imported fire ant, same genus') },
+  'giun-que': { set: 'burrow', tiny: true, note: N('Mô hình tự dựng theo ảnh thật', 'Modelled by us after real photographs') },
+  'giun-dat-lumbricus': { set: 'burrow', note: N('Mô hình tự dựng theo ảnh thật', 'Modelled by us after real photographs') },
   // loài chỉ có ảnh: chỉ chọn sân khấu (màu nền, tiếng giọt nước)
 };
 

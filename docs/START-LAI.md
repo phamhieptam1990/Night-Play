@@ -1,6 +1,6 @@
 # START LẠI (đọc MỖI tệp này, rồi chỉ đọc khối "LÀM TIẾP TỪ ĐÂY" của việc đang dở)
 
-Cập nhật: 25/12 06:30. Opus sửa tệp này mỗi khi một việc đổi trạng thái; giữ dưới 60 dòng, xoá dòng cũ.
+Cập nhật: 25/12 06:50. Opus sửa tệp này mỗi khi một việc đổi trạng thái; giữ dưới 60 dòng, xoá dòng cũ.
 
 ## Luật ngắn
 - User: "làm cho done hết việc tồn đọng, sáng mai thấy kết quả"; tự quyết thiết kế. Trả lời tiếng Việt.
@@ -15,7 +15,7 @@ Cập nhật: 25/12 06:30. Opus sửa tệp này mỗi khi một việc đổi t
 ## Đang chạy
 | Việc | Thư mục (dưới /Users/lap60775/a4b) | Mốc | Agent |
 |---|---|---|---|
-| A4 + B2 xong, đang sửa 7 điểm (diều hâu, kền kền, bướm đốm xanh, giun, khỉ đột...) rồi commit 4 khu | game | docs/STATE-TIM-3D.md | a1dd5ef17e030ca5a |
+| Titanic người 3D thật, pha 1 (4 người mẫu, dừng duyệt) | game-titanic-nguoi | docs/STATE-TITANIC-NGUOI.md | a54d6c0a6461a926f |
 | Tin học b19 (rồi b17, b21; dừng duyệt từng bài) | game-tinhoc | docs/STATE-TINHOC-DOT1-D.md | a3585c7f538df5a51 |
 | Tin học b04 (rồi b06, b01; dừng duyệt từng bài) | game-tinhoc | docs/STATE-TINHOC-DOT1-A.md | abcc48b4bd898d2d1 |
 | Vũ Trụ + Titanic: hover nút Home theme sáng, phụ đề trong suốt, kiểm bản gộp 4c8d3ec6 | game-hemattroi | docs/STATE-VUTRU-HE-MAT-TROI.md | aa339384e5ec7667c |
@@ -24,7 +24,7 @@ Cập nhật: 25/12 06:30. Opus sửa tệp này mỗi khi một việc đổi t
 - (trống)
 
 ## Kế tiếp, theo thứ tự
-1. Người 3D thật trên Titanic (user yêu cầu 25/12): docs/PLAN-TITANIC-NGUOI-3D.md; giao P1 ngay khi có agent xong.
+1. Người 3D thật trên Titanic (user yêu cầu 25/12): docs/PLAN-TITANIC-NGUOI-3D.md; P1 đang chạy.
    User 25/12: 4 khu + Tin học CHƯA deploy phiên này.
 4. B3 tìm 3D nhóm còn lại: docs/PLAN-LOAI-CHUA-CO-3D.md.
 5. Tin học đợt 1 (đợt 0 đã commit 8fd15f54, agent đọc docs/TINHOC-CORE-KIT.md): docs/PLAN-TINHOC-V3-34-BAI.md (game-tinhoc), 3 người theo bảng mục đợt.
@@ -43,4 +43,4 @@ Cập nhật: 25/12 06:30. Opus sửa tệp này mỗi khi một việc đổi t
 - Duyệt Rubik Học v2. Nghe âm thanh Tin học bằng tai.
 
 ## Xong đêm nay (đã commit trên máy)
-Sổ b03 + b20 (tinhoc-va) · S5 Titanic dcfca79b · Phim Lòng Đất 40 loài + Xem thêm (daiduong, 04:36) · Phim Bầu Trời 39 loài + Xem thêm (daiduong, 02:45) · Phim Rừng Xanh + Xem thêm f4ec9fb8 · B1: 4 loài khỉ/voọc có 3D, sửa toco/vẹt/đom đóm (id agent a20724e0edcfe3964, nối lại được cho B2/B3) · Tin học b03 7238b87a · sổ b05 7c18cf63 · sổ b20 + b09 (tinhoc-va, sau 7238b87a) · phụ đề Titanic 5f5bb19b
+A4 + B2 3D đợt 2 (daiduong) · Sổ b03 + b20 (tinhoc-va) · S5 Titanic dcfca79b · Phim Lòng Đất 40 loài + Xem thêm (daiduong, 04:36) · Phim Bầu Trời 39 loài + Xem thêm (daiduong, 02:45) · Phim Rừng Xanh + Xem thêm f4ec9fb8 · B1: 4 loài khỉ/voọc có 3D, sửa toco/vẹt/đom đóm (id agent a20724e0edcfe3964, nối lại được cho B2/B3) · Tin học b03 7238b87a · sổ b05 7c18cf63 · sổ b20 + b09 (tinhoc-va, sau 7238b87a) · phụ đề Titanic 5f5bb19b

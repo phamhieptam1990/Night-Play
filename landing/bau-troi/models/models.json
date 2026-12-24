@@ -22,6 +22,56 @@
   "note": "Đã nướng màu ảnh vào đỉnh rồi giảm lưới (scripts/bautroi/bake-color.js)."
  },
  {
+  "speciesId": "buom-phuong-agamemnon",
+  "file": "buom-phuong-agamemnon.glb",
+  "tris": 19999,
+  "sizeKB": 131,
+  "animations": [],
+  "size": [
+   0.082,
+   0.024,
+   0.049
+  ],
+  "scale": 0.97452,
+  "forward": "-z",
+  "scaleMeters": 0.08,
+  "spanMeters": 0.08,
+  "built": true,
+  "note": "Cánh cắt từ ảnh thật của Atanu Bose (CC BY-SA 4.0), thân và chân từ bản quét bướm cùng chi (Graphium doson).",
+  "noteEn": "Wings cut from a photograph by Atanu Bose (CC BY-SA 4.0); body and legs from a scan of a related butterfly (Graphium doson).",
+  "author": "ffish.asia / floraZia.com",
+  "license": "CC BY-SA 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/cc0-common-jay-graphium-doson-1703090aca97406386fbf1e246d2db22",
+  "url": "https://sketchfab.com/3d-models/cc0-common-jay-graphium-doson-1703090aca97406386fbf1e246d2db22",
+  "title": "CC0 ミカドアゲハ 🦋 Common Jay, Graphium doson",
+  "modified": true,
+  "attribution": "\"CC0 ミカドアゲハ 🦋 Common Jay, Graphium doson\" by ffish.asia / floraZia.com (https://sketchfab.com/3d-models/cc0-common-jay-graphium-doson-1703090aca97406386fbf1e246d2db22) is licensed under CC0; wing photo \"Open wing of Graphium agamemnon (Linnaeus,1758) – Tailed Jay\" by Atanu Bose Photography (https://commons.wikimedia.org/wiki/File:Open_wing_of_Graphium_agamemnon_(Linnaeus,1758)_%E2%80%93_Tailed_Jay.jpg) is licensed under CC BY-SA 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
+  "speciesId": "buom-phuong-polytes",
+  "file": "buom-phuong-polytes.glb",
+  "tris": 20000,
+  "sizeKB": 487,
+  "animations": [],
+  "size": [
+   0.065,
+   0.023,
+   0.058
+  ],
+  "scale": 1.3821,
+  "forward": "-z",
+  "scaleMeters": 0.09,
+  "spanMeters": 0.09,
+  "built": false,
+  "author": "ffish.asia / floraZia.com",
+  "license": "CC0",
+  "sourceUrl": "https://sketchfab.com/3d-models/cc0-common-mormon-papilio-polytes-385ccfe9f8c24e9b977f83270517e1df",
+  "url": "https://sketchfab.com/3d-models/cc0-common-mormon-papilio-polytes-385ccfe9f8c24e9b977f83270517e1df",
+  "title": "CC0 シロオビアゲハ 🦋 ♂ Common Mormon, Papilio polytes",
+  "modified": true,
+  "attribution": "\"CC0 シロオビアゲハ 🦋 ♂ Common Mormon, Papilio polytes\" by ffish.asia / floraZia.com (https://sketchfab.com/3d-models/cc0-common-mormon-papilio-polytes-385ccfe9f8c24e9b977f83270517e1df) is licensed under CC0 (đã chỉnh sửa / modified)"
+ },
+ {
   "speciesId": "buom-vua",
   "file": "buom-vua.glb",
   "tris": 19990,
@@ -169,6 +219,99 @@
   "attribution": "\"CC0 ウスバキトンボ Globe Skimmer, Pantala flavescens\" by ffish.asia / floraZia.com (https://sketchfab.com/3d-models/cc0-globe-skimmer-pantala-flavescens-93c86a9a51cd45a088edf07711dcb535) is licensed under CC0"
  },
  {
+  "speciesId": "co-thia-mat-den",
+  "file": "co-thia-mat-den.glb",
+  "tris": 19500,
+  "sizeKB": 664,
+  "animations": [],
+  "size": [
+   0.651,
+   0.499,
+   0.658
+  ],
+  "scale": 1.13931,
+  "forward": "+x",
+  "scaleMeters": 0.75,
+  "spanMeters": 0.75,
+  "built": true,
+  "note": "Dựng từ mô hình cò thìa hồng (cùng chi Platalea), họ gần.",
+  "noteEn": "Built from a model of a close relative: the roseate spoonbill (same genus Platalea).",
+  "reference": {
+   "title": "Flying (5532917281).jpg",
+   "author": "Charles Lam from Hong Kong, China",
+   "license": "CC BY-SA 2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flying_(5532917281).jpg"
+  },
+  "author": "dgred",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/platalea-ajaja-eb01d2617d774c45a882802e2f6765ad",
+  "title": "Platalea ajaja",
+  "modified": true,
+  "attribution": "\"Platalea ajaja\" by dgred (https://sketchfab.com/3d-models/platalea-ajaja-eb01d2617d774c45a882802e2f6765ad) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
+  "speciesId": "co-trang",
+  "file": "co-trang.glb",
+  "tris": 20000,
+  "sizeKB": 439,
+  "animations": [],
+  "size": [
+   0.258,
+   0.538,
+   0.278
+  ],
+  "scale": 1.85847,
+  "forward": "-x",
+  "scaleMeters": 1,
+  "spanMeters": 1,
+  "built": true,
+  "note": "Mô hình cò trắng lớn (đúng loài), tư thế đứng.",
+  "noteEn": "Great egret model (same species), standing.",
+  "reference": {
+   "title": "Ardea alba -San Francisco Bay, California, USA -flying-8.jpg",
+   "author": "Don DeBold",
+   "license": "CC BY 2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ardea_alba_-San_Francisco_Bay,_California,_USA_-flying-8.jpg"
+  },
+  "author": "dgred",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/ardea-alba-38f8d4b4aa404b3f929614c1a8a283ba",
+  "title": "Ardea Alba",
+  "modified": true,
+  "attribution": "\"Ardea Alba\" by dgred (https://sketchfab.com/3d-models/ardea-alba-38f8d4b4aa404b3f929614c1a8a283ba) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
+  "speciesId": "dai-bang-bien-bung-trang",
+  "file": "dai-bang-bien-bung-trang.glb",
+  "tris": 19494,
+  "sizeKB": 767,
+  "animations": [],
+  "size": [
+   0.979,
+   0.601,
+   0.464
+  ],
+  "scale": 2.04264,
+  "forward": "-z",
+  "scaleMeters": 2,
+  "spanMeters": 2,
+  "built": true,
+  "note": "Dựng từ mô hình đại bàng cùng nhóm (họ gần), tô theo màu đại bàng biển bụng trắng.",
+  "noteEn": "Built from a model of a close relative: a related eagle.",
+  "reference": {
+   "title": "Haliaeetus leucogaster -Karwar, Karnataka, India-flying-8-4c.jpg",
+   "author": "Haliaeetus_leucogaster_-Karwar,_Karnataka,_India-flying-8.jpg: Gopal Vijayaraghavan from Bangalore, India derivative work: Snowmanradio (talk)",
+   "license": "CC BY 2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haliaeetus_leucogaster_-Karwar,_Karnataka,_India-flying-8-4c.jpg"
+  },
+  "author": "Pigcraft",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/eagle-neutral-flying-pose-1d1ca28411b942038ee0a5bd66e11417",
+  "title": "Eagle Neutral Flying Pose",
+  "modified": true,
+  "attribution": "\"Eagle Neutral Flying Pose\" by Pigcraft (https://sketchfab.com/3d-models/eagle-neutral-flying-pose-1d1ca28411b942038ee0a5bd66e11417) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
   "speciesId": "dai-bang-dau-trang",
   "file": "dai-bang-dau-trang.glb",
   "tris": 3504,
@@ -263,6 +406,84 @@
   "sourceUrl": "https://sketchfab.com/3d-models/fruit-bat-8884c0ec25614dfb8838e13e052de425",
   "title": "Fruit Bat",
   "attribution": "\"Fruit Bat\" by ghosttacticsb03 (https://sketchfab.com/3d-models/fruit-bat-8884c0ec25614dfb8838e13e052de425) is licensed under CC BY 4.0"
+ },
+ {
+  "speciesId": "ken-ken-griffon",
+  "file": "ken-ken-griffon.glb",
+  "tris": 12682,
+  "sizeKB": 448,
+  "animations": [],
+  "size": [
+   1773.91,
+   213.95,
+   522.369
+  ],
+  "scale": 0.00147,
+  "forward": "+z",
+  "scaleMeters": 2.6,
+  "spanMeters": 2.6,
+  "built": true,
+  "note": "Dựng từ mô hình thần ưng Andes (khác họ), vẽ lại màu lông và chỉnh dáng lượn.",
+  "noteEn": "Built from an Andean condor model (a different family), repainted and re-posed.",
+  "author": "SAVIA_Colombia",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/condor-edb643dfa3ca41ec88860898eebab2de",
+  "url": "https://sketchfab.com/3d-models/condor-edb643dfa3ca41ec88860898eebab2de",
+  "title": "Condor",
+  "modified": true,
+  "attribution": "\"Condor\" by SAVIA_Colombia (https://sketchfab.com/3d-models/condor-edb643dfa3ca41ec88860898eebab2de) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
+  "speciesId": "ken-ken-himalaya",
+  "file": "ken-ken-himalaya.glb",
+  "tris": 12682,
+  "sizeKB": 457,
+  "animations": [],
+  "size": [
+   1773.91,
+   213.95,
+   522.369
+  ],
+  "scale": 0.00163,
+  "forward": "+z",
+  "scaleMeters": 2.9,
+  "spanMeters": 2.9,
+  "built": true,
+  "note": "Dựng từ mô hình thần ưng Andes (khác họ), vẽ lại màu lông và chỉnh dáng lượn.",
+  "noteEn": "Built from an Andean condor model (a different family), repainted and re-posed.",
+  "author": "SAVIA_Colombia",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/condor-edb643dfa3ca41ec88860898eebab2de",
+  "url": "https://sketchfab.com/3d-models/condor-edb643dfa3ca41ec88860898eebab2de",
+  "title": "Condor",
+  "modified": true,
+  "attribution": "\"Condor\" by SAVIA_Colombia (https://sketchfab.com/3d-models/condor-edb643dfa3ca41ec88860898eebab2de) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
+  "speciesId": "ken-ken-ruppell",
+  "file": "ken-ken-ruppell.glb",
+  "tris": 12682,
+  "sizeKB": 475,
+  "animations": [],
+  "size": [
+   1773.91,
+   213.95,
+   522.369
+  ],
+  "scale": 0.00147,
+  "forward": "+z",
+  "scaleMeters": 2.6,
+  "spanMeters": 2.6,
+  "built": true,
+  "note": "Dựng từ mô hình thần ưng Andes (khác họ), vẽ lại màu lông và chỉnh dáng lượn.",
+  "noteEn": "Built from an Andean condor model (a different family), repainted and re-posed.",
+  "author": "SAVIA_Colombia",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/condor-edb643dfa3ca41ec88860898eebab2de",
+  "url": "https://sketchfab.com/3d-models/condor-edb643dfa3ca41ec88860898eebab2de",
+  "title": "Condor",
+  "modified": true,
+  "attribution": "\"Condor\" by SAVIA_Colombia (https://sketchfab.com/3d-models/condor-edb643dfa3ca41ec88860898eebab2de) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
  },
  {
   "speciesId": "mong-bien",
@@ -362,37 +583,6 @@
   "attribution": "\"Raven\" by David Clowes (https://sketchfab.com/3d-models/raven-60155d61e6904e87b899a96c4c106792) is licensed under CC BY 4.0"
  },
  {
-  "speciesId": "dai-bang-bien-bung-trang",
-  "file": "dai-bang-bien-bung-trang.glb",
-  "tris": 19494,
-  "sizeKB": 767,
-  "animations": [],
-  "size": [
-   0.979,
-   0.601,
-   0.464
-  ],
-  "scale": 2.04264,
-  "forward": "-z",
-  "scaleMeters": 2,
-  "spanMeters": 2,
-  "built": true,
-  "note": "Dựng từ mô hình đại bàng cùng nhóm (họ gần), tô theo màu đại bàng biển bụng trắng.",
-  "noteEn": "Built from a model of a close relative: a related eagle.",
-  "reference": {
-   "title": "Haliaeetus leucogaster -Karwar, Karnataka, India-flying-8-4c.jpg",
-   "author": "Haliaeetus_leucogaster_-Karwar,_Karnataka,_India-flying-8.jpg: Gopal Vijayaraghavan from Bangalore, India derivative work: Snowmanradio (talk)",
-   "license": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haliaeetus_leucogaster_-Karwar,_Karnataka,_India-flying-8-4c.jpg"
-  },
-  "author": "Pigcraft",
-  "license": "CC BY 4.0",
-  "sourceUrl": "https://sketchfab.com/3d-models/eagle-neutral-flying-pose-1d1ca28411b942038ee0a5bd66e11417",
-  "title": "Eagle Neutral Flying Pose",
-  "modified": true,
-  "attribution": "\"Eagle Neutral Flying Pose\" by Pigcraft (https://sketchfab.com/3d-models/eagle-neutral-flying-pose-1d1ca28411b942038ee0a5bd66e11417) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
- },
- {
   "speciesId": "sau-dau-do",
   "file": "sau-dau-do.glb",
   "tris": 19494,
@@ -424,6 +614,32 @@
   "attribution": "\"Whooping Crane – Flying Rigged Bird\" by Pigcraft (https://sketchfab.com/3d-models/whooping-crane-flying-rigged-bird-c207f839b5ad4f8eb5605c166fe6d790) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
  },
  {
+  "speciesId": "seu-co-dau",
+  "file": "seu-co-dau.glb",
+  "tris": 19494,
+  "sizeKB": 693,
+  "animations": [],
+  "size": [
+   1.011,
+   0.494,
+   0.979
+  ],
+  "scale": 1.78093,
+  "forward": "+x",
+  "scaleMeters": 1.8,
+  "spanMeters": 1.8,
+  "built": true,
+  "note": "Dựng từ mô hình sếu trắng Bắc Mỹ, họ gần, vẽ lại màu lông.",
+  "noteEn": "Built from a whooping crane model, a close relative, repainted.",
+  "author": "Pigcraft",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/whooping-crane-flying-rigged-bird-c207f839b5ad4f8eb5605c166fe6d790",
+  "url": "https://sketchfab.com/3d-models/whooping-crane-flying-rigged-bird-c207f839b5ad4f8eb5605c166fe6d790",
+  "title": "Whooping Crane – Flying Rigged Bird",
+  "modified": true,
+  "attribution": "\"Whooping Crane – Flying Rigged Bird\" by Pigcraft (https://sketchfab.com/3d-models/whooping-crane-flying-rigged-bird-c207f839b5ad4f8eb5605c166fe6d790) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
   "speciesId": "soc-bay-lon",
   "file": "soc-bay-lon.glb",
   "tris": 18246,
@@ -446,6 +662,30 @@
   "noteEn": "Reused from the Rainforest. Approximation: a small North American flying squirrel.",
   "modified": true
  },
- {"speciesId": "co-trang", "file": "co-trang.glb", "tris": 20000, "sizeKB": 439, "animations": [], "size": [0.258, 0.538, 0.278], "scale": 1.85847, "forward": "-x", "scaleMeters": 1, "spanMeters": 1, "built": true, "note": "Mô hình cò trắng lớn (đúng loài), tư thế đứng.", "noteEn": "Great egret model (same species), standing.", "reference": {"title": "Ardea alba -San Francisco Bay, California, USA -flying-8.jpg", "author": "Don DeBold", "license": "CC BY 2.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ardea_alba_-San_Francisco_Bay,_California,_USA_-flying-8.jpg"}, "author": "dgred", "license": "CC BY 4.0", "sourceUrl": "https://sketchfab.com/3d-models/ardea-alba-38f8d4b4aa404b3f929614c1a8a283ba", "title": "Ardea Alba", "modified": true, "attribution": "\"Ardea Alba\" by dgred (https://sketchfab.com/3d-models/ardea-alba-38f8d4b4aa404b3f929614c1a8a283ba) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"},
- {"speciesId": "co-thia-mat-den", "file": "co-thia-mat-den.glb", "tris": 19500, "sizeKB": 664, "animations": [], "size": [0.651, 0.499, 0.658], "scale": 1.13931, "forward": "+x", "scaleMeters": 0.75, "spanMeters": 0.75, "built": true, "note": "Dựng từ mô hình cò thìa hồng (cùng chi Platalea), họ gần.", "noteEn": "Built from a model of a close relative: the roseate spoonbill (same genus Platalea).", "reference": {"title": "Flying (5532917281).jpg", "author": "Charles Lam from Hong Kong, China", "license": "CC BY-SA 2.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flying_(5532917281).jpg"}, "author": "dgred", "license": "CC BY 4.0", "sourceUrl": "https://sketchfab.com/3d-models/platalea-ajaja-eb01d2617d774c45a882802e2f6765ad", "title": "Platalea ajaja", "modified": true, "attribution": "\"Platalea ajaja\" by dgred (https://sketchfab.com/3d-models/platalea-ajaja-eb01d2617d774c45a882802e2f6765ad) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"}
+ {
+  "speciesId": "thien-nga-hu",
+  "file": "thien-nga-hu.glb",
+  "tris": 19499,
+  "sizeKB": 699,
+  "animations": [],
+  "size": [
+   742.663,
+   564.244,
+   316.244
+  ],
+  "scale": 0.00202,
+  "forward": "-x",
+  "scaleMeters": 1.5,
+  "spanMeters": 1.5,
+  "built": true,
+  "note": "Dựng từ bản quét thiên nga nhỏ (Cygnus columbianus), họ gần, vẽ lại mỏ.",
+  "noteEn": "Built from a scan of a Bewick’s swan, a close relative, with the bill repainted.",
+  "author": "darwinmuseum.ru",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/small-swan-b856c4f123694de3814645223fa3147a",
+  "url": "https://sketchfab.com/3d-models/small-swan-b856c4f123694de3814645223fa3147a",
+  "title": "Малый лебедь | Small swan",
+  "modified": true,
+  "attribution": "\"Малый лебедь | Small swan\" by darwinmuseum.ru (https://sketchfab.com/3d-models/small-swan-b856c4f123694de3814645223fa3147a) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ }
 ]

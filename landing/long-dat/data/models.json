@@ -109,6 +109,30 @@
   "attribution": "\"Black Rat ( Free download )\" by Nestaeric (https://sketchfab.com/3d-models/black-rat-free-download-3db3acb4140d4de8bd62a171212bad9c) is licensed under CC BY 4.0"
  },
  {
+  "speciesId": "de-dui",
+  "file": "de-dui.glb",
+  "tris": 19994,
+  "sizeKB": 538,
+  "animations": [],
+  "size": [
+   3.269,
+   1.041,
+   1.71
+  ],
+  "scale": 0.01224,
+  "forward": "-x",
+  "scaleMeters": 0.04,
+  "spanMeters": 0.04,
+  "built": false,
+  "author": "ffish.asia / floraZia.com",
+  "license": "CC0",
+  "sourceUrl": "https://sketchfab.com/3d-models/cc0-oriental-mole-cricket-g-orientalis-acaa7ae41665434bb5abf76335c295db",
+  "url": "https://sketchfab.com/3d-models/cc0-oriental-mole-cricket-g-orientalis-acaa7ae41665434bb5abf76335c295db",
+  "title": "CC0 ケラ 🦗 Oriental Mole Cricket, G. orientalis",
+  "modified": true,
+  "attribution": "\"CC0 ケラ 🦗 Oriental Mole Cricket, G. orientalis\" by ffish.asia / floraZia.com (https://sketchfab.com/3d-models/cc0-oriental-mole-cricket-g-orientalis-acaa7ae41665434bb5abf76335c295db) is licensed under CC0 (đã chỉnh sửa / modified)"
+ },
+ {
   "speciesId": "doi-qua-hang",
   "file": "doi-qua-hang.glb",
   "tris": 30000,
@@ -136,23 +160,58 @@
  {
   "speciesId": "giun-dat-lumbricus",
   "file": "giun-dat-lumbricus.glb",
-  "tris": 29958,
-  "sizeKB": 242,
+  "tris": 10780,
+  "sizeKB": 74,
   "animations": [],
   "size": [
-   7.262,
-   0.316,
-   0.301
+   0.304,
+   0.044,
+   1.011
   ],
-  "scale": 0.02754,
-  "forward": "+z",
+  "scale": 0.19782,
+  "forward": "-z",
   "scaleMeters": 0.2,
-  "sci": "Lumbricus terrestris",
-  "author": "PRINCE.JACK",
-  "license": "CC BY 4.0",
-  "url": "https://sketchfab.com/3d-models/earthworm-81eddf9161ac42979c19247c75fe6a83",
-  "title": "Earthworm",
-  "attribution": "\"Earthworm\" by PRINCE.JACK (https://sketchfab.com/3d-models/earthworm-81eddf9161ac42979c19247c75fe6a83) is licensed under CC BY 4.0"
+  "spanMeters": 0.2,
+  "built": true,
+  "note": {
+   "vi": "Mô hình tự dựng theo ảnh thật.",
+   "en": "Modelled by us after real photographs."
+  },
+  "author": "Night Play",
+  "license": "CC0",
+  "sourceUrl": "https://nightplay.vn/long-dat/nguon/",
+  "url": "https://nightplay.vn/long-dat/nguon/",
+  "title": "Giun đất Night Play",
+  "modified": true,
+  "attribution": "\"Giun đất Night Play\" by Night Play (https://nightplay.vn/long-dat/nguon/) is licensed under CC0 (đã chỉnh sửa / modified)"
+ },
+ {
+  "speciesId": "giun-que",
+  "file": "giun-que.glb",
+  "tris": 10780,
+  "sizeKB": 74,
+  "animations": [],
+  "size": [
+   0.337,
+   0.038,
+   1.01
+  ],
+  "scale": 0.11887,
+  "forward": "-z",
+  "scaleMeters": 0.12,
+  "spanMeters": 0.12,
+  "built": true,
+  "note": {
+   "vi": "Mô hình tự dựng theo ảnh thật.",
+   "en": "Modelled by us after real photographs."
+  },
+  "author": "Night Play",
+  "license": "CC0",
+  "sourceUrl": "https://nightplay.vn/long-dat/nguon/",
+  "url": "https://nightplay.vn/long-dat/nguon/",
+  "title": "Giun đất Night Play",
+  "modified": true,
+  "attribution": "\"Giun đất Night Play\" by Night Play (https://nightplay.vn/long-dat/nguon/) is licensed under CC0 (đã chỉnh sửa / modified)"
  },
  {
   "speciesId": "ho-rang-kiem",
@@ -245,6 +304,36 @@
   "url": "https://sketchfab.com/3d-models/atta-vollenweideri-queen-a80a79d093ab4a0aa9a9530848b5b915",
   "title": "Atta vollenweideri queen",
   "attribution": "\"Atta vollenweideri queen\" by Nobilis the Palaeovespa (https://sketchfab.com/3d-models/atta-vollenweideri-queen-a80a79d093ab4a0aa9a9530848b5b915) is licensed under CC BY 4.0"
+ },
+ {
+  "speciesId": "kien-lua-nhiet-doi",
+  "file": "kien-lua-nhiet-doi.glb",
+  "tris": 19990,
+  "sizeKB": 638,
+  "animations": [
+   "Take 001"
+  ],
+  "size": [
+   1.001,
+   1.001,
+   1.001
+  ],
+  "scale": 0.00599,
+  "forward": "+z",
+  "scaleMeters": 0.006,
+  "spanMeters": 0.006,
+  "built": true,
+  "note": {
+   "vi": "Mô hình kiến lửa đỏ (Solenopsis invicta), cùng chi.",
+   "en": "A red imported fire ant model (Solenopsis invicta), same genus."
+  },
+  "author": "Gishere",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/bee0573cb3064e7b96ae641030967223",
+  "url": "https://sketchfab.com/3d-models/bee0573cb3064e7b96ae641030967223",
+  "title": "红火蚁",
+  "modified": true,
+  "attribution": "\"红火蚁\" by Gishere (https://sketchfab.com/3d-models/bee0573cb3064e7b96ae641030967223) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
  },
  {
   "speciesId": "lung-chau-au",
@@ -342,6 +431,30 @@
   "attribution": "\"Pangolins Mammal 3d model free\" by iRahulRajput (https://sketchfab.com/3d-models/pangolins-mammal-3d-model-free-ecc4940b7f6140509ffcbea72b6e84c0) is licensed under CC BY 4.0",
   "sci": "Manis javanica",
   "url": "https://sketchfab.com/3d-models/pangolins-mammal-3d-model-free-ecc4940b7f6140509ffcbea72b6e84c0"
+ },
+ {
+  "speciesId": "tho-chau-au",
+  "file": "tho-chau-au.glb",
+  "tris": 30000,
+  "sizeKB": 710,
+  "animations": [],
+  "size": [
+   1.034,
+   1.849,
+   1.907
+  ],
+  "scale": 0.23596,
+  "forward": "+z",
+  "scaleMeters": 0.45,
+  "spanMeters": 0.45,
+  "built": false,
+  "author": "itzKiiro",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/wild-rabbit-textured-animal-99fb4b940bb94a3da11d0faad08d32e4",
+  "url": "https://sketchfab.com/3d-models/wild-rabbit-textured-animal-99fb4b940bb94a3da11d0faad08d32e4",
+  "title": "Wild Rabbit: Textured Animal",
+  "modified": false,
+  "attribution": "\"Wild Rabbit: Textured Animal\" by itzKiiro (https://sketchfab.com/3d-models/wild-rabbit-textured-animal-99fb4b940bb94a3da11d0faad08d32e4) is licensed under CC BY 4.0"
  },
  {
   "speciesId": "tiktaalik",

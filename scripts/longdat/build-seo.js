@@ -13,7 +13,7 @@ const zd = J("zones.json"), zones = zd.zones, areas = zd.encounters, allSp = J("
 const modelBy = Object.fromEntries(J("models.json").map((m) => [m.file, m])), soundBy = Object.fromEntries(J("sounds.json").map((s) => [s.speciesId, s]));
 const eraBy = Object.fromEntries(J("era-models.json").map((m) => [m.key, m]));
 // đúng mô hình cảnh 3D dùng (js/ld-cast.js): dơi quả dùng dơi sống loài gần; loài chỉ xem ảnh / không vào cảnh thì không ghi mô hình
-const NOT_SHOWN = new Set(["ve-sau-17", "giun-dat-lumbricus", "tiktaalik", "vuon-khong-lo"]);
+const NOT_SHOWN = new Set(["ve-sau-17", "tiktaalik", "vuon-khong-lo"]);
 const sceneModel = (s) => (NOT_SHOWN.has(s.id) ? null : s.id === "doi-qua-hang" ? eraBy.bat1 : s.model && modelBy[s.model]);
 const feat = allSp.filter((s) => s.has3d || s.kyLuc || s.extinct || (s.region === "vn" && ["CR", "EN", "VU"].includes(s.iucn))), zoneBy = Object.fromEntries(zones.map((z) => [z.id, z]));
 const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date());

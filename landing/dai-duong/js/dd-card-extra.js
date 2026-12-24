@@ -3,6 +3,7 @@ import { h, icon } from '../../kham-pha/engine/js/kp-dom.js';
 import { S, t, tr } from '../../kham-pha/engine/js/kp-state.js';
 import { announcePlay, onOtherPlay } from '../../kham-pha/engine/js/kp-bus.js';
 import { aliasOf, lengthM, DIVER_M } from './dd-alias.js';
+import { has3d } from './cine/cine-config.js';
 
 const fmtLen = (m) => { const f = (n) => n.toLocaleString(S.lang === 'vi' ? 'vi-VN' : 'en-US', { maximumFractionDigits: 1 }); return m < 1 ? f(m * 100) + ' cm' : f(m) + ' m'; };
 const credit = (m, label, linkText) => h('li', null, h('b', null, label + ': '), `“${m.title}” — ${m.author}, ${m.license}. `, h('a', { href: m.sourceUrl, target: '_blank',
@@ -44,7 +45,7 @@ export async function createCardExtras(store, narr, real) {
       const row = (label, v, cls) => h('div', { class: 'dd-cmp-row' }, h('span', { class: 'dd-cmp-l' }, label),
         h('span', { class: 'dd-cmp-bar' }, h('i', { class: cls, style: `width:${Math.max(2, (v / mx) * 100)}%` })),
         h('span', { class: 'dd-cmp-v' }, fmtLen(v)));
-      const m = store.meta[al.model], note = (m && sp.modelNote ? tr(sp.modelNote) : '') || filmNote?.(sp) || '';
+      const m = store.meta[al.model], note = (m && sp.modelNote ? tr(sp.modelNote) : '') || filmNote?.(sp) || (has3d(sp) ? '' : t('dd.photoOnly'));
       return [
         note ? h('p', { class: 'dd-model-note' }, note) : null,
         h('section', { class: 'kp-grp dd-cmp', role: 'img', 'aria-label': t('dd.cmpAlt', { name, len: fmtLen(L) }) }, h('h3', { class: 'kp-grp-t' }, t('dd.compare')), row(t('dd.diver'),

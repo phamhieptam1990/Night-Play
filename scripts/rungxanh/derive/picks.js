@@ -10,6 +10,7 @@ const bt = (id, more) => ({ id, zone: 'bau-troi', ref: photo('bau-troi', id), ..
 const rx = (id, more) => ({ id, zone: 'rung-xanh', ref: photo('rung-xanh', id), ...more });
 
 module.exports = [
+  ...require('./picks-b2.js'),
   rx('khi-duoi-dai', { uid: '0524eadc8a8a4e728eec2e791ac922c5', len: 0.72, fwd: '+z', apply: macaque, note: near('một loài khỉ cùng chi Macaca', 'another Macaca monkey') }),
   ...[['voc-mong-trang', 1.45], ['voc-cha-va-chan-nau', 1.45], ['voc-cha-va-chan-xam', 1.4]].map(([id, len]) =>
     rx(id, { uid: '6de359b350fb450abd9af8be4ec7b4cf', len, fwd: '+z', apply: (doc) => langur(doc, id), note: near('voọc xám (langur)', 'a grey langur') })),
