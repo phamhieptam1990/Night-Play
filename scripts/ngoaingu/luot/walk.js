@@ -138,7 +138,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await tap("next"); await sleep(700); await shot("notes");
   if (!(await pg.evaluate(() => window.__luot.book.isOpen))) fail.push("✓ không mở sổ");
   const hs = null;
-  await tap("bk-close"); await sleep(400);
+  /* b05 dùng sổ mới (so-close); các bản sổ cũ dùng bk-close */
+  await tap((await pg.$('[data-k="so-close"]')) ? "so-close" : "bk-close"); await sleep(400);
   for (let i = 0; i < 7; i++) { await tap("prev"); await sleep(120); }
   await sleep(1200);
   if ((await floor()) !== 0) fail.push("không về đầu được: " + (await floor()));

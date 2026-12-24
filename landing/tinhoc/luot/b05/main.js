@@ -12,7 +12,7 @@ import { FH, ROOM, neighborhood } from "./house.js";
 import { TITLES, save, persist } from "./logic.js";
 import { decode } from "./net.js";
 import { FLOORS } from "./floors.js";
-import { lessonBook } from "./sotay.js";
+import { lessonBook } from "./so/index.js";
 
 const canvas = $("#gl");
 let stage;
@@ -89,13 +89,14 @@ function start() {
     return [base[0], (base[1] - low) * sy + f.y, base[2] * sy, base[3], base[4] * sy + f.y, base[5] * sy];
   }
   function frameNow(snap) {
-    if (peeking) return stage.frame(peekBox(), snap, 0, 1, peeking.view || (peeking.box ? null : floors[peeking.floor].api.view));
+    /* đang mở sổ thì máy quay thuộc về sổ */
+    if (document.body.classList.contains("so-on")) return;
     const a = floors[cur].api;
     stage.frame(box(cur), snap, a.extraBottom?.() || 0, a.zoom, a.view);
   }
   function show(i, quiet) {
     cur = i;
-    if (!peeking) { save.i = i; persist(); }
+    save.i = i; persist();
     pager?.call(false);
     floors.forEach((f, k) => {
       f.lift = k < i ? LIFT : k > i ? -SINK : 0;
@@ -105,35 +106,10 @@ function start() {
     });
     frameNow(quiet);
     floors[i].api.enter?.();
-    say(peeking ? "" : floors[i].api.cap());
+    say(floors[i].api.cap());
     document.documentElement.dataset.floor = i + 1;
-    floors[i].api.ui?.(!peeking);
+    floors[i].api.ui?.(true);
     floors.forEach((f, k) => k !== i && f.api.ui?.(false));
-  }
-
-  /* sổ tay mượn chính cảnh thật làm hình minh hoạ, đóng sổ thì trả lại chỗ đang chơi */
-  let peeking = null, backTo = 0;
-  function peekBox() {
-    const f = floors[peeking.floor], a = peeking.box || f.api.box || ROOM;
-    return [a[0], a[1] * sy + f.y, a[2] * sy, a[3], a[4] * sy + f.y, a[5] * sy];
-  }
-  function peek(page, pane) {
-    if (!peeking) backTo = cur;
-    const was = peeking?.floor;
-    peeking = page.floor === undefined ? { floor: was ?? backTo, box: null, view: null } : page;
-    floors[7].api.restore?.();
-    if (page.setup) page.setup(floors);
-    stage.focus(pane);
-    show(peeking.floor, true);
-    /* khung sổ thấp: ẩn hai bạn nhỏ để không bị trang giấy cắt ngang người */
-    floors.forEach((f) => f.actors.forEach((a) => a.userData.pet && (a.visible = false)));
-    say("");
-  }
-  function unpeek() {
-    floors[7].api.restore?.();
-    peeking = null;
-    stage.focus(null);
-    show(backTo, true);
   }
 
   function replay(k, a, b) {
@@ -192,16 +168,17 @@ function start() {
     }
   }
 
-  const book = lessonBook({ show: peek, hide: unpeek });
+  const book = lessonBook(stage);
+  const PAGE = ["tf", "and", "or", "not", "xor", "table", "expr", "expr"];
   /* mở sổ đúng trang của cảnh đang đứng */
-  book.from(() => [1, 2, 3, 4, 5, 6, 7, 7][cur]);
+  book.from(() => PAGE[cur]);
 
   pager = createPager({
     count: N, start: cur, titles: TITLES,
     onChange: (i, quiet) => show(i, quiet),
     onDrag: (dy) => stage.setDrag(dy),
     onEnd: () => book.open(0),
-    onSide: () => book.open([1, 2, 3, 4, 5, 6, 7, 7][cur]),
+    onSide: () => book.open(PAGE[cur]),
   });
   addEventListener("hashchange", () => location.reload());
   addEventListener("resize", () => frameNow(true));

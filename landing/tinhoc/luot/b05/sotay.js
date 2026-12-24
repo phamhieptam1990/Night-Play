@@ -90,20 +90,24 @@ const QUIZ = [
 ];
 
 const tr = (h, ...c) => `<tr><th>${h}</th>${c.map((v) => `<td>${v}</td>`).join("")}</tr>`;
-const PRINT = `<h1>Tin học 10 · Bài 5: Dữ liệu lôgic</h1>
+export const PRINT = `<h1>Tin học 10 · Bài 5: Dữ liệu lôgic</h1>
 <p>Dữ liệu lôgic chỉ có hai giá trị: True (đúng, 1) và False (sai, 0).</p>
 <h2>Bảng chân trị</h2><table>${tr("p", 0, 0, 1, 1)}${tr("q", 0, 1, 0, 1)}${tr("p AND q", 0, 0, 0, 1)}${tr("p OR q", 0, 1, 1, 1)}
 ${tr("p XOR q", 0, 1, 1, 0)}${tr("NOT p", 1, 1, 0, 0)}</table>
 <h2>Nhớ nhanh</h2><p>AND: đúng khi cả hai đúng (mạch nối tiếp).<br>OR: đúng khi ít nhất một đúng (mạch song song).<br>
 XOR: đúng khi hai giá trị khác nhau (đèn cầu thang).<br>NOT: đảo giá trị.</p>
+<h2>Vùng p, q</h2><p>AND là phần chung, OR là gộp cả hai, XOR bỏ phần chung, NOT p là ngoài vùng p.</p>
 <h2>Biểu thức lôgic</h2><p>Ghép các phép toán, trong ngoặc tính trước. p AND NOT p luôn sai.</p>
 <h2>Dãy bit</h2><p>Làm từng cặp bit cùng cột:<br>1100 AND 1010 = 1000<br>1100 OR 1010 = 1110<br>1100 XOR 1010 = 0110</p>`;
 
 export const lessonBook = ({ show, hide }) => createBook({ title: "Bài 5 · Dữ liệu lôgic", pages: PAGES, quiz: QUIZ, show, hide, print: PRINT });
 
-/* máy không có 3D: đọc cả sổ dạng chữ */
+/* máy không có 3D: đọc cả sổ dạng chữ (đủ ý, "Vì sao?" và ba câu gặp trong đề kèm lời giải) */
 export function openText() {
+  const bare = (h) => h.replace(/<button[^>]*>|<\/button>/g, "");
   openSheet("Sổ tay bài 5", (body) => {
-    PAGES.forEach((p) => body.insertAdjacentHTML("beforeend", `<h3>${p.t}</h3>${p.html.replace(/<button[^>]*>|<\/button>/g, "")}`));
+    PAGES.forEach((p) => body.insertAdjacentHTML("beforeend", `<h3>${p.t}</h3>${bare(p.html)}${p.why ? `<p><b>Vì sao?</b></p>${p.why}` : ""}`));
+    QUIZ.forEach((q, i) => body.insertAdjacentHTML("beforeend",
+      `<h3>Gặp trong đề ${i + 1}</h3>${q.q}<details><summary>Xem lời giải</summary><p>${q.options[q.answer]}. ${q.after}</p></details>`));
   });
 }

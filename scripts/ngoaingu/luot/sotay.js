@@ -15,6 +15,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await pg.evaluateOnNewDocument((fs) => { localStorage.clear(); localStorage.setItem("ng-rp-fs", fs); }, fs);
   await pg.goto(`http://127.0.0.1:8124/tinhoc/luot/${bai}/`, { waitUntil: "networkidle0" });
   await sleep(1500);
+  /* bài đã dùng sổ tay mới (core/so) thì đi theo đường riêng */
+  if (!(await pg.evaluate(() => !!window.__luot.book.list))) return require("./sotay-so.js")({ b, pg, tag, touch, errs, DIR });
   const tap = async (k) => {
     const r = await pg.evaluate((k) => {
       const e = document.querySelector(`[data-k="${k}"]`);
