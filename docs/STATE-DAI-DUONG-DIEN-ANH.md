@@ -6,6 +6,8 @@ Cập nhật 2026-12-24. Nhánh `daiduong`. Đã commit mốc trên máy, chưa 
 ## ĐIỂM TIẾP TỤC (24/12, phiên mới; user: "làm theo plan đừng hỏi lại")
 **User 24/12 (mới nhất):** Opus là NGƯỜI DUYỆT CUỐI, làm hết việc tồn theo plan, không chờ user xem từng bước (trang Mới M3–M5, Tin học V2+, chạm con vật C3+ làm tiếp luôn sau khi Opus duyệt).
 - [x] (xong 24/12, 1 GB → 19 GB; chờ user khởi động lại máy rồi mới giao đợt mới) DỌN Ổ ĐĨA (user duyệt 24/12): khi 5 agent đang chạy (N+M giọng, Tin học, Bầu Trời, Lòng Đất, trang Mới) xong HẾT thì xoá một lượt trong thư mục tạm của máy (getconf DARWIN_USER_TEMP_DIR): puppeteer_dev_chrome_profile*, moi-dist-*, *-fb-frames; bỏ qua thư mục đang có tiến trình dùng (lsof). KHÔNG xoá thứ khác. Xong nhắc user khởi động lại máy để trả swap ~22 GB, TRƯỚC khi giao đợt agent mới.
+- **PHIÊN MỚI, user nói "làm tiếp": làm ngay ĐỢT KẾ bên dưới, không hỏi lại.** Đồ đã chép khỏi thư mục tạm: /Users/lap60775/a4b/luu-phien-24-12/ (nhac/ 5 bài gốc, anh/ bảng ảnh đã duyệt, giong/nghe-lai.html, cong-cu/node_modules = NODE_PATH cho puppeteer-core). Đường dẫn scratchpad 221197755476 và 513309733242 trong tài liệu cũ: dùng thư mục này thay.
+  Nhánh chưa deploy: trang-moi d5dadaa5 (trang Mới M3–M5, đã hỏi user, chờ trả lời), tinhoc-va (luot b05+b20, noindex), daiduong (4 trang động vật, CHỈ deploy khi user nói). Worktree game-deploy = nhánh main để gộp + push.
 - **ĐỢT KẾ (giao tối đa 3 agent cùng lúc, sau khi máy khởi động lại; bật lại server 8123: `(cd landing && python3 -m http.server 8123 --bind 127.0.0.1)`, 8124 ở game-tinhoc):**
   1. Đại Dương: G nhạc 5 bài + 3 thanh + chế độ bé + hải quỳ, rồi Q0 tách bộ phim chung (1 agent, tuần tự).
   2. T1b Bầu Trời + D1b Lòng Đất + R1b Rừng Xanh (docs/PLAN-3-KHU-DIEN-ANH.md; mỗi khu 1 agent).
