@@ -27,20 +27,20 @@ function changing(ctx, x, y, z, o) {
 function jar(ctx) {
   lawn(ctx, { y: 0, keep: 3.2, back: -9, seed: 7 });
   const b = ctx.b;
-  b.cyl(0, 0.12, 0, 1.3, 1.45, 0.24, "#a86a45", { seg: 32 });
-  mesh(ctx, new THREE.CylinderGeometry(1.18, 1.18, 4.1, 36, 1, true), flat(0xffffff, 0.3)).position.y = 2.3;
-  for (const y of [0.28, 4.35]) b.torus(0, y, 0, 1.18, 0.055, "#4f8fb0", { rx: Math.PI / 2, seg: 40 });
-  b.cyl(-1.72, 0.9, -0.5, 0.11, 0.15, 1.7, "#8a5a3c");
-  b.ball(-1.72, 2.1, -0.5, 0.62, "#3f9e55");
-  const fruit = new THREE.SphereGeometry(0.46, 18, 14);
+  b.cyl(0, 0.12, 0, 1.55, 1.7, 0.24, "#a86a45", { seg: 32 });
+  mesh(ctx, new THREE.CylinderGeometry(1.42, 1.42, 4.1, 36, 1, true), flat(0xffffff, 0.22)).position.y = 2.3;
+  for (const y of [0.28, 4.35]) b.torus(0, y, 0, 1.42, 0.055, "#4f8fb0", { rx: Math.PI / 2, seg: 40 });
+  b.cyl(-1.92, 0.9, -0.5, 0.11, 0.15, 1.7, "#8a5a3c");
+  b.ball(-1.92, 2.1, -0.5, 0.56, "#3f9e55");
+  /* đếm được: hàng thứ k (từ dưới lên) đúng k quả cùng màu, không quả nào đè quả nào */
+  const fruit = new THREE.SphereGeometry(0.24, 18, 14);
   const list = Array.from({ length: 15 }, (_, i) => {
     let k = 1, first = 0;
     while (first + k <= i) first += k++;
-    const layer = Math.floor(i / 3), a = (i % 3) * 2.094 + layer * 1.05;
     const m = mesh(ctx, fruit, flat(HUE[k - 1]));
-    m.userData = { x: Math.cos(a) * 0.68, y: 0.72 + layer * 0.72, z: Math.sin(a) * 0.62, drop: 0, want: false };
-    const shine = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), flat(0xffffff));
-    shine.position.set(-0.12, 0.17, 0.3);
+    m.userData = { k, x: (i - first - (k - 1) / 2) * 0.52, y: 0.56 + (k - 1) * 0.66, z: 0.2, drop: 0, want: false };
+    const shine = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), flat(0xffffff));
+    shine.position.set(-0.07, 0.09, 0.22);
     m.add(shine);
     m.visible = false;
     return m;
@@ -52,11 +52,12 @@ function jar(ctx) {
     m.position.set(u.x, u.y + u.drop, u.z);
   }));
   return {
-    box: [-1.9, 0, -0.9, 1.45, 5.3, 1.1], view: { yaw: 0.04, pitch: 0.42 },
+    box: [-1.95, 0, -0.9, 1.7, 5.3, 1.1], view: { yaw: 0.04, pitch: 0.3 },
     /* đổ vào bình: n quả đầu */
-    fill(n, instant, label = `S = ${n}`) {
+    fill(n, instant, label = `S = ${n}`, only) {
       list.forEach((m, i) => {
-        const on = i < n;
+        /* only: bình bị đổ mỗi vòng, chỉ còn hàng của i cuối */
+        const on = only ? m.userData.k === only : i < n;
         if (on && !m.visible) m.userData.drop = instant ? 0 : 3 + (i % 3) * 0.6;
         m.visible = on;
       });
@@ -69,7 +70,7 @@ export function sumScene(ctx) {
   return {
     box: j.box, view: j.view,
     set(st, o = {}) {
-      j.fill(st.s, o.instant, st.tag);
+      j.fill(st.s, o.instant, st.tag, st.only);
       if (!o.instant) (st.s ? sfx.plop(ctx, st.s) : sfx.wood(ctx, 0));
     },
   };
@@ -77,7 +78,7 @@ export function sumScene(ctx) {
 export function quizSum(ctx) {
   const j = jar(ctx);
   return {
-    box: j.box, view: { yaw: -0.14, pitch: 0.42 },
+    box: j.box, view: { yaw: -0.1, pitch: 0.3 },
     set() { ctx.stopTimers(); j.fill(0, true, "S = 0"); },
     run(done) {
       ctx.stopTimers();

@@ -1,5 +1,27 @@
 # Sổ tay mới (phần học) — trạng thái
 
+## b03, LÀM TIẾP TỪ ĐÂY (25/12)
+- [x] D1 b03/so/ 12 trang + mục lục kho hàng, main.js chuyển sổ (?flat=1 giữ sổ cũ)
+- [x] D2 b20 sửa: trang mã máy dọc thấp nút lật thành cột phải (.dock, core/so/so.js + code.css); bình cộng dồn hàng k có k quả
+- [x] D3 extra-b03.js, extra-b09.js theo sổ mới, chạy thật (fail rỗng)
+- [x] D4 cổng XONG (25/12): 10 cỡ x fs1/fs4 b03+b20 (chỉ còn hộp tên trang chạm hộp nút loa, chữ không bị che); tương phản điểm ảnh đạt; inclusive P1:0 P2:0; fs-squeeze đạt; sotay.js b03/b20/b05/b09 fail rỗng; walk b03, b20 3 cỡ fail rỗng; âm đo bằng số, CHƯA nghe tai
+- [x] D5 ảnh anh/sotay-b03-du.jpg + báo cáo. CHƯA commit, chờ Opus duyệt.
+
+| Ý SGK (b03/sotay.js) | Trang mới (b03/so) |
+|---|---|
+| Kiểu quyết định cách lưu và phép xử lí; 2+2=4, "22"; "12"+"3"="123", 12+3=15; số cộng chữ báo lỗi | type (hai máy) + Vì sao |
+| Bốn nhóm số, văn bản, lôgic, đa phương tiện; điểm 8,5, tên bạn; ảnh/âm thanh cũng là dãy bit, đọc như chữ ra kí tự lạ | groups (bốn máy) + Vì sao |
+| Số nguyên 36 bạn; số thực 1,52; lưu khác nhau; int(1.52)=1; dấu chấm | num (bạn thợ) + Vì sao |
+| Văn bản là dãy kí tự; chữ, số, dấu câu, dấu cách; "Chào 10A!" 9 kí tự; "10" là hai kí tự | chars (chém khối) + Vì sao |
+| ASCII; A 65, a 97, 0 48, cách 32; hoa/thường lệch 32; C 67, G 71, K 75; hoa trước thường | ascii (máy dập, cần gạt) + Vì sao |
+| 7 bit 128, 8 bit 256; A=1000001; thêm bit gấp đôi | bits (đèn) + Vì sao |
+| ASCII thiếu chữ Việt; Unicode bảng chung; gửi tin vẫn đọc đúng | unicode (ống gửi tin) + Vì sao |
+| UTF-8: A 1; đ ă ê 2; ở ế ệ 3; một số biểu tượng 4; ASCII giữ 1 | utf8 (cân byte) + Vì sao |
+| Thẻ: ảnh, họ tên, tuổi, còn hạn; số hiệu giấy phép | card (chạm ô) + Vì sao |
+| 3 câu gặp trong đề + lời giải | quiz1, quiz2, quiz3 |
+| Bản in một trang | PRINT (xuất từ sotay.js) |
+
+
 ## b20, b09 (đợt áp mẫu cho hai bài)
 ### LÀM TIẾP TỪ ĐÂY
 - [x] C1 core/so thêm tham số (kinds, ambient, toc.words, audio.fx, kind-code.js + code.css) — b05 chạy lại ở C5

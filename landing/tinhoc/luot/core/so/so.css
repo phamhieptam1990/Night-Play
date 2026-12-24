@@ -28,7 +28,7 @@ body.so-on #nav, body.so-on #book, body.so-on #bar, body.so-on #cap, body.so-on 
 
 .so-foot {
   position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; isolation: isolate;
-  padding: 0 12px calc(env(safe-area-inset-bottom) + 68px); text-align: center;
+  padding: 0 12px calc(env(safe-area-inset-bottom) + max(68px, 2.1rem + 14px)); text-align: center;
 }
 .so-foot::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: -64px; bottom: 0; pointer-events: none;
   background: linear-gradient(rgba(8,12,42,0) 0, rgba(8,12,42,.16) 24px, rgba(8,12,42,.44) 46px, rgba(8,12,42,.68) 66px,

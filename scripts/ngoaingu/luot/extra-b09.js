@@ -43,7 +43,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await sleep(900);
     await pg.keyboard.press("ArrowRight");
     await sleep(600);
-    out.bookKeys = await pg.evaluate(() => document.querySelector("#bkT").textContent);
+    out.bookKeys = await pg.evaluate(() => [document.querySelector("#soT")?.textContent, window.__luot.book.index]);
     await pg.keyboard.press("Escape");
     await sleep(400);
     out.bookClosed = await pg.evaluate(() => [window.__luot.book.isOpen, window.__luot.floor, !!document.querySelector("#replies button")]);
@@ -55,5 +55,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     out.fps = await pg.evaluate(() => new Promise((ok) => { let n = 0; const t0 = performance.now();
       const f = () => { n++; if (performance.now() - t0 < 2000) requestAnimationFrame(f); else ok(Math.round(n / 2)); }; requestAnimationFrame(f); }));
   } finally { await b.close(); }
-  console.log(JSON.stringify(out), errs.slice(0, 6));
+  const fail = [];
+  if (!out.bookKeys?.[0] || out.bookClosed?.[0]) fail.push("sổ: " + JSON.stringify([out.bookKeys, out.bookClosed]));
+  console.log(JSON.stringify({ fail, ...out, errs: errs.slice(0, 6) }));
 })();

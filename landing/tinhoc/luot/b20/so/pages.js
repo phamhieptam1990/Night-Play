@@ -42,7 +42,7 @@ export const PAGES = [
       sum("i = 1: S = 0 + 1 = 1.", 1), sum("i = 2: S = 1 + 2 = 3.", 3), sum("i = 3: S = 3 + 3 = 6.", 6),
       sum("i = 4: S = 6 + 4 = 10.", 10), sum("i = 5: S = 10 + 5 = 15.", 15),
       sum("Ra khỏi vòng mới in: print(S) cho 15.", 15, "in ra: 15"),
-      sum("Đặt S = 0 trong vòng: vòng nào cũng đổ đi, chỉ còn 5.", 5, "in ra: 5"),
+      { line: "Đặt S = 0 trong vòng: vòng nào cũng đổ đi, chỉ còn 5.", state: { s: 5, tag: "in ra: 5", only: 5 } },
     ] },
   { id: "prod", kind: "compare", name: "Tổng, tích", keepName: true, line: "Cùng một kiểu dồn, khác phép tính.", sub: "Chọn một kiểu, với k từ 1 tới 4.",
     scene: towerScene,

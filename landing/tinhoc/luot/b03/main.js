@@ -17,9 +17,12 @@ import { station7 } from "./st7.js";
 import { station8 } from "./st8.js";
 import { setupShare } from "./share.js";
 import { lessonBook } from "./sotay.js";
+import { newBook } from "./so/index.js";
 
 const MAKE = [station1, station2, station3, station4, station5, station6, station7, station8];
 const TITLES = ["Hai với hai", "Bốn máy", "Số nguyên, số thực", "Chém chữ", "Mã ASCII", "Đèn bit", "Gửi tin", "Thẻ của em"];
+/* sổ mới: cảnh đang đứng -> trang */
+const PAGE = ["type", "groups", "num", "chars", "ascii", "bits", "unicode", "card"];
 const VIEW = { yaw: 0.07, pitch: 0.3, lift: 0.18 };
 const KEY = "th-luot-b03";
 let save = { i: 0, p: {}, done: {} };
@@ -177,8 +180,9 @@ function start() {
     }
   });
 
-  /* sổ tay mượn chính trạm vừa chơi làm hình */
-  const book = lessonBook({
+  /* sổ tay: cảnh riêng (so/); ?flat=1 giữ sổ cũ, mượn chính trạm vừa chơi làm hình */
+  const flat = /[?&]flat=1/.test(location.search);
+  const book = !flat ? newBook(stage) : lessonBook({
     show(page, box) {
       if (booked === null) booked = cur;
       pane = box;
@@ -192,14 +196,15 @@ function start() {
     },
     st: () => stations[cur],
   });
-  book.from(() => book.list.findIndex((p) => p.floor === cur));
+  const here = () => (flat ? book.list.findIndex((p) => p.floor === cur) : PAGE[cur]);
+  book.from(here);
 
   pager = createPager({
     count: N, start: cur, titles: TITLES,
     onChange: show,
     onDrag: (dy) => stage.setDrag(dy),
     onEnd: () => book.open(0),
-    onSide: () => book.open(Math.max(0, book.list.findIndex((p) => p.floor === cur))),
+    onSide: () => book.open(flat ? Math.max(0, here()) : here()),
   });
   addEventListener("resize", () => booked === null && reframe(true));
   addEventListener("hashchange", () => location.reload());

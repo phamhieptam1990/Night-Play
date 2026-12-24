@@ -88,6 +88,10 @@ export function createSo({ id, title, stage, pages, toc, print, kinds, ambient }
     const wide = W >= 640 && W > H * 1.1;
     root.classList.toggle("wide", wide);
     root.classList.toggle("short", H < 620);
+    /* máy dọc thấp, trang mã: nút lật trang đứng thành cột bên phải ngay trên mã, cảnh được thêm chỗ */
+    const dock = !wide && H < 620 && root.dataset.kind === "code";
+    root.classList.toggle("dock", dock);
+    nav.style.bottom = "";
     if (wide) {
       const x = W * 0.43, y = H < 500 ? 8 : H * 0.09;
       scenes.place({ x, y, w: W - x - 6, h: H - y - (H < 500 ? 24 : H * 0.07) });
@@ -95,9 +99,11 @@ export function createSo({ id, title, stage, pages, toc, print, kinds, ambient }
       /* chỉ tính phần tử đang hiện (dòng ẩn trả về 0); cho cảnh lấn nhẹ vào phần chuyển sắc */
       const top = Math.max(56, ...[...head.children].map((c) => c.getBoundingClientRect().bottom));
       const first = [...foot.children].find((c) => c.offsetHeight);
-      const bottom = Math.min(first ? first.getBoundingClientRect().top : H, nav.getBoundingClientRect().top);
+      const code = first ? first.getBoundingClientRect().top : H;
+      if (dock) nav.style.bottom = `${H - code + 4}px`;
+      const bottom = dock ? code : Math.min(code, nav.getBoundingClientRect().top);
       const lap = H < 620 ? 2 : 6;
-      scenes.place({ x: 0, y: top - lap, w: W, h: Math.max(150, bottom - top + lap * 2) });
+      scenes.place({ x: 0, y: top - lap, w: dock ? W - 64 : W, h: Math.max(150, bottom - top + lap * 2) });
     }
   }
   function flip(p, on) {

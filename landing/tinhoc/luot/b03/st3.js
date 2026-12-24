@@ -5,7 +5,7 @@ import * as THREE from "/vu-tru/lib/three.module.min.js";
 const M1 = 1.6, vi = (h) => h.toFixed(2).replace(".", ",");
 
 /* bạn thợ: thân co giãn theo chiều cao (mét), đầu nằm trên đỉnh */
-function worker(mat, color) {
+export function worker(mat, color) {
   const g = new THREE.Group();
   const body = built(mat, (b) => {
     for (const x of [-0.14, 0.14]) b.cyl(x, 0.2, 0, 0.11, 0.13, 0.4, "#274b57", { seg: 10 });

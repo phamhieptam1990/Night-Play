@@ -88,6 +88,13 @@ function startBed() {
   /* dế đêm: vài tiếng rất nhỏ, thưa */
   chirp = setInterval(() => {
     if (!ready() || Math.random() < 0.45) return;
+    /* xưởng máy: lâu lâu một tiếng gõ kim loại thay dế */
+    if (ambient === "shop") {
+      const f = 620 + Math.random() * 500;
+      tone(f, 0, 0.09, "triangle", 0.007, 0, bed);
+      tone(f * 1.5, 0.16, 0.07, "sine", 0.004, 0, bed);
+      return;
+    }
     /* vườn ban ngày: tiếng chim líu lo thay dế */
     if (ambient === "day") {
       const f = 2300 + Math.random() * 900;

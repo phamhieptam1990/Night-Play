@@ -39,3 +39,15 @@
   #so.wide[data-kind="code"] .so-col .so-line, #so.wide[data-kind="code"] .so-out { font-size: 17px; line-height: 1.2; margin-top: 0; }
   #so.wide[data-kind="code"] .so-foot .so-sub { display: none; }
 }
+/* cột nút bên phải (máy dọc thấp): mã xuống sát đáy, giữ nguyên cỡ chữ */
+#so.dock:not(.wide) .so-foot { padding-bottom: calc(env(safe-area-inset-bottom) + 8px); }
+#so.dock:not(.wide) .so-nav { left: auto; right: 6px; flex-direction: column; gap: 6px; align-items: center; }
+#so.dock:not(.wide) .so-nav .so-why { width: 56px; min-height: 46px; padding: 0 4px; white-space: normal; line-height: 1.1; border-radius: 16px; }
+/* cột nút hẹp và cao có hạn: cỡ chữ của nút dừng ở 18px để không leo lên đè câu giải thích */
+#so.dock:not(.wide) .so-nav { gap: 2px; }
+#so.dock:not(.wide) .so-count { line-height: 1.5; }
+#so.dock:not(.wide) .so-nav .so-why, #so.dock:not(.wide) .so-count { font-size: clamp(17px, 1rem, 18px); }
+#so.dock:not(.wide) .so-ln { padding: 0; }
+#so.dock:not(.wide) .so-ln .so-val { margin-left: 0; margin-right: 0; }
+/* máy 320: dòng có hai ô số cần thêm vài px bề ngang */
+@media (min-width: 241px) and (max-width: 340px) { #so.dock:not(.wide) .so-foot { padding-left: 8px; padding-right: 8px; } }

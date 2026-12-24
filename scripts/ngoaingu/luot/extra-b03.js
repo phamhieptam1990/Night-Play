@@ -101,10 +101,24 @@ async function python() {
     await pg.keyboard.press("Escape"); await sleep(300);
     await pg.focus("#book"); await pg.keyboard.press("Enter"); await sleep(900);
     await pg.keyboard.press("ArrowRight"); await sleep(900);
-    kb.book = await pg.evaluate(() => [document.querySelector("#bkT")?.textContent, window.__luot.floor]);
+    kb.book = await pg.evaluate(() => [document.querySelector("#soT")?.textContent, window.__luot.book.index]);
+    /* đứng ở trạm 8 nên sổ mở trang thẻ (9), mũi tên sang đề 1 (10) */
+    if (kb.book[1] !== 10) fail.push("phím trong sổ " + JSON.stringify(kb.book));
     await pg.keyboard.press("Escape"); await sleep(600);
     kb.back = await pg.evaluate(() => [window.__luot.book.isOpen, window.__luot.floor]);
+    if (kb.back[0] || kb.back[1] !== 7) fail.push("đóng sổ không về trạm " + JSON.stringify(kb.back));
     out.kbd = kb;
+    await pg.close();
+
+    /* ?flat=1 giữ sổ cũ */
+    pg = await b.newPage();
+    await pg.setViewport(vp);
+    pg.on("pageerror", (e) => errs.push(e.message));
+    await pg.goto("http://127.0.0.1:8124/tinhoc/luot/b03/?flat=1", { waitUntil: "networkidle0" });
+    await sleep(1200);
+    await pg.click("#book"); await sleep(1200);
+    out.flat = await pg.evaluate(() => [window.__luot.book.isOpen, window.__luot.book.list?.length, document.querySelector("#bkT")?.textContent]);
+    if (!out.flat[0] || !out.flat[1] || !out.flat[2]) fail.push("flat mất sổ cũ " + JSON.stringify(out.flat));
     await pg.close();
 
     /* tiếng: chưa chạm thì im, chạm mới chạy, nút loa tắt, ẩn trang thì ngừng, mỗi máy một tiếng */

@@ -4,6 +4,16 @@ import { wait } from "./kit.js";
 
 const kw = (text, key, run) => `<button type="button" class="kw" data-hot="${key}"${run ? ` data-run="${run}"` : ""}>${text}</button>`;
 
+export const PRINT = `<h1>Tin học 10 · Bài 3: Kiểu dữ liệu và dữ liệu văn bản</h1>
+<h2>Bốn nhóm dữ liệu</h2><p>Số · Văn bản · Lôgic (Đúng/Sai) · Đa phương tiện (ảnh, âm thanh). Máy đều lưu thành dãy bit.</p>
+<h2>Số</h2><p>Số nguyên: không có phần lẻ (36). Số thực: có phần thập phân (1,52). Cách lưu khác nhau.</p>
+<h2>Văn bản</h2><p>Dãy kí tự. Chữ, chữ số, dấu câu, dấu cách đều là kí tự; mỗi kí tự có một mã số.</p>
+<h2>ASCII</h2><table><tr><th>dấu cách</th><th>0</th><th>A</th><th>a</th></tr><tr><td>32</td><td>48</td><td>65</td><td>97</td></tr></table>
+<p>Chữ hoa trước chữ thường, lệch 32. Chữ liền nhau mã liền nhau: C = 67, G = 71, K = 75.</p>
+<p>7 bit: 128 kí tự. 8 bit (mở rộng): 256 kí tự.</p>
+<h2>Unicode và UTF-8</h2><p>Unicode: bảng mã chung, đủ cho tiếng Việt. UTF-8: A 1 byte; đ, ă, ê 2 byte; ở, ế 3 byte.</p>
+<h2>Thẻ, giấy phép</h2><p>Ảnh: đa phương tiện. Họ tên: văn bản. Số hiệu: số (chỉ để so khớp thì có thể là văn bản). Còn hạn: lôgic.</p>`;
+
 export function lessonBook(api) {
   const demo = () => api.st().demo;
   const PAGES = [
@@ -66,16 +76,6 @@ ${kw("còn hạn", "ok")} là lôgic.</p>`,
       after: "Chữ A không dấu chỉ 1 byte.",
       async run() { demo().weigh(1); await wait(900); return "Đ chiếm 2 byte"; } },
   ];
-
-  const PRINT = `<h1>Tin học 10 · Bài 3: Kiểu dữ liệu và dữ liệu văn bản</h1>
-<h2>Bốn nhóm dữ liệu</h2><p>Số · Văn bản · Lôgic (Đúng/Sai) · Đa phương tiện (ảnh, âm thanh). Máy đều lưu thành dãy bit.</p>
-<h2>Số</h2><p>Số nguyên: không có phần lẻ (36). Số thực: có phần thập phân (1,52). Cách lưu khác nhau.</p>
-<h2>Văn bản</h2><p>Dãy kí tự. Chữ, chữ số, dấu câu, dấu cách đều là kí tự; mỗi kí tự có một mã số.</p>
-<h2>ASCII</h2><table><tr><th>dấu cách</th><th>0</th><th>A</th><th>a</th></tr><tr><td>32</td><td>48</td><td>65</td><td>97</td></tr></table>
-<p>Chữ hoa trước chữ thường, lệch 32. Chữ liền nhau mã liền nhau: C = 67, G = 71, K = 75.</p>
-<p>7 bit: 128 kí tự. 8 bit (mở rộng): 256 kí tự.</p>
-<h2>Unicode và UTF-8</h2><p>Unicode: bảng mã chung, đủ cho tiếng Việt. UTF-8: A 1 byte; đ, ă, ê 2 byte; ở, ế 3 byte.</p>
-<h2>Thẻ, giấy phép</h2><p>Ảnh: đa phương tiện. Họ tên: văn bản. Số hiệu: số (chỉ để so khớp thì có thể là văn bản). Còn hạn: lôgic.</p>`;
 
   return createBook({ title: "Bài 3 · Kiểu dữ liệu", pages: PAGES, quiz: QUIZ, show: api.show, hide: api.hide, print: PRINT });
 }
