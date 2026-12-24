@@ -14,16 +14,19 @@ export function createIntro(ctx, cine) {
 
   function frame(t) {
     const w = sm(15, 24.5, t), k1 = sm(3, 10, t), k2 = eIn(sm(10, 18, t)); // k2: lùi gia tốc
-    const sysR = ctx.sysR(), r0 = ctx.portrait() ? 5.6 : 3.7;
+    const end = ctx.director.firstPose(), r0 = ctx.portrait() ? 5.6 : 3.7;
     const rEarth = lerp(r0, 3.3 * (ctx.portrait() ? 1.5 : 1), k1) * Math.pow(70 / (3.3 * (ctx.portrait() ? 1.5 : 1)), k2); // ~3.7 -> 70 lúc 18s
-    const r = lerp(rEarth, sysR, eOut(sm(18, 25, t)));
+    const r = lerp(rEarth, end.r, eOut(sm(18, 25, t)));
     sys.worldPos('trai-dat', eo); const link = earthLink();
     const offYaw = lerp(1.05, 0.16, sm(5, 17, t)) + lerp(0, 0.32, w); // đầu phim: lệch ~35° khỏi trục Mặt Trời -> lưỡi liềm sáng
-    const totalYaw = lerp(link + offYaw, 0.35 + 0.0, w);
+    const endYaw = link + offYaw + Math.atan2(Math.sin(end.yaw - link - offYaw), Math.cos(end.yaw - link - offYaw)); // đi đường quay ngắn nhất
+    const totalYaw = lerp(link + offYaw, endYaw, w);
     const r1 = lerp(r0, 3.3 * (ctx.portrait() ? 1.5 : 1), k1), pitch = Math.asin(Math.min(0.99, 1 / r1)) * lerp(0.7, 1.1, sm(3, 11, t)) + lerp(0, 0.34, sm(11, 24, t)); // Mặt Trời ló dần khỏi đường cong
-    const fov = lerp(40, 50, sm(10, 25, t));
-    tgt.copy(eo).multiplyScalar(1 - w);
-    Object.assign(rig.s, { r, pitch, fov, roll: lerp(0.02, 0, sm(3, 12, t)), fx: lerp(0, 0, w), fy: ctx.portrait() ? lerp(-0.22, 0, w) : lerp(-0.42, 0, w), yaw: totalYaw - (rig.link ? rig.link() : 0) });
+    const fov = lerp(40, end.fov, sm(10, 25, t));
+    tgt.copy(eo).lerp(end.target, w);
+    Object.assign(rig.s, { r, pitch: lerp(pitch, end.pitch, w), fov, roll: lerp(lerp(0.02, 0, sm(3, 12, t)), end.roll, w), fx: end.fx * w,
+      fy: lerp(ctx.portrait() ? -0.22 : -0.42, end.fy, w), yaw: totalYaw - (rig.link ? rig.link() : 0) });
+    sys.setMagnify(1 + (end.mag - 1) * w, true); ctx.sunDisc(t < 15.5 ? 0.3 : lerp(1, end.disc, w));
     rig.target.copy(tgt); rig.follow = null; rig.shake = lerp(2.2, 1, sm(0, 8, t)) + 5 * sm(10, 12.5, t) * (1 - sm(12.5, 17, t)); rig.drift = { yaw: 0, pitch: 0, r: 0 };
     // Mặt Trăng ghim trong không gian: lướt qua tiền cảnh khi máy lùi xa
     const moon = sys.byId['mat-trang'], phi = link + lerp(0.7, -0.7, sm(7, 17, t)), eAng = sys.byId['trai-dat'].angle; moon.angle = phi - Math.PI / 2 - eAng;
@@ -41,7 +44,7 @@ export function createIntro(ctx, cine) {
     once('b2', 6.5, () => { A.breath(0); A.radio(false); });
     once('rise', 10, () => { A.riser(7, 0.4); A.pad(0.75); });
     once('peak', 18, () => { A.pad(1); A.bed('system'); });
-    once('orb', 15.5, () => { sys.setOrbits(true); sys.setBeltVisible(true); post.grade('neutral'); ctx.sunDisc(1); });
+    once('orb', 15.5, () => { sys.setOrbits(true); sys.setBeltVisible(true); post.grade('system'); });
     once('sil', 25, () => { A.pad(0); A.bed('space'); });
     once('boom', 26, () => { A.boom(1); F.flash(0.18); T.hero(3600); });
     once('end', 29.4, () => finish(false));
@@ -49,7 +52,7 @@ export function createIntro(ctx, cine) {
   function play(opt = {}) {
     if (run) return; run = true; fired = {}; clock = 0;
     try { if (!opt.replay) localStorage.setItem(KEY, '1'); } catch (e) { /* riêng tư */ }
-    ctx.enterIntro(); ctx.sunDisc(0.3); sys.showOnly(null); sys.reveal(0); document.body.classList.add('vt-cine-on'); F.letter(false); post.setFade(0);
+    ctx.director.plan(); ctx.enterIntro(); ctx.sunDisc(0.3); sys.showOnly(null); sys.reveal(0); document.body.classList.add('vt-cine-on'); F.letter(false); post.setFade(0);
     if (!ctx.motion()) { reduced(); return; }
     ctx.setBusy(true); skipOn = () => finish(true); ctx.canvas.addEventListener('pointerdown', skipOn, { once: true });
     addEventListener('keydown', onKey);

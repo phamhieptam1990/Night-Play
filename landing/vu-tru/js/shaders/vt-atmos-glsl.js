@@ -22,6 +22,7 @@ void main(){
   float pen = uR * (0.03 + 0.07 * clamp(-b / (uR * 6.0), 0.0, 1.0)); float sh = (-b > 0.0) ? mix(0.14, 1.0, smoothstep(uR - pen, uR + pen * 1.6, dmin)) : 1.0; // bóng hành tinh đổ lên vành: nửa tối mở rộng theo khoảng cách, đáy 0.14 (ánh sáng tán xạ/hành tinh)
   float side = sign(dot(vNw, Ls)) * sign(dot(vNw, V));                          // cùng phía sáng => thấy mặt sáng
   float lit = side > 0.0 ? 1.0 : 0.32;                                          // mặt tối: ánh sáng xuyên qua vành
-  vec3 c = t.rgb * (0.1 + 1.9 * sh * lit);
+  float fwd = pow(clamp(dot(-V, Ls), 0.0, 1.0), 6.0);                          // ngược sáng: hạt băng tán xạ về phía trước
+  vec3 c = t.rgb * (0.1 + 1.9 * sh * lit + 1.4 * fwd * sh);
   gl_FragColor = vec4(c, t.a * (side > 0.0 ? 1.0 : 0.85));
 }`;
