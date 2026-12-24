@@ -1,4 +1,6 @@
-# CÒN 1 LỖI (24/12 20:01): S4. check-hud rov 568x320 fs1: phụ đề tt-sub chồng nút tt-rbtn "Đến" 1212px². Sửa xong chạy lại check-hud cảnh rov mọi cỡ, beh.js. S1-S3 Opus đã duyệt, commit.
+# CÒN LẠI (24/12 20:27): S5. cảnh rov 568x320: nhãn "Hiện vật 0/8" và nhãn "Dò" che nút chụp ảnh, nút lên (ảnh anh/pd-rov.png). S4 xong, Opus duyệt.
+
+# ĐÃ SỬA S4 (24/12 20:30): rov 568x320 fs1 phụ đề không còn chồng "Đến" (tt-tran-man.css: quy tắc đi bộ không áp cho cảnh lặn). check-hud ngang 28/28, beh hỏng 0, ảnh anh/pd-rov.png. Chưa commit/push/deploy.
 
 # Phụ đề tràn màn (Titanic + Vũ Trụ) — worktree game-titanic, nhánh phu-de-tran-man. CẤM commit/push/deploy, không bump sw.js.
 

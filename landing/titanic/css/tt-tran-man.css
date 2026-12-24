@@ -14,5 +14,5 @@ html.pd-an .tt-ui .tt-vy-card { bottom: calc(var(--safe-b) + 16px); }
   .tt-ui:is(.tt-walking, .tt-wreckmode) .tt-sub[data-hud-slot="BC"] { left: 152px; right: var(--hs-bcr, 16px); bottom: calc(var(--safe-b) + 8px); max-width: min(30em, calc(100% - 152px - var(--hs-bcr, 16px))); }
   .tt-ui:is(.tt-walking, .tt-wreckmode) .tt-sub-x { margin: -10px 0; }
   /* đi bộ: đáy bên phải trống (nút ngữ cảnh ở cao hơn) nên cho phụ đề rộng hết, tối đa 2 dòng */
-  .tt-ui.tt-walking .tt-sub[data-hud-slot="BC"] { right: calc(var(--pw, 0px) + 16px); max-width: min(30em, calc(100% - var(--pw, 0px) - 168px)); }
+  .tt-ui.tt-walking:not(.tt-wreckmode) .tt-sub[data-hud-slot="BC"] { right: calc(var(--pw, 0px) + 16px); max-width: min(30em, calc(100% - var(--pw, 0px) - 168px)); }
 }
