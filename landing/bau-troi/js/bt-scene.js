@@ -1,52 +1,68 @@
-// Cảnh Bầu Trời (ghép các mảnh): bầu trời + sao (bt-sky), mây nhiều lớp (bt-clouds), mặt đất xa dần (bt-ground), đám chim/dơi/côn trùng (bt-crowd), kho .glb (bt-models).
-// Máy quay đứng yên ở y = 0 và nhìn hơi chếch xuống khi lên cao; độ cao máy (m) chỉ đổi toạ độ y của mây/mặt đất/loài (nén bằng comp). Chế độ bay: cùng cảnh, máy quay đi theo người bay (bt-fly).
+// Cảnh Bầu Trời: "máy quay là một con chim". look (khí quyển, hậu kỳ: js/look), env (đất, mây, cây, làng: js/env), đàn bay cạnh máy (bt-crowd), kho .glb (bt-models).
+// Máy đứng tại chỗ, thế giới trôi về phía máy theo hướng bay; thỉnh thoảng cả đàn nghiêng lượn đổi hướng. Đổi độ cao thì mặt đất/mây biến đổi dần.
 import { createRenderer } from '../../kham-pha/engine/js/kp-renderer.js';
-import { makeCamera, makeEase } from '../../kham-pha/engine/js/kp-camera.js';
+import { makeEase } from '../../kham-pha/engine/js/kp-camera.js';
 import { setMotionTime } from '../../kham-pha/engine/fauna/kp-motion.js';
 import { S } from '../../kham-pha/engine/js/kp-state.js';
-import { createSky, dotTex } from './bt-sky.js';
-import { createClouds } from './bt-clouds.js';
-import { createGround } from './bt-ground.js';
+import { createLook } from './look/index.js';
+import { createEnv } from './env/index.js';
 import { createCrowd } from './bt-crowd.js';
 import { createStore, modelsFor } from './bt-models.js';
-import { sm } from './bt-zones.js';
+import { setFlapTime } from './bt-bird.js';
+import { posOf } from './bt-zones.js';
 
-const CAM_Z = 14;
 export async function createScene(canvas, species, { night = false } = {}) {
   const R = createRenderer(canvas, { quality: S.quality, battery: S.battery, fov: 55 });
-  const { THREE, scene, camera, quality } = R; camera.far = 900; camera.updateProjectionMatrix(); camera.position.z = CAM_Z;
-  const store = await createStore(), tex = dotTex(THREE), sky = createSky(THREE, scene, quality, tex), clouds = createClouds(THREE, scene, quality);
-  const ground = createGround(THREE, scene, quality, R.renderer.capabilities.getMaxAnisotropy()), crowd = createCrowd({ root: scene, camera, quality, store, species });
-  const rig = new THREE.Group(); scene.add(rig);
-  const home = [0, 0, CAM_Z], target = [0, 0, 0], cam = makeCamera(camera, { home, target }), ease = makeEase(2.4, 0);
-  const anchor = { x: 0, z: 0, yaw: 0 }, api = { flight: null };
-  let h = 0, isNight = night, allow = () => true, timer = 0;
-  function rebuild(at) { store.want(modelsFor(species, at, isNight, store, allow)); const n = crowd.rebuild(at, isNight, allow, 6000); window.dispatchEvent(new CustomEvent('bt:crowd',
-    { detail: { n } })); }
-  const apply = (settle) => { clearTimeout(timer); timer = setTimeout(() => rebuild(h), settle ? 260 : 0); };
-  const hv = new THREE.Vector3(), hd = new THREE.Vector3(); let hzLast = -1;
-  // đường chân trời trên màn hình → gradient nền đặt màu chân trời đúng chỗ đó (mặt đất + sương cùng màu nên liền mạch)
-  function horizon() {
-    camera.getWorldDirection(hd); hd.y = 0; if (hd.lengthSq() < 1e-6) return; hd.normalize(); hv.copy(camera.position).addScaledVector(hd, 4000).project(camera);
-    const pct = Math.min(96, Math.max(4, (1 - hv.y) * 50)); if (Math.abs(pct - hzLast) > 0.4) { hzLast = pct; document.body.style.setProperty('--bt-hz', pct.toFixed(1) + '%'); }
+  const { THREE, scene, camera, quality } = R; camera.far = 1600; camera.near = 0.1; camera.rotation.order = 'YXZ'; camera.position.set(0, 0, 10); camera.updateProjectionMatrix();
+  const look = createLook({ THREE, R, scene, camera, quality }), store = await createStore();
+  const env = createEnv({ THREE, scene, camera, quality, look }), crowd = createCrowd({ root: scene, camera, quality, store, species });
+  const ease = makeEase(2.0, 0), api = { flight: null };
+  let h = 0, isNight = night, allow = () => true, timer = 0, psi = 0, clock = 0, shownPos = -1, bank = 0;
+  const drag = { down: null, yaw: 0, pitch: 0, y: 0, p: 0 };
+  canvas.addEventListener('pointerdown', (e) => { drag.down = [e.clientX, e.clientY, drag.yaw, drag.pitch]; });
+  addEventListener('pointermove', (e) => { const d = drag.down; if (!d || api.flight?.active) return; drag.yaw = Math.max(-0.45, Math.min(0.45, d[2] + ((e.clientX - d[0]) / innerWidth) * 0.9));
+    drag.pitch = Math.max(-0.2, Math.min(0.2, d[3] + ((e.clientY - d[1]) / innerHeight) * 0.5)); });
+  addEventListener('pointerup', () => { drag.down = null; drag.yaw *= 0.5; drag.pitch *= 0.5; });
+  function applyHeight(force) {
+    const p = posOf(ease.value);
+    if (force || Math.abs(p - shownPos) > 2e-4) { shownPos = p; look.setHeight(p); env.setParams(look.params, isNight); }
   }
-  const look = () => { sky.look(ease.value, isNight); clouds.look(isNight, sky.out.p); ground.look(isNight); };
-  R.onTick((dt, t) => {
-    setMotionTime(t); const before = ease.value, shown = ease.update(dt);
-    if (shown !== before) { sky.look(shown, isNight); clouds.look(isNight, sky.out.p); }
-    const fly = api.flight?.active;
-    crowd.update(dt, t, shown, fly ? anchor : null); clouds.update(dt, t, shown, anchor, fly ? anchor.yaw : 0); ground.update(shown, anchor);
-    if (fly) api.flight.update(dt, t); else { target[1] = -2.6 * sm(0.12, 1, sky.out.p); cam.update(dt, S.reduceMotion); }
-    sky.follow(camera); horizon();
+  function rebuild(at) { store.want(modelsFor(species, at, isNight, store, allow)); const n = crowd.rebuild(at, isNight, allow, !!api.flight?.active);
+    window.dispatchEvent(new CustomEvent('bt:crowd', { detail: { n } })); }
+  const apply = (settle) => { clearTimeout(timer); timer = setTimeout(() => rebuild(h), settle ? 260 : 0); };
+  R.onTick((dt) => {
+    const still = !!S.reduceMotion, step = Math.min(dt, 0.05);
+    clock += step * (still ? 0.15 : 1);
+    setFlapTime(clock); setMotionTime(clock); look.setStill(still); look.update(dt);
+    ease.update(dt); applyHeight();
+    const fly = api.flight?.active, prm = look.params;
+    camera.userData.pitch = prm.pitch;
+    if (fly) {
+      const f = api.flight.update(dt, clock);
+      psi = f.psi; env.move(step, f.speed * Math.max(0.8, prm.speed / 9), psi);
+      camera.position.set(0, 0, 10); camera.rotation.set(-prm.pitch + f.tilt, 0, f.roll);
+      if (Math.abs(camera.fov - f.fov) > 0.1) { camera.fov += (f.fov - camera.fov) * (1 - Math.exp(-dt * 4)); camera.updateProjectionMatrix(); }
+    } else {
+      // cứ ~15 giây lượn một nhịp: nghiêng, đổi hướng, rồi cân bằng lại
+      const c = (clock + 9) % 15, u = c < 6 ? Math.sin((c / 6) * Math.PI) : 0, dir = Math.floor((clock + 9) / 15) % 2 ? 1 : -1;
+      bank = still ? 0 : u * u * 0.24 * dir;
+      psi += bank * 0.22 * step; env.move(step, prm.speed * (still ? 0.03 : 1), psi);
+      drag.y += (drag.yaw - drag.y) * (1 - Math.exp(-dt * 4)); drag.p += (drag.pitch - drag.p) * (1 - Math.exp(-dt * 4));
+      const bob = still ? 0 : Math.sin(clock * 1.5) * 0.035 + Math.sin(clock * 0.63) * 0.05;
+      camera.position.set(0, bob, 10); camera.rotation.set(-prm.pitch - drag.p + bob * 0.06, drag.y - bank * 0.16, -bank * 0.6);
+      crowd.update(step, clock, bank, still);
+    }
+    if (fly) crowd.update(step, clock, 0, still);
+    look.setHeading(psi); env.update(step, clock, still);
   });
-  window.addEventListener('kp:settings', look); quality.listeners.push(() => apply(false)); store.onLoad(() => { clearTimeout(timer); timer = setTimeout(() => rebuild(h), 120); });
-  look(); apply(false);
+  quality.listeners.push(() => { env.degrade(quality.degrade); apply(false); }); store.onLoad(() => { clearTimeout(timer); timer = setTimeout(() => rebuild(h), 120); });
+  look.setNight(isNight); applyHeight(true); apply(false);
   Object.assign(api, {
-    R, crowd, store, sky, rig, anchor, cam, pick: (cx, cy) => crowd.pick(cx, cy), get height() { return h; }, get night() { return isNight; },
+    R, crowd, store, look, env, pick: (cx, cy) => crowd.pick(cx, cy), get height() { return h; }, get night() { return isNight; }, get psi() { return psi; },
     setHeight(m, settle = true) { h = m; ease.to(m); apply(settle); },
-    snap(m) { if (m != null) { h = m; ease.to(m); } ease.snap(); sky.look(ease.value, isNight); },   // bỏ qua chuyển mượt (kiểm bằng máy, chế độ bay)
+    snap(m) { if (m != null) { h = m; ease.to(m); } ease.snap(); applyHeight(); },   // bỏ qua chuyển mượt (kiểm bằng máy, chế độ bay)
     rebuild: (m) => { h = m; rebuild(m); },
-    setNight(b) { isNight = !!b; look(); apply(false); }, setAllow(fn) { allow = fn; apply(false); },
+    setNight(b) { isNight = !!b; look.setNight(isNight); applyHeight(true); apply(false); }, setAllow(fn) { allow = fn; apply(false); },
     count: () => crowd.count(), get empty() { return crowd.empty; }, get shown() { return ease.value; }
   });
   return api;

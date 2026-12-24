@@ -280,10 +280,6 @@
             "url": "https://www.frontiersin.org/articles/10.3389/fevo.2021.698128/full"
           }
         ]
-      },
-      "modelNote": {
-        "vi": "Mô hình minh hoạ: chuồn chuồn chúa (Anax), cùng bộ chuồn chuồn.",
-        "en": "Illustrative model: Anax emperor dragonfly, same order."
       }
     },
     {
@@ -444,8 +440,8 @@
       },
       "iucn": "LC",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "boi-ca.glb",
       "sound": null,
       "facts": {
         "vi": [
@@ -502,8 +498,8 @@
       },
       "iucn": "LC",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "ca-chuon.glb",
       "sound": null,
       "facts": {
         "vi": [
@@ -528,6 +524,10 @@
       "gliderNote": {
         "vi": "Loài lượn, không bay chủ động",
         "en": "A glider, not powered flight"
+      },
+      "modelNote": {
+        "vi": "Mô hình minh hoạ: cá chuồn (cùng họ Exocoetidae).",
+        "en": "Illustrative model: a flying fish (family Exocoetidae)."
       }
     },
     {
@@ -841,8 +841,8 @@
         }
       ],
       "modelNote": {
-        "vi": "Mô hình minh hoạ: sẻ hót (Melospiza melodia), họ hàng chim sẻ.",
-        "en": "Illustrative model: song sparrow (Melospiza melodia), a sparrow relative."
+        "vi": "Mô hình minh hoạ: sẻ hót (họ hàng), tô lại theo màu sẻ cây.",
+        "en": "Illustrative model: a song sparrow (relative) repainted as a tree sparrow."
       }
     },
     {
@@ -1349,8 +1349,8 @@
         ]
       },
       "modelNote": {
-        "vi": "Mô hình minh hoạ: mòng biển, cùng bộ với nhạn biển.",
-        "en": "Illustrative model: a gull, same order as the tern."
+        "vi": "Mô hình minh hoạ: mòng biển (cùng họ), tô mũ đen mỏ đỏ theo nhạn biển Bắc Cực.",
+        "en": "Illustrative model: a gull (same family) painted with the Arctic tern's black cap and red bill."
       }
     },
     {
@@ -1507,8 +1507,8 @@
       },
       "iucn": "LC",
       "vnRedList": null,
-      "has3d": true,
-      "model": "dai-bang-dau-trang.glb",
+      "has3d": false,
+      "model": null,
       "sound": null,
       "facts": {
         "vi": [
@@ -1529,11 +1529,7 @@
           "title": "IUCN Red List (tìm theo tên khoa học): Haliaeetus leucogaster",
           "url": "https://www.iucnredlist.org/search?query=Haliaeetus%20leucogaster"
         }
-      ],
-      "modelNote": {
-        "vi": "Mô hình minh hoạ: đại bàng đầu trắng (Haliaeetus), cùng chi.",
-        "en": "Illustrative model: bald eagle (Haliaeetus), same genus."
-      }
+      ]
     },
     {
       "id": "cat-lon",
@@ -1653,8 +1649,8 @@
       },
       "iucn": "LC",
       "vnRedList": null,
-      "has3d": true,
-      "model": "dieu-hau-duoi-do.glb",
+      "has3d": false,
+      "model": null,
       "sound": null,
       "facts": {
         "vi": [
@@ -1675,11 +1671,7 @@
           "title": "IUCN Red List (tìm theo tên khoa học): Milvus migrans",
           "url": "https://www.iucnredlist.org/search?query=Milvus%20migrans"
         }
-      ],
-      "modelNote": {
-        "vi": "Mô hình minh hoạ: diều hâu đuôi đỏ (Buteo jamaicensis), họ hàng diều.",
-        "en": "Illustrative model: red-tailed hawk (Buteo jamaicensis), a kite relative."
-      }
+      ]
     },
     {
       "id": "dai-bang-dau-trang",
@@ -2255,8 +2247,8 @@
         ]
       },
       "modelNote": {
-        "vi": "Mô hình minh hoạ: ngỗng Canada, họ hàng ngỗng đầu sọc.",
-        "en": "Illustrative model: Canada goose, a bar-headed goose relative."
+        "vi": "Mô hình minh hoạ: ngỗng Canada (họ hàng), tô lại theo màu ngỗng đầu sọc.",
+        "en": "Illustrative model: a Canada goose (close relative) repainted as a bar-headed goose."
       }
     },
     {
@@ -2656,8 +2648,8 @@
       },
       "iucn": "LC",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "qua-den.glb",
       "sound": null,
       "facts": {
         "vi": [
@@ -2696,6 +2688,10 @@
           }
         ],
         "m": 8235
+      },
+      "modelNote": {
+        "vi": "Mô hình minh hoạ: quạ (cùng họ), tô mỏ vàng chân đỏ theo chốc núi.",
+        "en": "Illustrative model: a raven (same family), painted with the chough's yellow bill and red legs."
       }
     }
   ]

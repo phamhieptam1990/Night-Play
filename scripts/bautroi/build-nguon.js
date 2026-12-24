@@ -28,6 +28,10 @@ body += '<h2>Điểm gặp gỡ</h2>\n';
 zj.encounters.forEach(e => {
   body += '<div class="sp"><h3>' + esc(e.name.vi) + '</h3><div class="mut">' + esc(e.desc.vi) + '</div><ul>' + e.sources.map(x => '<li>' + link(x) + '</li>').join('') + '</ul></div>\n';
 });
+const models = rd('models/models.json');
+body += '<h2>Mô hình 3D</h2>\n<p class="mut">Đã tối ưu (giảm lưới, nén, có con được tô lại màu theo đúng loài). Cảnh nền (trời, đất, mây, cây, làng, nước) do dự án tự dựng bằng mã.</p>\n<ul>';
+models.forEach(m => { body += '<li>“' + esc(m.title) + '”, ' + esc(m.author) + ', ' + esc(m.license) + '. <a href="' + esc(m.sourceUrl) + '" rel="noopener">Nguồn</a>' + (m.note ? '. ' + esc(m.note) : '') + '</li>\n'; });
+body += '</ul>\n';
 const nvn = sp.filter(s => s.region === 'vn').length;
 const html = `<!DOCTYPE html>
 <html lang="vi">

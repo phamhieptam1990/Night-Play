@@ -1,5 +1,27 @@
 [
  {
+  "speciesId": "boi-ca",
+  "file": "boi-ca.glb",
+  "tris": 28000,
+  "sizeKB": 152,
+  "animations": [],
+  "size": [
+   0.498,
+   0.432,
+   0.429
+  ],
+  "scale": 0.5025,
+  "forward": "+z",
+  "scaleMeters": 0.25,
+  "sci": "Alcedo atthis",
+  "author": "Pigcraft",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/common-kingfisher-flying-3d-bird-44ef45b642164284af3fe15837f0b7c6",
+  "title": "Common Kingfisher - Flying 3D Bird",
+  "attribution": "\"Common Kingfisher - Flying 3D Bird\" by Pigcraft (https://sketchfab.com/3d-models/common-kingfisher-flying-3d-bird-44ef45b642164284af3fe15837f0b7c6) is licensed under CC BY 4.0",
+  "note": "Đã nướng màu ảnh vào đỉnh rồi giảm lưới (scripts/bautroi/bake-color.js)."
+ },
+ {
   "speciesId": "buom-vua",
   "file": "buom-vua.glb",
   "tris": 19990,
@@ -27,6 +49,28 @@
   "sourceUrl": "https://sketchfab.com/3d-models/monarch-butterfly-danaus-plexippus-animated-9682aebc9f93491b9cf1d0b2f021a87f",
   "title": "Monarch Butterfly (Danaus plexippus) - Animated",
   "attribution": "\"Monarch Butterfly (Danaus plexippus) - Animated\" by Animal Animator (https://sketchfab.com/3d-models/monarch-butterfly-danaus-plexippus-animated-9682aebc9f93491b9cf1d0b2f021a87f) is licensed under CC BY 4.0"
+ },
+ {
+  "speciesId": "ca-chuon",
+  "file": "ca-chuon.glb",
+  "tris": 19997,
+  "sizeKB": 244,
+  "animations": [],
+  "size": [
+   16.494,
+   5.654,
+   11.55
+  ],
+  "scale": 0.01819,
+  "forward": "-z",
+  "scaleMeters": 0.3,
+  "sci": "Exocoetidae",
+  "note": "Mô hình minh hoạ: cá chuồn (cùng họ Exocoetidae).",
+  "author": "brio_blender",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/flying-fish-tobiuo-77e1a00a725148a1b4601b7482e60e30",
+  "title": "flying fish \"Tobiuo\"",
+  "attribution": "\"flying fish \"Tobiuo\"\" by brio_blender (https://sketchfab.com/3d-models/flying-fish-tobiuo-77e1a00a725148a1b4601b7482e60e30) is licensed under CC BY 4.0"
  },
  {
   "speciesId": "cat-lon",
@@ -105,24 +149,24 @@
  {
   "speciesId": "chuon-chuon",
   "file": "chuon-chuon.glb",
-  "tris": 19999,
-  "sizeKB": 782,
+  "tris": 19997,
+  "sizeKB": 689,
   "animations": [],
   "size": [
-   0.081,
-   0.046,
-   0.113
+   3.683,
+   1.509,
+   6.286
   ],
-  "scale": 0.79751,
+  "scale": 0.01273,
   "forward": "-x",
-  "scaleMeters": 0.09,
-  "sci": "Anax parthenope",
-  "note": "Tư thế bay, không animation.",
+  "scaleMeters": 0.08,
+  "sci": "Pantala flavescens",
+  "note": "Bản quét mẫu vật, không animation.",
   "author": "ffish.asia / floraZia.com",
   "license": "CC0",
-  "sourceUrl": "https://sketchfab.com/3d-models/cc0-lesser-emperor-dfb6e8479b9245739a66e8d1b413969d",
-  "title": "CC0 ギンヤンマ ♂ Lesser Emperor",
-  "attribution": "\"CC0 ギンヤンマ ♂ Lesser Emperor\" by ffish.asia / floraZia.com (https://sketchfab.com/3d-models/cc0-lesser-emperor-dfb6e8479b9245739a66e8d1b413969d) is licensed under CC0"
+  "sourceUrl": "https://sketchfab.com/3d-models/cc0-globe-skimmer-pantala-flavescens-93c86a9a51cd45a088edf07711dcb535",
+  "title": "CC0 ウスバキトンボ Globe Skimmer, Pantala flavescens",
+  "attribution": "\"CC0 ウスバキトンボ Globe Skimmer, Pantala flavescens\" by ffish.asia / floraZia.com (https://sketchfab.com/3d-models/cc0-globe-skimmer-pantala-flavescens-93c86a9a51cd45a088edf07711dcb535) is licensed under CC0"
  },
  {
   "speciesId": "dai-bang-dau-trang",
@@ -234,7 +278,7 @@
    2.228
   ],
   "scale": 0.02074,
-  "forward": "-z",
+  "forward": "+z",
   "scaleMeters": 0.5,
   "sci": "Larus delawarensis",
   "note": "Mô hình minh hoạ: mòng biển (họ Laridae), họ hàng nhạn biển.",
@@ -292,5 +336,29 @@
   "sourceUrl": "https://sketchfab.com/3d-models/bee-d4683f98637745f1a989bb013215c8de",
   "title": "Bee",
   "attribution": "\"Bee\" by Jakob Henerey (https://sketchfab.com/3d-models/bee-d4683f98637745f1a989bb013215c8de) is licensed under CC BY 4.0"
+ },
+ {
+  "speciesId": "qua-den",
+  "file": "qua-den.glb",
+  "tris": 2608,
+  "sizeKB": 146,
+  "animations": [
+   "Scene"
+  ],
+  "size": [
+   200,
+   91.122,
+   65.072
+  ],
+  "scale": 0.0045,
+  "forward": "-z",
+  "scaleMeters": 0.9,
+  "sci": "Corvus corax",
+  "note": "Mô hình minh hoạ: quạ (cùng họ), tô mỏ vàng chân đỏ theo chốc núi.",
+  "author": "David Clowes",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/raven-60155d61e6904e87b899a96c4c106792",
+  "title": "Raven",
+  "attribution": "\"Raven\" by David Clowes (https://sketchfab.com/3d-models/raven-60155d61e6904e87b899a96c4c106792) is licensed under CC BY 4.0"
  }
 ]
