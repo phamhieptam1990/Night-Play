@@ -48,14 +48,45 @@ function draw(g, w, h, rules) {
   });
 }
 
+/* ảnh có cảnh 3D: phòng + em + khiên ở trên, ba miếng giáp thành ba dải chữ ở dưới */
+function drawScene(g, w, h, stage, rules) {
+  const k = w / 1080;
+  g.drawImage(stage.renderer.domElement, 0, 0, w, h);
+  const shade = g.createLinearGradient(0, 0, 0, h);
+  [[0, "rgba(8,11,38,.85)"], [0.17, "rgba(8,11,38,0)"], [0.6, "rgba(8,11,38,0)"], [0.7, "rgba(8,11,38,.9)"], [1, "rgba(8,11,38,.96)"]]
+    .forEach(([at, c]) => shade.addColorStop(at, c));
+  g.fillStyle = shade;
+  g.fillRect(0, 0, w, h);
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.font = `800 ${46 * k}px ${F}`;
+  const items = rules.map((r) => wrap(g, r, 900 * k)), tall = (l) => 62 + l.length * 56;
+  let y = 1790 - items.reduce((a, l) => a + tall(l) + 24, 0);
+  items.forEach((lines) => {
+    g.fillStyle = "#4a2fa0";
+    g.beginPath();
+    g.roundRect(60 * k, y * k, 960 * k, tall(lines) * k, 40 * k);
+    g.fill();
+    g.fillStyle = "#fff";
+    lines.forEach((l, i) => g.fillText(l, w / 2, (y + 60 + i * 56) * k));
+    y += tall(lines) + 24;
+  });
+}
+
 export function setupShare(api) {
   let photo, dare;
   function shot() {
+    const st = api.s3?.stage;
+    const scene = st ? {
+      stage: st,
+      portrait: () => api.s3.freeze([-1.25, 0.15, -0.4, 1.95, 2.85, 0.9], { x: 0, y: 165, w: 540, h: 470 }),
+      restore: () => api.s3.thaw(),
+    } : {};
     openShare("photo", {
-      ready: true, sky: ["#0d0f2e", "#3a2a7a"], halo: "rgba(5,8,30,.9)", ink: "#cfd6ff", footer: "Cái điện thoại đêm nay · Tin học 10",
-      file: "khien-cua-to", alt: "Ảnh dọc chiếc điện thoại có khiên, kèm ba quy tắc: " + api.rules().join("; "),
+      ...scene, ready: true, sky: ["#0d0f2e", "#3a2a7a"], halo: "rgba(5,8,30,.9)", ink: "#cfd6ff", footer: "Cái điện thoại đêm nay · Tin học 10",
+      file: "khien-cua-to", alt: "Ảnh dọc phòng ngủ ban đêm, em có khiên che máy, kèm ba quy tắc: " + api.rules().join("; "),
       lines: [{ text: "Điện thoại của tớ", color: "#fff", size: 92, y: 170 }, { text: "có giáp rồi", color: "#7ff0c0", size: 62, y: 260 }],
-      draw: (g, w, h) => draw(g, w, h, api.rules()),
+      draw: (g, w, h) => (st ? drawScene(g, w, h, st, api.rules()) : draw(g, w, h, api.rules())),
     });
   }
   function send() {

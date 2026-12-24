@@ -27,6 +27,17 @@ export function setupShare(api) {
     sfx.tick();
     announce("Hoa màu " + NAMES[c]);
   }
+  /* ảnh 9:16: mây nào chạm vùng tiêu đề và dòng mã thì tạm ẩn, khỏi đè chữ */
+  const hidden = [];
+  function clearTitle() {
+    const canvas = stage.renderer.domElement, edge = canvas.clientHeight * 0.21;
+    for (const sky of api.garden.group.children.filter((c) => c.isGroup)) for (const cloud of sky.children) {
+      cloud.updateWorldMatrix(true, false);
+      const e = cloud.matrixWorld.elements, at = [e[12], e[13], e[14]];
+      const top = stage.project(...at)[1] - 0.65 * cloud.scale.y * stage.unit(...at);
+      if (cloud.visible && top < edge) { cloud.visible = false; hidden.push(cloud); }
+    }
+  }
   function info() {
     const p = api.p, head = source(LEVELS[LEVELS.length - 1], p).split("\n")[0];
     return {
@@ -37,8 +48,8 @@ export function setupShare(api) {
       dareTitle: "Đố bạn trồng lại vườn tớ",
       dareText: "Bạn mở link sẽ thấy các nụ hoa, phải chỉnh range() để trồng đúng những ô đó. Link chỉ chứa ba số và màu hoa.",
       ready: Object.keys(api.garden.group ? planted() : {}).length > 0,
-      portrait: () => { api.layout(3); stage.focus(null); stage.frame(api.BOX, true, 0, 0.96, api.VIEW); },
-      restore: () => api.reframe(),
+      portrait: () => { api.layout(3); stage.focus(null); stage.frame(api.BOX, true, 0, 0.96, api.VIEW); clearTitle(); },
+      restore: () => { hidden.splice(0).forEach((c) => (c.visible = true)); api.reframe(); },
       demo: (i) => { if (!i) api.play(undefined, true); },
     };
   }

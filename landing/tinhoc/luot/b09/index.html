@@ -12,8 +12,10 @@
 <link rel="stylesheet" href="b09.css">
 <link rel="stylesheet" href="screen.css">
 <link rel="stylesheet" href="vig.css">
+<link rel="modulepreload" href="/vu-tru/lib/three.module.min.js">
 </head>
 <body class="b09">
+<canvas id="gl" aria-hidden="true"></canvas>
 <div id="room" aria-hidden="true">
   <div class="win"><i class="moon"></i><i class="city"></i></div>
   <div class="lamp"><i></i></div>
@@ -25,6 +27,7 @@
   <h1 class="sr">Cái điện thoại đêm nay: bài 9, an toàn trên không gian mạng (Tin học 10)</h1>
   <p id="cap" class="cap"></p>
   <div id="play">
+    <div id="side"><div id="view"></div><p id="tag" hidden></p></div>
     <div id="phonewrap">
       <div id="phone">
         <div class="screen">
@@ -35,7 +38,6 @@
         </div>
       </div>
     </div>
-    <div id="side"><div id="view"></div><p id="tag" hidden></p></div>
   </div>
 </main>
 <button id="snd" type="button" aria-label="Âm thanh" data-k="snd">
