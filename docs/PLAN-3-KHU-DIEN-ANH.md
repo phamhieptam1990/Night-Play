@@ -21,8 +21,11 @@ Cỡ con vật đúng tỉ lệ; loài nhỏ thì đưa máy lại gần. Dữ k
 
 ## Việc
 - [ ] Q0. Tách bộ phim dùng chung + Đại Dương dùng lại (SAU khi agent chạm con vật xong).
-- [ ] R1. Rừng Xanh look + env 5 tầng, ngày/đêm. [ ] R2. phim 45 loài. [ ] R3. chạm phản ứng, âm thanh, bé.
+- [x] R1. Rừng Xanh look + env 5 tầng, ngày/đêm: Opus duyệt cảnh 24/12.
+- [ ] R1b. RÀ CON VẬT Rừng Xanh (BẮT BUỘC trước R2): tinh tinh đang dùng mô hình khỉ đột cơ bắp (SAI LOÀI) → gỡ; voọc, vượn, cu li đứng thẳng như người → tư thế thật hoặc ảnh thật; cầy mực ngả tím; hai con chồng nhau ở 10 m đêm; gợi ý trống ở 47 m đêm. Loài không có mô hình đúng: KHÔNG thả vào cảnh chung, phim dùng ảnh thật.
+- [ ] R2. phim 45 loài. [ ] R3. chạm phản ứng, âm thanh, bé.
 - [ ] T1. Bầu Trời look + env 5 tầng (giữ "Bay như chim", bay trong cảnh mới). [ ] T2. phim 39 loài. [ ] T3. như R3.
 - [ ] D1. Lòng Đất look + env 4 tầng. [ ] D2. phim 40 loài, cảnh sống dậy. [ ] D3. như R3.
 - Mỗi pha: mốc docs/state-3-khu/<RX|BT|LD>.md, Opus xem ảnh mọi tầng × điện thoại/máy tính + bảng loài, rồi commit trên máy. Cổng MOBILE-AGENT-GATE mục D.
+- Luật con vật mọi khu: đúng loài (hoặc họ hàng rất gần, ghi rõ), đúng tư thế, đúng màu, đúng tỉ lệ; sai thì bỏ khỏi cảnh, không dùng tạm.
 - Khu nào chỉ đụng thư mục khu đó; sửa engine chung thì báo Opus. Tối đa 3 agent cùng lúc.

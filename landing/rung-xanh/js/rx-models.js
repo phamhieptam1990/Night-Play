@@ -1,5 +1,5 @@
 // Kho mô hình .glb của loài theo tầng: chỉ nạp loài ở độ cao hiện tại ±12 m đang hoạt động (hàng đợi 2 tệp một lúc), thả bộ nhớ khi đi xa.
-// Cây/lá (cay-*) không đi qua kho này mà nạp một lần trong rx-plants.js; kho vẫn đọc models.json để lấy ghi công + tỉ lệ.
+// Cây/lá của cảnh nằm ở env/ (js/env); các cay-*.glb cũ không còn được vẽ. Kho vẫn đọc models.json để lấy ghi công + tỉ lệ.
 import { loadGLB, dropGLB, makeModel } from '../../kham-pha/engine/fauna/kp-gltf.js';
 import { aliasOf, range, activeNow } from './rx-alias.js';
 
