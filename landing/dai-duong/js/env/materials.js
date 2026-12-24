@@ -7,6 +7,19 @@ float envHash(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 
 float envNoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
   return mix(mix(envHash(i), envHash(i + vec2(1, 0)), f.x), mix(envHash(i + vec2(0, 1)), envHash(i + vec2(1, 1)), f.x), f.y); }
 `;
+// phim: vật đáy đứng sát máy quay tan dần (lưới hạt) thay vì thành mảng đen; 0 = tắt
+export const envCut = { value: 0 };
+function nearFade(sh) {
+  sh.uniforms.uEnvCut = envCut;
+  sh.vertexShader = 'varying float vEnvD;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+#ifdef USE_INSTANCING
+vEnvD = length(mvPosition.xyz);
+#else
+vEnvD = 1e4;
+#endif`);
+  sh.fragmentShader = 'varying float vEnvD;\nuniform float uEnvCut;\n' + sh.fragmentShader.replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+if (uEnvCut > 0.0 && smoothstep(uEnvCut * 0.7, uEnvCut, vEnvD) <= fract(52.9829 * fract(dot(gl_FragCoord.xy, vec2(0.0671, 0.00584))))) discard;`);
+}
 const VS = `#include <begin_vertex>
 { vec4 eP = vec4(transformed, 1.0); vec3 eN = objectNormal;
 #ifdef USE_INSTANCING
@@ -62,9 +75,11 @@ export function groundMaterial(THREE, patch, o) {
     const decl = 'varying float vRock;\nvarying vec3 vEnvP, vEnvN;\nuniform sampler2D tA, tAn, tB, tBn;\nuniform float uSA, uSB, uRipple, uStrata;\n'
       + 'uniform vec3 uTintA, uTintB, uAlgae, uCrust;\nfloat gEnvRock;\n';
     sh.fragmentShader = decl + NOISE + sh.fragmentShader.replace('#include <map_fragment>', MAP_FS).replace('#include <normal_fragment_maps>', NOR_FS);
+    nearFade(sh);
   };
+  mat.userData.u = u;
   mat.customProgramCacheKey = () => 'env-ground';
-  if (deep) { const L = lookOf(THREE, mat); L.fx.set(desat, 0, 1); }   // đáy sâu: khử màu nâu, không bóng, không viền
+  if (deep) { const L = lookOf(THREE, mat); L.fx.set(desat, 0, 1, 0); }   // đáy sâu: khử màu nâu, không bóng, không viền
   return patch(mat);
 }
 // san hô, cỏ, hải quỳ: tối dần về chân (che khuất), sway > 0 thì ngọn đung đưa theo sóng
@@ -85,7 +100,10 @@ transformed.z += sin(uEnvT * 0.8 + ph * 1.3 + position.z * 9.0) * a * 0.6; }`);
     sh.fragmentShader = 'varying float vEnvH;\nvarying vec3 vEnvQ;\n' + NOISE + sh.fragmentShader.replace('#include <map_fragment>',
       `#include <map_fragment>\ndiffuseColor.rgb *= ${(1 - foot).toFixed(2)} + ${foot.toFixed(2)} * smoothstep(0.0, 0.45, vEnvH);`
       // mặt nhám lỗ chỗ như san hô thật (bản quét giảm tam giác trông nhẵn như nhựa)
-      + `\n{ vec2 q = vEnvQ.xz * 38.0 + vEnvQ.y * 23.0; diffuseColor.rgb *= 0.62 + 0.5 * envNoise(q) + 0.26 * envNoise(q * 3.1 + 7.0); }`);
+      + `\n{ vec2 q = vEnvQ.xz * 38.0 + vEnvQ.y * 23.0; diffuseColor.rgb *= 0.62 + 0.5 * envNoise(q) + 0.26 * envNoise(q * 3.1 + 7.0); }`
+      // bản quét có mảng gần đen: nâng đáy tối để không thành lỗ đen trong khung hình
+      + `\ndiffuseColor.rgb += vec3(0.05, 0.047, 0.04) * (1.0 - smoothstep(0.0, 0.09, dot(diffuseColor.rgb, vec3(.3, .59, .11))));`);
+    nearFade(sh);
   };
   mat.customProgramCacheKey = () => 'env-life' + sway + ':' + foot;
   return patch(mat);

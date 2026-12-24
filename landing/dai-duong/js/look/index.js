@@ -7,6 +7,12 @@ import { createBackdrop } from './backdrop.js';
 import { createParticles } from './particles.js';
 import { createPost } from './post.js';
 
+// hệ số màu nước/nắng và chỉnh màu cuối theo sinh cảnh lạnh
+const COLD = {
+  polar: { water: [0.5, 0.7, 0.9], tint: [0.93, 0.97, 1], caus: 0.2 },
+  temperate: { water: [0.7, 0.9, 0.86], tint: [0.97, 1, 0.98], caus: 0.7 }
+};
+
 export function createLook({ THREE, R, scene, camera, quality }) {
   const U = makeUniforms(THREE), patch = makePatcher(U, THREE), renderer = R.renderer;
   createBackdrop(THREE, scene, U);
@@ -17,14 +23,21 @@ export function createLook({ THREE, R, scene, camera, quality }) {
   const lin = (c, a) => c.setRGB(a[0] / 255, a[1] / 255, a[2] / 255, THREE.SRGBColorSpace);
   const off = new THREE.Vector3(), aim = new THREE.Vector3(), size = new THREE.Vector2();
   const rimCold = new THREE.Color(0.11, 0.3, 0.55);
+  let cold = null, depthNow = 12;
   let focus = 0;   // khoảng cách chủ thể: đèn tàu chúi vào đó (0 = mặc định)
   const sm = (a, b, x) => Math.min(1, Math.max(0, (x - a) / (b - a)));
   const patchAll = (o) => { if (o.material) { if (Array.isArray(o.material)) o.material.forEach(patch); else patch(o.material); } };
   const api = {
     patch, uniforms: U, particles, post,
     setFocus(d) { focus = d || 0; },
+    // sinh cảnh phim: biển lạnh ngả xanh thép, ít vân sáng; cực có băng trên mặt
+    setBiome(name) { cold = COLD[name] || null; U.uDdIce.value = name === 'polar' ? 1 : 0; api.setDepth(depthNow); },
     setDepth(m) {
-      p = paramsAt(m);
+      p = paramsAt(m); depthNow = m;
+      if (cold) {
+        for (const k of ['up', 'hor', 'down', 'sun']) p[k] = p[k].map((v, i) => Math.round(v * cold.water[i]));
+        p.caus *= cold.caus; p.tint = p.tint.map((v, i) => Math.round(v * cold.tint[i]));
+      }
       lin(U.uDdUp.value, p.up); lin(U.uDdHor.value, p.hor); lin(U.uDdDown.value, p.down); lin(U.uDdSun.value, p.sun);
       U.uDdDens.value = p.dens; U.uDdEmis.value = p.emis; U.uDdCaus.value = p.caus * 1.1; U.uDdSurf.value = p.surf;
       U.uDdSurfY.value = Math.min(60, Math.max(6.5, m)); U.uDdRays.value = p.rays * (S.reduceMotion ? 0.7 : 1); U.uDdLamp.value = p.lamp;

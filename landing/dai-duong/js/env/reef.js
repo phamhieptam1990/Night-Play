@@ -15,7 +15,8 @@ export async function buildReef({ THREE, quality, patch, assets, time }) {
   const M = Object.fromEntries(REEF_KINDS.map((k, i) => [k, models[i]]));
   const mob = quality.mobile, thin = Math.max(0.45, 1 - 0.18 * quality.degrade), aspect = innerWidth / innerHeight;
   const group = new THREE.Group(), B = layout(), H = makeHeight(B), rnd = rng(5);
-  const add = (o, tiny) => { if (o) { o.userData.small = !!tiny; o.userData.movable = true; group.add(o); } }, front = foreground(H, aspect);
+  // warm: sinh vật rạn nhiệt đới (san hô, hải quỳ, cỏ biển) — ẩn khi phim quay loài vùng biển lạnh
+  const add = (o, tiny, warm) => { if (o) { o.userData.small = !!tiny; o.userData.movable = true; o.userData.warm = !!warm; group.add(o); } }, front = foreground(H, aspect);
   const gmat = groundMaterial(THREE, patch, { sand, rock, tintA: 0xe6ddc8, tintB: 0x928a7a, algae: 0x9aa478, crust: 0xd09a92, ripple: 0.42 });
   const land = terrain(THREE, gmat, { nx: mob ? 68 : 118, nz: mob ? 80 : 126, inner: mob ? 17 : 27, deep: mob ? 36 : 44, h: H.h, rock: H.rock });
   add(land);
@@ -51,12 +52,12 @@ export async function buildReef({ THREE, quality, patch, assets, time }) {
   for (const k of REEF_KINDS) {
     const m = M[k]; if (!hi[k] && !lo[k]) continue;
     const mat = lifeMaterial(THREE, patch, { map: m.map, alpha: m.alpha, foot: 0.5, sway: k === 'quat' ? 0.09 : 0, time });
-    if (hi[k]) add(instanced(THREE, m.hi.clone(), mat, hi[k]));
-    if (lo[k]) add(instanced(THREE, m.lo.clone(), mat, lo[k]));
+    if (hi[k]) add(instanced(THREE, m.hi.clone(), mat, hi[k]), false, true);
+    if (lo[k]) add(instanced(THREE, m.lo.clone(), mat, lo[k]), false, true);
     if (k === 'la' && (hi[k] || lo[k])) group.children.at(-1).userData.movable = false;   // phiến lá nhìn gần lộ cạnh: không kéo về chỗ quay phim
   }
 
-  for (const o of cover({ THREE, patch, time, B, H, seen, mob, thin, rockMat: gmat })) add(o, true);
+  cover({ THREE, patch, time, B, H, seen, mob, thin, rockMat: gmat }).forEach((o, i) => add(o, true, i < 2));   // hai lớp đầu là san hô, lớp sau là đá
 
   // cỏ biển thành thảm trên cát, hải quỳ nép chân đá
   const grass = [], anem = [];
@@ -69,20 +70,30 @@ export async function buildReef({ THREE, quality, patch, assets, time }) {
     }
   }
   const smat = lifeMaterial(THREE, patch, { vertexColors: true, sway: 0.22, time, foot: 0.45 });
-  add(instanced(THREE, grassGeometry(THREE, rng(2), mob ? 10 : 16), smat, grass.filter(seen).slice(0, Math.floor((mob ? 42 : 90) * thin))), true);
+  add(instanced(THREE, grassGeometry(THREE, rng(2), mob ? 10 : 16), smat, grass.filter(seen).slice(0, Math.floor((mob ? 42 : 90) * thin))), true, true);
   if (grass.length) group.children.at(-1).userData.movable = false;   // phim: lá cỏ sát máy quay thành vệt que
   for (const b of B.filter((b) => b.z > -24)) for (let i = 0; i < 4; i++) {
     const a = rnd() * 3.14, x = b.x + Math.cos(a) * b.r * (0.5 + rnd() * 0.45), z = b.z + Math.sin(a) * b.r * (0.5 + rnd() * 0.45), s = 0.3 + rnd() * 0.3;
     anem.push({ x, z, y: H.h(x, z) - 0.03, s, ry: rnd() * 6.28, color: [0xd8d0c4, 0xa8b098, 0xb89484, 0x9c94a0][Math.floor(rnd() * 4)], lum: 0.85 });
   }
   const amat = lifeMaterial(THREE, patch, { vertexColors: true, sway: 0.16, time, foot: 0.3, double: false });
-  add(instanced(THREE, anemoneGeometry(THREE, rng(9), mob ? 30 : 70), amat, anem.filter(seen).slice(0, Math.floor((mob ? 8 : 20) * thin))), true);
+  add(instanced(THREE, anemoneGeometry(THREE, rng(9), mob ? 30 : 70), amat, anem.filter(seen).slice(0, Math.floor((mob ? 8 : 20) * thin))), true, true);
   if (anem.length) group.children.at(-1).userData.movable = false;   // phim: không kéo hải quỳ về sát máy
 
   const bmat = blobMaterial(THREE, patch);
-  add(blobs(THREE, bmat, shade, H.h), true);
+  add(blobs(THREE, bmat, shade, H.h), true, true);
   group.children.at(-1).userData.movable = false;   // bóng không dời theo
   // rạn chìm: bỏ dần lớp nhỏ, rồi san hô/đá, cuối cùng chỉ còn sườn dốc mờ (đã tan trong nước thì tắt hẳn để khỏi tốn)
   const solid = group.children.filter((o) => o !== land), small = solid.filter((o) => o.userData.small);
-  return { group, heightAt: H.h, update(dt, t, y = 0) { for (const o of solid) o.visible = y > -12; for (const o of small) o.visible = y > -7; } };
+  // biển ôn đới: bỏ sinh vật nhiệt đới, đá và cát ngả xám xanh
+  const u = gmat.userData.u, warmTint = [u.uTintA, u.uTintB, u.uAlgae, u.uCrust].map((c) => c.value.clone());
+  let cold = false;
+  function biome(name) {
+    cold = name === 'temperate';
+    const set = cold ? [0xaab0a4, 0x767c70, 0x8c9a6c, 0xffffff] : null;
+    [u.uTintA, u.uTintB, u.uAlgae, u.uCrust].forEach((c, i) => (set ? c.value.set(set[i]) : c.value.copy(warmTint[i])));
+    for (const o of solid) if (o.userData.warm) o.visible = !cold;
+  }
+  return { group, heightAt: H.h, biome, update(dt, t, y = 0) {
+    for (const o of solid) o.visible = y > -12 && !(cold && o.userData.warm); for (const o of small) o.visible = y > -7 && !(cold && o.userData.warm); } };
 }

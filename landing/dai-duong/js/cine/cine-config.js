@@ -21,21 +21,23 @@ export const SPECIES = {
   'rua-bien-xanh': { depth: 8 }, 'rua-do-mi': { depth: 10 },
   'manta-rif': { depth: 12 }, 'manta-khong-lo': { depth: 25 },
   'ca-heo-mui-chai': { school: 3 },
-  'ca-heo-trang': { model: 'ca-heo-mui-chai', school: 2, tint: [2.5, 1.8, 1.85], lift: 0.22,
+  'ca-heo-trang': { model: 'ca-heo-mui-chai', school: 2,
     note: { vi: 'Dựng từ mô hình cá heo mũi chai (họ gần), tô màu trắng hồng.', en: 'Built from a bottlenose dolphin model (a close relative), tinted pinkish white.' } },
   'ca-voi-sat-orca': { school: 2, diver: true }, 'ca-voi-lung-gu': { diver: true }, 'ca-voi-xanh': { diver: true, depth: 20 },
-  'ca-nha-tang': { diver: true, depth: 420 }, 'ca-map-trang': { diver: true, depth: 14 },
+  'ca-nha-tang': { diver: true, depth: 420, light: [2.4, 4.5] }, 'ca-map-trang': { diver: true, depth: 14 },
   'ca-map-chop-den': { depth: 6 },
   'bach-tuoc-thuong': { body: 'bottom', floor: true, depth: 10 },
   'bo-bien': { body: 'animal', depth: 9 },
   'rai-ca-bien': { model: 'rai-ca-bien', depth: 5, rough: 0.9, note: { vi: 'Mô hình minh hoạ rái cá biển.', en: 'Illustrative sea otter model.' } },
-  'hai-cau-weddell': { depth: 14 }, 'hai-cau-bao': { depth: 14 },
-  'chim-canh-cut-hoang-de': { school: 2, pitch: -1.45, depth: 12, smooth: true },
-  'chim-canh-cut-adelie': { school: 3, pitch: -1.45, depth: 12 },
+  'hai-cau-weddell': { depth: 7 }, 'hai-cau-bao': { depth: 7 },
+  'chim-canh-cut-hoang-de': { school: 2, pitch: -1.45, depth: 7, smooth: true },
+  'chim-canh-cut-adelie': { school: 3, pitch: -1.45, depth: 7 },
   'chim-canh-cut-chau-phi': { school: 2, clip: A.clip, depth: 8 },
   'ca-ngua-kuda': { body: 'bottom', hover: true, depth: 8 },
   'ca-mat-thung': { depth: 700 },   // dải sống rộng 16–1.267 m nhưng là loài vùng chạng vạng
-  'ca-bo-lieu': { depth: 12 }, 'ca-thien-than': { depth: 10 },
+  'ca-bo-lieu': { depth: 12 }, 'ca-thien-than': { depth: 10,
+    note: { vi: 'Mô hình minh hoạ: bản quét cá thiên thần họ gần, vẽ lại hoa văn cá hoàng đế.',
+      en: 'Illustrative model: a scan of a related angelfish, repainted with the emperor pattern.' } },
   'ca-ba-chan': { body: 'bottom', floor: true, depth: 4500 },
   // cá ốc: mô hình minh hoạ dựng thủ tục (scripts/daiduong/build-snailfish.js)
   'ca-oc-mariana': { depth: 7000, rough: 0.85 }, 'ca-oc-kermadec': { depth: 6700, rough: 0.85 },
@@ -46,7 +48,7 @@ export const SPECIES = {
   'giun-ong-khong-lo': { floor: true, school: 3, depth: 2500, tint: [0.72, 0.66, 0.64] },
   'ca-quy-den': { depth: 1500, clip: /defualt|default/i },
   'muc-ma-ca-rong': { body: 'soft' },
-  'ca-nuot-chung': { depth: 1800 }
+  'ca-nuot-chung': { depth: 1800, light: [4.6, 7] }
 };
 
 export function planOf(sp) {
@@ -54,5 +56,6 @@ export function planOf(sp) {
   // độ sâu quay: loài vùng sáng quay gần mặt nước cho đủ nắng; loài sâu quay giữa dải sống
   const depth = c.depth ?? (d.min < 40 && d.max <= 1300 ? Math.max(d.min, Math.min(14, d.max)) : Math.round((d.min + d.max) / 2));
   const seq = BODIES[body].seq.filter((s) => s !== 'scale' || c.diver);
-  return { ...c, body, depth: Math.max(d.min, Math.min(d.max, depth)), wave: c.wave || BODIES[body].wave, seq, floor: !!c.floor };
+  // biome (species.json): 'polar' | 'temperate' | 'open'; không ghi = rạn/biển ấm
+  return { ...c, biome: sp.biome || null, body, depth: Math.max(d.min, Math.min(d.max, depth)), wave: c.wave || BODIES[body].wave, seq, floor: !!c.floor };
 }

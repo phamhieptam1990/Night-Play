@@ -69,7 +69,7 @@ Gõ lệnh như cũ (picks.js có thêm `fwd` hướng đầu, `rotX` dựng đ�
 | ca-oc-mariana | ca-oc-mariana.glb | CC0   Tanaka's Snailfish, Liparis tanaka | ffish.asia / floraZia.com | CC0 | 19996 | 936 | 0 | -x |
 | ca-ran-viper | ca-ran-viper.glb | Pacific Viperfish | redsonder1000 | CC BY 4.0 | 2324 | 196 | 1 | -x |
 | ca-rang-nanh | ca-rang-nanh.glb | Common Fangtooth | TheMonsterHighFan2002 | CC BY 4.0 | 16939 | 228 | 0 | +z |
-| ca-thien-than | ca-thien-than.glb | CC0   Blue-striped Angelfish | ffish.asia / floraZia.com | CC0 | 19998 | 484 | 0 | -x |
+| ca-thien-than | ca-thien-than.glb | CC0   Blue-striped Angelfish | ffish.asia / floraZia.com | CC0 | 19998 | 386 | 0 | -x |
 | ca-voi-sat-orca | ca-voi-sat-orca.glb | Killer Whale | Trouvaille | CC BY 4.0 | 3072 | 53 | 1 | +z |
 | chim-canh-cut-adelie | chim-canh-cut-adelie.glb | Walking Adelie Penguin | heydotory | CC BY 4.0 | 15724 | 268 | 1 | +z |
 | chim-canh-cut-hoang-de | chim-canh-cut-hoang-de.glb | Emperor Penguin Looking Around | yinjo | CC BY 4.0 | 3106 | 193 | 1 | +z |
@@ -82,7 +82,7 @@ Gõ lệnh như cũ (picks.js có thêm `fwd` hướng đầu, `rotX` dựng đ�
 | rua-do-mi | rua-do-mi.glb | hawksbill turtle (Eretmochelys imbricata | lucas B. | CC BY-SA 4.0 | 1684 | 147 | 1 | -z |
 | tho-lan (thanh so sanh, khong phai loai) | tho-lan.glb | Scuba Diver | turelljc | CC BY 4.0 | 19990 | 739 | 0 | +z |
 
-Ghi chú: ca-oc-mariana.glb dùng cho Mariana, ca-oc-kermadec.glb cho Kermadec (cùng loài cá ốc quét Tanaka, hai mẫu khác nhau; thay thế gần đúng). ca-chuot-vuc = cá Japanese grenadier (thay cho grenadier vực thẳm). amphipod = Cystisoma (hyperiid, trong mờ), gần đúng cho amphipod vực thẳm. ca-thien-than = Blue-striped angelfish (không phải hoàng đế, gần đúng). hai-cau-weddell: bản tĩnh (bỏ morph 4.7 MB). muc-khong-lo.glb cũ (Ethan, giả tưởng) không còn dùng; species muc-khong-lo trỏ muc-khong-lo-that.glb.
+Ghi chú: ca-oc-mariana.glb dùng cho Mariana, ca-oc-kermadec.glb cho Kermadec (cùng loài cá ốc quét Tanaka, hai mẫu khác nhau; thay thế gần đúng). ca-chuot-vuc = cá Japanese grenadier (thay cho grenadier vực thẳm). amphipod = Cystisoma (hyperiid, trong mờ), gần đúng cho amphipod vực thẳm. ca-thien-than = bản quét Blue-striped angelfish CC0 (họ gần), bỏ ảnh quét và vẽ lại hoa văn cá hoàng đế bằng scripts/daiduong/paint-emperor.js (ghi "mô hình minh hoạ" trong phim); Sketchfab không có bản CC đúng loài (tìm 2026-12-24). hai-cau-weddell: bản tĩnh (bỏ morph 4.7 MB). muc-khong-lo.glb cũ (Ethan, giả tưởng) không còn dùng; species muc-khong-lo trỏ muc-khong-lo-that.glb.
 Loại: Vampire Squid Razan Negm (hình nón), Barreleye (orange hoạt hình), tôm ffish (quét 525k tam giác, giảm còn mảng phẳng), Mariana Snailfish fishguy (bộ xương), Sea Otter skull.
 Vẫn thiếu (dùng low-poly tự dựng): tom-mu-thuy-nhiet (tôm thủy nhiệt), ca-mat-thung (cá mắt thùng), tao-be-khong-lo (tảo bẹ), manta-khong-lo (có thể dùng lại ca-duoi-manta.glb), ca-heo-trang (có thể dùng lại ca-heo-mui-chai.glb), cá voi lưng gù/xanh khác (bản hiện tại giữ nguyên, chưa thấy bản đẹp hơn).
 

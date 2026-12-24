@@ -51,6 +51,12 @@ html:not(.dd-kb) .kp-ui2 .dd-cine :focus-visible { outline: none; }
 @media (orientation: portrait) { .dd-cine-photo .dd-photo-front { top: 4%; height: 56%; } }
 @media (orientation: landscape) { .dd-cine-photo .dd-photo-front { top: 6%; height: 64%; } }
 
+/* phim chỉ có ảnh thật: phủ tối nửa dưới để tên/tiêu đề đọc được trên ảnh sáng (≥4,5:1) */
+.dd-cine-photo::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(rgba(0, 7, 13, 0) 34%, rgba(0, 7, 13, .66) 52%, rgba(0, 7, 13, .84) 66%, rgba(0, 7, 13, .9)); }
+@media (orientation: landscape) and (max-height: 500px) { .dd-cine-photo::after { background: linear-gradient(90deg, rgba(0, 7, 13, .86) 36%, rgba(0, 7, 13, 0) 62%),
+  linear-gradient(rgba(0, 7, 13, 0) 45%, rgba(0, 7, 13, .84)); } }
+
 /* màn rộng: chữ bên trái, điều khiển bên phải cùng một hàng đáy; khối chữ thấp để con vật có chỗ */
 @media (orientation: landscape) {
   .dd-cine-bottom { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 20px; }

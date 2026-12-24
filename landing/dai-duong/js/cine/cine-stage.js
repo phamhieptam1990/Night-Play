@@ -37,7 +37,8 @@ export function createStage(THREE, scene, camera) {
       scene.add(sub.root, motes, rig);
       const L = sub.length, ground = plan.floor, hover = plan.hover;
       // ánh sáng: nước nông nắng đã đủ, phim chỉ thêm đèn viền; nước sâu thêm đèn khoá nhẹ (đèn tàu nằm ở look/)
-      const deep = depth > 600; key.intensity = deep ? 3.6 : 0.5; rim.intensity = deep ? 4.2 : 0.7; key.color.set(deep ? 0xdfefff : 0xfff4de); rim.color.set(deep ? 0x5fa8ff : 0xbfe9ff);
+      const deep = depth > 600; key.intensity = deep ? 3.6 : 0.5; rim.intensity = deep ? 4.2 : 0.7; if (plan.light) [key.intensity, rim.intensity] = plan.light;
+      key.color.set(deep ? 0xdfefff : 0xfff4de); rim.color.set(deep ? 0x5fa8ff : 0xbfe9ff);
       if (ground || hover) {
         const s = clearSpot(Math.max(0.6, L)) || { x: 0, z: -5, y: null };
         const y = s.y == null ? -1 : s.y + (hover ? sub.height * 0.62 + L * 0.35 : -sub.box.min[1] - sub.height * 0.02);

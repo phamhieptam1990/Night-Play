@@ -235,6 +235,7 @@
   },
   {
    "id": "manta-khong-lo",
+   "biome": "open",
    "name": {
     "vi": "Cá đuối manta khổng lồ",
     "en": "Giant oceanic manta ray"
@@ -680,6 +681,7 @@
   },
   {
    "id": "ca-voi-sat-orca",
+   "biome": "open",
    "name": {
     "vi": "Cá voi sát thủ (orca)",
     "en": "Killer whale (orca)"
@@ -738,6 +740,7 @@
   },
   {
    "id": "ca-voi-lung-gu",
+   "biome": "open",
    "name": {
     "vi": "Cá voi lưng gù",
     "en": "Humpback whale"
@@ -801,6 +804,7 @@
   },
   {
    "id": "ca-voi-xanh",
+   "biome": "open",
    "name": {
     "vi": "Cá voi xanh",
     "en": "Blue whale"
@@ -860,6 +864,7 @@
   },
   {
    "id": "hai-cau-weddell",
+   "biome": "polar",
    "name": {
     "vi": "Hải cẩu Weddell",
     "en": "Weddell seal"
@@ -915,6 +920,7 @@
   },
   {
    "id": "chim-canh-cut-hoang-de",
+   "biome": "polar",
    "name": {
     "vi": "Chim cánh cụt hoàng đế",
     "en": "Emperor penguin"
@@ -973,6 +979,7 @@
   },
   {
    "id": "chim-canh-cut-adelie",
+   "biome": "polar",
    "name": {
     "vi": "Chim cánh cụt Adélie",
     "en": "Adélie penguin"
@@ -1025,6 +1032,7 @@
   },
   {
    "id": "hai-cau-bao",
+   "biome": "polar",
    "name": {
     "vi": "Hải cẩu báo",
     "en": "Leopard seal"
@@ -1076,6 +1084,7 @@
   },
   {
    "id": "rai-ca-bien",
+   "biome": "temperate",
    "name": {
     "vi": "Rái cá biển",
     "en": "Sea otter"
@@ -2155,6 +2164,7 @@
   },
   {
    "id": "ca-map-trang",
+   "biome": "temperate",
    "name": {
     "vi": "Cá mập trắng",
     "en": "Great white shark"
@@ -2273,6 +2283,7 @@
   },
   {
    "id": "chim-canh-cut-chau-phi",
+   "biome": "temperate",
    "name": {
     "vi": "Chim cánh cụt châu Phi",
     "en": "African penguin"

@@ -12,6 +12,8 @@ const ALBEDO = `#include <alphatest_fragment>
 {
   float ddLum = dot(diffuseColor.rgb, vec3(.3, .59, .11));
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(ddLum), uDdFx.x) * uDdTint;
+  // tô phủ màu da (cá heo trắng hồng): mắt và khe tối giữ nguyên
+  diffuseColor.rgb = mix(diffuseColor.rgb, uDdTint * (0.78 + ddLum), uDdFx.w * smoothstep(0.004, 0.03, ddLum));
   if (uDdFx.y > 0.001) {
     float ddM = ddNoise(vDdOp.xy * 9.0 + vDdOp.z * 5.0) * 0.65 + ddNoise(vDdOp.xz * 31.0 + vDdOp.y * 17.0) * 0.35;
     diffuseColor.rgb *= 1.0 + (ddM - 0.5) * uDdFx.y * 2.0;
@@ -34,6 +36,9 @@ outgoingLight -= totalEmissiveRadiance * (1.0 - uDdEmis);
     ddLit *= exp(-vec3(0.042, 0.008, 0.0) * max(length(uDdLampPos - vDdWp) - 4.0, 0.0));   // nước hút đỏ trên đường đi của đèn
     outgoingLight += ddLit / (1.0 + ddLit * 0.55);   // nén vùng sáng: vật màu rực không cháy
   }
+  // ánh nước hắt: mặt khuất nắng nhận màu nước xung quanh, không thành mảng đen (chỉ bật trong phim)
+  vec3 ddB = mix(uDdHor, uDdUp, 0.4);
+  outgoingLight += (ddAlb * 0.85 + 0.018) * mix(ddB, vec3(dot(ddB, vec3(.33))), 0.65) * uDdFill * (1.0 - 0.7 * max(ddN_.y, 0.0));   // bớt ám xanh để cam/đỏ không ngả ô-liu
   float ddF = 1.0 - abs(dot(ddN_, ddV));
   outgoingLight += ddAlb * vec3(0.62, 0.7, 0.86) * uDdSss * (0.55 + 0.75 * ddF);   // da mỏng cho sáng xuyên: mặt khuất không thành mảng đen
   // đáy trong vùng tối không có viền (nếu không, mặt nhìn xiên thành mảng xanh phẳng)
@@ -50,7 +55,7 @@ if (!(outgoingLight.r + outgoingLight.g + outgoingLight.b < 3000.0)) outgoingLig
 
 // thông số bề mặt riêng từng vật liệu: ddMat = (bóng, viền, tán xạ mềm, trong mờ), ddFx = (khử màu, loang đốm, là đáy), ddTint
 export function lookOf(THREE, mat) {
-  return (mat.userData.ddLook ||= { sss: { value: 0 }, mat: new THREE.Vector4(1, 1, 0, 0), fx: new THREE.Vector3(), tint: new THREE.Vector3(1, 1, 1) });
+  return (mat.userData.ddLook ||= { sss: { value: 0 }, mat: new THREE.Vector4(1, 1, 0, 0), fx: new THREE.Vector4(0, 0, 0, 0), tint: new THREE.Vector3(1, 1, 1) });
 }
 
 export function makePatcher(U, THREE) {
@@ -77,7 +82,7 @@ export function makePatcher(U, THREE) {
       let head = 'varying vec3 vDdWp, vDdOp;\n' + WATER, fs = sh.fragmentShader;
       if (lit) {
         Object.assign(sh.uniforms, { uDdMat: { value: own_.mat }, uDdFx: { value: own_.fx }, uDdTint: { value: own_.tint }, uDdSss: own_.sss });
-        head += 'uniform float uDdTime, uDdCaus, uDdEmis, uDdSss;\nuniform vec3 uDdSun, uDdRim, uDdFx, uDdTint;\nuniform vec4 uDdMat;\n' + NOISE + CAUSTIC + LAMP;
+        head += 'uniform float uDdTime, uDdCaus, uDdEmis, uDdSss, uDdFill;\nuniform vec3 uDdSun, uDdRim, uDdTint;\nuniform vec4 uDdMat, uDdFx;\n' + NOISE + CAUSTIC + LAMP;
         fs = fs.replace('#include <alphatest_fragment>', ALBEDO).replace('#include <opaque_fragment>', LIT);
       }
       const out = add ? 'gl_FragColor.rgb *= exp(-(uDdAbs + uDdDens) * max(length(vDdWp - cameraPosition) - uDdNear, 0.0));'

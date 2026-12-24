@@ -21,6 +21,7 @@ module.exports = [
   { id: 'ca-voi-sat-orca', len: 7, fwd: '+z', uid: '63b680d7e58f463a9868ed7bf163094a', alt: 'b6a855d2fd0c4e669f89b51c9615c1b9' },
   { id: 'bo-bien', len: 3, fwd: '+z', uid: '17bdf341fcc047888935f67a05dd2fea' },
   { id: 'ca-ngua-kuda', len: 0.3, fwd: '+z', uid: 'a803bd39df534becb587453c27a0a9a9', alt: '952f35a14f2e4fc0937325ecc09f8175' },
+  // ca-thien-than: bản quét là loài họ gần (cá thiên thần sọc xanh); tải xong chạy tiếp paint-emperor.js để vẽ hoa văn hoàng đế
   { id: 'ca-thien-than', len: 0.4, fwd: '-x', uid: 'a5c0bb6877184e698c1992e5ce1a69d0' },
   { id: 'ca-bo-lieu', len: 0.3, fwd: '-x', uid: '701f33ba0db84058900232bf7ee91fec' },
   // bach-tuoc-thuong: tải xong chạy tiếp build-octopus.js (nướng màu vào đỉnh); rua-do-mi: chạy tiếp tint-turtle.js

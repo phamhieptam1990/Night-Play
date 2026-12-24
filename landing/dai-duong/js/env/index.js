@@ -4,6 +4,7 @@ import { createAssets } from './assets.js';
 import { disposeGroup } from './build.js';
 import { buildReef, reefKeys } from './reef.js';
 import { focusPart } from './focus.js';
+import { envCut } from './materials.js';
 
 const lazy = (path, fn, keys) => ({ build: async (ctx) => (await import(path))[fn](ctx), keys });
 // off(d): nền lệch bao nhiêu mét so với chỗ đứng (âm = chìm khỏi khung); near(d): có nên dựng sẵn không
@@ -18,7 +19,8 @@ const ZONES = [
 
 export function createEnv({ THREE, scene, quality, patch }) {
   const assets = createAssets(THREE), time = { value: 0 }, live = new Map();
-  let depth = 12, first = true, done, spot = null;
+  let depth = 12, first = true, done, spot = null, biome = null;
+  const open = (z) => (biome === 'open' || biome === 'polar') && z.id === 'reef';   // phim loài biển khơi/vùng cực: nước mở, không đáy rạn
   const ready = new Promise((r) => { done = r; });
   async function load(z) {
     const slot = { zone: z, y: z.off(depth), part: null, dead: false };
@@ -28,6 +30,7 @@ export function createEnv({ THREE, scene, quality, patch }) {
       if (slot.dead) { disposeGroup(part.group); return; }
       slot.part = part; slot.y = z.off(depth); part.group.position.y = slot.y; part.group.visible = z.show(depth) || slot.y > (z.keep ?? -34); part.update?.(0, 0, slot.y); scene.add(part.group);
       if (spot) focusPart(THREE, part, spot);
+      part.biome?.(biome);
     } catch (e) { console.warn('env ' + z.id + ':', e.message); live.delete(z.id); }
     done();
   }
@@ -67,16 +70,23 @@ export function createEnv({ THREE, scene, quality, patch }) {
         if (!s.part) continue;
         const goal = s.zone.off(depth);
         s.y += (goal - s.y) * (1 - Math.exp(-Math.min(dt, 0.05) * 3)); if (Math.abs(goal - s.y) < 0.02) s.y = goal;
-        const g = s.part.group; g.position.y = s.y; g.visible = s.zone.show(depth) || s.y > (s.zone.keep ?? -34);   // sâu hơn nữa thì đã tan trong nước
+        const g = s.part.group; g.position.y = s.y; g.visible = !open(s.zone) && (s.zone.show(depth) || s.y > (s.zone.keep ?? -34));   // sâu hơn nữa thì đã tan trong nước
         if (g.visible) s.part.update?.(dt, t, s.y);
       }
     },
     // phim từng loài: gom vật đáy quanh chỗ quay; null = trả về như cũ
     // đưa đáy về đúng chỗ ngay (phim che màn khi chuyển): không thì đặt con vật lúc sàn còn đang trồi lên
-    settle() { for (const s of live.values()) if (s.part) { s.y = s.zone.off(depth); s.part.group.position.y = s.y; s.part.group.visible = s.zone.show(depth) || s.y > (s.zone.keep ?? -34); } },
+    settle() {
+      for (const s of live.values()) if (s.part) {
+        s.y = s.zone.off(depth); s.part.group.position.y = s.y; s.part.group.visible = !open(s.zone) && (s.zone.show(depth) || s.y > (s.zone.keep ?? -34));
+      }
+    },
+    // phim từng loài: sinh cảnh theo dữ liệu loài; null = rạn nhiệt đới như cảnh chung
+    biome(name) { biome = name || null; for (const s of live.values()) s.part?.biome?.(biome); },
+    cut(d) { envCut.value = d; },
     focus(next) { spot = next; for (const s of live.values()) if (s.part) focusPart(THREE, s.part, spot); },
     heightAt(x, z) {
-      for (const s of live.values()) if (s.part && s.zone.show(depth) && s.y > -6) return s.part.heightAt(x, z) + s.y;
+      for (const s of live.values()) if (s.part && !open(s.zone) && s.zone.show(depth) && s.y > -6) return s.part.heightAt(x, z) + s.y;
       return null;
     }
   };

@@ -48,8 +48,14 @@ export function createCine({ root, scene, species, narr, extras, card, ambient }
   function photoCredit() { const p = photo.current; if (p) ui.credit(t('dd.cine.photo', { who: p.author, lic: p.license }) + (p.note ? ' · ' + tr(p.note) : '')); }
   // vùng có đáy: chờ js/env dựng xong (tối đa 3,5 s) rồi mới đặt con vật
   async function floorReady(d, token) {
-    if (!(d < 40 || (d > 2200 && d < 2800) || d > 4000)) return;
+    if (['open', 'polar'].includes(plan.biome) || !(d < 40 || (d > 2200 && d < 2800) || d > 4000)) return;
     for (let i = 0; i < 35 && token === gen; i++) { scene.env?.settle?.(); if (scene.env?.heightAt(0, -5) != null) break; await new Promise((ok) => setTimeout(ok, 100)); }
+  }
+  // sinh cảnh + ánh nước hắt theo loài đang quay; null = trả cảnh chung về như cũ
+  function biome(p) {
+    scene.env?.biome?.(p?.biome); scene.look?.setBiome?.(p?.biome);
+    const U = scene.look?.uniforms; if (U) U.uDdFill.value = !p ? 0 : p.depth < 200 ? 0.85 : 0;
+    if (!p) scene.env?.cut?.(0);
   }
   async function show(next) {
     const token = ++gen;
@@ -59,13 +65,16 @@ export function createCine({ root, scene, species, narr, extras, card, ambient }
     story.set(sp);
     const m = Math.round(plan.depth).toLocaleString(S.lang === 'vi' ? 'vi-VN' : 'en-US');
     veil = veilTo = 1; ui.species(sp, note()); ui.veil(1, t('dd.cine.dive', { m }));
-    scene.setDepth(plan.depth, false); ambient.setDepth(plan.depth); baseDens = null;
+    ambient.setDepth(plan.depth); baseDens = null;
+    biome(plan);
+    scene.setDepth(plan.depth, false);
     if (plan.depth >= 6000) lampCool();
     const started = performance.now();
     let made = null;
     try { made = await loadSubject(THREE, scene.store, sp, plan, { mobile: quality.mobile }); } catch (e) { console.warn('phim:', sp.id, e.message); }
     await new Promise((ok) => setTimeout(ok, Math.max(0, 650 - (performance.now() - started))));
     await floorReady(plan.depth, token);
+    if (token === gen) scene.env?.biome?.(plan.biome);   // env nạp chậm (mở bằng #id) vẫn đúng sinh cảnh
     if (token !== gen) { made?.dispose(); return; }
     subject = made;
     if (subject) {
@@ -118,6 +127,7 @@ export function createCine({ root, scene, species, narr, extras, card, ambient }
     const U = scene.look?.uniforms;
     if (!U) return;
     if (baseDens == null) baseDens = U.uDdDens.value;
+    scene.env?.cut?.(Math.max(dist * 1.1, Math.min(3.5, dist + 1.5)));   // vật đáy chắn giữa máy và con vật thì tan đi
     U.uDdDens.value = Math.min(baseDens, (plan.depth > 600 ? 0.2 : 0.55) / Math.max(1, dist));
     U.uDdNear.value = Math.max(baseNear, dist * 0.8);   // chỗ con vật đứng không bị nước nuốt, hậu cảnh vẫn tan
   }
@@ -136,7 +146,7 @@ export function createCine({ root, scene, species, narr, extras, card, ambient }
     const was = sp; sp = null; card.close(); ready = false; freeze = null;
     subject?.dispose(); subject = null; stage.leave(); view = null; photo.close();
     if (scene.look?.uniforms) scene.look.uniforms.uDdNear.value = baseNear;
-    lampBack();
+    lampBack(); biome(null);
     camera.clearViewOffset(); camera.fov = 55; camera.near = 0.1; camera.far = 400; camera.updateProjectionMatrix();
     scene.setDirector(null); scene.setDepth(prevDepth, false); ambient.setDepth(prevDepth);
     delete document.documentElement.dataset.ddCine; ui.hide(); exitK = 0;

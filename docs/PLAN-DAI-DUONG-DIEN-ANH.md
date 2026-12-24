@@ -69,13 +69,13 @@ User: "khi click vào từng loài thì quay điện ảnh loài đó rồi gi�
 - [x] P3b Đạo diễn cảnh chung (`dd-crowd/lanes/whale`)
 - [ ] P4 Duyệt (vòng cuối xong 24/12, Opus đã xem ảnh `final2/`; chờ user duyệt)
 
-## 8. Việc tiếp theo (CHƯA LÀM, chờ user bảo; ghi 2026-12-24)
-- [ ] 1. **Rạn thành mảng đen ở góc máy thấp** (rùa, cá heo, hải cẩu, chim cánh cụt): mờ dần vật rạn gần máy khi quay phim, thêm ánh nước hắt cho mặt khuất sáng.
-- [ ] 2. **Chữ chìm vào ảnh** ở phim chỉ có ảnh thật (rõ nhất: tôm mù thủy nhiệt; kiểm cả tảo bẹ, cá mắt thùng, amphipod): lớp phủ tối ở component chung, tương phản ≥4,5:1.
-- [ ] 3. **Loài vùng cực đang bơi giữa san hô nhiệt đới** (cánh cụt hoàng đế, Adélie, hải cẩu Weddell, hải cẩu báo): sai khoa học. Nước xanh lạnh, bỏ san hô; đánh dấu bằng dữ liệu.
-- [ ] 4. **Cá heo trắng Trung Hoa đang xám**: con trưởng thành phải trắng hồng.
-- [ ] 5. **Cá thiên thần hoàng đế lem vân ở mặt** khi quay gần.
-- [ ] 6. **Cá nhà táng, cá lươn pelican quá tối, đơn sắc**: thêm sáng viền và chi tiết da.
+## 8. Việc tiếp theo (mục 1–6 xong 24/12, chờ duyệt: docs/state-dai-duong/P5.md; 7–8 chưa làm)
+- [x] 1. **Rạn thành mảng đen ở góc máy thấp** (rùa, cá heo, hải cẩu, chim cánh cụt): mờ dần vật rạn gần máy khi quay phim, thêm ánh nước hắt cho mặt khuất sáng.
+- [x] 2. **Chữ chìm vào ảnh** ở phim chỉ có ảnh thật (rõ nhất: tôm mù thủy nhiệt; kiểm cả tảo bẹ, cá mắt thùng, amphipod): lớp phủ tối ở component chung, tương phản ≥4,5:1.
+- [x] 3. **Loài vùng cực đang bơi giữa san hô nhiệt đới** (cánh cụt hoàng đế, Adélie, hải cẩu Weddell, hải cẩu báo): sai khoa học. Nước xanh lạnh, bỏ san hô; đánh dấu bằng dữ liệu.
+- [x] 4. **Cá heo trắng Trung Hoa đang xám**: con trưởng thành phải trắng hồng.
+- [x] 5. **Cá thiên thần hoàng đế lem vân ở mặt** khi quay gần.
+- [x] 6. **Cá nhà táng, cá lươn pelican quá tối, đơn sắc**: thêm sáng viền và chi tiết da.
 - [ ] 7. Để sau: cá ốc hơi nhẵn; bò biển như đất nặn; cánh cụt hoàng đế ít tam giác; 4 loài chỉ có ảnh; đo fps trên iPhone thật.
 - [ ] 8. Giọng kể mới + viết lại lời: xem PLAN-GIONG-KE-TUY-CHON.md.
 
