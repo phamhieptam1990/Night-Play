@@ -24,6 +24,8 @@ Cập nhật: 25/12 06:30. Opus sửa tệp này mỗi khi một việc đổi t
 - (trống)
 
 ## Kế tiếp, theo thứ tự
+1. Người 3D thật trên Titanic (user yêu cầu 25/12): docs/PLAN-TITANIC-NGUOI-3D.md; giao P1 ngay khi có agent xong.
+   User 25/12: 4 khu + Tin học CHƯA deploy phiên này.
 4. B3 tìm 3D nhóm còn lại: docs/PLAN-LOAI-CHUA-CO-3D.md.
 5. Tin học đợt 1 (đợt 0 đã commit 8fd15f54, agent đọc docs/TINHOC-CORE-KIT.md): docs/PLAN-TINHOC-V3-34-BAI.md (game-tinhoc), 3 người theo bảng mục đợt.
 6. Vũ Trụ: không WebGL thì kẹt màn tải 8% (game-hemattroi, vt-renderer/vt-loading).
