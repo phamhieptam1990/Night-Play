@@ -8,11 +8,11 @@ Cập nhật 2026-12-24. Nhánh `daiduong`. Đã commit mốc trên máy, chưa 
 - [ ] DỌN Ổ ĐĨA (user duyệt 24/12): khi 5 agent đang chạy (N+M giọng, Tin học, Bầu Trời, Lòng Đất, trang Mới) xong HẾT thì xoá một lượt trong thư mục tạm của máy (getconf DARWIN_USER_TEMP_DIR): puppeteer_dev_chrome_profile*, moi-dist-*, *-fb-frames; bỏ qua thư mục đang có tiến trình dùng (lsof). KHÔNG xoá thứ khác. Xong nhắc user khởi động lại máy để trả swap ~22 GB, TRƯỚC khi giao đợt agent mới.
 - [x] Titanic + vá Tin học 10 đã deploy v1074 (main 1be4bf69).
 - [x] Nhạc nền đã chốt: Overheat mặc định, Carefree cho bé, 5 bài chọn trong Cài đặt. Việc G giao SAU agent I.
-- [x] Trang Mới M1+M2 đã deploy v1075 (main e95e3657); M3–M5 ĐANG LÀM ở game-moi.
+- [x] Trang Mới M1+M2 đã deploy v1075 (main e95e3657); M3–M5 xong, Opus duyệt, commit trên trang-moi, CHƯA deploy (chờ user nói).
 - [x] I. Chạm con vật C0–C2: Opus duyệt ảnh; CHƯA commit vì chung tệp với việc N+M (đang làm), gom commit khi N+M xong.
 - [ ] Việc kế cho Đại Dương sau N+M: hải quỳ cá hề trông như cỏ khô (làm lại; trong phim cũng cần hải quỳ); 43 lệnh vẽ ở cá quỷ đen; G nhạc + chế độ bé; Q0 tách bộ phim chung.
-- [ ] T1 Bầu Trời, D1 Lòng Đất ĐANG LÀM (mốc docs/state-3-khu/BT.md, LD.md). R1b rà con vật Rừng Xanh: chưa giao.
-- [x] R1 cảnh Rừng Xanh xong, commit. Tin học V1 b05 đã duyệt, commit 127c59fb (tinhoc-va); ĐANG LÀM sửa b05 + b20 (mốc game-tinhoc/docs/STATE-TINHOC-V3.md).
+- [ ] T1 Bầu Trời xong bản đầu, còn T1b; D1 Lòng Đất ĐANG LÀM (mốc docs/state-3-khu/BT.md, LD.md). R1b rà con vật Rừng Xanh: chưa giao.
+- [x] R1 cảnh Rừng Xanh xong, commit. Tin học V1 b05 đã duyệt, commit 127c59fb (tinhoc-va); xong b05 + sổ tay + b20, commit d756a20b; kế: sửa sót rồi b09 kiểu truyện, b03 (mốc game-tinhoc/docs/STATE-TINHOC-V3.md).
 - [ ] 3 khu điện ảnh: docs/PLAN-3-KHU-DIEN-ANH.md (Q0 sau agent I; R1/T1/D1 look+env giao ngay khi có chỗ trống agent).
 Mốc sạch: commit `b51684e9` trên máy ở `daiduong` (KHÔNG push). 3 agent Sonnet đang chạy:
 - [ ] H. Trang Mới v2 M1+M2 (user duyệt): worktree /Users/lap60775/a4b/game-moi, mốc docs/STATE-TRANG-MOI.md ở đó; xong M2 cho USER XEM rồi mới M3–M5.
