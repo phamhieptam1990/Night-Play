@@ -24,6 +24,16 @@ export function bandScore(pose, aspect) {
     if (Math.abs(x) < 0.95 && Math.abs(y) < 0.95) s += w; }
   return s / BAND_W;
 }
+// Mức hành tinh đè lên đĩa Mặt Trời (pts[0]) nhìn từ pose, tính theo góc nhìn; 0 = đĩa Mặt Trời hoàn toàn thoáng (chừa thêm quầng sáng sát mép).
+export function sunCover(pose, pts) {
+  const C = pose.target.clone().addScaledVector(camBasis(pose.yaw, pose.pitch).fwd, -pose.r), s = pts[0].p.clone().sub(C);
+  const aS = Math.asin(Math.min(1, pts[0].r / s.length())); s.normalize(); let cover = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const d = pts[i].p.clone().sub(C), dist = d.length(), a = Math.asin(Math.min(1, pts[i].r * 1.1 / dist));
+    cover += Math.max(0, a + aS * 1.15 - Math.acos(Math.max(-1, Math.min(1, s.dot(d) / dist)))) / aS;
+  }
+  return cover;
+}
 // P: vị trí hành tinh (y=0); d: cách máy; p, s: toạ độ NDC mong muốn của hành tinh và Mặt Trời. Mặt Trời ở gốc.
 export function heroPose(P, d, p, s, fov, aspect, roll) {
   const th = Math.tan(fov * Math.PI / 360), cr = Math.cos(roll), sr = Math.sin(roll);

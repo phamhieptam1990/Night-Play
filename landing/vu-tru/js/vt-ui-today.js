@@ -31,7 +31,11 @@ const load = () =>
   }));
 
 export function initToday(root) {
-  const box = h('aside', { class: 'vt-today', id: 'vt-today', hidden: true });
+  const box = h('aside', { class: 'vt-today', id: 'vt-today', hidden: true, 'data-wait': '1' }); // wait: chưa biết có thẻ không
+  const settled = () => {
+    delete box.dataset.wait;
+    window.dispatchEvent(new CustomEvent('vt:today', { detail: { on: !box.hidden } }));
+  };
   root.append(box);
   let ready = false;
   const draw = async () => {
@@ -40,7 +44,7 @@ export function initToday(root) {
     const off = closed(),
       pick = ev.notable(new Date()).find((x) => !off.includes(x.ev.key) && (time.isToday(x.st) || x.st.days <= 3));
     box.hidden = !pick;
-    if (!pick) return box.replaceChildren();
+    if (!pick) return box.replaceChildren(), settled();
     const e = pick.ev,
       title = time.stateLabel(pick.st) + ': ' + L(e.name);
     box.setAttribute('aria-label', tx('sk.region'));
@@ -66,13 +70,17 @@ export function initToday(root) {
       )
     );
     if (had) box.querySelector('button')?.focus();
+    settled();
   };
   const start = () => {
     const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300));
     idle(
       () => {
         ready = true;
-        draw().catch((e) => console.warn('vt-today', e));
+        draw().catch((e) => {
+          console.warn('vt-today', e);
+          settled();
+        });
         setInterval(draw, 5 * 60000);
         document.addEventListener('visibilitychange', () => !document.hidden && draw());
       },
@@ -80,6 +88,7 @@ export function initToday(root) {
     );
   };
   onLang(() => draw());
+  setTimeout(() => box.dataset.wait && settled(), 20000); // mạng hỏng: không giữ lời chào mãi
   const ld = document.getElementById('vt-load'),
     wait = () => (window.Astronomy ? start() : setTimeout(wait, 500));
   if (!ld || ld.classList.contains('vt-done')) wait();

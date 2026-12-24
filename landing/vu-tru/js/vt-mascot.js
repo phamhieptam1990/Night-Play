@@ -36,14 +36,24 @@ function say(expr, text, ms, extra) {
   bubTimer = setTimeout(hide, ms);
 }
 const when = (cond, fn, tries = 120) => { const t = () => { if (cond()) fn(); else if (--tries > 0) setTimeout(t, 500); }; t(); };
+// Lần lượt với thẻ sự kiện hôm nay: thẻ còn (hoặc đang tính) ở màn đầu / địa cầu thì lời chào chờ tới khi thẻ đóng hoặc hết hạn.
+const scene = () => document.documentElement.dataset.vtScene;
+const cardFirst = () => { const c = document.getElementById('vt-today'); return !!c && (scene() === 'system' || scene() === 'earth') && (c.dataset.wait === '1' || !c.hidden); };
 const introDone = () => { const c = window.__vt && window.__vt.cine; return !(c && c.intro && c.intro.running) && !document.body.classList.contains('vt-cine-on'); };
 
 export function initMascot() {
   addEventListener('vt:shot-hide', (e) => { const on = !!(e.detail && e.detail.on); if (on) document.documentElement.dataset.vtShot = '1'; else delete document.documentElement.dataset.vtShot; if (on && bub) { bub.remove(); bub = null; } });
   let greeted = false; try { greeted = sessionStorage.getItem('vt-mc-hi') === '1'; } catch (e) {}
+  let hiTimer = 0;
+  const greet = () => {
+    if (greeted || scene() !== 'system' || cardFirst() || document.documentElement.dataset.vtShot || !introDone()) return; // còn nợ: vt:today / vt:scene gọi lại
+    greeted = true; try { sessionStorage.setItem('vt-mc-hi', '1'); } catch (er) {} say('main', tx('hi'), 6000);
+  };
+  const greetSoon = (ms) => { clearTimeout(hiTimer); hiTimer = setTimeout(greet, ms); };
+  addEventListener('vt:today', () => { if (!greeted) greetSoon(900); }); // cũng đỡ trường hợp 3D phát vt:scene trước khi module này nghe
   addEventListener('vt:scene', (e) => {
     const d = e.detail || {}; if (!d.scene) return;
-    if (d.scene === 'system' && !greeted) { greeted = true; try { sessionStorage.setItem('vt-mc-hi', '1'); } catch (er) {} when(introDone, () => setTimeout(() => say('main', tx('hi'), 6000), 900)); }
+    if (d.scene === 'system' && !greeted) when(introDone, () => greetSoon(900));
     // đặt chân xuống một thiên thể (id thiên thể là chữ thường có gạch; quốc gia là ISO3 viết hoa) -> ngạc nhiên + dấu giày
     if (d.scene === 'pano' && d.id && /^[a-z][a-z-]+$/.test(d.id)) when(introDone, () => {
       const pr = document.createElement('img'); pr.className = 'vt-mc-print'; pr.src = BASE + 'boot.svg'; pr.alt = ''; pr.setAttribute('aria-hidden', 'true'); say('ngac-nhien', tx('land'), 3800, pr);

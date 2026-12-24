@@ -1,6 +1,15 @@
 # Hệ Mặt Trời điện ảnh (nhánh vu-tru-dien-anh, KHÔNG commit)
 
-## LÀM TIẾP TỪ ĐÂY (25/12: XONG, chờ duyệt; chưa commit/push/deploy)
+## LÀM TIẾP TỪ ĐÂY
+Sau khi gộp thẻ sự kiện (25/12), 4 việc:
+- [x] 1. thẻ -> bong bóng lần lượt (vt-mascot, vt-ui-today 'data-wait' + vt:today)
+- [x] 2. toàn cảnh không đè Mặt Trời (vt-compose sunCover, vt-director); ánh nền phía đêm (vt-rim NIGHT)
+- [x] 3. ghi công ESO trong Cài đặt (vt-ui-settings, extRow, i18n)
+- [x] 4. audio/en/manifest.json 404: có sẵn từ e95e3657, chỉ ở localhost (bản thật trỏ R2) -> không sửa
+- [x] Kiểm cuối xong (25/12): su-kien 231/231, contrast, 6 ngày x 2 cỡ không đè, sizes 9/9 khi đóng thẻ (thẻ mở che 1-2 hành tinh ở 375/844/1024), smoke chỉ còn lỗi server tĩnh + ho-chieu cũ; ảnh anh/vt-gop.jpg. CHỜ DUYỆT, chưa commit
+- Lỗi đã gặp: tên uniform uCine trùng earthMaterial làm Trái Đất hỏng shader -> đổi uHome
+
+### Đợt trước (25/12: XONG, chờ duyệt; chưa commit/push/deploy)
 - [x] 8 điểm chê + 3 góp ý Opus. Ảnh anh/hmt-{mobile,desk,ipad,chuoi,truoc-sau}.jpg
 - [x] Kiểm: 7 cỡ chạm 9/9; giảm chuyển động; mức thấp; CPU chậm 4x khung đầu 2,34s (gốc 2,82), fps 55-57 (gốc 57);
   smoke giống bản gốc (chỉ ho-chieu lỗi ở cả hai, 501/404 do server tĩnh); contrast đạt (2 báo ở #mat-troi là lớp tải opacity 0)

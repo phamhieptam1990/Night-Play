@@ -16,9 +16,10 @@ html[data-vt-fs="4"] .vt-sh-head .vt-mc { width: 40px; }
 /* toast dấu mới: ló lên trên mép toast */
 .vt-mc-peek { position: absolute; right: 62px; top: -34px; width: 38px; z-index: -1; }
 /* lời chào / hạ cánh: viên thuốc material ở đáy, trên thanh Tab */
-.vt-mc-say { position: fixed; left: 12px; right: 12px; bottom: calc(var(--vt-dock-h, 49px) + 12px); z-index: 25; max-width: 340px; margin: 0 auto; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 22px;
+.vt-mc-say { position: fixed; left: 12px; right: 12px; bottom: calc(var(--vt-dock-h, 49px) + 18px); z-index: 25; max-width: 340px; margin: 0 auto; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 22px;
   border: .5px solid var(--separator); background: var(--material); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); color: var(--label); font: 500 .882rem/1.35 var(--font, system-ui); box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
   animation: vt-mc-in .45s var(--spring, ease-out) both; transition: opacity .3s, transform .3s; }
+@media (min-width: 900px) and (min-height: 501px) { .vt-mc-say { bottom: calc(var(--vt-dock-h, 49px) + 28px); } } /* Tab nổi cách đáy 16px */
 .vt-mc-say.out { opacity: 0; transform: translateY(8px); }
 .vt-mc-say p { margin: 0; flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
 .vt-mc-say .vt-mc { width: 44px; }
@@ -26,3 +27,5 @@ html[data-vt-fs="4"] .vt-sh-head .vt-mc { width: 40px; }
 @keyframes vt-mc-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 body:has(.vt-mc-say) .vt-mc-peek { display: none; } /* một linh vật tại một thời điểm */
 html[data-vt-theme="dark"] .vt-mc-print, html[data-vt-theme="glass"] .vt-mc-print { opacity: .9; filter: brightness(2.6) saturate(.5); }
+/* điện thoại nằm ngang: Tab nằm góc trái, bong bóng sang góc phải dưới để không che hành tinh tiền cảnh */
+@media (orientation: landscape) and (max-height: 500px) { .vt-mc-say { left: auto; right: 12px; bottom: 8px; margin: 0; width: min(340px, calc(100% - 476px)); } }

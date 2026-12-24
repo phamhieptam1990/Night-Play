@@ -4,6 +4,7 @@
   border: .5px solid var(--separator); background: var(--material); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); box-shadow: var(--shadow); color: var(--label); }
 html:is([data-vt-scene="system"], [data-vt-scene="earth"]):not([data-vt-card="1"], [data-vt-country], [data-vt-fx], [data-vt-mly], [data-vt-shot]) .vt-today:not([hidden]) { display: grid; }
 body:is(.vt-cine-on, :has(.vt-scrim), :has(.vt-vsub:not([hidden]))) .vt-today.vt-today { display: none; }
+body:has(.vt-mc-say) .vt-today.vt-today { display: none; } /* không bao giờ chồng lên bong bóng linh vật: cái này xong mới tới cái kia */
 .vt-today-t { margin: 0; display: flex; flex-direction: column; gap: 1px; overflow-wrap: anywhere; }
 .vt-today-t b { font-size: .94rem; font-weight: 600; line-height: 1.25; }
 .vt-today-t small { font-size: .765rem; line-height: 1.3; color: var(--label-2); }

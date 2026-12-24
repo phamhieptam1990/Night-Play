@@ -4,7 +4,7 @@ import { S, LANGS, t, setSetting } from './vt-ui-state.js';
 import { openSheet, rerenderSheet, closeSheet } from './vt-ui-sheet.js';
 import { openPassport, passportSummary } from './vt-ui-passport.js';
 import { voiceSettings } from './vt-ui-voice.js';
-import { cells, group, linkRow, checkRow, switchRow, segRow } from './vt-ui-cells.js';
+import { cells, group, linkRow, checkRow, switchRow, segRow, extRow } from './vt-ui-cells.js';
 import { openFxMenu } from './vt-ui-fxmenu.js';
 import { tx } from './vt-fx-i18n.js';
 import { hubOnPhone, hubPage } from './vt-ui-hub.js';
@@ -35,7 +35,11 @@ const pages = {
       switchRow(t('settings.titles'), S.titles !== false, () => set({ titles: S.titles === false })))),
     voiceSettings(rerenderSheet),
     group(null, cells(linkRow(t('settings.replay'), t('settings.replayGo'), () => { closeSheet(); window.dispatchEvent(new CustomEvent('vt:go', { detail: { scene: 'intro' } })); }))),
-    hubOnPhone() ? group(null, cells(linkRow(t('settings.hub'), '', go('hub')))) : null),
+    hubOnPhone() ? group(null, cells(linkRow(t('settings.hub'), '', go('hub')))) : null,
+    // ghi công bắt buộc theo giấy phép ảnh nền trời (CC BY 4.0)
+    group(t('settings.credits'), cells(
+      extRow(t('settings.skyImg'), 'ESO/S. Brunier (CC BY 4.0)', 'https://www.eso.org/public/images/eso0932a/'),
+      extRow(t('settings.license'), 'Creative Commons BY 4.0', 'https://creativecommons.org/licenses/by/4.0/deed.' + S.lang)), t('settings.skyNote'))),
   hub: hubPage,
   lang: () => group(null, cells(LANGS.map((l) => checkRow(l.name, S.lang === l.id, () => set({ lang: l.id }), l.id)))),
   fs: () => group(null, cells([1, 2, 3, 4].map((n) => checkRow(t('settings.fs' + n), S.fs === n, () => set({ fs: n }))))),
