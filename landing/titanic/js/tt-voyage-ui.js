@@ -21,11 +21,12 @@ const btn = (cls, ic, fn) => h('button', { class: cls, type: 'button', onclick: 
 export function createVoyageUi(root, cb) {
   const entry = btn('tt-vy-btn tt-glass', 'ship', () => cb.start()), hint = h('div', { class: 'tt-vy-hint tt-glass', role: 'status', hidden: true });
   const x = btn('tt-vy-x tt-glass', 'x', () => cb.end()), segs = h('div', { class: 'tt-vy-segs', 'aria-hidden': 'true' });
-  const date = h('b', { class: 'tt-vy-date' }), chips = h('span', { class: 'tt-vy-chips' }), cap = h('p', { class: 'tt-vy-cap' });
-  const card = h('div', { class: 'tt-vy-card tt-glass', role: 'status', 'aria-live': 'polite' }, segs, h('div', { class: 'tt-vy-meta' }, date, chips), cap);
+  const count = h('span', { class: 'tt-vy-count pd-chu' });
+  const date = h('b', { class: 'tt-vy-date pd-chu' }), chips = h('span', { class: 'tt-vy-chips' }), cap = h('p', { class: 'tt-vy-cap pd-chu' });
+  const card = h('div', { class: 'tt-vy-card', role: 'status', 'aria-live': 'polite' }, segs, h('div', { class: 'tt-vy-meta' }, date, chips, count), cap);
   const prev = btn('tt-vy-b', 'prev', () => cb.step(-1)), pp = btn('tt-vy-b tt-vy-pp', 'pause', () => cb.toggle()), next = btn('tt-vy-b', 'next', () => cb.step(1)),
     snd = btn('tt-vy-b', 'snd', () => cb.sound());
-  const count = h('span', { class: 'tt-vy-count' }), bar = h('div', { class: 'tt-vy-bar tt-glass' }, prev, pp, next, count, snd);
+  const bar = h('div', { class: 'tt-vy-bar' }, prev, pp, next, snd);
   const mapT = h('b', { class: 'tt-vy-mapt' }), legend = h('ol', { class: 'tt-vy-leg' }), mapBox = h('div', { class: 'tt-vy-map tt-glass', hidden: true });
   const fade = h('div', { class: 'tt-vy-fade', 'aria-hidden': 'true' }), film = h('div', { class: 'tt-vy', hidden: true }, fade, x, mapBox, card, bar);
   entry.setAttribute('aria-haspopup', 'true'); root.append(entry, hint, film);
@@ -40,10 +41,10 @@ export function createVoyageUi(root, cb) {
   };
   const ui = {
     texts,
-    open() { film.hidden = false; root.classList.add('tt-film'); hint.hidden = true; },
+    open() { film.hidden = false; film.dataset.paused = '0'; root.classList.add('tt-film'); hint.hidden = true; },
     close() { film.hidden = true; root.classList.remove('tt-film'); mapBox.hidden = true; },
     setReduce(r) { pp.hidden = r; film.classList.toggle('tt-vy-still', r); },
-    setPaused(p) { pp.replaceChildren(ico(p ? 'play' : 'pause')); label(pp, p ? 'play' : 'pause'); },
+    setPaused(p) { film.dataset.paused = p ? '1' : '0'; pp.replaceChildren(ico(p ? 'play' : 'pause')); label(pp, p ? 'play' : 'pause'); },
     setSound(m) { snd.replaceChildren(ico(m ? 'mute' : 'snd')); label(snd, m ? 'sound' : 'mute'); },
     scene(s, idx, total) {
       sc = s; i = idx; n = total; date.textContent = pickLang(s.date); cap.textContent = first(pickLang(s.cap));
@@ -61,7 +62,7 @@ export function createVoyageUi(root, cb) {
     },
     inset: () => Math.max(0, innerHeight - card.getBoundingClientRect().top + 6),   // phần đáy bị thẻ chú thích + thanh điều khiển che, để dịch khung 3D lên trên
     hint(show) { hint.textContent = vt('hint'); hint.hidden = !show; },
-    end() { cap.textContent = vt('end'); }
+    end() { cap.textContent = vt('end'); film.dataset.paused = '1'; }
   };
   texts(); return ui;
 }

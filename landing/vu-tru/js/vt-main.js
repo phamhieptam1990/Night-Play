@@ -47,7 +47,8 @@ const sysR = () => (portrait() ? 150 : 82); // điện thoại dọc: lùi xa h�
 // vùng trống phía trên thẻ thông tin của UI (điện thoại dọc): hành tinh nằm giữa vùng này, tràn nhẹ xuống sau thẻ kính mờ
 function band() {
   const H = R.size.h, top = 62; let bot = H * 0.56; const c = document.querySelector('.vt-card');
-  if (c && !c.hidden && c.offsetHeight) bot = Math.max(top + 120, c.getBoundingClientRect().top - 6);
+  if (document.documentElement.classList.contains('pd-an')) bot = H - Math.max(150, H * 0.24); // nút đang mờ: cả màn là cảnh, chỉ chừa chỗ phụ đề
+  else if (c && !c.hidden && c.offsetHeight) bot = Math.max(top + 120, c.getBoundingClientRect().top - 6);
   return { top, bot, H };
 }
 function fitR(b, frac, fov) {
@@ -55,7 +56,7 @@ function fitR(b, frac, fov) {
   const k = portrait() ? Math.max(70, Math.min(0.5 * (bd.bot - bd.top) * 1.35, 0.4 * R.size.w)) * frac / 0.78 / (bd.H / 2) : 0.6 * frac / 0.78;
   return Math.max(b.size * 1.9, size / Math.sin(Math.atan(k * tf)));
 }
-const frameFor = () => { if (!portrait()) return { fx: -0.36, fy: 0 }; const bd = band(); return { fx: 0, fy: 1 - (bd.top + bd.bot) / bd.H }; };
+const frameFor = () => { if (!portrait()) return { fx: document.documentElement.classList.contains('pd-an') ? 0 : -0.36, fy: 0 }; const bd = band(); return { fx: 0, fy: 1 - (bd.top + bd.bot) / bd.H }; };
 const baseYaw = id => () => { if (id === 'mat-troi') return 0; sys.worldPos(id, live); return Math.atan2(live.x, live.z); };
 const linkTo = id => { rig.setLink(baseYaw(id)); return id === 'mat-troi' ? 0.6 : 0; };
 
@@ -125,7 +126,7 @@ rig.bind(canvas, (x, y) => { if (state === 'intro' || busy || scenes.active) ret
   const id = sys.pickAt(x - r.left, y - r.top, camera, r.width, r.height); if (id && id !== focus) focusBody(id); }, () => state !== 'pano' && state !== 'intro' && !busy && !scenes.active);
 
 // khi thẻ UI đổi chiều cao (mở/thu) hoặc xoay màn: dựng lại khung (chỉ r + fy), trừ khi người dùng tự zoom
-let lastPort = portrait();
+let lastPort = portrait(), lastAn = false;
 setInterval(() => {
   if (busy || rig.tween) return; const pt = portrait(), turned = pt !== lastPort; // xoay dọc/ngang: dựng lại khung đầy đủ (fx, fy, r), không chỉ chiều cao thẻ
   if (turned && (state === 'body' || state === 'system')) {
@@ -133,7 +134,9 @@ setInterval(() => {
     if (state === 'system') { director.relayout(userMotion); return; }
     const b = sys.byId[focus], fr = frameFor(); rig.to({ fx: fr.fx, fy: fr.fy, r: fitR(b, b.ring ? 0.95 : b.kind === 'asteroid' ? 0.55 : 0.78, 42) }, 0.6, 'io'); return;
   }
-  lastPort = pt; if (state !== 'body' || !pt) return; const bd = band(); if (Math.abs(bd.bot - lastBot) < 8) return; lastBot = bd.bot;
+  lastPort = pt; if (state !== 'body') return;
+  const an = document.documentElement.classList.contains('pd-an');
+  if (!pt) { if (an !== lastAn) { lastAn = an; rig.to({ fx: frameFor().fx }, 0.7, 'io'); } return; } const bd = band(); if (Math.abs(bd.bot - lastBot) < 8) return; lastBot = bd.bot;
   const b = sys.byId[focus], fr = frameFor(); rig.to({ fy: fr.fy, r: userZoom ? rig.s.r : fitR(b, b.ring ? 0.95 : b.kind === 'asteroid' ? 0.55 : 0.78, 42) }, 0.7, 'io');
 }, 450);
 canvas.addEventListener('wheel', () => { userZoom = true; }); canvas.addEventListener('pointerdown', () => { if (rig.pointerCount() > 0) userZoom = true; });

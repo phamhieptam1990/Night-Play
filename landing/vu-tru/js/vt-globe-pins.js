@@ -8,6 +8,12 @@ export function dotTexture() {
   r.addColorStop(0, '#fff'); r.addColorStop(0.35, '#fff'); r.addColorStop(0.5, 'rgba(255,255,255,.35)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64);
   return new THREE.CanvasTexture(c);
 }
+// khoảng dọc còn trống cho nhãn quần đảo: dưới tiêu đề (khi nút đang hiện), trên phụ đề
+function bounds(h) {
+  const an = document.documentElement.classList.contains('pd-an'), nav = !an && document.querySelector('.vt-navt:not([hidden]) span');
+  const sub = document.querySelector('.vt-vsub:not([hidden]) span'), r = sub && sub.getBoundingClientRect();
+  return [nav ? nav.getBoundingClientRect().bottom + 4 : 6, r && r.top > h * 0.3 ? r.top - 4 : h - 6];
+}
 export function createPins(mesh, size, THREE_cam) {
   const root = new THREE.Group(), tex = dotTexture(), host = document.createElement('div'); host.className = 'vt-glabels'; host.setAttribute('aria-hidden', 'true'); document.body.append(host);
   const iroot = new THREE.Group(); mesh.add(iroot); let isl = null, ipts = null; mesh.add(root); let items = [], t0 = 0; const R = size * 1.013, up = new THREE.Vector3(0, 1, 0), wp = new THREE.Vector3(), c0 = new THREE.Vector3(), tmp = new THREE.Vector3();
@@ -27,14 +33,14 @@ export function createPins(mesh, size, THREE_cam) {
       if (c.capital && c.capital.ll) { const i = pts.findIndex((p) => p.cap); const nm = c.capital[lang] || c.capital.en; if (i >= 0) pts[i].name = nm; else pts.push({ ll: c.capital.ll, name: nm, cap: true }); }
       const pos = [], col = [];
       pts.slice(0, 6 + (isl && c.id === 'VNM' ? isl.length : 0)).forEach((p) => {
-        const v = ll2v(p.ll[0], p.ll[1], R); const lab = document.createElement('span'); lab.className = 'vt-glabel' + (p.cap ? ' vt-gcap' : ''); lab.textContent = p.name; host.append(lab);
-        items.push({ v, lab, cap: p.cap });
+        const v = ll2v(p.ll[0], p.ll[1], R); const lab = document.createElement('span'); lab.className = 'vt-glabel' + (p.cap ? ' vt-gcap' : '') + (p.isl ? ' vt-gisl' : ''); lab.textContent = p.name; host.append(lab);
+        items.push({ v, lab, cap: p.cap, isl: p.isl });
         if (p.cap) { // cột sáng
           const g = new THREE.CylinderGeometry(0.0035 * size, 0.0035 * size, 0.12 * size, 8, 1, true); g.translate(0, 0.06 * size, 0);
           const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xffd98a, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }));
           m.position.copy(v); m.quaternion.setFromUnitVectors(up, v.clone().normalize()); m.renderOrder = 7; m.userData.beam = true; root.add(m);
         }
-        if (p.isl) { lab.classList.add('vt-gisl'); return; } pos.push(v.x, v.y, v.z); const k = p.cap ? [1, 0.85, 0.5] : [0.8, 0.95, 1]; col.push(...k);
+        if (p.isl) return; pos.push(v.x, v.y, v.z); const k = p.cap ? [1, 0.85, 0.5] : [0.8, 0.95, 1]; col.push(...k);
       });
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
       const pm = new THREE.Points(g, new THREE.PointsMaterial({ size: 11, sizeAttenuation: false, map: tex, vertexColors: true, transparent: true, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending }));
@@ -44,14 +50,20 @@ export function createPins(mesh, size, THREE_cam) {
     update(camera, w, h, earthPos, show) {
       const k = Math.min(1, (performance.now() - t0) / 900);
       root.children.forEach((o) => { if (o.userData.beam) o.scale.y = Math.max(0.01, k); });
-      const placed = [];
+      const placed = [], lim = items.some((i) => i.isl) ? bounds(h) : [6, h - 6];
       for (const it of items) {
         wp.copy(it.v); mesh.localToWorld(wp); const nrm = tmp.copy(wp).sub(earthPos).normalize(), view = c0.copy(camera.position).sub(wp).normalize();
         const front = nrm.dot(view) > 0.14; wp.project(camera);
         const px = (wp.x * 0.5 + 0.5) * w, py = (-wp.y * 0.5 + 0.5) * h; let on = show && front && wp.z < 1 && k > 0.55;
-        if (on) { const w = it.lab.offsetWidth || 84; if (placed.some((q) => Math.abs(q[0] - px) < (q[2] + w) / 2 + 6 && Math.abs(q[1] - py) < 30)) on = false; else placed.push([px, py, w]); }
+        let x = 0, y = 0; // nhãn đảo lệch sang phía biển (x), chừa đất liền
+        if (on) { // nhãn nằm trên chấm; nhãn quần đảo luôn kẹp trong màn, giữa hàng nút trên và phụ đề, nhãn sau xếp dưới nhãn trước
+          const bw = it.lab.offsetWidth || 84, bh = it.lab.offsetHeight || 24;
+          x = it.isl ? Math.min(Math.max(px - bw * 0.2, 6), w - bw - 6) : px - bw / 2; y = py - bh - (it.cap ? 18 : 10);
+          const hit = () => placed.some((q) => x < q[2] + 6 && q[0] < x + bw + 6 && y < q[3] + 4 && q[1] < y + bh + 4);
+          if (it.isl) { y = Math.max(y, lim[0]); if (hit()) y = Math.max(...placed.map((q) => q[3])) + 4; y = Math.min(y, lim[1] - bh); }
+          if (hit()) on = false; else placed.push([x, y, x + bw, y + bh]); }
         it.lab.style.opacity = on ? '1' : '0';
-        if (on) it.lab.style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px) translate(-50%, calc(-100% - ${it.cap ? 18 : 10}px))`;
+        if (on) it.lab.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
       }
     },
     dispose() { api.clear(); host.remove(); mesh.remove(root); mesh.remove(iroot); }

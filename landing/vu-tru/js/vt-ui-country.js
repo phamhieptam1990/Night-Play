@@ -73,6 +73,7 @@ export async function initCountry(root) {
   initWalkUi(root);
   el = h('aside', { class: 'vt-card vt-ccard', id: 'vt-country', 'data-float-panel': true, 'data-detent': '1', hidden: true }); root.append(el);
   dt = initDetents(el, syncMore);
+  window.addEventListener('vt:ccard-peek', () => { if (curId) dt.set(0); });
   const hint = h('div', { class: 'vt-ehint', role: 'status', hidden: true }, h('span')); root.append(hint);
   const credit = h('div', { class: 'vt-pcredit', hidden: true }); root.append(credit); let hintT = 0;
   const showHint = (on) => { clearTimeout(hintT); hint.hidden = !on; if (on) { hint.firstChild.textContent = t('ctry.hint'); hint.classList.remove('vt-in'); void hint.offsetWidth; hint.classList.add('vt-in'); hintT = setTimeout(() => { hint.hidden = true; }, 7000); } };

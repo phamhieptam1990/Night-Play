@@ -1,4 +1,4 @@
-/* Phần Âm thanh trong Cài đặt (thanh trượt kiểu UISlider) + chip phụ đề tường thuật. */
+/* Phần Âm thanh trong Cài đặt (thanh trượt kiểu UISlider) + phụ đề tường thuật. */
 .tt-slrow { padding: 10px 16px 12px; }
 .tt-sl-l { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: baseline; font-size: 1rem; line-height: 1.3; }
 .tt-sl-l small { grid-column: 1 / -1; font-size: .765rem; color: var(--label-2); line-height: 1.3; }
@@ -11,18 +11,14 @@
 .tt-sl::-moz-range-thumb { width: 28px; height: 28px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .35); }
 .tt-sl:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--tint-ink); outline-offset: 2px; }
 .tt-sl:disabled { opacity: .4; cursor: default; }
-.tt-sub { position: absolute; z-index: 8; left: 12px; right: 72px; bottom: calc(var(--stack) + 6px); margin: 0 auto; width: fit-content; max-width: min(calc(100% - 84px), 520px);
-  display: flex; align-items: center; gap: 2px; padding: 4px 2px 4px 14px; border-radius: 16px; font-size: .8rem; line-height: 1.3; color: var(--label); pointer-events: none; opacity: 0; transition: opacity .12s;
-  background: var(--material); box-shadow: var(--shadow); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
+.tt-sub { position: absolute; z-index: 8; left: 12px; right: 72px; bottom: calc(var(--stack) + 6px); margin: 0 auto; width: fit-content; max-width: min(calc(100% - 84px), 30em);
+  display: flex; align-items: center; justify-content: center; gap: 4px; font-size: var(--pd-co); font-weight: 600; line-height: 1.34; text-align: center; pointer-events: none; opacity: 0;
+  transition: opacity .12s, bottom .35s cubic-bezier(.32, .72, 0, 1); }
 .tt-sub.tt-on { opacity: 1; pointer-events: auto; }
 .tt-sub[hidden] { display: none; }
-.tt-sub-t { min-width: 0; overflow-wrap: anywhere; text-wrap: pretty; }
-.tt-sub-x { flex: none; min-width: 44px; min-height: 44px; margin: -8px 0; border: 0; border-radius: 22px; background: transparent; color: var(--tint-ink); font-size: .88rem; font-weight: 600; cursor: pointer; }
-html[data-tt-motion="reduce"] .tt-sub { transition: none; }
-html[data-tt-fs="2"] .tt-sub { font-size: .76rem; }
-html[data-tt-fs="3"] .tt-sub { font-size: .64rem; }
-html[data-tt-fs="4"] .tt-sub { font-size: .55rem; }
-.tt-ui[data-sheet="1"] .tt-sub { display: none; }
-.tt-sub-t { transition: opacity .12s; }
+.tt-sub-t { min-width: 0; overflow-wrap: anywhere; text-wrap: balance; transition: opacity .12s; }
 .tt-sub-t.tt-sw { opacity: .2; transition: none; }
-html[data-tt-fs="3"] .tt-sub-t, html[data-tt-fs="4"] .tt-sub-t { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.tt-sub-x { flex: none; width: 44px; height: 44px; margin: -8px 0; padding: 0; border-radius: 50%;
+  color: var(--label); font-size: 20px; font-weight: 400; line-height: 1; text-shadow: none; cursor: pointer; }
+html[data-tt-motion="reduce"] .tt-sub { transition: none; }
+.tt-ui[data-sheet="1"]:not([data-panel="1"]) .tt-sub { display: none; }
