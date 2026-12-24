@@ -1,9 +1,10 @@
 // Robot chạm thật đi hết 8 cảnh bằng cảm ứng/vuốt. node walk.js <w> <h> <fs> <tag>
 const p = require("puppeteer-core");
-const DIR = "/private/tmp/claude-501/s/221197755476/scratchpad/luot/", BASE = process.env.BASE || "http://127.0.0.1:8124";
+const DIR = (process.env.OUT || require("os").tmpdir() + "/luot") + "/luot/", BASE = process.env.BASE || "http://127.0.0.1:8124";
+require("fs").mkdirSync(DIR, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 (async () => {
-  const [w, h, fs, tag] = process.argv.slice(2), touch = +w < 1000;
+  const [w, h, fs, tag] = process.argv.slice(2), touch = +w < 1000 || /^ip/.test(tag);
   const b = await p.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: "new", args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] });
   const pg = await b.newPage();
   await pg.setViewport({ width: +w, height: +h, deviceScaleFactor: 2, hasTouch: touch, isMobile: touch });

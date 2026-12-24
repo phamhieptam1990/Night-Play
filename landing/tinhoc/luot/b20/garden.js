@@ -6,8 +6,11 @@ import { makeRobot } from "./robot.js";
 import { CELLS } from "./levels.js";
 
 export const CW = 1.36, CD = 1.3;
-export const cellAt = (i) => [((i % 4) - 1.5) * CW, (Math.floor(i / 4) - 1) * CD];
+/* 4×3 ô; máy cao dựng lại thành 3×4 để vườn to và lấp đầy trời (số ô vẫn đọc như đọc chữ) */
+let cols = 4, rows = 3;
+export const cellAt = (i) => [((i % cols) - (cols - 1) / 2) * CW, (Math.floor(i / cols) - (rows - 1) / 2) * CD];
 export const BOX = [-2.85, -0.25, -2.0, 2.85, 1.15, 2.0];
+export const sideX = () => (cols * CW) / 2 + 0.9;
 export const FLOWER = ["#ff5d8f", "#ffb627", "#8a5cf6", "#ff6b4a"];
 const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3(), C = new THREE.Color();
 
@@ -26,18 +29,47 @@ function put(mesh, i, x, y, z, sx, sy = sx, sz = sx, color) {
   mesh.instanceColor.needsUpdate = true;
 }
 
+/* đảo đất, cỏ, hàng rào, bụi cây */
+function makeIsland(c, r) {
+  const b = new Builder(), w = c * CW + 0.46, d = r * CD + 0.4, k = w / 5.9, hx = w / 2, hz = d / 2;
+  b.box(0, -0.45, 0, w, 0.6, d, "#a86a45", { r: 0.24 });
+  b.box(0, -0.13, 0, w + 0.05, 0.14, d + 0.05, "#6cc45a", { r: 0.06 });
+  for (const [x, y, z, s] of [[-1.6, -1.0, 0.2, 0.8], [1.2, -1.2, -0.3, 0.9], [0, -1.6, 0.1, 0.7]]) {
+    b.cone(x * k, y, z, s * k, 1.0, "#8a5238", { rx: Math.PI });
+  }
+  const n = Math.floor((w - 0.3) / 0.56);
+  for (let i = 0; i <= n; i++) b.box(-hx + 0.15 + (i * (w - 0.3)) / n, 0.16, -hz + 0.11, 0.1, 0.44, 0.1, "#fff3dc", { r: 0.03 });
+  b.box(0, 0.24, -hz + 0.11, w - 0.2, 0.07, 0.06, "#fff3dc", { r: 0 });
+  for (const [x, z, s] of [[-hx + 0.2, hz - 0.2, 0.16], [hx - 0.2, hz - 0.25, 0.13], [hx - 0.15, -hz * 0.65, 0.18], [-hx + 0.15, -0.4, 0.14]]) {
+    b.ball(x, 0, z, s, "#4fae57", { seg: 8, seg2: 6 });
+  }
+  return b;
+}
+
 export function makeGarden(scene, mat, reduce) {
   const group = new THREE.Group();
   scene.add(group);
-  /* đảo đất, cỏ, hàng rào, mây */
-  const b = new Builder();
-  b.box(0, -0.45, 0, 5.9, 0.6, 4.3, "#a86a45", { r: 0.24 });
-  b.box(0, -0.13, 0, 5.95, 0.14, 4.35, "#6cc45a", { r: 0.06 });
-  for (const [x, y, z, r] of [[-1.6, -1.0, 0.2, 0.8], [1.2, -1.2, -0.3, 0.9], [0, -1.6, 0.1, 0.7]]) b.cone(x, y, z, r, 1.0, "#8a5238", { rx: Math.PI });
-  for (let x = -2.8; x <= 2.81; x += 0.56) b.box(x, 0.16, -2.04, 0.1, 0.44, 0.1, "#fff3dc", { r: 0.03 });
-  b.box(0, 0.24, -2.04, 5.7, 0.07, 0.06, "#fff3dc", { r: 0 });
-  for (const [x, z, s] of [[-2.75, 1.95, 0.16], [2.75, 1.9, 0.13], [2.8, -1.4, 0.18], [-2.8, -0.4, 0.14]]) b.ball(x, 0, z, s, "#4fae57", { seg: 8, seg2: 6 });
-  group.add(b.mesh(mat));
+  let island = null;
+  function buildIsland() {
+    if (island) { group.remove(island); island.geometry.dispose(); }
+    island = makeIsland(cols, rows).mesh(mat);
+    group.add(island);
+  }
+  buildIsland();
+  /* mây trôi sau vườn: chỉ dùng cho dáng cao, để trời khỏi trống (cả trong ảnh 9:16) */
+  const sky = new THREE.Group();
+  [[-1.5, 2.1, -5.2, 1], [1.7, 1.3, -4.4, 0.75], [0.5, 3.0, -7.4, 0.9]].forEach(([x, y, z, s]) => {
+    const c = new Builder();
+    for (const [dx, dy, r] of [[0, 0.05, 0.55], [-0.55, -0.08, 0.4], [0.58, -0.1, 0.38], [0.2, 0.28, 0.4]]) {
+      c.ball(dx, dy, 0, r, "#ffffff", { ky: 0.72, glow: 0.85, seg: 12, seg2: 8 });
+    }
+    const m = c.mesh(mat);
+    m.position.set(x, y, z);
+    m.scale.setScalar(s * 0.8);
+    sky.add(m);
+  });
+  sky.visible = false;
+  group.add(sky);
   const flat = () => mat;
   const beds = inst(group, part((q) => q.box(0, 0, 0, CW - 0.16, 0.12, CD - 0.16, "#ffffff", { r: 0.05 })), CELLS, flat());
   const stems = inst(group, part((q) => {
@@ -64,10 +96,16 @@ export function makeGarden(scene, mat, reduce) {
 
   /* số ô: một canvas, một tấm phẳng nằm trên đất */
   const cv = document.createElement("canvas");
-  cv.width = 1024; cv.height = Math.round((1024 * 3 * CD) / (4 * CW));
-  const g = cv.getContext("2d"), tex = new THREE.CanvasTexture(cv);
-  tex.anisotropy = 4;
-  const nums = new THREE.Mesh(new THREE.PlaneGeometry(4 * CW, 3 * CD), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
+  const g = cv.getContext("2d");
+  const newTex = () => {
+    cv.width = cols * 256; cv.height = Math.round((cols * 256 * rows * CD) / (cols * CW));
+    const t = new THREE.CanvasTexture(cv);
+    t.anisotropy = 4;
+    return t;
+  };
+  let tex = newTex();
+  const nums = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
+  nums.scale.set(cols * CW, rows * CD, 1);
   nums.rotation.x = -Math.PI / 2;
   nums.position.y = 0.075;
   group.add(nums);
@@ -75,9 +113,9 @@ export function makeGarden(scene, mat, reduce) {
     g.clearRect(0, 0, cv.width, cv.height);
     g.textAlign = "center"; g.textBaseline = "middle";
     g.font = "900 62px ui-rounded, system-ui, sans-serif";
-    const w = cv.width / 4, h = cv.height / 3;
+    const w = cv.width / cols, h = cv.height / rows;
     kinds.forEach((k, i) => {
-      const x = (i % 4) * w + 46, y = Math.floor(i / 4) * h + h - 46;
+      const x = (i % cols) * w + 46, y = Math.floor(i / cols) * h + h - 46;
       g.fillStyle = k === "pond" ? "#0d3f66" : "#fff";
       g.beginPath(); g.arc(x, y, 40, 0, 7); g.fill();
       g.fillStyle = k === "pond" ? "#fff" : "#1c3b26";
@@ -126,6 +164,30 @@ export function makeGarden(scene, mat, reduce) {
   }
   const api = {
     group, robot, spray, fruits,
+    /* đổi số cột; trả true nếu có đổi */
+    layout(c) {
+      if (c === cols) return false;
+      const p = robot.group.position;
+      let at = -1, best = 0.8;
+      for (let i = 0; i < CELLS; i++) {
+        const [x, z] = cellAt(i), d = Math.hypot(p.x + 0.34 - x, p.z - 0.26 - z);
+        if (d < best) { best = d; at = i; }
+      }
+      cols = c; rows = CELLS / c;
+      const hx = (cols * CW) / 2 + 0.13, hz = (rows * CD) / 2 + 0.05;
+      BOX.splice(0, 6, -hx, -0.25, -hz, hx, 1.15, hz);
+      buildIsland();
+      sky.visible = cols === 3;
+      nums.scale.set(cols * CW, rows * CD, 1);
+      tex.dispose();
+      nums.material.map = tex = newTex();
+      paintNumbers(kinds);
+      kinds.forEach((_, i) => draw(i));
+      robot.setHome(-(cols * CW) / 2, cellAt(0)[1]);
+      if (at < 0) robot.home();
+      else robot.put(...cellAt(at));
+      return true;
+    },
     set(list) {
       kinds = list;
       cells = list.map(() => ({ water: 0, shown: 0, planted: 0, picked: 0 }));
@@ -161,6 +223,7 @@ export function makeGarden(scene, mat, reduce) {
         for (let a = 0; a < 3; a++) pos[i * 3 + a] += vel[i * 3 + a] * dt;
       }
       drops.visible = live;
+      if (sky.visible && !reduce) sky.children.forEach((m, i) => (m.position.x += Math.cos(t * 0.3 + i * 2) * dt * 0.08));
       geo.attributes.position.needsUpdate = true;
       robot.tick(dt, t);
     },

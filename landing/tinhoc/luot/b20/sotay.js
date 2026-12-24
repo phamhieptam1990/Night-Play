@@ -1,10 +1,12 @@
 /* Sổ tay sống của bài 20 (đối chiếu SGK: docs/STATE-TINHOC-V3.md). */
 import { createBook } from "../core/sotay.js";
+import { flowFig } from "./flow.js";
 
 const kw = (text, key, run) => `<button type="button" class="kw" data-hot="${key}"${run ? ` data-run="${run}"` : ""}>${text}</button>`;
 const pre = (src) => `<pre class="src">${src.replace(/</g, "&lt;")}</pre>`;
 
 export function lessonBook(api) {
+  let flow = null;
   const mine = (page) => ({ ...page, live: api.live });
   const PAGES = [
     { t: "Vòng lặp for", key: "lặp số lần biết trước", floor: 0, params: { loop: 1 },
@@ -38,20 +40,12 @@ export function lessonBook(api) {
 <p><code>i % ${kw("k", "ctl-k")} == 0</code> nghĩa là i chia hết cho k.</p>`,
       why: `<p>Liệt kê ước của n trên một dòng nhờ <code>end=" "</code>:</p>${pre('for k in range(1, n + 1):\n    if n % k == 0:\n        print(k, end=" ")')}` },
     { t: "Lưu đồ vòng lặp", key: "sơ đồ khối điều kiện", floor: 1, params: { n: 3 },
-      html: `<p>Máy làm theo vòng: <span class="term">còn số trong dãy?</span> Còn thì gán cho i, chạy thân, quay lại hỏi. Hết thì đi tiếp.</p>
-<p>Xem ${kw("từng bước", "run", "flow")}.</p>`,
-      why: "<p>Lưu đồ: hình thoi là câu hỏi, hình chữ nhật là thân vòng lặp, mũi tên quay ngược là lần lặp sau.</p>",
-      acts: { async flow(say, alive) {
-        const steps = ["Còn số? Có: i = 0", "Chạy thân: tới ô 0, tưới", "Còn số? Có: i = 1", "Chạy thân: tới ô 1, tưới", "Còn số? Có: i = 2",
-          "Chạy thân: tới ô 2, tưới", "Còn số? Hết: ra khỏi vòng"];
-        api.play();
-        for (const s of steps) {
-          if (!alive()) return;
-          say(s);
-          await new Promise((r) => setTimeout(r, 520));
-        }
-      } } },
-  ].map(mine);
+      fig: (say) => (flow = flowFig(api, say)).el,
+      html: `<p>Chạm khối đang sáng, hoặc ${kw("xem chạy hết", "run", "flow")}. Máy hỏi <span class="term">còn số trong dãy?</span> Còn thì gán cho i,
+chạy thân, quay lại hỏi. Hết thì ra khỏi vòng.</p>`,
+      why: "<p>Trong lưu đồ SGK: hình thoi là câu hỏi, hình chữ nhật là thân vòng lặp, mũi tên quay ngược là lần lặp sau.</p>",
+      acts: { flow: (say, alive) => flow.auto(alive) } },
+  ].map((p) => (p.fig ? p : mine(p)));
 
   /* "Gặp trong đề": mã đúng dạng đề; khi chạy, robot đi theo và đánh dấu từng số */
   const quiz = (q, code, robot, options, answer, result, after) => ({
@@ -81,7 +75,7 @@ export function lessonBook(api) {
 <h2>Cộng dồn</h2><pre>S = 0\nfor k in range(1, n + 1):\n    S = S + k\nprint(S)</pre><p>Tích: bắt đầu tich = 1.</p>
 <h2>Đếm ước</h2><pre>dem = 0\nfor k in range(1, n + 1):\n    if n % k == 0:\n        dem = dem + 1\nprint(dem)</pre>
 <h2>In trên một dòng</h2><pre>print(k, end=" ")</pre>
-<h2>Lưu đồ</h2><p>Còn số trong dãy? Có: gán i, chạy thân, quay lại. Không: ra khỏi vòng.</p>`;
+<h2>Lưu đồ vòng lặp</h2><p>Còn số trong dãy? Có: gán i, chạy thân, quay lại. Không: ra khỏi vòng.</p>`;
 
   return createBook({ title: "Bài 20 · Vòng lặp for", pages: PAGES, quiz: QUIZ, show: api.show, hide: api.hide, print: PRINT });
 }

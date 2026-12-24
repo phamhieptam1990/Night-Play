@@ -8,6 +8,7 @@ body.book .hot.hint::before { display: none; }
 body.book #nav, body.book #book, body.book #bar { display: none; }
 body.book .cap { top: auto; bottom: calc(var(--paper) + 6px); font-size: 1rem; }
 body.book { --paper: 54dvh; }
+@media (orientation: portrait) and (min-width: 700px) { body.book { --paper: 46dvh; } }
 #sotay {
   position: fixed; left: 0; right: 0; bottom: 0; height: var(--paper); z-index: 4; display: flex; flex-direction: column;
   color: #241a47; background: #fff8e9; border-radius: 22px 22px 0 0; box-shadow: 0 -10px 30px rgba(5,8,30,.45);
@@ -68,3 +69,29 @@ body.book { --paper: 54dvh; }
   #print td, #print th { border: .5pt solid #000; padding: 1pt 7pt; text-align: center; }
   #print pre { font: 9.5pt/1.3 ui-monospace, Menlo, monospace; }
 }
+/* hình chạm được trong trang sổ: miền p, q (bài 5) và lưu đồ (bài 20) */
+.fig { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.rg-ops { flex-wrap: nowrap; justify-content: center; width: 100%; }
+.rg-ops.bk-opts button { min-width: 0; flex: 1; max-width: 6rem; padding: 4px 6px; }
+.region { width: 100%; max-width: 22rem; height: auto; max-height: max(130px, 24dvh); cursor: pointer; }
+.region path { fill: #e7dcc0; transition: fill .25s; outline: none; }
+.region path.on { fill: #ffbe3d; }
+.region path + path { stroke: #fff8e9; stroke-width: 4; }
+.region path:focus-visible { stroke: #0b57d0; stroke-width: 4; }
+.region text { font: 900 24px ui-rounded, system-ui, sans-serif; fill: #241a47; text-anchor: middle; pointer-events: none; }
+.region .pt { fill: #4a2fa0; stroke: #fff; stroke-width: 3; pointer-events: none; }
+.flow { display: grid; grid-template-columns: minmax(0, 1.3fr) auto minmax(0, 1fr); align-items: center; justify-items: center; gap: 4px 6px; }
+.fl {
+  border: 0; cursor: pointer; font: 900 1rem/1.2 ui-rounded, system-ui, sans-serif; color: #241a47; background: #e7dcc0; width: 100%;
+  min-height: 52px; padding: 6px 10px; transition: background .2s, transform .2s;
+}
+.fl.on { background: #ffbe3d; transform: scale(1.04); }
+.fl.ask { min-height: 84px; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.fl.body { border-radius: 14px; }
+.fl.out { border-radius: 999px; }
+.fl:focus-visible { outline: 3px solid #0b57d0; outline-offset: -6px; }
+.fa { font-weight: 800; color: #5d5289; }
+.fa.yes { grid-column: 1; }
+.flow .fl.body { grid-column: 1; }
+.fa.back { grid-column: 2 / 4; }
+@media (prefers-reduced-motion: reduce) { .region path, .fl { transition: none; } }

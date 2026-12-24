@@ -37,8 +37,9 @@ export function createBook({ title, pages, quiz, show, hide, leave, print }) {
   }
   /* chỗ còn trống cho cảnh: phần màn hình không bị trang giấy che */
   function pane() {
-    const r = root.getBoundingClientRect(), side = r.left > 40;
-    return side ? { x: 0, y: 52, w: r.left, h: innerHeight - 60 } : { x: 0, y: 56, w: innerWidth, h: Math.max(120, r.top - 62) };
+    /* offset* bỏ qua hoạt cảnh trượt lên của trang giấy (getBoundingClientRect thì lệch 40%) */
+    const left = root.offsetLeft, top = root.offsetTop, side = left > 40;
+    return side ? { x: 0, y: 52, w: left, h: innerHeight - 60 } : { x: 0, y: 56, w: innerWidth, h: Math.max(120, top - 62) };
   }
 
   function toc() {
@@ -83,6 +84,7 @@ export function createBook({ title, pages, quiz, show, hide, leave, print }) {
     const out = el("p", { class: "bk-out", role: "status" });
     const say = (t) => { out.textContent = t; };
     if (p.live) paper.append(p.live());
+    if (p.fig) paper.append(p.fig(say));
     paper.append(body, out);
     if (p.why) {
       const d = el("details", { class: "bk-why" }, [el("summary", { text: "Vì sao?", "data-k": "bk-why" })]);

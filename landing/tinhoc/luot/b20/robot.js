@@ -32,6 +32,8 @@ export function makeRobot(parent, mat, reduce) {
       wet = o.wet ? 1.1 : 0;
       if (reduce) { g.position.copy(to); k = 1; }
     },
+    setHome(x, z) { HOME.set(x, 0.06, z); },
+    put(x, z) { from.set(x - 0.34, 0.06, z + 0.26); to.copy(from); g.position.copy(from); k = 1; wet = 0; },
     home() { from.copy(HOME); to.copy(HOME); g.position.copy(HOME); k = 1; wet = 0; },
     cheer() { joy = 1; },
     tick(dt) {

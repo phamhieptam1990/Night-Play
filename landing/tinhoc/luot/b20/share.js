@@ -1,5 +1,6 @@
 /* Cảnh cuối: màu hoa, ảnh 9:16, clip, link thách bạn làm lại đúng khu vườn. */
 import { openShare } from "../core/share.js";
+import { openSheet, closeSheet } from "../core/sheet.js";
 import { $, el, announce } from "../core/ui.js";
 import { sfx } from "../core/sound.js";
 import { FLOWER } from "./garden.js";
@@ -13,8 +14,19 @@ export function setupShare(api) {
   const paint = () => [...dots.children].forEach((d, i) => d.setAttribute("aria-pressed", String(i === (api.p?.f | 0))));
   FLOWER.forEach((c, i) => dots.append(el("button", {
     type: "button", class: "sw", style: `--c:${c}`, "aria-label": "Hoa màu " + NAMES[i], "data-k": "color" + i,
-    on: { click: () => { api.p.f = i; api.keep(); api.garden.color(i); paint(); sfx.tick(); announce("Hoa màu " + NAMES[i]); } },
+    on: { click: () => pick(i) },
   })));
+  /* màn chật chỉ còn một chấm: chạm lại chấm đang chọn thì sang màu kế */
+  function pick(i) {
+    const c = document.body.classList.contains("tight") && i === (api.p.f | 0) ? (i + 1) % FLOWER.length : i;
+    api.p.f = c;
+    api.keep();
+    api.garden.color(c);
+    paint();
+    dots.children[c].focus({ preventScroll: true });
+    sfx.tick();
+    announce("Hoa màu " + NAMES[c]);
+  }
   function info() {
     const p = api.p, head = source(LEVELS[LEVELS.length - 1], p).split("\n")[0];
     return {
@@ -25,13 +37,14 @@ export function setupShare(api) {
       dareTitle: "Đố bạn trồng lại vườn tớ",
       dareText: "Bạn mở link sẽ thấy các nụ hoa, phải chỉnh range() để trồng đúng những ô đó. Link chỉ chứa ba số và màu hoa.",
       ready: Object.keys(api.garden.group ? planted() : {}).length > 0,
-      portrait: () => { stage.focus(null); stage.frame(api.BOX, true, 0, 0.96, api.VIEW); },
+      portrait: () => { api.layout(3); stage.focus(null); stage.frame(api.BOX, true, 0, 0.96, api.VIEW); },
       restore: () => api.reframe(),
       demo: (i) => { if (!i) api.play(undefined, true); },
     };
   }
   const planted = () => Object.fromEntries(Array.from({ length: 12 }, (_, i) => [i, api.garden.state(i)?.planted]).filter(([, v]) => v));
   async function go(kind) {
+    closeSheet();
     /* chụp đúng khu vườn mã đang tả: chạy xong đã */
     await api.play(undefined, true);
     if (!openShare(kind, info())) api.say("Trồng ít nhất một cây đã nha.");
@@ -39,7 +52,11 @@ export function setupShare(api) {
   const act = (key, text, fn) => el("button", { type: "button", class: "act", "data-k": key, text, on: { click: fn } });
   const mine = [act("photo", "Ảnh 9:16", () => go("photo")), act("clip", "Quay clip", () => go("clip")), act("dare", "Thách bạn", () => go("dare"))];
   const theirs = [act("own", "Tới lượt tớ trồng", () => { location.hash = ""; }), act("notes", "Sổ tay", () => api.notes())];
-  bar.append(dots, el("div", { class: "acts" }, api.goal() ? theirs : mine));
+  const more = el("button", { type: "button", class: "act more", "data-k": "more", text: "Khoe vườn" });
+  more.onclick = () => openSheet("Khoe vườn", (body) => body.append(el("div", { class: "acts" },
+    [act("photo", "Ảnh 9:16", () => go("photo")), act("clip", "Quay clip", () => go("clip")), act("dare", "Thách bạn", () => go("dare"))])));
+  if (!api.goal()) bar.classList.add("mine");
+  bar.append(dots, el("div", { class: "acts" }, api.goal() ? theirs : mine), ...(api.goal() ? [] : [more]));
   queueMicrotask(paint);
   return { paint };
 }

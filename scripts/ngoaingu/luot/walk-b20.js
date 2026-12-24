@@ -1,10 +1,10 @@
 // robot chạm/vuốt thật đi hết b20. node go20.js <w> <h> <fs> <tag>
 const p = require("puppeteer-core");
-const DIR = "/private/tmp/claude-501/s/221197755476/scratchpad/b20/";
+const DIR = (process.env.OUT || require("os").tmpdir() + "/luot") + "/b20/";
 require("fs").mkdirSync(DIR, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 (async () => {
-  const [w, h, fs, tag] = process.argv.slice(2), touch = +w < 1000;
+  const [w, h, fs, tag] = process.argv.slice(2), touch = +w < 1000 || /^ip/.test(tag);
   const b = await p.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: "new", args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] });
   const pg = await b.newPage();
   await pg.setViewport({ width: +w, height: +h, deviceScaleFactor: 2, hasTouch: touch, isMobile: touch });
@@ -20,7 +20,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const cap = () => pg.evaluate(() => document.querySelector("#cap").textContent);
   async function rect(k) {
     return pg.evaluate((k) => {
-      const e = document.querySelector(`[data-k="${k}"]`);
+      const e = [...document.querySelectorAll(`[data-k="${k}"]`)].find((x) => x.getClientRects().length);
       if (!e) return null;
       const r = e.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2, top = document.elementFromPoint(x, y);
       return { x, y, w: r.width, h: r.height, out: x < 0 || y < 0 || x > innerWidth || y > innerHeight, cover: top === e || e.contains(top) ? "" : top?.outerHTML.slice(0, 70) };
@@ -83,8 +83,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await tap("line-z"); await tap("run"); await end("6x", "S = 0 trong"); await tap("line-z"); await to("n", 5); await end(6, "1+2+3+4+5"); await swipe(1);
   await to("k", 4); await to("n", 9); await end(7, "Đỉnh"); await swipe(1);
   await shot("8a");
-  await tap("run"); await end("8x", "Em trồng 6"); await to("s", 3); await to("a", 1); await tap("color2"); await end(8, "Em trồng 4");
-  await tap("photo"); await sleep(5000); await shot("8photo");
+  await tap("run"); await end("8x", "Em trồng 6"); await to("s", 3); await to("a", 1); if (await pg.evaluate(() => document.body.classList.contains("tight"))) { await tap("color0"); await tap("color1"); }
+  else await tap("color2");
+  await end(8, "Em trồng 4");
+  /* màn chật: ba nút nằm sau "Khoe vườn" */
+  const act = async (k) => { if (await pg.evaluate(() => document.body.classList.contains("tight"))) await tap("more"); await tap(k); };
+  await act("photo"); await sleep(5000); await shot("8photo");
   const img = await pg.evaluate(() => { const i = document.querySelector("img.preview"); return i ? [i.naturalWidth, i.naturalHeight, i.src] : null; });
   if (!img || img[0] !== 1080) fail.push("không có ảnh");
   else if (tag === "m") {
@@ -93,11 +97,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     require("fs").writeFileSync(DIR + "anh-xuat.png", Buffer.from(data, "base64"));
   }
   await tap("close");
-  await tap("clip"); await sleep(12000);
+  await act("clip"); await sleep(12000);
   const vid = await pg.evaluate(() => { const v = document.querySelector("video.preview"); return v ? [v.videoWidth, v.videoHeight,
     v.duration] : document.querySelector(".sheet .body")?.textContent; });
   await tap("close");
-  await tap("dare"); await sleep(4500);
+  await act("dare"); await sleep(4500);
   const link = await pg.evaluate(() => document.querySelector(".link")?.value);
   await tap("close");
   if (link) {

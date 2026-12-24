@@ -1,17 +1,18 @@
 /* Ảnh dọc 1080×1920, clip ngắn, link thách bạn. Dựng ngay trên máy, không gửi gì đi.
-   info: {stage, sky:[3 màu], lines:[{text,color,size,y}], ink, footer, file, alt, link, dareText, ready, notReady, portrait, restore, demo} */
+   info: {stage hoặc draw(g,w,h), sky:[3 màu], lines:[{text,color,size,y}], ink, footer, file, alt, link, dareText, ready, notReady, portrait, restore, demo} */
 import { openSheet } from "./sheet.js";
 import { el, announce } from "./ui.js";
 
 const F = "ui-rounded, 'SF Pro Rounded', system-ui, sans-serif";
 
 function compose(g, w, h, info) {
-  const k = w / 1080, gl = info.stage.renderer.domElement;
+  const k = w / 1080;
   const bg = g.createLinearGradient(0, 0, 0, h);
   info.sky.forEach((c, i) => bg.addColorStop(i / (info.sky.length - 1), c));
   g.fillStyle = bg;
   g.fillRect(0, 0, w, h);
-  g.drawImage(gl, 0, 0, w, h);
+  if (info.draw) info.draw(g, w, h);
+  else g.drawImage(info.stage.renderer.domElement, 0, 0, w, h);
   g.textAlign = "center";
   g.shadowColor = info.halo || "rgba(5,8,30,.95)"; g.shadowBlur = 20 * k;
   const line = (l, y) => {
@@ -61,8 +62,8 @@ export function openShare(kind, info) {
 }
 
 function photo(body, info) {
-  const restore = portrait(info, 1080, 1920);
-  info.stage.render();
+  const restore = info.stage ? portrait(info, 1080, 1920) : () => {};
+  info.stage?.render();
   const c = document.createElement("canvas");
   c.width = 1080; c.height = 1920;
   compose(c.getContext("2d"), 1080, 1920, info);

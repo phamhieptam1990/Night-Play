@@ -7,7 +7,7 @@ import { $, el, say, hot } from "../core/ui.js";
 import { sfx } from "../core/sound.js";
 import { run, outcome } from "./py.js";
 import { LEVELS, CELLS, CELL_OK, source } from "./levels.js";
-import { makeGarden, cellAt, BOX } from "./garden.js";
+import { makeGarden, cellAt, sideX, BOX } from "./garden.js";
 import { createCode } from "./code.js";
 import { setupShare } from "./share.js";
 import { lessonBook } from "./sotay.js";
@@ -69,7 +69,19 @@ function start() {
     return { x: 0, y, w: innerWidth, h: Math.max(130, low - y) };
   }
   let bookPane = null;
+  const tallCols = () => (innerHeight >= 700 && innerHeight / innerWidth >= 1.7 ? 3 : 4);
+  function layout(c) {
+    if (!garden.layout(c)) return;
+    if (tag) garden.group.remove(tag);
+    cellHots.forEach((h, i) => { const [x, z] = cellAt(i); h.at.splice(0, 3, x, 0.3, z); });
+  }
+  /* màn thấp mà chữ to: gộp nút, thu dòng mã (xem b20.css, share.js) */
+  const tight = () => document.body.classList.toggle("tight",
+    innerHeight > innerWidth && innerHeight < 700 && parseFloat(getComputedStyle(document.documentElement).fontSize) > 17);
+  tight();
   function reframe(snap) {
+    tight();
+    layout(bookPane ? 4 : tallCols());
     stage.focus(bookPane || rect());
     stage.frame(BOX, snap, 0, 1, VIEW);
   }
@@ -144,7 +156,7 @@ function start() {
       let ms = 150;
       if (a?.name === "toi") {
         at = a.args[0];
-        const inside = CELL_OK(at), [x, z] = inside ? cellAt(at) : [at < 0 ? -3.6 : 3.6, 1.3];
+        const inside = CELL_OK(at), [x, z] = inside ? cellAt(at) : [at < 0 ? -sideX() : sideX(), 1.3];
         const splash = !inside || garden.kind(at) === "pond";
         garden.robot.go(x, z, { wet: splash });
         if ("i" in vars) float(`i = ${vars.i}`, x, z);
@@ -242,7 +254,7 @@ function start() {
     }
   });
 
-  share = setupShare({ stage, bar, garden, BOX, VIEW, get p() { return p; }, goal: () => goal, keep, reframe: () => reframe(true), play, say,
+  share = setupShare({ stage, bar, garden, BOX, VIEW, get p() { return p; }, goal: () => goal, keep, reframe: () => reframe(true), layout, play, say,
     notes: () => book.open(0) });
 
   /* sổ tay mượn khu vườn và khối mã */
@@ -269,6 +281,8 @@ function start() {
     live: () => codeEl,
     play,
     setCode: (src) => code.show(src),
+    reset: () => { job++; garden.reset(); },
+    step: (i) => { garden.robot.go(...cellAt(i)); garden.water(i, 1); sfx.tick(); },
   });
 
   pager = createPager({
@@ -284,7 +298,7 @@ function start() {
   show(cur, true);
   stage.run(!document.hidden);
   window.__luot = {
-    stats: stage.stats, stage, pager, garden, book, save, get floor() { return cur; }, get params() { return p; }, get running() { return job; },
+    get cols() { return tallCols(); }, stats: stage.stats, stage, pager, garden, book, save, get floor() { return cur; }, get params() { return p; }, get running() { return job; },
     ready: true,
   };
 }

@@ -60,6 +60,11 @@ body {
 
 button:focus-visible, a:focus-visible { outline: 3px solid #7ff0ff; outline-offset: 2px; }
 
+/* iPad, máy tính: nút và chấm to theo, khỏi lọt thỏm giữa màn */
+.big #nav { zoom: 1.2; }
+.big .bar { bottom: calc(env(safe-area-inset-bottom) + 92px); }
+.big .cap { font-size: 1.7rem; }
+
 @media (max-height: 500px) {
   .cap { top: 8px; left: 64px; right: 64px; font-size: 1.25rem; }
   #nav { bottom: 6px; }

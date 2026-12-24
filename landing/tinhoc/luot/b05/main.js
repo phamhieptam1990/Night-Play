@@ -84,7 +84,9 @@ function start() {
   const LIFT = 6.2, SINK = 1.7;
   function box(i) {
     const f = floors[i], base = f.api.box || ROOM;
-    return [base[0], base[1] * sy + f.y, base[2] * sy, base[3], base[4] * sy + f.y, base[5] * sy];
+    /* màn ngang lớn (iPad, máy tính): chừa thêm phía dưới cho hai bạn ở hai cảnh bảng khỏi bị cắt chân */
+    const low = i >= 5 && innerHeight >= 600 && innerWidth > innerHeight * 1.15 ? 1 : 0;
+    return [base[0], (base[1] - low) * sy + f.y, base[2] * sy, base[3], base[4] * sy + f.y, base[5] * sy];
   }
   function frameNow(snap) {
     if (peeking) return stage.frame(peekBox(), snap, 0, 1, peeking.view || (peeking.box ? null : floors[peeking.floor].api.view));
@@ -123,6 +125,8 @@ function start() {
     if (page.setup) page.setup(floors);
     stage.focus(pane);
     show(peeking.floor, true);
+    /* khung sổ thấp: ẩn hai bạn nhỏ để không bị trang giấy cắt ngang người */
+    floors.forEach((f) => f.actors.forEach((a) => a.userData.pet && (a.visible = false)));
     say("");
   }
   function unpeek() {

@@ -36,6 +36,7 @@ function walker(ctx, mesh, x, y, z, s) {
     },
   };
   ctx.tick(api.tick);
+  g.userData.pet = true;
   ctx.actors.push(g);
   return api;
 }

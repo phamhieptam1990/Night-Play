@@ -2,6 +2,7 @@
 import { createBook } from "../core/sotay.js";
 import { openSheet } from "../core/sheet.js";
 import { link, emptyNet } from "./net.js";
+import { regionFig } from "./region.js";
 
 const kw = (text, hot, run) => `<button type="button" class="kw" data-hot="${hot}"${run ? ` data-run="${run}"` : ""}>${text}</button>`;
 const WALL = { box: [-2.85, 0.7, -2.55, 2.75, 3.25, -1.7], view: { yaw: 0.2, pitch: 0.3, lift: 0 } };
@@ -62,6 +63,8 @@ const PAGES = [
 <p>Xem máy chạy: ${kw("1100 AND 1010", "s8-gate-G1", "and")} ${kw("1100 OR 1010", "s8-gate-G1", "or")} ${kw("1100 XOR 1010", "s8-gate-G1", "xor")}</p>`,
     why: "<p>Các cột không ảnh hưởng nhau nên mỗi cột là một phép lôgic riêng. Kết quả: 1000, 1110, 0110.</p>",
     acts: Object.fromEntries(["AND", "OR", "XOR"].map((op) => [op.toLowerCase(), (say, alive) => bits(op, "1100", "1010", say, alive)])) },
+  { t: "Vùng trên mặt phẳng", key: "miền hình tròn p q giao hợp", floor: 5, fig: regionFig,
+    html: `<p>Vẽ p và q thành <span class="term">hai vùng</span>: AND là phần chung, OR là gộp cả hai, XOR bỏ phần chung, NOT p là ngoài p.</p>` },
 ];
 
 const QUIZ = [

@@ -1,6 +1,7 @@
 // cỡ chữ lớn đã kiểm bằng walk.js; ở đây: tua lại ô "?", bàn phím, giảm chuyển động, bản phẳng, ẩn tab, khung hình clip, vuốt từ vật chạm
 const p = require("puppeteer-core");
-const DIR = "/private/tmp/claude-501/s/221197755476/scratchpad/luot/";
+const DIR = (process.env.OUT || require("os").tmpdir() + "/luot") + "/luot/";
+require("fs").mkdirSync(DIR, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const URL0 = "http://127.0.0.1:8124/tinhoc/luot/b05/";
 (async () => {

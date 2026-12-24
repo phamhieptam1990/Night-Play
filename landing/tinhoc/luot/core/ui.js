@@ -1,11 +1,16 @@
 /* Lớp chữ + nút chạm trong suốt đặt trùng lên vật 3D (cũng là nút cho bàn phím, trình đọc màn hình). */
 export const $ = (s, r = document) => r.querySelector(s);
 
-/* cỡ chữ dùng chung với các trang khác của site (khoá ng-rp-fs, mức 0..4) */
-try {
-  const fs = [0.92, 1, 1.15, 1.3, 1.5][+(localStorage.getItem("ng-rp-fs") ?? 1)] || 1;
-  document.documentElement.style.fontSize = fs * 100 + "%";
-} catch (e) {}
+/* cỡ chữ dùng chung với các trang khác của site (khoá ng-rp-fs, mức 0..4); iPad và máy tính to chữ theo màn */
+let fs = 1;
+try { fs = [0.92, 1, 1.15, 1.3, 1.5][+(localStorage.getItem("ng-rp-fs") ?? 1)] || 1; } catch (e) {}
+function fit() {
+  const big = Math.max(1, Math.min(1.6, Math.min(innerWidth, innerHeight * 1.2) / 640));
+  document.documentElement.style.fontSize = fs * big * 100 + "%";
+  document.documentElement.classList.toggle("big", big > 1.05);
+}
+fit();
+addEventListener("resize", fit);
 
 export function el(tag, attrs = {}, kids = []) {
   const e = document.createElement(tag);
