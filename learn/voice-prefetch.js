@@ -16,7 +16,7 @@
         var idx = V.index();
         if (!idx) return Date.now() - t0 > 4000 ? end(0) : setTimeout(start, 150);
         var urls = [], seen = {};
-        function add(id, ext) { if (!done[id] && !seen[id]) { seen[id] = 1; urls.push([id, V.BASE + id + "." + ext]); } }
+        function add(id, ext) { if (!done[id] && !seen[id]) { seen[id] = 1; urls.push([id, V.url(id)]); } }
         function want(t, l, mixed) {
           var id = l + "/" + V.key(l, t), ext = idx[id];
           if (ext && V.EXT.indexOf(ext) >= 0) return add(id, ext);
