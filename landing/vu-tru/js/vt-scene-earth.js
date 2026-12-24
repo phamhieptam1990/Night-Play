@@ -41,6 +41,7 @@ export function initEarthScene(vt) {
   // ---- khung: chừa chỗ cho sheet (dọc: nửa trên; ngang/máy tính: bên trái)
   function frame() {
     const el = document.getElementById('vt-country'), W = innerWidth, H = innerHeight; if (!sel || !el || el.hidden) return { fx: 0, fy: 0, aw: W, ah: H };
+    if (document.documentElement.classList.contains('pd-an')) { const ah = H - Math.max(150, H * 0.24); return { fx: 0, fy: 1 - ah / H, aw: W, ah }; } // nút đang mờ: chỉ chừa chỗ phụ đề
     const rc = el.getBoundingClientRect();
     if (!matchMedia(SIDE).matches) { const top = 62, bot = Math.max(top + 120, rc.top - 6); return { fx: 0, fy: 1 - (top + bot) / H, aw: W, ah: bot - top }; }
     return { fx: -(rc.width + 12) / W, fy: 0, aw: W - rc.width - 24, ah: H - 24 };

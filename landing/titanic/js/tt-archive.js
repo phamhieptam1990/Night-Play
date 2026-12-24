@@ -16,7 +16,7 @@ export const credit = (p) => `${at('photo')}: ${p.author}, ${S.lang === 'en' ? p
 
 export function createArchive({ root, canvas, openGallery }) {
   const img = h('img', { alt: '', decoding: 'async', draggable: 'false' }), fr = h('div', { class: 'tt-ar-fr' }, img);
-  const cred = h('p', { class: 'tt-ar-credit tt-glass' }), burn = h('div', { class: 'tt-ar-burn' }), grain = h('div', { class: 'tt-ar-grain' });
+  const cred = h('p', { class: 'tt-ar-credit pd-chu' }), burn = h('div', { class: 'tt-ar-burn' }), grain = h('div', { class: 'tt-ar-grain' });
   const layer = h('div', { class: 'tt-ar-ph', hidden: true }, fr, burn, grain, cred), vin = h('div', { class: 'tt-ar-vin', 'aria-hidden': 'true', hidden: true }, h('i'));
   layer.addEventListener('click', () => cur && openGallery && openGallery(cur.id)); root.append(layer, vin);
   let P = P0, cur = null, lastF = '', seq = 0, dir = 1, G = [1, 0, 1];

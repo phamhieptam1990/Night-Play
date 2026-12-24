@@ -3,6 +3,7 @@ import { h } from './vt-ui-dom.js';
 import { S } from './vt-ui-state.js';
 import { prefs, setPref, play, stop, has, state, initVoice } from './vt-voice.js';
 import { group, cells, switchRow } from './vt-ui-cells.js';
+import { initTranMan } from './vt-tran-man.js';
 
 const TX = {
   vi: { listen: 'Nghe lời kể', stop: 'Dừng lời kể', auto: 'Tự đọc lời kể', subs: 'Phụ đề lời kể', sub2: 'Dòng phụ đề thứ 2 (bản dịch)', note: 'Lời kể tự đọc khi bạn tới nơi. Cần bật Âm thanh.' },
@@ -32,17 +33,21 @@ export function voiceSettings(rerender) {
 }
 // Phụ đề: nằm ngay trên sheet đang mở; không có sheet (đi bộ, mở màn) thì dưới hàng nút trên cùng
 function initSubs(root) {
-  const el = h('div', { class: 'vt-vsub', role: 'status', 'aria-live': 'off', hidden: true }, h('span', {}, h('b'), h('i'))); root.append(el); let raf = 0;
+  const el = h('div', { class: 'vt-vsub', role: 'status', 'aria-live': 'off', hidden: true }, h('span', {}, h('b', { class: 'pd-chu' }), h('i', { class: 'pd-chu' }))); root.append(el); let raf = 0;
   const next = () => { raf = el.hidden ? 0 : requestAnimationFrame(place); };
   const place = () => {
     el.classList.remove('vt-vsub-low');
-    const sh = document.querySelector('.vt-card:not([hidden])'), r = sh && sh.getBoundingClientRect();
-    const dk = document.querySelector('.vt-dock'), dr = dk && dk.getBoundingClientRect(), side = r && r.height > 0 && r.top <= 150 && r.left > innerWidth / 3 && dr && dr.width > 0;
-    el.style.left = side ? Math.round(dr.left + dr.width / 2) + 'px' : ''; el.style.right = side ? 'auto' : ''; el.style.translate = side ? '-50% 0' : ''; el.style.maxWidth = side ? 'min(34rem, 56vw)' : '';
-    if (side) { el.style.top = 'auto'; el.style.bottom = Math.round(innerHeight - dr.top + 10) + 'px'; } // thẻ nằm bên phải (máy tính): phụ đề dưới hành tinh, ngay trên thanh tab
-    else if (r && r.height > 0 && r.top <= 150 && dr && dr.width > 0) { el.style.top = 'auto'; el.style.bottom = Math.round(innerHeight - dr.top + 8) + 'px'; el.classList.add('vt-vsub-low'); return next(); } // sheet cao gần kín màn: phụ đề xuống ngay trên tab bar (gọn 1 dòng), không che đầu sheet
-    else if (r && r.height > 0 && r.top > 150) { el.style.top = 'auto'; el.style.bottom = Math.round(innerHeight - r.top + 10) + 'px'; }
-    else { el.style.bottom = 'auto'; el.style.top = 'calc(76px + env(safe-area-inset-top, 0px))'; }
+    const an = document.documentElement.classList.contains('pd-an'), sh = !an && document.querySelector('.vt-card:not([hidden])'), r = sh && sh.getBoundingClientRect();
+    const dk = document.querySelector('.vt-dock'), dr = dk && dk.getBoundingClientRect(), mo = r && r.height > 0;
+    const side = mo && r.width < innerWidth * 0.7 && r.left > innerWidth * 0.3, cao = mo && !side && r.top <= 150;
+    el.style.left = side ? '16px' : ''; el.style.right = side ? Math.round(innerWidth - r.left + 16) + 'px' : ''; el.style.top = 'auto';
+    if (an) el.style.bottom = 'calc(env(safe-area-inset-bottom, 0px) + 16px)'; // nút đang mờ: phụ đề hạ sát mép dưới
+    else if (side || cao) { el.style.bottom = dr && dr.width > 0 ? Math.round(innerHeight - dr.top + 8) + 'px' : '16px'; if (cao) el.classList.add('vt-vsub-low'); } // cao: sheet gần kín màn
+    else if (mo) el.style.bottom = Math.round(innerHeight - r.top + 10) + 'px';
+    else { // đi bộ / mở màn: dưới hàng nút và nhãn địa điểm
+      const lab = [...document.querySelectorAll('.vt-wk-lab, .vt-navt:not([hidden])')].reduce((y, e) => Math.max(y, e.getBoundingClientRect().bottom), 0);
+      el.style.bottom = 'auto'; el.style.top = lab ? Math.round(lab + 12) + 'px' : 'calc(76px + env(safe-area-inset-top, 0px))';
+    }
     next();
   };
   window.addEventListener('vt:voice-prefs', () => { const i = el.querySelector('i'); if (i && !prefs.sub2) { i.textContent = ''; i.hidden = true; } });
@@ -51,4 +56,4 @@ function initSubs(root) {
     if (t) { const sp = el.firstChild, tr = prefs.sub2 ? ((e.detail && e.detail.trans) || '') : ''; sp.firstChild.textContent = t; sp.lastChild.textContent = tr; sp.lastChild.hidden = !tr; sp.firstChild.lang = S.lang; sp.lastChild.lang = S.lang === 'vi' ? 'en' : 'vi'; if (!raf) place(); }
   });
 }
-export function initVoiceUi(root) { initVoice(); initSubs(root); }
+export function initVoiceUi(root) { initVoice(); initSubs(root); initTranMan(root); }

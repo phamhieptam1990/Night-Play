@@ -1,15 +1,16 @@
-/* Nút loa trong sheet + phụ đề lời kể (material như thanh tên cảnh) */
+/* Nút loa trong sheet + phụ đề lời kể (chữ thẳng trên cảnh, giong-ke/tran-man.css) */
 .vt-voice-btn { flex: 0 0 50px; width: 50px; min-height: 50px; padding: 0; border: 0; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; background: var(--tint-bg); color: var(--tint-ink); cursor: pointer; transition: transform .2s var(--spring); }
 .vt-voice-btn[hidden] { display: none; }
 .vt-voice-btn:active { transform: scale(.94); }
 .vt-voice-btn[aria-pressed="true"] { background: var(--tint-fill); color: #fff; }
-.vt-vsub { position: fixed; left: 16px; right: 16px; z-index: 8; display: flex; justify-content: center; pointer-events: none; }
+.vt-vsub { position: fixed; left: 16px; right: 16px; z-index: 8; display: flex; justify-content: center; pointer-events: none; transition: bottom .35s cubic-bezier(.32, .72, 0, 1); }
 .vt-vsub[hidden] { display: none; }
-.vt-vsub span { max-width: 34rem; padding: 9px 16px; border-radius: 16px; border: .5px solid var(--separator); background: var(--material); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
-  color: var(--label); text-align: center; text-wrap: balance; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 3px; }
-.vt-vsub span b { font-size: 1.125rem; font-weight: 700; line-height: 1.3; letter-spacing: -.005em; }
-.vt-vsub span i { font-style: normal; font-size: .8125rem; font-weight: 400; line-height: 1.3; color: var(--label-2); }
+.vt-vsub span { max-width: min(30em, 100%); font-size: var(--pd-co); text-align: center; text-wrap: balance; display: flex; flex-direction: column; gap: 6px; }
+.vt-vsub span b { font-weight: 700; line-height: 1.32; letter-spacing: -.005em; }
+.vt-vsub span i { font-style: normal; font-size: .76em; font-weight: 500; line-height: 1.3; }
 .vt-vsub span i[hidden] { display: none; }
+/* sheet kéo cao gần kín màn: phụ đề nằm trên chữ của sheet (không phải trên cảnh) nên giữ nền material cho đọc được */
+.vt-vsub-low span { padding: 6px 14px; border-radius: 16px; background: var(--material); box-shadow: var(--shadow); }
 .vt-vsub-low span i { display: none; }
-.vt-vsub-low span b { font-size: 1rem; }
+.vt-vsub-low span b { font-size: 1rem; color: var(--label); text-shadow: none; -webkit-text-stroke: 0; }
 html[data-vt-fs="3"] .vt-voice-btn, html[data-vt-fs="4"] .vt-voice-btn { flex: 1 1 100%; width: auto; }
