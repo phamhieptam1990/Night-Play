@@ -1,13 +1,15 @@
 # STATE: Đại Dương điện ảnh (đọc tệp này ĐẦU TIÊN khi làm tiếp)
 
-Cập nhật 2026-12-24. Nhánh `daiduong`. Mọi thứ CHƯA COMMIT, nằm trong cây làm việc.
+Cập nhật 2026-12-24. Nhánh `daiduong`. Đã commit mốc trên máy, chưa push.
 **Cấm:** commit/push/deploy khi user chưa duyệt; `git stash/reset/checkout/restore/clean`; đổi nhánh khi còn thay đổi.
 
-## ĐIỂM TIẾP TỤC (vòng cuối XONG 24/12, KHÔNG có agent nào đang chạy, chưa commit; chờ user duyệt. Việc tiếp theo: PLAN-DAI-DUONG-DIEN-ANH.md §8, PLAN-GIONG-KE-TUY-CHON.md, PLAN-TINHOC-TUONG-TAC-MOI.md; tất cả CHƯA LÀM, chờ user bảo)
-Vòng cuối P3a: mục 1–6 agent ghi đã xong, Opus CHƯA xem ảnh. Còn lại:
-1. Chạy lại một lượt: check-cine-flow, check-cine-ui, check-theme, check-life, check-contrast, check-mobile-layout, 13 độ sâu (cách chạy: P3a.md, P3b.md).
-2. Ảnh cuối ở scratchpad phiên cũ `/private/tmp/claude-501/s/084051832246/scratchpad/final/` (films-1..4, films-desk đã có; chụp trước lần sửa cuối của cá ốc, tiêu đề, cine-config). Chụp lại loài vừa đổi + thiếu titles.jpg, themes.jpg.
-3. Opus duyệt bảng ảnh → mời user mở http://localhost:8123/dai-duong/ → chờ user duyệt. KHÔNG commit/push/deploy trước đó.
+## ĐIỂM TIẾP TỤC (24/12, phiên mới; user: "làm theo plan đừng hỏi lại")
+Mốc sạch: commit `b51684e9` trên máy ở `daiduong` (KHÔNG push). 3 agent Sonnet đang chạy:
+- [ ] A. Vá Tin học T0: worktree `/Users/lap60775/a4b/game-tinhoc`, nhánh `tinhoc-va` tách từ main. Mốc: `/Users/lap60775/a4b/game-tinhoc/docs/STATE-TINHOC-VA.md`.
+- [ ] B. Đại Dương §8 mục 1-6: mốc ở docs/state-dai-duong/P5.md.
+- [x] (chờ user nghe, chưa duyệt) C. Giọng kể G0: `scripts/shared/gen-giong-ke.py`, clip thử ở scratchpad phiên 221197755476 `giong/`. Mốc: docs/state-dai-duong/GIONG.md.
+**Start lại:** chỉ đọc mục này + tệp mốc của việc chưa tích; agent cũ mất thì giao 1 agent Sonnet mới cho mỗi việc dở ("đọc tệp mốc, làm tiếp mục chưa tích"), không làm lại mục đã tích.
+Sau đó: Opus duyệt ảnh + diff, commit trên máy; Tin học T1 (3 bài mẫu b03, b05, b20) trong worktree game-tinhoc; user nghe giọng rồi mới sinh hàng loạt. Push/deploy chỉ khi user bảo.
 
 ## Bối cảnh trong 5 dòng
 - User: 4 thế giới bị phiên trước push khi chưa duyệt, nên main đã revert và deploy v1072. Bản gốc ở `daiduong`.

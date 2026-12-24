@@ -39,7 +39,7 @@ Cài đặt âm thanh có mục "Giọng kể", 2 lựa chọn, có nút nghe th
 Đổi giọng không sửa được lời kiểu liệt kê. Đại Dương 13 từ/câu so với Vũ Trụ 24. Viết lại lời Đại Dương cho có mạch kể (cảnh → chi tiết → điều bất ngờ), giữ nguyên mọi số liệu có nguồn. Chữ đổi thì phải sinh lại CẢ HAI giọng, nên chốt lời văn trước khi sinh Đại Dương.
 
 ## 5. Thứ tự + checklist
-- [ ] G0. Sinh thử 3 clip dài (Titanic 1, Đại Dương 1, Rừng Xanh 1) × vi/en, gửi user nghe. **User gật mới sinh hàng loạt.**
+- [ ] G0. (đã sinh 24/12, CHỜ user nghe; xem docs/state-dai-duong/GIONG.md) Sinh thử 3 clip dài (Titanic 1, Đại Dương 1, Rừng Xanh 1) × vi/en, gửi user nghe. **User gật mới sinh hàng loạt.**
 - [ ] G1. Script chung + hàm `giongUrl` + kiểm thử lùi giọng
 - [ ] G2. Titanic: sinh 248 clip, UI, R2
 - [ ] G3. Chốt lời văn Đại Dương, sinh 54 clip
