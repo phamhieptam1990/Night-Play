@@ -14,11 +14,11 @@ function textSprite(t, size) {
   return s;
 }
 /* khối cổng: thân bo tròn đổi màu theo phép, chữ nằm trên mặt */
-function chip(ctx, at, w = 0.76) {
+export function chip(ctx, at, w = 0.76, h = 0.62) {
   const g = new THREE.Group();
   g.position.set(...at);
   const b = new Builder();
-  b.box(0, 0, 0, w, 0.62, 0.3, "#ffffff", { r: 0.14, glow: 0.55 });
+  b.box(0, 0, 0, w, h, 0.3, "#ffffff", { r: 0.14, glow: 0.55 });
   const tint = new THREE.MeshBasicMaterial({ color: 0x343b72 });
   g.add(b.mesh(tint));
   ctx.group.add(g);
@@ -26,11 +26,12 @@ function chip(ctx, at, w = 0.76) {
   let name, sprite = null, pop = 1;
   return {
     group: g,
+    color(c) { tint.color.set(c); },
     set(n) {
       if (n === name) return;
       name = n;
       pop = 0;
-      tint.color.set(n ? TINT[n] : "#343b72");
+      tint.color.set(n ? TINT[n] || "#39427f" : "#343b72");
       if (sprite) g.remove(sprite);
       sprite = textSprite(n || "?", n ? 0.36 : 0.5);
       sprite.position.z = 0.2;

@@ -3,7 +3,7 @@ import { $, el, say } from "../core/ui.js";
 import { createPager } from "../core/pager.js";
 import { sfx } from "../core/sound.js";
 import { TITLES, CAP, OPS, circuit, formula, save, persist, GATES } from "./logic.js";
-import { openNotes } from "./notes.js";
+import { openText } from "./sotay.js";
 
 const lamp = (v) => `<i class="lamp${v ? " on" : ""}" role="img" aria-label="Đèn ${v ? "sáng" : "tắt"}">${v ? 1 : 0}</i>`;
 const SCENES = [
@@ -46,7 +46,7 @@ export function start() {
   const pager = createPager({
     count: TITLES.length, start: save.i | 0, titles: TITLES,
     onChange: (i) => { save.i = i; persist(); draw(i); },
-    onDrag() {}, onEnd: () => openNotes(pager),
+    onDrag() {}, onEnd: () => openText(),
   });
   draw(pager.i);
 }

@@ -6,18 +6,25 @@ attribute float glow; attribute vec3 color;
 uniform vec3 uOrigin;
 varying vec3 vC; varying vec3 vN; varying vec3 vP; varying float vG;
 void main(){
-  vec4 w = modelMatrix * vec4(position, 1.0);
-  vC = color; vG = glow; vP = w.xyz - uOrigin; vN = normalize(mat3(modelMatrix) * normal);
+  vec3 p = position, n = normal; vec3 c = color;
+  #ifdef USE_INSTANCING
+    p = (instanceMatrix * vec4(p, 1.0)).xyz; n = mat3(instanceMatrix) * n;
+  #endif
+  #ifdef USE_INSTANCING_COLOR
+    c *= instanceColor;
+  #endif
+  vec4 w = modelMatrix * vec4(p, 1.0);
+  vC = c; vG = glow; vP = w.xyz - uOrigin; vN = normalize(mat3(modelMatrix) * n);
   gl_Position = projectionMatrix * viewMatrix * w;
 }`;
 const frag = `
 precision mediump float;
-uniform vec3 uAmb; uniform vec3 uPos[3]; uniform vec3 uCol[3]; uniform float uPow[3]; uniform float uRad[3];
+uniform vec3 uAmb; uniform vec3 uSun; uniform vec3 uPos[3]; uniform vec3 uCol[3]; uniform float uPow[3]; uniform float uRad[3];
 uniform float uDim;
 varying vec3 vC; varying vec3 vN; varying vec3 vP; varying float vG;
 void main(){
   vec3 n = normalize(vN);
-  vec3 light = uAmb * (0.82 + 0.3 * n.y) + vec3(0.13,0.19,0.36) * max(dot(n, vec3(0.42,0.55,0.72)), 0.0);
+  vec3 light = uAmb * (0.82 + 0.3 * n.y) + uSun * max(dot(n, vec3(0.42,0.55,0.72)), 0.0);
   float lit = 0.0;
   for (int i = 0; i < 3; i++) {
     vec3 d = uPos[i] - vP; float L = length(d);
@@ -40,6 +47,7 @@ export function nightMaterial() {
     uniforms: {
       uOrigin: { value: new THREE.Vector3() },
       uAmb: { value: new THREE.Color(0.25, 0.29, 0.52) },
+      uSun: { value: new THREE.Color(0.13, 0.19, 0.36) },
       uPos: { value: v() },
       uCol: { value: v() },
       uPow: { value: [0, 0, 0] },

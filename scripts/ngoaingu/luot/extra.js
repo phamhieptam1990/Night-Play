@@ -79,7 +79,7 @@ const URL0 = "http://127.0.0.1:8124/tinhoc/luot/b05/";
   await pg.screenshot({ path: DIR + "x-flat.png" });
   // 7. khung hình trong clip
   await pg.close();
-  pg = await open(URL0, { i: 7, seen: {}, done: {} });
+  pg = await open(URL0, { i: 7, seen: {}, done: {}, mine: { links: { g1a: "A", g1b: "B", L: "G1" }, t1: "OR", t2: "OR", color: 2 } });
   await tap(pg, "clip"); await sleep(6800);
   const frames = await ev(pg, async () => {
     const v = document.querySelector("video.preview"); v.pause();
@@ -88,6 +88,18 @@ const URL0 = "http://127.0.0.1:8124/tinhoc/luot/b05/";
     return res;
   });
   frames.forEach((d, i) => require("fs").writeFileSync(DIR + `x-clip${i}.png`, Buffer.from(d, "base64")));
+  // 8. cảnh 8 nối dây chỉ bằng bàn phím: Tab/Enter, Escape huỷ, Enter lần nữa để tháo
+  await pg.close();
+  pg = await open(URL0, { i: 7, seen: {}, done: {} });
+  const key = async (k, press = "Enter") => { await pg.focus(`[data-k="${k}"]`); await pg.keyboard.press(press); await sleep(200); };
+  const links = () => ev(pg, () => JSON.stringify(window.__luot.save.mine?.links));
+  await key("s8-out-A"); await key("s8-in-L"); out.kbLink = await links();
+  await key("s8a"); out.kbLamp = await ev(pg, () => document.querySelector("#live").textContent);
+  await key("s8-out-B"); await pg.keyboard.press("Escape"); await key("s8-in-n"); out.kbEsc = await links();
+  await key("s8-in-L"); out.kbUnplug = await links();
+  // không cho nối vòng tròn
+  await key("s8-out-G1"); await key("s8-in-n"); await key("s8-out-N"); await key("s8-in-g1a");
+  out.loop = [await links(), await ev(pg, () => document.querySelector("#cap").textContent)];
   console.log(JSON.stringify(out), errs.slice(0, 6));
   await b.close();
 })();

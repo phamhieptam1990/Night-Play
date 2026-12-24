@@ -36,7 +36,7 @@ export function announce(text) {
 }
 
 /* một vật chạm: at = [x,y,z] theo toạ độ tầng (hoặc hàm trả về), size = đơn vị thế giới */
-export function hot({ label, at, size = 1, tap, drag, key, hint }) {
+export function hot({ label, at, size = 1, tap, drag, drop, key, hint }) {
   const b = el("button", { type: "button", class: "hot", "aria-label": label, "data-k": key || "" });
   let start = null, moved = false;
   if (hint) b.classList.add("hint");
@@ -51,7 +51,11 @@ export function hot({ label, at, size = 1, tap, drag, key, hint }) {
     if (Math.hypot(e.clientX - start[0], e.clientY - start[1]) > 10) moved = true;
     if (drag && moved) drag(e);
   });
-  const end = () => { start = null; b.classList.remove("down"); };
+  const end = (e) => {
+    if (start && moved && drop) drop(e, e.type === "pointercancel");
+    start = null;
+    b.classList.remove("down");
+  };
   b.addEventListener("pointerup", end);
   b.addEventListener("pointercancel", end);
   b.addEventListener("click", (e) => {

@@ -15,6 +15,7 @@ export class Wire {
     segs.forEach((seg, si) => {
       const group = new THREE.Group();
       const mat = new THREE.MeshBasicMaterial({ color: 0x4b5585 });
+      const tube = [];
       seg.forEach((q, i) => {
         const v = new THREE.Vector3(...q);
         if (prev) { total += v.distanceTo(prev); }
@@ -22,13 +23,18 @@ export class Wire {
         if (this.pts.length > 1) this.len.push(total);
         if (i > 0) {
           const a = new THREE.Vector3(...seg[i - 1]), d = v.clone().sub(a), L = d.length();
-          const c = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, L, 6, 1, true), mat);
-          c.position.copy(a).addScaledVector(d, 0.5);
-          c.quaternion.setFromUnitVectors(UP, d.normalize());
-          group.add(c);
+          const g = new THREE.CylinderGeometry(0.045, 0.045, L, 6, 1, true).toNonIndexed();
+          g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(UP, d.clone().normalize()));
+          g.translate(a.x + d.x / 2, a.y + d.y / 2, a.z + d.z / 2);
+          tube.push(...g.attributes.position.array);
+          g.dispose();
         }
         prev = v;
       });
+      /* cả đoạn là MỘT lưới: ít lệnh vẽ */
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.Float32BufferAttribute(tube, 3));
+      group.add(new THREE.Mesh(geo, mat));
       if (si < segs.length - 1) this.gates.push(total);
       parent.add(group);
       this.meshes.push({ group, mat });
@@ -49,6 +55,16 @@ export class Wire {
     this.points.frustumCulled = false;
     parent.add(this.points);
     this.setStop(this.gates.length ? this.gates[0] : total);
+  }
+  dispose() {
+    for (const { group, mat } of this.meshes) {
+      group.children.forEach((c) => c.geometry.dispose());
+      mat.dispose();
+      group.removeFromParent();
+    }
+    this.points.geometry.dispose();
+    this.points.material.dispose();
+    this.points.removeFromParent();
   }
   /* open: danh sách true/false "cửa đóng"; live: nguồn có cấp điện không */
   flow(closed, live = true) {

@@ -2,7 +2,7 @@
 import { $, el, announce } from "./ui.js";
 import { unlock, sfx, isMuted, setMuted } from "./sound.js";
 
-export function createPager({ count, start = 0, titles, onChange, onDrag, onEnd }) {
+export function createPager({ count, start = 0, titles, onChange, onDrag, onEnd, onSide }) {
   let i = Math.max(0, Math.min(count - 1, start)), lock = 0;
   const nav = $("#nav"), dots = el("div", { class: "dots", "aria-hidden": "true" });
   const prev = el("button", { type: "button", class: "nb", "aria-label": "Cảnh trước", "data-k": "prev" });
@@ -39,20 +39,22 @@ export function createPager({ count, start = 0, titles, onChange, onDrag, onEnd 
     const dy = e.clientY - y0, dx = e.clientX - x0, v = dy / Math.max(1, performance.now() - t0);
     y0 = null;
     onDrag(0);
+    /* vuốt ngang trên nền (không phải trên vật chạm) mở sổ tay */
+    if (e.type === "pointerup" && Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) return onSide?.();
     if (e.type === "pointerup" && Math.abs(dy) > Math.abs(dx) && (Math.abs(dy) > 70 || (Math.abs(v) > 0.45 && Math.abs(dy) > 25)))
       go(dy < 0 ? i + 1 : i - 1);
   };
   area.addEventListener("pointerup", up);
   area.addEventListener("pointercancel", up);
   addEventListener("wheel", (e) => {
-    if (e.target.closest(".sheet")) return;
+    if (e.target.closest(".sheet, #sotay") || document.body.classList.contains("book")) return;
     const now = performance.now();
     if (now < lock || Math.abs(e.deltaY) < 24) { if (now < lock) lock = Math.max(lock, now + 180); return; }
     lock = now + 650;
     go(i + Math.sign(e.deltaY));
   }, { passive: true });
   addEventListener("keydown", (e) => {
-    if (e.target.closest(".sheet")) return;
+    if (e.target.closest(".sheet") || document.body.classList.contains("book")) return;
     if (e.key === "ArrowDown" || e.key === "PageDown") { e.preventDefault(); go(i + 1); }
     else if (e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); go(i - 1); }
   });

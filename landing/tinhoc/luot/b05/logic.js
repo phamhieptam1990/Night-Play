@@ -6,7 +6,7 @@ export const OPS = {
 };
 export const TITLES = [
   "Cả phố mất điện", "Hai cầu dao một dây", "Dây tách đôi", "Đèn hiên tự sáng",
-  "Cầu thang tối", "Bảng em tự làm", "Cửa hầm bí mật", "Phòng của em",
+  "Cầu thang tối", "Bốn ô cửa sổ", "Cửa hầm bí mật", "Phòng của em",
 ];
 export const CAP = {
   s1: ["Cả phố mất điện. Chạm cầu dao đi!", "Sáng rồi! Có điện: Đúng, là 1.", "Tối thui: Sai, là 0. Chỉ vậy."],
@@ -18,10 +18,11 @@ export const CAP = {
     "Vào một đằng ra một nẻo: NOT."],
   s5: ["Cầu thang tối om. Bật đầu nào?", "Hai cầu dao lệch nhau: sáng.", "Giống nhau: tắt. Lên lầu bật tiếp!",
     "Khác nhau mới sáng. Đó là XOR."],
-  s6: ["Nhớ hết rồi nè. Chạm ? xem lại.", "Bảng chân trị của em đó!"],
+  s6: ["Bốn nhà, bốn cách gạt. Đổi biển coi!", "Đủ 16 ô. Bảng chân trị của em đó!"],
   s7: ["Mở cửa lấy cá: (A và B) hoặc C.", "Đom đóm nào tối là chưa khớp.", "MỞ RỒI! (A AND B) OR C.",
     "Đã cắm đủ. Gạt A B C thử cửa."],
-  s8: ["Tầng trệt là của em. Chế đi!", "Bạn thách: gạt thử, rồi đoán mạch.", "Đoán trúng mạch của bạn! Đỉnh."],
+  s8: ["Kéo dây từ chấm A tới đèn đi!", "Bạn thách: tự nối mạch giống y.", "Đoán trúng mạch của bạn! Đỉnh.",
+    "Nối rồi! Bấm A B C thử coi.", "Điện dồn ở chỗ hở kìa.", "Vòng tròn mãi mất! Nối chỗ khác nha."],
 };
 
 const KEY = "th-luot-b05";
@@ -45,14 +46,9 @@ export function finish(k) {
   return false;
 }
 
-/* mạch hai cổng: (A op1 B) op2 C, có thể đảo C */
+/* mạch hai cổng của cửa hầm: (A op1 B) op2 C */
 export const GATES = ["AND", "OR", "XOR"];
 export function circuit(c, a, b, cc) {
   return OPS[c.g2](OPS[c.g1](a, b), c.neg ? 1 - cc : cc);
 }
 export const formula = (c) => `(A ${c.g1 || "?"} B) ${c.g2 || "?"} ${c.neg ? "NOT C" : "C"}`;
-export const encode = (c) => GATES.indexOf(c.g1) + "" + GATES.indexOf(c.g2) + (c.neg ? 1 : 0) + (c.color || 0);
-export function decode(s) {
-  const m = /^([0-2])([0-2])([01])([0-4])$/.exec(s || "");
-  return m ? { g1: GATES[m[1]], g2: GATES[m[2]], neg: m[3] === "1", color: +m[4] } : null;
-}
