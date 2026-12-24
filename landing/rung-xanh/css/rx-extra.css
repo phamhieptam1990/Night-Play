@@ -21,3 +21,9 @@
   pointer-events: none; white-space: pre; }
 /* Lời kể: nút Nghe lời kể ở thẻ tầng, thẻ khu, thẻ loài */
 .rx-narr { width: 100%; gap: 8px; margin: 0 0 14px; } .rx-narr .kp-ic { display: inline-flex; width: 18px; height: 18px; flex: none; } .rx-narr .kp-ic svg { width: 100%; height: 100%; }
+/* Nút ✕ thẻ loài: vòng focus tròn theo nút, chỉ hiện khi đang dùng bàn phím (rx-ui.js đặt data-rx-kb) */
+.kp-card .kp-x { border-radius: 50%; }
+.kp-card .kp-x:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: -5px; }
+html:not([data-rx-kb]) .kp-card .kp-x:focus-visible { outline: none; }
+/* tay kéo chừa hai đầu để không nằm đè dưới nút ✕ */
+.kp-card .kp-grip { left: 56px; right: 56px; }

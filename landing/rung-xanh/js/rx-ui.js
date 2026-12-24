@@ -17,6 +17,9 @@ import { initPhotoPill } from './rx-photos.js';
 
 export function initUI(species, scene, layers, { extras, ambient, night, narr }) {
   const root = h('div', { class: 'kp-ui2', id: 'kp-ui' }); document.body.append(root);
+  // đang dùng bàn phím hay chạm/chuột (CSS chỉ vẽ vòng focus của nút ✕ thẻ loài khi dùng bàn phím)
+  addEventListener('keydown', (e) => { if (['Tab', 'Enter', ' ', 'Escape'].includes(e.key)) document.documentElement.dataset.rxKb = '1'; }, true);
+  addEventListener('pointerdown', () => { delete document.documentElement.dataset.rxKb; }, true);
   const back = h('a', { class: 'kp-circ kp-back', href: S.lang === 'en' ? '/en/' : '/', 'aria-label': t('nav.home'), title: t('nav.home') }, icon('home'));
   const layerSpan = h('span', { role: 'button', tabindex: '0', class: 'rx-layer-btn' }), navt = h('div', { class: 'kp-navt kp-in', 'aria-live': 'polite' }, layerSpan);
   const tod = h('button', { class: 'kp-circ rx-tod', type: 'button' }), region = h('button', { class: 'rx-region', type: 'button' });

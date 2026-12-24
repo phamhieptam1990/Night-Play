@@ -20,6 +20,14 @@ Cập nhật 2026-12-24. Nhánh `daiduong`. Đã commit mốc trên máy, chưa 
 - **START LẠI (user rời máy 17:00 24/12):** chỉ đọc dòng này + khối "LÀM TIẾP TỪ ĐÂY" của 3 tệp mốc trong bảng trên (R1b, Tin học, PD; G đã xong). Việc nào ghi xong: Opus xem ảnh ở luu-phien-24-12/anh/ (r1b-*, th-*, pd-*) rồi commit trên nhánh của nó. Việc nào dở: giao 1 agent Sonnet mới, brief "đọc khối LÀM TIẾP TỪ ĐÂY, làm mục chưa tích". Hết ba việc mới giao Q0. Không push/deploy.
   - R1b: xong, Opus duyệt, commit trên daiduong; còn E1–E3 ở đầu RX.md (E1 là lỗi engine chung).
   - PD: phần chính xong, commit trên phu-de-tran-man; còn 3 sửa nhỏ S1–S3 trong tệp mốc PD.
+- **CẬP NHẬT 24/12 tối (mới nhất, thay danh sách ở trên):** Tin học b05/b20/b09 xong, commit tinhoc-va; kế hoạch 34 bài docs/PLAN-TINHOC-V3-34-BAI.md (game-tinhoc) Opus duyệt. ĐANG CHẠY 4 agent Sonnet: Q0 (docs/state-dai-duong/Q0.md), sửa sót S1–S3 (mốc PD) + E2–E3 (RX.md), Tin học b03 (docs/STATE-TINHOC-V3.md), trình chạy Python core/py*.js (docs/STATE-TINHOC-PY.md). KẾ: sửa b23 + b28 bài gốc (sai kiến thức, xem kế hoạch 34 bài mục 6); user ĐÃ DUYỆT kiểu chơi qua ảnh (chưa cho deploy); đang dựng lại hình b09 3D (docs/STATE-TINHOC-B09-3D.md); trình chạy Python xong (13b60809); b03 xong thì làm đợt 0 rồi đợt 1 của kế hoạch 34 bài; sau Q0: phim từng loài 3 khu.
+- **USER ĐI NOEL (tối 24/12): "bạn tự quyết để làm cho xong".** Opus tự duyệt mẫu sổ tay và mọi thiết kế, không chờ user; commit trên máy từng việc đạt. KHÔNG push/deploy (user chưa cho).
+  Quota reset 21:00 ngày 24/12 (user báo): sau giờ đó nối lại agent bị dừng.
+  ĐANG CHẠY 5 agent: Q0 | sửa sót S1–S3, E2–E3 | Tin học b03 | b09 3D (docs/STATE-TINHOC-B09-3D.md) | sổ tay mới b05 (docs/STATE-TINHOC-SOTAY.md). Mọi bài Tin học phải có âm thanh.
+  19:00 Opus DUYỆT HƯỚNG mẫu sổ tay mới (anh/sotay-moi-mau.jpg), đã giao agent mới sửa 8 điểm + làm trọn b05 (cùng tệp mốc STATE-TINHOC-SOTAY.md). b05 trong cây CHƯA commit, chưa đủ trang.
+  19:50 b09 3D XONG, Opus duyệt + kiểm lại, commit tinhoc-va. b03 đủ 8 trạm, đang sửa bố cục màn ngang + cổng cuối. Còn chạy: b03, sổ b05, Q0, sửa sót S/E.
+  Máy quá tải thì Chrome không mở nổi (phép kiểm in lỗi launch hoặc in rỗng): KHÔNG coi là đạt, chạy lại riêng. Giữ ≤ 4 agent dùng Chrome.
+  THỨ TỰ KẾ (tối đa 3–4 agent dùng Chrome cùng lúc): duyệt mẫu sổ → làm trọn sổ b05 → áp cho b20, b09, b03 → đợt 0 (rút code/py/story/kit vào core) → đợt 1 (b19 b17 b21 | b11 b08 b10 | b04 b06 b01) → đợt 2–4. Song song: Q0 xong → phim từng loài Rừng Xanh, Bầu Trời, Lòng Đất.
 - **ĐỢT KẾ (giao tối đa 3 agent cùng lúc, sau khi máy khởi động lại; bật lại server 8123: `(cd landing && python3 -m http.server 8123 --bind 127.0.0.1)`, 8124 ở game-tinhoc):**
   1. Đại Dương: G nhạc 5 bài + 3 thanh + chế độ bé + hải quỳ, rồi Q0 tách bộ phim chung (1 agent, tuần tự).
   2. T1b Bầu Trời + D1b Lòng Đất + R1b Rừng Xanh (docs/PLAN-3-KHU-DIEN-ANH.md; mỗi khu 1 agent).

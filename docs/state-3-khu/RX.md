@@ -1,7 +1,10 @@
 # CÒN SỬA sau khi Opus duyệt R1b (24/12 16:50; R1b đã commit trên máy) — giao 1 agent Sonnet
 - [ ] E1. Sửa gốc `placeAgent` (landing/kham-pha/engine/fauna/kp-behavior.js:46): đang lấy quaternion từ ma trận đã nhân tỉ lệ nên con vật méo khi quay; phải tách tỉ lệ ra trước (như hàm `place` ở rung-xanh/js/rx-crowd.js), rồi bỏ bản vá riêng của Rừng Xanh. Không gấp: chỉ rx-crowd.js đang gọi hàm này (đã vá), Đại Dương/Bầu Trời/Lòng Đất không dùng.
-- [ ] E2. Nút ✕ của thẻ loài hiện khung vuông xanh ngay khi mở bằng chạm/chuột: chỉ hiện khi dùng bàn phím (:focus-visible), vòng tròn theo nút.
-- [ ] E3. Chạy phép còn thiếu: check-mobile-layout, check-fs-squeeze, check-contrast trên thẻ loài; chụp theme kính, iPad theme sáng, fs4 iPad + máy tính, thẻ loài máy tính sau bản vá xoay.
+- [x] E2. Nút ✕ của thẻ loài hiện khung vuông xanh ngay khi mở bằng chạm/chuột: chỉ hiện khi dùng bàn phím (:focus-visible), vòng tròn theo nút.
+  - XONG: rx-extra.css + rx-ui.js (data-rx-kb): chạm/chuột không vẽ vòng, bàn phím vẽ vòng tròn. Đã kiểm Chrome. E3 XONG.
+- [x] E3. Chạy phép còn thiếu: check-mobile-layout, check-fs-squeeze, check-contrast trên thẻ loài; chụp theme kính, iPad theme sáng, fs4 iPad + máy tính, thẻ loài máy tính sau bản vá xoay.
+  - XONG: contrast đạt (sáng/tối/kính, fs1+fs4); fs-squeeze đạt sau khi chừa grip khỏi nút ✕; mobile-layout còn 'dải-trống' (sheet nổi trên dock, theo thiết kế). Ảnh anh/r1b-sua.jpg.
+  - Còn thấy (chưa sửa): mở thẻ Voi châu Á từ danh sách loài thì cảnh vẫn lấy tê tê làm chủ thể (rx-ui goTo / rx-crowd sort không ưu tiên loài đang chọn).
 - Duyệt giữ: nút "Xem ảnh: … +N"; đại bàng ngủ ở tầng cao ban đêm kèm chú thích.
 
 # LÀM TIẾP TỪ ĐÂY (R1b XONG phần chính 16:45, chờ Opus duyệt; chưa commit/deploy)
