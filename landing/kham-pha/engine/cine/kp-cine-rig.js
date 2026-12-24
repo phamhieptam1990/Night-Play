@@ -33,7 +33,7 @@ export function createRig(THREE, camera) {
       let dist = fitDist(part.pts, c, tanH, tv);
       if (shot.minFit && shot.part === 'all') dist = Math.max(dist, sub.sideFit(tanH, tv) * shot.minFit);
       dist = Math.max(dist * shot.fill, front(sub.points, c) + L * 0.12) * user.zoom;
-      dist = Math.max(dist, front(sub.points, c) + L * 0.06, 0.09);
+      dist = Math.max(dist, front(sub.points, c) + L * 0.06, sub.minDist ?? 0.09);
       // không chui xuống đáy: nâng góc nhìn cho tới khi máy ở trên mặt đất
       const clear = Math.max(0.05, Math.min(1.2, dist * 0.12));
       // xét cả đường nhìn (gò đá giữa máy và con vật), không chỉ điểm đặt máy

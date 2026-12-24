@@ -20,9 +20,6 @@ export function createCrowd({ THREE, scene, camera, quality, store, species, glo
   }
   const glow = (color, size, op, eye) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color, transparent: true, opacity: op, depthWrite: false, depthTest: !eye,
     blending: THREE.AdditiveBlending })); s.scale.setScalar(size); return s; };
-  // placeAgent của engine lấy quaternion từ ma trận CÓ tỉ lệ (sai khi con vật quay đầu: lưới méo, con to giãn khổng lồ) → xoay với tỉ lệ 1 rồi mới phóng
-  const unit = { dir: null, pos: null, scale: 1 };
-  const place = (c) => { unit.dir = c.agent.dir; unit.pos = c.agent.pos; placeAgent(c.obj, unit); c.obj.scale.setScalar(c.agent.scale); };
   const rests = (sp) => sp.id === 'dai-bang-harpy';   // mô hình dáng đậu: làm chủ thể thì cho đậu trên cành
   // chọn chỗ đứng cho loài: trả về { fly, ground, bounds }; hero = chủ thể chính (giữa khung, gần máy)
   // Không chồng nhau: cành đã có con to thì không thêm ai; con sau đứng cách con trước ít nhất nửa tổng chiều dài; nền rừng chia hàng theo chiều sâu.
@@ -100,7 +97,7 @@ export function createCrowd({ THREE, scene, camera, quality, store, species, glo
       for (const c of creatures) {
         if (!c.still) stepAgent(c.agent, dt, threats);
         if (c.fly) { c.agent.dir.y = Math.max(-0.35, Math.min(0.35, c.agent.dir.y)); c.agent.dir.normalize(); }
-        place(c); c.obj.position.y += c.lift; if (!c.still) c.model?.update(dt, t);
+        placeAgent(c.obj, c.agent); c.obj.position.y += c.lift; if (!c.still) c.model?.update(dt, t);
         if (c.halo) c.halo.material.opacity = 0.35 + 0.65 * Math.max(0, Math.sin(t * 2.6 + c.agent.pos.x));
         if (!c.fly && !c.hang) shadows.add(c.agent.pos.x, c.agent.ground, c.agent.pos.z, c.L * 1.15, c.agent.ground > 0 ? Math.min(0.8, c.L * 0.6) : c.L * 0.7);
       }

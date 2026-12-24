@@ -43,4 +43,5 @@ export function basis(dir, pos, scale, out = _m) {
   out.makeBasis(_x, _y, _z).scale(new THREE.Vector3(scale, scale, scale)).setPosition(pos);
   return out;
 }
-export function placeAgent(mesh, a) { basis(a.dir, a.pos, a.scale, _m); mesh.position.copy(a.pos); mesh.quaternion.setFromRotationMatrix(_m); mesh.scale.setScalar(a.scale); }
+// quaternion phải lấy từ ma trận KHÔNG tỉ lệ (có tỉ lệ thì lưới méo khi con vật quay đầu, con to giãn khổng lồ)
+export function placeAgent(mesh, a) { basis(a.dir, a.pos, 1, _m); mesh.position.copy(a.pos); mesh.quaternion.setFromRotationMatrix(_m); mesh.scale.setScalar(a.scale); }

@@ -41,6 +41,15 @@ Chưa tách: vt-share-* (máy ảnh/chia sẻ), tt-walk/joystick (cần cho X3 k
 - Icon `bird` trong `kp-dom.js`. Còn lại không đổi engine: dùng `kp-motion` (`makeMotionMaterial`, `makeInstanced`), `kp-gltf` (`staticGeometry` cho đàn), `kp-behavior.basis`, `kp-camera.makeEase`; quỹ đạo bay, mây, mặt đất, chế độ bay nằm ở `landing/bau-troi/js/`.
 - Thang độ cao phi tuyến: 5 tầng chiếm 20% thanh mỗi tầng; độ lệch độ cao → toạ độ y của cảnh bằng `comp(d) = 7·ln(1 + |d|/12)` (bt-zones.js).
 
+## Loài chưa có 3D: "Xem thêm" (`fauna/kp-more.js` + `css/kp-more.css`, dùng chung mọi khu)
+Loài không có mô hình không nằm trong luồng chính (danh sách chính, trước/sau của phim); cuối danh sách có hàng "Xem thêm N loài (ảnh thật)" mở lưới ảnh.
+Sổ tay và link `#id` vẫn mở mọi loài. Khu chỉ cần làm 4 việc (mẫu: `rung-xanh/js/rx-ui.js`, `rung-xanh/js/cine/rx-cine.js`):
+1. Nạp `css/kp-more.css` sau `css/kp-sheet.css`.
+2. `const more = createMore({ species, has3d: (sp) => <có mô hình>, photo: (sp) => <{ src } | null> })`.
+3. Danh sách loài: liệt kê `more.main`, cuối thêm `more.row(() => more.open({ opener, back: { label, fn }, onPick }))`.
+4. Phim: `createCine(ctx, { ..., listOf: (sp) => more.groupOf(sp) })`.
+Chuỗi `more.row/title/note` nằm ở `i18n/` của engine. `has3d` tính từ dữ liệu, thêm mô hình là loài tự về luồng chính.
+
 ## Phim từng loài (`cine/`, `css/kp-cine.css`, `css/kp-cine-title.css`, tách từ Đại Dương 2026-12-24)
 Engine lo: trình tự (màn mờ → tiêu đề → lời kể), cú máy (`kp-cine-shots`, `-rig`), sân khấu (`-stage`), chủ thể 3D (`-subject`), phim ảnh thật (`-photo`),
 phụ đề theo mốc câu (`-story`, `-subs`), nút tự mờ (`-chrome`), tiêu đề (`-title`), lịch sử/phím tắt (`-nav`). Mẫu đầy đủ: `dai-duong/js/cine/`.

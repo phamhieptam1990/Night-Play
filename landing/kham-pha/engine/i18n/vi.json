@@ -12,5 +12,6 @@
   "card": { "size": "Kích thước", "diet": "Thức ăn", "depth": "Độ sâu", "iucn": "Tình trạng bảo tồn", "vn": "Sách Đỏ Việt Nam", "facts": "Bạn có biết", "sources": "Nguồn", "sci": "Tên khoa học", "group": "Nhóm", "move": "Di chuyển", "close": "Đóng thẻ", "data": "Dữ liệu", "media": "Mô hình 3D, ảnh, âm thanh", "more": "Xem thêm" },
   "iucn": { "EX": "Tuyệt chủng", "EW": "Tuyệt chủng ngoài tự nhiên", "CR": "Cực kỳ nguy cấp", "EN": "Nguy cấp", "VU": "Sắp nguy cấp", "NT": "Sắp bị đe doạ", "LC": "Ít quan tâm", "DD": "Thiếu dữ liệu", "NE": "Chưa đánh giá" },
   "move": { "swim": "Bơi", "fly": "Bay", "walk4": "Đi bốn chân", "crawl": "Bò", "climb": "Leo trèo", "glide": "Lượn", "hop": "Nhảy", "school": "Bơi theo đàn" },
+  "more": { "row": "Xem thêm {n} loài (ảnh thật)", "title": "Loài xem bằng ảnh thật", "note": "Chưa có mô hình 3D. Tác giả và giấy phép của từng ảnh ghi trong phim và trong thẻ Thông tin." },
   "journal": { "title": "Sổ tay nhà thám hiểm", "found": "Đã gặp {n} / {total} loài", "locked": "Chưa gặp", "badges": "Huy hiệu", "badgeGot": "Đã đạt", "empty": "Chạm vào một sinh vật để ghi vào sổ.", "met": "Vừa ghi vào sổ: {name}", "groupBadge": "Gặp đủ {n} loài nhóm {g}", "milestone": "Gặp {n} loài", "all": "Gặp tất cả {n} loài" }
 }

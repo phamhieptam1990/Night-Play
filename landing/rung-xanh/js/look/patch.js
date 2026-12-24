@@ -8,7 +8,7 @@ export function makePatcher(U) {
     if (!material || done.has(material) || material.userData.noAir) return material;
     if (material.isShaderMaterial || material.isSpriteMaterial || material.isPointsMaterial || material.isLineBasicMaterial) return material;
     done.add(material);
-    const { leaf = false, cell = false, moss = null } = material.userData, lit = !!(material.isMeshLambertMaterial || material.isMeshStandardMaterial || material.isMeshPhongMaterial);
+    const { leaf = false, cell = false, moss = null, noCut = false } = material.userData, lit = !!(material.isMeshLambertMaterial || material.isMeshStandardMaterial || material.isMeshPhongMaterial);
     const prev = material.onBeforeCompile, key = material.customProgramCacheKey.bind(material);
     material.fog = false;
     material.onBeforeCompile = (sh, renderer) => {
@@ -39,7 +39,8 @@ export function makePatcher(U) {
   vRxW = (modelMatrix * rxW).xyz;`);
       let f = sh.fragmentShader.replace('#include <common>', `#include <common>
 varying vec3 vRxW;
-uniform float uRxDens, uRxMist, uRxDap, uRxRim, uRxTrans, uRxGround;
+uniform float uRxDens, uRxMist, uRxDap, uRxRim, uRxTrans, uRxGround, uRxCutY;
+uniform vec4 uRxCut;
 ${moss ? 'uniform sampler2D uRxMoss;' : ''}
 ${NOISE}${AIR}${DAPPLE}`);
       if (moss) f = f.replace('#include <map_fragment>', `#include <map_fragment>
@@ -66,6 +67,15 @@ ${NOISE}${AIR}${DAPPLE}`);
     outgoingLight += (uRxSun * .5 + uRxUp * .5) * fr * uRxRim * (.35 + .65 * max(dot(normal, upv), 0.)) * (diffuseColor.rgb * 1.6 + .05);
   }
 #include <opaque_fragment>`);
+      // phim: lá/cành chắn giữa máy và con vật thì tan đi (hình nón từ máy tới con vật; không đụng phần dưới chân, không đụng chính con vật)
+      if (!noCut) f = f.replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+  if (uRxCut.w > 0. && vRxW.y > uRxCutY) {
+    vec3 to = uRxCut.xyz - cameraPosition; float D = length(to); vec3 dir = to / D, v = vRxW - cameraPosition; float t = dot(v, dir);
+    if (t > 0. && t < D - uRxCut.w * .25) {
+      float q = length(v - dir * t) / (uRxCut.w * t / D + D * .015);
+      if (rxNoise(gl_FragCoord.xy * .045) * .5 + rxNoise(gl_FragCoord.xy * .15) * .14 + .18 > smoothstep(.95, 1.55, q)) discard;   // mép rách tự nhiên, không lấm tấm
+    }
+  }`);
       sh.fragmentShader = f.replace('#include <fog_fragment>', `#include <fog_fragment>
   {
     vec3 ray = vRxW - cameraPosition; float d = length(ray); vec3 rd = ray / d;
@@ -74,7 +84,7 @@ ${NOISE}${AIR}${DAPPLE}`);
     gl_FragColor.rgb = mix(gl_FragColor.rgb, rxAir(rd), clamp(max(far, low), 0., 1.));
   }`);
     };
-    material.customProgramCacheKey = () => key() + `|rx${+leaf}${+cell}${moss ? 1 : 0}${+lit}`;
+    material.customProgramCacheKey = () => key() + `|rx${+leaf}${+cell}${moss ? 1 : 0}${+lit}${+noCut}`;
     material.needsUpdate = true;
     return material;
   };

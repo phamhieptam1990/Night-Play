@@ -24,6 +24,7 @@ export async function createEnv({ THREE, scene, camera, quality, patch }) {
   }
   return {
     groundAt,
+    showFront(b) { front.group.visible = !!b; },
     heightAt: (x, z) => (camY < 22 ? groundAt(x, z) : null),
     setHeight(y) { camY = y; show(); },
     setNight(n) { ground.shroomMat.emissive.setHex(n ? 0x1c4a38 : 0x000000); front.material.color.setHex(n ? 0x0a141c : 0x22301a); },

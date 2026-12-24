@@ -1,5 +1,6 @@
 // Chủ thể phim: bản mô hình RIÊNG của loài (không đụng holder của đám sinh vật), đúng chiều dài thật (m), mũi +x, kèm điểm mẫu trên thân để lấy khung.
 // opts (của thế giới): { base: thư mục .glb, idOf(sp, plan) → id mô hình, lengthOf(sp, store, plan) → mét, deform?(THREE, model, kind, uni),
+//   custom?(sp, plan) → { length (m), make(THREE) → model } cho chủ thể dựng bằng mã (đàn đom đóm…),
 //   dress?(THREE, model, sp), react?(THREE, { parts, box, len }) → đích phản ứng, scaleRef?: { model, length, rot, place(len, box) → [x, y, z] } }
 import { loadGLB, dropGLB, makeModel } from '../fauna/kp-gltf.js';
 import { BufferAttribute } from '../lib/three.module.min.js';
@@ -73,11 +74,11 @@ function retouch(THREE, model, { tint, rough, smooth }) {
 const still = () => ({ boost: 1, base: 0 });
 
 export async function loadSubject(THREE, store, sp, plan, { mobile }, opts) {
-  const id = opts.idOf(sp, plan), meta = id && store.meta[id];
+  const own = opts.custom?.(sp, plan), id = own ? sp.id : opts.idOf(sp, plan), meta = own ? { speciesId: sp.id, custom: true } : id && store.meta[id];
   if (!meta) return null;
-  const len = opts.lengthOf(sp, store, meta) * (plan.len || 1), root = new THREE.Group(), parts = [], uni = { uT: { value: 0 } };
+  const len = (own ? own.length : opts.lengthOf(sp, store, meta)) * (plan.len || 1), root = new THREE.Group(), parts = [], uni = { uT: { value: 0 } };
   const add = async () => {
-    const model = await one(opts.base, meta, plan);
+    const model = own ? own.make(THREE) : await one(opts.base, meta, plan);
     retouch(THREE, model, plan);
     if (!model.animated) opts.deform?.(THREE, model, plan.wave, uni);
     // chất da theo loài như cảnh chung (gắn SAU khi uốn thân vì nhân bản vật liệu làm hỏng thông số)
@@ -114,6 +115,7 @@ export async function loadSubject(THREE, store, sp, plan, { mobile }, opts) {
   let side = null, sideKey = '';
   const react = opts.react?.(THREE, { parts: parts.slice(0, 1 + n), box, len }) || still();
   return {
+    minDist: plan.minDist,   // máy được vào gần hơn 9 cm khi loài tí hon
     react, root, points, mates, length: L, height: box.max[1] - box.min[1], box, meta, ref,
     // phần thân cần lấy khung; slab trượt theo pan (làm tròn để khỏi tính lại mỗi khung)
     part(name, pan) {

@@ -5,7 +5,7 @@ import { aliasOf, presentAt } from './rx-alias.js';
 
 const BASE = 'models/';
 // clip hoạt ảnh chọn theo tên (mặc định lấy clip bơi/đầu tiên dùng được)
-const OPTS = { 'tinh-tinh': { clip: /^walk$/i }, 'voi-chau-a': { clip: /\|walk\|/i }, 'voi-rung-chau-phi': { clip: /\|walk$/i }, 'ca-sau-xiem': { clip: /^walk/i },
+export const OPTS = { 'tinh-tinh': { clip: /^walk$/i }, 'voi-chau-a': { clip: /\|walk\|/i }, 'voi-rung-chau-phi': { clip: /\|walk$/i }, 'ca-sau-xiem': { clip: /^walk/i },
   'tu-can-toco': { clip: /flying/i }, 'vet-do-ara': { clip: /fly/i }, 'ho-siberia': { clip: /^walk$/i }, 'gau-nau': { speed: 1 }, 'ho-mang-chua': { clip: /^IdleLoop$/ } };
 
 export async function createStore() {

@@ -19,11 +19,11 @@ function initialNight() {
 }
 (async () => {
   S.ambient = true;      // mặc định bật âm nền (chỉ phát sau cử chỉ đầu tiên)
-  await initState({ key: 'kp-rung-xanh', defaultLang: 'vi', dicts: { vi: [E + 'vi.json', D + 'vi.json'], en: [E + 'en.json', D + 'en.json'] } });
+  await initState({ key: 'kp-rung-xanh', defaultLang: 'vi', glass: true, dicts: { vi: [E + 'vi.json', D + 'vi.json'], en: [E + 'en.json', D + 'en.json'] } });
   const layers = await loadLayers(), sp = await loadSpecies(['data/species.json']);
   const night = initialNight(), scene = await createScene(document.getElementById('kp-canvas'), sp.list, { night });
   const narr = createNarration(); await narr.ready;
-  initUI(sp.list, scene, layers, { extras: await createCardExtras(scene.store, narr), ambient: createAmbient(), night, narr });
+  await initUI(sp.list, scene, layers, { extras: await createCardExtras(scene.store, narr), ambient: createAmbient(), night, narr });
   initDebug(scene);
   document.getElementById('kp-load')?.classList.add('kp-done');
 })().catch((e) => { console.error(e); document.getElementById('kp-load')?.classList.add('kp-done'); });

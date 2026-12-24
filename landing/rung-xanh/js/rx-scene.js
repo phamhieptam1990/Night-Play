@@ -19,7 +19,10 @@ export async function createScene(canvas, species, { night = false } = {}) {
   const { THREE, scene, camera, quality } = R, home = [0, LIFT, CAM_Z], target = [0, LIFT, 0], cam = makeCamera(camera, { home, target, drift: 0.12 });
   const look = createLook({ THREE, R, scene, camera, quality }), store = await createStore();
   const env = await createEnv({ THREE, scene, camera, quality, patch: look.patch }).catch((e) => { console.warn('env lỗi', e); return null; });
-  const flies = createFlies(THREE, scene, quality), crowd = createCrowd({ THREE, scene, camera, quality, store, species, glowTex: flies.tex });
+  const flies = createFlies(THREE, scene, quality);
+  // đám sinh vật nằm trong một nhóm để phim từng loài (js/cine) tạm ẩn; director != null là phim đang giữ máy quay
+  const life = new THREE.Group(); scene.add(life); let director = null, filmY = 0;
+  const crowd = createCrowd({ THREE, scene: life, camera, quality, store, species, glowTex: flies.tex });
   const ease = makeEase(2.4, 0);
   const beam = new THREE.PointLight(0xc4dcff, 0, 9, 1.4); scene.add(beam);   // ban đêm: khe trăng rọi đúng chủ thể (ngày để cường độ 0)
   let h = 0, isNight = night, allow = () => true, timer = 0, half = 5, tx = -3;
@@ -42,11 +45,12 @@ export async function createScene(canvas, species, { night = false } = {}) {
     offGoal = Math.max(-3.5, Math.min(3.5, c.y + distGoal * k * 0.12 - base));
   }
   function apply(settle) {
-    clearTimeout(timer); env?.degrade(quality.degrade); moving = settle;   // đang kéo: máy chỉ leo, chưa đóng khung
-    timer = setTimeout(() => { fit(); moving = false; store.want(modelsFor(species, h, isNight, store, allow));
+    clearTimeout(timer); if (director) return; env?.degrade(quality.degrade); moving = settle;   // đang kéo: máy chỉ leo, chưa đóng khung
+    timer = setTimeout(() => { if (director) return; fit(); moving = false; store.want(modelsFor(species, h, isNight, store, allow));
       env?.setHeight(h + LIFT); const n = crowd.rebuild(h, isNight, allow, view(), (env?.tris() || 0) + 8000); frame();
       const now = presentAt(species, h, isNight, allow), photos = now.list.filter((s) => !aliasOf(s).model && s.id !== 'dom-dom');
-      window.dispatchEvent(new CustomEvent('rx:crowd', { detail: { n, photos, roost: now.roost, pending: now.list.some((s) => aliasOf(s).model && !store.get(aliasOf(s).model)) } })); }, settle ? 260 : 0);
+      const pending = now.list.some((s) => aliasOf(s).model && !store.get(aliasOf(s).model));
+      window.dispatchEvent(new CustomEvent('rx:crowd', { detail: { n, photos, roost: now.roost, pending } })); }, settle ? 260 : 0);
   }
   function pointerWorld(cx, cy) { _v.set((cx / innerWidth) * 2 - 1, -(cy / innerHeight) * 2 + 1, 0.5).unproject(camera).sub(camera.position).normalize();
     pointer.copy(camera.position).addScaledVector(_v, camera.position.z / -_v.z); }
@@ -66,6 +70,9 @@ export async function createScene(canvas, species, { night = false } = {}) {
     look.setHeight(p, y); env?.setHeight(y);
   }
   R.onTick((dt, t) => {
+    if (director) {
+      look.setStill(S.reduceMotion); look.update(dt); director.update(dt, t); env?.update(dt, S.reduceMotion); flies.update(dt, t, filmY, S.reduceMotion); return;
+    }
     setMotionTime(S.reduceMotion ? t * 0.3 : t); look.setStill(S.reduceMotion); look.update(dt);
     crowd.update(dt, t, pActive ? [pointer] : []);
     ease.update(dt); place(dt); cam.update(dt, S.reduceMotion);
@@ -77,7 +84,10 @@ export async function createScene(canvas, species, { night = false } = {}) {
   const setMood = () => { look.setNight(isNight); env?.setNight(isNight); flies.setNight(isNight); };
   fit(); setMood(); place(0); apply(false);
   return {
-    R, crowd, look, env, store, view, pick: (cx, cy) => crowd.pick(cx, cy),
+    R, crowd, look, env, store, view,
+    setDirector(d) { director = d; life.visible = !d; if (d) clearTimeout(timer); },
+    // phim: bật đúng băng cây/sương của độ cao y (m), thân cổ thụ đặt ở tx
+    filmStage(y, tx) { filmY = y; env?.setX(tx); env?.setHeight(y + 2); look.setHeight(posOf(Math.max(0, y)), y + 2); }, pick: (cx, cy) => crowd.pick(cx, cy),
     get height() { return h; }, get night() { return isNight; },
     setHeight(m, settle = true) { h = m; ease.to(m); apply(settle); },
     snap() { ease.snap(); off = offGoal; dist = distGoal; place(0); },   // bỏ qua chuyển mượt (kiểm bằng máy, thiết bị rất chậm)

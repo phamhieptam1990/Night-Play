@@ -33,6 +33,7 @@
     "empty": "No species data yet."
   },
   "rx": {
+    "cine": {"label": "Film about {name}", "back": "Back to forest", "info": "Info", "prev": "Previous species", "next": "Next species", "stop": "Stop", "again": "Replay", "listen": "Narration", "real": "Real call", "mute": "Mute narration", "photo": "Photo: {who}, {lic}, Wikimedia Commons", "photoLabel": "Photograph", "climb": "Climbing to {m} m"},
     "toNight": "Switch to night",
     "toDay": "Switch to day",
     "region": "Choose a forest",
@@ -73,7 +74,7 @@
     "narrStop": "Stop the story",
     "photo": "Photo",
     "photoAlt": "Photo: {name}",
-    "photoOnly": "There is no accurate 3D model of this species yet, so it is not in the scene; this is a real photograph.",
+    "photoOnly": "A real photograph; there is no 3D model yet.",
     "photoPill": "See photo: {names}",
     "photoList": "Species here (photos)",
     "roost": "Night up here: the birds are roosting."

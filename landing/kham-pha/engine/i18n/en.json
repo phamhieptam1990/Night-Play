@@ -12,5 +12,6 @@
   "card": { "size": "Size", "diet": "Diet", "depth": "Depth", "iucn": "Conservation status", "vn": "Vietnam Red Data Book", "facts": "Did you know", "sources": "Sources", "sci": "Scientific name", "group": "Group", "move": "Movement", "close": "Close", "data": "Data", "media": "3D models, photos, audio", "more": "More" },
   "iucn": { "EX": "Extinct", "EW": "Extinct in the wild", "CR": "Critically endangered", "EN": "Endangered", "VU": "Vulnerable", "NT": "Near threatened", "LC": "Least concern", "DD": "Data deficient", "NE": "Not evaluated" },
   "move": { "swim": "Swims", "fly": "Flies", "walk4": "Walks on four legs", "crawl": "Crawls", "climb": "Climbs", "glide": "Glides", "hop": "Hops", "school": "Swims in schools" },
+  "more": { "row": "See {n} more species (photos)", "title": "Species in real photos", "note": "No 3D model yet. Each photo's author and licence are shown in the film and on the Info card." },
   "journal": { "title": "Explorer's journal", "found": "Met {n} / {total} species", "locked": "Not met yet", "badges": "Badges", "badgeGot": "Earned", "empty": "Tap a creature to add it to your journal.", "met": "Added to journal: {name}", "groupBadge": "Meet {n} species in {g}", "milestone": "Meet {n} species", "all": "Meet all {n} species" }
 }

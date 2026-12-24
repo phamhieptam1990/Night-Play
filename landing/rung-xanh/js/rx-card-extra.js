@@ -17,18 +17,20 @@ export async function createCardExtras(store, narr) {
   const refresh = () => document.querySelectorAll('.rx-snd').forEach((b) => b.replaceWith(b._rebuild()));
   const stop = () => { if (audio) { audio.pause(); audio = null; } playing = null; refresh(); window.dispatchEvent(new CustomEvent('rx:voice', { detail: { on: false } })); };
   onOtherPlay('rx-species', () => { if (audio) stop(); });
+  function toggle(key) {
+    const s = sounds[key];
+    if (playing === key || !s) { stop(); return; }
+    stop(); audio = new Audio('audio/' + s.file); route(audio, 0.85); audio.loop = s.durS < 12; playing = key; audio.addEventListener('ended', stop);
+    announcePlay('rx-species'); window.dispatchEvent(new CustomEvent('rx:voice', { detail: { on: true } }));
+    audio.play().catch(stop); refresh();
+  }
   function soundBtn(key, sub) {
     const s = sounds[key], mk = () => {
       const on = playing === key;
       const b = h('button', { class: 'kp-b ' + (on ? 'kp-b-fill' : 'kp-b-tint') + ' rx-snd', type: 'button', 'aria-pressed': on ? 'true' : 'false' },
         icon(on ? 'stop' : 'play'), t(on ? 'rx.soundStop' : sub ? 'rx.soundSub' : 'rx.sound'));
       b._rebuild = mk;
-      b.addEventListener('click', () => {
-        if (playing === key) { stop(); return; }
-        stop(); audio = new Audio('audio/' + s.file); route(audio, 0.85); audio.loop = s.durS < 12; playing = key; audio.addEventListener('ended', stop);
-        announcePlay('rx-species'); window.dispatchEvent(new CustomEvent('rx:voice', { detail: { on: true } }));
-        audio.play().catch(stop); refresh();
-      });
+      b.addEventListener('click', () => toggle(key));
       return b;
     };
     return mk();
@@ -40,7 +42,7 @@ export async function createCardExtras(store, narr) {
     return h('p', { class: 'rx-model-line' }, t('rx.modelNote', { text: txt }));
   };
   return {
-    stop, has: (sp) => !!sounds[aliasOf(sp).sound],
+    stop, has: (sp) => !!sounds[aliasOf(sp).sound], sounding: () => !!playing, toggle: (sp) => toggle(aliasOf(sp).sound),
     afterTiles(sp) {
       const al = aliasOf(sp), m = store.meta[al.model], L = lengthM(sp, m), mx = Math.max(L, PERSON_M), name = tr(sp.name), snd = sounds[al.sound];
       const row = (label, v, cls) => h('div', { class: 'rx-cmp-row' }, h('span', { class: 'rx-cmp-l' }, label),

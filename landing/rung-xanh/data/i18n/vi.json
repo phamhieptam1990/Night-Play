@@ -33,6 +33,7 @@
     "empty": "Chưa có dữ liệu loài."
   },
   "rx": {
+    "cine": {"label": "Phim về {name}", "back": "Về rừng", "info": "Thông tin", "prev": "Loài trước", "next": "Loài sau", "stop": "Dừng", "again": "Kể lại", "listen": "Lời kể", "real": "Tiếng thật", "mute": "Tắt tiếng lời kể", "photo": "Ảnh: {who}, {lic}, Wikimedia Commons", "photoLabel": "Ảnh chụp", "climb": "Leo tới {m} m"},
     "toNight": "Chuyển sang ban đêm",
     "toDay": "Chuyển sang ban ngày",
     "region": "Chọn khu rừng",
@@ -73,7 +74,7 @@
     "narrStop": "Dừng lời kể",
     "photo": "Ảnh",
     "photoAlt": "Ảnh thật: {name}",
-    "photoOnly": "Chưa có mô hình 3D đúng loài này nên không đưa vào cảnh; đây là ảnh chụp thật.",
+    "photoOnly": "Ảnh thật, chưa có mô hình 3D.",
     "photoPill": "Xem ảnh: {names}",
     "photoList": "Loài ở đây (xem ảnh)",
     "roost": "Đêm ở tầng này: chim đang đậu ngủ."

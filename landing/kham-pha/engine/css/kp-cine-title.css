@@ -34,15 +34,23 @@ html[data-kp-motion="reduce"] .kp-title-out .kp-title-box { animation-name: kp-t
 
 /* loài chỉ có ảnh: thẻ tiêu đề xuống phần dưới để không che con vật trong ảnh */
 .kp-cine.kp-still .kp-title { top: auto; bottom: calc(max(10px, env(safe-area-inset-bottom)) + 62px); }
+.kp-cine.kp-still .kp-title::before { top: -56px; bottom: calc(-62px - max(10px, env(safe-area-inset-bottom)));
+  background: linear-gradient(rgba(0, 12, 22, 0), rgba(0, 12, 22, .56) 34%, rgba(0, 12, 22, .62)); }
 /* trong phim */
-.kp-cine .kp-title { position: absolute; z-index: 1; }
-.kp-cine .kp-title-box::before { background: radial-gradient(closest-side, rgba(0, 12, 22, .74), rgba(0, 12, 22, .6) 68%, rgba(0, 12, 22, 0)); }
+.kp-cine .kp-title { position: absolute; z-index: 0; }
+/* nền cho chữ: tối đều suốt mép (không phải mảng bầu dục quanh chữ, nhìn như vết bẩn), tan dần về phía con vật */
+.kp-cine .kp-title-box::before { content: none; }
+.kp-cine .kp-title::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: calc(-66px - max(10px, env(safe-area-inset-top))); bottom: -56px;
+  background: linear-gradient(rgba(0, 12, 22, .62), rgba(0, 12, 22, .56) 66%, rgba(0, 12, 22, 0)); animation: kp-title-fade 1.2s ease both; }
+.kp-cine .kp-title-out::before { animation: kp-title-gone 1.1s ease forwards; }
 .kp-title-note { margin-top: 6px !important; font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: min(.72rem, 13px); line-height: 1.35; text-wrap: balance; }
 .kp-title-note[hidden] { display: none; }
 @media (min-width: 900px) and (min-height: 600px) { .kp-title-name { font-size: calc(var(--k, 1) * 58px); } }
 /* màn ngang điện thoại: thẻ tiêu đề đứng bên trái, con vật dạt sang phải */
 @media (orientation: landscape) and (max-height: 500px) {
   .kp-title { top: calc(max(8px, env(safe-area-inset-top)) + 54px); right: auto; width: 46%; }
+  .kp-cine .kp-title::before, .kp-cine.kp-still .kp-title::before { top: -100vh; bottom: -100vh; right: -18%;
+    background: linear-gradient(to right, rgba(0, 12, 22, .66), rgba(0, 12, 22, .54) 70%, rgba(0, 12, 22, 0)); }
   .kp-title-name { font-size: min(calc(var(--k, 1) * 1.6rem), calc(var(--k, 1) * 38px)); }
   .kp-title-rule { margin: 4px auto; }
   .kp-title-sci, .kp-title-sub { font-size: min(.72rem, 13px); }

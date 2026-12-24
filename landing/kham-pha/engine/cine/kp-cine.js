@@ -204,7 +204,8 @@ export function createCine({ root, scene, species, narr, card, extras = NO_EXTRA
       if (first) ui.focus();
       window.dispatchEvent(new CustomEvent(event, { detail: { on: true, id: next.id } }));
     },
-    step(n) { if (!sp) return; const i = species.findIndex((x) => x.id === sp.id); api.open(species[(i + n + species.length) % species.length]); },
+    // config.listOf(sp): nhóm mà trước/sau đi trong đó (vd loài 3D và loài chỉ có ảnh, fauna/kp-more.js); mặc định cả danh sách
+    step(n) { if (!sp) return; const list = config.listOf?.(sp) || species, i = list.findIndex((x) => x.id === sp.id); api.open(list[(i + n + list.length) % list.length]); },
     close() { if (!sp) return; teardown(); history_.leave(); },
     toggleSay() { if (sp) ui.say(); },
     setReact(r) { react = r; },
@@ -221,6 +222,19 @@ export function createCine({ root, scene, species, narr, card, extras = NO_EXTRA
         setShot(n); freeze = { u }; veil = veilTo = 0; return plan.seq[n] || 'loop';
       },
       close: () => api.close(),
+      // khung chiếu màn hình của chủ thể 3D [x0, y0, x1, y1] (px) và id mô hình thật đang hiện — script kiểm dùng
+      box() {
+        if (!subject) return null;
+        const v = new THREE.Vector3(), p = subject.points, o = [1e9, 1e9, -1e9, -1e9];
+        subject.root.updateWorldMatrix(true, false); camera.updateMatrixWorld();
+        for (let i = 0; i < p.length; i += 3) {
+          v.set(p[i], p[i + 1], p[i + 2]).applyMatrix4(subject.root.matrixWorld).project(camera);
+          const x = (v.x * 0.5 + 0.5) * innerWidth, y = (-v.y * 0.5 + 0.5) * innerHeight;
+          o[0] = Math.min(o[0], x); o[1] = Math.min(o[1], y); o[2] = Math.max(o[2], x); o[3] = Math.max(o[3], y);
+        }
+        return o.map(Math.round);
+      },
+      get model() { return subject?.meta.speciesId || null; },
       get state() { return { ready, phase, id: sp?.id, mode: subject ? '3d' : view ? 'photo' : 'none', seq: plan ? [...plan.seq, 'loop'] : [], shot, clock }; }
     }
   };

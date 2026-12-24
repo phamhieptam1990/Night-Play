@@ -10,7 +10,7 @@ export function createLook({ THREE, R, scene, camera, quality }) {
   const U = {
     uRxHor: col(), uRxUp: col(), uRxDown: col(), uRxSun: col(), uRxRayDir: { value: new THREE.Vector3(0.3, 0.72, -0.62).normalize() },
     uRxGlow: num(0.5), uRxTime: num(), uRxWind: num(1), uRxDens: num(0.04), uRxMist: num(0.4), uRxDap: num(0.7), uRxRim: num(1), uRxTrans: num(0.5),
-    uRxGround: num(0), uRxRays: num(1), uRxSky: num(0), uRxCamY: num(3), uRxNight: num(0)
+    uRxGround: num(0), uRxCut: { value: new THREE.Vector4() }, uRxCutY: num(), uRxRays: num(1), uRxSky: num(0), uRxCamY: num(3), uRxNight: num(0)
   };
   const patch = makePatcher(U), renderer = R.renderer;
   createSky(THREE, scene, U);

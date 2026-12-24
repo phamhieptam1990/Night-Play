@@ -44,13 +44,15 @@ export function createStage(THREE, scene, camera, opts) {
       sub = subject; floorAt = env?.heightAt ? (x, z) => env.heightAt(x, z) : () => null;
       scene.add(sub.root, motes, rig);
       const L = sub.length, ground = plan.floor, hover = plan.hover;
-      const lit = opts.light(depth);
+      const lit = opts.light(depth, plan);
       key.intensity = lit.key; rim.intensity = lit.rim; if (plan.light) [key.intensity, rim.intensity] = plan.light;
       key.color.set(lit.keyColor); rim.color.set(lit.rimColor);
-      if (ground || hover) {
-        const s = clearSpot(Math.max(0.6, L)) || { x: 0, z: -5, y: null };
-        const y = s.y == null ? -1 : s.y + (hover ? sub.height * 0.62 + L * 0.35 : -sub.box.min[1] - sub.height * 0.02);
-        sub.root.position.set(s.x, y, s.z); sub.root.rotation.y = -0.5; path = null;
+      // plan.spot (khu trên cạn): thế giới chỉ chỗ đứng { x, y (mặt đất/cành, hoặc tâm thân khi ở trên không), z, yaw }
+      if (ground || hover || plan.spot) {
+        const s = plan.spot || clearSpot(Math.max(0.6, L)) || { x: 0, z: -5, y: null };
+        const air = plan.spot && !ground && !hover;
+        const y = s.y == null ? -1 : air ? s.y : s.y + (hover ? sub.height * 0.62 + L * 0.35 : -sub.box.min[1] - sub.height * 0.02);
+        sub.root.position.set(s.x, y, s.z); sub.root.rotation.y = s.yaw ?? -0.5; path = null;
         const make = opts.hosts?.[plan.host];
         if (make && s.y != null) {   // vật làm tổ ngay dưới bụng, đàn lượn sát trên đó
           host = make(THREE, { x: s.x, y: s.y, z: s.z }, floor);

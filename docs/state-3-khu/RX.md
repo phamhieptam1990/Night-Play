@@ -1,5 +1,26 @@
+# R2: PHIM 45 LOÀI — LÀM TIẾP TỪ ĐÂY (bắt đầu 24/12, chưa commit/deploy)
+A1 COMPONENT SẴN SÀNG (24/12): landing/kham-pha/engine/fauna/kp-more.js + css/kp-more.css; cách dùng ở engine/README.md mục "Xem thêm".
+- Rừng Xanh: 27 loài luồng chính + 18 "Xem thêm"; kiểm 10 cỡ/fs/theme/vi-en đạt. Phim thêm config.listOf (trước/sau trong nhóm)
+- Nền tiêu đề: bỏ mảng bầu dục, sửa ở engine css/kp-cine-title.css (Bầu Trời, Lòng Đất hưởng theo); cổng đã chạy lại sau đó
+Lỗi "thẻ Voi châu Á, cảnh là tê tê": gốc ở rx-crowd.rebuild chọn hero theo (bay/nhỏ/giờ/độ cao), không hề biết loài đang chọn
+(1 m ban đêm: tê tê active=dem xếp trên voi ca-hai). Sửa: mọi lối vào loài đều mở PHIM của đúng loài đó (không còn thẻ đè lên cảnh).
+- Mã: rung-xanh/js/cine/, css/rx-cine.css, engine/cine/kp-cine-narr.js; engine thêm tham số plan.spot, models.custom
+- [x] 1. engine + nối trang  - [x] 2. 4 loài mẫu (đất, cành, bay, ảnh)  - [x] 3. đủ 45 + ảnh r2-*  - [x] 4. check-cine, subs, data, contrast, Đại Dương
+- Đã đạt: subs vi+en (45 mục, -0,100..-0,045 s); check-cine 375x553 phần 2/2 đạt, phần 1/2 chỉ còn ga-loi (đo sớm, đã sửa phép đo) + 404 R2
+- Đại Dương: check-cine-flow mobile+desk FAIL=0, cine-ui không lỗi, cine-shots 8 loài nhìn đúng
+- R2 voice.nightplay.vn thiếu giọng ke/ (45×2) và 18 tệp giọng thường vi/en (trang tự lùi về cùng máy chủ) → cần audio-r2 trước deploy
+- check-cine 45/45: 375x553 đạt (khung, chủ thể, phụ đề), 667x375 FAIL=0; rò texture đã vá (kp-gltf skeleton.dispose), 3 vòng: 60 texture không đổi
+- check-cine-ui mobile/ipad/desk/theme FAIL=0; subs en đã chạy trọn (FAIL=0); bật theme Kính cho Rừng Xanh (rx-theme.css)
+- Ảnh: luu-phien-24-12/anh/r2-{45loai,mobile,ipad,desk,theme}.jpg
+- Sửa sau khi soi ảnh: kiến/dế vào sát (engine plan.minDist, mặc định giữ 9 cm), lá thấp che rắn lục, ảnh khi điện thoại nằm ngang
+- R2 XONG + A1 XONG (chờ Opus duyệt). Cổng lượt cuối: check-cine 45/45 ở 375x553 (--mem) và 667x375 FAIL=0; cine-ui 4 bộ FAIL=0;
+  contrast thẻ/phim đạt (chữ trên cảnh: nhìn bằng mắt); check-data đạt; Đại Dương flow mobile+desk FAIL=0, cine-ui không lỗi, cine-shots 3 loài nhìn đúng
+- Chưa làm: fps trên iPhone thật; giảm chuyển động chưa thử riêng cho phim rừng; check-mobile-layout/fs-squeeze chưa chạy cho màn phim
+- PLAN-LOAI-CHUA-CO-3D: A1 xong
+
+---
 # CÒN SỬA sau khi Opus duyệt R1b (24/12 16:50; R1b đã commit trên máy) — giao 1 agent Sonnet
-- [ ] E1. Sửa gốc `placeAgent` (landing/kham-pha/engine/fauna/kp-behavior.js:46): đang lấy quaternion từ ma trận đã nhân tỉ lệ nên con vật méo khi quay; phải tách tỉ lệ ra trước (như hàm `place` ở rung-xanh/js/rx-crowd.js), rồi bỏ bản vá riêng của Rừng Xanh. Không gấp: chỉ rx-crowd.js đang gọi hàm này (đã vá), Đại Dương/Bầu Trời/Lòng Đất không dùng.
+- [x] E1. (R2 đã làm) Sửa gốc `placeAgent` (landing/kham-pha/engine/fauna/kp-behavior.js:46): đang lấy quaternion từ ma trận đã nhân tỉ lệ nên con vật méo khi quay; phải tách tỉ lệ ra trước (như hàm `place` ở rung-xanh/js/rx-crowd.js), rồi bỏ bản vá riêng của Rừng Xanh. Không gấp: chỉ rx-crowd.js đang gọi hàm này (đã vá), Đại Dương/Bầu Trời/Lòng Đất không dùng.
 - [x] E2. Nút ✕ của thẻ loài hiện khung vuông xanh ngay khi mở bằng chạm/chuột: chỉ hiện khi dùng bàn phím (:focus-visible), vòng tròn theo nút.
   - XONG: rx-extra.css + rx-ui.js (data-rx-kb): chạm/chuột không vẽ vòng, bàn phím vẽ vòng tròn. Đã kiểm Chrome. E3 XONG.
 - [x] E3. Chạy phép còn thiếu: check-mobile-layout, check-fs-squeeze, check-contrast trên thẻ loài; chụp theme kính, iPad theme sáng, fs4 iPad + máy tính, thẻ loài máy tính sau bản vá xoay.

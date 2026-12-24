@@ -7,7 +7,7 @@ User: "các loài không có 3d thì có mục xem thêm nếu user muốn để
   "Xem thêm N loài (ảnh thật)" / "See N more species (photos)", mở ra lưới ảnh có tên; chạm vào thì mở phim ảnh + lời kể + thẻ.
 - Tìm kiếm, link #loài, sổ tay vẫn mở được; thẻ ghi rõ "Ảnh thật, chưa có mô hình 3D".
 - Tự tính theo dữ liệu: loài nào có mô hình là tự chuyển về luồng chính, không sửa tay.
-- [ ] A1 Rừng Xanh (agent R2 dựng component chung)  - [ ] A2 Bầu Trời  - [ ] A3 Lòng Đất  - [ ] A4 Đại Dương
+- [x] A1 Rừng Xanh (agent R2 dựng component chung)  - [ ] A2 Bầu Trời  - [ ] A3 Lòng Đất  - [ ] A4 Đại Dương
 
 ## B. Tìm lại kỹ hơn
 Mỗi loài tìm bằng tên khoa học, tên Anh, tên cũ, tên chi/họ; ở Sketchfab, Smithsonian 3D, MorphoSource, NIH 3D, Wikimedia Commons,
