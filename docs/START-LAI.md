@@ -21,7 +21,7 @@ Cập nhật: 24/12 23:38. Opus sửa tệp này mỗi khi một việc đổi t
 | T2 phim Bầu Trời + Xem thêm | game | docs/state-3-khu/BT.md | acf85390ea024abca |
 
 ## Đang chờ Opus
-- Siêu trăng (game-sukien, mốc docs/STATE-VUTRU-SU-KIEN.md): ảnh đạt; đọc scratchpad/vtsk/{time,flow,layout}.txt, đạt thì commit.
+- (trống)
 
 ## Kế tiếp, theo thứ tự
 1. D2 phim Lòng Đất + Xem thêm: nối a1296ca1621d96dbb, mốc docs/state-3-khu/LD.md (phần dở nằm trong cây game).
@@ -31,7 +31,7 @@ Cập nhật: 24/12 23:38. Opus sửa tệp này mỗi khi một việc đổi t
 5. Tin học đợt 0 (docs/STATE-TINHOC-PY.md), rồi đợt 1: docs/PLAN-TINHOC-V3-34-BAI.md (ở game-tinhoc).
 
 ## Chờ user
-- Deploy siêu trăng (thẻ tự tắt 08:00 sáng 25/12). Nhánh vu-tru-su-kien tách từ main, deploy riêng được.
+- Deploy siêu trăng: ĐÃ duyệt, 231 phép kiểm đạt, commit trên nhánh vu-tru-su-kien (worktree game-sukien, tách từ main e95e3657, main chưa đổi). Thẻ tự tắt 08:00 sáng 25/12. User nói "deploy vũ trụ" thì gộp vào main, bump sw v1076, push, deploy.
 - Nghe giọng chữ cái (luu-phien-24-12/giong-chu-cai/nghe-thu.html) rồi mới tải R2 bằng tai-len.sh.
 - Deploy: Tin học 4 bài (tinhoc-va), trang Mới (trang-moi), phụ đề Titanic + Vũ Trụ (phu-de-tran-man), 4 khu động vật (daiduong; trước đó đẩy giọng ke/ Rừng Xanh lên R2).
 - Duyệt Rubik Học v2. Nghe âm thanh Tin học bằng tai.
