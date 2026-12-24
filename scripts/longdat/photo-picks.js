@@ -6,6 +6,7 @@ module.exports = {
   'giun-que': inat(178215006, 178215006, 'Ong Jyh Seng', 'CC BY-SA 4.0'),
   proasellus: inat(402897624, 402897624, 'Valentin Moser', 'CC BY 4.0'),
   niphargus: { file: 'Niphargus 3.jpg', note: { vi: 'Ảnh một loài cùng chi Niphargus', en: 'A photo of another species of the genus Niphargus' } },
+  'lung-lon': 'Arctonyx-collaris-hog-badger-2.jpg',
   'doi-canh-dai': 'Miniopterus schreibersii.jpg',
   // bài Wikipedia lấy dạng sống trên mặt đất (có mắt): chọn đúng dạng mù trong hang
   'ca-mu-mexico': 'Astyanax mexikanus blind.jpg',

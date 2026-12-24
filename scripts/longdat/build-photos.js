@@ -3,9 +3,9 @@
 // File chọn tay ở photo-picks.js; thiếu thì lấy ảnh đại diện bài Wikipedia tiếng Anh theo tên khoa học.
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '../../landing/long-dat'), OUT = path.join(root, 'img/loai'), DB = path.join(root, 'data/photos.json');
-const PICK = require('./photo-picks.js');
+const PICK = require('./photo-picks.js'), BOX = require('./photo-boxes.js');
 // loài phim bằng ảnh + hai hoá thạch mở đầu bằng ảnh xương thật (khớp js/cine/ld-cine-config.js)
-const WANT = `giun-dat-lumbricus giun-que kien-lua-nhiet-doi moi-macrotermes chuot-chui cho-dong-co tho-chau-au dui-moc ve-sau-17 de-dui
+const WANT = `giun-dat-lumbricus giun-que kien-lua-nhiet-doi moi-macrotermes chuot-chui cho-dong-co lung-lon tho-chau-au dui-moc ve-sau-17 de-dui
   doi-nep-mui doi-canh-dai doi-duoi-tu-do doi-stoliczka ca-mu-mexico olm nhen-hang bo-leptodirus yen-hang niphargus remipede-tulum kyong-mu-texas
   ca-hang-nam proasellus vuon-khong-lo ca-ham-sat tiktaalik`.split(/\s+/);
 const UA = { headers: { 'User-Agent': 'LongDatPhotoFetch/1.0 (educational site)' } };
@@ -46,4 +46,6 @@ async function one(sp) {
     fs.writeFileSync(DB, JSON.stringify(db, null, 1) + '\n');
     await sleep(1500);
   }
+  for (const id of Object.keys(db)) if (BOX[id]) db[id].box = BOX[id];
+  fs.writeFileSync(DB, JSON.stringify(db, null, 1) + '\n');
 })();

@@ -28,7 +28,7 @@ async function download(p, uid) {
   return { m, file: path.join(dir, file) };
 }
 
-async function optimize(inFile, outFile, len, MAX_TRIS, maxTex = MAX_TEX, tint = null, rotX = 0, dropSmall = false, base = null) {
+async function optimize(inFile, outFile, len, MAX_TRIS, maxTex = MAX_TEX, tint = null, rotX = 0, dropSmall = false, base = null, rotZ = 0) {
   const io = new core.NodeIO().registerExtensions(ext.ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder, 'meshopt.encoder': MeshoptEncoder });
   const doc = await io.read(inFile);
   await doc.transform(fn.metalRough(), fn.dedup(), fn.prune(), fn.flatten());
@@ -42,6 +42,11 @@ async function optimize(inFile, outFile, len, MAX_TRIS, maxTex = MAX_TEX, tint =
   if (tint) for (const mt of doc.getRoot().listMaterials()) mt.setBaseColorFactor(tint);   // đổi màu (vd. mực ma cà rồng thật gần đen-đỏ sẫm)
   if (rotX) {   // mô hình dựng đứng (trục thân theo Y): xoay quanh X cho thân nằm ngang (engine chỉ xoay quanh Y)
     const sc = doc.getRoot().listScenes()[0], h = Math.sin((rotX * Math.PI) / 360), w = Math.cos((rotX * Math.PI) / 360), n = doc.createNode('rotX').setRotation([h, 0, 0, w]);
+    for (const c of sc.listChildren()) { sc.removeChild(c); n.addChild(c); }
+    sc.addChild(n);
+  }
+  if (rotZ) {   // bản quét nằm nghiêng một bên: xoay quanh Z cho đứng dậy
+    const sc = doc.getRoot().listScenes()[0], h = (rotZ * Math.PI) / 360, n = doc.createNode('rotZ').setRotation([0, 0, Math.sin(h), Math.cos(h)]);
     for (const c of sc.listChildren()) { sc.removeChild(c); n.addChild(c); }
     sc.addChild(n);
   }
@@ -69,8 +74,8 @@ async function optimize(inFile, outFile, len, MAX_TRIS, maxTex = MAX_TEX, tint =
   for (const p of list) {
     for (const uid of [p.uid, p.alt].filter(Boolean)) {
       try {
-        const { m, file } = await download(p, uid), outFile = path.join(OUT, p.id + '.glb'); let o = await optimize(file, outFile, p.len, p.tris || 30000, MAX_TEX, p.tint, p.rotX, p.dropSmall, p.cutBase);
-        for (const tx of [512, 256]) if (o.sizeKB > MAX_KB) o = await optimize(file, outFile, p.len, p.tris || 30000, tx, p.tint, p.rotX, p.dropSmall, p.cutBase);   // quá nặng: hạ độ phân giải texture
+        const { m, file } = await download(p, uid), outFile = path.join(OUT, p.id + '.glb'); let o = await optimize(file, outFile, p.len, p.tris || 30000, MAX_TEX, p.tint, p.rotX, p.dropSmall, p.cutBase, p.rotZ);
+        for (const tx of [512, 256]) if (o.sizeKB > MAX_KB) o = await optimize(file, outFile, p.len, p.tris || 30000, tx, p.tint, p.rotX, p.dropSmall, p.cutBase, p.rotZ);   // quá nặng: hạ độ phân giải texture
         if (o.sizeKB > MAX_KB) console.error('! ' + p.id + ' ' + o.sizeKB + ' KB > ' + MAX_KB);
         const lic = OK[m.license.slug];
         res.push({ speciesId: p.id, file: p.id + '.glb', ...o, forward: p.fwd || o.forward, scaleMeters: p.len, ...(p.sci ? { sci: p.sci } : {}), ...(p.note ? { note: p.note } : p.near ? { note: { vi: 'Mô hình minh hoạ (loài gần): ' + p.near.vi, en: 'Illustrative model (related species): ' + p.near.en } } : {}), author: m.user.displayName, license: lic, url: m.viewerUrl, title: m.name,

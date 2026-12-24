@@ -26,13 +26,12 @@ SHOTS.loop = { dur: Infinity, at: (u, c, t) => ({ ...loop(u, c, t), minFit: 1 })
 const WALK = ['ldSqueeze', 'ldCrawl', 'head', 'wide'];
 const N = (vi, en) => ({ vi, en });
 const TUNE = {
-  'kien-cat-la': { set: 'burrow', tiny: true, seq: ['ldSqueeze', 'ldCrawl', 'head', 'top'], note: N('Mô hình minh hoạ: kiến chúa Atta vollenweideri (loài gần)',
+  'kien-cat-la': { set: 'burrow', habitat: 'ant', tiny: true, seq: ['ldSqueeze', 'ldCrawl', 'head', 'top'], note: N('Mô hình minh hoạ: kiến chúa Atta vollenweideri (loài gần)',
     'Illustrative model: an Atta vollenweideri queen (related species)') },
-  'lung-chau-au': { set: 'burrow', note: N('Bản quét mẫu tiêu bản bảo tàng (đã bỏ bệ trưng bày)', 'Scan of a museum mount (display base removed)') },
-  'lung-lon': { set: 'burrow', note: N('Mô hình minh hoạ (loài gần): tiêu bản lửng châu Âu', 'Illustrative model (related species): a European badger mount') },
-  'chuot-dong': { set: 'burrow', note: N('Mô hình minh hoạ (loài gần): chuột đen, đã chỉnh màu lông', 'Illustrative model (related species): black rat, fur recoloured'), clip: /Walk|Run|Idle/i },
-  'te-te-java': { set: 'burrow', note: N('Mô hình minh hoạ tê tê (không riêng loài Java)', 'Illustrative pangolin model (not specifically the Sunda pangolin)') },
-  'doi-qua-hang': { set: 'cave', fly: true, seq: ['ldSqueeze', 'front', 'ldCrawl', 'head', 'wide'], clip: /Flap/, note: N('Mô hình minh hoạ: dơi quả cùng họ, đã chỉnh màu lông',
+  'lung-chau-au': { set: 'burrow', habitat: 'badger', note: N('Bản quét mẫu tiêu bản bảo tàng (đã bỏ bệ trưng bày)', 'Scan of a museum mount (display base removed)') },
+  'chuot-dong': { set: 'burrow', habitat: 'field', note: N('Mô hình minh hoạ (loài gần): chuột đen, đã chỉnh màu lông', 'Illustrative model (related species): black rat, fur recoloured'), clip: /Walk|Run|Idle/i },
+  'te-te-java': { set: 'burrow', habitat: 'termite', note: N('Mô hình minh hoạ tê tê (không riêng loài Java)', 'Illustrative pangolin model (not specifically the Sunda pangolin)') },
+  'doi-qua-hang': { set: 'cave', habitat: 'vault', fly: true, seq: ['ldSqueeze', 'front', 'ldCrawl', 'head', 'wide'], clip: /Flap/, note: N('Mô hình minh hoạ: dơi quả cùng họ, đã chỉnh màu lông',
     'Illustrative model: a fruit bat of the same family, fur recoloured'), light: [0.7, 2.4] },
   'khung-long-lung-kiem': { set: 'rock', badge: N('Bộ xương dựng lại bằng 3D', '3D-built skeleton') },
   archaeopteryx: { set: 'rock', slab: true, seq: ['ldSlab', 'ldSlab'], note: N('Bản quét bản đúc phiến đá hoá thạch', 'Scan of a cast of the fossil slab') },
@@ -48,7 +47,7 @@ const SET_OF = { 'hang-nong': 'burrow', 'hang-sau': 'cave', 'nuoc-ngam': 'water'
 export function planOf(sp) {
   const t = TUNE[sp.id] || {}, F = FOSSIL[sp.id], model = idOfSp(sp), fly = !!t.fly, recon = t.recon || F?.era ? F?.era || 'sea' : null;
   return {
-    set: t.set || SET_OF[sp.zone], model, fossil: !!sp.fossil, bone: !!F && sp.id !== 'ca-ham-sat', recon, reconAt: t.reconAt || RECON_AT,
+    set: t.set || SET_OF[sp.zone], habitat: t.habitat || null, model, fossil: !!sp.fossil, bone: !!F && sp.id !== 'ca-ham-sat', recon, reconAt: t.reconAt || RECON_AT,
     badge: t.badge, bonePhoto: !!t.bonePhoto, slab: !!t.slab, tiny: !!t.tiny, note: t.note,
     depth: 0, wave: 'none', floor: !fly, seq: t.seq || WALK, clip: t.clip, light: t.light,
     // bay/bơi: lơ lửng giữa buồng; còn lại đứng trên nền. Cá, thú quay chếch 3/4 về phía máy

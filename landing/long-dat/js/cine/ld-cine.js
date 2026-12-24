@@ -14,6 +14,8 @@ import { fmtDepth } from '../ld-data.js';
 import { ERAS } from '../env/era-data.js';
 import { planOf, idOfSp, SIZE, BONE_PHOTO } from './ld-cine-config.js';
 import { createSet, floorAt } from './ld-cine-set.js';
+import { createHabitat, HABITAT } from './ld-cine-habitat.js';
+import { createFore } from './ld-cine-fore.js';
 import { createLamp } from './ld-cine-lamp.js';
 import { createRecon } from './ld-cine-era.js';
 import { createFilmDom } from './ld-cine-dom.js';
@@ -36,7 +38,7 @@ export async function createFilm({ root, scene, species, card, extras, more }) {
   const lamp = createLamp(THREE, film, camera, quality, assets), recon = createRecon(THREE, assets, quality.mobile);
   const focus = new THREE.Vector3(), v = new THREE.Vector3();
   const stats = { tris: 0, calls: 0 };
-  let set = null, plan = null, sp = null, body = null, dom = null, cine = null, t0 = 0, last = 0, mode = 'auto', whole = false, frozen = null;
+  let set = null, hab = null, fore = null, plan = null, sp = null, body = null, dom = null, cine = null, t0 = 0, last = 0, mode = 'auto', whole = false, frozen = null;
 
   function render() {
     const gl = R.renderer;
@@ -64,6 +66,8 @@ export async function createFilm({ root, scene, species, card, extras, more }) {
     root3.getWorldPosition(focus);
     // phiến đá phẳng: xoay mặt có hoá thạch theo máy quay (mặt sau chỉ là đá trơn)
     if (plan.slab) root3.rotation.y = Math.atan2(camera.position.x - focus.x, camera.position.z - focus.z) + 0.22 * Math.sin(age * 0.23);
+    hab?.update(camera);
+    fore?.update(camera, age, S.reduceMotion);
     const st = cine.debug.state, first = st.shot === 0 && st.seq[0] === 'ldSqueeze';
     const squeeze = first ? Math.min(1, st.clock / 8.5) : null;
     const lit = lamp.update(dt, focus, dist, { squeeze, wet: plan.set === 'cave' || plan.set === 'water', dim: 1 - recon.mix * 0.7 });
@@ -97,7 +101,7 @@ export async function createFilm({ root, scene, species, card, extras, more }) {
   function clear() {
     recon.drop();
     lamp.reset();
-    set?.dispose();
+    set?.dispose(); hab?.dispose(); fore?.dispose(); hab = fore = null;
     set = null; body = null; last = 0; mode = 'auto'; frozen = null;
     if (post) post.uniforms.uEra.value.set(0.5, 0.5, 0, 0);
     dom?.bone(null);
@@ -108,8 +112,13 @@ export async function createFilm({ root, scene, species, card, extras, more }) {
     reset() { clear(); plan = null; },
     enter(p, s) {
       plan = p; sp = s;
-      set = createSet(THREE, p.set, assets, quality.mobile, { tiny: p.tiny, bed: p.bone, fly: !p.floor, yaw: p.spot.yaw });
+      set = createSet(THREE, p.set, assets, quality.mobile, { tiny: p.tiny, bed: p.bone, fly: !p.floor, yaw: p.spot.yaw, tone: HABITAT[p.habitat]?.tone });
       film.add(set.group);
+      if (p.habitat) {
+        hab = createHabitat(THREE, p.habitat, assets, quality.mobile, floorAt);
+        film.add(hab.group);
+        fore = createFore(THREE, film, hab.fg, hab.fgColor);
+      }
       film.fog.color.set(set.fog); film.fog.density = set.dens;
       film.background.set(set.fog);
       mood.col.set(p.set === 'water' ? 0xc8f4e4 : 0xffd9a8);
@@ -165,7 +174,7 @@ export async function createFilm({ root, scene, species, card, extras, more }) {
   });
   const box = root.querySelector('.ld-cine');
   box.querySelector('.ld-title')?.classList.add('ld-title-carved');
-  dom = createFilmDom(box, () => { mode = recon.mix > 0.5 ? 'bone' : 'recon'; dom.boneOut(); });
+  dom = createFilmDom(box, () => { mode = recon.mix > 0.5 ? 'bone' : 'recon'; dom.boneOut(); }, db);
   addEventListener('ld:cine', (e) => {
     const s = e.detail.on && species.find((x) => x.id === e.detail.id);
     dom.credit(s && !idOfSp(s) ? photos[s.id]?.[0] : null);

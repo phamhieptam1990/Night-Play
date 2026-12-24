@@ -9,7 +9,7 @@ const args = process.argv.slice(2), opt = (k, d) => args.find((a) => a.startsWit
 const [pi, pn] = opt('part', '1/1').split('/').map(Number), [W, H] = opt('size', '375x553').split('x').map(Number), mobile = W < 700 || H < 500;
 const all = rd('data/species.json').species, photos = rd('data/photos.json'), ids = all.filter((_, i) => i % pn === pi - 1);
 // bảng chủ thể mong đợi (chép tay, độc lập với mã trang): loài → mô hình 3D; không có trong bảng = phim ảnh thật
-const MODEL = { 'kien-cat-la': 'kien-cat-la', 'lung-chau-au': 'lung-chau-au', 'lung-lon': 'lung-lon', 'te-te-java': 'te-te-java', 'chuot-dong': 'chuot-dong',
+const MODEL = { 'kien-cat-la': 'kien-cat-la', 'lung-chau-au': 'lung-chau-au', 'te-te-java': 'te-te-java', 'chuot-dong': 'chuot-dong',
   'doi-qua-hang': 'song-bat1', 'khung-long-bao-chua': 'khung-long-bao-chua', 'tam-giac-ba-sung': 'tam-giac-ba-sung', 'khung-long-lung-kiem': 'khung-long-lung-kiem',
   archaeopteryx: 'archaeopteryx', 'voi-ma-mut': 'voi-ma-mut', 'ho-rang-kiem': 'ho-rang-kiem', 'ca-ham-sat': 'song-dunk', tiktaalik: 'tiktaalik', 'bo-ba-thuy': 'bo-ba-thuy' };
 const RECON = { 'voi-ma-mut': 'Kỷ Băng hà', 'ho-rang-kiem': 'Kỷ Băng hà', 'khung-long-bao-chua': 'Rừng kỷ Phấn Trắng', 'tam-giac-ba-sung': 'Rừng kỷ Phấn Trắng',

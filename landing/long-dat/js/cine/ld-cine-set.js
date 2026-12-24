@@ -14,8 +14,8 @@ export const floorAt = (x, z) => {
   return (fbm(x * 0.55 + 5, z * 0.55) - 0.5) * 0.5 * sm(2.2, 5, r) + sm(16, 24, r) * 5;
 };
 
-export function createSet(THREE, kind, assets, mobile, { tiny, bed, fly, yaw = 0 } = {}) {
-  const K = KIND[kind], group = new THREE.Group(), r = rng(29), set = placer(THREE), own = [];
+export function createSet(THREE, kind, assets, mobile, { tiny, bed, fly, yaw = 0, tone } = {}) {
+  const K = { ...KIND[kind], ...tone }, group = new THREE.Group(), r = rng(29), set = placer(THREE), own = [];
   const A = assets?.[K.tex] || {}, grain = tiny ? 0.45 : 1;
   const mat = (o) => { const m = new THREE.MeshStandardMaterial({ roughness: kind === 'water' || kind === 'cave' ? 0.62 : 0.95, metalness: 0, ...o }); own.push(m); return m; };
   const add = (mesh) => { group.add(mesh); own.push(mesh.geometry); mesh.frustumCulled = false; return mesh; };

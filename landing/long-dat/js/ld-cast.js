@@ -5,7 +5,8 @@ export const LIVE = { 'doi-qua-hang': 'song-bat1' };
 // giun-dat-lumbricus: bản quét là que thẳng, nhìn gần giống cành khô → dùng ảnh thật
 // ca-hang-nam: mô hình đang có là cá da trơn (Satan eurystomus), khác bộ với cá hang Typhlichthys → sai loài, dùng ảnh thật
 // vuon-khong-lo: mô hình bóng như nhựa, đứng như người → dùng ảnh thật răng/hàm hoá thạch hoặc hình phục dựng có ghi công
-export const PHOTO_ONLY = new Set(['ve-sau-17', 'giun-dat-lumbricus', 'ca-hang-nam', 'vuon-khong-lo']);
+export const PHOTO_ONLY = new Set(['ve-sau-17', 'giun-dat-lumbricus', 'ca-hang-nam', 'vuon-khong-lo',
+  'lung-lon']);   // lửng lợn: mô hình loài gần trông y hệt lửng châu Âu, dùng ảnh thật đúng loài
 // thứ tự ưu tiên chủ thể khi nhiều loài cùng tầm
 export const ORDER = {
   'kien-cat-la': 1, 'lung-chau-au': 0.5, 'chuot-dong': 2.5, 'lung-lon': 3, 'doi-qua-hang': 0,
@@ -16,7 +17,7 @@ export const FOSSIL = {
   'voi-ma-mut': { yaw: 0.12, size: 5.4, tint: 0xd8c6a4, era: 'ice' },
   'ho-rang-kiem': { yaw: Math.PI / 2 - 0.15, size: 2.6, tint: 0xdcc8a4, era: 'ice' },
   'khung-long-bao-chua': { yaw: 0.1, size: 6.2, tint: 0xc9aa7c, bone: true, era: 'cret' },
-  'tam-giac-ba-sung': { yaw: 0.1, size: 5, tint: 0xf0cfa0, era: 'cret' },
+  'tam-giac-ba-sung': { yaw: 0.1, size: 5, tint: 0xf4e4c8, gain: 2, era: 'cret' },
   'khung-long-lung-kiem': { yaw: 0.08, size: 5.4, tint: 0xf4dcae, era: null },
   archaeopteryx: { yaw: 0, size: 2.6, tint: 0xa8967a, era: null },
   'bo-ba-thuy': { yaw: 0.9, size: 1.4, tint: 0xd8c4a4, era: 'sea' }

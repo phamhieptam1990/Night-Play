@@ -41,7 +41,10 @@ export function stoneTint(THREE, holder, F) {
         m.map = null;
         m.emissiveMap = null;
         m.color?.set(F.tint);
-      } else m.color?.multiply(new THREE.Color(F.tint));
+      } else {
+        m.color?.multiply(new THREE.Color(F.tint));
+        if (F.gain) m.color?.multiplyScalar(F.gain);   // ảnh bề mặt bản quét quá tối
+      }
       if ('roughness' in m) m.roughness = 0.85;
       if ('metalness' in m) m.metalness = 0;
       m.needsUpdate = true;

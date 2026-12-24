@@ -1,7 +1,13 @@
 ## D2 — phim từng loài Lòng Đất (25/12): XONG, chưa commit/deploy
 
-### LÀM TIẾP TỪ ĐÂY
-Không còn việc dở. Chờ Opus duyệt ảnh `luu-phien-24-12/anh/d2-loai.jpg`, `d2-may.jpg`.
+### LÀM TIẾP TỪ ĐÂY (VÒNG 2 HÌNH XONG, chờ Opus duyệt d2-loai.jpg; chưa commit)
+Mẫu so: `luu-phien-24-12/anh/t2-39loai.jpg` (Bầu Trời). Ngân sách <= 60 lệnh vẽ, <= 120k tam giác, 60 fps. Chỉ đụng Lòng Đất, không commit.
+- [x] 1. Phim ảnh tràn màn, không cạnh thẳng, lấy nét theo con vật (js/cine/ld-cine-photo-fit.js; khung con vật ở scripts/longdat/photo-boxes.js)
+- [x] 2. Không gian riêng cho kiến, lửng châu Âu, tê tê, chuột đồng, dơi (js/cine/ld-cine-habitat.js + ld-cine-fore.js; 49-56 lệnh vẽ)
+- [x] 3. Ba sừng: bản quét Smithsonian CC0 cũ vốn tốt, do nằm nghiêng; đã xoay 90 độ (rotZ) trong glb + picks
+- [x] 4. Lửng lợn: ảnh Commons đúng loài (PHOTO_ONLY, 26 loài ảnh + 14 loài 3D)
+- [x] 5. Kiểm lại: check-cine 40/40 (375x553, 667x375), UI mobile 8/8, iPad 4/4, máy tính 4/4, theme 9/9, check-data,
+  check-photo-contrast.js 52 màn (thấp nhất 6,82:1); d2-loai.jpg đã chụp lại
 
 Đã đạt: check-cine 40/40 ở 375x553 và 667x375; check-cine-ui mobile 8/8, iPad 4/4, máy tính 4/4, theme 9/9;
 phụ đề vi 40/40, en 40/40 (lệch -0,10..-0,03 s); check-data; check-contrast (phim, thẻ, lưới Xem thêm).

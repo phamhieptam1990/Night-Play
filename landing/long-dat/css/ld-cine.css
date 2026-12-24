@@ -12,6 +12,11 @@ html[data-ld-cine] .ld-era, html[data-ld-cine] .kp-toast, html[data-ld-cine] .ld
 .kp-title-in.ld-title-carved .ld-title-name { animation: ld-carve 3.4s .3s ease-in-out both; }
 @keyframes ld-carve { from { background-position: 100% 0; opacity: .35; } to { background-position: 0 0; opacity: 1; } }
 
+/* ảnh thật phủ màn (khung và mặt nạ do ld-cine-photo-fit.js): nền là chính ảnh làm mờ, đáy tối dần cho phụ đề */
+.ld-cine .kp-cine-photo { isolation: isolate; }
+.kp-cine.ld-cine .kp-photo-back { filter: blur(34px) brightness(.5) saturate(1.1); }
+.ld-cine .kp-cine-photo::before { content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(6, 4, 2, .5), transparent 16%, transparent 56%, rgba(6, 4, 2, .62) 78%, #060402); }
 /* phim ảnh thật: tối đen, chỉ một vệt đèn quét qua rồi dừng trên con vật */
 .ld-lamp { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .kp-cine-photo[hidden] + .ld-lamp { display: none; }
@@ -64,7 +69,8 @@ html[data-ld-cine] .ld-era, html[data-ld-cine] .kp-toast, html[data-ld-cine] .ld
   color: #fff; font: 600 .8rem/1.2 system-ui, -apple-system, sans-serif; cursor: pointer; }
 .kp-ui2 .ld-swap[hidden] { display: none; }
 .ld-credit { position: absolute; z-index: 1; right: max(8px, env(safe-area-inset-right)); top: calc(max(10px, env(safe-area-inset-top)) + 54px); margin: 0; max-width: 72%;
-  font-size: .62rem; line-height: 1.3; text-align: right; color: #efe6d6; text-shadow: 0 0 3px #000, 0 1px 4px #000; pointer-events: none; }
+  font-size: .62rem; line-height: 1.3; text-align: right; color: #efe6d6; text-shadow: 0 0 3px #000, 0 1px 4px #000; pointer-events: none;
+  padding: 3px 8px; border-radius: 9px; background: rgba(6, 4, 2, .66); }
 .kp-ui2 .kp-cine.kp-titled .ld-credit { display: none; }
 @media (orientation: landscape) and (max-height: 500px) {
   .ld-badge, .kp-quiet .ld-badge { top: max(8px, env(safe-area-inset-top)); }

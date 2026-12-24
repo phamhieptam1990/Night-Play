@@ -1,13 +1,15 @@
 // Lớp DOM của phim Lòng Đất: vệt đèn quét trên ảnh thật, ảnh xương mở đầu, nhãn "Dựng lại" (nút đổi xương ↔ con vật), ghi công ảnh,
 // và nút "Xem phim" trên cảnh chung khi ở độ sâu đó chỉ có loài chụp ảnh.
 import { h, icon } from '../../../kham-pha/engine/js/kp-dom.js';
+import { fitPhotos } from './ld-cine-photo-fit.js';
 import { t, tr } from '../../../kham-pha/engine/js/kp-state.js';
 
 const dust = () => h('span', { class: 'ld-motes', 'aria-hidden': 'true' }, Array.from({ length: 16 }, (_, i) =>
   h('i', { style: `--x:${(i * 37 + 11) % 100}%;--y:${(i * 53 + 7) % 90}%;--d:${5 + (i % 5) * 1.7}s;--s:${1 + (i % 3)}px` })));
 
-export function createFilmDom(box, onToggle) {
+export function createFilmDom(box, onToggle, photos) {
   const photoBox = box.querySelector('.kp-cine-photo'), veil = box.querySelector('.kp-cine-veil');
+  fitPhotos(photoBox, photos);
   // đèn quét trên phim ảnh thật
   const lamp = h('div', { class: 'ld-lamp', 'aria-hidden': 'true' }, h('span', { class: 'ld-beam' }), dust());
   photoBox.after(lamp);
