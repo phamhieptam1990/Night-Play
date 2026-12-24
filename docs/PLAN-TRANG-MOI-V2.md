@@ -1,5 +1,5 @@
 # Plan: làm lại trang Mới (/moi/, /en/moi/, trang riêng từng mục)
-User 2026-12-24: chỉnh layout cùng phong cách trang chủ hoặc xịn hơn. Trạng thái: CHỜ DUYỆT.
+User 2026-12-24: chỉnh layout cùng phong cách trang chủ hoặc xịn hơn. Trạng thái: USER DUYỆT 24/12, đang làm M1+M2 (worktree game-moi, nhánh trang-moi; mốc docs/STATE-TRANG-MOI.md ở đó).
 
 ## Hiện trạng (nightplay.vn/moi/, 24/12)
 - Còn dùng lp/landing.css + lp/moi.css cũ: menu riêng 4 mục, tên "Play Hub", nút cam, chân trang cũ; trang chủ đã là Night Play, menu kính chung, footer chung.

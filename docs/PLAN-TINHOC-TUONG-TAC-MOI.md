@@ -73,7 +73,7 @@ Mỗi nhiệm vụ đã có `tab, text, hint, when, say, card, ask`, nên chuy�
 Giao diện: giữ màu, icon, linh vật; bớt viền phát sáng và nền hoạ tiết khi đang làm bài, để widget là thứ nổi nhất. Linh vật chỉ nói trong tấm phản hồi, không còn bong bóng nổi nên không che gì. Đủ sáng/tối, cỡ chữ 1–4, giảm chuyển động.
 
 ## 6. Thứ tự + checklist
-- [ ] T0. **Vá ngay lỗi chặn, không chờ kiểu mới** (cần user bảo làm): `sel.el` bài 5; nhớ việc đã làm ở tab trước; lời linh vật che; màu nút đang chọn; gợi ý không trừ sao
+- [x] (xong 24/12, commit trên máy, chưa deploy) T0. **Vá ngay lỗi chặn, không chờ kiểu mới** (cần user bảo làm): `sel.el` bài 5; nhớ việc đã làm ở tab trước; lời linh vật che; màu nút đang chọn; gợi ý không trừ sao
 - [ ] T1. Khung `th-steps` + tấm phản hồi + 3 bài mẫu: **b03** (xếp/nối), **b05** (công tắc, mạch), **b20** (vòng lặp, code). **User thử trên điện thoại, gật mới làm tiếp.**
 - [ ] T2. Thao tác chung: xếp nhóm từng thẻ, nối, chọn, lắp khối
 - [ ] T3. Code 3 nấc
