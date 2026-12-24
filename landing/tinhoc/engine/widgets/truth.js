@@ -52,7 +52,7 @@
       nib = 0;
     var sel = T.select({ label: "Chọn dạng xem", cls: "tt-sel", items: views.map(function (v) { return { value: v, text: LABEL[v] }; }), value: view, onChange: function (v) { view = v; guess = null; draw(); } });
     var body = h("div", { class: "tt-body" });
-    host.append(h("div", { class: "thw tt" }, views.length > 1 ? sel : null, body));
+    host.append(h("div", { class: "thw tt" }, views.length > 1 ? sel.el : null, body));
     function out() {
       return OPS[op](P, Q);
     }

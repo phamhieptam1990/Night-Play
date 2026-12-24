@@ -31,7 +31,9 @@
     var pool = h("div", { class: "sm-pool", role: "group", "aria-label": "Các thẻ cần xếp" }),
       binBox = h("div", { class: "sm-bins" }),
       stat = h("div", { class: "thw-read sm-stat", role: "status", "aria-live": "polite" }),
-      root = h("div", { class: "thw sm" + (skin ? " sk sk-" + skin : ""), "data-skin": skin || null }, p.prompt ? h("div", { class: "thw-read sm-prompt" }, T.kw(p.prompt)) : null, binBox, pool, stat);
+      redo = T.redoBtn(reset),
+      foot = h("div", { class: "thw-btns sm-foot", hidden: true }, redo),
+      root = h("div", { class: "thw sm" + (skin ? " sk sk-" + skin : ""), "data-skin": skin || null }, p.prompt ? h("div", { class: "thw-read sm-prompt" }, T.kw(p.prompt)) : null, binBox, pool, stat, foot);
     bins.forEach(function (b) {
       b.body = h("div", { class: "sm-in" });
       b.cnt = h("span", { class: "sm-cnt" }, h("i", { class: "thw-led", "aria-hidden": "true" }), h("span", { class: "sm-n" }));
@@ -58,7 +60,8 @@
       setFill(b);
       binBox.append(b.el);
     });
-    items.forEach(function (it) {
+    items.forEach(addItem);
+    function addItem(it) {
       it.el = h(
         "button",
         {
@@ -79,7 +82,7 @@
         face(it),
       );
       pool.append(it.el);
-    });
+    }
     host.append(root);
     layout();
     var ro = window.ResizeObserver ? new ResizeObserver(layout) : null;
@@ -115,6 +118,7 @@
         it.el = h("span", { class: "thw-key sm-it ok drop" + (skin ? "" : " tick"), "aria-checked": "true" }, skin ? h("span", { class: "sm-lb" }, T.kw(it.label)) : face(it));
         b.body.append(it.el);
         b.got++;
+        foot.hidden = false;
         setFill(b);
         b.el.classList.add("got");
         timers.push(setTimeout(function () { b.el.classList.remove("got"); if (it.el) it.el.classList.remove("drop"); }, 700));
@@ -139,6 +143,18 @@
         return;
       }
       items.forEach(function (x) { if (!x.done) x.el.setAttribute("aria-checked", "false"); });
+      draw();
+    }
+    function reset() {
+      timers.forEach(clearTimeout);
+      sel = null;
+      right = mistakes = 0;
+      bins.forEach(function (b) { b.got = 0; b.full = false; b.body.textContent = ""; b.el.classList.remove("got", "bad", "over"); setFill(b); });
+      pool.textContent = "";
+      items.forEach(function (it) { it.done = false; addItem(it); });
+      foot.hidden = true;
+      emit("reset", {});
+      emit("value", { v: 0, total: items.length });
       draw();
     }
     function setFill(b) { /* nhóm đầy dần: --fill 0..1, đếm n/N, LED sáng khi đủ */

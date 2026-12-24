@@ -131,4 +131,8 @@
       return (p || "th") + ++i;
     };
   })();
+  /* nút "Làm lại" dùng chung cho widget (cùng kiểu .th-ib với nút "Nối lại" của wire) */
+  TH.redoBtn = function (onClick) {
+    return TH.h("button", { class: "th-btn sec th-ib th-redo", type: "button", "aria-label": "Làm lại", title: "Làm lại", on: { click: onClick } }, TH.icon("reset", 18), TH.h("span", { class: "th-lbl", text: "Làm lại" }));
+  };
 })();

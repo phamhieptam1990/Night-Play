@@ -14,7 +14,8 @@
         mNext = music && music.nextSibling;
       var fsb = h("button", { class: "th-hintb th-fsb", type: "button", "aria-label": "Toàn màn hình vùng thao tác", title: "Toàn màn hình", on: { click: function () { focus(true); } } }, T.icon("focus", 22)),
         more = h("button", { class: "th-hintb th-infob", type: "button", "aria-label": "Nhạc và chú thích bộ phận", "aria-expanded": "false", title: "Thêm", on: { click: toggle } }, T.icon("dots", 22)),
-        tools = h("div", { class: "th-poptools" }),
+        fs2 = h("button", { class: "th-hintb th-fs2", type: "button", "aria-label": "Toàn màn hình vùng thao tác", title: "Toàn màn hình", on: { click: function () { close(); focus(true); } } }, T.icon("focus", 22)),
+        tools = h("div", { class: "th-poptools" }, fs2),
         pop = h("div", { class: "th-pop" }, tools),
         ftext = h("span", { class: "th-ftext" }),
         fbadge = h("span", { class: "th-fbadge", "aria-hidden": "true" }),
@@ -77,7 +78,7 @@
       }, true);
       new MutationObserver(function () {
         clearTimeout(t);
-        if (!say.textContent) return;
+        if (!say.textContent) return el.classList.remove("th-say-on");
         el.classList.add("th-say-on");
         t = setTimeout(function () { el.classList.remove("th-say-on"); }, 4200);
       }).observe(say, { childList: true, characterData: true, subtree: true });

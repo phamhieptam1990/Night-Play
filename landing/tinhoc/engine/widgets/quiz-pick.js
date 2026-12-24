@@ -19,6 +19,7 @@
       tries = 0,
       timers = [],
       chosen = [];
+    var redo = T.redoBtn(function () { qi = 0; score = 0; grid.classList.remove("done"); emit("reset", {}); emit("value", { v: 0, total: qs.length }); show(); });
     var root = h("div", { class: "thw qp" + (skin ? " qp-" + skin : ""), "data-skin": skin || null }),
       head = h("div", { class: "qp-head" }),
       qEl = h("div", { class: "qp-q", id: "qp-q" + Math.random().toString(36).slice(2, 7) }),
@@ -63,6 +64,7 @@
       if (hot) grid.append(h("img", { src: scenePath(q.scene), alt: q.sceneAlt || "", draggable: "false" }));
       note.hidden = true;
       btns.textContent = "";
+      if (qi > 0) btns.append(redo);
       opts.forEach(function (o, i) {
         var bx = o.box,
           b = h(
@@ -132,6 +134,7 @@
       note.textContent = "";
       note.append.apply(note, T.kw(q.explain || "Đúng rồi!"));
       btns.textContent = "";
+      btns.append(redo);
       emit("answer", { q: qi, ok: true });
       emit("value", { v: score, total: qs.length });
       if (qi < qs.length - 1)

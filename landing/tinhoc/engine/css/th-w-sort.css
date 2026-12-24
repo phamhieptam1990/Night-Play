@@ -32,5 +32,7 @@
 .qp-opt.bad { opacity: 0.7; }
 .qp-opt.bad .qp-lab { text-decoration: line-through; }
 .qp-btns { justify-content: flex-end; }
+.sm-foot { justify-content: center; }
+.sm-foot[hidden] { display: none; }
 .qp[data-big="1"] .qp-grid { grid-template-columns: 1fr; }
 .qp[data-big="1"] .qp-opt { flex-direction: row; justify-content: flex-start; padding: 10px 14px; font-size: 17px; }
