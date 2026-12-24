@@ -16,6 +16,8 @@ Cập nhật: 25/12 06:16. Opus sửa tệp này mỗi khi một việc đổi t
 | Việc | Thư mục (dưới /Users/lap60775/a4b) | Mốc | Agent |
 |---|---|---|---|
 | A4 + B2 xong, đang sửa 7 điểm (diều hâu, kền kền, bướm đốm xanh, giun, khỉ đột...) rồi commit 4 khu | game | docs/STATE-TIM-3D.md | a1dd5ef17e030ca5a |
+| Tin học b19 (rồi b17, b21; dừng duyệt từng bài) | game-tinhoc | docs/STATE-TINHOC-DOT1-D.md | a3585c7f538df5a51 |
+| Tin học b04 (rồi b06, b01; dừng duyệt từng bài) | game-tinhoc | docs/STATE-TINHOC-DOT1-A.md | abcc48b4bd898d2d1 |
 
 ## Đang chờ Opus
 - (trống)
