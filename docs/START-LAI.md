@@ -16,7 +16,7 @@ Cập nhật: 25/12 04:36. Opus sửa tệp này mỗi khi một việc đổi t
 | Việc | Thư mục (dưới /Users/lap60775/a4b) | Mốc | Agent |
 |---|---|---|---|
 | S5 Titanic nhãn che nút | game-titanic | docs/STATE-PHU-DE-TRAN-MAN.md | a6a7da4fe3762f7be |
-| A4 Xem thêm Đại Dương + B2 tìm 3D nhóm loài nổi tiếng | game | docs/STATE-TIM-3D.md | (giao 04:36) |
+| A4 Xem thêm Đại Dương + B2 tìm 3D nhóm loài nổi tiếng | game | docs/STATE-TIM-3D.md | a1dd5ef17e030ca5a |
 | Sổ mới b03 + sửa nhỏ b20 | game-tinhoc | docs/STATE-TINHOC-SOTAY.md | a426f74179b5c7f4a |
 
 ## Đang chờ Opus
