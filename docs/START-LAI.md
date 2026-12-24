@@ -1,6 +1,6 @@
 # START LẠI (đọc MỖI tệp này, rồi chỉ đọc khối "LÀM TIẾP TỪ ĐÂY" của việc đang dở)
 
-Cập nhật: 25/12 03:22. Opus sửa tệp này mỗi khi một việc đổi trạng thái; giữ dưới 60 dòng, xoá dòng cũ.
+Cập nhật: 25/12 04:25. Opus sửa tệp này mỗi khi một việc đổi trạng thái; giữ dưới 60 dòng, xoá dòng cũ.
 
 ## Luật ngắn
 - User: "làm cho done hết việc tồn đọng, sáng mai thấy kết quả"; tự quyết thiết kế. Trả lời tiếng Việt.
@@ -15,7 +15,7 @@ Cập nhật: 25/12 03:22. Opus sửa tệp này mỗi khi một việc đổi t
 ## Đang chạy
 | Việc | Thư mục (dưới /Users/lap60775/a4b) | Mốc | Agent |
 |---|---|---|---|
-| Vũ Trụ: hoàn thiện bản gộp (Hệ Mặt Trời 70584260 + siêu trăng, gộp a3f50657) | game-hemattroi | docs/STATE-VUTRU-HE-MAT-TROI.md | aad25d7cb62a406ee |
+| S5 Titanic nhãn che nút | game-titanic | docs/STATE-PHU-DE-TRAN-MAN.md | a6a7da4fe3762f7be |
 | D2 Lòng Đất: đủ 40 loài đã commit mốc; vòng 2 nâng hình (ảnh tràn màn, cảnh hang riêng, ba sừng) | game | docs/state-3-khu/LD.md | a1296ca1621d96dbb |
 | Sổ mới b03 + sửa nhỏ b20 | game-tinhoc | docs/STATE-TINHOC-SOTAY.md | a426f74179b5c7f4a |
 
@@ -24,13 +24,12 @@ Cập nhật: 25/12 03:22. Opus sửa tệp này mỗi khi một việc đổi t
 
 ## Kế tiếp, theo thứ tự
 1. B2: tìm 3D nhóm kế; kèm kiểm sóc bay lớn ở Rừng Xanh có quay ngược đầu không (forward "-z", Bầu Trời đo là "+z").
-3. S5 Titanic, nhãn che nút ở rov 568x320: game-titanic/docs/STATE-PHU-DE-TRAN-MAN.md.
 4. A4 Xem thêm Đại Dương; B3 tìm 3D: docs/PLAN-LOAI-CHUA-CO-3D.md.
 5. Tin học đợt 0 (docs/STATE-TINHOC-PY.md), rồi đợt 1: docs/PLAN-TINHOC-V3-34-BAI.md (ở game-tinhoc).
 
 ## Chờ user
-- Deploy Hệ Mặt Trời điện ảnh + sự kiện: nhánh vu-tru-dien-anh đã gộp cả hai; dùng nhánh này khi việc hoàn thiện xong.
-- Deploy riêng siêu trăng (nếu user cần gấp trước 08:00): ĐÃ duyệt, 231 phép kiểm đạt, commit trên nhánh vu-tru-su-kien (worktree game-sukien, tách từ main e95e3657, main chưa đổi). Thẻ tự tắt 08:00 sáng 25/12. User nói "deploy vũ trụ" thì gộp vào main, bump sw v1076, push, deploy.
+- Deploy Vũ Trụ (Hệ Mặt Trời điện ảnh + sự kiện): ĐÃ duyệt, nhánh vu-tru-dien-anh, main là tổ tiên nên gộp thẳng. Bump sw v1076. User nói "deploy vũ trụ". Việc nhỏ còn lại: không WebGL thì trang kẹt ở tải 8% (nghi có từ bản gốc).
+- (nhánh cũ, đã nằm trong nhánh trên) siêu trăng (nếu user cần gấp trước 08:00): ĐÃ duyệt, 231 phép kiểm đạt, commit trên nhánh vu-tru-su-kien (worktree game-sukien, tách từ main e95e3657, main chưa đổi). Thẻ tự tắt 08:00 sáng 25/12. User nói "deploy vũ trụ" thì gộp vào main, bump sw v1076, push, deploy.
 - Nghe giọng chữ cái: luu-phien-24-12/giong-chu-cai/nghe-thu.html. User dán lựa chọn (vd "o=2; pờ=3") thì:
   cd luu-phien-24-12/cong-cu/asr && ./venv/bin/python ap_dung.py "<lựa chọn>" && ./venv/bin/python trang.py && ./venv/bin/python ../../giong-chu-cai/tao-tai-len.py
   rồi (khi user cho phép) deploy learn/voice*.js + chạy tai-len.sh. Mã đã commit ở daiduong; đưa sang main bằng cherry-pick riêng commit đó.
