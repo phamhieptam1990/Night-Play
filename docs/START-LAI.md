@@ -16,7 +16,6 @@ Cập nhật: 25/12 02:05 (4 agent đã nối lại sau reset 02:00). Opus sửa
 | Việc | Thư mục (dưới /Users/lap60775/a4b) | Mốc | Agent |
 |---|---|---|---|
 | Hệ Mặt Trời điện ảnh | game-hemattroi | docs/STATE-VUTRU-HE-MAT-TROI.md | a05b2f7e245a69fb0 |
-| B1: đã duyệt, còn sửa đuôi 3 loài voọc rồi commit phần rung-xanh | game | docs/STATE-TIM-3D.md | a20724e0edcfe3964 |
 | D2 phim Lòng Đất + Xem thêm | game | docs/state-3-khu/LD.md | a1296ca1621d96dbb |
 | T2 phim Bầu Trời + Xem thêm | game | docs/state-3-khu/BT.md | acf85390ea024abca |
 
@@ -39,4 +38,4 @@ Cập nhật: 25/12 02:05 (4 agent đã nối lại sau reset 02:00). Opus sửa
 - Duyệt Rubik Học v2. Nghe âm thanh Tin học bằng tai.
 
 ## Xong đêm nay (đã commit trên máy)
-Phim Rừng Xanh + Xem thêm f4ec9fb8 · Tin học b03 7238b87a · sổ b05 7c18cf63 · sổ b20 + b09 (tinhoc-va, sau 7238b87a) · phụ đề Titanic 5f5bb19b
+Phim Rừng Xanh + Xem thêm f4ec9fb8 · B1: 4 loài khỉ/voọc có 3D, sửa toco/vẹt/đom đóm (id agent a20724e0edcfe3964, nối lại được cho B2/B3) · Tin học b03 7238b87a · sổ b05 7c18cf63 · sổ b20 + b09 (tinhoc-va, sau 7238b87a) · phụ đề Titanic 5f5bb19b

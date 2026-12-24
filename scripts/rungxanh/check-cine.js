@@ -1,4 +1,4 @@
-// Đi hết 45 loài trong phim Rừng Xanh: node scripts/rungxanh/check-cine.js [--part=i/N] [--size=375x553] [--mem]
+// Đi hết 45 loài trong phim Rừng Xanh: node scripts/rungxanh/check-cine.js [--part=i/N | --ids=a,b] [--size=375x553] [--mem]
 // Mỗi loài: mở, đúng chủ thể (id mô hình / tệp ảnh), con vật nằm trọn khung ở các mốc cú xoay và vòng lúc kể, phụ đề hiện, ngân sách vẽ.
 // Cuối: danh sách loài/thẻ mở đúng phim, "Về rừng" trả đúng độ cao + giờ, không lỗi JS/404, bộ nhớ GPU không tăng dần (--mem: mở lại vòng hai).
 // Cần server: cd landing && python3 -m http.server 8123 ; NODE_PATH=<thư mục có puppeteer-core>
@@ -7,7 +7,8 @@ const root = path.join(__dirname, '../../landing/rung-xanh');
 const rd = (f) => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
 const args = process.argv.slice(2), opt = (k, d) => args.find((a) => a.startsWith(`--${k}=`))?.split('=')[1] ?? d;
 const [pi, pn] = opt('part', '1/1').split('/').map(Number), [W, H] = opt('size', '375x553').split('x').map(Number), mobile = W < 700 || H < 500;
-const all = rd('data/species.json').species, photos = rd('data/photos.json'), ids = all.filter((_, i) => i % pn === pi - 1);
+const all = rd('data/species.json').species, photos = rd('data/photos.json'), only = opt('ids', ''),
+  ids = only ? all.filter((s) => only.split(',').includes(s.id)) : all.filter((_, i) => i % pn === pi - 1);
 const sleep = (t) => new Promise((r) => setTimeout(r, t));
 let fail = 0;
 const bad = (id, msg, x) => { fail++; console.log('FAIL', id, msg, x === undefined ? '' : JSON.stringify(x)); };

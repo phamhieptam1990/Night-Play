@@ -56,7 +56,10 @@ function speciesPage(s, l) {
   const title = l === "vi" ? `${name} (${s.sci}): kích thước, độ cao, nơi sống` : `${name} (${s.sci}): size, height and habitat`;
   const fx = s.facts[l] || s.facts.vi;
   let model = null;
-  if (M) { model = `${isIllus(M) ? t.illus + ". " : ""}${l === "vi" ? "Mô hình 3D" : "3D model"} "${M.title}" ${t.by} ${M.author}, ${t.lic} ${M.license}: ${M.sourceUrl}`; if (l === "vi" && isIllus(M)) model += `. ${M.note}`; }
+  if (M && M.built) model = `${l === "vi" ? M.note : M.noteEn} ${l === "vi" ? "Mô hình gốc" : "Base model"} "${M.title}" ${t.by} ${M.author}, ${t.lic} ${M.license}: ${M.sourceUrl}`;
+  else if (M) {
+    model = `${isIllus(M) ? t.illus + ". " : ""}${l === "vi" ? "Mô hình 3D" : "3D model"} "${M.title}" ${t.by} ${M.author}, ${t.lic} ${M.license}: ${M.sourceUrl}`;
+    if (l === "vi" && isIllus(M)) model += `. ${M.note}`; }
   return { slug: s.id, key: s.active === "dem" ? "dem" : s.zone, name, kind: `${s.sci} · ${T(z.name, l)}`, title, desc: clip(`${para1} ${fx[0] || ""}`, 158), lead: fx[0] || "", paras: [para1], stats, facts: fx, extraSect: "",
     sources: uniq(s.sources || []), model, sci: s.sci, dive: s.id, imgAlt: name, species: s };
 }

@@ -401,6 +401,38 @@
   "attribution": "\"Bird flying pose 3d model free\" by iRahulRajput (https://sketchfab.com/3d-models/bird-flying-pose-3d-model-free-8db9c6d9a1d646188ccb006b284f0fa6) is licensed under CC BY 4.0"
  },
  {
+  "speciesId": "khi-duoi-dai",
+  "file": "khi-duoi-dai.glb",
+  "tris": 19500,
+  "sizeKB": 880,
+  "animations": [],
+  "size": [
+   1.348,
+   1.771,
+   2.243
+  ],
+  "scale": 0.32096,
+  "forward": "+z",
+  "scaleMeters": 0.72,
+  "spanMeters": 0.72,
+  "sink": 0.099,
+  "built": true,
+  "note": "Dựng từ mô hình một loài khỉ cùng chi Macaca, họ gần.",
+  "noteEn": "Built from a model of a close relative: another Macaca monkey.",
+  "reference": {
+   "title": "Ubud Monkey Family.jpg",
+   "author": "Deerpeter",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ubud_Monkey_Family.jpg"
+  },
+  "author": "iRahulRajput",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/monkey-3d-model-free-0524eadc8a8a4e728eec2e791ac922c5",
+  "title": "Monkey 3D Model Free",
+  "modified": true,
+  "attribution": "\"Monkey 3D Model Free\" by iRahulRajput (https://sketchfab.com/3d-models/monkey-3d-model-free-0524eadc8a8a4e728eec2e791ac922c5) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
   "speciesId": "kien-vang",
   "file": "kien-vang.glb",
   "tris": 9768,
@@ -586,8 +618,8 @@
  {
   "speciesId": "tu-can-toco",
   "file": "tu-can-toco.glb",
-  "tris": 1871,
-  "sizeKB": 115,
+  "tris": 1006,
+  "sizeKB": 99,
   "animations": [
    "TOUCANIDLE",
    "TOUCANDROP",
@@ -608,13 +640,14 @@
   "license": "CC BY 4.0",
   "sourceUrl": "https://sketchfab.com/3d-models/toucan-77a6b9af1ae5436899ef258aebd677c2",
   "title": "Toucan",
-  "attribution": "\"Toucan\" by SidewalkNZ (https://sketchfab.com/3d-models/toucan-77a6b9af1ae5436899ef258aebd677c2) is licensed under CC BY 4.0"
+  "attribution": "\"Toucan\" by SidewalkNZ (https://sketchfab.com/3d-models/toucan-77a6b9af1ae5436899ef258aebd677c2) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)",
+  "modified": true
  },
  {
   "speciesId": "vet-do-ara",
   "file": "vet-do-ara.glb",
   "tris": 1136,
-  "sizeKB": 97,
+  "sizeKB": 149,
   "animations": [
    "Armature|Fly01",
    "Armature|Iddle",
@@ -632,7 +665,104 @@
   "license": "CC BY 4.0",
   "sourceUrl": "https://sketchfab.com/3d-models/scarlet-macaw-0bb61160866b4811bd79b6d11e3d8907",
   "title": "Scarlet Macaw",
-  "attribution": "\"Scarlet Macaw\" by Mateus Schwaab (https://sketchfab.com/3d-models/scarlet-macaw-0bb61160866b4811bd79b6d11e3d8907) is licensed under CC BY 4.0"
+  "attribution": "\"Scarlet Macaw\" by Mateus Schwaab (https://sketchfab.com/3d-models/scarlet-macaw-0bb61160866b4811bd79b6d11e3d8907) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)",
+  "modified": true
+ },
+ {
+  "speciesId": "voc-cha-va-chan-nau",
+  "file": "voc-cha-va-chan-nau.glb",
+  "tris": 19427,
+  "sizeKB": 794,
+  "animations": [],
+  "size": [
+   1.033,
+   1.558,
+   1.148
+  ],
+  "scale": 0.93056,
+  "forward": "+z",
+  "scaleMeters": 1.45,
+  "spanMeters": 1.45,
+  "sink": 0.501,
+  "built": true,
+  "note": "Dựng từ mô hình voọc xám (langur), họ gần.",
+  "noteEn": "Built from a model of a close relative: a grey langur.",
+  "reference": {
+   "title": "Red-shanked douc langur (Pygathrix nemaeus) female and juvenile Son Tra.jpg",
+   "author": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red-shanked_douc_langur_(Pygathrix_nemaeus)_female_and_juvenile_Son_Tra.jpg"
+  },
+  "author": "iRahulRajput",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/shaped-tail-monkey-3d-model-free-6de359b350fb450abd9af8be4ec7b4cf",
+  "title": "Shaped Tail Monkey 3D Model Free",
+  "modified": true,
+  "attribution": "\"Shaped Tail Monkey 3D Model Free\" by iRahulRajput (https://sketchfab.com/3d-models/shaped-tail-monkey-3d-model-free-6de359b350fb450abd9af8be4ec7b4cf) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
+  "speciesId": "voc-cha-va-chan-xam",
+  "file": "voc-cha-va-chan-xam.glb",
+  "tris": 19427,
+  "sizeKB": 807,
+  "animations": [],
+  "size": [
+   1.033,
+   1.558,
+   1.148
+  ],
+  "scale": 0.89847,
+  "forward": "+z",
+  "scaleMeters": 1.4,
+  "spanMeters": 1.4,
+  "sink": 0.484,
+  "built": true,
+  "note": "Dựng từ mô hình voọc xám (langur), họ gần.",
+  "noteEn": "Built from a model of a close relative: a grey langur.",
+  "reference": {
+   "title": "Cuc.Phuong.Primate.Rehab.center.jpg",
+   "author": "http://wikitravel.org/en/Special:Contributions/David_Straub",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cuc.Phuong.Primate.Rehab.center.jpg"
+  },
+  "author": "iRahulRajput",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/shaped-tail-monkey-3d-model-free-6de359b350fb450abd9af8be4ec7b4cf",
+  "title": "Shaped Tail Monkey 3D Model Free",
+  "modified": true,
+  "attribution": "\"Shaped Tail Monkey 3D Model Free\" by iRahulRajput (https://sketchfab.com/3d-models/shaped-tail-monkey-3d-model-free-6de359b350fb450abd9af8be4ec7b4cf) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
+  "speciesId": "voc-mong-trang",
+  "file": "voc-mong-trang.glb",
+  "tris": 19420,
+  "sizeKB": 742,
+  "animations": [],
+  "size": [
+   1.032,
+   1.558,
+   1.147
+  ],
+  "scale": 0.93067,
+  "forward": "+z",
+  "scaleMeters": 1.45,
+  "spanMeters": 1.45,
+  "sink": 0.502,
+  "built": true,
+  "note": "Dựng từ mô hình voọc xám (langur), họ gần.",
+  "noteEn": "Built from a model of a close relative: a grey langur.",
+  "reference": {
+   "title": "Delacour's langur (Trachypithecus delacouri) Van Long.jpg",
+   "author": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Delacour%27s_langur_(Trachypithecus_delacouri)_Van_Long.jpg"
+  },
+  "author": "iRahulRajput",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/shaped-tail-monkey-3d-model-free-6de359b350fb450abd9af8be4ec7b4cf",
+  "title": "Shaped Tail Monkey 3D Model Free",
+  "modified": true,
+  "attribution": "\"Shaped Tail Monkey 3D Model Free\" by iRahulRajput (https://sketchfab.com/3d-models/shaped-tail-monkey-3d-model-free-6de359b350fb450abd9af8be4ec7b4cf) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
  },
  {
   "speciesId": "voi-chau-a",

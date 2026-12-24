@@ -54,6 +54,8 @@
     "actdem": "At night",
     "actca-hai": "Day and night",
     "layer": "Layer",
+    "modified": "modified",
+    "refPhoto": "Colour reference photo",
     "modelNote": "Illustrative model: {text}",
     "credits": "Credits",
     "model3d": "3D model",

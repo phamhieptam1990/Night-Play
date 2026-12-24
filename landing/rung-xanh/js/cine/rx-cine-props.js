@@ -1,7 +1,7 @@
 // Đồ dựng bằng mã cho phim: đàn đom đóm (chủ thể) và phiến lá đỡ con vật tí hon (cảnh macro).
 const rnd = (i, k) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
 
-// một con đom đóm = MỘT lưới (thân, đốt bụng sáng, hai cánh; màu theo đỉnh) để cả đàn chỉ tốn vài lệnh vẽ
+// thân đom đóm nhỏ và mờ = MỘT lưới (thân, hai cánh; màu theo đỉnh); phần sáng là hai đốm ở đuôi bụng để cả đàn chỉ tốn vài lệnh vẽ
 function flyGeometry(THREE) {
   const pos = [], col = [];
   const add = (geo, color, m) => {
@@ -11,23 +11,29 @@ function flyGeometry(THREE) {
   };
   const at = (x, y, z, sx = 1, sy = 1, sz = 1, rx = 0) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z),
     new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, 0, 0)), new THREE.Vector3(sx, sy, sz));
-  add(new THREE.SphereGeometry(0.012, 8, 6), 0x3a2a18, at(0, 0, 0, 1.7));
-  add(new THREE.SphereGeometry(0.009, 8, 6), 0xe8ff7a, at(-0.022, 0, 0));
-  for (const k of [-1, 1]) add(new THREE.CircleGeometry(0.014, 7), 0x8a9a80, at(0, 0.012, 0.014 * k, 1.8, 0.8, 1, -1.2 * k));
+  add(new THREE.SphereGeometry(0.006, 8, 6), 0x4a3a20, at(0.008, 0.002, 0, 1.8));
+  for (const k of [-1, 1]) add(new THREE.CircleGeometry(0.007, 7), 0x55604a, at(0.008, 0.008, 0.007 * k, 1.9, 0.7, 1, -1.2 * k));
   const out = new THREE.BufferGeometry();
   out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); out.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
   out.computeVertexNormals();
   return out;
 }
-// đàn đom đóm trong khối 1 đơn vị, quầng sáng nhấp nháy, lượn chậm
-export function fireflies(THREE, glowTex, n = 11) {
-  const holder = new THREE.Group(), geo = flyGeometry(THREE), mat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide });
+// đốm sáng: lõi nhỏ gần trắng, quầng hổ phách mờ dần (một sprite, một lệnh vẽ)
+function lampTexture(THREE) {
+  const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+  for (const [at, col] of [[0, '255,250,215,1'], [0.13, '255,236,140,.95'], [0.24, '255,196,70,.42'], [0.55, '255,160,40,.12'], [1, '255,140,20,0']]) g.addColorStop(at, `rgba(${col})`);
+  x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+// đàn đom đóm trong khối 1 đơn vị, đốm sáng ấm nhấp nháy, lượn chậm. Đốm sáng vẽ đè lên thân (không có chấm đen giữa quầng)
+export function fireflies(THREE, n = 11) {
+  const lamp = lampTexture(THREE), holder = new THREE.Group(), geo = flyGeometry(THREE), mat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide });
   Object.assign(mat.userData, { noCut: true, noAir: true });
   const flies = [];
   for (let i = 0; i < n; i++) {
     const g = new THREE.Group();
-    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xd9ff5a, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
-    halo.scale.setScalar(0.14); halo.position.x = -0.022; g.add(new THREE.Mesh(geo, mat), halo); holder.add(g);
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: lamp, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }));
+    halo.position.x = -0.008; g.add(new THREE.Mesh(geo, mat), halo); holder.add(g);
     const home = i ? [(rnd(i, 1) - 0.5) * 0.95, (rnd(i, 2) - 0.5) * 0.6, (rnd(i, 3) - 0.5) * 0.7] : [0, 0, 0];
     flies.push({ g, halo, home, ph: rnd(i, 4) * 6.28, sp: 0.4 + rnd(i, 5) * 0.6 });
   }
@@ -38,12 +44,13 @@ export function fireflies(THREE, glowTex, n = 11) {
       const [x, y, z] = f.home;
       f.g.position.set(x + Math.sin(t * f.sp + f.ph) * 0.06, y + Math.sin(t * f.sp * 1.7 + f.ph * 2) * 0.05, z + Math.cos(t * f.sp + f.ph) * 0.06);
       f.g.rotation.y = Math.sin(t * f.sp * 0.5 + f.ph) * 1.2;
-      f.halo.material.opacity = 0.15 + 0.85 * Math.pow(Math.max(0, Math.sin(t * 6 * f.sp + f.ph)), 2);
+      const lit = Math.pow(Math.max(0, Math.sin(t * 6 * f.sp + f.ph)), 2);
+      f.halo.material.opacity = 0.1 + 0.9 * lit; f.halo.scale.setScalar(0.075 + 0.045 * lit);
     }
   };
   update(0);
-  return { holder, tris: n * 180, animated: true, update, setGlow() {}, dispose() {
-    holder.removeFromParent(); for (const f of flies) f.halo.material.dispose(); geo.dispose(); mat.dispose();
+  return { holder, tris: n * 110, animated: true, update, setGlow() {}, dispose() {
+    holder.removeFromParent(); for (const f of flies) f.halo.material.dispose(); geo.dispose(); mat.dispose(); lamp.dispose();
   } };
 }
 

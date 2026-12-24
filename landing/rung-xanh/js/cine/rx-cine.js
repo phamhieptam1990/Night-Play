@@ -4,7 +4,7 @@ import { createFilmNarr } from '../../../kham-pha/engine/cine/kp-cine-narr.js';
 import { S, t, tr } from '../../../kham-pha/engine/js/kp-state.js';
 import { route } from '../rx-audio.js';
 import { audioPrep, audioList } from '../rx-audio-url.js';
-import { aliasOf, lengthM, range } from '../rx-alias.js';
+import { aliasOf, lengthM, spanM, range } from '../rx-alias.js';
 import { layerOf } from '../rx-layers.js';
 import { loadPhotos } from '../rx-photos.js';
 import { planOf } from './rx-cine-config.js';
@@ -30,7 +30,7 @@ export async function createCine({ root, scene, species, card, extras, more }) {
   const meta = (sp) => scene.store.meta[aliasOf(sp).model];
   const plan = (sp) => {
     const p = planOf(sp, world ? world.baseNight(!!cine?.active) : scene.night, meta(sp));
-    if (p.host) host = leafHost(lengthM(sp, meta(sp)));
+    if (p.host) host = leafHost(spanM(sp, meta(sp)));
     return p;
   };
   let cine = null;
@@ -44,8 +44,8 @@ export async function createCine({ root, scene, species, card, extras, more }) {
     models: {
       base: 'models/',
       idOf: (sp) => aliasOf(sp).model,
-      lengthOf: (sp, store, m) => lengthM(sp, m),
-      custom: (sp) => (sp.id === 'dom-dom' ? { length: 1.3, make: (THREE) => fireflies(THREE, glowTex(THREE)) } : null),
+      lengthOf: (sp, store, m) => spanM(sp, m),
+      custom: (sp) => (sp.id === 'dom-dom' ? { length: 1.3, make: (THREE) => fireflies(THREE) } : null),
       dress(THREE, model) { model.holder.traverse((o) => { if (o.isMesh) for (const m of [].concat(o.material)) m.userData.noCut = true; }); },
       react: (THREE, info) => world.subject(info)
     },

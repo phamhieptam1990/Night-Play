@@ -35,7 +35,8 @@
    "vnRedList": null,
    "move": "climb",
    "bioluminescent": false,
-   "has3d": false,
+   "has3d": true,
+   "model": "voc-mong-trang.glb",
    "sound": null,
    "facts": {
     "vi": [
@@ -92,7 +93,8 @@
    "vnRedList": null,
    "move": "climb",
    "bioluminescent": false,
-   "has3d": false,
+   "has3d": true,
+   "model": "voc-cha-va-chan-nau.glb",
    "sound": null,
    "facts": {
     "vi": [
@@ -149,7 +151,8 @@
    "vnRedList": null,
    "move": "climb",
    "bioluminescent": false,
-   "has3d": false,
+   "has3d": true,
+   "model": "voc-cha-va-chan-xam.glb",
    "sound": null,
    "facts": {
     "vi": [
@@ -854,7 +857,8 @@
    "vnRedList": null,
    "move": "climb",
    "bioluminescent": false,
-   "has3d": false,
+   "has3d": true,
+   "model": "khi-duoi-dai.glb",
    "sound": null,
    "facts": {
     "vi": [

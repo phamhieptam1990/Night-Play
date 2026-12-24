@@ -3,7 +3,7 @@
 // Dàn cảnh: MỘT chủ thể chính đứng gần máy (hero), còn lại lùi sâu hoặc ở cành khác. Đứng trên đất/cành thật có bóng tiếp xúc; loài bay ở làn riêng.
 // Ban đêm loài đêm có mắt phản sáng, đom đóm có quầng sáng nhấp nháy.
 import { makeAgent, stepAgent, placeAgent } from '../../kham-pha/engine/fauna/kp-behavior.js';
-import { aliasOf, lengthM, displayLen, range, stance, motionOf, isNight, presentAt } from './rx-alias.js';
+import { aliasOf, lengthM, spanM, displayLen, range, stance, motionOf, isNight, presentAt } from './rx-alias.js';
 import { fallbackMesh } from './rx-fallback.js';
 import { PERCHES } from './env/perch.js';
 import { createShadows } from './rx-shadow.js';
@@ -49,7 +49,7 @@ export function createCrowd({ THREE, scene, camera, quality, store, species, glo
   function add(sp, view, perchUse, night) {
     const hero = !creatures.length, al = aliasOf(sp), model = al.model ? store.get(al.model) : null;
     if (!model && sp.id !== 'dom-dom') return false;   // chưa nạp xong: nạp xong thì cảnh dựng lại
-    const L = displayLen(lengthM(sp, store.meta[al.model])), fb = model ? null : fallbackMesh(sp.id, Math.random() * 6), tris = model ? model.tris : fb.geometry.attributes.position.count / 3;
+    const L = displayLen(spanM(sp, store.meta[al.model])), fb = model ? null : fallbackMesh(sp.id, Math.random() * 6), tris = model ? model.tris : fb.geometry.attributes.position.count / 3;
     const sp0 = used + tris > budget() ? null : spot(sp, view, perchUse, hero, creatures.length, L);
     if (!sp0) { fb?.material.dispose(); return false; }
     const obj = model ? model.holder : fb, sc = model ? L : L / 2, kind = motionOf(sp), rest = roost || (hero && rests(sp)), fly = !rest && (sp0.fly || kind === 'fly');
@@ -62,7 +62,8 @@ export function createCrowd({ THREE, scene, camera, quality, store, species, glo
     if (!fly) {
       agent.pos.y = sp0.ground; agent.wait = hero ? 3 + Math.random() * 4 : 0; if (hero && !HANG.has(sp.id)) agent.dir.set(1, 0, 0.45).normalize();
     } else agent.pos.y = Math.min(sp0.bounds.max[1], Math.max(sp0.bounds.min[1], agent.pos.y));
-    const half = model ? (model.size.y * L) / 2 : fb.userData.lift * sc, lift = fly ? 0 : HANG.has(sp.id) ? -half * 0.92 : half;
+    const m = store.meta[al.model], sink = model && m?.sink ? (m.sink * L) / spanM(sp, m) : 0;   // đuôi rủ dưới chân không tính là chỗ đứng
+    const half = model ? (model.size.y * L) / 2 : fb.userData.lift * sc, lift = fly ? 0 : HANG.has(sp.id) ? -half * 0.92 : half - sink;
     const c = { obj, agent, species: sp, model, L, lift, fly, hero, still: roost || HANG.has(sp.id), hang: HANG.has(sp.id), firefly: sp.id === 'dom-dom' };
     if (c.firefly) { c.halo = glow(0xd9ff5a, 2.2, 0.85); obj.add(c.halo); }
     if (night && isNight(sp) && !c.firefly) {

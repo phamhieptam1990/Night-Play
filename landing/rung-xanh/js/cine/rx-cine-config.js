@@ -12,6 +12,9 @@ const TUNE = {
   // mô hình dáng ĐẬU: cho đậu trên cành, không treo giữa trời
   'dai-bang-harpy': { hab: 'perch' }, 'cu-lon': { hab: 'perch' }, yeng: { hab: 'perch', tint: [2.6, 2.6, 2.9], rough: 0.75 },
   'gau-nau': { tint: [2.1, 1.5, 0.95] },   // ảnh da quá tối, gấu nâu nhìn thành gấu đen
+  'tu-can-toco': { hab: 'fly' }, 'vet-do-ara': { hab: 'fly' },   // không có dáng đậu cụp cánh đặt đúng cành: cho bay
+  // voọc đứng dọc cành (hơi chếch về máy) để đuôi vắt sang một bên rồi rủ xuống, không xuyên cành
+  'voc-mong-trang': { spot: { yaw: 0.75 } }, 'voc-cha-va-chan-nau': { spot: { yaw: 0.75 } }, 'voc-cha-va-chan-xam': { spot: { yaw: 0.75 } },
   'soc-bay-lon': { rot: [0, Math.PI, 0] }   // mô hình quay đầu ngược (mắt, cú máy cận đầu nhầm về đuôi)
 };
 
@@ -43,6 +46,7 @@ export function planOf(sp, night, meta) {
   else if (hab === 'swarm') spot = { x: 0.8, y: 1.3, z: 0, yaw: -0.3 };
   else spot = { x: 0.8, y: Math.min(50, Math.max(2.8, mid)), z: 2.2, yaw: -0.45 };   // trước dây leo (z < -0,9)
   if (tune.spot) spot = { ...spot, ...tune.spot };
+  if (meta?.sink && hab !== 'fly') spot.y -= meta.sink;   // đuôi rủ dưới bàn chân: hạ để chân đặt đúng mặt cành
   return {
     hab, tiny, model, len: tune.len || 1, minDist: tiny ? Math.max(0.025, L * 3) : undefined, depth: spot.y, spot, night: sp.active === 'dem' ? true : sp.active === 'ngay' ? false : !!night,
     floor: hab !== 'fly' && hab !== 'swarm' && hab !== 'hang', wave: 'none', host: tiny ? 'leaf' : null, seq: tune.seq || (tiny ? SEQ.tiny : SEQ[hab]),

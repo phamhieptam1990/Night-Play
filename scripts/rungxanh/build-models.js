@@ -54,7 +54,8 @@ async function optimize(inFile, outFile, len, MAX_TRIS, maxTex = MAX_TEX, tint =
   return { tris: Math.round(tris()), sizeKB: Math.round(fs.statSync(outFile).size / 1024), animations: anims, size: sz.map((v) => +v.toFixed(3)), scale: +(len / Math.max(...sz)).toFixed(5), forward: sz[0] >= sz[2] ? '+x' : '+z' };
 }
 
-(async () => {
+module.exports = { download, optimize };   // dùng lại cho build-derived.js
+if (require.main === module) (async () => {
   if (!TOKEN) { console.error('Thiếu token: tạo ' + tokenFile); process.exit(2); }
   const only = process.argv.slice(2), list = PICKS.filter((p) => !only.length || only.includes(p.id)), res = [];
   fs.mkdirSync(OUT, { recursive: true });
