@@ -16,7 +16,7 @@ Cập nhật: 25/12 05:08. Opus sửa tệp này mỗi khi một việc đổi t
 | Việc | Thư mục (dưới /Users/lap60775/a4b) | Mốc | Agent |
 |---|---|---|---|
 | A4 Xem thêm Đại Dương + B2 tìm 3D nhóm loài nổi tiếng | game | docs/STATE-TIM-3D.md | a1dd5ef17e030ca5a |
-| Tin học đợt 0 (gom core) | game-tinhoc | docs/STATE-TINHOC-DOT0.md | (giao 05:08) |
+| Tin học đợt 0 (gom core) | game-tinhoc | docs/STATE-TINHOC-DOT0.md | af30367f75bcdd45d |
 
 ## Đang chờ Opus
 - (trống)
