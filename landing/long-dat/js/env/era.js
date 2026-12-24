@@ -129,6 +129,26 @@ export function createEra(THREE, kind, focus, assets, mobile) {
         m.scale.setScalar(Math.max(0.6, big * (macro ? 0.55 : 0.8)) / m.userData.r);
       });
     },
+    // khung chiếu [x0, y0, x1, y1] (px) của con vật chính trong cảnh (phim dùng để kiểm chủ thể trọn khung); null = chưa dựng
+    heroBox() {
+      const main = models.find((a) => a.main), out = [1e9, 1e9, -1e9, -1e9], p = new THREE.Vector3();
+      let box = null;
+      if (main) box = new THREE.Box3().setFromObject(main.m.holder, true);
+      else if (macro && trilo) {
+        const m4 = new THREE.Matrix4();
+        trilo.getMatrixAt(0, m4);
+        trilo.geometry.computeBoundingBox();
+        box = trilo.geometry.boundingBox.clone().applyMatrix4(m4);
+      }
+      if (!box) return null;
+      camera.updateMatrixWorld();
+      for (let i = 0; i < 8; i++) {
+        p.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).project(camera);
+        const x = (p.x * 0.5 + 0.5) * innerWidth, y = (-p.y * 0.5 + 0.5) * innerHeight;
+        out[0] = Math.min(out[0], x); out[1] = Math.min(out[1], y); out[2] = Math.max(out[2], x); out[3] = Math.max(out[3], y);
+      }
+      return out.map(Math.round);
+    },
     update(dt, still) {
       const k = still ? 0 : 1;
       t += dt * k;

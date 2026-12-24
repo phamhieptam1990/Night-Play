@@ -3,10 +3,12 @@
 export const LIVE = { 'doi-qua-hang': 'song-bat1' };
 // có mô hình nhưng không thả vào cảnh chung: ve-sau-17 (mô hình con trưởng thành, loài này ở đất là ấu trùng) → dùng ảnh thật
 // giun-dat-lumbricus: bản quét là que thẳng, nhìn gần giống cành khô → dùng ảnh thật
-export const PHOTO_ONLY = new Set(['ve-sau-17', 'giun-dat-lumbricus']);
+// ca-hang-nam: mô hình đang có là cá da trơn (Satan eurystomus), khác bộ với cá hang Typhlichthys → sai loài, dùng ảnh thật
+// vuon-khong-lo: mô hình bóng như nhựa, đứng như người → dùng ảnh thật răng/hàm hoá thạch hoặc hình phục dựng có ghi công
+export const PHOTO_ONLY = new Set(['ve-sau-17', 'giun-dat-lumbricus', 'ca-hang-nam', 'vuon-khong-lo']);
 // thứ tự ưu tiên chủ thể khi nhiều loài cùng tầm
 export const ORDER = {
-  'kien-cat-la': 1, 'lung-chau-au': 0.5, 'chuot-dong': 2.5, 'lung-lon': 3, 'doi-qua-hang': 0, 'ca-hang-nam': 0,
+  'kien-cat-la': 1, 'lung-chau-au': 0.5, 'chuot-dong': 2.5, 'lung-lon': 3, 'doi-qua-hang': 0,
   'voi-ma-mut': 0, 'ho-rang-kiem': 1, 'khung-long-bao-chua': 0, 'tam-giac-ba-sung': 1, 'khung-long-lung-kiem': 0, archaeopteryx: 1, 'bo-ba-thuy': 0
 };
 // yaw = quay để thấy mặt bên; size = cạnh dài nhất (đơn vị cảnh); tint = màu đá thấm vào xương; era = cảnh "Dựng lại" mở ra
@@ -22,7 +24,9 @@ export const FOSSIL = {
 // Mô hình mà CẢNH thật sự dùng cho loài (để thẻ loài ghi đúng): { main, era } là khoá trong kho mô hình; null = không xuất hiện.
 export function sceneModels(sp) {
   const id = sp.model ? sp.model.replace(/\.glb$/, '') : null, F = FOSSIL[sp.id];
-  const main = !id || PHOTO_ONLY.has(sp.id) || (sp.fossil && !F) ? null : LIVE[sp.id] || id;
+  // ca-ham-sat, tiktaalik: không nằm trong đá ở cảnh chung nhưng phim có bản "Dựng lại"
+  const recon = { 'ca-ham-sat': 'song-dunk', tiktaalik: 'tiktaalik' }[sp.id];
+  const main = recon || (!id || PHOTO_ONLY.has(sp.id) || (sp.fossil && !F) ? null : LIVE[sp.id] || id);
   const live = { ice: { 'voi-ma-mut': 'song-mammoth', 'ho-rang-kiem': 'song-smilodon' }, cret: { 'khung-long-bao-chua': 'song-rex', 'tam-giac-ba-sung': 'song-trice' } };
   return { main, era: live[F?.era]?.[sp.id] || null };
 }

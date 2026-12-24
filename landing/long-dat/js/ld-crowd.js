@@ -4,14 +4,14 @@ import * as THREE from '../../kham-pha/engine/lib/three.module.min.js';
 import { displayLen, lenM, modelId } from './ld-data.js';
 import { wallZ, WL } from './env/shape.js';
 import { LIVE, PHOTO_ONLY, FOSSIL, ORDER } from './ld-cast.js';
-import { dressFish, fishTime } from './ld-fish.js';
+import { stoneTint } from './ld-tint.js';
 import { dotTexture } from './env/era-kit.js';
 
 // số cố định theo loài: dựng lại cảnh (đổi cỡ màn) không làm con vật nhảy chỗ
 const seed = (id) => [...id].reduce((a, c) => a + c.charCodeAt(0), 0);
 const WIN = 8, _p = new THREE.Vector3();
 export function createCrowd({ root, camera, quality, store, species, env }) {
-  let list = [], used = 0, empty = false, focus = null;
+  let list = [], used = 0, empty = false, focus = null, unseen = [];
   const inScene = (sp) => !PHOTO_ONLY.has(sp.id) && (sp.fossil ? sp.id in FOSSIL : store.has(LIVE[sp.id] || modelId(sp)));
   let shade = null;
   // bóng tiếp đất: con đi/bò không lơ lửng
@@ -59,8 +59,6 @@ export function createCrowd({ root, camera, quality, store, species, env }) {
     const box = measure(model);
     e.h = box.h * unit;
     e.foot = box.foot * unit;
-    e.fish = sp.id === 'ca-hang-nam';
-    if (e.fish) dressFish(model);
     if (anchor && !model.lit) {
       model.lit = true;
       model.setGlow(0.35);
@@ -79,18 +77,7 @@ export function createCrowd({ root, camera, quality, store, species, env }) {
       root.add(e.bed);
       if (!model.stone) {
         model.stone = true;
-        model.holder.traverse((o) => {
-          if (o.isMesh) for (const m of [].concat(o.material)) {
-            // bản quét/bộ xương màu gần đen thì bỏ ảnh, tô thẳng màu xương trong đá
-            if (FOSSIL[sp.id].bone) {
-              m.map = null;
-              m.color?.set(FOSSIL[sp.id].tint);
-              m.needsUpdate = true;
-            } else m.color?.multiply(new THREE.Color(FOSSIL[sp.id].tint));
-            if ('roughness' in m) m.roughness = 0.85;
-            if ('metalness' in m) m.metalness = 0;
-          }
-        });
+        stoneTint(THREE, model.holder, FOSSIL[sp.id]);
       }
     } else if (anchor) {
       e.z = anchor.z;
@@ -132,6 +119,7 @@ export function createCrowd({ root, camera, quality, store, species, env }) {
       const lo = y - WIN, hi = y + WIN;
       const near = species.filter((sp) => allow(sp) && sp._y[1] <= hi && sp._y[0] >= lo);
       let pool = near.filter(inScene);
+      unseen = near.filter((sp) => !inScene(sp));
       // điểm khoảng cách: loài được chọn trước, rồi loài có khoảng sâu bao máy quay
       const score = (sp) => {
         if (sp.id === focus) return -100;
@@ -193,7 +181,6 @@ export function createCrowd({ root, camera, quality, store, species, env }) {
           e.shadow.position.set(o.position.x, e.y0 + 0.02, o.position.z);
           e.shadow.rotation.y = rot;
         }
-        if (e.fish) fishTime.value = t * k;
         if (!sp.fossil && k) e.model.update(dt, t);
       }
     },
@@ -227,6 +214,8 @@ export function createCrowd({ root, camera, quality, store, species, env }) {
       return o;
     },
     count: () => list.length,
+    // loài có ở tầm này nhưng không thả vào cảnh (chỉ có ảnh thật): giao diện gợi ý xem phim
+    photos: () => unseen,
     get empty() {
       return empty;
     },

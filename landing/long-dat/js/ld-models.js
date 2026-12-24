@@ -3,9 +3,10 @@
 import { loadGLB, dropGLB, makeModel } from '../../kham-pha/engine/fauna/kp-gltf.js';
 import { modelId } from './ld-data.js';
 import { LIVE } from './ld-cast.js';
+import { tint } from './ld-tint.js';
 
-const BASE = 'models/',
-  FWD = {
+const BASE = 'models/';
+export const FWD = {
     archaeopteryx: '+x',
     'ca-hang-nam': '+x',
     'ho-rang-kiem': '+x',
@@ -14,8 +15,8 @@ const BASE = 'models/',
     'lung-chau-au': '+x',
     'lung-lon': '+x'
   }; // bản đúc phiến đá: nhìn thẳng mặt phẳng
-const ANIM = { 'song-mammoth': /Walk/, 'song-smilodon': /Trot/, 'song-bat1': /Flap/ };
-const CLIPS = { 'chuot-dong': /Walk|Run|Idle/i };
+export const ANIM = { 'song-mammoth': /Walk/, 'song-smilodon': /Trot/, 'song-bat1': /Flap/ };
+export const CLIPS = { 'chuot-dong': /Walk|Run|Idle/i };
 export async function createStore() {
   let meta = {};
   try {
@@ -41,6 +42,7 @@ export async function createStore() {
         model = makeModel(gltf, { forward: FWD[id] || m.forward, clip: CLIPS[id] || ANIM[id], speed: id === 'song-bat1' ? 1.4 : id === 'song-smilodon' ? 0.6 : 1 });
       model.meta = m;
       model.id = id;
+      tint(model.holder, id);
       if (keep.has(id)) cache[id] = model;
       else model.dispose();
       return cache[id] || null;

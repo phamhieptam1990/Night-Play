@@ -1,3 +1,19 @@
+## D2 — phim từng loài Lòng Đất (25/12): XONG, chưa commit/deploy
+
+### LÀM TIẾP TỪ ĐÂY
+Không còn việc dở. Chờ Opus duyệt ảnh `luu-phien-24-12/anh/d2-loai.jpg`, `d2-may.jpg`.
+
+Đã đạt: check-cine 40/40 ở 375x553 và 667x375; check-cine-ui mobile 8/8, iPad 4/4, máy tính 4/4, theme 9/9;
+phụ đề vi 40/40, en 40/40 (lệch -0,10..-0,03 s); check-data; check-contrast (phim, thẻ, lưới Xem thêm).
+Sửa lúc duyệt ảnh: bật Kính mờ (css/ld-theme.css), ẩn lớp lông thẻ lỗi của chuột, vòng chậm không cắt con vật,
+nút quay lại ảnh hoá thạch thật, bỏ chữ "Wikimedia Commons" ở ghi công phim (giun quế, Proasellus lấy từ iNaturalist).
+
+Chưa kiểm: iPhone/iPad thật, nghe tiếng thật trên máy.
+Lưu ý: script puppeteer thỉnh thoảng in xong kết quả nhưng không thoát; tắt đúng tiến trình của mình.
+
+Engine nên hỗ trợ: mốc thời gian khi không có chủ thể 3D; cú máy/giới hạn yaw riêng từng loài và đăng ký SHOTS
+(đang ghi đè SHOTS.loop từ long-dat); sự kiện ready công khai; truy cập đèn; hook render cho director.
+
 ## LÀM TIẾP TỪ ĐÂY (D1b XONG 16:00 24/12, chờ Opus duyệt; CHƯA commit/deploy)
 - Đã làm mục 1-9. Ảnh: /Users/lap60775/a4b/luu-phien-24-12/anh/d1b-{desk,mobile,ipad,loai,fs4}.jpg
 - Đỉnh tam giác: điện thoại 130k (nhảy/kéo), iPad 127k, máy tính 280k; lệnh vẽ tối đa 47; contrast + mobile-layout đạt.

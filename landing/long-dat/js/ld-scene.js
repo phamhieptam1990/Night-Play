@@ -28,7 +28,7 @@ export async function createScene(canvas, species) {
   const nests = createNests(THREE, scene, quality, env), crowd = createCrowd({ root: scene, camera, quality, store, species, env }),
     light = createLight(THREE, camera), reveal = createReveal({ THREE, camera, quality, env, look });
   const home = [0, 0, CAM_Z], target = [0, 0, 0], ease = makeEase(2.2, 0);
-  let p = 0, allow = () => true, timer = 0, nestSp = null, camY = -0.5, off = 0, dist = CAM_Z, offGoal = 0, distGoal = CAM_Z, hz = 0, moving = false, pan = 0;
+  let p = 0, allow = () => true, timer = 0, nestSp = null, director = null, camY = -0.5, off = 0, dist = CAM_Z, offGoal = 0, distGoal = CAM_Z, hz = 0, moving = false, pan = 0;
   const baseY = () => yOfP(p) - 0.5;
   // đóng khung chủ thể: con nhỏ thì máy lại gần (cận macro)
   function frame() {
@@ -67,7 +67,7 @@ export async function createScene(canvas, species) {
     const rooms = nestSp && nests.current ? nests.rooms.filter((r) => r.depth > 0.05).map((r) => ({ x: r.x, y: r.y - 0.15, z: NZ - 0.35 })) : null;
     const n = crowd.rebuild(baseY(), allow, 6000, rooms && rooms.length ? rooms : null);
     frame();
-    window.dispatchEvent(new CustomEvent('ld:crowd', { detail: { n } }));
+    window.dispatchEvent(new CustomEvent('ld:crowd', { detail: { n, photos: crowd.hero() || nests.current ? [] : crowd.photos() } }));
   }
   // thẻ loài mở/đóng, đổi cỡ chữ: đóng khung lại
   new MutationObserver(() => setTimeout(frame, 350)).observe(document.documentElement, { attributes: true, attributeFilter: ['data-kp-card', 'data-kp-fs', 'lang'] });
@@ -97,6 +97,11 @@ export async function createScene(canvas, species) {
     camera.lookAt(target[0], target[1], target[2]);
   }
   R.onTick((dt, t) => {
+    // đang chiếu phim từng loài: bộ phim lo máy quay và cảnh
+    if (director) {
+      director.update(dt, performance.now());
+      return;
+    }
     setMotionTime(S.reduceMotion ? t * 0.3 : t);
     ease.update(dt);
     place(dt);
@@ -175,6 +180,10 @@ export async function createScene(canvas, species) {
     count: () => crowd.count(),
     get empty() {
       return crowd.empty;
+    },
+    // phim: nhận/trả quyền máy quay
+    setDirector(d) {
+      director = d;
     },
     setNest(sp) {
       nestSp = sp && sp.nest ? sp : null;

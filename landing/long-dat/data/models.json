@@ -318,6 +318,32 @@
   "attribution": "\"Triceratops Horridus Marsh\" by The Smithsonian Institution (https://sketchfab.com/3d-models/triceratops-horridus-marsh-e9c507f179ed4455aac3b208c9e6c973) is licensed under CC0"
  },
  {
+  "speciesId": "te-te-java",
+  "file": "te-te-java.glb",
+  "tris": 19071,
+  "sizeKB": 515,
+  "animations": [],
+  "size": [
+   0.472,
+   0.573,
+   1
+  ],
+  "scale": 0.8,
+  "forward": "+z",
+  "scaleMeters": 0.8,
+  "note": {
+   "vi": "Mô hình minh hoạ tê tê (không riêng loài Java), dùng lại từ Rừng Xanh",
+   "en": "Illustrative pangolin model (not specifically the Sunda pangolin), reused from the Rainforest"
+  },
+  "author": "iRahulRajput",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/pangolins-mammal-3d-model-free-ecc4940b7f6140509ffcbea72b6e84c0",
+  "title": "Pangolins Mammal 3d model free",
+  "attribution": "\"Pangolins Mammal 3d model free\" by iRahulRajput (https://sketchfab.com/3d-models/pangolins-mammal-3d-model-free-ecc4940b7f6140509ffcbea72b6e84c0) is licensed under CC BY 4.0",
+  "sci": "Manis javanica",
+  "url": "https://sketchfab.com/3d-models/pangolins-mammal-3d-model-free-ecc4940b7f6140509ffcbea72b6e84c0"
+ },
+ {
   "speciesId": "tiktaalik",
   "file": "tiktaalik.glb",
   "tris": 29996,

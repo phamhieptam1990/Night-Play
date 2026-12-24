@@ -15,6 +15,11 @@ import { createRoomUi } from './ld-nestui.js';
 import { depthAt, posOf, zoneOf } from './ld-zones.js';
 import { openRegions, openEncounter, allowFor, regionName, encounters } from './ld-regions.js';
 import { posOfSp, fmtDepth } from './ld-data.js';
+import { createFilm } from './cine/ld-cine.js';
+import { createPill } from './cine/ld-cine-dom.js';
+import { idOfSp } from './cine/ld-cine-config.js';
+import { loadPhotos } from './ld-photos.js';
+import { createMore } from '../../kham-pha/engine/fauna/kp-more.js';
 
 const AT = {
   'son-doong': ['hang-sau', 40],
@@ -23,7 +28,7 @@ const AT = {
   'hang-olm': ['hang-sau', 60],
   'cot-dia-tang': ['hoa-thach', 60]
 };
-export function initUI(species, scene, zones, { extras, narr }) {
+export async function initUI(species, scene, zones, { extras, narr }) {
   const root = h('div', { class: 'kp-ui2', id: 'kp-ui' });
   document.body.append(root);
   const zname = (id) => tr(zones.byId[id]?.name);
@@ -48,6 +53,7 @@ export function initUI(species, scene, zones, { extras, narr }) {
     regionId = S.region || 'all',
     hinted = false,
     ready = false,
+    film = null,
     soloNest = null; // tổ của loài không thuộc điểm gặp nào (chó đồng cỏ, lửng)
   const say = (msg) => {
     toast.textContent = msg;
@@ -173,13 +179,16 @@ export function initUI(species, scene, zones, { extras, narr }) {
       zoneSheet();
     }
   });
-  const show = (sp, fromScene) => {
+  // mọi lối vào một loài đều mở phim của nó (gọi ngay trong cử chỉ bấm để iOS cho phát lời kể)
+  const show = (sp, fromScene, gesture = true) => {
     extras.stop();
     narr.stopIf('sp-');
-    card.open(sp);
+    narr.stopIf('area-');
+    film.open(sp, { gesture });
     if (fromScene && journal.meet(sp.id)) say(t('journal.met', { name: tr(sp.name) }) + (journal.newBadges.length ? ' · ' + journal.newBadges[0].label : ''));
   };
-  const goTo = async (sp) => {
+  // đưa cảnh chung tới chỗ loài sống (link #loài, nút xem tổ)
+  const moveTo = async (sp) => {
     const enc = sp.nest ? encounters().find((e) => e.species.includes(sp.id)) : null;
     if (enc) await setRegion(enc.id, false);
     else if (!allowFor(regionId)(sp)) await setRegion('all', false);
@@ -189,14 +198,25 @@ export function initUI(species, scene, zones, { extras, narr }) {
     }
     scene.focus(sp.id);
     bar.set(posOfSp(sp));
-    show(sp, false);
+  };
+  const goTo = (sp) => show(sp, false);
+  // mở trang bằng #loài: cảnh ở sẵn đúng chỗ, phim mở ngay (chưa có cử chỉ nên chỉ chạy phụ đề)
+  const openHash = async (sp) => {
+    card.close();
+    await moveTo(sp);
+    show(sp, false, false);
   };
   const seeNest = async (sp) => {
     card.close();
-    await goTo(sp);
+    film.close();
+    await moveTo(sp);
     card.close();
   };
   extras.onNest = seeNest;
+  // loài chưa có mô hình 3D: ra khỏi danh sách chính và trước/sau của phim, nằm ở "Xem thêm" (lưới ảnh thật)
+  const photoDb = await loadPhotos();
+  const more = createMore({ species, has3d: (sp) => !!idOfSp(sp), photo: (sp) => (photoDb[sp.id] ? { src: photoDb[sp.id].file } : null) });
+  const moreRow = (opener) => more.row(() => more.open({ opener, back: { label: t('nav.back'), fn: () => speciesList(opener) }, onPick: goTo }));
   const speciesList = (opener) =>
     openSheet({
       opener,
@@ -211,7 +231,7 @@ export function initUI(species, scene, zones, { extras, narr }) {
             ? group(
                 null,
                 cells(
-                  species.map((sp) =>
+                  more.main.map((sp) =>
                     h(
                       'button',
                       {
@@ -233,7 +253,8 @@ export function initUI(species, scene, zones, { extras, narr }) {
                   )
                 )
               )
-            : h('p', { class: 'kp-empty' }, t('species.empty'))
+            : h('p', { class: 'kp-empty' }, t('species.empty')),
+          moreRow(opener)
         )
     });
   const ambRow = () =>
@@ -272,6 +293,17 @@ export function initUI(species, scene, zones, { extras, narr }) {
     }
   );
   dock.mark('dive');
+  film = await createFilm({ root, scene, species, card, extras: extras.film, more });
+  const speciesSheet = (list, opener) =>
+    openSheet({
+      opener,
+      title: () => t('ld.cine.pillTitle'),
+      build: () => group(null, cells(list.map((sp) => h('button', { class: 'kp-cell', type: 'button', onclick: () => { closeSheet(); show(sp, true); } },
+        h('span', { class: 'ld-cell-l kp-cell-l' }, tr(sp.name), h('small', null, sp.sci)), icon('chev')))))
+    });
+  const pill = createPill(root, (sp) => show(sp, true), speciesSheet);
+  window.addEventListener('ld:crowd', (e) => pill.show(e.detail.photos));
+  onLang(pill.repaint);
   root.prepend(back, h('div', { class: 'ld-top' }, navt, region), mascot);
   root.append(emptyHint);
   paintRegion();
@@ -305,8 +337,13 @@ export function initUI(species, scene, zones, { extras, narr }) {
       else card.close();
     }
   });
+  // cảnh có thể đã dựng xong trong lúc chờ phim nạp: dựng lại để có nhãn và nút xem phim
+  scene.rebuild();
   window.__ld = {
     goTo,
+    openHash,
+    film,
+    more,
     journal,
     card,
     bar,

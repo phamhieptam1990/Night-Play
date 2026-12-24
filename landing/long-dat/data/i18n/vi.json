@@ -51,6 +51,9 @@
   "empty": "Chưa có dữ liệu loài."
  },
  "ld": {
+    "cine": {"label": "Phim về {name}", "back": "Về lòng đất", "info": "Thông tin", "prev": "Loài trước", "next": "Loài sau", "stop": "Dừng", "again": "Kể lại", "listen": "Lời kể", "real": "Tiếng thật", "mute": "Tắt tiếng lời kể", "photo": "Ảnh: {who}, {lic}", "photoLabel": "Ảnh chụp", "crawl": "Chui xuống tới {m}", "back_in_time": "Lùi về {period}", "recon": "Dựng lại", "fossil": "Hoá thạch trong đá", "realBone": "Xương hoá thạch thật", "toBone": "Xem hoá thạch", "toRecon": "Dựng lại", "boneCap": "Hoá thạch thật · {who}, {lic}", "pill": "Xem phim: {name}", "pillTitle": "Xem phim"},
+    "photo": "Ảnh",
+    "photoAlt": "Ảnh chụp {name}",
   "maUnit": "triệu năm",
   "eraTile": "Thời kỳ",
   "hudLabel": "Số liệu ở độ sâu này",

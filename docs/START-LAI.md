@@ -1,6 +1,6 @@
 # START LẠI (đọc MỖI tệp này, rồi chỉ đọc khối "LÀM TIẾP TỪ ĐÂY" của việc đang dở)
 
-Cập nhật: 25/12 02:46. Opus sửa tệp này mỗi khi một việc đổi trạng thái; giữ dưới 60 dòng, xoá dòng cũ.
+Cập nhật: 25/12 03:22. Opus sửa tệp này mỗi khi một việc đổi trạng thái; giữ dưới 60 dòng, xoá dòng cũ.
 
 ## Luật ngắn
 - User: "làm cho done hết việc tồn đọng, sáng mai thấy kết quả"; tự quyết thiết kế. Trả lời tiếng Việt.
@@ -16,7 +16,7 @@ Cập nhật: 25/12 02:46. Opus sửa tệp này mỗi khi một việc đổi t
 | Việc | Thư mục (dưới /Users/lap60775/a4b) | Mốc | Agent |
 |---|---|---|---|
 | Vũ Trụ: hoàn thiện bản gộp (Hệ Mặt Trời 70584260 + siêu trăng, gộp a3f50657) | game-hemattroi | docs/STATE-VUTRU-HE-MAT-TROI.md | aad25d7cb62a406ee |
-| D2 phim Lòng Đất + Xem thêm | game | docs/state-3-khu/LD.md | a1296ca1621d96dbb |
+| D2 Lòng Đất: đủ 40 loài đã commit mốc; vòng 2 nâng hình (ảnh tràn màn, cảnh hang riêng, ba sừng) | game | docs/state-3-khu/LD.md | a1296ca1621d96dbb |
 | Sổ mới b03 + sửa nhỏ b20 | game-tinhoc | docs/STATE-TINHOC-SOTAY.md | a426f74179b5c7f4a |
 
 ## Đang chờ Opus

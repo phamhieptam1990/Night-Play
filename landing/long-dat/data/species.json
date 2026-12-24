@@ -936,8 +936,9 @@
    },
    "iucn": "CR",
    "vnRedList": null,
-   "has3d": false,
-   "model": null,
+   "has3d": true,
+   "model": "te-te-java.glb",
+   "modelNote": {"vi": "Mô hình minh hoạ tê tê (không riêng loài Java), dùng lại từ Rừng Xanh", "en": "Illustrative pangolin model (not specifically the Sunda pangolin), reused from the Rainforest"},
    "sound": null,
    "facts": {
     "vi": [

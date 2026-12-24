@@ -14,7 +14,7 @@ import { tr } from '../../kham-pha/engine/js/kp-state.js';
 const E = '../kham-pha/engine/i18n/',
   D = 'data/i18n/';
 (async () => {
-  await initState({ key: 'kp-long-dat', defaultLang: 'vi', dicts: { vi: [E + 'vi.json', D + 'vi.json'], en: [E + 'en.json', D + 'en.json'] } });
+  await initState({ key: 'kp-long-dat', defaultLang: 'vi', glass: true, dicts: { vi: [E + 'vi.json', D + 'vi.json'], en: [E + 'en.json', D + 'en.json'] } });
   const zones = await loadZones(),
     sp = await loadSpecies(['data/species.json']);
   prepare(sp.list);
@@ -28,7 +28,7 @@ const E = '../kham-pha/engine/i18n/',
     (s) => extras.onNest?.(s),
     narr
   );
-  initUI(sp.list, scene, zones, { extras, narr });
+  await initUI(sp.list, scene, zones, { extras, narr });
   initDebug(scene);
   await initHash(sp.list, zones, window.__ld);
   document.getElementById('kp-load')?.classList.add('kp-done');
