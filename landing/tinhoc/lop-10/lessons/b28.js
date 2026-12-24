@@ -69,14 +69,14 @@ TH.defineLesson("b28", {
       label: "Cửa kính",
       icon: "lock",
       info: [
-        { t: "Cửa kính", x: "Biến có global mở cửa để ngoài hàm nhìn thấy.", sel: ".vr-wall" },
+        { t: "Cửa kính", x: "global mở cửa để hàm sửa được biến ở ngoài.", sel: ".vr-wall" },
         { t: "Hộp biến", x: "Chạm hộp trong phòng để biết ngoài hàm có thấy không.", sel: ".vr-rooms" },
       ],
       params: {
         mode: "rooms",
         prompt: "Đặt biến vào phòng, rồi **chạm hộp** xem ngoài hàm thấy không.",
         vars: [
-          { name: "t", val: 3, home: "in", glass: true, hint: "t có **global** vẫn gán trong hàm, đặt ở phòng trong." },
+          { name: "t", val: 3, home: "out", glass: true, hint: "t có **global** là biến **toàn cục**, thuộc phòng ngoài; hàm sửa nó qua cửa kính." },
           { name: "s", val: 7, home: "in", hint: "s gán trong hàm và không có global nên là **cục bộ**." },
           { name: "k", val: 1, home: "out", hint: "k gán ở ngoài mọi hàm nên ở **phòng ngoài**." },
         ],
@@ -132,7 +132,7 @@ TH.defineLesson("b28", {
     {
       tab: 1,
       text: "Đặt cả 3 biến vào phòng của chúng",
-      hint: "Biến có global vẫn nằm phòng trong hàm.",
+      hint: "Biến có global là biến toàn cục, ở phòng ngoài.",
       when: { type: "done" },
       say: "Có global thì cửa kính mở!",
       card: { title: "Từ khoá global", text: "Viết global t trong hàm để mọi phép gán t sửa biến t ở ngoài hàm thay vì tạo biến cục bộ." },

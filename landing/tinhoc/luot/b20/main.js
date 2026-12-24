@@ -144,7 +144,7 @@ function start() {
     const paint = () => {
       const v = Object.entries(vars).map(([k, x]) => `${k} = ${x}`).join("   ");
       const fruit = "S" in vars ? ` <b>${"●".repeat(Math.min(21, vars.S))}</b>` : "";
-      code.vars(v + fruit + (out.length ? `   in ra: ${out.join("")}` : ""));
+      code.vars(v + fruit + (out.length ? `   <span class="printed">in ra: ${out.join("")}</span>` : ""));
     };
     paint();
     await wait(250);

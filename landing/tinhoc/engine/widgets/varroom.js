@@ -3,7 +3,7 @@
                    chạm hộp rồi chạm giá trị = gán; chạm hộp rồi chạm hộp khác = đổi chỗ. Sự kiện: assign {name,val,cmd}, swap {a,b}, value {v,boxes}, done, error {kind}, reset.
    mode "machine": { prompt?, func:{name,params:["a","b"],ret:"a + b"}, args:[số | "xâu"], goal?:{out:7}, done? }
                    chạm đối số = vào phễu theo thứ tự; chạm phễu = bỏ; nút chạy: thiếu/dư đối số thì TypeError. Sự kiện: arg {args}, call {args,out,err,ok}, value, done.
-   mode "rooms":   { prompt?, vars:[{name,val,home:"in"|"out",glass?:true,hint?}], done? }   (in = trong hàm, out = ngoài hàm; glass = global, mở cửa kính)
+   mode "rooms":   { prompt?, vars:[{name,val,home:"in"|"out",glass?:true,hint?}], done? }   (in = trong hàm, out = ngoài hàm; glass = global: home "out", mở cửa kính cho hàm sửa)
                    chạm biến rồi chạm phòng. Sự kiện: scope {name,room,ok}, peek {name,room,seen}, value {v,total}, done {mistakes}, reset. */
 (function () {
   var T = window.TH,
@@ -273,7 +273,7 @@
       var rOut = mkRoom("out", "Ngoài hàm", "world"), rIn = mkRoom("in", "Trong hàm", "func");
       stage.append(h("div", { class: "vr-rooms" }, rOut, wall, rIn));
       vs.forEach(function (v, i) { chipEl[i] = chip(v.name + " = " + show(v.val === undefined ? "?" : v.val) + (v.glass ? "  (global)" : ""), "vr-v", function () { tapVar(i); }); });
-      function sees(i, room) { var v = vs[i]; return placed[i] === "in" ? room === "in" || !!v.glass : placed[i] === "out" ? true : false; }
+      function sees(i, room) { var v = vs[i]; return placed[i] === "in" ? room === "in" : placed[i] === "out"; }
       function draw() {
         vs.forEach(function (v, i) {
           chipEl[i].hidden = placed[i] !== undefined;
@@ -284,7 +284,7 @@
           rb.textContent = "";
           vs.forEach(function (v, i) {
             if (placed[i] === undefined) return;
-            if (!(placed[i] === id || (id === "out" && v.glass && placed[i] === "in"))) return;
+            if (!(placed[i] === id || (id === "in" && v.glass && placed[i] === "out"))) return;
             var ghost = placed[i] !== id,
               b = h("span", { class: "vr-mini" + (ghost ? " ghost" : "") + (v.glass ? " glass" : ""), tabindex: "0", role: "button",
                 "aria-label": "Hộp " + v.name + (ghost ? " nhìn qua cửa kính" : "") }, h("b", { text: v.name }), h("i", { text: show(v.val) }));
@@ -294,15 +294,15 @@
             rb.append(b);
           });
         });
-        var glass = vs.some(function (v, i) { return v.glass && placed[i] === "in"; });
+        var glass = vs.some(function (v, i) { return v.glass && placed[i] === "out"; });
         wall.classList.toggle("open", glass);
         wall.setAttribute("title", glass ? "Cửa kính mở (global)" : "Tường kín");
         stage.classList.toggle("glass", glass);
       }
       function peek(i, room) {
         var v = vs[i], seen = sees(i, "out");
-        var why = placed[i] === "out" ? "Biến **" + v.name + "** ở ngoài hàm: ai cũng đọc được."
-          : v.glass ? "Biến **" + v.name + "** khai báo **global**: cửa kính mở, ngoài hàm vẫn đọc được."
+        var why = v.glass ? "Biến **" + v.name + "** là **toàn cục**, hàm khai báo **global** nên gán lại được."
+          : placed[i] === "out" ? "Biến **" + v.name + "** ở ngoài hàm: ai cũng đọc được."
           : "Biến **" + v.name + "** chỉ sống trong hàm: ngoài hàm gọi tên nó sẽ báo **NameError**.";
         setSay(seen ? "Thấy được." : "Không thấy.", T.kw(why));
         emit("peek", { name: v.name, room: room, seen: seen });
@@ -326,7 +326,7 @@
           return draw();
         }
         placed[i] = id;
-        setSay("Đúng phòng!", T.kw(v.glass ? "Có **global** nên cửa kính mở: ngoài hàm vẫn thấy hộp **" + v.name + "**." : "Hộp **" + v.name + "** nằm đúng phòng."));
+        setSay("Đúng phòng!", T.kw(v.glass ? "Có **global** nên cửa kính mở: hàm sửa được hộp **" + v.name + "** ở ngoài." : "Hộp **" + v.name + "** nằm đúng phòng."));
         ok();
         draw();
         flash(roomEl[id], "pop");

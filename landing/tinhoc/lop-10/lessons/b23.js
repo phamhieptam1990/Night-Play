@@ -116,7 +116,7 @@ TH.defineLesson("b23", {
       hint: "Chỉ số quá lớn hoặc âm không báo lỗi.",
       when: { type: "run", ok: true, out: "[1, 2, 5, 6, 10]\n[1, 2]\n" },
       say: "insert không báo lỗi khi vượt phạm vi!",
-      card: { title: "Chỉ số ngoài phạm vi", text: "insert với k âm thì chèn vào đầu, k lớn hơn độ dài thì chèn vào cuối." },
+      card: { title: "Chỉ số ngoài phạm vi", text: "insert với k âm thì đếm từ cuối; k ≤ -độ dài thì chèn vào đầu, k lớn hơn độ dài thì chèn vào cuối." },
     },
     {
       tab: 3,

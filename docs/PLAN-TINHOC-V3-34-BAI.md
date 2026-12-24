@@ -4,10 +4,14 @@
 Kèm theo: `docs/PLAN-TINHOC-V3-CHOI-DE-HIEU.md` (nguyên tắc), `docs/STATE-TINHOC-V3.md` (b05, b20, b09 xong; b03 đang làm).
 Bốn bài b03, b05, b09, b20 không viết lại ở đây.
 
+**USER DUYỆT 24/12 (xem ảnh b05/b20/b09):** kiểu chơi này dùng cho các bài còn lại; dựng lại hình b09 bằng 3D (mốc docs/STATE-TINHOC-B09-3D.md). Chưa thử trên điện thoại thật, chưa cho deploy. KẾ: b03 xong → đợt 0 → đợt 1.
+
+**USER 24/12 (áp cho MỌI bài):** (1) sổ tay layout giấy kem bị chê chán → bộ mới core/so/: cảnh tràn màn, chữ lớn trên cảnh, 4 kiểu trang, mục lục là hình của thế giới đó (mốc docs/STATE-TINHOC-SOTAY.md; user xem mẫu b05 rồi mới áp cho bài khác). (2) Phải có âm thanh sinh động ở cả phần chơi lẫn phần học: tiếng riêng từng vật khớp chuyển động + âm nền nhỏ, theo nút loa, không giọng đọc.
+
 **Opus duyệt 24/12:** chia thế giới và kịch bản ĐẠT. Ghi chú:
 - Trình chạy Python (py) tách khỏi đợt 0, làm ngay thành tệp mới `core/py*.js`; b20 vẫn dùng `b20/py.js` cho tới khi rút xong.
 - b23 và b28: đã đối chiếu, bài gốc sai thật, sửa sau khi commit b05/b20/b09. b29: KHÔNG tự sửa, SGK có thể xếp IndentationError vào bảng mã lỗi ngoại lệ; đối chiếu SGK trước.
-- Các mục "nghi sai": đối chiếu SGK trước khi dựng bài đó. Dựng hàng loạt 30 bài chỉ sau khi người dùng thử b05/b20 trên điện thoại.
+- Các mục "nghi sai": đối chiếu SGK trước khi dựng bài đó.
 
 ## 1. Sáu thế giới
 | Thế giới | Bài (đậm = đã có/đang làm) | Số | Cảnh chung | Kịch bản |

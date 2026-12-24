@@ -34,6 +34,7 @@ button.ln .move { font: 800 .8rem/1.2 ui-rounded, system-ui, sans-serif; color: 
 .ctl i { font-style: normal; opacity: .75; }
 #vars { min-height: 2rem; padding: 2px 52px 0 6px; color: #c9f7df; white-space: pre-wrap; }
 #vars b { color: #ffb13b; letter-spacing: -.1em; }
+#vars .printed { display: inline-block; max-width: 100%; }
 #runrow { display: flex; justify-content: center; }
 #runrow #runb { position: absolute; right: 2px; bottom: -12px; min-width: 52px; min-height: 52px; padding: 0 12px; border-radius: 26px;
   box-shadow: 0 4px 12px rgba(10,50,35,.45); }
