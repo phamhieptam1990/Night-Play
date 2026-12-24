@@ -1,6 +1,6 @@
 # START LẠI (đọc MỖI tệp này, rồi chỉ đọc khối "LÀM TIẾP TỪ ĐÂY" của việc đang dở)
 
-Cập nhật: 24/12 23:38. Opus sửa tệp này mỗi khi một việc đổi trạng thái; giữ dưới 60 dòng, xoá dòng cũ.
+Cập nhật: 24/12 23:50. Opus sửa tệp này mỗi khi một việc đổi trạng thái; giữ dưới 60 dòng, xoá dòng cũ.
 
 ## Luật ngắn
 - User: "làm cho done hết việc tồn đọng, sáng mai thấy kết quả"; tự quyết thiết kế. Trả lời tiếng Việt.
@@ -15,7 +15,6 @@ Cập nhật: 24/12 23:38. Opus sửa tệp này mỗi khi một việc đổi t
 ## Đang chạy
 | Việc | Thư mục (dưới /Users/lap60775/a4b) | Mốc | Agent |
 |---|---|---|---|
-| Giọng bảng chữ cái Học Vui: CHỈ chữ cái đọc riêng, KHÔNG sinh lại câu (user nói câu ổn) | game | docs/STATE-HOCVUI-GIONG-CHU-CAI.md | af7accc654c1301b6 |
 | Hệ Mặt Trời điện ảnh | game-hemattroi | docs/STATE-VUTRU-HE-MAT-TROI.md | a05b2f7e245a69fb0 |
 | B1 tìm 3D loài Việt Nam | game | docs/STATE-TIM-3D.md | a20724e0edcfe3964 |
 | T2 phim Bầu Trời + Xem thêm | game | docs/state-3-khu/BT.md | acf85390ea024abca |
@@ -32,7 +31,9 @@ Cập nhật: 24/12 23:38. Opus sửa tệp này mỗi khi một việc đổi t
 
 ## Chờ user
 - Deploy siêu trăng: ĐÃ duyệt, 231 phép kiểm đạt, commit trên nhánh vu-tru-su-kien (worktree game-sukien, tách từ main e95e3657, main chưa đổi). Thẻ tự tắt 08:00 sáng 25/12. User nói "deploy vũ trụ" thì gộp vào main, bump sw v1076, push, deploy.
-- Nghe giọng chữ cái (luu-phien-24-12/giong-chu-cai/nghe-thu.html) rồi mới tải R2 bằng tai-len.sh.
+- Nghe giọng chữ cái: luu-phien-24-12/giong-chu-cai/nghe-thu.html. User dán lựa chọn (vd "o=2; pờ=3") thì:
+  cd luu-phien-24-12/cong-cu/asr && ./venv/bin/python ap_dung.py "<lựa chọn>" && ./venv/bin/python trang.py && ./venv/bin/python ../../giong-chu-cai/tao-tai-len.py
+  rồi (khi user cho phép) deploy learn/voice*.js + chạy tai-len.sh. Mã đã commit ở daiduong; đưa sang main bằng cherry-pick riêng commit đó.
 - Deploy: Tin học 4 bài (tinhoc-va), trang Mới (trang-moi), phụ đề Titanic + Vũ Trụ (phu-de-tran-man), 4 khu động vật (daiduong; trước đó đẩy giọng ke/ Rừng Xanh lên R2).
 - Duyệt Rubik Học v2. Nghe âm thanh Tin học bằng tai.
 
