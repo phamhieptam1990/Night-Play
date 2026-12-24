@@ -6,6 +6,8 @@ import { cells, group, linkRow } from './vt-ui-cells.js';
 import { fx, GROUPS } from './vt-fx.js';
 import { L, tx, fmtDT, countdown } from './vt-fx-i18n.js';
 import { calendarPage } from './vt-ui-fxcal.js';
+import { hasToday } from './vt-events.js';
+import { stateOf, stateLabel } from './vt-events-time.js';
 
 let page = 'root',
   subId = null,
@@ -44,11 +46,16 @@ export const itemRow = (def, it) =>
       'span',
       { class: 'vt-cell-l' },
       L(it.title),
-      it.date ? h('small', null, fmtDT(it.date) + (it.past ? '' : ' · ' + countdown(it.date))) : null,
+      it.date ? h('small', null, fmtDT(it.date) + (it.past ? '' : ' · ' + (it.ev ? stateLabel(stateOf(it.ev)) : countdown(it.date)))) : null,
       it.sub ? h('small', null, L(it.sub)) : null
     ),
     icon('chev')
   );
+// chấm báo trên hàng khi hôm nay có sự kiện
+export function dotRow(row) {
+  if (hasToday()) row.querySelector('.vt-cell-l').append(h('span', { class: 'vt-skdot', role: 'img', 'aria-label': tx('sk.dot') }));
+  return row;
+}
 const defsOf = (g) => fx.list(g).filter((d) => probe[d.id] !== false);
 
 function rootPage() {
@@ -56,7 +63,7 @@ function rootPage() {
   return h(
     'div',
     null,
-    group(null, cells(linkRow(tx('cal'), '', go('cal')))),
+    group(null, cells(dotRow(linkRow(tx('cal'), '', go('cal'))))),
     gs.length ? gs.map((x) => group(tx('g.' + x.g), cells(x.d.map(row)))) : group(null, h('p', { class: 'vt-grp-f' }, tx('empty')))
   );
 }
@@ -101,7 +108,7 @@ export async function openFxMenu(opener) {
     large: () => page === 'root',
     title: () => (page === 'root' ? tx('title') : page === 'cal' ? tx('cal') : L(fx.get(subId).title)),
     back: () => (page === 'root' ? null : { label: tx('back'), fn: go('root') }),
-    build: () => (page === 'root' ? rootPage() : page === 'cal' ? calendarPage(items) : itemsPage())
+    build: () => (page === 'root' ? rootPage() : page === 'cal' ? calendarPage() : itemsPage())
   });
 }
 onLang(() => {
