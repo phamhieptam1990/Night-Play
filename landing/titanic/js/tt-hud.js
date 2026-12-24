@@ -22,6 +22,7 @@ function layout() {
   const brMin = Math.min(vw, ...br.map((r) => r.left)), blMax = Math.max(0, ...bl.map((r) => r.right)), inline = wide && !bb.length && brMin - Math.max(blMax, 12) - 28 >= 260;
   if (inline) { low = vh - 28; left = Math.max(12, blMax + 10); right = br.length ? vw - brMin : 0; }       // chỗ giữa cần ảo và nút hành động đủ rộng: phụ đề nằm cùng hàng
   else if (wide && !bb.length) { low = Math.min(low, ...bl.map((r) => r.top)); right = Math.max(0, ...br.map((r) => vw - r.left)); }       // ngang thấp: phụ đề nằm trái các nút bên phải, trên cần ảo (không bị nút nhỏ như đổi giờ đẩy lên chạm dải đầu)
+  else if (mode && !wide && !bb.length && root.classList.contains('tt-walking')) low = Math.min(low, ...bl.map((r) => r.top), ...br.map((r) => r.top)); // đi bộ màn dọc: phụ đề rộng hết, sát trên cả cụm điều khiển
   else if (!bb.length || !wide) { low = Math.min(low, ...bl.map((r) => r.top), ...br.filter((r) => r.height < 100).map((r) => r.top)); right = Math.max(0, ...br.filter((r) => r.height >= 100).map((r) => vw - r.left)); }
   else right = Math.max(0, ...br.map((r) => vw - r.left));
   st.setProperty('--hs-bc', Math.max(8, vh - low + 8) + 'px'); st.setProperty('--hs-bcl', left + 'px');

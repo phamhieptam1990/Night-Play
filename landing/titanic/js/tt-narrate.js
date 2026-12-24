@@ -17,7 +17,7 @@ const load = (lang) => (data[lang] ||= fetch('data/narration-' + lang + '.json')
 const chunks = (t) => {
   const fz = parseFloat(cap && getComputedStyle(cap.el).fontSize) || 17, dong = Math.min(30 * fz, innerWidth - 44) / (fz * 0.5);
   const di = document.querySelector('.tt-walking, .tt-wreckmode');   // đang tự đi/lái: đoạn ngắn hơn để chừa tầm nhìn
-  return split(t, Math.round(di ? Math.min(70, Math.max(30, dong * 1.3)) : Math.min(90, Math.max(40, dong * 1.8))));
+  return split(t, Math.round(di ? Math.min(36, Math.max(24, dong * .7)) : Math.min(90, Math.max(40, dong * 1.8))));
 };
 const ended = () => { const f = onEnd; onEnd = null; f?.(); };
 const est = (s) => Math.max(3200, s.length * 70);

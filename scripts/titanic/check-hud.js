@@ -64,6 +64,7 @@ const SC = {
     }
     if (/walk/.test(sc)) {
       const area = it.filter((x) => !isJoy(x.n) && !/tt-wring/.test(x.n)).reduce((s, x) => s + x.w * x.h, 0) / (m.vw * m.vh);
+      if (process.argv.includes('--area')) console.log(`  diện tích ${label}: ${(area * 100).toFixed(1)}%`);
       if (area > (m.vh < 480 ? 0.22 : 0.16) + (f > 2 ? 0.12 : 0)) errs.push(`diện tích HUD ${(area * 100).toFixed(1)}% > 15%`);
     }
     if (shotDir) await p.screenshot({ path: path.join(shotDir, `${tag}-${sc}-${w}x${h}-fs${f}.png`) });

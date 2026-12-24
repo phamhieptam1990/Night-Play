@@ -38,12 +38,22 @@ export function initEarthScene(vt) {
   }
   const ready = () => (prep = prep || prepare());
 
+  // Việt Nam trên màn dọc: khung ôm cả hai quần đảo để đất liền và nhãn đảo cùng nằm trong màn
+  const VN_PHONE = [102, 8.3, 115.9, 23.4], bbOf = (id) => (id === 'VNM' && vnIsl && !matchMedia(SIDE).matches ? VN_PHONE : data.byId[id].bbox);
+  // chiều cao phụ đề lớn nhất đã gặp (theo nước + trạng thái nút) để địa cầu không nhấp nhô theo từng câu
+  let subKey = '', subH = 0, peeked = null;
+  function subRoom() {
+    const e = document.querySelector('.vt-vsub:not([hidden]):not(.vt-vsub-low) span'), key = sel + document.documentElement.classList.contains('pd-an') + innerWidth + lang;
+    if (key !== subKey || !e) { subKey = key; subH = 0; } return (subH = Math.max(subH, e ? e.offsetHeight : 0));
+  }
+
   // ---- khung: chừa chỗ cho sheet (dọc: nửa trên; ngang/máy tính: bên trái)
   function frame() {
     const el = document.getElementById('vt-country'), W = innerWidth, H = innerHeight; if (!sel || !el || el.hidden) return { fx: 0, fy: 0, aw: W, ah: H };
-    if (document.documentElement.classList.contains('pd-an')) { const ah = H - Math.max(150, H * 0.24); return { fx: 0, fy: 1 - ah / H, aw: W, ah }; } // nút đang mờ: chỉ chừa chỗ phụ đề
+    const an = document.documentElement.classList.contains('pd-an'), side = matchMedia(SIDE).matches;
+    if (an) { const sh = side ? 0 : subRoom(), ah = H - Math.max(150, H * 0.24, sh ? sh + 30 : 0); return { fx: 0, fy: 1 - ah / H, aw: W, ah }; } // nút đang mờ: chỉ chừa chỗ phụ đề
     const rc = el.getBoundingClientRect();
-    if (!matchMedia(SIDE).matches) { const top = 62, bot = Math.max(top + 120, rc.top - 6); return { fx: 0, fy: 1 - (top + bot) / H, aw: W, ah: bot - top }; }
+    if (!side) { const sh = subRoom(), top = 62, bot = Math.max(top + (sh ? 90 : 120), rc.top - 6 - (sh ? sh + 10 : 0)); return { fx: 0, fy: 1 - (top + bot) / H, aw: W, ah: bot - top }; }
     return { fx: -(rc.width + 12) / W, fy: 0, aw: W - rc.width - 24, ah: H - 24 };
   }
   const fitR = (bb, f) => { // r để nước chiếm ~80% vùng nhìn còn trống (chừa sheet)
@@ -65,12 +75,12 @@ export function initEarthScene(vt) {
     const c = data.byId[id]; if (!c) return; sel = id;
     const polys = layers.polysOf(id); layers.select(polys, id === 'VNM' ? vnIsl : null); pins.set(c, lang);
     emit('vt:scene', { scene: 'country', id }); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-    if (sel !== id) return; const bb = c.bbox, ll = bb ? [(bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2] : c.center || (c.capital && c.capital.ll) || [0, 0];
+    if (sel !== id) return; const bb = bbOf(id), ll = bb ? [(bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2] : c.center || (c.capital && c.capital.ll) || [0, 0];
     rig.to({ ...lookAt(ll[0], ll[1]), r: fitR(bb, frame()), ...frame() }, 1.5, 'io'); autoR = true;
     loadDetail(id).then((d) => { if (!d || sel !== id) return; const g = topoGeoms(d.topo, 'c').find((x) => x.id === id); if (g) layers.select(geomPolys(d.topo, g), id === 'VNM' ? vnIsl : null); });
   }
   function overview(keepView) {
-    sel = null; pins.clear(); layers.clear(); emit('vt:scene', { scene: 'earth' });
+    sel = null; peeked = null; pins.clear(); layers.clear(); emit('vt:scene', { scene: 'earth' });
     if (!keepView) rig.to({ r: Math.max(rig.s.r, overviewR()), fx: 0, fy: 0, roll: 0 }, 1.1, 'io');
   }
   const ray = (x, y) => { // điểm chạm trên cầu (toạ độ cục bộ của vỏ Trái Đất) hoặc null
@@ -146,8 +156,13 @@ export function initEarthScene(vt) {
     if (mode === 'pano') { e.stopImmediatePropagation(); leavePano(); } else if (sel) { e.stopImmediatePropagation(); overview(); } };
   addEventListener('vt:settings', (e) => { const l = e.detail && e.detail.lang; if (l && l !== lang) { lang = l; if (sel && pins) pins.set(data.byId[sel], lang); } });
   setInterval(() => { // sheet đổi nấc/xoay màn -> dựng lại khung
-    if (!sel || !ctx || scenes.active !== 'earth' || mode !== 'earth' || rig.tween || ctx.state !== 'earth') return; const f = frame();
-    if (Math.abs(f.fy - rig.s.fy) > 0.012 || Math.abs(f.fx - rig.s.fx) > 0.012) rig.to(autoR ? { ...f, r: fitR(data.byId[sel].bbox, f) } : f, 0.6, 'io'); }, 420);
+    if (!sel || !ctx || scenes.active !== 'earth' || mode !== 'earth' || ctx.state !== 'earth') return;
+    // màn dọc thấp/cỡ chữ lớn: thẻ + phụ đề không còn chỗ cho bản đồ -> thu thẻ về nấc nhỏ một lần (kéo lên lại được)
+    const card = document.getElementById('vt-country');
+    if (peeked !== sel && subRoom() && !document.documentElement.classList.contains('pd-an') && !matchMedia(SIDE).matches && card && card.dataset.detent === '1'
+      && innerHeight - card.offsetHeight - 57 - subH - 78 < 150) { peeked = sel; dispatchEvent(new CustomEvent('vt:ccard-peek')); }
+    if (rig.tween) return; const f = frame();
+    if (Math.abs(f.fy - rig.s.fy) > 0.012 || Math.abs(f.fx - rig.s.fx) > 0.012) rig.to(autoR ? { ...f, r: fitR(bbOf(sel), f) } : f, 0.6, 'io'); }, 420);
   import('./vt-mly.js').then((m) => m.initMly(vt)).catch((e) => console.error('vt-mly', e));
   ready(); const hash = location.hash.slice(1), L = document.getElementById('vt-load');
   if (hash === 'earth' || /^country-[A-Z]{3}$/.test(hash)) { // #earth, #country-VNM: mở thẳng (dùng để chụp/kiểm)
