@@ -1,9 +1,13 @@
 # STATE: Tin học v3 "lướt để hiểu" (nhánh tinhoc-va, worktree game-tinhoc)
 
 ## LÀM TIẾP TỪ ĐÂY (24/12 16:53)
-### b03 "Trạm phân loại" (agent riêng, bắt đầu 24/12 17:5x) — /tinhoc/luot/b03/
-- Mốc: [x] kịch bản; [ ] cảnh 1-2; [ ] cảnh 3-8; [ ] sổ tay + ảnh/clip/link; [ ] walk/extra/cổng; [ ] ảnh th-b03.jpg.
-- Chỉ tạo tệp mới (b03/, walk-b03.js, extra-b03.js, shot-b03.js) tới khi b09 được commit. Kết quả kiểm ở th-kiem/b03.
+### b03 "Trạm phân loại" (agent riêng) — /tinhoc/luot/b03/ — XONG bản đầu, chờ Opus/người dùng duyệt
+- [24/12 21:50] XONG đợt sửa, chờ Opus duyệt: màn ngang đóng khung sát + xưởng có chiều sâu; chữ máy trạm 2 to; trạm 4/6
+  phóng to trên điện thoại; hush() khi đổi trạm; lop-10/lessons/b03.js dòng 120 đã sửa. KHÔNG còn việc đang chạy.
+- Cổng vòng 3 (sau lần sửa cuối) ĐẠT hết: walk 11 cỡ (33 nhánh, fail []), extra-b03, sotay.js 4 cỡ, contrast,
+  inclusive P1:0 P2:0 P3:0, fs-squeeze 8 trạm, check-tinhoc-config. Kết quả: th-kiem/b03/cong-cuoi.txt. Ảnh: anh/th-b03.jpg.
+- Còn: sổ tay chờ bộ core/so/; tiếng (b03/audio.js) chưa nghe bằng tai; chưa commit. Trạm 2 ALL=1 (đủ nhánh sai) chưa chạy lại.
+- Bản b03 cũ trước đợt này chỉ có ở scratchpad (b03 chưa commit).
 - Kịch bản (một nhà máy, mỗi cảnh thêm một trạm, cách chạm khác nhau):
   1 "2 với 2 ra 22?!": chạm máy Cộng / máy Nối (cùng hai khối, hai đáp án).
   2 Bốn máy: kéo cần cẩu gắp đồ rơi, thả xuống máy; nhầm thì ra chuyện cười (bool("Minh An") = Đúng, ảnh thành ÿØÿà).
@@ -32,7 +36,7 @@ Chưa commit/push/deploy, không bump sw.js, không gắn menu. Trang noindex: /
 - [x] 1b. Sổ tay sống b05 (thay "Ghi lại"): mục lục + tìm, 8 trang ý, 3 trang "Gặp trong đề", in một trang.
 - [x] 2. b20 "Robot tưới vườn" (/tinhoc/luot/b20/): 8 cảnh trên một khu vườn, mã Python chạy bằng b20/py.js (so 1705 chương
       trình với python3 thật), ảnh 9:16 + clip + link thách, sổ tay 8 trang + 3 đề.
-- [ ] 3. b03 "Trạm phân loại": CHƯA LÀM (dừng ở mốc sạch sau b20)
+- [x] 3. b03 "Trạm phân loại" (/tinhoc/luot/b03/): 8 trạm trong một nhà máy, sổ tay 9 trang + 3 đề + in, ảnh/clip/link đố.
 
 ## Bảng đối chiếu ý bài gốc b05 -> trang sổ
 | Ý bài gốc (lop-10/lessons/b05.js, "Ghi lại" cũ) | Trang sổ | Cảnh dùng làm hình |
@@ -102,3 +106,22 @@ sổ tay 10 trang + 3 đề + in. Mã: luot/b09/ = scenes (truyện), art + vig.
 | Không tải bẻ khoá, không mở link lạ, quét ổ rời, giữ kín mật khẩu, dùng phần mềm diệt | 3, 4, 8 | Phòng chống |
 | Quick / Full (hơn 1 giờ) / Custom scan | 4 (nhánh quét) | Ba kiểu quét; đề 3 |
 | Melissa 1999, Code Red 2001, WannaCry 2017 | (không có cảnh riêng) | Sâu nổi tiếng (chạm năm) |
+
+## b03 "Trạm phân loại" (/tinhoc/luot/b03/)
+Mã luot/b03/ = main, world, kit (đồ 3D), types (luật máy, khớp python3), st1..st8 (mỗi trạm một tệp), share, sotay. Lưu: th-luot-b03.
+Kiểm: scripts/ngoaingu/luot/{walk-b03,extra-b03,shot-b03}.js; node sotay.js b03 ...
+
+## Bảng đối chiếu ý bài gốc b03 -> cảnh và trang sổ
+| Ý bài gốc (lop-10/lessons/b03.js) | Cảnh | Trang sổ |
+|---|---|---|
+| Kiểu quyết định phép xử lí | 1 hai với hai | Kiểu dữ liệu |
+| Bốn nhóm: số, văn bản, lôgic, đa phương tiện; 8,5 là số, tên là văn bản | 2 bốn máy | Bốn nhóm dữ liệu |
+| Ảnh, âm thanh cũng thành dãy bit | 2 (đọc ảnh như chữ) | Bốn nhóm, "Vì sao?" |
+| Số nguyên / số thực, lưu khác nhau (36 bạn, 1,52 m) | 3 thước đo | Số nguyên, số thực |
+| Văn bản là dãy kí tự, dấu cách cũng là kí tự | 4 chém chữ | Văn bản là dãy kí tự |
+| Mỗi kí tự một mã: A 65, a 97, 0 48, cách 32; hoa trước thường, lệch 32; C 67, G 71, K 75 | 5 đĩa mã | Mã ASCII; đề 1 |
+| ASCII 7 bit = 128, mở rộng 8 bit = 256 | 6 đèn | 7 bit và 8 bit; đề 2 |
+| Unicode: bảng mã chung, đủ tiếng Việt | 7 gửi tin | Unicode |
+| UTF-8: số byte | 7 cân chữ | UTF-8; đề 3 |
+| Giấy phép: ảnh, số hiệu, họ tên, còn hạn; số hiệu có thể coi là văn bản | 8 thẻ của em (ảnh, tên, tuổi, cao, còn hạn) | Thẻ nhiều kiểu (số hiệu ở "Vì sao?") |
+Sai trong bài gốc (CHƯA sửa bài gốc): "UTF-8: nguyên âm có dấu và đ thường 2 byte" và câu hỏi "chữ ê, đ" — ê, đ, ă đúng 2 byte, nhưng ở, ế, ệ… là 3 byte.

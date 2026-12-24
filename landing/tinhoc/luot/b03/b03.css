@@ -1,0 +1,20 @@
+/* Nhà máy: nền xanh cổ vịt có đèn ấm; chữ trắng; ô nhập tên nổi trên cảnh. */
+body { background: radial-gradient(120% 70% at 50% 8%, #2f7d86 0%, #16535c 45%, #0c2f36 100%); }
+.cap { top: calc(env(safe-area-inset-top) + 56px); }
+#namef { position: fixed; left: 0; right: 0; top: var(--ny, 130px); display: flex; justify-content: center; z-index: 3; pointer-events: none; }
+#name {
+  pointer-events: auto; width: min(14rem, 70vw); min-height: 44px; border: 0; border-radius: 22px; padding: 0 16px; text-align: center;
+  color: #10323a; background: #fff6df; font: 800 max(16px, 1.05rem)/1.2 ui-rounded, system-ui, sans-serif; box-shadow: 0 6px 16px rgba(3,20,25,.45);
+  user-select: text; -webkit-user-select: text;
+}
+#name::placeholder { color: #5a6b70; }
+#name:focus-visible { outline: 3px solid #7ff0ff; outline-offset: 2px; }
+.hot.wide { border-radius: 14px; }
+.hot.wide::after { border-radius: 14px; }
+.hot:focus-visible { outline: 3px solid #7ff0ff; outline-offset: -2px; }
+body.book #namef, body.book #top { display: none; }
+@media (orientation: portrait) and (max-height: 620px) {
+  .cap { top: calc(env(safe-area-inset-top) + 6px); left: 62px; right: 62px; min-height: 48px; font-size: 1.05rem; display: flex; align-items: center;
+    justify-content: center; }
+}
+body.book .cap { display: none; }

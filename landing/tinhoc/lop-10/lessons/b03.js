@@ -117,7 +117,7 @@ TH.defineLesson("b03", {
           {
             q: "UTF-8: chữ ê, đ dùng mấy byte?",
             options: [{ label: "1 byte" }, { label: "2 byte", ok: true }, { label: "8 byte" }, { label: "16 byte" }],
-            explain: "Chữ Latin không dấu 1 byte; nguyên âm có dấu và đ thường 2 byte; vài kí tự đặc biệt dài hơn.",
+            explain: "Chữ không dấu 1 byte; đ, ă, ê 2 byte; chữ hai dấu như ế, ở 3 byte.",
           },
         ],
       },
