@@ -225,14 +225,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://nightplay.vn/rung-xanh/ga-loi-trang/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/rung-xanh/ga-loi-trang/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/rung-xanh/ga-loi-trang/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/rung-xanh/ga-loi-trang/"/>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://nightplay.vn/rung-xanh/cong-xanh/</loc>
     <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/rung-xanh/cong-xanh/"/>
@@ -262,14 +254,6 @@
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/rung-xanh/ran-luc-xanh/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/rung-xanh/ran-luc-xanh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/rung-xanh/ran-luc-xanh/"/>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://nightplay.vn/rung-xanh/ech-cay-mep-trang/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/rung-xanh/ech-cay-mep-trang/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/rung-xanh/ech-cay-mep-trang/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/rung-xanh/ech-cay-mep-trang/"/>
     <priority>0.6</priority>
   </url>
   <url>
@@ -377,14 +361,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://nightplay.vn/rung-xanh/khi-dot-tay/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/rung-xanh/khi-dot-tay/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/rung-xanh/khi-dot-tay/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/rung-xanh/khi-dot-tay/"/>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://nightplay.vn/rung-xanh/tinh-tinh/</loc>
     <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/rung-xanh/tinh-tinh/"/>
@@ -401,19 +377,19 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://nightplay.vn/rung-xanh/okapi/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/rung-xanh/okapi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/rung-xanh/okapi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/rung-xanh/okapi/"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://nightplay.vn/rung-xanh/gau-nau/</loc>
     <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/rung-xanh/gau-nau/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/rung-xanh/gau-nau/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/rung-xanh/gau-nau/"/>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://nightplay.vn/rung-xanh/tuan-loc/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/rung-xanh/tuan-loc/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/rung-xanh/tuan-loc/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/rung-xanh/tuan-loc/"/>
     <priority>0.6</priority>
   </url>
   <url>
@@ -641,14 +617,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://nightplay.vn/en/rung-xanh/ga-loi-trang/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/rung-xanh/ga-loi-trang/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/rung-xanh/ga-loi-trang/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/rung-xanh/ga-loi-trang/"/>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://nightplay.vn/en/rung-xanh/cong-xanh/</loc>
     <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/rung-xanh/cong-xanh/"/>
@@ -678,14 +646,6 @@
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/rung-xanh/ran-luc-xanh/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/rung-xanh/ran-luc-xanh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/rung-xanh/ran-luc-xanh/"/>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://nightplay.vn/en/rung-xanh/ech-cay-mep-trang/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/rung-xanh/ech-cay-mep-trang/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/rung-xanh/ech-cay-mep-trang/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/rung-xanh/ech-cay-mep-trang/"/>
     <priority>0.6</priority>
   </url>
   <url>
@@ -793,14 +753,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://nightplay.vn/en/rung-xanh/khi-dot-tay/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/rung-xanh/khi-dot-tay/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/rung-xanh/khi-dot-tay/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/rung-xanh/khi-dot-tay/"/>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://nightplay.vn/en/rung-xanh/tinh-tinh/</loc>
     <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/rung-xanh/tinh-tinh/"/>
@@ -817,19 +769,19 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://nightplay.vn/en/rung-xanh/okapi/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/rung-xanh/okapi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/rung-xanh/okapi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/rung-xanh/okapi/"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://nightplay.vn/en/rung-xanh/gau-nau/</loc>
     <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/rung-xanh/gau-nau/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/rung-xanh/gau-nau/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/rung-xanh/gau-nau/"/>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://nightplay.vn/en/rung-xanh/tuan-loc/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/rung-xanh/tuan-loc/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/rung-xanh/tuan-loc/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/rung-xanh/tuan-loc/"/>
     <priority>0.6</priority>
   </url>
   <url>

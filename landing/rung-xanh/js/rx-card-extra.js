@@ -5,12 +5,14 @@ import { announcePlay, onOtherPlay } from '../../kham-pha/engine/js/kp-bus.js';
 import { route } from './rx-audio.js';
 import { aliasOf, lengthM, PERSON_M } from './rx-alias.js';
 import { layerOf } from './rx-layers.js';
+import { loadPhotos, photoFigure, photoCredit } from './rx-photos.js';
 
 const fmtLen = (m) => { const f = (n) => n.toLocaleString(S.lang === 'vi' ? 'vi-VN' : 'en-US', { maximumFractionDigits: 1 }); return m < 1 ? f(m * 100) + ' cm' : f(m) + ' m'; };
 const credit = (m, label) => h('li', null, h('b', null, label + ': '), `“${m.title}” — ${m.author}, ${m.license}. `, h('a', { href: m.sourceUrl, target: '_blank', rel: 'noopener' }, t('rx.source')));
 export async function createCardExtras(store, narr) {
   let sounds = {};
   try { for (const s of await (await fetch('audio/sounds.json')).json()) sounds[s.speciesId] = s; } catch (e) { sounds = {}; }
+  const photos = await loadPhotos();
   let audio = null, playing = null;
   const refresh = () => document.querySelectorAll('.rx-snd').forEach((b) => b.replaceWith(b._rebuild()));
   const stop = () => { if (audio) { audio.pause(); audio = null; } playing = null; refresh(); window.dispatchEvent(new CustomEvent('rx:voice', { detail: { on: false } })); };
@@ -32,9 +34,9 @@ export async function createCardExtras(store, narr) {
     return mk();
   }
   const modelLine = (sp, id, m) => {
-    if (!m) return h('p', { class: 'rx-model-line' }, t('rx.fallbackModel'));
-    if (!/^Xấp xỉ/.test(m.note || '')) return null;
-    const k = 'modelNote.' + id, txt = t(k) !== k ? t(k) : m.note.replace(/^Xấp xỉ:\s*/, '');
+    if (!m) return sp.id === 'dom-dom' ? h('p', { class: 'rx-model-line' }, t('rx.fallbackModel')) : h('p', { class: 'rx-model-line' }, t('rx.photoOnly'));
+    if (!/^(Xấp xỉ|Mô hình minh hoạ)/.test(m.note || '')) return null;
+    const k = 'modelNote.' + id, txt = t(k) !== k ? t(k) : m.note.replace(/^[^:]*:\s*/, '');
     return h('p', { class: 'rx-model-line' }, t('rx.modelNote', { text: txt }));
   };
   return {
@@ -45,6 +47,7 @@ export async function createCardExtras(store, narr) {
         h('span', { class: 'rx-cmp-bar' }, h('i', { class: cls, style: `width:${Math.max(2, (v / mx) * 100)}%` })), h('span', { class: 'rx-cmp-v' }, fmtLen(v)));
       const sub = al.substitute ? h('p', { class: 'rx-snd-note' }, t('rx.soundSubNote', { who: t('who.' + sp.id) })) : null;
       return [
+        al.model ? null : photoFigure(photos[sp.id], name),
         h('p', { class: 'rx-act' }, `${t('rx.act')}: ${t('rx.act' + sp.active)} · ${t('rx.layer')}: ${layerOf(sp)}`),
         h('section', { class: 'kp-grp rx-cmp', role: 'img', 'aria-label': t('rx.cmpAlt', { name, len: fmtLen(L) }) }, h('h3', { class: 'kp-grp-t' }, t('rx.compare')),
           row(t('rx.person'), PERSON_M, 'rx-person'), row(name, L, 'rx-sp')),
@@ -56,6 +59,7 @@ export async function createCardExtras(store, narr) {
     afterSources(sp) {
       const al = aliasOf(sp), m = store.meta[al.model], s = sounds[al.sound], items = [];
       if (m) items.push(credit(m, t('rx.model3d')));
+      else if (photos[sp.id]) items.push(photoCredit(photos[sp.id]));
       if (s) items.push(credit(s, t('rx.audio')));
       return items.length ? [h('section', { class: 'kp-grp' }, h('h3', { class: 'kp-grp-t' }, t('rx.credits')), h('ul', { class: 'kp-srcs' }, items))] : [];
     }

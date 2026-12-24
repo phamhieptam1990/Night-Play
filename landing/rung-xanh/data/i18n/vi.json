@@ -70,7 +70,13 @@
     "countSp": "{n} loài",
     "source": "nguồn",
     "narr": "Nghe lời kể",
-    "narrStop": "Dừng lời kể"
+    "narrStop": "Dừng lời kể",
+    "photo": "Ảnh",
+    "photoAlt": "Ảnh thật: {name}",
+    "photoOnly": "Chưa có mô hình 3D đúng loài này nên không đưa vào cảnh; đây là ảnh chụp thật.",
+    "photoPill": "Xem ảnh: {names}",
+    "photoList": "Loài ở đây (xem ảnh)",
+    "roost": "Đêm ở tầng này: chim đang đậu ngủ."
   },
   "who": {
     "khi-dot-tay": "tinh tinh",
@@ -82,7 +88,6 @@
   "modelNote": {
     "ca-sau-xiem": "cá sấu sông Nile, không phải cá sấu Xiêm.",
     "gau-ngua": "gấu đen Mỹ, thiếu mảng trắng chữ V ở ngực gấu ngựa.",
-    "khi-duoi-dai": "khỉ macaque Nhật, không phải khỉ đuôi dài.",
     "kien-vang": "kiến đỏ, kiến vàng màu cam và thon hơn.",
     "voi-rung-chau-phi": "voi savan châu Phi, voi rừng nhỏ hơn và ngà thẳng."
   }

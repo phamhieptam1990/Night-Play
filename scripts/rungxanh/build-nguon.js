@@ -20,6 +20,14 @@ zones.forEach(z => {
     body += '<ul>' + s.sources.map(x => '<li>' + link(x) + '</li>').join('') + '</ul></div>\n';
   });
 });
+// ghi công mô hình 3D và ảnh (loài chưa có mô hình)
+const models = rd('models/models.json'), photos = rd('data/photos.json');
+const names = Object.fromEntries(sp.map((s) => [s.id, s.name.vi]));
+const cred = (id, o) => '<li><b>' + esc(names[id]) + ':</b> “' + esc(o.title) + '” — ' + esc(o.author) + ', ' + esc(o.license) + '. ' + link({ url: o.sourceUrl, title: 'nguồn' })
+  + (o.note ? ' ' + esc(o.note) : '') + '</li>';
+body += '<h2>Mô hình 3D</h2>\n<ul>' + models.filter((m) => names[m.speciesId]).map((m) => cred(m.speciesId, m)).join('\n') + '</ul>\n';
+body += '<h2>Ảnh thật</h2>\n<p class="mut">Loài chưa có mô hình 3D đúng thì không đưa vào cảnh; thẻ loài dùng ảnh từ Wikimedia Commons (đã thu nhỏ).</p>\n<ul>'
+  + Object.entries(photos).map(([id, p]) => cred(id, p)).join('\n') + '</ul>\n';
 const nvn = sp.filter(s => s.region === 'vn').length;
 const html = `<!DOCTYPE html>
 <html lang="vi">

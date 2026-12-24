@@ -40,7 +40,7 @@
   "sourceUrl": "https://sketchfab.com/3d-models/indian-gaur-640e13903fff49bda7f3d178c8212c68",
   "title": "Indian Gaur",
   "attribution": "\"Indian Gaur\" by Rainbow Yoshi Gun (https://sketchfab.com/3d-models/indian-gaur-640e13903fff49bda7f3d178c8212c68) is licensed under CC BY 4.0",
-  "note": "T\u0129nh, kh\u00f4ng animation."
+  "note": "Tĩnh, không animation."
  },
  {
   "speciesId": "ca-sau-xiem",
@@ -68,7 +68,7 @@
   "sourceUrl": "https://sketchfab.com/3d-models/nile-crocodile-crocodylus-niloticus-animated-e1c06a4e9d7044a1a72f4e5933b1a5a2",
   "title": "Nile Crocodile (Crocodylus niloticus) Animated",
   "attribution": "\"Nile Crocodile (Crocodylus niloticus) Animated\" by Animal Animator (https://sketchfab.com/3d-models/nile-crocodile-crocodylus-niloticus-animated-e1c06a4e9d7044a1a72f4e5933b1a5a2) is licensed under CC BY 4.0",
-  "note": "X\u1ea5p x\u1ec9: c\u00e1 s\u1ea5u s\u00f4ng Nile (kh\u00f4ng ph\u1ea3i c\u00e1 s\u1ea5u Xi\u00eam)."
+  "note": "Xấp xỉ: cá sấu sông Nile (không phải cá sấu Xiêm)."
  },
  {
   "speciesId": "cay-chuoi-rung",
@@ -151,6 +151,27 @@
   "attribution": "\"Tropical Plant\" by alint (https://sketchfab.com/3d-models/tropical-plant-3ee280726f1f496e9b2377d43b4cbb2d) is licensed under CC BY 4.0"
  },
  {
+  "speciesId": "cong-xanh",
+  "file": "cong-xanh.glb",
+  "tris": 19987,
+  "sizeKB": 540,
+  "animations": [],
+  "size": [
+   0.293,
+   0.718,
+   0.983
+  ],
+  "scale": 1.11857,
+  "forward": "+z",
+  "scaleMeters": 1.1,
+  "note": "Mô hình minh hoạ: công Ấn Độ (họ hàng, cổ xanh lam; công lục cổ xanh lục).",
+  "author": "Pigcraft",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/indian-peacock-fanned-tail-bird-4b19815633eb40c781f5aa03d30243ba",
+  "title": "Indian Peacock – Fanned Tail Bird",
+  "attribution": "\"Indian Peacock – Fanned Tail Bird\" by Pigcraft (https://sketchfab.com/3d-models/indian-peacock-fanned-tail-bird-4b19815633eb40c781f5aa03d30243ba) is licensed under CC BY 4.0"
+ },
+ {
   "speciesId": "cu-lon",
   "file": "cu-lon.glb",
   "tris": 19998,
@@ -226,33 +247,12 @@
   "scale": 0.61852,
   "forward": "-x",
   "scaleMeters": 0.03,
-  "note": "M\u00f4 h\u00ecnh minh ho\u1ea1: d\u1ebf Teleogryllus emma (b\u1ea3n qu\u00e9t, h\u1ecd h\u00e0ng d\u1ebf m\u00e8n).",
+  "note": "Mô hình minh hoạ: dế Teleogryllus emma (bản quét, họ hàng dế mèn).",
   "author": "ffish.asia / floraZia.com",
   "license": "CC0",
   "sourceUrl": "https://sketchfab.com/3d-models/cc0-emma-field-cricket-t-emma-718fb6335a1c4b01a3a8a92d835d3020",
-  "title": "CC0 \u30a8\u30f3\u30de\u30b3\u30aa\u30ed\u30ae \ud83e\udd97 \u2640 Emma Field Cricket, T. emma",
-  "attribution": "\"CC0 \u30a8\u30f3\u30de\u30b3\u30aa\u30ed\u30ae \ud83e\udd97 \u2640 Emma Field Cricket, T. emma\" by ffish.asia / floraZia.com (https://sketchfab.com/3d-models/cc0-emma-field-cricket-t-emma-718fb6335a1c4b01a3a8a92d835d3020) is licensed under CC0"
- },
- {
-  "speciesId": "ech-cay-mep-trang",
-  "file": "ech-cay-mep-trang.glb",
-  "tris": 15380,
-  "sizeKB": 113,
-  "animations": [],
-  "size": [
-   1.417,
-   0.59,
-   0.619
-  ],
-  "scale": 0.04938,
-  "forward": "-x",
-  "scaleMeters": 0.07,
-  "note": "M\u00f4 h\u00ecnh minh ho\u1ea1: \u1ebfch c\u00e2y xanh.",
-  "author": "AlexGiardiniere",
-  "license": "CC BY 4.0",
-  "sourceUrl": "https://sketchfab.com/3d-models/green-tree-frog-a09b3677859f471bab24c5f6cfbeb8cb",
-  "title": "Green Tree Frog",
-  "attribution": "\"Green Tree Frog\" by AlexGiardiniere (https://sketchfab.com/3d-models/green-tree-frog-a09b3677859f471bab24c5f6cfbeb8cb) is licensed under CC BY 4.0"
+  "title": "CC0 エンマコオロギ 🦗 ♀ Emma Field Cricket, T. emma",
+  "attribution": "\"CC0 エンマコオロギ 🦗 ♀ Emma Field Cricket, T. emma\" by ffish.asia / floraZia.com (https://sketchfab.com/3d-models/cc0-emma-field-cricket-t-emma-718fb6335a1c4b01a3a8a92d835d3020) is licensed under CC0"
  },
  {
   "speciesId": "ech-phi-tieu-nhuom",
@@ -273,28 +273,7 @@
   "sourceUrl": "https://sketchfab.com/3d-models/poison-dart-frog-0413d92d70f24a68b3afe8643301c515",
   "title": "Poison Dart Frog",
   "attribution": "\"Poison Dart Frog\" by DJMiddi (https://sketchfab.com/3d-models/poison-dart-frog-0413d92d70f24a68b3afe8643301c515) is licensed under CC BY 4.0",
-  "note": "T\u0129nh."
- },
- {
-  "speciesId": "ga-loi-trang",
-  "file": "ga-loi-trang.glb",
-  "tris": 19998,
-  "sizeKB": 675,
-  "animations": [],
-  "size": [
-   1.896,
-   1.835,
-   1.592
-  ],
-  "scale": 0.36924,
-  "forward": "+z",
-  "scaleMeters": 0.7,
-  "note": "M\u00f4 h\u00ecnh minh ho\u1ea1: g\u00e0 l\u00f4i v\u00e0ng.",
-  "author": "iRahulRajput",
-  "license": "CC BY 4.0",
-  "sourceUrl": "https://sketchfab.com/3d-models/golden-pheasant-f9b3decb485c4a7c9d97cf70b17cbd29",
-  "title": "Golden Pheasant",
-  "attribution": "\"Golden Pheasant\" by iRahulRajput (https://sketchfab.com/3d-models/golden-pheasant-f9b3decb485c4a7c9d97cf70b17cbd29) is licensed under CC BY 4.0"
+  "note": "Tĩnh."
  },
  {
   "speciesId": "gau-nau",
@@ -339,7 +318,7 @@
   "sourceUrl": "https://sketchfab.com/3d-models/american-black-bear-7c304db470dc4b9f801acf587962f1e5",
   "title": "American Black Bear",
   "attribution": "\"American Black Bear\" by ucdavisterc (https://sketchfab.com/3d-models/american-black-bear-7c304db470dc4b9f801acf587962f1e5) is licensed under CC BY 4.0",
-  "note": "X\u1ea5p x\u1ec9: g\u1ea5u \u0111en M\u1ef9 (thi\u1ebfu m\u1ea3ng tr\u1eafng ch\u1eef V \u1edf ng\u1ef1c g\u1ea5u ng\u1ef1a)."
+  "note": "Xấp xỉ: gấu đen Mỹ (thiếu mảng trắng chữ V ở ngực gấu ngựa)."
  },
  {
   "speciesId": "ho-mang-chua",
@@ -365,7 +344,7 @@
   "scale": 30.53529,
   "forward": "+x",
   "scaleMeters": 2,
-  "note": "M\u00f4 h\u00ecnh minh ho\u1ea1: r\u1eafn h\u1ed5 mang (m\u00e0o b\u1ea1nh), c\u00f3 animation.",
+  "note": "Mô hình minh hoạ: rắn hổ mang đeo kính (Naja), họ hàng; không phải hổ mang chúa.",
   "author": "Miguelangelo Rosario",
   "license": "CC BY 4.0",
   "sourceUrl": "https://sketchfab.com/3d-models/cobra-b15833b5d1314dce8cdc297cb5dd6c0f",
@@ -414,55 +393,12 @@
   "scale": 0.6,
   "forward": "-z",
   "scaleMeters": 1.2,
-  "note": "T\u01b0 th\u1ebf bay, kh\u00f4ng animation.",
+  "note": "Tư thế bay, không animation.",
   "author": "iRahulRajput",
   "license": "CC BY 4.0",
   "sourceUrl": "https://sketchfab.com/3d-models/bird-flying-pose-3d-model-free-8db9c6d9a1d646188ccb006b284f0fa6",
   "title": "Bird flying pose 3d model free",
   "attribution": "\"Bird flying pose 3d model free\" by iRahulRajput (https://sketchfab.com/3d-models/bird-flying-pose-3d-model-free-8db9c6d9a1d646188ccb006b284f0fa6) is licensed under CC BY 4.0"
- },
- {
-  "speciesId": "khi-dot-tay",
-  "file": "khi-dot-tay.glb",
-  "tris": 4642,
-  "sizeKB": 95,
-  "animations": [
-   "Idle"
-  ],
-  "size": [
-   0.015,
-   0.012,
-   0.005
-  ],
-  "scale": 104.24583,
-  "forward": "+z",
-  "scaleMeters": 1.6,
-  "author": "Player 1 The SFM Animator",
-  "license": "CC BY 4.0",
-  "sourceUrl": "https://sketchfab.com/3d-models/gorilla-4cace1a21e33412480be8dcef08fbc96",
-  "title": "Gorilla",
-  "attribution": "\"Gorilla\" by Player 1 The SFM Animator (https://sketchfab.com/3d-models/gorilla-4cace1a21e33412480be8dcef08fbc96) is licensed under CC BY 4.0"
- },
- {
-  "speciesId": "khi-duoi-dai",
-  "file": "khi-duoi-dai.glb",
-  "tris": 9762,
-  "sizeKB": 511,
-  "animations": [],
-  "size": [
-   1.299,
-   1.897,
-   1.328
-  ],
-  "scale": 0.23723,
-  "forward": "+z",
-  "scaleMeters": 0.45,
-  "author": "iRahulRajput",
-  "license": "CC BY 4.0",
-  "sourceUrl": "https://sketchfab.com/3d-models/low-poly-monkey-animal-3d-model-free-8f51cae31777483a93cbe4c68729e755",
-  "title": "Low poly monkey animal 3d model free",
-  "attribution": "\"Low poly monkey animal 3d model free\" by iRahulRajput (https://sketchfab.com/3d-models/low-poly-monkey-animal-3d-model-free-8f51cae31777483a93cbe4c68729e755) is licensed under CC BY 4.0",
-  "note": "X\u1ea5p x\u1ec9: kh\u1ec9 macaque Nh\u1eadt (kh\u00f4ng ph\u1ea3i kh\u1ec9 \u0111u\u00f4i d\u00e0i); t\u0129nh."
  },
  {
   "speciesId": "kien-vang",
@@ -485,27 +421,49 @@
   "sourceUrl": "https://sketchfab.com/3d-models/ant-dab7080251674ef98fc83b7604be2ffc",
   "title": "ANT",
   "attribution": "\"ANT\" by MAXDESIGN-3D (https://sketchfab.com/3d-models/ant-dab7080251674ef98fc83b7604be2ffc) is licensed under CC BY 4.0",
-  "note": "X\u1ea5p x\u1ec9: ki\u1ebfn \u0111\u1ecf (ki\u1ebfn v\u00e0ng Oecophylla m\u00e0u cam, thon h\u01a1n)."
+  "note": "Xấp xỉ: kiến đỏ (kiến vàng Oecophylla màu cam, thon hơn)."
  },
  {
   "speciesId": "luoi-ba-ngon",
   "file": "luoi-ba-ngon.glb",
-  "tris": 20000,
-  "sizeKB": 235,
+  "tris": 19998,
+  "sizeKB": 470,
   "animations": [],
   "size": [
-   1.401,
-   1.997,
-   1.043
+   1.042,
+   1.889,
+   0.751
   ],
-  "scale": 0.30042,
+  "scale": 0.31761,
   "forward": "+z",
   "scaleMeters": 0.6,
-  "author": "neil.saou",
+  "note": "Mô hình minh hoạ: lười ba ngón, tư thế treo cành.",
+  "author": "iRahulRajput",
   "license": "CC BY 4.0",
-  "sourceUrl": "https://sketchfab.com/3d-models/sloth-t-pose-b6a61f8fd47c48d29162fdaa1b65c3f7",
-  "title": "Sloth t-pose",
-  "attribution": "\"Sloth t-pose\" by neil.saou (https://sketchfab.com/3d-models/sloth-t-pose-b6a61f8fd47c48d29162fdaa1b65c3f7) is licensed under CC BY 4.0"
+  "sourceUrl": "https://sketchfab.com/3d-models/sloth-with-arms-raised-3ee1b60007f741139a98c751fe5ce150",
+  "title": "Sloth with Arms Raised",
+  "attribution": "\"Sloth with Arms Raised\" by iRahulRajput (https://sketchfab.com/3d-models/sloth-with-arms-raised-3ee1b60007f741139a98c751fe5ce150) is licensed under CC BY 4.0"
+ },
+ {
+  "speciesId": "okapi",
+  "file": "okapi.glb",
+  "tris": 20000,
+  "sizeKB": 290,
+  "animations": [],
+  "size": [
+   0.468,
+   0.498,
+   0.312
+  ],
+  "scale": 4.019,
+  "forward": "-x",
+  "scaleMeters": 2,
+  "note": "Mô hình minh hoạ: tượng okapi tỉ lệ nhỏ của bảo tàng.",
+  "author": "Museo [UV] Historia Natural",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/okapi-okapia-johnstoni-1558a109f9e949ea8f9c8370a6e50ebe",
+  "title": "Okapi (Okapia johnstoni)",
+  "attribution": "\"Okapi (Okapia johnstoni)\" by Museo [UV] Historia Natural (https://sketchfab.com/3d-models/okapi-okapia-johnstoni-1558a109f9e949ea8f9c8370a6e50ebe) is licensed under CC BY 4.0"
  },
  {
   "speciesId": "ran-luc-xanh",
@@ -521,7 +479,7 @@
   "scale": 0.40153,
   "forward": "+z",
   "scaleMeters": 0.8,
-  "note": "M\u00f4 h\u00ecnh minh ho\u1ea1: r\u1eafn xanh cu\u1ed9n.",
+  "note": "Mô hình minh hoạ: rắn xanh cuộn.",
   "author": "lehipo",
   "license": "CC BY 4.0",
   "sourceUrl": "https://sketchfab.com/3d-models/ultra-realistic-3d-snake-model-2530872ea5c2406a9d8eadc176d9fd55",
@@ -546,28 +504,29 @@
   "license": "CC BY 4.0",
   "sourceUrl": "https://sketchfab.com/3d-models/low-poly-realistic-squirrel-flying-3d-model-free-ccdda36965f14eb7ad8ffbf4cb01d353",
   "title": "Low poly Realistic Squirrel Flying 3d Model Free",
-  "attribution": "\"Low poly Realistic Squirrel Flying 3d Model Free\" by iRahulRajput (https://sketchfab.com/3d-models/low-poly-realistic-squirrel-flying-3d-model-free-ccdda36965f14eb7ad8ffbf4cb01d353) is licensed under CC BY 4.0"
+  "attribution": "\"Low poly Realistic Squirrel Flying 3d Model Free\" by iRahulRajput (https://sketchfab.com/3d-models/low-poly-realistic-squirrel-flying-3d-model-free-ccdda36965f14eb7ad8ffbf4cb01d353) is licensed under CC BY 4.0",
+  "note": "Xấp xỉ: sóc bay nhỏ Bắc Mỹ (sóc bay lớn to hơn, sẫm hơn)."
  },
  {
   "speciesId": "te-te-java",
   "file": "te-te-java.glb",
-  "tris": 19998,
-  "sizeKB": 285,
+  "tris": 19071,
+  "sizeKB": 515,
   "animations": [],
   "size": [
-   22862.697,
-   12077.801,
-   7737.188
+   0.472,
+   0.573,
+   1
   ],
-  "scale": 3e-05,
-  "forward": "+x",
+  "scale": 0.8,
+  "forward": "+z",
   "scaleMeters": 0.8,
-  "note": "M\u00f4 h\u00ecnh minh ho\u1ea1: t\u00ea t\u00ea Congo (b\u1ea3n qu\u00e9t 3D th\u1eadt).",
-  "author": "jeremyhills",
+  "note": "Mô hình minh hoạ: tê tê (không riêng loài Java).",
+  "author": "iRahulRajput",
   "license": "CC BY 4.0",
-  "sourceUrl": "https://sketchfab.com/3d-models/congo-pangolin-2000b7b8515e4f9bbb601a5522b613e7",
-  "title": "Congo Pangolin",
-  "attribution": "\"Congo Pangolin\" by jeremyhills (https://sketchfab.com/3d-models/congo-pangolin-2000b7b8515e4f9bbb601a5522b613e7) is licensed under CC BY 4.0"
+  "sourceUrl": "https://sketchfab.com/3d-models/pangolins-mammal-3d-model-free-ecc4940b7f6140509ffcbea72b6e84c0",
+  "title": "Pangolins Mammal 3d model free",
+  "attribution": "\"Pangolins Mammal 3d model free\" by iRahulRajput (https://sketchfab.com/3d-models/pangolins-mammal-3d-model-free-ecc4940b7f6140509ffcbea72b6e84c0) is licensed under CC BY 4.0"
  },
  {
   "speciesId": "tinh-tinh",
@@ -652,27 +611,6 @@
   "attribution": "\"Toucan\" by SidewalkNZ (https://sketchfab.com/3d-models/toucan-77a6b9af1ae5436899ef258aebd677c2) is licensed under CC BY 4.0"
  },
  {
-  "speciesId": "tuan-loc",
-  "file": "tuan-loc.glb",
-  "tris": 16464,
-  "sizeKB": 447,
-  "animations": [],
-  "size": [
-   0.04,
-   0.068,
-   0.05
-  ],
-  "scale": 29.4677,
-  "forward": "+z",
-  "scaleMeters": 2,
-  "note": "M\u00f4 h\u00ecnh minh ho\u1ea1: h\u01b0\u01a1u s\u1eebng tu\u1ea7n l\u1ed9c.",
-  "author": "soufiane oujihi",
-  "license": "CC BY 4.0",
-  "sourceUrl": "https://sketchfab.com/3d-models/reindeer-3d-c98bb7b411274b4887bb6d12b4a657f2",
-  "title": "Reindeer 3D",
-  "attribution": "\"Reindeer 3D\" by soufiane oujihi (https://sketchfab.com/3d-models/reindeer-3d-c98bb7b411274b4887bb6d12b4a657f2) is licensed under CC BY 4.0"
- },
- {
   "speciesId": "vet-do-ara",
   "file": "vet-do-ara.glb",
   "tris": 1136,
@@ -695,27 +633,6 @@
   "sourceUrl": "https://sketchfab.com/3d-models/scarlet-macaw-0bb61160866b4811bd79b6d11e3d8907",
   "title": "Scarlet Macaw",
   "attribution": "\"Scarlet Macaw\" by Mateus Schwaab (https://sketchfab.com/3d-models/scarlet-macaw-0bb61160866b4811bd79b6d11e3d8907) is licensed under CC BY 4.0"
- },
- {
-  "speciesId": "voc-cha-va-chan-xam",
-  "file": "voc-cha-va-chan-xam.glb",
-  "tris": 19970,
-  "sizeKB": 592,
-  "animations": [],
-  "size": [
-   1.204,
-   1.89,
-   0.924
-  ],
-  "scale": 0.37041,
-  "forward": "+z",
-  "scaleMeters": 0.7,
-  "note": "M\u00f4 h\u00ecnh minh ho\u1ea1: vo\u1ecdc langur x\u00e1m.",
-  "author": "iRahulRajput",
-  "license": "CC BY 4.0",
-  "sourceUrl": "https://sketchfab.com/3d-models/langoor-langur-3d-model-free-e0fb2181f5664d938754992efbcb0a40",
-  "title": "Langoor langur 3d model free",
-  "attribution": "\"Langoor langur 3d model free\" by iRahulRajput (https://sketchfab.com/3d-models/langoor-langur-3d-model-free-e0fb2181f5664d938754992efbcb0a40) is licensed under CC BY 4.0"
  },
  {
   "speciesId": "voi-chau-a",
@@ -779,7 +696,7 @@
   "sourceUrl": "https://sketchfab.com/3d-models/african-elephant-facb060916534e7eae8e6a5a8056185f",
   "title": "African Elephant",
   "attribution": "\"African Elephant\" by Joseph AYYAD (https://sketchfab.com/3d-models/african-elephant-facb060916534e7eae8e6a5a8056185f) is licensed under CC BY 4.0",
-  "note": "X\u1ea5p x\u1ec9: voi savan ch\u00e2u Phi (voi r\u1eebng nh\u1ecf h\u01a1n, ng\u00e0 th\u1eb3ng)."
+  "note": "Xấp xỉ: voi savan châu Phi (voi rừng nhỏ hơn, ngà thẳng)."
  },
  {
   "speciesId": "yeng",

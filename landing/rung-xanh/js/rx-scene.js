@@ -10,6 +10,7 @@ import { createFlies } from './rx-light.js';
 import { createCrowd } from './rx-crowd.js';
 import { createStore, modelsFor } from './rx-models.js';
 import { posOf } from './rx-zones.js';
+import { aliasOf, presentAt } from './rx-alias.js';
 
 const CAM_Z = 12, LIFT = 2.4;   // khoảng cách mặc định; máy quay cao hơn độ cao đứng 2,4 m
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -44,7 +45,8 @@ export async function createScene(canvas, species, { night = false } = {}) {
     clearTimeout(timer); env?.degrade(quality.degrade); moving = settle;   // đang kéo: máy chỉ leo, chưa đóng khung
     timer = setTimeout(() => { fit(); moving = false; store.want(modelsFor(species, h, isNight, store, allow));
       env?.setHeight(h + LIFT); const n = crowd.rebuild(h, isNight, allow, view(), (env?.tris() || 0) + 8000); frame();
-      window.dispatchEvent(new CustomEvent('rx:crowd', { detail: { n } })); }, settle ? 260 : 0);
+      const now = presentAt(species, h, isNight, allow), photos = now.list.filter((s) => !aliasOf(s).model && s.id !== 'dom-dom');
+      window.dispatchEvent(new CustomEvent('rx:crowd', { detail: { n, photos, roost: now.roost, pending: now.list.some((s) => aliasOf(s).model && !store.get(aliasOf(s).model)) } })); }, settle ? 260 : 0);
   }
   function pointerWorld(cx, cy) { _v.set((cx / innerWidth) * 2 - 1, -(cy / innerHeight) * 2 + 1, 0.5).unproject(camera).sub(camera.position).normalize();
     pointer.copy(camera.position).addScaledVector(_v, camera.position.z / -_v.z); }

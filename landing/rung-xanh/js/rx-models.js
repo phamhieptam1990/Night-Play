@@ -1,12 +1,12 @@
 // Kho mô hình .glb của loài theo tầng: chỉ nạp loài ở độ cao hiện tại ±12 m đang hoạt động (hàng đợi 2 tệp một lúc), thả bộ nhớ khi đi xa.
 // Cây/lá của cảnh nằm ở env/ (js/env); các cay-*.glb cũ không còn được vẽ. Kho vẫn đọc models.json để lấy ghi công + tỉ lệ.
 import { loadGLB, dropGLB, makeModel } from '../../kham-pha/engine/fauna/kp-gltf.js';
-import { aliasOf, range, activeNow } from './rx-alias.js';
+import { aliasOf, presentAt } from './rx-alias.js';
 
 const BASE = 'models/';
 // clip hoạt ảnh chọn theo tên (mặc định lấy clip bơi/đầu tiên dùng được)
 const OPTS = { 'tinh-tinh': { clip: /^walk$/i }, 'voi-chau-a': { clip: /\|walk\|/i }, 'voi-rung-chau-phi': { clip: /\|walk$/i }, 'ca-sau-xiem': { clip: /^walk/i },
-  'tu-can-toco': { clip: /flying/i }, 'vet-do-ara': { clip: /fly/i }, 'ho-siberia': { clip: /^walk$/i }, 'khi-dot-tay': { clip: /idle/i }, 'gau-nau': { speed: 1 } };
+  'tu-can-toco': { clip: /flying/i }, 'vet-do-ara': { clip: /fly/i }, 'ho-siberia': { clip: /^walk$/i }, 'gau-nau': { speed: 1 }, 'ho-mang-chua': { clip: /^IdleLoop$/ } };
 
 export async function createStore() {
   let meta = {};
@@ -38,13 +38,12 @@ export async function createStore() {
     }
   };
 }
-// các mô hình cần ở độ cao h: loài trong cửa sổ ±12 m, đang hoạt động, thuộc khu đang chọn
+// các mô hình cần ở độ cao h: loài thức (hoặc đang ngủ) trong cửa sổ và ±12 m quanh đó, thuộc khu đang chọn
 export function modelsFor(species, h, night, store, allow) {
-  const out = [], seen = new Set();
-  for (const sp of species) {
-    const r = range(sp), id = aliasOf(sp).model;
-    if (!id || seen.has(id) || !store.has(id) || !allow(sp) || !activeNow(sp, night) || r.max < h - 12 || r.min > h + 12) continue;
-    seen.add(id); out.push(id);
+  const out = new Set();
+  for (const d of [0, -7, 7]) for (const sp of presentAt(species, h + d, night, allow).list) {
+    const id = aliasOf(sp).model;
+    if (id && store.has(id)) out.add(id);
   }
-  return out;
+  return [...out];
 }

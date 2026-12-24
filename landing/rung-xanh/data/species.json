@@ -149,7 +149,7 @@
    "vnRedList": null,
    "move": "climb",
    "bioluminescent": false,
-   "has3d": true,
+   "has3d": false,
    "sound": null,
    "facts": {
     "vi": [
@@ -172,8 +172,7 @@
      "title": "IUCN Red List (tìm theo tên khoa học): Pygathrix cinerea",
      "url": "https://www.iucnredlist.org/search?query=Pygathrix%20cinerea"
     }
-   ],
-   "model": "voc-cha-va-chan-xam.glb"
+   ]
   },
   {
    "id": "vuon-den-ma-trang",
@@ -739,7 +738,7 @@
    "vnRedList": null,
    "move": "walk4",
    "bioluminescent": false,
-   "has3d": true,
+   "has3d": false,
    "sound": null,
    "facts": {
     "vi": [
@@ -762,8 +761,7 @@
      "title": "IUCN Red List (tìm theo tên khoa học): Lophura nycthemera",
      "url": "https://www.iucnredlist.org/search?query=Lophura%20nycthemera"
     }
-   ],
-   "model": "ga-loi-trang.glb"
+   ]
   },
   {
    "id": "cong-xanh",
@@ -797,7 +795,8 @@
    "vnRedList": null,
    "move": "walk4",
    "bioluminescent": false,
-   "has3d": false,
+   "has3d": true,
+   "model": "cong-xanh.glb",
    "sound": null,
    "facts": {
     "vi": [
@@ -855,8 +854,7 @@
    "vnRedList": null,
    "move": "climb",
    "bioluminescent": false,
-   "has3d": true,
-   "model": "khi-duoi-dai.glb",
+   "has3d": false,
    "sound": null,
    "facts": {
     "vi": [
@@ -1029,7 +1027,7 @@
    "vnRedList": null,
    "move": "climb",
    "bioluminescent": false,
-   "has3d": true,
+   "has3d": false,
    "sound": null,
    "facts": {
     "vi": [
@@ -1052,8 +1050,7 @@
      "title": "IUCN Red List (tìm theo tên khoa học): Polypedates leucomystax",
      "url": "https://www.iucnredlist.org/search?query=Polypedates%20leucomystax"
     }
-   ],
-   "model": "ech-cay-mep-trang.glb"
+   ]
   },
   {
    "id": "dom-dom",
@@ -2134,8 +2131,7 @@
    "vnRedList": null,
    "move": "walk4",
    "bioluminescent": false,
-   "has3d": true,
-   "model": "khi-dot-tay.glb",
+   "has3d": false,
    "sound": null,
    "facts": {
     "vi": [
@@ -2310,7 +2306,8 @@
    "vnRedList": null,
    "move": "walk4",
    "bioluminescent": false,
-   "has3d": false,
+   "has3d": true,
+   "model": "okapi.glb",
    "sound": null,
    "facts": {
     "vi": [
@@ -2484,7 +2481,7 @@
    "vnRedList": null,
    "move": "walk4",
    "bioluminescent": false,
-   "has3d": true,
+   "has3d": false,
    "sound": null,
    "facts": {
     "vi": [
@@ -2507,8 +2504,7 @@
      "title": "IUCN Red List (tìm theo tên khoa học): Rangifer tarandus",
      "url": "https://www.iucnredlist.org/search?query=Rangifer%20tarandus"
     }
-   ],
-   "model": "tuan-loc.glb"
+   ]
   },
   {
    "id": "ho-siberia",

@@ -12,7 +12,8 @@ import { initHeightBar } from './rx-height.js';
 import { layerAt } from './rx-zones.js';
 import { layerName } from './rx-layers.js';
 import { openRegions, allowFor, regionName } from './rx-regions.js';
-import { range, activeNow } from './rx-alias.js';
+import { range, activeNow, aliasOf } from './rx-alias.js';
+import { initPhotoPill } from './rx-photos.js';
 
 export function initUI(species, scene, layers, { extras, ambient, night, narr }) {
   const root = h('div', { class: 'kp-ui2', id: 'kp-ui' }); document.body.append(root);
@@ -20,7 +21,7 @@ export function initUI(species, scene, layers, { extras, ambient, night, narr })
   const layerSpan = h('span', { role: 'button', tabindex: '0', class: 'rx-layer-btn' }), navt = h('div', { class: 'kp-navt kp-in', 'aria-live': 'polite' }, layerSpan);
   const tod = h('button', { class: 'kp-circ rx-tod', type: 'button' }), region = h('button', { class: 'rx-region', type: 'button' });
   const mascot = h('img', { class: 'kp-mascot', src: 'img/mascot.svg', alt: '', width: '64', height: '64' }); mascot.addEventListener('error', () => mascot.remove());
-  const emptyHint = h('div', { class: 'rx-empty', role: 'status', hidden: true });
+  const pill = initPhotoPill((sp) => show(sp, true));
   const journal = makeJournal('rung-xanh', species), card = initCard(root, { extras, onClose: () => { extras.stop(); narr.stopIf('sp-'); } });
   const toast = h('div', { class: 'kp-toast', role: 'status' }); document.body.append(toast);
   let tt = 0, regionId = S.region || 'all', isNight = night;
@@ -36,7 +37,7 @@ export function initUI(species, scene, layers, { extras, ambient, night, narr })
   const setRegion = async (id) => { regionId = id; await setSetting({ region: id }); paintRegion(); applyAll(); };
   tod.addEventListener('click', async () => { await setNight(!isNight); if (isNight) narr.once('night'); });
   region.addEventListener('click', () => openRegions(region, regionId, setRegion, narr));
-  window.addEventListener('rx:crowd', (e) => { emptyHint.hidden = e.detail.n > 0; emptyHint.textContent = t('rx.emptyHere'); });
+  window.addEventListener('rx:crowd', (e) => pill.paint(e.detail));
   // nhãn tầng → thẻ tầng (ánh sáng, độ ẩm, nguồn)
   const layerSheet = () => { const z = layers.byId[layerAt(bar.height).id]; if (!z) return;
     const key = 'zone-' + z.id;
@@ -53,7 +54,7 @@ export function initUI(species, scene, layers, { extras, ambient, night, narr })
     const r = range(sp); bar.set((r.min + r.max) / 2);
     if (!activeNow(sp, isNight)) await setNight(sp.active === 'dem', true);
     if (!allowFor(regionId)(sp)) await setRegion('all');
-    show(sp, false);
+    show(sp, !aliasOf(sp).model && sp.id !== 'dom-dom');   // loài chỉ có ảnh: mở thẻ là đã gặp
   };
   const speciesList = (opener) => openSheet({
     opener, large: () => true, title: () => t('species.title'),
@@ -67,10 +68,10 @@ export function initUI(species, scene, layers, { extras, ambient, night, narr })
   });
   const treeIcon = () => document.querySelector('.kp-dk[data-k="dive"] .kp-ic')?.replaceWith(icon('tree'));
   dock.mark('dive'); treeIcon();
-  root.prepend(back, h('div', { class: 'rx-top' }, navt, region), mascot); root.append(tod, emptyHint);
+  root.prepend(back, h('div', { class: 'rx-top' }, navt, region), mascot); root.append(tod, pill.el);
   paintTod(); paintRegion(); applyAll(); document.title = t('app.title');
   onLang(() => { layerSpan.textContent = layerName(layerAt(bar.height).id); bar.refresh(); card.rebuild(); paintTod(); paintRegion(); treeIcon(); back.setAttribute('aria-label',
-    t('nav.home')); back.title = t('nav.home'); back.href = S.lang === 'en' ? '/en/' : '/'; document.title = t('app.title'); emptyHint.textContent = t('rx.emptyHere'); });
+    t('nav.home')); back.title = t('nav.home'); back.href = S.lang === 'en' ? '/en/' : '/'; document.title = t('app.title'); pill.repaint(); });
   // chạm vào cảnh = gặp con vật (bỏ qua khi kéo máy quay)
   const cv = document.getElementById('kp-canvas'); let d0 = null;
   cv.addEventListener('pointerdown', (e) => { d0 = [e.clientX, e.clientY, performance.now()]; });

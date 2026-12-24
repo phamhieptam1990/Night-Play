@@ -15,6 +15,14 @@ export const isNight = (sp) => sp.active === 'dem';
 // đang hoạt động vào lúc này? (ca-hai = cả ngày lẫn đêm)
 export const activeNow = (sp, night) => sp.active === 'ca-hai' || (night ? sp.active === 'dem' : sp.active === 'ngay');
 export const range = (sp) => ({ min: +sp.height.min, max: +sp.height.max });
+// cửa sổ độ cao quanh chỗ đang đứng (m): khớp cảnh 3D và nút "xem ảnh"
+export const inWindow = (sp, h) => { const r = range(sp); return r.max >= h - 5.6 && r.min <= h + 4.4; };
+// Loài gặp được ở độ cao này. Ban đêm ở tầng cao không còn loài nào thức thì trả các loài chim ngày đang NGỦ (roost: true).
+export function presentAt(species, h, night, allow) {
+  const near = species.filter((sp) => allow(sp) && inWindow(sp, h)), awake = near.filter((sp) => activeNow(sp, night));
+  if (awake.length || !night || h < 30) return { list: awake, roost: false };
+  return { list: near.filter((sp) => sp.group === 'chim'), roost: true };
+}
 export const FLAT = ['walk4', 'crawl', 'hop', 'climb'];
 // kiểu chuyển động của bộ đổ bóng (kp-motion): climb → walk4, glide → fly (engine đổi)
 export const motionOf = (sp) => motionKind(sp.move);

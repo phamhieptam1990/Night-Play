@@ -9,6 +9,12 @@
 .rx-snd { width: 100%; gap: 8px; } .rx-snd .kp-ic { display: inline-flex; width: 18px; height: 18px; flex: none; } .rx-snd .kp-ic svg { width: 100%; height: 100%; }
 .rx-snd-note, .rx-model-note { margin: 6px 0 0; font-size: .765rem; line-height: 1.4; color: var(--label-2); }
 .rx-model-line { margin: 10px 0 0; padding: 8px 12px; border-radius: 12px; background: var(--fill); font-size: .882rem; line-height: 1.4; color: var(--label); }
+/* thẻ loài chỉ có ảnh: ảnh đứng đầu thẻ (thấy ngay ở nấc nhỏ) */
+.kp-card-body:has(> .rx-photo) { display: flex; flex-direction: column; }
+.kp-card-body:has(> .rx-photo) > * { flex: none; }
+.rx-photo { order: -1; margin: 0 0 12px; }
+.rx-photo img { display: block; width: 100%; height: clamp(130px, 24vh, 260px); object-fit: contain; border-radius: 12px; background: var(--fill); }
+.rx-photo figcaption { margin: 4px 0 0; font-size: .765rem; line-height: 1.4; color: var(--label-2); overflow-wrap: anywhere; }
 .rx-act { margin: 8px 0 0; font-size: .882rem; line-height: 1.4; color: var(--label-2); }
 .rx-layer-text { margin: 0 0 10px; font-size: 1rem; line-height: 1.5; color: var(--label); }
 .rx-debug { position: fixed; left: 8px; top: 8px; z-index: 90; padding: 4px 8px; border-radius: 8px; background: rgba(0, 0, 0, .75); color: #7dffb0; font: 12px/1.4 ui-monospace, monospace;
