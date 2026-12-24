@@ -9,12 +9,13 @@ Mốc sạch: commit `b51684e9` trên máy ở `daiduong` (KHÔNG push). 3 agent
 - [ ] A2. Tin học T1 (3 bài mẫu b03, b05, b20, cờ ?kieu=moi): worktree game-tinhoc, mốc docs/STATE-TINHOC-T1.md ở đó.
 - [x] (commit trên nhánh tinhoc-va, CHƯA deploy, chờ user bảo) A. Vá Tin học T0: worktree `/Users/lap60775/a4b/game-tinhoc`, nhánh `tinhoc-va` tách từ main. Mốc: `/Users/lap60775/a4b/game-tinhoc/docs/STATE-TINHOC-VA.md`.
 - [x] B. Đại Dương §8 mục 1-6: xong, Opus đã xem ảnh, đã commit.
-- [ ] B2. Sửa sót (cánh cụt hoàng đế, 2 mô hình cá ốc thiếu, bụi rạn, desktop + màn ngang): mốc docs/state-dai-duong/P6.md.
-- [ ] B2 việc 7 (user 24/12): tiêu đề điện ảnh CHỈ hiện lúc giới thiệu loài; tan hẳn rồi mới kể, khi kể chỉ còn phụ đề (dòng chính + dòng dịch kiểu Vũ Trụ), khối thông tin dời vào thẻ ⓘ. Áp cho cả đổi vùng.
-- [ ] B2 việc 8 (user báo): phụ đề trễ hơn giọng → dùng mốc câu thật (audio/<lang>/manifest.json, scripts/shared/do-moc-cau.py), không chia theo số chữ; lệch cho phép -0,2..+0,05 s. Titanic làm cùng cách ở worktree game-titanic.
+- [x] (xong, Opus xem ảnh, commit) B2. Sửa sót (cánh cụt hoàng đế, 2 mô hình cá ốc thiếu, bụi rạn, desktop + màn ngang): mốc docs/state-dai-duong/P6.md.
+- [x] B2 việc 7 (user 24/12): tiêu đề điện ảnh CHỈ hiện lúc giới thiệu loài; tan hẳn rồi mới kể, khi kể chỉ còn phụ đề (dòng chính + dòng dịch kiểu Vũ Trụ), khối thông tin dời vào thẻ ⓘ. Áp cho cả đổi vùng.
+- [x] B2 việc 8 (user báo): phụ đề trễ hơn giọng → dùng mốc câu thật (audio/<lang>/manifest.json, scripts/shared/do-moc-cau.py), không chia theo số chữ; lệch cho phép -0,2..+0,05 s. Titanic làm cùng cách ở worktree game-titanic.
 - [x] (Opus đã xem ảnh, commit) F. Thẻ loài (user 24/12): ✕ cố định góc trên thay nút "Đóng thẻ" giữa nội dung; Nguồn gập lại, bấm mới hiện; bố cục gọn. Mốc docs/state-dai-duong/THE.md.
-- [ ] I. Chạm con vật thì phản ứng (user đồng ý 24/12): docs/PLAN-CHAM-CON-VAT.md; SAU B2, làm C0–C2 (6 loài) rồi cho user thử.
+- [ ] I. Chạm con vật thì phản ứng (user đồng ý 24/12): docs/PLAN-CHAM-CON-VAT.md; ĐANG LÀM C0–C2 (6 loài), mốc docs/state-dai-duong/CHAM.md; xong cho user thử.
 - [ ] K. Nút Home hình ngôi nhà cho 4 trang động vật: đang làm (kp-dom.js + 4 tệp ui).
+- [ ] M. Gắn landing/giong-ke/ (nhánh giong-ke) + phụ đề khớp mốc vào Rừng Xanh, Bầu Trời, Lòng Đất, Đại Dương: chưa giao.
 - [ ] L. Nháp lời kể cho loài còn thiếu (Đại Dương 25, Rừng Xanh 18, Bầu Trời 3; Lòng Đất đủ): docs/state-dai-duong/LOI-KE-THEM.md. User duyệt lời → build-narration → sinh giọng ke (và nhe).
 - [ ] G. Âm thanh êm + chế độ bé (user duyệt 24/12): docs/PLAN-DAI-DUONG-AM-THANH-BE.md. N1 đã có 5 bản, CHỜ USER CHỌN (docs/state-dai-duong/NHAC.md); phần còn lại SAU B2.
 - [x] (chờ user duyệt; Opus đã sửa 2 dữ kiện sai: đốm ngực cánh cụt, mắt mực) D. Nháp lời kể mới Đại Dương: docs/state-dai-duong/LOI-KE-MOI.md (chỉ nháp, chờ user duyệt).

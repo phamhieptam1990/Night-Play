@@ -24,6 +24,15 @@ export function focusPart(THREE, part, spot) {
       p.set(x, part.heightAt(x, z) + (p.y - part.heightAt(p.x, p.z)) * k, z); s.multiplyScalar(k);
       o.setMatrixAt(i, m.compose(p, q, s));
     }
+    // cụm to đứng sẵn quanh chỗ quay (san hô, đá tiền cảnh) thấp xuống để không chắn góc dưới khung
+    const tall = Math.min(1, spot.cap * 1.8), reach = Math.min(11, spot.inner + 6);
+    for (let i = 0; i < o.count; i++) {
+      o.getMatrixAt(i, m); m.decompose(p, q, s);
+      const big = Math.max(s.x, s.y, s.z);
+      if (big <= tall || Math.hypot(p.x - spot.x, p.z - spot.z) > reach) continue;
+      const ground = part.heightAt(p.x, p.z), k = tall / big;
+      p.y = ground + (p.y - ground) * k; o.setMatrixAt(i, m.compose(p, q, s.multiplyScalar(k)));
+    }
     if (!o.userData.pebble) return;
     // củ đá quanh chỗ con vật đứng: chỉ giữ một phần ba, còn lại giấu dưới bùn
     for (let i = 0; i < o.count; i++) {

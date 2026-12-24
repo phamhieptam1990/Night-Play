@@ -11,7 +11,8 @@ export const zoneLine = (depth, home) => { const z = ZONES.find((x) => ZONE_KEY[
 
 export function createTitle(parent, cls = '') {
   const name = h('p', { class: 'dd-title-name' }), sci = h('p', { class: 'dd-title-sci' }), sub = h('p', { class: 'dd-title-sub' });
-  const box = h('div', { class: 'dd-title-box' }, name, sci, h('i', { class: 'dd-title-rule' }), sub);
+  const foot = h('p', { class: 'dd-title-note' });
+  const box = h('div', { class: 'dd-title-box' }, name, sci, h('i', { class: 'dd-title-rule' }), sub, foot);
   // chỉ để nhìn: tên đã có ở nhãn hộp thoại / nhãn vùng cho trình đọc màn hình
   const el = h('div', { class: 'dd-title ' + cls, 'aria-hidden': 'true', hidden: true }, box);
   parent.append(el);
@@ -31,9 +32,9 @@ export function createTitle(parent, cls = '') {
   return {
     el, box, hide,
     get showing() { return !el.hidden && !el.classList.contains('dd-title-out'); },
-    show({ title, latin = '', line = '', hold = 5800, onDone }) {
+    show({ title, latin = '', line = '', hold = 5800, note = '', onDone }) {
       hide(); gone = onDone || null;
-      name.textContent = title; sci.textContent = latin; sci.hidden = !latin; sub.textContent = line;
+      name.textContent = title; sci.textContent = latin; sci.hidden = !latin; sub.textContent = line; foot.textContent = note; foot.hidden = !note;
       el.hidden = false; fit(title); void el.offsetWidth; el.classList.add('dd-title-in');
       timer = setTimeout(() => { el.classList.add('dd-title-out'); timer = setTimeout(hide, 1100); }, hold);
     }

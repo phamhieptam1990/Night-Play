@@ -34,7 +34,7 @@ module.exports = [
   { id: 'giun-ong-khong-lo', len: 1.5, fwd: '+z', uid: '7ed57202b36843c08b2340bd8ac50442' },
   { id: 'hai-cau-weddell', len: 3, noMorph: true, fwd: '+x', uid: '28d9c15e455b4bbca3843ca1a3629b76' },
   { id: 'hai-cau-bao', len: 3, fwd: '-z', uid: '3f4a2090598b4741ac38e0d255ece191', alt: '638a492955804e2895de711edcf665a3' },
-  { id: 'chim-canh-cut-hoang-de', len: 1.2, fwd: '+z', uid: '674770a31f6340fa9a459c66a473c328', alt: '99e1ab7d0823439e83acffc1ca6a1b13' },
+  { id: 'chim-canh-cut-hoang-de', len: 1.2, fwd: '+z', cutY: 0.065, uid: 'c698d3e3f4564103a7bbf1ce4b9fdf3e', alt: '674770a31f6340fa9a459c66a473c328' },
   { id: 'chim-canh-cut-adelie', len: 0.7, fwd: '+z', uid: '09178de5f7634a7d904716bd14ac1be0', alt: 'c9f25a7857e04bb0877f2d479d54e8e7' },
   { id: 'rua-do-mi', len: 0.9, fwd: '-z', uid: '947dd035e4f442e0a3ce761024a77093' },
   { id: 'tho-lan', len: 1.75, fwd: '+z', uid: '3cffae9b572d4506b3025e29d6ff068c' },

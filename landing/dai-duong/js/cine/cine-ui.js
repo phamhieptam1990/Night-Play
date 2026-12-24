@@ -1,8 +1,9 @@
 // Lớp giao diện phim: tối giản, chữ hệ thống. Thanh trên (Về đại dương, tiếng, Thông tin),
-// khối dưới (tên, phụ đề, dữ kiện, điều khiển), màn mờ chuyển cảnh.
+// khối dưới (phụ đề + điều khiển), màn mờ chuyển cảnh. Tên loài chỉ ở tiêu đề giới thiệu và thẻ Thông tin.
 import { h } from '../../../kham-pha/engine/js/kp-dom.js';
-import { t, tr } from '../../../kham-pha/engine/js/kp-state.js';
+import { S, t, tr } from '../../../kham-pha/engine/js/kp-state.js';
 import { createTitle } from '../dd-title.js';
+import { prefs } from '../../../kham-pha/engine/js/kp-subs.js';
 
 const P = {
   back: '<path d="m14.5 5-7 7 7 7"/>', next: '<path d="m9.500 5 7 7-7 7"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6v.1"/>',
@@ -28,14 +29,12 @@ export function createCineUI(root, on) {
   const veilText = h('span'), veil = h('div', { class: 'dd-cine-veil', 'aria-hidden': 'true' }, veilText);
   const back = btn('dd-cine-home', 'back', () => on.close(), ' '), mute = btn('dd-cine-mute', 'on', () => on.mute()), info = btn('dd-cine-info', 'info', () => on.info(), ' ');
   const top = h('div', { class: 'dd-cine-top' }, back, h('span', { class: 'dd-cine-gap' }), mute, info);
-  const name = h('h2', { class: 'dd-cine-name' }), sci = h('p', { class: 'dd-cine-sci' }), sub = h('p', { class: 'dd-cine-sub', 'aria-live': 'polite' });
-  const factK = h('span', { class: 'dd-cine-fk' }), factV = h('span', { class: 'dd-cine-fv' }), fact = h('p', { class: 'dd-cine-fact' }, factK, ' ', factV);
-  const credit = h('p', { class: 'dd-cine-credit', hidden: true });
+  const line = h('b'), trans = h('i'), pill = h('span', { class: 'dd-cine-pill', hidden: true }, line, trans);
+  const sub = h('p', { class: 'dd-cine-sub', 'aria-live': 'polite' }, pill);
   const prev = btn('dd-cine-prev', 'back', () => on.step(-1)), next = btn('dd-cine-next', 'next', () => on.step(1));
   const say = btn('dd-cine-say', 'play', () => on.say(), ' '), real = btn('dd-cine-real', 'wave', () => on.sound(), ' ');
   const bar = h('div', { class: 'dd-cine-bar' }, prev, say, real, next);
-  const text = h('div', { class: 'dd-cine-text' }, name, sci, sub, fact, credit);
-  const bottom = h('div', { class: 'dd-cine-bottom' }, text, bar);
+  const bottom = h('div', { class: 'dd-cine-bottom' }, sub, bar);
   const el = h('div', { class: 'dd-cine', role: 'dialog', tabindex: '-1', hidden: true }, view, photo, veil, top, bottom);
   root.append(el);
   const title = createTitle(el);
@@ -60,17 +59,19 @@ export function createCineUI(root, on) {
     el, view, photo, title,
     show() { el.hidden = false; }, hide() { title.hide(); el.classList.remove('dd-titled'); el.hidden = true; cur = {}; },
     focus() { back.focus({ preventScroll: true }); },
-    species(sp, note) {
-      cur = {}; el.setAttribute('aria-label', t('dd.cine.label', { name: tr(sp.name) }));
-      name.textContent = tr(sp.name); sci.textContent = sp.sci || ''; sub.textContent = ''; factK.textContent = factV.textContent = '';
-      this.credit(note || '');
+    say: () => on.say(),
+    species(sp) {
+      cur = {}; el.setAttribute('aria-label', t('dd.cine.label', { name: tr(sp.name) })); this.subtitle(null);
       label(back, t('dd.cine.back')); label(info, t('dd.cine.info')); label(prev, t('dd.cine.prev')); label(next, t('dd.cine.next'));
-      text.classList.remove('dd-in'); void text.offsetWidth; text.classList.add('dd-in');
     },
-    credit(s) { credit.textContent = s; credit.hidden = !s; },
-    subtitle(s) { set(sub, 'sub', s); },
-    fact(f) { if (!f || cur.fact === f[1]) return; cur.fact = f[1]; factK.textContent = f[0]; factV.textContent = f[1];
-      fact.classList.remove('dd-in'); void fact.offsetWidth; fact.classList.add('dd-in'); },
+    // s = { text, trans } (trên: ngôn ngữ đang đọc, dưới: bản dịch) hoặc null
+    subtitle(s) {
+      const key = s ? s.text + '|' + s.trans : '';
+      if (cur.sub === key) return; cur.sub = key;
+      pill.hidden = !s; if (!s) { line.textContent = trans.textContent = ''; return; }
+      line.textContent = s.text; trans.textContent = s.trans; trans.hidden = !s.trans;
+      line.lang = S.lang; trans.lang = S.lang === 'vi' ? 'en' : 'vi';
+    },
     state({ speaking, canSay, isMuted, hasReal, sounding }) {
       const key = [speaking, canSay, isMuted, hasReal, sounding].join();
       if (cur.state === key) return; cur.state = key;
@@ -81,11 +82,12 @@ export function createCineUI(root, on) {
     },
     veil(k, msg) { veil.style.opacity = k; if (msg != null) veilText.textContent = msg; },
     // phần màn còn trống cho con vật (giữa thanh trên và khối chữ, chừa thẻ thông tin nếu đang mở)
-    frame(above = 0, beside = 0, open = 0) {
+    frame(above = 0, beside = 0) {
       const W = innerWidth, H = innerHeight, card = document.documentElement.dataset.kpCard ? document.querySelector('.kp-card') : null;
-      let t0 = top.getBoundingClientRect().bottom, b0 = bottom.offsetHeight ? bottom.getBoundingClientRect().top + 6 : H - 16, l = beside, r = W;
+      // chừa sẵn chỗ phụ đề (kể cả lúc chưa hiện) để máy quay không giật khi phụ đề vào/ra
+      const room = prefs.subs ? (W > H && H <= 500 ? 36 : 96) : 0;
+      let t0 = top.getBoundingClientRect().bottom, b0 = bottom.offsetHeight ? bar.getBoundingClientRect().top - room : H - 16, l = beside, r = W;
       t0 = Math.max(t0, above);
-      if (open > 0 && b0 < H - 16) b0 += (bar.getBoundingClientRect().top - b0) * open;   // chữ đang ẩn nhường chỗ cho con vật
       if (card) { const c = card.getBoundingClientRect(); if (c.width < W * 0.7) { r = c.left; b0 = bottom.offsetHeight ? b0 : H - 16; } else b0 = Math.min(b0, c.top); }
       const hh = Math.max(H * 0.3, b0 - t0);
       return { sx: Math.max(0.4, (r - l) / W) * 0.9, sy: (hh / H) * 0.94, ox: W / 2 - (l + r) / 2, oy: H / 2 - (t0 + hh / 2) };

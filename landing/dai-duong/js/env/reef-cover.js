@@ -24,9 +24,9 @@ export function cover({ THREE, patch, time, B, H, seen, mob, thin, rockMat }) {
         lum: lum * (0.8 + rnd() * 0.45), ...extra?.() });
     }
   };
-  fill(bush, Math.floor((mob ? 34 : 215) * thin), 0.45, 1.5, BUSH, 1.05, 0.08);
-  fill(table, Math.floor((mob ? 13 : 58) * thin), 0.9, 2.6, TABLE, 1.0, 0.12);
-  fill(head, Math.floor((mob ? 22 : 130) * thin), 0.12, 0.5, [0xffffff], 0.8, 0.12, () => ({ sy: 0.5 + rnd() * 0.35 }));   // đá vụn nhám, cùng chất đá nền
+  fill(bush, Math.floor((mob ? 34 : 130) * thin), 0.45, 1.5, BUSH, 1.05, 0.08);
+  fill(table, Math.floor((mob ? 13 : 46) * thin), 0.9, 2.6, TABLE, 1.0, 0.12);
+  fill(head, Math.floor((mob ? 22 : 96) * thin), 0.12, 0.5, [0xffffff], 0.8, 0.12, () => ({ sy: 0.5 + rnd() * 0.35 }));   // đá vụn nhám, cùng chất đá nền
   const mat = lifeMaterial(THREE, patch, { vertexColors: true, foot: 0.45, time, double: false });
   const hg = rockGeometry(THREE, 17, mob ? 1 : 2);
   return [instanced(THREE, bushGeometry(THREE, rng(4)), mat, bush), instanced(THREE, tableGeometry(THREE, rng(6)), mat, table), instanced(THREE, hg, rockMat, head)];

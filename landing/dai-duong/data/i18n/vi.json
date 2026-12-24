@@ -8,7 +8,8 @@
   "dive": "Lặn",
   "species": "Loài",
   "journal": "Sổ tay",
-  "settings": "Cài đặt"
+  "settings": "Cài đặt",
+    "home": "Về trang chủ"
  },
  "group": {
   "ca-rạn": "Cá rạn san hô",
@@ -53,6 +54,8 @@
   "ambientNote": "Tiếng tôm gõ và cá rạn ở vùng sáng.",
   "debug": "Tam giác",
   "cine": {
+   "subs": "Phụ đề lời kể",
+   "sub2": "Dòng phụ đề thứ 2 (bản dịch)",
    "label": "Phim về {name}",
    "back": "Về đại dương",
    "info": "Thông tin",

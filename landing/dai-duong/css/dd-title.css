@@ -36,25 +36,18 @@ body > .dd-title { top: max(122px, 22%); padding-left: 68px; padding-right: 68px
 @media (orientation: landscape) and (max-height: 500px) { body > .dd-title { top: 90px; } }
 /* loài chỉ có ảnh: thẻ tiêu đề xuống phần dưới để không che con vật trong ảnh */
 .dd-cine.dd-still .dd-title { top: auto; bottom: calc(max(10px, env(safe-area-inset-bottom)) + 62px); }
-/* trong phim: thẻ tiêu đề đang hiện thì nhường khung, ẩn chữ ở khối dưới (vẫn còn cho trình đọc màn hình; chế độ bé giữ phụ đề) */
+/* trong phim */
 .dd-cine .dd-title { position: absolute; z-index: 1; }
-.dd-cine-text { transition: opacity .9s; }
-.dd-titled .dd-cine-text { opacity: 0; transition: none; }
-html[data-kp-kid="1"] .dd-titled .dd-cine-text { opacity: 1; }
-html[data-kp-kid="1"] .dd-titled .dd-cine-text > :not(.dd-cine-sub) { opacity: 0; animation: none; }
-/* dải nền khối dưới cũng rút đi để không phủ tối lên con vật */
-html:not([data-kp-kid="1"]) .dd-cine.dd-titled .dd-cine-bottom { background: transparent; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-/* tên thu về góc dưới, cùng ngôn ngữ chữ */
-.dd-cine-name { font-family: var(--dd-title-font); font-weight: 300; font-size: 1.3rem; line-height: 1.42; letter-spacing: .14em; text-transform: uppercase; text-wrap: balance; }
-.dd-cine-sci { letter-spacing: .05em; }
-@media (min-width: 900px) and (min-height: 600px) { .dd-cine-name { font-size: 1.75rem; } .dd-title-name { font-size: calc(var(--k, 1) * 58px); } }
+.dd-cine .dd-title-box::before { background: radial-gradient(closest-side, rgba(0, 12, 22, .74), rgba(0, 12, 22, .6) 68%, rgba(0, 12, 22, 0)); }
+.dd-title-note { margin-top: 6px !important; font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: min(.72rem, 13px); line-height: 1.35; text-wrap: balance; }
+.dd-title-note[hidden] { display: none; }
+@media (min-width: 900px) and (min-height: 600px) { .dd-title-name { font-size: calc(var(--k, 1) * 58px); } }
 /* màn ngang điện thoại: thẻ tiêu đề đứng bên trái, con vật dạt sang phải */
 @media (orientation: landscape) and (max-height: 500px) {
   .dd-title { top: calc(max(8px, env(safe-area-inset-top)) + 54px); right: auto; width: 46%; }
   .dd-title-name { font-size: min(calc(var(--k, 1) * 1.6rem), calc(var(--k, 1) * 38px)); }
   .dd-title-rule { margin: 4px auto; }
   .dd-title-sci, .dd-title-sub { font-size: min(.72rem, 13px); }
-  .dd-cine-name { font-size: 1.05rem; }
 }
 /* viên nhãn vùng: nhẹ đi, vẫn bấm được để nghe lời kể vùng */
 .kp-ui2 .kp-navt span { font-size: .82rem; font-weight: 500; letter-spacing: .05em; }

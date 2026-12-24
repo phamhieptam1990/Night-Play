@@ -437,7 +437,7 @@
   "speciesId": "ca-thien-than",
   "file": "ca-thien-than.glb",
   "tris": 19998,
-  "sizeKB": 386,
+  "sizeKB": 523,
   "animations": [],
   "size": [
    0.184,
@@ -626,29 +626,22 @@
  {
   "speciesId": "chim-canh-cut-hoang-de",
   "file": "chim-canh-cut-hoang-de.glb",
-  "tris": 3106,
-  "sizeKB": 193,
-  "animations": [
-   "Take 001"
-  ],
+  "tris": 19999,
+  "sizeKB": 250,
+  "animations": [],
   "size": [
-   1.856,
-   2,
-   2
+   12.937,
+   36.144,
+   14.287
   ],
-  "scale": 0.011883,
+  "scale": 0.0332,
   "forward": "+z",
   "scaleMeters": 1.2,
-  "author": "yinjo",
+  "author": "darwinmuseum.ru",
   "license": "CC BY 4.0",
-  "sourceUrl": "https://sketchfab.com/3d-models/emperor-penguin-looking-around-674770a31f6340fa9a459c66a473c328",
-  "title": "Emperor Penguin Looking Around",
-  "attribution": "\"Emperor Penguin Looking Around\" by yinjo (https://sketchfab.com/3d-models/emperor-penguin-looking-around-674770a31f6340fa9a459c66a473c328) is licensed under CC BY 4.0",
-  "sizeRaw": [
-   61.631,
-   100.988,
-   45.06
-  ]
+  "sourceUrl": "https://sketchfab.com/3d-models/emperor-penguin-c698d3e3f4564103a7bbf1ce4b9fdf3e",
+  "title": "Пингвин императорский | Emperor penguin",
+  "attribution": "\"Пингвин императорский | Emperor penguin\" by darwinmuseum.ru (https://sketchfab.com/3d-models/emperor-penguin-c698d3e3f4564103a7bbf1ce4b9fdf3e) is licensed under CC BY 4.0"
  },
  {
   "speciesId": "giun-ong-khong-lo",

@@ -23,7 +23,7 @@ export const aliasOf = (sp) => {
   const sci = sp.sci || '';
   const r = RULES.find((x) => x.sci.test(sci)) || RULES.find((x) => x.id.test(sp.id));
   // species.model (do dữ liệu chỉ định, tên glb có hoặc không có .glb) được ưu tiên; bảng trên chỉ là dự phòng
-  const own = typeof sp.model === 'string' && sp.model ? sp.model.replace(/^.*\//, '').replace(/\.glb$/, '') : null;
+  const own = typeof sp.model === 'string' && sp.model ? sp.model.replace(/^.*\//, '').replace(/(-dung)?\.glb$/, '') : null;
   return { model: own && own !== 'muc-khong-lo' ? own : own ? null : r?.model || null, sound: r?.sound || null };
 };
 export const isBlueWhale = (sp) => aliasOf(sp).model === 'ca-voi-xanh';

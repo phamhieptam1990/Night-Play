@@ -9,8 +9,14 @@ import { audioPrep, audioUrl, audioFallback } from './dd-audio-url.js';
 export const ZONE_KEY = { sunlit: 'sang', twilight: 'chang-vang', midnight: 'nua-dem', abyss: 'vuc-tham', hadal: 'ranh' };
 const SEEN = 'dd-narr-intro';
 export function createNarration() {
-  const items = { vi: {}, en: {} }; let audio = null, queue = [], cur = '';
-  const load = Promise.all(['vi', 'en'].map((l) => fetch(`data/narration-${l}.json`).then((r) => r.json()).then((d) => { for (const i of d.items) items[l][i.id] = i; }).catch(() => {}))).then(audioPrep);
+  const items = { vi: {}, en: {} }; let audio = null, queue = [], cur = '', primed = null;
+  const timing = {}; // thư mục mp3 → manifest mốc câu {id: {d, m, p}}
+  const load = Promise.all(['vi', 'en'].map((l) => fetch(`data/narration-${l}.json`).then((r) => r.json()).then((d) => { for (const i of d.items) items[l][i.id] = i; }).catch(() => {}))).then(audioPrep).then(loadTiming);
+  // manifest nằm cạnh mp3 của giọng đang dùng (audio/<lang>/ hay audio/ke/<lang>/ sau này)
+  function loadTiming() {
+    const dirs = new Set(Object.values(items).flatMap((l) => Object.values(l).map((i) => i.file.replace(/[^/]*$/, ''))));
+    return Promise.all([...dirs].map((d) => fetch(d + 'manifest.json').then((r) => (r.ok ? r.json() : {})).then((m) => { timing[d] = m; }).catch(() => {})));
+  }
   const item = (id) => items[S.lang]?.[id] || items.vi[id];
   const sync = () => document.querySelectorAll('.dd-narr').forEach((b) => { const on = b.dataset.id === cur;
     b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.replaceChildren(icon(on ? 'stop' : 'play'), t(on ? 'dd.narrStop' : 'dd.narr')); });
@@ -21,13 +27,22 @@ export function createNarration() {
   onOtherPlay('dd-voice', () => { if (audio) stop(); });
   // mp3 trên R2 (khác gốc) phải xin CORS, nếu không GainNode phát ra im lặng
   const make = (url) => { const a = new Audio(); if (/^https?:/.test(url) && !url.startsWith(location.origin)) a.crossOrigin = 'anonymous'; a.src = url; return a; };
+  // iOS: mở khoá thẻ audio (và AudioContext qua route) NGAY trong cử chỉ bấm, phát thật sau khi tiêu đề tan
+  function prime(id) {
+    if (!item(id) || primed?.file === item(id).file) return;
+    const file = item(id).file, a = make(audioUrl(file)), mine = { file, a };
+    route(a, 1); a.muted = true; primed = mine;
+    a.play()?.then(() => { if (primed === mine) { a.pause(); a.currentTime = 0; } }, () => {});
+  }
   // ids = các mục kể liên tiếp; nút hiện "đang kể" theo id cuối (mục được bấm). Trả về Promise<boolean>: trình duyệt có cho phát không.
   function play(ids, pressed) {
     stop(); queue = ids.filter(item); if (!queue.length) return Promise.resolve(false); cur = pressed;
     let started = Promise.resolve(false);
     const next = () => {
       const id = queue.shift(); if (!id) { stop(); return; }
-      const file = item(id).file, a = make(audioUrl(file)); audio = a; route(a, 1);
+      const file = item(id).file, ready = primed && primed.file === file && !primed.a.error ? primed.a : null;
+      const a = ready || make(audioUrl(file)); audio = a;
+      if (ready) { primed = null; a.pause(); a.muted = false; a.currentTime = 0; } else route(a, 1);
       let retried = false;
       a.addEventListener('error', () => { if (audio !== a) return; if (!retried && audioUrl(file) !== audioFallback(file)) { retried = true; a.src = audioFallback(file); a.play().catch(stop); } else stop(); });
       a.addEventListener('ended', () => { if (audio === a) next(); });
@@ -47,6 +62,10 @@ export function createNarration() {
   return {
     ready: load, stop, has: (id) => !!item(id) && !!item(kidId(id)), text: (id) => item(kidId(id))?.text || '',
     stopIf: (prefix) => { if (cur.startsWith(prefix)) stop(); },
+    textIn: (lang, id) => items[lang]?.[kidId(id)]?.text || '',
+    // mốc câu của đúng tệp đang phát ở ngôn ngữ hiện tại (null nếu chưa đo)
+    marks(id) { const it = item(kidId(id)); return (it && timing[it.file.replace(/[^/]*$/, '')]?.[it.id]) || null; },
+    prime: (id) => prime(kidId(id)),
     // phim từng loài: phát thẳng mục được chọn (không chèn lời mở đầu), đọc tiến độ để khớp phụ đề
     play: (id) => play([kidId(id)], id),
     playing: (id) => cur === id && !!audio,

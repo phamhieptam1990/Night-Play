@@ -1,49 +1,59 @@
-// Lời giới thiệu: phụ đề theo lời kể (chia câu theo độ dài), dữ kiện lần lượt từ species.json (không thêm gì ngoài dữ liệu), nhớ bật/tắt tiếng.
-import { S, t, tr } from '../../../kham-pha/engine/js/kp-state.js';
-import { meters } from '../dd-title.js';
-import { sizeText, text, iucnCode, depthRange } from '../../../kham-pha/engine/fauna/kp-species.js';
+// Lời kể của phim: phụ đề bám đồng hồ của chính tệp đang phát (audio.currentTime) và mốc câu đã đo (manifest.json);
+// tắt tiếng / bị chặn phát thì chạy theo đồng hồ thật với cùng mốc. Hết lời thì phụ đề tan.
+// Loài không có lời kể: lần lượt các dữ kiện trong species.json rồi quay vòng. Nhớ bật/tắt tiếng.
+import { S } from '../../../kham-pha/engine/js/kp-state.js';
+import { prefs } from '../../../kham-pha/engine/js/kp-subs.js';
+import { cues, sentences } from './cine-subs.js';
 
-const KEY = 'dd-cine-mute';
+const KEY = 'dd-cine-mute', LEAD = 0.1;   // phụ đề hiện sớm hơn tiếng 0,1 s
 export const muted = () => { try { return localStorage.getItem(KEY) === '1' || S.sound === false; } catch (e) { return false; } };
 export const setMuted = (v) => { try { localStorage.setItem(KEY, v ? '1' : '0'); } catch (e) { /* riêng tư */ } };
 
-// trong phim ghi mét ("6.196 – 8.175 m"), không đổi ra km như thẻ
-const depthLine = (sp) => { const d = depthRange(sp); return (d.max > d.min ? `${meters(d.min)} – ` : '') + meters(d.max > d.min ? d.max : d.min) + ' m'; };
-const sentences = (s) => (String(s).match(/[^.!?…]+[.!?…]*/g) || []).map((x) => x.trim()).filter(Boolean);
 export function createStory(narr) {
-  let sp = null, subs = [], facts = [], clock = 0, spoke = false;
-  const id = () => 'sp-' + sp.id;
-  const build = () => {
-    const f = (sp.facts && (sp.facts[S.lang] || sp.facts.vi)) || [];
-    subs = narr.has(id()) ? sentences(narr.text(id())) : f;
-    const size = sizeText(sp, tr, S.lang), diet = text(sp.diet, tr), code = iucnCode(sp);
-    facts = [
-      size && [t('card.size'), size], [t('card.depth'), depthLine(sp)], diet && [t('card.diet'), diet], [t('dd.cine.iucn'), `${t('iucn.' + code)} (${code})`],
-      ...(narr.has(id()) ? f.map((x) => [t('card.facts'), x]) : [])
-    ].filter(Boolean);
-  };
+  let sp = null, main = [], other = [], timing = null, run = false, t0 = 0, t = 0, heard = false, list = [], key = '', end = 0;
+  const id = () => sp.narr || 'sp-' + sp.id;   // sp.narr: script kiểm mốc dùng để chạy mục bất kỳ
+  const has = () => !!sp && narr.has(id());
+  const now = () => performance.now() / 1000;
+  function build() {
+    const l2 = S.lang === 'vi' ? 'en' : 'vi', f = sp.facts || {};
+    main = has() ? sentences(narr.textIn(S.lang, id()) || narr.text(id())) : f[S.lang] || f.vi || [];
+    other = has() ? sentences(narr.textIn(l2, id())) : f[l2] || [];
+    timing = has() ? narr.marks(id()) : null; key = '';
+  }
+  function layout() {
+    const fs = +document.documentElement.dataset.kpFs || 1, wide = innerWidth >= 600 ? 1.4 : 1;
+    if (key === fs + ':' + wide) return;
+    key = fs + ':' + wide; list = cues(main, other, timing, fs, wide);
+    const last = list[list.length - 1];
+    end = timing ? timing.d : last ? last.at + Math.max(2.5, last.text.length / 14) + 0.4 : 0;
+  }
   return {
-    has: () => !!sp && narr.has(id()),
-    set(species) { sp = species; clock = 0; spoke = false; build(); },
+    has,
+    set(species) { sp = species; run = false; t = 0; build(); },
     rebuild() { if (sp) build(); },
     playing: () => !!sp && narr.playing(id()),
-    // gọi NGAY trong cử chỉ bấm (iOS); trả về Promise<boolean> phát được hay không
-    play() { if (!this.has()) return Promise.resolve(false); clock = 0; spoke = true; return narr.play(id()); },
-    stop() { narr.stopIf('sp-'); },
-    tick(dt) { clock += dt; },
-    // phụ đề hiện tại: theo tiến độ lời kể; không có tiếng thì đọc chậm lần lượt rồi quay vòng
-    subtitle() {
-      if (!subs.length) return '';
-      const p = this.playing() ? narr.progress() : null;
-      if (p && p.d > 0) {
-        const total = subs.reduce((n, s) => n + s.length, 0); let acc = 0;
-        for (const s of subs) { acc += s.length; if (p.t / p.d <= acc / total) return s; }
-        return subs[subs.length - 1];
-      }
-      return subs[Math.floor(clock / 7) % subs.length];
-    },
-    // dữ kiện thứ i (đổi theo cú máy)
-    fact: (i) => (facts.length ? facts[i % facts.length] : null),
-    get spoke() { return spoke; }
+    // mở khoá tiếng ngay trong cử chỉ bấm, phát sau bằng begin()
+    prime() { if (has()) narr.prime(id()); },
+    begin(sound) { build(); t = 0; t0 = now(); heard = false; run = !!sp; return sound && has() ? narr.play(id()) : Promise.resolve(false); },
+    stop() { run = false; narr.stopIf('sp-'); },
+    // tắt tiếng: phụ đề chạy tiếp từ đúng chỗ
+    hush() { narr.stopIf('sp-'); heard = false; t0 = now() - t; },
+    // phụ đề hiện tại { text, trans, at, t } hoặc null; gọi mỗi khung hình nhưng thời gian luôn đọc từ nguồn âm
+    current() {
+      if (!run) return null;
+      layout();
+      if (has() && narr.playing(id())) {
+        const p = narr.progress();
+        if (!p || !(p.t > 0)) return null;   // đang tải: chưa có tiếng thì chưa hiện
+        t = p.t; t0 = now() - t; heard = true;
+      } else if (heard) { run = false; return null; }   // lời kể đã xong (hoặc bị tiếng khác ngắt)
+      else t = now() - t0;
+      if (has() && t > end + 0.2) { run = false; return null; }
+      if (!has() && end > 0 && t >= end) { t0 += end; t -= end; }
+      if (!prefs.subs) return null;
+      let cue = null;
+      for (const c of list) if (c.at <= t + LEAD) cue = c; else break;
+      return cue && { text: cue.text, trans: prefs.sub2 ? cue.trans : '', at: cue.at, t };
+    }
   };
 }

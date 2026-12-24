@@ -3,15 +3,14 @@
 // id: 'b-<thiên thể>' | 'c-<ISO3>' | 'x-intro' | 'x-walk-<halong|mat-trang|sao-hoa>'. Tệp: audio/<lang>/<id>.mp3 + audio/<lang>/manifest.json (d giây, m mốc câu).
 import './vt-remote.js';
 import { S } from './vt-ui-state.js';
+import { prefs, savePrefs, CPS } from '../../kham-pha/engine/js/kp-subs.js'; // tuỳ chọn phụ đề dùng chung với Đại Dương
+export { prefs };
 
-const KEY = 'vt-voice', CPS = 14; // CPS: ước lượng ký tự/giây khi thiếu mốc thời gian
 const base = () => (window.__vtVoiceBase || 'audio/'); // lúc deploy có thể trỏ sang R2
 const emit = (n, d) => window.dispatchEvent(new CustomEvent(n, { detail: d }));
 const cache = {}; // lang -> { text, man }
-export const prefs = { auto: true, subs: true, sub2: true }; // sub2: dòng phụ đề thứ 2 (bản dịch)
-try { Object.assign(prefs, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* riêng tư */ }
 export function setPref(patch) {
-  Object.assign(prefs, patch); try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch (e) { /* riêng tư */ }
+  savePrefs(patch);
   emit('vt:voice-prefs', { ...prefs }); if (patch.subs === false) emit('vt:voice-sub', { text: null });
 }
 async function load(lang) {

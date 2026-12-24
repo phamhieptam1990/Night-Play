@@ -6,7 +6,7 @@ const fs = require('fs'), path = require('path'), os = require('os'), { execFile
 const req = createRequire(path.join(process.env.TT_TOOLS || '.', 'x.js'));
 const core = req('@gltf-transform/core'), fn = req('@gltf-transform/functions'), ext = req('@gltf-transform/extensions');
 const { MeshoptSimplifier, MeshoptEncoder, MeshoptDecoder } = req('meshoptimizer');
-const PICKS = require('./picks.js'), { permissiveSimplify, smoothNormals } = require('./model-fix.js');
+const PICKS = require('./picks.js'), { permissiveSimplify, smoothNormals, cutBottom } = require('./model-fix.js');
 const OUT = path.join(__dirname, '..', '..', 'landing', 'dai-duong', 'models'), WORK = path.join(OUT, '_work');
 const MAX_TRIS = 20000, MAX_TEX = 1024, MAX_KB = 1536, OK = { cc0: 'CC0', by: 'CC BY 4.0', 'by-sa': 'CC BY-SA 4.0' };
 const tokenFile = path.join(os.homedir(), '.config', 'sketchfab', 'token');
@@ -27,7 +27,7 @@ async function download(p, uid) {
   return { m, file: path.join(dir, file) };
 }
 
-async function optimize(inFile, outFile, len, maxTex = MAX_TEX, tint = null, rotX = 0, noMorph = false) {
+async function optimize(inFile, outFile, len, maxTex = MAX_TEX, tint = null, rotX = 0, noMorph = false, cutY = 0) {
   const io = new core.NodeIO().registerExtensions(ext.ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder, 'meshopt.encoder': MeshoptEncoder });
   const doc = await io.read(inFile);
   await doc.transform(fn.metalRough(), fn.dedup(), fn.prune(), fn.flatten(), fn.join(), fn.weld());
@@ -43,6 +43,7 @@ async function optimize(inFile, outFile, len, maxTex = MAX_TEX, tint = null, rot
     for (const a of doc.getRoot().listAnimations()) a.dispose();
     await doc.transform(fn.prune());
   }
+  if (cutY) { cutBottom(doc, cutY); await doc.transform(fn.prune()); }
   const t0 = tris();
   // bản quét ảnh rất nặng: tăng sai số dần cho tới khi đạt <= MAX_TRIS
   for (const err of [0.02, 0.1, 0.5, 1, 1, 1, 1, 1]) {
@@ -67,8 +68,8 @@ async function optimize(inFile, outFile, len, maxTex = MAX_TEX, tint = null, rot
   for (const p of list) {
     for (const uid of [p.uid, p.alt].filter(Boolean)) {
       try {
-        const { m, file } = await download(p, uid), outFile = path.join(OUT, p.id + '.glb'); let o = await optimize(file, outFile, p.len, MAX_TEX, p.tint, p.rotX, p.noMorph);
-        for (const tx of [512, 256]) if (o.sizeKB > MAX_KB) o = await optimize(file, outFile, p.len, tx, p.tint, p.rotX, p.noMorph);   // quá nặng: hạ độ phân giải texture
+        const { m, file } = await download(p, uid), outFile = path.join(OUT, p.id + '.glb'); let o = await optimize(file, outFile, p.len, MAX_TEX, p.tint, p.rotX, p.noMorph, p.cutY);
+        for (const tx of [512, 256]) if (o.sizeKB > MAX_KB) o = await optimize(file, outFile, p.len, tx, p.tint, p.rotX, p.noMorph, p.cutY);   // quá nặng: hạ độ phân giải texture
         if (o.sizeKB > MAX_KB) console.error('! ' + p.id + ' ' + o.sizeKB + ' KB > ' + MAX_KB);
         const lic = OK[m.license.slug];
         res.push({ speciesId: p.id, file: p.id + '.glb', ...o, forward: p.fwd || o.forward, scaleMeters: p.len, author: m.user.displayName, license: lic, sourceUrl: m.viewerUrl, title: m.name,

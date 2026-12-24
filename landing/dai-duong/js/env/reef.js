@@ -38,7 +38,7 @@ export async function buildReef({ THREE, quality, patch, assets, time }) {
   const all = plant(B, H, (mob ? 0.85 : 1) * thin).filter(seen), dist = (t) => Math.hypot(t.x * 0.8, t.z - CAM.z) - t.s * 3;
   const score = (t) => (t.s + 0.3) ** 2 / (dist(t) + 14) ** 1.3;   // to và gần được giữ trước
   all.sort((a, b) => score(b) - score(a));
-  let hiLeft = mob ? 0 : 24000, loLeft = mob ? 6500 * thin : 36000 * thin, fans = mob ? 6 : 18;
+  let hiLeft = mob ? 0 : 24000, loLeft = mob ? 6500 * thin : 18000 * thin, fans = mob ? 6 : 18;
   const hi = {}, lo = {}, shade = [];
   for (const t of all) {
     if (t.kind === 'quat' && fans-- <= 0) continue;   // quạt là thẻ lá, không giảm tam giác được → giới hạn số lượng

@@ -1,5 +1,6 @@
 // Đạo diễn phim từng loài: mở (ngay trong cử chỉ bấm) → lặn tới độ sâu → dựng chủ thể →
 // chuỗi cú máy → vòng chậm; chỉ thoát khi người xem muốn về.
+// Hai giai đoạn: 'intro' (chỉ tiêu đề) → tiêu đề tan hẳn → 'story' (chỉ lời kể + phụ đề). Không bao giờ hiện cùng lúc.
 import { S, t, tr, onLang } from '../../../kham-pha/engine/js/kp-state.js';
 import { glowFactor } from '../dd-light.js';
 import { planOf } from './cine-config.js';
@@ -18,15 +19,22 @@ export function createCine({ root, scene, species, narr, extras, card, ambient }
   const { THREE, camera, quality, onTick } = scene.R;
   const rig = createRig(THREE, camera), stage = createStage(THREE, scene.R.scene, camera), story = createStory(narr);
   let sp = null, plan = null, subject = null, gen = 0, shot = 0, clock = 0, total = 0, veil = 0, veilTo = 0, prevDepth = 12, opener = null, freeze = null, ready = false;
-  let exitK = 1, view = null, baseDens = null;
+  let exitK = 1, view = null, baseDens = null, phase = 'load', auto = false;
   const baseNear = scene.look?.uniforms?.uDdNear.value ?? 11;
   const still = () => S.reduceMotion;
   const ui = createCineUI(root, {
     close: () => api.close(), step: (n) => api.step(n),
-    mute() { const m = !muted(); setMuted(m); if (m) story.stop(); else story.play(); },
-    say() { if (story.playing()) story.stop(); else { setMuted(false); extras.stop(); story.play(); } },
-    sound() { story.stop(); extras.toggle(sp); },
-    info() { extras.stop(); ui.title.hide(); card.open(sp); },
+    mute() {
+      const m = !muted(); setMuted(m);
+      if (m) story.hush(); else if (phase === 'story') story.begin(true); else story.prime();
+    },
+    say() {
+      if (story.playing()) { story.stop(); return; }
+      if (!ready) return;
+      quiet(); setMuted(false); extras.stop(); story.begin(true);
+    },
+    sound() { quiet(); story.stop(); extras.toggle(sp); },
+    info() { extras.stop(); quiet(); card.open(sp); },
     grab(on) { rig.user.dragging = on; if (!on) rig.user.idle = 0; },
     drag(dx, dy) { if (view) photo.drag(dx, dy); else rig.drag(dx, dy); },
     zoom(f) { if (view) photo.zoom(f); else rig.zoom(f); }
@@ -36,16 +44,27 @@ export function createCine({ root, scene, species, narr, extras, card, ambient }
   extras.setFilmCredits((s) => {
     const c = planOf(s), meta = c.model && scene.store.meta[c.model];
     return [...(meta ? [{ ...meta, label: 'dd.model3d' }] : []), ...(!c.model && PHOTOS[s.id] ? PHOTOS[s.id].map((p) => ({ ...p, label: 'dd.cine.photoLabel' })) : [])];
-  });
+  }, (s) => { const n = planOf(s).note; return n ? tr(n) : ''; });
 
-  function note() { return plan.note ? tr(plan.note) : ''; }
+  // ghi công / "mô hình minh hoạ" chỉ ở giai đoạn giới thiệu (và trong thẻ Thông tin)
+  function note() {
+    const p = view && photo.current;
+    if (p) return t('dd.cine.photo', { who: p.author, lic: p.license }) + (p.note ? ' · ' + tr(p.note) : '');
+    return plan.note ? tr(plan.note) : '';
+  }
+  // bỏ qua giới thiệu mà không tự kể
+  function quiet() { if (phase !== 'intro') return; phase = 'story'; ui.title.hide(); ui.el.classList.remove('dd-titled'); }
+  // tiêu đề đã tan hẳn: tới lượt lời kể
+  function tell(token) {
+    if (token !== gen || !sp || phase !== 'intro') return;
+    phase = 'story'; ui.el.classList.remove('dd-titled'); story.begin(auto && !muted());
+  }
   function setShot(i) {
     shot = Math.min(i, plan.seq.length); clock = 0; rig.user.yaw = rig.user.pitch = 0; rig.user.zoom = 1;
     if (subject?.diver) subject.diver.visible = plan.seq[shot] === 'scale';
     const group = ['wide', 'pass', 'track', 'top'].includes(plan.seq[shot] || 'loop');
     subject?.mates.forEach((m) => { m.visible = group; });
   }
-  function photoCredit() { const p = photo.current; if (p) ui.credit(t('dd.cine.photo', { who: p.author, lic: p.license }) + (p.note ? ' · ' + tr(p.note) : '')); }
   // vùng có đáy: chờ js/env dựng xong (tối đa 3,5 s) rồi mới đặt con vật
   async function floorReady(d, token) {
     if (['open', 'polar'].includes(plan.biome) || !(d < 40 || (d > 2200 && d < 2800) || d > 4000)) return;
@@ -59,12 +78,12 @@ export function createCine({ root, scene, species, narr, extras, card, ambient }
   }
   async function show(next) {
     const token = ++gen;
-    sp = next; plan = planOf(sp); ready = false; freeze = null; rig.reset(); total = 0;
+    sp = next; plan = planOf(sp); ready = false; phase = 'load'; freeze = null; rig.reset(); total = 0;
     subject?.dispose(); subject = null; stage.leave(); view = null; photo.close();
     ui.title.hide(); ui.el.classList.remove('dd-titled'); lampBack();
     story.set(sp);
     const m = Math.round(plan.depth).toLocaleString(S.lang === 'vi' ? 'vi-VN' : 'en-US');
-    veil = veilTo = 1; ui.species(sp, note()); ui.veil(1, t('dd.cine.dive', { m }));
+    veil = veilTo = 1; ui.species(sp); ui.veil(1, t('dd.cine.dive', { m }));
     ambient.setDepth(plan.depth); baseDens = null;
     biome(plan);
     scene.setDepth(plan.depth, false);
@@ -80,23 +99,23 @@ export function createCine({ root, scene, species, narr, extras, card, ambient }
     if (subject) {
       stage.enter(subject, plan, scene.env, plan.depth);
       subject.glow(glowFactor(plan.depth) * (sp.bioluminescent ? 0.6 : 0.22));
-    } else if (photo.has(sp.id)) { photo.open(sp.id, tr(sp.name)); view = true; photoCredit(); }
+    } else if (photo.has(sp.id)) { photo.open(sp.id, tr(sp.name)); view = true; }
     setShot(0); veilTo = 0; ready = true;
     ui.el.classList.add('dd-titled'); ui.el.classList.toggle('dd-still', !!view);
-    ui.title.show({ title: tr(sp.name), latin: sp.sci, line: zoneLine(plan.depth, sp.zone), onDone: () => ui.el.classList.remove('dd-titled') });
+    phase = 'intro';
+    ui.title.show({ title: tr(sp.name), latin: sp.sci, line: zoneLine(plan.depth, sp.zone), note: note(), hold: 4600, onDone: () => tell(token) });
   }
   // chỗ chừa cho thẻ tiêu đề (dọc: phía trên; ngang: bên trái), thu về êm khi thẻ tan
-  let above = 0, beside = 0, open = 0;
+  let above = 0, beside = 0;
   function frame(dt) {
     const r = ui.title.showing && !view ? ui.title.box.getBoundingClientRect() : null, wide = innerWidth > innerHeight && innerHeight <= 500;
     const k = total < 0.3 ? 1 : 1 - Math.exp(-dt * 1.6);
     above += ((r && !wide ? r.bottom : 0) - above) * k; beside += ((r && wide ? r.right : 0) - beside) * k;
-    open += ((r && !view ? 1 : 0) - open) * k;
-    return ui.frame(above, beside, open);
+    return ui.frame(above, beside);
   }
   function tick(dt, now) {
     const motion = still() ? 0 : 1;
-    story.tick(dt); total += dt;
+    total += dt;
     veil += Math.max(-dt * 1.6, Math.min(dt * 4.5, veilTo - veil)); ui.veil(veil);
     if (ready && subject) {
       const name = plan.seq[shot] || 'loop', def = SHOTS[name], held = rig.held || !!freeze;
@@ -113,10 +132,9 @@ export function createCine({ root, scene, species, narr, extras, card, ambient }
         if ((nextDef.cut === 'fade' || still()) && clock > dur - 0.28) veilTo = 0.92;
         if (clock >= dur) { setShot(shot + 1); veilTo = 0; }
       }
-    } else if (ready && view) { if (photo.update(dt, still(), rig.user.dragging)) photoCredit(); }
+    } else if (ready && view) photo.update(dt, still(), rig.user.dragging);
     else if (!ready) aim(frame(dt), dt);
-    ui.subtitle(ready ? story.subtitle() : '');
-    ui.fact(ready ? story.fact(view ? Math.floor(total / 7) : shot + (plan.seq[shot] ? 0 : Math.floor(clock / 8))) : null);
+    ui.subtitle(story.current());
     ui.state({ speaking: story.playing(), canSay: story.has(), isMuted: muted(), hasReal: extras.has(sp), sounding: extras.sounding() });
   }
   // rãnh sâu: cân trắng đèn tàu hơi lạnh (đáy khỏi nâu ấm); chỉ trong phim, thoát thì trả lại
@@ -173,7 +191,8 @@ export function createCine({ root, scene, species, narr, extras, card, ambient }
       if (first) { prevDepth = scene.depth; opener = document.activeElement; exitK = 1; fade.style.opacity = '0'; }
       extras.stop(); card.close(); story.stop();
       sp = next; story.set(sp);
-      if (gesture && !muted()) story.play();
+      auto = gesture;
+      if (gesture && !muted()) story.prime();
       scene.setDirector(director); document.documentElement.dataset.ddCine = '1'; ui.show();
       history_.enter(next.id);
       show(next);
@@ -182,18 +201,18 @@ export function createCine({ root, scene, species, narr, extras, card, ambient }
     },
     step(n) { if (!sp) return; const i = species.findIndex((x) => x.id === sp.id); api.open(species[(i + n + species.length) % species.length]); },
     close() { if (!sp) return; teardown(); history_.leave(); },
-    toggleSay() { if (!sp) return; if (story.playing()) story.stop(); else { setMuted(false); story.play(); } },
+    toggleSay() { if (sp) ui.say(); },
     // ?debug=1: chụp đúng từng cú máy
     debug: {
       open: (id) => api.open(species.find((x) => x.id === id), { gesture: false }),
       shot(i, u) { if (!subject) return false; const n = Math.max(0, Math.min(plan.seq.length, i)); 
-        ui.title.hide(); above = beside = open = 0; ui.el.classList.remove('dd-titled');
+        ui.title.hide(); above = beside = 0; ui.el.classList.remove('dd-titled');
         setShot(n); freeze = { u }; veil = veilTo = 0; return plan.seq[n] || 'loop'; },
       close: () => api.close(),
-      get state() { return { ready, id: sp?.id, mode: subject ? '3d' : view ? 'photo' : 'none', seq: plan ? [...plan.seq, 'loop'] : [], shot, clock }; }
+      get state() { return { ready, phase, id: sp?.id, mode: subject ? '3d' : view ? 'photo' : 'none', seq: plan ? [...plan.seq, 'loop'] : [], shot, clock }; }
     }
   };
-  onLang(() => { if (!sp) return; ui.title.hide(); story.rebuild(); ui.species(sp, note()); if (view) photoCredit(); });
+  onLang(() => { if (!sp) return; const again = story.playing(); story.rebuild(); ui.species(sp); ui.title.hide(); if (again) story.begin(true); });
   bindKeys(api, card);
   if (new URLSearchParams(location.search).get('debug') === '1') window.__cine = api.debug;
   return api;

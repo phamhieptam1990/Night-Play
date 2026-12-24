@@ -14,11 +14,12 @@ import { initIdle } from './dd-idle.js';
 import { createTitle, zoneRange, meters } from './dd-title.js';
 import { zoneAt, MAX_DEPTH } from './dd-zones.js';
 import { ZONE_KEY } from './dd-narration.js';
+import { prefs, savePrefs } from '../../kham-pha/engine/js/kp-subs.js';
 
 export function initUI(world, species, scene, { extras, ambient, narr }) {
   const root = h('div', { class: 'kp-ui2', id: 'kp-ui' });
   document.body.append(root);
-  const back = h('a', { class: 'kp-circ kp-back', href: '/', 'aria-label': t('nav.home') }, icon('back'));
+  const back = h('a', { class: 'kp-circ kp-back', href: S.lang === 'en' ? '/en/' : '/', 'aria-label': t('nav.home'), title: t('nav.home') }, icon('home'));
   const zoneSpan = h('span'), navt = h('div', { class: 'kp-navt kp-in', 'aria-live': 'polite' }, zoneSpan);
   // linh vật = nút tròn nhỏ ở mép trái: bấm để nghe giới thiệu vùng đang lặn
   const face = h('img', { src: 'img/mascot.svg', alt: '', width: '36', height: '36' });
@@ -47,7 +48,7 @@ export function initUI(world, species, scene, { extras, ambient, narr }) {
     if (titled == null) titled = z; else { if (z !== titled) title.hide(); zoneTitle(m); } });
   window.addEventListener('dd:cine', (e) => { if (!e.detail.on) return; title.hide(); clearTimeout(zt); });
   // nhãn vùng trên cùng = nút mở thẻ vùng (sheet nhỏ) có lời kể
-  const zoneSheet = () => { const z = zoneAt(bar.depth).id, key = 'zone-' + ZONE_KEY[z];
+  const zoneSheet = () => { const z = zoneAt(bar.depth).id, key = 'zone-' + ZONE_KEY[z]; title.hide();   // tiêu đề tan trước khi nghe lời kể vùng
     openSheet({ opener: zoneSpan, title: () => t('zone.' + z), build: () => h('div', { class: 'dd-zone-card' },
       narr.has(key) ? h('p', { class: 'dd-zone-text' }, narr.text(key)) : null, narr.has(key) ? narr.button(key) : null) }); };
   zoneSpan.setAttribute('role', 'button'); zoneSpan.tabIndex = 0; zoneSpan.classList.add('dd-zone-btn');
@@ -66,6 +67,8 @@ export function initUI(world, species, scene, { extras, ambient, narr }) {
   const settings = (b) => openSettings(b, () => extraRows(b));
   const extraRows = (b) => h('div', null,
     group(null, cells(switchRow(t('dd.ambient'), S.ambient, async () => { await setSetting({ ambient: !S.ambient }); rerenderSheet(); })), t('dd.ambientNote')),
+    group(null, cells(switchRow(t('dd.cine.subs'), prefs.subs, () => { savePrefs({ subs: !prefs.subs }); rerenderSheet(); }),
+      ...(prefs.subs ? [switchRow(t('dd.cine.sub2'), prefs.sub2, () => { savePrefs({ sub2: !prefs.sub2 }); rerenderSheet(); })] : []))),
     group(null, cells(linkRow(t('dd.credits'), t('dd.creditsRow'), () => openCredits(b, () => settings(b))))));
   const dock = initDock(root, [['dive', 'nav.dive', 'dive'], ['species', 'nav.species', 'species'], ['journal', 'nav.journal', 'journal'], ['settings', 'nav.settings', 'settings']], {
     dive: () => { card.close(); dock.mark('dive'); },
@@ -77,7 +80,7 @@ export function initUI(world, species, scene, { extras, ambient, narr }) {
   dock.mark('dive');
   root.prepend(back, navt, mascot);
   document.title = t('app.title');
-  onLang(() => { zoneSpan.textContent = t('zone.' + zoneAt(bar.depth).id); bar.refresh(); card.rebuild(); back.setAttribute('aria-label', t('nav.home')); mascot.setAttribute('aria-label', t('dd.mascotGuide')); document.title = t('app.title'); });
+  onLang(() => { zoneSpan.textContent = t('zone.' + zoneAt(bar.depth).id); bar.refresh(); card.rebuild(); back.setAttribute('aria-label', t('nav.home')); back.title = t('nav.home'); back.href = S.lang === 'en' ? '/en/' : '/'; mascot.setAttribute('aria-label', t('dd.mascotGuide')); document.title = t('app.title'); });
   // chạm vào cảnh = gặp sinh vật (bỏ qua khi kéo máy quay)
   const cv = document.getElementById('kp-canvas'); let d0 = null;
   cv.addEventListener('pointerdown', (e) => { d0 = [e.clientX, e.clientY, performance.now()]; });

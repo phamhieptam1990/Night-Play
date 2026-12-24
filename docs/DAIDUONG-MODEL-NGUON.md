@@ -72,7 +72,7 @@ Gõ lệnh như cũ (picks.js có thêm `fwd` hướng đầu, `rotX` dựng đ�
 | ca-thien-than | ca-thien-than.glb | CC0   Blue-striped Angelfish | ffish.asia / floraZia.com | CC0 | 19998 | 386 | 0 | -x |
 | ca-voi-sat-orca | ca-voi-sat-orca.glb | Killer Whale | Trouvaille | CC BY 4.0 | 3072 | 53 | 1 | +z |
 | chim-canh-cut-adelie | chim-canh-cut-adelie.glb | Walking Adelie Penguin | heydotory | CC BY 4.0 | 15724 | 268 | 1 | +z |
-| chim-canh-cut-hoang-de | chim-canh-cut-hoang-de.glb | Emperor Penguin Looking Around | yinjo | CC BY 4.0 | 3106 | 193 | 1 | +z |
+| chim-canh-cut-hoang-de | chim-canh-cut-hoang-de.glb | Пингвин императорский / Emperor penguin (bản quét mẫu vật, Bảo tàng Darwin) | darwinmuseum.ru | CC BY 4.0 | 19999 | 250 | 0 | +z |
 | giun-ong-khong-lo | giun-ong-khong-lo.glb | Riftia pachyptila | Scientart | CC BY 4.0 | 19990 | 273 | 0 | +z |
 | hai-cau-bao | hai-cau-bao.glb | Leopard Seal | Grace Belt | CC BY 4.0 | 19993 | 352 | 0 | -z |
 | hai-cau-weddell | hai-cau-weddell.glb | Aniamted Seal | igor-lir | CC BY 4.0 | 12280 | 137 | 0 | +x |
@@ -98,3 +98,5 @@ Vẫn thiếu (dùng low-poly tự dựng): tom-mu-thuy-nhiet (tôm thủy nhi�
 Bảng trên thay các dòng cũ cùng speciesId. Ảnh thật cho loài chưa có mô hình (Wikimedia Commons, đã thu nhỏ + đổi webp; tên tệp, tác giả, giấy phép ở `landing/dai-duong/js/cine/cine-photos.js`): ca-mat-thung (NOAA, PD), tom-mu-thuy-nhiet (Ifremer, CC BY 4.0), amphipod-hirondellea (Daiju Azuma, CC BY-SA 2.5), tao-be-khong-lo (NOAA PD; BravoGonzalo CC BY-SA 4.0). Trong app: Cài đặt > Ghi công.
 
 Ghi thêm: `bach-tuoc-thuong` qua `scripts/daiduong/build-octopus.js` (nướng màu vào đỉnh, đã sửa đổi); `rua-do-mi` qua `tint-turtle.js` (đổi màu mai sang nâu hổ phách, chia sẻ cùng CC BY-SA 4.0).
+
+`chim-canh-cut-hoang-de` (2026-12-24): thay bản low-poly của yinjo (chân vàng, mảnh trắng lòi ở vai) bằng bản quét https://sketchfab.com/3d-models/emperor-penguin-c698d3e3f4564103a7bbf1ce4b9fdf3e ; đã sửa đổi: cắt bệ trưng bày (`cutY` trong picks.js) và vá lỗ đáy bằng mảng tối.

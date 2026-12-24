@@ -82,7 +82,14 @@ async function measure(url, list) {
       await click('Cài đặt'); await shot(`${d}-settings`); await closeSheet();
       await p.evaluate((i) => window.__cine.open(i), id);
       await p.waitForFunction((i) => window.__cine.state.id === i && window.__cine.state.ready, { timeout: 25000 }, id); await sleep(2500);
+      await p.evaluate(() => { const q = document.querySelector('.dd-cine .dd-title'); window.__title = [q, q.cloneNode(true)]; q.replaceWith(window.__title[1]); });
       await shot(`${d}-film`);
+      await p.evaluate(() => window.__title[1].replaceWith(window.__title[0]));
+      await p.waitForFunction(() => { const q = document.querySelector('.dd-cine-pill'); return q && !q.hidden; }, { timeout: 15000 }); await sleep(400);
+      // đứng yên phụ đề khi đo (hai ảnh chụp cách nhau, phụ đề thật có thể đã sang câu khác)
+      await p.evaluate(() => { const q = document.querySelector('.dd-cine-pill'); window.__pill = [q, q.cloneNode(true)]; q.replaceWith(window.__pill[1]); });
+      await shot(`${d}-phude`);
+      await p.evaluate(() => window.__pill[1].replaceWith(window.__pill[0]));
       await p.click('.dd-cine-info'); await sleep(1500); await shot(`${d}-card`);
       await p.evaluate(() => window.__kp.card.close()); await sleep(500);
       await p.evaluate(() => window.__cine.close()); await sleep(2500);

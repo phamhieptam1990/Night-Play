@@ -7,8 +7,12 @@ const sleep=t=>new Promise(r=>setTimeout(r,t));let fail=0;const ok=(c,m,x)=>{if(
 const p=await b.newPage();await p.setViewport(mode==='mobile'?{width:375,height:553,isMobile:true,hasTouch:true}:{width:1280,height:720});
 const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',c=>c.type()==='error'&&!/404/.test(c.text())&&errs.push(c.text().slice(0,150)));
 const base='http://localhost:8123/dai-duong/';
+// canh suốt mọi trang: không khung nào tiêu đề và phụ đề cùng hiện (cộng dồn qua các lần nạp bằng sessionStorage)
+await p.evaluateOnNewDocument(()=>setInterval(()=>{const t=document.querySelector('.dd-cine .dd-title'),q=document.querySelector('.dd-cine-pill');
+ if(t&&!t.hidden&&q&&!q.hidden)sessionStorage.setItem('dd-both',+(sessionStorage.getItem('dd-both')||0)+1)},40));
+const label=()=>p.evaluate(()=>document.querySelector('.dd-cine-say')?.getAttribute('aria-label'));
 const S=()=>p.evaluate(()=>{const k=window.__kp,c=k.cine;return{active:c.active,id:c.species?.id,hash:location.hash,depth:k.scene.depth,bar:k.bar.depth,card:!k.card.el.hidden,
- h:history.length,st:!!history.state?.ddCine,name:document.querySelector('.dd-cine-name')?.textContent,sub:document.querySelector('.dd-cine-sub')?.textContent,
+ h:history.length,st:!!history.state?.ddCine,name:document.querySelector('.dd-cine .dd-title-name')?.textContent,sub:document.querySelector('.dd-cine-pill b')?.textContent,
  dock:getComputedStyle(document.querySelector('.kp-dk')?.parentElement||document.body).display,focus:document.activeElement?.className,cam:k.scene.R.camera.position.toArray().map(v=>+v.toFixed(1)),fov:k.scene.R.camera.fov,view:!!k.scene.R.camera.view?.enabled}});
 const tap=async sel=>{const h=await p.waitForSelector(sel,{visible:true,timeout:8000});mode==='mobile'?await h.tap():await h.click();};
 const shot=n=>p.screenshot({path:`${out}/${mode}-${n}.png`});
@@ -26,7 +30,7 @@ if(pt){await sleep(2400);const s=await S();ok(s.active&&!s.card,'chạm trong c�
  await tap('.dd-cine-next');await sleep(2500);let n=await S();ok(n.active&&n.id!==s.id&&n.hash==='#'+n.id&&n.h===s.h,'loài sau (không thêm lịch sử)',{id:n.id,h:[s.h,n.h]});
  await tap('.dd-cine-prev');await sleep(2500);n=await S();ok(n.id===s.id,'loài trước');
  await tap('.dd-cine-info');await sleep(1200);n=await S();ok(n.card&&n.active,'Thông tin mở thẻ');await shot('2-card');
- await p.evaluate(()=>[...document.querySelectorAll('.kp-card-act .kp-b-fill')].pop().click());await sleep(800);n=await S();ok(!n.card&&n.active,'đóng thẻ về lại phim');
+ await p.evaluate(()=>document.querySelector('.kp-card .kp-x').click());await sleep(800);n=await S();ok(!n.card&&n.active,'đóng thẻ về lại phim');
  await tap('.dd-cine-info');await sleep(600);await p.keyboard.press('Escape');await sleep(600);n=await S();ok(!n.card&&n.active,'Esc chỉ đóng thẻ, vẫn ở phim');
  await sleep(16000);n=await S();ok(n.active,'đợi 16 s vẫn ở phim');await shot('3-wait');
  await tap('.dd-cine-home');await sleep(2500);n=await S();ok(!n.active&&n.depth===s0.depth&&n.bar===s0.bar&&!n.hash&&!n.st,'Về đại dương: đúng độ sâu, sạch lịch sử',{depth:[s0.depth,n.depth],hash:n.hash,fov:n.fov,view:n.view});
@@ -36,7 +40,13 @@ await p.evaluate(()=>[...document.querySelectorAll('.kp-dk')][1].click());await 
 await p.evaluate(()=>[...document.querySelectorAll('.kp-sheet .kp-cell')].find(b=>/Cá voi lưng gù/.test(b.textContent)).scrollIntoView());
 const h=await p.evaluateHandle(()=>[...document.querySelectorAll('.kp-sheet .kp-cell')].find(b=>/Cá voi lưng gù/.test(b.textContent)));
 mode==='mobile'?await h.tap():await h.click();await sleep(3500);let s=await S();ok(s.active&&s.id==='ca-voi-lung-gu','vào từ danh sách',s.id);
-const playing=await p.evaluate(()=>document.querySelector('.dd-cine-say')?.getAttribute('aria-label'));ok(playing==='Dừng','lời kể tự phát sau cú chạm',playing);
+const intro=await p.evaluate(()=>[window.__cine.state.phase,!document.querySelector('.dd-cine .dd-title').hidden,document.querySelector('.dd-cine-pill').hidden]);
+ok(intro[0]==='intro'&&intro[1]&&intro[2]&&await label()!=='Dừng','giới thiệu: chỉ tiêu đề, chưa kể',intro);
+await p.waitForFunction(()=>document.querySelector('.dd-cine-say')?.getAttribute('aria-label')==='Dừng',{timeout:12000}).catch(()=>{});
+const playing=await label();ok(playing==='Dừng','lời kể tự phát khi tiêu đề tan',playing);
+await p.waitForFunction(()=>!document.querySelector('.dd-cine-pill').hidden,{timeout:5000}).catch(()=>{});
+const two=await p.evaluate(()=>[document.querySelector('.dd-cine .dd-title').hidden,document.querySelector('.dd-cine-pill b').textContent,document.querySelector('.dd-cine-pill i').textContent]);
+ok(two[0]&&two[1]&&two[2]&&two[1]!==two[2],'kể: chỉ phụ đề 2 dòng (vi + bản dịch)',two);
 ok(/dd-cine/.test(s.focus),'focus vào phim',s.focus);
 // kéo để xoay: giành quyền, camera đổi, buông 4 s mới chạy tiếp
 await sleep(1500);const c1=await p.evaluate(()=>window.__cine.state.clock);
@@ -57,6 +67,9 @@ ok(await p.evaluate(()=>document.querySelector('.dd-cine-say').getAttribute('ari
 await tap('.dd-cine-mute');await tap('.dd-cine-next');await sleep(2000);ok(await p.evaluate(()=>localStorage.getItem('dd-cine-mute'))==='1','nhớ tắt tiếng');await p.evaluate(()=>localStorage.removeItem('dd-cine-mute'));
 await p.goBack();await sleep(1500);ok(!(await S()).active&&p.url().startsWith(base),'Back từ #id: về đại dương',p.url());
 // 5. reduceMotion: không tự xoay
-await p.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);await p.evaluate(()=>localStorage.clear());await p.goto('about:blank');await p.goto(base+'?debug=1#rua-bien-xanh',{waitUntil:'load'});await p.waitForFunction(()=>window.__cine?.state.ready,{timeout:30000});await sleep(1500);
-const a=await S();await sleep(2500);const bb=await S();ok(Math.hypot(a.cam[0]-bb.cam[0],a.cam[1]-bb.cam[1],a.cam[2]-bb.cam[2])<0.15,'reduceMotion: máy gần đứng yên',[a.cam,bb.cam]);
+await p.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);await p.evaluate(()=>localStorage.clear());await p.goto('about:blank');await p.goto(base+'?debug=1#rua-bien-xanh',{waitUntil:'load'});await p.waitForFunction(()=>window.__cine?.state.ready,{timeout:30000});await sleep(8500);
+// đo trong cùng một cú (reduceMotion vẫn chuyển cú bằng màn mờ): chờ qua lần đổi cú rồi mới lấy hai mẫu
+const shotNo=()=>p.evaluate(()=>window.__cine.state.shot);let a,bb;
+for(let i=0;i<4;i++){const k=await shotNo();await sleep(2500);if(await shotNo()!==k)continue;a=await S();await sleep(2000);bb=await S();if(await shotNo()===k)break;}ok(Math.hypot(a.cam[0]-bb.cam[0],a.cam[1]-bb.cam[1],a.cam[2]-bb.cam[2])<0.15,'reduceMotion: máy gần đứng yên',[a.cam,bb.cam]);
+const both=await p.evaluate(()=>+(sessionStorage.getItem('dd-both')||0));ok(!both,'không lúc nào tiêu đề và phụ đề cùng hiện',both);
 ok(!errs.length,'không lỗi console',errs.slice(0,5));console.log('FAIL =',fail);await b.close()})();

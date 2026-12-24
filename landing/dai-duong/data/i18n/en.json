@@ -8,7 +8,8 @@
   "dive": "Dive",
   "species": "Species",
   "journal": "Journal",
-  "settings": "Settings"
+  "settings": "Settings",
+    "home": "Back to home"
  },
  "group": {
   "ca-rạn": "Reef fish",
@@ -53,6 +54,8 @@
   "ambientNote": "Snapping shrimp and reef fish in the sunlit zone.",
   "debug": "Triangles",
   "cine": {
+   "subs": "Narration subtitles",
+   "sub2": "Second subtitle line (translation)",
    "label": "Film about {name}",
    "back": "Back to the ocean",
    "info": "Info",

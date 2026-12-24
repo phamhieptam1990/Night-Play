@@ -1381,12 +1381,12 @@
    "has3d": false,
    "facts": {
     "vi": [
-     "Mực khổng lồ có mắt lớn nhất trong giới động vật, rộng cỡ chiếc đĩa ăn.",
+     "Mắt mực khổng lồ thuộc hàng lớn nhất giới động vật (ngang mực colossal), rộng cỡ chiếc đĩa ăn.",
      "Cho tới 2012 chưa ai quay được nó sống trong môi trường tự nhiên.",
      "Cá nhà táng là một trong số ít kẻ săn nó."
     ],
     "en": [
-     "The giant squid has the largest eyes in the animal kingdom, about dinner-plate size.",
+     "The giant squid's eyes are among the largest in the animal kingdom (rivalled by the colossal squid), about dinner-plate size.",
      "Until 2012 nobody had filmed one alive in its natural habitat.",
      "Sperm whales are one of its few predators."
     ]
@@ -1407,6 +1407,10 @@
     {
      "title": "Nature: giant squid filmed (2013)",
      "url": "https://www.nature.com/articles/nature.2013.12202"
+    },
+    {
+     "title": "Guinness World Records: mắt lớn nhất (largest eye)",
+     "url": "https://www.guinnessworldrecords.com/world-records/70673-largest-eye"
     }
    ],
    "kyLuc": {
@@ -2027,7 +2031,7 @@
      ]
     }
    },
-   "model": "ca-oc-mariana.glb",
+   "model": "ca-oc-mariana-dung.glb",
    "modelNote": {
     "vi": "Mô hình minh hoạ dựng theo mô tả",
     "en": "Illustrative model, built from the species description"
@@ -2086,7 +2090,7 @@
      "url": "https://www.fishbase.se/summary/Notoliparis-kermadecensis.html"
     }
    ],
-   "model": "ca-oc-kermadec.glb",
+   "model": "ca-oc-kermadec-dung.glb",
    "modelNote": {
     "vi": "Mô hình minh hoạ dựng theo mô tả",
     "en": "Illustrative model, built from the species description"
@@ -2316,12 +2320,12 @@
    "facts": {
     "vi": [
      "Chim cánh cụt châu Phi chỉ sống ở bờ biển Nam Phi và Namibia.",
-     "Mỗi con có vệt đen hình móng ngựa trên ngực, giống dấu vân tay riêng.",
+     "Mỗi con có một kiểu đốm đen riêng trên ngực, giống dấu vân tay.",
      "Số lượng chúng giảm nhanh nên đang cực kỳ nguy cấp."
     ],
     "en": [
      "African penguins live only along the coasts of South Africa and Namibia.",
-     "Each has a black horseshoe-shaped band on its chest, like a personal fingerprint.",
+     "Each has its own pattern of black spots on its chest, like a personal fingerprint.",
      "Their numbers are falling fast, so they are critically endangered."
     ]
    },
@@ -2341,6 +2345,10 @@
     {
      "title": "BirdLife South Africa / SANCCOB: nâng hạng IUCN lên CR (10/2024)",
      "url": "https://sanccob.co.za/news/african-penguin-newly-classified-as-critically-endangered-as-breeding-pairs-fall-below-10000/"
+    },
+    {
+     "title": "Smithsonian Magazine: cánh cụt châu Phi nhận nhau bằng kiểu đốm ngực",
+     "url": "https://www.smithsonianmag.com/smart-news/african-penguins-tell-each-other-apart-by-their-polka-dot-patterns-180983327/"
     }
    ]
   }

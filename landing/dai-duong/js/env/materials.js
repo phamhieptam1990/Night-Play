@@ -7,18 +7,17 @@ float envHash(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 
 float envNoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
   return mix(mix(envHash(i), envHash(i + vec2(1, 0)), f.x), mix(envHash(i + vec2(0, 1)), envHash(i + vec2(1, 1)), f.x), f.y); }
 `;
-// phim: vật đáy đứng sát máy quay tan dần (lưới hạt) thay vì thành mảng đen; 0 = tắt
+// phim: vật đáy đứng sát máy quay thu dần xuống đáy rồi mất hẳn, cả vật một lúc (không lộ lưới hạt, không thành mảng đen); 0 = tắt
 export const envCut = { value: 0 };
 function nearFade(sh) {
   sh.uniforms.uEnvCut = envCut;
-  sh.vertexShader = 'varying float vEnvD;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
-#ifdef USE_INSTANCING
-vEnvD = length(mvPosition.xyz);
-#else
-vEnvD = 1e4;
-#endif`);
-  sh.fragmentShader = 'varying float vEnvD;\nuniform float uEnvCut;\n' + sh.fragmentShader.replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
-if (uEnvCut > 0.0 && smoothstep(uEnvCut * 0.7, uEnvCut, vEnvD) <= fract(52.9829 * fract(dot(gl_FragCoord.xy, vec2(0.0671, 0.00584))))) discard;`);
+  sh.vertexShader = 'uniform float uEnvCut;\n' + sh.vertexShader.replace('#include <project_vertex>', `#ifdef USE_INSTANCING
+if (uEnvCut > 0.0) {   // mép gần của vật = khoảng cách tới gốc trừ bán kính ước lượng
+  float eD = length((modelViewMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz) - 0.6 * length(instanceMatrix[0].xyz);
+  transformed *= smoothstep(uEnvCut * 0.75, uEnvCut, eD);
+}
+#endif
+#include <project_vertex>`);
 }
 const VS = `#include <begin_vertex>
 { vec4 eP = vec4(transformed, 1.0); vec3 eN = objectNormal;
