@@ -46,13 +46,16 @@ function makeIsland(c, r) {
   return b;
 }
 
-export function makeGarden(scene, mat, reduce) {
+/* fixed = số cột riêng cho vườn trong sổ tay: không theo (và không đổi) bố cục của vườn đang chơi */
+export function makeGarden(scene, mat, reduce, fixed = 0) {
+  let { cols: c0, rows: r0 } = fixed ? { cols: fixed, rows: CELLS / fixed } : { cols, rows };
+  const spot = (i) => [((i % c0) - (c0 - 1) / 2) * CW, (Math.floor(i / c0) - (r0 - 1) / 2) * CD];
   const group = new THREE.Group();
   scene.add(group);
   let island = null;
   function buildIsland() {
     if (island) { group.remove(island); island.geometry.dispose(); }
-    island = makeIsland(cols, rows).mesh(mat);
+    island = makeIsland(c0, r0).mesh(mat);
     group.add(island);
   }
   buildIsland();
@@ -98,14 +101,14 @@ export function makeGarden(scene, mat, reduce) {
   const cv = document.createElement("canvas");
   const g = cv.getContext("2d");
   const newTex = () => {
-    cv.width = cols * 256; cv.height = Math.round((cols * 256 * rows * CD) / (cols * CW));
+    cv.width = c0 * 256; cv.height = Math.round((c0 * 256 * r0 * CD) / (c0 * CW));
     const t = new THREE.CanvasTexture(cv);
     t.anisotropy = 4;
     return t;
   };
   let tex = newTex();
   const nums = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
-  nums.scale.set(cols * CW, rows * CD, 1);
+  nums.scale.set(c0 * CW, r0 * CD, 1);
   nums.rotation.x = -Math.PI / 2;
   nums.position.y = 0.075;
   group.add(nums);
@@ -113,9 +116,9 @@ export function makeGarden(scene, mat, reduce) {
     g.clearRect(0, 0, cv.width, cv.height);
     g.textAlign = "center"; g.textBaseline = "middle";
     g.font = "900 62px ui-rounded, system-ui, sans-serif";
-    const w = cv.width / cols, h = cv.height / rows;
+    const w = cv.width / c0, h = cv.height / r0;
     kinds.forEach((k, i) => {
-      const x = (i % cols) * w + 46, y = Math.floor(i / cols) * h + h - 46;
+      const x = (i % c0) * w + 46, y = Math.floor(i / c0) * h + h - 46;
       g.fillStyle = k === "pond" ? "#0d3f66" : "#fff";
       g.beginPath(); g.arc(x, y, 40, 0, 7); g.fill();
       g.fillStyle = k === "pond" ? "#fff" : "#1c3b26";
@@ -143,8 +146,9 @@ export function makeGarden(scene, mat, reduce) {
 
   let kinds = [], cells = [], color = 0;
   const robot = makeRobot(group, mat, reduce);
+  if (fixed) { robot.setHome(-(c0 * CW) / 2, spot(0)[1]); robot.home(); }
   function draw(i) {
-    const c = cells[i], [x, z] = cellAt(i), k = kinds[i], s = c.shown;
+    const c = cells[i], [x, z] = spot(i), k = kinds[i], s = c.shown;
     put(beds, i, x, k === "pond" ? -0.035 : 0, z, 1, k === "pond" ? 0.6 : 1, 1,
       k === "pond" ? "#38b6ea" : k === "grass" || k === "tree" ? "#86d16a" : c.water > 0 ? "#6b4630" : "#b98256");
     const flower = k === "bud" || (k === "soil" && c.planted);
@@ -165,15 +169,16 @@ export function makeGarden(scene, mat, reduce) {
   const api = {
     group, robot, spray, fruits,
     /* đổi số cột; trả true nếu có đổi */
+    at: spot,
     layout(c) {
-      if (c === cols) return false;
+      if (fixed || c === cols) return false;
       const p = robot.group.position;
       let at = -1, best = 0.8;
       for (let i = 0; i < CELLS; i++) {
         const [x, z] = cellAt(i), d = Math.hypot(p.x + 0.34 - x, p.z - 0.26 - z);
         if (d < best) { best = d; at = i; }
       }
-      cols = c; rows = CELLS / c;
+      cols = c0 = c; rows = r0 = CELLS / c;
       const hx = (cols * CW) / 2 + 0.13, hz = (rows * CD) / 2 + 0.05;
       BOX.splice(0, 6, -hx, -0.25, -hz, hx, 1.15, hz);
       buildIsland();
@@ -197,14 +202,14 @@ export function makeGarden(scene, mat, reduce) {
     kind: (i) => kinds[i],
     state: (i) => cells[i],
     water(i, liters) {
-      const [x, z] = cellAt(i);
+      const [x, z] = spot(i);
       if (!cells[i]) return;
       spray(x, z, Math.min(18, liters * 5));
       cells[i].water += liters;
       draw(i);
     },
-    plant(i) { if (cells[i]) { cells[i].planted++; if (reduce) cells[i].shown = 2; draw(i); spray(cellAt(i)[0], cellAt(i)[1], 8, 1.2); } },
-    pick(i, n) { if (cells[i] && kinds[i] === "tree") { cells[i].picked = n; draw(i); spray(cellAt(i)[0], cellAt(i)[1], 4, 1.4); } },
+    plant(i) { if (cells[i]) { cells[i].planted++; if (reduce) cells[i].shown = 2; draw(i); spray(...spot(i), 8, 1.2); } },
+    pick(i, n) { if (cells[i] && kinds[i] === "tree") { cells[i].picked = n; draw(i); spray(...spot(i), 4, 1.4); } },
     color(c) { color = c; cells.forEach((_, i) => draw(i)); },
     reset() { this.set(kinds); robot.home(); },
     tick(dt, t) {

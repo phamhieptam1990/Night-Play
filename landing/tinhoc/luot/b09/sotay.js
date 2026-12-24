@@ -23,6 +23,18 @@ function timeline(say) {
   return box;
 }
 
+const tr = (a, b) => `<tr><th>${a}</th><td>${b}</td></tr>`;
+export const PRINT = `<h1>Tin học 10 · Bài 9: An toàn trên không gian mạng</h1>
+<h2>Mã độc</h2><p>Phần mềm do kẻ xấu viết để phá hoại, ăn cắp thông tin hoặc chiếm quyền điều khiển máy.</p>
+<table>${tr("Virus", "Đoạn mã, phải gắn vào phần mềm khác mới lây")}${tr("Worm", "Phần mềm hoàn chỉnh, tự lây qua mạng và lỗ hổng")}
+${tr("Trojan", "Giả dạng phần mềm lành; ví dụ keylogger, spyware")}</table>
+<h2>Lừa đảo</h2><p>Cẩn thận thư lạ, liên kết "nhận quà", tài khoản mới kết bạn. Kiểm tra người gửi, hỏi lại bằng cách khác.</p>
+<h2>Bắt nạt trên mạng</h2><p>Không đáp trả. Lưu bằng chứng, kể người lớn. Nghiêm trọng thì báo công an.</p>
+<h2>Phòng chống</h2><p>Không tải bẻ khoá, không mở liên kết lạ, quét ổ rời, giữ kín mật khẩu, dùng phần mềm diệt mã độc.
+Wi-Fi công cộng: tránh nhập mật khẩu quan trọng.</p>
+<h2>Quét</h2><table>${tr("Quick scan", "Nơi nguy cơ cao")}${tr("Full scan", "Mọi ổ đĩa, có thể hơn 1 giờ")}${tr("Custom scan", "Thư mục em chọn")}</table>
+<h2>Sâu nổi tiếng</h2><table>${WORMS.map(([y, n, x]) => tr(`${n} (${y})`, x)).join("")}</table>`;
+
 export function lessonBook({ show, hide, play }) {
   /* acts: bấm từ khoá thì cảnh nhỏ diễn lại */
   const act = (kind, map) => Object.fromEntries(Object.entries(map).map(([name, state]) => [name, () => play(kind, state)]));
@@ -87,18 +99,6 @@ export function lessonBook({ show, hide, play }) {
     quiz("Chế độ nào quét toàn bộ mọi ổ đĩa?", ["Quick scan", "Full scan", "Custom scan"], 1, "virus", "full", "Full scan đi hết mọi ổ",
       "Quick quét nơi nguy cơ cao, Custom quét thư mục em chọn."),
   ];
-
-  const tr = (a, b) => `<tr><th>${a}</th><td>${b}</td></tr>`;
-  const PRINT = `<h1>Tin học 10 · Bài 9: An toàn trên không gian mạng</h1>
-<h2>Mã độc</h2><p>Phần mềm do kẻ xấu viết để phá hoại, ăn cắp thông tin hoặc chiếm quyền điều khiển máy.</p>
-<table>${tr("Virus", "Đoạn mã, phải gắn vào phần mềm khác mới lây")}${tr("Worm", "Phần mềm hoàn chỉnh, tự lây qua mạng và lỗ hổng")}
-${tr("Trojan", "Giả dạng phần mềm lành; ví dụ keylogger, spyware")}</table>
-<h2>Lừa đảo</h2><p>Cẩn thận thư lạ, liên kết "nhận quà", tài khoản mới kết bạn. Kiểm tra người gửi, hỏi lại bằng cách khác.</p>
-<h2>Bắt nạt trên mạng</h2><p>Không đáp trả. Lưu bằng chứng, kể người lớn. Nghiêm trọng thì báo công an.</p>
-<h2>Phòng chống</h2><p>Không tải bẻ khoá, không mở liên kết lạ, quét ổ rời, giữ kín mật khẩu, dùng phần mềm diệt mã độc.
-Wi-Fi công cộng: tránh nhập mật khẩu quan trọng.</p>
-<h2>Quét</h2><table>${tr("Quick scan", "Nơi nguy cơ cao")}${tr("Full scan", "Mọi ổ đĩa, có thể hơn 1 giờ")}${tr("Custom scan", "Thư mục em chọn")}</table>
-<h2>Sâu nổi tiếng</h2><table>${WORMS.map(([y, n, x]) => tr(`${n} (${y})`, x)).join("")}</table>`;
 
   return createBook({ title: "Bài 9 · An toàn mạng", pages: PAGES, quiz: QUIZ, show, hide, print: PRINT });
 }

@@ -46,6 +46,8 @@ export function createScene(canvas) {
   }
   function refit(dt, snap) {
     if (!slot) return;
+    /* đang mở sổ tay: máy quay thuộc về sổ; đóng sổ thì đóng khung lại từ đầu */
+    if (document.body.classList.contains("so-on")) { lastKey = ""; return; }
     const r = slot.getBoundingClientRect();
     const ok = r.width > 40 && r.height > 90;
     const goal = ok ? [r.x, r.y, r.width, r.height - 34] : [0, 56, innerWidth, innerHeight - 130];

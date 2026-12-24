@@ -10,7 +10,8 @@ import { audio } from "./audio.js";
 const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const BOOK = "M5 4h6a2 2 0 012 2v14a2 2 0 00-2-2H5zM19 4h-4a2 2 0 00-2 2v14a2 2 0 012-2h4z";
 
-export function createSo({ id, title, stage, pages, toc, print }) {
+export function createSo({ id, title, stage, pages, toc, print, kinds, ambient }) {
+  const K = { ...KINDS, ...kinds };
   const scenes = createScenes(stage);
   const KEY = "th-so-" + id;
   let seen = new Set();
@@ -45,7 +46,7 @@ export function createSo({ id, title, stage, pages, toc, print }) {
       round("so-ic", "so-toc", "Mục lục", "M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z", () => go(0)),
     ]);
     const col = el("div", { class: "so-col" }, [head, foot]);
-    root = el("section", { id: "so", role: "dialog", "aria-modal": "true", "aria-label": title }, [col, layer, nav, tools]);
+    root = el("section", { id: "so", role: "dialog", "aria-modal": "true", "aria-label": title, "data-book": id }, [col, layer, nav, tools]);
     swipe();
   }
   function swipe() {
@@ -125,7 +126,7 @@ export function createSo({ id, title, stage, pages, toc, print }) {
     const isToc = n === 0 || n === END, p = isToc ? null : pages[n - 1];
     root.dataset.kind = isToc ? (n ? "end" : "toc") : p.kind;
     const scene = scenes.show(isToc ? "toc" : p.id, isToc ? (n ? END : 0) : n, isToc ? toc.scene : p.scene);
-    const host = { head, foot, scene, audio, refit, close, seen, entries: toc.entries, print: doPrint, go: (x) => go(x ?? 0),
+    const host = { head, foot, scene, audio, refit, close, seen, entries: toc.entries, words: toc.words, print: doPrint, go: (x) => go(x ?? 0),
       /* nút phụ (Vì sao?, In) nằm chung thanh đáy */
       side: (b) => nav.prepend((extra = b)),
       hint: (v) => spots.forEach((s) => s.el.classList.toggle("hint", s.v === v)) };
@@ -133,7 +134,7 @@ export function createSo({ id, title, stage, pages, toc, print }) {
       scene.reduce = scenes.reduce;
       page = contents(host, layer, n === END);
     } else {
-      page = KINDS[p.kind](host, p);
+      page = K[p.kind](host, p);
       if (p.why) {
         const b = btn("so-why", "so-why", "Vì sao?", () => {
           flip(p, !why);
@@ -182,7 +183,7 @@ export function createSo({ id, title, stage, pages, toc, print }) {
       opener = document.activeElement;
       document.body.append(root);
       document.body.classList.add("book", "so-on");
-      audio.open();
+      audio.open(ambient);
       audio.unlock();
       scenes.open();
       $("#snd")?.addEventListener("click", sync);

@@ -10,7 +10,8 @@ import { LEVELS, CELLS, CELL_OK, source } from "./levels.js";
 import { makeGarden, cellAt, sideX, BOX } from "./garden.js";
 import { createCode } from "./code.js";
 import { setupShare } from "./share.js";
-import { lessonBook } from "./sotay.js";
+import { openText } from "./sotay.js";
+import { lessonBook } from "./so/index.js";
 
 const VIEW = { yaw: 0.1, pitch: 0.95, lift: 0.8 };
 const LIGHT = {
@@ -26,7 +27,10 @@ const canvas = $("#gl");
 let stage;
 try { stage = createStage(canvas); } catch (e) {
   canvas.remove();
-  say("Máy này không vẽ được 3D. Thử máy khác nha.");
+  say("Máy này không vẽ được 3D. Đọc bài bằng chữ nha.");
+  const read = el("button", { type: "button", id: "read", "data-k": "read", text: "Đọc sổ tay" });
+  read.onclick = openText;
+  $("#top").append(read);
 }
 if (stage) start();
 
@@ -34,10 +38,9 @@ function start() {
   const mat = nightMaterial();
   const garden = makeGarden(stage.scene, mat, stage.reduce);
   const N = LEVELS.length, hotLayer = $("#hots"), bar = $("#bar");
-  /* sổ tay dời khối mã vào trang giấy: giữ tham chiếu, đừng tìm lại theo id */
-  const codeEl = $("#code"), runb = $("#runb"), homeEl = $("#home");
+  const codeEl = $("#code"), runb = $("#runb");
   const challenge = /#t=g(-?\d+)\.(-?\d+)\.(-?\d+)\.(\d)$/.exec(location.hash);
-  let cur = challenge ? N - 1 : Math.min(N - 1, save.i | 0), p, lv, pager, job = 0, timer = 0, booked = null, spin = 0, share;
+  let cur = challenge ? N - 1 : Math.min(N - 1, save.i | 0), p, lv, pager, job = 0, timer = 0, spin = 0, share;
   let goal = null;
   if (challenge) {
     const [a, b, s, f] = challenge.slice(1).map(Number), res = run(`for i in range(${a}, ${b}, ${s}):\n    toi(i)\n    trong()`);
@@ -58,7 +61,7 @@ function start() {
   }
 
   const code = createCode({ cur: () => ({ lv, p }), change: (name, v) => { p[name] = v; keep(); schedule(); } });
-  const keep = () => { if (!booked) { save.p[cur] = p; persist(); } };
+  const keep = () => { save.p[cur] = p; persist(); };
   const kindsOf = (i) => (i === N - 1 && goal ? LEVELS[i].garden().map((k, c) => (goal.cells.includes(c) ? "bud" : k)) : LEVELS[i].garden());
 
   function rect() {
@@ -68,7 +71,6 @@ function start() {
     const y = codeEl.getBoundingClientRect().bottom + 4;
     return { x: 0, y, w: innerWidth, h: Math.max(130, low - y) };
   }
-  let bookPane = null;
   const tallCols = () => (innerHeight >= 700 && innerHeight / innerWidth >= 1.7 ? 3 : 4);
   function layout(c) {
     if (!garden.layout(c)) return;
@@ -80,9 +82,11 @@ function start() {
     innerHeight > innerWidth && innerHeight < 700 && parseFloat(getComputedStyle(document.documentElement).fontSize) > 17);
   tight();
   function reframe(snap) {
+    /* đang mở sổ thì máy quay thuộc về sổ */
+    if (document.body.classList.contains("so-on")) return;
     tight();
-    layout(bookPane ? 4 : tallCols());
-    stage.focus(bookPane || rect());
+    layout(tallCols());
+    stage.focus(rect());
     stage.frame(BOX, snap, 0, 1, VIEW);
   }
 
@@ -190,7 +194,7 @@ function start() {
   function finish(o, error) {
     if (error) { say(error.startsWith("ValueError") ? "ValueError: bước không được là 0." : error); return; }
     let r = lv.judge(o, p);
-    if (cur === N - 1 && goal && !booked) {
+    if (cur === N - 1 && goal) {
       const got = Object.keys(o.planted).map(Number).sort((x, y) => x - y);
       const ok = got.join() === goal.cells.join();
       r = { ok, cap: ok ? "Trúng y vườn của bạn! Đỉnh." : "Chưa khớp vườn bạn. Đổi số tiếp." };
@@ -198,7 +202,6 @@ function start() {
     say(r.cap);
     if (!r.ok) return;
     garden.robot.cheer();
-    if (booked) return;
     if (!save.done[cur]) { save.done[cur] = 1; persist(); sfx.win(); }
     pager.call(true);
   }
@@ -223,7 +226,7 @@ function start() {
     runb.hidden = i === 0 && !p.loop;
     if (i === 0) lineCount();
     cellHots.forEach((h, c) => { h.el.hidden = i !== 0 || !!p.loop; h.el.classList.toggle("hint", i === 0 && !p.k && c === 5); });
-    bar.hidden = i !== N - 1 || !!booked;
+    bar.hidden = i !== N - 1;
   }
   function show(i, quiet) {
     cur = i;
@@ -257,43 +260,17 @@ function start() {
   share = setupShare({ stage, bar, garden, BOX, VIEW, get p() { return p; }, goal: () => goal, keep, reframe: () => reframe(true), layout, play, say,
     notes: () => book.open(0) });
 
-  /* sổ tay mượn khu vườn và khối mã */
-  const book = lessonBook({
-    show(page, pane) {
-      booked ||= { i: cur };
-      bookPane = pane;
-      const i = page.floor ?? booked.i;
-      setLevel(i);
-      cur = i;
-      if (page.params) { Object.assign(p, page.params); code.render(); garden.set(kindsOf(i)); }
-      cellHots.forEach((h) => (h.el.hidden = true));
-      runb.hidden = false;
-      fold.hidden = true;
-      reframe(true);
-    },
-    hide() {
-      const back = booked.i;
-      booked = null;
-      bookPane = null;
-      homeEl.append(codeEl);
-      show(back, true);
-    },
-    live: () => codeEl,
-    play,
-    setCode: (src) => code.show(src),
-    reset: () => { job++; garden.reset(); },
-    step: (i) => { garden.robot.go(...cellAt(i)); garden.water(i, 1); sfx.tick(); },
-  });
-
+  const book = lessonBook(stage);
+  const PAGE = ["for", "range", "ivar", "range2", "indent", "sum", "ifs", "flow"];
   pager = createPager({
     count: N, start: cur, titles: LEVELS.map((l) => l.title),
     onChange: show,
     onDrag: (dy) => stage.setDrag(dy),
     onEnd: () => book.open(0),
-    onSide: () => book.open(cur + 1),
+    onSide: () => book.open(PAGE[cur]),
   });
-  book.from(() => cur + 1);
-  addEventListener("resize", () => !booked && reframe(true));
+  book.from(() => PAGE[cur]);
+  addEventListener("resize", () => reframe(true));
   addEventListener("hashchange", () => location.reload());
   show(cur, true);
   stage.run(!document.hidden);

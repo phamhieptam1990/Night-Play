@@ -1,5 +1,49 @@
 # Sổ tay mới (phần học) — trạng thái
 
+## b20, b09 (đợt áp mẫu cho hai bài)
+### LÀM TIẾP TỪ ĐÂY
+- [x] C1 core/so thêm tham số (kinds, ambient, toc.words, audio.fx, kind-code.js + code.css) — b05 chạy lại ở C5
+- [x] C2 b20/so/ 13 trang + mục lục vườn, main.js đã chuyển (đã chụp 390x844, 375x553 fs1/fs4, 1024x768, 844x390: không tràn/đè)
+- [x] C3 cổng b20 XONG: tương phản đạt (đã sửa trang cuối 375x553), inclusive P1:0 P2:0 (trang 1,2,7,10), fs-squeeze, sotay.js, walk 3 cỡ, 60 fps,
+  ảnh anh/sotay-b20-du.jpg. Âm thanh đo bằng số, CHƯA nghe bằng tai. 
+  Quét thêm b20 đủ 10 cỡ x fs1/fs4: không tràn/đè (đã sửa trang mã ở 844x390 fs4, core/so/code.css).
+- [x] C4 b09/so/ 14 trang + mục lục màn hình điện thoại, main.js đã chuyển (bản ?flat=1 giữ sổ cũ)
+- [x] C5 cổng b09 XONG (24/12 23h): 10 cỡ x fs1/fs4 không tràn/đè; tương phản điểm ảnh đạt (5 cỡ); inclusive P1:0 P2:0 (trang 0,2,6,10,12);
+  fs-squeeze đạt; sotay.js b09 + b05 (390x844, 1024x768) fail rỗng; walk-b09 3 cỡ fail rỗng; 60 fps (CPU chậm 4x); PDF 1 trang; ?flat=1 giữ sổ cũ.
+  Ảnh anh/sotay-b09-du.jpg. Âm đo bằng số, CHƯA nghe bằng tai. CHƯA commit, chờ duyệt.
+- PHIÊN SAU: C1-C5 đã xong, KHÔNG chạy lại cổng; chỉ còn chờ Opus duyệt 2 ảnh rồi commit.
+- Công cụ: th-kiem/so-du/shot2.js <bài> WxH [fs]; kiem5.js <bài> [tp|snd|kb]
+- Luật: không commit/push/deploy/bump sw.js/git stash; không sửa b03/, core/sotay.*, core/sound.js, core/py*, b05/, docs/STATE-TINHOC-V3.md.
+
+| Ý SGK (b20/sotay.js) | Trang mới (b20/so) |
+|---|---|
+| for: lặp khối lệnh với số lần biết trước; 2 dòng thay 12; sửa một chỗ, 1000 cây đổi một số | for (mã sống) + Vì sao |
+| range(n) = 0..n-1, n số, từ 0; n không có mặt; n <= 0 rỗng | range (mã sống, đá bước) |
+| Biến đếm i nhận giá trị kế tiếp rồi chạy thân; i khác i+1; sau vòng giữ giá trị cuối; gán lại i không đổi dãy | ivar (so sánh, ống nước) |
+| range(a,b) dừng trước b; a >= b rỗng; số lần b-a; thêm: range(a,b,c) | range2 (mã sống, thang số) |
+| Thụt lề sau dấu : mới thuộc thân; 4 dấu cách | indent (mã sống, dời dòng) |
+| Cộng dồn S=0 trước vòng, S=S+i, in sau vòng; S=0 đặt trong vòng | sum (từng bước, bình quả) |
+| Tích bắt đầu 1; tổng nghịch đảo S=S+1/k | prod (so sánh, tháp khối) |
+| for + if, dem += 1, i % k == 0 là chia hết | ifs (mã sống, vườn) |
+| Liệt kê ước một dòng end=" " | divs (mã sống, chậu xếp hàng) |
+| Lưu đồ: hình thoi hỏi, chữ nhật thân, mũi tên quay lại, hết thì ra | flow (từng bước, lưu đồ 3D) |
+| 3 câu gặp trong đề + lời giải | quiz1, quiz2, quiz3 |
+
+| Ý SGK (b09/sotay.js) | Trang mới (b09/so) |
+|---|---|
+| Mã độc: phá hoại, ăn cắp thông tin, chiếm quyền; máy chậm, quảng cáo lạ, mất tệp; 3 loại | mal (từng bước, điện thoại lớn) |
+| Virus / worm / trojan khác nhau cách lây, tự đứng được không | kinds (so sánh) |
+| Virus là đoạn mã, phải gắn phần mềm khác; ổ rời mang theo | virus |
+| Worm hoàn chỉnh, tự lây qua mạng, lỗ hổng, lan nhanh | worm |
+| Trojan giả dạng; keylogger, spyware; ngựa thành Troy | trojan |
+| Lừa đảo: thư lạ, link quà, tài khoản mới; kiểm người gửi, hỏi lại cách khác; không cho số, không gõ mật khẩu | phish (so sánh) |
+| Bắt nạt: không đáp trả, lưu bằng chứng, chặn, kể người lớn, báo công an | bully (so sánh) |
+| Wi-Fi công cộng không mã hoá, tránh nhập mật khẩu; mã hoá là gì | wifi (so sánh) |
+| Phòng chống: bẻ khoá, link lạ, quét ổ rời, mật khẩu, phần mềm diệt | shield (từng bước) |
+| Quick / Full (hơn 1 giờ) / Custom scan | scan (so sánh, ba vùng sáng) |
+| Melissa 1999, Code Red 2001, WannaCry 2017 | famous (từng bước) |
+| 3 câu gặp trong đề + lời giải | quiz1, quiz2, quiz3 |
+
 ## ĐỢT "ĐỦ BÀI" (mẫu đã duyệt hướng; Opus chê 8 điểm) — đang làm
 Thiết kế đã chốt trong đợt này: mọi cảnh dựng "cao" (khung ~4 x 5) + phòng tràn ngang (tường 48 rộng) nên một bố cục dùng cho mọi cỡ;
 nút "Vì sao?" nằm trong thanh đáy; >8 trang thì đếm "3/12" thay chấm; OR nhìn từ trên xuống hai làn đua; XOR chạm công tắc = tiến bước.

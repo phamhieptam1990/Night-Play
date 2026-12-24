@@ -2,7 +2,7 @@
    dừng khi ẩn trang hoặc đóng sổ. Mọi tiếng đi qua một bộ nén để không có đỉnh vọt. */
 import { isMuted } from "../sound.js";
 
-let ac = null, master, bus, bed, meter, noise, on = false, chirp = 0, hum = null;
+let ac = null, master, bus, bed, meter, noise, on = false, chirp = 0, hum = null, ambient = "night";
 const last = new Map();
 /* nhật ký cho robot kiểm: tên tiếng + thời điểm */
 export const log = [];
@@ -88,6 +88,12 @@ function startBed() {
   /* dế đêm: vài tiếng rất nhỏ, thưa */
   chirp = setInterval(() => {
     if (!ready() || Math.random() < 0.45) return;
+    /* vườn ban ngày: tiếng chim líu lo thay dế */
+    if (ambient === "day") {
+      const f = 2300 + Math.random() * 900;
+      for (let i = 0; i < 3; i++) tone(f + i * 180, i * 0.09, 0.07, "sine", 0.006, f * 1.25 + i * 180, bed);
+      return;
+    }
     for (let i = 0; i < 3; i++) tone(4100 + Math.random() * 60, i * 0.07, 0.04, "sine", 0.0035, 0, bed);
   }, 1700);
 }
@@ -108,7 +114,9 @@ export const audio = {
       else startBed();
     } catch (e) {}
   },
-  open() { on = true; this.sync(); },
+  open(kind = "night") { on = true; ambient = kind; this.sync(); },
+  /* tiếng riêng của từng bài: make({ tone, hiss }) */
+  fx(name, gap, make, quietBed) { play(name, gap, () => make({ tone, hiss }), quietBed); },
   close() { on = false; stopAll(); ac?.suspend(); },
   /* theo nút loa và việc ẩn trang */
   sync() {

@@ -26,9 +26,10 @@ function night(g, w, h) {
   }
 }
 
-export function buildRoom(scene, mat) {
+/* wide = bản cho sổ tay: bỏ vỏ phòng cắt góc và đồ treo tường trái, người gọi tự dựng tường rộng */
+export function buildRoom(scene, mat, { wide = false } = {}) {
   const stat = part(scene, mat, (b) => {
-    shell(b, { wall: "#7b72b4", floor: "#8d6660", trim: "#54497f", stripes: 0.52,
+    if (!wide) shell(b, { wall: "#7b72b4", floor: "#8d6660", trim: "#54497f", stripes: 0.52,
       spots: [[-0.55, -0.35, 0.9, 0.8], [1.5, -2.05, 1.6, 0.7], [-2.45, 0.9, 0.9, 1.5]] });
     /* khung cửa sổ + rèm */
     const trim = "#e9e1ff";
@@ -65,10 +66,10 @@ export function buildRoom(scene, mat) {
     b.box(-2.43, 0.66, -0.06, 0.86, 0.22, 0.46, "#ffd9a0", { r: 0.11 });
     b.box(-2.43, 0.62, -0.42, 1.32, 1.0, 0.13, "#6a4f74", { r: 0.06 });
     /* kệ + tranh trên tường trái */
-    b.box(-2.92, 2.15, 0.55, 0.3, 0.07, 1.4, "#c9905f");
-    [["#e0607a", 0.42], ["#ffcb6b", 0.34], ["#4fae9e", 0.46], ["#8fb4ee", 0.38]].forEach(([c, h], i) =>
+    if (!wide) b.box(-2.92, 2.15, 0.55, 0.3, 0.07, 1.4, "#c9905f");
+    if (!wide) [["#e0607a", 0.42], ["#ffcb6b", 0.34], ["#4fae9e", 0.46], ["#8fb4ee", 0.38]].forEach(([c, h], i) =>
       b.box(-2.92, 2.19 + h / 2, 0.05 + i * 0.15, 0.22, h, 0.11, c, { glow: 0.12 }));
-    b.ball(-2.92, 2.34, 1.05, 0.15, "#c4a6ff", { glow: 0.5 });
+    if (!wide) b.ball(-2.92, 2.34, 1.05, 0.15, "#c4a6ff", { glow: 0.5 });
     plant(b, 2.75, -0.95, 0.9);
   });
   const win = plate(scene, 1.86, 1.6, texture(384, 320, night), -1.25, 2.19, -2.52);
@@ -79,6 +80,7 @@ export function buildRoom(scene, mat) {
     write(g, "MƠ LỚN", w / 2, h * 0.8, 34, "#fff");
   }), -3.02, 1.72, -1.55);
   poster.rotation.y = Math.PI / 2;
+  poster.visible = !wide;
   const lamp = glow(0xffc070, 2.4, 0.5);
   lamp.position.set(2.2, 1.7, -1.95);
   const steam = glow(0xe8e4ff, 0.34, 0.35);

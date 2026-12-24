@@ -7,6 +7,7 @@ import { vignette } from "./art.js";
 import { setupShare } from "./share.js";
 import { initAudio, cue, ping, stopCue, audioState } from "./audio.js";
 import { lessonBook } from "./sotay.js";
+import { newBook } from "./so/index.js";
 
 const KEY = "th-luot-b09";
 const DARES = [0, 1, 2, 5];
@@ -214,12 +215,13 @@ side.addEventListener("click", () => {
   side.classList.add("live");
   sfx.tick();
 });
-const book = lessonBook({
+/* có 3D: sổ mới tràn cảnh; bản vẽ phẳng giữ sổ cũ */
+const book = s3 ? newBook(s3.stage) : lessonBook({
   show: peek, hide: unpeek,
   play(kind, state) { picture(kind, state, ""); side.classList.add("live"); },
 });
 /* trang sổ ứng với cảnh đang đứng */
-const PAGE_OF = [5, 3, 4, 2, 7, 5, 6, 8];
+const PAGE_OF = s3 ? ["phish", "worm", "trojan", "virus", "wifi", "phish", "bully", "shield"] : [5, 3, 4, 2, 7, 5, 6, 8];
 book.from(() => PAGE_OF[cur]);
 
 pager = createPager({
