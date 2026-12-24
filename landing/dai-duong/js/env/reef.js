@@ -2,7 +2,8 @@
 import { rng } from './noise.js';
 import { terrain, rockGeometry, instanced, blobs, inView, CAM } from './build.js';
 import { groundMaterial, lifeMaterial, blobMaterial } from './materials.js';
-import { anemoneGeometry, grassGeometry } from './flora.js';
+import { grassGeometry } from './flora.js';
+import { anemoneGeometry, anemoneMaterial } from './anemone.js';
 import { layout, makeHeight, plant, TINTS, LUM } from './reef-layout.js';
 import { foreground } from './reef-front.js';
 import { cover } from './reef-cover.js';
@@ -74,10 +75,10 @@ export async function buildReef({ THREE, quality, patch, assets, time }) {
   if (grass.length) group.children.at(-1).userData.movable = false;   // phim: lá cỏ sát máy quay thành vệt que
   for (const b of B.filter((b) => b.z > -24)) for (let i = 0; i < 4; i++) {
     const a = rnd() * 3.14, x = b.x + Math.cos(a) * b.r * (0.5 + rnd() * 0.45), z = b.z + Math.sin(a) * b.r * (0.5 + rnd() * 0.45), s = 0.3 + rnd() * 0.3;
-    anem.push({ x, z, y: H.h(x, z) - 0.03, s, ry: rnd() * 6.28, color: [0xd8d0c4, 0xa8b098, 0xb89484, 0x9c94a0][Math.floor(rnd() * 4)], lum: 0.85 });
+    anem.push({ x, z, y: H.h(x, z) - 0.03, s, ry: rnd() * 6.28, color: [0xffffff, 0xf0ffe8, 0xffe4ee, 0xfff0d8][Math.floor(rnd() * 4)], lum: 1 });
   }
-  const amat = lifeMaterial(THREE, patch, { vertexColors: true, sway: 0.16, time, foot: 0.3, double: false });
-  add(instanced(THREE, anemoneGeometry(THREE, rng(9), mob ? 30 : 70), amat, anem.filter(seen).slice(0, Math.floor((mob ? 8 : 20) * thin))), true, true);
+  const amat = patch(anemoneMaterial(THREE, time));
+  add(instanced(THREE, anemoneGeometry(THREE, rng(9), mob ? 60 : 90, 4, mob ? 1.9 : 1.7), amat, anem.filter(seen).slice(0, Math.floor((mob ? 8 : 13) * thin))), true, true);
   if (anem.length) group.children.at(-1).userData.movable = false;   // phim: không kéo hải quỳ về sát máy
 
   const bmat = blobMaterial(THREE, patch);

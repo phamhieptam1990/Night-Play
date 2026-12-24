@@ -39,6 +39,7 @@
   "noData": "Could not load species data."
  },
  "dd": {
+    "who": {"title": "Who is exploring?", "note": "You can change this any time in Settings.", "kid": "Little one", "kidSub": "Short words, softer sounds, brighter deep", "adult": "Student or grown-up", "adultSub": "Full narration, the sea as it is"}, "music": "Background music", "musicOff": "Music off", "musicNote": "Music by Kevin MacLeod (incompetech.com), CC BY 4.0 licence.", "volume": "Volume", "vol": {"music": "Music", "sea": "Sea sounds", "voice": "Narration"},
     "mascotGuide": "Your guide tells you about this zone",
   "narr": "Listen to the story",
   "narrStop": "Stop the story",

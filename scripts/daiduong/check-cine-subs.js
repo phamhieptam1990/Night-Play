@@ -22,7 +22,8 @@ const langs = process.argv[2] ? [process.argv[2]] : ['vi', 'en'];
       const play = HTMLMediaElement.prototype.play;
       HTMLMediaElement.prototype.play = function () { this.playbackRate = 2; return play.call(this); };
       const ids = (await (await fetch('data/narration-' + S.lang + '.json')).json()).items.map((i) => i.id).filter((i) => !i.startsWith('kid-'));
-      const kids = (await (await fetch('data/narration-' + S.lang + '.json')).json()).items.map((i) => i.id).filter((i) => i.startsWith('kid-'));
+      const kids = (await (await fetch('data/narration-' + S.lang + '.json')).json()).items.map((i) => i.id)
+        .filter((i) => /^kid-(?!an-|bao-)/.test(i));   // kid-an/kid-bao: câu rời của chế độ bé (check-sound.js kiểm)
       const res = [];
       for (const [id, kid] of [...ids.map((i) => [i, false]), ...kids.map((i) => [i.slice(4), true])]) {
         S.kid = kid;

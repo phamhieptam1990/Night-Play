@@ -2,6 +2,7 @@
 // trong hệ toạ độ chuẩn (mũi +x) rồi uốn thân bằng shader. Có mờ dần, hạ sáng ở vùng sâu, bản sao cho đàn.
 import { applyLook } from './looks.js';
 import { smoothNormals } from '../env/assets.js';
+import { mergeByMaterial } from './merge.js';
 
 const MAX_PARTS = 6;   // mô hình có xương mà nhiều mảnh hơn thì nướng lại cho đỡ lệnh vẽ
 const BEND = {
@@ -37,7 +38,7 @@ function bake(THREE, model) {
     return { geometry: g, material: m.material };
   });
   h.position.copy(keep[0]); h.quaternion.copy(keep[1]); h.scale.copy(keep[2]); parent?.add(h);
-  return (model.ddBake = out);
+  return (model.ddBake = mergeByMaterial(THREE, out));
 }
 // mô hình xuất kiểu "không chiếu sáng" (unlit) trông như giấy dán: đổi sang vật liệu có khối
 const litClone = (THREE, s) => (s.isMeshBasicMaterial ? new THREE.MeshStandardMaterial({ map: s.map, color: s.color, side: s.side, transparent: s.transparent,

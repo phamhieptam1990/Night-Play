@@ -17,7 +17,7 @@ import { zoneAt, MAX_DEPTH } from './dd-zones.js';
 import { ZONE_KEY } from './dd-narration.js';
 import { prefs, savePrefs } from '../../kham-pha/engine/js/kp-subs.js';
 
-export function initUI(world, species, scene, { extras, ambient, narr }) {
+export function initUI(world, species, scene, { extras, ambient, narr, sound, asked }) {
   const root = h('div', { class: 'kp-ui2', id: 'kp-ui' });
   document.body.append(root);
   const back = h('a', { class: 'kp-circ kp-back', href: S.lang === 'en' ? '/en/' : '/', 'aria-label': t('nav.home'), title: t('nav.home') }, icon('home'));
@@ -44,7 +44,8 @@ export function initUI(world, species, scene, { extras, ambient, narr }) {
       if (!cine?.active) title.show({ title: t('zone.' + z.id), line: zoneRange(z), hold: 3200 });
     }, 700);
   };
-  const bar = initDepthBar(root, (m) => { scene.setDepth(m); ambient.setDepth(m);
+  const calmer = sound.reassure(mascot);
+  const bar = initDepthBar(root, (m) => { scene.setDepth(m); ambient.setDepth(m); calmer.setDepth(m);
     const z = zoneAt(m).id; if (zoneSpan.dataset.z !== z) { zoneSpan.dataset.z = z; zoneSpan.textContent = t('zone.' + z); }
     if (titled == null) titled = z; else { if (z !== titled) title.hide(); zoneTitle(m); } });
   window.addEventListener('dd:cine', (e) => { if (!e.detail.on) return; title.hide(); clearTimeout(zt); });
@@ -57,7 +58,7 @@ export function initUI(world, species, scene, { extras, ambient, narr }) {
   cine = createCine({ root, scene, species, narr, extras, card, ambient });
   const show = (sp) => cine.open(sp);
   // chạm con vật: phản ứng trước, "Xem phim" sau (js/react)
-  const react = initReact({ scene, species, narr, extras, cine, journal, root, show });
+  const react = initReact({ scene, species, narr, extras, cine, journal, root, show, real: sound.real });
   cine.setReact(react);
   const speciesList = (opener) => openSheet({
     opener, large: () => true, title: () => t('species.title'),
@@ -67,6 +68,7 @@ export function initUI(world, species, scene, { extras, ambient, narr }) {
   });
   const settings = (b) => openSettings(b, () => extraRows(b));
   const extraRows = (b) => h('div', null,
+    sound.rows(b, () => settings(b)),
     group(null, cells(switchRow(t('dd.ambient'), S.ambient, async () => { await setSetting({ ambient: !S.ambient }); rerenderSheet(); })), t('dd.ambientNote')),
     group(null, cells(switchRow(t('dd.cine.subs'), prefs.subs, () => { savePrefs({ subs: !prefs.subs }); rerenderSheet(); }),
       ...(prefs.subs ? [switchRow(t('dd.cine.sub2'), prefs.sub2, () => { savePrefs({ sub2: !prefs.sub2 }); rerenderSheet(); })] : []))),
@@ -92,7 +94,7 @@ export function initUI(world, species, scene, { extras, ambient, narr }) {
   addEventListener('hashchange', fromHash); fromHash();
   let seen = null;
   try { seen = sessionStorage.getItem('dd-title-intro'); sessionStorage.setItem('dd-title-intro', '1'); } catch (e) { /* riêng tư */ }
-  if (!seen && !location.hash) setTimeout(() => { if (!cine.active) title.show({ title: t('dd.title.ocean'), line: `0 – ${meters(MAX_DEPTH)} m`, hold: 4600 }); }, 500);
+  if (!seen && !location.hash) asked.then(() => setTimeout(() => { if (!cine.active) title.show({ title: t('dd.title.ocean'), line: `0 – ${meters(MAX_DEPTH)} m`, hold: 4600 }); }, 500));
   window.__kp = { journal, card, bar, scene, species, cine };
   return { card, journal, bar, say, cine };
 }

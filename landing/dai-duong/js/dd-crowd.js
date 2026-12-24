@@ -44,7 +44,8 @@ export function createCrowd({ THREE, scene, camera, quality, store, species, glo
       tris += cost * flock; calls += meshes * flock;
       const sz = model?.size, k = sz ? len / (trait.ref === 'max' ? Math.max(sz.x, sz.y, sz.z) : sz.x) : len;
       const half = sz ? { x: len / 2, y: Math.min(sz.y * k, len * 1.2) / 2, z: Math.min(sz.z * k, len * 1.2) / 2 } : { x: len / 2, y: len / 2, z: len / 2 };
-      items.push({ sp, len, trait, model, swarm, flock, half, mode: trait.mode });
+      const calm = S.kid && !!sp.kidCalm;   // chế độ bé: loài này đứng xa, hiện từ từ
+      items.push({ sp, len, trait, model, swarm, flock: calm ? 0 : flock, half, mode: trait.mode, calm });
     }
     if (!items.length) return;
     const anemone = current.id === 'hai-quy' && needFloor;
@@ -66,11 +67,12 @@ export function createCrowd({ THREE, scene, camera, quality, store, species, glo
       if (have.has(it.sp.id)) return;
       const followers = anemone && !i ? (quality.mobile ? 3 : 4) : it.flock;
       const actor = makeActor(THREE, { sp: it.sp, model: it.model, trait: anemone ? { ...it.trait, flock: 0 } : it.trait, len: it.len, path: anemone && !i ? anemonePath(path) : path,
-        floorAt: floor, glowTex: deep > 0.3 ? glowTex : null, followers, delay: (busy ? 1 : 0) + i * 0.35, seen: false });
+        floorAt: floor, glowTex: deep > 0.3 ? glowTex : null, followers, delay: (busy ? 1 : 0) + i * 0.35, seen: false, calm: it.calm });
       if (anemone && !i) actor.react.hideAt = new THREE.Vector3(layout.hero.x, (floor(layout.hero.x, layout.hero.z) ?? layout.hero.y - 0.2) + 0.17, layout.hero.z);
       actor.addTo(scene); actor.tone(deep, deep * (it.sp.bioluminescent ? 0.14 : it.sp.decor ? 0.25 : 0.025)); actors.push(actor);
     });
-    if (anemone && !extras.some((e) => e.kind === 'anemone')) { const a = makeAnemones(THREE, layout.hero, floor); a.kind = 'anemone'; extra(a); }
+    if (anemone && !extras.some((e) => e.kind === 'anemone')) { const a = makeAnemones(THREE, layout.hero, floor, {
+       sides: quality.mobile ? 4 : 6, count: quality.mobile ? 340 : 460 }); a.kind = 'anemone'; extra(a); }
     if (depth > 260 && depth <= 1050 && !extras.some((e) => e.kind === 'dim')) deepBackdrop();
     if (depth <= 260 && !anemone && !extras.some((e) => e.kind === 'shoal')) {
       const d = Math.max(layout.far + 4, quality.mobile ? 12 : 13), count = Math.round((quality.mobile ? 190 : 520) * Math.max(0.4, 1 - 0.2 * quality.degrade));

@@ -80,7 +80,9 @@ export function createCine({ root, scene, species, narr, extras, card, ambient }
   }
   async function show(next) {
     const token = ++gen;
-    sp = next; plan = planOf(sp); ready = false; phase = 'load'; freeze = null; rig.reset(); total = 0;
+    sp = next; plan = planOf(sp);
+    if (S.kid && sp.kidCalm) plan = { ...plan, calm: true, seq: [], diver: false };   // chế độ bé: chỉ một vòng chậm, từ xa
+    ready = false; phase = 'load'; freeze = null; rig.reset(); total = 0;
     react?.reset(); cap = null;
     subject?.dispose(); subject = null; stage.leave(); view = null; photo.close();
     ui.title.hide(); ui.el.classList.remove('dd-titled'); lampBack();
@@ -128,7 +130,10 @@ export function createCine({ root, scene, species, narr, extras, card, ambient }
       const dur = def.dur, u = freeze ? freeze.u : dur === Infinity ? 0 : still() ? (name === 'explore' ? 0.04 : 0.5) : Math.min(1, clock / dur);
       const f = frame(dt);
       aim(f, dt);
-      const dist = rig.place(def.at(u, plan, still() || freeze ? (freeze ? freeze.u * 30 : 0) : clock), subject, f, stage.floor, dt);
+      const at = def.at(u, plan, still() || freeze ? (freeze ? freeze.u * 30 : 0) : clock);
+      // loài cần hiện từ từ: máy quay đứng xa, bắt đầu xa hơn nữa rồi mới nhích lại
+      if (plan.calm) at.fill *= still() ? 1.9 : 1.9 + 1.6 * Math.pow(Math.max(0, 1 - total / 9), 2);
+      const dist = rig.place(at, subject, f, stage.floor, dt);
       clearWater(dist);
       if (!freeze && dur !== Infinity) {
         const nextDef = SHOTS[plan.seq[shot + 1] || 'loop'];
@@ -141,7 +146,7 @@ export function createCine({ root, scene, species, narr, extras, card, ambient }
     const line = story.current();
     if (cap && (cap.left -= dt) <= 0) cap = null;
     ui.subtitle(line || (cap && phase === 'story' && !story.running() && !story.playing() ? cap.make() : null));
-    ui.state({ speaking: story.playing(), canSay: story.has(), isMuted: muted(), hasReal: extras.has(sp), sounding: extras.sounding() });
+    ui.state({ speaking: story.playing(), telling: story.playing() || (story.running() && !!line), canSay: story.has(), isMuted: muted(), hasReal: extras.has(sp), sounding: extras.sounding() });
   }
   // rãnh sâu: cân trắng đèn tàu hơi lạnh (đáy khỏi nâu ấm); chỉ trong phim, thoát thì trả lại
   let lamp = null;

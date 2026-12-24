@@ -313,6 +313,48 @@
    "text": "Đây là đáy rãnh sâu nhất đấy. Bạn thấy không, vẫn có sự sống ở đây.",
    "doan": 1,
    "file": "audio/vi/kid-zone-ranh.mp3"
+  },
+  {
+   "id": "kid-an-1",
+   "text": "Tối một chút thôi, mình đi cùng bạn đây.",
+   "doan": 1,
+   "file": "audio/vi/kid-an-1.mp3"
+  },
+  {
+   "id": "kid-an-2",
+   "text": "Ánh nắng không xuống tới đây nên mới tối. Có mình ở bên bạn nhé.",
+   "doan": 1,
+   "file": "audio/vi/kid-an-2.mp3"
+  },
+  {
+   "id": "kid-an-3",
+   "text": "Dưới này có bạn tự phát sáng như đèn ngủ. Mình cùng tìm nhé!",
+   "doan": 1,
+   "file": "audio/vi/kid-an-3.mp3"
+  },
+  {
+   "id": "kid-bao-ca-voi-lung-gu",
+   "text": "Bạn cá voi lưng gù sắp hát nhé!",
+   "doan": 1,
+   "file": "audio/vi/kid-bao-ca-voi-lung-gu.mp3"
+  },
+  {
+   "id": "kid-bao-ca-voi-xanh",
+   "text": "Bạn cá voi xanh sắp cất tiếng nhé! Tiếng được làm nhanh hơn để mình nghe rõ.",
+   "doan": 1,
+   "file": "audio/vi/kid-bao-ca-voi-xanh.mp3"
+  },
+  {
+   "id": "kid-bao-ca-heo-mui-chai",
+   "text": "Bạn cá heo sắp lên tiếng nhé!",
+   "doan": 1,
+   "file": "audio/vi/kid-bao-ca-heo-mui-chai.mp3"
+  },
+  {
+   "id": "kid-bao-ca-nha-tang",
+   "text": "Bạn cá nhà táng sắp kêu tách tách nhé!",
+   "doan": 1,
+   "file": "audio/vi/kid-bao-ca-nha-tang.mp3"
   }
  ]
 }

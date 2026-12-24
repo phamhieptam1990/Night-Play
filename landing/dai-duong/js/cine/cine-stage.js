@@ -1,3 +1,4 @@
+import { makeAnemones } from '../life/props.js';
 // Sân khấu phim: đặt con vật vào môi trường (trên đáy theo heightAt), đường bơi vòng rộng, hạt nước trôi quanh, đèn khoá/đèn viền riêng cho phim.
 export function createStage(THREE, scene, camera) {
   const rig = new THREE.Group(), key = new THREE.DirectionalLight(0xffffff, 1), rim = new THREE.DirectionalLight(0x9fd8ff, 1);
@@ -9,8 +10,12 @@ export function createStage(THREE, scene, camera) {
   const g = dot.getContext('2d'), gr = g.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, '#fff'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 32, 32);
   const mat = new THREE.PointsMaterial({ map: new THREE.CanvasTexture(dot), size: 0.01, color: 0xbfe6ff, transparent: true, opacity: 0.45, depthWrite: false, blending: THREE.AdditiveBlending });
   const motes = new THREE.Points(geo, mat); motes.frustumCulled = false;
-  let sub = null, around = null, floorAt = () => null, path = null, drift = 0, box = 1;
-  const floor = (x, z) => floorAt(x, z);
+  let host = null, sub = null, around = null, floorAt = () => null, path = null, drift = 0, box = 1;
+  // máy quay tránh cả bụi hải quỳ (không chui vào giữa xúc tu che mất cá)
+  const floor = (x, z) => {
+    const f = floorAt(x, z), m = host?.obj.children[0].position;
+    return m && Math.hypot(x - m.x, z - m.z) < 0.34 ? Math.max(f ?? m.y, m.y + host.height * 0.86) : f;
+  };
   // chỗ đất thoáng nhất gần giữa sân (đỉnh cao nhất quanh đó thấp nhất)
   function clearSpot(rad) {
     let best = null;
@@ -43,6 +48,12 @@ export function createStage(THREE, scene, camera) {
         const s = clearSpot(Math.max(0.6, L)) || { x: 0, z: -5, y: null };
         const y = s.y == null ? -1 : s.y + (hover ? sub.height * 0.62 + L * 0.35 : -sub.box.min[1] - sub.height * 0.02);
         sub.root.position.set(s.x, y, s.z); sub.root.rotation.y = -0.5; path = null;
+        if (plan.host === 'anemone' && s.y != null) {   // bụi hải quỳ ngay dưới bụng, đàn cá lượn sát trên đó
+          host = makeAnemones(THREE, { x: s.x, y: s.y + 0.3, z: s.z }, floor, {
+            spots: [[0, 0, 0.5, 0xbcb0a4], [-0.34, -0.12, 0.3, 0xa8b09c], [0.36, -0.2, 0.34, 0xb89ca8]],
+            sides: 7, count: 360, thick: 0.82, smallSides: 6, smallThick: 0.95 });
+          scene.add(host.obj); sub.root.position.y = s.y + host.height * 0.8 + sub.height * 0.14;   // nép giữa đầu các xúc tu
+        }
       } else {
         // vòng bơi không quá rộng để con vật lớn không lạc vào vách rạn phía xa
         const R = Math.max(2.4, Math.min(12, L * 1.7)), cz = -5 - R, top = maxAround(0, cz, R);
@@ -51,6 +62,7 @@ export function createStage(THREE, scene, camera) {
         y = Math.min(Math.max(y, top == null ? 0 : -1.2), Math.max(6.5, depth) - Math.max(0.6, L * 0.25));
         path = { cx: 0, cz, R, a: Math.PI / 2, y, v: Math.min(1.5, 0.1 + L * 0.085) };
         sub.root.position.set(0, y, -5); sub.root.rotation.y = 0;
+        if (plan.calm) { path = null; sub.root.rotation.y = -0.5; }   // đứng tại chỗ xa, không bơi vòng về phía máy quay
       }
       // gom vật đáy quanh chỗ quay để xoay 360° không thấy cát trống
       const inner = path ? 0 : Math.max(0.9, L * 1.2 + 0.4), mid = path || sub.root.position;
@@ -61,6 +73,7 @@ export function createStage(THREE, scene, camera) {
     update(dt, t, motion) {
       if (!sub) return;
       const r = sub.root;
+      host?.update(dt, t, motion < 0.5);
       if (path && motion > 0.5) {
         path.a -= (path.v / path.R) * dt;
         r.position.set(path.cx + Math.cos(path.a) * path.R, path.y + Math.sin(t * 0.45) * sub.length * 0.03, path.cz + Math.sin(path.a) * path.R);
@@ -78,6 +91,6 @@ export function createStage(THREE, scene, camera) {
       key.position.set(c.x, c.y + sub.length * 0.6 + 0.5, c.z); key.target.position.copy(p);
       rim.position.set(2 * p.x - c.x, p.y + sub.length + 1, 2 * p.z - c.z); rim.target.position.copy(p);
     },
-    leave() { around?.focus?.(null); around = null; motes.removeFromParent(); rig.removeFromParent(); sub = null; path = null; }
+    leave() { host?.dispose(); host = null; around?.focus?.(null); around = null; motes.removeFromParent(); rig.removeFromParent(); sub = null; path = null; }
   };
 }

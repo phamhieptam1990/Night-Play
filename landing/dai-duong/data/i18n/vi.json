@@ -39,6 +39,7 @@
   "noData": "Chưa tải được dữ liệu loài."
  },
  "dd": {
+    "who": {"title": "Ai đang khám phá?", "note": "Đổi lại lúc nào cũng được trong Cài đặt.", "kid": "Bé nhỏ", "kidSub": "Lời ngắn, tiếng nhỏ, vùng sâu sáng hơn", "adult": "Học sinh, người lớn", "adultSub": "Lời kể đầy đủ, biển đúng như thật"}, "music": "Nhạc nền", "musicOff": "Tắt nhạc", "musicNote": "Nhạc của Kevin MacLeod (incompetech.com), giấy phép CC BY 4.0.", "volume": "Âm lượng", "vol": {"music": "Nhạc", "sea": "Tiếng biển", "voice": "Lời kể"},
     "mascotGuide": "Bạn đồng hành kể về vùng này",
   "narr": "Nghe lời kể",
   "narrStop": "Dừng lời kể",

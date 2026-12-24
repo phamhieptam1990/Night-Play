@@ -17,20 +17,15 @@ html[data-kp-theme="glass"] .kp-cells { box-shadow: inset 0 0 0 .5px var(--separ
 html[data-kp-theme="glass"] .kp-load { background: #0b0f1a; }
 html[data-kp-theme="glass"] .kp-card-nav { background: rgba(14, 22, 44, .92); }
 /* đang mở bảng: các kính phía sau thôi làm mờ (tránh chồng nhiều lớp blur trên cảnh 3D đang chạy) */
-html[data-kp-theme="glass"] body:has(.kp-scrim) :is(.kp-dock, .kp-navt span, .kp-circ, .kp-dpill, .kp-card, .dd-cine-pill, .dd-cine-btn) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+html[data-kp-theme="glass"] body:has(.kp-scrim) :is(.kp-dock, .kp-navt span, .kp-circ, .kp-dpill, .kp-card, .dd-cine-btn) { -webkit-backdrop-filter: none; backdrop-filter: none; }
 
-/* phim: mặc định (Tối) ở dd-cine.css. Sáng = tấm trắng chữ đen; Kính mờ = phụ đề và nút là kính. Nền chỉ ôm phụ đề, không phủ khối dưới. */
-html[data-kp-theme="light"] .kp-ui2 .dd-cine-top .dd-cine-btn, html[data-kp-theme="light"] .kp-ui2 .dd-cine-bar .dd-cine-btn[aria-pressed] {
-  background: var(--material); color: var(--label); text-shadow: none; }
-html[data-kp-theme="light"] .kp-ui2 .dd-cine-bar .dd-cine-btn { background: var(--material); color: var(--label); border: .5px solid var(--separator); text-shadow: none; }
+/* phim: mặc định (Tối) ở dd-cine.css. Phụ đề giống nhau ở mọi giao diện (chữ trắng trên cảnh); chỉ nút đổi: Sáng = trắng trong, Kính mờ = kính. */
+html[data-kp-theme="light"] .kp-ui2 .dd-cine-top .dd-cine-btn, html[data-kp-theme="light"] .kp-ui2 .dd-cine-bar .dd-cine-btn {
+  background: rgba(255, 255, 255, .72); color: #000; border: .5px solid var(--separator); text-shadow: none; }
 html[data-kp-theme="light"] .dd-cine-top { background: none; }
-html[data-kp-theme="light"] .dd-cine-pill { background: rgba(248, 249, 252, .94); color: var(--label); text-shadow: none; }
-html[data-kp-theme="light"] .dd-cine-pill i { color: #3a3f4a; }
-html[data-kp-theme="glass"] .kp-ui2 .dd-cine-btn, html[data-kp-theme="glass"] .kp-ui2 .dd-cine-btn[aria-pressed="true"] {
+html[data-kp-theme="glass"] .kp-ui2 .dd-cine-top .dd-cine-btn, html[data-kp-theme="glass"] .kp-ui2 .dd-cine-bar .dd-cine-btn {
   background: var(--material); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border: .5px solid var(--separator); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28); }
 html[data-kp-theme="glass"] .dd-cine-top { background: none; }
-html[data-kp-theme="glass"] .dd-cine-pill { background: var(--material); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border: .5px solid var(--separator); box-shadow: var(--shadow); }
-html[data-kp-theme="glass"] .dd-cine-pill i { color: #e6f2fb; }
 
 /* đường lui nền đặc: giảm trong suốt, Tiết kiệm pin, trình duyệt không có backdrop-filter */
 @media (prefers-reduced-transparency: reduce) {

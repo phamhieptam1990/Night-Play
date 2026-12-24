@@ -17,7 +17,7 @@ const BY_GROUP = { 'ca-voi': 'whale', 'ca-heo': 'whale', ca: 'fish', 'ca-duoi': 
 const A = { clip: /swim/i };
 // model: mô hình riêng cho phim; rot: [x,y,z] rad chỉnh dáng đã chuẩn hoá mũi +x; len: hệ số cỡ; tint: nhân màu; school: số con đi cùng.
 export const SPECIES = {
-  'ca-he-ocellaris': { school: 2, depth: 8 },
+  'ca-he-ocellaris': { school: 2, depth: 8, floor: true, host: 'anemone' },   // cá hề ở sát bụi hải quỳ
   'rua-bien-xanh': { depth: 8 }, 'rua-do-mi': { depth: 10 },
   'manta-rif': { depth: 12 }, 'manta-khong-lo': { depth: 25 },
   'ca-heo-mui-chai': { school: 3 },

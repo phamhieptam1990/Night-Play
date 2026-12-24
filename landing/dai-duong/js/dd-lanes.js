@@ -15,6 +15,7 @@ export function compose(THREE, items, { aspect, floorAt, needFloor, anemone, sid
   const frac = (hero.len >= 10 ? (tall ? 0.95 : 0.46) : big ? (tall ? 0.68 : 0.34) : tall ? 0.5 : hero.len < 0.6 ? 0.3 : 0.25) * near_;
   const onFloor = needFloor && (anemone || ['still', 'crawl'].includes(hero.mode) || floorAt(0, 9) != null);
   let D = clamp(Math.max(distFor(hero.len, frac, aspect), (hero.half.y * 2) / (0.62 * TV)) * (hero.trait?.far || 1), 0.85, 25);
+  if (hero.calm) D = Math.min(28, D * 1.8);
   if (anemone) D = tall ? 0.95 : 0.8;   // ghé sát: cá hề chỉ dài 11 cm
   if (hero.swarm) D = tall ? 2.4 : 1.9;
   const low = onFloor && (anemone || hero.swarm || ['still', 'crawl'].includes(hero.mode) || D < 7);
@@ -35,14 +36,17 @@ export function compose(THREE, items, { aspect, floorAt, needFloor, anemone, sid
   }
   const depthOf = (z) => eye.z - z, camY = (dist) => eye.y + (target.y - eye.y) * (dist / Math.max(0.5, eye.z - target.z));
   const paths = [pathFor(THREE, hero, S, D, aspect, side, true)];
+  if (hero.calm) { paths[0].az *= 0.2; paths[0].w *= 0.6; }
   let near = depthOf(S.z) - paths[0].zr, far = depthOf(S.z) + paths[0].zr, n = 0;
   for (const it of items.slice(1)) {
-    const zr = it.len * 0.6 + 0.12, want = distFor(it.len, (tall ? 0.24 : 0.13) * (it.sp.decor ? 0.6 : 1), aspect);
+    const zr = it.len * 0.6 + 0.12, want = distFor(it.len, (tall ? 0.24 : 0.13) * (it.sp.decor ? 0.6 : 1) * (it.calm ? 0.55 : 1), aspect);
     let d2 = want, gap = 0.2 + D * 0.04;
     if (want < D && near - zr - gap > 0.8) { d2 = Math.min(want, near - zr - gap); near = d2 - zr; } else { d2 = clamp(Math.max(want, far + zr + gap), 0.8, 30); far = d2 + zr; }
     const sx = (n % 2 ? side : -side) * (it.sp.decor ? 0.7 : 1), sy = n % 2 ? -0.26 : 0.24, C = new THREE.Vector3(sx * halfW(d2, aspect) * 0.4, camY(d2) + halfH(d2) * sy, eye.z - d2);
     if (it.mode === 'crawl' || it.mode === 'still' || (low && it.mode === 'hover')) C.y = (floorAt(C.x, C.z) ?? -3.6) + it.half.y + (it.mode === 'hover' ? 0.12 : 0);
-    paths.push(pathFor(THREE, it, C, d2, aspect, -side, false)); n++;
+    const path = pathFor(THREE, it, C, d2, aspect, -side, false);
+    if (it.calm) { path.az *= 0.2; path.w *= 0.6; }
+    paths.push(path); n++;
   }
   return { eye, target, paths, far, hero: S, dist: D, floor: low };
 }

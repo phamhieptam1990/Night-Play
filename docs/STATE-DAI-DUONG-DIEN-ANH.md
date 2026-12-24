@@ -16,6 +16,7 @@ Cập nhật 2026-12-24. Nhánh `daiduong`. Đã commit mốc trên máy, chưa 
   | Tin học sửa sót + b09 | game-tinhoc (tinhoc-va) | docs/STATE-TINHOC-V3.md |
   | PD phụ đề Titanic + Vũ Trụ | game-titanic (phu-de-tran-man) | docs/STATE-PHU-DE-TRAN-MAN.md |
 - **TRẠNG THÁI 24/12 14:30:** máy đã khởi động lại; puppeteer cài bền ở luu-phien-24-12/cong-cu/node_modules; bật server: `sh /Users/lap60775/a4b/luu-phien-24-12/cong-cu/server.sh`. ĐANG GIAO: G (mốc docs/state-dai-duong/G.md), R1b (docs/state-3-khu/RX.md; T1b, D1b đã xong + commit), Tin học sửa sót + b09 (game-tinhoc/docs/STATE-TINHOC-V3.md). ĐANG CHẠY thêm (user cho phép agent thứ 4): **PD Titanic + Vũ Trụ phụ đề không hộp đen, cảnh tràn màn (user 24/12; worktree game-titanic, nhánh phu-de-tran-man tách từ main; mốc docs/STATE-PHU-DE-TRAN-MAN.md ở đó)**. Hàng đợi: Rubik Học v2 (docs/PLAN-RUBIK-HOC-V2.md, CHỜ USER DUYỆT), Q0, b03.
+- **CẬP NHẬT 24/12 16:20:** G Đại Dương XONG, Opus duyệt ảnh + kiểm lại (check-sound, check-data, check-cine-subs vi/en: 0 lỗi), đã commit trên máy. Khi deploy: đẩy mp3 kid-* lên R2, thử iPhone/iPad thật, nghe nhạc bằng tai. ĐANG CHẠY: R1b, Tin học cổng cuối (b05/b20/b09), PD Titanic + Vũ Trụ. Có chỗ trống thì giao Q0 (kèm: cho check-cine-subs.js chia phần chạy song song, hiện mất hơn 6 phút).
 - **ĐỢT KẾ (giao tối đa 3 agent cùng lúc, sau khi máy khởi động lại; bật lại server 8123: `(cd landing && python3 -m http.server 8123 --bind 127.0.0.1)`, 8124 ở game-tinhoc):**
   1. Đại Dương: G nhạc 5 bài + 3 thanh + chế độ bé + hải quỳ, rồi Q0 tách bộ phim chung (1 agent, tuần tự).
   2. T1b Bầu Trời + D1b Lòng Đất + R1b Rừng Xanh (docs/PLAN-3-KHU-DIEN-ANH.md; mỗi khu 1 agent).
@@ -42,7 +43,7 @@ Mốc sạch: commit `b51684e9` trên máy ở `daiduong` (KHÔNG push). 3 agent
 - [x] K. Nút Home hình ngôi nhà cho 4 trang động vật: xong, commit.
 - [x] N+M. XONG 24/12 (chưa nghe bằng tai; khi deploy PHẢI đẩy R2 cùng lúc vì mp3 cũ Đại Dương đổi lời giữ tên): đưa lời đã chốt vào narration, sinh giọng ke + nhe, mốc docs/state-dai-duong/GIONG.md. Gắn landing/giong-ke/ (nhánh giong-ke) + phụ đề khớp mốc vào Rừng Xanh, Bầu Trời, Lòng Đất, Đại Dương.
 - [x] (USER CHỐT LỜI 24/12) L. Nháp lời kể cho loài còn thiếu (Đại Dương 25, Rừng Xanh 18, Bầu Trời 3; Lòng Đất đủ): docs/state-dai-duong/LOI-KE-THEM.md. User duyệt lời → build-narration → sinh giọng ke (và nhe).
-- [ ] G. Âm thanh êm + chế độ bé (user duyệt 24/12): docs/PLAN-DAI-DUONG-AM-THANH-BE.md. N1 đã có 5 bản, CHỜ USER CHỌN (docs/state-dai-duong/NHAC.md); phần còn lại SAU B2.
+- [x] (XONG, commit) G. Âm thanh êm + chế độ bé (user duyệt 24/12): docs/PLAN-DAI-DUONG-AM-THANH-BE.md. N1 đã có 5 bản, CHỜ USER CHỌN (docs/state-dai-duong/NHAC.md); phần còn lại SAU B2.
 - [x] (USER CHỐT LỜI 24/12; Opus đã sửa 2 dữ kiện sai: đốm ngực cánh cụt, mắt mực) D. Nháp lời kể mới Đại Dương: docs/state-dai-duong/LOI-KE-MOI.md (chỉ nháp, chờ user duyệt).
 - [x] (user đã chốt giọng; đang sinh hàng loạt + làm UI Titanic) C. Giọng kể G0: `scripts/shared/gen-giong-ke.py`, clip thử ở scratchpad phiên 221197755476 `giong/`. Mốc: docs/state-dai-duong/GIONG.md.
 **Start lại:** chỉ đọc mục này + tệp mốc của việc chưa tích; agent cũ mất thì giao 1 agent Sonnet mới cho mỗi việc dở ("đọc tệp mốc, làm tiếp mục chưa tích"), không làm lại mục đã tích.

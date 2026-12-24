@@ -428,5 +428,12 @@
   "en": [
    "Down in the Kermadec Trench, the water presses hundreds of times harder than the air at the surface, yet a soft little fish swims about quite calmly. The Kermadec snailfish is only about as long as a ruler and likes to eat tiny crustaceans. It has been recorded from nearly six thousand to more than seven thousand meters deep."
   ]
- }
+ },
+  "kid-an-1": {"vi": ["Tối một chút thôi, mình đi cùng bạn đây."], "en": ["It is just a little dark. I am right here with you."]},
+  "kid-an-2": {"vi": ["Ánh nắng không xuống tới đây nên mới tối. Có mình ở bên bạn nhé."], "en": ["Sunlight does not reach down here, so it is dark. I am by your side."]},
+  "kid-an-3": {"vi": ["Dưới này có bạn tự phát sáng như đèn ngủ. Mình cùng tìm nhé!"], "en": ["Some friends down here glow like little night lights. Let us look for them!"]},
+  "kid-bao-ca-voi-lung-gu": {"vi": ["Bạn cá voi lưng gù sắp hát nhé!"], "en": ["The humpback whale is going to sing now!"]},
+  "kid-bao-ca-voi-xanh": {"vi": ["Bạn cá voi xanh sắp cất tiếng nhé! Tiếng được làm nhanh hơn để mình nghe rõ."], "en": ["The blue whale is going to call now! The sound is sped up so we can hear it."]},
+  "kid-bao-ca-heo-mui-chai": {"vi": ["Bạn cá heo sắp lên tiếng nhé!"], "en": ["The dolphin is going to talk now!"]},
+  "kid-bao-ca-nha-tang": {"vi": ["Bạn cá nhà táng sắp kêu tách tách nhé!"], "en": ["The sperm whale is going to click now!"]}
 }

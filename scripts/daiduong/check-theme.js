@@ -3,7 +3,8 @@
 const P = require('puppeteer-core'), fs = require('fs');
 const [,, mode = 'mobile', out = 'shots/theme', themes = 'light,dark,glass', sizes = '1,4'] = process.argv;
 const sleep = (t) => new Promise((r) => setTimeout(r, t));
-const HIDE = '*, *::placeholder { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; caret-color: transparent !important; }'
+const HIDE = '*, *::placeholder { color: transparent !important; -webkit-text-fill-color: transparent !important; caret-color: transparent !important; }'
+  + ' *:not(.dd-cine-pill, .dd-cine-pill *) { text-shadow: none !important; }'   // phụ đề phim không có hộp: bóng chữ LÀ nền của nó, phải giữ khi đo
   + ' .kp-ui2 svg, .kp-scrim svg { visibility: hidden !important; }';
 fs.mkdirSync(out, { recursive: true });
 
@@ -95,7 +96,7 @@ async function measure(url, list) {
       await p.evaluate(() => { const q = document.querySelector('.dd-cine-pill'); window.__pill = [q, q.cloneNode(true)]; q.replaceWith(window.__pill[1]); });
       await shot(`${d}-phude`);
       await p.evaluate(() => window.__pill[1].replaceWith(window.__pill[0]));
-      await p.click('.dd-cine-info'); await sleep(1500); await shot(`${d}-card`);
+      await p.evaluate(() => document.querySelector('.dd-cine-info').click()); await sleep(1500);   // nút có thể đang tự ẩn khi đang kể await shot(`${d}-card`);
       await p.evaluate(() => window.__kp.card.close()); await sleep(500);
       await p.evaluate(() => window.__cine.close()); await sleep(2500);
     }

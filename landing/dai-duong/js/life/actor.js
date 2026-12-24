@@ -6,7 +6,7 @@ import { makeShadow, makeHalo } from './props.js';
 import { ANCHOR } from '../react/anchors.js';
 
 const IN = 2.2, OUT = 1.1;
-export function makeActor(THREE, { sp, model, trait, len, path, floorAt, glowTex, followers = 0, delay = 0, seen = false }) {
+export function makeActor(THREE, { sp, model, trait, len, path, floorAt, glowTex, followers = 0, delay = 0, seen = false, calm = false }) {
   const bodies = [makeBody(THREE, model, trait, { id: sp.id })];
   for (let i = 0; i < followers; i++) bodies.push(makeBody(THREE, model, trait, { copy: true, id: sp.id }));
   const scale = len / Math.max(bodies[0].ref, 1e-6);
@@ -44,12 +44,12 @@ export function makeActor(THREE, { sp, model, trait, len, path, floorAt, glowTex
     tone(deep, glow) { bodies.forEach((b) => b.tone(deep, Math.max(glow, trait.glow || 0), trait.dim || 1)); if (halo) halo.material.opacity = 0.2 + deep * 0.6; },
     update(dt, t, still) {
       if (wait > 0 && !leaving) wait -= dt;
-      else k = Math.max(0, Math.min(1, k + dt / (leaving ? -OUT : IN)));
+      else k = Math.max(0, Math.min(1, k + dt / (leaving ? -OUT : calm ? IN * 3.5 : IN)));
       const e = k * k * (3 - 2 * k);
       for (const m of members) {
         const s = m.motion.step(m.body.obj, m.half, dt * pace, t, still);
         if (leaving) m.drift += dt * (2 + len);
-        if (!benthic) m.body.obj.position.z -= (1 - e) * Math.min(5, 1.5 + len * 0.5) + (leaving ? m.drift * 0.4 : 0);
+        if (!benthic) m.body.obj.position.z -= (1 - e) * (calm ? 10 : Math.min(5, 1.5 + len * 0.5)) + (leaving ? m.drift * 0.4 : 0);
         m.body.obj.visible = k > 0.01; m.body.setFade(e);
         if (m.body.obj.visible) m.body.update(dt * (still ? 0.3 : 1), t, rate, s.effort);
       }

@@ -53,7 +53,7 @@ const COLORS = [[0, 1, 1, 1, 0], [0.55, 1.75, 1.45, 0.85, 0.35], [1.4, 1.65, 1.4
   [3.2, 1.7, 1.7, 1.85, 0.25], [4.4, 1, 1, 1, 0]];
 const env = (t, dur, a = 0.3, r = 0.8) => { const s = (x) => { const k = Math.max(0, Math.min(1, x)); return k * k * (3 - 2 * k); }; return s(t / a) * s((dur - t) / r); };
 
-export function createReactor({ THREE, scene, camera, reduce = () => false, route = null }) {
+export function createReactor({ THREE, scene, camera, reduce = () => false, route = null, sound: soundOpts = {} }) {
   let hush = null;
   const fx = createFx(THREE, scene), live = new Map();
   const v = new THREE.Vector3(), w = new THREE.Vector3(), q = new THREE.Quaternion(), away = new THREE.Vector3();
@@ -138,7 +138,7 @@ export function createReactor({ THREE, scene, camera, reduce = () => false, rout
     play(target, act, sound = null) {
       if (!target || live.has(target.key)) return false;
       const still = !!reduce(), dur = DUR[act.kind] || 3;
-      if (sound && !still) { hush?.(); hush = playReactSound(sound, { route, dur }); }
+      if (sound && !still) { hush?.(); hush = playReactSound(sound, { route, dur, ...soundOpts }); }
       // giảm chuyển động: không dời, không hạt — chỉ sáng lên rồi dịu (phụ đề do trang lo)
       live.set(target.key, { target, act, t: 0, dur: still ? 2.4 : dur, done: new Set(), still });
       const lead = target.lead || 0;   // con bị chạm đi trước, cả đàn theo sau từng nhịp

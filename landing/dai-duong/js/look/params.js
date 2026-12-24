@@ -14,11 +14,14 @@ const STOPS = [
   [11000, 0x010710, 0x00040c, 0x000105, 0x0a1828, 0x050c16, 0x000000, 0xf0f0ff, 0.02, 0.07, 0.044, 0.00, 0.00, 0.00, 0.07, 0.12, 0.85, 1.14]
 ];
 const rgbOf = (h) => [(h >> 16) & 255, (h >> 8) & 255, h & 255];
+// mod(p): trang chỉnh thêm bảng (vd chế độ bé làm vùng sâu sáng hơn) — một chỗ cho cả đèn lẫn nước
+let mod = null;
+export const setParamsMod = (f) => { mod = f; };
 export function paramsAt(depth) {
   let i = 0; while (i < STOPS.length - 2 && depth > STOPS[i + 1][0]) i++;
   const a = STOPS[i], b = STOPS[i + 1], k = Math.min(1, Math.max(0, (depth - a[0]) / (b[0] - a[0]))), o = { depth };
   C.forEach((n, j) => { const A = rgbOf(a[j + 1]), B = rgbOf(b[j + 1]); o[n] = A.map((v, c) => Math.round(v + (B[c] - v) * k)); });   // sRGB 0..255
   N.forEach((n, j) => { o[n] = a[j + 8] + (b[j + 8] - a[j + 8]) * k; });
   o.lamp = sm(520, 950, depth);
-  return o;
+  return mod ? mod(o) : o;
 }

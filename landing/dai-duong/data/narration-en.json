@@ -313,6 +313,48 @@
    "text": "This is the bottom of the deepest trench. Even here, there is still life.",
    "doan": 1,
    "file": "audio/en/kid-zone-ranh.mp3"
+  },
+  {
+   "id": "kid-an-1",
+   "text": "It is just a little dark. I am right here with you.",
+   "doan": 1,
+   "file": "audio/en/kid-an-1.mp3"
+  },
+  {
+   "id": "kid-an-2",
+   "text": "Sunlight does not reach down here, so it is dark. I am by your side.",
+   "doan": 1,
+   "file": "audio/en/kid-an-2.mp3"
+  },
+  {
+   "id": "kid-an-3",
+   "text": "Some friends down here glow like little night lights. Let us look for them!",
+   "doan": 1,
+   "file": "audio/en/kid-an-3.mp3"
+  },
+  {
+   "id": "kid-bao-ca-voi-lung-gu",
+   "text": "The humpback whale is going to sing now!",
+   "doan": 1,
+   "file": "audio/en/kid-bao-ca-voi-lung-gu.mp3"
+  },
+  {
+   "id": "kid-bao-ca-voi-xanh",
+   "text": "The blue whale is going to call now! The sound is sped up so we can hear it.",
+   "doan": 1,
+   "file": "audio/en/kid-bao-ca-voi-xanh.mp3"
+  },
+  {
+   "id": "kid-bao-ca-heo-mui-chai",
+   "text": "The dolphin is going to talk now!",
+   "doan": 1,
+   "file": "audio/en/kid-bao-ca-heo-mui-chai.mp3"
+  },
+  {
+   "id": "kid-bao-ca-nha-tang",
+   "text": "The sperm whale is going to click now!",
+   "doan": 1,
+   "file": "audio/en/kid-bao-ca-nha-tang.mp3"
   }
  ]
 }

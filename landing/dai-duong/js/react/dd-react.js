@@ -2,7 +2,7 @@
 // Tập tính + câu phụ đề + nguồn đọc từ species.json (react[]); loài chưa có nguồn chỉ quay lại nhìn ('look').
 import { S, t, tr, onLang } from '../../../kham-pha/engine/js/kp-state.js';
 import { createReactor } from '../../../kham-pha/engine/fauna/kp-react.js';
-import { route } from '../dd-audio.js';
+import { mixer } from '../dd-audio.js';
 import { muted } from '../cine/cine-story.js';
 import { createReactUI } from './dd-react-ui.js';
 import { splitWarp } from './warp.js';
@@ -10,10 +10,10 @@ import { splitWarp } from './warp.js';
 const LOOK = { kind: 'look' };
 const REST = 1.5;   // trong phim: nghỉ tối thiểu sau mỗi phản ứng (giây)
 
-export function initReact({ scene, species, narr, extras, cine, journal, root, show }) {
+export function initReact({ scene, species, narr, extras, cine, journal, root, show, real }) {
   const { THREE, camera, quality, onTick } = scene.R;
   const reduce = () => S.reduceMotion;
-  const reactor = createReactor({ THREE, scene: scene.R.scene, camera, reduce, route });
+  const reactor = createReactor({ THREE, scene: scene.R.scene, camera, reduce, route: (a, g) => mixer.route(a, 'sea', g, { duck: true }), sound: { fadeIn: 0.9, fadeOut: 0.9 } });
   const turns = new Map(), warps = new Set();
   let decor = null, sounds = {}, filmFree = 0, shown = null, shownAt = 0, clock = 0;
   fetch('data/species.json').then((r) => r.json()).then((d) => { decor = d.shoal || null; }).catch(() => {});
@@ -25,7 +25,13 @@ export function initReact({ scene, species, narr, extras, cine, journal, root, s
     const i = turns.get(key) || 0; turns.set(key, i + 1);
     return list[i % list.length];
   }
-  const voiceOf = (sp, act) => (act.kind === 'call' && !muted() && !narr.talking() && !extras.sounding() ? sounds[sp.id] || null : null);
+  // chế độ bé: tiếng đi qua kp-real-sound (báo trước, nhỏ hơn) nên phản ứng không tự phát
+  function voiceOf(sp, act) {
+    const url = act.kind === 'call' && !muted() && !narr.talking() && !extras.sounding() ? sounds[sp.id] || null : null;
+    if (!url || !S.kid) return url;
+    if (!real.playing()) real.play(url, { id: sp.id, volume: 0.4, dur: 3.2 });
+    return null;
+  }
   function scatter(target, x, y) {
     if (reduce() || target.warp) return;
     const w = splitWarp(THREE, camera, x, y); target.warp = w.apply; warps.add({ target, w });
@@ -93,7 +99,7 @@ export function initReact({ scene, species, narr, extras, cine, journal, root, s
     tap, filmTap, filmReact,
     get busy() { return reactor.count + warps.size; },
     // đổi/thoát phim: trả con vật về gốc, bỏ hạt
-    reset() { reactor.clear(); filmFree = 0; },
+    reset() { reactor.clear(); real.stop(); filmFree = 0; },
     clearScene() { reactor.clear(); ui.hide(); shown = null; },
     reactor, ui
   };

@@ -77,7 +77,7 @@ export function createNarration() {
     ids.push(want); play(ids, id);
   }
   return {
-    ready: load, stop, has: (id) => !!item(id) && !!item(kidId(id)), text: (id) => item(kidId(id))?.text || '',
+    ready: load, stop, item: (lang, id) => items[lang]?.[id], has: (id) => !!item(id) && !!item(kidId(id)), text: (id) => item(kidId(id))?.text || '',
     stopIf: (prefix) => { if (cur.startsWith(prefix)) stop(); },
     textIn: (lang, id) => items[lang]?.[kidId(id)]?.text || '',
     // mốc câu của đúng tệp đang phát ở ngôn ngữ hiện tại (null nếu chưa đo)

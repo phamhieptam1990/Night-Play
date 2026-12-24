@@ -1,4 +1,4 @@
-// Thực vật/động vật bám đáy dựng bằng mã: bụi cỏ biển và hải quỳ (xúc tu thuôn), màu nằm trong đỉnh. Kích thước chuẩn: cao ~1.
+// Thực vật/động vật bám đáy dựng bằng mã: bụi cỏ biển, san hô cành/bàn (hải quỳ ở anemone.js), màu nằm trong đỉnh. Kích thước chuẩn: cao ~1.
 function tube(THREE, out, pts, radii, sides, colors) {
   const base = out.pos.length / 3, up = new THREE.Vector3(0, 0, 1), a = new THREE.Vector3(), b = new THREE.Vector3(), t = new THREE.Vector3();
   pts.forEach((p, i) => {
@@ -22,21 +22,6 @@ const finish = (THREE, out) => {
 };
 const lin = (THREE, hex) => new THREE.Color(hex).toArray();
 
-export function anemoneGeometry(THREE, rnd, count) {
-  const out = { pos: [], nor: [], col: [], idx: [] }, dark = lin(THREE, 0x4a3a30), mid = lin(THREE, 0x9a8468), tip = lin(THREE, 0xd8c4a6);
-  for (let i = 0; i < count; i++) {
-    const a = i * 2.39996, r = Math.sqrt((i + 0.5) / count), bx = Math.cos(a) * r * 0.5, bz = Math.sin(a) * r * 0.5, L = 0.55 + rnd() * 0.45, lean = 0.25 + r * 0.75;
-    const pts = [], rad = [], col = [];
-    for (let k = 0; k <= 3; k++) {
-      const u = k / 3, out2 = lean * u * u * L * 0.9;
-      pts.push(new THREE.Vector3(bx + Math.cos(a) * out2 + (rnd() - 0.5) * 0.04, 0.12 + u * L * (1 - 0.35 * lean * u), bz + Math.sin(a) * out2));
-      rad.push(0.026 * (1 - u * 0.5) + (k === 3 ? 0.008 : 0)); col.push(k === 0 ? dark : k === 3 ? tip : mid);
-    }
-    tube(THREE, out, pts, rad, 5, col);
-  }
-  tube(THREE, out, [new THREE.Vector3(0, -0.05, 0), new THREE.Vector3(0, 0.1, 0), new THREE.Vector3(0, 0.22, 0)], [0.3, 0.26, 0.1], 12, [dark, dark, dark]);
-  return finish(THREE, out);
-}
 export function grassGeometry(THREE, rnd, blades) {
   const out = { pos: [], nor: [], col: [], idx: [] }, lo = lin(THREE, 0x25331a), hi = lin(THREE, 0x6e7c38), SEG = 4;
   for (let i = 0; i < blades; i++) {

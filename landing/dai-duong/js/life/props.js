@@ -1,18 +1,24 @@
 // Đạo cụ nhỏ của cảnh: bụi hải quỳ cho cá hề, bóng tiếp xúc mềm dưới vật đáy, quầng phát quang ở đầu loài phát quang.
-import { anemoneGeometry } from '../env/flora.js';
+import { anemoneGeometry, anemoneMaterial } from '../env/anemone.js';
 import { rng } from '../env/noise.js';
 
-export function makeAnemones(THREE, at, floorAt) {
-  const geo = anemoneGeometry(THREE, rng(19), 42), mat = new THREE.MeshLambertMaterial({ vertexColors: true, emissive: 0x3a2420 });
+// spots: [dx, dz, bề rộng (m), màu nhân]; mobile tự giảm số cạnh qua sides
+export function makeAnemones(THREE, at, floorAt, { spots = [[0, 0, 0.42, 0xffffff], [-0.29, 0.02, 0.25, 0xf0ffe8], [0.31, -0.16, 0.3, 0xffe4ee]], sides = 6, count = 380,
+  thick = 1, smallSides = 4, smallThick = 1.4 } = {}) {
+  // bụi chính dày và mịn; hai bụi phụ nhỏ dùng chung một hình thưa hơn
+  const main = anemoneGeometry(THREE, rng(19), count, sides, thick),
+    small = anemoneGeometry(THREE, rng(23), Math.round(count * 0.38), smallSides, smallThick), time = { value: 0 };
   const group = new THREE.Group();
-  const spots = [[0, 0, 0.42, 0xffe2cc], [-0.27, 0.05, 0.27, 0xd8f0d0], [0.3, -0.14, 0.32, 0xf4d4c4]];
-  for (const [x, z, s, color] of spots) {
-    const m = new THREE.Mesh(geo, color === 0xffe2cc ? mat : mat.clone()); m.material.color.set(color);
-    geo.computeBoundingBox(); const size = geo.boundingBox.max.x - geo.boundingBox.min.x;
-    m.scale.setScalar(s / Math.max(size, 0.01)); m.position.set(at.x + x, (floorAt(at.x + x, at.z + z) ?? at.y - 0.3) - 0.02, at.z + z); group.add(m);
-  }
-  return { obj: group, calls: spots.length, tris: (spots.length * (geo.index?.count || geo.attributes.position.count)) / 3,
-    dispose() { group.removeFromParent(); geo.dispose(); group.children.forEach((m) => m.material.dispose()); } };
+  main.computeBoundingBox(); const width = main.boundingBox.max.x - main.boundingBox.min.x;
+  let tris = 0;
+  spots.forEach(([x, z, s, color], i) => {
+    const geo = i ? small : main, m = new THREE.Mesh(geo, anemoneMaterial(THREE, time)); m.material.color.set(color);
+    m.scale.setScalar(s / Math.max(width, 0.01)); m.position.set(at.x + x, (floorAt(at.x + x, at.z + z) ?? at.y - 0.3) - 0.01, at.z + z);
+    m.rotation.y = x * 7; group.add(m); tris += geo.index.count / 3;
+  });
+  return { obj: group, calls: spots.length, tris, height: (main.boundingBox.max.y * spots[0][2]) / width,
+    update(dt, t, still) { time.value = still ? time.value + dt * 0.2 : t; },
+    dispose() { group.removeFromParent(); main.dispose(); small.dispose(); group.children.forEach((m) => m.material.dispose()); } };
 }
 let soft = null;
 function softTexture(THREE) {

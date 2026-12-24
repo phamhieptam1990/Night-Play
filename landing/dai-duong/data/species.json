@@ -1449,6 +1449,7 @@
   },
   {
    "id": "muc-khong-lo",
+   "kidCalm": true,
    "name": {
     "vi": "Mực khổng lồ",
     "en": "Giant squid"
@@ -1642,6 +1643,7 @@
   },
   {
    "id": "ca-quy-den",
+   "kidCalm": true,
    "name": {
     "vi": "Cá quỷ đen (cá mặt quỷ)",
     "en": "Black seadevil anglerfish"
@@ -1713,6 +1715,7 @@
   },
   {
    "id": "ca-nuot-chung",
+   "kidCalm": true,
    "name": {
     "vi": "Cá lươn pelican",
     "en": "Pelican eel"
@@ -2279,6 +2282,7 @@
   },
   {
    "id": "ca-map-trang",
+   "kidCalm": true,
    "biome": "temperate",
    "name": {
     "vi": "Cá mập trắng",
@@ -2341,6 +2345,7 @@
   },
   {
    "id": "ca-map-chop-den",
+   "kidCalm": true,
    "name": {
     "vi": "Cá mập vây chóp đen",
     "en": "Blacktip reef shark"

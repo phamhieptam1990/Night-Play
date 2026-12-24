@@ -2,24 +2,25 @@
 import { h, icon } from '../../kham-pha/engine/js/kp-dom.js';
 import { S, t, tr } from '../../kham-pha/engine/js/kp-state.js';
 import { announcePlay, onOtherPlay } from '../../kham-pha/engine/js/kp-bus.js';
-import { route } from './dd-audio.js';
 import { aliasOf, lengthM, DIVER_M } from './dd-alias.js';
 
 const fmtLen = (m) => { const f = (n) => n.toLocaleString(S.lang === 'vi' ? 'vi-VN' : 'en-US', { maximumFractionDigits: 1 }); return m < 1 ? f(m * 100) + ' cm' : f(m) + ' m'; };
 const credit = (m, label, linkText) => h('li', null, h('b', null, label + ': '), `“${m.title}” — ${m.author}, ${m.license}. `, h('a', { href: m.sourceUrl, target: '_blank',
   rel: 'noopener' }, linkText || 'nguồn'));
-export async function createCardExtras(store, narr) {
+export async function createCardExtras(store, narr, real) {
   let filmCredits = null, filmNote = null;
   let sounds = {};
   try { for (const s of await (await fetch('audio/sounds.json')).json()) sounds[s.speciesId] = s; } catch (e) { sounds = {}; }
-  let audio = null, playing = null;
-  const stop = () => { if (audio) { audio.pause(); audio = null; } playing = null; document.querySelectorAll('.dd-snd').forEach((b) => b.replaceWith(b._rebuild()));
-    window.dispatchEvent(new CustomEvent('dd:voice', { detail: { on: false } })); };
-  onOtherPlay('dd-species', () => { if (audio) stop(); });
+  let playing = null;
+  const rebuild = () => document.querySelectorAll('.dd-snd').forEach((b) => b.replaceWith(b._rebuild()));
+  const ended = () => { playing = null; rebuild(); window.dispatchEvent(new CustomEvent('dd:voice', { detail: { on: false } })); };
+  const stop = () => { if (playing) real.stop(); };
+  onOtherPlay('dd-species', stop);
+  // gọi trong cử chỉ bấm; chế độ bé: nói câu báo trước rồi mới phát (kp-real-sound)
   function start(id, vol = 0.8) {
-    stop(); const src = 'audio/' + sounds[id].file; audio = new Audio(src); route(audio, vol); audio.loop = sounds[id].durS < 12; playing = id; audio.addEventListener('ended', stop);
-    announcePlay('dd-species'); window.dispatchEvent(new CustomEvent('dd:voice', { detail: { on: true } }));
-    audio.play().catch(stop); document.querySelectorAll('.dd-snd').forEach((x) => x.replaceWith(x._rebuild()));
+    stop(); announcePlay('dd-species'); window.dispatchEvent(new CustomEvent('dd:voice', { detail: { on: true } }));
+    real.play('audio/' + sounds[id].file, { id, volume: vol, loop: sounds[id].durS < 12, onEnd: ended });
+    playing = id; rebuild();
   }
   function soundBtn(id) {
     const s = sounds[id], mk = () => {
