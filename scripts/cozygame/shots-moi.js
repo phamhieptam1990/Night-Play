@@ -1,7 +1,9 @@
 /* Chụp ảnh THẬT cho trang tin ra mắt /moi/ từ game đang chạy (áp skin Night Pass bằng PF.skinSel như check-skins.js):
      landing/moi/img/<id>.webp   (<= 45KB, 480x624)  ·  landing/moi/img/og-<id>.png (1200x630, <= 120KB)  ·  landing/moi/img/og-moi.png (trang danh sách)
    Nguồn: landing/moi/launches.json (mỗi mục: gameId, group, shot.skin = id giao diện cần áp, shot.js = lệnh chạy thêm tuỳ chọn).
-   Chạy lại: NODE_PATH=<thư mục puppeteer-core> node scripts/cozygame/shots-moi.js [id,id,...] */
+   Chạy lại: NODE_PATH=<thư mục puppeteer-core> node scripts/cozygame/shots-moi.js [id,id,...]
+   Ảnh NGANG 1600x900 + 800x450 (hero, thẻ, dòng thời gian của /moi/): thêm --wide (cần cả sharp trong NODE_PATH), xem scripts/moi/shots-wide.js. */
+if (process.argv.includes("--wide")) { require("../moi/shots-wide.js").run((process.argv.slice(2).find((a) => !a.startsWith("--")) || "").split(",").filter(Boolean)); return; }
 const { guardRow, guardPortal } = require("./toprow.js");
 const FONTSTYLE = require("./fontface.js");
 const { spawn, execSync } = require("child_process"), fs = require("fs"), path = require("path"), puppeteer = require("puppeteer-core");

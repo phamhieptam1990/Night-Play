@@ -30,7 +30,7 @@ function build(t) {
   <div class="np-ft-brand">
    <a class="np-ft-logo" href="${u.home}" aria-label="${esc(u.logo)}"><img src="/lp/img/logo.svg" width="34" height="34" alt="">Night Play</a>
    <p class="np-ft-tag">${esc(pick(F.tagline, l))}</p>
-   <div class="np-ft-ctl"><a class="np-ft-lang" href="${u.langHref}" hreflang="${u.langCode}" lang="${u.langCode}" data-set-lang="${u.langCode}">${esc(u.lang)}</a></div>
+   <div class="np-ft-ctl"><a class="np-ft-lang" href="${t.langHref || u.langHref}" hreflang="${u.langCode}" lang="${u.langCode}" data-set-lang="${u.langCode}">${esc(u.lang)}</a></div>
   </div>
   <nav class="np-ft-cols" aria-label="${u.nav}">${cols}</nav>
  </div>
@@ -43,7 +43,8 @@ function build(t) {
  </div></div>
 </footer>`;
 }
-for (const t of TARGETS) {
+module.exports = { build };   // bộ sinh trang khác (scripts/moi/shell.js) dùng cùng chân trang; t: { lang, bct, langHref? }
+if (require.main === module) for (const t of TARGETS) {
   const p = path.join(ROOT, t.file); let s = fs.readFileSync(p, "utf8"), html = "<!--np-footer:start-->\n" + build(t) + "\n<!--np-footer:end-->";
   if (s.includes("<!--np-footer:start-->")) s = s.replace(/<!--np-footer:start-->[\s\S]*?<!--np-footer:end-->/, () => html);
   else s = s.replace(/<footer class="foot">[\s\S]*?<\/footer>/, () => html);

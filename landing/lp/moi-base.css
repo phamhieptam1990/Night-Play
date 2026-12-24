@@ -1,0 +1,13 @@
+/* /moi/: phần dùng chung danh sách + trang riêng (nhãn, nút nhỏ, chữ chỉ đọc màn hình). Token --h-* ở np-ui-base.css / np-ui-glass.css. */
+html.np-pad body.mo-page { padding-bottom: 0; }
+.mo-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.mo-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .8125rem; font-weight: 600; line-height: 1.3; }
+.mo-meta .chip { min-height: 22px; padding: 1px 9px; border-radius: 11px; font-size: .75rem; }
+.mo-meta .chip.new { background: #ffc65c; border-color: #ffc65c; color: #241700; }
+.mo-meta time { font-variant-numeric: tabular-nums; }
+.btn.big { min-height: 52px; }
+/* điện thoại: nút Góp ý nổi đè lên nội dung; chân trang đã có liên kết "Góp ý" */
+@media (max-width: 599px) { .mo-page #np-fb-btn { display: none; } }
+/* ngày nằm trên ảnh: nền tối riêng để luôn đọc được dù ảnh sáng phía sau */
+.mh .mo-meta time, .mc .mo-meta time { padding: 1px 8px; border-radius: 11px; background: rgba(6, 8, 18, .82); }
+.mo-page .np-topbar .np-brand { min-width: 44px; }
