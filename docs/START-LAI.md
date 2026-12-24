@@ -1,6 +1,6 @@
 # START LẠI (đọc MỖI tệp này, rồi chỉ đọc khối "LÀM TIẾP TỪ ĐÂY" của việc đang dở)
 
-Cập nhật: 24/12 23:45. Opus sửa tệp này mỗi khi một việc đổi trạng thái; giữ dưới 60 dòng, xoá dòng cũ.
+Cập nhật: 24/12 23:25. Opus sửa tệp này mỗi khi một việc đổi trạng thái; giữ dưới 60 dòng, xoá dòng cũ.
 
 ## Luật ngắn
 - User: "làm cho done hết việc tồn đọng, sáng mai thấy kết quả"; tự quyết thiết kế. Trả lời tiếng Việt.
@@ -15,7 +15,7 @@ Cập nhật: 24/12 23:45. Opus sửa tệp này mỗi khi một việc đổi t
 ## Đang chạy
 | Việc | Thư mục (dưới /Users/lap60775/a4b) | Mốc | Agent |
 |---|---|---|---|
-| Giọng bảng chữ cái Học Vui | game | docs/STATE-HOCVUI-GIONG-CHU-CAI.md | af7accc654c1301b6 |
+| Giọng bảng chữ cái Học Vui: CHỈ chữ cái đọc riêng, KHÔNG sinh lại câu (user nói câu ổn) | game | docs/STATE-HOCVUI-GIONG-CHU-CAI.md | af7accc654c1301b6 |
 | Sổ mới b20 (ảnh đạt), rồi b09 | game-tinhoc | docs/STATE-TINHOC-SOTAY.md | a8c7507c9755863ae |
 | Hệ Mặt Trời điện ảnh | game-hemattroi | docs/STATE-VUTRU-HE-MAT-TROI.md | a05b2f7e245a69fb0 |
 | B1 tìm 3D loài Việt Nam | game | docs/STATE-TIM-3D.md | a20724e0edcfe3964 |
