@@ -14,7 +14,14 @@ Tái tạo: `TT_TOOLS=<node_modules> ENV_WORK=<thư mục tạm> node scripts/lo
 | da.glb | namaqualand_boulder_02 | tảng đá |
 | da-vun.glb | namaqualand_stones_01 | đá vụn |
 
-Nhũ đá, măng đá, rễ, cỏ, nước, cây cỏ và bọ ba thuỳ trong cảnh Dựng lại là hình học tự dựng.
+| duong-xi.glb | fern_02 | bụi dương xỉ kỷ Phấn Trắng (chép từ rung-xanh/env) |
+| vo-diff, vo-nor | bark_brown_02 | vỏ cây trong cảnh Dựng lại (chép từ rung-xanh/env) |
+
+Nhũ đá, măng đá, rễ, cỏ, nước, cây (tùng bách, bách tán, tuế, dương xỉ gỗ), san hô, huệ biển và bọ ba thuỳ trong cảnh Dựng lại là hình học + ảnh canvas tự dựng (js/env/era-*.js).
+
+## Sửa mô hình (D1b)
+- Lửng (lung-chau-au, lung-lon): cắt bỏ bệ trưng bày bằng `scripts/longdat/cut-base.js` (picks `cutBase`), CC BY nên được sửa, có ghi chú trong models.json.
+- Kiến, lửng, chuột, cá hang: giảm còn ~16k tam giác (picks `tris`).
 
 ## Mô hình sống cho cảnh Dựng lại và dơi (CC BY, Sketchfab)
 Tái tạo: tải gói glTF vào `<ERA_DL>/ld-dl-<key>/x/`, rồi `ERA_DL=… TT_TOOLS=… node scripts/longdat/build-era.js`. Danh sách: `scripts/longdat/era-picks.js`; ghi công: `data/era-models.json`.

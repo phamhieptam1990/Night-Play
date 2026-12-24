@@ -19,3 +19,10 @@ export const FOSSIL = {
   archaeopteryx: { yaw: 0, size: 2.6, tint: 0xa8967a, era: null },
   'bo-ba-thuy': { yaw: 0.9, size: 1.4, tint: 0xd8c4a4, era: 'sea' }
 };
+// Mô hình mà CẢNH thật sự dùng cho loài (để thẻ loài ghi đúng): { main, era } là khoá trong kho mô hình; null = không xuất hiện.
+export function sceneModels(sp) {
+  const id = sp.model ? sp.model.replace(/\.glb$/, '') : null, F = FOSSIL[sp.id];
+  const main = !id || PHOTO_ONLY.has(sp.id) || (sp.fossil && !F) ? null : LIVE[sp.id] || id;
+  const live = { ice: { 'voi-ma-mut': 'song-mammoth', 'ho-rang-kiem': 'song-smilodon' }, cret: { 'khung-long-bao-chua': 'song-rex', 'tam-giac-ba-sung': 'song-trice' } };
+  return { main, era: live[F?.era]?.[sp.id] || null };
+}

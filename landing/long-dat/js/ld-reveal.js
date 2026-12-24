@@ -2,6 +2,7 @@
 import { S, onLang } from '../../kham-pha/engine/js/kp-state.js';
 import { createEra } from './env/era.js';
 import { FOSSIL } from './ld-cast.js';
+import { freeRect } from './ld-free.js';
 
 export function createReveal({ THREE, camera, quality, env, look }) {
   const el = document.createElement('div');
@@ -54,14 +55,16 @@ export function createReveal({ THREE, camera, quality, env, look }) {
       const match = era && kind === era.kind && hero.sp.id === era.focus, want = match && era.loaded && (dwell > 0.45 || (mix > 0.02 && away < 0.5)) ? 1 : 0;
       mix += (want - mix) * (1 - Math.exp(-Math.min(dt, 0.05) * (want ? 2.2 : 3.2)));
       if (!ready) mix = 0;
+      else if (still && mix > 0.5 && want) mix = 1;
+      // quầng mở từ chỗ hoá thạch rồi tràn cả màn; chủ thể trượt vào giữa phần màn còn thấy
+      const open = Math.min(1, mix * 1.04), full = open > 0.985;
       if (era && mix > 0.004) {
-        const aspect = camera.aspect;
-        era.frame(aspect, cx, cy);
+        const F2 = freeRect(), k = open * open * (3 - 2 * open);
+        era.frame(camera.aspect, cx + (F2.cx - cx) * k, cy + (1 - F2.cy - cy) * k, [F2.w, F2.h]);
         era.update(dt, still);
       }
-      // bán kính theo chiều cao màn: quầng lớn dần
-      const rMax = Math.min(0.36, camera.aspect * 0.5);
-      look.setWorld(era, cx, cy, 0.04 + rMax * Math.pow(mix, 0.7), Math.min(1, mix * 1.6));
+      const cover = Math.hypot(Math.max(cx, 1 - cx) * camera.aspect, Math.max(cy, 1 - cy)) + 0.15;
+      look.setWorld(era, cx, cy, 0.04 + cover * Math.pow(open, 1.7), Math.min(1, mix * 1.6), full);
       if (era && mix < 0.004 && away > 8) {
         era.dispose();
         era = null;

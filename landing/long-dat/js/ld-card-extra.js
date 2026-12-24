@@ -5,7 +5,8 @@ import { S, t, tr } from '../../kham-pha/engine/js/kp-state.js';
 import { announcePlay, onOtherPlay } from '../../kham-pha/engine/js/kp-bus.js';
 import { sourceLabel } from '../../kham-pha/engine/fauna/kp-species.js';
 import { route } from './ld-audio.js';
-import { lenM, modelId, PERSON_M } from './ld-data.js';
+import { lenM, PERSON_M } from './ld-data.js';
+import { sceneModels, LIVE } from './ld-cast.js';
 
 const num = (n, d = 1) => n.toLocaleString(S.lang === 'vi' ? 'vi-VN' : 'en-US', { maximumFractionDigits: d });
 const fmtLen = (m) => (m < 1 ? num(m * 100) + ' cm' : num(m) + ' m');
@@ -105,8 +106,9 @@ export async function createCardExtras(store, zoneName, onNest, narr) {
       const L = lenM(sp),
         mx = Math.max(L, PERSON_M),
         name = tr(sp.name),
-        id = modelId(sp),
+        id = sceneModels(sp).main,
         m = id ? store.meta[id] : null,
+        mnote = !m ? null : LIVE[sp.id] ? m.note : sp.modelNote,
         key = soundKey(sp),
         snd = key ? sounds[key] : null;
       const row = (label, v, cls) =>
@@ -134,7 +136,7 @@ export async function createCardExtras(store, zoneName, onNest, narr) {
         sp.relative ? note('ld.relative', tr(sp.relative)) : null,
         sp.nest ? h('button', { class: 'kp-b kp-b-tint ld-nestbtn', type: 'button', onclick: () => onNest(sp) }, icon('pin'), t('ld.seeNest')) : null,
         record(sp),
-        sp.modelNote ? h('p', { class: 'ld-model-line' }, tr(sp.modelNote)) : !m ? h('p', { class: 'ld-model-line' }, t('ld.noModel')) : null,
+        mnote ? h('p', { class: 'ld-model-line' }, tr(mnote)) : !m ? h('p', { class: 'ld-model-line' }, t('ld.noModel')) : null,
         snd
           ? h(
               'div',
@@ -146,12 +148,12 @@ export async function createCardExtras(store, zoneName, onNest, narr) {
       ].filter(Boolean);
     },
     afterSources(sp) {
-      const id = modelId(sp),
-        m = id ? store.meta[id] : null,
+      const ids = sceneModels(sp),
         key = soundKey(sp),
         s = key ? sounds[key] : null,
         items = [];
-      if (m) items.push(credit(m, t('ld.model3d')));
+      // đúng mô hình đang hiện trong cảnh (kể cả bản sống trong cảnh Dựng lại)
+      for (const id of [ids.main, ids.era]) if (id && store.meta[id]) items.push(credit(store.meta[id], t('ld.model3d')));
       if (s && s.sourceUrl) items.push(credit(s, t('ld.audio')));
       return items.length ? [h('section', { class: 'kp-grp' }, h('h3', { class: 'kp-grp-t' }, t('ld.credits')), h('ul', { class: 'kp-srcs' }, items))] : [];
     }

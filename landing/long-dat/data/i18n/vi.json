@@ -102,7 +102,7 @@
   "adapt": "Thích nghi với bóng tối",
   "relative": "Họ hàng trên mặt đất",
   "seeNest": "Xem tổ cắt ngang",
-  "noModel": "Hình khối đơn giản để minh hoạ, không phải mô hình chính xác của loài này.",
+  "noModel": "Chưa có mô hình 3D đúng loài, nên loài này không xuất hiện trong cảnh 3D.",
   "credits": "Ghi công",
   "model3d": "Mô hình 3D",
   "audio": "Âm thanh",

@@ -18,7 +18,7 @@ export function createPost({ THREE, R, quality }) {
   });
   const rt = (w, h, o = {}) => new THREE.WebGLRenderTarget(Math.max(1, Math.round(w)), Math.max(1, Math.round(h)), { type: THREE.HalfFloatType, depthBuffer: false, ...o });
   const size = new THREE.Vector2();
-  let main = null, era = null, b0 = null, b1 = null, key = '';
+  let main = null, era = null, b0 = null, b1 = null, key = '', turn = false, fresh = false;
   function free() {
     [main, era, b0, b1].forEach((x) => x?.dispose());
     main = era = b0 = b1 = null;
@@ -41,21 +41,33 @@ export function createPost({ THREE, R, quality }) {
   };
   return {
     uniforms: comp.uniforms,
-    render(scene, camera, p, world) {
+    render(scene, camera, p, world, whole) {
       fit();
       const u = comp.uniforms, bloomOn = quality.tier !== 'low' && quality.degrade < 2;
-      if (world) {
-        // cảnh thời đại chỉ vẽ khi đang hiện ra
-        era ||= rt(main.width * 0.8, main.height * 0.8, { depthBuffer: true });
-        gl.setRenderTarget(era);
-        gl.render(world.scene, world.camera);
+      // đang mở/đóng quầng: hai cảnh thay nhau vẽ (mỗi khung một cảnh) để không cộng dồn tam giác; tràn màn thì chỉ còn cảnh thời đại
+      const half = !!world && !whole;
+      if (half) {
+        if (!era) {
+          era = rt(main.width * 0.8, main.height * 0.8, { depthBuffer: true });
+          fresh = false;
+        }
+        turn = !turn;
         u.tEra.value = era.texture;
-      } else if (era) {
+      } else if (!world && era) {
         era.dispose();
         era = null;
       }
-      gl.setRenderTarget(main);
-      gl.render(scene, camera);
+      if (half && (turn || !fresh)) {
+        gl.setRenderTarget(era);
+        gl.render(world.scene, world.camera);
+        fresh = true;
+      } else {
+        gl.setRenderTarget(main);
+        if (whole) gl.render(world.scene, world.camera);
+        else gl.render(scene, camera);
+      }
+      const eraR = u.uEra.value.z;
+      if (whole) u.uEra.value.z = 0;
       if (bloomOn) {
         const d = down.uniforms;
         d.tSrc.value = main.texture;
@@ -76,6 +88,7 @@ export function createPost({ THREE, R, quality }) {
       u.uAspect.value = main.width / main.height;
       u.uLampCol.value.copy(p.col);
       pass(comp, null);
+      u.uEra.value.z = eraR;
     },
     dispose: free
   };

@@ -171,3 +171,23 @@ html[data-kp-card='1'] .ld-hud {
     visibility: hidden;
   }
 }
+/* Điện thoại dọc: bảng số thành dải ngang dưới chip (không che giữa cảnh), thanh độ sâu bắt đầu dưới dải. */
+@media (max-width: 600px) and (orientation: portrait) {
+  .ld-hud {
+    top: var(--ld-under-chips, 134px);
+    right: 8px;
+    width: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px 14px;
+    padding: 6px 12px;
+  }
+  .ld-hud div {
+    justify-content: flex-start;
+    gap: 2px 5px;
+  }
+  .ld-depth {
+    top: var(--ld-under-hud, 190px);
+  }
+}

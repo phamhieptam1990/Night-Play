@@ -13,7 +13,8 @@ export async function createEnv({ THREE, scene, camera, quality }) {
   let camY = -0.5, sx = 1, nest = null;
   const all = [...shell.chunks, ...shell.ledges, ...props.meshes];
   function show() {
-    const lo = camY - 11, hi = camY + 11;
+    // điện thoại: cửa sổ hẹp hơn (khung nhìn cao khoảng ±6,5) để lúc bay giữa các tầng không vượt ngân sách tam giác
+    const span = quality.mobile ? 8 : 11, lo = camY - span, hi = camY + span;
     for (const m of all) {
       const [a, b] = m.userData.band;
       // trên mặt hồ: phần chìm không thấy (thay bằng bóng soi); khi xem tổ: bỏ bậc che mặt cắt

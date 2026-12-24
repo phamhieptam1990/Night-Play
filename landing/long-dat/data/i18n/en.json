@@ -102,7 +102,7 @@
   "adapt": "Adapted to darkness",
   "relative": "Surface relative",
   "seeNest": "See the nest cross-section",
-  "noModel": "A simple illustrative shape, not an exact model of this species.",
+  "noModel": "There is no accurate 3D model of this species yet, so it does not appear in the 3D scene.",
   "credits": "Credits",
   "model3d": "3D model",
   "audio": "Audio",

@@ -12,6 +12,7 @@ import { createLight } from './ld-light.js';
 import { createReveal } from './ld-reveal.js';
 import { createStore, modelsFor } from './ld-models.js';
 import { yOfP } from './ld-zones.js';
+import { freeRect } from './ld-free.js';
 
 const CAM_Z = 12;
 export async function createScene(canvas, species) {
@@ -39,14 +40,25 @@ export async function createScene(canvas, species) {
     if (nests.current && camera.aspect < 1) distGoal = 8.4;
     if (!c || nests.current) return;
     const k = Math.tan((camera.fov * Math.PI) / 360), fill = c.sp.fossil ? (camera.aspect < 1 ? 0.76 : 0.7) : camera.aspect < 1 ? 0.56 : 0.42;
-    distGoal = c.L / (2 * k * Math.min(camera.aspect, 1.15) * fill);
-    if (c.sp.fossil) distGoal = Math.min(17, Math.max(c.L < 2 ? 3.4 : 5.5, distGoal));
-    else distGoal = c.fly ? (camera.aspect < 1 ? 4.2 : 4.6) : Math.min(9, Math.max(c.L < 0.9 ? 1.8 : 2.4, distGoal));
+    const F = freeRect(), wide = Math.min(1, F.w / 0.86);
+    distGoal = Math.max(c.L / (2 * k * Math.min(camera.aspect, 1.15) * fill * wide), c.h / (2 * k * F.h * 0.62));
+    if (c.sp.fossil) distGoal = Math.min(19, Math.max(c.L < 2 ? 3.4 : 5.5, distGoal));
+    else distGoal = c.fly ? (camera.aspect < 1 ? Math.max(4.6, c.L / (2 * k * camera.aspect * F.w * 0.82)) : 4.6) : Math.min(9, Math.max(c.L < 0.9 ? 1.8 : 2.4, distGoal));
     hz = c.z;
-    // chủ thể hơi cao hơn giữa khung một chút so với thẻ/dock phía dưới
-    // màn dọc: hạ chủ thể xuống dưới bảng số (chữ to thì bảng cao hơn)
-    const lift = camera.aspect < 1 ? (c.sp.fossil ? 0.22 : S.fs > 2 ? 0.3 : 0.1) : 0.06;
-    offGoal = Math.max(-7, Math.min(7, c.y + distGoal * k * lift - base));
+    offGoal = Math.max(-7, Math.min(7, c.y - base));
+  }
+  // dời tâm ảnh vào giữa phần màn còn thấy (bảng số, chip, thẻ loài, tab bar chắn phần còn lại)
+  let vx = 0.5, vy = 0.5, free = null, freeAt = 0;
+  function shift(dt) {
+    const now = performance.now();
+    if (now - freeAt > 200) {
+      free = freeRect();
+      freeAt = now;
+    }
+    const idle = !crowd.hero() || nests.current, k = 1 - Math.exp(-Math.min(dt, 0.05) * 3);
+    vx += ((idle ? 0.5 : free.cx) - vx) * k;
+    vy += ((idle ? 0.5 : free.cy) - vy) * k;
+    camera.setViewOffset(innerWidth, innerHeight, (0.5 - vx) * innerWidth, (0.5 - vy) * innerHeight, innerWidth, innerHeight);
   }
   function rebuild() {
     moving = false;
@@ -57,6 +69,8 @@ export async function createScene(canvas, species) {
     frame();
     window.dispatchEvent(new CustomEvent('ld:crowd', { detail: { n } }));
   }
+  // thẻ loài mở/đóng, đổi cỡ chữ: đóng khung lại
+  new MutationObserver(() => setTimeout(frame, 350)).observe(document.documentElement, { attributes: true, attributeFilter: ['data-kp-card', 'data-kp-fs', 'lang'] });
   const apply = (settle) => {
     clearTimeout(timer);
     moving = settle;
@@ -67,9 +81,8 @@ export async function createScene(canvas, species) {
     off += ((moving ? 0 : offGoal) - off) * k;
     dist += ((moving ? CAM_Z : distGoal + hz) - dist) * k;
     const c = crowd.hero(), lookZ = c && !nests.current ? c.z : -3;
-    // thẻ loài mở trên điện thoại dọc: hạ máy để chủ thể nổi lên nửa trên
-    const card = camera.aspect < 1 && document.documentElement.dataset.kpCard === '1' ? Math.max(1, dist - lookZ) * 0.2 : 0;
-    camY = yOfP(shown) - 0.5 + off - card;
+    camY = yOfP(shown) - 0.5 + off;
+    shift(dt);
     const want = S.reduceMotion ? 0 : (light.screen[0] / innerWidth - 0.5) * 0.5;
     pan += (want - pan) * k;
     home[0] = pan;
@@ -104,6 +117,9 @@ export async function createScene(canvas, species) {
     look.update(dt);
     env?.update(dt, lp, S.reduceMotion);
     nests.update(S.reduceMotion ? 0 : dt);
+    // tổ chỉ vẽ khi máy quay đã tới gần (kiến, cỏ không tự loại theo khung nhìn)
+    const nest = nests.current;
+    if (nest) nest.group.visible = camY > nest.bot - 3;
     reveal.update(dt, moving || nests.current ? null : c, light.screen, S.reduceMotion);
   });
   quality.listeners.push(() => {

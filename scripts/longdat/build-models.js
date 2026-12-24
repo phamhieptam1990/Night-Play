@@ -6,7 +6,7 @@ const fs = require('fs'), path = require('path'), os = require('os'), { execFile
 const req = createRequire(path.join(process.env.TT_TOOLS || '.', 'x.js'));
 const core = req('@gltf-transform/core'), fn = req('@gltf-transform/functions'), ext = req('@gltf-transform/extensions');
 const { MeshoptSimplifier, MeshoptEncoder, MeshoptDecoder } = req('meshoptimizer');
-const PICKS = require('./picks.js'), { permissiveSimplify, smoothNormals } = require('../daiduong/model-fix.js');
+const PICKS = require('./picks.js'), { permissiveSimplify, smoothNormals } = require('../daiduong/model-fix.js'), { cutBase } = require('./cut-base.js');
 const OUT = path.join(__dirname, '..', '..', 'landing', 'long-dat', 'models'), WORK = process.env.LD_WORK || path.join(os.tmpdir(), 'ld-work');
 const MAX_TEX = 1024, MAX_KB = 3072, OK = { cc0: 'CC0', by: 'CC BY 4.0', 'by-sa': 'CC BY-SA 4.0' };
 const MJ = path.join(OUT, '..', 'data', 'models.json');
@@ -28,7 +28,7 @@ async function download(p, uid) {
   return { m, file: path.join(dir, file) };
 }
 
-async function optimize(inFile, outFile, len, MAX_TRIS, maxTex = MAX_TEX, tint = null, rotX = 0, dropSmall = false) {
+async function optimize(inFile, outFile, len, MAX_TRIS, maxTex = MAX_TEX, tint = null, rotX = 0, dropSmall = false, base = null) {
   const io = new core.NodeIO().registerExtensions(ext.ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder, 'meshopt.encoder': MeshoptEncoder });
   const doc = await io.read(inFile);
   await doc.transform(fn.metalRough(), fn.dedup(), fn.prune(), fn.flatten());
@@ -53,6 +53,7 @@ async function optimize(inFile, outFile, len, MAX_TRIS, maxTex = MAX_TEX, tint =
   }
   if (tris() > MAX_TRIS) { await MeshoptSimplifier.ready; permissiveSimplify(doc, MeshoptSimplifier, MAX_TRIS); await doc.transform(fn.weld(), fn.prune()); }
   if (t0 > MAX_TRIS * 3) smoothNormals(doc);   // bản quét: pháp tuyến sau giảm bị nhiễu → tính lại
+  if (base) await cutBase(doc, base);   // tiêu bản đứng trên bệ: cắt bệ
   await doc.transform(fn.textureCompress({ encoder: req('sharp'), targetFormat: 'webp', resize: [maxTex, maxTex], quality: 80 }), fn.meshopt({ encoder: MeshoptEncoder, level: 'high' }));
   // chuẩn hoá kích thước thật: tính bbox → scale ghi vào models.json (không đổi hình học)
   const b = fn.getBounds(doc.getRoot().listScenes()[0]), sz = [0, 1, 2].map((i) => b.max[i] - b.min[i]);
@@ -68,8 +69,8 @@ async function optimize(inFile, outFile, len, MAX_TRIS, maxTex = MAX_TEX, tint =
   for (const p of list) {
     for (const uid of [p.uid, p.alt].filter(Boolean)) {
       try {
-        const { m, file } = await download(p, uid), outFile = path.join(OUT, p.id + '.glb'); let o = await optimize(file, outFile, p.len, p.tris || 30000, MAX_TEX, p.tint, p.rotX, p.dropSmall);
-        for (const tx of [512, 256]) if (o.sizeKB > MAX_KB) o = await optimize(file, outFile, p.len, p.tris || 30000, tx, p.tint, p.rotX, p.dropSmall);   // quá nặng: hạ độ phân giải texture
+        const { m, file } = await download(p, uid), outFile = path.join(OUT, p.id + '.glb'); let o = await optimize(file, outFile, p.len, p.tris || 30000, MAX_TEX, p.tint, p.rotX, p.dropSmall, p.cutBase);
+        for (const tx of [512, 256]) if (o.sizeKB > MAX_KB) o = await optimize(file, outFile, p.len, p.tris || 30000, tx, p.tint, p.rotX, p.dropSmall, p.cutBase);   // quá nặng: hạ độ phân giải texture
         if (o.sizeKB > MAX_KB) console.error('! ' + p.id + ' ' + o.sizeKB + ' KB > ' + MAX_KB);
         const lic = OK[m.license.slug];
         res.push({ speciesId: p.id, file: p.id + '.glb', ...o, forward: p.fwd || o.forward, scaleMeters: p.len, ...(p.sci ? { sci: p.sci } : {}), ...(p.note ? { note: p.note } : p.near ? { note: { vi: 'Mô hình minh hoạ (loài gần): ' + p.near.vi, en: 'Illustrative model (related species): ' + p.near.en } } : {}), author: m.user.displayName, license: lic, url: m.viewerUrl, title: m.name,

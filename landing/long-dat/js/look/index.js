@@ -16,7 +16,7 @@ export function createLook({ THREE, R, scene, camera, quality }) {
   const dust = createDust(THREE, scene, quality), post = createPost({ THREE, R, quality });
   renderer.info.autoReset = false;
   if (!post) renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  let p = paramsAt(-0.5), camY = -0.5, still = false, time = 0, world = null;
+  let p = paramsAt(-0.5), camY = -0.5, still = false, time = 0, world = null, whole = false;
   const aim = new THREE.Vector3(0, -1, -4), dir = new THREE.Vector3(), v = new THREE.Vector3();
   function apply() {
     p = paramsAt(camY);
@@ -60,8 +60,10 @@ export function createLook({ THREE, R, scene, camera, quality }) {
       still = !!b;
     },
     // cảnh thời đại đang mở: tâm (uv màn hình), bán kính (theo chiều cao màn), độ trộn
-    setWorld(w, x, y, radius, mix) {
+    // full: cảnh đã tràn màn → chỉ vẽ cảnh thời đại (không vẽ hang phía sau, đỡ một nửa tam giác)
+    setWorld(w, x, y, radius, mix, full) {
       world = w && mix > 0.004 ? w : null;
+      whole = !!(world && full);
       if (post) post.uniforms.uEra.value.set(x, y, world ? radius : 0, world ? mix : 0);
     },
     update(dt) {
@@ -74,7 +76,7 @@ export function createLook({ THREE, R, scene, camera, quality }) {
     },
     render() {
       renderer.info.reset();
-      if (post) post.render(scene, camera, p, world);
+      if (post) post.render(scene, camera, p, world, whole);
       else {
         renderer.toneMappingExposure = p.expo;
         renderer.setRenderTarget(null);

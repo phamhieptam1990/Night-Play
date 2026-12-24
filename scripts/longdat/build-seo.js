@@ -11,6 +11,10 @@ const ROOT = path.join(__dirname, "..", "..", "landing"), D = path.join(ROOT, "l
 const J = (f) => JSON.parse(fs.readFileSync(path.join(D, "data", f), "utf8"));
 const zd = J("zones.json"), zones = zd.zones, areas = zd.encounters, allSp = J("species.json").species, spBy = Object.fromEntries(allSp.map((s) => [s.id, s]));
 const modelBy = Object.fromEntries(J("models.json").map((m) => [m.file, m])), soundBy = Object.fromEntries(J("sounds.json").map((s) => [s.speciesId, s]));
+const eraBy = Object.fromEntries(J("era-models.json").map((m) => [m.key, m]));
+// đúng mô hình cảnh 3D dùng (js/ld-cast.js): dơi quả dùng dơi sống loài gần; loài chỉ xem ảnh / không vào cảnh thì không ghi mô hình
+const NOT_SHOWN = new Set(["ve-sau-17", "giun-dat-lumbricus", "tiktaalik", "vuon-khong-lo"]);
+const sceneModel = (s) => (NOT_SHOWN.has(s.id) ? null : s.id === "doi-qua-hang" ? eraBy.bat1 : s.model && modelBy[s.model]);
 const feat = allSp.filter((s) => s.has3d || s.kyLuc || s.extinct || (s.region === "vn" && ["CR", "EN", "VU"].includes(s.iucn))), zoneBy = Object.fromEntries(zones.map((z) => [z.id, z]));
 const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date());
 const T = (o, l) => (o && (o[l] || o.vi)) || "", pre = (l) => (l === "vi" ? "" : "/en");
@@ -61,7 +65,7 @@ function areaPage(k, l) {
     extraSect: (links.length ? ui.sect(t.areaSp, ui.cards(links)) : "") + (plain.length ? ui.sect(t.otherSp, ui.factCards(plain)) : ""), sources: uniq([...(k.sources || []), ...sps.flatMap((s) => s.sources || []), ...sps.flatMap((s) => (s.nest ? s.nest.sources || [] : []))]), sci: null, dive: k.id, area: true };
 }
 function speciesPage(s, l) {
-  const t = S[l], z = zoneBy[s.zone], name = T(s.name, l), M = s.model && modelBy[s.model], wing = wingText(s, l), ex = s.extinct, era = s.era;
+  const t = S[l], z = zoneBy[s.zone], name = T(s.name, l), M = sceneModel(s), wing = wingText(s, l), ex = s.extinct, era = s.era;
   const exV = ex ? (l === "vi" ? ` Đã tuyệt chủng; sống khoảng ${eraText(era.ma, l)} (${T(era.period, l)}).` : ` Extinct; lived about ${eraText(era.ma, l)} (${T(era.period, l)}).`) : "";
   const para1 = l === "vi" ? `${name} (${s.sci}) sống ở ${lc(T(s.habitat, l))}, ở độ sâu ${depthText(s, l)}, thuộc tầng ${lc(T(z.name, l))}. Thức ăn: ${lc(T(s.diet, l))}. Dài khoảng ${sizeText(s, l)}${wing ? `, sải cánh khoảng ${wing}` : ""}.${exV}`
     : `${name} (${s.sci}) lives in ${lc(T(s.habitat, l))}, at a depth of ${depthText(s, l)}, in the ${T(z.name, l).toLowerCase()}. Diet: ${lc(T(s.diet, l))}. Body length about ${sizeText(s, l)}${wing ? `, wingspan about ${wing}` : ""}.${exV}`;
@@ -70,7 +74,7 @@ function speciesPage(s, l) {
   const title = l === "vi" ? `${name} (${s.sci}): ${ex ? "niên đại, kích thước, hoá thạch" : "độ sâu, kích thước, nơi sống"}` : `${name} (${s.sci}): ${ex ? "age, size and fossil facts" : "depth, size and habitat"}`;
   const fx = s.facts[l] || s.facts.vi, extra = [recText(s, l), ...nestParas(s, l)].filter(Boolean);
   const so = soundOf(s), lines = [];
-  if (M) { const nt = s.modelNote ? T(s.modelNote, l) : ""; lines.push(`${s.modelNote ? t.illus + ". " : ""}${l === "vi" ? "Mô hình 3D" : "3D model"} "${M.title}" ${t.by} ${M.author}, ${t.lic} ${M.license}: ${M.url}${nt ? ". " + nt : ""}`); }
+  if (M) { const note = s.id === "doi-qua-hang" ? M.note : s.modelNote, nt = note ? T(note, l) : ""; lines.push(`${note ? t.illus + ". " : ""}${l === "vi" ? "Mô hình 3D" : "3D model"} "${M.title}" ${t.by} ${M.author}, ${t.lic} ${M.license}: ${M.url}${nt ? ". " + nt : ""}`); }
   if (so) lines.push(soundLine(so, l));
   return { slug: s.id, key: s.zone, name, kind: `${s.sci} · ${T(z.name, l)}`, title, desc: clip(`${para1} ${fx[0] || ""}`, 158), lead: fx[0] || "", paras: [para1, ...extra], stats, facts: fx, extraSect: "",
     sources: uniq([...(s.sources || []), ...(s.kyLuc ? s.kyLuc.sources || [] : []), ...(s.nest ? s.nest.sources || [] : [])]), model: lines.join("\n"), sci: s.sci, dive: s.id, species: s };
