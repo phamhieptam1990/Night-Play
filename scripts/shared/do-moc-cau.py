@@ -6,7 +6,7 @@
 
 Đọc landing/<trang>/data/narration-<lang>.json; ghi landing/<trang>/audio/<lang>/manifest.json
 {id: {d, m: [[đầu, cuối] mỗi câu], p: [[giữa khoảng lặng trong câu] mỗi câu]}} — cùng dạng giọng mới (audio/ke/).
-Tách câu dùng chung giong_text.sentences (phụ đề: cine-subs.js làm y hệt).
+Tách câu dùng chung giong_text.sentences (phụ đề: engine/cine/kp-cine-subs.js làm y hệt).
 Chọn N-1 khoảng lặng làm ranh câu sao cho độ dài mỗi đoạn khớp số âm tiết của câu. Clip không chắc thì KHÔNG ghi, in ra để xem tay.
 """
 import json, math, os, re, sys

@@ -1,20 +1,23 @@
-import { makeAnemones } from '../life/props.js';
-// Sân khấu phim: đặt con vật vào môi trường (trên đáy theo heightAt), đường bơi vòng rộng, hạt nước trôi quanh, đèn khoá/đèn viền riêng cho phim.
-export function createStage(THREE, scene, camera) {
+// Sân khấu phim: đặt con vật vào môi trường (trên mặt đất theo heightAt), đường đi vòng rộng, hạt trôi quanh, đèn khoá/đèn viền riêng cho phim.
+// opts: { motes: { color, opacity }, light(depth) → { key, rim, keyColor, rimColor }, ceiling(depth, len) → y tối đa,
+//   hosts: { <plan.host>: (THREE, spot, floor) → { obj, height, center(), radius, top, seat, lift, update(dt, t, still), dispose() } } }
+export function createStage(THREE, scene, camera, opts) {
   const rig = new THREE.Group(), key = new THREE.DirectionalLight(0xffffff, 1), rim = new THREE.DirectionalLight(0x9fd8ff, 1);
   rig.add(key, rim, key.target, rim.target);
   const N = 260, seed = new Float32Array(N * 3), pos = new Float32Array(N * 3);
   for (let i = 0; i < N * 3; i++) seed[i] = Math.random();
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   const dot = document.createElement('canvas'); dot.width = dot.height = 32;
-  const g = dot.getContext('2d'), gr = g.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, '#fff'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 32, 32);
-  const mat = new THREE.PointsMaterial({ map: new THREE.CanvasTexture(dot), size: 0.01, color: 0xbfe6ff, transparent: true, opacity: 0.45, depthWrite: false, blending: THREE.AdditiveBlending });
+  const g = dot.getContext('2d'), gr = g.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, '#fff'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 32, 32);
+  const mat = new THREE.PointsMaterial({ map: new THREE.CanvasTexture(dot), size: 0.01, color: opts.motes.color, transparent: true, opacity: opts.motes.opacity,
+    depthWrite: false, blending: THREE.AdditiveBlending });
   const motes = new THREE.Points(geo, mat); motes.frustumCulled = false;
   let host = null, sub = null, around = null, floorAt = () => null, path = null, drift = 0, box = 1;
-  // máy quay tránh cả bụi hải quỳ (không chui vào giữa xúc tu che mất cá)
+  // máy quay tránh cả vật làm tổ (không chui vào giữa nó che mất con vật)
   const floor = (x, z) => {
-    const f = floorAt(x, z), m = host?.obj.children[0].position;
-    return m && Math.hypot(x - m.x, z - m.z) < 0.34 ? Math.max(f ?? m.y, m.y + host.height * 0.86) : f;
+    const f = floorAt(x, z), m = host?.center();
+    return m && Math.hypot(x - m.x, z - m.z) < host.radius ? Math.max(f ?? m.y, m.y + host.height * host.top) : f;
   };
   // chỗ đất thoáng nhất gần giữa sân (đỉnh cao nhất quanh đó thấp nhất)
   function clearSpot(rad) {
@@ -41,30 +44,29 @@ export function createStage(THREE, scene, camera) {
       sub = subject; floorAt = env?.heightAt ? (x, z) => env.heightAt(x, z) : () => null;
       scene.add(sub.root, motes, rig);
       const L = sub.length, ground = plan.floor, hover = plan.hover;
-      // ánh sáng: nước nông nắng đã đủ, phim chỉ thêm đèn viền; nước sâu thêm đèn khoá nhẹ (đèn tàu nằm ở look/)
-      const deep = depth > 600; key.intensity = deep ? 3.6 : 0.5; rim.intensity = deep ? 4.2 : 0.7; if (plan.light) [key.intensity, rim.intensity] = plan.light;
-      key.color.set(deep ? 0xdfefff : 0xfff4de); rim.color.set(deep ? 0x5fa8ff : 0xbfe9ff);
+      const lit = opts.light(depth);
+      key.intensity = lit.key; rim.intensity = lit.rim; if (plan.light) [key.intensity, rim.intensity] = plan.light;
+      key.color.set(lit.keyColor); rim.color.set(lit.rimColor);
       if (ground || hover) {
         const s = clearSpot(Math.max(0.6, L)) || { x: 0, z: -5, y: null };
         const y = s.y == null ? -1 : s.y + (hover ? sub.height * 0.62 + L * 0.35 : -sub.box.min[1] - sub.height * 0.02);
         sub.root.position.set(s.x, y, s.z); sub.root.rotation.y = -0.5; path = null;
-        if (plan.host === 'anemone' && s.y != null) {   // bụi hải quỳ ngay dưới bụng, đàn cá lượn sát trên đó
-          host = makeAnemones(THREE, { x: s.x, y: s.y + 0.3, z: s.z }, floor, {
-            spots: [[0, 0, 0.5, 0xbcb0a4], [-0.34, -0.12, 0.3, 0xa8b09c], [0.36, -0.2, 0.34, 0xb89ca8]],
-            sides: 7, count: 360, thick: 0.82, smallSides: 6, smallThick: 0.95 });
-          scene.add(host.obj); sub.root.position.y = s.y + host.height * 0.8 + sub.height * 0.14;   // nép giữa đầu các xúc tu
+        const make = opts.hosts?.[plan.host];
+        if (make && s.y != null) {   // vật làm tổ ngay dưới bụng, đàn lượn sát trên đó
+          host = make(THREE, { x: s.x, y: s.y, z: s.z }, floor);
+          scene.add(host.obj); sub.root.position.y = s.y + host.height * host.seat + sub.height * host.lift;
         }
       } else {
-        // vòng bơi không quá rộng để con vật lớn không lạc vào vách rạn phía xa
+        // vòng đi không quá rộng để con vật lớn không lạc vào vách phía xa
         const R = Math.max(2.4, Math.min(12, L * 1.7)), cz = -5 - R, top = maxAround(0, cz, R);
         let y = top == null ? 0 : top + Math.max(1.1, L * 0.42);
         if (plan.nearFloor && top != null) y = top + L * 0.5;
-        y = Math.min(Math.max(y, top == null ? 0 : -1.2), Math.max(6.5, depth) - Math.max(0.6, L * 0.25));
+        y = Math.min(Math.max(y, top == null ? 0 : -1.2), opts.ceiling(depth, L));
         path = { cx: 0, cz, R, a: Math.PI / 2, y, v: Math.min(1.5, 0.1 + L * 0.085) };
         sub.root.position.set(0, y, -5); sub.root.rotation.y = 0;
-        if (plan.calm) { path = null; sub.root.rotation.y = -0.5; }   // đứng tại chỗ xa, không bơi vòng về phía máy quay
+        if (plan.calm) { path = null; sub.root.rotation.y = -0.5; }   // đứng tại chỗ xa, không đi vòng về phía máy quay
       }
-      // gom vật đáy quanh chỗ quay để xoay 360° không thấy cát trống
+      // gom vật trên mặt đất quanh chỗ quay để xoay 360° không thấy đất trống
       const inner = path ? 0 : Math.max(0.9, L * 1.2 + 0.4), mid = path || sub.root.position;
       around = env; env?.focus?.({ x: path ? path.cx : mid.x, z: path ? path.cz : mid.z, inner, outer: inner + (path ? path.R + 7 : 8), cap: Math.max(0.22, Math.min(1.4, L * 0.3)) });
       box = Math.max(0.5, L * 3); drift = 0; mat.size = Math.min(0.09, 0.004 + L * 0.006);
@@ -77,7 +79,7 @@ export function createStage(THREE, scene, camera) {
       if (path && motion > 0.5) {
         path.a -= (path.v / path.R) * dt;
         r.position.set(path.cx + Math.cos(path.a) * path.R, path.y + Math.sin(t * 0.45) * sub.length * 0.03, path.cz + Math.sin(path.a) * path.R);
-        r.rotation.y = Math.PI / 2 - path.a;                 // mũi (+x) theo tiếp tuyến đường bơi
+        r.rotation.y = Math.PI / 2 - path.a;                 // mũi (+x) theo tiếp tuyến đường đi
         r.rotation.z = Math.sin(t * 0.6) * 0.025;
       } else if (!path && sub.length) r.position.y += Math.sin(t * 0.9) * sub.length * 0.0004 * motion;
       r.updateMatrixWorld(true);

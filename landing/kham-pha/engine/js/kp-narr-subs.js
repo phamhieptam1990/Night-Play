@@ -1,7 +1,7 @@
 // Phụ đề lời kể (Rừng Xanh, Bầu Trời, Lòng Đất): hai dòng như Đại Dương (ngôn ngữ đang đọc + bản dịch), bám audio.currentTime và mốc câu của ĐÚNG giọng đang phát.
 import { S } from './kp-state.js';
 import { prefs } from './kp-subs.js';
-import { cues, sentences } from '../../../dai-duong/js/cine/cine-subs.js';
+import { cues, sentences } from '../cine/kp-cine-subs.js';
 
 const LEAD = 0.1;   // phụ đề hiện sớm hơn tiếng 0,1 s
 let box = null, run = 0;

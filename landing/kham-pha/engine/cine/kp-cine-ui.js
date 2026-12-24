@@ -1,10 +1,11 @@
-// Lớp giao diện phim: tối giản, chữ hệ thống. Thanh trên (Về đại dương, tiếng, Thông tin),
+// Lớp giao diện phim: tối giản, chữ hệ thống. Thanh trên (Về, tiếng, Thông tin),
 // khối dưới (phụ đề + điều khiển), màn mờ chuyển cảnh. Tên loài chỉ ở tiêu đề giới thiệu và thẻ Thông tin.
-import { h } from '../../../kham-pha/engine/js/kp-dom.js';
-import { S, t, tr } from '../../../kham-pha/engine/js/kp-state.js';
-import { createTitle } from '../dd-title.js';
-import { prefs } from '../../../kham-pha/engine/js/kp-subs.js';
-import { createChrome } from './cine-chrome.js';
+import { h } from '../js/kp-dom.js';
+import { S, t, tr } from '../js/kp-state.js';
+import { createTitle } from './kp-cine-title.js';
+import { prefs } from '../js/kp-subs.js';
+import { createChrome } from './kp-cine-chrome.js';
+import { classes } from './kp-cine-cls.js';
 
 const P = {
   back: '<path d="m14.5 5-7 7 7 7"/>', next: '<path d="m9.500 5 7 7-7 7"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6v.1"/>',
@@ -13,33 +14,35 @@ const P = {
   play: '<path d="M8 5.500v13l11-6.500z" fill="currentColor"/>', stop: '<rect x="7" y="7" width="10" height="10" rx="1.500" fill="currentColor"/>',
   wave: '<path d="M3 12h2M8 7v10M12 4v16M16 8v8M20 11v2"/>'
 };
-const svg = (n) => { const s = h('span', { class: 'dd-cine-ic', 'aria-hidden': 'true' }); 
-  s.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
-  return s;
-};
-const setIcon = (btn, n) => btn.querySelector('.dd-cine-ic').replaceWith(svg(n));
 
 // viền focus chỉ hiện khi dùng bàn phím (mở phim bằng chạm thì trình duyệt vẫn coi focus() là "nhìn thấy")
-const kb = (on) => document.documentElement.classList.toggle('dd-kb', on);
+const kb = (on) => document.documentElement.classList.toggle('kp-kb', on);
 addEventListener('keydown', (e) => { if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ') kb(true); }, true);
 addEventListener('pointerdown', () => kb(false), true);
 
-export function createCineUI(root, on) {
-  const btn = (cls, ic, fn, label) => h('button', { class: 'dd-cine-btn ' + cls, type: 'button', onclick: fn }, svg(ic), label ? h('span', { class: 'dd-cine-l' }, label) : null);
-  const view = h('div', { class: 'dd-cine-view' }), photo = h('div', { class: 'dd-cine-photo', hidden: true });
-  const veilText = h('span'), veil = h('div', { class: 'dd-cine-veil', 'aria-hidden': 'true' }, veilText);
-  const back = btn('dd-cine-home', 'back', () => on.close(), ' '), mute = btn('dd-cine-mute', 'on', () => on.mute()), info = btn('dd-cine-info', 'info', () => on.info(), ' ');
-  const top = h('div', { class: 'dd-cine-top' }, back, h('span', { class: 'dd-cine-gap' }), mute, info);
-  const line = h('b'), trans = h('i'), pill = h('span', { class: 'dd-cine-pill', hidden: true }, line, trans);
-  const sub = h('p', { class: 'dd-cine-sub', 'aria-live': 'polite' }, pill);
-  const prev = btn('dd-cine-prev', 'back', () => on.step(-1)), next = btn('dd-cine-next', 'next', () => on.step(1));
-  const say = btn('dd-cine-say', 'play', () => on.say()), real = btn('dd-cine-real', 'wave', () => on.sound());
-  const bar = h('div', { class: 'dd-cine-bar' }, prev, say, real, next);
-  const bottom = h('div', { class: 'dd-cine-bottom' }, sub, bar);
-  const hello = h('button', { class: 'kp-b kp-b-fill dd-cine-hello', type: 'button', onclick: () => on.hello() }, t('dd.react.hello'));
-  const el = h('div', { class: 'dd-cine', role: 'dialog', tabindex: '-1', hidden: true }, view, photo, veil, top, hello, bottom);
+// strings: { cine: tiền tố khoá ('<cine>.back', '.info', …), hello?, soundStop }; ns: tiền tố lớp riêng của thế giới
+export function createCineUI(root, on, { ns, strings }) {
+  const c = classes(ns), tc = (k) => t(strings.cine + '.' + k);
+  const svg = (n) => { const s = h('span', { class: c('cine-ic'), 'aria-hidden': 'true' });
+    s.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
+    return s;
+  };
+  const setIcon = (btn, n) => btn.querySelector('.kp-cine-ic').replaceWith(svg(n));
+  const btn = (cls, ic, fn, label) => h('button', { class: c('cine-btn', cls), type: 'button', onclick: fn }, svg(ic), label ? h('span', { class: c('cine-l') }, label) : null);
+  const view = h('div', { class: c('cine-view') }), photo = h('div', { class: c('cine-photo'), hidden: true });
+  const veilText = h('span'), veil = h('div', { class: c('cine-veil'), 'aria-hidden': 'true' }, veilText);
+  const back = btn('cine-home', 'back', () => on.close(), ' '), mute = btn('cine-mute', 'on', () => on.mute()), info = btn('cine-info', 'info', () => on.info(), ' ');
+  const top = h('div', { class: c('cine-top') }, back, h('span', { class: c('cine-gap') }), mute, info);
+  const line = h('b'), trans = h('i'), pill = h('span', { class: c('cine-pill'), hidden: true }, line, trans);
+  const sub = h('p', { class: c('cine-sub'), 'aria-live': 'polite' }, pill);
+  const prev = btn('cine-prev', 'back', () => on.step(-1)), next = btn('cine-next', 'next', () => on.step(1));
+  const say = btn('cine-say', 'play', () => on.say()), real = btn('cine-real', 'wave', () => on.sound());
+  const bar = h('div', { class: c('cine-bar') }, prev, say, real, next);
+  const bottom = h('div', { class: c('cine-bottom') }, sub, bar);
+  const hello = strings.hello ? h('button', { class: 'kp-b kp-b-fill ' + c('cine-hello'), type: 'button', onclick: () => on.hello() }, t(strings.hello)) : null;
+  const el = h('div', { class: c('cine'), role: 'dialog', tabindex: '-1', hidden: true }, view, photo, veil, top, hello, bottom);
   root.append(el);
-  const title = createTitle(el);
+  const title = createTitle(el, '', ns);
   const chrome = createChrome({ el, bar, bottom, view });
 
   // kéo = tự xoay, chụm/cuộn = lại gần
@@ -63,15 +66,16 @@ export function createCineUI(root, on) {
 
   let cur = {}, floor = null;
   const set = (node, key, value) => { if (cur[key] !== value) { cur[key] = value; node.textContent = value; } };
-  const label = (b, s) => { b.setAttribute('aria-label', s); const l = b.querySelector('.dd-cine-l'); if (l) l.textContent = s; };
+  const label = (b, s) => { b.setAttribute('aria-label', s); const l = b.querySelector('.kp-cine-l'); if (l) l.textContent = s; };
   return {
     el, view, photo, title,
-    show() { el.hidden = false; chrome.wake(); }, hide() { chrome.tell(false); title.hide(); el.classList.remove('dd-titled'); el.hidden = true; cur = {}; },
+    show() { el.hidden = false; chrome.wake(); }, hide() { chrome.tell(false); title.hide(); el.classList.remove('kp-titled'); el.hidden = true; cur = {}; },
     focus() { back.focus({ preventScroll: true }); },
     say: () => on.say(),
     species(sp) {
-      cur = {}; el.setAttribute('aria-label', t('dd.cine.label', { name: tr(sp.name) })); this.subtitle(null);
-      hello.textContent = t('dd.react.hello'); label(back, t('dd.cine.back')); label(info, t('dd.cine.info')); label(prev, t('dd.cine.prev')); label(next, t('dd.cine.next'));
+      cur = {}; el.setAttribute('aria-label', t(strings.cine + '.label', { name: tr(sp.name) })); this.subtitle(null);
+      if (hello) hello.textContent = t(strings.hello);
+      label(back, tc('back')); label(info, tc('info')); label(prev, tc('prev')); label(next, tc('next'));
     },
     // s = { text, trans } (trên: ngôn ngữ đang đọc, dưới: bản dịch) hoặc null
     subtitle(s) {
@@ -85,10 +89,10 @@ export function createCineUI(root, on) {
       chrome.tell(telling);
       const key = [speaking, canSay, isMuted, hasReal, sounding].join();
       if (cur.state === key) return; cur.state = key;
-      say.hidden = !canSay; setIcon(say, speaking ? 'stop' : 'play'); label(say, t(speaking ? 'dd.cine.stop' : cur.spoke ? 'dd.cine.again' : 'dd.cine.listen'));
+      say.hidden = !canSay; setIcon(say, speaking ? 'stop' : 'play'); label(say, tc(speaking ? 'stop' : cur.spoke ? 'again' : 'listen'));
       if (speaking) cur.spoke = true;
-      real.hidden = !hasReal; setIcon(real, sounding ? 'stop' : 'wave'); label(real, t(sounding ? 'dd.soundStop' : 'dd.cine.real'));
-      mute.hidden = !canSay; setIcon(mute, isMuted ? 'off' : 'on'); mute.setAttribute('aria-pressed', isMuted ? 'true' : 'false'); mute.setAttribute('aria-label', t('dd.cine.mute'));
+      real.hidden = !hasReal; setIcon(real, sounding ? 'stop' : 'wave'); label(real, sounding ? t(strings.soundStop) : tc('real'));
+      mute.hidden = !canSay; setIcon(mute, isMuted ? 'off' : 'on'); mute.setAttribute('aria-pressed', isMuted ? 'true' : 'false'); mute.setAttribute('aria-label', tc('mute'));
     },
     veil(k, msg) { veil.style.opacity = k; if (msg != null) veilText.textContent = msg; },
     // phần màn còn trống cho con vật (giữa thanh trên và khối chữ, chừa thẻ thông tin nếu đang mở)
@@ -101,7 +105,7 @@ export function createCineUI(root, on) {
       let t0 = chrome.quiet ? 16 : top.getBoundingClientRect().bottom, b0 = floor, l = beside, r = W;
       t0 = Math.max(t0, above);
       if (card) { const c = card.getBoundingClientRect(); if (c.width < W * 0.7) { r = c.left; b0 = bottom.offsetHeight ? b0 : H - 16;
-        el.style.setProperty('--dd-side', Math.round(W - c.left) + 'px'); } else b0 = Math.min(b0, c.top); }
+        el.style.setProperty('--kp-side', Math.round(W - c.left) + 'px'); } else b0 = Math.min(b0, c.top); }
       const hh = Math.max(H * 0.3, b0 - t0);
       return { sx: Math.max(0.4, (r - l) / W) * 0.9, sy: (hh / H) * 0.94, ox: W / 2 - (l + r) / 2, oy: H / 2 - (t0 + hh / 2) };
     }

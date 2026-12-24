@@ -21,7 +21,7 @@ Phụ đề KHÔNG có hộp nền, nút tự ẩn khi kể, cảnh tràn màn (
 Cỡ con vật đúng tỉ lệ; loài nhỏ thì đưa máy lại gần. Dữ kiện chỉ lấy từ species.json. Mô hình xấu (gấu ngựa, voọc hiện như đất nặn) thì tìm mô hình thật CC0/CC BY trước, thiếu mới dựng; không có thì phim ảnh thật (cine-photo).
 
 ## Việc
-- [ ] Q0. Tách bộ phim dùng chung + Đại Dương dùng lại (SAU khi agent chạm con vật xong).
+- [x] (XONG 24/12, Opus duyệt) Q0. Tách bộ phim dùng chung + Đại Dương dùng lại (SAU khi agent chạm con vật xong).
 - [x] R1. Rừng Xanh look + env 5 tầng, ngày/đêm: Opus duyệt cảnh 24/12.
 - [ ] R1b. RÀ CON VẬT Rừng Xanh (BẮT BUỘC trước R2): tinh tinh đang dùng mô hình khỉ đột cơ bắp (SAI LOÀI) → gỡ; voọc, vượn, cu li đứng thẳng như người → tư thế thật hoặc ảnh thật; cầy mực ngả tím; hai con chồng nhau ở 10 m đêm; gợi ý trống ở 47 m đêm. Loài không có mô hình đúng: KHÔNG thả vào cảnh chung, phim dùng ảnh thật.
 - [ ] R2. phim 45 loài. [ ] R3. chạm phản ứng, âm thanh, bé.

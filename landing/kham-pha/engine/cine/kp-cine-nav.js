@@ -1,15 +1,15 @@
-// Lịch sử trình duyệt (#id, nút Back thoát phim mà không kẹt) và phím tắt: ← → đổi loài, Space dừng/kể, Esc về đại dương.
-export function bindHistory(onBack) {
+// Lịch sử trình duyệt (#id, nút Back thoát phim mà không kẹt) và phím tắt: ← → đổi loài (mark: khoá trong history.state), Space dừng/kể, Esc thoát phim.
+export function bindHistory(onBack, mark) {
   let ignore = 0;
   const bare = () => location.pathname + location.search;
-  addEventListener('popstate', () => { if (ignore) { ignore--; return; } if (!history.state?.ddCine) onBack(); });
+  addEventListener('popstate', () => { if (ignore) { ignore--; return; } if (!history.state?.[mark]) onBack(); });
   return {
     enter(id) {
       const url = bare() + '#' + id;
-      if (history.state?.ddCine) history.replaceState({ ddCine: 1 }, '', url);
-      else { if (location.hash) history.replaceState(null, '', bare()); history.pushState({ ddCine: 1 }, '', url); }
+      if (history.state?.[mark]) history.replaceState({ [mark]: 1 }, '', url);
+      else { if (location.hash) history.replaceState(null, '', bare()); history.pushState({ [mark]: 1 }, '', url); }
     },
-    leave() { if (history.state?.ddCine) { ignore++; history.back(); } }
+    leave() { if (history.state?.[mark]) { ignore++; history.back(); } }
   };
 }
 export function bindKeys(cine, card) {

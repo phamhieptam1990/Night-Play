@@ -57,5 +57,5 @@ export function planOf(sp) {
   const depth = c.depth ?? (d.min < 40 && d.max <= 1300 ? Math.max(d.min, Math.min(14, d.max)) : Math.round((d.min + d.max) / 2));
   const seq = BODIES[body].seq.filter((s) => s !== 'scale' || c.diver);
   // biome (species.json): 'polar' | 'temperate' | 'open'; không ghi = rạn/biển ấm
-  return { ...c, biome: sp.biome || null, body, depth: Math.max(d.min, Math.min(d.max, depth)), wave: c.wave || BODIES[body].wave, seq, floor: !!c.floor };
+  return { ...c, biome: sp.biome || null, body, depth: Math.max(d.min, Math.min(d.max, depth)), wave: c.wave || BODIES[body].wave, seq, floor: !!c.floor, scaleRef: !!c.diver };
 }

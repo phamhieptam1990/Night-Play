@@ -1,5 +1,5 @@
 // Phụ đề: tách câu (giống scripts/shared/giong_text.py), chia câu dài thành nhịp ≤2 dòng mỗi ngôn ngữ, xếp lên mốc thời gian thật của từng câu.
-import { CPS } from '../../../kham-pha/engine/js/kp-subs.js';
+import { CPS } from '../js/kp-subs.js';
 
 const ABBR = /(?:^|\s)(?:[A-ZĐ]|Mr|Mrs|Ms|Dr|St|Mt|Capt|No)\.$/;   // "J. Bruce": không phải hết câu
 export function sentences(text) {

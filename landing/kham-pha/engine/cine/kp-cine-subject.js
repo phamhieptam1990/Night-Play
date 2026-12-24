@@ -1,16 +1,13 @@
 // Chủ thể phim: bản mô hình RIÊNG của loài (không đụng holder của đám sinh vật), đúng chiều dài thật (m), mũi +x, kèm điểm mẫu trên thân để lấy khung.
-import { loadGLB, dropGLB, makeModel } from '../../../kham-pha/engine/fauna/kp-gltf.js';
-import { aliasOf, lengthM, DIVER_M } from '../dd-alias.js';
-import { undulate } from './cine-wave.js';
-import { subjectTarget } from '../react/targets.js';
-import { applyLook, LOOKS } from '../life/looks.js';
-import { BufferAttribute } from '../../../kham-pha/engine/lib/three.module.min.js';
+// opts (của thế giới): { base: thư mục .glb, idOf(sp, plan) → id mô hình, lengthOf(sp, store, plan) → mét, deform?(THREE, model, kind, uni),
+//   dress?(THREE, model, sp), react?(THREE, { parts, box, len }) → đích phản ứng, scaleRef?: { model, length, rot, place(len, box) → [x, y, z] } }
+import { loadGLB, dropGLB, makeModel } from '../fauna/kp-gltf.js';
+import { BufferAttribute } from '../lib/three.module.min.js';
 
-const BASE = 'models/';
 let seq = 0;
 
-async function one(meta, plan) {
-  const url = BASE + meta.file + '?cine=' + (++seq), gltf = await loadGLB(url);
+async function one(base, meta, plan) {
+  const url = base + meta.file + '?cine=' + (++seq), gltf = await loadGLB(url);
   dropGLB(url);
   const model = makeModel(gltf, { forward: meta.forward, clip: plan.clip, speed: meta.speciesId === 'ca-voi-xanh' ? 0.6 : 0.85 });
   model.url = url; model.gltf = gltf; return model;
@@ -72,16 +69,19 @@ function retouch(THREE, model, { tint, rough, smooth }) {
   });
 }
 
-export async function loadSubject(THREE, store, sp, plan, { mobile }) {
-  const id = plan.model || aliasOf(sp).model, meta = id && store.meta[id];
+// không có react của thế giới: chủ thể vẫn đủ giao diện (boost, base) cho update/glow
+const still = () => ({ boost: 1, base: 0 });
+
+export async function loadSubject(THREE, store, sp, plan, { mobile }, opts) {
+  const id = opts.idOf(sp, plan), meta = id && store.meta[id];
   if (!meta) return null;
-  const len = lengthM(sp, store.meta[aliasOf(sp).model] || meta) * (plan.len || 1), root = new THREE.Group(), parts = [], uni = { uT: { value: 0 } };
+  const len = opts.lengthOf(sp, store, meta) * (plan.len || 1), root = new THREE.Group(), parts = [], uni = { uT: { value: 0 } };
   const add = async () => {
-    const model = await one(meta, plan);
+    const model = await one(opts.base, meta, plan);
     retouch(THREE, model, plan);
-    if (!model.animated) undulate(THREE, model, plan.wave, uni);
+    if (!model.animated) opts.deform?.(THREE, model, plan.wave, uni);
     // chất da theo loài như cảnh chung (gắn SAU khi uốn thân vì nhân bản vật liệu làm hỏng thông số)
-    if (LOOKS[sp.id]) model.holder.traverse((o) => { if (o.isMesh) for (const m of [].concat(o.material)) applyLook(THREE, m, sp.id); });
+    opts.dress?.(THREE, model, sp);
     const f = fitOne(THREE, model, plan, len);
     root.add(f.body); parts.push({ model, body: f.body, fx: f.fx }); return f;
   };
@@ -91,15 +91,16 @@ export async function loadSubject(THREE, store, sp, plan, { mobile }) {
     const f = await add(); mates.push(f.body); f.body.visible = false; f.body.position.set(GAP[i][0] * len, GAP[i][1] * len * 0.8, GAP[i][2] * len);
     f.body.scale.setScalar(0.82 + 0.08 * i); f.body.userData.home = f.body.position.clone();
   }
-  let diver = null, diverPts = null;
-  if (plan.diver && store.meta['tho-lan']) {
+  // vật so cỡ (plan.scaleRef) đứng song song, lùi xa phía sau thân (nhìn từ phía máy quay ở +z)
+  let ref = null, refPts = null;
+  const R = opts.scaleRef;
+  if (plan.scaleRef && R && store.meta[R.model]) {
     try {
-      const dm = await one(store.meta['tho-lan'], {}), f = fitOne(THREE, dm, { rot: [0, 0, -Math.PI / 2 + 0.14] }, DIVER_M);
-      // thợ lặn bơi song song, lùi xa phía sau thân (nhìn từ phía máy quay ở +z)
-      f.body.position.set(len * 0.3, -(box.max[1] - box.min[1]) * 0.45 - 0.6, -Math.max(2.5, len * 0.28));
-      f.body.visible = false; root.add(f.body); diver = f.body; parts.push({ model: dm, body: f.body });
-      diverPts = f.pts.map((v, i) => v + f.body.position.getComponent(i % 3));
-    } catch (e) { console.warn('thợ lặn:', e.message); }
+      const dm = await one(opts.base, store.meta[R.model], {}), f = fitOne(THREE, dm, { rot: R.rot }, R.length);
+      f.body.position.set(...R.place(len, box));
+      f.body.visible = false; root.add(f.body); ref = f.body; parts.push({ model: dm, body: f.body });
+      refPts = f.pts.map((v, i) => v + f.body.position.getComponent(i % 3));
+    } catch (e) { console.warn('vật so cỡ:', e.message); }
   }
   const V = (x, y, z) => new THREE.Vector3(x, y, z), sx = box.max[0] - box.min[0], L = Math.max(sx, box.max[1] - box.min[1], box.max[2] - box.min[2]);
   const pick = (keep) => {
@@ -108,16 +109,16 @@ export async function loadSubject(THREE, store, sp, plan, { mobile }) {
   };
   const center = (pts) => { const b = bounds(pts); return V((b.min[0] + b.max[0]) / 2, (b.min[1] + b.max[1]) / 2, (b.min[2] + b.max[2]) / 2); };
   const headPts = pick((x) => x > box.max[0] - sx * 0.3), whole = { pts: points, center: center(points) }, head = { pts: headPts, center: center(headPts) };
-  const withDiver = diverPts ? Float32Array.from([...points, ...diverPts]) : points, dv = { pts: withDiver, center: center(withDiver) };
+  const withRef = refPts ? Float32Array.from([...points, ...refPts]) : points, rv = { pts: withRef, center: center(withRef) };
   const slabs = new Map();
   let side = null, sideKey = '';
-  const react = subjectTarget(THREE, { parts: parts.slice(0, 1 + n), box, len });
+  const react = opts.react?.(THREE, { parts: parts.slice(0, 1 + n), box, len }) || still();
   return {
-    react, root, points, mates, length: L, height: box.max[1] - box.min[1], box, meta, diver,
+    react, root, points, mates, length: L, height: box.max[1] - box.min[1], box, meta, ref,
     // phần thân cần lấy khung; slab trượt theo pan (làm tròn để khỏi tính lại mỗi khung)
     part(name, pan) {
       if (name === 'head') return head;
-      if (name === 'diver') return dv;
+      if (name === 'ref') return rv;
       if (name === 'slab') {
         const q = Math.round(pan * 40) / 40;
         if (!slabs.has(q)) { const cx = center(points).x + q * sx, pts = pick((x) => Math.abs(x - cx) < sx * 0.27), c = center(pts); c.x = cx; slabs.set(q, { pts, center: c }); }

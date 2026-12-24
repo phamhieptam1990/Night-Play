@@ -68,6 +68,9 @@ async function measure(url, list) {
     await p.addStyleTag({ content: '.dd-debug{display:none}' });
     const shot = async (name) => {
       const tag = `${mode}-${theme}-fs${size}-${name}`;
+      // giữ nút phim ở trạng thái hiện suốt lúc đo: nút tự mờ xen giữa hai lần chụp thì đo nhầm nền
+      const awake = await p.addStyleTag({ content: '.dd-cine-top, .dd-cine-bar, .dd-cine-sub { transition: none !important; transform: none !important; }'
+        + ' .dd-cine-top, .dd-cine-bar { opacity: 1 !important; }' });
       await sleep(900);
       await p.evaluate(() => window.dispatchEvent(new PointerEvent('pointermove'))); await sleep(400);   // đánh thức giao diện đã tự mờ
       const list = await p.evaluate(collect);
@@ -75,6 +78,7 @@ async function measure(url, list) {
       const st = await p.addStyleTag({ content: HIDE }); await sleep(450);
       const bg = await p.screenshot({ encoding: 'base64' });
       await st.evaluate((n) => n.remove());
+      await awake.evaluate((n) => n.remove());
       const res = await p.evaluate(measure, 'data:image/png;base64,' + bg, list);
       const fail = res.filter((r) => r.ratio < r.need); total += res.length; bad += fail.length;
       const got = await p.evaluate(() => document.documentElement.dataset.kpTheme);
