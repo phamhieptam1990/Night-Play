@@ -4,10 +4,12 @@
 - [x] User chốt giọng 24/12, nhịp mặc định 0,12 s.
 - [x] Lời chốt vào dữ liệu: scripts/{daiduong,rungxanh,bautroi}/narration-loi.json (mảng = đoạn) -> narration-*.json (text nối "\n\n", doan:1; gen-giong-ke không chia lại). Đại Dương 52, Rừng 68, Trời 58.
 - [x] Giọng cũ đọc từng đoạn ≤300 ký tự: scripts/shared/tts-wav.js (server chỉ nhận 300).
-- [ ] ĐANG SINH: chuỗi /private/tmp/claude-501/s/221197755476/scratchpad/giong/chain.sh (log chain.log): ke 4 trang -> nhe dai-duong --force, rung/bau mục mới -> do-moc 4 trang. Đứt thì chạy lại chain.sh.
+- [x] Sinh xong 24/12 (ke + nhe, 4 trang, vi+en đủ). Giọng cũ: gen-voice.js cần env TTS_KEY (thiếu thì 401/400).
+- [x] Mốc: do-moc-cau.py <4 trang> rồi do-moc-ref.py <4 trang> (34 clip cũ chia theo tỉ lệ câu của giọng ke). Mốc ke kéo về lúc tiếng bắt đầu (gen-giong-ke.py đã tự làm). Lệch theo dữ liệu -0,10..+0,02 s, 470 clip mỗi giọng.
 - [x] Component: landing/giong-ke/ (chép nguyên từ nhánh giong-ke, không sửa); kham-pha/engine/js/kp-{voice,narr,narr-subs}.js + css/kp-narr.css; mục Cài đặt nằm trong kp-settings.js; rx/bt/ld-narration.js còn 7 dòng; phụ đề 2 dòng cho 3 trang.
 - [x] dd-audio-url.js thêm ?v=20261224 cho URL R2 (mp3 nhe đổi chữ mà giữ tên, R2 cache immutable). PHẢI đẩy R2 Đại Dương cùng lúc deploy, nếu không R2 còn bản lời cũ.
-- [ ] Kiểm sau sinh, trang nghe lại.
+- [x] Kiểm xong; trang nghe: /private/tmp/claude-501/s/221197755476/scratchpad/giong/nghe-lai.html (4 clip số đo lạ + clip có từ khó đọc).
+- [ ] Chờ user nghe; R2 (audio-r2.js 4 trang --go) + deploy; thử iPhone thật.
 
 ID thử: titanic zone-boat-deck · dai-duong zone-sang · rung-xanh zone-tham-la
 

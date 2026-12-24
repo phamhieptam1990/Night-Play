@@ -22,9 +22,11 @@ const s0=await S();await shot('0-ocean');
 // 1. chạm con vật trong cảnh
 let pt=null;for(let i=0;i<40&&!pt;i++){pt=await p.evaluate(()=>{for(let y=130;y<innerHeight-120;y+=14)for(let x=20;x<innerWidth-90;x+=14){const sp=window.__kp.scene.pick(x,y);if(sp)return{x,y,id:sp.id}}return null});if(!pt)await sleep(500)}
 ok(!!pt,'có con vật để chạm',pt);
-// con vật đang bơi có thể rời điểm chạm → tìm lại và chạm tối đa 4 lần
-for(let n=0;pt&&n<4;n++){mode==='mobile'?await p.touchscreen.tap(pt.x,pt.y):await p.mouse.click(pt.x,pt.y);await sleep(600);if(await p.evaluate(()=>window.__kp.cine.active))break;
+// con vật đang bơi có thể rời điểm chạm → tìm lại và chạm tối đa 4 lần. Lần 1: phản ứng + thẻ tên; "Xem phim" mở phim
+for(let n=0;pt&&n<4;n++){mode==='mobile'?await p.touchscreen.tap(pt.x,pt.y):await p.mouse.click(pt.x,pt.y);await sleep(600);if(await p.evaluate(()=>!!document.querySelector('.dd-rc:not([hidden]) .dd-rc-go:not([hidden])')))break;
  pt=await p.evaluate(()=>{for(let y=130;y<innerHeight-120;y+=14)for(let x=20;x<innerWidth-90;x+=14){if(window.__kp.scene.pick(x,y))return{x,y}}return null})||pt;}
+ok(await p.evaluate(()=>!window.__kp.cine.active&&!document.querySelector('.dd-rc').hidden),'chạm lần 1: phản ứng + thẻ tên, chưa mở phim');
+await tap('.dd-rc-go');
 if(pt){await sleep(2400);const s=await S();ok(s.active&&!s.card,'chạm trong cảnh mở phim (không mở thẻ)',{id:s.id,hash:s.hash});ok(await p.evaluate(id=>window.__kp.journal.has(id),s.id),'Sổ tay ghi nhận');await shot('1-film');
  // đổi loài
  await tap('.dd-cine-next');await sleep(2500);let n=await S();ok(n.active&&n.id!==s.id&&n.hash==='#'+n.id&&n.h===s.h,'loài sau (không thêm lịch sử)',{id:n.id,h:[s.h,n.h]});

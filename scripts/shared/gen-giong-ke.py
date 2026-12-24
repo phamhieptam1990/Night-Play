@@ -55,6 +55,10 @@ def mp3(a, sr):
     e = lameenc.Encoder(); e.set_bit_rate(48); e.set_in_sample_rate(sr); e.set_channels(1); e.set_quality(2)
     return bytes(e.encode((a * 32767).astype(np.int16).tobytes()) + e.flush())
 
+def onset(a, sr):  # mẫu đầu tiên thật sự có tiếng (đầu câu máy đọc hay có đoạn gần như lặng): phụ đề bám vào đây
+    w = int(sr * .01); e = np.array([np.sqrt((a[i:i + w] ** 2).mean()) for i in range(0, len(a) - w, w)])
+    return int(np.argmax(e >= np.percentile(e, 95) * 10 ** (-35 / 20))) * w if len(e) else 0
+
 def render(paras, lang, gap, k):  # paras = [[câu đã chuẩn hoá]]
     segs, marks, n, sr = [], [], 0, 24000
     for p, sents in enumerate(paras):
@@ -62,7 +66,7 @@ def render(paras, lang, gap, k):  # paras = [[câu đã chuẩn hoá]]
             a, sr = say(sent, lang, k)
             if segs:
                 z = np.zeros(int(sr * (GAP_PARA if s == 0 else gap)), dtype="float32"); segs.append(z); n += len(z)
-            marks.append([round(n / sr, 2), round((n + len(a)) / sr, 2)]); segs.append(a); n += len(a)
+            marks.append([round((n + onset(a, sr)) / sr, 2), round((n + len(a)) / sr, 2)]); segs.append(a); n += len(a)
     return np.concatenate(segs), sr, marks
 
 def write(path, data):
@@ -86,7 +90,7 @@ def main():
     mpath = os.path.join(d, "manifest.json"); man = {}
     if os.path.exists(mpath):
         with open(mpath, encoding="utf8") as f: man = json.load(f)
-    speak = spoken([paragraphs(i["text"]) for i in items], o.lang)
+    speak = spoken([paragraphs(i["text"], i.get("doan")) for i in items], o.lang)
     todo, skip = [], 0
     for it, paras in zip(items, speak):
         h = hashlib.sha1(json.dumps([CFG[o.lang], o.gap, paras], ensure_ascii=False).encode()).hexdigest()[:10]

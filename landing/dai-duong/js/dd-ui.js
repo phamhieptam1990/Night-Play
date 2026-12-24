@@ -9,6 +9,7 @@ import { initCard, depthText } from '../../kham-pha/engine/fauna/kp-card.js';
 import { makeJournal } from '../../kham-pha/engine/fauna/kp-journal.js';
 import { initDepthBar } from './dd-depth.js';
 import { createCine } from './cine/cine.js';
+import { initReact } from './react/dd-react.js';
 import { openCredits } from './dd-credits.js';
 import { initIdle } from './dd-idle.js';
 import { createTitle, zoneRange, meters } from './dd-title.js';
@@ -54,14 +55,14 @@ export function initUI(world, species, scene, { extras, ambient, narr }) {
   zoneSpan.setAttribute('role', 'button'); zoneSpan.tabIndex = 0; zoneSpan.classList.add('dd-zone-btn');
   zoneSpan.addEventListener('click', zoneSheet); mascot.addEventListener('click', zoneSheet); zoneSpan.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zoneSheet(); } });
   cine = createCine({ root, scene, species, narr, extras, card, ambient });
-  const show = (sp, fromScene) => {
-    cine.open(sp);
-    if (fromScene && journal.meet(sp.id)) say(t('journal.met', { name: tr(sp.name) }) + (journal.newBadges.length ? ' · ' + journal.newBadges[0].label : ''));
-  };
+  const show = (sp) => cine.open(sp);
+  // chạm con vật: phản ứng trước, "Xem phim" sau (js/react)
+  const react = initReact({ scene, species, narr, extras, cine, journal, root, show });
+  cine.setReact(react);
   const speciesList = (opener) => openSheet({
     opener, large: () => true, title: () => t('species.title'),
     build: () => h('div', null, h('p', { class: 'kp-sheet-hint' }, t('species.hint')),
-      species.length ? group(null, cells(species.map((sp) => h('button', { class: 'kp-cell', type: 'button', onclick: () => { closeSheet(); show(sp, false); } },
+      species.length ? group(null, cells(species.map((sp) => h('button', { class: 'kp-cell', type: 'button', onclick: () => { closeSheet(); show(sp); } },
         h('span', { class: 'kp-cell-l' }, tr(sp.name), h('small', null, sp.sci + ' · ' + depthText(sp))), icon('chev'))))) : h('p', { class: 'kp-empty' }, t('species.empty')))
   });
   const settings = (b) => openSettings(b, () => extraRows(b));
@@ -73,7 +74,7 @@ export function initUI(world, species, scene, { extras, ambient, narr }) {
   const dock = initDock(root, [['dive', 'nav.dive', 'dive'], ['species', 'nav.species', 'species'], ['journal', 'nav.journal', 'journal'], ['settings', 'nav.settings', 'settings']], {
     dive: () => { card.close(); dock.mark('dive'); },
     species: (b) => speciesList(b),
-    journal: (b) => journal.open(b, (sp) => { closeSheet(); show(sp, false); }),
+    journal: (b) => journal.open(b, (sp) => { closeSheet(); show(sp); }),
     settings
   });
   initIdle(root);
@@ -85,7 +86,7 @@ export function initUI(world, species, scene, { extras, ambient, narr }) {
   const cv = document.getElementById('kp-canvas'); let d0 = null;
   cv.addEventListener('pointerdown', (e) => { d0 = [e.clientX, e.clientY, performance.now()]; });
   cv.addEventListener('pointerup', (e) => { if (!d0) return; const moved = Math.hypot(e.clientX - d0[0], e.clientY - d0[1]), dt = performance.now() - d0[2]; d0 = null;
-    if (moved < 10 && dt < 500) { const sp = scene.pick(e.clientX, e.clientY); if (sp) show(sp, true); else card.close(); } });
+    if (moved < 10 && dt < 500 && !react.tap(e.clientX, e.clientY)) card.close(); });
   // link #id (từ trang SEO) mở phim luôn; không có cử chỉ nên chỉ hiện nút nghe
   const fromHash = () => { const sp = species.find((x) => x.id === location.hash.slice(1)); if (sp && cine.species?.id !== sp.id) cine.open(sp, { gesture: false }); };
   addEventListener('hashchange', fromHash); fromHash();

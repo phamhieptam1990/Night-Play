@@ -8,18 +8,20 @@ export const WHALE_Z = -15, WHALE_Y = 2.6;
 const MIN_D = 55;   // chỉ ở nước đủ sâu, xa rạn
 export function createWhale({ THREE, scene, camera, store, species }) {
   const sp = species.find(isBlueWhale), WHALE_LEN = Math.max(20, Math.min(33, sp ? lengthM(sp) : 24));
-  const root = new THREE.Group(), diverRoot = new THREE.Group(); root.visible = diverRoot.visible = false; scene.add(root, diverRoot);
+  const root = new THREE.Group(), diverRoot = new THREE.Group(), fx = new THREE.Group();   // fx: độ lệch khi phản ứng root.visible = diverRoot.visible = false; scene.add(root, diverRoot);
   const wMax = sp ? depthRange(sp).max : 0;   // chỉ bơi qua ở đúng tầng loài này sống
   let depth = 12, wait = 2.5, x = 0, dir = 1, model = null, diver = null, active = false, ratioY = 0.2;
   const v = new THREE.Vector3(), visible = () => root.visible;
   const edge = () => WHALE_LEN / 2 + 6;
   const api = {
     species: sp, root, get visible() { return visible(); },
-    setDepth(d) { depth = d; active = !!sp && d >= MIN_D && d <= wMax; if (!active) { root.visible = diverRoot.visible = false; if (model) { root.remove(model.holder); model = null; }
+    // con quá lớn: chỉ quay đầu rất nhẹ
+    react: { gain: 0.1, turn: 0.12, size: WHALE_LEN, nodes: [{ node: fx, len: WHALE_LEN }], alive: visible },
+    setDepth(d) { depth = d; active = !!sp && d >= MIN_D && d <= wMax; if (!active) { root.visible = diverRoot.visible = false; if (model) { fx.remove(model.holder); model = null; }
       if (diver) { diverRoot.remove(diver.holder); diver = null; } } else if (!root.visible) wait = Math.min(wait, 2.5); },
     update(dt, t) {
       if (!active) return;
-      if (!model) { model = store.get('ca-voi-xanh'); if (model) { root.add(model.holder); model.holder.scale.setScalar(WHALE_LEN); ratioY = model.size.y; } else return; }
+      if (!model) { model = store.get('ca-voi-xanh'); if (model) { root.add(fx); fx.add(model.holder); model.holder.scale.setScalar(WHALE_LEN); ratioY = model.size.y; } else return; }
       if (!diver && innerWidth > 700) { const m = store.get('tho-lan'); if (m) { diver = m; diverRoot.add(m.holder); m.holder.scale.setScalar(DIVER_M); } }
       if (wait > 0) { wait -= dt; if (wait <= 0) { dir = -dir; x = -dir * edge(); root.visible = true; diverRoot.visible = !!diver; } return; }
       x += dir * 2.3 * dt * (S.reduceMotion ? 0.5 : 1);

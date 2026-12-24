@@ -35,13 +35,16 @@ export function createCineUI(root, on) {
   const say = btn('dd-cine-say', 'play', () => on.say(), ' '), real = btn('dd-cine-real', 'wave', () => on.sound(), ' ');
   const bar = h('div', { class: 'dd-cine-bar' }, prev, say, real, next);
   const bottom = h('div', { class: 'dd-cine-bottom' }, sub, bar);
-  const el = h('div', { class: 'dd-cine', role: 'dialog', tabindex: '-1', hidden: true }, view, photo, veil, top, bottom);
+  const hello = h('button', { class: 'kp-b kp-b-fill dd-cine-hello', type: 'button', onclick: () => on.hello() }, t('dd.react.hello'));
+  const el = h('div', { class: 'dd-cine', role: 'dialog', tabindex: '-1', hidden: true }, view, photo, veil, top, hello, bottom);
   root.append(el);
   const title = createTitle(el);
 
   // kéo = tự xoay, chụm/cuộn = lại gần
-  const pts = new Map(); let span = 0;
-  view.addEventListener('pointerdown', (e) => { view.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); span = 0; on.grab(true); });
+  // chạm gọn (không kéo, một ngón) = chào con vật
+  const pts = new Map(); let span = 0, press = null;
+  view.addEventListener('pointerdown', (e) => { view.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); span = 0; on.grab(true);
+    press = pts.size === 1 ? [e.clientX, e.clientY, performance.now()] : null; });
   view.addEventListener('pointermove', (e) => {
     const p = pts.get(e.pointerId); if (!p) return;
     const dx = e.clientX - p[0], dy = e.clientY - p[1]; pts.set(e.pointerId, [e.clientX, e.clientY]);
@@ -49,6 +52,10 @@ export function createCineUI(root, on) {
     else { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (span) on.zoom(span / Math.max(1, d)); span = d; }
   });
   const up = (e) => { pts.delete(e.pointerId); span = 0; if (!pts.size) on.grab(false); };
+  view.addEventListener('pointerup', (e) => {
+    if (press && Math.hypot(e.clientX - press[0], e.clientY - press[1]) < 10 && performance.now() - press[2] < 500) on.tap(e.clientX, e.clientY);
+    press = null;
+  });
   view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
   view.addEventListener('wheel', (e) => { e.preventDefault(); on.zoom(Math.exp(e.deltaY * 0.0012)); }, { passive: false });
 
@@ -62,7 +69,7 @@ export function createCineUI(root, on) {
     say: () => on.say(),
     species(sp) {
       cur = {}; el.setAttribute('aria-label', t('dd.cine.label', { name: tr(sp.name) })); this.subtitle(null);
-      label(back, t('dd.cine.back')); label(info, t('dd.cine.info')); label(prev, t('dd.cine.prev')); label(next, t('dd.cine.next'));
+      hello.textContent = t('dd.react.hello'); label(back, t('dd.cine.back')); label(info, t('dd.cine.info')); label(prev, t('dd.cine.prev')); label(next, t('dd.cine.next'));
     },
     // s = { text, trans } (trên: ngôn ngữ đang đọc, dưới: bản dịch) hoặc null
     subtitle(s) {

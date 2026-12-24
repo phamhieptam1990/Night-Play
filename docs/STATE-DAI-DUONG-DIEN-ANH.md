@@ -5,13 +5,18 @@ Cập nhật 2026-12-24. Nhánh `daiduong`. Đã commit mốc trên máy, chưa 
 
 ## ĐIỂM TIẾP TỤC (24/12, phiên mới; user: "làm theo plan đừng hỏi lại")
 **User 24/12 (mới nhất):** Opus là NGƯỜI DUYỆT CUỐI, làm hết việc tồn theo plan, không chờ user xem từng bước (trang Mới M3–M5, Tin học V2+, chạm con vật C3+ làm tiếp luôn sau khi Opus duyệt).
-- [ ] DỌN Ổ ĐĨA (user duyệt 24/12): khi 5 agent đang chạy (N+M giọng, Tin học, Bầu Trời, Lòng Đất, trang Mới) xong HẾT thì xoá một lượt trong thư mục tạm của máy (getconf DARWIN_USER_TEMP_DIR): puppeteer_dev_chrome_profile*, moi-dist-*, *-fb-frames; bỏ qua thư mục đang có tiến trình dùng (lsof). KHÔNG xoá thứ khác. Xong nhắc user khởi động lại máy để trả swap ~22 GB, TRƯỚC khi giao đợt agent mới.
+- [x] (xong 24/12, 1 GB → 19 GB; chờ user khởi động lại máy rồi mới giao đợt mới) DỌN Ổ ĐĨA (user duyệt 24/12): khi 5 agent đang chạy (N+M giọng, Tin học, Bầu Trời, Lòng Đất, trang Mới) xong HẾT thì xoá một lượt trong thư mục tạm của máy (getconf DARWIN_USER_TEMP_DIR): puppeteer_dev_chrome_profile*, moi-dist-*, *-fb-frames; bỏ qua thư mục đang có tiến trình dùng (lsof). KHÔNG xoá thứ khác. Xong nhắc user khởi động lại máy để trả swap ~22 GB, TRƯỚC khi giao đợt agent mới.
+- **ĐỢT KẾ (giao tối đa 3 agent cùng lúc, sau khi máy khởi động lại; bật lại server 8123: `(cd landing && python3 -m http.server 8123 --bind 127.0.0.1)`, 8124 ở game-tinhoc):**
+  1. Đại Dương: G nhạc 5 bài + 3 thanh + chế độ bé + hải quỳ, rồi Q0 tách bộ phim chung (1 agent, tuần tự).
+  2. T1b Bầu Trời + D1b Lòng Đất + R1b Rừng Xanh (docs/PLAN-3-KHU-DIEN-ANH.md; mỗi khu 1 agent).
+  3. Tin học: sửa sót b05/b20, b09 kiểu truyện, b03 (game-tinhoc/docs/STATE-TINHOC-V3.md).
+  4. Sau Q0: R2/T2/D2 phim từng loài.
 - [x] Titanic + vá Tin học 10 đã deploy v1074 (main 1be4bf69).
 - [x] Nhạc nền đã chốt: Overheat mặc định, Carefree cho bé, 5 bài chọn trong Cài đặt. Việc G giao SAU agent I.
 - [x] Trang Mới M1+M2 đã deploy v1075 (main e95e3657); M3–M5 xong, Opus duyệt, commit trên trang-moi, CHƯA deploy (chờ user nói).
-- [x] I. Chạm con vật C0–C2: Opus duyệt ảnh; CHƯA commit vì chung tệp với việc N+M (đang làm), gom commit khi N+M xong.
+- [x] I. Chạm con vật C0–C2: Opus duyệt ảnh; đã commit cùng N+M.
 - [ ] Việc kế cho Đại Dương sau N+M: hải quỳ cá hề trông như cỏ khô (làm lại; trong phim cũng cần hải quỳ); 43 lệnh vẽ ở cá quỷ đen; G nhạc + chế độ bé; Q0 tách bộ phim chung.
-- [ ] T1 Bầu Trời xong bản đầu, còn T1b; D1 Lòng Đất ĐANG LÀM (mốc docs/state-3-khu/BT.md, LD.md). R1b rà con vật Rừng Xanh: chưa giao.
+- [ ] T1 Bầu Trời xong bản đầu, còn T1b; D1 Lòng Đất xong bản đầu, còn D1b (mốc docs/state-3-khu/BT.md, LD.md). R1b rà con vật Rừng Xanh: chưa giao.
 - [x] R1 cảnh Rừng Xanh xong, commit. Tin học V1 b05 đã duyệt, commit 127c59fb (tinhoc-va); xong b05 + sổ tay + b20, commit d756a20b; kế: sửa sót rồi b09 kiểu truyện, b03 (mốc game-tinhoc/docs/STATE-TINHOC-V3.md).
 - [ ] 3 khu điện ảnh: docs/PLAN-3-KHU-DIEN-ANH.md (Q0 sau agent I; R1/T1/D1 look+env giao ngay khi có chỗ trống agent).
 Mốc sạch: commit `b51684e9` trên máy ở `daiduong` (KHÔNG push). 3 agent Sonnet đang chạy:
@@ -25,7 +30,7 @@ Mốc sạch: commit `b51684e9` trên máy ở `daiduong` (KHÔNG push). 3 agent
 - [x] (Opus đã xem ảnh, commit) F. Thẻ loài (user 24/12): ✕ cố định góc trên thay nút "Đóng thẻ" giữa nội dung; Nguồn gập lại, bấm mới hiện; bố cục gọn. Mốc docs/state-dai-duong/THE.md.
 - [ ] I. Chạm con vật thì phản ứng (user đồng ý 24/12): docs/PLAN-CHAM-CON-VAT.md; ĐANG LÀM C0–C2 (6 loài), mốc docs/state-dai-duong/CHAM.md; xong cho user thử.
 - [x] K. Nút Home hình ngôi nhà cho 4 trang động vật: xong, commit.
-- [ ] N+M. ĐANG LÀM: đưa lời đã chốt vào narration, sinh giọng ke + nhe, mốc docs/state-dai-duong/GIONG.md. Gắn landing/giong-ke/ (nhánh giong-ke) + phụ đề khớp mốc vào Rừng Xanh, Bầu Trời, Lòng Đất, Đại Dương.
+- [x] N+M. XONG 24/12 (chưa nghe bằng tai; khi deploy PHẢI đẩy R2 cùng lúc vì mp3 cũ Đại Dương đổi lời giữ tên): đưa lời đã chốt vào narration, sinh giọng ke + nhe, mốc docs/state-dai-duong/GIONG.md. Gắn landing/giong-ke/ (nhánh giong-ke) + phụ đề khớp mốc vào Rừng Xanh, Bầu Trời, Lòng Đất, Đại Dương.
 - [x] (USER CHỐT LỜI 24/12) L. Nháp lời kể cho loài còn thiếu (Đại Dương 25, Rừng Xanh 18, Bầu Trời 3; Lòng Đất đủ): docs/state-dai-duong/LOI-KE-THEM.md. User duyệt lời → build-narration → sinh giọng ke (và nhe).
 - [ ] G. Âm thanh êm + chế độ bé (user duyệt 24/12): docs/PLAN-DAI-DUONG-AM-THANH-BE.md. N1 đã có 5 bản, CHỜ USER CHỌN (docs/state-dai-duong/NHAC.md); phần còn lại SAU B2.
 - [x] (USER CHỐT LỜI 24/12; Opus đã sửa 2 dữ kiện sai: đốm ngực cánh cụt, mắt mực) D. Nháp lời kể mới Đại Dương: docs/state-dai-duong/LOI-KE-MOI.md (chỉ nháp, chờ user duyệt).

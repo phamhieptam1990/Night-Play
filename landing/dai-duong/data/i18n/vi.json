@@ -53,6 +53,7 @@
   "ambient": "Âm nền rạn san hô",
   "ambientNote": "Tiếng tôm gõ và cá rạn ở vùng sáng.",
   "debug": "Tam giác",
+  "react": {"watch": "Xem phim", "hello": "Chào bạn ấy", "helloName": "Chào {name}", "note": "Ngoài biển thật, mình chỉ ngắm thôi nhé!"},
   "cine": {
    "subs": "Phụ đề lời kể",
    "sub2": "Dòng phụ đề thứ 2 (bản dịch)",

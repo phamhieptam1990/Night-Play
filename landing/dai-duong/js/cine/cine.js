@@ -19,7 +19,7 @@ export function createCine({ root, scene, species, narr, extras, card, ambient }
   const { THREE, camera, quality, onTick } = scene.R;
   const rig = createRig(THREE, camera), stage = createStage(THREE, scene.R.scene, camera), story = createStory(narr);
   let sp = null, plan = null, subject = null, gen = 0, shot = 0, clock = 0, total = 0, veil = 0, veilTo = 0, prevDepth = 12, opener = null, freeze = null, ready = false;
-  let exitK = 1, view = null, baseDens = null, phase = 'load', auto = false;
+  let exitK = 1, view = null, baseDens = null, phase = 'load', auto = false, react = null, cap = null;
   const baseNear = scene.look?.uniforms?.uDdNear.value ?? 11;
   const still = () => S.reduceMotion;
   const ui = createCineUI(root, {
@@ -35,6 +35,8 @@ export function createCine({ root, scene, species, narr, extras, card, ambient }
     },
     sound() { quiet(); story.stop(); extras.toggle(sp); },
     info() { extras.stop(); quiet(); card.open(sp); },
+    tap(x, y) { if (ready && subject) react?.filmTap(x, y); },
+    hello() { if (ready && subject) react?.filmReact(); },
     grab(on) { rig.user.dragging = on; if (!on) rig.user.idle = 0; },
     drag(dx, dy) { if (view) photo.drag(dx, dy); else rig.drag(dx, dy); },
     zoom(f) { if (view) photo.zoom(f); else rig.zoom(f); }
@@ -79,6 +81,7 @@ export function createCine({ root, scene, species, narr, extras, card, ambient }
   async function show(next) {
     const token = ++gen;
     sp = next; plan = planOf(sp); ready = false; phase = 'load'; freeze = null; rig.reset(); total = 0;
+    react?.reset(); cap = null;
     subject?.dispose(); subject = null; stage.leave(); view = null; photo.close();
     ui.title.hide(); ui.el.classList.remove('dd-titled'); lampBack();
     story.set(sp);
@@ -134,7 +137,10 @@ export function createCine({ root, scene, species, narr, extras, card, ambient }
       }
     } else if (ready && view) photo.update(dt, still(), rig.user.dragging);
     else if (!ready) aim(frame(dt), dt);
-    ui.subtitle(story.current());
+    // câu về tập tính chỉ hiện khi không có lời kể (không chen ngang)
+    const line = story.current();
+    if (cap && (cap.left -= dt) <= 0) cap = null;
+    ui.subtitle(line || (cap && phase === 'story' && !story.running() && !story.playing() ? cap.make() : null));
     ui.state({ speaking: story.playing(), canSay: story.has(), isMuted: muted(), hasReal: extras.has(sp), sounding: extras.sounding() });
   }
   // rãnh sâu: cân trắng đèn tàu hơi lạnh (đáy khỏi nâu ấm); chỉ trong phim, thoát thì trả lại
@@ -158,10 +164,23 @@ export function createCine({ root, scene, species, narr, extras, card, ambient }
     camera.setViewOffset(innerWidth, innerHeight, ox, oy, innerWidth, innerHeight);
   }
   const director = { update: tick };
+  // chạm trúng chủ thể? điểm mẫu trên thân chiếu lên màn hình, cách ngón tay < 44 px
+  function hit(cx, cy) {
+    if (!subject) return false;
+    const v = new THREE.Vector3(), p = subject.points;
+    for (const body of [subject.root, ...subject.mates.filter((m) => m.visible)]) {
+      body.updateWorldMatrix(true, false);
+      for (let i = 0; i < p.length; i += 3) {
+        v.set(p[i], p[i + 1], p[i + 2]).applyMatrix4(body.matrixWorld).project(camera);
+        if (v.z < 1 && Math.hypot((v.x * 0.5 + 0.5) * innerWidth - cx, (-v.y * 0.5 + 0.5) * innerHeight - cy) < 44) return true;
+      }
+    }
+    return false;
+  }
   function teardown() {
     if (!sp) return;
     gen++; story.stop(); extras.stop();
-    const was = sp; sp = null; card.close(); ready = false; freeze = null;
+    const was = sp; sp = null; card.close(); ready = false; freeze = null; cap = null; react?.reset();
     subject?.dispose(); subject = null; stage.leave(); view = null; photo.close();
     if (scene.look?.uniforms) scene.look.uniforms.uDdNear.value = baseNear;
     lampBack(); biome(null);
@@ -202,6 +221,10 @@ export function createCine({ root, scene, species, narr, extras, card, ambient }
     step(n) { if (!sp) return; const i = species.findIndex((x) => x.id === sp.id); api.open(species[(i + n + species.length) % species.length]); },
     close() { if (!sp) return; teardown(); history_.leave(); },
     toggleSay() { if (sp) ui.say(); },
+    setReact(r) { react = r; },
+    hit, target: () => (ready && subject ? subject.react : null),
+    // make() → { text, trans }; hiện trong 'secs' giây nếu lúc đó không có lời kể
+    caption(make, secs) { cap = { make, left: secs }; },
     // ?debug=1: chụp đúng từng cú máy
     debug: {
       open: (id) => api.open(species.find((x) => x.id === id), { gesture: false }),

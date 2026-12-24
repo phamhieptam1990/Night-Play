@@ -20,6 +20,11 @@ function collect() {
       const rg = document.createRange(); rg.selectNodeContents(n);
       const rects = [...rg.getClientRects()].filter((r) => {
         if (r.width < 2 || r.top < 0 || r.bottom > innerHeight || r.left < 0 || r.right > innerWidth) return false;
+        // dòng nằm lấn mép khung cuộn (bị cắt một nửa) thì nửa bị cắt đo nhầm vào nền phía ngoài: chỉ đo dòng hiện trọn
+        for (let a = el; a; a = a.parentElement) {
+          if (getComputedStyle(a).overflowY === 'visible' || a === document.body || a === document.documentElement) continue;
+          const c = a.getBoundingClientRect(); if (r.top < c.top - 1 || r.bottom > c.bottom + 1) return false;
+        }
         const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return hit && (el === hit || el.contains(hit));
       }).map((r) => [r.left, r.top, r.width, r.height]);
       const px = parseFloat(cs.fontSize);

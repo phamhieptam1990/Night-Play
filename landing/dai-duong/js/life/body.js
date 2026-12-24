@@ -67,7 +67,7 @@ function boundsOf(THREE, root) {
 export function makeBody(THREE, model, trait, { copy = false, id = null } = {}) {
   if (trait.smooth) model.ddSmooth = true;
   const alpha = trait.alpha ?? 1;
-  const obj = new THREE.Group(), pose = new THREE.Group(); obj.add(pose); obj.rotation.order = 'YZX';
+  const obj = new THREE.Group(), fx = new THREE.Group(), pose = new THREE.Group(); obj.add(fx); fx.add(pose); obj.rotation.order = 'YZX';   // fx: độ lệch khi phản ứng (kp-react)
   const live = !copy && !trait.still && model.animated && meshesOf(model.holder).length <= MAX_PARTS;
   const uni = { uPh: { value: Math.random() * 6.28 }, uAmp: { value: 0 } }, kind = live ? null : trait.mode === 'still' ? null : trait.bend || 'z';
   let mats = [];
@@ -85,16 +85,30 @@ export function makeBody(THREE, model, trait, { copy = false, id = null } = {}) 
   const box = boundsOf(THREE, obj), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
   pose.position.copy(c).negate();
   const orig = mats.map((m) => ({ color: m.color?.clone(), transparent: m.transparent, opacity: m.opacity, depthWrite: m.depthWrite, emis: m.emissiveIntensity }));
-  let fade = -1;
+  let fade = -1, boost = 1, gone = false;
+  // tông màu đang dùng + phần cộng thêm khi phản ứng (đổi màu, loang, nháy sáng)
+  const last = [0, 0, 1], add = { rgb: [1, 1, 1], mottle: 0, glow: 0 }, spot = mats.map((m) => m.userData.ddLook?.fx.y || 0);
+  function paint() {
+    if (gone) return;
+    const [deep, glow, dim] = last, g = glow + add.glow * 0.75, lift = 1 + add.glow * 0.7;
+    mats.forEach((m, i) => {
+      const o = orig[i]; if (o.color) { m.color.copy(o.color).multiplyScalar((1 - 0.35 * deep) * dim * lift); m.color.r *= add.rgb[0]; m.color.g *= add.rgb[1]; m.color.b *= add.rgb[2]; }
+      if (m.emissive) { if (!!m.emissiveMap !== !!m.map) m.needsUpdate = true; m.emissiveMap = m.map || null; m.emissive.setScalar(g > 0 ? 1 : 0); m.emissiveIntensity = g; }
+      if (m.userData.ddLook) m.userData.ddLook.fx.y = spot[i] + add.mottle * 0.55;
+    });
+  }
   const tris = meshesOf(obj).reduce((s, m) => s + (m.geometry.index?.count || m.geometry.attributes.position.count) / 3, 0);
   uni.uAmp.value = trait.amp ?? (kind ? 0.075 : 0);
   return {
-    obj, size, tris, calls: meshesOf(obj).length, live,
+    obj, fx, size, tris, calls: meshesOf(obj).length, live,
+    swim(k) { boost = k; },
+    tint(r, g, b, mottle = 0) { add.rgb = [r, g, b]; add.mottle = mottle; paint(); },
+    glow(k) { if (k !== add.glow) { add.glow = k; paint(); } },
     ref: trait.ref === 'max' ? Math.max(size.x, size.y, size.z) : size.x,
     // rate: nhịp quẫy (con lớn chậm), effort 0..1: lúc lướt gần như không quẫy
     update(dt, t, rate, effort) {
-      uni.uPh.value += dt * rate * 5 * (0.35 + 0.65 * effort);
-      if (live) model.update(dt * rate * (0.3 + 0.9 * effort), t);
+      uni.uPh.value += dt * rate * 5 * (0.35 + 0.65 * effort) * boost;
+      if (live) model.update(dt * rate * (0.3 + 0.9 * effort) * boost, t);
     },
     setFade(k) {
       if (k === fade) return; fade = k;
@@ -106,14 +120,9 @@ export function makeBody(THREE, model, trait, { copy = false, id = null } = {}) 
       });
     },
     // deep 0..1: dịu màu dưới đèn tàu; glow: phát sáng nhẹ theo ảnh mô hình
-    tone(deep, glow, dim = 1) {
-      mats.forEach((m, i) => {
-        const o = orig[i]; if (o.color) m.color.copy(o.color).multiplyScalar((1 - 0.35 * deep) * dim);
-        if (m.emissive) { m.emissiveMap = m.map || null; m.emissive.setScalar(glow > 0 ? 1 : 0); m.emissiveIntensity = glow; }
-      });
-    },
+    tone(deep, glow, dim = 1) { last[0] = deep; last[1] = glow; last[2] = dim; paint(); },
     dispose() {
-      obj.removeFromParent();
+      this.tint(1, 1, 1, 0); gone = true; obj.removeFromParent();
       mats.forEach((m, i) => { const o = orig[i]; if (o.color) m.color.copy(o.color); m.transparent = o.transparent; m.opacity = o.opacity; m.depthWrite = o.depthWrite;
         if (m.emissive) { m.emissive.setScalar(0); m.emissiveIntensity = 0; } m.needsUpdate = true; });
       if (live) pose.remove(model.holder); else mats.forEach((m) => m.dispose());

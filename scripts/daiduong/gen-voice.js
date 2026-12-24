@@ -2,6 +2,7 @@
 // Sinh mp3 tường thuật Đại Dương: đọc data/narration-<lang>.json, gọi tts-server của repo (Kokoro en, VieNeu vi) POST /tts.wav, đổi sang mp3 mono 32 kbps bằng wav2mp3.py.
 //   node scripts/daiduong/gen-voice.js [--lang vi|en] [--force] [--only id1,id2] [--vi "Trúc Ly"] [--en af_sarah]
 // Bỏ qua câu đã có mp3 (trừ --force). Dừng nếu dịch vụ không phản hồi (không tự bật dịch vụ). Khoá: env TTS_KEY nếu server đặt. Ghi landing/dai-duong/audio/<lang>/<id>.mp3.
+const { ttsWav } = require('../shared/tts-wav.js');
 const fs = require('fs'), path = require('path'), { spawnSync } = require('child_process');
 const ROOT = path.join(__dirname, '..', '..'), SITE = path.join(ROOT, 'landing', 'dai-duong'), URL = process.env.TTS_URL || 'http://127.0.0.1:8787';
 const A = process.argv.slice(2), opt = (n, d) => (A.includes('--' + n) ? A[A.indexOf('--' + n) + 1] : d);
@@ -17,9 +18,8 @@ async function alive() { try { const r = await fetch(URL + '/health', { signal: 
       if (ONLY && !ONLY.includes(it.id)) continue; const out = path.join(SITE, it.file);
       if (!FORCE && fs.existsSync(out) && fs.statSync(out).size > 500) { skip++; bytes += fs.statSync(out).size; continue; }
       try {
-        const r = await fetch(URL + '/tts.wav', { method: 'POST', headers: H, body: JSON.stringify({ text: it.text, lang, voice: VOICE[lang] }), signal: AbortSignal.timeout(120000) });
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        const p = spawnSync(PY, [ENC], { input: Buffer.from(await r.arrayBuffer()), maxBuffer: 1 << 26, timeout: 60000 });
+        const wav = await ttsWav(URL, H, it.text, lang, VOICE[lang]);
+        const p = spawnSync(PY, [ENC], { input: wav, maxBuffer: 1 << 26, timeout: 180000 });
         if (p.status !== 0 || p.stdout.length < 500) throw new Error('mã hoá: ' + String(p.stderr).slice(-200));
         fs.writeFileSync(out + '.part', p.stdout); fs.renameSync(out + '.part', out); made++; bytes += p.stdout.length; process.stdout.write('.');
       } catch (e) { fail++; console.error('\nLỖI', lang, it.id, e.message); if (!(await alive())) { console.error('Dịch vụ giọng ngừng phản hồi, dừng.'); process.exit(2); } }

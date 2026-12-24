@@ -97,3 +97,5 @@ exports.KID = [
   ['kid-zone-tang-vuot', 'Trên cao nhất, nắng chiếu thẳng xuống.', 'At the very top, the sun shines straight down.'],
   ['kid-night', 'Đêm xuống, đom đóm bật đèn nhấp nháy.', 'At night, the fireflies blink their lights.'],
 ];
+// Loài bổ sung (lời chốt 24/12, chia sẵn đoạn): narration-loi.json {id: {vi: [đoạn…], en: [đoạn…]}}
+exports.MAIN.push(...Object.entries(require('./narration-loi.json')).map(([id, v]) => [id, v.vi, v.en]));

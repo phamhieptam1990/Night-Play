@@ -116,3 +116,5 @@ exports.KID = [
   ['kid-zone-ky-luc', 'Đây là tầng kỷ lục, cao nhất luôn. Kền kền Rüppell từng bay cao hơn cả đỉnh núi Everest. Oa, cao quá!',
    'This is the record sky, the very highest. A Rüppell\'s vulture once flew even higher than Mount Everest. Wow, so high!'],
 ];
+// Loài bổ sung (lời chốt 24/12, chia sẵn đoạn): narration-loi.json {id: {vi: [đoạn…], en: [đoạn…]}}
+exports.MAIN.push(...Object.entries(require('./narration-loi.json')).map(([id, v]) => [id, v.vi, v.en]));

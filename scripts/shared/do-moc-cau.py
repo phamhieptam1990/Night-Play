@@ -131,6 +131,9 @@ def main():
             if not os.path.exists(path):
                 continue
             entry, why = measure(path, it["text"], lang, (site, lang, it["id"]) in CHECKED)
+            prev = man.get(it["id"])
+            if not entry and prev and prev.get("ref") and abs(sf.info(path).duration - prev["d"]) < 0.02:
+                entry = prev   # mốc đã xác định bằng do-moc-ref.py cho đúng tệp này
             if entry:
                 man[it["id"]] = entry
             else:

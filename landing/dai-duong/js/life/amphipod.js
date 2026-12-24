@@ -37,6 +37,7 @@ export function makeCloseAmphipods(THREE, spots) {
         const j = i * 2.1;
         o.position.set(x + Math.sin(T * 0.23 + j) * size * 0.5, y + Math.sin(T * 0.6 + j) * size * 0.25, z + Math.cos(T * 0.19 + j) * size * 0.3);
         o.rotation.set(Math.sin(T * 0.7 + j) * 0.12, yaw + Math.sin(T * 0.21 + j) * 0.35, Math.sin(T * 1.7 + j) * 0.14);
+        this.warp?.(o, i);
         o.scale.setScalar(size); o.updateMatrix(); mesh.setMatrixAt(i, o.matrix); pos[i].copy(o.position);
       });
       mesh.instanceMatrix.needsUpdate = true;

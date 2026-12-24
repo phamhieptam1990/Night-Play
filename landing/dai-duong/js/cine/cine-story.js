@@ -1,6 +1,6 @@
 // Lời kể của phim: phụ đề bám đồng hồ của chính tệp đang phát (audio.currentTime) và mốc câu đã đo (manifest.json);
 // tắt tiếng / bị chặn phát thì chạy theo đồng hồ thật với cùng mốc. Hết lời thì phụ đề tan.
-// Loài không có lời kể: lần lượt các dữ kiện trong species.json rồi quay vòng. Nhớ bật/tắt tiếng.
+// Loài không có lời kể: các dữ kiện trong species.json chạy một lượt rồi cũng tan. Nhớ bật/tắt tiếng.
 import { S } from '../../../kham-pha/engine/js/kp-state.js';
 import { prefs } from '../../../kham-pha/engine/js/kp-subs.js';
 import { cues, sentences } from './cine-subs.js';
@@ -32,6 +32,7 @@ export function createStory(narr) {
     set(species) { sp = species; run = false; t = 0; build(); },
     rebuild() { if (sp) build(); },
     playing: () => !!sp && narr.playing(id()),
+    running: () => run,   // còn đang kể (kể cả lúc tắt tiếng, chỉ chạy phụ đề)
     // mở khoá tiếng ngay trong cử chỉ bấm, phát sau bằng begin()
     prime() { if (has()) narr.prime(id()); },
     begin(sound) { build(); t = 0; t0 = now(); heard = false; run = !!sp; return sound && has() ? narr.play(id()) : Promise.resolve(false); },
@@ -48,8 +49,7 @@ export function createStory(narr) {
         t = p.t; t0 = now() - t; heard = true;
       } else if (heard) { run = false; return null; }   // lời kể đã xong (hoặc bị tiếng khác ngắt)
       else t = now() - t0;
-      if (has() && t > end + 0.2) { run = false; return null; }
-      if (!has() && end > 0 && t >= end) { t0 += end; t -= end; }
+      if (end > 0 && t > end + 0.2) { run = false; return null; }   // hết một lượt thì tan, để trống cảnh
       if (!prefs.subs) return null;
       let cue = null;
       for (const c of list) if (c.at <= t + LEAD) cue = c; else break;

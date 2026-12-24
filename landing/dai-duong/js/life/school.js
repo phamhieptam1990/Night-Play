@@ -33,6 +33,7 @@ export function makeShoal(THREE, { count, center, radius, size, light, shade = f
         const x = Math.cos(a) * radius * (0.3 + f.r), z = Math.sin(a) * radius * squash * (0.3 + f.r), y = f.y * radius * 0.34 + Math.sin(a * 2 + T * 0.5) * radius * 0.1;
         o.position.set(mid.x + x, mid.y + y, mid.z + z);
         o.rotation.set(0, Math.atan2(-Math.cos(a) * squash, -Math.sin(a)), Math.cos(a * 2 + T * 0.5) * 0.18 + Math.sin(T * 3 + f.j) * 0.03);
+        this.warp?.(o, i);   // đàn né ngón tay (react)
         o.scale.setScalar(size * f.s); o.updateMatrix(); mesh.setMatrixAt(i, o.matrix);
         const flash = Math.pow(Math.max(0, Math.sin(a - T * 1.1 + f.y * 1.5)), 14) * light;
         mesh.setColorAt(i, c.setScalar(0.55 + flash * 2.6));
@@ -59,6 +60,7 @@ export function makeSwarm(THREE, { count, center, radius, size, floorAt }) {
           center.z + b.z * radius * 0.7 + Math.cos(T * 0.23 * b.w + b.j) * radius * 0.15);
         const f = floorAt(o.position.x, o.position.z); if (f != null) o.position.y = Math.max(o.position.y, f + size);
         o.rotation.set(Math.sin(T * b.w + b.j) * 0.6, b.j + T * 0.25 * (b.w - 1), Math.sin(T * 0.7 + b.j) * 0.5 + hop * 0.5);
+        this.warp?.(o, i);
         o.scale.setScalar(size * b.s); o.updateMatrix(); mesh.setMatrixAt(i, o.matrix);
         (pos[i] ||= new THREE.Vector3()).copy(o.position);
       });

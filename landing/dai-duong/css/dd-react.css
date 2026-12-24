@@ -1,0 +1,39 @@
+/* Phản ứng khi chạm con vật: gợn nước, thẻ nhỏ trên thanh đáy, lời nhắc của linh vật, nút chào cho bàn phím. */
+.kp-ui2 .dd-rc { position: absolute; left: 50%; bottom: calc(var(--tab-h) + 74px); transform: translateX(-50%); z-index: 4; box-sizing: border-box;
+  width: max-content; min-width: min(220px, calc(100% - 32px)); max-width: min(360px, calc(100% - 96px)); display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 10px 12px 12px; border-radius: 20px; border: .5px solid var(--separator); background: var(--material); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  box-shadow: var(--shadow); color: var(--label); text-align: center; pointer-events: auto; }
+.kp-ui2 .dd-rc[hidden], .kp-ui2 .dd-rc [hidden] { display: none; }
+.kp-ui2 .dd-rc.dd-top { bottom: auto; top: calc(max(10px, env(safe-area-inset-top)) + 58px); }
+.dd-rc-t small { display: block; margin-top: 4px; font-size: .8rem; line-height: 1.3; color: var(--tint-ink); }
+.dd-rc.dd-in { animation: dd-rc-in .28s cubic-bezier(.2, .8, .2, 1) both; }
+.dd-rc-t b { display: block; font-size: 1rem; line-height: 1.25; }
+.dd-rc-t p { margin: 4px 0 0; font-size: .882rem; line-height: 1.35; color: var(--label-2); text-wrap: balance; }
+.kp-ui2 .dd-rc-go { min-height: 44px; padding: 0 20px; border-radius: 22px; font-size: .94rem; }
+.dd-rc-go svg { width: 16px; height: 16px; }
+@keyframes dd-rc-in { from { opacity: 0; translate: 0 8px; scale: .96; } }
+.dd-rc-note { position: fixed; left: 50%; top: calc(max(10px, env(safe-area-inset-top)) + 58px); transform: translateX(-50%); z-index: 25; box-sizing: border-box;
+  display: flex; align-items: center; gap: 8px; width: max-content; max-width: calc(100% - 32px); padding: 6px 14px 6px 8px; border-radius: 26px; border: .5px solid var(--separator);
+  background: var(--material); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: var(--shadow); color: var(--label);
+  font: 600 .882rem/1.3 var(--font); pointer-events: none; animation: dd-rc-fade .4s ease both; }
+.dd-rc-note[hidden] { display: none; }
+.kp-ui2 .dd-rc-note.dd-in-card { position: static; transform: none; width: auto; max-width: 100%; padding: 6px 2px 0; border: 0; border-top: .5px solid var(--separator); border-radius: 0; background: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; text-align: left; }
+.dd-rc-note img { flex: none; width: 34px; height: 34px; }
+@keyframes dd-rc-fade { from { opacity: 0; } }
+.dd-rc-ripple { position: fixed; z-index: 24; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .85);
+  box-shadow: 0 0 12px rgba(190, 235, 255, .6), inset 0 0 12px rgba(190, 235, 255, .5); pointer-events: none; animation: dd-rc-ripple .65s cubic-bezier(.2, .7, .3, 1) both; }
+@keyframes dd-rc-ripple { from { opacity: 1; transform: scale(.35); } to { opacity: 0; transform: scale(1.35); } }
+/* nút cho bàn phím: trong suốt, không bắt chạm cho tới khi được focus */
+.kp-ui2 .dd-hi { position: absolute; left: 50%; top: 120px; transform: translateX(-50%); z-index: 6; pointer-events: none; }
+.kp-ui2 .dd-hi button { position: absolute; left: 0; top: 0; transform: translateX(-50%); width: max-content; min-height: 44px; opacity: 0; pointer-events: none; }
+.kp-ui2 .dd-cine .dd-cine-hello { position: absolute; left: 50%; top: 120px; transform: translateX(-50%); width: max-content; min-height: 44px; z-index: 3; opacity: 0; pointer-events: none; }
+.kp-ui2 .dd-hi button:focus-visible, .kp-ui2 .dd-cine .dd-cine-hello:focus-visible { opacity: 1; pointer-events: auto; }
+@media (orientation: landscape) and (max-height: 500px) {
+  /* ngang thấp: thẻ đứng góc phải dưới, cạnh thanh đáy, không đè nhãn vùng và con vật ở giữa */
+  .kp-ui2 .dd-rc, .kp-ui2 .dd-rc.dd-top { left: auto; right: max(64px, calc(env(safe-area-inset-right) + 56px)); top: auto; bottom: 10px; transform: none;
+    min-width: 220px; max-width: 300px; max-height: calc(100% - 70px); gap: 6px; }
+  .kp-ui2 .dd-rc.dd-left, .kp-ui2 .dd-rc.dd-top.dd-left { right: auto; left: max(76px, calc(env(safe-area-inset-left) + 64px)); bottom: calc(var(--tab-h) + 8px); }
+  .dd-rc-note { top: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .dd-rc.dd-in { animation: none; } .dd-rc-ripple { animation-name: dd-rc-fade; animation-direction: reverse; } }

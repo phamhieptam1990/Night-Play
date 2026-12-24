@@ -67,6 +67,7 @@ export function createCrowd({ THREE, scene, camera, quality, store, species, glo
       const followers = anemone && !i ? (quality.mobile ? 3 : 4) : it.flock;
       const actor = makeActor(THREE, { sp: it.sp, model: it.model, trait: anemone ? { ...it.trait, flock: 0 } : it.trait, len: it.len, path: anemone && !i ? anemonePath(path) : path,
         floorAt: floor, glowTex: deep > 0.3 ? glowTex : null, followers, delay: (busy ? 1 : 0) + i * 0.35, seen: false });
+      if (anemone && !i) actor.react.hideAt = new THREE.Vector3(layout.hero.x, (floor(layout.hero.x, layout.hero.z) ?? layout.hero.y - 0.2) + 0.17, layout.hero.z);
       actor.addTo(scene); actor.tone(deep, deep * (it.sp.bioluminescent ? 0.14 : it.sp.decor ? 0.25 : 0.025)); actors.push(actor);
     });
     if (anemone && !extras.some((e) => e.kind === 'anemone')) { const a = makeAnemones(THREE, layout.hero, floor); a.kind = 'anemone'; extra(a); }
@@ -149,7 +150,26 @@ export function createCrowd({ THREE, scene, camera, quality, store, species, glo
       for (const e of extras) if (e.sp) for (let i = 0; i < e.pos.length; i += 4) test(e.pos[i], e.sp, 0);
       return best;
     },
-    // số liệu + hộp bao (kiểm bằng máy)
+    // đích phản ứng của loài vừa chạm: diễn viên, hoặc đàn tí hon (né ngón tay)
+    target(sp, cx, cy) {
+      const a = actors.find((x) => x.sp === sp && !x.leaving); if (!a) return null;
+      // cả đàn cùng phản ứng, con gần ngón tay nhất đi đầu (hạt, quầng sáng bám con đó)
+      const v = new THREE.Vector3(), far = a.members.map((m) => { v.copy(m.body.obj.position).project(camera);
+        return Math.hypot((v.x * 0.5 + 0.5) * innerWidth - cx, (-v.y * 0.5 + 0.5) * innerHeight - cy); });
+      a.react.lead = far.indexOf(Math.min(...far));
+      return a.react;
+    },
+    swarm: (sp) => extras.find((e) => e.sp === sp) || null,
+    // đàn cá hậu cảnh (không gắn loài nào): chạm trúng khi có cá cách ngón tay dưới 30 px
+    shoal(cx, cy) {
+      const s = extras.find((e) => e.kind === 'shoal'); if (!s) return null;
+      const v = new THREE.Vector3();
+      for (let i = 0; i < s.mesh.count; i++) {
+        v.fromArray(s.mesh.instanceMatrix.array, i * 16 + 12).project(camera);
+        if (v.z < 1 && Math.hypot((v.x * 0.5 + 0.5) * innerWidth - cx, (-v.y * 0.5 + 0.5) * innerHeight - cy) < 30) return s;
+      }
+      return null;
+    },
     stats() {
       let tris = 0, calls = 0;
       for (const a of actors) { tris += a.tris; calls += a.calls; }

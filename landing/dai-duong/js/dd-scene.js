@@ -41,7 +41,7 @@ export async function createScene(canvas, species) {
   apply(false);
   return {
     R, crowd, whale, light, look, store, get env() { return env; },
-    pick: (cx, cy) => whale.pick(cx, cy) || crowd.pick(cx, cy),
+    pick: (cx, cy) => crowd.pick(cx, cy) || whale.pick(cx, cy),   // con ở gần được ưu tiên hơn cá voi hậu cảnh
     get depth() { return depth; },
     setDepth(m, settle = true) { vel = (m - depth) * 0.5 + vel; depth = m; apply(settle); },
     count: () => crowd.count(),

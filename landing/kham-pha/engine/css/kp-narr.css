@@ -1,0 +1,10 @@
+/* Phụ đề lời kể: z 21 = trên lớp giao diện (.kp-ui2 z 20, để bảng số liệu không che chữ; không nhận chạm), dưới sheet; nền tối chỉ vừa đủ ôm chữ. */
+.kp-narr-sub { position: fixed; z-index: 21; left: 16px; right: 16px; top: calc(env(safe-area-inset-top) + 76px); display: flex; justify-content: center; text-align: center; pointer-events: none; }
+.kp-narr-sub[hidden] { display: none; }
+.kp-narr-sub span { display: block; max-width: 34em; padding: 8px 12px; border-radius: 14px; background: rgba(0, 6, 12, .72); color: #fff;
+  font-family: var(--font); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.kp-narr-sub b { display: block; font-size: .94rem; font-weight: 500; line-height: 1.35; text-wrap: balance; }
+.kp-narr-sub i { display: block; margin-top: 3px; font-size: .8rem; font-style: normal; line-height: 1.35; color: #cfe3ee; text-wrap: balance; }
+@media (orientation: landscape) and (max-height: 500px) { .kp-narr-sub { left: 80px; right: 80px; } .kp-narr-sub b { font-size: .85rem; } .kp-narr-sub i { font-size: .72rem; } }
+.kp-narr-sub i[hidden] { display: none; }
+.kp-narr-sub.kp-narr-tight span { padding: 3px 10px; } .kp-narr-sub.kp-narr-tight b { font-size: .74rem; line-height: 1.25; }

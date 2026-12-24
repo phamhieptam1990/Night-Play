@@ -248,6 +248,24 @@
    "file": "audio/vi/sp-choc-nui-alpine.mp3"
   },
   {
+   "id": "sp-buom-phuong-polytes",
+   "text": "Quanh mấy khóm hoa trong vườn, một chú bướm phượng Mormon đang chao lượn tìm mật. Bướm cái có nhiều bộ cánh khác nhau, trong đó có bộ giả giống loài bướm khó ăn để chim ngán mà bỏ qua. Nếu thấy sâu gặm lá cam, lá chanh, biết đâu đó là một chú bướm tương lai.",
+   "doan": 1,
+   "file": "audio/vi/sp-buom-phuong-polytes.mp3"
+  },
+  {
+   "id": "sp-buom-phuong-agamemnon",
+   "text": "Vụt một cái, đôi cánh đen lấm chấm xanh lục sáng đã bay ngang trước mặt. Bướm phượng đốm xanh bay rất nhanh, nên muốn ngắm kỹ thì hãy chờ lúc nó đậu xuống vũng bùn ẩm để hút nước. Hồi còn là sâu, nó ăn lá các cây họ na, lớn lên mới chuyển sang mật hoa.",
+   "doan": 1,
+   "file": "audio/vi/sp-buom-phuong-agamemnon.mp3"
+  },
+  {
+   "id": "sp-choat-lon-mo-vang",
+   "text": "Mùa đông, khi nước triều rút ở Xuân Thủy, một chú chim lội trên bãi bùn tìm giáp xác và giun. Đó là choắt lớn mỏ vàng, có chiếc mỏ nhạt màu hơi cong lên. Chú sinh sản tận vùng Viễn Đông nước Nga rồi mới bay xuống đây, và loài này còn ít lắm nên bãi triều càng đáng giữ.",
+   "doan": 1,
+   "file": "audio/vi/sp-choat-lon-mo-vang.mp3"
+  },
+  {
    "id": "kid-intro",
    "text": "Chào bạn nhỏ! Hôm nay mình bay lên trời nhé. Càng lên cao, trời càng lạnh. Bạn sẽ gặp bướm, chim và cả dơi nữa. Cùng bay nào!",
    "file": "audio/vi/kid-intro.mp3"

@@ -3,7 +3,7 @@
 module.exports = [
   { id: 'ca-voi-xanh', len: 25, uid: 'd24d19021c724c3a9134eebcb76b0e0f', alt: '1fc22d7e249b41b995dbff1052bb2a1a' },
   { id: 'ca-voi-lung-gu', len: 14, uid: 'bd64878acb0844b2be796ee91855c69e', alt: '219ed629c9394d869bbf19d443188423' },
-  { id: 'ca-heo-mui-chai', len: 3, uid: '4bb04fa58d6846938e07bb38507e3f3a', alt: '7352fe41689540ec8b43773a8d318ac3' },
+  { id: 'ca-heo-mui-chai', len: 3, fwd: '+z', uid: '4bb04fa58d6846938e07bb38507e3f3a', alt: '7352fe41689540ec8b43773a8d318ac3' },
   { id: 'ca-voi-nha-tang', len: 16, fwd: '+z', uid: '3076676b30294c119ec2065c3bf3dc47' },
   { id: 'rua-bien-xanh', len: 1.2, uid: 'ea29d144296245c4bab3484575f2ffca', alt: '23dcb315dea44f5082b020b04710bd31' },
   { id: 'ca-duoi-manta', len: 5, fwd: '+z', uid: 'cee021520e274e2f90f0de23728b698b' },

@@ -229,7 +229,7 @@
    0.664
   ],
   "scale": 0.01113,
-  "forward": "-z",
+  "forward": "+z",
   "scaleMeters": 3,
   "author": "popcornbag",
   "license": "CC BY 4.0",

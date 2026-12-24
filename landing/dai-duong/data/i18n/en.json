@@ -53,6 +53,7 @@
   "ambient": "Coral reef ambience",
   "ambientNote": "Snapping shrimp and reef fish in the sunlit zone.",
   "debug": "Triangles",
+  "react": {"watch": "Watch film", "hello": "Say hello", "helloName": "Say hello to {name}", "note": "In the real sea, we only look, okay?"},
   "cine": {
    "subs": "Narration subtitles",
    "sub2": "Second subtitle line (translation)",

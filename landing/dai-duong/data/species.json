@@ -2,6 +2,25 @@
  "version": 1,
  "updated": "2026-12-23",
  "note": "depth: khoảng độ sâu (m) ghi nhận hoặc thường gặp. size.len_m: dài thân (m), xem size.note. iucn: hạng toàn cầu (GBIF/IUCN). vnRedList null: chưa xác minh.",
+ "shoal": {
+   "name": {
+    "vi": "Đàn cá",
+    "en": "Fish school"
+   },
+   "react": [
+    {
+     "kind": "scatter",
+     "text": {
+      "vi": "Cá lớn lao tới, đàn cá tách đôi rồi nhập lại.",
+      "en": "When a hunter charges, the school splits, then rejoins."
+     },
+     "source": {
+      "title": "IGB Berlin: sardines and striped marlin (fountain effect)",
+      "url": "https://www.igb-berlin.de/en/node/13537"
+     }
+    }
+   ]
+ },
  "species": [
   {
    "id": "ca-he-ocellaris",
@@ -45,6 +64,19 @@
      "They live on coral reefs in Vietnamese waters, for example around Nha Trang."
     ]
    },
+   "react": [
+    {
+     "kind": "hide",
+     "text": {
+      "vi": "Gặp nguy, cá hề chui vào xúc tu hải quỳ.",
+      "en": "In danger, clownfish dive into their anemone’s tentacles."
+     },
+     "source": {
+      "title": "National Wildlife Federation: Friends and Anemones",
+      "url": "https://www.nwf.org/Magazines/National-Wildlife/1997/Friends-and-Anemones"
+     }
+    }
+   ],
    "sources": [
     {
      "title": "GBIF Backbone + hạng IUCN: Amphiprion ocellaris",
@@ -106,6 +138,19 @@
      "In Vietnam, green turtles nest on Con Dao."
     ]
    },
+   "react": [
+    {
+     "kind": "look",
+     "text": {
+      "vi": "Rùa biển thở bằng phổi, phải ngoi lên lấy hơi.",
+      "en": "Sea turtles are reptiles and must surface to breathe."
+     },
+     "source": {
+      "title": "NOAA Fisheries: Green turtle",
+      "url": "https://www.fisheries.noaa.gov/species/green-turtle"
+     }
+    }
+   ],
    "sources": [
     {
      "title": "GBIF Backbone + hạng IUCN: Chelonia mydas",
@@ -334,6 +379,31 @@
      "They breathe air through lungs and must come up to the surface to breathe."
     ]
    },
+   "react": [
+    {
+     "kind": "call",
+     "text": {
+      "vi": "Cá heo huýt sáo để báo mình là ai.",
+      "en": "Dolphins whistle to tell others who they are."
+     },
+     "source": {
+      "title": "DOSITS (University of Rhode Island): Bottlenose dolphin",
+      "url": "https://dosits.org/?p=15905"
+     }
+    },
+    {
+     "kind": "roll",
+     "fx": "ring",
+     "text": {
+      "vi": "Cá heo biết thổi vòng bong bóng để chơi.",
+      "en": "Dolphins can blow bubble rings and play with them."
+     },
+     "source": {
+      "title": "Scientific American: Ring bubbles of dolphins",
+      "url": "https://www.scientificamerican.com/article/ring-bubbles-of-dolphins/"
+     }
+    }
+   ],
    "sources": [
     {
      "title": "GBIF Backbone + hạng IUCN: Tursiops truncatus",
@@ -563,6 +633,30 @@
      "They squeeze through small gaps because their bodies have no hard bones."
     ]
    },
+   "react": [
+    {
+     "kind": "color",
+     "text": {
+      "vi": "Bạch tuộc đổi màu da để hoà vào xung quanh.",
+      "en": "The octopus changes its skin colour to blend in."
+     },
+     "source": {
+      "title": "National Geographic: Common octopus",
+      "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/common-octopus"
+     }
+    },
+    {
+     "kind": "ink",
+     "text": {
+      "vi": "Bị đe doạ, nó phun mực đen rồi chuồn mất.",
+      "en": "When threatened, it squirts black ink and escapes."
+     },
+     "source": {
+      "title": "National Geographic: Common octopus",
+      "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/common-octopus"
+     }
+    }
+   ],
    "sources": [
     {
      "title": "GBIF Backbone + hạng IUCN: Octopus vulgaris",
@@ -944,7 +1038,7 @@
     "vi": "Băng biển Nam Cực",
     "en": "Antarctic sea ice"
    },
-   "iucn": "NT",
+   "iucn": "EN",
    "vnRedList": null,
    "move": "swim",
    "bioluminescent": false,
@@ -965,6 +1059,10 @@
     {
      "title": "GBIF Backbone + hạng IUCN: Aptenodytes forsteri",
      "url": "https://www.gbif.org/species/2481661"
+    },
+    {
+     "title": "IUCN 09/04/2026: chim cánh cụt hoàng đế xếp hạng Nguy cấp (EN)",
+     "url": "https://iucn.org/press-release/202604/emperor-penguin-and-antarctic-fur-seal-now-endangered-due-climate-change-iucn"
     },
     {
      "title": "WoRMS (AphiaID 225773): Aptenodytes forsteri",
@@ -1585,6 +1683,19 @@
      "Its mouth and stomach stretch to swallow big prey."
     ]
    },
+   "react": [
+    {
+     "kind": "glow",
+     "text": {
+      "vi": "Cá cái có cần câu phát sáng nhờ vi khuẩn.",
+      "en": "The female’s glowing lure is lit by bacteria."
+     },
+     "source": {
+      "title": "Cornell Chronicle: anglerfish and glowing bacteria",
+      "url": "https://news.cornell.edu/node/302036"
+     }
+    }
+   ],
    "sources": [
     {
      "title": "GBIF Backbone + hạng IUCN: Melanocetus johnsonii",

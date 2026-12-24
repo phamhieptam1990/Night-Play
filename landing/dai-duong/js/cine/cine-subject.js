@@ -2,6 +2,7 @@
 import { loadGLB, dropGLB, makeModel } from '../../../kham-pha/engine/fauna/kp-gltf.js';
 import { aliasOf, lengthM, DIVER_M } from '../dd-alias.js';
 import { undulate } from './cine-wave.js';
+import { subjectTarget } from '../react/targets.js';
 import { applyLook, LOOKS } from '../life/looks.js';
 import { BufferAttribute } from '../../../kham-pha/engine/lib/three.module.min.js';
 
@@ -33,15 +34,15 @@ function bounds(pts) {
 }
 // dựng một con: nhóm xoay dáng (plan.rot/pitch) → co về đúng chiều dài thật → đưa tâm về gốc
 function fitOne(THREE, model, plan, len) {
-  const body = new THREE.Group(), pose = new THREE.Group();
+  const body = new THREE.Group(), fx = new THREE.Group(), pose = new THREE.Group();   // fx: độ lệch khi phản ứng
   if (plan.pitch) pose.rotation.z = plan.pitch;
   if (plan.rot) pose.rotation.set(...plan.rot);
-  pose.add(model.holder); body.add(pose); model.update(0, 0);
+  pose.add(model.holder); body.add(fx); fx.add(pose); model.update(0, 0);
   let pts = sample(THREE, body), b = bounds(pts);
   const k = len / Math.max(b.max[0] - b.min[0], b.max[1] - b.min[1], b.max[2] - b.min[2], 1e-9);
   pose.scale.setScalar(k); pose.position.set(-(b.min[0] + b.max[0]) / 2 * k, -(b.min[1] + b.max[1]) / 2 * k, -(b.min[2] + b.max[2]) / 2 * k);
   pts = sample(THREE, body);
-  return { body, pts };
+  return { body, fx, pts };
 }
 // pháp tuyến trơn: cộng pháp tuyến các mặt theo vị trí đỉnh (dùng được cả với thuộc tính lượng tử hoá/đan xen)
 function smoothNormals(g) {
@@ -82,7 +83,7 @@ export async function loadSubject(THREE, store, sp, plan, { mobile }) {
     // chất da theo loài như cảnh chung (gắn SAU khi uốn thân vì nhân bản vật liệu làm hỏng thông số)
     if (LOOKS[sp.id]) model.holder.traverse((o) => { if (o.isMesh) for (const m of [].concat(o.material)) applyLook(THREE, m, sp.id); });
     const f = fitOne(THREE, model, plan, len);
-    root.add(f.body); parts.push({ model, body: f.body }); return f;
+    root.add(f.body); parts.push({ model, body: f.body, fx: f.fx }); return f;
   };
   const lead = await add(), points = lead.pts, box = bounds(points);
   const n = Math.min(plan.school || 0, mobile ? 2 : 3), GAP = [[-2.6, 0.9, -3.1], [-1.2, -0.45, -4.2], [-4.3, 0.3, -2.4]], mates = [];
@@ -110,8 +111,9 @@ export async function loadSubject(THREE, store, sp, plan, { mobile }) {
   const withDiver = diverPts ? Float32Array.from([...points, ...diverPts]) : points, dv = { pts: withDiver, center: center(withDiver) };
   const slabs = new Map();
   let side = null, sideKey = '';
+  const react = subjectTarget(THREE, { parts: parts.slice(0, 1 + n), box, len });
   return {
-    root, points, mates, length: L, height: box.max[1] - box.min[1], box, meta, diver,
+    react, root, points, mates, length: L, height: box.max[1] - box.min[1], box, meta, diver,
     // phần thân cần lấy khung; slab trượt theo pan (làm tròn để khỏi tính lại mỗi khung)
     part(name, pan) {
       if (name === 'head') return head;
@@ -132,14 +134,14 @@ export async function loadSubject(THREE, store, sp, plan, { mobile }) {
     },
     toWorld: (p) => p.applyMatrix4(root.matrixWorld),
     update(dt, t, motion) {
-      uni.uT.value += dt * motion * Math.min(7, 2.4 + 2.2 / Math.sqrt(len + 0.2));
-      for (const p of parts) p.model.update(dt * motion, t);
+      uni.uT.value += dt * motion * react.boost * Math.min(7, 2.4 + 2.2 / Math.sqrt(len + 0.2));
+      for (const p of parts) p.model.update(dt * motion * react.boost, t);
       for (let i = 1; i <= n; i++) {
         const b = parts[i].body, h = b.userData.home;
         b.position.y = h.y + Math.sin(t * 0.9 + i * 2) * len * 0.05 * motion; b.position.x = h.x + Math.sin(t * 0.5 + i) * len * 0.08 * motion;
       }
     },
-    glow(v) { for (const p of parts) p.model.setGlow(v); },
+    glow(v) { react.base = v; for (const p of parts) p.model.setGlow(v); },
     dispose() { root.removeFromParent(); for (const p of parts) p.model.dispose(); parts.length = 0; }
   };
 }
