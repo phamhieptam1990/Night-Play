@@ -30,6 +30,7 @@ Cập nhật 2026-12-24. Nhánh `daiduong`. Đã commit mốc trên máy, chưa 
   20:30 S4 Titanic commit (5f5bb19b), còn S5 (nhãn che nút ở rov 568x320, mốc PD). Sổ b05 Opus duyệt ảnh, kiểm đạt, đã commit tinhoc-va. ĐANG CHẠY 4 agent: b03 | R2 Rừng Xanh (RX.md) | sổ b20 rồi b09 (STATE-TINHOC-SOTAY.md) | T2 Bầu Trời (BT.md). KẾ: D2 Lòng Đất, S5, sổ b03, đợt 0.
   21:05 Hết quota lúc ~20:35, đã nối lại cả 4 agent (b03 | R2 | sổ b20→b09 | T2). Sổ b05 commit 7c18cf63. KẾ khi có chỗ: D2, S5, sổ b03, đợt 0.
   21:55 b03 Opus duyệt + chạy lại 2 cỡ, commit tinhoc-va (sổ b03 còn kiểu cũ). ĐANG CHẠY: R2 | sổ b20→b09 | T2 | D2 Lòng Đất (LD.md). KẾ: S5 Titanic, sổ b03 (sau khi sổ b09 xong), đợt 0.
+  22:05 User đã quay lại, việc ưu tiên: sinh lại mp3 bảng chữ cái Tiếng Việt Học Vui (mốc docs/STATE-HOCVUI-GIONG-CHU-CAI.md; user nghe duyệt rồi mới tải R2). D2 Lòng Đất TẠM DỪNG lúc mới bắt đầu (nối lại agent a1296ca1621d96dbb khi có chỗ). Còn chạy: R2 | sổ b20→b09 | T2.
   Máy quá tải thì Chrome không mở nổi (phép kiểm in lỗi launch hoặc in rỗng): KHÔNG coi là đạt, chạy lại riêng. Giữ ≤ 4 agent dùng Chrome.
   THỨ TỰ KẾ (tối đa 3–4 agent dùng Chrome cùng lúc): duyệt mẫu sổ → làm trọn sổ b05 → áp cho b20, b09, b03 → đợt 0 (rút code/py/story/kit vào core) → đợt 1 (b19 b17 b21 | b11 b08 b10 | b04 b06 b01) → đợt 2–4. Song song: Q0 xong → phim từng loài Rừng Xanh, Bầu Trời, Lòng Đất.
 - **ĐỢT KẾ (giao tối đa 3 agent cùng lúc, sau khi máy khởi động lại; bật lại server 8123: `(cd landing && python3 -m http.server 8123 --bind 127.0.0.1)`, 8124 ở game-tinhoc):**
