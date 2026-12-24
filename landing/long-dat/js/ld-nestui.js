@@ -58,7 +58,7 @@ export function createRoomUi(root, scene) {
       depthBar = rect('.ld-depth'),
       right = W < 700 && depthBar ? depthBar.left - 6 : W - 8;
     for (const b of btns) {
-      v.set(b.room.x, b.room.y - 1.3, -5).project(scene.R.camera);
+      v.set(b.room.x, b.room.y - 1.4, -3.2).project(scene.R.camera);
       const on = !hide && v.z < 1 && v.y < 0.9 && v.y > -0.85;
       b.el.hidden = !on;
       if (!on) continue;

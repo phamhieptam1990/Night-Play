@@ -38,7 +38,12 @@ mj.forEach(m => {
   if (m.tris > 30000) bad(w + ': > 30k tam giác');
   if (m.note) bi(m.note, w + ' note');
 });
-fs.readdirSync(path.join(root, 'models')).filter(f => f.endsWith('.glb')).forEach(f => { if (!mj.some(m => m.file === f)) bad('models/' + f + ' không có trong models.json'); });
+const era = rd('data/era-models.json'); // mô hình sống cho cảnh "Dựng lại" + dơi
+era.forEach(m => {
+  if (!LIC.includes(m.license) || !m.attribution || !m.attribution.includes(m.license)) bad('era-models.json ' + m.key + ': giấy phép/attribution');
+  if (!fs.existsSync(path.join(root, 'models', m.file))) bad('era-models.json ' + m.key + ': thiếu tệp');
+});
+fs.readdirSync(path.join(root, 'models')).filter(f => f.endsWith('.glb')).forEach(f => { if (![...mj, ...era].some(m => m.file === f)) bad('models/' + f + ' không có trong models.json'); });
 const ids = new Set(), perZone = {}, SID = new Set(sp.map(s => s.id));
 let nvn = 0, nKL = 0, nNest = 0, nFossil = 0;
 sp.forEach(s => {

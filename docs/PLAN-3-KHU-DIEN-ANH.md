@@ -27,7 +27,9 @@ Cỡ con vật đúng tỉ lệ; loài nhỏ thì đưa máy lại gần. Dữ k
 - [x] T1. Bầu Trời look + env 5 tầng (giữ "Bay như chim", bay trong cảnh mới): bản đầu xong.
 - [ ] T1b (Opus xem ảnh, chưa đạt): mây có viền vảy như hoạt hình, biển mây lặp hoa văn → mây mềm, không viền; vách núi 700 m và núi tuyết 4.500–8.100 m kéo vệt, như tường băng → địa hình + vân đá/tuyết thật (CC0), nhiều lớp núi xa; bướm vua trống trong bảng loài, soi lại (vua hay phó vương); đại bàng gộp lệnh vẽ (45 → ≤15); tầng đêm không có loài: thay dòng báo trống bằng cảnh ngắm sao có lời gợi ý ngắn, không che; fs4 chữ xuống dòng; dựng lại trang loai/ (build-seo).
 - [ ] T2. phim 39 loài. [ ] T3. như R3.
-- [ ] D1. Lòng Đất look + env 4 tầng. [ ] D2. phim 40 loài, cảnh sống dậy. [ ] D3. như R3.
+- [x] D1. Lòng Đất look + env 4 tầng + 3 thời đại sống dậy: hang đất, hang đá, đèn ĐẠT; bản đầu.
+- [ ] D1b (Opus xem ảnh, chưa đạt): lửng dính bệ thạch cao tiêu bản → cắt bệ, đặt lên đất, hoặc bỏ; cá hang mù như cục trắng phẳng nằm đáy → bơi, có khối, trong mờ hồng; 3 cảnh thời đại phẳng như tranh ghép → chất đất, sương, ánh sáng, cây có khối như Rừng Xanh, kỷ Phấn Trắng không trải thảm cỏ; hang sâu/nước ngầm chỉ có một loài → tìm thêm mô hình đúng; nhãn "Dựng lại" đè chân con vật; HUD che chủ thể (fs4); đỉnh 150–200k tam giác khi nhảy hoá thạch ↔ tổ; trình xem 3D trong thẻ còn mô hình cũ.
+- [ ] D2. phim 40 loài, cảnh sống dậy. [ ] D3. như R3.
 - Mỗi pha: mốc docs/state-3-khu/<RX|BT|LD>.md, Opus xem ảnh mọi tầng × điện thoại/máy tính + bảng loài, rồi commit trên máy. Cổng MOBILE-AGENT-GATE mục D.
 - Luật con vật mọi khu: đúng loài (hoặc họ hàng rất gần, ghi rõ), đúng tư thế, đúng màu, đúng tỉ lệ; sai thì bỏ khỏi cảnh, không dùng tạm.
 - Khu nào chỉ đụng thư mục khu đó; sửa engine chung thì báo Opus. Tối đa 3 agent cùng lúc.

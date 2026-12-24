@@ -90,7 +90,6 @@ export function initUI(species, scene, zones, { extras, narr }) {
     const e = encounters().find((x) => x.id === regionId);
     scene.setAllow(allowFor(regionId));
     scene.setNest(nestOf(regionId) || (regionId === 'all' ? soloNest : null));
-    scene.setCave(regionId);
     window.setTimeout(rooms.rebuild, 0);
     return e;
   };
@@ -188,6 +187,7 @@ export function initUI(species, scene, zones, { extras, narr }) {
       soloNest = sp;
       applyRegion();
     }
+    scene.focus(sp.id);
     bar.set(posOfSp(sp));
     show(sp, false);
   };
