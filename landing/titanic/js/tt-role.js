@@ -29,7 +29,7 @@ const arrive = (p) => {
 // tải trước khu + lời kể của điểm kế tiếp trên lộ trình vai (khi đang đứng ở điểm hiện tại)
 const prefetchNext = async (p) => {
   try { const d = await loadRoles(), r = roleById(d, p.id), s = r?.stops[p.i + 1]; if (!s) return; import('./tt-int-' + s.zone + '.js').catch(() => {});
-    const lang = S.lang === 'en' ? 'en' : 'vi'; audioFetch('audio/' + lang + '/' + s.voice + '.mp3', { priority: 'low' }).catch(() => {}); } catch { /* bỏ qua */ }
+    const lang = S.lang === 'en' ? 'en' : 'vi'; audioFetch('audio/' + lang + '/' + s.voice + '.mp3', { init: { priority: 'low' } }).catch(() => {}); } catch { /* bỏ qua */ }
 };
 export async function visit() {   // bay tới điểm kế tiếp của vai; lời kể phát khi tt:zone tới (đang đứng sẵn trong khu đó thì phát luôn)
   const d = await loadRoles(), r = S.role && roleById(d, S.role.id), s = r?.stops[S.role.i], z = s && zoneOf(d, s.zone); if (!z) return false;
