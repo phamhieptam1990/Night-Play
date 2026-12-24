@@ -1,0 +1,60 @@
+/* /moi/ dòng thời gian: tháng dính bên trái, hàng gọn; bộ lọc chỉ có khi có JS. Điện thoại: danh sách nhóm kiểu iOS. */
+.mt { padding: 64px 0 72px; }
+.mt-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.mt-filter { display: none; flex-wrap: wrap; gap: 8px; }
+html.mo-js .mt-filter { display: flex; }
+.mt-filter button {
+  min-height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid var(--h-line); background: var(--h-card); color: var(--h-ink); font: 700 .9375rem/1.2 var(--font); cursor: pointer;
+}
+.mt-filter button[aria-pressed="true"] { background: var(--h-acc); border-color: var(--h-acc); color: var(--h-on); }
+.mt-note { display: none; margin-top: 8px; font-size: .9375rem; color: var(--h-mut); }
+.mt[data-f="all"] .mt-note { display: block; }
+.mt-month { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 30px; }
+.mt-month h3 { font-size: 1.0625rem; color: var(--h-mut); }
+.mt-month ul { border: .5px solid var(--h-line); border-radius: 20px; background: var(--h-card); overflow: hidden; }
+.mt-row + .mt-row { border-top: .5px solid var(--h-line); }
+/* mục đã có ở hero/lưới phía trên chỉ hiện lại khi lọc theo loại */
+.mt[data-f="all"] :is(.mt-row.up, .mt-month.up) { display: none; }
+.mt[data-f="explore"] .mt-row:not([data-cat="explore"]), .mt[data-f="learn"] .mt-row:not([data-cat="learn"]), .mt[data-f="game"] .mt-row:not([data-cat="game"]),
+  .mt[data-f="skin"] .mt-row:not([data-cat="skin"]), .mt-month.none {
+  display: none;
+}
+.mt[data-f="explore"] [data-cat="explore"] ~ [data-cat="explore"], .mt[data-f="learn"] [data-cat="learn"] ~ [data-cat="learn"] { border-top: .5px solid var(--h-line); }
+.mt-item { position: relative; display: grid; grid-template-columns: 148px minmax(0, 1fr) auto; align-items: center; gap: 18px; padding: 14px; }
+.mt-pic img { width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; border-radius: 12px; }
+.mt-pic img.old { object-position: 50% 20%; }
+.mt h4 { margin: 0; font-size: 1.0625rem; line-height: 1.25; font-weight: 800; }
+.mt-tg { margin-top: 3px; font-size: .9375rem; line-height: 1.4; color: var(--h-mut); }
+.mt-txt .mo-meta { margin-top: 6px; color: var(--h-mut); }
+.mt-go::after { content: ""; position: absolute; inset: 0; }
+.mt-item:focus-within { outline: 3px solid var(--h-cy); outline-offset: -3px; }
+.mt-go:focus-visible { outline: 0; }
+.mt .btn.mt-play { position: relative; z-index: 1; min-height: 44px; padding: 0 18px; font-size: .875rem; border-color: var(--h-line); color: var(--h-acc); }
+@media (hover: hover) { .mt-item:hover { background: color-mix(in srgb, var(--h-acc) 9%, transparent); } }
+@media (min-width: 900px) {
+  .mt-month { grid-template-columns: 190px minmax(0, 1fr); gap: 24px; align-items: start; }
+  .mt-month h3 { position: sticky; top: calc(var(--np-stack, 0px) + 96px); padding-top: 14px; }
+}
+@media (max-width: 599px) {
+  .mt { padding: 18px 0 24px; }
+  .mt .wrap { padding: 0 16px; }
+  .mt h2 { font-size: 1.25rem; }
+  .mt-filter { flex-wrap: nowrap; width: calc(100% + 32px); margin: 0 -16px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+  .mt-filter::-webkit-scrollbar { display: none; }
+  .mt-filter button { flex: none; padding: 0 16px; }
+  .mt-month { margin-top: 18px; gap: 8px; }
+  .mt-month h3 { font-size: .875rem; padding-left: 4px; }
+  .mt-month ul { border-radius: 16px; }
+  .mt-item { grid-template-columns: 92px minmax(0, 1fr); gap: 4px 12px; padding: 12px; }
+  .mt-pic { align-self: start; }
+  .mt-pic img { aspect-ratio: 4 / 3; border-radius: 10px; }
+  .mt h4 { font-size: 1rem; }
+  .mt-tg { font-size: .875rem; }
+  .mt .btn.mt-play { grid-column: 2; justify-self: start; margin-top: 4px; }
+}
+/* điện thoại chữ lớn: bỏ ảnh nhỏ để chữ có đủ bề ngang */
+@media (max-width: 599px) {
+  html[data-ng-fs="3"] .mt-item, html[data-ng-fs="4"] .mt-item { grid-template-columns: minmax(0, 1fr); }
+  html[data-ng-fs="3"] .mt-pic, html[data-ng-fs="4"] .mt-pic { display: none; }
+  html[data-ng-fs="3"] .mt .btn.mt-play, html[data-ng-fs="4"] .mt .btn.mt-play { grid-column: 1; justify-self: start; }
+}

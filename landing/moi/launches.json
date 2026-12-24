@@ -31,6 +31,7 @@
       ]
     },
     "image": "/moi/img/rubik-3d.webp",
+    "wide": "/moi/img/wide/rubik-3d.webp",
     "og": "/moi/img/og-rubik-3d.png",
     "cta": {
       "href": "/rubik/",
@@ -78,6 +79,7 @@
       ]
     },
     "image": "/moi/img/kham-pha-titanic.webp",
+    "wide": "/moi/img/wide/kham-pha-titanic.webp",
     "og": "/moi/img/og-kham-pha-titanic.png",
     "cta": {
       "href": "/titanic/",
@@ -124,6 +126,7 @@
       ]
     },
     "image": "/moi/img/kham-pha-vu-tru.webp",
+    "wide": "/moi/img/wide/kham-pha-vu-tru.webp",
     "og": "/moi/img/og-kham-pha-vu-tru.png",
     "cta": {
       "href": "/vu-tru/",
@@ -140,6 +143,7 @@
   },
   {
     "id": "ngoai-ngu-trung-tam",
+    "cat": "learn",
     "date": "2026-12-09",
     "type": "app",
     "group": "app",
@@ -170,6 +174,7 @@
       ]
     },
     "image": "/moi/img/ngoai-ngu-trung-tam.webp",
+    "wide": "/moi/img/wide/ngoai-ngu-trung-tam.webp",
     "og": "/moi/img/og-ngoai-ngu-trung-tam.png",
     "cta": {
       "href": "/ngoaingu/hoc/",
@@ -186,6 +191,7 @@
   },
   {
     "id": "ngoai-ngu",
+    "cat": "learn",
     "date": "2026-12-08",
     "type": "app",
     "group": "app",
@@ -216,6 +222,7 @@
       ]
     },
     "image": "/moi/img/ngoai-ngu.webp",
+    "wide": "/moi/img/wide/ngoai-ngu.webp",
     "og": "/moi/img/og-ngoai-ngu.png",
     "cta": {
       "href": "/ngoaingu/hoc-cung-ai/",
@@ -258,6 +265,7 @@
       ]
     },
     "image": "/moi/img/dau-toan-danh-quai.webp",
+    "wide": "/moi/img/wide/dau-toan-danh-quai.webp",
     "og": "/moi/img/og-dau-toan-danh-quai.png",
     "cta": {
       "href": "/popplay/#dau-toan-danh-quai",
@@ -303,6 +311,7 @@
       ]
     },
     "image": "/moi/img/dau-tu-danh-quai.webp",
+    "wide": "/moi/img/wide/dau-tu-danh-quai.webp",
     "og": "/moi/img/og-dau-tu-danh-quai.png",
     "cta": {
       "href": "/popplay/#dau-tu-danh-quai",
@@ -346,6 +355,7 @@
       ]
     },
     "image": "/moi/img/ban-bi-khe-hep.webp",
+    "wide": "/moi/img/wide/ban-bi-khe-hep.webp",
     "og": "/moi/img/og-ban-bi-khe-hep.png",
     "cta": {
       "href": "/cozyplay/#ban-bi-khe-hep",
@@ -391,6 +401,7 @@
       ]
     },
     "image": "/moi/img/noi-doi.webp",
+    "wide": "/moi/img/wide/noi-doi.webp",
     "og": "/moi/img/og-noi-doi.png",
     "cta": {
       "href": "/cozyplay/#noi-doi",
@@ -436,6 +447,7 @@
       ]
     },
     "image": "/moi/img/xay-cau-tre.webp",
+    "wide": "/moi/img/wide/xay-cau-tre.webp",
     "og": "/moi/img/og-xay-cau-tre.png",
     "cta": {
       "href": "/cozyplay/#xay-cau-tre",
@@ -469,6 +481,7 @@
       "en": "All 16 Night Pass looks of Letter Monsters got new layouts: the title bar, drawing tray, button bar, progress bar and effects change with each theme. They are candy, pixel, wizard, ship, neon, space, gears, toy, cloud, ghost, jelly, moon, lava, ice, forest and gold. The basic look stays free."
     },
     "image": "/moi/img/ve-chu-quai-vat-giao-dien.webp",
+    "wide": "/moi/img/wide/ve-chu-quai-vat-giao-dien.webp",
     "og": "/moi/img/og-ve-chu-quai-vat-giao-dien.png",
     "cta": {
       "href": "/popplay/#ve-chu-quai-vat",
@@ -502,6 +515,7 @@
       "en": "Baby's Village has 12 Night Pass looks, four for each area (Letter Post Office, Number Farm, Math Market). The house becomes a castle, a snowman, a cake or a tree; the backdrops of Number Farm and Math Market become wheat fields, a flower garden, a coconut island, moon and stars, a fair, a floating market, a bakery and outer space. The basket and the answer tiles change with the look too."
     },
     "image": "/moi/img/lang-cua-be-giao-dien.webp",
+    "wide": "/moi/img/wide/lang-cua-be-giao-dien.webp",
     "og": "/moi/img/og-lang-cua-be-giao-dien.png",
     "cta": {
       "href": "/popplay/#lang-cua-be",
@@ -535,6 +549,7 @@
       "en": "You get 8 million dong for 30 days; in each situation you pick Yes or No before the countdown ends, by swiping the card or pressing an arrow key. At the end you earn a title based on how you spent, and the share card carries a money chart. Night Pass adds four looks with completely different layouts: a group chat, bank messages, an online market and a monthly calendar."
     },
     "image": "/moi/img/song-sot-cuoi-thang.webp",
+    "wide": "/moi/img/wide/song-sot-cuoi-thang.webp",
     "og": "/moi/img/og-song-sot-cuoi-thang.png",
     "cta": {
       "href": "/cozyplay/#song-sot-cuoi-thang",
@@ -568,6 +583,7 @@
       "en": "You tap the houses to draw a delivery route, with rush orders, hot food and customers who cancel. The game tries every possible order to find the best route, scores you as a percentage and shows the optimal path. Night Pass adds four looks that change the routing rules: a chessboard grid, diagonals, a river with 2 bridges and an apartment block you cross slowly sideways."
     },
     "image": "/moi/img/shipper-sieu-toc.webp",
+    "wide": "/moi/img/wide/shipper-sieu-toc.webp",
     "og": "/moi/img/og-shipper-sieu-toc.png",
     "cta": {
       "href": "/cozyplay/#shipper-sieu-toc",
@@ -601,6 +617,7 @@
       "en": "Tap a column to lift a ring, tap another to put it down, and move the whole tower to the flag column; a big ring can never sit on a small one. There are four modes (3-column, 4-column, scrambled and circular towers), each with three levels. A wrong move only gets a gentle nudge, so the child never loses. Night Pass adds 16 looks."
     },
     "image": "/moi/img/thap-vong-mau.webp",
+    "wide": "/moi/img/wide/thap-vong-mau.webp",
     "og": "/moi/img/og-thap-vong-mau.png",
     "cta": {
       "href": "/popplay/#thap-vong-mau",
@@ -634,6 +651,7 @@
       "en": "The child helps everyone cross the river turn by turn, with no clock and no losing. There are four modes: police and thief, the farmer, the whole family and crossing the bridge at night; each has three levels. There is a daily puzzle, challenges and result sharing. Night Pass adds 16 looks."
     },
     "image": "/moi/img/qua-song.webp",
+    "wide": "/moi/img/wide/qua-song.webp",
     "og": "/moi/img/og-qua-song.png",
     "cta": {
       "href": "/popplay/#qua-song",
@@ -667,6 +685,7 @@
       "en": "The child dodges obstacles for about 10 seconds; when the fuel runs out, answering a question keeps the run going, and there is no losing. There are four modes: rocket, little fish, train and dinosaur. Night Pass adds 16 looks."
     },
     "image": "/moi/img/ten-lua-cua-be.webp",
+    "wide": "/moi/img/wide/ten-lua-cua-be.webp",
     "og": "/moi/img/og-ten-lua-cua-be.png",
     "cta": {
       "href": "/popplay/#ten-lua-cua-be",
