@@ -1,6 +1,6 @@
 # START LẠI (đọc MỖI tệp này, rồi chỉ đọc khối "LÀM TIẾP TỪ ĐÂY" của việc đang dở)
 
-Cập nhật: 24/12 23:25. Opus sửa tệp này mỗi khi một việc đổi trạng thái; giữ dưới 60 dòng, xoá dòng cũ.
+Cập nhật: 24/12 23:38. Opus sửa tệp này mỗi khi một việc đổi trạng thái; giữ dưới 60 dòng, xoá dòng cũ.
 
 ## Luật ngắn
 - User: "làm cho done hết việc tồn đọng, sáng mai thấy kết quả"; tự quyết thiết kế. Trả lời tiếng Việt.
@@ -16,7 +16,6 @@ Cập nhật: 24/12 23:25. Opus sửa tệp này mỗi khi một việc đổi t
 | Việc | Thư mục (dưới /Users/lap60775/a4b) | Mốc | Agent |
 |---|---|---|---|
 | Giọng bảng chữ cái Học Vui: CHỈ chữ cái đọc riêng, KHÔNG sinh lại câu (user nói câu ổn) | game | docs/STATE-HOCVUI-GIONG-CHU-CAI.md | af7accc654c1301b6 |
-| Sổ mới b20 (ảnh đạt), rồi b09 | game-tinhoc | docs/STATE-TINHOC-SOTAY.md | a8c7507c9755863ae |
 | Hệ Mặt Trời điện ảnh | game-hemattroi | docs/STATE-VUTRU-HE-MAT-TROI.md | a05b2f7e245a69fb0 |
 | B1 tìm 3D loài Việt Nam | game | docs/STATE-TIM-3D.md | a20724e0edcfe3964 |
 | T2 phim Bầu Trời + Xem thêm | game | docs/state-3-khu/BT.md | acf85390ea024abca |
@@ -26,7 +25,7 @@ Cập nhật: 24/12 23:25. Opus sửa tệp này mỗi khi một việc đổi t
 
 ## Kế tiếp, theo thứ tự
 1. D2 phim Lòng Đất + Xem thêm: nối a1296ca1621d96dbb, mốc docs/state-3-khu/LD.md (phần dở nằm trong cây game).
-2. Sổ mới b03 (sau khi sổ b09 xong): docs/TINHOC-SO-TAY-MOI.md.
+2. Sổ mới b03 (game-tinhoc): docs/TINHOC-SO-TAY-MOI.md. Kèm sửa nhỏ b20: trang mã ở máy thấp cảnh chỉ 25-40% cao, quả trong bình chồng nhau khó đếm; extra-b09.js, extra-b03.js còn dùng #bkT.
 3. S5 Titanic, nhãn che nút ở rov 568x320: game-titanic/docs/STATE-PHU-DE-TRAN-MAN.md.
 4. A4 Xem thêm Đại Dương; B2, B3 tìm 3D: docs/PLAN-LOAI-CHUA-CO-3D.md.
 5. Tin học đợt 0 (docs/STATE-TINHOC-PY.md), rồi đợt 1: docs/PLAN-TINHOC-V3-34-BAI.md (ở game-tinhoc).
@@ -38,4 +37,4 @@ Cập nhật: 24/12 23:25. Opus sửa tệp này mỗi khi một việc đổi t
 - Duyệt Rubik Học v2. Nghe âm thanh Tin học bằng tai.
 
 ## Xong đêm nay (đã commit trên máy)
-Phim Rừng Xanh + Xem thêm f4ec9fb8 · Tin học b03 7238b87a · sổ b05 7c18cf63 · phụ đề Titanic 5f5bb19b
+Phim Rừng Xanh + Xem thêm f4ec9fb8 · Tin học b03 7238b87a · sổ b05 7c18cf63 · sổ b20 + b09 (tinhoc-va, sau 7238b87a) · phụ đề Titanic 5f5bb19b
