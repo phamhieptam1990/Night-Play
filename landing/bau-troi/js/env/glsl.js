@@ -12,6 +12,16 @@ vec2 btTile(vec2 b, float L, float ahead){ vec2 c = btToWorld(vec2(0., -ahead));
 float btDrop(vec2 l){ return uBend * dot(l, l) + uArcB * uBend * l.x * l.x * 3.; }
 `;
 export const LAND = `
+// địa hình thật (ảnh độ cao 16 bit trong R,G): uHimal 0 = Hoàng Liên Sơn, 1 = vùng Everest; btLod làm mượt ở xa
+uniform sampler2D uDemH, uDemV;
+uniform float uHimal;
+float btLod = 0.;
+float btUnpack(vec4 t){ return dot(t.rg, vec2(65280., 255.) / 65535.); }
+float btDem(vec2 w){
+  float a = uHimal < .999 ? btUnpack(textureLod(uDemV, w / 430. + vec2(.31, .12), btLod)) : 0.;
+  float b = uHimal > .001 ? btUnpack(textureLod(uDemH, w / 540. + vec2(.07, .53), btLod)) : 0.;
+  return mix(a, b, uHimal);
+}
 float btRiverDist(vec2 w){ return abs(w.x - (sin(w.y * .021) * 11. + sin(w.y * .057 + 1.) * 4. + 7.)); }
 float btCoastDist(vec2 w){ return w.x + 24. + sin(w.y * .013) * 15. + sin(w.y * .049) * 5. + (btNoise(w * .08) - .5) * 7.; }
 // 1 = mặt nước
@@ -25,10 +35,9 @@ float btLand(vec2 w){
   float h = btFbm(w * .019) * uAmp * 2. - uAmp * .42;
   h = max(h, 0.) + btNoise(w * .11) * min(uAmp, 3.) * .28;
   if (uPeak > .1) {
-    float a = 1. - abs(btNoise(w * .0105) * 2. - 1.), b = 1. - abs(btNoise(w * .027 + 3.) * 2. - 1.), c = 1. - abs(btNoise(w * .071 + 9.) * 2. - 1.);
-    float m = smoothstep(.12, .75, btNoise(w * .0047 + 11.));
-    h += uPeak * (a * a * (.5 + .46 * b * b) + c * c * a * .16 + (btNoise(w * .17) - .5) * .07) * m;
-    h = min(h, uAlt - 7. - btNoise(w * .03) * 6.);
+    h += uPeak * btDem(w);
+    float lim = uAlt - 8., k = lim * .7;            // nén mềm để đỉnh không chạm máy (không cắt phẳng)
+    if (h > k) h = k + (lim - k) * (1. - exp(-(h - k) / (lim - k)));
   }
   float wide = 2. + uAlt * .05;
   h *= mix(1., smoothstep(wide, wide * 7. + 10., btRiverDist(w)), uRiver);

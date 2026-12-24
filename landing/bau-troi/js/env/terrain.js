@@ -1,20 +1,14 @@
-// Mặt đất có địa hình thật (lưới hình quạt, dày ở gần): đồng cỏ, ruộng bậc, rừng, đá và tuyết, sông, bờ biển lấp nắng; và biển mây ở tầng cao.
+// Mặt đất: đồng cỏ, ruộng, rừng, sông, bờ biển; núi dựng từ địa hình thật, phủ vân đá/tuyết ảnh thật (js/env/mount-glsl.js). Biển mây ở env/sea.js.
 import { NOISE, AIR, OUT } from '../look/glsl.js';
 import { WORLD, LAND, LIGHT } from './glsl.js';
+import { MOUNT } from './mount-glsl.js';
+import { fan } from './fan.js';
 
-// lưới quạt: hàng dày gần máy, rộng dần ra xa
-function fan(THREE, cols, rows, far) {
-  const pos = new Float32Array((cols + 1) * (rows + 1) * 3), idx = [];
-  for (let j = 0, k = 0; j <= rows; j++) for (let i = 0; i <= cols; i++, k += 3) {
-    const t = j / rows, z = 18 - Math.pow(t, 1.85) * far, half = 26 + (18 - z) * 1.2, u = (i / cols) * 2 - 1; pos.set([u * half, 0, z], k);
-  }
-  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const a = j * (cols + 1) + i, b = a + 1, c = a + cols + 1, d = c + 1; idx.push(a, b, c, b, d, c); }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(idx); return g;
-}
 const LAND_VS = `varying vec3 vP; varying vec2 vW; varying vec3 vN; varying float vH;
 ${NOISE}${WORLD}${LAND}
 void main(){
   vec2 l = position.xz, w = btToWorld(l);
+  btLod = clamp(log2(length(l) / 150.), 0., 3.);
   float h = btLand(w), e = .45 + length(l) * .008;
   float hx = btLand(btToWorld(l + vec2(e, 0.))), hz = btLand(btToWorld(l + vec2(0., e)));
   vN = normalize(vec3(h - hx, e, h - hz)); vH = h; vW = w;
@@ -23,7 +17,7 @@ void main(){
 }`;
 const LAND_FS = `varying vec3 vP; varying vec2 vW; varying vec3 vN; varying float vH;
 uniform float uFields, uForest, uMeadow, uSnow;
-${NOISE}${AIR}${WORLD}${LAND}${LIGHT}
+${NOISE}${AIR}${WORLD}${LAND}${LIGHT}${MOUNT}
 void main(){
   vec3 ray = vP - cameraPosition; float d = length(ray); vec3 rd = ray / d;
   float near = 1. - smoothstep(20., 90., d);
@@ -56,19 +50,9 @@ void main(){
   alb = mix(alb, btHash(fc + 3.) > .5 ? btC(246., 214., 90.) : btC(236., 232., 224.), fl);
   vec3 n = vN;
   n.xz += (vec2(btNoise(vW * .9), btNoise(vW * .9 + 31.)) - .5) * (.35 * near + clump * 1.2);
-  float rock = smoothstep(.86, .66, vN.y) * step(.5, uPeak) + smoothstep(uSnow * .45, uSnow * .9, vH);
-  if (rock > .001) {
-    float s = btFbm(vec2(vW.x * .35 + vH * .1, vW.y * .35 + vH * .45));
-    alb = mix(alb, mix(btC(66., 64., 68.), btC(138., 124., 112.), s), clamp(rock, 0., 1.));
-    n.xz += (vec2(btNoise(vW * .23), btNoise(vW * .23 + 8.)) - .5) * clamp(rock, 0., 1.) * 1.5;
-  }
-  float snow = smoothstep(uSnow - 4., uSnow + 6., vH + (btFbm(vW * .11) - .5) * 22.);
-  snow *= smoothstep(.5, .74, vN.y + (btFbm(vW * .32 + vec2(0., vH * .2)) - .5) * .75);
-  alb = mix(alb, btC(236., 242., 255.), snow);
   n = normalize(n);
   vec3 col = btLight(alb, n, 1. - clump * .35);
-  // tuyết ửng hồng phía nắng
-  col += snow * pow(max(dot(n, uBtSunDir), 0.), 2.) * uBtSun * .35 * (1. - uBtNight);
+  if (uPeak > .1) col = mix(col, btMount(alb, vW, vH, d), smoothstep(.1, 6., uPeak));
   // nước: phản chiếu trời + đốm nắng lăn tăn
   float wet = btWater(vW);
   if (wet > .001) {
@@ -89,45 +73,16 @@ void main(){
   // sương đọng trong thung lũng
   float low = .3 * exp(-max(vH, 0.) * .35) * smoothstep(40., 160., d) * smoothstep(.35, .7, btNoise(vW * .02 + uBtTime * .02));
   col = mix(col, btAir(vec3(rd.x, .02, rd.z)) * .96, low);
-  gl_FragColor = vec4(btFog(col, rd, d), 1.);
-  ${OUT}
-}`;
-const SEA = `
-uniform float uSea;
-float btBillow(vec2 w){
-  w += vec2(uBtTime * .5, 0.);
-  float a = 1. - abs(btNoise(w * .03) * 2. - 1.), b = 1. - abs(btNoise(w * .074 + 5.) * 2. - 1.), c = btNoise(w * .19 + 2.);
-  return (1. - a) * 7. + (1. - b) * 3.6 + c * 1.4;
-}`;
-const SEA_VS = `varying vec3 vP; varying vec2 vW; varying vec3 vN; varying float vH;
-${NOISE}${WORLD}${SEA}
-void main(){
-  vec2 l = position.xz, w = btToWorld(l);
-  float h = btBillow(w), e = 1.6 + length(l) * .012;
-  float hx = btBillow(btToWorld(l + vec2(e, 0.))), hz = btBillow(btToWorld(l + vec2(0., e)));
-  vN = normalize(vec3(h - hx, e * 1.1, h - hz)); vH = h; vW = w;
-  vP = vec3(l.x, -uSea + h - btDrop(l), l.y);
-  gl_Position = projectionMatrix * viewMatrix * vec4(vP, 1.);
-}`;
-const SEA_FS = `varying vec3 vP; varying vec2 vW; varying vec3 vN; varying float vH;
-${NOISE}${AIR}${LIGHT}
-void main(){
-  vec3 ray = vP - cameraPosition; float d = length(ray); vec3 rd = ray / d;
-  float det = btFbm(vW * .28 + vec2(uBtTime * .08, 0.));
-  vec3 n = normalize(vN + vec3(det - .5, 0., btNoise(vW * .5) - .5) * .55);
-  float sun = max(dot(n, normalize(uBtSunDir + vec3(0., .35, 0.))), 0.);
-  float top = smoothstep(2., 11., vH + det * 3.);
-  vec3 shade = uBtAmb * btC(196., 208., 236.) * .9;
-  vec3 lit = uBtSun * btC(255., 238., 222.) * (uBtNight > .5 ? .42 : 1.);
-  vec3 col = mix(shade * .72, shade * 1.15, top) + lit * pow(sun, 1.6) * (.35 + .75 * top);
-  col += uBtSun * pow(max(dot(rd, uBtSunDir), 0.), 7.) * (1. - top * .4) * (uBtNight > .5 ? .25 : .7);
+  if (uSeaOn > .01) {                  // chân núi chìm mềm vào biển mây, không cắt thành đường
+    float y = vP.y + btDrop(vP.xz) + uSea - 5. - (btNoise(vW * .09) - .5) * 7.;
+    col = mix(col, btCloudTone(), (1. - smoothstep(0., 9., y)) * uSeaOn);
+  }
   gl_FragColor = vec4(btFog(col, rd, d), 1.);
   ${OUT}
 }`;
 export function createTerrain(THREE, scene, U, quality) {
   const mob = quality.mobile;
-  const make = (vs, fs, geo) => { const m = new THREE.Mesh(geo, new THREE.ShaderMaterial({ uniforms: U, vertexShader: vs, fragmentShader: fs })); m.frustumCulled = false; scene.add(m); return m; };
-  const land = make(LAND_VS, LAND_FS, fan(THREE, mob ? 96 : 200, mob ? 150 : 260, 700));
-  const sea = make(SEA_VS, SEA_FS, fan(THREE, mob ? 80 : 160, mob ? 100 : 180, 700));
-  return { land, sea, set(p) { sea.visible = p.seaOn > 0.02; } };
+  const land = new THREE.Mesh(fan(THREE, mob ? 120 : 180, mob ? 170 : 240, 1200), new THREE.ShaderMaterial({ uniforms: U, vertexShader: LAND_VS, fragmentShader: LAND_FS }));
+  land.frustumCulled = false; scene.add(land);
+  return { land };
 }

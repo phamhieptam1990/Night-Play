@@ -17,6 +17,7 @@ Tách từ dai-duong/js/cine: phần riêng của biển (dd-alias, dd-light, dd
 | Tiêu đề | chữ hiện qua bóng lá lay | chữ rộng, mây trôi ngang che rồi mở | chữ như khắc vào đá, sáng khi đèn quét qua |
 | Màu chính | lục ẩm + vàng nắng | xanh trời + cam bình minh | đen nâu + hổ phách; ngọc ở nước ngầm |
 
+Phụ đề KHÔNG có hộp nền, nút tự ẩn khi kể, cảnh tràn màn (user 24/12; làm ở Đại Dương trước, Q0 tách ra dùng chung).
 Cỡ con vật đúng tỉ lệ; loài nhỏ thì đưa máy lại gần. Dữ kiện chỉ lấy từ species.json. Mô hình xấu (gấu ngựa, voọc hiện như đất nặn) thì tìm mô hình thật CC0/CC BY trước, thiếu mới dựng; không có thì phim ảnh thật (cine-photo).
 
 ## Việc
@@ -25,7 +26,7 @@ Cỡ con vật đúng tỉ lệ; loài nhỏ thì đưa máy lại gần. Dữ k
 - [ ] R1b. RÀ CON VẬT Rừng Xanh (BẮT BUỘC trước R2): tinh tinh đang dùng mô hình khỉ đột cơ bắp (SAI LOÀI) → gỡ; voọc, vượn, cu li đứng thẳng như người → tư thế thật hoặc ảnh thật; cầy mực ngả tím; hai con chồng nhau ở 10 m đêm; gợi ý trống ở 47 m đêm. Loài không có mô hình đúng: KHÔNG thả vào cảnh chung, phim dùng ảnh thật.
 - [ ] R2. phim 45 loài. [ ] R3. chạm phản ứng, âm thanh, bé.
 - [x] T1. Bầu Trời look + env 5 tầng (giữ "Bay như chim", bay trong cảnh mới): bản đầu xong.
-- [ ] T1b (Opus xem ảnh, chưa đạt): mây có viền vảy như hoạt hình, biển mây lặp hoa văn → mây mềm, không viền; vách núi 700 m và núi tuyết 4.500–8.100 m kéo vệt, như tường băng → địa hình + vân đá/tuyết thật (CC0), nhiều lớp núi xa; bướm vua trống trong bảng loài, soi lại (vua hay phó vương); đại bàng gộp lệnh vẽ (45 → ≤15); tầng đêm không có loài: thay dòng báo trống bằng cảnh ngắm sao có lời gợi ý ngắn, không che; fs4 chữ xuống dòng; dựng lại trang loai/ (build-seo).
+- [x] T1b XONG, Opus duyệt 24/12. Còn dồn vào T2: ruộng/bờ nước 0–60 m phẳng, ô vuông như đồ chơi, vệt nước loang; mobile đêm bảng Nhiệt độ sát chòm sao; bật theme Kính mờ. Yêu cầu cũ:: mây có viền vảy như hoạt hình, biển mây lặp hoa văn → mây mềm, không viền; vách núi 700 m và núi tuyết 4.500–8.100 m kéo vệt, như tường băng → địa hình + vân đá/tuyết thật (CC0), nhiều lớp núi xa; bướm vua trống trong bảng loài, soi lại (vua hay phó vương); đại bàng gộp lệnh vẽ (45 → ≤15); tầng đêm không có loài: thay dòng báo trống bằng cảnh ngắm sao có lời gợi ý ngắn, không che; fs4 chữ xuống dòng; dựng lại trang loai/ (build-seo).
 - [ ] T2. phim 39 loài. [ ] T3. như R3.
 - [x] D1. Lòng Đất look + env 4 tầng + 3 thời đại sống dậy: hang đất, hang đá, đèn ĐẠT; bản đầu.
 - [ ] D1b (Opus xem ảnh, chưa đạt): lửng dính bệ thạch cao tiêu bản → cắt bệ, đặt lên đất, hoặc bỏ; cá hang mù như cục trắng phẳng nằm đáy → bơi, có khối, trong mờ hồng; 3 cảnh thời đại phẳng như tranh ghép → chất đất, sương, ánh sáng, cây có khối như Rừng Xanh, kỷ Phấn Trắng không trải thảm cỏ; hang sâu/nước ngầm chỉ có một loài → tìm thêm mô hình đúng; nhãn "Dựng lại" đè chân con vật; HUD che chủ thể (fs4); đỉnh 150–200k tam giác khi nhảy hoá thạch ↔ tổ; trình xem 3D trong thẻ còn mô hình cũ.

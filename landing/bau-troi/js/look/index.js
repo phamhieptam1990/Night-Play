@@ -5,7 +5,7 @@ import { makePatcher } from './patch.js';
 import { createSky } from './sky.js';
 import { createPost } from './post.js';
 
-const SUN = [0.34, 0.085, -0.94], MOON = [0.2, 0.17, -0.97];   // hướng trong hệ thế giới khi máy chưa đổi hướng
+const SUN = [0.34, 0.085, -0.94], MOON = [0.29, 0.11, -0.95];   // hướng trong hệ thế giới khi máy chưa đổi hướng
 
 export function createLook({ THREE, R, scene, camera, quality }) {
   const col = () => ({ value: new THREE.Color() }), num = (v = 0) => ({ value: v });

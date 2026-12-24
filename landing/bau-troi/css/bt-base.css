@@ -21,14 +21,20 @@ html[data-kp-card="1"] .kp-mascot { display: none; }
   backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); font: inherit; font-size: .882rem; font-weight: 600; line-height: 1.2; text-align: center; text-wrap: balance; cursor: pointer; }
 .bt-region .kp-ic { display: inline-flex; flex: none; } .bt-region .kp-ic svg { width: 16px; height: 16px; } .bt-region .kp-ic:last-child svg { transform: rotate(90deg); }
 html[data-kp-card="1"] .bt-region { visibility: hidden; }
-.bt-empty { position: fixed; left: 50%; bottom: calc(var(--tab-h) + 82px); transform: translateX(-50%); z-index: 3; max-width: min(80vw, 420px); padding: 8px 14px; border-radius: 16px;
+.bt-empty { position: fixed; left: 50%; bottom: calc(var(--tab-h) + 94px); transform: translateX(-50%); z-index: 3; max-width: min(80vw, 420px); padding: 8px 14px; border-radius: 16px;
   border: .5px solid var(--separator);
   background: var(--material); color: var(--label); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); font-size: .882rem; line-height: 1.35; text-align: center;
     pointer-events: none; }
 .bt-empty[hidden] { display: none; }
+.bt-empty { transition: opacity .8s; width: max-content; box-sizing: border-box; max-width: min(66vw, 460px); text-wrap: balance; }
+.bt-empty.bt-fade { opacity: 0; }
+.bt-star { position: fixed; left: 0; top: 0; z-index: 1; opacity: 0; pointer-events: none; white-space: nowrap; color: #e6efff; font-size: .765rem; font-weight: 600; letter-spacing: .02em;
+  text-shadow: 0 1px 3px #000a, 0 0 8px #000a; transition: opacity .6s; }
 html[data-kp-card="1"] .bt-empty { display: none; }
 @media (orientation: landscape) and (max-height: 500px), (min-width: 900px) and (min-height: 501px) {
   html[data-kp-card="1"] .bt-top { right: calc(min(46vw, 400px) + 78px); }
   html[data-kp-card="1"] .bt-tod { right: calc(min(46vw, 400px) + 24px); }
   html[data-kp-card="1"] .bt-region { visibility: visible; }
 }
+/* điện thoại dọc: lời gợi ý nép trái để không đè số độ cao trên thanh */
+@media (orientation: portrait) and (max-width: 599px) { .bt-empty { left: 10px; right: 124px; transform: none; width: auto; max-width: none; } }

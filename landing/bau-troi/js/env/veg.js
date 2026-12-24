@@ -114,7 +114,7 @@ export function createVeg(THREE, scene, U, quality) {
     const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: U, vertexShader: vs, fragmentShader: fs, side: THREE.DoubleSide }));
     m.frustumCulled = false; m.userData = { full: n, tris: geo.attributes.position.count / 3 }; scene.add(m); return m;
   };
-  const grass = inst(tuft(THREE, r, 9), mob ? 900 : 4200, () => [r(0, 40), r(0, 40), r(0.4, 0.95), r()], GRASS_VS,
+  const grass = inst(tuft(THREE, r, 9), mob ? 900 : 3300, () => [r(0, 40), r(0, 40), r(0.4, 0.95), r()], GRASS_VS,
     FS('col = btLight(vC, BT_UP, .8); col += vC * uBtSun * pow(max(dot(rd, uBtSunDir), 0.), 3.) * vUv.y * 2.2 * (1. - uBtNight * .7);'));
   const flowers = inst(flower(THREE), mob ? 340 : 1100, () => [r(0, 36), r(0, 36), r(0.35, 0.8), r()], FLOWER_VS, FS('col = btLight(vC, BT_UP, .9) + vC * uBtAmb * .2;'));
   const quad = new THREE.PlaneGeometry(1, 1).translate(0, 0.5, 0).toNonIndexed();

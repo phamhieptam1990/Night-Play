@@ -1,5 +1,5 @@
-// Ảnh vẽ sẵn bằng canvas (không tải tệp): tán cây, cụm mây (kênh R,G = pháp tuyến, B = độ dày), cỏ/lá/hoa nhoè tiền cảnh.
-import { rng, noise } from './util.js';
+// Ảnh vẽ sẵn bằng canvas (không tải tệp): tán cây, cỏ/lá/hoa nhoè tiền cảnh.
+import { rng } from './util.js';
 
 const canvas = (w, h = w) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 const tex = (THREE, c, srgb = true) => { const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
@@ -26,29 +26,6 @@ export function treeAtlas(THREE) {
   trunk(S * 2, 6, 110);
   for (const [cx, cy, rx, ry] of [[92, 120, 50, 62], [164, 104, 52, 66], [128, 70, 40, 56], [128, 170, 76, 50]]) crown(S * 2, cx, cy, rx, ry, 380, 8);
   return tex(THREE, c);
-}
-// 4 cụm mây: R,G = pháp tuyến suy từ độ dày đã làm mịn, B = độ dày, A = độ đục
-export function puffAtlas(THREE) {
-  const S = 160, c = canvas(S * 2), x = c.getContext('2d'), r = rng(23);
-  for (let q = 0; q < 4; q++) {
-    const D = new Float32Array(S * S), blobs = [];
-    for (let i = 0; i < 22; i++) { const a = r(0, 6.283), k = Math.sqrt(r()) * 0.5; blobs.push([Math.cos(a) * k, Math.sin(a) * k * 0.7 + r(-0.04, 0.12), r(0.14, 0.34)]); }
-    for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) {
-      const u = i / S * 2 - 1, v = j / S * 2 - 1; let s = 0;
-      for (const [bx, by, br] of blobs) { const d = 1 - ((u - bx) ** 2 + (v - by) ** 2) / (br * br); if (d > 0) s += d * d * br; }
-      const n = noise(i * 0.06 + q * 31, j * 0.06) * 0.6 + noise(i * 0.14, j * 0.14 + q * 17) * 0.4;
-      const edge = Math.max(0, 1 - (u * u + v * v) ** 1.5);
-      D[j * S + i] = Math.max(0, s * 2.1 - (1 - n) * 0.85) * edge;
-    }
-    const img = x.createImageData(S, S), at = (i, j) => Math.min(1, D[Math.min(S - 1, Math.max(0, j)) * S + Math.min(S - 1, Math.max(0, i))]);
-    for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) {
-      const o = (j * S + i) * 4, d = at(i, j), nx = (at(i - 5, j) - at(i + 5, j)) * 2 + (i / S - 0.5) * 1.1, ny = (at(i, j + 5) - at(i, j - 5)) * 2 - (j / S - 0.5) * 1.3;
-      const l = Math.hypot(nx, ny, 1);
-      img.data[o] = (nx / l * 0.5 + 0.5) * 255; img.data[o + 1] = (ny / l * 0.5 + 0.5) * 255; img.data[o + 2] = d * 255; const e = Math.min(1, d * 1.25); img.data[o + 3] = e * e * (3 - 2 * e) * 235;
-    }
-    x.putImageData(img, (q % 2) * S, Math.floor(q / 2) * S);
-  }
-  const t = tex(THREE, c, false); t.premultiplyAlpha = false; return t;
 }
 // tiền cảnh ngoài tiêu cự: 0 cỏ, 1 lá, 2 hoa, 3 dải mây; vẽ nét rồi làm nhoè bằng cách thu nhỏ - phóng to
 export function frontAtlas(THREE) {

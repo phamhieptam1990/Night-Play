@@ -25,7 +25,7 @@ vec3 btAir(vec3 rd){
 // màu vật ở khoảng cách d theo tia rd: tan dần vào khí quyển, mép lưới xa tan hẳn
 vec3 btFog(vec3 col, vec3 rd, float d){
   float f = 1. - exp(-max(d - 14., 0.) * uBtDens);
-  f = max(f, smoothstep(430., 640., d));
+  f = max(f, smoothstep(820., 1180., d));
   return mix(col, btAir(rd), clamp(f, 0., 1.));
 }
 `;

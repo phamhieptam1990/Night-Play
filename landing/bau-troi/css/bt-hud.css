@@ -13,3 +13,6 @@ html[data-kp-card="1"] .bt-flybtn { display: none; }
   .bt-hud { top: 140px; } .bt-flybtn { left: 50%; right: auto; width: min(260px, 40vw); transform: translateX(-50%); }
   html[data-kp-card="1"] .bt-hud { visibility: visible; }
 }
+/* iPad dọc và màn rộng: nút giữ cỡ vừa tay, nằm giữa, không kéo dài hết bề ngang */
+@media (min-width: 600px) { .bt-flybtn { left: 50%; right: auto; width: min(20rem, 60vw); transform: translateX(-50%); } }
+@media (min-width: 600px) { .bt-hud { width: max-content; min-width: 128px; } .bt-hud div { flex-wrap: nowrap; gap: 2px 14px; white-space: nowrap; } }

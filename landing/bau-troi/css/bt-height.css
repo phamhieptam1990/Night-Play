@@ -7,7 +7,7 @@
 .bt-dthumb { position: absolute; left: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; background: #fff; border: .5px solid var(--separator);
   box-shadow: 0 2px 8px rgba(0, 0, 0, .35); }
 .bt-depth:focus-visible .bt-dthumb { outline: 2px solid var(--tint-ink); outline-offset: 2px; }
-.bt-dpill { position: absolute; right: 42px; transform: translateY(-50%); padding: 4px 10px; border-radius: 14px; border: .5px solid var(--separator); background: var(--material);
+.bt-dpill { position: absolute; top: var(--y); right: 42px; transform: translateY(-50%); padding: 4px 10px; border-radius: 14px; border: .5px solid var(--separator); background: var(--material);
   backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); color: var(--label); font-size: .882rem; font-weight: 600; line-height: 1.2; white-space: nowrap; pointer-events: none; }
 html[data-kp-card="1"] .bt-depth { visibility: hidden; }
 @media (orientation: landscape) and (max-height: 500px), (min-width: 900px) and (min-height: 501px) {

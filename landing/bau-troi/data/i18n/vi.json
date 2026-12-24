@@ -45,6 +45,8 @@
   "regionVn": "Chim trời Việt Nam",
   "regionHint": "Chọn một khu để chỉ gặp các loài của khu đó.",
   "emptyHere": "Ở độ cao này, lúc này, khu này chưa có loài nào. Kéo thanh hoặc đổi ngày/đêm.",
+  "starHint": "Đêm ở đây vắng loài. Ngắm chòm Lạp Hộ nhé, hay thấy tối mùa đông.",
+  "sky": { "orion": "Lạp Hộ (Orion)", "pleiades": "Tua Rua", "sirius": "Sao Thiên Lang" },
   "compare": "So sánh sải cánh",
   "person": "Người",
   "cmpAlt": "{name} sải cánh khoảng {len}, người cao khoảng 1,7 m",

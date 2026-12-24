@@ -45,6 +45,8 @@
   "regionVn": "Birds of Vietnam",
   "regionHint": "Pick an area to meet only its species.",
   "emptyHere": "Nothing lives at this altitude, time and area. Drag the bar or switch day and night.",
+  "starHint": "Nothing flies here tonight. Look for Orion, easy to spot on winter evenings.",
+  "sky": { "orion": "Orion", "pleiades": "Pleiades", "sirius": "Sirius" },
   "compare": "Wingspan compared",
   "person": "Person",
   "cmpAlt": "{name} has a wingspan of about {len}, a person is about 1.7 m tall",

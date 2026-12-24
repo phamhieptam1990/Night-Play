@@ -137,6 +137,22 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://nightplay.vn/bau-troi/boi-ca-thuong/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/bau-troi/boi-ca-thuong/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/bau-troi/boi-ca-thuong/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/bau-troi/boi-ca-thuong/"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nightplay.vn/bau-troi/ca-chuon/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/bau-troi/ca-chuon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/bau-troi/ca-chuon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/bau-troi/ca-chuon/"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://nightplay.vn/bau-troi/chim-se/</loc>
     <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/bau-troi/chim-se/"/>
@@ -201,27 +217,11 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://nightplay.vn/bau-troi/dai-bang-bien-bung-trang/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/bau-troi/dai-bang-bien-bung-trang/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/bau-troi/dai-bang-bien-bung-trang/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/bau-troi/dai-bang-bien-bung-trang/"/>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://nightplay.vn/bau-troi/cat-lon/</loc>
     <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/bau-troi/cat-lon/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/bau-troi/cat-lon/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/bau-troi/cat-lon/"/>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://nightplay.vn/bau-troi/dieu-hau-den/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/bau-troi/dieu-hau-den/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/bau-troi/dieu-hau-den/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/bau-troi/dieu-hau-den/"/>
     <priority>0.6</priority>
   </url>
   <url>
@@ -425,6 +425,22 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://nightplay.vn/en/bau-troi/boi-ca-thuong/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/bau-troi/boi-ca-thuong/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/bau-troi/boi-ca-thuong/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/bau-troi/boi-ca-thuong/"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nightplay.vn/en/bau-troi/ca-chuon/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/bau-troi/ca-chuon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/bau-troi/ca-chuon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/bau-troi/ca-chuon/"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://nightplay.vn/en/bau-troi/chim-se/</loc>
     <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/bau-troi/chim-se/"/>
@@ -489,27 +505,11 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://nightplay.vn/en/bau-troi/dai-bang-bien-bung-trang/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/bau-troi/dai-bang-bien-bung-trang/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/bau-troi/dai-bang-bien-bung-trang/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/bau-troi/dai-bang-bien-bung-trang/"/>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://nightplay.vn/en/bau-troi/cat-lon/</loc>
     <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/bau-troi/cat-lon/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/bau-troi/cat-lon/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/bau-troi/cat-lon/"/>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://nightplay.vn/en/bau-troi/dieu-hau-den/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/bau-troi/dieu-hau-den/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/bau-troi/dieu-hau-den/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/bau-troi/dieu-hau-den/"/>
     <priority>0.6</priority>
   </url>
   <url>

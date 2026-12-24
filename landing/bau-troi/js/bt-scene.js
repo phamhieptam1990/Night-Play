@@ -9,6 +9,7 @@ import { createEnv } from './env/index.js';
 import { createCrowd } from './bt-crowd.js';
 import { createStore, modelsFor } from './bt-models.js';
 import { setFlapTime } from './bt-bird.js';
+import { createFrame } from './bt-frame.js';
 import { posOf } from './bt-zones.js';
 
 export async function createScene(canvas, species, { night = false } = {}) {
@@ -16,8 +17,8 @@ export async function createScene(canvas, species, { night = false } = {}) {
   const { THREE, scene, camera, quality } = R; camera.far = 1600; camera.near = 0.1; camera.rotation.order = 'YXZ'; camera.position.set(0, 0, 10); camera.updateProjectionMatrix();
   const look = createLook({ THREE, R, scene, camera, quality }), store = await createStore();
   const env = createEnv({ THREE, scene, camera, quality, look }), crowd = createCrowd({ root: scene, camera, quality, store, species });
-  const ease = makeEase(2.0, 0), api = { flight: null };
-  let h = 0, isNight = night, allow = () => true, timer = 0, psi = 0, clock = 0, shownPos = -1, bank = 0;
+  const frame = createFrame(camera), ease = makeEase(2.0, 0), api = { flight: null };
+  let gaze = 0, h = 0, isNight = night, allow = () => true, timer = 0, psi = 0, clock = 0, shownPos = -1, bank = 0;
   const drag = { down: null, yaw: 0, pitch: 0, y: 0, p: 0 };
   canvas.addEventListener('pointerdown', (e) => { drag.down = [e.clientX, e.clientY, drag.yaw, drag.pitch]; });
   addEventListener('pointermove', (e) => { const d = drag.down; if (!d || api.flight?.active) return; drag.yaw = Math.max(-0.45, Math.min(0.45, d[2] + ((e.clientX - d[0]) / innerWidth) * 0.9));
@@ -27,16 +28,21 @@ export async function createScene(canvas, species, { night = false } = {}) {
     const p = posOf(ease.value);
     if (force || Math.abs(p - shownPos) > 2e-4) { shownPos = p; look.setHeight(p); env.setParams(look.params, isNight); }
   }
-  function rebuild(at) { store.want(modelsFor(species, at, isNight, store, allow)); const n = crowd.rebuild(at, isNight, allow, !!api.flight?.active);
+  let ready = false;
+  function rebuild(at) { ready = true; store.want(modelsFor(species, at, isNight, store, allow)); const n = crowd.rebuild(at, isNight, allow, !!api.flight?.active);
     window.dispatchEvent(new CustomEvent('bt:crowd', { detail: { n } })); }
   const apply = (settle) => { clearTimeout(timer); timer = setTimeout(() => rebuild(h), settle ? 260 : 0); };
   R.onTick((dt) => {
     const still = !!S.reduceMotion, step = Math.min(dt, 0.05);
     clock += step * (still ? 0.15 : 1);
     setFlapTime(clock); setMotionTime(clock); look.setStill(still); look.update(dt);
-    ease.update(dt); applyHeight();
+    ease.update(dt); applyHeight(); frame(step, still);
     const fly = api.flight?.active, prm = look.params;
     camera.userData.pitch = prm.pitch;
+    // đêm không có loài nào: ngẩng máy lên ngắm sao
+    const want = isNight && !fly && ready && !crowd.count() ? 1 : 0;
+    gaze = still ? want : gaze + (want - gaze) * (1 - Math.exp(-dt * 1.3));
+    const pitch = prm.pitch + (-0.19 - prm.pitch) * gaze;
     if (fly) {
       const f = api.flight.update(dt, clock);
       psi = f.psi; env.move(step, f.speed * Math.max(0.8, prm.speed / 9), psi);
@@ -49,11 +55,11 @@ export async function createScene(canvas, species, { night = false } = {}) {
       psi += bank * 0.22 * step; env.move(step, prm.speed * (still ? 0.03 : 1), psi);
       drag.y += (drag.yaw - drag.y) * (1 - Math.exp(-dt * 4)); drag.p += (drag.pitch - drag.p) * (1 - Math.exp(-dt * 4));
       const bob = still ? 0 : Math.sin(clock * 1.5) * 0.035 + Math.sin(clock * 0.63) * 0.05;
-      camera.position.set(0, bob, 10); camera.rotation.set(-prm.pitch - drag.p + bob * 0.06, drag.y - bank * 0.16, -bank * 0.6);
+      camera.position.set(0, bob, 10); camera.rotation.set(-pitch - drag.p + bob * 0.06, drag.y - bank * 0.16, -bank * 0.6);
       crowd.update(step, clock, bank, still);
     }
     if (fly) crowd.update(step, clock, 0, still);
-    look.setHeading(psi); env.update(step, clock, still);
+    look.setHeading(psi); env.update(step, clock, still); env.stargaze(gaze);
   });
   quality.listeners.push(() => { env.degrade(quality.degrade); apply(false); }); store.onLoad(() => { clearTimeout(timer); timer = setTimeout(() => rebuild(h), 120); });
   look.setNight(isNight); applyHeight(true); apply(false);

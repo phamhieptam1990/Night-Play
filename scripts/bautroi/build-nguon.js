@@ -29,9 +29,16 @@ zj.encounters.forEach(e => {
   body += '<div class="sp"><h3>' + esc(e.name.vi) + '</h3><div class="mut">' + esc(e.desc.vi) + '</div><ul>' + e.sources.map(x => '<li>' + link(x) + '</li>').join('') + '</ul></div>\n';
 });
 const models = rd('models/models.json');
-body += '<h2>Mô hình 3D</h2>\n<p class="mut">Đã tối ưu (giảm lưới, nén, có con được tô lại màu theo đúng loài). Cảnh nền (trời, đất, mây, cây, làng, nước) do dự án tự dựng bằng mã.</p>\n<ul>';
+body += '<h2>Mô hình 3D</h2>\n<p class="mut">Đã tối ưu (giảm lưới, nén, có con được tô lại màu theo đúng loài). Trời, mây, cây, làng và nước do dự án tự dựng bằng mã.</p>\n<ul>';
 models.forEach(m => { body += '<li>“' + esc(m.title) + '”, ' + esc(m.author) + ', ' + esc(m.license) + '. <a href="' + esc(m.sourceUrl) + '" rel="noopener">Nguồn</a>' + (m.note ? '. ' + esc(m.note) : '') + '</li>\n'; });
 body += '</ul>\n';
+const A = (url, title) => link({ url, title });
+body += '<h2>Cảnh núi và trời sao</h2>\n<ul>'
+  + '<li>Địa hình núi (vùng Everest và dãy Hoàng Liên Sơn): ' + A('https://registry.opendata.aws/terrain-tiles/', 'Terrain Tiles (Mapzen, AWS Open Data)')
+  + ', dữ liệu độ cao SRTM và GMTED2010 của NASA/USGS (phạm vi công cộng). Trong cảnh, tỉ lệ đứng được chỉnh cho dễ nhìn.</li>\n'
+  + '<li>Vân đá, rêu, tuyết (CC0, Poly Haven): ' + [['rock_face_03', 'Rock Face 03'], ['aerial_rocks_02', 'Aerial Rocks 02'], ['snow_field_aerial', 'Snow Field Aerial']]
+    .map(([id, n]) => A('https://polyhaven.com/a/' + id, n)).join(', ') + '.</li>\n'
+  + '<li>Chòm sao: vị trí các sao sáng theo toạ độ J2000 (danh mục sao Hipparcos). Đây là cảnh trang trí, không mô phỏng giờ và ngày bạn đang xem.</li></ul>\n';
 const nvn = sp.filter(s => s.region === 'vn').length;
 const html = `<!DOCTYPE html>
 <html lang="vi">

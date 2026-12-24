@@ -42,7 +42,13 @@ export function initUI(species, scene, zones, { extras, night, narr }) {
   const setNight = async (n, persist = true) => { isNight = n; if (persist) await setSetting({ night: n }); scene.setNight(n); paintTod(); };
   const setRegion = async (id) => { regionId = id; await setSetting({ region: id }); paintRegion(); applyAll(); };
   tod.addEventListener('click', () => setNight(!isNight)); region.addEventListener('click', () => openRegions(region, regionId, setRegion, narr));
-  window.addEventListener('bt:crowd', (e) => { emptyHint.hidden = e.detail.n > 0; emptyHint.textContent = t('bt.emptyHere'); });
+  let ht = 0, hintOn = false;
+  const hintText = () => { emptyHint.textContent = t(isNight ? 'bt.starHint' : 'bt.emptyHere'); };
+  window.addEventListener('bt:crowd', (e) => {
+    const on = e.detail.n === 0; emptyHint.hidden = !on; hintText();
+    if (on && !hintOn) { emptyHint.classList.remove('bt-fade'); clearTimeout(ht); ht = setTimeout(() => emptyHint.classList.add('bt-fade'), 9000); }   // nhường lại bầu trời
+    hintOn = on;
+  });
   const zoneSheet = () => { const z = zones.byId[zoneAt(bar.height).id]; if (!z) return;
     const rowTxt = (k, v) => h('p', { class: 'bt-layer-text' }, `${t(k)}: ${v}`), f = (n) => n.toLocaleString(S.lang === 'vi' ? 'vi-VN' : 'en-US');
     openSheet({ opener: zoneSpan, title: () => tr(z.name), build: () => h('div', { class: 'bt-layer-card' }, narr.has('zone-' + z.id) ? narr.button('zone-' + z.id) : null, h('p', { class: 'bt-layer-text' }, tr(z.desc)),
@@ -83,7 +89,7 @@ export function initUI(species, scene, zones, { extras, night, narr }) {
   root.prepend(back, h('div', { class: 'bt-top' }, navt, region), mascot); root.append(tod, emptyHint, flyBtn); paintTod(); paintRegion(); paintFly(); applyAll(); document.title = t('app.title');
   onLang(() => { zoneSpan.textContent = zname(zoneAt(bar.height).id); bar.refresh(); hud.refresh(); card.rebuild(); paintTod(); paintRegion(); paintFly(); iconFix(); flight?.ui.label();
     back.setAttribute('aria-label', t('nav.home')); back.title = t('nav.home'); back.href = S.lang === 'en' ? '/en/' : '/';
-    document.title = t('app.title'); emptyHint.textContent = t('bt.emptyHere'); });
+    document.title = t('app.title'); hintText(); });
   const cv = document.getElementById('kp-canvas'); let d0 = null;
   cv.addEventListener('pointerdown', (e) => { d0 = [e.clientX, e.clientY, performance.now()]; });
   cv.addEventListener('pointerup', (e) => { if (!d0 || flight?.active) { d0 = null; return; } const moved = Math.hypot(e.clientX - d0[0], e.clientY - d0[1]), dt = performance.now() - d0[2]; d0 = null;

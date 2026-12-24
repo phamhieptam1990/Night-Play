@@ -69,7 +69,7 @@ export function createCrowd({ root, camera, quality, store, species }) {
     update(dt, t, bank = 0, still = false) {
       bankNow += (bank - bankNow) * (1 - Math.exp(-dt * 3));
       lag.copyWithin(1, 0); lag[0] = bankNow;
-      const k = still ? 0.12 : 1, tall = camera.aspect < 1, card = tall && document.documentElement.dataset.kpCard === '1' ? 0.42 : 0;
+      const k = still ? 0.12 : 1, tall = camera.aspect < 1;
       for (const e of list) {
         const sp = e.sp, T = t * k + e.ph;
         let dx = 0, dy = 0, pitch = 0, roll = -bankNow * 1.3, yaw = YAW;
@@ -82,10 +82,10 @@ export function createCrowd({ root, camera, quality, store, species }) {
         else { const u = Math.sin(T * 1.25); dy = Math.abs(u) * 0.9 - 0.35; pitch = Math.cos(T * 1.25) * Math.sign(u) * 0.35 * k; }
         if (e.role === 'hero') {
           const d = distFor(e.L, tall ? (e.flock ? 0.5 : 0.55) : (e.flock ? 0.2 : 0.25));
-          anchor(e.flock && tall ? -0.16 : -0.08, (tall ? -0.1 : -0.08) + card, d, _p);
+          anchor(e.flock && tall ? -0.16 : -0.08, tall ? -0.1 : -0.08, d, _p);
         } else {
           const d = distFor(e.L, tall ? 0.1 : 0.05) * 1.3;
-          anchor((e.i ? -0.5 : 0.36) + Math.sin(T * 0.09) * 0.22, (e.i ? 0.34 : 0.24) + Math.sin(T * 0.13) * 0.06 + card * 0.6, d, _p);
+          anchor((e.i ? -0.5 : 0.36) + Math.sin(T * 0.09) * 0.22, (e.i ? 0.34 : 0.24) + Math.sin(T * 0.13) * 0.06, d, _p);
           yaw += e.i ? 0.25 : -0.15;
         }
         _p.x += dx * e.L * 0.6; _p.y += dy * e.L * 0.6;
