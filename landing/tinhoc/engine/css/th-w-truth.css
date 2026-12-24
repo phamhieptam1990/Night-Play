@@ -261,6 +261,7 @@ html[data-theme="dark"] .th-app .tr-cell.on {
 .tt-br4 { grid-template-columns: 16px repeat(4, minmax(0, 1fr)); }
 .tt-bin { font-variant-numeric: tabular-nums; }
 :root:is([data-ng-fs="3"], [data-ng-fs="4"]) .tt-bar { flex-direction: column; }
+:root:is([data-ng-fs="3"], [data-ng-fs="4"]) .tt-bar > .thw-seg:is(:first-child, :last-child) { flex: none; } /* xếp dọc: basis 0 làm thanh phép toán cao 0, bit đè lên */
 .tt-bit.ro { box-sizing: border-box; border: 2px dashed var(--b-line, var(--line)); border-radius: 8px; color: var(--ink); }
 .tt-bit.ro.on { border-style: solid; border-color: var(--accent); }
 .tt-bit.ro.on { color: var(--on-accent); background: var(--accent); }
@@ -275,6 +276,7 @@ html[data-theme="dark"] .th-app .tr-cell.on {
   .tt-pq.tt-row { flex-direction: column; }
   .tt-sw { flex: 1 1 40%; }
   .tt-bar { flex-direction: column; }
+  .tt-bar > .thw-seg:is(:first-child, :last-child) { flex: none; }
   .thw-seg { flex-wrap: wrap; }
   .thw-seg > .thw-key { flex: 1 0 40%; }
   .tt-guess .th-btn { flex: 1 1 40%; }

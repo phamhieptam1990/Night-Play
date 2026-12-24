@@ -20,12 +20,14 @@
       M = def.missions || [],
       cur = 0,
       stars = 0,
-      hinted = false,
       finished = false,
       shown = {},
       active = 0,
       gone = false,
       ready = false,
+      shownAt = -1,
+      memo = T.memo(match),
+      touched = [],
       cardT = 0,
       hostEls = [],
       live = [];
@@ -100,6 +102,9 @@
     if (T.stage) T.stage.attach(el, say, infos);   /* toàn màn hình trên phone (th-stage.js/css) */
     tabs.forEach(function (t, i) {
       var host = h("div", { class: "th-wbox", hidden: i !== 0 });
+      ["pointerdown", "keydown", "click"].forEach(function (n) {
+        host.addEventListener(n, function () { touched[i] = 1; }, true); /* chỉ nhớ việc do em làm, không nhớ trạng thái lúc dựng */
+      });
       hostEls.push(host);
       sbox.append(host);
       live[i] = T.widgets[t.name]
@@ -198,6 +203,9 @@
           b.classList.toggle("on", k === i);
         });
     }
+    function overlay() {
+      return window.matchMedia("(max-width: 600px)").matches && !/^[34]$/.test(document.documentElement.getAttribute("data-ng-fs") || "");
+    }
     function speak(t) {
       say.textContent = t;
     }
@@ -210,7 +218,7 @@
     function showMission() {
       var m = M[cur];
       if (!m) return;
-      hinted = false;
+      shownAt = cur;
       drawPips();
       card.hidden = true;
       mtext.textContent = "";
@@ -218,56 +226,18 @@
       if (m.tab != null && m.tab !== active) setTab(m.tab);
       ask.hidden = !m.ask;
       ask.textContent = "";
-      if (m.ask) buildAsk(m.ask);
-    }
-    function buildAsk(a) {
-      function res(ok) {
+      if (m.ask) T.ask(ask, m.ask, function (ok) {
         ok ? complete() : (speak("Chưa đúng, thử lại nhé."), T.fx.shake(ask), T.motion.react("bad"));
-      }
-      if (a.type === "num") {
-        var inp = h("input", {
-          class: "th-in",
-          type: "text",
-          inputmode: "text",
-          autocomplete: "off",
-          "aria-label": a.label || "Câu trả lời",
-          placeholder: a.label || "Đáp án",
-        });
-        var go = h(
-          "button",
-          {
-            class: "th-btn pri",
-            type: "button",
-            on: {
-              click: function () {
-                if (inp.value.trim()) res(String(inp.value).replace(/\s+/g, "").replace(",", ".") === String(a.answer).replace(",", "."));
-              },
-            },
-          },
-          "Kiểm tra",
-        );
-        inp.addEventListener("keydown", function (e) {
-          if (e.key === "Enter") go.click();
-        });
-        ask.append(inp, go);
-      } else
-        (a.type === "tf" ? ["Đúng", "Sai"] : a.options).forEach(function (t, k) {
-          ask.append(
-            h(
-              "button",
-              {
-                class: "thw-tab",
-                type: "button",
-                on: {
-                  click: function () {
-                    res(a.type === "tf" ? (k === 0) === a.answer : k === a.answer);
-                  },
-                },
-              },
-              t,
-            ),
-          );
-        });
+      });
+      else if (memo.find(m)) recall(cur);
+    }
+    /* việc em đã làm từ trước: để em đọc nhiệm vụ 1,3 giây rồi mới tính; trạng thái đã đổi trong lúc đó thì thôi */
+    async function recall(n) {
+      await T.fx.sleep(1300);
+      var rec = !gone && !finished && cur === n && memo.find(M[n]);
+      if (!rec) return;
+      rec.used = true;
+      complete();
     }
     function showCard(c) {
       card.textContent = "";
@@ -304,12 +274,16 @@
           showCard(c);
         }
       });
-      if (M[cur] && !M[cur].ask && (M[cur].tab == null || M[cur].tab === e.tab) && match(M[cur].when, e)) complete(); /* sự kiện từ tab khác không hoàn thành nhiệm vụ thuộc tab này */
+      var rec = touched[e.tab] ? memo.note(e) : null,
+        m = M[cur];
+      if (!m || m.ask || shownAt !== cur || (m.tab != null && m.tab !== e.tab) || !match(m.when, e)) return; /* sự kiện từ tab khác không hoàn thành nhiệm vụ thuộc tab này */
+      if (rec) rec.used = true;
+      complete();
     }
     async function complete() {
       var m = M[cur];
       if (!m || finished) return;
-      if (!hinted) stars++;
+      stars++;
       pips.children[cur] && ((pips.children[cur].className = "p-done"), (pips.children[cur].textContent = "★"), T.fx.pop(pips.children[cur]), T.motion.react("ok", pips.children[cur], el));
       speak(m.say || "Giỏi lắm!");
       if (m.card) showCard(m.card);
@@ -320,7 +294,7 @@
       if (gone || my !== cur) return;
       if (cur >= M.length) return win_();
       showMission();
-      speak(M[cur].fox || "Nhiệm vụ mới nè!");
+      speak(M[cur].fox || (overlay() ? "" : "Nhiệm vụ mới nè!")); /* điện thoại: lời linh vật nằm đè chỗ nhiệm vụ nên dọn đi */
     }
     function win_() {
       finished = true;
@@ -382,12 +356,11 @@
     }
     function hint() {
       var m = M[cur];
-      hinted = true;
       speak(finished ? "Em đã hoàn thành rồi, cứ chơi thoải mái!" : (m && m.hint) || "Thử chạm vào widget xem sao nhé!");
       T.fx.pop(hintB);
     }
     infos.show(0);
-    speak(def.fox || "Chào em! Chạm vào đây và làm theo nhiệm vụ nhé.");
+    if (!overlay()) speak(def.fox || "Chào em! Chạm vào đây và làm theo nhiệm vụ nhé.");
     showMission();
     if (lrn) lrn.auto();
     ready = true;
