@@ -1,3 +1,5 @@
+> **PHIÊN MỚI: đọc [START-LAI.md](START-LAI.md), KHÔNG đọc tệp này. Tệp này chỉ còn là nhật ký.**
+
 # STATE: Đại Dương điện ảnh (đọc tệp này ĐẦU TIÊN khi làm tiếp)
 
 Cập nhật 2026-12-24. Nhánh `daiduong`. Đã commit mốc trên máy, chưa push.
