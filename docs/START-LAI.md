@@ -4,7 +4,7 @@ Cập nhật: 24/12 23:45. Opus sửa tệp này mỗi khi một việc đổi t
 
 ## Luật ngắn
 - User: "làm cho done hết việc tồn đọng, sáng mai thấy kết quả"; tự quyết thiết kế. Trả lời tiếng Việt.
-- Opus chỉ điều phối + duyệt ảnh + chạy lại kiểm + commit trên máy. Code giao Sonnet. Tối đa 5 agent, mỗi agent một Chrome.
+- Opus chỉ điều phối + duyệt ảnh + chạy lại kiểm + commit trên máy. Code giao Sonnet. 5 agent hiện có chạy nốt; từ đó tối đa 3 agent (đỡ hết quota giữa chừng), mỗi agent một Chrome. Opus xem ≤ 2 ảnh ghép mỗi việc.
 - KHÔNG push/deploy/tải R2 khi user chưa nói. Không git stash/reset/checkout/restore/clean.
 - Agent dừng vì hết quota: SendMessage đúng id bên dưới "làm tiếp từ mốc". Phiên mới không nối được id: giao agent Sonnet mới,
   brief một câu: "Đọc khối LÀM TIẾP TỪ ĐÂY trong <mốc> ở <thư mục>, làm mục chưa tích, cập nhật mốc sau mỗi bước, không commit/push/deploy".
