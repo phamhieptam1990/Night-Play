@@ -1,13 +1,19 @@
-/* Khối mã trong cảnh: tô dòng đang chạy; số kéo được; dòng bấm được để thụt lề / dời chỗ. */
-import { el, announce } from "../core/ui.js";
-import { sfx } from "../core/sound.js";
+/* Khối mã trong cảnh: tô dòng đang chạy; số kéo được; dòng bấm được để thụt lề / dời chỗ. Kiểu: code.css. */
+import { el, announce } from "./ui.js";
+import { sfx } from "./sound.js";
 
-const color = (s) => s.replace(/(#.*$)|\b(for|in|if)\b|\b(range|toi|tuoi|hat|trong|print)\b(?=\()|\b(\d+)\b/g,
-  (m, cm, kw, fn, nu) => `<span class="${cm ? "cm" : kw ? "kw1" : fn ? "fn" : "nu"}">${m}</span>`);
+/* tô màu: chú thích, xâu, từ khoá, tên hàm (chỉ khi đứng trước dấu ngoặc), số */
+const KEYWORDS = "for|in|if|while|else|elif|def|return|and|or|not|break|True|False";
+export const CODE_FNS = ["range", "print", "input", "int", "float", "str", "len"];
+export function highlighter(fns = []) {
+  const re = new RegExp(`(#.*$)|("[^"]*"|'[^']*')|\\b(${KEYWORDS})\\b|\\b(${[...CODE_FNS, ...fns].join("|")})\\b(?=\\()|\\b(\\d+)\\b`, "g");
+  return (s) => s.replace(re, (m, cm, st, kw, fn) => `<span class="${cm ? "cm" : st ? "st" : kw ? "kw1" : fn ? "fn" : "nu"}">${m}</span>`);
+}
 
-/* cur() trả { lv, p }; change(tên, giá trị) */
-export function createCode({ cur, change }) {
-  const lines = document.getElementById("lines"), vars = document.getElementById("vars");
+/* cur() trả { lv, p }; change(tên, giá trị); fns = tên lệnh riêng của bài (tô màu như hàm).
+   lv: { code(p) -> [dòng, "{tên}" là chip], ctl: { tên: { min, max } | { options } }, indent?: tên, move?: tên } */
+export function createCode({ cur, change, fns = [], lines = document.getElementById("lines"), vars = document.getElementById("vars") }) {
+  const color = highlighter(fns);
   let rows = [], mark = -1;
   function chip(name) {
     const { lv, p } = cur(), c = lv.ctl[name];

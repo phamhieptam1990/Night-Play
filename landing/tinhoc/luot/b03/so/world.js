@@ -1,5 +1,5 @@
 /* Thế giới chung của sổ bài 3: xưởng máy đèn ấm tràn màn, vật bay tới chỗ, và các tiếng của xưởng. */
-import { built } from "../kit.js";
+import { built } from "../../core/kit-nha-may.js";
 import { glow } from "../../core/fx.js";
 
 export function light(ctx) {

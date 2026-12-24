@@ -1,6 +1,6 @@
 /* Trạm 1: cùng hai khối "2", hai máy cho hai đáp án. */
 import * as THREE from "/vu-tru/lib/three.module.min.js";
-import { machine, textCrate, built, panel, fit, round, blob, fly, squash, tween, wait, ease, puffs } from "./kit.js";
+import { machine, textCrate, built, panel, fit, round, blob, fly, squash, tween, wait, ease, puffs } from "../core/kit-nha-may.js";
 
 const BASE = 0.85;
 export function station1(ctx) {

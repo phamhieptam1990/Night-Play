@@ -1,6 +1,6 @@
 /* Gửi tin qua ống với hai bảng mã, cân byte của UTF-8, và đề cân chữ Đ. */
 import * as THREE from "/vu-tru/lib/three.module.min.js";
-import { built, panel, fit, round, textCrate, puffs } from "../kit.js";
+import { built, panel, fit, round, textCrate, puffs } from "../../core/kit-nha-may.js";
 import { toAscii, bytes, code } from "../types.js";
 import { MSG } from "../st7.js";
 import { shop, movers, sfx } from "./world.js";

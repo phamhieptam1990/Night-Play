@@ -5,7 +5,7 @@ import { createPager } from "../core/pager.js";
 import { nightMaterial } from "../core/mat.js";
 import { $, say, hot, announce } from "../core/ui.js";
 import { play as snd, hush, audioState } from "./audio.js";
-import { tickTweens, setReduce } from "./kit.js";
+import { tickTweens, setReduce } from "../core/kit-nha-may.js";
 import { bay, STEP } from "./world.js";
 import { station1 } from "./st1.js";
 import { station2 } from "./st2.js";

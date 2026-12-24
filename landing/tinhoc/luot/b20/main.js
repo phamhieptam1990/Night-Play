@@ -5,10 +5,10 @@ import { nightMaterial } from "../core/mat.js";
 import { label } from "../core/fx.js";
 import { $, el, say, hot } from "../core/ui.js";
 import { sfx } from "../core/sound.js";
-import { run, outcome } from "./py.js";
+import { run, outcome } from "../core/py.js";
 import { LEVELS, CELLS, CELL_OK, source } from "./levels.js";
-import { makeGarden, cellAt, sideX, BOX } from "./garden.js";
-import { createCode } from "./code.js";
+import { makeGarden, cellAt, sideX, BOX } from "../core/garden.js";
+import { createCode } from "../core/code.js";
 import { setupShare } from "./share.js";
 import { openText } from "./sotay.js";
 import { lessonBook } from "./so/index.js";
@@ -60,7 +60,7 @@ function start() {
     garden.group.add(tag);
   }
 
-  const code = createCode({ cur: () => ({ lv, p }), change: (name, v) => { p[name] = v; keep(); schedule(); } });
+  const code = createCode({ fns: ["toi", "tuoi", "hat", "trong"], cur: () => ({ lv, p }), change: (name, v) => { p[name] = v; keep(); schedule(); } });
   const keep = () => { save.p[cur] = p; persist(); };
   const kindsOf = (i) => (i === N - 1 && goal ? LEVELS[i].garden().map((k, c) => (goal.cells.includes(c) ? "bud" : k)) : LEVELS[i].garden());
 
@@ -180,7 +180,7 @@ function start() {
         ms = 300;
       } else if (a?.name === "trong") { if (CELL_OK(at)) garden.plant(at); sfx.tick(); ms = 220; }
       else if (a?.name === "hat") { float("♪ la", ...cellAt(CELL_OK(at) ? at : 0), 1.9); sfx.meow(); ms = 450; }
-      else if (a?.name === "print") { out.push(a.args.join(" ") + (a.end === "\n" ? " " : a.end)); ms = 300; }
+      else if (a?.name === "print") { out.push(a.text + (a.end === "\n" ? " " : a.end)); ms = 300; }
       else if (a?.name === "assign" && a.args[0] === "S" && at !== null && s.vars.i === at) { garden.pick(at, at); ms = 320; }
       paint();
       await wait(ms);

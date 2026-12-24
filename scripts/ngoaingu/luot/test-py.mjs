@@ -1,7 +1,7 @@
 // So trình chạy của b20 với Python thật: cùng mã, cùng chuỗi lệnh robot, cùng biến cuối, cùng lỗi.
 import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
-import { run, pyRange, pyMod } from "../../../landing/tinhoc/luot/b20/py.js";
+import { run, pyRange, pyMod } from "../../../landing/tinhoc/luot/core/py.js";
 import { LEVELS, source } from "../../../landing/tinhoc/luot/b20/levels.js";
 
 const PRE = `

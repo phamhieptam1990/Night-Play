@@ -1,3 +1,74 @@
+/* Khung chuyện (core/story.js): cảnh phủ toàn màn (#gl), ô #side đóng khung cảnh, điện thoại là lớp DOM phía dưới.
+   Có chuyện thì máy thu gọn, cảnh chiếm phần lớn màn. */
+#swipe { z-index: 1; }
+/* mờ tối phía trên cho chữ dẫn luôn đọc được trên cảnh */
+body:not(.flat):not(.book) #stage::before { content: ""; position: fixed; z-index: -1; left: 0; right: 0; top: 0; height: 132px;
+  background: linear-gradient(rgba(8,11,38,.82) 40%, transparent); }
+#stage { position: fixed; z-index: 2; left: 0; right: 0; top: calc(env(safe-area-inset-top) + 56px); bottom: calc(env(safe-area-inset-bottom) + 72px);
+  display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; }
+#stage .cap { position: static; margin: 0 14px; min-height: 1.3em; font-size: clamp(1.1rem, 5vw, 1.6rem); flex: none; }
+.big #stage .cap { font-size: 1.7rem; }
+#play { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; }
+/* máy cao đúng bằng nội dung; cảnh nhận hết phần còn lại */
+#side { flex: 1 1 0; width: 100%; position: relative; min-height: 96px; }
+#view { position: absolute; inset: 0 0 2.2rem; }
+#phonewrap { flex: 0 1 auto; min-height: 0; width: min(94vw, 27rem); display: flex; flex-direction: column; max-height: calc(100% - 102px); }
+#phone { pointer-events: auto; touch-action: none; min-height: 0; flex: 0 1 auto; display: flex; flex-direction: column; padding: 6px; border-radius: 30px;
+  background: linear-gradient(135deg, #6a6f9c, #1b1c36 30%, #0e0f22); position: relative;
+  box-shadow: 0 5px 0 #25274a, 0 9px 0 #17182f, 0 24px 40px rgba(0,0,0,.45), 0 0 40px rgba(150,140,255,.3); }
+body:not(.live):not(.final) #phonewrap { min-height: min(52%, 24rem); }
+body:not(.live):not(.final) #phone { flex: 1 1 auto; }
+body.live #phonewrap { max-height: 40%; }
+body.final #phonewrap, body.final.live #phonewrap { max-height: 68%; }
+#phone.hit { animation: hit .5s ease-in-out 3; }
+@keyframes hit { 25% { transform: translateX(-9px) rotate(-2deg); } 75% { transform: translateX(9px) rotate(2deg); } }
+#phone.bad { box-shadow: 0 5px 0 #25274a, 0 9px 0 #17182f, 0 24px 40px rgba(0,0,0,.45), 0 0 60px 6px rgba(160,255,90,.45); }
+#phone.good { box-shadow: 0 5px 0 #25274a, 0 9px 0 #17182f, 0 24px 40px rgba(0,0,0,.45), 0 0 60px 6px rgba(80,240,200,.5); }
+#tag { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); max-width: 96%; width: max-content; text-align: center; font-weight: 900;
+  font-size: 1rem; color: #1d1747; background: #ffdf8c; border-radius: 999px; padding: 4px 14px; box-shadow: 0 4px 14px rgba(0,0,0,.35);
+  animation: tagin .5s cubic-bezier(.3,1.8,.5,1) both; }
+@keyframes tagin { from { opacity: 0; transform: translate(-50%, 14px) scale(.7); } }
+
+@media (orientation: portrait) and (max-height: 699px) {
+  #stage { top: calc(env(safe-area-inset-top) + 6px); bottom: calc(env(safe-area-inset-bottom) + 68px); gap: 4px; }
+  #stage .cap { margin: 0 56px; min-height: 48px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+  #play { gap: 2px; }
+  #tag { font-size: min(1rem, 4.4vw); }
+  #view { bottom: 1.9rem; }
+  body.live #phonewrap { max-height: 42%; }
+  body:not(.live):not(.final) #phonewrap { min-height: 0; }
+}
+body.tight:not(.live):not(.final) #phonewrap { max-height: 100%; }
+body.tight:not(.live):not(.final) #side { min-height: 0; }
+body.tight:not(.live):not(.final) #view { visibility: hidden; }
+/* màn ngang (máy xoay, iPad, máy tính): máy bên trái, cảnh lớn bên phải */
+@media (orientation: landscape) {
+  #play { flex-direction: row; align-items: stretch; gap: 1vw; padding: 0 2vw; }
+  #phonewrap { order: -1; flex: 0 0 min(38vw, 28rem); width: auto; max-height: 100%; align-self: center; }
+  body:not(.live):not(.final) #phonewrap { min-height: 92%; }
+  body.live #phonewrap { flex-basis: min(33vw, 24rem); max-height: 100%; align-self: flex-end; }
+  body.final #phonewrap, body.final.live #phonewrap { max-height: 100%; flex-basis: min(38vw, 28rem); align-self: center; }
+  #side { flex: 1 1 0; width: auto; height: 100%; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  #stage { top: 4px; bottom: 56px; gap: 4px; }
+  #stage .cap { margin: 0 62px; font-size: 1.05rem; }
+  #play { padding: 0 8px 0 58px; }
+  #phonewrap { flex-basis: 44vw; }
+  body.live #phonewrap { flex-basis: 34vw; }
+  #phone { border-radius: 20px; padding: 4px; }
+}
+
+/* không có WebGL: cảnh vẽ phẳng nằm trong #view */
+body:not(.flat) #view { display: none; }
+
+/* sổ tay: chỉ còn cảnh nhỏ, nằm đúng chỗ trống phía trên trang giấy */
+body.book #phonewrap, body.book #stage .cap, body.book #tag { display: none; }
+body.book #side { position: fixed; pointer-events: auto; max-width: none; margin: 0; cursor: pointer; }
+body.book #stage { z-index: 3; }
+
+@media (prefers-reduced-motion: reduce) { #phone.hit, #tag { animation: none; } }
+
 /* Màn hình bên trong điện thoại. */
 .screen { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: 28px; background: #f3f0ff; color: #1d1747; }
 .sbar { display: flex; justify-content: space-between; align-items: center; padding: 6px 18px 0; font-size: .75rem; }
@@ -8,7 +79,8 @@
 .app p { min-width: 0; line-height: 1.15; }
 .app b { display: block; font-size: 1rem; overflow-wrap: anywhere; }
 .app small { font-size: .8rem; color: #5b5299; font-weight: 700; }
-#feed { flex: 1 1 auto; min-height: 0; position: relative; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 8px 12px; display: flex; flex-direction: column; gap: 8px; }
+#feed { flex: 1 1 auto; min-height: 0; position: relative; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 8px 12px;
+  display: flex; flex-direction: column; gap: 8px; }
 #feed::before { content: ""; margin: auto 0 -8px; }
 #feed > * { flex: none; }
 .m { max-width: 86%; padding: 8px 12px; border-radius: 18px; font-size: 1rem; line-height: 1.35; font-weight: 600; animation: msg .35s cubic-bezier(.3,1.6,.5,1) both; }
@@ -61,13 +133,6 @@
   #replies button { flex: 1 1 42%; padding: 2px 8px; font-size: .9rem; }
 }
 @media (prefers-reduced-motion: reduce) { .m, #feed.rewind { animation: none; } }
-/* dòng thời gian trong sổ tay */
-.years { display: flex; flex-direction: row; justify-content: center; gap: 8px; }
-.years button { flex: 1; min-width: 0; min-height: 52px; padding: 6px 4px; border: 0; border-radius: 16px; cursor: pointer; font: inherit; color: #241a47; background: #f0e6d0; }
-.years b { display: block; font-size: 1.15rem; }
-.years span { font-size: .9rem; font-weight: 800; }
-.years button[aria-pressed="true"] { background: #4a2fa0; color: #fff; }
-
 /* đang có chuyện: máy gọn, chỉ còn tên người gửi, tin cuối và nút */
 body.live:not(.final) .sbar { display: none; }
 body.live:not(.final) .app { padding: 4px 12px; }

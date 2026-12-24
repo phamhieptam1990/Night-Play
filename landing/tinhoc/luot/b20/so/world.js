@@ -1,6 +1,6 @@
 /* Thế giới chung của sổ bài 20: vườn ban ngày tràn màn, trình chạy mã (py.js) theo nhịp, và các tiếng riêng. */
-import { run } from "../py.js";
-import { makeRobot } from "../robot.js";
+import { run } from "../../core/py.js";
+import { makeRobot } from "../../core/garden-robot.js";
 
 export const AMB = [0.7, 0.72, 0.76], SUN = [0.45, 0.42, 0.34];
 
@@ -47,7 +47,7 @@ export function player(ctx) {
         if (!s) return null;
         Object.assign(vars, s.vars);
         const a = s.act;
-        if (a?.name === "print") out += a.args.join(" ") + (a.end === "\n" ? " " : a.end);
+        if (a?.name === "print") out += a.text + (a.end === "\n" ? " " : a.end);
         return on(s, vars, out, !!instant) ?? 90;
       };
       const end = () => done?.({ vars, out: out.trim(), error: res.error });

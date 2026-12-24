@@ -3,7 +3,7 @@ import { openShare } from "../core/share.js";
 import { openSheet, closeSheet } from "../core/sheet.js";
 import { $, el, announce } from "../core/ui.js";
 import { sfx } from "../core/sound.js";
-import { FLOWER } from "./garden.js";
+import { FLOWER } from "../core/garden.js";
 import { source, LEVELS } from "./levels.js";
 
 const NAMES = ["hồng", "vàng", "tím", "cam"];

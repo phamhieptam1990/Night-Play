@@ -1,5 +1,5 @@
 /* Dữ liệu 13 trang sổ bài 20 (đúng nội dung SGK trong ../sotay.js) và 13 luống mục lục. */
-import { run, outcome } from "../py.js";
+import { run, outcome } from "../../core/py.js";
 import { SRC } from "./code.js";
 import { forScene, ifScene, quizGarden } from "./scene-garden.js";
 import { rangeScene, ladderScene } from "./scene-range.js";

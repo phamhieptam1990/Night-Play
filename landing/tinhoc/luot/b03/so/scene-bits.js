@@ -1,6 +1,6 @@
 /* Dàn đèn bit trên hai kệ: bảy đèn là 128 mã, gắn đèn thứ tám thì có 256. Và đề bật hết đèn. */
 import * as THREE from "/vu-tru/lib/three.module.min.js";
-import { built, panel, fit, round, puffs } from "../kit.js";
+import { built, panel, fit, round, puffs } from "../../core/kit-nha-may.js";
 import { bitChar } from "../types.js";
 import { glow } from "../../core/fx.js";
 import { shop, movers, sfx } from "./world.js";

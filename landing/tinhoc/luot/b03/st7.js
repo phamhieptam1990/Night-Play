@@ -1,5 +1,5 @@
 /* Trạm 7: gửi tin qua ống. Van ASCII làm mất dấu; van Unicode tới nơi nguyên vẹn. Chạm chữ để đếm byte. */
-import { built, panel, fit, round, icon, squash, tween, wait, textCrate, puffs, ease } from "./kit.js";
+import { built, panel, fit, round, icon, squash, tween, wait, textCrate, puffs, ease } from "../core/kit-nha-may.js";
 import { toAscii, bytes, code } from "./types.js";
 import * as THREE from "/vu-tru/lib/three.module.min.js";
 

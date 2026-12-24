@@ -1,6 +1,6 @@
 /* Sổ tay sống của bài 3 (đối chiếu SGK: docs/STATE-TINHOC-V3.md). */
 import { createBook } from "../core/sotay.js";
-import { wait } from "./kit.js";
+import { wait } from "../core/kit-nha-may.js";
 
 const kw = (text, key, run) => `<button type="button" class="kw" data-hot="${key}"${run ? ` data-run="${run}"` : ""}>${text}</button>`;
 

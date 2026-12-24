@@ -1,5 +1,5 @@
 /* Máy số / máy chữ, bốn máy theo nhóm, và bạn thợ có chiều cao lẻ. */
-import { machine, textCrate, crate, built, panel, fit, round, icon, puffs } from "../kit.js";
+import { machine, textCrate, crate, built, panel, fit, round, icon, puffs } from "../../core/kit-nha-may.js";
 import { worker } from "../st3.js";
 import { shop, movers, sfx } from "./world.js";
 

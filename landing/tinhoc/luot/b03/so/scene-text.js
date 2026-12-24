@@ -1,5 +1,5 @@
 /* Chém câu chữ thành kí tự, máy dập mã ASCII, và đề đếm mã tới G. */
-import { textCrate, built, panel, fit, round, puffs } from "../kit.js";
+import { textCrate, built, panel, fit, round, puffs } from "../../core/kit-nha-may.js";
 import { chars, code } from "../types.js";
 import { TEXT } from "../st4.js";
 import { shop, movers, sfx } from "./world.js";

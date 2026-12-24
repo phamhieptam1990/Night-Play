@@ -1,9 +1,11 @@
-/* Khu vườn nổi 4×3 ô: đất, ao, cây (lưới instanced), quả, nước, robot Bíp. Ô đánh số 0..11 như đọc chữ. */
+/* Khu vườn nổi 4×3 ô: đất, ao, cây (lưới instanced), quả, nước, robot Bíp. Ô đánh số 0..11 như đọc chữ.
+   makeGarden(stage.scene, nightMaterial(), stage.reduce, cột cố định?) -> set(12 loại ô "bud|soil|grass|pond|cactus|tree"), water, plant, pick,
+   color, reset, tick(dt, t), robot.go(...at(i)). Máy quay ôm BOX (đổi theo layout(3|4)). */
 import * as THREE from "/vu-tru/lib/three.module.min.js";
-import { Builder } from "../core/geo.js";
-import { dotTexture } from "../core/fx.js";
-import { makeRobot } from "./robot.js";
-import { CELLS } from "./levels.js";
+import { Builder } from "./geo.js";
+import { dotTexture } from "./fx.js";
+import { makeRobot } from "./garden-robot.js";
+import { CELLS } from "./garden-cells.js";
 
 export const CW = 1.36, CD = 1.3;
 /* 4×3 ô; máy cao dựng lại thành 3×4 để vườn to và lấp đầy trời (số ô vẫn đọc như đọc chữ) */

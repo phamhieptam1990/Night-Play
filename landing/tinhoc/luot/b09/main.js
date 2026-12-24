@@ -1,7 +1,8 @@
 /* Bài 9: truyện trên một chiếc điện thoại. Chọn thì hậu quả xảy ra ngay; tua lại thoải mái; không tính điểm. */
 import { createPager } from "../core/pager.js";
 import { $, el, say, announce } from "../core/ui.js";
-import { sfx, buzz } from "../core/sound.js";
+import { sfx } from "../core/sound.js";
+import { createStory, reduce } from "../core/story.js";
 import { SCENES, RULES } from "./scenes.js";
 import { vignette } from "./art.js";
 import { setupShare } from "./share.js";
@@ -14,10 +15,7 @@ const DARES = [0, 1, 2, 5];
 let save = { i: 0, done: {}, rules: [] };
 try { Object.assign(save, JSON.parse(localStorage.getItem(KEY))); } catch (e) {}
 const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} };
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const wait = (ms) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
-
-const phone = $("#phone"), feed = $("#feed"), replies = $("#replies"), side = $("#side"), view = $("#view"), tag = $("#tag");
+const side = $("#side"), view = $("#view");
 /* cảnh 3D; máy không có WebGL (hoặc ?flat=1) thì dùng cảnh vẽ phẳng cũ */
 let s3 = null;
 try {
@@ -28,34 +26,8 @@ try {
   $("#gl").remove();
 }
 const hash = /#t=(\d)$/.exec(location.hash), dare = hash && DARES.includes(+hash[1]) ? +hash[1] : null;
-let cur = dare ?? Math.min(SCENES.length - 1, save.i | 0), job = 0, pager = null;
+let cur = dare ?? Math.min(SCENES.length - 1, save.i | 0), pager = null;
 
-function bubble(m) {
-  if (m.from === "files") return el("ul", { class: "files m sys" }, m.list.map((f) => el("li", { text: f })));
-  if (["app", "wifi", "profile"].includes(m.from)) {
-    return el("div", { class: `m big-m ${m.from}` }, [el("b", { text: m.name }), el("span", { text: m.text })]);
-  }
-  const d = el("div", { class: "m " + m.from });
-  if (m.name) d.append(el("small", { text: m.name }));
-  if (m.link) d.append(el("span", { class: "lnk", text: m.link }));
-  else if (m.file) d.append(el("span", { class: "att", text: m.file }));
-  else if (m.dots) d.append(el("span", { class: "typed", "aria-label": "Mật khẩu bị che" }), el("span", { text: m.dots }));
-  else d.append(m.text);
-  return d;
-}
-async function push(m, me) {
-  const d = bubble(m);
-  feed.append(d);
-  ping(m.from === "me");
-  feed.scrollTop = feed.scrollHeight;
-  const t = d.querySelector(".typed");
-  /* "gõ" mật khẩu giả: chỉ là chấm tròn, không có ô nhập nào */
-  for (let k = 1; t && k <= 8 && me === job; k++) {
-    t.textContent = "•".repeat(k);
-    sfx.tick();
-    await wait(90);
-  }
-}
 /* tên bản tiếng khớp với cảnh đang diễn */
 const ART = { phish: "look", worm: "call", trojan: "store", virus: "custom", wifi: "4g", stranger: "check", bully: "mom" };
 function sound(kind, state, variant) {
@@ -65,75 +37,10 @@ function sound(kind, state, variant) {
   const v = ["quick", "full", "custom"].includes(state) ? state : variant || ART[kind];
   cue(`${kind}-${v}`, reduce);
 }
-function picture(kind, state, label, variant = "") {
+function draw(kind, state, variant) {
   sound(kind, state, variant);
-  side.classList.toggle("live", state !== "idle");
-  document.body.classList.toggle("live", state !== "idle");
-  tag.hidden = !label;
-  tag.textContent = label || "";
   if (s3) s3.show(kind, state, variant, save.rules.length);
   else { view.textContent = ""; view.append(vignette(kind, state)); }
-}
-/* có chuyện thì máy thu gọn: chỉ giữ những tin còn hiện TRỌN, tin cũ vẫn đọc được bằng trình đọc màn hình */
-function trim() {
-  const kids = [...feed.children];
-  kids.forEach((k) => k.classList.remove("sr"));
-  document.body.classList.remove("tight");
-  const final = document.body.classList.contains("final"), live = document.body.classList.contains("live") && !final;
-  for (let i = 0; live && i < kids.length - 1 && feed.scrollHeight > feed.clientHeight + 1; i++) kids[i].classList.add("sr");
-  /* đang chờ chọn mà không đủ chỗ (chữ to, máy thấp): máy lấn hết chỗ của cảnh, khỏi cắt ngang dòng nào */
-  if (!live && !final && feed.scrollHeight > feed.clientHeight + 2) document.body.classList.add("tight");
-  if (!final) feed.scrollTop = live ? feed.scrollHeight : 0;
-  fade();
-}
-function fade() { feed.classList.toggle("over", feed.scrollHeight - feed.scrollTop - feed.clientHeight > 4); }
-feed.addEventListener("scroll", fade, { passive: true });
-addEventListener("resize", () => requestAnimationFrame(trim));
-function reply(label, fn, cls, key) {
-  return el("button", { type: "button", class: cls || "", "data-k": key, text: label, on: { click: fn } });
-}
-function options(list) {
-  replies.textContent = "";
-  list.forEach((c, n) => replies.append(reply(c.label, () => choose(c, list), "", "c" + n)));
-}
-
-async function choose(c, list) {
-  const me = ++job, sc = SCENES[cur], i = cur, held = replies.contains(document.activeElement);
-  replies.textContent = "";
-  phone.classList.remove("hit", "bad", "good");
-  sfx.clack(1);
-  for (const m of c.add) {
-    await push(m, me);
-    await wait(420);
-    if (me !== job) return;
-  }
-  const state = c.vig || (c.k === "more" ? "idle" : c.k);
-  picture(sc.vig, state, c.tag, c.art);
-  say(c.cap);
-  if (c.k === "bad") {
-    phone.classList.add("hit", "bad");
-    buzz(20);
-  } else if (c.k === "good") {
-    phone.classList.add("good");
-    save.done[i] = 1;
-    persist();
-    pager.call(true);
-  }
-  if (c.next) options(c.next);
-  else if (c.stay) options(list);
-  if (!c.stay) {
-    replies.append(reply("Tua lại, chọn khác", rewind, "back", "back"));
-    if (i === dare) replies.append(reply("Tới lượt tớ", () => { location.hash = ""; }, "back", "own"));
-  }
-  if (held) replies.querySelector("button")?.focus({ preventScroll: true });
-  trim();
-}
-function rewind() {
-  sfx.swoosh();
-  const held = replies.contains(document.activeElement);
-  setScene(cur);
-  feed.classList.add("rewind");
-  if (held) replies.querySelector("button")?.focus({ preventScroll: true });
 }
 
 /* cảnh cuối: chọn 3 miếng giáp rồi khoe */
@@ -165,30 +72,20 @@ function final() {
   requestAnimationFrame(trim);
 }
 
-function setScene(i) {
-  const me = ++job, sc = SCENES[i];
-  phone.classList.remove("hit", "bad", "good");
-  feed.classList.remove("rewind");
-  feed.textContent = "";
-  $("#who").textContent = sc.who;
-  $("#appn").textContent = sc.app;
-  document.body.classList.toggle("final", !!sc.final);
-  if (sc.final) return final();
-  say(i === dare ? "Bạn đố: gặp cái này thì sao?" : sc.intro);
-  picture(sc.vig, "idle", "");
-  sc.msgs.forEach((m) => push(m, me));
-  options(sc.choices);
-  trim();
-}
+const story = createStory({
+  scenes: SCENES, draw, ping, final,
+  intro: (i, sc) => (i === dare ? "Bạn đố: gặp cái này thì sao?" : sc.intro),
+  solved(i) { save.done[i] = 1; persist(); pager.call(true); },
+  extras: (i) => (i === dare ? [{ label: "Tới lượt tớ", key: "own", fn: () => { location.hash = ""; } }] : []),
+});
+const { picture, trim, feed, replies } = story;
 function show(i, quiet) {
   cur = i;
   save.i = i;
   persist();
   pager?.call(false);
-  setScene(i);
-  if (!quiet && !reduce) {
-    phone.animate([{ transform: "translateY(40px) rotateX(14deg)", opacity: 0.2 }, {}], { duration: 420, easing: "cubic-bezier(.2,.9,.3,1)" });
-  }
+  story.set(i);
+  if (!quiet) story.enter();
   document.documentElement.dataset.floor = i + 1;
 }
 
@@ -198,7 +95,7 @@ const share = setupShare({ s3, rules: () => save.rules.map((n) => RULES[n]), say
 let page = null;
 function peek(p, pane) {
   page = p;
-  job++;
+  story.cancel();
   Object.assign(side.style, { left: pane.x + "px", top: pane.y + "px", width: pane.w + "px", height: pane.h + "px" });
   picture(p.vig || SCENES[cur].vig, p.state || "bad", "");
   side.classList.add("live");
@@ -207,7 +104,7 @@ function peek(p, pane) {
 function unpeek() {
   page = null;
   side.removeAttribute("style");
-  setScene(cur);
+  story.set(cur);
 }
 side.addEventListener("click", () => {
   if (!page) return;
@@ -231,19 +128,7 @@ pager = createPager({
   onEnd: () => book.open(0),
   onSide: () => book.open(PAGE_OF[cur]),
 });
-/* vuốt ngay trên máy cũng lật cảnh, trừ khi đang cuộn nội dung. Dùng sự kiện chạm: vùng pan-y vẫn báo đủ (pointer thì bị huỷ) */
-let from = null;
-phone.addEventListener("touchstart", (e) => {
-  const box = e.target.closest("#feed, #replies"), t = e.changedTouches[0];
-  from = box && box.scrollHeight > box.clientHeight + 2 ? null : [t.clientX, t.clientY];
-}, { passive: true });
-phone.addEventListener("touchend", (e) => {
-  if (!from) return;
-  const t = e.changedTouches[0], dx = t.clientX - from[0], dy = t.clientY - from[1];
-  from = null;
-  if (Math.abs(dy) > 60 && Math.abs(dy) > Math.abs(dx) * 1.4) pager.go(cur + (dy < 0 ? 1 : -1));
-  else if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) book.open(PAGE_OF[cur]);
-});
+story.swipe({ up: () => pager.go(cur + 1), down: () => pager.go(cur - 1), sideways: () => book.open(PAGE_OF[cur]) });
 addEventListener("hashchange", () => location.reload());
 initAudio();
 s3?.mount(side);

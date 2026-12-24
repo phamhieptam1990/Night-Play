@@ -1,5 +1,5 @@
 /* Tấm thẻ nhiều kiểu: chạm ô nào, thùng kiểu của ô đó sáng và nảy. */
-import { built, panel, fit, round, icon, puffs } from "../kit.js";
+import { built, panel, fit, round, icon, puffs } from "../../core/kit-nha-may.js";
 import { shop, movers, sfx } from "./world.js";
 
 const W = 3.5, H = 3.7, Y = 3.35;

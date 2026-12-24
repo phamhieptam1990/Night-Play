@@ -13,34 +13,6 @@ body.sky-evening { background: linear-gradient(#d9c9ff 0%, #ffd9d0 45%, #cfe6c4 
 #top .cap { position: static; margin: 0 14px; color: #0f2e2a; font-size: clamp(1.15rem, 5vw, 1.7rem);
   text-shadow: 0 0 12px rgba(255,255,255,.95), 0 0 4px #fff; }
 #home { width: 100%; display: flex; justify-content: center; }
-#code {
-  pointer-events: auto; color: #eafff4; background: #123c34; border-radius: 16px; padding: 6px 10px; max-width: calc(100vw - 20px);
-  position: relative; min-width: 15rem; box-shadow: 0 8px 20px rgba(20,60,45,.28); font: 700 .95rem/1.35 ui-monospace, "SF Mono", Menlo, monospace;
-}
-#lines { overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; touch-action: pan-y; }
-.ln { display: flex; flex-wrap: wrap; align-items: center; min-height: 1.5rem; padding: 0 6px; border-radius: 8px; white-space: pre; border: 0; width: 100%;
-  background: transparent; color: inherit; font: inherit; text-align: left; }
-.ln.on { background: rgba(255,214,90,.3); box-shadow: inset 4px 0 0 #ffd65a; }
-.ln .kw1 { color: #ffb0d0; }
-.ln .fn { color: #9fe8ff; }
-.ln .nu { color: #ffe08a; }
-.ln .cm { color: #a9d3c4; }
-button.ln { min-height: 44px; cursor: pointer; justify-content: space-between; gap: 8px; }
-button.ln .move { font: 800 .8rem/1.2 ui-rounded, system-ui, sans-serif; color: #10332c; background: #ffd65a; border-radius: 12px; padding: 4px 9px; }
-.ctl {
-  display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 44px; min-height: 44px; margin: 1px; padding: 0 3px;
-  border: 0; border-radius: 12px; cursor: ew-resize; color: #10332c; background: #ffd65a; font: inherit; font-weight: 800; touch-action: none;
-}
-.ctl i { font-style: normal; opacity: .75; }
-#vars { min-height: 2rem; padding: 2px 52px 0 6px; color: #c9f7df; white-space: pre-wrap; }
-#vars b { color: #ffb13b; letter-spacing: -.1em; }
-#vars .printed { display: inline-block; max-width: 100%; }
-#runrow { display: flex; justify-content: center; }
-#runrow #runb { position: absolute; right: 2px; bottom: -12px; min-width: 52px; min-height: 52px; padding: 0 12px; border-radius: 26px;
-  box-shadow: 0 4px 12px rgba(10,50,35,.45); }
-#runrow button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; cursor: pointer; font-weight: 800; font-size: .95rem;
-  font-family: ui-rounded, system-ui, sans-serif; color: #10332c; background: #7ff0c0; }
-#runrow #fold { background: #ffd65a; }
 .nb { background: rgba(16,60,48,.72); }
 .nb:disabled { opacity: .35; }
 .dots i { background: rgba(16,60,48,.35); }

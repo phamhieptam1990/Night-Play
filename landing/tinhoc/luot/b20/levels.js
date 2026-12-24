@@ -1,5 +1,7 @@
 /* Tám luống việc: mã Python hiện trong cảnh, số/chữ em chỉnh được, vườn của từng cảnh và điều kiện đạt. */
-export const CELLS = 12;
+import { CELLS, CELL_OK } from "../core/garden-cells.js";
+
+export { CELLS, CELL_OK };
 const range = (n) => Array.from({ length: n }, (_, i) => i);
 const same = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
 const wet = (o) => Object.keys(o.water).map(Number).filter((k) => o.water[k] > 0).sort((a, b) => a - b);
@@ -93,5 +95,4 @@ export const LEVELS = [
   },
 ];
 
-export const CELL_OK = (v) => Number.isInteger(v) && v >= 0 && v < CELLS;
 export const source = (lv, p) => lv.code(p).map((l) => l.replace(/\{(\w+)\}/g, (_, k) => p[k])).join("\n");

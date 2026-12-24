@@ -1,5 +1,5 @@
 /* Trạm 4: vuốt chém câu thành từng kí tự. Dấu cách cũng là một kí tự. */
-import { crate, built, panel, fit, round, squash, tween, wait, puffs } from "./kit.js";
+import { crate, built, panel, fit, round, squash, tween, wait, puffs } from "../core/kit-nha-may.js";
 import { chars } from "./types.js";
 
 export const TEXT = "Chào 10A!";

@@ -1,6 +1,6 @@
 /* Bíp: robot tưới vườn. Đi theo cung nhảy, ướt chân khi rơi xuống ao rồi tự leo lên. */
 import * as THREE from "/vu-tru/lib/three.module.min.js";
-import { Builder } from "../core/geo.js";
+import { Builder } from "./geo.js";
 
 export function makeRobot(parent, mat, reduce) {
   const g = new THREE.Group(), body = new THREE.Group(), b = new Builder();

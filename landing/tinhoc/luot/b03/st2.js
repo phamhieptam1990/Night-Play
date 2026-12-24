@@ -1,6 +1,6 @@
 /* Trạm 2: cần cẩu gắp đồ thả xuống bốn máy. Đúng thì máy làm thật, nhầm thì ra chuyện cười rồi trả lại. */
 import * as THREE from "/vu-tru/lib/three.module.min.js";
-import { machine, crate, built, panel, fit, round, icon, fly, squash, tween, wait, ease, puffs } from "./kit.js";
+import { machine, crate, built, panel, fit, round, icon, fly, squash, tween, wait, ease, puffs } from "../core/kit-nha-may.js";
 import { MACHINES, ITEMS, feed } from "./types.js";
 
 function face(it) {

@@ -1,5 +1,5 @@
 /* Trạm 8: tự làm thẻ của em. Mỗi dòng trên thẻ là một kiểu dữ liệu; máy đóng kèm mã từng chữ trong tên. */
-import { built, panel, fit, round, icon, squash, tween, wait, puffs, ease } from "./kit.js";
+import { built, panel, fit, round, icon, squash, tween, wait, puffs, ease } from "../core/kit-nha-may.js";
 import { chars, code } from "./types.js";
 import { $ } from "../core/ui.js";
 

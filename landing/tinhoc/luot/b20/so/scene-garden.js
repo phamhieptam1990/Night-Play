@@ -1,6 +1,6 @@
 /* Khu vườn 3×4 và robot: trang for, for + if, và hai câu trong đề. Robot chỉ làm đúng những gì mã ghi. */
-import { makeGarden, CW, CD } from "../garden.js";
-import { run, outcome } from "../py.js";
+import { makeGarden, CW, CD } from "../../core/garden.js";
+import { run, outcome } from "../../core/py.js";
 import { lawn, player, sfx } from "./world.js";
 import { SRC, source } from "./code.js";
 

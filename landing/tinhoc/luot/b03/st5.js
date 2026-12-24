@@ -1,5 +1,5 @@
 /* Trạm 5: xoay đĩa chữ, máy dập mã số ASCII; cần gạt hoa/thường lệch đúng 32. */
-import { built, panel, fit, round, squash, tween, wait, textCrate, puffs } from "./kit.js";
+import { built, panel, fit, round, squash, tween, wait, textCrate, puffs } from "../core/kit-nha-may.js";
 import { code } from "./types.js";
 import * as THREE from "/vu-tru/lib/three.module.min.js";
 

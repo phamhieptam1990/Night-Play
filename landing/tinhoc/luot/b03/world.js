@@ -1,7 +1,7 @@
 /* Vỏ nhà máy: mỗi trạm một nhịp sàn, có ống, đèn treo, băng chuyền nối sang trạm sau. */
 import * as THREE from "/vu-tru/lib/three.module.min.js";
 import { glow } from "../core/fx.js";
-import { built } from "./kit.js";
+import { built } from "../core/kit-nha-may.js";
 
 export const STEP = 9;
 const PIPE = ["#ff9f43", "#4d94ff", "#22c99a", "#f0609e"];

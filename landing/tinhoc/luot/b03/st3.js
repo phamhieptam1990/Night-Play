@@ -1,5 +1,5 @@
 /* Trạm 3: kéo chiều cao bạn thợ. Máy Nguyên gọt mất phần lẻ (int), máy Thực giữ nguyên (float). */
-import { machine, built, panel, fit, blob, fly, squash, tween, wait, puffs } from "./kit.js";
+import { machine, built, panel, fit, blob, fly, squash, tween, wait, puffs } from "../core/kit-nha-may.js";
 import * as THREE from "/vu-tru/lib/three.module.min.js";
 
 const M1 = 1.6, vi = (h) => h.toFixed(2).replace(".", ",");

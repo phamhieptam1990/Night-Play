@@ -1,5 +1,5 @@
 /* Trạm 6: dàn đèn 7 bit (128 mã ASCII); gắn thêm đèn thứ tám thì có 256. */
-import { built, panel, fit, round, squash, tween, wait, puffs, blob } from "./kit.js";
+import { built, panel, fit, round, squash, tween, wait, puffs, blob } from "../core/kit-nha-may.js";
 import { bitChar } from "./types.js";
 import { glow } from "../core/fx.js";
 import * as THREE from "/vu-tru/lib/three.module.min.js";

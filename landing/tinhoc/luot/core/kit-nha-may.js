@@ -1,7 +1,8 @@
-/* Đồ nghề 3D của nhà máy: chuyển động mượt, màn hình chữ, khối hàng, máy, bóng đổ. */
+/* Đồ nghề 3D "nhà máy": chuyển động mượt, màn hình chữ, khối hàng, máy, bóng đổ. Dùng với core/stage + core/mat.
+   Trang gọi setReduce(stage.reduce) một lần và tickTweens(dt) trong stage.onTick, nếu không tween đứng im. */
 import * as THREE from "/vu-tru/lib/three.module.min.js";
-import { Builder } from "../core/geo.js";
-import { dotTexture } from "../core/fx.js";
+import { Builder } from "./geo.js";
+import { dotTexture } from "./fx.js";
 
 export const FONT = "ui-rounded, 'SF Pro Rounded', system-ui, sans-serif";
 
@@ -128,7 +129,8 @@ function halves(text) {
   if (at < 0) for (let i = 0; i < text.length; i++) if (text[i] === " " && (at < 0 || Math.abs(i - text.length / 2) < Math.abs(at - text.length / 2))) at = i;
   return [text.slice(0, at), text.slice(at + 1)];
 }
-/* máy: thân, phễu, ống khói, chân; mặt trước có hình, trên đỉnh có màn hình kết quả */
+/* máy: thân, phễu, ống khói, chân; mặt trước có hình (ico = tên trong icon() hoặc hàm vẽ riêng (g, cx, cy, s, color)),
+   trên đỉnh có màn hình kết quả */
 export function machine(mat, { color, ico, w = 1.7, h = 1.45, screen = true, sw = w * 1.02, sh = 0.62 }) {
   const g = new THREE.Group(), body = new THREE.Group();
   body.add(built(mat, (b) => {
@@ -141,7 +143,7 @@ export function machine(mat, { color, ico, w = 1.7, h = 1.45, screen = true, sw 
     b.box(0, h * 0.48 + 0.1, 0.49, w * (screen ? 0.76 : 0.9), h * (screen ? 0.7 : 0.82), 0.06, "#12353d", { r: 0.16 });
   }));
   /* máy không có màn trên đỉnh thì mặt trước vừa là hình máy, vừa là màn hình */
-  const mark = (c, W, H) => icon(c, ico, W / 2, H / 2, H * 0.7, color);
+  const mark = (c, W, H) => (typeof ico === "function" ? ico : (g, x, y, s, k) => icon(g, ico, x, y, s, k))(c, W / 2, H / 2, H * 0.7, color);
   const front = panel(screen ? w * 0.7 : w * 0.88, h * (screen ? 0.64 : 0.8), mark);
   front.position.set(0, h * 0.48 + 0.1, 0.53);
   body.add(front);

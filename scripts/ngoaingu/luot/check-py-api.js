@@ -1,8 +1,6 @@
-/* Phần không so được với Python: giới hạn chống treo, chạy từng bước, input chờ, hàm của trang, tương thích với b20/py.js. */
+/* Phần không so được với Python: giới hạn chống treo, chạy từng bước, input chờ, hàm của trang. */
 import assert from "node:assert/strict";
 import * as core from "../../../landing/tinhoc/luot/core/py.js";
-import * as old from "../../../landing/tinhoc/luot/b20/py.js";
-import { LEVELS, source } from "../../../landing/tinhoc/luot/b20/levels.js";
 
 export function apiChecks() {
   const { run, createProgram, outcome, pyError, pyRange, pyMod } = core;
@@ -51,22 +49,5 @@ export function apiChecks() {
   assert.deepEqual(pyRange(2, 6), [2, 3, 4, 5]);
   assert.equal(pyMod(-7, 3), 2);
 
-  /* bài 20: mọi cách chỉnh của tám luống cho cùng kết quả ở bản cũ và bản mới */
-  let same = 0;
-  for (const lv of LEVELS) {
-    const axes = Object.entries(lv.ctl).map(([k, c]) => [k, c.options || Array.from({ length: c.max - c.min + 1 }, (_, i) => c.min + i)]);
-    if (lv.indent) axes.push([lv.indent, [0, 1]]);
-    if (lv.move) axes.push([lv.move, [0, 1]]);
-    if ("loop" in lv.params) axes.push(["loop", [0, 1]], ["k", [1, 3, 12]]);
-    const walk = (i, params) => {
-      if (i < axes.length) return axes[i][1].forEach((v) => walk(i + 1, { ...params, [axes[i][0]]: v }));
-      const src = source(lv, params), a = old.outcome(old.run(src)), b = outcome(run(src));
-      for (const key of ["water", "visit", "songs", "printed", "planted"]) assert.deepEqual(b[key], a[key], `${key}:\n${src}`);
-      for (const [k, v] of Object.entries(a.vars)) assert.equal(b.vars[k], v, src);
-      assert.equal(b.error?.split(":")[0] ?? null, a.error?.split(":")[0] ?? null, src);
-      same++;
-    };
-    walk(0, { ...lv.params });
-  }
-  return `API: ${heavy.length} chương trình nặng đều chạm giới hạn, ${same} chương trình bài 20 khớp bản cũ`;
+  return `API: ${heavy.length} chương trình nặng đều chạm giới hạn, chờ input và hàm của trang đúng`;
 }
