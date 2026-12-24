@@ -1003,8 +1003,8 @@
       },
       "iucn": "LC",
       "vnRedList": null,
-      "has3d": true,
-      "model": "doi-muoi.glb",
+      "has3d": false,
+      "model": null,
       "sound": null,
       "facts": {
         "vi": [
@@ -1025,11 +1025,7 @@
           "title": "IUCN Red List (tìm theo tên khoa học): Hipposideros armiger",
           "url": "https://www.iucnredlist.org/search?query=Hipposideros%20armiger"
         }
-      ],
-      "modelNote": {
-        "vi": "Mô hình minh hoạ: dơi nâu nhỏ, mô hình dơi côn trùng chung.",
-        "en": "Illustrative model: a small brown bat, generic insect-bat model."
-      }
+      ]
     },
     {
       "id": "doi-duoi-tu-do",
@@ -1065,8 +1061,8 @@
       },
       "iucn": "LC",
       "vnRedList": null,
-      "has3d": true,
-      "model": "doi-muoi.glb",
+      "has3d": false,
+      "model": null,
       "sound": null,
       "facts": {
         "vi": [
@@ -1104,10 +1100,6 @@
           }
         ],
         "kmh": 160
-      },
-      "modelNote": {
-        "vi": "Mô hình minh hoạ: dơi nâu nhỏ, mô hình dơi côn trùng chung.",
-        "en": "Illustrative model: a small brown bat, generic insect-bat model."
       }
     },
     {
@@ -1387,8 +1379,12 @@
       },
       "iucn": "LC",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "soc-bay-lon.glb",
+      "modelNote": {
+        "vi": "Mô hình xấp xỉ: sóc bay nhỏ Bắc Mỹ (sóc bay lớn to hơn, sẫm hơn).",
+        "en": "Approximate model: a small North American flying squirrel (the giant species is larger and darker)."
+      },
       "sound": null,
       "facts": {
         "vi": [
@@ -1449,8 +1445,16 @@
       },
       "iucn": "LC",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "co-trang.glb",
+      "modelNote": {
+        "vi": "Mô hình cò trắng lớn (đúng loài), tư thế đứng.",
+        "en": "Great egret model (same species), standing."
+      },
+      "stand": {
+        "yaw": 2.6,
+        "water": 0.17
+      },
       "sound": null,
       "facts": {
         "vi": [
@@ -1507,8 +1511,12 @@
       },
       "iucn": "LC",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "dai-bang-bien-bung-trang.glb",
+      "modelNote": {
+        "vi": "Dựng từ mô hình đại bàng cùng nhóm (họ gần), tô theo màu đại bàng biển bụng trắng.",
+        "en": "Built from a related eagle model, coloured as a white-bellied sea eagle."
+      },
       "sound": null,
       "facts": {
         "vi": [
@@ -1823,8 +1831,12 @@
       },
       "iucn": "VU",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "sau-dau-do.glb",
+      "modelNote": {
+        "vi": "Dựng từ mô hình sếu trắng Bắc Mỹ (họ gần), tô theo màu sếu đầu đỏ.",
+        "en": "Built from a whooping crane model (a relative), coloured as a sarus crane."
+      },
       "sound": null,
       "facts": {
         "vi": [
@@ -1851,11 +1863,7 @@
           "title": "VietnamPlus: Only 11 sarus cranes spotted at Tram Chim National Park",
           "url": "https://en.vietnamplus.vn/only-11-sarus-cranes-spotted-at-tram-chim-national-park-post135120.vnp"
         }
-      ],
-      "modelNote": {
-        "vi": "Mô hình minh hoạ (loài gần): ngỗng Canada, dùng chung cho đàn chữ V; không phải sếu đầu đỏ.",
-        "en": "Illustrative model (related bird): a Canada goose, shared by V-formation flocks; not the red-crowned crane."
-      }
+      ]
     },
     {
       "id": "co-thia-mat-den",
@@ -1891,8 +1899,16 @@
       },
       "iucn": "VU",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "co-thia-mat-den.glb",
+      "modelNote": {
+        "vi": "Dựng từ mô hình cò thìa hồng (cùng chi Platalea), họ gần.",
+        "en": "Built from a model of a close relative: the roseate spoonbill (same genus Platalea)."
+      },
+      "stand": {
+        "yaw": 0,
+        "water": 0.08
+      },
       "sound": null,
       "facts": {
         "vi": [

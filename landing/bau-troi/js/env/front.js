@@ -39,8 +39,9 @@ void main(){ vec2 w = btTile(aBase.xy, 300., 125.), l = btToLocal(w); vec4 mv = 
   gl_PointSize = vA > 0. ? clamp(420. / -mv.z, 2.5, 16.) : 0.; gl_Position = projectionMatrix * mv; }`,
     fragmentShader: `varying float vA; void main(){ float d = length(gl_PointCoord - .5); float a = smoothstep(.5, .0, d); gl_FragColor = vec4(vec3(2.6, 1.5, .52) * a * a * vA, a * vA); ${OUT} }` }));
   lg.instanceCount = houses.geometry.instanceCount; lamps.frustumCulled = false; lamps.renderOrder = 3; scene.add(lamps);
-  let kinds = [0, 2], speed = 6, night = false, alt = 3, still = false, moteA = 1;
+  let kinds = [0, 2], speed = 6, night = false, alt = 3, still = false, moteA = 1, shown = true;
   return {
+    show(on) { shown = on; mesh.visible = on; motes.visible = on && moteA > 0; },
     set(prm, isNight) {
       night = isNight; alt = prm.alt; speed = prm.speed;
       kinds = alt < 6 ? [0, 0, 2] : alt < 20 ? [1] : [3];
@@ -48,7 +49,7 @@ void main(){ vec2 w = btTile(aBase.xy, 300., 125.), l = btToLocal(w); vec4 mv = 
       if (alt < 20) mat.uniforms.uTint.value.setScalar(night ? 0.06 : 0.55);
       else mat.uniforms.uTint.value.setRGB(sun[0] / 255, sun[1] / 255, sun[2] / 255, THREE.SRGBColorSpace).multiplyScalar(night ? 0.12 : 0.9);
       mat.uniforms.uA.value = alt > 80 ? 0.22 : alt < 20 ? 0.95 : 0.38;
-      moteA = alt < 16 ? 1 : 0; motes.visible = moteA > 0;
+      moteA = alt < 16 ? 1 : 0; motes.visible = shown && moteA > 0;
       motes.material.color.set(night ? 0xd8ff6a : 0xffd890); motes.material.size = night ? 0.13 : 0.055; motes.material.opacity = night ? 0.95 : 0.7;
       lamps.visible = night && prm.village > 0.05 && alt < 80;
       for (const it of items) cell.array[it.i] = kinds[it.i % kinds.length]; cell.needsUpdate = true;

@@ -16,7 +16,7 @@ void main(){
   gl_Position = projectionMatrix * viewMatrix * vec4(vP, 1.);
 }`;
 const LAND_FS = `varying vec3 vP; varying vec2 vW; varying vec3 vN; varying float vH;
-uniform float uFields, uForest, uMeadow, uSnow;
+uniform float uFields, uForest, uMeadow, uSnow, uGrassH;
 ${NOISE}${AIR}${WORLD}${LAND}${LIGHT}${MOUNT}
 void main(){
   vec3 ray = vP - cameraPosition; float d = length(ray); vec3 rd = ray / d;
@@ -26,16 +26,27 @@ void main(){
   alb = mix(alb, btC(150., 128., 70.), smoothstep(.62, .85, btNoise(vW * .023 + 5.)) * .7);
   alb *= .82 + .36 * mix(.5, n2 * .5 + n3 * .5, near);
   alb *= .84 + .32 * btNoise(vW * .19 + 13.) * (.55 + .9 * btNoise(vW * .47));
+  alb = mix(alb, mix(btC(30., 74., 34.), btC(70., 120., 52.), n1 * n3 * 1.6), (1. - uGrassH) * 1.2);   // phim sát đất: cỏ xanh mát
   if (uFields > .01) {
-    // thửa ruộng: ô chữ nhật so le, màu lúa chín / mạ non / đất cày, bờ ruộng sẫm
-    vec2 q = mat2(.94, -.34, .34, .94) * vW; q.x += btNoise(q * .05) * 3.;
-    vec2 cs = vec2(7.5, 5.); float row = floor(q.y / cs.y); q.x += row * 3.1;
-    vec2 id = floor(q / cs), f = fract(q / cs); float h = btHash(id);
-    vec3 fc = h < .3 ? btC(188., 160., 72.) : h < .55 ? btC(118., 156., 58.) : h < .75 ? btC(78., 118., 46.) : h < .88 ? btC(140., 100., 66.) : btC(158., 170., 92.);
-    fc *= .86 + .2 * btNoise(vec2(q.x * .5, q.y * 4.)) * near + .14 * (1. - near);
-    float edge = smoothstep(.0, .05 + d * .0006, min(min(f.x, 1. - f.x) * cs.x, min(f.y, 1. - f.y) * cs.y) * .2);
-    float m = uFields * smoothstep(.34, .52, btNoise(vW * .016 + 2.)) * smoothstep(.93, .99, vN.y);
-    alb = mix(alb, mix(btC(70., 82., 40.), fc, edge), m);
+    // thửa ruộng không đều (ô Voronoi méo theo địa thế): màu lúa/mạ/đất cày dịu, luống cày, bờ cỏ và hàng cây ven bờ
+    vec2 q = vW * .2 + (vec2(btNoise(vW * .09), btNoise(vW * .09 + 19.)) - .5) * 1.7;
+    vec2 ip = floor(q), fp = fract(q); float d1 = 8., d2 = 8.; vec2 id = ip;
+    for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+      vec2 g = vec2(float(i), float(j)), c = ip + g, o = g + vec2(btHash(c), btHash(c + 37.)) * .8 + .1 - fp; o.x *= .72;
+      float k = dot(o, o); if (k < d1) { d2 = d1; d1 = k; id = c; } else if (k < d2) d2 = k;
+    }
+    float h = btHash(id + 3.), ang = btHash(id + 11.) * 3.14;
+    vec3 fc = h < .28 ? btC(156., 142., 76.) : h < .52 ? btC(106., 132., 56.) : h < .74 ? btC(80., 108., 48.) : h < .86 ? btC(120., 98., 68.) : btC(136., 146., 84.);
+    float row = sin(dot(vW, vec2(cos(ang), sin(ang))) * 7.) * (1. - smoothstep(14., 55., d));
+    fc *= .84 + .24 * btNoise(vW * .8 + h * 40.) + .09 * row + .1 * (btNoise(vW * .11) - .5);
+    float gap = sqrt(d2) - sqrt(d1);
+    float edge = smoothstep(.02, .09 + d * .0009, gap);
+    vec3 bank = mix(btC(52., 70., 34.), btC(92., 104., 52.), btNoise(vW * 1.4));
+    fc = mix(bank, fc, max(edge, uBtNight * .75));   // đêm: bờ thửa mờ đi, không thành ô lưới
+    float hedge = (1. - smoothstep(.04, .2, gap)) * smoothstep(.5, .62, btNoise(vW * .9 + 7.)) * (1. - smoothstep(90., 240., d));
+    fc = mix(fc, btC(34., 56., 30.), hedge * .85);
+    float m = uFields * smoothstep(.3, .56, btNoise(vW * .016 + 2.)) * smoothstep(.9, .99, vN.y);
+    alb = mix(alb, fc, m * .92);
   }
   float clump = 0.;
   if (uForest > .01) {
@@ -59,11 +70,11 @@ void main(){
     float t = uBtTime;
     vec2 rip = vec2(btNoise(vW * 1.3 + vec2(t * .5, t * .2)), btNoise(vW * 1.3 - vec2(t * .3, t * .45) + 9.)) - .5;
     rip += (vec2(btNoise(vW * .35 + t * .2), btNoise(vW * .35 - t * .17 + 4.)) - .5) * .7;
-    rip *= uBtNight > .5 ? .35 : 1.;
+    rip *= (uBtNight > .5 ? .35 : 1.) / (1. + d * .022);   // xa thì mặt nước phẳng, không loang vệt
     vec3 wn = normalize(vec3(rip.x * .2, 1., rip.y * .2));
     vec3 rf = reflect(rd, wn); rf.y = abs(rf.y);
     float fr = (.06 + .94 * pow(1. - max(-rd.y, 0.), 4.)) * (uBtNight > .5 ? .55 : 1.);
-    vec3 wc = mix(btC(20., 62., 70.) * (uBtNight > .5 ? .25 : 1.), btAir(rf), clamp(fr * 1.3, 0., .92));
+    vec3 wc = mix(btC(20., 62., 70.) * (uBtNight > .5 ? .25 : 1.), btAir(rf), clamp(fr * 1.05, 0., .66));
     wc += uBtSun * pow(max(dot(rf, uBtSunDir), 0.), 120.) * (uBtNight > .5 ? .25 : 1.5);
     float foam = uCoast * (1. - smoothstep(0., 1.6, abs(btCoastDist(vW) + .2 + sin(t * 1.1 + vW.y * .5) * .5))) * btNoise(vW * 2. + t);
     col = mix(col, wc + foam * btLight(btC(230., 238., 240.), BT_UP, .6), wet);

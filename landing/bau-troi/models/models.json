@@ -360,5 +360,92 @@
   "sourceUrl": "https://sketchfab.com/3d-models/raven-60155d61e6904e87b899a96c4c106792",
   "title": "Raven",
   "attribution": "\"Raven\" by David Clowes (https://sketchfab.com/3d-models/raven-60155d61e6904e87b899a96c4c106792) is licensed under CC BY 4.0"
- }
+ },
+ {
+  "speciesId": "dai-bang-bien-bung-trang",
+  "file": "dai-bang-bien-bung-trang.glb",
+  "tris": 19494,
+  "sizeKB": 767,
+  "animations": [],
+  "size": [
+   0.979,
+   0.601,
+   0.464
+  ],
+  "scale": 2.04264,
+  "forward": "-z",
+  "scaleMeters": 2,
+  "spanMeters": 2,
+  "built": true,
+  "note": "Dựng từ mô hình đại bàng cùng nhóm (họ gần), tô theo màu đại bàng biển bụng trắng.",
+  "noteEn": "Built from a model of a close relative: a related eagle.",
+  "reference": {
+   "title": "Haliaeetus leucogaster -Karwar, Karnataka, India-flying-8-4c.jpg",
+   "author": "Haliaeetus_leucogaster_-Karwar,_Karnataka,_India-flying-8.jpg: Gopal Vijayaraghavan from Bangalore, India derivative work: Snowmanradio (talk)",
+   "license": "CC BY 2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haliaeetus_leucogaster_-Karwar,_Karnataka,_India-flying-8-4c.jpg"
+  },
+  "author": "Pigcraft",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/eagle-neutral-flying-pose-1d1ca28411b942038ee0a5bd66e11417",
+  "title": "Eagle Neutral Flying Pose",
+  "modified": true,
+  "attribution": "\"Eagle Neutral Flying Pose\" by Pigcraft (https://sketchfab.com/3d-models/eagle-neutral-flying-pose-1d1ca28411b942038ee0a5bd66e11417) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
+  "speciesId": "sau-dau-do",
+  "file": "sau-dau-do.glb",
+  "tris": 19494,
+  "sizeKB": 739,
+  "animations": [],
+  "size": [
+   0.832,
+   0.717,
+   0.979
+  ],
+  "scale": 2.24816,
+  "forward": "-x",
+  "scaleMeters": 2.2,
+  "spanMeters": 2.2,
+  "built": true,
+  "note": "Dựng từ mô hình sếu trắng Bắc Mỹ (họ gần), tô theo màu sếu đầu đỏ.",
+  "noteEn": "Built from a model of a close relative: the whooping crane.",
+  "reference": {
+   "title": "Sarus crane (Grus antigone).jpg",
+   "author": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sarus_crane_(Grus_antigone).jpg"
+  },
+  "author": "Pigcraft",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/whooping-crane-flying-rigged-bird-c207f839b5ad4f8eb5605c166fe6d790",
+  "title": "Whooping Crane – Flying Rigged Bird",
+  "modified": true,
+  "attribution": "\"Whooping Crane – Flying Rigged Bird\" by Pigcraft (https://sketchfab.com/3d-models/whooping-crane-flying-rigged-bird-c207f839b5ad4f8eb5605c166fe6d790) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
+  "speciesId": "soc-bay-lon",
+  "file": "soc-bay-lon.glb",
+  "tris": 18246,
+  "sizeKB": 482,
+  "animations": [],
+  "size": [
+   0.73,
+   1.29,
+   1.31
+  ],
+  "scale": 0.38168,
+  "forward": "+z",
+  "scaleMeters": 0.5,
+  "author": "iRahulRajput",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/low-poly-realistic-squirrel-flying-3d-model-free-ccdda36965f14eb7ad8ffbf4cb01d353",
+  "title": "Low poly Realistic Squirrel Flying 3d Model Free",
+  "attribution": "\"Low poly Realistic Squirrel Flying 3d Model Free\" by iRahulRajput (https://sketchfab.com/3d-models/low-poly-realistic-squirrel-flying-3d-model-free-ccdda36965f14eb7ad8ffbf4cb01d353) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)",
+  "note": "Mô hình xấp xỉ: sóc bay nhỏ Bắc Mỹ (sóc bay lớn to hơn, sẫm hơn). Xoay thân về tư thế lượn ngang.",
+  "noteEn": "Reused from the Rainforest. Approximation: a small North American flying squirrel.",
+  "modified": true
+ },
+ {"speciesId": "co-trang", "file": "co-trang.glb", "tris": 20000, "sizeKB": 439, "animations": [], "size": [0.258, 0.538, 0.278], "scale": 1.85847, "forward": "-x", "scaleMeters": 1, "spanMeters": 1, "built": true, "note": "Mô hình cò trắng lớn (đúng loài), tư thế đứng.", "noteEn": "Great egret model (same species), standing.", "reference": {"title": "Ardea alba -San Francisco Bay, California, USA -flying-8.jpg", "author": "Don DeBold", "license": "CC BY 2.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ardea_alba_-San_Francisco_Bay,_California,_USA_-flying-8.jpg"}, "author": "dgred", "license": "CC BY 4.0", "sourceUrl": "https://sketchfab.com/3d-models/ardea-alba-38f8d4b4aa404b3f929614c1a8a283ba", "title": "Ardea Alba", "modified": true, "attribution": "\"Ardea Alba\" by dgred (https://sketchfab.com/3d-models/ardea-alba-38f8d4b4aa404b3f929614c1a8a283ba) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"},
+ {"speciesId": "co-thia-mat-den", "file": "co-thia-mat-den.glb", "tris": 19500, "sizeKB": 664, "animations": [], "size": [0.651, 0.499, 0.658], "scale": 1.13931, "forward": "+x", "scaleMeters": 0.75, "spanMeters": 0.75, "built": true, "note": "Dựng từ mô hình cò thìa hồng (cùng chi Platalea), họ gần.", "noteEn": "Built from a model of a close relative: the roseate spoonbill (same genus Platalea).", "reference": {"title": "Flying (5532917281).jpg", "author": "Charles Lam from Hong Kong, China", "license": "CC BY-SA 2.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flying_(5532917281).jpg"}, "author": "dgred", "license": "CC BY 4.0", "sourceUrl": "https://sketchfab.com/3d-models/platalea-ajaja-eb01d2617d774c45a882802e2f6765ad", "title": "Platalea ajaja", "modified": true, "attribution": "\"Platalea ajaja\" by dgred (https://sketchfab.com/3d-models/platalea-ajaja-eb01d2617d774c45a882802e2f6765ad) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"}
 ]

@@ -48,7 +48,7 @@ export function createStargaze(THREE, scene, quality) {
     update(k, camera) {
       group.visible = k > 0.01; U.uA.value = k; U.uPx.value = quality.dpr();
       group.position.copy(camera.position);
-      group.rotation.y = innerWidth < 600 && camera.aspect < 1 ? -0.17 : 0;      // màn dọc: chòm dịch sang phải, khỏi ô số liệu
+      group.rotation.y = innerWidth < 600 && camera.aspect < 1 ? -0.19 : 0;      // màn dọc: chòm dịch sang phải, khỏi ô số liệu
       const hide = k < 0.6 || document.documentElement.dataset.kpCard === '1';
       for (const x of tags) {
         v.copy(x.at).applyEuler(group.rotation).add(camera.position).project(camera);

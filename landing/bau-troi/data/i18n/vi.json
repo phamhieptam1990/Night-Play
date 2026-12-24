@@ -27,7 +27,8 @@
   "skim": "Lướt (không vỗ cánh)"
  },
  "settings": {
-  "themeNote": "Bầu trời đổi màu theo độ cao và ngày/đêm; giao diện sáng/tối chỉ áp cho thẻ và thanh."
+  "themeNote": "Bầu trời đổi màu theo độ cao và ngày/đêm; giao diện sáng/tối chỉ áp cho thẻ và thanh.",
+  "themeGlass": "Kính mờ"
  },
  "depth": {
   "slider": "Thanh độ cao, kéo để bay lên xuống"
@@ -38,6 +39,7 @@
   "empty": "Chưa có dữ liệu loài."
  },
  "bt": {
+    "cine": {"label": "Phim về {name}", "back": "Về bầu trời", "info": "Thông tin", "prev": "Loài trước", "next": "Loài sau", "stop": "Dừng", "again": "Kể lại", "listen": "Lời kể", "real": "Tiếng thật", "mute": "Tắt tiếng lời kể", "climb": "Bay lên {m} m", "photo": "Ảnh: {who}, {lic}, Wikimedia Commons", "photoLabel": "Ảnh chụp"},
   "toNight": "Chuyển sang ban đêm",
   "toDay": "Chuyển sang ban ngày",
   "region": "Chọn khu quan sát",
@@ -60,8 +62,9 @@
   "actchang-vang": "Chạng vạng",
   "zone": "Tầng",
   "modelNote": "Mô hình minh hoạ",
-  "noModel": "Hình khối đơn giản để minh hoạ, không phải mô hình chính xác của loài này.",
+  "noModel": "Chưa có mô hình 3D đúng loài nên phim dùng ảnh chụp thật.",
   "credits": "Ghi công",
+  "refPhoto": "Ảnh tham khảo màu",
   "model3d": "Mô hình 3D",
   "audio": "Âm thanh",
   "source": "nguồn",

@@ -52,7 +52,7 @@ export function createCrowd({ root, camera, quality, store, species }) {
     rebuild(h, night, allow, solo = false) {
       clear();
       const w = Math.max(30, h * 0.04);
-      const pool = species.filter((sp) => { const r = range(sp), id = modelId(sp); return id && !held.has(id) && allow(sp) && activeNow(sp, night) && r.max >= h - w && r.min <= h + w; });
+      const pool = species.filter((sp) => { const r = range(sp), id = modelId(sp); return id && !sp.stand && !held.has(id) && allow(sp) && activeNow(sp, night) && r.max >= h - w && r.min <= h + w; });
       const ready = pool.filter((sp) => store.get(modelId(sp)));
       // chủ thể: giữ con đang theo nếu còn hợp lệ, không thì ưu tiên loài Việt Nam
       const order = ready.map((sp) => ({ sp, k: (sp.id === heroId ? 2 : 0) + (range(sp).min <= h && range(sp).max >= h ? 1.5 : 0) + (sp.region === 'vn' ? 0.35 : 0) + Math.random() })).sort((a,

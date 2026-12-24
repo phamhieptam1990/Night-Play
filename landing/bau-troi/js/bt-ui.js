@@ -6,6 +6,7 @@ import { openSheet, closeSheet, rerenderSheet } from '../../kham-pha/engine/js/k
 import { openSettings } from '../../kham-pha/engine/js/kp-settings.js';
 import { cells, group, switchRow } from '../../kham-pha/engine/js/kp-cells.js';
 import { initCard, depthText } from '../../kham-pha/engine/fauna/kp-card.js';
+import { createMore } from '../../kham-pha/engine/fauna/kp-more.js';
 import { makeJournal } from '../../kham-pha/engine/fauna/kp-journal.js';
 import { sourceLabel } from '../../kham-pha/engine/fauna/kp-species.js';
 import { initHeightBar, fmtM } from './bt-height.js';
@@ -16,8 +17,9 @@ import { range, activeNow, canFly, wingM } from './bt-data.js';
 import { enableTilt } from './bt-tilt.js';
 import { createFlight } from './bt-fly.js';
 import { createAmbient } from './bt-ambient.js';
+import { createCine } from './cine/bt-cine.js';
 
-export function initUI(species, scene, zones, { extras, night, narr }) {
+export async function initUI(species, scene, zones, { extras, night, narr }) {
   const root = h('div', { class: 'kp-ui2', id: 'kp-ui' }); document.body.append(root);
   const zname = (id) => tr(zones.byId[id]?.name);
   const back = h('a', { class: 'kp-circ kp-back', href: S.lang === 'en' ? '/en/' : '/', 'aria-label': t('nav.home'), title: t('nav.home') }, icon('home'));
@@ -56,15 +58,20 @@ export function initUI(species, scene, zones, { extras, night, narr }) {
       rowTxt('bt.layerPress', `${f(z.pressure.minKpa)} … ${f(z.pressure.maxKpa)} kPa`), rowTxt('bt.layerOxy', tr(z.oxygen)),
       group(t('card.sources'), h('ul', { class: 'kp-srcs' }, (z.sources || []).map(sourceLabel).map((s) => h('li', null, h('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title)))))) }); };
   zoneSpan.addEventListener('click', zoneSheet); zoneSpan.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zoneSheet(); } });
-  const show = (sp, fromScene) => { extras.stop(); narr.stopIf('sp-'); card.open(sp); if (fromScene && journal.meet(sp.id)) say(t('journal.met',
-    { name: tr(sp.name) }) + (journal.newBadges.length ? ' · ' + journal.newBadges[0].label : '')); };
-  const goTo = async (sp) => { const r = range(sp); bar.set((r.min + r.max) / 2); if (!activeNow(sp, isNight)) await setNight(sp.active === 'dem', true);
-    if (!allowFor(regionId)(sp)) await setRegion('all'); show(sp, false); };
+  // mọi lối vào loài đều mở PHIM của đúng loài đó (js/cine); thẻ chỉ mở khi bấm "Thông tin" trong phim
+  let cine = null;
+  const show = (sp, gesture = true) => { extras.stop(); narr.stopIf(''); if (flight?.active) flight.stop(); cine.open(sp, { gesture }); };
+  const goTo = (sp, gesture) => show(sp, gesture);
+  // loài chưa có mô hình 3D: tách sang "Xem thêm" (lưới ảnh thật); có thêm mô hình là tự về danh sách chính
+  let photoDb = {};
+  try { photoDb = await (await fetch('data/photos.json')).json(); } catch (e) { photoDb = {}; }
+  const more = createMore({ species, has3d: (sp) => !!sp.model, photo: (sp) => (photoDb[sp.id] ? { src: photoDb[sp.id][0].file } : null) });
+  const moreRow = (opener) => more.row(() => more.open({ opener, back: { label: t('nav.back'), fn: () => speciesList(opener) }, onPick: goTo }));
   const speciesList = (opener) => openSheet({
     opener, large: () => true, title: () => t('species.title'),
-    build: () => h('div', null, h('p', { class: 'kp-sheet-hint' }, t('species.hint')), species.length ? group(null, cells(species.map((sp) => h('button', { class: 'kp-cell', type: 'button',
+    build: () => h('div', null, h('p', { class: 'kp-sheet-hint' }, t('species.hint')), species.length ? group(null, cells(more.main.map((sp) => h('button', { class: 'kp-cell', type: 'button',
       onclick: () => { closeSheet(); goTo(sp); } }, h('span', { class: 'kp-cell-l' }, tr(sp.name), h('small', null, sp.sci + ' · ' + depthText(sp))), icon('chev'))))) : h('p',
-        { class: 'kp-empty' }, t('species.empty')))
+        { class: 'kp-empty' }, t('species.empty')), moreRow(opener))
   });
   const flyList = (opener) => openSheet({
     opener, large: () => true, title: () => t('fly.title'),
@@ -93,7 +100,13 @@ export function initUI(species, scene, zones, { extras, night, narr }) {
   const cv = document.getElementById('kp-canvas'); let d0 = null;
   cv.addEventListener('pointerdown', (e) => { d0 = [e.clientX, e.clientY, performance.now()]; });
   cv.addEventListener('pointerup', (e) => { if (!d0 || flight?.active) { d0 = null; return; } const moved = Math.hypot(e.clientX - d0[0], e.clientY - d0[1]), dt = performance.now() - d0[2]; d0 = null;
-    if (moved < 10 && dt < 500) { const sp = scene.pick(e.clientX, e.clientY); if (sp) show(sp, true); else card.close(); } });
-  window.__bt = { goTo, journal, card, bar, scene, species, setNight, setRegion, startFly, get flight() { return flight; } };
-  return { card, journal, bar, say };
+    if (moved < 10 && dt < 500) { const sp = scene.pick(e.clientX, e.clientY); if (sp) show(sp); else card.close(); } });
+  cine = await createCine({ root, scene, species, zones, card, extras, more });
+  window.addEventListener('bt:cine', (e) => {
+    if (!e.detail.on) return;
+    const sp = species.find((x) => x.id === e.detail.id);
+    if (journal.meet(sp.id)) say(t('journal.met', { name: tr(sp.name) }) + (journal.newBadges.length ? ' · ' + journal.newBadges[0].label : ''));
+  });
+  window.__bt = { more, goTo, journal, card, bar, scene, species, setNight, setRegion, startFly, get flight() { return flight; }, cine };
+  return { card, journal, bar, say, cine };
 }

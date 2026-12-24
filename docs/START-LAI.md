@@ -17,16 +17,15 @@ Cập nhật: 25/12 02:32. Opus sửa tệp này mỗi khi một việc đổi t
 |---|---|---|---|
 | Vũ Trụ: hoàn thiện bản gộp (Hệ Mặt Trời 70584260 + siêu trăng, gộp a3f50657) | game-hemattroi | docs/STATE-VUTRU-HE-MAT-TROI.md | aad25d7cb62a406ee |
 | D2 phim Lòng Đất + Xem thêm | game | docs/state-3-khu/LD.md | a1296ca1621d96dbb |
-| T2 phim Bầu Trời + Xem thêm | game | docs/state-3-khu/BT.md | acf85390ea024abca |
+| Sổ mới b03 + sửa nhỏ b20 | game-tinhoc | docs/STATE-TINHOC-SOTAY.md | (giao 02:45) |
 
 ## Đang chờ Opus
 - (trống)
 
 ## Kế tiếp, theo thứ tự
-1. (D2 đã chạy lúc 23:58; T2 đang nối 5 mô hình mới ở luu-phien-24-12/mo-hinh-moi/bau-troi.)
-2. Sổ mới b03 (game-tinhoc): docs/TINHOC-SO-TAY-MOI.md. Kèm sửa nhỏ b20: trang mã ở máy thấp cảnh chỉ 25-40% cao, quả trong bình chồng nhau khó đếm; extra-b09.js, extra-b03.js còn dùng #bkT.
+1. B2: tìm 3D nhóm kế; kèm kiểm sóc bay lớn ở Rừng Xanh có quay ngược đầu không (forward "-z", Bầu Trời đo là "+z").
 3. S5 Titanic, nhãn che nút ở rov 568x320: game-titanic/docs/STATE-PHU-DE-TRAN-MAN.md.
-4. A4 Xem thêm Đại Dương; B2, B3 tìm 3D: docs/PLAN-LOAI-CHUA-CO-3D.md.
+4. A4 Xem thêm Đại Dương; B3 tìm 3D: docs/PLAN-LOAI-CHUA-CO-3D.md.
 5. Tin học đợt 0 (docs/STATE-TINHOC-PY.md), rồi đợt 1: docs/PLAN-TINHOC-V3-34-BAI.md (ở game-tinhoc).
 
 ## Chờ user
@@ -39,4 +38,4 @@ Cập nhật: 25/12 02:32. Opus sửa tệp này mỗi khi một việc đổi t
 - Duyệt Rubik Học v2. Nghe âm thanh Tin học bằng tai.
 
 ## Xong đêm nay (đã commit trên máy)
-Phim Rừng Xanh + Xem thêm f4ec9fb8 · B1: 4 loài khỉ/voọc có 3D, sửa toco/vẹt/đom đóm (id agent a20724e0edcfe3964, nối lại được cho B2/B3) · Tin học b03 7238b87a · sổ b05 7c18cf63 · sổ b20 + b09 (tinhoc-va, sau 7238b87a) · phụ đề Titanic 5f5bb19b
+Phim Bầu Trời 39 loài + Xem thêm (daiduong, 02:45) · Phim Rừng Xanh + Xem thêm f4ec9fb8 · B1: 4 loài khỉ/voọc có 3D, sửa toco/vẹt/đom đóm (id agent a20724e0edcfe3964, nối lại được cho B2/B3) · Tin học b03 7238b87a · sổ b05 7c18cf63 · sổ b20 + b09 (tinhoc-va, sau 7238b87a) · phụ đề Titanic 5f5bb19b

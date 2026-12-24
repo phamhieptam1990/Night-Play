@@ -17,7 +17,7 @@ export const displayLen = (m) => Math.max(0.55, Math.min(3.6, 2.1 * Math.pow(Mat
 export const activeNow = (sp, night) => sp.active === 'chang-vang' || (night ? sp.active === 'dem' : sp.active === 'ngay');
 export const modelId = (sp) => (sp.model ? sp.model.replace(/\.glb$/, '') : null);
 export const FLY_STYLES = ['vo-canh', 'luon', 'bo-nhao', 'lo-lung'];
-export const canFly = (sp) => !!sp.model && FLY_STYLES.includes(sp.flight);
+export const canFly = (sp) => !!sp.model && !sp.stand && FLY_STYLES.includes(sp.flight);
 // loài đi đàn: chữ V hoặc đàn lỏng; n = [ít, nhiều] (chỉ loài có mô hình)
 export const FLOCKS = {
   'ngong-dau-soc': { n: [7, 11], f: 'v' }, 'nhan-bien-bac-cuc': { n: [4, 7], f: 'cloud' }, 'doi-duoi-tu-do': { n: [5, 12], f: 'cloud' },

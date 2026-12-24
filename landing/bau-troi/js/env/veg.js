@@ -5,7 +5,7 @@ import { treeAtlas } from './textures.js';
 import { rng } from './util.js';
 
 const HEAD = `attribute vec4 aBase; varying vec3 vP; varying vec3 vC; varying vec2 vUv;
-uniform float uMeadow, uForest, uTrees, uVillage;
+uniform float uMeadow, uForest, uTrees, uVillage, uGrassH;
 ${NOISE}${WORLD}${LAND}`;
 const FS = (body) => `varying vec3 vP; varying vec3 vC; varying vec2 vUv; uniform sampler2D uTreeMap;
 ${NOISE}${AIR}${LIGHT}
@@ -20,7 +20,8 @@ const GRASS_VS = `${HEAD}
 void main(){
   vec2 w = btTile(aBase.xy, 40., 12.), l = btToLocal(w);
   float s = aBase.z * uMeadow * (1. - btWater(w)) * smoothstep(19., 13., length(l - vec2(0., -12.)) * .9);
-  float t = position.y; vec3 p = position * vec3(1., 1., 1.) * s;
+  if (uGrassH < .9) s *= smoothstep(2.5, 5., length(l - cameraPosition.xz));   // phim: không lá nào to lù lù sát máy
+  float t = position.y; vec3 p = position * vec3(1. + (1. - uGrassH), uGrassH, 1. + (1. - uGrassH)) * s;   // phim sát đất: cỏ thấp, lá bản hơn
   float wind = sin(uBtTime * 2.1 + w.x * .8 + w.y * .6) * .16 + sin(uBtTime * 3.7 + w.x * 2.) * .05;
   p.x += wind * t * t * s; p.z += wind * .6 * t * t * s;
   vP = vec3(l.x, -uAlt + btLand(w) - btDrop(l), l.y) + p;
@@ -107,6 +108,7 @@ function house(THREE) {
 export function createVeg(THREE, scene, U, quality) {
   const mob = quality.mobile, r = rng(11);
   U.uTreeMap = { value: treeAtlas(THREE) };
+  U.uGrassH = { value: 1 };
   const inst = (geo, n, base, vs, fs) => {
     const g = new THREE.InstancedBufferGeometry(); for (const k of Object.keys(geo.attributes)) g.setAttribute(k, geo.attributes[k]);
     const a = new Float32Array(n * 4); for (let i = 0; i < n; i++) a.set(base(i), i * 4);

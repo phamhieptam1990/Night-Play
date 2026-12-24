@@ -11,7 +11,7 @@ export function createLook({ THREE, R, scene, camera, quality }) {
   const col = () => ({ value: new THREE.Color() }), num = (v = 0) => ({ value: v });
   const U = {
     uBtHor: col(), uBtUp: col(), uBtDown: col(), uBtSun: col(), uBtAmb: col(), uBtKey: num(3), uBtSunDir: { value: new THREE.Vector3(...SUN).normalize() },
-    uBtGlow: num(1), uBtTime: num(), uBtDens: num(0.005), uBtNight: num(), uBtStars: num(), uBtCirrus: num(0.6), uBtArc: num(), uBtHead: num(), uBtRim: num(0.9)
+    uBtGlow: num(1), uBtTime: num(), uBtDens: num(0.005), uBtNight: num(), uBtStars: num(), uBtCirrus: num(0.6), uBtArc: num(), uBtHead: num(), uBtRim: num(0.9), uBtMoon: num(1)
   };
   const patch = makePatcher(U), renderer = R.renderer;
   createSky(THREE, scene, U);
@@ -24,7 +24,7 @@ export function createLook({ THREE, R, scene, camera, quality }) {
   const css = (a) => `rgb(${a.map(Math.round).join(', ')})`;
   function sunDir() {
     const d = night ? MOON : SUN, c = Math.cos(head), s = Math.sin(head);
-    U.uBtSunDir.value.set(d[0] * c + d[2] * s, d[1], -d[0] * s + d[2] * c).normalize();
+    U.uBtSunDir.value.set(d[0] * c - d[2] * s, d[1], d[0] * s + d[2] * c).normalize();   // cùng chiều quay với đất (btToLocal)
     // đèn chính chếch trước-trên (viền cánh), đèn hắt từ phía máy để con vật luôn đọc được
     key.position.set(U.uBtSunDir.value.x * 6 + 2, 6, U.uBtSunDir.value.z * 2); fill.position.set(-3, 2.5, 8);
   }

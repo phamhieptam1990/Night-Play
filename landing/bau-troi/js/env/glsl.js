@@ -34,6 +34,7 @@ float btWater(vec2 w){
 float btLand(vec2 w){
   float h = btFbm(w * .019) * uAmp * 2. - uAmp * .42;
   h = max(h, 0.) + btNoise(w * .11) * min(uAmp, 3.) * .28;
+  h += max(btFbm(w * .0085 + 31.) - .46, 0.) * min(uAmp, 5.) * 3.6;   // dãy đồi thoải ở xa cho vùng thấp đỡ phẳng
   if (uPeak > .1) {
     h += uPeak * btDem(w);
     float lim = uAlt - 8., k = lim * .7;            // nén mềm để đỉnh không chạm máy (không cắt phẳng)

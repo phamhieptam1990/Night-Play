@@ -53,7 +53,8 @@ sp.forEach(s => {
     if (s.has3d !== true) bad(w + ': có model thì has3d phải true');
     if (s.modelNote) bi(s.modelNote, w + ' modelNote');
   } else if (s.has3d !== false) bad(w + ': không model thì has3d phải false');
-  if (/cò|hải âu|co-trang|hai-au/i.test(String(s.model))) bad(w + ': không gán mô hình cò/hải âu (đã loại)');
+  // mô hình cò/hải âu cũ đã loại; chỉ nhận mô hình mới dáng đứng (stand: không bay, không đàn)
+  if (!s.stand && /cò|hải âu|co-trang|hai-au/i.test(String(s.model))) bad(w + ': không gán mô hình cò/hải âu (đã loại)');
   if (s.gliderNote === undefined && s.flight === 'luot') bad(w + ': loài lượn cần gliderNote');
   ['vi', 'en'].forEach(l => {
     const f = s.facts && s.facts[l];

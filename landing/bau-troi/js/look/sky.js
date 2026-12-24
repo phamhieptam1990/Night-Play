@@ -8,7 +8,7 @@ export function createSky(THREE, scene, U) {
     vertexShader: 'varying vec3 vDir; varying float vX; void main(){ vec4 v = inverse(projectionMatrix) * vec4(position.xy, 1., 1.);'
       + ' vDir = (inverse(viewMatrix) * vec4(v.xyz / v.w, 0.)).xyz; vX = position.x; gl_Position = vec4(position.xy, 1., 1.); }',
     fragmentShader: `varying vec3 vDir; varying float vX;
-uniform float uBtArc, uBtStars, uBtCirrus, uBtHead;
+uniform float uBtArc, uBtStars, uBtCirrus, uBtHead, uBtMoon;
 ${NOISE}${AIR}
 void main(){
   vec3 rd = normalize(vDir);
@@ -32,9 +32,9 @@ void main(){
   }
   float md = distance(rd, uBtSunDir);
   if (uBtNight > .5) {
-    float disc = smoothstep(.028, .024, md);
+    float disc = smoothstep(.028, .024, md) * uBtMoon;
     c = mix(c, vec3(.86, .9, 1.) * (1.05 - .35 * smoothstep(.45, .7, btFbm(rd.xy * 90.))), disc);
-    c += vec3(.5, .62, .95) * exp(-md * 14.) * .22;
+    c += vec3(.5, .62, .95) * exp(-md * 14.) * .22 * uBtMoon;
   } else c += uBtSun * (smoothstep(.026, .018, md) * 3.5 + exp(-md * 14.) * .1) * uBtGlow;
   gl_FragColor = vec4(c, 1.);
   ${OUT}

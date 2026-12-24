@@ -30,7 +30,14 @@ zj.encounters.forEach(e => {
 });
 const models = rd('models/models.json');
 body += '<h2>Mô hình 3D</h2>\n<p class="mut">Đã tối ưu (giảm lưới, nén, có con được tô lại màu theo đúng loài). Trời, mây, cây, làng và nước do dự án tự dựng bằng mã.</p>\n<ul>';
-models.forEach(m => { body += '<li>“' + esc(m.title) + '”, ' + esc(m.author) + ', ' + esc(m.license) + '. <a href="' + esc(m.sourceUrl) + '" rel="noopener">Nguồn</a>' + (m.note ? '. ' + esc(m.note) : '') + '</li>\n'; });
+models.forEach(m => { body += '<li>“' + esc(m.title) + '”, ' + esc(m.author) + ', ' + esc(m.license) + '. <a href="' + esc(m.sourceUrl) + '" rel="noopener">Nguồn</a>' + (m.note ? '. ' + esc(m.note) : '')
+  + (m.reference ? '. Ảnh tham khảo màu: <a href="' + esc(m.reference.sourceUrl) + '" rel="noopener">“' + esc(m.reference.title) + '”</a>, '
+    + esc(m.reference.author) + ', ' + esc(m.reference.license) : '') + '</li>\n'; });
+body += '</ul>\n';
+const photos = rd('data/photos.json');
+body += '<h2>Ảnh chụp thật trong phim</h2>\n<p class="mut">Loài chưa có mô hình 3D đúng loài dùng ảnh từ Wikimedia Commons (đã thu nhỏ).</p>\n<ul>';
+sp.filter(s => photos[s.id] && !s.model).forEach(s => { body += '<li>' + esc(s.name.vi) + ': ' + photos[s.id].map(p => '<a href="' + esc(p.sourceUrl)
+  + '" rel="noopener">' + esc(p.author.replace(/\s*\(.*$/, '').slice(0, 80) || p.author.slice(0, 80)) + '</a> (' + esc(p.license) + ')').join('; ') + '</li>\n'; });
 body += '</ul>\n';
 const A = (url, title) => link({ url, title });
 body += '<h2>Cảnh núi và trời sao</h2>\n<ul>'

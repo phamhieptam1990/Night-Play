@@ -1,3 +1,17 @@
+# T2: PHIM 39 LOÀI — LÀM TIẾP TỪ ĐÂY (bắt đầu 24/12, chưa commit/deploy)
+Mã: landing/bau-troi/js/cine/, css/bt-cine.css, data/photos.json + img/loai/; dùng engine/cine (chỉ đọc), kp-cine-narr.js.
+Ý chính: máy quay luôn nhìn về -z, xoay CẢ THẾ GIỚI + con vật (đất dạng quạt chỉ có phía trước).
+- [x] 1. ảnh thật 25 loài (scripts/bautroi/build-photos.js + photo-picks.js, 8,8 MB)
+- [x] 2. js/cine + nối trang  - [x] 3. 4 loài mẫu  - [x] 4. đủ 39 đã mở và nhìn (375x553), sửa cỏ/đất sát đất
+- [x] 5. T1b (ruộng/đất, mobile đêm, Kính mờ)  - [x] 6. check-cine/subs/data/contrast  - [ ] 7. ảnh t2-* (chụp lại sau sửa)
+- [x] 8. Góp ý Opus trên 4 loài: bỏ mảng tối sau tên; vườn hoa nhiều lớp (bt-cine-garden.js) thay đất phẳng; đêm trăng + sương; ảnh thật tan mép
+- [x] 9. A2 "Xem thêm": đã nối (kp-more), check-cine kiểm cả danh sách + trước/sau theo nhóm
+- [x] 10. kiểm lại sau engine mới (bỏ phủ tối riêng), nối 3 mô hình mới (đại bàng biển, sếu đầu đỏ, sóc bay; 17 loài 3D, 22 ảnh); sửa forward, xoay sóc bay sang tư thế lượn
+- [x] 11. nối cò trắng, cò thìa (đứng ở nước nông: js/cine/bt-cine-wade.js, species.json `stand`; không bay/đàn); đại bàng, sếu lượn; ghi công ảnh tham khảo; 19 loài 3D; check-data đạt
+- [x] 12. check-cine 39/39 FAIL=0 (375x553 --mem, 667x375), phụ đề vi+en FAIL=0; chụp lại t2-39loai, t2-thietbi. T2 XONG, CHỜ DUYỆT, chưa commit.
+  Điểm yếu: cò trắng còn gờ nhỏ ở cổ ở vài góc; sóc bay xấp xỉ, đuôi có vài lỗ tối; đại bàng/sếu/sóc là mô hình tĩnh; chưa thử máy thật.
+
+---
 # Bầu Trời điện ảnh: mốc (pha T1 = look + env) — xong phần dựng 2026-12-24, CHỜ DUYỆT, CHƯA commit
 - [x] 1. Rà mô hình (bảng cận cảnh scratchpad ba-khu/bt-loai.jpg), thay chuồn chuồn, thêm bói cá, cá chuồn, quạ núi
 - [x] 2. `js/look/` (trời, khí quyển, hậu kỳ)
