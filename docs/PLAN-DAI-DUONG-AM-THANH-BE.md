@@ -2,6 +2,7 @@
 Vì sao: dưới 200 m im lặng + tối, không nhạc, tiếng thật dễ giật mình, chế độ bé chỉ đổi lời kể.
 ## Mọi người
 - [ ] N1. Nhạc nền ấm, liền mạch từ mặt nước tới đáy; xuống sâu trầm/chậm hơn, KHÔNG u ám. User nghe 2–3 bản, chọn rồi mới gắn. Trang nghe thử: scratchpad `nhac/nghe-nhac.html`
+  - CHỐT 2026-12-24 (user giao Opus chọn): mặc định **Overheat**; chế độ bé mặc định **Carefree**; cả 5 bài (thêm Enchanted Journey, Reawakening, Melodie Victoria) chọn được trong Cài đặt > Nhạc nền, có mục Tắt nhạc, nhớ lựa chọn. Đều của Kevin MacLeod, CC BY 4.0: BẮT BUỘC ghi công trong Nguồn. Cân âm lượng giữa các bài, nối vòng chồng mờ ~4 giây. Chi tiết: state-dai-duong/NHAC.md
 - [ ] N2. Tiếng thật: cân độ to (LUFS), vào/ra dần ≥0,8 s, không đỉnh vọt; vẫn chỉ phát khi bấm
 - [ ] N3. Cài đặt: 3 thanh Nhạc / Tiếng biển / Lời kể (GainNode, iOS bỏ qua element.volume); nhạc tự nhỏ khi có lời kể hoặc tiếng thật
 ## Chế độ bé (S.kid)
