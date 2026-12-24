@@ -1,6 +1,6 @@
 # START LẠI (đọc MỖI tệp này, rồi chỉ đọc khối "LÀM TIẾP TỪ ĐÂY" của việc đang dở)
 
-Cập nhật: 25/12 06:16. Opus sửa tệp này mỗi khi một việc đổi trạng thái; giữ dưới 60 dòng, xoá dòng cũ.
+Cập nhật: 25/12 06:30. Opus sửa tệp này mỗi khi một việc đổi trạng thái; giữ dưới 60 dòng, xoá dòng cũ.
 
 ## Luật ngắn
 - User: "làm cho done hết việc tồn đọng, sáng mai thấy kết quả"; tự quyết thiết kế. Trả lời tiếng Việt.
@@ -18,6 +18,7 @@ Cập nhật: 25/12 06:16. Opus sửa tệp này mỗi khi một việc đổi t
 | A4 + B2 xong, đang sửa 7 điểm (diều hâu, kền kền, bướm đốm xanh, giun, khỉ đột...) rồi commit 4 khu | game | docs/STATE-TIM-3D.md | a1dd5ef17e030ca5a |
 | Tin học b19 (rồi b17, b21; dừng duyệt từng bài) | game-tinhoc | docs/STATE-TINHOC-DOT1-D.md | a3585c7f538df5a51 |
 | Tin học b04 (rồi b06, b01; dừng duyệt từng bài) | game-tinhoc | docs/STATE-TINHOC-DOT1-A.md | abcc48b4bd898d2d1 |
+| Vũ Trụ + Titanic: hover nút Home theme sáng, phụ đề trong suốt, kiểm bản gộp 4c8d3ec6 | game-hemattroi | docs/STATE-VUTRU-HE-MAT-TROI.md | aa339384e5ec7667c |
 
 ## Đang chờ Opus
 - (trống)
@@ -28,7 +29,7 @@ Cập nhật: 25/12 06:16. Opus sửa tệp này mỗi khi một việc đổi t
 6. Vũ Trụ: không WebGL thì kẹt màn tải 8% (game-hemattroi, vt-renderer/vt-loading).
 
 ## Chờ user
-- Deploy Vũ Trụ (Hệ Mặt Trời điện ảnh + sự kiện): ĐÃ duyệt, nhánh vu-tru-dien-anh, main là tổ tiên nên gộp thẳng. Bump sw v1076. User nói "deploy vũ trụ". Việc nhỏ còn lại: không WebGL thì trang kẹt ở tải 8% (nghi có từ bản gốc).
+- Deploy Vũ Trụ (Hệ Mặt Trời điện ảnh + sự kiện + phụ đề trong suốt Vũ Trụ/Titanic): nhánh vu-tru-dien-anh (đã gộp phu-de-tran-man), chờ việc hover xong, main là tổ tiên nên gộp thẳng. Bump sw v1076. User nói "deploy vũ trụ". Việc nhỏ còn lại: không WebGL thì trang kẹt ở tải 8% (nghi có từ bản gốc).
 - (nhánh cũ, đã nằm trong nhánh trên) siêu trăng (nếu user cần gấp trước 08:00): ĐÃ duyệt, 231 phép kiểm đạt, commit trên nhánh vu-tru-su-kien (worktree game-sukien, tách từ main e95e3657, main chưa đổi). Thẻ tự tắt 08:00 sáng 25/12. User nói "deploy vũ trụ" thì gộp vào main, bump sw v1076, push, deploy.
 - Giọng chữ cái: user cho đẩy R2, ĐÃ TẢI 52 mp3 + index.json 25/12 06:15 (bản cũ lưu ở giong-chu-cai/r2-truoc-25-12). CÒN: deploy learn/voice*.js (a4b81522 + commit sửa _v chữ b) lên main, chờ user. Nghe và chọn lại nếu cần: luu-phien-24-12/giong-chu-cai/nghe-thu.html. User dán lựa chọn (vd "o=2; pờ=3") thì:
   cd luu-phien-24-12/cong-cu/asr && ./venv/bin/python ap_dung.py "<lựa chọn>" && ./venv/bin/python trang.py && ./venv/bin/python ../../giong-chu-cai/tao-tai-len.py
