@@ -1,6 +1,6 @@
 # START LẠI (đọc MỖI tệp này, rồi chỉ đọc khối "LÀM TIẾP TỪ ĐÂY" của việc đang dở)
 
-Cập nhật: 24/12 23:50. Opus sửa tệp này mỗi khi một việc đổi trạng thái; giữ dưới 60 dòng, xoá dòng cũ.
+Cập nhật: 25/12 02:05 (4 agent đã nối lại sau reset 02:00). Opus sửa tệp này mỗi khi một việc đổi trạng thái; giữ dưới 60 dòng, xoá dòng cũ.
 
 ## Luật ngắn
 - User: "làm cho done hết việc tồn đọng, sáng mai thấy kết quả"; tự quyết thiết kế. Trả lời tiếng Việt.
@@ -16,14 +16,15 @@ Cập nhật: 24/12 23:50. Opus sửa tệp này mỗi khi một việc đổi t
 | Việc | Thư mục (dưới /Users/lap60775/a4b) | Mốc | Agent |
 |---|---|---|---|
 | Hệ Mặt Trời điện ảnh | game-hemattroi | docs/STATE-VUTRU-HE-MAT-TROI.md | a05b2f7e245a69fb0 |
-| B1 tìm 3D loài Việt Nam | game | docs/STATE-TIM-3D.md | a20724e0edcfe3964 |
+| B1: đã duyệt, còn sửa đuôi 3 loài voọc rồi commit phần rung-xanh | game | docs/STATE-TIM-3D.md | a20724e0edcfe3964 |
+| D2 phim Lòng Đất + Xem thêm | game | docs/state-3-khu/LD.md | a1296ca1621d96dbb |
 | T2 phim Bầu Trời + Xem thêm | game | docs/state-3-khu/BT.md | acf85390ea024abca |
 
 ## Đang chờ Opus
 - (trống)
 
 ## Kế tiếp, theo thứ tự
-1. D2 phim Lòng Đất + Xem thêm: nối a1296ca1621d96dbb, mốc docs/state-3-khu/LD.md (phần dở nằm trong cây game).
+1. (D2 đã chạy lúc 23:58; T2 đang nối 5 mô hình mới ở luu-phien-24-12/mo-hinh-moi/bau-troi.)
 2. Sổ mới b03 (game-tinhoc): docs/TINHOC-SO-TAY-MOI.md. Kèm sửa nhỏ b20: trang mã ở máy thấp cảnh chỉ 25-40% cao, quả trong bình chồng nhau khó đếm; extra-b09.js, extra-b03.js còn dùng #bkT.
 3. S5 Titanic, nhãn che nút ở rov 568x320: game-titanic/docs/STATE-PHU-DE-TRAN-MAN.md.
 4. A4 Xem thêm Đại Dương; B2, B3 tìm 3D: docs/PLAN-LOAI-CHUA-CO-3D.md.
