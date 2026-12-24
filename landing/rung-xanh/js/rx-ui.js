@@ -16,7 +16,7 @@ import { range, activeNow } from './rx-alias.js';
 
 export function initUI(species, scene, layers, { extras, ambient, night, narr }) {
   const root = h('div', { class: 'kp-ui2', id: 'kp-ui' }); document.body.append(root);
-  const back = h('a', { class: 'kp-circ kp-back', href: '/', 'aria-label': t('nav.home') }, icon('back'));
+  const back = h('a', { class: 'kp-circ kp-back', href: S.lang === 'en' ? '/en/' : '/', 'aria-label': t('nav.home'), title: t('nav.home') }, icon('home'));
   const layerSpan = h('span', { role: 'button', tabindex: '0', class: 'rx-layer-btn' }), navt = h('div', { class: 'kp-navt kp-in', 'aria-live': 'polite' }, layerSpan);
   const tod = h('button', { class: 'kp-circ rx-tod', type: 'button' }), region = h('button', { class: 'rx-region', type: 'button' });
   const mascot = h('img', { class: 'kp-mascot', src: 'img/mascot.svg', alt: '', width: '64', height: '64' }); mascot.addEventListener('error', () => mascot.remove());
@@ -70,7 +70,7 @@ export function initUI(species, scene, layers, { extras, ambient, night, narr })
   root.prepend(back, h('div', { class: 'rx-top' }, navt, region), mascot); root.append(tod, emptyHint);
   paintTod(); paintRegion(); applyAll(); document.title = t('app.title');
   onLang(() => { layerSpan.textContent = layerName(layerAt(bar.height).id); bar.refresh(); card.rebuild(); paintTod(); paintRegion(); treeIcon(); back.setAttribute('aria-label',
-    t('nav.home')); document.title = t('app.title'); emptyHint.textContent = t('rx.emptyHere'); });
+    t('nav.home')); back.title = t('nav.home'); back.href = S.lang === 'en' ? '/en/' : '/'; document.title = t('app.title'); emptyHint.textContent = t('rx.emptyHere'); });
   // chạm vào cảnh = gặp con vật (bỏ qua khi kéo máy quay)
   const cv = document.getElementById('kp-canvas'); let d0 = null;
   cv.addEventListener('pointerdown', (e) => { d0 = [e.clientX, e.clientY, performance.now()]; });

@@ -14,7 +14,7 @@ Mốc sạch: commit `b51684e9` trên máy ở `daiduong` (KHÔNG push). 3 agent
 - [x] B2 việc 8 (user báo): phụ đề trễ hơn giọng → dùng mốc câu thật (audio/<lang>/manifest.json, scripts/shared/do-moc-cau.py), không chia theo số chữ; lệch cho phép -0,2..+0,05 s. Titanic làm cùng cách ở worktree game-titanic.
 - [x] (Opus đã xem ảnh, commit) F. Thẻ loài (user 24/12): ✕ cố định góc trên thay nút "Đóng thẻ" giữa nội dung; Nguồn gập lại, bấm mới hiện; bố cục gọn. Mốc docs/state-dai-duong/THE.md.
 - [ ] I. Chạm con vật thì phản ứng (user đồng ý 24/12): docs/PLAN-CHAM-CON-VAT.md; ĐANG LÀM C0–C2 (6 loài), mốc docs/state-dai-duong/CHAM.md; xong cho user thử.
-- [ ] K. Nút Home hình ngôi nhà cho 4 trang động vật: đang làm (kp-dom.js + 4 tệp ui).
+- [x] K. Nút Home hình ngôi nhà cho 4 trang động vật: xong, commit.
 - [ ] M. Gắn landing/giong-ke/ (nhánh giong-ke) + phụ đề khớp mốc vào Rừng Xanh, Bầu Trời, Lòng Đất, Đại Dương: chưa giao.
 - [ ] L. Nháp lời kể cho loài còn thiếu (Đại Dương 25, Rừng Xanh 18, Bầu Trời 3; Lòng Đất đủ): docs/state-dai-duong/LOI-KE-THEM.md. User duyệt lời → build-narration → sinh giọng ke (và nhe).
 - [ ] G. Âm thanh êm + chế độ bé (user duyệt 24/12): docs/PLAN-DAI-DUONG-AM-THANH-BE.md. N1 đã có 5 bản, CHỜ USER CHỌN (docs/state-dai-duong/NHAC.md); phần còn lại SAU B2.

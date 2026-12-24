@@ -20,7 +20,7 @@ import { createAmbient } from './bt-ambient.js';
 export function initUI(species, scene, zones, { extras, night, narr }) {
   const root = h('div', { class: 'kp-ui2', id: 'kp-ui' }); document.body.append(root);
   const zname = (id) => tr(zones.byId[id]?.name);
-  const back = h('a', { class: 'kp-circ kp-back', href: '/', 'aria-label': t('nav.home') }, icon('back'));
+  const back = h('a', { class: 'kp-circ kp-back', href: S.lang === 'en' ? '/en/' : '/', 'aria-label': t('nav.home'), title: t('nav.home') }, icon('home'));
   const zoneSpan = h('span', { role: 'button', tabindex: '0', class: 'bt-layer-btn' }), navt = h('div', { class: 'kp-navt kp-in', 'aria-live': 'polite' }, zoneSpan);
   const tod = h('button', { class: 'kp-circ bt-tod', type: 'button' }), region = h('button', { class: 'bt-region', type: 'button' });
   const mascot = h('img', { class: 'kp-mascot', src: 'img/mascot.svg', alt: '', width: '64', height: '64' }); mascot.addEventListener('error', () => mascot.remove());
@@ -82,7 +82,7 @@ export function initUI(species, scene, zones, { extras, night, narr }) {
   dock.mark('dive'); iconFix();
   root.prepend(back, h('div', { class: 'bt-top' }, navt, region), mascot); root.append(tod, emptyHint, flyBtn); paintTod(); paintRegion(); paintFly(); applyAll(); document.title = t('app.title');
   onLang(() => { zoneSpan.textContent = zname(zoneAt(bar.height).id); bar.refresh(); hud.refresh(); card.rebuild(); paintTod(); paintRegion(); paintFly(); iconFix(); flight?.ui.label();
-    back.setAttribute('aria-label', t('nav.home'));
+    back.setAttribute('aria-label', t('nav.home')); back.title = t('nav.home'); back.href = S.lang === 'en' ? '/en/' : '/';
     document.title = t('app.title'); emptyHint.textContent = t('bt.emptyHere'); });
   const cv = document.getElementById('kp-canvas'); let d0 = null;
   cv.addEventListener('pointerdown', (e) => { d0 = [e.clientX, e.clientY, performance.now()]; });

@@ -27,7 +27,7 @@ export function initUI(species, scene, zones, { extras, narr }) {
   const root = h('div', { class: 'kp-ui2', id: 'kp-ui' });
   document.body.append(root);
   const zname = (id) => tr(zones.byId[id]?.name);
-  const back = h('a', { class: 'kp-circ kp-back', href: '/', 'aria-label': t('nav.home') }, icon('back'));
+  const back = h('a', { class: 'kp-circ kp-back', href: S.lang === 'en' ? '/en/' : '/', 'aria-label': t('nav.home'), title: t('nav.home') }, icon('home'));
   const zoneSpan = h('span', { role: 'button', tabindex: '0', class: 'ld-layer-btn' }),
     navt = h('div', { class: 'kp-navt kp-in', 'aria-live': 'polite' }, zoneSpan),
     region = h('button', { class: 'ld-region', type: 'button' });
@@ -285,7 +285,7 @@ export function initUI(species, scene, zones, { extras, narr }) {
     hud.refresh();
     card.rebuild();
     paintRegion();
-    back.setAttribute('aria-label', t('nav.home'));
+    back.setAttribute('aria-label', t('nav.home')); back.title = t('nav.home'); back.href = S.lang === 'en' ? '/en/' : '/';
     document.title = t('app.title');
     emptyHint.textContent = t('ld.emptyHere');
   });
