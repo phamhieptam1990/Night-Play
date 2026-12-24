@@ -26,7 +26,7 @@ Sinh từ scripts/{titanic,daiduong,rungxanh,bautroi,longdat}/build-narration.js
 - Chạy lại được: bỏ qua clip trùng chữ+giọng+gap (h); đổi một trong số đó thì tự sinh lại.
 
 ## Titanic (24/12): mã XONG, commit trên nhánh giong-ke (worktree game-titanic)
-- [ ] Khi titanic en sinh đủ 124: chép landing/titanic/audio/ke sang worktree, chạy `check-giong-ke.js --only=lechUI,lechMoiClip`, commit mp3.
+- [x] (xong, commit trên nhánh giong-ke, check đạt) Khi titanic en sinh đủ 124: chép landing/titanic/audio/ke sang worktree, chạy `check-giong-ke.js --only=lechUI,lechMoiClip`, commit mp3.
 - [ ] 5 clip en giọng cũ chưa có mốc: zone-crows-nest, night-t-15-0005, night-t-15-0830, voyage-route, role-hang-ba-3.
 - [ ] Đẩy R2 (audio-r2.js titanic, cần --go) + bump sw + deploy: chờ user bảo.
 - [ ] Gắn landing/giong-ke/ vào 4 trang động vật: hướng dẫn ở game-titanic/docs/STATE-GIONG-KE.md; đợi B2 xong.
