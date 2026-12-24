@@ -13,30 +13,24 @@ html[data-kp-theme="glass"] {
 html[data-kp-theme="glass"] :is(.kp-ui2, .kp-scrim, .kp-toast, .kp-load) { text-shadow: 0 1px 2px rgba(0, 0, 0, .45); }
 html[data-kp-theme="glass"] :is(.kp-dock, .kp-navt span, .kp-circ, .kp-dpill, .kp-toast) { box-shadow: var(--shadow); }
 html[data-kp-theme="glass"] .kp-sheet { -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: var(--shadow); border: .5px solid var(--separator); }
-html[data-kp-theme="glass"] .kp-cells, html[data-kp-theme="glass"] .kp-rows { box-shadow: inset 0 0 0 .5px var(--separator); }
+html[data-kp-theme="glass"] .kp-cells { box-shadow: inset 0 0 0 .5px var(--separator); }
 html[data-kp-theme="glass"] .kp-load { background: #0b0f1a; }
 html[data-kp-theme="glass"] .kp-card-nav { background: rgba(14, 22, 44, .92); }
 /* đang mở bảng: các kính phía sau thôi làm mờ (tránh chồng nhiều lớp blur trên cảnh 3D đang chạy) */
-html[data-kp-theme="glass"] body:has(.kp-scrim) :is(.kp-dock, .kp-navt span, .kp-circ, .kp-dpill, .kp-card, .dd-cine-bottom, .dd-cine-btn) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+html[data-kp-theme="glass"] body:has(.kp-scrim) :is(.kp-dock, .kp-navt span, .kp-circ, .kp-dpill, .kp-card, .dd-cine-pill, .dd-cine-btn) { -webkit-backdrop-filter: none; backdrop-filter: none; }
 
-/* phim: mặc định (Tối) ở dd-cine.css. Sáng = tấm trắng chữ đen; Kính mờ = một tấm kính chứa phụ đề + nút. */
+/* phim: mặc định (Tối) ở dd-cine.css. Sáng = tấm trắng chữ đen; Kính mờ = phụ đề và nút là kính. Nền chỉ ôm phụ đề, không phủ khối dưới. */
 html[data-kp-theme="light"] .kp-ui2 .dd-cine-top .dd-cine-btn, html[data-kp-theme="light"] .kp-ui2 .dd-cine-bar .dd-cine-btn[aria-pressed] {
   background: var(--material); color: var(--label); text-shadow: none; }
 html[data-kp-theme="light"] .kp-ui2 .dd-cine-bar .dd-cine-btn { background: var(--material); color: var(--label); border: .5px solid var(--separator); text-shadow: none; }
 html[data-kp-theme="light"] .dd-cine-top { background: none; }
-html[data-kp-theme="light"] .dd-cine-bottom { color: var(--label); text-shadow: none; background: linear-gradient(rgba(248, 249, 252, 0), rgba(248, 249, 252, .9) 26px, rgba(248, 249, 252, .95)); }
-html[data-kp-theme="light"] :is(.dd-cine-sci, .dd-cine-fact) { color: var(--label-2); }
-html[data-kp-theme="light"] .dd-cine-fk { color: var(--tint-ink); }
-html[data-kp-theme="light"] .dd-cine-credit { color: var(--label-2); }
+html[data-kp-theme="light"] .dd-cine-pill { background: rgba(248, 249, 252, .94); color: var(--label); text-shadow: none; }
+html[data-kp-theme="light"] .dd-cine-pill i { color: #3a3f4a; }
 html[data-kp-theme="glass"] .kp-ui2 .dd-cine-btn, html[data-kp-theme="glass"] .kp-ui2 .dd-cine-btn[aria-pressed="true"] {
   background: var(--material); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border: .5px solid var(--separator); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28); }
 html[data-kp-theme="glass"] .dd-cine-top { background: none; }
-html[data-kp-theme="glass"] .dd-cine-bottom { left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right)); bottom: max(8px, env(safe-area-inset-bottom));
-  padding: 14px 12px 10px; border-radius: 24px; background: var(--material); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border: .5px solid var(--separator);
-  box-shadow: var(--shadow); }
-html[data-kp-theme="glass"] .kp-ui2 .dd-cine-bar .dd-cine-btn { background: rgba(12, 22, 44, .66); -webkit-backdrop-filter: none; backdrop-filter: none; }
-html[data-kp-theme="glass"] :is(.dd-cine-sci, .dd-cine-fact, .dd-cine-credit, .dd-cine-fk) { color: #e6f2fb; }
-@media (orientation: landscape) { html[data-kp-theme="glass"][data-kp-card="1"] .dd-cine-bottom { right: calc(min(46vw, 400px) + 20px); } }
+html[data-kp-theme="glass"] .dd-cine-pill { background: var(--material); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border: .5px solid var(--separator); box-shadow: var(--shadow); }
+html[data-kp-theme="glass"] .dd-cine-pill i { color: #e6f2fb; }
 
 /* đường lui nền đặc: giảm trong suốt, Tiết kiệm pin, trình duyệt không có backdrop-filter */
 @media (prefers-reduced-transparency: reduce) {
@@ -46,3 +40,6 @@ html[data-kp-theme="glass"][data-kp-battery="1"] { --material: #18213a; --sheet-
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   html[data-kp-theme="glass"] { --material: rgba(20, 28, 50, .95); --sheet-bg: #121a30; --grouped: #121a30; --cell: #222c48; }
 }
+
+/* thẻ loài: câu "Mô hình minh hoạ…" nằm ngay dưới ô số liệu */
+.kp-card .dd-model-note { margin: 8px 0 0; }

@@ -8,8 +8,12 @@ Mốc sạch: commit `b51684e9` trên máy ở `daiduong` (KHÔNG push). 3 agent
 - [ ] A. Vá Tin học T0: worktree `/Users/lap60775/a4b/game-tinhoc`, nhánh `tinhoc-va` tách từ main. Mốc: `/Users/lap60775/a4b/game-tinhoc/docs/STATE-TINHOC-VA.md`.
 - [x] B. Đại Dương §8 mục 1-6: xong, Opus đã xem ảnh, đã commit.
 - [ ] B2. Sửa sót (cánh cụt hoàng đế, 2 mô hình cá ốc thiếu, bụi rạn, desktop + màn ngang): mốc docs/state-dai-duong/P6.md.
+- [ ] B2 việc 7 (user 24/12): tiêu đề điện ảnh CHỈ hiện lúc giới thiệu loài; tan hẳn rồi mới kể, khi kể chỉ còn phụ đề (dòng chính + dòng dịch kiểu Vũ Trụ), khối thông tin dời vào thẻ ⓘ. Áp cho cả đổi vùng.
+- [ ] B2 việc 8 (user báo): phụ đề trễ hơn giọng → dùng mốc câu thật (audio/<lang>/manifest.json, scripts/shared/do-moc-cau.py), không chia theo số chữ; lệch cho phép -0,2..+0,05 s. Titanic làm cùng cách ở worktree game-titanic.
+- [x] (Opus đã xem ảnh, commit) F. Thẻ loài (user 24/12): ✕ cố định góc trên thay nút "Đóng thẻ" giữa nội dung; Nguồn gập lại, bấm mới hiện; bố cục gọn. Mốc docs/state-dai-duong/THE.md.
+- [ ] G. Âm thanh êm + chế độ bé (user duyệt 24/12): docs/PLAN-DAI-DUONG-AM-THANH-BE.md. N1 tìm nhạc đang chạy; phần còn lại SAU B2.
 - [x] (chờ user duyệt; Opus đã sửa 2 dữ kiện sai: đốm ngực cánh cụt, mắt mực) D. Nháp lời kể mới Đại Dương: docs/state-dai-duong/LOI-KE-MOI.md (chỉ nháp, chờ user duyệt).
-- [x] (chờ user nghe, chưa duyệt) C. Giọng kể G0: `scripts/shared/gen-giong-ke.py`, clip thử ở scratchpad phiên 221197755476 `giong/`. Mốc: docs/state-dai-duong/GIONG.md.
+- [x] (user đã chốt giọng; đang sinh hàng loạt + làm UI Titanic) C. Giọng kể G0: `scripts/shared/gen-giong-ke.py`, clip thử ở scratchpad phiên 221197755476 `giong/`. Mốc: docs/state-dai-duong/GIONG.md.
 **Start lại:** chỉ đọc mục này + tệp mốc của việc chưa tích; agent cũ mất thì giao 1 agent Sonnet mới cho mỗi việc dở ("đọc tệp mốc, làm tiếp mục chưa tích"), không làm lại mục đã tích.
 Sau đó: Opus duyệt ảnh + diff, commit trên máy; Tin học T1 (3 bài mẫu b03, b05, b20) trong worktree game-tinhoc; user nghe giọng rồi mới sinh hàng loạt. Push/deploy chỉ khi user bảo.
 
@@ -19,6 +23,7 @@ Sau đó: Opus duyệt ảnh + diff, commit trên máy; Tin học T1 (3 bài m�
 - User: bấm từng loài phải quay phim loài đó + giới thiệu, ở lại tới khi user muốn "Về đại dương".
 - User: lúc loài xuất hiện phải có góc máy xoay khám phá quanh nó (360°).
 - User: đủ theme Sáng/Tối/Kính mờ (`glass`, chuẩn như rubik/titanic/trang chủ), chỉ đổi giao diện, cảnh 3D giữ nguyên. Đã giao P3a.
+- User (24/12): khi kể chuyện chỉ hiện phụ đề, không tiêu đề, không khối thông tin.
 - User: tiêu đề phải là tiêu đề điện ảnh (thẻ tên lớn, chữ hoa mảnh giãn rộng, hiện trong cú xoay rồi tan; cùng hệ cho mở trang và đổi vùng). Đã giao P3a, làm sau theme.
 - Thiết kế đầy đủ: docs/PLAN-DAI-DUONG-DIEN-ANH.md (chỉ đọc mục cần: §3 luật hình, §4 ngân sách, §6 phim loài).
 

@@ -9,7 +9,7 @@ const fmtLen = (m) => { const f = (n) => n.toLocaleString(S.lang === 'vi' ? 'vi-
 const credit = (m, label, linkText) => h('li', null, h('b', null, label + ': '), `“${m.title}” — ${m.author}, ${m.license}. `, h('a', { href: m.sourceUrl, target: '_blank',
   rel: 'noopener' }, linkText || 'nguồn'));
 export async function createCardExtras(store, narr) {
-  let filmCredits = null;
+  let filmCredits = null, filmNote = null;
   let sounds = {};
   try { for (const s of await (await fetch('audio/sounds.json')).json()) sounds[s.speciesId] = s; } catch (e) { sounds = {}; }
   let audio = null, playing = null;
@@ -33,7 +33,7 @@ export async function createCardExtras(store, narr) {
     return mk();
   }
   return {
-    setFilmCredits(fn) { filmCredits = fn; },
+    setFilmCredits(fn, noteOf) { filmCredits = fn; filmNote = noteOf; },
     stop, has: (sp) => !!sounds[aliasOf(sp).sound],
     // phim từng loài: phát/tắt tiếng thật (nhỏ hơn trong thẻ); trả về true khi đang phát
     toggle(sp) { const id = aliasOf(sp).sound; if (!sounds[id]) return false; if (playing === id) stop(); else start(id, 0.5); return playing === id; },
@@ -43,7 +43,9 @@ export async function createCardExtras(store, narr) {
       const row = (label, v, cls) => h('div', { class: 'dd-cmp-row' }, h('span', { class: 'dd-cmp-l' }, label),
         h('span', { class: 'dd-cmp-bar' }, h('i', { class: cls, style: `width:${Math.max(2, (v / mx) * 100)}%` })),
         h('span', { class: 'dd-cmp-v' }, fmtLen(v)));
+      const m = store.meta[al.model], note = (m && sp.modelNote ? tr(sp.modelNote) : '') || filmNote?.(sp) || '';
       return [
+        note ? h('p', { class: 'dd-model-note' }, note) : null,
         h('section', { class: 'kp-grp dd-cmp', role: 'img', 'aria-label': t('dd.cmpAlt', { name, len: fmtLen(L) }) }, h('h3', { class: 'kp-grp-t' }, t('dd.compare')), row(t('dd.diver'),
           DIVER_M, 'dd-diver'), row(name, L, 'dd-sp')),
         narr?.has('sp-' + sp.id) ? h('div', { class: 'dd-snd-wrap' }, narr.button('sp-' + sp.id)) : null,
@@ -56,8 +58,7 @@ export async function createCardExtras(store, narr) {
       const extra = filmCredits?.(sp) || [];
       items.push(...extra.map((c) => credit(c, t(c.label))));
       if (s) items.push(credit(s, t('dd.audio')));
-      const note = m && sp.modelNote ? h('p', { class: 'dd-model-note' }, tr(sp.modelNote)) : null;
-      return items.length ? [h('section', { class: 'kp-grp' }, h('h3', { class: 'kp-grp-t' }, t('dd.credits')), note, h('ul', { class: 'kp-srcs' }, items))] : [];
+      return items.length ? [h('section', { class: 'kp-grp' }, h('h3', { class: 'kp-grp-t' }, t('dd.credits')), h('ul', { class: 'kp-srcs' }, items))] : [];
     }
   };
 }
