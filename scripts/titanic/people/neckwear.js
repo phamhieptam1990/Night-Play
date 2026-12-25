@@ -22,17 +22,18 @@ function ray(parts, c, d, max) {
   return best;
 }
 // vòng chân cổ cứng: cao hơn ở gáy; bán kính là đường trơn (chuỗi cos) bao ngoài cổ thật
-function neckRing(head, L, neckZ, front, back, h) {
+// snug: cổ ôm sát (bỏ mẫu sát chân cổ nơi cơ thang loe ra, chỉ chừa một phần độ dư) để không thành "vòng đeo cổ"
+function neckRing(head, L, neckZ, front, back, h, snug) {
   const yb = (a) => L.chinY + front + (back - front) * (1 - Math.cos(a)) / 2;
   const N = 48, s = Array.from({ length: N }, (_, i) => {
     const a = (i / N) * TAU; let r = 0;
-    for (const k of [0.05, 0.35, 0.65, 0.95]) r = Math.max(r, P.radius([head], 0, yb(a) + h * k, neckZ, a, 1.02) * (k > 0.8 ? 0.96 : 1));
+    for (const k of snug ? [0.4, 0.65, 0.95] : [0.05, 0.35, 0.65, 0.95]) r = Math.max(r, P.radius([head], 0, yb(a) + h * k, neckZ, a, 1.02) * (k > 0.8 ? 0.96 : 1));
     return r || 0.6;
   });
   const co = [0, 1, 2, 3].map((n) => (s.reduce((m, r, i) => m + r * Math.cos((n * i * TAU) / N), 0) * (n ? 2 : 1)) / N);
   const fit = (a) => co.reduce((m, c, n) => m + c * Math.cos(n * a), 0);
   const slack = Math.max(0, ...s.map((r, i) => r - fit((i / N) * TAU)));
-  return { yb, h, r: (a) => fit(a) + slack + 0.045 };
+  return { yb, h, r: (a) => fit(a) + slack * (snug ? 0.3 : 1) + (snug ? 0.012 : 0.045) };
 }
 // lưới bao: cho (a, t) → điểm; t = 0 ở chân cổ, t = 1 ở mép dưới
 function envelope(head, main, L, neckZ, ring) {

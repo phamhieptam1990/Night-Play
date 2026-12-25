@@ -16,7 +16,7 @@ const gentleman = {
   clothes: [{ asset: 'male_elegantsuit01', slot: 'main', paint: { tint: '#5b5450', contrast: 0.25, grain: 0.14 } },
     { asset: 'shoes04', slot: 'shoes', paint: { mul: [0.55, 0.5, 0.48] } }],
   hat: { make: 'bowler' }, extras: ['chain', 'vestbuttons'],
-  yoke: { height: 0.36, gap: 0.16, wings: true, collar: '#e8e4da', collarShade: '#d5d0c4', shirt: '#ddd8cc', tie: '#6a2a36', vest: '#8d7553', open: (L) => gentOpen(L),
+  yoke: { height: 0.36, snug: true, gap: 0.16, wings: true, collar: '#e8e4da', collarShade: '#d5d0c4', shirt: '#ddd8cc', tie: '#6a2a36', vest: '#8d7553', open: (L) => gentOpen(L),
     v: 0.46, brk: -1.05, shirtBrk: -0.8, lapel: 0.34, fall: 0.2, coat: '#5b5450', lapelColor: '#6b635d', seam: '#2e2926' },
   style: (L) => ({ folds: 1.1, crease: true, main: [G.front({ top: L.neckY - 0.33, brk: L.shY - 1.05, v: 0.5, shirt: '#ddd8cc', tie: '#4a2630', lapel: 0.3,
     open: gentOpen(L), vest: '#8d7553', pocket: L.waist + 0.62 }),
@@ -50,9 +50,9 @@ const officer = {
   clothes: [{ asset: 'toigo_male_double-breasted_suit', slot: 'main', drop: (n, lo, hi) => buttons(n) || (hi[1] > 6.6 && n < 1000), paint: { tint: '#252e4a', contrast: 0.2, grain: 0.12 } },
     { asset: 'shoes04', slot: 'shoes', paint: { mul: [0.3, 0.3, 0.32] } }],
   extras: ['cap', 'buttons', 'stripes'],
-  yoke: { height: 0.34, gap: 0.13, wings: true, collar: '#e8e5dc', collarShade: '#d3d0c6', shirt: '#e6e2d8', tie: '#15161d', v: 0.46, brk: -0.85, lapel: 0.36, fall: 0.2,
+  yoke: { height: 0.34, snug: true, gap: 0.13, wings: true, collar: '#e8e5dc', collarShade: '#d3d0c6', shirt: '#e6e2d8', tie: '#15161d', v: 0.46, brk: -0.85, lapel: 0.36, fall: 0.2,
     coat: '#252e4a', lapelColor: '#2f395a', seam: '#10142a' },
   style: (L) => ({ folds: 1.0, crease: true, main: [G.front({ top: L.neckY - 0.33, brk: L.shY - 0.85, v: 0.5, shirt: '#e6e2d8', tie: '#0e0f14', lapel: 0.34 }),
     G.seams([[-0.72, L.shY - 0.8, -0.72, L.waist - 0.6], [0.6, L.waist - 0.05, 1.2, L.waist], [-0.9, L.waist - 0.05, -1.3, L.waist]])] })
 };
-module.exports = [gentleman, lady, stoker, officer];
+module.exports = [gentleman, lady, stoker, officer, ...require('./spec2')];

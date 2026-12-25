@@ -6,8 +6,8 @@ function landmarks(head, eyes, J) {
   const mid = (a) => (Math.min(...side.map((v) => v[a])) + Math.max(...side.map((v) => v[a]))) / 2;
   const eyeX = mid(0), eyeY = mid(1), eyeZ = mid(2);
   let tip = [0, 0, -9]; for (const v of head.v) if (Math.abs(v[0]) < 0.12 && v[1] < eyeY - 0.15 && v[1] > eyeY - 0.7 && v[2] > tip[2]) tip = v;
-  const neck = J('neck_01'), shoulder = J('upperarm_l'), waist = J('spine_01')[1] + 0.35, hip = J('thigh_l')[1];
-  return { top, eyeX, eyeY, eyeZ, noseY: tip[1], noseZ: tip[2], mouthY: tip[1] - 0.305, chinY: tip[1] - 0.73, neckY: neck[1], shX: shoulder[0], shY: shoulder[1], waist, hip };
+  const knee = J('calf_l')[1], neck = J('neck_01'), shoulder = J('upperarm_l'), waist = J('spine_01')[1] + 0.35, hip = J('thigh_l')[1];
+  return { top, eyeX, eyeY, eyeZ, noseY: tip[1], noseZ: tip[2], mouthY: tip[1] - 0.305, chinY: tip[1] - 0.73, neckY: neck[1], shX: shoulder[0], shY: shoulder[1], waist, hip, knee };
 }
 const EYE_DROP = 0.017, BLINK = 0.028;   // khép mắt do vạt mí ở facebits.js lo, mí thật chỉ nhích nhẹ
 // đường chân tóc theo góc quanh đầu (0 = giữa trán, π = gáy): độ cao so với mắt
@@ -17,10 +17,10 @@ const HAIRLINE = {
 };
 function hairMask(L, kind) {
   const keys = HAIRLINE[kind];
-  return (x, y, z, jitter = 0) => {
+  return (x, y, z, jitter = 0, soft = 0.06) => {
     const th = Math.atan2(Math.abs(x), z - (L.eyeZ - 0.9));
     if (kind === 'man' && Math.abs(x) > 0.75 && y < L.eyeY + 0.22 && y > L.eyeY - 0.62 && z > L.eyeZ - 1.25 && z < L.eyeZ - 0.55) return 0;
-    return step(-0.06, 0.06, y - (L.eyeY + table(keys, th)) + jitter);
+    return step(-soft, soft, y - (L.eyeY + table(keys, th)) + jitter);
   };
 }
 function shapeHead(head, L, spec, hat) {

@@ -1,5 +1,6 @@
 // Cột buồm trước + tổ chim (crow's nest): nhìn từ thùng quan sát ~19 m trên boong mũi, chuông đồng treo trước thùng (ba tiếng = vật ở phía trước), thang sắt trong cột, dây néo xuống mạn,
 // boong mũi có hầm hàng số 1, cần cẩu và cột chống; nơi hai quan sát viên báo "tảng băng" lúc 23:39 (places.json). Dựng thủ tục; biển/trời do cảnh ngoài vẽ.
+import { markPost } from './tt-int-seats.js';
 import { make3 } from './tt-int-kit3.js';
 
 const OX = 94,
@@ -66,9 +67,11 @@ export function build(THREE, ctx) {
   K.lamp(-1, 3.5, 3, 35, 22, 0);
   K.lamp(14, 3.5, -3, 20, 18, 0);
   // đi lại: thùng quan sát (nhỏ), lối xuống là cửa sang boong mũi
-  K.walk(-0.45, -0.45, 0.45, 0.45, NEST);
+  // hai người trực đứng sát vách trước, nhìn về mũi; người chơi đứng phía sau nên lối đi lùi về nửa sau thùng
+  [-0.42, 0.42].forEach((z) => markPost(K, 0.46, NEST, z, Math.PI / 2, 'sa', 'idle'));
+  K.walk(-0.55, -0.45, -0.12, 0.45, NEST);
   K.R.doors.push({ id: 'cn-down', to: 'mui-tau', x: -0.5 + OX, y: NEST + FY, z: 0.6 });
-  K.spawn(0.0, NEST, 0, 0.5);
+  K.spawn(-0.48, NEST, 0, 0.05);
   K.R.spawn.pitch = -0.2;                                                            // nhìn ra phía trước hơi xuống: thấy mặt biển, đường chân trời, sao
   return K.finish3({ outdoor: true });
 }

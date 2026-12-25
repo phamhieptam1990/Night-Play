@@ -1,4 +1,5 @@
 // Nhà hàng à la carte (boong B, do công ty Gatti điều hành, khách trả thêm tiền): tường ốp panô kem phong cách Louis XVI, gương khung vàng, thảm hồng nhạt, bàn nhỏ có đèn bàn chụp, ghế bọc nhung, cửa sổ nhìn ra boong dạo. Dựng thủ tục.
+import { markSeats } from './tt-int-seats.js';
 import { make } from './tt-int-kit.js';
 import { extra } from './tt-int-kit2.js';
 
@@ -52,6 +53,7 @@ export function build(THREE, ctx) {
   K.inst(new THREE.SphereGeometry(0.04, 6, 5), M.bulb, lp.map(([x, y, z]) => [x, 0.84, z]));
   K.inst(new THREE.CylinderGeometry(0.1, 0.1, 0.012, 8), M.cream, ch.map(([x, y, z], i) => [tb[(i / 3) | 0][0] + (x - tb[(i / 3) | 0][0]) * 0.55, 0.785, tb[(i / 3) | 0][2] + (z - tb[(i / 3) | 0][2]) * 0.55]));
   E.louisChair(ch);
+  markSeats(K, ch.map(([x, y, z, ry]) => [x, 0, z, ry]), 0.51, true);
   // tủ phục vụ + quầy sâm-panh cuối phòng, đồng hồ trên lò sưởi
   K.box(4.2, 0.95, 0.6, M.mahog, -HX + 0.5, 0, 3.0, Math.PI / 2);
   K.box(4.4, 0.05, 0.7, M.marble, -HX + 0.5, 0.95, 3.0, Math.PI / 2);

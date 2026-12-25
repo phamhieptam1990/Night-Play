@@ -1,10 +1,15 @@
 // Động tác người trên tàu: tính bằng mã từ vị trí khớp (đứng thở, nói chuyện, đi bộ chân bám sàn, xúc than) rồi nướng thành texture xương.
 // Người quay mặt về +z, bên trái là +x. Không dùng dữ liệu mocap ngoài.
 import * as THREE from 'three';
+import { sitting, carrying } from './tt-crowd-sit.js';
+import { steering, cooking } from './tt-crowd-work.js';
+import { FEMALE, KIDS } from './tt-crowd-looks.js';
 
-export const CLIPS = { idle: { n: 96, sec: 8 }, talk: { n: 96, sec: 8 }, walk: { n: 40 }, shovel: { n: 64, sec: 3.2 } };
-export const stride = (kind) => (kind === 'f' ? 0.92 : 1.1);                  // mét đi được trong một chu kỳ (hai bước)
-const V = (x, y, z) => new THREE.Vector3(x, y, z), Q = () => new THREE.Quaternion(), TAU = Math.PI * 2;
+export const CLIPS = { idle: { n: 96, sec: 8 }, talk: { n: 96, sec: 8 }, walk: { n: 40 }, shovel: { n: 64, sec: 3.2 },
+  sit: { n: 96, sec: 9 }, sitkey: { n: 96, sec: 6 }, wheel: { n: 96, sec: 8 }, cook: { n: 96, sec: 6 },
+    sittalk: { n: 96, sec: 8 }, sitdine: { n: 96, sec: 9 }, carry: { n: 48, sec: 8 }, carrywalk: { n: 40 } };
+export const stride = (kind) => (KIDS.has(kind) ? 0.78 : FEMALE.has(kind) ? 0.92 : 1.1);                  // mét đi được trong một chu kỳ (hai bước)
+export const V = (x, y, z) => new THREE.Vector3(x, y, z), Q = () => new THREE.Quaternion(), TAU = Math.PI * 2;
 const smooth = (t) => t * t * (3 - 2 * t), sin = Math.sin;
 
 // khớp giữa của chuỗi hai đốt: a → giữa → b, gập về phía pole
@@ -57,7 +62,7 @@ function solve(R, pose, out, row) {
   return { W, P };
 }
 // hông → cổ chân bằng IK, bàn chân giữ phẳng (hoặc nhấc gót)
-function legs(R, pose, ankle, pitch) {
+export function legs(R, pose, ankle, pitch) {
   for (const s of ['l', 'r']) {
     const hip = R.head[R.ix['thigh_' + s]].clone().add(pose.pel), knee = ik(hip, ankle[s], R.len('thigh_' + s, 'calf_' + s), R.len('calf_' + s, 'foot_' + s), V(0, 0, 1));
     pose.dir['thigh_' + s] = knee.clone().sub(hip); pose.dir['calf_' + s] = ankle[s].clone().sub(knee);
@@ -65,7 +70,7 @@ function legs(R, pose, ankle, pitch) {
     pose.dir['foot_' + s] = rest.applyAxisAngle(V(1, 0, 0), pitch?.[s] || 0);
   }
 }
-const ankleRest = (R, s, x, z) => { const a = R.head[R.ix['foot_' + s]].clone(); a.x = (s === 'l' ? 1 : -1) * x; a.z += z; return a; };
+export const ankleRest = (R, s, x, z) => { const a = R.head[R.ix['foot_' + s]].clone(); a.x = (s === 'l' ? 1 : -1) * x; a.z += z; return a; };
 function arm(pose, s, up, low, hand) {
   const m = s === 'l' ? 1 : -1;
   pose.dir['upperarm_' + s] = V(up[0] * m, up[1], up[2]); pose.dir['lowerarm_' + s] = V(low[0] * m, low[1], low[2]);
@@ -79,12 +84,12 @@ function standing(R, kind, u, talk) {
   pose.rot.neck_01 = [0.02 - br * 0.006, sin(a + 1) * 0.1, 0];
   pose.rot.head = [sin(a * 3) * 0.02 + (talk ? Math.max(0, sin(a * 5)) * 0.07 : 0), sin(a + 0.7) * 0.14 + sin(a * 2 + 2) * 0.05, sin(a * 2) * 0.025];
   const sw = sin(a + 2) * 0.02;
-  if (kind === 'f') { for (const s of ['l', 'r']) arm(pose, s, [0.2, -1, 0.04], [-0.42, -0.72 + br * 0.01, 0.5], [-0.75, -0.45, 0.35]); pose.curl = { l: 0.45, r: 0.45 }; }
+  if (FEMALE.has(kind)) { for (const s of ['l', 'r']) arm(pose, s, [0.2, -1, 0.04], [-0.42, -0.72 + br * 0.01, 0.5], [-0.75, -0.45, 0.35]); pose.curl = { l: 0.45, r: 0.45 }; }
   else for (const s of ['l', 'r']) arm(pose, s, [0.19 + br * 0.006, -1, -0.02 + sw], [0.05, -1, 0.17 + sw], [-0.02, -1, 0.2 + sw]);
   if (talk) {                                                               // tay phải đưa lên khi nói, hai nhịp mỗi vòng
     const g = smooth(Math.min(1, Math.max(0, sin(a * 2 - 0.6) * 1.6 + 0.4))), f = sin(a * 7) * g;
     const mix = (from, to) => from.map((v, i) => v + (to[i] - v) * g);
-    const base = kind === 'f' ? [[0.2, -1, 0.04], [-0.42, -0.72, 0.5]] : [[0.17, -1, 0.02], [0.07, -1, 0.14]];
+    const base = FEMALE.has(kind) ? [[0.2, -1, 0.04], [-0.42, -0.72, 0.5]] : [[0.17, -1, 0.02], [0.07, -1, 0.14]];
     arm(pose, 'r', mix(base[0], [0.24, -1, 0.14]), mix(base[1], [0.02 + f * 0.14, -0.2 + f * 0.12, 0.9]), mix(base[1], [0.16 + f * 0.1, 0.02 + f * 0.25, 0.9]));
     pose.curl.r = 0.3 - g * 0.14;
   }
@@ -122,7 +127,7 @@ function walking(R, kind, u) {
   legs(R, pose, ankle, pitch);
   const s = Math.cos(u * TAU);
   pose.rot.pelvis = [0, -s * 0.05, 0]; pose.rot.spine_02 = [0.03, s * 0.07, 0]; pose.rot.head = [0, -s * 0.02, 0];
-  const sw = kind === 'f' ? 0.18 : 0.34;
+  const sw = FEMALE.has(kind) ? 0.18 : 0.34;
   arm(pose, 'l', [0.17, -1, -s * sw], [0.08, -1, -s * sw * 1.3 + 0.14]); arm(pose, 'r', [0.17, -1, s * sw], [0.08, -1, s * sw * 1.3 + 0.14]);
   fingers(R, pose);
   return pose;
@@ -168,19 +173,38 @@ function gripArms(R, pose, P, oneHand) {
     pose.turn['hand_' + s] = Q().setFromRotationMatrix(frame(d, p).multiply(frame(d0, p0).transpose()));
   }
 }
+// cổ tay giải IK tới đích (ngồi, bưng khay): cần vị trí vai nên làm sau lượt giải đầu
+function reachArms(R, pose, P) {
+  for (const s of ['l', 'r']) {
+    const t = pose.reach[s]; if (!t) continue;
+    const sh = P[R.ix['upperarm_' + s]], el = ik(sh, t.w, R.len('upperarm_' + s, 'lowerarm_' + s), R.len('lowerarm_' + s, 'hand_' + s), t.pole);
+    pose.dir['upperarm_' + s] = el.clone().sub(sh); pose.dir['lowerarm_' + s] = t.w.clone().sub(el); pose.dir['hand_' + s] = t.h.clone();
+  }
+  fingers(R, pose);
+}
+function poseOf(R, kind, c, u, seat) {
+  if (c.startsWith('sit')) return sitting(R, c, u, seat, FEMALE.has(kind));
+  if (c === 'walk') return walking(R, kind, u);
+  if (c === 'wheel') return steering(R, standing(R, kind, u, false), u);
+  if (c === 'cook') return cooking(R, standing(R, kind, u, false), u);
+  if (c === 'shovel') return shovelling(R, u);
+  if (c === 'carry') return carrying(R, standing(R, kind, u, false));
+  if (c === 'carrywalk') return carrying(R, walking(R, kind, u));
+  return standing(R, kind, u, c === 'talk');
+}
 // nướng mọi động tác cần dùng: mỗi khung một hàng, mỗi xương 3 texel (3 hàng ma trận)
-export function bake(R, kind) {
-  const names = kind === 's' ? ['idle', 'shovel', 'walk'] : ['idle', 'talk', 'walk'], rows = names.reduce((a, c) => a + CLIPS[c].n, 0);
+export function bake(R, kind, names, seat) {
+  const rows = names.reduce((a, c) => a + CLIPS[c].n, 0);
   const data = new Float32Array(rows * R.bones.length * 12), at = {}; let row = 0;
   for (const c of names) {
     at[c] = { row, n: CLIPS[c].n };
     for (let f = 0; f < CLIPS[c].n; f++, row++) {
-      const u = f / CLIPS[c].n;
-      const pose = c === 'walk' ? walking(R, kind, u) : c === 'shovel' ? shovelling(R, u) : standing(R, kind, u, c === 'talk');
-      const rest = c !== 'shovel' && R.ix.prop !== undefined;                 // đứng nghỉ: tay phải tì lên chuôi xẻng dựng đứng
+      const pose = poseOf(R, kind, c, f / CLIPS[c].n, seat);
+      const rest = kind === 's' && c !== 'shovel' && R.ix.prop !== undefined;  // đứng nghỉ: tay phải tì lên chuôi xẻng dựng đứng
       if (rest) { pose.grip = V(-0.3, 1.1, 0.24); pose.D = V(0, -1, 0); pose.abs = { prop: { p: pose.grip, q: Q().setFromUnitVectors(V(0, 0, 1), pose.D) } }; }
       const first = solve(R, pose, data, row);
       if (c === 'shovel' || rest) { gripArms(R, pose, first.P, rest); solve(R, pose, data, row); }
+      else if (pose.reach) { reachArms(R, pose, first.P); solve(R, pose, data, row); }
     }
   }
   const tex = new THREE.DataTexture(data, R.bones.length * 3, rows, THREE.RGBAFormat, THREE.FloatType); tex.needsUpdate = true;

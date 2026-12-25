@@ -1,5 +1,6 @@
 // Phòng đọc và viết (boong A, hạng nhất) theo tranh 1911: tường + trần thạch cao trắng khung gờ, thảm đỏ, một cột lớn giữa phòng, lò sưởi đá trắng + đồng hồ tròn, rèm hồng dài ở cửa sổ vịnh,
 // ghế bành bọc vải hoa vàng, sofa dài, bàn viết có đèn, đèn ốp trần pha lê + đèn tường nến. Dựng thủ tục (vật liệu/đồ chung: tt-int-promat.js, tt-int-w0c.js).
+import { markSeats } from './tt-int-seats.js';
 import { make } from './tt-int-kit.js';
 import { extra } from './tt-int-kit2.js';
 import { proMats } from './tt-int-promat.js';
@@ -44,9 +45,13 @@ export function build(THREE, ctx) {
     K.cyl(0.02, 0.02, 0.25, 5, M.brass, x + 0.4, 0.76, z - 0.15);
     K.box(0.24, 0.12, 0.24, new T.MeshStandardMaterial({ color: '#c0505a', emissive: '#ffb060', emissiveIntensity: 0.7 }), x + 0.4, 1.0, z - 0.15);
   });
-  E.louisChair(desks.map(([x, z]) => [x + 0.1, 0, z - 0.7, 0]), M.leather, M.walnut);
+  const deskSeats = desks.map(([x, z]) => [x + 0.1, 0, z - 0.7, 0]);
+  E.louisChair(deskSeats, M.leather, M.walnut);
+  markSeats(K, deskSeats, 0.51, true);
   // ghế bành vải hoa vàng + sofa dài dọc tường +x/-x
-  tubChairs(K, P, W.fabricGold, [[-2.2, 0, -1.8, 0.7], [-3.6, 0, -0.4, 0.2], [-2.4, 0, 1.6, 3.6], [1.9, 0, -1.6, -0.6], [3.2, 0, 0.2, -1.8], [2.0, 0, 2.2, 3.5], [-4.8, 0, 2.4, 1.2]].slice(0, low ? 4 : 7));
+  const tubs = [[-2.2, 0, -1.8, 0.7], [-3.6, 0, -0.4, 0.2], [-2.4, 0, 1.6, 3.6], [1.9, 0, -1.6, -0.6], [3.2, 0, 0.2, -1.8], [2.0, 0, 2.2, 3.5], [-4.8, 0, 2.4, 1.2]].slice(0, low ? 4 : 7);
+  tubChairs(K, P, W.fabricGold, tubs);
+  markSeats(K, tubs, 0.48);
   settees(K, P, W.fabricGold, [[3.9, 0, -3.8, 0.0], [-0.6, 0, -4.4, 0.0], [-5.0, 0, -1.2, Math.PI / 2]]);
   K.cyl(0.5, 0.5, 0.04, 14, M.walnut, -2.8, 0.7, 0.4);
   K.cyl(0.06, 0.12, 0.7, 8, M.walnut, -2.8, 0, 0.4);

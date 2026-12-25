@@ -38,8 +38,11 @@ export function build(THREE, ctx) {
   K.lamp(0, H - 0.4, 1.6, 6, 6, 0.8);
   [-6, -2, 2, 6].forEach((x) => (K.mesh(new T.SphereGeometry(0.08, 8, 6), M.bulb, x, H - 0.25, 4.1), K.lamp(x, H - 0.4, 4.1, 6, 7)));
   K.walk(-8.5, 3.7, 8.5, 4.5);
-  K.walk(-0.45, 0.1, 0.45, 3.7);
-  K.walk(-0.65, 0.1, 0.65, 2.8);
+  // trong cabin: đi hai bên giường giữa (không xuyên giường)
+  K.walk(-0.45, 2.2, 0.45, 3.7);
+  K.walk(-1.15, 2.1, 1.15, 2.9);
+  K.walk(-1.15, 0.2, -0.5, 2.9);
+  K.walk(0.5, 0.2, 1.15, 2.9);
   K.spawn(7.4, 0, 4.1, Math.PI);
   return K.finish3({ hemiK: 0.6 });
 }

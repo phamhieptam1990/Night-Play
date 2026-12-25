@@ -20,24 +20,32 @@ function eyelids(head, eyes, L) {
   head.blink = head.v.map((_, i) => head.blink?.[i] || 0);   // cắt da cổ (chest.js) thêm đỉnh: bù cho đủ, không thì mí lệch đỉnh
   head.tail = [];     // tam giác vạt mí: không được rút gọn (mất hàng giữa là cắt vào nhãn cầu)
   head.fixedN = {};   // vạt mí lúc mở bị ép dẹt nên pháp tuyến tính từ hình sẽ sai: cho sẵn
-  const cols = 12, rows = 6, rad = Math.PI / 180;
+  const cols = 12, rows = 6, rad = Math.PI / 180, real = head.v.length;   // real: đỉnh da thật, trước khi ghép vạt mí
   for (const s of [-1, 1]) {
     const side = eyes.v.filter((v) => v[0] * s > 0), box = (k) => [Math.min(...side.map((v) => v[k])), Math.max(...side.map((v) => v[k]))];
     const [x0, x1] = box(0), [y0, y1] = box(1), [z0, z1] = box(2), r = (x1 - x0) / 2, c = [(x0 + x1) / 2, (y0 + y1) / 2, z1 - r];
     // một điểm da mí trên để lấy màu
     let pick = 0, bz = -1e9; head.v.forEach((v, i) => { if (Math.abs(v[0] - c[0]) < 0.09 && Math.abs(v[1] - L.eyeY - 0.13) < 0.05 && v[2] > bz) { bz = v[2]; pick = i; } });
     const base = head.v.length;
+    const skinAt = (q, fallback) => {
+      let best = fallback, bd = 0.02; for (let k = 0; k < real; k++) {
+        if (Math.hypot(head.uv[k][0] - head.uv[pick][0], head.uv[k][1] - head.uv[pick][1]) > 0.03) continue;   // chỉ trong cùng mảng ảnh da mí
+        const v = head.v[k], e = (v[0] - q[0]) ** 2 + (v[1] - q[1]) ** 2 + (v[2] - q[2]) ** 2; if (e < bd) { bd = e; best = k; } }
+      return best;
+    };
     for (let i = 0; i <= cols; i++) {
-      const u = (i / cols) * 2 - 1, a = u * 56 * rad, top = (34 - 16 * u * u) * rad, bot = (-30 + 24 * u * u) * rad;
+      const u = (i / cols) * 2 - 1, a = u * 56 * rad, top = (40 - 18 * u * u) * rad, bot = (-30 + 24 * u * u) * rad;
       const at = (el, R) => [c[0] + Math.sin(a) * Math.cos(el) * R, c[1] + Math.sin(el) * R, c[2] + Math.cos(a) * Math.cos(el) * R];
       const yTop = at(top, r + 0.036)[1];
       for (let j = 0; j <= rows; j++) {
-        const t = j / rows, el = top + (bot - top) * t, p = at(el, r + 0.036 + 0.016 * Math.sin(t * Math.PI)), d = yTop - p[1];
-        head.v.push([p[0], yTop, p[2] - 0.4 * d]); head.uv.push(head.uv[pick].slice()); head.vw.push(head.vw[pick]); head.blink.push(d); head.src.push(2e6 + head.v.length);
-        head.fixedN[head.v.length - 1] = [Math.sin(a) * 0.45, Math.sin(el) * 0.6 - 0.22, 0.8];
+        const t = j / rows, el = top + (bot - top) * t, p = at(el, r + (j ? 0.05 + 0.012 * u ** 4 : 0.03) + 0.016 * Math.sin(t * Math.PI)), d = yTop - p[1];
+        // màu lấy đúng da mí tại chỗ đó (một màu chung thì mép trên lộ răng cưa so với bóng da)
+        head.v.push([p[0], yTop, p[2] - 0.4 * d]); head.uv.push(head.uv[skinAt(at(top * 0.9, r + 0.04), pick)].slice()); head.vw.push(head.vw[pick]);
+          head.blink.push(d); head.src.push(2e6 + head.v.length);
+        head.fixedN[head.v.length - 1] = [Math.sin(a) * 0.45, Math.sin(el) * 0.6 - 0.1, 0.8];
         if (i && j) { const q = base + (i - 1) * (rows + 1) + j - 1, w = q + rows + 1; head.tail.push([q, q + 1, w + 1], [q, w + 1, w]); }
       }
-      const low = at(bot, r + 0.056), d = yTop - low[1];
+      const low = at(bot, r + 0.07), d = yTop - low[1];
       for (const dy of [0.012, -0.008]) { lash.v.push([low[0], yTop + dy * 0.3, low[2] - 0.4 * d]); lash.uv.push([0, 0]); lash.blink.push(Math.max(0, d - dy * 0.7)); }
       if (i) { const q = lash.v.length - 4; lash.tri.push([q, q + 1, q + 3], [q, q + 3, q + 2]); }
     }

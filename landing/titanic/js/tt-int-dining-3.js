@@ -1,5 +1,6 @@
 // Phòng ăn hạng ba (boong F): ~16 x 11 m, bảy bàn dài + ghế dài gỗ thông (InstancedMesh), tường ốp gỗ thông sơn trắng, cột thép, cửa sổ tròn hai mạn, đèn trần cao.
 // places.json: bàn dài. Không dùng ghế xoay; ánh đèn yếu hơn hạng nhất. Dựng thủ tục.
+import { markSeats } from './tt-int-seats.js';
 import { make3 } from './tt-int-kit3.js';
 import { proMats } from './tt-int-promat.js';
 import { neutralLights } from './tt-int-props.js';
@@ -46,6 +47,7 @@ export function build(THREE, ctx) {
     for (let x = -6; x <= 6.1; x += 2.4) chs.push([x, 0, z - 0.62, 0, 1], [x, 0, z + 0.62, Math.PI, 1]);
   });
   bentwood(K, dk, chs.slice(0, low ? 40 : 999));
+  markSeats(K, chs.slice(0, low ? 40 : 999).filter((c) => Math.abs(c[2]) < HZ - 0.4), 0.48, true);       // ghế sát vách thì không ngồi
   K.inst(new T.CylinderGeometry(0.1, 0.08, 0.02, 6), X.steelBlack, pl);
   // quầy phục vụ đuôi phòng (tường trong, cửa sang bếp)
   K.box(0.9, 1.0, 7, M.pine, HX - 0.7, 0, 0);

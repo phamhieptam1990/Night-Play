@@ -64,7 +64,7 @@ export function build(THREE, ctx) {
       );
     })
   );
-  K.inst(parts.diningChair(K), N.leatherDark, ch);
+  Object.assign(K.inst(parts.diningChair(K), N.leatherDark, ch), { name: 'tt-seat', userData: { seat: 0.515, dine: true } });   // người ngồi (tt-crowd-cast.js)
   K.inst(parts.rectTable(K, 1.5, 0.95), N.tableDark, tb);
   K.inst(new THREE.CylinderGeometry(0.1, 0.08, 0.015, 10), M.cream, pl);
   if (!low) K.inst(new THREE.SphereGeometry(0.05, 6, 5), M.bulb, lp);

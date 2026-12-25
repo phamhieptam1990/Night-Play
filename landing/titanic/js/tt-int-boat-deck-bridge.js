@@ -1,5 +1,6 @@
 // Đài chỉ huy (boong thuyền): buồng lái ốp gỗ tếch/kem, 5 cửa sổ nhìn ra mũi tàu, hai cánh cầu mở hai bên (lan can + tấm chắn vải), bánh lái/điện báo máy/la bàn từ models/bridge-helm.glb
 // (cắt từ bridge.glb, "RMS Titanic [remastered]" của Horizon, CC-BY-4.0; scripts/titanic/build-bridge-helm.js). Toạ độ tuyệt đối hệ tàu (sàn y=17.3 theo mô hình). group.userData.panes = các ô "trời" (ẩn đi để thấy cảnh ngoài thật).
+import { markPost } from './tt-int-seats.js';
 import { make } from './tt-int-kit.js';
 import { GLTFLoader } from '../lib/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from '../lib/libs/meshopt_decoder.module.js';
@@ -50,6 +51,7 @@ export function build(THREE, ctx) {
   K.cyl(0.3, 0.3, 0.08, 20, M.brass, X0 + 0.15, Y + 1.7, 3.0).rotation.z = Math.PI / 2;
   [-1.4, 1.2].forEach((z) => K.cyl(0.05, 0.05, 0.5, 8, M.brass, 83.6, Y + 1.15, z));
   K.cyl(0.04, 0.05, 0.7, 6, M.brass, 82.8, Y + 1.0, -4.2).rotation.z = 0.9;
+  markPost(K, 79.86, Y, 0.66, Math.PI / 2, 'c', 'wheel');                          // người lái sau bánh lái
   K.lamp(79.5, Y + 2.1, 0, 20, 10);
   K.lamp(82.3, Y + 2.1, -2.2, 12, 8);
   K.lamp(82.3, Y + 2.1, 2.2, 12, 8);

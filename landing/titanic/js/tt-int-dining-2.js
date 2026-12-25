@@ -1,5 +1,6 @@
 // Phòng ăn hạng nhì (boong D): ~22 x 20 m, ốp gỗ sồi có ô khung, trần kem gờ đơn giản, năm bàn dài phủ khăn lanh cùng ghế xoay (InstancedMesh), đĩa, đèn thả quả cầu sợi đốt,
 // cửa sổ hai mạn, tủ buffet. Giản dị hơn hạng nhất (places.json: bàn dài và ghế xoay). Dựng thủ tục.
+import { markSeats } from './tt-int-seats.js';
 import { make3 } from './tt-int-kit3.js';
 
 const OX = -52,
@@ -34,6 +35,7 @@ export function build(THREE, ctx) {
     }
   });
   K.inst(chair, M.leather, chairs);
+  markSeats(K, chairs, 0.49, true);
   K.inst(new T.CylinderGeometry(0.11, 0.09, 0.02, 10), M.linen, lamps);
   K.inst(new T.SphereGeometry(0.045, 6, 5), M.glass, lamps.filter((_, i) => i % 3 === 0).map((p) => [p[0], p[1] + 0.1, p[2], 0, 1]));
   // tủ buffet đầu mũi + đèn thả

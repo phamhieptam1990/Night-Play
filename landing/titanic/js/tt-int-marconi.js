@@ -1,5 +1,6 @@
 // Phòng vô tuyến Marconi (boong thuyền): phòng điều hành ~4,4 x 3,6 m + buồng ngủ hai giường (Phillips và Bride, places.json), tủ cách âm "silent cabinet" chứa máy phát tia lửa (hai cầu đồng + tia xanh),
 // bàn Morse (khoá đồng, tai nghe, máy thu hộp gỗ nút đồng), đồng hồ, đèn bàn, giấy điện văn, dây ăng ten kéo lên trần. Gỗ sồi sáng + sơn kem, đèn điện 2400K. Dựng thủ tục.
+import { markPost } from './tt-int-seats.js';
 import { make3 } from './tt-int-kit3.js';
 import { proMats } from './tt-int-promat.js';
 import { wallClock } from './tt-int-props2.js';
@@ -28,9 +29,9 @@ export function build(THREE, ctx) {
   // bàn Morse dọc tường sau (x=-2.1): mặt gỗ, khoá đồng, máy thu, tai nghe, giấy điện văn
   K.box(0.8, 0.82, 3.0, M.oak, -2.0, 0, 0);
   K.box(0.9, 0.05, 3.1, M.walnut, -2.0, 0.82, 0);
-  K.box(0.35, 0.05, 0.2, M.brass, -1.85, 0.87, -0.9);
-  K.box(0.05, 0.12, 0.05, M.brass, -1.85, 0.87, -0.9);
-  K.mesh(new T.SphereGeometry(0.045, 8, 6), M.leather, -1.85, 1.0, -0.9);
+  K.box(0.35, 0.05, 0.2, M.brass, -1.75, 0.87, -0.9);
+  K.box(0.05, 0.12, 0.05, M.brass, -1.7, 0.87, -0.9);
+  K.mesh(new T.SphereGeometry(0.045, 8, 6), M.leather, -1.7, 0.98, -0.9);
   [0.25, 1.0].forEach((z) => {
     K.box(0.4, 0.28, 0.55, M.walnut, -2.05, 0.87, z);
     [-0.12, 0.12].forEach((dz) => K.cyl(0.035, 0.035, 0.06, 8, M.brass, -1.85, 1.03, z + dz));
@@ -63,7 +64,7 @@ export function build(THREE, ctx) {
   K.light(1.7, 1.0, -1.3, 0x7fb4ff, 5, 3.5, 1.6);
   // ghế xoay hai chiếc + bàn nhỏ giữa phòng
   const st = K.merge([[new T.CylinderGeometry(0.04, 0.04, 0.45, 6), 0, 0.22, 0], [new T.CylinderGeometry(0.2, 0.2, 0.05, 10), 0, 0.47, 0], [new T.BoxGeometry(0.36, 0.3, 0.04), 0, 0.72, -0.2]]);
-  K.inst(st, M.leather, [[-1.3, 0, 0.3, Math.PI / 2], [-1.3, 0, -0.7, Math.PI / 2]]);
+  K.inst(st, M.leather, [[-1.2, 0, 0.3, -Math.PI / 2], [-1.15, 0, -0.7, -Math.PI / 2]]);
   K.box(0.6, 0.04, 0.6, M.oak, 0.3, 0.7, 0.3);
   K.box(0.06, 0.7, 0.06, M.oak, 0.3, 0, 0.3);
   // buồng ngủ: hai giường tầng gỗ + tủ nhỏ + chậu rửa
@@ -78,13 +79,8 @@ export function build(THREE, ctx) {
   K.lamp(-1.9, 1.35, 1.9, 6, 4);
   K.lamp(0, H - 0.3, 0, 12, 8, 1.6);
   K.lamp(0, H - 0.3, 3.5, 14, 7);
-  // người điều hành ngồi quay lưng (áo tối, tai nghe) như ảnh Browne 1912
-  const cloth = new T.MeshStandardMaterial({ color: '#1d1c20', roughness: 0.9 });
-  K.box(0.28, 0.62, 0.5, cloth, -1.2, 0.5, -0.2);
-  K.mesh(new T.SphereGeometry(0.12, 10, 8), M.leather, -1.28, 1.28, -0.2);
-  K.mesh(new T.TorusGeometry(0.125, 0.012, 5, 14), X.steelBlack, -1.28, 1.3, -0.2).rotation.y = Math.PI / 2;
-  K.mesh(new T.SphereGeometry(0.045, 6, 5), X.steelBlack, -1.33, 1.28, -0.07);
-  K.mesh(new T.SphereGeometry(0.045, 6, 5), X.steelBlack, -1.33, 1.28, -0.33);
+  // điện báo viên ngồi gõ khoá Morse (tai nghe để trên bàn), như ảnh Browne 1912
+  markPost(K, -1.15, 0, -0.7, -Math.PI / 2, 'c', 'sitkey', { seat: 0.5 });
   K.walk(-1.7, -1.5, 2.0, 1.5);
   K.walk(-0.8, 1.5, 0.8, 2.3);
   K.walk(-1.7, 2.3, 2.0, 4.7);

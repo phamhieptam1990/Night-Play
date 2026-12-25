@@ -1,27 +1,30 @@
-// Đám đông người 3D thật cho các khu trong LIVE_ZONES: chỗ đứng, số người theo lịch cũ (placePeople), mỗi kiểu một InstancedMesh gần + một xa,
+// Đám đông người 3D thật cho mọi khu: chỗ đứng, số người theo lịch cũ (placePeople), mỗi kiểu một InstancedMesh gần + một xa,
 // đứng thở / nói chuyện theo cặp / đi bộ theo đoạn đã kiểm trống (bước khớp quãng đường nên không trượt) / thợ xúc than quay mặt về nồi hơi.
 import * as THREE from 'three';
 import { placePeople } from './tt-crowd-mesh.js';
-import { loadPeople, peopleMesh } from './tt-crowd-people.js';
+import { loadPeople, peopleMesh, releasePeople } from './tt-crowd-people.js';
+import { cast, castSpot, seatsOf, seatGuests } from './tt-crowd-cast.js';
 import { CLIPS, stride } from './tt-crowd-poses.js';
 
-export const LIVE_ZONES = new Set(['grand-staircase', 'boiler']);
+// bể bơi, phòng tắm Thổ: chưa có người mặc áo choàng tắm tử tế nên không đặt người
+export const HIDDEN_ZONES = new Set(['swimming-bath', 'turkish-bath']);
 const hash = (n) => { const s = Math.sin(n * 91.7 + 47.3) * 43758.5453; return s - Math.floor(s); };
 
-// người gỗ dựng sẵn trong khu (tên tt-static-*): luôn ẩn; trả chỗ đứng (toạ độ thế giới) để đặt người 3D vào đúng đó
-export function hideStatic(group) {
-  const out = [], m = new THREE.Matrix4(), p = new THREE.Vector3(), q = new THREE.Quaternion(), s = new THREE.Vector3();
+// chỗ đứng / chỗ làm việc dựng sẵn trong khu (điểm tên tt-static-<kiểu>), toạ độ thế giới
+export function spotsOf(group) {
+  const out = [], p = new THREE.Vector3(), q = new THREE.Quaternion(), s = new THREE.Vector3();
   group.updateMatrixWorld(true);
   group.traverse((o) => {
-    const k = /^tt-static-(\w)/.exec(o.name); if (!k) return; o.visible = false;
-    for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, m); m.premultiply(o.matrixWorld).decompose(p, q, s);
-      out.push({ kind: k[1], x: p.x, y: p.y, z: p.z, ry: new THREE.Euler().setFromQuaternion(q, 'YXZ').y }); }
+    const k = /^tt-static-(\w+)/.exec(o.name); if (!k) return;
+    o.matrixWorld.decompose(p, q, s);
+    out.push({ kind: k[1], x: p.x, y: p.y, z: p.z, ry: new THREE.Euler().setFromQuaternion(q, 'YXZ').y, ...o.userData });
   });
   return out;
 }
 // đoạn đi qua lại dọc cạnh dài của ô đi được, không chạm đồ đạc và không chạm người khác
 function pathFor(p, people, fits, seed) {
-  const R = p.r, long = R.x1 - R.x0 > R.z1 - R.z0, clear = (x, z) => fits(x, z) && people.every((q) => q === p || (q.path ? distSeg(q.path, x, z) : Math.hypot(q.x - x, q.z - z)) > 0.85);
+  const R = p.r, long = R.x1 - R.x0 > R.z1 - R.z0, clear = (x, z) => fits(x, z)
+    && people.every((q) => q === p || (q.path ? distSeg(q.path, x, z) : Math.hypot(q.x - x, q.z - z)) > (q.seated ? 0.62 : 0.85));
   for (let t = 0; t < 14; t++) {
     const off = t ? (hash(seed + t) - 0.5) * 1.6 : 0, x0 = p.x + (long ? 0 : off), z0 = p.z + (long ? off : 0);
     if (!clear(x0, z0)) continue;
@@ -75,23 +78,30 @@ function stokers(people, fits) {
     if (best) { Object.assign(p, { x: best.x, z: best.z, ry: best.ry, act: 'shovel' }); done.push(p); } else p.act = 'none';
   }
 }
-function arrange(people, plan, ctx) {
+function arrange(people, plan, ctx, posts) {
   const fits = (x, z) => (ctx.fits ? ctx.fits(x, z) : true);
   if (plan.kind === 's') {
     const doors = fireDoors(ctx.group); people.forEach((p, i) => (p.sc = 0.97 + hash(i * 3) * 0.05));
     if (doors.length) atDoors(people, fits, doors); else stokers(people, fits); return;
   }
-  if (people.length > 1) people[1].kind = 'c';                                // luôn có một sĩ quan
-  let walkers = 0; const target = Math.max(2, Math.round(people.length * 0.25));        // khoảng một phần tư đi lại, ưu tiên người lịch cũ cho đi
   people.forEach((p) => (p.act = 'idle'));
-  [...people].sort((a, b) => (b.walker ? 1 : 0) - (a.walker ? 1 : 0)).forEach((p, i) => {
-    if (walkers >= target) return; p.path = pathFor(p, people, fits, i * 7.7); if (p.path) { p.act = 'walk'; walkers++; } });
-  const still = people.filter((p) => p.act === 'idle');
+  seatGuests(people, seatsOf(ctx.group), ctx.zone, ctx.spawn);
+  const up = people.filter((p) => !p.seated), all = posts.concat(people), seated = people.filter((p) => p.seated);
+  // đứng sát người ngồi thì đụng gối: dời sang chỗ trống cạnh đó
+  for (const p of up) for (let t = 0; t < 30 && seated.some((q) => Math.hypot(q.x - p.x, q.z - p.z) < 0.8); t++) {
+    const x = p.x + (hash(t * 3 + p.ph) - 0.5) * 3, z = p.z + (hash(t * 5 + p.ph) - 0.5) * 3;
+    if (fits(x, z) && all.every((q) => q === p || Math.hypot(q.x - x, q.z - z) > 0.85)) Object.assign(p, { x, z });
+  }
+  let walkers = 0; const target = seated.length ? up.filter((p) => p.kind === 'w').length : Math.max(2, Math.round(people.length * 0.25));
+  const rank = (p) => (p.kind === 'w' ? 2 : p.walker ? 1 : 0);                 // phục vụ đi trước, rồi người lịch cũ cho đi
+  [...up].sort((a, b) => rank(b) - rank(a)).forEach((p, i) => {
+    if (walkers >= target) return; p.path = pathFor(p, all, fits, i * 7.7); if (p.path) { p.act = 'walk'; walkers++; } });
+  const still = people.filter((p) => p.act === 'idle' && p.kind !== 'w');
   for (let i = 0; i + 1 < still.length; i += 2) {                             // ghép đôi nói chuyện, đứng quay vào nhau
     const a = still[i], b = still[i + 1];
     for (let t = 0; t < 16; t++) {
       const ang = a.a + (t * Math.PI) / 8, x = a.x + Math.sin(ang) * 0.95, z = a.z + Math.cos(ang) * 0.95;
-      if (!fits(x, z) || !people.every((q) => q === a || q === b || (q.path ? distSeg(q.path, x, z) : Math.hypot(q.x - x, q.z - z)) > 0.8)) continue;
+      if (!fits(x, z) || !all.every((q) => q === a || q === b || (q.path ? distSeg(q.path, x, z) : Math.hypot(q.x - x, q.z - z)) > 0.8)) continue;
       Object.assign(b, { x, z, y: a.y, ry: ang + Math.PI, act: 'talk' }); a.ry = ang; a.act = 'talk'; break;
     }
   }
@@ -103,20 +113,40 @@ function shadowMesh(n) {
   const im = new THREE.InstancedMesh(geo, mat, n); im.frustumCulled = false; im.count = 0; return im;
 }
 export function createLiveCrowd(plan, ctx) {
-  const spots = hideStatic(ctx.group);
-  if (ctx.quality === 'off' || ctx.quality === 'low' || !ctx.rects?.length) return null;
-  const people = placePeople(plan, ctx); if (!people?.length) return null;
-  arrange(people, plan, ctx);
-  // chỗ đứng dựng sẵn (cầu thang): luôn có người, trừ khi đã có người theo lịch đứng sát đó. Thợ đốt dựng sẵn nằm trong thân nồi hơi nên chỉ ẩn.
+  const spots = spotsOf(ctx.group);
+  if (ctx.quality === 'off' || ctx.quality === 'low' || !ctx.rects?.length || HIDDEN_ZONES.has(plan.id)) return null;
+  // suite B52: phòng ngủ là mô hình nạp sau, không chặn lối → người chỉ ở phòng khách (ô đi phía đuôi)
+  const rects = plan.id === 'cabin-b52' ? [...ctx.rects].sort((a, b) => a.x0 - b.x0).slice(0, 1) : ctx.rects;
+  let people = placePeople(plan, { ...ctx, rects }) || [];       // ô đi quá hẹp (tổ chim): chỉ còn người trực tại chỗ
   const away = (q, s) => (q.path ? distSeg(q.path, s.x, s.z) : Math.hypot(q.x - s.x, q.z - s.z)) > 0.85 || Math.abs(q.y - s.y) > 1;
-  if (plan.kind === 'g') for (const s of spots) if (people.every((q) => away(q, s))) people.unshift({ ...s, act: 'idle', fixed: true, ph: 0, a: 0 });
+  const fixedOne = (s, i, act) => ({ ...s, kind: castSpot(s, i, plan, plan.id, ctx.zone, ctx.hour), act, fixed: true, ph: 0, a: 0, v: i % 3 });
+  // chỗ làm việc (người lái, đầu bếp, điện báo viên...): đúng chỗ, đúng động tác; người theo lịch đứng sát đó thì bỏ
+  const posts = spots.filter((s) => s.act).map((s, i) => ({ ...fixedOne(s, i, s.act), work: true, seated: s.act === 'sitkey' }));
+  people = people.filter((q) => posts.every((s) => away(q, s)));
+  cast(people, plan, plan.id, ctx.zone, ctx.hour);
+  arrange(people, plan, ctx, posts);
+  // chỗ đứng dựng sẵn: luôn có người, trừ khi đã có người đứng sát đó. Thợ đốt dựng sẵn nằm trong thân nồi hơi nên bỏ.
+  const furnished = seatsOf(ctx.group).length > 0;                              // khu có ghế: chỗ dựng sẵn lọt vào bàn ghế thì bỏ
+  if (plan.kind !== 's') spots.forEach((s, i) => {
+    if (!s.act && (!furnished || !ctx.fits || ctx.fits(s.x, s.z)) && people.every((q) => away(q, s))) people.unshift(fixedOne(s, i, 'idle'));
+  });
+  people.unshift(...posts);
+  if (!people.length) return null;
   const grp = new THREE.Group(), off = ctx.group.position; grp.name = 'tt-crowd'; grp.position.set(-off.x, -off.y, -off.z); ctx.group.add(grp);
-  const kinds = [...new Set(people.map((p) => p.kind))], meshes = {}, shadows = shadowMesh(people.length), nearMax = ctx.mobile ? 3 : 5;
+  const want0 = {}, meshes = {}, shadows = shadowMesh(people.length), nearMax = ctx.mobile ? 2 : 5;
+  // mỗi kiểu chỉ nướng động tác mà người kiểu đó trong khu cần
+  for (const p of people) {
+    const c = (want0[p.kind] ||= new Set());
+    (p.work ? [p.act] : p.seated ? [p.act, 'sit'] : p.kind === 'w' ? ['carry', 'carrywalk'] : p.kind === 's' ? ['idle', 'shovel', 'walk'] : ['idle', 'talk', 'walk']).forEach((n) => c.add(n));
+  }
+  for (const k in want0) want0[k] = [...want0[k]].sort();
+  const keyOf = (p) => p.kind + (p.seated && types[p.kind].sit ? '+' : ''), seatH = people.find((p) => p.seated)?.seat || 0.5;
   let types = null, dead = false, want = plan.count;
   grp.add(shadows);
-  loadPeople(kinds).then((t) => {
-    if (dead) return; types = t;
-    for (const k of Object.keys(t)) { meshes[k] = [0, 1].map((lod) => peopleMesh(t[k], lod, people.filter((p) => p.kind === k).length)); grp.add(...meshes[k]); }
+  loadPeople(want0, seatH).then((t) => {
+    if (dead) return releasePeople(t); types = t;
+    const n = {}; for (const p of people) if (t[p.kind]) n[keyOf(p)] = (n[keyOf(p)] || 0) + 1;
+    for (const k in n) { meshes[k] = [0, 1].map((lod) => peopleMesh(t[k.replace('+', '')], lod, n[k], k.endsWith('+'))); grp.add(...meshes[k]); }
   });
   const fixed = people.filter((p) => p.fixed).length;
   people.forEach((p, i) => Object.assign(p, { dist: hash(i) * 3, dir: 1, wait: 0, w: 0, t: hash(i + 9) * 8, yaw: p.ry, sc: 0.97 + hash(i * 3) * 0.05 }));
@@ -136,19 +166,21 @@ export function createLiveCrowd(plan, ctx) {
   // chớp mắt: mỗi người một nhịp riêng 3,5-5,5 giây, khép trong 0,18 giây
   const blink = (p) => { const t = p.t % (3.5 + hash(p.sc * 31) * 2); return t < 0.18 ? Math.sin((t / 0.18) * Math.PI) : 0; };
   function frames(p, at, reduce) {
-    if (reduce) return [at.idle.row, at.idle.row, 0];
+    const rest = p.seated || p.work ? p.act : p.kind === 'w' ? 'carry' : 'idle';
+    if (reduce) return [at[rest].row, at[rest].row, 0];
     const row = (c, f) => [at[c].row + (Math.floor(f) % at[c].n), at[c].row + ((Math.floor(f) + 1) % at[c].n), f % 1];
-    const still = p.act === 'talk' && at.talk ? 'talk' : 'idle';
+    if (p.seated || p.work) return row(p.act, (p.t / CLIPS[p.act].sec) * at[p.act].n);
+    const still = p.kind === 'w' ? 'carry' : p.act === 'talk' && at.talk ? 'talk' : 'idle', go = p.kind === 'w' ? 'carrywalk' : 'walk';
     if (p.act === 'shovel') return row('shovel', (p.t / CLIPS.shovel.sec) * at.shovel.n);
     const idle = row(still, (p.t / CLIPS[still].sec) * at[still].n);
     if (p.act !== 'walk' || p.w <= 0) return idle;
-    const s = stride(p.kind) * p.sc, f = (((p.dist * p.dir) / s) % 1 + 1) % 1 * at.walk.n;           // đi lui chiều đoạn vẫn bước tới
-    return p.w >= 1 ? row('walk', f) : [at.walk.row + (Math.floor(f) % at.walk.n), idle[0], 1 - p.w];
+    const s = stride(p.kind) * p.sc, f = (((p.dist * p.dir) / s) % 1 + 1) % 1 * at[go].n;           // đi lui chiều đoạn vẫn bước tới
+    return p.w >= 1 ? row(go, f) : [at[go].row + (Math.floor(f) % at[go].n), idle[0], 1 - p.w];
   }
   const api = {
-    group: grp, smooth: true, total: people.length, shown: () => (types ? people.filter((p, i) => (want > 0 && (p.fixed || i - fixed < want)) && p.act !== 'none' && types[p.kind]).length : 0),
+    group: grp, total: people.length, shown: () => (types ? people.filter((p, i) => (want > 0 && (p.fixed || i - fixed < want)) && p.act !== 'none' && types[p.kind]).length : 0),
     setCount(n) { want = n; },
-    debug: () => people.map((p) => ({ kind: p.kind, act: p.act, x: p.x, y: p.y, z: p.z, ry: p.yaw })),
+    debug: () => people.map((p) => ({ kind: p.kind, act: p.act, seated: !!p.seated, x: p.x, y: p.y, z: p.z, ry: p.yaw })),
     update(ts, dt, reduce) {
       if (!types) return;
       const cam = ctx.camera; cam.updateMatrixWorld(); cam.getWorldPosition(cp);
@@ -166,16 +198,19 @@ export function createLiveCrowd(plan, ctx) {
       let near = 0;
       for (const [d, p] of vis) {
         const lod = d < 6.5 && near < nearMax ? 0 : 1; if (!lod) near++;
-        const im = meshes[p.kind][lod], j = im.count++, at = types[p.kind].baked.at;
+        const im = meshes[keyOf(p)][lod], j = im.count++, at = types[p.kind].baked.at;
+        im.geometry.attributes.iVar.setX(j, p.v || 0);
         o.position.set(p.x, p.y, p.z); o.rotation.set(0, p.yaw, 0); o.scale.setScalar(p.sc); o.updateMatrix(); im.setMatrixAt(j, o.matrix);
         im.geometry.attributes.iAnim.setXYZW(j, ...frames(p, at, reduce), reduce ? 0 : blink(p));
       }
       shadows.count = sh; shadows.instanceMatrix.needsUpdate = true;
-      Object.values(meshes).forEach((m) => m.forEach((im) => { im.visible = im.count > 0; im.instanceMatrix.needsUpdate = true; im.geometry.attributes.iAnim.needsUpdate = true; }));
+      Object.values(meshes).forEach((m) => m.forEach((im) => { im.visible = im.count > 0; im.instanceMatrix.needsUpdate = true;
+        im.geometry.attributes.iAnim.needsUpdate = true; im.geometry.attributes.iVar.needsUpdate = true; }));
     },
     dispose() {
       dead = true; ctx.group.remove(grp); shadows.geometry.dispose(); shadows.material.map.dispose(); shadows.material.dispose(); shadows.dispose();
       Object.values(meshes).forEach((m) => m.forEach((im) => { im.geometry.dispose(); im.material.dispose(); im.dispose(); }));
+      releasePeople(types);
     }
   };
   return api;

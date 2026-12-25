@@ -1,4 +1,5 @@
 // Verandah (quán hiên cây, cuối khu hạng nhất, boong A): tường kem phủ giàn trellis xanh, cọ trong chậu đồng, ghế/bàn mây, sàn đá, cửa sổ lớn hai mạn, đèn treo sợi đốt. Dựng thủ tục (vị trí boong ghi "ước lượng" trong places.json).
+import { markSeats } from './tt-int-seats.js';
 import { make } from './tt-int-kit.js';
 import { extra } from './tt-int-kit2.js';
 import { mats4 } from './tt-int-tex4.js';
@@ -63,6 +64,7 @@ export function build(THREE, ctx) {
     }
   });
   tubChairs(K, P, wk, ch.map(([x, y, z, ry]) => [x, 0, z, ry, 1.1]), wk);
+  markSeats(K, ch, 0.53);
   K.inst(E.wickerTableG(), wk, tb);
   K.inst(new THREE.CylinderGeometry(0.2, 0.2, 0.012, 10), M.linen, tb.map(([x, y, z]) => [x, 0.745, z]));
   K.inst(new THREE.SphereGeometry(0.05, 6, 5), M.bulb, tb.map(([x, y, z]) => [x, 0.81, z]));

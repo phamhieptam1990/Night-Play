@@ -1,5 +1,6 @@
 // Phòng chung hạng ba (General Room, boong D phía đuôi): ~15 x 9 m, tường ốp gỗ thông sơn trắng, sàn lót, cột thép, ghế dài + bàn gỗ thông trắng, đàn piano đứng ở góc,
 // cửa sổ vuông hai mạn. Đèn điện yếu hơn hạng nhất. places.json: nơi chơi đàn, trò chuyện. Chỉ mô tả cách bố trí, không phán xét. Dựng thủ tục.
+import { markSeats } from './tt-int-seats.js';
 import { make3 } from './tt-int-kit3.js';
 import { proMats } from './tt-int-promat.js';
 import { neutralLights, panelWall } from './tt-int-props.js';
@@ -45,6 +46,7 @@ export function build(THREE, ctx) {
   const bn = [];
   [-4.8, -1.6, 1.6, 4.8].forEach((x) => [-2.0, 2.0].forEach((z) => bn.push([x, 0, z - 0.7, 0, 1], [x, 0, z + 0.7, Math.PI, 1])));
   K.inst(bg, M.pine, bn);
+  markSeats(K, bn.flatMap(([x, y, z, ry]) => [[x - 0.55, y, z, ry], [x + 0.55, y, z, ry]]), 0.47);
   K.inst(K.benchGeo(6, 0.45, 0.35), M.pine, [[-3.2, 0, -HZ + 0.4, 0, 1], [3.2, 0, -HZ + 0.4, 0, 1]]);
   // piano đứng (thân gỗ sẫm, nắp, phím) ở góc đuôi; ghế đẩu
   K.box(1.5, 1.2, 0.65, M.walnut, -HX + 1.0, 0, HZ - 0.5);

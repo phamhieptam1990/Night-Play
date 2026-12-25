@@ -2,7 +2,7 @@
 // bằng ghế đu), bóng người đứng dọc lan can nhìn xuống. Chỉ có bóng người đứng, không có cảnh đau thương. Số người ở lan can tăng dần từ ~04:10. Giờ ƯỚC TÍNH, hình dạng minh hoạ.
 // Nguồn: US-INQ (Rostron, Cottam, Moore), UK-INQ; ảnh docs/titanic-ref/carpathia-lifeboats.jpg (xuồng cập mạn Carpathia, Wikimedia Commons, phạm vi công cộng).
 import * as THREE from 'three';
-import { figure } from './tt-crowd-mesh.js';
+import { railPeople } from './tt-crowd-rail.js';
 
 const T0 = 1690, WL = 2.2, LAD = [-28, -6, 16, 38], SLING = [[-16, 0], [6, 1.9], [27, 3.8]];
 export function createRescue({ dm, B, prof, mobile, low }) {
@@ -20,11 +20,9 @@ export function createRescue({ dm, B, prof, mobile, low }) {
     const ln = new THREE.Line(rope, new THREE.LineBasicMaterial({ color: '#cbb98f', transparent: true, opacity: 0.9 }));
     ln.frustumCulled = false; g.add(m, ln); return { m, ln, x, z: zr(x) + 1.2, ph: i * 2.1 };
   });
-  const n = mobile ? 18 : 30, sy = [], o = new THREE.Object3D(), nF = Math.floor(n / 3), nM = n - nF;
-  for (let i = 0; i < n; i++) { const x = -38 + (i / n) * 90 + Math.sin(i * 7.3) * 1.2; sy.push({ x, z: zr(x) - 0.55 - (i % 2) * 0.5, y: dm + 0.25, ph: i * 1.3, w: i % 3 === 2 ? 1 : 0 }); }
-  const body = new THREE.MeshLambertMaterial({ color: '#2a2a2e', emissive: '#1b1712', emissiveIntensity: 0.6 }), seg = mobile ? 6 : 8;
-  const imM = new THREE.InstancedMesh(figure('m', seg), body, nM), imF = new THREE.InstancedMesh(figure('f', seg), body, nF); imM.frustumCulled = imF.frustumCulled = false; g.add(imM, imF);
-  const tmp = new THREE.Vector3();
+  const n = mobile ? 10 : 16, sy = [];
+  for (let i = 0; i < n; i++) { const x = -38 + (i / n) * 90 + Math.sin(i * 7.3) * 1.2; sy.push({ x, z: zr(x) - 0.55 - (i % 2) * 0.5, y: dm + 0.25 }); }
+  const rail = railPeople(sy); g.add(rail.group);
   return { group: g, update(T, ts) {
     g.visible = T >= T0 - 2; if (!g.visible) return;
     slings.forEach((s) => {
@@ -33,10 +31,6 @@ export function createRescue({ dm, B, prof, mobile, low }) {
       s.m.rotation.z = 0.15 * Math.sin(ts + s.ph);
       const a = s.ln.geometry.attributes.position; a.setXYZ(0, s.x, top, zr(s.x) + 0.6); a.setXYZ(1, s.x, y + 0.4, s.z + 0.5 * (1 - k)); a.needsUpdate = true;
     });
-    const show = Math.min(1, Math.max(0, (T - T0 - 5) / 50)); let m = 0, f = 0;
-    sy.forEach((p, i) => { const on = i < n * show; o.position.copy(tmp.set(p.x, p.y, p.z)); o.rotation.set(0, Math.PI / 2 + 0.2 * Math.sin(ts * 0.3 + p.ph),
-      0); const sc = on ? 1 : 0.001; o.scale.setScalar(sc); o.updateMatrix();
-      if (p.w) { if (f < imF.count) imF.setMatrixAt(f++, o.matrix); } else if (m < imM.count) imM.setMatrixAt(m++, o.matrix); });
-    imM.instanceMatrix.needsUpdate = imF.instanceMatrix.needsUpdate = true;
+    rail.update(ts, Math.min(1, Math.max(0, (T - T0 - 5) / 50)));
   } };
 }

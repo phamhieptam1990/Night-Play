@@ -42,6 +42,6 @@ async function atlas(cells, size, parts) {
   for (const c of cells) comp.push({ input: await cell(c.spec, c.rect, c.w, c.h), raw: { width: c.w, height: c.h, channels: 4 }, left: c.x, top: c.y });
   const raw = await sharp({ create: { width: size, height: size, channels: 4, background: { r: 60, g: 55, b: 50, alpha: 1 } } }).composite(comp).raw().toBuffer();
   for (const p of parts) if (p.layers && p.slot !== 'solid') paintPart(raw, size, p);
-  return sharp(raw, { raw: { width: size, height: size, channels: 4 } }).webp({ quality: 84, alphaQuality: 90, effort: 5 }).toBuffer();
+  return sharp(raw, { raw: { width: size, height: size, channels: 4 } }).webp({ quality: 70, alphaQuality: 80, effort: 6, smartSubsample: true }).toBuffer();
 }
 module.exports = { atlas };

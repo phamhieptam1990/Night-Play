@@ -49,7 +49,8 @@ function brows(L, spec) {
 function hair(L, spec) {
   const mask = hairMask(L, spec.female ? 'woman' : 'man'), col = hex(spec.hairTint);
   return (c, g) => {
-    const m = mask(g.x, g.y, g.z, (noise(g.x * 16, g.y * 16, g.z * 16) - 0.5) * 0.13);
+    // mép chân tóc loang rộng, gợn rất nhẹ: không thành răng cưa trên trán
+    const m = mask(g.x, g.y, g.z, (noise(g.x * 9, g.y * 9, g.z * 9) - 0.5) * 0.05, 0.13);
     if (m <= 0) return;
     const a = Math.atan2(g.x, g.z - 0.2), strand = noise(a * 34 + noise(g.x * 4, g.y * 4, g.z * 4) * 4, g.y * 5, g.z * 5), fine = noise(g.x * 55, g.y * 18, g.z * 55);
     const k = 0.62 + 0.62 * strand + 0.22 * fine + 0.12 * Math.max(0, g.ny);
@@ -69,4 +70,7 @@ function shirtBelow(L, neckZ, line, color) {
     if (g.y < neckTop(L, g.x, g.z - neckZ, ...line) + 0.16) for (let i = 0; i < 3; i++) c[i] = col[i] * (0.88 + 0.08 * noise(g.x * 24, g.y * 24, g.z * 24));
   };
 }
-module.exports = { shade, shirtBelow, face, brows, hair, eyeShade, soot };
+// găng tay dài / tất: thay màu da bằng màu vải (below = chỉ phần thấp hơn độ cao này, cho bắp chân bé gái)
+const gloves = (color, below) => { const col = hex(color); return (c, g) => {
+  if (below !== undefined && g.y > below) return; const k = 0.9 + 0.12 * noise(g.x * 30, g.y * 30, g.z * 30); for (let i = 0; i < 3; i++) c[i] = col[i] * k; }; };
+module.exports = { gloves, shade, shirtBelow, face, brows, hair, eyeShade, soot };

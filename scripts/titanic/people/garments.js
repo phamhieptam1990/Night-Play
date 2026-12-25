@@ -89,9 +89,35 @@ function stripes(J, color) {
     if ((k > 0.715 && k < 0.755) || (k > 0.79 && k < 0.83)) { for (let i = 0; i < 3; i++) c[i] = col[i] * (0.9 + 0.2 * noise(g.x * 30, g.y * 30, g.z * 30)); }
   };
 }
+// quần/váy khác màu áo: sơn lại phần thân dưới (|x| nhỏ để không lem xuống tay đang buông chéo), giữ độ sáng tối của vải
+const lower = (y, color) => { const col = hex(color); return (c, g) => {
+  if (g.y > y || Math.abs(g.x) > 2.9 || (Math.abs(g.x) > 1.9 && g.y > y - 1.6)) return; const k = clamp((c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11) / 190, 0.55, 1.35);
+  for (let i = 0; i < 3; i++) c[i] = col[i] * k; }; };
+// gân áo len: sọc dọc mảnh trên thân, gấu bo
+const rib = (hem) => (c, g) => { if (g.y > hem - 0.3 && g.y < hem) scale(c, 0.75); else scale(c, 0.93 + 0.14 * step(0.3, 0.7, ((g.x * 9 + g.z * 3) % 1 + 1) % 1)); };
+// quần lửng trên gối + tất dài sẫm (bé trai 1912)
+const stockings = (L, color) => { const col = hex(color), knee = L.knee + 0.15; return (c, g) => {
+  if (g.y > knee || Math.abs(g.x) > 2.5) return; if (g.y > knee - 0.13) { scale(c, 0.6); return; }
+  const k = 0.9 + 0.2 * step(0.35, 0.65, ((g.x * 14) % 1 + 1) % 1); for (let i = 0; i < 3; i++) c[i] = col[i] * k; }; };
 const pleatShade = (L, info) => (c, g) => {
   const h = clamp((L.waist - g.y) / (L.waist - info.hem));
   scale(c, 1 + 0.34 * Math.pow(h, 0.6) * pleat(g.x, g.z, info.cz) + 0.1 * (noise(g.x * 3, g.y * 1.2, g.z * 3) - 0.5));
   if (g.y < info.hem + 0.22) scale(c, g.y < info.hem + 0.14 ? 0.7 : 1.25);
 };
-module.exports = { folds, lift, front, seams, braces, stripes, pleatShade };
+// ren: ô hoa nhỏ sáng trên nền áo (nhân màu nền nên đổi biến thể màu vẫn cùng tông)
+const laceAt = (c, g, k) => { const a = Math.sin(g.x * 19) * Math.sin(g.y * 19) + Math.sin((g.x + g.z) * 11) * Math.sin((g.y - g.z) * 11);
+  scale(c, 1 + k * (0.22 + 0.34 * step(0.15, 0.75, a))); };
+const trim = (c, d, w = 0.045) => { if (Math.abs(d) < w) { scale(c, 1.75); c[0] += 26; c[1] += 22; c[2] += 14; } };
+// đầm dạ tiệc 1912: vai + tay phủ ren, viền cổ vuông, thắt lưng lụa cao trên eo
+const gown = (L) => (c, g) => {
+  const x = Math.abs(g.x), top = L.shY - 0.75 - 0.35 * clamp(1 - x / 0.9);
+  if (g.y > top || x > 1.75) { laceAt(c, g, 1); if (x <= 1.75) trim(c, g.y - top); return; }
+  const lo = L.waist + 0.05, hi = L.waist + 0.72;
+  if (g.y > lo && g.y < hi) { scale(c, 0.55 + 0.12 * Math.sin((g.y - lo) * 26)); trim(c, g.y - hi); }
+};
+// lớp voan ren phủ từ eo tới quá gối, gấu lượn sóng có viền
+const overskirt = (L) => (c, g) => {
+  const edge = L.knee - 0.5 + 0.28 * Math.abs(Math.sin(Math.atan2(g.x, g.z + 0.1) * 7));
+  if (g.y > edge) { laceAt(c, g, 0.55); trim(c, g.y - edge - 0.04, 0.06); } else if (g.y > edge - 0.2) scale(c, 0.7);
+};
+module.exports = { gown, overskirt, lower, rib, stockings, folds, lift, front, seams, braces, stripes, pleatShade };
