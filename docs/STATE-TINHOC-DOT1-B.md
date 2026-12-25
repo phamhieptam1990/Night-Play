@@ -31,3 +31,10 @@
 - sotay.js b01: cùng 6 cỡ: fail [], errs [].
 - gate.js b01: 10 cỡ (320x568 .. 1440x900) x fs1/fs4: 0 lỗi, errs [].
 - Chưa chạy lại extra-b01, inclusive, fs-squeeze (chỉ đổi màu, đèn, nền nút). Chưa thử máy thật.
+
+## Đã chốt nội dung (25/12, user: "bạn cứ sửa nếu thấy hợp lý")
+- b11: đăng ảnh bạn ngủ gật khi chưa được đồng ý = sai cả luật lẫn cách cư xử. Ví dụ "đúng luật mà vẫn không nên" = khoe điểm lúc bạn đang buồn.
+- b11: cảnh chơi giữ ba quyền nhân thân theo bài gốc; sổ tay thêm một dòng: luật còn có quyền công bố tác phẩm.
+- b01: giữ mức ngủ 8-10 giờ (mức thường khuyên cho tuổi 13-18).
+- b06: giữ "MP3 nhỏ hơn WAV khoảng 10 lần" (CD 1411 kbps so với MP3 128 kbps là khoảng 11 lần) và 44,1 kHz.
+- b04: không thêm nhân nhị phân, số có dấu, vì bài gốc không có. Có SGK thì đối chiếu lại.
