@@ -1,6 +1,6 @@
 # START LẠI (đọc MỖI tệp này, rồi chỉ đọc khối "LÀM TIẾP TỪ ĐÂY" của việc được chọn)
 
-Cập nhật: 25/12 07:48, CHỐT PHIÊN. Không agent nào chạy, không lịch tự động. Giữ tệp này dưới 60 dòng.
+Cập nhật: 25/12 07:48, CHỐT PHIÊN (thêm mục 0 lúc 07:55). Không agent nào chạy, không lịch tự động. Giữ tệp này dưới 60 dòng.
 
 ## Luật ngắn
 - USER 25/12: không chạy thêm agent. Chỉ chạy tiếp khi user nói "làm tiếp" (hoặc nêu việc cụ thể).
@@ -24,6 +24,10 @@ Vũ Trụ mới (Hệ Mặt Trời điện ảnh, sự kiện, nút Home), phụ
 | Titanic người 3D pha 1 | titanic-nguoi / game-titanic-nguoi | user duyệt ảnh, ghi công CC BY ở titanic/nguon |
 
 ## Việc kế, theo thứ tự
+0. **Bầu Trời giật khi bay (user báo 25/12: sếu đầu đỏ, "nhiều con bị")**. Đã đo, chưa sửa. Màn 1440x900 DPR2: 12-38 fps lúc mở phim, sau khi tự hạ vẫn 17-24 ms/khung; cỡ điện thoại 60 fps. Không do mô hình.
+   Gốc: shader mặt đất (js/env/terrain.js LAND_FS) tô ở DPR2 + MSAA 4; tắt đất thì từ 23,6 về 16,7 ms, DPR 1 cũng về 16,6. Bộ tự hạ (kp-quality.js makeAdapt) chỉ hạ khi > 36 ms nên kẹt ở 40-50 fps.
+   Sửa: giảm phép tính LAND_FS, chặn DPR máy tính ~1,5, MSAA 2, ngưỡng hạ ~20 ms (tệp dùng chung: kiểm lại cả 4 khu, coi chừng màn hình 30 Hz). Cùng lúc giảm nhịp vỗ FLAP (bt-cine-config.js) sếu x2 và đại bàng bụng trắng: đang 3 lần/giây biên độ nhỏ, trông như run.
+   Kiểm: cong-cu/tach.js, do.js (cần 8123). check-cine.js phải thêm cỡ 1440x900 DPR2, đạt khi p95 <= 20 ms.
 1. Vũ Trụ điện thoại ngang: thanh tab lệch trái (user hỏi 25/12). vt-ui-resp.css khối landscape max-height 500: để GIỮA khi không có thẻ, dời trái chỉ khi data-vt-card=1.
    Chỉnh theo: bong bóng (vt-ui-mascot.css:31), thẻ sự kiện (vt-ui-today.css:20,41), bảng hiện tượng, cần đi bộ. Làm ở game-hemattroi (gộp main trước). Kèm: không WebGL thì kẹt màn tải 8%.
 2. Titanic người 3D: docs/STATE-TITANIC-NGUOI.md. Sửa pha 1 (mày/ria dày, mặt quý bà cứng, hoa mũ, dây đeo thợ lò rời áo), rồi pha 2 (PLAN-TITANIC-NGUOI-3D.md).
