@@ -28,12 +28,9 @@ export function figure(kind, seg) {
 const KINDS = ['m', 'f', 'c', 's', 'k', 'p'];
 const rectsArea = (rs) => rs.map((r) => Math.max(0.01, r.x1 - r.x0) * Math.max(0.01, r.z1 - r.z0));
 
-// plan: { id, kind: 'g'|'c'|'s'|'k'|'p', fem, count }; ctx: { rects, doors, spawn, group, mobile, quality }
-export function createCrowd(plan, ctx) {
-  if (ctx.quality === 'off' || ctx.quality === 'low' || !ctx.rects?.length) return null;
-  const seg = ctx.mobile ? 6 : 8, grp = new THREE.Group(); grp.name = 'tt-crowd'; const off = ctx.group.position;
-  grp.position.set(-off.x, -off.y, -off.z); ctx.group.add(grp);                                                   // con của nhóm khu: tự nghiêng/dọn theo khu
-  const areas = rectsArea(ctx.rects), tot = areas.reduce((a, b) => a + b, 0); if (tot < 1.2) { ctx.group.remove(grp); return null; }
+// chỗ đứng theo lịch (dùng chung cho bóng người cũ và người 3D ở tt-crowd-live.js)
+export function placePeople(plan, ctx) {
+  const areas = rectsArea(ctx.rects), tot = areas.reduce((a, b) => a + b, 0); if (tot < 1.2) return null;
   const people = [], free = (x, z) => !(ctx.doors || []).some((d) => Math.hypot(d.x - x, d.z - z) < 1.7) && Math.hypot(ctx.spawn.x - x,
     ctx.spawn.z - z) > 3.6 && people.every((p) => Math.hypot(p.x - x,
     p.z - z) > 0.75);
@@ -50,6 +47,14 @@ export function createCrowd(plan, ctx) {
         r: R, a: hash(i + 1) * 6.283, col: hash(seed + i * 37), sc: 0.95 + hash(seed + i * 41) * 0.1, k: 0 });
     }
   }
+  return people;
+}
+// plan: { id, kind: 'g'|'c'|'s'|'k'|'p', fem, count }; ctx: { rects, doors, spawn, group, mobile, quality }
+export function createCrowd(plan, ctx) {
+  if (ctx.quality === 'off' || ctx.quality === 'low' || !ctx.rects?.length) return null;
+  const seg = ctx.mobile ? 6 : 8, grp = new THREE.Group(); grp.name = 'tt-crowd'; const off = ctx.group.position;
+  grp.position.set(-off.x, -off.y, -off.z); ctx.group.add(grp);                                                   // con của nhóm khu: tự nghiêng/dọn theo khu
+  const people = placePeople(plan, ctx); if (!people) { ctx.group.remove(grp); return null; }
   const mats = new THREE.MeshLambertMaterial({ emissive: '#1b1712', emissiveIntensity: 0.55 }), meshes = {}, geos = [];
   KINDS.forEach((k) => {
     const n = people.filter((p) => p.kind === k).length; if (!n) return; const geo = figure(k, seg); geos.push(geo);

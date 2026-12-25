@@ -128,7 +128,8 @@ export function make3(THREE, ctx, ox, fy, oz = 0) {
       if (kind === 'c') body.push([new T.CylinderGeometry(0.13, 0.13, 0.1, 10), 0, 1.8, 0]);
       if (kind === 'k') body.push([new T.CylinderGeometry(0.12, 0.12, 0.28, 10), 0, 1.86, 0]);
       if (kind === 'p') body.push([new T.CylinderGeometry(0.15, 0.13, 0.06, 10), 0, 1.78, 0]);
-      K.inst(K.merge(body), mat || (kind === 's' ? X.stoker : M.person), list);
+      const im = K.inst(K.merge(body), mat || (kind === 's' ? X.stoker : M.person), list);
+      if (im) im.name = 'tt-static-' + kind;
     },
     // ghế xoay hạng nhì (chân trụ + đĩa + yên + lưng) và ghế đẩu/ghế gỗ
     chairGeo() {

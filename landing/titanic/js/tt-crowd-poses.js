@@ -1,0 +1,149 @@
+// Động tác người trên tàu: tính bằng mã từ vị trí khớp (đứng thở, nói chuyện, đi bộ chân bám sàn, xúc than) rồi nướng thành texture xương.
+// Người quay mặt về +z, bên trái là +x. Không dùng dữ liệu mocap ngoài.
+import * as THREE from 'three';
+
+export const CLIPS = { idle: { n: 96, sec: 8 }, talk: { n: 96, sec: 8 }, walk: { n: 40 }, shovel: { n: 64, sec: 3.2 } };
+export const stride = (kind) => (kind === 'f' ? 0.92 : 1.1);                  // mét đi được trong một chu kỳ (hai bước)
+const V = (x, y, z) => new THREE.Vector3(x, y, z), Q = () => new THREE.Quaternion(), TAU = Math.PI * 2;
+const smooth = (t) => t * t * (3 - 2 * t), sin = Math.sin;
+
+// khớp giữa của chuỗi hai đốt: a → giữa → b, gập về phía pole
+function ik(a, b, l1, l2, pole) {
+  const d = b.clone().sub(a), L = Math.min(Math.max(d.length(), Math.abs(l1 - l2) + 0.01), l1 + l2 - 0.001), n = d.normalize();
+  const x = (l1 * l1 - l2 * l2 + L * L) / (2 * L), h = Math.sqrt(Math.max(0, l1 * l1 - x * x));
+  const p = pole.clone().addScaledVector(n, -pole.dot(n)).normalize();
+  return a.clone().addScaledVector(n, x).addScaledVector(p, h);
+}
+export function rigOf(bones) {
+  const ix = Object.fromEntries(bones.map((b, i) => [b.n, i])), head = bones.map((b) => V(...b.h));
+  const child = {}; bones.forEach((b) => { if (b.p >= 0 && !(bones[b.p].n in child)) child[bones[b.p].n] = b.n; });
+  Object.assign(child, { spine_03: 'neck_01', hand_l: 'middle_01_l', hand_r: 'middle_01_r', foot_l: 'ball_l', foot_r: 'ball_r', pelvis: 'spine_01' });
+  const len = (a, b) => head[ix[a]].distanceTo(head[ix[b]]);
+  return { bones, ix, head, child, len };
+}
+
+// Một khung: dir = hướng tuyệt đối của đốt, rot = xoay thêm (trục thế giới), pel = dịch hông
+function solve(R, pose, out, row) {
+  const W = [], P = [], { bones, head, ix, child } = R, stride4 = bones.length * 12;
+  bones.forEach((b, i) => {
+    const wp = b.p >= 0 ? W[b.p] : Q(), w = wp.clone(), name = b.n;
+    const pos = b.p >= 0 ? head[i].clone().sub(head[b.p]).applyQuaternion(wp).add(P[b.p]) : head[i].clone();
+    if (name === 'pelvis' && pose.pel) pos.add(pose.pel);
+    if (pose.dir[name]) { const d0 = head[ix[child[name]]].clone().sub(head[i]).normalize().applyQuaternion(wp); w.premultiply(Q().setFromUnitVectors(d0, pose.dir[name].clone().normalize())); }
+    const curl = /^(thumb|index|middle|ring|pinky)_0\d_(l|r)$/.exec(name);
+    if (curl) {
+      const s = curl[2] === 'l' ? 1 : -1, next = child[name] ? head[ix[child[name]]].clone().sub(head[i]) : head[i].clone().sub(head[b.p]);
+      const axis = next.normalize().cross(V(-0.7 * s, -0.7, 0)).normalize().applyQuaternion(wp);
+      w.premultiply(Q().setFromAxisAngle(axis, (pose.curl?.[curl[2]] ?? 0.3) * (curl[1] === 'thumb' ? 0.4 : 1)));
+    }
+    if (pose.rot[name]) w.premultiply(Q().setFromEuler(new THREE.Euler(...pose.rot[name], 'YXZ')));
+    if (pose.abs?.[name]) { w.copy(pose.abs[name].q); pos.copy(pose.abs[name].p); }
+    W.push(w); P.push(pos);
+    const m = new THREE.Matrix4().compose(pos, w, V(1, 1, 1)).multiply(new THREE.Matrix4().makeTranslation(-head[i].x, -head[i].y, -head[i].z)).elements;
+    const o = row * stride4 + i * 12;
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) out[o + r * 4 + c] = m[c * 4 + r];
+  });
+  return { W, P };
+}
+// hông → cổ chân bằng IK, bàn chân giữ phẳng (hoặc nhấc gót)
+function legs(R, pose, ankle, pitch) {
+  for (const s of ['l', 'r']) {
+    const hip = R.head[R.ix['thigh_' + s]].clone().add(pose.pel), knee = ik(hip, ankle[s], R.len('thigh_' + s, 'calf_' + s), R.len('calf_' + s, 'foot_' + s), V(0, 0, 1));
+    pose.dir['thigh_' + s] = knee.clone().sub(hip); pose.dir['calf_' + s] = ankle[s].clone().sub(knee);
+    const rest = R.head[R.ix['ball_' + s]].clone().sub(R.head[R.ix['foot_' + s]]).normalize();
+    pose.dir['foot_' + s] = rest.applyAxisAngle(V(1, 0, 0), pitch?.[s] || 0);
+  }
+}
+const ankleRest = (R, s, x, z) => { const a = R.head[R.ix['foot_' + s]].clone(); a.x = (s === 'l' ? 1 : -1) * x; a.z += z; return a; };
+function arm(pose, s, up, low, hand) {
+  const m = s === 'l' ? 1 : -1;
+  pose.dir['upperarm_' + s] = V(up[0] * m, up[1], up[2]); pose.dir['lowerarm_' + s] = V(low[0] * m, low[1], low[2]);
+  const h = hand || low; pose.dir['hand_' + s] = V(h[0] * m, h[1], h[2]);
+}
+function standing(R, kind, u, talk) {
+  const a = u * TAU, pose = { dir: {}, rot: {}, pel: V(sin(a) * 0.012, -0.012, 0), curl: { l: 0.36, r: 0.36 } };
+  legs(R, pose, { l: ankleRest(R, 'l', 0.1, 0.03), r: ankleRest(R, 'r', 0.11, -0.02) });
+  const br = sin(a * 2);                                                    // thở: 2 nhịp mỗi vòng
+  pose.rot.spine_02 = [br * 0.014, 0, 0]; pose.rot.spine_03 = [-br * 0.008, sin(a) * 0.04, -sin(a) * 0.012];
+  pose.rot.neck_01 = [0.02 - br * 0.006, sin(a + 1) * 0.1, 0];
+  pose.rot.head = [sin(a * 3) * 0.02 + (talk ? Math.max(0, sin(a * 5)) * 0.07 : 0), sin(a + 0.7) * 0.14 + sin(a * 2 + 2) * 0.05, sin(a * 2) * 0.025];
+  const sw = sin(a + 2) * 0.02;
+  if (kind === 'f') { for (const s of ['l', 'r']) arm(pose, s, [0.2, -1, 0.04], [-0.42, -0.72 + br * 0.01, 0.5], [-0.75, -0.45, 0.35]); pose.curl = { l: 0.45, r: 0.45 }; }
+  else if (kind === 'c' && !talk) { for (const s of ['l', 'r']) arm(pose, s, [0.15, -1, -0.12], [-0.45, -0.8, -0.16], [-0.8, -0.55, -0.05]); }
+  else for (const s of ['l', 'r']) arm(pose, s, [0.17 + br * 0.006, -1, 0.02 + sw], [0.07, -1, 0.14 + sw]);
+  if (talk) {                                                               // tay phải đưa lên khi nói, hai nhịp mỗi vòng
+    const g = smooth(Math.min(1, Math.max(0, sin(a * 2 - 0.6) * 1.6 + 0.4))), f = sin(a * 7) * g;
+    const mix = (from, to) => from.map((v, i) => v + (to[i] - v) * g);
+    const base = kind === 'f' ? [[0.2, -1, 0.04], [-0.42, -0.72, 0.5]] : [[0.17, -1, 0.02], [0.07, -1, 0.14]];
+    arm(pose, 'r', mix(base[0], [0.24, -1, 0.14]), mix(base[1], [0.02 + f * 0.14, -0.2 + f * 0.12, 0.9]), mix(base[1], [0.16 + f * 0.1, 0.02 + f * 0.25, 0.9]));
+    pose.curl.r = 0.36 - g * 0.2;
+  }
+  return pose;
+}
+// pha u: chân trái chạm đất ở 0; chống 62% chu kỳ (lùi đều đúng tốc độ tiến → không trượt), rồi vung
+function walking(R, kind, u) {
+  const L = stride(kind), ST = 0.62, pose = { dir: {}, rot: {}, pel: V(0, 0, 0), curl: { l: 0.25, r: 0.25 } };
+  const ankle = {}, pitch = {};
+  let lim = -0.018 - 0.012 * Math.cos(u * TAU * 2);
+  for (const [s, off] of [['l', 0], ['r', 0.5]]) {
+    const v = (u + off) % 1, a = ankleRest(R, s, 0.085, 0); let p = 0;
+    if (v < ST) {
+      a.z += L * ST * (0.5 - v / ST); const toe = Math.max(0, (v - 0.4) / (ST - 0.4));
+      a.y += smooth(toe) * 0.075; p = smooth(toe) * 0.65 - (v < 0.08 ? (1 - v / 0.08) * 0.22 : 0);
+    } else {
+      const k = (v - ST) / (1 - ST); a.z += L * ST * (-0.5 + smooth(k)); a.y += 0.075 * (1 - k) + 0.055 * sin(k * Math.PI);
+      p = 0.65 * (1 - smooth(Math.min(1, k * 1.6))) - 0.22 * smooth(Math.max(0, (k - 0.6) / 0.4));
+    }
+    ankle[s] = a; pitch[s] = p;
+    const hip = R.head[R.ix['thigh_' + s]], reach = (R.len('thigh_' + s, 'calf_' + s) + R.len('calf_' + s, 'foot_' + s)) * 0.995;
+    lim = Math.min(lim, a.y + Math.sqrt(Math.max(0.05, reach * reach - (a.z - hip.z) ** 2 - (a.x - hip.x) ** 2)) - hip.y);
+  }
+  pose.pel.set(sin(u * TAU) * 0.014, lim, 0);
+  legs(R, pose, ankle, pitch);
+  const s = Math.cos(u * TAU);
+  pose.rot.pelvis = [0, -s * 0.05, 0]; pose.rot.spine_02 = [0.03, s * 0.07, 0]; pose.rot.head = [0, -s * 0.02, 0];
+  const sw = kind === 'f' ? 0.18 : 0.34;
+  arm(pose, 'l', [0.17, -1, -s * sw], [0.08, -1, -s * sw * 1.3 + 0.14]); arm(pose, 'r', [0.17, -1, s * sw], [0.08, -1, s * sw * 1.3 + 0.14]);
+  return pose;
+}
+// khoá xẻng: [pha, chuôi xẻng, hướng tới lưỡi, gập lưng, vặn người]
+const KEYS = [[0, [-0.08, 0.74, -0.02], [0.3, -0.56, 0.78], 0.62, 0.22], [0.18, [-0.1, 0.72, 0.04], [0.26, -0.53, 0.8], 0.66, 0.22], [0.42, [-0.14, 0.94, -0.04], [0.06, -0.12, 1], 0.28, 0.02],
+  [0.6, [-0.04, 1.03, 0.24], [-0.06, 0.16, 1], 0.38, -0.2], [0.74, [-0.08, 0.96, 0.14], [0, -0.04, 1], 0.3, -0.1], [1, [-0.08, 0.74, -0.02], [0.3, -0.56, 0.78], 0.62, 0.22]];
+function shovelling(R, u) {
+  let i = 0; while (u > KEYS[i + 1][0]) i++;
+  const A = KEYS[i], B = KEYS[i + 1], t = smooth((u - A[0]) / (B[0] - A[0])), mix = (a, b) => a + (b - a) * t;
+  const grip = V(...A[1].map((v, k) => mix(v, B[1][k]))), D = V(...A[2].map((v, k) => mix(v, B[2][k]))).normalize(), bend = mix(A[3], B[3]), tw = mix(A[4], B[4]);
+  const pose = { dir: {}, rot: {}, pel: V(tw * 0.08, -0.07 - bend * 0.09, -bend * 0.09), curl: { l: 0.85, r: 0.85 } };
+  legs(R, pose, { l: ankleRest(R, 'l', 0.2, 0.24), r: ankleRest(R, 'r', 0.2, -0.16) });
+  pose.rot.spine_01 = [bend * 0.35, tw * 0.3, 0]; pose.rot.spine_02 = [bend * 0.38, tw * 0.35, 0]; pose.rot.spine_03 = [bend * 0.27, tw * 0.35, 0]; pose.rot.neck_01 = [-bend * 0.4, 0, 0];
+  pose.abs = R.ix.prop === undefined ? null : { prop: { p: grip, q: Q().setFromUnitVectors(V(0, 0, 1), D) } };
+  pose.grip = grip; pose.D = D;
+  return pose;
+}
+// tay bám cán xẻng: giải IK sau khi đã biết vai nằm đâu
+function gripArms(R, pose, P, oneHand) {
+  for (const [s, along, m] of oneHand ? [['r', 0, -1]] : [['r', 0.03, -1], ['l', 0.5, 1]]) {
+    const sh = P[R.ix['upperarm_' + s]], palm = pose.grip.clone().addScaledVector(pose.D, along);
+    const dirH = palm.clone().sub(sh).normalize(), wrist = palm.clone().addScaledVector(dirH, -0.07);
+    const el = ik(sh, wrist, R.len('upperarm_' + s, 'lowerarm_' + s), R.len('lowerarm_' + s, 'hand_' + s), oneHand ? V(-0.25, -0.2, -1) : V(m, -0.45, -0.6));
+    pose.dir['upperarm_' + s] = el.clone().sub(sh); pose.dir['lowerarm_' + s] = wrist.clone().sub(el); pose.dir['hand_' + s] = palm.clone().sub(wrist);
+  }
+}
+// nướng mọi động tác cần dùng: mỗi khung một hàng, mỗi xương 3 texel (3 hàng ma trận)
+export function bake(R, kind) {
+  const names = kind === 's' ? ['idle', 'shovel', 'walk'] : ['idle', 'talk', 'walk'], rows = names.reduce((a, c) => a + CLIPS[c].n, 0);
+  const data = new Float32Array(rows * R.bones.length * 12), at = {}; let row = 0;
+  for (const c of names) {
+    at[c] = { row, n: CLIPS[c].n };
+    for (let f = 0; f < CLIPS[c].n; f++, row++) {
+      const u = f / CLIPS[c].n;
+      const pose = c === 'walk' ? walking(R, kind, u) : c === 'shovel' ? shovelling(R, u) : standing(R, kind, u, c === 'talk');
+      const rest = c !== 'shovel' && R.ix.prop !== undefined;                 // đứng nghỉ: tay phải tì lên chuôi xẻng dựng đứng
+      if (rest) { pose.grip = V(-0.3, 1.1, 0.24); pose.D = V(0, -1, 0); pose.abs = { prop: { p: pose.grip, q: Q().setFromUnitVectors(V(0, 0, 1), pose.D) } }; }
+      const first = solve(R, pose, data, row);
+      if (c === 'shovel' || rest) { gripArms(R, pose, first.P, rest); solve(R, pose, data, row); }
+    }
+  }
+  const tex = new THREE.DataTexture(data, R.bones.length * 3, rows, THREE.RGBAFormat, THREE.FloatType); tex.needsUpdate = true;
+  return { tex, at };
+}
