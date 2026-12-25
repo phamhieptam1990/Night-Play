@@ -1,0 +1,48 @@
+// robot chạm/vuốt thật đi hết b23. node walk-b23.js <w> <h> <fs> <tag>
+const { session, sleep } = require("./extra-train-lib.js");
+(async () => {
+  const [w, h, fs, tag] = process.argv.slice(2);
+  let link = null;
+  const out = await session("b23", { w: +w, h: +h, fs, tag }, async (t) => {
+    const want = async (list, n) => { const got = JSON.stringify(await t.train()); if (got !== JSON.stringify(list)) t.fail.push(`tàu cảnh ${n}: ${got}`); };
+    await t.shot("1a");
+    await t.tap("gap2"); await t.end("1", "insert(2, 5)"); await want([1, 2, 5, 6, 10], 1);
+    await t.tap("k4"); await t.end("1b", "insert(4, 5): 5 nối vào đuôi");
+    await t.tap("k0"); await t.end("1c", "insert(0, 5)");
+    await t.swipe();
+    await t.tap("front"); await t.end("2a", "-10 xa quá"); await want([1, 2, 5, 6], 2);
+    await t.tap("back"); await t.end("2b", "100 xa quá"); await want([1, 2, 5, 6, 2], 2);
+    await t.tap("near"); await t.end("2", "-1 đếm từ đuôi"); await want([1, 2, 5, 6, 9, 2], 2);
+    await t.swipe();
+    await t.tap("cam"); await t.end("3", 'Chỉ toa "cam" ĐẦU TIÊN'); await want(["táo", "cam", "nho"], 3);
+    await t.tap("nho"); await t.end("3b", 'Đã tháo toa "nho"'); await want(["táo", "cam"], 3);
+    await t.swipe();
+    await t.tap("xoài"); await t.end("4", "Loa ga: ValueError!"); await want(["cam", "táo", "nho"], 4);
+    await t.tap("reset", 700); await t.tap("táo"); await t.end("4b", 'Đã tháo toa "táo"'); await want(["cam", "nho"], 4);
+    await t.swipe();
+    await t.tap("x8"); await t.end("5", "True! Gặp 8");
+    await t.tap("x7"); await t.end("5b", "Hết tàu không thấy 7");
+    await t.tap("x3"); await t.end("5c", "True! Gặp 3 đầu tiên ở chỉ số 2");
+    await t.swipe();
+    await t.tap("run"); await t.end("6a", "Sót -10!", 25000); await want([0, 1, -10, 5], 6);
+    await t.tap("line-fix"); await t.tap("run"); await t.end("6", "Sạch toa âm", 25000); await want([0, 1, 5], 6);
+    await t.swipe();
+    await t.shot("7a");
+    await t.tap("r6", 1500); await t.tap("reset", 700);
+    for (const k of ["r1", "i15", "a7"]) await t.tap(k, 1800);
+    await t.end("7", "Đúng đoàn với 3 lệnh"); await want([2, 5, 6, 10, 7], 7);
+    const done = await t.done();
+    if (done.length !== 7) t.fail.push("cảnh chưa tính xong: " + done);
+    await t.tap("more", 600); await t.tap("photo", 100); await sleep(3500); await t.shot("7photo");
+    if (!(await t.pg.evaluate(() => document.querySelector("img.preview")?.naturalWidth === 1080))) t.fail.push("không có ảnh");
+    await t.tap("close", 500);
+    await t.tap("more", 600); await t.tap("dare", 800);
+    link = await t.pg.evaluate(() => document.querySelector(".link")?.value);
+    await t.tap("close", 500);
+    if (!link) return void t.fail.push("không có link");
+    await t.pg.goto(link, { waitUntil: "networkidle0" }); await t.pg.reload({ waitUntil: "networkidle0" }); await sleep(1500);
+    if (!(await t.cap()).startsWith("Bạn thách em")) t.fail.push("link không mở câu đố: " + (await t.cap()));
+    await t.shot("dare");
+  });
+  console.log(JSON.stringify({ tag, ...out, link }));
+})();

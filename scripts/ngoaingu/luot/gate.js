@@ -92,6 +92,7 @@ async function contrast(pg, items) {
     for (const size of sizes.split(",")) for (const fs of fsList.split(",")) {
       const [w, h] = size.split("x").map(Number), tag = `${size}-fs${fs}`, pg = await b.newPage();
       await pg.setViewport({ width: w, height: h, hasTouch: w < 1100, isMobile: w < 1100 });
+      if (process.env.THEME) await pg.emulateMediaFeatures([{ name: "prefers-color-scheme", value: process.env.THEME }]);
       pg.on("pageerror", (e) => errs.push(tag + " " + e.message));
       pg.on("console", (m) => (m.type() === "error" || m.type() === "warning") && errs.push(tag + " " + m.text()));
       await pg.evaluateOnNewDocument((bai, fs) => {
