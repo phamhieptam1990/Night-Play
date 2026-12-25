@@ -1,0 +1,109 @@
+/* Biểu đồ dùng chung (PLAN §17b): dải nhiệt, vòng cung, đường cong nước. Màu lấy từ mau.css; nền sáng tự đổi màu nhấn. */
+.bd-nhiet, .bd-vong, .bd-an { --bd-nhan: var(--nhan); --bd-chu: var(--sang); --bd-phu: var(--sang2); --bd-day: var(--sau); font-variant-numeric: tabular-nums; color: var(--bd-chu); }
+.cl-sang :is(.bd-nhiet, .bd-vong, .bd-an) { --bd-nhan: var(--nuoc); --bd-chu: var(--muc); --bd-phu: var(--muc2); --bd-day: var(--giay); }
+.an { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.bd-so { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .25rem; margin: 0; line-height: 1; }
+.bd-so b { font-size: clamp(min(4.5rem, 22vw), 20vw, 10rem); line-height: 1.05; letter-spacing: -.055em; white-space: nowrap; }
+.bd-so span { font-size: clamp(1.75rem, 6vw, 3rem); font-weight: 700; color: var(--bd-phu); }
+.bd-so small { flex-basis: 100%; font-size: 1.125rem; font-weight: 700; color: var(--bd-nhan); line-height: 1.5; }
+
+/* dải nhiệt: mảnh, lạnh → vừa → nóng; vùng đúng dày và sáng hơn; điểm trượt */
+.bd-nhiet { max-width: 52rem; }
+.bd-nhiet.lech .bd-so small { color: var(--bd-chu); }
+/* công tắc hai đầu (§16): rãnh kính, núm trượt nổi có nét bắt sáng */
+.bd-chon {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr; max-width: 32rem; margin-bottom: 1.5rem; padding: 5px; border-radius: 99px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bd-chu) 16%, transparent), color-mix(in srgb, var(--bd-chu) 6%, transparent));
+  box-shadow: inset 0 2px 6px color-mix(in srgb, var(--toi) 22%, transparent);
+}
+.bd-chon::before {
+  content: ""; position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 99px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bd-chu) 80%, var(--nuoc)), var(--bd-chu) 60%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--trang) 55%, transparent), 0 8px 16px -6px color-mix(in srgb, var(--toi) 70%, transparent);
+  transition: transform .35s cubic-bezier(.3, 1.35, .5, 1);
+}
+.bd-chon:has(button:nth-child(2)[aria-pressed="true"])::before { transform: translateX(100%); }
+.bd-chon button {
+  position: relative; min-width: 0; min-height: 3.75rem; padding: .5rem .75rem; border: 0; border-radius: 99px; background: none;
+  cursor: pointer; text-align: center; font: inherit; color: var(--bd-chu); transition: color .25s;
+}
+.bd-chon button span { display: block; font-size: .9375rem; line-height: 1.3; text-wrap: balance; }
+.bd-chon button b { display: block; font-size: 1.25rem; line-height: 1.3; }
+.bd-chon button[aria-pressed="true"] { color: var(--bd-day); }
+.bd-chon button:active { transform: scale(.97); }
+.bd-than { margin-top: 1.25rem; }
+.bd-dai { position: relative; height: 3rem; }
+.bd-dai::before, .bd-vung { content: ""; position: absolute; border-radius: 99px; background-image: linear-gradient(90deg, var(--nuoc), var(--bd-nhan) 45%, var(--do-nhat)); }
+.bd-dai::before { left: 0; right: 0; top: calc(50% - 4px); height: 8px; opacity: .38; }
+.bd-vung {
+  left: var(--a); width: calc(var(--b) - var(--a)); top: calc(50% - 11px); height: 22px; background: var(--bd-nhan);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--trang) 55%, transparent);
+  transition: left .5s cubic-bezier(.3, 1.4, .5, 1), width .5s cubic-bezier(.3, 1.4, .5, 1);
+}
+.bd-dai .bd-diem {
+  position: absolute; left: var(--p); top: 50%; width: 10px; height: 40px; margin: -20px 0 0 -5px; border-radius: 5px; background: var(--trang);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--bd-nhan) 45%, transparent), 0 6px 14px color-mix(in srgb, var(--toi) 50%, transparent);
+  transition: left .2s ease-out;
+}
+.bd-dai input, .bd-ho input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; -webkit-appearance: none; appearance: none; touch-action: pan-y; }
+.bd-dai input::-webkit-slider-thumb, .bd-ho input::-webkit-slider-thumb { -webkit-appearance: none; width: 2px; height: 3rem; }
+.bd-dai:focus-within .bd-diem, .bd-ho:focus-within .bd-diem { outline: 3px solid var(--tieu-diem); outline-offset: 4px; }
+.bd-moc, .bd-ngay { position: relative; height: 1.75rem; font-size: 1rem; font-weight: 700; color: var(--bd-phu); }
+.bd-moc span, .bd-ngay span { position: absolute; left: var(--m); transform: translateX(-50%); white-space: nowrap; }
+.bd-cho .bd-vung { width: 0; }
+
+/* đứng (cắm trong ao): số bên trái, dải bên phải */
+.bd-nhiet.doc { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; align-items: center; }
+.doc .bd-so b { font-size: clamp(3.5rem, 15vw, 8rem); }
+.doc .bd-chon { grid-column: 1 / -1; }
+.doc .bd-than { display: flex; gap: .75rem; margin: 0; height: 20rem; }
+.doc .bd-dai { width: 3rem; height: 100%; }
+.doc .bd-dai::before { left: calc(50% - 4px); right: auto; width: 8px; top: 0; bottom: 0; height: auto; background-image: linear-gradient(0deg, var(--nuoc), var(--bd-nhan) 45%, var(--do-nhat)); }
+.doc .bd-vung { left: calc(50% - 11px); width: 22px; top: auto; bottom: var(--a); height: calc(var(--b) - var(--a)); }
+.doc.bd-cho .bd-vung { height: 0; }
+.bd-nhiet.doc .bd-diem { left: 50%; top: auto; bottom: var(--p); width: 40px; height: 10px; margin: 0 0 -5px -20px; }
+.doc .bd-dai input { writing-mode: vertical-lr; direction: rtl; touch-action: none; }
+.doc .bd-moc { width: 4rem; height: 100%; }
+.doc .bd-moc span { left: 0; bottom: var(--m); transform: translateY(50%); }
+
+/* vòng cung mảnh 270° */
+.bd-vong { position: relative; margin: 0; width: 11rem; text-align: center; }
+.bd-vong.bd-lon { width: min(16rem, 78vw); }
+.bd-vong.bd-nho { width: 9.5rem; }
+.bd-vong svg { display: block; width: 100%; height: auto; fill: none; stroke-linecap: round; }
+.bd-ray { stroke: color-mix(in srgb, var(--bd-chu) 18%, transparent); stroke-width: 1.5; }
+.bd-tot { stroke: var(--bd-nhan); stroke-width: 6; stroke-dasharray: var(--l) 200; stroke-dashoffset: calc(-1 * var(--a)); transition: stroke-dasharray .9s cubic-bezier(.3, 1.2, .5, 1); }
+.bd-cho .bd-tot { stroke-dasharray: 0 200; }
+.bd-vong figcaption { position: absolute; inset: 0 0 12% 0; display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 0; line-height: 1.2; }
+.bd-vong figcaption b { font-size: 1.625rem; letter-spacing: -.03em; white-space: nowrap; }
+.bd-vong.bd-lon figcaption b { font-size: clamp(2.75rem, 11vw, 3.75rem); }
+.bd-vong.bd-nho figcaption b { font-size: 1.375rem; }
+.bd-vong.bd-nho figcaption span, .bd-vong.bd-nho figcaption small { font-size: .875rem; max-width: 8.5em; }
+.bd-vong figcaption span { order: 2; font-size: 1rem; color: var(--bd-phu); max-width: 8em; }
+.bd-vong figcaption small { font-size: 1rem; font-weight: 700; color: var(--bd-nhan); }
+.bd-vong figcaption small:empty { display: none; }
+
+/* đường cong thức ăn: mặt nước dâng, điểm kéo được, đàn tôm lớn theo */
+.bd-ho { position: relative; height: clamp(14rem, 40vw, 24rem); margin: 0 14px; }
+.bd-ho svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.bd-ho .s1 { stop-color: var(--nuoc); stop-opacity: .85; }
+.bd-ho .s2 { stop-color: var(--nuoc); stop-opacity: 0; }
+.bd-vung-nuoc { fill: url(#bd-nuoc); }
+.bd-net { fill: none; stroke: var(--bd-nhan); stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.bd-ho .bd-diem {
+  position: absolute; left: var(--x); top: var(--y); width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; background: var(--trang);
+  box-shadow: 0 0 0 7px color-mix(in srgb, var(--bd-nhan) 40%, transparent), 0 4px 12px color-mix(in srgb, var(--toi) 50%, transparent);
+}
+.bd-ho .bd-diem::after { content: ""; position: absolute; left: 11.5px; top: 30px; width: 1px; height: 3rem; background: var(--bd-nhan); }
+.bd-tom { position: absolute; inset: 0; pointer-events: none; }
+.bd-tom .kit { position: absolute; height: auto; width: 17%; max-width: 7rem; transform: scale(var(--k)); transition: transform .5s cubic-bezier(.3, 1.5, .5, 1); }
+.bd-tom .t1 { left: 30%; bottom: 8%; }
+.bd-tom .t2 { left: 54%; bottom: 20%; }
+.bd-tom .t3 { left: 77%; bottom: 5%; }
+.bd-ngay { margin: .5rem .75rem 0; }
+.bd-an .bd-so b { font-size: clamp(min(4.5rem, 22vw), 16vw, 8rem); }
+.bd-an .bd-so small { order: -1; }
+.bd-cho .bd-ho svg { clip-path: inset(0 100% 0 0); }
+.bd-ho svg { transition: clip-path .9s ease-out; clip-path: inset(-10% -2% 0 -2%); }
+.bd-cho.bd-an .bd-ho svg { clip-path: inset(-10% 100% 0 -2%); }
+@media (prefers-reduced-motion: reduce) { .bd-vung, .bd-diem, .bd-tot, .bd-tom .kit, .bd-ho svg { transition: none !important; } }

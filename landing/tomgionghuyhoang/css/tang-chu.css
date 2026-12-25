@@ -1,0 +1,86 @@
+/* Trang chủ theo ba nền: đậm, ngà ấm, vàng bơ. Mảng lớn, chữ lớn, vật chính rất lớn có bóng đổ thật (nắng từ trái trên). */
+main :is(.tai-trai, .khoe, .muc-luc, .sb-chuong) h2 { font-size: clamp(2.25rem, 1rem + 3.9vw, 4.5rem); line-height: 1.06; letter-spacing: -.035em; }
+
+/* bốn cam kết: icon lớn đứng thẳng trên nền ngà, không gợn nước */
+.ck.tang-nga { padding-top: clamp(2.5rem, 8svh, 6rem); padding-bottom: clamp(2.5rem, 8svh, 6rem); }
+.ck.tang-nga ul { row-gap: 2.25rem; }
+.ck.tang-nga .ck-hinh { padding-bottom: .5rem; }
+.ck.tang-nga .ck-hinh::before, .ck.tang-nga .ck-hinh::after { content: none; }
+.ck.tang-nga .ck-hinh .ic { width: 4.25rem; height: 4.25rem; color: var(--rung); filter: drop-shadow(.4rem .55rem .3rem color-mix(in srgb, var(--muc) 24%, transparent)); }
+.ck.tang-nga h3 { font-size: 1.25rem; }
+.ck.tang-nga p { font-size: 1rem; }
+
+/* bắt giống: thau thật lớn, bóng đổ xuống phải */
+.khoe .thau-khung { max-width: 50rem; }
+.khoe.tang-nga .thau-khung::before { left: 14%; right: 1%; top: 19%; bottom: 3%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--muc) 55%, transparent) 72%, color-mix(in srgb, var(--muc) 16%, transparent) 90%, transparent); }
+.khoe.tang-nga li b { font-size: 1.5rem; }
+.khoe.tang-nga li::before { font-size: 3rem; }
+
+/* cẩm nang: hình sáng và lớn trên nền đậm */
+.muc-luc .cn-vat img.canh { filter: brightness(1.1) saturate(1.1); }
+
+/* chở mấy bao: vàng bơ có chữ và tay chỉnh, xanh đậm có đống bao */
+.sb-chuong.tang-bo { position: relative; padding-top: calc(var(--mep-cao) + .5rem); padding-bottom: calc(var(--mep-cao) + .75rem); }
+.sb-chuong.tang-bo.cl-sang { --sang: var(--muc); --sang2: color-mix(in srgb, var(--muc) 86%, var(--nen-nhan)); --nhan: var(--rung); }
+.sb-chuong .sb-hinh { --sang: var(--trang); --sang2: var(--trang); --nhan: var(--kem); color: var(--trang); }
+.sb-chuong .sb-hinh .dong-bao { filter: brightness(1.08) drop-shadow(5px 8px 6px color-mix(in srgb, var(--toi) 80%, transparent)); }
+.sb-chuong .sb-hinh .dong-da { filter: drop-shadow(4px 6px 5px color-mix(in srgb, var(--toi) 70%, transparent)); }
+.sb-chuong .dong-nuoc { display: none; }
+@media (max-width: 51.99em), (orientation: portrait) {
+  .sb-chuong .sb-hinh { margin: .75rem calc(-1 * var(--le)); min-height: 13rem; }
+  .sb-chuong .sb-hinh > div { inset: .75rem var(--le); }
+}
+/* máy tính: nửa vàng có tên, số, tay chỉnh xếp liền và canh giữa; nửa xanh là đống bao lớn dưới nắng (nền: tang-nen.css) */
+@media (min-width: 52em) and (orientation: landscape) {
+  .sb-chuong.tang-bo { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: min(calc(100svh - var(--dau)), 56rem); padding: 3rem var(--le);
+    background: linear-gradient(90deg, var(--nen-nhan) 0 50%, var(--rung) 50%); }
+  .sb-chuong.tang-bo h2 { width: 100%; margin: 0 auto 1.25rem; }
+  .sb-chuong .sb { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; min-height: 0; }
+  .sb-chuong .sb-san { display: contents; }
+  .sb-chuong .sb .sb-phai { width: calc(50% - 3rem); margin-top: 2rem; padding: 0; }
+  .sb-chuong .sb-hinh { position: absolute; left: 50%; right: 0; top: 0; bottom: 0; margin: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .sb-chuong .sb-hinh > div { position: relative; inset: auto; width: 82%; height: auto; aspect-ratio: 100 / 66; max-height: 80%; }
+  .sb-chuong .sb-hinh .dong .dong-cum { --o: min(31cqw, 50cqh); }
+}
+/* điện thoại: số bao dư nằm trọn trong mảng xanh */
+@media (max-width: 51.99em), (orientation: portrait) {
+  .sb-chuong .sb-hinh { min-height: 15rem; }
+  .sb-chuong .sb-hinh > div { inset: .75rem var(--le) 2.25rem; height: auto; width: auto; }
+}
+@media (min-width: 52em) {
+  .ck.tang-nga { padding-top: clamp(4rem, 14svh, 9rem); padding-bottom: clamp(4rem, 14svh, 9rem); }
+  .ck.tang-nga .ck-hinh .ic { width: 6.5rem; height: 6.5rem; }
+  .ck.tang-nga h3 { font-size: 1.75rem; margin-top: 1rem; }
+  .ck.tang-nga p { font-size: 1.1875rem; }
+}
+.sb-chuong .sb-hinh .dong-them { color: var(--kem); text-shadow: 0 1px 6px var(--toi); }
+/* vùng nhìn thấp (điện thoại có thanh địa chỉ): đống bao thấp lại để tay chỉnh còn trong một màn */
+@media (max-height: 40em) and (max-width: 51.99em) {
+  .sb-chuong.tang-bo { padding-top: calc(var(--mep-cao) + .25rem); padding-bottom: var(--mep-cao); }
+  .sb-chuong.tang-bo h2 { font-size: 2rem; margin-bottom: 0; }
+  .sb-chuong .sb-hinh { min-height: 8.5rem; margin-top: .25rem; margin-bottom: .25rem; }
+  .sb-chuong .sb-hinh > div { inset: .25rem var(--le) 1.5rem; }
+  .sb-chuong .sb { min-height: 0; }
+  .sb-chuong .sb .kq b { font-size: 3rem; }
+}
+.sb-chuong .sb-hinh .dong-them * { color: var(--kem); }
+/* số bao dư là chữ ở chỗ trống ngay dưới đống bao và đá: cả cụm lùi lên đủ một dòng */
+.sb-chuong .sb-hinh .dong.co-them .dong-cum { bottom: 2.5rem; }
+/* điện thoại: chữ liên kết hai dòng cân nhau, không rớt một chữ */
+.sb-chuong .sb-them-link { text-wrap: balance; }
+/* mép sóng giữa các phần (css/mep-song.css): biên độ, màu phần sáng phẳng cho khớp, các chỗ lệch pha cho khỏi lặp */
+main { --mep-cao: 20px; }
+main .mep-song { --mep-cao: inherit; width: auto; max-width: none; margin: 0; }
+@media (min-width: 52em) { main { --mep-cao: 32px; } }
+@media (min-width: 68em) { main { --mep-cao: 40px; } }
+.ck.tang-trang.tang-nga, .khoe.tang-trang.tang-nga { background: var(--nga-am); }
+main .mep-song.p2::before, main .mep-song.p2::after { -webkit-mask-position: 37% 0; mask-position: 37% 0; }
+main .mep-song.p3 { transform: scaleX(-1); }
+main .mep-song.p4::before, main .mep-song.p4::after { -webkit-mask-position: 71% 0; mask-position: 71% 0; }
+.muc-luc.tang-sau { padding-top: calc(var(--mep-cao) + .75rem); }
+/* ba bậc chữ (biến ở tang-nen.css): tên từng điều là tựa, số thứ tự và số bao là con số nhấn */
+.khoe.tang-nga li b { color: var(--tua); }
+.khoe.tang-nga li::before { color: var(--tu-khoa); }
+.sb-chuong.tang-bo.cl-sang .sb .kq b, .sb-chuong.tang-bo.cl-sang:not(.vc-tinh) h2 em { color: var(--so-tinh); }
+.sb-chuong.tang-bo.cl-sang .sb .kq { color: var(--tua); }

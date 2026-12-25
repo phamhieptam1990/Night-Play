@@ -1,0 +1,50 @@
+/* Mọi màu của web trại nằm ở đây (PLAN §14). Bốn bộ, mặc định Xanh dương; khách chọn thì đổi data-mau trên <html>. */
+:root, :root[data-mau="duong"] {
+  --sau: #06203d; --rung: #0e3d6b; --nga: #e9f1f9; --giay: #f8fbfe; --muc: #0a2340; --muc2: #41566e; --nuoc: #1766a8;
+  --sang: #f4f9ff; --sang2: #bdd2e8; --nhan: #f2d98b; color-scheme: light; --mat: #1766a8; --mat-day: #11528a; --mat-nhan: #ffefb8;
+  --nen-nhan: #f2d98b; --nen-nhan-dam: #e6ce86; --tu-khoa-bo: #1a6fbd;
+}
+:root[data-mau="ngoc"] {
+  --sau: #04262e; --rung: #0b4650; --nga: #e8f3f4; --giay: #f7fbfb; --muc: #0b2830; --muc2: #3d5a61; --nuoc: #0f7285;
+  --sang: #f2fafa; --sang2: #bcd8db; --nhan: #f2d98b; --mat: #0f7285; --mat-day: #0b5a6b; --mat-nhan: #ffefb8;
+  --nen-nhan: #a9dcd2; --nen-nhan-dam: #93cec4; --tu-khoa-bo: #0a7388;
+}
+:root[data-mau="la"] {
+  --sau: #06251c; --rung: #0d3b2a; --nga: #f5efdd; --giay: #fbf8ee; --muc: #10261d; --muc2: #43564c; --nuoc: #1d6f86;
+  --sang: #f5efdd; --sang2: #c3d6cb; --nhan: #f2d98b; --mat: #1b6a4b; --mat-day: #14523b; --mat-nhan: #f9e8ad;
+  --nen-nhan: #d3dd97; --nen-nhan-dam: #c3d17f; --tu-khoa-bo: #217647;
+}
+:root[data-mau="dem"] {
+  --sau: #0a1a2f; --rung: #173252; --nga: #f3efe9; --giay: #fbf9f6; --muc: #0f2036; --muc2: #4a5767; --nuoc: #1d5c8f;
+  --sang: #f8f6f2; --sang2: #c3ccd8; --nhan: #ff9c80; --mat: #2b5788; --mat-day: #214670; --mat-nhan: #ffd8cc;
+  --nen-nhan: #f6bfa8; --nen-nhan-dam: #efa991; --tu-khoa-bo: #2a619c;
+}
+/* suy ra từ bộ đang chọn: khai trên :root[data-mau] để tính lại mỗi khi đổi */
+:root, :root[data-mau] {
+  --toi: color-mix(in srgb, var(--sau) 65%, black);              /* lớp phủ trên ảnh, bóng đổ */
+  --nen-bang: color-mix(in srgb, color-mix(in srgb, var(--rung) 25%, var(--sau)) 96%, transparent);  /* nền bảng xổ, tấm trượt */
+  --ke: color-mix(in srgb, var(--muc) 18%, transparent);
+  --ke-sang: color-mix(in srgb, var(--sang) 22%, transparent);
+  --nga-am: color-mix(in srgb, var(--kem) 17%, white);           /* trắng ngà ấm của phần sáng */
+  --nen-anh: var(--rung);                                        /* giữ chỗ khi ảnh chưa tải */
+  --nuoc-sang: color-mix(in srgb, var(--nuoc) 72%, var(--sang));
+  --nuoc-vua: color-mix(in srgb, var(--nuoc) 70%, var(--sau));
+  --nuoc-tram: color-mix(in srgb, var(--nuoc) 30%, var(--sau));
+  --lk-nhat: color-mix(in srgb, var(--nuoc) 65%, var(--muc));    /* liên kết trên nền sáng */
+}
+/* màu vật thật và màu báo hiệu: không đổi theo bộ */
+:root {
+  --kem: #f2d98b;                                                /* chỉ cho nút Gọi, logo, chữ vàng trên nền đậm; mảng nhấn dùng --nen-nhan */
+  --tom: #b8271a; --so-tinh: var(--tom); --do-tom: #e8503f; --do-nhat: #e8796a; --do-sam: #5b1c12; --do-phan: #f0a08f;
+  --dom: #1b0f08; --mon: #2a0d05; --vang-sam: #5a4a10; --duc: #f4f4ee;
+  --trung: #f0962a; --trung-vien: #7a3d06;
+  --bien-xanh: #62d0dc;                                          /* xanh tấm biển cổng trại, pha sáng để đọc trên nền đậm */
+  --dat: #6b4f2f; --dat-nhat: #8a6a42; --bun: #3a2b1a; --co-xanh: #7fae4a; --lua: #b9d35c;
+  --tom-than: #4f9bb0; --tom-dam: #2c6f86; --tom-cang: #4d86d9; --tom-rau: #d8ecdf;
+  --trang: #fff; --tot: #2f8a55; --lanh: #3a5f8a; --loi: #ffb4a8; --tieu-diem: #e0a617;
+}
+/* chấm màu trong bảng chọn: mỗi chấm mang màu của chính bộ đó */
+[data-cham="duong"] { --c1: #1766a8; --c2: #8cc8ff; }
+[data-cham="ngoc"] { --c1: #0f7285; --c2: #8fe0dc; }
+[data-cham="la"] { --c1: #0d3b2a; --c2: #f2d98b; }
+[data-cham="dem"] { --c1: #173252; --c2: #ff9c80; }

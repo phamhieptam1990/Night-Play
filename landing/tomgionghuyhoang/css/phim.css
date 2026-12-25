@@ -1,0 +1,68 @@
+/* Phim cuộn trang chủ: khung dính màn, chữ từng chặng cuộn qua */
+.phim { position: relative; background: var(--sau); color: var(--sang); }
+.san { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.san canvas, .san .anh, .nuoc-nen { position: absolute; inset: 0; width: 100%; height: 100%; }
+.san .anh { object-fit: cover; }
+.san canvas { opacity: 0; transition: opacity .8s; touch-action: pan-y; }
+.co-3d .san canvas { opacity: 1; }
+.co-3d .anh, .co-3d .nuoc-nen { visibility: hidden; }
+/* nền nước tạm khi chưa có 3D: nắng xuyên mặt nước, đáy tối */
+.nuoc-nen { background: radial-gradient(120% 70% at 70% -10%, var(--nuoc-sang) 0%, var(--nuoc-vua) 34%, var(--nuoc-tram) 66%, var(--sau) 100%); overflow: hidden; }
+.nuoc-nen i { position: absolute; top: -10%; height: 90%; width: 14%; left: 30%; transform: skewX(-18deg); background: linear-gradient(color-mix(in srgb, var(--sang) 22%, transparent), transparent); filter: blur(14px); }
+.nuoc-nen i:nth-child(2) { left: 56%; width: 6%; }
+.nuoc-nen i:nth-child(3) { left: 82%; width: 20%; opacity: .6; }
+.tom-nen { position: absolute; width: min(108%, 46rem); right: -4%; top: 14%; filter: drop-shadow(0 30px 30px color-mix(in srgb, var(--toi) 35%, transparent)); animation: boi 7s ease-in-out infinite alternate; }
+@keyframes boi { to { transform: translate(-14px, 16px) rotate(-2deg); } }
+.phim[data-chang="1"] .tom-nen { scale: 1.12; }
+.phim[data-chang="2"] .tom-nen { scale: .35; }
+.phim[data-chang="3"] .tom-nen { scale: .55; }
+.phim[data-chang="4"] .tom-nen { scale: .45; }
+.phim[data-chang="5"] .tom-nen { scale: .7; }
+.tom-nen { transition: scale .6s; }
+
+.chang-ds { position: relative; margin-top: -100vh; margin-top: -100svh; pointer-events: none; }
+.chang { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; }
+.chu { pointer-events: auto; padding: 5rem var(--le) calc(var(--day) + .75rem); background: linear-gradient(transparent, color-mix(in srgb, var(--toi) 80%, transparent) 4.5rem, color-mix(in srgb, var(--toi) 90%, transparent)); text-shadow: 0 1px 8px color-mix(in srgb, var(--toi) 50%, transparent); }
+.chu > :last-child { margin-bottom: 0; }
+.chu h1 { font-size: clamp(min(2.5rem, 12vw), 11.5vw, 4.5rem); line-height: 1.08; margin-bottom: .75rem; }
+.chu h1 em { display: block; font-style: normal; color: var(--nhan); }
+.chu h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); margin-bottom: .5rem; }
+.chu h2.lon { font-size: clamp(min(2.25rem, 11vw), 9vw, 4.5rem); }
+.chu .to { font-size: clamp(min(2.75rem, 14vw), 13vw, 8rem); font-weight: 700; line-height: 1.08; letter-spacing: -.035em; color: var(--nhan); margin-bottom: .5rem; }
+.chu p { max-width: 34ch; }
+.moi-cuon { color: var(--sang2); }
+.nghich { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.nghich button { min-height: 2.75rem; padding: .5rem 1rem; border: 1px solid var(--sang2); border-radius: 6px; background: color-mix(in srgb, var(--toi) 60%, transparent); color: var(--sang); font: inherit; font-size: 1rem; cursor: pointer; }
+.nghich-goi-y { font-size: 1rem; color: var(--sang2); }
+@media (orientation: landscape) {
+  .chang { justify-content: center; }
+  .chu { width: 46%; min-width: 20rem; min-height: inherit; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: calc(1.5rem + var(--dau-cao)) var(--le) calc(var(--day) + .75rem); background: linear-gradient(90deg, color-mix(in srgb, var(--toi) 92%, transparent), color-mix(in srgb, var(--toi) 80%, transparent) 75%, transparent); }
+  .chang-0 .chu { width: 62%; }
+  .chu h1 { font-size: clamp(2.25rem, 6.2vw, 7rem); }
+  .chu .to { font-size: clamp(2.25rem, 7.4vw, 7.5rem); white-space: nowrap; }
+  .chu .to.dai { font-size: clamp(2rem, 5vw, 5.5rem); }
+  .chu h2 { font-size: clamp(1.5rem, 2.4vw, 2.25rem); }
+  .tom-nen { width: 56%; right: -2%; top: 20%; }
+}
+@media (orientation: landscape) and (max-height: 30em) {
+  .chu h1 { font-size: 2.25rem; }
+  .chu .to { font-size: 2.25rem; }
+  .chu h2.lon { font-size: 2rem; }
+  .chu { padding-top: .75rem; }
+  .chu p { margin-bottom: .5rem; }
+}
+@media (orientation: portrait) {
+  .tom-nen { top: 8%; right: -6%; }
+}
+@media (orientation: landscape) and (min-width: 68em) {
+  .chu p:not(.to) { font-size: 1.3125rem; }
+}
+@media (orientation: portrait) {
+  .chu .to.dai { font-size: clamp(min(2.25rem, 11vw), 10vw, 5.5rem); }
+}
+@media (max-width: 18em) {
+  .chu h1 { font-size: 1.75rem; }
+  .chu .to, .chu .to.dai { font-size: 1.75rem; }
+  .chu h2, .chu h2.lon { font-size: 1.25rem; }
+}
+@media (orientation: portrait) and (max-height: 36em) { .moi-cuon { display: none; } }

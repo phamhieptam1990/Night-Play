@@ -1,0 +1,105 @@
+/* Phản hồi khi rê chuột, chạm, bàn phím cho toàn web (PLAN §20). Nạp sau cùng ở mọi trang.
+   Màu chữ / nền phải đổi thấy được (check-re-chuot.js, doi-mau.js); không nhấc, không bóng dày
+    (không dùng transform: nhiều phần tử đặt chỗ bằng transform, ghi đè là nhảy). Không gạch chân, không thêm nền sau mục menu. Mục đang chọn thì giữ nguyên. */
+a[href], button:not(:disabled), summary, label, input[type="range"], input[type="radio"], [role="button"] { cursor: pointer; }
+:is(a, button, summary, input, textarea, select, [role="button"]):focus-visible { outline: 3px solid var(--nhan); outline-offset: 3px; }
+:is(.cl-sang, .cm-sang) :is(a, button, summary, input, textarea):focus-visible { outline-color: var(--nuoc); }
+.bm-hang input:focus-visible + .bm-muc { outline: 3px solid var(--nhan); outline-offset: 3px; }
+
+/* màu chữ lúc rê (--re): nền đậm → màu nhấn; nền sáng → xanh nước sậm. Chỗ đứng yên đã mang màu nhấn thì đổi sang trắng */
+html body { --re: var(--nhan); }
+html body :is(.tang-trang, .cl-sang, .cm-sang, .nguon, .cuoi-duoi, .bn-goi, .tn-day, .tn-tay, .tn-duoi, .sb-tay) { --re: color-mix(in srgb, var(--tu-khoa-bo) 85%, black); }
+html body .tang-sau { --re: var(--nhan); }
+/* cam kết gọn ở Tôm giống: mang lớp tang-sau nhưng nền là mảng nhấn sáng */
+html body main .ck.ck-gon { --re: color-mix(in srgb, var(--tu-khoa-bo) 85%, black); }
+
+@media (hover: hover) and (pointer: fine) {
+  html body :is(a[href], button, summary, label) { transition: color .2s, transform .2s, translate .2s, scale .2s, opacity .3s, visibility .3s, filter .2s, box-shadow .2s, background-color .2s; }
+
+  /* chữ và liên kết (đi bàn phím đổi giống rê chuột) */
+  html body :is(a[href]:not(.nut, .nut-goi, .cl-nut, .hieu, .di, [aria-current]), summary, label):is(:hover, :focus-visible) { color: var(--re); }
+  html body a[href]:not(.nut, [aria-current]):is(:hover, :focus-visible) :is(b, strong, h3, p, small) { color: var(--re); }
+  html body :is(a, summary):hover svg { filter: brightness(1.2); }
+  /* liên kết đứng riêng (.di): đứng yên đã mang màu nhấn, rê thì về màu chữ chính */
+  html body:not(#_) .di.di:is(:hover, :focus-visible) { color: var(--sang); }
+  /* nguồn số liệu: đứng yên màu liên kết như .di, rê thì về màu chữ chính */
+  html body:not(#_) .cm-nguon.nguon summary:is(:hover, :focus-visible), html body:not(#_) .cm-nguon.nguon summary:hover::after { color: var(--muc); }
+
+  /* đứng yên đã là chữ vàng trên nền đậm */
+  html body:not(#_) :is(.cuoi-so, .lh-so, .cuoi-dc a):is(:hover, :focus-visible) { color: var(--trang); }
+  /* mạng xã hội, thẻ bấm được: thêm nền nhạt */
+  html body:not(#_) :is(.cuoi-mxh, .mang, .ck, .bang-kt, .tam) a:not([aria-current]):is(:hover, :focus-visible) {
+    background-color: color-mix(in srgb, var(--re) 16%, transparent); border-radius: 12px; }
+
+  /* số nguồn và liên kết nằm trong câu (đã sẵn màu nhấn) */
+  html body:not(#_) main :is(sup, p, li, dd, figcaption) a:not([class]):is(:hover, :focus-visible) { color: var(--sang); }
+  html body:not(#_) main :is(.tang-trang, .cl-sang, .cm-sang) :is(sup, p, li, dd, figcaption) a:not([class]):is(:hover, :focus-visible) { color: color-mix(in srgb, var(--muc) 60%, black); }
+
+  /* tên trại */
+  html body:not(#_) a.hieu:is(:hover, :focus-visible) { color: var(--nhan); }
+  html body:not(#_) a.hieu:is(:hover, :focus-visible) b { color: var(--trang); }
+
+  /* nút vàng: nền đổi sang trắng; trên nền sáng thì sang xanh đậm chữ trắng */
+  html body:not(#_) :is(.nut-chinh, .nut-goi, .cl-nut):is(:hover, :focus-visible) { background: var(--trang); color: var(--sau); }
+  html body:not(#_) .tang-nga :is(.nut-chinh, .cl-nut):is(:hover, :focus-visible) { background: var(--rung); color: var(--trang); }
+  html body:not(#_) :is(.tang-bo .nut-chinh, .tn .tn-duoi .nut-chinh, .tl-sach .tl-mo):is(:hover, :focus-visible) { background: var(--mat); color: var(--trang); }
+  /* nút Zalo / viền */
+  html body:not(#_) .nut-vien:is(:hover, :focus-visible) { color: var(--sau); background: var(--kem); }
+  html body:not(#_) :is(.cl-sang, .cm-sang, .tang-trang, .hoi, .lh-duong) .nut-vien:is(:hover, :focus-visible) { color: var(--trang); background: var(--rung); }
+  html body:not(#_) .tl-sach .tl-mo.tl-mo:is(:hover, :focus-visible) { color: var(--trang); background: var(--mat); }
+
+  /* dải chọn video, thẻ chọn việc */
+  html body:not(#_) .vd-dai a:not([aria-current]):is(:hover, :focus-visible), html body:not(#_) .tn [role="tab"]:not([aria-selected="true"]):is(:hover, :focus-visible) { color: var(--re); }
+  html body:not(#_) .tn [role="tab"]:not([aria-selected="true"]):is(:hover, :focus-visible) :is(b, span, small) { color: var(--re); }
+
+  /* đầu mục 1-5: số và tên đổi màu */
+  html body:not(#_) :is(.dn, .vc-duong, .cn-dai) button:not([aria-current]):is(:hover, :focus-visible) { color: var(--re); }
+  html body:not(#_) :is(.dn, .vc-duong, .cn-dai) button:not([aria-current]):is(:hover, :focus-visible) i { border-color: var(--re); }
+
+  /* các nút chữ, nút tròn, nút − + */
+  html body:not(#_) button:not(.nut, .nut-chinh, .cl-nut, [aria-current], [aria-pressed="true"], [aria-selected="true"]):is(:hover, :focus-visible) { color: var(--re); }
+  /* .vc-so: số đặt chỗ bằng transform, chỉ đổi nền và chữ */
+  html body:not(#_) .vc-so:not([aria-pressed="true"]):is(:hover, :focus-visible) i { background: var(--kem); color: var(--sau); }
+
+  /* nút chọn hai mức nằm trên cả nền sáng lẫn tối: lót nền rõ */
+  html body:not(#_) .bd-chon button:not([aria-pressed="true"]):is(:hover, :focus-visible) { color: inherit; border-radius: 999px; background-color: color-mix(in srgb, currentColor 30%, transparent); }
+
+  /* câu hỏi, nguồn: chữ nhấn, dấu cộng xoay nhẹ */
+  html body:not(#_) summary:hover::after { color: var(--re); transform: rotate(90deg); }
+  html body:not(#_) details > summary::after { transition: transform .2s; }
+  html body:not(#_) .bm > summary:is(:hover, :focus-visible) { scale: 1.08; background-color: color-mix(in srgb, var(--nhan) 45%, transparent); }
+
+  /* cuốn sách trên kệ: chữ "Mở …" hiện ra ở chân sách, nền vàng */
+  html body:not(#_) .sach:not([aria-current]):is(:hover, :focus-visible) .sach-nhan { visibility: visible; opacity: 1; background: var(--kem); color: var(--sau); }
+
+  /* ô chọn màu */
+  html body:not(#_) .bm-hang label:hover .bm-muc,
+  html body:not(#_) .bm-hang input:focus-visible + .bm-muc { color: var(--re); background-color: color-mix(in srgb, var(--re) 30%, transparent); border-radius: 999px; }
+
+  /* video: ảnh phóng nhẹ, nút phát sáng */
+  html body .vd-khung a img { transition: scale .25s; }
+  html body .vd-khung a:hover img { scale: 1.03; }
+  html body .vd-khung a:hover .vd-phat { box-shadow: 0 0 0 8px color-mix(in srgb, var(--nhan) 35%, transparent); }
+  html body .vd-dai a:hover img { opacity: .9; filter: brightness(1.12); }
+
+  /* thanh kéo: núm to 1,15 và quầng sáng */
+  html body input[type="range"]:hover::-webkit-slider-thumb { scale: 1.15; box-shadow: 0 0 0 6px color-mix(in srgb, var(--nhan) 40%, transparent) !important; }
+  html body input[type="range"]:hover::-moz-range-thumb { scale: 1.15; box-shadow: 0 0 0 6px color-mix(in srgb, var(--nhan) 40%, transparent) !important; }
+
+  /* ô nhập */
+  html body :is(input:not([type="range"], [type="radio"], [type="checkbox"]), textarea, select):hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(--nhan) 60%, transparent); }
+}
+
+/* chạm: không dính màu hover sau khi bấm; thay bằng lún nhẹ */
+@media (hover: none) {
+  html body :is(.cuoi-mxh, .mang) a:hover:not(:active) { color: inherit; }
+  html body .di.di:active, html body main :is(sup, p, li) a:not([class]):active { color: var(--sang); }
+  html body .vd-dai a:hover:not([aria-current]) img { opacity: .55; }
+  html body :is(a[href], button:not(:disabled), summary, label, .nut):active { scale: .97; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body :is(a[href], button:not(.vc-so), summary, label):hover { transition: none; translate: none; scale: none; }
+  html body :is(a[href], button, summary, label):hover :is(i, img, svg, .ic) { transition: none; translate: none; scale: none; }
+  html body summary:hover::after { transition: none; transform: none; }
+  html body input[type="range"]:hover::-webkit-slider-thumb { scale: none; }
+}

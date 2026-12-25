@@ -1,0 +1,47 @@
+/* CHẤT LIỆU (PLAN §16). Lớp dùng chung, mọi màu lấy từ css/mau.css:
+   .cl-nuoc nền chương/sân khấu (sâu dần, quầng sáng lệch góc, vân mặt nước trôi chậm, hạt mịn)
+   .cl-kinh bảng nổi, tay chỉnh, tấm trượt, ô nhập (kính nước)     .cl-sang nền sáng có ánh nước loang     .cl-nut nút chính
+   Vân chỉ là một lớp ::before của .cl-nuoc; một màn đừng đặt quá hai lớp động. */
+.cl-nuoc { position: relative; isolation: isolate; overflow: hidden; color: var(--sang);
+  background: url(../img/van/hat.png), radial-gradient(90% 60% at 12% 0%, color-mix(in srgb, var(--nuoc) 30%, transparent), transparent 70%), linear-gradient(180deg, var(--rung), var(--sau) 92%); }
+.cl-nuoc::before { content: ""; position: absolute; z-index: -1; inset: -384px 0 0 -384px; pointer-events: none; opacity: .045; background: url(../img/van/song.webp) 0 0 / 384px 384px;
+  -webkit-mask-image: linear-gradient(160deg, black 10%, transparent 75%); mask-image: linear-gradient(160deg, black 10%, transparent 75%); animation: troi 48s linear infinite; will-change: transform; }
+@keyframes troi { to { transform: translate(384px, 384px); } }
+
+/* kính nước: nét bắt sáng ở mép trên (sáng dần rồi tắt), trong lòng hơi sáng phía trên, bóng mềm sâu; không viền bốn phía */
+.cl-kinh, .bang-kt, .tam, .bm-bang { border: 0;
+  background:
+    linear-gradient(90deg, transparent 6%, color-mix(in srgb, var(--sang) 55%, transparent) 30%, color-mix(in srgb, var(--sang) 20%, transparent) 62%, transparent 92%) top / 100% 1px no-repeat,
+    radial-gradient(70% 55% at var(--cl-x, 28%) var(--cl-y, 0%), color-mix(in srgb, var(--nuoc) 22%, transparent), transparent 75%),
+    linear-gradient(180deg, color-mix(in srgb, var(--sang) 6%, transparent), transparent 45%),
+    var(--nen-bang);
+  box-shadow: 0 18px 40px -12px color-mix(in srgb, var(--toi) 70%, transparent); }
+.tr-chu .bang-kt, .tr-chu .tam, .tr-chu .bm-bang { background:
+    linear-gradient(90deg, transparent 6%, color-mix(in srgb, var(--sang) 45%, transparent) 35%, transparent 90%) top / 100% 1px no-repeat,
+    linear-gradient(180deg, color-mix(in srgb, var(--sang) 5%, transparent), transparent 45%), var(--sau); }
+
+.cl-sang { color: var(--muc);
+  background: url(../img/van/hat.png), radial-gradient(70% 45% at 85% 0%, color-mix(in srgb, var(--nuoc) 12%, transparent), transparent 70%),
+    radial-gradient(60% 40% at 0% 70%, color-mix(in srgb, var(--nuoc) 9%, transparent), transparent 70%), linear-gradient(180deg, var(--giay), var(--nga)); }
+
+/* nút chính: chuyển sắc cùng tông, mép trên sáng, rê chuột một vệt sáng lướt, nhấn thì lún */
+.cl-nut, .nut-chinh, .nut-goi, .day a.goi { position: relative; overflow: hidden; color: var(--sau);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--kem) 70%, var(--trang)), var(--kem) 52%, color-mix(in srgb, var(--kem) 86%, var(--dat)));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--trang) 75%, transparent), 0 8px 18px -8px color-mix(in srgb, var(--toi) 75%, transparent); }
+.day a.goi { overflow: visible; }
+.cl-nut::after, .nut-chinh::after, .nut-goi::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; pointer-events: none; transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--trang) 60%, transparent), transparent); transition: left 0s; }
+@media (hover: hover) { .cl-nut:hover::after, .nut-chinh:hover::after, .nut-goi:hover::after { left: 130%; transition: left .6s ease; } }
+.cl-nut:active, .nut-chinh:active, .nut-goi:active { transform: translateY(1px) scale(.98); box-shadow: inset 0 2px 6px color-mix(in srgb, var(--toi) 30%, transparent); }
+/* nút phụ: kính, không viền trắng đều */
+.nut-vien { border-color: transparent; background: linear-gradient(180deg, color-mix(in srgb, var(--sang) 16%, transparent), color-mix(in srgb, var(--sang) 6%, transparent));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--sang) 45%, transparent), 0 8px 18px -10px color-mix(in srgb, var(--toi) 80%, transparent); }
+.cl-sang .nut-vien, .hoi .nut-vien, .lh-duong .nut-vien { background: linear-gradient(180deg, var(--giay), color-mix(in srgb, var(--nuoc) 12%, var(--nga))); box-shadow: inset 0 1px 0 var(--trang), 0 8px 18px -12px color-mix(in srgb, var(--toi) 60%, transparent); }
+
+/* ô nhập và thanh trên nền nước ở công cụ trang chủ */
+.tinh.cl-nuoc .o-so { border-radius: 14px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--sang) 55%, transparent) 35%, transparent 85%) top / 100% 1px no-repeat,
+    linear-gradient(180deg, color-mix(in srgb, var(--sang) 9%, transparent), color-mix(in srgb, var(--sang) 3%, transparent)), color-mix(in srgb, var(--rung) 70%, var(--sau));
+  box-shadow: 0 14px 28px -16px var(--toi); }
+
+@media (prefers-reduced-motion: reduce) { .cl-nuoc::before { animation: none; } .cl-nut::after, .nut-chinh::after, .nut-goi::after { display: none; } }

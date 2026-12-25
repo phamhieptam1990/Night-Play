@@ -1,0 +1,92 @@
+/* Cẩm nang cho bà con: một sân khấu, năm chặng nối nhau bằng một đường nước; cả phần nằm trong một màn hình.
+   Không JS thì là danh sách năm liên kết. */
+.muc-luc { display: flex; flex-direction: column; box-sizing: border-box; padding: clamp(.5rem, 2svh, 2.5rem) var(--le) calc(clamp(.5rem, 2svh, 2.5rem) + 1.5rem); text-align: center; }
+.muc-luc > * { width: 100%; max-width: 75rem; margin-left: auto; margin-right: auto; }
+.muc-luc h2 { flex: none; margin-top: 0; margin-bottom: 0; font-size: min(1.75rem, 7.6vw); }
+.cn-san { list-style: none; margin-top: 0; margin-bottom: 0; padding: 0; }
+.cn-ten { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
+.cn-ten b { color: var(--nhan); margin-right: .25rem; }
+.cn-mota { margin: .15rem 0 .5rem; font-size: 1rem; line-height: 1.4; color: var(--sang2); }
+.cn-chu .nut { display: inline-flex; margin: 0; min-height: 2.75rem; padding: .4rem 1.5rem; }
+.cn-vat img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+/* cảnh đầy mảng, mép thẳng và rõ, không tan mờ */
+#cn-2 img.canh { object-position: 58% 50%; }
+#cn-3 img.canh { object-position: 66% 50%; }
+#cn-4 img.canh { object-position: 70% 40%; }
+#cn-5 img.canh { object-position: 82% 50%; }
+html:not(.co-mau) .cn-dai, html:not(.co-mau) .cn-vat { display: none; }
+html:not(.co-mau) .cn-san li { border-top: 1px solid var(--ke-sang); padding: 1rem 0; }
+
+.co-mau .muc-luc { min-height: clamp(26rem, calc(100svh - var(--day) - var(--dau)), 48rem); }
+.co-mau .cn-san { flex: 1 0 auto; display: grid; grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); touch-action: pan-y; overflow: hidden; }
+.co-mau .cn-san li { grid-area: 1 / 1; display: flex; flex-direction: column; min-width: 0; visibility: hidden; transition: visibility .45s; }
+.co-mau .cn-san li.dang { visibility: visible; }
+/* vật và chữ cũ trôi ra, mới trôi vào cùng chiều dòng nước (chặng trước nằm bên trái) */
+.co-mau .cn-vat { flex: 1 1 7rem; position: relative; min-height: 7rem; }
+.co-mau .cn-vat img { position: absolute; inset: 0; margin: auto; width: 100%; height: 100%; }
+.co-mau .cn-vat img.canh { object-fit: cover; height: min(100%, 72vw); }
+.co-mau .cn-vat, .co-mau .cn-chu { opacity: 0; transform: translateX(35%); transition: transform .45s cubic-bezier(.25, .8, .3, 1), opacity .3s; }
+.co-mau .cn-chu { flex: none; transform: translateX(3rem); }
+.co-mau .cn-san li.truoc .cn-vat { transform: translateX(-35%); }
+.co-mau .cn-san li.truoc .cn-chu { transform: translateX(-3rem); }
+.co-mau .cn-san li.dang > * { opacity: 1; transform: none; }
+@media (max-width: 51.99em), (orientation: portrait) {
+  .co-mau .muc-luc > .cn-san { width: auto; max-width: none; margin-left: calc(-1 * var(--le)); margin-right: calc(-1 * var(--le)); }
+  .co-mau .cn-chu { padding: 0 var(--le); }
+}
+
+/* dải 1→5: sóng mềm, đoạn đã qua sáng lên, đốm sáng chảy tới số đang chọn.
+   Vòng cao (2, 4) nhãn ở TRÊN, vòng thấp (1, 3, 5) nhãn ở DƯỚI, sát vòng của nó cách đều --ho; mỗi nhãn một dòng. */
+.cn-dai { flex: none; position: relative; margin-top: 1.125rem !important; --nhan-cao: 1.25rem; --ho: 7px; --r: 1rem; --lech: 1rem; }
+.cn-dai svg { position: absolute; left: 0; top: calc(var(--nhan-cao) + var(--ho) + var(--r)); width: 100%; height: var(--lech); overflow: visible; }
+.cn-dai path { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.cn-duong { stroke: var(--ke-sang); }
+.cn-sang { stroke: var(--nhan); clip-path: inset(-20px calc(100% - var(--qua, 10%)) -20px 0); transition: clip-path .45s ease; }
+.cn-dom { position: absolute; z-index: 1; left: 0; top: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--sang); box-shadow: 0 0 10px 4px var(--nhan); opacity: 0; pointer-events: none; }
+.cn-dai ol { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; padding: 0; }
+.cn-dai li { display: flex; justify-content: center; min-width: 0; }
+.cn-dai h3 { display: flex; flex: 1 0 auto; justify-content: center; margin: 0; font-size: 1rem; letter-spacing: 0; }
+/* nút rộng ít nhất bằng cột, nhãn dài hơn thì nút nới theo (vòng và nhãn nằm trên mọi nút nên không bị nút bên che) */
+.cn-dai button { position: relative; display: flex; flex-direction: column; justify-content: flex-start; flex: none; box-sizing: content-box; min-width: 100%; height: calc(2 * (var(--nhan-cao) + var(--ho) + var(--r)) + var(--lech)); padding: 0; border: 0; background: none; font: inherit; color: var(--sang2); cursor: pointer; }
+.cn-dai b { position: absolute; z-index: 2; left: 50%; top: calc(var(--nhan-cao) + var(--ho)); translate: -50% 0; display: grid; place-items: center; width: calc(2 * var(--r)); height: calc(2 * var(--r)); border-radius: 50%; background: var(--sau); box-shadow: inset 0 0 0 1.5px var(--ke-sang); color: var(--sang); font-size: 1rem; transition: transform .25s; }
+/* nhãn đứng trong dòng chảy để giữ bề rộng cho nút; vị trí đặt bằng lề trên */
+.cn-dai span { display: block; position: relative; z-index: 3; width: max-content; margin: 0 auto; font-size: .875rem; font-weight: 400; line-height: var(--nhan-cao); white-space: nowrap; transition: translate .25s; }
+.cn-dai li:nth-child(odd) b { top: calc(var(--nhan-cao) + var(--ho) + var(--lech)); }
+.cn-dai li:nth-child(odd) span { top: calc(var(--nhan-cao) + 2 * var(--ho) + 2 * var(--r) + var(--lech)); }
+.cn-dai li:nth-child(even) span { top: 0; }
+.cn-dai .qua b { box-shadow: inset 0 0 0 1.5px var(--nhan); }
+.cn-dai [aria-current] { color: var(--nhan); }
+.cn-dai [aria-current] b { background: var(--nhan); color: var(--sau); transform: scale(1.25); }
+/* vòng phóng to thêm .25rem mỗi phía: nhãn nhích ra đúng chừng đó để khoảng hở giữ nguyên */
+.cn-dai [aria-current] span { font-weight: 700; }
+.cn-dai li:nth-child(odd) [aria-current] span { translate: 0 .25rem; }
+.cn-dai li:nth-child(even) [aria-current] span { translate: 0 -.25rem; }
+
+@media (min-width: 40em) {
+  .muc-luc h2 { font-size: 2.5rem; }
+  .cn-ten { font-size: 2rem; }
+  .cn-mota { font-size: 1.125rem; }
+  .cn-dai { --nhan-cao: 1.5rem; }
+  .cn-dai span { font-size: 1.0625rem; }
+}
+/* điện thoại xoay ngang: chữ một bên, vật một bên, cả hàng số lọt trong màn (máy tính xem cam-nang-rong.css) */
+@media (min-width: 52em) and (orientation: landscape), (orientation: landscape) and (max-height: 34em) {
+  .muc-luc { text-align: left; }
+  .muc-luc h2 { font-size: 3.25rem; text-align: left; }
+  .co-mau .cn-san li { flex-direction: row-reverse; align-items: center; gap: 2rem; }
+  .co-mau .cn-vat { flex: 1 1 0; align-self: stretch; }
+  .co-mau .cn-chu { flex: 0 1 20rem; }
+  .co-mau .cn-vat img.canh { height: 100%; width: 100%; max-width: none; }
+}
+@media (orientation: landscape) and (max-height: 34em) {
+  .co-mau .muc-luc { box-sizing: border-box; min-height: 0; height: calc(100svh - var(--day) - var(--dau)); padding-top: var(--mep-cao); padding-bottom: .25rem; }
+  .co-mau .muc-luc.tang-sau { padding-top: var(--mep-cao); }
+  .muc-luc h2 { font-size: 1.375rem; }
+  .co-mau .cn-san { flex: 1 1 0; min-height: 0; }
+  .co-mau .cn-vat { min-height: 0; }
+  .cn-ten { font-size: 1.25rem; }
+  .cn-mota { margin: 0 0 .25rem; font-size: .9375rem; line-height: 1.3; }
+  .cn-dai { margin-top: .5rem !important; --nhan-cao: 1rem; --ho: 3px; --r: .8125rem; --lech: .5rem; }
+  .cn-dai span { font-size: .8125rem; }
+}
+@media (prefers-reduced-motion: reduce) { .co-mau .cn-san li, .co-mau .cn-vat, .co-mau .cn-chu, .cn-sang, .cn-dai b { transition: none !important; } }

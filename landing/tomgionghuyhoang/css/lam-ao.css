@@ -1,0 +1,156 @@
+/* Làm ao: hình ao 3D, số đo nối bằng vạch mảnh (năm bước dính màn ở lam-ao-buoc.css), sơ đồ hai giai đoạn, ruộng lúa, ngưỡng nước */
+/* khung phủ kín giữ đúng tỷ lệ hình, để nhãn theo phần trăm không lệch */
+.la-bao { container-type: size; position: relative; overflow: hidden; }
+.la-khung { position: absolute; left: calc(50cqw - max(100cqw, 56.25cqh) / 2); top: calc(50cqh - max(100cqh, 177.78cqw) / 2); aspect-ratio: 9 / 16; width: max(100cqw, 56.25cqh); }
+.la-khung > picture img { display: block; width: 100%; height: 100%; }
+
+/* màn đầu: tiêu đề đứng trên dải đặc, hình nằm dưới để nguyên, không lớp phủ */
+.la-mo { display: flex; flex-direction: column; height: 100vh; height: 100svh; min-height: 34rem; }
+.la-mo h1 { flex: none; margin: 0; padding: calc(var(--dau-cao) + .75rem) var(--le) .75rem; font-size: clamp(min(2.25rem, 10vw), .5rem + 3vw, 4rem); line-height: 1.12; letter-spacing: -.035em; }
+.la-mo-hinh { flex: 1; min-height: 0; }
+@media (max-width: 67.99em) { .la-mo h1 { padding-right: 4.5rem; } } /* chừa chỗ nút chọn màu ở góc */
+.la-mo-hinh .la-khung { top: calc((100cqh - max(100cqh, 177.78cqw)) * .65); }
+
+/* nhãn đo: chấm ở điểm, vạch mảnh dẫn ra ngoài vật, chữ ở đầu vạch */
+.la-do { position: absolute; inset: 0; z-index: 2; pointer-events: none; font-variant-numeric: tabular-nums; }
+.la-do > i { position: absolute; left: var(--x); top: min(var(--y), var(--t)); height: max(var(--y) - var(--t), var(--t) - var(--y)); width: 1px; background: var(--trang);
+  box-shadow: 0 0 4px var(--toi); }
+.la-do > i::after { content: ""; position: absolute; left: -4px; bottom: -4px; width: 9px; height: 9px; border-radius: 50%; background: var(--trang);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--trang) 30%, transparent); }
+.la-do.duoi > i::after { bottom: auto; top: -4px; }
+.la-do > span { position: absolute; left: var(--x); bottom: calc(100% - var(--t) + .35rem); width: max-content; max-width: min(12.5rem, 48vw); font-size: 1rem; line-height: 1.35;
+  font-weight: 700; color: var(--trang); text-shadow: 0 1px 2px var(--toi), 0 0 5px var(--toi), 0 0 14px var(--toi); pointer-events: auto; }
+.la-do.duoi > span { bottom: auto; top: calc(var(--t) + .35rem); }
+.la-do.trai > span { transform: translateX(-.75rem); }
+.la-do.phai > span { transform: translateX(calc(-100% + .75rem)); text-align: right; }
+.la-do b { display: block; white-space: nowrap; font-size: 1.625rem; line-height: 1.2; letter-spacing: -.02em; }
+
+.la-hai { padding: calc(var(--mep-cao) + 2.5rem) var(--le) 4.5rem; }
+.la-hai { container-type: inline-size; }
+.la-hai > :not(.song-vien) { max-width: 75rem; margin-left: auto; margin-right: auto; }
+.la-so-do { position: relative; margin-top: 2rem; margin-bottom: 1.5rem; }
+.la-so-do img { display: block; width: 58%; height: auto; margin-left: -7%; }
+.la-so-do figcaption { position: absolute; left: 51%; right: 0; margin: 0; transform: translateY(-50%); font-size: 1rem; line-height: 1.35; }
+.la-so-do figcaption::before { content: ""; position: absolute; right: calc(100% + .5rem); top: 50%; height: 1px; width: min(var(--v), 17vw); background: var(--sang); }
+.la-so-do figcaption b { display: block; font-size: 1.25rem; line-height: 1.25; white-space: nowrap; color: var(--nhan); font-variant-numeric: tabular-nums; }
+.la-so-do .lang { top: 14.1%; --v: 6rem; } .la-so-do .uong { top: 35.9%; --v: 4.5rem; } .la-so-do .nuoi { top: 71.6%; --v: 1.5rem; }
+
+.la-ruong { padding-top: calc(var(--mep-cao) + 2.5rem); }
+.la-ruong-dau { max-width: 75rem; margin: 0 auto; padding: 0 var(--le); }
+.la-ruong-dau p { max-width: 44ch; }
+.la-ruong .la-dong { margin-top: 1.5rem; }
+.la-ruong .la-dong > .mep-song { --mep-mau: var(--sau); }
+.la-dong { height: min(177.78vw, max(100vh, 640px)); height: min(177.78vw, max(100svh, 640px)); }
+.la-rong, .la-sau { position: absolute; z-index: 2; background: var(--trang); box-shadow: 0 0 4px var(--toi); }
+.la-rong { left: var(--x); width: calc(var(--x2) - var(--x)); top: var(--y); height: 2px; }
+.la-sau { left: var(--x); top: var(--y); height: calc(var(--y2) - var(--y)); width: 2px; }
+.la-rong::before, .la-rong::after { content: ""; position: absolute; top: -5px; left: 0; width: 2px; height: 12px; background: var(--trang); }
+.la-rong::after { left: auto; right: 0; }
+.la-sau::before, .la-sau::after { content: ""; position: absolute; left: -5px; top: 0; width: 12px; height: 2px; background: var(--trang); }
+.la-sau::after { top: auto; bottom: 0; }
+
+.la-nguong { display: grid; gap: 2rem; padding: calc(var(--mep-cao) + 2.5rem) var(--le) 4.5rem; }
+.la-nguong-chu p { max-width: 40ch; }
+.la-vong { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+.la-vong { justify-content: space-between; max-width: 34rem; }
+.la-vong .bd-vong { width: min(15rem, 42vw); }
+.la-nhiet { padding: 1rem 0; }
+.la-nhiet .bd-nhiet.doc .bd-so b { font-size: clamp(3rem, 13vw, 5.5rem); }
+@media (orientation: portrait) and (max-width: 23em) { .la-dong .la-do.duoi > span { max-width: 8rem; font-size: .9375rem; } .la-dong .la-do.duoi b { font-size: 1.125rem; } }
+.tr-lam-ao .goi-trai { padding-top: 2.5rem; padding-bottom: 1.5rem; }
+@media (orientation: portrait) and (max-width: 39.99em) { .la-dong .la-do.duoi > span { max-width: 9rem; } .la-dong .la-do.duoi b { font-size: 1.25rem; } }
+
+.la-hoi.hoi { padding-top: calc(var(--mep-cao) + 2rem); padding-bottom: 2rem; }
+.la-hoi.hoi > .song-vien { max-width: none; margin: 0; }
+.la-hoi.hoi details { border-color: var(--ke); }
+
+@media (orientation: landscape) {
+  .la-khung { aspect-ratio: 16 / 9; width: max(100cqw, 177.78cqh); left: calc(50cqw - max(100cqw, 177.78cqh) / 2); top: calc(50cqh - max(100cqh, 56.25cqw) / 2); }
+  .la-mo-hinh .la-khung { top: calc(100cqh - max(100cqh, 56.25cqw)); }
+  .la-do > i { left: var(--xn); top: min(var(--yn), var(--tn)); height: max(var(--yn) - var(--tn), var(--tn) - var(--yn)); }
+  .la-do > span { left: var(--xn); bottom: calc(100% - var(--tn) + .35rem); max-width: 16rem; }
+  .la-do.duoi > span { bottom: auto; top: calc(var(--tn) + .1rem); max-width: 22rem; }
+  .la-so-do { padding-bottom: 5rem; }
+  .la-so-do img { width: 100%; margin: 0; }
+  .la-so-do figcaption { right: auto; transform: translateX(-50%); width: 19%; text-align: center; padding-top: 1.75rem; }
+  .la-so-do figcaption::before { left: 50%; right: auto; top: 0; width: 1px; height: 1.5rem; max-width: none; }
+  .la-so-do .lang { left: 17%; top: 67%; } .la-so-do .uong { left: 38.8%; top: 67%; } .la-so-do .nuoi { left: 72.8%; top: 77%; width: 30%; }
+  .la-dong { height: min(56.25vw, 100vh); height: min(56.25vw, 100svh); }
+  .la-rong { left: var(--xn); width: calc(var(--x2n) - var(--xn)); top: var(--yn); }
+  .la-sau { left: var(--xn); top: var(--yn); height: calc(var(--y2n) - var(--yn)); }
+  .la-nhiet .bd-nhiet.doc .bd-so b { font-size: clamp(2.5rem, 6vw, 5.5rem); }
+  .la-nguong { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; gap: 4rem; padding-left: max(var(--le), calc(50% - 37.5rem)); padding-right: max(var(--le),
+    calc(50% - 37.5rem)); }
+}
+@media (min-width: 52em) {
+  .la-do > span { font-size: 1.125rem; }
+  .la-do b { font-size: 2.25rem; }
+  .la-so-do figcaption { font-size: 1.125rem; }
+  .la-so-do figcaption b { font-size: 1.75rem; }
+  .la-hoi.hoi > * { max-width: 62rem; }
+}
+@media (orientation: landscape) and (max-height: 30em) {
+  .la-mo h1 { font-size: 2rem; }
+  .la-do b { font-size: 1.25rem; }
+  .la-do > span { font-size: .9375rem; }
+}
+/* máy thấp (375x553): cả màn đầu vừa một màn, nhãn hạ xuống để không đè tiêu đề, bùn đáy nằm trên thanh đáy */
+@media (orientation: portrait) and (max-height: 40em) {
+  .la-mo { min-height: 30rem; }
+  .la-mo h1 { font-size: 1.75rem; }
+  .la-mo .la-do.la-trong { --t: 35% !important; }
+  .la-mo .la-do.la-trong > span { max-width: min(15rem, 63vw); }
+  .la-mo .la-do.la-trong b { font-size: 1.375rem; }
+  .la-mo .la-do.la-bo { --t: 49% !important; }
+  .la-mo .la-do.duoi:not(.la-bo) { --t: 70% !important; }
+  .la-mo .la-do > span { font-size: .875rem; line-height: 1.3; }
+  .la-mo .la-do b { font-size: 1.25rem; }
+}
+/* chữ to hoặc màn rất hẹp: sơ đồ xếp dọc, chữ nằm dưới hình; hai nhãn mương không đè nhau */
+@container (max-width: 19rem) {
+  .la-so-do img { width: 100%; margin: 0 0 1rem; }
+  .la-so-do figcaption { position: static; transform: none; margin-bottom: 1rem; }
+  .la-so-do figcaption::before { display: none; }
+}
+@media (orientation: portrait) { .la-dong .la-do.duoi > span { max-width: min(9rem, 35vw); } .la-dong .la-do.duoi b { white-space: normal; } }
+@media (orientation: landscape) and (max-height: 34em) {
+  .la-dong .la-do.phai:not(.duoi) { --tn: 23% !important; }
+  .la-dong .la-do.phai:not(.duoi) > span { transform: translateX(-.75rem); text-align: left; }
+}
+/* nhãn độ trong: số, câu chính, rồi dòng pH và kiềm; không dồn bốn dòng nhỏ */
+.la-do em { display: block; margin-top: .125rem; font-style: normal; color: var(--trang); font-weight: 500; }
+.la-mo .la-do.la-trong > span { max-width: min(17rem, 63vw); }
+.la-do.la-trong em { font-size: max(.875rem, .9em); }
+/* chữ rất to: nhãn độ trong hạ xuống để không đè tiêu đề */
+@container (max-width: 19rem) { @media (orientation: portrait) { .la-mo .la-do.la-trong { --t: 40% !important; } .la-mo .la-do.la-trong > span { max-width: 63vw; } } }
+@media (orientation: portrait) and (min-width: 40em) { .la-dong .la-do.duoi > span { max-width: 14rem; } .la-dong .la-do.duoi b { white-space: nowrap; } }
+.la-vd .vd { margin: 0 auto; }
+/* video: mảng ngà, chừa chỗ cho mép sóng phần sau */
+.tr-lam-ao .vd-muc.la-vd { padding: calc(var(--mep-cao) + 2.5rem) var(--le) 4.5rem; }
+.la-vd > h2 { max-width: 75rem; margin: 0 auto 1.5rem; }
+.la-hai h2, .la-ruong h2, .la-vd h2, .la-nguong h2, .la-hoi h2 { font-size: clamp(2.25rem, 1rem + 3.9vw, 4.5rem); line-height: 1.1; letter-spacing: -.035em; }
+.la-hoi p { color: var(--mo-ta); }
+/* một lề trái cho mọi phần: khối rộng 75rem canh giữa, chữ và câu hỏi đứng sát mép trái khối */
+.la-ruong-dau { max-width: 80rem; }
+.la-hoi.hoi > :not(.song-vien) { max-width: 75rem; }
+.la-hoi.hoi details { max-width: 62rem; }
+.la-vd .vd { max-width: 75rem; text-align: left; }
+.tr-lam-ao .vd-muc.la-vd { text-align: left; }
+.la-vd > h2 { text-align: left; }
+@media (min-width: 52em) {
+  .la-vd .vd { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 2.5rem; align-items: center; }
+  .la-vd .vd figcaption { padding: 0; }
+  .la-vd .vd figcaption b { font-size: 1.75rem; color: var(--tua); }
+  .la-vd .vd .vd-kenh, .la-vd .vd .vd-cau { font-size: 1.25rem; }
+}
+/* điện thoại ngang: nhãn bờ ao đặt cao, khỏi chui dưới thanh nổi */
+@media (orientation: landscape) and (max-height: 34em) { .la-mo .la-do.la-bo { --yn: 43% !important; --tn: 52% !important; } }
+/* số nguồn trên ảnh ao: chữ trắng như nhãn */
+.la-mo .la-do.la-do sup a { --lk: var(--trang); --lk-re: var(--kem); }
+/* máy ngang: nhãn đáy đứng cao hơn mép sóng của phần sau */
+@media (orientation: landscape) and (min-height: 34.01em) { .la-mo .la-do.duoi:not(.la-bo), .la-dong .la-do.duoi { --tn: 84.5% !important; } }
+/* màu theo bộ: bộ xanh lá có --nuoc ngả lam nên lấy xanh lá; số nguồn, liên kết trên nền sáng theo màu tựa */
+:root[data-mau="la"] .tr-lam-ao .tang-trang { --nuoc: var(--mat); }
+.tr-lam-ao .tang-trang.tang-trang { --nhan: var(--tua); --lk: var(--tua); }
+.tr-lam-ao .tang-trang.tang-bo { --nuoc: var(--tua); }
+.tr-lam-ao main .tang-trang a:not(.nut) { --lk: var(--tua); }
