@@ -18,6 +18,7 @@ $("mn").onclick = () => { $("mnu").hidden ? openMenu() : closeMenu(true); };
 $("mPick").onclick = () => { closeMenu(); sheet(); };
 $("mAgain").onclick = () => { closeMenu(); start(); };
 $("mInfo").onclick = () => { closeMenu(); openInfo(); };
+$("mFb").onclick = () => { closeMenu(); const b = $("np-fb-btn"); if(b) b.click(); };   /* hộp của shared/feedback.js */
 $("mParent").onclick = () => { closeMenu(); location.href = "parent/?lang=" + lang; };
 $("mMusic").onclick = () => { MUSIC = !MUSIC; ls("learn:music", MUSIC ? "1" : "0"); musicUi(); if(MUSIC) musicStart(); else musicStop(); };
 musicUi();
