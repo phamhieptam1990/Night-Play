@@ -5,6 +5,7 @@ import { placePeople } from './tt-crowd-mesh.js';
 import { loadPeople, peopleMesh, releasePeople } from './tt-crowd-people.js';
 import { cast, castSpot, seatsOf, seatGuests } from './tt-crowd-cast.js';
 import { CLIPS, stride } from './tt-crowd-poses.js';
+import { createFloodExit } from './tt-crowd-flood.js';
 
 // bể bơi, phòng tắm Thổ: chưa có người mặc áo choàng tắm tử tế nên không đặt người
 export const HIDDEN_ZONES = new Set(['swimming-bath', 'turkish-bath']);
@@ -149,7 +150,7 @@ export function createLiveCrowd(plan, ctx) {
     const n = {}; for (const p of people) if (t[p.kind]) n[keyOf(p)] = (n[keyOf(p)] || 0) + 1;
     for (const k in n) { meshes[k] = [0, 1].map((lod) => peopleMesh(t[k.replace('+', '')], lod, n[k], k.endsWith('+'))); grp.add(...meshes[k]); }
   });
-  const fixed = people.filter((p) => p.fixed).length;
+  const fixed = people.filter((p) => p.fixed).length, leave = createFloodExit(plan.id);
   people.forEach((p, i) => Object.assign(p, { dist: hash(i) * 3, dir: 1, wait: 0, w: 0, t: hash(i + 9) * 8, yaw: p.ry, sc: 0.97 + hash(i * 3) * 0.05 }));
   const o = new THREE.Object3D(), frustum = new THREE.Frustum(), pv = new THREE.Matrix4(), ball = new THREE.Sphere(new THREE.Vector3(), 1.25), cp = new THREE.Vector3();
   // một người đi: tiến theo quãng đường (pha bước = quãng / sải), tới đầu đoạn thì dừng, quay người rồi đi về
@@ -179,20 +180,21 @@ export function createLiveCrowd(plan, ctx) {
     return p.w >= 1 ? row(go, f) : [at[go].row + (Math.floor(f) % at[go].n), idle[0], 1 - p.w];
   }
   const api = {
-    group: grp, total: people.length, shown: () => (types ? people.filter((p, i) => (want > 0 && (p.fixed || i - fixed < want)) && p.act !== 'none' && types[p.kind]).length : 0),
+    group: grp, total: people.length, shown: () => (types ? people.filter((p, i) => (want > 0 && (p.fixed || i - fixed < want)) && p.act !== 'none' && p.fade !== 1 && types[p.kind]).length : 0),
     setCount(n) { want = n; },
-    debug: () => people.map((p) => ({ kind: p.kind, act: p.act, seated: !!p.seated, x: p.x, y: p.y, z: p.z, ry: p.yaw })),
+    debug: () => people.map((p) => ({ kind: p.kind, act: p.act, seated: !!p.seated, x: p.x, y: p.y, z: p.z, ry: p.yaw, fade: p.fade || 0 })),
     update(ts, dt, reduce) {
       if (!types) return;
       const cam = ctx.camera; cam.updateMatrixWorld(); cam.getWorldPosition(cp);
       frustum.setFromProjectionMatrix(pv.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
       Object.values(meshes).forEach((m) => m.forEach((im) => (im.count = 0))); let sh = 0;
-      const vis = [];
+      const vis = [], seen = (p) => { ball.center.set(p.x, p.y + 0.9, p.z); ball.radius = 1.25; return frustum.intersectsSphere(ball); };
+      leave(people, seen, dt);                                                  // khu sắp ngập: người rời đi trước khi có nước
       people.forEach((p, i) => {
-        if (!(want > 0 && (p.fixed || i - fixed < want)) || p.act === 'none' || !types[p.kind]) return;
+        if (!(want > 0 && (p.fixed || i - fixed < want)) || p.act === 'none' || p.fade >= 1 || !types[p.kind]) return;
         if (!reduce) { p.t += dt; if (p.act === 'walk') walk(p, dt); }
         ball.center.set(p.x, p.y + 0.9, p.z); ball.radius = p.act === 'shovel' ? 1.6 : 1.25;
-        o.position.set(p.x, p.y, p.z); o.rotation.set(0, p.yaw, 0); o.scale.setScalar(p.sc); o.updateMatrix(); shadows.setMatrixAt(sh++, o.matrix);
+        o.position.set(p.x, p.y, p.z); o.rotation.set(0, p.yaw, 0); o.scale.setScalar(p.sc); o.updateMatrix(); if (!(p.fade > 0.5)) shadows.setMatrixAt(sh++, o.matrix);
         if (frustum.intersectsSphere(ball)) vis.push([ball.center.distanceTo(cp), p]);
       });
       vis.sort((a, b) => a[0] - b[0]);
@@ -200,7 +202,7 @@ export function createLiveCrowd(plan, ctx) {
       for (const [d, p] of vis) {
         const lod = d < 6.5 && near < nearMax ? 0 : 1; if (!lod) near++;
         const im = meshes[keyOf(p)][lod], j = im.count++, at = types[p.kind].baked.at;
-        im.geometry.attributes.iVar.setX(j, p.v || 0);
+        im.geometry.attributes.iVar.setX(j, (p.v || 0) + Math.min(0.99, p.fade || 0));   // phần lẻ: độ tan
         o.position.set(p.x, p.y, p.z); o.rotation.set(0, p.yaw, 0); o.scale.setScalar(p.sc); o.updateMatrix(); im.setMatrixAt(j, o.matrix);
         im.geometry.attributes.iAnim.setXYZW(j, ...frames(p, at, reduce), reduce ? 0 : blink(p));
       }

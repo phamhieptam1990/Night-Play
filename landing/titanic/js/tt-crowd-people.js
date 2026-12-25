@@ -31,7 +31,7 @@ export async function loadPeople(want, seat = 0.5) {
 export const releasePeople = (types) => Object.values(types || {}).forEach((t) => { t.map.dispose(); t.baked.tex.dispose(); });
 const SKIN_HEAD = `
 attribute vec4 _bone; attribute vec4 _skinw; attribute float _blink; attribute vec4 iAnim; uniform highp sampler2D uBones;
-attribute vec4 _tint; attribute float iVar; uniform vec3 uVar[9]; varying vec3 vTint; varying float vHair;
+attribute vec4 _tint; attribute float iVar; uniform vec3 uVar[9]; varying vec3 vTint; varying float vHair, vFade;
 mat4 boneRow(int b, int row) {
   int x = b * 3;
   vec4 a = texelFetch(uBones, ivec2(x, row), 0), c = texelFetch(uBones, ivec2(x + 1, row), 0), d = texelFetch(uBones, ivec2(x + 2, row), 0);
@@ -50,6 +50,8 @@ const LIGHT = `
   if (peak > knee) outgoingLight *= (knee + (top - knee) * (1.0 - exp(-(peak - knee) / (top - knee)))) / peak;
   outgoingLight *= 1.0 - 0.55 * vHair * smoothstep(0.02, 0.12, peak); }   // đỉnh đầu dưới đèn: dìm thêm để còn ra tóc
 #include <opaque_fragment>`.replace(/FLOOR/g, '0.46').replace(/KNEE/g, '0.27').replace(/TOP/g, '0.52');
+// người đang rời đi tan dần theo lưới điểm (không cần trong suốt)
+const DISSOLVE = 'if (vFade > 0.0 && fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) < vFade) discard;';
 export function peopleMesh(person, lod, max, seated) {
   const geo = (seated && person.sit ? person.sit : person.lods)[lod].clone(), iVar = new THREE.InstancedBufferAttribute(new Float32Array(max), 1),
     anim = new THREE.InstancedBufferAttribute(new Float32Array(max * 4), 4);   // khung a, khung b, tỉ lệ trộn, độ khép mí
@@ -57,11 +59,12 @@ export function peopleMesh(person, lod, max, seated) {
   const mat = new THREE.MeshLambertMaterial({ map: person.map, color: '#dedede', emissive: '#ffffff', emissiveMap: person.map, emissiveIntensity: 0.16, alphaTest: 0.42, side: THREE.DoubleSide });
   mat.onBeforeCompile = (sh) => {
     sh.uniforms.uBones = { value: person.baked.tex }; sh.uniforms.uVar = { value: variants(person.kind) };
-    sh.fragmentShader = 'varying vec3 vTint; varying float vHair;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', LIGHT)
+    sh.fragmentShader = 'varying vec3 vTint; varying float vHair, vFade;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', LIGHT)
+      .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n' + DISSOLVE)
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ndiffuseColor.rgb *= vTint; totalEmissiveRadiance *= vTint;');
     sh.vertexShader = SKIN_HEAD + sh.vertexShader
       .replace('#include <beginnormal_vertex>', 'mat4 skinM = skinRow(int(iAnim.x)) * (1.0 - iAnim.z) + skinRow(int(iAnim.y)) * iAnim.z;\nvec3 objectNormal = mat3(skinM) * normal;'
-        + '\nint v = int(iVar) * 3; vTint = mix(vec3(1.0), uVar[v], _tint.x) * mix(vec3(1.0), uVar[v + 1], _tint.y) * mix(vec3(1.0), uVar[v + 2], _tint.z); vHair = _tint.y;')
+        + '\nint v = int(iVar) * 3; vTint = mix(vec3(1.0), uVar[v], _tint.x) * mix(vec3(1.0), uVar[v + 1], _tint.y) * mix(vec3(1.0), uVar[v + 2], _tint.z); vHair = _tint.y; vFade = fract(iVar);')
       .replace('#include <begin_vertex>', 'float lid = _blink * 0.02 * iAnim.w;\nvec3 transformed = (skinM * vec4(position + vec3(0.0, -lid, lid * 0.4), 1.0)).xyz;');
   };
   mat.customProgramCacheKey = () => 'tt-people';

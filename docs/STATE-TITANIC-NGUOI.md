@@ -12,6 +12,8 @@
 - Soát sau commit pha 2 (CHƯA commit): tổ chim dời hai người trực sang mép; người đi/đứng cách điểm đáp > 1,6 m; đài chỉ huy lùi điểm đáp;
   đã kiểm chế độ Đêm 4 mốc giờ + 5 tour theo vai (kiem/scripts/night.js), ảnh anh/nguoi-p2-dem.jpg. Số người bản mới ít hơn bản cũ
   (bản cũ còn 14 người gỗ dựng sẵn không được đếm; kiem/scripts/count.js).
+- Đêm: khu có nước trong cảnh thì người rời trước (tt-crowd-flood.js: ngoài khung thì biến mất, còn trong khung thì tan dần 8 phút trước giờ ngập).
+  Kiểm: `NODE_PATH=<puppeteer> node scripts/titanic/check-crowd-flood.js` (25/12: mọi khu đạt).
 - Chưa kiểm: iPhone/iPad thật. Trước deploy: bump sw.js.
 - Mã: landing/titanic/js/tt-crowd-{boot,data,live,cast,looks,people,poses,sit,work,rail}.js; dựng: scripts/titanic/people/; mô hình: landing/titanic/models/people/
 - Dữ liệu nguồn + thư viện dựng: /Users/lap60775/a4b/luu-phien-24-12/nguoi-titanic/{src,tools,kiem}

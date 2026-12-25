@@ -30,7 +30,7 @@ export function bindCrowd(scene) {
     }
     if (!cur) { setCrowdSound(0); return; }
     if (!hasCrowd(id)) { cur.setCount(1); setCrowdSound(0); return; }
-    const d = density(id, hourNow(S.tod), clock.T); cur.setCount(countFor(id, d, scene.q.mobile)); setCrowdSound(d, ZONES[id][0]);
+    const d = density(id, hourNow(S.tod), clock.T); cur.setCount(countFor(id, d, scene.q.mobile)); setCrowdSound(cur.shown() ? d : 0, ZONES[id][0]);   // người đi hết thì tắt tiếng đông
   }
   setInterval(() => { if (!document.hidden) refresh(); }, 1000);
   const frame = (now) => {                                                                                     // cập nhật mỗi khung để bước chân mượt
