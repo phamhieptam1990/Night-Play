@@ -11,7 +11,7 @@ export function highlighter(fns = []) {
 }
 
 /* cur() trả { lv, p }; change(tên, giá trị); fns = tên lệnh riêng của bài (tô màu như hàm).
-   lv: { code(p) -> [dòng, "{tên}" là chip], ctl: { tên: { min, max } | { options } }, indent?: tên, move?: tên } */
+   lv: { code(p) -> [dòng | { btn, text, tip }, "{tên}" là chip], ctl: { tên: { min, max } | { options, labels? } }, indent?: tên, move?: tên } */
 export function createCode({ cur, change, fns = [], lines = document.getElementById("lines"), vars = document.getElementById("vars") }) {
   const color = highlighter(fns);
   let rows = [], mark = -1;
@@ -21,11 +21,11 @@ export function createCode({ cur, change, fns = [], lines = document.getElementB
     const b = el("button", { type: "button", class: "ctl", role: "slider", "data-k": "ctl-" + name, "aria-label": `Đổi ${name}` });
     const paint = () => {
       const v = cur().p[name];
-      b.innerHTML = `<i aria-hidden="true">‹</i>${v}<i aria-hidden="true">›</i>`;
+      b.innerHTML = `<i aria-hidden="true">‹</i>${c.labels?.[v] ?? v}<i aria-hidden="true">›</i>`;
       b.setAttribute("aria-valuenow", list.indexOf(v));
       b.setAttribute("aria-valuemin", 0);
       b.setAttribute("aria-valuemax", list.length - 1);
-      b.setAttribute("aria-valuetext", String(v));
+      b.setAttribute("aria-valuetext", String(c.labels?.[v] ?? v));
     };
     const set = (i, wrap) => {
       const n = wrap ? (i + list.length) % list.length : Math.max(0, Math.min(list.length - 1, i));
@@ -68,6 +68,14 @@ export function createCode({ cur, change, fns = [], lines = document.getElementB
     const { lv, p } = cur(), focus = document.activeElement?.dataset?.k;
     lines.textContent = "";
     rows = lv.code(p).map((src) => {
+      /* dòng bấm được tự khai: { btn: tên tham số 0/1, text: mã, tip: chữ trên nhãn } */
+      if (typeof src !== "string") {
+        const row = el("button", { type: "button", class: "ln", "data-k": "line-" + src.btn, "aria-label": `${src.text.trim()}, ${src.tip}` },
+          [text(src.text), el("span", { class: "move", text: src.tip })]);
+        row.onclick = () => { sfx.clack(1); change(src.btn, p[src.btn] ? 0 : 1); render(); };
+        lines.append(row);
+        return row;
+      }
       /* dòng bấm được: hat() thụt vào/lùi ra; S = 0 dời vào/ra vòng lặp */
       const indent = lv.indent && src.trim() === "hat()", move = lv.move && src.trim() === "S = 0";
       let row;
