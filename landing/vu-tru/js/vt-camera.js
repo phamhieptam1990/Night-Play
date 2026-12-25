@@ -25,6 +25,7 @@ export function createRig(camera) {
       KEYS.forEach(key => { if (tw.to[key] != null) s[key] = tw.from[key] + (tw.to[key] - tw.from[key]) * e; });
       const dest = tw.to.follow ? tw.to.follow(live) : tw.to.target || null;
       if (dest) target.lerpVectors(tw.from.target, dest, e);
+      else if (rig.follow) { rig.follow(live); target.copy(live); } // tween chỉ đổi khung (fx/fy/r): vẫn bám thiên thể, hết tween không nhảy
       if (k >= 1) { rig.tween = null; tw.res(); }
     } else if (rig.follow) { rig.follow(live); target.copy(live); }
     if (!rig.tween && rig.motion && t - rig.lastInput > 3) { s.yaw += rig.drift.yaw * dt; s.pitch += rig.drift.pitch * dt; s.r = Math.min(s.maxR, Math.max(s.minR, s.r + rig.drift.r * dt)); }
