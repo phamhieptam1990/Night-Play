@@ -1,0 +1,18 @@
+/* Phim tràn màn (dùng chung): chữ phụ đề trắng nằm thẳng trên cảnh (viền + bóng mềm nhiều lớp), dải tối rất nhẹ ở mép dưới, nút mờ đi khi đang kể. */
+:root {
+  --pd-k: 1; --pd-co: calc(clamp(17px, 10.500px + 1.600vmin, 28px) * var(--pd-k)); --pd-rong: min(30em, calc(100vw - 32px));
+  --pd-bong: 0 0 2px rgba(0, 0, 0, .95), 0 1px 3px rgba(0, 0, 0, .9), 0 0 9px rgba(0, 0, 0, .8), 0 0 20px rgba(0, 0, 0, .65), 0 0 36px rgba(0, 0, 0, .45);
+}
+html[data-tt-fs="2"], html[data-vt-fs="2"] { --pd-k: 1.12; }
+html[data-tt-fs="3"], html[data-vt-fs="3"] { --pd-k: 1.25; }
+html[data-tt-fs="4"], html[data-vt-fs="4"] { --pd-k: 1.42; }
+.pd-chu { color: #fff; text-shadow: var(--pd-bong); -webkit-text-stroke: 3px rgba(0, 0, 0, .74); paint-order: stroke fill; }
+.pd-dai { position: fixed; left: 0; right: 0; bottom: 0; height: max(220px, 38vh); z-index: 0; opacity: 0; pointer-events: none; transition: opacity .6s;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, .05) 22%, rgba(0, 0, 0, .15) 45%, rgba(0, 0, 0, .28) 68%, rgba(0, 0, 0, .4) 86%, rgba(0, 0, 0, .46) 100%); }
+.tt-ui > .pd-dai, .vt-ui2 > .pd-dai { pointer-events: none; }
+html.pd-cap .pd-dai { opacity: 1; }
+[data-pd-nut] { transition: opacity .35s; }
+html.pd-an [data-pd-nut], html.pd-an [data-pd-nut] * { pointer-events: none; }
+html.pd-an [data-pd-nut] { opacity: 0; }
+html.pd-chuot, html.pd-chuot canvas, html.pd-chuot #tt-canvas, html.pd-chuot #vt-canvas { cursor: none; }
+html[data-tt-motion="reduce"] :is([data-pd-nut], .pd-dai, .tt-sub, .tt-vy-card), html[data-vt-motion="reduce"] :is([data-pd-nut], .pd-dai, .vt-vsub) { transition: none; }

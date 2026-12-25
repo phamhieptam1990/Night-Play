@@ -84,3 +84,8 @@ Tất cả sinh bằng `scripts/vutru/terrain-prep.py` (python: numpy + pillow) 
 - Nguồn: Wikimedia Commons, chọn tệp qua Wikidata (quốc ca P85 -> âm thanh P51), kiểm giấy phép bằng API Commons (`extmetadata.LicenseShortName`); chỉ nhận Public domain (phần lớn là bộ bản ghi của US Navy Band, PD-USGov), CC0, CC BY, CC BY-SA. Phân bố: Public domain 159, CC BY-SA 4.0 6, CC0 2, CC BY 4.0 2, CC BY-SA 3.0 1, CC BY 3.0 cl 1. Mục có CC BY/BY-SA hiển thị người trình bày + giấy phép + link nguồn ngay trong hàng Quốc ca.
 - Tệp là bản Commons chuyển mã mp3, nén lại AAC mono 64 kbps (.m4a) bằng `afconvert`. Loại tay: AFG (tệp Wikidata là quốc ca cũ 1978-1992).
 - Một số tệp là bản ghi lịch sử (vd Úc 1927, Hungary thập niên 1920, Iceland/Israel/Estonia "bản ghi đầu tiên") hoặc bản trình bày khác nhau giữa các nước; tên bài lấy từ nhãn Wikidata.
+
+## Đợt Hệ Mặt Trời điện ảnh (2026-12-24) — `sky/`
+- `sky/milkyway-lg.webp` (4096x2048, ~1,2 MB; máy tính bảng/máy tính) và `sky/milkyway-sm.webp` (2048x1024, ~170 KB; điện thoại): ảnh toàn trời
+  "The Milky Way panorama" (eso0932a), https://www.eso.org/public/images/eso0932a/ — **ESO/S. Brunier**, **CC BY 4.0**. Ghi: "ESO/S. Brunier (CC BY 4.0)".
+- Xử lý: thu nhỏ, hạ mức đen + tăng gamma nhẹ, nén WebP (`scripts/vutru/make-sky.js`). Toạ độ thiên hà, dựng đúng độ nghiêng so với mặt phẳng hoàng đạo.

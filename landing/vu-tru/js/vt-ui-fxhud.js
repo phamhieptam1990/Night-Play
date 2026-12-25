@@ -3,6 +3,7 @@ import { h } from './vt-ui-dom.js';
 import { fx, clock } from './vt-fx.js'; // nạp sớm để đăng ký cảnh 'fx'
 import { L, tx } from './vt-fx-i18n.js';
 import { fmtT } from './vt-fx-i18n.js';
+import { onLang } from './vt-ui-state.js';
 
 const ico = (on) => {
   const s = h('span', { class: 'vt-ic', 'aria-hidden': 'true' });
@@ -43,14 +44,28 @@ function initFxHud(root) {
   });
   const tl = h('span', { class: 'vt-fxh-tl' }),
     line = h('div', { class: 'vt-fxh-line' }, play, h('div', { class: 'vt-fxh-rg' }, range, tl));
-  const bar = h('div', { class: 'vt-fxh', hidden: true }, status, views, line);
+  const info = h('div', { class: 'vt-fxh-info', hidden: true, tabindex: '0', role: 'group' });
+  const bar = h('div', { class: 'vt-fxh', hidden: true }, info, status, views, line);
+  // bảng số liệu (def.details) thay cho dòng trạng thái + thanh thời gian
+  const drawInfo = () => {
+    const def = cur && fx.get(cur.id),
+      d = def && def.details ? def.details() : null;
+    info.hidden = !d;
+    status.hidden = !!d;
+    bar.classList.toggle('vt-fxh-has', !!d);
+    info.setAttribute('aria-label', tx('sk.info'));
+    info.replaceChildren(
+      ...(d ? d.lines.map((l) => h('p', { class: l.b ? 'vt-fxh-b' : null }, l.dot ? h('i', { class: 'vt-fxh-k vt-fxh-k-' + l.dot, 'aria-hidden': 'true' }) : null, L(l))) : [])
+    );
+    info.scrollTop = 0;
+  };
   root.append(title, bar);
   let raf = 0,
     cur = null;
   const sync = () => {
     play.replaceChildren(ico(clock.playing));
     play.setAttribute('aria-label', tx(clock.playing ? 'pause' : 'play'));
-    line.hidden = clock.min == null;
+    line.hidden = clock.min == null || !info.hidden;
     if (clock.min != null) {
       range.min = clock.min;
       range.max = clock.max;
@@ -71,6 +86,7 @@ function initFxHud(root) {
             onclick: () => {
               fx.setView(v.id);
               drawViews(vs);
+              drawInfo();
               sync();
             }
           },
@@ -96,6 +112,7 @@ function initFxHud(root) {
     );
     status.textContent = def && def.status ? def.status() : L(d.blurb);
     drawViews(d.views);
+    drawInfo();
     sync();
     cancelAnimationFrame(raf);
     tick();
@@ -108,6 +125,11 @@ function initFxHud(root) {
   });
   addEventListener('vt:fx-status', (e) => {
     if (cur && e.detail.text) status.textContent = e.detail.text;
+  });
+  onLang(() => {
+    if (!cur) return;
+    drawViews(cur.views);
+    drawInfo();
   });
   addEventListener('vt:fx-view', () => {
     if (cur) drawViews(cur.views);

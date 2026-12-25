@@ -2,6 +2,7 @@
 // Nút "Dò" báo hiện vật gần nhất còn lại (khoảng cách, phía mũi hay đuôi). Gọi update(dt, pos) mỗi khung khi đang lái.
 import { h } from './tt-dom.js';
 import { ta, bi } from './tt-act-i18n.js';
+import { TTHud } from './tt-hud.js';
 import { stamp, has } from './tt-log-store.js';
 import { loadSources, jsonOf, ensureCss } from './tt-act-ui.js';
 
@@ -21,7 +22,7 @@ export async function createMission(THREE, { world, wscene, root, toast }) {
   });
   const n = () => mk.filter((m) => m.found).length, chip = h('button', { class: 'tt-mis-chip tt-glass', type: 'button', 'aria-haspopup': 'dialog' }), ping = h('button', { class: 'tt-mis-chip tt-glass', type: 'button' }, ta('rov.ping'));
   const bar = h('div', { class: 'tt-mis', hidden: true }, chip, ping), card = h('div', { class: 'tt-mis-card tt-glass', role: 'dialog', hidden: true }), list = h('div', { class: 'tt-mis-card tt-mis-list tt-glass', role: 'dialog', hidden: true });
-  root.append(bar, card, list);
+  root.append(bar, card, list); TTHud.slot('TR', bar);
   const upd = () => { chip.textContent = ta('rov.prog') + ' ' + n() + '/' + mk.length; };
   const showList = () => { list.hidden = !list.hidden; card.hidden = true; if (list.hidden) return;
     list.replaceChildren(h('b', null, ta('rov.list') + ' · ' + n() + '/' + mk.length), ...mk.map((m) => h('p', { class: m.found ? 'ta-f' : '' }, (m.found ? '✓ ' : '○ ') + (m.found ? bi(m.it.name) : '???') + ' · ' + ta('rov.where') + ': ' + ta('rv.' + m.it.area))), h('button', { class: 'ta-btn ta-alt', type: 'button', onclick: () => { list.hidden = true; } }, ta('close')));

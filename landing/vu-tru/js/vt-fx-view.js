@@ -29,7 +29,16 @@ export function hudOffset(ctx, camera) {
     h = ctx.R.size.h,
     hud = document.querySelector('.vt-fxh');
   let top = innerHeight;
-  if (hud && !hud.hidden) top = hud.getBoundingClientRect().top;
+  if (hud && !hud.hidden) {
+    const r = hud.getBoundingClientRect();
+    if (r.left > innerWidth * 0.4) {
+      // bảng nằm cột bên phải (ngang điện thoại): dịch chủ thể sang giữa phần trống bên trái
+      camera.setViewOffset(w, h, (w - r.left) * 0.5, 0, w, h);
+      camera.updateProjectionMatrix();
+      return;
+    }
+    top = r.top;
+  }
   const cover = Math.max(0, Math.min(h * 0.5, h - top)),
     off = cover * 0.5;
   if (off > 1) camera.setViewOffset(w, h, 0, off, w, h);

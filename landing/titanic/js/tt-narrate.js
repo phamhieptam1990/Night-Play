@@ -13,7 +13,12 @@ const data = {}, heard = new Set((() => { try { return JSON.parse(sessionStorage
 let cap = null, cur = null, token = 0, pend = 0, zones = null, now = null, onEnd = null;
 const load = (lang) => (data[lang] ||= fetch('data/narration-' + lang + '.json').then((r) => (r.ok ? r.json() : { items: [] })).then((d) => Object.fromEntries((d.items
   || []).map((i) => [i.id, i]))).catch(() => ({})));
-const chunks = (t) => split(t, 90);
+// đoạn phụ đề ngắn lại khi cỡ chữ lớn / màn hẹp (khoảng 2–4 dòng), vẫn chạy theo mốc câu thật
+const chunks = (t) => {
+  const fz = parseFloat(cap && getComputedStyle(cap.el).fontSize) || 17, dong = Math.min(30 * fz, innerWidth - 44) / (fz * 0.5);
+  const di = document.querySelector('.tt-walking, .tt-wreckmode');   // đang tự đi/lái: đoạn ngắn hơn để chừa tầm nhìn
+  return split(t, Math.round(di ? Math.min(36, Math.max(24, dong * .7)) : Math.min(90, Math.max(40, dong * 1.8))));
+};
 const ended = () => { const f = onEnd; onEnd = null; f?.(); };
 const est = (s) => Math.max(3200, s.length * 70);
 const SAMPLE = 'zone-grand-staircase';   // mục dùng để nghe thử

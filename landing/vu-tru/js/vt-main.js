@@ -7,11 +7,13 @@ import { initQuality, tickQuality } from './vt-quality.js';
 import { createPost } from './vt-post.js';
 import { createSky } from './vt-sky.js';
 import { buildSystem } from './vt-system.js';
+import { cineLook } from './vt-planet.js';
 import { createPano } from './vt-pano.js';
 import { createRig } from './vt-camera.js';
 import { ephemReady } from './vt-ephem.js';
 import { mountFallbackUi } from './vt-fallback-ui.js';
 import { createScenes } from './vt-scenes.js';
+import { createDirector } from './vt-director.js';
 import { createCine, introSeen } from './vt-cine.js';
 import { landKind } from './vt-cine-land.js';
 
@@ -34,8 +36,9 @@ const emit = (n, d) => { if (n === 'vt:scene') window.__vtLastScene = d; dispatc
 addEventListener('vt:ui-ready', () => { if (window.__vtLastScene) dispatchEvent(new CustomEvent('vt:scene-sync', { detail: window.__vtLastScene })); });
 const sceneCtx = {}, scenes = createScenes(sceneCtx); // sceneCtx được điền bên dưới
 
-let discOverride = null, userZoom = false, lastBot = 0, state = 'system', focus = null, busy = false, saved = null, userMotion = !reducedMotion;
+let discOverride = null, userZoom = false, lastBot = 0, state = 'system', focus = null, busy = false, userMotion = !reducedMotion;
 const live = new THREE.Vector3();
+const director = createDirector({ rig, sys, post, size: R.size, canvas, canTake: () => state === 'system' && !busy && !scenes.active && !rig.tween });
 const follow = id => out => sys.worldPos(id, out);
 const portrait = () => innerWidth / innerHeight < 0.85;
 const aspect = () => R.size.w / R.size.h;
@@ -44,7 +47,8 @@ const sysR = () => (portrait() ? 150 : 82); // điện thoại dọc: lùi xa h�
 // vùng trống phía trên thẻ thông tin của UI (điện thoại dọc): hành tinh nằm giữa vùng này, tràn nhẹ xuống sau thẻ kính mờ
 function band() {
   const H = R.size.h, top = 62; let bot = H * 0.56; const c = document.querySelector('.vt-card');
-  if (c && !c.hidden && c.offsetHeight) bot = Math.max(top + 120, c.getBoundingClientRect().top - 6);
+  if (document.documentElement.classList.contains('pd-an')) bot = H - Math.max(150, H * 0.24); // nút đang mờ: cả màn là cảnh, chỉ chừa chỗ phụ đề
+  else if (c && !c.hidden && c.offsetHeight) bot = Math.max(top + 120, c.getBoundingClientRect().top - 6);
   return { top, bot, H };
 }
 function fitR(b, frac, fov) {
@@ -52,7 +56,7 @@ function fitR(b, frac, fov) {
   const k = portrait() ? Math.max(70, Math.min(0.5 * (bd.bot - bd.top) * 1.35, 0.4 * R.size.w)) * frac / 0.78 / (bd.H / 2) : 0.6 * frac / 0.78;
   return Math.max(b.size * 1.9, size / Math.sin(Math.atan(k * tf)));
 }
-const frameFor = () => { if (!portrait()) return { fx: -0.36, fy: 0 }; const bd = band(); return { fx: 0, fy: 1 - (bd.top + bd.bot) / bd.H }; };
+const frameFor = () => { if (!portrait()) return { fx: document.documentElement.classList.contains('pd-an') ? 0 : -0.36, fy: 0 }; const bd = band(); return { fx: 0, fy: 1 - (bd.top + bd.bot) / bd.H }; };
 const baseYaw = id => () => { if (id === 'mat-troi') return 0; sys.worldPos(id, live); return Math.atan2(live.x, live.z); };
 const linkTo = id => { rig.setLink(baseYaw(id)); return id === 'mat-troi' ? 0.6 : 0; };
 
@@ -72,7 +76,7 @@ function bodyGoal(id, opt = {}) {
 const related = (a, b) => { const A = sys.byId[a], B = sys.byId[b]; return a === b || A.parent === b || B.parent === a || (!!A.parent && A.parent === B.parent); };
 async function focusBody(id, opt = {}) {
   const b = sys.byId[id]; if (!b || busy) return;
-  scenes.leave(); if (state === 'system') saved = { ...rig.s, target: rig.target.clone() };
+  scenes.leave(); director.off();
   const wasBody = state === 'body', prev = focus, far = !wasBody || !prev || !related(prev, id); state = 'body'; focus = id; userZoom = false; lastBot = band().bot; setBodyMode(id);
   sys.setBeltVisible(b.kind === 'asteroid'); const goal = bodyGoal(id, opt); sys.setBeltNear(Math.max(goal.r * 1.6, 4));
   const sceneName = id === 'trai-dat' && opt.earth ? 'earth' : 'body';
@@ -83,17 +87,17 @@ async function focusBody(id, opt = {}) {
   sys.showOnly(id); sys.setBeltVisible(b.kind === 'asteroid'); emit('vt:scene', { scene: sceneName, id });
 }
 async function toSystem(snap) {
-  if (state === 'pano') return; scenes.leave(); rig.setLink(null); state = 'system'; focus = null; sys.showOnly(null); sys.setOrbits(true); sys.setBeltVisible(true); sys.setBeltNear(0); post.grade('neutral');
-  rig.s.minR = 8; rig.s.maxR = 190; rig.pitchMin = -1.3; rig.pitchMax = 1.45; rig.drift = { yaw: 0.01, pitch: 0, r: 0 };
-  const v = (!snap && saved) || { yaw: 0.35, pitch: 0.58, r: sysR() }; emit('vt:scene', { scene: 'system' });
-  const g = { yaw: v.yaw, pitch: v.pitch, r: v.r, fov: 50, fx: 0, fy: 0, roll: 0, target: new THREE.Vector3(), follow: null };
-  if (snap === true) { rig.set(g); rig.follow = null; return; }
-  await rig.to(g, 1.6, 'io');
+  if (state === 'pano') return; scenes.leave(); rig.setLink(null); state = 'system'; focus = null; sys.showOnly(null); sys.setOrbits(true); sys.setBeltVisible(true);
+  sys.setBeltNear(0); post.grade('system');
+  const snapped = snap === true; if (snapped) director.start(userMotion);
+  emit('vt:scene', { scene: 'system' }); if (snapped) return;
+  const v = director.overview(rig.s.yaw), yaw = rig.s.yaw + Math.atan2(Math.sin(v.yaw - rig.s.yaw), Math.cos(v.yaw - rig.s.yaw));
+  await rig.to({ yaw, pitch: v.pitch, r: v.r, fov: v.fov, fx: v.fx, fy: v.fy, roll: v.roll, target: v.target, follow: null }, 1.6, 'io');
 }
 // Cảnh thước đo điện ảnh (#intro): Trái Đất ngược sáng, Mặt Trời ló sau đường cong, máy quay trôi chậm. K2 dùng lại qua window.__vt.intro().
 const INTRO = { alpha: 0, r: 4.8, pitch: 0.2, fov: 40, fx: 0, fy: -0.3 };
 function introShot(snap) {
-  state = 'intro'; focus = 'trai-dat'; sys.setOrbits(false); sys.setBeltVisible(false); post.grade('intro', snap); const b = sys.byId['trai-dat'];
+  state = 'intro'; focus = 'trai-dat'; director.off(); sys.setOrbits(false); sys.setBeltVisible(false); post.grade('intro', snap); const b = sys.byId['trai-dat'];
   rig.s.minR = 2.4; rig.s.maxR = 40; rig.pitchMin = -0.5; rig.pitchMax = 0.7; rig.drift = { yaw: 0, pitch: 0.012, r: -0.01 };
   sys.byId['mat-trang'].angle = sys.byId['trai-dat'].angle + 2.2; const px = portrait(), g = { yaw: linkTo('trai-dat') + INTRO.alpha, pitch: INTRO.pitch, r: px ? INTRO.r * 1.5 : INTRO.r, fov: INTRO.fov, fx: 0, fy: px ? -0.12 : INTRO.fy, roll: 0.02, follow: follow('trai-dat') };
   emit('vt:scene', { scene: 'intro', id: 'trai-dat' });
@@ -122,20 +126,22 @@ rig.bind(canvas, (x, y) => { if (state === 'intro' || busy || scenes.active) ret
   const id = sys.pickAt(x - r.left, y - r.top, camera, r.width, r.height); if (id && id !== focus) focusBody(id); }, () => state !== 'pano' && state !== 'intro' && !busy && !scenes.active);
 
 // khi thẻ UI đổi chiều cao (mở/thu) hoặc xoay màn: dựng lại khung (chỉ r + fy), trừ khi người dùng tự zoom
-let lastPort = portrait();
+let lastPort = portrait(), lastAn = false;
 setInterval(() => {
   if (busy || rig.tween) return; const pt = portrait(), turned = pt !== lastPort; // xoay dọc/ngang: dựng lại khung đầy đủ (fx, fy, r), không chỉ chiều cao thẻ
   if (turned && (state === 'body' || state === 'system')) {
     lastPort = pt; lastBot = band().bot;
-    if (state === 'system') { rig.to({ r: sysR(), fx: 0, fy: 0 }, 0.6, 'io'); return; }
+    if (state === 'system') { director.relayout(userMotion); return; }
     const b = sys.byId[focus], fr = frameFor(); rig.to({ fx: fr.fx, fy: fr.fy, r: fitR(b, b.ring ? 0.95 : b.kind === 'asteroid' ? 0.55 : 0.78, 42) }, 0.6, 'io'); return;
   }
-  lastPort = pt; if (state !== 'body' || !pt) return; const bd = band(); if (Math.abs(bd.bot - lastBot) < 8) return; lastBot = bd.bot;
+  lastPort = pt; if (state !== 'body') return;
+  const an = document.documentElement.classList.contains('pd-an');
+  if (!pt) { if (an !== lastAn) { lastAn = an; rig.to({ fx: frameFor().fx }, 0.7, 'io'); } return; } const bd = band(); if (Math.abs(bd.bot - lastBot) < 8) return; lastBot = bd.bot;
   const b = sys.byId[focus], fr = frameFor(); rig.to({ fy: fr.fy, r: userZoom ? rig.s.r : fitR(b, b.ring ? 0.95 : b.kind === 'asteroid' ? 0.55 : 0.78, 42) }, 0.7, 'io');
 }, 450);
 canvas.addEventListener('wheel', () => { userZoom = true; }); canvas.addEventListener('pointerdown', () => { if (rig.pointerCount() > 0) userZoom = true; });
 // ---- ngữ cảnh cho điện ảnh + cảnh đăng ký (E2 cắm cảnh địa cầu qua __vt.scenes.register)
-const ctxObj = { THREE, scene, camera, rig, sys, post, sky, R, pano, emit, scenes, canvas, portrait, sysR, get state() { return state; }, get focus() { return focus; },
+const ctxObj = { THREE, scene, camera, rig, sys, post, sky, R, pano, director, emit, scenes, canvas, portrait, sysR, get state() { return state; }, get focus() { return focus; },
   setState: v => { state = v; }, setBusy: v => { busy = v; }, motion: () => userMotion, enterIntro: () => introShot(true), toSystemSnap: () => toSystem(true), sunDisc: v => { discOverride = v; },
   fade: on => $('vt-fade').classList.toggle('vt-in', !!on), reframe: id => { const g = bodyGoal(id); return rig.to(g, 1.4, 'io'); } };
 Object.defineProperties(sceneCtx, Object.getOwnPropertyDescriptors(ctxObj)); const cine = createCine(ctxObj);
@@ -145,10 +151,17 @@ const bootT = performance.now(); // 4 giây đầu: vẽ hết tốc độ (biê
 const isActive = () => busy || !!rig.tween || !!scenes.active || state === 'intro' || state === 'pano' || state === 'fx' || rig.pointerCount() > 0 || recentInput() || document.body.classList.contains('vt-cine-on') || performance.now() - bootT < 4000;
 startLoop((dt, t) => {
   if (!power.battery && isActive()) tickQuality(dt); // đo fps tự hạ bậc chỉ khi đang vẽ hết tốc độ (đứng yên bị hạ trần nên fps thấp là chủ ý)
-  cine.update(dt); scenes.update(dt, t); if (scenes.render()) return;
+  cine.update(dt); scenes.update(dt, t);
+  const home = state === 'system' && !scenes.active && !cine.intro.running; sky.setSystem(home); cineLook.value = home || state === 'intro' ? 1 : 0;
+  if (scenes.render()) { director.off(); return; }
   if (state === 'pano') { pano.update(dt, userMotion); R.renderer.setRenderTarget(null); R.renderer.render(pano.scene, pano.camera); return; }
-  rig.step(dt, t); rig.apply(aspect(), t); sys.sun.setDisc(discOverride != null ? discOverride : state === 'system' || focus === 'mat-troi' ? 1 : 0.42);
-  orbScale += ((state === 'system' ? 1 : 0.06) - orbScale) * Math.min(1, dt * 1.5); sys.update(dt, t, userMotion, camera, orbScale); sky.update(camera, t); sys.sun.updateFlare(camera, sys.occl(), aspect(), dt);
+  if (home && !busy && !rig.tween) director.update(dt, userMotion); else if (!home && state !== 'intro') director.off();
+  rig.step(dt, t); rig.apply(aspect(), t);
+  sys.sun.setDisc(discOverride != null ? discOverride : home ? director.disc : state === 'system' || focus === 'mat-troi' ? 1 : 0.42);
+  { const o = sys.orbitUniforms, pr = window.__vtDpr || 1, on = director.mode !== 'cine' && recentInput(3500) ? 1 : 0;
+    o.uRes.value.set(R.size.w * pr, R.size.h * pr); o.uTouch.value += (on - o.uTouch.value) * Math.min(1, dt * 4); }
+  orbScale += ((state === 'system' ? 0.22 : 0.06) - orbScale) * Math.min(1, dt * 1.5); sys.update(dt, t, userMotion, camera, orbScale);
+  sky.update(camera, t); sys.sun.updateFlare(camera, sys.occl(), aspect(), dt);
   post.render(scene, camera, sys.sun.overlay, t, dt);
 }, params.get('fps') === '1', isActive);
 
@@ -158,9 +171,9 @@ Promise.race([Promise.all([...pending, ephemReady, sys.ready]), new Promise(r =>
   const auto = !h && !params.has('nointro') && (params.has('intro') || (!navigator.webdriver && !introSeen() && !reducedMotion));
   if (h === 'intro0') introShot(true); else if (h === 'intro' || auto) { rig.set({ yaw: 0.35, pitch: 0.58, r: sysR(), fov: 50, target: new THREE.Vector3() }); cine.intro.play({ replay: h === 'intro' }); }
   else if (sys.byId[h]) focusBody(h, { snap: true });
-  else { rig.set({ yaw: 0.35, pitch: 0.58, r: sysR(), fov: 50, target: new THREE.Vector3() }); rig.drift = { yaw: 0.01, pitch: 0, r: 0 }; sys.setOrbits(true); emit('vt:scene', { scene: 'system' }); }
-  if (!(h === 'intro' || auto)) post.grade(h === 'intro0' ? 'intro' : (sys.byId[h] && sys.byId[h].grade) || 'neutral', true);
+  else { rig.set({ fov: 50 }); sys.setOrbits(true); director.start(userMotion); emit('vt:scene', { scene: 'system' }); }
+  if (!(h === 'intro' || auto)) post.grade(h === 'intro0' ? 'intro' : (sys.byId[h] && sys.byId[h].grade) || (sys.byId[h] ? 'neutral' : 'system'), true);
   setTimeout(() => { if (!window.__vtUi) mountFallbackUi({ back: () => emit('vt:back'), land: () => emit('vt:go', { scene: 'pano', id: focus }), get: () => ({ state, focus, b: focus && sys.byId[focus] }) }); }, 2500);
 });
-window.__vt = { focus: id => focusBody(id), back: () => emit('vt:back'), land: toPano, intro: () => cine.intro.play({ replay: true }), system: toSystem, get state() { return state; },
+window.__vt = { director, focus: id => focusBody(id), back: () => emit('vt:back'), land: toPano, intro: () => cine.intro.play({ replay: true }), system: toSystem, get state() { return state; },
   rig, camera, sys, post, sky, pano, emit, scenes, cine, sound: cine.sound, renderer: R.renderer };

@@ -4,8 +4,10 @@ import * as THREE from 'three';
 import { ATM_VS, ATM_FS, RING_VS, RING_FS } from './shaders/vt-atmos-glsl.js';
 
 export const SUN_I = 3.4;
+export const cineLook = { value: 0 }; // 1 ở màn Hệ Mặt Trời: phía đêm chỉ giữ đèn thành phố (bỏ nền đất tím của ảnh Black Marble)
 export const earthFill = { value: 0 }; // 0..1: ánh sáng phụ rất nhẹ phía đêm để thấy lục địa (cảnh địa cầu)
 const sunV = { value: new THREE.Vector3() }, tU = { value: 0 }; // dùng chung: Mặt Trời trong toạ độ nhìn; thời gian
+export const sunViewUniform = sunV;
 export function updatePlanetUniforms(camera, t) { sunV.value.set(0, 0, 0).applyMatrix4(camera.matrixWorldInverse); tU.value = t; }
 
 function patch(mat, uniforms, edits) {
@@ -25,20 +27,22 @@ export function pbrMaterial(map, o = {}) {
 
 export function earthMaterial(t) { // t: {day, normal, spec, lights, clouds}
   const m = pbrMaterial(t.day, { rough: 0.9 }); if (t.normal) { m.normalMap = t.normal; m.normalScale.set(0.7, 0.7); }
-  const U = { uSpec: { value: t.spec }, uLights: { value: t.lights }, uClouds: { value: t.clouds }, uSunV: sunV, uT: tU, uFill: earthFill };
+  const U = { uSpec: { value: t.spec }, uLights: { value: t.lights }, uClouds: { value: t.clouds }, uSunV: sunV, uT: tU, uFill: earthFill, uCine: cineLook };
   return patch(m, U, { fs: s => {
-    s = s.replace('void main() {', 'uniform sampler2D uSpec, uLights, uClouds; uniform vec3 uSunV; uniform float uT, uFill;\nvoid main() {');
+    s = s.replace('void main() {', 'uniform sampler2D uSpec, uLights, uClouds; uniform vec3 uSunV; uniform float uT, uFill, uCine;\nvoid main() {');
     s = s.replace('#include <map_fragment>', `#include <map_fragment>
       { vec2 so = vec2(0.0022, -0.0016); float sh = texture2D(uClouds, vMapUv + so + vec2(uT * 0.0004, 0.0)).a; diffuseColor.rgb *= 1.0 - 0.42 * sh; }`);
     s = s.replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
       { float nd = dot(nonPerturbedNormal, normalize(uSunV + vViewPosition)); float nt = 1.0 - smoothstep(-0.25, 0.1, nd);
-        reflectedLight.indirectDiffuse *= 1.0 - 0.9 * nt; reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(0.5, 0.62, 0.9) * 0.11 * uFill * nt; }`);
-    s = s.replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(0.95, 0.26, texture2D(uSpec, vMapUv).r);');
+        reflectedLight.indirectDiffuse *= (1.0 - 0.9 * nt) * (1.0 - uCine * nt);
+        reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(0.5, 0.62, 0.9) * 0.11 * uFill * nt; }`);
+    s = s.replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(0.95, 0.44, texture2D(uSpec, vMapUv).r);');
     s = s.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
       { vec3 Ls = normalize(uSunV + vViewPosition); float ndl = dot(nonPerturbedNormal, Ls);
         float night = 1.0 - smoothstep(-0.16, 0.06, ndl);
         float cl = 1.0 - 0.75 * texture2D(uClouds, vMapUv + vec2(uT * 0.0004, 0.0)).a;
-        totalEmissiveRadiance += texture2D(uLights, vMapUv).rgb * vec3(1.0, 0.8, 0.5) * night * 2.6 * cl;
+        vec3 lt = texture2D(uLights, vMapUv).rgb; lt *= mix(1.0, smoothstep(-0.03, 0.09, lt.r - lt.b * 0.5), uCine);
+        totalEmissiveRadiance += lt * vec3(1.0, 0.8, 0.5) * night * 2.6 * cl;
         float tw = smoothstep(-0.12, 0.0, ndl) * (1.0 - smoothstep(0.0, 0.3, ndl));
         totalEmissiveRadiance += vec3(1.0, 0.42, 0.12) * tw * 0.07 * (diffuseColor.r + diffuseColor.g); }`);
     return s; } });

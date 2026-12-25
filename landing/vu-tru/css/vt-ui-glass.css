@@ -7,7 +7,7 @@ html[data-vt-theme="glass"] {
   --shadow: 0 12px 40px rgba(0, 0, 0, .5), var(--glass-glow);
 }
 html[data-vt-theme="glass"] :is(.vt-circ, .vt-dock, .vt-navt span, .vt-ehint, .vt-pcredit, .vt-mly-chip, .vt-mly-toast, .vt-mly-map, .vt-mly-earth, .vt-mly-here,
-  .vt-shot-seg, .vt-vsub span, .vt-wk-lab b, .vt-wk-stat, .vt-wk-hint span, .vt-mc-say, .vt-fxh, .vt-fxh-title) { box-shadow: var(--glass-glow), 0 4px 18px rgba(0, 0, 0, .22); }
+  .vt-shot-seg, .vt-wk-lab b, .vt-wk-stat, .vt-wk-hint span, .vt-mc-say, .vt-fxh, .vt-fxh-title) { box-shadow: var(--glass-glow), 0 4px 18px rgba(0, 0, 0, .22); }
 html[data-vt-theme="glass"] :is(.vt-card, .vt-circ, .vt-dock, .vt-mly-chip, .vt-mly-earth, .vt-mly-here) { border-color: var(--glass-edge-lo); }
 html[data-vt-theme="glass"] :is(.vt-card, .vt-dock)::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   background: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 38%); }

@@ -6,17 +6,20 @@ import { cfg, onQuality } from './vt-quality.js';
 // LUT theo cảnh: shadow/high = tint nhân; exp = phơi sáng; sat; con; vig
 export const GRADES = {
   neutral: { shadow: [0.95, 0.97, 1.04], high: [1.03, 1.0, 0.97], exp: 1.15, sat: 1.08, con: 1.08, vig: 0.42 },
-  intro: { shadow: [0.9, 0.95, 1.08], high: [1.06, 1.0, 0.94], exp: 1.2, sat: 1.1, con: 1.14, vig: 0.5 },
+  system: { shadow: [0.9, 0.98, 1.1], high: [1.07, 1.0, 0.91], exp: 1.12, sat: 1.08, con: 1.0, vig: 0.46 }, // tông phim: tối ngả xanh, sáng ngả ấm
+  intro: { shadow: [0.9, 0.95, 1.08], high: [1.06, 1.0, 0.94], exp: 1.2, sat: 1.1, con: 1.0, vig: 0.5 },
   'sao-hoa': { shadow: [1.0, 0.88, 0.8], high: [1.12, 1.0, 0.84], exp: 1.2, sat: 1.12, con: 1.12, vig: 0.46 },
   'sao-hai-vuong': { shadow: [0.8, 0.92, 1.16], high: [0.92, 1.0, 1.1], exp: 1.15, sat: 1.1, con: 1.1, vig: 0.46 },
   'sao-thien-vuong': { shadow: [0.86, 1.0, 1.1], high: [0.95, 1.04, 1.06], exp: 1.15, sat: 1.05, con: 1.08, vig: 0.44 },
   'sao-kim': { shadow: [1.05, 0.95, 0.78], high: [1.12, 1.04, 0.82], exp: 1.18, sat: 1.1, con: 1.1, vig: 0.46 },
-  'mat-troi': { shadow: [1.0, 0.9, 0.8], high: [1.08, 1.0, 0.9], exp: 0.95, sat: 1.15, con: 1.06, vig: 0.4 },
+  'mat-troi': { shadow: [1.0, 0.9, 0.8], high: [1.08, 1.0, 0.9], exp: 0.95, sat: 1.12, con: 1.0, vig: 0.4 },
 };
 const tri = new THREE.BufferGeometry();
 tri.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3));
 tri.setAttribute('uv', new THREE.BufferAttribute(new Float32Array([0, 0, 2, 0, 0, 2]), 2));
 const mk = (frag, uniforms) => new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: frag, uniforms, depthTest: false, depthWrite: false, toneMapped: false });
+
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches; // giảm chuyển động: hạt phim đứng yên
 
 export function createPost(renderer) {
   const fsScene = new THREE.Scene(), fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), quad = new THREE.Mesh(tri, null); quad.frustumCulled = false; fsScene.add(quad);
@@ -66,7 +69,7 @@ export function createPost(renderer) {
     const k = snap ? 1 : Math.min(1, dt * 2.2); snap = false;
     cur.shadow.lerp(new THREE.Vector3(...tgt.shadow), k); cur.high.lerp(new THREE.Vector3(...tgt.high), k);
     ['exp', 'sat', 'con', 'vig'].forEach(p => { cur[p] += (tgt[p] - cur[p]) * k; });
-    U.tMap.value = main.texture; U.uBloom.value = useBloom; U.uTime.value = t; U.uGrain.value = q.grain; U.uCA.value = q.ca;
+    U.tMap.value = main.texture; U.uBloom.value = useBloom; U.uTime.value = still ? 0 : t; U.uGrain.value = q.grain; U.uCA.value = q.ca;
     U.uVig.value = cur.vig; U.uExp.value = cur.exp; U.uSat.value = cur.sat; U.uCon.value = cur.con; U.uShadow.value.copy(cur.shadow); U.uHigh.value.copy(cur.high); U.uFade.value = fade;
     pass(mCompose, null);
   }

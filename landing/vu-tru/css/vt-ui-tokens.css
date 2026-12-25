@@ -51,6 +51,11 @@ html[data-vt-fs="4"] { font-size: 24px; }
   background: var(--material); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); color: var(--label); cursor: pointer; }
 .vt-circ[aria-pressed="true"] { background: var(--tint-fill); color: #fff; border-color: transparent; }
 .vt-circ[hidden] { display: none; }
+/* hover: chỉ PHỦ thêm một lớp nhẹ lên nền kính (background-image), không thay nền: thay nền thì biểu tượng tối nằm thẳng trên trời đen */
+@media (hover: hover) and (pointer: fine) { .vt-circ:not([aria-pressed="true"]):hover { background-image: linear-gradient(var(--fill), var(--fill)); } }
+/* nhấn: cũng phủ lớp nhẹ (+ thu nhỏ .97) thay vì làm mờ cả nút, để biểu tượng không chìm trên cảnh sáng */
+.vt-ui2 .vt-circ:active { opacity: 1; }
+.vt-circ:not([aria-pressed="true"]):active { background-image: linear-gradient(var(--fill), var(--fill)); }
 .vt-ic { display: inline-flex; flex: none; }
 .vt-ic svg { width: 1.3rem; height: 1.3rem; }
 .vt-circ .vt-ic svg { width: 24px; height: 24px; }

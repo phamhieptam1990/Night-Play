@@ -43,6 +43,6 @@ export function createWalkUi(root, { onAxis, onExit, onCtx, onSkip }) {
     toast(msg, ms = 2600) { toast.textContent = msg; toast.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { toast.hidden = true; }, ms); },
     hideToast() { clearTimeout(toastT); toast.hidden = true; },
     fx(dark, blur) { fx.style.background = `rgba(5,7,15,${dark.toFixed(3)})`; fx.style.backdropFilter = fx.style.webkitBackdropFilter = blur > 0.2 ? `blur(${blur.toFixed(1)}px)` : 'none'; fx.style.visibility = dark > 0.003 || blur > 0.2 ? 'visible' : 'hidden'; },
-    lab, hintEl: hint
+    lab, hintEl: hint, toastEl: toast
   };
 }

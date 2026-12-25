@@ -1,0 +1,18 @@
+/* Titanic khi nút đang mờ (giong-ke/tran-man.css): phụ đề hạ sát mép dưới,
+   canh giữa phần cảnh còn thấy (trừ bảng cạnh --pw). Xoay máy/đổi cửa sổ: thuần CSS. */
+html.pd-an .tt-ui .tt-sub { left: 16px; right: calc(var(--pw, 0px) + 16px); bottom: calc(var(--safe-b) + 16px); max-width: min(30em, calc(100% - var(--pw, 0px) - 32px)); }
+html.pd-an .tt-ui .tt-sub-x { position: absolute; right: 0; bottom: 100%; margin: 0; }
+html.pd-an .tt-ui .tt-vy-card { bottom: calc(var(--safe-b) + 16px); }
+.tt-ui[data-sheet="1"][data-panel="1"] .tt-sub { left: 16px; right: calc(var(--pw, 0px) + 16px); bottom: calc(var(--stack) + 6px); max-width: min(30em, calc(100% - var(--pw, 0px) - 32px)); }
+.tt-ar-credit { text-align: center; }
+/* đang đi bộ/đi đêm: chữ nhỏ, đoạn ngắn (tt-narrate.js) để phụ đề không che tầm nhìn; ngân sách HUD 15% */
+.tt-ui.tt-walking .tt-sub { font-size: clamp(13.5px, .8rem, 5vw); line-height: 1.2; }
+.tt-ui.tt-walking .tt-sub-t { -webkit-text-stroke-width: 2.5px; max-width: 15em; }
+.tt-ui.tt-walking .tt-ctx[data-hud-slot="BR"] { font-size: clamp(12px, .76rem, min(17px, max(12px, 4.8vw))); line-height: 1.2; padding: 4px 10px; max-width: min(230px, calc(100% - 168px - var(--pw, 0px))); }
+/* màn thấp (máy ngang) khi tự đi/lái: phụ đề nằm sát đáy giữa cần ảo và cột nút, không trèo lên nút trên cùng */
+@media (max-height: 520px) {
+  .tt-ui:is(.tt-walking, .tt-wreckmode) .tt-sub[data-hud-slot="BC"] { left: 152px; right: var(--hs-bcr, 16px); bottom: calc(var(--safe-b) + 8px); max-width: min(30em, calc(100% - 152px - var(--hs-bcr, 16px))); }
+  .tt-ui:is(.tt-walking, .tt-wreckmode) .tt-sub-x { margin: -10px 0; }
+  /* đi bộ: đáy bên phải trống (nút ngữ cảnh ở cao hơn) nên cho phụ đề rộng hết, tối đa 2 dòng */
+  .tt-ui.tt-walking:not(.tt-wreckmode) .tt-sub[data-hud-slot="BC"] { right: calc(var(--pw, 0px) + 16px); max-width: min(30em, calc(100% - var(--pw, 0px) - 168px)); }
+}
