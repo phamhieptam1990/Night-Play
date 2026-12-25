@@ -31,6 +31,8 @@ Sau 1:00 chạy lại, MỖI LÚC MỘT agent Sonnet, theo thứ tự: (a) Tin h
 Agent cũ còn thì SendMessage một câu "làm tiếp từ mốc"; agent lịch sử dài hoặc đã mất thì giao agent mới: "Đọc khối LÀM TIẾP trong <tệp mốc>, làm mục chưa tích, ghi mốc sau mỗi bước".
 Chỉ chạy kiểm phần vừa sửa. Opus xem tối đa 1 ảnh ghép mỗi việc. Không đọc lại plan/STATE dài. Lượt canh không có gì đổi thì dừng ngay.
 
+Mốc quota (user 26/12: cộng dồn 5 giờ): 1:00, 6:00, 11:00, 16:00, 21:00. Mốc sau 1:00 là ước tính, màn hình báo giờ khác thì theo màn hình.
+
 ## HÀNG ĐỢI ĐÊM 25/12 (user: "nếu xong thì làm tiếp 4 khu và tin học"). Tối đa 2-3 agent, chỉ một Chrome 3D một lúc. KHÔNG push/deploy.
 1. [x] XONG, đã commit trên máy (nhánh titanic-nguoi), Opus đã duyệt ảnh nguoi-p2-*.jpg; đã soát Đêm + tour + tổ chim; chờ user cho deploy: Titanic người 3D mọi khu (game-titanic-nguoi, docs/STATE-TITANIC-NGUOI.md)
 2. [x] XONG, đã commit trên máy (nhánh vu-tru-dien-anh), chờ user cho deploy (thanh tab giữa đã có trên web từ sáng 25/12; bản máy thêm: không WebGL gọn, bong bóng không đè): Vũ Trụ ngang, thanh tab giữa + không WebGL (game-hemattroi, ảnh anh/vutru-ngang.jpg)
