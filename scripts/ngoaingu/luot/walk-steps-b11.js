@@ -1,0 +1,35 @@
+// đường đi qua sáu trạm bài 11, gồm ảnh 9:16 và link đố bạn
+module.exports = async ({ pg, tap, state, st, capHas, shot, end, swipeNext, inside, sleep, fail, add }) => {
+  const want = async (k, v) => { const got = JSON.stringify(await st(k)); if (got !== JSON.stringify(v)) fail.push(`${k} = ${got}, chờ ${JSON.stringify(v)}`); };
+  await inside(1);
+  await tap("send", { ms: 800 }); await capHas("cả lớp"); await tap("msg", { ms: 700 }); await tap("send", { ms: 800 }); await want("seen", 300); await shot("1b");
+  await tap("undo", { ms: 500 }); await want("seen", 1); await tap("glass", { ms: 900 }); await capHas("tin bịa"); await want("fake", true); await end(1);
+  await tap("send", { ms: 700 }); await capHas("vi phạm"); add(4);
+  await swipeNext(); await inside(2);
+  await tap("post", { ms: 800 }); await capHas("rời nhóm"); await tap("lever", { ms: 700 }); await tap("lever", { ms: 700 }); await shot("2b");
+  await tap("other", { ms: 700 }); await tap("lever", { ms: 700 }); await tap("arm", { ms: 900 }); await capHas("Hợp luật"); await want("solved", true); await end(2); add(3);
+  await swipeNext(); await inside(3);
+  await tap("erase", { ms: 800 }); await capHas("đứng tên"); await tap("name", { ms: 800 }); await shot("3b"); await tap("stamp", { ms: 900 });
+  await tap("whole", { ms: 900 }); await capHas("Ba quyền"); await want("solved", true); await end(3); await tap("back", { ms: 700 }); await want("act", ""); add(4);
+  await swipeNext(); await inside(4);
+  for (const k of ["copy", "rent", "remix", "play"]) await tap(k, { ms: 900 });
+  await capHas("hưởng lợi"); await want("solved", true); await tap("jar", { ms: 600 }); await end(4); add(4);
+  await swipeNext(); await inside(5);
+  await tap("m1", { ms: 700 }); await tap("m2", { ms: 900 }); await capHas("bị khoá"); await shot("5b"); await tap("excuse", { ms: 800 }); await capHas("cũng không được");
+  await tap("buy", { ms: 900 }); await want("keys", 2); await want("solved", true); await end(5); add(3);
+  await swipeNext(); await inside(6);
+  await tap("take", { ms: 900 }); await capHas("giận"); await shot("6b"); await tap("ask", { ms: 900 }); await tap("credit", { ms: 900 }); await want("solved", true);
+  await end(6); await tap("mine", { ms: 700 }); await tap("l-remix", { ms: 600 }); await capHas("được"); await shot("6d"); add(4);
+  await tap("photo"); await sleep(3500); await shot("7photo");
+  const img = await pg.evaluate(() => { const i = document.querySelector("img.preview"); return i ? [i.naturalWidth, i.naturalHeight] : null; });
+  if (!img || img[0] !== 1080) fail.push("không có ảnh");
+  await tap("close"); await sleep(700);
+  await tap("dare"); await sleep(800);
+  const link = await pg.evaluate(() => document.querySelector(".link")?.value);
+  await tap("close");
+  if (!link) return fail.push("không có link");
+  const home = await pg.url();
+  await pg.goto(link, { waitUntil: "networkidle0" }); await pg.reload({ waitUntil: "networkidle0" }); await sleep(2000); await shot("dare-a");
+  if (!(await st("secret")) || (await st("secret")).remix !== true) fail.push("link sai " + JSON.stringify(await state()));
+  await tap("no", { ms: 500 }); await capHas("Chưa đúng"); await tap("yes", { ms: 700 }); await tap("yes", { ms: 700 }); await tap("no", { ms: 900 }); await capHas("Đúng hết"); await shot("dare-b"); add(2);
+};
