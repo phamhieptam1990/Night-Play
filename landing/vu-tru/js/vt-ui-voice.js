@@ -35,8 +35,26 @@ export function voiceSettings(rerender) {
 function initSubs(root) {
   const el = h('div', { class: 'vt-vsub', role: 'status', 'aria-live': 'off', hidden: true }, h('span', {}, h('b', { class: 'pd-chu' }), h('i', { class: 'pd-chu' }))); root.append(el); let raf = 0;
   const next = () => { raf = el.hidden ? 0 : requestAnimationFrame(place); };
+  // chỉ né nút/nhãn thật sự nằm cùng cột với chữ; có bảng điều khiển hiện tượng ở dưới thì chen vào giữa, chật quá thì bỏ dòng dịch rồi mới ẩn
+  const duoiNut = () => {
+    const chu = el.firstChild; el.style.bottom = 'auto'; el.style.top = '76px';
+    const c = chu.getBoundingClientRect();
+    const tren = [...document.querySelectorAll('.vt-wk-lab, .vt-navt:not([hidden]), .vt-shotbtn')].reduce((y, e) => {
+      const b = e.getBoundingClientRect(); return b.height && b.left < c.right && b.right > c.left ? Math.max(y, b.bottom) : y; }, 0);
+    let top = tren ? Math.round(tren + 12) : null;
+    el.style.top = top ? top + 'px' : 'calc(76px + env(safe-area-inset-top, 0px))';
+    const fx = document.querySelector('.vt-fxh'), f = fx && fx.getBoundingClientRect();
+    if (!f || !f.height) return;
+    for (const gon of [false, true]) {
+      el.classList.toggle('vt-vsub-gon', gon);
+      const r = chu.getBoundingClientRect(); if (r.bottom <= f.top - 6) return;
+      top = Math.floor(f.top - 6 - r.height);
+      if (top >= (tren ? tren + 2 : 8)) { el.style.top = top + 'px'; return; }
+    }
+    el.classList.add('vt-vsub-low');
+  };
   const place = () => {
-    el.classList.remove('vt-vsub-low');
+    el.classList.remove('vt-vsub-low', 'vt-vsub-gon');
     const an = document.documentElement.classList.contains('pd-an'), sh = !an && document.querySelector('.vt-card:not([hidden])'), r = sh && sh.getBoundingClientRect();
     const dk = document.querySelector('.vt-dock'), dr = dk && dk.getBoundingClientRect(), mo = r && r.height > 0;
     const side = mo && r.width < innerWidth * 0.7 && r.left > innerWidth * 0.3, cao = mo && !side && r.top <= 150;
@@ -44,10 +62,7 @@ function initSubs(root) {
     if (an) el.style.bottom = 'calc(env(safe-area-inset-bottom, 0px) + 16px)'; // nút đang mờ: phụ đề hạ sát mép dưới
     else if (side || cao) { el.style.bottom = dr && dr.width > 0 ? Math.round(innerHeight - dr.top + 8) + 'px' : '16px'; if (cao) el.classList.add('vt-vsub-low'); } // cao: sheet gần kín màn
     else if (mo) el.style.bottom = Math.round(innerHeight - r.top + 10) + 'px';
-    else { // đi bộ / mở màn: dưới hàng nút và nhãn địa điểm
-      const lab = [...document.querySelectorAll('.vt-wk-lab, .vt-navt:not([hidden])')].reduce((y, e) => Math.max(y, e.getBoundingClientRect().bottom), 0);
-      el.style.bottom = 'auto'; el.style.top = lab ? Math.round(lab + 12) + 'px' : 'calc(76px + env(safe-area-inset-top, 0px))';
-    }
+    else duoiNut(); // đi bộ / mở màn / hiện tượng: dưới hàng nút và nhãn địa điểm
     next();
   };
   window.addEventListener('vt:voice-prefs', () => { const i = el.querySelector('i'); if (i && !prefs.sub2) { i.textContent = ''; i.hidden = true; } });

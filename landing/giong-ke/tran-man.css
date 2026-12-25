@@ -6,7 +6,7 @@
 html[data-tt-fs="2"], html[data-vt-fs="2"] { --pd-k: 1.12; }
 html[data-tt-fs="3"], html[data-vt-fs="3"] { --pd-k: 1.25; }
 html[data-tt-fs="4"], html[data-vt-fs="4"] { --pd-k: 1.42; }
-.pd-chu { color: #fff; text-shadow: var(--pd-bong); -webkit-text-stroke: 3px rgba(0, 0, 0, .55); paint-order: stroke fill; }
+.pd-chu { color: #fff; text-shadow: var(--pd-bong); -webkit-text-stroke: 3px rgba(0, 0, 0, .74); paint-order: stroke fill; }
 .pd-dai { position: fixed; left: 0; right: 0; bottom: 0; height: max(220px, 38vh); z-index: 0; opacity: 0; pointer-events: none; transition: opacity .6s;
   background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, .05) 22%, rgba(0, 0, 0, .15) 45%, rgba(0, 0, 0, .28) 68%, rgba(0, 0, 0, .4) 86%, rgba(0, 0, 0, .46) 100%); }
 .tt-ui > .pd-dai, .vt-ui2 > .pd-dai { pointer-events: none; }

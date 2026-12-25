@@ -129,7 +129,13 @@ export function createDirector({ rig, sys, post, size, canvas, canTake }) {
     to.yaw = near(to.yaw, from.yaw);
     blend = { t: 0, from, to, set: {}, free: {} }; KEYS.forEach((key) => { blend.set[key] = rig.s[key]; });
   }
-  canvas.addEventListener('pointerdown', takeover); canvas.addEventListener('wheel', takeover, { passive: true });
+  // đang tự ẩn nút (phim tràn màn): một chạm chỉ để gọi nút lại thì KHÔNG dừng cú máy; kéo/chụm mới giành máy
+  let tap = null;
+  const nhaTap = () => { tap = null; };
+  canvas.addEventListener('pointerdown', (e) => { if (document.documentElement.classList.contains('pd-an')) tap = { x: e.clientX, y: e.clientY }; else takeover(); });
+  canvas.addEventListener('pointermove', (e) => { if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 10) { nhaTap(); takeover(); } });
+  canvas.addEventListener('pointerup', nhaTap); canvas.addEventListener('pointercancel', nhaTap);
+  canvas.addEventListener('wheel', takeover, { passive: true });
   addEventListener('keydown', takeover);
   canvas.addEventListener('pointermove', () => { if (rig.pointerCount() > 0) lastUser = performance.now(); });
 
