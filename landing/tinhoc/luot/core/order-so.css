@@ -1,0 +1,9 @@
+/* Sổ tay b31, b32: hai luật của fn-so.css vốn chỉ kê b26-b28. */
+#so:is([data-book="b31"], [data-book="b32"]).wide:is([data-kind="toc"], [data-kind="end"])::before {
+  background: linear-gradient(90deg, rgba(243,253,244,.95) 0, rgba(243,253,244,.9) 36%, rgba(243,253,244,0) 43%); }
+#so:is([data-book="b31"], [data-book="b32"]) .so-answer { min-width: 46px; }
+/* máy 320: sổ 6 trang dùng chấm, chữ to thì hàng nút đáy tràn; bỏ chấm cho vừa */
+@media (max-width: 340px) { #so:is([data-book="b31"], [data-book="b32"]) .so-nav .dots { display: none; } }
+/* chấm trang trên nền sáng: chấm trắng mặc định bị chìm */
+#so:is([data-book="b31"], [data-book="b32"]) .so-nav .dots i { background: rgba(12,38,51,.35); }
+#so:is([data-book="b31"], [data-book="b32"]) .so-nav .dots i.on { background: #0b5d84; }

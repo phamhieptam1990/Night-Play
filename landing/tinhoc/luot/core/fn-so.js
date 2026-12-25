@@ -51,7 +51,7 @@ export const fnScene = (o) => (ctx) => {
   const clear = () => { ctx.stopTimers(); bin.clear(); said.set(""); m.note(""); m.lamp(); shown = 0; };
   function go(src, v, io, after, instant) {
     clear();
-    const res = run(src, { host: {} });
+    const res = run(src, { host: {}, ...(o.inputs && { inputs: o.inputs(v) }) });
     const feed = o.feed?.(v) ?? [];
     feed.forEach((text, i) => {
       const to = at(m.funnel(Math.min(i, o.params.length - 1)));

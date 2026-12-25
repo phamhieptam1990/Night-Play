@@ -1,82 +1,82 @@
 /* Sổ tay xưởng máy hàm: ban ngày, chữ mực trên trời sáng (dùng chung b26-b28). */
-#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]) {
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]) {
   --ink: #241200; --gold: #7a2f00; color: #0c2633;
   --code: #0c2633; --c-kw: #95104a; --c-fn: #00506b; --c-nu: #6b3a00; --c-mark: rgba(255,190,40,.45);
 }
-#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]) .so-head::before { background: linear-gradient(rgba(240,251,255,.95) 0,
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]) .so-head::before { background: linear-gradient(rgba(240,251,255,.95) 0,
   rgba(240,251,255,.92) calc(100% - 130px),
   rgba(240,251,255,.82) calc(100% - 96px), rgba(240,251,255,.5) calc(100% - 66px), rgba(240,251,255,.18) calc(100% - 34px), rgba(240,251,255,0) 100%); }
-#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]) .so-foot::before { background: linear-gradient(rgba(246,255,236,0) 0,
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]) .so-foot::before { background: linear-gradient(rgba(246,255,236,0) 0,
   rgba(246,255,236,.4) 30px,
   rgba(246,255,236,.82) 58px, rgba(246,255,236,.95) 84px, rgba(246,255,236,.97) 100%); }
 #so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"],
-  [data-book="b30"]).short:not(.wide) .so-head::before { bottom: -26px; background: linear-gradient(rgba(240,251,255,.95) 0,
+  [data-book^="b3"]).short:not(.wide) .so-head::before { bottom: -26px; background: linear-gradient(rgba(240,251,255,.95) 0,
   rgba(240,251,255,.9) calc(100% - 34px), rgba(240,251,255,.4) calc(100% - 14px), rgba(240,251,255,0) 100%); }
-#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]).short:not(.wide) .so-foot::before { background: linear-gradient(rgba(246,255,236,0) 0,
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]).short:not(.wide) .so-foot::before { background: linear-gradient(rgba(246,255,236,0) 0,
   rgba(246,255,236,.85) 10px,
   rgba(246,255,236,.95) 100%); }
-#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]).wide::before { background: linear-gradient(90deg, rgba(243,253,244,.95) 0,
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]).wide::before { background: linear-gradient(90deg, rgba(243,253,244,.95) 0,
   rgba(243,253,244,.92) 40%,
   rgba(243,253,244,.7) 47%, rgba(243,253,244,.2) 55%, rgba(243,253,244,0) 62%); }
-#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]).wide .so-head::before, #so:is([data-book="b26"], [data-book="b27"], [data-book="b28"],
-  [data-book="b29"], [data-book="b30"]).wide .so-foot::before { display: none; }
-#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]) .so-sub { color: #1d3f52; }
-#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]) button { color: #0c2633; }
-#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]) .so-go, #so:is([data-book="b26"], [data-book="b27"], [data-book="b28"],
-  [data-book="b29"], [data-book="b30"]) .nb.go { background: #ffcf5c; color: #241200; }
-#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]) .so-ghost, #so:is([data-book="b26"], [data-book="b27"], [data-book="b28"],
-  [data-book="b29"], [data-book="b30"]) .so-why { color: #0a4668; background: #fff; box-shadow: inset 0 0 0 2px #0b5d84; }
-#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]) .so-why[aria-pressed="true"] { background: #0b5d84; color: #fff; }
-#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]) .nb, #so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"],
-  [data-book="b30"]) .so-ic { background: rgba(18,52,70,.86); color: #fff; }
-#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]) .so-count { background: #fff; color: #0c2633; }
-#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]) .so-pick, #so:is([data-book="b26"], [data-book="b27"], [data-book="b28"],
-  [data-book="b29"], [data-book="b30"]) .so-answer { background: #fff; box-shadow: inset 0 0 0 2px #0b5d84; }
-#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]) .so-pick[aria-pressed="true"] { background: #0a4f72; color: #fff; }
-#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]) .so-answer[aria-pressed="true"] { box-shadow: inset 0 0 0 4px #0a4f72; }
-#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]) .so-answers.done .so-answer.is { background: #ffcf5c; color: #241200; }
-#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]) .so-marks i { background: rgba(12,38,51,.28); }
-#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]) .so-marks i.on { background: #0b5d84; }
-#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]) .so-res.on { text-shadow: none; }
-#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]) .so-out b { color: #7a2f00; }
-#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]) .so-find { color: #0c2633; border-bottom-color: rgba(12,38,51,.5); }
-#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]) .so-find::placeholder { color: #1d3f52; }
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]).wide .so-head::before, #so:is([data-book="b26"], [data-book="b27"], [data-book="b28"],
+  [data-book="b29"], [data-book^="b3"]).wide .so-foot::before { display: none; }
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]) .so-sub { color: #1d3f52; }
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]) button { color: #0c2633; }
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]) .so-go, #so:is([data-book="b26"], [data-book="b27"], [data-book="b28"],
+  [data-book="b29"], [data-book^="b3"]) .nb.go { background: #ffcf5c; color: #241200; }
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]) .so-ghost, #so:is([data-book="b26"], [data-book="b27"], [data-book="b28"],
+  [data-book="b29"], [data-book^="b3"]) .so-why { color: #0a4668; background: #fff; box-shadow: inset 0 0 0 2px #0b5d84; }
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]) .so-why[aria-pressed="true"] { background: #0b5d84; color: #fff; }
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]) .nb, #so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"],
+  [data-book^="b3"]) .so-ic { background: rgba(18,52,70,.86); color: #fff; }
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]) .so-count { background: #fff; color: #0c2633; }
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]) .so-pick, #so:is([data-book="b26"], [data-book="b27"], [data-book="b28"],
+  [data-book="b29"], [data-book^="b3"]) .so-answer { background: #fff; box-shadow: inset 0 0 0 2px #0b5d84; }
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]) .so-pick[aria-pressed="true"] { background: #0a4f72; color: #fff; }
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]) .so-answer[aria-pressed="true"] { box-shadow: inset 0 0 0 4px #0a4f72; }
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]) .so-answers.done .so-answer.is { background: #ffcf5c; color: #241200; }
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]) .so-marks i { background: rgba(12,38,51,.28); }
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]) .so-marks i.on { background: #0b5d84; }
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]) .so-res.on { text-shadow: none; }
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]) .so-out b { color: #7a2f00; }
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]) .so-find { color: #0c2633; border-bottom-color: rgba(12,38,51,.5); }
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]) .so-find::placeholder { color: #1d3f52; }
 /* ô mục lục: nền xanh thẫm chữ trắng; đèn xanh thì nền sáng, chữ sẫm */
-#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]) .so-cell { color: #fff; }
-#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]) .so-cell.lit { color: #0c2633; }
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]) .so-cell { color: #fff; }
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]) .so-cell.lit { color: #0c2633; }
 /* đoạn mã trong đề */
-#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]) .so-qsrc { margin: 6px auto 0; }
-#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]) .so-qsrc .so-ln { line-height: 1.2; }
-#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]).wide .so-qsrc { margin: 1.4vh 0 0; }
-#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]).short:not(.wide) .so-kick { display: none; }
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]) .so-qsrc { margin: 6px auto 0; }
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]) .so-qsrc .so-ln { line-height: 1.2; }
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]).wide .so-qsrc { margin: 1.4vh 0 0; }
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]).short:not(.wide) .so-kick { display: none; }
 #so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"],
-  [data-book="b30"]).short:not(.wide) .so-ask { margin: 0 104px 0 56px; min-height: 46px; display: flex; align-items: center; justify-content: center;
+  [data-book^="b3"]).short:not(.wide) .so-ask { margin: 0 104px 0 56px; min-height: 46px; display: flex; align-items: center; justify-content: center;
   font-size: max(1.0625rem, 3.3vh); line-height: 1.15; }
 #so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"],
-  [data-book="b30"]).short:not(.wide) .so-answer { flex: 1 1 auto; min-height: 46px; padding: 0 4px; font-size: 1.0625rem; }
-#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]).short:not(.wide) .so-qsrc { margin-top: 0; }
+  [data-book^="b3"]).short:not(.wide) .so-answer { flex: 1 1 auto; min-height: 46px; padding: 0 4px; font-size: 1.0625rem; }
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]).short:not(.wide) .so-qsrc { margin-top: 0; }
 body.fn.so-on { background: linear-gradient(#bfe6ff 0%, #e3f6ff 45%, #8fd36a 100%); }
-#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]) .so-answer { white-space: nowrap; }
-@media (max-width: 240px) { #so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]) .so-picks { flex-wrap: wrap; } #so:is([data-book="b26"],
-  [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]) .so-answer { white-space: normal; } }
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]) .so-answer { white-space: nowrap; }
+@media (max-width: 240px) { #so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]) .so-picks { flex-wrap: wrap; } #so:is([data-book="b26"],
+  [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]) .so-answer { white-space: normal; } }
 /* đề có mã ở màn ngang: nút lật sang góc phải để cột chữ cao tới đáy, chữ lớn không chui xuống dưới nút */
 @media (max-height: 800px) {
-  #so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]).wide[data-kind="qcode"] .so-col { bottom: 6px; }
-  #so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]).wide[data-kind="qcode"] .so-nav { left: auto; right: 12px; bottom: 6px; }
+  #so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]).wide[data-kind="qcode"] .so-col { bottom: 6px; }
+  #so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]).wide[data-kind="qcode"] .so-nav { left: auto; right: 12px; bottom: 6px; }
 }
 @media (max-height: 500px) {
-  #so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]).wide[data-kind="qcode"] .so-kick { display: none; }
+  #so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]).wide[data-kind="qcode"] .so-kick { display: none; }
 }
 /* sửa theo cổng kiểm: hai ô số ở hai dòng liền nhau không chạm nhau (ngang thấp), ô tìm cách tên mục lục, trang mã dài không đè nút */
-@media (max-height: 500px) { #so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]).wide .so-code .so-val { margin-top: 0; margin-bottom: 0; } }
-#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]) .so-find { margin-top: 6px; }
+@media (max-height: 500px) { #so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]).wide .so-code .so-val { margin-top: 0; margin-bottom: 0; } }
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]) .so-find { margin-top: 6px; }
 @media (max-height: 800px) and (min-height: 501px) {
-  #so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book="b30"]).wide[data-kind="code"] .so-ln { font-size: max(17px, min(1.9rem, 2.2vw,
+  #so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]).wide[data-kind="code"] .so-ln { font-size: max(17px, min(1.9rem, 2.2vw,
     3.5vh)); line-height: 1.2; }
 }
 /* máy 320: đoạn mã trong đề nằm dưới hàng nút góc, không chui vào sau nút mục lục */
 @media (max-width: 340px) and (orientation: portrait) { #so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"],
-  [data-book="b30"]).short:not(.wide) .so-qsrc { margin-top: 30px; } }
+  [data-book^="b3"]).short:not(.wide) .so-qsrc { margin-top: 30px; } }
 /* mục lục màn ngang: lớp sáng dưới cột chữ tan trước khi tới tủ ngăn kéo, kẻo chữ trắng trên ngăn bị nhạt */
 #so:is([data-book="b26"], [data-book="b27"], [data-book="b28"]).wide:is([data-kind="toc"], [data-kind="end"])::before {
   background: linear-gradient(90deg, rgba(243,253,244,.95) 0, rgba(243,253,244,.9) 36%, rgba(243,253,244,0) 43%); }

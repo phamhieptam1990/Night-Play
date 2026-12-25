@@ -1,0 +1,32 @@
+/* Bài 32: ca trực cuối lúc chạng vạng: tím hoa cà, hồng đào, ngọc. Sáng, chữ mực đậm. */
+body.b32.sky-evening { background: linear-gradient(#a996f5 0%, #dccbff 34%, #ffc9d8 66%, #bfeee6 100%); }
+body.b32.sky-cloudy { background: linear-gradient(#93a4f0 0%, #d3d6ff 36%, #f2ccf0 68%, #b8ecec 100%); }
+body.b32.sky-morning { background: linear-gradient(#b7a2f7 0%, #ecd9ff 34%, #ffd9bd 68%, #c6f0d8 100%); }
+/* chữ mã không rộng hơn màn dù cỡ chữ to */
+@media (orientation: portrait) { body.b32 #code { font-size: min(.95rem, 3.6vw); } }
+@media (orientation: portrait) and (max-height: 620px) { body.b32 #code { font-size: min(.875rem, 3.5vw); } }
+.b32 #code { background: #231a52; }
+body.b32 #lines .ln { min-height: 1.35rem; }
+/* mã dài: chữ thu theo bề ngang, khối mã tự cuộn; dòng có chip luôn thấy */
+body.lv-weigh #code, body.lv-split #code, body.lv-prime #code, body.lv-badge #code { font-size: min(.875rem, 3.6vw); }
+body.lv-prime #lines .ln:first-child, body.lv-weigh #lines .ln:first-child { position: sticky; top: 0; z-index: 1; background: #231a52; }
+body.lv-weigh:has(#code) #top #lines, body.lv-prime:has(#code) #top #lines, body.lv-sort:has(#code) #top #lines { max-height: max(96px, min(27dvh, 17rem)); }
+@media (orientation: portrait) and (max-height: 620px) {
+  body.lv-weigh:has(#code) #top #lines, body.lv-prime:has(#code) #top #lines, body.lv-sort:has(#code) #top #lines,
+  body.lv-leap:has(#code) #top #lines { max-height: 24dvh; }
+  body.lv-split:has(#code) #top #lines { max-height: 34dvh; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  body.lv-weigh #code, body.lv-split #code, body.lv-prime #code, body.lv-badge #code { font-size: min(.8rem, 1.7vw); }
+  body.lv-weigh:has(#code) #top #lines, body.lv-prime:has(#code) #top #lines, body.lv-sort:has(#code) #top #lines { max-height: max(80px, calc(100dvh - 200px)); }
+}
+@media (orientation: landscape) and (min-width: 900px) and (min-height: 501px) {
+  body.lv-weigh #code, body.lv-split #code, body.lv-prime #code, body.lv-badge #code { font-size: min(1.1rem, 1.6vw); }
+  body.lv-weigh:has(#code) #top #lines, body.lv-prime:has(#code) #top #lines, body.lv-sort:has(#code) #top #lines { max-height: 46dvh; }
+}
+body.b32.so-on { background: linear-gradient(#c9b8ff 0%, #f1e6ff 45%, #9fe0d4 100%); }
+/* giao diện tối: ca đêm tím sen xuống ngọc thẫm */
+@media (prefers-color-scheme: dark) {
+  body.b32:not(.so-on):is(.sky-sunny, .sky-morning, .sky-evening, .sky-cloudy) { background: linear-gradient(#24155c 0%, #4b2f8f 44%, #8a3f86 74%, #1f6f74 100%); }
+  .b32 #code { background: #170f3d; }
+}

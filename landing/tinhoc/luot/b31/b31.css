@@ -1,0 +1,38 @@
+/* Bài 31: bãi giao hàng ngoài trời, nắng: trời xanh trong, chân trời ngả vàng cỏ non. */
+body.b31.sky-sunny { background: linear-gradient(#5cc4ff 0%, #c4ecff 42%, #fff3b8 68%, #bfe98c 100%); }
+body.b31.sky-morning { background: linear-gradient(#8ad4ff 0%, #e2f6ff 40%, #ffe8c2 68%, #c6ec98 100%); }
+body.b31.sky-evening { background: linear-gradient(#7fa8f4 0%, #d9ccff 40%, #ffd9b0 70%, #c3e49a 100%); }
+body.b31.sky-cloudy { background: linear-gradient(#94c6ee 0%, #e4f2fb 42%, #e9f4c8 70%, #bfe08f 100%); }
+/* chữ mã không rộng hơn màn dù cỡ chữ to */
+@media (orientation: portrait) { body.b31 #code { font-size: min(.95rem, 3.6vw); } }
+@media (orientation: portrait) and (max-height: 620px) { body.b31 #code { font-size: min(.875rem, 3.5vw); } }
+/* mã dài (19 dòng): chữ thu theo bề ngang để không dòng nào bị cắt, khối mã tự cuộn theo dòng đang chạy */
+body.lv-fire #code, body.lv-pack #code { font-size: min(.875rem, 3.5vw); }
+body.lv-fire:has(#code) #top #lines { max-height: max(96px, min(30dvh, 17rem)); }
+body.lv-pack:has(#code) #top #lines { max-height: max(96px, min(30dvh, 17rem)); }
+body.lv-fire .ln, body.lv-pack .ln { min-height: 1.25em; line-height: 1.25; }
+body.lv-fire button.ctl { min-height: 44px; }
+.pick:disabled { opacity: .4; }
+@media (orientation: landscape) and (max-height: 500px) {
+  body.lv-fire #code, body.lv-pack #code { font-size: min(.8rem, 1.7vw); }
+  body.lv-fire:has(#code) #top #lines, body.lv-pack:has(#code) #top #lines { max-height: max(80px, calc(100dvh - 200px)); }
+}
+@media (orientation: landscape) and (min-width: 900px) and (min-height: 501px) {
+  body.lv-fire #code, body.lv-pack #code { font-size: min(1.05rem, 1.3vw); }
+  body.lv-fire:has(#code) #top #lines, body.lv-pack:has(#code) #top #lines { max-height: 46dvh; }
+}
+/* dòng có chip chọn dữ liệu luôn nằm trong tầm mắt dù mã cuộn */
+body.lv-fire #lines .ln:first-child { position: sticky; top: 0; z-index: 1; background: #12344a; }
+body.lv-pack #lines .ln:last-child { position: sticky; bottom: 0; z-index: 1; background: #12344a; }
+@media (orientation: portrait) and (max-height: 620px) {
+  body.lv-fire:has(#code) #top #lines, body.lv-pack:has(#code) #top #lines { max-height: 26dvh; }
+}
+body.b31.so-on { background: linear-gradient(#bfe6ff 0%, #e3f6ff 45%, #8fd36a 100%); }
+/* ngang thấp: khối mã đã xáo xếp một cột bên phải, chừa bề ngang cho đống gạch */
+@media (orientation: landscape) and (max-height: 500px) {
+  body.lv-blocks .picks { max-width: 12rem; gap: 4px; }
+}
+/* giao diện tối: chiều muộn trên bãi hàng, trời xanh biển thẫm xuống xanh rêu; chữ trắng của fn.css đọc được */
+@media (prefers-color-scheme: dark) {
+  body.b31:not(.so-on):is(.sky-sunny, .sky-morning, .sky-evening, .sky-cloudy) { background: linear-gradient(#0f2b56 0%, #1f5c86 46%, #2f7f74 76%, #3f8a52 100%); }
+}
