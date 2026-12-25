@@ -7,10 +7,10 @@ import { range, wingM, modelId, FLOCKS } from '../bt-data.js';
 const CLIP = { 'chim-ruoi': /Hover_Idle/, 'doi-qua': /Wing_Flap/, 'buom-vua': /Flight_Loop/, 'ong-mat': /hover/ };
 const FLAP = { 'boi-ca': [6, 0.5], 'cat-lon': [3.2, 0.2], 'chuon-chuon': [11, 0.16], 'ca-chuon': [8, 0.04],
   // mô hình tĩnh chim lớn: lượn, cánh chỉ khẽ nhịp
-  'dai-bang-bien-bung-trang': [3, 0.06], 'sau-dau-do': [3, 0.07], 'soc-bay-lon': [5, 0.02],
+  'dai-bang-bien-bung-trang': [1.2, 0.04], 'sau-dau-do': [1.2, 0.05], 'soc-bay-lon': [5, 0.02],
   // bản quét bướm ép phẳng và diều, kền kền, sếu: bướm vỗ mạnh, chim lớn lượn
   'buom-phuong-polytes': [5, 0.5], 'buom-phuong-agamemnon': [6, 0.5], 'ken-ken-griffon': [1.2, 0.03], 'ken-ken-himalaya': [1.2, 0.03], 'ken-ken-ruppell': [1.2, 0.03],
-  'seu-co-dau': [3, 0.09] };
+  'seu-co-dau': [1.2, 0.05] };
 const SEQ = {
   insect: ['explore', 'top', 'head', 'wide'],
   'vo-canh': ['explore', 'track', 'head', 'pass', 'wide'],

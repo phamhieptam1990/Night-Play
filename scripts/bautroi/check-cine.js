@@ -1,14 +1,46 @@
 // Đi hết 39 loài trong phim Bầu Trời: node scripts/bautroi/check-cine.js [--part=i/N] [--size=375x553] [--mem]
 // Mỗi loài: mở, đúng chủ thể (id mô hình / tệp ảnh), con vật nằm trọn khung ở các mốc cú xoay và vòng lúc kể, phụ đề hiện, ngân sách vẽ.
 // Cuối: danh sách loài/thẻ mở đúng phim, "Về bầu trời" trả đúng độ cao + giờ, không lỗi JS/404, bộ nhớ GPU không tăng dần (--mem: mở lại vòng hai).
+// Độ mượt máy tính (1440x900 DPR2, p95 thời gian khung <= 20 ms): chạy thường kiểm vài cảnh tiêu biểu; --size=1440x900 kiểm mọi loài.
 // Cần server: cd landing && python3 -m http.server 8123 ; NODE_PATH=<thư mục có puppeteer-core>
 const P = require('puppeteer-core'), fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '../../landing/bau-troi');
 const rd = (f) => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
 const args = process.argv.slice(2), opt = (k, d) => args.find((a) => a.startsWith(`--${k}=`))?.split('=')[1] ?? d;
-const [pi, pn] = opt('part', '1/1').split('/').map(Number), [W, H] = opt('size', '375x553').split('x').map(Number), mobile = W < 700 || H < 500;
+const [pi, pn] = opt('part', '1/1').split('/').map(Number), [W, H] = opt('size', '375x553').split('x').map(Number), mobile = W < 700 || H < 500, DESK = W >= 1200 && !mobile;
 const all = rd('data/species.json').species, photos = rd('data/photos.json'), ids = all.filter((_, i) => i % pn === pi - 1);
 const sleep = (t) => new Promise((r) => setTimeout(r, t));
+const P95_MAX = 20, SMOOTH = ['sau-dau-do', 'ngong-dau-soc', 'dai-bang-bien-bung-trang', 'buom-vua'];
+// đo thời gian khung khi phim đang chạy (bỏ 1,5 giây đầu lúc nạp); đạt khi p95 <= 20 ms
+async function smooth(p, id) {
+  await sleep(1500);
+  const x = await p.evaluate(() => new Promise((res) => {
+    const a = []; let last = 0, t0 = 0;
+    const f = () => {
+      const n = performance.now(); if (last) a.push(n - last); else t0 = n; last = n;
+      if (n - t0 < 4000) return requestAnimationFrame(f);
+      a.sort((u, v) => u - v); const R = window.__bt.scene.R;
+      res({ p95: +a[Math.floor(a.length * 0.95)].toFixed(1), tb: +(a.reduce((u, v) => u + v, 0) / a.length).toFixed(1), dpr: +R.renderer.getPixelRatio().toFixed(2), d: R.quality.degrade });
+    };
+    requestAnimationFrame(f);
+  }));
+  console.log('mượt', id, JSON.stringify(x));
+  if (x.p95 > P95_MAX) bad(id, `giật ở 1440x900 DPR2 (p95 > ${P95_MAX} ms)`, x);
+}
+// chạy thường: thêm một lượt ở 1440x900 DPR2, mỗi cảnh một trang mới
+async function deskPass(b, errs) {
+  for (const id of SMOOTH) {
+    const p = await b.newPage();
+    p.on('pageerror', (e) => errs.push(e.message));
+    await p.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
+    await p.goto('http://localhost:8123/bau-troi/?debug=1&night=0', { waitUntil: 'load' });
+    await p.waitForFunction(() => window.__cine && window.__bt?.cine, { timeout: 40000 });
+    await p.evaluate((i) => window.__cine.open(i), id);
+    await p.waitForFunction(() => window.__cine.state.ready, { timeout: 25000 });
+    await smooth(p, id);
+    await p.close();
+  }
+}
 let fail = 0;
 const bad = (id, msg, x) => { fail++; console.log('FAIL', id, msg, x === undefined ? '' : JSON.stringify(x)); };
 const launch = () => P.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new',
@@ -19,7 +51,7 @@ if (!ids.length) { console.log('FAIL: không có loài nào để kiểm (tham s
   const b = await launch().catch(() => launch());
   try {
     const p = await b.newPage(), errs = [];
-    await p.setViewport({ width: W, height: H, isMobile: mobile, hasTouch: mobile });
+    await p.setViewport({ width: W, height: H, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: DESK ? 2 : 1 });
     p.on('pageerror', (e) => errs.push(e.message));
     p.on('console', (c) => { if (c.type() === 'error' && !/Failed to load resource/.test(c.text())) errs.push(c.text().slice(0, 160)); });
     p.on('response', (r) => { if (r.status() >= 400 && !/favicon/.test(r.url())) errs.push(r.status() + ' ' + r.url()); });
@@ -38,6 +70,7 @@ if (!ids.length) { console.log('FAIL: không có loài nào để kiểm (tham s
       await p.evaluate((id) => window.__cine.open(id), sp.id);
       try { await p.waitForFunction((id) => window.__cine.state.ready && window.__cine.state.id === id, { timeout: 25000 }, sp.id); }
       catch (e) { bad(sp.id, 'không dựng được phim'); continue; }
+      if (DESK) await smooth(p, sp.id);
       const s = await st(), is3d = !!sp.model;
       if (s.mode !== (is3d ? '3d' : 'photo')) bad(sp.id, 'sai kiểu phim', s.mode);
       if (is3d && s.model !== sp.model.replace('.glb', '')) bad(sp.id, 'sai chủ thể', s.model);
@@ -124,6 +157,7 @@ if (!ids.length) { console.log('FAIL: không có loài nào để kiểm (tham s
       console.log('bộ nhớ GPU sau vòng 2', JSON.stringify(a), 'sau vòng 3', JSON.stringify(c));
       if (c.geometries > a.geometries + 8 || c.textures > a.textures + 6) bad('bộ-nhớ', 'tăng dần', [a, c]);
     }
+    if (!DESK && pi === 1) { await p.close(); await deskPass(b, errs); }   // đóng trang cũ: một Chrome chỉ chạy một trang 3D
     if (errs.length) bad('console', 'lỗi JS/404', [...new Set(errs)].slice(0, 8));
     console.log(`part ${pi}/${pn} ${W}x${H}: ${ids.length} loài, đỉnh ${peak.tris} tam giác, ${peak.calls} lệnh vẽ, fps thấp nhất ${peak.fps}; FAIL = ${fail}`);
     process.exitCode = fail ? 1 : 0;

@@ -4,7 +4,7 @@ uniform sampler2D uRock, uRockN, uMoss, uSnowMap;
 uniform float uSeaOn, uSea;
 vec3 btCloudTone(){ return uBtAmb * vec3(.56, .63, .8) + uBtSun * (uBtNight > .5 ? .16 : .34) + uBtHor * .12; }
 vec3 btTri(sampler2D t, vec3 p, vec3 k){ return texture2D(t, p.zy).rgb * k.x + texture2D(t, p.xz).rgb * k.y + texture2D(t, p.xy).rgb * k.z; }
-vec3 btMount(vec3 ground, vec2 w, float h, float d){
+vec3 btMount(vec2 w, float h, float d){
   float e = 1.3 + d * .004;
   float h0 = btDem(w), hx = btDem(w + vec2(e, 0.)), hz = btDem(w + vec2(0., e));
   vec3 n = normalize(vec3((h0 - hx) * uPeak, e, (h0 - hz) * uPeak));             // hệ thế giới
@@ -17,11 +17,13 @@ vec3 btMount(vec3 ground, vec2 w, float h, float d){
   n = normalize(n + (vec3(0., bx.y, bx.x) * k.x + vec3(by.x, 0., by.y) * k.y + vec3(bz.x, bz.y, 0.) * k.z) * bump);
   vec3 rock = mix(btC(62., 58., 60.), btC(150., 136., 124.), clamp(tone * 1.25 - .15, 0., 1.)) * mix(vec3(1.), r2 * 4.5, .25);
   // Hoàng Liên Sơn: rừng phủ sườn thoải, đá lộ ở vách dốc và sống núi
-  vec3 m = btTri(uMoss, p / 34., k);
-  vec3 forest = mix(m * vec3(.42, .62, .34), btC(40., 66., 36.) * (.6 + m.g * 3.), .45 * smoothstep(.3, .7, btNoise(w * .045)));
-  float bare = smoothstep(.8, .58, n.y + (tone - .5) * .35);
-  vec3 low = mix(forest, mix(rock, m * .9, .4), bare);
-  vec3 alb = mix(low, rock, uHimal);
+  vec3 alb = rock;
+  if (uHimal < .999) {             // vùng Everest thuần đá: khỏi lấy vân rêu
+    vec3 m = btTri(uMoss, p / 34., k);
+    vec3 forest = mix(m * vec3(.42, .62, .34), btC(40., 66., 36.) * (.6 + m.g * 3.), .45 * smoothstep(.3, .7, btNoise(w * .045)));
+    float bare = smoothstep(.8, .58, n.y + (tone - .5) * .35);
+    alb = mix(mix(forest, mix(rock, m * .9, .4), bare), rock, uHimal);
+  }
   // tuyết: đọng trên chỗ thoải và trong khe, vách dựng đứng thì trơ đá
   vec3 sn = btTri(uSnowMap, p / 31., k);
   float line = smoothstep(uSnow - 9., uSnow + 9., h + (btNoise(w * .045) - .5) * 26. + (tone - .5) * 14.);
@@ -37,7 +39,9 @@ vec3 btMount(vec3 ground, vec2 w, float h, float d){
   vec3 col = alb * (amb * (.5 + .55 * n.y) + uBtSun * pow(sun, 1.3) * uBtKey * sh * .66);
   col += snow * sh * pow(sun, 3.) * uBtSun * .22 * (1. - uBtNight);
   // sương khe núi: tách các lớp núi trước sau
-  float mist = (1. - smoothstep(.12, .42, h0 + (btNoise(w * .028 + uBtTime * .02) - .5) * .22)) * smoothstep(45., 230., d) * (1. - uHimal * .5);
+  float mist = 0.;
+  if (d > 45. && h0 < .53)
+    mist = (1. - smoothstep(.12, .42, h0 + (btNoise(w * .028 + uBtTime * .02) - .5) * .22)) * smoothstep(45., 230., d) * (1. - uHimal * .5);
   return mix(col, btCloudTone() * .92, mist * .62);
 }
 `;

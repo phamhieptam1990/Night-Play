@@ -23,12 +23,21 @@ float btDem(vec2 w){
   return mix(a, b, uHimal);
 }
 float btRiverDist(vec2 w){ return abs(w.x - (sin(w.y * .021) * 11. + sin(w.y * .057 + 1.) * 4. + 7.)); }
-float btCoastDist(vec2 w){ return w.x + 24. + sin(w.y * .013) * 15. + sin(w.y * .049) * 5. + (btNoise(w * .08) - .5) * 7.; }
-// 1 = mặt nước
+// bờ biển: phần trơn (base) tách khỏi nhiễu ±3.5 để điểm ảnh xa bờ khỏi tính nhiễu
+float btCoastBase(vec2 w){ return w.x + 24. + sin(w.y * .013) * 15. + sin(w.y * .049) * 5.; }
+float btCoastDist(vec2 w){ return btCoastBase(w) + (btNoise(w * .08) - .5) * 7.; }
+// 1 = mặt nước; chỉ tính nhiễu ở gần mép sông/bờ
 float btWater(vec2 w){
-  float wide = 2. + uAlt * .05 + btNoise(w * .05) * 1.6;
-  float r = uRiver * (1. - smoothstep(wide, wide + .7, btRiverDist(w)));
-  float s = uCoast * (1. - smoothstep(-.5, .8, btCoastDist(w)));
+  float r = 0., s = 0.;
+  if (uRiver > 0.) {
+    float rd = btRiverDist(w), wide = 2. + uAlt * .05;
+    if (rd < wide + 2.3) { wide += btNoise(w * .05) * 1.6; r = uRiver * (1. - smoothstep(wide, wide + .7, rd)); }
+  }
+  if (uCoast > 0.) {
+    float b = btCoastBase(w);
+    if (b < -4.) s = uCoast;
+    else if (b < 4.3) s = uCoast * (1. - smoothstep(-.5, .8, btCoastDist(w)));
+  }
   return max(r, s);
 }
 float btLand(vec2 w){

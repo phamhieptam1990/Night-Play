@@ -17,7 +17,7 @@ export function createPost({ THREE, R, quality, U }) {
   function free() { [main, b0, b1].forEach((x) => x?.dispose()); main = b0 = b1 = null; key = ''; }
   function fit() {
     gl.getDrawingBufferSize(size);
-    const w = Math.max(2, size.x), h = Math.max(2, size.y), samples = quality.degrade >= 2 ? 0 : quality.mobile ? 2 : 4, k = `${w}x${h}x${samples}`;
+    const w = Math.max(2, size.x), h = Math.max(2, size.y), samples = quality.degrade >= 2 ? 0 : 2, k = `${w}x${h}x${samples}`;
     if (k === key) return;
     free(); key = k;
     main = rt(w, h, { depthBuffer: true, samples }); b0 = rt(w / 4, h / 4); b1 = rt(w / 8, h / 8);
