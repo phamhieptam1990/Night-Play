@@ -1,0 +1,16 @@
+/* Kho bi: nền mận chín, đèn lồng cam; chữ trắng. */
+body { background: radial-gradient(120% 70% at 50% 8%, #8a3f66 0%, #4c2048 46%, #220f2c 100%); }
+.cap { top: calc(env(safe-area-inset-top) + 56px); }
+/* dải mờ sau câu dẫn: ống đồng, đèn lồng chạy ngang phía sau vẫn đọc rõ chữ */
+.cap::before { content: ""; position: absolute; z-index: -1; inset: -12px -48px; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+  background: linear-gradient(rgba(34,12,40,0), rgba(34,12,40,.84) 12px, rgba(34,12,40,.84) calc(100% - 12px), rgba(34,12,40,0)); }
+.hot.wide { border-radius: 14px; }
+.hot.wide::after { border-radius: 14px; }
+.hot:focus-visible { outline: 3px solid #7ff0ff; outline-offset: -2px; }
+@media (orientation: portrait) and (max-height: 620px) {
+  .cap { top: calc(env(safe-area-inset-top) + 6px); left: 62px; right: 62px; min-height: 48px; font-size: 1.05rem; display: flex; align-items: center;
+    justify-content: center; }
+}
+body.book .cap { display: none; }

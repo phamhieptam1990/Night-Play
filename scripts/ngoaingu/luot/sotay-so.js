@@ -24,7 +24,7 @@ module.exports = async ({ b, pg, tag, touch, errs, DIR }) => {
   const n = await pg.evaluate(() => document.querySelectorAll(".so-cell").length);
   for (let i = 1; i <= n; i++) {
     /* nút trang sau ở trang từng bước đi hết bước rồi mới lật */
-    for (let k = 0; k < 6 && (await index()) < i; k++) await tap("so-next", 700);
+    for (let k = 0; k < 10 && (await index()) < i; k++) await tap("so-next", 700);
     await sleep(700);
     const keys = await pg.evaluate(() => [...document.querySelectorAll("#so .so-spot, #so .so-pick, #so .so-answer, #so .so-num")].map((e) => e.dataset.k));
     if (keys.length) await tap(keys[0], 3400);
