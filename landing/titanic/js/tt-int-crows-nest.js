@@ -67,8 +67,8 @@ export function build(THREE, ctx) {
   K.lamp(-1, 3.5, 3, 35, 22, 0);
   K.lamp(14, 3.5, -3, 20, 18, 0);
   // đi lại: thùng quan sát (nhỏ), lối xuống là cửa sang boong mũi
-  // hai người trực đứng sát vách trước, nhìn về mũi; người chơi đứng phía sau nên lối đi lùi về nửa sau thùng
-  [-0.42, 0.42].forEach((z) => markPost(K, 0.46, NEST, z, Math.PI / 2, 'sa', 'idle'));
+  // hai người trực đứng nép hai bên vách, hơi xoay ra ngoài: chừa giữa khung cho chuông và đường chân trời
+  [-0.64, 0.64].forEach((z) => markPost(K, 0.2, NEST, z, Math.PI / 2 - Math.sign(z) * 0.35, 'sa', 'idle'));
   K.walk(-0.55, -0.45, -0.12, 0.45, NEST);
   K.R.doors.push({ id: 'cn-down', to: 'mui-tau', x: -0.5 + OX, y: NEST + FY, z: 0.6 });
   K.spawn(-0.48, NEST, 0, 0.05);

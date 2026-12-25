@@ -84,24 +84,25 @@ function arrange(people, plan, ctx, posts) {
     const doors = fireDoors(ctx.group); people.forEach((p, i) => (p.sc = 0.97 + hash(i * 3) * 0.05));
     if (doors.length) atDoors(people, fits, doors); else stokers(people, fits); return;
   }
+  const open = (x, z) => fits(x, z) && Math.hypot(x - ctx.spawn.x, z - ctx.spawn.z) > 1.6;   // không đi/đứng chắn chỗ người xem đáp xuống
   people.forEach((p) => (p.act = 'idle'));
   seatGuests(people, seatsOf(ctx.group), ctx.zone, ctx.spawn);
   const up = people.filter((p) => !p.seated), all = posts.concat(people), seated = people.filter((p) => p.seated);
   // đứng sát người ngồi thì đụng gối: dời sang chỗ trống cạnh đó
   for (const p of up) for (let t = 0; t < 30 && seated.some((q) => Math.hypot(q.x - p.x, q.z - p.z) < 0.8); t++) {
     const x = p.x + (hash(t * 3 + p.ph) - 0.5) * 3, z = p.z + (hash(t * 5 + p.ph) - 0.5) * 3;
-    if (fits(x, z) && all.every((q) => q === p || Math.hypot(q.x - x, q.z - z) > 0.85)) Object.assign(p, { x, z });
+    if (open(x, z) && all.every((q) => q === p || Math.hypot(q.x - x, q.z - z) > 0.85)) Object.assign(p, { x, z });
   }
   let walkers = 0; const target = seated.length ? up.filter((p) => p.kind === 'w').length : Math.max(2, Math.round(people.length * 0.25));
   const rank = (p) => (p.kind === 'w' ? 2 : p.walker ? 1 : 0);                 // phục vụ đi trước, rồi người lịch cũ cho đi
   [...up].sort((a, b) => rank(b) - rank(a)).forEach((p, i) => {
-    if (walkers >= target) return; p.path = pathFor(p, all, fits, i * 7.7); if (p.path) { p.act = 'walk'; walkers++; } });
+    if (walkers >= target) return; p.path = pathFor(p, all, open, i * 7.7); if (p.path) { p.act = 'walk'; walkers++; } });
   const still = people.filter((p) => p.act === 'idle' && p.kind !== 'w');
   for (let i = 0; i + 1 < still.length; i += 2) {                             // ghép đôi nói chuyện, đứng quay vào nhau
     const a = still[i], b = still[i + 1];
     for (let t = 0; t < 16; t++) {
       const ang = a.a + (t * Math.PI) / 8, x = a.x + Math.sin(ang) * 0.95, z = a.z + Math.cos(ang) * 0.95;
-      if (!fits(x, z) || !all.every((q) => q === a || q === b || (q.path ? distSeg(q.path, x, z) : Math.hypot(q.x - x, q.z - z)) > 0.8)) continue;
+      if (!open(x, z) || !all.every((q) => q === a || q === b || (q.path ? distSeg(q.path, x, z) : Math.hypot(q.x - x, q.z - z)) > 0.8)) continue;
       Object.assign(b, { x, z, y: a.y, ry: ang + Math.PI, act: 'talk' }); a.ry = ang; a.act = 'talk'; break;
     }
   }
@@ -128,7 +129,7 @@ export function createLiveCrowd(plan, ctx) {
   // chỗ đứng dựng sẵn: luôn có người, trừ khi đã có người đứng sát đó. Thợ đốt dựng sẵn nằm trong thân nồi hơi nên bỏ.
   const furnished = seatsOf(ctx.group).length > 0;                              // khu có ghế: chỗ dựng sẵn lọt vào bàn ghế thì bỏ
   if (plan.kind !== 's') spots.forEach((s, i) => {
-    if (!s.act && (!furnished || !ctx.fits || ctx.fits(s.x, s.z)) && people.every((q) => away(q, s))) people.unshift(fixedOne(s, i, 'idle'));
+    if (!s.act && Math.hypot(s.x - ctx.spawn.x, s.z - ctx.spawn.z) > 1.6 && (!furnished || !ctx.fits || ctx.fits(s.x, s.z)) && people.every((q) => away(q, s))) people.unshift(fixedOne(s, i, 'idle'));
   });
   people.unshift(...posts);
   if (!people.length) return null;

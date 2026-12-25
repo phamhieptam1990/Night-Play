@@ -58,7 +58,7 @@ export function build(THREE, ctx) {
   K.walk(X0 + 1.4, -HZ + 0.6, X1 - 1.2, HZ - 0.6, Y);
   K.walk(X0 + 2.3, HZ - 0.6, X1 - 1.3, HZ + 2.9, Y - 0.02);
   K.walk(X0 + 2.3, -HZ - 2.9, X1 - 1.3, -HZ + 0.6, Y - 0.02);
-  K.spawn(79, Y, 0, 0);
+  K.spawn(78.45, Y, 0, 0);                                                     // lùi để người lái không chắn khung lúc đáp xuống
   K.hemiK = 1.2;
   K.R.ready = new Promise((ok) => {
     // bánh lái + điện báo đã ở đúng toạ độ tàu (đỉnh dựng sẵn)

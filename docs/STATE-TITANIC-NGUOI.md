@@ -9,6 +9,9 @@
   sau khi trừ đồ đạc/cửa/điểm vào; B52 có lượt quét ra 1 người, không ổn định). Tổ chim: hai người trực đứng yên.
 - Người đứng ở lan can Carpathia và thợ gần máy quay ở Belfast: 3D (tt-crowd-rail.js). Bóng người xa (bến Southampton ~170 m, thợ xa,
   tt-yard-life.js) giữ nguyên vì chỉ vài điểm ảnh.
+- Soát sau commit pha 2 (CHƯA commit): tổ chim dời hai người trực sang mép; người đi/đứng cách điểm đáp > 1,6 m; đài chỉ huy lùi điểm đáp;
+  đã kiểm chế độ Đêm 4 mốc giờ + 5 tour theo vai (kiem/scripts/night.js), ảnh anh/nguoi-p2-dem.jpg. Số người bản mới ít hơn bản cũ
+  (bản cũ còn 14 người gỗ dựng sẵn không được đếm; kiem/scripts/count.js).
 - Chưa kiểm: iPhone/iPad thật. Trước deploy: bump sw.js.
 - Mã: landing/titanic/js/tt-crowd-{boot,data,live,cast,looks,people,poses,sit,work,rail}.js; dựng: scripts/titanic/people/; mô hình: landing/titanic/models/people/
 - Dữ liệu nguồn + thư viện dựng: /Users/lap60775/a4b/luu-phien-24-12/nguoi-titanic/{src,tools,kiem}
