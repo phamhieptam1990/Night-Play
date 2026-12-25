@@ -20,7 +20,7 @@ if (!ids.length) { console.log('FAIL: không có loài nào để kiểm (tham s
   const b = await launch().catch(() => launch());
   try {
     const p = await b.newPage(), errs = [];
-    await p.setViewport({ width: W, height: H, isMobile: mobile, hasTouch: mobile });
+    await p.setViewport({ width: W, height: H, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: +opt('dpr', 1) });
     p.on('pageerror', (e) => errs.push(e.message));
     p.on('console', (c) => { if (c.type() === 'error' && !/Failed to load resource/.test(c.text())) errs.push(c.text().slice(0, 160)); });
     p.on('response', (r) => { if (r.status() >= 400 && !/favicon/.test(r.url())) errs.push(r.status() + ' ' + r.url()); });

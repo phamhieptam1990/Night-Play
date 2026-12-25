@@ -8,7 +8,8 @@ const root = path.join(__dirname, '../../landing/bau-troi');
 const rd = (f) => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
 const args = process.argv.slice(2), opt = (k, d) => args.find((a) => a.startsWith(`--${k}=`))?.split('=')[1] ?? d;
 const [pi, pn] = opt('part', '1/1').split('/').map(Number), [W, H] = opt('size', '375x553').split('x').map(Number), mobile = W < 700 || H < 500, DESK = W >= 1200 && !mobile;
-const all = rd('data/species.json').species, photos = rd('data/photos.json'), ids = all.filter((_, i) => i % pn === pi - 1);
+const all = rd('data/species.json').species, photos = rd('data/photos.json'), only = opt('ids', '').split(',').filter(Boolean),
+  ids = all.filter((x, i) => (only.length ? only.includes(x.id) : i % pn === pi - 1));
 const sleep = (t) => new Promise((r) => setTimeout(r, t));
 const P95_MAX = 20, SMOOTH = ['sau-dau-do', 'ngong-dau-soc', 'dai-bang-bien-bung-trang', 'buom-vua'];
 // đo thời gian khung khi phim đang chạy (bỏ 1,5 giây đầu lúc nạp); đạt khi p95 <= 20 ms
@@ -134,8 +135,8 @@ if (!ids.length) { console.log('FAIL: không có loài nào để kiểm (tham s
         .catch(() => bad('xem-thêm', 'ảnh không tải'));
       const tiles = await p.evaluate(() => document.querySelectorAll('.kp-more-tile').length);
       if (tiles !== all.length - n3d) bad('xem-thêm', 'sai số ô', tiles);
-      await p.evaluate(() => document.querySelector('.kp-more-tile[data-id="ken-ken-rau"]')?.click()); await expect('xem-thêm', 'ken-ken-rau');
-      for (const [id, has] of [['chim-se', true], ['ken-ken-rau', false]]) {
+      await p.evaluate(() => document.querySelector('.kp-more-tile[data-id="ran-bay"]')?.click()); await expect('xem-thêm', 'ran-bay');
+      for (const [id, has] of [['chim-se', true], ['ran-bay', false]]) {
         await p.evaluate((i) => window.__cine.open(i), id); await sleep(1200);
         await p.evaluate(() => window.__bt.cine.step(1)); await sleep(1500);
         const next = await p.evaluate(() => window.__cine.state.id);

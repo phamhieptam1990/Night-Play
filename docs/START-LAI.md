@@ -2,6 +2,9 @@
 
 Cập nhật: 25/12 07:48, CHỐT PHIÊN (thêm mục 0 lúc 07:55). Không agent nào chạy, không lịch tự động. Giữ tệp này dưới 60 dòng.
 
+## ƯU TIÊN SỐ 1 (user 25/12): web Trại Tôm Giống Huy Hoàng
+User nói "làm tiếp" / "tôm giống" → đọc CHỈ /Users/lap60775/a4b/game-tom/docs/STATE-TRAI-TOM.md khối LÀM TIẾP (ĐÃ DEPLOY 25/12, nightplay.vn/tomgionghuyhoang, sw v1082; còn chờ user/trại góp ý, KHÔNG kèm 4 khu động vật; việc này được dùng agent Sonnet).
+
 ## Luật ngắn
 - USER 25/12: không chạy thêm agent. Chỉ chạy tiếp khi user nói "làm tiếp" (hoặc nêu việc cụ thể).
 - Opus điều phối, duyệt ảnh, chạy lại kiểm, commit trên máy. Code giao Agent Sonnet, tối đa 3 agent, mỗi agent một Chrome. Opus xem ≤ 2 ảnh ghép mỗi việc.
@@ -23,14 +26,27 @@ Vũ Trụ mới (Hệ Mặt Trời điện ảnh, sự kiện, nút Home), phụ
 | Trang Mới | trang-moi / game-moi | hỏi user |
 | Titanic người 3D pha 1 | titanic-nguoi / game-titanic-nguoi | user duyệt ảnh, ghi công CC BY ở titanic/nguon |
 
+## NẾU HẾT QUOTA (user 25/12 khuya: "1:00 reset thì chạy lại, ít tốn quota nhất")
+Sau 1:00 chạy lại, MỖI LÚC MỘT agent Sonnet, theo thứ tự: (a) Tin học (b) 4 khu (Trại Tôm giật đã xong). Việc nào còn dở thì làm nốt việc đó trước, không mở việc mới song song.
+Agent cũ còn thì SendMessage một câu "làm tiếp từ mốc"; agent lịch sử dài hoặc đã mất thì giao agent mới: "Đọc khối LÀM TIẾP trong <tệp mốc>, làm mục chưa tích, ghi mốc sau mỗi bước".
+Chỉ chạy kiểm phần vừa sửa. Opus xem tối đa 1 ảnh ghép mỗi việc. Không đọc lại plan/STATE dài. Lượt canh không có gì đổi thì dừng ngay.
+
+## HÀNG ĐỢI ĐÊM 25/12 (user: "nếu xong thì làm tiếp 4 khu và tin học"). Tối đa 2-3 agent, chỉ một Chrome 3D một lúc. KHÔNG push/deploy.
+1. [x] XONG, đã commit trên máy (nhánh titanic-nguoi), Opus đã duyệt ảnh nguoi-p2-*.jpg; đã soát Đêm + tour + tổ chim; chờ user cho deploy: Titanic người 3D mọi khu (game-titanic-nguoi, docs/STATE-TITANIC-NGUOI.md)
+2. [x] XONG, đã commit trên máy (nhánh vu-tru-dien-anh), chờ user cho deploy (thanh tab giữa đã có trên web từ sáng 25/12; bản máy thêm: không WebGL gọn, bong bóng không đè): Vũ Trụ ngang, thanh tab giữa + không WebGL (game-hemattroi, ảnh anh/vutru-ngang.jpg)
+3. [ ] b21, b06, b01 XONG (đã commit ở tinhoc-va, ảnh anh/b21-du, b06-du, b01-du). ĐANG CHẠY b11, b08, b10 (mốc docs/STATE-TINHOC-DOT1-B.md): Tin học (game-tinhoc; đọc docs/TINHOC-CORE-KIT.md): làm nốt kiểm b21 (docs/STATE-TINHOC-DOT1-D.md, tệp chưa commit) → b06 → b01 (docs/STATE-TINHOC-DOT1-A.md) → b11, b08, b10 (docs/tinhoc-v3/b-dien-thoai.md). Xong bài nào Opus xem ảnh + commit trên máy bài đó.
+4. [ ] B3 30 loài đã commit trên máy (daiduong, KHÔNG deploy). ĐANG CHẠY vòng sửa loài chưa đúng: đại bàng vương miện (thiếu mào), kỳ giông mù Texas (còn mắt?), cá mù (viền mắt), nhện hang (không nhận ra), tôm miệng phun (giống tôm càng), gà lôi trắng (thiếu đuôi dài), vẹt Amazon (mặt vẹt đuôi dài). Không sửa được thì trả về ảnh thật. Sổ docs/STATE-TIM-3D.md.
+5. [x] XONG, đã commit ở tom-giong, CHỜ USER cho deploy + thử iPhone 11: Trại Tôm hết giật con tôm trang chủ (game-tom, STATE-TRAI-TOM.md dòng cuối)
+6. [ ] Sáng: báo user kèm ảnh, nói rõ cái nào chưa đạt. Hỏi deploy.
+
 ## Việc kế, theo thứ tự
 0. **Bầu Trời giật khi bay (user báo 25/12: sếu đầu đỏ, "nhiều con bị")**. Đã đo, chưa sửa. Màn 1440x900 DPR2: 12-38 fps lúc mở phim, sau khi tự hạ vẫn 17-24 ms/khung; cỡ điện thoại 60 fps. Không do mô hình.
    Gốc: shader mặt đất (js/env/terrain.js LAND_FS) tô ở DPR2 + MSAA 4; tắt đất thì từ 23,6 về 16,7 ms, DPR 1 cũng về 16,6. Bộ tự hạ (kp-quality.js makeAdapt) chỉ hạ khi > 36 ms nên kẹt ở 40-50 fps.
    Sửa: giảm phép tính LAND_FS, chặn DPR máy tính ~1,5, MSAA 2, ngưỡng hạ ~20 ms (tệp dùng chung: kiểm lại cả 4 khu, coi chừng màn hình 30 Hz). Cùng lúc giảm nhịp vỗ FLAP (bt-cine-config.js) sếu x2 và đại bàng bụng trắng: đang 3 lần/giây biên độ nhỏ, trông như run.
    Kiểm: cong-cu/tach.js, do.js (cần 8123). check-cine.js phải thêm cỡ 1440x900 DPR2, đạt khi p95 <= 20 ms.
-1. Vũ Trụ điện thoại ngang: thanh tab lệch trái (user hỏi 25/12). vt-ui-resp.css khối landscape max-height 500: để GIỮA khi không có thẻ, dời trái chỉ khi data-vt-card=1.
+1. **ĐANG LÀM** Vũ Trụ điện thoại ngang: thanh tab lệch trái (user hỏi 25/12). vt-ui-resp.css khối landscape max-height 500: để GIỮA khi không có thẻ, dời trái chỉ khi data-vt-card=1.
    Chỉnh theo: bong bóng (vt-ui-mascot.css:31), thẻ sự kiện (vt-ui-today.css:20,41), bảng hiện tượng, cần đi bộ. Làm ở game-hemattroi (gộp main trước). Kèm: không WebGL thì kẹt màn tải 8%.
-2. Titanic người 3D: docs/STATE-TITANIC-NGUOI.md. Sửa pha 1 (mày/ria dày, mặt quý bà cứng, hoa mũ, dây đeo thợ lò rời áo), rồi pha 2 (PLAN-TITANIC-NGUOI-3D.md).
+2. **ĐANG LÀM (user 25/12 tối "tiếp tục 3d tàu titanic")**: Titanic người 3D pha 2, USER đã duyệt người mới, đang làm HẾT các khu (chưa deploy); đọc game-titanic-nguoi/docs/STATE-TITANIC-NGUOI.md. (cũ:) Sửa pha 1 (mày/ria dày, mặt quý bà cứng, hoa mũ, dây đeo thợ lò rời áo), rồi pha 2 (PLAN-TITANIC-NGUOI-3D.md).
 3. Tin học đợt 1 (đọc docs/TINHOC-CORE-KIT.md): b17, b21 (docs/STATE-TINHOC-DOT1-D.md); b06, b01 (docs/STATE-TINHOC-DOT1-A.md); b11, b08, b10 (chưa bắt đầu, kịch bản tinhoc-v3/b-dien-thoai.md).
    Sửa nhỏ b19: chữ mã phần chơi hơi nhỏ, nhãn cảnh 7 đè nhau, cảnh 6-7 nhỏ ở 375x553; chạy gate.js các cỡ còn lại; core/so/kind-code.js cần tô màu elif/else.
 4. Tin học đợt 2-4: docs/PLAN-TINHOC-V3-34-BAI.md. Còn 28 bài trong 34.
@@ -38,6 +54,7 @@ Vũ Trụ mới (Hệ Mặt Trời điện ảnh, sự kiện, nút Home), phụ
 
 ## Chờ user
 - Duyệt người 3D Titanic (anh/nguoi-mau.jpg, nguoi-canh.jpg); duyệt Rubik Học v2.
+- Tin học b01: cảnh 7 dùng mức ngủ 8-10 giờ (không có trong bài gốc), giữ không? b06: "MP3 nhỏ hơn WAV khoảng 10 lần", CD 44,1 kHz chưa đối chiếu SGK in.
 - SGK Tin 10 bài 4: có phần nhân nhị phân, số nguyên có dấu không? (bài gốc không có)
 - Nghe giọng chữ cái: luu-phien-24-12/giong-chu-cai/nghe-thu.html. User dán lựa chọn (vd "o=2; pờ=3") thì:
   cd luu-phien-24-12/cong-cu/asr && ./venv/bin/python ap_dung.py "<lựa chọn>" && ./venv/bin/python trang.py && ./venv/bin/python ../../giong-chu-cai/tao-tai-len.py

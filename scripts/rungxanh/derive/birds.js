@@ -1,14 +1,15 @@
 // Chim (khu Bầu Trời) dựng từ mô hình họ gần. Toạ độ đo trên mô hình gốc sau khi flatten.
 const { noise, lum, mix, smooth, cut } = require('./lib.js'), { nearest, chain } = require('./parts.js');
-const { snapshot, bake } = require('./bake.js');
+const { snapshot, bake } = require('./bake.js'), { neck } = require('./neck.js');
 
 const shade = (c, detail, p, k = 0.6) => { const g = 1 + 0.07 * noise(p, 140); return c.map((v) => v * (1 - k + k * detail) * g); };
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
-// Cò trắng lớn: đúng loài, chỉ bỏ bệ đá
+// Cò trắng lớn: đúng loài, bỏ bệ đá + thay đoạn cổ có gờ
 async function egret(doc) {
   // giữ lại đúng hai bàn chân: mảnh tối, sát chân; phần còn lại dưới mặt bệ bỏ
   await cut(doc, (c, col) => c[1] < 0.072 && (c[1] < 0.05 || lum(col) > 55 || Math.hypot(c[0] + 0.0, c[2] - 0.01) > 0.09));
+  await neck(doc);
 }
 
 // Sếu đầu đỏ từ sếu trắng Bắc Mỹ: thân xám, đầu và cổ trên đỏ, đỉnh đầu xám nhạt, cổ dưới trắng, chân hồng; lông cánh sơ cấp giữ đen.

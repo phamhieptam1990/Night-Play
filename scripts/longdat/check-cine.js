@@ -14,7 +14,9 @@ const MODEL = { 'kien-cat-la': 'kien-cat-la', 'lung-chau-au': 'lung-chau-au', 't
   'doi-qua-hang': 'song-bat1', 'khung-long-bao-chua': 'khung-long-bao-chua', 'tam-giac-ba-sung': 'tam-giac-ba-sung', 'khung-long-lung-kiem': 'khung-long-lung-kiem',
   archaeopteryx: 'archaeopteryx', 'voi-ma-mut': 'voi-ma-mut', 'ho-rang-kiem': 'ho-rang-kiem', 'ca-ham-sat': 'song-dunk', tiktaalik: 'tiktaalik', 'bo-ba-thuy': 'bo-ba-thuy',
   'de-dui': 'de-dui', 'kien-lua-nhiet-doi': 'kien-lua-nhiet-doi', 'giun-que': 'giun-que',
-  'giun-dat-lumbricus': 'giun-dat-lumbricus', 'tho-chau-au': 'tho-chau-au' };
+  'giun-dat-lumbricus': 'giun-dat-lumbricus', 'tho-chau-au': 'tho-chau-au',
+  'kyong-mu-texas': 'kyong-mu-texas', olm: 'olm', 'ca-mu-mexico': 'ca-mu-mexico', 'nhen-hang': 'nhen-hang', 'cho-dong-co': 'cho-dong-co',
+  'doi-nep-mui': 'doi-nep-mui', 'doi-canh-dai': 'doi-canh-dai', 'doi-duoi-tu-do': 'doi-duoi-tu-do', 'doi-stoliczka': 'doi-stoliczka', 'yen-hang': 'yen-hang' };
 const RECON = { 'voi-ma-mut': 'Kỷ Băng hà', 'ho-rang-kiem': 'Kỷ Băng hà', 'khung-long-bao-chua': 'Rừng kỷ Phấn Trắng', 'tam-giac-ba-sung': 'Rừng kỷ Phấn Trắng',
   'bo-ba-thuy': 'Biển kỷ Devon', 'ca-ham-sat': 'Biển kỷ Devon' };
 const sleep = (t) => new Promise((r) => setTimeout(r, t));
@@ -30,7 +32,7 @@ if (!ids.length) { console.log('FAIL: không có loài nào để kiểm (tham s
   let done = 0;
   try {
     const p = await b.newPage(), errs = [];
-    await p.setViewport({ width: W, height: H, isMobile: mobile, hasTouch: mobile });
+    await p.setViewport({ width: W, height: H, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: +opt('dpr', 1) });
     p.on('pageerror', (e) => errs.push(e.message));
     p.on('console', (c) => { if (c.type() === 'error' && !/Failed to load resource/.test(c.text())) errs.push(c.text().slice(0, 160)); });
     p.on('response', (r) => { if (r.status() >= 400 && !/favicon/.test(r.url())) errs.push(r.status() + ' ' + r.url()); });
@@ -142,9 +144,9 @@ if (!ids.length) { console.log('FAIL: không có loài nào để kiểm (tham s
     await p.evaluate(() => document.querySelector('.kp-more-row').click()); await sleep(900);
     const tiles = await p.evaluate(() => document.querySelectorAll('.kp-more-tile').length);
     if (tiles !== nrest) bad('xem-thêm', 'số ô sai', tiles);
-    await p.evaluate(() => document.querySelector('.kp-more-tile[data-id="olm"]').click());
-    await playing('xem-thêm', 'olm');
-    await p.evaluate(() => window.__cine.open('olm'));
+    await p.evaluate(() => document.querySelector('.kp-more-tile[data-id="moi-macrotermes"]').click());
+    await playing('xem-thêm', 'moi-macrotermes');
+    await p.evaluate(() => window.__cine.open('moi-macrotermes'));
     await p.waitForFunction(() => window.__cine.state.ready, { timeout: 25000 });
     for (const dir of ['next', 'next', 'prev']) {
       await p.evaluate((d) => document.querySelector('.kp-cine-' + d).click(), dir); await sleep(1500);

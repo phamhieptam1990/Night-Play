@@ -42,6 +42,31 @@ const TUNE = {
   'kien-lua-nhiet-doi': { set: 'burrow', tiny: true, seq: ['ldSqueeze', 'ldCrawl', 'head', 'top'], note: N('Mô hình kiến lửa đỏ, cùng chi', 'A red imported fire ant, same genus') },
   'giun-que': { set: 'burrow', tiny: true, note: N('Mô hình tự dựng theo ảnh thật', 'Modelled by us after real photographs') },
   'giun-dat-lumbricus': { set: 'burrow', note: N('Mô hình tự dựng theo ảnh thật', 'Modelled by us after real photographs') },
+  'kyong-mu-texas': { set: 'water', fly: true, tiny: true, note: N('Dựng từ mô hình kỳ giông Mexico (khác họ), chỉnh dáng và màu da.',
+    'Built from an axolotl model (a different family), re-shaped and repainted.') },
+  'olm': { set: 'water', fly: true, note: N('Dựng từ mô hình kỳ giông Mexico (khác họ), kéo dài thân, đổi màu da.',
+    'Built from an axolotl model (a different family), body lengthened and repainted.') },
+  'ca-mu-mexico': { set: 'water', fly: true, tiny: true, note: N('Dựng từ mô hình cá neon (cùng họ), bỏ mắt và đổi màu.',
+    'Built from a neon tetra model (same family), eyes removed and repainted.') },
+  'nhen-hang': { set: 'cave', tiny: true, light: [1.4, 3], tint: [0.85, 0.68, 0.62], note: N('Dựng từ bản quét nhện vàng (họ gần), chỉnh bụng và màu.',
+    'Built from a golden orb weaver scan, a related spider, abdomen and colours changed.') },
+  'cho-dong-co': { set: 'burrow', note: N('Mô hình cầy thảo nguyên (đúng nhóm loài), giữ một tư thế đứng.',
+    'Prairie dog model, held in a standing pose.') },
+  'doi-nep-mui': { set: 'cave', habitat: 'vault', fly: true, tiny: true, seq: ['ldSqueeze', 'front', 'ldCrawl', 'head', 'wide'], light: [0.9, 2.6],
+    note: N('Dựng từ mô hình dơi muỗi (khác họ), chỉnh tai, mũi, cánh và màu lông.',
+      'Built from a small vesper bat model (another family), ears, nose, wings and fur changed.') },
+  'doi-canh-dai': { set: 'cave', habitat: 'vault', fly: true, tiny: true, seq: ['ldSqueeze', 'front', 'ldCrawl', 'head', 'wide'], light: [0.9, 2.6],
+    note: N('Dựng từ mô hình dơi muỗi (khác họ), chỉnh tai, mũi, cánh và màu lông.',
+      'Built from a small vesper bat model (another family), ears, nose, wings and fur changed.') },
+  'doi-duoi-tu-do': { set: 'cave', habitat: 'vault', fly: true, tiny: true, seq: ['ldSqueeze', 'front', 'ldCrawl', 'head', 'wide'], light: [0.9, 2.6],
+    note: N('Dựng từ mô hình dơi muỗi (khác họ), chỉnh tai, mũi, cánh và màu lông.',
+      'Built from a small vesper bat model (another family), ears, nose, wings and fur changed.') },
+  'doi-stoliczka': { set: 'cave', habitat: 'vault', fly: true, tiny: true, seq: ['ldSqueeze', 'front', 'ldCrawl', 'head', 'wide'], light: [0.9, 2.6],
+    note: N('Dựng từ mô hình dơi muỗi (khác họ), chỉnh tai, mũi, cánh và màu lông.',
+      'Built from a small vesper bat model (another family), ears, nose, wings and fur changed.') },
+  'yen-hang': { set: 'cave', habitat: 'vault', fly: true, tiny: true, seq: ['ldSqueeze', 'front', 'ldCrawl', 'head', 'wide'], light: [0.9, 2.6],
+    note: N('Dựng từ mô hình chim sẻ (khác bộ), chỉnh cánh, đuôi và màu lông.',
+      'Built from a sparrow model (another order), wings, tail and plumage changed.') },
   // loài chỉ có ảnh: chỉ chọn sân khấu (màu nền, tiếng giọt nước)
 };
 
@@ -53,7 +78,7 @@ export function planOf(sp) {
   return {
     set: t.set || SET_OF[sp.zone], habitat: t.habitat || null, model, fossil: !!sp.fossil, bone: !!F && sp.id !== 'ca-ham-sat', recon, reconAt: t.reconAt || RECON_AT,
     badge: t.badge, bonePhoto: !!t.bonePhoto, slab: !!t.slab, tiny: !!t.tiny, note: t.note,
-    depth: 0, wave: 'none', floor: !fly, seq: t.seq || WALK, clip: t.clip, light: t.light,
+    depth: 0, wave: 'none', floor: !fly, seq: t.seq || WALK, clip: t.clip, light: t.light, tint: t.tint,
     // bay/bơi: lơ lửng giữa buồng; còn lại đứng trên nền. Cá, thú quay chếch 3/4 về phía máy
     spot: { x: 0, y: fly ? 2.1 : 0, z: 0, yaw: t.yaw ?? (t.slab ? 0 : sp.id === 'bo-ba-thuy' ? 0.3 : -0.45) }
   };

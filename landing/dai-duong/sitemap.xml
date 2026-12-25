@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://nightplay.vn/en/dai-duong/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/dai-duong/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/dai-duong/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/dai-duong/"/>
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://nightplay.vn/dai-duong/sang/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/dai-duong/sang/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/dai-duong/sang/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/dai-duong/sang/"/>
@@ -34,7 +34,7 @@
   </url>
   <url>
     <loc>https://nightplay.vn/dai-duong/nua-dem/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/dai-duong/nua-dem/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/dai-duong/nua-dem/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/dai-duong/nua-dem/"/>
@@ -105,6 +105,14 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://nightplay.vn/dai-duong/tao-be-khong-lo/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/dai-duong/tao-be-khong-lo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/dai-duong/tao-be-khong-lo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/dai-duong/tao-be-khong-lo/"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://nightplay.vn/dai-duong/muc-khong-lo/</loc>
     <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/dai-duong/muc-khong-lo/"/>
@@ -114,7 +122,7 @@
   </url>
   <url>
     <loc>https://nightplay.vn/dai-duong/ca-nha-tang/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/dai-duong/ca-nha-tang/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/dai-duong/ca-nha-tang/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/dai-duong/ca-nha-tang/"/>
@@ -122,10 +130,18 @@
   </url>
   <url>
     <loc>https://nightplay.vn/dai-duong/ca-quy-den/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/dai-duong/ca-quy-den/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/dai-duong/ca-quy-den/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/dai-duong/ca-quy-den/"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nightplay.vn/dai-duong/tom-mu-thuy-nhiet/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/dai-duong/tom-mu-thuy-nhiet/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/dai-duong/tom-mu-thuy-nhiet/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/dai-duong/tom-mu-thuy-nhiet/"/>
     <priority>0.6</priority>
   </url>
   <url>
@@ -178,7 +194,7 @@
   </url>
   <url>
     <loc>https://nightplay.vn/en/dai-duong/sang/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/dai-duong/sang/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/dai-duong/sang/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/dai-duong/sang/"/>
@@ -194,7 +210,7 @@
   </url>
   <url>
     <loc>https://nightplay.vn/en/dai-duong/nua-dem/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/dai-duong/nua-dem/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/dai-duong/nua-dem/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/dai-duong/nua-dem/"/>
@@ -265,6 +281,14 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://nightplay.vn/en/dai-duong/tao-be-khong-lo/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/dai-duong/tao-be-khong-lo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/dai-duong/tao-be-khong-lo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/dai-duong/tao-be-khong-lo/"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://nightplay.vn/en/dai-duong/muc-khong-lo/</loc>
     <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/dai-duong/muc-khong-lo/"/>
@@ -274,7 +298,7 @@
   </url>
   <url>
     <loc>https://nightplay.vn/en/dai-duong/ca-nha-tang/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/dai-duong/ca-nha-tang/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/dai-duong/ca-nha-tang/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/dai-duong/ca-nha-tang/"/>
@@ -282,10 +306,18 @@
   </url>
   <url>
     <loc>https://nightplay.vn/en/dai-duong/ca-quy-den/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/dai-duong/ca-quy-den/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/dai-duong/ca-quy-den/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/dai-duong/ca-quy-den/"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nightplay.vn/en/dai-duong/tom-mu-thuy-nhiet/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://nightplay.vn/dai-duong/tom-mu-thuy-nhiet/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nightplay.vn/en/dai-duong/tom-mu-thuy-nhiet/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nightplay.vn/dai-duong/tom-mu-thuy-nhiet/"/>
     <priority>0.6</priority>
   </url>
   <url>

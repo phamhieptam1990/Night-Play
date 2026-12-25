@@ -22,6 +22,34 @@
   "attribution": "\"Jaguarsf\" by kenchoo (https://sketchfab.com/3d-models/jaguarsf-194775ef066e41cf8f4e6f69608f3310) is licensed under CC BY 4.0"
  },
  {
+  "speciesId": "bao-gam",
+  "file": "bao-gam.glb",
+  "tris": 15999,
+  "sizeKB": 947,
+  "animations": [
+   "Animation"
+  ],
+  "size": [
+   0.401,
+   0.807,
+   2
+  ],
+  "scale": 0.95,
+  "forward": "+z",
+  "scaleMeters": 1.9,
+  "spanMeters": 1.9,
+  "built": true,
+  "note": "Dựng từ mô hình báo đốm Mỹ (họ gần), vẽ lại hoa văn mây.",
+  "noteEn": "Built from a jaguar model, a close relative, repainted with clouded markings.",
+  "author": "kenchoo",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/jaguarsf-194775ef066e41cf8f4e6f69608f3310",
+  "url": "https://sketchfab.com/3d-models/jaguarsf-194775ef066e41cf8f4e6f69608f3310",
+  "title": "Jaguarsf",
+  "modified": true,
+  "attribution": "\"Jaguarsf\" by kenchoo (https://sketchfab.com/3d-models/jaguarsf-194775ef066e41cf8f4e6f69608f3310) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
   "speciesId": "bo-tot",
   "file": "bo-tot.glb",
   "tris": 19978,
@@ -151,6 +179,34 @@
   "attribution": "\"Tropical Plant\" by alint (https://sketchfab.com/3d-models/tropical-plant-3ee280726f1f496e9b2377d43b4cbb2d) is licensed under CC BY 4.0"
  },
  {
+  "speciesId": "chao-mao",
+  "file": "chao-mao.glb",
+  "tris": 3352,
+  "sizeKB": 536,
+  "animations": [
+   "Wings Flapping"
+  ],
+  "size": [
+   18.827,
+   13.575,
+   3.919
+  ],
+  "scale": 0.01328,
+  "forward": "+z",
+  "scaleMeters": 0.25,
+  "spanMeters": 0.25,
+  "built": true,
+  "note": "Dựng từ mô hình chim sẻ (cùng bộ Sẻ), chỉnh cánh, đuôi và màu lông.",
+  "noteEn": "Built from a sparrow model (same order, songbirds), wings, tail and plumage changed.",
+  "author": "osuecampus",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/song-sparrow-in-flight-1617172435ed42cbbf2d410450398f85",
+  "url": "https://sketchfab.com/3d-models/song-sparrow-in-flight-1617172435ed42cbbf2d410450398f85",
+  "title": "Song Sparrow - in Flight",
+  "modified": true,
+  "attribution": "\"Song Sparrow - in Flight\" by osuecampus (https://sketchfab.com/3d-models/song-sparrow-in-flight-1617172435ed42cbbf2d410450398f85) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
   "speciesId": "cong-xanh",
   "file": "cong-xanh.glb",
   "tris": 19987,
@@ -214,6 +270,32 @@
   "attribution": "\"animated EAGLE\" by Asim3d (https://sketchfab.com/3d-models/animated-eagle-8fb150270adb45aa9653e857f3fa351b) is licensed under CC BY 4.0"
  },
  {
+  "speciesId": "dai-bang-den",
+  "file": "dai-bang-den.glb",
+  "tris": 19496,
+  "sizeKB": 658,
+  "animations": [],
+  "size": [
+   0.979,
+   0.429,
+   0.518
+  ],
+  "scale": 0.7664,
+  "forward": "-z",
+  "scaleMeters": 0.75,
+  "spanMeters": 1.6,
+  "built": true,
+  "note": "Dựng từ mô hình đại bàng (cùng họ), vẽ lại màu lông và chỉnh dáng.",
+  "noteEn": "Built from an eagle model (same family), repainted and re-shaped.",
+  "author": "Pigcraft",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/eagle-neutral-flying-pose-1d1ca28411b942038ee0a5bd66e11417",
+  "url": "https://sketchfab.com/3d-models/eagle-neutral-flying-pose-1d1ca28411b942038ee0a5bd66e11417",
+  "title": "Eagle Neutral Flying Pose",
+  "modified": true,
+  "attribution": "\"Eagle Neutral Flying Pose\" by Pigcraft (https://sketchfab.com/3d-models/eagle-neutral-flying-pose-1d1ca28411b942038ee0a5bd66e11417) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
   "speciesId": "dai-bang-harpy",
   "file": "dai-bang-harpy.glb",
   "tris": 20000,
@@ -232,6 +314,32 @@
   "sourceUrl": "https://sketchfab.com/3d-models/harpy-eagle-3ced481e50d24b38a87406708cb7a2c4",
   "title": "Harpy Eagle",
   "attribution": "\"Harpy Eagle\" by G-Box (https://sketchfab.com/3d-models/harpy-eagle-3ced481e50d24b38a87406708cb7a2c4) is licensed under CC BY 4.0"
+ },
+ {
+  "speciesId": "dai-bang-vuong-mien",
+  "file": "dai-bang-vuong-mien.glb",
+  "tris": 19494,
+  "sizeKB": 837,
+  "animations": [],
+  "size": [
+   0.979,
+   0.444,
+   0.526
+  ],
+  "scale": 0.91967,
+  "forward": "-z",
+  "scaleMeters": 0.9,
+  "spanMeters": 1.7,
+  "built": true,
+  "note": "Dựng từ mô hình đại bàng (cùng họ), vẽ lại màu lông và chỉnh dáng.",
+  "noteEn": "Built from an eagle model (same family), repainted and re-shaped.",
+  "author": "Pigcraft",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/eagle-neutral-flying-pose-1d1ca28411b942038ee0a5bd66e11417",
+  "url": "https://sketchfab.com/3d-models/eagle-neutral-flying-pose-1d1ca28411b942038ee0a5bd66e11417",
+  "title": "Eagle Neutral Flying Pose",
+  "modified": true,
+  "attribution": "\"Eagle Neutral Flying Pose\" by Pigcraft (https://sketchfab.com/3d-models/eagle-neutral-flying-pose-1d1ca28411b942038ee0a5bd66e11417) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
  },
  {
   "speciesId": "de-men",
@@ -255,6 +363,32 @@
   "attribution": "\"CC0 エンマコオロギ 🦗 ♀ Emma Field Cricket, T. emma\" by ffish.asia / floraZia.com (https://sketchfab.com/3d-models/cc0-emma-field-cricket-t-emma-718fb6335a1c4b01a3a8a92d835d3020) is licensed under CC0"
  },
  {
+  "speciesId": "ech-cay-mep-trang",
+  "file": "ech-cay-mep-trang.glb",
+  "tris": 19454,
+  "sizeKB": 785,
+  "animations": [],
+  "size": [
+   6.296,
+   3.198,
+   4.758
+  ],
+  "scale": 0.01112,
+  "forward": "-x",
+  "scaleMeters": 0.07,
+  "spanMeters": 0.1,
+  "built": true,
+  "note": "Dựng từ bản quét ếch cây rừng Nhật Bản (cùng họ Rhacophoridae), vẽ lại màu da.",
+  "noteEn": "Built from a scan of a Japanese tree frog (same family), repainted.",
+  "author": "ffish.asia / floraZia.com",
+  "license": "CC0",
+  "sourceUrl": "https://sketchfab.com/3d-models/cc0-forest-green-tree-frog-bea584bc5609441f9313ca80fa8bf02e",
+  "url": "https://sketchfab.com/3d-models/cc0-forest-green-tree-frog-bea584bc5609441f9313ca80fa8bf02e",
+  "title": "CC0 モリアオガエル 🐸 ♂ Forest Green Tree Frog",
+  "modified": true,
+  "attribution": "\"CC0 モリアオガエル 🐸 ♂ Forest Green Tree Frog\" by ffish.asia / floraZia.com (https://sketchfab.com/3d-models/cc0-forest-green-tree-frog-bea584bc5609441f9313ca80fa8bf02e) is licensed under CC0 (đã chỉnh sửa / modified)"
+ },
+ {
   "speciesId": "ech-phi-tieu-nhuom",
   "file": "ech-phi-tieu-nhuom.glb",
   "tris": 5376,
@@ -274,6 +408,32 @@
   "title": "Poison Dart Frog",
   "attribution": "\"Poison Dart Frog\" by DJMiddi (https://sketchfab.com/3d-models/poison-dart-frog-0413d92d70f24a68b3afe8643301c515) is licensed under CC BY 4.0",
   "note": "Tĩnh."
+ },
+ {
+  "speciesId": "ga-loi-trang",
+  "file": "ga-loi-trang.glb",
+  "tris": 19500,
+  "sizeKB": 833,
+  "animations": [],
+  "size": [
+   0.34,
+   0.849,
+   1.354
+  ],
+  "scale": 0.81239,
+  "forward": "+z",
+  "scaleMeters": 1.1,
+  "spanMeters": 1.1,
+  "built": true,
+  "note": "Dựng từ mô hình gà trống (cùng họ Trĩ), chỉnh đuôi, mào và màu lông.",
+  "noteEn": "Built from a rooster model (same pheasant family), tail, crest and plumage changed.",
+  "author": "Jungle Jim",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/realistic-rooster-6f6b31816ac245aa8b849be2ed299fb8",
+  "url": "https://sketchfab.com/3d-models/realistic-rooster-6f6b31816ac245aa8b849be2ed299fb8",
+  "title": "Realistic Rooster",
+  "modified": true,
+  "attribution": "\"Realistic Rooster\" by Jungle Jim (https://sketchfab.com/3d-models/realistic-rooster-6f6b31816ac245aa8b849be2ed299fb8) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
  },
  {
   "speciesId": "gau-nau",
@@ -457,6 +617,34 @@
   "title": "Monkey 3D Model Free",
   "modified": true,
   "attribution": "\"Monkey 3D Model Free\" by iRahulRajput (https://sketchfab.com/3d-models/monkey-3d-model-free-0524eadc8a8a4e728eec2e791ac922c5) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
+  "speciesId": "khuou-mao-trang",
+  "file": "khuou-mao-trang.glb",
+  "tris": 3352,
+  "sizeKB": 533,
+  "animations": [
+   "Wings Flapping"
+  ],
+  "size": [
+   18.827,
+   13.575,
+   3.597
+  ],
+  "scale": 0.01806,
+  "forward": "+z",
+  "scaleMeters": 0.34,
+  "spanMeters": 0.34,
+  "built": true,
+  "note": "Dựng từ mô hình chim sẻ (cùng bộ Sẻ), chỉnh cánh, đuôi và màu lông.",
+  "noteEn": "Built from a sparrow model (same order, songbirds), wings, tail and plumage changed.",
+  "author": "osuecampus",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/song-sparrow-in-flight-1617172435ed42cbbf2d410450398f85",
+  "url": "https://sketchfab.com/3d-models/song-sparrow-in-flight-1617172435ed42cbbf2d410450398f85",
+  "title": "Song Sparrow - in Flight",
+  "modified": true,
+  "attribution": "\"Song Sparrow - in Flight\" by osuecampus (https://sketchfab.com/3d-models/song-sparrow-in-flight-1617172435ed42cbbf2d410450398f85) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
  },
  {
   "speciesId": "kien-vang",
@@ -668,6 +856,36 @@
   "title": "Toucan",
   "attribution": "\"Toucan\" by SidewalkNZ (https://sketchfab.com/3d-models/toucan-77a6b9af1ae5436899ef258aebd677c2) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)",
   "modified": true
+ },
+ {
+  "speciesId": "vet-amazon",
+  "file": "vet-amazon.glb",
+  "tris": 1136,
+  "sizeKB": 92,
+  "animations": [
+   "Armature|Fly01",
+   "Armature|Iddle",
+   "Armature|Iddle01"
+  ],
+  "size": [
+   200,
+   99.326,
+   46.046
+  ],
+  "scale": 0.002,
+  "forward": "+z",
+  "scaleMeters": 0.4,
+  "spanMeters": 0.62,
+  "built": true,
+  "note": "Dựng từ mô hình vẹt đỏ Nam Mỹ (họ gần), rút ngắn đuôi và tô màu vẹt Amazon.",
+  "noteEn": "Built from a scarlet macaw model, a close relative, tail shortened and repainted.",
+  "author": "Mateus Schwaab",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/scarlet-macaw-0bb61160866b4811bd79b6d11e3d8907",
+  "url": "https://sketchfab.com/3d-models/scarlet-macaw-0bb61160866b4811bd79b6d11e3d8907",
+  "title": "Scarlet Macaw",
+  "modified": true,
+  "attribution": "\"Scarlet Macaw\" by Mateus Schwaab (https://sketchfab.com/3d-models/scarlet-macaw-0bb61160866b4811bd79b6d11e3d8907) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
  },
  {
   "speciesId": "vet-do-ara",

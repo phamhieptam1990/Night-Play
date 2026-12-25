@@ -1262,7 +1262,9 @@
    "vnRedList": null,
    "move": "crawl",
    "bioluminescent": false,
-   "has3d": false,
+   "has3d": true,
+   "model": "tao-be-khong-lo.glb",
+   "modelNote": {"vi": "Mô hình minh hoạ tảo bẹ khổng lồ (cây non, thu nhỏ).", "en": "Illustrative giant kelp model (a young plant)."},
    "facts": {
     "vi": [
      "Tảo bẹ khổng lồ có thể dài khoảng 45 m và lớn gần nửa mét mỗi ngày.",
@@ -1850,7 +1852,9 @@
    "vnRedList": null,
    "move": "crawl",
    "bioluminescent": false,
-   "has3d": false,
+   "has3d": true,
+   "model": "tom-mu-thuy-nhiet.glb",
+   "modelNote": {"vi": "Dựng từ bản quét tôm càng nước ngọt (họ xa hơn), chỉnh giáp, càng và màu.", "en": "Built from a freshwater prawn scan (a more distant relative), re-shaped and repainted."},
    "facts": {
     "vi": [
      "Tôm sống thành đàn dày đặc quanh \"ống khói\" nước nóng dưới đáy biển.",

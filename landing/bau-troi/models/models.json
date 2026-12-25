@@ -197,6 +197,58 @@
   "attribution": "\"Song Sparrow - in Flight\" by osuecampus (https://sketchfab.com/3d-models/song-sparrow-in-flight-1617172435ed42cbbf2d410450398f85) is licensed under CC BY 4.0"
  },
  {
+  "speciesId": "choat-lon-mo-vang",
+  "file": "choat-lon-mo-vang.glb",
+  "tris": 19500,
+  "sizeKB": 731,
+  "animations": [],
+  "size": [
+   302.771,
+   212.356,
+   89.564
+  ],
+  "scale": 0.00106,
+  "forward": "-x",
+  "scaleMeters": 0.32,
+  "spanMeters": 0.32,
+  "built": true,
+  "note": "Dựng từ bản quét choắt mỏ thẳng (họ gần), chỉnh mỏ, chân, màu lông.",
+  "noteEn": "Built from a bar-tailed godwit scan (close relative), bill, legs and plumage changed.",
+  "author": "Auckland Museum",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/bar-tailed-godwit-kuaka-ef5527f09835443b9ca5b7abd777a14e",
+  "url": "https://sketchfab.com/3d-models/bar-tailed-godwit-kuaka-ef5527f09835443b9ca5b7abd777a14e",
+  "title": "Bar-tailed Godwit / Kūaka",
+  "modified": true,
+  "attribution": "\"Bar-tailed Godwit / Kūaka\" by Auckland Museum (https://sketchfab.com/3d-models/bar-tailed-godwit-kuaka-ef5527f09835443b9ca5b7abd777a14e) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
+  "speciesId": "choat-moi-thang-duoi-van",
+  "file": "choat-moi-thang-duoi-van.glb",
+  "tris": 19497,
+  "sizeKB": 706,
+  "animations": [],
+  "size": [
+   338.317,
+   248.645,
+   122.34
+  ],
+  "scale": 0.00118,
+  "forward": "-x",
+  "scaleMeters": 0.4,
+  "spanMeters": 0.4,
+  "built": true,
+  "note": "Bản quét mẫu vật đúng loài (Bảo tàng Auckland), tô lại màu lông.",
+  "noteEn": "Scan of the same species (Auckland Museum), repainted.",
+  "author": "Auckland Museum",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/bar-tailed-godwit-kuaka-ef5527f09835443b9ca5b7abd777a14e",
+  "url": "https://sketchfab.com/3d-models/bar-tailed-godwit-kuaka-ef5527f09835443b9ca5b7abd777a14e",
+  "title": "Bar-tailed Godwit / Kūaka",
+  "modified": true,
+  "attribution": "\"Bar-tailed Godwit / Kūaka\" by Auckland Museum (https://sketchfab.com/3d-models/bar-tailed-godwit-kuaka-ef5527f09835443b9ca5b7abd777a14e) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
   "speciesId": "chuon-chuon",
   "file": "chuon-chuon.glb",
   "tris": 19997,
@@ -253,7 +305,7 @@
   "speciesId": "co-trang",
   "file": "co-trang.glb",
   "tris": 20000,
-  "sizeKB": 439,
+  "sizeKB": 403,
   "animations": [],
   "size": [
    0.258,
@@ -335,6 +387,32 @@
   "attribution": "\"Bald Eagle\" by ucdavisterc (https://sketchfab.com/3d-models/bald-eagle-8874cfcf83a54575ba8068376f8a63a8) is licensed under CC BY 4.0"
  },
  {
+  "speciesId": "dieu-hau-den",
+  "file": "dieu-hau-den.glb",
+  "tris": 19495,
+  "sizeKB": 716,
+  "animations": [],
+  "size": [
+   0.979,
+   0.413,
+   0.493
+  ],
+  "scale": 1.48147,
+  "forward": "-z",
+  "scaleMeters": 1.45,
+  "spanMeters": 1.45,
+  "built": true,
+  "note": "Dựng từ mô hình đại bàng (cùng họ), vẽ lại màu lông và chỉnh dáng.",
+  "noteEn": "Built from an eagle model (same family), repainted and re-shaped.",
+  "author": "Pigcraft",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/eagle-neutral-flying-pose-1d1ca28411b942038ee0a5bd66e11417",
+  "url": "https://sketchfab.com/3d-models/eagle-neutral-flying-pose-1d1ca28411b942038ee0a5bd66e11417",
+  "title": "Eagle Neutral Flying Pose",
+  "modified": true,
+  "attribution": "\"Eagle Neutral Flying Pose\" by Pigcraft (https://sketchfab.com/3d-models/eagle-neutral-flying-pose-1d1ca28411b942038ee0a5bd66e11417) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
   "speciesId": "dieu-hau-duoi-do",
   "file": "dieu-hau-duoi-do.glb",
   "tris": 3892,
@@ -356,6 +434,62 @@
   "sourceUrl": "https://sketchfab.com/3d-models/red-tailed-hawk-in-flight-4abcab5af9044a939fb5a55bff9e5000",
   "title": "Red-tailed Hawk - in Flight",
   "attribution": "\"Red-tailed Hawk - in Flight\" by osuecampus (https://sketchfab.com/3d-models/red-tailed-hawk-in-flight-4abcab5af9044a939fb5a55bff9e5000) is licensed under CC BY 4.0"
+ },
+ {
+  "speciesId": "doi-duoi-tu-do",
+  "file": "doi-duoi-tu-do.glb",
+  "tris": 19997,
+  "sizeKB": 214,
+  "animations": [
+   "ArmatureAction"
+  ],
+  "size": [
+   0.196,
+   0.074,
+   0.196
+  ],
+  "scale": 1.62889,
+  "forward": "+x",
+  "scaleMeters": 0.32,
+  "spanMeters": 0.32,
+  "built": true,
+  "note": "Dựng từ mô hình dơi muỗi (khác họ), chỉnh tai, mũi, cánh và màu lông.",
+  "noteEn": "Built from a small vesper bat model (another family), ears, nose, wings and fur changed.",
+  "author": "ice9",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/bat-8719886cf8f645ca9d53d766976baf9c",
+  "url": "https://sketchfab.com/3d-models/bat-8719886cf8f645ca9d53d766976baf9c",
+  "title": "Bat",
+  "modified": true,
+  "attribution": "\"Bat\" by ice9 (https://sketchfab.com/3d-models/bat-8719886cf8f645ca9d53d766976baf9c) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
+  "speciesId": "doi-la-mui-lon",
+  "file": "doi-la-mui-lon.glb",
+  "tris": 19997,
+  "sizeKB": 219,
+  "animations": [
+   "ArmatureAction"
+  ],
+  "size": [
+   0.196,
+   0.082,
+   0.196
+  ],
+  "scale": 2.29063,
+  "forward": "+x",
+  "scaleMeters": 0.45,
+  "spanMeters": 0.45,
+  "built": true,
+  "note": "Dựng từ mô hình dơi muỗi (khác họ), chỉnh tai, mũi, cánh và màu lông.",
+  "noteEn": "Built from a small vesper bat model (another family), ears, nose, wings and fur changed.",
+  "author": "ice9",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/bat-8719886cf8f645ca9d53d766976baf9c",
+  "url": "https://sketchfab.com/3d-models/bat-8719886cf8f645ca9d53d766976baf9c",
+  "title": "Bat",
+  "modified": true,
+  "attribution": "\"Bat\" by ice9 (https://sketchfab.com/3d-models/bat-8719886cf8f645ca9d53d766976baf9c) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
  },
  {
   "speciesId": "doi-muoi",
@@ -408,6 +542,62 @@
   "attribution": "\"Fruit Bat\" by ghosttacticsb03 (https://sketchfab.com/3d-models/fruit-bat-8884c0ec25614dfb8838e13e052de425) is licensed under CC BY 4.0"
  },
  {
+  "speciesId": "en-nha",
+  "file": "en-nha.glb",
+  "tris": 3352,
+  "sizeKB": 527,
+  "animations": [
+   "Wings Flapping"
+  ],
+  "size": [
+   18.827,
+   17.607,
+   2.512
+  ],
+  "scale": 0.01753,
+  "forward": "+z",
+  "scaleMeters": 0.33,
+  "spanMeters": 0.33,
+  "built": true,
+  "note": "Dựng từ mô hình chim sẻ (cùng bộ Sẻ), chỉnh cánh, đuôi và màu lông.",
+  "noteEn": "Built from a sparrow model (same order, songbirds), wings, tail and plumage changed.",
+  "author": "osuecampus",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/song-sparrow-in-flight-1617172435ed42cbbf2d410450398f85",
+  "url": "https://sketchfab.com/3d-models/song-sparrow-in-flight-1617172435ed42cbbf2d410450398f85",
+  "title": "Song Sparrow - in Flight",
+  "modified": true,
+  "attribution": "\"Song Sparrow - in Flight\" by osuecampus (https://sketchfab.com/3d-models/song-sparrow-in-flight-1617172435ed42cbbf2d410450398f85) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
+  "speciesId": "hai-au-lon",
+  "file": "hai-au-lon.glb",
+  "tris": 3228,
+  "sizeKB": 106,
+  "animations": [
+   "Wings Flapping"
+  ],
+  "size": [
+   24.114,
+   8.499,
+   1.969
+  ],
+  "scale": 0.14515,
+  "forward": "+z",
+  "scaleMeters": 3.5,
+  "spanMeters": 3.5,
+  "built": true,
+  "note": "Dựng từ mô hình mòng biển (khác bộ), kéo dài cánh, chỉnh mỏ và màu lông.",
+  "noteEn": "Built from a gull model (another order), longer wings, bill and plumage changed.",
+  "author": "osuecampus",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/ring-billed-gull-in-flight-fba809cd4766411bb8c4236e9da606bc",
+  "url": "https://sketchfab.com/3d-models/ring-billed-gull-in-flight-fba809cd4766411bb8c4236e9da606bc",
+  "title": "Ring-Billed Gull - in Flight",
+  "modified": true,
+  "attribution": "\"Ring-Billed Gull - in Flight\" by osuecampus (https://sketchfab.com/3d-models/ring-billed-gull-in-flight-fba809cd4766411bb8c4236e9da606bc) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
   "speciesId": "ken-ken-griffon",
   "file": "ken-ken-griffon.glb",
   "tris": 12682,
@@ -458,6 +648,32 @@
   "title": "Condor",
   "modified": true,
   "attribution": "\"Condor\" by SAVIA_Colombia (https://sketchfab.com/3d-models/condor-edb643dfa3ca41ec88860898eebab2de) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
+  "speciesId": "ken-ken-rau",
+  "file": "ken-ken-rau.glb",
+  "tris": 19496,
+  "sizeKB": 691,
+  "animations": [],
+  "size": [
+   0.978,
+   0.397,
+   0.728
+  ],
+  "scale": 2.75997,
+  "forward": "-z",
+  "scaleMeters": 2.7,
+  "spanMeters": 2.7,
+  "built": true,
+  "note": "Dựng từ mô hình đại bàng (cùng họ), vẽ lại màu lông và chỉnh dáng.",
+  "noteEn": "Built from an eagle model (same family), repainted and re-shaped.",
+  "author": "Pigcraft",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/eagle-neutral-flying-pose-1d1ca28411b942038ee0a5bd66e11417",
+  "url": "https://sketchfab.com/3d-models/eagle-neutral-flying-pose-1d1ca28411b942038ee0a5bd66e11417",
+  "title": "Eagle Neutral Flying Pose",
+  "modified": true,
+  "attribution": "\"Eagle Neutral Flying Pose\" by Pigcraft (https://sketchfab.com/3d-models/eagle-neutral-flying-pose-1d1ca28411b942038ee0a5bd66e11417) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
  },
  {
   "speciesId": "ken-ken-ruppell",
@@ -583,6 +799,32 @@
   "attribution": "\"Raven\" by David Clowes (https://sketchfab.com/3d-models/raven-60155d61e6904e87b899a96c4c106792) is licensed under CC BY 4.0"
  },
  {
+  "speciesId": "re-mo-thia",
+  "file": "re-mo-thia.glb",
+  "tris": 19500,
+  "sizeKB": 741,
+  "animations": [],
+  "size": [
+   323.547,
+   204.534,
+   89.391
+  ],
+  "scale": 0.00049,
+  "forward": "-x",
+  "scaleMeters": 0.16,
+  "spanMeters": 0.16,
+  "built": true,
+  "note": "Dựng từ bản quét choắt mỏ thẳng (họ gần), chỉnh mỏ, chân, màu lông.",
+  "noteEn": "Built from a bar-tailed godwit scan (close relative), bill, legs and plumage changed.",
+  "author": "Auckland Museum",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/bar-tailed-godwit-kuaka-ef5527f09835443b9ca5b7abd777a14e",
+  "url": "https://sketchfab.com/3d-models/bar-tailed-godwit-kuaka-ef5527f09835443b9ca5b7abd777a14e",
+  "title": "Bar-tailed Godwit / Kūaka",
+  "modified": true,
+  "attribution": "\"Bar-tailed Godwit / Kūaka\" by Auckland Museum (https://sketchfab.com/3d-models/bar-tailed-godwit-kuaka-ef5527f09835443b9ca5b7abd777a14e) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
   "speciesId": "sau-dau-do",
   "file": "sau-dau-do.glb",
   "tris": 19494,
@@ -643,7 +885,7 @@
   "speciesId": "soc-bay-lon",
   "file": "soc-bay-lon.glb",
   "tris": 18246,
-  "sizeKB": 482,
+  "sizeKB": 564,
   "animations": [],
   "size": [
    0.73,
@@ -687,5 +929,89 @@
   "title": "Малый лебедь | Small swan",
   "modified": true,
   "attribution": "\"Малый лебедь | Small swan\" by darwinmuseum.ru (https://sketchfab.com/3d-models/small-swan-b856c4f123694de3814645223fa3147a) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
+  "speciesId": "yen-hang",
+  "file": "yen-hang.glb",
+  "tris": 3352,
+  "sizeKB": 523,
+  "animations": [
+   "Wings Flapping"
+  ],
+  "size": [
+   18.827,
+   10.567,
+   2.266
+  ],
+  "scale": 0.01593,
+  "forward": "+z",
+  "scaleMeters": 0.3,
+  "spanMeters": 0.3,
+  "built": true,
+  "note": "Dựng từ mô hình chim sẻ (khác bộ), chỉnh cánh, đuôi và màu lông.",
+  "noteEn": "Built from a sparrow model (another order), wings, tail and plumage changed.",
+  "author": "osuecampus",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/song-sparrow-in-flight-1617172435ed42cbbf2d410450398f85",
+  "url": "https://sketchfab.com/3d-models/song-sparrow-in-flight-1617172435ed42cbbf2d410450398f85",
+  "title": "Song Sparrow - in Flight",
+  "modified": true,
+  "attribution": "\"Song Sparrow - in Flight\" by osuecampus (https://sketchfab.com/3d-models/song-sparrow-in-flight-1617172435ed42cbbf2d410450398f85) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
+  "speciesId": "yen-himalaya",
+  "file": "yen-himalaya.glb",
+  "tris": 3352,
+  "sizeKB": 520,
+  "animations": [
+   "Wings Flapping"
+  ],
+  "size": [
+   18.827,
+   9.047,
+   2.319
+  ],
+  "scale": 0.01593,
+  "forward": "+z",
+  "scaleMeters": 0.3,
+  "spanMeters": 0.3,
+  "built": true,
+  "note": "Dựng từ mô hình chim sẻ (khác bộ), chỉnh cánh, đuôi và màu lông.",
+  "noteEn": "Built from a sparrow model (another order), wings, tail and plumage changed.",
+  "author": "osuecampus",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/song-sparrow-in-flight-1617172435ed42cbbf2d410450398f85",
+  "url": "https://sketchfab.com/3d-models/song-sparrow-in-flight-1617172435ed42cbbf2d410450398f85",
+  "title": "Song Sparrow - in Flight",
+  "modified": true,
+  "attribution": "\"Song Sparrow - in Flight\" by osuecampus (https://sketchfab.com/3d-models/song-sparrow-in-flight-1617172435ed42cbbf2d410450398f85) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
+  "speciesId": "yen-thuong",
+  "file": "yen-thuong.glb",
+  "tris": 3352,
+  "sizeKB": 519,
+  "animations": [
+   "Wings Flapping"
+  ],
+  "size": [
+   18.827,
+   11.114,
+   2.048
+  ],
+  "scale": 0.02125,
+  "forward": "+z",
+  "scaleMeters": 0.4,
+  "spanMeters": 0.4,
+  "built": true,
+  "note": "Dựng từ mô hình chim sẻ (khác bộ), chỉnh cánh, đuôi và màu lông.",
+  "noteEn": "Built from a sparrow model (another order), wings, tail and plumage changed.",
+  "author": "osuecampus",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/song-sparrow-in-flight-1617172435ed42cbbf2d410450398f85",
+  "url": "https://sketchfab.com/3d-models/song-sparrow-in-flight-1617172435ed42cbbf2d410450398f85",
+  "title": "Song Sparrow - in Flight",
+  "modified": true,
+  "attribution": "\"Song Sparrow - in Flight\" by osuecampus (https://sketchfab.com/3d-models/song-sparrow-in-flight-1617172435ed42cbbf2d410450398f85) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
  }
 ]

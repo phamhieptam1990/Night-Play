@@ -10,7 +10,7 @@ const FLAP = { 'boi-ca': [6, 0.5], 'cat-lon': [3.2, 0.2], 'chuon-chuon': [11, 0.
   'dai-bang-bien-bung-trang': [1.2, 0.04], 'sau-dau-do': [1.2, 0.05], 'soc-bay-lon': [5, 0.02],
   // bản quét bướm ép phẳng và diều, kền kền, sếu: bướm vỗ mạnh, chim lớn lượn
   'buom-phuong-polytes': [5, 0.5], 'buom-phuong-agamemnon': [6, 0.5], 'ken-ken-griffon': [1.2, 0.03], 'ken-ken-himalaya': [1.2, 0.03], 'ken-ken-ruppell': [1.2, 0.03],
-  'seu-co-dau': [1.2, 0.05] };
+  'seu-co-dau': [1.2, 0.05], 'dieu-hau-den': [1.2, 0.04], 'ken-ken-rau': [1.2, 0.03] };
 const SEQ = {
   insect: ['explore', 'top', 'head', 'wide'],
   'vo-canh': ['explore', 'track', 'head', 'pass', 'wide'],

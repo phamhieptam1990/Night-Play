@@ -12,7 +12,7 @@ const TUNE = {
   // mô hình dáng ĐẬU: cho đậu trên cành, không treo giữa trời
   'dai-bang-harpy': { hab: 'perch' }, 'cu-lon': { hab: 'perch' }, yeng: { hab: 'perch', tint: [2.6, 2.6, 2.9], rough: 0.75 },
   'gau-nau': { tint: [2.1, 1.5, 0.95] },   // ảnh da quá tối, gấu nâu nhìn thành gấu đen
-  'tu-can-toco': { hab: 'fly' }, 'vet-do-ara': { hab: 'fly' },   // không có dáng đậu cụp cánh đặt đúng cành: cho bay
+  'tu-can-toco': { hab: 'fly' }, 'khuou-mao-trang': { hab: 'fly' }, 'vet-do-ara': { hab: 'fly' },   // không có dáng đậu cụp cánh đặt đúng cành: cho bay
   // voọc đứng dọc cành (hơi chếch về máy) để đuôi vắt sang một bên rồi rủ xuống, không xuyên cành
   'voc-mong-trang': { spot: { yaw: 0.75 } }, 'voc-cha-va-chan-nau': { spot: { yaw: 0.75 } }, 'voc-cha-va-chan-xam': { spot: { yaw: 0.75 } }
 };

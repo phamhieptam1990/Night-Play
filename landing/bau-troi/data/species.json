@@ -630,8 +630,9 @@
       },
       "iucn": "LC",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "en-nha.glb",
+      "modelNote": {"vi": "Dựng từ mô hình chim sẻ (cùng bộ Sẻ), chỉnh cánh, đuôi và màu lông.", "en": "Built from a sparrow model (same order, songbirds), wings, tail and plumage changed."},
       "sound": null,
       "facts": {
         "vi": [
@@ -705,8 +706,9 @@
       },
       "iucn": "LC",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "yen-hang.glb",
+      "modelNote": {"vi": "Dựng từ mô hình chim sẻ (khác bộ), chỉnh cánh, đuôi và màu lông.", "en": "Built from a sparrow model (another order), wings, tail and plumage changed."},
       "sound": null,
       "facts": {
         "vi": [
@@ -763,8 +765,9 @@
       },
       "iucn": "LC",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "yen-himalaya.glb",
+      "modelNote": {"vi": "Dựng từ mô hình chim sẻ (khác bộ), chỉnh cánh, đuôi và màu lông.", "en": "Built from a sparrow model (another order), wings, tail and plumage changed."},
       "sound": null,
       "facts": {
         "vi": [
@@ -1007,8 +1010,9 @@
       },
       "iucn": "LC",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "doi-la-mui-lon.glb",
+      "modelNote": {"vi": "Dựng từ mô hình dơi muỗi (khác họ), chỉnh tai, mũi, cánh và màu lông.", "en": "Built from a small vesper bat model (another family), ears, nose, wings and fur changed."},
       "sound": null,
       "facts": {
         "vi": [
@@ -1065,8 +1069,9 @@
       },
       "iucn": "LC",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "doi-duoi-tu-do.glb",
+      "modelNote": {"vi": "Dựng từ mô hình dơi muỗi (khác họ), chỉnh tai, mũi, cánh và màu lông.", "en": "Built from a small vesper bat model (another family), ears, nose, wings and fur changed."},
       "sound": null,
       "facts": {
         "vi": [
@@ -1140,8 +1145,9 @@
       },
       "iucn": "LC",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "yen-thuong.glb",
+      "modelNote": {"vi": "Dựng từ mô hình chim sẻ (khác bộ), chỉnh cánh, đuôi và màu lông.", "en": "Built from a sparrow model (another order), wings, tail and plumage changed."},
       "sound": null,
       "facts": {
         "vi": [
@@ -1214,8 +1220,9 @@
       },
       "iucn": "VU",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "hai-au-lon.glb",
+      "modelNote": {"vi": "Dựng từ mô hình mòng biển (khác bộ), kéo dài cánh, chỉnh mỏ và màu lông.", "en": "Built from a gull model (another order), longer wings, bill and plumage changed."},
       "sound": null,
       "facts": {
         "vi": [
@@ -1661,8 +1668,9 @@
       },
       "iucn": "LC",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "dieu-hau-den.glb",
+      "modelNote": {"vi": "Dựng từ mô hình đại bàng (cùng họ), vẽ lại màu lông và chỉnh dáng.", "en": "Built from an eagle model (same family), repainted and re-shaped."},
       "sound": null,
       "facts": {
         "vi": [
@@ -1998,8 +2006,9 @@
       },
       "iucn": "NT",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "choat-moi-thang-duoi-van.glb",
+      "stand": {"yaw": 2.6, "water": 0.15},
       "sound": null,
       "facts": {
         "vi": [
@@ -2063,10 +2072,7 @@
           }
         ]
       },
-      "modelNote": {
-        "vi": "Mô hình minh hoạ (loài gần): ngỗng Canada, dùng chung cho đàn chữ V; không phải choắt mỏ thẳng đuôi vằn.",
-        "en": "Illustrative model (related bird): a Canada goose, shared by V-formation flocks; not the bar-tailed godwit."
-      }
+      "modelNote": {"vi": "Bản quét mẫu vật đúng loài (Bảo tàng Auckland), tô lại màu lông.", "en": "Scan of the same species (Auckland Museum), repainted."}
     },
     {
       "id": "choat-lon-mo-vang",
@@ -2102,8 +2108,10 @@
       },
       "iucn": "EN",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "choat-lon-mo-vang.glb",
+      "modelNote": {"vi": "Dựng từ bản quét choắt mỏ thẳng (họ gần), chỉnh mỏ, chân, màu lông.", "en": "Built from a bar-tailed godwit scan (close relative), bill, legs and plumage changed."},
+      "stand": {"yaw": 2.6, "water": 0.11},
       "sound": null,
       "facts": {
         "vi": [
@@ -2164,8 +2172,10 @@
       },
       "iucn": "CR",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "re-mo-thia.glb",
+      "modelNote": {"vi": "Dựng từ bản quét choắt mỏ thẳng (họ gần), chỉnh mỏ, chân, màu lông.", "en": "Built from a bar-tailed godwit scan (close relative), bill, legs and plumage changed."},
+      "stand": {"yaw": 2.6, "water": 0.08},
       "sound": null,
       "facts": {
         "vi": [
@@ -2454,8 +2464,9 @@
       },
       "iucn": "NT",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "ken-ken-rau.glb",
+      "modelNote": {"vi": "Dựng từ mô hình đại bàng (cùng họ), vẽ lại màu lông và chỉnh dáng.", "en": "Built from an eagle model (same family), repainted and re-shaped."},
       "sound": null,
       "facts": {
         "vi": [

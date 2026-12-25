@@ -1,5 +1,24 @@
 # Tìm / dựng mô hình 3D cho loài chưa có (việc B1, nhóm loài Việt Nam)
 
+## B3, LÀM TIẾP TỪ ĐÂY (25/12, chưa commit/deploy)
+- Mã: `scripts/rungxanh/build-b3.js [id…]` + derive/{picks-b3,b3-cat,b3-raptor,b3-birds,paint,holes,neck}.js. Tệp tải: luu-phien-24-12/tim-3d-b3/<8 ký tự uid>/.
+- [x] Sửa: cò trắng (thay đoạn cổ bằng ống liền, derive/neck.js), sóc bay BT (bịt lỗ + lật tam giác: scripts/bautroi/fix-mesh.js).
+- [x] Đợt 1 (10 loài, đã vào phim): bao-gam (từ báo đốm), ech-cay-mep-trang (từ ếch Rhacophorus), dai-bang-den, dai-bang-vuong-mien,
+  dieu-hau-den, ken-ken-rau (từ đại bàng 1d1ca284), vet-amazon (từ vẹt đỏ), choat-moi-thang-duoi-van (đúng loài), choat-lon-mo-vang, re-mo-thia.
+- [x] Đợt 2 (8 loài, đã vào phim): kyong-mu-texas, olm (từ kỳ giông Mexico), ca-mu-mexico (từ cá neon), nhen-hang (từ nhện vàng),
+  cho-dong-co (cầy thảo nguyên, đứng yên, hạ đuôi), tom-mu-thuy-nhiet (từ tôm càng), tao-be-khong-lo (đúng loài), ga-loi-trang (từ gà trống).
+  Mã: derive/b3-cave.js. Tôm phải để nearFloor (floor: true thì thân 6 cm chìm trong cát).
+- [x] Đợt 3 (12 loài, đã vào phim): dơi lá mũi lớn/nếp mũi, đuôi tự do (BT+LĐ), cánh dài, stoliczka (từ dơi muỗi); hải âu lớn (từ mòng biển);
+  én nhà, yến hàng (BT+LĐ), yến Himalaya, yến thường, chào mào, khướu mào trắng (từ chim sẻ). Mã: derive/{b3-flyers,wskin}.js (uốn mà giữ hoạt ảnh).
+- [x] Đợt 4: không loài nào đạt, GIỮ ảnh thật (bảng dưới). Còn lại: build-nguon/seo, kiểm đủ bộ, duyệt ảnh.
+- Ảnh duyệt: luu-phien-24-12/anh/b3-loai-{1..5}.jpg.
+- Đã chạy (25/12, 23h): build-nguon + build-seo 4 khu (đã bỏ trang chỉ đổi ngày: scratchpad b3/undate.py); check-data 4 khu đạt;
+  check-cine BT (375 đủ 39 loài; 667, 1440 loài mới), RX, LĐ (+--flow), check-cine-flow DD mobile/desk. FAIL còn lại: 404 /shared/tab-fit.js
+  (máy chủ thử chỉ phục vụ landing/, từ commit 6196a814) và p95 khung hình BT 1440x900 DPR2 20-24 ms lúc máy tải 6-9
+  (loài cũ chim-se, doi-ngua-lyle cũng vậy). Nên đo lại lúc máy rảnh.
+- Đã sửa test theo dữ liệu mới: bautroi/check-cine (--ids, loài ảnh mẫu ran-bay), longdat/check-cine (MODEL, moi-macrotermes),
+  rungxanh+longdat check-cine (--dpr), bautroi/check-data (cho hai-au-lon.glb).
+
 ## B2, LÀM TIẾP TỪ ĐÂY (cập nhật 25/12, chưa commit/deploy)
 - [x] A4 XONG: "Xem thêm" 4 loài Đại Dương (kp-more + ảnh tràn màn bt-cine-photo-fit + js/cine/cine-photo-ui.js, css/dd-more.css).
   GIỮ dd-narration.js (không đổi sang kp-cine-narr: cùng giao diện, đổi sẽ ảnh hưởng 36 phim cũ). check-data, check-cine-flow mobile,
@@ -79,3 +98,29 @@ Objaverse là tập con chụp lại từ Sketchfab nên không tìm riêng.
 - Wikimedia Commons (tệp STL): không có loài nào (chỉ 1 bản quét Hylobates moloch của bảo tàng Pisa, không màu, khác loài).
 - GitHub (tìm kho theo tên), OpenGameArt (gibbon/loris/pheasant/bulbul/bat/rat: không có con hợp), itch.io và NIH 3D (tìm web): không có.
 - MorphoSource: phải đăng nhập mới tải được, chủ yếu là bản quét CT xương: không dùng. Objaverse: là bản sao Sketchfab, đã tìm ở gốc.
+
+## Bảng tìm B3 (Sketchfab API, bản tải được; CC0/BY/BY-SA)
+| Loài | Ứng viên (uid) | Giấy phép, tác giả | Kết quả |
+|---|---|---|---|
+| Báo gấm | không có đúng loài (B2); dựng từ báo đốm 194775ef đang có | CC BY 4.0, kenchoo | DỰNG, đạt |
+| Ếch cây mép trắng | đúng loài 8c46b699 là xác nằm trên vải (loại); ếch Rhacophorus arboreus bea584bc | CC0, ffish.asia | DỰNG, đạt |
+| Choắt mỏ thẳng đuôi vằn | Bar-tailed Godwit ef5527f0 (không có ảnh da) | CC BY 4.0, Auckland Museum | NHẬN đúng loài, tô lại: đạt |
+| Choắt lớn mỏ vàng, rẽ mỏ thìa | dựng từ ef5527f0 (chỉnh mỏ, chân, màu) | CC BY 4.0 | DỰNG, đạt |
+| Diều hâu đen, đại bàng đen, đại bàng vương miện, kền kền râu | không đúng loài (chỉ súng, tượng, đồ hoạ); dựng từ đại bàng 1d1ca284 | CC BY 4.0, Pigcraft | DỰNG, đạt |
+| Vẹt Amazon mốc | chỉ có vẹt đuôi dài (Carolina 3d5f2124, macaw 027e6f37); dựng từ vẹt đỏ 0bb61160 đang có | CC BY 4.0 | DỰNG, đạt |
+| Kỳ giông mù Texas, olm | chỉ có CT nội tạng; dựng từ kỳ giông Mexico 34ee556e | CC BY 4.0, iRahulRajput | DỰNG (khác họ, ghi rõ) |
+| Cá mù Mexico | dựng từ cá neon 2fabf5db (cùng họ Characidae) | CC BY 4.0, BlueMesh | DỰNG, đạt |
+| Nhện hang châu Âu | dựng từ bản quét nhện vàng 88711ad1 | CC0, ffish.asia | DỰNG, đạt (chân mảnh, nhìn mờ ở xa) |
+| Chó đồng cỏ | 6b18de09: tư thế nghỉ gãy nhưng hoạt ảnh số 2 tốt; đóng băng một khung | CC BY 4.0, sadcats | NHẬN đúng nhóm loài |
+| Tôm miệng phun nhiệt | không có Rimicaris; dựng từ tôm càng nước ngọt 097bfa2f | CC0, ffish.asia | DỰNG (họ xa hơn, ghi rõ) |
+| Tảo bẹ khổng lồ | 22f71d83 (cây non có hoạt ảnh) | CC BY 4.0, cswindley | NHẬN đúng loài |
+| Gà lôi trắng | dựng từ gà trống 6f6b3181 | CC BY 4.0, Jungle Jim | DỰNG, đạt |
+| Dơi (lá mũi lớn/nếp mũi, đuôi tự do, cánh dài, stoliczka) | chi Hipposideros/Rhinolophus chỉ có sọ; dựng từ dơi muỗi đang có | CC BY 4.0, ice9 | DỰNG (khác họ, ghi rõ) |
+| Hải âu lớn | không có đúng loài; dựng từ mòng biển đang có | CC BY 4.0, osuecampus | DỰNG (khác bộ, ghi rõ) |
+| Én, yến (3), chào mào, khướu mào trắng | dựng từ chim sẻ đang có | CC BY 4.0, osuecampus | DỰNG (yến: khác bộ; còn lại cùng bộ Sẻ) |
+| Rắn bay | không có đúng loài; rắn lục xanh đang có cuộn tròn, không duỗi lượn được | | GIỮ ảnh |
+| Lửng lợn | hog badger/Arctonyx: 0 kết quả; tô lại lửng châu Âu nhìn vẫn là lửng châu Âu | | GIỮ ảnh |
+| Proasellus, niphargus, remipede, amphipod Hirondellea, bọ Leptodirus | 0 kết quả hoặc khác loài hẳn (cua, quái vật) | | GIỮ ảnh |
+| Mối | da991fdd là côn trùng giả tưởng | CC BY | GIỮ ảnh |
+| Cá mắt thùng | f5b8efa5 low-poly màu cam, sai | CC BY | GIỮ ảnh |
+| Vượn đen má trắng, cu li (2), sao la, tuần lộc, dúi mốc, chuột chũi | chỉ có xương/sọ, đồ chơi, nhân vật game, hươu đỏ (sai gạc) | | GIỮ ảnh |
