@@ -1852,9 +1852,7 @@
    "vnRedList": null,
    "move": "crawl",
    "bioluminescent": false,
-   "has3d": true,
-   "model": "tom-mu-thuy-nhiet.glb",
-   "modelNote": {"vi": "Dựng từ bản quét tôm càng nước ngọt (họ xa hơn), chỉnh giáp, càng và màu.", "en": "Built from a freshwater prawn scan (a more distant relative), re-shaped and repainted."},
+   "has3d": false,
    "facts": {
     "vi": [
      "Tôm sống thành đàn dày đặc quanh \"ống khói\" nước nóng dưới đáy biển.",

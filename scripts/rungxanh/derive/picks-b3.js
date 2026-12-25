@@ -1,5 +1,5 @@
 // Đợt B3 (25/12): các loài còn lại. from = dựng từ mô hình đang có của khu; uid = tệp đã tải vào luu-phien-24-12/tim-3d-b3.
-const C = require('./b3-cat.js'), R = require('./b3-raptor.js'), B = require('./b3-birds.js'), V = require('./b3-cave.js'), F = require('./b3-flyers.js'), { unskin } = require('./unskin.js'), { paint } = require('./paint.js');
+const C = require('./b3-cat.js'), R = require('./b3-raptor.js'), B = require('./b3-birds.js'), V = require('./b3-cave.js'), X = require('./b3-fix.js'), F = require('./b3-flyers.js'), { unskin } = require('./unskin.js'), { paint } = require('./paint.js');
 const rx = (id, more) => ({ id, zone: 'rung-xanh', ...more });
 const bt = (id, more) => ({ id, zone: 'bau-troi', ...more });
 const eagle = { uid: '1d1ca28411b942038ee0a5bd66e11417', flat: true, pre: 400000, fwd: '-z', tex: 1024,
@@ -44,18 +44,16 @@ module.exports = [
   bt('choat-moi-thang-duoi-van', { ...wader(['Bản quét mẫu vật đúng loài (Bảo tàng Auckland), tô lại màu lông.', 'Scan of the same species (Auckland Museum), repainted.']), len: 0.4, apply: B.godwit }),
   bt('choat-lon-mo-vang', { ...wader(near), len: 0.32, apply: B.greenshank }),
   bt('re-mo-thia', { ...wader(near), len: 0.16, apply: B.spoonbilled }),
-  rx('ga-loi-trang', { uid: '6f6b31816ac245aa8b849be2ed299fb8', flat: true, len: 1.1, fwd: '+z', apply: V.silverPheasant,
+  rx('ga-loi-trang', { uid: '6f6b31816ac245aa8b849be2ed299fb8', flat: true, len: 1.1, fwd: '+z', apply: X.silverPheasant,
     note: n('Dựng từ mô hình gà trống (cùng họ Trĩ), chỉnh đuôi, mào và màu lông.', 'Built from a rooster model (same pheasant family), tail, crest and plumage changed.') }),
   ld('kyong-mu-texas', { ...axo, len: 0.12, apply: V.texasBlind, note: n('Dựng từ mô hình kỳ giông Mexico (khác họ), chỉnh dáng và màu da.', 'Built from an axolotl model (a different family), re-shaped and repainted.') }),
   ld('olm', { ...axo, len: 0.27, apply: V.olm, note: n('Dựng từ mô hình kỳ giông Mexico (khác họ), kéo dài thân, đổi màu da.', 'Built from an axolotl model (a different family), body lengthened and repainted.') }),
-  ld('ca-mu-mexico', { uid: '2fabf5db754746b7b81ebfa0bbe99161', len: 0.09, apply: V.caveFish, fwd: '+z',
-    note: n('Dựng từ mô hình cá neon (cùng họ), bỏ mắt và đổi màu.', 'Built from a neon tetra model (same family), eyes removed and repainted.') }),
-  ld('nhen-hang', { uid: '88711ad10ac04174a56f6e9d6f8cb474', flat: true, pre: 60000, len: 0.05, fwd: '-x', apply: V.caveSpider,
-    note: n('Dựng từ bản quét nhện vàng (họ gần), chỉnh bụng và màu.', 'Built from a golden orb weaver scan, a related spider, abdomen and colours changed.') }),
+  ld('ca-mu-mexico', { uid: '2fabf5db754746b7b81ebfa0bbe99161', len: 0.09, apply: X.caveFish, fwd: '+z',
+    note: n('Dựng từ mô hình cá neon (cùng họ), bỏ hẳn hốc mắt và đổi màu.', 'Built from a neon tetra model (same family), eye sockets removed and repainted.') }),
+  ld('nhen-hang', { uid: '88711ad10ac04174a56f6e9d6f8cb474', flat: true, pre: 60000, len: 0.05, fwd: '-x', apply: X.caveSpider,
+    note: n('Dựng từ bản quét nhện vàng (họ gần), chỉnh bụng, chân và màu.', 'Built from a golden orb weaver scan, a related spider, abdomen, legs and colours changed.') }),
   ld('cho-dong-co', { uid: '6b18de09abe1422396c7eb649e76e302', len: 0.35, apply: (doc) => { unskin(doc, 2, 0.5); V.shortTail(doc); },
     note: n('Mô hình cầy thảo nguyên (đúng nhóm loài), giữ một tư thế đứng.', 'Prairie dog model, held in a standing pose.') }),
-  dd('tom-mu-thuy-nhiet', { uid: '097bfa2ffe1c4bc59bdab22c4203991b', flat: true, pre: 100000, len: 0.06, fwd: '-x', apply: V.ventShrimp,
-    note: n('Dựng từ bản quét tôm càng nước ngọt (họ xa hơn), chỉnh giáp, càng và màu.', 'Built from a freshwater prawn scan (a more distant relative), re-shaped and repainted.') }),
   dd('tao-be-khong-lo', { uid: '22f71d83535c41c1bfa12b2d3e64af0e', len: 45,
     ...n('Mô hình minh hoạ tảo bẹ khổng lồ (cây non, thu nhỏ).', 'Illustrative giant kelp model (a young plant).'), apply: async (doc) => {
     await paint(doc, (p, o, d) => [o[0] * 1.35 + 30, o[1] * 1.15 + 16, o[2] * 0.55], { size: 512 });

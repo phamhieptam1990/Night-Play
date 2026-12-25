@@ -5,33 +5,42 @@ const shade = (c, d, p, f = 90, k = 0.55) => { const g = 1 + 0.08 * noise(p, f);
 const warp = (doc, f) => { for (const pr of prims(doc)) { const P = pr.getAttribute('POSITION'), q = [0, 0, 0];
   for (let i = 0; i < P.getCount(); i++) { P.getElement(i, q); P.setElement(i, f(q)); } } };
 
-// Vẹt Amazon mốc: xanh lục, đỉnh đầu xanh xám, vòng mắt trắng, mảng đỏ ở cánh, đuôi ngắn chóp vàng xanh. Đầu +z.
+// Vẹt Amazon mốc: thân mập, cánh ngắn bản rộng, đuôi ngắn đầu vuông, xanh lục, đỉnh đầu xanh lam, vòng mắt trắng nhỏ. Đầu +z.
+const amazonShape = ([x, y, z]) => {
+  let ax = Math.abs(x); const s = Math.sign(x);
+  if (z < 0.05 && ax < 0.17) {   // đuôi: ngắn, xoè ngang, cắt vuông
+    const u = Math.min(1, (0.05 - z) / 0.45);
+    return [x * (1.3 - 0.45 * u), y * (1 - 0.45 * u), Math.max(-0.26, 0.05 + (z - 0.05) * 0.6)];
+  }
+  if (z > 0.46) return [x * 1.3, 0.16 + (y - 0.16) * 1.22, 0.46 + (z - 0.46) * 0.92];                              // đầu to tròn
+  const wing = smooth(0.07, 0.14, ax), k = 1 - wing;
+  if (ax > 0.12) { ax = 0.12 + (ax - 0.12) * 0.66; z = 0.27 + (z - 0.27) * 1.2; }
+  return [s * ax * (1 + 0.55 * k), 0.09 + (y - 0.09) * (1 + 0.42 * k), z];
+};
 async function amazon(doc) {
-  warp(doc, ([x, y, z]) => {
-    if (z > 0.02 || Math.abs(x) > 0.17) return [x, y, z];
-    return [x * (1 + 0.5 * smooth(0, -0.2, z)), y * (1 - 0.35 * smooth(0, -0.3, z)), 0.02 + (z - 0.02) * 0.5];
-  });
-  const body = [92, 142, 62], mealy = [128, 158, 112], dark = [46, 96, 52];
+  warp(doc, amazonShape);
+  const body = [78, 140, 58], mealy = [116, 152, 108], dark = [40, 92, 48];
   await paint(doc, (p, orig, d) => {
     const [x, y, z] = p, ax = Math.abs(x), L = lum(orig), pale = L > 120 && orig[2] > 90 && z > 0.45;
-    if (z > 0.45 && ax < 0.16) {
-      if (pale) {                                                                    // da mặt / mỏ trên của vẹt đỏ
-        if (z > 0.56 && y < 0.17) return shade([150, 138, 118], d, p);                // mỏ
-        const eye = Math.hypot(y - 0.135, z - 0.55);
-        return shade(eye < 0.045 ? [236, 234, 226] : body, d, p);
+    if (z > 0.45 && ax < 0.2) {
+      if (pale || L < 60) {
+        if (z > 0.545 && y < 0.17) return shade(y < 0.11 ? [62, 56, 52] : [176, 160, 132], d, p);                    // mỏ
+        const eye = Math.hypot(y - 0.165, z - 0.545);
+        if (eye < 0.017) return [26, 16, 12];
+        if (eye < 0.034) return [240, 238, 230];
       }
-      if (L < 60) return z > 0.56 && y < 0.14 ? shade([64, 58, 54], d, p) : orig;
-      return shade(y > 0.18 ? mix([118, 160, 158], [204, 190, 80], smooth(0.56, 0.62, z) * 0.4) : body, d, p);
+      return shade(y > 0.2 ? [44, 132, 176] : y > 0.14 ? [62, 146, 118] : [92, 158, 70], d, p, 90, 0.3);
     }
-    if (orig[0] < 130 && orig[1] < 130 && Math.abs(orig[0] - orig[1]) < 25 && y < 0.02 && ax < 0.2 && z > 0.18 && z < 0.42) return null;   // chân
-    if (z < 0.02 && ax < 0.2) return shade(z < -0.19 ? [178, 196, 70] : body, d, p);   // đuôi
-    if (ax > 0.14) {
-      if (ax > 0.24 && ax < 0.5 && z < 0.24) return shade([190, 46, 34], d, p);         // mảng đỏ cánh
-      if (ax > 0.66 || z < 0.17) return shade(mix(dark, [44, 72, 118], smooth(0.62, 0.92, ax)), d, p, 90, 0.7);
-      return shade(body, d, p);
+    if (orig[0] < 130 && orig[1] < 130 && Math.abs(orig[0] - orig[1]) < 25 && y < -0.02 && ax < 0.2 && z > 0.18 && z < 0.42) return null;   // chân
+    if (z < 0.05 && ax < 0.3) return shade(z < -0.1 ? [186, 204, 64] : body, d, p, 90, 0.3);                           // đuôi, chóp vàng xanh
+    if (ax > 0.17) {
+      if (ax > 0.25 && ax < 0.29 && z < 0.17) return shade([186, 44, 34], d, p);                                        // mảng đỏ nhỏ ở cánh
+      if (ax > 0.46 || z < 0.14) return shade(mix(dark, [40, 62, 128], smooth(0.5, 0.65, ax)), d, p, 90, 0.5);
+      return shade(body, d, p, 90, 0.35);
     }
-    return shade(y > 0.12 ? mealy : [116, 164, 70], d, p);
+    return shade(y > 0.14 ? mealy : [112, 166, 68], d, p, 90, 0.3);
   }, { size: 512, blur: 3 });
+  for (const m of doc.getRoot().listMaterials()) m.setAlphaMode('OPAQUE');   // ảnh đuôi cắt rãnh theo alpha → đuôi vuông liền
 }
 
 // --- chim lội: mô hình đứng, đầu -x, đáy chân y ≈ -100, giữa thân z ≈ 436 ---

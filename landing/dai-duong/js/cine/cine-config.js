@@ -50,8 +50,6 @@ export const SPECIES = {
   'ca-quy-den': { depth: 1500, clip: /defualt|default/i },
   'muc-ma-ca-rong': { body: 'soft' },
   'ca-nuot-chung': { depth: 1800, light: [4.6, 7] },
-  'tom-mu-thuy-nhiet': { nearFloor: true, depth: 2500, smooth: true, rough: 0.85, light: [2.4, 4.5], note: { vi: 'Dựng từ bản quét tôm càng nước ngọt (họ xa hơn), chỉnh giáp, càng và màu.',
-    en: 'Built from a freshwater prawn scan (a more distant relative), re-shaped and repainted.' } },
   'tao-be-khong-lo': { floor: true, depth: 14, note: { vi: 'Mô hình minh hoạ tảo bẹ khổng lồ (cây non, thu nhỏ).',
     en: 'Illustrative giant kelp model (a young plant).' } }
 };

@@ -318,8 +318,8 @@
  {
   "speciesId": "dai-bang-vuong-mien",
   "file": "dai-bang-vuong-mien.glb",
-  "tris": 19494,
-  "sizeKB": 837,
+  "tris": 19606,
+  "sizeKB": 846,
   "animations": [],
   "size": [
    0.979,
@@ -412,15 +412,15 @@
  {
   "speciesId": "ga-loi-trang",
   "file": "ga-loi-trang.glb",
-  "tris": 19500,
-  "sizeKB": 833,
+  "tris": 19998,
+  "sizeKB": 708,
   "animations": [],
   "size": [
    0.34,
-   0.849,
-   1.354
+   0.775,
+   1.544
   ],
-  "scale": 0.81239,
+  "scale": 0.71239,
   "forward": "+z",
   "scaleMeters": 1.1,
   "spanMeters": 1.1,
@@ -861,7 +861,7 @@
   "speciesId": "vet-amazon",
   "file": "vet-amazon.glb",
   "tris": 1136,
-  "sizeKB": 92,
+  "sizeKB": 90,
   "animations": [
    "Armature|Fly01",
    "Armature|Iddle",
@@ -869,8 +869,8 @@
   ],
   "size": [
    200,
-   99.326,
-   46.046
+   130.143,
+   74.618
   ],
   "scale": 0.002,
   "forward": "+z",

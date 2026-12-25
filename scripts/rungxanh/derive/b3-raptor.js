@@ -1,6 +1,6 @@
 // Đợt B3: chim săn mồi dựng từ mô hình đại bàng bay (Pigcraft, cùng họ Accipitridae).
 // Mô hình gốc: đầu về -z (z < -0.22), đuôi z > -0.03, sải cánh dọc x (±0.49) vểnh chữ V, mỏ z < -0.31.
-const { noise, lum, mix, smooth, cut, prims } = require('./lib.js'), { snapshot, bake } = require('./bake.js');
+const { noise, lum, mix, smooth, cut, prims } = require('./lib.js'), { snapshot, bake } = require('./bake.js'), { addMesh } = require('./b3-geo.js');
 const shade = (c, d, p, k = 0.55) => { const g = 1 + 0.08 * noise(p, 90); return c.map((v) => v * (1 - k + k * d) * g); };
 const warp = (doc, f) => { for (const pr of prims(doc)) { const P = pr.getAttribute('POSITION'), q = [0, 0, 0];
   for (let i = 0; i < P.getCount(); i++) { P.getElement(i, q); P.setElement(i, f(q)); } } };
@@ -78,35 +78,44 @@ const bearded = (doc) => raptor(doc, (p, z, d, o) => {
   return shade(z.under ? [46, 38, 36] : noise(p, 110) > 0.45 ? [120, 116, 112] : slate, d, p, 0.6);
 }, (x) => glide(x, 0.65, 0.2, 1.5));
 
-// mào lông trên gáy: vài phiến mỏng
+// Mào: chùm lông dẹt có bề dày mọc từ gáy, xoè quạt và dựng cao, đầu lông điểm trắng (thêm sau khi nướng để không bị giảm lưới)
 function crest(doc) {
-  const P = [], N = [], I = [], U = [], buf = doc.getRoot().listBuffers()[0], src = prims(doc)[0];
-  for (let k = -2; k <= 2; k++) {
-    const b = [k * 0.006, -0.178 - Math.abs(k) * 0.003, -0.245], tip = [k * 0.016, -0.128 - Math.abs(k) * 0.008, -0.212], i = P.length / 3;
-    P.push(b[0] - 0.005, b[1], b[2] - 0.006, b[0] + 0.005, b[1], b[2] + 0.012, ...tip);
-    for (let j = 0; j < 3; j++) { N.push(1, 0, 0); U.push(0.001, 0.001); }
-    I.push(i, i + 1, i + 2, i, i + 2, i + 1);
+  let top = -1e9;
+  for (const p of prims(doc)) { const P = p.getAttribute('POSITION');
+    for (let i = 0; i < P.getCount(); i++) { const [x, y, z] = P.getElement(i, []); if (z > -0.285 && z < -0.235 && Math.abs(x) < 0.03) top = Math.max(top, y); } }
+  const dark = { V: [], I: [] }, tip = { V: [], I: [] };
+  const spindle = (M, a, b, w, t) => {   // hình thoi 4 cạnh từ a đến b, rộng cả khi nhìn ngang (t) lẫn nhìn thẳng (w)
+    const i = M.V.length / 3, m = a.map((v, k) => v + (b[k] - v) * 0.55), l = Math.hypot(b[1] - a[1], b[2] - a[2]) || 1;
+    const py = (b[2] - a[2]) / l * t, pz = -(b[1] - a[1]) / l * t;
+    M.V.push(...a, m[0] - w, m[1], m[2], m[0], m[1] + py, m[2] + pz, m[0] + w, m[1], m[2], m[0], m[1] - py, m[2] - pz, ...b);
+    for (let j = 0; j < 4; j++) M.I.push(i, i + 1 + j, i + 1 + ((j + 1) % 4), i + 5, i + 1 + ((j + 1) % 4), i + 1 + j);
+  };
+  for (let k = -3; k <= 3; k++) {
+    const long = 0.165 - Math.abs(k) * 0.014 + (k % 2 ? -0.014 : 0.006);
+    const a = [k * 0.007, top - 0.012 - Math.abs(k) * 0.002, -0.276], dir = [k * 0.2, 0.9, k % 2 ? 0.4 : -0.06], l = Math.hypot(...dir);
+    const b = a.map((v, j) => v + (dir[j] / l) * long), c = a.map((v, j) => v + (b[j] - v) * 0.7);
+    spindle(dark, a, c.map((v, j) => v + (b[j] - v) * 0.2), 0.0115, 0.0095);
+    spindle(tip, c, b, 0.009, 0.008);
   }
-  const a = (t, arr) => doc.createAccessor().setType(t).setArray(arr).setBuffer(buf);
-  const prim = doc.createPrimitive().setMaterial(src.getMaterial()).setIndices(a('SCALAR', new Uint32Array(I)))
-    .setAttribute('POSITION', a('VEC3', new Float32Array(P))).setAttribute('NORMAL', a('VEC3', new Float32Array(N))).setAttribute('TEXCOORD_0', a('VEC2', new Float32Array(U)));
-  doc.getRoot().listMeshes()[0].addPrimitive(prim);
+  addMesh(doc, 'mao', dark.V, dark.I, { color: [150, 92, 54] });
+  addMesh(doc, 'mao-ngon', tip.V, tip.I, { color: [34, 24, 20] });
 }
 
-// Đại bàng vương miện: lưng xám nâu sẫm, ngực bụng khoang trắng–nâu đỏ–đen, nách cánh nâu đỏ, lông bay khoang, có mào.
+// Đại bàng vương miện: lưng xám đen, ngực bụng và chân trắng vằn đen đậm, lót cánh khoang đen trắng (nách nâu đỏ), đuôi vằn rộng, mào cao.
 const crowned = async (doc) => {
-  crest(doc);
   await raptor(doc, (p, z, d, o) => {
-    const [x, y, zz] = p, back = [58, 52, 52], rufous = [176, 98, 48], white = [224, 214, 196], black = [30, 24, 22];
-    const bar = Math.sin(zz * 320 + 5 * noise(p, 45));
-    if (y > -0.178 && zz < -0.2 && Math.abs(x) < 0.04) return shade([52, 38, 30], d, p);                  // mào
-    if (z.k === 'bill') return shade([44, 42, 44], d, p);
-    if (z.k === 'cere' || z.k === 'foot') return shade([214, 178, 60], d, p, 0.4);
-    if (z.k === 'head') return eye(p, o) ? [200, 150, 30] : shade(z.under && zz > -0.27 ? mix(rufous, black, 0.35) : [92, 68, 50], d, p, 0.4);
-    if (z.k === 'body') return shade(!z.under ? back : bar > 0.35 ? black : noise(p, 55) > 0.15 ? rufous : white, d, p, 0.4);
-    if (z.k === 'tail') return shade(Math.sin(zz * 190) > 0.1 ? black : [138, 132, 124], d, p, 0.4);
-    if (z.k === 'flight') return shade(z.under ? (Math.sin(zz * 210 + Math.abs(x) * 40) > 0.3 || Math.abs(x) > 0.43 ? black : [190, 184, 172]) : [44, 40, 40], d, p, 0.45);
-    return shade(z.under ? (noise(p, 75) > 0.3 ? black : rufous) : back, d, p, 0.5);
-  }, (x) => glide(x, 0.5, 0.4));
+    const [x, y, zz] = p, ax = Math.abs(x), back = [44, 42, 48], rufous = [168, 96, 52], white = [240, 236, 224], black = [24, 20, 22];
+    const bar = Math.sin(zz * 330 + 2.2 * noise(p, 40) + ax * 60);
+    if (z.k === 'bill') return shade([40, 40, 46], d, p);
+    if (z.k === 'cere' || z.k === 'foot') return shade([222, 184, 56], d, p, 0.4);
+    if (z.k === 'head') return eye(p, o) ? [236, 184, 30] : shade(z.under && zz > -0.27 ? mix(rufous, black, 0.4) : [66, 50, 42], d, p, 0.4);
+    if (z.k === 'body') return shade(!z.under && y > -0.3 ? back : bar > 0.05 ? black : white, d, p, 0.25);
+    if (z.k === 'tail') return shade(Math.sin(zz * 130) > 0 ? black : [176, 172, 164], d, p, 0.3);
+    if (z.k === 'flight') return shade(z.under ? (Math.sin(zz * 200 + ax * 40) > 0.1 || ax > 0.44 ? black : white) : back, d, p, 0.35);
+    if (!z.under) return shade(back, d, p, 0.5);
+    return shade(ax < 0.13 ? (bar > 0.3 ? black : rufous) : noise(p, 70) > 0.05 ? black : white, d, p, 0.35);
+  }, (x) => { glide(x, 0.5, 0.4); warp(x, ([a, b, c]) => { const k = smooth(-0.21, -0.245, c) * (Math.abs(a) < 0.07 && b < -0.1 ? 1 : 0);
+    return [a * (1 + 0.18 * k), -0.19 + (b + 0.19) * (1 + 0.18 * k), c]; }); });
+  crest(doc);
 };
 module.exports = { blackKite, blackEagle, bearded, crowned };

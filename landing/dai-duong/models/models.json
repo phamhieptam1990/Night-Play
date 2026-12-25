@@ -1027,31 +1027,5 @@
    1.745,
    0.787
   ]
- },
- {
-  "speciesId": "tom-mu-thuy-nhiet",
-  "file": "tom-mu-thuy-nhiet.glb",
-  "tris": 19487,
-  "sizeKB": 769,
-  "animations": [],
-  "size": [
-   7.891,
-   4.552,
-   4.844
-  ],
-  "scale": 0.0076,
-  "forward": "-x",
-  "scaleMeters": 0.06,
-  "spanMeters": 0.06,
-  "built": true,
-  "note": "Dựng từ bản quét tôm càng nước ngọt (họ xa hơn), chỉnh giáp, càng và màu.",
-  "noteEn": "Built from a freshwater prawn scan (a more distant relative), re-shaped and repainted.",
-  "author": "ffish.asia / floraZia.com",
-  "license": "CC0",
-  "sourceUrl": "https://sketchfab.com/3d-models/cc0-flat-tailed-freshwater-shrimp-097bfa2ffe1c4bc59bdab22c4203991b",
-  "url": "https://sketchfab.com/3d-models/cc0-flat-tailed-freshwater-shrimp-097bfa2ffe1c4bc59bdab22c4203991b",
-  "title": "CC0 ヒラテテナガエビ 🦐 ♀ Flat-tailed Freshwater Shrimp",
-  "modified": true,
-  "attribution": "\"CC0 ヒラテテナガエビ 🦐 ♀ Flat-tailed Freshwater Shrimp\" by ffish.asia / floraZia.com (https://sketchfab.com/3d-models/cc0-flat-tailed-freshwater-shrimp-097bfa2ffe1c4bc59bdab22c4203991b) is licensed under CC0 (đã chỉnh sửa / modified)"
  }
 ]

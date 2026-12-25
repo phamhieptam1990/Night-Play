@@ -1,5 +1,15 @@
 # Tìm / dựng mô hình 3D cho loài chưa có (việc B1, nhóm loài Việt Nam)
 
+## B3 sửa sau duyệt (25/12, chưa commit/deploy)
+- [x] dai-bang-vuong-mien: thêm mào (addMesh sau khi nướng), bụng/chân vằn đen trắng, lưng sẫm, đuôi vằn (derive/b3-raptor.js).
+- [x] ga-loi-trang: cắt đuôi gà trống, thêm đuôi lông dài + khối mông, mặt đỏ, thân nghiêng ngang (derive/b3-fix.js).
+- [x] vet-amazon: thân mập, đầu xanh, vòng mắt nhỏ, đuôi ngắn vuông; phim cho ĐẬU (clip Iddle) thay vì bay.
+- [x] nhen-hang: chân dày + ngắn, bụng to, nâu đỏ bóng; phim treo lơ lửng trên nền vách tối, cú nhìn từ trên.
+- [x] ca-mu-mexico: là phẳng hốc mắt, nhãn cầu cũ thành da đục; hồng nhạt. [x] kyong-mu-texas: đầu dẹt, thân/chân mảnh, mang nhỏ, mắt hai chấm.
+- [x] tom-mu-thuy-nhiet: GỠ mô hình, về ảnh thật (dựng đàn từ tôm càng nhìn như hải cẩu, tương phản gắt). Đừng thử lại bằng nguồn này.
+- Đồ dùng chung: derive/b3-geo.js. Ảnh duyệt: luu-phien-24-12/anh/b3-sua.jpg.
+- Đã kiểm: check-data RX/LĐ/ĐD đạt; check-cine 6 loài 375x553 + 1440x900 (chỉ còn 404 tab-fit.js); check-cine-flow ĐD mobile/desk FAIL=0.
+
 ## B3, LÀM TIẾP TỪ ĐÂY (25/12, chưa commit/deploy)
 - Mã: `scripts/rungxanh/build-b3.js [id…]` + derive/{picks-b3,b3-cat,b3-raptor,b3-birds,paint,holes,neck}.js. Tệp tải: luu-phien-24-12/tim-3d-b3/<8 ký tự uid>/.
 - [x] Sửa: cò trắng (thay đoạn cổ bằng ống liền, derive/neck.js), sóc bay BT (bịt lỗ + lật tam giác: scripts/bautroi/fix-mesh.js).
