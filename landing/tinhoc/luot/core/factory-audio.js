@@ -14,7 +14,8 @@ export function createAudio(SOUNDS, ambient = {}) {
     for (let i = 0, s = 9; i < d.length; i++) { s = (s * 16807) % 2147483647; d[i] = s / 1073741824 - 1; }
     return noiseBuf;
   }
-  /* bộ dụng cụ gắn vào một đầu ra: tone(f, trễ, dài, {type, vol, to}), hiss(f, trễ, dài, {vol, q, type, to}) */
+  /* bộ dụng cụ gắn vào một đầu ra: tone(f, trễ, dài, {type, vol, to}), hiss(f, trễ, dài, {vol, q, type, to}),
+     wave(hàm pha 0..1 -> -1..1, trễ, dài, {hz, vol}) = phát đúng một chu kì tự vẽ, lặp ở tần số hz */
   const kit = (to0) => ({
     tone(f, t, d, { type = "sine", vol = 0.1, to } = {}) {
       const o = ac.createOscillator(), g = ac.createGain(), at = ac.currentTime + t;
@@ -27,6 +28,20 @@ export function createAudio(SOUNDS, ambient = {}) {
       o.connect(g).connect(to0);
       o.start(at);
       o.stop(at + d + 0.02);
+    },
+    wave(fn, t, d, { hz = 220, vol = 0.12 } = {}) {
+      const n = Math.round(ac.sampleRate / hz), buf = ac.createBuffer(1, n, ac.sampleRate), data = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) data[i] = fn(i / n);
+      const s = ac.createBufferSource(), g = ac.createGain(), at = ac.currentTime + t;
+      s.buffer = buf;
+      s.loop = true;
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.exponentialRampToValueAtTime(vol, at + 0.03);
+      g.gain.setValueAtTime(vol, at + d - 0.08);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + d);
+      s.connect(g).connect(to0);
+      s.start(at);
+      s.stop(at + d + 0.02);
     },
     hiss(f, t, d, { vol = 0.1, q = 1, type = "bandpass", to } = {}) {
       const s = ac.createBufferSource(), flt = ac.createBiquadFilter(), g = ac.createGain(), at = ac.currentTime + t;

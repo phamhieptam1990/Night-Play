@@ -1,0 +1,16 @@
+/* Trạm tin: nền gạch nâu đêm, đèn ngọc; chữ trắng. */
+body { background: radial-gradient(120% 70% at 50% 8%, #8a4a36 0%, #47231f 46%, #1c0d0a 100%); }
+.cap { top: calc(env(safe-area-inset-top) + 56px); }
+.cap::before { content: ""; position: absolute; z-index: -1; inset: -12px -48px; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+  background: linear-gradient(rgba(32,12,8,0), rgba(32,12,8,.86) 12px, rgba(32,12,8,.86) calc(100% - 12px), rgba(32,12,8,0)); }
+.hot.wide { border-radius: 14px; }
+.hot.wide::after { border-radius: 14px; }
+.hot:focus-visible { outline: 3px solid #7ff0ff; outline-offset: -2px; }
+@media (orientation: portrait) and (max-height: 620px) {
+  .cap { top: calc(env(safe-area-inset-top) + 6px); left: 62px; right: 62px; min-height: 48px; font-size: 1.05rem; display: flex; align-items: center;
+    justify-content: center; }
+}
+body.book .cap { display: none; }
+.acts .act { min-width: 46px; }

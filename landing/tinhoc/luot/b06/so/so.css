@@ -1,0 +1,40 @@
+/* Sổ bài 6 là xưởng ảnh xanh đêm. Chỉ áp cho #so của bài này. */
+#so[data-book="b06"] { --ink: #10283c; --gold: #ffd36b; }
+#so[data-book="b06"] .so-head::before { background: linear-gradient(rgba(12,32,46,.92) 0, rgba(12,32,46,.88) calc(100% - 130px),
+  rgba(12,32,46,.78) calc(100% - 96px), rgba(12,32,46,.52) calc(100% - 66px), rgba(12,32,46,.2) calc(100% - 34px), rgba(12,32,46,0) 100%); }
+#so[data-book="b06"] .so-foot::before { background: linear-gradient(rgba(12,32,46,0) 0, rgba(12,32,46,.4) 30px,
+  rgba(12,32,46,.82) 58px, rgba(12,32,46,.93) 84px, rgba(12,32,46,.96) 100%); }
+#so[data-book="b06"].short:not(.wide) .so-head::before { bottom: -26px; background: linear-gradient(rgba(12,32,46,.93) 0,
+  rgba(12,32,46,.86) calc(100% - 34px), rgba(12,32,46,.4) calc(100% - 14px), rgba(12,32,46,0) 100%); }
+#so[data-book="b06"].short:not(.wide) .so-foot::before { background: linear-gradient(rgba(12,32,46,0) 0, rgba(12,32,46,.82) 10px,
+  rgba(12,32,46,.94) 100%); }
+#so[data-book="b06"].wide::before { background: linear-gradient(90deg, rgba(12,32,46,.9) 0, rgba(12,32,46,.86) 38%,
+  rgba(12,32,46,.6) 46%, rgba(12,32,46,.18) 55%, rgba(12,32,46,0) 62%); }
+#so[data-book="b06"].wide .so-head::before, #so[data-book="b06"].wide .so-foot::before { display: none; }
+#so[data-book="b06"] .so-sub { color: #e3f6ff; }
+#so[data-book="b06"] .so-find::placeholder { color: #e3f6ff; }
+#so[data-book="b06"] .so-pick, #so[data-book="b06"] .so-answer, #so[data-book="b06"] .so-count,
+#so[data-book="b06"] .so-nav .nb, #so[data-book="b06"] .so-ic, #so[data-book="b06"] .so-why, #so[data-book="b06"] .so-ghost {
+  background: rgba(30,78,98,.95); }
+#so[data-book="b06"] .so-pick[aria-pressed="true"], #so[data-book="b06"] .nb.go { background: #ffd36b; color: var(--ink); }
+#so[data-book="b06"] .so-why[aria-pressed="true"] { background: #9ff3ff; color: var(--ink); }
+#so[data-book="b06"] .so-answers.done .so-answer.is { background: #ffd36b; color: var(--ink); }
+#so[data-book="b06"] .so-cell { color: #fff; }
+#so[data-book="b06"] .so-cell.lit { color: #241200; }
+#so[data-book="b06"].short:not(.wide) .so-kick { min-height: 46px; }
+#so[data-book="b06"].short:not(.wide) .so-answer { flex: 1 1 4em; min-height: 46px; padding: 0 4px; font-size: 1.0625rem; }
+#so[data-book="b06"]:not(.wide) .so-name:not(.long):not(.small) { font-size: min(3rem, 11.5vw, 8vh); }
+@media (max-width: 340px) { #so[data-book="b06"]:not(.wide) .so-name.small { font-size: 1.375rem; white-space: nowrap; padding: 0 96px 0 56px; } }
+/* phóng 200% ở máy 320: chữ xuống dòng, hàng nút được gập */
+@media (max-width: 240px) {
+  #so[data-book="b06"] .so-picks, #so[data-book="b06"] .so-answers { flex-wrap: wrap; }
+  #so[data-book="b06"] .so-pick, #so[data-book="b06"] .so-answer { white-space: normal; min-width: 0; max-width: 100%; }
+  #so[data-book="b06"] .so-name.small, #so[data-book="b06"] .so-name.long, #so[data-book="b06"] .so-kick {
+    white-space: normal; padding: 0 4px; font-size: 1.125rem; overflow-wrap: anywhere; margin-top: 48px; }
+}
+@media (max-width: 240px) { #so[data-book="b06"]:not(.wide) .so-name.small { white-space: normal; padding: 0 4px; font-size: 1.125rem; } }
+/* mục lục và trang cuối: tủ ngăn kéo sáng màu, chuyển sắc không được phủ lên ngăn */
+#so[data-book="b06"][data-kind="end"] .so-foot::before { display: none; }
+#so[data-book="b06"].wide[data-kind="end"]::before, #so[data-book="b06"].wide[data-kind="toc"]::before {
+  background: linear-gradient(90deg, rgba(12,32,46,.92) 0, rgba(12,32,46,.8) 34%, rgba(12,32,46,0) 44%); }
+#so[data-book="b06"][data-kind="toc"] .so-name { margin-bottom: 8px; }

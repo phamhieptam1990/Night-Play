@@ -1,6 +1,7 @@
 # Đợt 1 - thế giới D "Vườn robot": b19, b17, b21
 
 ## LÀM TIẾP TỪ ĐÂY
+- b21 XONG 2026-12-25, CHỜ DUYỆT (ảnh /Users/lap60775/a4b/luu-phien-24-12/anh/b21-du.jpg). Đạt: gate 475 lượt 10 cỡ x fs1/fs4 (0 lỗi), walk + sotay 6 cỡ, extra-b21 (134 chương trình khớp python3), fs-squeeze, inclusive P1:0 P2:0. Chưa nghe tai, chưa máy thật.
 - b19 sửa góp ý: xong. b17: xong, CHỜ DUYỆT. Xong b17 thì DỪNG (chưa được giao b21). Ảnh: /Users/lap60775/a4b/luu-phien-24-12/anh/{b17-du,b19-sua}.jpg
 - Đạt: check-py 3813/0; extra-b17 (350 chương trình khớp python3), extra-b19, extra-b20; walk b17 390x844, 375x553, 844x390, 768x1024, 1024x768; walk b19, b20; sotay b17/b19/b20; fs-squeeze + inclusive P1:0 P2:0 (b17, b19).
 - gate: b17 440 lượt 9 cỡ fs1+fs4, lỗi duy nhất (sổ đề 1 máy 320) đã sửa, chạy lại đạt. b19 còn báo 4.46 ở ô trang hết sổ: ĐO SAI (chỉ hàng điểm ảnh cuối của khung chữ chạm mép ô, 16/17 hàng đạt 14.6).
@@ -39,3 +40,19 @@
 | "123" * 3, "Hà Nội" + " Việt Nam" | 6 | ops |
 | Thiếu dấu *: print((13 + 45**2)(30//12 - 5/2)) báo lỗi | - | quiz1, bản chữ |
 | Nhiều biến, print nhiều giá trị (thẻ tuổi, tên, điểm; gửi bạn) | 7 | - |
+
+## Bảng đối chiếu b21 (ý bài gốc lop-10/lessons/b21.js | cảnh chơi | trang sổ b21/so)
+| Ý bài gốc | Cảnh | Trang sổ |
+|---|---|---|
+| while: còn đúng thì lặp, số vòng không biết trước (rót nước tới khi đầy) | 1 (chạm từng gáo, đổi cỡ gáo) | while |
+| Kiểm tra điều kiện TRƯỚC mỗi vòng | 2 (đèn True/False, hỏi 5 tưới 4) | check, flow |
+| while không chạy lần nào | 3 (bồn đã 15) | check (n = 15) |
+| Biến phải đổi, không thì lặp vô hạn (k = k + 7; ví dụ Vô hạn) | 4 (gỡ dòng, ao tràn, PHANH) | forever, quiz2 |
+| break thoát ngay (bài gốc nói mà không ví dụ; nay thực hành) | 5 (chìa khoá, bỏ/gắn break) | break, quiz3 |
+| so với for | 6 (sọt 24 quả, nút while/for) | forwhile |
+| chr(k), end=" ", xuống dòng mỗi 10 chữ (ví dụ A-Z) | 7 (i % {10,13,7}) | chr |
+| Ba cấu trúc tuần tự, rẽ nhánh, lặp | 8 (xếp 3 khối thành đường đua; đố bạn) | three |
+| Lưu đồ vòng lặp | - | flow (lưu đồ 3D, S, k đổi từng bước) |
+| S=0, k=1, while k<20 ra 24; k<100 ra 750 | - | while (L = 20, 40, 100), bản chữ |
+| Tổng số chẵn tới 100 (ví dụ Chẵn) | - | bản chữ (2550) |
+| Bản in một trang / đọc chữ khi không có WebGL | - | sotay.js |
