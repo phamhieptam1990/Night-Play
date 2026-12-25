@@ -36,7 +36,7 @@ Chỉ chạy kiểm phần vừa sửa. Opus xem tối đa 1 ảnh ghép mỗi v
 2. [x] XONG, đã commit trên máy (nhánh vu-tru-dien-anh), chờ user cho deploy (thanh tab giữa đã có trên web từ sáng 25/12; bản máy thêm: không WebGL gọn, bong bóng không đè): Vũ Trụ ngang, thanh tab giữa + không WebGL (game-hemattroi, ảnh anh/vutru-ngang.jpg)
 3. [ ] Tin học (game-tinhoc). User 25/12 23:25: "làm từ bài 20 trở về cuối" → LÀM TRƯỚC b22 đến b34; b11 dở (STATE-TINHOC-DOT1-B.md), b08, b10, b02, b07, b12-b16, b18 để SAU. Đã xong: b20, b21, b06, b01.
    ĐANG CHẠY: b22+b23 (docs/STATE-TINHOC-E.md) và b26+b27 (docs/STATE-TINHOC-F.md). Kế: b24, b25 | b28, b29, b30 | b31, b32, b34 | b33 (cần bàn vẽ của nhóm C, làm cuối). Xong bài nào Opus xem ảnh + commit trên máy bài đó.
-4. [ ] B3 đã commit trên máy (daiduong, KHÔNG deploy). Vòng sửa: cá mù, nhện hang, gà lôi, kỳ giông Texas đạt; tôm miệng phun về ảnh thật. ĐANG CHẠY: trả đại bàng vương miện + vẹt Amazon về ảnh thật (mào như ăng-ten, vẹt khối cứng sai màu). Còn: đo lại Bầu Trời 1440x900 DPR2 khi máy rảnh (p95 <= 20 ms).
+4. [x] B3 XONG, đã commit trên máy (daiduong, KHÔNG deploy): 27 loài 3D mới, ba loài về ảnh thật (tôm miệng phun, đại bàng vương miện, vẹt Amazon). Còn: đo lại Bầu Trời 1440x900 DPR2 khi máy rảnh (p95 <= 20 ms).
 5. [x] XONG, đã commit ở tom-giong, CHỜ USER cho deploy + thử iPhone 11: Trại Tôm hết giật con tôm trang chủ (game-tom, STATE-TRAI-TOM.md dòng cuối)
 6. [ ] Sáng: báo user kèm ảnh, nói rõ cái nào chưa đạt. Hỏi deploy.
 

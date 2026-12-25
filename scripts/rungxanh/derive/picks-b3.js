@@ -36,11 +36,8 @@ module.exports = [
     note: n('Dựng từ bản quét ếch cây rừng Nhật Bản (cùng họ Rhacophoridae), vẽ lại màu da.', 'Built from a scan of a Japanese tree frog (same family), repainted.') })
   ,
   rx('dai-bang-den', { ...eagle, len: 0.75, span: 1.6, apply: R.blackEagle }),
-  rx('dai-bang-vuong-mien', { ...eagle, len: 0.9, span: 1.7, apply: R.crowned }),
   bt('dieu-hau-den', { ...eagle, len: 1.45, apply: R.blackKite }),
   bt('ken-ken-rau', { ...eagle, len: 2.7, apply: R.bearded }),
-  rx('vet-amazon', { from: ['rung-xanh', 'vet-do-ara'], len: 0.4, span: 0.62, fwd: '+z', apply: B.amazon,
-    note: n('Dựng từ mô hình vẹt đỏ Nam Mỹ (họ gần), rút ngắn đuôi và tô màu vẹt Amazon.', 'Built from a scarlet macaw model, a close relative, tail shortened and repainted.') }),
   bt('choat-moi-thang-duoi-van', { ...wader(['Bản quét mẫu vật đúng loài (Bảo tàng Auckland), tô lại màu lông.', 'Scan of the same species (Auckland Museum), repainted.']), len: 0.4, apply: B.godwit }),
   bt('choat-lon-mo-vang', { ...wader(near), len: 0.32, apply: B.greenshank }),
   bt('re-mo-thia', { ...wader(near), len: 0.16, apply: B.spoonbilled }),

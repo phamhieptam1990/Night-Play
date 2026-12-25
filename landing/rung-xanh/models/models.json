@@ -316,32 +316,6 @@
   "attribution": "\"Harpy Eagle\" by G-Box (https://sketchfab.com/3d-models/harpy-eagle-3ced481e50d24b38a87406708cb7a2c4) is licensed under CC BY 4.0"
  },
  {
-  "speciesId": "dai-bang-vuong-mien",
-  "file": "dai-bang-vuong-mien.glb",
-  "tris": 19606,
-  "sizeKB": 846,
-  "animations": [],
-  "size": [
-   0.979,
-   0.444,
-   0.526
-  ],
-  "scale": 0.91967,
-  "forward": "-z",
-  "scaleMeters": 0.9,
-  "spanMeters": 1.7,
-  "built": true,
-  "note": "Dựng từ mô hình đại bàng (cùng họ), vẽ lại màu lông và chỉnh dáng.",
-  "noteEn": "Built from an eagle model (same family), repainted and re-shaped.",
-  "author": "Pigcraft",
-  "license": "CC BY 4.0",
-  "sourceUrl": "https://sketchfab.com/3d-models/eagle-neutral-flying-pose-1d1ca28411b942038ee0a5bd66e11417",
-  "url": "https://sketchfab.com/3d-models/eagle-neutral-flying-pose-1d1ca28411b942038ee0a5bd66e11417",
-  "title": "Eagle Neutral Flying Pose",
-  "modified": true,
-  "attribution": "\"Eagle Neutral Flying Pose\" by Pigcraft (https://sketchfab.com/3d-models/eagle-neutral-flying-pose-1d1ca28411b942038ee0a5bd66e11417) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
- },
- {
   "speciesId": "de-men",
   "file": "de-men.glb",
   "tris": 19996,
@@ -856,36 +830,6 @@
   "title": "Toucan",
   "attribution": "\"Toucan\" by SidewalkNZ (https://sketchfab.com/3d-models/toucan-77a6b9af1ae5436899ef258aebd677c2) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)",
   "modified": true
- },
- {
-  "speciesId": "vet-amazon",
-  "file": "vet-amazon.glb",
-  "tris": 1136,
-  "sizeKB": 90,
-  "animations": [
-   "Armature|Fly01",
-   "Armature|Iddle",
-   "Armature|Iddle01"
-  ],
-  "size": [
-   200,
-   130.143,
-   74.618
-  ],
-  "scale": 0.002,
-  "forward": "+z",
-  "scaleMeters": 0.4,
-  "spanMeters": 0.62,
-  "built": true,
-  "note": "Dựng từ mô hình vẹt đỏ Nam Mỹ (họ gần), rút ngắn đuôi và tô màu vẹt Amazon.",
-  "noteEn": "Built from a scarlet macaw model, a close relative, tail shortened and repainted.",
-  "author": "Mateus Schwaab",
-  "license": "CC BY 4.0",
-  "sourceUrl": "https://sketchfab.com/3d-models/scarlet-macaw-0bb61160866b4811bd79b6d11e3d8907",
-  "url": "https://sketchfab.com/3d-models/scarlet-macaw-0bb61160866b4811bd79b6d11e3d8907",
-  "title": "Scarlet Macaw",
-  "modified": true,
-  "attribution": "\"Scarlet Macaw\" by Mateus Schwaab (https://sketchfab.com/3d-models/scarlet-macaw-0bb61160866b4811bd79b6d11e3d8907) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
  },
  {
   "speciesId": "vet-do-ara",

@@ -1854,9 +1854,7 @@
    "vnRedList": null,
    "move": "fly",
    "bioluminescent": false,
-   "has3d": true,
-   "model": "vet-amazon.glb",
-   "modelNote": {"vi": "Dựng từ mô hình vẹt đỏ Nam Mỹ (họ gần), rút ngắn đuôi và tô màu vẹt Amazon.", "en": "Built from a scarlet macaw model, a close relative, tail shortened and repainted."},
+   "has3d": false,
    "sound": "vet-amazon",
    "facts": {
     "vi": [
@@ -2383,9 +2381,7 @@
    "vnRedList": null,
    "move": "fly",
    "bioluminescent": false,
-   "has3d": true,
-   "model": "dai-bang-vuong-mien.glb",
-   "modelNote": {"vi": "Dựng từ mô hình đại bàng (cùng họ), vẽ lại màu lông và chỉnh dáng.", "en": "Built from an eagle model (same family), repainted and re-shaped."},
+   "has3d": false,
    "sound": null,
    "facts": {
     "vi": [

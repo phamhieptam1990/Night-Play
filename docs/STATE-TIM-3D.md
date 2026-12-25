@@ -1,6 +1,7 @@
 # Tìm / dựng mô hình 3D cho loài chưa có (việc B1, nhóm loài Việt Nam)
 
 ## B3 sửa sau duyệt (25/12, chưa commit/deploy)
+- [x] dai-bang-vuong-mien + vet-amazon: GỠ mô hình (chưa giống loài thật), về ảnh thật; gỡ khỏi picks-b3, xoá 4 trang SEO; check-data đạt, check-cine 2 cỡ chỉ còn 404 tab-fit.js. Các dòng "vet-amazon/vương miện đã dựng" bên dưới không còn hiệu lực.
 - [x] dai-bang-vuong-mien: thêm mào (addMesh sau khi nướng), bụng/chân vằn đen trắng, lưng sẫm, đuôi vằn (derive/b3-raptor.js).
 - [x] ga-loi-trang: cắt đuôi gà trống, thêm đuôi lông dài + khối mông, mặt đỏ, thân nghiêng ngang (derive/b3-fix.js).
 - [x] vet-amazon: thân mập, đầu xanh, vòng mắt nhỏ, đuôi ngắn vuông; phim cho ĐẬU (clip Iddle) thay vì bay.
