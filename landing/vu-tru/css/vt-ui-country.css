@@ -11,6 +11,7 @@
 html[data-vt-fs="4"] .vt-tiles-c { grid-template-columns: 1fr; }
 .vt-srcw { margin: 6px 0 0; font-size: .765rem; line-height: 1.4; color: var(--label-2); }
 .vt-srcw a, .vt-pcredit a { color: var(--tint-ink); text-decoration: underline; text-underline-offset: 2px; }
+.vt-srcw a { display: inline-block; padding: 16px 0; margin: -16px 0; } /* vùng chạm >= 44px, không đổi bố cục */
 .vt-ccard .vt-land-btn[disabled] { opacity: 1; cursor: default; color: var(--label-2); background: var(--fill); }
 .vt-ltime { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--label); }
 /* gợi ý chạm nước + ghi công ảnh 360° */

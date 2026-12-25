@@ -23,7 +23,7 @@ html[data-vt-theme="light"] {
   --spring: cubic-bezier(.32, .72, 0, 1); --green: #34c759; --gutter: 16px; --vt-page: 16px;
   --blur: blur(30px) saturate(180%);
   --safe-b: env(safe-area-inset-bottom, 0px);
-  --tab-h: calc(49px + var(--safe-b)); --vt-dock-h: var(--tab-h); --vt-safe-b: max(12px, var(--safe-b));
+  --tab-h: calc(57px + var(--safe-b)); --vt-dock-h: var(--tab-h); --vt-safe-b: max(12px, var(--safe-b));
   --vt-stack: calc(var(--tab-h) + 10px);
   /* tên cũ cho agent khác */
   --vt-s-bg: var(--material); --vt-s-solid: var(--grouped); --vt-s-tile: var(--fill); --vt-s-hover: var(--fill);

@@ -8,7 +8,7 @@ const NUT = '.vt-dock, .vt-card, .vt-back, .vt-gyro, .vt-navt, .vt-shotbtn, .vt-
 export function initTranMan(root) {
   let doc = false;   // người dùng đang đọc sheet
   addEventListener('pointerdown', (e) => { if (e.target.closest?.('.vt-card') && !document.documentElement.classList.contains('pd-an')
-    && !e.target.closest('.vt-voice-btn')) doc = true; }, true);
+    && !e.target.closest('.vt-voice-btn, .vt-fold-x')) doc = true; }, true);
   addEventListener('vt:scene', () => { doc = false; });
   const the = () => document.querySelector('.vt-card:not([hidden])');
   return taoTranMan({

@@ -36,6 +36,8 @@
     "clear": "Xóa chữ"
   },
   "card": {
+    "fold": "Thu gọn bảng",
+    "unfold": "Hiện bảng",
     "land": "Đặt chân",
     "landGiant": "Lơ lửng trong mây",
     "landSun": "Dừng ở khoảng cách an toàn",

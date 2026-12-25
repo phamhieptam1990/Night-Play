@@ -36,6 +36,8 @@
     "clear": "Clear text"
   },
   "card": {
+    "fold": "Hide panel",
+    "unfold": "Show panel",
     "land": "Set foot here",
     "landGiant": "Float in the clouds",
     "landSun": "Hold at a safe distance",

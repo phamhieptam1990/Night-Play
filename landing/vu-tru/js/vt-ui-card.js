@@ -3,6 +3,7 @@ import { h, icon } from './vt-ui-dom.js';
 import { t, tr, onLang } from './vt-ui-state.js';
 import { head, summary, tiles, detail, runCounts } from './vt-ui-card-body.js';
 import { stagger } from './vt-ui-fx.js';
+import { foldButton, scrolledAt, syncFold } from './vt-ui-fold.js';
 import { initDetents } from './vt-ui-detent.js';
 import { voiceBtn } from './vt-ui-voice.js';
 
@@ -24,20 +25,20 @@ function render() {
   stagger([body.querySelector('.vt-tiles')], 4);
   const grip = h('button', { class: 'vt-grip', type: 'button', 'aria-label': t('a11y.sheetDrag'), onclick: () => { if (!el._swallow) dt.cycle(); } }, h('span'));
   const nav = h('div', { class: 'vt-card-nav', 'aria-hidden': 'true' }, tr(b.name));
-  body.addEventListener('scroll', () => { el.dataset.scrolled = body.scrollTop > 40 ? '1' : '0'; }, { passive: true });
-  el.replaceChildren(grip, nav, body); el.dataset.scrolled = '0';
+  body.addEventListener('scroll', () => { el.dataset.scrolled = body.scrollTop > scrolledAt() ? '1' : '0'; }, { passive: true });
+  el.replaceChildren(grip, nav, foldButton(), body); el.dataset.scrolled = '0';
   el.setAttribute('aria-label', t('a11y.cardOpen', { name: tr(b.name) }));
-  syncMore(dt.idx); runCounts(el);
+  syncFold(); syncMore(dt.idx); runCounts(el);
   requestAnimationFrame(() => dt.refresh());
 }
 export function showCard(id) {
   if (!data.byId[id]) return hideCard();
   const fresh = id !== curId; curId = id;
   el.hidden = false; document.documentElement.dataset.vtCard = '1'; render();
-  if (fresh) { el.classList.remove('vt-in'); void el.offsetWidth; el.classList.add('vt-in'); dt.set(1, true); }
+  if (fresh) { el.classList.remove('vt-in'); void el.offsetWidth; if (!el.inert) el.classList.add('vt-in'); dt.set(1, true); }
 }
 export function setDetent(i, instant) { if (dt) dt.set(i, instant); }
-export function hideCard() { curId = null; el.hidden = true; el.classList.remove('vt-in'); delete document.documentElement.dataset.vtCard; }
+export function hideCard() { curId = null; el.hidden = true; el.classList.remove('vt-in'); delete document.documentElement.dataset.vtCard; syncFold(); }
 export function initCard(root, d) {
   data = d; el = h('aside', { class: 'vt-card', id: 'vt-card', 'data-float-panel': true, 'data-detent': '1', hidden: true }); root.append(el);
   dt = initDetents(el, syncMore);

@@ -1,0 +1,59 @@
+/* Điện thoại nằm ngang: MỌI vị trí bám mép của lớp giao diện nằm ở đây (chừa tai thỏ hai bên). Nạp sau cùng trong vt-ui.css. */
+:root { --safe-l: env(safe-area-inset-left, 0px); --safe-r: env(safe-area-inset-right, 0px); }
+@media (orientation: landscape) and (max-height: 500px) {
+  :root { --el: max(12px, var(--safe-l)); --er: max(12px, var(--safe-r)); --cl: max(22px, var(--safe-l)); --cr: max(22px, var(--safe-r));
+    --cardw: min(46vw, 400px); --dock-b: max(8px, var(--safe-b)); }
+  /* đáy các phần tử nổi = ngay trên thanh tab (--tab-h tính tới đỉnh thanh, đang đi bộ thì = 0) */
+  :root { --above-dock: calc(var(--tab-h) + 8px); }
+
+  /* thanh tab: giữa màn; chỉ dời sang trái khi có thẻ thông tin (data-vt-card do vt-ui-card.js / vt-ui-country.js đặt) */
+  .vt-dock { --dw: min(440px, calc(100% - 2 * max(var(--el), var(--er)))); left: 50%; right: auto; bottom: var(--dock-b); width: var(--dw); margin: 0 0 0 calc(var(--dw) / -2);
+    border: .5px solid var(--separator); border-radius: 24px; padding: 0 4px; }
+  html[data-vt-card="1"] .vt-dock { --dw: min(440px, calc(100% - var(--cardw) - var(--el) - var(--er) - 12px)); left: var(--el); margin-left: 0; }
+
+  .vt-card { right: var(--er); bottom: max(12px, var(--safe-b)); }
+  .vt-scrim { align-items: center; padding: 0 var(--safe-r) 0 var(--safe-l); }
+  .vt-sheet { height: min(92dvh, 100%); border-radius: 14px; }
+  .vt-sgrab { display: none; }
+
+  /* hàng nút và nhãn trên cùng */
+  html.vt-ui-on .vt-back, html.vt-ui-on #vt-back, .vt-shotbtn, .vt-shot-x { left: var(--cl); }
+  .vt-home, .vt-gyro, .vt-mly-earth, html[data-vt-country] .vt-mly-here { right: var(--cr); }
+  .vt-gyro:not([hidden]) ~ .vt-mly-earth { right: calc(var(--cr) + 52px); }
+  .vt-shot-link { right: var(--er); }
+  .vt-navt { left: calc(var(--cl) + 56px); right: calc(var(--cr) + 56px); }
+  html[data-vt-card="1"] .vt-navt { right: calc(var(--cardw) + var(--er) + 12px); }
+
+  /* phần tử nổi phía trên thanh tab */
+  html.vt-ui-on .vt-bar { right: var(--er); bottom: var(--above-dock); }
+  html.vt-ui-on .vt-hint { bottom: var(--above-dock); }
+  .vt-pcredit { left: var(--el); bottom: var(--above-dock); }
+  .vt-mly-chip { left: var(--el); bottom: var(--above-dock); }
+  .vt-mly-map { right: var(--er); bottom: var(--above-dock); }
+  .vt-mly-here { bottom: var(--above-dock); }
+  .vt-mc-say { left: auto; right: var(--er); bottom: var(--above-dock); margin: 0; width: min(340px, 46vw); }
+  html[data-vt-card="1"] .vt-mc-say { left: var(--el); right: auto; width: min(340px, calc(100% - var(--cardw) - var(--el) - var(--er) - 12px)); }
+  /* thẻ sự kiện: dưới hàng nút, cỡ chữ lớn thì rộng ra cho thấp xuống; lời gợi ý trên địa cầu hiện xong mới tới thẻ */
+  html[data-vt-scene] .vt-today { top: calc(72px + env(safe-area-inset-top, 0px)); right: max(16px, var(--safe-r)); }
+  html:is([data-vt-fs="3"], [data-vt-fs="4"]) .vt-today.vt-today { width: min(460px, calc(100% - var(--el) - var(--er) - 8px)); }
+  body:has(.vt-ehint:not([hidden])) .vt-today.vt-today { display: none; }
+
+  /* bảng hiện tượng, chip thời tiết */
+  .vt-fxh { left: var(--el); right: var(--er); bottom: var(--above-dock); }
+  .vt-fxh.vt-fxh-has { left: auto; right: var(--er); }
+  /* bảng đáy: chừa cột nút ← + máy ảnh bên trái và hàng tên ở trên, dài quá thì cuộn trong bảng */
+  .vt-fxh:not(.vt-fxh-has) { left: calc(var(--cl) + 54px); max-height: calc(100% - var(--above-dock) - 72px); overflow-y: auto; overscroll-behavior: contain; }
+  .vt-fxh-title { left: calc(var(--cl) + 54px); right: var(--er); }
+  html[data-vt-fx] .vt-fxh-title { max-width: calc(100% - var(--cl) - var(--er) - 66px); }
+  html[data-vt-fx]:has(.vt-fxh-has:not([hidden])) .vt-fxh-title { max-width: calc(100% - var(--cardw) - var(--cl) - var(--er) - 66px); }
+  .vt-fxg { left: calc(var(--cl) + 54px); right: var(--er); }
+  .vt-fxg-bot { left: calc(var(--safe-l) + 170px); right: var(--er); bottom: var(--above-dock); }
+
+  /* đi bộ: cả lớp điều khiển lùi vào trong tai thỏ */
+  .vt-wk { left: var(--safe-l); right: var(--safe-r); }
+  .vt-wk-hint { top: auto; bottom: 12px; left: 150px; right: 100px; translate: none; max-width: none; } /* giữa cần đi và nút nhảy, không đụng nhãn nơi đến */
+}
+@media (orientation: landscape) and (max-height: 340px) {
+  html[data-vt-card="1"] .vt-mc-say .vt-mc { display: none; } /* cột trái hẹp và thấp: bỏ linh vật trong bong bóng để chữ không leo lên nút máy ảnh */
+  html[data-vt-scene] .vt-today { padding-top: 4px; padding-bottom: 4px; } /* thẻ sự kiện thật chữ dài: chừa đủ khe với thanh tab */
+}
