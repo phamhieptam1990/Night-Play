@@ -6,7 +6,7 @@ import { S } from './vt-ui-state.js';
 
 const KEY = 'vt-voice', CPS = 14; // CPS: ước lượng ký tự/giây khi thiếu mốc thời gian
 // Phiên bản manifest: R2/CDN giữ bản cũ theo từng địa chỉ (có Origin, cache 1 năm). Tải manifest mới lên R2 thì TĂNG SỐ này.
-const MAN_V = 2;
+const MAN_V = 3;
 const base = () => (window.__vtVoiceBase || 'audio/'); // lúc deploy có thể trỏ sang R2
 const emit = (n, d) => window.dispatchEvent(new CustomEvent(n, { detail: d }));
 const cache = {}; // địa chỉ -> Promise(JSON)
