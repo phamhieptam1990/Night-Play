@@ -22,6 +22,12 @@ export function rigOf(bones) {
   return { bones, ix, head, child, len };
 }
 
+const FINGER = { thumb: 1, index: 0.62, middle: 0.95, ring: 1.18, pinky: 1.35 }, BEND = [0.65, 1.15, 0.75];
+// nửa phần vặn quanh trục cẳng tay, để cổ tay không bị thắt khi bàn tay xoay
+function halfTwist(q, axis) {
+  const a = axis.clone().normalize(), k = a.dot(V(q.x, q.y, q.z)) * Math.sign(q.w || 1), t = new THREE.Quaternion(a.x * k, a.y * k, a.z * k, Math.abs(q.w)).normalize();
+  return Q().slerp(t, 0.5);
+}
 // Một khung: dir = hướng tuyệt đối của đốt, rot = xoay thêm (trục thế giới), pel = dịch hông
 function solve(R, pose, out, row) {
   const W = [], P = [], { bones, head, ix, child } = R, stride4 = bones.length * 12;
@@ -34,10 +40,15 @@ function solve(R, pose, out, row) {
     if (curl) {
       const s = curl[2] === 'l' ? 1 : -1, next = child[name] ? head[ix[child[name]]].clone().sub(head[i]) : head[i].clone().sub(head[b.p]);
       const axis = next.normalize().cross(V(-0.7 * s, -0.7, 0)).normalize().applyQuaternion(wp);
-      w.premultiply(Q().setFromAxisAngle(axis, (pose.curl?.[curl[2]] ?? 0.3) * (curl[1] === 'thumb' ? 0.4 : 1)));
+      // bàn tay thả lỏng: ngón trỏ duỗi hơn, ngón út co hơn, đốt giữa gập nhiều nhất
+      const base = pose.curl?.[curl[2]] ?? 0.3, joint = +name.slice(-3, -2), relax = pose.grip ? 1 : FINGER[curl[1]] * BEND[joint - 1];
+      w.premultiply(Q().setFromAxisAngle(axis, base * (curl[1] === 'thumb' ? 0.4 : relax)));
     }
     if (pose.rot[name]) w.premultiply(Q().setFromEuler(new THREE.Euler(...pose.rot[name], 'YXZ')));
     if (pose.abs?.[name]) { w.copy(pose.abs[name].q); pos.copy(pose.abs[name].p); }
+    if (pose.turn?.[name]) w.copy(pose.turn[name]);
+    const hand = name.startsWith('lowerarm') && pose.turn?.['hand' + name.slice(-2)];
+    if (hand) w.premultiply(halfTwist(hand.clone().multiply(w.clone().invert()), pose.dir[name]));
     W.push(w); P.push(pos);
     const m = new THREE.Matrix4().compose(pos, w, V(1, 1, 1)).multiply(new THREE.Matrix4().makeTranslation(-head[i].x, -head[i].y, -head[i].z)).elements;
     const o = row * stride4 + i * 12;
@@ -61,7 +72,7 @@ function arm(pose, s, up, low, hand) {
   const h = hand || low; pose.dir['hand_' + s] = V(h[0] * m, h[1], h[2]);
 }
 function standing(R, kind, u, talk) {
-  const a = u * TAU, pose = { dir: {}, rot: {}, pel: V(sin(a) * 0.012, -0.012, 0), curl: { l: 0.36, r: 0.36 } };
+  const a = u * TAU, pose = { dir: {}, rot: {}, pel: V(sin(a) * 0.012, -0.012, 0), curl: { l: 0.3, r: 0.3 } };
   legs(R, pose, { l: ankleRest(R, 'l', 0.1, 0.03), r: ankleRest(R, 'r', 0.11, -0.02) });
   const br = sin(a * 2);                                                    // thở: 2 nhịp mỗi vòng
   pose.rot.spine_02 = [br * 0.014, 0, 0]; pose.rot.spine_03 = [-br * 0.008, sin(a) * 0.04, -sin(a) * 0.012];
@@ -69,16 +80,25 @@ function standing(R, kind, u, talk) {
   pose.rot.head = [sin(a * 3) * 0.02 + (talk ? Math.max(0, sin(a * 5)) * 0.07 : 0), sin(a + 0.7) * 0.14 + sin(a * 2 + 2) * 0.05, sin(a * 2) * 0.025];
   const sw = sin(a + 2) * 0.02;
   if (kind === 'f') { for (const s of ['l', 'r']) arm(pose, s, [0.2, -1, 0.04], [-0.42, -0.72 + br * 0.01, 0.5], [-0.75, -0.45, 0.35]); pose.curl = { l: 0.45, r: 0.45 }; }
-  else if (kind === 'c' && !talk) { for (const s of ['l', 'r']) arm(pose, s, [0.15, -1, -0.12], [-0.45, -0.8, -0.16], [-0.8, -0.55, -0.05]); }
-  else for (const s of ['l', 'r']) arm(pose, s, [0.17 + br * 0.006, -1, 0.02 + sw], [0.07, -1, 0.14 + sw]);
+  else for (const s of ['l', 'r']) arm(pose, s, [0.19 + br * 0.006, -1, -0.02 + sw], [0.05, -1, 0.17 + sw], [-0.02, -1, 0.2 + sw]);
   if (talk) {                                                               // tay phải đưa lên khi nói, hai nhịp mỗi vòng
     const g = smooth(Math.min(1, Math.max(0, sin(a * 2 - 0.6) * 1.6 + 0.4))), f = sin(a * 7) * g;
     const mix = (from, to) => from.map((v, i) => v + (to[i] - v) * g);
     const base = kind === 'f' ? [[0.2, -1, 0.04], [-0.42, -0.72, 0.5]] : [[0.17, -1, 0.02], [0.07, -1, 0.14]];
     arm(pose, 'r', mix(base[0], [0.24, -1, 0.14]), mix(base[1], [0.02 + f * 0.14, -0.2 + f * 0.12, 0.9]), mix(base[1], [0.16 + f * 0.1, 0.02 + f * 0.25, 0.9]));
-    pose.curl.r = 0.36 - g * 0.2;
+    pose.curl.r = 0.3 - g * 0.14;
   }
+  fingers(R, pose);
   return pose;
+}
+// khép các ngón theo hướng bàn tay (tư thế gốc xoè ngón), ngón cái áp nhẹ vào cạnh ngón trỏ
+function fingers(R, pose) {
+  for (const s of ['l', 'r']) {
+    const hand = pose.dir['hand_' + s]; if (!hand || !R.ix['index_01_' + s]) continue;
+    const h = hand.clone().normalize(), m = s === 'l' ? 1 : -1;
+    for (const [n, z] of [['index', 0.07], ['middle', 0.01], ['ring', -0.04], ['pinky', -0.09]]) pose.dir[n + '_01_' + s] = h.clone().add(V(0, 0, z));
+    pose.dir['thumb_01_' + s] = h.clone().add(V(-0.12 * m, 0, 0.42));
+  }
 }
 // pha u: chân trái chạm đất ở 0; chống 62% chu kỳ (lùi đều đúng tốc độ tiến → không trượt), rồi vung
 function walking(R, kind, u) {
@@ -104,29 +124,48 @@ function walking(R, kind, u) {
   pose.rot.pelvis = [0, -s * 0.05, 0]; pose.rot.spine_02 = [0.03, s * 0.07, 0]; pose.rot.head = [0, -s * 0.02, 0];
   const sw = kind === 'f' ? 0.18 : 0.34;
   arm(pose, 'l', [0.17, -1, -s * sw], [0.08, -1, -s * sw * 1.3 + 0.14]); arm(pose, 'r', [0.17, -1, s * sw], [0.08, -1, s * sw * 1.3 + 0.14]);
+  fingers(R, pose);
   return pose;
 }
 // khoá xẻng: [pha, chuôi xẻng, hướng tới lưỡi, gập lưng, vặn người]
-const KEYS = [[0, [-0.08, 0.74, -0.02], [0.3, -0.56, 0.78], 0.62, 0.22], [0.18, [-0.1, 0.72, 0.04], [0.26, -0.53, 0.8], 0.66, 0.22], [0.42, [-0.14, 0.94, -0.04], [0.06, -0.12, 1], 0.28, 0.02],
-  [0.6, [-0.04, 1.03, 0.24], [-0.06, 0.16, 1], 0.38, -0.2], [0.74, [-0.08, 0.96, 0.14], [0, -0.04, 1], 0.3, -0.1], [1, [-0.08, 0.74, -0.02], [0.3, -0.56, 0.78], 0.62, 0.22]];
+const KEYS = [[0, [-0.08, 0.74, -0.02], [0.3, -0.66, 0.72], 0.62, 0.22], [0.18, [-0.1, 0.72, 0.04], [0.26, -0.64, 0.74], 0.66, 0.22], [0.42, [-0.14, 0.94, -0.04], [0.06, -0.12, 1], 0.28, 0.02],
+  [0.6, [-0.04, 1.14, 0.24], [-0.06, 0.3, 1], 0.34, -0.2], [0.74, [-0.08, 0.96, 0.14], [0, -0.04, 1], 0.3, -0.1], [1, [-0.08, 0.74, -0.02], [0.3, -0.66, 0.72], 0.62, 0.22]];
 function shovelling(R, u) {
   let i = 0; while (u > KEYS[i + 1][0]) i++;
   const A = KEYS[i], B = KEYS[i + 1], t = smooth((u - A[0]) / (B[0] - A[0])), mix = (a, b) => a + (b - a) * t;
-  const grip = V(...A[1].map((v, k) => mix(v, B[1][k]))), D = V(...A[2].map((v, k) => mix(v, B[2][k]))).normalize(), bend = mix(A[3], B[3]), tw = mix(A[4], B[4]);
-  const pose = { dir: {}, rot: {}, pel: V(tw * 0.08, -0.07 - bend * 0.09, -bend * 0.09), curl: { l: 0.85, r: 0.85 } };
+  // đẩy chuôi xẻng ra ngoài đùi phải và ra trước, để bàn tay không lún vào hông
+  const grip = V(...A[1].map((v, k) => mix(v, B[1][k]))).add(V(-0.09, 0.09, 0.13));
+  const D = V(...A[2].map((v, k) => mix(v, B[2][k]))).add(V(0.12, 0, 0)).normalize(), bend = mix(A[3], B[3]) * 1.12 + 0.06, tw = mix(A[4], B[4]);
+  const pose = { dir: {}, rot: {}, pel: V(tw * 0.08, -0.1 - bend * 0.14, -bend * 0.07), curl: { l: 0.85, r: 0.85 } };
   legs(R, pose, { l: ankleRest(R, 'l', 0.2, 0.24), r: ankleRest(R, 'r', 0.2, -0.16) });
   pose.rot.spine_01 = [bend * 0.35, tw * 0.3, 0]; pose.rot.spine_02 = [bend * 0.38, tw * 0.35, 0]; pose.rot.spine_03 = [bend * 0.27, tw * 0.35, 0]; pose.rot.neck_01 = [-bend * 0.4, 0, 0];
   pose.abs = R.ix.prop === undefined ? null : { prop: { p: grip, q: Q().setFromUnitVectors(V(0, 0, 1), D) } };
   pose.grip = grip; pose.D = D;
   return pose;
 }
-// tay bám cán xẻng: giải IK sau khi đã biết vai nằm đâu
+// tay bám cán xẻng: bàn tay nằm ngang cán, lòng tay áp vào cán (ngón ôm vòng), cổ tay giải IK
 function gripArms(R, pose, P, oneHand) {
+  pose.turn = {};
   for (const [s, along, m] of oneHand ? [['r', 0, -1]] : [['r', 0.03, -1], ['l', 0.5, 1]]) {
     const sh = P[R.ix['upperarm_' + s]], palm = pose.grip.clone().addScaledVector(pose.D, along);
-    const dirH = palm.clone().sub(sh).normalize(), wrist = palm.clone().addScaledVector(dirH, -0.07);
-    const el = ik(sh, wrist, R.len('upperarm_' + s, 'lowerarm_' + s), R.len('lowerarm_' + s, 'hand_' + s), oneHand ? V(-0.25, -0.2, -1) : V(m, -0.45, -0.6));
-    pose.dir['upperarm_' + s] = el.clone().sub(sh); pose.dir['lowerarm_' + s] = wrist.clone().sub(el); pose.dir['hand_' + s] = palm.clone().sub(wrist);
+    // tay trước: trượt dọc cán về chỗ với tới được (tay không dài ra được, không thì bàn tay lơ lửng trên cán)
+    if (s === 'l') { const max = R.len('upperarm_l', 'lowerarm_l') + R.len('lowerarm_l', 'hand_l') + 0.05;
+      for (let a = along; a > 0.2 && palm.distanceTo(sh) > max; a -= 0.02) palm.copy(pose.grip).addScaledVector(pose.D, a); }
+    let d, p;
+    if (oneHand) { d = V(0, 0, 1); p = V(0, -1, 0); }                         // đặt úp lên chuôi chữ T
+    else {
+      d = palm.clone().sub(sh); d.addScaledVector(pose.D, -d.dot(pose.D)).normalize();
+      p = pose.D.clone().cross(d).normalize();
+      if ((p.x - p.y) * (s === 'r' ? 1 : -1) < 0) p.negate();                 // tay sau úp, tay trước ngửa
+    }
+    const wrist = palm.clone().addScaledVector(d, -0.075).addScaledVector(p, -0.025);
+    const el = ik(sh, wrist, R.len('upperarm_' + s, 'lowerarm_' + s), R.len('lowerarm_' + s, 'hand_' + s), oneHand ? V(-0.5, -0.2, -1) : V(m, -0.45, -0.6));
+    pose.dir['upperarm_' + s] = el.clone().sub(sh); pose.dir['lowerarm_' + s] = wrist.clone().sub(el);
+    // khung bàn tay lúc nghỉ (hướng ngón, hướng lòng tay) quay sang khung đích
+    const k = s === 'l' ? 1 : -1, d0 = R.head[R.ix['middle_01_' + s]].clone().sub(R.head[R.ix['hand_' + s]]).normalize(), p0 = V(-0.7 * k, -0.7, 0);
+    p0.addScaledVector(d0, -p0.dot(d0)).normalize();
+    const frame = (a, b) => new THREE.Matrix4().makeBasis(a, b, a.clone().cross(b));
+    pose.turn['hand_' + s] = Q().setFromRotationMatrix(frame(d, p).multiply(frame(d0, p0).transpose()));
   }
 }
 // nướng mọi động tác cần dùng: mỗi khung một hàng, mỗi xương 3 texel (3 hàng ma trận)

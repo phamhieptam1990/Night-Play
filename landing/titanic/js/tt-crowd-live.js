@@ -1,4 +1,4 @@
-// Đám đông người 3D thật cho các khu trong LIVE_ZONES: chỗ đứng và số người theo lịch cũ (placePeople), mỗi kiểu một InstancedMesh gần + một xa,
+// Đám đông người 3D thật cho các khu trong LIVE_ZONES: chỗ đứng, số người theo lịch cũ (placePeople), mỗi kiểu một InstancedMesh gần + một xa,
 // đứng thở / nói chuyện theo cặp / đi bộ theo đoạn đã kiểm trống (bước khớp quãng đường nên không trượt) / thợ xúc than quay mặt về nồi hơi.
 import * as THREE from 'three';
 import { placePeople } from './tt-crowd-mesh.js';
@@ -14,7 +14,8 @@ export function hideStatic(group) {
   group.updateMatrixWorld(true);
   group.traverse((o) => {
     const k = /^tt-static-(\w)/.exec(o.name); if (!k) return; o.visible = false;
-    for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, m); m.premultiply(o.matrixWorld).decompose(p, q, s); out.push({ kind: k[1], x: p.x, y: p.y, z: p.z, ry: new THREE.Euler().setFromQuaternion(q, 'YXZ').y }); }
+    for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, m); m.premultiply(o.matrixWorld).decompose(p, q, s);
+      out.push({ kind: k[1], x: p.x, y: p.y, z: p.z, ry: new THREE.Euler().setFromQuaternion(q, 'YXZ').y }); }
   });
   return out;
 }
@@ -34,6 +35,27 @@ function distSeg(s, x, z) {
   const dx = s.x1 - s.x0, dz = s.z1 - s.z0, k = Math.min(1, Math.max(0, ((x - s.x0) * dx + (z - s.z0) * dz) / (dx * dx + dz * dz)));
   return Math.hypot(s.x0 + dx * k - x, s.z0 + dz * k - z);
 }
+const SHOVEL_REACH = 1.75;
+const BLADE = 1.45;                                                                // mũi xẻng vươn xa nhất trước chân người (m)
+// cửa lò đang cháy của buồng nồi hơi, toạ độ thế giới
+function fireDoors(group) {
+  const im = group.getObjectByName('tt-fire-doors'), out = [], m = new THREE.Matrix4(); if (!im) return out;
+  for (let i = 0; i < im.count; i++) { im.getMatrixAt(i, m); out.push(new THREE.Vector3().setFromMatrixPosition(m.premultiply(im.matrixWorld))); }
+  return out;
+}
+// đặt thợ trước cửa lò gần chỗ theo lịch nhất, mặt quay vào lửa, đứng cách đúng tầm xẻng; hai người cách nhau ít nhất 2 m
+function atDoors(people, fits, doors) {
+  const done = [];
+  for (const p of people) {
+    let best = null;
+    for (const d of doors) for (const s of [1, -1]) {                             // s: hướng từ chỗ đứng tới cửa theo trục x
+      const x = d.x - s * (BLADE * p.sc + 0.05), dist = Math.hypot(x - p.x, d.z - p.z);
+      if ((best && dist >= best.dist) || !fits(x, d.z) || done.some((q) => Math.hypot(q.x - x, q.z - d.z) < 2)) continue;
+      best = { x, z: d.z, dist, ry: s > 0 ? Math.PI / 2 : -Math.PI / 2 };
+    }
+    if (best) { Object.assign(p, { x: best.x, z: best.z, ry: best.ry, yaw: best.ry, act: 'shovel' }); done.push(p); } else p.act = 'none';
+  }
+}
 // thợ đốt: mặt về phía lò (nồi hơi nằm hai bên theo trục x), còn chỗ cho xẻng, không quá sát nhau
 function stokers(people, fits) {
   const done = [];
@@ -41,10 +63,12 @@ function stokers(people, fits) {
     let best = null;
     for (let ring = 0; ring <= 24 && !best; ring++) {
       const x = p.x + (ring ? (hash(ring * 3 + p.ph) - 0.5) * 7 : 0), z = p.z + (ring ? (hash(ring * 5 + p.ph) - 0.5) * 7 : 0);
-      if (!fits(x, z) || done.some((q) => Math.hypot(q.x - x, q.z - z) < 1.9)) continue;
+      if (!fits(x, z) || done.some((q) => Math.hypot(q.x - x, q.z - z) < 2.1)) continue;
       for (const s of [1, -1]) {
         let wall = 0.3; while (wall < 6 && fits(x + s * wall, z)) wall += 0.2;
-        if (wall > 0.85 && (!best || wall < best.wall)) best = { x, z, wall, ry: s > 0 ? Math.PI / 2 : -Math.PI / 2 };
+        // xẻng vươn khoảng 1,4 m trước người: đứng gần lò quá thì lùi lại cho đủ chỗ
+        const back = Math.max(0, SHOVEL_REACH - wall), bx = x - s * back;
+        if (wall > 0.85 && fits(bx, z) && (!best || wall < best.wall)) best = { x: bx, z, wall, ry: s > 0 ? Math.PI / 2 : -Math.PI / 2 };
       }
       if (best && best.wall > 2.4 && ring < 20) best = null;                  // ưu tiên đứng ngay trước lò
     }
@@ -53,11 +77,15 @@ function stokers(people, fits) {
 }
 function arrange(people, plan, ctx) {
   const fits = (x, z) => (ctx.fits ? ctx.fits(x, z) : true);
-  if (plan.kind === 's') { stokers(people, fits); return; }
+  if (plan.kind === 's') {
+    const doors = fireDoors(ctx.group); people.forEach((p, i) => (p.sc = 0.97 + hash(i * 3) * 0.05));
+    if (doors.length) atDoors(people, fits, doors); else stokers(people, fits); return;
+  }
   if (people.length > 1) people[1].kind = 'c';                                // luôn có một sĩ quan
   let walkers = 0; const target = Math.max(2, Math.round(people.length * 0.25));        // khoảng một phần tư đi lại, ưu tiên người lịch cũ cho đi
   people.forEach((p) => (p.act = 'idle'));
-  [...people].sort((a, b) => (b.walker ? 1 : 0) - (a.walker ? 1 : 0)).forEach((p, i) => { if (walkers >= target) return; p.path = pathFor(p, people, fits, i * 7.7); if (p.path) { p.act = 'walk'; walkers++; } });
+  [...people].sort((a, b) => (b.walker ? 1 : 0) - (a.walker ? 1 : 0)).forEach((p, i) => {
+    if (walkers >= target) return; p.path = pathFor(p, people, fits, i * 7.7); if (p.path) { p.act = 'walk'; walkers++; } });
   const still = people.filter((p) => p.act === 'idle');
   for (let i = 0; i + 1 < still.length; i += 2) {                             // ghép đôi nói chuyện, đứng quay vào nhau
     const a = still[i], b = still[i + 1];
@@ -80,7 +108,8 @@ export function createLiveCrowd(plan, ctx) {
   const people = placePeople(plan, ctx); if (!people?.length) return null;
   arrange(people, plan, ctx);
   // chỗ đứng dựng sẵn (cầu thang): luôn có người, trừ khi đã có người theo lịch đứng sát đó. Thợ đốt dựng sẵn nằm trong thân nồi hơi nên chỉ ẩn.
-  if (plan.kind === 'g') for (const s of spots) if (people.every((q) => (q.path ? distSeg(q.path, s.x, s.z) : Math.hypot(q.x - s.x, q.z - s.z)) > 0.85 || Math.abs(q.y - s.y) > 1)) people.unshift({ ...s, act: 'idle', fixed: true, ph: 0, a: 0 });
+  const away = (q, s) => (q.path ? distSeg(q.path, s.x, s.z) : Math.hypot(q.x - s.x, q.z - s.z)) > 0.85 || Math.abs(q.y - s.y) > 1;
+  if (plan.kind === 'g') for (const s of spots) if (people.every((q) => away(q, s))) people.unshift({ ...s, act: 'idle', fixed: true, ph: 0, a: 0 });
   const grp = new THREE.Group(), off = ctx.group.position; grp.name = 'tt-crowd'; grp.position.set(-off.x, -off.y, -off.z); ctx.group.add(grp);
   const kinds = [...new Set(people.map((p) => p.kind))], meshes = {}, shadows = shadowMesh(people.length), nearMax = ctx.mobile ? 3 : 5;
   let types = null, dead = false, want = plan.count;
@@ -104,6 +133,8 @@ export function createLiveCrowd(plan, ctx) {
     if ((p.dir > 0 && p.dist >= s.len) || (p.dir < 0 && p.dist <= 0)) { p.dist = Math.min(s.len, Math.max(0, p.dist)); p.dir *= -1; p.wait = 3 + hash(p.t) * 4; }
     const k = p.dist / s.len; p.x = s.x0 + (s.x1 - s.x0) * k; p.z = s.z0 + (s.z1 - s.z0) * k;
   }
+  // chớp mắt: mỗi người một nhịp riêng 3,5-5,5 giây, khép trong 0,18 giây
+  const blink = (p) => { const t = p.t % (3.5 + hash(p.sc * 31) * 2); return t < 0.18 ? Math.sin((t / 0.18) * Math.PI) : 0; };
   function frames(p, at, reduce) {
     if (reduce) return [at.idle.row, at.idle.row, 0];
     const row = (c, f) => [at[c].row + (Math.floor(f) % at[c].n), at[c].row + ((Math.floor(f) + 1) % at[c].n), f % 1];
@@ -115,7 +146,7 @@ export function createLiveCrowd(plan, ctx) {
     return p.w >= 1 ? row('walk', f) : [at.walk.row + (Math.floor(f) % at.walk.n), idle[0], 1 - p.w];
   }
   const api = {
-    group: grp, smooth: true, total: people.length, shown: () => (types ? people.filter((p, i) => (p.fixed || i - fixed < want) && p.act !== 'none' && types[p.kind]).length : 0),
+    group: grp, smooth: true, total: people.length, shown: () => (types ? people.filter((p, i) => (want > 0 && (p.fixed || i - fixed < want)) && p.act !== 'none' && types[p.kind]).length : 0),
     setCount(n) { want = n; },
     debug: () => people.map((p) => ({ kind: p.kind, act: p.act, x: p.x, y: p.y, z: p.z, ry: p.yaw })),
     update(ts, dt, reduce) {
@@ -125,7 +156,7 @@ export function createLiveCrowd(plan, ctx) {
       Object.values(meshes).forEach((m) => m.forEach((im) => (im.count = 0))); let sh = 0;
       const vis = [];
       people.forEach((p, i) => {
-        if ((!p.fixed && i - fixed >= want) || p.act === 'none' || !types[p.kind]) return;
+        if (!(want > 0 && (p.fixed || i - fixed < want)) || p.act === 'none' || !types[p.kind]) return;
         if (!reduce) { p.t += dt; if (p.act === 'walk') walk(p, dt); }
         ball.center.set(p.x, p.y + 0.9, p.z); ball.radius = p.act === 'shovel' ? 1.6 : 1.25;
         o.position.set(p.x, p.y, p.z); o.rotation.set(0, p.yaw, 0); o.scale.setScalar(p.sc); o.updateMatrix(); shadows.setMatrixAt(sh++, o.matrix);
@@ -137,7 +168,7 @@ export function createLiveCrowd(plan, ctx) {
         const lod = d < 6.5 && near < nearMax ? 0 : 1; if (!lod) near++;
         const im = meshes[p.kind][lod], j = im.count++, at = types[p.kind].baked.at;
         o.position.set(p.x, p.y, p.z); o.rotation.set(0, p.yaw, 0); o.scale.setScalar(p.sc); o.updateMatrix(); im.setMatrixAt(j, o.matrix);
-        im.geometry.attributes.iAnim.setXYZ(j, ...frames(p, at, reduce));
+        im.geometry.attributes.iAnim.setXYZW(j, ...frames(p, at, reduce), reduce ? 0 : blink(p));
       }
       shadows.count = sh; shadows.instanceMatrix.needsUpdate = true;
       Object.values(meshes).forEach((m) => m.forEach((im) => { im.visible = im.count > 0; im.instanceMatrix.needsUpdate = true; im.geometry.attributes.iAnim.needsUpdate = true; }));

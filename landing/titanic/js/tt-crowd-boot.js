@@ -32,11 +32,13 @@ export function bindCrowd(scene) {
     const d = density(id, hourNow(S.tod), clock.T); cur.setCount(countFor(id, d, scene.q.mobile)); setCrowdSound(d, ZONES[id][0]);
   }
   setInterval(() => { if (!document.hidden) refresh(); }, 1000);
-  setInterval(() => { if (!cur || cur.smooth || document.hidden) return; const now = performance.now(), dt = Math.min(0.1, (now - last) / 1000 || 0.05); last = now; cur.update(now / 1000, dt, reduce()); }, 60);
+  setInterval(() => { if (!cur || cur.smooth || document.hidden) return; const now = performance.now(), dt = Math.min(0.1, (now - last) / 1000 || 0.05);
+    last = now; cur.update(now / 1000, dt, reduce()); }, 60);
   const frame = (now) => {                                                                                     // người 3D: cập nhật mỗi khung để bước chân mượt
     requestAnimationFrame(frame); if (!cur?.smooth || document.hidden) return;
     const dt = Math.min(0.1, (now - last) / 1000 || 0.016); last = now; cur.update(now / 1000, dt, reduce());
   };
   requestAnimationFrame(frame);
-  window.TTCrowd = { walk: () => scene.nav?.walk, people: () => cur?.debug?.() || [], renderer: scene.renderer, status: () => ({ zone: zid, total: cur?.total || 0, shown: cur?.shown() || 0, hour: hourNow(S.tod), src: SOURCES[S.lang === 'en' ? 'en' : 'vi'] }), refresh, drop };
+  window.TTCrowd = { walk: () => scene.nav?.walk, people: () => cur?.debug?.() || [], renderer: scene.renderer,
+    status: () => ({ zone: zid, total: cur?.total || 0, shown: cur?.shown() || 0, hour: hourNow(S.tod), src: SOURCES[S.lang === 'en' ? 'en' : 'vi'] }), refresh, drop };
 }

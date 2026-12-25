@@ -50,7 +50,10 @@ function fit(B, verts, dir, clo) {
     if (p[0] === 'obj_file') { objFile = p[1]; continue; }
     if (p[0] === 'verts') { mode = 'v'; continue; }
     if (p[0] === 'delete_verts') { mode = 'd'; continue; }
-    if (mode === 'v' && /^\d+$/.test(p[0])) map.push(p.length >= 6 ? { i: [+p[0], +p[1], +p[2]], w: [+p[3], +p[4], +p[5]], d: p.length >= 9 ? [+p[6], +p[7], +p[8]] : [0, 0, 0] } : { i: [+p[0], +p[0], +p[0]], w: [1, 0, 0], d: [0, 0, 0] });
+    if (mode === 'v' && /^\d+$/.test(p[0])) {
+      const full = p.length >= 6, i = full ? [+p[0], +p[1], +p[2]] : [+p[0], +p[0], +p[0]], w = full ? [+p[3], +p[4], +p[5]] : [1, 0, 0];
+      map.push({ i, w, d: p.length >= 9 ? [+p[6], +p[7], +p[8]] : [0, 0, 0] });
+    }
     else if (mode === 'd') {
       for (let j = 0; j < p.length; j++) {
         if (p[j + 1] === '-') { for (let k = +p[j]; k <= +p[j + 2]; k++) del.add(k); j += 2; } else if (/^\d+$/.test(p[j])) del.add(+p[j]);

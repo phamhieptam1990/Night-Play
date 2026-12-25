@@ -1,5 +1,6 @@
 // Bóng người Edwardian không mặt (W4), dựng bằng InstancedMesh: 5 kiểu (nam, nữ, thuỷ thủ/phục vụ, thợ đốt, đầu bếp/khách hạng ba) mỗi kiểu một lần vẽ.
-// LOD: cao = 8 cạnh, vừa (điện thoại) = 6 cạnh; nấc thấp/Tiết kiệm pin thì không tạo (createCrowd trả null). Đặt người trong các hình chữ nhật ĐI ĐƯỢC của khu
+// LOD: cao = 8 cạnh, vừa (điện thoại) = 6 cạnh; nấc thấp/Tiết kiệm pin thì không tạo (createCrowd trả null).
+// Đặt người trong các hình chữ nhật ĐI ĐƯỢC của khu
 // (đã loại đồ đạc), chừa lối quanh cửa và điểm vào; một phần người đi lại chầm chậm, số người hiện ra/ẩn đi mượt theo giờ.
 import * as THREE from 'three';
 import { mergeGeometries } from '../lib/utils/BufferGeometryUtils.js';
