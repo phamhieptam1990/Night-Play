@@ -8,19 +8,27 @@ import { run } from "../core/py.js";
 export const AT = [[-0.92, -0.72], [0, -0.72], [0.92, -0.72], [-1.38, 0.62], [-0.46, 0.62], [0.46, 0.62], [1.38, 0.62]];
 
 export function weekScene(env) {
-  const s = base(env, { seed: 37, area: [-2.05, -1.35, 2.05, 1.65], robot: 0.7 }), { mat, sfx } = env;
+  const s = base(env, { seed: 37, area: [-2.05, -1.35, 2.05, 1.85], robot: 0.7 }), { mat, sfx } = env;
   const pots = AT.map(([x, z], i) => {
     const bed = s.add(makeBed(s.group, mat, x, z, { dat: 40, k: i, w: 0.92, scale: 1.1, num: 0.42 }));
     bed.group.scale.setScalar(0.86);
     return bed;
   });
-  const names = AT.map(([x, z]) => tag(s.group, 0.27).move(x, 0.82, z - 0.05));
+  /* tên ngày: hàng sau nằm trên cây, hàng trước nằm dưới chân chậu để không đè số độ ẩm của hàng sau */
+  const names = AT.map(([x, z], i) => tag(s.group, 0.27).move(x, i < 3 ? 0.82 : -0.22, i < 3 ? z - 0.05 : z + 0.72));
   const sky = s.add(makeSky(s.group, mat, { y: 1.95, z: -1.5, s: 0.85, fall: 0.8 }));
   const ring = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.045, 8, 32), new THREE.MeshBasicMaterial({ color: "#ff8a1f" }));
   ring.rotation.x = -Math.PI / 2;
   s.group.add(ring);
   s.home(-1.75, 1.35);
-  s.box = [-1.82, -0.75, -1.15, 1.82, 1.9, 1.15];
+  /* chỗ thấp mà rộng: trời dời sang bên phải, khỏi chiếm chiều cao */
+  s.layout = (r) => {
+    const wide = r.w / r.h > 1.35;
+    sky.group.position.set(wide ? 2.5 : 0, wide ? 0.85 : 1.95, wide ? -0.7 : -1.5);
+    sky.group.scale.setScalar(wide ? 0.65 : 0.85);
+    s.box = wide ? [-1.82, -0.6, -1.15, 2.95, 1.1, 1.45] : [-1.82, -0.75, -1.15, 1.82, 1.9, 1.45];
+  };
+  s.box = [-1.82, -0.75, -1.15, 1.82, 1.9, 1.45];
   s.view = { yaw: 0.03, pitch: 0.72 };
   s.days = [];
   const paint = (p) => {

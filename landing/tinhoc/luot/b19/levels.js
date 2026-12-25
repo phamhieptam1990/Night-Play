@@ -9,8 +9,13 @@ export const WEEKS = [
 ];
 export const DRY_DAY = { "nắng": 20, "âm u": 10, "mưa": -30 };
 export const moodOf = (dat) => (dat > 70 ? "ung" : dat < 30 ? "kho" : "vui");
+/* máy dọc thấp: luật cảnh 7 viết gọn kiểu một dòng (vẫn là Python đúng) để chừa chỗ cho vườn */
+export const view = { short: false };
 const list = (a) => `[${a.join(", ")}]`;
 
+const weekRule = (rain) => view.short
+  ? [...(rain ? ['if troi == "mưa": print("nghỉ")', "elif dat < {a}: tuoi({l})"] : ["if dat < {a}: tuoi({l})"]), 'else: print("nghỉ")']
+  : [...(rain ? ['if troi == "mưa":', '    print("nghỉ")', "elif dat < {a}:"] : ["if dat < {a}:"]), "    tuoi({l})", "else:", '    print("nghỉ")'];
 export const LEVELS = [
   {
     id: "lamp", title: "Mưa mà vẫn tưới?", sky: "rainy",
@@ -64,8 +69,7 @@ export const LEVELS = [
     params: { rain: 0, a: 30, l: 1, w: 0 }, ctl: { a: { options: [20, 30, 40, 50, 60, 70] }, l: { options: [1, 2, 3] } },
     code: (p) => [
       { btn: "rain", text: p.rain ? "# mưa: nghỉ" : "# chưa xét mưa", tip: p.rain ? "bỏ" : "+ luật mưa" },
-      ...(p.rain ? ['if troi == "mưa":', '    print("nghỉ")', "elif dat < {a}:"] : ["if dat < {a}:"]),
-      "    tuoi({l})", "else:", '    print("nghỉ")'],
+      ...weekRule(p.rain)],
     intro: "Đặt luật, rồi thả một tuần trời.",
   },
 ];

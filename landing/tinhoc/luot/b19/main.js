@@ -5,7 +5,7 @@ import { nightMaterial } from "../core/mat.js";
 import { $, el, say, hot } from "../core/ui.js";
 import { createCode } from "../core/code.js";
 import { run } from "../core/py.js";
-import { LEVELS, HOST, source } from "./levels.js";
+import { LEVELS, HOST, source, view } from "./levels.js";
 import { sfx, log, peak } from "./sfx.js";
 import { lampScene, gateScene } from "./sc-lamps.js";
 import { ifScene, indentScene } from "./sc-beds.js";
@@ -134,13 +134,17 @@ function start() {
   function reframe(snap) {
     if (document.body.classList.contains("so-on")) return;
     tight();
-    stage.focus(rect());
+    const area = rect();
+    scene.layout?.(area);
+    stage.focus(area);
     stage.frame(scene.box, snap, 0, 1, scene.view);
   }
 
+  const shortScreen = () => innerHeight > innerWidth && innerHeight < 620;
   function setLevel(i) {
     stop();
     lv = LEVELS[i];
+    view.short = shortScreen();
     /* mở link đố: tuần trời của bạn, luật thì tự đặt từ đầu */
     p = lv.id === "week" && goal ? { ...lv.params, w: goal.w } : { ...lv.params, ...save.p[i] };
     if (!scenes.has(i)) scenes.set(i, MAKE[i](env));
@@ -194,7 +198,10 @@ function start() {
     onSide: () => book.open(PAGE[cur]),
   });
   book.from(() => PAGE[cur]);
-  addEventListener("resize", () => reframe(true));
+  addEventListener("resize", () => {
+    if (view.short !== shortScreen()) { view.short = !view.short; code.render(); }
+    reframe(true);
+  });
   addEventListener("hashchange", () => location.reload());
   show(cur, true);
   stage.run(!document.hidden);

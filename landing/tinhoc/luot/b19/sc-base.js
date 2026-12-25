@@ -7,7 +7,7 @@ export function base(env, o) {
   const group = new THREE.Group();
   group.visible = false;
   env.scene.add(group);
-  ground(group, env.mat, o.area, o.seed);
+  if (o.area) ground(group, env.mat, o.area, o.seed);
   const robot = makeRobot(group, env.mat, env.reduce);
   robot.group.scale.setScalar(o.robot || 0.86);
   const spray = makeSpray(group);

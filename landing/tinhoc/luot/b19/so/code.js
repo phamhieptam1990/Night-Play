@@ -8,7 +8,7 @@ export const SRC = {
     { toggle: "in", text: (v) => (v.in ? "        cam_co()" : "    cam_co()"), tip: (v) => (v.in ? "⇤ lùi ra" : "⇥ thụt vào") }],
   money: () => ["k = {k}", "if k <= 50:", "    t = k*1.678", "elif k <= 100:", "    t = 83.9 + (k-50)*1.734",
     "else:", "    t = 170.6 + (k-100)*2.014", "print(round(t))"],
-  year: () => ["n = {n}", "a = n % 400 == 0", "b = n % 4 == 0 and n % 100 != 0", "if a or b:", '    print("nhuận")',
+  year: () => ["n = {n}", "a = n % 400 == 0", "b = n%4 == 0 and n%100 != 0", "if a or b:", '    print("nhuận")',
     "else:", '    print("không nhuận")'],
 };
 export const QUIZ = {

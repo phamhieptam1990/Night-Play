@@ -52,7 +52,7 @@ export const PAGES = [
   { id: "money", kind: "code", name: "Tiền điện", line: "Giá theo bậc: mỗi bậc một đơn giá.", sub: "Một đồng xu là 10 số điện.",
     vars: { k: { values: [40, 50, 80, 100, 120], init: 80, label: "số kWh" } }, src: SRC.money, scene: coinScene,
     why: { text: "1,678; 1,734; 2,014 nghìn một số, là giá trong sách chứ không phải giá hiện hành.", view: { yaw: 0.45, pitch: 0.3 } } },
-  { id: "year", kind: "code", name: "Năm nhuận", line: "Chia hết cho 400, hoặc cho 4 mà không cho 100.",
+  { id: "year", kind: "code", name: "Năm nhuận", line: "Chia hết 400, hoặc 4 mà không 100.",
     vars: { n: { values: [1900, 2000, 2024, 2025], init: 2024, label: "năm" } }, src: SRC.year, scene: calendarScene,
     why: { text: "1900 chia hết cho 4 nhưng cũng chia hết cho 100, lại không chia hết cho 400: không nhuận.", view: { yaw: 0.45, pitch: 0.2 } } },
   { id: "quiz1", kind: "qcode", name: "Gặp trong đề 1", q: "Hai dòng này in ra gì?", code: QUIZ.quiz1,

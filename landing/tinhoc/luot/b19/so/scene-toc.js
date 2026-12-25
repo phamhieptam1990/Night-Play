@@ -20,7 +20,7 @@ export function tocScene(ctx) {
     const y = TOP - r * STEP, w = n === 2 ? 2.2 : 1.43, gap = w + 0.14;
     for (let i = 0; i < n; i++) {
       const x = (i - (n - 1) / 2) * gap;
-      const plate = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.06, H - 0.06), new THREE.MeshBasicMaterial({ color: 0x1f3d4f }));
+      const plate = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.06, H - 0.06), new THREE.MeshBasicMaterial({ color: 0x163141 }));
       plate.position.set(x, y, -0.53);
       ctx.group.add(plate);
       plates.push(plate);
@@ -32,7 +32,7 @@ export function tocScene(ctx) {
     }
   });
   let lit = new Set();
-  const off = new THREE.Color("#1f3d4f"), on = new THREE.Color("#e4ffd8"), dim = new THREE.Color("#6d8088"), green = new THREE.Color("#2fd36c");
+  const off = new THREE.Color("#163141"), on = new THREE.Color("#e4ffd8"), dim = new THREE.Color("#6d8088"), green = new THREE.Color("#2fd36c");
   ctx.tick((dt) => {
     const k = ctx.reduce ? 1 : Math.min(1, dt * 7);
     plates.forEach((m, i) => m.material.color.lerp(lit.has(i) ? on : off, k));

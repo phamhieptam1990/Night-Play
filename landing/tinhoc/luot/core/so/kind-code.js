@@ -5,9 +5,12 @@
 import { el, announce } from "../ui.js";
 import { btn } from "./kinds.js";
 
-const color = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;")
-  .replace(/(#.*$)|("[^"]*")|\b(for|in|if)\b|\b(range|toi|tuoi|hat|trong|print)\b(?=\()|\b(\d+)\b/g,
-    (m, cm, st, kw, fn, nu) => `<span class="${cm ? "c-cm" : st ? "c-st" : kw ? "c-kw" : fn ? "c-fn" : "c-nu"}">${m}</span>`);
+const WORDS = "for|in|if|elif|else|while|def|return|and|or|not|break|True|False";
+const FNS = "range|toi|tuoi|hat|trong|print|cam_co|round|int|float|str|len|type|input";
+const RE = new RegExp(`(#.*$)|("[^"]*"|'[^']*')|\\b(${WORDS})\\b|\\b(${FNS})\\b(?=\\()|\\b(\\d+)\\b`, "g");
+/* tô màu một dòng mã (trả HTML đã thoát ký tự); trang qcode của bài cũng dùng */
+export const color = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;")
+  .replace(RE, (m, cm, st, kw, fn) => `<span class="${cm ? "c-cm" : st ? "c-st" : kw ? "c-kw" : fn ? "c-fn" : "c-nu"}">${m}</span>`);
 
 export function code(h, p) {
   const name = el("h2", { class: "so-name long", id: "soT", text: p.name });
