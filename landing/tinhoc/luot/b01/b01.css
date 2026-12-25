@@ -1,10 +1,10 @@
-/* Trạm tin: nền gạch nâu đêm, đèn ngọc; chữ trắng. */
-body { background: radial-gradient(120% 70% at 50% 8%, #8a4a36 0%, #47231f 46%, #1c0d0a 100%); }
+/* Trạm tin: tường cam ấm buổi sớm, đèn vàng; chữ trắng trên dải nâu. */
+body { background: radial-gradient(120% 70% at 50% 8%, #f4bd84 0%, #c97c56 46%, #6b3a26 100%); }
 .cap { top: calc(env(safe-area-inset-top) + 56px); }
 .cap::before { content: ""; position: absolute; z-index: -1; inset: -12px -48px; pointer-events: none;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
   mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
-  background: linear-gradient(rgba(32,12,8,0), rgba(32,12,8,.86) 12px, rgba(32,12,8,.86) calc(100% - 12px), rgba(32,12,8,0)); }
+  background: linear-gradient(rgba(58,26,14,0), rgba(58,26,14,.86) 12px, rgba(58,26,14,.86) calc(100% - 12px), rgba(58,26,14,0)); }
 .hot.wide { border-radius: 14px; }
 .hot.wide::after { border-radius: 14px; }
 .hot:focus-visible { outline: 3px solid #7ff0ff; outline-offset: -2px; }
@@ -14,3 +14,6 @@ body { background: radial-gradient(120% 70% at 50% 8%, #8a4a36 0%, #47231f 46%, 
 }
 body.book .cap { display: none; }
 .acts .act { min-width: 46px; }
+/* tường sàn sáng: thanh chuyển cảnh và nút góc cần nền nâu riêng cho rõ */
+#nav { background: rgba(70,32,18,.82); border-radius: 40px; padding: 5px; bottom: calc(env(safe-area-inset-bottom) + 7px); }
+#snd { background: rgba(70,32,18,.82); }
