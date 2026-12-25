@@ -101,8 +101,10 @@ body.rb-lesson.rb-kp-on .rb-xray-btn { display: grid; }
 body.rb-lesson.rb-kp-on #rb-sheet { bottom: var(--kp-h); }
 body.rb-lesson.rb-kp-on #rb-usable, body.rb-lesson.rb-kp-on #rb-win { bottom: calc(var(--kp-h) + var(--sheet-h, 64px)); }
 body.rb-lesson.rb-kp-on #rb-tabbar { display: none; }
-body.rb-lesson.rb-kp-on #rb-top-tools { display: flex; top: calc(var(--safe-t) + 130px); }   /* ↶ của bàn phím dưới ✕ và con mắt (cột phải) */
+body.rb-lesson.rb-kp-on #rb-top-tools { display: flex; top: calc(var(--safe-t) + 76px); }   /* cột con mắt + ↶ dưới nút ✕ */
 body.rb-lesson .rb-kt.speed { display: none; }
+body.rb-lesson.rb-kp-on #rb-top-tools > #rb-kp-stat { display: none; }   /* cột ngắn lại, không che chữ trên thẻ bài */
+@media (orientation: landscape) and (max-height: 500px) { body.rb-lesson.rb-kp-on #rb-top-tools { right: auto; left: 22px; } }   /* ngang thấp: mép trái, tránh thẻ bài */
 /* Nhãn mặt nổi trên khối + hình minh hoạ trong thẻ bài (rb-face-labels.js, rb-lesson-fig.js) */
 #rb-flabels { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
 #rb-flabels[hidden] { display: none; }

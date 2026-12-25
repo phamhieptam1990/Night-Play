@@ -11,6 +11,7 @@ import { get, set } from './rb-set.js';
 import { tick } from './rb-haptic.js';
 import './rb-keypad-i18n.js';
 import { createRecipes } from './rb-recipes.js';
+import { toast } from './rb-toast.js';
 
 const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
 const UNDO = '<svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path d="M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 010 11H11"/></svg>';
@@ -132,12 +133,15 @@ export function createKeypad({ scene, input, speed }) {
   const opt = { shift: $('button', 'rb-ko', '<b>Shift</b>') }, tools = $('div', 'rb-kp-tools');
   const tb = (cls, label, html) => { const b = $('button', 'rb-kt ' + cls, html); b.type = 'button'; b.setAttribute('aria-label', label); b.title = label; return b; };
   const undoB = tb('undo', 'Hoàn tác', UNDO), speedB = tb('speed', 'Chế độ Tốc độ: 70 ms mỗi nước, góc nhìn cố định', BOLT);
-  tools.hidden = true; tools.append(speedB, undoB); opt.shift.type = 'button'; panel.dataset.size = 'M';
+  tools.hidden = true; tools.append(undoB, speedB); opt.shift.type = 'button'; panel.dataset.size = 'M';
   function layoutOpts() {
     opt.shift.style.gridColumn = col(3, 1) + ' / span 1'; opt.shift.style.gridRow = 3;
     panel.dataset.size = size(); speedB.classList.toggle('on', speed.isOn()); speedB.setAttribute('aria-pressed', String(speed.isOn()));
   }
-  speedB.addEventListener('click', () => { speed.toggle(); layoutOpts(); });
+  speedB.addEventListener('click', () => {
+    speed.toggle(); layoutOpts(); const en = (RB.i18n && RB.i18n.lang) === 'en';
+    toast(speed.isOn() ? (en ? 'Speed: on' : 'Tốc độ: bật') : (en ? 'Speed: off' : 'Tốc độ: tắt'));
+  });
   undoB.addEventListener('pointerdown', (e) => { e.preventDefault(); if (RB.controls) RB.controls.undo(2.8); tick(10); unlatch(); });
   undoB.addEventListener('click', (e) => { if (e.detail === 0 && RB.controls) RB.controls.undo(2.8); });
   opt.shift.setAttribute('aria-label', 'Lớp Shift: B, E, S và nước rộng'); opt.shift.setAttribute('aria-pressed', 'false');

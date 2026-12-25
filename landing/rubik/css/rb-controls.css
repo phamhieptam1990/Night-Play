@@ -35,6 +35,13 @@
 body.rb-focus #rb-tabbar { opacity: 0; pointer-events: none; transform: translateY(12px); transition: opacity .25s, transform .25s var(--spring); }
 body.rb-focus #rb-bar-play .rb-cb:not(#rb-b-undo) { opacity: .2; pointer-events: none; }
 body:not([data-tab="choi"]) #rb-controls { display: none; }
+/* máy hẹp (320px): thu khe và nút 44px để hàng nút không tràn khỏi màn */
+@media (max-width: 374px) {
+  #rb-controls { padding: 0 6px; }
+  .rb-bar { gap: 4px; }
+  #rb-bar-play .rb-round { width: 44px; min-width: 44px; }
+  #rb-bar-play .rb-main { flex: 0 1 auto; min-width: 0; padding: 0 10px; }
+}
 @media (orientation: landscape) and (max-height: 500px) { :root { --ctl-h: 64px; } }
 @media (prefers-reduced-motion: reduce) { body.rb-focus #rb-tabbar { transform: none; transition: opacity .25s; } }
 /* hàng nút của bài học dùng cùng ngôn ngữ: nút tròn chỉ icon (nhãn nằm trong aria-label) */
