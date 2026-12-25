@@ -1,0 +1,109 @@
+<!doctype html><meta charset="utf-8"><title>Hình Tôm giống</title>
+<body style="margin:0;background:#234"><script type="module">
+import * as THREE from '/vu-tru/lib/three.module.min.js';
+import { bowl, water, shrimpMat } from '/__tmp/thau-canh.js';
+import { vo, nuoc, matNuoc } from '/__tmp/r-thau.js';
+import { plGeoK, bend } from '/__tmp/pl-geo.js';
+import { rng } from '/tomgionghuyhoang/js/tom3d/shared.js';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+renderer.setClearColor(0x000000, 0);
+const base = plGeoK({ day: true, lod: 1, gon: true }), dang = [0, 0.45, -0.35, 0.2].map((k) => bend(base, k));
+const d = new THREE.Object3D(); d.rotation.order = 'YXZ';
+const con = (mat, geo, x, y, z, yaw, roll, s) => {
+  const m = new THREE.InstancedMesh(geo, mat, 1);
+  d.position.set(x, y, z); d.rotation.set(roll, yaw, 0); d.scale.setScalar(s); d.updateMatrix(); m.setMatrixAt(0, d.matrix);
+  m.frustumCulled = false; return m;
+};
+const TINT = [0.27, 0.4, 0.38], than = shrimpMat(TINT, 0.82, 1.75), bong = shrimpMat([0, 0, 0], 0, 1, true);
+
+/* mười hai con: 3 con vòng trong, 9 con vòng ngoài, đầu quay đủ hướng; con thứ 6 nhỏ hơn hẳn */
+const NHO = 6;
+function toDeu() {
+  const scene = new THREE.Scene(), r = rng(5), w = water(); w.material.uniforms.uS.value = 0;
+  scene.add(bowl(), w);
+  let nho = null;
+  for (let i = 0; i < 12; i++) {
+    const trong = i < 3, a = trong ? (i / 3) * Math.PI * 2 + 0.5 : ((i - 3) / 9) * Math.PI * 2 + 0.15, rad = trong ? 0.54 : 1.31;
+    const x = Math.cos(a) * rad, z = Math.sin(a) * rad, s = i === NHO ? 0.36 : 0.62;
+    const yaw = trong ? -a + 2.4 : -a + Math.PI / 2 + (r() - 0.5) * 1.3 + (r() < 0.3 ? Math.PI : 0);
+    const roll = (r() < 0.5 ? -1 : 1) * (1.45 + r() * 0.2), g = dang[i % 4];
+    const m = con(than, g, x, 0.3, z, yaw, roll, s), sh = con(bong, g, x + 0.07, 0.006, z + 0.09, yaw, roll, s);
+    sh.scale.y = 0.05; sh.renderOrder = 1; m.renderOrder = 6;
+    scene.add(sh, m);
+    if (i === NHO) nho = new THREE.Vector3(x, 0.3, z);
+  }
+  const cam = new THREE.PerspectiveCamera(22, 1, 0.1, 60);
+  cam.position.set(0, Math.sin(1.45) * 12.4, Math.cos(1.45) * 12.4 + 0.3); cam.lookAt(0, 0.3, 0.02); cam.updateMatrixWorld(true);
+  const p = nho.clone().project(cam);
+  window.nho = [Math.round((p.x + 1) * 500) / 10, Math.round((1 - p.y) * 500) / 10];
+  return { scene, cam };
+}
+
+/* thành bể quét sơn xanh nhạt, nắng từ trên trái; con ở giữa khung là con được chú thích */
+function beTex() {
+  const r = rng(8), c = document.createElement('canvas'); c.width = c.height = 1024;
+  const g = c.getContext('2d'), nen = g.createRadialGradient(250, 120, 60, 420, 420, 1100);
+  nen.addColorStop(0, '#e4f4e4'); nen.addColorStop(0.45, '#a9d2c2'); nen.addColorStop(1, '#4f8c84'); g.fillStyle = nen; g.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 16000; i++) { g.fillStyle = r() < 0.5 ? 'rgba(20,60,50,.14)' : 'rgba(255,255,245,.2)'; g.fillRect(r() * 1024, r() * 1024, 1 + r() * 3, 1 + r() * 3); }
+  for (let i = 0; i < 34; i++) { g.fillStyle = `rgba(30,80,66,${0.03 + r() * 0.06})`; g.fillRect(r() * 1024, 0, 6 + r() * 40, 1024); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.NoColorSpace;
+  return t;
+}
+function bam() {
+  const scene = new THREE.Scene(), r = rng(21);
+  scene.add(new THREE.Mesh(new THREE.PlaneGeometry(6.4, 6.4), new THREE.MeshBasicMaterial({ map: beTex() })));
+  // mười chín con rải theo lưới lệch, hướng và cỡ hơi khác nhau; bóng nhẹ sát thân
+  let i = 0;
+  for (let h = -2; h <= 2; h++) for (let k = -2; k <= 1 + (h & 1 ? 0 : 1); k++, i++) {
+    const x = (k + (h & 1 ? 0.5 : 0)) * 1.18 + (r() - 0.5) * 0.45, y = h * 1.12 + (r() - 0.5) * 0.45, s = 0.7 + r() * 0.2;
+    const lech = (r() - 0.5) * 0.9, nghieng = (i % 3 === 1 ? Math.PI : 0) + (r() - 0.5) * 0.3, geo = dang[i % 4];
+    const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), Math.PI / 2 + lech).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), nghieng));
+    for (const [mat, dx, dy, z, deo] of [[bong, 0.05, -0.06, 0.02, 0.05], [than, 0, 0, 0.3, 1]]) {
+      const m = new THREE.InstancedMesh(geo, mat, 1);
+      m.setMatrixAt(0, new THREE.Matrix4().compose(new THREE.Vector3(x + dx, y + dy, z), q, new THREE.Vector3(s, s, s)));
+      if (deo < 1) m.scale.z = deo;
+      m.renderOrder = deo < 1 ? 1 : 2; m.frustumCulled = false; scene.add(m);
+    }
+  }
+  const cam = new THREE.PerspectiveCamera(22, 1, 0.1, 60); cam.position.set(0, 0, 15); cam.lookAt(0, 0, 0); cam.updateMatrixWorld(true);
+  return { scene, cam };
+}
+
+/* bể ương trong đang được xả nước ngọt từ từ: vòi trên cao, dòng nước mảnh, vòng gợn, tôm con trong bể */
+function xa() {
+  const scene = new THREE.Scene(), r = rng(4), NGOT = [0.24, 0.6, 0.9], muc = 0.82, cao = (1.12 - 0.08) * muc;
+  const n = nuoc(NGOT), m = matNuoc(NGOT), v = vo(); n.scale.y = muc; n.position.y = 0.08 + cao / 2; m.position.y = 0.08 + cao;
+  const co = (0.68 + 0.12 * (0.08 + cao) / 1.3 - 0.035) / (0.68 + 0.12 * 1.12 / 1.3 - 0.035); m.scale.set(co, 1, co);
+  n.renderOrder = 1; m.renderOrder = 4; v.traverse((o) => { o.renderOrder = 5; });
+  scene.add(n, m, v);
+  for (let i = 0; i < 14; i++) {
+    const a = r() * 6.28, rad = 0.15 + r() * 0.45, c = con(than, dang[i % 4], Math.cos(a) * rad, 0.25 + r() * 0.55, Math.sin(a) * rad, r() * 6.28, (r() - 0.5) * 0.4, 0.2 + r() * 0.05);
+    c.renderOrder = 2; scene.add(c);
+  }
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x446688, 2.2)); const den = new THREE.DirectionalLight(0xffffff, 1.6); den.position.set(-2, 4, 3); scene.add(den);
+  const ong = new THREE.MeshStandardMaterial({ color: 0x8fa6b4, roughness: 0.35, metalness: 0.25 });
+  const duong = new THREE.CatmullRomCurve3([[1.3, 1.9, 0], [0.8, 1.93, 0], [0.42, 1.92, 0], [0.22, 1.84, 0], [0.18, 1.66, 0]].map((p) => new THREE.Vector3(...p)));
+  scene.add(new THREE.Mesh(new THREE.TubeGeometry(duong, 60, 0.075, 24), ong));
+  const mieng = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.016, 12, 36).rotateX(Math.PI / 2), ong); mieng.position.set(0.18, 1.66, 0); scene.add(mieng);
+  const trong = (mau, al) => new THREE.MeshBasicMaterial({ color: mau, transparent: true, opacity: al, depthWrite: false });
+  const y = 0.08 + cao, dong = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.07, 1.66 - y, 24, 1, true), trong(0xbfe6ff, 0.75)); dong.position.set(0.18, (1.66 + y) / 2, 0);
+  const loi = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.026, 1.66 - y, 12, 1, true), trong(0xffffff, 0.9)); loi.position.copy(dong.position);
+  dong.renderOrder = 7; loi.renderOrder = 8; scene.add(dong, loi);
+  [[0.1, 0.9], [0.2, 0.6], [0.31, 0.35]].forEach(([rr, al]) => { const t = new THREE.Mesh(new THREE.TorusGeometry(rr, 0.012, 8, 80).rotateX(Math.PI / 2), trong(0xffffff, al)); t.position.set(0.18, y + 0.01, 0); t.renderOrder = 9; scene.add(t); });
+  const cam = new THREE.PerspectiveCamera(22, 1, 0.1, 60); cam.position.set(0.15, 3.35, 7.3); cam.lookAt(0.15, 0.98, 0); cam.updateMatrixWorld(true);
+  return { scene, cam };
+}
+
+const canh = { 'tg-to-deu': toDeu(), 'tg-bam': bam(), 'cs-xa': xa() };
+window.ds = [['tg-to-deu', 1200, 0.86], ['tg-bam', 1400, 0.84], ['cs-xa', 1100, 0.84]];
+window.ve = (ten, w, q) => {
+  renderer.setPixelRatio(1); renderer.setSize(w * 2, w * 2, false);
+  renderer.render(canh[ten].scene, canh[ten].cam);
+  const c = document.createElement('canvas'); c.width = c.height = w;
+  const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(renderer.domElement, 0, 0, w, w);
+  return c.toDataURL('image/webp', q);
+};
+window.ready = true;
+</script></body>

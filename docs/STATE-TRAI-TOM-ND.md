@@ -1,0 +1,15 @@
+# Trại Tôm, phần nội dung/giao diện (25/12)
+- Sinh trang: `node scripts/tomgiong/build.js` (mảnh ở scripts/tomgiong/trang/, khung khung.js, hình hinh*.js). Không sửa tay index.html.
+- Kiểm: `node scripts/tomgiong/3d/server.js 8793` rồi `NODE_PATH=... node scripts/tomgiong/check.js` (8 trang × 8 cỡ, ~10 giây, chế độ giảm chuyển động) và `node scripts/tomgiong/test-tinh.js`.
+- Ảnh thật: `node scripts/tomgiong/anh.js <thư mục ảnh gốc>` (gốc ở luu-phien-24-12/trai-tom/anh-that/goc), xuất img/that/.
+- XONG: 8 trang, 5 công cụ, chốt tôm càng xanh toàn đực, ảnh thật, liên kết YouTube; build dist đạt (không thu-3d, không Góp ý, noindex, không vào sitemap; guard.js vẫn được gắn như mọi trang).
+- Mốc menu + chân trang (25/12): thanh đáy nổi (Gọi ở giữa), tấm trượt/bảng Kỹ thuật có hình nhỏ (icon.js, hinh-nho.js, css/menu.css), chân trang ảnh cổng (css/cuoi.css), bỏ gạch chân toàn trang (gốc ở nen.css, check.js bắt).
+- CHỐT phần nền (25/12): menu, chân trang, gạch chân, ảnh thật + giữ chỗ, 5 công cụ, "Tại trại", check.js. 6 trang con + van-chuyen làm lại theo PLAN §13 (agent khác); không vẽ thêm SVG kiểu cũ.
+- Thêm hình: ảnh trại khai trong ANH ở anh.js rồi dùng {{anh ten}}; CSS riêng từng trang khai trong mảng TRANG của build.js; thẻ mới khai trong `the` của build.js.
+- Chờ trại: ảnh gốc nét hơn, logo gốc, giá, duyệt số chung cho tôm càng xanh (ruộng lúa 2–3 con/m², đóng bao FAO, ngưỡng nước), xác nhận ảnh "tom-bo-me" là tôm gì, toạ độ cổng trại.
+- Ảnh duyệt: luu-phien-24-12/trai-tom/anh/nd/. Chưa commit/deploy.
+- Ghi chú nguồn: [3] thức ăn = mức TĂNG mỗi ngày (ngày 1: 1,2 kg/100.000 con; tuần 1 +100 g/ngày, 2 +200, 3 +300, 4 +500); toàn đực 2 giai đoạn: 150 con/m² rồi 15–20 con/m². [2] kn.pdf đọc bằng PDFKit (osascript).
+- Chốt đợt cuối (25/12): TikTok/Facebook/YouTube; Chỉ đường = ghim "Trại Tôm Giống Huy Hoàng 2"; địa chỉ chữ theo biển (Vĩnh Thuận); ảnh đợt 2 (cả 2 ảnh có người, chủ đã cho dùng); biển cổng khử ám đèn về nền xanh ngọc dương, chữ trắng (BIEN trong anh.js).
+- Viền ảnh tan: css/mo-vien.css (.mo .mo-2 .mo-cong .mo-tren/duoi/trai/phai, gắn vào <img>), mặt nạ sinh bằng scripts/tomgiong/mo-vien.js. Lưu ý: `.mo` cũng là lớp mục mở đầu, CSS mục dùng `.mo:where(section)`.
+- Ảnh ghép chú ý: ảnh bao in tên trại có địa chỉ "Ấp Hoà Thuận" (khác biển) — chờ trại xác nhận.
+- Chờ làm (agent khác): 4 bộ màu chọn được, PLAN §14.

@@ -1,7 +1,9 @@
-/* Lớp điện ảnh: letterbox, hiệu ứng 2D, thẻ tiêu đề phim tài liệu, mũ bảo hộ + HUD. UI iOS (.vt-ui2) tạm ẩn khi body.vt-cine-on. */
+/* Lớp điện ảnh: letterbox, hiệu ứng 2D, thẻ tiêu đề phim tài liệu, mũ bảo hộ + HUD. UI iOS (.vt-ui2) tạm ẩn khi body.vt-cine-on, trừ phụ đề lời kể. */
 #vt-fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 8; pointer-events: none; }
-.vt-ui2 { transition: opacity .5s ease; }
-body.vt-cine-on .vt-ui2 { opacity: 0; pointer-events: none; }
+/* ẩn từng con chứ không ẩn cả lớp, để phụ đề vẫn hiện; visibility để không bấm/focus được. :where = 0 độ ưu tiên, transition riêng của nút vẫn thắng */
+:where(.vt-ui2 > :not(.vt-vsub)) { transition: opacity .5s ease; }
+body.vt-cine-on .vt-ui2 > :not(.vt-vsub) { opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility 0s .5s; }
+body.vt-cine-on .vt-ui2 > :not(.vt-vsub), body.vt-cine-on .vt-ui2 > :not(.vt-vsub) * { pointer-events: none !important; }
 body.vt-cine-on .vt-fps { opacity: .5; }
 
 .vt-lb { position: fixed; left: 0; right: 0; height: 0; background: #000; z-index: 12; pointer-events: none; transition: transform 1s cubic-bezier(.32, .72, 0, 1); }

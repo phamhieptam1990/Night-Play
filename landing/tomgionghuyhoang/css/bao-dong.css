@@ -1,0 +1,18 @@
+/* Đống bao (js/bao-dong.js): lấp đầy khung chứa; chỉ chuyển transform và opacity */
+.dong { position: relative; width: 100%; height: 100%; container-type: size; }
+.dong-cum { --o: min(27cqw, 58cqh); position: absolute; inset: 0; transition: transform .35s; }
+.dong-bao { position: absolute; left: calc(var(--x) * 1%); bottom: calc(var(--y) * 1%); width: calc(var(--o) * var(--s)); height: auto; margin-left: calc(var(--o) * var(--s) / -2);
+  opacity: 0; transform: translateY(-45%); transition: transform .3s ease-out, opacity .3s; }
+.dong-bao.co { opacity: 1; transform: none; }
+.dong-bao.co.them { opacity: .58; }
+.dong-da { position: absolute; z-index: 61; left: 50%; bottom: -2%; width: calc(var(--o) * 1.1); height: auto; transform-origin: 50% 100%; transition: transform .35s, opacity .3s; }
+.dong-nuoc { position: absolute; left: 6%; right: 6%; bottom: 0; height: 26%; border-radius: 50%; border-top: 1.5px solid var(--nuoc-sang);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--nuoc-sang) 30%, transparent), transparent); }
+.dong-them { position: absolute; z-index: 62; left: 0; right: 0; bottom: 0; text-align: center; font-size: clamp(1.5rem, 16cqh, 1.75rem); line-height: 1.75rem;
+  white-space: nowrap; color: var(--sang); text-shadow: 0 1px 4px var(--toi); }
+/* số bao dư là chữ ngay dưới chân đống bao: cả cụm lùi lên một dòng, bao nhỏ lại một chút */
+.dong.co-them .dong-cum { --o: min(27cqw, 46cqh); bottom: 2.625rem; }
+.dong.co-them .dong-nuoc { bottom: 2.625rem; }
+.dong-them small { font-size: 1em; }
+.cl-sang .dong-them { color: var(--muc); text-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .dong-cum, .dong-bao, .dong-da { transition: none; } }

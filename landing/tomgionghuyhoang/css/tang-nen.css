@@ -1,0 +1,71 @@
+/* NHỊP NỀN TRẮNG ↔ MÀU TRANG (PLAN §14, §16). Hai phần đứng cạnh nhau không cùng tầng: phần này sáng thì phần kế đậm.
+   Lớp dùng cho một phần (section), thêm sau các lớp bố cục của phần đó:
+     tang-trang cl-sang   nền trắng, chữ tối (cl-sang cho sẵn kiểu rê chuột, focus, biểu đồ trên nền sáng)
+     tang-sau             nước sâu (màu trang)
+     tang-mat             mặt nước sáng hơn (lần quay lại phần màu thì đổi sắc độ)
+     tang-song            mép trên là mực nước lượn mang màu của chính phần này, phủ lên đáy phần đứng trước (phần trước chừa đáy ≥ 2rem)
+   Trong phần trắng các biến --sang, --sang2, --nhan đổi sang màu tối nên khối dùng chung không phải viết lại. */
+.tang-trang, .tang-sau, .tang-mat { position: relative; isolation: isolate; }
+/* mảng đậm là nước sâu có nắng: sáng ở góc trên, sâu dần về góc đối, đáy về đúng --sau cho mép sóng phần kế khớp màu.
+   .nen-nang: cùng nền cho nửa mảng hay một khối bất kỳ (không đổi màu chữ). .nang-phai: nắng đổ từ trên phải. */
+.tang-sau, .nen-nang, .sb-chuong .sb-hinh, .cuoi-nhan .cuoi-goi { --tang-mau: var(--rung); --nang: url(../img/van/nang-doc.webp); --huong: 160deg;
+  background: var(--nang) left top / 100% auto no-repeat, linear-gradient(to top, var(--sau) 0 1.5rem, transparent 14rem),
+    linear-gradient(var(--huong), color-mix(in srgb, var(--mat) 55%, var(--rung)) 0%, var(--rung) 40%, var(--sau) 92%); }
+.tang-sau.nang-phai, .nen-nang.nang-phai { --nang: url(../img/van/nang-doc-phai.webp); --huong: 200deg; background-position: right top; }
+@media (orientation: landscape), (min-width: 52em) {
+  .tang-sau, .nen-nang, .sb-chuong .sb-hinh, .cuoi-nhan .cuoi-goi { --nang: url(../img/van/nang-ngang.webp); --huong: 150deg; }
+  .tang-sau.nang-phai, .nen-nang.nang-phai { --nang: url(../img/van/nang-ngang-phai.webp); --huong: 210deg; }
+}
+.tang-sau { color: var(--sang); --sang2: color-mix(in srgb, var(--sang) 90%, var(--mat)); }
+/* phần có mực nước tang-song: mép trên giữ đúng màu sóng */
+.tang-sau.tang-song { background: linear-gradient(var(--rung) 0 2px, transparent 7rem), var(--nang) left top / 100% auto no-repeat,
+  linear-gradient(to top, var(--sau) 0 1.5rem, transparent 14rem), linear-gradient(var(--huong), var(--rung) 40%, var(--sau) 92%); }
+.tang-mat { --tang-mau: var(--mat); --sang: var(--trang); --sang2: color-mix(in srgb, var(--trang) 90%, var(--mat)); --nhan: var(--mat-nhan); --lk: var(--mat-nhan); --lk-re: var(--trang);
+  color: var(--sang);
+  background: url(../img/van/hat.png), radial-gradient(80% 40% at 15% 0%, color-mix(in srgb, var(--trang) 9%, transparent), transparent 70%), linear-gradient(180deg, var(--mat), var(--mat-day)); }
+.tang-trang.tang-trang { --tang-mau: var(--trang); --sang: var(--muc); --sang2: var(--muc2); --nhan: var(--nuoc); --ke-sang: var(--ke); --lk: var(--nuoc); --lk-re: var(--muc); --loi: var(--tom);
+  color: var(--muc);
+  background: url(../img/van/hat.png), radial-gradient(55% 30% at 0% 100%, color-mix(in srgb, var(--nuoc) 7%, transparent), transparent 70%),
+    radial-gradient(55% 30% at 100% 0%, color-mix(in srgb, var(--nuoc) 6%, transparent), transparent 70%), linear-gradient(180deg, var(--trang) 45%, var(--giay)); }
+
+/* mực nước: lớp ::after nhô lên trên mép phần, tô đúng màu đầu của phần */
+.tang-song.tang-song { overflow-x: clip; overflow-y: visible; clip-path: inset(-2rem 0 0 0); }
+.tang-song::after { content: ""; position: absolute; z-index: 4; left: 0; right: 0; bottom: calc(100% - 1px); height: 1.75rem; pointer-events: none; background: var(--tang-mau);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V22C160 0 320 0 480 18s320 18 480-2 320-16 480 4v20Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V22C160 0 320 0 480 18s320 18 480-2 320-16 480 4v20Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+/* chi tiết trên nền trắng */
+.tang-trang .nut-vien { background: linear-gradient(180deg, var(--giay), color-mix(in srgb, var(--nuoc) 12%, var(--nga))); box-shadow: inset 0 1px 0 var(--trang), 0 8px 18px -12px color-mix(in srgb, var(--toi) 60%, transparent); }
+.tang-trang :is(.thau-chi, .thau-nut) { color: var(--trang); }
+/* thau trắng và bao trong suốt: bóng nước nhạt phía dưới để không chìm vào nền */
+.tang-trang .thau-khung { isolation: isolate; }
+/* hình thau quay có nền tối quanh miệng: trên nền trắng thì cắt đúng vành thau, đổ bóng nước bên dưới */
+.tang-trang .thau-khung .thau-hinh { -webkit-mask-image: none; mask-image: none; clip-path: ellipse(41.1% 36.7% at 50% 48.1%); }
+.tang-trang .thau-khung::before { content: ""; position: absolute; z-index: -1; left: 4%; right: 4%; top: 17%; bottom: 5%; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--nuoc) 70%, var(--muc)) 66%, color-mix(in srgb, var(--nuoc) 22%, transparent) 86%, transparent); }
+.tang-trang .dong-nuoc { height: 44%; left: 0; right: 0; background: radial-gradient(closest-side, color-mix(in srgb, var(--nuoc) 52%, transparent), color-mix(in srgb, var(--nuoc) 18%, transparent) 65%, transparent); }
+.tang-trang .dong-bao { filter: saturate(1.25) contrast(1.12) drop-shadow(0 4px 5px color-mix(in srgb, var(--muc) 38%, transparent)); }
+.tang-trang .dong-da { filter: drop-shadow(0 3px 4px color-mix(in srgb, var(--muc) 40%, transparent)); }
+.tang-trang .dong-them { text-shadow: none; }
+.tang-trang .cm-that figcaption, .tang-trang.cm-that figcaption { color: var(--muc); text-shadow: 0 0 4px var(--trang), 0 0 10px var(--trang), 0 0 18px var(--trang); }
+/* cam kết trên nền trắng: icon không cần quầng sáng */
+.tang-trang .ck-hinh .ic { filter: drop-shadow(0 .35rem .5rem color-mix(in srgb, var(--nuoc) 30%, transparent)); }
+.tang-trang .ck-hinh::before, .tang-trang .ck-hinh::after { opacity: .7; }
+
+/* BA NỀN CHÍNH (mẫu ở trang chủ, ranh giới thẳng, không dùng tang-song):
+     đậm: tang-sau     ngà ấm: tang-trang tang-nga cl-sang     vàng bơ: tang-trang tang-bo cl-sang */
+.tang-trang.tang-nga { --tang-mau: var(--nga-am); background: linear-gradient(175deg, var(--nga-am) 40%, color-mix(in srgb, var(--nen-nhan) 28%, var(--trang))); }
+.tang-trang.tang-bo { --tang-mau: var(--nen-nhan); --nhan: var(--rung); --lk: var(--rung); --sang2: color-mix(in srgb, var(--muc) 86%, var(--nen-nhan));
+  background: linear-gradient(175deg, var(--nen-nhan) 45%, var(--nen-nhan-dam)); }
+/* trên vàng bơ, nút chính thành xanh đậm chữ trắng */
+.tang-bo .nut-chinh { color: var(--trang); background: linear-gradient(180deg, var(--rung), var(--sau)); box-shadow: 6px 10px 18px -8px color-mix(in srgb, var(--muc) 60%, transparent); }
+.tang-sau, .tang-nga, .tang-bo { overflow-x: clip; }
+/* nắng san hô của bộ đêm: chữ nhỏ trên chỗ sáng cần sắc nhạt hơn */
+:root[data-mau="dem"] .tang-sau { --nhan: var(--mat-nhan); }
+
+/* BA BẬC CHỮ trên nền ngà và vàng bơ: tựa --tua (xanh đậm của bộ), từ khoá/con số --tu-khoa (<em> trong tựa hoặc lớp .tu-khoa, chỉ cho chữ lớn),
+   mô tả --mo-ta (xám xanh dịu). Đừng ghim var(--muc) cho tựa hay mô tả ở CSS từng trang. */
+.tang-trang.tang-nga, .tang-trang.tang-bo { --tua: var(--rung); --mo-ta: var(--muc2); --tu-khoa: var(--tu-khoa-bo); --sang2: var(--mo-ta); }
+.tang-trang.tang-bo { --mo-ta: color-mix(in srgb, var(--muc2) 45%, var(--muc)); }
+.tang-trang:is(.tang-nga, .tang-bo) :is(h1, h2, h3) { color: var(--tua); }
+.tang-trang:is(.tang-nga, .tang-bo) :is(:is(h1, h2, h3) em, .tu-khoa) { color: var(--tu-khoa); font-style: normal; }
+:where(.tang-nga, .tang-bo) p { color: var(--mo-ta); }

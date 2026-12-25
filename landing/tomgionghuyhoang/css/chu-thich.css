@@ -1,0 +1,49 @@
+/* Chú thích bộ phận trên phim: không hộp, không nền; chấm, đường chỉ mảnh, chữ có bóng mềm */
+.bo-phan { position: absolute; inset: 0; z-index: 5; pointer-events: none; color: var(--sang); }
+.bo-phan svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.bo-phan polyline { fill: none; stroke: var(--nhan); stroke-width: 1.5; stroke-linejoin: round; filter: drop-shadow(0 0 2px var(--toi)); }
+.bp-moc { position: absolute; left: 0; top: 0; }
+.bp-moc::before, .bp-moc::after { content: ""; position: absolute; border-radius: 50%; }
+.bp-moc::before { left: -5px; top: -5px; width: 10px; height: 10px; background: var(--nhan); box-shadow: 0 0 0 2px var(--toi); }
+.bp-moc::after { left: -18px; top: -18px; width: 36px; height: 36px; border: 1.5px solid var(--nhan); opacity: 0; }
+.bp-chu { position: absolute; left: 0; top: 0; width: 24rem; max-width: 40%; pointer-events: auto; text-shadow: 0 0 2px var(--toi), 0 1px 4px var(--toi), 0 0 16px var(--toi), 0 0 28px var(--toi); }
+.bp-ten { display: block; font-size: clamp(2.5rem, 3.6vw, 3.5rem); font-weight: 700; line-height: 1.12; letter-spacing: -.025em; outline: none; }
+.bp-cau { display: block; margin-top: .35rem; font-size: 1.125rem; line-height: 1.45; color: var(--sang); }
+/* danh sách bộ phận chỉ cho bàn phím và máy đọc màn hình; đang focus thì vòng sáng trên tôm đứng yên làm dấu */
+.bp-ds { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.bo-phan:has(.bp-ds button:focus-visible) .bp-moc::after { opacity: 1; border-width: 3px; }
+.bo-phan.ve .bp-moc::after { animation: bp-loang .6s ease-out; }
+.bo-phan.ve polyline { stroke-dasharray: 2000; animation: bp-ve .5s ease-out; }
+.bo-phan.ve .bp-chu > * { animation: bp-hien .3s .15s ease-out backwards; }
+@keyframes bp-loang { from { transform: scale(.25); opacity: 1; } to { transform: scale(1.3); opacity: 0; } }
+@keyframes bp-ve { from { stroke-dashoffset: 2000; } 40% { stroke-dashoffset: 1600; } to { stroke-dashoffset: 0; } }
+@keyframes bp-hien { from { opacity: 0; } }
+.bp-goi { position: absolute; left: -7px; top: -7px; z-index: 4; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--nhan); background: color-mix(in srgb, var(--sang) 80%, transparent); opacity: 0; pointer-events: none; }
+.bp-goi.nhay { animation: bp-nhay 2.4s ease-in-out; }
+@keyframes bp-nhay { 15%, 50%, 80% { opacity: 1; } 33%, 66% { opacity: .2; } }
+
+.phim .chang .chu { transition: opacity .2s; }
+/* điện thoại (dọc): chữ của chặng mờ đi, tên bộ phận hiện đúng chỗ đó */
+@media (orientation: portrait) {
+  .phim.dang-chi .chang .chu { opacity: 0; pointer-events: none; }
+  .bp-chu { top: auto; bottom: 0; left: var(--le); right: var(--le); width: auto; max-width: none; margin-bottom: calc(var(--day) + .5rem); padding-top: 3rem; }
+  .bp-chu::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(-1 * var(--le)) calc(-1 * var(--day) - .5rem); background: linear-gradient(transparent, color-mix(in srgb, var(--toi) 78%, transparent) 4rem); }
+  .bp-ten { font-size: clamp(min(1.75rem, 9vw), 8vw, 2rem); }
+  .bp-cau { font-size: 1.0625rem; }
+  .bo-phan.o-tren .bp-chu { top: calc(var(--dau-cao) + .5rem); bottom: auto; margin: 0; padding-top: 0; }
+  .bo-phan.o-tren .bp-chu::before { content: none; }
+}
+@media (orientation: landscape) and (max-height: 30em) { .bp-ten { font-size: 1.75rem; } }
+/* máy tính: lớp tối bên trái tan dần, không lộ cạnh dọc */
+@media (orientation: landscape) {
+  .phim .chu { position: relative; isolation: isolate; background: none; }
+  .phim .chu::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 0; width: 155%; pointer-events: none;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--toi) 92%, transparent), color-mix(in srgb, var(--toi) 84%, transparent) 38%, color-mix(in srgb, var(--toi) 66%, transparent) 54%,
+      color-mix(in srgb, var(--toi) 42%, transparent) 68%, color-mix(in srgb, var(--toi) 20%, transparent) 81%, color-mix(in srgb, var(--toi) 6%, transparent) 92%, transparent); }
+  /* đang chú thích: lớp tối của cột chữ tắt đi, không được phủ lên tên bộ phận */
+  .phim .chu::before { transition: opacity .2s; }
+  .phim.dang-chi .chu::before { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .bo-phan.ve * , .bo-phan.ve .bp-moc::after { animation: none !important; } }
+/* nút mở chú thích cho người dùng bàn phím: chỉ hiện khi Tab tới */
+.nghich .chi-phim:not(:focus-visible) { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }

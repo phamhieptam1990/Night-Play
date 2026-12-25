@@ -34,7 +34,7 @@ body.rb-kp-on #rb-tabbar, body.rb-kp-on #rb-controls, body.rb-kp-on .rb-peel { d
 .rb-ko b { font: inherit; }
 .rb-k:focus-visible, .rb-ko:focus-visible, .rb-kh-chip:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: 2px; }
 #rb-kp-stat {
-  order: 10; position: relative; align-self: center; width: 62px; height: 44px; flex: none; display: none; flex-direction: column; align-items: center; justify-content: center;
+  order: 1; position: relative; align-self: center; width: 62px; height: 44px; flex: none; display: none; flex-direction: column; align-items: center; justify-content: center;
   border-radius: 14px; background: var(--material); box-shadow: 0 0 0 .5px var(--separator); font-variant-numeric: tabular-nums; pointer-events: none;
 }
 #rb-kp-stat b { font: 700 14px/1.1 var(--font); color: var(--label); }
@@ -66,17 +66,24 @@ body.rb-kp-on #rb-kp-stat.has, body.rb-speed-on #rb-kp-stat.has { display: flex;
 @media (orientation: landscape) and (max-height: 500px) { .rb-kp { max-width: 520px; --kh: 44px; } body.rb-kp-on #rb-usable { top: 0; } }
 @media (prefers-reduced-motion: reduce) { .rb-kp, .rb-k.hl, .rb-k.bad { animation: none; } .rb-k, .rb-ko { transition: none; } }
 body.rb-kp-on #np-fb-btn { display: none; }
-/* cột nút nhỏ dưới ô giờ/TPS: Tốc độ + Hoàn tác */
-.rb-kp-tools { order: 11; display: flex; flex-direction: column; gap: 8px; }
+/* cột nút nhỏ dưới ô giờ/TPS và con mắt: Hoàn tác + Tốc độ */
+.rb-kp-tools { order: 3; display: flex; flex-direction: column; gap: 8px; }
 .rb-kp-tools[hidden] { display: none; }
 .rb-kt { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 22px; display: grid; place-items: center; background: var(--material); color: var(--label); cursor: pointer;
   box-shadow: 0 0 0 .5px var(--separator), var(--shadow); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); touch-action: none; transition: transform .12s var(--spring); }
 .rb-kt svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .rb-kt:active { transform: scale(.94); }
+/* đang bật: nền tint + vòng viền + tia chớp tô đặc (không chỉ phân biệt bằng màu) */
+.rb-kt.on { background: var(--tint-fill); color: var(--on-tint); box-shadow: 0 0 0 2px var(--label), var(--shadow); }
+.rb-kt.on svg { fill: currentColor; }
 .rb-kt:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: 2px; }
-/* khe nút góc trên phải (rb-xray.js gắn vào); luôn chừa 44px, không bị chế độ tập trung/bàn phím che */
+/* cột nút góc trên phải: ô giờ, con mắt (rb-xray.js), hoàn tác, tốc độ xếp flex nên không đè nhau */
 #rb-top-tools { pointer-events: none; position: fixed; right: 22px; top: calc(var(--safe-t) + 22px); width: 44px; min-height: 44px; z-index: 9; display: flex; flex-direction: column;
   gap: 8px; }
 body:not([data-tab="choi"]) #rb-top-tools { display: none; }
 #rb-top-tools > * { pointer-events: auto; }
 #rb-top-tools > #rb-kp-stat { pointer-events: none; }
+body.rb-kp-on #rb-toast { bottom: calc(var(--kp-h) + 8px); }
+/* màn ngang thấp: bàn phím chiếm cột phải -> cột nút dời sang mép phải vùng khối */
+@media (orientation: landscape) and (max-height: 500px) { body.rb-kp-on #rb-top-tools { right: calc(var(--side-w) + 30px); }
+  body.rb-kp-on #rb-toast { left: calc((100vw - var(--side-w)) / 2 - 24px); bottom: 12px; } }

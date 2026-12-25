@@ -16,3 +16,19 @@
   .vt-ld-earth { --d: min(62vh, 230px); }
 }
 @media (prefers-reduced-motion: reduce) { .vt-ld-earth { animation: none; } }
+/* Không có WebGL (vt-nogl.js): một thẻ thông báo thay cho màn tải và mọi lớp của cảnh. Màu theo token theme (có sẵn giá trị tối khi token chưa nạp). */
+html[data-vt-nogl] :is(#vt-load, #vt-stage, #vt-fade, #vt-ui2, #vt-fb, .vt-mc-say) { display: none; }
+.vt-nogl { position: fixed; inset: 0; z-index: 100; overflow-y: auto; display: flex; padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom))
+  max(16px, env(safe-area-inset-left));
+  background: radial-gradient(ellipse at 50% 42%, #0d1230 0%, var(--vt-bg) 62%); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; }
+.vt-nogl-card { margin: auto; width: min(560px, 100%); padding: 20px; border-radius: 26px;
+  border: .5px solid var(--separator, rgba(84, 84, 88, .65)); background: var(--sheet-bg, rgba(28, 28, 30, .95)); color: var(--label, #fff); }
+.vt-nogl h1 { margin: 0 0 8px; font-size: 1.294rem; line-height: 1.25; text-wrap: balance; }
+.vt-nogl p, .vt-nogl ul { margin: 0 0 10px; font-size: .94rem; line-height: 1.4; }
+.vt-nogl ul { padding-left: 1.2em; color: var(--label-2, rgba(235, 235, 245, .72)); }
+.vt-nogl-act { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.vt-nogl-b { flex: 1 1 10rem; min-height: 50px; display: flex; align-items: center; justify-content: center; padding: 6px 16px;
+  border: 0; border-radius: 14px; font: inherit; font-size: 1rem; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer;
+  background: var(--tint-bg, rgba(10, 132, 255, .22)); color: var(--tint-ink, #64b0ff); }
+.vt-nogl-main { background: var(--tint-fill, #0a6fe0); color: #fff; }
+.vt-nogl-b:focus-visible { outline: 2px solid var(--tint-ink, #64b0ff); outline-offset: 2px; }

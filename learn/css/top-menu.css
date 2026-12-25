@@ -31,3 +31,8 @@ body.g1 #pick,body.g1 #toMeTop{display:none}body.g1 #toGarden{margin-left:auto}
   border:1px solid var(--line);font-weight:800;font-size:14px}
 .star.bump{animation:bump .5s}
 @keyframes bump{40%{transform:scale(1.25)}}
+/* Góp ý (shared/feedback.js): điện thoại (dọc hoặc ngang thấp) không còn chỗ cho nút nổi (đè đáp án / nút loa) → ẩn, mở từ bảng Menu;
+   máy lớn giữ nút nổi, ẩn mục menu */
+.mt#mFb{display:none}
+@media (max-width:600px),(max-height:500px){body>.np-fb-btn{display:none}.mt#mFb{display:flex}.mt#mFb[hidden]{display:none}}
+@media (max-height:500px) and (min-width:600px){.mnu#mnu{grid-template-columns:repeat(4,100px)}}   /* thêm mục Góp ý: 4 cột để nút đổi tiếng không bị đẩy khuất */

@@ -33,7 +33,7 @@
           var p = pick(); if (!p) return null; var q;
           try { q = E.make(p.id, { lang: lang, grade: p.g, used: used }); } catch (e) { ban[p.id] = 1; continue; }
           /* câu nghe chỉ khi giao diện bật opts.listen (có giọng đọc); không thì bỏ như cũ */
-          if ((q.listen && !opts.listen) || (!q.listen && q.speak)) { ban[p.id] = 1; continue; }
+          if ((q.listen && !opts.listen) || (!q.listen && q.speak && !q.textOk)) { ban[p.id] = 1; continue; }
           usedSkill[p.id] = (usedSkill[p.id] || 0) + 1; cur = { p: p, q: q }; return q;
         }
         return null;

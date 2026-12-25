@@ -7,6 +7,8 @@
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 49px; padding: 5px 2px 3px; border: 0; background: transparent;
   color: var(--label-2); font-size: .7rem; font-weight: 500; line-height: 1.15; text-align: center; cursor: pointer;
 }
+.vt-dk { border-radius: 22px; }
+.vt-ui2 .vt-dk:focus-visible { outline-offset: -4px; } /* vòng focus bàn phím nằm trong thanh, bo theo viên thuốc */
 .vt-dk .vt-ic svg { width: 25px; height: 25px; stroke-width: 1.7; }
 .vt-dk-l { text-wrap: balance; overflow-wrap: anywhere; }
 .vt-dk[aria-current="page"] { color: var(--tint-ink); font-weight: 600; }

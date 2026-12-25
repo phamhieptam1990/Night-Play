@@ -1,8 +1,9 @@
 /* Thẻ sự kiện ở màn đầu (material iOS) + bảng số liệu trong cảnh trăng + chấm báo ở menu. Ẩn mặc định khi đang có thẻ/popup/hiệu ứng/điện ảnh/lời kể. */
-.vt-today { position: fixed; z-index: 4; display: none; bottom: calc(var(--tab-h) + 18px); left: 12px; right: 12px; max-width: 420px; margin: 0 auto;
+.vt-today { position: fixed; z-index: 4; display: none; bottom: calc(var(--tab-h) + 10px); left: 12px; right: 12px; max-width: 420px; margin: 0 auto;
   grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 10px; padding: 8px 4px 8px 12px; border-radius: 20px;
   border: .5px solid var(--separator); background: var(--material); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); box-shadow: var(--shadow); color: var(--label); }
-html:is([data-vt-scene="system"], [data-vt-scene="earth"]):not([data-vt-card="1"], [data-vt-country], [data-vt-fx], [data-vt-mly], [data-vt-shot]) .vt-today:not([hidden]) { display: grid; }
+:where(html:is([data-vt-scene="system"], [data-vt-scene="earth"]):not([data-vt-card="1"], [data-vt-fold], [data-vt-country], [data-vt-fx], [data-vt-mly], [data-vt-shot]))
+  .vt-today:not([hidden]) { display: grid; }   /* :where để các luật ẩn bên dưới thắng */
 body:is(.vt-cine-on, :has(.vt-scrim), :has(.vt-vsub:not([hidden]))) .vt-today.vt-today { display: none; }
 body:has(.vt-mc-say) .vt-today.vt-today { display: none; } /* không bao giờ chồng lên bong bóng linh vật: cái này xong mới tới cái kia */
 .vt-today-t { margin: 0; display: flex; flex-direction: column; gap: 1px; overflow-wrap: anywhere; }

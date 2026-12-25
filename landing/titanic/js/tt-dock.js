@@ -3,6 +3,7 @@ import { h, icon } from './tt-dom.js';
 import { t } from './tt-i18n.js';
 import { S, onChange } from './tt-state.js';
 import { TTHud } from './tt-hud.js';
+import { tabFit } from '/shared/tab-fit.js';
 
 // items: [[khoá, icon, khoá-chuỗi]]; onPick(khoá)
 export function initDock(root, items, onPick) {
@@ -16,16 +17,11 @@ export function initDock(root, items, onPick) {
         h('span', { class: 'tt-dk-l' }, t(key))));
     }));
   };
-  // Đo thật: nếu có nhãn không vừa 1 dòng thì ẩn mọi nhãn (cả thanh cùng kiểu, cùng độ cao) và phóng to icon; tên vẫn có trong aria-label/title.
-  const fit = () => {
-    nav.classList.remove('tt-icons');
-    if ([...nav.querySelectorAll('.tt-dk-l')].some((l) => l.scrollWidth > l.parentElement.clientWidth - 2)) nav.classList.add('tt-icons');
-    document.documentElement.style.setProperty('--tab-h', `${nav.offsetHeight}px`);
-  };
-  const rebuild = () => { build(); fit(); };
-  build(); root.append(nav); fit();
-  new ResizeObserver(fit).observe(nav); onChange(() => fit()); document.fonts?.ready.then(fit);
-  return { build: rebuild, mark(k) { for (const [kk] of items) btns[kk].setAttribute('aria-current', kk === k ? 'page' : 'false'); } };
+  // Chật thì cả thanh chỉ còn icon (/shared/tab-fit.js); --tab-h theo chiều cao mới của thanh.
+  const height = () => nav.offsetHeight && document.documentElement.style.setProperty('--tab-h', `${nav.offsetHeight}px`);
+  build(); root.append(nav); tabFit(nav, '.tt-dk-l', height); height();
+  new ResizeObserver(height).observe(nav);
+  return { build, mark(k) { for (const [kk] of items) btns[kk].setAttribute('aria-current', kk === k ? 'page' : 'false'); } };
 }
 const TODS = [['day', 'sun', 'tod.day'], ['dusk', 'dusk', 'tod.dusk'], ['night', 'moon', 'tod.night']];
 // Nút tròn nhỏ (icon theo thời điểm hiện tại) ở góc; chạm mới bung 3 lựa chọn, để cảnh 3D thoáng.

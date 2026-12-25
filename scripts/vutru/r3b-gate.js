@@ -54,7 +54,7 @@ for (const [w, h] of SIZES) for (const th of ['light', 'dark']) for (const fs of
     await p.goto(BASE + '/vu-tru/?nointro=1&q=low', { waitUntil: 'load', timeout: 60000 });
     await p.waitForFunction(() => { const l = document.getElementById('vt-load'); return !l || l.classList.contains('vt-done') || getComputedStyle(l).display === 'none' || +getComputedStyle(l).opacity < 0.05; }, { timeout: 60000 }).catch(() => {}); // chờ màn tải biến mất rồi mới đo
     await p.evaluate(() => { const l = document.getElementById('vt-load'); if (l && l.classList.contains('vt-done')) l.style.display = 'none'; }); await sleep(2500);
-    await p.addStyleTag({ content: '.vt-ui2{opacity:1!important;pointer-events:auto!important;transition:none!important}.vt-ehint,.vt-glabels{pointer-events:auto!important}' }); // pointer-events:none làm elementsFromPoint của bộ đo bỏ sót nền của gợi ý
+    await p.addStyleTag({ content: '.vt-ui2{opacity:1!important;pointer-events:auto!important;transition:none!important}body.vt-cine-on .vt-ui2>:not(.vt-vsub){opacity:1!important;visibility:visible!important;pointer-events:auto!important}.vt-ehint,.vt-glabels{pointer-events:auto!important}' }); // pointer-events:none làm elementsFromPoint của bộ đo bỏ sót nền của gợi ý
     for (const name of Object.keys(STATES)) {
       if (ONLY.length && !ONLY.includes(name)) continue;
       const tag = `${c.w}x${c.h} ${c.th} fs${c.fs} ${c.lang} ${name}`; n++;

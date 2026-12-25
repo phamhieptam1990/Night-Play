@@ -1,0 +1,30 @@
+/* Thu / mở cột thông tin (vt-ui-fold.js), kiểu bảng cạnh bên của Titanic. Chỉ khi thẻ là cột bên; màn dọc không đổi. */
+.vt-fold-x, .vt-fold-tab { display: none; }
+@media (orientation: landscape) and (max-height: 500px), (min-width: 900px) and (min-height: 501px) {
+  /* nút thu "›" ở góc trên trái, ngang dòng tên (chữ to thì tụt theo dòng tên); cuộn rồi thì nằm trong thanh tên */
+  .vt-fold-x { display: grid; place-items: center; position: absolute; top: calc(20px + 1.2rem - 22px); left: 4px; z-index: 5; width: 44px; height: 44px; padding: 0; border: 0;
+    border-radius: 50%; background: transparent; cursor: pointer; color: var(--tint-ink); }
+  .vt-ui2 .vt-fold-x { color: var(--tint-ink); }
+  .vt-card[data-scrolled="1"] .vt-fold-x { top: 0; }
+  .vt-fold-x .vt-ic svg { width: 22px; height: 22px; transform: scaleX(-1); }
+  .vt-card .vt-sh-head { padding-left: 34px; }
+  .vt-card .vt-card-nav { padding-left: 48px; padding-right: 48px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .vt-ui2 > .vt-card { transition: translate .45s var(--spring), visibility 0s, opacity .35s; }
+  html[data-vt-fold] .vt-ui2 > .vt-card { translate: calc(100% + 80px) 0; visibility: hidden; transition: translate .45s var(--spring), visibility 0s .45s; }
+  /* tay cầm mép phải (như Titanic): 36x88, vùng bấm nới thêm 8px vô hình; tai thỏ bên phải thì lùi vào trong */
+  .vt-fold-tab { display: grid; place-items: center; position: absolute; z-index: 6; right: env(safe-area-inset-right, 0px); top: 50%; width: 36px; height: 88px; margin-top: -44px; padding: 0;
+    border: .5px solid var(--separator); border-right: 0; border-radius: 16px 0 0 16px; background: var(--material); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+    box-shadow: var(--shadow); color: var(--label); cursor: pointer; }
+  .vt-fold-tab::before { content: ""; position: absolute; inset: 0 0 0 -8px; }
+  .vt-fold-tab .vt-ic svg { width: 20px; height: 20px; }
+  .vt-fold-tab[hidden] { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .vt-ui2 > .vt-card.vt-card, html[data-vt-fold] .vt-ui2 > .vt-card.vt-card { transition: none; } }
+html[data-vt-motion="reduce"] .vt-ui2 > .vt-card.vt-card { transition: none; }
+/* cột hẹp (điện thoại ngang nhỏ): tên dài một từ (Makemake, Ganymede...) không bị bẻ giữa chữ cạnh nút thu */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 700px) {
+  .vt-card .vt-name { font-size: min(2rem, 6vw); }
+  .vt-card .vt-fold-x { top: calc(20px + min(1.2rem, 3.6vw) - 22px); }
+  .vt-card[data-scrolled="1"] .vt-fold-x { top: 0; }
+  html:is([data-vt-fs="3"], [data-vt-fs="4"]) .vt-card .vt-sh-head .vt-mc { display: none; }
+}

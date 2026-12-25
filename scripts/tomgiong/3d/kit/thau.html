@@ -1,0 +1,60 @@
+<!doctype html><meta charset="utf-8"><title>Thau xoáy</title>
+<body style="margin:0;background:#0b1a28"><script type="module">
+import * as THREE from '/vu-tru/lib/three.module.min.js';
+import { makeThau, T } from '/__tmp/thau-canh.js';
+import { mp4, webm } from '/__tmp/mux.js';
+
+const FPS = 30, N = T * FPS;
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+// ?tren: góc nhìn thẳng xuống, đường xoáy đậm, tôm to hơn (trang Tôm giống)
+const TREN = location.search.includes('tren');
+const thau = makeThau(renderer, 1800, TREN ? { el: 1.45, dist: 12.4, xoay: 1, to: 1.6, tren: true } : {});
+const big = Object.assign(document.createElement('canvas'), { width: 900, height: 900 });
+
+/** khung t: nền tối trung tính + bóng thau + thau (kết xuất gấp đôi rồi thu nhỏ cho mịn) */
+function frame(t, size) {
+  thau.render(t);
+  big.width = big.height = size;
+  const g = big.getContext('2d'), c = size / 2;
+  g.fillStyle = '#0d2132'; g.fillRect(0, 0, size, size);
+  const sh = g.createRadialGradient(c, c * 1.08, c * 0.5, c, c * 1.08, c * 0.98);
+  sh.addColorStop(0, 'rgba(0,6,12,.85)'); sh.addColorStop(1, 'rgba(0,6,12,0)');
+  g.fillStyle = sh; g.fillRect(0, 0, size, size);
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(renderer.domElement, 0, 0, size, size);
+  return big;
+}
+const b64 = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 32768) s += String.fromCharCode(...u8.subarray(i, i + 32768)); return btoa(s); };
+
+async function encode(codec, size, bitrate) {
+  const chunks = [];
+  let desc = null, err = null;
+  const enc = new VideoEncoder({
+    output: (c, meta) => {
+      const data = new Uint8Array(c.byteLength); c.copyTo(data);
+      chunks.push({ data, key: c.type === 'key', ts: c.timestamp });
+      if (meta?.decoderConfig?.description) desc = new Uint8Array(meta.decoderConfig.description);
+    },
+    error: (e) => (err = e.message),
+  });
+  const cfg = { codec, width: size, height: size, bitrate, framerate: FPS, latencyMode: 'quality', bitrateMode: 'variable', ...(codec.startsWith('avc') ? { avc: { format: 'avc' } } : {}) };
+  if (!(await VideoEncoder.isConfigSupported(cfg)).supported) return { loi: 'không hỗ trợ ' + codec };
+  enc.configure(cfg);
+  for (let i = 0; i < N; i++) {
+    const f = new VideoFrame(frame(i / FPS, size), { timestamp: Math.round((i * 1e6) / FPS), duration: Math.round(1e6 / FPS) });
+    enc.encode(f, { keyFrame: i % 90 === 0 });
+    f.close();
+    while (enc.encodeQueueSize > 4) await new Promise((r) => setTimeout(r, 4));
+  }
+  await enc.flush(); enc.close();
+  if (err) return { loi: err };
+  if (chunks.length !== N || chunks.some((c, i) => i && c.ts <= chunks[i - 1].ts)) return { loi: `thứ tự khung lạ (${chunks.length}/${N})` };
+  const file = codec.startsWith('avc') ? mp4(chunks, desc, size, size, FPS) : webm(chunks, size, size, FPS);
+  return { data: b64(file), kb: Math.round(file.length / 1000) };
+}
+window.encode = encode;
+window.still = (t, size, q) => frame(t, size).toDataURL('image/webp', q);
+window.points = () => ({ mep: thau.point(Math.cos(-2.25) * 1.55, 0.2, Math.sin(-2.25) * 1.55), giua: thau.point(0.22, 0.2, 0.12) });
+window.ready = true;
+</script></body>

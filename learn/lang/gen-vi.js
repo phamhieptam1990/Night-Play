@@ -23,7 +23,9 @@
       if (v2.length) wr.push([nfc(k + pk(v2)), "spelling"]); if (k2.length) wr.push([nfc(pk(k2) + v), "spelling"]); wr.push([nfc(pk(cons) + pk(
           v2.length ? v2 : vs)), "spelling"], [nfc(k +
           pk(v2.length ? v2 : vs)), "spelling"]);
-      return fin(em(k) + " + " + em(v) + " = <em>?</em>", ans, wr);
+      if (!vi(cc)) return fin(em(k) + " + " + em(v) + " = <em>?</em>", ans, wr);
+      /* chữ hiện khác chữ đọc: q.speak giữ NGUYÊN chuỗi đã thu mp3; textOk = đọc chữ vẫn làm được (bài xếp lớp không loại) */
+      var q = sp(fin(em(k) + " + " + em(v) + " đọc bằng gì?", ans, wr), k + " cộng " + v + " bằng"); q.textOk = 1; return q;
     };
     G.spell_ngh = function (cc) {
       var it = pk(D.nghItems), ans = it[0], pair = { ng: "ngh", ngh: "ng", g: "gh", gh: "g", c: "k", k: "c" }[ans], others = { ng: ["g", "gh"], ngh:
@@ -130,14 +132,15 @@
       return sp(fin(em(b) + " thêm " + tn[0] + " thành tiếng nào?", ans, [[b, "tone"], [applyTone(b, other[1]), "tone"], [applyTone(cons, tn[1]), "spelling"]]),
           b + " thêm " + tn[0] + " thành tiếng nào?");
     };
-    G.vi1_van = function () {
+    G.vi1_van = function (cc) {
       var vans = Object.keys(D.v1Van), v = pk(vans);
       if (rnd(0, 1)) {
         var wr = []; vans.forEach(function (x) { if (x !== v) wr.push(pk(D.v1Van[x])); });
         return sp(fin("Tiếng nào có vần " + em(v) + "?", pk(D.v1Van[v]), W(wr, "spelling")), "Tiếng nào có vần " + v + "?");
       }
       var g = pk(D.v1Ghep), wr2 = vans.filter(function (x) { return x !== g[1]; }).map(function (x) { return nfc(g[0] + x); });
-      return sp(fin(em(g[0] + " + " + g[1] + " = ?"), g[2], W(wr2, "spelling")), D.v1Ten[g[0]] + " ghép với vần " + g[1] + " thành tiếng nào?");
+      var de = vi(cc) ? em(g[0] + " + " + g[1]) + " đọc bằng gì?" : em(g[0] + " + " + g[1] + " = ?");
+      return sp(fin(de, g[2], W(wr2, "spelling")), D.v1Ten[g[0]] + " ghép với vần " + g[1] + " thành tiếng nào?");
     };
     G.vi1_word = function () {
       var it = pk(D.v1Word), others = D.v1Word.filter(function (x) { return x !== it; });

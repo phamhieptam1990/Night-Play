@@ -6,6 +6,7 @@ import { initCard, showCard, hideCard, setDetent } from './vt-ui-card.js';
 import { openSearch } from './vt-ui-search.js';
 import { openSettings } from './vt-ui-settings.js';
 import { h, icon } from './vt-ui-dom.js';
+import { initFold } from './vt-ui-fold.js';
 import { initCountry } from './vt-ui-country.js';
 import { initMlyUi } from './vt-ui-mly.js';
 import { initShareUi } from './vt-ui-share.js';
@@ -44,10 +45,12 @@ async function boot() {
   const setGyro = (on, emit) => { gyroBtn.setAttribute('aria-pressed', String(on)); if (emit) send('vt:gyro', { on }); };
   window.addEventListener('vt:gyro-state', (e) => setGyro(!!(e.detail && e.detail.on), false));
   const touchy = matchMedia('(pointer: coarse)').matches || /[?&]gyro=1/.test(location.search);
+  const h1 = () => { const e = document.querySelector('h1.vt-vh'); if (e) e.textContent = t('app.title'); }; h1(); onLang(h1);
   onLang(() => { backBtn.setAttribute('aria-label', t('nav.back')); gyroBtn.setAttribute('aria-label', t('nav.gyro')); navTitle(); });
 
   initHome(root);
   initCard(root, data);
+  initFold(root);
   const dock = initDock(root, {
     system: () => send('vt:go', { scene: 'system' }),
     earth: () => send('vt:go', { scene: 'earth' }),

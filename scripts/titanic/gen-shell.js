@@ -8,7 +8,7 @@ const ls = (d, ok) => fs.readdirSync(path.join(T, d), { withFileTypes: true }).f
 const list = ["/titanic/", "/titanic/index.html", ...ls("css", (n) => n.endsWith(".css")), ...ls("js", (n) => n.endsWith(".js") && !/^tt-int-/.test(n)),
   ...ls("data", (n) => n.endsWith(".json") && !/^narration-/.test(n)), ...ls("lib", (n) => n.endsWith(".js")), "/titanic/models/hull-far.glb", "/titanic/models/bridge-helm.glb", "/titanic/models/ship-meta.json",
   "/giong-ke/giong-ke.js", "/giong-ke/giong-ke-ui.js", "/giong-ke/giong-ke.css", "/giong-ke/tran-man.js", "/giong-ke/tran-man.css",
-  "/vu-tru/lib/three.module.min.js", "/vu-tru/img/milkyway.webp"];
+  "/vu-tru/lib/three.module.min.js", "/vu-tru/img/milkyway.webp", "/shared/tab-fit.js", "/shared/tab-fit.css", "/shared/guard.js"];
 fs.writeFileSync(path.join(T, "shell.json"), JSON.stringify(list) + "\n");
 const bytes = list.reduce((a, u) => { const f = path.join(T, "..", u.replace(/\/$/, "/index.html")); return a + (fs.existsSync(f) ? fs.statSync(f).size : 0); }, 0);
 console.log("titanic/shell.json:", list.length, "tệp,", (bytes / 1048576).toFixed(2), "MB (chưa nén)");

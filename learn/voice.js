@@ -15,13 +15,28 @@
   var LANG = { vi: "vi-VN", en: "en-US" };
   /* GIỌNG MÁY đọc sai từ "bé" (ra "bớ") trên mọi máy: khi đọc tiếng Việt bằng giọng máy thì thay "bé" bằng "em" (chữ hiển thị và tệp thu sẵn giữ nguyên). */
   var DG = { ch: "chờ", th: "thờ", tr: "trờ", kh: "khờ", ph: "phờ", nh: "nhờ", ng: "ngờ", ngh: "ngờ", gh: "gờ", gi: "giờ", qu: "quờ" };
+  /* TÊN ÂM của phụ âm đứng riêng (lớp 1 đọc theo ÂM; k, q, y theo lời bạn chữ trong content/buddies-ext.js) */
+  var AM = { b: "bờ", c: "cờ", d: "dờ", "đ": "đờ", g: "gờ", h: "hờ", k: "ca", l: "lờ", m: "mờ", n: "nờ", p: "pờ", q: "quờ", r: "rờ", s: "sờ", t: "tờ", v: "vờ", x: "xờ", y: "i dài" };
+  var C1 = "[bcdđghklmnpqrstvxy]", NOL = "(?![A-Za-zÀ-ỹ0-9²³])", PRE = "(^|[^A-Za-zÀ-ỹ0-9°/])";
+  function am(c) { var n = AM[c.toLowerCase()]; return !n ? c : c === c.toLowerCase() ? n : n.charAt(0).toUpperCase() + n.slice(1); }
+  function amIn(s) { return s.replace(new RegExp(PRE + "(" + C1 + ")" + NOL, "gi"), function (m, a, c) { return a + am(c); }); }
+  /* CHỈ đổi phụ âm khi ngữ cảnh chắc là chữ/âm: cả câu là một chữ, sau "bạn/chữ/âm", phép ghép vần "b + a = ba"… "1 m", "x × 5", "vitamin A", "lớp 1A" giữ nguyên */
+  function letters(text) {
+    var one = new RegExp("^([\\s.!?,…\"“”']*)(" + C1 + ")([\\s.!?,…\"“”']*)$", "i").exec(text); if (one) return one[1] + am(one[2]) + one[3];
+    text = text.replace(/([A-Za-zÀ-ỹ]+)(\s*\+\s*|\s+và\s+)([A-Za-zÀ-ỹ]+)(\s*=\s*|\s+thành\s+)([A-Za-zÀ-ỹ]+)/g, function (m, x, op, y, eq, z) {
+      return (x + y).toLowerCase() !== z.toLowerCase() ? m : amIn(x) + op + amIn(y) + eq + z; });
+    text = text.replace(new RegExp("((?:^|[^A-Za-zÀ-ỹ])(?:[Bb]ạn|[Cc]hữ cái|[Cc]hữ|[Ââ]m|bắt đầu bằng|rồi đến|ghép với) )(" + C1 + "|" + C1.toUpperCase() + ")" + NOL, "g"), function (m, a, c) { return a + am(c); });
+    text = text.replace(new RegExp(PRE + "(" + C1 + ")(?= có (?:một|hai) cổng| cộng [aăâeêioôơuư])", "gi"), function (m, a, c) { return a + am(c); });
+    return text.replace(new RegExp(PRE + "((?:" + C1 + ", ){2,}" + C1 + ")" + NOL, "g"), function (m, a, list) { return a + amIn(list); });
+  }
   function spoken(text, lang) {   /* giữ "bé" nghĩa là NHỎ: "số bé nhất", "bé hơn 5", "bé xíu" */
-    if (lang !== "vi") return text; text = String(text);
+    if (lang !== "vi") return text; text = letters(String(text));
     /* ÂM GHÉP / PHỤ ÂM đứng riêng đọc theo TÊN ÂM của bài học vần: "ch" → "chờ", "th" → "thờ"... (máy đọc "ch" thành tên chữ Anh hoặc nuốt mất); dấu + tách từng từ, ngắt nghỉ ("ch, cộng, ợ, cộng, dấu nặng") */
     text = text.replace(/(^|[^A-Za-zÀ-ỹ])(ngh|ch|th|tr|kh|ph|nh|ng|gh|gi|qu)(?![A-Za-zÀ-ỹ])/gi, function (m, a, d) { return a + DG[d.toLowerCase()]; });
     text = text.replace(/\s*\+\s*/g, " cộng ").replace(/\s+cộng\s+/g, ", cộng, ");   /* dấu + còn sót cũng đọc "cộng" và ngắt nghỉ từng từ */
-    /* CHỮ CÁI đứng riêng: máy đọc "ă" thành "a", "â" thành "ơ" (không đọc được nguyên âm ngắn khi chỉ có một ký tự) → đọc bằng âm tiết thật "ắ" / "ấ" (giữ đúng nguyên âm ă / â, thêm dấu sắc) */
-    text = text.replace(/(^|[^A-Za-zÀ-ỹ])([ĂăÂâỚớ])(?![A-Za-zÀ-ỹ])/g, function (m, a, c) { return a + (c === "Ă" ? "Ắ" : c === "ă" ? "ắ" : (c === "Â" || c === "Ớ") ? "Ấ" : "ấ"); });   /* "ớ" đứng riêng là tên chữ â cũ trong bài */
+    /* tên chữ theo bài lớp 1: ă đọc "á", â đọc "ớ" ("ấ" đứng riêng là cách viết cũ của â trong content/buddies.js) */
+    var VOW = { "ă": "á", "Ă": "Á", "â": "ớ", "Â": "Ớ", "ấ": "ớ", "Ấ": "Ớ" };
+    text = text.replace(/(^|[^A-Za-zÀ-ỹ])([ĂăÂâẤấ])(?![A-Za-zÀ-ỹ])/g, function (m, a, c) { return a + VOW[c]; });
     return text.replace(/(^|[^A-Za-zÀ-ỹ])([Bb])é(?![A-Za-zÀ-ỹ])/g, function (m, a, b, off) {
       var after = text.slice(off + m.length, off + m.length + 9).trim(), before = text.slice(Math.max(0, off - 7), off + a.length);
       if (/^(xíu|nhỏ|tí|bỏng|hơn|nhất|quá|con|gái|trai|xinh|như|lắm)(?![A-Za-zÀ-ỹ])/.test(after) || /(^|[^A-Za-zÀ-ỹ])(em|số|hình|cái|chiếc|quả|to|nhỏ|con) $/.test(before)) return m;
@@ -92,6 +107,8 @@
   function mode() { try { return localStorage.getItem("learn:voice") === "sys" ? "sys" : "rec"; } catch (e) { return "rec"; } }
   function setMode(m) { try { localStorage.setItem("learn:voice", m === "sys" ? "sys" : "rec"); } catch (e) {} stop(); }
   var mixId = 0, mixLive = 0;
+  /* địa chỉ một clip. index._v = { "<id>": số } đánh dấu tệp đã THU LẠI cùng tên: thêm ?v= để qua bộ nhớ đệm 1 năm (bản voice.js cũ bỏ qua _v, vẫn phát được) */
+  function url(id) { var v = index && index._v && index._v[id]; return BASE + id + "." + index[id] + (v ? "?v=" + v : ""); }
   /* TẢI SẴN các đoạn của câu đọc lẫn Việt+Anh: mọi đoạn bắt đầu tải cùng lúc ngay khi bé chạm, đoạn sau đã sẵn sàng khi đoạn trước đọc xong (trước đây mỗi đoạn mới bắt đầu tải khi tới lượt nên chậm) */
   var pre = {};
   function preload(text, lang) {
@@ -99,7 +116,7 @@
     if (lang === "en" && onlyVi(text)) lang = "vi";
     var id = lang + "/" + key(lang, text), ext = index[id];
     if (!ext || EXT.indexOf(ext) < 0 || pre[id]) return;
-    try { var a = new Audio(); a.preload = "auto"; a.src = BASE + id + "." + ext; pre[id] = a; } catch (e) {}
+    try { var a = new Audio(); a.preload = "auto"; a.src = url(id); pre[id] = a; } catch (e) {}
   }
   /* Trình duyệt chặn tự phát tiếng khi chưa chạm (vd. bấm Back của Safari rồi trang tự đọc câu đầu): KHÔNG đổi sang giọng máy; giữ câu mới nhất và phát tệp thu sẵn ngay ở cú chạm đầu tiên */
   var blockedArgs = null, blockedHook = false;
@@ -155,7 +172,7 @@
     var a = sharedAudio("say") || new Audio(); delete pre[id]; curAudio = a; var my = ++playTok; a.__sil = false;
     a.onerror = function () { if (my === playTok) machine(text, who, lang, opt); };
     var fired = false, iv = 0, fin = function () { if (fired) return; fired = true; clearInterval(iv); if (opt.done) opt.done(true); };
-    a.onended = fin; var u = BASE + id + "." + ext; if (a.src !== u) a.src = u; else try { a.currentTime = 0; } catch (e) {}   /* clip đã nạp sẵn (arm) thì phát luôn, không tải lại */
+    a.onended = fin; var u = url(id); if (a.src !== u) a.src = u; else try { a.currentTime = 0; } catch (e) {}   /* clip đã nạp sẵn (arm) thì phát luôn, không tải lại */
     a.__armed = ""; a.onplaying = function () { if (opt.start) { try { opt.start(); } catch (e) {} } };   /* clip THẬT SỰ bắt đầu phát (đã tải xong) → chữ mới chạy */
     /* đoạn GIỮA của câu đọc lẫn: báo xong sớm ~90 ms trước cuối (đuôi clip chỉ còn khoảng lặng + đệm mp3) để đoạn kế vào liền, không có nhịp chờ khi đổi giọng */
     if (opt.early) iv = setInterval(function () { if (my !== playTok) return clearInterval(iv); if (a.duration && isFinite(a.duration) && a.duration - a.currentTime < 0.09) fin(); }, 25);
@@ -235,7 +252,7 @@
   }
   /* tệp mp3 đang phát của câu hiện tại (null khi giọng máy / câu đọc lẫn nhiều đoạn): bóng thoại linh vật (js/talk-overlay.js) chạy chữ theo currentTime/duration */
   function current() { return mixLive && mixLive === mixId ? null : curAudio; }
-  var api = { current: current, mode: mode, setMode: setMode, speaking: speaking, spoken: spoken, speak: speak, sayMix: sayMix, splitMix: splitMix, clearBlocked: function () { blockedArgs = null; }, armUrl: armUrl, armReady: function () { return armP || Promise.resolve(); }, began: began, sharedAudio: sharedAudio, machine: function (t, w, l, o) { try { var ml = root.__vmiss = root.__vmiss || []; if (ml.length < 500) ml.push(l + "|" + t); } catch (e) {} machine(t, w, l, o); }, EXT: EXT, index: function () { return index; }, say: say, stop: stop, key: key, norm: norm, onStop: function (f) { stoppers.push(f); }, pickVoice: pickVoice, PROFILE: PROFILE, BASE: BASE, voices: function () { return ss ? ss.getVoices() : []; } };
+  var api = { current: current, mode: mode, setMode: setMode, speaking: speaking, spoken: spoken, speak: speak, sayMix: sayMix, splitMix: splitMix, clearBlocked: function () { blockedArgs = null; }, armUrl: armUrl, armReady: function () { return armP || Promise.resolve(); }, began: began, sharedAudio: sharedAudio, machine: function (t, w, l, o) { try { var ml = root.__vmiss = root.__vmiss || []; if (ml.length < 500) ml.push(l + "|" + t); } catch (e) {} machine(t, w, l, o); }, EXT: EXT, index: function () { return index; }, say: say, stop: stop, key: key, norm: norm, onStop: function (f) { stoppers.push(f); }, url: url, pickVoice: pickVoice, PROFILE: PROFILE, BASE: BASE, voices: function () { return ss ? ss.getVoices() : []; } };
   if (ss && ss.addEventListener) ss.addEventListener("voiceschanged", function () {});
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Voice = api;
 })(typeof window !== "undefined" ? window : globalThis);

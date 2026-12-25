@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Sinh giọng Học Vui: đọc csv (nhan_vat,tep,ngon_ngu,cau,doc) → gọi tts-server → shared/audio/voice/<en|vi>/<mã>.mp3.
 Giọng chốt 2026-12-07: Anh = Kokoro af_bella, Việt = VieNeu "Mỹ Duyên". Chạy lại được (bỏ qua tệp đã có, trừ khi --force).
+Câu tiếng Việt có chữ "o" đứng riêng đọc tại chỗ qua voice_o.py (chạy bằng tts-server/.venv).
   1) tts-server/.venv/bin/python tts-server/server.py        (đợi /health)
   2) node scripts/learn/voice-list.js && tts-server/.venv/bin/python scripts/learn/voice-gen.py [csv...] [--limit N] [--force]
   3) node scripts/learn/voice-index.js
 Sửa phát âm: scripts/learn/voice-fix.json  { "<lang>|<câu gốc>": "<chữ cho máy đọc>" } rồi chạy lại với --force --only-fixed."""
 import csv, io, json, os, sys, time, urllib.request
 import numpy as np, soundfile as sf, lameenc
+import voice_o
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 OUT = os.path.join(ROOT, "shared", "audio", "voice")
@@ -49,6 +51,7 @@ def synth(text, lang):
             a, sr0 = synth(c, lang); segs += [tidy(a, sr0), np.zeros(int(sr0 * .3), dtype="float32")]
         return np.concatenate(segs[:-1]), sr0
     if lang == "en" and "--server-en" not in sys.argv: return synth_en(text)
+    if lang == "vi" and voice_o.has_lone_o(text): return voice_o.synth(text, VOICE[lang])   # "o" đứng riêng: server đọc thành "ô"
     body = json.dumps({"text": text, "lang": lang, "voice": VOICE[lang]}).encode()
     req = urllib.request.Request(URL, body, {"content-type": "application/json"})
     with urllib.request.urlopen(req, timeout=120) as r: data = r.read()
