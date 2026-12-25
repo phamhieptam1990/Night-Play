@@ -31,6 +31,25 @@ export function voiceSettings(rerender) {
     switchRow(tx('subs'), prefs.subs, () => { setPref({ subs: !prefs.subs }); rerender(); }),
     ...(prefs.subs ? [switchRow(tx('sub2'), prefs.sub2, () => { setPref({ sub2: !prefs.sub2 }); rerender(); })] : [])), tx('note'));
 }
+// Trong phim (vt-cine-on): nút/sheet đã ẩn, chỉ còn né thanh đen letterbox và chữ của phim (tiêu đề, dòng nhắc, HUD mũ). Lấy chỗ thấp nhất còn trống, chật quá thì bỏ dòng dịch.
+const CHU_PHIM = '.vt-lb.vt-on, .vt-ttl, .vt-cine-hint.vt-on, .vt-helm.vt-on:not(.vt-slim) .vt-helm-hud, .vt-helm-msg.vt-on';
+function datTrongPhim(el) {
+  const chu = el.firstChild, s = el.style;
+  s.transition = 'none'; s.left = s.right = ''; // tắt trượt để đo được ngay
+  const cam = [...document.querySelectorAll(CHU_PHIM)].map((e) => e.getBoundingClientRect()).filter((b) => b.height);
+  for (const gon of [false, true]) {
+    el.classList.toggle('vt-vsub-gon', gon);
+    s.bottom = 'auto'; s.top = 'calc(env(safe-area-inset-top, 0px) + 8px)';
+    const tran = chu.getBoundingClientRect().top;
+    s.top = 'auto'; s.bottom = 'calc(env(safe-area-inset-bottom, 0px) + 16px)';
+    const { top: day, height: cao } = chu.getBoundingClientRect();
+    const trong = (y) => y >= tran && y <= day && cam.every((b) => y + cao + 7.5 <= b.top || y >= b.bottom + 7.5);
+    if (trong(day)) return;
+    const y = cam.flatMap((b) => [b.top - 8 - cao, b.bottom + 8]).filter(trong).sort((a, b) => b - a)[0];
+    if (y != null) { s.bottom = 'auto'; s.top = y + 'px'; return; }
+  }
+  el.classList.add('vt-vsub-low');
+}
 // Phụ đề: nằm ngay trên sheet đang mở; không có sheet (đi bộ, mở màn) thì dưới hàng nút trên cùng
 function initSubs(root) {
   const el = h('div', { class: 'vt-vsub', role: 'status', 'aria-live': 'off', hidden: true }, h('span', {}, h('b', { class: 'pd-chu' }), h('i', { class: 'pd-chu' }))); root.append(el); let raf = 0;
@@ -55,6 +74,8 @@ function initSubs(root) {
   };
   const place = () => {
     el.classList.remove('vt-vsub-low', 'vt-vsub-gon');
+    if (document.body.classList.contains('vt-cine-on')) { datTrongPhim(el); next(); return; }
+    el.style.transition = '';
     const an = document.documentElement.classList.contains('pd-an'), sh = !an && document.querySelector('.vt-card:not([hidden]):not([inert])'), r = sh && sh.getBoundingClientRect();
     const dk = document.querySelector('.vt-dock'), dr = dk && dk.getBoundingClientRect(), mo = r && r.height > 0;
     const side = mo && r.width < innerWidth * 0.7 && r.left > innerWidth * 0.3, cao = mo && !side && r.top <= 150;
