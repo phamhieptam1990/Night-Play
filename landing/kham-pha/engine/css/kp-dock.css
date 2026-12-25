@@ -10,7 +10,7 @@
   color: var(--label-2); font-size: .7rem; font-weight: 500; line-height: 1.15; text-align: center; cursor: pointer;
 }
 .kp-dk .kp-ic svg { width: 25px; height: 25px; stroke-width: 1.7; }
-.kp-dk-l { text-wrap: balance; overflow-wrap: anywhere; }
+.kp-dk-l { white-space: nowrap; }
 .kp-dk[aria-current="page"] { color: var(--tint-ink); font-weight: 600; }
 .kp-dk[aria-current="page"] .kp-ic svg { stroke-width: 2.3; }
 /* ← tâm (44,44) trên điện thoại dọc */

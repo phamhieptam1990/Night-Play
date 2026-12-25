@@ -191,3 +191,9 @@ html[data-kp-card='1'] .ld-hud {
     top: var(--ld-under-hud, 190px);
   }
 }
+/* Màn ngang thấp, chữ lớn: bảng số cao thêm, dời lên dưới nút ← để không lấn tab bar. */
+@media (orientation: landscape) and (max-height: 500px) {
+  html:is([data-kp-fs='3'], [data-kp-fs='4']) .ld-hud {
+    top: 76px;
+  }
+}

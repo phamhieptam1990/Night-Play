@@ -14,3 +14,5 @@ html[data-kp-card="1"] .bt-depth { visibility: hidden; }
   html[data-kp-card="1"] .bt-depth { visibility: visible; right: calc(min(46vw, 400px) + 24px); }
   .bt-depth { top: 140px; bottom: 80px; }
 }
+/* Màn ngang thấp, chữ lớn: viên số ở đáy thanh không được đè tab bar. */
+@media (orientation: landscape) and (max-height: 500px) { .bt-depth { bottom: max(80px, calc(var(--tab-h) + 30px)); } }
