@@ -30,11 +30,15 @@ export function height(x, z) {
 }
 
 /** bờ, dốc, đáy: một lưới đất liền, màu theo độ cao */
-export function terrain(fade) {
+export function* terrain(fade) {
   const g = new THREE.PlaneGeometry(28, 8, 280, 80).rotateX(-Math.PI / 2).translate(0, 0, -4);
   const p = g.attributes.position;
-  for (let i = 0; i < p.count; i++) p.setY(i, height(p.getX(i), p.getZ(i)));
+  for (let i = 0; i < p.count; i++) {
+    p.setY(i, height(p.getX(i), p.getZ(i)));
+    if ((i & 2047) === 2047) yield;
+  }
   g.computeVertexNormals();
+  yield;
   return new THREE.Mesh(g, patch(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95, envMapIntensity: 0.25 }), fade, {
     key: 'terrain', rim: 0, caustic: 0,
     fsMain: `{ float n = vn(vW.xz*3.)*.6 + vn(vW.xz*11.)*.4, m = vn(vW.xz*1.1);

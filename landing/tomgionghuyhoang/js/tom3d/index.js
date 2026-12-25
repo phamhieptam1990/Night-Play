@@ -7,6 +7,8 @@ import { makeScenery } from './scenery.js';
 import { makeHero } from './hero.js';
 import { PARTS } from './shrimp-load.js';
 import { makeStages } from './stages.js';
+import { chay, chiaNho, napLen } from './nap.js';
+import { makeChinhNet } from './chinh-net.js';
 import { makePicker } from './pick.js';
 import { makeAnchors } from './anchor.js';
 import { bindTouch } from './touch.js';
@@ -41,16 +43,10 @@ export async function mount(canvas, { reduced = false, soi = false, onPart, onRe
   const scenery = makeScenery(fadeSet, soi);
   scene.add(scenery);
   const post = makePost(renderer);
-  // dựng xong thì vẽ nháp một lần vào bộ đệm: nạp sẵn mã vẽ, lưới, ảnh để lúc cuộn tới không khựng
-  const stages = soi ? { update() {}, prebuild() {}, dispose() {} } : makeStages(scene, (group) => {
-    const was = group.visible, culled = [];
-    group.visible = true;
-    group.traverse((o) => { if (o.frustumCulled) { o.frustumCulled = false; culled.push(o); } });
-    renderer.compile(scene, camera);
-    post.warm(scene, camera);
-    culled.forEach((o) => (o.frustumCulled = true));
-    group.visible = was;
-  });
+  // nạp sẵn mã vẽ, lưới, ảnh từng món trước khi cho hiện, để không khựng
+  const daHuy = () => dead;
+  const nap = (goc) => napLen(renderer, scene, camera, goc, post.nhap, daHuy);
+  const stages = soi ? { update() {}, prebuild() {}, huong() {}, now() {}, xong: () => true, hien: () => 0, dispose() {} } : makeStages(scene, nap, () => running());
   const picker = makePicker(renderer, scene, camera);
   const hi = { uHi: { value: 0 }, uHiK: { value: 0 }, uBenh: { value: 0 }, uBenhK: { value: 0 }, uSang: { value: soi ? .55 : 1 } };
   U.uDiu.value = soi ? 1 : 0;
@@ -58,24 +54,32 @@ export async function mount(canvas, { reduced = false, soi = false, onPart, onRe
   let benh = 0;
 
   let hero = null, anchors = null, frame = 0, dead = false, lost = false, active = true, onScreen = true, raf = 0, last = 0;
-  let target = 0, p = 0, w = 1, h = 1, dpr = 0, hiT = 0, ready = false;
-  let slow = 0, frames = 0, acc = 0, blur = 1, dist = 6;
+  let target = 0, p = 0, w = 1, h = 1, dpr = 0, hiT = 0, ready = false, demW = 0, demH = 0, demD = 0;
+  // điện thoại: chọn sẵn độ nét vừa (mắt không phân biệt được với 2) thay vì để máy hạ giữa chừng
+  const DPR_MAX = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600 ? 1.5 : 2;
+  let blur = 1, dist = 6;
+  // san: đã nạp xong, được vẽ. choMo: giây chờ ảnh tĩnh tan vào nước rồi tôm mới bơi vào. ro_: tôm đã rõ 0..1
+  let san = false, choMo = soi ? 0 : 0.25, ro_ = soi ? 1 : 0;
   const v = new THREE.Vector3();
 
   function resize() {
     if (dead) return;
     w = Math.max(1, canvas.clientWidth); h = Math.max(1, canvas.clientHeight);
     // nét tối đa 2 và không quá ~2,4 triệu điểm ảnh (iPad, màn lớn)
-    if (!dpr) dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (!dpr) dpr = Math.min(window.devicePixelRatio || 1, DPR_MAX);
     const use = Math.min(dpr, Math.max(1, Math.sqrt(2.4e6 / (w * h))));
-    renderer.setPixelRatio(use);
-    renderer.setSize(w, h, false);
-    post.resize(Math.floor(w * use), Math.floor(h * use));
+    // thanh địa chỉ co giãn lúc cuộn chỉ đổi chiều cao một ít: giữ bộ đệm cũ (máy quay vẫn theo tỉ lệ mới, hình không méo)
+    if (w !== demW || dpr !== demD || Math.abs(h - demH) > demH * 0.18) {
+      demW = w; demH = h; demD = dpr;
+      renderer.setPixelRatio(use);
+      renderer.setSize(w, h, false);
+      post.resize(Math.floor(w * use), Math.floor(h * use));
+    }
     draw(0);
   }
 
   function draw(dt) {
-    if (dead || lost) return;
+    if (dead || lost || !san) return;
     U.uTime.value += dt;
     mau.step(dt);
     p += (target - p) * Math.min(1, dt * 6 || 1);
@@ -97,11 +101,16 @@ export async function mount(canvas, { reduced = false, soi = false, onPart, onRe
     fill.intensity = 0.55 + dry * 0.55;
     const heroShow = Math.max(presence(p, 0), presence(p, 1), presence(p, 6));
     fadeHero.value = heroShow;
-    fadeSet.value = 1 - Math.max(presence(p, 4), presence(p, 5));
+    fadeSet.value = 1 - Math.max(presence(p, 4) * stages.hien(4), presence(p, 5) * stages.hien(5));
     scenery.visible = fadeSet.value > 0.01;
     if (hero) {
-      hero.group.visible = heroShow > 0.01;
-      hero.update(dt, heroPose(p, portrait));
+      const boi = choMo <= 0;
+      if (boi) ro_ = Math.min(1, ro_ + dt / 0.4); else choMo -= dt;
+      hero.update(dt, heroPose(p, portrait), dist, boi);
+      fadeHero.value = heroShow * ro_;
+      hero.group.visible = fadeHero.value > 0.001;
+      // tôm tới nơi (hoặc người xem đã cuộn đi) mới dựng trước các cảnh sau
+      if (hero.daToi() || target > 0.6) stages.prebuild();
     }
     stages.update(dt, p, portrait);
     // vầng nước sáng sau lưng tôm lớn (đúng chỗ máy quay đặt nó)
@@ -113,6 +122,8 @@ export async function mount(canvas, { reduced = false, soi = false, onPart, onRe
     frame++;
     if (hero && !ready) { ready = true; onReady?.(); }
   }
+  /** vào thẳng, không bơi vào */
+  function boQua() { choMo = 0; ro_ = 1; hero?.skipIntro(); }
 
   function drawSoi(dt) {
     U.uLine.value = 1.4; U.uHor.value = 0;
@@ -132,17 +143,10 @@ export async function mount(canvas, { reduced = false, soi = false, onPart, onRe
     if (hero && !ready) { ready = true; onReady?.(); }
   }
 
-  // khung chậm thì hạ độ nét (DPR), sau cùng mới bỏ mờ hậu cảnh
-  function adapt(ms) {
-    acc += ms; frames++;
-    if (frames < 50) return;
-    const avg = acc / frames; acc = 0; frames = 0;
-    slow = avg > 24 ? slow + 1 : 0;
-    if (slow < 2) return;
-    slow = 0;
+  const chinhNet = makeChinhNet(() => {
     const used = renderer.getPixelRatio();
     if (used > 1) { dpr = Math.max(1, used - 0.35); resize(); } else blur = 0;
-  }
+  });
 
   function loop(now) {
     raf = 0;
@@ -150,7 +154,8 @@ export async function mount(canvas, { reduced = false, soi = false, onPart, onRe
     const ms = last ? now - last : 16;
     last = now;
     draw(Math.min(0.05, ms / 1000));
-    if (hero) adapt(ms);
+    // không chỉnh độ nét lúc tôm đang bơi vào hay còn đang dựng cảnh
+    if (san && (soi || (hero.daToi() && stages.xong()))) chinhNet(ms);
     raf = requestAnimationFrame(loop);
   }
   const running = () => !dead && !lost && active && onScreen && !document.hidden;
@@ -182,15 +187,23 @@ export async function mount(canvas, { reduced = false, soi = false, onPart, onRe
     },
   });
 
-  makeHero(fadeHero, hi).then((hr) => {
-    if (dead) { disposeTree(hr.group); hr.dispose(); return; }
+  async function dungTom() {
+    const nhip = chiaNho(), bo = (h) => { disposeTree(h.group); h.dispose(); };
+    const hr = await makeHero(fadeHero, hi, nhip);
+    if (dead) return bo(hr);
+    const neo = await makeAnchors(hr.shrimp, PARTS, nhip);
+    if (dead) return bo(hr);
     hero = hr;
-    anchors = makeAnchors(hero.shrimp, PARTS);
+    anchors = neo;
     scene.add(hero.group, hero.pellets);
-    if (target > 0.3) hero.skipIntro();
-    renderer.compile(scene, camera);
-    if (!dead) { draw(0); wake(); stages.prebuild(); }
-  }).catch((e) => { console.warn('tom3d', e); if (!dead) fail('load'); });
+    await chay(nap(scene), daHuy, nhip);
+    if (dead) return;
+    renderer.compile(...post.quad);
+    san = true;
+    if (target > 0.3) boQua();
+    draw(0); wake();
+  }
+  dungTom().catch((e) => { console.warn('tom3d', e); if (!dead) fail('load'); });
 
   resize();
   wake();
@@ -207,6 +220,8 @@ export async function mount(canvas, { reduced = false, soi = false, onPart, onRe
     danKhung() { return heroShown() ? anchors.box(frame, camera, w, h) : null; },
     setProgress(value) {
       target = Math.min(6, Math.max(0, +value || 0));
+      stages.huong(target);
+      if (ro_ === 0 && target > 0.3) boQua();
       if (!raf) { p = target; if (onScreen) draw(0); }
     },
     setActive(on) { active = !!on; wake(); },
@@ -242,7 +257,7 @@ export async function mount(canvas, { reduced = false, soi = false, onPart, onRe
     _debug: {
       renderer, post, ready: () => ready,
       step: (s, dt = 1 / 30) => { for (let t = 0; t < s; t += dt) draw(dt); },
-      still() { hero?.settle(); post.u.uGrain.value = 0; },
+      still() { stages.now(); choMo = 0; ro_ = 1; hero?.settle(); post.u.uGrain.value = 0; },
       pick: (x, y) => PARTS[hero ? picker.pick(x, y, w, h) : 0],
     },
   };

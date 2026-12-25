@@ -22,7 +22,8 @@ function partOfBone(n) {
   return P.giap;
 }
 
-export async function loadShrimp(fade, uniforms) {
+// nhip(): nhường luồng giữa chừng (nap.js) để việc tính trên đỉnh không chặn khung hình
+export async function loadShrimp(fade, uniforms, nhip = async () => {}) {
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const gltf = await loader.loadAsync(MODEL_URL);
   const root = gltf.scene, meshes = [], pleo = [];
@@ -42,6 +43,7 @@ export async function loadShrimp(fade, uniforms) {
     for (let i = 0; i < pos.count; i++) {
       v.fromBufferAttribute(pos, i); m.applyBoneTransform(i, v); v.applyMatrix4(m.matrixWorld);
       world.set([v.x, v.y, v.z], i * 3); box.expandByPoint(v);
+      if ((i & 511) === 511) await nhip();
     }
     const size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
     const isPleo = c.z > -6.5 && c.y < -9.15 && size.z < 0.4 && size.y < 0.45;   // 5 đôi chân bơi dưới bụng
@@ -57,7 +59,9 @@ export async function loadShrimp(fade, uniforms) {
       if (size.x < 0.05) id = P.chuy;                 // lưới răng cưa trên chuỳ
       if (size.x < 0.25 && size.y < 0.15 && c.y > -8.8 && c.z > -7.2) id = P.mat;
       part[i] = id;
+      if ((i & 2047) === 2047) await nhip();
     }
+    await nhip();
     g.setAttribute('aPart', new THREE.BufferAttribute(part, 1));
     const opt = { part: true, key: 'sk', uniforms: { ...uniforms } };
     if (isPleo) {

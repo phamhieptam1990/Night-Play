@@ -49,9 +49,9 @@
 
 /* 4. lội ngược dòng: thau xoáy trên nước sâu */
 .tg-loi { --nhan: var(--kem); }
-.tg-thau { width: min(100%, 44rem); margin: 0 auto; aspect-ratio: 1; filter: drop-shadow(0 26px 30px color-mix(in srgb, var(--toi) 55%, transparent)); }
-.tg-thau video { width: 100%; height: 100%; object-fit: cover; clip-path: circle(48% at 50% 49.6%); }
-.tg-soi.dinh .tg-thau { width: min(104cqw, 104cqh); }
+.tg-thau { width: min(100%, 40rem); margin: 0 auto; aspect-ratio: 840 / 834; border-radius: 50%; box-shadow: 0 26px 30px color-mix(in srgb, var(--toi) 45%, transparent); }
+.tg-thau video { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.tg-soi.dinh .tg-thau { width: min(100cqw, 100cqh); }
 .tg-loi .cm-lon em { color: var(--kem); }
 .tg-ruot .cm-lon em { color: var(--kem); }
 

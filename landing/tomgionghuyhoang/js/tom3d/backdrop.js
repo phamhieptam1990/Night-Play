@@ -94,12 +94,14 @@ function soften(tex, k) {
 }
 
 /** hai lớp hậu cảnh, chân đặt ở y; z = lớp bụi chuối gần; soft: nhoè và nhạt đi để chủ thể nổi */
-export function backdrop(fade, y, z, soft = false) {
+export function* backdrop(fade, y, z, soft = false) {
   const group = new THREE.Group();
   const far = layer(soft ? soften(farTex(), 4) : farTex(), fade, 96, 10, 2, soft ? 0.56 : 0.34);
   far.position.set(0, y - 0.3, z - 11); far.renderOrder = -6;
+  yield;
   const near = layer(soft ? soften(nearTex(), 4) : nearTex(), fade, 60, 3.4, 2, soft ? 0.36 : 0.1);
   near.position.set(0, y, z); near.renderOrder = -5;
   group.add(far, near);
+  yield;
   return group;
 }

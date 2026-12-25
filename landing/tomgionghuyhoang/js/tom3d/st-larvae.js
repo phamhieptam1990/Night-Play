@@ -11,10 +11,11 @@ function pose(q, yaw, dive) {
   return q.copy(a).multiply(b).multiply(c);
 }
 
-export function makeLarvae(fade) {
+export function* makeLarvae(fade) {
   const group = new THREE.Group(), r = rng(41), mat = critterMat(fade);
   const hero = new THREE.Mesh(larvaGeo(true), mat);
   hero.scale.setScalar(2.15); hero.renderOrder = 2;
+  yield;
   const N = 230, swarm = new THREE.InstancedMesh(larvaGeo(false), mat, N);
   swarm.frustumCulled = false; swarm.renderOrder = 1;
   const items = [];
