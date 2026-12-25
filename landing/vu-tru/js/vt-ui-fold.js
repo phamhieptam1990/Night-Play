@@ -9,6 +9,10 @@ const root = document.documentElement, mq = matchMedia(SIDE);
 let tab = null;
 const card = () => document.querySelector('.vt-card:not([hidden])');
 
+// ý định của người dùng, đúng cả khi thẻ chưa hiện (đang bay, vừa rời màn Hệ / 360° / đi bộ): 3D dùng để canh khung ngay từ lúc bay
+export const sideLayout = () => mq.matches;
+export const foldWanted = () => !!(S.panelCollapsed && mq.matches);
+
 export function syncFold() {
   const c = card(), off = !!(S.panelCollapsed && c && mq.matches);
   if (off) { root.dataset.vtFold = '1'; delete root.dataset.vtCard; } else { delete root.dataset.vtFold; if (c) root.dataset.vtCard = '1'; }

@@ -16,6 +16,7 @@ import { createScenes } from './vt-scenes.js';
 import { createDirector } from './vt-director.js';
 import { createCine, introSeen } from './vt-cine.js';
 import { landKind } from './vt-cine-land.js';
+import { sideLayout, foldWanted } from './vt-ui-fold.js';
 
 const $ = id => document.getElementById(id), canvas = $('vt-canvas'), params = new URLSearchParams(location.search);
 const R = createRenderer(canvas); initQuality(R.renderer.getContext());
@@ -36,7 +37,7 @@ const emit = (n, d) => { if (n === 'vt:scene') window.__vtLastScene = d; dispatc
 addEventListener('vt:ui-ready', () => { if (window.__vtLastScene) dispatchEvent(new CustomEvent('vt:scene-sync', { detail: window.__vtLastScene })); });
 const sceneCtx = {}, scenes = createScenes(sceneCtx); // sceneCtx được điền bên dưới
 
-let discOverride = null, userZoom = false, lastBot = 0, state = 'system', focus = null, busy = false, userMotion = !reducedMotion;
+let discOverride = null, userZoom = false, state = 'system', focus = null, busy = false, userMotion = !reducedMotion;
 const live = new THREE.Vector3();
 const director = createDirector({ rig, sys, post, size: R.size, canvas, canTake: () => state === 'system' && !busy && !scenes.active && !rig.tween });
 const follow = id => out => sys.worldPos(id, out);
@@ -53,11 +54,19 @@ function band() {
 }
 function fitR(b, frac, fov) {
   const size = b.size * (b.ring ? b.ring[1] * 0.92 : 1), a = aspect(), tf = Math.tan(fov * Math.PI / 360), bd = band();
-  const k = portrait() ? Math.max(70, Math.min(0.5 * (bd.bot - bd.top) * 1.35, 0.4 * R.size.w)) * frac / 0.78 / (bd.H / 2) : 0.6 * frac / 0.78;
+  const free = R.size.w - (cardAway() ? 0 : cardSpan()); // cột bên: cỡ theo chiều cao, màn đứng (iPad dọc) thì không quá vùng trống
+  const k = sideLayout() ? Math.min(0.6, 0.8 * free / R.size.h) * frac / 0.78
+    : portrait() ? Math.max(70, Math.min(0.5 * (bd.bot - bd.top) * 1.35, 0.4 * R.size.w)) * frac / 0.78 / (bd.H / 2) : 0.6 * frac / 0.78;
   return Math.max(b.size * 1.9, size / Math.sin(Math.atan(k * tf)));
 }
-const cardAway = () => document.documentElement.classList.contains('pd-an') || 'vtFold' in document.documentElement.dataset; // nút đang mờ / cột đã thu: hành tinh về giữa
-const frameFor = () => { if (!portrait()) return { fx: cardAway() ? 0 : -0.36, fy: 0 }; const bd = band(); return { fx: 0, fy: 1 - (bd.top + bd.bot) / bd.H }; };
+const cardAway = () => document.documentElement.classList.contains('pd-an') || foldWanted(); // nút đang mờ / cột đã thu: hành tinh về giữa
+// bề ngang cột bên chiếm (kể cả lề phải); đang bay thì thẻ chưa hiện -> tính theo CSS .vt-card
+const cardSpan = () => { const c = document.getElementById('vt-card'); return c && !c.hidden && c.offsetWidth ? innerWidth - c.offsetLeft : Math.min(innerWidth * 0.46, 400) + 12; };
+const frameFor = () => {
+  if (sideLayout()) return { fx: cardAway() ? 0 : -cardSpan() / innerWidth, fy: 0 }; // cột mở: giữa vùng trống bên trái cột
+  if (!portrait()) return { fx: 0, fy: 0 };
+  const bd = band(); return { fx: 0, fy: 1 - (bd.top + bd.bot) / bd.H };
+};
 const baseYaw = id => () => { if (id === 'mat-troi') return 0; sys.worldPos(id, live); return Math.atan2(live.x, live.z); };
 const linkTo = id => { rig.setLink(baseYaw(id)); return id === 'mat-troi' ? 0.6 : 0; };
 
@@ -78,7 +87,7 @@ const related = (a, b) => { const A = sys.byId[a], B = sys.byId[b]; return a ===
 async function focusBody(id, opt = {}) {
   const b = sys.byId[id]; if (!b || busy) return;
   scenes.leave(); director.off();
-  const wasBody = state === 'body', prev = focus, far = !wasBody || !prev || !related(prev, id); state = 'body'; focus = id; userZoom = false; lastBot = band().bot; setBodyMode(id);
+  const wasBody = state === 'body', prev = focus, far = !wasBody || !prev || !related(prev, id); state = 'body'; focus = id; userZoom = false; setBodyMode(id);
   sys.setBeltVisible(b.kind === 'asteroid'); const goal = bodyGoal(id, opt); sys.setBeltNear(Math.max(goal.r * 1.6, 4));
   const sceneName = id === 'trai-dat' && opt.earth ? 'earth' : 'body';
   emit('vt:select', { id });
@@ -126,19 +135,17 @@ addEventListener('vt:settings', e => { const d = e.detail || {}; if ('reduceMoti
 rig.bind(canvas, (x, y) => { if (state === 'intro' || busy || scenes.active) return; const r = canvas.getBoundingClientRect();
   const id = sys.pickAt(x - r.left, y - r.top, camera, r.width, r.height); if (id && id !== focus) focusBody(id); }, () => state !== 'pano' && state !== 'intro' && !busy && !scenes.active);
 
-// khi thẻ UI đổi chiều cao (mở/thu) hoặc xoay màn: dựng lại khung (chỉ r + fy), trừ khi người dùng tự zoom
-let lastPort = portrait(), lastAn = false;
+// canh lại khung (mở/thu cột, thẻ đổi nấc, xoay màn, đổi cỡ cửa sổ, pd-an): so khung đích với khung ĐANG áp trên máy quay, không nhớ cờ của lần trước
+// -> mọi đường vào đều tự đúng. Đúng sẵn thì không động tới; người dùng đang kéo/chụm thì đợi; tự zoom rồi thì giữ r.
+let lastPort = portrait();
 setInterval(() => {
-  if (busy || rig.tween) return; const pt = portrait(), turned = pt !== lastPort; // xoay dọc/ngang: dựng lại khung đầy đủ (fx, fy, r), không chỉ chiều cao thẻ
-  if (turned && (state === 'body' || state === 'system')) {
-    lastPort = pt; lastBot = band().bot;
-    if (state === 'system') { director.relayout(userMotion); return; }
-    const b = sys.byId[focus], fr = frameFor(); rig.to({ fx: fr.fx, fy: fr.fy, r: fitR(b, b.ring ? 0.95 : b.kind === 'asteroid' ? 0.55 : 0.78, 42) }, 0.6, 'io'); return;
-  }
-  lastPort = pt; if (state !== 'body') return;
-  const an = cardAway();
-  if (!pt) { if (an !== lastAn) { lastAn = an; rig.to({ fx: frameFor().fx }, 0.7, 'io'); } return; } const bd = band(); if (Math.abs(bd.bot - lastBot) < 8) return; lastBot = bd.bot;
-  const b = sys.byId[focus], fr = frameFor(); rig.to({ fy: fr.fy, r: userZoom ? rig.s.r : fitR(b, b.ring ? 0.95 : b.kind === 'asteroid' ? 0.55 : 0.78, 42) }, 0.7, 'io');
+  if (busy || rig.tween || rig.pointerCount()) return; const pt = portrait(), turned = pt !== lastPort; lastPort = pt; // xoay dọc/ngang: dựng lại cả r
+  if (state === 'system') { if (turned) director.relayout(userMotion); return; }
+  if (state !== 'body') return;
+  const fr = frameFor(); if (!turned && Math.abs(fr.fx - rig.s.fx) < 0.004 && Math.abs(fr.fy - rig.s.fy) < 8 / R.size.h) return;
+  const b = sys.byId[focus], goal = { fx: fr.fx, fy: fr.fy };
+  if (turned || !userZoom) goal.r = fitR(b, b.ring ? 0.95 : b.kind === 'asteroid' ? 0.55 : 0.78, 42);
+  rig.to(goal, turned ? 0.6 : 0.7, 'io');
 }, 450);
 canvas.addEventListener('wheel', () => { userZoom = true; }); canvas.addEventListener('pointerdown', () => { if (rig.pointerCount() > 0) userZoom = true; });
 // ---- ngữ cảnh cho điện ảnh + cảnh đăng ký (E2 cắm cảnh địa cầu qua __vt.scenes.register)
