@@ -22,7 +22,7 @@ export function showNoGl() {
     const retry = el('button', 'vt-nogl-b', tx.retry); retry.type = 'button'; retry.onclick = () => location.reload();
     const home = el('a', 'vt-nogl-b vt-nogl-main', tx.home); home.href = lang === 'en' ? '/en/' : '/';
     const act = el('div', 'vt-nogl-act'); act.append(home, retry);
-    const card = el('div', 'vt-nogl-card'); card.append(el('h1', '', tx.title), el('p', '', tx.body), ul, act);
+    const card = el('div', 'vt-nogl-card'); card.append(el('h1', '', tx.title), el('p', '', tx.body), act, ul); // nút nằm trên danh sách: chữ to / màn thấp vẫn thấy ngay, không phải cuộn
     box.replaceChildren(card);
   };
   draw(); onLang(draw); addEventListener('vt:settings', () => { if (S.lang) draw(); });

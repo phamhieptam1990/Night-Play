@@ -43,6 +43,9 @@ const introDone = () => { const c = window.__vt && window.__vt.cine; return !(c 
 
 export function initMascot() {
   addEventListener('vt:shot-hide', (e) => { const on = !!(e.detail && e.detail.on); if (on) document.documentElement.dataset.vtShot = '1'; else delete document.documentElement.dataset.vtShot; if (on && bub) { bub.remove(); bub = null; } });
+  // mở thẻ thông tin (thiên thể / quốc gia) là bỏ bong bóng luôn: không đè thẻ, đóng thẻ cũng không hiện lại lời cũ
+  new MutationObserver(() => { if (bub && document.documentElement.dataset.vtCard === '1') { clearTimeout(bubTimer); bub.remove(); bub = null; } })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['data-vt-card'] });
   let greeted = false; try { greeted = sessionStorage.getItem('vt-mc-hi') === '1'; } catch (e) {}
   let hiTimer = 0;
   const greet = () => {

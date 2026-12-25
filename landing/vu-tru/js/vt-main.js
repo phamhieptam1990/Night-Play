@@ -19,7 +19,8 @@ import { landKind } from './vt-cine-land.js';
 import { sideLayout, foldWanted } from './vt-ui-fold.js';
 
 const $ = id => document.getElementById(id), canvas = $('vt-canvas'), params = new URLSearchParams(location.search);
-const R = createRenderer(canvas); initQuality(R.renderer.getContext());
+const R = createRenderer(canvas); if (!R) await new Promise(() => {}); // không có WebGL: thông báo đã hiện, dừng module tại đây (không ném lỗi)
+initQuality(R.renderer.getContext());
 const post = createPost(R.renderer); R.onResize((w, h) => post.setSize(w, h));
 const texLoader = new THREE.TextureLoader(), pending = [];
 const ld = window.__vtLoad = { n: 0, d: 0 };
