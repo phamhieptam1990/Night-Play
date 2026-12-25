@@ -1,0 +1,61 @@
+/* Cẩm nang trên máy tính và iPad ngang: năm cột ảnh sát nhau, một cột mở rộng; cả cột là một liên kết.
+   Chân cột là dải màu đặc cắt thành một đường sóng liền. Điện thoại, iPad đứng dùng cam-nang.css. */
+@media (min-width: 64em) and (orientation: landscape) and (min-height: 34.01em) {
+  #cam-nang { --dai: calc(clamp(8rem, 18svh, 10rem) + var(--day)); --mo-rong-cot: 42.1vw; --buoc: 480px; text-align: left;
+    height: calc(100svh - var(--dau)); min-height: 0; padding: calc(var(--mep-cao) + .25rem) 0 .75rem; }
+  #cam-nang h2 { max-width: none; margin: 0 0 .75rem; padding: 0 max(var(--le), calc((100% - 75rem) / 2)); font-size: clamp(2rem, 6.5svh, 3.5rem); line-height: 1.15; text-align: left; white-space: nowrap; }
+  #cam-nang .cn-dai { display: none; }
+  #cam-nang .cn-san { display: flex; flex: 1 1 0; min-height: 0; width: 100%; max-width: none; margin: 0; overflow: hidden; }
+  #cam-nang .cn-san li { position: relative; display: flex; flex: 1 1 0; flex-direction: column; justify-content: flex-end; align-items: stretch; gap: 0; min-width: 0; padding: 0; border: 0; overflow: hidden;
+    visibility: visible; transition: flex-grow .45s cubic-bezier(.3, .7, .3, 1); }
+  #cam-nang .cn-san li.mo { flex-grow: 2.9; }
+  /* ảnh cỡ cố định bằng cột lúc mở, canh giữa: cột chỉ mở thêm phần nhìn thấy, ảnh không co giãn */
+  #cam-nang .cn-vat { display: block; position: absolute; top: 0; bottom: calc(var(--dai) - 30px); left: 50%; width: var(--mo-rong-cot); min-height: 0; margin: 0; translate: -50% 0;
+    opacity: 1; transform: none; transition: none; }
+  #cam-nang .cn-vat img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; margin: 0; object-fit: cover; }
+  #cam-nang #cn-2 img { object-position: 91% 50%; }
+  #cam-nang #cn-4 img { object-position: 50% 50%; }
+  #cam-nang #cn-5 img { object-position: 50% 49%; }
+
+  /* cột Vận chuyển: ảnh cỡ theo bề ngang màn để cột hẹp vẫn thấy trọn chữ trên bao; phần trời còn thiếu kéo từ hàng điểm ảnh trên cùng */
+  #cam-nang #cn-3 .cn-vat::before { content: ""; position: absolute; left: -14.46vw; bottom: -1px; width: 57vw; height: 35.625vw;
+    background: var(--troi) 0 0 / 57vw 35.625vw no-repeat; transform: scaleY(-6); transform-origin: top; filter: brightness(1.1) saturate(1.1); }
+  #cam-nang #cn-3 .cn-vat { --troi: url("../img/canh/duong/canh-4-ngang.webp"); }
+  [data-mau="ngoc"] #cam-nang #cn-3 .cn-vat { --troi: url("../img/canh/ngoc/canh-4-ngang.webp"); }
+  [data-mau="la"] #cam-nang #cn-3 .cn-vat { --troi: url("../img/canh/la/canh-4-ngang.webp"); }
+  [data-mau="dem"] #cam-nang #cn-3 .cn-vat { --troi: url("../img/canh/dem/canh-4-ngang.webp"); }
+  #cam-nang #cn-3 .cn-vat img { inset: auto auto 0 -14.46vw; width: 57vw; height: auto; aspect-ratio: 16 / 10; }
+
+  /* dải chân cột đặc vẽ bằng li::before, mép trên cắt theo sóng; mặt nạ sóng tính theo vị trí cột (--x) nên đường sóng liền suốt năm cột */
+  #cam-nang .cn-san li::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--dai); z-index: 1; pointer-events: none; }
+  #cam-nang .cn-san li::before { background: var(--nga-am); transition: background-color .3s;
+    --song: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V20C120 4 240 4 360 20C480 36 600 36 720 20V40Z'/%3E%3C/svg%3E");
+    -webkit-mask: var(--song) calc(-1 * var(--x, 0px)) 0 / var(--buoc) 30px repeat-x, linear-gradient(#000, #000) 0 100% / 100% calc(100% - 29px) no-repeat;
+    mask: var(--song) calc(-1 * var(--x, 0px)) 0 / var(--buoc) 30px repeat-x, linear-gradient(#000, #000) 0 100% / 100% calc(100% - 29px) no-repeat; }
+  #cam-nang #cn-2 { --x: 20vw; }
+  #cam-nang #cn-3 { --x: 40vw; }
+  #cam-nang #cn-4 { --x: 60vw; }
+  #cam-nang #cn-5 { --x: 80vw; }
+  #cam-nang li.mo::before { background: var(--nen-nhan); }
+  #cam-nang .cn-chu { flex: none; box-sizing: border-box; height: var(--dai); margin: 0; padding: 34px clamp(.75rem, 1vw, 1.5rem) .5rem; max-width: none; color: var(--muc); opacity: 1; transform: none; transition: none; }
+  #cam-nang .cn-ten, #cam-nang .cn-mota { position: relative; z-index: 1; }
+  #cam-nang .cn-ten { display: flex; align-items: baseline; gap: .5rem; margin: 0; font-size: min(1.5rem, 1.68vw); line-height: 1.25; white-space: nowrap; color: var(--muc); }
+  #cam-nang .cn-ten b { margin: 0; font-size: 1.7em; line-height: 1; color: var(--tu-khoa-bo); }
+  #cam-nang .cn-mota { width: max-content; margin: .35rem 0 0; font-size: 1.125rem; line-height: 1.4; white-space: nowrap; color: var(--muc); visibility: hidden; opacity: 0; transition: opacity .2s, visibility 0s .2s; }
+  #cam-nang li.mo .cn-ten { font-size: min(1.75rem, 1.95vw); }
+  #cam-nang li.mo .cn-mota { visibility: visible; opacity: 1; transition: opacity .25s .2s, visibility 0s .2s; }
+
+  /* liên kết phủ trọn cột */
+  #cam-nang .cn-chu .nut, #cam-nang .cn-chu .nut:is(:hover, :focus-visible, :active) { position: absolute; z-index: 3; inset: 0; width: auto; height: auto; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0;
+    background: none; box-shadow: none; scale: none; translate: none; transform: none; }
+  #cam-nang .cn-chu .nut > * { display: none; }
+  #cam-nang .cn-chu .nut::after { display: none; }
+  #cam-nang .cn-chu .nut:focus-visible { outline: 4px solid var(--tieu-diem); outline-offset: -5px; }
+}
+/* cột hẹp (dưới 1280): số ở trên, tên mục ở dưới cho khỏi cụt */
+@media (min-width: 64em) and (max-width: 79.99em) and (orientation: landscape) and (min-height: 34.01em) {
+  #cam-nang .cn-ten, #cam-nang li.mo .cn-ten { flex-direction: column; align-items: flex-start; gap: 0; font-size: min(1.375rem, 1.75vw); }
+  #cam-nang li.mo .cn-ten { font-size: min(1.5rem, 1.95vw); }
+  #cam-nang .cn-chu { padding-top: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { #cam-nang .cn-san li, #cam-nang .cn-san li::before, #cam-nang .cn-mota { transition: none !important; } }

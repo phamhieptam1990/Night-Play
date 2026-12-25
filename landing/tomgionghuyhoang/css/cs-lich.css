@@ -1,0 +1,71 @@
+/* Chăm sóc, lịch ương 24 ngày: cảnh nước có nắng tràn hết bề ngang ở trên, dải ngà thấp ở dưới.
+   Tên bước và thước 24 ngày đứng một chỗ ở mọi bước; chỉ con tôm và chữ đổi. Ấu trùng luôn to như nhìn qua kính lúp. */
+.cs-lich { position: relative; }
+.cs-lich > .mep-song { z-index: 3; }
+.cs-mang { display: none; }
+.cs-lich.cs-lich .cm-canh { position: relative; max-width: none; margin: 0; background: none; gap: 0; padding: 2rem 0 0; }
+.cs-lich .cm-chu { padding: 1rem var(--le) .25rem; background: var(--nga-am); text-shadow: none; }
+.cs-lich .cm-lon { font-size: clamp(2.25rem, min(4.8vw, 8svh), 4.75rem); line-height: 1.1; margin: 0; }
+.cs-lich .cm-lon small { font-size: 1.25rem; margin: 0 0 .2rem; color: var(--tu-khoa); }
+.cs-lich .cm-chu p { font-size: 1.25rem; line-height: 1.45; max-width: 34ch; margin: .25rem 0 0; }
+.cs-truc { position: relative; display: flex; justify-content: space-between; margin: 0; padding: 1.25rem var(--le) 1rem; font-size: 1rem; font-weight: 700; color: var(--mo-ta); background: var(--nga-am); }
+.cs-truc::before, .cs-truc i { content: ""; position: absolute; left: var(--le); top: 0; height: 14px; }
+.cs-truc::before { right: var(--le); background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--tua) 40%, transparent) 0 2px, transparent 2px calc((100% - 2px) / 23)); }
+.cs-truc i { width: calc((var(--ngay) - 1) / 23 * (100% - 2 * var(--le))); height: 4px; top: 5px; background: var(--tua); }
+.cs-truc i::after { content: ""; position: absolute; right: -8px; top: -6px; width: 16px; height: 16px; border-radius: 50%; background: var(--tua); }
+
+/* con chính trong tròng kính, hai con mờ xa phía sau cho sâu */
+.cs-lich .cm-hinh { display: flex; align-items: center; justify-content: center; height: 60svh; container-type: size; }
+.cs-lon { position: relative; width: min(92cqw, 100cqh); aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%;
+  border: 6px solid color-mix(in srgb, var(--trang) 85%, var(--nuoc));
+  background: radial-gradient(circle at 34% 28%, color-mix(in srgb, var(--trang) 34%, transparent), color-mix(in srgb, var(--trang) 10%, transparent) 62%, color-mix(in srgb, var(--trang) 22%, transparent));
+  box-shadow: 0 24px 40px -12px color-mix(in srgb, var(--toi) 60%, transparent); }
+.cs-lon .kit { width: 87%; filter: drop-shadow(0 14px 20px color-mix(in srgb, var(--sau) 55%, transparent)) brightness(1.08); }
+.cs-pl .cs-lon { width: min(96cqw, 150cqh); aspect-ratio: auto; height: 100cqh; border: 0; background: none; box-shadow: none; }
+.cs-pl .cs-lon .kit { width: 100%; }
+.cs-xa { position: absolute; opacity: .34; filter: blur(2px); }
+.cs-xa .kit { width: 100%; }
+.cs-xa.x1 { width: min(24cqw, 40cqh); left: 4%; top: 12%; }
+.cs-xa.x2 { width: min(17cqw, 30cqh); right: 5%; bottom: 8%; rotate: 18deg; }
+
+.cs-lich.dinh { height: calc(var(--n) * 30vh + 100vh); }
+.cs-lich.dinh .cm-san { --dai: clamp(14rem, 32svh, 19rem); }
+.cs-lich.dinh .cs-mang { display: block; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: var(--dai); background: var(--nga-am); }
+.cs-mang > .mep-song.mep-day { top: calc(1px - var(--mep-cao)); bottom: auto; }
+.cs-lich.dinh.cs-lich .cm-canh { position: absolute; padding: 0; opacity: var(--o, 1); }
+.cs-lich.dinh .cm-hinh { position: absolute; left: 0; right: 0; top: calc(var(--dau-cao) + .75rem); bottom: calc(var(--dai) + .5rem); height: auto; min-height: 0; opacity: 1; }
+.cs-lich.dinh .cm-chu { position: absolute; left: 0; right: 0; top: calc(100% - var(--dai)); padding-top: .25rem; background: none; transform: none; }
+.cs-lich.dinh .cs-truc { position: absolute; left: 0; right: 0; top: auto; bottom: calc(var(--day) + .25rem); background: none; }
+
+@media (min-width: 52em) and (orientation: landscape) {
+  .cs-lich.dinh .cs-truc { bottom: 1.75rem; }
+  .cs-lich .cm-chu, .cs-truc { --le: max(3.5rem, calc(50vw - 37.5rem)); }
+  .cs-lich .cm-chu { display: grid; grid-template-columns: 7fr 5fr; column-gap: 2.5rem; align-content: start; }
+  .cs-lich .cm-chu p { grid-column: 2; grid-row: 1; align-self: center; margin-top: 1.75rem; }
+}
+@media (orientation: portrait) {
+  .cs-lich.dinh .cm-san { --dai: calc(var(--day) + 14.5rem); }
+  .cs-lich .cm-lon { font-size: min(8.4vw, 5svh, 3.5rem); }
+  .cs-lich .cm-chu p { font-size: 1.125rem; }
+  .cs-xa.x1 { width: 30cqw; top: 6%; }
+  .cs-lich.dinh .cs-pl .cs-lon .kit { width: min(99cqw, 118cqh); max-width: none; rotate: -32deg; }
+}
+@media (orientation: portrait) and (min-width: 40em) {
+  .cs-lich.dinh .cm-san { --dai: calc(var(--day) + 17rem); }
+  .cs-lich .cm-chu p { font-size: 1.375rem; }
+}
+@media (orientation: landscape) and (max-height: 34em) {
+  .cs-lich.dinh .cm-san { --dai: calc(var(--day) + 8.5rem); }
+  .cs-lich .cm-chu { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
+  .cs-lich .cm-chu p { grid-column: 2; grid-row: 1; align-self: center; font-size: 1rem; }
+  .cs-lich .cm-lon { font-size: 1.75rem; }
+  .cs-lich .cm-lon small { font-size: 1rem; }
+  .cs-lich.dinh .cs-truc { padding-bottom: .5rem; padding-top: 1rem; }
+}
+@media (orientation: portrait) and (max-height: 38em) {
+  .cs-lich.dinh .cm-san { --dai: calc(var(--day) + 12.25rem); }
+  .cs-lich .cm-lon small { font-size: 1rem; }
+  .cs-lich .cm-chu p { font-size: 1rem; line-height: 1.4; }
+  .cs-lich.dinh .cs-truc { padding-top: 1rem; padding-bottom: .4rem; }
+}
+@media (prefers-reduced-motion: reduce) { .cs-lich .cm-canh { padding-top: 2rem; } }

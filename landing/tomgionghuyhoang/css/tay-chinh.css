@@ -1,0 +1,15 @@
+/* Tay chỉnh dùng chung (js/tay-chinh.js): hàng nhãn, − số +, thanh kéo dày */
+/* chữ lớn: nhãn không đủ chỗ thì đứng riêng một dòng, không bóp thành cột chữ */
+.tn-hang { display: flex; flex-wrap: wrap; align-items: center; column-gap: .5rem; text-align: left; }
+.tn-hang > label { flex: 1 1 7.4em; margin: 0; font-weight: 700; font-size: .9375rem; line-height: 1.3; color: var(--sang2); }
+.tn-hang > label small { display: block; white-space: nowrap; font-size: .8125rem; color: var(--nhan); }
+.tn-buoc { display: flex; align-items: center; margin-left: auto; }
+.tn-buoc button { width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; padding: 0; font: inherit; font-size: 1.5rem; line-height: 1; color: inherit; cursor: pointer; background: color-mix(in srgb, var(--sang) 12%, transparent); }
+.tn-buoc button:active { background: var(--nhan); color: var(--sau); }
+.tn-hang input.tn-go { width: 4.6em; box-sizing: border-box; min-height: 2.75rem; border: 0; border-radius: 10px; padding: 0; text-align: center; background: none; color: var(--sang); font: 700 1.375rem BVP, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.tn-hang input.tn-go:focus { background: color-mix(in srgb, var(--sang) 14%, transparent); }
+.tn-hang input[type=range] { flex: 1 0 100%; -webkit-appearance: none; appearance: none; width: 100%; height: 2.75rem; margin: -.5rem 0; background: none; cursor: pointer; touch-action: pan-y; }
+.tn-hang input[type=range]::-webkit-slider-runnable-track { height: .625rem; border-radius: 99px; background: color-mix(in srgb, var(--sang) 20%, transparent); }
+.tn-hang input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 1.75rem; height: 1.75rem; margin-top: -.5625rem; border-radius: 50%; border: 0; background: var(--nhan); box-shadow: 0 2px 8px var(--toi); }
+.tn-hang input[type=range]::-moz-range-track { height: .625rem; border-radius: 99px; background: color-mix(in srgb, var(--sang) 20%, transparent); }
+.tn-hang input[type=range]::-moz-range-thumb { width: 1.75rem; height: 1.75rem; border: 0; border-radius: 50%; background: var(--nhan); }

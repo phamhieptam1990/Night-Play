@@ -1,0 +1,25 @@
+/* Thanh năm bước của Vận chuyển và Làm ao (khi dính màn): chỉ số 1-5 và đường nối, cùng kiểu vòng với trang Bệnh.
+   Tên bước nằm ở dòng đầu khối chữ; nút vẫn có aria-label đủ tên. Vòng 1 thẳng lề tựa, vòng 5 sát mép phải thanh, năm vòng cách đều.
+   --x: lề trái của tựa */
+main .dinh .cm-san .dn { --x: var(--le); --vong: var(--tu-khoa); left: var(--x); right: auto; width: calc(100% - 2 * var(--x)); max-width: none; margin: 0; padding: 0; transform: none; }
+/* cột giữa: tâm vòng 2, 4 dời về đúng 1/4 và 3/4 khoảng giữa hai vòng ngoài cùng (% tính theo bề ngang ô) */
+main .dinh .dn li:nth-child(2) { position: relative; left: calc(.5rem - 25%); }
+main .dinh .dn li:nth-child(4) { position: relative; left: calc(25% - .5rem); }
+main .dinh .cm-san .dn li button { justify-content: center; min-height: 2.75rem; padding: 0; }
+main .dinh .dn li:first-child button { align-items: flex-start; }
+main .dinh .dn li:last-child button { align-items: flex-end; }
+main .dinh .dn ol::before, main .dinh .dn ol::after { left: 1rem; width: calc(100% - 2rem); }
+main .dinh .dn ol::after { background: var(--vong); box-shadow: 0 0 8px color-mix(in srgb, var(--vong) 45%, transparent); }
+main .dinh .dn .dn-dom { left: calc(1rem + var(--f) * (100% - 2rem)); }
+main .dinh .dn .dn-dom::after { background: var(--vong); box-shadow: 0 0 10px 3px color-mix(in srgb, var(--vong) 40%, transparent); }
+main .dinh .dn li button i { background: var(--giay); border-color: color-mix(in srgb, var(--tua) 55%, transparent); color: var(--tua); }
+main .dinh .dn li.qua button i { border-color: var(--vong); }
+main .dinh .dn li button[aria-current] i { background: var(--vong); border-color: var(--vong); color: var(--giay); }
+@media (hover: hover) { main .dinh .dn li button:not([aria-current]):hover i { transform: scale(1.12); border-color: var(--vong); color: var(--vong); } }
+@media (orientation: portrait) and (min-width: 40em) {
+  main .vc-ghim.dinh .cm-san .dn { --x: max(var(--le), calc(50% - 20rem)); }
+  main .la-ghim.dinh .cm-san .dn { --x: max(2rem, calc(50% - 18rem)); }
+}
+@media (orientation: landscape) {
+  main .dinh .cm-san .dn { --x: var(--canh); width: calc(40% - var(--x) - 1.5rem); }
+}

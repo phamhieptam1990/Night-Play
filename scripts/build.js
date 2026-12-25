@@ -20,7 +20,7 @@ if (TARGET !== "admin") {
   const land = path.join(root, "landing");
   if (fs.existsSync(land)) for (const e of fs.readdirSync(land)) {
     if (e.startsWith(".")) continue;
-    fs.cpSync(path.join(land, e), path.join(dist, e), { recursive: true, filter: s => !path.basename(s).startsWith(".") && !/ngoaingu\/audio\/voice\/(en|vi|ja|ko)$/.test(s.split(path.sep).join("/")) && (process.env.KEEP_VOICE || !/vu-tru\/(audio|img\/pano)$/.test(s.split(path.sep).join("/"))) && !/titanic\/models\/_candidates$/.test(s.split(path.sep).join("/")) });   /* mp3 Ngoại Ngữ sinh sẵn nằm ở R2 (docs/STATE-NGOAINGU-VOICE-PRE.md), không đóng vào dist */
+    fs.cpSync(path.join(land, e), path.join(dist, e), { recursive: true, filter: s => !path.basename(s).startsWith(".") && !/ngoaingu\/audio\/voice\/(en|vi|ja|ko)$/.test(s.split(path.sep).join("/")) && (process.env.KEEP_VOICE || !/vu-tru\/(audio|img\/pano)$/.test(s.split(path.sep).join("/"))) && !/titanic\/models\/_candidates$/.test(s.split(path.sep).join("/")) && !/tomgionghuyhoang\/thu-3d\.html$/.test(s.split(path.sep).join("/")) });   /* mp3 Ngoại Ngữ sinh sẵn nằm ở R2 (docs/STATE-NGOAINGU-VOICE-PRE.md), không đóng vào dist */
   }
   require("./build-moi.js").build(dist);   // trang tin ra mắt /moi/, /en/moi/ (+ trang riêng) sinh từ landing/moi/launches.json, điền <!--MOI--> trong sitemap
   const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date());

@@ -1,0 +1,46 @@
+/* Đường nước nối các đầu mục số + tên (dùng chung). Chỉ hiện khi trang đã dính màn (.dinh) hoặc hai cột (.cot).
+   Đoạn đã qua sáng, đốm sáng chạy tới mục đang xem. JS: js/duong-nuoc.js */
+.dn { display: none; position: relative; max-width: 46rem; width: 100%; margin: 0 auto; --f: 0; }
+.dinh .dn, .cot .dn { display: block; }
+.dn ol { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.dn ol::before, .dn ol::after { content: ""; position: absolute; left: 10%; width: 80%; top: calc(1.375rem - 1px); height: 2px; border-radius: 2px; }
+.dn ol::before { background: color-mix(in srgb, var(--sang) 30%, transparent); }
+.dn ol::after { background: var(--nhan); box-shadow: 0 0 8px var(--nhan); transform-origin: 0 50%; transform: scaleX(var(--f)); transition: transform .45s ease; }
+.dn-dom { position: absolute; z-index: 0; left: calc(10% + var(--f) * 80%); width: 0; top: 1.375rem; height: 0; pointer-events: none; transition: left .45s ease; }
+.dn-dom::after { content: ""; position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: var(--sang); box-shadow: 0 0 10px 3px var(--nhan); }
+.dn button {
+  position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: .375rem; width: 100%; min-height: 4.5rem;
+  padding: .375rem 2px 0; border: 0; border-radius: 12px; background: none; color: var(--sang2); font: inherit; font-size: .875rem; font-weight: 700; line-height: 1.25;
+  text-align: center; text-shadow: 0 1px 8px var(--sau); cursor: pointer;
+}
+.dn i {
+  flex: none; display: grid; place-items: center; box-sizing: border-box; width: 2rem; height: 2rem; border-radius: 50%; font-style: normal; font-size: 1rem;
+  font-variant-numeric: tabular-nums; background: var(--sau); border: 2px solid var(--ke-sang); color: var(--sang); text-shadow: none;
+  transition: transform .3s cubic-bezier(.3, 1.6, .5, 1);
+}
+.dn .qua i { border-color: var(--nhan); }
+.dn [aria-current] { color: var(--sang); }
+.dn [aria-current] i { background: var(--nhan); border-color: var(--nhan); color: var(--sau); transform: scale(1.25); }
+@media (min-width: 52em) { .dn button { font-size: 1rem; } }
+@media (prefers-reduced-motion: reduce) { .dn ol::after, .dn-dom, .dn i { transition: none; } }
+
+/* trên nền sáng (.cl-sang): đường và chữ đậm */
+.cl-sang .dn ol::before { background: color-mix(in srgb, var(--muc) 20%, transparent); }
+.cl-sang .dn ol::after { background: var(--nuoc); box-shadow: 0 0 8px color-mix(in srgb, var(--nuoc) 50%, transparent); }
+.cl-sang .dn-dom::after { background: var(--nuoc); box-shadow: 0 0 10px 3px color-mix(in srgb, var(--nuoc) 45%, transparent); }
+.cl-sang .dn button { color: var(--muc2); text-shadow: none; }
+.cl-sang .dn i { background: var(--giay); border-color: color-mix(in srgb, var(--muc) 35%, transparent); color: var(--muc); }
+.cl-sang .dn .qua i { border-color: var(--nuoc); }
+.cl-sang .dn [aria-current] { color: var(--muc); }
+.cl-sang .dn [aria-current] i { background: var(--nuoc); border-color: var(--nuoc); color: var(--giay); }
+html body .cl-sang .dn button:not([aria-current]):hover { color: var(--nuoc); }
+/* chưa chọn mục nào: chưa có đốm sáng */
+.dn.chua .dn-dom { display: none; }
+/* đứng dọc (.doc) ở màn rộng: số bên trái, tên bên phải */
+@media (min-width: 52em) {
+  .dn.doc ol { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; }
+  .dn.doc ol::before, .dn.doc ol::after { left: calc(1rem - 1px); top: 10%; width: 2px; height: 80%; }
+  .dn.doc ol::after { transform-origin: 50% 0; transform: scaleY(var(--f)); }
+  .dn.doc .dn-dom { left: 1rem; top: calc(10% + var(--f) * 80%); transition: top .45s ease; }
+  .dn.doc button { flex-direction: row; gap: .75rem; min-height: 4.25rem; padding: 0; text-align: left; font-size: 1.125rem; }
+}

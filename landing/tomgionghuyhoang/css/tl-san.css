@@ -1,0 +1,72 @@
+/* Màn 2 "Video dạy nuôi" (nền trắng). Không JS: năm mục xếp dọc đủ video. Có JS (.co-san): một sân khấu 16:9, đường nước 1-5 bên cạnh, ảnh bìa nhỏ để đổi. */
+.tl-noi-bat h3, .tl-duong h3 { display: flex; align-items: center; gap: .6rem; margin: 0 0 .6rem; font-size: 1.375rem; line-height: 1.25; }
+.tl-noi-bat h3 { color: var(--nuoc); }
+.tl-duong { list-style: none; margin: 0; padding: 0; }
+.tl-duong > li { padding: 1.5rem 0 0; }
+.tl-duong h3 i { flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; font-style: normal; font-size: 1.125rem; background: var(--nuoc); color: var(--giay); }
+.tl-hang { display: grid; gap: 1.5rem; }
+.tl-day .vd figcaption b { font-size: 1.5rem; line-height: 1.3; }
+.tl-day .vd-khung { max-width: 56rem; }
+.tl-bao { display: block; width: auto; max-width: 100%; height: 14rem; object-fit: contain; }
+.tl-lai { list-style: none; margin: 0; padding: 0; }
+.tl-lai a { display: flex; align-items: center; min-height: 2.75rem; font-weight: 700; color: var(--nuoc); }
+.tl-day .vd[id] { scroll-margin-top: calc(var(--dau-cao) + 1rem); }
+
+/* bề cao sân khấu: theo màn hình, để cả phần gọn trong một màn */
+.co-san { --san: min(100%, max(15rem, (100svh - var(--day) - 23rem) * 1.7778)); }
+.co-san .tl-duong > li, .co-san .tl-noi-bat { display: none; }
+.co-san .tl-duong > li.chon, .co-san .tl-noi-bat.chon { display: block; }
+.co-san .tl-duong > li { padding: 0; }
+.co-san .tl-duong h3, .co-san .tl-lai { display: none; }
+.co-san .tl-noi-bat h3 { font-size: 1.125rem; margin: 0 0 .4rem; }
+.co-san .tl-hang { display: block; }
+.co-san .tl-hang .vd:not(.chon) { display: none; }
+.co-san .vd-khung { width: var(--san); margin: 0 auto; }
+.co-san .vd figcaption, .co-san li > p { width: var(--san); margin-left: auto; margin-right: auto; }
+.co-san li > p { margin-top: .5rem; margin-bottom: .5rem; }
+.co-san .tl-bao { height: min(20rem, max(8rem, 100svh - var(--day) - 26rem)); margin: 0 auto; }
+.co-san li > .kit ~ p { text-align: center; }
+/* ảnh bìa nhỏ: cùng kiểu dải ở rạp (rời, cùng cỡ, cách đều, viền ngoài cho cái đang chọn) */
+.tl-bia { display: flex; justify-content: center; gap: 10px; margin-top: .5rem; overflow-x: auto; scrollbar-width: none; padding: 8px; }
+.tl-bia button { flex: 0 0 6rem; padding: 0; border: 0; border-radius: 12px; background: none; cursor: pointer; }
+.tl-bia img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
+.tl-bia button:hover { outline: 1px solid var(--muc2); outline-offset: 3px; }
+.tl-bia button[aria-pressed="true"] { outline: 3px solid var(--nuoc); outline-offset: 3px; }
+html body .cl-sang .tl-bia button:hover { filter: none; translate: none; }
+@media (min-width: 40em) { .tl-bia { gap: 12px; } }
+.co-san .tl-dn { margin-bottom: .75rem; }
+.co-san .tl-man { display: flex; flex-direction: column; }
+
+@media (min-width: 52em) {
+  .co-san { --san: min(100%, max(18rem, (100svh - var(--dau-cao) - var(--day) - 22rem) * 1.7778)); }
+  .co-san .tl-man { display: grid; grid-template-columns: minmax(0, 1fr) 12rem; gap: 2.5rem; align-items: start; margin-top: .5rem; }
+  .co-san .tl-dn { grid-area: 1 / 2; margin: 0; align-self: center; }
+  .co-san .tl-san { grid-area: 1 / 1; min-width: 0; }
+}
+@media (max-width: 51.99em) {
+  .co-san.tl-rong .tl-dn { order: -1; }
+  .co-san .tl-dn button { font-size: .8125rem; min-height: 3.75rem; }
+}
+@media (max-height: 40em) {
+  .tl-day { padding-top: 2.75rem; }
+  .tl-day h2 { font-size: 1.5rem; }
+  .tl-luu { font-size: .875rem; line-height: 1.35; margin-bottom: .5rem; }
+  .co-san .tl-dn button { min-height: 3.25rem; }
+  .co-san .vd-cau { font-size: .875rem; line-height: 1.35; }
+  .tl-bia { margin-top: .2rem; }
+  .tl-bia button { flex-basis: 4.5rem; }
+}
+/* máy rất thấp (375x553): chữ dưới video dùng hết bề ngang, câu ghi tối đa hai dòng, để cả phần gọn một màn */
+@media (orientation: portrait) and (max-height: 40em) {
+  .tl-day.cl-sang { padding-top: 1.5rem; padding-bottom: 1.1rem; }
+  .tl-day .mep-song { --mep-cao: 16px; }
+  .tl-day .vd figcaption b { font-size: 1.125rem; }
+  .co-san { --san: min(100%, 11rem); }
+  .co-san .tl-dn button { min-height: 2.75rem; gap: .2rem; }
+  .co-san .vd figcaption b { line-height: 1.2; }
+  .tl-day .tl-bia button { flex-basis: 3.75rem; }
+  .tl-bia { padding: 6px; margin-top: 0; }
+  .co-san .vd figcaption, .co-san li > p { width: auto; }
+  .co-san .vd figcaption { padding-top: .4rem; text-align: center; }
+  .co-san .tl-noi-bat h3 { display: none; }
+}

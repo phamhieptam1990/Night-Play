@@ -1,0 +1,99 @@
+/* Chân trang hai mảng: mảng nhấn đậm (ảnh cổng + số điện thoại, mép sóng dùng css/mep-song.css) và mảng ngà gọn (tên trại, mạng xã hội, trang, màu) */
+/* khối nguồn và mảng ngà liền một màu: đổi biến một chỗ, các khối bên trong dùng chung không phải viết lại */
+.cuoi-duoi, .cm-nguon.nguon { --sang: var(--muc); --sang2: var(--muc2); --nhan: var(--nuoc); --ke-sang: var(--ke); --lk: var(--nuoc); --lk-re: var(--muc); }
+.cuoi { background: var(--nga-am); }
+.cuoi-gon { border-top: 1px solid var(--ke); }
+.cuoi-duoi { color: var(--sang); padding: 0 var(--le) calc(var(--day) + 2.5rem); background: var(--nga-am); }
+.cuoi-duoi :focus-visible, .cm-nguon :focus-visible { outline-color: var(--muc); }
+.cuoi .bm-cuoi input:checked + .bm-muc i { box-shadow: 0 0 0 2px var(--nga-am), 0 0 0 4px var(--muc); }
+
+/* mảng nhấn: ảnh sát mép, không phủ gì ngoài hai đường sóng cắt; chỉ cắt trên dưới để biển luôn đủ chữ */
+.cuoi-nhan { position: relative; color: var(--sang); background: var(--sau); }
+.cuoi-anh { display: block; width: 100%; height: auto; aspect-ratio: 900 / 600; max-height: 25rem; object-fit: cover; object-position: 50% 4%; }
+.cuoi-goi { display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; padding: 1.5rem var(--le) 2.25rem; }
+.cuoi-goi > p { margin: 0; }
+.cuoi-hoi { font-size: 1.375rem; font-weight: 700; line-height: 1.3; }
+.cuoi-so { display: inline-flex; align-items: center; gap: .3em; min-height: 3.5rem; max-width: 100%; color: var(--kem); font-weight: 800; line-height: 1.1; letter-spacing: -.02em;
+  font-size: min(clamp(2.5rem, 11vw, 4rem), 12vw); white-space: nowrap; font-variant-numeric: tabular-nums; transition: color .15s; }
+.cuoi-so .ic { flex: none; width: .65em; height: .65em; }
+.cuoi-so:hover, .cuoi-so:active { color: var(--trang); }
+.cuoi-goi :focus-visible { outline: 3px solid var(--kem); outline-offset: 3px; }
+.cuoi-goi .cuoi-zalo { min-height: 3rem; }
+.cuoi-dc { font-size: 1rem; line-height: 1.5; color: var(--sang2); }
+.cuoi-dc span { display: block; }
+.cuoi-dc a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--kem); font-weight: 700; }
+.cuoi-dc a:hover, .cuoi-dc a:active { color: var(--trang); }
+
+.cuoi-trong { max-width: 75rem; margin: 0 auto; padding-top: 1.25rem; }
+/* tên trại nhỏ */
+.cuoi-ten { display: flex; align-items: center; gap: .75rem; margin: 0 0 .25rem; max-width: none; color: var(--sang); }
+.cuoi-ten img { flex: none; width: 3rem; height: 3rem; }
+.cuoi-ten span { min-width: 0; }
+.cuoi-ten b { display: block; font-size: 1.25rem; line-height: 1.25; letter-spacing: -.015em; }
+.cuoi-ten em { font-style: normal; color: var(--nhan); }
+.cuoi-ten small { display: block; font-size: .875rem; line-height: 1.4; color: var(--sang2); }
+/* mạng xã hội chỉ icon: một bộ luật cho chân trang và trang Liên hệ. Vùng chạm 48px, cách 8px, đứng thành nhóm sát trái.
+   --lui: phần trống bên trái nốt TikTok trong vùng chạm, kéo lui để mép logo thẳng mép chữ */
+.cuoi-mxh, .lh-mo .mang { --lui: 13.6px; }
+.cuoi-mxh { list-style: none; display: flex; flex-wrap: wrap; column-gap: .5rem; margin: 0 0 .5rem calc(-1 * var(--lui)); padding: 0; }
+.cuoi-mxh a { display: grid; place-items: center; width: 48px; height: 48px; color: var(--sang); transition: color .15s; }
+.cuoi-mxh a:hover, .cuoi-mxh a:active { color: var(--nhan); }
+/* cân bằng mắt: đĩa Facebook đặc nhìn nặng nhất, YouTube dẹt nên cần rộng hơn, nốt TikTok hẹp nên cao bằng đĩa */
+.cuoi-mxh .ic-tiktok { width: 26px; height: 26px; }
+.cuoi-mxh .ic-facebook { width: 27px; height: 27px; }
+.cuoi-mxh .ic-youtube { width: 31px; height: 31px; }
+.cuoi-trang { display: none; }
+@media (max-width: 18em) { .cuoi-ten { flex-wrap: wrap; } }
+@media (min-width: 68em) {
+  .cuoi-nhan { display: grid; grid-template-columns: min(45%, 40rem) minmax(0, 1fr); min-height: 24rem; }
+  /* ảnh cao đúng bằng mảng, không đẩy mảng cao thêm */
+  .cuoi-anh { height: 0; min-height: 100%; max-height: none; aspect-ratio: auto; }
+  .cuoi-goi { justify-content: center; padding: 3rem var(--le) 2.5rem clamp(2rem, 4.5vw, 5rem); }
+  .cuoi-hoi { font-size: 1.75rem; }
+  .cuoi-so { font-size: min(clamp(4rem, 5.6vw, 5.5rem), 6vw); }
+  .cuoi-dc span { display: inline; margin-right: 1rem; }
+  .cuoi-duoi { padding-bottom: .75rem; }
+  .cuoi-trong { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 1.5rem; padding-top: .75rem; }
+  .cuoi-ten { margin: 0; }
+  /* mạng xã hội sát mép phải (mép logo thẳng với chấm màu cuối) */
+  .cuoi-mxh { justify-self: end; flex-wrap: nowrap; margin: 0 -8.5px 0 0; }
+  .cuoi-trang { display: block; min-width: 0; grid-column: 1; }
+  .cuoi-trang ul { list-style: none; display: flex; flex-wrap: wrap; column-gap: clamp(.875rem, 1.8vw, 1.5rem); margin: 0; padding: 0; font-size: 1rem; white-space: nowrap; }
+  .cuoi-trang a { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; color: var(--sang2); }
+  .cuoi-trang a:hover, .cuoi-trang a[aria-current] { color: var(--nhan); }
+  .cuoi .bm-cuoi { grid-column: 2; margin: 0; padding: 0; border: 0; }
+}
+
+/* nguồn số liệu thu gọn: cùng mảng ngà với chân trang */
+html body .cm-nguon.nguon.nguon { background: var(--nga-am); }
+.cm-nguon.nguon { margin: 0; padding: 1rem var(--le) 1.25rem; background: var(--nga-am); color: var(--sang2); }
+.cm-nguon.nguon summary { min-height: 3rem; display: flex; align-items: center; gap: .75rem; color: color-mix(in srgb, var(--tu-khoa-bo) 85%, black); font-weight: 700; cursor: pointer; list-style: none; }
+.cm-nguon.nguon summary::-webkit-details-marker { display: none; }
+.cm-nguon.nguon summary::after { content: "+"; font-size: 1.75rem; font-weight: 400; }
+.cm-nguon.nguon details[open] summary::after { content: "−"; }
+.cm-nguon.nguon a { --lk: var(--nhan); --lk-re: var(--sang); color: var(--nhan); }
+.cm-nguon.nguon a:hover { color: var(--sang); }
+
+/* mạng xã hội của trại (trang Liên hệ): icon + tên */
+.mang { list-style: none; display: flex; flex-wrap: wrap; column-gap: 1.25rem; margin: 0; padding: 0; }
+.mang a { display: inline-flex; align-items: center; gap: .4rem; min-width: 2.75rem; min-height: 2.75rem; font-weight: 700; transition: color .15s; }
+.mang a:hover, .mang a:active { color: var(--nhan); }
+/* chân mỗi logo chiếm cùng một ô 30px để chữ cách đều */
+.mang a .ic-tiktok { width: 22px; height: 22px; margin: 0 4px; }
+.mang a .ic-facebook { width: 23px; height: 23px; margin: 0 3.5px; }
+.mang a .ic-youtube { width: 27px; height: 27px; margin: 0 1.5px; }
+/* trang Liên hệ: một hàng sát trái. Đủ rộng thì icon + tên; hẹp hoặc chữ lớn thì chỉ còn icon, y như chân trang (liên kết có aria-label) */
+.lh-mo .mang { container-type: inline-size; flex-wrap: nowrap; column-gap: 0; width: 100%; font-size: 1rem; }
+.lh-mo .mang li + li { margin-left: 1rem; }
+.lh-mo .mang li:first-child a { margin-left: -2.4px; }
+.lh-mo .mang li:first-child .ic { margin-left: 0; }
+@container (max-width: 21.5em) {
+  .lh-mo .mang span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .lh-mo .mang a { position: relative; justify-content: center; width: 48px; height: 48px; gap: 0; }
+  .lh-mo .mang li + li { margin-left: .5rem; }
+  .lh-mo .mang li:first-child a { margin-left: calc(-1 * var(--lui)); }
+  .lh-mo .mang a .ic { margin: 0; }
+  .lh-mo .mang a .ic-tiktok { width: 26px; height: 26px; margin: 0; }
+  .lh-mo .mang a .ic-facebook { width: 27px; height: 27px; margin: 0; }
+  .lh-mo .mang a .ic-youtube { width: 31px; height: 31px; margin: 0; }
+}

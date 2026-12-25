@@ -1,0 +1,1915 @@
+{
+ "ao-1-doc": {
+  "moTa": "Ao đã tháo cạn, còn bùn đáy và vũng nước đọng (hình minh hoạ)",
+  "lon": {
+   "tep": "ao-1-doc.webp",
+   "w": 900,
+   "h": 1600,
+   "kb": 107
+  },
+  "nho": {
+   "tep": "ao-1-doc-s.webp",
+   "w": 540,
+   "h": 960,
+   "kb": 57.6
+  },
+  "diem": {
+   "bo": [
+    0.5,
+    45
+   ],
+   "bun": [
+    36.7,
+    64.5
+   ],
+   "day": [
+    57,
+    54.5
+   ],
+   "mucNuoc": [
+    70.6,
+    49.5
+   ],
+   "ong": [
+    81.3,
+    52.3
+   ]
+  }
+ },
+ "ao-1-ngang": {
+  "moTa": "Ao đã tháo cạn, còn bùn đáy và vũng nước đọng (hình minh hoạ)",
+  "lon": {
+   "tep": "ao-1-ngang.webp",
+   "w": 1600,
+   "h": 900,
+   "kb": 140.4
+  },
+  "nho": {
+   "tep": "ao-1-ngang-s.webp",
+   "w": 800,
+   "h": 450,
+   "kb": 52.7
+  },
+  "diem": {
+   "bo": [
+    4.4,
+    51.1
+   ],
+   "bun": [
+    37.7,
+    84.7
+   ],
+   "day": [
+    56.1,
+    69.1
+   ],
+   "mucNuoc": [
+    69,
+    58.9
+   ],
+   "ong": [
+    78.5,
+    67.6
+   ]
+  }
+ },
+ "ao-1-vuong": {
+  "moTa": "Ao đã tháo cạn, còn bùn đáy và vũng nước đọng (hình minh hoạ)",
+  "lon": {
+   "tep": "ao-1-vuong.webp",
+   "w": 1320,
+   "h": 1100,
+   "kb": 133.2
+  },
+  "nho": {
+   "tep": "ao-1-vuong-s.webp",
+   "w": 720,
+   "h": 600,
+   "kb": 41.2
+  },
+  "diem": {
+   "bo": [
+    7.5,
+    48.5
+   ],
+   "bun": [
+    38.7,
+    75.1
+   ],
+   "day": [
+    55.8,
+    60.1
+   ],
+   "mucNuoc": [
+    67.7,
+    54.7
+   ],
+   "ong": [
+    76.6,
+    60.5
+   ]
+  }
+ },
+ "ao-2-doc": {
+  "moTa": "Ao đã vét bùn, đáy còn một lớp mỏng (hình minh hoạ)",
+  "lon": {
+   "tep": "ao-2-doc.webp",
+   "w": 900,
+   "h": 1600,
+   "kb": 106.1
+  },
+  "nho": {
+   "tep": "ao-2-doc-s.webp",
+   "w": 540,
+   "h": 960,
+   "kb": 56.7
+  },
+  "diem": {
+   "bo": [
+    0.5,
+    45
+   ],
+   "bun": [
+    36.7,
+    66
+   ],
+   "day": [
+    57,
+    57.2
+   ],
+   "mucNuoc": [
+    70.6,
+    49.5
+   ],
+   "bunVet": [
+    3.8,
+    33.6
+   ]
+  }
+ },
+ "ao-2-ngang": {
+  "moTa": "Ao đã vét bùn, đáy còn một lớp mỏng (hình minh hoạ)",
+  "lon": {
+   "tep": "ao-2-ngang.webp",
+   "w": 1600,
+   "h": 900,
+   "kb": 137.4
+  },
+  "nho": {
+   "tep": "ao-2-ngang-s.webp",
+   "w": 800,
+   "h": 450,
+   "kb": 52.7
+  },
+  "diem": {
+   "bo": [
+    4.4,
+    51.1
+   ],
+   "bun": [
+    37.8,
+    87.3
+   ],
+   "day": [
+    56.1,
+    73.6
+   ],
+   "mucNuoc": [
+    69,
+    58.9
+   ],
+   "bunVet": [
+    10.3,
+    35.9
+   ]
+  }
+ },
+ "ao-2-vuong": {
+  "moTa": "Ao đã vét bùn, đáy còn một lớp mỏng (hình minh hoạ)",
+  "lon": {
+   "tep": "ao-2-vuong.webp",
+   "w": 1320,
+   "h": 1100,
+   "kb": 130.9
+  },
+  "nho": {
+   "tep": "ao-2-vuong-s.webp",
+   "w": 720,
+   "h": 600,
+   "kb": 40
+  },
+  "diem": {
+   "bo": [
+    7.5,
+    48.5
+   ],
+   "bun": [
+    38.7,
+    77.2
+   ],
+   "day": [
+    55.8,
+    63.7
+   ],
+   "mucNuoc": [
+    67.7,
+    54.7
+   ],
+   "bunVet": [
+    11.7,
+    32.1
+   ]
+  }
+ },
+ "ao-2gd-doc": {
+  "moTa": "Ao lắng, ao ương và ao nuôi nối nhau, diện tích hai ao nuôi vẽ đúng tỷ lệ (hình minh hoạ)",
+  "lon": {
+   "tep": "ao-2gd-doc.webp",
+   "w": 800,
+   "h": 1099,
+   "kb": 140
+  },
+  "nho": {
+   "tep": "ao-2gd-doc-s.webp",
+   "w": 480,
+   "h": 659,
+   "kb": 52
+  },
+  "diem": {
+   "lang": [
+    50.3,
+    14.1
+   ],
+   "langTren": [
+    50.3,
+    8.3
+   ],
+   "langDuoi": [
+    50.3,
+    20.1
+   ],
+   "uong": [
+    50.3,
+    35.9
+   ],
+   "uongTren": [
+    50.3,
+    28.6
+   ],
+   "uongDuoi": [
+    50.3,
+    43.5
+   ],
+   "nuoi": [
+    50.3,
+    71.6
+   ],
+   "nuoiTren": [
+    50.3,
+    58.5
+   ],
+   "nuoiDuoi": [
+    50.3,
+    85.2
+   ]
+  }
+ },
+ "ao-2gd-ngang": {
+  "moTa": "Ao lắng, ao ương và ao nuôi nối nhau, diện tích hai ao nuôi vẽ đúng tỷ lệ (hình minh hoạ)",
+  "lon": {
+   "tep": "ao-2gd-ngang.webp",
+   "w": 1600,
+   "h": 581,
+   "kb": 136.4
+  },
+  "nho": {
+   "tep": "ao-2gd-ngang-s.webp",
+   "w": 800,
+   "h": 291,
+   "kb": 48
+  },
+  "diem": {
+   "lang": [
+    18,
+    51.6
+   ],
+   "langTren": [
+    18.8,
+    38.6
+   ],
+   "langDuoi": [
+    17,
+    65.4
+   ],
+   "uong": [
+    39,
+    48.4
+   ],
+   "uongTren": [
+    39.4,
+    33.3
+   ],
+   "uongDuoi": [
+    38.6,
+    64.4
+   ],
+   "nuoi": [
+    72.5,
+    44.2
+   ],
+   "nuoiTren": [
+    71.6,
+    21.1
+   ],
+   "nuoiDuoi": [
+    73.5,
+    69.5
+   ]
+  }
+ },
+ "ao-3-doc": {
+  "moTa": "Đáy ao phơi nứt chân chim (hình minh hoạ)",
+  "lon": {
+   "tep": "ao-3-doc.webp",
+   "w": 900,
+   "h": 1600,
+   "kb": 134.3
+  },
+  "nho": {
+   "tep": "ao-3-doc-s.webp",
+   "w": 540,
+   "h": 960,
+   "kb": 51.6
+  },
+  "diem": {
+   "bo": [
+    0.5,
+    45
+   ],
+   "bun": [
+    36.7,
+    66
+   ],
+   "day": [
+    57,
+    57.2
+   ],
+   "mucNuoc": [
+    70.6,
+    49.5
+   ],
+   "nut": [
+    45,
+    61.4
+   ]
+  }
+ },
+ "ao-3-ngang": {
+  "moTa": "Đáy ao phơi nứt chân chim (hình minh hoạ)",
+  "lon": {
+   "tep": "ao-3-ngang.webp",
+   "w": 1600,
+   "h": 900,
+   "kb": 138.5
+  },
+  "nho": {
+   "tep": "ao-3-ngang-s.webp",
+   "w": 800,
+   "h": 450,
+   "kb": 46
+  },
+  "diem": {
+   "bo": [
+    4.4,
+    51.1
+   ],
+   "bun": [
+    37.8,
+    87.3
+   ],
+   "day": [
+    56.1,
+    73.6
+   ],
+   "mucNuoc": [
+    69,
+    58.9
+   ],
+   "nut": [
+    45.5,
+    79.4
+   ]
+  }
+ },
+ "ao-3-vuong": {
+  "moTa": "Đáy ao phơi nứt chân chim (hình minh hoạ)",
+  "lon": {
+   "tep": "ao-3-vuong.webp",
+   "w": 1320,
+   "h": 1100,
+   "kb": 125.2
+  },
+  "nho": {
+   "tep": "ao-3-vuong-s.webp",
+   "w": 720,
+   "h": 600,
+   "kb": 55.4
+  },
+  "diem": {
+   "bo": [
+    7.5,
+    48.5
+   ],
+   "bun": [
+    38.7,
+    77.2
+   ],
+   "day": [
+    55.8,
+    63.7
+   ],
+   "mucNuoc": [
+    67.7,
+    54.7
+   ],
+   "nut": [
+    45.8,
+    70.1
+   ]
+  }
+ },
+ "ao-4-doc": {
+  "moTa": "Đáy ao đã rải vôi (hình minh hoạ)",
+  "lon": {
+   "tep": "ao-4-doc.webp",
+   "w": 900,
+   "h": 1600,
+   "kb": 124.2
+  },
+  "nho": {
+   "tep": "ao-4-doc-s.webp",
+   "w": 540,
+   "h": 960,
+   "kb": 49.3
+  },
+  "diem": {
+   "bo": [
+    0.5,
+    45
+   ],
+   "bun": [
+    36.7,
+    66
+   ],
+   "day": [
+    57,
+    57.2
+   ],
+   "mucNuoc": [
+    70.6,
+    49.5
+   ],
+   "voi": [
+    54,
+    58.7
+   ],
+   "baoVoi": [
+    95.5,
+    31.4
+   ]
+  }
+ },
+ "ao-4-ngang": {
+  "moTa": "Đáy ao đã rải vôi (hình minh hoạ)",
+  "lon": {
+   "tep": "ao-4-ngang.webp",
+   "w": 1600,
+   "h": 900,
+   "kb": 131.3
+  },
+  "nho": {
+   "tep": "ao-4-ngang-s.webp",
+   "w": 800,
+   "h": 450,
+   "kb": 54.2
+  },
+  "diem": {
+   "bo": [
+    4.4,
+    51.1
+   ],
+   "bun": [
+    37.8,
+    87.3
+   ],
+   "day": [
+    56.1,
+    73.6
+   ],
+   "mucNuoc": [
+    69,
+    58.9
+   ],
+   "voi": [
+    53.5,
+    76
+   ],
+   "baoVoi": [
+    89.3,
+    32.2
+   ]
+  }
+ },
+ "ao-4-vuong": {
+  "moTa": "Đáy ao đã rải vôi (hình minh hoạ)",
+  "lon": {
+   "tep": "ao-4-vuong.webp",
+   "w": 1320,
+   "h": 1100,
+   "kb": 147.5
+  },
+  "nho": {
+   "tep": "ao-4-vuong-s.webp",
+   "w": 720,
+   "h": 600,
+   "kb": 51.3
+  },
+  "diem": {
+   "bo": [
+    7.5,
+    48.5
+   ],
+   "bun": [
+    38.7,
+    77.2
+   ],
+   "day": [
+    55.8,
+    63.7
+   ],
+   "mucNuoc": [
+    67.7,
+    54.7
+   ],
+   "voi": [
+    53.3,
+    66.3
+   ],
+   "baoVoi": [
+    87.9,
+    29.3
+   ]
+  }
+ },
+ "ao-5-doc": {
+  "moTa": "Ao đầy nước màu xanh vỏ đỗ (hình minh hoạ)",
+  "lon": {
+   "tep": "ao-5-doc.webp",
+   "w": 900,
+   "h": 1600,
+   "kb": 96.8
+  },
+  "nho": {
+   "tep": "ao-5-doc-s.webp",
+   "w": 540,
+   "h": 960,
+   "kb": 54.4
+  },
+  "diem": {
+   "bo": [
+    0.5,
+    45
+   ],
+   "bun": [
+    36.7,
+    66
+   ],
+   "day": [
+    57,
+    57.2
+   ],
+   "mucNuoc": [
+    70.6,
+    49.5
+   ]
+  }
+ },
+ "ao-5-ngang": {
+  "moTa": "Ao đầy nước màu xanh vỏ đỗ (hình minh hoạ)",
+  "lon": {
+   "tep": "ao-5-ngang.webp",
+   "w": 1600,
+   "h": 900,
+   "kb": 122.7
+  },
+  "nho": {
+   "tep": "ao-5-ngang-s.webp",
+   "w": 800,
+   "h": 450,
+   "kb": 46.8
+  },
+  "diem": {
+   "bo": [
+    4.4,
+    51.1
+   ],
+   "bun": [
+    37.8,
+    87.3
+   ],
+   "day": [
+    56.1,
+    73.6
+   ],
+   "mucNuoc": [
+    69,
+    58.9
+   ]
+  }
+ },
+ "ao-5-vuong": {
+  "moTa": "Ao đầy nước màu xanh vỏ đỗ (hình minh hoạ)",
+  "lon": {
+   "tep": "ao-5-vuong.webp",
+   "w": 1320,
+   "h": 1100,
+   "kb": 118.7
+  },
+  "nho": {
+   "tep": "ao-5-vuong-s.webp",
+   "w": 720,
+   "h": 600,
+   "kb": 56.2
+  },
+  "diem": {
+   "bo": [
+    7.5,
+    48.5
+   ],
+   "bun": [
+    38.7,
+    77.2
+   ],
+   "day": [
+    55.8,
+    63.7
+   ],
+   "mucNuoc": [
+    67.7,
+    54.7
+   ]
+  }
+ },
+ "ao-nuoi-doc": {
+  "moTa": "Ao đang nuôi có giá thể, quạt nước và đĩa đo độ trong (hình minh hoạ)",
+  "lon": {
+   "tep": "ao-nuoi-doc.webp",
+   "w": 900,
+   "h": 1600,
+   "kb": 135.6
+  },
+  "nho": {
+   "tep": "ao-nuoi-doc-s.webp",
+   "w": 540,
+   "h": 960,
+   "kb": 48.1
+  },
+  "diem": {
+   "bo": [
+    0.5,
+    45
+   ],
+   "bun": [
+    36.7,
+    66
+   ],
+   "day": [
+    57,
+    57.2
+   ],
+   "mucNuoc": [
+    70.6,
+    49.5
+   ],
+   "giaThe": [
+    30.9,
+    56.1
+   ],
+   "dia": [
+    64.9,
+    55.2
+   ],
+   "matNuoc": [
+    65.1,
+    48.2
+   ],
+   "quat": [
+    39.1,
+    34.2
+   ]
+  }
+ },
+ "ao-nuoi-ngang": {
+  "moTa": "Ao đang nuôi có giá thể, quạt nước và đĩa đo độ trong (hình minh hoạ)",
+  "lon": {
+   "tep": "ao-nuoi-ngang.webp",
+   "w": 1600,
+   "h": 900,
+   "kb": 105.7
+  },
+  "nho": {
+   "tep": "ao-nuoi-ngang-s.webp",
+   "w": 800,
+   "h": 450,
+   "kb": 56.5
+  },
+  "diem": {
+   "bo": [
+    4.4,
+    51.1
+   ],
+   "bun": [
+    37.8,
+    87.3
+   ],
+   "day": [
+    56.1,
+    73.6
+   ],
+   "mucNuoc": [
+    69,
+    58.9
+   ],
+   "giaThe": [
+    32.8,
+    70.8
+   ],
+   "dia": [
+    60.8,
+    69
+   ],
+   "matNuoc": [
+    60.9,
+    57.1
+   ],
+   "quat": [
+    37,
+    38.4
+   ]
+  }
+ },
+ "au-1": {
+  "moTa": "Mới nở (giai đoạn I): mắt dính sát đầu, đuôi hình tam giác rộng, chưa có chân bơi ở bụng",
+  "lon": {
+   "tep": "au-1.webp",
+   "w": 863,
+   "h": 790,
+   "kb": 90.5
+  },
+  "nho": {
+   "tep": "au-1-s.webp",
+   "w": 420,
+   "h": 384,
+   "kb": 36.9
+  },
+  "diem": {
+   "mat": [
+    29.6,
+    81.3
+   ],
+   "chuy": [
+    15.4,
+    96.1
+   ],
+   "rau": [
+    9.9,
+    74.7
+   ],
+   "chanNguc": [
+    27.4,
+    45.9
+   ],
+   "duoi": [
+    89.4,
+    9.6
+   ]
+  },
+  "giaiDoan": "I",
+  "tiLe": 0.26,
+  "mm": "dưới 2"
+ },
+ "au-2": {
+  "moTa": "Giai đoạn IV: mắt có cuống, chuỳ có 2 răng, đã có chân đuôi hai nhánh mang lông",
+  "lon": {
+   "tep": "au-2.webp",
+   "w": 900,
+   "h": 823,
+   "kb": 105
+  },
+  "nho": {
+   "tep": "au-2-s.webp",
+   "w": 420,
+   "h": 384,
+   "kb": 35.2
+  },
+  "diem": {
+   "mat": [
+    26.9,
+    84.1
+   ],
+   "chuy": [
+    14.6,
+    95.9
+   ],
+   "rau": [
+    8.7,
+    71.9
+   ],
+   "chanNguc": [
+    29.9,
+    46.5
+   ],
+   "duoi": [
+    90.2,
+    9.6
+   ]
+  },
+  "giaiDoan": "IV",
+  "tiLe": 0.42
+ },
+ "au-3": {
+  "moTa": "Giai đoạn VI: chân bơi ở bụng mới nhú, đuôi hẹp lại, râu dài thêm",
+  "lon": {
+   "tep": "au-3.webp",
+   "w": 900,
+   "h": 804,
+   "kb": 103.7
+  },
+  "nho": {
+   "tep": "au-3-s.webp",
+   "w": 420,
+   "h": 375,
+   "kb": 33.6
+  },
+  "diem": {
+   "mat": [
+    30.8,
+    83.6
+   ],
+   "chuy": [
+    18.1,
+    96
+   ],
+   "rau": [
+    7.8,
+    71
+   ],
+   "chanNguc": [
+    33.6,
+    48
+   ],
+   "duoi": [
+    92.3,
+    9.9
+   ],
+   "chanBoi": [
+    71.4,
+    40.1
+   ]
+  },
+  "giaiDoan": "VI",
+  "tiLe": 0.58
+ },
+ "au-4": {
+  "moTa": "Giai đoạn VIII: chân bơi ở bụng hai nhánh có lông",
+  "lon": {
+   "tep": "au-4.webp",
+   "w": 900,
+   "h": 768,
+   "kb": 109.4
+  },
+  "nho": {
+   "tep": "au-4-s.webp",
+   "w": 420,
+   "h": 358,
+   "kb": 34.5
+  },
+  "diem": {
+   "mat": [
+    34.7,
+    83.1
+   ],
+   "chuy": [
+    21.8,
+    96
+   ],
+   "rau": [
+    6.8,
+    69.8
+   ],
+   "chanNguc": [
+    37.3,
+    49
+   ],
+   "duoi": [
+    93.4,
+    10
+   ],
+   "chanBoi": [
+    69.7,
+    35.4
+   ]
+  },
+  "giaiDoan": "VIII",
+  "tiLe": 0.75
+ },
+ "au-5": {
+  "moTa": "Giai đoạn XI, sắp hoá tôm con: chuỳ nhiều răng, râu dài, hai đôi chân đầu có kẹp",
+  "lon": {
+   "tep": "au-5.webp",
+   "w": 900,
+   "h": 742,
+   "kb": 101.3
+  },
+  "nho": {
+   "tep": "au-5-s.webp",
+   "w": 420,
+   "h": 346,
+   "kb": 32.5
+  },
+  "diem": {
+   "mat": [
+    39.6,
+    79.6
+   ],
+   "chuy": [
+    24.8,
+    94.5
+   ],
+   "rau": [
+    5.7,
+    65.7
+   ],
+   "chanNguc": [
+    41.9,
+    48.2
+   ],
+   "duoi": [
+    94.4,
+    9.6
+   ],
+   "chanBoi": [
+    71.8,
+    34.8
+   ]
+  },
+  "giaiDoan": "XI",
+  "tiLe": 1,
+  "mm": "khoảng 7,7"
+ },
+ "bao": {
+  "moTa": "Bao tôm giống: khoảng 1/3 nước, 2/3 oxy, đá lạnh chèn bên ngoài bao (hình minh hoạ)",
+  "lon": {
+   "tep": "bao.webp",
+   "w": 891,
+   "h": 908,
+   "kb": 141.9
+  },
+  "nho": {
+   "tep": "bao-s.webp",
+   "w": 437,
+   "h": 445,
+   "kb": 53
+  },
+  "diem": {
+   "day": [
+    50.4,
+    14
+   ],
+   "oxy": [
+    50.4,
+    41.4
+   ],
+   "mucNuoc": [
+    71.1,
+    61.7
+   ],
+   "nuoc": [
+    27.2,
+    69.5
+   ],
+   "tom": [
+    53.8,
+    82.9
+   ],
+   "da": [
+    82.1,
+    88.3
+   ],
+   "vo": [
+    17.7,
+    48.2
+   ]
+  }
+ },
+ "bao-da": {
+  "moTa": "Lớp đá lạnh chèn ngoài bao",
+  "lon": {
+   "tep": "bao-da.webp",
+   "w": 891,
+   "h": 908,
+   "kb": 28.1
+  },
+  "nho": {
+   "tep": "bao-da-s.webp",
+   "w": 437,
+   "h": 445,
+   "kb": 11.6
+  },
+  "diem": {
+   "day": [
+    50.4,
+    14
+   ],
+   "oxy": [
+    50.4,
+    41.4
+   ],
+   "mucNuoc": [
+    71.1,
+    61.7
+   ],
+   "nuoc": [
+    27.2,
+    69.5
+   ],
+   "tom": [
+    53.8,
+    82.9
+   ],
+   "da": [
+    82.1,
+    88.3
+   ],
+   "vo": [
+    17.7,
+    48.2
+   ]
+  },
+  "cungKhung": "bao"
+ },
+ "bao-nuoc": {
+  "moTa": "Lớp nước trong bao (khoảng 1/3)",
+  "lon": {
+   "tep": "bao-nuoc.webp",
+   "w": 891,
+   "h": 908,
+   "kb": 29.1
+  },
+  "nho": {
+   "tep": "bao-nuoc-s.webp",
+   "w": 437,
+   "h": 445,
+   "kb": 10.6
+  },
+  "diem": {
+   "day": [
+    50.4,
+    14
+   ],
+   "oxy": [
+    50.4,
+    41.4
+   ],
+   "mucNuoc": [
+    71.1,
+    61.7
+   ],
+   "nuoc": [
+    27.2,
+    69.5
+   ],
+   "tom": [
+    53.8,
+    82.9
+   ],
+   "da": [
+    82.1,
+    88.3
+   ],
+   "vo": [
+    17.7,
+    48.2
+   ]
+  },
+  "cungKhung": "bao"
+ },
+ "bao-tom": {
+  "moTa": "Lớp tôm con trong bao",
+  "lon": {
+   "tep": "bao-tom.webp",
+   "w": 891,
+   "h": 908,
+   "kb": 69.2
+  },
+  "nho": {
+   "tep": "bao-tom-s.webp",
+   "w": 437,
+   "h": 445,
+   "kb": 22.2
+  },
+  "diem": {
+   "day": [
+    50.4,
+    14
+   ],
+   "oxy": [
+    50.4,
+    41.4
+   ],
+   "mucNuoc": [
+    71.1,
+    61.7
+   ],
+   "nuoc": [
+    27.2,
+    69.5
+   ],
+   "tom": [
+    53.8,
+    82.9
+   ],
+   "da": [
+    82.1,
+    88.3
+   ],
+   "vo": [
+    17.7,
+    48.2
+   ]
+  },
+  "cungKhung": "bao"
+ },
+ "bao-vo": {
+  "moTa": "Lớp vỏ bao buộc túm",
+  "lon": {
+   "tep": "bao-vo.webp",
+   "w": 891,
+   "h": 908,
+   "kb": 141.3
+  },
+  "nho": {
+   "tep": "bao-vo-s.webp",
+   "w": 437,
+   "h": 445,
+   "kb": 54.3
+  },
+  "diem": {
+   "day": [
+    50.4,
+    14
+   ],
+   "oxy": [
+    50.4,
+    41.4
+   ],
+   "mucNuoc": [
+    71.1,
+    61.7
+   ],
+   "nuoc": [
+    27.2,
+    69.5
+   ],
+   "tom": [
+    53.8,
+    82.9
+   ],
+   "da": [
+    82.1,
+    88.3
+   ],
+   "vo": [
+    17.7,
+    48.2
+   ]
+  },
+  "cungKhung": "bao"
+ },
+ "da-lanh": {
+  "moTa": "Vài viên đá lạnh",
+  "lon": {
+   "tep": "da-lanh.webp",
+   "w": 900,
+   "h": 689,
+   "kb": 56.3
+  },
+  "nho": {
+   "tep": "da-lanh-s.webp",
+   "w": 420,
+   "h": 321,
+   "kb": 20
+  },
+  "diem": {}
+ },
+ "dan-bam-thanh": {
+  "moTa": "Tôm con bám thành bể (hình minh hoạ)",
+  "lon": {
+   "tep": "dan-bam-thanh.webp",
+   "w": 1400,
+   "h": 1050,
+   "kb": 99.5
+  },
+  "nho": {
+   "tep": "dan-bam-thanh-s.webp",
+   "w": 720,
+   "h": 540,
+   "kb": 35.6
+  },
+  "diem": {
+   "bam": [
+    29.4,
+    47.4
+   ]
+  },
+  "theoMau": [
+   "dem",
+   "duong",
+   "la",
+   "ngoc"
+  ]
+ },
+ "dan-nguoc-dong": {
+  "moTa": "Đàn tôm con bơi ngược dòng, đầu quay trái: dòng nước chảy từ trái sang (hình minh hoạ)",
+  "lon": {
+   "tep": "dan-nguoc-dong.webp",
+   "w": 1500,
+   "h": 676,
+   "kb": 147.2
+  },
+  "nho": {
+   "tep": "dan-nguoc-dong-s.webp",
+   "w": 700,
+   "h": 315,
+   "kb": 56.1
+  },
+  "diem": {},
+  "huongDong": "trai-sang-phai"
+ },
+ "me-trung": {
+  "moTa": "Tôm mẹ ôm trứng dưới bụng, trứng mới đẻ màu cam (hình minh hoạ)",
+  "lon": {
+   "tep": "me-trung.webp",
+   "w": 1600,
+   "h": 1156,
+   "kb": 130.2
+  },
+  "nho": {
+   "tep": "me-trung-s.webp",
+   "w": 700,
+   "h": 506,
+   "kb": 55.9
+  },
+  "diem": {
+   "mat": [
+    45.5,
+    34.2
+   ],
+   "chuy": [
+    36.4,
+    32.9
+   ],
+   "rau": [
+    35.2,
+    40.1
+   ],
+   "cang": [
+    23.7,
+    55.1
+   ],
+   "duoi": [
+    92.6,
+    68.2
+   ],
+   "giap": [
+    64.3,
+    49.6
+   ],
+   "chan-bo": [
+    64.3,
+    96.5
+   ],
+   "chan-boi": [
+    78,
+    64.3
+   ],
+   "trung": [
+    76.4,
+    66.4
+   ]
+  }
+ },
+ "nen-doc": {
+  "moTa": "Nền nước sâu có tia nắng, dọc",
+  "lon": {
+   "tep": "nen-doc.webp",
+   "w": 780,
+   "h": 1688,
+   "kb": 25.6
+  },
+  "nho": {
+   "tep": "nen-doc-s.webp",
+   "w": 540,
+   "h": 1169,
+   "kb": 16.3
+  },
+  "diem": {},
+  "theoMau": [
+   "dem",
+   "duong",
+   "la",
+   "ngoc"
+  ]
+ },
+ "nen-doc-toi": {
+  "moTa": "Nền nước sâu có tia nắng, dọc, bản tối để đặt chữ",
+  "lon": {
+   "tep": "nen-doc-toi.webp",
+   "w": 780,
+   "h": 1688,
+   "kb": 15.4
+  },
+  "nho": {
+   "tep": "nen-doc-toi-s.webp",
+   "w": 540,
+   "h": 1169,
+   "kb": 10.2
+  },
+  "diem": {},
+  "theoMau": [
+   "dem",
+   "duong",
+   "la",
+   "ngoc"
+  ]
+ },
+ "nen-ngang": {
+  "moTa": "Nền nước sâu có tia nắng, ngang",
+  "lon": {
+   "tep": "nen-ngang.webp",
+   "w": 1920,
+   "h": 1080,
+   "kb": 43.1
+  },
+  "nho": {
+   "tep": "nen-ngang-s.webp",
+   "w": 960,
+   "h": 540,
+   "kb": 18.1
+  },
+  "diem": {},
+  "theoMau": [
+   "dem",
+   "duong",
+   "la",
+   "ngoc"
+  ]
+ },
+ "nen-ngang-toi": {
+  "moTa": "Nền nước sâu có tia nắng, ngang, bản tối để đặt chữ",
+  "lon": {
+   "tep": "nen-ngang-toi.webp",
+   "w": 1920,
+   "h": 1080,
+   "kb": 24.9
+  },
+  "nho": {
+   "tep": "nen-ngang-toi-s.webp",
+   "w": 960,
+   "h": 540,
+   "kb": 10.7
+  },
+  "diem": {},
+  "theoMau": [
+   "dem",
+   "duong",
+   "la",
+   "ngoc"
+  ]
+ },
+ "pl-lon": {
+  "moTa": "Tôm con (PL) cận cảnh, nhìn nghiêng, ruột đầy liền một đường (hình minh hoạ)",
+  "lon": {
+   "tep": "pl-lon.webp",
+   "w": 1600,
+   "h": 414,
+   "kb": 105.6
+  },
+  "nho": {
+   "tep": "pl-lon-s.webp",
+   "w": 760,
+   "h": 196,
+   "kb": 40.6
+  },
+  "diem": {
+   "ruot": [
+    66.2,
+    33.1
+   ],
+   "ruotSau": [
+    78.5,
+    39
+   ],
+   "gan": [
+    41,
+    44.9
+   ],
+   "mat": [
+    25.5,
+    36.7
+   ],
+   "chuy": [
+    13.8,
+    28.5
+   ],
+   "rau": [
+    4,
+    9.8
+   ],
+   "cang": [
+    10,
+    100.2
+   ],
+   "chan": [
+    43.4,
+    80.3
+   ],
+   "duoi": [
+    95.4,
+    56.9
+   ]
+  }
+ },
+ "pl-nho-1": {
+  "moTa": "Tôm con nhỏ, tư thế 1, đầu quay trái (để xếp đàn)",
+  "lon": {
+   "tep": "pl-nho-1.webp",
+   "w": 420,
+   "h": 105,
+   "kb": 18.3
+  },
+  "nho": {
+   "tep": "pl-nho-1-s.webp",
+   "w": 200,
+   "h": 50,
+   "kb": 6.8
+  },
+  "diem": {}
+ },
+ "pl-nho-2": {
+  "moTa": "Tôm con nhỏ, tư thế 2, đầu quay trái (để xếp đàn)",
+  "lon": {
+   "tep": "pl-nho-2.webp",
+   "w": 420,
+   "h": 264,
+   "kb": 25.2
+  },
+  "nho": {
+   "tep": "pl-nho-2-s.webp",
+   "w": 200,
+   "h": 126,
+   "kb": 9.2
+  },
+  "diem": {}
+ },
+ "pl-nho-3": {
+  "moTa": "Tôm con nhỏ, tư thế 3, đầu quay trái (để xếp đàn)",
+  "lon": {
+   "tep": "pl-nho-3.webp",
+   "w": 420,
+   "h": 281,
+   "kb": 25.7
+  },
+  "nho": {
+   "tep": "pl-nho-3-s.webp",
+   "w": 200,
+   "h": 134,
+   "kb": 8.9
+  },
+  "diem": {}
+ },
+ "pl-ruot-rong": {
+  "moTa": "Tôm con ruột đứt quãng, cùng tư thế để so sánh (hình minh hoạ)",
+  "lon": {
+   "tep": "pl-ruot-rong.webp",
+   "w": 1600,
+   "h": 414,
+   "kb": 106.8
+  },
+  "nho": {
+   "tep": "pl-ruot-rong-s.webp",
+   "w": 760,
+   "h": 196,
+   "kb": 40.5
+  },
+  "diem": {
+   "ruot": [
+    66.2,
+    33.1
+   ],
+   "ruotSau": [
+    78.5,
+    39
+   ],
+   "gan": [
+    41,
+    44.9
+   ],
+   "mat": [
+    25.5,
+    36.7
+   ],
+   "chuy": [
+    13.8,
+    28.5
+   ],
+   "rau": [
+    4,
+    9.8
+   ],
+   "cang": [
+    10,
+    100.2
+   ],
+   "chan": [
+    43.4,
+    80.3
+   ],
+   "duoi": [
+    95.4,
+    56.9
+   ]
+  }
+ },
+ "ruong-lua-doc": {
+  "moTa": "Ruộng lúa có mương bao và lưới rào (hình minh hoạ)",
+  "lon": {
+   "tep": "ruong-lua-doc.webp",
+   "w": 900,
+   "h": 1600,
+   "kb": 143.1
+  },
+  "nho": {
+   "tep": "ruong-lua-doc-s.webp",
+   "w": 540,
+   "h": 960,
+   "kb": 49.6
+  },
+  "diem": {
+   "mucNuoc": [
+    70.6,
+    49.5
+   ],
+   "muongTrai": [
+    9.6,
+    49.6
+   ],
+   "muongPhai": [
+    24.3,
+    49.6
+   ],
+   "muongMat": [
+    83.1,
+    49.6
+   ],
+   "muongDay": [
+    82.1,
+    62.8
+   ],
+   "lua": [
+    50.9,
+    43.2
+   ],
+   "luoi": [
+    68.9,
+    26.6
+   ]
+  }
+ },
+ "ruong-lua-ngang": {
+  "moTa": "Ruộng lúa có mương bao và lưới rào (hình minh hoạ)",
+  "lon": {
+   "tep": "ruong-lua-ngang.webp",
+   "w": 1600,
+   "h": 900,
+   "kb": 116.2
+  },
+  "nho": {
+   "tep": "ruong-lua-ngang-s.webp",
+   "w": 800,
+   "h": 450,
+   "kb": 41.9
+  },
+  "diem": {
+   "mucNuoc": [
+    69,
+    58.9
+   ],
+   "muongTrai": [
+    12.7,
+    59
+   ],
+   "muongPhai": [
+    26.3,
+    59
+   ],
+   "muongMat": [
+    80.5,
+    59
+   ],
+   "muongDay": [
+    79.5,
+    81.8
+   ],
+   "lua": [
+    50.8,
+    48.9
+   ],
+   "luoi": [
+    65.6,
+    30
+   ]
+  }
+ },
+ "sang-an": {
+  "moTa": "Sàng ăn treo, có viên thức ăn (hình minh hoạ)",
+  "lon": {
+   "tep": "sang-an.webp",
+   "w": 900,
+   "h": 1034,
+   "kb": 103.6
+  },
+  "nho": {
+   "tep": "sang-an-s.webp",
+   "w": 420,
+   "h": 483,
+   "kb": 39
+  },
+  "diem": {}
+ },
+ "thau-hai": {
+  "moTa": "Hai thau nước mặn và ngọt (hình minh hoạ)",
+  "lon": {
+   "tep": "thau-hai.webp",
+   "w": 640,
+   "h": 319,
+   "kb": 39.7
+  },
+  "nho": {
+   "tep": "thau-hai-s.webp",
+   "w": 320,
+   "h": 160,
+   "kb": 19.1
+  },
+  "diem": {}
+ },
+ "thau-mat": {
+  "moTa": "Thau nước trong, lớp mat",
+  "lon": {
+   "tep": "thau-mat.webp",
+   "w": 640,
+   "h": 625,
+   "kb": 8.9
+  },
+  "nho": {
+   "tep": "thau-mat-s.webp",
+   "w": 320,
+   "h": 313,
+   "kb": 4.4
+  },
+  "diem": {
+   "day": [
+    50,
+    76.7
+   ],
+   "dinh": [
+    50,
+    21.3
+   ]
+  },
+  "cungKhung": "thau-vo"
+ },
+ "thau-nuoc": {
+  "moTa": "Thau nước trong, lớp nuoc",
+  "lon": {
+   "tep": "thau-nuoc.webp",
+   "w": 640,
+   "h": 625,
+   "kb": 15
+  },
+  "nho": {
+   "tep": "thau-nuoc-s.webp",
+   "w": 320,
+   "h": 313,
+   "kb": 6.5
+  },
+  "diem": {
+   "day": [
+    50,
+    76.7
+   ],
+   "dinh": [
+    50,
+    21.3
+   ]
+  },
+  "cungKhung": "thau-vo"
+ },
+ "thau-vo": {
+  "moTa": "Thau nước trong, lớp vo",
+  "lon": {
+   "tep": "thau-vo.webp",
+   "w": 640,
+   "h": 625,
+   "kb": 47.9
+  },
+  "nho": {
+   "tep": "thau-vo-s.webp",
+   "w": 320,
+   "h": 313,
+   "kb": 20.2
+  },
+  "diem": {
+   "day": [
+    50,
+    76.7
+   ],
+   "dinh": [
+    50,
+    21.3
+   ]
+  },
+  "cungKhung": "thau-vo"
+ },
+ "thau-xoay": {
+  "moTa": "Thau nước xoáy: tôm con khoẻ bám mép, con yếu bị cuốn vào giữa (video lặp 9 giây, hình minh hoạ)",
+  "lon": {
+   "tep": "thau-xoay.webp",
+   "w": 900,
+   "h": 900,
+   "kb": 46.5
+  },
+  "nho": {
+   "tep": "thau-xoay-s.webp",
+   "w": 540,
+   "h": 540,
+   "kb": 24.2
+  },
+  "diem": {
+   "mep": [
+    33.4,
+    32.3
+   ],
+   "giua": [
+    53.9,
+    52.7
+   ]
+  },
+  "video": [
+   "thau-xoay.mp4",
+   "thau-xoay.webm",
+   "thau-xoay-s.mp4",
+   "thau-xoay-s.webm"
+  ]
+ },
+ "tom-duc": {
+  "moTa": "Tôm càng xanh đực trưởng thành, nhìn nghiêng, đầu quay trái (mô hình 3D, hình minh hoạ)",
+  "lon": {
+   "tep": "tom-duc.webp",
+   "w": 1800,
+   "h": 1027,
+   "kb": 151.4
+  },
+  "nho": {
+   "tep": "tom-duc-s.webp",
+   "w": 760,
+   "h": 434,
+   "kb": 45.7
+  },
+  "diem": {
+   "mat": [
+    57.9,
+    35.6
+   ],
+   "chuy": [
+    50.7,
+    33.9
+   ],
+   "rau": [
+    50.8,
+    27.7
+   ],
+   "cang": [
+    7.4,
+    70.7
+   ],
+   "duoi": [
+    94.3,
+    71.6
+   ],
+   "giap": [
+    72.5,
+    51.8
+   ],
+   "chan-bo": [
+    68.7,
+    94.9
+   ],
+   "chan-boi": [
+    83,
+    66.9
+   ]
+  }
+ },
+ "tom-duc-34": {
+  "moTa": "Tôm càng xanh đực, góc 3/4 trước (mô hình 3D, hình minh hoạ)",
+  "lon": {
+   "tep": "tom-duc-34.webp",
+   "w": 1525,
+   "h": 1174,
+   "kb": 116.5
+  },
+  "nho": {
+   "tep": "tom-duc-34-s.webp",
+   "w": 700,
+   "h": 539,
+   "kb": 49.8
+  },
+  "diem": {
+   "mat": [
+    63.5,
+    36.5
+   ],
+   "chuy": [
+    57,
+    35
+   ],
+   "rau": [
+    57.7,
+    25.7
+   ],
+   "cang": [
+    8.1,
+    87.8
+   ],
+   "duoi": [
+    90.1,
+    64.3
+   ],
+   "giap": [
+    72.7,
+    48.9
+   ],
+   "chan-bo": [
+    73.8,
+    97.6
+   ],
+   "chan-boi": [
+    81.2,
+    61.8
+   ]
+  }
+ },
+ "voi-bao": {
+  "moTa": "Bao vôi (hình minh hoạ, không nhãn hiệu)",
+  "lon": {
+   "tep": "voi-bao.webp",
+   "w": 900,
+   "h": 996,
+   "kb": 70.1
+  },
+  "nho": {
+   "tep": "voi-bao-s.webp",
+   "w": 420,
+   "h": 465,
+   "kb": 25.2
+  },
+  "diem": {}
+ },
+ "voi-cuc": {
+  "moTa": "Đống vôi cục",
+  "lon": {
+   "tep": "voi-cuc.webp",
+   "w": 900,
+   "h": 632,
+   "kb": 43.8
+  },
+  "nho": {
+   "tep": "voi-cuc-s.webp",
+   "w": 420,
+   "h": 295,
+   "kb": 18.1
+  },
+  "diem": {}
+ }
+}
