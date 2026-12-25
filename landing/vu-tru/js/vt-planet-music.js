@@ -17,8 +17,9 @@ export function createPlanetMusic() {
   const key = () => (scene === 'intro' ? null : scene === 'earth' || scene === 'country' ? 't3' : (id && KEY[id]) || 'lab');
   async function sync() {
     if (!want) return; const t = await ready(); if (!t || !t.music) return; const k = key();
-    if (!on || !k || document.hidden) { if (t.music.isOn()) t.music.stop(); return; }
-    t.music.scene(k); if (!t.music.isOn()) t.music.start(); if (t.music.duck) t.music.duck(duckF * (QUIET[scene] || 1));
+    // duckF = 0 (nghe tiếng thật): dừng hẳn nhạc (engine tự mờ 0,4 s); đặt mức trước khi start để không loé
+    if (!on || !k || document.hidden || duckF === 0) { if (t.music.isOn()) t.music.stop(); return; }
+    t.music.scene(k); if (t.music.duck) t.music.duck(duckF * (QUIET[scene] || 1)); if (!t.music.isOn()) t.music.start();
   }
   const arm = () => { want = true; sync(); };
   ['pointerdown', 'keydown', 'touchend'].forEach((ev) => addEventListener(ev, arm, { capture: true, once: true }));
@@ -26,5 +27,5 @@ export function createPlanetMusic() {
   addEventListener('vt:settings', (e) => { if (e.detail && 'sound' in e.detail) { on = !!e.detail.sound; sync(); } });
   document.addEventListener('visibilitychange', sync);
   const last = window.__vtLastScene; if (last) { scene = last.scene || 'system'; id = last.id || null; }
-  return { duck(f) { duckF = f; if (T && T.music && T.music.duck) T.music.duck(duckF * (QUIET[scene] || 1)); } };
+  return { duck(f) { duckF = f; sync(); } };
 }

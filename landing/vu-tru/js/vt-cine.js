@@ -27,7 +27,7 @@ export function createCine(ctx) {
     fx.update(dt); cine.intro.update(dt); cine.land.update(dt);
   };
   // âm thanh nền theo cảnh (drone điện ảnh + nhạc theo hành tinh; lời kể đọc thì cả hai hạ xuống)
-  { const d = audio.duck; audio.duck = (f) => { d(f); pmusic.duck(f); }; }
+  { const d = audio.duck; audio.duck = (f, src) => { pmusic.duck(d(f, src)); }; }
   const bsound = createBodySound(audio); cine.sound = { body: bsound };
   { const b = audio.bed; audio.bed = (x) => { bsound.level(x === 'atmo' ? 0.35 : 1); b(x); }; } // hạ cánh vào khí quyển: nền hồ sơ nhỏ lại, không chồng
   const BED = { system: 'system', body: 'body', pano: 'atmo', earth: 'system', country: 'system', intro: 'space' };

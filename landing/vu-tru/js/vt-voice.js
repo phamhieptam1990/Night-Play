@@ -1,24 +1,29 @@
-// Giọng đọc lời kể: phát mp3 sinh sẵn (Kokoro/VieNeu), KHÔNG dùng speechSynthesis (lag iPhone). Thiếu mp3 -> im lặng + chỉ phụ đề.
+// Giọng đọc lời kể: phát mp3 sinh sẵn (Kokoro/VieNeu), KHÔNG dùng speechSynthesis (lag iPhone). mp3 lỗi -> im lặng + chỉ phụ đề.
 // API: voice.play(id) / stop() / has(id) / prefs; sự kiện phát: vt:voice-state {id, playing, silent}, vt:voice-sub {text|null}, vt:voice-prefs.
 // id: 'b-<thiên thể>' | 'c-<ISO3>' | 'x-intro' | 'x-walk-<halong|mat-trang|sao-hoa>'. Tệp: audio/<lang>/<id>.mp3 + audio/<lang>/manifest.json (d giây, m mốc câu).
 import './vt-remote.js';
 import { S } from './vt-ui-state.js';
 
 const KEY = 'vt-voice', CPS = 14; // CPS: ước lượng ký tự/giây khi thiếu mốc thời gian
+// Phiên bản manifest: R2/CDN giữ bản cũ theo từng địa chỉ (có Origin, cache 1 năm). Tải manifest mới lên R2 thì TĂNG SỐ này.
+const MAN_V = 3;
 const base = () => (window.__vtVoiceBase || 'audio/'); // lúc deploy có thể trỏ sang R2
 const emit = (n, d) => window.dispatchEvent(new CustomEvent(n, { detail: d }));
-const cache = {}; // lang -> { text, man }
+const cache = {}; // địa chỉ -> Promise(JSON)
 export const prefs = { auto: true, subs: true, sub2: true }; // sub2: dòng phụ đề thứ 2 (bản dịch)
 try { Object.assign(prefs, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* riêng tư */ }
 export function setPref(patch) {
   Object.assign(prefs, patch); try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch (e) { /* riêng tư */ }
   emit('vt:voice-prefs', { ...prefs }); if (patch.subs === false) emit('vt:voice-sub', { text: null });
 }
+// Chỉ nhớ kết quả tải được; lỗi mạng/HTTP thì trả {} cho lần này, lần sau tải lại.
+function get(u) {
+  if (!cache[u]) cache[u] = fetch(u).then((r) => (r.ok ? r.json() : Promise.reject())).catch(() => { delete cache[u]; return {}; });
+  return cache[u];
+}
 async function load(lang) {
-  if (cache[lang]) return cache[lang];
-  const get = (u) => fetch(u).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
-  const [text, man] = await Promise.all([get('data/narration-' + lang + '.json'), get(base() + lang + '/manifest.json')]);
-  return (cache[lang] = { text, man });
+  const [text, man] = await Promise.all([get('data/narration-' + lang + '.json'), get(base() + lang + '/manifest.json?v=' + MAN_V)]);
+  return { text, man };
 }
 export const has = async (id) => { const c = await load(S.lang); return !!c.text[id]; };
 
@@ -27,8 +32,12 @@ const st = { id: null, token: 0, audio: null, timer: 0, t0: 0, marks: null, line
 const played = new Set(); // mỗi id chỉ tự đọc một lần mỗi phiên (nút loa đọc lại được)
 let autoT = 0;
 
-function duck(on) { const a = window.__vt && window.__vt.cine && window.__vt.cine.audio; if (a && a.duck) a.duck(on ? 0.3 : 1); }
+function duck(on) { const a = window.__vt && window.__vt.cine && window.__vt.cine.audio; if (a && a.duck) a.duck(on ? 0.3 : 1, 'voice'); }
 function estimateMarks(lines) { let t = 0; return lines.map((s) => { const d = Math.max(1.2, s.length / CPS); const m = [t, t + d]; t += d + 0.3; return m; }); }
+function fitMarks(sec) { // mốc ước lượng co theo thời lượng thật của mp3
+  if (!(sec > 0 && Number.isFinite(sec)) || !st.marks) return;
+  const k = sec / st.dur; st.marks = st.marks.map(([x, y]) => [x * k, y * k]); st.dur = sec;
+}
 function chunk(sentence, frac) { // câu dài > 2 dòng: tách theo dấu phẩy, hiện từng đoạn theo tỉ lệ ký tự (cỡ chữ lớn -> đoạn ngắn hơn)
   const LIM = [84, 84, 66, 52, 42][+document.documentElement.dataset.vtFs || 1] || 84;
   if (sentence.length <= LIM) return sentence;
@@ -67,12 +76,17 @@ export function stop() {
 export async function play(id, explicit = true) {
   stop(); const tok = ++st.token, lang = S.lang, c = await load(lang); if (tok !== st.token) return false;
   const lines = c.text[id]; if (!lines || !lines.length) return false;
-  const oc = await load(lang === 'vi' ? 'en' : 'vi'); if (tok !== st.token) return false; const tl = oc.text[id]; st.tlines = tl && tl.length === lines.length ? tl : null; // bản dịch chỉ dùng khi khớp từng câu
-  const info = c.man[id]; const marks = info ? info.m : estimateMarks(lines);
+  const oc = await load(lang === 'vi' ? 'en' : 'vi'); if (tok !== st.token) return false;
+  const tl = oc.text[id]; st.tlines = tl && tl.length === lines.length ? tl : null; // bản dịch chỉ dùng khi khớp từng câu
+  const info = c.man[id], marks = info ? info.m : estimateMarks(lines);
   Object.assign(st, { id, lines, marks, dur: info ? info.d : marks[marks.length - 1][1], silent: true, t0: performance.now(), sub: null, playing: true });
-  if (info && S.sound !== false) {
-    const a = new Audio(); a.preload = 'auto'; a.src = base() + lang + '/' + id + '.mp3'; st.audio = a; a.addEventListener('error', () => { if (tok === st.token && !st.silent) { st.silent = true; st.t0 = performance.now() - a.currentTime * 1000; } });
-    try { await a.play(); if (tok !== st.token) return false; st.silent = false; } catch (e) { if (tok !== st.token) return false; st.audio = null; if (!explicit) { stop(); return false; } }
+  if (S.sound !== false) { // id thiếu trong manifest (bản cũ còn trong cache) vẫn thử phát mp3
+    const a = new Audio(); a.preload = 'auto'; st.audio = a;
+    if (!info) a.addEventListener('loadedmetadata', () => { if (tok === st.token) fitMarks(a.duration); });
+    a.addEventListener('error', () => { if (tok === st.token && !st.silent) { st.silent = true; st.t0 = performance.now() - a.currentTime * 1000; } });
+    a.src = base() + lang + '/' + id + '.mp3';
+    try { await a.play(); if (tok !== st.token) return false; st.silent = false; }
+    catch (e) { if (tok !== st.token) return false; st.audio = null; if (!explicit) { stop(); return false; } }
   } else if (!explicit) { stop(); return false; }
   if (!st.silent) { duck(true); emit('vt:media-play', { src: 'voice' }); }
   st.t0 = performance.now(); emit('vt:voice-state', { id, playing: true, silent: st.silent }); tick(tok); return true;

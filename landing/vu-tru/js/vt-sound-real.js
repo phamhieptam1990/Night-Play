@@ -9,7 +9,8 @@ let data = null, loading = null, cur = null, audio = null, token = 0;
 export const list = (id) => (data && data[id]) || [];
 export const load = () => loading || (loading = fetch('data/sounds-real.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((j) => (data = j)));
 export const has = async (id) => { await load(); return list(id).length > 0; };
-const duck = (on) => { const a = window.__vt && window.__vt.cine && window.__vt.cine.audio; if (a && a.duck) a.duck(on ? 0.25 : 1); };
+// Nghe tiếng thật thì tắt hẳn nhạc nền + âm môi trường (mức 0).
+const duck = (on) => { const a = window.__vt && window.__vt.cine && window.__vt.cine.audio; if (a && a.duck) a.duck(on ? 0 : 1, 'real'); };
 const url = (f, local) => ((local ? 'audio/' : (window.__vtVoiceBase || 'audio/')) + 'real/' + f);
 
 export function stop() {
@@ -23,12 +24,15 @@ export function play(id, i) {
   if (window.__vtVoice) window.__vtVoice.stop();
   emit('vt:media-play', { src: 'real' });
   const a = (audio = new Audio()); a.preload = 'auto'; cur = { id, file: e.file, i }; let fell = false;
-  a.addEventListener('error', () => { if (tok === token && !fell && window.__vtVoiceBase) { fell = true; a.src = url(e.file, true); a.play().catch(() => stop()); } else if (tok === token) stop(); });
+  a.addEventListener('error', () => { // thử lại tệp cùng nguồn; vẫn lỗi thì dừng (nhạc nền trở lại)
+    if (tok !== token) return;
+    if (!fell && window.__vtVoiceBase) { fell = true; a.src = url(e.file, true); a.play().catch(() => { if (tok === token) stop(); }); } else stop();
+  });
   a.addEventListener('timeupdate', () => emit('vt:real-time', { t: a.currentTime, d: a.duration || 0 }));
   a.addEventListener('ended', () => { if (tok === token) stop(); });
   a.src = url(e.file, false); duck(true);
   emit('vt:real-state', { id, file: e.file, playing: true });
-  return a.play().then(() => true, () => { if (tok === token && !fell && !window.__vtVoiceBase) stop(); return false; });
+  return a.play().then(() => true, (x) => { if (tok === token && !fell && (!window.__vtVoiceBase || x.name === 'NotAllowedError')) stop(); return false; });
 }
 export const state = () => (cur ? { id: cur.id, file: cur.file, playing: true } : { id: null, file: null, playing: false });
 export function seek(f) { if (audio && audio.duration) audio.currentTime = Math.max(0, Math.min(1, f)) * audio.duration; }

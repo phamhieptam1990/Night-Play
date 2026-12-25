@@ -21,4 +21,6 @@ async function one([f, k]) {
 }
 (async () => { const st = { ok: 0, skip: 0, fail: 0 }; let i = 0;
   await Promise.all(Array.from({ length: jobs }, async () => { while (i < items.length) st[await one(items[i++])]++; }));
-  console.log(`xong: đẩy ${st.ok}, bỏ qua ${st.skip}, lỗi ${st.fail}`); })();
+  console.log(`xong: đẩy ${st.ok}, bỏ qua ${st.skip}, lỗi ${st.fail}`);
+  console.log('NHỚ: nếu vừa đẩy manifest.json mới, tăng MAN_V trong landing/vu-tru/js/vt-voice.js rồi deploy (cache CDN giữ bản cũ).');
+  console.log('Sau đó chạy: node scripts/vutru/check-voice.js'); })();
