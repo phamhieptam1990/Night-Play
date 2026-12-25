@@ -103,7 +103,21 @@ html[data-rb-theme="light"] { --rbs-err: #c4141c; --rbs-ok: #1a7f37; --rbs-empty
 .rbs-go[data-ready=""] { opacity: .78; } .rbs-go:disabled { opacity: .6; cursor: default; }
 @media (prefers-reduced-motion: reduce) { .rbs-cell, .rbs-sw, .rbs-go, .rbs-cta { transition: none; } }
 @media (min-width: 720px) and (min-height: 600px) { .rbs { max-width: 480px; width: 100%; margin: 0 auto; } .rbs-hero { padding-top: 0; } .rbs-art { max-height: 38vh; } }
-@media (orientation: landscape) and (max-height: 500px) { .rbs-hero { flex-direction: row; flex-wrap: wrap; padding-top: 0; } .rbs-art { max-height: 60vh; } }
+@media (orientation: landscape) and (max-height: 500px) {   /* hình bên trái, chữ + nút bên phải: nút không tụt xuống dưới thanh tab */
+  .rbs-hero { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; justify-items: center; gap: 6px 16px; padding-top: 0; overflow-y: auto; }
+  .rbs-hero > * { grid-column: 2; }
+  .rbs-hero > .rbs-art { grid-column: 1; grid-row: 1 / span 6; align-self: center; width: auto; height: min(40vh, 180px); }
+  /* nhập tay: lưới ô bên trái cao hết vùng, phần còn lại bên phải (trước đây lưới bị ép còn 4px, nút Giải nằm dưới thanh tab) */
+  .rbs .rbs-edit { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto auto minmax(0, 1fr) auto auto; gap: 4px 14px; }
+  .rbs-edit > * { grid-column: 2; }
+  .rbs-edit > .rbs-gwrap { grid-column: 1; grid-row: 1 / -1; }
+  .rbs-edit .rbs-mini { max-width: 48px; }
+  .rbs-edit .rbs-mini em { display: none; }
+  .rbs-edit .rbs-msg { grid-row: 3; align-self: center; }
+  .rbs-edit .rbs-pal { grid-row: 4; padding: 4px 0; }
+  .rbs-edit .rbs-sw { max-width: 46px; }
+  .rbs-edit .rbs-go { grid-row: 5; min-height: 44px; }
+}
 /* cỡ khác 3×3: nhãn dán nhỏ hơn, khe hẹp hơn */
 .rbs[data-n="2"] .rbs-grid { gap: 9px; } .rbs[data-n="4"] .rbs-grid { gap: 5px; padding: 8px; } .rbs[data-n="5"] .rbs-grid { gap: 4px; padding: 7px; }
 .rbs[data-n="4"] .rbs-cell, .rbs[data-n="5"] .rbs-cell { border-radius: 8px; }
@@ -115,6 +129,12 @@ html[data-rb-theme="light"] { --rbs-err: #c4141c; --rbs-ok: #1a7f37; --rbs-empty
 html:not([data-rb-dim="3"]) #rb-screen-giai > .rb-szseg { margin-right: 54px; }
 .rbs:not([data-n="3"]) .rbs-head { position: absolute; right: var(--gutter); top: calc(var(--safe-t) + 22px); min-height: 0; }
 .rbs:not([data-n="3"]) .rbs-fn { display: none; }
+/* đang nhập tay có HAI nút (camera, ⋯): chừa đủ chỗ để không đè bộ chọn cỡ; máy quá hẹp thì hai nút xuống hàng riêng */
+@media (min-width: 375px) { html:not([data-rb-dim="3"]) #rb-screen-giai:has(.rbs[data-v="edit"]) > .rb-szseg { margin-right: 102px; } }
+@media (max-width: 374px) {
+  html:not([data-rb-dim="3"]) #rb-screen-giai:has(.rbs[data-v="edit"]) > .rb-szseg { margin-right: 0; }
+  .rbs:not([data-n="3"]) .rbs-head { position: relative; right: auto; top: auto; justify-content: flex-end; min-height: 44px; }
+}
 .rbs:not([data-n="3"]) .rbs-edit { gap: 6px; }
 .rbs:not([data-n="3"]) .rbs-sw { max-width: 46px; }
 .rbs[data-n="4"] .rbs-mini em, .rbs[data-n="5"] .rbs-mini em { display: none; }

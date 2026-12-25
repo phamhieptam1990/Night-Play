@@ -61,7 +61,7 @@ html[data-rb-fs="4"] .rbh-btn { min-height: 44px; }
 .rb-peel svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .rb-peel:active { transform: scale(.97); }
 .rb-peel:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: 2px; }
-body:not([data-tab="choi"]) .rb-peel, body:not([data-tab="choi"]) #rb-help, body:not([data-tab="choi"]) #rb-toast { display: none; }
+body:not([data-tab="choi"]) .rb-peel, body:not([data-tab="choi"]) #rb-help, body:not([data-tab="choi"]):not(.rb-lesson) #rb-toast { display: none; }
 body.rb-player-on .rb-peel { display: none; }
 @media (orientation: landscape) and (max-height: 500px) { .rb-peel { top: 12px; } }
 @media (prefers-reduced-motion: reduce) { #rb-help, #rb-toast, .rbh-btn, .rb-peel { transition: none; } }

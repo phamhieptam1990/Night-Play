@@ -1,5 +1,5 @@
 /* Xem mặt khuất bằng khối 3D THẬT (V9), không vẽ giả. Thao tác từ ngoài lên RB.scene (camera, renderer), không sửa rb-scene/input.
- * Nút icon con mắt #rb-xray-btn (cột phải, dưới nút ? góc trên phải): NHẤN GIỮ (hoặc giữ phím V) = xem phía sau, BUÔNG = về ngay (pointerup/cancel/leave/lostpointercapture).
+ * Nút icon con mắt #rb-xray-btn (trong cột #rb-top-tools góc trên phải): NHẤN GIỮ (hoặc giữ phím V) = xem phía sau, BUÔNG = về ngay (pointerup/cancel/leave/lostpointercapture).
  * RB.set 'xrayStyle': 'flip' (mặc định) = camera xoay ~0.35s sang điểm đối xứng qua tâm (thấy đúng 3 mặt đang khuất), buông thì xoay về góc cũ, khoá xoay lớp khi giữ;
  *   'pip' = ô nhỏ (~30% bề ngang) góc trên phải render CÙNG khối từ góc đối diện (camera thứ hai, scissor trên cùng renderer) khi giữ nút;
  *   'frame' = Khung trong suốt: mặt hướng về camera ẩn hẳn, chỉ còn viền từng khối con; nhãn 3 mặt sau vẽ lại đủ màu (không phụ thuộc đèn, có viền đen).
@@ -80,8 +80,11 @@ export function createXray(scene) {
   };
   btn = document.createElement('button'); btn.type = 'button'; btn.id = 'rb-xray-btn'; btn.className = 'rb-xray-btn'; btn.setAttribute('aria-pressed', 'false');
   btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
-  const label = () => btn.setAttribute('aria-label', 'Giữ để xem phía sau');
-  label(); api.button = btn; document.body.appendChild(btn);
+  const label = () => {
+    const en = (window.RB.i18n && window.RB.i18n.lang || document.documentElement.lang) === 'en';
+    btn.setAttribute('aria-label', en ? 'Hold to see the back' : 'Giữ để xem phía sau'); btn.title = en ? 'Hold to see the back (V key)' : 'Giữ để xem phía sau (phím V)';
+  };
+  label(); addEventListener('rb:lang', label); api.button = btn; (document.getElementById('rb-top-tools') || document.body).appendChild(btn);   // cùng cột flex với ô giờ, hoàn tác, tốc độ
   const end = () => api.hold(false), press = () => api.hold(true);
   function bindHold(b) {   // gắn cùng hành vi nhấn giữ cho một nút bất kỳ (nút nổi tab Chơi, hàng công cụ bài học)
     b.addEventListener('pointerdown', (e) => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (x) { /* bỏ qua */ } press(); });

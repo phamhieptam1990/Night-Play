@@ -3,7 +3,7 @@
 html[data-rb-theme="light"] { --alg-star: #a64800; --alg-bad: #c4001a; --alg-bad-bg: rgba(215, 0, 21, .14); --alg-chart: rgba(0, 0, 0, .04); }
 .rb-seg { flex: none; display: flex; gap: 2px; margin: 4px var(--gutter) 6px; padding: 2px; border-radius: 11px; background: var(--fill); max-width: 520px; align-self: center;
   width: calc(100% - 2 * var(--gutter)); }
-.rb-seg button { flex: 1 1 0; min-height: 40px; border: 0; border-radius: 9px; background: none; color: var(--label-2); font: 600 max(.9rem, 14px)/1.1 var(--font); cursor: pointer;
+.rb-seg button { flex: 1 1 0; min-height: 44px; border: 0; border-radius: 9px; background: none; color: var(--label-2); font: 600 max(.9rem, 14px)/1.1 var(--font); cursor: pointer;
   transition: background-color .25s var(--spring), color .25s; }
 .rb-seg button[aria-selected="true"] { background: var(--cell); color: var(--label); box-shadow: 0 0 0 .5px var(--separator), 0 2px 6px rgba(0, 0, 0, .18); }
 .rb-seg button:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: 1px; }
