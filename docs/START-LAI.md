@@ -35,7 +35,7 @@ Chỉ chạy kiểm phần vừa sửa. Opus xem tối đa 1 ảnh ghép mỗi v
 1. [x] XONG, đã commit trên máy (nhánh titanic-nguoi), Opus đã duyệt ảnh nguoi-p2-*.jpg; đã soát Đêm + tour + tổ chim; chờ user cho deploy: Titanic người 3D mọi khu (game-titanic-nguoi, docs/STATE-TITANIC-NGUOI.md)
 2. [x] XONG, đã commit trên máy (nhánh vu-tru-dien-anh), chờ user cho deploy (thanh tab giữa đã có trên web từ sáng 25/12; bản máy thêm: không WebGL gọn, bong bóng không đè): Vũ Trụ ngang, thanh tab giữa + không WebGL (game-hemattroi, ảnh anh/vutru-ngang.jpg)
 3. [ ] Tin học (game-tinhoc). User 25/12 23:25: "làm từ bài 20 trở về cuối" → LÀM TRƯỚC b22 đến b34; b11 dở (STATE-TINHOC-DOT1-B.md), b08, b10, b02, b07, b12-b16, b18 để SAU. Đã xong: b20, b21, b06, b01.
-   ĐANG CHẠY: b22+b23 (docs/STATE-TINHOC-E.md) và b26+b27 (docs/STATE-TINHOC-F.md). Kế: b24, b25 | b28, b29, b30 | b31, b32, b34 | b33 (cần bàn vẽ của nhóm C, làm cuối). Xong bài nào Opus xem ảnh + commit trên máy bài đó.
+   User 26/12 00:15: Tin học chạy 4 agent cùng lúc (chỉ việc này). ĐANG CHẠY: b22+b23 (STATE-TINHOC-E.md), b26+b27 (-F.md), b24+b25 (-E2.md), b29+b30 (-F2.md). Kế, ai xong thì giao: b28 | b31, b32 | b34 | b33 (cần bàn vẽ nhóm C) | rồi b11 dở, b12-b16, b18, b08, b10, b02, b07. Xong bài nào Opus xem ảnh + commit trên máy bài đó.
 4. [x] B3 XONG, đã commit trên máy (daiduong, KHÔNG deploy): 27 loài 3D mới, ba loài về ảnh thật (tôm miệng phun, đại bàng vương miện, vẹt Amazon). Còn: đo lại Bầu Trời 1440x900 DPR2 khi máy rảnh (p95 <= 20 ms).
 5. [x] XONG, đã commit ở tom-giong, CHỜ USER cho deploy + thử iPhone 11: Trại Tôm hết giật con tôm trang chủ (game-tom, STATE-TRAI-TOM.md dòng cuối)
 6. [ ] Sáng: báo user kèm ảnh, nói rõ cái nào chưa đạt. Hỏi deploy.
