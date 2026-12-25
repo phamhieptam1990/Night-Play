@@ -49,7 +49,7 @@ export function initEarthScene(vt) {
 
   // ---- khung: chừa chỗ cho sheet (dọc: nửa trên; ngang/máy tính: bên trái)
   function frame() {
-    const el = document.getElementById('vt-country'), W = innerWidth, H = innerHeight; if (!sel || !el || el.hidden) return { fx: 0, fy: 0, aw: W, ah: H };
+    const el = document.getElementById('vt-country'), W = innerWidth, H = innerHeight; if (!sel || !el || el.hidden || el.inert) return { fx: 0, fy: 0, aw: W, ah: H };
     const an = document.documentElement.classList.contains('pd-an'), side = matchMedia(SIDE).matches;
     if (an) { const sh = side ? 0 : subRoom(), ah = H - Math.max(150, H * 0.24, sh ? sh + 30 : 0); return { fx: 0, fy: 1 - ah / H, aw: W, ah }; } // nút đang mờ: chỉ chừa chỗ phụ đề
     const rc = el.getBoundingClientRect();

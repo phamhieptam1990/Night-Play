@@ -2,6 +2,7 @@
 import { h, icon } from './vt-ui-dom.js';
 import { t, onLang } from './vt-ui-state.js';
 import { closeSheet } from './vt-ui-sheet.js';
+import { tabFit } from '/shared/tab-fit.js';
 
 const ITEMS = [['system', 'nav.system'], ['earth', 'nav.earth'], ['search', 'nav.search'], ['settings', 'nav.settings']];
 export function initDock(root, actions) {
@@ -15,9 +16,13 @@ export function initDock(root, actions) {
       return b;
     }));
   };
-  build(); onLang(build); root.append(nav);
-  const rs = new ResizeObserver(() => { const hh = `${nav.offsetHeight}px`; document.documentElement.style.setProperty('--tab-h', hh); document.documentElement.style.setProperty('--vt-dock-h', hh); });
-  rs.observe(nav);
+  build(); onLang(build); root.append(nav); tabFit(nav, '.vt-dk-l');
+  // --tab-h = khoảng từ đáy màn tới ĐỈNH thanh tab (gồm cả chỗ nổi 8/16px và thanh home); thanh bị ẩn (đi bộ) = 0
+  const rs = new ResizeObserver(() => {
+    const n = nav.offsetHeight, hh = `${n && n + (parseFloat(getComputedStyle(nav).bottom) || 0)}px`;
+    document.documentElement.style.setProperty('--tab-h', hh); document.documentElement.style.setProperty('--vt-dock-h', hh);
+  });
+  rs.observe(nav); addEventListener('resize', () => { rs.unobserve(nav); rs.observe(nav); }); // đổi lề đáy mà cỡ thanh giữ nguyên
   return {
     // scene: 'system' | 'body' | 'earth' | 'country' | 'pano' | 'intro'
     mark(scene) {

@@ -1,4 +1,4 @@
-/* Đổi bố cục theo màn: cỡ chữ lớn (lưới 2 cột → 1 cột, không nén), ngang điện thoại, máy tính. Card bên phải không có nấc kéo. */
+/* Đổi bố cục theo màn: cỡ chữ lớn (lưới 2 cột → 1 cột, không nén), ngang + máy tính (riêng điện thoại nằm ngang: vt-ui-land.css). Card bên phải không có nấc kéo. */
 html[data-vt-fs="3"] .vt-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 html[data-vt-fs="4"] .vt-tiles { grid-template-columns: 1fr; }
 html[data-vt-fs="3"] .vt-tv, html[data-vt-fs="4"] .vt-tv { font-size: 1.294rem; }
@@ -19,18 +19,8 @@ html[data-vt-fs="3"] .vt-seg, html[data-vt-fs="4"] .vt-seg { grid-auto-flow: row
   .vt-card { --vt-nav-h: 44px; }
   .vt-card-nav { height: 44px; padding-top: 11px; }
 }
-@media (orientation: landscape) and (max-height: 500px) {
-  .vt-dock { left: 12px; right: auto; bottom: 8px; width: min(440px, calc(100% - 24px)); border: .5px solid var(--separator); border-radius: 24px; padding: 0 4px; }
-  html[data-vt-card="1"] .vt-dock { width: calc(100% - min(46vw, 400px) - 36px); }
-  html.vt-ui-on .vt-bar { bottom: 70px; }
-  .vt-navt { left: 78px; right: 78px; }
-  html[data-vt-card="1"] .vt-navt { right: calc(min(46vw, 400px) + 24px); }
-  .vt-scrim { align-items: center; }
-  .vt-sheet { height: min(92dvh, 100%); border-radius: 14px; }
-  .vt-sgrab { display: none; }
-}
 @media (min-width: 900px) and (min-height: 501px) {
-  .vt-dock { left: 50%; right: auto; width: 440px; margin-left: -220px; bottom: 16px; border: .5px solid var(--separator); border-radius: 26px; padding: 0 6px; transition: margin-left .5s var(--spring), left .5s var(--spring); }
+  .vt-dock { left: 50%; right: auto; width: 440px; margin-left: -220px; bottom: 16px; border: .5px solid var(--separator); border-radius: 26px; padding: 0 6px; }
   html[data-vt-card="1"] .vt-dock { left: 32vw; margin-left: -220px; } /* thẻ mở: hành tinh lệch trái (fx -0.36 → 32% bề ngang), thanh tab nằm ngay dưới tâm hành tinh */
   html[data-vt-card="1"] .vt-navt { right: 456px; }
   html.vt-ui-on .vt-bar { bottom: 90px; }
@@ -38,6 +28,10 @@ html[data-vt-fs="3"] .vt-seg, html[data-vt-fs="4"] .vt-seg { grid-auto-flow: row
   .vt-sheet { height: min(calc(100dvh - 40px), 760px); border-radius: 14px; }
   .vt-sgrab { display: none; }
 }
+/* thanh tab trượt mượt khi thẻ đóng/mở (chọn .vt-ui2 > để thắng transition opacity chung của [data-pd-nut] mà vẫn giữ mờ dần) */
+.vt-ui2 > .vt-dock { transition: left .5s var(--spring), margin-left .5s var(--spring), width .5s var(--spring), opacity .35s; }
+@media (prefers-reduced-motion: reduce) { .vt-ui2 > .vt-dock { transition: none; } }
+html[data-vt-motion="reduce"] .vt-ui2 > .vt-dock { transition: none; }
 /* fs lớn: hàng liên kết xếp nhãn trên, giá trị dưới */
 html[data-vt-fs="3"] .vt-cell:has(.vt-cell-v), html[data-vt-fs="4"] .vt-cell:has(.vt-cell-v) { display: grid; grid-template-columns: 1fr auto; row-gap: 2px; }
 html[data-vt-fs="3"] .vt-cell-v, html[data-vt-fs="4"] .vt-cell-v { grid-column: 1; grid-row: 2; margin: 0; text-align: left; }

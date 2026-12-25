@@ -56,7 +56,8 @@ function fitR(b, frac, fov) {
   const k = portrait() ? Math.max(70, Math.min(0.5 * (bd.bot - bd.top) * 1.35, 0.4 * R.size.w)) * frac / 0.78 / (bd.H / 2) : 0.6 * frac / 0.78;
   return Math.max(b.size * 1.9, size / Math.sin(Math.atan(k * tf)));
 }
-const frameFor = () => { if (!portrait()) return { fx: document.documentElement.classList.contains('pd-an') ? 0 : -0.36, fy: 0 }; const bd = band(); return { fx: 0, fy: 1 - (bd.top + bd.bot) / bd.H }; };
+const cardAway = () => document.documentElement.classList.contains('pd-an') || 'vtFold' in document.documentElement.dataset; // nút đang mờ / cột đã thu: hành tinh về giữa
+const frameFor = () => { if (!portrait()) return { fx: cardAway() ? 0 : -0.36, fy: 0 }; const bd = band(); return { fx: 0, fy: 1 - (bd.top + bd.bot) / bd.H }; };
 const baseYaw = id => () => { if (id === 'mat-troi') return 0; sys.worldPos(id, live); return Math.atan2(live.x, live.z); };
 const linkTo = id => { rig.setLink(baseYaw(id)); return id === 'mat-troi' ? 0.6 : 0; };
 
@@ -135,7 +136,7 @@ setInterval(() => {
     const b = sys.byId[focus], fr = frameFor(); rig.to({ fx: fr.fx, fy: fr.fy, r: fitR(b, b.ring ? 0.95 : b.kind === 'asteroid' ? 0.55 : 0.78, 42) }, 0.6, 'io'); return;
   }
   lastPort = pt; if (state !== 'body') return;
-  const an = document.documentElement.classList.contains('pd-an');
+  const an = cardAway();
   if (!pt) { if (an !== lastAn) { lastAn = an; rig.to({ fx: frameFor().fx }, 0.7, 'io'); } return; } const bd = band(); if (Math.abs(bd.bot - lastBot) < 8) return; lastBot = bd.bot;
   const b = sys.byId[focus], fr = frameFor(); rig.to({ fy: fr.fy, r: userZoom ? rig.s.r : fitR(b, b.ring ? 0.95 : b.kind === 'asteroid' ? 0.55 : 0.78, 42) }, 0.7, 'io');
 }, 450);

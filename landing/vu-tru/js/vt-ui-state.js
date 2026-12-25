@@ -3,7 +3,7 @@ const KEY = 'vt-set';
 const dicts = {};
 const subs = [];
 export const LANGS = [{ id: 'vi', name: 'Tiếng Việt' }, { id: 'en', name: 'English' }];
-export const S = { lang: 'vi', theme: 'dark', fs: 1, reduceMotion: false, quality: 'auto', sound: true, titles: true, battery: false };
+export const S = { lang: 'vi', theme: 'dark', fs: 1, reduceMotion: false, quality: 'auto', sound: true, titles: true, battery: false, panelCollapsed: false };
 
 function guessLang() { return (navigator.language || 'vi').toLowerCase().startsWith('vi') ? 'vi' : 'en'; }
 function readTheme() { try { const t = localStorage.getItem('theme'); return t === 'light' || t === 'dark' || t === 'glass' ? t : 'dark'; } catch (e) { return 'dark'; } }

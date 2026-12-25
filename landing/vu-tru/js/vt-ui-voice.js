@@ -55,12 +55,12 @@ function initSubs(root) {
   };
   const place = () => {
     el.classList.remove('vt-vsub-low', 'vt-vsub-gon');
-    const an = document.documentElement.classList.contains('pd-an'), sh = !an && document.querySelector('.vt-card:not([hidden])'), r = sh && sh.getBoundingClientRect();
+    const an = document.documentElement.classList.contains('pd-an'), sh = !an && document.querySelector('.vt-card:not([hidden]):not([inert])'), r = sh && sh.getBoundingClientRect();
     const dk = document.querySelector('.vt-dock'), dr = dk && dk.getBoundingClientRect(), mo = r && r.height > 0;
     const side = mo && r.width < innerWidth * 0.7 && r.left > innerWidth * 0.3, cao = mo && !side && r.top <= 150;
-    el.style.left = side ? '16px' : ''; el.style.right = side ? Math.round(innerWidth - r.left + 16) + 'px' : ''; el.style.top = 'auto';
+    el.style.left = side ? 'max(16px, env(safe-area-inset-left, 0px))' : ''; el.style.right = side ? Math.round(innerWidth - r.left + 16) + 'px' : ''; el.style.top = 'auto';
     if (an) el.style.bottom = 'calc(env(safe-area-inset-bottom, 0px) + 16px)'; // nút đang mờ: phụ đề hạ sát mép dưới
-    else if (side || cao) { el.style.bottom = dr && dr.width > 0 ? Math.round(innerHeight - dr.top + 8) + 'px' : '16px'; if (cao) el.classList.add('vt-vsub-low'); } // cao: sheet gần kín màn
+    else if (side || cao || 'vtFold' in document.documentElement.dataset) { el.style.bottom = dr && dr.width > 0 ? Math.round(innerHeight - dr.top + 8) + 'px' : '16px'; if (cao) el.classList.add('vt-vsub-low'); } // cao: sheet gần kín màn
     else if (mo) el.style.bottom = Math.round(innerHeight - r.top + 10) + 'px';
     else duoiNut(); // đi bộ / mở màn / hiện tượng: dưới hàng nút và nhãn địa điểm
     next();

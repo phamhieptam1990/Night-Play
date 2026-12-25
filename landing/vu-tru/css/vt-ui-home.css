@@ -1,6 +1,6 @@
 /* Nút Trang chủ: nút tròn material 44px, góc trên phải (đối xứng nút máy ảnh bên trái). Tránh HUD: chỉ ở cảnh hệ/trái đất, ẩn khi có thẻ/quốc gia/hiệu ứng. */
 .vt-home { position: fixed; right: 22px; top: 22px; z-index: 6; display: none; text-decoration: none; -webkit-tap-highlight-color: transparent; }
-html:is([data-vt-scene="system"], [data-vt-scene="earth"]):not([data-vt-card="1"], [data-vt-country], [data-vt-fx], [data-vt-mly], [data-vt-shot]) .vt-home { display: grid; }
+html:is([data-vt-scene="system"], [data-vt-scene="earth"]):not([data-vt-card="1"], [data-vt-fold], [data-vt-country], [data-vt-fx], [data-vt-mly], [data-vt-shot]) .vt-home { display: grid; }
 .vt-home:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) { .vt-home { transition: transform .2s cubic-bezier(.2, .7, .2, 1); } .vt-home:hover { transform: scale(1.06); } }
 html[data-vt-motion="reduce"] .vt-home { transition: none; }

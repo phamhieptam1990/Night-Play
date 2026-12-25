@@ -1,0 +1,8 @@
+/* Đi cùng tab-fit.js. Có chữ: mỗi nhãn một dòng. Chật (data-tab-icon): chỉ icon, thanh thấp hơn, nhãn vẫn còn cho trình đọc màn hình. */
+[data-tab-bar] [data-tab-label] { white-space: nowrap; }
+[data-tab-bar] [data-tab-item] { min-width: 44px; }
+[data-tab-bar][data-tab-icon="1"] [data-tab-item] { position: relative; min-height: 48px; padding: 0; border-radius: 22px; }
+[data-tab-bar][data-tab-icon="1"] [data-tab-item] svg { width: 30px; height: 30px; }
+[data-tab-bar][data-tab-icon="1"] [data-tab-label] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* tab đang chọn: nền viên, không chỉ khác màu */
+[data-tab-bar][data-tab-icon="1"] [data-tab-item][aria-current="page"] { background: var(--tint-bg); }

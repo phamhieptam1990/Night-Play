@@ -2,13 +2,16 @@
 import * as THREE from 'three';
 import { cfg, onQuality, isPhone } from './vt-quality.js';
 import { frameMs } from './vt-power.js';
+import { showNoGl } from './vt-nogl.js';
 
 export const isSmall = () => Math.min(innerWidth, innerHeight) <= 600 || innerWidth <= 600;
 export const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ratio = () => window.__vtShotDpr || Math.min(devicePixelRatio || 1, cfg().dpr, isPhone() ? 1.25 : 2);
 
 export function createRenderer(canvas) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', alpha: false, stencil: false });
+  let renderer; // máy tắt/không có WebGL: báo cho người dùng rồi ném tiếp để dừng cảnh 3D
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', alpha: false, stencil: false }); }
+  catch (e) { showNoGl(); throw e; }
   renderer.setClearColor(0x000000, 1); renderer.toneMapping = THREE.NoToneMapping;
   const listeners = [], size = { w: 1, h: 1 };
   function resize(force) {
