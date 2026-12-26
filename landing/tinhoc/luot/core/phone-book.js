@@ -2,8 +2,7 @@
 import * as THREE from "/vu-tru/lib/three.module.min.js";
 import { createSo } from "./so/so.js";
 import { built, squash } from "./kit-nha-may.js";
-import { screen } from "../b04/parts.js";
-import { phone } from "./phone-kit.js";
+import { phone, board } from "./phone-kit.js";
 import { light } from "./phone-room.js";
 
 const BOX = [-2.3, 0.3, -0.3, 2.3, 5.9, 0.5], VIEW = { yaw: 0.04, pitch: 0.12 };
@@ -15,10 +14,10 @@ export function pageKit(makeRoom) {
     hall(ctx);
     const ph = phone(ctx.mat, 2.9, 3.7);
     ph.group.position.set(0, 2.45, 0);
-    const out = screen(4.3, 1.1, "#fffaf0");
+    const out = board(4.3, 1.1);
     out.position.set(0, 5.1, 0.2);
     ctx.group.add(ph.group, out);
-    return { ph, note: (a, b, col = "#8a3f00") => { out.show([a, [b, col]]); out.pop(); } };
+    return { ph, note: (a, b, col = "#8a3f00") => { out.show(a, b, col); squash(out, 0.12); } };
   }
   /* draw(c, W, H, state); note(state) -> [dòng 1, dòng 2, màu?]; why -> [dòng 1, dòng 2] */
   const page = ({ draw, note, first, why }) => (ctx) => {
@@ -48,6 +47,8 @@ export function pageKit(makeRoom) {
   const toc = (dark, lit) => (ctx) => {
     const flat = innerHeight < 500 && innerWidth > innerHeight;
     const N = flat ? 4 : 2, W = flat ? 2.1 : 2.3, H = flat ? 2.0 : 1.25, TOP = flat ? 4.5 : 5.2;
+    /* máy dọc thấp: chừa đáy rộng hơn để hàng tủ cuối không nằm dưới thanh lật trang */
+    const low = innerHeight < 600 ? -0.1 : 0.9;
     hall(ctx);
     const cells = [], sheets = [], off = new THREE.Color(dark), on = new THREE.Color(lit);
     for (let i = 0; i < 8; i++) {
@@ -62,7 +63,7 @@ export function pageKit(makeRoom) {
     let got = new Set();
     ctx.tick((dt) => { const k = ctx.reduce ? 1 : Math.min(1, dt * 7); sheets.forEach((m, i) => m.material.color.lerp(got.has(i) ? on : off, k)); });
     return {
-      box: flat ? [-4.5, 1.2, -0.4, 4.5, 5.6, -0.3] : [-2.45, 0.9, -0.4, 2.45, 5.9, -0.3], view: { yaw: 0, pitch: 0.04 }, cells,
+      box: flat ? [-4.5, 1.2, -0.4, 4.5, 5.6, -0.3] : [-2.45, low, -0.4, 2.45, 5.9, -0.3], view: { yaw: 0, pitch: 0.04 }, cells,
       light(list) { got = new Set(list); },
     };
   };

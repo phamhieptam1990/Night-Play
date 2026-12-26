@@ -21,6 +21,6 @@ function decor(b, i, w, floor) {
   for (let k = 0; k < 6; k++) b.box(-1.7 + k * 0.68, floor + 7.9 + ((k + i) % 2 ? 0.2 : -0.2), -2.59, 0.5, 0.62, 0.03, NOTE[(k + i) % 4], { r: 0.02 });
 }
 
-export const ROOM = makeRoom({ wall: "#76bdb4", floor: ["#e0ac72", "#d09a60"], base: "#8a5a40", rail: "#f0c268", decor });
+export const ROOM = makeRoom({ wall: "#76bdb4", floor: ["#e0ac72", "#d09a60"], base: "#e8bd86", rail: "#f0c268", decor });
 export { STEP, light };
 export const bay = ROOM.bay;

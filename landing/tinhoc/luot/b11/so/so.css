@@ -36,3 +36,17 @@
 #so[data-book="b11"].wide[data-kind="end"]::before, #so[data-book="b11"].wide[data-kind="toc"]::before {
   background: linear-gradient(90deg, rgba(18,48,58,.93) 0, rgba(18,48,58,.82) 34%, rgba(18,48,58,0) 44%); }
 #so[data-book="b11"][data-kind="toc"] .so-name { margin-bottom: 8px; }
+/* máy hẹp: mười chấm + "Vì sao?" + hai nút không đủ chỗ (chữ to) */
+@media (max-width: 420px) {
+  #so[data-book="b11"] .so-nav { gap: 4px; }
+  #so[data-book="b11"] .so-nav .dots { gap: 3px; }
+  #so[data-book="b11"] .so-nav .dots i { width: 4px; }
+  #so[data-book="b11"] .so-nav .dots i.on { width: 8px; }
+  #so[data-book="b11"] .so-nav .so-why { padding: 0 6px; }
+}
+/* mục lục máy hẹp: chữ to làm nút "In" rộng ra, bỏ dãy chấm (đã có tám ô tủ để chọn) */
+@media (max-width: 480px) { #so[data-book="b11"][data-kind="toc"]:not(.wide) .so-nav .dots { display: none; } }
+/* chấm trang nằm trên sàn sáng và ô tủ: có nền riêng cho đủ tương phản */
+#so[data-book="b11"] .so-nav .dots { background: rgba(18,48,58,.94); padding: 7px 9px; border-radius: 12px; }
+@media (max-width: 420px) { #so[data-book="b11"] .so-nav .dots { padding: 6px 4px; } }
+#so[data-book="b11"] .so-nav .dots i:not(.on) { background: rgba(255,255,255,.55); }

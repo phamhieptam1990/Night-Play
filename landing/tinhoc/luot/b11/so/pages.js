@@ -54,7 +54,7 @@ export const PAGES = [
       { id: "sign", name: "Đứng tên", line: "Tác giả được đứng tên, hay bút danh." },
       { id: "whole", name: "Toàn vẹn", line: "Không ai tự ý cắt sửa tác phẩm." },
     ],
-    why: { text: "Xoá tên, đổi tên hay sửa lời khi chưa được phép đều đụng quyền này.", view: { yaw: 0.3, pitch: 0.2 } } },
+    why: { text: "Xoá tên, đổi tên hay sửa lời khi chưa được phép đều đụng quyền này. Luật còn có quyền công bố tác phẩm.", view: { yaw: 0.3, pitch: 0.2 } } },
   { id: "money", kind: "compare", name: "Quyền tài sản", keepName: true, line: "Quyền sinh lợi từ tác phẩm.", sub: "Chọn một việc.", scene: money,
     items: [
       { id: "copy", name: "Sao chép", line: "Sao chép để bán: phải được phép." },
@@ -69,7 +69,7 @@ export const PAGES = [
       { line: "Cài thêm máy nữa: dùng lậu.", state: 1 },
       { line: "Cần 2 máy thì mua 2 quyền.", state: 2 },
     ],
-    why: { text: "Bản quyền vẫn thuộc hãng. Phá khoá, sao chép đĩa cài, mượn tài khoản trả phí cũng là vi phạm.", view: { yaw: 0.3, pitch: 0.2 } } },
+    why: { text: "Phá khoá, sao chép đĩa cài cũng là bản lậu. Dùng chung tài khoản trả phí thì xem điều khoản dịch vụ.", view: { yaw: 0.3, pitch: 0.2 } } },
   { id: "quiz1", kind: "quiz", name: "Gặp trong đề 1", q: "Chia sẻ lại tin bịa người khác đăng?", options: ["Không vi phạm", "Có vi phạm"], answer: 1,
     wait: "Lan đi...", after: "Không cần tự bịa, chia sẻ cũng vi phạm.",
     scene: K.quiz({ draw: (c, W, H, k) => news(c, W, H, { lv: k }), ask: ["Tin bịa", "chuyển tiếp thì sao?"], frames: [0, 1, 2, 3], end: ["Vi phạm", "300 người bị lừa"] }) },

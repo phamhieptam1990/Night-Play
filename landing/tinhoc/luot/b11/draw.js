@@ -8,21 +8,20 @@ export function news(c, W, H, { lv = 0, fake = false } = {}) {
   let y = app(c, W, H, "Nhóm lớp 10A");
   y = bubble(c, W, y, "TIN NÓNG!!! Mai cả trường nghỉ một tuần. Chuyển gấp!", { who: "Số lạ", size: 40 });
   if (fake) {
-    round(c, W * 0.05, y, W * 0.9, H * 0.3, 30, "#fff3c9");
-    text(c, "Nguồn: tin-nong.example", W / 2, y + H * 0.05, W * 0.84, 34, "#5a3d00");
-    text(c, "Trang lập hôm qua", W / 2, y + H * 0.11, W * 0.84, 34, "#5a3d00");
-    text(c, "Trường không hề thông báo", W / 2, y + H * 0.17, W * 0.84, 34, "#5a3d00");
-    round(c, W * 0.22, y + H * 0.21, W * 0.56, H * 0.075, 16, "#c0261c");
-    fit(c, "TIN BỊA", W / 2, y + H * 0.249, W * 0.5, H * 0.05, "#fff");
+    round(c, W * 0.05, y, W * 0.9, H * 0.25, 30, "#fff3c9");
+    ["Nguồn: tin-nong.example", "Trang lập hôm qua", "Trường không hề thông báo"].forEach((l, i) =>
+      fit(c, l, W / 2, y + H * (0.04 + i * 0.047), W * 0.84, H * 0.036, "#5a3d00"));
+    round(c, W * 0.2, y + H * 0.17, W * 0.6, H * 0.067, 16, "#c0261c");
+    fit(c, "✕ TIN BỊA", W / 2, y + H * 0.206, W * 0.55, H * 0.048, "#fff");
   }
   /* mỗi chấm là 10 người đã thấy */
-  const lit = Math.floor(SEEN[lv] / 10), top = H * 0.77;
-  round(c, W * 0.05, top - 34, W * 0.9, H * 0.21, 26, "#2b2350");
+  const lit = Math.floor(SEEN[lv] / 10), top = H * 0.8;
+  round(c, W * 0.05, top - 24, W * 0.9, H * 0.215, 26, "#2b2350");
   for (let k = 0; k < 30; k++) {
-    c.beginPath(); c.arc(W * 0.12 + (k % 10) * W * 0.085, top + Math.floor(k / 10) * 40, 13, 0, 7);
+    c.beginPath(); c.arc(W * 0.12 + (k % 10) * W * 0.085, top + Math.floor(k / 10) * 30, 11, 0, 7);
     c.fillStyle = k < lit ? "#ffd65a" : "#534a80"; c.fill();
   }
-  fit(c, "đã thấy: " + SEEN[lv], W / 2, H * 0.93, W * 0.8, H * 0.052, "#fff");
+  fit(c, "đã thấy: " + SEEN[lv], W / 2, H * 0.94, W * 0.8, H * 0.045, "#fff");
 }
 
 export const CASES = [
@@ -41,27 +40,30 @@ export function post(c, W, H, { n = 0, posted = false, law = false, moral = fals
     round(c, W * 0.05, H * 0.515, W * 0.9, H * 0.075, 24, "#e2dcfa");
     fit(c, n ? "Minh đã tắt máy, không trả lời" : "Minh đã rời nhóm", W / 2, H * 0.553, W * 0.82, H * 0.042, "#8a1c4a");
   }
-  [["TẦNG LUẬT", law, k.law, H * 0.61], ["TẦNG ĐẠO ĐỨC", moral, k.moral, H * 0.805]].forEach(([name, on, [pass, why], ty]) => {
+  [["LUẬT: Nhà nước bắt buộc", law, k.law, H * 0.61], ["ĐẠO ĐỨC: mình tự giác", moral, k.moral, H * 0.805]].forEach(([name, on, [pass, why], ty]) => {
     round(c, W * 0.05, ty, W * 0.9, H * 0.175, 26, on ? (pass ? "#d8f5df" : "#ffe0da") : "#d9d5ee");
     fit(c, name, W / 2, ty + H * 0.035, W * 0.8, H * 0.038, on ? (pass ? "#14532d" : "#8a1c10") : "#4a4470");
-    text(c, on ? why : "chưa thử", W / 2, ty + H * 0.085, W * 0.82, 33, on ? INK : "#4a4470");
+    text(c, on ? (pass ? "✓ " : "✕ ") + why : "chưa thử", W / 2, ty + H * 0.085, W * 0.82, 33, on ? INK : "#4a4470");
   });
 }
 
 export const RIGHTS = { name: "quyền đặt tên", sign: "quyền đứng tên", whole: "quyền giữ toàn vẹn" };
-/* bản nhạc của Vy; do = việc vừa làm */
-export function song(c, W, H, { act = "" } = {}) {
+/* bản nhạc của Vy; act = việc vừa làm; live = trong cảnh chơi (Vy đứng ngoài nên không vẽ mặt) */
+export function song(c, W, H, { act = "", live = false } = {}) {
   app(c, W, H, "Bài hát", "#0f7a6a", "#fff8ea");
   const title = act === "name" ? "Sân trường ướt nhẹp" : "Mưa trên sân trường";
   text(c, title, W / 2, H * 0.19, W * 0.88, 52, act === "name" ? "#b3261e" : INK);
   const by = act === "sign" ? "Sáng tác: TỚ" : act === "erase" ? "Sáng tác: ………" : "Sáng tác: Vy";
-  fit(c, by, W / 2, H * 0.29, W * 0.8, H * 0.052, act === "sign" || act === "erase" ? "#b3261e" : "#0f5a48");
+  const at = live ? 0.34 : 0.29;
+  fit(c, by, W / 2, H * at, W * 0.8, H * 0.056, act === "sign" || act === "erase" ? "#b3261e" : "#0f5a48");
   const lines = act === "whole" ? ["Mưa rơi, mưa rơi,", "tan học đi ăn kem,", "bài vở bỏ đó đi!"] : ["Mưa rơi trên sân trường,", "tán phượng che hai đứa,",
     "giọt nào cũng thương."];
-  lines.forEach((l, i) => fit(c, l, W / 2, H * (0.4 + i * 0.07), W * 0.86, H * 0.042, act === "whole" && i ? "#b3261e" : "#4a4470", 700));
+  lines.forEach((l, i) => fit(c, l, W / 2, H * (at + 0.12 + i * (live ? 0.1 : 0.07)), W * 0.88, H * (live ? 0.055 : 0.042),
+    act === "whole" && i ? "#b3261e" : "#4a4470", 700));
   const bad = !!act;
-  face(c, W / 2, H * 0.73, H * 0.09, bad ? (act === "name" ? "sad" : "mad") : "happy");
-  fit(c, bad ? "Vy: Ơ, bài của tớ mà!" : "Vy: Bài tớ viết đó.", W / 2, H * 0.9, W * 0.88, H * 0.05, bad ? "#b3261e" : INK);
+  if (!live) face(c, W / 2, H * 0.73, H * 0.09, bad ? (act === "name" ? "sad" : "mad") : "happy");
+  if (live) round(c, W * 0.05, H * 0.8, W * 0.9, H * 0.14, 30, bad ? "#ffe0da" : "#d8f5df");
+  fit(c, bad ? "Vy: Ơ, bài của tớ mà!" : "Vy: Bài tớ viết đó.", W / 2, H * (live ? 0.872 : 0.9), W * 0.84, H * 0.05, bad ? "#b3261e" : INK);
 }
 
 export const DEALS = {
@@ -82,7 +84,7 @@ export function deal(c, W, H, { kind = "" } = {}) {
 
 /* hai máy tính và cửa hàng: on = [máy1, máy2] ("off" | "run" | "lock"), say = lời ở quầy */
 export function computers(c, W, H, { m = ["off", "off"], keys = 1, say = "" } = {}) {
-  app(c, W, H, "Phần mềm vẽ PaintX", "#1f5f8a", "#eef6ff");
+  app(c, W, H, "Phần mềm vẽ Cọ Xanh", "#1f5f8a", "#eef6ff");
   fit(c, "Mua " + keys + " quyền dùng = " + keys + " máy", W / 2, H * 0.19, W * 0.9, H * 0.052, "#8a3f00");
   m.forEach((s, i) => {
     const x = W * (0.06 + i * 0.47), y = H * 0.26;

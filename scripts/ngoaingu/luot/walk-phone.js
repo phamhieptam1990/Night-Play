@@ -64,7 +64,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       if (!(await pg.evaluate(() => Object.keys(window.__luot.save.done))).includes(String(n - 1))) fail.push(`trạm ${n} chưa tính xong`);
     }
     async function swipeNext() {
-      const before = await floor(), x = +w * 0.97, y0 = +h * 0.72, y1 = +h * 0.3;
+      const before = await floor(), x = +w * 0.97, y0 = +h * 0.58, y1 = +h * 0.2;
       if (touch) await path([[x, y0], [x, y1]]); else await pg.mouse.wheel({ deltaY: 120 });
       await sleep(1400);
       if ((await floor()) !== before + 1) { fail.push(`vuốt kẹt ở trạm ${before + 1}`); await tap("next"); await sleep(1400); }

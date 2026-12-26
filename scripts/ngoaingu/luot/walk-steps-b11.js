@@ -16,7 +16,7 @@ module.exports = async ({ pg, tap, state, st, capHas, shot, end, swipeNext, insi
   await capHas("hưởng lợi"); await want("solved", true); await tap("jar", { ms: 600 }); await end(4); add(4);
   await swipeNext(); await inside(5);
   await tap("m1", { ms: 700 }); await tap("m2", { ms: 900 }); await capHas("bị khoá"); await shot("5b"); await tap("excuse", { ms: 800 }); await capHas("cũng không được");
-  await tap("buy", { ms: 900 }); await want("keys", 2); await want("solved", true); await end(5); add(3);
+  await tap("crack", { ms: 700 }); await capHas("Phá khoá"); await tap("buy", { ms: 900 }); await want("keys", 2); await want("solved", true); await end(5); add(3);
   await swipeNext(); await inside(6);
   await tap("take", { ms: 900 }); await capHas("giận"); await shot("6b"); await tap("ask", { ms: 900 }); await tap("credit", { ms: 900 }); await want("solved", true);
   await end(6); await tap("mine", { ms: 700 }); await tap("l-remix", { ms: 600 }); await capHas("được"); await shot("6d"); add(4);

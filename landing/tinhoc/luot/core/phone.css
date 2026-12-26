@@ -14,3 +14,5 @@
 }
 body.book .cap { display: none; }
 .acts .act { min-width: 46px; }
+/* ngang thấp: hàng nút xếp cột bên trái, câu dẫn chừa hai bên để chữ to không đè lên */
+@media (orientation: landscape) and (max-height: 500px) { .cap { left: 200px; right: 200px; } }
