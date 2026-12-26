@@ -21,6 +21,12 @@ function measure() {
     if (r.left < -1 || r.right > vw + 1 || r.top < -1 || r.bottom > vh + 1) out.push("ngoài màn " + name(e));
     if (e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflow === "hidden") out.push("cắt chữ " + name(e));
     if (e.tagName === "BUTTON" && Math.min(r.width, r.height) < 43) out.push(`nhỏ ${name(e)} ${r.width | 0}x${r.height | 0}`);
+    /* nút chọn/đáp án trong sổ: chữ phải cách mép nút ít nhất 4px */
+    if (e.matches(".so-pick, .so-answer")) {
+      const g = document.createRange();
+      g.selectNodeContents(e);
+      for (const t of g.getClientRects()) if (t.width > 1 && Math.min(t.left - r.left, r.right - t.right, t.top - r.top, r.bottom - t.bottom) < 4) { out.push("chữ sát mép " + name(e)); break; }
+    }
   }
   for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
     const [a, ra] = boxes[i], [b, rb] = boxes[j];
@@ -49,11 +55,23 @@ function measure() {
     items.push({ t: t.slice(0, 22), fg: cs.color.match(/[\d.]+/g).slice(0, 3).map(Number), bg,
       big: parseFloat(cs.fontSize) >= 24 || (parseFloat(cs.fontSize) >= 18.66 && +cs.fontWeight >= 700), r: [r.x, r.y, r.width, r.height] });
   }
+  /* biểu tượng loa và chấm trang trong sổ (không phải chữ): tối thiểu 3:1 với nền */
+  const rgba = (v) => v.match(/[\d.]+/g).map(Number);
+  const icon = document.querySelector("#snd svg");
+  if (icon && vis(icon)) {
+    const r = icon.getBoundingClientRect();
+    items.push({ t: "biểu tượng loa", ui: true, fg: rgba(getComputedStyle(icon).color).slice(0, 3), bg: null, r: [r.x, r.y, r.width, r.height] });
+  }
+  for (const d of root ? document.querySelectorAll("#so .so-nav .dots i") : []) {
+    if (!vis(d)) continue;
+    const r = d.getBoundingClientRect(), c = rgba(getComputedStyle(d).backgroundColor);
+    items.push({ t: "chấm trang" + (d.classList.contains("on") ? " đang ở" : ""), ui: true, fg: c.slice(0, 3), a: c[3] ?? 1, bg: null, r: [r.x, r.y, r.width, r.height] });
+  }
   return { out, items };
 }
 /* ẩn chữ, chụp nền thật, lấy phân vị 5% tỉ lệ tương phản dưới từng khối chữ */
 async function contrast(pg, items) {
-  const style = await pg.addStyleTag({ content: "body, body * { color: transparent !important; text-shadow: none !important; -webkit-text-fill-color: transparent !important; caret-color: transparent !important } input::placeholder { color: transparent !important }" });
+  const style = await pg.addStyleTag({ content: "body, body * { color: transparent !important; text-shadow: none !important; -webkit-text-fill-color: transparent !important; caret-color: transparent !important } .dots i { visibility: hidden !important } input::placeholder { color: transparent !important }" });
   await sleep(380);
   const png = await pg.screenshot({ encoding: "base64" });
   await style.evaluate((e) => e.remove());
@@ -73,10 +91,13 @@ async function contrast(pg, items) {
       const d = g.getImageData(Math.max(0, x), Math.max(0, y), Math.max(1, w), Math.max(1, h)).data, ratios = [];
       const cols = i.bg ? [i.bg] : [];
       if (!i.bg) for (let j = 0; j < d.length; j += 4) cols.push([d[j], d[j + 1], d[j + 2]]);
-      for (const col of cols) { const B = lum(col); ratios.push((Math.max(L, B) + 0.05) / (Math.min(L, B) + 0.05)); }
+      for (const col of cols) {
+        const B = lum(col), F = i.a === undefined ? L : lum(i.fg.map((v, k) => v * i.a + col[k] * (1 - i.a)));
+        ratios.push((Math.max(F, B) + 0.05) / (Math.min(F, B) + 0.05));
+      }
       ratios.sort((a, z) => a - z);
       const v = ratios[Math.floor(ratios.length * 0.05)];
-      if (v < (i.big ? 3 : 4.5)) bad.push(`tương phản "${i.t}" ${v.toFixed(2)}`);
+      if (v < (i.ui || i.big ? 3 : 4.5)) bad.push(`tương phản "${i.t}" ${v.toFixed(2)}`);
     }
     return bad;
   }, png, items);

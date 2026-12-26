@@ -1,0 +1,80 @@
+/* Sổ tay xưởng đồ hoạ: ban ngày chữ mực trên nền sáng; theme tối giữ kiểu đêm của so.css. */
+body.draw.so-on { background: var(--wall); }
+body.draw.so-on #gl { display: block; }
+body.draw:not(.so-on) #gl { visibility: hidden; }
+#gl { pointer-events: none; }
+#so .so-answer { white-space: normal; line-height: 1.15; }
+#so .so-find { margin-top: 6px; }
+#so .so-cell.lit { color: #241200; }
+@media (prefers-color-scheme: light) {
+  #so { --ink: #241200; --gold: #7a2f00; color: #0c2633; }
+  #so .so-head::before { background: linear-gradient(rgba(240,251,255,.96) 0, rgba(240,251,255,.93) calc(100% - 130px), rgba(240,251,255,.82) calc(100% - 96px),
+    rgba(240,251,255,.5) calc(100% - 66px), rgba(240,251,255,.18) calc(100% - 34px), rgba(240,251,255,0) 100%); }
+  #so .so-foot::before { background: linear-gradient(rgba(255,248,232,0) 0, rgba(255,248,232,.55) 30px, rgba(255,248,232,.9) 58px,
+    rgba(255,248,232,.97) 100%); }
+  #so.short:not(.wide) .so-head::before { bottom: -26px; background: linear-gradient(rgba(240,251,255,.96) 0, rgba(240,251,255,.92) calc(100% - 34px),
+    rgba(240,251,255,.4) calc(100% - 14px), rgba(240,251,255,0) 100%); }
+  #so.short:not(.wide) .so-foot::before { background: linear-gradient(rgba(255,248,232,0) 0, rgba(255,248,232,.9) 10px, rgba(255,248,232,.97) 100%); }
+  #so.wide::before { background: linear-gradient(90deg, rgba(243,250,255,.96) 0, rgba(243,250,255,.93) 40%, rgba(243,250,255,.7) 47%,
+    rgba(243,250,255,.2) 55%, rgba(243,250,255,0) 62%); }
+  #so.wide:is([data-kind="toc"], [data-kind="end"])::before { background: linear-gradient(90deg, rgba(243,250,255,.95) 0, rgba(243,250,255,.9) 36%,
+    rgba(243,250,255,0) 43%); }
+  #so .so-sub { color: #1d3f52; }
+  #so button { color: #0c2633; }
+  #so .so-go, #so .nb.go, #so .so-nav .nb.go { background: #ffcf5c; color: #241200; }
+  #so .so-ghost, #so .so-why { color: #0a4668; background: #fff; box-shadow: inset 0 0 0 2px #0b5d84; }
+  #so .so-why[aria-pressed="true"] { background: #0b5d84; color: #fff; }
+  #so .so-nav .nb, #so .so-ic { background: rgba(18,52,86,.9); color: #fff; }
+  .so-count { background: #fff; color: #0c2633; }
+  #so .so-pick, #so .so-answer { background: #fff; box-shadow: inset 0 0 0 2px #0b5d84; }
+  #so .so-pick[aria-pressed="true"] { background: #0a4f72; color: #fff; }
+  #so .so-answer[aria-pressed="true"] { box-shadow: inset 0 0 0 4px #0a4f72; }
+  #so .so-answers.done .so-answer.is { background: #ffcf5c; color: #241200; }
+  .so-marks i { background: rgba(12,38,51,.28); }
+  .so-marks i.on { background: #0b5d84; }
+  #so .so-find { color: #0c2633; border-bottom-color: rgba(12,38,51,.5); }
+  #so .so-find::placeholder { color: #1d3f52; }
+  #so .so-cell { color: #fff; }
+  #so .so-cell.lit { color: #0c2633; }
+}
+/* dấu nặng của tên trang không chạm dòng dưới */
+#so .so-name { line-height: 1.2; margin-bottom: 4px; }
+/* điện thoại: nút phụ + chấm + hai nút lật phải vừa một hàng cả khi chữ to */
+@media (max-width: 420px) {
+  #so .so-name:not(.long):not(.small) { font-size: min(3rem, 12vw, 9vh); }
+  #so .so-nav { gap: 4px; }
+  #so .so-nav .dots { gap: 3px; }
+  #so .so-nav .dots i { width: 6px; }
+  #so .so-nav .dots i.on { width: 12px; }
+  #so .so-nav .so-why { padding: 0 8px; font-size: min(1.0625rem, 4.3vw); }
+}
+/* máy 320: thanh đáy đủ chỗ cho nút phụ + chấm + hai nút lật; tên trang ngắn không chui vào nút mục lục */
+@media (max-width: 340px) {
+  #so .so-nav { gap: 3px; }
+  #so .so-nav .dots i { width: 5px; }
+  #so .so-nav .dots i.on { width: 9px; }
+  #so .so-nav .nb { width: 46px; height: 46px; }
+  #so .so-nav .so-why { padding: 0 8px; font-size: 1rem; }
+  #so .so-name { font-size: 1.6rem; padding: 0 100px 0 44px; display: flex; align-items: center; justify-content: center; }
+}
+/* máy xoay ngang thấp: dòng "Gặp trong đề" không chui dưới nút đóng */
+@media (orientation: landscape) and (max-height: 500px) {
+  #so.wide.short .so-head > .so-kick { margin-left: 56px; margin-right: 56px; }
+}
+/* chấm trang trong sổ nằm trên viên nền riêng: rõ 3:1 dù phía sau là bảng, bàn gỗ hay trời (cả sáng và tối) */
+body.draw #so .so-nav .dots { align-self: center; padding: 5px 4px; border-radius: 999px; background: rgba(12,30,62,.92); }
+body.draw #so .so-nav .dots i { background: rgba(255,255,255,.72); }
+body.draw #so .so-nav .dots i.on { background: #ffcf5c; }
+/* từ 4 nút chọn trở lên thì xuống hàng (4 = 2x2, 5 = 3 + 2), không thu nhỏ chữ */
+body.draw #so .so-picks:has(> :nth-child(4)) { flex-wrap: wrap; }
+body.draw #so .so-picks:has(> :nth-child(4)) > .so-pick { flex: 1 1 40%; padding-left: 6px; padding-right: 6px; }
+body.draw #so .so-picks:has(> :nth-child(5)) > .so-pick { flex: 1 1 28%; }
+/* chữ trong nút chọn và đáp án cách mép nút: chữ dài hay cỡ chữ to thì nút cao thêm */
+#so .so-pick { padding: 6px 8px; line-height: 1.15; }
+#so .so-answer, #so.wide .so-answer, #so.short:not(.wide) .so-answer { padding: 6px 12px; }
+/* đáp án dài xuống hai dòng vẫn cách mép nút */
+body.draw #so .so-answer { height: auto; padding-top: 6px; padding-bottom: 6px; }
+/* máy ngang thấp: trả lời xong thì cất dòng "Gặp trong đề" để hàng đáp án không chạm hai nút lật */
+@media (orientation: landscape) and (max-height: 500px) {
+  body.draw #so:has(.so-answers.done) .so-kick { display: none; }
+}
