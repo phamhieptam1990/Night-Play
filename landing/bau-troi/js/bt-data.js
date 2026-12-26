@@ -16,6 +16,11 @@ export const displayLen = (m) => Math.max(0.55, Math.min(3.6, 2.1 * Math.pow(Mat
 // chạng vạng hiện cả ngày lẫn đêm; ngày = loài ban ngày, đêm = loài ban đêm
 export const activeNow = (sp, night) => sp.active === 'chang-vang' || (night ? sp.active === 'dem' : sp.active === 'ngay');
 export const modelId = (sp) => (sp.model ? sp.model.replace(/\.glb$/, '') : null);
+// tốc độ phát clip theo mô hình: clip gốc vỗ 6-7 nhịp/giây, ở 60 khung/giây nhìn như run. Đưa về 3-4 nhịp; chim lượn thì rất chậm.
+export const CLIP_SPEED = { 'en-nha': 0.36, 'yen-hang': 0.36, 'yen-himalaya': 0.36, 'yen-thuong': 0.36, 'chim-se': 0.3, 'chim-ruoi': 0.38, 'ong-mat': 0.33,
+  'buom-vua': 0.3, 'hai-au-lon': 0.3, 'dai-bang-dau-trang': 0.5, 'mong-bien': 0.7, 'ngong-dau-soc': 0.8, 'doi-la-mui-lon': 0.6, 'doi-duoi-tu-do': 0.6, 'doi-muoi': 0.6 };
+// phần biên độ vỗ giữ lại: hải âu lượn hàng giờ, cánh gần như giữ yên
+export const CLIP_KEEP = { 'hai-au-lon': 0.25 };
 export const FLY_STYLES = ['vo-canh', 'luon', 'bo-nhao', 'lo-lung'];
 export const canFly = (sp) => !!sp.model && !sp.stand && FLY_STYLES.includes(sp.flight);
 // loài đi đàn: chữ V hoặc đàn lỏng; n = [ít, nhiều] (chỉ loài có mô hình)

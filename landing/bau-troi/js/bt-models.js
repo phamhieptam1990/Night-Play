@@ -5,7 +5,8 @@ import { loadGLB, dropGLB, makeModel, staticGeometry } from '../../kham-pha/engi
 import { mergeStatic } from './bt-merge.js';
 import { labelGltf } from './bt-paint.js';
 import { flockGeometry } from './bt-flockgeo.js';
-import { range, activeNow, modelId } from './bt-data.js';
+import { range, activeNow, modelId, CLIP_SPEED, CLIP_KEEP } from './bt-data.js';
+import { closeLoop, smoothClip, calmClip } from '../../kham-pha/engine/fauna/kp-loop.js';
 
 const BASE = 'models/';
 // hoạt ảnh có thể đưa thân ra xa gốc (khung bao lúc nạp lấy theo tư thế nghỉ): canh lại tâm theo tư thế đang bay
@@ -30,9 +31,10 @@ export async function createStore() {
     try {
       const gltf = await loadGLB(BASE + m.file); if (MERGE.has(id) && !gltf.userData.merged) { gltf.userData.merged = mergeStatic(gltf); }
       // tệp quạ gộp đi bộ + bay trong một đoạn: chỉ cắt lấy 3 nhịp vỗ cánh
-      if (id === 'qua-den' && gltf.animations.length && !gltf.userData.cut) { gltf.userData.cut = true; gltf.animations = [THREE.AnimationUtils.subclip(gltf.animations[0], 'fly', 73, 132, 30)]; }
+      if (id === 'qua-den' && gltf.animations.length && !gltf.userData.cut) { gltf.userData.cut = true; gltf.animations = [closeLoop(THREE.AnimationUtils.subclip(gltf.animations[0], 'fly', 73, 132, 30))]; }
+      if (!gltf.userData.smooth) { gltf.userData.smooth = true; gltf.animations.forEach((c) => { smoothClip(c); if (CLIP_KEEP[id]) calmClip(c, CLIP_KEEP[id]); }); }
       if (PAINTED_MODELS.has(id)) labelGltf(gltf, m.forward);
-      const model = makeModel(gltf, { forward: m.forward, clip: CLIPS[id] });
+      const model = makeModel(gltf, { forward: m.forward, clip: CLIPS[id], speed: CLIP_SPEED[id] });
       if (model.animated) recenter(model);
       model.meta = m; model.id = id; model.gltf = gltf;
       if (keep.has(id)) cache[id] = model; else model.dispose();

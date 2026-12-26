@@ -160,7 +160,8 @@ export function createCrowd({ root, camera, quality, store, species, env }) {
           const a = t * (e.anchor ? 0.25 : 0.16) * k + e.ph, turn = Math.cos(a);
           x = e.cx + Math.sin(a) * (e.anchor ? 0.45 : Math.min(1.1, e.unit * 0.3));
           // cá quay đầu nhanh để gần như luôn thấy mặt bên
-          const face = Math.max(-1, Math.min(1, turn * (sp.move === 'swim' ? 14 : 4)));
+          // qua sin để bắt đầu và kết thúc cú quay đều êm (kẹp thẳng thì tốc độ quay đổi đột ngột)
+          const face = Math.sin(Math.max(-1, Math.min(1, turn * (sp.move === 'swim' ? 7 : 3))) * (Math.PI / 2));
           rot = -Math.PI / 2 + face * (Math.PI / 2 - 0.4);
           if (sp.move === 'swim') {
             y += Math.sin(t * 0.7 + e.ph) * 0.22 * k;

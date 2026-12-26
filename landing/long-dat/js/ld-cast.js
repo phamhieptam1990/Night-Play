@@ -30,3 +30,9 @@ export function sceneModels(sp) {
   const live = { ice: { 'voi-ma-mut': 'song-mammoth', 'ho-rang-kiem': 'song-smilodon' }, cret: { 'khung-long-bao-chua': 'song-rex', 'tam-giac-ba-sung': 'song-trice' } };
   return { main, era: live[F?.era]?.[sp.id] || null };
 }
+// nhịp vỗ cánh chậm lại (clip gốc ~7 nhịp/giây, ở 60 khung/giây nhìn thành rung)
+export const FLAP_SPEED = { 'yen-hang': 0.36, 'doi-nep-mui': 0.6, 'doi-canh-dai': 0.6, 'doi-duoi-tu-do': 0.6, 'doi-stoliczka': 0.6 };
+// con bơi có mô hình không clip: uốn thân dạng sóng (amp = phần chiều dài ở chót đuôi, hz = nhịp/giây, waves = số bước sóng trên thân)
+export const SWIM_WAVE = {
+  'kyong-mu-texas': { amp: 0.075, hz: 0.7, waves: 0.85 }, olm: { amp: 0.09, hz: 0.6, waves: 1.1 }, tiktaalik: { amp: 0.045, hz: 0.45, waves: 0.7 }
+};

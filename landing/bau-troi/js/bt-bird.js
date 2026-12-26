@@ -1,19 +1,21 @@
 // "Một con chim" để đặt vào cảnh hoặc bay cùng: mô hình có hoạt ảnh thì dùng luôn; mô hình tĩnh thì vỗ cánh bằng shader; loài tô lại màu thì gắn lớp tô.
 // makeBird(sp, store) → { obj, size(L), update(dt, t), tris } | null (chưa nạp xong). makeFlock(sp, store, n) → InstancedMesh cùng hình.
 import * as THREE from '../../kham-pha/engine/lib/three.module.min.js';
-import { modelId } from './bt-data.js';
+import { modelId, wingM } from './bt-data.js';
 import { painted, paintModel, paintMaterial, labelGeometry } from './bt-paint.js';
 
 const TIME = { value: 0 };
 export const setFlapTime = (t) => { TIME.value = t; };
-// nhịp vỗ (Hz) và biên độ theo loài: côn trùng nhanh, chim lớn chậm, chim lượn gần như giữ cánh
+// nhịp vỗ (Hz) và biên độ theo loài (mô hình tĩnh và đàn). Quá 4-5 nhịp/giây ở 60 khung/giây là nhìn như run; lượn thì cánh gần như giữ yên
 const flapOf = (sp) => {
-  if (sp.group === 'con-trung') return sp.id.startsWith('buom') ? [3, 0.6] : [14, 0.22];
-  if (sp.flight === 'luot') return [6, 0.04];
-  if (sp.flight === 'lo-lung') return [7, 0.55];
-  if (sp.flight === 'bo-nhao') return [2.2, 0.16];
-  if (sp.flight === 'luon') return [0.6, 0.1];
-  return [sp.id === 'chim-se' ? 6 : 1.8, 0.4];
+  if (sp.group === 'con-trung') return sp.id.startsWith('buom') ? [3, 0.55] : [4.5, 0.14];
+  if (sp.flight === 'luot') return [0.4, 0.01];
+  if (sp.flight === 'lo-lung') return [3.5, 0.35];
+  if (sp.flight === 'bo-nhao') return [1.4, 0.1];
+  if (sp.flight === 'luon') return [0.35, 0.04];
+  // chim vỗ: con càng to vỗ càng chậm và nông
+  const w = wingM(sp);
+  return sp.id === 'chim-se' ? [3, 0.35] : [Math.max(0.9, 2 - w * 0.45), w > 1.5 ? 0.25 : 0.38];
 };
 function flapMaterial(sp, { map, alpha }) {
   const [freq, amp] = flapOf(sp);

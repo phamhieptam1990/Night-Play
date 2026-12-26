@@ -1,4 +1,5 @@
 // Phim từng loài của Rừng Xanh "Nấp sau tán lá": bộ phim dùng chung (kham-pha/engine/cine) + cấu hình riêng của rừng.
+import { OPTS, prep } from '../rx-models.js';
 import { createCine as createFilm } from '../../../kham-pha/engine/cine/kp-cine.js';
 import { createFilmNarr } from '../../../kham-pha/engine/cine/kp-cine-narr.js';
 import { S, t, tr } from '../../../kham-pha/engine/js/kp-state.js';
@@ -30,6 +31,7 @@ export async function createCine({ root, scene, species, card, extras, more }) {
   const meta = (sp) => scene.store.meta[aliasOf(sp).model];
   const plan = (sp) => {
     const p = planOf(sp, world ? world.baseNight(!!cine?.active) : scene.night, meta(sp));
+    p.speed = OPTS[aliasOf(sp).model]?.speed;
     if (p.host) host = leafHost(spanM(sp, meta(sp)));
     return p;
   };
@@ -45,6 +47,7 @@ export async function createCine({ root, scene, species, card, extras, more }) {
       base: 'models/',
       idOf: (sp) => aliasOf(sp).model,
       lengthOf: (sp, store, m) => spanM(sp, m),
+      prepare: prep,
       custom: (sp) => (sp.id === 'dom-dom' ? { length: 1.3, make: (THREE) => fireflies(THREE) } : null),
       dress(THREE, model) { model.holder.traverse((o) => { if (o.isMesh) for (const m of [].concat(o.material)) m.userData.noCut = true; }); },
       react: (THREE, info) => world.subject(info)

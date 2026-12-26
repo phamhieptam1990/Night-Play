@@ -64,7 +64,16 @@ export function createCineUI(root, on, { ns, strings }) {
   view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
   view.addEventListener('wheel', (e) => { e.preventDefault(); on.zoom(Math.exp(e.deltaY * 0.0012)); }, { passive: false });
 
-  let cur = {}, floor = null;
+  let cur = {};
+  // đổi khung êm (hai tầng): nút ẩn/hiện, thẻ tiêu đề tan… đổi bố cục tức thì, khung máy quay không được nhảy theo; đổi cỡ màn thì theo ngay
+  let s1 = null, s2 = null, size = '';
+  // bám theo giây, không theo khung: màn 120 Hz không chạy nhanh gấp đôi (0,07 mỗi khung ở 60 Hz)
+  function ease(to, now, dt) {
+    if (!s1 || now !== size) { s1 = to.slice(); s2 = to.slice(); size = now; }
+    else { const k = 1 - Math.pow(0.93, Math.min(0.1, dt) * 60); for (let i = 0; i < to.length; i++) { s1[i] += (to[i] - s1[i]) * k; s2[i] += (s1[i] - s2[i]) * k; } }
+    const [sx, sy, ox, oy] = s2;
+    return { sx, sy, ox, oy };
+  }
   const set = (node, key, value) => { if (cur[key] !== value) { cur[key] = value; node.textContent = value; } };
   const label = (b, s) => { b.setAttribute('aria-label', s); const l = b.querySelector('.kp-cine-l'); if (l) l.textContent = s; };
   return {
@@ -96,18 +105,17 @@ export function createCineUI(root, on, { ns, strings }) {
     },
     veil(k, msg) { veil.style.opacity = k; if (msg != null) veilText.textContent = msg; },
     // phần màn còn trống cho con vật (giữa thanh trên và khối chữ, chừa thẻ thông tin nếu đang mở)
-    frame(above = 0, beside = 0) {
+    frame(above = 0, beside = 0, dt = 1 / 60) {
       const W = innerWidth, H = innerHeight, card = document.documentElement.dataset.kpCard ? document.querySelector('.kp-card') : null;
       // chừa sẵn chỗ phụ đề (kể cả lúc chưa hiện) để máy quay không giật khi phụ đề vào/ra; nút đã ẩn thì phụ đề sát đáy, cảnh được rộng thêm
       const room = prefs.subs ? (W > H && H <= 500 ? 36 : 96) : 0;
       const want = !bottom.offsetHeight ? H - 16 : (chrome.quiet ? H - 14 : bar.getBoundingClientRect().top) - room;
-      floor = floor == null || Math.abs(want - floor) > H * 0.4 ? want : floor + (want - floor) * 0.06;   // đổi khung êm
-      let t0 = chrome.quiet ? 16 : top.getBoundingClientRect().bottom, b0 = floor, l = beside, r = W;
+      let t0 = chrome.quiet ? 16 : top.getBoundingClientRect().bottom, b0 = want, l = beside, r = W;
       t0 = Math.max(t0, above);
       if (card) { const c = card.getBoundingClientRect(); if (c.width < W * 0.7) { r = c.left; b0 = bottom.offsetHeight ? b0 : H - 16;
         el.style.setProperty('--kp-side', Math.round(W - c.left) + 'px'); } else b0 = Math.min(b0, c.top); }
       const hh = Math.max(H * 0.3, b0 - t0);
-      return { sx: Math.max(0.4, (r - l) / W) * 0.9, sy: (hh / H) * 0.94, ox: W / 2 - (l + r) / 2, oy: H / 2 - (t0 + hh / 2) };
+      return ease([Math.max(0.4, (r - l) / W) * 0.9, (hh / H) * 0.94, W / 2 - (l + r) / 2, H / 2 - (t0 + hh / 2)], W + 'x' + H, dt);
     }
   };
 }

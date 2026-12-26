@@ -8,7 +8,7 @@ const EYED = new Set(['thu', 'chim', 'bo-sat', 'luong-cu']);
 
 export function createWorld({ scene, leaves, stats }) {
   const { THREE, camera } = scene.R, U = scene.look.uniforms, v = new THREE.Vector3(), c = new THREE.Vector3();
-  let prev = null, sub = null, plan = null, sp = null, t = 0, last = 0, walked = 0, eyePts = null;
+  let prev = null, sub = null, plan = null, sp = null, t = 0, walked = 0, eyePts = null;
   const target = { boost: 1, base: 0 };
   // điểm mắt ước lượng: nhóm đỉnh ở phần đầu (mũi +x), lấy tâm rồi tách sang hai bên
   function findEyes(body, box) {
@@ -44,20 +44,21 @@ export function createWorld({ scene, leaves, stats }) {
       if (scene.night !== p.night) scene.setNight(p.night);
       scene.filmStage(p.spot.y, TRUNK_X); scene.env?.showFront(false);
       leaves.close(p.night && p.hab !== 'swarm' && !!p.model, !p.model && s.id !== 'dom-dom');
-      t = 0; walked = 0; last = 0; target.boost = 1;
+      t = 0; walked = 0; target.boost = 1;
     },
     async floorReady() {},
-    ready() { leaves.open(); t = 0; last = 0; },
+    ready() { leaves.open(); t = 0; },
     // đêm: con vật giữ chút sáng theo chính màu da để không chìm vào tối
     glow: (p) => (p.night ? 0.16 : 0.03),
-    camera() {
+    camera(_dist, _plan, frameDt) {
       if (!sub || !plan) return;
-      const now = performance.now(), dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now; t += dt;
+      const dt = Math.min(0.05, frameDt); t += dt;   // cùng dt với con vật
       const body = sub.parts[0].body, root = body.parent, box = sub.box, len = sub.len, still = S.reduceMotion;
       // đi: bước ra vài giây rồi đứng lại (clip chậm gần như đứng), lâu lâu lại nhích vài bước
       if (plan.walk && !still) {
         const cyc = (t % 26), pace = t < 9 ? 1 - sm(6, 9, t) : sm(16, 17, cyc) * (1 - sm(20, 21, cyc));
-        const step = walked < Math.min(3, len * 1.5) ? pace * Math.min(1.1, len * 0.22) * dt : 0;
+        const far = Math.min(3, len * 1.5), left = Math.max(0, 1 - walked / far);   // gần hết quãng thì chậm dần, không khựng
+        const step = pace * Math.min(1.1, len * 0.22) * Math.min(1, left * 3) * dt;
         walked += step; root.position.x += Math.cos(root.rotation.y) * step; root.position.z -= Math.sin(root.rotation.y) * step;
         target.boost = plan.idle ?? 0.1 + 0.8 * pace;
       } else target.boost = plan.idle ?? (still ? 0.3 : plan.hab === 'fly' || plan.hab === 'swarm' || plan.tiny ? 1 : plan.hab === 'floor' ? 0.12 : 0.4);

@@ -71,7 +71,7 @@ export function createCine({ root, scene, species, narr, card, extras = NO_EXTRA
     phase = 'story'; ui.el.classList.remove('kp-titled'); story.begin(auto && !muted());
   }
   function setShot(i) {
-    shot = Math.min(i, plan.seq.length); clock = 0; rig.user.yaw = rig.user.pitch = 0; rig.user.zoom = 1;
+    shot = Math.min(i, plan.seq.length); clock = 0; rig.cut(); rig.user.yaw = rig.user.pitch = 0; rig.user.zoom = 1;
     if (subject?.ref) subject.ref.visible = plan.seq[shot] === 'scale';
     const group = ['wide', 'pass', 'track', 'top'].includes(plan.seq[shot] || 'loop');
     subject?.mates.forEach((m) => { m.visible = group; });
@@ -105,21 +105,24 @@ export function createCine({ root, scene, species, narr, card, extras = NO_EXTRA
     ui.title.show({ title: tr(sp.name), latin: sp.sci, line: config.titleLine(plan, sp), note: note(), hold: 4600, onDone: () => tell(token) });
   }
   // chỗ chừa cho thẻ tiêu đề (dọc: phía trên; ngang: bên trái), thu về êm khi thẻ tan
-  let above = 0, beside = 0;
+  // ease hai tầng: thẻ tan là khung bắt đầu trượt từ từ, không bật ngay ở tốc độ lớn nhất
+  let above = 0, beside = 0, a1 = 0, b1 = 0;
   function frame(dt) {
     const r = ui.title.showing && !view ? ui.title.box.getBoundingClientRect() : null, wide = innerWidth > innerHeight && innerHeight <= 500;
-    const k = total < 0.3 ? 1 : 1 - Math.exp(-dt * 1.6);
-    above += ((r && !wide ? r.bottom : 0) - above) * k; beside += ((r && wide ? r.right : 0) - beside) * k;
-    return ui.frame(above, beside);
+    const k = total < 0.3 ? 1 : 1 - Math.exp(-dt * 3.2);
+    a1 += ((r && !wide ? r.bottom : 0) - a1) * k; b1 += ((r && wide ? r.right : 0) - b1) * k;
+    above += (a1 - above) * k; beside += (b1 - beside) * k;
+    return ui.frame(above, beside, dt);
   }
-  function tick(dt, now) {
+  // đồng hồ của con vật = giây phim (total). Đừng dùng tham số `now` của cảnh: có khu truyền mili giây, nhịp sin thành nhiễu làm con vật run
+  function tick(dt) {
     const motion = still() ? 0 : 1;
     total += dt;
     veil += Math.max(-dt * 1.6, Math.min(dt * 4.5, veilTo - veil)); ui.veil(veil);
     if (ready && subject) {
       const name = plan.seq[shot] || 'loop', def = SHOTS[name], held = rig.held || !!freeze;
-      stage.update(dt, now, motion);
-      subject.update(dt, now, motion || 0.12);
+      stage.update(dt, total, motion);
+      subject.update(dt, total, motion || 0.12);
       if (!held) clock += dt;
       const dur = def.dur, u = freeze ? freeze.u : dur === Infinity ? 0 : still() ? (name === 'explore' ? 0.04 : 0.5) : Math.min(1, clock / dur);
       const f = frame(dt);
@@ -128,7 +131,7 @@ export function createCine({ root, scene, species, narr, card, extras = NO_EXTRA
       // loài cần hiện từ từ: máy quay đứng xa, bắt đầu xa hơn nữa rồi mới nhích lại
       if (plan.calm) at.fill *= still() ? 1.9 : 1.9 + 1.6 * Math.pow(Math.max(0, 1 - total / 9), 2);
       const dist = rig.place(at, subject, f, stage.floor, dt);
-      world.camera(dist, plan);
+      world.camera(dist, plan, dt);
       if (!freeze && dur !== Infinity) {
         const nextDef = SHOTS[plan.seq[shot + 1] || 'loop'];
         if ((nextDef.cut === 'fade' || still()) && clock > dur - 0.28) veilTo = 0.92;
@@ -218,7 +221,7 @@ export function createCine({ root, scene, species, narr, card, extras = NO_EXTRA
       shot(i, u) {
         if (!subject) return false;
         const n = Math.max(0, Math.min(plan.seq.length, i));
-        ui.title.hide(); above = beside = 0; ui.el.classList.remove('kp-titled');
+        ui.title.hide(); above = beside = a1 = b1 = 0; ui.el.classList.remove('kp-titled');
         setShot(n); freeze = { u }; veil = veilTo = 0; return plan.seq[n] || 'loop';
       },
       close: () => api.close(),

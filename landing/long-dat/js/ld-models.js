@@ -2,8 +2,10 @@
 // trong data/models.json (có thể ghi đè ở FWD sau khi kiểm bằng ảnh). Thiếu tệp (404) thì bỏ qua, không lỗi.
 import { loadGLB, dropGLB, makeModel } from '../../kham-pha/engine/fauna/kp-gltf.js';
 import { modelId } from './ld-data.js';
-import { LIVE } from './ld-cast.js';
+import { LIVE, SWIM_WAVE, FLAP_SPEED } from './ld-cast.js';
+import { addSwimWave } from '../../kham-pha/engine/fauna/kp-wave.js';
 import { tint } from './ld-tint.js';
+import { smoothClip } from '../../kham-pha/engine/fauna/kp-loop.js';
 
 const BASE = 'models/';
 export const FWD = {
@@ -17,6 +19,12 @@ export const FWD = {
   }; // bản đúc phiến đá: nhìn thẳng mặt phẳng
 export const ANIM = { 'song-mammoth': /Walk/, 'song-smilodon': /Trot/, 'song-bat1': /Flap/ };
 export const CLIPS = { 'chuot-dong': /Walk|Run|Idle/i };
+// clip vỗ cánh chỉ 3-4 khoá mỗi nhịp → làm mịn một lần cho mỗi tệp (trước khi tạo mixer)
+export function smoothOnce(gltf) {
+  if (gltf.userData.smooth) return;
+  gltf.userData.smooth = true;
+  gltf.animations.forEach((c) => smoothClip(c));
+}
 export async function createStore() {
   let meta = {};
   try {
@@ -38,11 +46,14 @@ export async function createStore() {
     const m = meta[id];
     if (!m) return null;
     try {
-      const gltf = await loadGLB(BASE + m.file),
-        model = makeModel(gltf, { forward: FWD[id] || m.forward, clip: CLIPS[id] || ANIM[id], speed: id === 'song-bat1' ? 1.4 : id === 'song-smilodon' ? 0.6 : 1 });
+      const gltf = await loadGLB(BASE + m.file);
+      smoothOnce(gltf);
+      const speed = id === 'song-bat1' ? 1.4 : id === 'song-smilodon' ? 0.6 : FLAP_SPEED[id];
+      const model = makeModel(gltf, { forward: FWD[id] || m.forward, clip: CLIPS[id] || ANIM[id], speed });
       model.meta = m;
       model.id = id;
       tint(model.holder, id);
+      if (SWIM_WAVE[id]) addSwimWave(model, SWIM_WAVE[id]);
       if (keep.has(id)) cache[id] = model;
       else model.dispose();
       return cache[id] || null;

@@ -14,11 +14,28 @@ void main(){
 export const COMP_FS = `varying vec2 vUv;
 uniform sampler2D tScene, tB0, tB1; uniform vec2 uBloomTexel, uSunUv;
 uniform float uBloom, uExpo, uBtTime, uFlare;
+uniform vec2 uFxaa;   // cỡ một điểm ảnh khi khử răng cưa ở đây (0 = cảnh đã có MSAA)
+// khử răng cưa theo mép (FXAA gọn): chỉ chỗ tương phản mới lấy thêm mẫu dọc theo mép
+float lum(vec3 c){ float l = dot(c, vec3(.299, .587, .114)); return sqrt(l / (1. + l)); }
+vec3 scene(){
+  vec3 m = texture2D(tScene, vUv).rgb;
+  if (uFxaa.x == 0.) return m;
+  float lM = lum(m), a = lum(texture2D(tScene, vUv - uFxaa * .5).rgb), b = lum(texture2D(tScene, vUv + vec2(uFxaa.x, -uFxaa.y) * .5).rgb),
+    c = lum(texture2D(tScene, vUv + vec2(-uFxaa.x, uFxaa.y) * .5).rgb), d = lum(texture2D(tScene, vUv + uFxaa * .5).rgb);
+  float lo = min(lM, min(min(a, b), min(c, d))), hi = max(lM, max(max(a, b), max(c, d)));
+  if (hi - lo < max(.03, hi * .1)) return m;
+  vec2 dir = vec2((c + d) - (a + b), (a + c) - (b + d));
+  dir = clamp(dir / (min(abs(dir.x), abs(dir.y)) + max((a + b + c + d) * .03, .008)), -6., 6.) * uFxaa;
+  vec3 n = (texture2D(tScene, vUv - dir * .17).rgb + texture2D(tScene, vUv + dir * .17).rgb) * .5;
+  vec3 w = n * .5 + (texture2D(tScene, vUv - dir * .5).rgb + texture2D(tScene, vUv + dir * .5).rgb) * .25;
+  float lw = lum(w);
+  return lw < lo || lw > hi ? n : w;
+}
 ${NOISE}
 vec3 soft(sampler2D t, vec2 px){ return (texture2D(t, vUv + px).rgb + texture2D(t, vUv - px).rgb + texture2D(t, vUv + vec2(px.x, -px.y)).rgb + texture2D(t, vUv - vec2(px.x, -px.y)).rgb) * .25; }
 vec3 aces(vec3 x){ return clamp((x * (2.51 * x + .03)) / (x * (2.43 * x + .59) + .14), 0., 1.); }
 void main(){
-  vec3 c = texture2D(tScene, vUv).rgb;
+  vec3 c = scene();
   if (uBloom > 0.) {
     c += (soft(tB0, uBloomTexel) * .45 + soft(tB1, uBloomTexel * 2.) * .65) * uBloom;
     // tia loé: kéo vùng sáng theo hướng mặt trời (đọc bloom nhỏ, rất rẻ)

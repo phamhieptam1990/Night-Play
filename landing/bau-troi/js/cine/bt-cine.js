@@ -4,7 +4,8 @@ import { createFilmNarr } from '../../../kham-pha/engine/cine/kp-cine-narr.js';
 import { S, t, tr } from '../../../kham-pha/engine/js/kp-state.js';
 import { route } from '../bt-audio.js';
 import { audioPrep, audioList } from '../bt-audio-url.js';
-import { modelId, wingM, range } from '../bt-data.js';
+import { modelId, wingM, range, CLIP_KEEP } from '../bt-data.js';
+import { smoothClip, calmClip } from '../../../kham-pha/engine/fauna/kp-loop.js';
 import { zoneAt } from '../bt-zones.js';
 import { planOf } from './bt-cine-config.js';
 import { createWorld } from './bt-cine-world.js';
@@ -34,6 +35,7 @@ export async function createCine({ root, scene, species, zones, card, extras, mo
     veilText: (p) => t('bt.cine.climb', { m: num(Math.round(p.depth)) }),
     models: {
       base: 'models/', idOf: (sp) => modelId(sp), lengthOf: (sp) => wingM(sp), deform, dress,
+      prepare: (gltf, id) => gltf.animations.forEach((c) => { smoothClip(c); if (CLIP_KEEP[id]) calmClip(c, CLIP_KEEP[id]); }),
       react: (THREE, info) => { lead = info.parts[0].body.parent; return world.subject(info); }
     },
     stage: {

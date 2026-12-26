@@ -12,7 +12,7 @@ export function createWorld({ scene, subjectRef }) {
   const { camera } = scene.R, env = scene.env, wisps = createWisps(scene.R.scene, camera), garden = createGarden(scene.R.scene);
   const wade = createWade(scene.R.scene);
   let set = null;   // 'day' = vườn hoa, 'night' = đêm sương, null = cảnh đất/biển/núi chung
-  let prev = null, plan = null, sub = null, psi = 0, clock = 0, last = 0;
+  let prev = null, plan = null, sub = null, psi = 0, clock = 0;
   // đặt trời, đất, mây theo độ cao + hướng của cảnh phim
   function face(a) { psi = a; env.drift(0, 0, psi); scene.look.setHeading(psi); }
   return {
@@ -20,7 +20,7 @@ export function createWorld({ scene, subjectRef }) {
     remember() { prev = { h: scene.height, night: scene.night, x: env.pos.x, z: env.pos.z }; },
     reset() { sub = null; plan = null; },
     enter(p) {
-      plan = p; clock = 0; last = 0;
+      plan = p; clock = 0;
       scene.film(true);
       if (scene.night !== p.night) scene.setNight(p.night);
       scene.snap(p.depth);
@@ -38,9 +38,9 @@ export function createWorld({ scene, subjectRef }) {
     ready() { if (!plan.model) env.hideGround(true);   // phim ảnh phủ kín: khỏi vẽ đất, cây, mây phía dưới
       wisps.show(!!subjectRef() && !set && !plan.stand, plan.night, plan.depth > 150); },
     glow: (p) => (p.night ? 0.12 : 0),
-    camera(dist) {
+    camera(dist, _plan, frameDt) {
       const root = subjectRef(); if (!root || !plan) return;
-      const now = performance.now(), dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
+      const dt = Math.min(0.05, frameDt);   // cùng dt với con vật, không thì nền và con vật lệch nhau từng khung
       const still = !!S.reduceMotion; clock += still ? 0 : dt;
       if (plan.stand) { env.hideGround(true); wade.frame(still ? 0 : dt, root, camera, dist, plan.stand, clock); return; }
       // cả đàn lượn: chim lượn nghiêng rõ và lâu, chim vỗ nghiêng nhẹ

@@ -2,11 +2,24 @@
 // Cây/lá của cảnh nằm ở env/ (js/env); các cay-*.glb cũ không còn được vẽ. Kho vẫn đọc models.json để lấy ghi công + tỉ lệ.
 import { loadGLB, dropGLB, makeModel } from '../../kham-pha/engine/fauna/kp-gltf.js';
 import { aliasOf, presentAt } from './rx-alias.js';
+import { AnimationUtils } from '../../kham-pha/engine/lib/three.module.min.js';
+import { prepClips } from '../../kham-pha/engine/fauna/kp-loop.js';
 
 const BASE = 'models/';
 // clip hoạt ảnh chọn theo tên (mặc định lấy clip bơi/đầu tiên dùng được)
 export const OPTS = { 'tinh-tinh': { clip: /^walk$/i }, 'voi-chau-a': { clip: /\|walk\|/i }, 'voi-rung-chau-phi': { clip: /\|walk$/i }, 'ca-sau-xiem': { clip: /^walk/i },
-  'tu-can-toco': { clip: /flying/i }, 'vet-do-ara': { clip: /fly/i }, 'ho-siberia': { clip: /^walk$/i }, 'gau-nau': { speed: 1 }, 'ho-mang-chua': { clip: /^IdleLoop$/ } };
+  'tu-can-toco': { clip: /flying/i, speed: 0.7 }, 'vet-do-ara': { clip: /fly/i, speed: 0.55 }, 'ho-siberia': { clip: /^walk$/i }, 'gau-nau': { speed: 1 }, 'ho-mang-chua': { clip: /^IdleLoop$/ },
+  // vỗ cánh: clip gốc quá nhanh, ở 60 khung/giây nhìn thành rung
+  'chao-mao': { speed: 0.36 }, 'khuou-mao-trang': { speed: 0.36 }, 'dai-bang-dau-trang': { speed: 0.4 } };
+// clip hở (tư thế cuối khác tư thế đầu): trộn đoạn cuối về đầu để không giật mỗi vòng
+export const OPEN_LOOP = new Set(['kien-vang', 'tu-can-toco', 'dai-bang-dau-trang', 'voi-chau-a']);
+// tệp gộp cả cuộn hoạt cảnh (kiến: 76 giây gồm đi, cắn, lăn, chết; gốc dời hàng trăm đơn vị giữa các đoạn nên con vật nhảy chỗ,
+// lộn người): chỉ giữ một nhịp bước tại chỗ. Số = khung đầu, khung cuối ở 30 khung/giây.
+const CUT = { 'kien-vang': [0, 33] };
+export function prep(gltf, id) {
+  if (CUT[id] && !gltf.userData.prepped) gltf.animations = [AnimationUtils.subclip(gltf.animations[0], 'walk', ...CUT[id], 30)];
+  prepClips(gltf, { loop: OPEN_LOOP.has(id) });
+}
 
 export async function createStore() {
   let meta = {};
@@ -16,7 +29,8 @@ export async function createStore() {
   async function run(id) {
     const m = meta[id]; if (!m) return null;
     try {
-      const gltf = await loadGLB(BASE + m.file), model = makeModel(gltf, { forward: m.forward, ...(OPTS[id] || {}) });
+      const gltf = await loadGLB(BASE + m.file); prep(gltf, id);
+      const model = makeModel(gltf, { forward: m.forward, ...(OPTS[id] || {}) });
       model.meta = m; model.id = id;
       if (keep.has(id)) cache[id] = model; else model.dispose();
       return cache[id] || null;
