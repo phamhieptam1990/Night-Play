@@ -1,0 +1,17 @@
+/* Trang Tài liệu và video: phần chung. Ba màn ở tl-rap.css, tl-san.css, tl-ke-sach.css.
+   Ba mảng nền lớn, ranh giới lượn sóng (mep-song.css): rạp = đậm, video dạy nuôi = trắng ngà, kệ sách = vàng bơ, rồi nguồn và chân trang (đổi ở đây là đổi cả trang). */
+.tr-tai-lieu { --tang-rap: var(--sau); --tang-sang: var(--nga-am); --tang-ke: var(--nen-nhan); }
+.tl-day, .tl-sach { position: relative; padding: 3rem var(--le) 2.5rem; }
+.tl-day.cl-sang { background: var(--tang-sang); }
+.tl-rong { max-width: 75rem; margin: 0 auto; }
+.tl-day h2, .tl-sach h2 { font-size: clamp(1.75rem, 1rem + 2.6vw, 3rem); line-height: 1.15; margin: 0 0 .25rem; }
+.tl-luu { max-width: 70ch; margin: 0 0 1rem; }
+.vd-cau, .tl-duong p, .tl-ds p { text-wrap: pretty; }
+.vd figcaption b, .tl-ds h3 { text-wrap: balance; }
+.tl-ghi { font-weight: 700; }
+.tr-tai-lieu .nguon { padding-top: 1rem; }
+/* máy tính: chữ mô tả không dưới 1.125rem */
+@media (min-width: 62em) {
+  .tr-tai-lieu :is(.tl-luu, .vd-cau, .vd-kenh, .tl-ds p, .tl-sach .tl-rong > p) { font-size: 1.125rem; }
+  .tr-tai-lieu .tl-mo-chu p { font-size: clamp(1.125rem, .9rem + .4vw, 1.3125rem); }
+}

@@ -1,5 +1,6 @@
 // Thư viện hạng nhì (boong C): ~15 x 12 m, ốp gỗ sồi sáng, tủ sách kính đầy sách (gáy màu InstancedMesh) hai tường, bàn đọc có đèn chụp xanh, ghế bành da, thảm xanh, cửa sổ mạn.
 // places.json: phòng sáng, có tủ sách và bàn đọc. Dựng thủ tục.
+import { markSeats } from './tt-int-seats.js';
 import { make3 } from './tt-int-kit3.js';
 
 const OX = -34,
@@ -35,6 +36,7 @@ export function build(THREE, ctx) {
     });
   });
   K.inst(ch, M.leather, seats);
+  markSeats(K, seats, 0.49, true);
   lp.forEach(([x, y, z]) => {
     K.cyl(0.02, 0.02, 0.35, 5, M.brass, x, y, z);
     K.cyl(0.07, 0.14, 0.12, 12, M.green, x, y + 0.35, z);

@@ -1,4 +1,5 @@
 // Sheet thông tin quốc gia (3 nấc như thẻ thiên thể): cờ, tên, tóm tắt Wikipedia, 4 widget, danh sách chi tiết, bản đồ nước, nút Đặt chân.
+import { foldButton, scrolledAt, syncFold } from './vt-ui-fold.js';
 import { h, icon } from './vt-ui-dom.js';
 import { S, t, tr, onLang } from './vt-ui-state.js';
 import { loadCountries, panoFor } from './vt-countries-data.js';
@@ -55,24 +56,25 @@ function render() {
   const body = h('div', { class: 'vt-card-body' }, head, act, sum, src, tiles, placeGroup(c, onPlaces, dupOfSpots(spotsOf(data, c.id))), panoGroup(data, c), more);
   const grip = h('button', { class: 'vt-grip', type: 'button', 'aria-label': t('a11y.sheetDrag'), onclick: () => { if (!el._swallow) dt.cycle(); } }, h('span'));
   const nav = h('div', { class: 'vt-card-nav', 'aria-hidden': 'true' }, tr(c.name));
-  body.addEventListener('scroll', () => { el.dataset.scrolled = body.scrollTop > 40 ? '1' : '0'; }, { passive: true });
-  el.replaceChildren(grip, nav, body); el.dataset.scrolled = '0'; el.setAttribute('aria-label', t('ctry.sheet', { name: tr(c.name) }));
-  syncMore(dt.idx); body.querySelectorAll('.vt-tv[data-to]').forEach((n) => countUp(n, +n.dataset.to, n._fmt));
+  body.addEventListener('scroll', () => { el.dataset.scrolled = body.scrollTop > scrolledAt() ? '1' : '0'; }, { passive: true });
+  el.replaceChildren(grip, nav, foldButton(), body); el.dataset.scrolled = '0'; el.setAttribute('aria-label', t('ctry.sheet', { name: tr(c.name) }));
+  syncFold(); syncMore(dt.idx); body.querySelectorAll('.vt-tv[data-to]').forEach((n) => countUp(n, +n.dataset.to, n._fmt));
   clearInterval(timer); const tick = body.querySelector('.vt-ltime'); if (tick) timer = setInterval(() => { if (document.hidden) return; tick._tick(); }, 15000);
   requestAnimationFrame(() => dt.refresh());
 }
 function syncMore(i) { if (moreBtn) { const open = i === 2; moreBtn.setAttribute('aria-expanded', String(open)); moreBtn.firstChild.textContent = open ? t('ctry.less') : t('ctry.more'); } }
 function show(id) {
   const fresh = id !== curId; curId = id; el.hidden = false; document.documentElement.dataset.vtCard = '1'; document.documentElement.dataset.vtCountry = '1'; render();
-  if (fresh) { el.classList.remove('vt-in'); void el.offsetWidth; el.classList.add('vt-in'); dt.set(1, true); }
+  if (fresh) { el.classList.remove('vt-in'); void el.offsetWidth; if (!el.inert) el.classList.add('vt-in'); dt.set(1, true); }
 }
-function hide() { curId = null; clearInterval(timer); if (!el) return; el.hidden = true; el.classList.remove('vt-in'); if (document.documentElement.dataset.vtCountry) { delete document.documentElement.dataset.vtCountry; delete document.documentElement.dataset.vtCard; } }
+function hide() { curId = null; clearInterval(timer); if (!el) return; el.hidden = true; el.classList.remove('vt-in'); if (document.documentElement.dataset.vtCountry) { delete document.documentElement.dataset.vtCountry; delete document.documentElement.dataset.vtCard; } syncFold(); }
 
 export async function initCountry(root) {
   data = await loadCountries();
   initWalkUi(root);
   el = h('aside', { class: 'vt-card vt-ccard', id: 'vt-country', 'data-float-panel': true, 'data-detent': '1', hidden: true }); root.append(el);
   dt = initDetents(el, syncMore);
+  window.addEventListener('vt:ccard-peek', () => { if (curId) dt.set(0); });
   const hint = h('div', { class: 'vt-ehint', role: 'status', hidden: true }, h('span')); root.append(hint);
   const credit = h('div', { class: 'vt-pcredit', hidden: true }); root.append(credit); let hintT = 0;
   const showHint = (on) => { clearTimeout(hintT); hint.hidden = !on; if (on) { hint.firstChild.textContent = t('ctry.hint'); hint.classList.remove('vt-in'); void hint.offsetWidth; hint.classList.add('vt-in'); hintT = setTimeout(() => { hint.hidden = true; }, 7000); } };

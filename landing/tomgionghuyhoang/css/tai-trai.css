@@ -1,0 +1,43 @@
+/* Trang chủ, chương "Tại trại": một ảnh cổng lớn rồi lưới ảnh cùng cỡ, khe đều. Ảnh rõ, không tan mờ.
+   Chú thích nào cũng đứng ngay DƯỚI ảnh của nó, giữa hai hàng là một dải nước. */
+.tai-trai { background: var(--sau); color: var(--sang); overflow: hidden; --khe: .5rem;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem var(--khe); padding: 0 var(--khe) calc(var(--mep-cao) + 1.25rem); }
+.tt-n1, .tt-n2 { display: contents; }
+.tt-chu { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: .5rem; }
+.tt-chu h2 { margin: 0 0 .5rem; }
+.tt-chu p { margin: 0; }
+.tai-trai figure { display: flex; flex-direction: column; margin: 0; min-width: 0; }
+.tai-trai figure img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; -webkit-mask-image: none; mask-image: none; }
+.tai-trai figcaption { padding: .35rem .25rem 0; font-size: .875rem; line-height: 1.35; color: var(--sang); }
+/* ảnh cổng: kín bề ngang, đứng đầu để mép sóng cắt */
+.tai-trai .t1 { order: -1; grid-column: 1 / -1; margin: 0 calc(-1 * var(--khe)); }
+.tai-trai .t1 img { aspect-ratio: 540 / 340; }
+.tai-trai .t1 figcaption { padding-inline: var(--le); }
+.tai-trai .t2 img { object-position: 50% 62%; }
+/* iPad đứng: ba cột */
+@media (min-width: 40em) {
+  .tai-trai { --khe: .75rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tai-trai figcaption { font-size: .9375rem; }
+}
+/* máy tính, iPad ngang: hai hàng, ảnh cùng hàng cao bằng nhau, tràn hai mép màn */
+@media (min-width: 52em) {
+  .tai-trai { display: block; padding: 0 0 calc(var(--mep-cao) + 1.5rem); }
+  .tt-n1, .tt-n2 { display: flex; align-items: flex-start; gap: var(--khe); }
+  .tt-n1 { --cao: min(31vw, 27.5rem); margin-bottom: 1.75rem; }
+  .tt-n2 { --cao: min(40vw, 36rem); }
+  .tt-chu { flex: none; align-self: stretch; max-width: 24rem; padding: 2.5rem var(--le); }
+  .tt-chu h2 { white-space: nowrap; }
+  .tt-chu p { max-width: 16rem; }
+  .tai-trai .t1 { order: 0; margin: 0; flex: 7 1 0; }
+  .tai-trai .t7 { flex: 4 1 0; }
+  .tai-trai :is(.t2, .t3, .t6) { flex: 1 1 0; }
+  .tai-trai .t4 { flex: none; }
+  .tai-trai .t6 { order: 1; }
+  .tai-trai figure img { height: var(--cao); aspect-ratio: auto; }
+  .tai-trai .t4 img { width: auto; aspect-ratio: 642 / 945; }
+  .tai-trai .t4 figcaption { width: 0; min-width: 100%; }
+  .tai-trai figcaption, .tai-trai .t1 figcaption { padding: .4rem .75rem 0; }
+  .tai-trai .t2 img { object-position: 50% 64%; }
+  .tai-trai .t3 img { object-position: 50% 55%; }
+  .tai-trai .t6 img { object-position: 50% 45%; }
+}

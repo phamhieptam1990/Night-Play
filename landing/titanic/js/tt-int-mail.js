@@ -1,4 +1,5 @@
 // Phòng phân loại thư (Sorting room, boong G): ~10 x 8 m, kệ ô thư hai tường (hàng trăm ô nhỏ), bàn phân loại, bao thư (bao tải) xếp trên pallet, nhân viên bưu điện, đèn vàng yếu. Dựng thủ tục.
+import { markPost } from './tt-int-seats.js';
 import { make3 } from './tt-int-kit3.js';
 
 const OX = 70,
@@ -39,7 +40,7 @@ export function build(THREE, ctx) {
   for (let i = 0; i < 18; i++) sk.push([-HX + 1.3 + (i % 3) * 0.7, 0.09 + ((i / 3) | 0) * 0.28, 2.5 - ((i / 3) | 0) * 0.07 - (i % 2) * 0.1, (i % 4) * 0.3, 1]);
   K.inst(new T.CylinderGeometry(0.3, 0.3, 0.55, 8), X.sack, sk.map((p) => [p[0], p[1] + 0.2, p[2], p[3], 1]).slice(0, 18));
   K.box(2.4, 0.14, 1.8, M.pine, -HX + 1.9, 0, 2.55);
-  K.figures([[-0.6, 0, 1.0, 3.1], [3.4, 0, -1.0, 0.3], [-3.6, 0, -1.0, 3.5]].slice(0, low ? 2 : 3), 'c', X.crew);
+  [[-2.2, 0.82, 3.14], [2.2, -0.82, 0], [-2.6, -0.82, 0]].slice(0, low ? 2 : 3).forEach(([x, z, ry]) => markPost(K, x, 0, z, ry, 'c', 'cook'));
   K.door('ml-up', 'boong-hang-ba', HX - 0.05, 0, 0, -1, 0, M.pine);
   K.sdoor('ml-wt', 'khoang-kin', -HX + 0.12, 0, 0.5, 1, 0, true);
   K.sign('SORTING ROOM', HX - 0.2, 2.15, 0, -1, 0, 0.9, 0.22, '#e6dcc0');

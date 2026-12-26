@@ -55,7 +55,7 @@ for (const k of letterKeys) {
 for (const ch of LETTERS) { add("Tô theo chữ cái " + ch); add("Tô theo bạn " + ch + " nhé! Dùng ngón tay vẽ."); add("Bạn " + ch + " đâu nào?"); }
 /* câu ghép "b + a = ?" (lang/gen-vi.js syllable_blend) đọc qua js/speak.js thành "b cộng a bằng" */
 const VOW = require("../../learn/lang-skills.js").DATA.vowelsOf;
-for (const [k, vs] of Object.entries(VOW)) for (const v of vs.split(" ")) add(k + " cộng " + v + " bằng", V.spoken(k + " cộng " + v + " bằng", "vi").replace(/,/g, "").replace(/ bằng$/, ", bằng mấy?"));
+for (const [k, vs] of Object.entries(VOW)) for (const v of vs.split(" ")) add(k + " cộng " + v + " bằng", V.spoken(k + " cộng " + v + " bằng", "vi").replace(/,/g, "").replace(/ bằng$/, ", đọc bằng gì?"));
 /* đọc đề lớp 1 (lang/gen-vi.js vi1_blend) */
 const D = require("../../learn/lang-skills.js").DATA;
 for (const g of D.v1Ghep) add(D.v1Ten[g[0]] + " ghép với vần " + g[1] + " thành tiếng nào?");

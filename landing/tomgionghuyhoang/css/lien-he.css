@@ -1,0 +1,86 @@
+/* Liên hệ: ba phần, mỗi phần hai mảng (ảnh/màu), đổi bên nhau; ranh giới ngang là mép sóng, ranh giới dọc thẳng.
+   Máy dọc: hai mảng chồng trên/dưới. --canh: mép logo ở máy tính. */
+.lh-mo, .lh-duong, .lh-dat { --canh: max(var(--le), calc(50vw - 37.5rem)); --chia: min(45rem, 50%); position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
+.lh-mo figure, .lh-duong figure { margin: 0; }
+.lh-mo .anh-that, .lh-duong .anh-that { display: block; width: 100%; object-fit: cover; background: none; }
+
+/* 1. biển hiệu để nguyên, không phủ, không mờ, chiếm trọn mảng tới mép sóng; chữ (cả chú thích) nằm ở mảng đậm */
+.lh-mo { min-height: 100vh; min-height: 100svh; grid-template-rows: auto 1fr; padding-top: var(--dau-cao); }
+.lh-bien { min-width: 0; }
+.lh-bien .anh-that { height: 100vw; max-height: 42vh; max-height: 42svh; object-position: 50% 10%; }
+.lh-chu { margin: .5rem 0 0; max-width: 36ch; font-size: .9375rem; line-height: 1.45; color: var(--sang2); }
+.lh-ten { align-self: center; min-width: 0; padding: 1rem var(--le) calc(var(--day) + .5rem); }
+.lh-ten h1 { margin: 0 0 .5rem; font-size: clamp(2rem, 1rem + 5vw, 5.5rem); line-height: 1.1; letter-spacing: -.035em; }
+/* tựa đúng màu vật: biển xanh, chữ trắng; mỗi cụm không bẻ dòng */
+.lh-ten h1 span:not(.an) { white-space: nowrap; }
+.lh-ten h1 .lh-vang { color: var(--kem); }
+.lh-ten h1 .lh-xanh { color: var(--bien-xanh); }
+.lh-ten h1 .lh-trang { color: var(--trang); }
+.lh-goi { display: flex; flex-direction: column; margin: 0 0 .5rem; }
+.lh-goi a.lh-so { display: inline-flex; align-items: center; gap: .3em; align-self: flex-start; min-height: 3.5rem; max-width: 100%; font-size: min(clamp(2.5rem, 11.5vw, 5.5rem), 12vw); font-weight: 800;
+  letter-spacing: -.02em; line-height: 1.1; color: var(--kem); text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lh-goi a.lh-so:hover, .lh-goi a.lh-so:focus-visible { color: var(--trang); }
+.lh-goi .ic { flex: none; width: .65em; height: .65em; fill: currentColor; stroke: none; }
+.lh-zalo { margin: 0 0 .5rem; }
+.lh-ten .mang { max-width: 26rem; }
+
+/* 2. đường tới trại: mảng ngà có địa chỉ lớn, mảng kia là đường vào trại */
+.lh-duong h2, .lh-dat h2 { margin: 0 0 1rem; font-size: clamp(2.25rem, 1rem + 3.9vw, 4.5rem); line-height: 1.1; letter-spacing: -.035em; }
+.lh-duong-chu { min-width: 0; padding: 3.5rem var(--le) 2.5rem; }
+.lh-duong-chu > p { max-width: 36rem; }
+.dc-cu { font-size: clamp(min(1.75rem, 8vw), 1rem + 2.4vw, 3rem); font-weight: 700; line-height: 1.25; color: var(--tua); }
+.lh-loi { min-width: 0; height: 125vw; max-height: 85vh; max-height: 85svh; }
+.lh-loi .anh-that { height: 100%; object-position: 50% 68%; }
+
+/* 3. soạn tin: bao tôm trên nền nước có nắng, ô nhập trên mảng vàng bơ */
+.lh-tui { display: grid; place-items: center; min-width: 0; padding: 3.5rem var(--le) 1.5rem; background: center top / cover no-repeat var(--anh-nen-doc, url(../img/kit/nen-doc.webp)); }
+.lh-tui .kit { width: auto; height: auto; max-width: min(100%, 34rem); max-height: 46vh; max-height: 46svh; filter: drop-shadow(14px 22px 18px color-mix(in srgb, var(--toi) 55%, transparent)); }
+.lh-hoi.lh-hoi { min-width: 0; padding: 3rem var(--le) 3.5rem; }
+.lh-dat form, .lh-dat p.ghi { max-width: 32rem; }
+.lh-dat label { display: block; margin-top: 1rem; font-weight: 700; }
+.lh-dat input { display: block; box-sizing: border-box; width: 100%; min-height: 3.25rem; margin-top: .25rem; padding: 0 .75rem; border: 2px solid color-mix(in srgb, var(--muc) 55%, transparent); border-radius: 12px;
+  background: var(--nga-am); color: var(--muc); font: 700 1.25rem BVP, system-ui, sans-serif; }
+.lh-dat input:focus-visible { outline: 3px solid var(--rung); outline-offset: 2px; }
+.lh-dat .nut { margin-top: 1.5rem; }
+.lh-dat .da-chep { min-height: 1.6em; margin: .75rem 0 0; font-weight: 700; }
+
+/* màn chia đôi: máy tính, iPad ngang, điện thoại ngang */
+@media (min-width: 52em), (orientation: landscape) and (min-width: 40em) {
+  .lh-mo, .lh-duong, .lh-dat { grid-template-columns: minmax(0, var(--chia)) minmax(0, 1fr); }
+  /* ảnh biển vuông: màn đầu không cao quá bề ngang cột ảnh, khỏi xén chữ trên biển */
+  .lh-mo { grid-template-rows: min(calc(100vh - var(--dau-cao)), min(45rem, 50vw)); grid-template-rows: min(calc(100svh - var(--dau-cao)), min(45rem, 50vw)); min-height: 0; }
+  .lh-bien { position: relative; min-height: 0; }
+  .lh-bien .anh-that { position: absolute; inset: 0; height: 100%; max-height: none; object-position: 50% 12%; }
+  .lh-ten { padding: 1rem clamp(1.5rem, 4vw, 4rem) calc(var(--day) + 1rem); }
+  .lh-ten h1 { font-size: clamp(2rem, min(5vw, 10vh), 5rem); }
+  .lh-goi a.lh-so { font-size: clamp(2rem, min(5.6vw, 12vh), 5.25rem); }
+  .lh-duong-chu { align-self: center; padding: 4rem 3rem 4rem var(--canh); }
+  .lh-loi { height: auto; max-height: none; min-height: max(30rem, min(48rem, 92vh)); position: relative; }
+  .lh-loi .anh-that { position: absolute; inset: 0; }
+  .lh-tui { padding: 3rem 2rem 3rem var(--canh); }
+  .lh-tui .kit { max-height: min(70vh, 40rem); }
+  .lh-hoi.lh-hoi { padding: 4rem var(--le) 4rem clamp(1.5rem, 4vw, 4rem); }
+}
+@media (orientation: landscape) and (max-height: 34em) {
+  .lh-ten h1 { font-size: 1.75rem; }
+  .lh-goi a.lh-so { font-size: 2rem; min-height: 3rem; }
+  .lh-goi span { font-size: 1rem; }
+  .lh-chu { font-size: .8125rem; margin-top: .25rem; }
+}
+@media (orientation: portrait) and (max-height: 40em) {
+  .lh-bien .anh-that { max-height: 30svh; }
+  .lh-chu { font-size: .8125rem; margin-top: .25rem; }
+  .lh-ten { padding-top: .5rem; }
+  .lh-ten h1 { font-size: 1.625rem; margin-bottom: .25rem; }
+  .lh-goi { margin-bottom: .25rem; }
+  .lh-goi span { font-size: .9375rem; }
+  .lh-zalo { margin-bottom: 0; }
+  .lh-zalo .nut { min-height: 2.75rem; }
+}
+/* máy tính: thanh đầu cùng mép với các trang khác */
+@media (min-width: 68em) { body.tr-lien-he .dau { padding: 0 max(var(--le), calc((100% - 75rem) / 2)); } }
+/* màu theo bộ: bộ xanh lá có --nuoc ngả lam nên lấy xanh lá; số nguồn, liên kết trên nền sáng theo màu tựa */
+:root[data-mau="la"] .tr-lien-he .tang-trang { --nuoc: var(--mat); }
+.tr-lien-he .tang-trang.tang-trang { --nhan: var(--tua); --lk: var(--tua); }
+.tr-lien-he .tang-trang.tang-bo { --nuoc: var(--tua); }
+.tr-lien-he main .tang-trang a:not(.nut) { --lk: var(--tua); }

@@ -5,7 +5,7 @@
 const fs = require("fs"), path = require("path");
 const { ogSection } = require("./og-section.js");
 const SITE = "https://nightplay.vn";
-const SKIP = /^(admin|shared|help|join|passcheck|voice|restricted|nightpass|gioi-thieu|moi|hoc|en|ngoaingu|index)(\.html|\/|$)/;   // đã có SEO riêng hoặc không công khai
+const SKIP = /^(admin|shared|help|join|passcheck|voice|restricted|nightpass|gioi-thieu|moi|hoc|en|ngoaingu|tomgionghuyhoang|index)(\.html|\/|$)/;   // đã có SEO riêng hoặc không công khai
 const SEC = {
   popplay: { vi: "Pop Play", d: "Pop Play: game ngắn, an toàn, không quảng cáo cho bé. Học chữ, số, màu, nhịp trong vài phút." },
   cozyplay: { vi: "Night Play", d: "Night Play: game ngắn một màn hình để xả stress sau giờ làm. Không quảng cáo, không theo dõi cá nhân." },

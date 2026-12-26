@@ -42,7 +42,7 @@ const SIZES = [[375, 553], [390, 664]].filter(([w]) => !opt('w', '') || String(w
     await p.setViewport({ width: w, height: h, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
     try {
       await p.goto(BASE + '/vu-tru/?nointro=1&q=low', { waitUntil: 'load', timeout: 60000 }); await sleep(3000);
-      await p.addStyleTag({ content: '.vt-ui2{opacity:1!important;pointer-events:auto!important;transition:none!important}' });
+      await p.addStyleTag({ content: '.vt-ui2{opacity:1!important;pointer-events:auto!important;transition:none!important}body.vt-cine-on .vt-ui2>:not(.vt-vsub){opacity:1!important;visibility:visible!important;pointer-events:auto!important}' });
       await STATES[name](p); if (SHOT) await p.screenshot({ path: `${SHOT}/${w}x${h}-${th}-fs${fsz}-${name}.png` });
       const cr = (await p.evaluate(cm)).filter((x) => x.ok === false), lr = await p.evaluate(ml);
       for (const f of cr.slice(0, 6)) { bad++; console.log('✗ contrast ' + tag + ' ' + f.k + '<' + f.need + ' ' + f.label); }

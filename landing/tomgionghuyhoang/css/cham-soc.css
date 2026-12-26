@@ -1,0 +1,80 @@
+/* Chăm sóc: màn đầu; ảnh trại; thước đo nước; ngọt hoá; thức ăn (lịch 24 ngày ở css/cs-lich.css) */
+.cs-au { position: absolute; z-index: -1; top: calc(var(--dau-cao) + 2%); left: -4vw; width: 108vw; filter: drop-shadow(0 18px 28px color-mix(in srgb, var(--sau) 55%, transparent)); }
+.cs-mo h1 { max-width: none; font-size: clamp(min(2rem, 9vw), 1rem + 4vw, 4.5rem); }
+.cs-mo h1 b { display: block; font-size: clamp(min(4.5rem, 21vw), 23vw, 13rem); line-height: 1.02; letter-spacing: -.055em; color: var(--nhan); white-space: nowrap; }
+
+/* ảnh thật trên mảng vàng bơ: khu tôm mẹ là ảnh chính, ca tôm con đi kèm; ảnh rõ trọn, không tan mờ, chú thích nằm dưới ảnh */
+.cs-that { position: relative; padding: 3.5rem 0 calc(var(--mep-cao, 40px) + 1.5rem); }
+.cs-that h2 { margin: 0 0 1.25rem; padding: 0 var(--le); font-size: clamp(2.25rem, 1rem + 3.9vw, 4.5rem); line-height: 1.08; }
+.cs-that figure { margin: 0; }
+.cs-that .anh-that { display: block; width: 100%; max-width: none !important; object-fit: cover; background: none; }
+.cs-that .t1 .anh-that { aspect-ratio: 4 / 5; height: auto; object-position: 50% 55%; }
+.cs-that .t2 .anh-that { aspect-ratio: 642 / 945; height: auto; }
+.cs-that figcaption { padding: .5rem var(--le) 0; color: var(--mo-ta); font-size: 1.125rem; font-weight: 700; line-height: 1.45; }
+.cs-that .t2 { margin-top: 1.25rem; }
+
+/* thước đo nước trên mảng nước sâu: bảy vòng cùng cỡ, lớn, thẳng hàng; máy tính coi trọn trong một màn */
+.cs-nuoc { padding: 3.5rem var(--le) calc(var(--mep-cao, 40px) + 2rem); }
+.cs-nuoc > :not(.mep-song) { max-width: 75rem; margin-left: auto; margin-right: auto; }
+.cs-vong { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1rem; margin-top: 1.5rem; margin-bottom: 1.5rem; }
+.cs-vong .bd-vong, .cs-vong .bd-vong.bd-lon, .cs-vong .bd-vong.bd-nho { width: 100%; max-width: 13rem; margin: 0; justify-self: center; }
+.cs-nuoc .ghi { color: var(--sang2); font-size: 1.125rem; }
+@media (min-width: 52em) {
+  .cs-vong { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem 2rem; }
+  .cs-vong .bd-vong, .cs-vong .bd-vong.bd-lon, .cs-vong .bd-vong.bd-nho { max-width: min(16rem, 30svh); }
+}
+
+/* ngọt hoá: chữ một bên, bể đang xả nước ngọt một bên; dải nước đổi dần trong 12 giờ */
+.cs-ngot { display: grid; gap: 1.5rem; padding: 3.5rem var(--le) calc(var(--mep-cao, 40px) + 2rem); }
+.cs-ngot-chu { width: 100%; max-width: 75rem; margin: 0 auto; }
+.cs-ngot h2 { font-size: clamp(2rem, 1rem + 2.6vw, 3.5rem); line-height: 1.12; margin-top: 0; }
+.cs-ngot .to { display: block; color: var(--tu-khoa); font-size: 2em; line-height: 1.05; }
+.cs-dai { height: 14px; border-radius: 99px; margin: 1.5rem 0 .5rem; background: linear-gradient(90deg, var(--rung), var(--trang)); }
+.cs-gio { display: flex; justify-content: space-between; margin-bottom: .75rem; }
+.cs-gio i { width: 5px; height: 5px; border-radius: 50%; background: var(--sang2); }
+.cs-hai { display: flex; justify-content: space-between; gap: 1rem; font-weight: 700; margin-bottom: 1.25rem; }
+.cs-ngot p:not(.cs-hai) { font-size: 1.25rem; }
+.cs-be img { display: block; width: min(100%, 34rem, 80svh); height: auto; margin: 0 auto; filter: drop-shadow(10px 16px 14px color-mix(in srgb, var(--muc) 28%, transparent)); }
+@media (min-width: 52em) {
+  .cs-ngot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: center; padding-left: max(var(--le), calc(50% - 37.5rem)); padding-right: max(var(--le), calc(50% - 37.5rem)); }
+  .cs-ngot-chu { margin: 0; }
+}
+
+/* thức ăn tháng đầu: một biểu đồ gọn 28 ngày */
+.cs-an { display: grid; gap: 2rem; padding: 5rem var(--le) 4.5rem; }
+.cs-an > :not(svg, .mep-song) { max-width: 75rem; width: 100%; margin: 0 auto; }
+.cs-an .di { display: flex; width: max-content; max-width: 100%; }
+
+@media (orientation: portrait) and (max-height: 40em) {
+  .cs-mo { padding-top: 4rem; }
+  .cs-mo h1 b { font-size: clamp(3.5rem, 18vw, 8rem); }
+  .cs-au { top: 0; }
+}
+@media (orientation: landscape) {
+  .cs-au { width: 46vw; left: auto; right: -4vw; top: calc(var(--dau-cao) + 1rem); max-width: 70rem; }
+  .cs-mo h1 b { font-size: clamp(4.5rem, min(14vw, 26vh), 13rem); }
+  .cs-mo .cm-mo-chu p { max-width: 36ch; }
+}
+@media (orientation: landscape) and (max-height: 34em) {
+  .cs-au { width: 46vw; }
+  .cs-mo h1 { font-size: 1.75rem; }
+  .cs-mo h1 b { font-size: 4rem; }
+  .cs-mo .cm-mo-chu { max-width: 75rem; }
+  .cs-mo .cm-mo-chu p { font-size: 1rem; max-width: 42ch; }
+}
+/* từ iPad: hai ảnh cùng cỡ đứng sát nhau (không phóng quá cỡ gốc cho khỏi mờ) */
+@media (min-width: 40em) {
+  .cs-that { display: grid; grid-template-columns: repeat(2, minmax(0, 36rem)); align-content: start; justify-content: center; column-gap: .375rem; padding-left: var(--le); padding-right: var(--le); }
+  .cs-that h2 { grid-column: 1 / -1; padding: 0; }
+  .cs-that .anh-that, .cs-that .t1 .anh-that, .cs-that .t2 .anh-that { aspect-ratio: 4 / 5; width: 100%; height: auto; }
+  .cs-that figcaption { padding-left: 0; }
+  .cs-that .t2 { margin: 0; }
+}
+@media (min-width: 52em) {
+  .cs-an { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 4rem; align-items: end; padding: 5rem max(var(--le), calc(50% - 37.5rem)) 4.5rem; }
+  .cs-an > :not(svg) { margin: 0; }
+}
+.cs-an h2 { font-size: clamp(2.25rem, 1rem + 3vw, 4rem); line-height: 1.1; }
+.cs-vd h2 { max-width: 75rem; margin-left: auto; margin-right: auto; text-align: left; }
+.cs-vd h2, .cs-nuoc h2 { font-size: clamp(2.25rem, 1rem + 3.9vw, 4.5rem); line-height: 1.1; }
+.cs-vd { padding-top: 3.5rem; padding-bottom: calc(var(--mep-cao, 40px) + 2.5rem); }

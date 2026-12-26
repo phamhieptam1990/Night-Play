@@ -4,6 +4,7 @@
  * Cỡ khối khác 3×3 (V21c): bỏ phân đoạn, chỉ còn ngăn "Tối ưu" nhưng giải bằng RB.nxnSolver (2×2 tối ưu; 4×4/5×5 rút gọn Tâm → Cạnh → Parity → 3×3); onSolve nhận thêm phases.
  * API: createHelp({ isSolved, onHint(move), onSolve(moves, phases) }) -> { open, close, toast, isOpen } */
 import { createLearner } from './rb-help-lbl.js';
+import { toast } from './rb-toast.js';
 const lang = () => (window.RB.i18n && window.RB.i18n.lang) || document.documentElement.lang || 'vi';
 const tr = (vi, en) => (lang() === 'en' ? en : vi);
 const X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -19,11 +20,10 @@ export function createHelp({ isSolved, onHint, onSolve }) {
     '<div class="rbh-row"><button class="rbh-btn" type="button" data-a="hint" aria-label="Gợi ý một nước">Gợi ý 1 nước</button>' +
     '<button class="rbh-btn fill" type="button" data-a="solve" aria-label="Giải cả khối">Giải cả khối</button></div></div></div>';
   document.body.appendChild(sh);
-  const toastEl = document.createElement('div'); toastEl.id = 'rb-toast'; toastEl.setAttribute('role', 'status'); document.body.appendChild(toastEl);
   const msg = sh.querySelector('.rbh-msg'), prog = sh.querySelector('.rbh-prog'), bar = prog.querySelector('i'), btns = sh.querySelectorAll('[data-a="hint"],[data-a="solve"]');
   const tabs = sh.querySelectorAll('.rbh-seg button'), panes = sh.querySelectorAll('.rbh-pane');
   const learner = createLearner({ el: sh.querySelector('[data-p="lbl"]'), isSolved, onRun: onSolve });
-  let open = false, busy = false, tt = 0, mode = 'lbl';
+  let open = false, busy = false, mode = 'lbl';
   try { if (localStorage.getItem('rb:help-mode') === 'opt') mode = 'opt'; } catch (e) { /* bỏ qua */ }
   function setMode(m, focus) {
     if (!big()) { mode = m; try { localStorage.setItem('rb:help-mode', m); } catch (e) { /* bỏ qua */ } }
@@ -36,7 +36,6 @@ export function createHelp({ isSolved, onHint, onSolve }) {
   const say = (t, err) => { msg.textContent = t; msg.classList.toggle('err', !!err); };
   const lock = (v) => { busy = v; btns.forEach((b) => { b.disabled = v; }); };
   function setProg(p) { const v = Math.round(Math.max(0, Math.min(1, p)) * 100); bar.style.width = v + '%'; prog.setAttribute('aria-valuenow', String(v)); }
-  function toast(t) { toastEl.textContent = t; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('on'), 2200); }
   const card = sh.querySelector('.rbh-card'), fit = () => {
     document.body.style.setProperty('--help-h', open ? card.offsetHeight + 'px' : '0px');
     if (window.RB.scene) requestAnimationFrame(() => window.RB.scene.resize());   // khối co lại vào vùng còn trống phía trên tờ

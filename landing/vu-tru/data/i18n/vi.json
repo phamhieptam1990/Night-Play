@@ -36,6 +36,8 @@
     "clear": "Xóa chữ"
   },
   "card": {
+    "fold": "Thu gọn bảng",
+    "unfold": "Hiện bảng",
     "land": "Đặt chân",
     "landGiant": "Lơ lửng trong mây",
     "landSun": "Dừng ở khoảng cách an toàn",
@@ -121,7 +123,11 @@
     "display": "Hiển thị",
     "replay": "Xem lại mở màn",
     "replayGo": "Phát",
-    "hub": "Các mục khác của Play Hub"
+    "hub": "Các mục khác của Play Hub",
+    "credits": "Nguồn và ghi công",
+    "skyImg": "Ảnh Ngân Hà",
+    "license": "Giấy phép",
+    "skyNote": "Ảnh đã được thu nhỏ và chỉnh tối."
   },
   "a11y": {
     "cardOpen": "Thẻ thông tin {name}",

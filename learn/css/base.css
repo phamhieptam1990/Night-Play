@@ -45,4 +45,5 @@ body>.spk-gate{position:fixed!important;z-index:50!important}
 :root:not([data-theme=dark]) .aur::after{opacity:.1}
 @keyframes f1{to{transform:translate(8vmax,6vmax) scale(1.15)}}
 @keyframes f2{to{transform:translate(-9vmax,8vmax) scale(.9)}}
-body>:not(.aur):not(.ov):not(.fx):not(.mnu):not(.cf):not(.cheer):not(.rev):not(.revb){position:relative;z-index:1}
+/* .np-fb-* là nút + hộp Góp ý của shared/feedback.js (position:fixed riêng), không được ép relative; :where giữ nguyên độ ưu tiên của luật */
+body>:not(.aur):not(.ov):not(.fx):not(.mnu):not(.cf):not(.cheer):not(.rev):not(.revb):where(:not(.np-fb-btn,.np-fb-ov)){position:relative;z-index:1}

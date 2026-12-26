@@ -117,18 +117,9 @@ export function make3(THREE, ctx, ox, fy, oz = 0) {
       gp.add(im);
       return gp;
     },
-    // bóng người làm việc (không mặt): kind 's' thợ đốt than (đầu trần, bẩn), 'c' thuỷ thủ/sĩ quan (mũ lưỡi trai), 'k' đầu bếp (mũ trắng cao), 'p' hành khách hạng ba (mũ vải)
-    figures(list, kind, mat) {
-      const body = [
-        [new T.CylinderGeometry(0.19, 0.24, 0.95, 8), 0, 0.95, 0],
-        [new T.CylinderGeometry(0.1, 0.12, 0.62, 8), 0, 0.31, 0],
-        [new T.SphereGeometry(0.11, 8, 6), 0, 1.66, 0]
-      ];
-      if (kind === 's') body.push([new T.CylinderGeometry(0.03, 0.03, 1.1, 5), 0.3, 1.0, 0.18, 0.6, 0]);
-      if (kind === 'c') body.push([new T.CylinderGeometry(0.13, 0.13, 0.1, 10), 0, 1.8, 0]);
-      if (kind === 'k') body.push([new T.CylinderGeometry(0.12, 0.12, 0.28, 10), 0, 1.86, 0]);
-      if (kind === 'p') body.push([new T.CylinderGeometry(0.15, 0.13, 0.06, 10), 0, 1.78, 0]);
-      K.inst(K.merge(body), mat || (kind === 's' ? X.stoker : M.person), list);
+    // chỗ đứng làm việc [x, y, z, ry]: kind 's' thợ đốt, 'c' thuỷ thủ/sĩ quan, 'k' đầu bếp, 'p' khách hạng ba. Chỉ đánh dấu, không vẽ
+    figures(list, kind) {
+      for (const [x, y, z, ry] of list) { const o = new T.Object3D(); o.name = 'tt-static-' + kind; o.position.set(x, y, z); o.rotation.y = ry; K.g.add(o); }
     },
     // ghế xoay hạng nhì (chân trụ + đĩa + yên + lưng) và ghế đẩu/ghế gỗ
     chairGeo() {

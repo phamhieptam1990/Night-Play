@@ -57,9 +57,10 @@ export function build(THREE, ctx) {
     K.cyl(0.62, 0.62, 0.05, 16, M.walnut, x, 0.72, z);
     K.cyl(0.07, 0.16, 0.72, 8, M.walnut, x, 0, z);
     K.box(0.5, 0.02, 0.4, M.linen, x, 0.77, z, 0.3);
-    [0, 2.1, 4.2].forEach((a) => ch.push([x + Math.cos(a) * 1.0, 0, z + Math.sin(a) * 1.0, -a + Math.PI / 2]));
+    [0, 2.1, 4.2].forEach((a) => ch.push([x + Math.cos(a) * 1.0, 0, z + Math.sin(a) * 1.0, -a - Math.PI / 2]));
   });
-  tubChairs(K, P, W.fabricGold, ch.map(([x, y, z, ry]) => [x, 0, z, ry, 1]));
+  const seats = tubChairs(K, P, W.fabricGold, ch.map(([x, y, z, ry]) => [x, 0, z, ry, 1]));   // ghế quay vào bàn
+  Object.assign(seats, { name: 'tt-seat', userData: { seat: 0.49 } });
   settees(K, P, W.fabricRose, [[-7.6, 0, 4.9, Math.PI], [7.6, 0, 4.9, Math.PI], [4.8, 0, -4.4, 0]]);
   E.palms([[HX - 1.0, HZ - 1.0, 1.1, 0.4], [-HX + 1.0, HZ - 1.0, 1.0, 1.1], [-HX + 1.0, -HZ + 1.0, 1.0, 2.0], [HX - 1.0, -HZ + 1.0, 1.1, 3.0]]);
   [-5.4, 0, 5.4].forEach((x) => {

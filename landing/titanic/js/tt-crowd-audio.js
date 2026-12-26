@@ -1,4 +1,5 @@
-// Âm thanh đám đông nhẹ theo khu (W4), TỔNG HỢP bằng Web Audio (không dùng mẫu thu nên không có giấy phép cần ghi): tiếng rì rầm (nhiễu qua hai dải lọc giọng nói,
+// Âm thanh đám đông nhẹ theo khu (W4), TỔNG HỢP bằng Web Audio (không dùng mẫu thu nên không có giấy phép cần ghi):
+// tiếng rì rầm (nhiễu qua hai dải lọc giọng nói,
 // nhịp âm tiết chập chờn), thêm tiếng chạm dao dĩa/ly ở phòng ăn và quán. Mức theo mật độ người đang hiện (tt-crowd-data.js) nên tự im dần khi khuya.
 // Nối qua bus chung (kênh ambient: theo thanh trượt Hiệu ứng và Tắt âm). Tiết kiệm pin: không phát.
 import { getBus, noiseLayer, lfo, noise } from './tt-audio-bus.js';

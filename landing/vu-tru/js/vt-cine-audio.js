@@ -1,7 +1,7 @@
 // Âm thanh điện ảnh tổng hợp bằng Web Audio (không tệp bản quyền, không speechSynthesis). Chỉ bắt đầu sau cú chạm đầu tiên (luật autoplay),
 // trạng thái "muốn" được nhớ để vào giữa chừng vẫn nghe đúng cảnh. Tôn trọng vt:settings.sound.
 export function createAudio() {
-  let ctx = null, master, comp, noise, on = true, duckF = 1, own = false, hooks = [], want = { bed: 'system', breath: 0, wind: 0, radio: false, pad: 0 };
+  let ctx = null, master, comp, noise, on = true, duckF = 1, ducks = {}, own = false, hooks = [], want = { bed: 'system', breath: 0, wind: 0, radio: false, pad: 0 };
   const N = {}; // nút điều khiển
   try { on = JSON.parse(localStorage.getItem('vt-set') || '{}').sound !== false; } catch (e) { on = true; }
   addEventListener('vt:settings', (e) => { if (e.detail && 'sound' in e.detail) { on = !!e.detail.sound; apply(); } });
@@ -11,12 +11,17 @@ export function createAudio() {
   const filt = (type, f, q, dest) => { const x = ctx.createBiquadFilter(); x.type = type; x.frequency.value = f; x.Q.value = q; x.connect(dest); return x; };
   const to = (param, v, tc = 0.4) => { if (ctx) param.setTargetAtTime(v, ctx.currentTime, tc); };
 
+  function limiter() { // chặn đỉnh: thẳng tới 0,3 rồi bo mềm, không quá 0,42 (-7,5 dBFS), chừa chỗ cho nhạc nền
+    const w = ctx.createWaveShaper(), c = new Float32Array(2049);
+    for (let i = 0; i < c.length; i++) { const x = i / 1024 - 1, a = Math.abs(x); c[i] = Math.sign(x) * (a <= 0.3 ? a : 0.3 + 0.12 * Math.tanh((a - 0.3) / 0.12)); }
+    w.curve = c; w.connect(ctx.destination); return w;
+  }
   function build() {
-    master = gain(0); comp = ctx.createDynamicsCompressor(); master.connect(comp); comp.connect(ctx.destination);
+    master = gain(0); comp = ctx.createDynamicsCompressor(); master.connect(comp); comp.connect(limiter());
     const nb = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; noise = nb;
-    // drone trầm: ba dao động lệch nhẹ qua lọc thấp, hít thở chậm bằng LFO
-    N.drone = gain(0); const lp = filt('lowpass', 180, 0.7, N.drone); N.droneLp = lp; N.drone.connect(master);
-    [[55, 'sawtooth'], [55.45, 'sawtooth'], [82.4, 'sine'], [27.5, 'sine']].forEach(([f, t]) => osc(t, f, lp));
+    // nền êm: hợp âm thấp vừa (không dưới 100 Hz để khỏi ù) qua lọc thấp, hít thở chậm bằng LFO
+    N.drone = gain(0); const lp = filt('lowpass', 420, 0.7, N.drone); N.droneLp = lp; N.drone.connect(master);
+    [[130.8, 'triangle'], [131.5, 'triangle'], [196, 'sine'], [261.6, 'sine']].forEach(([f, t]) => osc(t, f, lp));
     const lfo = osc('sine', 0.07, gain(0.5)); lfo.disconnect(); const lg = gain(20); lfo.connect(lg); lg.connect(lp.frequency);
     // pad nhạc dâng: hợp âm La thứ mở rộng, lọc thấp mở dần
     N.pad = gain(0); const plp = filt('lowpass', 500, 0.5, N.pad); N.padLp = plp; N.pad.connect(master);
@@ -31,9 +36,13 @@ export function createAudio() {
     setInterval(() => { if (!ctx || !want.radio) { if (ctx) to(N.radio.gain, 0, 0.05); return; } to(N.radio.gain, Math.random() < 0.45 ? 0.05 + Math.random() * 0.05 : 0.004, 0.03); }, 140);
     apply();
   }
+  function level(v) { // mức tổng: về 0 thì tắt hẳn trong 0,4 s (setTargetAtTime không bao giờ tới 0); từ 0 trở lại êm ~1 s
+    const g = master.gain, t = ctx.currentTime, x = g.value; g.cancelScheduledValues(t); g.setValueAtTime(x, t);
+    if (v === 0) g.linearRampToValueAtTime(0, t + 0.4); else g.setTargetAtTime(v, t, x < 0.01 ? 0.3 : 0.25);
+  }
   function apply() {
-    if (!ctx) return; to(master.gain, on ? 0.8 * duckF : 0, 0.25);
-    const bed = { space: 0.05, system: 0.2, body: own ? 0 : 0.16, atmo: 0.12, off: 0 }[want.bed] ?? 0.1;
+    if (!ctx) return; level(on ? 0.8 * duckF : 0);
+    const bed = { space: 0.002, system: 0.0062, body: own ? 0 : 0.0055, atmo: 0.0045, off: 0 }[want.bed] ?? 0.0045;
     to(N.drone.gain, bed, 1.2); to(N.pad.gain, want.pad * 0.16, 0.8); to(N.padLp.frequency, 380 + want.pad * 2600, 0.8);
     to(N.wind.gain, want.wind * 0.5, 0.5); to(N.windBp.frequency, 260 + want.wind * 1100, 0.5);
     to(N.breath.gain, want.breath * 0.6, 0.3); hooks.forEach((f) => f());
@@ -52,11 +61,12 @@ export function createAudio() {
     get on() { return on; }, get running() { return !!ctx && ctx.state === 'running'; },
     unlock() { try { if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); build(); ctx.onstatechange = () => { if (ctx.state === 'running') apply(); }; } if (ctx.state !== 'running') ctx.resume().then(apply, () => {}); } catch (e) { /* không có âm thanh */ } },
     ext() { return ctx ? { ctx, master, noise } : null; }, hook(f) { hooks.push(f); }, bodyOwn(v) { own = v; apply(); }, // cho vt-sound-body: dùng chung ctx/master, tắt drone 'body' khi có hồ sơ riêng
-    duck(f) { duckF = f; apply(); }, // hạ âm nhạc nền khi lời kể đọc (1 = bình thường)
+    // Hạ nền (1 = bình thường, 0 = tắt hẳn). Mỗi nguồn (voice/real/anthem) giữ mức riêng, lấy mức thấp nhất: bên này dừng không nâng mức của bên kia.
+    duck(f, src = 'other') { ducks[src] = f; duckF = Math.min(1, ...Object.values(ducks)); apply(); return duckF; },
     set, bed: (b) => set({ bed: b }), breath: (v) => set({ breath: v }), wind: (v) => set({ wind: v }), radio: (v) => set({ radio: v }), pad: (v) => set({ pad: v }),
     riser(dur = 2.5, vol = 0.35) { burst(dur, vol, 180, 5200, 0.9); tone(55, 220, dur, vol * 0.5, 'sawtooth', 400); },
-    boom(big = 1) { tone(78, 28, 2.4, 0.9 * big, 'sine'); burst(1.6, 0.5 * big, 400, 40, 0.5); },
-    thud() { tone(70, 30, 0.7, 0.9, 'sine'); burst(0.5, 0.45, 900, 60, 0.6); },
+    boom(big = 1) { tone(110, 48, 2.2, 0.3 * big, 'sine'); burst(1.6, 0.25 * big, 600, 90, 0.5); },
+    thud() { tone(100, 50, 0.7, 0.35, 'sine'); burst(0.5, 0.22, 900, 90, 0.6); },
     beep() { tone(1040, 1040, 0.09, 0.16, 'square', 2600); },
     stop() { set({ bed: 'off', breath: 0, wind: 0, radio: false, pad: 0 }); },
   };

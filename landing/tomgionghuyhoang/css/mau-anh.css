@@ -1,0 +1,25 @@
+/* SINH TỰ ĐỘNG bởi scripts/tomgiong/mau-anh.js: nền nước theo bộ màu. Không sửa tay. */
+:root:not([data-mau]), :root[data-mau="duong"] {
+  --anh-nen-doc: url(../img/kit/duong/nen-doc.webp); --anh-nen-doc-nho: url(../img/kit/duong/nen-doc-s.webp);
+  --anh-nen-ngang: url(../img/kit/duong/nen-ngang.webp); --anh-nen-ngang-nho: url(../img/kit/duong/nen-ngang-s.webp);
+  --anh-nen-doc-toi: url(../img/kit/duong/nen-doc-toi.webp); --anh-nen-doc-toi-nho: url(../img/kit/duong/nen-doc-toi-s.webp);
+  --anh-nen-ngang-toi: url(../img/kit/duong/nen-ngang-toi.webp); --anh-nen-ngang-toi-nho: url(../img/kit/duong/nen-ngang-toi-s.webp);
+}
+:root[data-mau="ngoc"] {
+  --anh-nen-doc: url(../img/kit/ngoc/nen-doc.webp); --anh-nen-doc-nho: url(../img/kit/ngoc/nen-doc-s.webp);
+  --anh-nen-ngang: url(../img/kit/ngoc/nen-ngang.webp); --anh-nen-ngang-nho: url(../img/kit/ngoc/nen-ngang-s.webp);
+  --anh-nen-doc-toi: url(../img/kit/ngoc/nen-doc-toi.webp); --anh-nen-doc-toi-nho: url(../img/kit/ngoc/nen-doc-toi-s.webp);
+  --anh-nen-ngang-toi: url(../img/kit/ngoc/nen-ngang-toi.webp); --anh-nen-ngang-toi-nho: url(../img/kit/ngoc/nen-ngang-toi-s.webp);
+}
+:root[data-mau="la"] {
+  --anh-nen-doc: url(../img/kit/la/nen-doc.webp); --anh-nen-doc-nho: url(../img/kit/la/nen-doc-s.webp);
+  --anh-nen-ngang: url(../img/kit/la/nen-ngang.webp); --anh-nen-ngang-nho: url(../img/kit/la/nen-ngang-s.webp);
+  --anh-nen-doc-toi: url(../img/kit/la/nen-doc-toi.webp); --anh-nen-doc-toi-nho: url(../img/kit/la/nen-doc-toi-s.webp);
+  --anh-nen-ngang-toi: url(../img/kit/la/nen-ngang-toi.webp); --anh-nen-ngang-toi-nho: url(../img/kit/la/nen-ngang-toi-s.webp);
+}
+:root[data-mau="dem"] {
+  --anh-nen-doc: url(../img/kit/dem/nen-doc.webp); --anh-nen-doc-nho: url(../img/kit/dem/nen-doc-s.webp);
+  --anh-nen-ngang: url(../img/kit/dem/nen-ngang.webp); --anh-nen-ngang-nho: url(../img/kit/dem/nen-ngang-s.webp);
+  --anh-nen-doc-toi: url(../img/kit/dem/nen-doc-toi.webp); --anh-nen-doc-toi-nho: url(../img/kit/dem/nen-doc-toi-s.webp);
+  --anh-nen-ngang-toi: url(../img/kit/dem/nen-ngang-toi.webp); --anh-nen-ngang-toi-nho: url(../img/kit/dem/nen-ngang-toi-s.webp);
+}

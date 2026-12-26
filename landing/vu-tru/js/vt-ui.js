@@ -6,6 +6,7 @@ import { initCard, showCard, hideCard, setDetent } from './vt-ui-card.js';
 import { openSearch } from './vt-ui-search.js';
 import { openSettings } from './vt-ui-settings.js';
 import { h, icon } from './vt-ui-dom.js';
+import { initFold } from './vt-ui-fold.js';
 import { initCountry } from './vt-ui-country.js';
 import { initMlyUi } from './vt-ui-mly.js';
 import { initShareUi } from './vt-ui-share.js';
@@ -16,6 +17,7 @@ import { initFxUi } from './vt-ui-fxhud.js';
 import { initMascot } from './vt-mascot.js';
 import { initHome } from './vt-ui-home.js';
 import { initFxHash } from './vt-ui-fxhash.js';
+import { initToday } from './vt-ui-today.js';
 
 // đăng ký sớm: 3D có thể phát vt:scene trước khi dữ liệu tải xong -> nhớ cảnh cuối để phát lại
 window.__vtUi = true;
@@ -43,10 +45,12 @@ async function boot() {
   const setGyro = (on, emit) => { gyroBtn.setAttribute('aria-pressed', String(on)); if (emit) send('vt:gyro', { on }); };
   window.addEventListener('vt:gyro-state', (e) => setGyro(!!(e.detail && e.detail.on), false));
   const touchy = matchMedia('(pointer: coarse)').matches || /[?&]gyro=1/.test(location.search);
+  const h1 = () => { const e = document.querySelector('h1.vt-vh'); if (e) e.textContent = t('app.title'); }; h1(); onLang(h1);
   onLang(() => { backBtn.setAttribute('aria-label', t('nav.back')); gyroBtn.setAttribute('aria-label', t('nav.gyro')); navTitle(); });
 
   initHome(root);
   initCard(root, data);
+  initFold(root);
   const dock = initDock(root, {
     system: () => send('vt:go', { scene: 'system' }),
     earth: () => send('vt:go', { scene: 'earth' }),
@@ -78,7 +82,7 @@ async function boot() {
   window.dispatchEvent(new CustomEvent('vt:ui-ready'));
   initMlyUi(root);
   initShareUi(root, data);
-  initVoiceUi(root); initPassportUi(root); initFxUi(root); initMascot(); initFxHash();
+  initVoiceUi(root); initPassportUi(root); initFxUi(root); initMascot(); initFxHash(); initToday(root);
   initCountry(root).catch((e) => console.error('vt-country', e));
   const mountEarth = () => (window.__vt ? import('./vt-scene-earth.js').then((m) => m.initEarthScene(window.__vt)) : setTimeout(mountEarth, 200));
   mountEarth();

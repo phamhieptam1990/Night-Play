@@ -1,5 +1,6 @@
 // Café Parisien (boong B): W0b — hành lang DÀI hẹp dọc mạn (26 x 5,4 m) như ảnh 1912: giàn mắt cáo trắng phủ trần + tường (hoa văn bánh lái trên trần),
 // dây leo vừa phải, ghế mây trắng đan chân cong + bàn vuông/tròn mặt nỉ xanh, sàn ván gỗ xám trắng, cửa sổ lớn khung trắng bên mạn, tông trắng, ánh sáng ban ngày. Dựng thủ tục.
+import { markSeats } from './tt-int-seats.js';
 import { make } from './tt-int-kit.js';
 import { materials2 } from './tt-int-tex2.js';
 import { extra } from './tt-int-kit2.js';
@@ -82,6 +83,7 @@ export function build(THREE, ctx) {
     });
   }
   K.inst(parts.wickerChair(K), N.wicker, ch);
+  markSeats(K, ch, 0.44);
   K.inst(parts.roundTable(K, 0.5), N.whitePaint, tr);
   K.inst(parts.rectTable(K, 0.9, 0.9), N.whitePaint, sq);
   // mặt bàn đá xám tối ôm viền gỗ trắng (viền là thân bàn trắng); bóng đèn nhỏ giữa bàn

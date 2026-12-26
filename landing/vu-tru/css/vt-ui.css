@@ -5,6 +5,7 @@
 @import url("vt-ui-card-parts.css");
 @import url("vt-ui-sheet.css");
 @import url("vt-ui-resp.css");
+@import url("vt-ui-fold.css");
 @import url("vt-ui-country.css");
 @import url("vt-ui-country-parts.css");
 @import url("vt-ui-mly.css");
@@ -20,3 +21,5 @@
 @import url("vt-fx-geo.css");
 @import url("vt-ui-glass.css");
 @import url("vt-ui-home.css");
+@import url("vt-ui-today.css");
+@import url("vt-ui-land.css");   /* cuối cùng: đè vị trí cho điện thoại nằm ngang */

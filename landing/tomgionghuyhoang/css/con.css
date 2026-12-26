@@ -1,0 +1,21 @@
+/* Chung cho các trang con: mở trang, câu hỏi hay gặp */
+.mo:where(section) { background: var(--sau); color: var(--sang); padding: calc(3rem + var(--dau-cao)) var(--le) 3rem; }
+.mo:where(section) > * { max-width: 75rem; margin-left: auto; margin-right: auto; }
+.mo:where(section) h1 { font-size: clamp(min(2.5rem, 11vw), 1rem + 6vw, 6rem); line-height: 1.1; letter-spacing: -.03em; margin-bottom: 1rem; }
+.mo:where(section) h1 em { font-style: normal; color: var(--nhan); }
+.an { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+h1.an { max-width: 1px; }
+.to { font-size: clamp(min(3.75rem, 17vw), 17vw, 9rem); font-weight: 700; line-height: 1.05; letter-spacing: -.045em; margin: 0; white-space: nowrap; }
+.hoi { padding: var(--khoang) var(--le); background: var(--nga); }
+.hoi > * { max-width: 62rem; margin-left: auto; margin-right: auto; }
+.hoi details { border-top: 1px solid var(--ke); }
+.hoi summary { display: flex; justify-content: space-between; gap: 1rem; align-items: center; min-height: 3.5rem; padding: .75rem 0; font-weight: 700; font-size: 1.25rem; line-height: 1.35; cursor: pointer; list-style: none; }
+.hoi summary::-webkit-details-marker { display: none; }
+.hoi summary::after { content: "+"; font-size: 2rem; font-weight: 400; flex: none; }
+.hoi details[open] summary::after { content: "−"; }
+.giong { border-left: 4px solid var(--tu-khoa-bo); padding-left: 1rem; font-weight: 700; margin-bottom: 1rem; }
+.giong p, .giong ul { margin: 0; padding: 0; list-style: none; }
+.ghi { font-size: 1rem; }
+figure figcaption { font-size: 1rem; margin-top: .75rem; }
+@media (min-width: 52em) { .mo:where(section) { padding-top: calc(5rem + var(--dau-cao)); padding-bottom: 5rem; } }
+@media (max-width: 18em) { .mo:where(section) h1 { font-size: 1.6rem; } .to { font-size: 2.25rem; } .hoi summary { font-size: 1.1rem; } }

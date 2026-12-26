@@ -154,12 +154,13 @@ export function tubChairs(K, P, mat, list, legMat) {
   roll.rotateX(Math.PI / 2);
   roll.rotateY(len / 2 + Math.PI / 2);
   roll.translate(0, 0.9, 0);
-  K.inst(joinGeos([back, seat, roll]), mat, list);
+  const chairs = K.inst(joinGeos([back, seat, roll]), mat, list);
   const fr = [];
   [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => {
     fr.push(tf(T, new T.CylinderGeometry(0.032, 0.014, 0.34, 3), { x: a * 0.2, z: b * 0.2, y: 0.17, rz: -a * 0.12, rx: b * 0.12 }));
   });
   K.inst(joinGeos(fr), legMat || P.woodRail, list);
+  return chairs;
 }
 // sofa bọc vải hoa: đệm, lưng cong, hai tay cuộn, chân tiện
 export function settees(K, P, mat, list) {

@@ -1,0 +1,28 @@
+/* /moi/<id>/: khung tạm theo token trang chủ (thiết kế đầy đủ ở bước M3). */
+.md { padding-top: 32px; padding-bottom: 56px; }
+@media (min-width: 600px) { .md { padding-top: calc(var(--np-stack, 0px) + 40px); } }
+.md-back a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; color: var(--h-acc); }
+.md-back a::before { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(45deg); }
+.md-feat { display: grid; gap: 24px; margin-top: 12px; }
+.md-feat h1 { margin-top: 12px; font-size: clamp(2rem, 5vw, 3.2rem); }
+.md-tg { margin-top: 12px; font-size: 1.1875rem; font-weight: 700; }
+.md-bd { margin-top: 12px; color: var(--h-mut); max-width: 65ch; }
+.md-cta { margin-top: 22px; }
+.md-shot img { width: 100%; max-width: 320px; height: auto; margin: 0 auto; border-radius: 24px; box-shadow: var(--h-shadow); }
+.md section { margin-top: 48px; }
+.md section h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); }
+.md-facts { margin-top: 14px; padding-left: 1.2em; list-style: disc; }
+.md-facts li + li { margin-top: 8px; }
+.md-fine { margin-top: 14px; font-size: .875rem; color: var(--h-mut); }
+.md-grid { display: grid; gap: 14px; margin-top: 18px; }
+.md-card { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; padding: 14px; border-radius: 20px; border: .5px solid var(--h-line); background: var(--h-card); }
+.md-card .md-shot img { border-radius: 12px; box-shadow: none; }
+.md-card h3 { margin-top: 6px; font-size: 1.0625rem; }
+.md-card h3 a { display: inline-flex; align-items: center; min-height: 44px; }
+.md-card p { font-size: .9375rem; color: var(--h-mut); }
+.md-card .mo-meta { font-size: .8125rem; }
+.md-card .btn.md-play { min-height: 44px; margin-top: 8px; padding: 0 18px; font-size: .875rem; color: var(--h-acc); }
+@media (min-width: 900px) {
+  .md-feat { grid-template-columns: minmax(0, 1fr) 320px; align-items: center; gap: 48px; }
+  .md-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

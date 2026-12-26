@@ -51,7 +51,8 @@ export function build(THREE, ctx) {
     })
   );
   K.inst(frameG, X.cast, fr);
-  K.inst(doorG, X.fire, dr);
+  const fire = K.inst(doorG, X.fire, dr);
+  if (fire) fire.name = 'tt-fire-doors';                  // thợ đốt 3D (tt-crowd-live.js) đứng trước các cửa này
   K.inst(ashG, X.cast, ash);
   K.inst(gaugeG, M.brass, ga);
   // đường ống trần

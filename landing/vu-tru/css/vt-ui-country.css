@@ -11,6 +11,7 @@
 html[data-vt-fs="4"] .vt-tiles-c { grid-template-columns: 1fr; }
 .vt-srcw { margin: 6px 0 0; font-size: .765rem; line-height: 1.4; color: var(--label-2); }
 .vt-srcw a, .vt-pcredit a { color: var(--tint-ink); text-decoration: underline; text-underline-offset: 2px; }
+.vt-srcw a { display: inline-block; padding: 16px 0; margin: -16px 0; } /* vùng chạm >= 44px, không đổi bố cục */
 .vt-ccard .vt-land-btn[disabled] { opacity: 1; cursor: default; color: var(--label-2); background: var(--fill); }
 .vt-ltime { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--label); }
 /* gợi ý chạm nước + ghi công ảnh 360° */
@@ -30,6 +31,14 @@ html[data-vt-fs="4"] .vt-tiles-c { grid-template-columns: 1fr; }
   font: 500 .8rem/1.25 var(--font); white-space: nowrap; opacity: 0; transition: opacity .3s; will-change: transform; backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
 }
 .vt-gcap { font-weight: 700; }
+/* nhãn quần đảo: luôn đủ chữ, màn hẹp thì xuống dòng */
+.vt-gisl { width: max-content; max-width: min(16em, 46vw); white-space: normal; text-align: center; text-wrap: balance; }
+/* điện thoại dọc, thẻ quốc gia đang mở: phụ đề co theo bề ngang để còn chỗ cho bản đồ */
+@media (orientation: portrait) and (max-width: 599px) {
+  .vt-gisl { font-size: min(.8rem, 4.2vw); }
+  html[data-vt-country]:not(.pd-an) .vt-vsub span { font-size: min(var(--pd-co), 4.8vw); }
+  .vt-ccard[data-detent="0"] .vt-name { font-size: min(1.8rem, 8vw); }
+}
 /* Tìm: hàng quốc gia + chip châu lục */
 .vt-chips { display: flex; gap: 8px; margin: 0 0 10px; padding: 2px 0 4px; overflow-x: auto; scrollbar-width: none; }
 .vt-chips::-webkit-scrollbar { display: none; }

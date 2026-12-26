@@ -1,5 +1,6 @@
 // Nhà bếp chính (boong D): ~24 x 14 m, tường gạch men trắng, sàn gạch nung, hai dãy bếp gang lớn có chụp hút đồng, ba bàn thép chế biến, giàn treo chảo/nồi đồng, đầu bếp (mũ cao trắng).
 // Bố trí theo mô tả: phục vụ nhiều phòng ăn (cửa dẫn sang phòng ăn hạng nhất/nhì/ba). Dựng thủ tục.
+import { markPost } from './tt-int-seats.js';
 import { make3 } from './tt-int-kit3.js';
 
 const OX = 8,
@@ -63,18 +64,8 @@ export function build(THREE, ctx) {
   K.box(6, 0.04, 0.5, M.oak, 5.5, 1.73, HZ - 0.4);
   K.inst(new T.CylinderGeometry(0.12, 0.1, 0.025, 10), M.linen, shelf.filter((p, i) => i < 36));
   // đầu bếp
-  K.figures(
-    [
-      [-7.5, 0, 1.4, 3.1],
-      [0, 0, -0.6, 0],
-      [7.5, 0, -0.6, 0.2],
-      [-6.5, 0, -HZ + 2.7, 3.2],
-      [6.5, 0, -HZ + 2.7, 3.2],
-      [3, 0, 3.7, 1.5]
-    ].slice(0, low ? 3 : 6),
-    'k',
-    M.linen
-  );
+  [[-7.5, 1.4, 3.14], [0, -0.6, 0], [7.5, -0.6, 0], [-6.5, -HZ + 2.4, 3.14], [6.5, -HZ + 2.4, 3.14], [3, 1.55, 3.14]]
+    .slice(0, low ? 3 : 6).forEach(([x, z, ry]) => markPost(K, x, 0, z, ry, 'k', 'cook'));
   // cửa sang các phòng ăn (cửa quay gỗ), cửa kho
   K.door('ga-1st', 'phong-an-hang-nhat', HX - 0.05, 0, -3.2, -1, 0);
   K.door('ga-2nd', 'phong-an-hang-nhi', HX - 0.05, 0, 3.2, -1, 0);

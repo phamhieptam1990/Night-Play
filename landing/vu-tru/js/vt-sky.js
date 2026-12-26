@@ -1,6 +1,7 @@
-// Bầu trời: Ngân Hà toàn cảnh (Solar System Scope / ESO, CC BY 4.0) + ~4500 sao thật (HYG v4.1, mag<5.9) màu theo B-V, lấp lánh nhẹ.
+// Bầu trời: Ngân Hà toàn cảnh (ESO/S. Brunier, CC BY 4.0; ảnh nhỏ Solar System Scope hiện trước) + ~4500 sao thật (HYG v4.1, mag<5.9) màu theo B-V, lấp lánh nhẹ.
 import * as THREE from 'three';
-import { cfg } from './vt-quality.js';
+import { cfg, isPhone } from './vt-quality.js';
+import { createDust } from './vt-dust.js';
 
 const EPS = 23.4393 * Math.PI / 180, D2R = Math.PI / 180;
 // xích đạo (RA,Dec độ) -> toạ độ cảnh (y lên = cực hoàng đạo bắc; z = -y hoàng đạo)
@@ -26,12 +27,20 @@ const FS = `varying vec3 vC; varying float vA; void main(){ vec2 d = gl_PointCoo
 
 export function createSky(loadUrl) {
   const group = new THREE.Group(); group.renderOrder = -100;
-  const mw = new THREE.Mesh(new THREE.SphereGeometry(500, 48, 24).scale(-1, 1, 1), new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.BackSide, depthWrite: false, depthTest: false, toneMapped: false, fog: false }));
+  const mw = new THREE.Mesh(new THREE.SphereGeometry(500, 48, 24).scale(-1, 1, 1),
+    new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide, depthWrite: false, depthTest: false, toneMapped: false, fog: false }));
   mw.renderOrder = -100; mw.frustumCulled = false;
   const gc = eqToScene(266.405, -28.936), ngp = eqToScene(192.859, 27.128), ax = gc.clone().negate();
   mw.matrixAutoUpdate = false; mw.matrix.makeBasis(ax, ngp, ax.clone().cross(ngp)); mw.matrix.setPosition(0, 0, 0);
   group.add(mw);
-  loadUrl('img/milkyway.webp').then(t => { mw.material.map = t; mw.material.color.setScalar(9); mw.material.needsUpdate = true; }).catch(() => {});
+  // ảnh toàn trời nạp sau (không tính vào thanh tải, không chặn khung đầu): bản nhỏ cho điện thoại, bản lớn cho máy tính bảng/máy tính; hiện dần
+  let shown = 0, gain = 0.62, last = 0;
+  const later = () => new THREE.TextureLoader().load('img/sky/milkyway-' + (isPhone() ? 'sm' : 'lg') + '.webp', (t) => {
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; mw.material.map = t; mw.material.needsUpdate = true; });
+  const tint = (t) => { if (!mw.material.map) return; const dt = Math.min(0.1, Math.max(0, t - last)); last = t; shown = Math.min(1, shown + dt / 1.2);
+    mw.material.color.setRGB(gain, gain * 1.01, gain * 1.07).multiplyScalar(shown); };
+  setTimeout(later, 300);
+  const dust = createDust(); group.add(dust.points);
   const U = { uPx: { value: Math.min(devicePixelRatio || 1, 2) }, uTime: { value: 0 }, uScale: { value: 1 } };
   const stars = new THREE.Points(new THREE.BufferGeometry(), new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, uniforms: U, transparent: true,
     blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false }));
@@ -44,6 +53,6 @@ export function createSky(loadUrl) {
     const g = stars.geometry; g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('aMag', new THREE.BufferAttribute(mag, 1));
     g.setAttribute('aPh', new THREE.BufferAttribute(ph, 1)); g.setAttribute('aCol', new THREE.BufferAttribute(col, 3)); names = j.names;
   }).catch(() => {});
-  return { group, names: () => names, setPixelRatio: p => { U.uPx.value = p; },
-    update(camera, t) { group.position.copy(camera.position); U.uTime.value = t; U.uScale.value = 0.75 + 0.25 * cfg().stars; } };
+  return { group, names: () => names, setPixelRatio: p => { U.uPx.value = p; }, setSystem: (on) => { dust.points.visible = on; gain = on ? 0.62 : 0.4; },
+    update(camera, t) { tint(t); dust.update(camera); group.position.copy(camera.position); U.uTime.value = t; U.uScale.value = 0.75 + 0.25 * cfg().stars; } };
 }

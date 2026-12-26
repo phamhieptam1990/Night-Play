@@ -22,6 +22,7 @@ import { initMachineFab } from './tt-machine-fab.js';
 import './tt-audio.js';
 import './tt-audio-night.js';
 import { initNarrate } from './tt-narrate.js';
+import { initTranMan } from './tt-tran-man.js';
 
 const root = $('tt-ui'), canvas = $('tt-canvas');
 const TABS = [['tour', 'tour', 'nav.tour'], ['night', 'night', 'nav.night'], ['wreck', 'wreck', 'nav.wreck'], ['map', 'map', 'nav.map'], ['settings', 'settings', 'nav.settings']];
@@ -36,7 +37,7 @@ const inset = () => innerHeight - root.querySelector('.tt-dock').getBoundingClie
 const navt = root.querySelector('.tt-navt') || h('div', { class: 'tt-navt' }, h('span', { class: 'tt-glass' }, t('app.scene')));   // nhãn có sẵn trong HTML = phần tử LCP (không chờ JS)
 root.append(navt);
 const dock = initDock(root, TABS, (k) => go(k));
-initNarrate(root);
+initNarrate(root); initTranMan(root);
 function go(k) {
   if (k === 'tour' && tab === 'tour' && !sheetOpen()) k = 'hub';           // chạm lại tab Tham quan = mở menu khám phá
   if (k === 'hub') hubReset();

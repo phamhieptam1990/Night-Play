@@ -36,6 +36,8 @@
     "clear": "Clear text"
   },
   "card": {
+    "fold": "Hide panel",
+    "unfold": "Show panel",
     "land": "Set foot here",
     "landGiant": "Float in the clouds",
     "landSun": "Hold at a safe distance",
@@ -121,7 +123,11 @@
     "display": "Display",
     "replay": "Replay opening",
     "replayGo": "Play",
-    "hub": "More from Play Hub"
+    "hub": "More from Play Hub",
+    "credits": "Sources and credits",
+    "skyImg": "Milky Way image",
+    "license": "License",
+    "skyNote": "Image resized and darkened."
   },
   "a11y": {
     "cardOpen": "Information card for {name}",

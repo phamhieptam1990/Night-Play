@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { GY, hash } from './tt-yard-kit.js';
 import { buildYardCore } from './tt-yard.js';
+import { railPeople } from './tt-crowd-rail.js';
 import { crowd, carts, tug, rowboats, farShips, skeleton, smoke, chimneys } from './tt-yard-life.js';
 
 export function buildYardSet(lite) {
@@ -14,15 +15,18 @@ export function buildYardSet(lite) {
       W.push({ p: [x, GY + 5.5 * k + 0.12, sd * (16.5 * w + 4.2)], r: hash(i + 5) * 6.28, k: hash(i + 6), s: 1.62 + hash(i + 7) * 0.2 }); }
     else W.push({ p: [-200 + hash(i + 8) * 400, GY, sd * (24 + hash(i + 9) * 70)], r: hash(i + 10) * 6.28, k: hash(i + 11), s: 1.6 + hash(i + 12) * 0.22 });
   }
-  // nhóm thợ gần máy quay
-  for (let i = 0; i < 14; i++) W.push({ p: [-30 + (i % 7) * 1.3 + hash(i) , GY, 86 + Math.floor(i / 7) * 1.4], r: Math.PI + hash(i + 20) * 0.6 - 0.3, k: hash(i + 30), s: 1.65 + hash(i + 40) * 0.15 });
-  g.add(crowd(W), carts([[-90, GY, 96, 0.2], [60, GY, 118, -0.15], [-250, GY, 70, 1.4], [180, GY, 76, 0.05]]));
+  // nhóm thợ gần máy quay: người 3D (bóng người khối chỉ giữ ở xa, cỡ vài điểm ảnh)
+  const close = [];
+  for (let i = 0; i < (lite ? 6 : 10); i++) close.push({ x: -30 + (i % 5) * 1.8 + hash(i), y: GY, z: 85 + Math.floor(i / 5) * 2 + hash(i + 3), r: Math.PI + hash(i + 20) * 1.2 - 0.6 });
+  const near = railPeople(close, ['p3m', 'sa', 'p3m', 'm2']); g.add(near.group);
+  const far = W.filter((a) => a.p[1] > GY + 1 || Math.abs(a.p[2]) < 40 || a.p[2] < 0 || Math.abs(a.p[0]) > 230);   // bỏ người nằm sát đường máy quay
+  g.add(crowd(far), carts([[-90, GY, 96, 0.2], [60, GY, 118, -0.15], [-250, GY, 70, 1.4], [180, GY, 76, 0.05]]));
   const sy = GY - 3, mud = new THREE.Mesh(new THREE.PlaneGeometry(4000, 700), new THREE.MeshBasicMaterial({ color: '#6b665a', transparent: true, opacity: 0.8 }));
   mud.rotation.x = -Math.PI / 2; mud.position.set(0, sy + 0.08, 520); g.add(mud);                                                                                                 // mặt sông Lagan thấp hơn đất xưởng
   g.add(tug(60, 236, 0.1, sy), tug(-130, 270, -0.2, sy), rowboats([[200, sy, 215, 0.4], [-20, sy, 210, -0.2], [-240, sy, 230, 1.0]]),
     farShips([[-300, sy, 380, 150, 16, 2], [150, sy, 430, 190, 20, 3], [420, sy, 360, 120, 14, 2]]));
   const sm = smoke([[-260, GY + 62, 150, lite ? 8 : 14, 0.05], [310, GY + 70, 160, lite ? 8 : 14, 0.045], [40, GY + 54, 165, lite ? 6 : 10, 0.06], [64, sy + 11, 236, 8, 0.12, 0.35]]);
-  g.add(sm.object); g.userData.tick = (t) => sm.tick(t);
+  g.add(sm.object); g.userData.tick = (t) => { sm.tick(t); near.update(t, 1); };
   return g;
 }
 

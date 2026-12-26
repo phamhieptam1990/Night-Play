@@ -1,0 +1,39 @@
+/* LỚP CHUNG: mép sóng có viền sáng. Đặt vào trong phần có ảnh/nền (phần đó phải position: relative):
+     <i class="mep-song mep-tren" aria-hidden="true"></i>   sóng ở mép trên, phía trên đường cong tô màu phần đứng trước
+     <i class="mep-song mep-day" aria-hidden="true"></i>    sóng ở mép dưới, phía dưới đường cong tô màu phần đứng sau
+   Vì tô đè lên nên ảnh trong phần bị đường sóng cắt, không chừa dải nền. Biến: --mep-mau (màu phần kề, phải là màu đặc),
+   --mep-vien, --mep-cao (biên độ: sóng ăn vào tối đa 0,8 lần số này), --mep-dai (một bước sóng, px cố định nên không méo khi màn rộng).
+   .mep-nho: biên độ nhỏ. Chữ và vật quan trọng phải cách mép ít nhất --mep-cao. */
+.mep-song { position: absolute; z-index: 2; left: 0; right: 0; height: var(--mep-cao, 30px); pointer-events: none; }
+.mep-song.mep-nho { --mep-cao: 18px; }
+.mep-song.mep-tren { top: -1px; }
+.mep-song.mep-day { bottom: -1px; }
+.mep-song::before, .mep-song::after { content: ""; position: absolute; inset: 0; -webkit-mask-repeat: repeat-x; mask-repeat: repeat-x;
+  -webkit-mask-size: var(--mep-dai, 560px) 100%; mask-size: var(--mep-dai, 560px) 100%; }
+.mep-song::before { background: var(--mep-mau, var(--nga-am)); }
+.mep-song::after { background: var(--mep-vien, var(--nuoc-sang)); --hinh: url("\
+data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 40' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23000' stroke-width='3.5' d='M\
+-360 20C-240 36-120 36 0 20C120 4 240 4 360 20C480 36 600 36 720 20C840 4 960 4 1080 20'/%3E%3C/svg%3E");
+  -webkit-mask-image: var(--hinh); mask-image: var(--hinh); }
+.mep-tren::before { --hinh: url("\
+data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H720V20C600 36 480 36 360 20C240 4 120 4 0 2\
+0Z'/%3E%3C/svg%3E"); 
+  -webkit-mask-image: var(--hinh); mask-image: var(--hinh); }
+.mep-day::before { --hinh: url("\
+data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40H720V20C600 36 480 36 360 20C240 4 120 4 0 \
+20Z'/%3E%3C/svg%3E"); 
+  -webkit-mask-image: var(--hinh); mask-image: var(--hinh); }
+@media (min-width: 68em) { .mep-song { --mep-cao: 40px; --mep-dai: 900px; } .mep-song.mep-nho { --mep-cao: 24px; } }
+
+/* BIẾN THỂ CẮT: dùng khi phần đứng trước có hai mảng màu. Thêm .song-cat vào PHẦN ĐỨNG SAU và đặt <i class="song-vien" aria-hidden="true"></i>
+   làm con đầu: phần này kéo lên bằng --mep-cao rồi bị cắt mép trên theo hình sóng, nên phần trước lộ thẳng tới nét sóng, không có dải màu thứ ba.
+   Phần đứng trước phải chừa đáy trống ≥ --mep-cao. */
+.song-cat { --mep-cao: 30px; --mep-dai: 560px; position: relative; z-index: 1; margin-top: calc(-1 * var(--mep-cao));
+  --song: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V20C120 4 240 4 360 20C480 36 600 36 720 20V40Z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--song) 0 0 / var(--mep-dai) var(--mep-cao) repeat-x, linear-gradient(#000, #000) 0 100% / 100% calc(100% - var(--mep-cao) + 1px) no-repeat;
+  mask: var(--song) 0 0 / var(--mep-dai) var(--mep-cao) repeat-x, linear-gradient(#000, #000) 0 100% / 100% calc(100% - var(--mep-cao) + 1px) no-repeat; }
+.song-vien { position: absolute; z-index: 5; left: 0; right: 0; top: 0; height: var(--mep-cao); pointer-events: none; background: var(--mep-vien, var(--nuoc-sang));
+  --net: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 40' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23000' stroke-width='3.5' d='M-360 21.5C-240 37.5-120 37.5 0 21.5C120 5.5 240 5.5 360 21.5C480 37.5 600 37.5 720 21.5C840 5.5 960 5.5 1080 21.5'/%3E%3C/svg%3E");
+  -webkit-mask: var(--net) 0 0 / var(--mep-dai) 100% repeat-x; mask: var(--net) 0 0 / var(--mep-dai) 100% repeat-x; }
+@media (min-width: 68em) { .song-cat { --mep-cao: 40px; --mep-dai: 900px; } }
+.song-cat > .song-vien { max-width: none; margin: 0; }

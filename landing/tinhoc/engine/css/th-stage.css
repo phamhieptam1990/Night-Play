@@ -3,6 +3,7 @@
    Câu của Bit là toast tự tắt nổi trên widget; thẻ chú thích là popover mở từ nút kính lúp. Cỡ chữ 3–4 giữ bố cục cuộn cũ (th-big.css). */
 html:root .th-app .th-infob, html:root .th-app .th-pop { display: none; }
 .th-app .th-fsb { margin-left: auto; }
+.th-app .th-poptools .th-fs2 { display: none; }
 /* CHẾ ĐỘ TẬP TRUNG (mọi cỡ màn): dải trên 44px = nhiệm vụ + Thu nhỏ; widget phủ phần còn lại; ẩn nút linh vật */
 .th-fstrip { display: none; }
 html:root .th-app .th-play.th-focus .th-fstrip { display: flex; position: fixed; inset: 0 0 auto; height: 56px; z-index: 90; align-items: center; gap: 10px; padding: 0 10px 0 12px; box-sizing: border-box;
@@ -16,13 +17,13 @@ html:root .th-app .th-play.th-focus .th-fstrip[hidden] { display: none; }
 .th-fx-exit:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 @media (min-width: 601px) { .th-fx-exit { width: auto; padding: 0 16px; gap: 8px; border-radius: 22px; grid-auto-flow: column; } .th-fx-exit .th-lbl { display: inline; font-size: 14px; font-weight: 800; } }
 html:root .th-app .th-play.th-focus .th-sbox, html:root .th-app .th-play.th-focus:not(.th-scroll) .th-sbox { position: fixed; inset: 56px 0 0 0; z-index: 91; margin: 0; grid-area: auto; width: auto; height: auto; max-width: none; border-radius: 0; border-width: 1px 0 0; padding: 8px; }
-html:root .th-app .th-play.th-focus .th-bubble { position: fixed; left: 8px; right: 8px; bottom: 10px; z-index: 95; }
+html:root .th-app .th-play.th-focus.th-focus .th-bubble { position: fixed; left: 8px; right: 64px; top: 4px; bottom: auto; min-height: 48px; z-index: 95; }
 html[data-th-focus] #m-dict-btn, html[data-th-focus] .top.th-top { display: none; }
 @media (max-width: 600px) {
   html:root:not([data-ng-fs="3"]):not([data-ng-fs="4"]) .th-app .th-play:not(.th-scroll) {
     display: grid;
     grid-template-columns: 44px minmax(0, 1fr) 44px 44px 52px;
-    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-rows: minmax(60px, auto) auto minmax(0, 1fr) auto;
     gap: 6px;
     align-content: stretch;
   }
@@ -55,10 +56,16 @@ html[data-th-focus] #m-dict-btn, html[data-th-focus] .top.th-top { display: none
   html:root .th-app .th-play:not(.th-scroll) .th-tabs.thw-row .thw-tab:not(.th-tab-ic)::after { content: counter(thtab); display: block; margin: 0; font-size: 16px; font-weight: 900; line-height: 1; }
   html:root .th-app .th-play:not(.th-scroll) .th-tabs.thw-row.th-tabs-scroll { overflow-x: auto; padding: 4px 4px 6px; margin: -4px; }
   html:root .th-app .th-play:not(.th-scroll) :is(.th-fsb, .th-infob) { box-shadow: 0 3px 0 var(--line); }
-  /* toast của Bit: nổi phía trên hàng dưới, tự tắt, không chặn thao tác */
-  html:root .th-app .th-play:not(.th-scroll) .th-bubble { position: absolute; left: 6px; right: 6px; bottom: 60px; z-index: 6; margin: 0; padding: 8px 12px; border-radius: 16px; font-size: 13.5px; line-height: 1.35; color: var(--ink);
-    background: color-mix(in srgb, var(--accent) 18%, var(--panel)); border: 1px solid var(--accent); pointer-events: none; opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .2s; }
-  html:root .th-app .th-play.th-say-on:not(.th-scroll) .th-bubble:not(:empty) { opacity: 1; transform: none; }
+  /* lời của Bit: nằm đúng ô nhiệm vụ (tạm thay chữ nhiệm vụ), tự tắt; không bao giờ đè nút hay widget */
+  html:root .th-app .th-play:not(.th-scroll) .th-bubble { position: absolute; grid-area: 1 / 2 / 2 / 4; left: 0; right: 0; top: 0; min-height: 100%; box-sizing: border-box; z-index: 6; margin: 0;
+    display: flex; align-items: center; padding: 3px 9px; border-radius: 14px; font-size: 13px; line-height: 1.25; color: var(--ink);
+    background: color-mix(in srgb, var(--accent) 18%, var(--panel)); border: 1px solid var(--accent); pointer-events: none; opacity: 0; transition: opacity .2s; }
+  html:root .th-app .th-play.th-say-on:not(.th-scroll) .th-bubble:not(:empty) { opacity: 1; }
+  html:root .th-app .th-play.th-say-on:not(.th-scroll):not(.th-focus) .th-mtext { visibility: hidden; }
+  /* từ 5 tab: hàng dưới chỉ đủ chỗ cho tab + ⋯, nút toàn màn hình chuyển vào ⋯ */
+  html:root .th-app .th-play:not(.th-scroll):has(.th-tabs > :nth-child(5)) .th-tabs.thw-row { grid-area: 4 / 1 / 5 / 4; gap: 5px; }
+  html:root .th-app .th-play:not(.th-scroll):has(.th-tabs > :nth-child(5)) .th-fsb { display: none; }
+  html:root .th-app .th-play:has(.th-tabs > :nth-child(5)) .th-poptools .th-fs2 { display: grid; }
   /* popover (nhạc + thẻ chú thích) trên hàng dưới */
   html:root .th-app .th-play:not(.th-scroll) .th-pop { display: none; position: absolute; left: 6px; right: 6px; bottom: 60px; z-index: 7; padding: 8px; flex-direction: column; gap: 8px; background: var(--panel); border: 1px solid var(--accent); border-radius: 18px; }
   html:root .th-app .th-play.th-info-open:not(.th-scroll) .th-pop { display: flex; }

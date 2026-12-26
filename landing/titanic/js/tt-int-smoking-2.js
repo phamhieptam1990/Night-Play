@@ -1,5 +1,6 @@
 // Phòng hút thuốc hạng nhì (boong B, dành cho nam): ~13 x 10 m, ốp gỗ sồi sẫm, ghế dài bọc da đỏ sát tường, bàn tròn đánh bài + ghế gỗ, bát gạt tàn, cửa sổ mạn, đèn vàng ấm.
 // Giản dị hơn phòng hút thuốc hạng nhất (không lò sưởi cẩm thạch/kính màu). Dựng thủ tục.
+import { markSeats } from './tt-int-seats.js';
 import { make3 } from './tt-int-kit3.js';
 
 const OX = -30,
@@ -36,6 +37,7 @@ export function build(THREE, ctx) {
   });
   K.inst(tb, M.oak, ts);
   K.inst(ch, M.oak, cs);
+  markSeats(K, cs, 0.49);
   K.inst(new T.CylinderGeometry(0.06, 0.05, 0.03, 8), M.brass, ca);
   K.inst(new T.BoxGeometry(0.14, 0.01, 0.2), M.linen, ca.map((p) => [p[0] + 0.15, p[1] + 0.03, p[2], 0.3, 1]));
   // đồng hồ tường, giá báo, ống nhổ đồng — chi tiết đời thường

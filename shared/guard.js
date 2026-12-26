@@ -1,4 +1,6 @@
 /* Hạn chế công cụ nhà phát triển (nhúng ở đầu <head> của MỌI trang).
+   Trang chưa chép tay thẻ guard được scripts/guard-inject.js tự gắn lúc build với thuộc tính data-soft ("chế độ mềm": trang đọc/học, phải phóng to được):
+   không nạp nozoom.js, không đo kích thước cửa sổ (chỉ phép "debugger"), bỏ qua khi tab ẩn hoặc vừa quay lại. Thẻ không có data-soft chạy như cũ.
    - Chặn phím tắt mở DevTools / xem nguồn và menu chuột phải.
    - Phát hiện DevTools đang mở (kích thước khung + "debugger" bị dừng) → chuyển sang trang restricted.html.
    LƯU Ý: đây chỉ là rào cản với người dùng thường, KHÔNG phải bảo mật thật (mã phía trình duyệt luôn xem được bằng cách khác;
@@ -7,6 +9,7 @@
 (function () {
   "use strict";
   var loc = location, host = loc.hostname;
+  var SOFT = !!(document.currentScript && document.currentScript.hasAttribute("data-soft"));
 
   /* 0) CHỐNG NHÚNG: trang bị đặt trong iframe của TRANG KHÁC DOMAIN → dừng tải, che bằng thông báo + nút mở bản gốc.
      Lớp chính là tiêu đề máy chủ (frame-ancestors 'self', scripts/build.js + netlify.toml); đây là lớp dự phòng khi ai đó
@@ -89,14 +92,15 @@
   /* 2) menu chuột phải (vẫn cho dùng trong ô nhập liệu) */
   document.addEventListener("contextmenu", function (e) {
     var t = e.target;
-    if (!(t && t.closest && t.closest("input,textarea"))) e.preventDefault();
+    var box = SOFT ? "input,textarea,select,[contenteditable]:not([contenteditable=false])" : "input,textarea";
+    if (!(t && t.closest && t.closest(box))) e.preventDefault();
   });
 
   /* 3) phát hiện DevTools đang mở */
   var coarse = window.matchMedia && matchMedia("(pointer:coarse)").matches;   // điện thoại/máy tính bảng: bỏ qua phép đo kích thước
   var hits = 0;
   function openBySize() {
-    if (coarse || IN_FRAME) return false;   // trong iframe (game ở khung nhỏ của "Chơi cùng lúc", game trong trang cổng) innerWidth = cỡ KHUNG, luôn nhỏ hơn outerWidth của cửa sổ → đo nhầm là DevTools; trang cha tự đo cỡ cửa sổ thật
+    if (SOFT || coarse || IN_FRAME) return false;   // trong iframe (game ở khung nhỏ của "Chơi cùng lúc", game trong trang cổng) innerWidth = cỡ KHUNG, luôn nhỏ hơn outerWidth của cửa sổ → đo nhầm là DevTools; trang cha tự đo cỡ cửa sổ thật
     var dw = outerWidth - innerWidth, dh = outerHeight - innerHeight;
     return dw > 220 || dh > 260;                                              // DevTools gắn cạnh/đáy cửa sổ
   }
@@ -106,20 +110,28 @@
     return performance.now() - t0 > 120;                                      // đang bị dừng ở "debugger" = DevTools mở
   }
   function restrict() {
-    var from = (loc.pathname + loc.search).replace(/[?&]guard=1\b/, "");
+    var q = loc.search.replace(/[?&]guard=1\b/, "");
+    var from = loc.pathname + (SOFT ? q.replace(/^&/, "?") : q);
     var base = loc.pathname.replace(/[^/]*$/, "");
     var depth = base.split("/").filter(Boolean).length;
     var up = ""; for (var i = 0; i < depth; i++) up += "../";
-    try { (IN_FRAME ? window.top : window).location.replace(up + "restricted.html?from=" + encodeURIComponent(from)); } catch (e) { document.documentElement.innerHTML = ""; }
+    try { (IN_FRAME ? window.top : window).location.replace((SOFT ? "/" : up) + "restricted.html?from=" + encodeURIComponent(from)); } catch (e) { document.documentElement.innerHTML = ""; }
+  }
+  var shownAt = -1e9;   // SOFT: lúc tab vừa hiện lại (trình duyệt còn đang đánh thức tab, phép đo giờ không tin được)
+  if (SOFT) {
+    var woke = function () { if (!document.hidden) { shownAt = performance.now(); hits = 0; } };
+    document.addEventListener("visibilitychange", woke);
+    addEventListener("pageshow", function (e) { if (e.persisted) woke(); });
   }
   function check() {
+    if (SOFT && (document.hidden || performance.now() - shownAt < 2500)) { hits = 0; return; }
     if (openBySize() || openByDebugger()) { if (++hits >= 2) restrict(); } else hits = 0;   // 2 lần liên tiếp mới tính, tránh nhầm khi đổi cỡ cửa sổ
   }
   setInterval(check, 1200);
-  addEventListener("resize", function () { setTimeout(check, 300); });
+  if (!SOFT) addEventListener("resize", function () { setTimeout(check, 300); });
 })();
 /* tắt phóng to trình duyệt: nạp shared/nozoom.js cạnh guard.js */
 (function () {
-  var cs = document.currentScript; if (!cs || !cs.src) return;
+  var cs = document.currentScript; if (!cs || !cs.src || cs.hasAttribute("data-soft")) return;
   var s = document.createElement("script"); s.src = cs.src.replace(/guard\.js(\?.*)?$/, "nozoom.js$1"); cs.parentNode.insertBefore(s, cs.nextSibling);
 })();

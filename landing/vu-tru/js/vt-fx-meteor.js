@@ -5,6 +5,7 @@ import { THREE, D2R } from './vt-fx-view.js';
 import { createGround } from './vt-fx-ground.js';
 import { dirAzAlt, VN } from './vt-fx-astro.js';
 import { L, fmtDate, fmtT } from './vt-fx-i18n.js';
+import { atHour } from './vt-events-time.js';
 
 const SHOWERS = [
   {
@@ -96,11 +97,36 @@ const SHOWERS = [
     par: '8P/Tuttle'
   }
 ];
+// đêm cực đại: từ 17:00 ngày cực đại tới 07:00 sáng hôm sau (giờ máy người xem)
+const eventOf = (s, y) => {
+  const day = new Date(y, s.m - 1, s.d);
+  return {
+    s,
+    key: 'sao-bang-' + s.id + '-' + y,
+    name: { vi: 'Mưa sao băng ' + s.n.vi, en: s.n.en + ' meteor shower' },
+    at: atHour(day, 0, 22),
+    day,
+    start: atHour(day, 0, 17),
+    end: atHour(day, 1, 7),
+    dark: true,
+    night: true,
+    rank: 2,
+    minor: s.zhr <= 10, // mưa sao băng rất yếu: chỉ ghi trong lịch, không lên thẻ / chấm báo
+    icon: 'meteor',
+    sub: { vi: 'Đêm cực đại · ZHR ~' + s.zhr + ' · ngắm nơi trời tối', en: 'Peak night · ZHR ~' + s.zhr + ' · watch from a dark place' },
+    opts: { shower: s.id }
+  };
+};
+const eventsOf = (now = new Date(), n = 3) =>
+  [-1, 0, 1]
+    .flatMap((k) => SHOWERS.map((s) => eventOf(s, now.getFullYear() + k)))
+    .filter((e) => e.end >= now)
+    .sort((a, b) => a.start - b.start)
+    .slice(0, n);
 const peakOf = (s, from = new Date()) => {
-  let y = from.getUTCFullYear(),
-    d = new Date(Date.UTC(y, s.m - 1, s.d, 12));
-  if (d < from - 36 * 3600000) d = new Date(Date.UTC(y + 1, s.m - 1, s.d, 12));
-  return d;
+  let y = from.getFullYear() - 1;
+  while (eventOf(s, y).end < from) y++;
+  return new Date(Date.UTC(y, s.m - 1, s.d, 12));
 };
 // giờ đẹp nhất trong đêm cực đại: radiant cao nhất khi Mặt Trời dưới -12°
 function bestTime(s, peak, o) {
@@ -241,19 +267,23 @@ fx.register('sao-bang', {
     en: "Real meteor shower calendar (peak date, ZHR); streaks radiate from the true radiant over Hanoi's night sky. Rate boosted for viewing."
   },
   async items() {
-    return SHOWERS.map((s) => ({ s, date: peakOf(s) }))
-      .sort((a, b) => a.date - b.date)
-      .map(({ s, date }) => ({
+    return eventsOf(new Date(), SHOWERS.length).map((ev) => {
+      const s = ev.s,
+        date = peakOf(s);
+      return {
         date,
+        ev,
         real: true,
         title: { vi: s.n.vi + ' · ZHR ~' + s.zhr, en: s.n.en + ' · ZHR ~' + s.zhr },
         sub: {
           vi: 'Cực đại khoảng ' + fmtDate(date) + ' · radiant trong chòm ' + s.con.vi + ' · từ ' + s.par,
           en: 'Peak around ' + fmtDate(date) + ' · radiant in ' + s.con.en + ' · from ' + s.par
         },
-        opts: { shower: s.id }
-      }));
+        opts: ev.opts
+      };
+    });
   },
+  events: eventsOf,
   when() {
     return SHOWERS.map((s) => peakOf(s));
   },

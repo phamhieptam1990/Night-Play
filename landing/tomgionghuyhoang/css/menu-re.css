@@ -1,0 +1,57 @@
+/* Thanh menu máy tính khi rê chuột / đi bằng bàn phím: đốm ánh nước trượt theo mục, bảng Kỹ thuật mở mượt.
+   Đốm là ánh sáng theo chuột (js/menu-re.js đặt --dx, --dy), không phải nền của mục đang xem. */
+.anh-dom { position: absolute; z-index: -1; left: 0; top: 0; pointer-events: none; opacity: 0; translate: var(--dx, 0) var(--dy, 0); }
+.anh-dom::before { content: ""; position: absolute; left: -5rem; top: -1.75rem; width: 10rem; height: 3.5rem;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--nhan) 22%, transparent), color-mix(in srgb, var(--nhan) 9%, transparent) 55%, transparent); }
+
+@media (min-width: 68em) {
+  /* không đặt isolation: bảng Kỹ thuật phải làm mờ được trang phía sau */
+  .dau nav { position: relative; }
+  .anh-dom { transition: translate .3s cubic-bezier(.22, 1, .36, 1), opacity .25s; }
+  .anh-dom.hien { opacity: 1; }
+  .anh-dom.dat { transition: opacity .25s; }
+  .bang-kt .anh-dom::before { left: -10rem; width: 20rem; top: -2.75rem; height: 5.5rem; }
+  .kt[open] > .bang-kt { animation: bang-xuong .2s ease-out; }
+  .hieu, .dau nav > ul > li > a, .kt > summary, .bm-dau > summary { position: relative; }
+}
+@keyframes bang-xuong { from { opacity: 0; translate: -50% -8px; } }
+
+@media (min-width: 68em) and (hover: hover) and (pointer: fine) {
+  /* mỗi mục một chuyển động: đốm sáng trượt; chữ đổi sang màu nhấn */
+  html body .dau.dau nav :is(ul > li > a:hover, ul > li > a:focus-visible, .kt > summary:hover, .kt > summary:focus-visible, .kt[open] > summary) { color: var(--nhan); }
+  /* quầng chữ nhẹ để mục đang rê phân biệt được cả khi đốm đi ngang */
+  html body .dau.dau nav :is(ul > li > a:hover, ul > li > a:focus-visible, .kt > summary:hover, .kt > summary:focus-visible) { text-shadow: 0 0 10px color-mix(in srgb, var(--nhan) 75%, transparent); }
+
+  /* mục đang xem vốn đã màu nhấn: rê vào thì sáng trắng */
+  html body .dau.dau nav .kt.dang > summary:is(:hover, :focus-visible) { color: var(--sang); }
+
+  /* dòng trong bảng Kỹ thuật */
+  .bang-kt .nho { transition: scale .25s, rotate .25s; }
+  html body .dau.dau .bang-kt li a:is(:hover, :focus-visible), html body .dau.dau .bang-kt li a:is(:hover, :focus-visible) :is(b, small) { color: var(--nhan); }
+  .bang-kt li a:is(:hover, :focus-visible) .nho { scale: 1.12; rotate: -6deg; }
+
+  /* tên trại: một vệt sáng quét qua logo */
+  .hieu:is(:hover, :focus-visible)::after { content: ""; position: absolute; left: 0; top: 50%; translate: 0 -50%; width: 44px; height: 44px; border-radius: 50%; pointer-events: none;
+    background: linear-gradient(110deg, transparent 38%, color-mix(in srgb, var(--trang) 75%, transparent) 50%, transparent 62%) no-repeat; background-size: 260% 100%;
+    background-position: -60% 0; animation: quet .8s ease-out; }
+
+  /* giọt nước chọn màu: rung như rơi */
+  html body .bm-dau > summary:is(:hover, :focus-visible) { box-shadow: none; scale: none; }
+  .bm-dau > summary:is(:hover, :focus-visible) svg { animation: giot .6s ease-out; }
+
+  /* nút gọi: điện thoại lắc một nhịp (vệt sáng giữ như cũ) */
+  .dau .nut-goi:is(:hover, :focus-visible) svg { animation: lac .6s ease-in-out; }
+}
+@keyframes quet { to { background-position: 160% 0; } }
+@keyframes giot { 0% { translate: 0 0; } 25% { translate: 0 -5px; scale: .9 1.1; } 55% { translate: 0 3px; scale: 1.15 .85; } 80% { translate: 0 -1px; } 100% { translate: 0 0; } }
+@keyframes lac { 20% { rotate: -18deg; } 45% { rotate: 14deg; } 70% { rotate: -8deg; } 100% { rotate: 0deg; } }
+
+/* giảm chuyển động: chỉ đổi màu */
+@media (prefers-reduced-motion: reduce) {
+  .anh-dom, .hieu::after { display: none; }
+  html body .dau :is(a, summary, button):is(:hover, :focus-visible), html body .dau :is(a, summary) * { animation: none !important; translate: none; scale: none; rotate: none; }
+  .kt[open] > .bang-kt { animation: none; }
+}
+
+/* bảng Kỹ thuật, bảng màu, tấm trượt: nền đặc màu theme, không làm mờ (đè lớp kính ở chat-lieu.css) */
+html body :is(.bang-kt, .bm-bang, .tam) { background: var(--sau); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 4px 10px color-mix(in srgb, var(--toi) 35%, transparent); }

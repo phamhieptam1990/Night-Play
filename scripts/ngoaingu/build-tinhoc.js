@@ -58,7 +58,7 @@ function page(o) {
   const co = { cls: o.cls, grade: o.cls ? +o.cls.replace(/\D/g, "") : null, copyright: o.copyright, classes: GRADES.map((g) => ({ g, id: "lop-" + g, ready: !!(cfgs[g].READY || []).length })) };
   const hdr = chrome.header(co), ftr = chrome.footer(co);
   const js = ["th-icons", "th-core", "th-select", ...(o.cfgs || []).map((p) => "@" + p), "th-data", "th-progress", "th-fx", "th-sfx", "th-music-scenes", "th-music-synth", "th-music", "th-motion", "th-infos", "th-objects", "th-planets-a", "th-planets-b", "th-planets", "th-lab-pos", "th-map-zoom", "th-age",
-    ...(o.cls ? ["th-lab", "th-open", "th-stage", "th-play", "th-learn", "th-app", "th-desk-fx"] : ["th-gate"]), "th-chrome", "th-sheet", "th-dial", "th-settings"];
+    ...(o.cls ? ["th-lab", "th-open", "th-stage", "th-memo", "th-ask", "th-play", "th-learn", "th-app", "th-desk-fx"] : ["th-gate"]), "th-chrome", "th-sheet", "th-dial", "th-settings"];
   const tags = js.map((f) => (f[0] === "@" ? `<script src="${BASE}${f.slice(1)}"></script>` : `<script src="${E}js/${f}.js"></script>`));
   const wjs = [...new Set((o.widgets || []).flatMap((w) => WJS[w] || []))].map((f) => `<script src="${E}js/${f}.js"></script>`);
   const wt = wjs.concat((o.widgets || []).map((w) => `<script src="${E}widgets/${w}.js"></script>`));

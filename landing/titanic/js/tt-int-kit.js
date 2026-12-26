@@ -234,35 +234,11 @@ export function make(THREE, ctx, ox, fy, oz = 0) {
     spawn(x, y, z, yaw) {
       R.spawn = { x: x + ox, y: y + fy, z: z + oz, yaw };
     },
-    // bóng người Edwardian tĩnh (không mặt): 'm' mũ cao + áo khoác dài, 'f' váy dài + mũ rộng vành
+    // chỗ đứng dựng sẵn [x, y, z, ry, 'm'|'f']: chỉ đánh dấu (không vẽ); tt-crowd-live.js đặt người 3D vào đúng chỗ
     people(list) {
-      const man = K.merge([
-        [new THREE.CylinderGeometry(0.2, 0.26, 1.15, 8), 0, 0.6, 0],
-        [new THREE.CylinderGeometry(0.1, 0.12, 0.62, 8), 0, 0.5, 0, 0, 0],
-        [new THREE.SphereGeometry(0.115, 8, 6), 0, 1.72, 0],
-        [new THREE.CylinderGeometry(0.12, 0.12, 0.2, 8), 0, 1.9, 0],
-        [new THREE.CylinderGeometry(0.2, 0.2, 0.02, 10), 0, 1.81, 0]
-      ]);
-      const wom = K.merge([
-        [new THREE.CylinderGeometry(0.16, 0.42, 1.2, 10), 0, 0.6, 0],
-        [new THREE.CylinderGeometry(0.15, 0.2, 0.55, 8), 0, 1.45, 0],
-        [new THREE.SphereGeometry(0.105, 8, 6), 0, 1.72, 0],
-        [new THREE.CylinderGeometry(0.27, 0.27, 0.03, 12), 0, 1.84, 0]
-      ]);
-      const pg = new THREE.Group();                                                   // nhóm riêng: bóng người không chặn lối đi
-      g.add(pg);
-      K.inst(
-        man,
-        mats.person,
-        list.filter((p) => p[4] !== 'f').map(([x, y, z, ry]) => [x, y, z, ry, 1]),
-        pg
-      );
-      K.inst(
-        wom,
-        mats.person,
-        list.filter((p) => p[4] === 'f').map(([x, y, z, ry]) => [x, y, z, ry, 1]),
-        pg
-      );
+      for (const [x, y, z, ry, who] of list) {
+        const o = new THREE.Object3D(); o.name = 'tt-static-' + (who === 'f' ? 'f' : 'm'); o.position.set(x, y, z); o.rotation.y = ry; g.add(o);
+      }
     },
     // áp trạng thái theo Ngày/Hoàng hôn/Đêm (engine có thể gọi group.userData.setTod)
     setTod(t) {

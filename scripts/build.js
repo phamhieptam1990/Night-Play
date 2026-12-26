@@ -20,7 +20,7 @@ if (TARGET !== "admin") {
   const land = path.join(root, "landing");
   if (fs.existsSync(land)) for (const e of fs.readdirSync(land)) {
     if (e.startsWith(".")) continue;
-    fs.cpSync(path.join(land, e), path.join(dist, e), { recursive: true, filter: s => !path.basename(s).startsWith(".") && !/ngoaingu\/audio\/voice\/(en|vi|ja|ko)$/.test(s.split(path.sep).join("/")) && (process.env.KEEP_VOICE || !/vu-tru\/(audio|img\/pano)$/.test(s.split(path.sep).join("/"))) && !/titanic\/models\/_candidates$/.test(s.split(path.sep).join("/")) });   /* mp3 Ngoại Ngữ sinh sẵn nằm ở R2 (docs/STATE-NGOAINGU-VOICE-PRE.md), không đóng vào dist */
+    fs.cpSync(path.join(land, e), path.join(dist, e), { recursive: true, filter: s => !path.basename(s).startsWith(".") && !/ngoaingu\/audio\/voice\/(en|vi|ja|ko)$/.test(s.split(path.sep).join("/")) && (process.env.KEEP_VOICE || !/vu-tru\/(audio|img\/pano)$/.test(s.split(path.sep).join("/"))) && !/titanic\/models\/_candidates$/.test(s.split(path.sep).join("/")) && !/tomgionghuyhoang\/thu-3d\.html$/.test(s.split(path.sep).join("/")) });   /* mp3 Ngoại Ngữ sinh sẵn nằm ở R2 (docs/STATE-NGOAINGU-VOICE-PRE.md), không đóng vào dist */
   }
   require("./build-moi.js").build(dist);   // trang tin ra mắt /moi/, /en/moi/ (+ trang riêng) sinh từ landing/moi/launches.json, điền <!--MOI--> trong sitemap
   const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date());
@@ -36,6 +36,8 @@ if (fs.existsSync(upd)) {
   let sha = ""; try { sha = require("child_process").execSync("git rev-parse --short HEAD", { cwd: path.join(__dirname, ".."), stdio: ["ignore", "pipe", "ignore"] }).toString().trim(); } catch (e) {}
   fs.writeFileSync(upd, 'window.SITE_BUILD = "' + day + '";window.SITE_VER = "' + ver + '";window.SITE_SHA = "' + sha + '";\n' + fs.readFileSync(upd, "utf8"));
 }
+/* Chặn DevTools: trang công khai chưa chép tay thẻ guard.js được gắn tự động (scripts/guard-inject.js); đặt TRƯỚC bước gắn ?v= */
+if (TARGET !== "admin") console.log("Guard:", require("./guard-inject.js").apply(dist), "trang được gắn thêm");
 /* Nút Góp ý: scripts/feedback-inject.js. Tắt bằng NO_FEEDBACK=1. */
 if (TARGET !== "admin" && !process.env.NO_FEEDBACK) console.log("Góp ý:", require("./feedback-inject.js").apply(dist), "trang");
 /* SEO cho các trang còn lại (og/twitter/JSON-LD): scripts/seo-pages.js. Tắt bằng NO_SEO=1. */
@@ -130,4 +132,5 @@ if (TARGET !== "admin") {
   }
 }
 if (TARGET === "admin") fs.writeFileSync(path.join(dist, "_redirects"), "/  /admin/  302\n");   // vào domain admin là thấy trang admin
+if (TARGET !== "admin") require("./check-guard.js").warn(dist);
 console.log("[" + TARGET + "] dist/ sẵn sàng:", fs.readdirSync(dist).join(", "));

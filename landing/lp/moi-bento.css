@@ -1,0 +1,57 @@
+/* /moi/ "Vừa ra mắt": bento ảnh phủ kín, chữ trên ảnh, bấm cả thẻ. Điện thoại: kệ ngang scroll-snap. */
+.mb-sec { padding: 64px 0 8px; }
+.mb-sec h2, .mt h2 { font-size: clamp(1.5rem, 3.4vw, 2.2rem); }
+.mb-grid { display: grid; gap: 16px; margin-top: 22px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mc {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; min-height: 330px; overflow: hidden; border-radius: 24px;
+  background: #0c0e1d; color: #f4f5ff; border: 1px solid var(--h-line); box-shadow: var(--h-shadow); transition: transform .25s;
+}
+.mc > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.mc > img.old { object-position: 50% 20%; }
+.mc::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(6, 8, 18, 0) 14%, rgba(6, 8, 18, .8) 50%, rgba(6, 8, 18, .96) 100%); }
+.mc.again { display: none; }
+.mc.big { grid-column: 1 / -1; min-height: 420px; }
+.mc.big::after { background: linear-gradient(180deg, rgba(6, 8, 18, 0) 44%, rgba(6, 8, 18, .86) 70%, rgba(6, 8, 18, .97) 100%); }
+.mc-in { padding: 16px; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.mc .mo-meta .chip.cat, .mc .mo-meta .chip.np { background: rgba(8, 10, 22, .75); border-color: rgba(255, 255, 255, .4); color: #fff; }
+.mc .chip { text-shadow: none; }
+.mc h3 { margin-top: 8px; font-size: 1.25rem; }
+.mc.big h3 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+.mc-tg { margin-top: 6px; font-size: .9375rem; line-height: 1.4; color: rgba(240, 242, 255, .94); }
+.mc.big .mc-tg { font-size: 1.0625rem; max-width: 46ch; }
+.mc-go::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.mc:focus-within { outline: 3px solid var(--h-cy); outline-offset: 3px; }
+.mc-go:focus-visible { outline: 0; }
+.mc .btn.mc-play { position: relative; z-index: 2; min-height: 44px; margin-top: 12px; padding: 0 18px; font-size: .875rem; background: rgba(255, 255, 255, .95); color: #14162b; text-shadow: none; }
+@media (hover: hover) { .mc:hover { transform: translateY(-4px); } .mc:hover > img { transform: scale(1.04); } }
+/* chữ to: khối chữ cao lên nên lớp tối phải phủ cao hơn */
+@media (min-width: 600px) {
+  html[data-ng-fs="3"] .mc.big::after, html[data-ng-fs="4"] .mc.big::after { background: linear-gradient(180deg, rgba(6, 8, 18, 0) 16%, rgba(6, 8, 18, .86) 42%, rgba(6, 8, 18, .97) 100%); }
+}
+/* máy tính: 1 thẻ lớn + 2 thẻ xếp chồng bên phải, hàng dưới 2 thẻ rộng (khung gần tỉ lệ ảnh ngang nên không cắt cụt chủ thể) */
+@media (min-width: 1200px) {
+  .mb-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: minmax(326px, auto); }
+  .mc { grid-column: span 6; min-height: 0; }
+  .mc.big { grid-column: span 8; grid-row: span 2; min-height: 0; }
+  .mc.big + .mc, .mc.big + .mc + .mc { grid-column: span 4; }
+  .mc.big .mc-in { padding: 26px; }
+  .mc:not(.big) .mc-tg { max-width: 48ch; }
+  html[data-ng-fs="3"] .mb-grid > .mc:not(#_), html[data-ng-fs="4"] .mb-grid > .mc:not(#_) { grid-column: span 6; }
+  html[data-ng-fs="3"] .mb-grid > .mc.big:not(#_), html[data-ng-fs="4"] .mb-grid > .mc.big:not(#_) { grid-column: span 12; grid-row: span 1; min-height: 480px; }
+}
+@media (max-width: 599px) {
+  .mb-sec { padding: 18px 0 0; }
+  .mb-sec .wrap { padding: 0; }
+  .mb-sec h2 { padding: 0 16px; font-size: 1.25rem; }
+  .mb-grid { display: flex; gap: 12px; margin-top: 10px; padding: 0 16px 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 16px; scrollbar-width: none; }
+  .mb-grid::-webkit-scrollbar { display: none; }
+  .mc, .mc.again, .mc.big { display: flex; flex: 0 0 76%; min-height: 250px; scroll-snap-align: start; box-shadow: none; }
+  .mc.big h3 { font-size: 1.25rem; }
+  .mc.big .mc-tg { font-size: .9375rem; }
+  .mc-in { padding: 14px; }
+  .mc-tg { font-size: .875rem; }
+  .mc::after, .mc.big::after { background: linear-gradient(180deg, rgba(6, 8, 18, .05) 8%, rgba(6, 8, 18, .84) 40%, rgba(6, 8, 18, .97) 100%); }
+  html[data-ng-fs="3"] .mc::after, html[data-ng-fs="4"] .mc::after { background: linear-gradient(180deg, rgba(6, 8, 18, .5), rgba(6, 8, 18, .86) 22%, rgba(6, 8, 18, .97)); }
+  html[data-ng-fs="3"] .mc, html[data-ng-fs="4"] .mc { flex-basis: 88%; min-height: 340px; }
+}
+@media (prefers-reduced-motion: reduce) { .mc, .mc > img { transition: none; } .mc:hover, .mc:hover > img { transform: none; } }

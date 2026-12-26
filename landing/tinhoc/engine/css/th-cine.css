@@ -29,7 +29,7 @@ html:root[data-theme] .th-app .th-play .th-sbox {
 }
 /* 4) chữ nhiệm vụ như tiêu đề phim: bóng sáng nhẹ; nút có vệt bóng kính phía trên */
 html:root .th-app .th-play .th-mtext { text-shadow: 0 2px 14px color-mix(in srgb, var(--tab-hue, var(--accent)) 45%, transparent); }
-html[data-theme="dark"]:root .th-app .th-play :is(.th-back, .th-hintb, .th-fsb, .th-infob, .thw-tab) { background-image: linear-gradient(180deg, color-mix(in srgb, #fff 12%, transparent), transparent 58%); }
+html[data-theme="dark"]:root .th-app .th-play :is(.th-back, .th-hintb, .th-fsb, .th-infob, .thw-tab:not([aria-pressed="true"], [aria-checked="true"])) { background-image: linear-gradient(180deg, color-mix(in srgb, #fff 12%, transparent), transparent 58%); }
 /* 5) đổi tab: tấm kính quét một vệt sáng (class do th-play.js đặt tạm nếu có; mặc định không làm gì) */
 .th-sbox.th-sweep::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, #fff 20%, transparent) 50%, transparent 65%); transform: translateX(-100%); animation: th-cine-sweep .7s ease-out forwards; }
 @keyframes th-cine-sweep { to { transform: translateX(100%); } }

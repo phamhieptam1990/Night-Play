@@ -47,7 +47,7 @@ const rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 21
 for (const subj of ["toan", "tviet", "tanh"]) for (let g = 1; g <= 5; g++) for (const mode of ["good", "bad", "mix"]) {
   const before = JSON.stringify(E.load(subj)), s = Pl.start(subj, g, { rnd }), seen = {}, lv = []; let q, n = 0;
   while ((q = s.next())) {
-    n++; ok(!q.listen && !q.speak, subj + g + ": câu nghe lọt vào khi không bật listen"); ok(!seen[q.skill] || subj !== "toan", subj + g + ": trùng kỹ năng " + q.skill);   /* môn Việt/Anh ít kỹ năng đọc được (bỏ câu nghe) thì lặp lại */
+    n++; ok(!q.listen && (!q.speak || q.textOk), subj + g + ": câu nghe lọt vào khi không bật listen"); ok(!seen[q.skill] || subj !== "toan", subj + g + ": trùng kỹ năng " + q.skill);   /* môn Việt/Anh ít kỹ năng đọc được (bỏ câu nghe) thì lặp lại */
     seen[q.skill] = 1;
     ok(q.o.length === 4 && q.o.filter(o => o.ok).length === 1, "câu không đủ 4 đáp án");
     const right = mode === "good" || (mode === "mix" && n % 2); s.answer(right, right ? "" : q.o.find(o => !o.ok).tag); lv.push(s.level);

@@ -1,5 +1,6 @@
 // Phòng tiếp khách hạng nhất (boong D) theo tranh 1911: tường thạch cao trắng khung gờ cao, trần ô lõm + đèn ốp tròn, hàng cột Corinth, sàn gạch trắng + thảm tròn tối,
 // ghế bành mây quanh bàn tròn, chậu cọ, lan can sắt uốn + tượng cherub ở bậc thang bên trái. Dựng thủ tục bằng bộ vật liệu/đồ chung (tt-int-promat.js, tt-int-props.js).
+import { markSeats } from './tt-int-seats.js';
 import { make } from './tt-int-kit.js';
 import { proMats } from './tt-int-promat.js';
 import { sofas, archDoor, wallClock } from './tt-int-props2.js';
@@ -50,6 +51,7 @@ export function build(THREE, ctx) {
     }
   });
   roundTables(K, P, tb);
+  markSeats(K, ch, 0.47);
   const wl = [[8.25, -3.1, -1], [8.25, 2.9, -1], [8.25, 8.2, -1], [-8.25, 3.4, 1], [-8.25, -4.4, 1], [-8.25, 8, 1]].map(([x, z, d]) => [x, 0, z, (d * Math.PI) / 2, 1]);
   [-6.2, -3.2, 3.4, 6.2].forEach((x) => wl.push([x, 0, 11.2, Math.PI, 1]));
   bergeres(K, P, ch.concat(wl.slice(0, low ? 5 : 99)));

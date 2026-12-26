@@ -1,0 +1,35 @@
+/* LỚP CHUNG: viền ảnh tan vào nền. Gắn lớp vào CHÍNH thẻ <img> (không gắn vào figure, để chú thích không bị mờ).
+   Ảnh lớn: .mo-tren .mo-duoi .mo-trai .mo-phai, chỉ gắn ở cạnh giáp nền hoặc giáp ảnh khác (dải tan ngắn theo px),
+   cạnh tràn mép màn hình hay ranh giới phần thì không tan; không gắn đủ bốn.
+   .mo / .mo-2: tan bốn cạnh, CHỈ cho hình nhỏ. .mo-cong: riêng ảnh cổng (tràn mép trái, tan dài sang phải và xuống dưới).
+   Trong HTML mảnh: {{anh ten mo}}, {{anh ten mo-tren mo-duoi}}. Mặt nạ sinh bằng scripts/tomgiong/mo-vien.js. */
+:is(img, picture):is(.mo, .mo-2, .mo-cong) {
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  border: 0; border-radius: 0; box-shadow: none;
+}
+:is(img, picture).mo { -webkit-mask-image: url(../img/mo/loang-1.webp); mask-image: url(../img/mo/loang-1.webp); }
+:is(img, picture).mo-2 { -webkit-mask-image: url(../img/mo/loang-2.webp); mask-image: url(../img/mo/loang-2.webp); }
+:is(img, picture).mo-cong { -webkit-mask-image: url(../img/mo/cong.webp); mask-image: url(../img/mo/cong.webp); }
+/* một phía: chuyển mờ theo đường cong mềm */
+:where(.mo-tren, .mo-duoi, .mo-trai, .mo-phai) { --mo-t: linear-gradient(#000, #000); --mo-d: linear-gradient(#000, #000); --mo-tr: linear-gradient(#000, #000); --mo-ph: linear-gradient(#000, #000); }
+/* dải tan ngắn tính theo px (--mo-rong), để gần hết ảnh còn rõ. Vế ":root ..." đè các dải tan dài cũ viết riêng trong CSS từng trang */
+:root { --mo-rong: clamp(16px, 2.5vw, 36px); }
+:is(img, picture).mo-tren, :root :is(.cm-that, .vc-that .t2) img.mo-tren.mo-tren {
+  --mo-t: linear-gradient(to bottom, transparent, #0003 calc(var(--mo-rong) * .25), #0008 calc(var(--mo-rong) * .5), #000d calc(var(--mo-rong) * .75), #000 var(--mo-rong)); }
+:is(img, picture).mo-duoi, :root :is(.cm-that, .vc-that .t2) img.mo-duoi.mo-duoi {
+  --mo-d: linear-gradient(to top, transparent, #0003 calc(var(--mo-rong) * .25), #0008 calc(var(--mo-rong) * .5), #000d calc(var(--mo-rong) * .75), #000 var(--mo-rong)); }
+:is(img, picture).mo-trai {
+  --mo-tr: linear-gradient(to right, transparent, #0003 calc(var(--mo-rong) * .25), #0008 calc(var(--mo-rong) * .5), #000d calc(var(--mo-rong) * .75), #000 var(--mo-rong)); }
+:is(img, picture).mo-phai {
+  --mo-ph: linear-gradient(to left, transparent, #0003 calc(var(--mo-rong) * .25), #0008 calc(var(--mo-rong) * .5), #000d calc(var(--mo-rong) * .75), #000 var(--mo-rong)); }
+:root .vc-that .t2 img.mo-trai.mo-trai { --mo-tr: linear-gradient(#000, #000); }
+@media (min-width: 40em) {
+  :root :is(.cm-that, .vc-that .t2) img.mo-trai.mo-trai {
+  --mo-tr: linear-gradient(to right, transparent, #0003 calc(var(--mo-rong) * .25), #0008 calc(var(--mo-rong) * .5), #000d calc(var(--mo-rong) * .75), #000 var(--mo-rong)); }
+  :root .cm-that img.mo-phai.mo-phai {
+  --mo-ph: linear-gradient(to left, transparent, #0003 calc(var(--mo-rong) * .25), #0008 calc(var(--mo-rong) * .5), #000d calc(var(--mo-rong) * .75), #000 var(--mo-rong)); }
+}
+:is(img, picture):is(.mo-tren, .mo-duoi, .mo-trai, .mo-phai) {
+  -webkit-mask-image: var(--mo-t), var(--mo-d), var(--mo-tr), var(--mo-ph); mask-image: var(--mo-t), var(--mo-d), var(--mo-tr), var(--mo-ph);
+  -webkit-mask-composite: source-in; mask-composite: intersect; border: 0; border-radius: 0; box-shadow: none;
+}

@@ -1,0 +1,52 @@
+<section class="tn" data-tn>
+  <div class="tn-bac tang-trang tang-bo">
+    <h1 class="tn-tit"><span class="an">Tính nhanh: </span><button type="button" data-mo="tn-chon-viec" aria-haspopup="dialog"><span data-ten>Chở mấy bao?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h1>
+  </div>
+  <div class="tn-day" role="tablist" aria-label="Chọn việc cần tính">
+    <button type="button" role="tab" id="tab-so-bao" data-viec="so-bao" aria-controls="tn-san"><span class="tn-vat"><img src="{{G}}img/kit/bao-s.webp" alt="" width="437" height="445"></span><span class="tn-nhan">Chở mấy bao</span></button>
+    <button type="button" role="tab" id="tab-so-con" data-viec="so-con" aria-controls="tn-san"><span class="tn-vat"><span class="tn-dan"><img src="{{G}}img/kit/pl-nho-1-s.webp" alt="" width="420" height="131"><img src="{{G}}img/kit/pl-nho-1-s.webp" alt="" width="420" height="131"><img src="{{G}}img/kit/pl-nho-1-s.webp" alt="" width="420" height="131"></span></span><span class="tn-nhan">Mua mấy con</span></button>
+    <button type="button" role="tab" id="tab-voi" data-viec="voi" aria-controls="tn-san"><span class="tn-vat"><img src="{{G}}img/kit/voi-cuc-s.webp" alt="" width="420" height="295"></span><span class="tn-nhan">Bao nhiêu vôi</span></button>
+    <button type="button" role="tab" id="tab-thuan-man" data-viec="thuan-man" aria-controls="tn-san"><span class="tn-vat"><img src="{{G}}img/kit/thau-hai-s.webp" alt="" width="320" height="160"></span><span class="tn-nhan">Thuần mấy giờ</span></button>
+    <button type="button" role="tab" id="tab-thuc-an" data-viec="thuc-an" aria-controls="tn-san"><span class="tn-vat"><img src="{{G}}img/kit/sang-an-s.webp" alt="" width="420" height="483"></span><span class="tn-nhan">Cho ăn bao nhiêu</span></button>
+  </div>
+  <p class="tn-cham" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></p>
+  <div class="tn-san" role="tabpanel" id="tn-san" aria-labelledby="tab-so-bao">
+    <i class="tn-nen nen-nang nang-phai" aria-hidden="true"></i><i class="mep-song mep-tren mep-nho" aria-hidden="true"></i><i class="mep-song mep-day mep-nho" aria-hidden="true"></i>
+    <div class="tn-bac tang-trang tang-bo">
+      <p class="tn-so" aria-hidden="true"><b></b> <span></span></p>
+      <p class="tn-cau" aria-hidden="true"></p>
+    </div>
+    <p class="an" role="status" data-doc></p>
+    <div class="tn-hinh" aria-hidden="true"><div class="tn-ve"></div><div class="tn-an" hidden>{{bdAn 100000}}</div></div>
+  </div>
+  <form class="tn-tay" novalidate></form>
+  <div class="tn-duoi">
+    <a class="nut nut-chinh" data-gui target="_blank" rel="noopener" href="{{ZALO}}">{{icon zalo}}<span>Gửi trại qua Zalo</span></a>
+    <button type="button" class="tn-nho" data-mo="tn-nguon" aria-haspopup="dialog">Nguồn, cách tính</button>
+    <p class="da-chep" role="status"></p>
+  </div>
+</section>
+
+<dialog class="tam tn-tam" id="tn-chon-viec" aria-labelledby="tn-cv-ten"><div class="tam-trong"><i class="tay-nam" aria-hidden="true"></i><div class="tam-dau"><h2 id="tn-cv-ten">Cần tính gì?</h2><button type="button" data-dong aria-label="Đóng">{{icon dong}}</button></div>
+  <ul class="tn-ds">
+    <li><a href="#so-bao"><img src="{{G}}img/kit/bao-s.webp" alt="" width="437" height="445"><span><b>Chở mấy bao</b><small>Số bao và độ mát khi đi đường</small></span></a></li>
+    <li><a href="#so-con"><span class="tn-dan"><img src="{{G}}img/kit/pl-nho-1-s.webp" alt="" width="420" height="131"><img src="{{G}}img/kit/pl-nho-1-s.webp" alt="" width="420" height="131"><img src="{{G}}img/kit/pl-nho-1-s.webp" alt="" width="420" height="131"></span><span><b>Mua mấy con</b><small>Theo diện tích ao, ruộng</small></span></a></li>
+    <li><a href="#voi"><img src="{{G}}img/kit/voi-cuc-s.webp" alt="" width="420" height="295"><span><b>Bao nhiêu vôi</b><small>Bón đáy trước khi thả</small></span></a></li>
+    <li><a href="#thuan-man"><img src="{{G}}img/kit/thau-hai-s.webp" alt="" width="320" height="160"><span><b>Thuần mấy giờ</b><small>Nước bao và ao lệch độ mặn</small></span></a></li>
+    <li><a href="#thuc-an"><img src="{{G}}img/kit/sang-an-s.webp" alt="" width="420" height="483"><span><b>Cho ăn bao nhiêu</b><small>Tháng đầu ở ao ương</small></span></a></li>
+  </ul>
+</div></dialog>
+
+<dialog class="tam tn-tam" id="tn-nguon" aria-labelledby="tn-ng-ten"><div class="tam-trong"><i class="tay-nam" aria-hidden="true"></i><div class="tam-dau"><h2 id="tn-ng-ten">Nguồn, cách tính</h2><button type="button" data-dong aria-label="Đóng">{{icon dong}}</button></div>
+  <p data-cach></p><p data-nguon></p>
+</div></dialog>
+
+<div class="tn-kjs">
+  <section id="so-bao"><h2>Chở mấy bao?</h2><p>Mỗi bao 45×80 cm được 2.000–3.000 tôm con. Dưới 6 giờ giữ 20–25°C, lâu hơn 20–22°C.<sup><a href="#nguon">1</a></sup></p></section>
+  <section id="so-con"><h2>Mua mấy con?</h2><p>Ao ương 150 con/m², ao nuôi lớn 15–20 con/m². Ruộng lúa 2–3 con/m² (số chung cho tôm càng xanh).<sup><a href="#nguon">3, 4</a></sup></p></section>
+  <section id="voi"><h2>Bao nhiêu vôi?</h2><p>Ao phơi được đáy 7–10 kg/100 m², không phơi được 15–20 kg/100 m². Ruộng lúa 10–15 kg/1.000 m².<sup><a href="#nguon">3, 4</a></sup></p></section>
+  <section id="thuan-man"><h2>Thuần mấy giờ?</h2><p>Độ mặn lệch từ 5‰ thì phải thuần, trung bình mỗi giờ 4‰.<sup><a href="#nguon">3, 1</a></sup></p></section>
+  <section id="thuc-an"><h2>Tháng đầu cho ăn bao nhiêu?</h2><p>Với 100.000 con ở ao ương: ngày đầu 1,2 kg, mỗi ngày tăng thêm 100 g (tuần 1), 200 g (tuần 2), 300 g (tuần 3), 500 g (tuần 4). Lượng tham khảo, dùng sàng ăn để chỉnh.<sup><a href="#nguon">3</a></sup></p></section>
+</div>
+
+{{nguonGon 1 3 4}}

@@ -144,7 +144,7 @@ export function build(THREE, ctx) {
     }
   });
   [[-8.5, -2.6, 1.57], [-8.5, 2.6, 1.57]].forEach(([x, z, r]) => ch.push([x, 0, z, r]));
-  K.inst(parts.tubChair(K), N.tuft, ch);
+  Object.assign(K.inst(parts.tubChair(K), N.tuft, ch), { name: 'tt-seat', userData: { seat: 0.57 } });
   K.inst(parts.roundTable(K, 0.45), N.mahogDark, tt.map((p) => [p[0], -0.1, p[2]]));
   K.inst(new THREE.SphereGeometry(0.06, 6, 5), M.bulb, lp);
   // bàn phụ/xe đẩy 2 tầng sát vách (chừa lối đi)

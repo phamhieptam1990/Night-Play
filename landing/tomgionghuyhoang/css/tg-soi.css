@@ -1,0 +1,95 @@
+/* Tôm giống, bốn điều nhìn tôm con: mỗi bước một cảnh, một nền, một bố cục.
+   1 ruột: nước có nắng, một con tôm cực lớn. 2 đều cỡ: vàng bơ, tô trắng nhìn từ trên. 3 bám thành: cận thành bể, chữ mảng ngà.
+   4 ngược dòng: nước sâu, thau xoáy. Không lớp phủ lên hình; vật không lấn qua mảng chữ. */
+.tg-soi { position: relative; }
+.tg-soi > .mep-song { z-index: 3; }
+.tg-soi .cm-san { background: var(--nga-am); }
+.tg-soi .cm-canh { position: relative; margin: 0; max-width: none; gap: 1rem; }
+.tg-soi.dinh .cm-canh { position: absolute; opacity: var(--o, 1); }
+.tg-soi.dinh .cm-hinh { opacity: 1; justify-content: center; align-items: center; }
+.tg-soi .cm-chu { text-shadow: none; }
+.tg-soi .cm-lon { font-size: clamp(2.75rem, min(1rem + 6.4vw, 13svh), 7rem); line-height: 1.06; margin-bottom: .5rem; }
+.tg-soi .cm-lon small { font-size: max(1.375rem, .34em); margin-bottom: .2em; }
+.tg-soi .cm-chu p { font-size: clamp(1.25rem, .85rem + .95vw, 1.625rem); max-width: 30ch; }
+.tg-soi img, .tg-soi video { display: block; max-width: none; }
+
+/* vạch tiến độ: nằm trên viên nền đậm để đọc được trên cả bốn nền */
+.tg-soi.dinh .cm-vach { left: var(--le); right: auto; width: min(18rem, 60%); padding: .5rem .75rem; border-radius: 99px; background: var(--sau); z-index: 3; }
+.tg-soi.dinh .cm-vach b { background: color-mix(in srgb, var(--trang) 30%, transparent); }
+.tg-soi.dinh .cm-vach i { background: var(--kem); }
+
+/* 1. ruột đầy */
+.tg-ruot { color: var(--trang); --sang: var(--trang); --nhan: var(--kem); }
+.tg-ruot > .cm-nen { z-index: -1; }
+.tg-soi.dinh .tg-ruot .cm-hinh { display: grid; }
+.tg-soi.dinh .tg-ruot .kit-khung { grid-area: 1 / 1; }
+.tg-ruot .kit-khung { width: 100%; filter: drop-shadow(0 22px 26px color-mix(in srgb, var(--toi) 45%, transparent)); }
+.tg-ruot .kit { filter: brightness(1.12) saturate(1.2); }
+.tg-soi.dinh .tg-ruot .kit-khung { width: min(100cqw, 340cqh); }
+.tg-soi.dinh .tg-ruot .rong-ruot { opacity: calc((.5 - var(--t, 0)) * 7); }
+.tg-soi.dinh .tg-ruot .day-ruot { opacity: calc((var(--t, 0) - .34) * 7); }
+/* nhãn chỉ ruột đổi dứt khoát một lần, không để hai chữ chồng nhau lúc hai hình đang hoà vào nhau */
+.tg-soi.dinh .rong-ruot .kit-chi { opacity: clamp(0, (.42 - var(--t, 0)) * 1000, 1); }
+.tg-soi.dinh .day-ruot .kit-chi { opacity: clamp(0, (var(--t, 0) - .42) * 1000, 1); }
+.tg-ruot .cm-chu { text-shadow: 0 2px 14px var(--sau); }
+
+/* ba bậc màu trên nền sáng do lớp chung tang-nga, tang-bo (tang-nen.css) lo; ở đây chỉ dòng nhỏ trên tựa theo màu tựa */
+.tg-soi .tang-trang .cm-lon small { color: var(--tua); }
+
+/* 2. đều cỡ: tô trắng trên vàng bơ */
+.tg-to { position: relative; width: min(100%, 40rem); margin: 0 auto; aspect-ratio: 1; }
+.tg-to img { width: 100%; height: 100%; filter: drop-shadow(14px 22px 18px color-mix(in srgb, var(--muc) 30%, transparent)); border-radius: 50%; }
+.tg-khoanh { position: absolute; left: 32.5%; top: 71.3%; width: 15%; aspect-ratio: 1; translate: -50% -50%; border: 4px solid var(--rung); border-radius: 50%; }
+.tg-soi.dinh .tg-to { width: min(100cqw, 100cqh); }
+.tg-soi.dinh .tg-khoanh { opacity: calc((var(--t, 0) - .15) * 6); }
+
+/* 3. bám thành */
+.tg-be { position: relative; min-height: 70svh; margin: 0 calc(-1 * var(--le)); overflow: hidden; }
+.tg-be img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* 4. lội ngược dòng: thau xoáy trên nước sâu */
+.tg-loi { --nhan: var(--kem); }
+.tg-thau { width: min(100%, 40rem); margin: 0 auto; aspect-ratio: 840 / 834; border-radius: 50%; box-shadow: 0 26px 30px color-mix(in srgb, var(--toi) 45%, transparent); }
+.tg-thau video { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.tg-soi.dinh .tg-thau { width: min(100cqw, 100cqh); }
+.tg-loi .cm-lon em { color: var(--kem); }
+.tg-ruot .cm-lon em { color: var(--kem); }
+
+/* chữ đứng một chỗ ở cả bốn bước: cùng lề trái, cùng độ cao; chỉ cảnh và màu thay đổi. Dòng "Đều cỡ" treo phía trên tựa. */
+.tg-soi.dinh .cm-chu { position: absolute; left: var(--tua-x); top: var(--tua-y); }
+.tg-soi.dinh .cm-lon small { position: absolute; left: 0; bottom: 100%; white-space: nowrap; }
+@media (orientation: portrait) {
+  .tg-soi { --tua-x: var(--le); --tua-y: calc(100svh - var(--day) - var(--chu-cao)); --chu-cao: 9.5rem; }
+  .tg-soi.dinh .cm-chu { right: var(--le); }
+  .tg-soi.dinh .cm-canh { padding: calc(var(--dau-cao) + 3.25rem) var(--le) calc(var(--day) + var(--chu-cao) + 2.25rem); }
+  .tg-soi.dinh .tg-bam { padding: 0 0 calc(var(--day) + var(--chu-cao) + .5rem); }
+  .tg-soi.dinh .tg-bam .cm-hinh { flex: 1; align-self: stretch; }
+  .tg-soi.dinh .tg-bam .tg-be { width: 100%; height: 100%; min-height: 0; margin: 0; }
+  /* tôm nghiêng cho được to mà vẫn trọn râu, hạ xuống gần chữ; vạch chú thích và chữ giữ thẳng đứng, nằm ngang */
+  .tg-soi.dinh .tg-ruot .cm-hinh { align-content: end; }
+  .tg-soi.dinh .tg-ruot .kit-khung { --rong: min(99cqw, calc(118cqh - 4rem)); width: var(--rong); justify-self: center; rotate: -38deg; margin-bottom: calc(var(--rong) * .29); }
+  .tg-soi.dinh .tg-ruot .kit-chi { rotate: 38deg; }
+  .tg-soi .cm-lon { font-size: min(10.5vw, 8svh, 5.5rem); }
+  .tg-soi .cm-chu p { font-size: 1.125rem; line-height: 1.5; }
+}
+@media (orientation: portrait) and (min-width: 40em) { .tg-soi { --chu-cao: 11rem; } .tg-soi .cm-chu p { font-size: 1.5rem; max-width: 34ch; } }
+@media (orientation: landscape) {
+  .tg-soi { --tua-x: max(var(--le), calc(50vw - 37.5rem)); --tua-y: 56svh; }
+  .tg-soi.dinh .cm-canh { flex-direction: row; align-items: center; padding: calc(var(--dau-cao) + 3.5rem) var(--tua-x) 1.5rem calc(var(--tua-x) + 36vw); gap: 0; }
+  .tg-soi.dinh .cm-chu { width: 34vw; }
+  .tg-soi.dinh .cm-vach { left: var(--tua-x); }
+  .tg-soi.dinh .cm-hinh { align-self: stretch; flex: 1; }
+  .tg-soi .cm-lon { font-size: clamp(2.75rem, min(1rem + 4.8vw, 11svh), 6rem); }
+  /* 1: tôm chiếm hết bề ngang, nằm trên chữ */
+  .tg-soi.dinh .tg-ruot { padding: calc(var(--dau-cao) + 2.5rem) var(--tua-x) calc(100svh - var(--tua-y)); }
+  /* 3: thành bể tràn hết phần bên phải */
+  .tg-soi.dinh .tg-bam { padding: var(--dau-cao) 0 0 calc(var(--tua-x) + 36vw); }
+  .tg-soi.dinh .tg-bam .tg-be { width: 100%; height: 100%; min-height: 0; margin: 0; }
+}
+@media (orientation: landscape) and (max-height: 34em) {
+  .tg-soi { --tua-y: 48svh; }
+  .tg-soi.dinh .tg-ruot { padding-top: 4.75rem; }
+  .tg-soi.dinh .tg-ruot .kit-khung { width: min(100cqw, 280cqh); margin: 0 auto; }
+  .tg-soi .cm-lon { font-size: 2.25rem; }
+  .tg-soi .cm-chu p { font-size: 1.0625rem; max-width: 30ch; }
+}
