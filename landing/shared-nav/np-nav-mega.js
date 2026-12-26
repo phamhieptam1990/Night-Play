@@ -17,14 +17,28 @@ export const featHtml = (f, lang) => '<a class="np-feat" style="--i:5" href="' +
   + '<span class="np-fe">' + esc(pick(f.eyebrow, lang)) + '</span><b>' + esc(pick(f.title, lang)) + '</b><small>' + esc(pick(f.sub, lang)) + '</small></a>';
 export const stripHtml = (s, lang) => s.hidden ? '' : '<div class="np-strip"><span>' + esc(pick(s.text, lang)) + '</span><a class="np-sa" href="' + esc(pick(s.href, lang)) + '">' + esc(pick(s.cta, lang)) + '</a></div>';
 // các cột (cột rỗng bị ẩn, ví dụ "SẮP CÓ" khi chưa có mục)
-const vis = (c) => c.items.filter((i) => !i.hidden);
+const vis = (c) => c.items.filter((i) => !i.hidden && i.menu !== false); // menu:false = chỉ ẩn ở mega/sheet (vẫn có ở Tìm kiếm + chân trang)
 export const colsHtml = (m, lang) => (seq = 0, m).columns.filter((c) => vis(c).length).map((c) => '<div class="np-col"><h3 class="np-ct">' + esc(pick(c.title, lang)) + '</h3><ul>' + vis(c).map((i) => item(i, lang)).join('') + '</ul></div>').join('');
+
+// layout "tiles": mỗi thế giới một ô (ảnh img hoặc icon ic + tên short), gộp mọi cột, không tiêu đề nhóm (np-nav-worlds.css)
+const here = (href) => typeof location !== 'undefined' && location.pathname.startsWith(href.split(/[?#]/)[0]);
+const tile = (i, lang, k) => {
+  const href = pick(i.href, lang);
+  return '<li><a class="np-mi np-tile" data-i="' + esc(i.id || '') + '" style="--i:' + k + '" href="' + esc(href) + '"' + (here(href) ? ' aria-current="page"' : '') + '>'
+  + (i.img ? '<img class="np-tim" src="' + esc(i.img) + '" alt="" width="256" height="256" decoding="async">' : '<span class="np-tim np-mic">' + iconOrGlyph(i.ic || 'go') + '</span>')
+  + '<b>' + esc(pick(i.short || i.label, lang)) + '</b></a></li>'; };
+export const tilesHtml = (m, lang) => {
+  const L = m.columns.flatMap(vis);
+  return '<ul class="np-tiles" style="--n:' + Math.min(4, L.length) + '">' + L.map((i, k) => tile(i, lang, k)).join('') + '</ul>';
+};
+const panel = (m, lang) => m.layout === 'tiles' ? tilesHtml(m, lang)
+  : '<div class="np-mp-in"><div class="np-cols" data-n="' + m.columns.filter((c) => vis(c).length).length + '">' + colsHtml(m, lang) + '</div>' + (m.feature ? featHtml(m.feature, lang) : '') + '</div>'
+    + (m.strip && !m.strip.hidden ? stripHtml(m.strip, lang) : '');
 
 export function megaHtml(lang) {
   const menus = NAV.filter((m) => m.type === 'menu');
-  return '<div class="np-mscrim" data-x="1"></div><div class="np-mwrap">' + menus.map((m) => '<section class="np-mp" hidden data-m="' + m.id + '" aria-label="' + esc(pick(m.label, lang)) + '">'
-    + '<div class="np-mp-in"><div class="np-cols" data-n="' + m.columns.filter((c) => vis(c).length).length + '">' + colsHtml(m, lang) + '</div>' + (m.feature ? featHtml(m.feature, lang) : '') + '</div>'
-    + (m.strip && !m.strip.hidden ? stripHtml(m.strip, lang) : '') + '</section>').join('') + '</div>';
+  return '<div class="np-mscrim" data-x="1"></div><div class="np-mwrap">' + menus.map((m) => '<section class="np-mp' + (m.layout === 'tiles' ? ' np-mp-tiles' : '') + '" hidden data-m="' + m.id + '" aria-label="' + esc(pick(m.label, lang)) + '">'
+    + panel(m, lang) + '</section>').join('') + '</div>';
 }
-export const sheetBody = (m, lang) => (m.feature ? featHtml(m.feature, lang) : '') + '<div class="np-cols">' + colsHtml(m, lang) + '</div>' + (m.strip && !m.strip.hidden ? stripHtml(m.strip, lang) : '');
+export const sheetBody = (m, lang) => m.layout === 'tiles' ? tilesHtml(m, lang) : (m.feature ? featHtml(m.feature, lang) : '') + '<div class="np-cols">' + colsHtml(m, lang) + '</div>' + (m.strip && !m.strip.hidden ? stripHtml(m.strip, lang) : '');
 export { NAV, tx };

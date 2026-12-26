@@ -7,8 +7,9 @@ import { createPost } from '../look/post.js';
 import { route } from '../ld-audio.js';
 import { audioPrep, audioList } from '../ld-audio-url.js';
 import { loadPhotos } from '../ld-photos.js';
-import { FWD } from '../ld-models.js';
-import { FOSSIL } from '../ld-cast.js';
+import { FWD, smoothOnce } from '../ld-models.js';
+import { FOSSIL, SWIM_WAVE, FLAP_SPEED } from '../ld-cast.js';
+import { addSwimWave } from '../../../kham-pha/engine/fauna/kp-wave.js';
 import { tint, stoneTint } from '../ld-tint.js';
 import { fmtDepth } from '../ld-data.js';
 import { ERAS } from '../env/era-data.js';
@@ -38,7 +39,7 @@ export async function createFilm({ root, scene, species, card, extras, more }) {
   const lamp = createLamp(THREE, film, camera, quality, assets), recon = createRecon(THREE, assets, quality.mobile);
   const focus = new THREE.Vector3(), v = new THREE.Vector3();
   const stats = { tris: 0, calls: 0 };
-  let set = null, hab = null, fore = null, plan = null, sp = null, body = null, dom = null, cine = null, t0 = 0, last = 0, mode = 'auto', whole = false, frozen = null;
+  let set = null, hab = null, fore = null, plan = null, sp = null, body = null, dom = null, cine = null, t0 = 0, mode = 'auto', whole = false, frozen = null;
 
   function render() {
     const gl = R.renderer;
@@ -57,15 +58,18 @@ export async function createFilm({ root, scene, species, card, extras, more }) {
   }
 
   // phần riêng theo từng khung hình: đèn, khe đá, xương → dựng lại, nhãn
-  function tickCamera(dist) {
-    const now = performance.now(), dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
-    last = now;
+  function tickCamera(dist, _plan, frameDt) {
+    const now = performance.now(), dt = Math.min(0.05, frameDt);   // cùng dt với con vật
     const age = frozen ?? (now - t0) / 1000;
     if (!body) return;
     const root3 = body.parent;
     root3.getWorldPosition(focus);
     // phiến đá phẳng: xoay mặt có hoá thạch theo máy quay (mặt sau chỉ là đá trơn)
-    if (plan.slab) root3.rotation.y = Math.atan2(camera.position.x - focus.x, camera.position.z - focus.z) + 0.22 * Math.sin(age * 0.23);
+    // chỉ xoay thân bên trong gốc: xoay gốc thì máy quay (đặt theo hệ toạ độ của gốc) xoay theo, phiến đá quay tít mỗi khung
+    if (plan.slab) {
+      root3.worldToLocal(v.copy(camera.position));
+      body.rotation.y = Math.atan2(v.x, v.z) + 0.22 * Math.sin(age * 0.23);
+    }
     hab?.update(camera);
     fore?.update(camera, age, S.reduceMotion);
     const st = cine.debug.state, first = st.shot === 0 && st.seq[0] === 'ldSqueeze';
@@ -102,7 +106,7 @@ export async function createFilm({ root, scene, species, card, extras, more }) {
     recon.drop();
     lamp.reset();
     set?.dispose(); hab?.dispose(); fore?.dispose(); hab = fore = null;
-    set = null; body = null; last = 0; mode = 'auto'; frozen = null;
+    set = null; body = null; mode = 'auto'; frozen = null;
     if (post) post.uniforms.uEra.value.set(0.5, 0.5, 0, 0);
     dom?.bone(null);
     dom?.badge(null);
@@ -127,7 +131,7 @@ export async function createFilm({ root, scene, species, card, extras, more }) {
     },
     async floorReady() {},
     ready(p) {
-      t0 = performance.now(); last = 0;
+      t0 = performance.now();
       if (p.recon) recon.load(p.recon, sp.id);
       dom.bone(p.bonePhoto ? db[sp.id] : null, tr(sp.name));
       // loài không có chủ thể 3D: không có móc camera nên đặt nhãn ngay
@@ -148,7 +152,7 @@ export async function createFilm({ root, scene, species, card, extras, more }) {
   cine = createCine({ root, scene: setStage, species, narr, card, extras }, {
     ns: 'ld', historyKey: 'ldCine', event: 'ld:cine', muteKey: 'ld-cine-mute', narrPrefix: 'sp-',
     strings: { cine: 'ld.cine', soundStop: 'ld.soundStop', model3d: 'ld.model3d' },
-    planOf, photos, listOf: (s) => more.groupOf(s),
+    planOf: (s) => ({ ...planOf(s), speed: FLAP_SPEED[idOfSp(s)] }), photos, listOf: (s) => more.groupOf(s),
     home: { fov: 55, near: 0.1, far: 120 },
     titleLine: (p, s) => (s.fossil ? tr(s.era.period) : `${fmtDepth(s.depth.min)} – ${fmtDepth(s.depth.max)}`),
     veilText: (p, s) => (s.fossil ? t('ld.cine.back_in_time', { period: tr(s.era.period) }) : t('ld.cine.crawl', { m: fmtDepth(s.depth.max) })),
@@ -156,12 +160,13 @@ export async function createFilm({ root, scene, species, card, extras, more }) {
       base: 'models/',
       idOf: (s) => idOfSp(s),
       lengthOf: () => SIZE,
+      prepare: smoothOnce,
       dress(THREE3, model, s) {
         const id = idOfSp(s), F = s.fossil && planOf(s).bone ? FOSSIL[s.id] : null;
         tint(model.holder, id);
         if (F) stoneTint(THREE3, model.holder, F);
-        // tiêu bản, bộ xương, bản quét đứng yên (không lắc như đang bơi)
-        if (planOf(s).set !== 'water' && !model.animated) model.update = () => {};
+        // con bơi không có clip thì uốn thân (hoá thạch hoá đá thì đứng yên); tiêu bản, bộ xương, bản quét đứng yên
+        if (!F && SWIM_WAVE[id]) addSwimWave(model, SWIM_WAVE[id]);
       },
       react: (THREE3, info) => { body = info.parts[0].body; return { boost: 1, base: 0 }; }
     },

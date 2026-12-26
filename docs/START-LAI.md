@@ -15,6 +15,16 @@ User nói "làm tiếp" / "tôm giống" → đọc CHỈ /Users/lap60775/a4b/ga
 - NODE_PATH=/Users/lap60775/a4b/luu-phien-24-12/cong-cu/node_modules ; ảnh: /Users/lap60775/a4b/luu-phien-24-12/anh/
 - Bẫy đã gặp: zsh không tách `$a` thành nhiều tham số; máy không có `timeout`; mở nhiều trang 3D chung một Chrome thì thẻ sau treo.
 
+## ĐÃ GỠ 4 KHU KHỎI WEB 26/12 (main 89fac11c, sw v1084, user yêu cầu vì con vật bị run)
+Titanic người 3D + Trại Tôm vẫn trên web. 4 khu trả 404, nội dung còn đủ ở nhánh daiduong. Đang sửa run ở worktree game (kiểm: scripts/khampha/check-rung.js).
+Đưa lại (CHỈ khi user cho phép): trong game-deploy `git revert 89fac11c` trước, rồi merge daiduong, nâng sw. Thẻ bản có 4 khu: truoc-go-4-khu-26-12.
+Khối v1083 dưới đây phần 4 khu là cũ.
+
+## ĐÃ DEPLOY 26/12 sáng (main c63319bc, sw v1083, user cho phép; đã mở web thật cỡ 414x896 và 1440x900, 0 lỗi)
+Titanic người 3D mọi khu + 4 khu động vật + Trại Tôm hết giật. Các dòng bên dưới còn ghi "chờ deploy" cho ba phần này là CŨ.
+Lùi lại nếu hỏng: thẻ git `truoc-gop-26-12` (sw v1082). CHƯA deploy, chưa được phép: Vũ Trụ (vu-tru-dien-anh 1781ce4a), Tin học (tinhoc-va).
+Chờ user thử iPhone 11 cả ba phần. Giọng 4 khu phát cùng máy chủ, không cần R2.
+
 ## Đã deploy 25/12 07:20 (main a3d0df65, sw v1076, đã kiểm web thật)
 Vũ Trụ mới (Hệ Mặt Trời điện ảnh, sự kiện, nút Home), phụ đề trong suốt Vũ Trụ + Titanic, giọng chữ cái Học Vui (R2 + mã).
 
@@ -37,7 +47,7 @@ Mốc quota (user 26/12: cộng dồn 5 giờ): 1:00, 6:00, 11:00, 16:00, 21:00.
 1. [x] XONG, đã commit trên máy (nhánh titanic-nguoi), Opus đã duyệt ảnh nguoi-p2-*.jpg; đã soát Đêm + tour + tổ chim; chờ user cho deploy: Titanic người 3D mọi khu (game-titanic-nguoi, docs/STATE-TITANIC-NGUOI.md)
 2. [x] XONG, đã commit trên máy (nhánh vu-tru-dien-anh), chờ user cho deploy (thanh tab giữa đã có trên web từ sáng 25/12; bản máy thêm: không WebGL gọn, bong bóng không đè): Vũ Trụ ngang, thanh tab giữa + không WebGL (game-hemattroi, ảnh anh/vutru-ngang.jpg)
 3. [ ] Tin học (game-tinhoc). User 25/12 23:25: "làm từ bài 20 trở về cuối" → LÀM TRƯỚC b22 đến b34; b11 dở (STATE-TINHOC-DOT1-B.md), b08, b10, b02, b07, b12-b16, b18 để SAU. Đã xong: b20, b21, b06, b01.
-   User 26/12 00:15: Tin học chạy 4 agent cùng lúc (chỉ việc này). XONG + commit: b11, b16, b18, b22 đến b32, b34. ĐANG CHẠY: b08 rồi b10 (-B2.md), b33 rồi b12, dựng bàn vẽ chung (-C.md), b13 rồi b14 + nút loa mờ trong sổ (-C2.md), b15 rồi b02 (-C3.md). Kế, ai xong thì giao: b07 (bài cuối). Xong bài nào Opus xem ảnh + commit trên máy bài đó.
+   User 26/12 00:15: Tin học chạy 4 agent cùng lúc (chỉ việc này). XONG + commit: b11, b12, b33 (26/12 trưa; b07 đã giao, STATE-TINHOC-B07.md), b16, b18, b22 đến b32, b34. ĐANG CHẠY: b08 rồi b10 (-B2.md), b33 rồi b12, dựng bàn vẽ chung (-C.md), b13 rồi b14 + nút loa mờ trong sổ (-C2.md), b15 rồi b02 (-C3.md). Kế, ai xong thì giao: b07 (bài cuối). Xong bài nào Opus xem ảnh + commit trên máy bài đó.
 4. [x] B3 XONG, đã commit trên máy (daiduong, KHÔNG deploy): 27 loài 3D mới, ba loài về ảnh thật (tôm miệng phun, đại bàng vương miện, vẹt Amazon). Còn: đo lại Bầu Trời 1440x900 DPR2 khi máy rảnh (p95 <= 20 ms).
 5. [x] XONG, đã commit ở tom-giong, CHỜ USER cho deploy + thử iPhone 11: Trại Tôm hết giật con tôm trang chủ (game-tom, STATE-TRAI-TOM.md dòng cuối)
 6. [ ] Sáng: báo user kèm ảnh, nói rõ cái nào chưa đạt. Hỏi deploy.

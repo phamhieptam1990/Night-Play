@@ -1,5 +1,5 @@
 // Nạp mô hình .glb thật (meshopt) cho động vật: chuẩn hoá hướng (mũi +x) + kích thước (cạnh dài nhất = 1 đơn vị), chạy AnimationMixer nếu có clip,
-// không có clip thì lắc nhẹ cả thân (sway). Một mô hình = một holder dùng chung quy ước với placeAgent() của kp-behavior.js.
+// không có clip thì thân đứng yên (chuyển động do từng khu tự làm: shader uốn thân, vỗ cánh). Một mô hình = một holder dùng chung quy ước với placeAgent() của kp-behavior.js.
 import * as THREE from '../lib/three.module.min.js';
 import { GLTFLoader } from '../lib/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from '../lib/libs/meshopt_decoder.module.js';
@@ -32,18 +32,15 @@ export function makeModel(gltf, opts = {}) {
       if (m.emissive && !mats.includes(m)) { m.emissiveMap = m.map || null; m.emissive.set(0x000000); m.emissiveIntensity = 0; m.needsUpdate = true; mats.push(m); }
     }
   });
-  let mixer = null; const ph = Math.random() * 6.28;
+  let mixer = null;
   if (gltf.animations && gltf.animations.length) {
     mixer = new THREE.AnimationMixer(gltf.scene);
     const a = mixer.clipAction(pickClip(gltf.animations, opts.clip)); a.timeScale = opts.speed || 1; a.time = Math.random() * a.getClip().duration; a.play();
   }
-  const base = { y: wrap.rotation.y, z: wrap.rotation.z };
   const model = {
     holder, tris, animated: !!mixer, size: size.clone().multiplyScalar(k),
-    update(dt, t) {
-      if (mixer) mixer.update(dt);
-      else { wrap.rotation.y = base.y + Math.sin(t * 2.2 + ph) * 0.09; wrap.rotation.z = base.z + Math.sin(t * 1.4 + ph) * 0.05; }
-    },
+    // KHÔNG xoay cứng cả thân cho mô hình không có clip: nhìn như tượng bị run
+    update(dt) { mixer?.update(dt); },
     // glow 0..1: phát sáng theo chính ảnh của mô hình (sinh vật phát quang ở vùng tối)
     setGlow(v) {
       for (const m of mats) { m.emissiveIntensity = v; if (v > 0) m.emissive.copy(m.map ? new THREE.Color(0xffffff) : m.color); else m.emissive.set(0x000000); }

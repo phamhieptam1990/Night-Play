@@ -2,6 +2,7 @@
 import * as THREE from '../../../kham-pha/engine/lib/three.module.min.js';
 import { painted, paintModel, labels } from '../bt-paint.js';
 import { mergeStatic } from '../bt-merge.js';
+import { closeLoop } from '../../../kham-pha/engine/fauna/kp-loop.js';
 
 const smooth = THREE.MathUtils.smoothstep;
 // điểm của từng lưới trong hệ của holder (mũi +x, sải cánh dọc z)
@@ -51,7 +52,7 @@ export function deform(THREE_, model, wave, uni) {
 function cutFlight(model) {
   const clip = model.gltf.animations[0]; if (!clip) return;
   const mixer = new THREE.AnimationMixer(model.gltf.scene);
-  mixer.clipAction(THREE.AnimationUtils.subclip(clip, 'fly', 73, 132, 30)).play(); mixer.update(0.05);
+  mixer.clipAction(closeLoop(THREE.AnimationUtils.subclip(clip, 'fly', 73, 132, 30))).play(); mixer.update(0.05);
   model.update = (dt) => mixer.update(dt);
 }
 

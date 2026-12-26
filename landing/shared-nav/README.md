@@ -8,6 +8,8 @@ Nhúng vào trang (đường dẫn tuyệt đối; build copy `landing/shared-na
 ```
 
 - **Một nguồn dữ liệu: `nav-data.json`** (vi + en): `nav` = các mục trên thanh (`type: menu` có `columns` / `feature` / `strip`, hoặc `type: link`), `footer` = cột chân trang (`from: <id menu>` lấy các mục có `foot: true`, hoặc `items`). Thêm Titanic, Địa đạo Củ Chi... chỉ cần thêm mục vào JSON; cột có `items: []` tự ẩn. Chỉ đưa URL có thật.
+- **Menu dạng ô** (`"layout": "tiles"` ở mục menu, hiện là Khám phá; giao diện `np-nav-worlds.css`): mỗi thế giới một ô, lấy `short` (tên ngắn vi/en) + `img` (ảnh vuông) hoặc `ic`. Thêm thế giới mới = thêm một mục vào `columns[].items` kèm `short` + `img`. `columns` chỉ còn dùng để nhóm cho chân trang/tìm kiếm.
+- **`"menu": false`** ở một mục: chỉ ẩn khỏi mega/sheet; vẫn có trong Tìm kiếm và chân trang (khác `hidden`, bỏ ở mọi nơi).
 - `data-active`: `vutru|hoc|tinhoc|ngoaingu|game` (khớp `match` của mục menu). Trang chủ để trống.
 - Thanh trên (>=600px: iPad dọc/ngang + desktop): đảo kính nổi + mega-panel; hover chỉ ở >=1200 có chuột, bấm cũng mở, Esc/bấm ngoài/vuốt lên đóng, mũi tên/Tab/Home/End. Điện thoại (<600px): thanh đáy viên thuốc, bấm mục có menu thì mở sheet (vuốt xuống/chạm ngoài để đóng). `--np-top`, `--np-stack` = chỗ chừa.
 - Tệp: `np-nav.js` (dựng thanh), `np-nav-mega.js` (HTML panel/sheet từ JSON), `np-nav-explore.js/.css` (hành vi + giao diện mega-panel), `np-nav-sheet.js/.css` (sheet mobile), `np-nav-overlay.*` (tìm kiếm, "Khác"), `np-nav-i18n.js` (chuỗi UI + nạp JSON).

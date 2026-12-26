@@ -10,17 +10,20 @@ export function createPost({ THREE, R, quality, U }) {
   const mat = (fs, uniforms) => new THREE.ShaderMaterial({ vertexShader: QUAD_VS, fragmentShader: fs, uniforms, depthTest: false, depthWrite: false });
   const t = () => ({ value: null }), v2 = () => ({ value: new THREE.Vector2() });
   const down = mat(DOWN_FS, { tSrc: t(), uTexel: v2(), uKnee: { value: 0 } });
-  const comp = mat(COMP_FS, { tScene: t(), tB0: t(), tB1: t(), uBloomTexel: v2(), uSunUv: v2(), uBloom: { value: 0.5 }, uExpo: { value: 1 }, uFlare: { value: 0 }, uBtTime: U.uBtTime });
+  const comp = mat(COMP_FS, { tScene: t(), tB0: t(), tB1: t(), uBloomTexel: v2(), uSunUv: v2(), uBloom: { value: 0.5 }, uExpo: { value: 1 }, uFlare: { value: 0 }, uFxaa: v2(), uBtTime: U.uBtTime });
   const rt = (w, h, o = {}) => new THREE.WebGLRenderTarget(Math.max(1, Math.round(w)), Math.max(1, Math.round(h)), { type: THREE.HalfFloatType, depthBuffer: false, ...o });
   const size = new THREE.Vector2(), sun = new THREE.Vector3();
   let main = null, b0 = null, b1 = null, key = '';
   function free() { [main, b0, b1].forEach((x) => x?.dispose()); main = b0 = b1 = null; key = ''; }
   function fit() {
     gl.getDrawingBufferSize(size);
-    const w = Math.max(2, size.x), h = Math.max(2, size.y), samples = quality.degrade >= 2 ? 0 : 2, k = `${w}x${h}x${samples}`;
+    const w = Math.max(2, size.x), h = Math.max(2, size.y);
+    // màn nét (retina): MSAA trên bộ đệm HDR tốn khoảng 1/3 khung hình → khử răng cưa bằng shader lúc ghép ảnh (rẻ hơn nhiều)
+    const samples = quality.degrade >= 2 || gl.getPixelRatio() >= 1.4 ? 0 : 2, k = `${w}x${h}x${samples}`;
     if (k === key) return;
     free(); key = k;
-    main = rt(w, h, { depthBuffer: true, samples }); b0 = rt(w / 4, h / 4); b1 = rt(w / 8, h / 8);
+    main = rt(w, h, { depthBuffer: true, samples });
+    comp.uniforms.uFxaa.value.set(samples ? 0 : 1 / w, samples ? 0 : 1 / h); b0 = rt(w / 4, h / 4); b1 = rt(w / 8, h / 8);
   }
   const pass = (m, target) => { quad.material = m; gl.setRenderTarget(target); gl.render(qs, cam); };
   return {

@@ -3,6 +3,8 @@
 const TAU = Math.PI * 2;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const angle = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+// chặn đáy "mềm": con vật lượn lên trên gò đá chứ không bật thẳng góc khi chạm mức tối thiểu
+const softMax = (x, y, s = 0.08) => Math.max(x, y) + s * Math.log1p(Math.exp(-Math.abs(x - y) / s));
 
 // path: { mode, C (Vector3 tâm), ax, ay, az, w (rad/s), u (pha), dir, halfW (nửa bề ngang khung ở độ sâu đó) }
 export function makeMotion(THREE, path, floorAt) {
@@ -29,7 +31,7 @@ export function makeMotion(THREE, path, floorAt) {
       if (mode === 'hover') {
         const pulse = Math.sin(t * 0.9 * k + p.ph);
         pos.set(C.x + Math.sin(t * 0.13 * k + p.ph) * path.ax, C.y + pulse * path.ay + Math.sin(t * 0.07 * k) * path.ay * 2, C.z + Math.cos(t * 0.11 * k + p.ph) * path.az);
-        const f = floorAt(pos.x, pos.z); if (f != null) pos.y = Math.max(pos.y, f + half.y + 0.08);
+        const f = floorAt(pos.x, pos.z); if (f != null) pos.y = softMax(pos.y, f + half.y + 0.08);
         obj.position.copy(pos);
         obj.rotation.set(Math.sin(t * 0.4 * k) * 0.06, path.yaw + Math.sin(t * 0.17 * k + p.ph) * 0.5, pulse * 0.05 + (path.tilt || 0));
         return { effort: 0.5 + 0.5 * pulse, turn: 0 };
@@ -41,7 +43,7 @@ export function makeMotion(THREE, path, floorAt) {
       at(p.u, pos); at(p.u + (mode === 'pass' ? 0.2 : 0.05), a); at(p.u - (mode === 'pass' ? 0.2 : 0.05), b);
       if (mode === 'pass') { pos.x = C.x + (pos.x - C.x) * path.dir; a.x = C.x + (a.x - C.x) * path.dir; b.x = C.x + (b.x - C.x) * path.dir; }
       prev.copy(a).sub(b).normalize();
-      const f = floorAt(pos.x, pos.z); if (f != null) pos.y = Math.max(pos.y, f + half.y + half.x * Math.abs(prev.y) + Math.abs(p.roll) * half.z + 0.12);
+      const f = floorAt(pos.x, pos.z); if (f != null) pos.y = softMax(pos.y, f + half.y + half.x * Math.abs(prev.y) + Math.abs(p.roll) * half.z + 0.12);
       const yaw = Math.atan2(-prev.z, prev.x), pitch = Math.asin(clamp(prev.y, -0.5, 0.5));
       if (p.yaw == null || wrapped) p.yaw = yaw;
       const turn = angle(yaw - p.yaw) / Math.max(dt, 0.001); p.yaw += angle(yaw - p.yaw) * Math.min(1, dt * 4);

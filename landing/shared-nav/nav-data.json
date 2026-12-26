@@ -30,6 +30,11 @@
      "items": [
       {
        "id": "sys",
+       "short": {
+        "vi": "Vũ Trụ",
+        "en": "Space"
+       },
+       "img": "/lp/img/tiles/vutru.webp",
        "label": {
         "vi": "Hệ Mặt Trời 3D",
         "en": "3D Solar System"
@@ -51,6 +56,7 @@
       },
       {
        "id": "earth",
+       "menu": false,
        "label": {
         "vi": "Trái Đất và 207 nước",
         "en": "Earth and 207 countries"
@@ -68,6 +74,7 @@
       },
       {
        "id": "walk",
+       "menu": false,
        "label": {
         "vi": "Đặt chân 360°",
         "en": "Step into 360°"
@@ -89,6 +96,7 @@
       },
       {
        "id": "fx",
+       "menu": false,
        "label": {
         "vi": "Hiện tượng thiên nhiên",
         "en": "Natural phenomena"
@@ -117,6 +125,11 @@
      "items": [
       {
        "id": "tt",
+       "short": {
+        "vi": "Titanic",
+        "en": "Titanic"
+       },
+       "img": "/lp/img/tiles/titanic.webp",
        "label": {
         "vi": "Khám Phá Titanic 3D",
         "en": "Explore Titanic 3D"
@@ -138,6 +151,7 @@
       },
       {
        "id": "tt-night",
+       "menu": false,
        "label": {
         "vi": "Đêm định mệnh",
         "en": "The fatal night"
@@ -155,6 +169,7 @@
       },
       {
        "id": "tt-wreck",
+       "menu": false,
        "label": {
         "vi": "Xác tàu ở độ sâu 3.800 m",
         "en": "The wreck at 3,800 m"
@@ -171,6 +186,7 @@
       },
       {
        "id": "tt-stair",
+       "menu": false,
        "label": {
         "vi": "Cầu thang lớn",
         "en": "Grand Staircase"
@@ -212,7 +228,12 @@
         "en": "New"
        },
        "foot": true,
-       "ic": "drop"
+       "ic": "drop",
+       "short": {
+        "vi": "Đại Dương",
+        "en": "Ocean"
+       },
+       "img": "/lp/img/tiles/daiduong.webp"
       },
       {
        "id": "dd-sang",
@@ -228,7 +249,8 @@
         "vi": "/dai-duong/sang/",
         "en": "/en/dai-duong/sang/"
        },
-       "ic": "sun"
+       "ic": "sun",
+       "menu": false
       },
       {
        "id": "dd-ranh",
@@ -244,7 +266,8 @@
         "vi": "/dai-duong/ranh/",
         "en": "/en/dai-duong/ranh/"
        },
-       "ic": "pin"
+       "ic": "pin",
+       "menu": false
       },
       {
        "id": "dd-muc",
@@ -260,7 +283,8 @@
         "vi": "/dai-duong/muc-khong-lo/",
         "en": "/en/dai-duong/muc-khong-lo/"
        },
-       "ic": "moon"
+       "ic": "moon",
+       "menu": false
       }
      ]
     },
@@ -289,7 +313,12 @@
         "en": "New"
        },
        "foot": true,
-       "ic": "sun"
+       "ic": "sun",
+       "short": {
+        "vi": "Rừng Xanh",
+        "en": "Rainforest"
+       },
+       "img": "/lp/img/tiles/rungxanh.webp"
       },
       {
        "id": "rx-tan",
@@ -305,7 +334,8 @@
         "vi": "/rung-xanh/tang-vuot/",
         "en": "/en/rung-xanh/tang-vuot/"
        },
-       "ic": "sun"
+       "ic": "sun",
+       "menu": false
       },
       {
        "id": "rx-cp",
@@ -321,7 +351,8 @@
         "vi": "/rung-xanh/cuc-phuong/",
         "en": "/en/rung-xanh/cuc-phuong/"
        },
-       "ic": "pin"
+       "ic": "pin",
+       "menu": false
       },
       {
        "id": "rx-saola",
@@ -337,7 +368,8 @@
         "vi": "/rung-xanh/sao-la/",
         "en": "/en/rung-xanh/sao-la/"
        },
-       "ic": "pin"
+       "ic": "pin",
+       "menu": false
       }
      ]
     },
@@ -366,7 +398,12 @@
         "vi": "Mới",
         "en": "New"
        },
-       "foot": true
+       "foot": true,
+       "short": {
+        "vi": "Bầu Trời",
+        "en": "Sky"
+       },
+       "img": "/lp/img/tiles/bautroi.webp"
       },
       {
        "id": "bt-ky",
@@ -382,7 +419,8 @@
         "vi": "/bau-troi/ky-luc/",
         "en": "/en/bau-troi/ky-luc/"
        },
-       "ic": "sun"
+       "ic": "sun",
+       "menu": false
       },
       {
        "id": "bt-cat",
@@ -398,7 +436,8 @@
         "vi": "/bau-troi/cat-lon/",
         "en": "/en/bau-troi/cat-lon/"
        },
-       "ic": "pin"
+       "ic": "pin",
+       "menu": false
       },
       {
        "id": "bt-xt",
@@ -414,7 +453,8 @@
         "vi": "/bau-troi/xuan-thuy/",
         "en": "/en/bau-troi/xuan-thuy/"
        },
-       "ic": "pin"
+       "ic": "pin",
+       "menu": false
       }
      ]
     },
@@ -443,7 +483,12 @@
         "vi": "Mới",
         "en": "New"
        },
-       "foot": true
+       "foot": true,
+       "short": {
+        "vi": "Lòng Đất",
+        "en": "Underground"
+       },
+       "img": "/lp/img/tiles/longdat.webp"
       },
       {
        "id": "ld-sd",
@@ -459,7 +504,8 @@
         "vi": "/long-dat/son-doong/",
         "en": "/en/long-dat/son-doong/"
        },
-       "ic": "pin"
+       "ic": "pin",
+       "menu": false
       },
       {
        "id": "ld-ct",
@@ -475,7 +521,8 @@
         "vi": "/long-dat/cot-dia-tang/",
         "en": "/en/long-dat/cot-dia-tang/"
        },
-       "ic": "sun"
+       "ic": "sun",
+       "menu": false
       },
       {
        "id": "ld-tk",
@@ -491,7 +538,8 @@
         "vi": "/long-dat/to-kien/",
         "en": "/en/long-dat/to-kien/"
        },
-       "ic": "pin"
+       "ic": "pin",
+       "menu": false
       }
      ]
     },
@@ -503,6 +551,11 @@
      "items": [
       {
        "id": "rb",
+       "short": {
+        "vi": "Rubik 3D",
+        "en": "Rubik 3D"
+       },
+       "img": "/lp/img/tiles/rubik.webp",
        "label": {
         "vi": "Rubik 3D",
         "en": "Rubik 3D"
@@ -524,6 +577,7 @@
       },
       {
        "id": "rb-solve",
+       "menu": false,
        "label": {
         "vi": "Cách giải từng lớp",
         "en": "Layer-by-layer method"
@@ -540,6 +594,7 @@
       },
       {
        "id": "rb-notation",
+       "menu": false,
        "label": {
         "vi": "Đọc ký hiệu Rubik",
         "en": "Reading cube notation"
@@ -556,6 +611,10 @@
       },
       {
        "id": "learnhub",
+       "short": {
+        "vi": "Tìm hiểu",
+        "en": "Learn"
+       },
        "label": {
         "vi": "Tìm hiểu · Bài viết và hướng dẫn",
         "en": "Learn · Guides and articles"
@@ -578,39 +637,7 @@
      ]
     }
    ],
-   "feature": {
-    "img": "/lp/img/vutru/trai-dat.webp",
-    "eyebrow": {
-     "vi": "MIỄN PHÍ · 3D",
-     "en": "FREE · 3D"
-    },
-    "title": {
-     "vi": "Khám phá vũ trụ 3D",
-     "en": "Explore the universe in 3D"
-    },
-    "sub": {
-     "vi": "Từ Mặt Trời tới ngôi nhà của bạn",
-     "en": "From the Sun to your own home"
-    },
-    "href": {
-     "vi": "/vu-tru/",
-     "en": "/en/vu-tru/"
-    }
-   },
-   "strip": {
-    "text": {
-     "vi": "Muốn đọc kỹ hơn? Bài viết và hướng dẫn cho mọi sản phẩm nằm ở mục Tìm hiểu.",
-     "en": "Want to read more? Articles and guides for every product are in Learn."
-    },
-    "cta": {
-     "vi": "Vào Tìm hiểu",
-     "en": "Open Learn"
-    },
-    "href": {
-     "vi": "/bai-viet/",
-     "en": "/en/learn/"
-    }
-   }
+   "layout": "tiles"
   },
   {
    "type": "menu",
