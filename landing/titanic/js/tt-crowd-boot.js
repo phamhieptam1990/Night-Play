@@ -32,6 +32,7 @@ export function bindCrowd(scene) {
     if (!hasCrowd(id)) { cur.setCount(1); setCrowdSound(0); return; }
     const d = density(id, hourNow(S.tod), clock.T); cur.setCount(countFor(id, d, scene.q.mobile)); setCrowdSound(cur.shown() ? d : 0, ZONES[id][0]);   // người đi hết thì tắt tiếng đông
   }
+  scene.prepareCrowd = () => { refresh(); return cur?.ready; };                  // tt-travel.js gọi lúc màn còn tối: người và shader nạp xong mới sáng màn
   setInterval(() => { if (!document.hidden) refresh(); }, 1000);
   const frame = (now) => {                                                                                     // cập nhật mỗi khung để bước chân mượt
     requestAnimationFrame(frame); if (!cur || document.hidden) return;

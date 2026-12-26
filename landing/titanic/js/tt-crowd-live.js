@@ -145,7 +145,7 @@ export function createLiveCrowd(plan, ctx) {
   const keyOf = (p) => p.kind + (p.seated && types[p.kind].sit ? '+' : ''), seatH = people.find((p) => p.seated)?.seat || 0.5;
   let types = null, dead = false, want = plan.count;
   grp.add(shadows);
-  loadPeople(want0, seatH).then((t) => {
+  const ready = loadPeople(want0, seatH).then((t) => {
     if (dead) return releasePeople(t); types = t;
     const n = {}; for (const p of people) if (t[p.kind]) n[keyOf(p)] = (n[keyOf(p)] || 0) + 1;
     for (const k in n) { meshes[k] = [0, 1].map((lod) => peopleMesh(t[k.replace('+', '')], lod, n[k], k.endsWith('+'))); grp.add(...meshes[k]); }
@@ -180,7 +180,7 @@ export function createLiveCrowd(plan, ctx) {
     return p.w >= 1 ? row(go, f) : [at[go].row + (Math.floor(f) % at[go].n), idle[0], 1 - p.w];
   }
   const api = {
-    group: grp, total: people.length, shown: () => (types ? people.filter((p, i) => (want > 0 && (p.fixed || i - fixed < want)) && p.act !== 'none' && p.fade !== 1 && types[p.kind]).length : 0),
+    group: grp, ready, total: people.length, shown: () => (types ? people.filter((p, i) => (want > 0 && (p.fixed || i - fixed < want)) && p.act !== 'none' && p.fade !== 1 && types[p.kind]).length : 0),
     setCount(n) { want = n; },
     debug: () => people.map((p) => ({ kind: p.kind, act: p.act, seated: !!p.seated, x: p.x, y: p.y, z: p.z, ry: p.yaw, fade: p.fade || 0 })),
     update(ts, dt, reduce) {

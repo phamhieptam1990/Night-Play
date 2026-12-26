@@ -12,7 +12,7 @@ export async function initNav({ root, canvas, scene, closeSheet, navt }) {
   const reduce = () => document.documentElement.dataset.ttMotion === 'reduce';
   const host = createZoneHost(scene.scene, { ship: scene.ship, smoke: scene.smoke, lights: scene.lights }, { mobile: matchMedia('(pointer: coarse)').matches || innerWidth < 700 });
   let tr = null, curZone = null, act = null;
-  const ui = createWalkUi(root, { onAxis: (x, y) => walk.axis(x, y), onExit: () => curZone && tr.exit(curZone), onCtx: () => act?.(), onSkip: () => tr.skip() });
+  const ui = createWalkUi(root, { onAxis: (x, y) => walk.axis(x, y), onExit: () => curZone && tr.exit(curZone), onCtx: () => act?.(), onSkip: () => tr.skip(), analog: true, speed: true });
   ui.soon = () => t('wk.soon'); ui.loading = () => t('wk.loading');
   const zname = (z) => pick(z.name, S.lang);
   const walk = createWalk({ cam: scene.cam, canvas, scene, reduce, onExit: () => curZone && tr.exit(curZone) });

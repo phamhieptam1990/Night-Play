@@ -16,6 +16,7 @@ export const settingsBody = () => h('div', null,
   group(t('set.tod'), cells(segRow([['day', t('tod.day')], ['dusk', t('tod.dusk')], ['night', t('tod.night')]], S.tod, (v) => set({ tod: v }), t('set.tod'))), t('set.todNote')),
   group(t('set.perf'), cells(switchRow(t('set.motion'), S.reduceMotion, () => set({ reduceMotion: !S.reduceMotion })),
     switchRow(t('set.battery'), S.battery, () => set({ battery: !S.battery }), t('set.batteryNote')))),
+  group(t('set.walk'), cells(segRow([[0, t('walk.0')], [1, t('walk.1')], [2, t('walk.2')]], S.walkSpeed, (v) => set({ walkSpeed: v }), t('set.walk')))),
   audioGroup(), archiveGroup(),
   group(nt('title'), cells(switchRow(nt('gentle'), !!S.gentle, () => { set({ gentle: !S.gentle }); emitSoft(); }, nt('gentleNote')))),
   group(t('set.display'), cells(

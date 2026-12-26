@@ -60,3 +60,7 @@ html.tt-night-on .tt-vy-btn, html.tt-night-on .tt-vy-hint { display: none; }
 .tt-walking .tt-mfab:not([hidden]) { display: inline-flex; align-items: center; gap: 6px; }
 .tt-mfab svg { flex: none; }
 @media (max-height: 620px) { .tt-mfab { min-width: 44px; padding: 0; justify-content: center; } .tt-mfab-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }   /* màn thấp: chỉ biểu tượng 44×44 (ngân sách diện tích HUD 15%) */
+/* BR3: nút đổi tốc độ đi, góc ngón cái phải, NGAY DƯỚI nút ngữ cảnh */
+.tt-wspd { position: absolute; right: var(--hs-r); bottom: var(--hs-b); z-index: 7; width: 44px; height: 44px; padding: 0; border-radius: 50%; display: grid; place-items: center; color: var(--label); cursor: pointer; }
+.tt-wspd[hidden] { display: none; }
+.tt-wspd svg { width: 24px; height: 24px; }
