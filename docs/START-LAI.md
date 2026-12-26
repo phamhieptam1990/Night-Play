@@ -15,6 +15,11 @@ User nói "làm tiếp" / "tôm giống" → đọc CHỈ /Users/lap60775/a4b/ga
 - NODE_PATH=/Users/lap60775/a4b/luu-phien-24-12/cong-cu/node_modules ; ảnh: /Users/lap60775/a4b/luu-phien-24-12/anh/
 - Bẫy đã gặp: zsh không tách `$a` thành nhiều tham số; máy không có `timeout`; mở nhiều trang 3D chung một Chrome thì thẻ sau treo.
 
+## ĐÃ DEPLOY 26/12 sáng (main c63319bc, sw v1083, user cho phép; đã mở web thật cỡ 414x896 và 1440x900, 0 lỗi)
+Titanic người 3D mọi khu + 4 khu động vật + Trại Tôm hết giật. Các dòng bên dưới còn ghi "chờ deploy" cho ba phần này là CŨ.
+Lùi lại nếu hỏng: thẻ git `truoc-gop-26-12` (sw v1082). CHƯA deploy, chưa được phép: Vũ Trụ (vu-tru-dien-anh 1781ce4a), Tin học (tinhoc-va).
+Chờ user thử iPhone 11 cả ba phần. Giọng 4 khu phát cùng máy chủ, không cần R2.
+
 ## Đã deploy 25/12 07:20 (main a3d0df65, sw v1076, đã kiểm web thật)
 Vũ Trụ mới (Hệ Mặt Trời điện ảnh, sự kiện, nút Home), phụ đề trong suốt Vũ Trụ + Titanic, giọng chữ cái Học Vui (R2 + mã).
 
