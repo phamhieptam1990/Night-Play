@@ -3,7 +3,7 @@ import { tx, HOME } from './np-nav-i18n.js';
 import { icon } from './np-nav-icons.js';
 import { themeIcon } from './np-nav-theme.js';
 
-const SPY = { vutru: 'explore', titanic: 'explore', rubik: 'explore', hocvui: 'learn', tinhoc: 'learn', ngoaingu: 'ngoaingu', game: 'game' }; // id section trang chủ -> mục menu
+const SPY = { vutru: 'explore', titanic: 'explore', daiduong: 'explore', rungxanh: 'explore', bautroi: 'explore', longdat: 'explore', rubik: 'explore', hocvui: 'learn', tinhoc: 'learn', ngoaingu: 'ngoaingu', game: 'game' }; // id section trang chủ -> mục menu
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 export function initPhone(nav, api) {
   let ind = null, top = null, ov = null, spy = null, idle = 0, y = scrollY, tick = false;

@@ -1,0 +1,16 @@
+/* Thanh tầng rừng dọc (0 m ở đáy → 60 m ở đỉnh, 5 tầng cao bằng nhau): kéo ngón/chuột, bàn phím, role=slider. */
+.rx-depth { position: absolute; right: 8px; top: 156px; bottom: calc(var(--tab-h) + 24px); width: 56px; z-index: 4; touch-action: none; cursor: ns-resize; outline: none; }
+.rx-dtrack { position: absolute; right: 18px; top: 0; bottom: 0; width: 14px; border-radius: 7px; border: .5px solid var(--separator); }
+.rx-dseg { position: absolute; left: 0; right: 0; height: 20%; }
+.rx-dseg:nth-child(1) { top: 0; border-radius: 7px 7px 0 0; } .rx-dseg:nth-child(2) { top: 20%; } .rx-dseg:nth-child(3) { top: 40%; }
+.rx-dseg:nth-child(4) { top: 60%; } .rx-dseg:nth-child(5) { top: 80%; border-radius: 0 0 7px 7px; }
+.rx-dthumb { position: absolute; left: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; background: #fff; border: .5px solid var(--separator);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .35); }
+.rx-depth:focus-visible .rx-dthumb { outline: 2px solid var(--tint-ink); outline-offset: 2px; }
+.rx-dpill { position: absolute; right: 42px; transform: translateY(-50%); padding: 4px 10px; border-radius: 14px; border: .5px solid var(--separator); background: var(--material);
+  backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); color: var(--label); font-size: .882rem; font-weight: 600; line-height: 1.2; white-space: nowrap; pointer-events: none; }
+html[data-kp-card="1"] .rx-depth { visibility: hidden; }
+@media (orientation: landscape) and (max-height: 500px), (min-width: 900px) and (min-height: 501px) {
+  html[data-kp-card="1"] .rx-depth { visibility: visible; right: calc(min(46vw, 400px) + 24px); }
+  .rx-depth { top: 140px; bottom: 80px; }
+}

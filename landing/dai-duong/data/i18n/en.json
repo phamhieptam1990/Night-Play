@@ -1,0 +1,58 @@
+{
+ "app": {
+  "title": "Explore the Ocean – dive from the surface to the Mariana Trench | Night Play",
+  "h1": "Explore the Ocean",
+  "loading": "Heading down…"
+ },
+ "nav": {
+  "dive": "Dive",
+  "species": "Species",
+  "journal": "Journal",
+  "settings": "Settings"
+ },
+ "group": {
+  "ca-rạn": "Reef fish",
+  "ca-map": "Sharks",
+  "ca-sau": "Deep-sea fish"
+ },
+ "zone": {
+  "sunlit": "Sunlight zone",
+  "twilight": "Twilight zone",
+  "midnight": "Midnight zone",
+  "abyss": "Abyssal zone",
+  "hadal": "Hadal zone"
+ },
+ "depth": {
+  "label": "Depth",
+  "slider": "Depth slider, drag to dive",
+  "surface": "Sea surface",
+  "bottom": "Mariana Trench floor"
+ },
+ "species": {
+  "title": "Species",
+  "hint": "Tap a species to dive to where it lives.",
+  "empty": "No species data yet."
+ },
+ "scene": {
+  "hint": "Tap a creature to meet it",
+  "noData": "Could not load species data."
+ },
+ "dd": {
+  "narr": "Listen to the story",
+  "narrStop": "Stop the story",
+  "compare": "Size comparison",
+  "diver": "Diver",
+  "cmpAlt": "{name} is about {len} long, the diver about 1.8 m",
+  "sound": "Hear the real sound",
+  "soundStop": "Stop",
+  "credits": "Credits",
+  "model3d": "3D model",
+  "audio": "Audio",
+  "ambient": "Coral reef ambience",
+  "ambientNote": "Snapping shrimp and reef fish in the sunlit zone.",
+  "debug": "Triangles"
+ },
+ "settings": {
+  "themeNote": "The 3D scene follows the water zone; light/dark only affects cards and bars."
+ }
+}

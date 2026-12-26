@@ -1,0 +1,404 @@
+[
+ {
+  "speciesId": "archaeopteryx",
+  "file": "archaeopteryx.glb",
+  "tris": 30000,
+  "sizeKB": 165,
+  "animations": [],
+  "size": [
+   397.019,
+   457.95,
+   26.725
+  ],
+  "scale": 0.00109,
+  "forward": "+z",
+  "scaleMeters": 0.5,
+  "sci": "Archaeopteryx lithographica",
+  "author": "University of Dundee Museum Collections",
+  "license": "CC0",
+  "url": "https://sketchfab.com/3d-models/archaeopteryx-fossil-cast-eea4d66eaad34adb80969d9939835d05",
+  "title": "Archaeopteryx fossil cast",
+  "attribution": "\"Archaeopteryx fossil cast\" by University of Dundee Museum Collections (https://sketchfab.com/3d-models/archaeopteryx-fossil-cast-eea4d66eaad34adb80969d9939835d05) is licensed under CC0",
+  "note": {
+   "vi": "Bản quét bản đúc phiến đá hoá thạch (Đại học Dundee).",
+   "en": "Scan of a cast of the fossil slab (University of Dundee)."
+  }
+ },
+ {
+  "speciesId": "bo-ba-thuy",
+  "file": "bo-ba-thuy.glb",
+  "tris": 30000,
+  "sizeKB": 276,
+  "animations": [],
+  "size": [
+   2.043,
+   1.586,
+   1.577
+  ],
+  "scale": 0.02447,
+  "forward": "+z",
+  "scaleMeters": 0.05,
+  "sci": "Trilobita",
+  "author": "Digital Atlas of Ancient Life",
+  "license": "CC0",
+  "url": "https://sketchfab.com/3d-models/trilobite-e-crassituberculata-pri-49811-03f611a973144635b4a9019afe7393f0",
+  "title": "Trilobite: E. crassituberculata (PRI 49811)",
+  "attribution": "\"Trilobite: E. crassituberculata (PRI 49811)\" by Digital Atlas of Ancient Life (https://sketchfab.com/3d-models/trilobite-e-crassituberculata-pri-49811-03f611a973144635b4a9019afe7393f0) is licensed under CC0"
+ },
+ {
+  "speciesId": "ca-hang-nam",
+  "file": "ca-hang-nam.glb",
+  "tris": 29992,
+  "sizeKB": 507,
+  "animations": [],
+  "size": [
+   473.838,
+   103.077,
+   233.354
+  ],
+  "scale": 0.00015,
+  "forward": "+z",
+  "scaleMeters": 0.07,
+  "sci": "Typhlichthys subterraneus",
+  "note": {
+   "vi": "Mô hình minh hoạ (loài gần): cá mù hang Satan eurystomus",
+   "en": "Illustrative model (related species): widemouth blindcat (Satan eurystomus)"
+  },
+  "author": "Reuben Reyes",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/satan-eurystomus-widemouth-blindcat-e18b9f67bb0c4d2fbc3ba31f0f124d3d",
+  "title": "Satan Eurystomus (Widemouth blindcat)",
+  "attribution": "\"Satan Eurystomus (Widemouth blindcat)\" by Reuben Reyes (https://sketchfab.com/3d-models/satan-eurystomus-widemouth-blindcat-e18b9f67bb0c4d2fbc3ba31f0f124d3d) is licensed under CC BY 4.0"
+ },
+ {
+  "speciesId": "chuot-dong",
+  "file": "chuot-dong.glb",
+  "tris": 29998,
+  "sizeKB": 3040,
+  "animations": [
+   "Mammals|idle_A1",
+   "Mammals|idle_A2",
+   "Mammals|idle_A3",
+   "Mammals|walk_start_A",
+   "Mammals|walk_A1",
+   "Mammals|walk_A2",
+   "Mammals|run_start_A",
+   "Mammals|run_A1",
+   "Mammals|run_A2",
+   "Mammals|run_end_A",
+   "Mammals|walk_A3",
+   "Mammals|walk_end_A"
+  ],
+  "size": [
+   20.65,
+   20.65,
+   9.542
+  ],
+  "scale": 0.00969,
+  "forward": "+z",
+  "scaleMeters": 0.2,
+  "sci": "Rattus argentiventer",
+  "note": {
+   "vi": "Mô hình minh hoạ (loài gần): chuột đen (Rattus rattus)",
+   "en": "Illustrative model (related species): black rat (Rattus rattus)"
+  },
+  "author": "Nestaeric",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/black-rat-free-download-3db3acb4140d4de8bd62a171212bad9c",
+  "title": "Black Rat ( Free download )",
+  "attribution": "\"Black Rat ( Free download )\" by Nestaeric (https://sketchfab.com/3d-models/black-rat-free-download-3db3acb4140d4de8bd62a171212bad9c) is licensed under CC BY 4.0"
+ },
+ {
+  "speciesId": "doi-qua-hang",
+  "file": "doi-qua-hang.glb",
+  "tris": 30000,
+  "sizeKB": 285,
+  "animations": [],
+  "size": [
+   62.912,
+   30.457,
+   34.88
+  ],
+  "scale": 0.00238,
+  "forward": "+z",
+  "scaleMeters": 0.15,
+  "sci": "Rousettus leschenaultii",
+  "note": {
+   "vi": "Mô hình minh hoạ (loài gần): hộp sọ dơi quả đầu búa (bản quét).",
+   "en": "Illustrative model (related species): hammer-headed fruit bat skull (scan)."
+  },
+  "author": "RISD Nature Lab",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/hammer-headed-fruit-bat-587896ef123745898d11922711d25c48",
+  "title": "Hammer-headed Fruit Bat",
+  "attribution": "\"Hammer-headed Fruit Bat\" by RISD Nature Lab (https://sketchfab.com/3d-models/hammer-headed-fruit-bat-587896ef123745898d11922711d25c48) is licensed under CC BY 4.0"
+ },
+ {
+  "speciesId": "giun-dat-lumbricus",
+  "file": "giun-dat-lumbricus.glb",
+  "tris": 29958,
+  "sizeKB": 242,
+  "animations": [],
+  "size": [
+   7.262,
+   0.316,
+   0.301
+  ],
+  "scale": 0.02754,
+  "forward": "+z",
+  "scaleMeters": 0.2,
+  "sci": "Lumbricus terrestris",
+  "author": "PRINCE.JACK",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/earthworm-81eddf9161ac42979c19247c75fe6a83",
+  "title": "Earthworm",
+  "attribution": "\"Earthworm\" by PRINCE.JACK (https://sketchfab.com/3d-models/earthworm-81eddf9161ac42979c19247c75fe6a83) is licensed under CC BY 4.0"
+ },
+ {
+  "speciesId": "ho-rang-kiem",
+  "file": "ho-rang-kiem.glb",
+  "tris": 29999,
+  "sizeKB": 188,
+  "animations": [],
+  "size": [
+   206.405,
+   340.284,
+   308.673
+  ],
+  "scale": 0.00588,
+  "forward": "+z",
+  "scaleMeters": 2,
+  "sci": "Smilodon fatalis",
+  "author": "Idaho Virtualization Laboratory",
+  "license": "CC BY-SA 4.0",
+  "url": "https://sketchfab.com/3d-models/sabertoothed-cat-smilodon-fatalis-cbcf89e1310048e9b79c7f67f7b8b525",
+  "title": "Sabertoothed Cat (Smilodon fatalis)",
+  "attribution": "\"Sabertoothed Cat (Smilodon fatalis)\" by Idaho Virtualization Laboratory (https://sketchfab.com/3d-models/sabertoothed-cat-smilodon-fatalis-cbcf89e1310048e9b79c7f67f7b8b525) is licensed under CC BY-SA 4.0"
+ },
+ {
+  "speciesId": "khung-long-bao-chua",
+  "file": "khung-long-bao-chua.glb",
+  "tris": 30000,
+  "sizeKB": 629,
+  "animations": [],
+  "size": [
+   5.433,
+   3.432,
+   8.203
+  ],
+  "scale": 1.46292,
+  "forward": "+z",
+  "scaleMeters": 12,
+  "sci": "Tyrannosaurus rex",
+  "author": "Rigsters",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/tyrannosaurus-rex-skeleton-77e21c4e5d65468bbe11780ae0557b95",
+  "title": "Tyrannosaurus Rex skeleton",
+  "attribution": "\"Tyrannosaurus Rex skeleton\" by Rigsters (https://sketchfab.com/3d-models/tyrannosaurus-rex-skeleton-77e21c4e5d65468bbe11780ae0557b95) is licensed under CC BY 4.0"
+ },
+ {
+  "speciesId": "khung-long-lung-kiem",
+  "file": "khung-long-lung-kiem.glb",
+  "tris": 20368,
+  "sizeKB": 671,
+  "animations": [],
+  "size": [
+   173.21,
+   70.501,
+   40.51
+  ],
+  "scale": 0.04619,
+  "forward": "+z",
+  "scaleMeters": 8,
+  "sci": "Stegosaurus stenops",
+  "author": "Yanez Designs",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/simple-stegosaurus-skeleton-795e5ee9eb8845259ac6a04a63c7e23f",
+  "title": "Simple Stegosaurus Skeleton",
+  "attribution": "\"Simple Stegosaurus Skeleton\" by Yanez Designs (https://sketchfab.com/3d-models/simple-stegosaurus-skeleton-795e5ee9eb8845259ac6a04a63c7e23f) is licensed under CC BY 4.0",
+  "note": {
+   "vi": "Bộ xương dựng lại bằng 3D (không phải bản quét hoá thạch).",
+   "en": "A 3D-built skeleton reconstruction (not a fossil scan)."
+  }
+ },
+ {
+  "speciesId": "kien-cat-la",
+  "file": "kien-cat-la.glb",
+  "tris": 29994,
+  "sizeKB": 866,
+  "animations": [],
+  "size": [
+   0.662,
+   0.213,
+   0.525
+  ],
+  "scale": 0.01813,
+  "forward": "+z",
+  "scaleMeters": 0.012,
+  "sci": "Atta cephalotes",
+  "note": {
+   "vi": "Mô hình minh hoạ (loài gần): kiến Atta vollenweideri (chúa)",
+   "en": "Illustrative model (related species): Atta vollenweideri queen"
+  },
+  "author": "Nobilis the Palaeovespa",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/atta-vollenweideri-queen-a80a79d093ab4a0aa9a9530848b5b915",
+  "title": "Atta vollenweideri queen",
+  "attribution": "\"Atta vollenweideri queen\" by Nobilis the Palaeovespa (https://sketchfab.com/3d-models/atta-vollenweideri-queen-a80a79d093ab4a0aa9a9530848b5b915) is licensed under CC BY 4.0"
+ },
+ {
+  "speciesId": "lung-chau-au",
+  "file": "lung-chau-au.glb",
+  "tris": 29999,
+  "sizeKB": 396,
+  "animations": [],
+  "size": [
+   0.795,
+   0.416,
+   0.367
+  ],
+  "scale": 1.0066,
+  "forward": "+z",
+  "scaleMeters": 0.8,
+  "sci": "Meles meles",
+  "author": "axonite",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/badger-taxidermy-dbd716aed8e24091a32c171fd7a17cf7",
+  "title": "Badger taxidermy",
+  "attribution": "\"Badger taxidermy\" by axonite (https://sketchfab.com/3d-models/badger-taxidermy-dbd716aed8e24091a32c171fd7a17cf7) is licensed under CC BY 4.0"
+ },
+ {
+  "speciesId": "lung-lon",
+  "file": "lung-lon.glb",
+  "tris": 29999,
+  "sizeKB": 396,
+  "animations": [],
+  "size": [
+   0.795,
+   0.416,
+   0.367
+  ],
+  "scale": 0.88077,
+  "forward": "+z",
+  "scaleMeters": 0.7,
+  "sci": "Arctonyx collaris",
+  "note": {
+   "vi": "Mô hình minh hoạ (loài gần): lửng châu Âu (Meles meles)",
+   "en": "Illustrative model (related species): European badger (Meles meles)"
+  },
+  "author": "axonite",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/badger-taxidermy-dbd716aed8e24091a32c171fd7a17cf7",
+  "title": "Badger taxidermy",
+  "attribution": "\"Badger taxidermy\" by axonite (https://sketchfab.com/3d-models/badger-taxidermy-dbd716aed8e24091a32c171fd7a17cf7) is licensed under CC BY 4.0"
+ },
+ {
+  "speciesId": "tam-giac-ba-sung",
+  "file": "tam-giac-ba-sung.glb",
+  "tris": 29990,
+  "sizeKB": 1077,
+  "animations": [],
+  "size": [
+   2.828,
+   1.604,
+   5.885
+  ],
+  "scale": 1.35928,
+  "forward": "+z",
+  "scaleMeters": 8,
+  "sci": "Triceratops horridus",
+  "author": "The Smithsonian Institution",
+  "license": "CC0",
+  "url": "https://sketchfab.com/3d-models/triceratops-horridus-marsh-e9c507f179ed4455aac3b208c9e6c973",
+  "title": "Triceratops Horridus Marsh",
+  "attribution": "\"Triceratops Horridus Marsh\" by The Smithsonian Institution (https://sketchfab.com/3d-models/triceratops-horridus-marsh-e9c507f179ed4455aac3b208c9e6c973) is licensed under CC0"
+ },
+ {
+  "speciesId": "tiktaalik",
+  "file": "tiktaalik.glb",
+  "tris": 29996,
+  "sizeKB": 350,
+  "animations": [],
+  "size": [
+   0.64,
+   0.264,
+   2
+  ],
+  "scale": 1,
+  "forward": "+z",
+  "scaleMeters": 2,
+  "sci": "Tiktaalik roseae",
+  "author": "BB-N8",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/tiktaalik-accurate-rigged-ebe12850825548cb8be50c5f6638cbf0",
+  "title": "Tiktaalik Accurate Rigged",
+  "attribution": "\"Tiktaalik Accurate Rigged\" by BB-N8 (https://sketchfab.com/3d-models/tiktaalik-accurate-rigged-ebe12850825548cb8be50c5f6638cbf0) is licensed under CC BY 4.0"
+ },
+ {
+  "speciesId": "ve-sau-17",
+  "file": "ve-sau-17.glb",
+  "tris": 29995,
+  "sizeKB": 727,
+  "animations": [],
+  "size": [
+   0.04,
+   0.021,
+   0.044
+  ],
+  "scale": 0.68288,
+  "forward": "+z",
+  "scaleMeters": 0.03,
+  "sci": "Magicicada septendecim",
+  "author": "UConn Library",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/magicicada-septendecim-male-262ce3759dcb40d284ae2c6e9d63c77c",
+  "title": "Magicicada septendecim male",
+  "attribution": "\"Magicicada septendecim male\" by UConn Library (https://sketchfab.com/3d-models/magicicada-septendecim-male-262ce3759dcb40d284ae2c6e9d63c77c) is licensed under CC BY 4.0"
+ },
+ {
+  "speciesId": "voi-ma-mut",
+  "file": "voi-ma-mut.glb",
+  "tris": 29995,
+  "sizeKB": 714,
+  "animations": [],
+  "size": [
+   1.827,
+   3.276,
+   4.833
+  ],
+  "scale": 1.03461,
+  "forward": "+z",
+  "scaleMeters": 5,
+  "sci": "Mammuthus primigenius",
+  "author": "The Smithsonian Institution",
+  "license": "CC0",
+  "url": "https://sketchfab.com/3d-models/mammuthus-primigenius-blumbach-229976b3db4646b39c44e57a7e3d8744",
+  "title": "Mammuthus primigenius (Blumbach)",
+  "attribution": "\"Mammuthus primigenius (Blumbach)\" by The Smithsonian Institution (https://sketchfab.com/3d-models/mammuthus-primigenius-blumbach-229976b3db4646b39c44e57a7e3d8744) is licensed under CC0"
+ },
+ {
+  "speciesId": "vuon-khong-lo",
+  "file": "vuon-khong-lo.glb",
+  "tris": 19332,
+  "sizeKB": 355,
+  "animations": [],
+  "size": [
+   0.569,
+   0.855,
+   0.394
+  ],
+  "scale": 3.50813,
+  "forward": "+z",
+  "scaleMeters": 3,
+  "sci": "Gigantopithecus blacki",
+  "author": "LATICC-UAQ",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/gigantopithecus-blacki-63a96dc570ef45209ece3b47b3713d64",
+  "title": "Gigantopithecus blacki",
+  "attribution": "\"Gigantopithecus blacki\" by LATICC-UAQ (https://sketchfab.com/3d-models/gigantopithecus-blacki-63a96dc570ef45209ece3b47b3713d64) is licensed under CC BY 4.0",
+  "note": {
+   "vi": "Hình phục dựng theo nghệ sĩ (chỉ tìm được răng và hàm hoá thạch).",
+   "en": "Artist reconstruction (only teeth and jaws are known as fossils)."
+  }
+ }
+]

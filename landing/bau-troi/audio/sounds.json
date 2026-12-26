@@ -1,0 +1,262 @@
+[
+  {
+    "speciesId": "dai-bang-dau-trang",
+    "file": "dai-bang-dau-trang.m4a",
+    "durS": 10,
+    "title": "Yellowstone sound library - Bald Eagle - 003",
+    "author": "NPS & MSU Acoustic Atlas/Jennifer Jerrett",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yellowstone_sound_library_-_Bald_Eagle_-_003.mp3",
+    "note": {
+      "vi": "Đại bàng đầu trắng kêu, ghi ở Yellowstone (Dịch vụ Công viên Quốc gia Mỹ).",
+      "en": "Bald eagle calls, Yellowstone (US National Park Service)."
+    }
+  },
+  {
+    "speciesId": "o-ca",
+    "file": "o-ca.m4a",
+    "durS": 2.9,
+    "title": "Osprey (Pandion haliaetus) (W1CDR0001434 BD8)",
+    "author": "Không rõ (xem trang nguồn)",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Osprey_(Pandion_haliaetus)_(W1CDR0001434_BD8).ogg",
+    "note": {
+      "vi": "Ó cá (Pandion haliaetus) kêu.",
+      "en": "Osprey calling."
+    }
+  },
+  {
+    "speciesId": "dieu-hau-duoi-do",
+    "file": "dieu-hau-duoi-do.m4a",
+    "durS": 3.3,
+    "title": "Screaming Hawk",
+    "author": "PsychoBird",
+    "license": "CC BY 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Screaming_Hawk.wav",
+    "note": {
+      "vi": "Diều hâu đuôi đỏ (Buteo jamaicensis) rít.",
+      "en": "Red-tailed hawk scream."
+    }
+  },
+  {
+    "speciesId": "cat-lon",
+    "file": "cat-lon.m4a",
+    "durS": 12,
+    "title": "Halcón peregrino",
+    "author": "Sternanita3",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Halc%C3%B3n_peregrino.ogg",
+    "note": {
+      "vi": "Cắt lớn (Falco peregrinus) kêu.",
+      "en": "Peregrine falcon calling."
+    }
+  },
+  {
+    "speciesId": "ken-ken-ruppell",
+    "file": "ken-ken-ruppell.m4a",
+    "durS": 10,
+    "title": "Turkey Vulture",
+    "author": "G. McGrane",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Turkey_Vulture.ogg",
+    "note": {
+      "vi": "Thay thế: kền kền gà tây (Cathartes aura) rít/khụt khịt; kền kền chỉ phát tiếng rất ít.",
+      "en": "Substitute: turkey vulture hissing and grunting; vultures are nearly silent."
+    }
+  },
+  {
+    "speciesId": "ngong-dau-soc",
+    "file": "ngong-dau-soc.m4a",
+    "durS": 15,
+    "title": "Pink-footed Geese (Anser brachyrhynchus) (W1CDR0001376 BD33)",
+    "author": "Không rõ (xem trang nguồn)",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pink-footed_Geese_(Anser_brachyrhynchus)_(W1CDR0001376_BD33).ogg",
+    "note": {
+      "vi": "Thay thế: đàn ngỗng (Anser) kêu khi bay, họ hàng ngỗng đầu sọc.",
+      "en": "Substitute: a flock of geese (Anser) calling in flight, relatives of the bar-headed goose."
+    }
+  },
+  {
+    "speciesId": "sau-dau-do",
+    "file": "sau-dau-do.m4a",
+    "durS": 15,
+    "title": "Yellowstone sound library - Sandhill Crane - 001",
+    "author": "NPS & MSU Acoustic Atlas / Jennifer Jerrett",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yellowstone_sound_library_-_Sandhill_Crane_-_001.mp3",
+    "note": {
+      "vi": "Thay thế: sếu Canada (Antigone canadensis) kêu, họ hàng sếu đầu đỏ; chưa tìm được bản sếu đầu đỏ tự do.",
+      "en": "Substitute: sandhill crane bugling, a relative of the sarus crane; no free Sarus recording found."
+    }
+  },
+  {
+    "speciesId": "co-trang",
+    "file": "co-trang.m4a",
+    "durS": 5.6,
+    "title": "Ardea alba - Great Egret XC131650",
+    "author": "Jonathon Jongsma",
+    "license": "CC BY-SA 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ardea_alba_-_Great_Egret_XC131650.ogg",
+    "note": {
+      "vi": "Thay thế: cò trắng lớn (Ardea alba) kêu, họ hàng cò.",
+      "en": "Substitute: great egret call, a relative of storks and herons."
+    }
+  },
+  {
+    "speciesId": "mong-bien",
+    "file": "mong-bien.m4a",
+    "durS": 12,
+    "title": "Larus delawarensis - Ring-billed Gull - XC75111",
+    "author": "Jonathon Jongsma",
+    "license": "CC BY-SA 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Larus_delawarensis_-_Ring-billed_Gull_-_XC75111.ogg",
+    "note": {
+      "vi": "Mòng biển mỏ vòng (Larus delawarensis) kêu.",
+      "en": "Ring-billed gull calls."
+    }
+  },
+  {
+    "speciesId": "nhan-bien-bac-cuc",
+    "file": "nhan-bien-bac-cuc.m4a",
+    "durS": 11.7,
+    "title": "Sterna paradisaea - Arctic Tern XC564600",
+    "author": "Doug Hynes",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sterna_paradisaea_-_Arctic_Tern_XC564600.mp3",
+    "note": {
+      "vi": "Nhàn biển Bắc Cực (Sterna paradisaea) kêu.",
+      "en": "Arctic tern calls."
+    }
+  },
+  {
+    "speciesId": "yen-thuong",
+    "file": "yen-thuong.m4a",
+    "durS": 10.1,
+    "title": "Apus apus - Common Swift XC554033",
+    "author": "Luis Alvarez Menendez",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Apus_apus_-_Common_Swift_XC554033.mp3",
+    "note": {
+      "vi": "Yến/én thường (Apus apus) rít khi bay.",
+      "en": "Common swift screaming in flight."
+    }
+  },
+  {
+    "speciesId": "chim-ruoi-hong-do",
+    "file": "chim-ruoi-hong-do.m4a",
+    "durS": 10,
+    "title": "Calypte anna - Anna's Hummingbird XC109651",
+    "author": "Jonathon Jongsma",
+    "license": "CC BY-SA 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Calypte_anna_-_Anna's_Hummingbird_XC109651.mp3",
+    "note": {
+      "vi": "Thay thế: chim ruồi Anna (Calypte anna) hót; chưa có bản tiếng vo cánh tự do.",
+      "en": "Substitute: Anna's hummingbird song; no free wing-hum recording found."
+    }
+  },
+  {
+    "speciesId": "cu-tuyet",
+    "file": "cu-tuyet.m4a",
+    "durS": 2,
+    "title": "De-Schneeeule",
+    "author": "Jeuwre",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:De-Schneeeule.ogg",
+    "note": {
+      "vi": "Cú tuyết (Bubo scandiacus) kêu.",
+      "en": "Snowy owl scream."
+    }
+  },
+  {
+    "speciesId": "vet-do-ara",
+    "file": "vet-do-ara.m4a",
+    "durS": 10,
+    "title": "Scarlet macaw 01",
+    "author": "Ganesh Mohan T",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Scarlet_macaw_01.wav",
+    "note": {
+      "vi": "Vẹt đỏ ara (Ara macao) kêu.",
+      "en": "Scarlet macaw calls."
+    }
+  },
+  {
+    "speciesId": "bo-cau",
+    "file": "bo-cau.m4a",
+    "durS": 12,
+    "title": "Columba livia - Rock Dove XC539061",
+    "author": "Marie-Lan Taÿ Pamart",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Columba_livia_-_Rock_Dove_XC539061.mp3",
+    "note": {
+      "vi": "Bồ câu (Columba livia) gù.",
+      "en": "Rock dove cooing."
+    }
+  },
+  {
+    "speciesId": "choat",
+    "file": "choat.m4a",
+    "durS": 12,
+    "title": "Tringa totanus - Common Redshank XC466470",
+    "author": "Pascal Christe",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tringa_totanus_-_Common_Redshank_XC466470.mp3",
+    "note": {
+      "vi": "Choắt chân đỏ (Tringa totanus) kêu.",
+      "en": "Common redshank calling."
+    }
+  },
+  {
+    "speciesId": "doi-muoi",
+    "file": "doi-muoi.m4a",
+    "durS": 12,
+    "title": "Rpibat01-N-20150906 234626 R cropped x10",
+    "author": "Tempfc",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rpibat01-N-20150906_234626_R_cropped_x10.ogg",
+    "note": {
+      "vi": "Dơi định vị siêu âm (Pipistrellus), bản ĐÃ hạ tần số 10 lần (chậm 10 lần) để tai người nghe được; tiếng thật nằm ngoài ngưỡng nghe.",
+      "en": "Bat echolocation (Pipistrellus), frequency-lowered 10x (slowed 10 times) so humans can hear it; the real call is ultrasonic."
+    }
+  },
+  {
+    "speciesId": "ong-mat",
+    "file": "ong-mat.m4a",
+    "durS": 14,
+    "title": "263673 ylearkisto mehilainen-tarhamehilainen-parvi-bees-honeybees-a-swarm-of-bees-buzzing-among-the-flowers-apis-mellifera",
+    "author": "YleArkisto",
+    "license": "CC BY 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:263673_ylearkisto_mehilainen-tarhamehilainen-parvi-bees-honeybees-a-swarm-of-bees-buzzing-among-the-flowers-apis-mellifera.wav",
+    "note": {
+      "vi": "Đàn ong mật (Apis mellifera) vo ve trên hoa.",
+      "en": "Honeybees buzzing among flowers."
+    }
+  },
+  {
+    "speciesId": "nen-gio-tren-cao",
+    "file": "nen-gio-tren-cao.m4a",
+    "durS": 5.5,
+    "title": "Wind in Swedish pine forest at 25 mps",
+    "author": "W.carter",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wind_in_Swedish_pine_forest_at_25_mps.ogg",
+    "note": {
+      "vi": "Âm nền gió mạnh trước mưa.",
+      "en": "Ambient strong wind before rain."
+    }
+  },
+  {
+    "speciesId": "chim-se",
+    "file": "chim-se.m4a",
+    "durS": 10,
+    "title": "Passer domesticus - House Sparrow XC543237",
+    "author": "Benoît Van Hecke",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Passer_domesticus_-_House_Sparrow_XC543237.mp3",
+    "note": {
+      "vi": "Thay thế: chim sẻ nhà (Passer domesticus) hót, họ hàng với loài mô hình.",
+      "en": "Substitute: house sparrow chirping."
+    }
+  }
+]

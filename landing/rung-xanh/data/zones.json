@@ -1,0 +1,278 @@
+{
+ "version": 1,
+ "note": "Tầng rừng theo Mongabay. Độ cao từng tầng là ước tính tham khảo; ánh sáng nền rừng 0,5-5% theo Mongabay.",
+ "zones": [
+  {
+   "id": "tham-la",
+   "name": {
+    "vi": "Thảm lá mục",
+    "en": "Forest floor and leaf litter"
+   },
+   "sciName": "Forest floor",
+   "height": {
+    "min": 0,
+    "max": 2
+   },
+   "light": {
+    "vi": "Rất tối: chỉ khoảng 0,5-5% ánh sáng tới được nền rừng nguyên sinh",
+    "en": "Very dim: only about 0.5-5% of light reaches the floor of primary forest"
+   },
+   "humidity": {
+    "vi": "Ẩm, ổn định; lá mục phân hủy nhanh",
+    "en": "Damp and steady; leaf litter decomposes quickly"
+   },
+   "lightPct": {
+    "min": 0.5,
+    "max": 5
+   },
+   "sources": [
+    {
+     "title": "Mongabay: The rainforest canopy (các tầng rừng)",
+     "url": "https://rainforests.mongabay.com/0401.htm"
+    },
+    {
+     "title": "Mongabay: The forest floor",
+     "url": "https://rainforests.mongabay.com/0501.htm"
+    }
+   ]
+  },
+  {
+   "id": "tang-bui",
+   "name": {
+    "vi": "Tầng bụi",
+    "en": "Shrub layer"
+   },
+   "sciName": "Shrub layer",
+   "height": {
+    "min": 1,
+    "max": 5
+   },
+   "light": {
+    "vi": "Tối, ánh sáng lọt qua các mảng thưa",
+    "en": "Dim, with light through gaps in the canopy"
+   },
+   "humidity": {
+    "vi": "Ẩm cao, ít biến động",
+    "en": "High and steady humidity"
+   },
+   "sources": [
+    {
+     "title": "Mongabay: The rainforest canopy (các tầng rừng)",
+     "url": "https://rainforests.mongabay.com/0401.htm"
+    },
+    {
+     "title": "Mongabay: The forest floor",
+     "url": "https://rainforests.mongabay.com/0501.htm"
+    }
+   ]
+  },
+  {
+   "id": "duoi-tan",
+   "name": {
+    "vi": "Dưới tán",
+    "en": "Understory"
+   },
+   "sciName": "Understory",
+   "height": {
+    "min": 5,
+    "max": 15
+   },
+   "light": {
+    "vi": "Mờ và tán xạ dưới tán lớn",
+    "en": "Diffuse, subdued light below the main canopy"
+   },
+   "humidity": {
+    "vi": "Ẩm hơn và ổn định hơn so với tán trên",
+    "en": "More humid and constant than the upper canopy"
+   },
+   "sources": [
+    {
+     "title": "Mongabay: The rainforest canopy (các tầng rừng)",
+     "url": "https://rainforests.mongabay.com/0401.htm"
+    },
+    {
+     "title": "Mongabay: The forest floor",
+     "url": "https://rainforests.mongabay.com/0501.htm"
+    }
+   ]
+  },
+  {
+   "id": "tan",
+   "name": {
+    "vi": "Tán rừng",
+    "en": "Canopy"
+   },
+   "sciName": "Canopy",
+   "height": {
+    "min": 15,
+    "max": 35
+   },
+   "light": {
+    "vi": "Sáng nhất ở tầng lá dày; nơi diễn ra phần lớn quang hợp",
+    "en": "Brightest in the dense leaf layer, where most photosynthesis happens"
+   },
+   "humidity": {
+    "vi": "Biến động hơn: nắng, gió và mưa mạnh hơn",
+    "en": "More variable: stronger sun, wind and rain"
+   },
+   "sources": [
+    {
+     "title": "Mongabay: The rainforest canopy (các tầng rừng)",
+     "url": "https://rainforests.mongabay.com/0401.htm"
+    },
+    {
+     "title": "Mongabay: The forest floor",
+     "url": "https://rainforests.mongabay.com/0501.htm"
+    }
+   ]
+  },
+  {
+   "id": "tang-vuot",
+   "name": {
+    "vi": "Tầng vượt tán",
+    "en": "Emergent layer"
+   },
+   "sciName": "Overstory",
+   "height": {
+    "min": 35,
+    "max": 60
+   },
+   "light": {
+    "vi": "Nắng trực tiếp",
+    "en": "Full direct sunlight"
+   },
+   "humidity": {
+    "vi": "Khô và nhiều gió hơn các tầng dưới",
+    "en": "Drier and windier than the layers below"
+   },
+   "sources": [
+    {
+     "title": "Mongabay: The rainforest canopy (các tầng rừng)",
+     "url": "https://rainforests.mongabay.com/0401.htm"
+    },
+    {
+     "title": "Mongabay: The forest floor",
+     "url": "https://rainforests.mongabay.com/0501.htm"
+    }
+   ]
+  }
+ ],
+ "encounters": [
+  {
+   "id": "cuc-phuong",
+   "name": {
+    "vi": "Vườn quốc gia Cúc Phương",
+    "en": "Cuc Phuong National Park"
+   },
+   "species": [
+    "te-te-java",
+    "ga-loi-trang",
+    "dai-bang-den",
+    "khuou-mao-trang"
+   ]
+  },
+  {
+   "id": "cat-tien",
+   "name": {
+    "vi": "Vườn quốc gia Cát Tiên",
+    "en": "Cat Tien National Park"
+   },
+   "species": [
+    "cong-xanh",
+    "hong-hoang",
+    "ca-sau-xiem",
+    "bo-tot",
+    "khuou-mao-trang"
+   ]
+  },
+  {
+   "id": "phong-nha",
+   "name": {
+    "vi": "Vườn quốc gia Phong Nha - Kẻ Bàng",
+    "en": "Phong Nha - Ke Bang National Park"
+   },
+   "species": [
+    "voc-cha-va-chan-nau",
+    "hong-hoang",
+    "dai-bang-den"
+   ]
+  },
+  {
+   "id": "bach-ma",
+   "name": {
+    "vi": "Vườn quốc gia Bạch Mã",
+    "en": "Bach Ma National Park"
+   },
+   "species": [
+    "voc-cha-va-chan-nau",
+    "ga-loi-trang",
+    "dai-bang-den"
+   ]
+  },
+  {
+   "id": "can-gio",
+   "name": {
+    "vi": "Rừng ngập mặn Cần Giờ",
+    "en": "Can Gio mangrove forest"
+   },
+   "species": [
+    "khi-duoi-dai",
+    "chao-mao",
+    "ran-luc-xanh"
+   ]
+  },
+  {
+   "id": "vu-quang",
+   "name": {
+    "vi": "Vườn quốc gia Vũ Quang",
+    "en": "Vu Quang National Park"
+   },
+   "species": [
+    "sao-la"
+   ]
+  },
+  {
+   "id": "amazon",
+   "name": {
+    "vi": "Rừng Amazon",
+    "en": "Amazon rainforest"
+   },
+   "species": [
+    "bao-dom",
+    "dai-bang-harpy",
+    "vet-amazon",
+    "tu-can-toco",
+    "vet-do-ara",
+    "luoi-ba-ngon",
+    "ech-phi-tieu-nhuom"
+   ]
+  },
+  {
+   "id": "chau-phi",
+   "name": {
+    "vi": "Rừng mưa châu Phi",
+    "en": "African rainforest"
+   },
+   "species": [
+    "khi-dot-tay",
+    "tinh-tinh",
+    "voi-rung-chau-phi",
+    "okapi",
+    "dai-bang-vuong-mien"
+   ]
+  },
+  {
+   "id": "taiga",
+   "name": {
+    "vi": "Rừng taiga phương Bắc",
+    "en": "Northern taiga"
+   },
+   "species": [
+    "gau-nau",
+    "tuan-loc",
+    "ho-siberia",
+    "dai-bang-dau-trang"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,291 @@
+{
+ "_note": "Lời kể tiếng Việt. Số viết thành chữ để giọng đọc đúng. Sinh bởi scripts/longdat/build-narration.js; đừng sửa tay.",
+ "lang": "vi",
+ "items": [
+  {
+   "id": "intro",
+   "text": "Chào mừng bạn xuống lòng đất. Hôm nay mình sẽ đi từ lớp đất mặt xuống hang sâu, nước ngầm, rồi tới những lớp đá chứa hoá thạch. Cùng xem ai sống ở đó nhé!",
+   "file": "audio/vi/intro.mp3"
+  },
+  {
+   "id": "zone-hang-nong",
+   "text": "Đây là hang nông, từ không đến khoảng ba mét dưới đất. Giun, kiến, mối, chuột chũi, chó đồng cỏ, lửng và thỏ đào hang ở lớp này. Đất ẩm hơn không khí và gần như không có ánh sáng.",
+   "file": "audio/vi/zone-hang-nong.mp3"
+  },
+  {
+   "id": "zone-hang-sau",
+   "text": "Đây là hang sâu trong đá vôi. Dơi, cá mù, kỳ giông hang, nhện và bọ không mắt sống ở đây, cùng chim yến làm tổ. Nhiệt độ trong hang rất ổn định quanh năm. Hang Mammoth ở Mỹ giữ mười hai độ C ở sâu.",
+   "file": "audio/vi/zone-hang-sau.mp3"
+  },
+  {
+   "id": "zone-nuoc-ngam",
+   "text": "Đây là nước ngầm, hồ và sông trong hang. Nước tối và mát. Giáp xác không mắt, cá hang và kỳ giông mù sống ở đây. Chúng không cần mắt vì không có ánh sáng.",
+   "file": "audio/vi/zone-nuoc-ngam.mp3"
+  },
+  {
+   "id": "zone-hoa-thach",
+   "text": "Đây là cột địa tầng hoá thạch. Lớp càng sâu càng cổ. Chiều sâu ở đây chỉ để minh hoạ. Mỗi loài đều ghi niên đại theo nguồn bảo tàng, tính bằng triệu năm. Tất cả đã tuyệt chủng.",
+   "file": "audio/vi/zone-hoa-thach.mp3"
+  },
+  {
+   "id": "area-son-doong",
+   "text": "Đây là hang Sơn Đoòng ở Quảng Bình. Guinness ghi nhận là hang đơn lớn nhất thế giới, cao khoảng hai trăm mét, rộng một trăm năm mươi mét. Trần sập tạo hố sáng cho cây mọc.",
+   "file": "audio/vi/area-son-doong.mp3"
+  },
+  {
+   "id": "area-phong-nha",
+   "text": "Đây là Phong Nha Kẻ Bàng, vườn quốc gia ở Quảng Bình. Nơi này là Di sản Thế giới của UNESCO từ năm hai nghìn không trăm linh ba. Có hang lớn và sông ngầm. Dơi mũi lá Stoliczka được ghi nhận ở Sơn Đoòng.",
+   "file": "audio/vi/area-phong-nha.mp3"
+  },
+  {
+   "id": "area-to-kien",
+   "text": "Đây là bên trong tổ kiến. Có cửa tổ, buồng trồng nấm và buồng rác riêng. Một loài họ hàng làm tổ hơn bảy nghìn buồng, sâu tới khoảng tám mét. Hãy chạm vào từng buồng nhé!",
+   "file": "audio/vi/area-to-kien.mp3"
+  },
+  {
+   "id": "area-go-moi",
+   "text": "Đây là gò mối. Mối Macrotermes xây gò có nhiều ống thông khí. Nghiên cứu mô hình cho thấy gò dùng chênh lệch nhiệt giữa ngày và đêm để đưa không khí lưu thông.",
+   "file": "audio/vi/area-go-moi.mp3"
+  },
+  {
+   "id": "area-hang-doi-hoang-hon",
+   "text": "Đây là hang Bracken ở Texas lúc hoàng hôn. Theo cơ quan USFWS, hang có hơn mười lăm triệu con dơi vào mùa hè. Khi trời tối, cả đàn bay ra kiếm ăn.",
+   "file": "audio/vi/area-hang-doi-hoang-hon.mp3"
+  },
+  {
+   "id": "area-hang-olm",
+   "text": "Đây là hang đá vôi vùng Dinaric, nơi sống của kỳ giông hang olm. Một nghiên cứu năm hai nghìn không trăm mười một ước tính nó sống tối đa khoảng một trăm linh hai năm. Bọ cổ dài được mô tả từ hang Postojna năm một nghìn tám trăm ba mươi hai.",
+   "file": "audio/vi/area-hang-olm.mp3"
+  },
+  {
+   "id": "area-cot-dia-tang",
+   "text": "Đây là cột địa tầng. Trượt từ lớp trẻ xuống lớp cổ, bạn sẽ gặp voi ma mút, khủng long, cá giáp và bọ ba thuỳ. Mỗi loài ghi niên đại theo nguồn bảo tàng.",
+   "file": "audio/vi/area-cot-dia-tang.mp3"
+  },
+  {
+   "id": "sp-giun-dat-lumbricus",
+   "text": "Giun đất sâu đào hang đứng sâu khoảng một đến hai mét. Nó kéo lá mục xuống hang để ăn. Hang của giun giúp nước và không khí thấm vào đất.",
+   "file": "audio/vi/sp-giun-dat-lumbricus.mp3"
+  },
+  {
+   "id": "sp-giun-que",
+   "text": "Giun quế sống ở lớp mùn sát mặt đất, khác giun đất sâu đào hang tới vài mét. Người ta hay nuôi chúng để ủ phân hữu cơ.",
+   "file": "audio/vi/sp-giun-que.mp3"
+  },
+  {
+   "id": "sp-kien-cat-la",
+   "text": "Kiến cắt lá không ăn lá. Chúng mang lá về tổ để trồng nấm làm thức ăn. Tổ có buồng trồng nấm và buồng bỏ rác riêng biệt.",
+   "file": "audio/vi/sp-kien-cat-la.mp3"
+  },
+  {
+   "id": "sp-kien-lua-nhiet-doi",
+   "text": "Kiến lửa nhiệt đới làm tổ trong đất, đàn rất đông và biết đốt gây đau. Loài này có mặt ở Việt Nam, cơ sở dữ liệu GBIF có hàng trăm ghi nhận.",
+   "file": "audio/vi/sp-kien-lua-nhiet-doi.mp3"
+  },
+  {
+   "id": "sp-moi-macrotermes",
+   "text": "Mối đất xây gò trồng nấm trong tổ, giống kiến cắt lá nhưng là họ mối. Gò mối có nhiều ống thông khí giúp giữ không khí và nhiệt độ ổn định.",
+   "file": "audio/vi/sp-moi-macrotermes.mp3"
+  },
+  {
+   "id": "sp-chuot-chui",
+   "text": "Chuột chũi châu Âu đào hầm dưới đất để bắt giun đất. Mắt nó rất nhỏ vì nó sống gần như hoàn toàn trong đất tối.",
+   "file": "audio/vi/sp-chuot-chui.mp3"
+  },
+  {
+   "id": "sp-cho-dong-co",
+   "text": "Chó đồng cỏ đuôi đen sống thành thị trấn với nhiều cửa hang. Mỗi cửa có gò đất để canh gác. Buồng nuôi con nằm sâu khoảng hai đến ba mét dưới đất.",
+   "file": "audio/vi/sp-cho-dong-co.mp3"
+  },
+  {
+   "id": "sp-lung-chau-au",
+   "text": "Lửng châu Âu ở trong hang gọi là sett, có nhiều cửa và đường hầm. Một hang lớn từng được khai quật có năm mươi buồng và một trăm bảy mươi tám cửa.",
+   "file": "audio/vi/sp-lung-chau-au.mp3"
+  },
+  {
+   "id": "sp-lung-lon",
+   "text": "Lửng lợn có mõm dài giống mõm lợn. Nó dùng mõm đánh hơi và ủi đất tìm giun. Hạng IUCN hiện là sắp nguy cấp.",
+   "file": "audio/vi/sp-lung-lon.mp3"
+  },
+  {
+   "id": "sp-tho-chau-au",
+   "text": "Thỏ châu Âu đào hang chung gọi là warren, có nhiều lối ra vào. Ở quê gốc Iberia, loài này lại nguy cấp, dù nơi khác nuôi và thả rất nhiều.",
+   "file": "audio/vi/sp-tho-chau-au.mp3"
+  },
+  {
+   "id": "sp-dui-moc",
+   "text": "Dúi mốc nhỏ đào hang dưới bụi tre và ăn rễ, măng. Loài này có ghi nhận ở Việt Nam trên GBIF, với hàng trăm bản ghi.",
+   "file": "audio/vi/sp-dui-moc.mp3"
+  },
+  {
+   "id": "sp-te-te-java",
+   "text": "Tê tê Java dùng móng đào tổ kiến và mối rồi liếm bằng lưỡi dài. Hạng IUCN là cực kỳ nguy cấp vì bị săn bắt và buôn bán.",
+   "file": "audio/vi/sp-te-te-java.mp3"
+  },
+  {
+   "id": "sp-chuot-dong",
+   "text": "Chuột đồng đào hang ở bờ ruộng và gò đất gần lúa. Loài này có ghi nhận ở Việt Nam trên GBIF.",
+   "file": "audio/vi/sp-chuot-dong.mp3"
+  },
+  {
+   "id": "sp-ve-sau-17",
+   "text": "Ấu trùng ve sầu chu kỳ mười bảy năm sống dưới đất mười bảy năm rồi đồng loạt chui lên. Cách chúng đếm năm thì khoa học vẫn chưa biết chắc.",
+   "file": "audio/vi/sp-ve-sau-17.mp3"
+  },
+  {
+   "id": "sp-de-dui",
+   "text": "Dế dũi đào hầm trong đất ẩm bằng đôi chân trước giống xẻng. Nó là họ hàng của dế mèn nhưng sống dưới đất.",
+   "file": "audio/vi/sp-de-dui.mp3"
+  },
+  {
+   "id": "sp-doi-nep-mui",
+   "text": "Dơi nếp mũi quạ dùng định vị bằng tiếng vang để tìm côn trùng trong bóng tối. Có hơn hai trăm bản ghi ở Việt Nam trên GBIF.",
+   "file": "audio/vi/sp-doi-nep-mui.mp3"
+  },
+  {
+   "id": "sp-doi-canh-dai",
+   "text": "Dơi cánh dài sống thành đàn lớn trong hang động. Hạng IUCN hiện là sắp nguy cấp.",
+   "file": "audio/vi/sp-doi-canh-dai.mp3"
+  },
+  {
+   "id": "sp-doi-duoi-tu-do",
+   "text": "Hang Bracken ở Texas có hơn mười lăm triệu dơi đuôi tự do vào mùa hè, theo USFWS. Đó là đàn dơi lớn nhất thế giới. Hoàng hôn là lúc cả đàn bay ra kiếm ăn.",
+   "file": "audio/vi/sp-doi-duoi-tu-do.mp3"
+  },
+  {
+   "id": "sp-doi-stoliczka",
+   "text": "Một khảo sát năm hai nghìn không trăm hai mươi hai ghi nhận dơi mũi lá Stoliczka trong hang Sơn Đoòng, cùng ít nhất năm loài dơi khác. Loài này phổ biến ở miền Bắc và miền Trung Việt Nam.",
+   "file": "audio/vi/sp-doi-stoliczka.mp3"
+  },
+  {
+   "id": "sp-doi-qua-hang",
+   "text": "Dơi quả Leschenault ngủ ban ngày trong hang, ban đêm bay đi ăn quả. Hạng IUCN hiện là sắp bị đe doạ.",
+   "file": "audio/vi/sp-doi-qua-hang.mp3"
+  },
+  {
+   "id": "sp-ca-mu-mexico",
+   "text": "Cá mù Mexico có quần thể mù trong hang và quần thể có mắt trên mặt đất, cùng một loài. Hệ đường bên giúp nó cảm nhận dòng nước thay cho mắt.",
+   "file": "audio/vi/sp-ca-mu-mexico.mp3"
+  },
+  {
+   "id": "sp-olm",
+   "text": "Kỳ giông hang olm có thể sống khoảng một trăm năm. Một nghiên cứu năm hai nghìn không trăm mười một ước tính tuổi thọ tối đa khoảng một trăm linh hai năm. Nó nhịn ăn rất lâu và di chuyển chậm.",
+   "file": "audio/vi/sp-olm.mp3"
+  },
+  {
+   "id": "sp-nhen-hang",
+   "text": "Nhện hang châu Âu giăng mạng ở vùng bán tối gần cửa hang để bắt côn trùng bay vào. Nó vẫn còn mắt, khác các loài sống sâu trong hang tối hoàn toàn.",
+   "file": "audio/vi/sp-nhen-hang.mp3"
+  },
+  {
+   "id": "sp-bo-leptodirus",
+   "text": "Bọ cổ dài hang Slovenia được mô tả năm một nghìn tám trăm ba mươi hai từ hang Postojna. Nhiều nguồn gọi nó là bọ hang đầu tiên được ghi chép. Nó không có mắt và không có sắc tố.",
+   "file": "audio/vi/sp-bo-leptodirus.mp3"
+  },
+  {
+   "id": "sp-yen-hang",
+   "text": "Chim yến hàng là chim, không phải dơi, nhưng cũng dùng tiếng kêu để định vị trong hang tối. Tổ làm hoàn toàn từ nước bọt, là nguyên liệu của yến sào.",
+   "file": "audio/vi/sp-yen-hang.mp3"
+  },
+  {
+   "id": "sp-niphargus",
+   "text": "Giáp xác ngầm Niphargus sống trong nước ngầm và không có mắt. Nó thuộc nhóm stygofauna, tức là động vật sống trong nước ngầm.",
+   "file": "audio/vi/sp-niphargus.mp3"
+  },
+  {
+   "id": "sp-remipede-tulum",
+   "text": "Remipede hang Tulum thuộc nhóm remipede, sống trong hang ngập nước mặn. Nó được mô tả từ các hang gần Tulum ở Mexico.",
+   "file": "audio/vi/sp-remipede-tulum.mp3"
+  },
+  {
+   "id": "sp-kyong-mu-texas",
+   "text": "Kỳ giông mù Texas có đôi mắt chỉ còn là hai chấm đen nhỏ dưới da, theo mô tả của NPS. Hạng IUCN hiện là cực kỳ nguy cấp.",
+   "file": "audio/vi/sp-kyong-mu-texas.mp3"
+  },
+  {
+   "id": "sp-ca-hang-nam",
+   "text": "Cá hang miền Nam nước Mỹ là loài cá không mắt sống trong nước ngầm của hang. Hạng IUCN hiện là sắp bị đe doạ.",
+   "file": "audio/vi/sp-ca-hang-nam.mp3"
+  },
+  {
+   "id": "sp-proasellus",
+   "text": "Giáp xác chân đều Proasellus sống trong nước ngầm của hang. Nó cùng nhóm stygofauna với Niphargus.",
+   "file": "audio/vi/sp-proasellus.mp3"
+  },
+  {
+   "id": "sp-khung-long-bao-chua",
+   "text": "Khủng long bạo chúa đã tuyệt chủng. Nó sống khoảng sáu mươi tám đến sáu mươi sáu triệu năm trước ở miền tây Bắc Mỹ. Bảo tàng Smithsonian trưng bày bộ xương T. rex của quốc gia.",
+   "file": "audio/vi/sp-khung-long-bao-chua.mp3"
+  },
+  {
+   "id": "sp-tam-giac-ba-sung",
+   "text": "Khủng long ba sừng đã tuyệt chủng. Nó ăn thực vật bằng răng cắt thái chắc khoẻ. Hoá thạch được tìm thấy ở Hoa Kỳ, tuổi khoảng sáu mươi tám đến sáu mươi sáu triệu năm.",
+   "file": "audio/vi/sp-tam-giac-ba-sung.mp3"
+  },
+  {
+   "id": "sp-khung-long-lung-kiem",
+   "text": "Khủng long lưng kiếm đã tuyệt chủng. Nó có một hàng tấm xương trên lưng. Nó sống cách ta khoảng một trăm năm mươi hai đến một trăm bốn mươi lăm triệu năm, sớm hơn T. rex rất nhiều.",
+   "file": "audio/vi/sp-khung-long-lung-kiem.mp3"
+  },
+  {
+   "id": "sp-archaeopteryx",
+   "text": "Chim thuỷ tổ Archaeopteryx đã tuyệt chủng. Hoá thạch đầu tiên tìm thấy ở Đức năm một nghìn tám trăm sáu mươi mốt làm các nhà khoa học bối rối. Nó là khủng long nhỏ giống chim, có lông vũ.",
+   "file": "audio/vi/sp-archaeopteryx.mp3"
+  },
+  {
+   "id": "sp-voi-ma-mut",
+   "text": "Voi ma mút lông dài đã tuyệt chủng. Những đàn cuối cùng sống sót ở đảo Wrangel của Nga cho tới khoảng bốn nghìn năm trước, cùng thời với các nền văn minh cổ.",
+   "file": "audio/vi/sp-voi-ma-mut.mp3"
+  },
+  {
+   "id": "sp-ho-rang-kiem",
+   "text": "Hổ răng kiếm đã tuyệt chủng. Hố nhựa La Brea đã cho hoá thạch của hơn hai nghìn cá thể. Nó biến mất khoảng mười một nghìn năm trước, vào cuối kỷ băng hà.",
+   "file": "audio/vi/sp-ho-rang-kiem.mp3"
+  },
+  {
+   "id": "sp-ca-ham-sat",
+   "text": "Cá giáp cổ Dunkleosteus đã tuyệt chủng. Nó có giáp xương ở đầu, sống khoảng ba trăm tám mươi hai đến ba trăm năm mươi tám triệu năm trước. Nó có thể dài tới khoảng sáu mét.",
+   "file": "audio/vi/sp-ca-ham-sat.mp3"
+  },
+  {
+   "id": "sp-tiktaalik",
+   "text": "Cá chân Tiktaalik đã tuyệt chủng. Nó có mang, vảy và vây của cá, cùng xương sườn, cổ cử động và phổi giống động vật bốn chân. Hoá thạch có tuổi khoảng ba trăm bảy mươi lăm triệu năm.",
+   "file": "audio/vi/sp-tiktaalik.mp3"
+  },
+  {
+   "id": "sp-bo-ba-thuy",
+   "text": "Bọ ba thuỳ đã tuyệt chủng. Chúng xuất hiện khoảng năm trăm hai mươi mốt triệu năm trước và tồn tại hàng trăm triệu năm. Chúng biến mất vào khoảng cuối kỷ Permi, mốc cuối khác nhau tuỳ nguồn.",
+   "file": "audio/vi/sp-bo-ba-thuy.mp3"
+  },
+  {
+   "id": "sp-vuon-khong-lo",
+   "text": "Vượn khổng lồ Gigantopithecus đã tuyệt chủng. Răng hoá thạch của chi này được tìm thấy ở hang Thẩm Khuyên, Lạng Sơn. Một nghiên cứu năm hai nghìn không trăm hai mươi bốn cho rằng loài này tuyệt chủng khoảng hai trăm chín mươi lăm nghìn đến hai trăm mười lăm nghìn năm trước.",
+   "file": "audio/vi/sp-vuon-khong-lo.mp3"
+  },
+  {
+   "id": "kid-intro",
+   "text": "Chào bạn nhỏ! Hôm nay mình chui xuống lòng đất nhé. Bạn sẽ gặp giun, kiến, dơi và cả khủng long nữa. Cùng đào nào!",
+   "file": "audio/vi/kid-intro.mp3"
+  },
+  {
+   "id": "kid-zone-hang-nong",
+   "text": "Đây là hang nông. Giun, kiến và chuột chũi đào hang trong đất. Đất ẩm và tối thui. Đào đào đào!",
+   "file": "audio/vi/kid-zone-hang-nong.mp3"
+  },
+  {
+   "id": "kid-zone-hang-sau",
+   "text": "Đây là hang sâu. Các bạn dơi treo ngược trên trần hang. Trong hang tối, có bạn cá không có mắt luôn. Lạ ghê!",
+   "file": "audio/vi/kid-zone-hang-sau.mp3"
+  },
+  {
+   "id": "kid-zone-nuoc-ngam",
+   "text": "Đây là nước ngầm. Nước ở đây tối và mát. Các bạn nhỏ không có mắt sống ở đây. Họ không cần nhìn đâu!",
+   "file": "audio/vi/kid-zone-nuoc-ngam.mp3"
+  },
+  {
+   "id": "kid-zone-hoa-thach",
+   "text": "Đây là lớp hoá thạch. Lớp càng sâu càng cổ xưa. Khủng long và voi ma mút từng sống rất lâu rồi. Giờ các bạn ấy không còn nữa.",
+   "file": "audio/vi/kid-zone-hoa-thach.mp3"
+  }
+ ]
+}
