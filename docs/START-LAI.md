@@ -5,6 +5,12 @@ Cập nhật: 25/12 07:48, CHỐT PHIÊN (thêm mục 0 lúc 07:55). Không agen
 ## ƯU TIÊN SỐ 1 (user 25/12): web Trại Tôm Giống Huy Hoàng
 User nói "làm tiếp" / "tôm giống" → đọc CHỈ /Users/lap60775/a4b/game-tom/docs/STATE-TRAI-TOM.md khối LÀM TIẾP (ĐÃ DEPLOY 25/12, nightplay.vn/tomgionghuyhoang, sw v1082; còn chờ user/trại góp ý, KHÔNG kèm 4 khu động vật; việc này được dùng agent Sonnet).
 
+## 26/12 18:20: ĐÃ GỘP HẾT VÀO main TRÊN MÁY (chưa push, chưa deploy)
+Thư mục game đang ở nhánh main (user bảo); game-deploy để rời nhánh, trước khi deploy chạy `git checkout --detach main` ở đó. Mốc lùi: thẻ truoc-gop-het-26-12.
+main giờ CÓ LẠI 4 khu động vật (đã hoàn tác 89fac11c): deploy main là 4 khu lên web, phải hỏi user trước. Không gộp: luu-tinhoc-t1, backup/stash-gom-cay.
+Đang sửa: Titanic đi bộ bị nhảy tầng/khựng ở game-titanic-nguoi, nhánh titanic-di-bo. Kiểm nốt 6 bài Tin học b02 b07 b08 b10 b13 b15.
+Quota: mỗi lúc 1 agent, không tự chạy qua đêm.
+
 ## Luật ngắn
 - USER 25/12: không chạy thêm agent. Chỉ chạy tiếp khi user nói "làm tiếp" (hoặc nêu việc cụ thể).
 - Opus điều phối, duyệt ảnh, chạy lại kiểm, commit trên máy. Code giao Agent Sonnet, tối đa 3 agent, mỗi agent một Chrome. Opus xem ≤ 2 ảnh ghép mỗi việc.
