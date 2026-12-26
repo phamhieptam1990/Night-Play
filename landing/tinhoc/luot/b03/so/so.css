@@ -1,0 +1,35 @@
+/* Sổ bài 3 là xưởng xanh cổ vịt đèn ấm (khác đêm tím của bài 5). Chỉ áp cho #so của bài này. */
+#so[data-book="b03"] { --ink: #06242a; --gold: #ffd36b; }
+#so[data-book="b03"] .so-head::before { background: linear-gradient(rgba(6,36,42,.92) 0, rgba(6,36,42,.88) calc(100% - 130px),
+  rgba(6,36,42,.78) calc(100% - 96px), rgba(6,36,42,.52) calc(100% - 66px), rgba(6,36,42,.2) calc(100% - 34px), rgba(6,36,42,0) 100%); }
+#so[data-book="b03"] .so-foot::before { background: linear-gradient(rgba(6,36,42,0) 0, rgba(6,36,42,.4) 30px,
+  rgba(6,36,42,.82) 58px, rgba(6,36,42,.93) 84px, rgba(6,36,42,.96) 100%); }
+#so[data-book="b03"].short:not(.wide) .so-head::before { bottom: -26px; background: linear-gradient(rgba(6,36,42,.93) 0,
+  rgba(6,36,42,.86) calc(100% - 34px), rgba(6,36,42,.4) calc(100% - 14px), rgba(6,36,42,0) 100%); }
+#so[data-book="b03"].short:not(.wide) .so-foot::before { background: linear-gradient(rgba(6,36,42,0) 0, rgba(6,36,42,.82) 10px,
+  rgba(6,36,42,.94) 100%); }
+#so[data-book="b03"].wide::before { background: linear-gradient(90deg, rgba(6,36,42,.9) 0, rgba(6,36,42,.86) 38%,
+  rgba(6,36,42,.6) 46%, rgba(6,36,42,.18) 55%, rgba(6,36,42,0) 62%); }
+#so[data-book="b03"].wide .so-head::before, #so[data-book="b03"].wide .so-foot::before { display: none; }
+#so[data-book="b03"] .so-sub { color: #d5f2ee; }
+#so[data-book="b03"] .so-find::placeholder { color: #d5f2ee; }
+#so[data-book="b03"] .so-pick, #so[data-book="b03"] .so-answer, #so[data-book="b03"] .so-count,
+#so[data-book="b03"] .so-nav .nb, #so[data-book="b03"] .so-ic, #so[data-book="b03"] .so-why, #so[data-book="b03"] .so-ghost {
+  background: rgba(10,58,66,.95); }
+#so[data-book="b03"] .so-pick[aria-pressed="true"], #so[data-book="b03"] .nb.go { background: #ffd36b; color: var(--ink); }
+#so[data-book="b03"] .so-why[aria-pressed="true"] { background: #9ff3ff; color: var(--ink); }
+#so[data-book="b03"] .so-answers.done .so-answer.is { background: #ffd36b; color: var(--ink); }
+#so[data-book="b03"] .so-cell { color: #fff; }
+#so[data-book="b03"] .so-cell.lit { color: #241200; }
+#so[data-book="b03"].short:not(.wide) .so-kick { min-height: 46px; }
+#so[data-book="b03"].short:not(.wide) .so-answer { flex: 1 1 4em; min-height: 46px; padding: 0 4px; font-size: 1.0625rem; }
+#so[data-book="b03"]:not(.wide) .so-name:not(.long):not(.small) { font-size: min(3rem, 11.5vw, 8vh); }
+@media (max-width: 340px) { #so[data-book="b03"]:not(.wide) .so-name.small { font-size: 1.375rem; white-space: nowrap; padding: 0 96px 0 56px; } }
+/* phóng 200% ở máy 320: chữ xuống dòng, hàng nút được gập */
+@media (max-width: 240px) {
+  #so[data-book="b03"] .so-picks, #so[data-book="b03"] .so-answers { flex-wrap: wrap; }
+  #so[data-book="b03"] .so-pick, #so[data-book="b03"] .so-answer { white-space: normal; min-width: 0; max-width: 100%; }
+  #so[data-book="b03"] .so-name.small, #so[data-book="b03"] .so-name.long, #so[data-book="b03"] .so-kick {
+    white-space: normal; padding: 0 4px; font-size: 1.125rem; overflow-wrap: anywhere; margin-top: 48px; }
+}
+@media (max-width: 240px) { #so[data-book="b03"]:not(.wide) .so-name.small { white-space: normal; padding: 0 4px; font-size: 1.125rem; } }

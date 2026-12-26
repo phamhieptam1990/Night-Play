@@ -27,6 +27,18 @@ Bài học là một chuỗi cảnh dọc toàn màn hình, vuốt lên như lư
 - **b20 vòng lặp: "Robot tưới vườn"**: vài dòng code cạnh khu vườn; kéo số trong range thì robot đi đúng bấy nhiêu ô, dòng đang chạy sáng lên cùng bước chân. Sai một ô thì robot thiếu một cây hoặc bước xuống ao rồi leo lên.
 - **b03 kiểu dữ liệu: "Trạm phân loại"**: thông tin rơi xuống băng chuyền, thả vào máy nào thì máy đó xử lý thật (máy Số cộng được, bỏ chữ vào thì ra kết quả buồn cười), nên em hiểu vì sao phải đúng kiểu.
 
+## Lý thuyết: "SỔ TAY SỐNG" (USER DUYỆT 24/12, cả ba kiểu bài)
+Không có trang lý thuyết riêng để đọc trước. Lý thuyết đến SAU khi tay đã làm, ở ba chỗ:
+1. **Ngay trong cảnh**: vừa làm được thì tên khái niệm hiện trên chính vật đó, kèm một câu.
+2. **Sổ tay sống** (thay "Ghi lại" toàn chữ): vuốt sang ngang từ bất kỳ cảnh nào, hoặc mở ở cuối. Mỗi ý SGK một trang: nửa trên là cảnh nhỏ VẪN CHẠM ĐƯỢC (dùng lại đúng cảnh vừa chơi, có mạch/code em tự làm), nửa dưới 1–3 câu + thuật ngữ và ký hiệu đúng SGK. Chạm từ khoá thì vật tương ứng sáng lên. "Vì sao?" gập lại, ai muốn sâu mới mở. Mở trang nào khi cảnh đó chưa chơi cũng được.
+3. **"Gặp trong đề"**: cuối sổ, 2–3 câu đúng dạng kiểm tra. Em đoán rồi bấm "Chạy thử", cảnh chạy ra kết quả làm lời giải. Không điểm, không đỏ phạt.
+Có mục lục + tìm nhanh, bản in một trang cho hôm trước kiểm tra. Mỗi trang sổ phải đủ ý của bài gốc: lập bảng đối chiếu ý SGK ↔ trang sổ.
+### 34 bài lớp 10 theo ba kiểu
+- **Nghịch vật (22)**: b01, b03–b06, b16–b32. Cảnh mô phỏng như b05/b20.
+- **Xưởng làm thật (5)**: b07, b12–b15. Làm ra sản phẩm từng bước (logo, ảnh), sổ tay là các công cụ vừa dùng.
+- **Chuyện có lựa chọn (7)**: b02, b08–b11, b33, b34. Lý thuyết thuần (an toàn mạng, bản quyền, nghề): KHÔNG ép thành mô phỏng; làm truyện dạng tin nhắn/điện thoại giả, em chọn thì thấy hậu quả ngay (bấm link lạ thì máy trong truyện bị chiếm), rồi tua lại chọn khác. Tên người, trang, thương hiệu đều là hư cấu.
+Mẫu đầu: sổ tay sống cho b05; mẫu kiểu chuyện: b09 (an toàn mạng) sau b20.
+
 ## Bước
 - [ ] V1. Dựng TRỌN b05 thật hay → USER THỬ TRÊN ĐIỆN THOẠI, ưng mới đi tiếp
 - [ ] V2. b20, b03

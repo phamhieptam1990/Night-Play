@@ -1,0 +1,17 @@
+/* Bàn thử (b29, b30): dòng mã gây lỗi tô đỏ có gạch sọc, dòng đang cắm cờ, nút dán cờ. */
+#code.err .ln.on { background: repeating-linear-gradient(135deg, rgba(255,70,110,.55) 0 10px, rgba(255,70,110,.34) 10px 20px); box-shadow: inset 5px 0 0 #ff7a99; }
+#code.err .ln.on::after { content: "✗ lỗi"; margin-left: auto; padding: 0 7px; border-radius: 9px; background: #fff; color: #a80f35; font: 800 .75rem/1.4 ui-rounded, system-ui, sans-serif; }
+#code.flags button.ln { justify-content: space-between; }
+#code.flags button.ln .move { background: #cfe9e2; }
+#code[data-flags~="f1"] [data-k="line-f1"],
+#code[data-flags~="f2"] [data-k="line-f2"],
+#code[data-flags~="f3"] [data-k="line-f3"] { box-shadow: inset 5px 0 0 #ff5c7c; }
+#code[data-flags~="f1"] [data-k="line-f1"] .move,
+#code[data-flags~="f2"] [data-k="line-f2"] .move,
+#code[data-flags~="f3"] [data-k="line-f3"] .move { background: #d1123f; color: #fff; }
+/* mục lục sổ b29, b30: ít trang nên hàng chấm dài hơn màn hẹp; màn ngang bỏ lớp sáng để ô bên trái đủ tương phản */
+#so:is([data-book="b29"], [data-book="b30"])[data-kind="toc"] [data-k="so-toc"] { visibility: hidden; }
+#so:is([data-book="b29"], [data-book="b30"]).wide[data-kind="toc"]::before { display: none; }
+@media (max-width: 500px) and (orientation: portrait) { #so:is([data-book="b29"], [data-book="b30"])[data-kind="toc"] .dots { display: none; } }
+/* chữ to hoặc phóng 200%: dòng mã dài được xuống dòng thay vì bị cắt ngang */
+#code .ln span { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }

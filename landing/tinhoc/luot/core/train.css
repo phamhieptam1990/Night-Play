@@ -1,0 +1,77 @@
+/* Ga tàu dữ liệu: trời sáng (tối: trời đêm xanh), khối mã xanh mực. Nạp sau luot.css, code.css. */
+body.train { color: #0f2a36; background: linear-gradient(#8fd3ff 0%, #d9f1ff 48%, #fdf3d8 78%, #b7e59a 100%); }
+#top {
+  position: fixed; left: 0; right: 0; top: calc(env(safe-area-inset-top) + 56px); z-index: 2; display: flex; flex-direction: column;
+  align-items: center; gap: 8px; pointer-events: none;
+}
+#top .cap { position: static; margin: 0 14px; color: #0c2633; font-size: clamp(1.1rem, 4.8vw, 1.6rem);
+  text-shadow: 0 0 12px rgba(255,255,255,.95), 0 0 4px #fff; }
+#home { width: 100%; display: flex; justify-content: center; }
+#code { background: #12344a; min-width: min(15rem, calc(100vw - 20px)); }
+.train .nb, .train #snd { background: rgba(18,52,70,.8); }
+.train .nb:disabled { opacity: .35; }
+.train .dots i { background: rgba(18,52,70,.4); }
+.train .dots i.on { background: #0b5d84; }
+.train .nb.go { background: #ffcf5c; }
+.train .hot.hint::after { box-shadow: 0 0 0 3px #fff, 0 0 20px 6px rgba(255,170,40,.85); }
+.train button:focus-visible, .train a:focus-visible, .train .ctl:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+.train .sheet button:focus-visible, .train #code button:focus-visible { outline-color: #7ff0ff; }
+#vars .err { color: #ffb0b0; }
+#runrow #runb[hidden] + * { display: none; }
+.picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; pointer-events: auto; max-width: 100%; }
+.pick { min-height: 46px; min-width: 56px; padding: 0 12px; border: 0; border-radius: 23px; cursor: pointer; font-weight: 800; font-size: .9375rem;
+  color: #0c2633; background: #fff; box-shadow: inset 0 0 0 2px #0b5d84, 0 3px 0 rgba(11,60,90,.3); }
+.pick[aria-pressed="true"] { color: #fff; background: #0a4f72; }
+.pick:active { transform: translateY(2px); }
+.pick:disabled { color: #4a5f6c; background: #e3ecf1; box-shadow: inset 0 0 0 2px #7f97a5; cursor: default; }
+.bar .acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.train .bar { padding: 0 8px; }
+#read { pointer-events: auto; min-height: 48px; padding: 0 22px; border: 0; border-radius: 24px; font-weight: 800; color: #fff; background: #0b5d84; }
+#print pre { white-space: pre-wrap; }
+@media (max-width: 340px) { #code { font-size: .8125rem; } .ln { min-height: 1.3rem; } .pick { padding: 0 8px; min-width: 48px; } }
+@media (min-width: 700px) and (min-height: 700px) { #code { font-size: 1.1rem; } .pick { font-size: 1.05rem; min-height: 52px; } }
+@media (orientation: portrait) { #top #lines { max-height: max(150px, calc(100dvh - 340px)); } }
+body.train:has(#bar:not([hidden])) #top #lines { max-height: max(120px, calc(100dvh - 420px)); }
+@media (orientation: portrait) and (max-height: 620px) {
+  #top { top: calc(env(safe-area-inset-top) + 4px); gap: 4px; }
+  #top .cap { margin: 0 58px; min-height: 48px; display: flex; align-items: center; justify-content: center; font-size: .9375rem; }
+  #vars { display: none; }
+  #code { font-size: .8125rem; padding-top: 4px; padding-bottom: 4px; }
+  .ln { min-height: 1.2rem; line-height: 1.2; }
+  button.ln { min-height: 44px; }
+  .ctl { min-height: 44px; }
+  #runrow #runb { bottom: -44px; }
+  .pick { min-height: 44px; padding: 0 10px; font-size: .875rem; }
+}
+body.train.tight #code { font-size: min(.8125rem, 4vw); }
+body.train.tight .ln { min-height: 1.2em; line-height: 1.2; }
+body.train.tight button.ln { min-height: 44px; }
+body.train.tight #top .cap { font-size: min(.9375rem, 4.4vw); }
+body.train.tight #vars { display: none; }
+body.train.tight .pick { font-size: .8125rem; padding: 0 8px; min-width: 48px; }
+@media (orientation: landscape) and (max-height: 500px) {
+  #top { top: 8px; left: 56px; right: auto; width: 44%; align-items: center; gap: 4px; bottom: 58px; overflow-y: auto; pointer-events: auto; }
+  #top .cap { margin: 0 4px; font-size: 1rem; }
+  #code { min-width: 0; font-size: min(.875rem, 1.7vw); }
+  .ln { min-height: 1.25em; line-height: 1.25; }
+  #vars { min-height: 1.4em; }
+  body.train:has(#bar:not([hidden])) #top #lines { max-height: none; }
+  /* điện thoại ngang: tàu dài nên thanh nút nằm ngang dưới nửa phải */
+  .train .bar { left: 46%; right: 4px; top: auto; bottom: 58px; gap: 4px; padding: 0; }
+  .train .picks { gap: 4px; }
+  .pick { min-height: 44px; padding: 0 10px; font-size: .875rem; min-width: 46px; }
+}
+@media (orientation: landscape) and (min-width: 900px) and (min-height: 501px) {
+  #top { right: auto; width: 42%; top: 14vh; }
+  #code { font-size: min(1.25rem, 1.75vw); }
+}
+@media (prefers-color-scheme: dark) {
+  body.train { background: linear-gradient(#0b1b4d 0%, #1d3f86 45%, #3f7fb8 72%, #2f7f73 100%); }
+  .train #top .cap { color: #fff; text-shadow: 0 2px 0 #06102e, 0 0 10px #06102e, 0 0 18px #06102e; }
+  .train #code { box-shadow: 0 0 0 1px #5ee6ff, 0 0 16px rgba(94,230,255,.45); }
+  .train .nb, .train #snd { background: rgba(6,16,46,.85); box-shadow: 0 0 0 1px rgba(143,235,255,.6); }
+  .train .nb.go { background: #ffcf5c; }
+  .train .dots i { background: rgba(255,255,255,.5); }
+  .train .dots i.on { background: #ffcf5c; }
+}
+@media (max-width: 240px) { .ln { white-space: pre-wrap; } #code { min-width: 0; } }

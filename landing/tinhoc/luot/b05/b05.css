@@ -1,0 +1,11 @@
+/* bản phẳng khi không có WebGL */
+#flat { position: fixed; inset: 120px 10px 90px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 28px;
+  z-index: 2; pointer-events: none; }
+#flat button { pointer-events: auto; }
+#flat .lamp { display: grid; place-items: center; width: 130px; height: 130px; border-radius: 50%; background: #2b3470; font: 900 2.4rem/1 system-ui; }
+#flat .lamp.on { background: #ffcf5c; color: #3a2000; box-shadow: 0 0 70px 18px rgba(255,190,70,.7); }
+#flat .sw2 { background: #39427f; color: #fff; }
+#flat .sw2[aria-pressed="true"] { background: #ffcf5c; color: #1b1440; }
+#flat table { border-collapse: collapse; font-weight: 800; font-size: 1.1rem; }
+#flat th, #flat td { padding: 10px 12px; text-align: center; }
+@media (max-height: 500px) { #flat { inset: 56px 10px 60px; gap: 12px; } #flat .lamp { width: 80px; height: 80px; font-size: 1.6rem; } }

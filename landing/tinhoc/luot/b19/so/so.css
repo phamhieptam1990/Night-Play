@@ -1,0 +1,62 @@
+/* Sổ bài 20 là vườn ban ngày: chữ lá sẫm trên nắng (khác sổ đêm của bài 5). Chỉ áp cho #so của bài này. */
+#so[data-book="b19"] {
+  --ink: #241200; --gold: #7a2f00; color: #0c2633;
+  --code: #0c2633; --c-kw: #95104a; --c-fn: #00506b; --c-nu: #6b3a00; --c-mark: rgba(255,190,40,.45);
+}
+#so[data-book="b19"] .so-head::before { background: linear-gradient(rgba(240,251,255,.95) 0, rgba(240,251,255,.92) calc(100% - 130px),
+  rgba(240,251,255,.82) calc(100% - 96px), rgba(240,251,255,.5) calc(100% - 66px), rgba(240,251,255,.18) calc(100% - 34px), rgba(240,251,255,0) 100%); }
+#so[data-book="b19"] .so-foot::before { background: linear-gradient(rgba(246,255,236,0) 0, rgba(246,255,236,.4) 30px,
+  rgba(246,255,236,.82) 58px, rgba(246,255,236,.95) 84px, rgba(246,255,236,.97) 100%); }
+#so[data-book="b19"].short:not(.wide) .so-head::before { bottom: -26px; background: linear-gradient(rgba(240,251,255,.95) 0,
+  rgba(240,251,255,.9) calc(100% - 34px), rgba(240,251,255,.4) calc(100% - 14px), rgba(240,251,255,0) 100%); }
+#so[data-book="b19"].short:not(.wide) .so-foot::before { background: linear-gradient(rgba(246,255,236,0) 0, rgba(246,255,236,.85) 10px,
+  rgba(246,255,236,.95) 100%); }
+#so[data-book="b19"].wide::before { background: linear-gradient(90deg, rgba(243,253,244,.95) 0, rgba(243,253,244,.92) 40%,
+  rgba(243,253,244,.7) 47%, rgba(243,253,244,.2) 55%, rgba(243,253,244,0) 62%); }
+#so[data-book="b19"].wide .so-head::before, #so[data-book="b19"].wide .so-foot::before { display: none; }
+#so[data-book="b19"] .so-sub { color: #1d3f52; }
+#so[data-book="b19"] button { color: #0c2633; }
+#so[data-book="b19"] .so-go, #so[data-book="b19"] .nb.go { background: #ffcf5c; color: #241200; }
+#so[data-book="b19"] .so-ghost, #so[data-book="b19"] .so-why { color: #0a4668; background: #fff; box-shadow: inset 0 0 0 2px #0b5d84; }
+#so[data-book="b19"] .so-why[aria-pressed="true"] { background: #0b5d84; color: #fff; }
+#so[data-book="b19"] .nb, #so[data-book="b19"] .so-ic { background: rgba(18,52,70,.86); color: #fff; }
+#so[data-book="b19"] .so-count { background: #fff; color: #0c2633; }
+#so[data-book="b19"] .so-pick, #so[data-book="b19"] .so-answer { background: #fff; box-shadow: inset 0 0 0 2px #0b5d84; }
+#so[data-book="b19"] .so-pick[aria-pressed="true"] { background: #0a4f72; color: #fff; }
+#so[data-book="b19"] .so-answer[aria-pressed="true"] { box-shadow: inset 0 0 0 4px #0a4f72; }
+#so[data-book="b19"] .so-answers.done .so-answer.is { background: #ffcf5c; color: #241200; }
+#so[data-book="b19"] .so-marks i { background: rgba(12,38,51,.28); }
+#so[data-book="b19"] .so-marks i.on { background: #0b5d84; }
+#so[data-book="b19"] .so-res.on { text-shadow: none; }
+#so[data-book="b19"] .so-out b { color: #7a2f00; }
+#so[data-book="b19"] .so-find { color: #0c2633; border-bottom-color: rgba(12,38,51,.5); }
+#so[data-book="b19"] .so-find::placeholder { color: #1d3f52; }
+/* ô mục lục: nền xanh thẫm chữ trắng; đèn xanh thì nền sáng, chữ sẫm */
+#so[data-book="b19"] .so-cell { color: #fff; }
+#so[data-book="b19"] .so-cell.lit { color: #0c2633; }
+/* đoạn mã trong đề */
+#so[data-book="b19"] .so-qsrc { margin: 6px auto 0; }
+#so[data-book="b19"] .so-qsrc .so-ln { line-height: 1.2; }
+#so[data-book="b19"].wide .so-qsrc { margin: 1.4vh 0 0; }
+#so[data-book="b19"].short:not(.wide) .so-kick { display: none; }
+#so[data-book="b19"].short:not(.wide) .so-ask { margin: 0 104px 0 56px; min-height: 46px; display: flex; align-items: center; justify-content: center;
+  font-size: max(1.0625rem, 3.3vh); line-height: 1.15; }
+#so[data-book="b19"].short:not(.wide) .so-answer { flex: 1 1 auto; min-height: 46px; padding: 0 4px; font-size: 1.0625rem; }
+#so[data-book="b19"].short:not(.wide) .so-qsrc { margin-top: 0; }
+body.b19.so-on { background: linear-gradient(#bfe6ff 0%, #e3f6ff 45%, #8fd36a 100%); }
+#so[data-book="b19"] .so-answer { white-space: nowrap; }
+@media (max-width: 240px) { #so[data-book="b19"] .so-picks { flex-wrap: wrap; } #so[data-book="b19"] .so-answer { white-space: normal; } }
+/* đề có mã ở màn ngang: nút lật sang góc phải để cột chữ cao tới đáy, chữ lớn không chui xuống dưới nút */
+@media (max-height: 800px) {
+  #so[data-book="b19"].wide[data-kind="qcode"] .so-col { bottom: 6px; }
+  #so[data-book="b19"].wide[data-kind="qcode"] .so-nav { left: auto; right: 12px; bottom: 6px; }
+}
+@media (max-height: 500px) {
+  #so[data-book="b19"].wide[data-kind="qcode"] .so-kick { display: none; }
+}
+/* sửa theo cổng kiểm: hai ô số ở hai dòng liền nhau không chạm nhau (ngang thấp), ô tìm cách tên mục lục, trang mã dài không đè nút */
+@media (max-height: 500px) { #so[data-book="b19"].wide .so-code .so-val { margin-top: 0; margin-bottom: 0; } }
+#so[data-book="b19"] .so-find { margin-top: 6px; }
+@media (max-height: 800px) and (min-height: 501px) {
+  #so[data-book="b19"].wide[data-kind="code"] .so-ln { font-size: max(17px, min(1.9rem, 2.2vw, 3.5vh)); line-height: 1.2; }
+}
