@@ -1,0 +1,2644 @@
+{
+ "version": 1,
+ "updated": "2026-12-23",
+ "note": "height: độ cao (m) so với mặt đất, ước tính theo tầng. size.len_m: dài thân (m). iucn: hạng toàn cầu (GBIF/IUCN). vnRedList null: chưa xác minh.",
+ "species": [
+  {
+   "id": "voc-mong-trang",
+   "name": {
+    "vi": "Voọc mông trắng",
+    "en": "Delacour's langur"
+   },
+   "sci": "Trachypithecus delacouri",
+   "group": "thu",
+   "zone": "duoi-tan",
+   "height": {
+    "min": 3,
+    "max": 15
+   },
+   "region": "vn",
+   "park": null,
+   "active": "ngay",
+   "size": {
+    "len_m": 0.6,
+    "note": "Ước tính: dài thân khoảng 0,5-0,6 m."
+   },
+   "diet": {
+    "vi": "Lá cây, chồi non, quả",
+    "en": "Leaves, shoots and fruit"
+   },
+   "habitat": {
+    "vi": "Rừng trên núi đá vôi ở miền Bắc Việt Nam, như vùng Vân Long (Ninh Bình)",
+    "en": "Forest on limestone hills in northern Vietnam, such as the Van Long area (Ninh Binh)"
+   },
+   "iucn": "CR",
+   "vnRedList": null,
+   "move": "climb",
+   "bioluminescent": false,
+   "has3d": true,
+   "model": "voc-mong-trang.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Chỉ có ở miền Bắc Việt Nam, thường sống trên núi đá vôi.",
+     "Mông và đùi có mảng lông trắng, phần thân còn lại màu đen.",
+     "Ăn chủ yếu là lá cây; số lượng ngoài tự nhiên rất ít."
+    ],
+    "en": [
+     "Found only in northern Vietnam, usually on limestone hills.",
+     "The rump and thighs have a white patch while the rest of the body is black.",
+     "It mostly eats leaves, and very few remain in the wild."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Trachypithecus delacouri",
+     "url": "https://www.gbif.org/species/4267062"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Trachypithecus delacouri",
+     "url": "https://www.iucnredlist.org/search?query=Trachypithecus%20delacouri"
+    }
+   ]
+  },
+  {
+   "id": "voc-cha-va-chan-nau",
+   "name": {
+    "vi": "Voọc chà vá chân nâu",
+    "en": "Red-shanked douc"
+   },
+   "sci": "Pygathrix nemaeus",
+   "group": "thu",
+   "zone": "tan",
+   "height": {
+    "min": 15,
+    "max": 30
+   },
+   "region": "vn",
+   "park": "Bạch Mã",
+   "active": "ngay",
+   "size": {
+    "len_m": 0.65,
+    "note": "Ước tính: dài thân khoảng 0,6-0,7 m."
+   },
+   "diet": {
+    "vi": "Lá cây, chồi, một ít quả",
+    "en": "Leaves, shoots and some fruit"
+   },
+   "habitat": {
+    "vi": "Rừng thường xanh miền Trung Việt Nam và Lào; nổi tiếng ở bán đảo Sơn Trà (Đà Nẵng)",
+    "en": "Evergreen forest in central Vietnam and Laos; well known on the Son Tra peninsula (Da Nang)"
+   },
+   "iucn": "CR",
+   "vnRedList": null,
+   "move": "climb",
+   "bioluminescent": false,
+   "has3d": true,
+   "model": "voc-cha-va-chan-nau.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Bộ lông nhiều màu: chân nâu đỏ, mặt vàng cam, đuôi trắng.",
+     "Sống thành đàn trên tán rừng, thường ăn lá.",
+     "Bán đảo Sơn Trà (Đà Nẵng) nổi tiếng với loài này."
+    ],
+    "en": [
+     "A colourful coat: reddish-brown legs, an orange face and a white tail.",
+     "It lives in groups in the canopy and mainly eats leaves.",
+     "The Son Tra peninsula (Da Nang) is famous for this species."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Pygathrix nemaeus",
+     "url": "https://www.gbif.org/species/2436529"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Pygathrix nemaeus",
+     "url": "https://www.iucnredlist.org/search?query=Pygathrix%20nemaeus"
+    }
+   ]
+  },
+  {
+   "id": "voc-cha-va-chan-xam",
+   "name": {
+    "vi": "Voọc chà vá chân xám",
+    "en": "Grey-shanked douc"
+   },
+   "sci": "Pygathrix cinerea",
+   "group": "thu",
+   "zone": "tan",
+   "height": {
+    "min": 15,
+    "max": 30
+   },
+   "region": "vn",
+   "park": null,
+   "active": "ngay",
+   "size": {
+    "len_m": 0.6,
+    "note": "Ước tính: dài thân khoảng 0,55-0,65 m."
+   },
+   "diet": {
+    "vi": "Lá cây, chồi non",
+    "en": "Leaves and shoots"
+   },
+   "habitat": {
+    "vi": "Rừng thường xanh vùng Tây Nguyên và duyên hải Nam Trung Bộ, Việt Nam",
+    "en": "Evergreen forest in the Central Highlands and south-central coast of Vietnam"
+   },
+   "iucn": "CR",
+   "vnRedList": null,
+   "move": "climb",
+   "bioluminescent": false,
+   "has3d": true,
+   "model": "voc-cha-va-chan-xam.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Là loài đặc hữu của Việt Nam, không sống ở nước nào khác.",
+     "Tên gọi theo màu chân xám; sống thành đàn trên tán rừng.",
+     "Mất rừng và săn bắt khiến số lượng giảm mạnh."
+    ],
+    "en": [
+     "It is endemic to Vietnam and lives in no other country.",
+     "Named for its grey legs; it lives in groups in the canopy.",
+     "Forest loss and hunting have cut its numbers sharply."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Pygathrix cinerea",
+     "url": "https://www.gbif.org/species/4267165"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Pygathrix cinerea",
+     "url": "https://www.iucnredlist.org/search?query=Pygathrix%20cinerea"
+    }
+   ]
+  },
+  {
+   "id": "vuon-den-ma-trang",
+   "name": {
+    "vi": "Vượn đen má trắng phương bắc",
+    "en": "Northern white-cheeked gibbon"
+   },
+   "sci": "Nomascus leucogenys",
+   "group": "thu",
+   "zone": "tan",
+   "height": {
+    "min": 15,
+    "max": 30
+   },
+   "region": "vn",
+   "park": null,
+   "active": "ngay",
+   "size": {
+    "len_m": 0.5,
+    "note": "Ước tính: dài thân khoảng 0,45-0,65 m."
+   },
+   "diet": {
+    "vi": "Quả, lá non, hoa",
+    "en": "Fruit, young leaves and flowers"
+   },
+   "habitat": {
+    "vi": "Rừng thường xanh miền Bắc và Bắc Trung Bộ Việt Nam, và Lào",
+    "en": "Evergreen forest in northern and north-central Vietnam, and Laos"
+   },
+   "iucn": "CR",
+   "vnRedList": null,
+   "move": "climb",
+   "bioluminescent": false,
+   "has3d": false,
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Con đực lông đen có má trắng; con cái lông vàng nâu.",
+     "Đu từ cành này sang cành khác bằng đôi tay dài.",
+     "Cặp vượn thường hót đối đáp nhau vào buổi sáng."
+    ],
+    "en": [
+     "Males are black with white cheeks; females are buff-yellow.",
+     "It swings from branch to branch on long arms.",
+     "Pairs often sing back and forth to each other in the morning."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Nomascus leucogenys",
+     "url": "https://www.gbif.org/species/4267270"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Nomascus leucogenys",
+     "url": "https://www.iucnredlist.org/search?query=Nomascus%20leucogenys"
+    }
+   ]
+  },
+  {
+   "id": "cu-li-nho",
+   "name": {
+    "vi": "Cu li nhỏ",
+    "en": "Pygmy slow loris"
+   },
+   "sci": "Nycticebus pygmaeus",
+   "group": "thu",
+   "zone": "tang-bui",
+   "height": {
+    "min": 1,
+    "max": 5
+   },
+   "region": "vn",
+   "park": null,
+   "active": "dem",
+   "size": {
+    "len_m": 0.25,
+    "note": "Ước tính: dài thân khoảng 0,2-0,25 m."
+   },
+   "diet": {
+    "vi": "Nhựa cây, quả, côn trùng",
+    "en": "Tree sap, fruit and insects"
+   },
+   "habitat": {
+    "vi": "Rừng và bụi rậm ở Việt Nam, Lào, Campuchia và nam Trung Quốc",
+    "en": "Forest and thickets in Vietnam, Laos, Cambodia and southern China"
+   },
+   "iucn": "EN",
+   "vnRedList": null,
+   "move": "climb",
+   "bioluminescent": false,
+   "has3d": false,
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Hoạt động ban đêm; mắt to giúp nhìn trong tối.",
+     "Leo trèo chậm rãi và êm, hầu như không nhảy.",
+     "Là một trong số ít loài thú có nọc độc nhẹ ở khuỷu tay."
+    ],
+    "en": [
+     "Active at night; its big eyes help it see in the dark.",
+     "It climbs slowly and quietly and hardly ever jumps.",
+     "It is one of the few mammals with a mild venom from a gland at the elbow."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Nycticebus pygmaeus",
+     "url": "https://www.gbif.org/species/2436628"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Nycticebus pygmaeus",
+     "url": "https://www.iucnredlist.org/search?query=Nycticebus%20pygmaeus"
+    }
+   ]
+  },
+  {
+   "id": "cu-li-lon",
+   "name": {
+    "vi": "Cu li lớn",
+    "en": "Bengal slow loris"
+   },
+   "sci": "Nycticebus bengalensis",
+   "group": "thu",
+   "zone": "tang-bui",
+   "height": {
+    "min": 1,
+    "max": 6
+   },
+   "region": "vn",
+   "park": null,
+   "active": "dem",
+   "size": {
+    "len_m": 0.35,
+    "note": "Ước tính: dài thân khoảng 0,26-0,38 m."
+   },
+   "diet": {
+    "vi": "Nhựa cây, quả, côn trùng",
+    "en": "Tree sap, fruit and insects"
+   },
+   "habitat": {
+    "vi": "Rừng ở Việt Nam, Lào, Campuchia, Thái Lan, Ấn Độ và nam Trung Quốc",
+    "en": "Forest in Vietnam, Laos, Cambodia, Thailand, India and southern China"
+   },
+   "iucn": "EN",
+   "vnRedList": null,
+   "move": "climb",
+   "bioluminescent": false,
+   "has3d": false,
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Lớn hơn cu li nhỏ, lông dày màu nâu xám.",
+     "Ngủ ngày trong tán lá, đêm mới đi kiếm ăn.",
+     "Bị bắt làm thú cưng và mất rừng nên số lượng giảm."
+    ],
+    "en": [
+     "Bigger than the pygmy slow loris, with thick grey-brown fur.",
+     "It sleeps by day in foliage and feeds at night.",
+     "Pet trade and forest loss have reduced its numbers."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Nycticebus bengalensis",
+     "url": "https://www.gbif.org/species/4267329"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Nycticebus bengalensis",
+     "url": "https://www.iucnredlist.org/search?query=Nycticebus%20bengalensis"
+    }
+   ]
+  },
+  {
+   "id": "sao-la",
+   "name": {
+    "vi": "Sao la",
+    "en": "Saola"
+   },
+   "sci": "Pseudoryx nghetinhensis",
+   "group": "thu",
+   "zone": "tham-la",
+   "height": {
+    "min": 0,
+    "max": 1
+   },
+   "region": "vn",
+   "park": "Vũ Quang",
+   "active": "ngay",
+   "size": {
+    "len_m": 1.5,
+    "mass_kg": 90,
+    "note": "Ước tính: dài thân khoảng 1,5 m, nặng khoảng 80-100 kg."
+   },
+   "diet": {
+    "vi": "Lá và chồi cây rừng",
+    "en": "Leaves and shoots of forest plants"
+   },
+   "habitat": {
+    "vi": "Rừng ẩm vùng núi Trường Sơn, Việt Nam và Lào",
+    "en": "Wet forest in the Annamite mountains of Vietnam and Laos"
+   },
+   "iucn": "CR",
+   "vnRedList": null,
+   "move": "walk4",
+   "bioluminescent": false,
+   "has3d": false,
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Được khoa học phát hiện năm 1992 tại rừng Vũ Quang (Hà Tĩnh).",
+     "Có hai sừng dài, gần thẳng; thuộc họ bò.",
+     "Rất hiếm; gần như không ai thấy ngoài tự nhiên."
+    ],
+    "en": [
+     "Scientists discovered it in 1992 in the Vu Quang forest (Ha Tinh).",
+     "It has two long, almost straight horns and belongs to the bovid family.",
+     "It is extremely rare and almost never seen in the wild."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Pseudoryx nghetinhensis",
+     "url": "https://www.gbif.org/species/4262655"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Pseudoryx nghetinhensis",
+     "url": "https://www.iucnredlist.org/search?query=Pseudoryx%20nghetinhensis"
+    }
+   ],
+   "kyLuc": {
+    "year": 1992,
+    "value": "Được phát hiện năm 1992 tại rừng Vũ Quang, Hà Tĩnh; công bố trên tạp chí Nature năm 1993",
+    "sources": [
+     {
+      "title": "Dung et al. 1993, Nature 363: A new species of living bovid from Vietnam",
+      "url": "https://www.nature.com/articles/363443a0"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bo-tot",
+   "name": {
+    "vi": "Bò tót",
+    "en": "Gaur"
+   },
+   "sci": "Bos gaurus",
+   "group": "thu",
+   "zone": "tham-la",
+   "height": {
+    "min": 0,
+    "max": 2
+   },
+   "region": "vn",
+   "park": "Cát Tiên",
+   "active": "ca-hai",
+   "size": {
+    "len_m": 2.9,
+    "mass_kg": 900,
+    "note": "Ước tính: dài thân 2,5-3,3 m, nặng tới khoảng 900 kg."
+   },
+   "diet": {
+    "vi": "Cỏ, lá, chồi, quả rụng",
+    "en": "Grass, leaves, shoots and fallen fruit"
+   },
+   "habitat": {
+    "vi": "Rừng thưa và rừng thường xanh có đồng cỏ ở Đông Nam Á và Nam Á",
+    "en": "Open and evergreen forest with grassland in South and Southeast Asia"
+   },
+   "iucn": "VU",
+   "vnRedList": null,
+   "move": "walk4",
+   "bioluminescent": false,
+   "has3d": true,
+   "model": "bo-tot.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Là loài bò hoang lớn nhất thế giới.",
+     "Sống thành đàn nhỏ, thường ăn cỏ vào sáng sớm và chiều.",
+     "Cát Tiên là nơi còn quần thể bò tót ở miền Nam."
+    ],
+    "en": [
+     "It is the biggest wild cattle species in the world.",
+     "It lives in small herds and often grazes early and late in the day.",
+     "Cat Tien is home to a gaur population in southern Vietnam."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Bos gaurus",
+     "url": "https://www.gbif.org/species/2441026"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Bos gaurus",
+     "url": "https://www.iucnredlist.org/search?query=Bos%20gaurus"
+    }
+   ]
+  },
+  {
+   "id": "ca-sau-xiem",
+   "name": {
+    "vi": "Cá sấu Xiêm",
+    "en": "Siamese crocodile"
+   },
+   "sci": "Crocodylus siamensis",
+   "group": "bo-sat",
+   "zone": "tham-la",
+   "height": {
+    "min": 0,
+    "max": 1
+   },
+   "region": "vn",
+   "park": "Cát Tiên",
+   "active": "ca-hai",
+   "size": {
+    "len_m": 3,
+    "note": "Ước tính: dài thân tới khoảng 3 m."
+   },
+   "diet": {
+    "vi": "Cá, ếch, thú nhỏ",
+    "en": "Fish, frogs and small mammals"
+   },
+   "habitat": {
+    "vi": "Đầm, bàu và sông nước ngọt chảy chậm trong rừng",
+    "en": "Freshwater swamps, ponds and slow rivers in the forest"
+   },
+   "iucn": "CR",
+   "vnRedList": null,
+   "move": "walk4",
+   "bioluminescent": false,
+   "has3d": true,
+   "model": "ca-sau-xiem.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Sống ở nước ngọt, ưa đầm và bàu trong rừng.",
+     "Bàu Sấu ở Cát Tiên là nơi thả cá sấu Xiêm về tự nhiên.",
+     "Con cái làm tổ bằng cỏ lá để đẻ trứng."
+    ],
+    "en": [
+     "It lives in fresh water, favouring swamps and ponds in the forest.",
+     "Bau Sau in Cat Tien is a site where Siamese crocodiles were returned to the wild.",
+     "The female builds a nest of plant material to lay her eggs."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Crocodylus siamensis",
+     "url": "https://www.gbif.org/species/2441348"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Crocodylus siamensis",
+     "url": "https://www.iucnredlist.org/search?query=Crocodylus%20siamensis"
+    }
+   ]
+  },
+  {
+   "id": "te-te-java",
+   "name": {
+    "vi": "Tê tê Java",
+    "en": "Sunda pangolin"
+   },
+   "sci": "Manis javanica",
+   "group": "thu",
+   "zone": "tham-la",
+   "height": {
+    "min": 0,
+    "max": 3
+   },
+   "region": "vn",
+   "park": "Cúc Phương",
+   "active": "dem",
+   "size": {
+    "len_m": 0.55,
+    "mass_kg": 6,
+    "note": "Ước tính: dài thân 0,4-0,65 m, nặng vài kg."
+   },
+   "diet": {
+    "vi": "Kiến và mối",
+    "en": "Ants and termites"
+   },
+   "habitat": {
+    "vi": "Rừng và vùng đất thấp ở Đông Nam Á",
+    "en": "Forest and lowlands in Southeast Asia"
+   },
+   "iucn": "CR",
+   "vnRedList": null,
+   "move": "walk4",
+   "bioluminescent": false,
+   "has3d": true,
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Người phủ vảy sừng, cuộn tròn như quả bóng khi gặp nguy.",
+     "Dùng lưỡi dài dính để bắt kiến và mối.",
+     "Bị buôn bán trái phép nhiều nên rất nguy cấp."
+    ],
+    "en": [
+     "Covered in horny scales, it rolls into a ball when threatened.",
+     "It uses a long sticky tongue to catch ants and termites.",
+     "Heavy illegal trade has made it critically endangered."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Manis javanica",
+     "url": "https://www.gbif.org/species/5219628"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Manis javanica",
+     "url": "https://www.iucnredlist.org/search?query=Manis%20javanica"
+    }
+   ],
+   "model": "te-te-java.glb"
+  },
+  {
+   "id": "gau-ngua",
+   "name": {
+    "vi": "Gấu ngựa",
+    "en": "Asian black bear"
+   },
+   "sci": "Ursus thibetanus",
+   "group": "thu",
+   "zone": "tham-la",
+   "height": {
+    "min": 0,
+    "max": 15
+   },
+   "region": "vn",
+   "park": null,
+   "active": "ca-hai",
+   "size": {
+    "len_m": 1.5,
+    "mass_kg": 100,
+    "note": "Ước tính: dài thân 1,3-1,9 m, nặng khoảng 100 kg."
+   },
+   "diet": {
+    "vi": "Quả, hạt, mầm cây, côn trùng, mật ong",
+    "en": "Fruit, nuts, shoots, insects and honey"
+   },
+   "habitat": {
+    "vi": "Rừng núi ở Nam Á, Đông Á và Đông Nam Á, trong đó có Việt Nam",
+    "en": "Mountain forest across South, East and Southeast Asia, including Vietnam"
+   },
+   "iucn": "VU",
+   "vnRedList": null,
+   "move": "walk4",
+   "bioluminescent": false,
+   "has3d": true,
+   "model": "gau-ngua.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Có mảng lông trắng hình chữ V trước ngực.",
+     "Leo cây giỏi để hái quả và mật ong.",
+     "Là loài ăn tạp, thích quả và hạt."
+    ],
+    "en": [
+     "It has a white V-shaped patch on its chest.",
+     "A skilled climber, it reaches fruit and honey in trees.",
+     "It is an omnivore and likes fruit and nuts."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Ursus thibetanus",
+     "url": "https://www.gbif.org/species/9335699"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Ursus thibetanus",
+     "url": "https://www.iucnredlist.org/search?query=Ursus%20thibetanus"
+    }
+   ]
+  },
+  {
+   "id": "hong-hoang",
+   "name": {
+    "vi": "Hồng hoàng",
+    "en": "Great hornbill"
+   },
+   "sci": "Buceros bicornis",
+   "group": "chim",
+   "zone": "tan",
+   "height": {
+    "min": 15,
+    "max": 40
+   },
+   "region": "vn",
+   "park": "Cát Tiên",
+   "active": "ngay",
+   "size": {
+    "len_m": 1.1,
+    "note": "Ước tính: dài thân khoảng 1,0-1,2 m."
+   },
+   "diet": {
+    "vi": "Quả (đặc biệt quả sung), côn trùng, thú nhỏ",
+    "en": "Fruit (especially figs), insects and small animals"
+   },
+   "habitat": {
+    "vi": "Rừng thường xanh, nhiều cây to, ở Nam Á và Đông Nam Á",
+    "en": "Evergreen forest with big trees in South and Southeast Asia"
+   },
+   "iucn": "VU",
+   "vnRedList": null,
+   "move": "fly",
+   "bioluminescent": false,
+   "has3d": true,
+   "sound": "hong-hoang",
+   "facts": {
+    "vi": [
+     "Mỏ vàng lớn, có chiếc mũ rỗng ở phía trên.",
+     "Con cái ở trong hốc cây khi ấp trứng, con đực mang thức ăn.",
+     "Ăn nhiều quả nên giúp phát tán hạt cho rừng."
+    ],
+    "en": [
+     "A large yellow bill topped with a hollow casque.",
+     "The female stays in a tree hollow while incubating and the male brings food.",
+     "It eats a lot of fruit and helps spread seeds."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Buceros bicornis",
+     "url": "https://www.gbif.org/species/2476012"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Buceros bicornis",
+     "url": "https://www.iucnredlist.org/search?query=Buceros%20bicornis"
+    }
+   ],
+   "model": "hong-hoang.glb"
+  },
+  {
+   "id": "ga-loi-trang",
+   "name": {
+    "vi": "Gà lôi trắng",
+    "en": "Silver pheasant"
+   },
+   "sci": "Lophura nycthemera",
+   "group": "chim",
+   "zone": "tham-la",
+   "height": {
+    "min": 0,
+    "max": 1
+   },
+   "region": "vn",
+   "park": "Bạch Mã",
+   "active": "ngay",
+   "size": {
+    "len_m": 0.8,
+    "note": "Ước tính: con trống dài khoảng 0,8-1,2 m kể cả đuôi."
+   },
+   "diet": {
+    "vi": "Hạt, quả, côn trùng, giun",
+    "en": "Seeds, fruit, insects and worms"
+   },
+   "habitat": {
+    "vi": "Rừng núi thường xanh ở Đông Nam Á và nam Trung Quốc",
+    "en": "Evergreen hill forest in Southeast Asia and southern China"
+   },
+   "iucn": "LC",
+   "vnRedList": null,
+   "move": "walk4",
+   "bioluminescent": false,
+   "has3d": true,
+   "model": "ga-loi-trang.glb",
+   "modelNote": {"vi": "Dựng từ mô hình gà trống (cùng họ Trĩ), chỉnh đuôi, mào và màu lông.", "en": "Built from a rooster model (same pheasant family), tail, crest and plumage changed."},
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Con trống lông trắng với đuôi dài, mặt đỏ; con mái màu nâu.",
+     "Kiếm ăn trên nền rừng, bới lá khô tìm côn trùng.",
+     "Thường gặp ở rừng núi cao của miền Trung Việt Nam."
+    ],
+    "en": [
+     "The male is white with a long tail and a red face; the female is brown.",
+     "It forages on the forest floor, scratching leaf litter for insects.",
+     "It is common in the upland forests of central Vietnam."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Lophura nycthemera",
+     "url": "https://www.gbif.org/species/5227966"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Lophura nycthemera",
+     "url": "https://www.iucnredlist.org/search?query=Lophura%20nycthemera"
+    }
+   ]
+  },
+  {
+   "id": "cong-xanh",
+   "name": {
+    "vi": "Công xanh",
+    "en": "Green peafowl"
+   },
+   "sci": "Pavo muticus",
+   "group": "chim",
+   "zone": "tham-la",
+   "height": {
+    "min": 0,
+    "max": 10
+   },
+   "region": "vn",
+   "park": "Cát Tiên",
+   "active": "ngay",
+   "size": {
+    "len_m": 1.1,
+    "note": "Ước tính: dài thân khoảng 1,0-1,1 m, chưa kể đuôi dài."
+   },
+   "diet": {
+    "vi": "Hạt, quả, côn trùng, bò sát nhỏ",
+    "en": "Seeds, fruit, insects and small reptiles"
+   },
+   "habitat": {
+    "vi": "Rừng thưa gần sông suối ở Đông Nam Á",
+    "en": "Open forest near rivers in Southeast Asia"
+   },
+   "iucn": "EN",
+   "vnRedList": null,
+   "move": "walk4",
+   "bioluminescent": false,
+   "has3d": true,
+   "model": "cong-xanh.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Con trống có đuôi dài xòe như chiếc quạt lấp lánh.",
+     "Lông xanh lục ánh kim, khác công xanh dương của Ấn Độ.",
+     "Ngủ đêm trên cây cao để tránh thú săn mồi."
+    ],
+    "en": [
+     "The male fans out a long shimmering train.",
+     "Its metallic green plumage differs from the blue Indian peafowl.",
+     "It roosts at night in tall trees to stay safe."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Pavo muticus",
+     "url": "https://www.gbif.org/species/2473599"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Pavo muticus",
+     "url": "https://www.iucnredlist.org/search?query=Pavo%20muticus"
+    }
+   ]
+  },
+  {
+   "id": "khi-duoi-dai",
+   "name": {
+    "vi": "Khỉ đuôi dài",
+    "en": "Long-tailed macaque"
+   },
+   "sci": "Macaca fascicularis",
+   "group": "thu",
+   "zone": "tang-bui",
+   "height": {
+    "min": 0,
+    "max": 5
+   },
+   "region": "vn",
+   "park": "Cần Giờ",
+   "active": "ngay",
+   "size": {
+    "len_m": 0.45,
+    "mass_kg": 5,
+    "note": "Ước tính: dài thân khoảng 0,4-0,5 m."
+   },
+   "diet": {
+    "vi": "Quả, hạt, lá, cua, côn trùng",
+    "en": "Fruit, seeds, leaves, crabs and insects"
+   },
+   "habitat": {
+    "vi": "Rừng ngập mặn, rừng ven sông và rừng thứ sinh ở Đông Nam Á",
+    "en": "Mangroves, riverside forest and secondary forest in Southeast Asia"
+   },
+   "iucn": "EN",
+   "vnRedList": null,
+   "move": "climb",
+   "bioluminescent": false,
+   "has3d": true,
+   "model": "khi-duoi-dai.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Sống thành đàn lớn, nổi tiếng ở rừng ngập mặn Cần Giờ.",
+     "Biết bơi và lặn để kiếm ăn ven nước.",
+     "Có thể bắt cua và ốc ở bãi bùn."
+    ],
+    "en": [
+     "It lives in big troops and is well known in the Can Gio mangroves.",
+     "It swims and dives to feed along the water.",
+     "It can catch crabs and snails on mudflats."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Macaca fascicularis",
+     "url": "https://www.gbif.org/species/2436603"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Macaca fascicularis",
+     "url": "https://www.iucnredlist.org/search?query=Macaca%20fascicularis"
+    }
+   ]
+  },
+  {
+   "id": "soc-bay-lon",
+   "name": {
+    "vi": "Sóc bay lớn",
+    "en": "Indian giant flying squirrel"
+   },
+   "sci": "Petaurista philippensis",
+   "group": "thu",
+   "zone": "tan",
+   "height": {
+    "min": 15,
+    "max": 30
+   },
+   "region": "vn",
+   "park": null,
+   "active": "dem",
+   "size": {
+    "len_m": 0.5,
+    "note": "Ước tính: dài thân khoảng 0,4-0,6 m, chưa kể đuôi."
+   },
+   "diet": {
+    "vi": "Quả, hạt, lá, vỏ cây",
+    "en": "Fruit, seeds, leaves and bark"
+   },
+   "habitat": {
+    "vi": "Rừng ở Nam Á và Đông Nam Á",
+    "en": "Forest in South and Southeast Asia"
+   },
+   "iucn": "LC",
+   "vnRedList": null,
+   "move": "glide",
+   "bioluminescent": false,
+   "has3d": true,
+   "model": "soc-bay-lon.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Có màng da giữa chân trước và chân sau để lượn.",
+     "Lượn từ cây này sang cây khác, xa hàng chục mét.",
+     "Ban ngày ngủ trong hốc cây, ban đêm mới ra ăn."
+    ],
+    "en": [
+     "A skin membrane between the fore and hind legs lets it glide.",
+     "It glides from tree to tree over tens of metres.",
+     "It sleeps in tree holes by day and feeds at night."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Petaurista philippensis",
+     "url": "https://www.gbif.org/species/5219697"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Petaurista philippensis",
+     "url": "https://www.iucnredlist.org/search?query=Petaurista%20philippensis"
+    }
+   ]
+  },
+  {
+   "id": "ran-luc-xanh",
+   "name": {
+    "vi": "Rắn lục xanh",
+    "en": "White-lipped pit viper"
+   },
+   "sci": "Trimeresurus albolabris",
+   "group": "bo-sat",
+   "zone": "tang-bui",
+   "height": {
+    "min": 0,
+    "max": 3
+   },
+   "region": "vn",
+   "park": null,
+   "active": "dem",
+   "size": {
+    "len_m": 0.7,
+    "note": "Ước tính: dài thân khoảng 0,6-0,9 m."
+   },
+   "diet": {
+    "vi": "Ếch, thằn lằn, chuột nhỏ",
+    "en": "Frogs, lizards and small rodents"
+   },
+   "habitat": {
+    "vi": "Bụi cây và rừng thấp ở Đông Nam Á và nam Trung Quốc",
+    "en": "Shrubs and low forest in Southeast Asia and southern China"
+   },
+   "iucn": "LC",
+   "vnRedList": null,
+   "move": "crawl",
+   "bioluminescent": false,
+   "has3d": true,
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Thân xanh lá giúp ẩn mình giữa tán lá.",
+     "Có hố cảm nhận nhiệt giữa mắt và mũi.",
+     "Có nọc độc; nếu gặp ngoài rừng hãy đứng xa và đừng chạm vào."
+    ],
+    "en": [
+     "Its leaf-green body hides it among foliage.",
+     "Heat-sensing pits sit between its eye and nostril.",
+     "It is venomous; if you meet one, keep your distance and do not touch it."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Trimeresurus albolabris",
+     "url": "https://www.gbif.org/species/8219807"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Trimeresurus albolabris",
+     "url": "https://www.iucnredlist.org/search?query=Trimeresurus%20albolabris"
+    }
+   ],
+   "model": "ran-luc-xanh.glb"
+  },
+  {
+   "id": "ech-cay-mep-trang",
+   "name": {
+    "vi": "Ếch cây mép trắng",
+    "en": "Common tree frog"
+   },
+   "sci": "Polypedates leucomystax",
+   "group": "luong-cu",
+   "zone": "tang-bui",
+   "height": {
+    "min": 0,
+    "max": 4
+   },
+   "region": "vn",
+   "park": null,
+   "active": "dem",
+   "size": {
+    "len_m": 0.07,
+    "note": "Ước tính: dài thân khoảng 0,05-0,08 m."
+   },
+   "diet": {
+    "vi": "Côn trùng nhỏ",
+    "en": "Small insects"
+   },
+   "habitat": {
+    "vi": "Bụi cây, ao hồ và rừng thấp ở Đông Nam Á",
+    "en": "Shrubs, ponds and low forest in Southeast Asia"
+   },
+   "iucn": "LC",
+   "vnRedList": null,
+   "move": "climb",
+   "bioluminescent": false,
+   "has3d": true,
+   "model": "ech-cay-mep-trang.glb",
+   "modelNote": {"vi": "Dựng từ bản quét ếch cây rừng Nhật Bản (cùng họ Rhacophoridae), vẽ lại màu da.", "en": "Built from a scan of a Japanese tree frog (same family), repainted."},
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Đầu ngón có đĩa dính giúp bám cành và lá.",
+     "Đẻ trứng trong tổ bọt treo trên cành gần nước.",
+     "Hay kêu vào đêm mưa."
+    ],
+    "en": [
+     "Sticky discs on its toe tips help it grip stems and leaves.",
+     "It lays eggs in a foam nest hanging over water.",
+     "It often calls on rainy nights."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Polypedates leucomystax",
+     "url": "https://www.gbif.org/species/2423785"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Polypedates leucomystax",
+     "url": "https://www.iucnredlist.org/search?query=Polypedates%20leucomystax"
+    }
+   ]
+  },
+  {
+   "id": "dom-dom",
+   "name": {
+    "vi": "Đom đóm",
+    "en": "Fireflies (family Lampyridae)"
+   },
+   "sci": "Lampyridae",
+   "group": "con-trung",
+   "zone": "tang-bui",
+   "height": {
+    "min": 0,
+    "max": 5
+   },
+   "region": "vn",
+   "park": null,
+   "active": "dem",
+   "size": {
+    "len_m": 0.01,
+    "note": "Ước tính: dài thân khoảng 0,01 m (tùy loài)."
+   },
+   "diet": {
+    "vi": "Tùy loài; ấu trùng thường ăn ốc, sên nhỏ",
+    "en": "Varies by species; larvae often eat small snails and slugs"
+   },
+   "habitat": {
+    "vi": "Rừng ẩm, bờ nước, rừng ngập mặn",
+    "en": "Damp forest, waterside and mangroves"
+   },
+   "iucn": "NE",
+   "vnRedList": null,
+   "move": "fly",
+   "bioluminescent": true,
+   "has3d": false,
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Phát sáng nhờ phản ứng hóa học trong cơ thể; đây là sự phát quang sinh học.",
+     "Mỗi loài có kiểu nhấp nháy riêng để gọi bạn.",
+     "Cần bóng tối và môi trường sạch; đèn đêm làm chúng khó tìm nhau."
+    ],
+    "en": [
+     "They glow through a chemical reaction in the body, called bioluminescence.",
+     "Each species has its own flash pattern for finding a mate.",
+     "They need darkness and a clean habitat; night lights make it hard for them to find each other."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Lampyridae",
+     "url": "https://www.gbif.org/species/4737"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Lampyridae",
+     "url": "https://www.iucnredlist.org/search?query=Lampyridae"
+    }
+   ]
+  },
+  {
+   "id": "kien-vang",
+   "name": {
+    "vi": "Kiến vàng",
+    "en": "Asian weaver ant"
+   },
+   "sci": "Oecophylla smaragdina",
+   "group": "con-trung",
+   "zone": "tan",
+   "height": {
+    "min": 5,
+    "max": 30
+   },
+   "region": "vn",
+   "park": null,
+   "active": "ca-hai",
+   "size": {
+    "len_m": 0.008,
+    "note": "Ước tính: thợ dài khoảng 0,006-0,01 m."
+   },
+   "diet": {
+    "vi": "Côn trùng, mật ngọt từ rệp",
+    "en": "Insects and honeydew"
+   },
+   "habitat": {
+    "vi": "Tán cây ở rừng nhiệt đới và vườn cây",
+    "en": "Tree canopies in tropical forest and orchards"
+   },
+   "iucn": "NE",
+   "vnRedList": null,
+   "move": "crawl",
+   "bioluminescent": false,
+   "has3d": true,
+   "model": "kien-vang.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Dùng tơ của ấu trùng để kết lá thành tổ.",
+     "Nhiều kiến cùng kéo lá bằng cách nối thành chuỗi.",
+     "Người làm vườn dùng chúng để bắt sâu hại."
+    ],
+    "en": [
+     "Workers use silk from larvae to bind leaves into nests.",
+     "Many ants pull leaves together by forming chains.",
+     "Gardeners use them to control pests."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Oecophylla smaragdina",
+     "url": "https://www.gbif.org/species/1317388"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Oecophylla smaragdina",
+     "url": "https://www.iucnredlist.org/search?query=Oecophylla%20smaragdina"
+    }
+   ]
+  },
+  {
+   "id": "cu-lon",
+   "name": {
+    "vi": "Cú lợn",
+    "en": "Barn owl"
+   },
+   "sci": "Tyto alba",
+   "group": "chim",
+   "zone": "duoi-tan",
+   "height": {
+    "min": 2,
+    "max": 15
+   },
+   "region": "vn",
+   "park": null,
+   "active": "dem",
+   "size": {
+    "len_m": 0.35,
+    "note": "Ước tính: dài thân khoảng 0,3-0,4 m."
+   },
+   "diet": {
+    "vi": "Chuột và thú gặm nhấm nhỏ",
+    "en": "Rodents and other small mammals"
+   },
+   "habitat": {
+    "vi": "Rừng thưa, bìa rừng, đồng ruộng, khắp thế giới",
+    "en": "Open woodland, forest edge and farmland, worldwide"
+   },
+   "iucn": "LC",
+   "vnRedList": null,
+   "move": "fly",
+   "bioluminescent": false,
+   "has3d": true,
+   "sound": "cu-lon",
+   "facts": {
+    "vi": [
+     "Mặt hình trái tim giúp dồn âm thanh về tai.",
+     "Bay rất êm nên con mồi khó nghe thấy.",
+     "Một cặp cú giúp giảm chuột ở nông trại."
+    ],
+    "en": [
+     "Its heart-shaped face funnels sound toward the ears.",
+     "Silent flight makes it hard for prey to hear it.",
+     "A pair of owls can reduce rats on farms."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Tyto alba",
+     "url": "https://www.gbif.org/species/2497921"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Tyto alba",
+     "url": "https://www.iucnredlist.org/search?query=Tyto%20alba"
+    }
+   ],
+   "model": "cu-lon.glb"
+  },
+  {
+   "id": "khuou-mao-trang",
+   "name": {
+    "vi": "Khướu mào trắng",
+    "en": "White-crested laughingthrush"
+   },
+   "sci": "Garrulax leucolophus",
+   "group": "chim",
+   "zone": "tang-bui",
+   "height": {
+    "min": 0,
+    "max": 5
+   },
+   "region": "vn",
+   "park": null,
+   "active": "ngay",
+   "size": {
+    "len_m": 0.3,
+    "note": "Ước tính: dài thân khoảng 0,28-0,31 m."
+   },
+   "diet": {
+    "vi": "Côn trùng, quả, hạt",
+    "en": "Insects, fruit and seeds"
+   },
+   "habitat": {
+    "vi": "Rừng thường xanh và rừng núi ở Nam Á và Đông Nam Á",
+    "en": "Evergreen and hill forest in South and Southeast Asia"
+   },
+   "iucn": "LC",
+   "vnRedList": null,
+   "move": "walk4",
+   "bioluminescent": false,
+   "has3d": true,
+   "model": "khuou-mao-trang.glb",
+   "modelNote": {"vi": "Dựng từ mô hình chim sẻ (cùng bộ Sẻ), chỉnh cánh, đuôi và màu lông.", "en": "Built from a sparrow model (same order, songbirds), wings, tail and plumage changed."},
+   "sound": "khuou-mao-trang",
+   "facts": {
+    "vi": [
+     "Có mào trắng trên đầu và dải đen quanh mắt.",
+     "Sống thành đàn, kêu ồn ào như tiếng cười.",
+     "Hay kiếm ăn dưới tầng thấp, bới lá tìm côn trùng."
+    ],
+    "en": [
+     "It has a white crest and a black band around the eyes.",
+     "It lives in flocks and calls noisily, like laughter.",
+     "It feeds low down, turning leaves to find insects."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Garrulax leucolophus",
+     "url": "https://www.gbif.org/species/2493447"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Garrulax leucolophus",
+     "url": "https://www.iucnredlist.org/search?query=Garrulax%20leucolophus"
+    }
+   ]
+  },
+  {
+   "id": "chao-mao",
+   "name": {
+    "vi": "Chào mào",
+    "en": "Red-whiskered bulbul"
+   },
+   "sci": "Pycnonotus jocosus",
+   "group": "chim",
+   "zone": "duoi-tan",
+   "height": {
+    "min": 2,
+    "max": 10
+   },
+   "region": "vn",
+   "park": null,
+   "active": "ngay",
+   "size": {
+    "len_m": 0.2,
+    "note": "Ước tính: dài thân khoảng 0,2 m."
+   },
+   "diet": {
+    "vi": "Quả, hoa, côn trùng",
+    "en": "Fruit, flowers and insects"
+   },
+   "habitat": {
+    "vi": "Rừng thưa, vườn và bìa rừng ở Nam Á và Đông Nam Á",
+    "en": "Open woodland, gardens and forest edge in South and Southeast Asia"
+   },
+   "iucn": "LC",
+   "vnRedList": null,
+   "move": "fly",
+   "bioluminescent": false,
+   "has3d": true,
+   "model": "chao-mao.glb",
+   "modelNote": {"vi": "Dựng từ mô hình chim sẻ (cùng bộ Sẻ), chỉnh cánh, đuôi và màu lông.", "en": "Built from a sparrow model (same order, songbirds), wings, tail and plumage changed."},
+   "sound": "chao-mao-do",
+   "facts": {
+    "vi": [
+     "Có mào nhọn trên đầu và chấm đỏ sau mắt.",
+     "Hót nhiều vào buổi sáng.",
+     "Ăn quả nên giúp phát tán hạt."
+    ],
+    "en": [
+     "A pointed crest and a red patch behind the eye.",
+     "It sings a lot in the morning.",
+     "It eats fruit and so helps spread seeds."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Pycnonotus jocosus",
+     "url": "https://www.gbif.org/species/2486151"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Pycnonotus jocosus",
+     "url": "https://www.iucnredlist.org/search?query=Pycnonotus%20jocosus"
+    }
+   ]
+  },
+  {
+   "id": "yeng",
+   "name": {
+    "vi": "Yểng",
+    "en": "Common hill myna"
+   },
+   "sci": "Gracula religiosa",
+   "group": "chim",
+   "zone": "tan",
+   "height": {
+    "min": 10,
+    "max": 30
+   },
+   "region": "vn",
+   "park": null,
+   "active": "ngay",
+   "size": {
+    "len_m": 0.29,
+    "note": "Ước tính: dài thân khoảng 0,25-0,3 m."
+   },
+   "diet": {
+    "vi": "Quả, hoa, côn trùng",
+    "en": "Fruit, flowers and insects"
+   },
+   "habitat": {
+    "vi": "Rừng thường xanh có cây cao ở Nam Á và Đông Nam Á",
+    "en": "Evergreen forest with tall trees in South and Southeast Asia"
+   },
+   "iucn": "LC",
+   "vnRedList": null,
+   "move": "fly",
+   "bioluminescent": false,
+   "has3d": true,
+   "sound": "yeng",
+   "facts": {
+    "vi": [
+     "Có thể bắt chước nhiều âm thanh, kể cả giọng người.",
+     "Lông đen bóng, có dải thịt vàng sau mắt.",
+     "Làm tổ trong hốc cây."
+    ],
+    "en": [
+     "It can mimic many sounds, including human voices.",
+     "Glossy black feathers with a yellow wattle behind the eye.",
+     "It nests in tree holes."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Gracula religiosa",
+     "url": "https://www.gbif.org/species/2488999"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Gracula religiosa",
+     "url": "https://www.iucnredlist.org/search?query=Gracula%20religiosa"
+    }
+   ],
+   "model": "yeng.glb"
+  },
+  {
+   "id": "de-men",
+   "name": {
+    "vi": "Dế mèn",
+    "en": "Two-spotted cricket"
+   },
+   "sci": "Gryllus bimaculatus",
+   "group": "con-trung",
+   "zone": "tham-la",
+   "height": {
+    "min": 0,
+    "max": 1
+   },
+   "region": "vn",
+   "park": null,
+   "active": "dem",
+   "size": {
+    "len_m": 0.025,
+    "note": "Ước tính: dài thân khoảng 0,02-0,03 m."
+   },
+   "diet": {
+    "vi": "Lá, cỏ, côn trùng nhỏ",
+    "en": "Leaves, grass and small insects"
+   },
+   "habitat": {
+    "vi": "Nền rừng, bãi cỏ, vườn ở vùng nhiệt đới",
+    "en": "Forest floor, grassland and gardens in the tropics"
+   },
+   "iucn": "NE",
+   "vnRedList": null,
+   "move": "hop",
+   "bioluminescent": false,
+   "has3d": true,
+   "sound": "de-mem",
+   "facts": {
+    "vi": [
+     "Con đực cọ hai cánh vào nhau để kêu.",
+     "Tai nằm ở chân trước.",
+     "Ban ngày trú trong hang, ban đêm mới ra ăn."
+    ],
+    "en": [
+     "Males rub their wings together to sing.",
+     "Its ears are on the front legs.",
+     "It hides in burrows by day and feeds at night."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Gryllus bimaculatus",
+     "url": "https://www.gbif.org/species/1713034"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Gryllus bimaculatus",
+     "url": "https://www.iucnredlist.org/search?query=Gryllus%20bimaculatus"
+    }
+   ],
+   "model": "de-men.glb"
+  },
+  {
+   "id": "bao-gam",
+   "name": {
+    "vi": "Báo gấm",
+    "en": "Clouded leopard"
+   },
+   "sci": "Neofelis nebulosa",
+   "group": "thu",
+   "zone": "duoi-tan",
+   "height": {
+    "min": 0,
+    "max": 15
+   },
+   "region": "vn",
+   "park": null,
+   "active": "dem",
+   "size": {
+    "len_m": 1,
+    "mass_kg": 15,
+    "note": "Ước tính: dài thân khoảng 0,7-1,1 m, nặng khoảng 11-20 kg."
+   },
+   "diet": {
+    "vi": "Thú nhỏ, chim, khỉ con",
+    "en": "Small mammals, birds and young monkeys"
+   },
+   "habitat": {
+    "vi": "Rừng nhiệt đới ở Nam Á và Đông Nam Á",
+    "en": "Tropical forest in South and Southeast Asia"
+   },
+   "iucn": "VU",
+   "vnRedList": null,
+   "move": "walk4",
+   "bioluminescent": false,
+   "has3d": true,
+   "model": "bao-gam.glb",
+   "modelNote": {"vi": "Dựng từ mô hình báo đốm Mỹ (họ gần), vẽ lại hoa văn mây.", "en": "Built from a jaguar model, a close relative, repainted with clouded markings."},
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Vằn lông hình đám mây giúp nó ẩn trong bóng rừng.",
+     "Leo cây rất giỏi, có thể treo mình dưới cành.",
+     "Rất kín đáo nên ít khi được nhìn thấy."
+    ],
+    "en": [
+     "Cloud-shaped markings help it blend into forest shade.",
+     "An excellent climber, it can hang beneath branches.",
+     "It is so secretive that it is rarely seen."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Neofelis nebulosa",
+     "url": "https://www.gbif.org/species/2435079"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Neofelis nebulosa",
+     "url": "https://www.iucnredlist.org/search?query=Neofelis%20nebulosa"
+    }
+   ]
+  },
+  {
+   "id": "voi-chau-a",
+   "name": {
+    "vi": "Voi châu Á",
+    "en": "Asian elephant"
+   },
+   "sci": "Elephas maximus",
+   "group": "thu",
+   "zone": "tham-la",
+   "height": {
+    "min": 0,
+    "max": 2
+   },
+   "region": "vn",
+   "park": null,
+   "active": "ca-hai",
+   "size": {
+    "len_m": 5.5,
+    "mass_kg": 4000,
+    "note": "Ước tính: dài thân khoảng 5-6,5 m, nặng vài tấn."
+   },
+   "diet": {
+    "vi": "Cỏ, lá, vỏ cây, quả",
+    "en": "Grass, leaves, bark and fruit"
+   },
+   "habitat": {
+    "vi": "Rừng và đồng cỏ ở Nam Á và Đông Nam Á",
+    "en": "Forest and grassland in South and Southeast Asia"
+   },
+   "iucn": "EN",
+   "vnRedList": null,
+   "move": "walk4",
+   "bioluminescent": false,
+   "has3d": true,
+   "model": "voi-chau-a.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Vòi dùng để thở, uống, cầm nắm và ra hiệu.",
+     "Sống theo đàn do voi cái lớn tuổi dẫn dắt.",
+     "Phát tán hạt giống khắp rừng qua phân."
+    ],
+    "en": [
+     "The trunk is used for breathing, drinking, grasping and signalling.",
+     "Herds are led by an older female.",
+     "It spreads seeds across the forest in its dung."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Elephas maximus",
+     "url": "https://www.gbif.org/species/5219461"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Elephas maximus",
+     "url": "https://www.iucnredlist.org/search?query=Elephas%20maximus"
+    }
+   ]
+  },
+  {
+   "id": "dai-bang-den",
+   "name": {
+    "vi": "Đại bàng đen",
+    "en": "Black eagle"
+   },
+   "sci": "Ictinaetus malaiensis",
+   "group": "chim",
+   "zone": "tang-vuot",
+   "height": {
+    "min": 35,
+    "max": 60
+   },
+   "region": "vn",
+   "park": "Phong Nha–Kẻ Bàng",
+   "active": "ngay",
+   "size": {
+    "len_m": 0.7,
+    "note": "Ước tính: dài thân khoảng 0,65-0,8 m."
+   },
+   "diet": {
+    "vi": "Chim non, trứng, thú nhỏ",
+    "en": "Nestlings, eggs and small mammals"
+   },
+   "habitat": {
+    "vi": "Rừng núi thường xanh ở Nam Á và Đông Nam Á",
+    "en": "Evergreen hill forest in South and Southeast Asia"
+   },
+   "iucn": "LC",
+   "vnRedList": null,
+   "move": "fly",
+   "bioluminescent": false,
+   "has3d": true,
+   "model": "dai-bang-den.glb",
+   "modelNote": {"vi": "Dựng từ mô hình đại bàng (cùng họ), vẽ lại màu lông và chỉnh dáng.", "en": "Built from an eagle model (same family), repainted and re-shaped."},
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Sải cánh rộng; lượn chậm ngay trên ngọn cây.",
+     "Bàn chân dài thích hợp lấy tổ chim trên cây.",
+     "Làm tổ trên cây rất cao."
+    ],
+    "en": [
+     "Wide wings; it glides slowly just above the treetops.",
+     "Long feet suit raiding nests in trees.",
+     "It builds its nest high in tall trees."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Ictinaetus malaiensis",
+     "url": "https://www.gbif.org/species/5229198"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Ictinaetus malaiensis",
+     "url": "https://www.iucnredlist.org/search?query=Ictinaetus%20malaiensis"
+    }
+   ]
+  },
+  {
+   "id": "ho-mang-chua",
+   "name": {
+    "vi": "Rắn hổ mang chúa",
+    "en": "King cobra"
+   },
+   "sci": "Ophiophagus hannah",
+   "group": "bo-sat",
+   "zone": "tham-la",
+   "height": {
+    "min": 0,
+    "max": 5
+   },
+   "region": "vn",
+   "park": null,
+   "active": "ngay",
+   "size": {
+    "len_m": 3.5,
+    "note": "Ước tính: thường dài 3-4 m, có con tới hơn 5 m."
+   },
+   "diet": {
+    "vi": "Chủ yếu là các loài rắn khác",
+    "en": "Mostly other snakes"
+   },
+   "habitat": {
+    "vi": "Rừng và bụi rậm ở Nam Á và Đông Nam Á",
+    "en": "Forest and thickets in South and Southeast Asia"
+   },
+   "iucn": "VU",
+   "vnRedList": null,
+   "move": "crawl",
+   "bioluminescent": false,
+   "has3d": true,
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Là loài rắn độc dài nhất thế giới.",
+     "Con cái dùng lá để làm tổ đẻ trứng.",
+     "Nâng cao đầu và xòe cổ khi bị đe dọa; hãy tránh xa."
+    ],
+    "en": [
+     "It is the longest venomous snake in the world.",
+     "The female builds a leaf nest for her eggs.",
+     "It raises its head and spreads its hood when threatened, so keep away."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Ophiophagus hannah",
+     "url": "https://www.gbif.org/species/2469850"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Ophiophagus hannah",
+     "url": "https://www.iucnredlist.org/search?query=Ophiophagus%20hannah"
+    }
+   ],
+   "model": "ho-mang-chua.glb"
+  },
+  {
+   "id": "bao-dom",
+   "name": {
+    "vi": "Báo đốm",
+    "en": "Jaguar"
+   },
+   "sci": "Panthera onca",
+   "group": "thu",
+   "zone": "tham-la",
+   "height": {
+    "min": 0,
+    "max": 10
+   },
+   "region": "amazon",
+   "park": null,
+   "active": "ca-hai",
+   "size": {
+    "len_m": 1.5,
+    "mass_kg": 90,
+    "note": "Ước tính: dài thân khoảng 1,1-1,9 m, nặng khoảng 55-100 kg."
+   },
+   "diet": {
+    "vi": "Thú trung bình và lớn, cá, caiman",
+    "en": "Medium and large mammals, fish and caimans"
+   },
+   "habitat": {
+    "vi": "Rừng mưa và đầm lầy ở Trung và Nam Mỹ",
+    "en": "Rainforest and swamp in Central and South America"
+   },
+   "iucn": "NT",
+   "vnRedList": null,
+   "move": "walk4",
+   "bioluminescent": false,
+   "has3d": true,
+   "model": "bao-dom.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Bơi giỏi và thường sống gần sông nước.",
+     "Hoa văn đốm có chấm nhỏ bên trong, mỗi con một khác.",
+     "Là loài mèo lớn nhất châu Mỹ."
+    ],
+    "en": [
+     "A strong swimmer, it often lives near rivers.",
+     "Its rosettes have small spots inside, and no two animals match.",
+     "It is the biggest cat in the Americas."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Panthera onca",
+     "url": "https://www.gbif.org/species/5219426"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Panthera onca",
+     "url": "https://www.iucnredlist.org/search?query=Panthera%20onca"
+    }
+   ]
+  },
+  {
+   "id": "dai-bang-harpy",
+   "name": {
+    "vi": "Đại bàng harpy",
+    "en": "Harpy eagle"
+   },
+   "sci": "Harpia harpyja",
+   "group": "chim",
+   "zone": "tang-vuot",
+   "height": {
+    "min": 35,
+    "max": 55
+   },
+   "region": "amazon",
+   "park": null,
+   "active": "ngay",
+   "size": {
+    "len_m": 0.95,
+    "mass_kg": 7,
+    "note": "Ước tính: dài thân khoảng 0,9-1,1 m, nặng khoảng 4-9 kg."
+   },
+   "diet": {
+    "vi": "Lười, khỉ và chim lớn",
+    "en": "Sloths, monkeys and large birds"
+   },
+   "habitat": {
+    "vi": "Rừng mưa nhiệt đới đất thấp ở Trung và Nam Mỹ",
+    "en": "Lowland tropical rainforest in Central and South America"
+   },
+   "iucn": "VU",
+   "vnRedList": null,
+   "move": "fly",
+   "bioluminescent": false,
+   "has3d": true,
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Có móng chân rất lớn để nắm giữ con mồi.",
+     "Làm tổ ở tầng cây vượt tán cao nhất.",
+     "Đôi cánh ngắn và rộng giúp len lỏi giữa các cành."
+    ],
+    "en": [
+     "Its huge talons hold prey firmly.",
+     "It nests in the tallest emergent trees.",
+     "Short broad wings let it weave between branches."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Harpia harpyja",
+     "url": "https://www.gbif.org/species/2480516"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Harpia harpyja",
+     "url": "https://www.iucnredlist.org/search?query=Harpia%20harpyja"
+    }
+   ],
+   "model": "dai-bang-harpy.glb"
+  },
+  {
+   "id": "vet-amazon",
+   "name": {
+    "vi": "Vẹt Amazon phấn",
+    "en": "Mealy amazon"
+   },
+   "sci": "Amazona farinosa",
+   "group": "chim",
+   "zone": "tan",
+   "height": {
+    "min": 15,
+    "max": 35
+   },
+   "region": "amazon",
+   "park": null,
+   "active": "ngay",
+   "size": {
+    "len_m": 0.38,
+    "mass_kg": 0.6,
+    "note": "Ước tính: dài thân khoảng 0,38-0,41 m."
+   },
+   "diet": {
+    "vi": "Quả, hạt, hoa",
+    "en": "Fruit, seeds and flowers"
+   },
+   "habitat": {
+    "vi": "Rừng mưa nhiệt đới ở Trung và Nam Mỹ",
+    "en": "Tropical rainforest in Central and South America"
+   },
+   "iucn": "LC",
+   "vnRedList": null,
+   "move": "fly",
+   "bioluminescent": false,
+   "has3d": false,
+   "sound": "vet-amazon",
+   "facts": {
+    "vi": [
+     "Là một trong những loài vẹt Amazon lớn nhất.",
+     "Bay từng đôi hoặc đàn, kêu to trên tán rừng.",
+     "Làm tổ trong hốc cây lớn."
+    ],
+    "en": [
+     "It is one of the largest amazon parrots.",
+     "It flies in pairs or flocks, calling loudly over the canopy.",
+     "It nests in big tree cavities."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Amazona farinosa",
+     "url": "https://www.gbif.org/species/2479606"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Amazona farinosa",
+     "url": "https://www.iucnredlist.org/search?query=Amazona%20farinosa"
+    }
+   ]
+  },
+  {
+   "id": "tu-can-toco",
+   "name": {
+    "vi": "Chim tu-căng toco",
+    "en": "Toco toucan"
+   },
+   "sci": "Ramphastos toco",
+   "group": "chim",
+   "zone": "tan",
+   "height": {
+    "min": 10,
+    "max": 30
+   },
+   "region": "amazon",
+   "park": null,
+   "active": "ngay",
+   "size": {
+    "len_m": 0.6,
+    "mass_kg": 0.6,
+    "note": "Ước tính: dài thân khoảng 0,55-0,65 m."
+   },
+   "diet": {
+    "vi": "Quả, côn trùng, trứng chim",
+    "en": "Fruit, insects and bird eggs"
+   },
+   "habitat": {
+    "vi": "Rừng, bìa rừng và rừng thưa ở Nam Mỹ",
+    "en": "Forest, forest edge and open woodland in South America"
+   },
+   "iucn": "LC",
+   "vnRedList": null,
+   "move": "fly",
+   "bioluminescent": false,
+   "has3d": true,
+   "model": "tu-can-toco.glb",
+   "sound": "tu-can",
+   "facts": {
+    "vi": [
+     "Mỏ to màu cam nhưng rỗng nên khá nhẹ.",
+     "Dùng mỏ hái quả ở cành mảnh xa tầm với.",
+     "Mỏ còn giúp tỏa bớt nhiệt cơ thể."
+    ],
+    "en": [
+     "Its big orange bill is hollow and so fairly light.",
+     "The bill reaches fruit on thin far-off twigs.",
+     "The bill also helps shed body heat."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Ramphastos toco",
+     "url": "https://www.gbif.org/species/2478765"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Ramphastos toco",
+     "url": "https://www.iucnredlist.org/search?query=Ramphastos%20toco"
+    }
+   ]
+  },
+  {
+   "id": "vet-do-ara",
+   "name": {
+    "vi": "Vẹt đuôi dài đỏ",
+    "en": "Scarlet macaw"
+   },
+   "sci": "Ara macao",
+   "group": "chim",
+   "zone": "tan",
+   "height": {
+    "min": 15,
+    "max": 35
+   },
+   "region": "amazon",
+   "park": null,
+   "active": "ngay",
+   "size": {
+    "len_m": 0.85,
+    "mass_kg": 1,
+    "note": "Ước tính: dài thân khoảng 0,8-0,9 m, kể cả đuôi."
+   },
+   "diet": {
+    "vi": "Hạt, quả, hoa",
+    "en": "Seeds, fruit and flowers"
+   },
+   "habitat": {
+    "vi": "Rừng mưa nhiệt đới ở Trung và Nam Mỹ",
+    "en": "Tropical rainforest in Central and South America"
+   },
+   "iucn": "LC",
+   "vnRedList": null,
+   "move": "fly",
+   "bioluminescent": false,
+   "has3d": true,
+   "model": "vet-do-ara.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Lông đỏ, vàng, xanh rực rỡ.",
+     "Thường bay thành đôi gắn bó lâu dài.",
+     "Hay tụ tập ở vách đất sét để ăn đất."
+    ],
+    "en": [
+     "Brilliant red, yellow and blue feathers.",
+     "Pairs often stay together for a long time.",
+     "They gather at clay cliffs to eat clay."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Ara macao",
+     "url": "https://www.gbif.org/species/5959227"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Ara macao",
+     "url": "https://www.iucnredlist.org/search?query=Ara%20macao"
+    }
+   ]
+  },
+  {
+   "id": "luoi-ba-ngon",
+   "name": {
+    "vi": "Lười ba ngón",
+    "en": "Brown-throated sloth"
+   },
+   "sci": "Bradypus variegatus",
+   "group": "thu",
+   "zone": "tan",
+   "height": {
+    "min": 10,
+    "max": 30
+   },
+   "region": "amazon",
+   "park": null,
+   "active": "ca-hai",
+   "size": {
+    "len_m": 0.6,
+    "mass_kg": 4,
+    "note": "Ước tính: dài thân khoảng 0,5-0,7 m."
+   },
+   "diet": {
+    "vi": "Lá cây",
+    "en": "Leaves"
+   },
+   "habitat": {
+    "vi": "Rừng mưa nhiệt đới ở Trung và Nam Mỹ",
+    "en": "Tropical rainforest in Central and South America"
+   },
+   "iucn": "LC",
+   "vnRedList": null,
+   "move": "climb",
+   "bioluminescent": false,
+   "has3d": true,
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Di chuyển rất chậm; trao đổi chất thấp.",
+     "Trong lông có tảo xanh mọc, giúp ngụy trang.",
+     "Mỗi tuần thường xuống đất một lần để đi vệ sinh."
+    ],
+    "en": [
+     "It moves very slowly and has a low metabolism.",
+     "Green algae grow in its fur and help camouflage it.",
+     "It usually climbs down about once a week to relieve itself."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Bradypus variegatus",
+     "url": "https://www.gbif.org/species/2436353"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Bradypus variegatus",
+     "url": "https://www.iucnredlist.org/search?query=Bradypus%20variegatus"
+    }
+   ],
+   "model": "luoi-ba-ngon.glb"
+  },
+  {
+   "id": "ech-phi-tieu-nhuom",
+   "name": {
+    "vi": "Ếch phi tiêu độc nhuộm",
+    "en": "Dyeing poison frog"
+   },
+   "sci": "Dendrobates tinctorius",
+   "group": "luong-cu",
+   "zone": "tham-la",
+   "height": {
+    "min": 0,
+    "max": 1
+   },
+   "region": "amazon",
+   "park": null,
+   "active": "ngay",
+   "size": {
+    "len_m": 0.05,
+    "note": "Ước tính: dài thân khoảng 0,04-0,06 m."
+   },
+   "diet": {
+    "vi": "Kiến, mối, côn trùng nhỏ",
+    "en": "Ants, termites and small insects"
+   },
+   "habitat": {
+    "vi": "Rừng mưa vùng Guiana và bắc Amazon",
+    "en": "Rainforest of the Guianas and northern Amazon"
+   },
+   "iucn": "LC",
+   "vnRedList": null,
+   "move": "hop",
+   "bioluminescent": false,
+   "has3d": true,
+   "model": "ech-phi-tieu-nhuom.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Màu da sặc sỡ báo cho kẻ săn mồi biết nó có độc.",
+     "Chất độc đến từ thức ăn là kiến và côn trùng nhỏ.",
+     "Con đực cõng nòng nọc ra nơi có nước."
+    ],
+    "en": [
+     "Bright skin warns predators that it is toxic.",
+     "The toxins come from its diet of ants and small insects.",
+     "Males carry tadpoles on their backs to water."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Dendrobates tinctorius",
+     "url": "https://www.gbif.org/species/9724339"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Dendrobates tinctorius",
+     "url": "https://www.iucnredlist.org/search?query=Dendrobates%20tinctorius"
+    }
+   ]
+  },
+  {
+   "id": "khi-dot-tay",
+   "name": {
+    "vi": "Khỉ đột tây",
+    "en": "Western gorilla"
+   },
+   "sci": "Gorilla gorilla",
+   "group": "thu",
+   "zone": "tham-la",
+   "height": {
+    "min": 0,
+    "max": 10
+   },
+   "region": "chau-phi",
+   "park": null,
+   "active": "ngay",
+   "size": {
+    "len_m": 1.6,
+    "mass_kg": 170,
+    "note": "Ước tính: cao khoảng 1,5-1,8 m khi đứng."
+   },
+   "diet": {
+    "vi": "Lá, thân non, quả, côn trùng",
+    "en": "Leaves, stems, fruit and insects"
+   },
+   "habitat": {
+    "vi": "Rừng mưa Trung Phi: Cameroon, Gabon, Congo",
+    "en": "Rainforest of Central Africa: Cameroon, Gabon and Congo"
+   },
+   "iucn": "CR",
+   "vnRedList": null,
+   "move": "walk4",
+   "bioluminescent": false,
+   "has3d": true,
+   "model": "khi-dot-tay.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Sống theo nhóm do con đực lưng bạc dẫn đầu.",
+     "Mỗi tối làm một tổ ngủ mới bằng cành lá.",
+     "Chủ yếu ăn thực vật."
+    ],
+    "en": [
+     "Groups are led by a silverback male.",
+     "Each evening it builds a fresh sleeping nest of branches.",
+     "It mostly eats plants."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Gorilla gorilla",
+     "url": "https://www.gbif.org/species/2436441"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Gorilla gorilla",
+     "url": "https://www.iucnredlist.org/search?query=Gorilla%20gorilla"
+    }
+   ]
+  },
+  {
+   "id": "tinh-tinh",
+   "name": {
+    "vi": "Tinh tinh",
+    "en": "Chimpanzee"
+   },
+   "sci": "Pan troglodytes",
+   "group": "thu",
+   "zone": "tan",
+   "height": {
+    "min": 0,
+    "max": 30
+   },
+   "region": "chau-phi",
+   "park": null,
+   "active": "ngay",
+   "size": {
+    "len_m": 0.85,
+    "mass_kg": 50,
+    "note": "Ước tính: dài thân khoảng 0,65-0,95 m."
+   },
+   "diet": {
+    "vi": "Quả, lá, hạt, côn trùng",
+    "en": "Fruit, leaves, seeds and insects"
+   },
+   "habitat": {
+    "vi": "Rừng mưa và rừng thưa ở Tây và Trung Phi",
+    "en": "Rainforest and woodland in West and Central Africa"
+   },
+   "iucn": "EN",
+   "vnRedList": null,
+   "move": "walk4",
+   "bioluminescent": false,
+   "has3d": true,
+   "model": "tinh-tinh.glb",
+   "sound": "tinh-tinh",
+   "facts": {
+    "vi": [
+     "Biết dùng que cành để lấy mối và kiến.",
+     "Giao tiếp bằng tiếng hú, cử chỉ và nét mặt.",
+     "Ban đêm ngủ trong tổ làm trên cây."
+    ],
+    "en": [
+     "It uses sticks to fish for termites and ants.",
+     "It communicates with hoots, gestures and facial expressions.",
+     "At night it sleeps in nests built in trees."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Pan troglodytes",
+     "url": "https://www.gbif.org/species/5219534"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Pan troglodytes",
+     "url": "https://www.iucnredlist.org/search?query=Pan%20troglodytes"
+    }
+   ]
+  },
+  {
+   "id": "voi-rung-chau-phi",
+   "name": {
+    "vi": "Voi rừng châu Phi",
+    "en": "African forest elephant"
+   },
+   "sci": "Loxodonta cyclotis",
+   "group": "thu",
+   "zone": "tham-la",
+   "height": {
+    "min": 0,
+    "max": 2
+   },
+   "region": "chau-phi",
+   "park": null,
+   "active": "ca-hai",
+   "size": {
+    "len_m": 5,
+    "note": "Ước tính: dài thân khoảng 4,5-5,5 m."
+   },
+   "diet": {
+    "vi": "Quả, lá, vỏ cây",
+    "en": "Fruit, leaves and bark"
+   },
+   "habitat": {
+    "vi": "Rừng mưa Trung và Tây Phi",
+    "en": "Rainforest in Central and West Africa"
+   },
+   "iucn": "CR",
+   "vnRedList": null,
+   "move": "walk4",
+   "bioluminescent": false,
+   "has3d": true,
+   "model": "voi-rung-chau-phi.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Nhỏ hơn voi savan; ngà thẳng và hướng xuống.",
+     "Ăn nhiều quả nên là người phát tán hạt cho rừng.",
+     "Tạo đường mòn xuyên rừng mà nhiều loài khác dùng."
+    ],
+    "en": [
+     "Smaller than the savanna elephant, with straight, downward-pointing tusks.",
+     "It eats lots of fruit and is a major seed spreader.",
+     "It makes trails through the forest that other animals use."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Loxodonta cyclotis",
+     "url": "https://www.gbif.org/species/2435349"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Loxodonta cyclotis",
+     "url": "https://www.iucnredlist.org/search?query=Loxodonta%20cyclotis"
+    }
+   ]
+  },
+  {
+   "id": "okapi",
+   "name": {
+    "vi": "Okapi",
+    "en": "Okapi"
+   },
+   "sci": "Okapia johnstoni",
+   "group": "thu",
+   "zone": "tham-la",
+   "height": {
+    "min": 0,
+    "max": 3
+   },
+   "region": "chau-phi",
+   "park": null,
+   "active": "ngay",
+   "size": {
+    "len_m": 2,
+    "mass_kg": 250,
+    "note": "Ước tính: dài thân khoảng 1,9-2,1 m, nặng khoảng 200-300 kg."
+   },
+   "diet": {
+    "vi": "Lá, chồi, quả, cỏ",
+    "en": "Leaves, buds, fruit and grasses"
+   },
+   "habitat": {
+    "vi": "Rừng mưa vùng đông bắc Cộng hòa Dân chủ Congo",
+    "en": "Rainforest in north-eastern Democratic Republic of the Congo"
+   },
+   "iucn": "EN",
+   "vnRedList": null,
+   "move": "walk4",
+   "bioluminescent": false,
+   "has3d": true,
+   "model": "okapi.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Là họ hàng của hươu cao cổ, dù chân có sọc như ngựa vằn.",
+     "Lưỡi dài, đủ liếm sạch tai và mắt.",
+     "Chỉ có ở rừng Congo."
+    ],
+    "en": [
+     "It is a relative of the giraffe, though its legs are striped like a zebra's.",
+     "Its long tongue can clean its own eyes and ears.",
+     "It lives only in the forests of Congo."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Okapia johnstoni",
+     "url": "https://www.gbif.org/species/2441207"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Okapia johnstoni",
+     "url": "https://www.iucnredlist.org/search?query=Okapia%20johnstoni"
+    }
+   ]
+  },
+  {
+   "id": "dai-bang-vuong-mien",
+   "name": {
+    "vi": "Đại bàng vương miện",
+    "en": "Crowned eagle"
+   },
+   "sci": "Stephanoaetus coronatus",
+   "group": "chim",
+   "zone": "tang-vuot",
+   "height": {
+    "min": 35,
+    "max": 55
+   },
+   "region": "chau-phi",
+   "park": null,
+   "active": "ngay",
+   "size": {
+    "len_m": 0.9,
+    "note": "Ước tính: dài thân khoảng 0,8-0,95 m."
+   },
+   "diet": {
+    "vi": "Khỉ, linh dương nhỏ, chim",
+    "en": "Monkeys, small antelopes and birds"
+   },
+   "habitat": {
+    "vi": "Rừng mưa và rừng ven sông ở châu Phi",
+    "en": "Rainforest and riverine forest in Africa"
+   },
+   "iucn": "NT",
+   "vnRedList": null,
+   "move": "fly",
+   "bioluminescent": false,
+   "has3d": false,
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Có mào lông dựng trên đầu như chiếc vương miện.",
+     "Bay nhanh giữa các tầng cây trong rừng.",
+     "Dùng lại tổ trên cây lớn qua nhiều năm."
+    ],
+    "en": [
+     "Raised head feathers look like a crown.",
+     "It flies fast between the layers of the forest.",
+     "It reuses a nest in a big tree for many years."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Stephanoaetus coronatus",
+     "url": "https://www.gbif.org/species/2480391"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Stephanoaetus coronatus",
+     "url": "https://www.iucnredlist.org/search?query=Stephanoaetus%20coronatus"
+    }
+   ]
+  },
+  {
+   "id": "gau-nau",
+   "name": {
+    "vi": "Gấu nâu",
+    "en": "Brown bear"
+   },
+   "sci": "Ursus arctos",
+   "group": "thu",
+   "zone": "tham-la",
+   "height": {
+    "min": 0,
+    "max": 2
+   },
+   "region": "taiga",
+   "park": null,
+   "active": "ca-hai",
+   "size": {
+    "len_m": 2,
+    "mass_kg": 300,
+    "note": "Ước tính: dài thân 1,7-2,5 m; cân nặng khác nhau theo vùng."
+   },
+   "diet": {
+    "vi": "Quả mọng, rễ, cá hồi, côn trùng",
+    "en": "Berries, roots, salmon and insects"
+   },
+   "habitat": {
+    "vi": "Rừng taiga, rừng núi và đồng rêu ở Bắc Bán Cầu",
+    "en": "Taiga, mountain forest and tundra of the Northern Hemisphere"
+   },
+   "iucn": "LC",
+   "vnRedList": null,
+   "move": "walk4",
+   "bioluminescent": false,
+   "has3d": true,
+   "model": "gau-nau.glb",
+   "sound": "gau-nau",
+   "facts": {
+    "vi": [
+     "Mùa đông vào hang nằm ngủ đông nhiều tháng.",
+     "Ăn tạp, thích quả mọng và cá hồi.",
+     "Có bướu cơ ở vai để đào bới."
+    ],
+    "en": [
+     "In winter it dens up and hibernates for months.",
+     "An omnivore that loves berries and salmon.",
+     "A shoulder hump of muscle powers its digging."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Ursus arctos",
+     "url": "https://www.gbif.org/species/2433433"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Ursus arctos",
+     "url": "https://www.iucnredlist.org/search?query=Ursus%20arctos"
+    }
+   ]
+  },
+  {
+   "id": "tuan-loc",
+   "name": {
+    "vi": "Tuần lộc",
+    "en": "Reindeer (caribou)"
+   },
+   "sci": "Rangifer tarandus",
+   "group": "thu",
+   "zone": "tham-la",
+   "height": {
+    "min": 0,
+    "max": 2
+   },
+   "region": "taiga",
+   "park": null,
+   "active": "ca-hai",
+   "size": {
+    "len_m": 1.9,
+    "mass_kg": 150,
+    "note": "Ước tính: dài thân khoảng 1,6-2,2 m."
+   },
+   "diet": {
+    "vi": "Địa y, cỏ, nấm, lá",
+    "en": "Lichens, grasses, fungi and leaves"
+   },
+   "habitat": {
+    "vi": "Taiga và lãnh nguyên ở Bắc Cực",
+    "en": "Taiga and tundra of the Arctic"
+   },
+   "iucn": "VU",
+   "vnRedList": null,
+   "move": "walk4",
+   "bioluminescent": false,
+   "has3d": false,
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Cả con đực lẫn con cái đều có gạc.",
+     "Di cư theo đàn qua những quãng đường rất xa.",
+     "Mùa đông ăn địa y đào dưới tuyết."
+    ],
+    "en": [
+     "Both males and females carry antlers.",
+     "Herds migrate over very long distances.",
+     "In winter it digs lichens from under the snow."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Rangifer tarandus",
+     "url": "https://www.gbif.org/species/5220114"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Rangifer tarandus",
+     "url": "https://www.iucnredlist.org/search?query=Rangifer%20tarandus"
+    }
+   ]
+  },
+  {
+   "id": "ho-siberia",
+   "name": {
+    "vi": "Hổ Siberia",
+    "en": "Amur (Siberian) tiger"
+   },
+   "sci": "Panthera tigris altaica",
+   "group": "thu",
+   "zone": "tham-la",
+   "height": {
+    "min": 0,
+    "max": 2
+   },
+   "region": "taiga",
+   "park": null,
+   "active": "ca-hai",
+   "size": {
+    "len_m": 2,
+    "mass_kg": 200,
+    "note": "Ước tính: dài thân khoảng 1,7-2,3 m, nặng khoảng 180-250 kg. Hạng IUCN ghi cho cả loài hổ."
+   },
+   "diet": {
+    "vi": "Hươu, lợn rừng",
+    "en": "Deer and wild boar"
+   },
+   "habitat": {
+    "vi": "Rừng taiga và rừng hỗn hợp ở Viễn Đông Nga",
+    "en": "Taiga and mixed forest in the Russian Far East"
+   },
+   "iucn": "EN",
+   "vnRedList": null,
+   "move": "walk4",
+   "bioluminescent": false,
+   "has3d": true,
+   "model": "ho-siberia.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Là một trong những phân loài hổ lớn nhất.",
+     "Lông dày chống rét; mỗi con có vằn khác nhau.",
+     "Sống đơn độc và cần lãnh thổ rất rộng."
+    ],
+    "en": [
+     "It is one of the largest tiger subspecies.",
+     "Its thick fur resists the cold, and every tiger has its own stripe pattern.",
+     "It lives alone and needs a very large territory."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Panthera tigris altaica",
+     "url": "https://www.gbif.org/species/5219416"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Panthera tigris altaica",
+     "url": "https://www.iucnredlist.org/search?query=Panthera%20tigris%20altaica"
+    }
+   ]
+  },
+  {
+   "id": "dai-bang-dau-trang",
+   "name": {
+    "vi": "Đại bàng đầu trắng",
+    "en": "Bald eagle"
+   },
+   "sci": "Haliaeetus leucocephalus",
+   "group": "chim",
+   "zone": "tang-vuot",
+   "height": {
+    "min": 30,
+    "max": 50
+   },
+   "region": "taiga",
+   "park": null,
+   "active": "ngay",
+   "size": {
+    "len_m": 0.85,
+    "note": "Ước tính: dài thân khoảng 0,7-1,0 m."
+   },
+   "diet": {
+    "vi": "Cá, chim nước, xác thú",
+    "en": "Fish, waterbirds and carrion"
+   },
+   "habitat": {
+    "vi": "Rừng ven sông hồ ở Bắc Mỹ, kể cả rừng taiga phía bắc",
+    "en": "Forest along rivers and lakes in North America, including northern taiga"
+   },
+   "iucn": "LC",
+   "vnRedList": null,
+   "move": "fly",
+   "bioluminescent": false,
+   "has3d": true,
+   "sound": "dai-bang-dau-trang",
+   "facts": {
+    "vi": [
+     "Chim trưởng thành có đầu và đuôi trắng, mất vài năm mới đủ màu.",
+     "Làm tổ rất lớn trên cây cao.",
+     "Thường bắt cá ở sông hồ."
+    ],
+    "en": [
+     "Adults have white heads and tails, which take several years to appear.",
+     "It builds a very large nest in a tall tree.",
+     "It often catches fish in rivers and lakes."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Haliaeetus leucocephalus",
+     "url": "https://www.gbif.org/species/2480446"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Haliaeetus leucocephalus",
+     "url": "https://www.iucnredlist.org/search?query=Haliaeetus%20leucocephalus"
+    }
+   ],
+   "model": "dai-bang-dau-trang.glb"
+  }
+ ]
+}

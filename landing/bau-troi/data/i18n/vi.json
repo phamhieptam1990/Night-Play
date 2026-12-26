@@ -1,0 +1,115 @@
+{
+ "app": {
+  "title": "Khám Phá Bầu Trời – bay từ ngọn cỏ lên 11.300 m | Night Play",
+  "h1": "Khám Phá Bầu Trời",
+  "loading": "Đang lên trời…"
+ },
+ "nav": {
+  "dive": "Khám phá",
+  "species": "Loài",
+  "journal": "Sổ tay",
+  "settings": "Cài đặt",
+    "home": "Về trang chủ"
+ },
+ "group": {
+  "chim": "Chim",
+  "con-trung": "Côn trùng",
+  "doi": "Dơi",
+  "luon": "Loài lượn"
+ },
+ "card": {
+  "depth": "Độ cao"
+ },
+ "move": {
+  "flap": "Vỗ cánh",
+  "dive": "Bổ nhào",
+  "hover": "Lơ lửng",
+  "skim": "Lướt (không vỗ cánh)"
+ },
+ "settings": {
+  "themeNote": "Bầu trời đổi màu theo độ cao và ngày/đêm; giao diện sáng/tối chỉ áp cho thẻ và thanh.",
+  "themeGlass": "Kính mờ"
+ },
+ "depth": {
+  "slider": "Thanh độ cao, kéo để bay lên xuống"
+ },
+ "species": {
+  "title": "Các loài",
+  "hint": "Chạm một loài để bay tới độ cao nó sống.",
+  "empty": "Chưa có dữ liệu loài."
+ },
+ "bt": {
+    "cine": {"label": "Phim về {name}", "back": "Về bầu trời", "info": "Thông tin", "prev": "Loài trước", "next": "Loài sau", "stop": "Dừng", "again": "Kể lại", "listen": "Lời kể", "real": "Tiếng thật", "mute": "Tắt tiếng lời kể", "climb": "Bay lên {m} m", "photo": "Ảnh: {who}, {lic}, Wikimedia Commons", "photoLabel": "Ảnh chụp"},
+  "toNight": "Chuyển sang ban đêm",
+  "toDay": "Chuyển sang ban ngày",
+  "region": "Chọn khu quan sát",
+  "regionAll": "Tất cả các khu",
+  "regionVn": "Chim trời Việt Nam",
+  "regionHint": "Chọn một khu để chỉ gặp các loài của khu đó.",
+  "emptyHere": "Ở độ cao này, lúc này, khu này chưa có loài nào. Kéo thanh hoặc đổi ngày/đêm.",
+  "starHint": "Đêm ở đây vắng loài. Ngắm chòm Lạp Hộ nhé, hay thấy tối mùa đông.",
+  "sky": { "orion": "Lạp Hộ (Orion)", "pleiades": "Tua Rua", "sirius": "Sao Thiên Lang" },
+  "compare": "So sánh sải cánh",
+  "person": "Người",
+  "cmpAlt": "{name} sải cánh khoảng {len}, người cao khoảng 1,7 m",
+  "wing": "Sải cánh",
+  "speed": "Tốc độ bay",
+  "sound": "Nghe tiếng thật",
+  "soundStop": "Dừng nghe",
+  "act": "Hoạt động",
+  "actngay": "Ban ngày",
+  "actdem": "Ban đêm",
+  "actchang-vang": "Chạng vạng",
+  "zone": "Tầng",
+  "modelNote": "Mô hình minh hoạ",
+  "noModel": "Chưa có mô hình 3D đúng loài nên phim dùng ảnh chụp thật.",
+  "credits": "Ghi công",
+  "refPhoto": "Ảnh tham khảo màu",
+  "model3d": "Mô hình 3D",
+  "audio": "Âm thanh",
+  "source": "nguồn",
+  "ambient": "Âm nền gió",
+  "ambientNote": "Tiếng gió nền khi bay.",
+  "record": "Kỷ lục",
+  "recordYear": "năm {y}",
+  "recordDisputed": "chưa thống nhất",
+  "recordNote": "Ghi chú",
+  "migration": "Di cư",
+  "migKm": "Quãng đường",
+  "layerHeight": "Độ cao",
+  "layerTemp": "Nhiệt độ",
+  "layerPress": "Áp suất",
+  "layerOxy": "Oxy",
+  "countSp": "{n} loài",
+  "debug": "Tam giác",
+  "hudT": "Nhiệt độ",
+  "hudP": "Áp suất",
+  "hudO": "Oxy",
+  "hudLabel": "Không khí ở độ cao này",
+  "kmh": "{n} km/h",
+  "soundSub": "Nghe tiếng minh hoạ",
+  "narr": "Nghe lời kể",
+  "narrStop": "Dừng lời kể"
+ },
+ "fly": {
+  "btn": "Bay như chim",
+  "title": "Chọn một loài để bay",
+  "hint": "Chỉ các loài có mô hình 3D. Kéo để lái, thả tay thì lượn thẳng.",
+  "exit": "Thoát",
+  "exitLabel": "Thoát chế độ bay",
+  "boost": "Tăng tốc",
+  "dive": "Bổ nhào",
+  "flap": "Vỗ cánh",
+  "stick": "Cần lái: kéo để rẽ và lên xuống",
+  "tilt": "Nghiêng máy để lái",
+  "tiltNote": "Thêm cách lái bằng cách nghiêng điện thoại. Bật là hỏi quyền cảm biến trên iPhone.",
+  "tiltDenied": "Chưa cấp quyền cảm biến, vẫn lái bằng kéo.",
+  "alt": "Độ cao",
+  "styleVo-canh": "Vỗ cánh đều, kéo lên để leo cao.",
+  "styleLuon": "Lượn rộng: nghiêng vòng liên tục để ăn luồng khí nóng bay lên.",
+  "styleBo-nhao": "Giữ nút Bổ nhào để lao xuống như cắt lớn, nhanh tới hàng trăm km/h.",
+  "styleLo-lung": "Thả tay thì lơ lửng tại chỗ.",
+  "keysTouch": "Kéo cần lái để rẽ, lên, xuống. Bấm Thoát để về.", "keys": "Mũi tên hoặc WASD để lái, Space để tăng tốc, Esc để thoát.",
+  "ground": "Gần mặt đất"
+ }
+}

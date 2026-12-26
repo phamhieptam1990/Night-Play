@@ -1,0 +1,199 @@
+/* Thanh độ sâu dọc (mặt đất ở đỉnh → cột hoá thạch ở đáy, 4 tầng cao bằng nhau): kéo ngón/chuột, bàn phím, role=slider. + bảng số + nút buồng của tổ. */
+.ld-depth {
+  position: absolute;
+  right: 8px;
+  top: 156px;
+  bottom: calc(var(--tab-h) + 24px);
+  width: 56px;
+  z-index: 4;
+  touch-action: none;
+  cursor: ns-resize;
+  outline: none;
+}
+.ld-dtrack {
+  position: absolute;
+  right: 18px;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  border-radius: 7px;
+  border: 0.5px solid var(--separator);
+}
+.ld-dseg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 25%;
+}
+.ld-dseg:nth-child(1) {
+  top: 0;
+  border-radius: 7px 7px 0 0;
+}
+.ld-dseg:nth-child(2) {
+  top: 25%;
+}
+.ld-dseg:nth-child(3) {
+  top: 50%;
+}
+.ld-dseg:nth-child(4) {
+  top: 75%;
+  border-radius: 0 0 7px 7px;
+}
+.ld-dthumb {
+  position: absolute;
+  left: 50%;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 0.5px solid var(--separator);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.ld-depth:focus-visible .ld-dthumb {
+  outline: 2px solid var(--tint-ink);
+  outline-offset: 2px;
+}
+.ld-dpill {
+  position: absolute;
+  right: 42px;
+  transform: translateY(-50%);
+  padding: 4px 10px;
+  border-radius: 14px;
+  border: 0.5px solid var(--separator);
+  background: var(--material);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  color: var(--label);
+  font-size: 0.882rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+html[data-kp-card='1'] .ld-depth {
+  visibility: hidden;
+}
+.ld-hud {
+  position: fixed;
+  left: 8px;
+  top: 156px;
+  z-index: 4;
+  width: 148px;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 14px;
+  border: 0.5px solid var(--separator);
+  background: var(--material);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  color: var(--label);
+  pointer-events: none;
+}
+.ld-hud div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 6px;
+  font-size: 0.765rem;
+  line-height: 1.35;
+}
+.ld-hud dt {
+  margin: 0;
+  color: var(--label-2);
+}
+.ld-hud dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.882rem;
+}
+html[data-kp-card='1'] .ld-hud {
+  visibility: hidden;
+}
+.ld-room {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 4;
+  min-height: 44px;
+  max-width: 150px;
+  padding: 6px 12px 6px 8px;
+  gap: 6px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 22px;
+  border: 0.5px solid var(--separator);
+  background: var(--material);
+  color: var(--label);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  font: inherit;
+  font-size: 0.765rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+}
+.ld-room[hidden] {
+  display: none;
+}
+.ld-room-dot {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--tint-ink);
+  box-sizing: border-box;
+}
+@media (orientation: landscape) and (max-height: 500px), (min-width: 900px) and (min-height: 501px) {
+  html[data-kp-card='1'] .ld-depth {
+    visibility: visible;
+    right: calc(min(46vw, 400px) + 24px);
+  }
+  .ld-depth {
+    top: 140px;
+    bottom: 80px;
+  }
+  .ld-hud {
+    top: 140px;
+  }
+  html[data-kp-card='1'] .ld-hud {
+    visibility: visible;
+  }
+  .ld-room {
+    z-index: 4;
+  }
+}
+@media (max-width: 600px) {
+  html[data-ld-nest] .ld-hud {
+    visibility: hidden;
+  }
+}
+/* Điện thoại dọc: bảng số thành dải ngang dưới chip (không che giữa cảnh), thanh độ sâu bắt đầu dưới dải. */
+@media (max-width: 600px) and (orientation: portrait) {
+  .ld-hud {
+    top: var(--ld-under-chips, 134px);
+    right: 8px;
+    width: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px 14px;
+    padding: 6px 12px;
+  }
+  .ld-hud div {
+    justify-content: flex-start;
+    gap: 2px 5px;
+  }
+  .ld-depth {
+    top: var(--ld-under-hud, 190px);
+  }
+}
+/* Màn ngang thấp, chữ lớn: bảng số cao thêm, dời lên dưới nút ← để không lấn tab bar. */
+@media (orientation: landscape) and (max-height: 500px) {
+  html:is([data-kp-fs='3'], [data-kp-fs='4']) .ld-hud {
+    top: 76px;
+  }
+}

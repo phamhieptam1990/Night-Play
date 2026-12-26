@@ -1,0 +1,105 @@
+{
+  "app": {
+    "title": "Explore the Green Forest – climb from the leaf litter to the emergent layer | Night Play",
+    "h1": "Explore the Green Forest",
+    "loading": "Entering the forest…"
+  },
+  "nav": {
+    "dive": "Explore",
+    "species": "Species",
+    "journal": "Journal",
+    "settings": "Settings",
+    "home": "Back to home"
+  },
+  "group": {
+    "thu": "Mammals",
+    "chim": "Birds",
+    "bo-sat": "Reptiles",
+    "con-trung": "Insects",
+    "luong-cu": "Amphibians"
+  },
+  "card": {
+    "depth": "Height"
+  },
+  "settings": {
+    "themeNote": "The forest scene follows the layer and day/night; light/dark only applies to cards and bars."
+  },
+  "depth": {
+    "slider": "Forest layer slider, drag to climb up and down the tree"
+  },
+  "species": {
+    "title": "Species",
+    "hint": "Tap a species to climb to the layer where it lives.",
+    "empty": "No species data yet."
+  },
+  "rx": {
+    "cine": {"label": "Film about {name}", "back": "Back to forest", "info": "Info", "prev": "Previous species", "next": "Next species", "stop": "Stop", "again": "Replay", "listen": "Narration", "real": "Real call", "mute": "Mute narration", "photo": "Photo: {who}, {lic}, Wikimedia Commons", "photoLabel": "Photograph", "climb": "Climbing to {m} m"},
+    "toNight": "Switch to night",
+    "toDay": "Switch to day",
+    "region": "Choose a forest",
+    "regionAll": "All forests",
+    "regionVn": "Vietnam forests (all parks)",
+    "regionHint": "Pick a forest to meet only the species found there.",
+    "kuLabel": "Forest",
+    "emptyHere": "No species here at this height, time and forest. Drag the bar or switch day/night.",
+    "compare": "Size comparison",
+    "person": "Person",
+    "cmpAlt": "{name} is about {len} long, a person is about 1.7 m tall",
+    "sound": "Hear the real sound",
+    "soundSub": "Hear an illustrative sound",
+    "soundStop": "Stop",
+    "soundSubNote": "Illustrative sound: recorded from {who}, not this exact species.",
+    "act": "Active",
+    "actngay": "By day",
+    "actdem": "At night",
+    "actca-hai": "Day and night",
+    "layer": "Layer",
+    "modified": "modified",
+    "refPhoto": "Colour reference photo",
+    "modelNote": "Illustrative model: {text}",
+    "credits": "Credits",
+    "model3d": "3D model",
+    "audio": "Audio",
+    "ambient": "Forest ambience",
+    "ambientNote": "Daytime or night forest sound; the Amazon has its own ambience. Night is an illustrative mix of crickets, frogs and owls.",
+    "layerLight": "Light",
+    "layerHumid": "Humidity",
+    "layerHeight": "Height",
+    "debug": "Triangles",
+    "ambNight": "Night ambience (illustrative)",
+    "ambDay": "Daytime forest ambience",
+    "ambAmazon": "Amazon forest ambience",
+    "fallbackModel": "A simple illustrative shape, not an accurate model of this species.",
+    "countSp": "{n} species",
+    "source": "source",
+    "narr": "Listen to the story",
+    "narrStop": "Stop the story",
+    "photo": "Photo",
+    "photoAlt": "Photo: {name}",
+    "photoOnly": "A real photograph; there is no 3D model yet.",
+    "photoPill": "See photo: {names}",
+    "photoList": "Species here (photos)",
+    "roost": "Night up here: the birds are roosting."
+  },
+  "who": {
+    "khi-dot-tay": "a chimpanzee",
+    "vuon-den-ma-trang": "a pileated gibbon",
+    "cong-xanh": "an Indian peafowl",
+    "ga-loi-trang": "a grey junglefowl",
+    "ech-cay-mep-trang": "a European tree frog"
+  },
+  "modelNote": {
+    "ca-sau-xiem": "a Nile crocodile, not a Siamese crocodile.",
+    "gau-ngua": "an American black bear, without the white V on the chest of the Asian black bear.",
+    "kien-vang": "a red ant; weaver ants are orange and slimmer.",
+    "voi-rung-chau-phi": "an African savanna elephant; forest elephants are smaller with straight tusks.",
+    "ho-mang-chua": "a spectacled cobra (Naja), a relative; not a king cobra.",
+    "de-men": "a Teleogryllus emma cricket, a relative.",
+    "te-te-java": "a generic pangolin, not specifically the Sunda pangolin.",
+    "ran-luc-xanh": "a coiled green snake.",
+    "luoi-ba-ngon": "a three-toed sloth in a hanging pose.",
+    "cong-xanh": "an Indian peafowl (blue neck), a relative of the green peafowl.",
+    "okapi": "a museum scale sculpture of an okapi.",
+    "soc-bay-lon": "a small North American flying squirrel; giant flying squirrels are larger and darker."
+  }
+}

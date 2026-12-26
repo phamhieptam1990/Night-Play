@@ -1,0 +1,115 @@
+{
+ "app": {
+  "title": "Sky Explorer – fly from the grass to 11,300 m | Night Play",
+  "h1": "Sky Explorer",
+  "loading": "Heading skyward…"
+ },
+ "nav": {
+  "dive": "Explore",
+  "species": "Species",
+  "journal": "Journal",
+  "settings": "Settings",
+    "home": "Back to home"
+ },
+ "group": {
+  "chim": "Birds",
+  "con-trung": "Insects",
+  "doi": "Bats",
+  "luon": "Gliders"
+ },
+ "card": {
+  "depth": "Altitude"
+ },
+ "move": {
+  "flap": "Flapping",
+  "dive": "Stooping",
+  "hover": "Hovering",
+  "skim": "Gliding (no flapping)"
+ },
+ "settings": {
+  "themeNote": "The sky changes with altitude and day or night; light/dark only styles cards and bars.",
+  "themeGlass": "Glass"
+ },
+ "depth": {
+  "slider": "Altitude bar, drag to fly up or down"
+ },
+ "species": {
+  "title": "Species",
+  "hint": "Tap a species to fly to the altitude it lives at.",
+  "empty": "No species data yet."
+ },
+ "bt": {
+    "cine": {"label": "Film about {name}", "back": "Back to the sky", "info": "Info", "prev": "Previous species", "next": "Next species", "stop": "Stop", "again": "Replay", "listen": "Narration", "real": "Real sound", "mute": "Mute narration", "climb": "Flying up to {m} m", "photo": "Photo: {who}, {lic}, Wikimedia Commons", "photoLabel": "Photograph"},
+  "toNight": "Switch to night",
+  "toDay": "Switch to day",
+  "region": "Choose an observation area",
+  "regionAll": "All areas",
+  "regionVn": "Birds of Vietnam",
+  "regionHint": "Pick an area to meet only its species.",
+  "emptyHere": "Nothing lives at this altitude, time and area. Drag the bar or switch day and night.",
+  "starHint": "Nothing flies here tonight. Look for Orion, easy to spot on winter evenings.",
+  "sky": { "orion": "Orion", "pleiades": "Pleiades", "sirius": "Sirius" },
+  "compare": "Wingspan compared",
+  "person": "Person",
+  "cmpAlt": "{name} has a wingspan of about {len}, a person is about 1.7 m tall",
+  "wing": "Wingspan",
+  "speed": "Flight speed",
+  "sound": "Hear the real sound",
+  "soundStop": "Stop",
+  "act": "Active",
+  "actngay": "Daytime",
+  "actdem": "Night",
+  "actchang-vang": "Dusk",
+  "zone": "Layer",
+  "modelNote": "Illustrative model",
+  "noModel": "There is no accurate 3D model of this species yet, so its film uses real photographs.",
+  "credits": "Credits",
+  "refPhoto": "Colour reference photo",
+  "model3d": "3D model",
+  "audio": "Audio",
+  "source": "source",
+  "ambient": "Wind ambience",
+  "ambientNote": "Background wind while flying.",
+  "record": "Record",
+  "recordYear": "{y}",
+  "recordDisputed": "disputed",
+  "recordNote": "Note",
+  "migration": "Migration",
+  "migKm": "Distance",
+  "layerHeight": "Altitude",
+  "layerTemp": "Temperature",
+  "layerPress": "Pressure",
+  "layerOxy": "Oxygen",
+  "countSp": "{n} species",
+  "debug": "Triangles",
+  "hudT": "Temp",
+  "hudP": "Pressure",
+  "hudO": "Oxygen",
+  "hudLabel": "Air at this altitude",
+  "kmh": "{n} km/h",
+  "soundSub": "Hear an illustrative sound",
+  "narr": "Listen to the story",
+  "narrStop": "Stop the story"
+ },
+ "fly": {
+  "btn": "Fly like a bird",
+  "title": "Pick a species to fly",
+  "hint": "Only species with a 3D model. Drag to steer, let go to glide straight.",
+  "exit": "Exit",
+  "exitLabel": "Leave flight mode",
+  "boost": "Boost",
+  "dive": "Stoop",
+  "flap": "Flap",
+  "stick": "Stick: drag to turn, climb and descend",
+  "tilt": "Tilt phone to steer",
+  "tiltNote": "Adds steering by tilting your phone. On iPhone this asks for sensor access.",
+  "tiltDenied": "Sensor access not granted, drag still works.",
+  "alt": "Altitude",
+  "styleVo-canh": "Steady flapping, pull up to climb.",
+  "styleLuon": "Wide soaring: keep banking to ride thermals upward.",
+  "styleBo-nhao": "Hold Stoop to plunge like a peregrine, hundreds of km/h.",
+  "styleLo-lung": "Let go to hover in place.",
+  "keysTouch": "Drag the stick to turn, climb, descend. Tap Exit to leave.", "keys": "Arrow keys or WASD to steer, Space to boost, Esc to exit.",
+  "ground": "Close to the ground"
+ }
+}

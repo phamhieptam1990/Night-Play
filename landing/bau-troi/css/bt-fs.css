@@ -1,0 +1,19 @@
+/* Cỡ chữ lớn (3, 4) trên điện thoại dọc: đổi bố cục thay vì ép chữ. Số liệu không khí thành một hàng
+   3 cột; nút Bay như chim một dòng rộng tới mép phải,
+   thanh độ cao thu lại phía trên nút. */
+@media (orientation: portrait) and (max-width: 600px) {
+  html:is([data-kp-fs="3"], [data-kp-fs="4"]) .bt-hud { left: 10px; right: 10px; top: 148px; width: auto; display: grid; grid-template-columns: repeat(3, auto);
+    justify-content: space-between; gap: 6px; padding: 6px 12px; }
+  html:is([data-kp-fs="3"], [data-kp-fs="4"]) .bt-hud div { flex-direction: column; flex-wrap: nowrap; align-items: center; gap: 0; line-height: 1.25; }
+  html:is([data-kp-fs="3"], [data-kp-fs="4"]) .bt-hud :is(dt, dd) { white-space: nowrap; }
+  html:is([data-kp-fs="3"], [data-kp-fs="4"]) .bt-flybtn { left: 84px; right: 10px; white-space: nowrap; padding: 8px 10px; }
+  html:is([data-kp-fs="3"], [data-kp-fs="4"]) .bt-depth { top: 272px; bottom: calc(var(--tab-h) + 88px); }
+  html:is([data-kp-fs="3"], [data-kp-fs="4"]) .bt-dpill { top: auto; bottom: calc(100% + 6px); right: 0; transform: none; }      /* số độ cao đứng yên trên đầu thanh */
+  html:is([data-kp-fs="3"], [data-kp-fs="4"]) .bt-empty { left: 10px; right: 68px; transform: none; width: auto; max-width: none; }
+}
+/* màn ngang thấp, chữ lớn: ô số liệu nép trái, không đè nút linh vật */
+@media (orientation: landscape) and (max-height: 500px) {
+  html:is([data-kp-fs="3"], [data-kp-fs="4"]) .bt-hud { top: 132px; width: max-content; }
+  html:is([data-kp-fs="3"], [data-kp-fs="4"]) .bt-hud div { gap: 2px 10px; flex-wrap: nowrap; }
+  html:is([data-kp-fs="3"], [data-kp-fs="4"]) .bt-flybtn { width: max-content; white-space: nowrap; }
+}

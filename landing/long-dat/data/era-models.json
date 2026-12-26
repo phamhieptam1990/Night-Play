@@ -1,0 +1,98 @@
+[
+ {
+  "key": "bat1",
+  "file": "song-bat1.glb",
+  "speciesId": "doi-qua-hang",
+  "forward": "+z",
+  "tris": 8999,
+  "sizeKB": 214,
+  "animations": [
+   "Wing_Flap_Flight"
+  ],
+  "note": {
+   "vi": "Mô hình minh hoạ: dơi ăn quả (loài gần).",
+   "en": "Illustrative model: a fruit bat (related species)."
+  },
+  "author": "ghosttacticsb03",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/fruit-bat-8884c0ec25614dfb8838e13e052de425",
+  "title": "Fruit Bat",
+  "attribution": "\"Fruit Bat\" by ghosttacticsb03 (https://sketchfab.com/3d-models/fruit-bat-8884c0ec25614dfb8838e13e052de425) is licensed under CC BY 4.0"
+ },
+ {
+  "key": "dunk",
+  "file": "song-dunk.glb",
+  "speciesId": "ca-ham-sat",
+  "forward": "+z",
+  "tris": 13993,
+  "sizeKB": 173,
+  "animations": [],
+  "author": "Sammy the Citipati",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/dinorauls-dunkleosteus-1-739986a8369a49a0a789a6f95a459562",
+  "title": "Dinoraul's Dunkleosteus 1",
+  "attribution": "\"Dinoraul's Dunkleosteus 1\" by Sammy the Citipati (https://sketchfab.com/3d-models/dinorauls-dunkleosteus-1-739986a8369a49a0a789a6f95a459562) is licensed under CC BY 4.0"
+ },
+ {
+  "key": "mammoth",
+  "file": "song-mammoth.glb",
+  "speciesId": "voi-ma-mut",
+  "forward": "+x",
+  "tris": 8685,
+  "sizeKB": 272,
+  "animations": [
+   "IDLE",
+   "Walk"
+  ],
+  "author": "seth the yutyrannus",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/mammoth-5e0a1d6bb8a74c0f906bafa34cffa0c5",
+  "title": "MAMMOTH",
+  "attribution": "\"MAMMOTH\" by seth the yutyrannus (https://sketchfab.com/3d-models/mammoth-5e0a1d6bb8a74c0f906bafa34cffa0c5) is licensed under CC BY 4.0"
+ },
+ {
+  "key": "rex",
+  "file": "song-rex.glb",
+  "speciesId": "khung-long-bao-chua",
+  "forward": "+z",
+  "tris": 15998,
+  "sizeKB": 353,
+  "animations": [],
+  "author": "Marcel Schanz",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/tyrant-king-tyrannosaurus-6465a297fa784598adc49f6e0042d449",
+  "title": "Tyrant King - Tyrannosaurus",
+  "attribution": "\"Tyrant King - Tyrannosaurus\" by Marcel Schanz (https://sketchfab.com/3d-models/tyrant-king-tyrannosaurus-6465a297fa784598adc49f6e0042d449) is licensed under CC BY 4.0"
+ },
+ {
+  "key": "smilodon",
+  "file": "song-smilodon.glb",
+  "speciesId": "ho-rang-kiem",
+  "forward": "-z",
+  "tris": 6706,
+  "sizeKB": 300,
+  "animations": [
+   "Layout",
+   "Trot"
+  ],
+  "author": "seth the yutyrannus",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/sabre-2610092060b24576a85e6cfaa558dd39",
+  "title": "SABRE",
+  "attribution": "\"SABRE\" by seth the yutyrannus (https://sketchfab.com/3d-models/sabre-2610092060b24576a85e6cfaa558dd39) is licensed under CC BY 4.0"
+ },
+ {
+  "key": "trice",
+  "file": "song-trice.glb",
+  "speciesId": "tam-giac-ba-sung",
+  "forward": "+z",
+  "tris": 12000,
+  "sizeKB": 136,
+  "animations": [],
+  "author": "wojciechmiedziocha",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/triceratops-dinosaur-87527079bad44917ab1b98a456b46c7e",
+  "title": "Triceratops dinosaur",
+  "attribution": "\"Triceratops dinosaur\" by wojciechmiedziocha (https://sketchfab.com/3d-models/triceratops-dinosaur-87527079bad44917ab1b98a456b46c7e) is licensed under CC BY 4.0"
+ }
+]

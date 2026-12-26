@@ -1,0 +1,1031 @@
+[
+ {
+  "speciesId": "bach-tuoc-dumbo",
+  "file": "bach-tuoc-dumbo.glb",
+  "tris": 20000,
+  "sizeKB": 102,
+  "animations": [],
+  "size": [
+   3.787,
+   1.952,
+   4.118
+  ],
+  "scale": 0.04857,
+  "forward": "+z",
+  "scaleMeters": 0.2,
+  "author": "APO",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/opisthoteuthidae-dumbo-octopus-b798bba56507441fb9abf959128f5f26",
+  "title": "Opisthoteuthidae / Dumbo Octopus",
+  "attribution": "\"Opisthoteuthidae / Dumbo Octopus\" by APO (https://sketchfab.com/3d-models/opisthoteuthidae-dumbo-octopus-b798bba56507441fb9abf959128f5f26) is licensed under CC BY 4.0"
+ },
+ {
+  "speciesId": "bach-tuoc-thuong",
+  "file": "bach-tuoc-thuong.glb",
+  "tris": 19988,
+  "sizeKB": 430,
+  "animations": [],
+  "size": [
+   0.83,
+   0.84,
+   0.979
+  ],
+  "scale": 1.02145,
+  "forward": "+z",
+  "scaleMeters": 1,
+  "author": "Pigcraft",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/octopus-with-textured-reddish-brown-skin-a6e8afbc35604438bbd4fba04e866025",
+  "title": "Octopus with Textured Reddish-Brown Skin",
+  "attribution": "\"Octopus with Textured Reddish-Brown Skin\" by Pigcraft (https://sketchfab.com/3d-models/octopus-with-textured-reddish-brown-skin-a6e8afbc35604438bbd4fba04e866025) is licensed under CC BY 4.0"
+ },
+ {
+  "speciesId": "bo-bien",
+  "file": "bo-bien.glb",
+  "tris": 19994,
+  "sizeKB": 104,
+  "animations": [],
+  "size": [
+   2.833,
+   3.202,
+   6.921
+  ],
+  "scale": 0.433446,
+  "forward": "+z",
+  "scaleMeters": 3,
+  "author": "Ian Christopher",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/dugong-sea-cow-17bdf341fcc047888935f67a05dd2fea",
+  "title": "Dugong (Sea Cow)",
+  "attribution": "\"Dugong (Sea Cow)\" by Ian Christopher (https://sketchfab.com/3d-models/dugong-sea-cow-17bdf341fcc047888935f67a05dd2fea) is licensed under CC BY 4.0",
+  "sizeRaw": [
+   2.833,
+   3.202,
+   6.921
+  ]
+ },
+ {
+  "speciesId": "ca-ba-chan",
+  "file": "ca-ba-chan.glb",
+  "tris": 20000,
+  "sizeKB": 387,
+  "animations": [],
+  "size": [
+   1.041,
+   1.994,
+   1.708
+  ],
+  "scale": 0.17554,
+  "forward": "+z",
+  "scaleMeters": 0.35,
+  "author": "Rizz-mo-paddlefish",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/tripod-fish-remake-162f7c2b63254d9e9952e5216f25c0ef",
+  "title": "Tripod fish remake",
+  "attribution": "\"Tripod fish remake\" by Rizz-mo-paddlefish (https://sketchfab.com/3d-models/tripod-fish-remake-162f7c2b63254d9e9952e5216f25c0ef) is licensed under CC BY 4.0",
+  "sizeRaw": [
+   1.041,
+   1.994,
+   1.708
+  ]
+ },
+ {
+  "speciesId": "ca-bo-lieu",
+  "file": "ca-bo-lieu.glb",
+  "tris": 19998,
+  "sizeKB": 883,
+  "animations": [],
+  "size": [
+   13.79,
+   8.288,
+   10.478
+  ],
+  "scale": 0.021754,
+  "forward": "-x",
+  "scaleMeters": 0.3,
+  "author": "ffish.asia / floraZia.com",
+  "license": "CC0",
+  "sourceUrl": "https://sketchfab.com/3d-models/cc0-luna-lionfish-pterois-lunulata-701f33ba0db84058900232bf7ee91fec",
+  "title": "CC0 ミノカサゴ 🐟 Luna Lionfish, Pterois lunulata",
+  "attribution": "\"CC0 ミノカサゴ 🐟 Luna Lionfish, Pterois lunulata\" by ffish.asia / floraZia.com (https://sketchfab.com/3d-models/cc0-luna-lionfish-pterois-lunulata-701f33ba0db84058900232bf7ee91fec) is licensed under CC0",
+  "sizeRaw": [
+   13.79,
+   8.288,
+   10.478
+  ]
+ },
+ {
+  "speciesId": "ca-chuot-vuc",
+  "file": "ca-chuot-vuc.glb",
+  "tris": 20000,
+  "sizeKB": 506,
+  "animations": [],
+  "size": [
+   11.856,
+   2.024,
+   1.646
+  ],
+  "scale": 0.050607,
+  "forward": "-x",
+  "scaleMeters": 0.6,
+  "author": "ffish.asia / floraZia.com",
+  "license": "CC0",
+  "sourceUrl": "https://sketchfab.com/3d-models/cc0-japanese-grenadier-c-japonicus-79180aa694b54651bfa459625ab83c22",
+  "title": "CC0 トウジン 🐟 Japanese Grenadier, C. japonicus",
+  "attribution": "\"CC0 トウジン 🐟 Japanese Grenadier, C. japonicus\" by ffish.asia / floraZia.com (https://sketchfab.com/3d-models/cc0-japanese-grenadier-c-japonicus-79180aa694b54651bfa459625ab83c22) is licensed under CC0",
+  "sizeRaw": [
+   11.856,
+   2.024,
+   1.646
+  ]
+ },
+ {
+  "speciesId": "ca-den-long",
+  "file": "ca-den-long.glb",
+  "tris": 2028,
+  "sizeKB": 258,
+  "animations": [
+   "Armature|AnglerFishBitingOne",
+   "Armature|AnglerFishBitingTwo",
+   "Armature|AnglerFishDefualt"
+  ],
+  "size": [
+   72.712,
+   73.119,
+   90.713
+  ],
+  "scale": 0.002434,
+  "forward": "+z",
+  "scaleMeters": 0.5,
+  "author": "RickStikkelorum",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/weird-deepsea-anglerfish-3085eefe0bb348d89902cd51e7e91f05",
+  "title": "Weird deepsea anglerfish",
+  "attribution": "\"Weird deepsea anglerfish\" by RickStikkelorum (https://sketchfab.com/3d-models/weird-deepsea-anglerfish-3085eefe0bb348d89902cd51e7e91f05) is licensed under CC BY 4.0",
+  "sizeRaw": [
+   120.12,
+   197.34,
+   205.46
+  ]
+ },
+ {
+  "speciesId": "ca-duoi-manta",
+  "file": "ca-duoi-manta.glb",
+  "tris": 20000,
+  "sizeKB": 230,
+  "animations": [],
+  "size": [
+   1.899,
+   0.341,
+   1.489
+  ],
+  "scale": 2.63301,
+  "forward": "+z",
+  "scaleMeters": 5,
+  "author": "Fayer Wildlife 3D",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/giant-oceanic-manta-ray-cee021520e274e2f90f0de23728b698b",
+  "title": "Giant oceanic manta ray",
+  "attribution": "\"Giant oceanic manta ray\" by Fayer Wildlife 3D (https://sketchfab.com/3d-models/giant-oceanic-manta-ray-cee021520e274e2f90f0de23728b698b) is licensed under CC BY 4.0"
+ },
+ {
+  "speciesId": "ca-he",
+  "file": "ca-he.glb",
+  "tris": 1605,
+  "sizeKB": 179,
+  "animations": [
+   "swim cycle"
+  ],
+  "size": [
+   0.385,
+   1.011,
+   2
+  ],
+  "scale": 0.028653,
+  "forward": "-z",
+  "scaleMeters": 0.1,
+  "author": "kenchoo",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/clownfish-e6db2c191bf346398087ba27de9b8a0a",
+  "title": "Clownfish",
+  "attribution": "\"Clownfish\" by kenchoo (https://sketchfab.com/3d-models/clownfish-e6db2c191bf346398087ba27de9b8a0a) is licensed under CC BY 4.0",
+  "sizeRaw": [
+   0.69,
+   1.77,
+   3.49
+  ]
+ },
+ {
+  "speciesId": "ca-heo-mui-chai",
+  "file": "ca-heo-mui-chai.glb",
+  "tris": 19998,
+  "sizeKB": 278,
+  "animations": [
+   "Swim"
+  ],
+  "size": [
+   0.627,
+   2,
+   0.664
+  ],
+  "scale": 0.01113,
+  "forward": "+z",
+  "scaleMeters": 3,
+  "author": "popcornbag",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/bottlenose-dolphin-4bb04fa58d6846938e07bb38507e3f3a",
+  "title": "Bottlenose Dolphin",
+  "attribution": "\"Bottlenose Dolphin\" by popcornbag (https://sketchfab.com/3d-models/bottlenose-dolphin-4bb04fa58d6846938e07bb38507e3f3a) is licensed under CC BY 4.0",
+  "sizeRaw": [
+   84.45,
+   91.93,
+   269.54
+  ]
+ },
+ {
+  "speciesId": "ca-map-ran",
+  "file": "ca-map-ran.glb",
+  "tris": 6228,
+  "sizeKB": 181,
+  "animations": [
+   "Take 001"
+  ],
+  "size": [
+   0.02,
+   0.02,
+   0.02
+  ],
+  "scale": 15,
+  "forward": "+x",
+  "scaleMeters": 1.8,
+  "author": "SharkModelzCreator",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/reef-shark-83449421d95e4914bfb1109736aadbd7",
+  "title": "Reef shark",
+  "attribution": "\"Reef shark\" by SharkModelzCreator (https://sketchfab.com/3d-models/reef-shark-83449421d95e4914bfb1109736aadbd7) is licensed under CC BY 4.0",
+  "sizeRaw": [
+   0.12,
+   0.03,
+   0.04
+  ]
+ },
+ {
+  "speciesId": "ca-map-trang",
+  "file": "ca-map-trang.glb",
+  "tris": 19999,
+  "sizeKB": 273,
+  "animations": [],
+  "size": [
+   10.889,
+   8.594,
+   22.298
+  ],
+  "scale": 0.22423,
+  "forward": "+z",
+  "scaleMeters": 5,
+  "author": "BlueMesh",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/great-white-shark-81a4f1debeab45dc84a6a1d0ddff3002",
+  "title": "Great White Shark",
+  "attribution": "\"Great White Shark\" by BlueMesh (https://sketchfab.com/3d-models/great-white-shark-81a4f1debeab45dc84a6a1d0ddff3002) is licensed under CC BY 4.0"
+ },
+ {
+  "speciesId": "ca-ngua-kuda",
+  "file": "ca-ngua-kuda.glb",
+  "tris": 20000,
+  "sizeKB": 609,
+  "animations": [
+   "Animation"
+  ],
+  "size": [
+   0.307,
+   1.979,
+   1.056
+  ],
+  "scale": 0.165627,
+  "forward": "+z",
+  "scaleMeters": 0.3,
+  "author": "kenchoo",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/seahorse-sf-a803bd39df534becb587453c27a0a9a9",
+  "title": "Seahorse Sf",
+  "attribution": "\"Seahorse Sf\" by kenchoo (https://sketchfab.com/3d-models/seahorse-sf-a803bd39df534becb587453c27a0a9a9) is licensed under CC BY 4.0",
+  "sizeRaw": [
+   0.281,
+   1.811,
+   0.966
+  ]
+ },
+ {
+  "speciesId": "ca-nuot-chung",
+  "file": "ca-nuot-chung.glb",
+  "tris": 20000,
+  "sizeKB": 102,
+  "animations": [],
+  "size": [
+   0.108,
+   0.142,
+   0.905
+  ],
+  "scale": 1.105007,
+  "forward": "+z",
+  "scaleMeters": 1,
+  "author": "SpaceGolby",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/gulper-eel-eurypharynx-pelecanoides-fbae0106acab48f4869141df9d8c37da",
+  "title": "Gulper Eel (Eurypharynx pelecanoides)",
+  "attribution": "\"Gulper Eel (Eurypharynx pelecanoides)\" by SpaceGolby (https://sketchfab.com/3d-models/gulper-eel-eurypharynx-pelecanoides-fbae0106acab48f4869141df9d8c37da) is licensed under CC BY 4.0",
+  "sizeRaw": [
+   0.108,
+   0.142,
+   0.905
+  ]
+ },
+ {
+  "speciesId": "ca-oc-kermadec",
+  "file": "ca-oc-kermadec-dung.glb",
+  "procedural": true,
+  "tris": 19072,
+  "sizeKB": 414,
+  "animations": [],
+  "size": [
+   1.012,
+   0.247,
+   0.278
+  ],
+  "forward": "+x",
+  "scale": 0.25692,
+  "scaleMeters": 0.26,
+  "title": "Cá ốc (mô hình minh hoạ dựng theo mô tả)",
+  "author": "NightPlay",
+  "license": "tự dựng",
+  "sourceUrl": ""
+ },
+ {
+  "speciesId": "ca-oc-mariana",
+  "file": "ca-oc-mariana-dung.glb",
+  "procedural": true,
+  "tris": 19072,
+  "sizeKB": 414,
+  "animations": [],
+  "size": [
+   1.012,
+   0.271,
+   0.297
+  ],
+  "forward": "+x",
+  "scale": 0.22727,
+  "scaleMeters": 0.23,
+  "title": "Cá ốc (mô hình minh hoạ dựng theo mô tả)",
+  "author": "NightPlay",
+  "license": "tự dựng",
+  "sourceUrl": ""
+ },
+ {
+  "speciesId": "ca-ran-viper",
+  "file": "ca-ran-viper.glb",
+  "tris": 2324,
+  "sizeKB": 196,
+  "animations": [
+   "Take 001"
+  ],
+  "size": [
+   0.02,
+   0.02,
+   0.017
+  ],
+  "scale": 2.208745,
+  "forward": "-x",
+  "scaleMeters": 0.3,
+  "author": "redsonder1000",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/pacific-viperfish-21368fef466343b4b9d0ca11f2cff468",
+  "title": "Pacific Viperfish",
+  "attribution": "\"Pacific Viperfish\" by redsonder1000 (https://sketchfab.com/3d-models/pacific-viperfish-21368fef466343b4b9d0ca11f2cff468) is licensed under CC BY 4.0",
+  "sizeRaw": [
+   0.136,
+   0.072,
+   0.03
+  ]
+ },
+ {
+  "speciesId": "ca-rang-nanh",
+  "file": "ca-rang-nanh.glb",
+  "tris": 16939,
+  "sizeKB": 228,
+  "animations": [],
+  "size": [
+   0.295,
+   0.512,
+   1.045
+  ],
+  "scale": 0.143508,
+  "forward": "+z",
+  "scaleMeters": 0.15,
+  "author": "TheMonsterHighFan2002",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/common-fangtooth-c9baec71befa4c73bd250d1bf433ff59",
+  "title": "Common Fangtooth",
+  "attribution": "\"Common Fangtooth\" by TheMonsterHighFan2002 (https://sketchfab.com/3d-models/common-fangtooth-c9baec71befa4c73bd250d1bf433ff59) is licensed under CC BY 4.0",
+  "sizeRaw": [
+   0.295,
+   0.512,
+   1.045
+  ]
+ },
+ {
+  "speciesId": "ca-thien-than",
+  "file": "ca-thien-than.glb",
+  "tris": 19998,
+  "sizeKB": 523,
+  "animations": [],
+  "size": [
+   0.184,
+   0.108,
+   0.074
+  ],
+  "scale": 2.171488,
+  "forward": "-x",
+  "scaleMeters": 0.4,
+  "author": "ffish.asia / floraZia.com",
+  "license": "CC0",
+  "sourceUrl": "https://sketchfab.com/3d-models/cc0-blue-striped-angelfish-a5c0bb6877184e698c1992e5ce1a69d0",
+  "title": "CC0 キンチャクダイ 🐟 Blue-striped Angelfish",
+  "attribution": "\"CC0 キンチャクダイ 🐟 Blue-striped Angelfish\" by ffish.asia / floraZia.com (https://sketchfab.com/3d-models/cc0-blue-striped-angelfish-a5c0bb6877184e698c1992e5ce1a69d0) is licensed under CC0; repainted with the emperor angelfish pattern",
+  "sizeRaw": [
+   0.184,
+   0.108,
+   0.074
+  ]
+ },
+ {
+  "speciesId": "ca-voi-lung-gu",
+  "file": "ca-voi-lung-gu.glb",
+  "tris": 6592,
+  "sizeKB": 219,
+  "animations": [
+   "Take 001"
+  ],
+  "size": [
+   2,
+   0.634,
+   1.222
+  ],
+  "scale": 0.506146,
+  "forward": "-x",
+  "scaleMeters": 14,
+  "author": "Connlan_Immure",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/humpback-whale-idle-bd64878acb0844b2be796ee91855c69e",
+  "title": "Humpback Whale (Idle)",
+  "attribution": "\"Humpback Whale (Idle)\" by Connlan_Immure (https://sketchfab.com/3d-models/humpback-whale-idle-bd64878acb0844b2be796ee91855c69e) is licensed under CC BY 4.0",
+  "sizeRaw": [
+   27.66,
+   6.17,
+   9.4
+  ]
+ },
+ {
+  "speciesId": "ca-voi-nha-tang",
+  "file": "ca-voi-nha-tang.glb",
+  "tris": 20000,
+  "sizeKB": 354,
+  "animations": [
+   "Armature|ArmatureAction",
+   "Armature|ArmatureAction.001"
+  ],
+  "size": [
+   0.451,
+   2,
+   0.344
+  ],
+  "scale": 8,
+  "forward": "+z",
+  "scaleMeters": 16,
+  "author": "Anees Animates",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/animated-sperm-whale-3076676b30294c119ec2065c3bf3dc47",
+  "title": "Animated Sperm Whale",
+  "attribution": "\"Animated Sperm Whale\" by Anees Animates (https://sketchfab.com/3d-models/animated-sperm-whale-3076676b30294c119ec2065c3bf3dc47) is licensed under CC BY 4.0"
+ },
+ {
+  "speciesId": "ca-voi-sat-orca",
+  "file": "ca-voi-sat-orca.glb",
+  "tris": 3072,
+  "sizeKB": 53,
+  "animations": [
+   "Take 001"
+  ],
+  "size": [
+   1.05,
+   0.797,
+   2
+  ],
+  "scale": 0.007799,
+  "forward": "+z",
+  "scaleMeters": 7,
+  "author": "Trouvaille",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/killer-whale-63b680d7e58f463a9868ed7bf163094a",
+  "title": "Killer Whale",
+  "attribution": "\"Killer Whale\" by Trouvaille (https://sketchfab.com/3d-models/killer-whale-63b680d7e58f463a9868ed7bf163094a) is licensed under CC BY 4.0",
+  "sizeRaw": [
+   470.579,
+   397.917,
+   897.552
+  ]
+ },
+ {
+  "speciesId": "ca-voi-xanh",
+  "file": "ca-voi-xanh.glb",
+  "tris": 2424,
+  "sizeKB": 398,
+  "animations": [
+   "Swimming"
+  ],
+  "size": [
+   283.408,
+   130.799,
+   573.194
+  ],
+  "scale": 0.017194,
+  "forward": "+z",
+  "scaleMeters": 25,
+  "author": "Bohdan Lvov",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/blue-whale-textured-d24d19021c724c3a9134eebcb76b0e0f",
+  "title": "Blue Whale - Textured",
+  "attribution": "\"Blue Whale - Textured\" by Bohdan Lvov (https://sketchfab.com/3d-models/blue-whale-textured-d24d19021c724c3a9134eebcb76b0e0f) is licensed under CC BY 4.0",
+  "sizeRaw": [
+   699.2,
+   378.13,
+   1454.02
+  ]
+ },
+ {
+  "speciesId": "chim-canh-cut",
+  "file": "chim-canh-cut.glb",
+  "tris": 4124,
+  "sizeKB": 708,
+  "animations": [
+   "Bray",
+   "Idle",
+   "Penguin swim",
+   "Preen",
+   "Shake",
+   "Sit1",
+   "Sleep",
+   "Walk"
+  ],
+  "size": [
+   0.11,
+   0.085,
+   0.11
+  ],
+  "scale": 2.55814,
+  "forward": "+z",
+  "scaleMeters": 1.1,
+  "author": "Major",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/african-penguin-spheniscus-demersus-low-poly-9e59070815fe451d93398e2ebdb9bb92",
+  "title": "African penguin (Spheniscus demersus) Low poly",
+  "attribution": "\"African penguin (Spheniscus demersus) Low poly\" by Major (https://sketchfab.com/3d-models/african-penguin-spheniscus-demersus-low-poly-9e59070815fe451d93398e2ebdb9bb92) is licensed under CC BY 4.0",
+  "sizeRaw": [
+   0.34,
+   0.43,
+   0.3
+  ]
+ },
+ {
+  "speciesId": "chim-canh-cut-adelie",
+  "file": "chim-canh-cut-adelie.glb",
+  "tris": 15724,
+  "sizeKB": 268,
+  "animations": [
+   "Take 01"
+  ],
+  "size": [
+   0.02,
+   0.017,
+   0.02
+  ],
+  "scale": 0.980743,
+  "forward": "+z",
+  "scaleMeters": 0.7,
+  "author": "heydotory",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/walking-adelie-penguin-09178de5f7634a7d904716bd14ac1be0",
+  "title": "Walking Adelie Penguin",
+  "attribution": "\"Walking Adelie Penguin\" by heydotory (https://sketchfab.com/3d-models/walking-adelie-penguin-09178de5f7634a7d904716bd14ac1be0) is licensed under CC BY 4.0",
+  "sizeRaw": [
+   0.688,
+   0.714,
+   0.607
+  ]
+ },
+ {
+  "speciesId": "chim-canh-cut-hoang-de",
+  "file": "chim-canh-cut-hoang-de.glb",
+  "tris": 19999,
+  "sizeKB": 250,
+  "animations": [],
+  "size": [
+   12.937,
+   36.144,
+   14.287
+  ],
+  "scale": 0.0332,
+  "forward": "+z",
+  "scaleMeters": 1.2,
+  "author": "darwinmuseum.ru",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/emperor-penguin-c698d3e3f4564103a7bbf1ce4b9fdf3e",
+  "title": "Пингвин императорский | Emperor penguin",
+  "attribution": "\"Пингвин императорский | Emperor penguin\" by darwinmuseum.ru (https://sketchfab.com/3d-models/emperor-penguin-c698d3e3f4564103a7bbf1ce4b9fdf3e) is licensed under CC BY 4.0"
+ },
+ {
+  "speciesId": "giun-ong-khong-lo",
+  "file": "giun-ong-khong-lo.glb",
+  "tris": 19990,
+  "sizeKB": 273,
+  "animations": [],
+  "size": [
+   295.638,
+   275.906,
+   349.506
+  ],
+  "scale": 0.004292,
+  "forward": "+z",
+  "scaleMeters": 1.5,
+  "author": "Scientart",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/riftia-pachyptila-7ed57202b36843c08b2340bd8ac50442",
+  "title": "Riftia pachyptila",
+  "attribution": "\"Riftia pachyptila\" by Scientart (https://sketchfab.com/3d-models/riftia-pachyptila-7ed57202b36843c08b2340bd8ac50442) is licensed under CC BY 4.0",
+  "sizeRaw": [
+   295.638,
+   275.906,
+   349.506
+  ]
+ },
+ {
+  "speciesId": "hai-cau",
+  "file": "hai-cau.glb",
+  "tris": 9537,
+  "sizeKB": 52,
+  "animations": [],
+  "size": [
+   4.137,
+   2.613,
+   8.67
+  ],
+  "scale": 0.461361,
+  "forward": "+z",
+  "scaleMeters": 4,
+  "author": "jessiekb",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/elephant-seal-model-214f1b2442974b92b95b5faf9de04c25",
+  "title": "Elephant Seal Model",
+  "attribution": "\"Elephant Seal Model\" by jessiekb (https://sketchfab.com/3d-models/elephant-seal-model-214f1b2442974b92b95b5faf9de04c25) is licensed under CC BY 4.0",
+  "sizeRaw": [
+   4.14,
+   2.61,
+   8.67
+  ]
+ },
+ {
+  "speciesId": "hai-cau-bao",
+  "file": "hai-cau-bao.glb",
+  "tris": 19993,
+  "sizeKB": 352,
+  "animations": [],
+  "size": [
+   0.603,
+   0.477,
+   2
+  ],
+  "scale": 1.5,
+  "forward": "-z",
+  "scaleMeters": 3,
+  "author": "Grace Belt",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/leopard-seal-3f4a2090598b4741ac38e0d255ece191",
+  "title": "Leopard Seal",
+  "attribution": "\"Leopard Seal\" by Grace Belt (https://sketchfab.com/3d-models/leopard-seal-3f4a2090598b4741ac38e0d255ece191) is licensed under CC BY 4.0",
+  "sizeRaw": [
+   0.603,
+   0.477,
+   2
+  ]
+ },
+ {
+  "speciesId": "hai-cau-weddell",
+  "file": "hai-cau-weddell.glb",
+  "tris": 12280,
+  "sizeKB": 137,
+  "animations": [],
+  "size": [
+   8.44,
+   2.413,
+   1.471
+  ],
+  "scale": 0.355441,
+  "forward": "+x",
+  "scaleMeters": 3,
+  "author": "igor-lir",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/aniamted-seal-28d9c15e455b4bbca3843ca1a3629b76",
+  "title": "Aniamted Seal",
+  "attribution": "\"Aniamted Seal\" by igor-lir (https://sketchfab.com/3d-models/aniamted-seal-28d9c15e455b4bbca3843ca1a3629b76) is licensed under CC BY 4.0",
+  "sizeRaw": [
+   8.44,
+   2.413,
+   1.471
+  ]
+ },
+ {
+  "speciesId": "hai-quy",
+  "file": "hai-quy.glb",
+  "tris": 19999,
+  "sizeKB": 632,
+  "animations": [],
+  "size": [
+   1.682,
+   1.356,
+   1.676
+  ],
+  "scale": 0.178571,
+  "forward": "+z",
+  "scaleMeters": 0.3,
+  "author": "stefanorivera",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/blue-sea-anemone-l-f2542a8681584d048e515c660e6866fe",
+  "title": "Blue Sea Anemone L",
+  "attribution": "\"Blue Sea Anemone L\" by stefanorivera (https://sketchfab.com/3d-models/blue-sea-anemone-l-f2542a8681584d048e515c660e6866fe) is licensed under CC BY 4.0",
+  "sizeRaw": [
+   1.68,
+   1.36,
+   1.68
+  ]
+ },
+ {
+  "speciesId": "muc-khong-lo",
+  "file": "muc-khong-lo.glb",
+  "tris": 19988,
+  "sizeKB": 1111,
+  "animations": [
+   "eyeballing",
+   "Eyes blink L",
+   "Eyes blink R",
+   "flapper",
+   "Idle"
+  ],
+  "size": [
+   1.046,
+   1.046,
+   0.907
+  ],
+  "scale": 2.037351,
+  "forward": "+x",
+  "scaleMeters": 12,
+  "author": "Ethan",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/giant-squid-creature-b8b1738f406749aa8ffd53f7ac84132c",
+  "title": "Giant Squid Creature",
+  "attribution": "\"Giant Squid Creature\" by Ethan (https://sketchfab.com/3d-models/giant-squid-creature-b8b1738f406749aa8ffd53f7ac84132c) is licensed under CC BY 4.0",
+  "sizeRaw": [
+   3.15,
+   5.89,
+   2.86
+  ]
+ },
+ {
+  "speciesId": "muc-khong-lo-that",
+  "file": "muc-khong-lo-that.glb",
+  "tris": 2510,
+  "sizeKB": 70,
+  "animations": [],
+  "size": [
+   1501.138,
+   3644.237,
+   6896.771
+  ],
+  "scale": 0.00174,
+  "forward": "+z",
+  "scaleMeters": 12,
+  "author": "caplazavrmem",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/giant-squid-65067ab00ce04f0ba10bcc04a0b1da1b",
+  "title": "Кальмар giant squid",
+  "attribution": "\"Кальмар giant squid\" by caplazavrmem (https://sketchfab.com/3d-models/giant-squid-65067ab00ce04f0ba10bcc04a0b1da1b) is licensed under CC BY 4.0",
+  "sizeRaw": [
+   1501.138,
+   3644.237,
+   6896.771
+  ]
+ },
+ {
+  "speciesId": "muc-ma-ca-rong",
+  "file": "muc-ma-ca-rong.glb",
+  "tris": 10164,
+  "sizeKB": 47,
+  "animations": [],
+  "size": [
+   9.661,
+   9.333,
+   5.2
+  ],
+  "scale": 0.031053,
+  "forward": "+x",
+  "scaleMeters": 0.3,
+  "author": "Gabriel Fontenelle",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/squid-8ad9904e278948feb61e9db1bf399263",
+  "title": "Squid",
+  "attribution": "\"Squid\" by Gabriel Fontenelle (https://sketchfab.com/3d-models/squid-8ad9904e278948feb61e9db1bf399263) is licensed under CC BY 4.0",
+  "sizeRaw": [
+   9.661,
+   9.333,
+   5.2
+  ]
+ },
+ {
+  "speciesId": "rai-ca-bien",
+  "file": "rai-ca-bien.glb",
+  "tris": 20000,
+  "sizeKB": 318,
+  "animations": [],
+  "size": [
+   28.845,
+   20.566,
+   8.388
+  ],
+  "scale": 0.04507,
+  "forward": "+x",
+  "scaleMeters": 1.3,
+  "author": "BlackCat1677",
+  "license": "CC BY-SA 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/sea-otter-rigged-0329459fe5154ac289c92e37f6a6acfb",
+  "title": "Sea Otter (Rigged)",
+  "attribution": "\"Sea Otter (Rigged)\" by BlackCat1677 (https://sketchfab.com/3d-models/sea-otter-rigged-0329459fe5154ac289c92e37f6a6acfb) is licensed under CC BY-SA 4.0"
+ },
+ {
+  "speciesId": "rua-bien-xanh",
+  "file": "rua-bien-xanh.glb",
+  "tris": 16218,
+  "sizeKB": 416,
+  "animations": [
+   "SeaTurtle Rig"
+  ],
+  "size": [
+   0.014,
+   0.036,
+   0.036
+  ],
+  "scale": 0.483871,
+  "forward": "+x",
+  "scaleMeters": 1.2,
+  "author": "kenchoo",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/sea-turtle-lowpoly-animated-ea29d144296245c4bab3484575f2ffca",
+  "title": "Sea Turtle Lowpoly Animated",
+  "attribution": "\"Sea Turtle Lowpoly Animated\" by kenchoo (https://sketchfab.com/3d-models/sea-turtle-lowpoly-animated-ea29d144296245c4bab3484575f2ffca) is licensed under CC BY 4.0",
+  "sizeRaw": [
+   2.48,
+   1.03,
+   2.06
+  ]
+ },
+ {
+  "speciesId": "rua-do-mi",
+  "file": "rua-do-mi.glb",
+  "tris": 1684,
+  "sizeKB": 147,
+  "animations": [
+   "Armature|ArmatureAction.002"
+  ],
+  "size": [
+   1.744,
+   1.744,
+   0.74
+  ],
+  "scale": 0.845312,
+  "forward": "-z",
+  "scaleMeters": 0.9,
+  "author": "lucas B.",
+  "license": "CC BY-SA 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/hawksbill-turtle-eretmochelys-imbricata-947dd035e4f442e0a3ce761024a77093",
+  "title": "hawksbill turtle (Eretmochelys imbricata) (đã chỉnh màu / recoloured)",
+  "attribution": "\"hawksbill turtle (Eretmochelys imbricata)\" by lucas B. (https://sketchfab.com/3d-models/hawksbill-turtle-eretmochelys-imbricata-947dd035e4f442e0a3ce761024a77093) is licensed under CC BY-SA 4.0, đã chỉnh màu (recoloured), chia sẻ cùng CC BY-SA 4.0",
+  "sizeRaw": [
+   1.065,
+   0.335,
+   0.973
+  ]
+ },
+ {
+  "speciesId": "san-ho",
+  "file": "san-ho.glb",
+  "tris": 19994,
+  "sizeKB": 938,
+  "animations": [],
+  "size": [
+   0.095,
+   0.17,
+   0.038
+  ],
+  "scale": 1.764706,
+  "forward": "+x",
+  "scaleMeters": 0.3,
+  "author": "The Smithsonian Institution",
+  "license": "CC0",
+  "sourceUrl": "https://sketchfab.com/3d-models/stylaster-sanguineus-4f1ddd8352944d16bf3b821b3e71b473",
+  "title": "Stylaster sanguineus",
+  "attribution": "\"Stylaster sanguineus\" by The Smithsonian Institution (https://sketchfab.com/3d-models/stylaster-sanguineus-4f1ddd8352944d16bf3b821b3e71b473) is licensed under CC0",
+  "sizeRaw": [
+   0.09,
+   0.17,
+   0.04
+  ]
+ },
+ {
+  "speciesId": "sua",
+  "file": "sua.glb",
+  "tris": 12256,
+  "sizeKB": 1460,
+  "animations": [
+   "Object_0"
+  ],
+  "size": [
+   3.923,
+   3.921,
+   3.932
+  ],
+  "scale": 0.048077,
+  "forward": "+x",
+  "scaleMeters": 0.3,
+  "author": "n-",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/jellyfish-003-7ef761c3eb2143b6a7178ddfb97e9e88",
+  "title": "Jellyfish_003",
+  "attribution": "\"Jellyfish_003\" by n- (https://sketchfab.com/3d-models/jellyfish-003-7ef761c3eb2143b6a7178ddfb97e9e88) is licensed under CC BY 4.0",
+  "sizeRaw": [
+   6.24,
+   6.13,
+   5.83
+  ]
+ },
+ {
+  "speciesId": "tao-be-khong-lo",
+  "file": "tao-be-khong-lo.glb",
+  "tris": 19946,
+  "sizeKB": 937,
+  "animations": [
+   "Breathing"
+  ],
+  "size": [
+   0.315,
+   0.061,
+   0.097
+  ],
+  "scale": 143.00819,
+  "forward": "+x",
+  "scaleMeters": 45,
+  "spanMeters": 45,
+  "built": false,
+  "author": "cswindley",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/kelp-with-animation-22f71d83535c41c1bfa12b2d3e64af0e",
+  "url": "https://sketchfab.com/3d-models/kelp-with-animation-22f71d83535c41c1bfa12b2d3e64af0e",
+  "title": "Kelp with animation",
+  "modified": true,
+  "attribution": "\"Kelp with animation\" by cswindley (https://sketchfab.com/3d-models/kelp-with-animation-22f71d83535c41c1bfa12b2d3e64af0e) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)",
+  "note": "Mô hình minh hoạ tảo bẹ khổng lồ (cây non, thu nhỏ).",
+  "noteEn": "Illustrative giant kelp model (a young plant)."
+ },
+ {
+  "speciesId": "tho-lan",
+  "file": "tho-lan.glb",
+  "tris": 19990,
+  "sizeKB": 739,
+  "animations": [],
+  "size": [
+   1.79,
+   1.745,
+   0.787
+  ],
+  "scale": 0.977387,
+  "forward": "+z",
+  "scaleMeters": 1.75,
+  "author": "turelljc",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/scuba-diver-3cffae9b572d4506b3025e29d6ff068c",
+  "title": "Scuba Diver",
+  "attribution": "\"Scuba Diver\" by turelljc (https://sketchfab.com/3d-models/scuba-diver-3cffae9b572d4506b3025e29d6ff068c) is licensed under CC BY 4.0",
+  "sizeRaw": [
+   1.79,
+   1.745,
+   0.787
+  ]
+ }
+]

@@ -1,0 +1,360 @@
+{
+ "_note": "Lời kể tiếng Việt. Số viết thành chữ để giọng đọc đúng. Sinh bởi scripts/daiduong/build-narration.js; đừng sửa tay.",
+ "lang": "vi",
+ "items": [
+  {
+   "id": "intro",
+   "text": "Trước mặt chúng ta là đại dương, nhìn từ trên thì chỉ thấy một màu xanh phẳng lặng trải dài. Nhưng hôm nay mình sẽ cùng bạn lặn từ mặt nước xuống tận đáy một rãnh biển sâu hơn mười nghìn mét.\n\nCàng xuống, trời càng tối và nước càng lạnh, còn cư dân ở đó thì mỗi lúc một lạ lùng hơn. Bạn sẵn sàng chưa?",
+   "doan": 1,
+   "file": "audio/vi/intro.mp3"
+  },
+  {
+   "id": "zone-sang",
+   "text": "Hành trình bắt đầu ở vùng ánh sáng, từ mặt biển xuống hai trăm mét, nơi nắng còn đủ mạnh cho tảo quang hợp. Cá hề, rùa biển, cá heo, cả cá voi đều có mặt.\n\nNước ước tính có chỗ lạnh tới âm hai độ, có chỗ ấm đến ba mươi độ. Áp suất thì còn nhẹ, nhiều nhất khoảng hai mươi mốt lần khí quyển.",
+   "doan": 1,
+   "file": "audio/vi/zone-sang.mp3"
+  },
+  {
+   "id": "zone-chang-vang",
+   "text": "Quá hai trăm mét là vùng chạng vạng, kéo đến một nghìn mét, nắng nhạt tới mức tảo không quang hợp nổi. Nước ước tính từ bốn đến hai mươi độ, áp suất tăng tới khoảng một trăm lẻ một lần khí quyển. Trong khung cảnh mờ mờ ấy có loài mực khổng lồ, mỗi con mắt của nó to như một chiếc đĩa ăn.",
+   "doan": 1,
+   "file": "audio/vi/zone-chang-vang.mp3"
+  },
+  {
+   "id": "zone-nua-dem",
+   "text": "Từ một nghìn đến bốn nghìn mét là vùng nửa đêm, không chút nắng nào lọt tới, nước ước tính chỉ từ một đến bốn độ. Áp suất khoảng bốn trăm lần khí quyển, vậy mà cá nhà táng vẫn lặn xuống săn mực. Trong bóng đen loé lên một đốm sáng, có khi là cần câu của cá quỷ đen.",
+   "doan": 1,
+   "file": "audio/vi/zone-nua-dem.mp3"
+  },
+  {
+   "id": "zone-vuc-tham",
+   "text": "Giờ ta đã ở vùng vực thẳm, sâu từ bốn nghìn đến sáu nghìn mét, bốn bề tối đen và nước chỉ chừng một đến ba độ. Áp suất lên tới khoảng sáu trăm lần khí quyển, nghe qua tưởng chẳng ai chịu nổi. Thế mà bạch tuộc Dumbo vẫn thong thả bơi trên đáy biển, khẽ vẫy đôi vây trông hệt hai cái tai voi.",
+   "doan": 1,
+   "file": "audio/vi/zone-vuc-tham.mp3"
+  },
+  {
+   "id": "zone-ranh",
+   "text": "Chặng cuối là vùng rãnh, từ sáu nghìn đến mười một nghìn mét, tối, lạnh, áp suất ước tính hơn một nghìn lần khí quyển. Bạn đoán xem ai sống nổi ở đây? Người ta đã quay được cá ốc Mariana ở tám nghìn một trăm bảy mươi tám mét, và còn bắt được giáp xác amphipod ở gần mười một nghìn mét.",
+   "doan": 1,
+   "file": "audio/vi/zone-ranh.mp3"
+  },
+  {
+   "id": "sp-ca-he-ocellaris",
+   "text": "Trên rạn san hô nông, hải quỳ đung đưa theo dòng nước, còn chú cá hề cam cứ thoải mái chui ra chui vào. Bí quyết nằm ở lớp nhầy trên da, nhờ nó mà chú không bị hải quỳ chích.\n\nĐiều bất ngờ là trong mỗi nhóm, con to nhất lại là cá cái. Ở nước mình, bạn có thể gặp chúng tại rạn san hô Nha Trang.",
+   "doan": 1,
+   "file": "audio/vi/sp-ca-he-ocellaris.mp3"
+  },
+  {
+   "id": "sp-rua-bien-xanh",
+   "text": "Trên bãi cỏ biển, một chú rùa xanh chậm rãi gặm bữa trưa, bởi đây là loài rùa biển duy nhất chuyên ăn cỏ và tảo khi đã lớn. Đến mùa sinh nở, rùa mẹ lại tìm về bãi cát gần nơi chính nó từng chui ra khỏi trứng. Ở Việt Nam, Côn Đảo là nơi rùa xanh lên đẻ.",
+   "doan": 1,
+   "file": "audio/vi/sp-rua-bien-xanh.mp3"
+  },
+  {
+   "id": "sp-manta-rif",
+   "text": "Một bóng lớn lướt trên rạn, đôi cánh vỗ nhịp nhàng như đang bay, đó là cá đuối manta. To thế nhưng nó chỉ há miệng thật rộng lọc sinh vật phù du, và không hề chích người. Lật bụng nó lên, bạn sẽ thấy những đốm riêng của từng con, giống như dấu vân tay để các nhà khoa học nhận mặt.",
+   "doan": 1,
+   "file": "audio/vi/sp-manta-rif.mp3"
+  },
+  {
+   "id": "sp-ca-heo-mui-chai",
+   "text": "Cá heo mũi chai có một cách nhìn rất lạ. Nó phát ra âm thanh rồi nghe tiếng vọng lại, thành thử đôi tai cũng làm được việc của đôi mắt.\n\nThú vị hơn nữa, mỗi con có một tiếng huýt riêng chẳng khác gì tên gọi. Dù bơi giỏi đến đâu, chúng vẫn thở bằng phổi nên phải ngoi lên mặt nước lấy hơi.",
+   "doan": 1,
+   "file": "audio/vi/sp-ca-heo-mui-chai.mp3"
+  },
+  {
+   "id": "sp-ca-voi-lung-gu",
+   "text": "Dưới làn nước xanh vang lên một khúc hát dài của chàng cá voi lưng gù. Lạ nhất là bài hát ấy không giữ nguyên, cả đàn cứ cùng nhau đổi dần giai điệu. Chúng còn đi rất xa, có đàn bơi tới khoảng tám nghìn ki lô mét mỗi chuyến, từ nơi kiếm ăn đến nơi sinh con.",
+   "doan": 1,
+   "file": "audio/vi/sp-ca-voi-lung-gu.mp3"
+  },
+  {
+   "id": "sp-ca-voi-xanh",
+   "text": "Từ xa, một thân hình dài chừng ba mươi mét hiện dần ra trong làn nước. Đó là cá voi xanh, loài động vật lớn nhất từng được biết trên Trái Đất.\n\nBất ngờ là thức ăn của nó chỉ là nhuyễn thể nhỏ xíu, con lớn nhất ăn khoảng sáu tấn mỗi ngày. Khi nó cất tiếng gọi, âm thanh truyền đi rất xa dưới nước.",
+   "doan": 1,
+   "file": "audio/vi/sp-ca-voi-xanh.mp3"
+  },
+  {
+   "id": "sp-muc-khong-lo",
+   "text": "Trong làn nước mờ tối có một con mắt rộng cỡ chiếc đĩa ăn đang mở to. Đó là mắt của mực khổng lồ, thuộc hàng lớn nhất trong thế giới động vật.\n\nTo thế mà nó giấu mình rất kỹ, mãi đến năm hai nghìn không trăm mười hai mới có người quay được nó sống ngoài tự nhiên. Một trong số ít kẻ dám săn nó là cá nhà táng.",
+   "doan": 1,
+   "file": "audio/vi/sp-muc-khong-lo.mp3"
+  },
+  {
+   "id": "sp-ca-nha-tang",
+   "text": "Hít một hơi trên mặt biển, cá nhà táng chúc cái đầu to xuống và bắt đầu chuyến đi săn. Nó thường lặn tới khoảng sáu trăm mét và nín thở đến bốn mươi lăm phút, dài cỡ một tiết học. Lúc nó ngoi lên, hãy nhìn kỹ: chỉ có một lỗ thở, lại nằm lệch sang trái đầu.",
+   "doan": 1,
+   "file": "audio/vi/sp-ca-nha-tang.mp3"
+  },
+  {
+   "id": "sp-ca-quy-den",
+   "text": "Một đốm sáng nhỏ lắc lư trong bóng tối, con mồi tò mò bơi lại mà không biết cá quỷ đen đang chờ. Chiếc cần câu ấy là của cá cái, sáng được nhờ vi khuẩn.\n\nCá đực thì bé hơn nhiều, chỉ vài xăng ti mét. Còn cá cái có miệng và bụng giãn rộng, nuốt trọn được cả con mồi rất to.",
+   "doan": 1,
+   "file": "audio/vi/sp-ca-quy-den.mp3"
+  },
+  {
+   "id": "sp-bach-tuoc-dumbo",
+   "text": "Một chú bạch tuộc nhỏ lơ lửng gần đáy, vẫy hai chiếc vây trên đầu để bơi. Trông chúng giống tai voi con Dumbo quá, thế là chú có luôn cái tên ấy.\n\nDáng hiền vậy thôi mà giỏi lặn lắm. Một chú Dumbo từng được quay ở sáu nghìn chín trăm năm mươi bảy mét trong Rãnh Java, sâu nhất trong giới bạch tuộc từng ghi nhận.",
+   "doan": 1,
+   "file": "audio/vi/sp-bach-tuoc-dumbo.mp3"
+  },
+  {
+   "id": "sp-ca-oc-mariana",
+   "text": "Sâu hơn sáu nghìn mét, nơi nước đè xuống cực mạnh, bạn có lẽ sẽ nghĩ cư dân ở đó phải bọc giáp thật dày. Vậy mà cá ốc Mariana lại có thân mềm, trong mờ, chẳng hề có vảy cứng. Trông mong manh là thế, nó vẫn thong dong bơi dưới đáy rãnh và săn những con giáp xác nhỏ để ăn.",
+   "doan": 1,
+   "file": "audio/vi/sp-ca-oc-mariana.mp3"
+  },
+  {
+   "id": "sp-amphipod-hirondellea",
+   "text": "Ở đáy Vực Challenger, sâu khoảng mười nghìn chín trăm mét, người ta bắt được giáp xác amphipod bé xíu, con lớn chỉ chừng năm xăng ti mét. Nhỏ vậy mà con vật này có một chất đặc biệt giúp nó tiêu hoá được cả những mẩu gỗ chìm từ trên cao xuống.",
+   "doan": 1,
+   "file": "audio/vi/sp-amphipod-hirondellea.mp3"
+  },
+  {
+   "id": "sp-ca-map-trang",
+   "text": "Chiếc vây lưng rẽ nước, phía dưới là cá mập trắng, một trong những loài cá săn mồi lớn nhất đại dương. Miệng nó có hàng trăm chiếc răng, chiếc nào rụng thì lại có răng mới mọc thay. Ai thấy cũng sợ, nhưng chính loài cá đáng gờm này lại đang bị đe doạ và rất cần con người bảo vệ.",
+   "doan": 1,
+   "file": "audio/vi/sp-ca-map-trang.mp3"
+  },
+  {
+   "id": "sp-ca-map-chop-den",
+   "text": "Ở vùng nước nông sát rạn san hô, thỉnh thoảng bạn thấy một chóp vây màu đen lướt qua rất nhanh. Đó là cá mập vây chóp đen, và cái tên của nó cũng từ những đầu vây sẫm màu ấy mà ra. Nghe đến cá mập thì nhiều người giật mình, thật ra loài này khá nhút nhát và hiếm khi cắn người.",
+   "doan": 1,
+   "file": "audio/vi/sp-ca-map-chop-den.mp3"
+  },
+  {
+   "id": "sp-chim-canh-cut-chau-phi",
+   "text": "Nói đến chim cánh cụt, nhiều bạn nghĩ ngay đến băng tuyết, nhưng loài này lại sống trên bờ biển Nam Phi và Namibia, và không ở nơi nào khác. Trên ngực mỗi con có những đốm đen xếp theo một kiểu riêng, giống như dấu vân tay. Đáng lo là số lượng của chúng đang giảm nhanh, nên những chú chim này rất cần được bảo vệ.",
+   "doan": 1,
+   "file": "audio/vi/sp-chim-canh-cut-chau-phi.mp3"
+  },
+  {
+   "id": "sp-rua-do-mi",
+   "text": "Giữa những khe san hô chật hẹp, một chú rùa đồi mồi đang thò cái mỏ nhọn như mỏ chim vào tìm bọt biển, món ăn chính của nó. Bộ mai vân đẹp từng khiến loài rùa này bị săn bắt rất nhiều. Ngày nay, buôn bán mai đã bị cấm trên khắp thế giới, vì đồi mồi còn lại quá ít và rất cần được bảo vệ.",
+   "doan": 1,
+   "file": "audio/vi/sp-rua-do-mi.mp3"
+  },
+  {
+   "id": "sp-manta-khong-lo",
+   "text": "Ngoài biển khơi, một đôi cánh rộng tới chừng bảy mét đang chậm rãi vỗ, đủ sức che kín cả một căn phòng lớn. Đây là cá đuối manta khổng lồ, loài đuối to nhất thế giới, vậy mà chỉ lọc những sinh vật phù du bé xíu để ăn. Nó đi rất xa theo mùa tìm thức ăn, nên những tấm lưới giăng dọc đường là mối nguy lớn.",
+   "doan": 1,
+   "file": "audio/vi/sp-manta-khong-lo.mp3"
+  },
+  {
+   "id": "sp-ca-ngua-kuda",
+   "text": "Bạn thử tìm xem, giữa đám cỏ biển có một chú cá ngựa dài cỡ cây thước kẻ đang rung chiếc vây lưng nhỏ thật nhanh để bơi. Chuyện lạ nhất nằm ở nhà cá ngựa: chính ông bố mới là người mang trứng trong túi ở bụng cho đến khi con nở. Vùng biển nước ta cũng có loài này, nhưng bị bắt nhiều nên đang ít dần.",
+   "doan": 1,
+   "file": "audio/vi/sp-ca-ngua-kuda.mp3"
+  },
+  {
+   "id": "sp-ca-bo-lieu",
+   "text": "Sọc đỏ trắng rực rỡ, vây xoè như chiếc quạt, cá sư tử thong thả bơi bên rạn đá. Bộ áo nổi bật ấy là lời nhắn \"đừng đụng vào nhé\", bởi gai trên lưng có nọc. Khi đi săn, chú xoè rộng đôi vây ngực để dồn cá nhỏ vào góc. Lạc sang Đại Tây Dương, loài này làm cá bản địa vơi đi.",
+   "doan": 1,
+   "file": "audio/vi/sp-ca-bo-lieu.mp3"
+  },
+  {
+   "id": "sp-ca-thien-than",
+   "text": "Hai chiếc áo khác hẳn nhau mà lại của cùng một loài cá. Cá thiên thần hoàng đế lúc nhỏ mang màu xanh sẫm với những vòng tròn trắng, lớn lên thì thay sang sọc vàng xen xanh lộng lẫy. Nó thích nép trong khe đá của rạn san hô, thỉnh thoảng ló ra gặm bọt biển, tảo và những sinh vật tí hon.",
+   "doan": 1,
+   "file": "audio/vi/sp-ca-thien-than.mp3"
+  },
+  {
+   "id": "sp-bach-tuoc-thuong",
+   "text": "Tảng đá kia vừa động đậy phải không? Đó là bạch tuộc, bậc thầy đổi màu da thật nhanh để ẩn nấp hoặc ra hiệu. Cơ thể nó không có xương cứng nên chui lọt cả những kẽ hở rất nhỏ. Bên trong thân hình mềm mại ấy có tới ba trái tim cùng làm việc, đẩy đi dòng máu màu xanh.",
+   "doan": 1,
+   "file": "audio/vi/sp-bach-tuoc-thuong.mp3"
+  },
+  {
+   "id": "sp-ca-heo-trang",
+   "text": "Ở vùng nước nông gần cửa sông, một tấm lưng hồng nhạt nhô lên rồi lặn xuống, đó là cá heo trắng Trung Hoa. Lúc mới sinh, cá heo con có màu xám đậm, càng lớn thì da càng nhạt dần sang trắng hồng. Vì quen sống sát bờ, chúng rất cần tàu thuyền đi chậm và biển bớt lưới giăng.",
+   "doan": 1,
+   "file": "audio/vi/sp-ca-heo-trang.mp3"
+  },
+  {
+   "id": "sp-bo-bien",
+   "text": "Trên bãi cỏ biển nông, một thân hình tròn trịa dài chừng ba mét đang cặm cụi gặm cỏ, hiền lành như một cô bò dưới nước. Bò biển thở bằng phổi và có họ hàng xa với voi, chứ không phải với loài bò trên đồng. Ở Việt Nam chỉ còn rất ít, chủ yếu quanh Côn Đảo và Phú Quốc, nên mỗi bãi cỏ đều quý.",
+   "doan": 1,
+   "file": "audio/vi/sp-bo-bien.mp3"
+  },
+  {
+   "id": "sp-ca-voi-sat-orca",
+   "text": "Cái tên \"cá voi sát thủ\" nghe dữ dằn, nhưng orca thật ra là thành viên lớn nhất của họ cá heo. Cả đàn bơi bên nhau và phối hợp đi săn rất khéo, có đàn chuộng cá, có đàn lại tìm hải cẩu hay mực. Mỗi đàn còn có giọng gọi riêng, giống như mỗi miền quê có một tiếng nói thân quen.",
+   "doan": 1,
+   "file": "audio/vi/sp-ca-voi-sat-orca.mp3"
+  },
+  {
+   "id": "sp-hai-cau-weddell",
+   "text": "Ở tận cùng phía nam, trên lớp băng biển Nam Cực, một chú hải cẩu Weddell mập mạp đang nằm nghỉ cạnh cái lỗ tròn. Cái lỗ ấy là cửa nhà: chú lặn xuống dưới băng tìm cá và mực, rồi quay lại đúng chỗ để lấy hơi. Chưa có loài thú nào khác sống xa về phía nam hơn chú.",
+   "doan": 1,
+   "file": "audio/vi/sp-hai-cau-weddell.mp3"
+  },
+  {
+   "id": "sp-chim-canh-cut-hoang-de",
+   "text": "Mùa đông Nam Cực lạnh buốt, vậy mà các ông bố cánh cụt hoàng đế vẫn đứng đó, giữ quả trứng trên đôi chân cho ấm. Đây là loài cánh cụt lớn nhất, cao chừng một em bé sáu bảy tuổi. Khi xuống biển săn cá, chúng lặn sâu đến khó tin, kỷ lục ghi được khoảng năm trăm sáu mươi tư mét.",
+   "doan": 1,
+   "file": "audio/vi/sp-chim-canh-cut-hoang-de.mp3"
+  },
+  {
+   "id": "sp-chim-canh-cut-adelie",
+   "text": "Cạch, một viên đá nhỏ được đặt xuống thật cẩn thận. Chim cánh cụt Adélie đang xây tổ, và vật liệu của nó toàn là sỏi nhặt quanh bờ biển Nam Cực. Mỗi khi đi đâu, cả đàn lúc thì lạch bạch bước, lúc lại nằm sấp trượt trên băng bằng bụng, trông vui như đang chơi cầu trượt.",
+   "doan": 1,
+   "file": "audio/vi/sp-chim-canh-cut-adelie.mp3"
+  },
+  {
+   "id": "sp-hai-cau-bao",
+   "text": "Trên tảng băng trôi, một chú hải cẩu dài chừng ba mét rưỡi đang lim dim, lưng lốm đốm như bộ áo của loài báo. Chính những đốm ấy đã cho nó cái tên hải cẩu báo. Nó là tay săn mồi cừ khôi ở vùng biển băng giá, thực đơn gồm nhuyễn thể tí xíu, cá và cả chim cánh cụt.",
+   "doan": 1,
+   "file": "audio/vi/sp-hai-cau-bao.mp3"
+  },
+  {
+   "id": "sp-rai-ca-bien",
+   "text": "Nằm ngửa trên sóng, một chú rái cá biển đang gõ vỏ sò vào hòn đá, cốc cốc, để lấy phần thịt bên trong. Lúc buồn ngủ, có khi chú quấn tảo bẹ quanh người cho khỏi trôi xa. Nhờ bộ lông dày hơn lông mọi loài thú khác, chú vẫn ấm áp giữa làn nước lạnh.",
+   "doan": 1,
+   "file": "audio/vi/sp-rai-ca-bien.mp3"
+  },
+  {
+   "id": "sp-tao-be-khong-lo",
+   "text": "Hãy tưởng tượng một khu rừng mà cây cối đung đưa theo sóng, còn cá thì bay lượn giữa các tán lá. Đó là rừng tảo bẹ khổng lồ, nơi có những thân dài tới chừng bốn mươi lăm mét và mỗi ngày lớn thêm gần nửa mét. Cá, nhím biển, rái cá cùng rất nhiều bạn khác tìm được nhà ở đây.",
+   "doan": 1,
+   "file": "audio/vi/sp-tao-be-khong-lo.mp3"
+  },
+  {
+   "id": "sp-muc-ma-ca-rong",
+   "text": "Tên thì nghe như truyện ma, nhưng mực ma cà rồng chỉ dài cỡ ba mươi xăng ti mét. Nó ăn những mảnh vụn từ tầng trên rơi lả tả xuống như tuyết. Chú chẳng phải mực, cũng không phải bạch tuộc, mà đứng riêng một nhóm. Lỡ bị doạ, nó tung ra đám nhầy lấp lánh rồi nhân lúc đó lẩn đi.",
+   "doan": 1,
+   "file": "audio/vi/sp-muc-ma-ca-rong.mp3"
+  },
+  {
+   "id": "sp-ca-ran-viper",
+   "text": "Trong làn nước tối om, một dãy đèn nhỏ chạy dọc thân cá viper, còn chiếc đèn trên vây lưng thì đung đưa để mời cá con và tôm tép lại gần. Răng của nó mảnh và dài như kim. Nghe vậy chứ bạn đừng lo, chú cá này chỉ dài hơn gang tay và sống tít ngoài biển sâu.",
+   "doan": 1,
+   "file": "audio/vi/sp-ca-ran-viper.mp3"
+  },
+  {
+   "id": "sp-ca-rang-nanh",
+   "text": "Chỉ nhìn hàm răng, nhiều người tưởng cá răng nanh là một con thủy quái to đùng. Thật ra cả thân nó chỉ chừng mười tám xăng ti mét, nằm gọn trong lòng hai bàn tay. Răng dưới dài đến mức vòm miệng phải có sẵn hai hốc để cất, nhờ thế chú mới ngậm miệng lại được.",
+   "doan": 1,
+   "file": "audio/vi/sp-ca-rang-nanh.mp3"
+  },
+  {
+   "id": "sp-ca-mat-thung",
+   "text": "Kỳ lạ chưa, đỉnh đầu của chú cá nhỏ này trong suốt như một mái kính, và bên trong là đôi mắt xanh lục đang nhìn ra. Cá mắt thùng có thể xoay mắt ngay trong đầu, lúc ngước lên, lúc nhìn thẳng phía trước. Nó dài chừng mười lăm xăng ti mét, có khi còn lấy trộm mồi của sứa ống.",
+   "doan": 1,
+   "file": "audio/vi/sp-ca-mat-thung.mp3"
+  },
+  {
+   "id": "sp-ca-nuot-chung",
+   "text": "Một cái miệng to gần bằng cả thân hình từ từ mở ra trong bóng tối, giống chiếc vợt đang hớt nước. Cá lươn pelican dùng nó để gom tôm tép và những sinh vật nhỏ li ti. Còn ở tận chóp đuôi dài ngoằng, nó mang theo một đốm sáng bé xíu, như ai quên tắt chiếc đèn ngủ giữa biển sâu.",
+   "doan": 1,
+   "file": "audio/vi/sp-ca-nuot-chung.mp3"
+  },
+  {
+   "id": "sp-giun-ong-khong-lo",
+   "text": "Cạnh những khe nước nóng phun lên từ đáy biển, cả một vạt giun ống cao hơn người lớn đứng san sát. Chúng không có miệng, cũng chẳng có ruột, thức ăn do vi khuẩn sống trong thân làm ra từ hoá chất. Con người mới biết đến thế giới không cần ánh nắng này từ năm một nghìn chín trăm bảy mươi bảy.",
+   "doan": 1,
+   "file": "audio/vi/sp-giun-ong-khong-lo.mp3"
+  },
+  {
+   "id": "sp-tom-mu-thuy-nhiet",
+   "text": "Quanh những \"ống khói\" nước nóng dưới đáy Đại Tây Dương, hàng đàn tôm nhỏ chen nhau đông như hội. Mỗi con chỉ dài vài xăng ti mét và nuôi ngay trên mình một vườn vi khuẩn để ăn. Chúng không có đôi mắt như tôm thường, nhưng trên lưng lại có bộ phận nhận ra được những ánh sáng rất mờ.",
+   "doan": 1,
+   "file": "audio/vi/sp-tom-mu-thuy-nhiet.mp3"
+  },
+  {
+   "id": "sp-ca-ba-chan",
+   "text": "Trên nền đáy biển sâu, có một chú cá đang đứng, đúng vậy, đứng hẳn hoi trên ba chiếc vây dài như cái kiềng. Cá ba chân quay đầu đón dòng nước rồi kiên nhẫn chờ, không cần đuổi theo ai cả. Khi giáp xác nhỏ trôi ngang qua, bữa ăn tự tìm đến tận miệng.",
+   "doan": 1,
+   "file": "audio/vi/sp-ca-ba-chan.mp3"
+  },
+  {
+   "id": "sp-ca-chuot-vuc",
+   "text": "Thân hình thon dần rồi kéo thành cái đuôi nhọn như đuôi chuột, đó là cá chuột vực thẳm. Ở đáy biển sâu khắp thế giới, đây là một trong những gương mặt người ta hay gặp nhất. Chú dài chừng một mét, lượn sát đáy tìm sinh vật nhỏ hoặc thức ăn rơi xuống từ phía trên.",
+   "doan": 1,
+   "file": "audio/vi/sp-ca-chuot-vuc.mp3"
+  },
+  {
+   "id": "sp-ca-oc-kermadec",
+   "text": "Nước ở rãnh Kermadec đè xuống nặng gấp hàng trăm lần không khí trên mặt biển, thế mà một chú cá nhỏ mềm mại vẫn bơi thong dong. Cá ốc rãnh Kermadec chỉ dài hơn gang tay một chút và thích ăn những con giáp xác tí hon. Người ta ghi nhận chú sống ở độ sâu gần sáu nghìn đến hơn bảy nghìn mét.",
+   "doan": 1,
+   "file": "audio/vi/sp-ca-oc-kermadec.mp3"
+  },
+  {
+   "id": "kid-intro",
+   "text": "Mình cùng lặn xuống đại dương nào! Dưới đó có nhiều bạn đang chờ đấy.",
+   "doan": 1,
+   "file": "audio/vi/kid-intro.mp3"
+  },
+  {
+   "id": "kid-zone-sang",
+   "text": "Ở đây nắng chiếu xuống sáng trưng. Các bạn cá bơi lội đông vui lắm.",
+   "doan": 1,
+   "file": "audio/vi/kid-zone-sang.mp3"
+  },
+  {
+   "id": "kid-zone-chang-vang",
+   "text": "Ánh sáng mờ dần rồi bạn ơi. Giống như trời sắp tối vậy.",
+   "doan": 1,
+   "file": "audio/vi/kid-zone-chang-vang.mp3"
+  },
+  {
+   "id": "kid-zone-nua-dem",
+   "text": "Ở đây tối om và lạnh lắm. Chỉ có vài bạn tự phát sáng như đèn nhỏ.",
+   "doan": 1,
+   "file": "audio/vi/kid-zone-nua-dem.mp3"
+  },
+  {
+   "id": "kid-zone-vuc-tham",
+   "text": "Mình xuống sâu thật là sâu rồi. Vậy mà vẫn gặp được bạn bạch tuộc này!",
+   "doan": 1,
+   "file": "audio/vi/kid-zone-vuc-tham.mp3"
+  },
+  {
+   "id": "kid-zone-ranh",
+   "text": "Đây là đáy rãnh sâu nhất đấy. Bạn thấy không, vẫn có sự sống ở đây.",
+   "doan": 1,
+   "file": "audio/vi/kid-zone-ranh.mp3"
+  },
+  {
+   "id": "kid-an-1",
+   "text": "Tối một chút thôi, mình đi cùng bạn đây.",
+   "doan": 1,
+   "file": "audio/vi/kid-an-1.mp3"
+  },
+  {
+   "id": "kid-an-2",
+   "text": "Ánh nắng không xuống tới đây nên mới tối. Có mình ở bên bạn nhé.",
+   "doan": 1,
+   "file": "audio/vi/kid-an-2.mp3"
+  },
+  {
+   "id": "kid-an-3",
+   "text": "Dưới này có bạn tự phát sáng như đèn ngủ. Mình cùng tìm nhé!",
+   "doan": 1,
+   "file": "audio/vi/kid-an-3.mp3"
+  },
+  {
+   "id": "kid-bao-ca-voi-lung-gu",
+   "text": "Bạn cá voi lưng gù sắp hát nhé!",
+   "doan": 1,
+   "file": "audio/vi/kid-bao-ca-voi-lung-gu.mp3"
+  },
+  {
+   "id": "kid-bao-ca-voi-xanh",
+   "text": "Bạn cá voi xanh sắp cất tiếng nhé! Tiếng được làm nhanh hơn để mình nghe rõ.",
+   "doan": 1,
+   "file": "audio/vi/kid-bao-ca-voi-xanh.mp3"
+  },
+  {
+   "id": "kid-bao-ca-heo-mui-chai",
+   "text": "Bạn cá heo sắp lên tiếng nhé!",
+   "doan": 1,
+   "file": "audio/vi/kid-bao-ca-heo-mui-chai.mp3"
+  },
+  {
+   "id": "kid-bao-ca-nha-tang",
+   "text": "Bạn cá nhà táng sắp kêu tách tách nhé!",
+   "doan": 1,
+   "file": "audio/vi/kid-bao-ca-nha-tang.mp3"
+  }
+ ]
+}

@@ -1,0 +1,653 @@
+{
+ "_note": "MẪU để thử khung K0; dữ liệu thật ở species.json (agent khác soạn).",
+ "species": [
+  {
+   "id": "ca-he",
+   "name": {
+    "vi": "Cá hề cam",
+    "en": "Orange clownfish"
+   },
+   "sci": "Amphiprion percula",
+   "group": "ca-rạn",
+   "depth": {
+    "min": 1,
+    "max": 15
+   },
+   "color": "#ff7a1a",
+   "size": {
+    "vi": "dài tới 11 cm",
+    "en": "up to 11 cm long"
+   },
+   "diet": {
+    "vi": "Tảo, sinh vật phù du",
+    "en": "Algae, plankton"
+   },
+   "iucn": "LC",
+   "vnRedList": null,
+   "move": "school",
+   "facts": {
+    "vi": [
+     "Sống giữa các xúc tu hải quỳ mà không bị đốt."
+    ],
+    "en": [
+     "Lives among sea anemone tentacles without being stung."
+    ]
+   },
+   "sources": [
+    {
+     "title": "IUCN Red List",
+     "url": "https://www.iucnredlist.org/"
+    }
+   ]
+  },
+  {
+   "id": "ca-map-voi",
+   "name": {
+    "vi": "Cá mập voi",
+    "en": "Whale shark"
+   },
+   "sci": "Rhincodon typus",
+   "group": "ca-map",
+   "depth": {
+    "min": 0,
+    "max": 700
+   },
+   "color": "#7fa4c4",
+   "size": {
+    "vi": "dài tới 12 m",
+    "en": "up to 12 m long"
+   },
+   "diet": {
+    "vi": "Sinh vật phù du, cá nhỏ",
+    "en": "Plankton, small fish"
+   },
+   "iucn": "EN",
+   "vnRedList": null,
+   "move": "swim",
+   "facts": {
+    "vi": [
+     "Là loài cá lớn nhất thế giới."
+    ],
+    "en": [
+     "The largest fish in the world."
+    ]
+   },
+   "sources": [
+    {
+     "title": "IUCN Red List",
+     "url": "https://www.iucnredlist.org/"
+    }
+   ]
+  },
+  {
+   "id": "ca-long-den",
+   "name": {
+    "vi": "Cá lồng đèn",
+    "en": "Anglerfish"
+   },
+   "sci": "Melanocetus johnsonii",
+   "group": "ca-sau",
+   "depth": {
+    "min": 200,
+    "max": 2000
+   },
+   "size": {
+    "vi": "dài tới 18 cm",
+    "en": "up to 18 cm long"
+   },
+   "diet": {
+    "vi": "Cá nhỏ, giáp xác",
+    "en": "Small fish, crustaceans"
+   },
+   "iucn": "LC",
+   "vnRedList": null,
+   "move": "swim",
+   "facts": {
+    "vi": [
+     "Dùng cần câu phát sáng để dụ mồi trong bóng tối."
+    ],
+    "en": [
+     "Uses a glowing lure to attract prey in the dark."
+    ]
+   },
+   "sources": [
+    {
+     "title": "IUCN Red List",
+     "url": "https://www.iucnredlist.org/"
+    }
+   ]
+  },
+  {
+   "id": "ca-voi-xanh",
+   "name": {
+    "vi": "Cá voi xanh",
+    "en": "Blue whale"
+   },
+   "sci": "Balaenoptera musculus",
+   "group": "ca-voi",
+   "depth": {
+    "min": 0,
+    "max": 500
+   },
+   "size": {
+    "vi": "dài tới 30 m",
+    "en": "up to 30 m"
+   },
+   "diet": {
+    "vi": "Nhuyễn thể (krill)",
+    "en": "Krill"
+   },
+   "iucn": "EN",
+   "vnRedList": null,
+   "move": "swim",
+   "facts": {
+    "vi": [
+     "Là loài động vật lớn nhất từng sống trên Trái Đất."
+    ],
+    "en": [
+     "The largest animal ever to have lived on Earth."
+    ]
+   },
+   "sources": [
+    {
+     "title": "IUCN Red List",
+     "url": "https://www.iucnredlist.org/"
+    }
+   ]
+  },
+  {
+   "id": "ca-voi-lung-gu",
+   "name": {
+    "vi": "Cá voi lưng gù",
+    "en": "Humpback whale"
+   },
+   "sci": "Megaptera novaeangliae",
+   "group": "ca-voi",
+   "depth": {
+    "min": 0,
+    "max": 200
+   },
+   "size": {
+    "vi": "dài tới 16 m",
+    "en": "up to 16 m"
+   },
+   "diet": {
+    "vi": "Sinh vật phù du",
+    "en": "Plankton"
+   },
+   "iucn": "LC",
+   "vnRedList": null,
+   "move": "swim",
+   "facts": {
+    "vi": [
+     "Con đực hát những bài dài hàng chục phút."
+    ],
+    "en": [
+     "Males sing songs lasting tens of minutes."
+    ]
+   },
+   "sources": [
+    {
+     "title": "IUCN Red List",
+     "url": "https://www.iucnredlist.org/"
+    }
+   ]
+  },
+  {
+   "id": "ca-heo-mui-chai",
+   "name": {
+    "vi": "Cá heo mũi chai",
+    "en": "Common bottlenose dolphin"
+   },
+   "sci": "Tursiops truncatus",
+   "group": "ca-voi",
+   "depth": {
+    "min": 0,
+    "max": 300
+   },
+   "size": {
+    "vi": "dài tới 3,8 m",
+    "en": "up to 3.8 m"
+   },
+   "diet": {
+    "vi": "Cá, mực",
+    "en": "Fish, squid"
+   },
+   "iucn": "LC",
+   "vnRedList": null,
+   "move": "swim",
+   "facts": {
+    "vi": [
+     "Dùng tiếng huýt riêng để gọi nhau như tên."
+    ],
+    "en": [
+     "Uses signature whistles like names."
+    ]
+   },
+   "sources": [
+    {
+     "title": "IUCN Red List",
+     "url": "https://www.iucnredlist.org/"
+    }
+   ]
+  },
+  {
+   "id": "rua-bien-xanh",
+   "name": {
+    "vi": "Rùa biển xanh",
+    "en": "Green sea turtle"
+   },
+   "sci": "Chelonia mydas",
+   "group": "bo-sat",
+   "depth": {
+    "min": 0,
+    "max": 100
+   },
+   "size": {
+    "vi": "dài tới 1,5 m",
+    "en": "up to 1.5 m"
+   },
+   "diet": {
+    "vi": "Cỏ biển, tảo",
+    "en": "Seagrass, algae"
+   },
+   "iucn": "EN",
+   "vnRedList": null,
+   "move": "swim",
+   "facts": {
+    "vi": [
+     "Con cái quay về đúng bãi biển nơi mình nở để đẻ trứng."
+    ],
+    "en": [
+     "Females return to their birth beach to lay eggs."
+    ]
+   },
+   "sources": [
+    {
+     "title": "IUCN Red List",
+     "url": "https://www.iucnredlist.org/"
+    }
+   ]
+  },
+  {
+   "id": "ca-duoi-manta",
+   "name": {
+    "vi": "Cá đuối manta",
+    "en": "Giant manta ray"
+   },
+   "sci": "Mobula birostris",
+   "group": "ca-sun",
+   "depth": {
+    "min": 0,
+    "max": 120
+   },
+   "size": {
+    "vi": "sải tới 7 m",
+    "en": "up to 7 m wide"
+   },
+   "diet": {
+    "vi": "Sinh vật phù du",
+    "en": "Plankton"
+   },
+   "iucn": "EN",
+   "vnRedList": null,
+   "move": "swim",
+   "facts": {
+    "vi": [
+     "Có bộ não lớn nhất trong các loài cá."
+    ],
+    "en": [
+     "Has the largest brain of any fish."
+    ]
+   },
+   "sources": [
+    {
+     "title": "IUCN Red List",
+     "url": "https://www.iucnredlist.org/"
+    }
+   ]
+  },
+  {
+   "id": "ca-map-ran",
+   "name": {
+    "vi": "Cá mập vây đen rạn",
+    "en": "Blacktip reef shark"
+   },
+   "sci": "Carcharhinus melanopterus",
+   "group": "ca-map",
+   "depth": {
+    "min": 0,
+    "max": 100
+   },
+   "size": {
+    "vi": "dài tới 1,8 m",
+    "en": "up to 1.8 m"
+   },
+   "diet": {
+    "vi": "Cá nhỏ, mực",
+    "en": "Small fish, squid"
+   },
+   "iucn": "VU",
+   "vnRedList": null,
+   "move": "swim",
+   "facts": {
+    "vi": [
+     "Hay bơi ở vùng nước nông quanh rạn san hô."
+    ],
+    "en": [
+     "Often swims in the shallows around reefs."
+    ]
+   },
+   "sources": [
+    {
+     "title": "IUCN Red List",
+     "url": "https://www.iucnredlist.org/"
+    }
+   ]
+  },
+  {
+   "id": "sua-trang",
+   "name": {
+    "vi": "Sứa trăng",
+    "en": "Moon jellyfish"
+   },
+   "sci": "Aurelia aurita",
+   "group": "sua",
+   "depth": {
+    "min": 0,
+    "max": 800
+   },
+   "size": {
+    "vi": "dài tới 40 cm",
+    "en": "up to 40 cm"
+   },
+   "diet": {
+    "vi": "Sinh vật phù du",
+    "en": "Plankton"
+   },
+   "iucn": "LC",
+   "vnRedList": null,
+   "move": "swim",
+   "facts": {
+    "vi": [
+     "Không có não, tim hay xương."
+    ],
+    "en": [
+     "Has no brain, heart or bones."
+    ]
+   },
+   "sources": [
+    {
+     "title": "IUCN Red List",
+     "url": "https://www.iucnredlist.org/"
+    }
+   ]
+  },
+  {
+   "id": "ca-mat-quy",
+   "name": {
+    "vi": "Cá mặt quỷ (cá cần câu)",
+    "en": "Anglerfish"
+   },
+   "sci": "Melanocetus johnsonii",
+   "group": "ca-sau",
+   "depth": {
+    "min": 200,
+    "max": 2000
+   },
+   "size": {
+    "vi": "dài tới 18 cm",
+    "en": "up to 18 cm"
+   },
+   "diet": {
+    "vi": "Cá nhỏ, giáp xác",
+    "en": "Small fish, crustaceans"
+   },
+   "iucn": "LC",
+   "vnRedList": null,
+   "move": "swim",
+   "facts": {
+    "vi": [
+     "Dùng cần câu phát sáng dụ mồi trong bóng tối."
+    ],
+    "en": [
+     "Uses a glowing lure to attract prey in the dark."
+    ]
+   },
+   "sources": [
+    {
+     "title": "IUCN Red List",
+     "url": "https://www.iucnredlist.org/"
+    }
+   ]
+  },
+  {
+   "id": "ca-voi-nha-tang",
+   "name": {
+    "vi": "Cá nhà táng",
+    "en": "Sperm whale"
+   },
+   "sci": "Physeter macrocephalus",
+   "group": "ca-voi",
+   "depth": {
+    "min": 300,
+    "max": 2000
+   },
+   "size": {
+    "vi": "dài tới 16 m",
+    "en": "up to 16 m"
+   },
+   "diet": {
+    "vi": "Mực, cá",
+    "en": "Squid, fish"
+   },
+   "iucn": "VU",
+   "vnRedList": null,
+   "move": "swim",
+   "facts": {
+    "vi": [
+     "Lặn sâu hơn 2.000 m để săn mực."
+    ],
+    "en": [
+     "Dives deeper than 2,000 m to hunt squid."
+    ]
+   },
+   "sources": [
+    {
+     "title": "IUCN Red List",
+     "url": "https://www.iucnredlist.org/"
+    }
+   ]
+  },
+  {
+   "id": "muc-khong-lo",
+   "name": {
+    "vi": "Mực khổng lồ",
+    "en": "Giant squid"
+   },
+   "sci": "Architeuthis dux",
+   "group": "muc",
+   "depth": {
+    "min": 300,
+    "max": 1000
+   },
+   "size": {
+    "vi": "dài tới 13 m",
+    "en": "up to 13 m"
+   },
+   "diet": {
+    "vi": "Cá, mực",
+    "en": "Fish, squid"
+   },
+   "iucn": "LC",
+   "vnRedList": null,
+   "move": "swim",
+   "facts": {
+    "vi": [
+     "Mắt to bằng đĩa ăn, thuộc hàng lớn nhất trong các loài động vật."
+    ],
+    "en": [
+     "Its eyes are as big as dinner plates, among the largest in the animal kingdom."
+    ]
+   },
+   "sources": [
+    {
+     "title": "IUCN Red List",
+     "url": "https://www.iucnredlist.org/"
+    }
+   ]
+  },
+  {
+   "id": "bach-tuoc-dumbo",
+   "name": {
+    "vi": "Bạch tuộc Dumbo",
+    "en": "Dumbo octopus"
+   },
+   "sci": "Grimpoteuthis sp.",
+   "group": "muc",
+   "depth": {
+    "min": 3000,
+    "max": 4800
+   },
+   "size": {
+    "vi": "dài khoảng 20 cm",
+    "en": "about 20 cm"
+   },
+   "diet": {
+    "vi": "Giáp xác nhỏ",
+    "en": "Small crustaceans"
+   },
+   "iucn": "LC",
+   "vnRedList": null,
+   "move": "swim",
+   "facts": {
+    "vi": [
+     "Vẫy hai vây như tai voi để bơi."
+    ],
+    "en": [
+     "Flaps ear-like fins to swim."
+    ]
+   },
+   "sources": [
+    {
+     "title": "IUCN Red List",
+     "url": "https://www.iucnredlist.org/"
+    }
+   ]
+  },
+  {
+   "id": "ca-oc-mariana",
+   "name": {
+    "vi": "Cá ốc Mariana",
+    "en": "Mariana snailfish"
+   },
+   "sci": "Pseudoliparis swirei",
+   "group": "ca-sau",
+   "depth": {
+    "min": 6000,
+    "max": 8200
+   },
+   "size": {
+    "vi": "dài tới 30 cm",
+    "en": "up to 30 cm"
+   },
+   "diet": {
+    "vi": "Giáp xác nhỏ",
+    "en": "Small crustaceans"
+   },
+   "iucn": "LC",
+   "vnRedList": null,
+   "move": "swim",
+   "facts": {
+    "vi": [
+     "Sống sâu nhất trong các loài cá từng quay được, khoảng 8.300 m."
+    ],
+    "en": [
+     "The deepest fish ever filmed, about 8,300 m down."
+    ]
+   },
+   "sources": [
+    {
+     "title": "IUCN Red List",
+     "url": "https://www.iucnredlist.org/"
+    }
+   ]
+  },
+  {
+   "id": "chim-canh-cut-nho",
+   "name": {
+    "vi": "Chim cánh cụt nhỏ",
+    "en": "Little penguin"
+   },
+   "sci": "Eudyptula minor",
+   "group": "chim",
+   "depth": {
+    "min": 0,
+    "max": 30
+   },
+   "size": {
+    "vi": "cao khoảng 33 cm",
+    "en": "about 33 cm tall"
+   },
+   "diet": {
+    "vi": "Cá nhỏ",
+    "en": "Small fish"
+   },
+   "iucn": "LC",
+   "vnRedList": null,
+   "move": "swim",
+   "facts": {
+    "vi": [
+     "Là loài chim cánh cụt nhỏ nhất thế giới."
+    ],
+    "en": [
+     "The smallest penguin in the world."
+    ]
+   },
+   "sources": [
+    {
+     "title": "IUCN Red List",
+     "url": "https://www.iucnredlist.org/"
+    }
+   ]
+  },
+  {
+   "id": "hai-cau-greenland",
+   "name": {
+    "vi": "Hải cẩu Greenland",
+    "en": "Harp seal"
+   },
+   "sci": "Pagophilus groenlandicus",
+   "group": "hai-cau",
+   "depth": {
+    "min": 0,
+    "max": 200
+   },
+   "size": {
+    "vi": "dài tới 1,9 m",
+    "en": "up to 1.9 m"
+   },
+   "diet": {
+    "vi": "Cá, giáp xác",
+    "en": "Fish, crustaceans"
+   },
+   "iucn": "LC",
+   "vnRedList": null,
+   "move": "swim",
+   "facts": {
+    "vi": [
+     "Hải cẩu non có bộ lông trắng như tuyết."
+    ],
+    "en": [
+     "Pups have snow-white fur."
+    ]
+   },
+   "sources": [
+    {
+     "title": "IUCN Red List",
+     "url": "https://www.iucnredlist.org/"
+    }
+   ]
+  }
+ ]
+}

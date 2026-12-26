@@ -1,4 +1,4 @@
-// Thanh tab dùng chung (Vũ Trụ, Titanic): đủ chỗ cho MỌI nhãn trên một dòng thì hiện chữ; chỉ cần một nhãn không vừa thì cả thanh chỉ còn icon
+// Thanh tab dùng chung (Vũ Trụ, Titanic, 4 khu động vật): đủ chỗ cho MỌI nhãn trên một dòng thì hiện chữ; chỉ cần một nhãn không vừa thì cả thanh chỉ còn icon
 // (data-tab-icon="1"; kiểu dáng ở tab-fit.css). Đo thật khi đổi cỡ thanh/cửa sổ, cỡ chữ, ngôn ngữ, dựng lại nút, tải xong phông; không đo mỗi khung hình.
 const CSS = new URL('./tab-fit.css', import.meta.url).href;
 
@@ -25,7 +25,7 @@ export function tabFit(bar, labelSel, onChange) {
   style(fit);
   new ResizeObserver(later).observe(bar); // thanh hẹp/rộng: xoay máy, mở/thu cột
   new MutationObserver(fit).observe(bar, { childList: true }); // đổi ngôn ngữ: nút dựng lại
-  new MutationObserver(later).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'data-vt-fs', 'data-tt-fs'] });
+  new MutationObserver(later).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'data-vt-fs', 'data-tt-fs', 'data-kp-fs'] });
   addEventListener('resize', later); document.fonts?.ready.then(fit);
   fit();
   return fit;

@@ -1,0 +1,106 @@
+[
+  {
+    "speciesId": "ca-voi-lung-gu",
+    "file": "ca-voi-lung-gu.m4a",
+    "durS": 17.9,
+    "title": "Humpback whale song (Megaptera novaeangliae)",
+    "author": "NOAA Fisheries, Passive Acoustics Group",
+    "license": "Public domain (tác phẩm chính phủ Mỹ, NOAA)",
+    "sourceUrl": "https://www.fisheries.noaa.gov/national/science-data/sounds-ocean-mammals",
+    "note": {
+      "vi": "Tiếng hát của cá voi lưng gù, tốc độ thật.",
+      "en": "Humpback whale song, real speed."
+    }
+  },
+  {
+    "speciesId": "ca-voi-xanh",
+    "file": "ca-voi-xanh.m4a",
+    "durS": 14,
+    "title": "Blue whale NE Pacific (1x original, speed x10 by us)",
+    "author": "NOAA (PMEL), qua Wikimedia Commons",
+    "license": "CC0 1.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blue_Whale_NE_Pacific_1x.oga",
+    "note": {
+      "vi": "Tiếng cá voi xanh quá trầm, tai người khó nghe; bản này đã TĂNG TỐC 10 lần (nghe cao hơn và nhanh hơn thật).",
+      "en": "Blue whale calls are too low for human ears; this clip is SPED UP 10x (higher and faster than real)."
+    }
+  },
+  {
+    "speciesId": "ca-heo-mui-chai",
+    "file": "ca-heo-mui-chai.m4a",
+    "durS": 15,
+    "title": "Dolphin calling underwater, Caribbean Sea, Mexico",
+    "author": "Felix Blume (Freesound 161691)",
+    "license": "CC0 1.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:161691_felixblume_dolphin-screaming-underwater-in-caribbean-sea-mexico.wav",
+    "note": {
+      "vi": "Cá heo huýt và kêu dưới nước (ghi bằng hydrophone), tốc độ thật.",
+      "en": "Dolphin whistles and calls underwater (hydrophone), real speed."
+    }
+  },
+  {
+    "speciesId": "ca-nha-tang",
+    "file": "ca-nha-tang.m4a",
+    "durS": 6.3,
+    "title": "Sperm whale clicks (Physeter macrocephalus)",
+    "author": "NOAA Fisheries, Passive Acoustics Group",
+    "license": "Public domain (tác phẩm chính phủ Mỹ, NOAA)",
+    "sourceUrl": "https://www.fisheries.noaa.gov/national/science-data/sounds-ocean-mammals",
+    "note": {
+      "vi": "Tiếng \"tách\" định vị của cá nhà táng, tốc độ thật.",
+      "en": "Sperm whale echolocation clicks, real speed."
+    }
+  },
+  {
+    "speciesId": "hai-cau-thuong",
+    "file": "hai-cau-thuong.m4a",
+    "durS": 6.9,
+    "title": "Harbor seal roar (Phoca vitulina)",
+    "author": "NOAA Fisheries, Passive Acoustics Group",
+    "license": "Public domain (tác phẩm chính phủ Mỹ, NOAA)",
+    "sourceUrl": "https://www.fisheries.noaa.gov/national/science-data/sounds-ocean-mammals",
+    "note": {
+      "vi": "Tiếng gầm của hải cẩu thường, tốc độ thật.",
+      "en": "Harbor seal roar, real speed."
+    }
+  },
+  {
+    "speciesId": "chim-canh-cut-nho",
+    "file": "chim-canh-cut-nho.m4a",
+    "durS": 15,
+    "title": "Little Penguin calls at St Kilda Breakwater",
+    "author": "Mikeybear (Wikimedia Commons)",
+    "license": "CC BY 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:20091121_Little_Penguin_calls_at_St_Kilda_Breakwater.ogg",
+    "note": {
+      "vi": "Đàn chim cánh cụt nhỏ kêu ban đêm ở Melbourne (Úc), ghi bằng điện thoại.",
+      "en": "Little penguins calling at night in Melbourne, Australia (phone recording)."
+    }
+  },
+  {
+    "speciesId": "tom-go",
+    "file": "tom-go.m4a",
+    "durS": 8.5,
+    "title": "Humpback whale with snapping shrimp in background, American Samoa National Park",
+    "author": "NOAA PMEL Acoustics Program",
+    "license": "Public domain (tác phẩm chính phủ Mỹ, NOAA)",
+    "sourceUrl": "https://pmel.noaa.gov/acoustics/multimedia.html",
+    "note": {
+      "vi": "Tiếng lép bép như pháo giòn ở nền là tôm gõ; tiếng hát phía trước là cá voi lưng gù.",
+      "en": "The crackle in the background is snapping shrimp; the song in front is a humpback whale."
+    }
+  },
+  {
+    "speciesId": "ran-san-ho",
+    "file": "ran-san-ho.m4a",
+    "durS": 15.9,
+    "title": "Damselfish clip, American Samoa (reef hydrophone)",
+    "author": "NOAA PMEL Acoustics Program",
+    "license": "Public domain (tác phẩm chính phủ Mỹ, NOAA)",
+    "sourceUrl": "https://pmel.noaa.gov/acoustics/multimedia.html",
+    "note": {
+      "vi": "Âm nền rạn san hô: cá thiên thần/cá thia kêu \"bụp\" lẫn tiếng tôm gõ.",
+      "en": "Reef soundscape: damselfish pops mixed with snapping shrimp crackle."
+    }
+  }
+]

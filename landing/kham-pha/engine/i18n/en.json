@@ -1,0 +1,17 @@
+{
+  "nav": { "done": "Done", "back": "Back", "close": "Close", "home": "Back to Night Play home" },
+  "a11y": { "dock": "Navigation bar", "card": "Species card", "journal": "Explorer's journal" },
+  "settings": {
+    "title": "Settings", "language": "Language", "display": "Display", "theme": "Appearance", "themeLight": "Light", "themeDark": "Dark", "themeAuto": "Auto",
+    "themeNote": "Light/dark only affects cards and bars; each world may override this line in its own dictionary.",
+    "fontSize": "Text size", "fs1": "Small", "fs2": "Medium", "fs3": "Large", "fs4": "Extra large",
+    "quality": "Graphics quality", "qAuto": "Auto", "qLow": "Low", "qMid": "Medium", "qHigh": "High",
+    "motion": "Reduce motion", "battery": "Battery saver", "sound": "Sound", "kid": "Kid mode (big text, short lines)"
+  },
+  "group": {"ca": "Fish", "bo-sat": "Reptiles", "ca-duoi": "Rays", "ca-heo": "Dolphins", "muc-bach-tuoc": "Squid and octopus", "thu-bien": "Marine mammals", "ca-voi": "Whales", "chim": "Birds", "tao": "Algae", "giun": "Worms", "giap-xac": "Crustaceans", "thu": "Mammals", "luong-cu": "Amphibians", "con-trung": "Insects", "luon": "Gliders", "doi": "Bats", "nhen": "Spiders", "khung-long": "Dinosaurs", "thu-hoa-thach": "Fossil mammals", "ca-co": "Ancient fish", "bo-ba-thuy": "Trilobites"},
+  "card": { "size": "Size", "diet": "Diet", "depth": "Depth", "iucn": "Conservation status", "vn": "Vietnam Red Data Book", "facts": "Did you know", "sources": "Sources", "sci": "Scientific name", "group": "Group", "move": "Movement", "close": "Close", "data": "Data", "media": "3D models, photos, audio", "more": "More" },
+  "iucn": { "EX": "Extinct", "EW": "Extinct in the wild", "CR": "Critically endangered", "EN": "Endangered", "VU": "Vulnerable", "NT": "Near threatened", "LC": "Least concern", "DD": "Data deficient", "NE": "Not evaluated" },
+  "move": { "swim": "Swims", "fly": "Flies", "walk4": "Walks on four legs", "crawl": "Crawls", "climb": "Climbs", "glide": "Glides", "hop": "Hops", "school": "Swims in schools" },
+  "more": { "row": "See {n} more species (photos)", "title": "Species in real photos", "note": "No 3D model yet. Each photo's author and licence are shown in the film and on the Info card." },
+  "journal": { "title": "Explorer's journal", "found": "Met {n} / {total} species", "locked": "Not met yet", "badges": "Badges", "badgeGot": "Earned", "empty": "Tap a creature to add it to your journal.", "met": "Added to journal: {name}", "groupBadge": "Meet {n} species in {g}", "milestone": "Meet {n} species", "all": "Meet all {n} species" }
+}

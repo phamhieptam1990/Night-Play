@@ -1,0 +1,122 @@
+{
+ "app": {
+  "title": "Explore the Underground – dig down into deep caves and back in time | Night Play",
+  "h1": "Explore the Underground",
+  "loading": "Digging down…"
+ },
+ "nav": {
+  "dive": "Explore",
+  "species": "Species",
+  "journal": "Journal",
+  "settings": "Settings",
+    "home": "Back to home"
+ },
+ "group": {
+  "giun": "Worms",
+  "con-trung": "Insects",
+  "thu": "Mammals",
+  "doi": "Bats",
+  "ca": "Fish",
+  "luong-cu": "Amphibians",
+  "nhen": "Spiders",
+  "chim": "Birds",
+  "giap-xac": "Crustaceans",
+  "khung-long": "Dinosaurs",
+  "thu-hoa-thach": "Fossil mammals",
+  "ca-co": "Ancient fish",
+  "bo-ba-thuy": "Trilobites"
+ },
+ "card": {
+  "depth": "Depth"
+ },
+ "move": {
+  "worm": "Wriggles through soil",
+  "burrow": "Burrows",
+  "fossil": "Fossil (no longer alive)",
+  "crawl": "Crawls",
+  "walk4": "Walks on four legs",
+  "swim": "Swims",
+  "fly": "Flies",
+  "hop": "Hops"
+ },
+ "settings": {
+  "themeNote": "The scene is always an underground cross-section; light/dark applies only to cards and bars."
+ },
+ "depth": {
+  "slider": "Depth slider, drag to go down or up"
+ },
+ "species": {
+  "title": "Species",
+  "hint": "Tap a species to go down to where it lives.",
+  "empty": "No species data yet."
+ },
+ "ld": {
+    "cine": {"label": "Film about {name}", "back": "Back underground", "info": "Info", "prev": "Previous species", "next": "Next species", "stop": "Stop", "again": "Play again", "listen": "Narration", "real": "Real sound", "mute": "Mute narration", "photo": "Photo: {who}, {lic}", "photoLabel": "Photo", "crawl": "Crawling down to {m}", "back_in_time": "Back to the {period}", "recon": "Reconstruction", "fossil": "Fossil in the rock", "realBone": "Real fossil bone", "toBone": "See the fossil", "toRecon": "Reconstruct", "boneCap": "Real fossil · {who}, {lic}", "pill": "Watch: {name}", "pillTitle": "Watch a film"},
+    "photo": "Photo",
+    "photoAlt": "Photo of {name}",
+  "maUnit": "million years",
+  "eraTile": "Period",
+  "hudLabel": "Figures at this depth",
+  "hudAge": "Rock age",
+  "hudPeriod": "Period",
+  "hudColumn": "Strata column",
+  "illustrative": "Position is illustrative",
+  "hudDepth": "Depth",
+  "hudZone": "Layer",
+  "hudData": "Data",
+  "estimate": "estimate",
+  "measured": "sourced",
+  "region": "Choose a place",
+  "regionAll": "All places",
+  "regionHint": "Pick a place to meet only its species; nests show a cross-section.",
+  "countSp": "{n} species",
+  "dims": "Published measurements",
+  "dimH": "Height",
+  "dimW": "Width",
+  "dimL": "Length",
+  "dimY": "Recognised in",
+  "dimNote": "Length differs between sources.",
+  "torchHint": "It is dark! Drag a finger to shine the torch; species only appear when lit.",
+  "emptyHere": "No species at this depth in this place. Drag the slider or change the place.",
+  "layerDepth": "Depth",
+  "layerTemp": "Temperature",
+  "layerHum": "Humidity",
+  "layerLight": "Light",
+  "record": "Record",
+  "recordYear": "year {y}",
+  "ambient": "Layer ambience",
+  "ambientNote": "Background sound of each layer as you go down.",
+  "source": "source",
+  "sound": "Hear the real sound",
+  "soundStop": "Stop",
+  "soundSub": "Hear an illustrative sound",
+  "actL": "Active",
+  "zone": "Layer",
+  "compare": "Length comparison",
+  "person": "Person",
+  "act": {
+   "ngay": "By day",
+   "dem": "By night",
+   "chang-vang": "At dusk",
+   "quanh-nam": "All year",
+   "khong-ro": "Unknown (extinct)"
+  },
+  "cmpAlt": "{name} is about {len} long, a person about 1.7 m tall",
+  "adapt": "Adapted to darkness",
+  "relative": "Surface relative",
+  "seeNest": "See the nest cross-section",
+  "noModel": "There is no accurate 3D model of this species yet, so it does not appear in the 3D scene.",
+  "credits": "Credits",
+  "model3d": "3D model",
+  "audio": "Audio",
+  "fossilIllustr": "Position on the strata column is illustrative; ages follow the sources.",
+  "depthEst": "Depth is an estimate.",
+  "depthSourced": "Depth is sourced.",
+  "roomDepth": "Depth",
+  "roomSurface": "at the surface",
+  "roomEst": "The sideways position of chambers in the picture is illustrative; depth and purpose follow the nest sources.",
+  "debug": "Triangles",
+  "narr": "Listen to the story",
+  "narrStop": "Stop the story"
+ }
+}

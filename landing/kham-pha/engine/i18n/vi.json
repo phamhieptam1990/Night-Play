@@ -1,0 +1,17 @@
+{
+  "nav": { "done": "Xong", "back": "Quay lại", "close": "Đóng", "home": "Về trang chủ Night Play" },
+  "a11y": { "dock": "Thanh điều hướng", "card": "Thẻ loài", "journal": "Sổ tay nhà thám hiểm" },
+  "settings": {
+    "title": "Cài đặt", "language": "Ngôn ngữ", "display": "Hiển thị", "theme": "Giao diện", "themeLight": "Sáng", "themeDark": "Tối", "themeAuto": "Tự động",
+    "themeNote": "Giao diện sáng/tối chỉ áp cho thẻ và thanh; mỗi thế giới có thể đổi câu này trong từ điển riêng.",
+    "fontSize": "Cỡ chữ", "fs1": "Nhỏ", "fs2": "Vừa", "fs3": "Lớn", "fs4": "Rất lớn",
+    "quality": "Chất lượng đồ hoạ", "qAuto": "Tự động", "qLow": "Thấp", "qMid": "Vừa", "qHigh": "Cao",
+    "motion": "Giảm chuyển động", "battery": "Tiết kiệm pin", "sound": "Âm thanh", "kid": "Chế độ bé (chữ to, lời ngắn)"
+  },
+  "group": {"ca": "Cá", "bo-sat": "Bò sát", "ca-duoi": "Cá đuối", "ca-heo": "Cá heo", "muc-bach-tuoc": "Mực và bạch tuộc", "thu-bien": "Thú biển", "ca-voi": "Cá voi", "chim": "Chim", "tao": "Tảo", "giun": "Giun", "giap-xac": "Giáp xác", "thu": "Thú", "luong-cu": "Lưỡng cư", "con-trung": "Côn trùng", "luon": "Loài lượn", "doi": "Dơi", "nhen": "Nhện", "khung-long": "Khủng long", "thu-hoa-thach": "Thú hoá thạch", "ca-co": "Cá cổ", "bo-ba-thuy": "Bọ ba thuỳ"},
+  "card": { "size": "Kích thước", "diet": "Thức ăn", "depth": "Độ sâu", "iucn": "Tình trạng bảo tồn", "vn": "Sách Đỏ Việt Nam", "facts": "Bạn có biết", "sources": "Nguồn", "sci": "Tên khoa học", "group": "Nhóm", "move": "Di chuyển", "close": "Đóng thẻ", "data": "Dữ liệu", "media": "Mô hình 3D, ảnh, âm thanh", "more": "Xem thêm" },
+  "iucn": { "EX": "Tuyệt chủng", "EW": "Tuyệt chủng ngoài tự nhiên", "CR": "Cực kỳ nguy cấp", "EN": "Nguy cấp", "VU": "Sắp nguy cấp", "NT": "Sắp bị đe doạ", "LC": "Ít quan tâm", "DD": "Thiếu dữ liệu", "NE": "Chưa đánh giá" },
+  "move": { "swim": "Bơi", "fly": "Bay", "walk4": "Đi bốn chân", "crawl": "Bò", "climb": "Leo trèo", "glide": "Lượn", "hop": "Nhảy", "school": "Bơi theo đàn" },
+  "more": { "row": "Xem thêm {n} loài (ảnh thật)", "title": "Loài xem bằng ảnh thật", "note": "Chưa có mô hình 3D. Tác giả và giấy phép của từng ảnh ghi trong phim và trong thẻ Thông tin." },
+  "journal": { "title": "Sổ tay nhà thám hiểm", "found": "Đã gặp {n} / {total} loài", "locked": "Chưa gặp", "badges": "Huy hiệu", "badgeGot": "Đã đạt", "empty": "Chạm vào một sinh vật để ghi vào sổ.", "met": "Vừa ghi vào sổ: {name}", "groupBadge": "Gặp đủ {n} loài nhóm {g}", "milestone": "Gặp {n} loài", "all": "Gặp tất cả {n} loài" }
+}

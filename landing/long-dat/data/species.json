@@ -1,0 +1,2978 @@
+{
+ "version": 1,
+ "updated": "2026-12-24",
+ "note": "Hạng IUCN lấy từ GBIF (loài hoá thạch: NE, không áp dụng). depth.est:true là ước tính; chỉ est:false và kyLuc là số có nguồn.",
+ "note2": "Sách Đỏ Việt Nam chưa xác minh nên null. Hoá thạch: mốc niên đại theo nguồn ghi ở từng loài, đơn vị triệu năm.",
+ "species": [
+  {
+   "id": "giun-dat-lumbricus",
+   "name": {
+    "vi": "Giun đất sâu",
+    "en": "Common earthworm (nightcrawler)"
+   },
+   "sci": "Lumbricus terrestris",
+   "group": "giun",
+   "zone": "hang-nong",
+   "depth": {
+    "min": 0,
+    "max": 3,
+    "est": false,
+    "note": "Hang thẳng đứng sâu khoảng 1-2 m (USDA), có nguồn nêu tới 3 m"
+   },
+   "region": "chau-au",
+   "park": null,
+   "active": "dem",
+   "size": {
+    "len_m": 0.2,
+    "note": "Ước tính: dài khoảng 10-25 cm."
+   },
+   "diet": {
+    "vi": "Lá mục kéo từ mặt đất xuống hang",
+    "en": "Dead leaves dragged down from the surface"
+   },
+   "habitat": {
+    "vi": "Đất ẩm vùng ôn đới, đồng cỏ, vườn",
+    "en": "Moist temperate soil, meadows, gardens"
+   },
+   "adapt": null,
+   "relative": null,
+   "iucn": "NE",
+   "vnRedList": null,
+   "has3d": true,
+   "model": "giun-dat-lumbricus.glb",
+   "modelNote": {
+     "vi": "Mô hình tự dựng theo ảnh thật.",
+     "en": "Modelled by us after real photographs."
+   },
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Đào hang đứng sâu tới khoảng 1-2 mét rồi kéo lá mục xuống ăn.",
+     "Hang của giun giúp nước và không khí thấm vào đất."
+    ],
+    "en": [
+     "Digs vertical burrows up to about 1-2 metres deep and pulls dead leaves down to eat.",
+     "Its burrows let water and air seep into the soil."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Lumbricus terrestris",
+     "url": "https://www.gbif.org/species/4410657"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Lumbricus terrestris",
+     "url": "https://www.iucnredlist.org/search?query=Lumbricus%20terrestris"
+    },
+    {
+     "title": "USDA Climate Hubs: Non-native invasive earthworms (burrows tới 1-2 m)",
+     "url": "https://www.climatehubs.usda.gov/hubs/northern-forests/topic/non-native-invasive-earthworms-midwest-and-eastern-united-states"
+    }
+   ]
+  },
+  {
+   "id": "giun-que",
+   "name": {
+    "vi": "Giun quế",
+    "en": "Indian blue worm"
+   },
+   "sci": "Perionyx excavatus",
+   "group": "giun",
+   "zone": "hang-nong",
+   "depth": {
+    "min": 0,
+    "max": 0.3,
+    "est": true,
+    "note": "Ước tính: sống ở lớp mùn mặt, không đào sâu"
+   },
+   "region": "vn",
+   "park": null,
+   "active": "dem",
+   "size": {
+    "len_m": 0.08,
+    "note": "Ước tính: dài khoảng 5-10 cm."
+   },
+   "diet": {
+    "vi": "Mùn hữu cơ, lá và phân mục",
+    "en": "Organic matter, decaying leaves and manure"
+   },
+   "habitat": {
+    "vi": "Lớp mùn và đống ủ ẩm ở Việt Nam và châu Á",
+    "en": "Humus and moist compost heaps in Vietnam and Asia"
+   },
+   "adapt": null,
+   "relative": null,
+   "iucn": "NE",
+   "vnRedList": null,
+   "has3d": true,
+   "model": "giun-que.glb",
+   "modelNote": {
+     "vi": "Mô hình tự dựng theo ảnh thật.",
+     "en": "Modelled by us after real photographs."
+   },
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Sống ở lớp mùn sát mặt đất, khác giun đất sâu đào hang tới vài mét.",
+     "Hay được nuôi để ủ phân hữu cơ."
+    ],
+    "en": [
+     "Lives in the humus just under the surface, unlike deep burrowing earthworms.",
+     "Often raised to make organic compost."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Perionyx excavatus",
+     "url": "https://www.gbif.org/species/2307593"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Perionyx excavatus",
+     "url": "https://www.iucnredlist.org/search?query=Perionyx%20excavatus"
+    }
+   ]
+  },
+  {
+   "id": "kien-cat-la",
+   "name": {
+    "vi": "Kiến cắt lá",
+    "en": "Leafcutter ant"
+   },
+   "sci": "Atta cephalotes",
+   "group": "con-trung",
+   "zone": "hang-nong",
+   "depth": {
+    "min": 0,
+    "max": 8,
+    "est": true,
+    "note": "Nguồn nêu tổ loài Atta laevigata sâu tới 8 m; Atta cephalotes ước tính nông hơn"
+   },
+   "region": "chau-my",
+   "park": null,
+   "active": "quanh-nam",
+   "size": {
+    "len_m": 0.012,
+    "note": "Ước tính: thợ dài khoảng 0,5-1,5 cm."
+   },
+   "diet": {
+    "vi": "Nấm tự trồng bằng lá cắt",
+    "en": "A fungus it grows on cut leaves"
+   },
+   "habitat": {
+    "vi": "Rừng và đồng cỏ nhiệt đới châu Mỹ",
+    "en": "Tropical forests and grasslands of the Americas"
+   },
+   "adapt": null,
+   "relative": null,
+   "nest": {
+    "title": {
+     "vi": "Tổ kiến cắt lá (cắt ngang)",
+     "en": "Leafcutter ant nest (cross-section)"
+    },
+    "rooms": [
+     {
+      "id": "cua",
+      "name": {
+       "vi": "Cửa tổ",
+       "en": "Entrance holes"
+      },
+      "role": {
+       "vi": "Kiến thợ mang lá vào và thông khí cho tổ.",
+       "en": "Workers carry leaves in; the holes also ventilate the nest."
+      },
+      "depth": 0
+     },
+     {
+      "id": "nam",
+      "name": {
+       "vi": "Buồng trồng nấm",
+       "en": "Fungus chambers"
+      },
+      "role": {
+       "vi": "Nơi trồng nấm làm thức ăn; ở một loài (Atta vollenweideri) tập trung quanh độ sâu 1-2 m.",
+       "en": "Where the food fungus is grown; in one species (Atta vollenweideri) they cluster about 1-2 m down."
+      },
+      "depth": 1.5
+     },
+     {
+      "id": "rac",
+      "name": {
+       "vi": "Buồng rác",
+       "en": "Refuse chambers"
+      },
+      "role": {
+       "vi": "Chứa bã nấm và rác của đàn, tách xa buồng nấm, thường nằm sâu hơn.",
+       "en": "Hold the colony's waste, kept apart from the fungus, usually deeper down."
+      },
+      "depth": 3
+     }
+    ],
+    "sources": [
+     {
+      "title": "Nest Architecture and Colony Growth of Atta bisphaerica (PMC7693648)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7693648"
+     }
+    ]
+   },
+   "iucn": "NE",
+   "vnRedList": null,
+   "has3d": true,
+   "model": "kien-cat-la.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Kiến không ăn lá: chúng mang lá về tổ để trồng nấm làm thức ăn.",
+     "Tổ có buồng trồng nấm và buồng bỏ rác riêng biệt.",
+     "Tổ một loài họ hàng (Atta laevigata) có hơn 7.000 buồng, sâu tới 8 m."
+    ],
+    "en": [
+     "The ants do not eat leaves: they carry them home to grow a fungus as food.",
+     "The nest has separate fungus chambers and refuse chambers.",
+     "A relative (Atta laevigata) builds nests with over 7,000 chambers, up to 8 m deep."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Atta cephalotes",
+     "url": "https://www.gbif.org/species/5035748"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Atta cephalotes",
+     "url": "https://www.iucnredlist.org/search?query=Atta%20cephalotes"
+    },
+    {
+     "title": "Nest Architecture and Colony Growth of Atta bisphaerica (PMC7693648)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7693648"
+    }
+   ],
+   "modelNote": {
+    "vi": "Mô hình minh hoạ (loài gần): kiến Atta vollenweideri (chúa)",
+    "en": "Illustrative model (related species): Atta vollenweideri queen"
+   }
+  },
+  {
+   "id": "kien-lua-nhiet-doi",
+   "name": {
+    "vi": "Kiến lửa nhiệt đới",
+    "en": "Tropical fire ant"
+   },
+   "sci": "Solenopsis geminata",
+   "group": "con-trung",
+   "zone": "hang-nong",
+   "depth": {
+    "min": 0,
+    "max": 1,
+    "est": true,
+    "note": "Ước tính: tổ trong đất nông"
+   },
+   "region": "vn",
+   "park": null,
+   "active": "ngay",
+   "size": {
+    "len_m": 0.004,
+    "note": "Ước tính: thợ dài khoảng 2-6 mm."
+   },
+   "diet": {
+    "vi": "Hạt, côn trùng nhỏ, chất ngọt",
+    "en": "Seeds, small insects, sweet liquids"
+   },
+   "habitat": {
+    "vi": "Đất trống nắng, bờ ruộng, vườn ở vùng nhiệt đới",
+    "en": "Sunny open ground, field edges and gardens in the tropics"
+   },
+   "adapt": null,
+   "relative": null,
+   "iucn": "NE",
+   "vnRedList": null,
+   "has3d": true,
+   "model": "kien-lua-nhiet-doi.glb",
+   "modelNote": {
+     "vi": "Mô hình kiến lửa đỏ (Solenopsis invicta), cùng chi.",
+     "en": "A red imported fire ant model (Solenopsis invicta), same genus."
+   },
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Làm tổ trong đất, đàn đông, biết đốt gây đau.",
+     "Có mặt ở Việt Nam: cơ sở dữ liệu GBIF có hàng trăm ghi nhận."
+    ],
+    "en": [
+     "Nests in soil in large colonies and stings painfully.",
+     "Recorded in Vietnam: GBIF holds hundreds of records."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Solenopsis geminata",
+     "url": "https://www.gbif.org/species/5035187"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Solenopsis geminata",
+     "url": "https://www.iucnredlist.org/search?query=Solenopsis%20geminata"
+    }
+   ]
+  },
+  {
+   "id": "moi-macrotermes",
+   "name": {
+    "vi": "Mối đất xây gò",
+    "en": "Mound-building termite"
+   },
+   "sci": "Macrotermes gilvus",
+   "group": "con-trung",
+   "zone": "hang-nong",
+   "depth": {
+    "min": 0,
+    "max": 3,
+    "est": true,
+    "note": "Ước tính: phần tổ dưới đất; gò nổi lên trên mặt đất"
+   },
+   "region": "vn",
+   "park": null,
+   "active": "quanh-nam",
+   "size": {
+    "len_m": 0.01,
+    "note": "Ước tính: thợ dài khoảng 0,5-1 cm."
+   },
+   "diet": {
+    "vi": "Nấm trồng trên gỗ và cỏ mục",
+    "en": "Fungus grown on decaying wood and grass"
+   },
+   "habitat": {
+    "vi": "Đất rừng, đồng cỏ Đông Nam Á, có ghi nhận ở Việt Nam",
+    "en": "Forest and grassland soil in Southeast Asia, recorded in Vietnam"
+   },
+   "adapt": null,
+   "relative": null,
+   "nest": {
+    "title": {
+     "vi": "Gò mối (cắt ngang)",
+     "en": "Termite mound (cross-section)"
+    },
+    "rooms": [
+     {
+      "id": "ong",
+      "name": {
+       "vi": "Ống thông khí",
+       "en": "Ventilation tunnels"
+      },
+      "role": {
+       "vi": "Mạng ống rộng trong gò đưa không khí đi qua tổ (nghiên cứu trên loài Macrotermes michaelseni).",
+       "en": "A network of wide tunnels moves air through the nest (studied in Macrotermes michaelseni)."
+      },
+      "depth": 0.5
+     },
+     {
+      "id": "nam",
+      "name": {
+       "vi": "Vườn nấm",
+       "en": "Fungus combs"
+      },
+      "role": {
+       "vi": "Tầng nấm mối trồng để làm thức ăn.",
+       "en": "The fungus the termites grow as food."
+      },
+      "depth": 1
+     },
+     {
+      "id": "vua",
+      "name": {
+       "vi": "Buồng mối chúa",
+       "en": "Royal chamber"
+      },
+      "role": {
+       "vi": "Buồng trung tâm nơi mối chúa và mối đực sống.",
+       "en": "The central chamber where the queen and king live."
+      },
+      "depth": 1.5
+     }
+    ],
+    "sources": [
+     {
+      "title": "Termite mound architecture regulates nest temperature (PMC6339472)",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6339472/"
+     }
+    ]
+   },
+   "iucn": "NE",
+   "vnRedList": null,
+   "has3d": false,
+   "model": null,
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Mối Macrotermes trồng nấm trong tổ, giống kiến cắt lá nhưng là họ mối.",
+     "Gò mối có nhiều ống thông khí giúp giữ không khí và nhiệt độ ổn định."
+    ],
+    "en": [
+     "Macrotermes termites grow fungus in the nest, like leafcutter ants but as termites.",
+     "The mound has many ventilation tunnels that keep air and temperature steady."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Macrotermes gilvus",
+     "url": "https://www.gbif.org/species/9645360"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Macrotermes gilvus",
+     "url": "https://www.iucnredlist.org/search?query=Macrotermes%20gilvus"
+    },
+    {
+     "title": "Termite mound architecture regulates nest temperature (PMC6339472)",
+     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6339472/"
+    }
+   ]
+  },
+  {
+   "id": "chuot-chui",
+   "name": {
+    "vi": "Chuột chũi châu Âu",
+    "en": "European mole"
+   },
+   "sci": "Talpa europaea",
+   "group": "thu",
+   "zone": "hang-nong",
+   "depth": {
+    "min": 0,
+    "max": 1,
+    "est": true,
+    "note": "Ước tính: đường hầm kiếm ăn nông, tổ sâu hơn"
+   },
+   "region": "chau-au",
+   "park": null,
+   "active": "quanh-nam",
+   "size": {
+    "len_m": 0.15,
+    "note": "Ước tính: dài khoảng 12-16 cm."
+   },
+   "diet": {
+    "vi": "Giun đất và ấu trùng côn trùng",
+    "en": "Earthworms and insect larvae"
+   },
+   "habitat": {
+    "vi": "Đồng cỏ, rừng, vườn ở châu Âu",
+    "en": "Meadows, woods and gardens in Europe"
+   },
+   "adapt": {
+    "vi": "Mắt rất nhỏ, hai bàn tay rộng như xẻng để đào đất; thế giới của nó chủ yếu là mùi và xúc giác.",
+    "en": "Tiny eyes and broad spade-like hands for digging; its world is mostly smell and touch."
+   },
+   "relative": {
+    "vi": "Họ hàng gần trên mặt đất: chuột chù, nhím.",
+    "en": "Surface relatives: shrews and hedgehogs."
+   },
+   "iucn": "LC",
+   "vnRedList": null,
+   "has3d": false,
+   "model": null,
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Đào hầm dưới đất để bắt giun đất.",
+     "Mắt rất nhỏ vì sống gần như hoàn toàn trong đất tối."
+    ],
+    "en": [
+     "Digs tunnels underground to catch earthworms.",
+     "Its eyes are tiny because it lives almost entirely in dark soil."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Talpa europaea",
+     "url": "https://www.gbif.org/species/7872906"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Talpa europaea",
+     "url": "https://www.iucnredlist.org/search?query=Talpa%20europaea"
+    }
+   ]
+  },
+  {
+   "id": "cho-dong-co",
+   "name": {
+    "vi": "Chó đồng cỏ đuôi đen",
+    "en": "Black-tailed prairie dog"
+   },
+   "sci": "Cynomys ludovicianus",
+   "group": "thu",
+   "zone": "hang-nong",
+   "depth": {
+    "min": 0,
+    "max": 4.5,
+    "est": false,
+    "note": "NPS: hang sâu 2-4,5 m; buồng nuôi con sâu khoảng 2-3 m"
+   },
+   "region": "chau-my",
+   "park": null,
+   "active": "ngay",
+   "size": {
+    "len_m": 0.35,
+    "note": "Ước tính: dài khoảng 30-40 cm."
+   },
+   "diet": {
+    "vi": "Cỏ và hạt",
+    "en": "Grasses and seeds"
+   },
+   "habitat": {
+    "vi": "Đồng cỏ Bắc Mỹ",
+    "en": "North American prairies"
+   },
+   "adapt": null,
+   "relative": {
+    "vi": "Họ hàng: sóc đất, sóc cây.",
+    "en": "Relatives: ground squirrels and tree squirrels."
+   },
+   "nest": {
+    "title": {
+     "vi": "Hang chó đồng cỏ (cắt ngang)",
+     "en": "Prairie dog burrow (cross-section)"
+    },
+    "rooms": [
+     {
+      "id": "go",
+      "name": {
+       "vi": "Gò cửa hang",
+       "en": "Entrance mound"
+      },
+      "role": {
+       "vi": "Đống đất quanh cửa làm chỗ canh gác và chắn nước ngập.",
+       "en": "The soil mound around the entrance serves as lookout and blocks floods."
+      },
+      "depth": 0
+     },
+     {
+      "id": "canh",
+      "name": {
+       "vi": "Buồng ẩn nấp",
+       "en": "Hiding chambers"
+      },
+      "role": {
+       "vi": "Chỗ chui xuống khi có thú săn mồi, nông khoảng 1 m.",
+       "en": "Where they dive when a predator appears, about 1 m down."
+      },
+      "depth": 1
+     },
+     {
+      "id": "con",
+      "name": {
+       "vi": "Buồng nuôi con",
+       "en": "Nursery chamber"
+      },
+      "role": {
+       "vi": "Sâu hơn, 2-3 m, lót cỏ khô cho con non.",
+       "en": "Deeper, 2-3 m, lined with dry grass for the pups."
+      },
+      "depth": 2.5
+     }
+    ],
+    "sources": [
+     {
+      "title": "NPS: Black-tailed Prairie Dog (Wind Cave)",
+      "url": "https://www.nps.gov/wica/learn/nature/blacktail-prairie-dog-cynomys-ludovicianus.htm"
+     }
+    ]
+   },
+   "iucn": "LC",
+   "vnRedList": null,
+   "has3d": true,
+   "model": "cho-dong-co.glb",
+   "modelNote": {"vi": "Mô hình cầy thảo nguyên (đúng nhóm loài), giữ một tư thế đứng.", "en": "Prairie dog model, held in a standing pose."},
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Sống thành \"thị trấn\" với nhiều cửa hang, mỗi cửa có gò đất để canh gác.",
+     "Có buồng nuôi con sâu 2-3 m dưới đất."
+    ],
+    "en": [
+     "Lives in \"towns\" of many burrow entrances, each with a lookout mound.",
+     "Nursery chambers lie 2-3 m underground."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Cynomys ludovicianus",
+     "url": "https://www.gbif.org/species/2437232"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Cynomys ludovicianus",
+     "url": "https://www.iucnredlist.org/search?query=Cynomys%20ludovicianus"
+    },
+    {
+     "title": "NPS: Black-tailed Prairie Dog (Wind Cave)",
+     "url": "https://www.nps.gov/wica/learn/nature/blacktail-prairie-dog-cynomys-ludovicianus.htm"
+    }
+   ]
+  },
+  {
+   "id": "lung-chau-au",
+   "name": {
+    "vi": "Lửng châu Âu",
+    "en": "European badger"
+   },
+   "sci": "Meles meles",
+   "group": "thu",
+   "zone": "hang-nong",
+   "depth": {
+    "min": 0,
+    "max": 3,
+    "est": true,
+    "note": "Ước tính: hang đào nông tới vài mét"
+   },
+   "region": "chau-au",
+   "park": null,
+   "active": "dem",
+   "size": {
+    "len_m": 0.8,
+    "note": "Ước tính: dài khoảng 70-90 cm."
+   },
+   "diet": {
+    "vi": "Giun đất, côn trùng, quả, củ",
+    "en": "Earthworms, insects, fruit, roots"
+   },
+   "habitat": {
+    "vi": "Rừng và đồng cỏ châu Âu",
+    "en": "Woods and fields of Europe"
+   },
+   "adapt": null,
+   "relative": {
+    "vi": "Họ hàng: chồn, rái cá.",
+    "en": "Relatives: weasels and otters."
+   },
+   "nest": {
+    "title": {
+     "vi": "Hang lửng (cắt ngang)",
+     "en": "Badger sett (cross-section)"
+    },
+    "rooms": [
+     {
+      "id": "cua",
+      "name": {
+       "vi": "Cửa hang",
+       "en": "Entrances"
+      },
+      "role": {
+       "vi": "Nhiều cửa để ra vào và thoát khi nguy hiểm.",
+       "en": "Many entrances for coming, going and escape."
+      },
+      "depth": 0
+     },
+     {
+      "id": "ham",
+      "name": {
+       "vi": "Đường hầm",
+       "en": "Tunnels"
+      },
+      "role": {
+       "vi": "Hầm rộng hơn cao, nối các buồng.",
+       "en": "Tunnels wider than tall, linking the chambers."
+      },
+      "depth": 1
+     },
+     {
+      "id": "ngu",
+      "name": {
+       "vi": "Buồng ngủ",
+       "en": "Sleeping chambers"
+      },
+      "role": {
+       "vi": "Lót cỏ khô, lá, dương xỉ; buồng chính thường cách cửa vài mét.",
+       "en": "Lined with dry grass, leaves or bracken; the main one is often several metres from the entrance."
+      },
+      "depth": 2
+     }
+    ],
+    "sources": [
+     {
+      "title": "Discover Wildlife: biggest badger den (50 buồng, 178 cửa)",
+      "url": "https://www.discoverwildlife.com/mammals/biggest-badgers-den"
+     }
+    ]
+   },
+   "iucn": "LC",
+   "vnRedList": null,
+   "has3d": true,
+   "model": "lung-chau-au.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Ở trong hang gọi là \"sett\" có nhiều cửa và đường hầm.",
+     "Một hang lớn từng được khai quật có 50 buồng và 178 cửa."
+    ],
+    "en": [
+     "Lives in a burrow system called a sett with many entrances and tunnels.",
+     "One excavated giant sett had 50 chambers and 178 entrances."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Meles meles",
+     "url": "https://www.gbif.org/species/2433875"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Meles meles",
+     "url": "https://www.iucnredlist.org/search?query=Meles%20meles"
+    },
+    {
+     "title": "Discover Wildlife: biggest badger den (50 buồng, 178 cửa)",
+     "url": "https://www.discoverwildlife.com/mammals/biggest-badgers-den"
+    }
+   ]
+  },
+  {
+   "id": "lung-lon",
+   "name": {
+    "vi": "Lửng lợn",
+    "en": "Hog badger"
+   },
+   "sci": "Arctonyx collaris",
+   "group": "thu",
+   "zone": "hang-nong",
+   "depth": {
+    "min": 0,
+    "max": 3,
+    "est": true,
+    "note": "Ước tính theo tập tính đào hang"
+   },
+   "region": "vn",
+   "park": null,
+   "active": "dem",
+   "size": {
+    "len_m": 0.7,
+    "note": "Ước tính: dài khoảng 55-70 cm."
+   },
+   "diet": {
+    "vi": "Giun, côn trùng, củ, quả",
+    "en": "Worms, insects, roots, fruit"
+   },
+   "habitat": {
+    "vi": "Rừng và đồi Đông Nam Á, có ghi nhận ở Việt Nam",
+    "en": "Forests and hills in Southeast Asia, recorded in Vietnam"
+   },
+   "adapt": null,
+   "relative": {
+    "vi": "Họ hàng ở châu Âu: lửng châu Âu.",
+    "en": "European relative: the European badger."
+   },
+   "iucn": "VU",
+   "vnRedList": null,
+   "has3d": true,
+   "model": "lung-lon.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Mõm dài giống mõm lợn, dùng đánh hơi và ủi đất tìm giun.",
+     "Hạng IUCN hiện là Sắp nguy cấp (VU)."
+    ],
+    "en": [
+     "Pig-like snout used to sniff and root through soil for worms.",
+     "Currently listed as Vulnerable (VU) by IUCN."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Arctonyx collaris",
+     "url": "https://www.gbif.org/species/2433743"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Arctonyx collaris",
+     "url": "https://www.iucnredlist.org/search?query=Arctonyx%20collaris"
+    }
+   ],
+   "modelNote": {
+    "vi": "Mô hình minh hoạ (loài gần): lửng châu Âu (Meles meles)",
+    "en": "Illustrative model (related species): European badger (Meles meles)"
+   }
+  },
+  {
+   "id": "tho-chau-au",
+   "name": {
+    "vi": "Thỏ châu Âu",
+    "en": "European rabbit"
+   },
+   "sci": "Oryctolagus cuniculus",
+   "group": "thu",
+   "zone": "hang-nong",
+   "depth": {
+    "min": 0,
+    "max": 3,
+    "est": true,
+    "note": "Ước tính theo tập tính đào hang"
+   },
+   "region": "chau-au",
+   "park": null,
+   "active": "chang-vang",
+   "size": {
+    "len_m": 0.45,
+    "note": "Ước tính: dài khoảng 40-50 cm."
+   },
+   "diet": {
+    "vi": "Cỏ và thực vật thấp",
+    "en": "Grasses and low plants"
+   },
+   "habitat": {
+    "vi": "Bãi cỏ, bờ bụi; gốc ở bán đảo Iberia",
+    "en": "Grassland and scrub; native to the Iberian Peninsula"
+   },
+   "adapt": null,
+   "relative": {
+    "vi": "Họ hàng: thỏ rừng.",
+    "en": "Relatives: hares."
+   },
+   "iucn": "EN",
+   "vnRedList": null,
+   "has3d": true,
+   "model": "tho-chau-au.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Đào hang chung gọi là \"warren\" nhiều lối ra vào.",
+     "Ở nơi gốc (Iberia) lại là loài nguy cấp, dù nơi khác nuôi và thả nhiều."
+    ],
+    "en": [
+     "Digs a shared burrow system called a warren with many entrances.",
+     "Endangered in its native Iberia even though common elsewhere."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Oryctolagus cuniculus",
+     "url": "https://www.gbif.org/species/2436940"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Oryctolagus cuniculus",
+     "url": "https://www.iucnredlist.org/search?query=Oryctolagus%20cuniculus"
+    }
+   ]
+  },
+  {
+   "id": "dui-moc",
+   "name": {
+    "vi": "Dúi mốc nhỏ",
+    "en": "Hoary bamboo rat"
+   },
+   "sci": "Rhizomys pruinosus",
+   "group": "thu",
+   "zone": "hang-nong",
+   "depth": {
+    "min": 0,
+    "max": 2,
+    "est": true,
+    "note": "Ước tính theo tập tính đào hang"
+   },
+   "region": "vn",
+   "park": null,
+   "active": "dem",
+   "size": {
+    "len_m": 0.35,
+    "note": "Ước tính: dài khoảng 25-40 cm."
+   },
+   "diet": {
+    "vi": "Rễ tre, măng, củ",
+    "en": "Bamboo roots, shoots, tubers"
+   },
+   "habitat": {
+    "vi": "Đồi tre nứa Đông Nam Á, có ghi nhận ở Việt Nam",
+    "en": "Bamboo hills of Southeast Asia, recorded in Vietnam"
+   },
+   "adapt": {
+    "vi": "Răng cửa lớn dùng đào đất và gặm rễ.",
+    "en": "Large incisors for digging and gnawing roots."
+   },
+   "relative": {
+    "vi": "Họ hàng: chuột, sóc.",
+    "en": "Relatives: rats and squirrels."
+   },
+   "iucn": "LC",
+   "vnRedList": null,
+   "has3d": false,
+   "model": null,
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Đào hang dưới bụi tre và ăn rễ, măng.",
+     "Có ghi nhận ở Việt Nam trên GBIF (hàng trăm bản ghi)."
+    ],
+    "en": [
+     "Digs burrows under bamboo and eats roots and shoots.",
+     "Recorded in Vietnam on GBIF (hundreds of records)."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Rhizomys pruinosus",
+     "url": "https://www.gbif.org/species/2438059"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Rhizomys pruinosus",
+     "url": "https://www.iucnredlist.org/search?query=Rhizomys%20pruinosus"
+    }
+   ]
+  },
+  {
+   "id": "te-te-java",
+   "name": {
+    "vi": "Tê tê Java",
+    "en": "Sunda pangolin"
+   },
+   "sci": "Manis javanica",
+   "group": "thu",
+   "zone": "hang-nong",
+   "depth": {
+    "min": 0,
+    "max": 3,
+    "est": true,
+    "note": "Ước tính theo tập tính đào hang"
+   },
+   "region": "vn",
+   "park": null,
+   "active": "dem",
+   "size": {
+    "len_m": 0.6,
+    "note": "Ước tính: thân dài khoảng 40-65 cm, chưa kể đuôi."
+   },
+   "diet": {
+    "vi": "Kiến và mối",
+    "en": "Ants and termites"
+   },
+   "habitat": {
+    "vi": "Rừng Đông Nam Á, có ghi nhận ở Việt Nam",
+    "en": "Forests of Southeast Asia, recorded in Vietnam"
+   },
+   "adapt": {
+    "vi": "Vảy cứng bảo vệ, móng khoẻ để đào tổ kiến mối, lưỡi dài.",
+    "en": "Hard scales for protection, strong claws to dig into ant and termite nests, long tongue."
+   },
+   "relative": {
+    "vi": "Họ hàng xa trên mặt đất: thú ăn kiến.",
+    "en": "Distant surface relatives: anteaters (similar diet only)."
+   },
+   "iucn": "CR",
+   "vnRedList": null,
+   "has3d": true,
+   "model": "te-te-java.glb",
+   "modelNote": {"vi": "Mô hình minh hoạ tê tê (không riêng loài Java), dùng lại từ Rừng Xanh", "en": "Illustrative pangolin model (not specifically the Sunda pangolin), reused from the Rainforest"},
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Dùng móng đào tổ kiến và mối rồi liếm bằng lưỡi dài.",
+     "Hạng IUCN là Cực kỳ nguy cấp (CR) vì bị săn bắt và buôn bán."
+    ],
+    "en": [
+     "Digs into ant and termite nests with its claws and licks them up with a long tongue.",
+     "Listed as Critically Endangered (CR) because of hunting and trade."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Manis javanica",
+     "url": "https://www.gbif.org/species/5219628"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Manis javanica",
+     "url": "https://www.iucnredlist.org/search?query=Manis%20javanica"
+    }
+   ]
+  },
+  {
+   "id": "chuot-dong",
+   "name": {
+    "vi": "Chuột đồng",
+    "en": "Rice-field rat"
+   },
+   "sci": "Rattus argentiventer",
+   "group": "thu",
+   "zone": "hang-nong",
+   "depth": {
+    "min": 0,
+    "max": 1,
+    "est": true,
+    "note": "Ước tính: hang nông ở bờ ruộng"
+   },
+   "region": "vn",
+   "park": null,
+   "active": "dem",
+   "size": {
+    "len_m": 0.2,
+    "note": "Ước tính: thân dài khoảng 17-21 cm."
+   },
+   "diet": {
+    "vi": "Lúa, hạt, côn trùng",
+    "en": "Rice, seeds, insects"
+   },
+   "habitat": {
+    "vi": "Ruộng lúa và bờ ruộng Đông Nam Á, có ghi nhận ở Việt Nam",
+    "en": "Rice fields and field banks in Southeast Asia, recorded in Vietnam"
+   },
+   "adapt": null,
+   "relative": null,
+   "iucn": "LC",
+   "vnRedList": null,
+   "has3d": true,
+   "model": "chuot-dong.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Đào hang ở bờ ruộng và gò đất gần lúa.",
+     "Có ghi nhận ở Việt Nam trên GBIF."
+    ],
+    "en": [
+     "Digs burrows in field banks and mounds near rice.",
+     "Recorded in Vietnam on GBIF."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Rattus argentiventer",
+     "url": "https://www.gbif.org/species/2439275"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Rattus argentiventer",
+     "url": "https://www.iucnredlist.org/search?query=Rattus%20argentiventer"
+    }
+   ],
+   "modelNote": {
+    "vi": "Mô hình minh hoạ (loài gần): chuột đen (Rattus rattus)",
+    "en": "Illustrative model (related species): black rat (Rattus rattus)"
+   }
+  },
+  {
+   "id": "ve-sau-17",
+   "name": {
+    "vi": "Ve sầu chu kỳ 17 năm",
+    "en": "Periodical cicada (17-year)"
+   },
+   "sci": "Magicicada septendecim",
+   "group": "con-trung",
+   "zone": "hang-nong",
+   "depth": {
+    "min": 0.3,
+    "max": 2,
+    "est": true,
+    "note": "Ước tính: ấu trùng bám rễ cây ở lớp đất sâu vài chục cm tới vài mét"
+   },
+   "region": "chau-my",
+   "park": null,
+   "active": "ngay",
+   "size": {
+    "len_m": 0.03,
+    "note": "Ước tính: dài khoảng 2,5-3 cm."
+   },
+   "diet": {
+    "vi": "Ấu trùng hút nhựa gỗ (xylem) từ rễ cây",
+    "en": "Nymphs suck xylem sap from tree roots"
+   },
+   "habitat": {
+    "vi": "Rừng rụng lá phía đông nước Mỹ",
+    "en": "Deciduous forests of the eastern United States"
+   },
+   "adapt": null,
+   "relative": null,
+   "iucn": "NT",
+   "vnRedList": null,
+   "has3d": true,
+   "model": "ve-sau-17.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Ấu trùng sống dưới đất 17 năm rồi đồng loạt chui lên.",
+     "Cách chúng đếm năm vẫn chưa được biết chắc."
+    ],
+    "en": [
+     "Nymphs live underground for 17 years then emerge all at once.",
+     "How they count the years is still not certain."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Magicicada septendecim",
+     "url": "https://www.gbif.org/species/5792026"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Magicicada septendecim",
+     "url": "https://www.iucnredlist.org/search?query=Magicicada%20septendecim"
+    },
+    {
+     "title": "UConn: General Periodical Cicada Information",
+     "url": "https://cicadas.uconn.edu"
+    }
+   ],
+   "kyLuc": {
+    "year": null,
+    "yearNote": "Chu kỳ 17 năm",
+    "value": "Ấu trùng sống dưới đất 17 năm trước khi trưởng thành",
+    "en": "Nymphs spend 17 years underground before becoming adults",
+    "note": "Tìm được ở đất rừng phía đông Hoa Kỳ",
+    "sources": [
+     {
+      "title": "UConn: General Periodical Cicada Information",
+      "url": "https://cicadas.uconn.edu"
+     }
+    ]
+   }
+  },
+  {
+   "id": "de-dui",
+   "name": {
+    "vi": "Dế dũi",
+    "en": "Oriental mole cricket"
+   },
+   "sci": "Gryllotalpa orientalis",
+   "group": "con-trung",
+   "zone": "hang-nong",
+   "depth": {
+    "min": 0,
+    "max": 0.5,
+    "est": true,
+    "note": "Ước tính: hầm nông trong đất ẩm"
+   },
+   "region": "vn",
+   "park": null,
+   "active": "dem",
+   "size": {
+    "len_m": 0.035,
+    "note": "Ước tính: dài khoảng 3-4 cm."
+   },
+   "diet": {
+    "vi": "Rễ cây và côn trùng nhỏ",
+    "en": "Roots and small insects"
+   },
+   "habitat": {
+    "vi": "Đất ẩm, bờ ruộng ở châu Á, có ghi nhận ở Việt Nam",
+    "en": "Moist soil and field edges in Asia, recorded in Vietnam"
+   },
+   "adapt": {
+    "vi": "Hai chân trước to như bàn xẻng để đào đất.",
+    "en": "Broad spade-like front legs for digging."
+   },
+   "relative": {
+    "vi": "Họ hàng trên mặt đất: dế mèn, châu chấu.",
+    "en": "Surface relatives: field crickets and grasshoppers."
+   },
+   "iucn": "NE",
+   "vnRedList": null,
+   "has3d": true,
+   "model": "de-dui.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Đào hầm trong đất ẩm bằng đôi chân trước giống xẻng.",
+     "Là họ hàng của dế mèn nhưng sống dưới đất."
+    ],
+    "en": [
+     "Digs tunnels in moist soil with its spade-like front legs.",
+     "A relative of crickets that lives underground."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Gryllotalpa orientalis",
+     "url": "https://www.gbif.org/species/1716183"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Gryllotalpa orientalis",
+     "url": "https://www.iucnredlist.org/search?query=Gryllotalpa%20orientalis"
+    }
+   ]
+  },
+  {
+   "id": "doi-nep-mui",
+   "name": {
+    "vi": "Dơi nếp mũi quạ",
+    "en": "Great roundleaf bat"
+   },
+   "sci": "Hipposideros armiger",
+   "group": "doi",
+   "zone": "hang-sau",
+   "depth": {
+    "min": 5,
+    "max": 300,
+    "est": true,
+    "note": "Ước tính: đậu trong hang đá vôi, chưa có số đo độ sâu"
+   },
+   "region": "vn",
+   "park": null,
+   "active": "dem",
+   "size": {
+    "len_m": 0.1,
+    "wingspan_m": 0.5,
+    "note": "Ước tính: thân khoảng 9-11 cm."
+   },
+   "diet": {
+    "vi": "Côn trùng bay",
+    "en": "Flying insects"
+   },
+   "habitat": {
+    "vi": "Hang đá vôi và rừng ở Đông Nam Á, có nhiều ghi nhận ở Việt Nam",
+    "en": "Limestone caves and forest in Southeast Asia, many records in Vietnam"
+   },
+   "adapt": {
+    "vi": "Phát tiếng kêu siêu âm rồi nghe tiếng vang để định hướng và bắt mồi trong bóng tối; có nếp da hình lá ở mũi.",
+    "en": "Sends out ultrasonic calls and listens to the echoes to navigate and hunt in the dark; has a leaf-shaped fold on its nose."
+   },
+   "relative": null,
+   "iucn": "LC",
+   "vnRedList": null,
+   "has3d": true,
+   "model": "doi-nep-mui.glb",
+   "modelNote": {"vi": "Dựng từ mô hình dơi muỗi (khác họ), chỉnh tai, mũi, cánh và màu lông.", "en": "Built from a small vesper bat model (another family), ears, nose, wings and fur changed."},
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Dùng định vị bằng tiếng vang để tìm côn trùng trong bóng tối.",
+     "Có hơn 200 bản ghi ở Việt Nam trên GBIF."
+    ],
+    "en": [
+     "Uses echolocation to find insects in the dark.",
+     "Over 200 records in Vietnam on GBIF."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Hipposideros armiger",
+     "url": "https://www.gbif.org/species/5218572"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Hipposideros armiger",
+     "url": "https://www.iucnredlist.org/search?query=Hipposideros%20armiger"
+    }
+   ]
+  },
+  {
+   "id": "doi-canh-dai",
+   "name": {
+    "vi": "Dơi cánh dài",
+    "en": "Common bent-wing bat"
+   },
+   "sci": "Miniopterus schreibersii",
+   "group": "doi",
+   "zone": "hang-sau",
+   "depth": {
+    "min": 5,
+    "max": 300,
+    "est": true,
+    "note": "Ước tính: đậu thành đàn trong hang"
+   },
+   "region": "vn",
+   "park": null,
+   "active": "dem",
+   "size": {
+    "len_m": 0.06,
+    "wingspan_m": 0.3,
+    "note": "Ước tính: thân khoảng 5-6 cm."
+   },
+   "diet": {
+    "vi": "Côn trùng bay",
+    "en": "Flying insects"
+   },
+   "habitat": {
+    "vi": "Hang động châu Âu, châu Á, châu Phi; có ghi nhận ở Việt Nam",
+    "en": "Caves of Europe, Asia and Africa; recorded in Vietnam"
+   },
+   "adapt": {
+    "vi": "Định vị bằng tiếng vang; sống thành đàn đông trong hang.",
+    "en": "Echolocates; lives in large colonies in caves."
+   },
+   "relative": null,
+   "iucn": "VU",
+   "vnRedList": null,
+   "has3d": true,
+   "model": "doi-canh-dai.glb",
+   "modelNote": {"vi": "Dựng từ mô hình dơi muỗi (khác họ), chỉnh tai, mũi, cánh và màu lông.", "en": "Built from a small vesper bat model (another family), ears, nose, wings and fur changed."},
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Sống thành đàn lớn trong hang động.",
+     "Hạng IUCN hiện là Sắp nguy cấp (VU)."
+    ],
+    "en": [
+     "Lives in large colonies in caves.",
+     "Currently listed as Vulnerable (VU) by IUCN."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Miniopterus schreibersii",
+     "url": "https://www.gbif.org/species/9796816"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Miniopterus schreibersii",
+     "url": "https://www.iucnredlist.org/search?query=Miniopterus%20schreibersii"
+    }
+   ]
+  },
+  {
+   "id": "doi-duoi-tu-do",
+   "name": {
+    "vi": "Dơi đuôi tự do Brazil",
+    "en": "Mexican free-tailed bat"
+   },
+   "sci": "Tadarida brasiliensis",
+   "group": "doi",
+   "zone": "hang-sau",
+   "depth": {
+    "min": 5,
+    "max": 50,
+    "est": true,
+    "note": "Ước tính: đậu ở trần hang"
+   },
+   "region": "chau-my",
+   "park": null,
+   "active": "dem",
+   "size": {
+    "len_m": 0.09,
+    "wingspan_m": 0.3,
+    "note": "Ước tính: thân khoảng 9 cm."
+   },
+   "diet": {
+    "vi": "Bướm đêm và côn trùng bay",
+    "en": "Moths and flying insects"
+   },
+   "habitat": {
+    "vi": "Hang ở Nam Mỹ, Trung Mỹ và Bắc Mỹ",
+    "en": "Caves in South, Central and North America"
+   },
+   "adapt": {
+    "vi": "Định vị bằng tiếng vang; bay hàng loạt ra khỏi hang lúc hoàng hôn.",
+    "en": "Echolocates; streams out of the cave in huge numbers at dusk."
+   },
+   "relative": null,
+   "iucn": "LC",
+   "vnRedList": null,
+   "has3d": true,
+   "model": "doi-duoi-tu-do.glb",
+   "modelNote": {"vi": "Dựng từ mô hình dơi muỗi (khác họ), chỉnh tai, mũi, cánh và màu lông.", "en": "Built from a small vesper bat model (another family), ears, nose, wings and fur changed."},
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Hang Bracken ở Texas có hơn 15 triệu con vào mùa hè, theo USFWS, là đàn dơi lớn nhất thế giới.",
+     "Hoàng hôn là lúc cả đàn bay ra kiếm ăn."
+    ],
+    "en": [
+     "Bracken Cave in Texas holds over 15 million in summer, says USFWS, the largest bat colony in the world.",
+     "At dusk the whole colony flies out to feed."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Tadarida brasiliensis",
+     "url": "https://www.gbif.org/species/2433011"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Tadarida brasiliensis",
+     "url": "https://www.iucnredlist.org/search?query=Tadarida%20brasiliensis"
+    },
+    {
+     "title": "USFWS: Mexican free-tailed bats exiting Bracken Bat Cave",
+     "url": "https://www.fws.gov/media/mexican-free-tailed-bats-exiting-bracken-bat-cave"
+    }
+   ],
+   "kyLuc": {
+    "year": null,
+    "yearNote": "Ước tính, nhiều năm theo USFWS/TPWD",
+    "value": "Hang Bracken (Texas): hơn 15 triệu con dơi vào mùa hè, đàn dơi lớn nhất thế giới",
+    "en": "Bracken Cave (Texas): over 15 million bats in summer, the largest bat colony in the world",
+    "note": "Một số nguồn ước tính tới 20 triệu",
+    "sources": [
+     {
+      "title": "USFWS: Mexican free-tailed bats exiting Bracken Bat Cave",
+      "url": "https://www.fws.gov/media/mexican-free-tailed-bats-exiting-bracken-bat-cave"
+     },
+     {
+      "title": "Texas Parks and Wildlife: Bracken Cave Preserve",
+      "url": "https://tpwd.texas.gov/huntwild/wild/species/bats/bat-watching-sites/bracken-cave-preserve.phtml"
+     }
+    ]
+   }
+  },
+  {
+   "id": "doi-stoliczka",
+   "name": {
+    "vi": "Dơi mũi lá Stoliczka",
+    "en": "Stoliczka's trident bat"
+   },
+   "sci": "Aselliscus stoliczkanus",
+   "group": "doi",
+   "zone": "hang-sau",
+   "depth": {
+    "min": 5,
+    "max": 300,
+    "est": true,
+    "note": "Ước tính: bắt được trong hang Sơn Đoòng, chưa có số đo độ sâu"
+   },
+   "region": "vn",
+   "park": "Phong Nha–Kẻ Bàng",
+   "active": "dem",
+   "size": {
+    "len_m": 0.05,
+    "note": "Ước tính: thân khoảng 4-5 cm."
+   },
+   "diet": {
+    "vi": "Côn trùng bay",
+    "en": "Flying insects"
+   },
+   "habitat": {
+    "vi": "Hang đá vôi miền Bắc và miền Trung Việt Nam, kể cả Sơn Đoòng",
+    "en": "Limestone caves of northern and central Vietnam, including Sơn Đoòng"
+   },
+   "adapt": {
+    "vi": "Định vị bằng tiếng vang trong hang tối.",
+    "en": "Echolocates in dark caves."
+   },
+   "relative": null,
+   "iucn": "LC",
+   "vnRedList": null,
+   "has3d": true,
+   "model": "doi-stoliczka.glb",
+   "modelNote": {"vi": "Dựng từ mô hình dơi muỗi (khác họ), chỉnh tai, mũi, cánh và màu lông.", "en": "Built from a small vesper bat model (another family), ears, nose, wings and fur changed."},
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Khảo sát năm 2022 ghi nhận loài này trong hang Sơn Đoòng cùng ít nhất 5 loài dơi khác.",
+     "Là loài phổ biến ở miền Bắc và miền Trung Việt Nam."
+    ],
+    "en": [
+     "A 2022 survey recorded it in Sơn Đoòng cave along with at least five other bat species.",
+     "A widespread species in northern and central Vietnam."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Aselliscus stoliczkanus",
+     "url": "https://www.gbif.org/species/2432598"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Aselliscus stoliczkanus",
+     "url": "https://www.iucnredlist.org/search?query=Aselliscus%20stoliczkanus"
+    },
+    {
+     "title": "First Records of Bats from the World's Largest Cave in Vietnam (Diversity, 2022)",
+     "url": "https://www.mdpi.com/1424-2818/14/7/534"
+    }
+   ]
+  },
+  {
+   "id": "doi-qua-hang",
+   "name": {
+    "vi": "Dơi quả Leschenault",
+    "en": "Leschenault's rousette"
+   },
+   "sci": "Rousettus leschenaultii",
+   "group": "doi",
+   "zone": "hang-sau",
+   "depth": {
+    "min": 5,
+    "max": 100,
+    "est": true,
+    "note": "Ước tính: đậu ở vùng hang còn tối nhẹ"
+   },
+   "region": "vn",
+   "park": null,
+   "active": "dem",
+   "size": {
+    "len_m": 0.15,
+    "wingspan_m": 0.6,
+    "note": "Ước tính: thân khoảng 12-16 cm."
+   },
+   "diet": {
+    "vi": "Quả và mật hoa",
+    "en": "Fruit and nectar"
+   },
+   "habitat": {
+    "vi": "Hang và rừng Nam Á, Đông Nam Á, có ghi nhận ở Việt Nam",
+    "en": "Caves and forests in South and Southeast Asia, recorded in Vietnam"
+   },
+   "adapt": {
+    "vi": "Khác hầu hết dơi: ăn quả, nhưng vẫn định vị trong hang tối, nhiều loài cùng chi dùng tiếng tặc lưỡi thay vì tiếng siêu âm.",
+    "en": "Unlike most bats it eats fruit, yet still finds its way in dark caves; species of this genus click their tongues instead of using ultrasound."
+   },
+   "relative": {
+    "vi": "Họ hàng: dơi quả sống ngoài hang.",
+    "en": "Relatives: fruit bats that roost outside caves."
+   },
+   "iucn": "NT",
+   "vnRedList": null,
+   "has3d": true,
+   "model": "doi-qua-hang.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Ngủ ban ngày trong hang, ban đêm bay đi ăn quả.",
+     "Hạng IUCN hiện là Sắp bị đe doạ (NT)."
+    ],
+    "en": [
+     "Sleeps in caves by day and flies out to eat fruit at night.",
+     "Currently listed as Near Threatened (NT) by IUCN."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Rousettus leschenaultii",
+     "url": "https://www.gbif.org/species/7261759"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Rousettus leschenaultii",
+     "url": "https://www.iucnredlist.org/search?query=Rousettus%20leschenaultii"
+    }
+   ],
+   "modelNote": {
+    "vi": "Mô hình minh hoạ (loài gần): hộp sọ dơi quả đầu búa (bản quét).",
+    "en": "Illustrative model (related species): hammer-headed fruit bat skull (scan)."
+   }
+  },
+  {
+   "id": "ca-mu-mexico",
+   "name": {
+    "vi": "Cá mù Mexico",
+    "en": "Blind Mexican cavefish"
+   },
+   "sci": "Astyanax mexicanus",
+   "group": "ca",
+   "zone": "hang-sau",
+   "depth": {
+    "min": 5,
+    "max": 200,
+    "est": true,
+    "note": "Ước tính: các quần thể trong hang ngập nước ở Mexico"
+   },
+   "region": "chau-my",
+   "park": null,
+   "active": "quanh-nam",
+   "size": {
+    "len_m": 0.1,
+    "note": "Ước tính: dài khoảng 8-12 cm."
+   },
+   "diet": {
+    "vi": "Giáp xác nhỏ, mảnh vụn hữu cơ trôi vào hang",
+    "en": "Small crustaceans and organic debris washed in"
+   },
+   "habitat": {
+    "vi": "Hồ ngầm trong hang ở đông bắc Mexico",
+    "en": "Underground pools in caves of north-eastern Mexico"
+   },
+   "adapt": {
+    "vi": "Mắt thoái hoá và mất sắc tố; bù lại hệ giác quan đường bên cảm nhận dòng nước phát triển hơn.",
+    "en": "Eyes degenerate and pigment is lost; in return the lateral line, which senses water movement, is better developed."
+   },
+   "relative": {
+    "vi": "Cùng loài với cá Astyanax mexicanus sống trên mặt đất, có mắt và có màu.",
+    "en": "The same species as the surface Astyanax mexicanus, which has eyes and colour."
+   },
+   "iucn": "LC",
+   "vnRedList": null,
+   "has3d": true,
+   "model": "ca-mu-mexico.glb",
+   "modelNote": {"vi": "Dựng từ mô hình cá neon (cùng họ), bỏ mắt và đổi màu.", "en": "Built from a neon tetra model (same family), eyes removed and repainted."},
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Có quần thể mù trong hang và quần thể có mắt trên mặt đất, cùng một loài.",
+     "Hệ đường bên giúp nó \"nghe\" dòng nước thay cho mắt."
+    ],
+    "en": [
+     "Has blind cave populations and eyed surface populations of one species.",
+     "Its lateral line lets it \"feel\" water movement instead of seeing."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Astyanax mexicanus",
+     "url": "https://www.gbif.org/species/5204344"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Astyanax mexicanus",
+     "url": "https://www.iucnredlist.org/search?query=Astyanax%20mexicanus"
+    },
+    {
+     "title": "Sensing in the dark: lateral line in blind Astyanax mexicanus (PMC11036076)",
+     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11036076/"
+    }
+   ]
+  },
+  {
+   "id": "olm",
+   "name": {
+    "vi": "Kỳ giông hang (olm)",
+    "en": "Olm (cave salamander)"
+   },
+   "sci": "Proteus anguinus",
+   "group": "luong-cu",
+   "zone": "hang-sau",
+   "depth": {
+    "min": 5,
+    "max": 113,
+    "est": true,
+    "note": "Ước tính: một khảo sát ở Croatia ghi nhận ở sâu 113 m, chưa có nguồn đối chiếu trong dự án"
+   },
+   "region": "chau-au",
+   "park": null,
+   "active": "quanh-nam",
+   "size": {
+    "len_m": 0.3,
+    "note": "Ước tính: dài khoảng 25-30 cm."
+   },
+   "diet": {
+    "vi": "Giáp xác nhỏ, ốc, côn trùng nước",
+    "en": "Small crustaceans, snails, aquatic insects"
+   },
+   "habitat": {
+    "vi": "Nước ngầm trong hang đá vôi vùng Dinaric (Slovenia, Croatia, Bosnia, Ý)",
+    "en": "Underground waters in the Dinaric karst (Slovenia, Croatia, Bosnia, Italy)"
+   },
+   "adapt": {
+    "vi": "Mắt thoái hoá dưới da, da trắng hồng không sắc tố; giác quan khác nhạy để tìm mồi trong bóng tối.",
+    "en": "Eyes degenerate under the skin, pale pink skin without pigment; other senses are sharp for finding prey in darkness."
+   },
+   "relative": {
+    "vi": "Họ hàng cùng họ: kỳ giông bùn (Necturus) ở Bắc Mỹ, sống ở sông hồ có ánh sáng.",
+    "en": "Same family: mudpuppies (Necturus) of North America, which live in lit rivers and lakes."
+   },
+   "iucn": "VU",
+   "vnRedList": null,
+   "has3d": true,
+   "model": "olm.glb",
+   "modelNote": {"vi": "Dựng từ mô hình kỳ giông Mexico (khác họ), kéo dài thân, đổi màu da.", "en": "Built from an axolotl model (a different family), body lengthened and repainted."},
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Có thể sống tới khoảng 100 năm: một nghiên cứu năm 2011 ước tính tuổi thọ tối đa khoảng 102 năm.",
+     "Nhịn ăn rất lâu, di chuyển chậm, trao đổi chất thấp."
+    ],
+    "en": [
+     "May live about 100 years: a 2011 study estimated a maximum lifespan of about 102 years.",
+     "Can go very long without eating; moves slowly with a low metabolism."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Proteus anguinus",
+     "url": "https://www.gbif.org/species/2432042"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Proteus anguinus",
+     "url": "https://www.iucnredlist.org/search?query=Proteus%20anguinus"
+    },
+    {
+     "title": "Voituron và cs.: Extreme lifespan of the human fish (Biology Letters, 2011)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3030882"
+    }
+   ],
+   "kyLuc": {
+    "year": 2011,
+    "value": "Tuổi thọ tối đa ước tính khoảng 102 năm, dài nhất trong lưỡng cư đã được nghiên cứu",
+    "en": "Maximum lifespan estimated at about 102 years, the longest known among amphibians studied",
+    "note": "Đây là ước tính từ một đàn nuôi nhốt lâu năm, chưa phải con vật thật sự sống tới tuổi đó",
+    "sources": [
+     {
+      "title": "Voituron và cs.: Extreme lifespan of the human fish (Biology Letters, 2011)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3030882"
+     }
+    ]
+   }
+  },
+  {
+   "id": "nhen-hang",
+   "name": {
+    "vi": "Nhện hang châu Âu",
+    "en": "European cave orb-weaver"
+   },
+   "sci": "Meta menardi",
+   "group": "nhen",
+   "zone": "hang-sau",
+   "depth": {
+    "min": 5,
+    "max": 100,
+    "est": true,
+    "note": "Ước tính: vùng hang chạng vạng gần cửa tới giữa hang"
+   },
+   "region": "chau-au",
+   "park": null,
+   "active": "quanh-nam",
+   "size": {
+    "len_m": 0.015,
+    "note": "Ước tính: thân khoảng 1-1,5 cm, chân dài hơn nhiều."
+   },
+   "diet": {
+    "vi": "Ruồi, muỗi và côn trùng bay vào hang",
+    "en": "Flies, gnats and insects that enter the cave"
+   },
+   "habitat": {
+    "vi": "Hang, hầm mỏ, giếng ở châu Âu",
+    "en": "Caves, mines and wells in Europe"
+   },
+   "adapt": {
+    "vi": "Chân dài, mạng giăng ở vùng bán tối; vẫn còn mắt nên chưa thoái hoá hoàn toàn như loài sống sâu hơn.",
+    "en": "Long legs and webs in the dim zone; it still has eyes, so is not as eyeless as species living deeper."
+   },
+   "relative": {
+    "vi": "Họ hàng trên mặt đất: nhện vườn giăng mạng tròn.",
+    "en": "Surface relatives: garden orb-weaver spiders."
+   },
+   "iucn": "NE",
+   "vnRedList": null,
+   "has3d": true,
+   "model": "nhen-hang.glb",
+   "modelNote": {"vi": "Dựng từ bản quét nhện vàng (họ gần), chỉnh bụng và màu.", "en": "Built from a golden orb weaver scan, a related spider, abdomen and colours changed."},
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Giăng mạng ở vùng bán tối gần cửa hang để bắt côn trùng bay vào.",
+     "Vẫn còn mắt, khác các loài sống sâu trong hang tối hoàn toàn."
+    ],
+    "en": [
+     "Spins webs in the dim zone near the entrance to catch insects flying in.",
+     "Still has eyes, unlike species living deep in total darkness."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Meta menardi",
+     "url": "https://www.gbif.org/species/2151378"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Meta menardi",
+     "url": "https://www.iucnredlist.org/search?query=Meta%20menardi"
+    }
+   ]
+  },
+  {
+   "id": "bo-leptodirus",
+   "name": {
+    "vi": "Bọ cổ dài hang Slovenia",
+    "en": "Narrow-necked cave beetle"
+   },
+   "sci": "Leptodirus hochenwartii",
+   "group": "con-trung",
+   "zone": "hang-sau",
+   "depth": {
+    "min": 5,
+    "max": 300,
+    "est": true,
+    "note": "Ước tính: hang đá vôi vùng Postojna"
+   },
+   "region": "chau-au",
+   "park": null,
+   "active": "quanh-nam",
+   "size": {
+    "len_m": 0.007,
+    "note": "Ước tính: dài khoảng 7 mm."
+   },
+   "diet": {
+    "vi": "Mảnh vụn hữu cơ trôi vào hang",
+    "en": "Organic debris washed into the cave"
+   },
+   "habitat": {
+    "vi": "Hang đá vôi vùng Dinaric, Slovenia",
+    "en": "Dinaric limestone caves, Slovenia"
+   },
+   "adapt": {
+    "vi": "Không mắt, không sắc tố, thân mảnh, chân và râu rất dài.",
+    "en": "No eyes, no pigment, a slender body and very long legs and antennae."
+   },
+   "relative": {
+    "vi": "Họ hàng: bọ cánh cứng nhỏ ăn mùn ở trên mặt đất.",
+    "en": "Relatives: small surface beetles that feed on detritus."
+   },
+   "iucn": "NE",
+   "vnRedList": null,
+   "has3d": false,
+   "model": null,
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Được mô tả năm 1832 từ hang Postojna, được nhiều nguồn gọi là bọ hang đầu tiên được ghi chép.",
+     "Không có mắt và không có sắc tố, giống kỳ giông hang."
+    ],
+    "en": [
+     "Described in 1832 from Postojna Cave and called by many sources the first documented cave beetle.",
+     "Has no eyes and no pigment, like the olm."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Leptodirus hochenwartii",
+     "url": "https://www.gbif.org/species/4445665"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Leptodirus hochenwartii",
+     "url": "https://www.iucnredlist.org/search?query=Leptodirus%20hochenwartii"
+    },
+    {
+     "title": "Importance of discovery of the first cave beetle Leptodirus hochenwartii Schmidt, 1832",
+     "url": "https://digitalcommons.usf.edu/kip_articles/2749"
+    }
+   ],
+   "kyLuc": {
+    "year": 1832,
+    "value": "Con bọ hang đầu tiên được mô tả khoa học (theo nhiều nguồn)",
+    "en": "The first cave beetle formally described (according to many sources)",
+    "note": "Một số nguồn gọi là \"bọ hang đầu tiên được ghi chép\"",
+    "sources": [
+     {
+      "title": "Importance of discovery of the first cave beetle Leptodirus hochenwartii Schmidt, 1832",
+      "url": "https://digitalcommons.usf.edu/kip_articles/2749"
+     }
+    ]
+   }
+  },
+  {
+   "id": "yen-hang",
+   "name": {
+    "vi": "Chim yến hàng",
+    "en": "Edible-nest swiftlet"
+   },
+   "sci": "Aerodramus fuciphagus",
+   "group": "chim",
+   "zone": "hang-sau",
+   "depth": {
+    "min": 5,
+    "max": 100,
+    "est": true,
+    "note": "Ước tính: làm tổ ở vách và trần hang, nơi còn tối"
+   },
+   "region": "vn",
+   "park": null,
+   "active": "ngay",
+   "size": {
+    "len_m": 0.12,
+    "wingspan_m": 0.3,
+    "note": "Ước tính: dài khoảng 12 cm."
+   },
+   "diet": {
+    "vi": "Côn trùng bắt khi bay",
+    "en": "Insects caught in flight"
+   },
+   "habitat": {
+    "vi": "Hang động và nhà yến ven biển Đông Nam Á, có rất nhiều ghi nhận ở Việt Nam",
+    "en": "Caves and swiftlet houses along Southeast Asian coasts, many records in Vietnam"
+   },
+   "adapt": {
+    "vi": "Dùng tiếng kêu lách tách để định vị trong hang tối; tổ làm từ nước bọt.",
+    "en": "Uses clicking calls to find its way in dark caves; the nest is made of saliva."
+   },
+   "relative": {
+    "vi": "Họ hàng: chim én ngoài hang không cần định vị tiếng vang.",
+    "en": "Relatives: swifts and swallows outside caves, which do not echolocate."
+   },
+   "iucn": "LC",
+   "vnRedList": null,
+   "has3d": true,
+   "model": "yen-hang.glb",
+   "modelNote": {"vi": "Dựng từ mô hình chim sẻ (khác bộ), chỉnh cánh, đuôi và màu lông.", "en": "Built from a sparrow model (another order), wings, tail and plumage changed."},
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Chim, không phải dơi, nhưng cũng dùng tiếng kêu để định vị trong hang tối.",
+     "Tổ làm hoàn toàn từ nước bọt, là nguyên liệu của yến sào."
+    ],
+    "en": [
+     "A bird, not a bat, yet it also uses calls to navigate dark caves.",
+     "The nest is made only of saliva and is the source of bird's-nest soup."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Aerodramus fuciphagus",
+     "url": "https://www.gbif.org/species/2477269"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Aerodramus fuciphagus",
+     "url": "https://www.iucnredlist.org/search?query=Aerodramus%20fuciphagus"
+    }
+   ]
+  },
+  {
+   "id": "niphargus",
+   "name": {
+    "vi": "Giáp xác ngầm Niphargus",
+    "en": "Cave amphipod (Niphargus)"
+   },
+   "sci": "Niphargus virei",
+   "group": "giap-xac",
+   "zone": "nuoc-ngam",
+   "depth": {
+    "min": 1,
+    "max": 100,
+    "est": true,
+    "note": "Ước tính: nước ngầm hang châu Âu"
+   },
+   "region": "chau-au",
+   "park": null,
+   "active": "quanh-nam",
+   "size": {
+    "len_m": 0.02,
+    "note": "Ước tính: dài khoảng 1-2 cm."
+   },
+   "diet": {
+    "vi": "Mảnh vụn hữu cơ và sinh vật nhỏ",
+    "en": "Organic debris and small organisms"
+   },
+   "habitat": {
+    "vi": "Nước ngầm và hồ trong hang ở châu Âu",
+    "en": "Groundwater and cave pools in Europe"
+   },
+   "adapt": {
+    "vi": "Không mắt, trắng nhạt, râu dài để cảm nhận trong nước tối.",
+    "en": "No eyes, pale, with long antennae to sense the dark water."
+   },
+   "relative": {
+    "vi": "Họ hàng: bọ nước (Gammarus) sống ở suối có mắt.",
+    "en": "Relatives: freshwater shrimps (Gammarus) of lit streams, which have eyes."
+   },
+   "iucn": "NE",
+   "vnRedList": null,
+   "has3d": false,
+   "model": null,
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Giáp xác sống trong nước ngầm, không có mắt.",
+     "Nằm trong nhóm stygofauna: động vật sống trong nước ngầm."
+    ],
+    "en": [
+     "A crustacean of groundwater with no eyes.",
+     "Part of the stygofauna: animals living in groundwater."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Niphargus virei",
+     "url": "https://www.gbif.org/species/4417478"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Niphargus virei",
+     "url": "https://www.iucnredlist.org/search?query=Niphargus%20virei"
+    },
+    {
+     "title": "NPS: Crustaceans and Mollusks, Mammoth Cave",
+     "url": "https://www.nps.gov/maca/learn/nature/crustaceans-and-mollusks.htm"
+    }
+   ]
+  },
+  {
+   "id": "remipede-tulum",
+   "name": {
+    "vi": "Remipede hang Tulum",
+    "en": "Tulum cave remipede"
+   },
+   "sci": "Speleonectes tulumensis",
+   "group": "giap-xac",
+   "zone": "nuoc-ngam",
+   "depth": {
+    "min": 5,
+    "max": 100,
+    "est": true,
+    "note": "Ước tính: hang ngập nước ven biển Yucatán"
+   },
+   "region": "chau-my",
+   "park": null,
+   "active": "quanh-nam",
+   "size": {
+    "len_m": 0.03,
+    "note": "Ước tính: dài khoảng 2-4 cm."
+   },
+   "diet": {
+    "vi": "Giáp xác nhỏ và mồi trong hang",
+    "en": "Small crustaceans and other prey in the cave"
+   },
+   "habitat": {
+    "vi": "Hang ngập nước biển bán ngầm ở Yucatán, Mexico",
+    "en": "Flooded anchialine caves in Yucatán, Mexico"
+   },
+   "adapt": {
+    "vi": "Không mắt, thân dài nhiều đốt, sống trong nước mặn tối.",
+    "en": "No eyes, a long many-segmented body, living in dark saline water."
+   },
+   "relative": null,
+   "iucn": "NE",
+   "vnRedList": null,
+   "has3d": false,
+   "model": null,
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Thuộc nhóm remipede, sống trong hang ngập nước mặn.",
+     "Được mô tả từ hang gần Tulum, Mexico."
+    ],
+    "en": [
+     "A remipede, living in flooded saltwater caves.",
+     "Described from caves near Tulum, Mexico."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Speleonectes tulumensis",
+     "url": "https://www.gbif.org/species/2117165"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Speleonectes tulumensis",
+     "url": "https://www.iucnredlist.org/search?query=Speleonectes%20tulumensis"
+    }
+   ]
+  },
+  {
+   "id": "kyong-mu-texas",
+   "name": {
+    "vi": "Kỳ giông mù Texas",
+    "en": "Texas blind salamander"
+   },
+   "sci": "Eurycea rathbuni",
+   "group": "luong-cu",
+   "zone": "nuoc-ngam",
+   "depth": {
+    "min": 5,
+    "max": 400,
+    "est": true,
+    "note": "Ước tính: tầng nước ngầm Edwards, Texas"
+   },
+   "region": "chau-my",
+   "park": null,
+   "active": "quanh-nam",
+   "size": {
+    "len_m": 0.12,
+    "note": "Ước tính: dài khoảng 9-13 cm."
+   },
+   "diet": {
+    "vi": "Giáp xác và sinh vật nhỏ trong nước ngầm",
+    "en": "Crustaceans and tiny groundwater animals"
+   },
+   "habitat": {
+    "vi": "Tầng nước ngầm Edwards, Texas, Hoa Kỳ",
+    "en": "Edwards Aquifer, Texas, USA"
+   },
+   "adapt": {
+    "vi": "Mắt chỉ còn hai chấm đen nhỏ dưới da; da trắng.",
+    "en": "Eyes are only two small black spots under the skin; white skin."
+   },
+   "relative": {
+    "vi": "Họ hàng: kỳ giông Eurycea có mắt sống ở suối trên mặt đất.",
+    "en": "Relatives: sighted Eurycea salamanders of surface springs."
+   },
+   "iucn": "CR",
+   "vnRedList": null,
+   "has3d": true,
+   "model": "kyong-mu-texas.glb",
+   "modelNote": {"vi": "Dựng từ mô hình kỳ giông Mexico (khác họ), chỉnh dáng và màu da.", "en": "Built from an axolotl model (a different family), re-shaped and repainted."},
+   "sound": null,
+   "facts": {
+    "vi": [
+     "NPS mô tả mắt của nó chỉ còn hai chấm đen nhỏ dưới da.",
+     "Hạng IUCN hiện là Cực kỳ nguy cấp (CR)."
+    ],
+    "en": [
+     "NPS describes its eyes as just two small black spots beneath the skin.",
+     "Currently listed as Critically Endangered (CR) by IUCN."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Eurycea rathbuni",
+     "url": "https://www.gbif.org/species/5218363"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Eurycea rathbuni",
+     "url": "https://www.iucnredlist.org/search?query=Eurycea%20rathbuni"
+    },
+    {
+     "title": "NPS: Amazing Cave Critters Up-close",
+     "url": "https://www.nps.gov/articles/000/amazing-cave-critters-up-close.htm"
+    }
+   ]
+  },
+  {
+   "id": "ca-hang-nam",
+   "name": {
+    "vi": "Cá hang miền Nam (Mỹ)",
+    "en": "Southern cavefish"
+   },
+   "sci": "Typhlichthys subterraneus",
+   "group": "ca",
+   "zone": "nuoc-ngam",
+   "depth": {
+    "min": 5,
+    "max": 100,
+    "est": true,
+    "note": "Ước tính: hồ và sông ngầm trong hang"
+   },
+   "region": "chau-my",
+   "park": null,
+   "active": "quanh-nam",
+   "size": {
+    "len_m": 0.07,
+    "note": "Ước tính: dài khoảng 6-8 cm."
+   },
+   "diet": {
+    "vi": "Giáp xác nhỏ",
+    "en": "Small crustaceans"
+   },
+   "habitat": {
+    "vi": "Sông và hồ ngầm trong hang đông nam Hoa Kỳ",
+    "en": "Underground rivers and pools in caves of the south-eastern USA"
+   },
+   "adapt": {
+    "vi": "Không mắt, không sắc tố; cảm nhận rung động nước bằng các nhú cảm giác trên da.",
+    "en": "No eyes or pigment; senses water vibrations with sensory papillae on its skin."
+   },
+   "relative": {
+    "vi": "Họ hàng: cá cùng họ Amblyopsidae gồm cả loài có mắt ở đầm lầy.",
+    "en": "Relatives: other Amblyopsidae, including sighted species of swamps."
+   },
+   "iucn": "NT",
+   "vnRedList": null,
+   "has3d": true,
+   "model": "ca-hang-nam.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Cá không mắt sống trong nước ngầm của hang; cùng họ với cá hang phương Bắc mà NPS tả là trắng, gần trong suốt, không mắt.",
+     "Hạng IUCN hiện là Sắp bị đe doạ (NT)."
+    ],
+    "en": [
+     "An eyeless fish of cave groundwater; same family as the northern cavefish that NPS describes as white, almost clear and eyeless.",
+     "Currently listed as Near Threatened (NT) by IUCN."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Typhlichthys subterraneus",
+     "url": "https://www.gbif.org/species/2401721"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Typhlichthys subterraneus",
+     "url": "https://www.iucnredlist.org/search?query=Typhlichthys%20subterraneus"
+    },
+    {
+     "title": "NPS: Amazing Cave Critters Up-close",
+     "url": "https://www.nps.gov/articles/000/amazing-cave-critters-up-close.htm"
+    }
+   ],
+   "modelNote": {
+    "vi": "Mô hình minh hoạ (loài gần): cá mù hang Satan eurystomus",
+    "en": "Illustrative model (related species): widemouth blindcat (Satan eurystomus)"
+   }
+  },
+  {
+   "id": "proasellus",
+   "name": {
+    "vi": "Giáp xác chân đều hang",
+    "en": "Cave isopod (Proasellus)"
+   },
+   "sci": "Proasellus cavaticus",
+   "group": "giap-xac",
+   "zone": "nuoc-ngam",
+   "depth": {
+    "min": 1,
+    "max": 100,
+    "est": true,
+    "note": "Ước tính: nước ngầm hang châu Âu"
+   },
+   "region": "chau-au",
+   "park": null,
+   "active": "quanh-nam",
+   "size": {
+    "len_m": 0.012,
+    "note": "Ước tính: dài khoảng 1 cm."
+   },
+   "diet": {
+    "vi": "Mảnh vụn hữu cơ",
+    "en": "Organic detritus"
+   },
+   "habitat": {
+    "vi": "Nước ngầm và hang ở châu Âu",
+    "en": "Groundwater and caves in Europe"
+   },
+   "adapt": {
+    "vi": "Không mắt, thân trắng nhạt, sống trong nước ngầm.",
+    "en": "No eyes, a pale body, living in groundwater."
+   },
+   "relative": {
+    "vi": "Họ hàng: Asellus sống ở ao suối có ánh sáng.",
+    "en": "Relatives: Asellus of lit ponds and streams."
+   },
+   "iucn": "NE",
+   "vnRedList": null,
+   "has3d": false,
+   "model": null,
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Giáp xác chân đều sống trong nước ngầm của hang.",
+     "Cùng nhóm stygofauna với Niphargus."
+    ],
+    "en": [
+     "An isopod living in cave groundwater.",
+     "Part of the same stygofauna group as Niphargus."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Proasellus cavaticus",
+     "url": "https://www.gbif.org/species/2205983"
+    },
+    {
+     "title": "IUCN Red List (tìm theo tên khoa học): Proasellus cavaticus",
+     "url": "https://www.iucnredlist.org/search?query=Proasellus%20cavaticus"
+    },
+    {
+     "title": "NPS: Crustaceans and Mollusks, Mammoth Cave",
+     "url": "https://www.nps.gov/maca/learn/nature/crustaceans-and-mollusks.htm"
+    }
+   ]
+  },
+  {
+   "id": "khung-long-bao-chua",
+   "name": {
+    "vi": "Khủng long bạo chúa",
+    "en": "Tyrannosaurus rex"
+   },
+   "sci": "Tyrannosaurus rex",
+   "group": "khung-long",
+   "zone": "hoa-thach",
+   "depth": {
+    "min": 60,
+    "max": 100,
+    "est": true,
+    "note": "Độ sâu minh hoạ trên cột địa tầng; thực tế tuỳ nơi tìm thấy"
+   },
+   "era": {
+    "period": {
+     "vi": "Kỷ Phấn Trắng muộn",
+     "en": "Late Cretaceous"
+    },
+    "ma": {
+     "from": 68,
+     "to": 66
+    }
+   },
+   "extinct": true,
+   "region": "chau-my",
+   "park": null,
+   "active": "khong-ro",
+   "size": {
+    "len_m": 12,
+    "note": "Ước tính: dài khoảng 12 m."
+   },
+   "diet": {
+    "vi": "Ăn thịt",
+    "en": "Carnivore"
+   },
+   "habitat": {
+    "vi": "Tây Bắc Mỹ, khoảng 68-66 triệu năm trước",
+    "en": "Western North America, 68-66 million years ago"
+   },
+   "adapt": null,
+   "relative": null,
+   "iucn": "NE",
+   "vnRedList": null,
+   "has3d": true,
+   "model": "khung-long-bao-chua.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Sống khoảng 68-66 triệu năm trước ở miền tây Bắc Mỹ.",
+     "Smithsonian trưng bày bộ xương \"T. rex của quốc gia\"."
+    ],
+    "en": [
+     "Lived about 68-66 million years ago in western North America.",
+     "The Smithsonian displays the \"Nation's T. rex\" skeleton."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Tyrannosaurus rex",
+     "url": "https://www.gbif.org/species/4822633"
+    },
+    {
+     "title": "Smithsonian: Tyrannosaurus rex (bảng thông tin)",
+     "url": "https://www.si.edu/newsdesk/factsheets/tyrannosaurus-rex"
+    },
+    {
+     "title": "Paleobiology Database: Tyrannosaurus rex",
+     "url": "https://paleobiodb.org/data1.2/taxa/single.json?name=Tyrannosaurus%20rex&show=app"
+    }
+   ]
+  },
+  {
+   "id": "tam-giac-ba-sung",
+   "name": {
+    "vi": "Khủng long ba sừng",
+    "en": "Triceratops"
+   },
+   "sci": "Triceratops horridus",
+   "group": "khung-long",
+   "zone": "hoa-thach",
+   "depth": {
+    "min": 60,
+    "max": 100,
+    "est": true,
+    "note": "Độ sâu minh hoạ trên cột địa tầng; thực tế tuỳ nơi tìm thấy"
+   },
+   "era": {
+    "period": {
+     "vi": "Kỷ Phấn Trắng muộn",
+     "en": "Late Cretaceous"
+    },
+    "ma": {
+     "from": 68,
+     "to": 66
+    }
+   },
+   "extinct": true,
+   "region": "chau-my",
+   "park": null,
+   "active": "khong-ro",
+   "size": {
+    "len_m": 8,
+    "note": "Ước tính: dài khoảng 8-9 m."
+   },
+   "diet": {
+    "vi": "Ăn thực vật",
+    "en": "Herbivore"
+   },
+   "habitat": {
+    "vi": "Bắc Mỹ, khoảng 68-66 triệu năm trước",
+    "en": "North America, 68-66 million years ago"
+   },
+   "adapt": null,
+   "relative": null,
+   "iucn": "NE",
+   "vnRedList": null,
+   "has3d": true,
+   "model": "tam-giac-ba-sung.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Ăn thực vật bằng răng cắt thái chắc khoẻ.",
+     "Hoá thạch tìm thấy ở Hoa Kỳ, tuổi khoảng 68-66 triệu năm."
+    ],
+    "en": [
+     "A plant-eater with strong shearing teeth.",
+     "Fossils found in the USA, about 68-66 million years old."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Triceratops horridus",
+     "url": "https://www.gbif.org/species/4965814"
+    },
+    {
+     "title": "Natural History Museum (London): Triceratops",
+     "url": "https://www.nhm.ac.uk/discover/dino-directory/triceratops.html"
+    },
+    {
+     "title": "Paleobiology Database: Triceratops horridus",
+     "url": "https://paleobiodb.org/data1.2/taxa/single.json?name=Triceratops%20horridus&show=app"
+    }
+   ]
+  },
+  {
+   "id": "khung-long-lung-kiem",
+   "name": {
+    "vi": "Khủng long lưng kiếm",
+    "en": "Stegosaurus"
+   },
+   "sci": "Stegosaurus stenops",
+   "group": "khung-long",
+   "zone": "hoa-thach",
+   "depth": {
+    "min": 100,
+    "max": 160,
+    "est": true,
+    "note": "Độ sâu minh hoạ trên cột địa tầng; thực tế tuỳ nơi tìm thấy"
+   },
+   "era": {
+    "period": {
+     "vi": "Kỷ Jura muộn",
+     "en": "Late Jurassic"
+    },
+    "ma": {
+     "from": 152,
+     "to": 145
+    }
+   },
+   "extinct": true,
+   "region": "chau-my",
+   "park": null,
+   "active": "khong-ro",
+   "size": {
+    "len_m": 8,
+    "note": "Ước tính: dài khoảng 7-9 m."
+   },
+   "diet": {
+    "vi": "Ăn thực vật",
+    "en": "Herbivore"
+   },
+   "habitat": {
+    "vi": "Bắc Mỹ, khoảng 152-145 triệu năm trước",
+    "en": "North America, 152-145 million years ago"
+   },
+   "adapt": null,
+   "relative": null,
+   "iucn": "NE",
+   "vnRedList": null,
+   "has3d": true,
+   "model": "khung-long-lung-kiem.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Có hàng tấm xương trên lưng.",
+     "Sống cách ta khoảng 152-145 triệu năm, sớm hơn T. rex rất nhiều."
+    ],
+    "en": [
+     "Had a row of bony plates on its back.",
+     "Lived about 152-145 million years ago, long before T. rex."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Stegosaurus stenops",
+     "url": "https://www.gbif.org/species/8541999"
+    },
+    {
+     "title": "Natural History Museum (London): Stegosaurus",
+     "url": "https://www.nhm.ac.uk/discover/dino-directory/stegosaurus.html"
+    },
+    {
+     "title": "Paleobiology Database: Stegosaurus stenops",
+     "url": "https://paleobiodb.org/data1.2/taxa/single.json?name=Stegosaurus%20stenops&show=app"
+    }
+   ],
+   "modelNote": {
+    "vi": "Bộ xương dựng lại bằng 3D (không phải bản quét hoá thạch).",
+    "en": "A 3D-built skeleton reconstruction (not a fossil scan)."
+   }
+  },
+  {
+   "id": "archaeopteryx",
+   "name": {
+    "vi": "Chim thuỷ tổ Archaeopteryx",
+    "en": "Archaeopteryx"
+   },
+   "sci": "Archaeopteryx lithographica",
+   "group": "khung-long",
+   "zone": "hoa-thach",
+   "depth": {
+    "min": 100,
+    "max": 160,
+    "est": true,
+    "note": "Độ sâu minh hoạ trên cột địa tầng; thực tế tuỳ nơi tìm thấy"
+   },
+   "era": {
+    "period": {
+     "vi": "Kỷ Jura muộn",
+     "en": "Late Jurassic"
+    },
+    "ma": {
+     "from": 149,
+     "to": 145
+    }
+   },
+   "extinct": true,
+   "region": "chau-au",
+   "park": null,
+   "active": "khong-ro",
+   "size": {
+    "len_m": 0.5,
+    "note": "Ước tính: dài khoảng 0,5 m."
+   },
+   "diet": {
+    "vi": "Ăn thịt cỡ nhỏ",
+    "en": "Small carnivore"
+   },
+   "habitat": {
+    "vi": "Đức, khoảng 149-145 triệu năm trước",
+    "en": "Germany, 149-145 million years ago"
+   },
+   "adapt": null,
+   "relative": null,
+   "iucn": "NE",
+   "vnRedList": null,
+   "has3d": true,
+   "model": "archaeopteryx.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Hoá thạch đầu tiên tìm thấy ở Đức năm 1861 làm các nhà khoa học bối rối.",
+     "Là khủng long nhỏ giống chim, có lông vũ."
+    ],
+    "en": [
+     "The first fossil, found in Germany in 1861, puzzled scientists.",
+     "A small bird-like dinosaur with feathers."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Archaeopteryx lithographica",
+     "url": "https://www.gbif.org/species/4847899"
+    },
+    {
+     "title": "Natural History Museum (London): Archaeopteryx",
+     "url": "https://www.nhm.ac.uk/discover/dino-directory/archaeopteryx.html"
+    },
+    {
+     "title": "Paleobiology Database: Archaeopteryx lithographica",
+     "url": "https://paleobiodb.org/data1.2/taxa/single.json?name=Archaeopteryx%20lithographica&show=app"
+    }
+   ],
+   "modelNote": {
+    "vi": "Bản quét bản đúc phiến đá hoá thạch (Đại học Dundee).",
+    "en": "Scan of a cast of the fossil slab (University of Dundee)."
+   }
+  },
+  {
+   "id": "voi-ma-mut",
+   "name": {
+    "vi": "Voi ma mút lông dài",
+    "en": "Woolly mammoth"
+   },
+   "sci": "Mammuthus primigenius",
+   "group": "thu-hoa-thach",
+   "zone": "hoa-thach",
+   "depth": {
+    "min": 2,
+    "max": 10,
+    "est": true,
+    "note": "Độ sâu minh hoạ trên cột địa tầng; thực tế tuỳ nơi tìm thấy"
+   },
+   "era": {
+    "period": {
+     "vi": "Kỷ Băng hà (Pleistocene) đến Holocene",
+     "en": "Ice Age (Pleistocene) to Holocene"
+    },
+    "ma": {
+     "from": 0.4,
+     "to": 0.004
+    }
+   },
+   "extinct": true,
+   "region": "bac-ban-cau",
+   "park": null,
+   "active": "khong-ro",
+   "size": {
+    "len_m": 5,
+    "note": "Ước tính: dài khoảng 5 m kể cả ngà."
+   },
+   "diet": {
+    "vi": "Cỏ và thực vật thấp",
+    "en": "Grass and low plants"
+   },
+   "habitat": {
+    "vi": "Thảo nguyên lạnh Bắc Mỹ, Á, Âu",
+    "en": "Cold grasslands of North America, Asia and Europe"
+   },
+   "adapt": null,
+   "relative": null,
+   "iucn": "NE",
+   "vnRedList": null,
+   "has3d": true,
+   "model": "voi-ma-mut.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Những đàn cuối cùng sống sót ở đảo Wrangel (Nga) cho tới khoảng 4.000 năm trước.",
+     "Cuối cùng còn tồn tại cùng thời với các nền văn minh cổ."
+    ],
+    "en": [
+     "The last herds survived on Wrangel Island (Russia) until about 4,000 years ago.",
+     "So they outlived the first ancient civilisations."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Mammuthus primigenius",
+     "url": "https://www.gbif.org/species/4825833"
+    },
+    {
+     "title": "Natural History Museum (London): The last of the mammoths",
+     "url": "https://www.nhm.ac.uk/discover/last-mammoths.html"
+    }
+   ],
+   "kyLuc": {
+    "year": null,
+    "yearNote": "Đảo Wrangel, khoảng 4.000 năm trước",
+    "value": "Quần thể voi ma mút cuối cùng còn sống đến khoảng 4.000 năm trước ở đảo Wrangel",
+    "en": "The last mammoth population survived until about 4,000 years ago on Wrangel Island",
+    "note": "Nguyên nhân tuyệt chủng chưa được xác định chắc",
+    "sources": [
+     {
+      "title": "Natural History Museum (London): The last of the mammoths",
+      "url": "https://www.nhm.ac.uk/discover/last-mammoths.html"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ho-rang-kiem",
+   "name": {
+    "vi": "Hổ răng kiếm",
+    "en": "Sabre-toothed cat"
+   },
+   "sci": "Smilodon fatalis",
+   "group": "thu-hoa-thach",
+   "zone": "hoa-thach",
+   "depth": {
+    "min": 2,
+    "max": 6,
+    "est": true,
+    "note": "Độ sâu minh hoạ trên cột địa tầng; thực tế tuỳ nơi tìm thấy"
+   },
+   "era": {
+    "period": {
+     "vi": "Kỷ Băng hà (Pleistocene)",
+     "en": "Ice Age (Pleistocene)"
+    },
+    "ma": {
+     "from": 0.4,
+     "to": 0.011
+    }
+   },
+   "extinct": true,
+   "region": "chau-my",
+   "park": null,
+   "active": "khong-ro",
+   "size": {
+    "len_m": 2,
+    "note": "Ước tính: dài khoảng 2 m."
+   },
+   "diet": {
+    "vi": "Ăn thịt",
+    "en": "Carnivore"
+   },
+   "habitat": {
+    "vi": "Châu Mỹ; nhiều hoá thạch ở hố nhựa La Brea, California",
+    "en": "The Americas; many fossils in the La Brea tar pits, California"
+   },
+   "adapt": null,
+   "relative": null,
+   "iucn": "NE",
+   "vnRedList": null,
+   "has3d": true,
+   "model": "ho-rang-kiem.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Hố nhựa La Brea đã cho hoá thạch của hơn 2.000 cá thể loài này.",
+     "Biến mất khoảng 11.000 năm trước, cuối kỷ băng hà."
+    ],
+    "en": [
+     "The La Brea tar pits have yielded fossils of over 2,000 individuals.",
+     "Vanished about 11,000 years ago at the end of the Ice Age."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Smilodon fatalis",
+     "url": "https://www.gbif.org/species/5847305"
+    },
+    {
+     "title": "La Brea Tar Pits: Here, Kitty, Kitty",
+     "url": "https://tarpits.org/stories/here-kitty-kitty"
+    },
+    {
+     "title": "Paleobiology Database: Smilodon fatalis",
+     "url": "https://paleobiodb.org/data1.2/taxa/single.json?name=Smilodon%20fatalis&show=app"
+    }
+   ]
+  },
+  {
+   "id": "ca-ham-sat",
+   "name": {
+    "vi": "Cá giáp cổ Dunkleosteus",
+    "en": "Dunkleosteus (armoured fish)"
+   },
+   "sci": "Dunkleosteus terrelli",
+   "group": "ca-co",
+   "zone": "hoa-thach",
+   "depth": {
+    "min": 220,
+    "max": 300,
+    "est": true,
+    "note": "Độ sâu minh hoạ trên cột địa tầng; thực tế tuỳ nơi tìm thấy"
+   },
+   "era": {
+    "period": {
+     "vi": "Kỷ Devon muộn",
+     "en": "Late Devonian"
+    },
+    "ma": {
+     "from": 382,
+     "to": 358
+    }
+   },
+   "extinct": true,
+   "region": "toan-cau",
+   "park": null,
+   "active": "khong-ro",
+   "size": {
+    "len_m": 6,
+    "note": "UCMP: dài tới khoảng 6 m (20 feet)."
+   },
+   "diet": {
+    "vi": "Ăn thịt",
+    "en": "Carnivore"
+   },
+   "habitat": {
+    "vi": "Biển Devon, khoảng 382-358 triệu năm trước",
+    "en": "Devonian seas, 382-358 million years ago"
+   },
+   "adapt": null,
+   "relative": null,
+   "iucn": "NE",
+   "vnRedList": null,
+   "has3d": false,
+   "model": null,
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Cá có giáp xương ở đầu, sống khoảng 382-358 triệu năm trước.",
+     "Có thể dài tới khoảng 6 m."
+    ],
+    "en": [
+     "A fish with bony head armour, living about 382-358 million years ago.",
+     "Could grow to about 6 m long."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Dunkleosteus terrelli",
+     "url": "https://www.gbif.org/species/11198804"
+    },
+    {
+     "title": "Natural History Museum (London): Prehistoric fish timeline (Dunkleosteus, Tiktaalik)",
+     "url": "https://www.nhm.ac.uk/discover/prehistoric-fish-timeline.html"
+    },
+    {
+     "title": "UCMP Berkeley: Introduction to the Placodermi",
+     "url": "https://ucmp.berkeley.edu/vertebrates/basalfish/placodermi.html"
+    }
+   ]
+  },
+  {
+   "id": "tiktaalik",
+   "name": {
+    "vi": "Cá chân Tiktaalik",
+    "en": "Tiktaalik"
+   },
+   "sci": "Tiktaalik roseae",
+   "group": "ca-co",
+   "zone": "hoa-thach",
+   "depth": {
+    "min": 220,
+    "max": 300,
+    "est": true,
+    "note": "Độ sâu minh hoạ trên cột địa tầng; thực tế tuỳ nơi tìm thấy"
+   },
+   "era": {
+    "period": {
+     "vi": "Kỷ Devon muộn",
+     "en": "Late Devonian"
+    },
+    "ma": {
+     "from": 375,
+     "to": 375
+    }
+   },
+   "extinct": true,
+   "region": "chau-my",
+   "park": null,
+   "active": "khong-ro",
+   "size": {
+    "len_m": 2,
+    "note": "Ước tính: dài khoảng 1-2,7 m."
+   },
+   "diet": {
+    "vi": "Ăn thịt",
+    "en": "Carnivore"
+   },
+   "habitat": {
+    "vi": "Vùng nước nông Devon, khoảng 375 triệu năm trước",
+    "en": "Shallow Devonian waters, about 375 million years ago"
+   },
+   "adapt": null,
+   "relative": null,
+   "iucn": "NE",
+   "vnRedList": null,
+   "has3d": true,
+   "model": "tiktaalik.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Có cả mang, vảy, vây của cá lẫn xương sườn, cổ cử động và phổi giống động vật bốn chân.",
+     "Hoá thạch tuổi khoảng 375 triệu năm."
+    ],
+    "en": [
+     "Has fish gills, scales and fins plus rib bones, a mobile neck and lungs like four-legged animals.",
+     "Fossils are about 375 million years old."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Tiktaalik roseae",
+     "url": "https://www.gbif.org/species/4964133"
+    },
+    {
+     "title": "Natural History Museum (London): Prehistoric fish timeline (Dunkleosteus, Tiktaalik)",
+     "url": "https://www.nhm.ac.uk/discover/prehistoric-fish-timeline.html"
+    },
+    {
+     "title": "Paleobiology Database: Tiktaalik roseae",
+     "url": "https://paleobiodb.org/data1.2/taxa/single.json?name=Tiktaalik%20roseae&show=app"
+    }
+   ]
+  },
+  {
+   "id": "bo-ba-thuy",
+   "name": {
+    "vi": "Bọ ba thuỳ",
+    "en": "Trilobite"
+   },
+   "sci": "Trilobita",
+   "group": "bo-ba-thuy",
+   "zone": "hoa-thach",
+   "depth": {
+    "min": 250,
+    "max": 300,
+    "est": true,
+    "note": "Độ sâu minh hoạ trên cột địa tầng; thực tế tuỳ nơi tìm thấy"
+   },
+   "era": {
+    "period": {
+     "vi": "Kỷ Cambri đến Permi",
+     "en": "Cambrian to Permian"
+    },
+    "ma": {
+     "from": 521,
+     "to": 252
+    }
+   },
+   "extinct": true,
+   "region": "toan-cau",
+   "park": null,
+   "active": "khong-ro",
+   "size": {
+    "len_m": 0.05,
+    "note": "Ước tính: thường vài cm, có loài lớn hơn nhiều."
+   },
+   "diet": {
+    "vi": "Mảnh vụn, sinh vật nhỏ đáy biển",
+    "en": "Debris and small seabed organisms"
+   },
+   "habitat": {
+    "vi": "Đáy biển cổ trên khắp thế giới",
+    "en": "Ancient sea floors worldwide"
+   },
+   "adapt": null,
+   "relative": null,
+   "iucn": "NE",
+   "vnRedList": null,
+   "has3d": true,
+   "model": "bo-ba-thuy.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Xuất hiện khoảng 521 triệu năm trước và tồn tại hàng trăm triệu năm.",
+     "Biến mất vào khoảng cuối kỷ Permi; mốc cuối khác nhau theo nguồn (252-245 triệu năm)."
+    ],
+    "en": [
+     "Appeared about 521 million years ago and lasted hundreds of millions of years.",
+     "Gone by about the end of the Permian; the exact end date varies by source (252-245 million years)."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Trilobita",
+     "url": "https://www.gbif.org/species/9273948"
+    },
+    {
+     "title": "AMNH: Trilobite Website, End of the Line",
+     "url": "https://www.amnh.org/research/paleontology/collections/fossil-invertebrate-collection/trilobite-website/trilobite-localities/end-of-the-line-the-demise-of-the-trilobites"
+    }
+   ]
+  },
+  {
+   "id": "vuon-khong-lo",
+   "name": {
+    "vi": "Vượn khổng lồ Gigantopithecus",
+    "en": "Gigantopithecus (giant ape)"
+   },
+   "sci": "Gigantopithecus blacki",
+   "group": "thu-hoa-thach",
+   "zone": "hoa-thach",
+   "depth": {
+    "min": 2,
+    "max": 12,
+    "est": true,
+    "note": "Độ sâu minh hoạ trên cột địa tầng; thực tế tuỳ nơi tìm thấy"
+   },
+   "era": {
+    "period": {
+     "vi": "Kỷ Băng hà (Pleistocene)",
+     "en": "Ice Age (Pleistocene)"
+    },
+    "ma": {
+     "from": 2,
+     "to": 0.215
+    }
+   },
+   "extinct": true,
+   "region": "vn",
+   "park": null,
+   "active": "khong-ro",
+   "size": {
+    "len_m": 3,
+    "note": "Ước tính chiều cao khoảng 3 m; chỉ có răng và hàm nên còn tranh cãi."
+   },
+   "diet": {
+    "vi": "Thực vật",
+    "en": "Plants"
+   },
+   "habitat": {
+    "vi": "Rừng Nam Trung Quốc và Đông Nam Á; hoá thạch ở hang Việt Nam",
+    "en": "Forests of southern China and Southeast Asia; fossils in Vietnamese caves"
+   },
+   "adapt": null,
+   "relative": null,
+   "iucn": "NE",
+   "vnRedList": null,
+   "has3d": true,
+   "model": "vuon-khong-lo.glb",
+   "sound": null,
+   "facts": {
+    "vi": [
+     "Răng hoá thạch của chi này được tìm thấy trong hang Thẩm Khuyên (Lạng Sơn), khoảng 475.000 năm tuổi theo nghiên cứu năm 1996.",
+     "Một nghiên cứu năm 2024 ở các hang Trung Quốc cho rằng loài tuyệt chủng khoảng 295.000-215.000 năm trước."
+    ],
+    "en": [
+     "Fossil teeth of this genus were found in Tham Khuyen cave (Lạng Sơn), about 475,000 years old according to a 1996 study.",
+     "A 2024 study of Chinese caves suggests the species went extinct about 295,000-215,000 years ago."
+    ]
+   },
+   "sources": [
+    {
+     "title": "GBIF Backbone + hạng IUCN: Gigantopithecus blacki",
+     "url": "https://www.gbif.org/species/8986345"
+    },
+    {
+     "title": "Schwartz và cs.: ESR dating Tham Khuyen cave, Vietnam (PNAS, 1996)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC39753"
+    }
+   ],
+   "kyLuc": {
+    "year": 1996,
+    "value": "Răng Gigantopithecus ở hang Thẩm Khuyên (Việt Nam) được định tuổi khoảng 475.000 năm",
+    "en": "Gigantopithecus teeth from Tham Khuyen cave (Vietnam) dated to about 475,000 years",
+    "note": "Định tuổi bằng cộng hưởng spin điện tử (ESR) trên men răng và trầm tích",
+    "sources": [
+     {
+      "title": "Schwartz và cs.: ESR dating Tham Khuyen cave, Vietnam (PNAS, 1996)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC39753"
+     }
+    ]
+   },
+   "modelNote": {
+    "vi": "Hình phục dựng theo nghệ sĩ (chỉ tìm được răng và hàm hoá thạch).",
+    "en": "Artist reconstruction (only teeth and jaws are known as fossils)."
+   }
+  }
+ ]
+}
