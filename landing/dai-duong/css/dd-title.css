@@ -1,6 +1,0 @@
-/* Đại Dương: phần riêng của tiêu đề (kiểu chữ và hiệu ứng chung ở kham-pha/engine/css/kp-cine-title.css). */
-/* tiêu đề trang/vùng: thấp hơn nhãn vùng, chừa thanh độ sâu bên phải */
-body > .dd-title { top: max(122px, 22%); padding-left: 68px; padding-right: 68px; }
-@media (orientation: landscape) and (max-height: 500px) { body > .dd-title { top: 90px; } }
-/* viên nhãn vùng: nhẹ đi, vẫn bấm được để nghe lời kể vùng */
-.kp-ui2 .kp-navt span { font-size: .82rem; font-weight: 500; letter-spacing: .05em; }

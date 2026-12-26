@@ -23,7 +23,7 @@ function chips(L) { // gợi ý nhanh: chỉ liên kết có thật trong nav-da
   const q = (k) => QUICK.find((x) => x.k.includes(k));
   const list = [byId('sys'), q('sao hoa'), q('viet nam'), byId('hv'), byId('en'), byId('pop')].filter(Boolean);
   return list.map((x) => {
-    const g = x.g || (/^\/(vu-tru|titanic|dai-duong|rung-xanh|bau-troi|long-dat|rubik)/.test(x.href.vi) ? 'explore' : ''), ic = x.ic || (x.href.vi.includes('country') ? 'pin' : 'vutru');
+    const g = x.g || (/^\/(vu-tru|titanic|rubik)/.test(x.href.vi) ? 'explore' : ''), ic = x.ic || (x.href.vi.includes('country') ? 'pin' : 'vutru');
     return '<a class="np-chip" data-m="' + g + '" href="' + esc(pick(x.href, L)) + '"><span class="np-ci">' + iconOrGlyph(ic) + '</span>' + esc(pick(x.label || x.name, L)) + '</a>';
   }).join('');
 }

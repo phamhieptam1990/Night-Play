@@ -20,9 +20,8 @@ def group(s):  # gom 2–3 câu một đoạn: 4 -> 2+2, 5 -> 3+2, 7 -> 3+2+2
         size = -(-(len(s) - i) // k); out.append(s[i:i + size]); i += size
     return out
 
-def paragraphs(text, fixed=False):  # fixed: đoạn đã chia sẵn (dòng trống) thì giữ nguyên; không thì đoạn dài chia nhỏ
-    blocks = re.split(r"\n\s*\n", text.strip())
-    return [sentences(b) for b in blocks] if fixed else [g for b in blocks for g in group(sentences(b))]
+def paragraphs(text):  # tôn trọng đoạn có sẵn (dòng trống); đoạn dài thì chia nhỏ
+    return [g for block in re.split(r"\n\s*\n", text.strip()) for g in group(sentences(block))]
 
 def spoken(clips, lang):
     """clips = [[[câu]]] -> cùng cấu trúc, đã chuẩn hoá cho máy đọc."""

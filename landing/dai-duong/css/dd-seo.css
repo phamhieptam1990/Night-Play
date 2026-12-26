@@ -1,6 +1,0 @@
-/* Trang tĩnh SEO của Khám Phá Đại Dương (scripts/daiduong/build-seo.js): chỉ phần khác trang SEO Vũ Trụ (ảnh hero cảnh 3D, màu nhấn xanh biển). Nền chung ở /vu-tru/css/vt-seo*.css */
-.hero .hero-photo { object-position: 50% 55%; }
-.hero.has-photo::after { background: linear-gradient(180deg, rgba(2, 16, 24, .55) 0%, rgba(2, 16, 24, .5) 42%, rgba(2, 16, 24, .9) 88%, #021018 100%); }
-.hero .kind { color: #8fdcff; }
-.seo-body .tcard p { max-width: 70ch; }
-.seo-body .tcard + .tcard { margin-top: 12px; }

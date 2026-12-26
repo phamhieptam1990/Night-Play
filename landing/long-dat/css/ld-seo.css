@@ -1,6 +1,0 @@
-/* Trang tĩnh SEO của Khám Phá Lòng Đất (scripts/longdat/build-seo.js): chỉ phần khác trang SEO Vũ Trụ (ảnh hero cảnh 3D, màu nhấn đất/hổ phách). Nền chung ở /vu-tru/css/vt-seo*.css */
-.hero .hero-photo { object-position: 50% 55%; }
-.hero.has-photo::after { background: linear-gradient(180deg, rgba(26, 17, 10, .55) 0%, rgba(26, 17, 10, .5) 42%, rgba(26, 17, 10, .9) 88%, #1a110a 100%); }
-.hero .kind { color: #ffc27a; }
-.seo-body .tcard p { max-width: 70ch; white-space: pre-line; overflow-wrap: anywhere; }
-.seo-body .tcard + .tcard { margin-top: 12px; }

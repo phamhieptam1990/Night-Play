@@ -52,6 +52,3 @@ landing/vu-tru/audio/
 landing/vu-tru/img/pano/
 landing/titanic/models/_candidates/
 landing/titanic/models/_work/
-
-# thư mục tạm build mô hình
-landing/*/models/_work/

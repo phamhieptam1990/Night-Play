@@ -24,10 +24,10 @@ html[data-ng-fs="3"] .hero .lead { display: none; }
 .worlds { margin-top: 14px; gap: 16px 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 /* ô nhỏ kiểu biểu tượng app: hình chủ thể sạch (lp/img/tiles, sinh bởi scripts/home/build-tiles.js) + tên DƯỚI ô, 1 dòng */
 .world picture { display: contents; }
-.world, .world.tt, .world.rb, .world.dd, .world.rx, .world.bt, .world.ld { grid-column: auto; min-height: 0; padding: 0; gap: 8px; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; color: var(--h-ink); justify-content: flex-start; }
-.world img, .world.tt img, .world.rb img, .world.dd img, .world.rx img, .world.bt img, .world.ld img { position: relative; inset: auto; z-index: 0; aspect-ratio: 1; width: 100%; height: auto; border-radius: 24%; object-fit: cover; object-position: 50% 50%; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .45), inset 0 0 0 .5px rgba(255, 255, 255, .12); }
-.world::after, .world.tt::after, .world.rb::after, .world.dd::after, .world.rx::after, .world.bt::after, .world.ld::after, .world .tag { display: none; }
-.world h3, .world.tt h3, .world.rb h3, .world.dd h3, .world.rx h3, .world.bt h3, .world.ld h3 { text-align: center; width: 100%; font-size: .8125rem; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; white-space: nowrap; }
+.world, .world.tt, .world.rb { grid-column: auto; min-height: 0; padding: 0; gap: 8px; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; color: var(--h-ink); justify-content: flex-start; }
+.world img, .world.tt img, .world.rb img { position: relative; inset: auto; z-index: 0; aspect-ratio: 1; width: 100%; height: auto; border-radius: 24%; object-fit: cover; object-position: 50% 50%; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .45), inset 0 0 0 .5px rgba(255, 255, 255, .12); }
+.world::after, .world.tt::after, .world.rb::after, .world .tag { display: none; }
+.world h3, .world.tt h3, .world.rb h3 { text-align: center; width: 100%; font-size: .8125rem; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; white-space: nowrap; }
 .world .wl { display: none; }
 /* Vũ Trụ: ô rộng, tên nằm trên ảnh tối và trống */
 .world.vt { grid-column: 1 / -1; min-height: 132px; padding: 14px; justify-content: flex-end; border-radius: 24px; overflow: hidden; color: #f4f5ff; background: #0c0e1d; box-shadow: 0 8px 22px -10px rgba(0, 0, 0, .5); }

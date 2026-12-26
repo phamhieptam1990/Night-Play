@@ -1,6 +1,0 @@
-/* Trang tĩnh SEO của Khám Phá Rừng Xanh (scripts/rungxanh/build-seo.js): chỉ phần khác trang SEO Vũ Trụ (ảnh hero cảnh 3D, màu nhấn xanh lá). Nền chung ở /vu-tru/css/vt-seo*.css */
-.hero .hero-photo { object-position: 50% 55%; }
-.hero.has-photo::after { background: linear-gradient(180deg, rgba(6, 22, 12, .55) 0%, rgba(6, 22, 12, .5) 42%, rgba(6, 22, 12, .9) 88%, #06160c 100%); }
-.hero .kind { color: #a8e6a0; }
-.seo-body .tcard p { max-width: 70ch; }
-.seo-body .tcard + .tcard { margin-top: 12px; }
