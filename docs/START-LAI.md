@@ -7,8 +7,9 @@ User nói "làm tiếp" / "tôm giống" → đọc CHỈ /Users/lap60775/a4b/ga
 
 ## 26/12 18:20: ĐÃ GỘP HẾT VÀO main TRÊN MÁY (chưa push, chưa deploy)
 Thư mục game đang ở nhánh main (user bảo); game-deploy để rời nhánh, trước khi deploy chạy `git checkout --detach main` ở đó. Mốc lùi: thẻ truoc-gop-het-26-12.
-main giờ CÓ LẠI 4 khu động vật (đã hoàn tác 89fac11c): deploy main là 4 khu lên web, phải hỏi user trước. Không gộp: luu-tinhoc-t1, backup/stash-gom-cay.
+main giờ CÓ LẠI 4 khu động vật (đã hoàn tác 89fac11c). Không gộp: luu-tinhoc-t1, backup/stash-gom-cay.
 Đang sửa: Titanic đi bộ bị nhảy tầng/khựng ở game-titanic-nguoi, nhánh titanic-di-bo. Kiểm nốt 6 bài Tin học b02 b07 b08 b10 b13 b15.
+User 26/12 tối: đã xem 4 khu, "hết giật" → deploy KÈM 4 khu. Điều kiện deploy: Tin học 10 (nối 34 bài + nút về + kiểm 6 bài) và Titanic đi bộ (hết nhảy tầng/khựng, camera tự quay, tốc độ 2,5/4,5/7) đều đạt.
 Quota: mỗi lúc 1 agent, không tự chạy qua đêm.
 
 ## Luật ngắn
