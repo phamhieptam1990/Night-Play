@@ -29,11 +29,11 @@ const D = {
     'map.fun': 'Ống khói', 'map.wl': 'Mực nước',
     'wk.exit': 'Thoát', 'wk.skip': 'Bỏ qua', 'wk.go': 'Đến đây', 'wk.enter': 'Vào trong', 'wk.out': 'Ra boong', 'wk.to': 'Đi tới', 'wk.soon': 'Khu này sắp có, mời bạn quay lại sau.',
     'wk.joy': 'Cần đi bộ', 'wk.loading': 'Đang tải…',
-    'wk.hintT': 'Kéo cần bên trái để đi · vuốt bên phải để nhìn', 'wk.hintD': 'WASD để đi · kéo chuột để nhìn · Esc để thoát',
+    'wk.hintT': 'Đẩy cần để đi · lệch bên nào, quay bên đó', 'wk.hintD': 'W/S đi · A/D quay · Q/E đi ngang · kéo chuột để nhìn',
     'set.title': 'Cài đặt', 'set.about': 'Giới thiệu', 'about.model': 'Mô hình 3D con tàu', 'about.src': 'Nguồn tài sản và giấy phép', 'set.lang': 'Ngôn ngữ', 'set.display': 'Hiển thị',
     'set.theme': 'Giao diện', 'set.light': 'Sáng', 'set.dark': 'Tối', 'set.glass': 'Kính mờ', 'set.auto': 'Tự động',
     'set.fs': 'Cỡ chữ', 'set.tod': 'Thời điểm trong ngày', 'set.todNote': 'Đổi trời, biển và ánh sáng của con tàu. Có thể đổi nhanh ở màn Tham quan.',
-    'set.motion': 'Giảm chuyển động', 'set.battery': 'Tiết kiệm pin', 'set.batteryNote': 'Giảm khung hình xuống 30 và độ phân giải để máy mát, pin lâu.', 'set.perf': 'Hiệu năng'
+    'set.walk': 'Tốc độ đi', 'walk.0': 'Chậm', 'walk.1': 'Vừa', 'walk.2': 'Nhanh', 'set.motion': 'Giảm chuyển động', 'set.battery': 'Tiết kiệm pin', 'set.batteryNote': 'Giảm khung hình xuống 30 và độ phân giải để máy mát, pin lâu.', 'set.perf': 'Hiệu năng'
   },
   en: {
     'app.name': 'Explore Titanic', 'load': 'Loading model', 'app.scene': 'RMS Titanic · 1912', 'mf.tel': 'Try the telegraph', 'mf.mor': 'Try Morse', 'mf.nest': 'Ring the bell', 'mf.boil': 'Try shovelling', 'mf.door': 'Try the watertight door', 'a11y.canvas': '3D scene of the RMS Titanic', 'a11y.dock': 'Switch mode', 'a11y.home': 'Back to home',
@@ -63,11 +63,11 @@ const D = {
     'map.fun': 'Funnels', 'map.wl': 'Waterline',
     'wk.exit': 'Exit', 'wk.skip': 'Skip', 'wk.go': 'Go here', 'wk.enter': 'Go inside', 'wk.out': 'Back to deck', 'wk.to': 'Go to', 'wk.soon': 'This area is coming soon.',
     'wk.joy': 'Walk stick', 'wk.loading': 'Loading…',
-    'wk.hintT': 'Drag the left stick to walk · swipe on the right to look', 'wk.hintD': 'WASD to walk · drag to look · Esc to exit',
+    'wk.hintT': 'Push the stick to walk · lean it to turn', 'wk.hintD': 'W/S walk · A/D turn · Q/E sidestep · drag to look',
     'set.title': 'Settings', 'set.about': 'About', 'about.model': '3D ship model', 'about.src': 'Asset sources and licences', 'set.lang': 'Language', 'set.display': 'Display',
     'set.theme': 'Appearance', 'set.light': 'Light', 'set.dark': 'Dark', 'set.glass': 'Glass', 'set.auto': 'Auto',
     'set.fs': 'Text size', 'set.tod': 'Time of day', 'set.todNote': 'Changes the sky, sea and ship lighting. Quick switch is on the Explore screen.',
-    'set.motion': 'Reduce motion', 'set.battery': 'Battery saver', 'set.batteryNote': 'Lowers the frame rate to 30 and the resolution to keep the device cool.', 'set.perf': 'Performance'
+    'set.walk': 'Walking speed', 'walk.0': 'Slow', 'walk.1': 'Normal', 'walk.2': 'Fast', 'set.motion': 'Reduce motion', 'set.battery': 'Battery saver', 'set.batteryNote': 'Lowers the frame rate to 30 and the resolution to keep the device cool.', 'set.perf': 'Performance'
   }
 };
 export const t = (k) => D[S.lang]?.[k] ?? D.vi[k] ?? k;

@@ -20,7 +20,7 @@ function layout() {
   if (tr) st.setProperty('--hs-trw', tr.getBoundingClientRect().width + 8 + 'px'); else st.removeProperty('--hs-trw');
   const mode = ['tt-walking', 'tt-film', 'tt-wreckmode'].some((c) => root.classList.contains(c));
   if (!mode) { ['--hs-bc', '--hs-bcl', '--hs-bcr'].forEach((p) => st.removeProperty(p)); return; }
-  const rect = (e) => e.getBoundingClientRect(), bl = live('BL').map(rect), br = [...live('BR'), ...live('BR2')].map(rect), bb = [...live('BB'), ...live('BB2')].map(rect), wide = vw >= 540;
+  const rect = (e) => e.getBoundingClientRect(), bl = live('BL').map(rect), br = [...live('BR'), ...live('BR2'), ...live('BR3')].map(rect), bb = [...live('BB'), ...live('BB2')].map(rect), wide = vw >= 540;
   let low = Math.min(vh, ...bb.map((r) => r.top)), left = 12, right = 0;
   const brMin = Math.min(vw, ...br.map((r) => r.left)), blMax = Math.max(0, ...bl.map((r) => r.right)), inline = wide && !bb.length && brMin - Math.max(blMax, 12) - 28 >= 260;
   if (inline) { low = vh - 28; left = Math.max(12, blMax + 10); right = br.length ? vw - brMin : 0; }       // chỗ giữa cần ảo và nút hành động đủ rộng: phụ đề nằm cùng hàng

@@ -35,7 +35,7 @@ export function build(THREE, ctx) {
   for (let k = 0; k < 12; k++) {
     const z = -9.4 + 0.5 * k + 0.25;
     steps.push([XA + 0.55, 0.3 * (k + 1) - 0.12, z, 0, 1]);
-    K.walk(XA + 0.0, z - 0.25, XA + 1.2, z + 0.25, 0.3 * (k + 1));
+    K.walk(XA + 0.0, z - 0.25, XA + 1.35, z + 0.25, 0.3 * (k + 1));   // nối liền mép sàn (XA+1,35), không để khe hở
   }
   K.inst(new T.BoxGeometry(1.2, 0.08, 0.5), X.tread, steps);
   K.box(0.06, 0.08, 6.4, X.steelBlack, XA + 1.2, 2.1, -6.2, 0.0);

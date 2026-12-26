@@ -47,11 +47,14 @@ export function createTravel({ scene, ui, host, walk, zones, tod, reduce, closeS
     const dx = res.spawn.x - d.x, dz = res.spawn.z - d.z, l = Math.hypot(dx, dz) || 1;
     return { x: d.x + (dx / l) * 1.7, y: d.y, z: d.z + (dz / l) * 1.7, yaw: Math.atan2(dz, dx) };
   }
+  const frames = (n) => new Promise((ok) => { const f = () => (n-- > 0 ? requestAnimationFrame(f) : ok()); f(); });
+  // nạp người và biên dịch shader khi màn còn tối (khung dài không rơi vào lúc đang bước); chờ tối đa 2,5 s
+  const prepare = () => Promise.race([Promise.resolve(scene.prepareCrowd?.()).then(() => frames(3)), new Promise((ok) => setTimeout(ok, 2500))]).catch(() => {});
   async function openZone(z, from) {
     ui.toast(ui.loading(), 1200);
     const res = await host.enter(z.id, { tod: tod() }); ui.hideToast();
     if (!res) { ui.toast(ui.soon()); return false; }
-    walk.start(spawnFrom(res, from), res.walk); ui.walking(true, pickName(z)); onTitle(pickName(z)); zoneEv(z.id); return true;
+    walk.start(spawnFrom(res, from), res.walk); ui.walking(true, pickName(z)); onTitle(pickName(z)); zoneEv(z.id); await prepare(); return true;
   }
   function toZone(z, from) {
     const inside = walk.on(), same = host.active() === z.id;

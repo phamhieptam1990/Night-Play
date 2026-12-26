@@ -62,11 +62,12 @@ export function build(THREE, ctx) {
     }
     if (k % 4 === 0) K.box(2.7, 0.04, 0.06, X.steelBlack, 0, y - 0.04, z);
   }
+  K.walk(-1.35, z0 - 0.3, 1.35, z0 + 0.05, 0);                                     // chân cầu nối liền mặt bến (vùng đi tự loang hở 3 cm ở đây)
   [-1.4, 1.4].forEach((x) => K.pipe([x, 1.05, z0], [x, DY + 1.1, z1], 0.03, M.linen, 5));
   [-1.4, 1.4].forEach((x) => K.pipe([x, 0.55, z0], [x, DY + 0.6, z1], 0.025, M.linen, 5));
   [-1.35, 1.35].forEach((x) => K.box(0.12, DY, dz * N, M.oak, x, 0, (z0 + z1) / 2));
   blk.push([-1.6, z0 + 0.3, 1.6, ZQ]);
-  K.walk(-1.6, ZH - 2.6, 1.6, ZH - 0.5, DY);
+  K.walk(-1.6, ZH - 1.5, 1.6, ZH - 0.5, DY);   // sàn đỉnh chỉ từ bậc trên cùng: phủ lùi xuống bậc thấp hơn thì không đi xuống được
   K.walk(-1.4, z1 - 0.1, 1.4, ZH - 0.5, DY);
   // cọc bích bến, đệm chống va (bó thừng), dây neo tới thân tàu
   const bt = [];
