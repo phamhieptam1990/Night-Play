@@ -1,0 +1,15 @@
+/* Bài 14: tay cầm là chấm tròn trắng viền xanh (khác điểm neo đặc), vuông = trơn, thoi = góc. */
+.b14 .grip.circle::after { width: 20px; height: 20px; background: #fff; border: 5px solid #d6336c; }
+.b14 .grip.sq::after { width: 18px; height: 18px; }
+.b14 .grip.diamond::after { width: 16px; height: 16px; }
+.b14 .grip.sel::after { box-shadow: 0 0 0 4px #ffcf3d, 0 1px 5px rgba(5,20,60,.6); }
+.b14 #bar .ch.third { flex: 1 1 30%; padding: 2px 4px; gap: 3px; }
+.b14 #bar .ch.half { flex: 1 1 44%; }
+.b14 .tag { font-size: 1rem; line-height: 1.2; }
+@media (max-height: 699px) {
+  .b14 .guest .art { width: 44px; height: 44px; }
+  .b14 .tag { font-size: .9rem; padding: 0 10px; }
+}
+@media (orientation: portrait) and (max-height: 699px) { html[style*="150%"] .b14 .guest > *, html[style*="130%"] .b14 .guest > * { display: none; } }
+/* màn ngang: bong bóng lời không chui dưới nút loa góc phải */
+@media (orientation: landscape) { .b14 .guest { padding: 0 52px; box-sizing: border-box; } }
