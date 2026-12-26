@@ -120,3 +120,4 @@ C. Trước khi báo xong hẳn: check.js mọi trang × mọi cỡ, 4 màu, ch�
 - 25/12 User dùng iPhone 11 (414x896 DPR2, A13): nhắm mượt trên máy này.
 - 25/12 Máy user chính xác: iPhone 11, iOS 17.0.3.
 - 25/12 khuya: XONG con tôm giật + thau (Opus đo lại: máy tính khung dài nhất 320 → 97 ms, điện thoại giả lập 841 → 252 ms lúc mở; ảnh nen/tom-intro.jpg, thau-moi.jpg đã duyệt). Đã commit ở tom-giong, CHƯA deploy: chờ user gật, rồi thử iPhone 11 thật.
+- 26/12 sáng: ĐÃ DEPLOY bản hết giật (main c63319bc, sw v1083). Còn chờ user thử trên iPhone 11.
