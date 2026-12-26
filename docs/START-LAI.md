@@ -15,6 +15,11 @@ User nói "làm tiếp" / "tôm giống" → đọc CHỈ /Users/lap60775/a4b/ga
 - NODE_PATH=/Users/lap60775/a4b/luu-phien-24-12/cong-cu/node_modules ; ảnh: /Users/lap60775/a4b/luu-phien-24-12/anh/
 - Bẫy đã gặp: zsh không tách `$a` thành nhiều tham số; máy không có `timeout`; mở nhiều trang 3D chung một Chrome thì thẻ sau treo.
 
+## ĐÃ GỠ 4 KHU KHỎI WEB 26/12 (main 89fac11c, sw v1084, user yêu cầu vì con vật bị run)
+Titanic người 3D + Trại Tôm vẫn trên web. 4 khu trả 404, nội dung còn đủ ở nhánh daiduong. Đang sửa run ở worktree game (kiểm: scripts/khampha/check-rung.js).
+Đưa lại (CHỈ khi user cho phép): trong game-deploy `git revert 89fac11c` trước, rồi merge daiduong, nâng sw. Thẻ bản có 4 khu: truoc-go-4-khu-26-12.
+Khối v1083 dưới đây phần 4 khu là cũ.
+
 ## ĐÃ DEPLOY 26/12 sáng (main c63319bc, sw v1083, user cho phép; đã mở web thật cỡ 414x896 và 1440x900, 0 lỗi)
 Titanic người 3D mọi khu + 4 khu động vật + Trại Tôm hết giật. Các dòng bên dưới còn ghi "chờ deploy" cho ba phần này là CŨ.
 Lùi lại nếu hỏng: thẻ git `truoc-gop-26-12` (sw v1082). CHƯA deploy, chưa được phép: Vũ Trụ (vu-tru-dien-anh 1781ce4a), Tin học (tinhoc-va).
