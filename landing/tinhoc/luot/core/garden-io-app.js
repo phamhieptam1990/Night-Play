@@ -1,6 +1,7 @@
 /* Khung chạy chung của bài 16 và 18 (vườn robot vào ra): sân khấu, lật cảnh, khối mã, thanh đáy, sổ tay, chia sẻ.
    Bài đưa: levels, make (mỗi cảnh một hàm (env) => cảnh), pageOf, lessonBook, openText, share, host.
-   level: { id, title, sky, params, ctl, code(p), intro, auto?, norun?, ask?(p), inputs?(p) }.
+   level: { id, title, sky, params, ctl, code(p), intro, auto?, norun?, ask?(p), inputs?(p),
+            note?(p): mã không phải Python: không chạy, dòng dưới khung mã ghi câu này }.
    Cảnh: { group, box, view, hots, tools?, set(p, res), enter?(), run?(p, res, me) -> {ok, cap, out?}, layout?(vùng), card?, tick, robot } */
 import { createStage } from "./stage.js";
 import { createPager } from "./pager.js";
@@ -66,7 +67,7 @@ function start(app, stage) {
   const keep = () => { save.p[cur] = p; persist(); };
   const source = () => lv.code(p).map((l) => (typeof l === "string" ? l.replace(/\{(\w+)\}/g, (m, k) => p[k]) : l.text)).join("\n");
   env.source = source;
-  const exec = () => (lv.ask?.(p) ? null : run(source(), { host: app.host || {}, inputs: lv.inputs?.(p) || [] }));
+  const exec = () => (lv.ask?.(p) || lv.note?.(p) ? null : run(source(), { host: app.host || {}, inputs: lv.inputs?.(p) || [] }));
   const unhint = () => { acted = true; hots.forEach((h) => h.el.classList.remove("hint")); };
 
   /* đổi một chỗ trong mã: cảnh đổi ngay; cảnh tự chạy (auto) thì lát sau máy chạy lại */
@@ -88,9 +89,10 @@ function start(app, stage) {
     running = true;
     const r = await scene.run?.(p, res, me);
     if (me !== job || !r) return;
-    const out = r.out ?? res?.output.trim().split("\n").filter(Boolean).join(" · ");
+    const note = lv.note?.(p), out = r.out ?? res?.output.trim().split("\n").filter(Boolean).join(" · ");
     const bad = res?.error?.split(":")[0];
-    code.vars(bad ? `<span class="printed err">${bad}</span>` : out ? `<span class="printed">in ra: ${esc(out)}</span>` : "");
+    const line = note ? esc(note) : out ? `in ra: ${esc(out)}` : "";
+    code.vars(bad ? `<span class="printed err">${bad}</span>` : line ? `<span class="printed">${line}</span>` : "");
     finish(r);
   }
   function finish(r) {

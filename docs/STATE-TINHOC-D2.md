@@ -9,3 +9,4 @@ Thứ tự: [1] core garden-io-* [2] b18 (cảnh, sổ, walk/extra/gate) [3] b16
 - Còn: kiểm lại sổ (loa) các cỡ, walk ip11/ngang/pc, extra, sotay, inclusive, ảnh ghép.
 - [sau 06:10] walk cuối 414x896, 844x390, 1440x900, 375x553 x 2 bài sạch; extra, sotay 375, check-inclusive sáng/tối sạch. Còn: ảnh ghép, nộp.
 - [XONG] sửa sổ b16 (bit minh hoạ, lời đề 3), sotay + gate-so b16 sạch; ảnh anh/b18-du.jpg, b16-du.jpg đã xem. Chưa commit. Đã nộp.
+- [duyệt] sửa b16 cảnh 2 (không chạy py với mã máy/hợp ngữ, dòng ghi loại ngôn ngữ), walk/gate sạch; ảnh anh/b16-canh2.jpg
