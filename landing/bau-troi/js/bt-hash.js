@@ -3,10 +3,10 @@ import { ZONES } from './bt-zones.js';
 
 export function initHash(species, zones, api) {
   const regions = new Set((zones.encounters || []).map((e) => e.id)); regions.add('vn');
-  async function apply() {
+  async function apply(e) {
     const id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
     const sp = species.find((s) => s.id === id), z = ZONES.find((x) => x.id === id);
-    if (sp) await api.goTo(sp);
+    if (sp) { if (api.cine.species?.id !== sp.id) await api.goTo(sp, false); }
     else if (z) { api.card.close(); api.bar.set(Math.round((z.from + z.to) / 2)); }
     else if (regions.has(id)) { api.card.close(); await api.setRegion(id); }
   }

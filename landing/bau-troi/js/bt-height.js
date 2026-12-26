@@ -14,7 +14,7 @@ export function initHeightBar(root, onChange, start = 0, names = {}) {
   let ht = start;
   function render() {
     const top = (1 - posOf(ht)) * 100 + '%';
-    thumb.style.top = top; pill.style.top = top; pill.textContent = fmtM(ht);
+    thumb.style.top = top; pill.style.setProperty('--y', top); pill.textContent = fmtM(ht);
     const nm = names[zoneAt(ht).id]; bar.setAttribute('aria-valuenow', String(ht)); bar.setAttribute('aria-valuetext', `${fmtM(ht)}${nm ? ', ' + tr(nm) : ''}`);
     bar.setAttribute('aria-label', t('depth.slider'));
   }

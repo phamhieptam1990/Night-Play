@@ -2,54 +2,42 @@
  {
   "speciesId": "bach-tuoc-dumbo",
   "file": "bach-tuoc-dumbo.glb",
-  "tris": 1696,
-  "sizeKB": 159,
-  "animations": [
-   "Swimming"
-  ],
+  "tris": 20000,
+  "sizeKB": 102,
+  "animations": [],
   "size": [
-   0.146,
-   0.154,
-   0.056
+   3.787,
+   1.952,
+   4.118
   ],
-  "scale": 0.350877,
+  "scale": 0.04857,
   "forward": "+z",
   "scaleMeters": 0.2,
-  "author": "Erik",
+  "author": "APO",
   "license": "CC BY 4.0",
-  "sourceUrl": "https://sketchfab.com/3d-models/dumbo-octopus-1cd45783fac24201bc89419641080d29",
-  "title": "Dumbo Octopus",
-  "attribution": "\"Dumbo Octopus\" by Erik (https://sketchfab.com/3d-models/dumbo-octopus-1cd45783fac24201bc89419641080d29) is licensed under CC BY 4.0",
-  "sizeRaw": [
-   0.53,
-   0.48,
-   0.57
-  ]
+  "sourceUrl": "https://sketchfab.com/3d-models/opisthoteuthidae-dumbo-octopus-b798bba56507441fb9abf959128f5f26",
+  "title": "Opisthoteuthidae / Dumbo Octopus",
+  "attribution": "\"Opisthoteuthidae / Dumbo Octopus\" by APO (https://sketchfab.com/3d-models/opisthoteuthidae-dumbo-octopus-b798bba56507441fb9abf959128f5f26) is licensed under CC BY 4.0"
  },
  {
   "speciesId": "bach-tuoc-thuong",
   "file": "bach-tuoc-thuong.glb",
-  "tris": 19997,
-  "sizeKB": 911,
+  "tris": 19988,
+  "sizeKB": 430,
   "animations": [],
   "size": [
-   16.886,
-   2.388,
-   2.994
+   0.83,
+   0.84,
+   0.979
   ],
-  "scale": 0.059219,
-  "forward": "-x",
+  "scale": 1.02145,
+  "forward": "+z",
   "scaleMeters": 1,
-  "author": "ffish.asia / floraZia.com",
-  "license": "CC0",
-  "sourceUrl": "https://sketchfab.com/3d-models/cc0-common-octopus-octopus-vulgaris-db7cab212b95485d8257deaf951e3706",
-  "title": "CC0 マダコ 🐙 ♂ Common Octopus, Octopus vulgaris",
-  "attribution": "\"CC0 マダコ 🐙 ♂ Common Octopus, Octopus vulgaris\" by ffish.asia / floraZia.com (https://sketchfab.com/3d-models/cc0-common-octopus-octopus-vulgaris-db7cab212b95485d8257deaf951e3706) is licensed under CC0",
-  "sizeRaw": [
-   16.886,
-   2.388,
-   2.994
-  ]
+  "author": "Pigcraft",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/octopus-with-textured-reddish-brown-skin-a6e8afbc35604438bbd4fba04e866025",
+  "title": "Octopus with Textured Reddish-Brown Skin",
+  "attribution": "\"Octopus with Textured Reddish-Brown Skin\" by Pigcraft (https://sketchfab.com/3d-models/octopus-with-textured-reddish-brown-skin-a6e8afbc35604438bbd4fba04e866025) is licensed under CC BY 4.0"
  },
  {
   "speciesId": "bo-bien",
@@ -184,28 +172,21 @@
   "speciesId": "ca-duoi-manta",
   "file": "ca-duoi-manta.glb",
   "tris": 20000,
-  "sizeKB": 319,
-  "animations": [
-   "metarigAction"
-  ],
+  "sizeKB": 230,
+  "animations": [],
   "size": [
-   0.02,
-   0.005,
-   0.019
+   1.899,
+   0.341,
+   1.489
   ],
-  "scale": 2.293578,
-  "forward": "-x",
+  "scale": 2.63301,
+  "forward": "+z",
   "scaleMeters": 5,
-  "author": "Jungle Jim",
+  "author": "Fayer Wildlife 3D",
   "license": "CC BY 4.0",
-  "sourceUrl": "https://sketchfab.com/3d-models/cartoon-manta-ray-animated-3f56886ab5fe4c7b8b151ea0974bf5b3",
-  "title": "Cartoon Manta Ray (animated)",
-  "attribution": "\"Cartoon Manta Ray (animated)\" by Jungle Jim (https://sketchfab.com/3d-models/cartoon-manta-ray-animated-3f56886ab5fe4c7b8b151ea0974bf5b3) is licensed under CC BY 4.0",
-  "sizeRaw": [
-   2.18,
-   0.56,
-   2.02
-  ]
+  "sourceUrl": "https://sketchfab.com/3d-models/giant-oceanic-manta-ray-cee021520e274e2f90f0de23728b698b",
+  "title": "Giant oceanic manta ray",
+  "attribution": "\"Giant oceanic manta ray\" by Fayer Wildlife 3D (https://sketchfab.com/3d-models/giant-oceanic-manta-ray-cee021520e274e2f90f0de23728b698b) is licensed under CC BY 4.0"
  },
  {
   "speciesId": "ca-he",
@@ -248,7 +229,7 @@
    0.664
   ],
   "scale": 0.01113,
-  "forward": "-z",
+  "forward": "+z",
   "scaleMeters": 3,
   "author": "popcornbag",
   "license": "CC BY 4.0",
@@ -291,31 +272,22 @@
  {
   "speciesId": "ca-map-trang",
   "file": "ca-map-trang.glb",
-  "tris": 3690,
-  "sizeKB": 341,
-  "animations": [
-   "ArmatureAction",
-   "Bite",
-   "Swim"
-  ],
+  "tris": 19999,
+  "sizeKB": 273,
+  "animations": [],
   "size": [
-   0.756,
-   2,
-   0.664
+   10.889,
+   8.594,
+   22.298
   ],
-  "scale": 2.04918,
+  "scale": 0.22423,
   "forward": "+z",
   "scaleMeters": 5,
-  "author": "Sealife Fan 3",
+  "author": "BlueMesh",
   "license": "CC BY 4.0",
-  "sourceUrl": "https://sketchfab.com/3d-models/great-white-shark-bf81b64f0121443da38112f706b7356f",
+  "sourceUrl": "https://sketchfab.com/3d-models/great-white-shark-81a4f1debeab45dc84a6a1d0ddff3002",
   "title": "Great White Shark",
-  "attribution": "\"Great White Shark\" by Sealife Fan 3 (https://sketchfab.com/3d-models/great-white-shark-bf81b64f0121443da38112f706b7356f) is licensed under CC BY 4.0",
-  "sizeRaw": [
-   0.95,
-   0.83,
-   2.44
-  ]
+  "attribution": "\"Great White Shark\" by BlueMesh (https://sketchfab.com/3d-models/great-white-shark-81a4f1debeab45dc84a6a1d0ddff3002) is licensed under CC BY 4.0"
  },
  {
   "speciesId": "ca-ngua-kuda",
@@ -371,53 +343,43 @@
  },
  {
   "speciesId": "ca-oc-kermadec",
-  "file": "ca-oc-kermadec.glb",
-  "tris": 19992,
-  "sizeKB": 1048,
+  "file": "ca-oc-kermadec-dung.glb",
+  "procedural": true,
+  "tris": 19072,
+  "sizeKB": 414,
   "animations": [],
   "size": [
-   17.459,
-   4.546,
-   6.872
+   1.012,
+   0.247,
+   0.278
   ],
-  "scale": 0.011456,
-  "forward": "-x",
-  "scaleMeters": 0.2,
-  "author": "ffish.asia / floraZia.com",
-  "license": "CC0",
-  "sourceUrl": "https://sketchfab.com/3d-models/cc0-tanakas-snailfish-liparis-tanakai-6198d06bc727491b8d8f42141367c6d6",
-  "title": "CC0 クサウオ 🐟 Tanaka's Snailfish, Liparis tanakai",
-  "attribution": "\"CC0 クサウオ 🐟 Tanaka's Snailfish, Liparis tanakai\" by ffish.asia / floraZia.com (https://sketchfab.com/3d-models/cc0-tanakas-snailfish-liparis-tanakai-6198d06bc727491b8d8f42141367c6d6) is licensed under CC0",
-  "sizeRaw": [
-   17.459,
-   4.546,
-   6.872
-  ]
+  "forward": "+x",
+  "scale": 0.25692,
+  "scaleMeters": 0.26,
+  "title": "Cá ốc (mô hình minh hoạ dựng theo mô tả)",
+  "author": "NightPlay",
+  "license": "tự dựng",
+  "sourceUrl": ""
  },
  {
   "speciesId": "ca-oc-mariana",
-  "file": "ca-oc-mariana.glb",
-  "tris": 19996,
-  "sizeKB": 936,
+  "file": "ca-oc-mariana-dung.glb",
+  "procedural": true,
+  "tris": 19072,
+  "sizeKB": 414,
   "animations": [],
   "size": [
-   17.78,
-   4.641,
-   5.868
+   1.012,
+   0.271,
+   0.297
   ],
-  "scale": 0.011248,
-  "forward": "-x",
-  "scaleMeters": 0.2,
-  "author": "ffish.asia / floraZia.com",
-  "license": "CC0",
-  "sourceUrl": "https://sketchfab.com/3d-models/cc0-tanakas-snailfish-liparis-tanakai-f2db780967654ac28260ffd81859fdd0",
-  "title": "CC0 クサウオ 🐟 Tanaka's Snailfish, Liparis tanakai",
-  "attribution": "\"CC0 クサウオ 🐟 Tanaka's Snailfish, Liparis tanakai\" by ffish.asia / floraZia.com (https://sketchfab.com/3d-models/cc0-tanakas-snailfish-liparis-tanakai-f2db780967654ac28260ffd81859fdd0) is licensed under CC0",
-  "sizeRaw": [
-   17.78,
-   4.641,
-   5.868
-  ]
+  "forward": "+x",
+  "scale": 0.22727,
+  "scaleMeters": 0.23,
+  "title": "Cá ốc (mô hình minh hoạ dựng theo mô tả)",
+  "author": "NightPlay",
+  "license": "tự dựng",
+  "sourceUrl": ""
  },
  {
   "speciesId": "ca-ran-viper",
@@ -475,7 +437,7 @@
   "speciesId": "ca-thien-than",
   "file": "ca-thien-than.glb",
   "tris": 19998,
-  "sizeKB": 484,
+  "sizeKB": 523,
   "animations": [],
   "size": [
    0.184,
@@ -489,7 +451,7 @@
   "license": "CC0",
   "sourceUrl": "https://sketchfab.com/3d-models/cc0-blue-striped-angelfish-a5c0bb6877184e698c1992e5ce1a69d0",
   "title": "CC0 キンチャクダイ 🐟 Blue-striped Angelfish",
-  "attribution": "\"CC0 キンチャクダイ 🐟 Blue-striped Angelfish\" by ffish.asia / floraZia.com (https://sketchfab.com/3d-models/cc0-blue-striped-angelfish-a5c0bb6877184e698c1992e5ce1a69d0) is licensed under CC0",
+  "attribution": "\"CC0 キンチャクダイ 🐟 Blue-striped Angelfish\" by ffish.asia / floraZia.com (https://sketchfab.com/3d-models/cc0-blue-striped-angelfish-a5c0bb6877184e698c1992e5ce1a69d0) is licensed under CC0; repainted with the emperor angelfish pattern",
   "sizeRaw": [
    0.184,
    0.108,
@@ -526,29 +488,25 @@
  {
   "speciesId": "ca-voi-nha-tang",
   "file": "ca-voi-nha-tang.glb",
-  "tris": 1322,
-  "sizeKB": 303,
+  "tris": 20000,
+  "sizeKB": 354,
   "animations": [
-   "Armature|ArmatureAction"
+   "Armature|ArmatureAction",
+   "Armature|ArmatureAction.001"
   ],
   "size": [
-   47.34,
-   200,
-   36.134
+   0.451,
+   2,
+   0.344
   ],
-  "scale": 0.016574,
+  "scale": 8,
   "forward": "+z",
   "scaleMeters": 16,
-  "author": "Bohdan Lvov",
+  "author": "Anees Animates",
   "license": "CC BY 4.0",
-  "sourceUrl": "https://sketchfab.com/3d-models/sperm-whale-7ac6a7cdc74744739092df2a7f44833c",
-  "title": "Sperm Whale",
-  "attribution": "\"Sperm Whale\" by Bohdan Lvov (https://sketchfab.com/3d-models/sperm-whale-7ac6a7cdc74744739092df2a7f44833c) is licensed under CC BY 4.0",
-  "sizeRaw": [
-   231,
-   277.99,
-   965.39
-  ]
+  "sourceUrl": "https://sketchfab.com/3d-models/animated-sperm-whale-3076676b30294c119ec2065c3bf3dc47",
+  "title": "Animated Sperm Whale",
+  "attribution": "\"Animated Sperm Whale\" by Anees Animates (https://sketchfab.com/3d-models/animated-sperm-whale-3076676b30294c119ec2065c3bf3dc47) is licensed under CC BY 4.0"
  },
  {
   "speciesId": "ca-voi-sat-orca",
@@ -668,29 +626,22 @@
  {
   "speciesId": "chim-canh-cut-hoang-de",
   "file": "chim-canh-cut-hoang-de.glb",
-  "tris": 3106,
-  "sizeKB": 193,
-  "animations": [
-   "Take 001"
-  ],
+  "tris": 19999,
+  "sizeKB": 250,
+  "animations": [],
   "size": [
-   1.856,
-   2,
-   2
+   12.937,
+   36.144,
+   14.287
   ],
-  "scale": 0.011883,
+  "scale": 0.0332,
   "forward": "+z",
   "scaleMeters": 1.2,
-  "author": "yinjo",
+  "author": "darwinmuseum.ru",
   "license": "CC BY 4.0",
-  "sourceUrl": "https://sketchfab.com/3d-models/emperor-penguin-looking-around-674770a31f6340fa9a459c66a473c328",
-  "title": "Emperor Penguin Looking Around",
-  "attribution": "\"Emperor Penguin Looking Around\" by yinjo (https://sketchfab.com/3d-models/emperor-penguin-looking-around-674770a31f6340fa9a459c66a473c328) is licensed under CC BY 4.0",
-  "sizeRaw": [
-   61.631,
-   100.988,
-   45.06
-  ]
+  "sourceUrl": "https://sketchfab.com/3d-models/emperor-penguin-c698d3e3f4564103a7bbf1ce4b9fdf3e",
+  "title": "Пингвин императорский | Emperor penguin",
+  "attribution": "\"Пингвин императорский | Emperor penguin\" by darwinmuseum.ru (https://sketchfab.com/3d-models/emperor-penguin-c698d3e3f4564103a7bbf1ce4b9fdf3e) is licensed under CC BY 4.0"
  },
  {
   "speciesId": "giun-ong-khong-lo",
@@ -899,6 +850,26 @@
   ]
  },
  {
+  "speciesId": "rai-ca-bien",
+  "file": "rai-ca-bien.glb",
+  "tris": 20000,
+  "sizeKB": 318,
+  "animations": [],
+  "size": [
+   28.845,
+   20.566,
+   8.388
+  ],
+  "scale": 0.04507,
+  "forward": "+x",
+  "scaleMeters": 1.3,
+  "author": "BlackCat1677",
+  "license": "CC BY-SA 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/sea-otter-rigged-0329459fe5154ac289c92e37f6a6acfb",
+  "title": "Sea Otter (Rigged)",
+  "attribution": "\"Sea Otter (Rigged)\" by BlackCat1677 (https://sketchfab.com/3d-models/sea-otter-rigged-0329459fe5154ac289c92e37f6a6acfb) is licensed under CC BY-SA 4.0"
+ },
+ {
   "speciesId": "rua-bien-xanh",
   "file": "rua-bien-xanh.glb",
   "tris": 16218,
@@ -944,8 +915,8 @@
   "author": "lucas B.",
   "license": "CC BY-SA 4.0",
   "sourceUrl": "https://sketchfab.com/3d-models/hawksbill-turtle-eretmochelys-imbricata-947dd035e4f442e0a3ce761024a77093",
-  "title": "hawksbill turtle (Eretmochelys imbricata)",
-  "attribution": "\"hawksbill turtle (Eretmochelys imbricata)\" by lucas B. (https://sketchfab.com/3d-models/hawksbill-turtle-eretmochelys-imbricata-947dd035e4f442e0a3ce761024a77093) is licensed under CC BY-SA 4.0",
+  "title": "hawksbill turtle (Eretmochelys imbricata) (đã chỉnh màu / recoloured)",
+  "attribution": "\"hawksbill turtle (Eretmochelys imbricata)\" by lucas B. (https://sketchfab.com/3d-models/hawksbill-turtle-eretmochelys-imbricata-947dd035e4f442e0a3ce761024a77093) is licensed under CC BY-SA 4.0, đã chỉnh màu (recoloured), chia sẻ cùng CC BY-SA 4.0",
   "sizeRaw": [
    1.065,
    0.335,
@@ -1003,6 +974,34 @@
    6.13,
    5.83
   ]
+ },
+ {
+  "speciesId": "tao-be-khong-lo",
+  "file": "tao-be-khong-lo.glb",
+  "tris": 19946,
+  "sizeKB": 937,
+  "animations": [
+   "Breathing"
+  ],
+  "size": [
+   0.315,
+   0.061,
+   0.097
+  ],
+  "scale": 143.00819,
+  "forward": "+x",
+  "scaleMeters": 45,
+  "spanMeters": 45,
+  "built": false,
+  "author": "cswindley",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/kelp-with-animation-22f71d83535c41c1bfa12b2d3e64af0e",
+  "url": "https://sketchfab.com/3d-models/kelp-with-animation-22f71d83535c41c1bfa12b2d3e64af0e",
+  "title": "Kelp with animation",
+  "modified": true,
+  "attribution": "\"Kelp with animation\" by cswindley (https://sketchfab.com/3d-models/kelp-with-animation-22f71d83535c41c1bfa12b2d3e64af0e) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)",
+  "note": "Mô hình minh hoạ tảo bẹ khổng lồ (cây non, thu nhỏ).",
+  "noteEn": "Illustrative giant kelp model (a young plant)."
  },
  {
   "speciesId": "tho-lan",

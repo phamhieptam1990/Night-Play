@@ -2,10 +2,11 @@
 // Khớp bằng tên khoa học trước (ổn định hơn id). Loài không khớp = null → engine dùng mô hình low-poly.
 // Cố ý KHÔNG có: mực khổng lồ (muc-khong-lo.glb kiểu giả tưởng), hai-quy.glb (khối rạn, làm cảnh), tom-go/ran-san-ho (âm nền).
 const RULES = [
-  { model: 'ca-he', sci: /Amphiprion|Premnas/, id: /^ca-he/ },
+  { model: 'ca-he', sci: /Amphiprion|Premnas/, id: /^ca-he(-|$)/ },
   { model: 'ca-den-long', sci: /Melanocetus|Himantolophus|Ceratias|Linophryne|Cryptopsaras|Oneirodes|Lophius/, id: /mat-quy|long-den|den-long|ca-cau/ },
   { model: 'ca-duoi-manta', sci: /Mobula|Manta/, id: /manta/ },
   { model: 'ca-heo-mui-chai', sound: 'ca-heo-mui-chai', sci: /Tursiops/, id: /ca-heo-mui-chai/ },
+  { model: 'ca-heo-mui-chai', sci: /Sousa/, id: /^ca-heo-trang$/ },   // họ gần, tô trắng hồng; không mượn tiếng
   { model: 'ca-map-ran', sci: /Carcharhinus (melanopterus|amblyrhynchos|perezi)|Triaenodon/, id: /map-ran/ },
   { model: 'ca-map-trang', sci: /Carcharodon/, id: /map-trang/ },
   { model: 'ca-voi-lung-gu', sound: 'ca-voi-lung-gu', sci: /Megaptera/, id: /lung-gu/ },
@@ -23,7 +24,7 @@ export const aliasOf = (sp) => {
   const sci = sp.sci || '';
   const r = RULES.find((x) => x.sci.test(sci)) || RULES.find((x) => x.id.test(sp.id));
   // species.model (do dữ liệu chỉ định, tên glb có hoặc không có .glb) được ưu tiên; bảng trên chỉ là dự phòng
-  const own = typeof sp.model === 'string' && sp.model ? sp.model.replace(/^.*\//, '').replace(/\.glb$/, '') : null;
+  const own = typeof sp.model === 'string' && sp.model ? sp.model.replace(/^.*\//, '').replace(/(-dung)?\.glb$/, '') : null;
   return { model: own && own !== 'muc-khong-lo' ? own : own ? null : r?.model || null, sound: r?.sound || null };
 };
 export const isBlueWhale = (sp) => aliasOf(sp).model === 'ca-voi-xanh';

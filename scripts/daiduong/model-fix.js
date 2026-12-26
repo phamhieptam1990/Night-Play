@@ -34,4 +34,41 @@ function smoothNormals(doc) {
     const acr = p.getAttribute('NORMAL'); if (acr) acr.setArray(N);
   }
 }
-module.exports = { permissiveSimplify, smoothNormals };
+// Vá lỗ hở đáy sau khi bỏ bệ: nối mỗi cạnh biên (dưới yMax) về tâm vòng biên, tô màu tối (chân/đuôi chim)
+function capHoles(doc, mesh, P, idx, ys, yMax) {
+  const pos = (i) => P.getElement(i, []), key = (i) => pos(i).map((v) => v.toFixed(4)).join(), edges = new Map(), par = new Map();
+  for (let t = 0; t < idx.length; t += 3) for (let e = 0; e < 3; e++) {
+    const a = idx[t + e], b = idx[t + (e + 1) % 3], ka = key(a), kb = key(b);
+    if (edges.has(kb + '|' + ka)) edges.delete(kb + '|' + ka); else edges.set(ka + '|' + kb, [a, b, ka, kb]);
+  }
+  const low = [...edges.values()].filter(([a, b]) => ys[a] < yMax && ys[b] < yMax);
+  const find = (k) => { while (par.has(k) && par.get(k) !== k) k = par.get(k); return k; };
+  for (const [, , ka, kb] of low) { const x = find(ka), y = find(kb); par.set(x, y); par.set(y, y); }
+  const loops = new Map(), out = [];
+  for (const e of low) { const r = find(e[2]); if (!loops.has(r)) loops.set(r, []); loops.get(r).push(e); }
+  for (const loop of loops.values()) {
+    const c = [0, 1, 2].map((k) => loop.reduce((s, [a]) => s + pos(a)[k], 0) / loop.length);
+    for (const [a, b] of loop) out.push(...pos(b), ...pos(a), ...c);
+  }
+  if (!out.length) return;
+  const buf = doc.getRoot().listBuffers()[0], acc = (type, arr) => doc.createAccessor().setType(type).setArray(arr).setBuffer(buf);
+  const mat = doc.createMaterial('cap').setBaseColorFactor([0.012, 0.012, 0.014, 1]).setRoughnessFactor(0.9).setMetallicFactor(0).setDoubleSided(true);
+  mesh.addPrimitive(doc.createPrimitive().setMaterial(mat).setAttribute('POSITION', acc('VEC3', new Float32Array(out)))
+    .setIndices(acc('SCALAR', Uint32Array.from({ length: out.length / 3 }, (_, i) => i))));
+}
+// Bản quét bảo tàng đứng trên bệ: bỏ tam giác nằm dưới frac chiều cao (bệ); sau đó weld/prune dọn đỉnh thừa
+function cutBottom(doc, frac) {
+  for (const node of doc.getRoot().listNodes()) {
+    const mesh = node.getMesh(); if (!mesh) continue;
+    const M = node.getWorldMatrix();
+    for (const p of mesh.listPrimitives()) {
+      const P = p.getAttribute('POSITION'), idx = p.getIndices(), I = idx.getArray(), ys = [], keep = [];
+      for (let i = 0; i < P.getCount(); i++) { const a = P.getElement(i, []); ys.push(M[1] * a[0] + M[5] * a[1] + M[9] * a[2] + M[13]); }
+      let lo = Infinity, hi = -Infinity; for (const y of ys) { lo = Math.min(lo, y); hi = Math.max(hi, y); }
+      for (let i = 0; i < I.length; i += 3) if ((ys[I[i]] + ys[I[i + 1]] + ys[I[i + 2]]) / 3 >= lo + (hi - lo) * frac) keep.push(I[i], I[i + 1], I[i + 2]);
+      idx.setArray(new I.constructor(keep));
+      capHoles(doc, mesh, P, keep, ys, lo + (hi - lo) * frac * 1.8);
+    }
+  }
+}
+module.exports = { permissiveSimplify, smoothNormals, cutBottom };

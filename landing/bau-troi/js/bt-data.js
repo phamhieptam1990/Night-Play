@@ -17,14 +17,10 @@ export const displayLen = (m) => Math.max(0.55, Math.min(3.6, 2.1 * Math.pow(Mat
 export const activeNow = (sp, night) => sp.active === 'chang-vang' || (night ? sp.active === 'dem' : sp.active === 'ngay');
 export const modelId = (sp) => (sp.model ? sp.model.replace(/\.glb$/, '') : null);
 export const FLY_STYLES = ['vo-canh', 'luon', 'bo-nhao', 'lo-lung'];
-export const canFly = (sp) => !!sp.model && FLY_STYLES.includes(sp.flight);
-// loài đi đàn: kiểu chữ V (instanced) hoặc đàn lỏng; n = [ít, nhiều]
-// đàn chữ V dùng chung mô hình ngỗng thật (loài gần: ghi chú trên thẻ) cho các loài chưa có .glb riêng
-export const FLOCK_MODEL = 'ngong-dau-soc';
+export const canFly = (sp) => !!sp.model && !sp.stand && FLY_STYLES.includes(sp.flight);
+// loài đi đàn: chữ V hoặc đàn lỏng; n = [ít, nhiều] (chỉ loài có mô hình)
 export const FLOCKS = {
-  'ngong-dau-soc': { n: [7, 11], f: 'v' }, 'seu-co-dau': { n: [6, 9], f: 'v' }, 'sau-dau-do': { n: [3, 4], f: 'v' }, 'thien-nga-hu': { n: [5, 7], f: 'v' },
-  'choat-moi-thang-duoi-van': { n: [8, 12], f: 'v' }, 'co-thia-mat-den': { n: [4, 6], f: 'v' }, 'nhan-bien-bac-cuc': { n: [5, 7], f: 'cloud' }, 'en-nha': { n: [5, 8], f: 'cloud' },
-  'yen-hang': { n: [6, 9], f: 'cloud' }, 'yen-himalaya': { n: [5, 8], f: 'cloud' }, 'yen-thuong': { n: [5, 8], f: 'cloud' }, 'doi-duoi-tu-do': { n: [8, 12], f: 'cloud' },
-  'doi-ngua-lyle': { n: [4, 6], f: 'cloud' }, 'doi-la-mui-lon': { n: [4, 6], f: 'cloud' }, 'chim-se': { n: [4, 6], f: 'cloud' }, 're-mo-thia': { n: [5, 7], f: 'cloud' },
-  'buom-vua': { n: [3, 5], f: 'cloud' }, 'ong-mat-chau-a': { n: [4, 6], f: 'cloud' }, 'chuon-chuon-ngo': { n: [3, 5], f: 'cloud' }
+  'ngong-dau-soc': { n: [7, 11], f: 'v' }, 'nhan-bien-bac-cuc': { n: [4, 7], f: 'cloud' }, 'doi-duoi-tu-do': { n: [5, 12], f: 'cloud' },
+  'doi-ngua-lyle': { n: [3, 5], f: 'cloud' }, 'doi-la-mui-lon': { n: [4, 6], f: 'cloud' }, 'chim-se': { n: [4, 6], f: 'cloud' }, 'choc-nui-alpine': { n: [4, 7], f: 'cloud' },
+  'buom-vua': { n: [2, 4], f: 'cloud' }, 'ong-mat-chau-a': { n: [3, 5], f: 'cloud' }, 'chuon-chuon-ngo': { n: [2, 4], f: 'cloud' }, 'ca-chuon': { n: [3, 5], f: 'cloud' }
 };

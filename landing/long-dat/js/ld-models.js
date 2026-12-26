@@ -2,9 +2,11 @@
 // trong data/models.json (có thể ghi đè ở FWD sau khi kiểm bằng ảnh). Thiếu tệp (404) thì bỏ qua, không lỗi.
 import { loadGLB, dropGLB, makeModel } from '../../kham-pha/engine/fauna/kp-gltf.js';
 import { modelId } from './ld-data.js';
+import { LIVE } from './ld-cast.js';
+import { tint } from './ld-tint.js';
 
-const BASE = 'models/',
-  FWD = {
+const BASE = 'models/';
+export const FWD = {
     archaeopteryx: '+x',
     'ca-hang-nam': '+x',
     'ho-rang-kiem': '+x',
@@ -13,13 +15,16 @@ const BASE = 'models/',
     'lung-chau-au': '+x',
     'lung-lon': '+x'
   }; // bản đúc phiến đá: nhìn thẳng mặt phẳng
-const CLIPS = { 'chuot-dong': /Walk|Run|Idle/i };
+export const ANIM = { 'song-mammoth': /Walk/, 'song-smilodon': /Trot/, 'song-bat1': /Flap/ };
+export const CLIPS = { 'chuot-dong': /Walk|Run|Idle/i };
 export async function createStore() {
   let meta = {};
   try {
     for (const m of await (await fetch('data/models.json')).json()) meta[m.file.replace('.glb', '')] = m;
+    // mô hình sống (cảnh Dựng lại + dơi)
+    for (const m of await (await fetch('data/era-models.json')).json()) meta['song-' + m.key] = m;
   } catch (e) {
-    meta = {};
+    console.warn('models.json lỗi', e);
   }
   const cache = {},
     loading = {},
@@ -34,9 +39,10 @@ export async function createStore() {
     if (!m) return null;
     try {
       const gltf = await loadGLB(BASE + m.file),
-        model = makeModel(gltf, { forward: FWD[id] || m.forward, clip: CLIPS[id] });
+        model = makeModel(gltf, { forward: FWD[id] || m.forward, clip: CLIPS[id] || ANIM[id], speed: id === 'song-bat1' ? 1.4 : id === 'song-smilodon' ? 0.6 : 1 });
       model.meta = m;
       model.id = id;
+      tint(model.holder, id);
       if (keep.has(id)) cache[id] = model;
       else model.dispose();
       return cache[id] || null;
@@ -89,7 +95,7 @@ export async function createStore() {
 export function modelsFor(species, y, store, allow, win = 11) {
   const out = [];
   for (const sp of species) {
-    const id = modelId(sp);
+    const id = LIVE[sp.id] || modelId(sp);
     if (!id || out.includes(id) || !store.has(id) || !allow(sp) || sp._y[1] > y + win || sp._y[0] < y - win) continue;
     out.push(id);
   }

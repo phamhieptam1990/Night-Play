@@ -131,6 +131,36 @@ Thử luyện nói một tình huống (gọi món, hỏi đường, phỏng v�
 
 ---
 
+## Bài 5 · Rubik 3D (soạn 2026-12-25, chưa có video)
+Ảnh kèm: tự chụp màn hình đang quét khối thật là hợp nhất; tạm thời dùng `landing/moi/img/og-rubik-3d.png`.
+
+```
+Nhà bạn có khối Rubik nào xáo xong rồi... để đó luôn không? 😅
+
+Lấy ra đi, cứu được đó. Mở Rubik 3D trên điện thoại, đưa camera quét 6 mặt, máy chỉ bạn xoay từng bước tới khi xong.
+
+📷 Quét khối thật 2×2, 3×3, 4×4, 5×5 (không tiện quét thì nhập màu bằng tay)
+🎓 Chưa biết gì cũng học được: bắt đầu từ cách cầm khối và đọc ký hiệu
+📚 174 công thức, xem chạy từng bước trên khối 3D
+⏱️ Bấm giờ, tính Ao5, Ao12, lưu kỷ lục của bạn
+🙈 Thích khó hơn? Có luôn phần học giải bịt mắt
+
+Miễn phí, mở trình duyệt là chơi, không cần cài app:
+👉 https://nightplay.vn/rubik/?utm_source=facebook&utm_medium=social&utm_campaign=rubik_post
+
+Kỷ lục 3×3 của bạn là bao nhiêu? Chưa giải được lần nào cũng comment nhé 👇
+
+#Rubik #Rubik3D #GiaiRubik #HocRubik #HocQuaTroChoi
+```
+Bình luận ghim:
+```
+Khối đang rối thì vào tab Giải để quét. Muốn tự giải được thì vào tab Học, đi từ bài đầu tiên 👉 https://nightplay.vn/rubik/?utm_source=facebook&utm_medium=social&utm_campaign=rubik_comment
+```
+Trả lời người hỏi "quét không nhận đúng màu?":
+```
+Bạn quét chỗ đủ sáng, tránh đèn chiếu loá lên mặt khối nha. Ô nào sai màu thì chạm vào sửa lại được 😊
+```
+
 ## Lưu ý
 - Caption Titanic, Học Vui, Ngoại Ngữ viết trước khi có video. Khi video xong, đối chiếu từng dòng với cảnh trong video, bỏ dòng nào video không có.
 - Câu mở bài Ngoại Ngữ ("I very like it") chỉ là gợi ý. Nếu video dùng lỗi khác thì đổi theo video.

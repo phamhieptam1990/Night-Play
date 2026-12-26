@@ -35,7 +35,8 @@
    "vnRedList": null,
    "move": "climb",
    "bioluminescent": false,
-   "has3d": false,
+   "has3d": true,
+   "model": "voc-mong-trang.glb",
    "sound": null,
    "facts": {
     "vi": [
@@ -92,7 +93,8 @@
    "vnRedList": null,
    "move": "climb",
    "bioluminescent": false,
-   "has3d": false,
+   "has3d": true,
+   "model": "voc-cha-va-chan-nau.glb",
    "sound": null,
    "facts": {
     "vi": [
@@ -150,6 +152,7 @@
    "move": "climb",
    "bioluminescent": false,
    "has3d": true,
+   "model": "voc-cha-va-chan-xam.glb",
    "sound": null,
    "facts": {
     "vi": [
@@ -172,8 +175,7 @@
      "title": "IUCN Red List (tìm theo tên khoa học): Pygathrix cinerea",
      "url": "https://www.iucnredlist.org/search?query=Pygathrix%20cinerea"
     }
-   ],
-   "model": "voc-cha-va-chan-xam.glb"
+   ]
   },
   {
    "id": "vuon-den-ma-trang",
@@ -740,6 +742,8 @@
    "move": "walk4",
    "bioluminescent": false,
    "has3d": true,
+   "model": "ga-loi-trang.glb",
+   "modelNote": {"vi": "Dựng từ mô hình gà trống (cùng họ Trĩ), chỉnh đuôi, mào và màu lông.", "en": "Built from a rooster model (same pheasant family), tail, crest and plumage changed."},
    "sound": null,
    "facts": {
     "vi": [
@@ -762,8 +766,7 @@
      "title": "IUCN Red List (tìm theo tên khoa học): Lophura nycthemera",
      "url": "https://www.iucnredlist.org/search?query=Lophura%20nycthemera"
     }
-   ],
-   "model": "ga-loi-trang.glb"
+   ]
   },
   {
    "id": "cong-xanh",
@@ -797,7 +800,8 @@
    "vnRedList": null,
    "move": "walk4",
    "bioluminescent": false,
-   "has3d": false,
+   "has3d": true,
+   "model": "cong-xanh.glb",
    "sound": null,
    "facts": {
     "vi": [
@@ -1030,6 +1034,8 @@
    "move": "climb",
    "bioluminescent": false,
    "has3d": true,
+   "model": "ech-cay-mep-trang.glb",
+   "modelNote": {"vi": "Dựng từ bản quét ếch cây rừng Nhật Bản (cùng họ Rhacophoridae), vẽ lại màu da.", "en": "Built from a scan of a Japanese tree frog (same family), repainted."},
    "sound": null,
    "facts": {
     "vi": [
@@ -1052,8 +1058,7 @@
      "title": "IUCN Red List (tìm theo tên khoa học): Polypedates leucomystax",
      "url": "https://www.iucnredlist.org/search?query=Polypedates%20leucomystax"
     }
-   ],
-   "model": "ech-cay-mep-trang.glb"
+   ]
   },
   {
    "id": "dom-dom",
@@ -1260,7 +1265,9 @@
    "vnRedList": null,
    "move": "walk4",
    "bioluminescent": false,
-   "has3d": false,
+   "has3d": true,
+   "model": "khuou-mao-trang.glb",
+   "modelNote": {"vi": "Dựng từ mô hình chim sẻ (cùng bộ Sẻ), chỉnh cánh, đuôi và màu lông.", "en": "Built from a sparrow model (same order, songbirds), wings, tail and plumage changed."},
    "sound": "khuou-mao-trang",
    "facts": {
     "vi": [
@@ -1317,7 +1324,9 @@
    "vnRedList": null,
    "move": "fly",
    "bioluminescent": false,
-   "has3d": false,
+   "has3d": true,
+   "model": "chao-mao.glb",
+   "modelNote": {"vi": "Dựng từ mô hình chim sẻ (cùng bộ Sẻ), chỉnh cánh, đuôi và màu lông.", "en": "Built from a sparrow model (same order, songbirds), wings, tail and plumage changed."},
    "sound": "chao-mao-do",
    "facts": {
     "vi": [
@@ -1491,7 +1500,9 @@
    "vnRedList": null,
    "move": "walk4",
    "bioluminescent": false,
-   "has3d": false,
+   "has3d": true,
+   "model": "bao-gam.glb",
+   "modelNote": {"vi": "Dựng từ mô hình báo đốm Mỹ (họ gần), vẽ lại hoa văn mây.", "en": "Built from a jaguar model, a close relative, repainted with clouded markings."},
    "sound": null,
    "facts": {
     "vi": [
@@ -1607,7 +1618,9 @@
    "vnRedList": null,
    "move": "fly",
    "bioluminescent": false,
-   "has3d": false,
+   "has3d": true,
+   "model": "dai-bang-den.glb",
+   "modelNote": {"vi": "Dựng từ mô hình đại bàng (cùng họ), vẽ lại màu lông và chỉnh dáng.", "en": "Built from an eagle model (same family), repainted and re-shaped."},
    "sound": null,
    "facts": {
     "vi": [
@@ -2310,7 +2323,8 @@
    "vnRedList": null,
    "move": "walk4",
    "bioluminescent": false,
-   "has3d": false,
+   "has3d": true,
+   "model": "okapi.glb",
    "sound": null,
    "facts": {
     "vi": [
@@ -2484,7 +2498,7 @@
    "vnRedList": null,
    "move": "walk4",
    "bioluminescent": false,
-   "has3d": true,
+   "has3d": false,
    "sound": null,
    "facts": {
     "vi": [
@@ -2507,8 +2521,7 @@
      "title": "IUCN Red List (tìm theo tên khoa học): Rangifer tarandus",
      "url": "https://www.iucnredlist.org/search?query=Rangifer%20tarandus"
     }
-   ],
-   "model": "tuan-loc.glb"
+   ]
   },
   {
    "id": "ho-siberia",

@@ -31,6 +31,17 @@ body += '<h2>Điểm gặp gỡ</h2>\n';
 zj.encounters.forEach(e => {
   body += '<div class="sp"><h3>' + esc(e.name.vi) + '</h3><div class="mut">' + esc(e.desc.vi) + '</div><ul>' + e.sources.map(x => '<li>' + link(x) + '</li>').join('') + '</ul></div>\n';
 });
+// ghi công mô hình 3D và ảnh môi trường
+const byId = Object.fromEntries(sp.map((s) => [s.id, s.name.vi]));
+const credit = (m) => '<li>' + esc(byId[m.speciesId] || m.speciesId) + ': <a href="' + esc(m.url) + '" rel="noopener">' + esc(m.title) + '</a> của ' + esc(m.author) + ', ' + esc(m.license) +
+  (m.note ? '. ' + esc(m.note.vi) : '') + '</li>';
+body += '<h2>Mô hình 3D sinh vật</h2>\n<p class="mut">Đã tối ưu (giảm tam giác, nén ảnh) so với bản gốc.</p>\n<ul>' + rd('data/models.json').map(credit).join('') + '</ul>\n';
+body += '<h2>Mô hình cho cảnh "Dựng lại"</h2>\n<p class="mut">Cảnh quá khứ là hình dựng lại để minh hoạ, không phải ảnh chụp hay số đo.</p>\n<ul>' +
+  rd('data/era-models.json').map(credit).join('') + '</ul>\n';
+const ph = [['excavated_soil_wall', 'vách đất'], ['brown_mud_rocks_01', 'nền đất sỏi'], ['rock_face_03', 'đá hang'], ['cliff_side', 'đá phân tầng'],
+  ['namaqualand_boulder_02', 'tảng đá'], ['namaqualand_stones_01', 'đá vụn']];
+body += '<h2>Ảnh bề mặt và đá trong hang</h2>\n<p class="mut">Poly Haven, giấy phép CC0.</p>\n<ul>' +
+  ph.map(([id, n]) => '<li>' + n + ': <a href="https://polyhaven.com/a/' + id + '" rel="noopener">' + id + '</a></li>').join('') + '</ul>\n';
 const nvn = sp.filter(s => s.region === 'vn').length, nfo = sp.filter(s => s.zone === 'hoa-thach').length;
 const html = `<!DOCTYPE html>
 <html lang="vi">

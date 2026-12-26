@@ -19,11 +19,11 @@ function initialNight() {
   const hr = new Date().getHours(); return hr >= 18 || hr < 5;
 }
 (async () => {
-  await initState({ key: 'kp-bau-troi', defaultLang: 'vi', dicts: { vi: [E + 'vi.json', D + 'vi.json'], en: [E + 'en.json', D + 'en.json'] } });
+  await initState({ key: 'kp-bau-troi', defaultLang: 'vi', glass: true, dicts: { vi: [E + 'vi.json', D + 'vi.json'], en: [E + 'en.json', D + 'en.json'] } });
   const zones = await loadZones(), sp = await loadSpecies(['data/species.json']); prepare(sp.list); setEncounters(zones.encounters);
   const night = initialNight(), scene = await createScene(document.getElementById('kp-canvas'), sp.list, { night });
   const narr = createNarration(); await narr.ready;
   const extras = await createCardExtras(scene.store, narr, (id) => (zones.byId[id] ? (S.lang === 'vi' ? zones.byId[id].name.vi : zones.byId[id].name.en) : id));
-  initUI(sp.list, scene, zones, { extras, night, narr }); initDebug(scene); await initHash(sp.list, zones, window.__bt);
+  await initUI(sp.list, scene, zones, { extras, night, narr }); initDebug(scene); await initHash(sp.list, zones, window.__bt);
   document.getElementById('kp-load')?.classList.add('kp-done');
 })().catch((e) => { console.error(e); document.getElementById('kp-load')?.classList.add('kp-done'); });

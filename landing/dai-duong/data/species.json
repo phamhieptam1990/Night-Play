@@ -2,6 +2,25 @@
  "version": 1,
  "updated": "2026-12-23",
  "note": "depth: khoảng độ sâu (m) ghi nhận hoặc thường gặp. size.len_m: dài thân (m), xem size.note. iucn: hạng toàn cầu (GBIF/IUCN). vnRedList null: chưa xác minh.",
+ "shoal": {
+   "name": {
+    "vi": "Đàn cá",
+    "en": "Fish school"
+   },
+   "react": [
+    {
+     "kind": "scatter",
+     "text": {
+      "vi": "Cá lớn lao tới, đàn cá tách đôi rồi nhập lại.",
+      "en": "When a hunter charges, the school splits, then rejoins."
+     },
+     "source": {
+      "title": "IGB Berlin: sardines and striped marlin (fountain effect)",
+      "url": "https://www.igb-berlin.de/en/node/13537"
+     }
+    }
+   ]
+ },
  "species": [
   {
    "id": "ca-he-ocellaris",
@@ -45,6 +64,19 @@
      "They live on coral reefs in Vietnamese waters, for example around Nha Trang."
     ]
    },
+   "react": [
+    {
+     "kind": "hide",
+     "text": {
+      "vi": "Gặp nguy, cá hề chui vào xúc tu hải quỳ.",
+      "en": "In danger, clownfish dive into their anemone’s tentacles."
+     },
+     "source": {
+      "title": "National Wildlife Federation: Friends and Anemones",
+      "url": "https://www.nwf.org/Magazines/National-Wildlife/1997/Friends-and-Anemones"
+     }
+    }
+   ],
    "sources": [
     {
      "title": "GBIF Backbone + hạng IUCN: Amphiprion ocellaris",
@@ -106,6 +138,19 @@
      "In Vietnam, green turtles nest on Con Dao."
     ]
    },
+   "react": [
+    {
+     "kind": "look",
+     "text": {
+      "vi": "Rùa biển thở bằng phổi, phải ngoi lên lấy hơi.",
+      "en": "Sea turtles are reptiles and must surface to breathe."
+     },
+     "source": {
+      "title": "NOAA Fisheries: Green turtle",
+      "url": "https://www.fisheries.noaa.gov/species/green-turtle"
+     }
+    }
+   ],
    "sources": [
     {
      "title": "GBIF Backbone + hạng IUCN: Chelonia mydas",
@@ -235,6 +280,7 @@
   },
   {
    "id": "manta-khong-lo",
+   "biome": "open",
    "name": {
     "vi": "Cá đuối manta khổng lồ",
     "en": "Giant oceanic manta ray"
@@ -333,6 +379,31 @@
      "They breathe air through lungs and must come up to the surface to breathe."
     ]
    },
+   "react": [
+    {
+     "kind": "call",
+     "text": {
+      "vi": "Cá heo huýt sáo để báo mình là ai.",
+      "en": "Dolphins whistle to tell others who they are."
+     },
+     "source": {
+      "title": "DOSITS (University of Rhode Island): Bottlenose dolphin",
+      "url": "https://dosits.org/?p=15905"
+     }
+    },
+    {
+     "kind": "roll",
+     "fx": "ring",
+     "text": {
+      "vi": "Cá heo biết thổi vòng bong bóng để chơi.",
+      "en": "Dolphins can blow bubble rings and play with them."
+     },
+     "source": {
+      "title": "Scientific American: Ring bubbles of dolphins",
+      "url": "https://www.scientificamerican.com/article/ring-bubbles-of-dolphins/"
+     }
+    }
+   ],
    "sources": [
     {
      "title": "GBIF Backbone + hạng IUCN: Tursiops truncatus",
@@ -562,6 +633,30 @@
      "They squeeze through small gaps because their bodies have no hard bones."
     ]
    },
+   "react": [
+    {
+     "kind": "color",
+     "text": {
+      "vi": "Bạch tuộc đổi màu da để hoà vào xung quanh.",
+      "en": "The octopus changes its skin colour to blend in."
+     },
+     "source": {
+      "title": "National Geographic: Common octopus",
+      "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/common-octopus"
+     }
+    },
+    {
+     "kind": "ink",
+     "text": {
+      "vi": "Bị đe doạ, nó phun mực đen rồi chuồn mất.",
+      "en": "When threatened, it squirts black ink and escapes."
+     },
+     "source": {
+      "title": "National Geographic: Common octopus",
+      "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/common-octopus"
+     }
+    }
+   ],
    "sources": [
     {
      "title": "GBIF Backbone + hạng IUCN: Octopus vulgaris",
@@ -680,6 +775,7 @@
   },
   {
    "id": "ca-voi-sat-orca",
+   "biome": "open",
    "name": {
     "vi": "Cá voi sát thủ (orca)",
     "en": "Killer whale (orca)"
@@ -738,6 +834,7 @@
   },
   {
    "id": "ca-voi-lung-gu",
+   "biome": "open",
    "name": {
     "vi": "Cá voi lưng gù",
     "en": "Humpback whale"
@@ -801,6 +898,7 @@
   },
   {
    "id": "ca-voi-xanh",
+   "biome": "open",
    "name": {
     "vi": "Cá voi xanh",
     "en": "Blue whale"
@@ -860,6 +958,7 @@
   },
   {
    "id": "hai-cau-weddell",
+   "biome": "polar",
    "name": {
     "vi": "Hải cẩu Weddell",
     "en": "Weddell seal"
@@ -915,6 +1014,7 @@
   },
   {
    "id": "chim-canh-cut-hoang-de",
+   "biome": "polar",
    "name": {
     "vi": "Chim cánh cụt hoàng đế",
     "en": "Emperor penguin"
@@ -938,7 +1038,7 @@
     "vi": "Băng biển Nam Cực",
     "en": "Antarctic sea ice"
    },
-   "iucn": "NT",
+   "iucn": "EN",
    "vnRedList": null,
    "move": "swim",
    "bioluminescent": false,
@@ -961,6 +1061,10 @@
      "url": "https://www.gbif.org/species/2481661"
     },
     {
+     "title": "IUCN 09/04/2026: chim cánh cụt hoàng đế xếp hạng Nguy cấp (EN)",
+     "url": "https://iucn.org/press-release/202604/emperor-penguin-and-antarctic-fur-seal-now-endangered-due-climate-change-iucn"
+    },
+    {
      "title": "WoRMS (AphiaID 225773): Aptenodytes forsteri",
      "url": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=225773"
     },
@@ -973,6 +1077,7 @@
   },
   {
    "id": "chim-canh-cut-adelie",
+   "biome": "polar",
    "name": {
     "vi": "Chim cánh cụt Adélie",
     "en": "Adélie penguin"
@@ -1025,6 +1130,7 @@
   },
   {
    "id": "hai-cau-bao",
+   "biome": "polar",
    "name": {
     "vi": "Hải cẩu báo",
     "en": "Leopard seal"
@@ -1076,6 +1182,7 @@
   },
   {
    "id": "rai-ca-bien",
+   "biome": "temperate",
    "name": {
     "vi": "Rái cá biển",
     "en": "Sea otter"
@@ -1155,7 +1262,9 @@
    "vnRedList": null,
    "move": "crawl",
    "bioluminescent": false,
-   "has3d": false,
+   "has3d": true,
+   "model": "tao-be-khong-lo.glb",
+   "modelNote": {"vi": "Mô hình minh hoạ tảo bẹ khổng lồ (cây non, thu nhỏ).", "en": "Illustrative giant kelp model (a young plant)."},
    "facts": {
     "vi": [
      "Tảo bẹ khổng lồ có thể dài khoảng 45 m và lớn gần nửa mét mỗi ngày.",
@@ -1342,6 +1451,7 @@
   },
   {
    "id": "muc-khong-lo",
+   "kidCalm": true,
    "name": {
     "vi": "Mực khổng lồ",
     "en": "Giant squid"
@@ -1372,12 +1482,12 @@
    "has3d": false,
    "facts": {
     "vi": [
-     "Mực khổng lồ có mắt lớn nhất trong giới động vật, rộng cỡ chiếc đĩa ăn.",
+     "Mắt mực khổng lồ thuộc hàng lớn nhất giới động vật (ngang mực colossal), rộng cỡ chiếc đĩa ăn.",
      "Cho tới 2012 chưa ai quay được nó sống trong môi trường tự nhiên.",
      "Cá nhà táng là một trong số ít kẻ săn nó."
     ],
     "en": [
-     "The giant squid has the largest eyes in the animal kingdom, about dinner-plate size.",
+     "The giant squid's eyes are among the largest in the animal kingdom (rivalled by the colossal squid), about dinner-plate size.",
      "Until 2012 nobody had filmed one alive in its natural habitat.",
      "Sperm whales are one of its few predators."
     ]
@@ -1398,6 +1508,10 @@
     {
      "title": "Nature: giant squid filmed (2013)",
      "url": "https://www.nature.com/articles/nature.2013.12202"
+    },
+    {
+     "title": "Guinness World Records: mắt lớn nhất (largest eye)",
+     "url": "https://www.guinnessworldrecords.com/world-records/70673-largest-eye"
     }
    ],
    "kyLuc": {
@@ -1531,6 +1645,7 @@
   },
   {
    "id": "ca-quy-den",
+   "kidCalm": true,
    "name": {
     "vi": "Cá quỷ đen (cá mặt quỷ)",
     "en": "Black seadevil anglerfish"
@@ -1572,6 +1687,19 @@
      "Its mouth and stomach stretch to swallow big prey."
     ]
    },
+   "react": [
+    {
+     "kind": "glow",
+     "text": {
+      "vi": "Cá cái có cần câu phát sáng nhờ vi khuẩn.",
+      "en": "The female’s glowing lure is lit by bacteria."
+     },
+     "source": {
+      "title": "Cornell Chronicle: anglerfish and glowing bacteria",
+      "url": "https://news.cornell.edu/node/302036"
+     }
+    }
+   ],
    "sources": [
     {
      "title": "GBIF Backbone + hạng IUCN: Melanocetus johnsonii",
@@ -1589,6 +1717,7 @@
   },
   {
    "id": "ca-nuot-chung",
+   "kidCalm": true,
    "name": {
     "vi": "Cá lươn pelican",
     "en": "Pelican eel"
@@ -2018,10 +2147,10 @@
      ]
     }
    },
-   "model": "ca-oc-mariana.glb",
+   "model": "ca-oc-mariana-dung.glb",
    "modelNote": {
-    "vi": "Mô hình minh hoạ: cá ốc Tanaka (Liparis tanakae), quét 3D",
-    "en": "Illustrative model: Tanaka snailfish (Liparis tanakae), 3D scan"
+    "vi": "Mô hình minh hoạ dựng theo mô tả",
+    "en": "Illustrative model, built from the species description"
    }
   },
   {
@@ -2077,10 +2206,10 @@
      "url": "https://www.fishbase.se/summary/Notoliparis-kermadecensis.html"
     }
    ],
-   "model": "ca-oc-kermadec.glb",
+   "model": "ca-oc-kermadec-dung.glb",
    "modelNote": {
-    "vi": "Mô hình minh hoạ: cá ốc Tanaka (Liparis tanakae), quét 3D",
-    "en": "Illustrative model: Tanaka snailfish (Liparis tanakae), 3D scan"
+    "vi": "Mô hình minh hoạ dựng theo mô tả",
+    "en": "Illustrative model, built from the species description"
    }
   },
   {
@@ -2155,6 +2284,8 @@
   },
   {
    "id": "ca-map-trang",
+   "kidCalm": true,
+   "biome": "temperate",
    "name": {
     "vi": "Cá mập trắng",
     "en": "Great white shark"
@@ -2216,6 +2347,7 @@
   },
   {
    "id": "ca-map-chop-den",
+   "kidCalm": true,
    "name": {
     "vi": "Cá mập vây chóp đen",
     "en": "Blacktip reef shark"
@@ -2273,6 +2405,7 @@
   },
   {
    "id": "chim-canh-cut-chau-phi",
+   "biome": "temperate",
    "name": {
     "vi": "Chim cánh cụt châu Phi",
     "en": "African penguin"
@@ -2305,12 +2438,12 @@
    "facts": {
     "vi": [
      "Chim cánh cụt châu Phi chỉ sống ở bờ biển Nam Phi và Namibia.",
-     "Mỗi con có vệt đen hình móng ngựa trên ngực, giống dấu vân tay riêng.",
+     "Mỗi con có một kiểu đốm đen riêng trên ngực, giống dấu vân tay.",
      "Số lượng chúng giảm nhanh nên đang cực kỳ nguy cấp."
     ],
     "en": [
      "African penguins live only along the coasts of South Africa and Namibia.",
-     "Each has a black horseshoe-shaped band on its chest, like a personal fingerprint.",
+     "Each has its own pattern of black spots on its chest, like a personal fingerprint.",
      "Their numbers are falling fast, so they are critically endangered."
     ]
    },
@@ -2330,6 +2463,10 @@
     {
      "title": "BirdLife South Africa / SANCCOB: nâng hạng IUCN lên CR (10/2024)",
      "url": "https://sanccob.co.za/news/african-penguin-newly-classified-as-critically-endangered-as-breeding-pairs-fall-below-10000/"
+    },
+    {
+     "title": "Smithsonian Magazine: cánh cụt châu Phi nhận nhau bằng kiểu đốm ngực",
+     "url": "https://www.smithsonianmag.com/smart-news/african-penguins-tell-each-other-apart-by-their-polka-dot-patterns-180983327/"
     }
    ]
   }

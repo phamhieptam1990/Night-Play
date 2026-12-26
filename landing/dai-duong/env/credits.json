@@ -1,0 +1,134 @@
+[
+ {
+  "id": "ban",
+  "title": "Madrepora hyacinthus",
+  "author": "The Smithsonian Institution",
+  "license": "CC0",
+  "sourceUrl": "https://sketchfab.com/3d-models/madrepora-hyacinthus-5e8f3939400d4753bcb8e4a43819473c",
+  "files": {
+   "hi": "ban.glb",
+   "lo": "ban-lo.glb"
+  },
+  "attribution": "\"Madrepora hyacinthus\" by The Smithsonian Institution (https://sketchfab.com/3d-models/madrepora-hyacinthus-5e8f3939400d4753bcb8e4a43819473c), CC0"
+ },
+ {
+  "id": "canh-hai-ly",
+  "title": "Staghorn Coral",
+  "author": "PixForge",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/staghorn-coral-ede640745c16457a9345ef1fa9e8d4d4",
+  "files": {
+   "hi": "canh-hai-ly.glb",
+   "lo": "canh-hai-ly-lo.glb"
+  },
+  "attribution": "\"Staghorn Coral\" by PixForge (https://sketchfab.com/3d-models/staghorn-coral-ede640745c16457a9345ef1fa9e8d4d4), CC BY 4.0"
+ },
+ {
+  "id": "cat",
+  "title": "coast_sand_01",
+  "author": "Poly Haven",
+  "license": "CC0",
+  "sourceUrl": "https://polyhaven.com/a/coast_sand_01",
+  "files": {
+   "diff": "cat-diff.webp",
+   "nor": "cat-nor.webp"
+  },
+  "attribution": "\"coast_sand_01\" by Poly Haven (https://polyhaven.com/a/coast_sand_01), CC0"
+ },
+ {
+  "id": "da-ran",
+  "title": "coral_ground_02",
+  "author": "Poly Haven",
+  "license": "CC0",
+  "sourceUrl": "https://polyhaven.com/a/coral_ground_02",
+  "files": {
+   "diff": "da-ran-diff.webp",
+   "nor": "da-ran-nor.webp"
+  },
+  "attribution": "\"coral_ground_02\" by Poly Haven (https://polyhaven.com/a/coral_ground_02), CC0"
+ },
+ {
+  "id": "da-vach",
+  "title": "rock_face",
+  "author": "Poly Haven",
+  "license": "CC0",
+  "sourceUrl": "https://polyhaven.com/a/rock_face",
+  "files": {
+   "diff": "da-vach-diff.webp",
+   "nor": "da-vach-nor.webp"
+  },
+  "attribution": "\"rock_face\" by Poly Haven (https://polyhaven.com/a/rock_face), CC0"
+ },
+ {
+  "id": "khoi-nao",
+  "title": "Brain Coral",
+  "author": "RISD Nature Lab",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/brain-coral-43e3045b0b1b4b7f9a35a1584676ee0c",
+  "files": {
+   "hi": "khoi-nao.glb",
+   "lo": "khoi-nao-lo.glb"
+  },
+  "attribution": "\"Brain Coral\" by RISD Nature Lab (https://sketchfab.com/3d-models/brain-coral-43e3045b0b1b4b7f9a35a1584676ee0c), CC BY 4.0"
+ },
+ {
+  "id": "khoi-sao",
+  "title": "Lobed Star Coral / Orbicella annularis",
+  "author": "Patric Lengacher",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/lobed-star-coral-orbicella-annularis-c0cd7232d2d94ffe994fdc2850625fc2",
+  "files": {
+   "hi": "khoi-sao.glb",
+   "lo": "khoi-sao-lo.glb"
+  },
+  "attribution": "\"Lobed Star Coral / Orbicella annularis\" by Patric Lengacher (https://sketchfab.com/3d-models/lobed-star-coral-orbicella-annularis-c0cd7232d2d94ffe994fdc2850625fc2), CC BY 4.0"
+ },
+ {
+  "id": "la",
+  "title": "Thin Leaf Lettuce Coral / Agaricia tenufolia",
+  "author": "Patric Lengacher",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/thin-leaf-lettuce-coral-agaricia-tenufolia-bb8f65f9b13d4070b173f813b7dbe6bc",
+  "files": {
+   "hi": "la.glb",
+   "lo": "la-lo.glb"
+  },
+  "attribution": "\"Thin Leaf Lettuce Coral / Agaricia tenufolia\" by Patric Lengacher (https://sketchfab.com/3d-models/thin-leaf-lettuce-coral-agaricia-tenufolia-bb8f65f9b13d4070b173f813b7dbe6bc), CC BY 4.0"
+ },
+ {
+  "id": "porites",
+  "title": "Porites Coral Reef fast scan",
+  "author": "QQman",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/porites-coral-reef-fast-scan-37d6b19672ee4c1680bb6f373783a1f3",
+  "files": {
+   "hi": "porites.glb",
+   "lo": "porites-lo.glb"
+  },
+  "attribution": "\"Porites Coral Reef fast scan\" by QQman (https://sketchfab.com/3d-models/porites-coral-reef-fast-scan-37d6b19672ee4c1680bb6f373783a1f3), CC BY 4.0"
+ },
+ {
+  "id": "quat",
+  "title": "Fan Coral Cluster Low",
+  "author": "Valery.Li",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/fan-coral-cluster-low-ee315b6063f8472ea4788a75098a2cb5",
+  "files": {
+   "hi": "quat.glb",
+   "lo": "quat-lo.glb"
+  },
+  "attribution": "\"Fan Coral Cluster Low\" by Valery.Li (https://sketchfab.com/3d-models/fan-coral-cluster-low-ee315b6063f8472ea4788a75098a2cb5), CC BY 4.0"
+ },
+ {
+  "id": "sung-huou",
+  "title": "Elkhorn Coral / Acropora palmata",
+  "author": "Patric Lengacher",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/elkhorn-coral-acropora-palmata-ce0fdf05ab8c4a0e94015cf3798cbc45",
+  "files": {
+   "hi": "sung-huou.glb",
+   "lo": "sung-huou-lo.glb"
+  },
+  "attribution": "\"Elkhorn Coral / Acropora palmata\" by Patric Lengacher (https://sketchfab.com/3d-models/elkhorn-coral-acropora-palmata-ce0fdf05ab8c4a0e94015cf3798cbc45), CC BY 4.0"
+ }
+]

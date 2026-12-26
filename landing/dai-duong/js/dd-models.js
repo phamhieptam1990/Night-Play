@@ -5,8 +5,6 @@ import { ZONES, zoneAt } from './dd-zones.js';
 import { aliasOf } from './dd-alias.js';
 
 const BASE = 'models/';
-// cảnh rạn (không phải loài): san hô CC0 + khối rạn, chỉ vùng sáng
-export const DECOR = ['san-ho', 'hai-quy'];
 const OPTS = { 'ca-den-long': { clip: /defualt|default/i }, 'chim-canh-cut': { clip: /swim/i }, 'ca-voi-xanh': { speed: 0.7 } };
 
 export async function createStore() {
@@ -56,7 +54,6 @@ export function modelsFor(species, depth, store) {
   for (const k of [0, 1, -1]) {
     const z = ZONES[zi + k]; if (!z) continue;
     for (const sp of species) { const r = depthRange(sp); if (r.max >= z.from && r.min < z.to) add(aliasOf(sp).model); }
-    if (k === 0 && depth < 200) DECOR.forEach(add);
   }
   if (depth < 450) { add('ca-voi-xanh'); add('tho-lan'); }   // thợ lặn chỉ khi models.json có tho-lan
   if (depth > 40 && depth < 1700) add('sua');   // sứa trôi trang trí vùng chạng vạng

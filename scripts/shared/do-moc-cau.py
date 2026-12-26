@@ -6,7 +6,7 @@
 
 Đọc landing/<trang>/data/narration-<lang>.json; ghi landing/<trang>/audio/<lang>/manifest.json
 {id: {d, m: [[đầu, cuối] mỗi câu], p: [[giữa khoảng lặng trong câu] mỗi câu]}} — cùng dạng giọng mới (audio/ke/).
-Tách câu dùng chung giong_text.sentences (phụ đề: cine-subs.js làm y hệt).
+Tách câu dùng chung giong_text.sentences (phụ đề: engine/cine/kp-cine-subs.js làm y hệt).
 Chọn N-1 khoảng lặng làm ranh câu sao cho độ dài mỗi đoạn khớp số âm tiết của câu. Clip không chắc thì KHÔNG ghi, in ra để xem tay.
 """
 import json, math, os, re, sys
@@ -131,6 +131,9 @@ def main():
             if not os.path.exists(path):
                 continue
             entry, why = measure(path, it["text"], lang, (site, lang, it["id"]) in CHECKED)
+            prev = man.get(it["id"])
+            if not entry and prev and prev.get("ref") and abs(sf.info(path).duration - prev["d"]) < 0.02:
+                entry = prev   # mốc đã xác định bằng do-moc-ref.py cho đúng tệp này
             if entry:
                 man[it["id"]] = entry
             else:

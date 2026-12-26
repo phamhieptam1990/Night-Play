@@ -20,6 +20,16 @@ zones.forEach(z => {
     body += '<ul>' + s.sources.map(x => '<li>' + link(x) + '</li>').join('') + '</ul></div>\n';
   });
 });
+// ghi công mô hình 3D và ảnh (loài chưa có mô hình)
+const models = rd('models/models.json'), photos = rd('data/photos.json');
+const names = Object.fromEntries(sp.map((s) => [s.id, s.name.vi]));
+const cred = (id, o) => '<li><b>' + esc(names[id]) + ':</b> “' + esc(o.title) + '” — ' + esc(o.author) + ', ' + esc(o.license) + '. ' + link({ url: o.sourceUrl, title: 'nguồn' })
+  + (o.note ? ' ' + esc(o.note) : '') + (o.modified ? ' Đã chỉnh sửa.' : '')
+  + (o.reference ? ' Ảnh tham khảo màu: “' + esc(o.reference.title) + '” — ' + esc(o.reference.author) + ', ' + esc(o.reference.license) + '. '
+    + link({ url: o.reference.sourceUrl, title: 'ảnh' }) : '') + '</li>';
+body += '<h2>Mô hình 3D</h2>\n<ul>' + models.filter((m) => names[m.speciesId]).map((m) => cred(m.speciesId, m)).join('\n') + '</ul>\n';
+body += '<h2>Ảnh thật</h2>\n<p class="mut">Loài chưa có mô hình 3D đúng thì không đưa vào cảnh; thẻ loài dùng ảnh từ Wikimedia Commons (đã thu nhỏ).</p>\n<ul>'
+  + Object.entries(photos).map(([id, p]) => cred(id, p)).join('\n') + '</ul>\n';
 const nvn = sp.filter(s => s.region === 'vn').length;
 const html = `<!DOCTYPE html>
 <html lang="vi">
@@ -46,6 +56,7 @@ const html = `<!DOCTYPE html>
 <li>Vườn quốc gia chỉ ghi khi loài thật sự được ghi nhận ở đó.</li>
 <li>Âm thanh: chỉ CC0, phạm vi công cộng, CC BY, CC BY-SA; từng bản ghi có tác giả và giấy phép trong <code>audio/sounds.json</code>. Linh vật Cu Li Con do dự án tự vẽ (<code>img/NGUON.md</code>).</li>
 <li>Hoạt ảnh động vật chỉ là mô phỏng.</li>
+<li>Cảnh rừng 3D (vỏ cây, đất, lá, dương xỉ, khúc gỗ, đá rêu) dùng bản quét CC0 của <a href="https://polyhaven.com" rel="noopener">Poly Haven</a> và <a href="https://ambientcg.com" rel="noopener">ambientCG</a>; là rừng minh hoạ, không phải một khu rừng cụ thể.</li>
 </ul>
 </div>
 ${body}

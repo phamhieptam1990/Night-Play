@@ -40,6 +40,10 @@
    "vnRedList": null,
    "has3d": true,
    "model": "giun-dat-lumbricus.glb",
+   "modelNote": {
+     "vi": "Mô hình tự dựng theo ảnh thật.",
+     "en": "Modelled by us after real photographs."
+   },
    "sound": null,
    "facts": {
     "vi": [
@@ -100,8 +104,12 @@
    "relative": null,
    "iucn": "NE",
    "vnRedList": null,
-   "has3d": false,
-   "model": null,
+   "has3d": true,
+   "model": "giun-que.glb",
+   "modelNote": {
+     "vi": "Mô hình tự dựng theo ảnh thật.",
+     "en": "Modelled by us after real photographs."
+   },
    "sound": null,
    "facts": {
     "vi": [
@@ -276,8 +284,12 @@
    "relative": null,
    "iucn": "NE",
    "vnRedList": null,
-   "has3d": false,
-   "model": null,
+   "has3d": true,
+   "model": "kien-lua-nhiet-doi.glb",
+   "modelNote": {
+     "vi": "Mô hình kiến lửa đỏ (Solenopsis invicta), cùng chi.",
+     "en": "A red imported fire ant model (Solenopsis invicta), same genus."
+   },
    "sound": null,
    "facts": {
     "vi": [
@@ -563,8 +575,9 @@
    },
    "iucn": "LC",
    "vnRedList": null,
-   "has3d": false,
-   "model": null,
+   "has3d": true,
+   "model": "cho-dong-co.glb",
+   "modelNote": {"vi": "Mô hình cầy thảo nguyên (đúng nhóm loài), giữ một tư thế đứng.", "en": "Prairie dog model, held in a standing pose."},
    "sound": null,
    "facts": {
     "vi": [
@@ -808,8 +821,8 @@
    },
    "iucn": "EN",
    "vnRedList": null,
-   "has3d": false,
-   "model": null,
+   "has3d": true,
+   "model": "tho-chau-au.glb",
    "sound": null,
    "facts": {
     "vi": [
@@ -936,8 +949,9 @@
    },
    "iucn": "CR",
    "vnRedList": null,
-   "has3d": false,
-   "model": null,
+   "has3d": true,
+   "model": "te-te-java.glb",
+   "modelNote": {"vi": "Mô hình minh hoạ tê tê (không riêng loài Java), dùng lại từ Rừng Xanh", "en": "Illustrative pangolin model (not specifically the Sunda pangolin), reused from the Rainforest"},
    "sound": null,
    "facts": {
     "vi": [
@@ -1137,8 +1151,8 @@
    },
    "iucn": "NE",
    "vnRedList": null,
-   "has3d": false,
-   "model": null,
+   "has3d": true,
+   "model": "de-dui.glb",
    "sound": null,
    "facts": {
     "vi": [
@@ -1199,8 +1213,9 @@
    "relative": null,
    "iucn": "LC",
    "vnRedList": null,
-   "has3d": false,
-   "model": null,
+   "has3d": true,
+   "model": "doi-nep-mui.glb",
+   "modelNote": {"vi": "Dựng từ mô hình dơi muỗi (khác họ), chỉnh tai, mũi, cánh và màu lông.", "en": "Built from a small vesper bat model (another family), ears, nose, wings and fur changed."},
    "sound": null,
    "facts": {
     "vi": [
@@ -1261,8 +1276,9 @@
    "relative": null,
    "iucn": "VU",
    "vnRedList": null,
-   "has3d": false,
-   "model": null,
+   "has3d": true,
+   "model": "doi-canh-dai.glb",
+   "modelNote": {"vi": "Dựng từ mô hình dơi muỗi (khác họ), chỉnh tai, mũi, cánh và màu lông.", "en": "Built from a small vesper bat model (another family), ears, nose, wings and fur changed."},
    "sound": null,
    "facts": {
     "vi": [
@@ -1323,8 +1339,9 @@
    "relative": null,
    "iucn": "LC",
    "vnRedList": null,
-   "has3d": false,
-   "model": null,
+   "has3d": true,
+   "model": "doi-duoi-tu-do.glb",
+   "modelNote": {"vi": "Dựng từ mô hình dơi muỗi (khác họ), chỉnh tai, mũi, cánh và màu lông.", "en": "Built from a small vesper bat model (another family), ears, nose, wings and fur changed."},
    "sound": null,
    "facts": {
     "vi": [
@@ -1405,8 +1422,9 @@
    "relative": null,
    "iucn": "LC",
    "vnRedList": null,
-   "has3d": false,
-   "model": null,
+   "has3d": true,
+   "model": "doi-stoliczka.glb",
+   "modelNote": {"vi": "Dựng từ mô hình dơi muỗi (khác họ), chỉnh tai, mũi, cánh và màu lông.", "en": "Built from a small vesper bat model (another family), ears, nose, wings and fur changed."},
    "sound": null,
    "facts": {
     "vi": [
@@ -1542,8 +1560,9 @@
    },
    "iucn": "LC",
    "vnRedList": null,
-   "has3d": false,
-   "model": null,
+   "has3d": true,
+   "model": "ca-mu-mexico.glb",
+   "modelNote": {"vi": "Dựng từ mô hình cá neon (cùng họ), bỏ mắt và đổi màu.", "en": "Built from a neon tetra model (same family), eyes removed and repainted."},
    "sound": null,
    "facts": {
     "vi": [
@@ -1610,8 +1629,9 @@
    },
    "iucn": "VU",
    "vnRedList": null,
-   "has3d": false,
-   "model": null,
+   "has3d": true,
+   "model": "olm.glb",
+   "modelNote": {"vi": "Dựng từ mô hình kỳ giông Mexico (khác họ), kéo dài thân, đổi màu da.", "en": "Built from an axolotl model (a different family), body lengthened and repainted."},
    "sound": null,
    "facts": {
     "vi": [
@@ -1690,8 +1710,9 @@
    },
    "iucn": "NE",
    "vnRedList": null,
-   "has3d": false,
-   "model": null,
+   "has3d": true,
+   "model": "nhen-hang.glb",
+   "modelNote": {"vi": "Dựng từ bản quét nhện vàng (họ gần), chỉnh bụng và màu.", "en": "Built from a golden orb weaver scan, a related spider, abdomen and colours changed."},
    "sound": null,
    "facts": {
     "vi": [
@@ -1835,8 +1856,9 @@
    },
    "iucn": "LC",
    "vnRedList": null,
-   "has3d": false,
-   "model": null,
+   "has3d": true,
+   "model": "yen-hang.glb",
+   "modelNote": {"vi": "Dựng từ mô hình chim sẻ (khác bộ), chỉnh cánh, đuôi và màu lông.", "en": "Built from a sparrow model (another order), wings, tail and plumage changed."},
    "sound": null,
    "facts": {
     "vi": [
@@ -2028,8 +2050,9 @@
    },
    "iucn": "CR",
    "vnRedList": null,
-   "has3d": false,
-   "model": null,
+   "has3d": true,
+   "model": "kyong-mu-texas.glb",
+   "modelNote": {"vi": "Dựng từ mô hình kỳ giông Mexico (khác họ), chỉnh dáng và màu da.", "en": "Built from an axolotl model (a different family), re-shaped and repainted."},
    "sound": null,
    "facts": {
     "vi": [

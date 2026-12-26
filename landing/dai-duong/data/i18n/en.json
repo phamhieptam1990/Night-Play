@@ -8,7 +8,8 @@
   "dive": "Dive",
   "species": "Species",
   "journal": "Journal",
-  "settings": "Settings"
+  "settings": "Settings",
+    "home": "Back to home"
  },
  "group": {
   "ca-rạn": "Reef fish",
@@ -38,6 +39,8 @@
   "noData": "Could not load species data."
  },
  "dd": {
+    "who": {"title": "Who is exploring?", "note": "You can change this any time in Settings.", "kid": "Little one", "kidSub": "Short words, softer sounds, brighter deep", "adult": "Student or grown-up", "adultSub": "Full narration, the sea as it is"}, "music": "Background music", "musicOff": "Music off", "musicNote": "Music by Kevin MacLeod (incompetech.com), CC BY 4.0 licence.", "volume": "Volume", "vol": {"music": "Music", "sea": "Sea sounds", "voice": "Narration"},
+    "mascotGuide": "Your guide tells you about this zone",
   "narr": "Listen to the story",
   "narrStop": "Stop the story",
   "compare": "Size comparison",
@@ -47,12 +50,40 @@
   "soundStop": "Stop",
   "credits": "Credits",
   "model3d": "3D model",
+  "photoOnly": "A real photograph; there is no 3D model yet.",
   "audio": "Audio",
   "ambient": "Coral reef ambience",
   "ambientNote": "Snapping shrimp and reef fish in the sunlit zone.",
-  "debug": "Triangles"
+  "debug": "Triangles",
+  "react": {"watch": "Watch film", "hello": "Say hello", "helloName": "Say hello to {name}", "note": "In the real sea, we only look, okay?"},
+  "cine": {
+   "subs": "Narration subtitles",
+   "sub2": "Second subtitle line (translation)",
+   "label": "Film about {name}",
+   "back": "Back to the ocean",
+   "info": "Info",
+   "prev": "Previous species",
+   "next": "Next species",
+   "stop": "Stop",
+   "again": "Replay",
+   "listen": "Narration",
+   "real": "Real sound",
+   "mute": "Mute narration",
+   "iucn": "IUCN status",
+   "dive": "Diving to {m} m",
+   "photo": "Photo: {who}, {lic}, Wikimedia Commons",
+   "photoLabel": "Photograph"
+  },
+  "creditsRow": "Sources and licences",
+  "creditsEnv": "Sea floor",
+  "source": "Source",
+  "creditsNote": "Models and photos were resized, simplified or converted for fast loading.",
+  "title": {
+   "ocean": "The Ocean"
+  }
  },
  "settings": {
-  "themeNote": "The 3D scene follows the water zone; light/dark only affects cards and bars."
+  "themeNote": "Light, Dark and Glass only change cards, bars and buttons; the 3D scene follows the water zone.",
+  "themeGlass": "Glass"
  }
 }

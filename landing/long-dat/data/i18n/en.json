@@ -8,7 +8,8 @@
   "dive": "Explore",
   "species": "Species",
   "journal": "Journal",
-  "settings": "Settings"
+  "settings": "Settings",
+    "home": "Back to home"
  },
  "group": {
   "giun": "Worms",
@@ -50,6 +51,9 @@
   "empty": "No species data yet."
  },
  "ld": {
+    "cine": {"label": "Film about {name}", "back": "Back underground", "info": "Info", "prev": "Previous species", "next": "Next species", "stop": "Stop", "again": "Play again", "listen": "Narration", "real": "Real sound", "mute": "Mute narration", "photo": "Photo: {who}, {lic}", "photoLabel": "Photo", "crawl": "Crawling down to {m}", "back_in_time": "Back to the {period}", "recon": "Reconstruction", "fossil": "Fossil in the rock", "realBone": "Real fossil bone", "toBone": "See the fossil", "toRecon": "Reconstruct", "boneCap": "Real fossil · {who}, {lic}", "pill": "Watch: {name}", "pillTitle": "Watch a film"},
+    "photo": "Photo",
+    "photoAlt": "Photo of {name}",
   "maUnit": "million years",
   "eraTile": "Period",
   "hudLabel": "Figures at this depth",
@@ -101,7 +105,7 @@
   "adapt": "Adapted to darkness",
   "relative": "Surface relative",
   "seeNest": "See the nest cross-section",
-  "noModel": "A simple illustrative shape, not an exact model of this species.",
+  "noModel": "There is no accurate 3D model of this species yet, so it does not appear in the 3D scene.",
   "credits": "Credits",
   "model3d": "3D model",
   "audio": "Audio",

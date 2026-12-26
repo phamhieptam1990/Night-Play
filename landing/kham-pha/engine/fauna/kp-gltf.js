@@ -53,6 +53,7 @@ export function makeModel(gltf, opts = {}) {
       gltf.scene.traverse((o) => {
         if (!o.isMesh) return;
         o.geometry.dispose();
+        o.skeleton?.dispose();   // boneTexture của lưới có xương: không giải phóng thì mỗi lần mở–đóng tốn thêm một ảnh GPU
         for (const m of [].concat(o.material)) { for (const v of Object.values(m)) if (v && v.isTexture) v.dispose(); m.dispose(); }
       });
     }

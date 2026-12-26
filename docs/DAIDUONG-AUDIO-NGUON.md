@@ -23,3 +23,16 @@ Xác minh: các tệp Commons đã đối chiếu `extmetadata` (LicenseShortNam
 - Tiếng tôm gõ thuần: EurekAlert/WHOI ghi bản quyền, Audioboom không ghi giấy phép, bỏ.
 - Miệng phun thủy nhiệt: không tìm được bản ghi tự do.
 - Cá voi xanh PMEL `NETS_bluWhale.wav`: phổ chỉ có tiếng ù thấp, nghe kém.
+
+## Nhạc nền
+Cả 5 bài của **Kevin MacLeod** (incompetech.com), giấy phép **CC BY 4.0** (bắt buộc ghi công; hiện trong Cài đặt > Ghi công và dưới danh sách bài). https://creativecommons.org/licenses/by/4.0/
+Đã sửa: cân độ to (đích phát -23.0 LUFS = mức trong tệp x gain), cắt lặng đầu/cuối, nén mp3 80 kbps. Sinh lại: `tts-server/.venv/bin/python scripts/daiduong/build-music.py <thư mục mp3 gốc>`.
+Mặc định Overheat; chế độ bé mặc định Carefree. Nối vòng chồng mờ 4 s.
+
+| Bài | Tệp (audio/nhac/) | ISRC | LUFS gốc -> tệp | gain |
+|---|---|---|---|---|
+| Overheat | overheat.mp3 | USUAN1100477 | -15.2 -> -19.0 | 0.631 |
+| Carefree | carefree.mp3 | USUAN1400037 | -20.3 -> -19.0 | 0.631 |
+| Enchanted Journey | enchanted-journey.mp3 | USUAN1100799 | -18.3 -> -19.0 | 0.631 |
+| Reawakening | reawakening.mp3 | USUAN1400017 | -35.2 -> -19.0 | 0.632 |
+| Melodie Victoria | melodie-victoria.mp3 | USUAN1100819 | -11.5 -> -19.0 | 0.631 |

@@ -248,6 +248,24 @@
    "file": "audio/en/sp-choc-nui-alpine.mp3"
   },
   {
+   "id": "sp-buom-phuong-polytes",
+   "text": "Around the flower beds in a garden, a common Mormon butterfly is fluttering about in search of nectar. The females come in several different outfits, and one of them copies a butterfly that tastes bad, so that birds leave it alone. A caterpillar munching a lemon or orange leaf might just be one of these butterflies in the making.",
+   "doan": 1,
+   "file": "audio/en/sp-buom-phuong-polytes.mp3"
+  },
+  {
+   "id": "sp-buom-phuong-agamemnon",
+   "text": "Whoosh, a pair of black wings sprinkled with bright green spots has just flown past. The tailed jay is a quick flier, so the best moment to admire it is when it settles on damp mud to take a drink. As a caterpillar it eats leaves from the custard apple family, and only as a butterfly does it move on to nectar.",
+   "doan": 1,
+   "file": "audio/en/sp-buom-phuong-agamemnon.mp3"
+  },
+  {
+   "id": "sp-choat-lon-mo-vang",
+   "text": "In winter, when the tide draws back at Xuan Thuy, a shorebird wades across the mudflat looking for crustaceans and worms. This is Nordmann's greenshank, with a pale bill that curves slightly upward. It breeds far away in the Russian Far East before flying down here, and so few remain that these flats are well worth protecting.",
+   "doan": 1,
+   "file": "audio/en/sp-choat-lon-mo-vang.mp3"
+  },
+  {
    "id": "kid-intro",
    "text": "Hi there! Today we fly up into the sky. The higher we go, the colder it gets. You will meet butterflies, birds and even bats. Let us fly!",
    "file": "audio/en/kid-intro.mp3"

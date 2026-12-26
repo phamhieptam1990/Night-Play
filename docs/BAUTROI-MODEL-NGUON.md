@@ -32,3 +32,11 @@ URL nguồn: trường `sourceUrl` trong models.json.
 
 ## Còn thiếu
 đại bàng vàng (không có bản bay đẹp), sếu (đầu đỏ / Sarus), choắt/chim lội, nhàn biển Bắc Cực (dùng mòng biển tạm), én/yến, bồ nông, cú mèo, hải âu lớn (chỉ có mòng biển lượn low-poly), đại bàng đầu trắng dùng đúng loài. Mây/vật cảnh: chưa tìm. Bướm vua + chim ruồi + dơi quạ có animation đúng loài.
+
+## Đợt điện ảnh T1 (2026-12-24)
+
+- `chuon-chuon`: đổi sang bản quét CC0 Pantala flavescens (ffish.asia / floraZia.com), đúng loài chuồn chuồn ngô.
+- Thêm `boi-ca` (Pigcraft, CC BY 4.0), `ca-chuon` (brio_blender, CC BY 4.0), `qua-den` (David Clowes, CC BY 4.0; tô mỏ vàng chân đỏ làm quạ núi mỏ vàng).
+- `boi-ca.glb` KHÔNG dựng lại bằng build-models.js (giảm lưới thường làm vỡ hình): tải gốc rồi chạy `scripts/bautroi/bake-color.js <vào> landing/bau-troi/models/boi-ca.glb 28000`.
+- Chim sẻ, ngỗng đầu sọc, nhạn biển, quạ núi được tô lại màu lúc chạy (`landing/bau-troi/js/bt-paint.js`) trên mô hình họ hàng gần.
+

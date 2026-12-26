@@ -25,6 +25,13 @@ html[data-kp-card="1"] .rx-region { visibility: hidden; }
   background: var(--material); color: var(--label); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); font-size: .882rem; line-height: 1.35; text-align: center;
     pointer-events: none; }
 .rx-empty[hidden] { display: none; }
+.rx-empty p { margin: 0; }
+@media (max-width: 600px) and (orientation: portrait) { .rx-empty, .rx-empty:has(.rx-photo-pill) { max-width: calc(100vw - 196px); min-width: 180px; } }
+.rx-empty:has(.rx-photo-pill) { pointer-events: auto; padding: 4px; width: max-content; }
+.rx-empty:has(.rx-photo-pill) p { padding: 4px 8px 6px; }
+.rx-photo-pill { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 44px; padding: 6px 14px; border: 0; border-radius: 12px; background: var(--fill);
+  color: var(--label); font: inherit; font-weight: 600; cursor: pointer; }
+.rx-photo-pill .kp-ic { display: inline-flex; width: 18px; height: 18px; flex: none; } .rx-photo-pill .kp-ic svg { width: 100%; height: 100%; }
 html[data-kp-card="1"] .rx-empty { display: none; }
 @media (orientation: landscape) and (max-height: 500px), (min-width: 900px) and (min-height: 501px) {
   html[data-kp-card="1"] .rx-top { right: calc(min(46vw, 400px) + 78px); }

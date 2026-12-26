@@ -119,8 +119,8 @@
       },
       "iucn": "NE",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "buom-phuong-polytes.glb",
       "sound": null,
       "facts": {
         "vi": [
@@ -177,8 +177,12 @@
       },
       "iucn": "NE",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "buom-phuong-agamemnon.glb",
+      "modelNote": {
+        "vi": "Cánh cắt từ ảnh thật của Atanu Bose (CC BY-SA 4.0), thân và chân từ bản quét bướm cùng chi (Graphium doson).",
+        "en": "Wings cut from a photograph by Atanu Bose (CC BY-SA 4.0); body and legs from a scan of a related butterfly (Graphium doson)."
+      },
       "sound": null,
       "facts": {
         "vi": [
@@ -280,10 +284,6 @@
             "url": "https://www.frontiersin.org/articles/10.3389/fevo.2021.698128/full"
           }
         ]
-      },
-      "modelNote": {
-        "vi": "Mô hình minh hoạ: chuồn chuồn chúa (Anax), cùng bộ chuồn chuồn.",
-        "en": "Illustrative model: Anax emperor dragonfly, same order."
       }
     },
     {
@@ -444,8 +444,8 @@
       },
       "iucn": "LC",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "boi-ca.glb",
       "sound": null,
       "facts": {
         "vi": [
@@ -502,8 +502,8 @@
       },
       "iucn": "LC",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "ca-chuon.glb",
       "sound": null,
       "facts": {
         "vi": [
@@ -528,6 +528,10 @@
       "gliderNote": {
         "vi": "Loài lượn, không bay chủ động",
         "en": "A glider, not powered flight"
+      },
+      "modelNote": {
+        "vi": "Mô hình minh hoạ: cá chuồn (cùng họ Exocoetidae).",
+        "en": "Illustrative model: a flying fish (family Exocoetidae)."
       }
     },
     {
@@ -626,8 +630,9 @@
       },
       "iucn": "LC",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "en-nha.glb",
+      "modelNote": {"vi": "Dựng từ mô hình chim sẻ (cùng bộ Sẻ), chỉnh cánh, đuôi và màu lông.", "en": "Built from a sparrow model (same order, songbirds), wings, tail and plumage changed."},
       "sound": null,
       "facts": {
         "vi": [
@@ -701,8 +706,9 @@
       },
       "iucn": "LC",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "yen-hang.glb",
+      "modelNote": {"vi": "Dựng từ mô hình chim sẻ (khác bộ), chỉnh cánh, đuôi và màu lông.", "en": "Built from a sparrow model (another order), wings, tail and plumage changed."},
       "sound": null,
       "facts": {
         "vi": [
@@ -759,8 +765,9 @@
       },
       "iucn": "LC",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "yen-himalaya.glb",
+      "modelNote": {"vi": "Dựng từ mô hình chim sẻ (khác bộ), chỉnh cánh, đuôi và màu lông.", "en": "Built from a sparrow model (another order), wings, tail and plumage changed."},
       "sound": null,
       "facts": {
         "vi": [
@@ -841,8 +848,8 @@
         }
       ],
       "modelNote": {
-        "vi": "Mô hình minh hoạ: sẻ hót (Melospiza melodia), họ hàng chim sẻ.",
-        "en": "Illustrative model: song sparrow (Melospiza melodia), a sparrow relative."
+        "vi": "Mô hình minh hoạ: sẻ hót (họ hàng), tô lại theo màu sẻ cây.",
+        "en": "Illustrative model: a song sparrow (relative) repainted as a tree sparrow."
       }
     },
     {
@@ -1004,7 +1011,8 @@
       "iucn": "LC",
       "vnRedList": null,
       "has3d": true,
-      "model": "doi-muoi.glb",
+      "model": "doi-la-mui-lon.glb",
+      "modelNote": {"vi": "Dựng từ mô hình dơi muỗi (khác họ), chỉnh tai, mũi, cánh và màu lông.", "en": "Built from a small vesper bat model (another family), ears, nose, wings and fur changed."},
       "sound": null,
       "facts": {
         "vi": [
@@ -1025,11 +1033,7 @@
           "title": "IUCN Red List (tìm theo tên khoa học): Hipposideros armiger",
           "url": "https://www.iucnredlist.org/search?query=Hipposideros%20armiger"
         }
-      ],
-      "modelNote": {
-        "vi": "Mô hình minh hoạ: dơi nâu nhỏ, mô hình dơi côn trùng chung.",
-        "en": "Illustrative model: a small brown bat, generic insect-bat model."
-      }
+      ]
     },
     {
       "id": "doi-duoi-tu-do",
@@ -1066,7 +1070,8 @@
       "iucn": "LC",
       "vnRedList": null,
       "has3d": true,
-      "model": "doi-muoi.glb",
+      "model": "doi-duoi-tu-do.glb",
+      "modelNote": {"vi": "Dựng từ mô hình dơi muỗi (khác họ), chỉnh tai, mũi, cánh và màu lông.", "en": "Built from a small vesper bat model (another family), ears, nose, wings and fur changed."},
       "sound": null,
       "facts": {
         "vi": [
@@ -1104,10 +1109,6 @@
           }
         ],
         "kmh": 160
-      },
-      "modelNote": {
-        "vi": "Mô hình minh hoạ: dơi nâu nhỏ, mô hình dơi côn trùng chung.",
-        "en": "Illustrative model: a small brown bat, generic insect-bat model."
       }
     },
     {
@@ -1144,8 +1145,9 @@
       },
       "iucn": "LC",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "yen-thuong.glb",
+      "modelNote": {"vi": "Dựng từ mô hình chim sẻ (khác bộ), chỉnh cánh, đuôi và màu lông.", "en": "Built from a sparrow model (another order), wings, tail and plumage changed."},
       "sound": null,
       "facts": {
         "vi": [
@@ -1218,8 +1220,9 @@
       },
       "iucn": "VU",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "hai-au-lon.glb",
+      "modelNote": {"vi": "Dựng từ mô hình mòng biển (khác bộ), kéo dài cánh, chỉnh mỏ và màu lông.", "en": "Built from a gull model (another order), longer wings, bill and plumage changed."},
       "sound": null,
       "facts": {
         "vi": [
@@ -1349,8 +1352,8 @@
         ]
       },
       "modelNote": {
-        "vi": "Mô hình minh hoạ: mòng biển, cùng bộ với nhạn biển.",
-        "en": "Illustrative model: a gull, same order as the tern."
+        "vi": "Mô hình minh hoạ: mòng biển (cùng họ), tô mũ đen mỏ đỏ theo nhạn biển Bắc Cực.",
+        "en": "Illustrative model: a gull (same family) painted with the Arctic tern's black cap and red bill."
       }
     },
     {
@@ -1387,8 +1390,12 @@
       },
       "iucn": "LC",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "soc-bay-lon.glb",
+      "modelNote": {
+        "vi": "Mô hình xấp xỉ: sóc bay nhỏ Bắc Mỹ (sóc bay lớn to hơn, sẫm hơn).",
+        "en": "Approximate model: a small North American flying squirrel (the giant species is larger and darker)."
+      },
       "sound": null,
       "facts": {
         "vi": [
@@ -1449,8 +1456,16 @@
       },
       "iucn": "LC",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "co-trang.glb",
+      "modelNote": {
+        "vi": "Mô hình cò trắng lớn (đúng loài), tư thế đứng.",
+        "en": "Great egret model (same species), standing."
+      },
+      "stand": {
+        "yaw": 2.6,
+        "water": 0.17
+      },
       "sound": null,
       "facts": {
         "vi": [
@@ -1508,7 +1523,11 @@
       "iucn": "LC",
       "vnRedList": null,
       "has3d": true,
-      "model": "dai-bang-dau-trang.glb",
+      "model": "dai-bang-bien-bung-trang.glb",
+      "modelNote": {
+        "vi": "Dựng từ mô hình đại bàng cùng nhóm (họ gần), tô theo màu đại bàng biển bụng trắng.",
+        "en": "Built from a related eagle model, coloured as a white-bellied sea eagle."
+      },
       "sound": null,
       "facts": {
         "vi": [
@@ -1529,11 +1548,7 @@
           "title": "IUCN Red List (tìm theo tên khoa học): Haliaeetus leucogaster",
           "url": "https://www.iucnredlist.org/search?query=Haliaeetus%20leucogaster"
         }
-      ],
-      "modelNote": {
-        "vi": "Mô hình minh hoạ: đại bàng đầu trắng (Haliaeetus), cùng chi.",
-        "en": "Illustrative model: bald eagle (Haliaeetus), same genus."
-      }
+      ]
     },
     {
       "id": "cat-lon",
@@ -1654,7 +1669,8 @@
       "iucn": "LC",
       "vnRedList": null,
       "has3d": true,
-      "model": "dieu-hau-duoi-do.glb",
+      "model": "dieu-hau-den.glb",
+      "modelNote": {"vi": "Dựng từ mô hình đại bàng (cùng họ), vẽ lại màu lông và chỉnh dáng.", "en": "Built from an eagle model (same family), repainted and re-shaped."},
       "sound": null,
       "facts": {
         "vi": [
@@ -1675,11 +1691,7 @@
           "title": "IUCN Red List (tìm theo tên khoa học): Milvus migrans",
           "url": "https://www.iucnredlist.org/search?query=Milvus%20migrans"
         }
-      ],
-      "modelNote": {
-        "vi": "Mô hình minh hoạ: diều hâu đuôi đỏ (Buteo jamaicensis), họ hàng diều.",
-        "en": "Illustrative model: red-tailed hawk (Buteo jamaicensis), a kite relative."
-      }
+      ]
     },
     {
       "id": "dai-bang-dau-trang",
@@ -1773,8 +1785,12 @@
       },
       "iucn": "LC",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "ken-ken-griffon.glb",
+      "modelNote": {
+        "vi": "Dựng từ mô hình thần ưng Andes (khác họ), vẽ lại màu lông và chỉnh dáng lượn.",
+        "en": "Built from an Andean condor model (a different family), repainted and re-posed."
+      },
       "sound": null,
       "facts": {
         "vi": [
@@ -1831,8 +1847,12 @@
       },
       "iucn": "VU",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "sau-dau-do.glb",
+      "modelNote": {
+        "vi": "Dựng từ mô hình sếu trắng Bắc Mỹ (họ gần), tô theo màu sếu đầu đỏ.",
+        "en": "Built from a whooping crane model (a relative), coloured as a sarus crane."
+      },
       "sound": null,
       "facts": {
         "vi": [
@@ -1859,11 +1879,7 @@
           "title": "VietnamPlus: Only 11 sarus cranes spotted at Tram Chim National Park",
           "url": "https://en.vietnamplus.vn/only-11-sarus-cranes-spotted-at-tram-chim-national-park-post135120.vnp"
         }
-      ],
-      "modelNote": {
-        "vi": "Mô hình minh hoạ (loài gần): ngỗng Canada, dùng chung cho đàn chữ V; không phải sếu đầu đỏ.",
-        "en": "Illustrative model (related bird): a Canada goose, shared by V-formation flocks; not the red-crowned crane."
-      }
+      ]
     },
     {
       "id": "co-thia-mat-den",
@@ -1899,8 +1915,16 @@
       },
       "iucn": "VU",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "co-thia-mat-den.glb",
+      "modelNote": {
+        "vi": "Dựng từ mô hình cò thìa hồng (cùng chi Platalea), họ gần.",
+        "en": "Built from a model of a close relative: the roseate spoonbill (same genus Platalea)."
+      },
+      "stand": {
+        "yaw": 0,
+        "water": 0.08
+      },
       "sound": null,
       "facts": {
         "vi": [
@@ -1982,8 +2006,9 @@
       },
       "iucn": "NT",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "choat-moi-thang-duoi-van.glb",
+      "stand": {"yaw": 2.6, "water": 0.15},
       "sound": null,
       "facts": {
         "vi": [
@@ -2047,10 +2072,7 @@
           }
         ]
       },
-      "modelNote": {
-        "vi": "Mô hình minh hoạ (loài gần): ngỗng Canada, dùng chung cho đàn chữ V; không phải choắt mỏ thẳng đuôi vằn.",
-        "en": "Illustrative model (related bird): a Canada goose, shared by V-formation flocks; not the bar-tailed godwit."
-      }
+      "modelNote": {"vi": "Bản quét mẫu vật đúng loài (Bảo tàng Auckland), tô lại màu lông.", "en": "Scan of the same species (Auckland Museum), repainted."}
     },
     {
       "id": "choat-lon-mo-vang",
@@ -2086,8 +2108,10 @@
       },
       "iucn": "EN",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "choat-lon-mo-vang.glb",
+      "modelNote": {"vi": "Dựng từ bản quét choắt mỏ thẳng (họ gần), chỉnh mỏ, chân, màu lông.", "en": "Built from a bar-tailed godwit scan (close relative), bill, legs and plumage changed."},
+      "stand": {"yaw": 2.6, "water": 0.11},
       "sound": null,
       "facts": {
         "vi": [
@@ -2148,8 +2172,10 @@
       },
       "iucn": "CR",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "re-mo-thia.glb",
+      "modelNote": {"vi": "Dựng từ bản quét choắt mỏ thẳng (họ gần), chỉnh mỏ, chân, màu lông.", "en": "Built from a bar-tailed godwit scan (close relative), bill, legs and plumage changed."},
+      "stand": {"yaw": 2.6, "water": 0.08},
       "sound": null,
       "facts": {
         "vi": [
@@ -2255,8 +2281,8 @@
         ]
       },
       "modelNote": {
-        "vi": "Mô hình minh hoạ: ngỗng Canada, họ hàng ngỗng đầu sọc.",
-        "en": "Illustrative model: Canada goose, a bar-headed goose relative."
+        "vi": "Mô hình minh hoạ: ngỗng Canada (họ hàng), tô lại theo màu ngỗng đầu sọc.",
+        "en": "Illustrative model: a Canada goose (close relative) repainted as a bar-headed goose."
       }
     },
     {
@@ -2293,8 +2319,12 @@
       },
       "iucn": "LC",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "seu-co-dau.glb",
+      "modelNote": {
+        "vi": "Dựng từ mô hình sếu trắng Bắc Mỹ, họ gần, vẽ lại màu lông.",
+        "en": "Built from a whooping crane model, a close relative, repainted."
+      },
       "sound": null,
       "facts": {
         "vi": [
@@ -2336,10 +2366,6 @@
             "url": "https://www.himalayanclub.org/hj/55/1/cranes-that-cross-the-himalaya/"
           }
         ]
-      },
-      "modelNote": {
-        "vi": "Mô hình minh hoạ (loài gần): ngỗng Canada, dùng chung cho đàn chữ V; không phải sếu cô dâu.",
-        "en": "Illustrative model (related bird): a Canada goose, shared by V-formation flocks; not the demoiselle crane."
       }
     },
     {
@@ -2376,8 +2402,12 @@
       },
       "iucn": "NT",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "ken-ken-himalaya.glb",
+      "modelNote": {
+        "vi": "Dựng từ mô hình thần ưng Andes (khác họ), vẽ lại màu lông và chỉnh dáng lượn.",
+        "en": "Built from an Andean condor model (a different family), repainted and re-posed."
+      },
       "sound": null,
       "facts": {
         "vi": [
@@ -2434,8 +2464,9 @@
       },
       "iucn": "NT",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "ken-ken-rau.glb",
+      "modelNote": {"vi": "Dựng từ mô hình đại bàng (cùng họ), vẽ lại màu lông và chỉnh dáng.", "en": "Built from an eagle model (same family), repainted and re-shaped."},
       "sound": null,
       "facts": {
         "vi": [
@@ -2492,8 +2523,12 @@
       },
       "iucn": "CR",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "ken-ken-ruppell.glb",
+      "modelNote": {
+        "vi": "Dựng từ mô hình thần ưng Andes (khác họ), vẽ lại màu lông và chỉnh dáng lượn.",
+        "en": "Built from an Andean condor model (a different family), repainted and re-posed."
+      },
       "sound": null,
       "facts": {
         "vi": [
@@ -2577,8 +2612,16 @@
       },
       "iucn": "LC",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "thien-nga-hu.glb",
+      "modelNote": {
+        "vi": "Dựng từ bản quét thiên nga nhỏ (Cygnus columbianus), họ gần, vẽ lại mỏ.",
+        "en": "Built from a scan of a Bewick’s swan, a close relative, with the bill repainted."
+      },
+      "stand": {
+        "yaw": 2.6,
+        "water": 0.22
+      },
       "sound": null,
       "facts": {
         "vi": [
@@ -2616,10 +2659,6 @@
           }
         ],
         "m": 8230
-      },
-      "modelNote": {
-        "vi": "Mô hình minh hoạ (loài gần): ngỗng Canada, dùng chung cho đàn chữ V; không phải thiên nga hú.",
-        "en": "Illustrative model (related bird): a Canada goose, shared by V-formation flocks; not the whooper swan."
       }
     },
     {
@@ -2656,8 +2695,8 @@
       },
       "iucn": "LC",
       "vnRedList": null,
-      "has3d": false,
-      "model": null,
+      "has3d": true,
+      "model": "qua-den.glb",
       "sound": null,
       "facts": {
         "vi": [
@@ -2696,6 +2735,10 @@
           }
         ],
         "m": 8235
+      },
+      "modelNote": {
+        "vi": "Mô hình minh hoạ: quạ (cùng họ), tô mỏ vàng chân đỏ theo chốc núi.",
+        "en": "Illustrative model: a raven (same family), painted with the chough's yellow bill and red legs."
       }
     }
   ]

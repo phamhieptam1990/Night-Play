@@ -8,7 +8,8 @@
     "dive": "Explore",
     "species": "Species",
     "journal": "Journal",
-    "settings": "Settings"
+    "settings": "Settings",
+    "home": "Back to home"
   },
   "group": {
     "thu": "Mammals",
@@ -32,6 +33,7 @@
     "empty": "No species data yet."
   },
   "rx": {
+    "cine": {"label": "Film about {name}", "back": "Back to forest", "info": "Info", "prev": "Previous species", "next": "Next species", "stop": "Stop", "again": "Replay", "listen": "Narration", "real": "Real call", "mute": "Mute narration", "photo": "Photo: {who}, {lic}, Wikimedia Commons", "photoLabel": "Photograph", "climb": "Climbing to {m} m"},
     "toNight": "Switch to night",
     "toDay": "Switch to day",
     "region": "Choose a forest",
@@ -52,6 +54,8 @@
     "actdem": "At night",
     "actca-hai": "Day and night",
     "layer": "Layer",
+    "modified": "modified",
+    "refPhoto": "Colour reference photo",
     "modelNote": "Illustrative model: {text}",
     "credits": "Credits",
     "model3d": "3D model",
@@ -69,7 +73,13 @@
     "countSp": "{n} species",
     "source": "source",
     "narr": "Listen to the story",
-    "narrStop": "Stop the story"
+    "narrStop": "Stop the story",
+    "photo": "Photo",
+    "photoAlt": "Photo: {name}",
+    "photoOnly": "A real photograph; there is no 3D model yet.",
+    "photoPill": "See photo: {names}",
+    "photoList": "Species here (photos)",
+    "roost": "Night up here: the birds are roosting."
   },
   "who": {
     "khi-dot-tay": "a chimpanzee",
@@ -81,8 +91,15 @@
   "modelNote": {
     "ca-sau-xiem": "a Nile crocodile, not a Siamese crocodile.",
     "gau-ngua": "an American black bear, without the white V on the chest of the Asian black bear.",
-    "khi-duoi-dai": "a Japanese macaque, not a long-tailed macaque.",
     "kien-vang": "a red ant; weaver ants are orange and slimmer.",
-    "voi-rung-chau-phi": "an African savanna elephant; forest elephants are smaller with straight tusks."
+    "voi-rung-chau-phi": "an African savanna elephant; forest elephants are smaller with straight tusks.",
+    "ho-mang-chua": "a spectacled cobra (Naja), a relative; not a king cobra.",
+    "de-men": "a Teleogryllus emma cricket, a relative.",
+    "te-te-java": "a generic pangolin, not specifically the Sunda pangolin.",
+    "ran-luc-xanh": "a coiled green snake.",
+    "luoi-ba-ngon": "a three-toed sloth in a hanging pose.",
+    "cong-xanh": "an Indian peafowl (blue neck), a relative of the green peafowl.",
+    "okapi": "a museum scale sculpture of an okapi.",
+    "soc-bay-lon": "a small North American flying squirrel; giant flying squirrels are larger and darker."
   }
 }

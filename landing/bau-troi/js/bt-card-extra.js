@@ -19,7 +19,7 @@ const soundKey = (sp) => sp.sound || ALIAS[sp.id] || sp.id;
 export async function createCardExtras(store, narr, zoneName) {
   let sounds = {};
   try { for (const s of await (await fetch('audio/sounds.json')).json()) sounds[s.speciesId] = s; } catch (e) { sounds = {}; }
-  let audio = null, playing = null;
+  let audio = null, playing = null, film = null;
   const refresh = () => document.querySelectorAll('.bt-snd').forEach((b) => b.replaceWith(b._rebuild()));
   const stop = () => { if (audio) { audio.pause(); audio = null; } playing = null; refresh(); window.dispatchEvent(new CustomEvent('bt:voice', { detail: { on: false } })); };
   onOtherPlay('bt-species', () => { if (audio) stop(); });
@@ -29,8 +29,7 @@ export async function createCardExtras(store, narr, zoneName) {
       const on = playing === key, b = h('button', { class: 'kp-b ' + (on ? 'kp-b-fill' : 'kp-b-tint') + ' bt-snd', type: 'button', 'aria-pressed': on ? 'true' : 'false' },
         icon(on ? 'stop' : 'play'), t(on ? 'bt.soundStop' : sub ? 'bt.soundSub' : 'bt.sound'));
       b._rebuild = mk;
-      b.addEventListener('click', () => { if (playing === key) { stop(); return; } stop(); audio = new Audio('audio/' + s.file); route(audio, 0.85); audio.loop = (s.durS || 99) < 12; playing = key;
-        audio.addEventListener('ended', stop); announcePlay('bt-species'); window.dispatchEvent(new CustomEvent('bt:voice', { detail: { on: true } })); audio.play().catch(stop); refresh(); });
+      b.addEventListener('click', () => { if (playing === key) stop(); else play(key); });
       return b;
     };
     return mk();
@@ -46,8 +45,14 @@ export async function createCardExtras(store, narr, zoneName) {
     return h('section', { class: 'kp-grp' }, h('h3', { class: 'kp-grp-t' }, t('bt.migration')), h('div', { class: 'bt-rec' }, h('b', null, tr(m.route)),
       h('small', null, `${t('bt.migKm')}: ${m.km ? num(m.km, 0) + ' km' : ''}${m.kmNote ? (m.km ? ' · ' : '') + tr(m.kmNote) : ''}`), srcList(m.sources)));
   };
+  const play = (key) => { const s = sounds[key]; stop(); audio = new Audio('audio/' + s.file); route(audio, 0.85); audio.loop = (s.durS || 99) < 12; playing = key;
+    audio.addEventListener('ended', stop); announcePlay('bt-species'); window.dispatchEvent(new CustomEvent('bt:voice', { detail: { on: true } })); audio.play().catch(stop); refresh(); };
   return {
     stop, has: (sp) => !!sounds[soundKey(sp)],
+    // phim: nút "Tiếng thật" (chỉ tiếng đúng loài) và ghi công mô hình/ảnh của phim
+    real: (sp) => !!sounds[soundKey(sp)] && !isSub(sp, soundKey(sp)), sounding: () => !!playing,
+    toggle(sp) { if (playing) stop(); else play(soundKey(sp)); },
+    setFilmCredits(list) { film = list; },
     afterTiles(sp) {
       const L = wingM(sp), mx = Math.max(L, PERSON_M), name = tr(sp.name), id = modelId(sp), m = id ? store.meta[id] : null, snd = sounds[soundKey(sp)];
       const row = (label, v, cls) => h('div', { class: 'bt-cmp-row' }, h('span', { class: 'bt-cmp-l' }, label), h('span', { class: 'bt-cmp-bar' }, h('i', { class: cls,
@@ -66,7 +71,10 @@ export async function createCardExtras(store, narr, zoneName) {
     },
     afterSources(sp) {
       const id = modelId(sp), m = id ? store.meta[id] : null, s = sounds[soundKey(sp)], items = [];
-      if (m) items.push(credit(m, t('bt.model3d'))); if (s && s.sourceUrl) items.push(credit(s, t('bt.audio')));
+      const own = film?.(sp) || [];
+      if (own.length) items.push(...own.map((x) => credit(x, t(x.label)))); else if (m) items.push(credit(m, t('bt.model3d')));
+      if (m?.reference) items.push(credit(m.reference, t('bt.refPhoto')));
+      if (s && s.sourceUrl) items.push(credit(s, t('bt.audio')));
       return items.length ? [h('section', { class: 'kp-grp' }, h('h3', { class: 'kp-grp-t' }, t('bt.credits')), h('ul', { class: 'kp-srcs' }, items))] : [];
     },
     ambientFile: () => sounds['nen-gio-tren-cao']?.file || null

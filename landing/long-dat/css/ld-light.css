@@ -1,53 +1,52 @@
-/* Đèn pin: lớp tối phủ cảnh với vùng sáng mềm (biến --lx --ly --lr --la do ld-light.js đặt) + mắt phản sáng */
-.ld-dark {
+/* Nhãn cảnh "Dựng lại" ở tầng hoá thạch (ld-reveal.js) */
+.ld-era {
   position: fixed;
-  inset: 0;
-  z-index: 2;
+  left: 12px;
+  top: var(--ld-under-chips, 134px);
+  z-index: 4;
+  max-width: calc(100vw - 24px);
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(16, 10, 6, 0.78);
+  border: 1px solid rgba(255, 196, 110, 0.35);
+  color: #f6e6c8;
+  font: 600 0.8125rem/1.35 system-ui, -apple-system, sans-serif;
+  text-align: center;
   pointer-events: none;
+}
+.ld-era[data-on='1'] {
+  border-color: rgba(255, 196, 110, 0.85);
+}
+.ld-era b {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #ffc46e;
+  color: #2a1604;
+}
+.ld-era[hidden],
+html[data-kp-card='1'] .ld-era {
+  display: none;
+}
+html[data-ld-era='1'] .ld-hud {
   opacity: 0;
-  transition: opacity 0.3s;
-  background:
-    radial-gradient(circle at var(--lx, 50%) var(--ly, 46%), rgba(255, 226, 150, calc(var(--la, 0) * 0.13)) 0, rgba(255, 226, 150, 0) var(--lr, 150px)),
-    radial-gradient(
-      circle at var(--lx, 50%) var(--ly, 46%),
-      rgba(3, 5, 12, 0) 0,
-      rgba(3, 5, 12, 0) calc(var(--lr, 150px) * 0.45),
-      rgba(3, 5, 12, var(--la, 0)) var(--lr, 150px)
-    );
-}
-.ld-eye {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 3;
-  width: 5px;
-  height: 5px;
-  margin: 0;
-  border-radius: 50%;
-  background: #ffe07a;
   pointer-events: none;
-  transition: opacity 0.2s;
-  box-shadow:
-    var(--g, 10px) 0 0 #ffe07a,
-    0 0 6px 1px rgba(255, 224, 122, 0.7),
-    var(--g, 10px) 0 6px 1px rgba(255, 224, 122, 0.7);
 }
-.ld-eye[data-lit='1'] {
-  background: #fff6c8;
-  box-shadow:
-    var(--g, 10px) 0 0 #fff6c8,
-    0 0 9px 3px rgba(255, 240, 170, 0.95),
-    var(--g, 10px) 0 9px 3px rgba(255, 240, 170, 0.95);
+/* nhãn nằm trên, không đè chân con vật; khi cảnh chưa mở thì nằm dưới bảng số */
+.ld-era[data-on='0'] {
+  top: var(--ld-under-hud, 190px);
 }
-.ld-eye[hidden] {
-  display: none;
+.ld-era {
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  text-align: center;
 }
-html[data-kp-card='1'] .ld-eye {
-  display: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .ld-dark,
-  .ld-eye {
-    transition: none;
+@media (min-width: 601px), (orientation: landscape) {
+  .ld-era,
+  .ld-era[data-on='0'] {
+    top: var(--ld-under-chips, 134px);
+    max-width: 60vw;
   }
 }

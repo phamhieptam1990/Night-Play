@@ -48,8 +48,8 @@
  {
   "speciesId": "ca-hang-nam",
   "file": "ca-hang-nam.glb",
-  "tris": 29992,
-  "sizeKB": 507,
+  "tris": 16000,
+  "sizeKB": 132,
   "animations": [],
   "size": [
    473.838,
@@ -71,10 +71,68 @@
   "attribution": "\"Satan Eurystomus (Widemouth blindcat)\" by Reuben Reyes (https://sketchfab.com/3d-models/satan-eurystomus-widemouth-blindcat-e18b9f67bb0c4d2fbc3ba31f0f124d3d) is licensed under CC BY 4.0"
  },
  {
+  "speciesId": "ca-mu-mexico",
+  "file": "ca-mu-mexico.glb",
+  "tris": 1498,
+  "sizeKB": 91,
+  "animations": [
+   "ArmatureAction.001"
+  ],
+  "size": [
+   2,
+   1.641,
+   2
+  ],
+  "scale": 0.045,
+  "forward": "+z",
+  "scaleMeters": 0.09,
+  "spanMeters": 0.09,
+  "built": true,
+  "note": {
+   "vi": "Dựng từ mô hình cá neon (cùng họ), bỏ hẳn hốc mắt và đổi màu.",
+   "en": "Built from a neon tetra model (same family), eye sockets removed and repainted."
+  },
+  "author": "BlueMesh",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/paracheirodon-innesi---tetra-neon-2fabf5db754746b7b81ebfa0bbe99161",
+  "url": "https://sketchfab.com/3d-models/paracheirodon-innesi---tetra-neon-2fabf5db754746b7b81ebfa0bbe99161",
+  "title": "Paracheirodon Innesi _ Tetra Neon",
+  "modified": true,
+  "attribution": "\"Paracheirodon Innesi _ Tetra Neon\" by BlueMesh (https://sketchfab.com/3d-models/paracheirodon-innesi---tetra-neon-2fabf5db754746b7b81ebfa0bbe99161) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
+  "speciesId": "cho-dong-co",
+  "file": "cho-dong-co.glb",
+  "tris": 19996,
+  "sizeKB": 660,
+  "animations": [],
+  "size": [
+   76.988,
+   96.403,
+   132.313
+  ],
+  "scale": 0.00265,
+  "forward": "+z",
+  "scaleMeters": 0.35,
+  "spanMeters": 0.35,
+  "built": true,
+  "note": {
+   "vi": "Mô hình cầy thảo nguyên (đúng nhóm loài), giữ một tư thế đứng.",
+   "en": "Prairie dog model, held in a standing pose."
+  },
+  "author": "sadcats",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/prairie-dog-6b18de09abe1422396c7eb649e76e302",
+  "url": "https://sketchfab.com/3d-models/prairie-dog-6b18de09abe1422396c7eb649e76e302",
+  "title": "Prairie Dog",
+  "modified": true,
+  "attribution": "\"Prairie Dog\" by sadcats (https://sketchfab.com/3d-models/prairie-dog-6b18de09abe1422396c7eb649e76e302) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
   "speciesId": "chuot-dong",
   "file": "chuot-dong.glb",
-  "tris": 29998,
-  "sizeKB": 3040,
+  "tris": 16000,
+  "sizeKB": 2639,
   "animations": [
    "Mammals|idle_A1",
    "Mammals|idle_A2",
@@ -109,6 +167,120 @@
   "attribution": "\"Black Rat ( Free download )\" by Nestaeric (https://sketchfab.com/3d-models/black-rat-free-download-3db3acb4140d4de8bd62a171212bad9c) is licensed under CC BY 4.0"
  },
  {
+  "speciesId": "de-dui",
+  "file": "de-dui.glb",
+  "tris": 19994,
+  "sizeKB": 538,
+  "animations": [],
+  "size": [
+   3.269,
+   1.041,
+   1.71
+  ],
+  "scale": 0.01224,
+  "forward": "-x",
+  "scaleMeters": 0.04,
+  "spanMeters": 0.04,
+  "built": false,
+  "author": "ffish.asia / floraZia.com",
+  "license": "CC0",
+  "sourceUrl": "https://sketchfab.com/3d-models/cc0-oriental-mole-cricket-g-orientalis-acaa7ae41665434bb5abf76335c295db",
+  "url": "https://sketchfab.com/3d-models/cc0-oriental-mole-cricket-g-orientalis-acaa7ae41665434bb5abf76335c295db",
+  "title": "CC0 ケラ 🦗 Oriental Mole Cricket, G. orientalis",
+  "modified": true,
+  "attribution": "\"CC0 ケラ 🦗 Oriental Mole Cricket, G. orientalis\" by ffish.asia / floraZia.com (https://sketchfab.com/3d-models/cc0-oriental-mole-cricket-g-orientalis-acaa7ae41665434bb5abf76335c295db) is licensed under CC0 (đã chỉnh sửa / modified)"
+ },
+ {
+  "speciesId": "doi-canh-dai",
+  "file": "doi-canh-dai.glb",
+  "tris": 19997,
+  "sizeKB": 221,
+  "animations": [
+   "ArmatureAction"
+  ],
+  "size": [
+   0.196,
+   0.063,
+   0.196
+  ],
+  "scale": 1.52709,
+  "forward": "+x",
+  "scaleMeters": 0.3,
+  "spanMeters": 0.3,
+  "built": true,
+  "note": {
+   "vi": "Dựng từ mô hình dơi muỗi (khác họ), chỉnh tai, mũi, cánh và màu lông.",
+   "en": "Built from a small vesper bat model (another family), ears, nose, wings and fur changed."
+  },
+  "author": "ice9",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/bat-8719886cf8f645ca9d53d766976baf9c",
+  "url": "https://sketchfab.com/3d-models/bat-8719886cf8f645ca9d53d766976baf9c",
+  "title": "Bat",
+  "modified": true,
+  "attribution": "\"Bat\" by ice9 (https://sketchfab.com/3d-models/bat-8719886cf8f645ca9d53d766976baf9c) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
+  "speciesId": "doi-duoi-tu-do",
+  "file": "doi-duoi-tu-do.glb",
+  "tris": 19997,
+  "sizeKB": 214,
+  "animations": [
+   "ArmatureAction"
+  ],
+  "size": [
+   0.196,
+   0.074,
+   0.196
+  ],
+  "scale": 1.52709,
+  "forward": "+x",
+  "scaleMeters": 0.3,
+  "spanMeters": 0.3,
+  "built": true,
+  "note": {
+   "vi": "Dựng từ mô hình dơi muỗi (khác họ), chỉnh tai, mũi, cánh và màu lông.",
+   "en": "Built from a small vesper bat model (another family), ears, nose, wings and fur changed."
+  },
+  "author": "ice9",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/bat-8719886cf8f645ca9d53d766976baf9c",
+  "url": "https://sketchfab.com/3d-models/bat-8719886cf8f645ca9d53d766976baf9c",
+  "title": "Bat",
+  "modified": true,
+  "attribution": "\"Bat\" by ice9 (https://sketchfab.com/3d-models/bat-8719886cf8f645ca9d53d766976baf9c) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
+  "speciesId": "doi-nep-mui",
+  "file": "doi-nep-mui.glb",
+  "tris": 19997,
+  "sizeKB": 219,
+  "animations": [
+   "ArmatureAction"
+  ],
+  "size": [
+   0.196,
+   0.082,
+   0.196
+  ],
+  "scale": 2.29063,
+  "forward": "+x",
+  "scaleMeters": 0.45,
+  "spanMeters": 0.45,
+  "built": true,
+  "note": {
+   "vi": "Dựng từ mô hình dơi muỗi (khác họ), chỉnh tai, mũi, cánh và màu lông.",
+   "en": "Built from a small vesper bat model (another family), ears, nose, wings and fur changed."
+  },
+  "author": "ice9",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/bat-8719886cf8f645ca9d53d766976baf9c",
+  "url": "https://sketchfab.com/3d-models/bat-8719886cf8f645ca9d53d766976baf9c",
+  "title": "Bat",
+  "modified": true,
+  "attribution": "\"Bat\" by ice9 (https://sketchfab.com/3d-models/bat-8719886cf8f645ca9d53d766976baf9c) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
   "speciesId": "doi-qua-hang",
   "file": "doi-qua-hang.glb",
   "tris": 30000,
@@ -134,25 +306,90 @@
   "attribution": "\"Hammer-headed Fruit Bat\" by RISD Nature Lab (https://sketchfab.com/3d-models/hammer-headed-fruit-bat-587896ef123745898d11922711d25c48) is licensed under CC BY 4.0"
  },
  {
+  "speciesId": "doi-stoliczka",
+  "file": "doi-stoliczka.glb",
+  "tris": 19997,
+  "sizeKB": 241,
+  "animations": [
+   "ArmatureAction"
+  ],
+  "size": [
+   0.196,
+   0.074,
+   0.196
+  ],
+  "scale": 1.27257,
+  "forward": "+x",
+  "scaleMeters": 0.25,
+  "spanMeters": 0.25,
+  "built": true,
+  "note": {
+   "vi": "Dựng từ mô hình dơi muỗi (khác họ), chỉnh tai, mũi, cánh và màu lông.",
+   "en": "Built from a small vesper bat model (another family), ears, nose, wings and fur changed."
+  },
+  "author": "ice9",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/bat-8719886cf8f645ca9d53d766976baf9c",
+  "url": "https://sketchfab.com/3d-models/bat-8719886cf8f645ca9d53d766976baf9c",
+  "title": "Bat",
+  "modified": true,
+  "attribution": "\"Bat\" by ice9 (https://sketchfab.com/3d-models/bat-8719886cf8f645ca9d53d766976baf9c) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
   "speciesId": "giun-dat-lumbricus",
   "file": "giun-dat-lumbricus.glb",
-  "tris": 29958,
-  "sizeKB": 242,
+  "tris": 10780,
+  "sizeKB": 74,
   "animations": [],
   "size": [
-   7.262,
-   0.316,
-   0.301
+   0.304,
+   0.044,
+   1.011
   ],
-  "scale": 0.02754,
-  "forward": "+z",
+  "scale": 0.19782,
+  "forward": "-z",
   "scaleMeters": 0.2,
-  "sci": "Lumbricus terrestris",
-  "author": "PRINCE.JACK",
-  "license": "CC BY 4.0",
-  "url": "https://sketchfab.com/3d-models/earthworm-81eddf9161ac42979c19247c75fe6a83",
-  "title": "Earthworm",
-  "attribution": "\"Earthworm\" by PRINCE.JACK (https://sketchfab.com/3d-models/earthworm-81eddf9161ac42979c19247c75fe6a83) is licensed under CC BY 4.0"
+  "spanMeters": 0.2,
+  "built": true,
+  "note": {
+   "vi": "Mô hình tự dựng theo ảnh thật.",
+   "en": "Modelled by us after real photographs."
+  },
+  "author": "Night Play",
+  "license": "CC0",
+  "sourceUrl": "https://nightplay.vn/long-dat/nguon/",
+  "url": "https://nightplay.vn/long-dat/nguon/",
+  "title": "Giun đất Night Play",
+  "modified": true,
+  "attribution": "\"Giun đất Night Play\" by Night Play (https://nightplay.vn/long-dat/nguon/) is licensed under CC0 (đã chỉnh sửa / modified)"
+ },
+ {
+  "speciesId": "giun-que",
+  "file": "giun-que.glb",
+  "tris": 10780,
+  "sizeKB": 74,
+  "animations": [],
+  "size": [
+   0.337,
+   0.038,
+   1.01
+  ],
+  "scale": 0.11887,
+  "forward": "-z",
+  "scaleMeters": 0.12,
+  "spanMeters": 0.12,
+  "built": true,
+  "note": {
+   "vi": "Mô hình tự dựng theo ảnh thật.",
+   "en": "Modelled by us after real photographs."
+  },
+  "author": "Night Play",
+  "license": "CC0",
+  "sourceUrl": "https://nightplay.vn/long-dat/nguon/",
+  "url": "https://nightplay.vn/long-dat/nguon/",
+  "title": "Giun đất Night Play",
+  "modified": true,
+  "attribution": "\"Giun đất Night Play\" by Night Play (https://nightplay.vn/long-dat/nguon/) is licensed under CC0 (đã chỉnh sửa / modified)"
  },
  {
   "speciesId": "ho-rang-kiem",
@@ -224,8 +461,8 @@
  {
   "speciesId": "kien-cat-la",
   "file": "kien-cat-la.glb",
-  "tris": 29994,
-  "sizeKB": 866,
+  "tris": 16000,
+  "sizeKB": 724,
   "animations": [],
   "size": [
    0.662,
@@ -247,10 +484,68 @@
   "attribution": "\"Atta vollenweideri queen\" by Nobilis the Palaeovespa (https://sketchfab.com/3d-models/atta-vollenweideri-queen-a80a79d093ab4a0aa9a9530848b5b915) is licensed under CC BY 4.0"
  },
  {
+  "speciesId": "kien-lua-nhiet-doi",
+  "file": "kien-lua-nhiet-doi.glb",
+  "tris": 19990,
+  "sizeKB": 638,
+  "animations": [
+   "Take 001"
+  ],
+  "size": [
+   1.001,
+   1.001,
+   1.001
+  ],
+  "scale": 0.00599,
+  "forward": "+z",
+  "scaleMeters": 0.006,
+  "spanMeters": 0.006,
+  "built": true,
+  "note": {
+   "vi": "Mô hình kiến lửa đỏ (Solenopsis invicta), cùng chi.",
+   "en": "A red imported fire ant model (Solenopsis invicta), same genus."
+  },
+  "author": "Gishere",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/bee0573cb3064e7b96ae641030967223",
+  "url": "https://sketchfab.com/3d-models/bee0573cb3064e7b96ae641030967223",
+  "title": "红火蚁",
+  "modified": true,
+  "attribution": "\"红火蚁\" by Gishere (https://sketchfab.com/3d-models/bee0573cb3064e7b96ae641030967223) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
+  "speciesId": "kyong-mu-texas",
+  "file": "kyong-mu-texas.glb",
+  "tris": 19455,
+  "sizeKB": 727,
+  "animations": [],
+  "size": [
+   0.727,
+   0.671,
+   2.242
+  ],
+  "scale": 0.05352,
+  "forward": "+z",
+  "scaleMeters": 0.12,
+  "spanMeters": 0.12,
+  "built": true,
+  "note": {
+   "vi": "Dựng từ mô hình kỳ giông Mexico (khác họ), chỉnh dáng và màu da.",
+   "en": "Built from an axolotl model (a different family), re-shaped and repainted."
+  },
+  "author": "iRahulRajput",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/crimson-frilled-axolotl-3d-model-free-34ee556e44a24743862ef990c44b8f53",
+  "url": "https://sketchfab.com/3d-models/crimson-frilled-axolotl-3d-model-free-34ee556e44a24743862ef990c44b8f53",
+  "title": "Crimson Frilled Axolotl 3D Model Free",
+  "modified": true,
+  "attribution": "\"Crimson Frilled Axolotl 3D Model Free\" by iRahulRajput (https://sketchfab.com/3d-models/crimson-frilled-axolotl-3d-model-free-34ee556e44a24743862ef990c44b8f53) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
   "speciesId": "lung-chau-au",
   "file": "lung-chau-au.glb",
-  "tris": 29999,
-  "sizeKB": 396,
+  "tris": 16000,
+  "sizeKB": 303,
   "animations": [],
   "size": [
    0.795,
@@ -265,13 +560,17 @@
   "license": "CC BY 4.0",
   "url": "https://sketchfab.com/3d-models/badger-taxidermy-dbd716aed8e24091a32c171fd7a17cf7",
   "title": "Badger taxidermy",
-  "attribution": "\"Badger taxidermy\" by axonite (https://sketchfab.com/3d-models/badger-taxidermy-dbd716aed8e24091a32c171fd7a17cf7) is licensed under CC BY 4.0"
+  "attribution": "\"Badger taxidermy\" by axonite (https://sketchfab.com/3d-models/badger-taxidermy-dbd716aed8e24091a32c171fd7a17cf7) is licensed under CC BY 4.0",
+  "note": {
+   "vi": "Bản quét tiêu bản, đã cắt bỏ bệ trưng bày.",
+   "en": "Scan of a museum mount with its display base removed."
+  }
  },
  {
   "speciesId": "lung-lon",
   "file": "lung-lon.glb",
-  "tris": 29999,
-  "sizeKB": 396,
+  "tris": 16000,
+  "sizeKB": 303,
   "animations": [],
   "size": [
    0.795,
@@ -283,8 +582,8 @@
   "scaleMeters": 0.7,
   "sci": "Arctonyx collaris",
   "note": {
-   "vi": "Mô hình minh hoạ (loài gần): lửng châu Âu (Meles meles)",
-   "en": "Illustrative model (related species): European badger (Meles meles)"
+   "vi": "Mô hình minh hoạ (loài gần): lửng châu Âu (Meles meles). Bản quét tiêu bản, đã cắt bỏ bệ trưng bày.",
+   "en": "Illustrative model (related species): European badger (Meles meles). Scan of a museum mount with its display base removed."
   },
   "author": "axonite",
   "license": "CC BY 4.0",
@@ -293,14 +592,70 @@
   "attribution": "\"Badger taxidermy\" by axonite (https://sketchfab.com/3d-models/badger-taxidermy-dbd716aed8e24091a32c171fd7a17cf7) is licensed under CC BY 4.0"
  },
  {
+  "speciesId": "nhen-hang",
+  "file": "nhen-hang.glb",
+  "tris": 19375,
+  "sizeKB": 719,
+  "animations": [],
+  "size": [
+   0.103,
+   0.041,
+   0.062
+  ],
+  "scale": 0.48636,
+  "forward": "-x",
+  "scaleMeters": 0.05,
+  "spanMeters": 0.05,
+  "built": true,
+  "note": {
+   "vi": "Dựng từ bản quét nhện vàng (họ gần), chỉnh bụng, chân và màu.",
+   "en": "Built from a golden orb weaver scan, a related spider, abdomen, legs and colours changed."
+  },
+  "author": "ffish.asia / floraZia.com",
+  "license": "CC0",
+  "sourceUrl": "https://sketchfab.com/3d-models/cc0-giant-golden-orb-weaver-88711ad10ac04174a56f6e9d6f8cb474",
+  "url": "https://sketchfab.com/3d-models/cc0-giant-golden-orb-weaver-88711ad10ac04174a56f6e9d6f8cb474",
+  "title": "CC0 オオジョロウグモ 🕷️ Giant Golden Orb Weaver",
+  "modified": true,
+  "attribution": "\"CC0 オオジョロウグモ 🕷️ Giant Golden Orb Weaver\" by ffish.asia / floraZia.com (https://sketchfab.com/3d-models/cc0-giant-golden-orb-weaver-88711ad10ac04174a56f6e9d6f8cb474) is licensed under CC0 (đã chỉnh sửa / modified)"
+ },
+ {
+  "speciesId": "olm",
+  "file": "olm.glb",
+  "tris": 19464,
+  "sizeKB": 706,
+  "animations": [],
+  "size": [
+   0.596,
+   0.574,
+   2.866
+  ],
+  "scale": 0.09421,
+  "forward": "+z",
+  "scaleMeters": 0.27,
+  "spanMeters": 0.27,
+  "built": true,
+  "note": {
+   "vi": "Dựng từ mô hình kỳ giông Mexico (khác họ), kéo dài thân, đổi màu da.",
+   "en": "Built from an axolotl model (a different family), body lengthened and repainted."
+  },
+  "author": "iRahulRajput",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/crimson-frilled-axolotl-3d-model-free-34ee556e44a24743862ef990c44b8f53",
+  "url": "https://sketchfab.com/3d-models/crimson-frilled-axolotl-3d-model-free-34ee556e44a24743862ef990c44b8f53",
+  "title": "Crimson Frilled Axolotl 3D Model Free",
+  "modified": true,
+  "attribution": "\"Crimson Frilled Axolotl 3D Model Free\" by iRahulRajput (https://sketchfab.com/3d-models/crimson-frilled-axolotl-3d-model-free-34ee556e44a24743862ef990c44b8f53) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
+ },
+ {
   "speciesId": "tam-giac-ba-sung",
   "file": "tam-giac-ba-sung.glb",
   "tris": 29990,
   "sizeKB": 1077,
   "animations": [],
   "size": [
-   2.828,
    1.604,
+   2.828,
    5.885
   ],
   "scale": 1.35928,
@@ -312,6 +667,56 @@
   "url": "https://sketchfab.com/3d-models/triceratops-horridus-marsh-e9c507f179ed4455aac3b208c9e6c973",
   "title": "Triceratops Horridus Marsh",
   "attribution": "\"Triceratops Horridus Marsh\" by The Smithsonian Institution (https://sketchfab.com/3d-models/triceratops-horridus-marsh-e9c507f179ed4455aac3b208c9e6c973) is licensed under CC0"
+ },
+ {
+  "speciesId": "te-te-java",
+  "file": "te-te-java.glb",
+  "tris": 19071,
+  "sizeKB": 515,
+  "animations": [],
+  "size": [
+   0.472,
+   0.573,
+   1
+  ],
+  "scale": 0.8,
+  "forward": "+z",
+  "scaleMeters": 0.8,
+  "note": {
+   "vi": "Mô hình minh hoạ tê tê (không riêng loài Java), dùng lại từ Rừng Xanh",
+   "en": "Illustrative pangolin model (not specifically the Sunda pangolin), reused from the Rainforest"
+  },
+  "author": "iRahulRajput",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/pangolins-mammal-3d-model-free-ecc4940b7f6140509ffcbea72b6e84c0",
+  "title": "Pangolins Mammal 3d model free",
+  "attribution": "\"Pangolins Mammal 3d model free\" by iRahulRajput (https://sketchfab.com/3d-models/pangolins-mammal-3d-model-free-ecc4940b7f6140509ffcbea72b6e84c0) is licensed under CC BY 4.0",
+  "sci": "Manis javanica",
+  "url": "https://sketchfab.com/3d-models/pangolins-mammal-3d-model-free-ecc4940b7f6140509ffcbea72b6e84c0"
+ },
+ {
+  "speciesId": "tho-chau-au",
+  "file": "tho-chau-au.glb",
+  "tris": 30000,
+  "sizeKB": 710,
+  "animations": [],
+  "size": [
+   1.034,
+   1.849,
+   1.907
+  ],
+  "scale": 0.23596,
+  "forward": "+z",
+  "scaleMeters": 0.45,
+  "spanMeters": 0.45,
+  "built": false,
+  "author": "itzKiiro",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/wild-rabbit-textured-animal-99fb4b940bb94a3da11d0faad08d32e4",
+  "url": "https://sketchfab.com/3d-models/wild-rabbit-textured-animal-99fb4b940bb94a3da11d0faad08d32e4",
+  "title": "Wild Rabbit: Textured Animal",
+  "modified": false,
+  "attribution": "\"Wild Rabbit: Textured Animal\" by itzKiiro (https://sketchfab.com/3d-models/wild-rabbit-textured-animal-99fb4b940bb94a3da11d0faad08d32e4) is licensed under CC BY 4.0"
  },
  {
   "speciesId": "tiktaalik",
@@ -400,5 +805,35 @@
    "vi": "Hình phục dựng theo nghệ sĩ (chỉ tìm được răng và hàm hoá thạch).",
    "en": "Artist reconstruction (only teeth and jaws are known as fossils)."
   }
+ },
+ {
+  "speciesId": "yen-hang",
+  "file": "yen-hang.glb",
+  "tris": 3352,
+  "sizeKB": 523,
+  "animations": [
+   "Wings Flapping"
+  ],
+  "size": [
+   18.827,
+   10.567,
+   2.266
+  ],
+  "scale": 0.01593,
+  "forward": "+z",
+  "scaleMeters": 0.3,
+  "spanMeters": 0.3,
+  "built": true,
+  "note": {
+   "vi": "Dựng từ mô hình chim sẻ (khác bộ), chỉnh cánh, đuôi và màu lông.",
+   "en": "Built from a sparrow model (another order), wings, tail and plumage changed."
+  },
+  "author": "osuecampus",
+  "license": "CC BY 4.0",
+  "sourceUrl": "https://sketchfab.com/3d-models/song-sparrow-in-flight-1617172435ed42cbbf2d410450398f85",
+  "url": "https://sketchfab.com/3d-models/song-sparrow-in-flight-1617172435ed42cbbf2d410450398f85",
+  "title": "Song Sparrow - in Flight",
+  "modified": true,
+  "attribution": "\"Song Sparrow - in Flight\" by osuecampus (https://sketchfab.com/3d-models/song-sparrow-in-flight-1617172435ed42cbbf2d410450398f85) is licensed under CC BY 4.0 (đã chỉnh sửa / modified)"
  }
 ]

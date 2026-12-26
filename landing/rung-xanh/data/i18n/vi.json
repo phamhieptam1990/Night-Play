@@ -8,7 +8,8 @@
     "dive": "Khám phá",
     "species": "Loài",
     "journal": "Sổ tay",
-    "settings": "Cài đặt"
+    "settings": "Cài đặt",
+    "home": "Về trang chủ"
   },
   "group": {
     "thu": "Thú",
@@ -32,6 +33,7 @@
     "empty": "Chưa có dữ liệu loài."
   },
   "rx": {
+    "cine": {"label": "Phim về {name}", "back": "Về rừng", "info": "Thông tin", "prev": "Loài trước", "next": "Loài sau", "stop": "Dừng", "again": "Kể lại", "listen": "Lời kể", "real": "Tiếng thật", "mute": "Tắt tiếng lời kể", "photo": "Ảnh: {who}, {lic}, Wikimedia Commons", "photoLabel": "Ảnh chụp", "climb": "Leo tới {m} m"},
     "toNight": "Chuyển sang ban đêm",
     "toDay": "Chuyển sang ban ngày",
     "region": "Chọn khu rừng",
@@ -52,6 +54,8 @@
     "actdem": "Ban đêm",
     "actca-hai": "Cả ngày lẫn đêm",
     "layer": "Tầng",
+    "modified": "đã chỉnh sửa",
+    "refPhoto": "Ảnh tham khảo màu",
     "modelNote": "Mô hình minh hoạ: {text}",
     "credits": "Ghi công",
     "model3d": "Mô hình 3D",
@@ -69,7 +73,13 @@
     "countSp": "{n} loài",
     "source": "nguồn",
     "narr": "Nghe lời kể",
-    "narrStop": "Dừng lời kể"
+    "narrStop": "Dừng lời kể",
+    "photo": "Ảnh",
+    "photoAlt": "Ảnh thật: {name}",
+    "photoOnly": "Ảnh thật, chưa có mô hình 3D.",
+    "photoPill": "Xem ảnh: {names}",
+    "photoList": "Loài ở đây (xem ảnh)",
+    "roost": "Đêm ở tầng này: chim đang đậu ngủ."
   },
   "who": {
     "khi-dot-tay": "tinh tinh",
@@ -81,7 +91,6 @@
   "modelNote": {
     "ca-sau-xiem": "cá sấu sông Nile, không phải cá sấu Xiêm.",
     "gau-ngua": "gấu đen Mỹ, thiếu mảng trắng chữ V ở ngực gấu ngựa.",
-    "khi-duoi-dai": "khỉ macaque Nhật, không phải khỉ đuôi dài.",
     "kien-vang": "kiến đỏ, kiến vàng màu cam và thon hơn.",
     "voi-rung-chau-phi": "voi savan châu Phi, voi rừng nhỏ hơn và ngà thẳng."
   }

@@ -25,6 +25,7 @@ const ICONS = {
   check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   chev: '<path d="m9.5 5.5 6.5 6.5-6.5 6.5"/>',
   back: '<path d="m14.5 5.5-6.5 6.5 6.5 6.5"/>',
+  home: '<path d="M3.500 11 12 3.800 20.500 11"/><path d="M5.500 9.500V20h13V9.500"/><path d="M10 20v-5.500h4V20"/>',
   play: '<path d="M8 5.500v13l11-6.500z" fill="currentColor"/>',
   stop: '<rect x="6.500" y="6.500" width="11" height="11" rx="2" fill="currentColor"/>',
   tree: '<path d="M12 2.800 7.200 9.500h3L6 15.500h12l-4.200-6h3z"/><path d="M12 15.500v5.700"/>',
