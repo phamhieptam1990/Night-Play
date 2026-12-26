@@ -45,15 +45,17 @@ export function makePost(renderer) {
   quad.frustumCulled = false;
   const scene = new THREE.Scene(), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   scene.add(quad);
+  const nhap = new THREE.WebGLRenderTarget(4, 4, { samples: 2, depthTexture: new THREE.DepthTexture(4, 4) });
   return {
     u: mat.uniforms,
+    nhap,   // bộ đệm nhỏ cùng kiểu, để nạp sẵn (nap.js)
+    quad: [scene, cam],
     resize(w, h) { rt.setSize(w, h); U.uRes.value.set(w, h); },
-    warm(world, camera) { renderer.setRenderTarget(rt); renderer.render(world, camera); renderer.setRenderTarget(null); },
     render(world, camera) {
       mat.uniforms.uNear.value = camera.near; mat.uniforms.uFar.value = camera.far;
       renderer.setRenderTarget(rt); renderer.render(world, camera);
       renderer.setRenderTarget(null); renderer.render(scene, cam);
     },
-    dispose() { rt.dispose(); depth.dispose(); geo.dispose(); mat.dispose(); },
+    dispose() { rt.dispose(); depth.dispose(); nhap.depthTexture.dispose(); nhap.dispose(); geo.dispose(); mat.dispose(); },
   };
 }

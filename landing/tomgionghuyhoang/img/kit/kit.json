@@ -1755,31 +1755,29 @@
   "moTa": "Thau nước xoáy: tôm con khoẻ bám mép, con yếu bị cuốn vào giữa (video lặp 9 giây, hình minh hoạ)",
   "lon": {
    "tep": "thau-xoay.webp",
-   "w": 900,
-   "h": 900,
-   "kb": 46.5
+   "w": 840,
+   "h": 752,
+   "kb": 55.5
   },
   "nho": {
    "tep": "thau-xoay-s.webp",
-   "w": 540,
-   "h": 540,
-   "kb": 24.2
+   "w": 600,
+   "h": 536,
+   "kb": 34.4
   },
   "diem": {
    "mep": [
-    33.4,
-    32.3
+    29.8,
+    28.5
    ],
    "giua": [
-    53.9,
-    52.7
+    54.8,
+    56.3
    ]
   },
   "video": [
-   "thau-xoay.mp4",
-   "thau-xoay.webm",
    "thau-xoay-s.mp4",
-   "thau-xoay-s.webm"
+   "thau-xoay.mp4"
   ]
  },
  "tom-duc": {

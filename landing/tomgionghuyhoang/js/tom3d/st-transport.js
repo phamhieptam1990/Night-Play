@@ -21,11 +21,12 @@ function foamBox(fade) {
   return g;
 }
 
-export function makeTransport(fade) {
+export function* makeTransport(fade) {
   const group = new THREE.Group();
-  group.add(makeYard(fade, G), backdrop(fade, G, -15.5));
+  group.add(makeYard(fade, G), yield* backdrop(fade, G, -15.5));
 
   const truck = makeTruck(fade);
+  yield;
   const tShadow = shadow(4.6, 2.4, fade, 0.6);
   group.add(truck.group, tShadow);
 
@@ -34,14 +35,17 @@ export function makeTransport(fade) {
   const big = makeBag(fade, 190, 5, 0, print), mirrorFade = { value: 0 };
   big.group.position.set(-0.3, G + 0.01, 0.55);
   big.group.scale.setScalar(1.5);
+  yield;
   const mirror = makeBag(mirrorFade, 60, 5, 0, print);
   mirror.group.position.copy(big.group.position);
   mirror.group.scale.set(1.5, -1.0, 1.5);
   mirror.group.traverse((o) => { if (o.material) { o.material.depthTest = false; o.material.depthWrite = false; } });
   mirror.depth.visible = false;
+  yield;
   const fbox = foamBox(fade);
   fbox.rotation.y = -0.34;
-  const small = [8, 9, 10, 11, 12].map((seed) => makeBag(fade, 30, seed, 0.3, print));
+  const small = [];
+  for (const seed of [8, 9, 10, 11, 12]) { yield; small.push(makeBag(fade, 30, seed, 0.3, print)); }
   small.forEach((b, i) => {
     b.group.scale.set(0.45, 0.56 + (i % 3) * 0.03, 0.45);
     b.group.position.set((i - 2) * 0.23, 0.1, i % 2 ? -0.16 : 0.14);
@@ -52,6 +56,7 @@ export function makeTransport(fade) {
   s1.position.set(-0.3, G + 0.006, 0.55);
   group.add(s2, s1, mirror.group, big.group, fbox);
 
+  yield;
   const tufts = [[-7, -6.8], [-4.2, -7], [-2, -6.9], [1.5, -7.1], [3.8, -6.8], [6.5, -7], [9, -6.7], [-10, -7]];
   group.add(grass(tufts.map(([x, z]) => [x - 0.8, x + 0.8, z - 0.25, z + 0.2, G]), 1100, fade, HAZE));
 

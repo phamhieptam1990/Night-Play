@@ -38,9 +38,7 @@
 .tang-trang :is(.thau-chi, .thau-nut) { color: var(--trang); }
 /* thau trắng và bao trong suốt: bóng nước nhạt phía dưới để không chìm vào nền */
 .tang-trang .thau-khung { isolation: isolate; }
-/* hình thau quay có nền tối quanh miệng: trên nền trắng thì cắt đúng vành thau, đổ bóng nước bên dưới */
-.tang-trang .thau-khung .thau-hinh { -webkit-mask-image: none; mask-image: none; clip-path: ellipse(41.1% 36.7% at 50% 48.1%); }
-.tang-trang .thau-khung::before { content: ""; position: absolute; z-index: -1; left: 4%; right: 4%; top: 17%; bottom: 5%; border-radius: 50%;
+.tang-trang .thau-khung::before { content: ""; position: absolute; z-index: -1; left: 3%; right: 3%; top: 10%; bottom: -5%; border-radius: 50%;
   background: radial-gradient(closest-side, color-mix(in srgb, var(--nuoc) 70%, var(--muc)) 66%, color-mix(in srgb, var(--nuoc) 22%, transparent) 86%, transparent); }
 .tang-trang .dong-nuoc { height: 44%; left: 0; right: 0; background: radial-gradient(closest-side, color-mix(in srgb, var(--nuoc) 52%, transparent), color-mix(in srgb, var(--nuoc) 18%, transparent) 65%, transparent); }
 .tang-trang .dong-bao { filter: saturate(1.25) contrast(1.12) drop-shadow(0 4px 5px color-mix(in srgb, var(--muc) 38%, transparent)); }

@@ -26,15 +26,17 @@ function brushPile(fade) {
   return group;
 }
 
-export function makePond(fade) {
+export function* makePond(fade) {
   const group = new THREE.Group(), r = rng(83);
   // phần dời theo màn: dọc chỉ lộ bờ trái, ao tràn mép phải
   const land = new THREE.Group();
   const top = waterTop(fade), brush = brushPile(fade);
+  yield;
   const cut = section(fade);
-  land.add(terrain(fade), cut, brush, pebbles(fade));
+  land.add(yield* terrain(fade), cut, brush, pebbles(fade));
   group.add(top.mesh);
-  group.add(land, backdrop(fade, 0.2, -9, true));
+  yield;
+  group.add(land, yield* backdrop(fade, 0.2, -9, true));
 
   // cỏ mọc trên đỉnh bờ
   const areas = [];
@@ -45,10 +47,12 @@ export function makePond(fade) {
   areas.push([-6, -1.5, -6.4, -5.2, 0.32], [1.5, 6, -6.4, -5.2, 0.32], [-1.5, 1.5, -6.6, -5.4, 0.32]);
   const tufts = grass(areas, 1500, fade, HAZE, 13);
   land.add(tufts);
+  yield;
 
   const paddle = makePaddle(fade);
   group.add(paddle.group);
 
+  yield;
   const surface = { value: 0 };
   const bag = makeBag(fade, 150, 5, 0.6, labelTexture(), surface), fry = makeFry(fade);
   group.add(bag.group, fry.mesh);

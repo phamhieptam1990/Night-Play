@@ -5,8 +5,10 @@ import { makeRig } from './shrimp-rig.js';
 import { makeEggs } from './st-eggs.js';
 import { U, smooth, patch } from './shared.js';
 
-export async function makeHero(fade, uniforms) {
-  const shrimp = await loadShrimp(fade, uniforms);
+const BOI = 3.4, XA = 17;   // giây bơi vào; độ lùi xa lúc đầu
+
+export async function makeHero(fade, uniforms, nhip) {
+  const shrimp = await loadShrimp(fade, uniforms, nhip);
   const group = new THREE.Group(), tilt = new THREE.Group();
   shrimp.root.position.set(-2.1, 9.0, 7.0);   // đưa tâm thân về gốc toạ độ
   tilt.add(shrimp.root);
@@ -24,6 +26,7 @@ export async function makeHero(fade, uniforms) {
   return {
     group, pellets, shrimp,
     skipIntro() { intro = 10; },
+    daToi: () => intro >= BOI,
     /** đứng yên đúng tư thế (để chụp ảnh tĩnh) */
     settle() { intro = 10; idle = 0; userYaw = 0; },
     rotate(dYaw) { userYaw = Math.max(-2.6, Math.min(2.6, userYaw + dYaw)); idle = 0; },
@@ -31,11 +34,15 @@ export async function makeHero(fade, uniforms) {
     /** rải thức ăn quanh điểm world; tôm bò tới rồi quay lại */
     feed(at) { food = { at: at.clone(), t: 0 }; pellets.visible = true; idle = 0; },
     get turned() { return Math.min(1, Math.abs(userYaw) / 1.1); },
-    update(dt, pose) {
-      intro += dt; idle += dt;
+    /** D: khoảng cách máy quay; boi=false thì còn đứng chờ ở xa */
+    update(dt, pose, D = 6, boi = true) {
+      // khung chậm lẻ tẻ chỉ làm chậm một nhịp, không làm tôm nhảy một quãng
+      if (boi) { intro += Math.min(dt, 1 / 30); idle += dt; }
       const t = U.uTime.value;
-      const k = 1 - Math.pow(1 - smooth(0, 1, intro / 3.4), 1.6);   // 0 ở xa .. 1 tới nơi
-      const far = (1 - k) * pose.introK;
+      // phóng to đều theo cỡ nhìn thấy (log khoảng cách), đầu êm cuối êm: chia đều theo mét thì cỡ trên màn vọt ở cuối
+      const xa = D * (Math.pow((D + XA) / D, 1 - smooth(0, 1, intro / BOI)) - 1) / XA;   // 1 ở xa .. 0 tới nơi
+      const k = 1 - xa;
+      const far = xa * pose.introK;
       // cứ ~17 giây lướt sát ống kính một lần rồi về chỗ
       const u = (idle % 17) / 17, close = Math.pow(Math.max(0, Math.sin((u - 0.45) * Math.PI / 0.4)), 2) * (u > 0.45 && u < 0.85 ? 1 : 0) * pose.pass;
       walk = 0;
@@ -61,7 +68,7 @@ export async function makeHero(fade, uniforms) {
       group.position.copy(pose.pos).add(offset);
       group.position.x += (pose.side || 0) * gone * 3.5 + far * 3.2 + close * (pose.portrait ? 0.04 : -0.12);
       group.position.y += bob + far * 0.9 - close * 0.1;
-      group.position.z += close * (pose.portrait ? 0.3 : 0.55) - far * 17 - gone * 5;
+      group.position.z += close * (pose.portrait ? 0.3 : 0.55) - far * XA - gone * 5;
       const yaw = pose.yaw + userYaw + far * 0.45 + Math.sin(t * 0.37) * 0.07 * pose.alive - close * (pose.portrait ? 0.04 : 0.08);
       group.position.x += Math.sin(yaw) * r.back * 0.5; group.position.z += Math.cos(yaw) * r.back * 0.5;
       group.rotation.y = yaw;

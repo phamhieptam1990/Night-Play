@@ -6,7 +6,7 @@ import { laMang } from './benh-to.js';
 
 const SAMPLES = 1100, NEAR_PX = 9, DEPTH_GAP = 0.22;
 
-export function makeAnchors(shrimp, parts) {
+export async function makeAnchors(shrimp, parts, nhip = async () => {}) {
   const picks = [], anchors = parts.map(() => []), mang = parts.length;
   anchors.push([]);   // neo phụ: vùng mang
   const total = shrimp.meshes.reduce((n, m) => n + m.geometry.attributes.position.count, 0);
@@ -20,6 +20,7 @@ export function makeAnchors(shrimp, parts) {
       v.fromBufferAttribute(pos, i); mesh.applyBoneTransform(i, v); v.applyMatrix4(mesh.matrixWorld);
       all.push({ mesh, i, id: part.getX(i), x: v.x, y: v.y, z: v.z });
       if (i % step === 0) picks.push({ mesh, i, id: part.getX(i), x: 0, y: 0, d: 0 });
+      if ((i & 511) === 511) await nhip();
     }
   }
   const mid = all.reduce((s, a) => s + a.x, 0) / all.length;

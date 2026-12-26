@@ -1,5 +1,5 @@
 # TRẠI TÔM GIỐNG HUY HOÀNG: LÀM TIẾP TỪ ĐÂY (đọc tệp này trước, rồi khối "LÀM TIẾP" của tệp liên quan)
-Cập nhật 25/12/2026. Thư mục /Users/lap60775/a4b/game-tom, nhánh tom-giong. **CHƯA commit, chưa push, chưa deploy**, nhưng user ĐÃ CHO PHÉP deploy trại tôm khi xong. Không git stash/reset/checkout/clean ở đây.
+Cập nhật 25/12/2026. Thư mục /Users/lap60775/a4b/game-tom, nhánh tom-giong. **ĐÃ DEPLOY 25/12/2026: https://nightplay.vn/tomgionghuyhoang/ (main 9dc48abd, sw v1082), noindex.** Lần sau: commit ở tom-giong, gộp vào main ở game-deploy, nâng sw, build, deploy. Không git stash/reset/checkout/clean ở đây.
 
 ## LÀM TIẾP TỪ ĐÂY (user nghỉ 25/12, về nói "làm tiếp")
 Đã duyệt ảnh: Tôm giống, Chăm sóc, Bệnh, Tài liệu, Tính nhanh, Làm ao, Vận chuyển, Liên hệ.
@@ -10,7 +10,7 @@ Còn lại, theo thứ tự:
 4. [x] Bỏ hết mũi tên ở 9 trang (agent Sonnet khác); chỗ bấm được thì rê chuột phải đổi màu theo bộ. Không gạch chân. Giữ nút phát video, dấu + ở Bà con hay hỏi.
 5. [x] Chữ mô tả bệnh ở iPad 820 còn nhỏ.
 6. [x] Opus xem ảnh 1–4, rồi kiểm tổng: build.js, check.js mọi trang, --trang=mau, check-re-chuot.js 4 bộ, test-tinh.js, chữ 130%.
-7. [ ] DEPLOY: commit CHỈ phần trại tôm (landing/tomgionghuyhoang, scripts/tomgiong, docs/*TRAI-TOM*, scripts/build.js, feedback-inject.js, seo-pages.js). tom-giong đang THIẾU 3 commit của main: gộp vào main mới nhất ở worktree /Users/lap60775/a4b/game-deploy, nâng sw.js cao hơn v1081, npm run build, node scripts/check-worker-bundle.js phải ✓, push main, npx wrangler deploy (Node ≥20). dist không được có thu-3d.html. Kiểm nightplay.vn/tomgionghuyhoang/ ra 200, noindex, trang chủ nightplay và game vẫn chạy.
+7. [x] DEPLOY: commit CHỈ phần trại tôm (landing/tomgionghuyhoang, scripts/tomgiong, docs/*TRAI-TOM*, scripts/build.js, feedback-inject.js, seo-pages.js). tom-giong đang THIẾU 3 commit của main: gộp vào main mới nhất ở worktree /Users/lap60775/a4b/game-deploy, nâng sw.js cao hơn v1081, npm run build, node scripts/check-worker-bundle.js phải ✓, push main, npx wrangler deploy (Node ≥20). dist không được có thu-3d.html. Kiểm nightplay.vn/tomgionghuyhoang/ ra 200, noindex, trang chủ nightplay và game vẫn chạy.
 8. KHÔNG kèm 4 khu động vật (nhánh daiduong), user dặn 25/12.
 Nếu agent cũ đã mất thì giao agent Sonnet mới, mỗi mục 1–4 xem thật trên trang trước vì có thể đã xong một phần. Bản sao lưu: /Users/lap60775/a4b/luu-phien-25-12-tom/ (tệp nén cả phần trại tôm + script chụp).
 Chờ user/trại: thử video trên iPhone thật; có thêm bộ "Sáng" không; phiếu xét nghiệm; trại duyệt số kỹ thuật, 5 hình bệnh, nội dung video.
@@ -115,3 +115,8 @@ C. Trước khi báo xong hẳn: check.js mọi trang × mọi cỡ, 4 màu, ch�
 - 25/12 User chê nhãn Cẩm nang ngược → vòng CAO chữ TRÊN (2, 4), vòng THẤP chữ DƯỚI (1, 3, 5), nhãn sát vòng. Đã giao lại nhóm trang chủ.
 - 25/12 User: Cẩm nang trang chủ MOBILE layout oki (giữ), bản MÁY TÍNH chán → cần bố cục khác cho ≥1024.
 - 25/12 Cẩm nang MÁY TÍNH: chốt "năm cột ảnh mở rộng" (rê cột nào cột đó mở, cả cột là liên kết, chân cột dải ngà/nhấn cắt sóng liền). Giao nhóm trang chủ, chờ nen/cn-rong.jpg.
+- 25/12 22h: User báo con tôm 3D trang chủ GIẬT. Đo: đứng yên 60 fps, khựng vài giây đầu (dựng cảnh sau + compile đồng bộ + tự hạ DPR đúng lúc tôm bơi vào). Đã giao sửa, xong thì duyệt nen/tom-muot.jpg + do-giat.js rồi đưa lên.
+- 25/12 User báo thau tôm ("Bắt giống nhìn bốn điều") cũng lag trên ĐIỆN THOẠI. Nghi: iPhone chọn WebM VP9, mask-image đè video, 30 hình/giây, tải muộn. Giao cùng nhóm sửa con tôm: MP4 trước, cắt tròn thay mask, 60 hình/giây, tải trước; ảnh nen/thau-moi.jpg.
+- 25/12 User dùng iPhone 11 (414x896 DPR2, A13): nhắm mượt trên máy này.
+- 25/12 Máy user chính xác: iPhone 11, iOS 17.0.3.
+- 25/12 khuya: XONG con tôm giật + thau (Opus đo lại: máy tính khung dài nhất 320 → 97 ms, điện thoại giả lập 841 → 252 ms lúc mở; ảnh nen/tom-intro.jpg, thau-moi.jpg đã duyệt). Đã commit ở tom-giong, CHƯA deploy: chờ user gật, rồi thử iPhone 11 thật.

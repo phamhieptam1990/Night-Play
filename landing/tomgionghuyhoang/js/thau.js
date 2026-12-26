@@ -15,5 +15,13 @@
     nut.querySelector("span").textContent = dung ? "Chạy hình thau" : "Dừng hình thau";
     chay();
   });
-  new IntersectionObserver(function (e) { trong = e[0].isIntersecting; chay(); }, { threshold: .25 }).observe(v);
+  /* tải trước khi còn cách khoảng một màn, tới nơi là phát được ngay */
+  var gan = new IntersectionObserver(function (e) {
+    if (!e[e.length - 1].isIntersecting) return;
+    gan.disconnect();
+    v.preload = "auto"; v.load();
+    chay();
+  }, { rootMargin: "100% 0px" });
+  gan.observe(v);
+  new IntersectionObserver(function (e) { trong = e[e.length - 1].isIntersecting; chay(); }, { threshold: .1 }).observe(v);
 })();

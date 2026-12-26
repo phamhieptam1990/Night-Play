@@ -190,6 +190,17 @@ export function makeThau(renderer, size, opt = {}) {
       fish.update(t);
       renderer.render(scene, cam);
     },
+    /** hình chữ nhật bao đúng mép ngoài vành thau, theo tỉ lệ 0..1 của khung vẽ (hình chiếu của đường tròn là elip) */
+    vanhThau() {
+      let x0 = 1, y0 = 1, x1 = 0, y1 = 0;
+      const p = new THREE.Vector3();
+      for (let i = 0; i < 720; i++) {
+        p.set(Math.cos((i / 720) * TAU) * 2.225, 0.86, Math.sin((i / 720) * TAU) * 2.225).project(cam);
+        const x = (p.x + 1) / 2, y = (1 - p.y) / 2;
+        x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+      }
+      return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+    },
     /** toạ độ % trên khung hình */
     point(x, y, z) { const p = new THREE.Vector3(x, y, z).project(cam); return [Math.round((p.x + 1) * 500) / 10, Math.round((1 - p.y) * 500) / 10]; },
   };
