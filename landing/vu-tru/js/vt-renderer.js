@@ -8,8 +8,17 @@ export const isSmall = () => Math.min(innerWidth, innerHeight) <= 600 || innerWi
 export const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ratio = () => window.__vtShotDpr || Math.min(devicePixelRatio || 1, cfg().dpr, isPhone() ? 1.25 : 2);
 
+// thử trên canvas phụ trước: máy không có WebGL2 (three r170 bắt buộc) thì khỏi gọi three, khỏi đổ lỗi đỏ ra console
+function hasWebGl() {
+  try {
+    const gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return false;
+    gl.getExtension('WEBGL_lose_context')?.loseContext(); return true;
+  } catch (e) { return false; }
+}
+
 export function createRenderer(canvas) {
-  let renderer; // máy tắt/không có WebGL: báo cho người dùng rồi ném tiếp để dừng cảnh 3D
+  if (!hasWebGl()) { showNoGl(); return null; } // máy tắt/không có WebGL: báo cho người dùng, vt-main dừng cảnh 3D
+  let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', alpha: false, stencil: false }); }
   catch (e) { showNoGl(); throw e; }
   renderer.setClearColor(0x000000, 1); renderer.toneMapping = THREE.NoToneMapping;
