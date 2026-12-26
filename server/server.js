@@ -48,6 +48,7 @@ try {
   fs.rmSync(d, { recursive: true, force: true }); fs.mkdirSync(d, { recursive: true });
   require("../scripts/build-moi.js").build(d); MOI_DEV = d;
   process.on("exit", () => { try { fs.rmSync(d, { recursive: true, force: true }); } catch (e) {} });
+  for (const [sig, code] of [["SIGINT", 130], ["SIGTERM", 143], ["SIGHUP", 129]]) process.once(sig, () => process.exit(code));   // bị ngắt cũng phải chạy "exit" để xoá thư mục tạm
 } catch (e) { console.warn("[dev] không sinh được /moi/ cục bộ:", e.message); }
 /* Địa chỉ không có trang: bản thật (Cloudflare "404-page") trả landing/404.html với mã 404; bản dev làm giống. Chỉ cho địa chỉ trang (không đuôi hoặc .html), tệp thiếu khác vẫn 404 JSON. */
 function notFound(res, rel) {

@@ -45,16 +45,21 @@ html.mo-js .mt-filter { display: flex; }
   .mt-month { margin-top: 18px; gap: 8px; }
   .mt-month h3 { font-size: .875rem; padding-left: 4px; }
   .mt-month ul { border-radius: 16px; }
-  .mt-item { grid-template-columns: 92px minmax(0, 1fr); gap: 4px 12px; padding: 12px; }
-  .mt-pic { align-self: start; }
-  .mt-pic img { aspect-ratio: 4 / 3; border-radius: 10px; }
-  .mt h4 { font-size: 1rem; }
-  .mt-tg { font-size: .875rem; }
-  .mt .btn.mt-play { grid-column: 2; justify-self: start; margin-top: 4px; }
+  /* hàng gọn kiểu iOS: cả hàng bấm được (.mt-go phủ kín), nút chơi thu thành ô tròn 44px cùng hàng */
+  .mt-item { grid-template-columns: 72px minmax(0, 1fr) 44px; gap: 10px; min-height: 88px; padding: 10px 10px 10px 12px; }
+  .mt-pic img { aspect-ratio: 1; border-radius: 12px; }
+  .mt h4 { font-size: .9375rem; text-wrap: balance; }
+  .mt-tg { display: none; }
+  .mt-txt .mo-meta { gap: 0 6px; margin-top: 4px; font-size: .75rem; }
+  .mt-txt .mo-meta .chip { min-height: 0; padding: 0; border: 0; background: none; color: inherit; font-size: inherit; }
+  .mt-txt .mo-meta .chip.new { padding: 0 6px; border-radius: 8px; background: #ffc65c; color: #241700; }
+  .mt-txt .mo-meta .chip::after { content: "·"; margin-left: 6px; }
+  .mt-txt .mo-meta .chip.new::after { content: none; }
+  .mt .btn.mt-play { width: 44px; min-width: 44px; height: 44px; padding: 0; border-radius: 22px; font-size: 0; }
+  .mt .btn.mt-play::before { content: ""; border: solid transparent; border-width: 7px 0 7px 11px; border-left-color: currentColor; margin-left: 3px; }
 }
 /* điện thoại chữ lớn: bỏ ảnh nhỏ để chữ có đủ bề ngang */
 @media (max-width: 599px) {
-  html[data-ng-fs="3"] .mt-item, html[data-ng-fs="4"] .mt-item { grid-template-columns: minmax(0, 1fr); }
+  html[data-ng-fs="3"] .mt-item, html[data-ng-fs="4"] .mt-item { grid-template-columns: minmax(0, 1fr) 44px; }
   html[data-ng-fs="3"] .mt-pic, html[data-ng-fs="4"] .mt-pic { display: none; }
-  html[data-ng-fs="3"] .mt .btn.mt-play, html[data-ng-fs="4"] .mt .btn.mt-play { grid-column: 1; justify-self: start; }
 }

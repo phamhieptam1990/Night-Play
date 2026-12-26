@@ -4,7 +4,7 @@ const { T, fmtDate, isFresh, catOf } = require("./data.js");
 /* Night Pass chỉ là nhãn nhỏ ở mục giao diện (game mở miễn phí, chỉ giao diện cần gói). */
 function meta(x, l, today, o) {
   const t = T[l];
-  return `<p class="mo-meta">${isFresh(x, today) ? `<span class="chip new">${t.fresh}</span>` : ""}<span class="chip cat">${t.cats[catOf(x)]}</span>`
+  return `<p class="mo-meta" data-id="${x.id}">${isFresh(x, today) ? `<span class="chip new">${t.fresh}</span>` : ""}<span class="chip cat">${t.cats[catOf(x)]}</span>`
     + `${x.type === "skin" && x.nightPass ? `<span class="chip np">${t.np}</span>` : ""}`
     + `${o && o.noDate ? "" : `<time datetime="${x.date}" aria-label="${t.pubAria} ${fmtDate(x.date, l)}">${fmtDate(x.date, l)}</time>`}</p>`;
 }

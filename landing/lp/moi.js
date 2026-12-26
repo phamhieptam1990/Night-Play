@@ -42,6 +42,10 @@
       });
     });
     var s = localStorage.getItem("lang"), alt = s && d.querySelector('link[rel=alternate][hreflang="' + s + '"]');
-    if ((s === "vi" || s === "en") && s !== lang && alt && !sessionStorage.getItem("lsel")) { sessionStorage.setItem("lsel", "1"); location.replace(new URL(alt.href).pathname); }
+    if ((s === "vi" || s === "en") && s !== lang && alt && !sessionStorage.getItem("lsel")) { sessionStorage.setItem("lsel", "1");
+      /* chuyển hướng ngôn ngữ thì không làm hiệu ứng chuyển trang (hiệu ứng chặn thao tác trong lúc chạy) */
+      addEventListener("pageswap", function (e) { if (e.viewTransition) e.viewTransition.skipTransition(); });
+      location.replace(new URL(alt.href).pathname);
+    }
   } catch (e) {}
 })();

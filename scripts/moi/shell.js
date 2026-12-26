@@ -50,10 +50,11 @@ function doc(l, o) {
 <link rel="preload" href="/shared/fonts/inter-var-latin-vi.woff2" as="font" type="font/woff2" crossorigin>
 ${css.map((h) => `<link rel="stylesheet" href="${h}">`).join("\n")}
 <script src="/lp/moi.js" defer></script>
+<script src="/lp/moi-fx.js" defer></script>
 <script type="application/ld+json">${JSON.stringify(o.ld).replace(/</g, "\\u003c")}</script>
 ${shellHead("")}
 </head>
-<body class="mo-page" data-lang="${l}">
+<body class="mo-page" data-lang="${l}" data-seen="${t.seen}" data-pause="${t.pause}" data-resume="${t.resume}">
 ${shellBody(l, "")}
 <a class="skip" href="#main">${l === "vi" ? "Bỏ qua, tới nội dung" : "Skip to content"}</a>
 <main id="main">

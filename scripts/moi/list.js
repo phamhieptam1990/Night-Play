@@ -7,7 +7,7 @@ const HERO = 3, BENTO = 5;   // hero chỉ lấy mục có cảnh thật chiếm
 
 function slide(x, l, today, i) {
   const t = T[l];
-  return `<article class="mh-slide${i ? "" : " on"}" id="${x.id}" data-item>
+  return `<article class="mh-slide${i ? "" : " on"}" ${x.clip ? `data-clip="${x.clip}" ` : ""}id="${x.id}" data-item>
      ${wideImg(x, l, { cls: "mh-bg", big: true, eager: i === 0, sizes: "(min-width: 1200px) 100vw, (min-width: 600px) 100vw, 100vw" })}
      <div class="mh-in"><div class="mh-txt">
       ${meta(x, l, today)}
@@ -31,7 +31,7 @@ function card(x, l, today, cls, primary) {
 function row(x, l, today, up) {
   return `<li class="mt-row${up ? " up" : ""}" data-cat="${catOf(x)}">
       <article class="mt-item"${up ? "" : ` id="${x.id}" data-item`}>
-       <div class="mt-pic">${wideImg(x, l, {})}</div>
+       <div class="mt-pic">${wideImg(x, l, { thumb: true })}</div>
        <div class="mt-txt">
         <h4><a class="mt-go" href="${href(x, l)}">${esc(x.name[l])}</a></h4>
         <p class="mt-tg">${esc(x.tagline[l])}</p>
@@ -92,4 +92,4 @@ function timeline(L, l, today) {
   </section>`;
 }
 const body = (L, l, today) => [hero(L, l, today), bento(L, l, today), timeline(L, l, today)].join("\n  ");
-module.exports = { body };
+module.exports = { body, card };

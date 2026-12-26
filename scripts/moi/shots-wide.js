@@ -1,4 +1,4 @@
-/* Chụp ảnh NGANG thật cho /moi/ từ app/game đang chạy: landing/moi/img/wide/<id>.webp (1600x900) + <id>-800.webp (800x450),
+/* Chụp ảnh NGANG thật cho /moi/ từ app/game đang chạy: landing/moi/img/wide/<id>.webp (1600x900) + <id>-800.webp (800x450) + <id>-320.webp (320x180),
    rồi ghi trường "wide" vào landing/moi/launches.json. Chạy: NODE_PATH=<puppeteer-core + sharp> node scripts/cozygame/shots-moi.js --wide [id,id]
    RAW=<thư mục> : giữ thêm ảnh JPG để xem nhanh. */
 "use strict";
@@ -55,9 +55,10 @@ async function shoot(br, base, x) {
   await wait(500);
   const clip = sc.crop && { x: sc.crop[0], y: sc.crop[1], width: sc.crop[2], height: sc.crop[2] * 9 / 16 };
   const png = await pg.screenshot({ type: "png", clip: clip || undefined }); await pg.close();
-  const big = async (w, max) => { let q = 82, b; do { b = await sharp(png).resize(w, w * 9 / 16, { fit: "cover" }).webp({ quality: q, effort: 6 }).toBuffer(); q -= 6; } while (b.length > max && q > 30); return b; };
-  const a = await big(1600, 170 * 1024), s = await big(800, 55 * 1024);
-  fs.writeFileSync(path.join(out, x.id + ".webp"), a); fs.writeFileSync(path.join(out, x.id + "-800.webp"), s);
+  const big = async (w, max) => { let q = 82, b; do { b = await sharp(png).resize(w, w * 9 / 16, { fit: "cover" }).webp({ quality: q, effort: 6 }).toBuffer(); q -= 6;
+    } while (b.length > max && q > 30); return b; };
+  const a = await big(1600, 170 * 1024), s = await big(800, 55 * 1024), th = await big(320, 14 * 1024);
+  fs.writeFileSync(path.join(out, x.id + ".webp"), a); fs.writeFileSync(path.join(out, x.id + "-800.webp"), s); fs.writeFileSync(path.join(out, x.id + "-320.webp"), th);
   if (process.env.RAW) fs.writeFileSync(path.join(process.env.RAW, x.id + ".jpg"), await sharp(png).resize(1067, 600).jpeg({ quality: 82 }).toBuffer());
   console.log(x.id, Math.round(a.length / 1024) + "KB / " + Math.round(s.length / 1024) + "KB");
 }
@@ -76,5 +77,5 @@ async function run(only) {
     + nl + sp + '"wide": "/moi/img/wide/' + id + '.webp",' + nl + sp);
   fs.writeFileSync(DATA, txt);
 }
-module.exports = { run };
+module.exports = { run, serve, seed, hideApp };
 if (require.main === module) run((process.argv[2] || "").split(",").filter(Boolean));
