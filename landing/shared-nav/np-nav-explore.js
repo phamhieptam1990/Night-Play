@@ -5,7 +5,7 @@ export function bindExplore(nav, mega, openSheet) {
   let cur = null, how = '', tIn = 0, tOut = 0;
   const btn = (id) => nav.querySelector('.np-gb[data-m="' + id + '"]');
   const btns = () => [...nav.querySelectorAll('.np-items .np-it')];
-  const list = () => [...mega.querySelectorAll('.np-mp[data-m="' + cur + '"] ' + FOCUS)];
+  const list = () => [...mega.querySelectorAll('.np-mp[data-m="' + cur + '"] :is(' + FOCUS + ')')];
   function setOpen(id, h) {
     clearTimeout(tIn); clearTimeout(tOut);
     nav.querySelectorAll('.np-gb').forEach((b) => b.setAttribute('aria-expanded', String(b.dataset.m === id)));
@@ -43,6 +43,7 @@ export function bindExplore(nav, mega, openSheet) {
     const L = list(), i = L.indexOf(a), onBtn = a && a.classList && a.classList.contains('np-gb');
     if (k === 'ArrowDown' || k === 'ArrowUp') { if (!L.length) return; e.preventDefault(); L[i < 0 ? (k === 'ArrowDown' ? 0 : L.length - 1) : (i + (k === 'ArrowDown' ? 1 : L.length - 1)) % L.length].focus(); }
     else if ((k === 'ArrowRight' || k === 'ArrowLeft') && onBtn) { const B = btns(), j = B.indexOf(a), n = B[(j + (k === 'ArrowRight' ? 1 : B.length - 1)) % B.length]; e.preventDefault(); n.focus(); if (n.classList.contains('np-gb')) setOpen(n.dataset.m, 'click'); else setOpen(null); }
+    else if ((k === 'ArrowRight' || k === 'ArrowLeft') && i >= 0 && a.classList.contains('np-tile')) { e.preventDefault(); L[(i + (k === 'ArrowRight' ? 1 : L.length - 1)) % L.length].focus(); }
     else if (k === 'Home' && i >= 0) { e.preventDefault(); L[0].focus(); } else if (k === 'End' && i >= 0) { e.preventDefault(); L[L.length - 1].focus(); }
     else if (k === 'Tab' && onBtn && !e.shiftKey && L.length) { e.preventDefault(); L[0].focus(); }
     else if (k === 'Tab' && e.shiftKey && i === 0) { e.preventDefault(); btn(cur).focus(); }
