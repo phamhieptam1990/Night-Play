@@ -1,0 +1,56 @@
+/* Sổ bài 11. Chỉ áp cho #so của bài này. */
+#so[data-book="b08"] { --ink: #14202e; --gold: #ffd36b; }
+#so[data-book="b08"] .so-head::before { background: linear-gradient(rgba(20,44,84,.93) 0, rgba(20,44,84,.9) calc(100% - 130px),
+  rgba(20,44,84,.8) calc(100% - 96px), rgba(20,44,84,.55) calc(100% - 66px), rgba(20,44,84,.2) calc(100% - 34px), rgba(20,44,84,0) 100%); }
+#so[data-book="b08"] .so-foot::before { background: linear-gradient(rgba(20,44,84,0) 0, rgba(20,44,84,.45) 30px,
+  rgba(20,44,84,.86) 58px, rgba(20,44,84,.94) 84px, rgba(20,44,84,.97) 100%); }
+#so[data-book="b08"].short:not(.wide) .so-head::before { bottom: -26px; background: linear-gradient(rgba(20,44,84,.94) 0,
+  rgba(20,44,84,.88) calc(100% - 34px), rgba(20,44,84,.45) calc(100% - 14px), rgba(20,44,84,0) 100%); }
+#so[data-book="b08"].short:not(.wide) .so-foot::before { background: linear-gradient(rgba(20,44,84,0) 0, rgba(20,44,84,.85) 10px,
+  rgba(20,44,84,.95) 100%); }
+#so[data-book="b08"].wide::before { background: linear-gradient(90deg, rgba(20,44,84,.93) 0, rgba(20,44,84,.9) 38%,
+  rgba(20,44,84,.65) 46%, rgba(20,44,84,.2) 55%, rgba(20,44,84,0) 62%); }
+#so[data-book="b08"].wide .so-head::before, #so[data-book="b08"].wide .so-foot::before { display: none; }
+#so[data-book="b08"] .so-sub { color: #e4f6ff; }
+#so[data-book="b08"] .so-find::placeholder { color: #e4f6ff; }
+#so[data-book="b08"] .so-pick, #so[data-book="b08"] .so-answer, #so[data-book="b08"] .so-count,
+#so[data-book="b08"] .so-nav .nb, #so[data-book="b08"] .so-ic, #so[data-book="b08"] .so-why, #so[data-book="b08"] .so-ghost {
+  background: rgba(34,66,116,.96); }
+#so[data-book="b08"] .so-pick[aria-pressed="true"], #so[data-book="b08"] .nb.go { background: #ffd36b; color: var(--ink); }
+#so[data-book="b08"] .so-why[aria-pressed="true"] { background: #9ff3ff; color: var(--ink); }
+#so[data-book="b08"] .so-answers.done .so-answer.is { background: #ffd36b; color: var(--ink); }
+#so[data-book="b08"] .so-cell { color: #fff; }
+#so[data-book="b08"] .so-cell.lit { color: #241200; }
+#so[data-book="b08"].short:not(.wide) .so-kick { min-height: 46px; }
+#so[data-book="b08"].short:not(.wide) .so-answer { flex: 1 1 4em; min-height: 46px; padding: 7px 10px; font-size: 1.0625rem; }
+#so[data-book="b08"]:not(.wide) .so-name:not(.long):not(.small) { font-size: min(3rem, 11.5vw, 8vh); }
+@media (max-width: 340px) { #so[data-book="b08"]:not(.wide) .so-name.small { font-size: 1.375rem; white-space: nowrap; padding: 0 96px 0 56px; } }
+@media (max-width: 240px) {
+  #so[data-book="b08"] .so-picks, #so[data-book="b08"] .so-answers { flex-wrap: wrap; }
+  #so[data-book="b08"] .so-pick, #so[data-book="b08"] .so-answer { white-space: normal; min-width: 0; max-width: 100%; }
+  #so[data-book="b08"] .so-name.small, #so[data-book="b08"] .so-name.long, #so[data-book="b08"] .so-kick {
+    white-space: normal; padding: 0 4px; font-size: 1.125rem; overflow-wrap: anywhere; margin-top: 48px; }
+}
+@media (max-width: 240px) { #so[data-book="b08"]:not(.wide) .so-name.small { white-space: normal; padding: 0 4px; font-size: 1.125rem; } }
+#so[data-book="b08"][data-kind="end"] .so-foot::before { display: none; }
+#so[data-book="b08"].wide[data-kind="end"]::before, #so[data-book="b08"].wide[data-kind="toc"]::before {
+  background: linear-gradient(90deg, rgba(20,44,84,.93) 0, rgba(20,44,84,.82) 34%, rgba(20,44,84,0) 44%); }
+#so[data-book="b08"][data-kind="toc"] .so-name { margin-bottom: 8px; }
+/* máy hẹp: mười chấm + "Vì sao?" + hai nút không đủ chỗ (chữ to) */
+@media (max-width: 420px) {
+  #so[data-book="b08"] .so-nav { gap: 4px; }
+  #so[data-book="b08"] .so-nav .dots { gap: 3px; }
+  #so[data-book="b08"] .so-nav .dots i { width: 4px; }
+  #so[data-book="b08"] .so-nav .dots i.on { width: 8px; }
+  #so[data-book="b08"] .so-nav .so-why { padding: 0 6px; }
+}
+/* mục lục máy hẹp: chữ to làm nút "In" rộng ra, bỏ dãy chấm (đã có tám ô tủ để chọn) */
+@media (max-width: 480px) { #so[data-book="b08"][data-kind="toc"]:not(.wide) .so-nav .dots { display: none; } }
+/* chấm trang nằm trên sàn sáng và ô tủ: có nền riêng cho đủ tương phản */
+#so[data-book="b08"] .so-nav .dots { background: rgba(20,44,84,.94); padding: 7px 9px; border-radius: 12px; }
+@media (max-width: 420px) { #so[data-book="b08"] .so-nav .dots { padding: 6px 4px; } }
+#so[data-book="b08"] .so-nav .dots i:not(.on) { background: rgba(255,255,255,.55); }
+/* nút chọn, nút đáp án: chữ cách mép nút, được xuống dòng thay vì ép */
+#so[data-book="b08"] .so-picks { flex-wrap: wrap; }
+#so[data-book="b08"] .so-pick, #so[data-book="b08"] .so-answer { height: auto; padding: 7px 10px; line-height: 1.15; white-space: normal; }
+#so[data-book="b08"] .so-pick { flex: 1 1 5.6em; }

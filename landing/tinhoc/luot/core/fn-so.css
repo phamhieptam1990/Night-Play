@@ -82,3 +82,12 @@ body.fn.so-on { background: linear-gradient(#bfe6ff 0%, #e3f6ff 45%, #8fd36a 100
   background: linear-gradient(90deg, rgba(243,253,244,.95) 0, rgba(243,253,244,.9) 36%, rgba(243,253,244,0) 43%); }
 /* máy 320 chữ to: nút trả lời một kí tự vẫn đủ 46px bề ngang */
 #so:is([data-book="b26"], [data-book="b27"], [data-book="b28"]) .so-answer { min-width: 46px; }
+/* sổ b26-b32 luôn là trời sáng, kể cả theme tối: loa (nằm ngoài #so) và chấm trang phải đậm, tối thiểu 3:1 */
+body.fn.so-on #snd { background: rgba(18,52,70,.86); color: #fff; }
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]) .so-nav .dots i { background: rgba(12,38,51,.66); }
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]) .so-nav .dots i.on { background: #0b5d84; }
+/* máy thấp: thanh lật nổi trên cảnh 3D, chấm cần nền riêng như ô đếm trang */
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]) .so-nav .dots { padding: 0 3px; border-radius: 10px;
+  background: rgba(255,255,255,.92); box-shadow: 0 0 0 4px rgba(255,255,255,.92); }
+/* thanh lật dựng dọc: chừa chỗ cho viền tiêu điểm của nút "xuống" (nhô ~5px), kẻo nó vẽ đè hàng chấm */
+#so:is([data-book="b26"], [data-book="b27"], [data-book="b28"], [data-book="b29"], [data-book^="b3"]).dock:not(.wide) .so-nav .dots { margin-bottom: 5px; }

@@ -1,0 +1,59 @@
+/* Bài 15: khách đi ngang, chồng lớp, máy in, kính soi, ảnh PNG. */
+.walker { flex: none; display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; max-width: 30rem; animation: walk 1.1s ease-out; }
+.walker .art { flex: none; width: clamp(52px, 10vh, 104px); height: clamp(52px, 10vh, 104px); }
+.walker .bubble { min-width: 0; }
+@keyframes walk { from { transform: translateX(-70%); } 60% { transform: translateX(3%); } }
+
+.layrow { flex: 1; min-height: 0; width: 100%; display: flex; gap: 8px; align-items: stretch; }
+.layrow .frame { flex: 1; width: auto; }
+.laycol { flex: none; align-self: center; display: flex; flex-direction: column; gap: 4px; text-align: center; font-weight: 800; font-size: .9rem; }
+.laycol p { background: var(--card); border-radius: 10px; padding: 0 8px; }
+.layers { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.layers li { min-width: 4.6rem; padding: 6px 6px; border-radius: 10px; background: var(--card); box-shadow: inset 0 0 0 2px var(--line), 0 3px 0 rgba(20,50,100,.3); }
+.layers li.me { background: var(--gold); color: var(--gold-ink); }
+.layers li.me::before { content: "\25C6  "; }
+
+.paper.checker > canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 6px; }
+.paper.checker { background: repeating-conic-gradient(#e4ecf7 0 25%, #fff 0 50%) 0 0 / 22px 22px; }
+.paper > canvas.pix { image-rendering: pixelated; }
+.weigh { flex: none; width: min(100%, 20rem); height: 16px; border-radius: 8px; background: var(--card); box-shadow: inset 0 0 0 2px var(--line); overflow: hidden; }
+.weigh i { display: block; height: 100%; width: calc(var(--k) * 100%); min-width: 8px; background: var(--pick); }
+
+.printer { flex: none; width: min(78%, 20rem); height: 20px; border-radius: 12px 12px 6px 6px; background: #3b4a86; position: relative; margin-bottom: -12px;
+  z-index: 1; box-shadow: 0 6px 10px rgba(20,36,63,.3); }
+.printer::after { content: ""; position: absolute; left: 6%; right: 6%; bottom: 4px; height: 4px; border-radius: 2px; background: #0e1638; }
+.printrow { flex: 1; min-height: 0; width: 100%; display: flex; gap: 8px; align-items: stretch; }
+.printrow .frame { flex: 1; width: auto; }
+.printrow .paper { animation: feed .9s ease-out; }
+@keyframes feed { from { transform: translateY(-30px); opacity: .4; } }
+.glass { flex: none; align-self: center; width: min(40%, 40vh, 16rem); text-align: center; font-weight: 900; }
+.glass .lupa { display: block; width: 100%; aspect-ratio: 1; height: auto; border-radius: 50%; border: 6px solid #3b4a86; box-shadow: 0 8px 18px rgba(20,36,63,.35); }
+.glass p { display: inline-block; background: var(--card); border-radius: 12px; padding: 0 10px; margin-top: 4px; }
+
+@media (max-height: 699px) {
+  .walker .art { width: 46px; height: 46px; }
+  .laycol { font-size: .8rem; }
+  .layers li { padding: 2px 6px; }
+  .weigh { height: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .walker, .printrow .paper { animation: none; } }
+@media (prefers-color-scheme: dark) {
+  .layers li { box-shadow: inset 0 0 0 2px var(--line), 0 0 12px rgba(143,230,255,.35); }
+  .glass .lupa { border-color: #57d3c8; box-shadow: 0 0 22px rgba(120,230,255,.55); }
+  .printer { background: #57d3c8; }
+}
+/* máy rất nhỏ: bỏ thanh cân nặng và lời nhắc đi kèm để ảnh đủ to */
+@media (max-width: 340px) {
+  .weigh, body.b15[data-act="5"] #bar .note { display: none; }
+  body.b15[data-act="5"] .tag { font-size: .8rem; line-height: 1.15; }
+  body.b15[data-act="5"] .ch { padding: 2px 6px; font-size: .86rem; }
+}
+/* điện thoại nằm ngang: khách đứng cạnh tờ, bỏ khe máy in, tờ được cao hơn */
+@media (orientation: landscape) and (max-height: 500px) {
+  body.b15[data-act="1"] #world { flex-direction: row; }
+  body.b15[data-act="1"] .walker { flex-direction: column; width: 34%; }
+  body.b15[data-act="1"] .frame { height: 100%; flex: 1; width: auto; }
+  body.b15 .printer { display: none; }
+}
+/* dấu đúng/sai của tờ in thu nhỏ ra mép, khỏi che tiêu đề tờ rơi */
+.printrow .paper::after { width: 26px; height: 26px; font-size: 14px; top: -16px; right: -15px; }
