@@ -27,7 +27,7 @@
 .tbl b { display: flex; gap: 8px; }
 .d { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-style: normal; background: #2b3470; color: #dfe5ff; }
 .d.on { background: #ffcf5c; color: #3a2000; box-shadow: 0 0 14px rgba(255,190,70,.8); }
-.end { font-weight: 800; text-align: center; margin-top: 24px !important; }
+.sheet .end { font-weight: 800; text-align: center; margin-top: 24px !important; }
 .sheet .body > .act { display: flex; margin: 14px auto 0; }
 .preview { display: block; margin: 0 auto; max-height: min(58dvh, 560px); max-width: 100%; aspect-ratio: 9 / 16; border-radius: 14px; }
 .link { width: 100%; min-height: 44px; border: 0; border-radius: 12px; padding: 0 12px; background: #0c1236; color: #fff; font-size: 16px; }
