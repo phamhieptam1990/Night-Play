@@ -80,7 +80,7 @@ function measure() {
 
 function init() {
   if (document.getElementById('np-nav') && document.getElementById('np-nav').dataset.hy) return;
-  link('np-nav-overlay.css'); link('np-nav-explore.css'); link('np-nav-sheet.css'); link('np-nav-find.css'); link('np-nav-tablet.css'); link('np-nav-phone.css'); link('np-nav-theme.css');
+  link('np-nav-overlay.css'); link('np-nav-explore.css'); link('np-nav-sheet.css'); link('np-nav-find.css'); link('np-nav-tablet.css'); link('np-nav-worlds.css'); link('np-nav-phone.css'); link('np-nav-theme.css');
   if (glassOk()) link('np-nav-glass.css');
   nav = document.getElementById('np-nav'); const pre = !!nav;
   if (!pre) { nav = document.createElement('nav'); nav.id = 'np-nav'; nav.className = 'np-nav'; document.body.prepend(nav); }

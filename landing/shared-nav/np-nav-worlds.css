@@ -1,0 +1,50 @@
+/* Menu kiểu "tiles" (nav-data.json: "layout": "tiles", hiện là Khám phá): mỗi thế giới một ô. >=600px: ảnh trên + tên dưới, tối đa 4 ô/hàng, bảng co theo nội dung.
+   <600px (sheet) và màn thấp: lưới hàng gọn (ảnh vuông nhỏ trái, tên phải). Ô dùng lại class .np-mi (hiệu ứng, bàn phím). Chỉ dùng token --np-* / --g*. */
+.np-tiles { list-style: none; margin: 0; padding: 0; display: grid; }
+.np-tiles li { display: grid; min-width: 0; }
+.np-tiles .np-tile { display: grid; margin: 0; grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: center; gap: 8px; min-height: 44px;
+  padding: 8px 8px 10px; border: 2px solid transparent; border-radius: 18px; text-align: center; }
+.np-tile b { position: relative; max-width: 100%; font-size: 1rem; font-weight: 700; line-height: 1.25; text-wrap: balance; }
+.np-tim { position: relative; display: block; width: 100%; aspect-ratio: 1; height: auto; border-radius: 16px; object-fit: cover;
+  box-shadow: 0 0 0 1px var(--np-line), 0 6px 16px -8px rgba(0, 0, 0, .45); }
+.np-tiles .np-tim.np-mic { display: grid; width: 100%; height: auto; border-radius: 16px; }
+.np-tiles .np-tim.np-mic svg { width: 44%; height: 44%; }
+.np-tiles .np-tile:focus-visible { outline: 2px solid var(--np-acc); outline-offset: 0; background: var(--np-hover); }
+.np-tiles .np-tile:active { background: var(--np-hover); }
+.np-tiles .np-tile[aria-current] { border-color: var(--g, var(--np-acc)); background: var(--g-t, var(--np-tint)); }
+.np-tile[aria-current] b, .np-tile:focus-visible b { color: var(--g, var(--np-acc)); }
+@media (hover: hover) and (pointer: fine) { .np-tiles .np-tile:hover { translate: 0 -2px; background: var(--np-hover); } }
+
+@media (min-width: 600px) {
+  .np-mega .np-mwrap:has(> .np-mp-tiles:not([hidden])) { width: fit-content; max-width: 100%; }
+  .np-mega .np-mp-tiles { padding: 12px; }
+  .np-mega .np-tiles { grid-template-columns: repeat(var(--n, 4), minmax(0, 148px)); gap: 6px; }
+}
+/* màn thấp (điện thoại xoay ngang): ô thành hàng gọn để không phải cuộn */
+@media (min-width: 600px) and (max-height: 500px) {
+  .np-mega .np-tiles { grid-template-columns: repeat(var(--n, 4), minmax(0, 180px)); }
+  .np-mega .np-tiles .np-tile { display: grid; margin: 0; grid-template-columns: 48px minmax(0, 1fr); align-content: center; align-items: center;
+    justify-items: start; gap: 10px; padding: 6px; text-align: left; }
+  .np-mega .np-tiles .np-tim { width: 48px; height: 48px; border-radius: 12px; }
+}
+@media (max-width: 599px) {
+  .np-msheet .np-sb:has(> .np-tiles) { padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+  .np-msheet .np-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .np-msheet .np-tiles .np-tile { display: grid; margin: 0; grid-template-columns: 46px minmax(0, 1fr); align-content: center; align-items: center; justify-items: start;
+    gap: 10px; min-height: 60px; padding: 5px; border-radius: 16px; text-align: left; }
+  .np-msheet .np-tiles .np-tile:not([aria-current]) { border-color: var(--np-line); border-width: 1px; padding: 6px; }
+  .np-msheet .np-tiles .np-tim { width: 46px; height: 46px; border-radius: 12px; }
+}
+/* điện thoại hẹp: tên dài một từ (Underground) vẫn đủ chỗ */
+@media (max-width: 389px) {
+  .np-msheet .np-tiles .np-tile { grid-template-columns: 36px minmax(0, 1fr); gap: 7px; padding: 5px 4px; }
+  .np-msheet .np-tiles .np-tile:not([aria-current]) { padding: 6px 5px; }
+  .np-msheet .np-tiles .np-tim { width: 36px; height: 36px; border-radius: 10px; }
+  .np-msheet .np-tile b { font-size: .9rem; }
+}
+@media (max-width: 339px) {
+  .np-msheet .np-tiles .np-tile { grid-template-columns: 32px minmax(0, 1fr); gap: 6px; }
+  .np-msheet .np-tiles .np-tim { width: 32px; height: 32px; border-radius: 9px; }
+  .np-msheet .np-tile b { font-size: .875rem; }
+}
+@media (prefers-reduced-motion: reduce) { .np-tiles .np-tile:hover { translate: none; } }
