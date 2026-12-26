@@ -8,7 +8,7 @@ body.train { color: #0f2a36; background: linear-gradient(#8fd3ff 0%, #d9f1ff 48%
   text-shadow: 0 0 12px rgba(255,255,255,.95), 0 0 4px #fff; }
 #home { width: 100%; display: flex; justify-content: center; }
 #code { background: #12344a; min-width: min(15rem, calc(100vw - 20px)); }
-.train .nb, .train #snd { background: rgba(18,52,70,.8); }
+.train .nb, .train #snd, .train #ve-ds { background: rgba(18,52,70,.8); }
 .train .nb:disabled { opacity: .35; }
 .train .dots i { background: rgba(18,52,70,.4); }
 .train .dots i.on { background: #0b5d84; }
@@ -69,7 +69,7 @@ body.train.tight .pick { font-size: .8125rem; padding: 0 8px; min-width: 48px; }
   body.train { background: linear-gradient(#0b1b4d 0%, #1d3f86 45%, #3f7fb8 72%, #2f7f73 100%); }
   .train #top .cap { color: #fff; text-shadow: 0 2px 0 #06102e, 0 0 10px #06102e, 0 0 18px #06102e; }
   .train #code { box-shadow: 0 0 0 1px #5ee6ff, 0 0 16px rgba(94,230,255,.45); }
-  .train .nb, .train #snd { background: rgba(6,16,46,.85); box-shadow: 0 0 0 1px rgba(143,235,255,.6); }
+  .train .nb, .train #snd, .train #ve-ds { background: rgba(6,16,46,.85); box-shadow: 0 0 0 1px rgba(143,235,255,.6); }
   .train .nb.go { background: #ffcf5c; }
   .train .dots i { background: rgba(255,255,255,.5); }
   .train .dots i.on { background: #ffcf5c; }

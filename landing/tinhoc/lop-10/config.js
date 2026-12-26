@@ -6,6 +6,8 @@ TH.registerClass({
   profile: "teen",
   book: "Kết nối tri thức với cuộc sống",
   defaultMascot: "cyber-fox",
+  /* bài mới (34 bài) nằm ở luot/bNN/: #bNN của lớp này chuyển sang đó; ?kieu=cu xem bản cũ */
+  luot: "/tinhoc/luot/",
   seo: {
     title: "Tin học 10 tương tác: bài học có hình động, câu hỏi luyện tập | Học Vui Ngoại Ngữ",
     description:

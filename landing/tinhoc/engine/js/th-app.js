@@ -134,11 +134,22 @@
       },
     );
   }
+  /* lớp có trường luot (bài mới ở luot/bNN/): đường dẫn bài mới; "" nếu còn dùng bản cũ (?kieu=cu hoặc bài chưa sẵn sàng) */
+  function luotUrl(n) {
+    if (!T.cls || !T.cls.luot || /(^|[?&])kieu=cu(&|$)/.test(location.search) || T.READY.indexOf(n) < 0) return "";
+    return T.cls.luot + "b" + (n < 10 ? "0" : "") + n + "/";
+  }
   function go(hash) {
+    var m = /^#b(\d\d)$/.exec(hash),
+      u = m ? luotUrl(+m[1]) : "";
+    if (u) return void (location.href = u); /* bấm từ danh sách: đi thẳng, Back quay lại đúng danh sách */
     history.pushState({ th: 1 }, "", hash);
     route();
   }
   function route() {
+    var lb = /^#b(\d\d)$/.exec(location.hash),
+      lu = lb ? luotUrl(+lb[1]) : "";
+    if (lu) return void location.replace(lu); /* vào thẳng #bNN: thay thế mục lịch sử, Back không quay lại #bNN */
     var inPlay = /^#b\d\d$/.test(location.hash);
     document.documentElement.toggleAttribute("data-th-play", inPlay); /* CSS: trong bài học → khung full màn hình (web/iPad) */
     var m = /^#t(\d)$/.exec(location.hash),

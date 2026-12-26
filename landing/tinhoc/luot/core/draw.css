@@ -59,7 +59,7 @@ body.draw .cap { position: static; flex: none; margin: 6px 60px 0; min-height: 3
 .grip.diamond::after { transform: rotate(45deg); width: 14px; height: 14px; }
 svg.art { display: block; max-width: 100%; max-height: 100%; }
 
-body.draw .nb, body.draw #snd, body.draw #book { background: rgba(18,44,86,.88); color: #fff; }
+body.draw .nb, body.draw #snd, body.draw #ve-ds, body.draw #book { background: rgba(18,44,86,.88); color: #fff; }
 body.draw .nb.go { background: var(--gold); color: var(--gold-ink); }
 body.draw .dots i { background: rgba(20,36,63,.34); }
 body.draw .dots i.on { background: var(--pick); }
@@ -130,7 +130,7 @@ body.draw.so-on #app, body.draw.so-on #shop { visibility: hidden; }
   #shop .win { border-color: #cfe2ff; background: linear-gradient(#1c2a6e, var(--glass)); box-shadow: 0 0 26px rgba(150,190,255,.55); }
   #shop .desk::after { background: repeating-linear-gradient(90deg, transparent 0 88px, rgba(5,40,60,.18) 88px 91px); }
   .paper { box-shadow: 0 0 0 7px var(--frame), 0 7px 0 7px var(--frame-edge), 0 0 34px 6px rgba(120,230,255,.4); }
-  body.draw .nb, body.draw #snd, body.draw #book { background: rgba(10,20,52,.9); box-shadow: inset 0 0 0 1px rgba(143,216,255,.55); }
+  body.draw .nb, body.draw #snd, body.draw #ve-ds, body.draw #book { background: rgba(10,20,52,.9); box-shadow: inset 0 0 0 1px rgba(143,216,255,.55); }
   body.draw .nb.go { background: var(--gold); color: var(--gold-ink); }
   body.draw .dots i { background: rgba(238,244,255,.4); }
   .ch.main, .ch[aria-pressed="true"] { box-shadow: 0 0 14px rgba(143,230,255,.6), 0 4px 0 #2b6d88; }

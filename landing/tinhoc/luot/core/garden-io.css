@@ -16,7 +16,7 @@ body.sky-evening { background: linear-gradient(#c9bbf5 0%, #ffd9cc 50%, #d9e3b4 
 .dots i { background: rgba(18,52,70,.35); }
 .dots i.on { background: #0b5d84; }
 .nb.go { background: #ffcf5c; }
-#snd, #book { background: rgba(18,52,70,.72); }
+#snd, #ve-ds, #book { background: rgba(18,52,70,.72); }
 .hot.hint::after { box-shadow: 0 0 0 3px #fff, 0 0 20px 6px rgba(255,170,40,.85); }
 button:focus-visible, a:focus-visible, .ctl:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
 .sheet button:focus-visible, #code button:focus-visible { outline-color: #7ff0ff; }
@@ -99,7 +99,7 @@ body.tight .io-chip, body.tight .io-seg, body.tight .bar .act { font-size: min(.
   body, body:is(.sky-sunny, .sky-morning, .sky-cloudy, .sky-evening) { background: linear-gradient(#141c4a 0%, #2b3f7d 50%, #3f6f86 100%); color: #eef6ff; }
   #top .cap { color: #fff; text-shadow: 0 0 12px rgba(8,12,40,.95), 0 0 4px #0c1236; }
   #code { box-shadow: 0 0 0 2px rgba(127,240,192,.45), 0 0 18px rgba(127,240,192,.3); }
-  .nb, #snd, #book { background: rgba(255,255,255,.18); }
+  .nb, #snd, #ve-ds, #book { background: rgba(255,255,255,.18); }
   .nb.go { background: #ffcf5c; }
   .dots i { background: rgba(255,255,255,.35); }
   .dots i.on { background: #ffcf5c; }

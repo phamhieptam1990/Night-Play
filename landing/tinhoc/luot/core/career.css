@@ -12,7 +12,7 @@ body.career:not(.so-on) main::before { content: ""; position: fixed; z-index: -1
   pointer-events: none; background: linear-gradient(var(--halo) calc(100% - 20px), transparent); }
 body.career main { position: relative; z-index: 2; }
 body.career main > .cap { z-index: 2; }
-body.career .nb, body.career #snd, body.career #book { background: rgba(18,44,86,.86); color: #fff; }
+body.career .nb, body.career #snd, body.career #ve-ds, body.career #book { background: rgba(18,44,86,.86); color: #fff; }
 body.career .nb.go { background: var(--gold); color: var(--gold-ink); }
 body.career .dots i { background: rgba(20,36,63,.34); }
 body.career .dots i.on { background: var(--pick); }
@@ -65,7 +65,7 @@ body.career.rewind #bar { animation: rew .42s ease-in; }
 @media (prefers-color-scheme: dark) {
   body.career { --ink: #eef4ff; --card: #1b2b55; --line: #8fd8ff; --pick: #8fe6ff; --pick-ink: #06203a; --halo: rgba(9,16,44,.95);
     background: linear-gradient(#1b2a5e 0%, #3b3f86 60%, #6a4f8e 100%); }
-  body.career .nb, body.career #snd, body.career #book { background: rgba(10,20,52,.86); box-shadow: inset 0 0 0 1px rgba(143,216,255,.45); }
+  body.career .nb, body.career #snd, body.career #ve-ds, body.career #book { background: rgba(10,20,52,.86); box-shadow: inset 0 0 0 1px rgba(143,216,255,.45); }
   body.career .nb.go { background: var(--gold); color: var(--gold-ink); }
   body.career .dots i { background: rgba(238,244,255,.36); }
   #bar .ch.main, #bar .ch[aria-pressed="true"] { box-shadow: 0 0 14px rgba(143,230,255,.55), 0 4px 0 #2b6d88; }

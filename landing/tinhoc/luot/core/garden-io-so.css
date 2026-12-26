@@ -63,4 +63,4 @@ body:is(.b16, .b18).so-on { background: linear-gradient(#bfe6ff 0%, #e3f6ff 45%,
 /* máy 320: đoạn mã trong đề nằm dưới hàng nút góc, không chui vào sau nút mục lục */
 @media (max-width: 340px) and (orientation: portrait) { #so:is([data-book="b16"], [data-book="b18"]).short:not(.wide) .so-qsrc { margin-top: 30px; } }
 /* nút loa nằm trên trang sổ sáng (cả theme tối): nền sẫm cho biểu tượng trắng đọc được */
-body:is(.b16, .b18).so-on #snd { color: #fff; background: rgba(18,52,70,.9); }
+body:is(.b16, .b18).so-on #snd, body:is(.b16, .b18).so-on #ve-ds { color: #fff; background: rgba(18,52,70,.9); }

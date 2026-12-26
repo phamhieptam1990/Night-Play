@@ -7,7 +7,7 @@
 .hot.wide, .hot.wide::after { border-radius: 14px; }
 .hot:focus-visible { outline: 3px solid #0b3d8f; outline-offset: -2px; }
 #nav { background: rgba(24,32,54,.86); border-radius: 40px; padding: 5px; bottom: calc(env(safe-area-inset-bottom) + 7px); }
-#snd { background: rgba(24,32,54,.86); }
+#snd, #ve-ds { background: rgba(24,32,54,.86); }
 @media (orientation: portrait) and (max-height: 620px) {
   .cap { top: calc(env(safe-area-inset-top) + 6px); left: 62px; right: 62px; min-height: 48px; font-size: 1.05rem; display: flex; align-items: center;
     justify-content: center; }
