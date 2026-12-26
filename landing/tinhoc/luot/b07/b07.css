@@ -1,0 +1,4 @@
+/* Dùng thiết bị số: phòng riêng tường xanh tím, đèn vàng. */
+body { background: radial-gradient(120% 70% at 50% 8%, #dbe2ff 0%, #8d9fe0 46%, #3a3f7a 100%); }
+.sheet .todo { padding-left: 1.3em; }
+.sheet .todo li { margin-top: 6px; }

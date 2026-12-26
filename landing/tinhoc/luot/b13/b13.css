@@ -1,0 +1,15 @@
+/* Bài 13: hàng nút phép ghép hình. Vật chính là tờ vẽ, nút chia hàng đều cho ngón cái. */
+/* chữ tên phép dài: thu theo bề ngang máy, chật nữa thì xuống hàng chứ không tràn nút */
+.b13 #bar .ch.op { flex: 1 1 30%; min-width: max-content; padding: 2px 4px; gap: 3px; font-size: min(1rem, 3.9vw); }
+@media (orientation: landscape) { .b13 #bar .ch.op { font-size: min(1rem, 1.7vw); } }
+.b13 #bar .ch.half { flex: 1 1 44%; }
+.b13 .tag { font-size: 1rem; line-height: 1.2; }
+.b13 .board .paper > .art { cursor: grab; }
+@media (max-height: 699px) {
+  .b13 .guest .art { width: 44px; height: 44px; }
+  .b13 .tag { font-size: .9rem; padding: 0 10px; }
+}
+/* chữ to trên màn thấp: bỏ lời khách, nhường chỗ cho tờ vẽ (câu dẫn phía trên vẫn nói đủ) */
+@media (orientation: portrait) and (max-height: 699px) { html[style*="150%"] .b13 .guest > *, html[style*="130%"] .b13 .guest > * { display: none; } }
+/* màn ngang: bong bóng lời không chui dưới nút loa góc phải */
+@media (orientation: landscape) { .b13 .guest { padding: 0 52px; box-sizing: border-box; } }
