@@ -163,6 +163,30 @@ export function createTouch(world) {
   }
   world.stage.onTick(tick);
 
+  /* hình chiếu thật của từng vật chạm trên màn (robot kiểm: hai vật chạm được không che nhau) */
+  const Q = new THREE.Vector3();
+  function shapes() {
+    const out = [];
+    for (const it of items.values()) {
+      /* bảng nền, chỗ nhận (đồ vốn được thả vào đó) và cặp cố ý lồng nhau (chong) thì không tính */
+      if (it.under || it.target || it.chong) continue;
+      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      it.obj.updateWorldMatrix(true, true);
+      it.obj.traverseVisible((o) => {
+        if (!o.isMesh || o.material.transparent) return;
+        if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+        const b = o.geometry.boundingBox;
+        for (let i = 0; i < 8; i++) {
+          Q.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).applyMatrix4(o.matrixWorld);
+          const [x, y] = world.stage.project(Q.x, Q.y, Q.z);
+          x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+        }
+      });
+      if (x1 > x0) out.push({ key: it.key, obj: it.obj.uuid, box: [x0, y0, x1, y1] });
+    }
+    return out;
+  }
+
   return {
     /* o: { key, obj, label, r (bán kính thế giới), off [x,y,z] tâm chạm trong toạ độ vật, tap(), drop(khoáĐích) => false thì bay về,
        target: true nhận thả, move(điểm) kéo tự do, bob: tự nhún } */
@@ -195,6 +219,7 @@ export function createTouch(world) {
     hint: (f) => (hintFn = f),
     rest() { lastTouch = performance.now(); hand.hidden = true; },
     screen: (k) => (items.has(k) ? screen(items.get(k)) : null),
+    shapes,
   };
 }
 /* nhóm bọc để vật vừa nhún (nhóm ngoài) vừa có hoạt hình riêng (nhóm trong) */

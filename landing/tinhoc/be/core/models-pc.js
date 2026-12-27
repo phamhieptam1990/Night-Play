@@ -2,6 +2,7 @@
    Máy có màn: o.userData.screen (panel) và o.userData.show(hàm vẽ). */
 import { THREE, shape, group, at, panel, blob } from "./world.js";
 import { off, powerIcon } from "./draw2d.js";
+import { corded } from "./mouse3d.js";
 
 export const CASE = { grey: "#cfd9ee", red: "#ff7a85", blue: "#62b4ff", green: "#5fd08a", yellow: "#ffcf4a", purple: "#a98bff" };
 const INK = "#35436e";
@@ -53,22 +54,12 @@ export function keyboard(c = CASE.grey) {
   return g;
 }
 export function mouse(c = CASE.grey) {
-  const body = shape((b) => {
-    b.ball(0, 0.13, 0.05, 0.27, c, { ky: 0.55, kz: 1.6, seg: 24 });
-    /* đường chia hai nút và bánh xe */
-    b.box(0, 0.285, -0.14, 0.022, 0.02, 0.36, INK, { r: 0.008 });
-    b.box(0, 0.285, 0.05, 0.4, 0.016, 0.022, INK, { r: 0.006 });
-    b.box(0, 0.3, -0.17, 0.075, 0.07, 0.17, "#ff9f2e", { r: 0.03 });
-  });
-  /* một dây liền, mềm, uốn ra phía sau */
-  const way = [[0, 0.11, -0.36], [0.03, 0.05, -0.58], [0.19, 0.035, -0.73], [0.1, 0.035, -0.92], [-0.1, 0.035, -1.02]];
-  const cord = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(way.map((p) => new THREE.Vector3(...p))), 40, 0.028, 8),
-    new THREE.MeshBasicMaterial({ color: INK }));
   /* xoay chéo để thấy rõ thân dài, hai nút và dây */
-  const turn = group(body, cord);
+  const turn = group(corded(c));
   turn.rotation.y = -0.6;
+  turn.scale.setScalar(0.92);
   const g = group(turn);
-  shadow(g, 0.55, 0.95);
+  shadow(g, 0.6, 0.95);
   return g;
 }
 export function desktop(c = CASE.grey) {

@@ -26,8 +26,8 @@ const PAGES = [
 ];
 
 export function s4(ctx) {
-  const tall = ctx.portrait, pw = tall ? 1.55 : 1.75, ph = tall ? 4.2 : 2.0;
-  ctx.frame(tall ? [-1.68, -0.75, -0.5, 1.68, 4.8, 0.8] : [-2.5, -0.75, -0.5, 2.5, 2.4, 0.8], { yaw: 0, pitch: 0.2, lift: 0.14 }, true);
+  const tall = ctx.portrait, pw = tall ? 1.55 : 1.75, ph = tall ? 2.1 : 2.0;
+  ctx.frame(tall ? [-1.68, -0.75, -0.5, 1.68, 2.55, 0.8] : [-2.5, -0.75, -0.5, 2.5, 2.4, 0.8], { yaw: 0, pitch: 0.2, lift: 0.14 }, true);
   ctx.add(table(tall ? 3.4 : 4.2, 1.4), 0, 0, 0.1);
   const y = 0.12 + ph / 2;
   ctx.add(shape((b) => { b.box(0, y, -0.14, pw * 2 + 0.22, ph + 0.2, 0.12, "#e8765a", { r: 0.05 }); b.box(0, y, -0.07, 0.07, ph + 0.06, 0.06, "#b9503a", { r: 0.02 }); }));
@@ -96,7 +96,7 @@ export function s5(ctx) {
     b.box(0, -bh * 0.36, 0.015, bw, bh * 0.28, 0.02, "#9fdc86", { r: 0.008, glow: 0.4 });
     for (const s of [-1, 1]) b.box(s * bw * 0.3, -bh / 2 - (by + 0.75) / 2, -0.12, 0.14, by + 0.75, 0.1, "#b07a46", { r: 0.03 });
   })), 0, cy, -0.2);
-  ctx.add(table(tall ? 3.4 : 5.0, 0.9, 0.39, "#f2c48c"), 0, -0.18, 0.7);
+  ctx.add(table(tall ? 3.9 : 5.0, 0.9, 0.39, "#f2c48c"), 0, -0.18, 0.7);
   const st = ctx.mem("s5", () => ({ list: [] }));
   const clamp = (v, m) => Math.max(-m, Math.min(m, v));
   const put = (d, n) => {
@@ -111,7 +111,7 @@ export function s5(ctx) {
   };
   ctx.touch.add({ key: "bang", obj: board, r: 1.0, label: "Bức tranh", target: true, bob: false, under: true });
   st.list.forEach(put);
-  const gap = tall ? 0.8 : 1.15;
+  const gap = 1.15;
   HINH.forEach(([kind, label], i) => {
     const s = ctx.add(sticker(kind), (i - 1.5) * gap, 0.15, 0.75);
     ctx.touch.add({

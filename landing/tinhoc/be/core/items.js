@@ -5,7 +5,8 @@ import { gift } from "./models-things.js";
 import { roundButton, chair, deskLamp, fish, bubble } from "./models-more.js";
 import { smile, star, powerIcon } from "./draw2d.js";
 import { keyboard } from "./models-pc.js";
-import { bigMouse } from "../b06/man.js";
+import { corded } from "./mouse3d.js";
+import { robotModel } from "./robot.js";
 import { framed } from "../b08/tranh.js";
 
 export const ITEMS = {
@@ -36,8 +37,8 @@ export const ITEMS = {
   },
   /* chú chuột bên miếng phô mai */
   6: () => {
-    const m = bigMouse();
-    m.scale.setScalar(0.66);
+    const m = corded("#f4f6ff");
+    m.scale.setScalar(0.6);
     m.position.set(-0.12, 0.02, 0.05);
     m.rotation.y = 0.35;
     const cheese = shape((b) => {
@@ -61,6 +62,22 @@ export const ITEMS = {
   },
   /* khung tranh treo tranh em vẽ (lưu trên máy này) */
   8: () => framed(0.72, 0.56, 0.45),
+  /* bánh mì kẹp trên đĩa và bàn chải */
+  9: () => group(shape((b) => {
+    b.cyl(0, 0.05, 0, 0.42, 0.34, 0.08, "#ffffff", { seg: 26 });
+    [["#f0b968", 0.15, 0.3], ["#4fbf72", 0.24, 0.33], ["#ff5d73", 0.32, 0.29]].forEach(([c, y, r]) => b.cyl(0, y, 0, r, r, 0.09, c, { seg: 20 }));
+    b.ball(0, 0.4, 0, 0.31, "#f0b968", { ky: 0.5 });
+  })),
+  10: () => { const r = robotModel(); r.scale.setScalar(0.82); return r; },
+  /* bình tưới trong chiếc vòng lặp */
+  11: () => group(shape((b) => {
+    b.torus(0, 0.5, 0, 0.42, 0.05, "#a98bff", { seg: 40 });
+    b.cyl(-0.04, 0.42, 0.04, 0.19, 0.21, 0.32, "#39b6e8", { seg: 20 });
+    b.cyl(0.24, 0.5, 0.04, 0.035, 0.06, 0.32, "#39b6e8", { rz: -0.9 });
+    b.torus(-0.04, 0.6, 0.04, 0.14, 0.035, "#39b6e8", { arc: Math.PI });
+    b.ball(0, 0.93, 0, 0.08, "#ffc53d", { glow: 0.4 });
+    b.cyl(0, 0.04, 0, 0.26, 0.3, 0.08, "#ffc53d", { seg: 24 });
+  })),
 };
 const C = ["#a98bff", "#4cb2fa", "#3ec46d", "#ff7a85", "#ff9f43"];
 

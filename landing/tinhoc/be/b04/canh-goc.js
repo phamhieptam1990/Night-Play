@@ -4,7 +4,7 @@ import { monitor, CASE } from "../core/models-pc.js";
 import { table } from "../core/models-things.js";
 import { chair, deskLamp, cup, plant, flat } from "../core/models-more.js";
 import { smile, star } from "../core/draw2d.js";
-import { sceneBit } from "./bit-canh.js";
+import { sceneBit } from "../core/bit-canh.js";
 
 const COLORS = ["#62b4ff", "#ff7a85", "#5fd08a", "#ffcf4a", "#a98bff"];
 

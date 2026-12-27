@@ -10,7 +10,7 @@ import { initVoice, say, unlock, hush, speaking, voiceDone, said } from "./voice
 import { frame, dots, button, parentSheet, svg } from "./chrome.js";
 import { markDone } from "./progress.js";
 import { confetti } from "./fx.js";
-import { makeBackdrop, FLOOR } from "./phong.js";
+import { makeBackdrop, arrange, FLOOR } from "./phong.js";
 import { table } from "./models-things.js";
 
 export function createLesson({ n, title, topic, loi, bome, scenes, start = "play", prize }) {
@@ -44,7 +44,16 @@ export function createLesson({ n, title, topic, loi, bome, scenes, start = "play
     if (!backArgs) return;
     back = makeBackdrop(world, backArgs[0], topic, backArgs[1]);
     root.add(back);
+    settling = 0;
   }
+  /* trang trí tường: xếp chỗ khi cảnh đã dựng xong, rồi thỉnh thoảng soát lại (đồ mới bày ra thì ẩn món bị che) */
+  let settling = 0, checkAt = 0;
+  world.stage.onTick((dt) => {
+    if (!back) return;
+    if (settling < 2) { if (++settling === 2) arrange(world, back, root, true); checkAt = 0; return; }
+    checkAt += dt;
+    if (checkAt > 1.2) { checkAt = 0; arrange(world, back, root, false); }
+  });
   function setRoom(box, opts) { backArgs = opts?.khong ? null : [box, opts]; room(); }
   /* đợi một lời hứa, đếm là "đang bận" */
   function track(p, my) {

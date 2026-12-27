@@ -6,19 +6,21 @@ import { star } from "../core/draw2d.js";
 
 const sky = (dark) => (g, W, H) => {
   g.fillStyle = dark ? "#232b66" : "#9fdcff"; g.fillRect(0, 0, W, H);
-  const oval = (x, y, rx, ry, c) => { g.beginPath(); g.ellipse(W * x, H * y, W * rx, H * ry, 0, 0, 7); g.fillStyle = c; g.fill(); };
+  /* U: một đơn vị tròn đều, cửa sổ cao hay rộng thì mặt trời, mây vẫn tròn */
+  const U = Math.min(W, H);
+  const oval = (x, y, rx, ry, c) => { g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fillStyle = c; g.fill(); };
+  const dot = (x, y, r, c) => oval(x, y, r, r, c);
   if (dark) {
     /* trăng lưỡi liềm và sao */
-    const moon = (dx, dy, r, c) => { g.beginPath(); g.arc(W * dx, H * dy, Math.min(W, H) * r, 0, 7); g.fillStyle = c; g.fill(); };
-    moon(0.82, 0.17, 0.09, "#ffe9a8"); moon(0.855, 0.15, 0.075, "#232b66");
-    for (const [x, y] of [[0.12, 0.16], [0.3, 0.08], [0.45, 0.22], [0.62, 0.09], [0.68, 0.34], [0.2, 0.42], [0.92, 0.45], [0.5, 0.55]]) moon(x, y, 0.012, "#fff");
+    dot(W * 0.8, H * 0.16, U * 0.09, "#ffe9a8"); dot(W * 0.8 + U * 0.035, H * 0.16 - U * 0.02, U * 0.075, "#232b66");
+    for (const [x, y] of [[0.12, 0.16], [0.3, 0.08], [0.45, 0.22], [0.62, 0.09], [0.68, 0.34], [0.2, 0.42], [0.92, 0.45], [0.5, 0.55]]) dot(W * x, H * y, U * 0.012, "#fff");
   }
   else {
-    oval(0.86, 0.17, 0.07, 0.09, "#ffd23f");
-    for (const [x, y] of [[0.2, 0.2], [0.27, 0.17], [0.34, 0.21]]) oval(x, y, 0.07, 0.07, "#fff");
+    dot(W * 0.82, H * 0.16, U * 0.085, "#ffd23f");
+    for (const [dx, dy, r] of [[-0.085, 0.012, 0.062], [0, -0.022, 0.082], [0.09, 0.015, 0.058]]) dot(W * 0.27 + dx * U, H * 0.19 + dy * U, U * r, "#fff");
   }
-  oval(0.2, 1.02, 0.4, 0.22, dark ? "#2c5c55" : "#8fd68a");
-  oval(0.8, 1.05, 0.45, 0.26, dark ? "#24504b" : "#6cc56f");
+  oval(W * 0.2, H + U * 0.02, W * 0.4, U * 0.24, dark ? "#2c5c55" : "#8fd68a");
+  oval(W * 0.8, H + U * 0.05, W * 0.45, U * 0.28, dark ? "#24504b" : "#6cc56f");
 };
 /* cửa sổ w x h, gốc ở mép dưới giữa */
 function bigWindow(w, h, dark) {

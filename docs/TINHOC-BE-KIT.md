@@ -4,7 +4,7 @@
 1. `index.html`: chép `be/b05/index.html`, đổi `<title>`. `main.js`, `loi.js`, `canh-*.js` (mỗi tệp ≤ 400 dòng).
 2. `main.js`: `createLesson({ n, topic, title, loi: LOI, bome: BOME, start: "play"|"call", scenes: [s1..s5], prize })`; `prize()` trả mô hình 3D (mở bài + màn kết).
 3. `loi.js`: `LOI = { khoá: ["Câu đọc đầy đủ.", "Chữ ≤ 6 từ"] }`, bắt buộc: `mo` (hoặc `goi`), `khen1..3`, `nghi`, `lam`; `BOME = { hoc, hoi, lam }` (chữ cho bố mẹ).
-4. `core/items.js`: thêm `ITEMS[n]` (món đồ ở lại trong nhà). Đã có 1-8; phòng 5 bài đã có chỗ đứng sẵn.
+4. `core/items.js`: thêm `ITEMS[n]` (món đồ ở lại trong nhà). Đã có 1-11; phòng 5 bài đã có chỗ đứng sẵn.
 5. `lop-1/config.js`: thêm n vào `READY`; chạy `node scripts/ngoaingu/build-tinhoc.js lop-1` và `check-tinhoc-config.js`.
 6. `scripts/ngoaingu/be/plans/bNN.js`: kịch bản robot (có nhánh chọn lệch), rồi chạy walk.
 
@@ -29,7 +29,10 @@ export function s1(ctx) {
 - Vùng chạm tự tách để không đè nhau (≥ 64px); bảng nền nằm dưới vật khác đặt `under: true`. Nhãn `label` phải khác nhau (đánh số).
 - `ctx.probe(() => điểm màn)` cho robot kéo theo đường cong. Chờ bằng `ctx.sleep/later/voiceDone` (robot đếm để biết lúc nào rảnh).
 - `touch.off(key)`, `touch.get(key)`. Vật `bob` bị đổi `scale`: hoạt hình co giãn riêng thì đặt `bob: false` hoặc bọc bằng `wrap()`.
-- **Khung dọc**: cảnh tương tác ≥ 55% chiều cao dưới chữ dẫn (đo `be/khung.js bNN 414x896,768x1024`); hẹp bề ngang thì trải xuống dưới (z xa + pitch 0.5-0.75), đừng dàn một hàng.
+- **Khung dọc**: hẹp bề ngang thì xếp nhiều hàng. KHÔNG kéo giãn hình để lấp màn (sách, mặt trời giữ đúng tỉ lệ; vẽ tròn theo `min(W,H)`).
+- **Không che nhau**: walk đo hình chiếu thật của hai vật chạm (> 18% là hỏng). Bỏ qua `under`, `target`, `chong: true` (cặp cố ý lồng nhau).
+  Nhìn nghiêng thì chiều sâu z bị ngắn lại: hàng trước/sau cách xa hơn bề cao của phím.
+- **Trang trí tường** tự dời hoặc ẩn khi bị vật, bảng, nút che (`arrange` trong `core/phong.js`); cảnh không phải làm gì thêm.
 - `ctx.listen(type, fn)` nghe phím/chuột ở cửa sổ, tự gỡ khi sang cảnh. `touch.add({ box: [rộng, cao] })` vùng chạm chữ nhật lớn, `under: true` nằm dưới.
 - Xoay máy giữa lúc chờ: dựng lại mà đã đủ điều kiện thì gọi `ctx.done()` ngay, không chỉ dựa vào `later/await` cũ.
 - Mẫu điều khiển: `b06/man.js` (chuột thật + chuột 3D), `b07/phim.js` (phím to + phím vật lý theo `event.code`), `b08/giay.js` (vẽ canvas, tô loang, hoàn tác).
@@ -40,7 +43,13 @@ export function s1(ctx) {
 - `core/world.js`: `shape(b => b.box/ball/cyl/cone/torus(...))` (gộp 1 lưới, 1 lệnh vẽ), `group`, `at`, `panel(w,h,vẽ)`, `ghostColor`.
 - `core/models-pc.js`: monitor, tower, keyboard, mouse, desktop, laptop, tablet, phone, speaker, printer, CASE; màn: `o.userData.show(vẽ)`.
 - `core/models-things.js`: teddy, watch, vacuum, washer, ball, block, cloth, photo, palette, clapper, gift, table, sticker.
-- `core/models-more.js`: roundButton, person, chair, deskLamp, cup, plant, bird, bubble, fish, pond, bee, hive, flower. Bit trong cảnh: `b04/bit-canh.js` (`sceneBit`).
+- `core/models-more.js`: roundButton, person, chair, deskLamp, cup, plant, bird, bubble, fish, pond, bee, hive, flower. Bit trong cảnh: `core/bit-canh.js` (`sceneBit`).
+- Chuột máy tính: `core/mouse3d.js` (`mouseModel(màu)` có `userData.press/wheel`, `corded(màu)`, `cord(điểm)`); dùng chung cho mọi bài.
+- **Sân robot (b10-b13)**: `core/robot.js` (`robotModel`, `makeRobot(ctx, chỗ, cỡ)`: `hop, bump, spin, jump, shake, cheer`), `core/san.js`
+  (`makeSan(ctx, {cols, rows, water})`: `pos(c,r), inside, wet, light`; `prize("hoa"|"tao"|"pin"|"nha")`, `spot`),
+  `core/lenh.js` (`yard(ctx, {queue, dpad, water})` đặt khung và sân; `arrows`; `queue(ctx, at, list, {max, onRun, say})`; `drive(...)` trả
+  `"toi"|"nuoc"|"tuong"|"chua"`), `core/nut3d.js` (`key3d(w,h,màu,vẽ,nghiêng)`, `arrowArt, playArt, textArt`), `core/vong.js` (`ring`, `dial` số vòng 1-5).
+  Sân ngoài trời: `ctx.frame(box, view, true, { san: true, gon: true })`; mặt đất `G = -0.73`.
 - `core/draw2d.js`: off, smile, bitFace, grandma, drawing, film, love, letters, pointer, clock, heart, star, powerIcon, battery, speakerIcon, boot.
 - Khung: `core/lesson.js` (mở/5 cảnh/kết), `chrome.js` (nút, góc bố mẹ), `bit.js`, `touch.js`, `voice.js`, `house.js` + `rooms.js` + `items.js`.
 
@@ -49,7 +58,7 @@ export function s1(ctx) {
 - Bé chưa đọc: mọi việc có giọng; không đỏ, không X, không "sai"; chọn lệch thì có phản ứng vui. Mỗi cảnh ≥ 2 kiểu thao tác hoặc đồ chơi thật.
 - Không khung viền bao vật, không hộp sau chữ. Không link ra ngoài. Ghi "chương trình làm quen do Học Vui biên soạn".
 - Không sửa `luot/core` (34 bài lớp 10 dùng chung); cần thì thêm tuỳ chọn, mặc định giữ nguyên.
-- Giọng: mp3 chưa sinh, đang dùng giọng máy; bộ sinh đọc `be/bNN/loi.js` + `core/house-loi.js` (câu = phần tử đầu).
+- Giọng: mp3 chưa sinh, đang dùng giọng máy; bộ sinh đọc `be/bNN/loi.js` + `core/house-loi.js` (câu = phần tử đầu). b09-b11 chưa có mp3.
 
 ## Kiểm
 ```sh

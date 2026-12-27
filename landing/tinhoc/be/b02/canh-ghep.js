@@ -100,7 +100,7 @@ export function s2(ctx) {
 
 export function s5(ctx) {
   const tall = ctx.portrait;
-  ctx.frame(tall ? [-1.75, -0.4, -1.9, 1.75, 2.4, 3.8] : [-2.8, -0.55, -1.5, 2.8, 2.5, 2.5], { yaw: 0, pitch: 0.55, lift: 0.22 }, true);
+  ctx.frame(tall ? [-1.75, -0.5, -1.9, 1.75, 2.4, 4.15] : [-2.8, -0.55, -1.5, 2.8, 2.5, 2.5], { yaw: 0, pitch: 0.55, lift: 0.22 }, true);
   ctx.add(table(tall ? 3.6 : 4.4, 2.7), tall ? 0 : 0.35, 0, -0.2);
   ctx.add(table(tall ? 3.6 : 5.6, tall ? 2.9 : 1.2, 0.05, "#c9e8ff"), 0, -0.52, tall ? 2.45 : 1.85);
   const gau = teddy();
@@ -126,7 +126,7 @@ export function s5(ctx) {
   }, () => ctx.bit.mood("happy", 900));
   [CASE.blue, CASE.red, CASE.green, CASE.yellow].forEach((c, i) => {
     const d = group(shape((b) => { b.ball(0, 0, 0, 0.36, c, { ky: 0.8, seg: 24 }); b.ball(-0.11, 0.17, 0.18, 0.07, "#fff", { glow: 1 }); }));
-    ctx.add(d, ...(tall ? [-1.2 + i * 0.8, -0.3, 3.5] : [-0.9 + i * 1.1, 1.95, -1.4]));
+    ctx.add(d, ...(tall ? [-1.2 + i * 0.8, -0.45, 3.85] : [-0.9 + i * 1.1, 1.95, -1.4]));
     ctx.touch.add({ key: "mau" + i, obj: d, r: 0.25, bob: false, label: "Màu " + ["xanh dương", "đỏ", "xanh lá", "vàng"][i],
       tap() { color = ctx.keep.color = c; asm.repaint(); ctx.say("mau"); ctx.sfx.clack(true); ctx.squash(d, 0.3); } });
   });

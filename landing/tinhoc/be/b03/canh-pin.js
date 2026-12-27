@@ -25,8 +25,8 @@ export function s4(ctx) {
   may = make();
   may.userData.show((g, W, H) => (st.round >= 3 ? smile(g, W, H) : battery(g, W, H, 0.12)));
   if (st.round < 3) ctx.bit.mood("sleepy", 600000);
-  const X = tall ? [[-1.15, -0.75, 0.8], [0, -0.75, 2.8], [1.15, -0.75, 0.8]] : [[-2.35, -0.75, 0], [-1.3, -0.75, 0.75], [1.3, -0.75, 0.75]];
-  const gauAt = tall ? [-1.25, -0.75, 2.8] : [2.4, -0.75, 0];
+  const X = tall ? [[-1.15, -0.75, 0.6], [0.1, -0.75, 2.8], [1.15, -0.75, 0.8]] : [[-2.65, -0.75, 0], [-1.3, -0.75, 0.75], [1.3, -0.75, 0.75]];
+  const gauAt = tall ? [-1.35, -0.75, 3.1] : [2.65, -0.75, 0];
   NGUOI.forEach(([key, shirt, hair, label], i) => {
     const p = ctx.add(person(shirt, hair), ...X[i]);
     ctx.touch.add({ key, obj: p, r: 0.55, off: [0, 0.95, 0], label: "Gọi " + label.toLowerCase(), tap: () => call(key, p, X[i]) });

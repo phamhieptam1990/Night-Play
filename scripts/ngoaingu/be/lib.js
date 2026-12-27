@@ -168,6 +168,14 @@ async function open(browser, { w, h, fontSize, theme, dir, storage = {} }) {
         const bit = window.__be?.bitSpot?.();
         if (bit && e.classList.contains("hot") && ((x - bit.x) / (bit.s * 0.36)) ** 2 + ((y - bit.y + bit.s / 2) / (bit.s * 0.46)) ** 2 < 1) out.push(`Bit che ${k}`);
       }
+      /* hình thật của hai vật chạm được không che nhau (nút trong suốt tự tách nên đo nút không thấy được) */
+      const shapes = window.__be?.touch?.shapes?.() || [];
+      for (let i = 0; i < shapes.length; i++) for (let j = i + 1; j < shapes.length; j++) {
+        const [a, b] = [shapes[i].box, shapes[j].box];
+        const w = Math.min(a[2], b[2]) - Math.max(a[0], b[0]), h = Math.min(a[3], b[3]) - Math.max(a[1], b[1]);
+        const small = Math.min((a[2] - a[0]) * (a[3] - a[1]), (b[2] - b[0]) * (b[3] - b[1]));
+        if (w > 6 && h > 6 && w * h > small * 0.18) out.push(`che nhau ${shapes[i].key} / ${shapes[j].key} ${Math.round((100 * w * h) / small)}%`);
+      }
       const d = document.documentElement;
       if (d.scrollWidth > innerWidth + 1 || d.scrollHeight > innerHeight + 1) out.push(`cuộn ${d.scrollWidth}x${d.scrollHeight}`);
       const c = document.querySelector("#cap");

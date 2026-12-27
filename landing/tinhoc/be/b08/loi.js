@@ -1,7 +1,7 @@
 /* Lời thoại b08: khoá -> [câu đọc, chữ trên màn (≤ 6 từ)]. BOME: tờ cho bố mẹ. */
 export const LOI = {
   mo: ["Hôm nay em làm họa sĩ trên máy tính. Em chạm nút xanh để lấy bút nhé.", "Làm họa sĩ nhí!"],
-  s1: ["Em chọn một màu, rồi vẽ bằng ngón tay lên tờ giấy. Thử ba màu nhé.", "Chọn màu và vẽ!"],
+  s1: ["Em chọn một màu, rồi vẽ lên tờ giấy. Thử ba màu nhé.", "Chọn màu và vẽ!"],
   mau: ["Màu mới đây. Em vẽ thử xem.", "Màu mới đây!"],
   s2: ["Em chọn màu, rồi chạm vào trong hình để tô đầy màu nhé.", "Chạm để tô màu!"],
   day_: ["Màu đầy kín hình rồi.", "Đầy kín rồi!"],

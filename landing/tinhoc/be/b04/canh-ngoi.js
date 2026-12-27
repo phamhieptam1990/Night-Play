@@ -4,7 +4,7 @@ import { monitor, CASE } from "../core/models-pc.js";
 import { table } from "../core/models-things.js";
 import { chair } from "../core/models-more.js";
 import { smile } from "../core/draw2d.js";
-import { sceneBit } from "./bit-canh.js";
+import { sceneBit } from "../core/bit-canh.js";
 
 /* chỗ ghế: 0 sát bàn, 1 vừa, 2 xa */
 const CHAIR = [-0.2, -0.75, -1.35];
@@ -86,7 +86,7 @@ export function s1(ctx) {
     },
   });
   ctx.touch.add({
-    key: "kechan", obj: kê, r: 0.42, off: [0, 0.15, 0.35], label: "Ghế kê chân", bob: !st.chan,
+    key: "kechan", obj: kê, chong: true, r: 0.42, off: [0, 0.15, 0.35], label: "Ghế kê chân", bob: !st.chan,
     async tap() {
       st.chan = !st.chan;
       const it = ctx.touch.get("kechan");

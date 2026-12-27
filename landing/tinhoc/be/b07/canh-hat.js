@@ -26,10 +26,10 @@ function note(i) {
 
 export function s5(ctx) {
   const tall = ctx.portrait;
-  ctx.frame(tall ? [-1.65, -0.8, -0.9, 1.65, 4.6, 2.9] : [-3.6, -0.45, -0.8, 3.6, 2.7, 1.1], { yaw: 0, pitch: tall ? 0.28 : 0.24, lift: 0.08 }, true);
-  ctx.add(table(tall ? 3.5 : 7.2, tall ? 4.0 : 1.8), 0, 0, tall ? 0.95 : 0.2);
+  ctx.frame(tall ? [-1.65, -0.8, -0.9, 1.65, 5.2, 2.2] : [-3.7, -0.45, -0.8, 3.75, 2.7, 1.1], { yaw: 0, pitch: tall ? 0.28 : 0.24, lift: 0.08 }, true);
+  ctx.add(table(tall ? 3.5 : 7.5, tall ? 3.2 : 1.8), 0, 0, tall ? 0.55 : 0.2);
   const song = ctx.mem("song", () => []);
-  const C = tall ? [0, 3.6, -0.7] : [0, 1.85, -0.6];
+  const C = tall ? [0, 4.3, -0.7] : [0, 1.85, -0.6];
   const staff = ctx.add(panel(tall ? 3.2 : 4.4, tall ? 1.6 : 1.2, null, { px: 140, alpha: false }), ...C);
   let now = -1, playing = false;
   const paint = () => staff.redraw((g, W, H) => {
@@ -67,7 +67,7 @@ export function s5(ctx) {
     ctx.done();
   }
   IDS.forEach((id, i) => {
-    const x = tall ? ((i % 3) - 1) * 1.1 : (i - 3) * 1.08 + 0.1, y = tall && i < 3 ? 1.35 : 0, z = tall ? (i < 3 ? -0.5 : 0.5) : 0.3;
+    const x = tall ? ((i % 3) - 1) * 1.1 : (i - 3) * 1.08 - 0.2, y = tall ? (i < 3 ? 2.1 : 0.75) : 0, z = tall ? (i < 3 ? -0.5 : 0.5) : 0.3;
     const o = ctx.add(CON[id].make(), x, y + 0.62, z - 0.05);
     o.scale.setScalar(0.8);
     pets[i] = { o, y: y + 0.62 };
@@ -80,8 +80,8 @@ export function s5(ctx) {
       paint();
     } });
   });
-  if (tall) ctx.add(shape((b) => b.box(0, 0.67, 0, 3.4, 1.35, 0.7, "#f6cf9a", { r: 0.08 })), 0, 0, -0.55);
-  keys.add("xuong", { x: tall ? 0 : 3.05, z: tall ? 2.55 : 0.3, w: tall ? 2.2 : 0.98, h: tall ? 0.8 : 0.66, label: "Phím xuống dòng, nghe bài hát", press: play });
+  if (tall) ctx.add(shape((b) => { b.box(0, 1.05, 0, 3.4, 2.1, 0.7, "#f6cf9a", { r: 0.08 }); b.box(0, 0.37, 0.95, 3.4, 0.75, 0.75, "#f2c48c", { r: 0.08 }); }), 0, 0, -0.55);
+  keys.add("xuong", { x: tall ? 0 : 3.2, z: tall ? 1.7 : 0.3, w: tall ? 2.2 : 0.98, h: tall ? 0.8 : 0.66, label: "Phím xuống dòng, nghe bài hát", press: play });
   paint();
   ctx.touch.add({ key: "khuong", obj: staff, r: 1, box: [tall ? 3.2 : 4.4, tall ? 1.6 : 1.2], label: "Khuông nhạc", bob: false, under: true, tap: () => ctx.squash(staff, 0.08) });
   ctx.say("s5");

@@ -6,13 +6,13 @@ import { grandma, drawing, film, smile } from "../core/draw2d.js";
 
 export function s4(ctx) {
   const tall = ctx.portrait;
-  ctx.frame(tall ? [-1.65, -0.3, -2.2, 1.65, 3.2, 1.6] : [-2.3, -0.3, -1.4, 2.3, 2.2, 1.6], { yaw: 0, pitch: 0.44, lift: 0.3 }, true);
+  ctx.frame(tall ? [-1.65, -0.3, -2.2, 1.65, 3.55, 1.6] : [-2.3, -0.3, -1.4, 2.3, 2.2, 1.6], { yaw: 0, pitch: 0.44, lift: 0.3 }, true);
   ctx.add(table(tall ? 3.6 : 4.9, tall ? 3.8 : 3.2), 0, 0, tall ? -0.2 : 0);
   const step = (w, h, z) => ctx.add(shape((b) => b.box(0, h / 2, 0, w, h, 1.2, "#f6cf9a", { r: 0.1 })), 0, 0, z);
-  if (tall) { step(3.4, 1.45, -1.5); step(3.4, 0.55, -0.25); } else step(4.6, 0.6, -0.85);
+  if (tall) { step(3.4, 1.8, -1.5); step(3.4, 0.55, -0.25); } else step(4.6, 0.6, -0.85);
   const may = { ban: desktop(CASE.grey), bang: tablet(CASE.green), dt: phone(CASE.red) };
   may.ban.scale.setScalar(0.94); may.bang.scale.setScalar(0.92);
-  ctx.add(may.ban, ...(tall ? [0, 1.45, -1.5] : [-1.25, 0.6, -0.85]));
+  ctx.add(may.ban, ...(tall ? [0, 1.8, -1.5] : [-1.25, 0.6, -0.85]));
   ctx.add(may.bang, ...(tall ? [-0.75, 0.55, -0.15] : [0.5, 0.6, -0.8]));
   ctx.add(may.dt, ...(tall ? [0.8, 0.55, -0.1] : [1.75, 0.6, -0.75]));
   const HOT = { ban: [0.85, 0.7, "Máy tính để bàn"], bang: [0.62, 0.74, "Máy tính bảng"], dt: [0.55, 0.63, "Điện thoại"] };

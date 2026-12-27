@@ -52,11 +52,11 @@ const hat = () => group(shape((b) => {
 
 export function s1(ctx) {
   const tall = ctx.portrait;
-  ctx.frame(tall ? [-1.75, -0.3, -3.0, 1.75, 2.6, 3.0] : [-2.9, -0.3, -1.5, 2.9, 2.4, 1.3], { yaw: 0, pitch: tall ? 0.72 : 0.46, lift: tall ? 0.1 : 0.24 }, true);
+  ctx.frame(tall ? [-1.75, -0.3, -3.0, 1.75, 2.6, 3.0] : [-2.9, -0.3, -1.5, 2.9, 2.4, 1.6], { yaw: 0, pitch: tall ? 0.72 : 0.46, lift: tall ? 0.1 : 0.24 }, true);
   ctx.add(shape((b) => b.box(0, -0.12, 0, tall ? 3.8 : 6, 0.2, tall ? 6.6 : 3.4, "#f3c592", { r: 0.08 })));
   const SPOT = tall
     ? { manhinh: [-0.8, 0, -2.3], thanmay: [0.95, 0, -2.35], chuot: [-0.95, 0, 0.1], banphim: [0.8, 0, 0.35], mu: [-0.1, 0, 2.55] }
-    : { manhinh: [-1.9, 0, -0.75], thanmay: [0.2, 0, -0.85], chuot: [-1.3, 0, 0.65], banphim: [1.9, 0, -0.1], mu: [0.4, 0, 0.75] };
+    : { manhinh: [-1.9, 0, -0.75], thanmay: [0.2, 0, -0.85], chuot: [-1.3, 0, 0.65], banphim: [1.9, 0, -0.1], mu: [0.45, 0, 1.3] };
   const found = ctx.mem("found", () => new Set());
   ctx.say("s1");
 

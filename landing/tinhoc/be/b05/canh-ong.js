@@ -70,7 +70,7 @@ export function s3(ctx) {
   STOP.forEach((p, i) => {
     if (i < st.next) return;
     const obj = i < 2 ? HOA[i] : nest;
-    ctx.touch.add({ key: i < 2 ? "hoa" + (i + 1) : "to", obj, r: 0.42, off: [0, i < 2 ? 0 : 0.6, 0], label: i < 2 ? "Bông hoa" : "Tổ ong", bob: false,
+    ctx.touch.add({ key: i < 2 ? "hoa" + (i + 1) : "to", obj, r: 0.42, off: [0, i < 2 ? 0 : 0.6, 0], label: i < 2 ? "Bông hoa" : "Tổ ong", bob: false, chong: true, // ong bay vào đậu trên hoa/tổ: chồng nhau là đúng ý
       tap() { if (st.next === i) hop(); else ctx.squash(obj, 0.3); } });
   });
   if (st.p < 1) {

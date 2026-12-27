@@ -10,7 +10,7 @@ const { launch, open, sleep, BASE, outDir } = require("./lib.js");
   async function worker() {
     for (let c = cases.shift(); c; c = cases.shift()) {
       const [id, s] = c, [w, h] = s.split("x").map(Number), row = [];
-      const r = await open(browser, { w, h, fontSize: "1", theme, dir: outDir(id) });
+      const r = await open(browser, { w, h, fontSize: "1", theme, dir: outDir(id), storage: { "th-luot-mute": "1" } });
       for (let n = 1; n <= 5; n++) {
         await r.page.goto(`${BASE}/tinhoc/be/${id}/?canh=${n}`, { waitUntil: "networkidle0" });
         await r.page.waitForFunction(() => window.__be?.ready, { timeout: 15000 });

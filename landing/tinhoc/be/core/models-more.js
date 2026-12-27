@@ -149,4 +149,16 @@ export function flower(c = "#ff8fd0") {
     b.ball(0, 0, 0.05, 0.12, "#ffd23f", { kz: 0.6 });
   }));
 }
+/* bình tưới (gốc ở giữa thân) và chùm giọt nước */
+export function can() {
+  return group(shape((b) => {
+    b.cyl(-0.05, 0, 0, 0.2, 0.22, 0.34, "#39b6e8", { seg: 20 });
+    b.cyl(0.25, 0.06, 0, 0.035, 0.065, 0.36, "#39b6e8", { rz: -0.95, seg: 10 });
+    b.cyl(0.4, 0.18, 0, 0.09, 0.05, 0.07, "#2a95c4", { rz: -0.95, seg: 12 });
+    b.torus(-0.07, 0.18, 0, 0.15, 0.038, "#2a95c4", { arc: Math.PI });
+  }));
+}
+export const drops = () => group(shape((b) => {
+  for (const [x, y] of [[0, 0], [0.1, -0.12], [-0.08, -0.2], [0.03, -0.3]]) b.ball(x, y, 0, 0.045, "#57c4f2", { ky: 1.5, glow: 0.5 });
+}));
 export { INK };

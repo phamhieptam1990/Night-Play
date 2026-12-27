@@ -2,7 +2,7 @@
 import { shape, group } from "../core/world.js";
 import { cup, roundButton } from "../core/models-more.js";
 import { starIcon } from "../core/draw2d.js";
-import { sceneBit } from "./bit-canh.js";
+import { sceneBit } from "../core/bit-canh.js";
 
 const MOVES = ["vai", "nghieng", "nhay"];
 function reset(m) {

@@ -1,57 +1,57 @@
 /* Màn hình + chuột của bài 6. Chuột thật (pointerType mouse): mũi tên đứng đúng chỗ con trỏ trên màn hình, nút trái và bánh xe như thật.
    Điện thoại/iPad: con chuột 3D to trên bàn, đẩy bằng ngón tay thì mũi tên đi cùng hướng; chạm chuột = bấm nút trái. Phím mũi tên + Enter cũng được. */
-import { THREE, shape, group, panel, isDark } from "../core/world.js";
+import { shape, panel, isDark, disposeTree } from "../core/world.js";
+import { mouseModel, cord, TIP } from "../core/mouse3d.js";
 import { table } from "../core/models-things.js";
 import { arrow } from "./hinh.js";
+import { Vector3 } from "/vu-tru/lib/three.module.min.js";
 
 const W = 3.2, H = 2.4, PX = 160, GAIN = 1.3;
 export const SCREEN = { w: W * PX, h: H * PX };
 
-/* chuột to: nút trái màu vàng (sáng khi đang bấm), bánh xe quay được */
-export function bigMouse() {
-  const body = shape((b) => {
-    /* thân dẹt, dài: nhìn từ trên xuống ra hình con chuột */
-    b.ball(0, 0.13, 0.1, 0.45, "#5aa9ee", { ky: 0.34, kz: 1.5, seg: 30 });
-    b.cyl(0, 0.05, 0.1, 0.45, 0.47, 0.07, "#24628c", { kz: 1.5, seg: 30 });
-    b.box(0, 0.225, -0.2, 0.07, 0.07, 0.56, "#24628c", { r: 0.02 });
-    for (let i = 0; i < 9; i++) b.ball(Math.sin(i * 0.75) * 0.09, 0.09, -0.6 - i * 0.065, 0.04, "#35436e");
-  });
-  const side = (s, c) => shape((b) => b.box(s * 0.175, 0.235, -0.2, 0.27, 0.07, 0.5, c, { r: 0.034, glow: 0.2, ry: -s * 0.14 }));
-  const left = group(side(-1, "#ffc53d")), right = group(side(1, "#f4f8ff"));
-  const wheel = group(shape((b) => {
-    b.cyl(0, 0, 0, 0.13, 0.13, 0.09, "#35436e", { rz: Math.PI / 2, seg: 20 });
-    for (let i = 0; i < 6; i++) b.box(0, Math.cos(i * 1.047) * 0.13, Math.sin(i * 1.047) * 0.13, 0.1, 0.032, 0.032, "#ff6f7f", { rx: i * 1.047, r: 0.008 });
-  }));
-  wheel.position.set(0, 0.25, -0.22);
-  const g = group(body, left, right, wheel);
-  g.userData = { left, wheel };
-  return g;
-}
+/* chuột to trên bàn: nút trái ngả xanh (lún và đậm lên khi bấm), bánh xe quay được */
+export function bigMouse() { return mouseModel("#f4f6ff"); }
 
 /* opts: paint(g, w, h, t) vẽ nội dung; move(u0,v0,u1,v1) -> [u,v]; press(), release(moved), wheel(d, nguồn) */
 export function mouseRig(ctx, opts) {
   const tall = ctx.portrait;
-  ctx.frame(tall ? [-1.62, -0.5, -1.3, 1.62, 3.55, 2.7] : [-2.85, -0.25, -0.9, 2.85, 2.65, 1.2], { yaw: 0, pitch: tall ? 0.55 : 0.34, lift: 0.08 }, true);
-  const S = tall ? [0, 2.1, -1.1] : [-1.05, 1.3, -0.3];
-  const PAD = tall ? [0, 0, 1.45] : [1.85, 0, 0.45];
-  const R = tall ? [1.5, 0.9] : [0.85, 0.7];
-  const SIZE = tall ? 1.45 : 1.15;
-  ctx.add(table(tall ? 3.3 : 5.7, tall ? 4.0 : 2.5), 0, 0, tall ? 0.8 : 0.1);
+  /* màn hình là nơi bé nhìn: to nhất có thể, khung ôm sát */
+  const K = tall ? 1.04 : 1.3, SW = W * K, SH = H * K;
+  ctx.frame(tall ? [-1.6, 0.05, -1.2, 1.6, 3.55, 2.05] : [-2.95, -0.15, -0.6, 3.05, ctx.short ? 3.6 : 3.4, 1.2], { yaw: 0, pitch: tall ? 0.56 : 0.4, lift: 0.06 }, true);
+  const S = tall ? [0, 1.95, -0.95] : [-0.82, 1.85, -0.35];
+  const PAD = tall ? [0, 0, 1.25] : [2.3, 0, 0.42];
+  const R = tall ? [1.5, 0.75] : [0.6, 0.6];
+  const SIZE = tall ? 1.35 : 1.2;
+  ctx.add(table(tall ? 3.3 : 6.3, tall ? 3.8 : 2.4), 0, 0, tall ? 0.6 : 0.1);
   /* khung màn hình và chân */
   ctx.add(shape((b) => {
-    b.box(0, 0, -0.08, W + 0.2, H + 0.2, 0.12, "#62b4ff", { r: 0.06 });
-    b.box(0, -H / 2 - (S[1] - H / 2) / 2 - 0.05, -0.14, 0.35, S[1] - H / 2, 0.14, "#4f8fd4", { r: 0.04 });
+    b.box(0, 0, -0.08, SW + 0.2, SH + 0.2, 0.12, "#62b4ff", { r: 0.06 });
+    b.box(0, -SH / 2 - (S[1] - SH / 2) / 2 - 0.05, -0.14, 0.35, Math.max(0.1, S[1] - SH / 2), 0.14, "#4f8fd4", { r: 0.04 });
+    b.box(0, 0.04 - S[1], -0.1, 1.1, 0.08, 0.5, "#4f8fd4", { r: 0.03 });
   }), ...S);
-  const scr = panel(W, H, null, { px: PX, alpha: false });
+  const scr = panel(SW, SH, null, { px: PX, alpha: false });
   ctx.add(scr, S[0], S[1], S[2]);
-  ctx.add(shape((b) => b.box(0, 0.02, 0, R[0] + SIZE, 0.04, R[1] + SIZE * 1.3, isDark() ? "#4a5590" : "#a9c4ff", { r: 0.02 })), PAD[0], 0, PAD[2] + 0.05);
+  ctx.add(shape((b) => b.box(0, 0.02, 0, R[0] + SIZE, 0.04, R[1] + SIZE * 1.4, isDark() ? "#3d478c" : "#5d86d8", { r: 0.02 })), PAD[0], 0, PAD[2] + 0.02);
   const mouse = bigMouse();
   mouse.scale.setScalar(SIZE);
-  mouse.rotation.x = 0.22;
+  mouse.rotation.order = "YXZ";
+  mouse.rotation.set(0.62, -0.22, 0);
   ctx.add(mouse, ...PAD);
-
+  /* dây chuột nối tới chân màn hình, vẽ lại khi chuột đi */
+  const tip = new Vector3(), foot = [S[0] + (PAD[0] > S[0] + 1 ? 0.5 : 0.25), 0.05, S[2] - 0.05];
+  let wire = null, wired = "";
+  const rewire = () => {
+    const key = mouse.position.x.toFixed(3) + mouse.position.z.toFixed(3);
+    if (key === wired) return;
+    wired = key;
+    if (wire) disposeTree(wire);
+    mouse.updateMatrix();
+    tip.set(...TIP).applyMatrix4(mouse.matrix);
+    const mx = (tip.x + foot[0]) / 2, mz = (tip.z + foot[2]) / 2;
+    wire = ctx.add(cord([[tip.x, tip.y, tip.z], [tip.x, tip.y * 0.6, tip.z - 0.22], [mx + (tall ? 0.55 : 0.1), 0.05, mz + (tall ? 0 : 0.25)], foot], 0.032));
+  };
   const st = ctx.mem("rig", () => ({ u: 0.5, v: 0.62 }));
-  let dirty = true, down = false, start = null, last = null, moved = 0, t = 0;
+  let dirty = true, flash = 0, down = false, start = null, last = null, moved = 0, t = 0;
   const rig = {
     st, mouse,
     get u() { return st.u; }, get v() { return st.v; }, get down() { return down; },
@@ -68,13 +68,13 @@ export function mouseRig(ctx, opts) {
     },
     press() { down = true; moved = 0; dirty = true; ctx.sfx.clack(true); opts.press?.(); },
     release() { if (!down) return; down = false; dirty = true; opts.release?.(moved > 0.03); },
-    click() { rig.press(); rig.release(); mouse.userData.left.position.y = -0.06; ctx.later(160, () => (mouse.userData.left.position.y = 0)); },
+    click() { rig.press(); rig.release(); flash = performance.now() + 220; },
   };
-  const toScreen = (u, v) => ctx.world.stage.project(S[0] + (u - 0.5) * W, S[1] + (0.5 - v) * H, S[2]);
+  const toScreen = (u, v) => ctx.world.stage.project(S[0] + (u - 0.5) * SW, S[1] + (0.5 - v) * SH, S[2]);
   /* con trỏ thật -> toạ độ trên màn hình */
   const absolute = (e) => {
     const p = ctx.world.onWall(e.clientX, e.clientY, S[2]);
-    if (p) rig.go((p.x - S[0]) / W + 0.5, 0.5 - (p.y - S[1]) / H);
+    if (p) rig.go((p.x - S[0]) / SW + 0.5, 0.5 - (p.y - S[1]) / SH);
   };
   const relative = (dx, dy) => {
     const [x0] = toScreen(0, 0), [x1] = toScreen(1, 0), wpx = Math.max(120, x1 - x0);
@@ -94,7 +94,7 @@ export function mouseRig(ctx, opts) {
   });
   /* ngón tay đẩy con chuột to */
   const it = ctx.touch.add({
-    key: "chuot", obj: mouse, r: 0.62, box: [1.0 * SIZE, 1.1 * SIZE], off: [0, 0.25, 0], label: "Con chuột máy tính", bob: false,
+    key: "chuot", obj: mouse, r: 0.62, box: [0.95 * SIZE, 1.15 * SIZE], off: [0, 0.2, 0], label: "Con chuột máy tính", bob: false,
     move(w, e) {
       if (e.pointerType === "mouse" || !last) return;
       if (opts.wheelOnly) opts.wheel((e.clientY - last[1]) / 150, "vuot");
@@ -109,15 +109,16 @@ export function mouseRig(ctx, opts) {
     },
   });
   /* chạm vào màn hình: con chuột nhún, nhắc bé dùng chuột */
-  ctx.touch.add({ key: "man", obj: scr, r: 1.2, box: [W, H], label: "Màn hình máy tính", bob: false, under: true, tap: () => ctx.squash(mouse, 0.2) });
+  ctx.touch.add({ key: "man", obj: scr, r: 1.2, box: [SW, SH], label: "Màn hình máy tính", bob: false, under: true, tap: () => ctx.squash(mouse, 0.2) });
   it.el.addEventListener("pointerdown", (e) => { start = e.pointerType; last = [e.clientX, e.clientY]; });
   let drawn = 0;
   ctx.tick((dt) => {
     t += dt;
     drawn += dt;
     /* chuột 3D đi theo mũi tên */
-    mouse.position.set(PAD[0] + (st.u - 0.5) * R[0], PAD[1] + 0.18, PAD[2] + (st.v - 0.5) * R[1]);
-    mouse.userData.left.position.y = down ? -0.06 : mouse.userData.left.position.y;
+    mouse.position.set(PAD[0] + (st.u - 0.5) * R[0], PAD[1] + 0.36, PAD[2] + (st.v - 0.5) * R[1]);
+    mouse.userData.press(down || performance.now() < flash);
+    rewire();
     if (!dirty && !(opts.alive && drawn > 0.07)) return;
     dirty = false;
     drawn = 0;

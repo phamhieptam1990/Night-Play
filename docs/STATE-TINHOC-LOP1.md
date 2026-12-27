@@ -22,8 +22,13 @@
 - b06: con chuột máy tính không nhận ra (cục xanh có hai lá cờ). - b07 cảnh 5: phím xuống dòng đè phím H, M, V.
 - Khung dọc: b05 cảnh 4 sách bị kéo dài, b04 cảnh 3 mặt trời và mây méo. BỎ mức 55%: không kéo giãn hình để đạt số đo.
 - Trang trí tường (cửa sổ, kệ) nằm sau nút và vật ở khung dọc: rối, phải ẩn hoặc dời.
+## P4 XONG (27/12), chờ Opus duyệt ảnh và lời, CHỜ MP3 (b09-b11); chưa commit
+- [x] A chuột máy tính dựng lại (core/mouse3d.js), màn b06 to hơn; b07 phím xuống dòng tách riêng; b05 sách và b04 trời không méo; trang trí tường tự ẩn/dời (core/phong.js arrange); b08 LOI.s1 đổi đúng câu
+- [x] B b09, b10, b11 + loi.js, READY, món đồ 9-11; lõi dùng chung core/robot.js, nut3d.js, san.js, lenh.js, vong.js, bit-canh.js
+- [x] Cổng: walk nha/b01-b11 (5 cỡ x fs1/4 x sáng/tối) đạt; xoay 414x896 đạt sau khi sửa b05, b09; 60 fps (60-61, Chrome trên Mac); contrast, fs-squeeze (b05-b08 cảnh 5, b09-b11 cả 5 cảnh), inclusive P1:0 P2:0, config đạt
+- walk.js/lib.js có thêm phép kiểm hai vật chạm che nhau.
 ## Bước kế
-P4: sửa trên + b09, b10, b11. mp3: b01-b05 + căn nhà đã trên R2 (175 câu); b06-b08 Opus đang sinh.
+Opus duyệt P4; sinh mp3 b09-b11. mp3: b01-b05 + căn nhà đã trên R2 (175 câu); b06-b08 Opus đang sinh.
 ## Còn chưa ưng (để đợt sau)
 - Chưa thử trên iPhone 11 thật (vẽ b08, đẩy chuột b06).
 ## Lỗi đã gặp (đã sửa)

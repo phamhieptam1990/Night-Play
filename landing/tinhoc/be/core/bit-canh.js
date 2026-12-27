@@ -1,5 +1,5 @@
 /* Bit đứng/ngồi TRONG cảnh (không phải Bit góc màn): chớp mắt, đổi tư thế qua f(phần, t). */
-import { bitModel } from "../core/bit.js";
+import { bitModel } from "./bit.js";
 
 export function sceneBit(ctx, size) {
   const m = bitModel();

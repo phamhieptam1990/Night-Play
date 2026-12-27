@@ -6,6 +6,7 @@ export const FLOOR = -0.75;
 const LOOK = {
   1: { wall: ["#ffe3a3", "#7d5f74"], floor: ["#cf9466", "#6e4a42"], line: ["#bd8258", "#5f3f39"], rug: ["#8fd3c8", "#3d6f78"] },
   2: { wall: ["#ffd2e3", "#76536f"], floor: ["#c99a72", "#6a4944"], line: ["#b78862", "#5c3e3b"], rug: ["#a9c4ff", "#4a5590"] },
+  3: { wall: ["#c9ecff", "#4d6590"], floor: ["#d8a878", "#6c4c46"], line: ["#c69667", "#5e413d"], rug: ["#a7e08a", "#3f7a58"] },
 };
 const YARD = { floor: ["#9fd877", "#33604f"], line: ["#8cc966", "#2c5445"], fence: ["#fff3df", "#8b83a8"] };
 
@@ -48,7 +49,7 @@ const glowArt = (g, W) => {
   g.fillStyle = r; g.fillRect(0, 0, W, W);
 };
 
-/* opts: { san: ngoài sân, trong: không treo cửa sổ (cảnh tự có cửa sổ) } */
+/* opts: { gon: sân rộng rãi, bụi cây đẩy ra mép, san: ngoài sân, trong: không treo cửa sổ (cảnh tự có cửa sổ) } */
 export function makeBackdrop(world, box, topic, opts = {}) {
   const dark = isDark(), k = dark ? 1 : 0, L = LOOK[topic] || LOOK[1];
   const zw = box[2] - 0.35, cx = (box[0] + box[3]) / 2, cz = (box[2] + box[5]) / 2;
@@ -60,7 +61,7 @@ export function makeBackdrop(world, box, topic, opts = {}) {
     if (opts.san) {
       for (let x = -14; x <= 14; x += 0.62) b.box(x, FLOOR + 0.5, zw, 0.26, 1.0, 0.1, YARD.fence[k], { r: 0.08 });
       b.box(0, FLOOR + 0.66, zw - 0.06, 30, 0.14, 0.06, YARD.fence[k], { r: 0.02 });
-      for (const x of [box[0] - 0.2, box[3] + 0.2]) for (const [dx, r] of [[0, 0.55], [0.55, 0.4], [-0.5, 0.36]]) b.ball(x + dx, FLOOR + r * 0.6, zw + 0.35, r, dark ? "#3f7a58" : "#5cbf63");
+      for (const x of [box[0] - (opts.gon ? 1.3 : 0.2), box[3] + (opts.gon ? 1.3 : 0.2)]) for (const [dx, r] of [[0, 0.55], [0.55, 0.4], [-0.5, 0.36]]) b.ball(x + dx, FLOOR + r * 0.6, zw + 0.35, r, dark ? "#3f7a58" : "#5cbf63");
     } else {
       b.box(0, FLOOR + 15, zw - 0.1, 70, 30, 0.2, L.wall[k], { r: 0.02 });
       b.box(0, FLOOR + 0.1, zw + 0.02, 70, 0.2, 0.06, dark ? "#a98e8a" : "#fff6e6", { r: 0.01 });
@@ -71,24 +72,82 @@ export function makeBackdrop(world, box, topic, opts = {}) {
   if (!opts.san && !opts.trong) hang(world, root, zw, topic, dark);
   return root;
 }
-/* treo cửa sổ (trái) và kệ (phải) vào đúng chỗ trống trên màn */
+/* treo cửa sổ (trái) và kệ (phải); mỗi món có vài chỗ thử, arrange() chọn chỗ không bị vật hay nút che */
 function hang(world, root, zw, topic, dark) {
   const L = world.layout(), foot = world.stage.project(0, FLOOR, zw)[1];
   const short = L.H < 500, size = Math.min(L.port ? L.W * 0.27 : L.H * 0.26, 210);
   const y = short ? 128 : L.port ? L.rect.y + size * 0.42 : Math.max(150, L.H * 0.27);
-  const put = (sx, sy, w, h, draw, z, alpha) => {
-    const p = world.onWall(sx, sy, zw + z);
-    if (!p) return;
-    const u = 1 / world.stage.unit(p.x, p.y, p.z);
+  if (foot < 130) return;
+  const s = Math.min(size, Math.max(60, (foot - 84) * 0.8)), sy = Math.min(y, foot - s * 0.55 - 4);
+  const put = (spots, w, h, draw, z, alpha) => {
+    const p = world.onWall(spots[0][0], spots[0][1], zw + z);
+    if (!p) return null;
     const m = panel(1, h / w, draw, { px: 220, alpha });
-    m.scale.setScalar(w * u);
+    m.scale.setScalar(w / world.stage.unit(p.x, p.y, p.z));
     m.position.copy(p);
     root.add(m);
+    return { m, spots, w, h, z: zw + z };
   };
-  const s = Math.min(size, Math.max(60, (foot - 84) * 0.8)), sy = Math.min(y, foot - s * 0.55 - 4);
-  if (foot < 130) return;
   const lx = L.port ? L.W * 0.2 : short ? L.bit.x + 8 : L.bit.x + L.W * 0.02;
-  if (dark) put(L.W * 0.5, sy, L.W * 0.7, L.W * 0.7, glowArt, 0.03, true);
-  put(lx, sy, s, s, windowArt(dark), 0.05, true);
-  put(L.port ? L.W * 0.78 : L.W - (short ? 62 : L.W * 0.09), short ? 134 : sy + s * 0.05, s * (short ? 0.85 : 1.05), s * 0.75, shelfArt(topic, dark), 0.05, true);
+  const rx = L.port ? L.W * 0.78 : L.W - (short ? 62 : L.W * 0.09), ry = short ? 134 : sy + s * 0.05;
+  if (dark) put([[L.W * 0.5, sy]], L.W * 0.7, L.W * 0.7, glowArt, 0.03, true);
+  const rw = s * (short ? 0.85 : 1.05), rh = s * 0.75;
+  root.userData.decor = [
+    put([[lx, sy], [s * 0.6, sy], [L.W * 0.5, sy], [s * 0.6, sy + s * 0.8]], s, s, windowArt(dark), 0.05, true),
+    put([[rx, ry], [L.W - rw * 0.56, ry], [L.W * 0.5, ry], [L.W - rw * 0.56, ry + rh]], rw, rh, shelfArt(topic, dark), 0.05, true),
+  ].filter(Boolean);
+}
+/* khung chiếu lên màn của một lưới 3D */
+const P = new THREE.Vector3();
+function screenBox(world, o) {
+  const g = o.geometry;
+  if (!g.boundingBox) g.computeBoundingBox();
+  const b = g.boundingBox;
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (let i = 0; i < 8; i++) {
+    P.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).applyMatrix4(o.matrixWorld);
+    const [x, y] = world.stage.project(P.x, P.y, P.z);
+    x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+  }
+  return [x0, y0, x1, y1];
+}
+const N = new THREE.Vector3();
+const lying = (o) => Math.abs(N.set(0, 0, 1).transformDirection(o.matrixWorld).y) > 0.8;
+/* dời (hoặc ẩn) món trang trí tường bị vật trong cảnh hay nút che một phần. moveOk = false thì chỉ được ẩn (cảnh đang chơi). */
+export function arrange(world, back, root, moveOk) {
+  const decor = back?.userData.decor;
+  if (!decor) return;
+  root.updateWorldMatrix(true, true);
+  const busy = [];
+  const walk = (o) => {
+    if (o === back || !o.visible) return;
+    /* tính cả bảng chữ, tranh; bỏ bóng đổ (tấm nằm bẹp trên sàn) */
+    if (o.isMesh && !(o.material.transparent && lying(o))) busy.push(screenBox(world, o));
+    o.children.forEach(walk);
+  };
+  walk(root);
+  for (const e of document.querySelectorAll(".tb, .start, #cap")) {
+    const r = e.getBoundingClientRect();
+    if (r.width) busy.push([r.left, r.top, r.right, r.bottom]);
+  }
+  const L = world.layout();
+  const free = ([x, y], w, h) => {
+    const a = [x - w / 2, y - h / 2, x + w / 2, y + h / 2];
+    if (a[0] < 2 || a[2] > L.W - 2 || a[1] < 0) return null;
+    return busy.some((b) => Math.min(a[2], b[2]) - Math.max(a[0], b[0]) > 3 && Math.min(a[3], b[3]) - Math.max(a[1], b[1]) > 3) ? null : a;
+  };
+  for (const d of decor) {
+    if (!moveOk) {
+      if (d.m.visible && !free(d.at, d.w, d.h)) d.m.visible = false;
+      else if (d.m.visible) busy.push(free(d.at, d.w, d.h));
+      continue;
+    }
+    const spot = d.spots.find((s) => free(s, d.w, d.h));
+    d.m.visible = !!spot;
+    if (!spot) continue;
+    d.at = spot;
+    const p = world.onWall(spot[0], spot[1], d.z);
+    if (p) d.m.position.copy(p);
+    busy.push(free(spot, d.w, d.h));
+  }
 }

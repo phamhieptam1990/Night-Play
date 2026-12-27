@@ -12,16 +12,16 @@ const ORDER = [["loa", "nguon", "sao"], ["nguon", "sao", "loa"], ["sao", "loa", 
 
 export function s1(ctx) {
   const tall = ctx.portrait;
-  ctx.frame(tall ? [-1.6, -0.5, -1.6, 1.6, 3.6, 4.0] : [-2.3, -0.5, -0.8, 2.3, 2.1, 1.5], { yaw: 0, pitch: tall ? 0.55 : 0.36, lift: tall ? 0.1 : 0.2 }, true);
+  ctx.frame(tall ? [-1.6, -0.5, -1.6, 1.6, 3.6, 4.0] : [-2.3, -0.5, -0.8, 2.3, 2.65, 1.5], { yaw: 0, pitch: tall ? 0.55 : 0.36, lift: tall ? 0.1 : 0.2 }, true);
   ctx.add(table(tall ? 3.4 : 4.6, tall ? 5.8 : 2.4), 0, 0, tall ? 1.3 : 0.1);
-  if (tall) ctx.add(shape((b) => b.box(0, 0.4, 0, 2.6, 0.8, 1.2, "#f6cf9a", { r: 0.1 })), 0, 0, -0.9);
+  ctx.add(shape((b) => b.box(0, tall ? 0.4 : 0.32, 0, 2.6, tall ? 0.8 : 0.64, tall ? 1.2 : 0.9, "#f6cf9a", { r: 0.1 })), 0, 0, tall ? -0.9 : -0.35);
   const st = ctx.mem("s1", () => ({ round: 0 }));
   let may = null, busy = false;
   const make = (i) => {
     const [f, c, s] = MAY[i], m = f(c);
     m.scale.setScalar(s * (tall ? 1.35 : 1));
     ctx.touch.off("may");
-    ctx.add(m, 0, tall ? 0.8 : 0, tall ? -0.9 : -0.25);
+    ctx.add(m, 0, tall ? 0.8 : 0.64, tall ? -0.9 : -0.3);
     ctx.touch.add({ key: "may", obj: m, r: 0.7, off: [0, 0.6, 0], label: "Chiếc máy", bob: false, tap: () => ctx.squash(m, 0.12) });
     return m;
   };
