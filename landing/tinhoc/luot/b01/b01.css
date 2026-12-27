@@ -16,4 +16,3 @@ body.book .cap { display: none; }
 .acts .act { min-width: 46px; }
 /* tường sàn sáng: thanh chuyển cảnh và nút góc cần nền nâu riêng cho rõ */
 #nav { background: rgba(70,32,18,.82); border-radius: 40px; padding: 5px; bottom: calc(env(safe-area-inset-bottom) + 7px); }
-#snd { background: rgba(70,32,18,.82); }

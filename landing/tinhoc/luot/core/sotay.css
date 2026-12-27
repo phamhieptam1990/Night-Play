@@ -1,8 +1,9 @@
 /* Sổ tay sống: trang giấy chiếm nửa dưới (màn ngang: nửa phải), phía trên là cảnh thật vẫn chạm được. */
 #book {
-  position: fixed; top: calc(env(safe-area-inset-top) + 8px); left: 10px; width: 44px; height: 44px; border: 0; border-radius: 50%; z-index: 3;
-  display: grid; place-items: center; cursor: pointer; color: #fff; background: rgba(10,14,45,.55);
+  position: fixed; bottom: calc(env(safe-area-inset-bottom) + 16px); left: 10px; width: 44px; height: 44px; border: 0; border-radius: 50%; z-index: 3;
+  display: grid; place-items: center; cursor: pointer; color: #fff; background: var(--nut-nen); box-shadow: var(--nut-vien);
 }
+@media (max-height: 500px) { #book { bottom: calc(env(safe-area-inset-bottom) + 7px); } } /* cùng hàng với #nav */
 #book svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
 body.book .hot.hint::before { display: none; }
 body.book #nav, body.book #book, body.book #bar { display: none; }
@@ -14,7 +15,11 @@ body.book { --paper: 54dvh; }
   color: #241a47; background: #fff8e9; border-radius: 22px 22px 0 0; box-shadow: 0 -10px 30px rgba(5,8,30,.45);
   animation: paper .3s cubic-bezier(.2,.9,.3,1); touch-action: pan-y;
 }
-@keyframes paper { from { transform: translateY(40%); } }
+/* trượt lên bằng bottom, không dùng transform: nút đóng bên trong phải đứng yên ở góc trên trái màn hình */
+@keyframes paper { from { bottom: calc(var(--paper) * -.4); } }
+#sotay [data-k="bk-close"] {
+  position: fixed; left: 10px; top: calc(env(safe-area-inset-top) + 8px); color: #fff; font-size: 1.25rem; background: var(--nut-nen); box-shadow: var(--nut-vien);
+}
 .bk-bar { display: flex; align-items: center; gap: 4px; padding: 8px 8px 2px; }
 .bk-title { flex: 1; min-width: 0; text-align: center; }
 .bk-title h2 { font-size: 1.2rem; line-height: 1.2; }
@@ -55,6 +60,7 @@ body.book { --paper: 54dvh; }
 @media (orientation: landscape) and (min-width: 640px) {
   body.book { --paper: 0px; }
   body.book .cap { bottom: 6px; right: 52%; left: 8px; }
+  .bk-bar { padding-right: 62px; } /* nút loa nằm góc trên phải */
   #sotay, #sotay.toc { left: auto; top: 0; width: 50%; height: 100%; border-radius: 22px 0 0 22px; animation: none; }
 }
 @media (prefers-reduced-motion: reduce) { #sotay { animation: none; } .hot.lit::after { animation: none; } }

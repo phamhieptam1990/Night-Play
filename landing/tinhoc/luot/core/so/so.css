@@ -104,7 +104,7 @@ body.so-on #nav, body.so-on #book, body.so-on #bar, body.so-on #cap, body.so-on 
 #so .so-nav .nb { background: rgba(20,26,74,.92); }
 #so .so-nav .nb.go { background: #ffcf5c; color: var(--ink); }
 .so-tools { position: absolute; left: 8px; top: calc(env(safe-area-inset-top) + 8px); display: flex; gap: 4px; }
-#so .so-ic { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(20,26,74,.72); }
+#so .so-ic { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--nut-nen); box-shadow: var(--nut-vien); }
 .so-ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 /* nút mục lục ở mép phải cạnh nút loa để tên trang được rộng */
 .so-ic + .so-ic { position: fixed; right: 58px; top: calc(env(safe-area-inset-top) + 8px); }

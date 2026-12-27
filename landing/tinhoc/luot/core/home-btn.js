@@ -8,5 +8,5 @@
   a.href = "/tinhoc/lop-10/#t" + TOPIC[+m[1]];
   a.setAttribute("aria-label", "Về danh sách bài");
   a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
-  document.body.appendChild(a);
+  document.body.prepend(a); /* đứng đầu thứ tự Tab */
 })();

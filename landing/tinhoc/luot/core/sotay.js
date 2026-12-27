@@ -37,8 +37,8 @@ export function createBook({ title, pages, quiz, show, hide, leave, print }) {
   }
   /* chỗ còn trống cho cảnh: phần màn hình không bị trang giấy che */
   function pane() {
-    /* offset* bỏ qua hoạt cảnh trượt lên của trang giấy (getBoundingClientRect thì lệch 40%) */
-    const left = root.offsetLeft, top = root.offsetTop, side = left > 40;
+    /* lấy theo cỡ trang giấy, không theo vị trí: lúc đang trượt lên vị trí còn lệch */
+    const left = root.offsetLeft, top = innerHeight - root.offsetHeight, side = left > 40;
     return side ? { x: 0, y: 52, w: left, h: innerHeight - 60 } : { x: 0, y: 56, w: innerWidth, h: Math.max(120, top - 62) };
   }
 
