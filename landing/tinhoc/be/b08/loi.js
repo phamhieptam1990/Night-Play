@@ -1,0 +1,31 @@
+/* Lời thoại b08: khoá -> [câu đọc, chữ trên màn (≤ 6 từ)]. BOME: tờ cho bố mẹ. */
+export const LOI = {
+  mo: ["Hôm nay em làm họa sĩ trên máy tính. Em chạm nút xanh để lấy bút nhé.", "Làm họa sĩ nhí!"],
+  s1: ["Em chọn một màu, rồi vẽ bằng ngón tay lên tờ giấy. Thử ba màu nhé.", "Chọn màu và vẽ!"],
+  mau: ["Màu mới đây. Em vẽ thử xem.", "Màu mới đây!"],
+  s2: ["Em chọn màu, rồi chạm vào trong hình để tô đầy màu nhé.", "Chạm để tô màu!"],
+  day_: ["Màu đầy kín hình rồi.", "Đầy kín rồi!"],
+  chay: ["Ôi, hình bị hở nên màu chảy ra ngoài. Em vẽ nối chỗ chấm chấm lại nhé.", "Vá chỗ hở lại!"],
+  va: ["Kín rồi. Em chạm vào trong hình để tô lại nhé.", "Tô lại nào!"],
+  s3: ["Tranh bị dính bùn. Em dùng cục tẩy, xoa cho sạch bùn nhé.", "Tẩy sạch bùn!"],
+  sach: ["Sạch bùn rồi.", "Sạch rồi!"],
+  hatxi: ["Hắt xì! Màu văng khắp tranh. Em chạm mũi tên quay lại nhé.", "Chạm nút quay lại!"],
+  quaylai: ["Tranh trở lại như lúc trước.", "Quay lại được rồi!"],
+  s4: ["Em đóng dấu lên cánh bướm bên trái, rồi chạm nút lật để có cánh bên kia.", "Đóng dấu rồi lật!"],
+  dongthem: ["Em đóng thêm vài con dấu nữa, rồi mới lật nhé.", "Đóng thêm con dấu!"],
+  lat: ["Hai cánh giống hệt nhau. Thành con bướm rồi!", "Thành con bướm!"],
+  s5: ["Em vẽ bức tranh của em. Vẽ xong thì chạm nút khung tranh để treo lên nhé.", "Vẽ tranh của em!"],
+  vethem: ["Tờ giấy còn trắng. Em vẽ thêm một chút rồi treo lên nhé.", "Vẽ thêm một chút!"],
+  treo: ["Tranh của em được treo lên tường rồi.", "Treo tranh lên rồi!"],
+  chuacat: ["Máy chưa cất được tranh này. Em ngắm tranh ở đây nhé.", "Ngắm tranh ở đây!"],
+  khen1: ["Giỏi quá! Em chạm mũi tên để chơi tiếp nhé.", "Giỏi quá!"],
+  khen2: ["Tuyệt vời! Mình đi tiếp nào.", "Tuyệt vời!"],
+  khen3: ["Hay lắm! Bit thích quá.", "Hay lắm!"],
+  nghi: ["Bit vẫy tay chào em. Mình nghỉ mắt nhé.", "Nghỉ mắt nhé!"],
+  lam: ["Việc làm cùng bố mẹ: em cùng bố mẹ vẽ một bức tranh bằng bút thật, rồi treo lên.", "Vẽ tranh cùng bố mẹ!"],
+};
+export const BOME = {
+  hoc: "Vẽ trên máy: chọn màu và bút, tô đầy một hình kín, tẩy, nút quay lại (hoàn tác), con dấu và lật đối xứng. Tranh chỉ lưu trên máy này, không tải lên đâu.",
+  hoi: "Vì sao có lúc màu chảy ra ngoài hình? Vẽ nhầm thì con bấm nút nào để quay lại?",
+  lam: "Cùng con vẽ bằng bút thật và so sánh: trên giấy tẩy thế nào, trên máy quay lại thế nào.",
+};

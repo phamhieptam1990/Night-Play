@@ -40,7 +40,7 @@ const wagon = (c, engine) => group(shape((b) => {
 
 export function s5(ctx) {
   const tall = ctx.portrait;
-  ctx.frame(tall ? [-1.8, -0.5, -0.8, 1.8, 3.1, 1.6] : [-2.6, -0.5, -0.8, 2.6, 2.4, 1.4], { yaw: 0, pitch: 0.3, lift: 0.22 }, true);
+  ctx.frame(tall ? [-1.75, -0.9, -0.8, 1.75, 4.8, 1.6] : [-2.6, -0.5, -0.8, 2.6, 2.4, 1.4], { yaw: 0, pitch: tall ? 0.2 : 0.3, lift: tall ? 0.08 : 0.22 }, true);
   ctx.add(table(tall ? 3.8 : 5.4, 1.7), 0, 0, 0.3);
   const st = ctx.mem("s5", () => ({ n: 0, ran: false }));
   const train = ctx.add(group(), 0, 0, 0.75);
@@ -53,16 +53,18 @@ export function s5(ctx) {
     w.scale.x = tall ? 0.9 : 1;
     train.add(w);
   }
-  const size = tall ? 0.66 : 0.8;
+  ctx.touch.add({ key: "doantau", obj: train, r: 1.2, box: [X(4) - X(0) + 0.6, 0.8], off: [0, 0.35, 0], label: "Đoàn tàu", bob: false, under: true,
+    tap() { ctx.sfx.clack(false); ctx.squash(train, 0.12); } });
+  const size = tall ? 1.0 : 0.8;
   /* bốn hình nằm lộn xộn */
-  const AT = tall ? [[0.85, 2.55], [-0.85, 1.55], [-0.85, 2.55], [0.85, 1.55]] : [[0.65, 1.7], [-1.95, 1.7], [1.95, 1.7], [-0.65, 1.7]];
+  const AT = tall ? [[0.85, 4.0], [-0.85, 2.3], [-0.85, 4.0], [0.85, 2.3]] : [[0.65, 1.7], [-1.95, 1.7], [1.95, 1.7], [-0.65, 1.7]];
   const cards = VIEC.map(([key, label, draw], i) => {
     const c = group(flat(size, size, draw));
     ctx.add(c, AT[i][0], AT[i][1], 0.1);
     return { key, label, c };
   });
-  const sit = (i) => [X(i), 0.45 + size * 0.5, 0.82];
-  const small = tall ? 0.88 : 0.95;
+  const sit = (i) => [X(i), tall ? 0.8 : 0.45 + size * 0.5, 0.82];
+  const small = tall ? 0.62 : 0.95;
   const go = async () => {
     ctx.say("tau");
     ctx.sfx.win();

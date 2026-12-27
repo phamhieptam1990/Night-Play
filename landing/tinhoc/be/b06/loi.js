@@ -1,0 +1,30 @@
+/* Lời thoại b06: khoá -> [câu đọc, chữ trên màn (≤ 6 từ)]. BOME: tờ cho bố mẹ. */
+export const LOI = {
+  mo: ["Trên bàn có một chú chuột của máy tính. Em chạm nút xanh để làm quen nhé.", "Làm quen chú chuột!"],
+  s1: ["Em đẩy con chuột, mũi tên trên màn hình sẽ đi theo. Em đưa mũi tên tới ba con bướm nhé.", "Đẩy chuột tìm bướm!"],
+  buom: ["Bướm bay lên rồi.", "Bướm bay rồi!"],
+  s2: ["Em đưa mũi tên tới quả táo, rồi bấm nút bên trái của chuột để chọn nhé.", "Bấm chuột chọn táo!"],
+  tao: ["Tách! Quả táo rơi vào giỏ.", "Táo vào giỏ!"],
+  truocdo: ["Em đưa mũi tên tới quả táo trước, rồi mới bấm nhé.", "Tới quả táo đã!"],
+  s3: ["Trang này dài lắm. Em lăn bánh xe trên con chuột để đi tìm Bit nhé.", "Lăn bánh xe tìm Bit!"],
+  thaybit: ["Thấy Bit rồi. Giờ em lăn lên tìm quả bóng bay nhé.", "Tìm bóng bay!"],
+  thaybong: ["Thấy bóng bay rồi. Em lăn xuống tìm bạn mèo nhé.", "Tìm bạn mèo!"],
+  thaymeo: ["Meo meo, thấy bạn mèo rồi.", "Thấy mèo rồi!"],
+  s4: ["Đồ chơi nằm lung tung. Em bấm vào một món để cầm, đưa tới giỏ rồi thả ra nhé.", "Đưa đồ vào giỏ!"],
+  cam: ["Em cầm được rồi. Giờ đưa mũi tên tới cái giỏ nhé.", "Đưa tới giỏ!"],
+  vaogio: ["Món đồ nằm gọn trong giỏ.", "Vào giỏ rồi!"],
+  ngoai: ["Món đồ còn ở ngoài. Em cầm lên và đưa vào giỏ nhé.", "Đưa vào trong giỏ!"],
+  s5: ["Em đưa mũi tên đi qua mê cung để tới miếng phô mai nhé.", "Đi tìm phô mai!"],
+  tuong: ["Chỗ này là tường. Em đi đường khác nhé.", "Đi đường khác!"],
+  phomai: ["Tới miếng phô mai rồi. Thơm quá!", "Phô mai thơm quá!"],
+  khen1: ["Giỏi quá! Em chạm mũi tên để chơi tiếp nhé.", "Giỏi quá!"],
+  khen2: ["Tuyệt vời! Mình đi tiếp nào.", "Tuyệt vời!"],
+  khen3: ["Hay lắm! Bit thích quá.", "Hay lắm!"],
+  nghi: ["Bit vẫy tay chào em. Mình nghỉ mắt nhé.", "Nghỉ mắt nhé!"],
+  lam: ["Việc làm cùng bố mẹ: em cùng bố mẹ vẽ mê cung trên giấy, rồi dùng ngón tay đi tìm đường.", "Vẽ mê cung cùng bố mẹ!"],
+};
+export const BOME = {
+  hoc: "Chuột điều khiển mũi tên trên màn hình: đẩy chuột, bấm nút trái để chọn, lăn bánh xe, cầm và thả đồ vật. Máy tính bàn dùng chuột thật; điện thoại dùng chuột vẽ trên màn hình.",
+  hoi: "Muốn mũi tên đi sang trái thì con đẩy chuột thế nào? Nút nào dùng để chọn? Bánh xe để làm gì?",
+  lam: "Nếu nhà có máy tính, cho con cầm chuột thật và đưa mũi tên tới vài biểu tượng. Nhắc con đặt tay nhẹ nhàng, không cần bấm mạnh.",
+};

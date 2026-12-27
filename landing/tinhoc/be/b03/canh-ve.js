@@ -18,12 +18,14 @@ function box() {
 
 export function s3(ctx) {
   const tall = ctx.portrait;
-  ctx.frame(tall ? [-1.6, -0.5, -0.9, 1.6, 3.1, 2.0] : [-2.6, -0.5, -0.8, 2.6, 2.3, 1.5], { yaw: 0, pitch: 0.34, lift: 0.22 }, true);
-  ctx.add(table(tall ? 3.4 : 5.2, tall ? 3 : 2.4), 0, 0, tall ? 0.4 : 0.1);
-  const man = ctx.add(monitor(CASE.blue), tall ? 0 : -0.3, 0, -0.35);
-  man.scale.setScalar(tall ? 1.6 : 1.45);
-  const bx = ctx.add(box(), ...(tall ? [-0.8, 0, 1.35] : [-2.0, 0, 0.35]));
-  const nutAt = tall ? [0.85, 0.5, 1.35] : [1.75, 0.55, 0.6];
+  ctx.frame(tall ? [-1.6, -0.5, -1.6, 1.6, 3.6, 4.0] : [-2.6, -0.5, -0.8, 2.6, 2.3, 1.5], { yaw: 0, pitch: tall ? 0.55 : 0.34, lift: tall ? 0.1 : 0.22 }, true);
+  ctx.add(table(tall ? 3.4 : 5.2, tall ? 5.8 : 2.4), 0, 0, tall ? 1.3 : 0.1);
+  if (tall) ctx.add(shape((b) => b.box(0, 0.35, 0, 2.8, 0.7, 1.2, "#f6cf9a", { r: 0.1 })), 0, 0, -0.9);
+  const man = ctx.add(monitor(CASE.blue), tall ? 0 : -0.3, tall ? 0.7 : 0, tall ? -0.95 : -0.35);
+  man.scale.setScalar(tall ? 1.7 : 1.45);
+  ctx.touch.add({ key: "may", obj: man, r: 0.8, off: [0, 0.7, 0], label: "Màn hình", bob: false, under: true, tap: () => ctx.squash(man, 0.1) });
+  const bx = ctx.add(box(), ...(tall ? [-0.8, 0, 3.25] : [-2.0, 0, 0.35]));
+  const nutAt = tall ? [0.85, 0.5, 3.35] : [1.75, 0.55, 0.6];
   const nut = ctx.add(roundButton((g, W, H) => powerIcon(g, W, H), "#27b35a", 0.46), ...nutAt);
   /* pha: 0 đang vẽ, 1 đã tua lại (chờ cất), 2 đã cất (chờ tắt), 3 xong */
   const st = ctx.mem("s3", () => ({ pha: 0, part: 0.15 }));
@@ -42,7 +44,7 @@ export function s3(ctx) {
   const addCard = () => {
     if (card) return;
     const g = group(flat(1.25, 0.8, (c, W, H) => { drawing(c, W, H, st.part); c.strokeStyle = "#ffc53d"; c.lineWidth = W * 0.05; c.strokeRect(0, 0, W, H); }));
-    card = ctx.add(g, man.position.x, 0.88 * man.scale.y, 0.15);
+    card = ctx.add(g, man.position.x, man.position.y + 0.88 * man.scale.y, man.position.z + 0.55);
     ctx.touch.add({
       key: "tranh", obj: card, r: 0.62, label: "Bức tranh",
       async drop(to) {

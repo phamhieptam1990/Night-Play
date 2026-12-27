@@ -4,14 +4,14 @@
 1. `index.html`: chép `be/b05/index.html`, đổi `<title>`. `main.js`, `loi.js`, `canh-*.js` (mỗi tệp ≤ 400 dòng).
 2. `main.js`: `createLesson({ n, topic, title, loi: LOI, bome: BOME, start: "play"|"call", scenes: [s1..s5], prize })`; `prize()` trả mô hình 3D (mở bài + màn kết).
 3. `loi.js`: `LOI = { khoá: ["Câu đọc đầy đủ.", "Chữ ≤ 6 từ"] }`, bắt buộc: `mo` (hoặc `goi`), `khen1..3`, `nghi`, `lam`; `BOME = { hoc, hoi, lam }` (chữ cho bố mẹ).
-4. `core/items.js`: thêm `ITEMS[n]` (món đồ ở lại trong nhà). Đã có 1-5; phòng 5 bài đã có chỗ đứng sẵn.
+4. `core/items.js`: thêm `ITEMS[n]` (món đồ ở lại trong nhà). Đã có 1-8; phòng 5 bài đã có chỗ đứng sẵn.
 5. `lop-1/config.js`: thêm n vào `READY`; chạy `node scripts/ngoaingu/build-tinhoc.js lop-1` và `check-tinhoc-config.js`.
 6. `scripts/ngoaingu/be/plans/bNN.js`: kịch bản robot (có nhánh chọn lệch), rồi chạy walk.
 
 ## Một cảnh
 ```js
 export function s1(ctx) {
-  const tall = ctx.portrait;                              // cảnh cao hơn rộng: xếp 2 cột nhiều tầng
+  const tall = ctx.portrait;                              // máy dựng dọc (cả iPad): xếp 2-3 hàng, pitch cao, trải theo chiều sâu
   ctx.frame([x0,y0,z0, x1,y1,z1], { yaw: 0, pitch: 0.5, lift: 0.22 }, true);  // hộp bao; phòng tự dựng quanh hộp
   const st = ctx.mem("s1", () => ({ n: 0 }));              // BẮT BUỘC: việc bé đã làm, còn nguyên khi xoay máy
   const o = ctx.add(monitor(), x, y, z);                  // thêm vào cảnh (tự huỷ khi sang cảnh)
@@ -29,6 +29,10 @@ export function s1(ctx) {
 - Vùng chạm tự tách để không đè nhau (≥ 64px); bảng nền nằm dưới vật khác đặt `under: true`. Nhãn `label` phải khác nhau (đánh số).
 - `ctx.probe(() => điểm màn)` cho robot kéo theo đường cong. Chờ bằng `ctx.sleep/later/voiceDone` (robot đếm để biết lúc nào rảnh).
 - `touch.off(key)`, `touch.get(key)`. Vật `bob` bị đổi `scale`: hoạt hình co giãn riêng thì đặt `bob: false` hoặc bọc bằng `wrap()`.
+- **Khung dọc**: cảnh tương tác ≥ 55% chiều cao dưới chữ dẫn (đo `be/khung.js bNN 414x896,768x1024`); hẹp bề ngang thì trải xuống dưới (z xa + pitch 0.5-0.75), đừng dàn một hàng.
+- `ctx.listen(type, fn)` nghe phím/chuột ở cửa sổ, tự gỡ khi sang cảnh. `touch.add({ box: [rộng, cao] })` vùng chạm chữ nhật lớn, `under: true` nằm dưới.
+- Xoay máy giữa lúc chờ: dựng lại mà đã đủ điều kiện thì gọi `ctx.done()` ngay, không chỉ dựa vào `later/await` cũ.
+- Mẫu điều khiển: `b06/man.js` (chuột thật + chuột 3D), `b07/phim.js` (phím to + phím vật lý theo `event.code`), `b08/giay.js` (vẽ canvas, tô loang, hoàn tác).
 - ctx: `tween(ms, fn(k, raw), ease)`, `ease`, `fly(o, [x,y,z], ms, cao)`, `squash`, `tick(f(dt,t))`, `later(ms, f)`, `await sleep(ms)`, `alive()`,
   `voiceDone()`, `sfx`, `bit.mood("happy"|"wow"|"sleepy", ms)`, `bit.cheer()`, `burst()`, `state`. Sau `await` phải kiểm `ctx.alive()`.
 
@@ -54,6 +58,7 @@ export NODE_PATH=<thư mục puppeteer-core>  OUT=<thư mục ảnh>
 node scripts/ngoaingu/be/walk.js b01,b02,b03,b04,b05 375x553 1,4 light,dark      # thêm 414x896 896x414 768x1024 1280x800
 node scripts/ngoaingu/be/walk.js b05 414x896 --xoay      # giữa mỗi cảnh xoay máy rồi xoay lại, việc đã làm phải còn
 node scripts/ngoaingu/be/walk.js nha 375x553             # căn nhà
+node scripts/ngoaingu/be/khung.js b06 414x896,768x1024   # % khung, vật nhỏ nhất, ảnh từng cảnh
 ```
 Một Chrome, 4 trang song song (`--n=`). Đạt khi mọi ca "đạt". MỞ ảnh ra xem. Gỡ nhanh: `/tinhoc/be/bNN/?canh=3`.
 Thêm: check-contrast, check-fs-squeeze (`?canh=1..5`), check-inclusive, check-tinhoc-config.

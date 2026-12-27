@@ -30,6 +30,7 @@ export function createLesson({ n, title, topic, loi, bome, scenes, start = "play
 
   const dim = el("div", { id: "dim", "aria-hidden": "true" });
   document.body.append(dim);
+  const offs = [];
   let cur = -1, token = 0, root = null, ticks = [], praise = 0, pending = 0, quiet = false, back = null, backArgs = null;
   const api = { ready: false, done: false, get scene() { return cur; }, said, stats: world.stage.stats, touch, world, keep: {},
     busy: () => pending + busy(), bitSpot: () => (bit.shown ? world.layout().bit : null) };
@@ -53,6 +54,7 @@ export function createLesson({ n, title, topic, loi, bome, scenes, start = "play
   function clear() {
     token++;
     ticks = [];
+    offs.splice(0).forEach((f) => f());
     touch.clear();
     if (root) disposeTree(root);
     root = new THREE.Group();
@@ -75,7 +77,8 @@ export function createLesson({ n, title, topic, loi, bome, scenes, start = "play
       say: (k) => { if (!quiet) say(k); },
       tween: (...a) => tween(...a), wait, fly: (...a) => fly(...a), squash,
       voiceDone: (ms) => track(voiceDone(ms), my),
-      get portrait() { const L = world.layout(); return L.rect.h > L.rect.w * 0.95; },
+      /* máy dựng dọc (cả iPad dọc): bài xếp vật thành nhiều hàng */
+      get portrait() { return world.layout().port; },
       get short() { return world.layout().short; },
       /* nhớ việc bé đã làm: còn nguyên khi xoay máy dựng lại cảnh, mất khi sang cảnh khác */
       keep: api.keep,
@@ -87,6 +90,11 @@ export function createLesson({ n, title, topic, loi, bome, scenes, start = "play
       /* đường đi trên màn cho robot kiểm thử (cảnh kéo theo đường cong) */
       probe: (f) => (api.probe = f),
       tick: (f) => ticks.push(f),
+      /* nghe phím, chuột ở cửa sổ: tự gỡ khi sang cảnh */
+      listen(type, fn, o) {
+        addEventListener(type, fn, o);
+        offs.push(() => removeEventListener(type, fn, o));
+      },
       /* đợi ms (thật) rồi chạy nếu vẫn ở cảnh này */
       later(ms, f) { track(new Promise((r) => setTimeout(r, ms)), my).then(() => alive() && f()); },
       sleep: (ms) => new Promise((r) => track(new Promise((ok) => setTimeout(ok, ms)), my).then(() => alive() && r())),

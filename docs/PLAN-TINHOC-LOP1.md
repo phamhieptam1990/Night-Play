@@ -64,7 +64,7 @@ Robot đi hết 5 cảnh, gồm nhánh chọn lệch: 375x553, 414x896, 896x414,
 ## 7. Thứ tự (một agent mỗi lúc)
 - [x] P1 Lõi + ngôi nhà chọn bài + mở lớp 1 ở engine + b01, b02 -> Opus duyệt ảnh
 - [x] P2 b03, b04, b05 (+ sửa P1) -> chờ Opus duyệt ảnh, chờ mp3
-- [ ] P3 b06, b07, b08
+- [x] P3 b06, b07, b08 (chờ mp3)
 - [ ] P4 b09, b10, b11
 - [ ] P5 b12, b13
 - [ ] P6 b14, b15, b16

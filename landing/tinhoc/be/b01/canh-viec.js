@@ -68,11 +68,13 @@ export function s4(ctx) {
 }
 
 export function s5(ctx) {
-  ctx.frame([-2.1, -0.65, -0.4, 2.1, 2.75, 1.5], { yaw: 0, pitch: 0.3, lift: 0.14 }, true);
-  ctx.add(table(4.6, 2.4, 0.03), 0, -0.54, 0.5);
+  const tall = ctx.portrait;
+  ctx.frame(tall ? [-1.7, -0.65, -0.8, 1.7, 3.6, 2.8] : [-2.1, -0.65, -0.4, 2.1, 2.75, 1.5], { yaw: 0, pitch: tall ? 0.52 : 0.3, lift: 0.14 }, true);
+  ctx.add(table(tall ? 3.5 : 4.6, tall ? 3.8 : 2.4, 0.03), 0, -0.54, tall ? 1.0 : 0.5);
   const st = ctx.mem("s5", () => ({ color: CASE.blue, acts: 0, stickers: [] }));
   let body = null;
-  const lid = ctx.add(group(), 0, 1.75, -0.2);
+  const lid = ctx.add(group(), 0, tall ? 2.0 : 1.75, tall ? -0.5 : -0.2);
+  if (tall) lid.scale.set(1.08, 1.3, 1);
   const paint = () => {
     body?.geometry.dispose();
     body?.removeFromParent();
@@ -96,7 +98,8 @@ export function s5(ctx) {
   ctx.touch.add({ key: "may", obj: lid, r: 0.95, label: "Máy của em", target: true, bob: false, tap: () => ctx.squash(lid, 0.1) });
   const SPOTS = [[-0.85, 0.4], [0.8, -0.35], [0, 0.15], [0.9, 0.45], [-0.8, -0.45], [0.15, -0.55], [-0.2, 0.55]];
   ["star", "heart", "flower", "sun"].forEach((kind, i) => {
-    const s = ctx.add(sticker(kind), -1.5 + i, 0.3, 0.7);
+    const s = ctx.add(sticker(kind), ...(tall ? [-1.2 + i * 0.8, 0.0, 1.35] : [-1.5 + i, 0.3, 0.7]));
+    if (tall) s.scale.setScalar(1.15);
     ctx.touch.add({
       key: kind, obj: s, r: 0.42, label: "Hình dán " + ["ngôi sao", "trái tim", "bông hoa", "mặt trời"][i],
       async drop(to, dragged) {
@@ -104,7 +107,7 @@ export function s5(ctx) {
         let [x, y] = SPOTS[st.stickers.length % SPOTS.length];
         if (dragged) {
           const p = ctx.touch.screen(kind), w = ctx.world.under(p.x, p.y, lid.position.clone().setZ(lid.position.z + 0.1));
-          if (w) { x = Math.max(-1.15, Math.min(1.15, w.x - lid.position.x)); y = Math.max(-0.65, Math.min(0.65, w.y - lid.position.y)); }
+          if (w) { x = Math.max(-1.15, Math.min(1.15, (w.x - lid.position.x) / lid.scale.x)); y = Math.max(-0.65, Math.min(0.65, (w.y - lid.position.y) / lid.scale.y)); }
         }
         const d = { kind, x, y, r: (Math.random() - 0.5) * 0.5 };
         st.stickers.push(d);
@@ -122,7 +125,7 @@ export function s5(ctx) {
   });
   [CASE.red, CASE.yellow, CASE.green, CASE.purple].forEach((c, i) => {
     const d = group(shape((b) => { b.ball(0, 0, 0, 0.33, c, { kz: 0.55, seg: 24 }); b.ball(-0.1, 0.11, 0.17, 0.07, "#fff", { glow: 1 }); }));
-    ctx.add(d, -1.5 + i, -0.42, 1.15);
+    ctx.add(d, ...(tall ? [-1.2 + i * 0.8, -0.42, 2.6] : [-1.5 + i, -0.42, 1.15]));
     ctx.touch.add({ key: "mau" + i, obj: d, r: 0.38, bob: false, label: "Đổi màu " + ["đỏ", "vàng", "xanh", "tím"][i],
       tap() { st.color = c; paint(); ctx.sfx.clack(true); ctx.squash(lid, 0.1); ctx.squash(d, 0.3); act(); } });
   });

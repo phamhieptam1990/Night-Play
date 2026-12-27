@@ -4,6 +4,9 @@ import { tablet, desktop, CASE } from "./models-pc.js";
 import { gift } from "./models-things.js";
 import { roundButton, chair, deskLamp, fish, bubble } from "./models-more.js";
 import { smile, star, powerIcon } from "./draw2d.js";
+import { keyboard } from "./models-pc.js";
+import { bigMouse } from "../b06/man.js";
+import { framed } from "../b08/tranh.js";
 
 export const ITEMS = {
   1: () => { const t = tablet(CASE.yellow); t.userData.show(smile); t.scale.setScalar(0.62); return t; },
@@ -31,6 +34,33 @@ export const ITEMS = {
     return group(shape((b) => { b.cyl(0, 0.05, 0, 0.36, 0.38, 0.1, "#ffb13d", { seg: 24 }); b.torus(0, 0.72, 0, 0.3, 0.035, "#bfe6ff", { rx: Math.PI / 2 }); }),
       f, at(bubble(0.42, "#7fd0ff", null, 0.18), 0, 0.42, 0));
   },
+  /* chú chuột bên miếng phô mai */
+  6: () => {
+    const m = bigMouse();
+    m.scale.setScalar(0.66);
+    m.position.set(-0.12, 0.02, 0.05);
+    m.rotation.y = 0.35;
+    const cheese = shape((b) => {
+      b.cone(0.34, 0.2, 0.05, 0.3, 0.34, "#ffc53d", { seg: 3 });
+      for (const [x, y] of [[0.3, 0.16], [0.4, 0.24]]) b.ball(x, y, 0.25, 0.05, "#e8940f", { kz: 0.4 });
+    });
+    return group(m, cheese);
+  },
+  /* bàn phím nhỏ biết hát */
+  7: () => {
+    const k = keyboard();
+    k.scale.setScalar(0.56);
+    k.position.y = 0.08;
+    k.rotation.x = 0.35;
+    const note = shape((b) => {
+      b.ball(0, 0.5, 0, 0.11, "#ff5d73", { ky: 0.8 });
+      b.box(0.09, 0.72, 0, 0.04, 0.44, 0.04, "#35436e", { r: 0.01 });
+      b.box(0.17, 0.9, 0, 0.18, 0.08, 0.04, "#35436e", { rz: -0.4, r: 0.02 });
+    });
+    return group(k, note);
+  },
+  /* khung tranh treo tranh em vẽ (lưu trên máy này) */
+  8: () => framed(0.72, 0.56, 0.45),
 };
 const C = ["#a98bff", "#4cb2fa", "#3ec46d", "#ff7a85", "#ff9f43"];
 

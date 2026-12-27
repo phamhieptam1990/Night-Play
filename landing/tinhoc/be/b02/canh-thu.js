@@ -6,10 +6,10 @@ import { smile, letters, pointer, bitFace } from "../core/draw2d.js";
 
 export function s3(ctx) {
   const tall = ctx.portrait;
-  ctx.frame(tall ? [-1.75, -0.3, -1.6, 1.75, 2.4, 2.4] : [-2.6, -0.3, -1.3, 2.6, 1.9, 1.6], { yaw: 0, pitch: 0.55, lift: 0.22 }, true);
-  ctx.add(table(tall ? 3.6 : 5.2, tall ? 3.9 : 3), 0, 0, tall ? 0.35 : 0.1);
+  ctx.frame(tall ? [-1.75, -0.3, -2.8, 1.75, 2.0, 3.2] : [-2.6, -0.3, -1.3, 2.6, 1.9, 1.6], { yaw: 0, pitch: tall ? 0.75 : 0.55, lift: tall ? 0.1 : 0.22 }, true);
+  ctx.add(table(tall ? 3.6 : 5.2, tall ? 6.0 : 3), 0, 0, tall ? 0.3 : 0.1);
   const P = tall
-    ? { man: [-0.45, 0, -1.0], than: [1.1, 0, -0.55], phim: [-0.4, 0, 0.55], chuot: [1.1, 0, 1.2], khan: [-1.0, 0, 1.95] }
+    ? { man: [-0.45, 0, -2.0], than: [1.1, 0, -1.6], phim: [-0.4, 0, 0.1], chuot: [0.95, 0, 1.5], khan: [-1.0, 0, 2.5] }
     : { man: [-0.35, 0, -0.75], than: [1.6, 0, -0.55], phim: [-0.55, 0, 0.65], chuot: [1.0, 0, 1.05], khan: [-2.05, 0, 0.1] };
   const man = monitor(), than = tower(), phim = keyboard(), chuot = mouse(CASE.blue);
   than.scale.setScalar(1.05); phim.scale.setScalar(0.92);
@@ -126,15 +126,16 @@ export function s3(ctx) {
 
 export function s4(ctx) {
   const tall = ctx.portrait;
-  ctx.frame(tall ? [-1.75, -0.3, -1.6, 1.75, 2.6, 2.9] : [-2.7, -0.3, -1.2, 2.7, 2.0, 1.6], { yaw: 0, pitch: 0.52, lift: 0.22 }, true);
-  ctx.add(table(tall ? 3.6 : 5.4, tall ? 4.4 : 2.9), 0, 0, tall ? 0.6 : 0.1);
+  ctx.frame(tall ? [-1.75, -0.3, -3.0, 1.75, 2.1, 3.6] : [-2.7, -0.3, -1.2, 2.7, 2.0, 1.6], { yaw: 0, pitch: tall ? 0.75 : 0.52, lift: tall ? 0.1 : 0.22 }, true);
+  ctx.add(table(tall ? 3.6 : 5.4, tall ? 6.4 : 2.9), 0, 0, tall ? 0.6 : 0.1);
   const pc = desktop(CASE.grey);
   pc.scale.setScalar(tall ? 1.05 : 0.95);
-  ctx.add(pc, 0, 0, tall ? -0.9 : -0.55);
+  ctx.add(pc, 0, 0, tall ? -2.1 : -0.55);
   pc.userData.show(smile);
   pc.userData.power(true);
+  ctx.touch.add({ key: "may", obj: pc, r: 0.8, off: [0, 0.7, 0], label: "Chiếc máy", bob: false, under: true, tap: () => ctx.squash(pc, 0.1) });
   const P = tall
-    ? { loa: [-0.95, 0, 0.4], in: [0.75, 0, 0.45], sloa: [-0.95, 0, 2.35], sin: [0.75, 0, 2.35] }
+    ? { loa: [-0.95, 0, 0.1], in: [0.75, 0, 0.15], sloa: [-0.95, 0, 3.0], sin: [0.75, 0, 3.0] }
     : { loa: [-2.0, 0, -0.35], in: [1.95, 0, -0.3], sloa: [-0.9, 0, 0.95], sin: [0.9, 0, 0.95] };
   const loa = speaker(), may = printer();
   ctx.add(loa, ...P.sloa);

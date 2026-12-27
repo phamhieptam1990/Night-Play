@@ -26,8 +26,8 @@ const PAGES = [
 ];
 
 export function s4(ctx) {
-  const tall = ctx.portrait, pw = tall ? 1.5 : 1.75, ph = tall ? 2.0 : 2.0;
-  ctx.frame(tall ? [-1.65, -0.75, -0.5, 1.65, 3.0, 0.8] : [-2.5, -0.75, -0.5, 2.5, 2.4, 0.8], { yaw: 0, pitch: 0.2, lift: 0.14 }, true);
+  const tall = ctx.portrait, pw = tall ? 1.55 : 1.75, ph = tall ? 4.2 : 2.0;
+  ctx.frame(tall ? [-1.68, -0.75, -0.5, 1.68, 4.8, 0.8] : [-2.5, -0.75, -0.5, 2.5, 2.4, 0.8], { yaw: 0, pitch: 0.2, lift: 0.14 }, true);
   ctx.add(table(tall ? 3.4 : 4.2, 1.4), 0, 0, 0.1);
   const y = 0.12 + ph / 2;
   ctx.add(shape((b) => { b.box(0, y, -0.14, pw * 2 + 0.22, ph + 0.2, 0.12, "#e8765a", { r: 0.05 }); b.box(0, y, -0.07, 0.07, ph + 0.06, 0.06, "#b9503a", { r: 0.02 }); }));
@@ -63,7 +63,7 @@ export function s4(ctx) {
     if (st.at === 3) { await ctx.voiceDone(); ctx.done(); }
   }
   ctx.touch.add({
-    key: "trang", obj: anchor, r: pw * 0.42, label: "Lật trang", bob: false, tap: flip,
+    key: "trang", obj: anchor, r: pw * 0.42, box: [pw * 0.9, ph * 0.95], label: "Lật trang", bob: false, tap: flip,
     move(w) {
       if (busy || st.at >= 3) return;
       if (x0 === null) x0 = w.x;
@@ -87,8 +87,8 @@ const HINH = [["star", "Ngôi sao"], ["heart", "Trái tim"], ["flower", "Bông h
 const MACDINH = [[-0.3, 0.25], [0.3, -0.2], [-0.25, -0.25], [0.32, 0.27]];
 
 export function s5(ctx) {
-  const tall = ctx.portrait, bw = tall ? 3.0 : 4.2, bh = tall ? 2.5 : 1.95, by = tall ? 0.95 : 0.55;
-  ctx.frame(tall ? [-1.7, -0.75, -0.6, 1.7, 3.7, 1.2] : [-2.6, -0.75, -0.6, 2.6, 2.6, 1.2], { yaw: 0, pitch: 0.18, lift: 0.12 }, true);
+  const tall = ctx.portrait, bw = tall ? 3.0 : 4.2, bh = tall ? 3.55 : 1.95, by = tall ? 1.15 : 0.55;
+  ctx.frame(tall ? [-1.68, -0.75, -0.6, 1.68, 4.95, 1.4] : [-2.6, -0.75, -0.6, 2.6, 2.6, 1.2], { yaw: 0, pitch: 0.18, lift: 0.12 }, true);
   const cy = by + bh / 2;
   const board = ctx.add(group(shape((b) => {
     b.box(0, 0, -0.08, bw + 0.24, bh + 0.24, 0.12, "#c88a52", { r: 0.05 });

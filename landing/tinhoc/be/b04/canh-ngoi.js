@@ -7,7 +7,7 @@ import { smile } from "../core/draw2d.js";
 import { sceneBit } from "./bit-canh.js";
 
 /* chỗ ghế: 0 sát bàn, 1 vừa, 2 xa */
-const CHAIR = [-0.2, -0.75, -1.55];
+const CHAIR = [-0.2, -0.75, -1.35];
 const books = () => group(shape((b) => {
   ["#ff6f7f", "#3ec46d", "#a98bff"].forEach((c, i) => {
     b.box(i % 2 ? 0.03 : -0.02, 0.06 + i * 0.12, 0, 0.82, 0.11, 0.6, c, { r: 0.02 });
@@ -18,7 +18,8 @@ const stool = () => group(shape((b) => { b.box(0, 0.16, 0, 0.7, 0.14, 0.7, "#ffb
 
 export function s1(ctx) {
   const tall = ctx.portrait;
-  ctx.frame(tall ? [-2.1, -0.75, -0.6, 1.75, 2.4, 1.6] : [-2.6, -0.75, -0.6, 2.2, 2.2, 1.8], { yaw: 0, pitch: 0.22, lift: 0.16 }, true);
+  ctx.frame(tall ? [-1.95, -0.75, -0.8, 1.65, 2.3, 4.2] : [-2.6, -0.75, -0.6, 2.2, 2.2, 1.8], { yaw: 0, pitch: tall ? 0.6 : 0.22, lift: tall ? 0.08 : 0.16 }, true);
+  const BOOK = tall ? [0.85, -0.75, 3.6] : [1.05, -0.75, 1.0], STOOL = tall ? [-0.75, -0.6, 3.5] : [-0.45, -0.6, 1.4];
   ctx.bit.visible = false;
   const st = ctx.mem("s1", () => ({ ghe: 2, sach: false, chan: false }));
   ctx.add(table(1.5, 1.1, 0.97), 0.95, 0.4, 0);
@@ -26,11 +27,12 @@ export function s1(ctx) {
   man.scale.setScalar(0.82);
   man.rotation.y = -0.6;
   man.userData.show(smile);
-  const pile = ctx.add(books(), ...(st.sach ? [1.05, 0.4, -0.05] : [1.05, -0.75, 1.0]));
+  ctx.touch.add({ key: "may", obj: man, r: 0.5, off: [0, 0.7, 0], label: "Màn hình", bob: false, under: true, tap: () => ctx.squash(man, 0.12) });
+  const pile = ctx.add(books(), ...(st.sach ? [1.05, 0.4, -0.05] : BOOK));
   if (st.sach) man.position.y = 0.76;
   const seat = ctx.add(chair(), CHAIR[st.ghe], -0.75, 0);
   seat.scale.set(1, 1.4, 1);
-  const kê = ctx.add(stool(), ...(st.chan ? [CHAIR[st.ghe] + 0.42, -0.6, 0] : [-0.45, -0.6, 1.4]));
+  const kê = ctx.add(stool(), ...(st.chan ? [CHAIR[st.ghe] + 0.42, -0.6, 0] : STOOL));
   const bit = sceneBit(ctx, 0.55);
   bit.root.rotation.y = 0.75;
   const ok = () => st.ghe === 1 && st.sach && st.chan;
@@ -78,7 +80,7 @@ export function s1(ctx) {
       pile.scale.copy(it.base);
       ctx.sfx.clack(st.sach);
       ctx.fly(man, [1.05, st.sach ? 0.76 : 0.4, -0.05], 420, 0.2);
-      await ctx.fly(pile, st.sach ? [1.05, 0.4, -0.05] : [1.05, -0.75, 1.0], 420, 0.3);
+      await ctx.fly(pile, st.sach ? [1.05, 0.4, -0.05] : BOOK, 420, 0.3);
       ctx.say(st.sach ? "caohon" : "thap");
       check();
     },
@@ -91,7 +93,7 @@ export function s1(ctx) {
       it.bob = false;
       kê.scale.copy(it.base);
       ctx.sfx.clack(st.chan);
-      await ctx.fly(kê, st.chan ? [CHAIR[st.ghe] + 0.42, -0.6, 0] : [-0.45, -0.6, 1.4], 420, 0.4);
+      await ctx.fly(kê, st.chan ? [CHAIR[st.ghe] + 0.42, -0.6, 0] : STOOL, 420, 0.4);
       ctx.say(st.chan ? "chan" : "chanlung");
       check();
     },

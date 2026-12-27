@@ -30,16 +30,19 @@ const POSE = {
 
 export function s4(ctx) {
   const tall = ctx.portrait;
-  ctx.frame(tall ? [-1.75, -0.75, -0.8, 1.75, 3.3, 1.2] : [-3.0, -0.75, -0.8, 3.0, 2.3, 1.0], { yaw: 0, pitch: 0.2, lift: 0.14 }, true, { san: true });
+  ctx.frame(tall ? [-1.75, -0.75, -0.8, 1.75, 3.2, 4.5] : [-3.0, -0.75, -0.8, 3.0, 2.3, 1.0], { yaw: 0, pitch: tall ? 0.52 : 0.2, lift: tall ? 0.08 : 0.14 }, true, { san: true });
   ctx.bit.visible = false;
   const st = ctx.mem("s4", () => ({ step: 0 }));
-  const bit = sceneBit(ctx, tall ? 1 : 0.95);
+  const bit = sceneBit(ctx, tall ? 1.2 : 0.95);
   reset(bit.m);
-  const cupAt = tall ? [-1.2, -0.2, 0.95] : [-2.2, -0.2, 0.4];
+  ctx.touch.add({ key: "bit", obj: bit.root, r: 0.9, off: [0, 1.4, 0], label: "Bit", bob: false, under: true,
+    tap() { ctx.sfx.tick(); bit.happy = true; ctx.later(900, () => (bit.happy = false)); } });
+  const cupAt = tall ? [-1.0, -0.2, 4.0] : [-2.2, -0.2, 0.4];
   ctx.add(group(shape((b) => b.cyl(0, -0.28, 0, 0.42, 0.5, 0.55, "#b98457", { seg: 16 }))), cupAt[0], -0.2, cupAt[2]);
   const c = ctx.add(cup(), ...cupAt);
+  if (tall) c.scale.setScalar(1.3);
   let star = null, since = 0, busy = false;
-  const starAt = tall ? [1.15, -0.2, 1.0] : [2.2, 0.2, 0.5];
+  const starAt = tall ? [0.95, -0.15, 4.1] : [2.2, 0.2, 0.5];
   const begin = () => {
     const move = MOVES[st.step - 1];
     since = performance.now();

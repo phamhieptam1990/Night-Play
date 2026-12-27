@@ -19,8 +19,8 @@ module.exports = async (browser, w, h, fontSize, theme, tag) => {
       const n = await page.$$eval("#hots .hot", (e) => e.length);
       if (n !== counts[i - 1]) fail.push(`phòng ${i}: ${n} món, cần ${counts[i - 1]}`);
       await shot(`${tag}-${i}`);
-      if (i > 1) {
-        await tap(i === 2 ? "b06" : i === 3 ? "b09" : "b14", 900);
+      if (i > 2) {
+        await tap(i === 3 ? "b09" : "b14", 900);
         if (!(await said()).includes("sapco")) fail.push("quà chưa mở không nói sắp có");
         if (!page.url().includes("/lop-1/")) fail.push("quà chưa mở lại chuyển trang");
       }

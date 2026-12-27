@@ -52,11 +52,11 @@ export function createWorld(canvas) {
       const s = port ? Math.min(W * 0.6, H * 0.31) : Math.min(H * 0.66, W * 0.38);
       bit = { x: port ? W * 0.5 : W * 0.27, y: port ? H - 118 : H - 18, s };
     } else if (port) {
-      const bh = Math.max(112, Math.min(H * 0.21, W * 0.42, 260));
+      const bh = Math.max(104, Math.min(H * 0.17, W * 0.36, 220));
       /* cỡ chữ lớn thì chữ dẫn xuống hai dòng: nhường thêm chỗ phía trên */
       const big = parseFloat(getComputedStyle(document.documentElement).fontSize) > 19 && W < 600;
-      const top = Math.max(132, Math.min(170, H * 0.2)) + (big ? 34 : 0);
-      rect = { x: 0, y: top, w: W, h: H - top - bh - 22 };
+      const top = Math.max(128, Math.min(150, H * 0.17)) + (big ? 34 : 0) + (big && mode === "house" ? 44 : 0);
+      rect = { x: 0, y: top, w: W, h: H - top - bh - 12 };
       bit = { x: Math.max(bh * 0.56, W * 0.19), y: H - 8, s: bh };
     } else if (short) {
       /* điện thoại nằm ngang: cảnh ăn gần hết chiều cao, Bit đứng cột trái hẹp */

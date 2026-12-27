@@ -1,5 +1,5 @@
 /* Cảnh 2: phòng tối, mở rèm và bật đèn (ba nguồn sáng). Cảnh 3: nhìn xa ra cửa sổ, chạm đếm năm con chim. */
-import { shape, group } from "../core/world.js";
+import { shape, group, isDark } from "../core/world.js";
 import { table } from "../core/models-things.js";
 import { deskLamp, bird, flat } from "../core/models-more.js";
 import { star } from "../core/draw2d.js";
@@ -7,7 +7,12 @@ import { star } from "../core/draw2d.js";
 const sky = (dark) => (g, W, H) => {
   g.fillStyle = dark ? "#232b66" : "#9fdcff"; g.fillRect(0, 0, W, H);
   const oval = (x, y, rx, ry, c) => { g.beginPath(); g.ellipse(W * x, H * y, W * rx, H * ry, 0, 0, 7); g.fillStyle = c; g.fill(); };
-  if (dark) { for (const [x, y] of [[0.2, 0.2], [0.45, 0.12], [0.62, 0.34], [0.85, 0.18]]) oval(x, y, 0.008, 0.011, "#fff"); }
+  if (dark) {
+    /* trăng lưỡi liềm và sao */
+    const moon = (dx, dy, r, c) => { g.beginPath(); g.arc(W * dx, H * dy, Math.min(W, H) * r, 0, 7); g.fillStyle = c; g.fill(); };
+    moon(0.82, 0.17, 0.09, "#ffe9a8"); moon(0.855, 0.15, 0.075, "#232b66");
+    for (const [x, y] of [[0.12, 0.16], [0.3, 0.08], [0.45, 0.22], [0.62, 0.09], [0.68, 0.34], [0.2, 0.42], [0.92, 0.45], [0.5, 0.55]]) moon(x, y, 0.012, "#fff");
+  }
   else {
     oval(0.86, 0.17, 0.07, 0.09, "#ffd23f");
     for (const [x, y] of [[0.2, 0.2], [0.27, 0.17], [0.34, 0.21]]) oval(x, y, 0.07, 0.07, "#fff");
@@ -34,15 +39,15 @@ const drape = (w, h) => group(shape((b) => {
 
 export function s2(ctx) {
   const tall = ctx.portrait;
-  ctx.frame(tall ? [-1.7, -0.75, -0.9, 1.7, 3.4, 1.4] : [-2.8, -0.75, -0.9, 2.8, 2.6, 1.3], { yaw: 0, pitch: 0.24, lift: 0.18 }, true, { trong: true });
+  ctx.frame(tall ? [-1.7, -0.75, -1.2, 1.7, 3.6, 3.4] : [-2.8, -0.75, -0.9, 2.8, 2.6, 1.3], { yaw: 0, pitch: tall ? 0.45 : 0.24, lift: tall ? 0.08 : 0.18 }, true, { trong: true });
   const st = ctx.mem("s2", () => ({ on: new Set() }));
-  const w = tall ? 1.9 : 2.2, wy = tall ? 1.35 : 0.55, wx = tall ? 0 : -0.3, h = tall ? 1.7 : 1.7;
-  const win = ctx.add(bigWindow(w, h, st.on.size === 0), wx, wy, -0.75);
+  const w = tall ? 2.4 : 2.2, wy = tall ? 1.15 : 0.55, wx = tall ? 0 : -0.3, h = tall ? 2.4 : 1.7;
+  const win = ctx.add(bigWindow(w, h, isDark()), wx, wy, -0.75);
   const half = [-1, 1].map((s) => ctx.add(drape(w / 2 + 0.05, h + 0.1), wx + s * (w / 4), wy - 0.04, -0.55));
-  ctx.add(table(tall ? 3.4 : 4.6, 1.5), 0, 0, 0.35);
-  const lamp = ctx.add(deskLamp(), tall ? 0.95 : 1.9, 0, 0.5);
-  lamp.scale.setScalar(1.15);
-  const starPos = tall ? [-1.05, 0, 0.55] : [-2.0, 0, 0.45];
+  ctx.add(table(tall ? 3.4 : 4.6, tall ? 3.2 : 1.5), 0, 0, tall ? 1.6 : 0.35);
+  const lamp = ctx.add(deskLamp(), tall ? 0.85 : 1.9, 0, tall ? 2.7 : 0.5);
+  lamp.scale.setScalar(tall ? 1.35 : 1.15);
+  const starPos = tall ? [-0.9, 0, 2.7] : [-2.0, 0, 0.45];
   const sl = ctx.add(group(shape((b) => b.cyl(0, 0.08, 0, 0.3, 0.34, 0.16, "#a98bff", { seg: 20 }))), ...starPos);
   const face = flat(0.9, 0.9, (g, W) => star(g, W / 2, W / 2, W * 0.46, "#7a83a8"));
   face.position.set(0, 0.6, 0.02);
@@ -54,7 +59,7 @@ export function s2(ctx) {
       half.forEach((o, i) => { const s = i ? 1 : -1, a = o.position.x, b = to(s); 
         if (quick) { o.position.x = b.x; o.scale.x = b.k; }
         else ctx.tween(600, (t) => { o.position.x = a + (b.x - a) * t; o.scale.x = 1 - (1 - b.k) * t; }); });
-      win.children.at(-1).redraw(sky(false));
+      win.children.at(-1).redraw(sky(isDark()));
     }
     if (k === "den") lamp.userData.light(true);
     if (k === "densao") face.redraw((g, W) => star(g, W / 2, W / 2, W * 0.46, "#ffd23f"));
@@ -75,7 +80,7 @@ export function s2(ctx) {
     ctx.done();
   };
   ctx.say("s2");
-  ctx.touch.add({ key: "rem", obj: half[0], r: 0.55, off: [w / 8, h / 2, 0.1], label: "Rèm cửa", bob: false, tap: () => light("rem") });
+  ctx.touch.add({ key: "rem", obj: half[0], r: 0.55, off: [w / 4, h / 2, 0.1], box: [w * 0.85, h * 0.8], under: true, label: "Rèm cửa", bob: false, tap: () => light("rem") });
   ctx.touch.add({ key: "den", obj: lamp, r: 0.45, off: [0, 0.7, 0], label: "Đèn bàn", bob: !st.on.has("den"), tap: () => light("den") });
   ctx.touch.add({ key: "densao", obj: sl, r: 0.45, off: [0, 0.5, 0], label: "Đèn ngôi sao", bob: !st.on.has("densao"), tap: () => light("densao") });
   st.on.forEach((k) => apply(k, true));
@@ -88,12 +93,12 @@ export function s2(ctx) {
 const SO = ["mot", "hai", "ba", "bon", "nam"];
 export function s3(ctx) {
   const tall = ctx.portrait;
-  ctx.frame(tall ? [-1.75, -0.6, -0.9, 1.75, 3.7, 0.8] : [-2.9, -0.6, -0.9, 2.9, 2.5, 0.8], { yaw: 0, pitch: 0.12, lift: 0.1 }, true, { trong: true });
-  const w = tall ? 3.2 : 5.0, h = tall ? 3.3 : 2.35;
-  ctx.add(bigWindow(w, h, false), 0, tall ? 0.2 : 0, -0.6);
+  ctx.frame(tall ? [-1.75, -0.6, -0.9, 1.75, 5.4, 0.8] : [-2.9, -0.6, -0.9, 2.9, 2.5, 0.8], { yaw: 0, pitch: 0.12, lift: 0.1 }, true, { trong: true });
+  const w = tall ? 3.2 : 5.0, h = tall ? 5.0 : 2.35;
+  ctx.add(bigWindow(w, h, isDark()), 0, tall ? 0.2 : 0, -0.6);
   const seen = ctx.mem("seen", () => []);
   const AT = tall
-    ? [[-0.85, 2.85], [0.8, 2.55], [-0.2, 1.95], [-1.0, 1.15], [0.85, 1.25]]
+    ? [[-0.85, 4.7], [0.8, 3.7], [-0.3, 2.7], [-1.0, 0.8], [0.85, 1.2]]
     : [[-1.9, 1.6], [-0.95, 0.9], [0.05, 1.75], [1.0, 0.85], [1.95, 1.55]];
   const perch = (i) => [(i - 2) * (w / 5.4), tall ? 0.46 : 0.26, -0.3];
   const COLOR = ["#ff6f7f", "#ffb13d", "#a98bff", "#4cb2fa", "#3ec46d"];

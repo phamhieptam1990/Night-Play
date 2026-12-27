@@ -73,11 +73,38 @@ async function open(browser, { w, h, fontSize, theme, dir, storage = {} }) {
   }
   const stroke = (a, b) => trace(Array.from({ length: 9 }, (_, i) => ({ x: a.x + ((b.x - a.x) * i) / 8, y: a.y + ((b.y - a.y) * i) / 8 })));
   /* bước: ["tap",k] ["tt",a,b] chạm-rồi-chạm ["drag",a,b] ["move",k,dx,dy] ["theo",k,từ,đến] kéo dọc __be.probe() ["wait"] đợi rảnh ["cho",ms] đợi thật */
-  async function step([kind, a, b, c]) {
+  async function step([kind, a, b, c, ...more]) {
     if (kind === "wait") return settle(200);
     if (kind === "cho") return sleep(a);
     if (kind === "tap") return tap(a);
     if (kind === "tt") { await tap(a, 350); return tap(b); }
+    if (kind === "toi") return aim();
+    if (kind === "bam") {
+      if (touch) return tap("chuot", 300);
+      await settle(60);
+      const [x, y] = await page.evaluate(() => window.__be.probe().cur);
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.up();
+      return sleep(300);
+    }
+    if (kind === "lan") {
+      await settle(60);
+      if (!touch) { await page.mouse.wheel({ deltaY: a * 500 }); return sleep(150); }
+      const r = await need("chuot");
+      return r && stroke(r, { x: r.x, y: r.y + a * 150 });
+    }
+    if (kind === "day") return push(a, b);
+    if (kind === "net" || kind === "cham") {
+      await settle(60);
+      const [[x0, y0], [x1, y1]] = await page.evaluate(() => window.__be.probe());
+      const at = (u, v) => ({ x: x0 + (x1 - x0) * u, y: y0 + (y1 - y0) * v });
+      if (kind === "net") return stroke(at(a, b), at(c, more[0]));
+      const p = at(a, b);
+      if (touch) await page.touchscreen.tap(p.x, p.y); else await page.mouse.click(p.x, p.y);
+      return sleep(350);
+    }
+    if (kind === "go") { await settle(60); await page.keyboard.press(a); return sleep(250); }
     await settle(60);
     const from = await need(a);
     if (!from) return;
@@ -90,6 +117,42 @@ async function open(browser, { w, h, fontSize, theme, dir, storage = {} }) {
     }
     const to = await need(b);
     if (to) await stroke(from, to);
+  }
+  /* bài chuột: đẩy chuột một đoạn (ngón tay trên chuột 3D, hoặc con trỏ thật) */
+  async function push(dx, dy) {
+    await settle(60);
+    if (touch) {
+      const r = await need("chuot");
+      return r && stroke(r, { x: r.x + dx, y: r.y + dy });
+    }
+    const [x, y] = await page.evaluate(() => window.__be.probe().cur);
+    await page.mouse.move(x, y);
+    await page.mouse.move(x + dx, y + dy, { steps: 12 });
+    await sleep(150);
+  }
+  /* đưa mũi tên tới đích đầu tiên của cảnh */
+  async function aim() {
+    await settle(60);
+    const goal = await page.evaluate(() => window.__be.probe().aim[0]);
+    if (!goal) return; /* đích đã xong (đi ngang qua) */
+    for (let i = 0; i < 12; i++) {
+      const p = await page.evaluate(() => window.__be.probe());
+      const dx = goal[0] - p.cur[0], dy = goal[1] - p.cur[1];
+      if (Math.hypot(dx, dy) < 6) return;
+      if (!touch) {
+        await page.mouse.move(p.cur[0], p.cur[1]);
+        await page.mouse.move(goal[0], goal[1], { steps: 14 });
+        await sleep(150);
+        continue;
+      }
+      const k = Math.min(1, 110 / Math.hypot(dx, dy)) / p.gain;
+      /* ngón tay nhúc nhích dưới 10px bị coi là chạm: lùi trước rồi tới */
+      const r = await need("chuot");
+      if (!r) return;
+      const d = Math.hypot(dx * k, dy * k);
+      if (d < 16) await trace([r, { x: r.x - 20, y: r.y }, { x: r.x + dx * k, y: r.y + dy * k }]);
+      else await stroke(r, { x: r.x + dx * k, y: r.y + dy * k });
+    }
   }
   /* mọi vật chạm và nút đang hiện: ≥64px, trong màn, không bị đè; không cuộn; chữ dẫn không bị cắt */
   async function audit(where) {

@@ -23,6 +23,8 @@ initVoice({ ...LOI, ...names });
 const { canvas } = frame("Tin học lớp 1: Nhà của Bit. Chương trình làm quen do Học Vui biên soạn.");
 const world = createWorld(canvas), bit = createBit(world), touch = createTouch(world);
 bit.talks(speaking);
+/* mái nhà cao: chữ cỡ lớn cần thêm chỗ phía trên */
+world.setMode("house");
 const back = button("back", "Về Tin học", "back", null, "/tinhoc/");
 back.addEventListener("click", (e) => {
   if (!room) return;

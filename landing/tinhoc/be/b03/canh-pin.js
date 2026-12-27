@@ -9,22 +9,24 @@ const NGUOI = [["me", "#ff7a85", "mom", "Mẹ"], ["bo", "#4cb2fa", "dad", "Bố"
 
 export function s4(ctx) {
   const tall = ctx.portrait;
-  ctx.frame(tall ? [-1.7, -0.75, -1.3, 1.7, 3.3, 1.9] : [-2.9, -0.75, -0.9, 2.9, 2.2, 1.4], { yaw: 0, pitch: 0.3, lift: 0.24 }, true);
+  ctx.frame(tall ? [-1.7, -0.75, -2.2, 1.7, 3.0, 3.4] : [-2.9, -0.75, -0.9, 2.9, 2.2, 1.4], { yaw: 0, pitch: tall ? 0.55 : 0.3, lift: tall ? 0.1 : 0.24 }, true);
   const st = ctx.mem("s4", () => ({ round: 0 }));
-  const stand = tall ? [0, 0.55, -0.6] : [0, 0, -0.2];
+  const stand = tall ? [0, 0.7, -1.4] : [0, 0, -0.2];
   ctx.add(table(1.9, 1.3, stand[1] + 0.57), stand[0], stand[1], stand[2]);
   let may = null, busy = false;
   const make = () => {
     const [f, c, s] = MAY[Math.min(st.round, 2)];
     const m = ctx.add(f(c), ...stand);
-    m.scale.setScalar(s * 1.05);
+    m.scale.setScalar(s * (tall ? 1.3 : 1.05));
+    ctx.touch.off("may");
+    ctx.touch.add({ key: "may", obj: m, r: 0.6, off: [0, 0.6, 0], label: "Chiếc máy", bob: false, tap: () => ctx.squash(m, 0.15) });
     return m;
   };
   may = make();
   may.userData.show((g, W, H) => (st.round >= 3 ? smile(g, W, H) : battery(g, W, H, 0.12)));
   if (st.round < 3) ctx.bit.mood("sleepy", 600000);
-  const X = tall ? [[-1.15, -0.75, 0.7], [0, -0.75, 1.45], [1.15, -0.75, 0.7]] : [[-2.35, -0.75, 0], [-1.3, -0.75, 0.75], [1.3, -0.75, 0.75]];
-  const gauAt = tall ? [-1.25, -0.75, 1.95] : [2.4, -0.75, 0];
+  const X = tall ? [[-1.15, -0.75, 0.8], [0, -0.75, 2.8], [1.15, -0.75, 0.8]] : [[-2.35, -0.75, 0], [-1.3, -0.75, 0.75], [1.3, -0.75, 0.75]];
+  const gauAt = tall ? [-1.25, -0.75, 2.8] : [2.4, -0.75, 0];
   NGUOI.forEach(([key, shirt, hair, label], i) => {
     const p = ctx.add(person(shirt, hair), ...X[i]);
     ctx.touch.add({ key, obj: p, r: 0.55, off: [0, 0.95, 0], label: "Gọi " + label.toLowerCase(), tap: () => call(key, p, X[i]) });

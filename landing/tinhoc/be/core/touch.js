@@ -46,9 +46,11 @@ export function createTouch(world) {
     return P;
   };
   function screen(it) {
-    const c = center(it), [x, y] = world.stage.project(c.x, c.y, c.z);
-    const px = Math.max(64, 2 * it.r * world.stage.unit(c.x, c.y, c.z));
-    return { x, y, s: Math.min(px, 260) };
+    const c = center(it), [x, y] = world.stage.project(c.x, c.y, c.z), u = world.stage.unit(c.x, c.y, c.z);
+    /* box [rộng, cao]: vùng chạm chữ nhật lớn (tờ giấy vẽ, màn hình) */
+    if (it.box) return { x, y, s: Math.max(64, it.box[0] * u), t: Math.max(64, it.box[1] * u) };
+    const px = Math.min(260, Math.max(64, 2 * it.r * u));
+    return { x, y, s: px, t: px };
   }
   function unhold(back = true) {
     const it = held;
@@ -135,7 +137,7 @@ export function createTouch(world) {
     let i = 0;
     const boxes = [...items.values()].map((it) => {
       const s = screen(it);
-      return { it, small: s.s < 110, x: [s.x - s.s / 2, s.x + s.s / 2], y: [s.y - s.s / 2, s.y + s.s / 2] };
+      return { it, small: s.s < 110, x: [s.x - s.s / 2, s.x + s.s / 2], y: [s.y - s.t / 2, s.y + s.t / 2] };
     });
     separate(boxes);
     for (const { it, small, x, y } of boxes) {

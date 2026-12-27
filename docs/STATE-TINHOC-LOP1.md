@@ -11,13 +11,21 @@
 - [x] A sửa P1: b02 cảnh 3 dùng nút nguồn (bỏ phích, ổ, dây); cảnh có phòng/sân (core/phong.js); dây chuột liền; máy ngang cảnh to hơn; xoay máy giữ việc (ctx.mem)
 - [x] B b03 (nút nguồn, chờ khởi động, tua lại tranh, gọi người lớn sạc pin, tàu bốn việc)  - [x] b04 (Bit ngồi/vận động trong cảnh)  - [x] b05 (chạm, kéo, đường cong, vuốt, dán tự do)
 - [x] Cổng: walk nha/b01-b05 5 cỡ x fs1/4 x sáng/tối 120/120; xoay 414x896 5/5; 60 fps; contrast, fs-squeeze, inclusive (P1:0 P2:0), tinhoc-config đạt
+## P3 XONG (27/12), chờ Opus duyệt ảnh và lời, CHỜ MP3; chưa commit
+- [x] A sửa khung dọc (core/world.js; cảnh b01-b05 xếp lại), b04 cửa sổ tối có trăng sao, mái nhà cỡ chữ 4
+- [x] B b06 (chuột), b07 (bàn phím), b08 (vẽ) + loi.js, READY, món đồ 6-8
+- [x] Cổng mục 6: walk nha, b01-b08 (5 cỡ x fs1/4 x sáng/tối) đạt; xoay, fs-squeeze, contrast, inclusive P1:0 P2:0, config đạt; 60 fps (59-60, Chrome trên Mac)
+- Còn: vùng chạm chưa đủ 55% chiều cao ở vài cảnh (b03 s1-s2 48-54%, b04 s4-s5 46-50%, b05 s4-s5 49-54%, b08 s3 48-50%)
+- Giọng: bộ sinh mp3 cần đọc thêm loi.js của b06, b07, b08
+
+## Opus duyệt P3 (27/12): b07, b08 và lời đạt; phải sửa trong P4
+- b06: con chuột máy tính không nhận ra (cục xanh có hai lá cờ). - b07 cảnh 5: phím xuống dòng đè phím H, M, V.
+- Khung dọc: b05 cảnh 4 sách bị kéo dài, b04 cảnh 3 mặt trời và mây méo. BỎ mức 55%: không kéo giãn hình để đạt số đo.
+- Trang trí tường (cửa sổ, kệ) nằm sau nút và vật ở khung dọc: rối, phải ẩn hoặc dời.
 ## Bước kế
-Opus duyệt ảnh + lời -> sinh mp3 cho LOI của b01-b05, house-loi và Góc bố mẹ (mục 7 kế hoạch) -> P3: b06, b07, b08.
+P4: sửa trên + b09, b10, b11. mp3: b01-b05 + căn nhà đã trên R2 (175 câu); b06-b08 Opus đang sinh.
 ## Còn chưa ưng (để đợt sau)
-- Điện thoại dọc và iPad dọc còn trống nhiều sàn bên dưới cảnh (cảnh bị giới hạn bề ngang).
-- Chữ cỡ 4 ở căn nhà: dòng chữ thứ hai sát đỉnh mái. Góc bố mẹ cuộn trong tờ khi chữ cỡ 4 / máy ngang.
-- Bản tối: cửa sổ lớn của b04 (cảnh 2, 3) vẫn là trời ban ngày.
-- Giọng đọc đang là giọng máy; chưa thử trên iPhone 11 thật.
+- Chưa thử trên iPhone 11 thật (vẽ b08, đẩy chuột b06).
 ## Lỗi đã gặp (đã sửa)
 - Vùng chạm đè nhau (cả b01, b02): touch.js tự tách. Nhãn trùng làm check-inclusive báo kẹt Tab: đánh số nhãn.
 - Đã thêm `busy()` vào luot/core/kit-nha-may.js (chỉ thêm, không đổi hành vi).
