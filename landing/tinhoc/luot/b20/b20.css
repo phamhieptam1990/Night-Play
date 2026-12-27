@@ -18,7 +18,6 @@ body.sky-evening { background: linear-gradient(#d9c9ff 0%, #ffd9d0 45%, #cfe6c4 
 .dots i { background: rgba(16,60,48,.35); }
 .dots i.on { background: #0f6b4f; }
 .nb.go { background: #ffcf5c; }
-#snd, #book { background: rgba(16,60,48,.72); }
 .hot.hint::after { box-shadow: 0 0 0 3px #fff, 0 0 20px 6px rgba(255,170,40,.85); }
 button:focus-visible, a:focus-visible, .ctl:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
 .sheet button:focus-visible, #code button:focus-visible { outline-color: #7ff0ff; }
