@@ -1,15 +1,16 @@
-/* Cổng chọn lớp Tin học /tinhoc/: thẻ lớn cho lớp đang mở/học gần nhất (th-gate-feat.css), 9 ô còn lại nhóm Tiểu học / THCS / THPT, mỗi lớp một màu --ca + vật 3D + gợi mở chủ đề;
+/* Cổng chọn lớp Tin học /tinhoc/: thẻ lớn cho lớp đang mở/học gần nhất (th-gate-feat.css), các ô còn lại nhóm Tiểu học / THCS / THPT, mỗi lớp một màu --ca + vật 3D + gợi mở chủ đề;
    lớp chưa có bài READY = huy hiệu "Sắp có" nhưng vẫn bấm được. Cỡ chữ lớn / khung hẹp: danh sách dọc (.th-glist). Dữ liệu từ TH.classes. TH.gate.start(). */
 (function () {
   var T = window.TH,
     h = T.h,
     GROUPS = [
-      { t: "Tiểu học", g: [3, 4, 5], c: "#FBBF24" },
+      { t: "Tiểu học", g: [1, 3, 4, 5], c: "#FBBF24", r: "1, 3–5" },
       { t: "THCS", g: [6, 7, 8, 9], c: "#34D399" },
       { t: "THPT", g: [10, 11, 12], c: "#A78BFA" },
     ],
     /* màu nhấn + vật 3D + gợi mở chủ đề của từng lớp (gợi mở, không phải mục lục chính thức) */
     INFO = {
+      1: ["#FF8A5B", "chip", "Nhà của Bit"],
       3: ["#FBBF24", "chip", "Làm quen máy tính"], 4: ["#FB7185", "palette", "Soạn thảo và vẽ"], 5: ["#A3E635", "terminal", "Lập trình kéo-thả"],
       6: ["#34D399", "router", "Mạng và Internet"], 7: ["#2DD4BF", "shield", "An toàn mạng"], 8: ["#60A5FA", "palette", "Đồ họa"], 9: ["#A78BFA", "terminal", "Python cơ bản"],
       10: ["#22D3EE", "chip", "Máy tính, Python, Đồ họa"], 11: ["#F472B6", "router", "Dữ liệu và mạng"], 12: ["#FB923C", "compass", "Hướng nghiệp"],
@@ -56,7 +57,8 @@
     var l = T.progress.last(),
       c = l && T.classes[l.cls];
     if (c && (c.READY || []).length) return { c: c, n: l.n };
-    for (var g = 3; g <= 12; g++) if ((cls(g).READY || []).length) return { c: cls(g), n: 0 };
+    /* lớp 1 xét sau cùng: người mới vẫn thấy lớp nổi bật như trước */
+    for (var i = 0, order = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 1]; i < order.length; i++) if ((cls(order[i]).READY || []).length) return { c: cls(order[i]), n: 0 };
     return null;
   }
   function feat(p) {
@@ -101,7 +103,7 @@
         h(
           "section",
           { class: "th-ggrp", "aria-label": gr.t, style: { "--ga": gr.c } },
-          h("h3", { class: "th-glbl" }, h("span", { text: gr.t }), h("small", { text: "lớp " + gr.g[0] + "–" + gr.g[gr.g.length - 1] })),
+          h("h3", { class: "th-glbl" }, h("span", { text: gr.t }), h("small", { text: "lớp " + (gr.r || gr.g[0] + "–" + gr.g[gr.g.length - 1]) })),
           h("div", { class: "th-grow", style: { "--n": last ? Math.max(gs.length, 3) : gs.length } }, gs.map(cell)),
         ),
       );

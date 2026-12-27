@@ -1,4 +1,4 @@
-"""Máy chủ thử trang Tin học: phục vụ landing/ và ./shared của gốc repo. Dùng: python3 scripts/ngoaingu/serve-tinhoc.py [cổng=8124] [địa chỉ=127.0.0.1]
+"""Máy chủ thử trang Tin học: phục vụ landing/ cùng ./shared và ./learn của gốc repo. Dùng: python3 scripts/ngoaingu/serve-tinhoc.py [cổng=8124] [địa chỉ=127.0.0.1]
 Muốn điện thoại cùng Wi-Fi mở được thì chạy với địa chỉ 0.0.0.0."""
 import http.server
 import os
@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     def translate_path(self, path):
-        self.directory = ROOT if path.startswith("/shared/") else os.path.join(ROOT, "landing")
+        self.directory = ROOT if path.startswith(("/shared/", "/learn/")) else os.path.join(ROOT, "landing")
         return super().translate_path(path)
 
     def end_headers(self):

@@ -1,13 +1,13 @@
 /* Kiểm cấu hình Tin học: node scripts/ngoaingu/check-tinhoc-config.js  (thoát mã 1 nếu có lỗi).
    Mỗi landing/tinhoc/lop-N/config.js: id = lop-N, grade = N, profile đúng cấp, số chủ đề n và số bài n liên tục, short <= 22 ký tự, obj có trong th-objects.js,
-   mascot có trong th-personas.js, widgets có tệp engine/widgets/<tên>.js, READY là số bài có thật và có tệp lessons/bNN.js. */
+   mascot có trong th-personas.js, widgets có tệp engine/widgets/<tên>.js, READY là số bài có thật và có tệp lessons/bNN.js (lớp 1: be/bNN/). */
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const TH = path.join(__dirname, "..", "..", "landing/tinhoc"), errs = [];
 const objs = [...fs.readFileSync(path.join(TH, "engine/js/th-objects.js"), "utf8").match(/IMG = \{[\s\S]*?\}/)[0].matchAll(/(\w+): "/g)].map((m) => m[1]);
 const pers = [...fs.readFileSync(path.join(TH, "../ngoaingu/js/th-personas.js"), "utf8").matchAll(/\{ id: "([\w-]+)"/g)].map((m) => m[1]);
 const widgets = fs.readdirSync(path.join(TH, "engine/widgets")).map((f) => f.replace(/\.js$/, ""));
 const bad = (g, m) => errs.push("lop-" + g + ": " + m);
-for (let g = 3; g <= 12; g++) {
+for (const g of [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]) {
   const f = path.join(TH, "lop-" + g, "config.js");
   if (!fs.existsSync(f)) { bad(g, "thiếu config.js (chạy build-tinhoc.js để tạo cấu hình rỗng)"); continue; }
   let c = null;
@@ -27,8 +27,12 @@ for (let g = 3; g <= 12; g++) {
   });
   (c.READY || []).forEach((n) => {
     if (!all.includes(n)) bad(g, "READY có bài không có trong mục lục: " + n);
-    if (!fs.existsSync(path.join(TH, "lop-" + g, "lessons", "b" + (n < 10 ? "0" : "") + n + ".js"))) bad(g, "READY thiếu tệp lessons/b" + n + ".js");
+    const id = "b" + (n < 10 ? "0" : "") + n;
+    /* lớp nhà 3D (lớp 1): bài nằm ở be/bNN/, không có lessons/ */
+    if (c.house) {
+      for (const f of ["index.html", "main.js", "loi.js"]) if (!fs.existsSync(path.join(TH, "..", c.luot, id, f))) bad(g, "READY thiếu " + c.luot + id + "/" + f);
+    } else if (!fs.existsSync(path.join(TH, "lop-" + g, "lessons", id + ".js"))) bad(g, "READY thiếu tệp lessons/" + id + ".js");
   });
 }
-console.log(errs.length ? errs.join("\n") : "✓ cấu hình Tin học hợp lệ (lớp 3-12)");
+console.log(errs.length ? errs.join("\n") : "✓ cấu hình Tin học hợp lệ (lớp 1, 3-12)");
 process.exit(errs.length ? 1 : 0);

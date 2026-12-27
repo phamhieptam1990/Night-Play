@@ -4,7 +4,7 @@
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const TH = path.join(__dirname, "..", "..", "landing/tinhoc"), ROOT = path.join(__dirname, "..", "..");
 const args = process.argv.slice(2), warnOn = args.includes("--warn"), arg = args.find((a) => !a.startsWith("--")) || "10";
-const grades = arg === "all" ? [3, 4, 5, 6, 7, 8, 9, 10, 11, 12] : [parseInt(arg, 10)];
+const grades = arg === "all" ? [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] : [parseInt(arg, 10)];
 const LIM = { title: 90, head: 40, fox: 100, label: 16, mtext: 90, hint: 90, say: 80, ctitle: 40, ctext: 180, infoT: 8, infoX: 90, ask: 30, opt: 40 };
 const EVENTS = { // sự kiện của widget đã có (when.type hợp lệ); widget khác: không kiểm
   bits: ["toggle", "value"], pipe: ["preset", "run"], units: ["unit", "value"], divide2: ["step", "done"], binadd: ["done"], shapes: ["mode", "move"], star: ["change"] };
@@ -19,6 +19,7 @@ grades.forEach((g) => {
   const dir = path.join(TH, "lop-" + g), cf = path.join(dir, "config.js");
   if (!fs.existsSync(cf)) return;
   const cfg = load(cf), widgets = cfg.widgets || [], ready = cfg.READY || [];
+  if (cfg.house) { console.log("lop-" + g + ": bài ở be/ (không có lessons/); kiểm bằng scripts/ngoaingu/be/walk.js"); return; }
   ready.forEach((n) => {
     const id = "b" + (n < 10 ? "0" : "") + n, file = path.join(dir, "lessons", id + ".js"), P = "lop-" + g + "/" + id + ": ";
     const bad = (m) => errs.push(P + m);

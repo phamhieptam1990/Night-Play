@@ -27,7 +27,7 @@
     var hasC = c && (c.READY || []).length, here = T.cls ? c : null;
     g.append(tile("cube", "Phòng Lab", hasC ? c.name : "Chọn lớp trước", hasC ? "/tinhoc/" + c.id + "/" : "/tinhoc/", here && !location.hash));
     g.append(tile("play", last && last.n && hasC ? "Tiếp tục" : "Vào học", last && last.n && hasC ? "Bài " + last.n : "Bài đầu tiên", hasC ? "/tinhoc/" + c.id + "/" + (last && last.cls === c.id && last.n ? "#" + T.lid(last.n) : "") : "/tinhoc/"));
-    g.append(tile("grid", "Chọn lớp", "Lớp 3 đến 12", "/tinhoc/", !T.cls));
+    g.append(tile("grid", "Chọn lớp", "Lớp 1, 3 đến 12", "/tinhoc/", !T.cls));
     var me = row.querySelector(".m-dial-me");
     var lb2 = el("p", "m-dial-lbl"); lb2.textContent = "Học Vui"; g.append(lb2);
     g.append(tile("home", "Học Vui", "Trang chủ", "/hoc/"), tile("book", "Ngoại Ngữ", "Học ngôn ngữ", "/ngoaingu/"));

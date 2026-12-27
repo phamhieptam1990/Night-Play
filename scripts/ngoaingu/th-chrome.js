@@ -12,8 +12,8 @@ const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const CHEV = '<svg class="th-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 
 /* màu từng lớp: cùng bảng với cổng chọn lớp (js/th-gate.js INFO) */
-const CA = { 3: "#FBBF24", 4: "#FB7185", 5: "#A3E635", 6: "#34D399", 7: "#2DD4BF", 8: "#60A5FA", 9: "#A78BFA", 10: "#22D3EE", 11: "#F472B6", 12: "#FB923C" };
-const GROUPS = [["Tiểu học", [3, 4, 5]], ["THCS", [6, 7, 8, 9]], ["THPT", [10, 11, 12]]];
+const CA = { 1: "#FF8A5B", 3: "#FBBF24", 4: "#FB7185", 5: "#A3E635", 6: "#34D399", 7: "#2DD4BF", 8: "#60A5FA", 9: "#A78BFA", 10: "#22D3EE", 11: "#F472B6", 12: "#FB923C" };
+const GROUPS = [["Tiểu học", [1, 3, 4, 5]], ["THCS", [6, 7, 8, 9]], ["THPT", [10, 11, 12]]];
 function classPicker(o) {
   const label = o.grade ? `Lớp ${o.grade}` : "Chọn lớp";
   const by = Object.fromEntries(o.classes.map((c) => [c.g, c]));
@@ -48,7 +48,7 @@ function footer(o) {
   return `<footer class="foot th-foot">
  <div class="wrap th-frow">
   <div class="th-fl"><a class="brand th-brand" href="/" aria-label="Về trang chủ Night Play (Tin học · Học Vui)"><img src="/ngoaingu/assets/rp/cyber-fox-head.svg" width="34" height="34" alt=""><span class="th-bn"><b>Tin học</b><small>Học Vui</small></span></a>
-   <p class="copy">&copy; <span id="yr">2026</span> Học Vui · Tin học lớp 3 đến 12</p></div>
+   <p class="copy">&copy; <span id="yr">2026</span> Học Vui · Tin học lớp 1, 3 đến 12</p></div>
   <p class="bct-foot"><a href="https://online.gov.vn/nen-tang/b8cbe783-cdb4-45c1-ab08-80acf4fb7079" target="_blank" rel="noopener" title="Đã thông báo Bộ Công Thương"><img src="https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaThongBao.png" alt="Đã thông báo Bộ Công Thương" width="97" height="36" loading="lazy"></a></p>
   <details class="th-fmenu"><summary aria-label="Liên kết và thông tin">${ic("dots")}</summary>
    <div class="th-fpop">

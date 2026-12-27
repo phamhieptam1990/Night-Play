@@ -1,13 +1,14 @@
 /* Sinh các trang Tin học: head/CSS/JS dùng vỏ Ngoại Ngữ (cắt từ landing/ngoaingu/cong-cu/index.html), header/footer RIÊNG do th-chrome.js sinh. Cùng toàn bộ CSS/JS Ngoại Ngữ (cỡ chữ, sáng/tối, linh vật, menu, thanh đáy, mù màu...).
    Chạy sau khi build.js sinh lại cong-cu:  node scripts/ngoaingu/build-tinhoc.js [all | lop-N ...]   (không đối số = all)
-   Sinh: landing/tinhoc/index.html (cổng chọn lớp) + landing/tinhoc/lop-N/index.html (lớp 3..12). Lớp chưa có lop-N/config.js thì tạo cấu hình rỗng "Sắp có".
+   Sinh: landing/tinhoc/index.html (cổng chọn lớp) + landing/tinhoc/lop-N/index.html (lớp 1, 3..12; lớp 2 không có).
+   Lớp có config.house (lớp 1) dùng mẫu landing/tinhoc/be/core/house.html (căn nhà 3D) thay cho khung Phòng Lab. Lớp chưa có lop-N/config.js thì tạo cấu hình rỗng "Sắp có".
    KHÔNG sửa tay HTML sinh ra. Phần riêng: tin-hoc/engine/{css,js,widgets,img} dùng chung, tin-hoc/lop-N/{config.js,intro.js,lessons/,img/} theo lớp. Widget/CSS widget tải theo config.widgets. */
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const chrome = require("./th-chrome.js");
 const root = path.join(__dirname, "..", "..");
 const TH = path.join(root, "landing/tinhoc");
 const src = fs.readFileSync(path.join(root, "landing/ngoaingu/cong-cu/index.html"), "utf8");
-const E = "/tinhoc/engine/", BASE = "/tinhoc/", GRADES = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+const E = "/tinhoc/engine/", BASE = "/tinhoc/", GRADES = [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 const CSS = ["th-base", "th-lab", "th-play", "th-learn", "th-learn-fx", "th-pro", "th-open", "th-fx", "th-w-common", "th-w-common-2", "@wcss", "th-iso", "th-motion", "th-ui", "th-dark", "th-color", "th-glass", "th-planets", "th-desk-fx", "th-big", "th-stage", "th-cine", "th-shape", "th-hue", "th-list", "th-gate", "th-gate-feat", "th-age-teen", "th-age-mid", "th-age-kid", "th-chrome", "th-sheet", "th-dial", "th-settings"];
 const WCSS = { vecedit: "th-w-vec", cells: "th-w-cells", color: "th-w-color", reveal: "th-w-info", timeline: "th-w-info", calc: "th-w-calc", stepguide: "th-w-calc", truth: "th-w-truth", pipe: "th-w-pipe", units: "th-w-pipe", bits: "th-w-bits", divide2: "th-w-bits", binadd: "th-w-bits", shapes: "th-w-shapes", star: "th-w-shapes", sortmatch: "th-w-sort", "quiz-pick": "th-w-sort", keyboard: "th-w-input", mouse: "th-w-input", maze: "th-w-maze", pyrun: "th-w-py", trace: "th-w-py", wire: "th-w-wire", catch: "th-w-catch", assemble: "th-w-asm", netsim: "th-w-net", slidefx: "th-w-fx", flow: "th-w-flow", varroom: "th-w-var", story: "th-w-story" };
 /* JS phụ nạp TRƯỚC widget (bộ thông dịch Python dùng chung cho pyrun + trace) */
@@ -88,15 +89,20 @@ const cfgs = {};
 GRADES.forEach((g) => (cfgs[g] = loadConfig(g)));
 for (const g of want) {
   const c = cfgs[g], soon = !(c.READY || []).length, d = path.join(TH, "lop-" + g);
+  if (c.house) {
+    const tpl = fs.readFileSync(path.join(TH, "be/core/house.html"), "utf8");
+    fs.writeFileSync(path.join(d, "index.html"), tpl.replace(/\{title\}/g, esc(c.seo.title)).replace(/\{desc\}/g, esc(c.seo.description)));
+    continue;
+  }
   const html = page({ cls: c.id, profile: c.profile, widgets: c.widgets, short: c.name, url: `${BASE}${c.id}/`, title: c.seo.title, desc: c.seo.description, ogTitle: c.name + " tương tác", noindex: soon,
     cfgs: [`${c.id}/config.js`, ...(fs.existsSync(path.join(d, "intro.js")) ? [`${c.id}/intro.js`] : [])],
     crumb: `<a href="/hoc/">Học Vui</a> / <a href="${BASE}">Tin học</a> / ${c.name}`, h1: `${c.name} tương tác`,
     lead: "Chạm, kéo, bấm từng bước để hiểu bài; làm câu hỏi để kiểm tra.", copyright: c.copyright });
   fs.writeFileSync(path.join(d, "index.html"), html);
 }
-/* cổng chọn lớp: nạp cấu hình của cả 10 lớp (nhỏ) để đếm bài */
-const gate = page({ profile: "teen", widgets: [], short: "Tin học", url: BASE, title: "Tin học 3 đến 12 tương tác: chọn lớp | Học Vui Ngoại Ngữ",
-  desc: "Học Tin học từ lớp 3 đến lớp 12 qua hình động và thao tác chạm, bám sát chương trình. Chọn lớp để bắt đầu.", ogTitle: "Tin học tương tác lớp 3 đến 12",
+/* cổng chọn lớp: nạp cấu hình của mọi lớp (nhỏ) để đếm bài */
+const gate = page({ profile: "teen", widgets: [], short: "Tin học", url: BASE, title: "Tin học lớp 1, 3 đến 12 tương tác: chọn lớp | Học Vui Ngoại Ngữ",
+  desc: "Học Tin học lớp 3 đến 12 qua hình động và thao tác chạm; lớp 1 là chương trình làm quen do Học Vui biên soạn. Chọn lớp để bắt đầu.", ogTitle: "Tin học tương tác lớp 1, 3 đến 12",
   cfgs: GRADES.map((g) => `lop-${g}/config.js`), crumb: '<a href="/hoc/">Học Vui</a> / Tin học', h1: "Tin học tương tác, chọn lớp",
   lead: "Chọn lớp của em để vào Phòng Lab và các bài học.", copyright: "Nội dung diễn đạt lại theo chương trình Tin học; hình minh họa tự vẽ. Tham khảo: SGK Tin học – Kết nối tri thức với cuộc sống." });
 fs.writeFileSync(path.join(TH, "index.html"), gate);

@@ -24,6 +24,8 @@ export function tickTweens(dt) {
     if (k >= 1) { tweens.delete(w); w.done(); }
   }
 }
+/* số chuyển động đang chạy (robot kiểm thử dùng để biết lúc nào xong) */
+export const busy = () => tweens.size;
 export const wait = (ms) => tween(ms, () => {});
 /* bay vòng cung tới đích */
 export function fly(o, to, ms = 520, up = 1.1) {

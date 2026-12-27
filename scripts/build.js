@@ -119,9 +119,9 @@ fs.writeFileSync(path.join(dist, "_headers"), [
   "/lp/*.js", "  Cache-Control: no-cache", ""
 ].join("\n"));
 /* Địa chỉ cũ của landing (/gioi-thieu/, /gioi-thieu/en/) chuyển vĩnh viễn về / và /en/; trang Học thử cũ (/ngoaingu/hoc-thu/, /en/ngoaingu/try/) về Trung tâm: _redirects (Cloudflare assets/Netlify) + trang tĩnh dự phòng (meta refresh + canonical) cho host không đọc _redirects */
-/* Tin học (landing/tinhoc, /tinhoc/ = cổng chọn lớp, /tinhoc/lop-N/): /tinhocN (3..12) -> /tinhoc/lop-N/; đường cũ /ngoaingu/tin-hoc/* và /ngoaingu/tin-hoc-10/ (giữ vĩnh viễn) -> 301 sang /tinhoc/... */
+/* Tin học (landing/tinhoc, /tinhoc/ = cổng chọn lớp, /tinhoc/lop-N/): /tinhocN (1, 3..12) -> /tinhoc/lop-N/; đường cũ /ngoaingu/tin-hoc/* và /ngoaingu/tin-hoc-10/ (giữ vĩnh viễn) -> 301 sang /tinhoc/... */
 const TINHOC_REDIRECTS = ["/ngoaingu/tin-hoc-10  /tinhoc/lop-10/  301", "/ngoaingu/tin-hoc-10/  /tinhoc/lop-10/  301", "/ngoaingu/tin-hoc  /tinhoc/  301", "/ngoaingu/tin-hoc/  /tinhoc/  301", "/ngoaingu/tin-hoc/*  /tinhoc/:splat  301"]
-  .concat([3, 4, 5, 6, 7, 8, 9, 10, 11, 12].flatMap(n => ["/tinhoc" + n + "  /tinhoc/lop-" + n + "/  301", "/tinhoc" + n + "/  /tinhoc/lop-" + n + "/  301"]));
+  .concat([1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].flatMap(n => ["/tinhoc" + n + "  /tinhoc/lop-" + n + "/  301", "/tinhoc" + n + "/  /tinhoc/lop-" + n + "/  301"]));
 if (TARGET !== "admin") {
   fs.writeFileSync(path.join(dist, "_redirects"), [...TINHOC_REDIRECTS, "/gioi-thieu/en/  /en/  301", "/gioi-thieu/en  /en/  301", "/gioi-thieu/  /  301", "/gioi-thieu  /  301", "/ngoaingu/hoc-thu  /ngoaingu/hoc/  301", "/ngoaingu/hoc-thu/  /ngoaingu/hoc/  301", "/ngoaingu/hoc-thu/*  /ngoaingu/hoc/  301",
     "/en/ngoaingu/try  /en/ngoaingu/learn/  301", "/en/ngoaingu/try/  /en/ngoaingu/learn/  301", "/en/ngoaingu/try/*  /en/ngoaingu/learn/  301", "/google3c394dfd6adb6f09.html  /google-verify.txt  200", ""].join("\n"));

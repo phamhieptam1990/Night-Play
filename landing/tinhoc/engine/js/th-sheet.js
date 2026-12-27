@@ -36,7 +36,7 @@
   }
   function progress() {
     var c = T.cls || ((T.classes || {})[(T.progress.last() || {}).cls] || null);
-    if (!c) return { t: "Chọn lớp", s: "Tin học lớp 3 đến 12", p: 0 };
+    if (!c) return { t: "Chọn lớp", s: "Tin học lớp 1, 3 đến 12", p: 0 };
     var pr = T.progress.forClass ? T.progress.forClass(c.id) : {}, n = (c.READY || []).length, done = 0;
     (c.READY || []).forEach(function (k) { if ((pr[T.lid(k)] || {}).done) done++; });
     return { t: c.name.replace("Tin học", "Lớp"), s: n ? done + "/" + n + " bài đã học" : "Sắp có", p: n ? Math.round((100 * done) / n) : 0, c: c };
@@ -68,7 +68,7 @@
     });
     var look = el("div", "m-me-g ths-g"), study = el("div", "m-me-g ths-g");
     var last = T.progress.last(), lc = pg.c || null;
-    study.append(link("grid", "Chọn lớp", "Lớp 3 đến 12", "/tinhoc/"));
+    study.append(link("grid", "Chọn lớp", "Lớp 1, 3 đến 12", "/tinhoc/"));
     if (lc && (lc.READY || []).length) study.append(link("play", last && last.cls === lc.id && last.n ? "Tiếp tục bài " + last.n : "Học " + lc.name, pg.s, "/tinhoc/" + lc.id + "/" + (last && last.cls === lc.id && last.n ? "#" + T.lid(last.n) : "")));
     if (g2) [].slice.call(g2.children).forEach(function (r) {
       var l = ((r.querySelector(".m-me-l") || {}).textContent || "").trim();
