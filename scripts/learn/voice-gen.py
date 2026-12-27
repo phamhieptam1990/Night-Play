@@ -53,7 +53,8 @@ def synth(text, lang):
     if lang == "en" and "--server-en" not in sys.argv: return synth_en(text)
     if lang == "vi" and voice_o.has_lone_o(text): return voice_o.synth(text, VOICE[lang])   # "o" đứng riêng: server đọc thành "ô"
     body = json.dumps({"text": text, "lang": lang, "voice": VOICE[lang]}).encode()
-    req = urllib.request.Request(URL, body, {"content-type": "application/json"})
+    head = {"content-type": "application/json", **({"x-tts-key": os.environ["TTS_KEY"]} if os.environ.get("TTS_KEY") else {})}
+    req = urllib.request.Request(URL, body, head)
     with urllib.request.urlopen(req, timeout=120) as r: data = r.read()
     a, sr = sf.read(io.BytesIO(data), dtype="float32")
     return (a if a.ndim == 1 else a.mean(axis=1)), sr
