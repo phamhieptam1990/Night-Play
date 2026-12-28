@@ -1,6 +1,6 @@
 # STATE Tin học lớp 1 (nhánh tinhoc-lop1, worktree /Users/lap60775/a4b/game-tinhoc1)
-**28/12 19:40: SẮP HẾT QUOTA. b01-b13 xong hẳn (đủ mp3). b14-b16 đã dựng, commit tạm trên máy, cổng đầy đủ chưa xong, Opus CHƯA duyệt, CHƯA mp3. Chưa push, chưa deploy, chưa thử iPhone 11 thật.**
-LÀM TIẾP: 1) xem mục P6 còn cổng nào chưa đạt, chạy nốt; 2) Opus duyệt ảnh (/Users/lap60775/a4b/luu-phien-24-12/tinhoc1-p6/) và đọc TỪNG câu b14, b15 loi.js (không dọa, "em không có lỗi", không dạy giấu bố mẹ); 3) commit; 4) mp3 b14-b16: export TTS_KEY từ plist, voice-collect-be.js, voice-gen.py <csv>, tải R2, tải ngược so md5, voice-collect-be.js --gop, commit; 5) P7. Mỗi lúc một agent.
+**28/12 tối: DỪNG vì sắp hết quota. b01-b13 xong hẳn (đủ mp3). b14-b16 xong mã, cổng ĐẠT, đã commit; Opus CHƯA duyệt, CHƯA mp3. Chưa push, chưa deploy, chưa thử iPhone 11 thật.**
+LÀM TIẾP: 1) chạy check-inclusive b12, b13 (chưa chạy sau việc A); xét các chỗ chưa ưng: b13 cảnh 5 Bit tìm bọ còn khoảng 9-10 giây (ước), b14 cảnh 1 xong thì kệ trống, b15 cảnh 2 và 5 máy úp giống tấm phẳng, b16 cảnh 5 đồ nhỏ ở 375x553; 2) Opus duyệt ảnh (/Users/lap60775/a4b/luu-phien-24-12/tinhoc1-p6/) và đọc TỪNG câu b14, b15 loi.js (không dọa, "em không có lỗi", không dạy giấu bố mẹ); 3) commit; 4) mp3 b14-b16: export TTS_KEY từ plist, voice-collect-be.js, voice-gen.py <csv>, tải R2, tải ngược so md5, voice-collect-be.js --gop, commit; 5) P7. Mỗi lúc một agent.
 Đọc docs/PLAN-TINHOC-LOP1.md + docs/TINHOC-BE-KIT.md. Mục 7 của kế hoạch là danh sách việc.
 ## P1 XONG (27/12), chờ Opus duyệt ảnh; chưa commit
 - [x] A mở lớp 1 ở khung (lop-1/config.js, build-tinhoc, cổng chọn lớp, đường tắt /tinhoc1, check-tinhoc-*)
@@ -65,8 +65,8 @@ Opus duyệt P4 (27/12). MP3 b01-b11 + căn nhà ĐỦ trên R2 (342 câu: 336 t
 - Cổng đạt: walk nha,b14,b15,b16 80/80; walk b12,b13 40/40; b01-b11 375x553+896x414 22/22; b14-b16 có tiếng 3/3; contrast, fs-squeeze,
   inclusive (P1:0 P2:0) b14-b16; config, build-tinhoc; bản in 1 trang
 - Sau lượt trên có sửa b14/canh-nhan.js (cảnh 2, 4: còn vùng chạm sau xoay máy; máy tính bảng không che mặt mẹ). Lượt xoay cũ b14 hỏng vì lỗi này.
-  Đang chạy lại b14 (scratchpad/gate7.sh -> gate7.log)
-- Chưa chạy: contrast, fs-squeeze b12, b13 sau việc A; đo giờ b13 cảnh 5 (ước 9-10 giây kể cả lời, mục tiêu 6-8)
+  Đã chạy lại: walk b14 20/20, xoay b14 414x896 1/1, xoay b14-b16 375x553 3/3, có tiếng b14 1/1, inclusive b14 cảnh 2, 4 đạt
+- contrast, fs-squeeze b12, b13 sau việc A: đạt. Chưa chạy: đo giờ b13 cảnh 5 (ước 9-10 giây kể cả lời, mục tiêu 6-8)
 - Lệnh chạy tiếp: `python3 scripts/ngoaingu/serve-tinhoc.py 8124`; NODE_PATH=/Users/lap60775/a4b/luu-phien-24-12/cong-cu/node_modules;
   `node scripts/ngoaingu/be/walk.js b14 375x553,414x896,896x414,768x1024,1280x800 1,4 light,dark --im`; thêm `414x896 1 light --xoay`
 - Ảnh: /private/tmp/claude-501/s/700652082277/scratchpad/p6-*.png, mid6/ (chọn lệch, in.png), cert/
