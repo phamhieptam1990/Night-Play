@@ -276,38 +276,6 @@ route("GET", /^\/api\/orders\/([a-f0-9]{32})$/, async ({ m, headers }) => {
   return out(200, { status: "pending" });
 });
 
-/* Webhook SePay: header "Authorization: Apikey <SEPAY_API_KEY>"; body: id, transferType, transferAmount, content, accountNumber. */
-route("POST", /^\/api\/webhook\/sepay$/, async ({ headers, body }) => {
-  if (!safeEq(String(headers.authorization || ""), "Apikey " + CFG.webhookKey)) return out(401, { success: false });
-  if (body.transferType !== "in") return out(200, { success: true });
-  const txId = String(body.id ?? body.referenceCode ?? "");
-  if (!txId) return out(400, { success: false });
-  const amount = Math.round(Number(body.transferAmount));
-  if (!Number.isFinite(amount) || amount <= 0) return out(400, { success: false });
-  const account = body.accountNumber == null ? null : String(body.accountNumber);
-  const content = String(body.content || "");
-  const m = content.toUpperCase().replace(/[^A-Z0-9]/g, "").match(/NP[A-HJ-NP-Z2-9]{8}/);
-
-  await db.tx(async c => {
-    /* khoá đơn trước để 2 webhook cùng đơn chạy tuần tự */
-    const wrongAccount = account !== null && account.replace(/\W/g, "") !== CFG.bankAccount.replace(/\W/g, "");
-    const order = !wrongAccount && m ? (await c.query("select * from orders where code = $1 for update", [m[0]])).rows[0] : undefined;
-    let result;
-    if (wrongAccount) result = "wrong_account";                                      // giao dịch của tài khoản khác
-    else if (!order) result = "unmatched";
-    else if (amount < order.amount) result = "underpaid";                            // thiếu tiền: không cấp, xử lý tay
-    else if (order.status === "paid") result = "duplicate";                          // đơn đã trả rồi, khoản này cần hoàn/xử lý tay
-    else result = "granted";                                                         // nhận cả đơn đã hết hạn vì tiền đã vào
-    /* tx.id là PK: webhook gọi lại → conflict → bỏ qua, không cấp lần 2 */
-    const ins = await c.query(
-      `insert into txs(id, amount, content, account, order_id, result, raw) values ($1, $2, $3, $4, $5, $6, $7)
-       on conflict (id) do nothing returning id`,
-      [txId, amount, content.slice(0, 200), account, order && result !== "wrong_account" ? order.id : null, result, JSON.stringify(body).slice(0, 4000)]);
-    if (ins.rowCount === 1 && result === "granted") await (learn.isLearnPlan(order.plan) ? learn.grant(c, order, txId) : ngai.isNgaiPlan(order.plan) ? ngai.grant(c, order, txId) : grant(c, order, txId));
-  });
-  return out(200, { success: true });
-});
-
 route("GET", /^\/api\/pass$/, async ({ headers, query }) => {
   if (query.get("product") === "ngai") return ngai.passRoute(headers);   // Gói AI Ngoại Ngữ: token a:"ngai", bảng ng_passes
   if (query.get("product") === "learn") return learn.passRoute(headers);   // Học Vui Plus: token a:"learn", bảng learn_passes
@@ -1215,6 +1183,7 @@ route("GET", /^\/api\/health$/, async () => {
 /* Mã sự kiện 6 số (server/events.js): người chơi nhập mã → dùng các giao diện admin đã tích trong khoảng ngày của sự kiện */
 const learn = require("./learn")({ route, out, limited, noTable, db, readToken, deviceVerdict, ctxOf, bearerOf, issueToken, userIdForEmail: (c, e, create) => userIdForEmail(c, e, create), normEmail, validEmail, env });
 const ngai = require("./ngai")({ route, out, noTable, db, readToken, deviceVerdict, ctxOf, bearerOf, env });   // gói AI Ngoại Ngữ (NGAI=on mới bán)
+require("./bank-webhook")({ route, out, db, safeEq, CFG, PLANS, learn, ngai, grant });   // POST /api/webhook/sepay
 const ngMem = require("./ng-memory")({ route, out, noTable, db, readToken, deviceVerdict, bearerOf, ngai });   // bộ nhớ học tập của AI nhập vai (chỉ tóm tắt, gói AI còn hạn; docs/PLAN-NGOAINGU-AI-TRI-NHO-CAM-XUC.md)
 const ngFree = require("./ng-free")({ route, out, limited, db, hmac, env, ipHash, normEmail, validEmail, sendMail, userIdForEmail, signToken, readToken, bearerOf, safeEq, noTable });   // tài khoản miễn phí Ngoại Ngữ (email + OTP): phút free tính theo tài khoản, NG_FREE=on mới bật
 require("./ng-sync")({ route, out, limited, db, ipHash, noTable, ngFree });   // đồng bộ tiến độ Ngoại Ngữ theo tài khoản email (≤200 KB/người; docs/CHECKLIST-NGOAINGU-GIU-CHAN.md mục C)
