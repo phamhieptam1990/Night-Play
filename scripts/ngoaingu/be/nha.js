@@ -19,8 +19,9 @@ module.exports = async (browser, w, h, fontSize, theme, tag) => {
       const n = await page.$$eval("#hots .hot", (e) => e.length);
       if (n !== counts[i - 1]) fail.push(`phòng ${i}: ${n} món, cần ${counts[i - 1]}`);
       await shot(`${tag}-${i}`);
-      if (i > 2) {
-        await tap(i === 3 ? "b12" : "b14", 900);
+      if (i === 3 && (await page.$$eval('[data-k="b12"], [data-k="b13"]', (e) => e.filter((x) => !x.getAttribute("aria-label").includes("sắp có")).length)) !== 2) fail.push("b12, b13 chưa mở");
+      if (i === 4) {
+        await tap("b14", 900);
         if (!(await said()).includes("sapco")) fail.push("quà chưa mở không nói sắp có");
         if (!page.url().includes("/lop-1/")) fail.push("quà chưa mở lại chuyển trang");
       }
@@ -41,6 +42,17 @@ module.exports = async (browser, w, h, fontSize, theme, tag) => {
     await audit("phòng 1 đã xong b01");
     if (!(await page.$('[data-k="b01"][aria-label*="đã chơi"]'))) fail.push("b01 chưa hiện đã chơi");
     await shot(tag + "-done");
+    /* sân vườn: xong b09-b13 thì đủ năm món; chạm b12, b13 vào đúng bài */
+    await page.evaluate(() => localStorage.setItem("th-progress-lop-1", JSON.stringify(Object.fromEntries([9, 10, 11, 12, 13].map((n) => ["b" + String(n).padStart(2, "0"), { done: 1 }])))));
+    for (const id of ["b12", "b13"]) {
+      await page.goto(`${BASE}/tinhoc/lop-1/#p3`, { waitUntil: "networkidle0" });
+      await page.reload({ waitUntil: "networkidle0" });
+      await sleep(1800);
+      await audit("phòng 3 đã xong");
+      await shot(`${tag}-san`);
+      await Promise.all([page.waitForNavigation({ timeout: 8000 }).catch(() => fail.push("không vào được bài " + id)), tap(id, 200)]);
+      if (!page.url().includes(`/tinhoc/be/${id}/`)) fail.push("sai bài: " + page.url());
+    }
     await page.goto(`${BASE}/tinhoc/lop-1/#b02`, { waitUntil: "networkidle0" });
     await sleep(800);
     if (!page.url().includes("/tinhoc/be/b02/")) fail.push("#b02 không sang bài: " + page.url());

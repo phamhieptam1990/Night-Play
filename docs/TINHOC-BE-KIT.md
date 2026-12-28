@@ -4,7 +4,7 @@
 1. `index.html`: chép `be/b05/index.html`, đổi `<title>`. `main.js`, `loi.js`, `canh-*.js` (mỗi tệp ≤ 400 dòng).
 2. `main.js`: `createLesson({ n, topic, title, loi: LOI, bome: BOME, start: "play"|"call", scenes: [s1..s5], prize })`; `prize()` trả mô hình 3D (mở bài + màn kết).
 3. `loi.js`: `LOI = { khoá: ["Câu đọc đầy đủ.", "Chữ ≤ 6 từ"] }`, bắt buộc: `mo` (hoặc `goi`), `khen1..3`, `nghi`, `lam`; `BOME = { hoc, hoi, lam }` (chữ cho bố mẹ).
-4. `core/items.js`: thêm `ITEMS[n]` (món đồ ở lại trong nhà). Đã có 1-11; phòng 5 bài đã có chỗ đứng sẵn.
+4. `core/items.js`: thêm `ITEMS[n]` (món đồ ở lại trong nhà). Đã có 1-13; phòng 5 bài đã có chỗ đứng sẵn.
 5. `lop-1/config.js`: thêm n vào `READY`; chạy `node scripts/ngoaingu/build-tinhoc.js lop-1` và `check-tinhoc-config.js`.
 6. `scripts/ngoaingu/be/plans/bNN.js`: kịch bản robot (có nhánh chọn lệch), rồi chạy walk.
 
@@ -50,6 +50,11 @@ export function s1(ctx) {
   `core/lenh.js` (`yard(ctx, {queue, dpad, water})` đặt khung và sân; `arrows`; `queue(ctx, at, list, {max, onRun, say})`; `drive(...)` trả
   `"toi"|"nuoc"|"tuong"|"chua"`), `core/nut3d.js` (`key3d(w,h,màu,vẽ,nghiêng)`, `arrowArt, playArt, textArt`), `core/vong.js` (`ring`, `dial` số vòng 1-5).
   Sân ngoài trời: `ctx.frame(box, view, true, { san: true, gon: true })`; mặt đất `G = -0.73`.
+- `core/do-neu.js`: `umbrella(màu, màu)` (`userData.open(0..1)`), `sunHat`, `cloud`, `sunny` (`userData.rays`). `core/bo.js`: `bug()`
+  (`userData.wiggle(t)`; nhìn từ trên thì nghiêng `rotation.x = -0.5`), `magnifier()`.
+- Luật "nếu... thì..." (b12): `b12/noi.js` chuỗi chấm nối điều kiện với việc (`set, run`), thẻ hình `the()`; `b12/hinh.js` hình trên thẻ.
+- Hàng lệnh có lỗi (b13): `b13/bang.js` (ô sửa được, chấm vàng đường cần đi, `walk` đi chậm và dừng ở bước lệch). `yard({ back, front })` lùi hàng lệnh, đặt mép khung phía bé.
+- `ctx.dim(a, [x, y, r])`: tối phòng nhưng chừa quầng sáng quanh một điểm trên màn (đèn đang bật).
 - `core/draw2d.js`: off, smile, bitFace, grandma, drawing, film, love, letters, pointer, clock, heart, star, powerIcon, battery, speakerIcon, boot.
 - Khung: `core/lesson.js` (mở/5 cảnh/kết), `chrome.js` (nút, góc bố mẹ), `bit.js`, `touch.js`, `voice.js`, `house.js` + `rooms.js` + `items.js`.
 
@@ -58,7 +63,7 @@ export function s1(ctx) {
 - Bé chưa đọc: mọi việc có giọng; không đỏ, không X, không "sai"; chọn lệch thì có phản ứng vui. Mỗi cảnh ≥ 2 kiểu thao tác hoặc đồ chơi thật.
 - Không khung viền bao vật, không hộp sau chữ. Không link ra ngoài. Ghi "chương trình làm quen do Học Vui biên soạn".
 - Không sửa `luot/core` (34 bài lớp 10 dùng chung); cần thì thêm tuỳ chọn, mặc định giữ nguyên.
-- Giọng: mp3 chưa sinh, đang dùng giọng máy; bộ sinh đọc `be/bNN/loi.js` + `core/house-loi.js` (câu = phần tử đầu). b09-b11 chưa có mp3.
+- Giọng: mp3 chưa sinh, đang dùng giọng máy; bộ sinh đọc `be/bNN/loi.js` + `core/house-loi.js` (câu = phần tử đầu). b09-b11 đã đủ mp3 trên R2 (xem STATE); b12-b13 chưa có.
 
 ## Kiểm
 ```sh

@@ -74,6 +74,7 @@ export function createLesson({ n, title, topic, loi, bome, scenes, start = "play
     back = null;
     backArgs = null;
     dim.style.opacity = 0;
+    dim.style.background = "";
     api.probe = null;
     bit.moveTo(null);
     bit.mood("");
@@ -95,7 +96,11 @@ export function createLesson({ n, title, topic, loi, bome, scenes, start = "play
       add(o, x = 0, y = 0, z = 0) { root.add(at(o, x, y, z)); return o; },
       /* opts: { san, trong, khong } — xem core/phong.js */
       frame(box, view, snap, opts) { world.frame(box, view, snap); setRoom(box, opts); },
-      dim: (a) => (dim.style.opacity = a),
+      /* hole = [x, y, bán kính] trên màn: chừa một quầng sáng (đèn đang bật) */
+      dim(a, hole) {
+        dim.style.background = hole ? `radial-gradient(circle at ${hole[0]}px ${hole[1]}px, transparent ${hole[2] * 0.45}px, #0b1038 ${hole[2]}px)` : "";
+        dim.style.opacity = a;
+      },
       /* đường đi trên màn cho robot kiểm thử (cảnh kéo theo đường cong) */
       probe: (f) => (api.probe = f),
       tick: (f) => ticks.push(f),

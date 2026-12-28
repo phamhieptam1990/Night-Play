@@ -8,6 +8,8 @@ import { keyboard } from "./models-pc.js";
 import { corded } from "./mouse3d.js";
 import { robotModel } from "./robot.js";
 import { framed } from "../b08/tranh.js";
+import { umbrella, sunHat } from "./do-neu.js";
+import { bug, magnifier } from "./bo.js";
 
 export const ITEMS = {
   1: () => { const t = tablet(CASE.yellow); t.userData.show(smile); t.scale.setScalar(0.62); return t; },
@@ -78,6 +80,25 @@ export const ITEMS = {
     b.ball(0, 0.93, 0, 0.08, "#ffc53d", { glow: 0.4 });
     b.cyl(0, 0.04, 0, 0.26, 0.3, 0.08, "#ffc53d", { seg: 24 });
   })),
+  /* chiếc ô và mũ của luật "nếu... thì..." */
+  12: () => {
+    const u = umbrella(), h = sunHat();
+    u.scale.setScalar(0.34);
+    u.position.set(0.1, 0.02, -0.05);
+    u.rotation.z = -0.22;
+    h.scale.setScalar(0.36);
+    h.position.set(-0.2, 0.06, 0.2);
+    return group(u, h);
+  },
+  /* con bọ đã bắt được, ngồi cạnh kính lúp */
+  13: () => {
+    const b = bug(), m = magnifier();
+    b.scale.setScalar(0.75);
+    b.position.set(-0.14, 0.02, 0.08);
+    m.scale.setScalar(0.8);
+    m.position.set(0.22, 0.6, -0.1);
+    return group(b, m);
+  },
 };
 const C = ["#a98bff", "#4cb2fa", "#3ec46d", "#ff7a85", "#ff9f43"];
 

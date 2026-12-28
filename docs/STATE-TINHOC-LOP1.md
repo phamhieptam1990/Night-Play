@@ -1,5 +1,5 @@
 # STATE Tin học lớp 1 (nhánh tinhoc-lop1, worktree /Users/lap60775/a4b/game-tinhoc1)
-**TẠM DỪNG 27/12 theo lệnh user ("agent tin học xong thì dừng"). Xong 11/16 bài. Chỉ làm tiếp khi user bảo; việc kế là P5 (b12, b13), rồi P6 (b14-b16), P7. Chưa push, chưa deploy, chưa thử iPhone 11 thật.**
+**TẠM DỪNG 28/12 lúc 17:00 theo lệnh user. Xong mã 13/16 bài (b01-b13), đã duyệt, đã commit trên máy. b12, b13 CHƯA có mp3 (đang giọng máy). User bảo làm tiếp thì: 1) sinh mp3 b12, b13; 2) P6 (b14-b16) kèm ba chỗ sửa ở mục "Opus duyệt P5"; 3) P7. Chưa push, chưa deploy, chưa thử iPhone 11 thật.**
 Đọc docs/PLAN-TINHOC-LOP1.md + docs/TINHOC-BE-KIT.md. Mục 7 của kế hoạch là danh sách việc.
 ## P1 XONG (27/12), chờ Opus duyệt ảnh; chưa commit
 - [x] A mở lớp 1 ở khung (lop-1/config.js, build-tinhoc, cổng chọn lớp, đường tắt /tinhoc1, check-tinhoc-*)
@@ -38,3 +38,21 @@ Opus duyệt P4 (27/12). MP3 b01-b11 + căn nhà ĐỦ trên R2 (342 câu: 336 t
 - Cổng 8131 đang bị máy chủ khác (game-deploy) giữ: dùng cổng khác, không tắt.
 ## Để sau
 - P7: sinh giọng mp3 (đang giọng máy), trang Mới, chữ "Tin học lớp 3-12" ở landing/index.html.
+
+## Opus duyệt P5 (28/12): ảnh và lời đạt; sửa trong P6
+- b12 cảnh 3 giao diện sáng, lúc đêm: chữ tiêu đề đậm nằm trên nền tối, khó đọc; đổi chữ sáng khi ctx.dim cao, và làm sáng thêm ngoài quầng đèn.
+- b13 cảnh 5: Bit tìm bọ trên 15 giây, bé chỉ ngồi xem; rút ngắn hoặc cho bé chạm giúp.
+- b12 cảnh 4: cái cần vàng của máy phân loại trông như cái mỏ; làm cho ra tấm gạt.
+
+## P5 (b12, b13) XONG 28/12, đã duyệt, đã commit; CHƯA mp3
+- b12 Nếu... thì...: gạt mưa/nắng (Bit tự lấy ô/mũ), cửa tự mở khi có người, đèn đêm, máy phân loại quả, đặt luật cho robot
+- b13 Bắt bọ: mũi tên quay nhầm, thiếu bước, thừa bước (mỗi cảnh 2 đường), vòng lặp sai số, bé giấu bọ cho Bit tìm (2 lần)
+- Lõi mới: core/do-neu.js, core/bo.js, ctx.dim(a, quầng) ở core/lesson.js, yard({ back, front }) ở core/lenh.js; items 12-13; READY 1-13
+- Cổng trước lần sửa cuối: walk nha,b12,b13 (5 cỡ x fs1/4 x sáng/tối) 60/60; walk b01-b11 375x553 + 896x414 22/22; contrast, inclusive P1:0 P2:0, fs-squeeze b12 đạt
+- Cổng sau lần sửa cuối: xoay b12,b13 2/2; b13 có tiếng 1/1; walk b13 đủ 20/20; b12 375x553/414x896/768x1024 sáng 6/6; b10 2/2;
+  fs-squeeze b13 + b12 cảnh 1 đạt; inclusive b13 P1:0 P2:0; contrast b13 đạt; config, build-tinhoc đạt
+- Chưa chạy lại sau lần sửa cuối: nha, b01-b09, b11 (không tệp nào của chúng đổi sau lượt chạy trước)
+- Còn yếu: b13 trên máy thấp (H < 700) hàng ô lệnh rộng hơn bàn sân; mặt tối b12 cảnh 3 lúc đêm khá mờ ngoài quầng đèn; hai bài chưa có mp3 (giọng máy)
+- Lệnh chạy lại: `python3 scripts/ngoaingu/serve-tinhoc.py 8124`; NODE_PATH=/Users/lap60775/a4b/luu-phien-24-12/cong-cu/node_modules;
+  `node scripts/ngoaingu/be/walk.js nha,b12,b13 375x553,414x896,896x414,768x1024,1280x800 1,4 light,dark --im` (~25 phút)
+- Lưu ý walk: lượt có tiếng chậm, kịch bản cảnh có nhân vật tự chạy lâu phải kết bằng ["wait"] (b13 cảnh 5)

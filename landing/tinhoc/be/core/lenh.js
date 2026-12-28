@@ -8,15 +8,16 @@ export const TILT = 1.02;
 
 /* khung máy ảnh + sân; trả { san, at } với at = chỗ đặt hàng lệnh và mũi tên */
 export function yard(ctx, opts = {}) {
-  const tall = ctx.portrait, { queue = true, dpad = true } = opts;
-  const box = tall ? [-1.98, G, queue ? -2.6 : -1.75, 1.98, G + 0.6, dpad ? 3.5 : 1.6]
+  /* back: hàng lệnh lùi xa sân thêm chừng này (bài có đồ cao ở hàng ô trên) */
+  const tall = ctx.portrait, { queue = true, dpad = true, back = 0, front = dpad ? 3.5 : 1.6 } = opts;
+  const box = tall ? [-1.98, G, queue ? -2.6 - back : -1.75, 1.98, G + 0.6, front]
     : [dpad ? -3.55 : -2.2, G, -1.75, dpad ? 3.85 : 2.2, G + 0.6, 2.05];
   ctx.frame(box, { yaw: 0, pitch: TILT, lift: 0 }, true, { san: true, gon: true });
   const san = makeSan(ctx, { ...opts, x: tall || !dpad ? 0 : -1.55, z: 0 });
   const y = G + 0.2;
   /* hàng phím cách nhau đủ xa: nhìn nghiêng thì chiều sâu bị ngắn lại */
   const at = tall
-    ? { slot: (i) => [-1.56 + i * 0.78, y, -2.15],
+    ? { slot: (i) => [-1.56 + i * 0.78, y, -2.15 - back],
       len: [-0.65, y, 2.05], trai: [-1.55, y, 3.05], xuong: [-0.65, y, 3.05], phai: [0.25, y, 3.05], chay: [1.42, y, 2.55] }
     : { slot: (i) => [1.45 + (i % 3) * 0.82, y, -1.35 + Math.floor(i / 3) * 0.95],
       len: [1.75, y, 0.68], trai: [0.85, y, 1.7], xuong: [1.75, y, 1.7], phai: [2.65, y, 1.7], chay: [3.45, y, 0.85] };
