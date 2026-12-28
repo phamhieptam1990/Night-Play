@@ -7,6 +7,7 @@ const LOOK = {
   1: { wall: ["#ffe3a3", "#7d5f74"], floor: ["#cf9466", "#6e4a42"], line: ["#bd8258", "#5f3f39"], rug: ["#8fd3c8", "#3d6f78"] },
   2: { wall: ["#ffd2e3", "#76536f"], floor: ["#c99a72", "#6a4944"], line: ["#b78862", "#5c3e3b"], rug: ["#a9c4ff", "#4a5590"] },
   3: { wall: ["#c9ecff", "#4d6590"], floor: ["#d8a878", "#6c4c46"], line: ["#c69667", "#5e413d"], rug: ["#a7e08a", "#3f7a58"] },
+  4: { wall: ["#dfe3ff", "#565a8c"], floor: ["#d9a06c", "#6b4a44"], line: ["#c78f5d", "#5d403c"], rug: ["#ffc1cf", "#7a4a6e"] },
 };
 const YARD = { floor: ["#9fd877", "#33604f"], line: ["#8cc966", "#2c5445"], fence: ["#fff3df", "#8b83a8"] };
 

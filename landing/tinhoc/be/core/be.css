@@ -38,6 +38,8 @@ body::after {
 }
 .cap.in { opacity: 1; transform: none; transition: opacity .25s, transform .4s cubic-bezier(.3,1.8,.5,1); }
 
+body.dem .cap, body.dem .note { color: #fff; --halo: #101538; }
+
 .tb {
   position: fixed; z-index: 5; width: 64px; height: 64px; border: 0; border-radius: 50%; cursor: pointer; display: grid; place-items: center;
   background: var(--btn); color: var(--btn-ink); box-shadow: 0 4px 0 rgba(23,48,92,.18), 0 8px 18px rgba(23,48,92,.18); text-decoration: none;

@@ -30,11 +30,12 @@ export function sorter(ctx, y, bx, by) {
     for (const s of [-1, 1]) b.ball(s * 0.2, y - 0.16, 0.36, 0.038, "#20143a");
     b.cyl(0, (y - 0.5 + G0) / 2, -0.1, 0.11, 0.13, y - 0.5 - G0, "#c88a52", { seg: 12 });
   }));
+  /* tấm gạt nằm ngang trên nóc máy, nghiêng như bập bênh về phía giỏ */
   const lever = ctx.add(group(shape((b) => {
-    b.cone(0, 0.2, 0, 0.11, 0.36, "#ffc53d", { seg: 12, glow: 0.4 });
-    b.ball(0, 0, 0, 0.08, "#ffc53d", { glow: 0.4 });
-  })), 0, y - 0.36, 0.38);
-  return { point: (s) => ctx.tween(180, (k) => (lever.rotation.z = -s * 1.35 * k)) };
+    b.box(0, 0, 0, 0.96, 0.09, 0.56, "#ff9f43", { r: 0.035, glow: 0.2 });
+    for (const x of [-0.46, 0.46]) b.box(x, 0.07, 0, 0.07, 0.13, 0.56, "#ffc53d", { r: 0.03, glow: 0.3 });
+  })), 0, y + 0.17, 0.12);
+  return { top: y + 0.42, point: (s) => ctx.tween(180, (k) => (lever.rotation.z = -s * 0.42 * k)) };
 }
 const G0 = -0.73;
 export const bell = () => group(shape((b) => {

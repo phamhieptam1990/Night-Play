@@ -16,21 +16,33 @@ export function roundButton(draw, rim = "#4cb2fa", r = 0.42) {
   g.add(face);
   return g;
 }
-/* người lớn: hair "mom" | "dad" | "grandma" */
+/* người lớn: hair "mom" | "dad" | "grandma" | "grandpa" | "teacher" */
 export function person(shirt = "#ff7a85", hair = "mom") {
-  const skin = "#ffd2ac", col = hair === "grandma" ? "#dfe3ee" : "#4a2f22";
+  const skin = "#ffd2ac", col = hair === "grandma" || hair === "grandpa" ? "#dfe3ee" : "#4a2f22";
+  const man = hair === "dad" || hair === "grandpa", glass = hair === "grandma" || hair === "grandpa" || hair === "teacher";
   const g = group(shape((b) => {
     for (const x of [-0.17, 0.17]) b.cyl(x, 0.22, 0, 0.11, 0.12, 0.44, INK, { seg: 12 });
-    b.cyl(0, 0.78, 0, 0.27, hair === "dad" ? 0.33 : 0.46, 0.76, shirt, { seg: 20 });
+    b.cyl(0, 0.78, 0, 0.27, man ? 0.33 : 0.46, 0.76, shirt, { seg: 20 });
     for (const s of [-1, 1]) { b.cyl(s * 0.39, 0.83, 0, 0.085, 0.085, 0.58, shirt, { rz: s * 0.28, seg: 10 }); b.ball(s * 0.48, 0.52, 0, 0.1, skin); }
     b.ball(0, 1.5, 0, 0.36, skin, { seg: 22 });
-    b.ball(0, 1.62, -0.06, 0.39, col, { ky: 0.85, seg: 22 });
+    /* ông hói đỉnh, còn tóc hai bên và ria */
+    if (hair !== "grandpa") b.ball(0, 1.62, -0.06, 0.39, col, { ky: 0.85, seg: 22 });
+    else {
+      b.ball(0, 1.53, -0.12, 0.34, col, { ky: 0.8 });
+      for (const x of [-0.31, 0.31]) b.ball(x, 1.55, 0.02, 0.13, col);
+      for (const x of [-0.08, 0.08]) b.ball(x, 1.39, 0.35, 0.075, col, { ky: 0.5, kz: 0.5 });
+    }
+    if (hair === "teacher") {
+      b.ball(0, 1.92, -0.16, 0.18, col);
+      b.box(0, 0.8, 0.45, 0.38, 0.3, 0.07, "#4cb2fa", { r: 0.03 });
+      b.box(0, 0.8, 0.49, 0.04, 0.3, 0.02, "#fff", { r: 0.008 });
+    }
     if (hair === "mom") for (const x of [-0.32, 0.32]) b.ball(x, 1.38, -0.04, 0.17, col, { ky: 1.5 });
     if (hair === "grandma") b.ball(0, 1.98, -0.05, 0.17, col);
     for (const x of [-0.13, 0.13]) b.ball(x, 1.5, 0.34, 0.045, "#20143a");
     for (const x of [-0.22, 0.22]) b.ball(x, 1.39, 0.29, 0.055, "#ff9bb0", { kz: 0.35 });
-    b.torus(0, 1.4, 0.34, 0.09, 0.022, "#c4455f", { arc: Math.PI, rz: Math.PI });
-    if (hair === "grandma") for (const x of [-0.13, 0.13]) b.torus(x, 1.5, 0.37, 0.095, 0.016, "#5b4a6e");
+    if (hair !== "grandpa") b.torus(0, 1.4, 0.34, 0.09, 0.022, "#c4455f", { arc: Math.PI, rz: Math.PI });
+    if (glass) for (const x of [-0.13, 0.13]) b.torus(x, 1.5, 0.37, 0.095, 0.016, "#5b4a6e");
   }));
   return shadow(g, 1);
 }

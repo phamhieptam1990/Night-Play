@@ -1,5 +1,6 @@
 # STATE Tin học lớp 1 (nhánh tinhoc-lop1, worktree /Users/lap60775/a4b/game-tinhoc1)
-**TẠM DỪNG 28/12 lúc 17:00 theo lệnh user. Xong mã 13/16 bài (b01-b13), đã duyệt, đã commit trên máy. b12, b13 CHƯA có mp3 (đang giọng máy). User bảo làm tiếp thì: 1) sinh mp3 b12, b13; 2) P6 (b14-b16) kèm ba chỗ sửa ở mục "Opus duyệt P5"; 3) P7. Chưa push, chưa deploy, chưa thử iPhone 11 thật.**
+**28/12 19:40: SẮP HẾT QUOTA. b01-b13 xong hẳn (đủ mp3). b14-b16 đã dựng, commit tạm trên máy, cổng đầy đủ chưa xong, Opus CHƯA duyệt, CHƯA mp3. Chưa push, chưa deploy, chưa thử iPhone 11 thật.**
+LÀM TIẾP: 1) xem mục P6 còn cổng nào chưa đạt, chạy nốt; 2) Opus duyệt ảnh (/Users/lap60775/a4b/luu-phien-24-12/tinhoc1-p6/) và đọc TỪNG câu b14, b15 loi.js (không dọa, "em không có lỗi", không dạy giấu bố mẹ); 3) commit; 4) mp3 b14-b16: export TTS_KEY từ plist, voice-collect-be.js, voice-gen.py <csv>, tải R2, tải ngược so md5, voice-collect-be.js --gop, commit; 5) P7. Mỗi lúc một agent.
 Đọc docs/PLAN-TINHOC-LOP1.md + docs/TINHOC-BE-KIT.md. Mục 7 của kế hoạch là danh sách việc.
 ## P1 XONG (27/12), chờ Opus duyệt ảnh; chưa commit
 - [x] A mở lớp 1 ở khung (lop-1/config.js, build-tinhoc, cổng chọn lớp, đường tắt /tinhoc1, check-tinhoc-*)
@@ -44,7 +45,7 @@ Opus duyệt P4 (27/12). MP3 b01-b11 + căn nhà ĐỦ trên R2 (342 câu: 336 t
 - b13 cảnh 5: Bit tìm bọ trên 15 giây, bé chỉ ngồi xem; rút ngắn hoặc cho bé chạm giúp.
 - b12 cảnh 4: cái cần vàng của máy phân loại trông như cái mỏ; làm cho ra tấm gạt.
 
-## P5 (b12, b13) XONG 28/12, đã duyệt, đã commit; CHƯA mp3
+## P5 (b12, b13) XONG 28/12, đã duyệt, đã commit; mp3 ĐỦ trên R2 (68 câu, tải ngược khớp). TTS cần `export TTS_KEY` lấy từ plist như scripts/ngoaingu/voice-resume.sh
 - b12 Nếu... thì...: gạt mưa/nắng (Bit tự lấy ô/mũ), cửa tự mở khi có người, đèn đêm, máy phân loại quả, đặt luật cho robot
 - b13 Bắt bọ: mũi tên quay nhầm, thiếu bước, thừa bước (mỗi cảnh 2 đường), vòng lặp sai số, bé giấu bọ cho Bit tìm (2 lần)
 - Lõi mới: core/do-neu.js, core/bo.js, ctx.dim(a, quầng) ở core/lesson.js, yard({ back, front }) ở core/lenh.js; items 12-13; READY 1-13
@@ -56,3 +57,17 @@ Opus duyệt P4 (27/12). MP3 b01-b11 + căn nhà ĐỦ trên R2 (342 câu: 336 t
 - Lệnh chạy lại: `python3 scripts/ngoaingu/serve-tinhoc.py 8124`; NODE_PATH=/Users/lap60775/a4b/luu-phien-24-12/cong-cu/node_modules;
   `node scripts/ngoaingu/be/walk.js nha,b12,b13 375x553,414x896,896x414,768x1024,1280x800 1,4 light,dark --im` (~25 phút)
 - Lưu ý walk: lượt có tiếng chậm, kịch bản cảnh có nhân vật tự chạy lâu phải kết bằng ["wait"] (b13 cảnh 5)
+
+## P6 (b14-b16 + ba chỗ sửa P5) MÃ XONG 28/12, chờ Opus duyệt; chưa commit, chưa mp3
+- [x] A: core/lesson.js ctx.dim (body.dem đổi chữ trắng, ngoài quầng đèn tối tối đa 0.46), b13/bang.js walk({speed, from}), b12/do.js tấm gạt ngang
+- [x] B: core/an-toan.js, core/hinh-an-toan.js, b14, b15, b16 (b16/giay.js + giay.css = giấy khen + bản in 1 trang), items 14-16, READY 1-16,
+  plans b14-b16, nha.js kiểm đủ 16 bài, rooms.js tranh phòng khách treo lệch trái
+- Cổng đạt: walk nha,b14,b15,b16 80/80; walk b12,b13 40/40; b01-b11 375x553+896x414 22/22; b14-b16 có tiếng 3/3; contrast, fs-squeeze,
+  inclusive (P1:0 P2:0) b14-b16; config, build-tinhoc; bản in 1 trang
+- Sau lượt trên có sửa b14/canh-nhan.js (cảnh 2, 4: còn vùng chạm sau xoay máy; máy tính bảng không che mặt mẹ). Lượt xoay cũ b14 hỏng vì lỗi này.
+  Đang chạy lại b14 (scratchpad/gate7.sh -> gate7.log)
+- Chưa chạy: contrast, fs-squeeze b12, b13 sau việc A; đo giờ b13 cảnh 5 (ước 9-10 giây kể cả lời, mục tiêu 6-8)
+- Lệnh chạy tiếp: `python3 scripts/ngoaingu/serve-tinhoc.py 8124`; NODE_PATH=/Users/lap60775/a4b/luu-phien-24-12/cong-cu/node_modules;
+  `node scripts/ngoaingu/be/walk.js b14 375x553,414x896,896x414,768x1024,1280x800 1,4 light,dark --im`; thêm `414x896 1 light --xoay`
+- Ảnh: /private/tmp/claude-501/s/700652082277/scratchpad/p6-*.png, mid6/ (chọn lệch, in.png), cert/
+- Còn yếu: máy 375x553 món đồ ở b16 cảnh 5 nhỏ; b14 cảnh 1 xong thì kệ trống

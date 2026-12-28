@@ -1,7 +1,6 @@
 /* Món đồ của mỗi bài trong nhà. ITEMS[n] = hàm dựng mô hình khi bài đã xong. Bài mới: thêm một dòng ở đây (thiếu thì hiện ngôi sao). */
 import { group, panel, shape, at } from "./world.js";
 import { tablet, desktop, CASE } from "./models-pc.js";
-import { gift } from "./models-things.js";
 import { roundButton, chair, deskLamp, fish, bubble } from "./models-more.js";
 import { smile, star, powerIcon } from "./draw2d.js";
 import { keyboard } from "./models-pc.js";
@@ -10,6 +9,9 @@ import { robotModel } from "./robot.js";
 import { framed } from "../b08/tranh.js";
 import { umbrella, sunHat } from "./do-neu.js";
 import { bug, magnifier } from "./bo.js";
+import { chest, card, hourglass } from "./an-toan.js";
+import { hand } from "./hinh-an-toan.js";
+import { gift, ball } from "./models-things.js";
 
 export const ITEMS = {
   1: () => { const t = tablet(CASE.yellow); t.userData.show(smile); t.scale.setScalar(0.62); return t; },
@@ -98,6 +100,23 @@ export const ITEMS = {
     m.scale.setScalar(0.8);
     m.position.set(0.22, 0.6, -0.1);
     return group(b, m);
+  },
+  /* hộp bí mật có khóa */
+  14: () => { const c = chest("#8a6cf0", { locked: true }); c.scale.setScalar(0.7); return c; },
+  /* biển bàn tay "dừng lại" */
+  15: () => {
+    const s = card(0.66, 0.66, (g, W) => { g.fillStyle = "#4cb2fa"; g.beginPath(); g.arc(W / 2, W / 2, W * 0.49, 0, 7); g.fill(); hand(g, W / 2, W / 2, W * 0.82); });
+    s.position.y = 0.62;
+    return group(shape((b) => { b.cyl(0, 0.04, 0, 0.26, 0.3, 0.08, "#35436e", { seg: 20 }); b.cyl(0, 0.2, -0.03, 0.04, 0.04, 0.3, "#35436e"); }), s);
+  },
+  /* đồng hồ cát và quả bóng của giờ chơi */
+  16: () => {
+    const h = hourglass(), b = ball();
+    h.scale.setScalar(0.66);
+    h.position.x = -0.15;
+    b.scale.setScalar(0.42);
+    b.position.set(0.27, 0, 0.15);
+    return group(h, b);
   },
 };
 const C = ["#a98bff", "#4cb2fa", "#3ec46d", "#ff7a85", "#ff9f43"];

@@ -45,14 +45,14 @@ export function s5(ctx) {
     r.paint();
     ctx.say("tim");
     ctx.bit.mood("wow", 2000);
-    await ctx.voiceDone();
-    if (!ctx.alive()) return;
     lens.visible = true;
     const over = (k) => {
       const p = at.slot(k);
       ctx.fly(lens, [p[0] + 0.12, p[1] + 0.55, p[2] + 0.1], 260, 0.2);
     };
-    const res = await walk(ctx, { san, track, cells: cells(), row: r, onStep: over });
+    /* vừa nghe vừa xem Bit đi nhanh, khỏi ngồi chờ lâu */
+    const res = await walk(ctx, { san, track, cells: cells(), row: r, onStep: over, speed: 0.6 });
+    await ctx.voiceDone();
     if (!ctx.alive()) return;
     ctx.say("thay");
     ctx.sfx.win();
@@ -62,8 +62,7 @@ export function s5(ctx) {
     fixed = i;
     r.light(-1);
     lens.visible = false;
-    track.robot.put(track.home);
-    await walk(ctx, { san, track, cells: cells(), row: r });
+    await walk(ctx, { san, track, cells: cells(), row: r, speed: 0.6, from: res.i });
     if (!ctx.alive()) return;
     st.hid = null;
     st.found++;

@@ -20,11 +20,7 @@ module.exports = async (browser, w, h, fontSize, theme, tag) => {
       if (n !== counts[i - 1]) fail.push(`phòng ${i}: ${n} món, cần ${counts[i - 1]}`);
       await shot(`${tag}-${i}`);
       if (i === 3 && (await page.$$eval('[data-k="b12"], [data-k="b13"]', (e) => e.filter((x) => !x.getAttribute("aria-label").includes("sắp có")).length)) !== 2) fail.push("b12, b13 chưa mở");
-      if (i === 4) {
-        await tap("b14", 900);
-        if (!(await said()).includes("sapco")) fail.push("quà chưa mở không nói sắp có");
-        if (!page.url().includes("/lop-1/")) fail.push("quà chưa mở lại chuyển trang");
-      }
+      if (i === 4 && (await page.$$eval('[data-k="b14"], [data-k="b15"], [data-k="b16"]', (e) => e.filter((x) => !x.getAttribute("aria-label").includes("sắp có")).length)) !== 3) fail.push("b14-b16 chưa mở");
       await tap("back", 1400);
       if ((await room()) !== 0) fail.push("nút về không ra cả nhà, phòng " + i);
     }
@@ -50,6 +46,22 @@ module.exports = async (browser, w, h, fontSize, theme, tag) => {
       await sleep(1800);
       await audit("phòng 3 đã xong");
       await shot(`${tag}-san`);
+      await Promise.all([page.waitForNavigation({ timeout: 8000 }).catch(() => fail.push("không vào được bài " + id)), tap(id, 200)]);
+      if (!page.url().includes(`/tinhoc/be/${id}/`)) fail.push("sai bài: " + page.url());
+    }
+    /* xong cả 16 bài: căn nhà đủ món, không che nhau */
+    await page.evaluate(() => localStorage.setItem("th-progress-lop-1", JSON.stringify(Object.fromEntries(Array.from({ length: 16 }, (_, i) => ["b" + String(i + 1).padStart(2, "0"), { done: 1 }])))));
+    for (const hash of ["", "#p4"]) {
+      await page.goto(`${BASE}/tinhoc/lop-1/${hash}`, { waitUntil: "networkidle0" });
+      await page.reload({ waitUntil: "networkidle0" });
+      await sleep(1800);
+      await audit("đủ 16 bài " + hash);
+      await shot(`${tag}-du16${hash.replace("#", "-")}`);
+    }
+    for (const id of ["b14", "b15", "b16"]) {
+      await page.goto(`${BASE}/tinhoc/lop-1/#p4`, { waitUntil: "networkidle0" });
+      await page.reload({ waitUntil: "networkidle0" });
+      await sleep(1800);
       await Promise.all([page.waitForNavigation({ timeout: 8000 }).catch(() => fail.push("không vào được bài " + id)), tap(id, 200)]);
       if (!page.url().includes(`/tinhoc/be/${id}/`)) fail.push("sai bài: " + page.url());
     }

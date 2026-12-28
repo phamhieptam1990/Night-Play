@@ -15,7 +15,7 @@ TH.registerClass({
     description: "Bé 6-7 tuổi làm quen máy tính bằng đồ chơi 3D có giọng đọc. Chương trình làm quen do Học Vui biên soạn.",
   },
   widgets: [],
-  READY: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+  READY: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
   tracks: null,
   topics: [
     { n: 1, id: "t1", short: "Máy tính của em", obj: "chip", t: "Chiếc máy tính của em", room: "Góc bàn học", lessons: [

@@ -1,0 +1,44 @@
+/* Giấy khen: trên màn là một tờ trong khung, khi in chỉ còn tờ giấy (một trang A4 ngang). */
+#giay-in { display: none; }
+.giay-to {
+  background: #fffdf4; color: #17305c; border: 6px double #e5a400; border-radius: 14px; text-align: center; padding: 12px 14px; line-height: 1.25;
+}
+.giay-to svg { width: 54px; height: 54px; display: block; margin: 0 auto; }
+.giay-to .g-ten { font-size: 1.7rem; font-weight: 900; color: #b23a5a; }
+.giay-to .g-viec { font-size: 1.15rem; font-weight: 800; }
+.giay-to .g-tang { font-size: .95rem; margin-top: 8px; }
+.giay-to .g-dong { height: 38px; border-bottom: 2px dotted #17305c; margin: 0 8%; }
+.giay-to .g-loi { font-size: .9rem; margin-top: 8px; }
+.giay-to .g-ngay { font-size: .85rem; margin-top: 8px; }
+.giay-to .g-nguon { font-size: .7rem; margin-top: 8px; opacity: .8; }
+
+.giay-sheet { width: min(560px, 100%); max-height: 100%; overflow: auto; touch-action: pan-y; padding: 10px; display: flex; flex-direction: column; gap: 10px; }
+.giay-nut { display: flex; justify-content: center; gap: 18px; }
+.giay-nut .tb { position: static; flex: none; }
+.giay-nut .in { background: var(--accent); color: var(--on-accent); }
+.scrim.giay { place-items: center; }
+
+@media (max-height: 500px) {
+  .giay-sheet { width: min(760px, 100%); flex-direction: row; align-items: center; }
+  .giay-sheet .giay-to { flex: 1; padding: 6px 10px; }
+  .giay-to svg { display: none; }
+  .giay-to .g-dong { height: 26px; }
+  .giay-nut { flex-direction: column; }
+}
+
+@media print {
+  @page { size: A4 landscape; margin: 12mm; }
+  html, body { height: auto; overflow: visible; background: #fff !important; }
+  body::before, body::after { display: none; }
+  body > *:not(#giay-in) { display: none !important; }
+  #giay-in { display: block; }
+  #giay-in .giay-to { padding: 14mm 12mm; border-width: 10px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #giay-in svg { width: 30mm; height: 30mm; }
+  #giay-in .g-ten { font-size: 46pt; }
+  #giay-in .g-viec { font-size: 26pt; }
+  #giay-in .g-tang { font-size: 18pt; margin-top: 7mm; }
+  #giay-in .g-dong { height: 18mm; margin: 0 18%; }
+  #giay-in .g-loi { font-size: 16pt; margin-top: 6mm; }
+  #giay-in .g-ngay { font-size: 14pt; margin-top: 6mm; }
+  #giay-in .g-nguon { font-size: 10pt; margin-top: 6mm; }
+}

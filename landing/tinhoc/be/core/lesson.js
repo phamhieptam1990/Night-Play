@@ -75,6 +75,7 @@ export function createLesson({ n, title, topic, loi, bome, scenes, start = "play
     backArgs = null;
     dim.style.opacity = 0;
     dim.style.background = "";
+    document.body.classList.remove("dem");
     api.probe = null;
     bit.moveTo(null);
     bit.mood("");
@@ -99,7 +100,10 @@ export function createLesson({ n, title, topic, loi, bome, scenes, start = "play
       /* hole = [x, y, bán kính] trên màn: chừa một quầng sáng (đèn đang bật) */
       dim(a, hole) {
         dim.style.background = hole ? `radial-gradient(circle at ${hole[0]}px ${hole[1]}px, transparent ${hole[2] * 0.45}px, #0b1038 ${hole[2]}px)` : "";
-        dim.style.opacity = a;
+        /* có quầng đèn thì ngoài quầng vẫn phải nhìn rõ đồ */
+        dim.style.opacity = hole ? Math.min(a, 0.46) : a;
+        /* đêm: chữ dẫn đổi sang trắng để đọc được trên nền tối (cả giao diện sáng) */
+        document.body.classList.toggle("dem", a >= 0.3);
       },
       /* đường đi trên màn cho robot kiểm thử (cảnh kéo theo đường cong) */
       probe: (f) => (api.probe = f),

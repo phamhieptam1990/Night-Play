@@ -69,7 +69,7 @@ export function s4(ctx) {
     st.runs++;
     for (let i = 0; i < line.length; i++) {
       const k = FRUIT[i], side = st[k] === "trai" ? -1 : 1, f = line[i];
-      await ctx.fly(f, [0, my + 0.12, 0.4], 380, 0.15);
+      await ctx.fly(f, [0, m.top, 0.3], 380, 0.15);
       if (!ctx.alive()) return;
       ctx.squash(rule[k].card, 0.3);
       await rule[k].link.run();

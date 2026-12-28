@@ -90,12 +90,13 @@ export function runKey(ctx, at, tap) {
 }
 
 /* đi chậm từng bước, ô lệnh sáng cùng lúc robot bước. Trả { end: "toi" | "lech" | "trong" | "chua", i } */
-export async function walk(ctx, { san, track, cells, row: r, onStep }) {
+export async function walk(ctx, { san, track, cells, row: r, onStep, speed = 1, from = 0 }) {
   const { robot, path, goal } = track;
-  robot.put(track.home);
+  /* from > 0: đi tiếp từ trước bước đó, khỏi đi lại từ đầu */
+  robot.put(from ? san.pos(...path[from]) : track.home);
   r.bug(null);
-  let [c, y] = path[0], k = 0;
-  for (let i = 0; i < cells.length; i++) {
+  let [c, y] = path[from], k = from;
+  for (let i = from; i < cells.length; i++) {
     if (cells[i].off) continue;
     r.light(i);
     onStep?.(i);
@@ -108,7 +109,7 @@ export async function walk(ctx, { san, track, cells, row: r, onStep }) {
     const out = !san.inside(nc, ny);
     san.light(out ? c : nc, out ? y : ny);
     ctx.sfx.tick();
-    await ctx.sleep(160);
+    await ctx.sleep(160 * speed);
     if (out) {
       const h = san.pos(c, y);
       ctx.sfx.meow();
@@ -116,14 +117,14 @@ export async function walk(ctx, { san, track, cells, row: r, onStep }) {
       return { end: "lech", i };
     }
     c = nc; y = ny;
-    await robot.hop(san.pos(c, y), 520);
+    await robot.hop(san.pos(c, y), 520 * speed);
     if (!ctx.alive()) return { end: "chua", i };
     if (!want || want[0] !== c || want[1] !== y) {
       ctx.sfx.meow();
       await robot.shake(600);
       return { end: "lech", i };
     }
-    await ctx.sleep(280);
+    await ctx.sleep(280 * speed);
   }
   san.light();
   r.light(-1);
