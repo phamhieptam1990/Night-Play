@@ -1,5 +1,5 @@
 // Điện thoại (<600px): chỉ báo trượt dưới thanh tab đáy (mục của trang / sheet đang mở / scroll-spy trang chủ), thanh đáy thu gọn khi cuộn, thanh đỉnh mảnh.
-import { tx, HOME } from './np-nav-i18n.js';
+import { NAV, tx, pick, HOME } from './np-nav-i18n.js';
 import { icon } from './np-nav-icons.js';
 import { themeIcon } from './np-nav-theme.js';
 
@@ -10,7 +10,13 @@ export function initPhone(nav, api) {
   const home = document.body.classList.contains('home');
   const key = (e) => e.dataset.m || e.dataset.id;
   const find = (k) => k && [...nav.querySelectorAll('.np-items .np-it')].find((e) => key(e) === k);
+  // cỡ chữ lớn / màn hẹp: tên không đủ chỗ cạnh các nút thì chỉ để logo (không cắt chữ)
+  function fitBrand() {
+    const b = top && top.querySelector('.np-brand'); if (!b) return;
+    b.classList.remove('np-notext'); if (b.scrollWidth > b.clientWidth + 1) b.classList.add('np-notext');
+  }
   function place() {
+    fitBrand();
     if (!ind || !ind.isConnected) return;
     const cur = nav.querySelector('.np-items [aria-current]'), k = ov || spy || (cur && key(cur)), t = find(k);
     nav.querySelectorAll('.np-cur').forEach((e) => e.classList.remove('np-cur'));
@@ -20,9 +26,15 @@ export function initPhone(nav, api) {
     ind.style.width = r.width + 'px'; ind.style.height = r.height + 'px'; ind.style.transform = 'translate(' + (r.left - nr.left - b) + 'px,' + (r.top - nr.top - b) + 'px)';
     ind.classList.add('np-on'); nav.classList.add('np-ind-on');
   }
+  // lối vào "Mới ra mắt" trên điện thoại (thanh đáy không đủ chỗ cho mục thứ 5)
+  const newLink = (lang) => {
+    const it = NAV.find((m) => m.id === 'new'); if (!it) return '';
+    const on = api.active === 'moi' ? ' aria-current="page"' : '';
+    return '<a class="np-tb np-tb-new" href="' + pick(it.href, lang) + '"' + on + '>' + icon(it.icon) + '<span>' + pick(it.label, lang) + '</span></a>';
+  };
   function topHtml(lang, th) {
     const L = tx(lang, 'themeT'), thn = tx(lang, 'th' + th[0].toUpperCase() + th.slice(1));
-    return '<a class="np-brand" href="' + HOME[lang] + '" aria-label="' + tx(lang, 'home') + '"><img src="/lp/img/logo.svg" width="28" height="28" alt=""><span>' + tx(lang, 'brand') + '</span></a><div class="np-tools">'
+    return '<a class="np-brand" href="' + HOME[lang] + '" aria-label="' + tx(lang, 'home') + '"><img src="/lp/img/logo.svg" width="28" height="28" alt=""><span>' + tx(lang, 'brand') + '</span></a><div class="np-tools">' + newLink(lang)
       + '<button type="button" class="np-tb" data-a="search" aria-label="' + tx(lang, 'search') + '">' + icon('search') + '</button>'
       + '<button type="button" class="np-tb np-tb-lang" data-a="lang" aria-label="' + tx(lang, 'langOther') + '" title="' + tx(lang, 'langOther') + '">' + icon('lang') + '<span class="np-lc">' + (lang === 'vi' ? 'EN' : 'VI') + '</span></button>'
       + '<button type="button" class="np-tb" data-a="theme" aria-label="' + L + ': ' + thn + '" aria-haspopup="' + (api.glassOk() ? 'menu' : 'false') + '">' + icon(themeIcon(th, api.glassOk())) + '</button></div>';
@@ -36,6 +48,7 @@ export function initPhone(nav, api) {
       onScroll();
     }
     top.dataset.th = th; top.innerHTML = topHtml(lang, th); place();
+    if (document.fonts) document.fonts.ready.then(fitBrand);
   }
   function onScroll() {
     tick = false; const d = scrollY - y, dn = d > 0 && scrollY > 80 && !reduce.matches;

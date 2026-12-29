@@ -6,8 +6,8 @@ import { group, cells, switchRow } from './vt-ui-cells.js';
 import { initTranMan } from './vt-tran-man.js';
 
 const TX = {
-  vi: { listen: 'Nghe lời kể', stop: 'Dừng lời kể', auto: 'Tự đọc lời kể', subs: 'Phụ đề lời kể', sub2: 'Dòng phụ đề thứ 2 (bản dịch)', note: 'Lời kể tự đọc khi bạn tới nơi. Cần bật Âm thanh.' },
-  en: { listen: 'Listen to the story', stop: 'Stop narration', auto: 'Auto-play narration', subs: 'Narration subtitles', sub2: 'Second subtitle line (translation)', note: 'Narration plays when you arrive. Sound must be on.' }
+  vi: { listen: 'Nghe lời kể', stop: 'Dừng lời kể', auto: 'Tự đọc lời kể', subs: 'Phụ đề lời kể', sub2: 'Phụ đề hai ngôn ngữ', note: 'Lời kể tự đọc khi bạn tới nơi. Cần bật Âm thanh.' },
+  en: { listen: 'Listen to the story', stop: 'Stop narration', auto: 'Auto-play narration', subs: 'Narration subtitles', sub2: 'Subtitles in two languages', note: 'Narration plays when you arrive. Sound must be on.' }
 };
 const tx = (k) => (TX[S.lang] || TX.vi)[k];
 const SVG = (inner) => '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>';

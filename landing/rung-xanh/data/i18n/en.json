@@ -22,7 +22,8 @@
     "depth": "Height"
   },
   "settings": {
-    "themeNote": "The forest scene follows the layer and day/night; light/dark only applies to cards and bars."
+    "themeNote": "The forest scene follows the layer and day/night; light/dark only applies to cards and bars.",
+    "themeGlass": "Glass"
   },
   "depth": {
     "slider": "Forest layer slider, drag to climb up and down the tree"

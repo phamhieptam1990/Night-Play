@@ -105,7 +105,8 @@ for (const [sig, code] of [["SIGINT", 130], ["SIGTERM", 143], ["SIGHUP", 129]]) 
   for (const [f, l, kind, x] of pages) { const u = O + "/" + f.replace(/index\.html$/, ""), o = u.replace(l === "vi" ? O + "/" : O + "/en/", l === "vi" ? O + "/en/" : O + "/"); const e = (sm.match(new RegExp("<url>\\s*<loc>" + u.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "</loc>[\\s\\S]*?</url>")) || [""])[0]; note(e && !/\.html/.test(u) && e.includes('hreflang="vi" href="' + (l === "vi" ? u : o) + '"') && e.includes('hreflang="en" href="' + (l === "en" ? u : o) + '"') && e.includes('hreflang="x-default"') && /<lastmod>\d{4}-\d\d-\d\d<\/lastmod>/.test(e), "sitemap", "thiếu/sai mục " + u); }
   { const nav = JSON.parse(fs.readFileSync(path.join(root, "landing", "shared-nav", "nav-data.json"), "utf8"));
     for (const [l, f, u] of [["vi", "index.html", "/moi/"], ["en", "en/index.html", "/en/moi/"]]) {
-      note(nav.nav.some(m => (m.columns || []).some(c => (c.items || []).some(i => !i.hidden && i.href && i.href[l] === u))), "menu chung " + l, "thiếu liên kết " + u);
+      note(nav.nav.some(m => m.type === "link" && !m.hidden && m.href[l] === u), "menu chung " + l, "thiếu mục Mới cấp trang chủ " + u);
+      note(!nav.nav.some(m => (m.columns || []).some(c => (c.items || []).some(i => i.href && i.href[l] === u))), "menu chung " + l, u + " không được nằm trong menu con");
       note(((rd(f).match(/<footer class="np-ft"[\s\S]*?<\/footer>/) || [""])[0]).includes('href="' + u + '"'), "landing " + l, "thiếu liên kết " + u + " ở chân trang"); } }
 
   /* 3) trình duyệt */
@@ -168,7 +169,8 @@ for (const [sig, code] of [["SIGINT", 130], ["SIGTERM", 143], ["SIGHUP", 129]]) 
     { const pg = await br.newPage(); await stubBct(pg); await pg.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true }); await pg.goto(B + "/moi/", { waitUntil: "load" }); await wait(900);
       /* bảng mở = tiêu đề các chip + liên kết nằm đúng ở điểm chạm; đóng = không còn */
       const sheet = () => pg.evaluate(() => [...document.querySelectorAll("a.np-mi, #np-mega a")].some(a => { const r = a.getBoundingClientRect(); return r.height > 0 && r.top < innerHeight && a.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)); }));
-      await pg.click('#np-nav [data-m="game"]'); await wait(900); note(await sheet() && await pg.evaluate(() => [...document.querySelectorAll('a[href="/moi/"]')].some(e => !e.closest("footer"))), "menu", "tab Game phải mở bảng có mục Mới");
+      note(await pg.evaluate(() => { const a = document.querySelector('.np-topbar a.np-tb-new[href="/moi/"]'), r = a && a.getBoundingClientRect(); return !!r && r.height >= 44 && a.getAttribute("aria-current") === "page"; }), "menu", "thanh đỉnh phải có nút Mới đang sáng");
+      await pg.click('#np-nav [data-m="game"]'); await wait(900); note(await sheet() && await pg.evaluate(() => ![...document.querySelectorAll('a[href="/moi/"]')].some(e => e.closest(".np-ov, #np-mega"))), "menu", "tab Game mở bảng không còn mục Mới");
       await pg.keyboard.press("Escape"); await wait(900); note(!(await sheet()), "menu", "Esc phải đóng menu");
       await pg.evaluate(() => document.querySelector(".np-ft-lang").scrollIntoView({ block: "center" })); await wait(400);
       const y0 = await pg.evaluate(() => scrollY);

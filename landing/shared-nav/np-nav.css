@@ -104,6 +104,7 @@
   .np-brand, .np-tools, .np-chev { display: none; }
   .np-items { display: grid; grid-template-columns: repeat(4, minmax(max-content, 1fr)); gap: 2px; padding: 3px 0; }
   .np-items li { display: flex; } .np-items li > .np-it { flex: 1; min-width: 0; }
+  .np-items li:has(> [data-id="new"]) { display: none; } /* "Mới" nằm ở thanh đỉnh (np-nav-phone.js): thanh đáy giữ 4 mục */
   .np-it { flex-direction: column; justify-content: flex-start; align-items: center; gap: 2px; min-height: 56px; padding: 6px 1px 9px; font-size: .75rem; border-radius: 22px; }
   .np-it .np-ic svg { stroke-width: 2; }
   .np-it:active { color: var(--g, var(--np-acc)); }

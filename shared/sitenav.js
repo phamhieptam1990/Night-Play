@@ -27,7 +27,7 @@
     { id: "hoc", ic: "hoc", href: ["/hoc/", "/en/hoc/"], t: ["Học Vui", "Learn"], s: ["Học Vui", "Learn"], re: /^\/(en\/)?(hoc|learn)(\/|$)/ },
     { id: "ngoaingu", ic: "ngu", href: ["/ngoaingu/", "/en/ngoaingu/"], t: ["Ngoại Ngữ", "Languages"], s: ["Ngoại Ngữ", "Languages"], re: /ngoaingu/ },
     { id: "tinhoc", ic: "tin", href: ["/tinhoc/", "/tinhoc/"], t: ["Tin học", "Computing"], s: ["Tin học", "Computing"], re: /tinhoc/ },
-    { id: "game", ic: "game", href: ["/play/", "/play/"], t: ["Game", "Games"], s: ["Game", "Games"], re: /^\/(play|popplay|cozyplay|moi)(\/|$)/ }
+    { id: "game", ic: "game", href: ["/play/", "/play/"], t: ["Game", "Games"], s: ["Game", "Games"], re: /^\/(play|popplay|cozyplay)(\/|$)/ }
   ];
   var T = EN ? { search: "Search", login: "Sign in", lang: "Language", theme: "Dark mode", more: "More", close: "Close", main: "Main menu", ph: "Search planets, countries, lessons, games",
       none: "No results", acct: "Account", themeA: "Light / dark", links: [["/moi/", "What's new"], ["/subscribe.html", "Night Pass"], ["/privacy.html", "Privacy"]] }

@@ -40,7 +40,8 @@
   "hop": "Hops"
  },
  "settings": {
-  "themeNote": "The scene is always an underground cross-section; light/dark applies only to cards and bars."
+  "themeNote": "The scene is always an underground cross-section; light/dark applies only to cards and bars.",
+  "themeGlass": "Glass"
  },
  "depth": {
   "slider": "Depth slider, drag to go down or up"

@@ -2,6 +2,7 @@ import { first } from './tt-sentence.js';
 // Giao diện phim: nút vào (góc trên trái), gợi ý lần đầu, nút Bỏ qua, thẻ chú thích (ngày + mức chắc chắn + câu), thanh điều khiển (trước/tạm dừng/sau/tiếng), bảng bản đồ hải trình.
 import { h } from './tt-dom.js';
 import { vt, pickLang } from './tt-voyage-i18n.js';
+import { prefs } from '../../kham-pha/engine/js/kp-subs.js';
 import { buildMap } from './tt-voyage-map.js';
 import { TTHud } from './tt-hud.js';
 
@@ -39,6 +40,11 @@ export function createVoyageUi(root, cb) {
     legend.replaceChildren(li('1', 'p1'), li('2', 'p2'), li('3', 'p3'), li('×', 'hit'), li('●', 'ny'));
     if (map) map.svg.setAttribute('aria-label', vt('mapT'));
   };
+  // chú thích phim = phụ đề của lời kể hải trình: bật "hai ngôn ngữ" thì thêm câu tương ứng của bản kia
+  const capHai = (c) => {
+    const vi = document.documentElement.lang !== 'en', other = c?.[vi ? 'en' : 'vi'];
+    if (prefs.sub2 && other) cap.append(h('i', { class: 'tt-vy-cap2', lang: vi ? 'en' : 'vi' }, first(other)));
+  };
   const ui = {
     texts,
     open() { film.hidden = false; film.dataset.paused = '0'; root.classList.add('tt-film'); hint.hidden = true; },
@@ -47,7 +53,7 @@ export function createVoyageUi(root, cb) {
     setPaused(p) { film.dataset.paused = p ? '1' : '0'; pp.replaceChildren(ico(p ? 'play' : 'pause')); label(pp, p ? 'play' : 'pause'); },
     setSound(m) { snd.replaceChildren(ico(m ? 'mute' : 'snd')); label(snd, m ? 'sound' : 'mute'); },
     scene(s, idx, total) {
-      sc = s; i = idx; n = total; date.textContent = pickLang(s.date); cap.textContent = first(pickLang(s.cap));
+      sc = s; i = idx; n = total; date.textContent = pickLang(s.date); cap.textContent = first(pickLang(s.cap)); capHai(s.cap);
       const cs = [s.cert === 'estimate' ? 'est' : s.cert === 'disputed' ? 'disp' : null, s.illus ? 'illus' : null].filter(Boolean);
       chips.replaceChildren(...cs.map((k) => h('span', { class: 'tt-vy-chip' }, vt(k))));
       count.textContent = (idx + 1) + '/' + total; count.setAttribute('aria-label', vt('scene') + ' ' + (idx + 1) + ' ' + vt('of') + ' ' + total);

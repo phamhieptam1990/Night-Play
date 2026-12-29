@@ -22,7 +22,8 @@
     "depth": "Độ cao"
   },
   "settings": {
-    "themeNote": "Cảnh rừng đổi theo tầng và theo ngày/đêm; giao diện sáng/tối chỉ áp cho thẻ và thanh."
+    "themeNote": "Cảnh rừng đổi theo tầng và theo ngày/đêm; giao diện sáng/tối chỉ áp cho thẻ và thanh.",
+    "themeGlass": "Kính mờ"
   },
   "depth": {
     "slider": "Thanh tầng rừng, kéo để leo lên xuống cây"

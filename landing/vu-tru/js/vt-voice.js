@@ -12,7 +12,7 @@ const base = () => (window.__vtVoiceBase || 'audio/'); // lúc deploy có thể 
 const emit = (n, d) => window.dispatchEvent(new CustomEvent(n, { detail: d }));
 const cache = {}; // địa chỉ -> Promise(JSON)
 export function setPref(patch) {
-  savePrefs(patch);
+  savePrefs(patch); st.sub = null; // phát lại dòng đang đọc theo tuỳ chọn mới
   emit('vt:voice-prefs', { ...prefs }); if (patch.subs === false) emit('vt:voice-sub', { text: null });
 }
 // Chỉ nhớ kết quả tải được; lỗi mạng/HTTP thì trả {} cho lần này, lần sau tải lại.

@@ -10,7 +10,7 @@ let reg = null;
 // { nghe(giong, onHet) → 'phat'|'thieu'|'huy', dung(), subs: true nếu cần thêm công tắc phụ đề (Đại Dương đã có sẵn) }
 export const registerVoice = (v) => { reg = v; };
 export const stopPreview = () => reg?.dung();
-const CHU = { vi: ['Phụ đề', 'Dòng dịch trong phụ đề'], en: ['Subtitles', 'Translation line'] };
+const CHU = { vi: ['Phụ đề', 'Phụ đề hai ngôn ngữ'], en: ['Subtitles', 'Subtitles in two languages'] };
 
 export function voiceGroup() {
   if (!reg) return null;

@@ -14,7 +14,8 @@ export function sentences(text) {
 // số ký tự tối đa 2 dòng ở 375 px theo cỡ chữ 1–4 (dòng dịch nhỏ hơn nên được dài hơn); màn rộng nhân thêm
 const MAIN = [76, 76, 66, 52, 42], SECOND = [88, 88, 76, 60, 48];
 
-// cắt câu thành n đoạn đều nhau, ưu tiên cắt sau dấu phẩy
+// cắt câu thành n đoạn đều nhau, ưu tiên cắt sau dấu chấm rồi dấu phẩy; không để câu mới ló một hai chữ ở cuối đoạn
+const STOP = /[.!?…]["'”’)]*$/;
 function split(s, n) {
   if (n < 2) return [s];
   const words = s.split(/\s+/), out = []; let i = 0, rest = s.length;
@@ -22,9 +23,10 @@ function split(s, n) {
     let len = -1, best = i + 1, low = Infinity;
     for (let j = i; j <= words.length - k; j++) {
       len += words[j].length + 1;
-      const score = Math.abs(len - rest / k) - (/[,;:]$/.test(words[j]) ? 14 : 0);
+      const score = Math.abs(len - rest / k) - (STOP.test(words[j]) ? 24 : /[,;:]$/.test(words[j]) ? 14 : 0);
       if (score < low) { low = score; best = j + 1; }
     }
+    for (const back of [1, 2]) if (best - back > i && STOP.test(words[best - back - 1])) { best -= back; break; }
     const part = words.slice(i, best).join(' '); out.push(part); rest -= part.length + 1; i = best;
   }
   out.push(words.slice(i).join(' '));
