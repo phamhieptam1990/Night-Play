@@ -137,6 +137,8 @@ export function s2(ctx) {
   ctx.add(stool(0.68, fy), mx, 0, -0.2);
   let f = null, m = null, busy = false, paper = null;
   const home = tall ? [0, -0.15, 0.9] : [-0.2, -0.1, 0.8];
+  /* thiệp đã tặng dựng dưới sàn trước bàn bạn, không che mặt */
+  const leaned = [fx, G + 0.4, 0.7];
   const build = () => {
     const n = Math.min(st.n, 2);
     f?.g.removeFromParent();
@@ -157,7 +159,7 @@ export function s2(ctx) {
       busy = true;
       st.sorry = true;
       ctx.touch.off("thiep");
-      await ctx.fly(paper, [fx - 0.45, fy + 0.45, 0.6], 420, 0.5);
+      await ctx.fly(paper, leaned, 420, 0.5);
       f.mood("");
       ctx.sfx.clack(true);
       ctx.say("xinloi");
@@ -191,7 +193,7 @@ export function s2(ctx) {
   }
   build();
   if (st.n >= 3) { m.spot(1); f.mood("vui"); ctx.done(); }
-  else if (st.sorry) paper = ctx.add(sorry(), fx - 0.45, fy + 0.45, 0.6);
+  else if (st.sorry) paper = ctx.add(sorry(), ...leaned);
   else addPaper();
   ctx.say(st.sorry ? "xinloi" : ["s2", "s2b", "s2c", "dasua"][st.n]);
   ctx.touch.hint(() => !busy && st.n < 3 && (st.sorry ? ["do"] : ["thiep", "ban"]));

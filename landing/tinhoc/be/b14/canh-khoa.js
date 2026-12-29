@@ -17,12 +17,12 @@ const stranger = () => group(shape((b) => {
 
 export function s3(ctx) {
   const tall = ctx.portrait;
-  ctx.frame(tall ? [-1.75, G, -0.6, 1.75, 3.6, 1.0] : [-3.1, G, -0.6, 3.1, 2.55, 1.0], { yaw: 0, pitch: 0.22, lift: 0 }, true);
+  ctx.frame(tall ? [-1.95, G, -0.6, 1.95, 2.45, 1.0] : [-3.1, G, -0.6, 3.1, 2.55, 1.0], { yaw: 0, pitch: 0.22, lift: 0 }, true);
   const st = ctx.mem("s3", () => ({ n: 0 }));
-  const lx = tall ? 0 : -2.05, ly = tall ? 2.15 : -0.2;
-  const PEOPLE = tall ? [[-1.15, G], [0, G], [1.15, G]] : [[0.2, G], [1.38, G], [2.55, G]];
+  /* cửa, rương, máy đứng ngay trên sàn, cùng hàng với người */
+  const lx = tall ? -1.4 : -2.05, ly = G;
+  const PEOPLE = tall ? [[-0.38, G], [0.47, G], [1.33, G]] : [[0.2, G], [1.38, G], [2.55, G]];
   const kAt = tall ? [0, 1.55, 0.9] : [-0.85, 1.45, 0.4];
-  ctx.add(stool(0.85, ly), lx, 0, -0.35);
   let thing = null, busy = false;
   /* ba vòng: cửa, rương, máy chơi */
   const build = () => {
@@ -67,7 +67,7 @@ export function s3(ctx) {
       const toys = [ball, block, ball, block, ball].map((f, i) => {
         const t = ctx.add(f(), lx, ly + 0.6, -0.1);
         t.scale.setScalar(0.34);
-        return { t, to: [lx + (i - 2) * (tall ? 0.6 : 0.5), ly + 0.55 + Math.sin(i * 2) * 0.5 - (tall ? 0.3 : 0), 0.8] };
+        return { t, to: [(tall ? 0 : lx) + (i - 2) * (tall ? 0.7 : 0.5), G + 1.6 + Math.sin(i * 2) * 0.5, 0.8] };
       });
       await Promise.all(toys.map((o) => ctx.fly(o.t, o.to, 550, 0.8)));
       await ctx.voiceDone();
@@ -131,21 +131,22 @@ const lockArt = (g, W, H) => {
 
 export function s5(ctx) {
   const tall = ctx.portrait;
-  ctx.frame(tall ? [-1.7, G, -0.6, 1.7, 3.65, 1.0] : [-3.1, G, -0.6, 3.1, 2.55, 1.0], { yaw: 0, pitch: 0.22, lift: 0 }, true);
+  ctx.frame(tall ? [-1.75, G, -0.6, 1.75, 2.75, 1.0] : [-3.1, G, -0.6, 3.1, 2.55, 1.0], { yaw: 0, pitch: 0.22, lift: 0 }, true);
   const st = ctx.mem("s5", () => ({ cur: [0, 1, 2], code: null, done: 0 }));
-  const cx = tall ? -0.65 : -2.05, cy = tall ? 1.95 : 0.05;
-  ctx.add(stool(0.85, cy), cx, 0, -0.35);
-  const box = ctx.add(chest("#4cb2fa", { locked: true }), cx, cy, -0.35);
+  /* dọc: rương và mẹ đứng sàn hai bên ổ khóa vàng, ba ô hình ở trên; ngang: rương trên bàn */
+  const cx = tall ? -1.18 : -2.05, cy = tall ? G : 0.05;
+  if (!tall) ctx.add(stool(0.85, cy), cx, 0, -0.35);
+  const box = ctx.add(chest("#4cb2fa", { locked: true }), cx, cy, tall ? -0.1 : -0.35);
+  if (tall) box.scale.setScalar(0.85);
   box.userData.open(st.code ? 0 : 0.6);
   box.userData.lock(!!st.code);
-  const mx = tall ? 1.0 : 2.3, my = tall ? 1.55 : G;
-  if (tall) ctx.add(stool(0.6, my), mx, 0, -0.3);
-  const mom = ctx.add(adult("me", tall ? 0.7 : 0.72), mx, my, -0.2);
-  const note = ctx.add(card(1.2, 0.5, noteArt(st.code || [0, 1, 2])), mx - (tall ? 0.05 : 0.55), tall ? 3.15 : 1.75, 0.1);
+  const mx = tall ? 1.22 : 2.3;
+  const mom = ctx.add(adult("me", tall ? 0.7 : 0.72), mx, G, -0.2);
+  const note = ctx.add(card(1.2, 0.5, noteArt(st.code || [0, 1, 2])), mx - (tall ? 0.5 : 0.55), tall ? 2.3 : 1.75, 0.1);
   note.visible = !!st.code;
-  const wx = tall ? [-1.08, 0, 1.08] : [-0.85, 0.15, 1.15], wy = tall ? 0.7 : 1.0;
+  const wx = tall ? [-1.08, 0, 1.08] : [-0.85, 0.15, 1.15], wy = tall ? 1.3 : 1.0;
   const wheels = wx.map((x, i) => ctx.add(key3d(0.88, 0.88, "#8a6cf0", pic(st.cur[i]), 0.22), x, wy, 0.5));
-  const lockKey = ctx.add(key3d(1.1, 0.88, "#ffc53d", lockArt, 0.22), tall ? 0 : 0.15, tall ? -0.4 : -0.2, 0.9);
+  const lockKey = ctx.add(key3d(1.1, 0.88, "#ffc53d", lockArt, 0.22), tall ? 0 : 0.15, tall ? -0.22 : -0.2, 0.9);
   let busy = false;
   wheels.forEach((w, i) => ctx.touch.add({ key: "o" + i, obj: w, r: 0.45, box: [0.9, 0.88], label: "Ô hình " + (i + 1), bob: false, tap() {
     ctx.squash(w, 0.2);

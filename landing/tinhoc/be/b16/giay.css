@@ -32,8 +32,9 @@
   body::before, body::after { display: none; }
   body > *:not(#giay-in) { display: none !important; }
   #giay-in { display: block; }
-  #giay-in .giay-to { padding: 14mm 12mm; border-width: 10px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  #giay-in svg { width: 30mm; height: 30mm; }
+  /* A4 ngang 210mm trừ lề 12mm hai đầu */
+  #giay-in .giay-to { height: 184mm; display: flex; flex-direction: column; justify-content: center; padding: 8mm 12mm; border-width: 10px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #giay-in svg { width: 34mm; height: 34mm; flex: none; margin: 0 auto 4mm; }
   #giay-in .g-ten { font-size: 46pt; }
   #giay-in .g-viec { font-size: 26pt; }
   #giay-in .g-tang { font-size: 18pt; margin-top: 7mm; }

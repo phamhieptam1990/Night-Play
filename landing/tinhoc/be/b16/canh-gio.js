@@ -123,7 +123,7 @@ export function s4(ctx) {
   const st = ctx.mem("s4", () => ({ n: 0, taps: 0 }));
   const sy = tall ? 0.65 : 0;
   ctx.add(stool(0.95, sy), 0, 0, -0.2);
-  const btnAt = tall ? [0, -0.3, 0.9] : [1.9, 0.4, 0.6];
+  const btnAt = tall ? [0, -0.18, 0.9] : [1.9, 0.4, 0.6];
   const btn = ctx.add(roundButton((g, W, H) => powerIcon(g, W, H), "#27b35a", 0.48), ...btnAt);
   const bel = ctx.add(bell(), tall ? 1.15 : -1.9, tall ? 2.35 : 1.2, 0.1);
   bel.scale.setScalar(tall ? 0.8 : 0.95);
@@ -193,7 +193,7 @@ export function s4(ctx) {
   function night() {
     ctx.dim(0.45);
     ctx.bit.mood("sleepy", 600000);
-    const m = ctx.add(moon(), tall ? -1.15 : -2.4, tall ? 2.5 : 1.8, 0.2);
+    const m = ctx.add(moon(), tall ? -1.15 : 1.9, tall ? 2.5 : 1.75, 0.2);
     m.scale.setScalar(0.9);
   }
   ctx.touch.add({ key: "nguon", obj: btn, r: 0.52, label: "Nút nguồn", bob: false, tap: off });

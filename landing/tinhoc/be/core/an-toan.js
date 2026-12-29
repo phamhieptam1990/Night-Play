@@ -109,9 +109,14 @@ export function adult(kind, s = 0.62) {
   return g;
 }
 /* bàn/kệ nhỏ có chân: mặt trên ở độ cao y, rộng 2r, chân chạm sàn */
-export const stool = (r, y, c = "#f2c48c") => shape((b) => {
-  b.box(0, y - 0.07, 0, r * 2, 0.14, 0.72, c, { r: 0.05 });
-  for (const x of [-1, 1]) for (const z of [-0.24, 0.24]) b.box(x * (r - 0.13), (y - 0.89) / 2, z, 0.1, y + 0.61, 0.1, "#c88a52", { r: 0.03 });
+export const stool = (r, y, c = "#f2c48c", d = 0.72) => shape((b) => {
+  b.box(0, y - 0.07, 0, r * 2, 0.14, d, c, { r: 0.05 });
+  for (const x of [-1, 1]) for (const z of [0.12 - d / 2, d / 2 - 0.12]) b.box(x * (r - 0.13), (y - 0.89) / 2, z, 0.1, y + 0.61, 0.1, "#c88a52", { r: 0.03 });
+});
+/* bục gỗ rộng cho hàng người đứng sau (khung dọc): đặc từ sàn lên tới y, có viền mặt bục */
+export const riser = (w, y, z = 0, d = 0.7) => shape((b) => {
+  b.box(0, (y - 0.75) / 2 - 0.04, z, w, y + 0.67, d, "#c88a52", { r: 0.06 });
+  b.box(0, y - 0.05, z, w + 0.12, 0.1, d + 0.08, "#f2c48c", { r: 0.04 });
 });
 /* cửa phòng, gốc ở chân giữa cửa: userData.open(0..1) quay cánh quanh bản lề trái */
 export function door(c = "#ffb13d") {

@@ -15,7 +15,12 @@ export function screen(g, w, h, x, y, z) {
   g.userData.show = (draw) => s.redraw(draw || off);
   return s;
 }
-const shadow = (g, w, d = w * 0.6) => { const s = blob(w, d, 0.28); s.position.y = 0.015; g.add(s); };
+const shadow = (g, w, d = w * 0.6) => { const s = blob(w, d, 0.28); s.position.y = 0.015; g.add(s); return s; };
+/* cụm camera ở mặt lưng (chỉ thấy khi úp máy) */
+const lens = (b, x, y, z, r) => {
+  b.cyl(x, y, z, r, r, 0.04, "#eef2fb", { rx: Math.PI / 2, seg: 20 });
+  b.cyl(x, y, z - 0.02, r * 0.62, r * 0.62, 0.02, "#20143a", { rx: Math.PI / 2, seg: 20 });
+};
 
 export function monitor(c = CASE.grey) {
   const g = group(shape((b) => {
@@ -74,6 +79,8 @@ export function laptop(c = CASE.grey) {
   const lid = group(shape((b) => {
     b.box(0, 0.55, 0, 1.55, 1.08, 0.09, c, { r: 0.04 });
     b.box(0, 0.55, 0.045, 1.42, 0.95, 0.02, INK, { r: 0.008 });
+    /* logo ở lưng nắp */
+    b.cyl(0, 0.55, -0.048, 0.14, 0.14, 0.012, "#ffffff", { rx: Math.PI / 2, seg: 28 });
   }));
   screen(lid, 1.34, 0.87, 0, 0.55, 0.06);
   at(lid, 0, 0.1, -0.5);
@@ -92,20 +99,28 @@ export function tablet(c = CASE.yellow) {
     b.box(0, 0.74, 0, 1.08, 1.44, 0.11, c, { r: 0.05 });
     b.box(0, 0.74, 0.056, 0.95, 1.3, 0.012, INK, { r: 0.004 });
     b.ball(0, 0.035, 0.065, 0.028, "#fff");
-    b.box(0, 0.3, -0.26, 0.4, 0.08, 0.5, c, { rx: 0.9, r: 0.03 });
+    lens(b, -0.32, 1.22, -0.07, 0.11);
+    b.cyl(0, 0.74, -0.06, 0.13, 0.13, 0.012, "#ffffff", { rx: Math.PI / 2, seg: 28 });
   }));
+  /* chân chống và bóng đổ: chỉ khi máy dựng đứng */
+  const stand = shape((b) => b.box(0, 0.3, -0.26, 0.4, 0.08, 0.5, c, { rx: 0.9, r: 0.03 }));
+  g.add(stand);
   screen(g, 0.9, 1.2, 0, 0.75, 0.066);
-  shadow(g, 1.1, 0.6);
+  const sh = shadow(g, 1.1, 0.6);
+  g.userData.upright = (on) => (stand.visible = sh.visible = on);
   return g;
 }
 export function phone(c = CASE.red) {
   const g = group(shape((b) => {
     b.box(0, 0.63, 0, 0.68, 1.26, 0.13, c, { r: 0.06 });
     b.box(0, 0.63, 0.062, 0.58, 1.14, 0.014, INK, { r: 0.004 });
+    lens(b, -0.18, 1.08, -0.08, 0.09);
+    lens(b, -0.18, 0.86, -0.08, 0.09);
   }));
   screen(g, 0.54, 0.98, 0, 0.62, 0.074);
   g.add(at(shape((b) => b.box(0, 0, 0, 0.2, 0.045, 0.012, INK, { r: 0.004 })), 0, 1.16, 0.078));
-  shadow(g, 0.75, 0.45);
+  const sh = shadow(g, 0.75, 0.45);
+  g.userData.upright = (on) => (sh.visible = on);
   return g;
 }
 export function speaker(c = CASE.purple) {

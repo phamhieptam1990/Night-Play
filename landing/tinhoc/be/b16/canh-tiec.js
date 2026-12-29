@@ -16,10 +16,10 @@ const certArt = (g, W, H) => {
   star(g, W / 2, H * 0.38, H * 0.14);
   g.fillStyle = "#17305c"; for (const [y, w] of [[0.58, 0.46], [0.69, 0.32]]) g.fillRect(W * (0.5 - w / 2), H * y, W * w, H * 0.035);
 };
-/* thu món đồ vào khung 0.6 x 0.68, đáy chạm kệ */
-function fit(n) {
+/* thu món đồ vào khung w x h, đáy chạm kệ */
+function fit(n, w, h) {
   const o = ITEMS[n](), b = new THREE.Box3().setFromObject(o), s = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3());
-  const k = Math.min(0.6 / s.x, 0.7 / s.y);
+  const k = Math.min(w / s.x, h / s.y);
   o.scale.multiplyScalar(k);
   o.position.x += -c.x * k;
   o.position.y += -b.min.y * k;
@@ -43,13 +43,15 @@ function openCert(ctx) {
 
 export function s5(ctx) {
   const tall = ctx.portrait;
-  ctx.frame(tall ? [-1.75, -0.8, -0.5, 1.75, 3.35, 0.8] : [-3.1, -0.8, -0.5, 3.1, 3.15, 0.8], { yaw: 0, pitch: 0.2, lift: 0 }, true, { trong: true });
+  /* dọc: khoảng cách kệ theo chiều cao còn lại (máy thấp thì sít lại cho món đồ to nhất) */
+  const R = ctx.world.layout().rect, pitch = Math.max(0.88, Math.min(1.2, (R.h / R.w) * 3.9 - 2.3));
+  const gap = tall ? 0.74 : 1.15, Y = tall ? [0.12 + pitch * 2, 0.12 + pitch, 0.12] : [2.2, 1.2, 0.2], width = gap * 4 + 0.75;
+  ctx.frame(tall ? [-1.88, -0.75, -0.5, 1.88, Y[0] + 0.76, 0.8] : [-3.1, -0.75, -0.5, 3.1, 3.15, 0.8], { yaw: 0, pitch: 0.2, lift: 0 }, true, { trong: true });
   const st = ctx.mem("s5", () => ({ lit: [], seen: 0 }));
-  const gap = tall ? 0.68 : 1.15, Y = tall ? [2.35, 1.25, 0.15] : [2.2, 1.2, 0.2], width = gap * 4 + 0.75;
   const lamps = [], rows = [];
   Y.forEach((y, r) => {
     ctx.add(shape((b) => b.box(0, -0.06, -0.05, width, 0.1, 0.6, "#c88a52", { r: 0.04 })), 0, y, 0);
-    const list = [0, 1, 2, 3, 4].map((i) => ctx.add(fit(r * 5 + i + 1), (i - 2) * gap, y, 0));
+    const list = [0, 1, 2, 3, 4].map((i) => ctx.add(fit(r * 5 + i + 1, tall ? 0.7 : 0.66, 0.72), (i - 2) * gap, y, 0));
     const lamp = new THREE.Mesh(new THREE.BoxGeometry(width, 0.05, 0.05), new THREE.MeshBasicMaterial({ color: "#8a93b5" }));
     ctx.add(lamp, 0, y - 0.09, 0.27);
     lamps.push(lamp);
@@ -71,8 +73,8 @@ export function s5(ctx) {
     }));
   });
   function addCert() {
-    cert = ctx.add(key3d(1.3, 0.92, "#ffc53d", certArt, 0.2), 0, -0.45, 0.9);
-    ctx.touch.add({ key: "giay", obj: cert, r: 0.6, box: [1.3, 0.9], label: "Giấy khen", bob: false, tap() {
+    cert = ctx.add(key3d(1.2, 0.76, "#ffc53d", certArt, 0.2), 0, -0.33, 0.6);
+    ctx.touch.add({ key: "giay", obj: cert, r: 0.6, box: [1.2, 0.76], label: "Giấy khen", bob: false, tap() {
       st.seen++;
       openCert(ctx);
       ctx.done();

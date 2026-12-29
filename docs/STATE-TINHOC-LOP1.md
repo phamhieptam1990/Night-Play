@@ -71,3 +71,14 @@ Opus duyệt P4 (27/12). MP3 b01-b11 + căn nhà ĐỦ trên R2 (342 câu: 336 t
   `node scripts/ngoaingu/be/walk.js b14 375x553,414x896,896x414,768x1024,1280x800 1,4 light,dark --im`; thêm `414x896 1 light --xoay`
 - Ảnh: /private/tmp/claude-501/s/700652082277/scratchpad/p6-*.png, mid6/ (chọn lệch, in.png), cert/
 - Còn yếu: máy 375x553 món đồ ở b16 cảnh 5 nhỏ; b14 cảnh 1 xong thì kệ trống
+
+## P6 sửa sau duyệt ảnh (29/12): 11 lỗi đã sửa; chưa commit, chưa mp3
+- Vật bị sàn cắt: nâng ổ khóa vàng, nút nguồn, giấy khen. Người khung dọc đứng sàn hoặc bục (core/an-toan.js riser)
+- Úp máy: laptop gập nắp, máy tính bảng và điện thoại nằm ngang lộ camera (core/models-pc.js, b15/canh-ke.js faceDown)
+- b14: cửa, rương đứng sàn; món kể được nhú khỏi hộp xanh, cất kệ trống. b13 cảnh 5 còn khoảng 7,5 giây (đo với mp3 thật)
+- Đổi câu đọc b15 `dachon`: phải thu lại mp3 câu này cùng đợt b14-b16
+- Còn (bài cũ, chưa sửa): sàn cắt mép vài vật 3-9 cm ở b02 c5, b03 c4 (gấu), b05 c2 (cá), b10 và b13 (nút mũi tên, nút chạy)
+- Cổng đạt (mã cuối): walk b14-b16 (lượt đầu 57/60, 3 ca hỏng do thư mục ảnh bị phiên khác xóa; chạy lại b16 1280x800 4/4), b13 20/20,
+  nha (17/20 do máy chủ thử rớt kết nối; 3 ca đó chạy lại đạt), xoay 8/8, có tiếng 4/4, b01-b12 375x553+896x414 24/24; contrast, fs-squeeze, inclusive P1:0 P2:0
+  b12-b16; config, build-tinhoc
+- Ảnh duyệt: /Users/lap60775/a4b/luu-phien-24-12/tinhoc1-p7/

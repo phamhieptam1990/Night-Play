@@ -2,18 +2,24 @@
    Cảnh 3: thư rủ giữ bí mật: đưa người lớn ngay, giấu thì lòng nặng rồi lấy ra. */
 import { group } from "../core/world.js";
 import { tablet, phone, laptop, CASE } from "../core/models-pc.js";
-import { adult, chest, envelope, stool, pop, NAMES } from "../core/an-toan.js";
+import { adult, chest, envelope, stool, riser, pop, NAMES } from "../core/an-toan.js";
 import { swirl } from "../core/hinh-an-toan.js";
 
 const G = -0.75;
 const VIEW = { yaw: 0, pitch: 0.34, lift: 0 };
+/* úp máy: ngả mặt xuống và xoay cạnh dài nằm ngang; h = chiều cao máy khi dựng, s = cỡ */
+export function faceDown(model, h, s, k) {
+  model.rotation.set((Math.PI / 2) * k, 0, (Math.PI / 2) * k);
+  model.position.set(((h * s) / 2) * k, 0.09 * k, 0);
+  model.userData.upright(k < 0.3);
+}
 
 export function s2(ctx) {
   const tall = ctx.portrait;
-  ctx.frame(tall ? [-1.75, G, -0.7, 1.75, 3.35, 1.6] : [-3.1, G, -0.7, 3.1, 2.35, 1.6], VIEW, true);
+  ctx.frame(tall ? [-1.75, G, -0.7, 1.75, 2.8, 1.6] : [-3.1, G, -0.7, 3.1, 2.35, 1.6], VIEW, true);
   const st = ctx.mem("s2", () => ({ n: 0, down: false }));
-  const tx = 0, ty = tall ? 1.55 : 0;
-  ctx.add(stool(tall ? 0.95 : 0.85, ty), tx, 0, 0);
+  const tx = 0, ty = tall ? 1.0 : 0;
+  ctx.add(stool(0.95, ty, undefined, 1.3), tx, 0, 0);
   const PEOPLE = tall ? [["me", -1.05], ["bo", 1.05]] : [["me", -2.1], ["bo", 2.1]];
   const men = PEOPLE.map(([k, x]) => {
     const m = ctx.add(adult(k, 0.76), x, G, tall ? 0.55 : 0.2);
@@ -29,10 +35,14 @@ export function s2(ctx) {
     model.userData.show(swirl);
     dev = ctx.add(group(model), tx, ty, 0.05);
     dev.userData = { model, n, flip(k) {
-      if (n === 2) { model.userData.screen.parent.rotation.x = -0.14 + (Math.PI / 2 + 0.14) * k; return; }
-      model.rotation.x = (Math.PI / 2) * k;
-      model.position.y = 0.09 * k;
-      model.position.z = -[0.8, 0.7][n] * k;
+      /* laptop: gập nắp xuống, bản lề nhấc lên để nắp nằm trên bàn phím */
+      if (n === 2) {
+        const lid = model.userData.screen.parent;
+        lid.rotation.x = -0.14 + (Math.PI / 2 + 0.14) * k;
+        lid.position.y = 0.1 + 0.11 * k;
+        return;
+      }
+      faceDown(model, [1.44, 1.26][n], [1.15, 1.2][n], k);
     } };
     dev.userData.flip(st.down ? 1 : 0);
     ctx.touch.off("may");
@@ -79,17 +89,19 @@ const LETTERS = [["may", "me"], ["sao", "bo"], ["hoi", "ba"]];
 
 export function s3(ctx) {
   const tall = ctx.portrait;
-  ctx.frame(tall ? [-1.75, G, -0.7, 1.75, 3.35, 1.6] : [-3.1, G, -0.7, 3.1, 2.35, 1.6], VIEW, true);
+  ctx.frame(tall ? [-1.75, G, -0.7, 1.75, 2.7, 1.6] : [-3.1, G, -0.7, 3.1, 2.35, 1.6], VIEW, true);
   const st = ctx.mem("s3", () => ({ n: 0 }));
-  const eAt = tall ? [0, 2.55, 0.3] : [-1.7, 1.5, 0.3];
+  /* dọc: người đứng trên bục phía sau, hộp giấu dưới sàn phía trước */
+  const R = 0.15;
+  const eAt = tall ? [0, 2.2, 0.3] : [-1.7, 1.5, 0.3];
   const hide = ctx.add(chest("#8fa5d4"), tall ? 0 : -1.7, G, tall ? 1.15 : 0.7);
   hide.scale.setScalar(tall ? 0.78 : 0.85);
   hide.userData.open(0.45);
-  const PEOPLE = tall ? [["me", -1.15, 0.5], ["bo", 0, 0.5], ["ba", 1.15, 0.5]] : [["me", 0.1, G], ["bo", 1.35, G], ["ba", 2.6, G]];
+  const PEOPLE = tall ? [["me", -1.15, R], ["bo", 0, R], ["ba", 1.15, R]] : [["me", 0.1, G], ["bo", 1.35, G], ["ba", 2.6, G]];
   const men = {};
-  if (tall) ctx.add(stool(1.75, 0.5), 0, 0, 0);
+  if (tall) ctx.add(riser(3.5, R, -0.2), 0, 0, 0);
   for (const [k, x, y] of PEOPLE) {
-    const m = ctx.add(adult(k, 0.66), x, y, 0.1);
+    const m = ctx.add(adult(k, 0.66), x, y, tall ? -0.15 : 0.1);
     men[k] = m;
     ctx.touch.add({ key: k, obj: m, r: 0.5, off: [0, 0.65, 0], box: [0.95, 1.25], label: NAMES[k], target: true, bob: false, tap: () => ctx.squash(m, 0.12) });
   }

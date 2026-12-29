@@ -26,6 +26,8 @@ export function s2(ctx) {
   tab.children[0].scale.setScalar(1.05);
   tab.children[0].userData.show(gameScreen);
   const bubble = ctx.add(card(1.75, 1.05, null), tall ? -0.55 : -0.9, tall ? 2.7 : 1.9, 0.3);
+  /* chỗ máy tới tay mẹ: thu nhỏ, đứng cạnh, không che mẹ */
+  const give = [dx - (tall ? 0.88 : 0.95), -0.45, 0.6];
   const sx = tall ? -0.2 : 0.1, sy = tall ? -0.3 : 0.15;
   const send = ctx.add(key3d(0.95, 0.85, "#4cb2fa", null, 0.22), sx, sy, 1.05);
   let dw = null, mom = null, busy = false;
@@ -48,7 +50,8 @@ export function s2(ctx) {
         busy = true;
         st.n = 3;
         ctx.touch.off("may");
-        await ctx.fly(tab, [dx - (tall ? 0.72 : 0.85), -0.45, 0.6], 450, 0.5);
+        ctx.tween(400, (k) => tab.children[0].scale.setScalar(1.05 - 0.4 * k));
+        await ctx.fly(tab, give, 450, 0.5);
         finish("dua");
       } });
     }
@@ -104,7 +107,8 @@ export function s2(ctx) {
     bubble.visible = send.visible = false;
     mom = ctx.add(adult("me", 0.85), dx, -0.75, 0.1);
     mom.userData.love();
-    tab.position.set(dx - (tall ? 0.72 : 0.85), -0.45, 0.6);
+    tab.position.set(...give);
+    tab.children[0].scale.setScalar(0.65);
     ctx.touch.add({ key: "me", obj: mom, r: 0.6, off: [0, 0.9, 0], label: "Mẹ", bob: false, tap: () => ctx.squash(mom, 0.15) });
     ctx.done();
   } else {

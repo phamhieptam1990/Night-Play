@@ -26,11 +26,21 @@ export function s1(ctx) {
   /* dọc: hai tầng kệ; ngang: một kệ dài */
   const spot = (i) => (!tall ? [(i - 3) * 0.86, 0.95, 0] : i < 4 ? [(i - 1.5) * 0.85, top, 0] : [(i - 5) * 1.0, mid, 0]);
   const shelf = (y, w) => ctx.add(shape((b) => b.box(0, -0.06, -0.05, w, 0.11, 0.55, "#c88a52", { r: 0.04 })), 0, y, 0);
-  if (tall) { shelf(top, 3.5); shelf(mid, 3.0); } else shelf(0.95, 6.1);
+  const shelves = tall ? [shelf(top, 3.5), shelf(mid, 3.0)] : [shelf(0.95, 6.1)];
   const bx = tall ? 0.88 : 1.55, by = -0.75;
   const ke = ctx.add(chest("#4cb2fa", { emblem: talk, lidless: true }), -bx, by, 0.35);
   const kin = ctx.add(chest("#8a6cf0", { locked: true }), bx, by, 0.35);
   const boxes = { ke, kin };
+  /* món kể được nhú lên khỏi hộp xanh: [lệch ngang, độ cao] */
+  const PEEK = { mau: [-0.32, 0.5], thu: [0.03, 0.55], choi: [0.34, 0.48] };
+  const peek = (o, key) => {
+    o.visible = true;
+    o.scale.setScalar(0.76);
+    o.rotation.z = -PEEK[key][0] * 0.5;
+    o.position.set(-bx + PEEK[key][0], by + PEEK[key][1] - (key === "mau" ? 0.1 : 0), 0.35);
+  };
+  /* hết đồ thì cất kệ trống */
+  const tidy = () => shelves.forEach((s) => (s.visible = false));
   for (const k of ["ke", "kin"]) {
     ctx.touch.add({ key: k, obj: boxes[k], r: 0.6, off: [0, 0.35, 0], label: k === "ke" ? "Hộp kể được" : "Hộp bí mật có khóa",
       target: true, bob: false,
@@ -39,11 +49,13 @@ export function s1(ctx) {
   let busy = false;
   const left = () => ITEMS.filter(([k]) => !st.in.includes(k));
   ITEMS.forEach(([key, secret, make, size, lift], i) => {
-    if (st.in.includes(key)) return;
+    const inside = st.in.includes(key);
+    if (inside && secret) return;
     const p = spot(i), inner = make();
     inner.scale.multiplyScalar(size * big);
     inner.position.y = lift * big;
     const o = ctx.add(group(inner), ...p);
+    if (inside) return peek(o, key);
     ctx.touch.add({ key, obj: o, r: 0.4, off: [0, 0.38, 0], label: TEN[key], pick: () => ctx.say("ten-" + key), async drop(to) {
       if (busy || (to !== "ke" && to !== "kin")) return false;
       busy = true;
@@ -55,14 +67,16 @@ export function s1(ctx) {
         if (secret) { kin.userData.lock(false); await ctx.tween(220, (k) => kin.userData.open(k)); }
         await ctx.fly(o, mouth, 420, 0.6);
         ctx.sfx.clack(true);
-        await ctx.tween(250, (k) => o.scale.setScalar(1 - 0.95 * k));
-        o.visible = false;
+        await ctx.tween(250, (k) => o.scale.setScalar(1 - (secret ? 0.95 : 0.24) * k));
+        if (secret) o.visible = false;
+        else peek(o, key);
         if (secret) { await ctx.tween(220, (k) => kin.userData.open(1 - k)); kin.userData.lock(true); }
         ctx.squash(box, 0.2);
         ctx.bit.mood("happy", 1200);
         ctx.say(secret ? "giukin" : "keduoc");
         busy = false;
         if (st.in.length < ITEMS.length) return true;
+        tidy();
         await ctx.voiceDone();
         ctx.done();
         return true;
@@ -88,7 +102,7 @@ export function s1(ctx) {
       return false;
     } });
   });
-  if (!left().length) ctx.done();
+  if (!left().length) { tidy(); ctx.done(); }
   ctx.say("s1");
   ctx.touch.hint(() => { const n = !busy && left()[0]; return n ? [n[0], n[1] ? "kin" : "ke"] : null; });
 }

@@ -3,26 +3,28 @@ import { group, panel } from "../core/world.js";
 import { tablet, CASE } from "../core/models-pc.js";
 import { roundButton } from "../core/models-more.js";
 import { heart } from "../core/draw2d.js";
-import { adult, card, miniSchool, envelope, doorWith, stool, pop, NAMES } from "../core/an-toan.js";
+import { adult, card, miniSchool, envelope, doorWith, stool, riser, pop, NAMES } from "../core/an-toan.js";
+import { faceDown } from "./canh-ke.js";
 import { hand, walkAway, talk, popup, swirl, gameScreen } from "../core/hinh-an-toan.js";
 
 const G = -0.75;
 
 export function s4(ctx) {
   const tall = ctx.portrait;
-  ctx.frame(tall ? [-1.75, G, -0.7, 1.75, 3.6, 1.0] : [-3.15, G, -0.7, 3.15, 2.4, 1.0], { yaw: 0, pitch: 0.24, lift: 0 }, true);
+  ctx.frame(tall ? [-1.75, G, -0.7, 1.75, 2.7, 1.2] : [-3.15, G, -0.7, 3.15, 2.4, 1.0], { yaw: 0, pitch: 0.24, lift: 0 }, true);
   const st = ctx.mem("s4", () => ({ met: [], told: null }));
   /* dọc: ông bà và cô giáo đứng bục sau, bố mẹ đứng trước */
+  const R = -0.05;
   const AT = tall
-    ? { ong: [-1.15, 1.55], ba: [0, 1.55], co: [1.15, 1.55], bo: [-0.65, G], me: [0.65, G] }
+    ? { ong: [-1.15, R, -0.3], ba: [0, R, -0.3], co: [1.15, R, -0.3], bo: [-0.65, G, 0.8], me: [0.65, G, 0.8] }
     : { ong: [-2.6, G], ba: [-1.45, G], me: [-0.3, G], bo: [0.85, G], co: [2.1, G] };
-  if (tall) ctx.add(stool(1.75, 1.55), 0, 0, -0.1);
+  if (tall) ctx.add(riser(3.5, R, -0.35), 0, 0, 0);
   if (!tall) ctx.add(miniSchool(), 2.85, G, -0.4).scale.setScalar(0.9);
   const men = {};
   let busy = false;
   const ids = Object.keys(AT);
   for (const k of ids) {
-    const m = ctx.add(adult(k, 0.66), AT[k][0], AT[k][1], 0.1);
+    const m = ctx.add(adult(k, 0.66), AT[k][0], AT[k][1], AT[k][2] ?? 0.1);
     men[k] = m;
     if (st.met.includes(k)) m.userData.love();
     ctx.touch.add({ key: k, obj: m, r: 0.5, off: [0, 0.65, 0], box: [0.98, 1.25], label: NAMES[k], target: true, bob: false, async tap() {
@@ -41,7 +43,7 @@ export function s4(ctx) {
     } });
   }
   let heartObj = null;
-  const hAt = tall ? [0, 3.0, 0.4] : [0.3, 1.8, 0.4];
+  const hAt = tall ? [0, 2.2, 0.4] : [0.3, 1.8, 0.4];
   function giveHeart() {
     heartObj = ctx.add(card(0.8, 0.8, (g, W) => heart(g, W / 2, W * 0.5, W * 0.4)), ...hAt);
     ctx.say("timdau");
@@ -50,7 +52,7 @@ export function s4(ctx) {
       if (!m) return false;
       st.told = to;
       ctx.touch.off("tim");
-      await ctx.fly(heartObj, [m.position.x, m.position.y + 1.45, 0.4], 420, 0.5);
+      await ctx.fly(heartObj, [m.position.x, m.position.y + 1.45, m.position.z + 0.3], 420, 0.5);
       ctx.say("dachon");
       ctx.burst();
       await ctx.voiceDone();
@@ -61,7 +63,7 @@ export function s4(ctx) {
   }
   if (st.told) {
     const m = men[st.told];
-    ctx.add(card(0.8, 0.8, (g, W) => heart(g, W / 2, W * 0.5, W * 0.4)), m.position.x, m.position.y + 1.45, 0.4);
+    ctx.add(card(0.8, 0.8, (g, W) => heart(g, W / 2, W * 0.5, W * 0.4)), m.position.x, m.position.y + 1.45, m.position.z + 0.3);
     ctx.done();
   } else if (st.met.length >= ids.length) giveHeart();
   if (!st.told && st.met.length < ids.length) ctx.say("s4");
@@ -78,16 +80,17 @@ const CASES = ["popup", "xoay", "thu"];
 
 export function s5(ctx) {
   const tall = ctx.portrait;
-  ctx.frame(tall ? [-1.75, G, -0.6, 1.75, 3.6, 1.2] : [-3.1, G, -0.6, 3.1, 2.5, 1.2], { yaw: 0, pitch: 0.24, lift: 0 }, true);
+  ctx.frame(tall ? [-1.75, G, -0.6, 1.75, 3.1, 1.2] : [-3.1, G, -0.6, 3.1, 2.5, 1.2], { yaw: 0, pitch: 0.24, lift: 0 }, true);
   const st = ctx.mem("s5", () => ({ n: 0, step: 0 }));
-  const tx = tall ? -0.6 : -1.3, ty = tall ? 1.4 : 0.55;
-  ctx.add(stool(0.7, ty), tx, 0, -0.3);
+  /* dọc: ba nút ở trên, bàn và cửa đứng sàn; ngang: nút dồn sang trái, chừa cửa cho mẹ bước ra */
+  const tx = tall ? -0.65 : -1.3, ty = tall ? 0.05 : 0.55;
+  ctx.add(stool(0.9, ty, undefined, 1.3), tx, 0, -0.3);
   const tab = ctx.add(group(tablet(CASE.green)), tx, ty, -0.3), model = tab.children[0];
   model.scale.setScalar(1.15);
   const mail = ctx.add(envelope("may", 0.75), tx + 0.1, ty + 1.0, 0.0);
-  const dw = doorWith(ctx, "me", tall ? 1.05 : 1.9, G, -0.4, tall ? 0.95 : 1.05);
+  const dw = doorWith(ctx, "me", tall ? 1.05 : 2.15, G, -0.4, tall ? 0.95 : 1.05);
   let busy = false, blink = 0, acc = 0;
-  const flip = (k) => { model.rotation.x = (Math.PI / 2) * k; model.position.y = 0.09 * k; model.position.z = -0.8 * k; mail.visible = k < 0.5 && CASES[st.n % 3] === "thu"; };
+  const flip = (k) => { faceDown(model, 1.44, 1.15, k); mail.visible = k < 0.5 && CASES[st.n % 3] === "thu"; };
   const paused = (g, W, H) => {
     g.fillStyle = "#c9d2e8"; g.fillRect(0, 0, W, H);
     hand(g, W / 2, H / 2, Math.min(W, H) * 0.8);
@@ -105,7 +108,7 @@ export function s5(ctx) {
     blink ^= 1;
     paint();
   });
-  const x = (i) => (i - 1) * (tall ? 1.13 : 1.5), y = tall ? -0.15 : -0.25, z = tall ? 0.9 : 0.75;
+  const x = (i) => (tall ? (i - 1) * 1.13 : -1.65 + i * 1.12), y = tall ? 2.55 : -0.2, z = tall ? 0.2 : 0.75;
   const stones = STEPS.map(([key, name, art, color], i) => {
     const b = ctx.add(roundButton((g, W, H) => art(g, W / 2, H / 2, Math.min(W, H) * 0.82), color, tall ? 0.46 : 0.45), x(i), y, z);
     const dot = panel(0.6, 0.18, (g, W, H) => {

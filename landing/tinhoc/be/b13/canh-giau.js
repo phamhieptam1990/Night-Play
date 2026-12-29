@@ -57,12 +57,15 @@ export function s5(ctx) {
     ctx.say("thay");
     ctx.sfx.win();
     r.bug(res.i);
-    await ctx.voiceDone();
+    /* câu đọc chạy song song với lúc sửa và đi tiếp: cả đoạn tìm bọ còn dưới 8 giây */
+    const told = ctx.voiceDone();
+    await ctx.sleep(800);
     if (!ctx.alive()) return;
     fixed = i;
     r.light(-1);
     lens.visible = false;
     await walk(ctx, { san, track, cells: cells(), row: r, speed: 0.6, from: res.i });
+    await told;
     if (!ctx.alive()) return;
     st.hid = null;
     st.found++;
