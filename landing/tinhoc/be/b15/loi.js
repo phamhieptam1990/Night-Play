@@ -22,7 +22,7 @@ export const LOI = {
   "tin-ong": ["Ông. Em kể cho ông được.", "Ông"],
   "tin-co": ["Cô giáo. Em kể cho cô được.", "Cô giáo"],
   timdau: ["Em kéo trái tim đến người em muốn kể đầu tiên nhé. Ai cũng được.", "Kể cho ai trước?"],
-  dachon: ["Chọn ai cũng được. Quan trọng là em kể ra.", "Kể ra là giỏi!"],
+  dachon: ["Chọn ai cũng được. Nếu người đó đang bận, em kể cho người khác nữa nhé.", "Kể ra là giỏi!"],
   s5: ["Mình tập ba bước. Dừng, rời ra, rồi kể. Em chạm lần lượt ba nút nhé.", "Dừng, rời ra, kể!"],
   "b-dung": ["Dừng.", "Dừng!"],
   "b-roi": ["Rời ra.", "Rời ra!"],
