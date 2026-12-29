@@ -6,6 +6,7 @@ import { mixer } from '../dd-audio.js';
 import { muted } from '../cine/cine-story.js';
 import { createReactUI } from './dd-react-ui.js';
 import { splitWarp } from './warp.js';
+import { prefs } from '../../../kham-pha/engine/js/kp-subs.js';
 
 const LOOK = { kind: 'look' };
 const REST = 1.5;   // trong phim: nghỉ tối thiểu sau mỗi phản ứng (giây)
@@ -72,7 +73,7 @@ export function initReact({ scene, species, narr, extras, cine, journal, root, s
     const act = next('film:' + sp.id, list);
     if (!reactor.play(target, act, voiceOf(sp, act))) return;
     filmFree = clock + (reduce() ? 2.4 : reactor.DUR[act.kind]) + REST;
-    if (act.text) cine.caption(() => ({ text: tr(act.text), trans: act.text[S.lang === 'vi' ? 'en' : 'vi'] }), 4.2);
+    if (act.text) cine.caption(() => ({ text: tr(act.text), trans: prefs.sub2 ? act.text[S.lang === 'vi' ? 'en' : 'vi'] : '' }), 4.2);
     ui.note();
   }
   function filmTap(x, y) {

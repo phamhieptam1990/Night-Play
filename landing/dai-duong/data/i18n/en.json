@@ -58,7 +58,7 @@
   "react": {"watch": "Watch film", "hello": "Say hello", "helloName": "Say hello to {name}", "note": "In the real sea, we only look, okay?"},
   "cine": {
    "subs": "Narration subtitles",
-   "sub2": "Second subtitle line (translation)",
+   "sub2": "Subtitles in two languages",
    "label": "Film about {name}",
    "back": "Back to the ocean",
    "info": "Info",

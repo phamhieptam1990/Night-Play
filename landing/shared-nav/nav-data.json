@@ -1193,23 +1193,6 @@
        "foot": true,
        "ic": "crown",
        "hidden": true
-      },
-      {
-       "id": "new",
-       "label": {
-        "vi": "Mới ra mắt",
-        "en": "What is new"
-       },
-       "desc": {
-        "vi": "Các game và tính năng mới nhất.",
-        "en": "The newest games and features."
-       },
-       "href": {
-        "vi": "/moi/",
-        "en": "/en/moi/"
-       },
-       "foot": true,
-       "ic": "spark"
       }
      ]
     }
@@ -1247,6 +1230,26 @@
      "en": "/subscribe.html"
     },
     "hidden": true
+   }
+  },
+  {
+   "type": "link",
+   "id": "new",
+   "match": [
+    "moi"
+   ],
+   "icon": "spark",
+   "label": {
+    "vi": "Mới",
+    "en": "New"
+   },
+   "short": {
+    "vi": "Mới",
+    "en": "New"
+   },
+   "href": {
+    "vi": "/moi/",
+    "en": "/en/moi/"
    }
   }
  ],

@@ -82,6 +82,8 @@ function serveStatic(req, res, pathname) {
   if (!inRoot || hidden) return notFound(res, rel);
   fs.readFile(file, (err, buf) => {
     if (err) return notFound(res, rel);
+    const home = /^[\\/]?landing[\\/](en[\\/])?index\.html$/.exec(path.relative(STATIC_ROOT, file));   // khối "Mới ra mắt" của trang chủ (bản build điền sẵn)
+    if (home) { try { buf = Buffer.from(require("../scripts/moi/home.js").fill(String(buf), home[1] ? "en" : "vi")); } catch (e) { console.warn("[dev] moi-home:", e.message); } }
     if (DEV && file.endsWith(".html")) {
       const tag = `<script>new EventSource("/__reload").onmessage=()=>location.reload()</script>`;
       buf = Buffer.from(String(buf).replace(/<\/body>/i, tag + "</body>"));

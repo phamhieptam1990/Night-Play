@@ -7,6 +7,8 @@ import { createCaption } from './tt-narrate-ui.js';
 import { split } from './tt-sentence.js';
 import { audioFetch } from './tt-audio-url.js';
 import { mocCau, phuDe, chayPhuDe, onDoi } from '../../giong-ke/giong-ke.js';
+import { prefs } from '../../kham-pha/engine/js/kp-subs.js';
+import { lichHai } from './tt-narrate-sub2.js';
 
 // now: mục đang kể/đang chờ kể (để đọc lại khi đổi giọng); onEnd: báo nút nghe thử khi tiếng dừng.
 const data = {}, heard = new Set((() => { try { return JSON.parse(sessionStorage.getItem('tt-heard') || '[]'); } catch { return []; } })());
@@ -43,12 +45,22 @@ async function play(item, tk) {
   const clip = b && item.file ? await loadClip(item.file, b) : null;
   if (tk !== token) return;
   const buf = clip?.buf, dur = buf ? buf.duration * 1000 : est(item.text);
+  const other = (await load(S.lang === 'vi' ? 'en' : 'vi'))[item.id]?.text || '';
+  if (tk !== token) return;
   const done = () => { if (tk !== token) return; cur?.subs?.(); cur = null; now = null; bus.duck(false); cap.hide(900); };
   let clock;
   if (buf && b.ctx.state === 'running') { const t0 = start(b, buf, item.id, done); clock = () => b.ctx.currentTime - t0; }
   else { const t0 = performance.now(); clock = () => (performance.now() - t0) / 1000; cur = { id: item.id, timer: setTimeout(done, dur) }; }   // không có mp3/âm: giữ phụ đề đủ lâu
-  if (!item.nocap) cur.subs = chayPhuDe(phuDe(item.text, dur, clip?.moc, chunks), clock, (p) => { if (tk === token) cap.show(p); });
+  if (item.nocap) return;
+  cur.again = () => {   // dựng lại lịch phụ đề (lúc bắt đầu, hoặc khi bật/tắt hai ngôn ngữ giữa chừng)
+    cur.subs?.();
+    const hai = prefs.sub2 && other ? lichHai(item.text, other, dur, clip?.moc, cap.el) : null;
+    const lich = hai ? hai.lich : phuDe(item.text, dur, clip?.moc, chunks);
+    cur.subs = chayPhuDe(lich, clock, (p, i) => { if (tk === token) cap.show(p, hai ? hai.dich[i] : ''); });
+  };
+  cur.again();
 }
+export const subsChanged = () => cur?.again?.();
 // Nghe thử một giọng trong Cài đặt (đúng giọng đó, không lùi, không phụ đề). Thay lời đang đọc. → 'phat' | 'thieu' | 'huy'
 export async function preview(giong, end) {
   stop(); const tk = token;

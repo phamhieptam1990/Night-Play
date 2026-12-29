@@ -1,5 +1,6 @@
 /* Sinh trang tin ra mắt TĨNH từ landing/moi/launches.json (một nguồn dữ liệu):
      /moi/  và  /en/moi/            danh sách (hero, lưới mục vừa ra mắt, dòng thời gian có bộ lọc)
+     / và /en/                      khối "Mới ra mắt" (moi/home.js điền vào giữa <!--moi-home:start/end-->)
      /moi/<id>/ và /en/moi/<id>/    trang riêng (chỉ khi type="game"/"app" hoặc page:true)
    Module: scripts/moi/{data,text,parts,shell,list,detail,seo}.js. CSS/JS: landing/lp/moi-*.css + moi.js.
    Nối vào scripts/build.js (gọi sau khi landing/* đã copy lên gốc dist) và điền <!--MOI--> trong dist/sitemap.xml; server/server.js gọi build() khi chạy dev.
@@ -8,7 +9,7 @@
 "use strict";
 const fs = require("fs"), path = require("path");
 const { T, ORIGIN, root, load, pageUrl } = require("./moi/data.js");
-const { doc } = require("./moi/shell.js"), LIST = require("./moi/list.js"), DETAIL = require("./moi/detail.js"), SEO = require("./moi/seo.js");
+const HOME = require("./moi/home.js"), { doc } = require("./moi/shell.js"), LIST = require("./moi/list.js"), DETAIL = require("./moi/detail.js"), SEO = require("./moi/seo.js");
 
 function listPage(L, l, today) {
   const t = T[l];
@@ -28,6 +29,9 @@ function build(dist) {
     const base = T[l].base.replace(/^\//, "");
     w(base, listPage(L, l, today));
     for (const x of L.filter((y) => y.page)) w(base + x.id, detailPage(L, x, l, today));
+  }
+  for (const [l, rel] of [["vi", "index.html"], ["en", "en/index.html"]]) {   // khối "Mới ra mắt" của trang chủ
+    const f = path.join(dist, rel); if (fs.existsSync(f)) fs.writeFileSync(f, HOME.fill(fs.readFileSync(f, "utf8"), l, L));
   }
   fs.rmSync(path.join(dist, "moi", "launches.json"), { force: true });   // nguồn dữ liệu, không cần công khai
   const sm = path.join(dist, "sitemap.xml");

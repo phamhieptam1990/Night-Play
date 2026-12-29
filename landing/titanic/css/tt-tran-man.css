@@ -1,6 +1,8 @@
 /* Titanic khi nút đang mờ (giong-ke/tran-man.css): phụ đề hạ sát mép dưới,
    canh giữa phần cảnh còn thấy (trừ bảng cạnh --pw). Xoay máy/đổi cửa sổ: thuần CSS. */
 html.pd-an .tt-ui .tt-sub { left: 16px; right: calc(var(--pw, 0px) + 16px); bottom: calc(var(--safe-b) + 16px); max-width: min(30em, calc(100% - var(--pw, 0px) - 32px)); }
+/* đứng nguyên trên thanh nút cho tới khi thanh mờ hẳn (.35s) rồi mới hạ; lúc nút hiện lại thì nhảy lên ngay */
+html.pd-an .tt-ui .tt-sub { transition: opacity .12s, bottom 0s linear .4s, left 0s linear .4s, right 0s linear .4s, max-width 0s linear .4s; }
 html.pd-an .tt-ui .tt-sub-x { position: absolute; right: 0; bottom: 100%; margin: 0; }
 html.pd-an .tt-ui .tt-vy-card { bottom: calc(var(--safe-b) + 16px); }
 .tt-ui[data-sheet="1"][data-panel="1"] .tt-sub { left: 16px; right: calc(var(--pw, 0px) + 16px); bottom: calc(var(--stack) + 6px); max-width: min(30em, calc(100% - var(--pw, 0px) - 32px)); }

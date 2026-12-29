@@ -40,7 +40,8 @@
   "hop": "Nhảy"
  },
  "settings": {
-  "themeNote": "Cảnh luôn là mặt cắt dưới đất; giao diện sáng/tối chỉ áp cho thẻ và thanh."
+  "themeNote": "Cảnh luôn là mặt cắt dưới đất; giao diện sáng/tối chỉ áp cho thẻ và thanh.",
+  "themeGlass": "Kính mờ"
  },
  "depth": {
   "slider": "Thanh độ sâu, kéo để đi xuống hoặc lên"

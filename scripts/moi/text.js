@@ -11,7 +11,7 @@ module.exports = {
     cats: { all: "Tất cả", explore: "Khám phá", learn: "Học", game: "Game", skin: "Giao diện" },
     fresh: "Mới", np: "Night Pass", detail: "Xem chi tiết", all: "Xem tất cả mục mới", facts: "Có gì trong lần ra mắt này", more: "Mục liên quan", about: "Giới thiệu",
       seen: "Mới từ lần bạn ghé trước", pause: "Dừng clip", resume: "Chạy clip",
-    freeNote: "Chơi miễn phí; Night Pass là gói tuỳ chọn.", pubAria: "Ngày ra mắt", tail: "Mới trên Night Play",
+    freeNote: "Dùng miễn phí; Night Pass là gói tuỳ chọn, chỉ mở thêm giao diện.", pubAria: "Ngày ra mắt", tail: "Mới trên Night Play",
     alt: (n) => "Ảnh chụp màn hình " + n, crumbHome: "Trang chủ", crumbNew: "Mới"
   },
   en: {
@@ -23,7 +23,7 @@ module.exports = {
     cats: { all: "All", explore: "Explore", learn: "Learn", game: "Games", skin: "Looks" },
     fresh: "New", np: "Night Pass", detail: "Read more", all: "See all releases", facts: "What is in this release", more: "Related releases", about: "About this release",
       seen: "New since your last visit", pause: "Pause clip", resume: "Play clip",
-    freeNote: "Free to play; Night Pass is an optional pass.", pubAria: "Release date", tail: "New on Night Play",
+    freeNote: "Free to use; Night Pass is an optional pass that only adds extra looks.", pubAria: "Release date", tail: "New on Night Play",
     alt: (n) => "Screenshot of " + n, crumbHome: "Home", crumbNew: "New"
   }
 };

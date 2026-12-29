@@ -54,7 +54,7 @@ function altByHreflang(lang) {
 export const doSearch = () => { if (fire('np:search', {})) import('./np-nav-overlay.js').then((m) => m.openSearch()); }; // tìm kiếm/sheet nạp lười khi mở lần đầu
 
 let nav = null, mega = null, phone = null, tcss = false;
-const api = () => ({ getLang, getTheme, setTheme, setLang, doSearch, glassOk, themeClick });
+const api = () => ({ active, getLang, getTheme, setTheme, setLang, doSearch, glassOk, themeClick });
 function themeClick(b) { if (glassOk()) import('./np-nav-theme.js').then((m) => m.openPicker(b, api())); else setTheme(getTheme() === 'dark' ? 'light' : 'dark'); }
 const isPhone = matchMedia('(max-width: 599px)');
 function bootPhone() { if (phone || !isPhone.matches || !R.classList.contains('np-pad')) return; phone = 0; import('./np-nav-phone.js').then((m) => { phone = m.initPhone(nav, api()); }); }
@@ -71,7 +71,7 @@ function measure() {
   nav.classList.remove('np-tight');
   const ul = nav.querySelector('.np-items'); // 6 nhãn không vừa một hàng thì chuyển sang chỉ icon + nhãn mục đang chọn
   if (ul) { // cần chỗ cho nhãn + (icon, đệm) mỗi mục; thanh trên (>=600) đo nhãn dài, điện thoại đo nhãn ngắn
-    const top = matchMedia('(min-width: 600px)').matches, need = [...ul.querySelectorAll(top ? '.np-lf' : '.np-ls')].reduce((a, e) => a + e.scrollWidth + (top ? 60 : 14), 0);
+    const top = matchMedia('(min-width: 600px)').matches, need = [...ul.querySelectorAll(top ? '.np-lf' : '.np-ls')].filter((e) => e.closest('li').offsetWidth).reduce((a, e) => a + e.scrollWidth + (top ? 60 : 14), 0);
     if (need > ul.clientWidth || ul.scrollWidth > ul.clientWidth + 1) nav.classList.add('np-tight');
   }
   if (!nav.classList.contains('np-dim')) R.style.setProperty('--np-h', nav.offsetHeight + 'px'); // thanh đáy thu gọn khi cuộn: giữ chiều cao chuẩn cho chỗ chừa

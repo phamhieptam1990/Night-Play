@@ -35,9 +35,14 @@
   .np-topbar .np-tb { min-width: 44px; height: 44px; padding: 0; }
   .np-topbar .np-tb-lang { grid-auto-flow: row; gap: 0; align-content: center; }
   .np-topbar .np-tb-lang svg { width: 17px; height: 17px; }
+  .np-topbar .np-tb-new { grid-auto-flow: column; gap: 4px; padding: 0 12px; border-radius: 22px; font-size: .8125rem; font-weight: 750; white-space: nowrap; text-shadow: none; }
+  .np-topbar .np-tb-new svg { width: 17px; height: 17px; }
+  .np-topbar .np-tb-new[aria-current] { color: var(--np-acc); border-color: currentColor; }
+  @media (max-width: 389px) { .np-topbar .np-tb-new { padding: 0 8px; } .np-topbar .np-tb-new svg { display: none; } }
   .np-topbar .np-lc { font-size: .6rem; font-weight: 750; line-height: 1; letter-spacing: .02em; }
   .np-topbar .np-brand { min-width: 0; flex: 0 1 auto; }
   @media (max-width: 359px) { .np-topbar .np-brand span { display: none; } }
+  .np-topbar .np-brand.np-notext span { display: none; }
   .np-topbar :focus-visible { outline: 2px solid var(--np-acc); outline-offset: 2px; }
   .np-topbar .np-tb-search .np-sl, .np-topbar .np-kb { display: none; }
 }

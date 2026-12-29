@@ -4,7 +4,7 @@ import DATA from './nav-data.js'; // SINH từ nav-data.json bởi scripts/build
 export const NAV = DATA.nav;
 export const FOOTER = DATA.footer;
 // Danh sách phẳng các trang (tìm kiếm, đổi ngôn ngữ): id = khoá icon của nhóm
-export const ITEMS = NAV.flatMap((m) => (m.type === 'menu' ? m.columns.flatMap((c) => c.items).filter((i) => !i.hidden).map((i) => ({ id: m.icon, name: i.label, short: i.label, href: i.href })) : [{ id: m.icon, name: m.label, short: m.short, href: m.href }])).filter((x, i, a) => a.findIndex((y) => y.href.vi === x.href.vi) === i);
+export const ITEMS = NAV.filter((m) => m.id !== 'new').flatMap((m) => (m.type === 'menu' ? m.columns.flatMap((c) => c.items).filter((i) => !i.hidden).map((i) => ({ id: m.icon, name: i.label, short: i.label, href: i.href })) : [{ id: m.icon, name: m.label, short: m.short, href: m.href }])).filter((x, i, a) => a.findIndex((y) => y.href.vi === x.href.vi) === i);
 export const HOME = { vi: '/', en: '/en/' };
 // Liên kết nhanh cho ô tìm kiếm (ngoài 5 mục chính). k = từ khoá thêm (không dấu cũng khớp).
 export const QUICK = [

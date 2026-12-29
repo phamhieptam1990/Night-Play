@@ -58,7 +58,7 @@
   "react": {"watch": "Xem phim", "hello": "Chào bạn ấy", "helloName": "Chào {name}", "note": "Ngoài biển thật, mình chỉ ngắm thôi nhé!"},
   "cine": {
    "subs": "Phụ đề lời kể",
-   "sub2": "Dòng phụ đề thứ 2 (bản dịch)",
+   "sub2": "Phụ đề hai ngôn ngữ",
    "label": "Phim về {name}",
    "back": "Về đại dương",
    "info": "Thông tin",

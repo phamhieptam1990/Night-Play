@@ -19,3 +19,7 @@ Kiểm: `NODE_PATH=... node scripts/cozygame/check-moi.js [--quick] [--shots=<di
 - [x] check-moi/clips tự xoá thư mục tạm của chính nó (cả khi SIGINT)
 - [ ] USER XEM: scratchpad moi2/cuoi-desktop.jpg, cuoi-mobile.jpg, cuoi-rieng.jpg. Chưa commit, chưa deploy
 - Chưa: trang riêng chưa có "3 ý chính kèm ảnh" (mới là thẻ chữ); chưa thử máy thật/Safari; fs4 375x553 nút hero/trang riêng nằm sau thanh đáy ở màn đầu (cuộn là thấy)
+
+## 29/12: trang Mới thuộc trang chủ (nhánh moi-phude)
+- "Mới" là mục menu cấp trang chủ (không còn trong Game); /moi/ sáng mục Mới. URL giữ nguyên.
+- Trang chủ có khối "Mới ra mắt" 4 mục (mỗi loại một mục mới nhất): `scripts/moi/home.js` + `landing/lp/home-new.css`, điền giữa `<!--moi-home:start/end-->` lúc build và ở server dev. Không sửa tay.

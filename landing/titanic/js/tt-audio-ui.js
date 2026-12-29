@@ -5,7 +5,8 @@ import { cells, group, switchRow } from './tt-cells.js';
 import { rerenderSheet } from './tt-sheet.js';
 import { ta } from './tt-audio-i18n.js';
 import { hopGiong, chuGiong } from '../../giong-ke/giong-ke-ui.js';
-import { preview, stopVoice } from './tt-narrate.js';
+import { preview, stopVoice, subsChanged } from './tt-narrate.js';
+import { prefs, savePrefs } from '../../kham-pha/engine/js/kp-subs.js';
 
 const slider = (label, key, sub) => {
   const id = 'tt-sl-' + key, out = h('span', { class: 'tt-sl-v', 'aria-hidden': 'true' }, Math.round((S[key] ?? 0) * 100) + ta('pct'));
@@ -22,4 +23,5 @@ const voiceGroup = () => {
 export const audioGroup = () => [group(ta('title'), cells(
   switchRow(ta('on'), S.audio !== false, () => { setSetting({ audio: S.audio === false }); rerenderSheet(); }, ta('onNote')),
   slider(ta('music'), 'vMusic', ta('musicNote')), slider(ta('sfx'), 'vSfx'), slider(ta('narr'), 'vNarr'),
-  switchRow(ta('narrOn'), S.narr !== false, () => { setSetting({ narr: S.narr === false }); rerenderSheet(); }, ta('narrOnNote')))), voiceGroup()];
+  switchRow(ta('narrOn'), S.narr !== false, () => { setSetting({ narr: S.narr === false }); rerenderSheet(); }, ta('narrOnNote')),
+  S.narr !== false ? switchRow(ta('sub2'), prefs.sub2, () => { savePrefs({ sub2: !prefs.sub2 }); subsChanged(); rerenderSheet(); }) : null)), voiceGroup()];
