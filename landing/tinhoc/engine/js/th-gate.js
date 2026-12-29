@@ -11,7 +11,7 @@
     /* màu nhấn + vật 3D + gợi mở chủ đề của từng lớp (gợi mở, không phải mục lục chính thức) */
     INFO = {
       1: ["#FF8A5B", "chip", "Nhà của Bit"],
-      3: ["#FBBF24", "chip", "Làm quen máy tính"], 4: ["#FB7185", "palette", "Soạn thảo và vẽ"], 5: ["#A3E635", "terminal", "Lập trình kéo-thả"],
+      3: ["#FBBF24", "chip", "Làm quen máy tính"], 4: ["#FB7185", "palette", "Soạn thảo và vẽ"], 5: ["#A3E635", "terminal", "Lập trình kéo\u2060-\u2060thả"],
       6: ["#34D399", "router", "Mạng và Internet"], 7: ["#2DD4BF", "shield", "An toàn mạng"], 8: ["#60A5FA", "palette", "Đồ họa"], 9: ["#A78BFA", "terminal", "Python cơ bản"],
       10: ["#22D3EE", "chip", "Máy tính, Python, Đồ họa"], 11: ["#F472B6", "router", "Dữ liệu và mạng"], 12: ["#FB923C", "compass", "Hướng nghiệp"],
     };
@@ -37,7 +37,7 @@
     var c = cls(g),
       s = stats(c),
       soon = !s.ready,
-      tag = soon ? "Sắp có" : s.ready + (s.total ? "/" + s.total : "") + " bài";
+      tag = soon ? "Sắp có" : s.ready + (s.total > s.ready ? "/" + s.total : "") + " bài";
     return h(
       "a",
       {

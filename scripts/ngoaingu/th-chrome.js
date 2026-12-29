@@ -27,11 +27,23 @@ function classPicker(o) {
     <div class="th-cls-pop"><a class="th-cls-all" href="${HOME}"${o.cls ? "" : ' aria-current="page"'}>${ic("grid")}Tất cả các lớp</a>${groups}</div></details>`;
 }
 
+const HOMELINK = `<a class="th-homel" href="/">${ic("home")}Trang chủ</a>`;
+/* cổng chọn lớp: menu chung của trang chủ (shared-nav) thay thanh riêng; chỉ giữ nút ☰ (theme-lang.js dựng: giao diện, cỡ chữ, bạn đồng hành...) */
+function miniHeader() {
+  return `<header class="top th-top th-mini">
+ <div class="bar">
+  <a class="brand th-brand" href="/" aria-label="Về trang chủ Night Play (Tin học · Học Vui)"></a>
+  <nav class="links ng-links" aria-label="Điều hướng Tin học">${HOMELINK}<a href="/hoc/">Học Vui</a><a href="/ngoaingu/">Ngoại Ngữ</a></nav>
+  <div class="tools"><button class="ico" id="themeBtn" type="button" aria-label="Đổi giao diện sáng/tối">${MOON}</button></div>
+ </div>
+</header>`;
+}
+
 function header(o) {
   return `<header class="top th-top">
  <div class="wrap bar">
   <a class="brand th-brand" href="/" aria-label="Về trang chủ Night Play (Tin học · Học Vui)"><img src="/ngoaingu/assets/rp/cyber-fox-head.svg" width="38" height="38" alt=""><span class="th-bn"><b>Tin học</b><small>Học Vui</small></span></a>
-  <nav class="links ng-links" aria-label="Điều hướng Tin học"><a href="/hoc/">Học Vui</a><a href="/ngoaingu/">Ngoại Ngữ</a><a href="${HOME}"${o.cls ? "" : ' aria-current="page" class="cur"'}>Chọn lớp</a></nav>
+  <nav class="links ng-links" aria-label="Điều hướng Tin học">${HOMELINK}<a href="/hoc/">Học Vui</a><a href="/ngoaingu/">Ngoại Ngữ</a><a href="${HOME}"${o.cls ? "" : ' aria-current="page" class="cur"'}>Chọn lớp</a></nav>
   <div class="tools">
    ${classPicker(o)}
    <button class="ico" id="themeBtn" type="button" aria-label="Đổi giao diện sáng/tối">${MOON}</button>
@@ -48,7 +60,7 @@ function footer(o) {
   return `<footer class="foot th-foot">
  <div class="wrap th-frow">
   <div class="th-fl"><a class="brand th-brand" href="/" aria-label="Về trang chủ Night Play (Tin học · Học Vui)"><img src="/ngoaingu/assets/rp/cyber-fox-head.svg" width="34" height="34" alt=""><span class="th-bn"><b>Tin học</b><small>Học Vui</small></span></a>
-   <p class="copy">&copy; <span id="yr">2026</span> Học Vui · Tin học lớp 1, 3 đến 12</p></div>
+   <p class="copy">&copy; <span id="yr">2026</span> Học Vui · Tin học lớp 1 và 3–12</p></div>
   <p class="bct-foot"><a href="https://online.gov.vn/nen-tang/b8cbe783-cdb4-45c1-ab08-80acf4fb7079" target="_blank" rel="noopener" title="Đã thông báo Bộ Công Thương"><img src="https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaThongBao.png" alt="Đã thông báo Bộ Công Thương" width="97" height="36" loading="lazy"></a></p>
   <details class="th-fmenu"><summary aria-label="Liên kết và thông tin">${ic("dots")}</summary>
    <div class="th-fpop">
@@ -59,4 +71,4 @@ function footer(o) {
 </footer>`;
 }
 
-module.exports = { header, footer };
+module.exports = { header, miniHeader, footer };

@@ -22,4 +22,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8124
 HOST = sys.argv[2] if len(sys.argv) > 2 else "127.0.0.1"
-http.server.ThreadingHTTPServer((HOST, PORT), Handler).serve_forever()
+class Server(http.server.ThreadingHTTPServer):
+    request_queue_size = 128  # robot mở 4 trang cùng lúc: hàng đợi mặc định (5) làm rớt kết nối
+
+
+Server((HOST, PORT), Handler).serve_forever()

@@ -176,6 +176,8 @@ async function open(browser, { w, h, fontSize, theme, dir, storage = {} }) {
         const small = Math.min((a[2] - a[0]) * (a[3] - a[1]), (b[2] - b[0]) * (b[3] - b[1]));
         if (w > 6 && h > 6 && w * h > small * 0.18) out.push(`che nhau ${shapes[i].key} / ${shapes[j].key} ${Math.round((100 * w * h) / small)}%`);
       }
+      /* sàn ở y = -0.75: không vật chạm nào được thấp hơn (lệch cho phép 5 mm) */
+      for (const l of window.__be?.touch?.lows?.() || []) if (l.y < -0.755) out.push(`sàn cắt ${l.key} ${Math.round((-0.75 - l.y) * 100)}cm`);
       const d = document.documentElement;
       if (d.scrollWidth > innerWidth + 1 || d.scrollHeight > innerHeight + 1) out.push(`cuộn ${d.scrollWidth}x${d.scrollHeight}`);
       const c = document.querySelector("#cap");

@@ -1,5 +1,6 @@
 /* Vật chạm: nút trong suốt bám theo vật 3D (≥ 64px). Kéo-thả hút gần; chạm-rồi-chạm luôn thay được kéo; bàn tay chỉ sau 4 giây đứng yên. */
 import { THREE, group } from "./world.js";
+import { FLOOR } from "./phong.js";
 import { el } from "../../luot/core/ui.js";
 import { sfx } from "../../luot/core/sound.js";
 import { fly, ease, tween } from "../../luot/core/kit-nha-may.js";
@@ -187,11 +188,39 @@ export function createTouch(world) {
     return out;
   }
 
+  /* đáy thật của một vật (bỏ bóng và phần trong suốt) */
+  const B = new THREE.Box3(), M = new THREE.Box3();
+  function bottom(obj) {
+    obj.updateWorldMatrix(true, true);
+    B.makeEmpty();
+    obj.traverseVisible((o) => { if (o.isMesh && !o.material.transparent) B.union(M.setFromObject(o, true)); });
+    return B.min.y;
+  }
+  /* gốc của nhiều mô hình nằm ở tâm nên đáy lún dưới sàn vài phân: nhấc HÌNH bên trong (không đổi vị trí vật, các chuyển động vẫn đúng chỗ) */
+  function lift(obj) {
+    const d = FLOOR - bottom(obj);
+    if (!(d > 0.003 && d < 0.15)) return;
+    const a = obj.worldToLocal(new THREE.Vector3()), up = obj.worldToLocal(new THREE.Vector3(0, d, 0)).sub(a);
+    if (obj.isMesh) obj.geometry.translate(up.x, up.y, up.z);
+    for (const c of obj.children) c.position.add(up);
+  }
+  /* robot kiểm: không vật chạm nào bị sàn cắt; vật đang nhún đo ở dáng nghỉ */
+  function lows() {
+    return [...items.values()].map((it) => {
+      const now = it.obj.scale.clone();
+      if (it.bob || it.bobbed) it.obj.scale.copy(it.base);
+      const y = bottom(it.obj);
+      it.obj.scale.copy(now);
+      return { key: it.key, y };
+    });
+  }
+
   return {
     /* o: { key, obj, label, r (bán kính thế giới), off [x,y,z] tâm chạm trong toạ độ vật, tap(), drop(khoáĐích) => false thì bay về,
        target: true nhận thả, move(điểm) kéo tự do, bob: tự nhún } */
     add(o) {
       const it = { r: 0.6, off: [0, 0, 0], bob: true, ...o };
+      lift(it.obj);
       it.home = [it.obj.position.x, it.obj.position.y, it.obj.position.z];
       it.base = it.obj.scale.clone();
       it.el = el("button", { type: "button", class: "hot", "aria-label": it.label, "data-k": it.key });
@@ -220,6 +249,7 @@ export function createTouch(world) {
     rest() { lastTouch = performance.now(); hand.hidden = true; },
     screen: (k) => (items.has(k) ? screen(items.get(k)) : null),
     shapes,
+    lows,
   };
 }
 /* nhóm bọc để vật vừa nhún (nhóm ngoài) vừa có hoạt hình riêng (nhóm trong) */

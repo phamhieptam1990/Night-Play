@@ -45,7 +45,7 @@ export function s3(ctx) {
   ctx.bit.visible = false;
   const st = ctx.mem("s3", () => ({ on: [], done: false }));
   const S = tall ? 0.85 : 0.88;
-  const at = tall ? [0, 0.62, -0.4] : [0, G, 0];
+  const at = tall ? [0, 0.62, -0.4] : [0, G + 0.035, 0]; /* đi ủng thì đế thấp hơn chân Bit: nâng để sàn không cắt ủng */
   if (tall) ctx.add(shape((b) => b.cyl(0, 0, 0, 1.05, 1.15, 0.3, "#c88a52", { seg: 30 })), 0, 0.47, -0.4);
   if (tall) ctx.add(shape((b) => b.cyl(0, 0, 0, 0.16, 0.2, 1.2, "#b07a46", { seg: 12 })), 0, -0.2, -0.45);
   const me = sceneBit(ctx, S);

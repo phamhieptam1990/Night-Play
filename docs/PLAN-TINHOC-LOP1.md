@@ -67,8 +67,8 @@ Robot đi hết 5 cảnh, gồm nhánh chọn lệch: 375x553, 414x896, 896x414,
 - [x] P3 b06, b07, b08 (chờ mp3)
 - [x] P4 b09, b10, b11 (chờ mp3)
 - [x] P5 b12, b13
-- [ ] P6 b14, b15, b16
-- [ ] P7 Quét lại giọng (0 câu còn giọng máy), danh sách R2, trang Mới + ảnh thật, cổng cuối cả lớp
+- [x] P6 b14, b15, b16 (đủ mp3 trên R2)
+- [x] P7 Quét lại giọng (0 câu còn giọng máy), danh sách R2, trang Mới + ảnh thật, cổng cuối cả lớp (+ menu trang chủ cho Tin học); chưa commit/deploy, xem STATE
 **Giọng mp3 BẮT BUỘC (user nhắc 27/12):** mỗi đợt P1-P6, Opus duyệt lời xong thì sinh mp3 ngay cho mọi câu trong loi.js và Góc bố mẹ
 (giọng Mỹ Duyên, scripts/learn/voice-gen.py + voice-index.js), kiểm thiếu/lỗi rồi đẩy R2. Đợt chưa đủ mp3 thì chưa tích xong. Không kickstart tts khi đang sinh.
 Commit/push/deploy khi user yêu cầu.

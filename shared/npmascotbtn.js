@@ -27,6 +27,14 @@
   }
   addEventListener("message", function (e) { if (e.origin !== location.origin || !e.data || e.data.np !== 1 || e.data.type !== "mc-close") return; closeOverlay(); });
   addEventListener("keydown", function (e) { if (e.key === "Escape") closeOverlay(); });
+  /* vẽ svg linh vật (skin đang dùng) vào nút; không ra markup thì không đặt data-art (giữ dấu chân) */
+  function paint(b) {
+    try {
+      if (!window.NPArt || !NPArt.markup) return;
+      var skin = (window.NPMascot2 && NPMascot2.getSkin ? NPMascot2.getSkin(gid) : "default") || "default", mk = NPArt.markup(gid, skin, 34);
+      if (mk) { b.innerHTML = '<span class="npmcAv">' + mk + "</span>"; b.setAttribute("data-art", "1"); }
+    } catch (e) {}
+  }
   function sync() {
     var t = top(), b = document.getElementById(ID);
     if (!t || !window.NPBadges || !NPBadges.entry(gid)) { if (b) b.remove(); return; }
@@ -37,9 +45,8 @@
       b.addEventListener("click", function () { openOverlay(); });
       if (ref && ref.parentNode === t) t.insertBefore(b, ref); else t.appendChild(b);
     }
-    /* icon = chính linh vật của game (skin đang dùng) trong vòng gradient; chưa tải được thì giữ dấu chân */
-    try { if (window.NPArt && NPArt.preload && !b.__pl) { b.__pl = 1; NPArt.preload([gid]).then(function () { b.__pl = 0; b.removeAttribute("data-try"); if (!b.getAttribute("data-art")) { b.setAttribute("data-try", "1"); sync(); } }); }
-      if (window.NPArt && NPArt.markup && !b.getAttribute("data-art") && b.getAttribute("data-try")) { var mk = NPArt.markup(gid, (window.NPMascot2 && NPMascot2.getSkin ? NPMascot2.getSkin(gid) : "default") || "default", 34); if (mk) { b.innerHTML = '<span class="npmcAv">' + mk + "</span>"; b.setAttribute("data-art", "1"); } } } catch (e) {}
+    /* icon = chính linh vật của game (skin đang dùng); chưa có svg thì giữ dấu chân, setInterval sẽ thử lại */
+    try { if (window.NPArt && NPArt.preload && !b.getAttribute("data-art") && !b.__pl) { b.__pl = 1; NPArt.preload([gid]).then(function () { b.__pl = 0; if (!b.getAttribute("data-art")) paint(b); }); } } catch (e) {}
     var lab = vi() ? "Linh vật & skin" : "Mascot & skins"; if (b.getAttribute("aria-label") !== lab) { b.setAttribute("aria-label", lab); b.title = lab; }
   }
   if (!document.getElementById("npMcCss")) { var st = document.createElement("style"); st.id = "npMcCss"; st.textContent = "html:root #npMcBtn,html:root .top #npMcBtn.ib{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;border-radius:0!important;overflow:visible!important}#npMcBtn .npmcAv{display:grid;place-items:center;width:100%;height:100%;border-radius:0;overflow:visible;background:none}#npMcBtn .npmcAv svg{width:128%!important;height:128%!important;max-width:none!important;display:block;filter:none}#npMcBtn:active{transform:scale(.94)}"; (document.head || document.documentElement).appendChild(st); }

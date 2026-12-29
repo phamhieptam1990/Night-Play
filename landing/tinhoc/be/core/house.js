@@ -32,7 +32,7 @@ back.addEventListener("click", (e) => {
   if (history.state?.in) history.back();
   else { history.replaceState(null, "", location.pathname); route(); }
 });
-document.body.append(back, button("parent", "Góc bố mẹ", "parent", () => parentSheet("Góc bố mẹ", BOME, "Tin học lớp 1: chương trình làm quen do Học Vui biên soạn.")));
+document.body.append(back, button("parent", "Góc bố mẹ", "parent", () => parentSheet("Góc bố mẹ", BOME, "Tin học lớp 1: chương trình làm quen do Học Vui biên soạn.", true)));
 const note = Object.assign(document.createElement("p"), { className: "note", textContent: "Chương trình làm quen do Học Vui biên soạn" });
 document.body.append(note);
 

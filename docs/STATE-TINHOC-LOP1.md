@@ -1,6 +1,8 @@
 # STATE Tin học lớp 1 (nhánh tinhoc-lop1, worktree /Users/lap60775/a4b/game-tinhoc1)
-**28/12 tối: DỪNG vì sắp hết quota. b01-b13 xong hẳn (đủ mp3). b14-b16 xong mã, cổng ĐẠT, đã commit; Opus CHƯA duyệt, CHƯA mp3. Chưa push, chưa deploy, chưa thử iPhone 11 thật.**
-LÀM TIẾP: 1) chạy check-inclusive b12, b13 (chưa chạy sau việc A); xét các chỗ chưa ưng: b13 cảnh 5 Bit tìm bọ còn khoảng 9-10 giây (ước), b14 cảnh 1 xong thì kệ trống, b15 cảnh 2 và 5 máy úp giống tấm phẳng, b16 cảnh 5 đồ nhỏ ở 375x553; 2) Opus duyệt ảnh (/Users/lap60775/a4b/luu-phien-24-12/tinhoc1-p6/) và đọc TỪNG câu b14, b15 loi.js (không dọa, "em không có lỗi", không dạy giấu bố mẹ); 3) commit; 4) mp3 b14-b16: export TTS_KEY từ plist, voice-collect-be.js, voice-gen.py <csv>, tải R2, tải ngược so md5, voice-collect-be.js --gop, commit; 5) P7. Mỗi lúc một agent.
+**29/12: P6, P7 xong mã (đủ mp3 trên R2), CHƯA commit, push, deploy; chưa thử iPhone 11 thật.**
+LÀM TIẾP (khi user bảo deploy): 1) commit; 2) deploy kèm `bash scripts/learn/voice-r2-put.sh index.json` (index.json trên R2 thiếu 173 khoá lớp 1; repo là tập chứa đủ của R2, nếu main thêm giọng mới thì gộp trước); 3) bump sw.js; 4) thử iPhone 11.
+CỔNG 29/12: walk đạt (b09 đã sửa ủng, 20/20); contrast, config, build, check-moi đạt; inclusive lớp 10 còn 4 P2; `scripts/cozygame/check.js` KHÔNG chạy xong (hết giờ ở game đầu bao-nhieu-giay, chạy trên bản game-deploy cũng vậy).
+P7 đã làm: nhấc hình vật lún sàn (core/touch.js lift, lib.js kiểm sàn), trang Mới tin-hoc-lop-1, nhãn "lớp 1 và 3–12", /tinhoc/ dùng menu chung (css/th-nav.css), trang lớp có Trang chủ (th-home), sitemap lop-1, serve-tinhoc hàng đợi 128.
 Đọc docs/PLAN-TINHOC-LOP1.md + docs/TINHOC-BE-KIT.md. Mục 7 của kế hoạch là danh sách việc.
 ## P1 XONG (27/12), chờ Opus duyệt ảnh; chưa commit
 - [x] A mở lớp 1 ở khung (lop-1/config.js, build-tinhoc, cổng chọn lớp, đường tắt /tinhoc1, check-tinhoc-*)

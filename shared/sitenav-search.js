@@ -5,7 +5,7 @@
   var d = document, EN = SN.EN, li = EN ? 1 : 0, box = SN.find, inp = box.querySelector("input"), res = box.querySelector(".sn-res");
   var FIXED = [
     ["Khám Phá Vũ Trụ", "Explore the Universe", "/vu-tru/", "/en/vu-tru/", "vu tru space universe"], ["Học Vui (lớp 1–5)", "Learn for kids (grades 1–5)", "/hoc/", "/en/hoc/", "hoc vui toan tieng viet lop 1 2 3 4 5 learn math"],
-    ["Ngoại Ngữ (AI luyện nói)", "Languages (AI speaking)", "/ngoaingu/", "/en/ngoaingu/", "ngoai ngu tieng anh nhat han english japanese korean ai"], ["Tin học (lớp 3–12)", "Computing (grades 3–12)", "/tinhoc/", "/tinhoc/", "tin hoc lap trinh computer coding"],
+    ["Ngoại Ngữ (AI luyện nói)", "Languages (AI speaking)", "/ngoaingu/", "/en/ngoaingu/", "ngoai ngu tieng anh nhat han english japanese korean ai"], ["Tin học (lớp 1 và 3–12)", "Computing (grades 1 and 3–12)", "/tinhoc/", "/tinhoc/", "tin hoc lap trinh computer coding"],
     ["Tất cả game", "All games", "/play/", "/play/", "game choi play"], ["Pop Play (cho bé)", "Pop Play (kids)", "/popplay/", "/popplay/", "pop play be kids"], ["Night Play (cho người lớn)", "Night Play (adults)", "/cozyplay/", "/cozyplay/", "night play cozy nguoi lon"],
     ["Trang mới", "What's new", "/moi/", "/en/moi/", "moi new"], ["Night Pass", "Night Pass", "/subscribe.html", "/subscribe.html", "night pass goi subscribe"], ["Chính sách bảo mật", "Privacy policy", "/privacy.html", "/privacy.html", "bao mat privacy"]
   ].map(function (r) { return { t: r[li], k: norm(r[li] + " " + r[4]), h: r[2 + li], s: EN ? "Page" : "Trang" }; });

@@ -1,5 +1,53 @@
 [
   {
+    "id": "tin-hoc-lop-1",
+    "cat": "learn",
+    "date": "2026-12-29",
+    "type": "app",
+    "group": "app",
+    "name": {
+      "vi": "Tin học lớp 1: Nhà của Bit",
+      "en": "Computing Grade 1: Bit's House"
+    },
+    "tagline": {
+      "vi": "16 bài trong một căn nhà 3D cho bé 6–7 tuổi: nghe giọng đọc là chơi được, chưa cần biết đọc.",
+      "en": "16 lessons in a 3D house for ages 6–7: a voice explains everything, so no reading is needed (in Vietnamese)."
+    },
+    "body": {
+      "vi": "Đây là chương trình làm quen do Học Vui tự soạn: chương trình của Bộ Giáo dục bắt đầu môn Tin học từ lớp 3, nên lớp 1 không có sách giáo khoa. Mỗi phòng trong nhà là một chủ đề: chiếc máy tính của em, bàn tay khéo với chuột, bàn phím và vẽ, ra lệnh cho robot ngoài vườn, và bé an toàn khi dùng máy. Bé chạm, kéo, thả theo giọng đọc; chọn lệch thì thử lại, không chấm điểm. Học xong một bài, một món đồ xuất hiện trong nhà; có góc bố mẹ ở từng bài và giấy khen in ra được.",
+      "en": "This is an introduction written by Hoc Vui: Vietnam's national curriculum starts computing in Grade 3, so there is no official Grade 1 textbook. Each room is a topic: my computer, clever hands with the mouse, keyboard and drawing, giving orders to a garden robot, and staying safe. Children tap, drag and drop while a Vietnamese voice guides them; a wrong choice just means trying again, with no scores. Each finished lesson adds an object to the house, and there is a parents' corner in every lesson and a printable certificate."
+    },
+    "facts": {
+      "vi": [
+        "16 bài, 4 chủ đề, mỗi bài 5 cảnh ngắn",
+        "Giọng đọc tiếng Việt: chưa biết đọc vẫn chơi được",
+        "Góc bố mẹ và giấy khen in ra được",
+        "Chương trình làm quen do Học Vui tự soạn; miễn phí"
+      ],
+      "en": [
+        "16 lessons, 4 topics, 5 short scenes each",
+        "Vietnamese voice-over: no reading needed",
+        "Parents' corner and a printable certificate",
+        "Hoc Vui's own introduction course; free"
+      ]
+    },
+    "image": "/moi/img/tin-hoc-lop-1.webp",
+    "wide": "/moi/img/wide/tin-hoc-lop-1.webp",
+    "og": "/moi/img/og-tin-hoc-lop-1.png",
+    "cta": {
+      "href": "/tinhoc/lop-1/",
+      "label": {
+        "vi": "Vào nhà của Bit",
+        "en": "Visit Bit's house"
+      }
+    },
+    "nightPass": false,
+    "page": true,
+    "shot": {
+      "url": "/tinhoc/lop-1/"
+    }
+  },
+  {
     "id": "kham-pha-long-dat",
     "date": "2026-12-24",
     "type": "app",

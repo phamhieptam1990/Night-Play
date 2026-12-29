@@ -5,11 +5,12 @@
    KHÔNG sửa tay HTML sinh ra. Phần riêng: tin-hoc/engine/{css,js,widgets,img} dùng chung, tin-hoc/lop-N/{config.js,intro.js,lessons/,img/} theo lớp. Widget/CSS widget tải theo config.widgets. */
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const chrome = require("./th-chrome.js");
+const { shellHead, shellBody } = require("../build-nav-shell");
 const root = path.join(__dirname, "..", "..");
 const TH = path.join(root, "landing/tinhoc");
 const src = fs.readFileSync(path.join(root, "landing/ngoaingu/cong-cu/index.html"), "utf8");
 const E = "/tinhoc/engine/", BASE = "/tinhoc/", GRADES = [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
-const CSS = ["th-base", "th-lab", "th-play", "th-learn", "th-learn-fx", "th-pro", "th-open", "th-fx", "th-w-common", "th-w-common-2", "@wcss", "th-iso", "th-motion", "th-ui", "th-dark", "th-color", "th-glass", "th-planets", "th-desk-fx", "th-big", "th-stage", "th-cine", "th-shape", "th-hue", "th-list", "th-gate", "th-gate-feat", "th-age-teen", "th-age-mid", "th-age-kid", "th-chrome", "th-sheet", "th-dial", "th-settings"];
+const CSS = ["th-base", "th-lab", "th-play", "th-learn", "th-learn-fx", "th-pro", "th-open", "th-fx", "th-w-common", "th-w-common-2", "@wcss", "th-iso", "th-motion", "th-ui", "th-dark", "th-color", "th-glass", "th-planets", "th-desk-fx", "th-big", "th-stage", "th-cine", "th-shape", "th-hue", "th-list", "th-gate", "th-gate-feat", "th-age-teen", "th-age-mid", "th-age-kid", "th-chrome", "th-sheet", "th-dial", "th-settings", "th-home"];
 const WCSS = { vecedit: "th-w-vec", cells: "th-w-cells", color: "th-w-color", reveal: "th-w-info", timeline: "th-w-info", calc: "th-w-calc", stepguide: "th-w-calc", truth: "th-w-truth", pipe: "th-w-pipe", units: "th-w-pipe", bits: "th-w-bits", divide2: "th-w-bits", binadd: "th-w-bits", shapes: "th-w-shapes", star: "th-w-shapes", sortmatch: "th-w-sort", "quiz-pick": "th-w-sort", keyboard: "th-w-input", mouse: "th-w-input", maze: "th-w-maze", pyrun: "th-w-py", trace: "th-w-py", wire: "th-w-wire", catch: "th-w-catch", assemble: "th-w-asm", netsim: "th-w-net", slidefx: "th-w-fx", flow: "th-w-flow", varroom: "th-w-var", story: "th-w-story" };
 /* JS phụ nạp TRƯỚC widget (bộ thông dịch Python dùng chung cho pyrun + trace) */
 const WJS = { vecedit: ["th-vec-ui", "th-vec-nodes"], truth: ["th-truth-draw"], pyrun: ["th-py-lex", "th-py-fstr", "th-py-parse", "th-py-lib", "th-py-built", "th-py-eval", "th-py-hl", "th-py-ui"], trace: ["th-py-lex", "th-py-fstr", "th-py-parse", "th-py-lib", "th-py-built", "th-py-eval", "th-py-hl", "th-py-ui"] };
@@ -57,14 +58,15 @@ function page(o) {
   const robots = o.noindex ? '<meta name="robots" content="noindex,follow">\n' : "";
   head += `\n${own}\n${robots}<meta property="og:title" content="${esc(o.ogTitle)}"><meta property="og:description" content="${esc(o.desc)}">\n`;
   const co = { cls: o.cls, grade: o.cls ? +o.cls.replace(/\D/g, "") : null, copyright: o.copyright, classes: GRADES.map((g) => ({ g, id: "lop-" + g, ready: !!(cfgs[g].READY || []).length })) };
-  const hdr = chrome.header(co), ftr = chrome.footer(co);
+  if (o.gate) head += `<link rel="stylesheet" href="/shared-nav/np-nav.css">\n<link rel="stylesheet" href="${E}css/th-nav.css">\n${shellHead("tinhoc")}\n`;
+  const hdr = o.gate ? shellBody("vi", "tinhoc").trim() + "\n" + chrome.miniHeader() : chrome.header(co), ftr = chrome.footer(co);
   const js = ["th-icons", "th-core", "th-select", ...(o.cfgs || []).map((p) => "@" + p), "th-data", "th-progress", "th-fx", "th-sfx", "th-music-scenes", "th-music-synth", "th-music", "th-motion", "th-infos", "th-objects", "th-planets-a", "th-planets-b", "th-planets", "th-lab-pos", "th-map-zoom", "th-age",
-    ...(o.cls ? ["th-lab", "th-open", "th-stage", "th-memo", "th-ask", "th-play", "th-learn", "th-app", "th-desk-fx"] : ["th-gate"]), "th-chrome", "th-sheet", "th-dial", "th-settings"];
+    ...(o.cls ? ["th-lab", "th-open", "th-stage", "th-memo", "th-ask", "th-play", "th-learn", "th-app", "th-desk-fx"] : ["th-gate"]), "th-chrome", "th-sheet", "th-dial", "th-settings", "th-home"];
   const tags = js.map((f) => (f[0] === "@" ? `<script src="${BASE}${f.slice(1)}"></script>` : `<script src="${E}js/${f}.js"></script>`));
   const wjs = [...new Set((o.widgets || []).flatMap((w) => WJS[w] || []))].map((f) => `<script src="${E}js/${f}.js"></script>`);
   const wt = wjs.concat((o.widgets || []).map((w) => `<script src="${E}widgets/${w}.js"></script>`));
   return `${head}</head>
-<body data-lang="vi" class="vp thpg">
+<body data-lang="vi" class="vp thpg${o.gate ? " th-gatepg" : ""}">
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
 ${hdr}
 <main id="main">
@@ -101,8 +103,8 @@ for (const g of want) {
   fs.writeFileSync(path.join(d, "index.html"), html);
 }
 /* cổng chọn lớp: nạp cấu hình của mọi lớp (nhỏ) để đếm bài */
-const gate = page({ profile: "teen", widgets: [], short: "Tin học", url: BASE, title: "Tin học lớp 1, 3 đến 12 tương tác: chọn lớp | Học Vui Ngoại Ngữ",
-  desc: "Học Tin học lớp 3 đến 12 qua hình động và thao tác chạm; lớp 1 là chương trình làm quen do Học Vui biên soạn. Chọn lớp để bắt đầu.", ogTitle: "Tin học tương tác lớp 1, 3 đến 12",
+const gate = page({ gate: true, profile: "teen", widgets: [], short: "Tin học", url: BASE, title: "Tin học lớp 1 và 3–12 tương tác: chọn lớp | Học Vui Ngoại Ngữ",
+  desc: "Học Tin học lớp 1 và 3–12 qua hình động và thao tác chạm; lớp 1 là chương trình làm quen do Học Vui biên soạn. Chọn lớp để bắt đầu.", ogTitle: "Tin học tương tác lớp 1 và 3–12",
   cfgs: GRADES.map((g) => `lop-${g}/config.js`), crumb: '<a href="/hoc/">Học Vui</a> / Tin học', h1: "Tin học tương tác, chọn lớp",
   lead: "Chọn lớp của em để vào Phòng Lab và các bài học.", copyright: "Nội dung diễn đạt lại theo chương trình Tin học; hình minh họa tự vẽ. Tham khảo: SGK Tin học – Kết nối tri thức với cuộc sống." });
 fs.writeFileSync(path.join(TH, "index.html"), gate);

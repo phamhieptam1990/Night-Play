@@ -742,8 +742,8 @@
       {
        "id": "th",
        "label": {
-        "vi": "Tin học lớp 3–12",
-        "en": "Computing, grades 3–12"
+        "vi": "Tin học lớp 1 và 3–12",
+        "en": "Computing, grades 1 and 3–12"
        },
        "desc": {
         "vi": "Bài học tương tác chạy ngay trên trình duyệt, mở dần theo lớp. Chỉ có tiếng Việt.",
@@ -754,8 +754,8 @@
         "en": "/tinhoc/"
        },
        "badge": {
-        "vi": "Lớp 3–12",
-        "en": "Grades 3–12"
+        "vi": "Lớp 1 và 3–12",
+        "en": "Grades 1 and 3–12"
        },
        "foot": true,
        "ic": "tinhoc"
@@ -774,8 +774,8 @@
      "en": "Learn every day through play"
     },
     "sub": {
-     "vi": "Lớp 1–5 và Tin học lớp 3–12",
-     "en": "Grades 1–5 and computing for grades 3–12"
+     "vi": "Lớp 1–5, Tin học lớp 1 và 3–12",
+     "en": "Grades 1–5 and computing for grades 1 and 3–12"
     },
     "href": {
      "vi": "/hoc/",

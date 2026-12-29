@@ -1,0 +1,35 @@
+/* Cổng chọn lớp /tinhoc/ dùng menu chung của trang chủ (shared-nav): chừa chỗ cho thanh của nó, thanh riêng chỉ còn nút ☰ nổi ở góc. */
+:root:root body.th-gatepg .top.th-mini { position: absolute; top: calc(var(--np-top, 64px) + 10px); right: 16px; left: auto; width: auto; z-index: 18; background: none; border: 0; box-shadow: none; padding: 0;
+  -webkit-backdrop-filter: none; backdrop-filter: none; }
+:root:root body.th-gatepg .top.th-mini::before, :root:root body.th-gatepg .top.th-mini::after { content: none; }
+:root:root body.th-gatepg .top.th-mini .bar { min-height: 0; height: auto; padding: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.th-gatepg .top.th-mini .brand, .th-gatepg .top.th-mini .ng-links:not(.open) { display: none; }
+@media (max-width: 600px) {
+  :root:root body.th-gatepg .top.th-mini { display: none; }
+  /* khung một màn = màn trừ thanh đỉnh và thanh đáy của menu chung */
+  body.th-gatepg .th-app { height: calc((100dvh - var(--np-top, 52px) - var(--np-h, 64px) - 34px) / var(--ng-fs, 1)); }
+  html.np-pad .th-gatepg #m-dict-btn, html.np-pad body.th-gatepg #m-dict-btn { bottom: calc(var(--np-stack, 70px) + 14px + env(safe-area-inset-bottom, 0px)); }
+}
+/* máy hơi thấp (667): thẻ lớp đang mở đổi bố cục một hàng để vẫn gọn trong một màn */
+@media (max-width: 600px) and (max-height: 700px) and (min-height: 601px) {
+  body.th-gatepg .th-gate:not(.th-glist) { gap: 4px; }
+  body.th-gatepg .th-gate:not(.th-glist) .th-gfeat { grid-template-columns: 56px minmax(0, 1fr) auto; }
+  body.th-gatepg .th-gate:not(.th-glist) .th-gfeat .th-gart { width: 56px; height: 56px; }
+  body.th-gatepg .th-gate:not(.th-glist) .th-gfeat .th-gimg { width: 48px; height: 48px; }
+  body.th-gatepg .th-gate:not(.th-glist) .th-gbtn { grid-column: 3; grid-row: 1 / span 2; margin: 0; padding: 0 12px; }
+  body.th-gatepg .th-gate:not(.th-glist) .th-gbody { gap: 6px; }
+}
+/* máy rất thấp (thanh địa chỉ iPhone, 553): cuộn cả trang thay vì ép nén; thanh đáy đã có đệm ở body */
+@media (max-width: 600px) and (max-height: 600px) {
+  body.th-gatepg .th-app { height: auto; }
+  body.th-gatepg .th-gate { position: static; }
+  body.th-gatepg .th-gate .th-gbody { overflow: visible; }
+  body.th-gatepg .th-gate .th-ggrp { flex: none; }
+  body.th-gatepg .th-gate:not(.th-glist) .th-grow { flex: none; grid-auto-rows: 104px; }
+}
+/* máy hơi thấp mà chữ to (danh sách dọc): vùng cuộn lồng bên trong quá thấp nên cho cả trang cuộn */
+@media (max-width: 600px) and (max-height: 700px) {
+  body.th-gatepg .th-app:has(> .th-gate.th-glist) { height: auto; }
+  body.th-gatepg .th-gate.th-glist { position: static; }
+  body.th-gatepg .th-gate.th-glist .th-gbody { overflow: visible; flex: none; }
+}

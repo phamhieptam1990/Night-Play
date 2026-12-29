@@ -43,7 +43,7 @@ export function dots(n) {
 }
 
 /* tờ cho bố mẹ: parts = [[tiêu đề, chữ]] */
-export function parentSheet(title, parts, foot) {
+export function parentSheet(title, parts, foot, home) {
   if ($(".scrim")) return;
   hush();
   const back = document.activeElement;
@@ -56,7 +56,10 @@ export function parentSheet(title, parts, foot) {
   paint();
   const box = el("div", { class: "sheet", role: "dialog", "aria-modal": "true", "aria-label": title }, [el("header", {}, [el("h2", { text: title }), x])]);
   parts.forEach(([h, p]) => box.append(el("h3", { text: h }), el("p", { text: p })));
-  box.append(mute, el("small", { text: foot || "Chương trình làm quen do Học Vui biên soạn." }));
+  box.append(mute);
+  /* chỉ căn nhà có lối về trang chủ (người lớn bấm); trong bài học không thêm menu */
+  if (home) box.append(el("a", { class: "pill", href: "/", "data-k": "trangchu", text: "Về Trang chủ" }));
+  box.append(el("small", { text: foot || "Chương trình làm quen do Học Vui biên soạn." }));
   const scrim = el("div", { class: "scrim" }, [box]);
   scrim.addEventListener("click", (e) => { if (e.target === scrim) close(); });
   addEventListener("keydown", esc);
