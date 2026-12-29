@@ -6,7 +6,7 @@ const out = path.join(__dirname, "..", "..", "landing", "tinhoc", "engine", "img
 const ICONS = {
   theme: ["sun", "#FFD166", "#F59E0B"], focus: ["focus-2", "#5EE6D8", "#14A394"], buddy: ["mood-smile", "#B79BFF", "#6D4DFF"],
   fontsize: ["text-size", "#7DD3FC", "#2563EB"], age: ["school", "#FDBA74", "#EA580C"], settings: ["settings", "#A5B4FC", "#4F46E5"],
-  classes: ["layout-grid", "#67E8F9", "#0891B2"], hocvui: ["home", "#86EFAC", "#16A34A"], lang: ["world", "#F9A8D4", "#DB2777"],
+  classes: ["layout-grid", "#67E8F9", "#0891B2"], hocvui: ["puzzle", "#86EFAC", "#16A34A"], lang: ["world", "#F9A8D4", "#DB2777"],
   lab: ["cube", "#7DD3FC", "#0284C7"], play: ["player-play", "#FDE68A", "#D97706"], book: ["book", "#C4B5FD", "#7C3AED"], palette: ["palette", "#F9A8D4", "#E11D48"],
   chat: ["message-circle", "#99F6E4", "#0D9488"], easy: ["eye", "#BEF264", "#65A30D"],
 };

@@ -58,7 +58,7 @@ export function parentSheet(title, parts, foot, home) {
   parts.forEach(([h, p]) => box.append(el("h3", { text: h }), el("p", { text: p })));
   box.append(mute);
   /* chỉ căn nhà có lối về trang chủ (người lớn bấm); trong bài học không thêm menu */
-  if (home) box.append(el("a", { class: "pill", href: "/", "data-k": "trangchu", text: "Về Trang chủ" }));
+  if (home) box.append(el("a", { class: "pill", href: "/", "data-k": "trangchu", text: "Về Trang chủ" }), el("a", { class: "pill", href: "/gop-y/", "data-k": "gopy", text: "Góp ý cho Học Vui" }));
   box.append(el("small", { text: foot || "Chương trình làm quen do Học Vui biên soạn." }));
   const scrim = el("div", { class: "scrim" }, [box]);
   scrim.addEventListener("click", (e) => { if (e.target === scrim) close(); });

@@ -27,7 +27,7 @@ function classPicker(o) {
     <div class="th-cls-pop"><a class="th-cls-all" href="${HOME}"${o.cls ? "" : ' aria-current="page"'}>${ic("grid")}Tất cả các lớp</a>${groups}</div></details>`;
 }
 
-const HOMELINK = `<a class="th-homel" href="/">${ic("home")}Trang chủ</a>`;
+const HOMELINK = `<a href="/">Trang chủ</a>`;
 /* cổng chọn lớp: menu chung của trang chủ (shared-nav) thay thanh riêng; chỉ giữ nút ☰ (theme-lang.js dựng: giao diện, cỡ chữ, bạn đồng hành...) */
 function miniHeader() {
   return `<header class="top th-top th-mini">

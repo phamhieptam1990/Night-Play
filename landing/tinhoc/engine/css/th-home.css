@@ -1,5 +1,4 @@
 /* Lối về trang chủ của trang lớp Tin học: link trong thanh trên (>=601px) và nút ngôi nhà trong nội dung (điện thoại). */
-.top .ng-links .th-homel { display: inline-flex; align-items: center; gap: 6px; }
 .th-home { display: none; }
 @media (max-width: 600px) {
   .th-home { flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px; margin-right: 8px; border-radius: 50%; color: var(--ink);
