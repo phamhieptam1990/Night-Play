@@ -152,6 +152,16 @@
       });
       xpop.appendChild(t2);
     }
+    /* thứ tự luôn pt, fs, ag, set ngay trước mục đổi ngôn ngữ (cả khi nút gốc hay "Chế độ tập trung" tới lộn xộn); đúng chỗ thì không đụng DOM */
+    var sortExtra = function (host) {
+      var ref = host.querySelector(".ng-mi-lang,.m-set,.m-menu-foot");
+      for (var i = extra.length - 1; i >= 0; i--) {
+        var el = host.querySelector(".ng-mi-" + extra[i][1]);
+        if (!el) continue;
+        if (el.nextElementSibling !== ref) host.insertBefore(el, ref);
+        ref = el;
+      }
+    };
     var addExtra = function () {
       extra.forEach(function (x) {
         var src = d.getElementById(x[0]);
@@ -170,17 +180,45 @@
           host.insertBefore(b, host.querySelector(".ng-mi-lang") || null);
         });
       });
+      sortExtra(nav);
+      sortExtra(xpop);
     };
     [200, 500, 1200].forEach(function (ms) {
       setTimeout(addExtra, ms);
     });
+    addEventListener("load", addExtra);
+    /* nút gốc tới muộn (mạng chậm) mà menu đang mở: vẫn thêm mục. Gộp bằng cờ; ngắt khi đủ mục hoặc sau 15 giây */
+    if (window.MutationObserver) {
+      var queued = false,
+        mo = new MutationObserver(function () {
+          if (queued) return;
+          queued = true;
+          setTimeout(function () {
+            queued = false;
+            addExtra();
+            if (nav.querySelectorAll(".ng-mi-pt,.ng-mi-fs,.ng-mi-ag,.ng-mi-set").length === extra.length) mo.disconnect();
+          }, 0);
+        });
+      mo.observe(d.body, { childList: true, subtree: true });
+      setTimeout(function () {
+        mo.disconnect();
+      }, 15000);
+    }
+    var isOpen = function () {
+      return nav.classList.contains("open") || xpop.classList.contains("open");
+    };
     var setMenu = function (o) {
+      if (o) addExtra();
       var navfit = root.classList.contains("ng-navfit");
       nav.classList.toggle("open", o && !navfit);
       xpop.classList.toggle("open", o && navfit);
       btn.setAttribute("aria-expanded", o ? "true" : "false");
     };
+    var lastW = window.innerWidth;
     var fit = function () {
+      /* bề ngang không đổi (font-size.js tự phát "resize" khi dựng nút, font tải xong) thì giữ menu đang mở */
+      var keep = isOpen() && window.innerWidth === lastW;
+      lastW = window.innerWidth;
       root.classList.remove("ng-navfit");
       setMenu(false);
       nav.classList.add("measure");
@@ -188,6 +226,7 @@
         room = bar.clientWidth - parseFloat(getComputedStyle(bar).paddingLeft) * 2;
       nav.classList.remove("measure");
       root.classList.toggle("ng-navfit", need <= room);
+      if (keep) setMenu(true);
     };
     var t0 = 0;
     addEventListener("resize", function () {
