@@ -1,0 +1,16 @@
+{"voice":"am_michael","lang":"en-us","speed":0.965,
+ "body":[
+  {"seg":1,"chunks":["Your stomach can","digest meat."]},
+  {"seg":1,"chunks":["And your stomach","is made of meat."]},
+  {"seg":2,"chunks":["So why doesn't it","digest itself?"]},
+  {"seg":3,"chunks":["It makes acid."]},
+  {"seg":3,"chunks":["And the acid","switches on an enzyme","that cuts protein apart."]},
+  {"seg":4,"chunks":["But the wall wears","a thick coat of mucus,","loaded with bicarbonate."]},
+  {"seg":4,"chunks":["Acid that sinks in","gets neutralized."]},
+  {"seg":5,"chunks":["Underneath,","the cells are sealed","tightly together."]},
+  {"seg":6,"chunks":["And even that","isn't enough."],"gap":0.6},
+  {"seg":6,"chunks":["So you grow","a new surface","every three to six days."]},
+  {"seg":7,"chunks":["When the shield fails,","acid eats into the wall."]},
+  {"seg":7,"chunks":["That's an ulcer."]},
+  {"seg":7,"chunks":["But right now,","it's holding…"]}
+ ]}

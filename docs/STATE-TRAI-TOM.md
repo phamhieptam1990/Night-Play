@@ -12,7 +12,7 @@ Còn lại, theo thứ tự:
 6. [x] Opus xem ảnh 1–4, rồi kiểm tổng: build.js, check.js mọi trang, --trang=mau, check-re-chuot.js 4 bộ, test-tinh.js, chữ 130%.
 7. [x] DEPLOY: commit CHỈ phần trại tôm (landing/tomgionghuyhoang, scripts/tomgiong, docs/*TRAI-TOM*, scripts/build.js, feedback-inject.js, seo-pages.js). tom-giong đang THIẾU 3 commit của main: gộp vào main mới nhất ở worktree /Users/lap60775/a4b/game-deploy, nâng sw.js cao hơn v1081, npm run build, node scripts/check-worker-bundle.js phải ✓, push main, npx wrangler deploy (Node ≥20). dist không được có thu-3d.html. Kiểm nightplay.vn/tomgionghuyhoang/ ra 200, noindex, trang chủ nightplay và game vẫn chạy.
 8. KHÔNG kèm 4 khu động vật (nhánh daiduong), user dặn 25/12.
-Nếu agent cũ đã mất thì giao agent Sonnet mới, mỗi mục 1–4 xem thật trên trang trước vì có thể đã xong một phần. Bản sao lưu: /Users/lap60775/a4b/luu-phien-25-12-tom/ (tệp nén cả phần trại tôm + script chụp).
+Nếu agent cũ đã mất thì giao agent Sonnet mới, mỗi mục 1–4 xem thật trên trang trước vì có thể đã xong một phần. Bản sao lưu 25/12 đã xoá ngày 30/12, mã nằm trong git.
 Chờ user/trại: thử video trên iPhone thật; có thêm bộ "Sáng" không; phiếu xét nghiệm; trại duyệt số kỹ thuật, 5 hình bệnh, nội dung video.
 
 
@@ -121,3 +121,5 @@ C. Trước khi báo xong hẳn: check.js mọi trang × mọi cỡ, 4 màu, ch�
 - 25/12 Máy user chính xác: iPhone 11, iOS 17.0.3.
 - 25/12 khuya: XONG con tôm giật + thau (Opus đo lại: máy tính khung dài nhất 320 → 97 ms, điện thoại giả lập 841 → 252 ms lúc mở; ảnh nen/tom-intro.jpg, thau-moi.jpg đã duyệt). Đã commit ở tom-giong, CHƯA deploy: chờ user gật, rồi thử iPhone 11 thật.
 - 26/12 sáng: ĐÃ DEPLOY bản hết giật (main c63319bc, sw v1083). Còn chờ user thử trên iPhone 11.
+
+**30/12/2026: đã xoá các worktree game-tom, game-tinhoc, game-tinhoc1, game-giong, game-moi-phude (đều đã gộp main và lên web; nhánh git vẫn còn). Làm tiếp thì tạo worktree mới từ main; tệp giọng tiếng Việt riêng cất ở /Users/lap60775/a4b/luu-phien-24-12/giong-giu-lai/.**

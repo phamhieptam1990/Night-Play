@@ -1,4 +1,4 @@
-// Dòng thời gian trailer Bầu Trời (BPM 96). Chữ theo dữ liệu trang: 39 loài (23 ở Việt Nam), 12 mô hình 3D thật, 5 tầng 0–11.300 m, chế độ Bay như chim. Cảnh 3D ghi "dựng 3D".
+// Dòng thời gian trailer Bầu Trời (BPM 96). Chữ theo dữ liệu trang: 39 loài (23 ở Việt Nam), 5 tầng 0–11.300 m, chế độ Bay như chim. Cảnh 3D ghi "dựng 3D".
 const BPM = 96, B = 60 / BPM, XF = 0.3;
 const SCENES = [
   { id: 'cloud', beats: 6, use: [0.0, 4.2], xf: 'fade', items: [{ t0: 0.2, t1: 3.3, kicker: 'Tầng giữa · 500 m · dựng 3D', lines: ['Lơ lửng giữa', 'mây'], sub: '39 loài · 5 tầng độ cao', bottom: 0.79, b45: 0.96 }] },

@@ -1,0 +1,15 @@
+{"voice":"am_michael","lang":"en-us","speed":0.9,
+ "body":[
+  {"seg":1,"chunks":["Something is living","on your face."]},
+  {"seg":1,"chunks":["Right now."],"gap":0.3},
+  {"seg":2,"chunks":["Face mites."],"gap":0.35},
+  {"seg":2,"chunks":["About a third of","a millimeter long,","tucked beside","your hairs."]},
+  {"seg":3,"chunks":["They eat the oil","your skin makes."],"gap":0.3},
+  {"seg":4,"chunks":["At night,","they wake up,","and crawl","from pore to pore,","looking for a mate."],"gap":0.4},
+  {"seg":5,"chunks":["They even run","on melatonin."],"gap":0.3},
+  {"seg":5,"chunks":["Yours."],"gap":0.35},
+  {"seg":6,"chunks":["You probably got them","from your mother,","around birth."],"gap":0.8},
+  {"seg":7,"chunks":["Nearly every adult","has them."],"gap":0.35},
+  {"seg":7,"chunks":["They're usually harmless."],"gap":0.2},
+  {"seg":7,"chunks":["And they're still there…"],"gap":0.3}
+ ]}

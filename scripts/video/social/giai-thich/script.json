@@ -1,0 +1,16 @@
+{"voice":"am_michael","lang":"en-us","speed":1.08,
+ "intro":[
+  {"chunks":["Your throat is completely blocked."]},
+  {"chunks":["You can't breathe."],"gap":0.14},
+  {"chunks":["But there's a way","your body can still","get oxygen."],"gap":0.32}
+ ],
+ "body":[
+  {"seg":2,"chunks":["Normally, air goes in","through your nose,","down your throat,","and into your lungs."]},
+  {"seg":3,"chunks":["Block that path,","and even healthy lungs","get nothing."]},
+  {"seg":4,"chunks":["So doctors make a small opening","in the front of the neck,","straight into the windpipe."]},
+  {"seg":5,"chunks":["A short tube keeps it open,"]},
+  {"seg":5,"chunks":["and air skips the blockage."],"gap":0.5},
+  {"seg":6,"chunks":["The catch?","Air now misses the voice box,","so talking is hard."]},
+  {"seg":6,"chunks":["Once the swelling eases,","a special valve can help","bring the voice back."],"gap":0.3},
+  {"seg":7,"chunks":["And once it's no longer needed,","the tube can often come out."]}
+ ]}

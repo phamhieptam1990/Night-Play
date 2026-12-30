@@ -1,0 +1,16 @@
+{"voice":"am_michael","lang":"en-us","speed":0.98,
+ "body":[
+  {"seg":1,"chunks":["You cut your finger."]},
+  {"seg":1,"chunks":["A few minutes later,","the bleeding just stops."]},
+  {"seg":2,"chunks":["Nobody patched it."]},
+  {"seg":2,"chunks":["Your blood built something."]},
+  {"seg":3,"chunks":["First, the broken blood vessel","squeezes itself narrow."]},
+  {"seg":4,"chunks":["Then platelets, tiny pieces of cells,","turn spiky and sticky."]},
+  {"seg":4,"chunks":["They plug the gap,","and call in more."]},
+  {"seg":5,"chunks":["But that plug is only temporary."]},
+  {"seg":5,"chunks":["It needs a net."]},
+  {"seg":6,"chunks":["Here's the strange part."],"gap":0.5},
+  {"seg":6,"chunks":["The net was in your blood","all along, dissolved."]},
+  {"seg":6,"chunks":["Now it turns into threads,","traps blood cells,","and pulls tight."]},
+  {"seg":7,"chunks":["So the net","for your next cut","is already flowing through you…"]}
+ ]}

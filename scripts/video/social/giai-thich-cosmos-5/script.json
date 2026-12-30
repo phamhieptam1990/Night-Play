@@ -1,0 +1,141 @@
+{
+ "voice": "am_michael",
+ "lang": "en-us",
+ "speed": 0.93,
+ "body": [
+  {
+   "seg": 1,
+   "gap": 0.05,
+   "chunks": [
+    "Strap on",
+    "a pair of wings."
+   ]
+  },
+  {
+   "seg": 1,
+   "gap": 0.2,
+   "chunks": [
+    "Flap your arms."
+   ]
+  },
+  {
+   "seg": 1,
+   "gap": 0.2,
+   "chunks": [
+    "And you might",
+    "actually fly."
+   ]
+  },
+  {
+   "seg": 2,
+   "gap": 0.3,
+   "chunks": [
+    "Not on Earth."
+   ]
+  },
+  {
+   "seg": 2,
+   "gap": 0.18,
+   "chunks": [
+    "On Titan,",
+    "a moon of Saturn."
+   ]
+  },
+  {
+   "seg": 3,
+   "gap": 0.28,
+   "chunks": [
+    "You'd weigh",
+    "less than a fifth",
+    "of what you",
+    "weigh now."
+   ]
+  },
+  {
+   "seg": 3,
+   "gap": 0.16,
+   "chunks": [
+    "And the air is",
+    "thicker than ours."
+   ]
+  },
+  {
+   "seg": 4,
+   "gap": 0.3,
+   "chunks": [
+    "But dress warm."
+   ]
+  },
+  {
+   "seg": 4,
+   "gap": 0.16,
+   "chunks": [
+    "It's almost",
+    "three hundred degrees",
+    "below zero."
+   ]
+  },
+  {
+   "seg": 5,
+   "gap": 0.3,
+   "chunks": [
+    "Below you,",
+    "rivers and lakes."
+   ]
+  },
+  {
+   "seg": 5,
+   "gap": 0.18,
+   "chunks": [
+    "Not water."
+   ]
+  },
+  {
+   "seg": 5,
+   "gap": 0.16,
+   "chunks": [
+    "Liquid methane."
+   ]
+  },
+  {
+   "seg": 6,
+   "gap": 0.3,
+   "chunks": [
+    "Even the rain",
+    "falls in slow motion."
+   ]
+  },
+  {
+   "seg": 7,
+   "gap": 0.65,
+   "chunks": [
+    "And NASA",
+    "is building",
+    "a flying robot",
+    "to go there."
+   ]
+  },
+  {
+   "seg": 7,
+   "gap": 0.18,
+   "chunks": [
+    "It could launch",
+    "in 2028."
+   ],
+   "say": [
+    "It could launch",
+    "in twenty twenty-eight."
+   ]
+  },
+  {
+   "seg": 8,
+   "gap": 0.3,
+   "chunks": [
+    "So one day,",
+    "someone could stand",
+    "on that cliff,",
+    "and…"
+   ]
+  }
+ ]
+}

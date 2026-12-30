@@ -1,0 +1,119 @@
+{
+ "voice": "am_michael",
+ "lang": "en-us",
+ "speed": 0.935,
+ "body": [
+  {
+   "seg": 1,
+   "chunks": [
+    "Tonight you'll fall asleep,",
+    "and forget to breathe."
+   ]
+  },
+  {
+   "seg": 1,
+   "chunks": [
+    "You'll breathe anyway."
+   ],
+   "gap": 0.25
+  },
+  {
+   "seg": 2,
+   "chunks": [
+    "Deep in your brainstem,",
+    "a small group of cells",
+    "keeps the rhythm."
+   ],
+   "gap": 0.35
+  },
+  {
+   "seg": 3,
+   "chunks": [
+    "Each pulse runs down",
+    "to your diaphragm."
+   ],
+   "gap": 0.35
+  },
+  {
+   "seg": 3,
+   "chunks": [
+    "It pulls."
+   ],
+   "gap": 0.2
+  },
+  {
+   "seg": 3,
+   "chunks": [
+    "Air rushes in."
+   ],
+   "gap": 0.2
+  },
+  {
+   "seg": 4,
+   "chunks": [
+    "And it listens",
+    "to your blood."
+   ],
+   "gap": 0.35
+  },
+  {
+   "seg": 4,
+   "chunks": [
+    "When carbon dioxide rises,",
+    "it tells you",
+    "to breathe more."
+   ]
+  },
+  {
+   "seg": 5,
+   "chunks": [
+    "Then you start to dream."
+   ],
+   "gap": 0.65
+  },
+  {
+   "seg": 5,
+   "chunks": [
+    "Most of your muscles",
+    "are paralyzed."
+   ]
+  },
+  {
+   "seg": 5,
+   "chunks": [
+    "Your arms."
+   ],
+   "gap": 0.25
+  },
+  {
+   "seg": 5,
+   "chunks": [
+    "Your legs."
+   ],
+   "gap": 0.3
+  },
+  {
+   "seg": 5,
+   "chunks": [
+    "But not the ones",
+    "that breathe."
+   ],
+   "gap": 0.3
+  },
+  {
+   "seg": 6,
+   "chunks": [
+    "All night,",
+    "thousands of breaths."
+   ],
+   "gap": 0.4
+  },
+  {
+   "seg": 6,
+   "chunks": [
+    "And you won't",
+    "remember one\u2026"
+   ]
+  }
+ ]
+}

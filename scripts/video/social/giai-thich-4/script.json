@@ -1,0 +1,88 @@
+{
+ "voice": "am_michael",
+ "lang": "en-us",
+ "speed": 1.12,
+ "body": [
+  {
+   "seg": 1,
+   "chunks": [
+    "This germ",
+    "just got inside you."
+   ]
+  },
+  {
+   "seg": 2,
+   "chunks": [
+    "And something",
+    "is already hunting it."
+   ],
+   "gap": 0.2
+  },
+  {
+   "seg": 3,
+   "chunks": [
+    "A white blood cell."
+   ],
+   "gap": 0.2
+  },
+  {
+   "seg": 3,
+   "chunks": [
+    "It can't see."
+   ],
+   "gap": 0.12
+  },
+  {
+   "seg": 3,
+   "chunks": [
+    "It follows",
+    "a chemical trail."
+   ],
+   "gap": 0.12
+  },
+  {
+   "seg": 4,
+   "chunks": [
+    "Cornered."
+   ],
+   "gap": 3.8
+  },
+  {
+   "seg": 4,
+   "chunks": [
+    "Swallowed whole."
+   ],
+   "gap": 0.5
+  },
+  {
+   "seg": 5,
+   "chunks": [
+    "It may be",
+    "gone by tomorrow."
+   ],
+   "gap": 0.2
+  },
+  {
+   "seg": 5,
+   "chunks": [
+    "Your body makes",
+    "billions more every day."
+   ],
+   "gap": 0.14
+  },
+  {
+   "seg": 6,
+   "chunks": [
+    "Good."
+   ],
+   "gap": 0.14
+  },
+  {
+   "seg": 6,
+   "chunks": [
+    "Because\u2026"
+   ],
+   "gap": 0.15
+  }
+ ]
+}

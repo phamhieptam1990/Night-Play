@@ -1,0 +1,16 @@
+{"voice":"am_michael","lang":"en-us","speed":1.03,
+ "body":[
+  {"seg":1,"chunks":["Up to a million bacteria","live on this tiny patch","of your skin."]},
+  {"seg":2,"chunks":["You can't feel them."]},
+  {"seg":2,"chunks":["But you've definitely","smelled them."]},
+  {"seg":3,"chunks":["Zoom in, and your skin","becomes a landscape."]},
+  {"seg":3,"chunks":["They settle in its folds,","and deep inside its pores."]},
+  {"seg":4,"chunks":["Most are harmless."]},
+  {"seg":4,"chunks":["And some fight for you,","making natural antibiotics","that kill dangerous germs."]},
+  {"seg":5,"chunks":["Then you start to sweat."]},
+  {"seg":5,"chunks":["And for some of them,","that's dinner."]},
+  {"seg":6,"chunks":["But here's the twist."],"gap":0.55},
+  {"seg":6,"chunks":["Fresh sweat","has almost no smell."]},
+  {"seg":6,"chunks":["The stink appears","when bacteria break it down."]},
+  {"seg":7,"chunks":["So, what's really living","on your skin?"]}
+ ]}

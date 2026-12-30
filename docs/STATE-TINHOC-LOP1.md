@@ -84,3 +84,5 @@ Opus duyệt P4 (27/12). MP3 b01-b11 + căn nhà ĐỦ trên R2 (342 câu: 336 t
   nha (17/20 do máy chủ thử rớt kết nối; 3 ca đó chạy lại đạt), xoay 8/8, có tiếng 4/4, b01-b12 375x553+896x414 24/24; contrast, fs-squeeze, inclusive P1:0 P2:0
   b12-b16; config, build-tinhoc
 - Ảnh duyệt: /Users/lap60775/a4b/luu-phien-24-12/tinhoc1-p7/
+
+**30/12/2026: đã xoá các worktree game-tom, game-tinhoc, game-tinhoc1, game-giong, game-moi-phude (đều đã gộp main và lên web; nhánh git vẫn còn). Làm tiếp thì tạo worktree mới từ main; tệp giọng tiếng Việt riêng cất ở /Users/lap60775/a4b/luu-phien-24-12/giong-giu-lai/.**

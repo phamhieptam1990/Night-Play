@@ -1,0 +1,120 @@
+{
+ "voice": "am_michael",
+ "lang": "en-us",
+ "speed": 0.97,
+ "body": [
+  {
+   "seg": 1,
+   "chunks": [
+    "Your heart",
+    "has been replaced."
+   ]
+  },
+  {
+   "seg": 1,
+   "chunks": [
+    "By one spinning disc."
+   ],
+   "gap": 0.2
+  },
+  {
+   "seg": 2,
+   "chunks": [
+    "It never squeezes."
+   ],
+   "gap": 0.3
+  },
+  {
+   "seg": 2,
+   "chunks": [
+    "It has no valves."
+   ],
+   "gap": 0.15
+  },
+  {
+   "seg": 2,
+   "chunks": [
+    "Magnets hold it up,",
+    "so it touches nothing."
+   ],
+   "gap": 0.18
+  },
+  {
+   "seg": 3,
+   "chunks": [
+    "One side sends blood",
+    "to your lungs."
+   ],
+   "gap": 0.28
+  },
+  {
+   "seg": 3,
+   "chunks": [
+    "The other side sends it",
+    "to the rest of your body."
+   ],
+   "gap": 0.14
+  },
+  {
+   "seg": 4,
+   "chunks": [
+    "But your body",
+    "expects a heartbeat."
+   ],
+   "gap": 0.3
+  },
+  {
+   "seg": 4,
+   "chunks": [
+    "So every second,",
+    "the disc speeds up\u2026",
+    "and slows down."
+   ],
+   "gap": 0.16
+  },
+  {
+   "seg": 5,
+   "chunks": [
+    "Feel your wrist."
+   ],
+   "gap": 0.6
+  },
+  {
+   "seg": 5,
+   "chunks": [
+    "There's a pulse."
+   ],
+   "gap": 0.18
+  },
+  {
+   "seg": 5,
+   "chunks": [
+    "Made by a machine."
+   ],
+   "gap": 0.18
+  },
+  {
+   "seg": 6,
+   "chunks": [
+    "It's still being tested."
+   ],
+   "gap": 0.3
+  },
+  {
+   "seg": 6,
+   "chunks": [
+    "One patient lived with it",
+    "for a hundred and five days,",
+    "until a donor heart arrived."
+   ],
+   "gap": 0.16
+  },
+  {
+   "seg": 6,
+   "chunks": [
+    "And once again\u2026"
+   ],
+   "gap": 0.28
+  }
+ ]
+}

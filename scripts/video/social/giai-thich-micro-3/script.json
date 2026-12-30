@@ -1,0 +1,18 @@
+{"voice":"am_michael","lang":"en-us","speed":0.92,
+ "body":[
+  {"seg":1,"chunks":["You squeeze","a pimple."]},
+  {"seg":1,"chunks":["Some of it","comes out."]},
+  {"seg":1,"chunks":["Some of it","goes in."]},
+  {"seg":2,"chunks":["That bump is a pore,","clogged with oil","and dead skin."]},
+  {"seg":3,"chunks":["Bacteria grew inside."]},
+  {"seg":3,"chunks":["So your body sent","white blood cells."]},
+  {"seg":4,"chunks":["Now you press."],"gap":0.4},
+  {"seg":4,"chunks":["And the pressure","goes both ways."]},
+  {"seg":4,"chunks":["Pus, dead skin","and bacteria","can get pushed deeper."]},
+  {"seg":5,"chunks":["The skin around it","gets angrier."]},
+  {"seg":6,"chunks":["And that white stuff?"],"gap":0.7},
+  {"seg":6,"chunks":["Part of it is your own","white blood cells."]},
+  {"seg":6,"chunks":["Dead."]},
+  {"seg":7,"chunks":["Leave it alone,","and most pimples","are gone within a week."]},
+  {"seg":7,"chunks":["But your fingers","are already there…"]}
+ ]}

@@ -1,0 +1,140 @@
+{
+ "voice": "am_michael",
+ "lang": "en-us",
+ "speed": 1.02,
+ "body": [
+  {
+   "seg": 1,
+   "gap": 0.05,
+   "chunks": [
+    "You just jumped",
+    "into Jupiter."
+   ]
+  },
+  {
+   "seg": 1,
+   "gap": 0.18,
+   "chunks": [
+    "And you will",
+    "never hit the ground."
+   ]
+  },
+  {
+   "seg": 2,
+   "gap": 0.24,
+   "chunks": [
+    "Because there isn't one."
+   ]
+  },
+  {
+   "seg": 3,
+   "gap": 0.24,
+   "chunks": [
+    "First, the clouds."
+   ]
+  },
+  {
+   "seg": 3,
+   "gap": 0.16,
+   "chunks": [
+    "Likely three layers,",
+    "about forty-four miles thick."
+   ]
+  },
+  {
+   "seg": 4,
+   "gap": 0.28,
+   "chunks": [
+    "The wind can top",
+    "three hundred miles an hour."
+   ]
+  },
+  {
+   "seg": 5,
+   "gap": 0.32,
+   "chunks": [
+    "Then the pressure builds."
+   ]
+  },
+  {
+   "seg": 5,
+   "gap": 0.2,
+   "chunks": [
+    "In 1995,",
+    "a NASA probe fell in here."
+   ],
+   "say": [
+    "In nineteen ninety-five,",
+    "a NASA probe fell in here."
+   ]
+  },
+  {
+   "seg": 5,
+   "gap": 0.14,
+   "chunks": [
+    "It sent data",
+    "for fifty-eight minutes."
+   ]
+  },
+  {
+   "seg": 5,
+   "gap": 0.24,
+   "chunks": [
+    "Then, silence."
+   ]
+  },
+  {
+   "seg": 6,
+   "gap": 0.75,
+   "chunks": [
+    "Below that,",
+    "the gas is squeezed",
+    "into liquid."
+   ]
+  },
+  {
+   "seg": 6,
+   "gap": 0.2,
+   "chunks": [
+    "The largest ocean",
+    "in the solar system."
+   ]
+  },
+  {
+   "seg": 6,
+   "gap": 0.2,
+   "chunks": [
+    "And it isn't water."
+   ]
+  },
+  {
+   "seg": 6,
+   "gap": 0.2,
+   "chunks": [
+    "It's hydrogen."
+   ]
+  },
+  {
+   "seg": 7,
+   "gap": 0.28,
+   "chunks": [
+    "Even the core",
+    "may not be solid."
+   ]
+  },
+  {
+   "seg": 8,
+   "gap": 0.28,
+   "chunks": [
+    "There's nothing to land on."
+   ]
+  },
+  {
+   "seg": 8,
+   "gap": 0.2,
+   "chunks": [
+    "Because\u2026"
+   ]
+  }
+ ]
+}

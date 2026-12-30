@@ -1,0 +1,17 @@
+{"voice":"am_michael","lang":"en-us","speed":0.9,
+ "body":[
+  {"seg":1,"chunks":["Inside your gut,","bacteria are stabbing","each other."]},
+  {"seg":1,"chunks":["With poisoned needles."],"gap":0.2},
+  {"seg":2,"chunks":["The needle waits","inside the cell,","loaded like a spring."],"gap":0.3},
+  {"seg":3,"chunks":["It touches a neighbor…"],"gap":0.3},
+  {"seg":3,"chunks":["and fires."],"gap":0.3},
+  {"seg":3,"chunks":["In about","five thousandths","of a second."],"gap":0.25},
+  {"seg":4,"chunks":["Toxin floods in."],"gap":0.35},
+  {"seg":4,"chunks":["The neighbor","can die."],"gap":0.25},
+  {"seg":5,"chunks":["Some fight back."],"gap":0.4},
+  {"seg":5,"chunks":["One kind waits","to be stabbed,","then fires","again and again."],"gap":0.2},
+  {"seg":6,"chunks":["But its own family","is safe."],"gap":0.65},
+  {"seg":6,"chunks":["They carry","the antidote."],"gap":0.25},
+  {"seg":7,"chunks":["And this tiny war","may help keep","invaders out of you."],"gap":0.4},
+  {"seg":8,"chunks":["It's happening now."],"gap":0.3}
+ ]}

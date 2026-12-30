@@ -1,0 +1,114 @@
+{
+ "voice": "am_michael",
+ "lang": "en-us",
+ "speed": 0.89,
+ "body": [
+  {
+   "seg": 1,
+   "gap": 0.05,
+   "chunks": [
+    "You just jumped",
+    "into a hole",
+    "through the Earth."
+   ]
+  },
+  {
+   "seg": 1,
+   "gap": 0.2,
+   "chunks": [
+    "And you will",
+    "never come out."
+   ]
+  },
+  {
+   "seg": 2,
+   "gap": 0.28,
+   "chunks": [
+    "It sounds easy."
+   ]
+  },
+  {
+   "seg": 2,
+   "gap": 0.16,
+   "chunks": [
+    "Thirty-eight minutes,",
+    "and you're on",
+    "the other side."
+   ]
+  },
+  {
+   "seg": 3,
+   "gap": 0.28,
+   "chunks": [
+    "But only if",
+    "the hole has no air."
+   ]
+  },
+  {
+   "seg": 4,
+   "gap": 0.28,
+   "chunks": [
+    "With air,",
+    "it gets thicker",
+    "the deeper you fall."
+   ]
+  },
+  {
+   "seg": 4,
+   "gap": 0.14,
+   "chunks": [
+    "Soon it's",
+    "holding you back."
+   ]
+  },
+  {
+   "seg": 5,
+   "gap": 0.3,
+   "chunks": [
+    "Around you,",
+    "the core glows",
+    "at more than",
+    "nine thousand degrees."
+   ]
+  },
+  {
+   "seg": 6,
+   "gap": 0.6,
+   "chunks": [
+    "By one calculation,",
+    "just reaching the center",
+    "takes almost two years."
+   ]
+  },
+  {
+   "seg": 7,
+   "gap": 0.3,
+   "chunks": [
+    "And there,",
+    "you stop."
+   ]
+  },
+  {
+   "seg": 7,
+   "gap": 0.18,
+   "chunks": [
+    "There's no more down."
+   ]
+  },
+  {
+   "seg": 7,
+   "gap": 0.18,
+   "chunks": [
+    "Every direction",
+    "is up."
+   ]
+  },
+  {
+   "seg": 8,
+   "gap": 0.3,
+   "chunks": [
+    "All because…"
+   ]
+  }
+ ]
+}

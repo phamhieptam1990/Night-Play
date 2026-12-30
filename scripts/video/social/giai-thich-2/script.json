@@ -1,0 +1,16 @@
+{"voice":"am_michael","lang":"en-us","speed":1.04,
+ "body":[
+  {"seg":1,"chunks":["Every time you drink,","water rushes right past","the way to your lungs."]},
+  {"seg":2,"chunks":["You don't drown,","because something slams shut."]},
+  {"seg":2,"chunks":["And it's not what you'd expect."]},
+  {"seg":3,"chunks":["Deep in your throat,","the path splits."]},
+  {"seg":3,"chunks":["Lungs in front.","Stomach behind."]},
+  {"seg":4,"chunks":["When you swallow,","your voice box jumps up,","and a small flap folds back,","steering water around it."]},
+  {"seg":5,"chunks":["Touch your throat and swallow."]},
+  {"seg":5,"chunks":["Feel it move?"]},
+  {"seg":5,"chunks":["For about a second,","you stop breathing."]},
+  {"seg":6,"chunks":["But that flap","doesn't work alone."],"gap":0.5},
+  {"seg":6,"chunks":["The final lock","is your vocal cords."]},
+  {"seg":6,"chunks":["The same ones you talk with."]},
+  {"seg":7,"chunks":["So your voice","is guarding your lungs…"]}
+ ]}

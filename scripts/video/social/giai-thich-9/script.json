@@ -1,0 +1,24 @@
+{
+ "voice": "am_michael", "lang": "en-us", "speed": 1.16,
+ "body": [
+  {"seg": 1, "chunks": ["Something may be living", "in your throat."]},
+  {"seg": 1, "chunks": ["And it breathes."], "gap": 0.22},
+  {"seg": 2, "chunks": ["Your tonsils", "look solid."], "gap": 0.2},
+  {"seg": 2, "chunks": ["But they're full", "of tiny tunnels."], "gap": 0.08},
+  {"seg": 3, "chunks": ["Food falls in."], "gap": 0.18},
+  {"seg": 3, "chunks": ["Dead cells."], "gap": 0.06},
+  {"seg": 3, "chunks": ["Bacteria."], "gap": 0.06},
+  {"seg": 3, "chunks": ["And some of it", "gets stuck."], "gap": 0.08},
+  {"seg": 4, "chunks": ["Slowly,", "it hardens into", "a small, pale lump."], "gap": 0.2},
+  {"seg": 4, "chunks": ["A tonsil stone."], "gap": 0.18},
+  {"seg": 5, "chunks": ["In one set", "of dental scans,", "about three in ten", "people had them."], "gap": 0.22},
+  {"seg": 5, "chunks": ["Most are harmless."], "gap": 0.1},
+  {"seg": 5, "chunks": ["But they can", "wreck your breath."], "gap": 0.08},
+  {"seg": 6, "chunks": ["But it's not", "just a stone."], "gap": 0.4},
+  {"seg": 6, "chunks": ["When scientists", "tested some,", "they were alive."], "gap": 0.14},
+  {"seg": 6, "chunks": ["Layers of bacteria,", "using up oxygen."], "gap": 0.12},
+  {"seg": 6, "chunks": ["Feed them sugar,", "and they make acid."], "gap": 0.1},
+  {"seg": 7, "chunks": ["Then one day,", "you cough,", "and out it comes."], "gap": 0.22},
+  {"seg": 7, "chunks": ["Unless it's", "still in there."], "gap": 0.4}
+ ]
+}

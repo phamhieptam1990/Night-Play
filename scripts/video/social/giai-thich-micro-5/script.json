@@ -1,0 +1,15 @@
+{"voice":"am_michael","lang":"en-us","speed":0.86,
+ "body":[
+  {"seg":1,"chunks":["Look at","your eyelash."]},
+  {"seg":1,"chunks":["Now look","next to it."],"gap":0.25},
+  {"seg":1,"chunks":["That's one bacterium."],"gap":0.25},
+  {"seg":2,"chunks":["One single cell."],"gap":0.35},
+  {"seg":3,"chunks":["You'd have to line up","about five thousand","ordinary ones","to match it."],"gap":0.35},
+  {"seg":4,"chunks":["Imagine meeting","a person as tall","as Mount Everest."],"gap":0.35},
+  {"seg":5,"chunks":["It lives on","sunken leaves,","in the mangroves","of Guadeloupe."],"gap":0.4},
+  {"seg":5,"chunks":["Even scientists","thought it had to be","something else."],"gap":0.2},
+  {"seg":6,"chunks":["And inside","that one cell?"],"gap":0.7},
+  {"seg":6,"chunks":["More than","half a million","copies of its DNA."],"gap":0.3},
+  {"seg":7,"chunks":["You don't need","a microscope","to see it."],"gap":0.4},
+  {"seg":7,"chunks":["Just…"],"gap":0.25}
+ ]}

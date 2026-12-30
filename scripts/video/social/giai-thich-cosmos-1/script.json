@@ -1,0 +1,139 @@
+{
+ "voice": "am_michael",
+ "lang": "en-us",
+ "speed": 0.98,
+ "body": [
+  {
+   "seg": 1,
+   "chunks": [
+    "You just crossed",
+    "into a black hole."
+   ],
+   "gap": 0.15
+  },
+  {
+   "seg": 1,
+   "chunks": [
+    "And you felt",
+    "nothing."
+   ],
+   "gap": 0.3
+  },
+  {
+   "seg": 2,
+   "chunks": [
+    "It weighs",
+    "four million suns."
+   ],
+   "gap": 0.45
+  },
+  {
+   "seg": 2,
+   "chunks": [
+    "So huge,",
+    "its edge is gentle."
+   ],
+   "gap": 0.22
+  },
+  {
+   "seg": 3,
+   "chunks": [
+    "But you",
+    "can't turn back."
+   ],
+   "gap": 0.4
+  },
+  {
+   "seg": 3,
+   "chunks": [
+    "Not even light",
+    "gets out."
+   ],
+   "gap": 0.22
+  },
+  {
+   "seg": 4,
+   "chunks": [
+    "In NASA's simulation,",
+    "that leaves",
+    "twelve point eight seconds."
+   ],
+   "gap": 0.4
+  },
+  {
+   "seg": 5,
+   "chunks": [
+    "Gravity pulls your feet",
+    "harder than your head."
+   ],
+   "gap": 0.45
+  },
+  {
+   "seg": 5,
+   "chunks": [
+    "You stretch."
+   ],
+   "gap": 0.3
+  },
+  {
+   "seg": 5,
+   "chunks": [
+    "Longer."
+   ],
+   "gap": 0.28
+  },
+  {
+   "seg": 5,
+   "chunks": [
+    "Thinner."
+   ],
+   "gap": 0.28
+  },
+  {
+   "seg": 5,
+   "chunks": [
+    "Scientists call it",
+    "spaghettification."
+   ],
+   "gap": 0.4,
+   "speed": 0.92,
+   "say": [
+    "Scientists call it:",
+    "spaghettification."
+   ]
+  },
+  {
+   "seg": 6,
+   "chunks": [
+    "But anyone watching",
+    "from far away",
+    "never sees you fall in."
+   ],
+   "gap": 1.35
+  },
+  {
+   "seg": 6,
+   "chunks": [
+    "They see you",
+    "slow down,",
+    "and freeze at the edge."
+   ],
+   "gap": 0.3
+  },
+  {
+   "seg": 7,
+   "chunks": [
+    "To them,",
+    "you're still out there."
+   ],
+   "gap": 0.3
+  },
+  {
+   "seg": 7,
+   "chunks": [
+    "But you\u2026"
+   ],
+   "gap": 0.22
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "voice": "am_michael",
+ "lang": "en-us",
+ "speed": 1.0,
+ "body": [
+  {
+   "seg": 1,
+   "chunks": [
+    "You're freezing."
+   ]
+  },
+  {
+   "seg": 1,
+   "chunks": [
+    "Your jaw is chattering."
+   ],
+   "gap": 0.14
+  },
+  {
+   "seg": 1,
+   "chunks": [
+    "And you're not",
+    "the one doing it."
+   ],
+   "gap": 0.2
+  },
+  {
+   "seg": 2,
+   "chunks": [
+    "Your brain",
+    "has taken over."
+   ],
+   "gap": 0.3
+  },
+  {
+   "seg": 3,
+   "chunks": [
+    "Deep inside,",
+    "a tiny thermostat",
+    "senses you're getting",
+    "too cold."
+   ],
+   "gap": 0.22
+  },
+  {
+   "seg": 4,
+   "chunks": [
+    "So it orders",
+    "your muscles to squeeze."
+   ],
+   "gap": 0.22
+  },
+  {
+   "seg": 4,
+   "chunks": [
+    "Again and again."
+   ],
+   "gap": 0.14
+  },
+  {
+   "seg": 4,
+   "chunks": [
+    "Not to move you."
+   ],
+   "gap": 0.2
+  },
+  {
+   "seg": 4,
+   "chunks": [
+    "To heat you."
+   ],
+   "gap": 0.16
+  },
+  {
+   "seg": 5,
+   "chunks": [
+    "Your chest and back",
+    "work hardest."
+   ],
+   "gap": 0.24
+  },
+  {
+   "seg": 6,
+   "chunks": [
+    "At full power,",
+    "shivering makes",
+    "about five times the heat",
+    "your body makes at rest."
+   ],
+   "gap": 0.6
+  },
+  {
+   "seg": 7,
+   "chunks": [
+    "Fear can make",
+    "you tremble too."
+   ],
+   "gap": 0.3
+  },
+  {
+   "seg": 7,
+   "chunks": [
+    "That's stress hormones,",
+    "getting your muscles ready."
+   ],
+   "gap": 0.14
+  },
+  {
+   "seg": 8,
+   "chunks": [
+    "But tonight,",
+    "it's just the cold."
+   ],
+   "gap": 0.3
+  },
+  {
+   "seg": 8,
+   "chunks": [
+    "And\u2026"
+   ],
+   "gap": 0.14
+  }
+ ]
+}

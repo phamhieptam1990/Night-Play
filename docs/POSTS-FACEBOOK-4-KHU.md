@@ -1,15 +1,14 @@
 # Bài đăng Facebook: 4 khu động vật 3D, video kèm ảnh (soạn 26/12/2026)
 
-> **CHƯA ĐĂNG ĐƯỢC.** 4 khu đang gỡ khỏi web để sửa con vật bị run, link trả 404 (kiểm 26/12).
-> Đăng khi đủ ba điều: (1) 4 link mở được, (2) đã quay lại video và ảnh từ bản mới, (3) đã xem hết từng video một lần.
-> Video và ảnh hiện có quay ngày 24/12 từ bản cũ, trước khi sửa run và thêm mô hình.
+> **Link 4 khu đã mở được (kiểm 26/12, bản v1085). Video và ảnh đã quay lại từ bản mới.**
+> Mọi thứ để đăng nằm trong `/Users/lap60775/a4b/luu-phien-24-12/dang-fb-4-khu/`. Xem hết từng video một lần, có bật tiếng, rồi hãy đăng.
 
 ## Cách đăng
 - **Bài thường trên trang**: một bài gồm video 4:5 (`*-feed-1080x1350.mp4`) rồi tới các ảnh theo thứ tự ghi ở mỗi bài. Nếu Facebook không cho gộp video với ảnh thì đăng video, ảnh để ở bình luận đầu.
 - **Reels**: video 9:16 (`*-reels-1080x1920.mp4`), ảnh bìa là khung đẹp nhất trong video.
 - Dán caption, đăng xong ghim bình luận có link.
-- Tệp nằm ở `scripts/video/social/out/<khu>-fb/`, ảnh trong thư mục `stills/`.
-- Không dùng ảnh ngang `bia-1200x630.jpg`: bên trái có mảng đen cắt ngang hình.
+- Mỗi khu một thư mục: `1-dai-duong`, `2-rung-xanh`, `3-bau-troi`, `4-long-dat`; ảnh trong `stills/`.
+- Ảnh ngang `bia-1200x630.jpg` đã hết mảng đen, dùng được cho Đại Dương, Rừng Xanh, Bầu Trời. Lòng Đất còn viền răng cưa ở hai mép, đừng dùng.
 
 | Ngày | Bài | Giờ gợi ý |
 |---|---|---|
@@ -22,11 +21,11 @@
 ---
 
 ## Bài 1 · Khám Phá Đại Dương
-**Video:** `dai-duong-fb/dai-duong-feed-1080x1350.mp4` · Reels: `dai-duong-reels-1080x1920.mp4`
+**Video:** `1-dai-duong/dai-duong-feed-1080x1350.mp4` · Reels: `dai-duong-reels-1080x1920.mp4`
 
-**Ảnh kèm:** 1. bìa · 2. cá voi xanh · 3. vùng nửa đêm
+**Ảnh kèm:** 1. bìa · 2. cá voi · 3. vùng nửa đêm
 
-<img src="../scripts/video/social/out/dai-duong-fb/stills/bia-1080x1350.jpg" width="220" alt="Bìa Khám Phá Đại Dương"> <img src="../scripts/video/social/out/dai-duong-fb/stills/carousel-2-whale.jpg" width="220" alt="Cá voi xanh to hơn cả khung hình"> <img src="../scripts/video/social/out/dai-duong-fb/stills/carousel-4-deep.jpg" width="220" alt="Vùng nửa đêm không có ánh sáng">
+<img src="../scripts/video/social/out/dai-duong-fb/stills/bia-1080x1350.jpg" width="220" alt="Bìa Khám Phá Đại Dương"> <img src="../scripts/video/social/out/dai-duong-fb/stills/carousel-2-whale.jpg" width="220" alt="Cá voi khổng lồ"> <img src="../scripts/video/social/out/dai-duong-fb/stills/carousel-4-deep.jpg" width="220" alt="Vùng nửa đêm không có ánh sáng">
 
 ```
 Mãi tới năm 2012, chưa ai quay được mực khổng lồ sống ngoài tự nhiên. Mắt nó rộng cỡ chiếc đĩa ăn 🦑
@@ -34,7 +33,7 @@ Mãi tới năm 2012, chưa ai quay được mực khổng lồ sống ngoài t�
 Nó là một trong 40 loài bạn gặp khi lặn trong Khám Phá Đại Dương:
 
 🐠 Bắt đầu ở rạn san hô đầy nắng
-🐋 Bơi cạnh cá voi xanh, loài vật lớn nhất từng biết trên Trái Đất
+🐋 Bơi cạnh cá voi khổng lồ
 ✨ Qua 1.000 m, nơi nắng tắt hẳn và nhiều sinh vật tự phát sáng
 🌊 Chạm đáy rãnh Mariana, sâu khoảng 10.994 m
 
@@ -47,7 +46,7 @@ Bạn dám lặn tới độ sâu nào? 👇
 
 Cảnh trong video là dựng 3D. Mô hình 3D: các tác giả trên Sketchfab, danh sách tại nightplay.vn/dai-duong/nguon/
 
-#DaiDuong #CaVoiXanh #RanhMariana #KhamPha #HocQuaTroChoi
+#DaiDuong #CaVoi #RanhMariana #KhamPha #HocQuaTroChoi
 ```
 Bình luận ghim:
 ```
@@ -57,11 +56,11 @@ Kéo thanh độ sâu để lặn xuống, chạm vào con vật để nghe kể
 ---
 
 ## Bài 2 · Khám Phá Rừng Xanh
-**Video:** `rung-xanh-fb/rung-xanh-feed-1080x1350.mp4` · Reels: `rung-xanh-reels-1080x1920.mp4`
+**Video:** `2-rung-xanh/rung-xanh-feed-1080x1350.mp4` · Reels: `rung-xanh-reels-1080x1920.mp4`
 
 **Ảnh kèm:** 1. tầng tán · 2. trên ngọn cây · 3. rừng đêm
 
-<img src="../scripts/video/social/out/rung-xanh-fb/stills/carousel-3-canopy.jpg" width="220" alt="Voọc, vẹt, hồng hoàng ở tầng tán"> <img src="../scripts/video/social/out/rung-xanh-fb/stills/carousel-4-emerge.jpg" width="220" alt="Tầng vượt tán đầy nắng"> <img src="../scripts/video/social/out/rung-xanh-fb/stills/carousel-5-night.jpg" width="220" alt="Rừng về đêm có đom đóm">
+<img src="../scripts/video/social/out/rung-xanh-fb/stills/carousel-3-canopy.jpg" width="220" alt="Voọc ở tầng tán"> <img src="../scripts/video/social/out/rung-xanh-fb/stills/carousel-4-emerge.jpg" width="220" alt="Tầng vượt tán đầy nắng"> <img src="../scripts/video/social/out/rung-xanh-fb/stills/carousel-5-night.jpg" width="220" alt="Rừng về đêm có đom đóm">
 
 ```
 Có một loài thú lớn mà mãi năm 1992 khoa học mới biết tới, và nó sống ngay ở Việt Nam 🌿
@@ -92,7 +91,7 @@ Chọn khu Cúc Phương hoặc Cát Tiên để xem loài nào sống ở đó,
 ---
 
 ## Bài 3 · Khám Phá Bầu Trời
-**Video:** `bau-troi-fb/bau-troi-feed-1080x1350.mp4` · Reels: `bau-troi-reels-1080x1920.mp4`
+**Video:** `3-bau-troi/bau-troi-feed-1080x1350.mp4` · Reels: `bau-troi-reels-1080x1920.mp4`
 
 **Ảnh kèm:** 1. tự lái như chim · 2. đàn chim giữa mây · 3. trời thẫm trên 8.000 m
 
@@ -130,9 +129,9 @@ Số 389 km/h có được ghi lại nhưng còn gây tranh cãi, nên tụi mì
 ---
 
 ## Bài 4 · Khám Phá Lòng Đất
-**Video:** `long-dat-fb/long-dat-feed-1080x1350.mp4` · Reels: `long-dat-reels-1080x1920.mp4`
+**Video:** `4-long-dat/long-dat-feed-1080x1350.mp4` · Reels: `long-dat-reels-1080x1920.mp4`
 
-**Ảnh kèm:** 1. tổ kiến cắt ngang · 2. hoá thạch và voi ma mút. Không dùng hai ảnh hang (`carousel-2-cave`, `carousel-3-doong`): tối gần như đen.
+**Ảnh kèm:** 1. tổ kiến cắt ngang · 2. khủng long · 3. hang Sơn Đoòng (đã sáng rõ, `carousel-3-doong`)
 
 <img src="../scripts/video/social/out/long-dat-fb/stills/carousel-1-nest.jpg" width="220" alt="Tổ kiến cắt lá nhìn cắt ngang"> <img src="../scripts/video/social/out/long-dat-fb/stills/carousel-5-fossil.jpg" width="220" alt="Cột địa tầng hoá thạch">
 
@@ -202,10 +201,9 @@ Miễn phí và không cần tải app. Mở link bằng trình duyệt trên đ
 ```
 
 ## Việc cần làm trước khi đăng
-- [ ] 4 link mở được trên điện thoại.
-- [ ] Quay lại video và ảnh: `node scripts/video/social/<khu>-fb.js all --reshoot` cho từng khu.
-- [ ] Sửa số mô hình in trên ảnh và video. Hiện in Đại Dương 34, Rừng Xanh 30, Bầu Trời 12, Lòng Đất 17; dữ liệu 26/12 là 35, 37, 38, 32 loài có mô hình (nhiều loài là mô hình minh hoạ).
-- [ ] Hai cảnh hang của Lòng Đất cần sáng hơn.
+- [x] 4 link mở được (kiểm 26/12).
+- [x] Quay lại video và ảnh, bỏ số mô hình cũ, làm sáng hai cảnh hang.
+- [ ] Xem hết từng video một lần, có bật tiếng.
 - [ ] Dán từng link vào developers.facebook.com/tools/debug, bấm Scrape Again, vì Facebook có thể còn nhớ trang 404.
 
 Số liệu lấy từ `landing/<khu>/data/species.json` và `zones.json` ngày 26/12/2026.

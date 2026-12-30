@@ -1,0 +1,143 @@
+{
+ "voice": "am_michael",
+ "lang": "en-us",
+ "speed": 1.04,
+ "body": [
+  {
+   "seg": 1,
+   "chunks": [
+    "Your spacesuit just tore",
+    "open in space."
+   ],
+   "gap": 0
+  },
+  {
+   "seg": 1,
+   "chunks": [
+    "You have about",
+    "ten seconds."
+   ],
+   "gap": 0.28
+  },
+  {
+   "seg": 2,
+   "chunks": [
+    "Not to live."
+   ],
+   "gap": 0.35
+  },
+  {
+   "seg": 2,
+   "chunks": [
+    "To stay awake."
+   ],
+   "gap": 0.22
+  },
+  {
+   "seg": 3,
+   "chunks": [
+    "You don't explode."
+   ],
+   "gap": 0.34
+  },
+  {
+   "seg": 3,
+   "chunks": [
+    "Your skin",
+    "holds you together."
+   ],
+   "gap": 0.22
+  },
+  {
+   "seg": 4,
+   "chunks": [
+    "You don't freeze",
+    "right away."
+   ],
+   "gap": 0.34
+  },
+  {
+   "seg": 4,
+   "chunks": [
+    "There's no air",
+    "to carry your heat off."
+   ],
+   "gap": 0.22
+  },
+  {
+   "seg": 5,
+   "chunks": [
+    "But you swell,",
+    "as water in your body",
+    "turns to vapor."
+   ],
+   "gap": 0.34
+  },
+  {
+   "seg": 6,
+   "chunks": [
+    "And don't hold your breath."
+   ],
+   "gap": 0.34
+  },
+  {
+   "seg": 6,
+   "chunks": [
+    "It could tear your lungs."
+   ],
+   "gap": 0.2
+  },
+  {
+   "seg": 7,
+   "chunks": [
+    "The last thing",
+    "one man remembered?"
+   ],
+   "gap": 0.85
+  },
+  {
+   "seg": 7,
+   "chunks": [
+    "The water on his tongue,",
+    "starting to boil."
+   ],
+   "gap": 0.3
+  },
+  {
+   "seg": 8,
+   "chunks": [
+    "It was a NASA test chamber,",
+    "in the 1960s."
+   ],
+   "gap": 0.45,
+   "say": [
+    "It was a NASA test chamber,",
+    "in the nineteen sixties."
+   ]
+  },
+  {
+   "seg": 8,
+   "chunks": [
+    "They got air back",
+    "to him in seconds,",
+    "and he lived."
+   ],
+   "gap": 0.25
+  },
+  {
+   "seg": 9,
+   "chunks": [
+    "But you're alone",
+    "out here."
+   ],
+   "gap": 0.45
+  },
+  {
+   "seg": 9,
+   "chunks": [
+    "And…"
+   ],
+   "gap": 0.25
+  }
+ ]
+}

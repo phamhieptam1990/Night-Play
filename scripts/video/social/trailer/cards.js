@@ -46,7 +46,7 @@ async function renderEnd(br, w, h, bgPath, out, cfg) {
   const bg = uri(bgPath, 'image/jpeg'), logo = uri(path.join(ROOT, 'landing', 'lp', 'img', 'logo.svg'), 'image/svg+xml'), mf = cfg.mascot, mas = uri(mf, /\.svg$/.test(mf) ? 'image/svg+xml' : 'image/png');
   const html = doc(w, h, `<div style="position:absolute;inset:0;background:url(${bg}) center/cover;filter:brightness(${cfg.dim || 0.42}) blur(3px) saturate(1.1)"></div>
   <div style="position:absolute;inset:0;background:radial-gradient(70% 50% at 50% 40%,rgba(8,10,40,0),rgba(2,3,14,.8))"></div>
-  <div style="position:absolute;left:0;right:0;top:${h * (cfg.top == null ? 0.2 : cfg.top)}px;text-align:center;text-shadow:0 3px 26px rgba(0,0,0,.7)">
+  <div style="position:absolute;left:0;right:0;top:${h * (cfg.top == null ? (h < w * 1.5 ? 0.1 : 0.2) : cfg.top)}px;text-align:center;text-shadow:0 3px 26px rgba(0,0,0,.7)">
    <img src="${mas}" style="width:${w * 0.34}px;filter:drop-shadow(0 0 ${w * 0.05}px rgba(${cfg.glow || '255,170,110'},.35))">
    <div class=k style="margin-top:${w * 0.05}px;letter-spacing:.5em;font-size:${w * 0.03}px;display:flex;justify-content:center;align-items:center;gap:${w * 0.02}px"><img src="${logo}" style="width:${w * 0.07}px;border-radius:${w * 0.016}px">${cfg.brand || 'Night Play'}</div>
    <div style="font-weight:800;font-size:${w * 0.092}px;margin-top:${w * 0.05}px;line-height:1.02;letter-spacing:-.015em">${cfg.title.join('<br>')}</div>
