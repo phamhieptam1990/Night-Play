@@ -30,7 +30,8 @@ export function createKeymap({ input, speed }) {
 
   let pre = 0;
   function onKey(e) {
-    if (e.ctrlKey || e.altKey || e.metaKey || e.isComposing || document.body.dataset.tab !== 'choi') return;
+    if (e.ctrlKey || e.altKey || e.metaKey || e.isComposing) return;
+    if (document.body.dataset.tab !== 'choi' && !document.body.classList.contains('rb-kp-lsn')) return;   // bài học ở pha tự xoay cũng dùng phím thật
     const t = e.target; if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
     const k = e.key;
     if (k === '?' || (k === '/' && e.shiftKey)) { e.preventDefault(); toggleHint(); return; }

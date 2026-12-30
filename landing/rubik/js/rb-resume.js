@@ -81,8 +81,9 @@
       }
       if (data.tab && data.tab !== 'choi' && document.getElementById('rb-tab-' + data.tab)) RB.ui.select(data.tab);
     }
-    RB.anim.on('commit', function (c) { set({ dim: RB.dim.get(), cube: c.state, hist: RB.controls ? RB.controls.history().slice(-200) : [] }); });
-    RB.anim.on('idle', function () { set({ dim: RB.dim.get(), cube: RB.anim.getState(), hist: RB.controls ? RB.controls.history().slice(-200) : [] }); });
+    var borrowed = function () { return document.body.matches('.rb-lesson, .rb-crs, .rb-bld, .rb-algd'); };   // bài đang mượn khối: không ghi đè khối đang chơi
+    RB.anim.on('commit', function (c) { if (!borrowed()) set({ dim: RB.dim.get(), cube: c.state, hist: RB.controls ? RB.controls.history().slice(-200) : [] }); });
+    RB.anim.on('idle', function () { if (!borrowed()) set({ dim: RB.dim.get(), cube: RB.anim.getState(), hist: RB.controls ? RB.controls.history().slice(-200) : [] }); });
     document.querySelectorAll('.rb-tab').forEach(function (b) { b.addEventListener('click', function () { set({ tab: b.dataset.tab }); }); });
     addEventListener('pagehide', function () { write(data); });
     mountHoc(); setTimeout(showPlay, 700); addEventListener('rb:lang', function () { setTimeout(showPlay, 0); });

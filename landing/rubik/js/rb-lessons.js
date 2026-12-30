@@ -87,7 +87,9 @@ async function boot() {
     unit: (id) => course.unit(id), openUnit: (id) => { setView('course'); course.openUnit(id, { refresh: render }); } }) : null;
   /* một đường quay lại: nút ← lùi từng cấp trong tab Học (bài Cơ bản -> 4 cấp -> hub), ở hub mới rời trang */
   document.getElementById('rb-back').addEventListener('click', (e) => {
-    if (document.body.dataset.tab !== 'hoc' || view === 'hub' || (run && run.isActive()) || (cRun && cRun.isActive()) || e.defaultPrevented) return;
+    if (e.defaultPrevented) return;
+    if ((run && run.isActive()) || (cRun && cRun.isActive())) { e.preventDefault(); if (cRun && cRun.isActive()) cRun.exit(); else run.exit(); return; }   // trong bài: ← = đóng bài (như ✕)
+    if (document.body.dataset.tab !== 'hoc' || view === 'hub') return;
     e.preventDefault(); if (view === 'course' && lvl) { lvl = null; render(); } else setView('hub');
   });
   function render() {
@@ -163,7 +165,8 @@ async function boot() {
   function open(i, force) {
     if (!run || !data[i] || (!force && !unlocked(i))) { if (!run) sub.textContent = tr('Cần trình duyệt hỗ trợ WebGL để học trên khối 3D.', 'WebGL is needed to learn on the 3D cube.'); return; }
     if (RB.resume) RB.resume.set({ lesson: data[i].id });
-    run.start(data[i], { onProgress, onBeat: session.onBeat, done: prog[data[i].id] === 2, onNext: () => { run.exit().then(() => open(nextOf(i))); }, onExit: render });
+    const kept = RB.resume && RB.resume.get().lrun;
+    run.start(data[i], { resume: kept && kept.id === data[i].id ? kept : null, onProgress, onBeat: session.onBeat, done: prog[data[i].id] === 2, onNext: () => { run.exit().then(() => open(nextOf(i))); }, onExit: render });
   }
   document.querySelectorAll('.rb-tab').forEach((t) => t.addEventListener('click', () => { if (run && run.isActive()) run.exit(); if (cRun && cRun.isActive()) cRun.exit(); }));
   addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (run && run.isActive()) run.exit(); else if (cRun && cRun.isActive()) cRun.exit(); } });

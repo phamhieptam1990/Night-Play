@@ -30,7 +30,7 @@ export function createStages({ anim, tape, input, scene, byId, hands }) {
   function mode(m) {   // 'panel' = bảng dưới, 'play' = HUD trên + bàn phím, null = ẩn hết
     sheetOf(panel, m === 'panel'); sheetOf(hud, m === 'play'); x.hidden = m === null; document.body.classList.toggle('rb-crs-play',
       m === 'play'); document.body.classList.toggle('rb-crs-full', m !== null);
-    if (m !== 'play') { const k = kp(); if (k && k.hide) k.hide(); }
+    if (m !== 'play') { if (RB.lessonKeys) RB.lessonKeys.want(null); const k = kp(); if (k && k.hide) k.hide(); }
     publish();
   }
   function clean() { clearInterval(timer); drill.stop(); solveFn = null; watch = null; }
@@ -83,8 +83,12 @@ export function createStages({ anim, tape, input, scene, byId, hands }) {
           + ' TPS</span>'; await wait(900); if (my === token) c.end('done'); } });
       timer = setInterval(() => { const tm = hud.querySelector('.rb-hd-tm'); if (tm) tm.textContent = fmt(drill.elapsed()); }, 120);
       hud.onclick = (e) => { if (e.target.closest('[data-a="skip"]')) c.end('skip'); };
-      const k = kp(); if (k && k.show) k.show();
+      keys(alg, { restart: () => c.end('redo') });
     });
+  }
+  function keys(alg, extra) {   // bàn phím trong khoá học: cùng hàng nút hỗ trợ như bài học (rb-kp-lesson.js)
+    if (RB.controls) RB.controls.reset();
+    if (RB.lessonKeys) RB.lessonKeys.want(Object.assign({ kind: 'course', moves: [alg.alg] }, extra)); else { const k = kp(); if (k && k.show) k.show(); }
   }
   function applyState(alg) {   // người chơi giải bằng AUF + công thức + AUF: khối bắt đầu = nghịch đảo của đúng chuỗi đó áp lên khối xong
     const ll = LL.has(alg.group), pre = ll ? AUF[Math.floor(Math.random() * 4)] : '', post = ll ? AUF[Math.floor(Math.random() * 4)] : '';
@@ -105,7 +109,8 @@ export function createStages({ anim, tape, input, scene, byId, hands }) {
       hud.onclick = (e) => { const a = e.target.closest('[data-a]'); if (!a) return;
         if (a.dataset.a === 'skip') c.end('skip'); else { tape.setSequence(alg.alg); tape.setCurrent(-1); hud.innerHTML = base + '<span class="rb-hd-hand"><b>' + esc(pick([alg.vi, alg.en]))
           + '</b> · ' + esc(alg.alg) + '</span>'; } };
-      const k = kp(); if (k && k.show) k.show();
+      keys(alg, { hint: () => { const h = hud.querySelector('[data-a="hint"]'); if (h) h.click(); },
+        restart: async () => { await setCube(st); if (RB.controls) RB.controls.reset(); } });
     });
   }
   anim.on('commit', (cm) => { if (watch) watch(cm); if (solveFn && INTERNAL.indexOf(cm.source) < 0) solveFn(cm); });

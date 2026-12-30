@@ -51,7 +51,16 @@ export function createRun({ anim, player, tape, scene, input, hl, sheet }) {
   const speakTo = (txt) => { say(bubble, txt); if (window.RB.voice) window.RB.voice.say(bubble, txt); };
   async function idle() { for (let i = 0; i < 80 && anim.isBusy(); i++) await wait(30); }
   async function resetTo(st) { if (input.setEnabled) input.setEnabled(false); anim.clear(); await idle(); anim.setState(st); hl.refresh(); if (input.setEnabled) input.setEnabled(true); }
-  const setMode = (m) => { mode = m; document.body.dataset.lmode = m || ''; };
+  const setMode = (m) => { mode = m; document.body.dataset.lmode = m || ''; queueKeys(); };
+  let keysQueued = false;
+  function queueKeys() { if (!keysQueued) { keysQueued = true; queueMicrotask(syncKeys); } }
+  function syncKeys() {   // pha người học tự xoay ('tay', hàng nút đang hiện, chưa thắng) -> bàn phím tự mở; 'load' giữ nguyên để khỏi nháy
+    keysQueued = false; const k = window.RB.lessonKeys; if (!k || (L && mode === 'load')) return;
+    const self = !!L && mode === 'tay' && !won && !ctl.hidden;
+    k.want(self ? { kind: 'lesson', moves: [L.alg, L.steps, L.tape, L.solution].concat(L.recipes || []) } : null);
+    if (self) act.toggleAttribute('data-dup', act.classList.contains('alt') && (!L.demo || !!L.solveRun));   // "Làm lại"/"Để sau" trùng nút Làm lại/✕
+  }
+  new MutationObserver(queueKeys).observe(ctl, { attributes: true, attributeFilter: ['hidden'] });
   const voiceBtn = createVoiceButton();
 
   function fillBody() {
@@ -83,8 +92,11 @@ export function createRun({ anim, player, tape, scene, input, hl, sheet }) {
     if (seq) { tape.setSequence(seq); tape.setCurrent(L.steps ? stepIdx - 1 : -1); } else tape.setPlaceholder(pick(L.short));
     tape.onJump(() => {});
   }
-  function labelAct(text, cls) { act.textContent = text; act.className = 'rb-pk-act' + (cls ? ' ' + cls : ''); }
+  function labelAct(text, cls) { act.textContent = text; act.className = 'rb-pk-act' + (cls ? ' ' + cls : ''); act.setAttribute('aria-label', text); queueKeys(); }
 
+  const keep = (st) => {   // bài tự do đang dở: nhớ khối + lịch sử để rời trang (nút nhà) rồi quay lại làm tiếp
+    if (window.RB.resume && L && L.id !== 100 && !L.size) window.RB.resume.set({ lrun: st ? { id: L.id, now: st, hist: window.RB.controls ? window.RB.controls.history() : hist } : null });
+  };
   async function startXem() {
     if (!L.demo) { startTay(); return; }   // bài tự khám phá (khoá học): không có mẫu, vào thẳng "Tới bạn"
     const my = ++token; setMode('load'); won = false; win.hidden = true; ctl.hidden = true; tools.closeKeys();
@@ -98,11 +110,11 @@ export function createRun({ anim, player, tape, scene, input, hl, sheet }) {
   async function startTay() {
     const my = ++token; setMode('tay'); won = false; hist = []; hintStage = 0; win.hidden = true;
     if (player.isActive()) player.close();
-    const res = resume; resume = null;
+    const res = resume; resume = null; if (!res) keep(null);
     await resetTo(res ? res.now : startSt); if (my !== token) return;
     const rc = window.RB.controls; if (rc && rc.reset) { rc.reset(); if (res && res.hist.length) rc.setHistory(res.hist); }
     ctl.hidden = false; bUndo.disabled = !(res && res.hist.length); bHint.disabled = false; tools.setHint(!!L.hint);
-    stepsInit(); applyTape();
+    stepsInit(); if (res) { const j = stepSt.indexOf(res.now); if (j > 0) { stepIdx = j; kp(stepMv[j] || null); } } applyTape();
     setMood(mascot, 'idle'); speakTo(pick(L.say[1])); labelAct(L.demo ? tr('Xem lại', 'Watch again') : tr('Làm lại', 'Restart'), 'alt');
   }
   function celebrate() {
@@ -110,7 +122,8 @@ export function createRun({ anim, player, tape, scene, input, hl, sheet }) {
     setTimeout(() => { win.hidden = true; }, reduce() ? 1800 : 2600);
   }
   function win_() {
-    won = true; hist = []; kp(null); tools.closeKeys(); bUndo.disabled = true; bHint.disabled = true; setMood(mascot, 'happy'); cheer(mascot, 4000);
+    won = true; hist = []; kp(null); queueKeys();
+    if (window.RB.resume) window.RB.resume.clear('lrun'); bUndo.disabled = true; bHint.disabled = true; setMood(mascot, 'happy'); cheer(mascot, 4000);
     const last = L.last || L.id === 7;
     speakTo(L.id === 7 ? tr('Bạn đã giải được cả khối Rubik! Tuyệt vời!', 'You solved the whole cube! Amazing!')
       : tr('Giỏi quá! Bạn hoàn thành bài này rồi.', 'Great job! Lesson complete.'));
@@ -126,7 +139,7 @@ export function createRun({ anim, player, tape, scene, input, hl, sheet }) {
     if (opts.onState && /^(user|undo|redo)$/.test(c.source)) opts.onState(c.state, window.RB.controls ? window.RB.controls.history() : hist);
     if (L.steps && (c.source === 'user' || c.source === 'undo') && !goal(c.state)) stepCheck(c.state);
     applyTape();
-    if (goal(c.state)) win_();
+    if (goal(c.state)) win_(); else keep(c.state);
   });
   addEventListener('rb:solver-ready', () => { if (drv()) drv().tape(); else if (L && mode === 'tay') applyTape(); });
   player.onChange((st) => {
@@ -163,7 +176,7 @@ export function createRun({ anim, player, tape, scene, input, hl, sheet }) {
   xbtn.addEventListener('click', () => api.exit());
   const sh = { anim, player, scene, input, hl, tools, mascot, sheet, eyebrow, act, win, ctl,
     undoBtn: bUndo, hintBtn: bHint, scroll: tape,
-    say: speakTo, setMode, resetTo, labelAct, kp, celebrate, undoable, setWon(v) { won = v; }, exit: () => api.exit() };
+    say: speakTo, setMode, resetTo, labelAct, kp, celebrate, undoable, setWon(v) { won = v; queueKeys(); }, exit: () => api.exit() };
   const practice = createPractice(sh), first = createFirst(sh), real = createReal(sh);
   const drv = () => (practice.active() ? practice : first.active() ? first : real.active() ? real : null);
 
@@ -180,11 +193,11 @@ export function createRun({ anim, player, tape, scene, input, hl, sheet }) {
       if (L.solveRun) { flabels.show(false); first.start(L, o); return; }
       if (L.realRun) { flabels.show(false); real.start(L, o); return; }
       if (L.practice && !L.size) { flabels.show(false); practice.start(L, o); if (o.onProgress) o.onProgress(L.id, 'seen'); return; }
-      hl.set(L.track || L.focus, { state: startSt, home: !!L.track, mark: L.mark, ori: L.markOri }); tools.setLesson(L); flabels.show(!!L.labels); startXem();
+      hl.set(L.track || L.focus, { state: startSt, home: !!L.track, mark: L.mark, ori: L.markOri }); tools.setLesson(L); flabels.show(!!L.labels); if (resume) startTay(); else startXem();
       if (o.onProgress) o.onProgress(L.id, 'seen');
     },
     async exit() {
-      if (!L) return; token++; const cb = opts.onExit, sized = !!L.size; if (drv()) drv().exit(); if (window.RB.voice) window.RB.voice.stop(); voiceBtn.show(false); setMode(null); L = null; window.RB.lessonNow = null;
+      if (!L) return; token++; const cb = opts.onExit, sized = !!L.size; if (window.RB.lessonKeys) window.RB.lessonKeys.want(null); if (drv()) drv().exit(); if (window.RB.voice) window.RB.voice.stop(); voiceBtn.show(false); setMode(null); L = null; window.RB.lessonNow = null;
       if (player.isActive()) player.close();
       anim.clear(); await idle(); if (sized && window.RB.dim) window.RB.dim.set(savedDim); anim.setState(saved); hl.clear();
       kp(null); flabels.show(false); tools.closeKeys(); tools.setLesson(null); sheet.hide(); ctl.hidden = true; xbtn.hidden = true; win.hidden = true; document.body.classList.remove('rb-lesson');

@@ -43,7 +43,8 @@ export function createCourseRun({ run, sheet, anim, player, tape, scene, input }
     for (let i = 0; i < list.length; i++) {
       const a = list[i], info = { i: i + 1, n: list.length };
       for (const step of ['recog', 'drill', 'apply']) {
-        const r = step === 'recog' ? await stages.recog(a, pool, info) : step === 'drill' ? await stages.drill(a, info, !!U.hands) : await stages.apply(a, info);
+        let r;
+        do { r = step === 'recog' ? await stages.recog(a, pool, info) : step === 'drill' ? await stages.drill(a, info, !!U.hands) : await stages.apply(a, info); } while (r === 'redo' && my === token);
         if (r === 'exit' || my !== token) return;
       }
     }

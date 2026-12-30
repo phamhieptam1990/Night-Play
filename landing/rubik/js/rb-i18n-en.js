@@ -7,7 +7,7 @@
   var tr = function (s) { return window.RB.i18n.t(s); };
   var map = {
     // khung + thanh tab + điều khiển
-    'Chơi': 'Play', 'Học': 'Learn', 'Giải': 'Solve', 'Hẹn giờ': 'Timer', 'Cài đặt': 'Settings', 'Về trang chủ': 'Back to home',
+    'Chơi': 'Play', 'Tốc độ': 'Speed', 'Học': 'Learn', 'Giải': 'Solve', 'Hẹn giờ': 'Timer', 'Cài đặt': 'Settings', 'Về trang chủ': 'Back to home',
     'Khối Rubik 3D: kéo vào khối để xoay một lớp, kéo ra ngoài để xoay cả khối, chụm hai ngón để thu phóng, chạm hai lần để về góc nhìn mặc định':
       '3D Rubik\'s Cube: drag on the cube to turn a layer, drag outside to turn the whole cube, pinch to zoom, double-tap to reset the view',
     'Bóc khối ra từng mảnh': 'Peel the cube into pieces', 'Gom khối lại': 'Put the cube back together', 'Điều khiển khối': 'Cube controls',

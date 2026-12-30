@@ -7,9 +7,9 @@
  * ở khoá localStorage khác nên KHÔNG bị đụng. Module khác (vd. chế độ điều khiển V4) thêm khoá của mình: RB.DEFAULTS.KEYS.push('khoá'); RB.DEFAULTS.values.khoá = giá trị. */
 export const values = {
   color: 'tuoi', cubeKind: 'stickerless', cubeRound: 'mid', cubeGap: 'tight', tape: { preset: 'ios' }, xrayStyle: 'flip', xrayAlways: false,
-  sound: true, vol: 0.8, glass: true, haptic: true, fx: true, cine: true, sens: 1, 'kp-lefty': false, 'kp-size': 'M', size: 3
+  sound: true, vol: 0.8, glass: true, haptic: true, fx: true, cine: true, sens: 1, 'kp-lefty': false, 'kp-size': 'M', 'kp-lesson': true, size: 3
 };
 export const KEYS = ['color', 'colorPrev', 'cubeKind', 'cubeRound', 'cubeGap', 'tape', 'xrayStyle', 'xrayAlways', 'sound', 'vol', 'glass',
-  'haptic', 'fx', 'cine', 'reduce', 'sens', 'kp-lefty', 'kp-size', 'size',
+  'haptic', 'fx', 'cine', 'reduce', 'sens', 'kp-lefty', 'kp-size', 'kp-lesson', 'size',
   'themeMode', 'fs', 'gyro', 'lang'];
 window.RB = window.RB || {}; window.RB.DEFAULTS = { values, KEYS };

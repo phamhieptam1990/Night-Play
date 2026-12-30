@@ -36,7 +36,7 @@ exports.flow = async () => {
     // theo gợi ý một nước: mũi tên tắt (chỉ chỉ khi hỏi)
     await pg.evaluate((m) => RB.anim.move(m, { source: 'user' }), i.arrow); i = await info(pg); eq(!i.arrow, tag + 'làm xong nước gợi ý mà mũi tên còn');
     // ngưng ngắn giữa công thức: chưa báo; ngưng lâu: báo lạc
-    await pg.click('#rb-l-reset'); await waitView(pg, 'do', 2);
+    await pg.click('.rb-kpb.restart'); await waitView(pg, 'do', 2);
     await pg.evaluate(() => { RB.practiceCfg.stuckMs = 60000; RB.practiceCfg.lostMs = 1500; });
     await breakMoves(pg, 2); eq(!(await low(pg, id)), tag + 'ca kiểm lạc không phá được tầng dưới');
     await sleep(500); eq((await info(pg)).card === '', tag + 'mới ngưng 0,5 s giữa công thức đã báo lạc');

@@ -24,6 +24,7 @@ import { createQuality } from './rb-quality.js';
 import { createInstall } from './rb-install.js';
 import { createSize } from './rb-size.js';
 import { createOrient } from './rb-orient.js';
+import { createHome } from './rb-home.js';
 
 const root = document.documentElement;
 const TABS = [
@@ -96,5 +97,6 @@ if (scene) {
   createSize({ scene, anim, input, controls: ctl, player });   // sau createMore (cần #rb-more), createExplode, xray có thể chưa có: kiểm tra khi dùng
 }
 createSettings({ scene });
+createHome();
 if (scene) { createQuality(scene); if (/[?&]debug=1/.test(location.search)) import('./rb-debug.js').then((m) => m.createDebug(scene)); }
 createInstall();   // sau cùng: cần RB.themes/gyro/ui; áp Giảm chuyển động (hệ thống + tuỳ chọn) lên cảnh

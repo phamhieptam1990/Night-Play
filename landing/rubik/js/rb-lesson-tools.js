@@ -21,7 +21,7 @@ export function createLessonTools({ ctl, sheet }) {
   const RB = window.RB, bar = ctl.querySelector('.rb-bar'), undo = ctl.querySelector('#rb-l-undo');
   const keysBtn = roundBtn('rb-l-keys', ICON.keys, tr('Bàn phím ký hiệu', 'Notation keypad')), eyeBtn = roundBtn('rb-l-eye', ICON.eye, tr('Giữ để xem phía sau', 'Hold to see the back'));
   const eyePlayer = roundBtn('rb-b-eye', ICON.eye, tr('Giữ để xem phía sau', 'Hold to see the back'));   // trong thanh player của pha xem
-  keysBtn.setAttribute('aria-pressed', 'false');;
+  keysBtn.setAttribute('aria-pressed', 'false'); keysBtn.insertAdjacentHTML('beforeend', '<span>' + tr('Bàn phím', 'Keypad') + '</span>');
   undo.after(keysBtn); bar.appendChild(eyeBtn);
   const pb = document.getElementById('rb-bar-player'); if (pb) pb.appendChild(eyePlayer);
   const bind = () => { if (RB.xray && RB.xray.bindHold) { RB.xray.bindHold(eyeBtn); RB.xray.bindHold(eyePlayer); return true; } return false; };
@@ -31,7 +31,7 @@ export function createLessonTools({ ctl, sheet }) {
   new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   keysBtn.addEventListener('click', () => {
     if (!RB.keypad) return;
-    if (keysOpen()) RB.keypad.hide(); else { if (sheet && sheet.setDetent) sheet.setDetent('peek'); RB.keypad.show(); }
+    if (keysOpen()) RB.keypad.hide(); else { if (sheet && sheet.setDetent) sheet.setDetent('peek'); if (RB.lessonKeys) RB.lessonKeys.reopen(); else RB.keypad.show(); }
     sync();
   });
   // khối kính (bật/tắt, nhớ lựa chọn) và so sánh hai thế: chỉ hiện ở bài có dữ liệu
@@ -43,7 +43,7 @@ export function createLessonTools({ ctl, sheet }) {
     b.setAttribute('aria-pressed', String(on)); b.classList.toggle('on', on); }); };
   [glassBtn, glassPlayer].forEach((b) => b.addEventListener('click', () => { if (RB.lessonGlass) RB.lessonGlass.set(!RB.lessonGlass.get()); glassSync(); }));
   addEventListener('rb:set', glassSync);
-  const openCompare = () => { if (!lesson || !lesson.compare) return; closeKeys();
+  const openCompare = () => { if (!lesson || !lesson.compare) return;
     import('./rb-compare.js').then((m) => m.openCompare(lesson.compare, { ori: !!lesson.markOri })).catch((e) => console.warn('Không mở được màn so sánh', e)); };
   vsBtn.addEventListener('click', openCompare);
   function setLesson(L) {

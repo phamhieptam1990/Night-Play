@@ -1,0 +1,66 @@
+/* Bàn phím trong bài học (js/rb-kp-lesson.js) và nút nhà khi bàn phím mở (js/rb-home.js). */
+.rb-kpl { display: none; gap: 4px; margin-bottom: 4px; }
+body.rb-kp-lsn .rb-kpl { display: flex; }
+body.rb-kp-lsn .rb-rc { display: none; }   /* gợi ý công thức "Khối đã giải xong / Thư viện" không thuộc bài */
+.rb-kpb { flex: 1 1 0; min-width: 44px; min-height: 44px; padding: 3px 1px; border: 0; border-radius: 12px; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 2px; background: var(--fill); color: var(--label); cursor: pointer; touch-action: manipulation; }
+.rb-kpb svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.rb-kpb span { font: 600 11px/1.1 var(--font); white-space: nowrap; }
+.rb-kpb[hidden] { display: none; }
+.rb-kpb:disabled { color: var(--label-3); cursor: default; }
+.rb-kpb.on { background: var(--tint-fill); color: var(--on-tint); }
+.rb-kpb:active:not(:disabled) { transform: scale(.95); }
+.rb-kpb:focus-visible, .rb-kt:focus-visible, #rb-kp-open:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: 2px; }
+/* cột phải: thẳng khối (chỉ trong bài), nhà (khi bàn phím mở) */
+.rb-kt.orient, .rb-kt.home { display: none; text-decoration: none; order: 4; }
+.rb-kt.home { order: 5; }
+body.rb-kp-lsn.rb-kp-on .rb-kt.orient:not([hidden]) { display: flex; }
+body.rb-kp-on[data-tab="choi"] .rb-kt.home { display: grid; }
+body.rb-kp-lsn.rb-kp-on :is(.rb-kt.home, .rb-kt.orient, .rb-xray-btn, .rb-kt.speed) { display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1px; width: 54px; height: 48px; border-radius: 16px; margin-left: -10px; }
+body.rb-kp-lsn.rb-kp-on .rb-kt.orient[hidden] { display: none; }
+.rb-kt small, .rb-xray-btn small { display: none; font: 600 10px/1.1 var(--font); white-space: nowrap; }
+body.rb-kp-lsn.rb-kp-on :is(.rb-kt, .rb-xray-btn) small { display: block; }
+body.rb-kp-lsn.rb-kp-on :is(.rb-kt, .rb-xray-btn) svg { width: 20px; height: 20px; }
+body.rb-kp-lsn.rb-kp-on #rb-top-tools { display: flex; top: calc(var(--safe-t) + 76px); }
+body.rb-kp-lsn :is(.rb-kt.undo, #rb-kp-stat), body.rb-kp-lsn.rb-kp-on #rb-top-tools > #rb-kp-stat { display: none; }   /* hoàn tác đã ở hàng nút của bài */
+body.rb-kp-lsn.rb-kp-on .rb-pip-back, body.rb-kp-lsn.rb-kp-on .rb-pip-ring { top: calc(var(--safe-t) + 168px); }   /* dưới nút loa + nút nhà */
+@media (orientation: portrait) {   /* dọc: nhà nằm dưới nút loa (mép trái), cột phải còn 3 nút nên không chạm thẻ lời kể cả khi thẻ cao thêm */
+  body.rb-kp-lsn.rb-kp-on #rb-top-tools > .rb-kt.home { position: fixed; left: 17px; top: calc(var(--safe-t) + 122px); margin-left: 0; }
+}
+/* thẻ lời thu một dòng tiêu đề: chỉ còn linh vật + lời (kéo lên đọc đủ) */
+body.rb-kp-lsn.rb-kp-on .rb-eyebrow { display: none; }
+body.rb-kp-lsn.rb-kp-on .rb-sh-peek { padding: 14px 10px 8px; gap: 4px 8px; flex-wrap: wrap; }
+body.rb-kp-lsn.rb-kp-on .rb-pk-m .rb-mascot { width: 32px; height: 32px; }
+body.rb-kp-lsn.rb-kp-on .rb-pk-t { flex-basis: 7em; }
+body.rb-kp-lsn.rb-kp-on .rb-say { font-size: .82rem; line-height: 1.25; -webkit-line-clamp: 2; }
+body.rb-kp-lsn.rb-kp-on #rb-sheet:not([data-detent="peek"]) .rb-say { -webkit-line-clamp: unset; }
+body.rb-kp-lsn.rb-kp-on .rb-pk-act.alt { width: 44px; min-width: 44px; padding: 0; font-size: 0; }
+html[data-rb-fs] body.rb-lesson.rb-kp-lsn.rb-kp-on .rb-pk-act.alt::before { content: "▷"; font-size: 20px; line-height: 1; }
+body.rb-kp-lsn.rb-kp-on .rb-pk-act.alt[data-dup] { display: none; }   /* trùng nút Làm lại / ✕ */
+body.rb-kp-on .rb-vs-open { display: none; }
+@media (max-height: 640px) {   /* màn thấp: cột 4 nút kết thúc trên thẻ lời */
+  body.rb-kp-lsn.rb-kp-on #rb-top-tools { gap: 4px; top: calc(var(--safe-t) + 72px); }
+  body.rb-kp-lsn.rb-kp-on :is(.rb-kt.home, .rb-kt.orient, .rb-xray-btn, .rb-kt.speed) { height: 44px; border-radius: 14px; }
+  body.rb-kp-lsn.rb-kp-on :is(.rb-kt, .rb-xray-btn) svg { width: 18px; height: 18px; }
+}
+/* mở lại bàn phím: nút trong hàng của bài (bài học) hoặc nút nổi (khoá học) */
+#rb-l-keys span { display: none; font: 600 14px/1.1 var(--font); }
+body.rb-kp-lsn #rb-lesson-ctl #rb-l-keys { width: auto; min-width: 48px; padding: 0 14px; gap: 6px; background: var(--tint-fill); color: var(--on-tint); }
+body.rb-kp-lsn #rb-lesson-ctl #rb-l-keys span { display: inline; position: static; width: auto; height: auto; clip: auto; white-space: nowrap; }
+@media (max-width: 430px) { body.rb-kp-lsn #rb-lesson-ctl.many #rb-l-keys { width: auto; padding: 0 8px; } body.rb-kp-lsn #rb-lesson-ctl.many #rb-l-keys span { font-size: 12px; } }
+#rb-kp-open { display: none; position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--safe-b) + 12px); z-index: 8; min-height: 48px; padding: 0 18px; border: 0;
+  border-radius: 24px; align-items: center; gap: 8px; background: var(--tint-fill); color: var(--on-tint); font: 600 15px var(--font); box-shadow: var(--shadow); cursor: pointer; }
+#rb-kp-open svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+body.rb-kp-lsn.rb-crs-play:not(.rb-kp-on) #rb-kp-open { display: flex; }
+@media (max-height: 600px) and (orientation: portrait) {
+  body.rb-kp-lsn .rb-kp { --kh: 46px; }
+  body.rb-kp-lsn .rb-kp[data-size="L"] { --kh: 50px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  body.rb-kp-lsn .rb-kp { --kh: 44px; }
+  body.rb-kp-lsn.rb-kp-on :is(.rb-kt, .rb-xray-btn) { margin-left: 0; }
+  body.rb-kp-lsn.rb-kp-on #rb-top-tools { gap: 6px; }
+}
+body.rbt-busy .rb-back { pointer-events: none; opacity: .35; }
+body.rbt-busy.rbt-focus .rb-back { opacity: 0; }

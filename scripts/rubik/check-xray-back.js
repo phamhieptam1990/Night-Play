@@ -94,7 +94,7 @@ async function main() {
     await lesson(pg, 2);
     for (const kp of [false, true]) {
       const r = await pg.evaluate(async (kp) => {
-        if (kp) document.getElementById('rb-l-keys').click();
+        if (kp) RB.lessonKeys.reopen(); else RB.keypad.hide();   // bài mở sẵn bàn phím (30/12): đo cả hai trạng thái
         await new Promise((r) => setTimeout(r, 350)); RB.xray.hold(true); await new Promise((r) => setTimeout(r, 200));
         const ring = RB.xray.pip, a = ring.getBoundingClientRect(), shown = !ring.hidden && a.width > 60 && getComputedStyle(ring).display !== 'none';
         const hit = ['#rb-sheet', '#rb-lesson-ctl', '#rb-ls-x', '#rb-band', '.rb-kp', '#rb-top-tools > button'].filter((s) => Array.from(document.querySelectorAll(s)).some((e) => {

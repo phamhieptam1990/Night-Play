@@ -80,10 +80,11 @@ export function createXray(scene) {
     hold(on) { if (holding === !!on) return; holding = !!on; if (on) buzz(); refresh(); }
   };
   btn = document.createElement('button'); btn.type = 'button'; btn.id = 'rb-xray-btn'; btn.className = 'rb-xray-btn'; btn.setAttribute('aria-pressed', 'false');
-  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><small></small>';
   const label = () => {
     const en = (window.RB.i18n && window.RB.i18n.lang || document.documentElement.lang) === 'en';
     btn.setAttribute('aria-label', en ? 'Hold to see the back' : 'Giữ để xem phía sau'); btn.title = en ? 'Hold to see the back (V key)' : 'Giữ để xem phía sau (phím V)';
+    btn.lastChild.textContent = en ? 'Back side' : 'Mặt sau';
   };
   label(); addEventListener('rb:lang', label); api.button = btn; (document.getElementById('rb-top-tools') || document.body).appendChild(btn);   // cùng cột flex với ô giờ, hoàn tác, tốc độ
   const end = () => api.hold(false), press = () => api.hold(true);
@@ -97,7 +98,7 @@ export function createXray(scene) {
   }
   bindHold(btn); api.bindHold = bindHold;
   const skip = (e) => /^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName) || e.ctrlKey || e.metaKey || e.altKey;
-  addEventListener('keydown', (e) => { if ((e.key === 'v' || e.key === 'V') && !e.repeat && !skip(e) && document.body.dataset.tab === 'choi') press(); });
+  addEventListener('keydown', (e) => { if ((e.key === 'v' || e.key === 'V') && !e.repeat && !skip(e) && (document.body.dataset.tab === 'choi' || document.body.classList.contains('rb-kp-lsn'))) press(); });
   addEventListener('keyup', (e) => { if (e.key === 'v' || e.key === 'V') end(); });
   addEventListener('blur', end); addEventListener('rb:xray-toggle', () => api.hold(!holding));
   addEventListener('rb:set', (e) => { const k = e.detail && e.detail.key; if (k === 'xrayStyle' || k === 'xrayAlways' || k === '*') refresh(); });

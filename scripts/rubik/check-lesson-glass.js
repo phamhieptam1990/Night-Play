@@ -63,12 +63,12 @@ async function main() {
     eq(after.solid === before.solid && !after.bad.length, mv + ' sau nước: mảnh đặc đổi hoặc vật liệu sai ' + after.bad.join(' '));
   }
   // tắt / bật bằng nút, nhớ lựa chọn
-  await pg.click('#rb-l-glass'); let b = await probe(pg);
+  await pg.click('.rb-kpb.glass'); let b = await probe(pg);
   eq(b.glass === 0 && !b.core && !b.bad.length && !b.info.arrow && b.info.eyes === 0, 'tắt kính: khối phải bình thường ' + JSON.stringify([b.glass, b.core, b.bad.length, b.info.eyes]));
-  eq(await pg.evaluate(() => JSON.parse(localStorage.getItem('rb-set')).glass === false && document.getElementById('rb-l-glass').getAttribute('aria-pressed') === 'false'),
+  eq(await pg.evaluate(() => JSON.parse(localStorage.getItem('rb-set')).glass === false && document.querySelector('.rb-kpb.glass').getAttribute('aria-pressed') === 'false'),
     'tắt kính: chưa nhớ lựa chọn');
   const off = { calls: await calls(), ms: await time() };
-  await pg.click('#rb-l-glass'); b = await probe(pg); eq(b.glass === 17 && b.info.eyes > 0, 'bật lại kính không khôi phục');
+  await pg.click('.rb-kpb.glass'); b = await probe(pg); eq(b.glass === 17 && b.info.eyes > 0, 'bật lại kính không khôi phục');
   const on = { calls: await calls(), ms: await time() };
   // bộ màu, kiểu khối, theme, khung trong suốt
   for (const [name, fn] of [['mù màu', () => RB.themes.set('mumau')], ['chuẩn', () => RB.themes.set('chuan')], ['viền đen', () => RB.cubeStyle.set({ kind: 'border' })],
@@ -95,7 +95,7 @@ async function main() {
     eq(c.info.eyes > 0, 'bài ' + id + ': không có dấu mắt'); await pg.evaluate(() => RB.lessons.exit()); await pg.waitForFunction(() => !document.body.classList.contains('rb-lesson'));
   }
   // so sánh
-  await lesson(pg, 4); await pg.click('#rb-l-vs'); await pg.waitForFunction(() => window.RB.compare && RB.compare.isOpen());
+  await lesson(pg, 4); await pg.click('.rb-kpb.vs'); await pg.waitForFunction(() => window.RB.compare && RB.compare.isOpen());
   const st0 = await pg.evaluate(() => [RB.compare.view().state(0), RB.compare.view().state(1)]); eq(st0[0] !== st0[1], 'VS: hai thế giống nhau');
   await pg.click('.rb-vs-side[data-i="1"]'); eq(await pg.evaluate(() => RB.compare.view().playing(1)), 'VS: bấm một bên không chạy lời giải');
   await pg.waitForFunction(() => !RB.compare.view().playing(1), { timeout: 15000 });

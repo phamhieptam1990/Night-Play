@@ -24,7 +24,9 @@ export function createScene(canvas, opts = {}) {
 
   let lastFill = '';
   const key = () => fillNow() + document.body.dataset.tab;
-  const fillNow = () => { const b = document.body; if (b.classList.contains('rb-kp-on') && innerHeight <= 640 && innerWidth <= 600) return FILL_KP; if (b.classList.contains('rb-lesson') && !b.classList.contains('rb-kp-on') && innerHeight <= 640 && innerWidth <= 600)
+  const fillNow = () => { const b = document.body, c = b.classList;
+    if (c.contains('rb-lesson') && c.contains('rb-kp-on') && innerWidth <= 600) return c.contains('rb-flabels-on') ? .8 : innerHeight <= 640 ? FILL_KP : .84;   // bài + bàn phím: khối gần bằng tab Chơi
+    if (b.classList.contains('rb-kp-on') && innerHeight <= 640 && innerWidth <= 600) return FILL_KP; if (b.classList.contains('rb-lesson') && !b.classList.contains('rb-kp-on') && innerHeight <= 640 && innerWidth <= 600)
       return FILL_LESSON_SMALL;   // máy thấp: khối trong bài to hết cỡ
     return b.dataset.tab === 'choi' && !b.classList.contains('rb-kp-on') && !b.classList.contains('rb-lesson') ? FILL_PLAY : FILL; };
   function fit() {

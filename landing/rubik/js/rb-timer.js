@@ -41,6 +41,7 @@
   function setPhase(p, h) {
     phase = p; hold = h || null; root.dataset.phase = p; host.dataset.phase = p; host.dataset.hold = hold || '';
     document.body.classList.toggle('rbt-focus', p === 'running' && document.body.dataset.tab === 'gio');
+    document.body.classList.toggle('rbt-busy', (p !== 'idle' || !!hold) && document.body.dataset.tab === 'gio');   // quan sát / giữ tay / chạy: chạm nhầm nút nhà không rời trang
     var hints = { idle: insp ? t('Chạm để bắt đầu quan sát', 'Tap to start inspecting') : t('Giữ rồi thả để bắt đầu', 'Hold then release to start'),
       inspect: t('Quan sát. Giữ rồi thả để chạy', 'Inspecting. Hold then release to run'), running: '' };
     elHint.textContent = hold === 'wait' ? t('Giữ thêm chút nữa…', 'Keep holding…') : hold === 'ready' ? t('Thả tay để chạy', 'Release to run') : (hints[p] || '');
