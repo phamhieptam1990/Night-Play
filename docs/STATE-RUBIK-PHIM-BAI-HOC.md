@@ -20,3 +20,6 @@ bàn phím ẩn sau nút nhỏ; mở ra thì mất Gợi ý, Làm lại, Khối 
 - Cạnh khối trong bài so với tab Chơi: 414x715 92–97%, 375x553 69–81% (fs4 65–76%), 390x844 108–114%, 844x390 81%, iPad 88–95%.
 - Ảnh bàn giao: /Users/lap60775/a4b/luu-phien-24-12/anh/rubik-phim-bai-hoc.jpg
 - Chưa kiểm: iPhone 11 thật; bài khối 2x2/4x4/5x5 khi mở phím (chưa nhìn ảnh); Làm lại ở bài "trường hợp" của khoá; bài chơi/trường hợp của khoá không nhớ giữa bước khi về trang chủ (chỉ nhớ theo bài).
+
+## 31/12: v1092
+Khối không còn bị bàn phím che ở màn rộng (cửa sổ thấp: phím sang cột phải); phím máy tính chạy ở mọi màn mở bàn phím, hai kiểu Đúng chữ / Chơi tốc độ (kb-map). Kiểm: check-kp-khong-che.js, check-phim-may.js. Chưa thử Safari thật, Telex thật.

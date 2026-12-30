@@ -57,7 +57,7 @@ exports.keys = async (br) => {
   // máy tính: phím thật
   const pc = await open(br, { w: 1440, h: 900, desktop: true });
   await lesson(pc, 9); ok(await kpOpen(pc), 'máy tính: tự mở'); const a = await state(pc);
-  await pc.keyboard.press('i'); await idle(pc); ok((await state(pc)) !== a, 'phím thật xoay trong bài'); await pc.keyboard.press('Backspace'); await idle(pc); ok((await state(pc)) === a, 'Backspace hoàn tác trong bài');
+  await pc.keyboard.press('r'); await idle(pc); ok((await state(pc)) !== a, 'phím thật xoay trong bài'); await pc.keyboard.press('Backspace'); await idle(pc); ok((await state(pc)) === a, 'Backspace hoàn tác trong bài');
   await T.layout(pc, '1440x900'); await shot(pc, 'l9-1440x900-dark2');
 };
 

@@ -5,7 +5,7 @@ Object.assign(en.map, {
   'Thoát bàn phím': 'Close keypad', 'Tốc độ': 'Speed', 'Tay trái': 'Left hand', 'Cỡ S': 'Size S', 'Cỡ M': 'Size M', 'Cỡ L': 'Size L',
   'Lớp Shift: B, E, S và nước rộng': 'Shift layer: B, E, S and wide moves', 'Lặp nước vừa rồi: R R thành R2': 'Repeat the last move: R R becomes R2',
   'Phím tắt': 'Shortcuts', 'Phím tắt trên bàn phím máy tính': 'Computer keyboard shortcuts', 'Đóng phím tắt': 'Close shortcuts',
-  'Bấm ? để mở/tắt bảng phím tắt. Backspace = hoàn tác.': 'Press ? to toggle this map. Backspace = undo.',
+  'Phím máy tính': 'Computer keys', 'Đúng chữ': 'Letters', 'Chơi tốc độ': 'Speed',
   'Chế độ Tốc độ: 70 ms mỗi nước, góc nhìn cố định': 'Speed mode: 70 ms per move, fixed view'
 });
 Object.assign(en.map, {

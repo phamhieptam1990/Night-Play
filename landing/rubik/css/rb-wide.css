@@ -21,7 +21,30 @@
   body[data-tab="choi"] #rb-controls { left: auto; right: 0; top: 0; bottom: 0; width: var(--side-w); height: auto; padding: 0 12px; }
   body[data-tab="choi"] .rb-bar { flex-wrap: wrap; max-width: 250px; gap: 12px; }
   body[data-tab="choi"] #rb-b-solve { order: -1; flex: 1 0 100%; }
-  body.rb-kp-on #rb-usable { right: calc(var(--side-w) + 20px); bottom: 0; }
+  html body.rb-kp-on #rb-usable { right: calc(var(--side-w) + 20px); bottom: 0; }
   body.rb-kp-on .rb-kp { left: auto; right: 8px; width: calc(var(--side-w) + 12px); max-width: none; --kh: 44px; }
   body.rb-kp-on .rb-kp-grid { gap: 3px; }
+  /* luyện công thức / khoá / bịt mắt: HUD lên hàng trên cùng của cột trái (thay băng ký hiệu), khối nằm ngay dưới HUD; bảng bịt mắt sang cột phải */
+  html body.rb-kp-on:is(.rb-algd, .rb-crs, .rb-bld) #rb-band, html body.rb-bld:not(.rb-bld-recall) #rb-band { display: none; }
+  body.rb-kp-on :is(#rb-alg-hud, #rb-cr-hud, #rb-bld-hud) { top: calc(var(--safe-t) + 22px); left: 76px; right: calc(var(--side-w) + 82px); margin-inline: auto; }
+  html body.rb-kp-on:is(.rb-algd-drill, .rb-crs-play, .rb-bld-in) #rb-usable { top: calc(var(--safe-t) + 72px); }
+  body.rb-bld:not(.rb-kp-on):not(.rb-bld-recall) #rb-bld-panel { left: auto; right: 8px; width: var(--side-w); margin: 0; bottom: 8px; max-height: calc(100dvh - 76px); }
+  html body.rb-bld:not(.rb-kp-on):not(.rb-bld-recall) #rb-usable { top: 0; right: calc(var(--side-w) + 16px); bottom: var(--tab-h); }
+  body.rb-bld:not(.rb-kp-on):not(.rb-bld-recall) #rb-tabbar { right: calc(var(--side-w) + 16px); }
+}
+/* (3) Cửa sổ máy tính / iPad ngang THẤP (cao 501-820): bàn phím xoay nằm cột phải, khối dùng trọn chiều cao cột trái (đặt dưới khối thì khối chỉ còn ~190px).
+ * Thẻ bài nằm ngay trên bàn phím; bảng bịt mắt cũng sang cột phải. */
+@media (min-width: 900px) and (min-height: 501px) and (max-height: 820px) and (orientation: landscape) {
+  :root { --kpc-w: min(430px, 40vw); }
+  body.rb-kp-on .rb-kp { left: auto; right: 12px; width: var(--kpc-w); max-width: none; margin: 0; }
+  html body.rb-kp-on #rb-usable, html body.rb-lesson.rb-kp-on #rb-usable, html body.rb-lesson.rb-kp-on #rb-win { left: 70px; right: calc(var(--kpc-w) + 82px); bottom: 12px; }
+  body.rb-kp-on #rb-band { right: calc(var(--kpc-w) + 24px); }
+  body.rb-kp-on #rb-alg-hud, body.rb-kp-on #rb-cr-hud, body.rb-kp-on #rb-bld-hud { right: calc(var(--kpc-w) + 24px); margin-inline: auto; }
+  body.rb-kp-on #rb-top-tools { right: calc(var(--kpc-w) + 24px); }
+  body.rb-lesson.rb-kp-on #rb-sheet { left: auto; right: 12px; width: var(--kpc-w); margin: 0; }
+  body.rb-kp-on #rb-toast { left: calc((100vw - var(--kpc-w)) / 2); bottom: 12px; }
+  body.rb-bld:not(.rb-kp-on):not(.rb-bld-recall) #rb-bld-panel { left: auto; right: 12px; width: var(--kpc-w); max-width: none; margin: 0; bottom: 12px; max-height: calc(100dvh - 90px); }
+  html body.rb-bld:not(.rb-kp-on):not(.rb-bld-recall) #rb-usable { right: calc(var(--kpc-w) + 24px); bottom: var(--tab-h); }
+  body.rb-bld:not(.rb-kp-on):not(.rb-bld-recall) #rb-tabbar { right: calc(var(--kpc-w) + 24px); }
+  body.rb-bld:not(.rb-kp-on):not(.rb-bld-recall) #rb-band { right: calc(var(--kpc-w) + 24px); }
 }

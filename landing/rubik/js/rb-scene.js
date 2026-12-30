@@ -6,6 +6,7 @@ import { createEnv } from './rb-env.js';
 import { createShadow } from './rb-shadow.js';
 
 const IDLE_MS = 1000 / 30, FILL = 0.74, FILL_PLAY = 0.85, FILL_KP = 0.94, FILL_LESSON_SMALL = 0.9, FOV = 30, SPIN = 0.32;   // FILL: bề rộng khối / bề rộng khung; FILL_PLAY: tab Chơi khi bàn phím đóng
+const TWO_COL = '(min-width: 900px) and (min-height: 501px) and (max-height: 820px) and (orientation: landscape)';   // khớp rb-wide.css mục 3
 
 export function createScene(canvas, opts = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -25,6 +26,7 @@ export function createScene(canvas, opts = {}) {
   let lastFill = '';
   const key = () => fillNow() + document.body.dataset.tab;
   const fillNow = () => { const b = document.body, c = b.classList;
+    if (c.contains('rb-kp-on') && matchMedia(TWO_COL).matches) return FILL_PLAY;   // bàn phím ở cột phải (rb-wide.css mục 3): khối to như tab Chơi
     if (c.contains('rb-lesson') && c.contains('rb-kp-on') && innerWidth <= 600) return c.contains('rb-flabels-on') ? .8 : innerHeight <= 640 ? FILL_KP : .84;   // bài + bàn phím: khối gần bằng tab Chơi
     if (b.classList.contains('rb-kp-on') && innerHeight <= 640 && innerWidth <= 600) return FILL_KP; if (b.classList.contains('rb-lesson') && !b.classList.contains('rb-kp-on') && innerHeight <= 640 && innerWidth <= 600)
       return FILL_LESSON_SMALL;   // máy thấp: khối trong bài to hết cỡ

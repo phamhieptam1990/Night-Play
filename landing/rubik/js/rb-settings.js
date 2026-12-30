@@ -80,7 +80,8 @@ export function createSettings({ scene }) {
       seg('Cách xoay lớp', ctlOpts, () => get('ctl', ctlDef()), (v) => set('ctl', v), ['touch', '#ff9f0a']),
       rng('Độ nhạy kéo xoay', 0.5, 2, 0.1, 'sens', 1, ['touch', '#5856d6']),
       sw('Bàn phím cho tay trái', '', () => !!get('kp-lefty', false), (v) => set('kp-lefty', v), false, ['hand', '#5ac8fa']),
-      seg('Cỡ phím', [{ v: 'S', label: 'Nhỏ' }, { v: 'M', label: 'Vừa' }, { v: 'L', label: 'Lớn' }], () => get('kp-size', 'M'), (v) => set('kp-size', v), ['kbd', '#8e8e93']));
+      seg('Cỡ phím', [{ v: 'S', label: 'Nhỏ' }, { v: 'M', label: 'Vừa' }, { v: 'L', label: 'Lớn' }], () => get('kp-size', 'M'), (v) => set('kp-size', v), ['kbd', '#8e8e93']),
+      seg('Phím máy tính', [{ v: 'letters', label: 'Đúng chữ' }, { v: 'cstimer', label: 'Chơi tốc độ' }], () => get('kb-map', 'letters'), (v) => set('kb-map', v), ['kbd', '#5856d6']));
     const gyroOk = typeof DeviceOrientationEvent !== 'undefined' && !!RB.gyro;
     group(b, 'Âm thanh và rung', 'iPhone đang gạt im lặng thì không có tiếng. ' + (gyroOk ? 'Nghiêng khối cần máy có cảm biến.' : 'Máy này chưa hỗ trợ nghiêng khối.'),
       sw('Âm thanh hiệu ứng', '', () => get('sound', true) !== false, (v) => set('sound', v), false, ['sound', '#ff3b30']),

@@ -76,9 +76,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms)), errs = [], ok = (c,
       await pg.evaluate(() => RB.speed.set(false)); await reset();
       // phím máy tính
       await pg.evaluate(() => RB.keypad.hide()); await reset();
-      for (let i = 0; i < 6; i++) for (const k of ['i', 'j', 'k', 'f']) { await pg.keyboard.press(k); }
-      await idle(); ok(await pg.evaluate(() => RB.anim.getState() === RB.state.SOLVED), tag + ' phím máy: i j k f x6');
-      await reset(); await pg.keyboard.press('i'); await idle(); await pg.keyboard.press('Backspace'); await idle();
+      for (let i = 0; i < 6; i++) for (const k of ['r', 'u', 'R', 'U']) {
+        const sh = k === k.toUpperCase(); if (sh) await pg.keyboard.down('Shift'); await pg.keyboard.press('Key' + k.toUpperCase()); if (sh) await pg.keyboard.up('Shift');
+      }
+      await idle(); ok(await pg.evaluate(() => RB.anim.getState() === RB.state.SOLVED), tag + ' phím máy: R U Shift+R Shift+U x6');
+      await reset(); await pg.keyboard.press('r'); await idle(); await pg.keyboard.press('Backspace'); await idle();
       ok(await pg.evaluate(() => RB.anim.getState() === RB.state.SOLVED), tag + ' Backspace hoàn tác');
       await pg.evaluate(() => document.body.classList.remove('rb-focus')); await pg.click('#rb-b-keys'); await sleep(500);
     }
