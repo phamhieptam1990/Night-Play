@@ -1,4 +1,5 @@
-/* rb-lesson-run.js - chạy MỘT bài học trên khối: màn "Xem" (RB.player tự chạy thuật toán) -> "Tới bạn" (làm trên khối) -> thắng (sao + huy hiệu).
+/* rb-lesson-run.js - chạy MỘT bài học trên khối: màn "Xem" (RB.player tự chạy thuật toán) -> "Tới bạn" (làm trên khối) -> thắng (sao + huy hiệu). Bài Cơ bản 1-7 (lesson.practice)
+ * đi bốn nhịp ở rb-lesson-practice.js; ở đây giữ khung chung (thẻ, nút, đóng bài) và bài nhập môn / khoá học.
 * API: createRun(deps) -> { start(lesson, opts{onProgress,onNext,onExit}), exit(), isActive(), lesson() }. Bài khoá học cấp 2-4 dùng lại: L.last = true (nút cuối 'Về danh sách'), L.eyebrow =
  * [vi,en].
  * deps = { anim, player, tape, scene, input, hl, sheet }. Khối là nguồn sự thật = RB.state qua anim.getState(); xong thoát thì trả khối về như trước khi vào bài. */
@@ -7,6 +8,10 @@ import { describe } from './rb-tape.js';
 import { createLessonTools } from './rb-lesson-tools.js';
 import { createFaceLabels } from './rb-face-labels.js';
 import { figure } from './rb-lesson-fig.js';
+import { createPractice } from './rb-lesson-practice.js';
+import { createFirst } from './rb-first-solve.js';
+import { createVoiceButton } from './rb-voice-btn.js';
+import { createReal } from './rb-real.js';
 
 const I = {
   undo: '<path d="M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 010 11H11"/>', reset: '<path d="M20 12a8 8 0 11-2.5-5.8M20 4v5h-5"/>',
@@ -42,17 +47,19 @@ export function createRun({ anim, player, tape, scene, input, hl, sheet }) {
   const bUndo = ctl.querySelector('#rb-l-undo'), bReset = ctl.querySelector('#rb-l-reset'), bHint = ctl.querySelector('#rb-l-hint');
 
   let stepMv = [], stepSt = [], stepIdx = 0;   // bài có steps: nước phải bấm lần lượt + trạng thái sau mỗi nước (báo từng bước)
-  let L = null, opts = {}, savedDim = 3, mode = null, startSt = S.SOLVED, goal = null, hist = [], won = false, saved = null, hintStage = 0, token = 0;
-  const speakTo = (txt) => say(bubble, txt);
+  let L = null, opts = {}, savedDim = 3, mode = null, startSt = S.SOLVED, goal = null, hist = [], won = false, saved = null, hintStage = 0, token = 0, resume = null;
+  const speakTo = (txt) => { say(bubble, txt); if (window.RB.voice) window.RB.voice.say(bubble, txt); };
   async function idle() { for (let i = 0; i < 80 && anim.isBusy(); i++) await wait(30); }
   async function resetTo(st) { if (input.setEnabled) input.setEnabled(false); anim.clear(); await idle(); anim.setState(st); hl.refresh(); if (input.setEnabled) input.setEnabled(true); }
   const setMode = (m) => { mode = m; document.body.dataset.lmode = m || ''; };
+  const voiceBtn = createVoiceButton();
 
   function fillBody() {
     const c = sheet.body, alg = L.alg ? N.parse(L.alg) : [];
     c.innerHTML = '<h2>' + pick(L.name) + '</h2>' + (L.fig === 'grip' ? figure(L.fig) : '') + L.body[lang() === 'en' ? 1 : 0].map((p) => '<p>' + p.replace(/</g, '&lt;') + '</p>').join('') +
       (alg.length ? '<h3>' + tr('Thuật toán', 'Algorithm') + '</h3><div class="rb-alg" role="text" aria-label="' + alg.map(describe).join(', ') + '">' +
         alg.map((m) => '<span>' + m + '</span>').join('') + '</div>' : '') + (L.fig && L.fig !== 'grip' ? figure(L.fig) : '');
+    if (L.compare) c.querySelector('h2').after(tools.compareCard());
   }
   const kp = (m) => { const k = window.RB.keypad; if (k && k.highlight) { try { k.highlight(m); } catch (e) { /* bỏ qua */ } } };
   function stepsInit() {
@@ -83,7 +90,7 @@ export function createRun({ anim, player, tape, scene, input, hl, sheet }) {
     const my = ++token; setMode('load'); won = false; win.hidden = true; ctl.hidden = true; tools.closeKeys();
     if (player.isActive()) player.close();
     await resetTo(startSt); if (my !== token) return;
-    setMode('xem'); setMood(mascot, 'idle'); speakTo(pick(L.say[0])); labelAct(tr('Tới bạn', 'Your turn') + ' ›', 'go');
+    setMode('xem'); setMood(mascot, 'idle'); speakTo(pick(L.name) + '. ' + pick(L.say[0])); labelAct(tr('Tới bạn', 'Your turn') + ' ›', 'go');
     player.load(L.demo, { autoplay: !L.noauto, onDone: () => {
       if (mode === 'xem') { speakTo(tr('Xong rồi! Giờ tới bạn nhé.', 'Done! Now it is your turn.')); act.classList.add('pulse'); }
     } });
@@ -91,40 +98,50 @@ export function createRun({ anim, player, tape, scene, input, hl, sheet }) {
   async function startTay() {
     const my = ++token; setMode('tay'); won = false; hist = []; hintStage = 0; win.hidden = true;
     if (player.isActive()) player.close();
-    await resetTo(startSt); if (my !== token) return;
-    if (window.RB.controls && window.RB.controls.reset) window.RB.controls.reset();
-    ctl.hidden = false; bUndo.disabled = true; bHint.disabled = false; tools.setHint(!!L.hint);
+    const res = resume; resume = null;
+    await resetTo(res ? res.now : startSt); if (my !== token) return;
+    const rc = window.RB.controls; if (rc && rc.reset) { rc.reset(); if (res && res.hist.length) rc.setHistory(res.hist); }
+    ctl.hidden = false; bUndo.disabled = !(res && res.hist.length); bHint.disabled = false; tools.setHint(!!L.hint);
     stepsInit(); applyTape();
     setMood(mascot, 'idle'); speakTo(pick(L.say[1])); labelAct(L.demo ? tr('Xem lại', 'Watch again') : tr('Làm lại', 'Restart'), 'alt');
+  }
+  function celebrate() {
+    win.hidden = false; win.classList.remove('on'); void win.offsetWidth; win.classList.add('on');
+    setTimeout(() => { win.hidden = true; }, reduce() ? 1800 : 2600);
   }
   function win_() {
     won = true; hist = []; kp(null); tools.closeKeys(); bUndo.disabled = true; bHint.disabled = true; setMood(mascot, 'happy'); cheer(mascot, 4000);
     const last = L.last || L.id === 7;
     speakTo(L.id === 7 ? tr('Bạn đã giải được cả khối Rubik! Tuyệt vời!', 'You solved the whole cube! Amazing!')
       : tr('Giỏi quá! Bạn hoàn thành bài này rồi.', 'Great job! Lesson complete.'));
-    labelAct(last ? tr('Về danh sách', 'Back to list') : tr('Bài tiếp', 'Next') + ' ›', 'go pulse');
-    win.hidden = false; win.classList.remove('on'); void win.offsetWidth; win.classList.add('on');
-    setTimeout(() => { win.hidden = true; }, reduce() ? 1800 : 2600);
+    labelAct(opts.stepDone ? tr('Tiếp', 'Continue') + ' ›' : last ? tr('Về danh sách', 'Back to list') : tr('Bài tiếp', 'Next') + ' ›', 'go pulse');
+    celebrate();
     if (opts.onProgress) opts.onProgress(L.id, 'done');
   }
   anim.on('commit', (c) => {
+    if (drv()) { drv().commit(c); return; }
     if (!L || mode !== 'tay' || won || c.source === 'player') return;   // nước còn sót của player (bấm Tới bạn khi demo đang chạy) không tính
     if (c.source === 'user') hist.push(c.move); else if (c.source === 'undo') hist.pop();   // 'undo' = ↶ (nút bài hoặc ↶ của bàn phím) qua RB.controls.undo
     if (c.source === 'user' || c.source === 'undo') bUndo.disabled = !undoable();
+    if (opts.onState && /^(user|undo|redo)$/.test(c.source)) opts.onState(c.state, window.RB.controls ? window.RB.controls.history() : hist);
     if (L.steps && (c.source === 'user' || c.source === 'undo') && !goal(c.state)) stepCheck(c.state);
     applyTape();
     if (goal(c.state)) win_();
   });
-  addEventListener('rb:solver-ready', () => { if (L && mode === 'tay') applyTape(); });
-  player.onChange((st) => { if (L && mode === 'xem' && !st.active) startTay(); else if (L && mode === 'tay' && !st.active) applyTape(); });   // controls.refresh (chạy trước) đặt lại băng: phủ lại băng bài
+  addEventListener('rb:solver-ready', () => { if (drv()) drv().tape(); else if (L && mode === 'tay') applyTape(); });
+  player.onChange((st) => {
+    if (drv()) { if (mode === 'xem' && !st.active) drv().afterDemo(); else if (mode === 'tay' && !st.active) drv().tape(); return; }
+    if (L && mode === 'xem' && !st.active) startTay(); else if (L && mode === 'tay' && !st.active) applyTape(); });   // controls.refresh (chạy trước) đặt lại băng: phủ lại băng bài
   const undoable = () => { const c = window.RB.controls; return c && c.history ? c.history().length > 0 : hist.length > 0; };
   bUndo.addEventListener('click', () => {   // một nguồn hoàn tác với bàn phím: RB.controls.undo (nước 'undo' -> commit ở trên bỏ hist)
     if (!undoable() || won || anim.isBusy()) return; const c = window.RB.controls;
     if (c && c.undo) { c.undo(1.6); return; }
     const m = hist.pop(); bUndo.disabled = !hist.length; anim.move(N.invert([m])[0], { speed: 1.6, noHistory: true, source: 'lesson' }); });
-  bReset.addEventListener('click', () => startTay());
+  bReset.addEventListener('click', () => { if (drv()) drv().restart(); else startTay(); });
   bHint.addEventListener('click', async () => {
+    if (drv()) { drv().hint(); return; }
     if (won) return; const st = anim.getState();
+    if (L.hintFn) { speakTo(L.hintFn(window.RB.controls ? window.RB.controls.history() : hist)); setMood(mascot, 'think'); return; }
     if (hintStage === 0 || L.size || !window.RB.solver || !window.RB.solver.hint) {
       hintStage = 1; const first = L.alg ? N.parse(L.alg)[0] : null;
       speakTo(pick(L.hint) + (first && st === startSt ? ' ' + tr('Bắt đầu: ', 'Start: ') + first + '.' : '')); setMood(mascot, 'think'); return;
@@ -140,27 +157,37 @@ export function createRun({ anim, player, tape, scene, input, hl, sheet }) {
   });
   act.addEventListener('click', () => {
     if (!L) return;   // nút dùng chung với rb-course-run.js: bài khoá học tự xử lý khi bài học cơ bản không chạy
-    if (mode === 'xem') startTay(); else if (won) { if (L.last || L.id === 7) api.exit(); else if (opts.onNext) opts.onNext(L.id + 1); } else if (mode === 'tay') startXem();
+    if (drv()) { drv().act(); return; }
+    if (mode === 'xem') startTay(); else if (won) { if (opts.stepDone) opts.stepDone(); else if (L.last || L.id === 7) api.exit(); else if (opts.onNext) opts.onNext(L.id + 1); } else if (mode === 'tay') startXem();
   });
   xbtn.addEventListener('click', () => api.exit());
+  const sh = { anim, player, scene, input, hl, tools, mascot, sheet, eyebrow, act, win, ctl,
+    undoBtn: bUndo, hintBtn: bHint, scroll: tape,
+    say: speakTo, setMode, resetTo, labelAct, kp, celebrate, undoable, setWon(v) { won = v; }, exit: () => api.exit() };
+  const practice = createPractice(sh), first = createFirst(sh), real = createReal(sh);
+  const drv = () => (practice.active() ? practice : first.active() ? first : real.active() ? real : null);
 
   const api = {
-    sheet, isActive: () => !!L, lesson: () => L,
+    sheet, isActive: () => !!L, lesson: () => L, practice: () => practice.info(), first: () => first.info(), real: () => real.info(),
     start(lesson, o = {}) {
-      if (L) return; L = lesson; opts = o; saved = anim.getState(); savedDim = window.RB.dim ? window.RB.dim.get() : 3;
+      if (L) return; L = lesson; opts = o; resume = o.resume || null; saved = anim.getState(); savedDim = window.RB.dim ? window.RB.dim.get() : 3;
       if (L.size && window.RB.dim) {   // bài cỡ 2×2/4×4/5×5: tự đổi cỡ khối khi mở, trả về cỡ cũ khi thoát
         window.RB.dim.set(L.size); const e = window.RB.dim.eng(); startSt = e.applySeq(e.SOLVED, L.setup || ''); goal = window.RB.sizeGoal.make(L.goal, e, startSt);
       } else { startSt = S.applySeq(S.SOLVED, L.setup || ''); goal = G.make(L.goal, startSt); }
       document.body.classList.add('rb-lesson'); scene.setActive(true); scene.setSpin(false); if (input.resetView) input.resetView();
-      eyebrow.textContent = L.eyebrow ? pick(L.eyebrow) : tr('Bài ', 'Lesson ') + (L.n != null ? L.n : L.id) + ' · ' + pick(L.name); xbtn.hidden = false;
-      window.RB.lessonNow = L; fillBody(); sheet.show(); hl.set(L.focus); flabels.show(!!L.labels); startXem();
+      eyebrow.textContent = L.eyebrow ? pick(L.eyebrow) : (L.group ? tr('Ký hiệu', 'Notation') : tr('Bài ', 'Lesson ') + (L.n != null ? L.n : L.id)) + ' · ' + pick(L.name); xbtn.hidden = false;
+      window.RB.lessonNow = L; fillBody(); sheet.show(); voiceBtn.show(true);
+      if (L.solveRun) { flabels.show(false); first.start(L, o); return; }
+      if (L.realRun) { flabels.show(false); real.start(L, o); return; }
+      if (L.practice && !L.size) { flabels.show(false); practice.start(L, o); if (o.onProgress) o.onProgress(L.id, 'seen'); return; }
+      hl.set(L.track || L.focus, { state: startSt, home: !!L.track, mark: L.mark, ori: L.markOri }); tools.setLesson(L); flabels.show(!!L.labels); startXem();
       if (o.onProgress) o.onProgress(L.id, 'seen');
     },
     async exit() {
-      if (!L) return; token++; const cb = opts.onExit, sized = !!L.size; setMode(null); L = null; window.RB.lessonNow = null;
+      if (!L) return; token++; const cb = opts.onExit, sized = !!L.size; if (drv()) drv().exit(); if (window.RB.voice) window.RB.voice.stop(); voiceBtn.show(false); setMode(null); L = null; window.RB.lessonNow = null;
       if (player.isActive()) player.close();
       anim.clear(); await idle(); if (sized && window.RB.dim) window.RB.dim.set(savedDim); anim.setState(saved); hl.clear();
-      kp(null); flabels.show(false); tools.closeKeys(); sheet.hide(); ctl.hidden = true; xbtn.hidden = true; win.hidden = true; document.body.classList.remove('rb-lesson');
+      kp(null); flabels.show(false); tools.closeKeys(); tools.setLesson(null); sheet.hide(); ctl.hidden = true; xbtn.hidden = true; win.hidden = true; document.body.classList.remove('rb-lesson');
       scene.setSpin(!reduce()); scene.setActive(document.body.dataset.tab === 'choi');
       const c = window.RB.controls; if (c) { if (c.reset) c.reset(); else if (c.refresh) c.refresh(); }
       if (cb) cb();

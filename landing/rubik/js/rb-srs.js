@@ -17,9 +17,9 @@ export function review(id, q) {
   }
   c.last = today(); d[id] = c; write(d); dispatchEvent(new CustomEvent('rb:srs')); return c;
 }
-export function due() {
+export function due(kind) {   // due() = công thức; due('step') = thẻ tầng của khoá Cơ bản ('step:<k>', buổi 3 phút)
   const d = read(), t = today();
-  return Object.keys(d).filter((k) => d[k].due <= t).sort((a, b) => (d[a].due - d[b].due) || (d[a].ef - d[b].ef));
+  return Object.keys(d).filter((k) => (k.indexOf('step:') === 0) === (kind === 'step') && d[k].due <= t).sort((a, b) => (d[a].due - d[b].due) || (d[a].ef - d[b].ef));
 }
 export function quality({ ok, tps, target, mistakes }) {
   if (!ok || mistakes >= 3) return 1;

@@ -17,7 +17,8 @@ import { createMore } from './rb-more.js';
 import './rb-set.js';
 import { get as pref } from './rb-set.js';
 import { createSettings } from './rb-settings.js';
-import { click } from './rb-audio.js';
+import { createSfx } from './rb-sfx.js';
+import { createVoice } from './rb-voice.js';
 import { tick } from './rb-haptic.js';
 import { createQuality } from './rb-quality.js';
 import { createInstall } from './rb-install.js';
@@ -86,7 +87,7 @@ if (scene) {
   const ctl = createControls({ anim, tape, player, scene, input });
   createThemes(scene); createFx(scene); createCine(scene, player); createGyro(scene);
   createExplode(scene, canvas, document.getElementById('rb-peel'));
-  anim.on('commit', (c) => { click(c.source === 'scramble' ? 0.45 : 0.9); tick(c.source === 'scramble' ? 4 : 9); });
+  createSfx(anim); createVoice(anim); anim.on('commit', (c) => tick(c.source === 'scramble' ? 4 : 9));
   Object.assign(window.RB, { anim, input, tape, player, controls: ctl });
   const speed = createSpeed({ scene, input });
   createKeypad({ scene, input, speed }); createKeymap({ input, speed }); createMore();

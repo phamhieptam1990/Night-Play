@@ -1,37 +1,59 @@
-/* rb-lesson-hl.js - làm mờ cubie không liên quan, chỉ sáng mảnh đang xét (bài học). KHÔNG sửa cubies/materials: chỉ đổi vật liệu nhãn dán từ ngoài.
- * Cubie 3D đứng yên ở vị trí cố định (anim chỉ vẽ lại màu theo state) nên "mảnh" = VỊ TRÍ. recolor() của anim gán lại vật liệu gốc sau mỗi nước
- * nên ở đây nghe 'commit'/'idle' để phủ lại. API: RB.lessonHL = createHL(scene, anim) -> { set(focusSpec|''), clear(), refresh() }.
- * focusSpec = tên mảnh cách nhau dấu cách (xem rb-lesson-goal.js). Mờ = trộn màu nhãn về màu nhựa (không trong suốt, không lỗi sắp xếp vẽ). */
-import * as THREE from 'three';
+/* rb-lesson-hl.js - trợ nhìn trong bài học: mảnh đang học đặc, mảnh khác thành kính (rb-lesson-glass.js) + dấu chỉ đường (rb-lesson-marks.js).
+ * Mảnh được theo bằng BỘ MÀU (rb-piece.js): xoay thì kính/đặc đi theo mảnh thật, không nhảy khi hết nước. Nghe 'paint' của rb-anim (sau mỗi lần tô lại nhãn).
+ * API: createHL(scene, anim) -> { set(spec|'', { state, home, mark, ori }), clear(), refresh() }. spec rỗng = khối bình thường.
+ * RB.lessonGlass = { get(), set(bool), active(), info() }: công tắc "khối kính" (RB.set 'glass', mặc định bật). Đang nhìn mặt sau (lật/khung trong suốt) thì tạm trả khối thường. */
+import { createGlass } from './rb-lesson-glass.js';
+import { createMarks } from './rb-lesson-marks.js';
+import { keysFor } from './rb-piece.js';
+import { get, set as save } from './rb-set.js';
+
+let shared = null;
+function setup(scene, anim) {   // một bộ vẽ chung cho mọi nơi dùng (bài học, tờ Giải giúp): lần set() sau cùng thắng
+  if (shared) return shared;
+  const glass = createGlass(scene.mats), marks = createMarks(scene.cube);
+  scene.cube.group.add(glass.core());
+  let focus = null, mark = null, painted = false;
+  const enabled = () => !!focus && get('glass', true) !== false && !(window.RB.xray && ['frame', 'flip'].indexOf(window.RB.xray.get()) >= 0) && scene.cube.N === 3;
+  function paint() {
+    const on = enabled();
+    if (!on && !painted) return;
+    glass.paint(scene.cube, anim.getState(), focus, on); painted = on;
+    if (!on) marks.hide(); else if (!anim.isBusy()) marks.show(anim.getState(), mark); else marks.show(anim.getState(), null);
+  }
+  const settle = () => { if (enabled()) marks.show(anim.getState(), mark); };
+  function refresh() { paint(); settle(); scene.hold(120); scene.frame(); }
+  anim.on('paint', paint); anim.on('idle', () => { if (painted) { settle(); scene.frame(); } });
+  anim.on('start', () => { if (painted) marks.hideMoving(); });
+  const later = () => requestAnimationFrame(() => { glass.rebuild(); if (focus) refresh(); });
+  addEventListener('rb:set', later);   // bộ màu, kiểu khối, công tắc kính
+  addEventListener('rb:xray', () => { if (focus) refresh(); });
+  new MutationObserver(later).observe(document.documentElement, { attributes: true, attributeFilter: ['data-rb-theme'] });
+  shared = {
+    set(spec, o = {}) {
+      const st = o.state || anim.getState();
+      focus = keysFor(st, spec, !!o.home); mark = focus && o.mark ? { pieces: o.mark, ori: !!o.ori, noArrow: !!o.noArrow } : null;
+      glass.rebuild(); refresh();
+    },
+    clear() { focus = null; mark = null; refresh(); },
+    refresh
+  };
+  window.RB.lessonGlass = {
+    get: () => get('glass', true) !== false, set(v) { save('glass', !!v); refresh(); }, active: () => painted,
+    solidPass(fn) {   // vẽ một lượt với khối đặc (ô nhìn phía sau) rồi trả kính
+      if (!painted) { fn(); return; }
+      const st = anim.getState(); glass.paint(scene.cube, st, focus, false); marks.root.visible = false;
+      try { fn(); } finally { glass.paint(scene.cube, st, focus, true); marks.root.visible = true; }
+    },
+    info: () => Object.assign({ on: painted, keys: focus ? Array.from(focus) : [] }, marks.info())
+  };
+  return shared;
+}
 
 export function createHL(scene, anim) {
-  const S = window.RB.state, G = window.RB.lessonGoal;
-  const key = (p, n) => p.join(',') + '|' + n.join(',');
-  const idxOf = {}; S.FACELETS.forEach((f) => { idxOf[key(f.pos, f.normal)] = f.index; });
-  const base = scene.mats.stickers, dim = {}, lit = {};
-  const plastic = new THREE.Color(0x15151a);
-  function build() {   // làm lại bản sao mờ/sáng theo màu bộ màu hiện tại (base đã đổi khi RB.themes.set)
-    Object.keys(base).forEach((f) => {
-      if (dim[f]) { dim[f].dispose(); lit[f].dispose(); }
-      const m = base[f].clone(); m.color = base[f].color.clone().lerp(plastic, 0.78); m.clearcoat = 0.1; m.emissive = new THREE.Color(0x000000); dim[f] = m;
-      const l = base[f].clone(); l.emissive = base[f].color.clone(); l.emissiveIntensity = Math.max(0.28, base[f].emissiveIntensity); lit[f] = l;
-    });
-  }
-  build();
-  let focus = null;   // Set các khoá vị trí "x,y,z"
-  function apply() {
-    const st = anim.getState();
-    scene.cube.cubies.forEach((cb) => {
-      const on = !focus || focus.has(cb.pos.join(','));
-      cb.stickers.forEach((s) => { const c = st.charAt(idxOf[key(cb.pos, S.NORMAL[s.face])]); s.mesh.material = !focus ? base[c] : on ? lit[c] : dim[c]; });
-    });
-    scene.frame();
-  }
-  const onAny = () => { if (focus) apply(); };
-  anim.on('commit', onAny); anim.on('idle', onAny);
-  addEventListener('rb:set', (e) => { if (e.detail && e.detail.key === 'color') { build(); apply(); } });
+  const h = setup(scene, anim); let mine = false;
   return {
-    set(spec) { const arr = G.names(spec || ''); focus = arr.length ? new Set(arr.map((p) => p.join(','))) : null; apply(); },
-    clear() { focus = null; apply(); }, refresh: apply
+    set(spec, o) { mine = !!spec; h.set(spec, o); },
+    clear() { if (mine) h.clear(); mine = false; },
+    refresh: () => h.refresh()
   };
 }

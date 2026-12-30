@@ -82,8 +82,11 @@ export function createSettings({ scene }) {
       sw('Bàn phím cho tay trái', '', () => !!get('kp-lefty', false), (v) => set('kp-lefty', v), false, ['hand', '#5ac8fa']),
       seg('Cỡ phím', [{ v: 'S', label: 'Nhỏ' }, { v: 'M', label: 'Vừa' }, { v: 'L', label: 'Lớn' }], () => get('kp-size', 'M'), (v) => set('kp-size', v), ['kbd', '#8e8e93']));
     const gyroOk = typeof DeviceOrientationEvent !== 'undefined' && !!RB.gyro;
-    group(b, 'Âm thanh và rung', gyroOk ? 'Cần máy có cảm biến. iPhone sẽ xin quyền khi bật.' : 'Máy này chưa hỗ trợ.',
-      sw('Tiếng tách khi xoay', '', () => get('sound', true) !== false, (v) => set('sound', v), false, ['sound', '#ff3b30']),
+    group(b, 'Âm thanh và rung', 'iPhone đang gạt im lặng thì không có tiếng. ' + (gyroOk ? 'Nghiêng khối cần máy có cảm biến.' : 'Máy này chưa hỗ trợ nghiêng khối.'),
+      sw('Âm thanh hiệu ứng', '', () => get('sound', true) !== false, (v) => set('sound', v), false, ['sound', '#ff3b30']),
+      rng('Âm lượng', 0, 1, 0.05, 'vol', 0.8, ['sound', '#ff9500']),
+      sw('Giọng Rubi', 'Rubi đọc lời hướng dẫn trong bài học', () => get('voice', true) !== false, (v) => (RB.voice ? RB.voice.set(v) : set('voice', v)), false, ['sound', '#34c759']),
+      nav(['sound', '#af52de'], 'Nghe thử', null, () => { if (RB.sfx) RB.sfx.preview(); }),
       sw('Rung nhẹ', '', () => get('haptic', true) !== false, (v) => set('haptic', v), false, ['haptic', '#ff2d55']),
       sw('Nghiêng điện thoại để nghiêng khối', '', () => (RB.gyro ? RB.gyro.isOn() : false), (v) => { if (RB.gyro) RB.gyro.set(v).then(sync); }, !gyroOk, ['tilt', '#30b0c7']));
     group(b, 'Hiệu năng', 'Tự động: đo khi mở, máy chậm thì giảm độ nét và bỏ bóng bóng. Thấp hơn = mượt hơn. Mời cài ứng dụng chỉ hiện từ lần dùng thứ 2.',

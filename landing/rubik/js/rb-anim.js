@@ -5,7 +5,7 @@
  *   HÀNG ĐỢI KHÔNG CHẶN: nước mới vào hàng thì nước đang chạy tự tăng tốc kết thúc (boost theo độ dài hàng) · setGuard(fn(move)->bool)
  *   chặn nước KÉO TAY bị từ chối (rb-input nối bộ lọc) · beginDrag(axisVec,coord) -> {setAngle,release(vel)}
  *   (coord = -1|0|1: lớp; 0 = lát giữa M/E/S) · moveFor(axisVec,coord,k) -> tên nước khi xoay k phần tư dương quanh trục (cho vuốt vùng)
- *   getState() / setState(s) (tức thì) / recolor() · isBusy() · pending() · on('commit'|'idle', fn)
+ *   getState() / setState(s) (tức thì) / recolor() · isBusy() · pending() · on('commit'|'idle'|'paint'|'start', fn)
  *   commit = { move, state, source, noHistory }. Giảm chuyển động (scene.reduce) = xoay tức thì. */
 import * as THREE from 'three';
 import { createMerge } from './rb-merge.js';
@@ -24,11 +24,11 @@ export function createAnim(scene, cube, mats) {
     cube.cubies.forEach((cb) => cb.stickers.forEach((st) => { stk.push({ mesh: st.mesh, idx: idxOf[key(cb.pos, S().NORMAL[st.face])] }); }));
   }
   index();
-  const ev = { commit: [], idle: [], rebuild: [] }, queue = []; let guard = null;
+  const ev = { commit: [], idle: [], rebuild: [], paint: [], start: [] }, queue = []; let guard = null;
   let state = S().SOLVED;
 
   const emit = (n, a) => ev[n].forEach((f) => f(a));
-  function recolor() { stk.forEach((s) => { s.mesh.material = mats.stickers[state.charAt(s.idx)]; }); scene.frame(); }
+  function recolor() { stk.forEach((s) => { s.mesh.material = mats.stickers[state.charAt(s.idx)]; }); emit('paint'); scene.frame(); }
   function layerCubies(axis, cs) { return cube.cubies.filter((cb) => { const d = cb.pos[0] * axis.x + cb.pos[1] * axis.y + cb.pos[2] * axis.z; return cs.some((c) => Math.abs(c - d) < 1e-3); }); }
   let burstAt = -1e9, lastT = 0;   // burstAt = lúc bắt đầu nước gần nhất (gõ nhanh thì không gộp mảnh mỗi nước, chỉ gộp khi idle)
   function open(axis, cs) {
@@ -49,7 +49,7 @@ export function createAnim(scene, cube, mats) {
   function startMove(job) {
     const p = N().split(job.move), def = S().def(p.face), n = new THREE.Vector3(...S().NORMAL[def.n]);
     const l = open(n, def.layers); l.speed = job.speed; l.dur = job.dur ? job.dur / 1000 : 0; l.target = p.turns === 1 ? -HALF : p.turns === 2 ? -Math.PI : HALF;
-    l.onDone = job.resolve; l.job = job; cur = l;
+    l.onDone = job.resolve; l.job = job; cur = l; emit('start', job);
     if (scene.reduce) { setAng(l, l.target); finish(l, job.move, job); }
   }
   function applyNow(job) {   // áp nước ngay không hoạt cảnh (hàng đợi dài): trạng thái đúng y như khi diễn
@@ -99,7 +99,7 @@ export function createAnim(scene, cube, mats) {
   // kéo tay: axis = vector đơn vị có dấu (cục bộ), c = ±1 lớp (toạ độ dọc trục)
   function beginDrag(axis, c) {
     if (cur) return null;
-    const l = open(axis, [c]); l.drag = true; cur = l; scene.hold(800);
+    const l = open(axis, [c]); l.drag = true; cur = l; scene.hold(800); emit('start');
     return {
       setAngle(a) { l.x = a; setAng(l, a); },
       release(vel, onDone) {

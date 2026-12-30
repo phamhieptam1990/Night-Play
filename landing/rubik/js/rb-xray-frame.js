@@ -30,7 +30,7 @@ varying float vA; varying float vLen; varying float vCls;
   }`;
 const FS = 'uniform vec3 uColor; varying float vA; varying float vLen; varying float vCls; void main() { if (vCls > 2.5 && mod(vLen, 10.0) > 5.0) discard; gl_FragColor = vec4(uColor, vA); }';
 const GVS = 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
-const GFS = 'uniform vec3 uColor; varying vec2 vUv; void main() { float s = exp(-pow((vUv.x + vUv.y - 1.15) * 5.0, 2.0)); gl_FragColor = vec4(uColor, 0.05 + 0.12 * s); }';
+const GFS = 'uniform vec3 uColor; varying vec2 vUv; void main() { float s = exp(-pow((vUv.x + vUv.y - 1.15) * 5.0, 2.0)); gl_FragColor = vec4(uColor, 0.015 + 0.035 * s); }';
 
 function segGeo(segs) {   // [[A, B, lớp]] -> dải 2 tam giác/đoạn; lớp 0 lưới mặt, 1 cạnh bao, 2 ba cạnh góc gần, 3 ba cạnh góc xa (đứt)
   const P = [], O = [], S = [], E = [], U = [], I = []; let n = 0;
@@ -112,9 +112,10 @@ export function createFrame(scene) {
       m.visible = false; x.h.visible = x.o.visible = x.d.visible = hidden; if (!hidden) return;
       x.h.material = hmOf.get(m.material) || x.h.material;   // màu theo state hiện tại (nhãn đổi vật liệu sau mỗi nước)
       [x.h, x.o, x.d].forEach((q) => { q.position.copy(_p); q.quaternion.copy(_q); }); x.h.scale.setScalar(.88); x.d.scale.setScalar(.88); x.o.scale.setScalar(.98);
-      x.d.material.opacity = sig.ao ? .34 * (1 - Math.min(1, _p.distanceTo(_f) / 3.2)) : 0;
+      x.d.material.opacity = sig.ao ? .1 * (1 - Math.min(1, _p.distanceTo(_f) / 3.2)) : 0;
     });
-    FACES.forEach((f) => { hm[f].color.copy(mats.stickers[f].color); if (hm[f].map !== mats.stickers[f].map) { hm[f].map = mats.stickers[f].map; hm[f].needsUpdate = true; } });
+    FACES.forEach((f) => { hm[f].color.copy(mats.stickers[f].color).multiplyScalar(1.06 + (mats.stickers[f].emissive.getHex() ? .7 * mats.stickers[f].emissiveIntensity : 0));
+      if (hm[f].map !== mats.stickers[f].map) { hm[f].map = mats.stickers[f].map; hm[f].needsUpdate = true; } });
     return false;
   }
   function set(v) {

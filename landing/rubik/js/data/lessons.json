@@ -50,6 +50,8 @@
   {
    "id": 8,
    "icon": "hand",
+   "opt": true,
+   "group": "notation",
    "name": [
     "Cầm khối đúng cách",
     "How to hold the cube"
@@ -99,6 +101,8 @@
   {
    "id": 9,
    "icon": "face",
+   "opt": true,
+   "group": "notation",
    "name": [
     "Ký hiệu 6 mặt",
     "The 6 face moves"
@@ -146,6 +150,8 @@
   {
    "id": 10,
    "icon": "swap",
+   "opt": true,
+   "group": "notation",
    "name": [
     "Dấu nháy và số 2",
     "Prime and the 2"
@@ -195,6 +201,8 @@
   {
    "id": 11,
    "icon": "layer",
+   "opt": true,
+   "group": "notation",
    "name": [
     "Xoay cả khối và lớp giữa",
     "Whole-cube turns and middle slices"
@@ -226,7 +234,6 @@
    "fig": "mid",
    "labels": true,
    "steps": "M E' r' x",
-   "opt": true,
    "say": [
     [
      "Xem: M, E', r', x.",
@@ -267,6 +274,8 @@
    "solution": "L2 F U' F' L2 D",
    "goal": "c:DF c:DR c:DL c:DB",
    "focus": "D DF DR DL DB",
+   "track": "D DF DR DL DB F R B L",
+   "mark": "DF DR DL DB",
    "say": [
     [
      "Xem cách ghép chữ thập trắng ở đáy.",
@@ -281,6 +290,7 @@
     "Đưa cạnh trắng lên tầng trên, xoay tầng trên cho khớp màu bên với tâm, rồi xoay mặt đó nửa vòng xuống.",
     "Bring an edge up, turn the top to match its side colour, then half-turn that face down."
    ],
+   "practice": 1,
    "setup": "z2 D' L2 F U F' L2",
    "demo": "L2 F U' F' L2 D"
   },
@@ -311,6 +321,8 @@
    "solution": "(R U R' U')5",
    "goal": "c:DF c:DR c:DL c:DB c:DFR c:DFL c:DBR c:DBL",
    "focus": "D D DF DR DL DB U UF UR UL UB UFR UFL UBR UBL",
+   "track": "D DF DR DL DB F R B L DFR DFL DBR DBL",
+   "mark": "DFR DFL DBR DBL",
    "say": [
     [
      "Lặp R U R' U' cho tới khi góc vào chỗ.",
@@ -325,6 +337,43 @@
     "Làm R U R' U' rồi nhìn góc; chưa vào chỗ thì lặp tiếp.",
     "Do R U R' U' and look at the corner; repeat if it isn't in."
    ],
+   "compare": [
+    {
+     "title": [
+      "Góc trắng quay hướng nào",
+      "Which way white faces"
+     ],
+     "sides": [
+      {
+       "name": [
+        "Trắng sang phải",
+        "White faces right"
+       ],
+       "note": [
+        "Ô trắng nhìn sang phải.",
+        "The white square looks to the right."
+       ],
+       "solve": "R U R'",
+       "track": "D DF DR DL DB F R B L DFR",
+       "mark": "DFR"
+      },
+      {
+       "name": [
+        "Trắng ra trước",
+        "White faces you"
+       ],
+       "note": [
+        "Ô trắng nhìn về phía bạn.",
+        "The white square looks at you."
+       ],
+       "solve": "F' U' F",
+       "track": "D DF DR DL DB F R B L DFR",
+       "mark": "DFR"
+      }
+     ]
+    }
+   ],
+   "practice": 2,
    "setup": "z2 U R U' R' U R U' R' U R U' R' U R U' R' U R U' R'",
    "demo": "(R U R' U')5"
   },
@@ -357,6 +406,8 @@
    "solution": "U R U' R' U' F' U F U' L' U L U F U' F'",
    "goal": "c:DF c:DR c:DL c:DB c:DFR c:DFL c:DBR c:DBL c:FR c:FL c:BR c:BL",
    "focus": "FR FL BR BL U UF UR UL UB",
+   "track": "F R B L FR FL BR BL",
+   "mark": "FR FL BR BL",
    "say": [
     [
      "Hai thuật toán: sang phải và sang trái.",
@@ -371,6 +422,43 @@
     "Khớp màu bên của cạnh với tâm trước, rồi dùng thuật toán sang phải hoặc trái.",
     "Match the edge's side colour with the front centre, then use the right or left algorithm."
    ],
+   "compare": [
+    {
+     "title": [
+      "Cạnh sang phải hay trái",
+      "Edge goes right or left"
+     ],
+     "sides": [
+      {
+       "name": [
+        "Sang phải",
+        "To the right"
+       ],
+       "note": [
+        "Màu trên của cạnh trùng tâm bên phải.",
+        "Its top colour matches the right centre."
+       ],
+       "solve": "U R U' R' U' F' U F",
+       "track": "D DF DR DL DB F R B L DFR DFL DBR DBL FR",
+       "mark": "FR"
+      },
+      {
+       "name": [
+        "Sang trái",
+        "To the left"
+       ],
+       "note": [
+        "Màu trên của cạnh trùng tâm bên trái.",
+        "Its top colour matches the left centre."
+       ],
+       "solve": "U' L' U L U F U' F'",
+       "track": "D DF DR DL DB F R B L DFR DFL DBR DBL FL",
+       "mark": "FL"
+      }
+     ]
+    }
+   ],
+   "practice": 3,
    "setup": "z2 F U F' U' L' U' L U F' U' F U R U R' U'",
    "demo": "U R U' R' U' F' U F U' L' U L U F U' F'"
   },
@@ -399,6 +487,9 @@
    "solution": "F R U R' U' F'",
    "goal": "c:DF c:DR c:DL c:DB c:DFR c:DFL c:DBR c:DBL c:FR c:FL c:BR c:BL y:UF y:UR y:UL y:UB",
    "focus": "U UF UR UL UB",
+   "track": "U UF UR UL UB",
+   "mark": "UF UR UL UB",
+   "markOri": true,
    "say": [
     [
      "Mặt vàng ra hình chữ thập.",
@@ -413,6 +504,77 @@
     "Làm F R U R' U' F'; chưa thành chữ thập thì xoay tầng trên rồi làm lại.",
     "Do F R U R' U' F'; if not a cross, turn the top and repeat."
    ],
+   "compare": [
+    {
+     "title": [
+      "L hay đường thẳng",
+      "L or line"
+     ],
+     "sides": [
+      {
+       "name": [
+        "Chữ L",
+        "L shape"
+       ],
+       "note": [
+        "Đặt L ở góc sau-trái, làm công thức hai lần.",
+        "Hold the L at back-left, run it twice."
+       ],
+       "solve": "F R U R' U' F' F R U R' U' F'",
+       "track": "U UF UR UL UB",
+       "mark": "UF UR UL UB"
+      },
+      {
+       "name": [
+        "Đường thẳng",
+        "Line"
+       ],
+       "note": [
+        "Giữ đường nằm ngang, làm công thức một lần.",
+        "Hold the line horizontal, run it once."
+       ],
+       "solve": "F R U R' U' F'",
+       "track": "U UF UR UL UB",
+       "mark": "UF UR UL UB"
+      }
+     ]
+    },
+    {
+     "title": [
+      "Chấm hay L",
+      "Dot or L"
+     ],
+     "sides": [
+      {
+       "name": [
+        "Chấm",
+        "Dot"
+       ],
+       "note": [
+        "Chưa cạnh nào vàng: làm, xoay U, làm tiếp.",
+        "No yellow edge: run it, turn U, keep going."
+       ],
+       "solve": "F R U R' U' F' F R U R' U' F' U F R U R' U' F'",
+       "track": "U UF UR UL UB",
+       "mark": "UF UR UL UB"
+      },
+      {
+       "name": [
+        "Chữ L",
+        "L shape"
+       ],
+       "note": [
+        "Đặt L ở góc sau-trái, làm công thức hai lần.",
+        "Hold the L at back-left, run it twice."
+       ],
+       "solve": "F R U R' U' F' F R U R' U' F'",
+       "track": "U UF UR UL UB",
+       "mark": "UF UR UL UB"
+      }
+     ]
+    }
+   ],
+   "practice": 4,
    "setup": "z2 F U R U' R' F'",
    "demo": "F R U R' U' F'"
   },
@@ -441,6 +603,9 @@
    "solution": "(R U R' U R U2 R')2",
    "goal": "c:DF c:DR c:DL c:DB c:DFR c:DFL c:DBR c:DBL c:FR c:FL c:BR c:BL a:U",
    "focus": "U UFR UFL UBR UBL",
+   "track": "U UF UR UL UB UFR UFL UBR UBL",
+   "mark": "UFR UFL UBR UBL",
+   "markOri": true,
    "say": [
     [
      "Một góc vàng hướng xuống, Sune xoay các góc.",
@@ -455,6 +620,43 @@
     "Làm Sune rồi nhìn các góc; chưa đủ vàng thì xoay tầng trên một chút và làm tiếp.",
     "Run Sune and look at the corners; if not all yellow, turn the top a little and go again."
    ],
+   "compare": [
+    {
+     "title": [
+      "Sune đúng hướng",
+      "Sune, right way round"
+     ],
+     "sides": [
+      {
+       "name": [
+        "Đúng hướng",
+        "Held right"
+       ],
+       "note": [
+        "Một góc vàng sẵn nằm trước-trái: làm Sune ngay.",
+        "The yellow corner is front-left: run Sune now."
+       ],
+       "solve": "R U R' U R U2 R'",
+       "track": "U UF UR UL UB UFR UFL UBR UBL",
+       "mark": "UFR UFL UBR UBL"
+      },
+      {
+       "name": [
+        "Lệch hướng",
+        "Turned wrong"
+       ],
+       "note": [
+        "Góc vàng nằm chỗ khác: xoay U trước rồi mới Sune.",
+        "It sits elsewhere: turn U first, then Sune."
+       ],
+       "solve": "U R U R' U R U2 R'",
+       "track": "U UF UR UL UB UFR UFL UBR UBL",
+       "mark": "UFR UFL UBR UBL"
+      }
+     ]
+    }
+   ],
+   "practice": 5,
    "setup": "z2 R U2 R' U' R U' R' R U2 R' U' R U' R'",
    "demo": "(R U R' U R U2 R')2"
   },
@@ -483,6 +685,8 @@
    "solution": "R' F R' B2 R F' R' B2 R2",
    "goal": "c:DF c:DR c:DL c:DB c:DFR c:DFL c:DBR c:DBL c:FR c:FL c:BR c:BL a:U c:UFR c:UFL c:UBR c:UBL",
    "focus": "U UFR UFL UBR UBL",
+   "track": "U F R B L UFR UFL UBR UBL",
+   "mark": "UFR UFL UBR UBL",
    "say": [
     [
      "Một góc đứng yên, ba góc còn lại đổi vòng.",
@@ -497,6 +701,7 @@
     "Có góc đúng: đặt nó ở trên-trước-trái, làm thuật toán. Chưa có: làm 1 lần bất kỳ rồi làm như trên.",
     "A right corner: put it top-front-left and run it. None yet: run it once anywhere, then as above."
    ],
+   "practice": 6,
    "setup": "z2 R2 B2 R F R' B2 R F' R",
    "demo": "R' F R' B2 R F' R' B2 R2"
   },
@@ -527,6 +732,8 @@
    "solution": "R U' R U R U R U' R' U' R2",
    "goal": "solved",
    "focus": "U UF UR UL UB",
+   "track": "U F R B L UF UR UL UB",
+   "mark": "UF UR UL UB",
    "say": [
     [
      "Bước cuối cùng!",
@@ -542,6 +749,7 @@
     "Put the matching face at the back and run it; once more if needed."
    ],
    "last": true,
+   "practice": 7,
    "setup": "z2 R2 U R U R' U' R' U' R' U R'",
    "demo": "R U' R U R U R U' R' U' R2"
   }

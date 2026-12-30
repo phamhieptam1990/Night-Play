@@ -5,7 +5,7 @@ import { geoParams } from './rb-cubies.js';
 import { get, set as save } from './rb-set.js';
 
 export const KINDS = ['border', 'stickerless', 'white'], ROUNDS = ['low', 'mid', 'high'], GAPS = ['tight', 'mid'];
-const BODY = { stickerless: { light: '#2a2a30', dark: '#1d1d22' }, white: { light: '#f4f4ef', dark: '#e2e2db' } };
+const BODY = { stickerless: { light: '#2a2a30', dark: '#1d1d22' }, white: { light: '#a4a9bd', dark: '#e2e2db' } };
 const pick = (v, list, d) => (list.indexOf(v) >= 0 ? v : d);
 
 export function createCubeStyle(scene) {

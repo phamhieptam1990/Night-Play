@@ -115,4 +115,4 @@ def main():
     print(f"[{o.trang} {o.lang}] HẾT: {done} mới, {skip} đã có, {fail} lỗi, {int(time.time() - t0)}s -> {d}")
     if fail: sys.exit(1)
 
-main()
+if __name__ == "__main__": main()

@@ -1,66 +1,67 @@
-/* Xem mặt khuất bằng khối 3D THẬT (V9), không vẽ giả. Thao tác từ ngoài lên RB.scene (camera, renderer), không sửa rb-scene/input.
+/* Xem mặt khuất bằng khối 3D THẬT (V9), không vẽ giả. Thao tác từ ngoài lên RB.scene (renderer, cube.group), không sửa rb-scene/input.
  * Nút icon con mắt #rb-xray-btn (trong cột #rb-top-tools góc trên phải): NHẤN GIỮ (hoặc giữ phím V) = xem phía sau, BUÔNG = về ngay (pointerup/cancel/leave/lostpointercapture).
- * RB.set 'xrayStyle': 'flip' (mặc định) = camera xoay ~0.35s sang điểm đối xứng qua tâm (thấy đúng 3 mặt đang khuất), buông thì xoay về góc cũ, khoá xoay lớp khi giữ;
- *   'pip' = ô nhỏ (~30% bề ngang) góc trên phải render CÙNG khối từ góc đối diện (camera thứ hai, scissor trên cùng renderer) khi giữ nút;
+ * RB.set 'xrayStyle': 'flip' (mặc định) = khối quay ~0.35s để thấy đúng 3 mặt đang khuất (như camera sang điểm đối xứng qua tâm), buông thì xoay về góc cũ, khoá xoay lớp khi giữ;
+ *   'pip' = ô nhỏ góc trên phải render CÙNG khối nhìn từ phía đối diện (scissor trên cùng renderer) khi giữ nút;
  *   'frame' = Khung trong suốt: mặt hướng về camera ẩn hẳn, chỉ còn viền từng khối con; nhãn 3 mặt sau vẽ lại đủ màu (không phụ thuộc đèn, có viền đen).
  *   'xrayAlways' = luôn bật ô/khung (khi đó giữ nút = lật camera). Giảm chuyển động: lật tức thì. Khi ô hiện, khối dời/thu (scene.setAvoid) để bbox không giao ô.
  * API: RB.xray = { style(), setStyle(v), hold(on), active(), get() -> 'off'|'flip'|'pip', button, pip }. Sự kiện: 'rb:xray-toggle' (bật/tắt giữ), 'rb:xray' (detail). */
 import * as THREE from 'three';
 import { get, set as save } from './rb-set.js';
 import { createFrame } from './rb-xray-frame.js';
+import { createBackView } from './rb-xray-view.js';
 
-const STYLES = ['flip', 'pip', 'frame'], FLIP_S = .35, V3 = THREE.Vector3;
+const STYLES = ['flip', 'pip', 'frame'], FLIP_S = .35;
 
 export function createXray(scene) {
-  const cam = scene.camera, rdr = scene.renderer, c0 = new V3(), vp = new THREE.Vector4();
+  const cam = scene.camera, rdr = scene.renderer, vp = new THREE.Vector4();
   const style = () => { const v = get('xrayStyle', 'flip'); return STYLES.indexOf(v) >= 0 ? v : v === 'pipAlways' ? 'pip' : 'flip'; };
   const always = () => !!get('xrayAlways', false) || get('xrayStyle', '') === 'pipAlways';
   let holding = false, t = 0, target = 0, lock = false, pipOn = false, btn = null; const extra = [];   // extra = nút giữ-xem phụ (bindHold)
-  // --- lật camera sang điểm đối xứng: ngang +180°, độ cao đảo dấu (vị trí = -c) ---
-  function placeFlip(k) {
-    const r = c0.length(), az = Math.atan2(c0.x, c0.z) + Math.PI * k, el = Math.asin(c0.y / r) * (1 - 2 * k);
-    cam.position.set(r * Math.cos(el) * Math.sin(az), r * Math.sin(el), r * Math.cos(el) * Math.cos(az)); cam.lookAt(0, 0, 0); cam.updateMatrixWorld(true);
-  }
+  // --- nhìn mặt sau: camera và đèn đứng yên, KHỐI quay (rb-xray-view.js) nên mặt sau sáng y như mặt trước ---
+  const back = createBackView(scene);
+  const floor = () => scene.scene.children.filter((o) => o !== scene.pivot && o.isMesh && o.visible);   // bóng sàn: trong ô nhìn sau thì che khối nên ẩn
   function tick(dt) {
     if (t === target) return false;
-    if (t === 0 && target === 1) c0.copy(cam.position);   // chốt góc nhìn cũ ngay trước khi lật
     t = scene.reduce ? target : Math.min(1, Math.max(0, t + (target ? 1 : -1) * dt / FLIP_S));
-    const k = t * t * (3 - 2 * t); if (!tick.base) tick.base = rdr.toneMappingExposure; rdr.toneMappingExposure = tick.base * (1 + .4 * k); if (t === 0) {
-      rdr.toneMappingExposure = tick.base; tick.base = 0; }
-    if (t === 0) { cam.position.copy(c0); cam.lookAt(0, 0, 0); cam.updateMatrixWorld(true); } else placeFlip(k);
     return t !== target;
   }
-  const floor = () => scene.scene.children.filter((o) => o !== scene.pivot && o.isMesh);   // mặt phẳng bóng đổ: nhìn từ dưới lên thì che khối, nên ẩn
-  const showFloor = (v) => floor().forEach((o) => { o.visible = v; });
-  scene.addTicker((dt) => { const r = tick(dt); showFloor(cam.position.y > 0); return r; });
-  // --- ô nhìn phía sau: camera thứ hai, cùng scene, vẽ trong scissor sau lần vẽ chính ---
-  const cam2 = new THREE.PerspectiveCamera(30, 1, .1, 100), ring = document.createElement('div'), back = document.createElement('div'); ring.className = 'rb-pip-ring';
-    back.className = 'rb-pip-back';
-  ring.hidden = back.hidden = true; ring.setAttribute('aria-hidden', 'true'); back.setAttribute('aria-hidden', 'true');
-  const stage = document.getElementById('rb-stage'); stage.insertBefore(back, stage.firstChild); stage.appendChild(ring);
+  scene.addTicker(tick);
+  // --- ô nhìn phía sau: cùng cảnh, cùng đèn, vẽ trong scissor sau lần vẽ chính ---
+  const cam2 = new THREE.PerspectiveCamera(30, 1, .1, 100), ring = document.createElement('div'), bg = document.createElement('div'); ring.className = 'rb-pip-ring';
+  bg.className = 'rb-pip-back';
+  ring.hidden = bg.hidden = true; ring.setAttribute('aria-hidden', 'true'); bg.setAttribute('aria-hidden', 'true');
+  const stage = document.getElementById('rb-stage'); stage.insertBefore(bg, stage.firstChild); stage.appendChild(ring);
   function layoutPip() {
     const s = Math.round(Math.min(innerWidth * .26, 130));   // vị trí do CSS đặt (góc phải trên, hoặc trái khi bàn phím mở)
-    ring.style.width = back.style.width = s + 'px'; ring.style.height = back.style.height = s + 'px';
+    ring.style.width = bg.style.width = s + 'px'; ring.style.height = bg.style.height = s + 'px';
   }
-  let inPip = false; const orig = rdr.render.bind(rdr);
+  function drawPip(sc) {
+    const r = ring.getBoundingClientRect(), s = r.width; if (s < 8) return; rdr.getViewport(vp); const H = innerHeight;
+    cam2.position.copy(cam.position).setLength(12.6); cam2.lookAt(0, 0, 0); cam2.updateMatrixWorld(true);
+    back.turn(t > 0 ? 0 : 1);   // đang lật khung chính: ô cho thấy góc cũ
+    const shoot = () => {
+      const hid = floor(); hid.forEach((o) => { o.visible = false; });
+      rdr.setScissorTest(true); rdr.setViewport(r.left, H - r.top - s, s, s); rdr.setScissor(r.left, H - r.top - s, s, s); orig(sc, cam2);
+      rdr.setScissorTest(false); rdr.setViewport(vp); hid.forEach((o) => { o.visible = true; });
+    };
+    if (window.RB.lessonGlass) window.RB.lessonGlass.solidPass(shoot); else shoot();   // ô phía sau luôn hiện màu thật, không kính
+    back.turn(t);
+  }
+  const orig = rdr.render.bind(rdr);
   rdr.render = (sc, c) => {
-    orig(sc, c);
-    if (!pipOn || c !== cam || inPip) return;
-    const r = ring.getBoundingClientRect(), s = r.width; if (s < 8) return; inPip = true; rdr.getViewport(vp); const H = innerHeight;
-    if (t > 0) cam2.position.copy(c0).setLength(12.6); else cam2.position.copy(cam.position).negate().setLength(12.6);
-    cam2.lookAt(0, 0, 0); cam2.updateMatrixWorld(true);   // (đang lật: ô cho thấy góc cũ)
-    showFloor(false); rdr.setScissorTest(true); rdr.setViewport(r.left, H - r.top - s, s, s); rdr.setScissor(r.left, H - r.top - s, s, s); orig(sc, cam2);
-    rdr.setScissorTest(false); rdr.setViewport(vp); showFloor(cam.position.y > 0); inPip = false;
+    if (c !== cam) { orig(sc, c); return; }
+    back.turn(t); orig(sc, c);
+    if (pipOn) drawPip(sc);
   };
   const frame = createFrame(scene);   // khung trong suốt: js/rb-xray-frame.js
   function setPip(on) {
-    if (pipOn === on) return; pipOn = on; ring.hidden = back.hidden = !on;
+    if (pipOn === on) return; pipOn = on; ring.hidden = bg.hidden = !on;
     if (on) layoutPip();
     scene.setAvoid(on ? () => ring.getBoundingClientRect() : null);   // khối dời/thu để không bị ô che (rb-scene.js fit)
     scene.hold(300); scene.frame();
   }
   function flip(on) {
-    target = on ? 1 : 0; scene.hold(600);
+    target = on ? 1 : 0; scene.hold(600); stage.classList.toggle('rb-flipped', on);   // nền sáng: nền sẫm đi để ô trắng ở mép đáy có biên (rb-xray.css)
     if (on && !lock && window.RB.input && window.RB.input.setLayerLock) { lock = true; window.RB.input.setLayerLock(true); }
     if (!on && lock) { lock = false; window.RB.input.setLayerLock(false); }
   }

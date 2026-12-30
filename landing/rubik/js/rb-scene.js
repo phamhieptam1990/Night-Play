@@ -5,7 +5,7 @@ import { buildCube } from './rb-cubies.js';
 import { createEnv } from './rb-env.js';
 import { createShadow } from './rb-shadow.js';
 
-const IDLE_MS = 1000 / 30, FILL = 0.74, FILL_PLAY = 0.85, FILL_KP = 0.94, FOV = 30, SPIN = 0.32;   // FILL: bề rộng khối / bề rộng khung; FILL_PLAY: tab Chơi khi bàn phím đóng
+const IDLE_MS = 1000 / 30, FILL = 0.74, FILL_PLAY = 0.85, FILL_KP = 0.94, FILL_LESSON_SMALL = 0.9, FOV = 30, SPIN = 0.32;   // FILL: bề rộng khối / bề rộng khung; FILL_PLAY: tab Chơi khi bàn phím đóng
 
 export function createScene(canvas, opts = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -24,7 +24,9 @@ export function createScene(canvas, opts = {}) {
 
   let lastFill = '';
   const key = () => fillNow() + document.body.dataset.tab;
-  const fillNow = () => { const b = document.body; if (b.classList.contains('rb-kp-on') && innerHeight <= 640 && innerWidth <= 600) return FILL_KP; return b.dataset.tab === 'choi' && !b.classList.contains('rb-kp-on') && !b.classList.contains('rb-lesson') ? FILL_PLAY : FILL; };
+  const fillNow = () => { const b = document.body; if (b.classList.contains('rb-kp-on') && innerHeight <= 640 && innerWidth <= 600) return FILL_KP; if (b.classList.contains('rb-lesson') && !b.classList.contains('rb-kp-on') && innerHeight <= 640 && innerWidth <= 600)
+      return FILL_LESSON_SMALL;   // máy thấp: khối trong bài to hết cỡ
+    return b.dataset.tab === 'choi' && !b.classList.contains('rb-kp-on') && !b.classList.contains('rb-lesson') ? FILL_PLAY : FILL; };
   function fit() {
     const r = canvas.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr)); renderer.setSize(W, H, false);

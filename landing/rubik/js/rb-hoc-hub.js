@@ -10,14 +10,17 @@ const loadAlgs = () => algsP || (algsP = fetch(new URL('data/algs.json', import.
 export function createHocHub(pane, d) {
   const RB = window.RB, P = () => RB.panel, ic = (n) => (P() ? P().icon(n) : '');
   pane.classList.add('rb-hh');
-  pane.innerHTML = '<div class="rb-hh-q rb-al-search">' + SEARCH + '<input type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false">' +
+  pane.innerHTML = '<div class="rb-today-slot"></div><div class="rb-hh-q rb-al-search">' + SEARCH + '<input type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false">' +
     '<button type="button" class="rb-al-clr" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>' +
-    '<div class="rb-hh-sz"></div><div class="rb-hh-cards"></div><div class="rb-hh-res" hidden role="list"></div>';
-  const input = pane.querySelector('input'), clr = pane.querySelector('.rb-al-clr'), cards = pane.querySelector('.rb-hh-cards'), res = pane.querySelector('.rb-hh-res'), szBox = pane.querySelector('.rb-hh-sz');
+    '<div class="rb-hh-sz"></div><div class="rb-hh-cards"></div>' +
+    '<div class="rb-hh-res" hidden role="list"></div><div class="rb-rs-slot"></div>';
+  const input = pane.querySelector('input'), clr = pane.querySelector('.rb-al-clr'), cards = pane.querySelector('.rb-hh-cards'), res = pane.querySelector('.rb-hh-res'), szBox = pane.querySelector('.rb-hh-sz'),
+    todayBox = pane.querySelector('.rb-today-slot');
   let q = '';
   function drawCards() {
     const A = RB.algs, nAlg = A ? A.count() : 174, bc = RB.badges ? RB.badges.count() + '/' + RB.badges.total() : '', n = RB.dim.get(), is3 = n === 3;
-    const list = is3 ? [['course', 'list', d.tr('Khoá học cơ bản', 'Basic course'), d.done() + '/' + d.lessons.filter((l) => !l.opt).length + d.tr(' bài đã xong', ' lessons done')],
+    const list = is3 ? [['course', 'list', d.tr('Khoá học 4 cấp', '4-level course'), d.done() + '/' + d.lessons.filter((l) => !l.opt).length
+      + d.tr(' bài cơ bản đã xong', ' basic lessons done')],
       ['algs', 'play', d.tr('Thư viện công thức', 'Algorithm library'), nAlg + d.tr(' công thức', ' algorithms')],
       ['bld', 'cube', d.tr('Bịt mắt', 'Blindfold'), d.tr('Nhớ khối, giải khi không nhìn', 'Memorise, solve unseen')],
       ['hub', 'trophy', d.tr('Luyện tập & huy hiệu', 'Practice & badges'), bc]]
@@ -29,9 +32,10 @@ export function createHocHub(pane, d) {
   esc(c[3]) + '</small></button>').join('');
   }
   async function drawRes() {
-    const k = norm(q); clr.hidden = !q; cards.hidden = szBox.hidden = !!k; res.hidden = !k; if (!k) return;
+    const k = norm(q); clr.hidden = !q; cards.hidden = szBox.hidden = !!k;
+    todayBox.hidden = !!k || RB.dim.get() !== 3; res.hidden = !k; if (!k) return;
     const hits = [];
-    d.lessons.forEach((l, i) => { if (norm(l.id + ' ' + d.pick(l.name) + ' ' + d.pick(l.short)).indexOf(k) >= 0) hits.push(['lesson', i, d.tr('Bài ', 'Lesson ') + (l.n != null ? l.n : l.id) + ' · ' + d.pick(l.name),
+    d.lessons.forEach((l, i) => { if (norm(l.id + ' ' + d.pick(l.name) + ' ' + d.pick(l.short)).indexOf(k) >= 0) hits.push(['lesson', i, (l.group ? d.tr('Ký hiệu', 'Notation') : d.tr('Bài ', 'Lesson ') + l.n) + ' · ' + d.pick(l.name),
   d.pick(l.short), 'list']); });
     d.course.levels().forEach((lv) => lv.units.forEach((u) => { if (norm(d.pick(u.name) + ' ' + d.pick(u.short)).indexOf(k) >= 0) hits.push(['unit', u.id, d.pick(u.name), d.pick(lv.name),
   'list']); }));
@@ -52,5 +56,5 @@ export function createHocHub(pane, d) {
   });
   function render() { input.placeholder = d.tr('Tìm bài, công thức, ký hiệu', 'Search lessons, algorithms'); input.setAttribute('aria-label', input.placeholder); drawCards();
   drawRes(); }
-  return { render };
+  return { render, todayBox };
 }

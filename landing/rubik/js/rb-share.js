@@ -55,9 +55,10 @@
     api.open = function (r) {
       RB.ui.select('choi'); closeBan();
       ban = document.createElement('div'); ban.className = 'rba-hud rba-ban'; ban.setAttribute('role', 'status');
-      var mv = r.m ? RB.analyze.metric(r.m) : 0;
-      ban.innerHTML = '<span class="rba-hk">' + RB.panel.esc(t('Lời giải chia sẻ', 'Shared solve')) + '</span><b class="rba-ht">' + RB.panel.fmt(r.total) + 's' + (mv ? ' · ' + mv + ' ' +
-        t('nước', 'moves') : '') + '</b>' +
+      var mv = r.m ? RB.analyze.metric(r.m) : 0, dare = !r.m;   // không kèm lời giải = lời thách giải cùng khối xáo
+      ban.innerHTML = '<span class="rba-hk">' + RB.panel.esc(dare ? t('Bạn được thách', 'You are challenged') : t('Lời giải chia sẻ', 'Shared solve')) + '</span><b class="rba-ht">' +
+        (dare ? RB.panel.esc(t('Giải khối này', 'Solve this cube')) + (r.total ? ' · ' + RB.panel.fmt(r.total) + (r.total < 60000 ? 's' : '') : '')
+          : RB.panel.fmt(r.total) + 's' + (mv ? ' · ' + mv + ' ' + t('nước', 'moves') : '')) + '</b>' +
         (r.m ? '<button type="button" class="rba-hb" data-a="an">' + RB.panel.esc(t('Phân tích', 'Analyze')) + '</button>' : '') + '<button type="button" class="rba-hx" data-a="x" aria-label="' +
         RB.panel.esc(t('Đóng', 'Close')) + '">' + RB.panel.icon('x') + '</button>';
       ban.addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (!b) return; if (b.dataset.a === 'x') closeBan(); else RB.analyzeUI.open(r); });

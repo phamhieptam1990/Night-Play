@@ -35,10 +35,14 @@ export function makeMaterials() {
     setTheme(mode) {
       this.mode = mode; const bc = this.bodyColors;
       body.color.set(bc ? bc[mode] : (mode === 'light' ? 0x1a1a1f : 0x0d0d10));
+      // nền sáng: thân/viền nhìn xéo (mặt đáy khi xem phía sau) phản chiếu trời trắng rồi chìm vào nền, ô trắng mất biên -> thân mờ, gần như không phản chiếu
+      const light = mode === 'light';
+      body.envMapIntensity = light ? 0.12 : 1; body.specularIntensity = light ? 0.08 : 1; body.roughness = light ? 0.8 : 0.55;
+      body.clearcoat = light || this.noCoat ? 0 : body.userData.cc;
       body.needsUpdate = true;
     },
     noCoat: false,   // hạ chất lượng: tắt clearcoat (rb-themes đọc cờ này khi đổi bộ màu)
-    setCoat(on) { this.noCoat = !on; [body, ...Object.values(stickers)].forEach((m) => { m.clearcoat = on ? m.userData.cc : 0; m.needsUpdate = true; }); },
+    setCoat(on) { this.noCoat = !on; [body, ...Object.values(stickers)].forEach((m) => { m.clearcoat = on && !(m === body && this.mode === 'light') ? m.userData.cc : 0; m.needsUpdate = true; }); },
     dispose() { map.dispose(); body.dispose(); for (const f of FACES) stickers[f].dispose(); }
   };
 }

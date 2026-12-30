@@ -1,0 +1,33 @@
+/* Bốn nhịp của bài Cơ bản (rb-lesson-practice.js): vạch tiến trình 4 đoạn, hàng lựa chọn khi Rubi hỏi, nhóm bài "Ký hiệu" trong danh sách. */
+.rb-eyebrow .rb-beats { display: inline-flex; margin-left: 8px; vertical-align: middle; }
+.rb-beats { display: inline-flex; gap: 3px; }
+.rb-beats i { width: 14px; height: 6px; border-radius: 3px; box-sizing: border-box; border: 1.5px solid var(--label-2);
+  background: linear-gradient(90deg, var(--tint-ink) var(--f, 0%), transparent var(--f, 0%)); }
+.rb-beats i.done { border-color: var(--tint-ink); background: var(--tint-ink); }
+.rb-beats i.cur { border-color: var(--tint-ink); box-shadow: 0 0 0 1.5px var(--tint-bg), 0 0 0 2.5px var(--tint-ink); }
+.rb-ls-tx .rb-beats { margin-top: 4px; }
+.rb-pk-ch { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; width: 100%; }
+.rb-pk-ch[hidden], .rb-pk-ch .rb-pk-c[hidden], .rb-pk-act[hidden] { display: none; }
+.rb-pk-c { flex: 1 1 8em; max-width: 100%; min-height: 44px; padding: 6px 14px; border: 0; border-radius: 22px; font: 600 max(.9rem, 14px)/1.15 var(--font); cursor: pointer;
+  background: var(--tint-fill); color: var(--on-tint); }
+.rb-pk-c.alt { background: var(--fill); color: var(--tint-ink); }
+.rb-pk-c:active { transform: scale(.97); }
+.rb-pk-c:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: 2px; }
+.rb-ls-row.sub { padding-left: 30px; }
+.rb-ls-row.sub::before { left: 86px; }
+.rb-ls-group-t .rb-chev { transition: transform .2s var(--spring); }
+.rb-ls-group-t[aria-expanded="true"] .rb-chev { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { .rb-ls-group-t .rb-chev { transition: none; } .rb-pk-c:active { transform: none; } }
+/* Điện thoại dọc thấp + chữ lớn: thẻ gọn lại để khối còn to (nút "Xem lại" thành nút tròn, hai lựa chọn nằm ngang) */
+@media (max-height: 600px) and (orientation: portrait) {
+  .rb-pk-c { flex: 1 1 0; min-width: 0; padding: 6px 8px; }
+  body.rb-lesson .rb-sh-peek { padding-top: 20px; padding-bottom: 8px; }
+  html[data-rb-fs="3"] body.rb-lesson .rb-sh-peek, html[data-rb-fs="4"] body.rb-lesson .rb-sh-peek { padding: 20px 10px 8px; gap: 4px 8px; }
+  html[data-rb-fs="3"] body.rb-lesson .rb-pk-m .rb-mascot, html[data-rb-fs="4"] body.rb-lesson .rb-pk-m .rb-mascot { width: 34px; height: 34px; }
+  html[data-rb-fs="3"] body.rb-lesson .rb-pk-act.alt, html[data-rb-fs="4"] body.rb-lesson .rb-pk-act.alt { width: 44px; min-width: 44px; padding: 0; font-size: 0; }
+  html[data-rb-fs="3"] body.rb-lesson .rb-pk-act.alt::before, html[data-rb-fs="4"] body.rb-lesson .rb-pk-act.alt::before { content: "↺"; font-size: 24px; line-height: 1; }
+}
+/* "Bài tiếp" đứng cùng hàng với nút chính */
+.rb-pk-ch.solo { flex: 1 1 0; width: auto; min-width: 7em; order: 1; }
+.rb-sh-peek .rb-pk-ch.solo { justify-content: stretch; }
+.rb-sh-peek.rb-two .rb-pk-act { order: 2; }

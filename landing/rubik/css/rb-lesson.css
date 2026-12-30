@@ -34,7 +34,7 @@ body.rb-lesson #rb-usable, body.rb-lesson #rb-win { bottom: calc(var(--tab-h) + 
 html body.rb-lesson[data-lmode="xem"] #rb-controls { display: flex; }
 #rb-lesson-ctl { position: fixed; left: 0; right: 0; bottom: var(--tab-h); height: var(--ctl-h); z-index: 6; display: flex; align-items: center; justify-content: center;
   padding: 0 var(--gutter); }
-#rb-lesson-ctl[hidden], #rb-ls-x[hidden], #rb-win[hidden] { display: none; }
+#rb-lesson-ctl[hidden], #rb-ls-x[hidden], #rb-voice[hidden], #rb-win[hidden] { display: none; }
 #rb-lesson-ctl .rb-cb:disabled { color: var(--label-3); }
 #rb-lesson-ctl #rb-l-hint:not(:disabled) { color: var(--tint-ink); }
 #rb-ls-x {
@@ -43,7 +43,15 @@ html body.rb-lesson[data-lmode="xem"] #rb-controls { display: flex; }
     cursor: pointer;
 }
 #rb-ls-x svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
-#rb-ls-x:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: 2px; }
+#rb-voice {
+  position: fixed; left: 22px; top: calc(var(--safe-t) + 74px); width: 44px; height: 44px; z-index: 8; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center;
+  color: var(--label); background: var(--material); box-shadow: 0 0 0 .5px var(--separator), var(--shadow); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); cursor: pointer;
+}
+#rb-voice svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (orientation: landscape) and (max-height: 500px) { body.rb-kp-on #rb-voice { left: auto; right: 74px; top: calc(var(--safe-t) + 22px); } }   /* mép trái đã có con mắt + bàn phím */
+#rb-voice[aria-pressed="false"] { color: var(--label-2); }
+.rb-say span.rb-vwait { color: var(--label-2); }
+#rb-voice:focus-visible, #rb-ls-x:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: 2px; }
 .rb-pk-m { flex: none; line-height: 0; }
 .rb-pk-t { flex: 1 1 9em; min-width: 0; }
 .rb-eyebrow { font-size: max(.72rem, 11px); font-weight: 600; color: var(--label-2); line-height: 1.2; }
@@ -115,3 +123,36 @@ body.rb-lesson.rb-kp-on #rb-top-tools > #rb-kp-stat { display: none; }   /* cộ
 .rb-fig svg { display: block; width: 100%; max-width: 320px; height: auto; margin: 0 auto; }
 .rb-fig figcaption { margin-top: 6px; font-size: max(.82rem, 12px); line-height: 1.35; color: var(--label-2); }
 .rb-ls-row .rb-opt { font-size: max(.75rem, 11px); font-weight: 600; color: var(--label-2); margin-left: 6px; }
+/* Khối kính + so sánh: thêm nút ở hai hàng công cụ, hàng đông nút thì thu khe và cỡ 44px để vừa 320px */
+#rb-b-glass[hidden], #rb-l-glass[hidden], #rb-l-vs[hidden] { display: none; }
+body:not(.rb-lesson) #rb-b-glass { display: none; }
+#rb-b-glass.on { background: var(--tint-fill); color: var(--on-tint); }
+#rb-lesson-ctl.many { padding: 0 6px; }
+#rb-lesson-ctl.many .rb-bar { gap: 6px; }
+@media (max-width: 430px) {
+  #rb-lesson-ctl.many .rb-cb, #rb-lesson-ctl.many .rb-round { width: 44px; min-width: 44px; height: 44px; }
+  #rb-lesson-ctl.many .rb-bar { gap: 4px; }
+  body.rb-lesson #rb-controls { padding: 0 4px; }
+  body.rb-lesson #rb-bar-player { gap: 2px; }
+  body.rb-lesson #rb-bar-player #rb-b-play { width: 52px; height: 52px; }
+}
+.rb-vs-open { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 44px; margin: 8px 0; padding: 8px 14px; border: 0; border-radius: 14px;
+  background: var(--tint-bg); color: var(--label); font: 600 .94rem/1.2 var(--font); cursor: pointer; }
+.rb-vs-open svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.rb-vs-open:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: 2px; }
+/* Điện thoại xoay ngang trong bài học: khối bên trái, thẻ bài + hàng nút ở cột phải (trước đây thẻ bài đè gần hết khối) */
+@media (orientation: landscape) and (max-height: 500px) {
+  body.rb-lesson:not(.rb-kp-on) { --lsn-w: min(360px, 46vw); }
+  html body.rb-lesson:not(.rb-kp-on) #rb-usable { top: var(--band-h); right: var(--lsn-w); bottom: var(--tab-h); }
+  html body.rb-lesson:not(.rb-kp-on) #rb-win { right: var(--lsn-w); bottom: var(--tab-h); }
+  html body.rb-lesson:not(.rb-kp-on) #rb-band { right: calc(var(--lsn-w) + 8px); }
+  body.rb-lesson:not(.rb-kp-on) #rb-tabbar { right: calc(var(--lsn-w) + 8px); }
+  body.rb-lesson:not(.rb-kp-on) #rb-lesson-ctl, html body.rb-lesson:not(.rb-kp-on) #rb-controls { left: auto; right: 0; width: var(--lsn-w); bottom: 6px; padding: 0 4px; }
+  body.rb-lesson:not(.rb-kp-on) #rb-sheet { left: auto; right: 8px; width: calc(var(--lsn-w) - 16px); margin: 0; bottom: calc(var(--ctl-h) + 8px); }
+  body.rb-lesson:not(.rb-kp-on) #rb-controls .rb-bar, body.rb-lesson:not(.rb-kp-on) #rb-lesson-ctl .rb-bar { gap: 3px; max-width: none; }
+  body.rb-lesson:not(.rb-kp-on) #rb-lesson-ctl .rb-cb, body.rb-lesson:not(.rb-kp-on) #rb-controls #rb-bar-player .rb-cb { width: 44px; min-width: 44px; height: 44px; }
+  /* bàn phím mở: thẻ bài nằm ngay trên bàn phím ở cột phải, khối giữ nguyên bên trái */
+  body.rb-lesson.rb-kp-on #rb-sheet { left: auto; right: 8px; width: calc(var(--side-w) + 12px); margin: 0; }
+  html body.rb-lesson.rb-kp-on #rb-usable, html body.rb-lesson.rb-kp-on #rb-win { top: var(--band-h); right: calc(var(--side-w) + 24px); bottom: 0; }
+  html body.rb-lesson.rb-kp-on #rb-band { right: calc(var(--side-w) + 24px); }
+}

@@ -167,8 +167,19 @@ if (host && window.RB) {
     } catch (e) { say(e && e.message ? e.message : 'Không giải được khối này, kiểm tra lại màu đã nhập.', 'err'); }
     finally { busy = false; goBtn.removeAttribute('aria-busy'); goBtn.disabled = false; }
   }
+  let pending = null;   // "Làm cùng khối thật" mượn lưới nhập tay: nút Giải đổi thành Làm cùng, trả màu cho bên gọi
+  const goText = goBtn.querySelector('span');
+  function forReal(fn) {
+    pending = fn; view('edit'); goText.textContent = fn ? (RB.i18n && RB.i18n.lang === 'en' ? 'Guide me with this' : 'Làm cùng khối này') : 'Giải';
+  }
+  new MutationObserver(() => { if (pending && document.body.dataset.tab !== 'giai') { pending = null; goText.textContent = 'Giải'; } })
+    .observe(document.body, { attributes: true, attributeFilter: ['data-tab'] });
   goBtn.addEventListener('click', async () => {
     if (busy) return; const s = check(); if (!s) return;
+    if (pending && N() === 3) {
+      const r = RB.validate(s); if (!r.ok) { say(r.message, 'err'); return; }
+      const f = pending; pending = null; goText.textContent = 'Giải'; say(''); f(s); return;
+    }
     if (N() !== 3) { solveN(s); return; }
     const v = RB.validate ? RB.validate(s) : { ok: true };
     if (!v.ok) { say(v.message + (v.errors && v.errors.length > 1 ? ' (và ' + (v.errors.length - 1) + ' lỗi khác)' : ''), 'err'); return; }
@@ -183,7 +194,7 @@ if (host && window.RB) {
     finally { busy = false; goBtn.removeAttribute('aria-busy'); goBtn.disabled = false; }
   });
 
-  RB.solveInput = { say, focus(f) { if (FACES.includes(f)) { face = f; render(); } }, get: () => cells.join(''), set(s) { if (s && s.length === 6 * NN()) { cells = s.split(''); view('edit'); } },
+  RB.solveInput = { forReal, say, focus(f) { if (FACES.includes(f)) { face = f; render(); } }, get: () => cells.join(''), set(s) { if (s && s.length === 6 * NN()) { cells = s.split(''); view('edit'); } },
     reset };
   layout(); view(N() !== 3 || painted() ? 'edit' : 'hero'); render(); if (N() !== 3 || painted()) hello();
 }

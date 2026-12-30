@@ -17,8 +17,9 @@ const sizes = (process.argv[2] || '2,4').split(',').map(Number), sleep = (ms) =>
     ok(await pg.evaluate(() => !document.querySelector('#rbs-cam').hidden), n + ': nút camera phải hiện');
     await pg.evaluate((s) => window.RB.solveInput.set(s), st); await sleep(200);
     ok((await pg.evaluate(() => window.RB.solveInput.get())) === st, n + ': set/get');
-    await pg.click('#rbs-pal .rbs-sw[data-c="D"]'); await pg.click('#rbs-grid .rbs-cell'); await sleep(100);   // chạm thử: ô đầu mặt U -> vàng
-    const after = await pg.evaluate(() => window.RB.solveInput.get()); ok(after.charAt(0) === 'D', n + ': chạm tô ô');
+    const wrong = st.charAt(0) === 'D' ? 'U' : 'D';   // màu tô khác màu sẵn có, để khối luôn sai
+    await pg.click('#rbs-pal .rbs-sw[data-c="' + wrong + '"]'); await pg.click('#rbs-grid .rbs-cell'); await sleep(100);   // chạm thử: ô đầu mặt U -> màu wrong
+    const after = await pg.evaluate(() => window.RB.solveInput.get()); ok(after.charAt(0) === wrong, n + ': chạm tô ô');
     await pg.click('#rbs-go'); await sleep(1500);   // khối sai (1 ô bị tô khác) -> báo lỗi
     const msg = await pg.evaluate(() => document.querySelector('#rbs-msg').textContent); ok(/đúng|không|lỗi/i.test(msg) && !/Đang tính/.test(msg) || /Đang/.test(msg), n + ': thông báo khối sai: ' + msg);
     await sleep(n === 2 ? 1500 : 9000); const m2 = await pg.evaluate(() => document.querySelector('#rbs-msg').textContent); ok(/đúng|không|lỗi|ô/i.test(m2), n + ': khối sai phải báo lỗi, được: ' + m2);

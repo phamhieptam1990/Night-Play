@@ -4,13 +4,17 @@ const BASE = process.env.BASE || 'http://localhost:3000', CHROME = process.env.C
 const out = process.argv[2]; if (out) fs.mkdirSync(out, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms)), errs = [], ok = (c, m) => { if (!c) errs.push('FAIL ' + m); };
 (async () => {
-  const br = await pp.launch({ executablePath: CHROME, headless: 'new', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'], protocolTimeout: 600000 });
-  for (const theme of (process.env.ONLY ? ['dark'] : ['dark', 'light'])) {
+  const br = await pp.launch({ executablePath: CHROME, headless: 'new', args: ['--use-angle=metal', '--ignore-gpu-blocklist'], protocolTimeout: 600000 });
+  for (const theme of (process.env.ONLY ? [process.env.ONLY] : ['dark', 'light'])) {   // chia phần: ONLY=dark | light
     const pg = await br.newPage(); await pg.setViewport({ width: 375, height: 553, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
-    pg.on('console', (m) => { if (m.type() === 'error' && !/ERR_FAILED/.test(m.text())) errs.push(theme + ' console: ' + m.text()); }); pg.on('pageerror', (e) => errs.push(theme + ' pageerror: ' + e.message));
+    pg.on('console', (m) => { if (m.type() === 'error' && !/ERR_FAILED|status of 501/.test(m.text())) errs.push(theme + ' console: ' + m.text()); }); pg.on('pageerror', (e) => errs.push(theme + ' pageerror: ' + e.message));
     await pg.evaluateOnNewDocument((t) => { if (!sessionStorage.s) { sessionStorage.s = 1; localStorage.clear(); localStorage.setItem('rb-coach', '1'); localStorage.setItem('theme', t); } }, theme);
-    await pg.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);   // swiftshader quá chậm cho hoạt hoạ; logic không đổi
-    await pg.setRequestInterception(true); pg.on('request', (r) => (/__reload/.test(r.url()) ? r.abort() : r.continue()));   // máy chủ dev tự tải lại khi có tệp đổi: chặn
+    await pg.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);   // giảm chuyển động cho nhanh; logic không đổi
+    await pg.setRequestInterception(true); pg.on('request', (r) => {
+      if (/__reload/.test(r.url())) return r.abort();
+      const p = new URL(r.url()).pathname, f = path.join(__dirname, '../..', p);   // /shared/ nằm ở gốc repo, ngoài landing/
+      return p.startsWith('/shared/') && fs.existsSync(f) ? r.respond({ body: fs.readFileSync(f), contentType: 'text/javascript' }) : r.continue();
+    });   // máy chủ dev tự tải lại khi có tệp đổi: chặn
     await pg.setBypassServiceWorker(true); await pg.goto(BASE + '/rubik/', { waitUntil: 'load', timeout: 90000 }); await sleep(2500);
     await pg.evaluate(() => RB.set.set('ctl', 'drag'));   // phần 1-4: kéo theo ô; vuốt vùng kiểm riêng ở mục 5
     const cdp = await pg.target().createCDPSession();

@@ -1,0 +1,38 @@
+/* "Làm cùng khối thật" (rb-real.js): nước hiện thật lớn trong thẻ bài, hai nút to, liên kết quét lại. */
+.rb-sh-peek[data-real] { flex-wrap: wrap; }
+.rb-rm { flex: 1 0 100%; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.rb-rm[hidden] { display: none; }
+.rb-sh-peek[data-real="do"] .rb-say:empty { display: none; }
+.rb-rm-mv { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; min-height: 88px; padding: 4px 12px; border: 0; border-radius: 18px; cursor: pointer;
+  background: var(--fill); color: var(--label); font-family: var(--font); text-align: left; touch-action: manipulation; }
+.rb-rm-mv b { flex: none; min-width: 1.6em; text-align: center; font: 800 84px/1 var(--font); letter-spacing: -.02em; }
+.rb-rm-mv span { flex: 0 1 13em; font-size: max(1rem, 15px); font-weight: 600; line-height: 1.25; }
+.rb-rm-bar { display: flex; gap: 8px; }
+.rb-rm-bar.col { flex-direction: column; }
+.rb-rm-b { flex: 1 1 0; min-width: 0; min-height: 48px; padding: 6px 12px; border: 0; border-radius: 24px; cursor: pointer; font: 600 max(.95rem, 15px)/1.15 var(--font);
+  background: var(--tint-fill); color: var(--on-tint); touch-action: manipulation; }
+.rb-rm-bar.col .rb-rm-b { flex: none; }
+.rb-rm-b.alt { background: var(--fill); color: var(--tint-ink); }
+.rb-rm-b.link { flex: none; min-height: 44px; background: none; color: var(--tint-ink); font-size: max(.85rem, 13px); }
+.rb-rm-b:disabled { color: var(--label-3); cursor: default; }
+.rb-rm-b:active:not(:disabled), .rb-rm-mv:active { transform: scale(.98); }
+.rb-rm-b:focus-visible, .rb-rm-mv:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: 2px; }
+.rb-rm-note { margin: 0; font-size: max(.88rem, 13px); line-height: 1.35; color: var(--label-2); }
+.rb-rm-note b { color: var(--label); }
+/* nút camera tròn: chỉ dùng ở màn thấp, thay dòng liên kết "Quét lại" */
+.rb-rm-cam { display: none; flex: none; width: 48px; min-height: 44px; padding: 0; border: 0; border-radius: 24px; place-items: center; background: var(--fill);
+  color: var(--tint-ink); cursor: pointer; }
+.rb-rm-cam svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.rb-rm-cam:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: 2px; }
+@media (max-height: 600px) {
+  .rb-rm-cam { display: grid; }
+  .rb-rm-b.link { display: none; }
+  .rb-sh-peek[data-real="do"] .rb-pk-m { display: none; }
+  .rb-rm { gap: 6px; }
+  .rb-rm-mv { min-height: 68px; }
+  .rb-rm-mv b { font-size: 60px; }
+  .rb-rm-b { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .rb-rm-b:active:not(:disabled), .rb-rm-mv:active { transform: none; } }
+/* Không có hàng nút bài học ở chế độ này: hạ thẻ sát đáy, khối được thêm chỗ (và thẻ không đụng nút đóng khi điện thoại ngang) */
+html body.rb-lesson[data-lmode="real"] { --ctl-h: 0px; }

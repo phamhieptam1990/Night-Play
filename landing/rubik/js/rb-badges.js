@@ -14,7 +14,7 @@
     var a = jget(KD, []), d = new Date(), n = 0;
     if (a.indexOf(dayKey(d)) < 0) d.setDate(d.getDate() - 1);
     while (a.indexOf(dayKey(d)) >= 0) { n++; d.setDate(d.getDate() - 1); }
-    return n;
+    return RB.journey ? RB.journey.current().n : n;   // có ngày nghỉ mỗi tuần (rb-journey.js)
   }
   var DEFS = [
     { id: 'first', tier: 1, vi: ['Lần giải đầu tiên', 'Giải xong một khối'], en: ['First solve', 'Finish one solve'], ok: function (c) { return c.n >= 1; } },
@@ -38,6 +38,21 @@
     { id: 'daily3', tier: 3, vi: ['3 ngày thử thách', 'Hoàn thành thử thách 3 ngày liền'], en: ['3 dailies in a row', 'Finish the daily 3 days in a row'],
       ok: function (c) { return c.dailyStreak >= 3; } }
   ];
+  /* huy hiệu gần (near = hiện ở tab Học): xong từng tầng, tự giải trọn, không gợi ý, dưới 5, 3, 2 phút */
+  var FLOORS = [['Chữ thập trắng', 'White cross'], ['Tầng trắng', 'White layer'], ['Hai tầng', 'Two layers'], ['Chữ thập vàng', 'Yellow cross'], ['Mặt vàng', 'Yellow face'],
+    ['Góc vàng về chỗ', 'Yellow corners'], ['Trọn bảy tầng', 'All seven floors']];
+  FLOORS.forEach(function (f, i) {
+    DEFS.push({ id: 'f' + (i + 1), tier: 1 + Math.floor(i / 2), near: 1, vi: [f[0], 'Học xong tầng ' + (i + 1)], en: [f[1], 'Learn floor ' + (i + 1)],
+      ok: function (c) { return c.floors[i]; } });
+  });
+  DEFS.push({ id: 'full', tier: 3, near: 1, vi: ['Giải trọn khối', 'Đi hết 7 tầng trên một khối xáo'], en: ['Whole cube', 'All 7 floors on one scramble'],
+    ok: function (c) { return c.solved.n >= 1; } });
+  DEFS.push({ id: 'solo', tier: 4, near: 1, vi: ['Không cần gợi ý', 'Giải trọn khối, không hỏi lần nào'], en: ['No hints', 'Solve the whole cube without a hint'],
+    ok: function (c) { return !!c.solved.solo; } });
+  [5, 3, 2].forEach(function (m, i) {
+    DEFS.push({ id: 'u' + m, tier: 2 + i, near: 1, vi: ['Dưới ' + m + ' phút', 'Giải khối trong dưới ' + m + ' phút'], en: ['Under ' + m + ' minutes', 'Solve in under ' + m + ' minutes'],
+      ok: function (c) { return Math.min(c.best, c.solved.best || Infinity) < m * 60000; } });
+  });
   function loadAlgs() {
     if (algs) return Promise.resolve(algs);
     return fetch(base + 'data/algs.json').then(function (r) { return r.json(); }).then(function (d) {
@@ -54,7 +69,10 @@
       var dl = RB.daily ? RB.daily.list().filter(function (x) { return x.v.st === 'done'; }).length : 0, known = function (ids) { return ids.filter(function (i) { return st[i] && st[i].best;
         }).length; };
       var best = Infinity; times.forEach(function (e) { best = Math.min(best, RB.stats.eff(e)); }); recs.forEach(function (r) { best = Math.min(best, r.total); });
-      return { n: times.length + recs.length, best: best, streak: streak(), pll: { known: known(A.pll), total: A.pll.length }, oll: { known: known(A.oll), total: A.oll.length },
+      var les = jget('rb-lessons-v1', {}), solved = jget('rb-journey-v1', {}).solved || { n: 0 };
+      return {
+        floors: [1, 2, 3, 4, 5, 6, 7].map(function (k) { return les[k] === 2; }), solved: solved,
+        n: times.length + recs.length + (solved.n || 0), best: best, streak: streak(), pll: { known: known(A.pll), total: A.pll.length }, oll: { known: known(A.oll), total: A.oll.length },
         bld: bld, crossOpt: cr.opt || 0, daily: dl, dailyStreak: RB.daily ? RB.daily.streak() : 0 };
     });
   }
@@ -72,7 +90,8 @@
   /* chúc mừng: Rubi + bong bóng, một huy hiệu mỗi lần */
   function next() {
     if (cel || !queue.length || !RB.mascot) return;
-    if (RB.rec && RB.rec.active()) { setTimeout(next, 1500); return; }   // đang bấm giờ: đợi xong mới chúc mừng
+    if ((RB.rec && RB.rec.active())
+      || document.body.classList.contains('rb-lesson') || document.querySelector('.rb-fc')) { setTimeout(next, 1500); return; }   // đang bấm giờ / đang trong bài: đợi xong
     var ids = queue.splice(0), lang = RB.i18n && RB.i18n.lang === 'en' ? 'en' : 'vi', bs = ids.map(function (id) { return DEFS.filter(function (x) { return x.id === id; })[0]; });
     var b = bs.sort(function (x, y) { return y.tier - x.tier; })[0];
     cel = document.createElement('button'); cel.type = 'button'; cel.className = 'rba-cel';
@@ -88,7 +107,8 @@
     celT = setTimeout(done, 5200);
   }
   function done() { clearTimeout(celT); if (cel) { cel.remove(); cel = null; } setTimeout(next, 400); }
-  ['rb:rec-done', 'rb:timer-solve', 'rb:daily-done', 'rb:cross-done'].forEach(function (ev) { addEventListener(ev, function () { touch(); setTimeout(function () { check(true); }, 900); }); });
+  ['rb:rec-done', 'rb:timer-solve', 'rb:daily-done', 'rb:cross-done', 'rb:journey']
+    .forEach(function (ev) { addEventListener(ev, function () { touch(); setTimeout(function () { check(true); }, 900); }); });
   new MutationObserver(function () { check(true); }).observe(document.body, { attributes: true, attributeFilter: ['data-tab'] });
   RB.badges = { DEFS: DEFS, check: check, ctx: ctx, touch: touch, streak: streak, unlocked: function () { return jget(KB, { u: {} }).u; },
     count: function () { return Object.keys(jget(KB, { u: {} }).u).length; }, total: function () { return DEFS.length; } };

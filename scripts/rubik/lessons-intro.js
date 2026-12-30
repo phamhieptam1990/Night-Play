@@ -1,6 +1,6 @@
 // Chuỗi bài nhập môn Rubik (ký hiệu + cách cầm khối), ghép vào lessons.json bởi build-lessons.js. Trường thêm so với bài cũ:
 //  fig = hình trong thẻ (rb-lesson-fig.js), labels = hiện nhãn U/D/L/R/F/B nổi trên khối, steps = chuỗi nước phải bấm lần lượt (bài báo từng bước),
-//  opt = bài tuỳ chọn (không chặn bài sau), noSetup = khối bắt đầu từ trạng thái giải (setup trống).
+//  opt = bài tuỳ chọn (không chặn bài sau), group: 'notation' = gom dưới dòng "Ký hiệu" (dạy lúc gặp trong Làm cùng, vẫn mở riêng được), noSetup = khối bắt đầu từ trạng thái giải (setup trống).
 var P = function (vi, en) { return [vi, en]; };
 module.exports = {
   intro: {   // bài 0 rút gọn: chỉ mặt / tâm / lớp, không dạy ký hiệu
@@ -15,7 +15,7 @@ module.exports = {
     say: [P('Xem: lớp phải lên, rồi lớp trên sang trái.', 'Watch: right layer up, then top layer left.'), P('Tới bạn: kéo lớp phải lên, rồi lớp trên sang trái.', 'Your turn: drag the right layer up, then the top layer left.')],
     hint: P('Kéo lớp bên phải lên trên (một phần tư vòng), rồi kéo lớp trên sang trái.', 'Drag the right layer up (quarter turn), then the top layer to the left.') },
   grip: {
-    id: 8, icon: 'hand', name: P('Cầm khối đúng cách', 'How to hold the cube'), short: P('Trắng ở đáy, xanh lá ở trước', 'White on the bottom, green in front'),
+    id: 8, icon: 'hand', opt: true, group: 'notation', name: P('Cầm khối đúng cách', 'How to hold the cube'), short: P('Trắng ở đáy, xanh lá ở trước', 'White on the bottom, green in front'),
     body: [['Cầm bằng HAI TAY: lòng bàn tay áp hai bên khối, ngón cái đặt lên mặt trước (F), ngón trỏ chạm mặt trên (U). Mặt trên U hướng lên, mặt trước F hướng về phía bạn.',
       'Luôn chọn mặt theo MÀU TÂM: trắng ở DƯỚI đáy, xanh lá ở trước (rồi cam bên phải, đỏ bên trái, xanh dương phía sau, vàng ở trên). Khoá học này luôn cầm như vậy (phương pháp từng lớp), nên chữ R, L, U, F... trong công thức luôn đúng chỗ.',
       'Xoay cả khối để đổi cách cầm: x (như xoay R, lật khối lên), y (như xoay U, quay sang trái), z (như xoay F, nghiêng sang phải). Các nhãn nổi trên khối cho biết đâu là U, D, L, R, F, B.',
@@ -28,7 +28,7 @@ module.exports = {
     say: [P('Xem cách đưa tâm trắng xuống đáy, xanh lá ra trước.', 'Watch the white centre go to the bottom and the green centre to the front.'), P('Tới bạn: dùng y, z để đưa trắng xuống đáy, xanh lá ra trước.', 'Your turn: use y, z to bring white to the bottom, green to the front.')],
     hint: P("Mở bàn phím ký hiệu, bấm y' (có dấu nháy) để xanh lá ra trước, rồi z' hai lần (z2) để lật trắng xuống. Tâm trắng ở đáy, xanh lá ở trước là xong.", "Open the keypad, tap y' to bring green to the front, then z' twice (z2) to flip white to the bottom. White centre at the bottom and green in front means done.") },
   faces: {
-    id: 9, icon: 'face', name: P('Ký hiệu 6 mặt', 'The 6 face moves'), short: P('R L U D F B: xoay thuận khi nhìn thẳng vào mặt', 'R L U D F B: clockwise looking at the face'),
+    id: 9, icon: 'face', opt: true, group: 'notation', name: P('Ký hiệu 6 mặt', 'The 6 face moves'), short: P('R L U D F B: xoay thuận khi nhìn thẳng vào mặt', 'R L U D F B: clockwise looking at the face'),
     body: [['Mỗi mặt có một chữ: R (phải), L (trái), U (trên), D (dưới), F (trước), B (sau). Chữ đứng một mình = xoay mặt đó MỘT PHẦN TƯ VÒNG THUẬN chiều kim đồng hồ khi bạn NHÌN THẲNG vào mặt đó.',
       'Từ phía bạn thấy: R đẩy cột phải LÊN, U đẩy hàng trên sang TRÁI, F xoay thuận. Ba mặt kia ngược lại với cảm giác: L đẩy cột trái XUỐNG, D đẩy hàng dưới sang PHẢI, B (đứng sau mới thuận) nhìn từ trước lại NGƯỢC kim đồng hồ.',
       'Bài tập: bấm lần lượt R, L, U, D, F, B trên bàn phím ký hiệu. Mỗi nước đúng bạn sẽ được báo và nước tiếp theo sáng lên.'],
@@ -39,7 +39,7 @@ module.exports = {
     say: [P('Xem từng mặt xoay: R, L, U, D, F, B.', 'Watch each face turn: R, L, U, D, F, B.'), P('Tới bạn: bấm R, L, U, D, F, B theo thứ tự.', 'Your turn: tap R, L, U, D, F, B in order.')],
     hint: P('Mở bàn phím ký hiệu rồi bấm theo chữ sáng. B nằm ở lớp Shift (giữ Shift hoặc chạm Shift rồi bấm).', 'Open the keypad and tap the lit key. B is on the Shift layer (hold Shift, or tap Shift then the key).') },
   prime: {
-    id: 10, icon: 'swap', name: P('Dấu nháy và số 2', "Prime and the 2"), short: P("R' ngược, R2 nửa vòng, nước ngược hoàn tác nước thuận", "R' reverses, R2 is a half turn, the reverse undoes a move"),
+    id: 10, icon: 'swap', opt: true, group: 'notation', name: P('Dấu nháy và số 2', "Prime and the 2"), short: P("R' ngược, R2 nửa vòng, nước ngược hoàn tác nước thuận", "R' reverses, R2 is a half turn, the reverse undoes a move"),
     body: [["Dấu nháy (') = xoay NGƯỢC chiều kim đồng hồ: R' xoay mặt phải xuống, U' xoay hàng trên sang phải. Đọc là \"R nháy\" (R prime).",
       'Số 2 = NỬA VÒNG: R2 là hai lần R, chiều nào cũng cho cùng kết quả. Trên bàn phím: bấm R rồi bấm [2], hoặc bấm R hai lần.',
       "Mẹo: nước ngược hoàn tác nước thuận. Làm R rồi R' khối trở về như cũ. Muốn đảo cả một công thức, làm các nước theo thứ tự NGƯỢC LẠI và đổi từng nước thành nước ngược: đảo của R U F là F' U' R'.",
@@ -52,7 +52,7 @@ module.exports = {
     say: [P("Xem: R rồi R' trả khối về, rồi chuỗi bài tập.", "Watch: R then R' restores the cube, then the exercise."), P("Tới bạn: R', U2, L', F2.", "Your turn: R', U2, L', F2.")],
     hint: P("R' bấm phím R' (có dấu nháy). U2: bấm U rồi [2]. Làm sai thì bấm hoàn tác rồi thử lại.", "R' is the R' key. U2: tap U then [2]. If you slip, tap undo and retry.") },
   mid: {
-    id: 11, icon: 'layer', name: P('Xoay cả khối và lớp giữa', 'Whole-cube turns and middle slices'), short: P('x y z, M E S, nước rộng r u (tuỳ chọn)', 'x y z, M E S, wide moves r u (optional)'),
+    id: 11, icon: 'layer', opt: true, group: 'notation', name: P('Xoay cả khối và lớp giữa', 'Whole-cube turns and middle slices'), short: P('x y z, M E S, nước rộng r u (tuỳ chọn)', 'x y z, M E S, wide moves r u (optional)'),
     body: [['Bài tuỳ chọn, người mới có thể bỏ qua và quay lại sau. Công thức nâng cao dùng thêm ký hiệu này.',
       'x y z xoay CẢ KHỐI quanh trục R, U, F (cùng chiều R, U, F). Ba lớp giữa: M (giữa L và R, chiều như L), E (giữa U và D, chiều như D), S (giữa F và B, chiều như F).',
       "Nước rộng: chữ thường r, l, u, d, f, b (hoặc Rw, Lw...) = mặt đó cùng lớp giữa kề nó, như r = R + M' . Trên bàn phím: giữ Shift để ra lớp M E S và chữ thường.",
@@ -61,7 +61,7 @@ module.exports = {
       'x y z turn the WHOLE CUBE around the R, U, F axes (same direction as R, U, F). The three middle slices: M (between L and R, turns like L), E (between U and D, like D), S (between F and B, like F).',
       "Wide moves: lowercase r, l, u, d, f, b (or Rw, Lw...) = that face plus the middle slice next to it, e.g. r = R + M'. On the keypad: hold Shift for M E S and the lowercase moves.",
       "Exercise: do M, E', r', x, one move at a time."]],
-    alg: '', demo: "M E' r' x", setup: 'z2', solution: "M E' r' x", goal: "moves:M E' r' x", focus: '', fig: 'mid', labels: true, steps: "M E' r' x", opt: true,
+    alg: '', demo: "M E' r' x", setup: 'z2', solution: "M E' r' x", goal: "moves:M E' r' x", focus: '', fig: 'mid', labels: true, steps: "M E' r' x",
     say: [P("Xem: M, E', r', x.", "Watch: M, E', r', x."), P("Tới bạn: M, E', r', x.", "Your turn: M, E', r', x.")],
     hint: P("M ở cột giữa bàn phím; E' và r' ở lớp Shift; x ở cột giữa.", "M is in the middle column; E' and r' are on the Shift layer; x in the middle column.") }
 };

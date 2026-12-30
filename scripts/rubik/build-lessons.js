@@ -6,6 +6,7 @@ var BASE = require('./lessons-base.js');
 var I = require('./lessons-intro.js');
 var ordered = [I.intro, I.grip, I.faces, I.prime, I.mid].concat(BASE);   // bài 0 rút gọn, chuỗi nhập môn (id 8-11), rồi Chữ thập trắng...; id giữ nguyên để tiến độ cũ không hỏng
 ordered[ordered.length - 1].last = true;
+BASE.forEach(function (l) { l.practice = l.id; });   // bài Cơ bản 1-7: bốn nhịp Xem / Làm cùng / Tự làm / Chắc tay (rb-lesson-practice.js)
 var out = ordered.map(function (l) {
   var o = JSON.parse(JSON.stringify(l)); delete o.setupOf;
   o.setup = l.setup != null ? l.setup : 'z2 ' + N.format(N.invert(l.solution));   // z2 = trắng xuống đáy, xanh lá ở trước

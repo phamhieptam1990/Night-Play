@@ -14,11 +14,15 @@
   };
   var shared = /^#s=/.test(location.hash);
 
+  function unfinished(id) {   // bài Cơ bản đang dở nhịp (rb-practice-store.js)
+    try { var r = JSON.parse(localStorage.getItem('rb-practice-v1'))[id]; return !!r && (r.top || 0) < 4; } catch (e) { return false; }
+  }
   function items() {
     var out = [], S = RB.dim ? RB.dim.eng() : RB.state, L = RB.lessons, i, l, prog;
     if (L && L.list && data.lesson) {
       l = L.list().filter(function (x) { return x.id === data.lesson; })[0]; prog = L.progress();
-      if (l && prog[l.id] !== 2) out.push({ go: 'lesson', ic: 'list', title: t('Tiếp tục bài ', 'Continue lesson ') + (l.n != null ? l.n : l.id), detail: RB.tt(l.name[0], l.name[1]) });
+      if (l && (prog[l.id] !== 2 || (l.practice && unfinished(l.id)))) out.push({ go: 'lesson', ic: 'list',
+        title: l.group ? t('Tiếp tục ký hiệu', 'Continue notation') : t('Tiếp tục bài ', 'Continue lesson ') + l.n, detail: RB.tt(l.name[0], l.name[1]) });
     }
     if (S && RB.anim && !S.isSolved(RB.anim.getState())) out.push({ go: 'cube', ic: 'play', title: t('Khối đang xáo', 'Scrambled cube'), detail: t('Giải tiếp', 'Keep solving') });
     if (RB.daily && !RB.daily.get(RB.daily.dayKey())) out.push({ go: 'daily', ic: 'cal', title: t('Thử thách hôm nay', "Today's challenge"), detail: t('Chưa làm', 'To do') });
@@ -46,10 +50,11 @@
   function mountHoc() {
     var root = document.getElementById('rb-screen-hoc'); if (!root) return;
     function draw() {
-      var seg = root.querySelector('.rb-seg'), box = root.querySelector('.rb-rs-hoc'), list = items().filter(function (x) { return x.go !== 'cube'; }).slice(0, 2);
-      if (!seg || document.body.dataset.tab !== 'hoc' && box) return;
+      var slot = root.querySelector('.rb-rs-slot'), box = root.querySelector('.rb-rs-hoc');   // dưới các thẻ của hub ("Học tiếp · 3 phút" đã lo bài dở)
+      var list = items().filter(function (x) { return x.go !== 'cube' && x.go !== 'lesson'; }).slice(0, 2);
+      if (!slot || document.body.dataset.tab !== 'hoc' && box) return;
       if (!list.length) { if (box) box.remove(); return; }
-      if (!box) { box = document.createElement('div'); box.className = 'rb-rs rb-rs-hoc rba-list'; wire(box); seg.parentNode.insertBefore(box, seg.nextSibling); }
+      if (!box) { box = document.createElement('div'); box.className = 'rb-rs rb-rs-hoc rba-list'; wire(box); slot.appendChild(box); }
       box.innerHTML = html(list);
     }
     new MutationObserver(function () { if (!root.querySelector('.rb-rs-hoc')) draw(); }).observe(root, { childList: true });

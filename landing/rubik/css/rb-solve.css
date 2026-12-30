@@ -139,3 +139,13 @@ html:not([data-rb-dim="3"]) #rb-screen-giai > .rb-szseg { margin-right: 54px; }
 .rbs:not([data-n="3"]) .rbs-sw { max-width: 46px; }
 .rbs[data-n="4"] .rbs-mini em, .rbs[data-n="5"] .rbs-mini em { display: none; }
 .rbs[data-n="5"] .rbs-grid { gap: 3px; padding: 6px; }
+/* Điện thoại dọc thấp (375×553, 320×568): ô nhập phải ≥ 44px ở mọi cỡ chữ. Nhường chỗ cho lưới: bỏ lời dặn (vẫn hiện báo lỗi), bỏ nhãn dưới hình mặt (tiêu đề đã nói mặt đang nhập),
+   lưới sát hơn, nút Giải 44px. */
+@media (max-height: 600px) and (orientation: portrait) {
+  .rbs-edit { gap: 6px; }
+  .rbs .rbs-msg:not(.err):not(.ok):not(.busy) { display: none; }
+  .rbs-mini em { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rbs-mini { max-width: 52px; }
+  .rbs[data-n="3"] .rbs-grid, .rbs[data-n="2"] .rbs-grid { gap: 4px; padding: 5px; }
+  .rbs-edit .rbs-go { min-height: 44px; height: 44px; }
+}

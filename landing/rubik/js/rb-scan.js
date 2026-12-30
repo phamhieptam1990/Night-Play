@@ -17,6 +17,7 @@ const svg = (p) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>'
 let el = null, video, cv, st = null, timer = 0, idx = 0, faces = {}, armed = true, lastCap = null, last = null, stable = new Stable(), opener = null, cams = [], camI = 0, mirror = false,
   busy = false, n = 3, preview = {};
 
+let hooks = null;   // bên gọi khác tab Giải (rb-real.js): { onResult(letters), onManual() }
 const supported = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
 const $ = (s) => el.querySelector(s);
 const SC = () => window.RB.scanColor, SX = () => window.RB.scanNxn;
@@ -44,7 +45,7 @@ function build() {
     '</div></div>';
   document.body.appendChild(el);
   video = $('#rbsc-video'); cv = document.createElement('canvas');
-  $('#rbsc-x').addEventListener('click', () => close());
+  $('#rbsc-x').addEventListener('click', () => { const h = hooks; close(); if (h && h.onManual) h.onManual(); });
   $('#rbsc-back').addEventListener('click', () => { if (idx > 0) { idx--; delete faces[ORDER[idx]]; armed = true; stable.reset(); ui(); } });
   $('#rbsc-shot').addEventListener('click', () => { if (last) capture(last.cells); });
   $('#rbsc-sw').addEventListener('click', () => { camI = (camI + 1) % cams.length; start(cams[camI].deviceId); });
@@ -117,7 +118,8 @@ function finish() {
   if (n !== 3) { finishN(); return; }
   const SC = RB.scanColor, rgb = new Array(54);
   for (const f of ORDER) { const m = SC.cellIndexMap(f); faces[f].forEach((p, i) => { rgb[m[i]] = p; }); }
-  const r = SC.classify(rgb), si = RB.solveInput; close();
+  const h = hooks, r = SC.classify(rgb), si = RB.solveInput; close();
+  if (h && h.onResult) { h.onResult(r.letters); return; }
   if (!si) return;
   si.set(r.letters);
   let w = 0, wi = 0; r.margin.forEach((m, i) => { if (i % 9 !== 4 && (w === 0 || m < w)) { w = m; wi = i; } });
@@ -148,8 +150,9 @@ async function start(deviceId) {
     busy = false; stable.reset(); ui(); timer = setInterval(loop, 100);
   } catch (e) { busy = false; fail(e); }
 }
-export function open() {
+export function open(opts) {
   if (el) return;
+  hooks = opts && (opts.onResult || opts.onManual) ? opts : null;
   opener = document.activeElement; n = RB.dim ? RB.dim.get() : 3; idx = 0; faces = {}; armed = true; lastCap = null; last = null; stable.reset();
   build(); ui(); try { unlock(); } catch (e) { /* bỏ qua */ }
   document.body.classList.add('rb-scanning'); $('#rbsc-x').focus();
@@ -159,7 +162,7 @@ export function open() {
 export function close() {
   clearInterval(timer); stopStream(st); st = null;
   if (el) { video.srcObject = null; el.remove(); el = null; }
-  document.body.classList.remove('rb-scanning'); if (opener && opener.focus) opener.focus(); opener = null;
+  hooks = null; document.body.classList.remove('rb-scanning'); if (opener && opener.focus) opener.focus(); opener = null;
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden && el) close(); });
 new MutationObserver(() => { if (el && document.body.dataset.tab !== 'giai') close(); }).observe(document.body, { attributes: true, attributeFilter: ['data-tab'] });

@@ -19,6 +19,10 @@
     cross: plus, cross10: '<g transform="translate(12 9) scale(.64) translate(-12 -12)">' + plus + '</g><text x="12" y="20.4" class="bd-tx" font-size="6.4">x10</text>',
       daily: cal('<path d="M8.6 14.6l2.4 2.4 4.6-4.8"/>'), daily3: cal('<text x="12" y="17.6" class="bd-tx" font-size="6.4">3</text>')
   };
+  for (var f = 1; f <= 7; f++) G['f' + f] = '<path d="M4 20h16M6 16h12M8 12h8"/><text x="12" y="9.4" class="bd-tx" font-size="8">' + f + '</text>';
+  G.full = '<path d="M12 3l8 4.2v9.6L12 21l-8-4.2V7.2L12 3z"/><path d="M8 12.4l3 3 5-5.4"/>'; G.solo =
+    '<path d="M9 18h6M12 4a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2V17h5v-.1c0-.8.4-1.5 1-2A6 6 0 0012 4z"/><path d="M4 4l16 16"/>';
+  G.u5 = watch('5p'); G.u3 = watch('3p'); G.u2 = watch('2p');
   RB.badgeIcon = function (id) {
     return '<svg class="bd-svg" viewBox="0 0 24 24" aria-hidden="true">' +
       '<circle class="bd-ring" cx="12" cy="12" r="11"/><g class="bd-g" transform="translate(12 12) scale(.66) translate(-12 -12)">' + (G[id] || star) + '</g></svg>';

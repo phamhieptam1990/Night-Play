@@ -65,7 +65,7 @@ export function createCourseRun({ run, sheet, anim, player, tape, scene, input }
       if (unit.kind === 'play') {   // dùng lại bộ chạy bài học: khối xem -> tới bạn
         const p = unit.play, L = { id: 100, last: true, eyebrow: [tr('Cấp ', 'Level ') + lvNo() + ' · ' + level.name[0], 'Level ' + lvNo() + ' · ' + level.name[1]], name: unit.name,
           short: unit.short, body: unit.body,
-          alg: '', demo: p.demo, setup: p.setup, solution: p.solution, goal: p.goal, focus: p.focus, say: p.say, hint: p.hint };
+          alg: '', demo: p.demo, setup: p.setup, solution: p.solution, goal: p.goal, focus: p.focus, track: p.focus, say: p.say, hint: p.hint };
         run.start(L, { onProgress: (id, k) => { store.setUnit(unit.id, k === 'done' ? 2 : 1); }, onExit: o.onExit }); return;
       }
       U = unit; await loadAlgs(); saved = anim.getState();
