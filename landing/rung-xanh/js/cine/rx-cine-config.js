@@ -12,6 +12,7 @@ const TUNE = {
   // mô hình dáng ĐẬU: cho đậu trên cành, không treo giữa trời
   'dai-bang-harpy': { hab: 'perch' }, 'cu-lon': { hab: 'perch' }, yeng: { hab: 'perch', tint: [2.6, 2.6, 2.9], rough: 0.75 },
   'gau-nau': { tint: [2.1, 1.5, 0.95] },   // ảnh da quá tối, gấu nâu nhìn thành gấu đen
+  'cong-xanh': { seq: ['congmo'], walk: false },   // đi và xoè quạt do js/peacock lo
   'tu-can-toco': { hab: 'fly' }, 'khuou-mao-trang': { hab: 'fly' }, 'vet-do-ara': { hab: 'fly' },   // không có dáng đậu cụp cánh đặt đúng cành: cho bay
   // voọc đứng dọc cành (hơi chếch về máy) để đuôi vắt sang một bên rồi rủ xuống, không xuyên cành
   'voc-mong-trang': { spot: { yaw: 0.75 } }, 'voc-cha-va-chan-nau': { spot: { yaw: 0.75 } }, 'voc-cha-va-chan-xam': { spot: { yaw: 0.75 } }
@@ -49,7 +50,7 @@ export function planOf(sp, night, meta) {
   return {
     hab, tiny, model, len: tune.len || 1, minDist: tiny ? Math.max(0.025, L * 3) : undefined, depth: spot.y, spot, night: sp.active === 'dem' ? true : sp.active === 'ngay' ? false : !!night,
     floor: hab !== 'fly' && hab !== 'swarm' && hab !== 'hang', wave: 'none', host: tiny ? 'leaf' : null, seq: tune.seq || (tiny ? SEQ.tiny : SEQ[hab]),
-    walk: hab === 'floor' && !tiny && WALKERS.has(sp.move), clip: tune.clip || OPTS[model]?.clip,
+    walk: tune.walk ?? (hab === 'floor' && !tiny && WALKERS.has(sp.move)), clip: tune.clip || OPTS[model]?.clip,
     rot: tune.rot, pitch: tune.pitch, tint: tune.tint, rough: tune.rough, smooth: tune.smooth, light: tune.light,
     idle: tune.idle
   };

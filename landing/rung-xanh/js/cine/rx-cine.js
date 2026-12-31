@@ -12,6 +12,7 @@ import { planOf } from './rx-cine-config.js';
 import { createWorld } from './rx-cine-world.js';
 import { createLeaves } from './rx-cine-leaves.js';
 import { fireflies, leafHost } from './rx-cine-props.js';
+import { peacockSubject } from '../peacock/rx-peacock-film.js';
 
 const num = (n) => n.toLocaleString(S.lang === 'vi' ? 'vi-VN' : 'en-US');
 // tên tác giả gọn: bỏ địa chỉ web đi kèm (ghi công đầy đủ + đường dẫn nằm trong thẻ Thông tin)
@@ -23,6 +24,7 @@ export async function createCine({ root, scene, species, card, extras, more }) {
   const photos = filmPhotos(await loadPhotos());
   const narr = createFilmNarr({ ns: 'rx', route, audio: { audioPrep, audioList } }); await narr.ready;
   const stats = { len: 1 };
+  const pill = () => !!root.querySelector('.rx-cine .kp-cine-pill:not([hidden]) b')?.textContent;
   let leaves = null, world = null, host = null;
   // thế giới dựng sau khi có khung phim (màn lá nằm trong đó)
   const hooks = Object.fromEntries(['remember', 'reset', 'enter', 'floorReady', 'ready', 'glow', 'camera', 'leave', 'restore'].map((k) => [k, (...a) => world[k](...a)]));
@@ -49,7 +51,9 @@ export async function createCine({ root, scene, species, card, extras, more }) {
       lengthOf: (sp, store, m) => spanM(sp, m),
       prepare: prep,
       custom: (sp) => (sp.id === 'dom-dom' ? { length: 1.3, make: (THREE) => fireflies(THREE) } : null),
-      dress(THREE, model) { model.holder.traverse((o) => { if (o.isMesh) for (const m of [].concat(o.material)) m.userData.noCut = true; }); },
+      // công: gắn quạt đuôi SAU khi lấy mẫu thân, điều khiển theo lời kể
+      extend: (THREE, subject, sp, plan) => (sp.id === 'cong-xanh' ? peacockSubject(THREE, subject, sp, plan, narr, pill) : subject),
+      dress(THREE, model, sp) { if (sp.id === 'cong-xanh') model.gltf.scene.userData.peacock = true; model.holder.traverse((o) => { if (o.isMesh) for (const m of [].concat(o.material)) m.userData.noCut = true; }); },
       react: (THREE, info) => world.subject(info)
     },
     stage: {

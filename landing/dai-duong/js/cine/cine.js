@@ -5,6 +5,7 @@ import { aliasOf, lengthM, DIVER_M } from '../dd-alias.js';
 import { zoneLine, meters } from '../dd-title.js';
 import { subjectTarget } from '../react/targets.js';
 import { applyLook, LOOKS } from '../life/looks.js';
+import { liftModel } from '../life/head-lift.js';
 import { makeAnemones } from '../life/props.js';
 import { planOf } from './cine-config.js';
 import { PHOTOS } from './cine-photos.js';
@@ -35,7 +36,7 @@ const SEA = {
     idOf: (sp, plan) => plan.model || aliasOf(sp).model,
     lengthOf: (sp, store, meta) => lengthM(sp, store.meta[aliasOf(sp).model] || meta),
     deform: undulate,
-    dress(THREE, model, sp) { if (LOOKS[sp.id]) model.holder.traverse((o) => { if (o.isMesh) for (const m of [].concat(o.material)) applyLook(THREE, m, sp.id); }); },
+    dress(THREE, model, sp) { liftModel(THREE, model, sp.id); if (LOOKS[sp.id]) model.holder.traverse((o) => { if (o.isMesh) for (const m of [].concat(o.material)) applyLook(THREE, m, sp.id); }); },
     react: subjectTarget,
     scaleRef: { model: 'tho-lan', length: DIVER_M, rot: [0, 0, -Math.PI / 2 + 0.14],
       place: (len, box) => [len * 0.3, -(box.max[1] - box.min[1]) * 0.45 - 0.6, -Math.max(2.5, len * 0.28)] }

@@ -1,6 +1,7 @@
 // Thân một con vật trong cảnh chung: mô hình có xương thì dùng nguyên; mô hình tĩnh (hoặc quá nhiều mảnh) được "nướng" thành hình học phẳng
 // trong hệ toạ độ chuẩn (mũi +x) rồi uốn thân bằng shader. Có mờ dần, hạ sáng ở vùng sâu, bản sao cho đàn.
 import { applyLook } from './looks.js';
+import { liftHead } from './head-lift.js';
 import { smoothNormals } from '../env/assets.js';
 import { mergeByMaterial } from './merge.js';
 
@@ -37,6 +38,7 @@ function bake(THREE, model) {
     else if (model.ddSmooth) smoothNormals(THREE, g);   // mô hình ít mặt: pháp tuyến mịn để da không lộ cạnh
     return { geometry: g, material: m.material };
   });
+  for (const x of out) liftHead(THREE, x.geometry, model.id);
   h.position.copy(keep[0]); h.quaternion.copy(keep[1]); h.scale.copy(keep[2]); parent?.add(h);
   return (model.ddBake = mergeByMaterial(THREE, out));
 }

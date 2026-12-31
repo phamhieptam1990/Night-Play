@@ -7,6 +7,7 @@ import { aliasOf, lengthM, spanM, displayLen, range, stance, motionOf, isNight, 
 import { fallbackMesh } from './rx-fallback.js';
 import { PERCHES } from './env/perch.js';
 import { createShadows } from './rx-shadow.js';
+import { forestPeacock } from './peacock/rx-peacock-forest.js';
 
 const HANG = new Set(['luoi-ba-ngon']);   // mô hình treo hai tay: thân ở DƯỚI cành
 export function createCrowd({ THREE, scene, camera, quality, store, species, glowTex }) {
@@ -70,6 +71,8 @@ export function createCrowd({ THREE, scene, camera, quality, store, species, glo
       const big = /^cu-li/.test(sp.id) ? 1.6 : 1, e = { x: 0.42, y: model.size.y * 0.2, z: 0.07, s: 0.1 };
       for (const k of [1, -1]) { const s = glow(0xfff0a0, e.s * big, 0.95, true); s.position.set(e.x, e.y, e.z * k * big); obj.add(s); }
     }
+    if (sp.id === 'cong-xanh' && model && !roost) { c.fan = model.fan ||= forestPeacock(THREE, model); used += c.fan.tris;
+      if (camera.aspect < 1) { sp0.bounds.min[0] = -0.1; sp0.bounds.max[0] = 0.5; agent.pos.x = 0.2; } }   // điện thoại dọc: đi quanh giữa màn để quạt không bị cắt
     used += tris; creatures.push(c); return true;
   }
   const api = {
@@ -92,11 +95,12 @@ export function createCrowd({ THREE, scene, camera, quality, store, species, glo
       empty = !creatures.length; return n;
     },
     // chủ thể chính (để máy quay đóng khung): { x, y (tâm thân), z, L, fly }
-    hero() { const c = creatures.find((k) => k.hero); return c ? { x: c.agent.pos.x, y: c.agent.pos.y + c.lift, z: c.agent.pos.z, L: c.L, fly: c.fly } : null; },
+    hero() { const c = creatures.find((k) => k.hero); return c ? { x: c.agent.pos.x, y: c.agent.pos.y + c.lift, z: c.agent.pos.z, L: c.fan && camera.aspect < 1 ? c.L * 1.4 : c.L, fly: c.fly } : null; },
     update(dt, t, threats) {
       shadows.begin();
       for (const c of creatures) {
-        if (!c.still) stepAgent(c.agent, dt, threats);
+        const show = c.fan?.update(dt, c.agent);
+        if (!c.still && !show) stepAgent(c.agent, dt, threats);
         if (c.fly) { c.agent.dir.y = Math.max(-0.35, Math.min(0.35, c.agent.dir.y)); c.agent.dir.normalize(); }
         placeAgent(c.obj, c.agent); c.obj.position.y += c.lift; if (!c.still) c.model?.update(dt, t);
         if (c.halo) c.halo.material.opacity = 0.35 + 0.65 * Math.max(0, Math.sin(t * 2.6 + c.agent.pos.x));

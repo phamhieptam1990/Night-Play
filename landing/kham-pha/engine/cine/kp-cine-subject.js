@@ -1,7 +1,7 @@
 // Chủ thể phim: bản mô hình RIÊNG của loài (không đụng holder của đám sinh vật), đúng chiều dài thật (m), mũi +x, kèm điểm mẫu trên thân để lấy khung.
 // opts (của thế giới): { base: thư mục .glb, idOf(sp, plan) → id mô hình, lengthOf(sp, store, plan) → mét, deform?(THREE, model, kind, uni),
 //   custom?(sp, plan) → { length (m), make(THREE) → model } cho chủ thể dựng bằng mã (đàn đom đóm…),
-//   prepare?(gltf, id tệp) chỉnh clip trước khi phát, dress?(THREE, model, sp), react?(THREE, { parts, box, len }) → đích phản ứng, scaleRef?: { model, length, rot, place(len, box) → [x, y, z] } }
+//   prepare?(gltf, id tệp) chỉnh clip trước khi phát, dress?(THREE, model, sp), extend?(THREE, subject, sp, plan) → subject, react?(THREE, { parts, box, len }) → đích phản ứng, scaleRef?: { model, length, rot, place(len, box) → [x, y, z] } }
 import { loadGLB, dropGLB, makeModel } from '../fauna/kp-gltf.js';
 import { BufferAttribute } from '../lib/three.module.min.js';
 
@@ -121,7 +121,7 @@ export async function loadSubject(THREE, store, sp, plan, { mobile }, opts) {
   };
   let side = null, sideKey = '';
   const react = opts.react?.(THREE, { parts: parts.slice(0, 1 + n), box, len }) || still();
-  return {
+  const subject = {
     minDist: plan.minDist,   // máy được vào gần hơn 9 cm khi loài tí hon
     react, root, points, mates, length: L, height: box.max[1] - box.min[1], box, meta, ref,
     // phần thân cần lấy khung; 'slab' trượt theo pan: các lát mẫu cách nhau 1/10 thân (nhớ đệm), tâm và khoảng cách trộn mượt giữa 3 lát kề
@@ -157,4 +157,6 @@ export async function loadSubject(THREE, store, sp, plan, { mobile }, opts) {
     glow(v) { react.base = v; for (const p of parts) p.model.setGlow(v); },
     dispose() { root.removeFromParent(); for (const p of parts) p.model.dispose(); parts.length = 0; }
   };
+  // opts.extend (tuỳ chọn): thế giới bọc thêm hành vi riêng cho một loài (vd quạt đuôi công)
+  return opts.extend ? opts.extend(THREE, subject, sp, plan) : subject;
 }
