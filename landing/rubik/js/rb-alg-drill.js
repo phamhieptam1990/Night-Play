@@ -17,10 +17,10 @@ export const stats = {
   }
 };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-export async function placeCase(anim, input, alg) {
+export async function placeCase(anim, input, alg, faces) {
   if (input.setEnabled) input.setEnabled(false);
   anim.clear(); for (let i = 0; i < 80 && anim.isBusy(); i++) await wait(30);
-  anim.setState(caseState(alg)); if (input.setEnabled) input.setEnabled(true);
+  anim.setState(caseState(alg, faces)); if (input.setEnabled) input.setEnabled(true);
 }
 
 export function createDrill({ anim, tape, input }) {

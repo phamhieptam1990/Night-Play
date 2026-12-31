@@ -59,7 +59,7 @@ export function createHelp({ isSolved, onHint, onSolve }) {
       await ready(); prog.hidden = true; say('Đang tính lời giải…');
       const st = window.RB.anim.getState();
       if (n !== 3) {
-        const r = await window.RB.nxnSolver.solve(n, st); close();
+        const RB = window.RB, r = RB.home.keep(RB.dim.eng(), st, await RB.nxnSolver.solve(n, st), RB.anim.faces()); close();
         if (!r.moves.length) toast('Khối đã xong rồi'); else if (kind === 'hint') onHint(r.moves[0]); else onSolve(r.moves, r.phases);
       } else if (kind === 'hint') { const m = await sv.hint(st); close(); if (m) onHint(m); else toast('Khối đã xong rồi'); }
       else { const mv = await sv.solve(st); close(); if (mv.length) onSolve(mv); else toast('Khối đã xong rồi'); }
@@ -77,6 +77,7 @@ export function createHelp({ isSolved, onHint, onSolve }) {
       .catch((e) => { prog.hidden = true; say(e && e.message ? e.message : 'Không tải được bộ giải', true); })
       .finally(() => lock(false));
   }
+  addEventListener('rb:reset', () => { mode = 'lbl'; setMode(mode); try { localStorage.removeItem('rb:help-mode'); } catch (e) { /* bỏ qua */ } });
   tabs.forEach((t) => t.addEventListener('click', () => setMode(t.dataset.m)));
   addEventListener('rb:dim', () => { if (open) close(); });
   sh.querySelector('.rbh-seg').addEventListener('keydown', (e) => {

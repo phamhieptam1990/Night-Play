@@ -9,7 +9,7 @@ const INTERNAL = ['player', 'scramble', 'lesson', 'drill', 'setup', 'solve'];
 export function createFmc({ stages, anim, tape }) {
   const RB = window.RB, S = RB.state;
   async function run(unit) {
-    const start = S.applySeq(S.SOLVED, unit.fmc.setup), nScr = unit.fmc.setup.split(' ').length;
+    const start = RB.home.apply(unit.fmc.setup, null, RB.home.LESSON), nScr = unit.fmc.setup.split(' ').length;
     for (;;) {
       const r = await attempt(unit, start, nScr); if (r !== 'retry') return r;
     }

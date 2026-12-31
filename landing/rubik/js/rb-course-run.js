@@ -7,6 +7,7 @@ import { store } from './rb-course-store.js';
 import { createStages } from './rb-course-stage.js';
 import { createFmc } from './rb-course-fmc.js';
 import { figure } from './rb-course-fig.js';
+import { toast } from './rb-toast.js';
 import { tr, pick } from './rb-lesson-run.js';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -26,7 +27,8 @@ export function createCourseRun({ run, sheet, anim, player, tape, scene, input }
   const label = (t, cls) => { act.textContent = t; act.className = 'rb-pk-act' + (cls ? ' ' + cls : ''); };
   function fillBody() {
     const lang = (RB.i18n && RB.i18n.lang) === 'en' ? 1 : 0;
-    sheet.body.innerHTML = '<h2>' + esc(pick(U.name)) + '</h2>' + (U.fig ? '<div class="rb-fig">' + figure(U.fig) + '</div>' : '') + U.body[lang].map((p) => '<p>' + esc(p)
+    sheet.body.innerHTML = '<h2>' + esc(pick(U.name)) + '</h2>' + (RB.home.custom() ? '<p class="rb-hold-note"><b>' + RB.home.note('lesson') + '</b></p>' : '') + (U.fig ?
+      '<div class="rb-fig">' + figure(U.fig) + '</div>' : '') + U.body[lang].map((p) => '<p>' + esc(p)
       + '</p>').join('') +
       (U.kind === 'cases' ? '<h3>' + tr('Các ca trong bài', 'Cases in this lesson') + '</h3><div class="rb-alg">' + U.cases.map((id) => '<span>' + esc(pick([byId[id].vi, byId[id].en]))
         + '</span>').join('') + '</div>' : '');
@@ -36,6 +38,7 @@ export function createCourseRun({ run, sheet, anim, player, tape, scene, input }
     say(bubble, kind === 'info' ? pick(U.short) : kind === 'fmc' ? tr('Không có giờ, chỉ có số nước.',
       'No clock, only the move count.') : tr('Mỗi ca có 3 màn: nhận dạng, tự bấm theo, áp vào khối.', 'Each case has 3 screens: recognise, type it, apply.'));
     label(kind === 'info' ? tr('Đã hiểu', 'Got it') + ' ✓' : tr('Bắt đầu', 'Start') + ' ›', 'go'); fillBody(); stages.hide(); sheet.show(); sheet.setDetent(kind === 'info' ? 'mid' : 'peek');
+      if (RB.home.custom()) toast(RB.home.note('lesson'));
     stages.x.hidden = false; store.setUnit(U.id, 1);
   }
   async function playCases() {
@@ -69,13 +72,13 @@ export function createCourseRun({ run, sheet, anim, player, tape, scene, input }
           alg: '', demo: p.demo, setup: p.setup, solution: p.solution, goal: p.goal, focus: p.focus, track: p.focus, say: p.say, hint: p.hint };
         run.start(L, { onProgress: (id, k) => { store.setUnit(unit.id, k === 'done' ? 2 : 1); }, onExit: o.onExit }); return;
       }
-      U = unit; await loadAlgs(); saved = anim.getState();
+      U = unit; await loadAlgs(); saved = [anim.getState(), anim.faces()];
       document.body.classList.add('rb-crs'); scene.setActive(true); scene.setSpin(false); if (input.resetView) input.resetView(); intro();
     },
     async exit() {
       if (!U) { if (run.isActive()) run.exit(); return; }
       token++; const cb = opts.onExit; U = null; phase = null; stages.abort(); if (player.isActive()) player.close();
-      anim.clear(); await idle(); anim.setState(saved); sheet.hide(); document.body.classList.remove('rb-crs', 'rb-crs-play'); document.documentElement.style.setProperty('--cr-h', '0px');
+      anim.clear(); await idle(); anim.setState(...saved); sheet.hide(); document.body.classList.remove('rb-crs', 'rb-crs-play'); document.documentElement.style.setProperty('--cr-h', '0px');
       scene.setSpin(!reduce()); scene.setActive(document.body.dataset.tab === 'choi'); const c = RB.controls; if (c) { if (c.reset) c.reset(); else if (c.refresh) c.refresh(); }
       if (cb) cb();
     }

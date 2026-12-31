@@ -7,9 +7,12 @@
  * ở khoá localStorage khác nên KHÔNG bị đụng. Module khác (vd. chế độ điều khiển V4) thêm khoá của mình: RB.DEFAULTS.KEYS.push('khoá'); RB.DEFAULTS.values.khoá = giá trị. */
 export const values = {
   color: 'tuoi', cubeKind: 'stickerless', cubeRound: 'mid', cubeGap: 'tight', tape: { preset: 'ios' }, xrayStyle: 'flip', xrayAlways: false,
-  sound: true, vol: 0.8, glass: true, haptic: true, fx: true, cine: true, sens: 1, 'kp-lefty': false, 'kp-size': 'M', 'kp-lesson': true, 'kb-map': 'letters', size: 3
+  sound: true, vol: 0.8, glass: true, haptic: true, fx: true, cine: true, sens: 1, 'kp-lefty': false, 'kp-size': 'M', 'kp-lesson': true, 'kb-map': 'letters', size: 3, hold: 'DF', keycolor: 'cube',
+    spin: false, voice: true, quality: 'auto', 'install-off': false
 };
 export const KEYS = ['color', 'colorPrev', 'cubeKind', 'cubeRound', 'cubeGap', 'tape', 'xrayStyle', 'xrayAlways', 'sound', 'vol', 'glass',
   'haptic', 'fx', 'cine', 'reduce', 'sens', 'kp-lefty', 'kp-size', 'kp-lesson', 'kb-map', 'size',
-  'themeMode', 'fs', 'gyro', 'lang'];
-window.RB = window.RB || {}; window.RB.DEFAULTS = { values, KEYS };
+  'themeMode', 'fs', 'gyro', 'hold', 'keycolor', 'spin', 'ctl', 'voice', 'quality', 'qAuto', 'install-off'];
+// Cài đặt lưu ở khoá localStorage riêng (ngoài 'rb-set'). Ngôn ngữ (lang) cố ý không đặt lại; tiến độ, thời gian, huy hiệu, yêu thích, khối dở không nằm ở đây.
+export const LOCAL = ['theme', 'rb-fs', 'rb-insp', 'rb:help-mode', 'rb-cb'];
+window.RB = window.RB || {}; window.RB.DEFAULTS = { values, KEYS, LOCAL };

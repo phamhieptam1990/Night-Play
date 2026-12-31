@@ -12,7 +12,7 @@
   function save(l) { try { localStorage.setItem(KEY, JSON.stringify(l.slice(-30))); } catch (e) { /* đầy bộ nhớ: bỏ qua */ } }
   function put(r) { var l = load().filter(function (x) { return x.id !== r.id; }); l.push(r); save(l); return r; }
   function mono(ts) { for (var i = 1; i < ts.length; i++) if (ts[i] < ts[i - 1]) ts[i] = ts[i - 1]; return ts; }
-  function crossDone(st) { var f = A.faceOfColour(st, 'D'); return !!f && A.crossSolved(st, f); }
+  function crossDone(st) { var f = A.faceOfColour(st, RB.home.colour('D')); return !!f && A.crossSolved(st, f); }
 
   function feed(s, c) {   // thêm một nước đã commit; trả true khi đạt mục tiêu
     var now = performance.now(), tm = lastUM && lastUM.m === c.move && now - lastUM.t < 1500 ? lastUM.t : now - 110;
@@ -84,7 +84,7 @@
   function setCube(scrStr) {
     if (RB.player && RB.player.isActive()) RB.player.close();
     if (anim.clear) anim.clear();
-    return idle().then(function () { own = true; anim.setState(E().applySeq(E().SOLVED, scrStr)); dispatchEvent(new CustomEvent('rb:state-set', { detail: {} })); own = false; });
+    return idle().then(function () { own = true; anim.setState(RB.home.apply(scrStr, E())); dispatchEvent(new CustomEvent('rb:state-set', { detail: {} })); own = false; });
   }
   function run(o) {
     if (!anim) return; cancel(); pas = { scr: null, moves: [], ts: [], t0: 0, done: false };

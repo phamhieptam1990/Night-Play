@@ -60,12 +60,8 @@ export function createKeypad({ scene, input, speed }) {
   const lefty = () => !!get('kp-lefty', false), size = () => get('kp-size', 'M');
   const col = (c, w) => (lefty() ? 7 - c - w + 1 : c);
 
-  // Màu phím mặt = màu TÂM hiện tại của mặt đó (đổi theo x/y/z, z2, Về hướng chuẩn). Chỉ cỡ lẻ (3×3, 5×5) có tâm; 2×2/4×4 giữ màu mặc định theo tên mặt.
-  function centerOf(face) {
-    const n = RB.dim.get(), a = RB.anim, st = a && a.getState && a.getState();
-    if (n % 2 === 0 || !st || st.length !== 6 * n * n) return face;
-    return st.charAt(FACE.indexOf(face) * n * n + (n * n - 1) / 2) || face;
-  }
+  // Màu phím mặt = màu đang nằm ở mặt đó (anim.faces: cỡ lẻ đọc tâm, cỡ chẵn theo dõi hướng cầm; đổi theo x/y/z, z2, Về hướng chuẩn).
+  function centerOf(face) { const a = RB.anim; return (a && a.faces && a.faces()[FACE.indexOf(face)]) || RB.home.colour(face); }
   const centerSig = () => FACE.split('').map(centerOf).join('');
   let sig = '';
   const recolor = () => { if (!open) return; const s2 = centerSig() + RB.dim.get(); if (s2 !== sig) { sig = s2; keys.forEach(paintKey); } };
@@ -74,7 +70,8 @@ export function createKeypad({ scene, input, speed }) {
     el.dataset.mv = m; el.className = 'rb-k' + (m === '2' || m === '#d' ? ' fn' : '') + (isMove(m) && 'urfdlb'.includes(m[0]) ? ' wide' : '');
     el.style.gridColumn = col(k.c, k.w) + ' / span ' + k.w; el.style.gridRow = k.r; el.style.visibility = k.c === 3 && k.r === 3 ? 'hidden' : '';   // ô nằm dưới Shift
     const cols = RB.themes && RB.themes.colors();
-    if (face && cols) { const fk = fitKey(cols[centerOf(face)] || cols[face]); el.style.background = fk.bg; el.style.color = fk.fg; el.classList.add('face'); } else { el.style.background = el.style.color = ''; }
+    if (face && cols && RB.set.get('keycolor', 'cube') !== 'one') { const fk = fitKey(cols[centerOf(face)] || cols[face]); el.style.background = fk.bg; el.style.color = fk.fg;
+      el.classList.add('face'); } else { el.style.background = el.style.color = ''; }
     if (m === '#d') { el.innerHTML = '<b>' + depth + '</b><small>Lớp</small>'; el.setAttribute('aria-label', 'Lớp sâu ' + depth + ': bấm để đổi'); return; }
     if (m === '2') { el.innerHTML = '<b>2</b>'; el.setAttribute('aria-label', 'Lặp nước vừa rồi: R R thành R2'); return; }
     el.innerHTML = '<b>' + m + '</b>' + ARROW + CIRC; el.setAttribute('aria-label', RB.tape ? RB.tape.describe(m) : m);
@@ -133,7 +130,8 @@ export function createKeypad({ scene, input, speed }) {
     grid.appendChild(k.el);
   });
   addEventListener('rb:dim', () => { depth = 1; if (open) render(); });
-  if (RB.anim) { RB.anim.on('commit', recolor); RB.anim.on('idle', recolor); RB.anim.on('rebuild', recolor); }
+  if (RB.anim) { RB.anim.on('commit', recolor); RB.anim.on('idle', recolor); RB.anim.on('rebuild', recolor); RB.anim.on('paint', recolor); }
+  addEventListener('rb:set', (e) => { const k = e.detail && e.detail.key; if (open && (k === 'keycolor' || k === '*')) keys.forEach(paintKey); });
   addEventListener('rb:state-set', () => setTimeout(recolor, 0));
   addEventListener('rb:user-move', (e) => { last = e.detail.move; });
 
@@ -181,7 +179,8 @@ export function createKeypad({ scene, input, speed }) {
     if (open && !document.body.matches('.rb-lesson, .rb-crs')) { e.preventDefault(); hide(); }
   });
   new MutationObserver(() => { if (open && document.body.dataset.tab !== 'choi') hide(); }).observe(document.body, { attributes: true, attributeFilter: ['data-tab'] });
-  addEventListener('rb:set', (e) => { const k = e.detail.key; if (open && k === 'color') render(); if (open && (k === 'kp-lefty' || k === 'kp-size')) { layoutOpts(); render(); measure(); } });
+  addEventListener('rb:set', (e) => { const k = e.detail.key; if (open && k === 'color') render(); if (open && (k === 'kp-lefty' || k === 'kp-size' || k === '*')) { layoutOpts(); render();
+    measure(); } });
   addEventListener('resize', () => { if (open) measure(); });
 
   const ico = '<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>';

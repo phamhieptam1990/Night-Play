@@ -41,7 +41,8 @@ export function createStages({ anim, tape, input, scene, byId, hands }) {
   }
   const dots = (step) => '<span class="rb-cr-dots" aria-hidden="true">' + [1, 2, 3].map((n) => '<i class="' + (n < step ? 'on' : n === step ? 'cur' : '') + '"></i>').join('') + '</span>';
   const STEP = () => [tr('Nhận dạng', 'Recognise'), tr('Tự bấm theo', 'Type it'), tr('Áp vào khối', 'Apply')];
-  const head = (alg, title, step, info) => '<div class="rb-ad-top"><span class="rb-ad-ch">' + chart(alg, { size: 56, colors: colors() }) + '</span><div class="rb-ad-nm"><b>' + title
+  const head = (alg, title, step, info) => '<div class="rb-ad-top"><span class="rb-ad-ch">' + chart(alg, { size: 56, colors: colors(),
+    faces: RB.home.LESSON }) + '</span><div class="rb-ad-nm"><b>' + title
     + '</b><small>' +
     tr('Ca ' + info.i + '/' + info.n, 'Case ' + info.i + '/' + info.n) + ' · ' + STEP()[step - 1] + '</small></div>' + dots(step) + '</div>';
   const peerNames = (alg, pool) => { const same = Object.keys(byId).map((k) => byId[k]).filter((a) => a.group === alg.group && a.id !== alg.id), mine = pool.filter((a) => a.id !== alg.id);
@@ -49,7 +50,7 @@ export function createStages({ anim, tape, input, scene, byId, hands }) {
 
   async function recog(alg, pool, info) {
     return new Promise(async (resolve) => {
-      const my = ++token, c = begin(resolve); await placeCase(anim, input, alg); if (my !== token) return;
+      const my = ++token, c = begin(resolve); await placeCase(anim, input, alg, RB.home.LESSON); if (my !== token) return;
       tape.setPlaceholder(tr('Ca này tên gì?', 'Which case is this?')); mode('panel');
       const opts = shuffle([alg].concat(peerNames(alg, pool)));
       panel.setAttribute('aria-label', tr('Nhận dạng ca', 'Recognise the case'));
@@ -76,7 +77,7 @@ export function createStages({ anim, tape, input, scene, byId, hands }) {
   }
   async function drillStage(alg, info, withHands) {
     return new Promise(async (resolve) => {
-      const my = ++token, c = begin(resolve); await placeCase(anim, input, alg); if (my !== token) return; tape.setSequence(alg.alg); tape.setCurrent(-1);
+      const my = ++token, c = begin(resolve); await placeCase(anim, input, alg, RB.home.LESSON); if (my !== token) return; tape.setSequence(alg.alg); tape.setCurrent(-1);
       hud.className = 'rb-cr-hud'; hud.setAttribute('aria-label', tr('Tự bấm theo ', 'Type it ') + info.i + '/' + info.n); mode('play');
       drill.start(alg, { onStep: (p, nx) => { hud.innerHTML = drillHud(p, nx, withHands); }, onBad: () => hudFlash('bad'),
         onDone: async (r) => { store.setCase(alg.id, 'd'); hud.innerHTML = '<span class="rb-hd-ok">✓ ' + fmt(r.ms) + ' · ' + r.tps.toFixed(1)
@@ -92,11 +93,11 @@ export function createStages({ anim, tape, input, scene, byId, hands }) {
   }
   function applyState(alg) {   // người chơi giải bằng AUF + công thức + AUF: khối bắt đầu = nghịch đảo của đúng chuỗi đó áp lên khối xong
     const ll = LL.has(alg.group), pre = ll ? AUF[Math.floor(Math.random() * 4)] : '', post = ll ? AUF[Math.floor(Math.random() * 4)] : '';
-    return S.applySeq(S.SOLVED, N.invert(N.parse((pre + ' ' + alg.alg + ' ' + post).trim())));
+    return RB.home.apply(N.invert(N.parse((pre + ' ' + alg.alg + ' ' + post).trim())), null, RB.home.LESSON);
   }
   async function applyStage(alg, info) {
     return new Promise(async (resolve) => {
-      const my = ++token, c = begin(resolve); let st = applyState(alg); if (st === S.SOLVED) st = S.applySeq(S.SOLVED, N.invert(N.parse(alg.alg)));
+      const my = ++token, c = begin(resolve); let st = applyState(alg); if (st === RB.home.state(null, RB.home.LESSON)) st = RB.home.apply(N.invert(N.parse(alg.alg)), null, RB.home.LESSON);
       await setCube(st); if (my !== token) return; tape.setPlaceholder(tr('Giải khối này', 'Solve this cube'));
       const base = '<span class="rb-hd-t">' + tr('Áp vào khối ', 'Apply ') + info.i + '/' + info.n + '</span><button class="rb-hd-x" data-a="hint" type="button">' + tr('Gợi ý', 'Hint') +
         '</button><button class="rb-hd-x" data-a="skip" type="button">' + tr('Bỏ qua', 'Skip') + '</button>';

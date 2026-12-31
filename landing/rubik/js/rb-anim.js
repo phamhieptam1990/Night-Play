@@ -5,7 +5,7 @@
  *   HÀNG ĐỢI KHÔNG CHẶN: nước mới vào hàng thì nước đang chạy tự tăng tốc kết thúc (boost theo độ dài hàng) · setGuard(fn(move)->bool)
  *   chặn nước KÉO TAY bị từ chối (rb-input nối bộ lọc) · beginDrag(axisVec,coord) -> {setAngle,release(vel)}
  *   (coord = -1|0|1: lớp; 0 = lát giữa M/E/S) · moveFor(axisVec,coord,k) -> tên nước khi xoay k phần tư dương quanh trục (cho vuốt vùng)
- *   getState() / setState(s) (tức thì) / recolor() · isBusy() · pending() · on('commit'|'idle'|'paint'|'start', fn)
+ *   getState() / setState(s, faces) (tức thì) / faces() / recolor() · isBusy() · pending() · on('commit'|'idle'|'paint'|'start', fn)
  *   commit = { move, state, source, noHistory }. Giảm chuyển động (scene.reduce) = xoay tức thì. */
 import * as THREE from 'three';
 import { createMerge } from './rb-merge.js';
@@ -25,7 +25,9 @@ export function createAnim(scene, cube, mats) {
   }
   index();
   const ev = { commit: [], idle: [], rebuild: [], paint: [], start: [] }, queue = []; let guard = null;
-  let state = S().SOLVED;
+  const H = window.RB.home;
+  let state = H.state(S()), held = H.FACES;   // held = màu 6 mặt đang cầm (cỡ chẵn không có tâm)
+  const track = (move) => { held = H.next(held, move, state); };
 
   const emit = (n, a) => ev[n].forEach((f) => f(a));
   function recolor() { stk.forEach((s) => { s.mesh.material = mats.stickers[state.charAt(s.idx)]; }); emit('paint'); scene.frame(); }
@@ -41,7 +43,7 @@ export function createAnim(scene, cube, mats) {
   const setAng = (l, a) => { layer.quaternion.setFromAxisAngle(l.axis, a); };
   function finish(l, move, meta) {
     close(l);
-    if (move) { state = S().applyMove(state, move); }
+    if (move) { state = S().applyMove(state, move); track(move); }
     recolor();
     if (move) emit('commit', { move, state, source: meta.source || 'user', noHistory: !!meta.noHistory });
     cur = null; if (l.onDone) l.onDone(); pump();
@@ -53,7 +55,7 @@ export function createAnim(scene, cube, mats) {
     if (scene.reduce) { setAng(l, l.target); finish(l, job.move, job); }
   }
   function applyNow(job) {   // áp nước ngay không hoạt cảnh (hàng đợi dài): trạng thái đúng y như khi diễn
-    state = S().applyMove(state, job.move); emit('commit', { move: job.move, state, source: job.source || 'user', noHistory: !!job.noHistory }); job.resolve();
+    state = S().applyMove(state, job.move); track(job.move); emit('commit', { move: job.move, state, source: job.source || 'user', noHistory: !!job.noHistory }); job.resolve();
   }
   function pump() {
     if (cur) return;
@@ -115,17 +117,23 @@ export function createAnim(scene, cube, mats) {
   }
   function rebuild(n) {   // đổi cỡ khối: bỏ hàng đợi/lớp đang xoay, dựng lại khối 3D + trạng thái đã giải
     const q = queue.splice(0); q.forEach((j) => j.resolve()); if (cur && cur.onDone) cur.onDone(); cur = null;
-    layer.clear(); layer.quaternion.identity(); merge.reset(); cube.rebuild(n); index(); state = S().SOLVED; recolor(); emit('rebuild', n);
+    layer.clear(); layer.quaternion.identity(); merge.reset(); cube.rebuild(n); index(); state = H.state(S()); held = H.FACES; recolor(); emit('rebuild', n);
   }
+  recolor(); merge.dirty();   // khối 3D dựng ra theo tên mặt (trắng trên): tô lại theo hướng chuẩn
   return {
+    faces: () => H.read(held, state, S().N),
+    jump(list, source) {   // xoay ngay không hoạt cảnh (đổi Cách cầm khối ở Cài đặt, khi khối đang khuất); đang diễn thì xếp hàng như thường
+      if (cur || queue.length) { list.forEach((m) => moveFn(m, { source })); return; }
+      list.forEach((m) => applyNow({ move: m, source, resolve() {} })); recolor(); merge.dirty();
+    },
     move: moveFn, beginDrag, rebuild, moveFor, recolor, merge,
     getState: () => state,
-    setState(s) {   // chuỗi 54 ô (3×3) khi đang ở cỡ khác: đổi về 3×3 trước (bài học, công thức, quét...); chuỗi sai cỡ khác: bỏ
+    setState(s, faces) {   // chuỗi 54 ô (3×3) khi đang ở cỡ khác: đổi về 3×3 trước (bài học, công thức, quét...); chuỗi sai cỡ khác: bỏ
       if (s.length !== S().SOLVED.length) {
         if (s.length !== 54) return;
         window.RB.dim.set(3); dispatchEvent(new CustomEvent('rb:dim-forced'));
       }
-      state = s; recolor(); merge.dirty();
+      state = s; held = H.solvedFaces(s) || faces || H.FACES; recolor(); merge.dirty();
     },
     setGuard(f) { guard = f; },
     isBusy: () => !!cur || queue.length > 0, pending: () => queue.length + (cur ? 1 : 0),

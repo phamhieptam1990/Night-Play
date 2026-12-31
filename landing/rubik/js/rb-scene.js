@@ -18,7 +18,16 @@ export function createScene(canvas, opts = {}) {
   const pivot = new THREE.Group(); pivot.add(cube.group); 
   scene.add(pivot, shadow.mesh);
 
-  let avoid = null, maxDpr = 2, quality = 0, mode = 'dark', active = true, raf = 0, last = 0, reduce = !!opts.reduceMotion, W = 1, H = 1, baseDist = 10, hot = false, hotUntil = 0, spinOn = !reduce;
+  let avoid = null, maxDpr = 2, quality = 0, mode = 'dark', active = true, raf = 0, last = 0, reduce = !!opts.reduceMotion, W = 1, H = 1, baseDist = 10, hot = false, hotUntil = 0, spinOn = false;
+  // Xoay nền chỉ khi bật "Khối tự xoay khi chờ" (RB.set 'spin', mặc định tắt), không Giảm chuyển động và khối còn ở màn chờ (đã giải, chưa đi nước nào)
+  const wantSpin = () => !!(window.RB && window.RB.set && window.RB.set.get('spin', false));
+  function idleCube() {
+    const R = window.RB, a = R && R.anim; if (!a) return true;
+    return !a.isBusy() && R.dim.eng().isSolved(a.getState()) && !(R.controls && R.controls.history().length);
+  }
+  const maySpin = () => !reduce && wantSpin() && idleCube();
+  spinOn = maySpin();
+  addEventListener('rb:set', (e) => { const k = e.detail && e.detail.key; if (k === 'spin') spinOn = maySpin(); else if (k === '*') spinOn = spinOn && maySpin(); });
   const view = { yaw: -0.6, pitch: 0, zoom: 1 }, tilt = { x: 0, y: 0 }, tickers = new Set(), dir = new THREE.Vector3();
   pivot.rotation.order = 'YXZ';
   const az = THREE.MathUtils.degToRad(32), el = THREE.MathUtils.degToRad(27);
@@ -69,6 +78,7 @@ export function createScene(canvas, opts = {}) {
     let need = performance.now() < hotUntil;
     tickers.forEach((fn) => { if (fn(dt, ts)) need = true; });
     hot = need;
+    if (spinOn && !idleCube()) spinOn = false;   // khối đang chơi dở: thôi xoay, không tự chạy lại
     if (spinOn && !hot && !reduce) view.yaw += dt * SPIN;
     applyView(); renderer.render(scene, camera);
   }
@@ -80,7 +90,7 @@ export function createScene(canvas, opts = {}) {
     setActive(a) { active = a; a ? start() : stop(); },
     setReduceMotion(v) { reduce = !!v; if (reduce) spinOn = false; },
     get reduce() { return reduce; },
-    view, tilt, setSpin(v) { spinOn = !!v; }, get spinning() { return spinOn; },
+    view, tilt, setSpin(v) { spinOn = !!v && maySpin(); }, get spinning() { return spinOn; },
     setView(p) { Object.assign(view, p); placeCamera(); applyView(); hot = true; },
     addTicker(fn) { tickers.add(fn); hot = true; return () => tickers.delete(fn); },
     hold(ms) { hotUntil = performance.now() + (ms || 400); hot = true; },

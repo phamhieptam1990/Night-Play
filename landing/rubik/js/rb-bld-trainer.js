@@ -67,7 +67,7 @@ export function createTrainer({ stage, view, anim, tape }) {
     stage.panel.innerHTML = '<div class="rb-bd-top"><b>' + tr('Luyện bắn chữ', 'Letter shooting drill') + '</b><small>' + (sm.n ? tr(sm.n + ' lần · TB ' + fmt(sm.avg || 0), sm.n +
       ' runs · avg ' + fmt(sm.avg || 0)) : '') + '</small></div>' +
       '<p class="rb-bd-tx">' + tr('Hiện một chữ, bạn tự nhập setup, thuật toán rồi hoàn tác setup. Đúng khi khối giống như bắn chữ đó.',
-        'A letter appears; you enter the setup, the algorithm and the undo. Correct when the cube matches that shot.') + '</p>' +
+        'A letter appears; you enter the setup, the algorithm and the undo. Correct when the cube matches that shot.') + '</p><p class="rb-bd-tx">' + window.RB.home.note('bld') + '</p>' +
       '<div class="rb-seg rb-bd-seg" role="tablist">' + KINDS.map((k) => '<button type="button" role="tab" data-k="' + k[0] + '" aria-selected="' + (k[0] === kinds) + '">' + tr(k[1], k[2]) +
         '</button>').join('') + '</div>' +
       '<div class="rb-bd-acts"><button class="rb-bd-go" data-a="start" type="button">' + ic(I.play) + '<span>' + tr('Bắt đầu', 'Start') + '</span></button></div>'; stage.publish();

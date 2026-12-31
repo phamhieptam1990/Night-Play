@@ -43,7 +43,7 @@ export function createControls({ anim, tape, player, scene, input }) {
     if (c.source !== 'user' || document.body.classList.contains('rb-kp-on')) return;
     document.body.classList.add('rb-focus'); clearTimeout(focusT); focusT = setTimeout(unfocus, 2000); if (S.isSolved(c.state)) unfocus();
   });
-  anim.on('commit', (c) => { if (!c.noHistory && c.source === 'user') { pushUser(c.move); redo = []; if (!player.isActive()) refresh(); } });
+  anim.on('commit', (c) => { if (!c.noHistory && (c.source === 'user' || c.source === 'hold')) { pushUser(c.move); redo = []; if (!player.isActive()) refresh(); } });
   let groups = [];   // công thức áp một lần (rb-recipes.js) = một bước hoàn tác: { end: độ dài hist sau khi áp, n: số mục }
   function undo(sp) {
     if (!hist.length || player.isActive()) return; while (groups.length && groups[groups.length - 1].end > hist.length) groups.pop();
@@ -51,9 +51,9 @@ export function createControls({ anim, tape, player, scene, input }) {
     for (let i = 0; i < n && hist.length; i++) { const m = hist.pop(); redo.push(m); anim.move(N.invert([m])[0], { speed: (sp || 1.4) * (n > 1 ? 1.8 : 1), noHistory: true, source: 'undo' }); }
     refresh(); }
   function redoMove(sp) { if (!redo.length || player.isActive()) return; const m = redo.pop(); hist.push(m); anim.move(m, { speed: sp || 1.4, noHistory: true, source: 'redo' }); refresh(); }
-  function scramble() {
-    if (anim.pending() > 4) return; if (player.isActive()) player.close();
-    hist = []; redo = []; refresh();
+  function scramble() {   // xáo luôn bắt đầu từ khối đã giải ở hướng chuẩn (vàng trên)
+    if (anim.isBusy()) return; if (player.isActive()) player.close();
+    anim.setState(window.RB.home.state(window.RB.dim.eng())); dispatchEvent(new CustomEvent('rb:state-set', { detail: {} }));
     S.scramble().forEach((m) => anim.move(m, { speed: 3.4, noHistory: true, source: 'scramble' }));
   }
   tape.onJump((i) => { const want = i + 1; while (hist.length > want) undo(2.6); while (hist.length < want && redo.length) redoMove(2.6); });

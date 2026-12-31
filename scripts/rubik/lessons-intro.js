@@ -29,10 +29,10 @@ module.exports = {
     hint: P("Mở bàn phím ký hiệu, bấm y' (có dấu nháy) để xanh lá ra trước, rồi z' hai lần (z2) để lật trắng xuống. Tâm trắng ở đáy, xanh lá ở trước là xong.", "Open the keypad, tap y' to bring green to the front, then z' twice (z2) to flip white to the bottom. White centre at the bottom and green in front means done.") },
   faces: {
     id: 9, icon: 'face', opt: true, group: 'notation', name: P('Ký hiệu 6 mặt', 'The 6 face moves'), short: P('R L U D F B: xoay thuận khi nhìn thẳng vào mặt', 'R L U D F B: clockwise looking at the face'),
-    body: [['Mỗi mặt có một chữ: R (phải), L (trái), U (trên), D (dưới), F (trước), B (sau). Chữ đứng một mình = xoay mặt đó MỘT PHẦN TƯ VÒNG THUẬN chiều kim đồng hồ khi bạn NHÌN THẲNG vào mặt đó.',
+    body: [['Mỗi mặt có một chữ: R (phải), L (trái), U (trên), D (dưới), F (trước), B (sau). Chữ chỉ VỊ TRÍ, không chỉ màu: U luôn là mặt đang ở trên. Chữ đứng một mình = xoay mặt đó MỘT PHẦN TƯ VÒNG THUẬN chiều kim đồng hồ khi bạn NHÌN THẲNG vào mặt đó.',
       'Từ phía bạn thấy: R đẩy cột phải LÊN, U đẩy hàng trên sang TRÁI, F xoay thuận. Ba mặt kia ngược lại với cảm giác: L đẩy cột trái XUỐNG, D đẩy hàng dưới sang PHẢI, B (đứng sau mới thuận) nhìn từ trước lại NGƯỢC kim đồng hồ.',
       'Bài tập: bấm lần lượt R, L, U, D, F, B trên bàn phím ký hiệu. Mỗi nước đúng bạn sẽ được báo và nước tiếp theo sáng lên.'],
-      ['Each face has a letter: R (right), L (left), U (up), D (down), F (front), B (back). A lone letter = ONE QUARTER TURN CLOCKWISE as you LOOK STRAIGHT at that face.',
+      ['Each face has a letter: R (right), L (left), U (up), D (down), F (front), B (back). Letters name a POSITION, not a colour: U is always whichever face is on top. A lone letter = ONE QUARTER TURN CLOCKWISE as you LOOK STRAIGHT at that face.',
       'From your side: R pushes the right column UP, U pushes the top row LEFT, F turns clockwise. The other three feel reversed: L pushes the left column DOWN, D pushes the bottom row RIGHT, and B (clockwise only from behind) looks ANTICLOCKWISE from the front.',
       'Exercise: tap R, L, U, D, F, B in order on the notation keypad. Each correct move is confirmed and the next key lights up.']],
     alg: '', demo: 'R L U D F B', setup: 'z2', solution: 'R L U D F B', goal: 'moves:R L U D F B', focus: '', fig: 'faces', labels: true, steps: 'R L U D F B',

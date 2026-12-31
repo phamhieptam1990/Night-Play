@@ -58,6 +58,8 @@ html[data-rb-theme="light"] { --rbs-err: #c4141c; --rbs-ok: #1a7f37; --rbs-empty
 .rbs-mini.done b { display: grid; }
 .rbs .rbs-msg { margin: 0; flex: none; text-align: center; font-size: .8rem; line-height: 1.3; color: var(--label-2); }
 .rbs .rbs-msg:empty { display: none; }
+.rbs-hero .rbs-real { margin: 0; flex: none; text-align: center; font: 400 .74rem/1.25 var(--font); color: var(--label-2); }
+.rbs-go .rbs-real { margin-left: 4px; font: 500 .72rem/1.2 var(--font); }
 .rbs .rbs-msg.err { color: var(--rbs-err); font-weight: 600; } .rbs .rbs-msg.ok { color: var(--rbs-ok); font-weight: 600; } .rbs .rbs-msg.busy { color: var(--tint-ink); }
 .rbs-gwrap { flex: 1 1 0; min-height: 0; container-type: size; display: flex; align-items: center; justify-content: center; }
 .rbs-grid {

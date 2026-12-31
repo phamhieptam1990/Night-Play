@@ -32,6 +32,11 @@ export function isoCube(colors, st, opt) {
       }
     }
     s += '</g>';
+    if (opt && opt.names && opt.names.includes(f)) {   // nhãn mặt U / F trên khối xem trước
+      const c = pt(o, a, b, .5, .5);
+      s += '<circle cx="' + c[0].toFixed(1) + '" cy="' + c[1].toFixed(1) + '" r="9" fill="#fff" stroke="#101218"/><text x="' + c[0].toFixed(1) + '" y="' + (c[1] + 4.5).toFixed(1) +
+        '" text-anchor="middle" font-size="13" font-weight="800" fill="#101218">' + f + '</text>';
+    }
   });
   return s + '</svg>';
 }
@@ -46,7 +51,8 @@ export function previewCard(kit) {
   tape.setSequence(SAMPLE); tape.setCurrent(3, true); tape.onJump((i) => tape.setCurrent(i, true));
   function draw() {
     const id = RB.themes ? RB.themes.get() : 'chuan', t = RB.themes.list.find((x) => x.id === id) || RB.themes.list[0];
-    cube.innerHTML = isoCube(t.colors, RB.cubeStyle ? RB.cubeStyle.get() : {}, { patterns: t.patterns });
+    const held = RB.home.FACES, cols = {}; 'URFDLB'.split('').forEach((k, i) => { cols[k] = t.colors[held[i]]; });
+    cube.innerHTML = isoCube(cols, RB.cubeStyle ? RB.cubeStyle.get() : {}, { patterns: t.patterns });
   }
   draw(); kit.syncs.push(draw); tape.setCurrent(3, true);
   return card;

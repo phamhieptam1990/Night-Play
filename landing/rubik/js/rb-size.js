@@ -25,7 +25,7 @@ export function createSize({ scene, anim, input, controls, player }) {
     if (RB.explode) RB.explode.refresh();
     if (RB.xray && RB.xray.frame) RB.xray.frame.rebuild();
     if (controls) controls.reset();
-    if (RB.resume) RB.resume.set({ dim: n, cube: anim.getState(), hist: [] });
+    if (RB.resume) RB.resume.set({ dim: n, cube: anim.getState(), faces: anim.faces(), hist: [] });
     mark(n); scene.hold(500); scene.frame(); if (!quiet) pop();
     dispatchEvent(new CustomEvent('rb:dim-built', { detail: n }));
   }

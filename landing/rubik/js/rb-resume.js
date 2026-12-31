@@ -76,14 +76,18 @@
     if (!RB.anim || !RB.ui) { mountHoc(); return; }   // không có WebGL: chỉ thẻ ở tab Học
     if (!shared) {
       if ((data.dim || 3) === RB.dim.get() && validCube(data.cube, RB.dim.get())) {
-        RB.anim.setState(data.cube);
-        if (RB.controls && RB.controls.setHistory && Array.isArray(data.hist)) RB.controls.setHistory(data.hist);
+        // bản cũ để khối đã giải, trắng trên, không lịch sử: bỏ, giữ khối ở hướng chuẩn. Khối dở giữ nguyên (bản cũ chưa lưu faces = trắng trên).
+        var hist = Array.isArray(data.hist) ? data.hist : [], old = data.cube.charAt(0) === 'U' && !hist.length && RB.dim.eng().isSolved(data.cube);
+        if (!old) {
+          RB.anim.setState(data.cube, /^[URFDLB]{6}$/.test(data.faces) ? data.faces : RB.home.WHITE);
+          if (RB.controls && RB.controls.setHistory) RB.controls.setHistory(hist);
+        }
       }
       if (data.tab && data.tab !== 'choi' && document.getElementById('rb-tab-' + data.tab)) RB.ui.select(data.tab);
     }
     var borrowed = function () { return document.body.matches('.rb-lesson, .rb-crs, .rb-bld, .rb-algd'); };   // bài đang mượn khối: không ghi đè khối đang chơi
-    RB.anim.on('commit', function (c) { if (!borrowed()) set({ dim: RB.dim.get(), cube: c.state, hist: RB.controls ? RB.controls.history().slice(-200) : [] }); });
-    RB.anim.on('idle', function () { if (!borrowed()) set({ dim: RB.dim.get(), cube: RB.anim.getState(), hist: RB.controls ? RB.controls.history().slice(-200) : [] }); });
+    RB.anim.on('commit', function (c) { if (!borrowed()) set({ dim: RB.dim.get(), cube: c.state, faces: RB.anim.faces(), hist: RB.controls ? RB.controls.history().slice(-200) : [] }); });
+    RB.anim.on('idle', function () { if (!borrowed()) set({ dim: RB.dim.get(), cube: RB.anim.getState(), faces: RB.anim.faces(), hist: RB.controls ? RB.controls.history().slice(-200) : [] }); });
     document.querySelectorAll('.rb-tab').forEach(function (b) { b.addEventListener('click', function () { set({ tab: b.dataset.tab }); }); });
     addEventListener('pagehide', function () { write(data); });
     mountHoc(); setTimeout(showPlay, 700); addEventListener('rb:lang', function () { setTimeout(showPlay, 0); });

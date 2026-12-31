@@ -90,7 +90,7 @@ export function createDetail({ anim, player, tape, input, scene }) {
   const api = {
     isOpen: () => !!A, alg: () => A,
     async open(a, o = {}) {
-      if (A) return; A = a; onClose = o.onClose || null; mode = 'info'; res = null; saved = anim.getState();
+      if (A) return; A = a; onClose = o.onClose || null; mode = 'info'; res = null; saved = [anim.getState(), anim.faces()];
       document.body.classList.add('rb-algd'); x.hidden = false; panel.hidden = false; scene.setActive(true); scene.setSpin(false); if (input.resetView) input.resetView();
       render(); await showCase();
     },
@@ -98,7 +98,7 @@ export function createDetail({ anim, player, tape, input, scene }) {
       if (!A) return; token++; stopDrill(); player.close(); A = null; const cb = onClose; panel.hidden = true; x.hidden = true;
       document.body.classList.remove('rb-algd'); document.documentElement.style.setProperty('--alg-h', '0px');
       anim.clear(); for (let i = 0; i < 80 && anim.isBusy(); i++) await new Promise((r) => setTimeout(r, 30));
-      anim.setState(saved); scene.setSpin(!reduce()); scene.setActive(document.body.dataset.tab === 'choi');
+      anim.setState(...saved); scene.setSpin(!reduce()); scene.setActive(document.body.dataset.tab === 'choi');
       const c = RB.controls; if (c) { if (c.reset) c.reset(); else if (c.refresh) c.refresh(); }
       if (cb) cb();
     }

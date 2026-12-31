@@ -43,7 +43,7 @@ export function createMemo({ stage, view, anim, tape }) {
       ? tr('Xem khối, nhớ chuỗi chữ, rồi bấm "Bịt mắt": khối chuyển xám và bạn giải bằng bàn phím hoặc kéo.',
         'Study the cube, memorise the letters, tap "Blindfold": the cube turns grey and you solve it with the keypad or drag.')
       : tr('Xem khối xáo, nhớ chuỗi chữ cạnh và góc, rồi gõ lại. Máy chấm đúng sai.',
-        'Study the scrambled cube, memorise edge and corner letters, then type them back. It is graded for you.')) + '</p>' +
+        'Study the scrambled cube, memorise edge and corner letters, then type them back. It is graded for you.')) + ' ' + window.RB.home.note('bld') + '</p>' +
       '<div class="rb-seg rb-bd-seg" role="tablist" aria-label="' + tr('Độ dài xáo', 'Scramble length') + '">' + seg + '</div>' +
       '<div class="rb-bd-acts">' + btn('start', I.play, tr('Bắt đầu', 'Start'), 'rb-bd-go') + '</div>'; stage.publish();
   }

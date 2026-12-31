@@ -74,7 +74,14 @@
   Object.assign(map, {   // V9: Cài đặt kiểu iOS, băng công thức, kiểu khối
     'Xem trước. Chạm ký hiệu để đổi nước hiện tại.': 'Preview. Tap a move to change the current one.', 'Xem trước': 'Preview',
       'Khối với bộ màu và kiểu đang chọn': 'Cube in the selected colours and style',
-    'Bộ màu': 'Colour set', 'Kiểu khối': 'Cube style', 'Băng công thức': 'Move tape', 'Quay lại Cài đặt': 'Back to Settings', 'Tươi (TikTok)': 'Vivid (TikTok)',
+    'Bộ màu': 'Colour set', 'Cách cầm khối': 'How you hold the cube', 'Khối tự xoay khi chờ': 'Spin the cube while idle',
+    'Chỉ lúc khối đã giải, chạm là dừng': 'Only while solved; a touch stops it', 'Mặt trên (U)': 'Top face (U)', 'Mặt trước (F)': 'Front face (F)',
+    'Về mặc định (vàng trên, xanh lá trước)': 'Back to default (yellow top, green front)', 'Màu phím xoay': 'Turn key colour', 'Màu phím': 'Key colour',
+    'Theo màu khối': 'Match the cube', 'Một màu': 'One colour',
+
+    'Một màu: phím chỉ còn chữ, để nhớ theo vị trí.': 'One colour: keys show letters only, so you learn by position.',
+    'Áp cho chơi tự do, xáo, thư viện và luyện công thức. Bài học, khoá học vẫn cầm vàng ở trên; quét camera, bịt mắt và xáo WCA cầm trắng ở trên.': 'Used for free play, scrambles, the library and algorithm drills. Lessons and courses still hold yellow on top; camera scan, blindfold and WCA scrambles hold white on top.',
+    'Trắng': 'White', 'Vàng': 'Yellow', 'Xanh lá': 'Green', 'Xanh dương': 'Blue', 'Đỏ': 'Red', 'Cam': 'Orange', 'Kiểu khối': 'Cube style', 'Băng công thức': 'Move tape', 'Quay lại Cài đặt': 'Back to Settings', 'Tươi (TikTok)': 'Vivid (TikTok)',
     'Viền đen': 'Black edges', 'Viền trắng': 'White edges', 'Tuỳ chỉnh': 'Custom', 'TikTok vàng': 'TikTok yellow', 'Tối giản': 'Minimal', 'Mẫu nhanh': 'Quick styles', 'Mẫu': 'Style',
     'Màu': 'Colours', 'Màu nền': 'Background', 'Màu chữ': 'Text colour', 'Mặc định': 'Default', 'Trong suốt': 'Clear', 'Tự động': 'Automatic', 'Tự chọn màu': 'Custom colour',
     'Chữ': 'Text', 'In đậm': 'Bold', 'Cỡ chữ': 'Text size', 'Bố cục': 'Layout', 'Nước hiện tại': 'Current move', 'Nền nhạt': 'Tint', 'Ô đảo màu': 'Inverted box', 'Gạch chân': 'Underline',

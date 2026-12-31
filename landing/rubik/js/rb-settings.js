@@ -9,6 +9,7 @@ import { previewCard } from './rb-settings-preview.js';
 import { tapePage, cubePage } from './rb-settings-pages.js';
 import { createColorSheet } from './rb-settings-colors.js';
 import { createReset } from './rb-settings-reset.js';
+import { holdGroup } from './rb-settings-hold.js';
 
 const store = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* bỏ qua */ } };
 const read = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
@@ -19,7 +20,7 @@ export function createSettings({ scene }) {
   const reduced = () => { const v = get('reduce', null); return v === null || v === undefined ? mq.matches : !!v; };
   function motion() {
     const r = reduced(); document.documentElement.dataset.rbMotion = r ? 'reduce' : '';
-    if (scene) { scene.setReduceMotion(r); if (!document.body.classList.contains('rb-lesson')) scene.setSpin(!r); }
+    if (scene) { scene.setReduceMotion(r); if (r) scene.setSpin(false); }
     if (r && RB.gyro && RB.gyro.isOn()) RB.gyro.set(false).then(sync);
   }
   // --- khung trang: trang chính + màn con xếp chồng ---
@@ -45,8 +46,10 @@ export function createSettings({ scene }) {
     if (RB.tapeStyle) RB.tapeStyle.preset(V.tape.preset);
     if (RB.xray) { RB.xray.setAlways(false); RB.xray.setStyle(V.xrayStyle); }
     if (RB.gyro && RB.gyro.isOn()) RB.gyro.set(false);
-    if (RB.i18n) RB.i18n.setLang('vi');
-    unset(D.KEYS); store('theme', null); store('rb-fs', null);
+    // ngôn ngữ giữ nguyên; khối đang chơi dở thì giữ cả cỡ khối (đổi cỡ sẽ dựng khối mới), chỉ xoay về hướng chuẩn
+    const busy = RB.anim && !(RB.dim.eng().isSolved(RB.anim.getState()) && !(RB.controls && RB.controls.history().length));
+    D.LOCAL.forEach((k) => store(k, null)); unset(D.KEYS.filter((k) => k !== 'size' || !busy));
+    dispatchEvent(new CustomEvent('rb:reset')); dispatchEvent(new CustomEvent('rb:voice'));
     if (RB.ui) { RB.ui.setTheme(); RB.ui.applyFs(); }
     motion(); sync(); go(null);
   }
@@ -72,6 +75,7 @@ export function createSettings({ scene }) {
         () => (RB.xray ? RB.xray.style() : 'flip'), (v) => RB.xray && RB.xray.setStyle(v), ['eye', '#5ac8fa']),
       sw('Luôn bật ô / khung', 'Giữ nút con mắt thì lật xem phía sau', () => (RB.xray ? RB.xray.always() : false), (v) => RB.xray && RB.xray.setAlways(v), false, ['eye', '#32ade6']),
       nav(['tape', '#34c759'], 'Băng công thức', tapeLabel, () => go('tape')));
+    holdGroup(kit, b);
     // --- Điều khiển (chế độ điều khiển của V4 thêm tiếp vào đây) ---
     const ctlDef = () => (matchMedia('(pointer: coarse)').matches ? 'zones' : 'drag');
     const ctlOpts = [{ v: 'zones', label: 'Vuốt vùng' }, { v: 'drag', label: 'Kéo theo ô' }, { v: 'keys', label: 'Bàn phím' }];
@@ -95,6 +99,7 @@ export function createSettings({ scene }) {
         () => String(get('quality', 'auto')), (v) => set('quality', v === 'auto' ? v : +v), ['gauge', '#34c759']),
       sw('Nhắc cài ứng dụng', '', () => !get('install-off', false), (v) => set('install-off', !v), false, ['phone', '#0a84ff']));
     group(b, 'Hiệu ứng', 'Pháo và quay điện ảnh. Giảm chuyển động nằm ở mục Trợ năng.',
+      sw('Khối tự xoay khi chờ', 'Chỉ lúc khối đã giải, chạm là dừng', () => !!get('spin', false), (v) => set('spin', v), false, ['motion', '#5ac8fa']),
       sw('Pháo giấy khi giải xong', '', () => get('fx', true) !== false, (v) => set('fx', v), false, ['sparkle', '#ffcc00']),
       sw('Quay điện ảnh khi tự giải', '', () => get('cine', true) !== false, (v) => set('cine', v), false, ['film', '#ff9500']));
     const fsNow = () => { const v = root.ownerDocument.documentElement.getAttribute('data-rb-fs'); return /^[1-4]$/.test(v) ? v : '2'; };

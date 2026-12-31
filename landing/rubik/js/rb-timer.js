@@ -10,7 +10,7 @@
   host.innerHTML =
     '<div class="rbt-pad" id="rbt-pad" role="button" tabindex="0"></div>' +
     '<div class="rbt" id="rbt"><div class="rbt-card" id="rbt-card"><div class="rbt-scr" id="rbt-scr" role="group"></div><div class="rbt-netw" id="rbt-net"></div>' +
-    '<button type="button" class="rbt-new" id="rbt-new">' + RB.tIcon('shuffle') + '</button></div>' +
+    '<button type="button" class="rbt-new" id="rbt-new">' + RB.tIcon('shuffle') + '</button><p class="rbt-wca" id="rbt-wca"></p></div>' +
     '<div class="rbt-mid"><div class="rbt-time" id="rbt-time" role="timer">0.00</div><div class="rbt-hint" id="rbt-hint" aria-live="polite"></div>' +
     '<div class="rbt-res" id="rbt-res" role="group"><button type="button" class="rbt-chip" data-act="p2" aria-pressed="false">+2</button>' +
     '<button type="button" class="rbt-chip" data-act="dnf" aria-pressed="false">DNF</button><button type="button" class="rbt-chip" data-act="del"></button>' +
@@ -20,6 +20,7 @@
   RB.sizeSeg.mount(host, { before: host.firstChild });   // bộ chọn cỡ chung đầu tab (cạnh nút ←, trái nút ⋯): giờ/thống kê/xáo theo cỡ này
   function labels() {
     var set = function (sel, k, v) { $(sel).setAttribute(k, v); };
+    $('#rbt-wca').textContent = RB.home.note('wca');
     set('#rbt-pad', 'aria-label', t('Vùng bấm giờ: giữ rồi thả để bắt đầu, chạm để dừng', 'Timer area: hold then release to start, tap to stop'));
     set('#rbt-new', 'aria-label', t('Xáo công thức mới', 'New scramble')); set('#rbt-more', 'aria-label', t('Tuỳ chọn hẹn giờ', 'Timer options'));
     set('#rbt-res', 'aria-label', t('Sửa kết quả lần vừa rồi', 'Edit the last result')); set('[data-act=p2]', 'aria-label', t('Cộng 2 giây (phạt)', 'Add 2 seconds (penalty)'));
@@ -159,6 +160,7 @@
       if (phase === 'inspect') { cancelAnimationFrame(raf); setPhase('idle'); }
     }
   }).observe(document.body, { attributes: true, attributeFilter: ['data-tab'] });
+  addEventListener('rb:reset', function () { insp = true; setPhase(phase); });
   addEventListener('rb:lang', function () { labels(); drawScr(); setPhase(phase, hold); renderStats(); sheet.refresh(); menu.close(); });
   addEventListener('rb:set', function (e) { if (e.detail && e.detail.key === 'color') elNet.innerHTML = RB.scrambleNet(scr); });
   addEventListener('rb:dim', function () { if (phase !== 'idle') return; list = T.load(); fresh = false; newScramble(); showLast(); renderRes(); renderStats(); if (sheet) sheet.refresh(); });

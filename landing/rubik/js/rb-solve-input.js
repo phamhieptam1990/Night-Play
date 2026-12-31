@@ -46,7 +46,7 @@ if (host && window.RB) {
   const camSvg = svg('<path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3"/>');
   host.innerHTML =
     '<div class="rbs" id="rbs" data-v="hero"><div class="rbs-hero">' + art() +
-    '<h2>Quét khối bằng camera</h2><p>Đưa từng mặt vào khung, máy tự chụp và nhận màu. Nhanh hơn chấm từng ô.</p>' +
+    '<h2>Quét khối bằng camera</h2><p>Đưa từng mặt vào khung, máy tự chụp và nhận màu. Nhanh hơn chấm từng ô.</p><p class="rbs-real" data-k="scan"></p>' +
     '<button type="button" class="rbs-cta" id="rbs-scan" aria-label="Quét khối bằng camera">' + camSvg + '<span>Mở camera</span></button>' +
     '<button type="button" class="rbs-link" id="rbs-manual">Nhập tay</button></div>' +
     '<div class="rbs-edit"><div class="rbs-head"><h2 class="rbs-fn" id="rbs-fn"></h2><div class="rbs-hb">' +
@@ -65,7 +65,9 @@ if (host && window.RB) {
     '<p class="rbs-msg" id="rbs-msg" role="status" aria-live="polite"></p>' +
     '<div class="rbs-pal" id="rbs-pal" role="radiogroup" aria-label="Bảng màu để tô">' + sw + '</div>' +
     '<button type="button" class="rbs-go" id="rbs-go" aria-label="Giải khối này">' + svg('<path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4L12 3z"/>')
-      + '<span>Giải</span></button></div></div>';
+      + '<span>Giải</span><small class="rbs-real" data-k="real"></small></button></div></div>';
+  const realNote = () => host.querySelectorAll('.rbs-real').forEach((p) => { p.textContent = RB.home.note(p.dataset.k); });
+  realNote(); addEventListener('rb:lang', realNote);
   const root = host.querySelector('#rbs'), msg = host.querySelector('#rbs-msg'), grid = host.querySelector('#rbs-grid'), fn = host.querySelector('#rbs-fn'),
     menu = host.querySelector('#rbs-menu'), more = host.querySelector('#rbs-more');
   const sws = host.querySelectorAll('.rbs-sw'), minis = host.querySelectorAll('.rbs-mini'), goBtn = host.querySelector('#rbs-go');
@@ -138,6 +140,7 @@ if (host && window.RB) {
   document.addEventListener('click', (ev) => { if (!menu.hidden && !menu.contains(ev.target)) closeMenu(); });
   host.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !menu.hidden) { closeMenu(); more.focus(); } });
   host.querySelector('#rbs-cb').addEventListener('click', () => { cb = !cb; store.set(cbKey, cb ? '1' : '0'); render(); closeMenu(); });
+  addEventListener('rb:reset', () => { cb = false; render(); });
   host.querySelector('#rbs-clear').addEventListener('click', () => { closeMenu(); reset(); say(''); });
   function reset() { cells = blank().split(''); face = 'U'; render(); }
   RB.sizeSeg.mount(host, { before: host.firstChild }).classList.add('top');   // bộ chọn cỡ chung (hàng đầu, cạnh nút ←)
@@ -149,7 +152,7 @@ if (host && window.RB) {
   }
   function put(state) {
     if (RB.player && RB.player.isActive()) RB.player.close();
-    RB.anim.setState(state); window.dispatchEvent(new CustomEvent('rb:state-set', { detail: { state } }));
+    RB.anim.setState(state, RB.home.WHITE); window.dispatchEvent(new CustomEvent('rb:state-set', { detail: { state } }));
     RB.ui.select('choi');
   }
   host.querySelector('#rbs-view').addEventListener('click', () => {
@@ -162,7 +165,8 @@ if (host && window.RB) {
     if (RB.nxn.make(n).isSolved(s)) { say('Khối này đã được giải xong rồi.', 'ok'); return; }
     busy = true; goBtn.setAttribute('aria-busy', 'true'); goBtn.disabled = true; say(RB.nxnSolver.isReady(n) ? 'Đang tính lời giải…' : 'Đang chuẩn bị bộ giải, vài giây thôi…', 'busy');
     try {
-      const r = await RB.nxnSolver.solve(n, s, RB.nxnSolver.isReady(n) ? null : (p) => say('Đang chuẩn bị bộ giải ' + Math.round(p * 100) + '%…', 'busy'));
+      const sol = await RB.nxnSolver.solve(n, s, RB.nxnSolver.isReady(n) ? null : (p) => say('Đang chuẩn bị bộ giải ' + Math.round(p * 100) + '%…', 'busy'));
+      const r = RB.home.keep(RB.nxn.make(n), s, sol, RB.home.WHITE);
       put(s); hello(); if (r.moves.length && RB.playSolution) RB.playSolution(r.moves, r.phases);
     } catch (e) { say(e && e.message ? e.message : 'Không giải được khối này, kiểm tra lại màu đã nhập.', 'err'); }
     finally { busy = false; goBtn.removeAttribute('aria-busy'); goBtn.disabled = false; }

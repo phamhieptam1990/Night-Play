@@ -82,6 +82,7 @@ export async function mount(pane) {
     if (f) { RB.algFav.toggle(f.dataset.fav); render(); } else if (m && detail) detail.open(byId[m.dataset.id], { onClose: render });
   });
   addEventListener('rb:lang', () => { input.placeholder = tr('Tìm công thức', 'Search algorithms'); render(); });
+  addEventListener('rb:set', (e) => { const k = e.detail && e.detail.key; if (k === 'hold' || k === '*') render(); });   // đổi Cách cầm khối: vẽ lại hình ca
   addEventListener('rb:srs', () => { if (!detail || !detail.isOpen()) render(); });
   render();
   const api = { count: () => data.algs.length, dueCount: () => dueList().length, refresh: render,

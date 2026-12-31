@@ -135,7 +135,7 @@ async function actions(br, size) {   // giữ con mắt, ⚡, Về hướng chu�
   await pg.evaluate(() => { RB.anim.move('y'); }); await sleep(600); await pg.evaluate(LECH); await sleep(400);
   await tap('#rb-orient'); await sleep(2500); t = await toast();
   ok(t === 'Đã về hướng chuẩn' || t === '', 'chữ về hướng: ' + t);
-  ok(await pg.evaluate(() => !RB.orient.isOn() && RB.anim.getState() === RB.state.SOLVED), 'về hướng chuẩn không đúng');
+  ok(await pg.evaluate(() => !RB.orient.isOn() && RB.anim.getState() === RB.home.state()), 'về hướng chuẩn không đúng');
   await pg.evaluate(() => RB.i18n.setLang('en')); await sleep(300);
   const en = await pg.evaluate(() => [...document.querySelectorAll('#rb-orient, .rb-kt, #rb-xray-btn')].map((e) => e.title || e.getAttribute('aria-label')).join(' | '));
   ok(!/[ăâđêôơưạảấầậắằặẹẻếềệỉịọỏốồộớờợụủứừựỳỵ]/i.test(en), 'còn chữ Việt ở EN: ' + en);

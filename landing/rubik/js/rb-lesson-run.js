@@ -12,6 +12,7 @@ import { createPractice } from './rb-lesson-practice.js';
 import { createFirst } from './rb-first-solve.js';
 import { createVoiceButton } from './rb-voice-btn.js';
 import { createReal } from './rb-real.js';
+import { toast } from './rb-toast.js';
 
 const I = {
   undo: '<path d="M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 010 11H11"/>', reset: '<path d="M20 12a8 8 0 11-2.5-5.8M20 4v5h-5"/>',
@@ -24,7 +25,7 @@ export const pick = (pair) => (Array.isArray(pair) ? pair[lang() === 'en' ? 1 : 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export function createRun({ anim, player, tape, scene, input, hl, sheet }) {
-  const S = window.RB.state, N = window.RB.notation, G = window.RB.lessonGoal;
+  const S = window.RB.state, N = window.RB.notation, G = window.RB.lessonGoal, ROT = ['', 'y', 'y2', "y'", 'x', "x'"];
   const reduce = () => !!scene.reduce;
   const mascot = createMascot(44);
   sheet.peek.innerHTML = '<div class="rb-pk-m"></div><div class="rb-pk-t"><div class="rb-eyebrow"></div><div class="rb-say" aria-live="polite"></div></div>' +
@@ -47,10 +48,11 @@ export function createRun({ anim, player, tape, scene, input, hl, sheet }) {
   const bUndo = ctl.querySelector('#rb-l-undo'), bReset = ctl.querySelector('#rb-l-reset'), bHint = ctl.querySelector('#rb-l-hint');
 
   let stepMv = [], stepSt = [], stepIdx = 0;   // bài có steps: nước phải bấm lần lượt + trạng thái sau mỗi nước (báo từng bước)
-  let L = null, opts = {}, savedDim = 3, mode = null, startSt = S.SOLVED, goal = null, hist = [], won = false, saved = null, hintStage = 0, token = 0, resume = null;
+  let L = null, opts = {}, savedDim = 3, mode = null, startSt = S.SOLVED, goal = null, hist = [], won = false, saved = null, hintStage = 0, token = 0, resume = null, savedFaces;
   const speakTo = (txt) => { say(bubble, txt); if (window.RB.voice) window.RB.voice.say(bubble, txt); };
   async function idle() { for (let i = 0; i < 80 && anim.isBusy(); i++) await wait(30); }
-  async function resetTo(st) { if (input.setEnabled) input.setEnabled(false); anim.clear(); await idle(); anim.setState(st); hl.refresh(); if (input.setEnabled) input.setEnabled(true); }
+  async function resetTo(st) { if (input.setEnabled) input.setEnabled(false); anim.clear(); await idle(); anim.setState(st, L && L.noorient ? window.RB.home.WHITE : window.RB.home.LESSON);
+    hl.refresh(); if (input.setEnabled) input.setEnabled(true); }
   const setMode = (m) => { mode = m; document.body.dataset.lmode = m || ''; queueKeys(); };
   let keysQueued = false;
   function queueKeys() { if (!keysQueued) { keysQueued = true; queueMicrotask(syncKeys); } }
@@ -63,9 +65,11 @@ export function createRun({ anim, player, tape, scene, input, hl, sheet }) {
   new MutationObserver(queueKeys).observe(ctl, { attributes: true, attributeFilter: ['hidden'] });
   const voiceBtn = createVoiceButton();
 
+  const holdNote = () => (window.RB.home.custom() && !L.noorient ? '<p class="rb-hold-note"><b>' + window.RB.home.note('lesson') + '</b></p>' : '');
   function fillBody() {
     const c = sheet.body, alg = L.alg ? N.parse(L.alg) : [];
-    c.innerHTML = '<h2>' + pick(L.name) + '</h2>' + (L.fig === 'grip' ? figure(L.fig) : '') + L.body[lang() === 'en' ? 1 : 0].map((p) => '<p>' + p.replace(/</g, '&lt;') + '</p>').join('') +
+    c.innerHTML = '<h2>' + pick(L.name) + '</h2>' + (L.fig === 'grip' ? figure(L.fig) : '') + holdNote() + L.body[lang() === 'en' ? 1 : 0].map((p) => '<p>' + p.replace(/</g,
+      '&lt;') + '</p>').join('') +
       (alg.length ? '<h3>' + tr('Thuật toán', 'Algorithm') + '</h3><div class="rb-alg" role="text" aria-label="' + alg.map(describe).join(', ') + '">' +
         alg.map((m) => '<span>' + m + '</span>').join('') + '</div>' : '') + (L.fig && L.fig !== 'grip' ? figure(L.fig) : '');
     if (L.compare) c.querySelector('h2').after(tools.compareCard());
@@ -180,16 +184,30 @@ export function createRun({ anim, player, tape, scene, input, hl, sheet }) {
   const practice = createPractice(sh), first = createFirst(sh), real = createReal(sh);
   const drv = () => (practice.active() ? practice : first.active() ? first : real.active() ? real : null);
 
+  // setup không mở đầu bằng z2 thì áp lên khối đã giải ở hướng chuẩn; riêng bài "Cầm khối" (noorient) giữ trắng trên
+  const onHome = () => !L.noorient && !/^z2\b/.test(L.setup || '');
+  const base = (e) => (onHome() ? window.RB.home.state(e, window.RB.home.LESSON) : e.SOLVED);
+  function startOf(setup) {   // setup có xoay cả khối (lời giải mẫu dùng y): bài "giải xong" xoay sẵn khối gốc để thế đầu vẫn vàng trên, xanh lá trước
+    const H = window.RB.home, at = (r) => S.applySeq(S.applySeq(base(S), r), setup), first = at('');
+    if (!onHome() || L.goal !== 'solved') return first;
+    const r = ROT.concat(ROT.map((q) => ('x2 ' + q).trim()), ROT.map((q) => ('z ' + q).trim()), ROT.map((q) => ("z' " + q).trim()))
+      .find((q) => H.read('', at(q), 3) === H.LESSON);
+    return r === undefined ? first : at(r);
+  }
+  function goalOf(spec, start) {   // mục tiêu theo tên mảnh so màu với SOLVED (trắng trên): đổi màu về hệ đó trước khi chấm
+    if (!onHome()) return G.make(spec, start);
+    const swap = (st) => window.RB.home.paint(st, window.RB.home.LESSON), f = G.make(spec, swap(start)); return (st) => f(swap(st));
+  }
   const api = {
     sheet, isActive: () => !!L, lesson: () => L, practice: () => practice.info(), first: () => first.info(), real: () => real.info(),
     start(lesson, o = {}) {
-      if (L) return; L = lesson; opts = o; resume = o.resume || null; saved = anim.getState(); savedDim = window.RB.dim ? window.RB.dim.get() : 3;
+      if (L) return; L = lesson; opts = o; resume = o.resume || null; saved = anim.getState(); savedFaces = anim.faces(); savedDim = window.RB.dim ? window.RB.dim.get() : 3;
       if (L.size && window.RB.dim) {   // bài cỡ 2×2/4×4/5×5: tự đổi cỡ khối khi mở, trả về cỡ cũ khi thoát
-        window.RB.dim.set(L.size); const e = window.RB.dim.eng(); startSt = e.applySeq(e.SOLVED, L.setup || ''); goal = window.RB.sizeGoal.make(L.goal, e, startSt);
-      } else { startSt = S.applySeq(S.SOLVED, L.setup || ''); goal = G.make(L.goal, startSt); }
+        window.RB.dim.set(L.size); const e = window.RB.dim.eng(); startSt = e.applySeq(base(e), L.setup || ''); goal = window.RB.sizeGoal.make(L.goal, e, startSt);
+      } else { startSt = startOf(L.setup || ''); goal = goalOf(L.goal, startSt); }
       document.body.classList.add('rb-lesson'); scene.setActive(true); scene.setSpin(false); if (input.resetView) input.resetView();
       eyebrow.textContent = L.eyebrow ? pick(L.eyebrow) : (L.group ? tr('Ký hiệu', 'Notation') : tr('Bài ', 'Lesson ') + (L.n != null ? L.n : L.id)) + ' · ' + pick(L.name); xbtn.hidden = false;
-      window.RB.lessonNow = L; fillBody(); sheet.show(); voiceBtn.show(true);
+      window.RB.lessonNow = L; fillBody(); sheet.show(); voiceBtn.show(true); if (holdNote()) toast(window.RB.home.note('lesson'));
       if (L.solveRun) { flabels.show(false); first.start(L, o); return; }
       if (L.realRun) { flabels.show(false); real.start(L, o); return; }
       if (L.practice && !L.size) { flabels.show(false); practice.start(L, o); if (o.onProgress) o.onProgress(L.id, 'seen'); return; }
@@ -199,7 +217,7 @@ export function createRun({ anim, player, tape, scene, input, hl, sheet }) {
     async exit() {
       if (!L) return; token++; const cb = opts.onExit, sized = !!L.size; if (window.RB.lessonKeys) window.RB.lessonKeys.want(null); if (drv()) drv().exit(); if (window.RB.voice) window.RB.voice.stop(); voiceBtn.show(false); setMode(null); L = null; window.RB.lessonNow = null;
       if (player.isActive()) player.close();
-      anim.clear(); await idle(); if (sized && window.RB.dim) window.RB.dim.set(savedDim); anim.setState(saved); hl.clear();
+      anim.clear(); await idle(); if (sized && window.RB.dim) window.RB.dim.set(savedDim); anim.setState(saved, savedFaces); hl.clear();
       kp(null); flabels.show(false); tools.closeKeys(); tools.setLesson(null); sheet.hide(); ctl.hidden = true; xbtn.hidden = true; win.hidden = true; document.body.classList.remove('rb-lesson');
       scene.setSpin(!reduce()); scene.setActive(document.body.dataset.tab === 'choi');
       const c = window.RB.controls; if (c) { if (c.reset) c.reset(); else if (c.refresh) c.refresh(); }

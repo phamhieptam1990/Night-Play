@@ -39,7 +39,7 @@ export function createStage({ anim, player, tape, input, scene, view }) {
     if (!open) return; open = false; keypadOff(); lock(false); if (player.isActive()) player.close(); view.clear();
     panel.hidden = true; panel.innerHTML = ''; hud.innerHTML = ''; x.hidden = true; hud.hidden = true; document.body.classList.remove('rb-bld', 'rb-bld-in');
     document.documentElement.style.setProperty('--bld-h', '0px');
-    anim.clear(); await idle(); anim.setState(saved); scene.setSpin(!scene.reduce); scene.setActive(document.body.dataset.tab === 'choi');
+    anim.clear(); await idle(); anim.setState(...saved); scene.setSpin(!scene.reduce); scene.setActive(document.body.dataset.tab === 'choi');
     const c = RB.controls; if (c) { if (c.reset) c.reset(); else if (c.refresh) c.refresh(); }
     const cb = onExit; onExit = null; if (cb) cb();
   }
@@ -50,7 +50,7 @@ export function createStage({ anim, player, tape, input, scene, view }) {
   return {
     panel, hud, reset, publish, keypadOn, keypadOff, lock, idle, leave, isOpen: () => open, setFilter: (f) => { if (input.setFilter) input.setFilter(f); },
     enter(cb) {
-      if (open) return; open = true; onExit = cb || null; saved = anim.getState(); setX();
+      if (open) return; open = true; onExit = cb || null; saved = [anim.getState(), anim.faces()]; setX();
       document.body.classList.add('rb-bld'); x.hidden = false; panel.hidden = false; scene.setActive(true); scene.setSpin(false);
       if (input.resetView) input.resetView();
     }

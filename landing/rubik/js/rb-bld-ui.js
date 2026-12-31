@@ -42,7 +42,8 @@ export function mount(pane) {
     const stat = (s, k) => (s.n ? (k === 'avg' ? tr('TB ', 'avg ') + fmt(s.avg || 0) : tr('Tốt nhất ', 'Best ') + fmt(s.best || 0)) + ' · ' + s.ok + '/' + s.n : tr('Chưa luyện', 'Not tried yet'));
     scroll.innerHTML = '<div class="rb-al-dt rb-bd-sum"><b>' + tr(seen + '/' + LESSONS.length + ' bài đã xem', seen + '/' + LESSONS.length + ' lessons seen') +
       '</b><span class="rb-al-prog"><i style="width:' +
-      Math.round(100 * seen / LESSONS.length) + '%"></i></span></div><h3 class="rb-bd-gh">' + tr('Bài học', 'Lessons') + '</h3><div class="rb-ls-group" role="list">' +
+      Math.round(100 * seen / LESSONS.length) + '%"></i></span></div><p class="rb-bd-tx">' +
+      RB.home.note('bld') + '</p><h3 class="rb-bd-gh">' + tr('Bài học', 'Lessons') + '</h3><div class="rb-ls-group" role="list">' +
       LESSONS.map((l) => row(l.icon, store.seen('l' + l.id) ? 1 : 0, pick(l.name), pick(l.short), 'l' + l.id)).join('') + '</div><h3 class="rb-bd-gh">' + tr('Luyện tập', 'Practice') +
       '</h3><div class="rb-ls-group" role="list">' + row('aa', sh.n ? 1 : 0, tr('Luyện bắn chữ', 'Letter shooting'), stat(sh, 'avg'), 'shot') + row('mem', me.n ? 1 : 0, tr('Luyện ghi nhớ',
         'Memory drill'), stat(me, 'best'), 'memo') +

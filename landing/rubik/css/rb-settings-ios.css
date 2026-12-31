@@ -81,3 +81,7 @@ html[data-rb-motion="reduce"] .rbst-page.sub, html[data-rb-motion="reduce"] .rbs
   background: var(--material);
   color: var(--label); box-shadow: 0 0 0 .5px var(--separator), var(--shadow); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); font-weight: 600; }
 .rbst-toast[hidden] { display: none; }
+.rbst-hold { align-items: center; }
+.rbst-hold-cube { width: 104px; height: 108px; }
+.rbst-dot:disabled { opacity: .22; cursor: default; }
+.rb-hold-note { margin: 4px 0; color: var(--label); }

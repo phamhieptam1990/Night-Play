@@ -172,7 +172,7 @@ async function boot() {
   addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (run && run.isActive()) run.exit(); else if (cRun && cRun.isActive()) cRun.exit(); } });
   root.dataset.view = 'hub'; wrap.hidden = pane.hidden = bpane.hidden = true; render(); addEventListener('rb:lang', render);   // đổi ngôn ngữ: vẽ lại danh sách bài (bài đang mở đổi ở lần mở sau)
   const deep = new URLSearchParams(location.search).get('lesson');   // ?lesson=<id>: mở thẳng bài (vd ?lesson=9 = Ký hiệu 6 mặt)
-  window.RB.lessons = { course, session, first: () => run && run.first(),
+  window.RB.lessons = { course, sizes, session, first: () => run && run.first(),
     list: () => data, progress: () => Object.assign({}, prog), open, exit: () => run && run.exit(), practice: () => run && run.practice(), real: () => run && run.real(),
     reset() { prog = {}; write(prog); practiceReset(); RB.journey.patch({ ses: null, first: null, n: null, solved: null, splits: null }); render(); },
     view: setView, async openId(id) {
